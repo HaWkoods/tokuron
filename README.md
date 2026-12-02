@@ -27,8 +27,14 @@
 
 ## 公開サイト
 
-カリキュラムから科目ごとのPDFを直接閲覧する方式とする。サイト実装・公開は未着手。
+カリキュラムから科目ごとのPDFを直接閲覧する方式とする。閲覧サイトの原稿は `docs/index.html`、公開PDFは `docs/pdf/` に置く。GitHub Pages の公開元は main ブランチの /docs を想定する。
 
 ## 原稿のビルド
 
 各科目の `lectures/COURSE_ID/main.tex` を共通プリアンブルと各回の原稿から構成する。`bash scripts/build-pdf.sh CAL1` で pLaTeX → dvipdfmx により `build/CAL1.pdf` を生成する。完成前のPDFは執筆中と明示する。
+
+## 公開レジュメ
+
+- [微分積分学Ⅰ（全15回、A4・24ページ）](docs/pdf/CAL1.pdf) — [pLaTeX正本](lectures/CAL1/main.tex)
+
+微分積分学Ⅰの完成版は単一の main.tex に統合されており、旧 `01.tex` は履歴用で参照しない。
