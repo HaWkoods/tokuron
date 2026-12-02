@@ -1,0 +1,19 @@
+% !TeX program = pLaTeX
+% 全科目で共通の体裁。main.tex から読み込む。
+\usepackage[a4paper,top=23mm,bottom=24mm,left=23mm,right=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,bm}
+\usepackage[dvipdfmx]{graphicx}
+\usepackage[dvipdfmx,bookmarksnumbered=true,hidelinks]{hyperref}
+\usepackage{pxjahyper}
+\setlength{\parindent}{1zw}
+\setlength{\parskip}{0pt}
+\setcounter{tocdepth}{1}
+\renewcommand{\thesection}{\arabic{section}}
+\newcommand{\lecture}[1]{\clearpage\section{#1}}
+\newcounter{statement}[section]
+\renewcommand{\thestatement}{\arabic{section}.\arabic{statement}}
+\newcommand{\statement}[2]{\par\medskip\noindent\refstepcounter{statement}\textbf{#1~\thestatement#2}\quad\ignorespaces}
+\newcommand{\proofhead}{\par\smallskip\noindent\textbf{証明}\quad\ignorespaces}
+\newcommand{\solutionhead}{\par\smallskip\noindent\textbf{解}\quad\ignorespaces}
+\newcommand{\proofend}{\unskip\nobreak\hfill\(\square\)\par}
+\pagestyle{plain}
