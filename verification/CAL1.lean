@@ -1,0 +1,566 @@
+import Mathlib
+
+set_option autoImplicit false
+set_option maxHeartbeats 150000
+set_option maxRecDepth 1000
+
+open Set Filter Topology
+open scoped Topology
+
+namespace Tokuron.CAL1
+
+-- N starts at 0 in Lean; the PDF starts at 1. Reindex n ↦ n+1.
+-- Convergence is the usual real filter convergence, not an extra axiom.
+abbrev Lim (u : ℕ → ℝ) (a : ℝ) : Prop := Tendsto u atTop (𝓝 a)
+abbrev Cluster (u : ℕ → ℝ) (a : ℝ) : Prop :=
+  ∃ φ : ℕ → ℕ, StrictMono φ ∧ Lim (u ∘ φ) a
+abbrev Bounded (u : ℕ → ℝ) : Prop :=
+  ∃ M : ℝ, ∀ n, |u n| ≤ M
+abbrev PLim (f : ℝ → ℝ) (D : Set ℝ) (a L : ℝ) : Prop :=
+  Tendsto f (𝓝[D \ {a}] a) (𝓝 L)
+
+-- 1.3
+theorem CAL1_P_1_3 {K : Type*} [Field K] (a b : K) :
+    0*a = 0 ∧ (-a)*b = -(a*b) ∧ (a*b = 0 → a=0 ∨ b=0) := by
+  exact ⟨zero_mul _, neg_mul _ _, fun h => mul_eq_zero.mp h⟩
+#print axioms CAL1_P_1_3
+
+-- 1.5
+theorem CAL1_P_1_5 {K : Type*} [Field K] [LinearOrder K]
+    [IsStrictOrderedRing K] (a b c : K) :
+    (0<a → 0<b → 0<a*b) ∧ (a≠0 → 0<a^2) ∧
+    (a<b → 0<c → a*c<b*c) ∧ (a<b → c<0 → b*c<a*c) := by
+  exact ⟨mul_pos, sq_pos_of_ne_zero, mul_lt_mul_of_pos_right,
+    mul_lt_mul_of_neg_right⟩
+#print axioms CAL1_P_1_5
+
+-- 1.8: independently replay the successful first batch.
+theorem CAL1_T_1_8 {K : Type*} [Field K] [LinearOrder K]
+    [IsStrictOrderedRing K] (a b : K) :
+    0 ≤ |a| ∧ (|a| = 0 ↔ a = 0) ∧ |a*b| = |a|*|b| ∧
+    |a+b| ≤ |a|+|b| ∧ |(|a|-|b|)| ≤ |a-b| := by
+  refine ⟨abs_nonneg _, abs_eq_zero, abs_mul _ _, abs_add_le _ _, ?_⟩
+  have h₁ : |a| ≤ |a-b|+|b| := by
+    simpa only [sub_add_cancel] using (abs_add_le (a-b) b)
+  have h₂ : |b| ≤ |a-b|+|a| := by
+    have h := abs_add_le (b-a) a
+    rw [sub_add_cancel, abs_sub_comm b a] at h
+    exact h
+  rw [abs_le]
+  constructor <;> linarith
+#print axioms CAL1_T_1_8
+
+theorem CAL1_P_1_11 : ¬ ∃ q : ℚ, q^2 = 2 := by
+  rintro ⟨q,hq⟩
+  have h : (q : ℝ)^2 = 2 := by exact_mod_cast hq
+  have hs : |(q : ℝ)| = Real.sqrt 2 := by
+    rw [← Real.sqrt_sq_eq_abs]
+    rw [h]
+  have hir : Irrational (Real.sqrt 2) := by
+    first | exact irrational_sqrt_two | exact Real.irrational_sqrt_two | exact?
+  apply hir
+  refine ⟨|q|, ?_⟩
+  simpa using hs
+#print axioms CAL1_P_1_11
+
+theorem CAL1_P_1_13 {K : Type*} [Field K] [LinearOrder K]
+    [IsStrictOrderedRing K] (a b c d : K) :
+    |(|a-b|-|c-d|)| ≤ |a-c|+|b-d| := by
+  calc
+    _ ≤ |(a-b)-(c-d)| := (CAL1_T_1_8 (a-b) (c-d)).2.2.2.2
+    _ = |(a-c)-(b-d)| := by congr 1 <;> ring
+    _ ≤ _ := abs_sub_le _ _
+#print axioms CAL1_P_1_13
+
+-- IsLUB encodes the PDF definition of least upper bound.
+theorem CAL1_P_2_3 (A : Set ℝ) (s : ℝ) (hne : A.Nonempty)
+    (hb : BddAbove A) :
+    IsLUB A s ↔ (∀ a ∈ A, a ≤ s) ∧
+      (∀ ε > 0, ∃ a ∈ A, s-ε < a) := by
+  constructor
+  · intro h
+    refine ⟨h.1, ?_⟩
+    intro ε hε
+    by_contra! hn
+    have hu : s-ε ∈ upperBounds A := hn
+    have := h.2 hu
+    linarith
+  · rintro ⟨hu,happrox⟩
+    refine ⟨hu, ?_⟩
+    intro t ht
+    by_contra! h
+    obtain ⟨a,ha,hat⟩ := happrox (s-t) (sub_pos.mpr h)
+    have hta := ht ha
+    linarith
+#print axioms CAL1_P_2_3
+
+theorem CAL1_T_2_5 :
+    (∀ x : ℝ, ∃ n : ℕ, 0<n ∧ x < (n:ℝ)) ∧
+    (∀ ε : ℝ, 0<ε → ∃ n : ℕ, 0<n ∧ 1/(n:ℝ)<ε) := by
+  have hn (x : ℝ) : ∃ n : ℕ, 0<n ∧ x < (n:ℝ) := by
+    obtain ⟨n,hn⟩ := exists_nat_gt (max x 0)
+    have hpos : 0 < (n:ℝ) := lt_of_le_of_lt (le_max_right x 0) hn
+    exact ⟨n, by exact_mod_cast hpos, lt_of_le_of_lt (le_max_left x 0) hn⟩
+  refine ⟨hn, ?_⟩
+  intro ε hε
+  obtain ⟨n,hnpos,hnlt⟩ := hn (1/ε)
+  have hnreal : 0 < (n:ℝ) := by exact_mod_cast hnpos
+  refine ⟨n,hnpos, (div_lt_iff₀ hnreal).2 ?_⟩
+  have := (div_lt_iff₀ hε).1 hnlt
+  linarith
+#print axioms CAL1_T_2_5
+
+theorem CAL1_C_2_6 (a b : ℝ) (h : a<b) :
+    ∃ q : ℚ, a < (q:ℝ) ∧ (q:ℝ) < b := by
+  exact exists_rat_btwn h
+#print axioms CAL1_C_2_6
+
+theorem CAL1_T_2_8 (c : ℝ) (hc : 0<c) :
+    ∃! s : ℝ, 0<s ∧ s^2=c := by
+  refine ⟨Real.sqrt c, ⟨Real.sqrt_pos.2 hc, Real.sq_sqrt hc.le⟩, ?_⟩
+  intro y hy
+  have hs := Real.sqrt_pos.2 hc
+  have hsq := Real.sq_sqrt hc.le
+  have hfac : (y-Real.sqrt c)*(y+Real.sqrt c)=0 := by nlinarith [hy.2, hsq]
+  rcases mul_eq_zero.mp hfac with h|h <;> linarith [hy.1]
+#print axioms CAL1_T_2_8
+
+theorem CAL1_C_2_9 (c : ℝ) (hc : 0<c) (m : ℕ) (hm : 0<m) :
+    ∃! s : ℝ, 0<s ∧ s^m=c := by
+  have hmR : (m:ℝ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hm)
+  let s := c ^ (1 / (m:ℝ))
+  have hs : 0<s := Real.rpow_pos_of_pos hc _
+  have hp : s^m=c := by
+    dsimp [s]
+    rw [← Real.rpow_natCast, ← Real.rpow_mul hc.le]
+    have he : 1 / (m:ℝ) * (m:ℝ) = 1 := by field_simp
+    rw [he, Real.rpow_one]
+  refine ⟨s,⟨hs,hp⟩,?_⟩
+  intro y hy
+  by_contra hne
+  rcases lt_or_gt_of_ne hne with h|h
+  · have hh : y^m < s^m := by
+      first | exact pow_lt_pow_left₀ h hy.1.le (Nat.ne_of_gt hm) | exact?
+    linarith [hy.2,hp]
+  · have hh : s^m < y^m := by
+      first | exact pow_lt_pow_left₀ h hs.le (Nat.ne_of_gt hm) | exact?
+    linarith [hy.2,hp]
+#print axioms CAL1_C_2_9
+
+theorem CAL1_P_3_3 (u : ℕ → ℝ) (a b : ℝ) (ha : Lim u a) :
+    (Lim u b → a=b) ∧ Bounded u := by
+  refine ⟨fun hb => tendsto_nhds_unique ha hb, ?_⟩
+  obtain ⟨N,hN⟩ := (Metric.tendsto_atTop.mp ha) 1 zero_lt_one
+  let M := |a|+1+∑ k ∈ Finset.range N, |u k|
+  refine ⟨M, ?_⟩
+  intro n
+  have hsum : 0 ≤ ∑ k ∈ Finset.range N, |u k| :=
+    Finset.sum_nonneg (fun _ _ => abs_nonneg _)
+  by_cases hn : N≤n
+  · have hd := hN n hn
+    rw [Real.dist_eq] at hd
+    have htri := abs_add_le (u n-a) a
+    rw [sub_add_cancel] at htri
+    dsimp [M]
+    linarith
+  · have hmem : n ∈ Finset.range N := Finset.mem_range.mpr (by omega)
+    have hle : |u n| ≤ ∑ k ∈ Finset.range N, |u k| :=
+      Finset.single_le_sum (fun _ _ => abs_nonneg _) hmem
+    dsimp [M]
+    linarith [abs_nonneg a]
+#print axioms CAL1_P_3_3
+
+theorem CAL1_T_3_4 (u v : ℕ → ℝ) (a b : ℝ)
+    (hu : Lim u a) (hv : Lim v b) :
+    Lim (fun n=>u n+v n) (a+b) ∧ Lim (fun n=>u n-v n) (a-b) ∧
+    Lim (fun n=>u n*v n) (a*b) ∧ Lim (fun n=>|u n|) |a| ∧
+    (b≠0 → (∀ᶠ n in atTop, v n≠0) ∧ Lim (fun n=>u n/v n) (a/b)) := by
+  refine ⟨hu.add hv,hu.sub hv,hu.mul hv, ?_, ?_⟩
+  · exact (continuous_abs.continuousAt.tendsto.comp hu)
+  · intro hb
+    have he : ∀ᶠ n in atTop, v n≠0 := by
+      obtain ⟨N,hN⟩ := Metric.tendsto_atTop.mp hv (|b|/2) (by positivity)
+      filter_upwards [eventually_ge_atTop N] with n hn
+      intro hzero
+      have hd := hN n hn
+      rw [Real.dist_eq,hzero,zero_sub,abs_neg] at hd
+      linarith [abs_pos.mpr hb]
+    exact ⟨he,hu.div hv hb⟩
+#print axioms CAL1_T_3_4
+
+theorem CAL1_T_3_5 (u v w : ℕ → ℝ) (a b : ℝ)
+    (hu : Lim u a) (hv : Lim v b) :
+    ((∀ᶠ n in atTop, u n≤v n) → a≤b) ∧
+    (a=b → (∀ n, u n≤w n ∧ w n≤v n) → Lim w a) := by
+  refine ⟨fun h => le_of_tendsto_of_tendsto hu hv h, ?_⟩
+  intro h hw
+  subst b
+  exact tendsto_of_tendsto_of_tendsto_of_le_of_le hu hv
+    (fun n => (hw n).1) (fun n => (hw n).2)
+#print axioms CAL1_T_3_5
+
+theorem CAL1_T_4_2 (u : ℕ → ℝ) :
+    (Monotone u → BddAbove (range u) → Lim u (sSup (range u))) ∧
+    (Antitone u → BddBelow (range u) → Lim u (sInf (range u))) := by
+  constructor
+  · intro hm hb
+    exact tendsto_atTop_ciSup hm hb
+  · intro hm hb
+    exact tendsto_atTop_ciInf hm hb
+#print axioms CAL1_T_4_2
+
+-- 4.4: intersection, and uniqueness when lengths tend to zero.
+theorem CAL1_T_4_4 (a b : ℕ → ℝ) (hab : ∀ n, a n≤b n)
+    (hnest : ∀ n, Icc (a (n+1)) (b (n+1)) ⊆ Icc (a n) (b n)) :
+    (∃ x : ℝ, ∀ n, x ∈ Icc (a n) (b n)) ∧
+    (Lim (fun n=>b n-a n) 0 →
+      ∃! x : ℝ, ∀ n, x ∈ Icc (a n) (b n)) := by
+  have ham : Monotone a := monotone_nat_of_le_succ (fun n =>
+    (hnest n ⟨le_rfl, hab (n+1)⟩).1)
+  have hbm : Antitone b := antitone_nat_of_succ_le (fun n =>
+    (hnest n ⟨hab (n+1), le_rfl⟩).2)
+  have hall (n m : ℕ) : a n ≤ b m := by
+    by_cases h : n≤m
+    · exact (ham h).trans (hab m)
+    · exact (hab n).trans (hbm (by omega))
+  have hbdd : BddAbove (range a) := ⟨b 0, by
+    rintro _ ⟨n,rfl⟩; exact hall n 0⟩
+  let x := sSup (range a)
+  have hx : ∀ n, x ∈ Icc (a n) (b n) := by
+    intro n
+    refine ⟨le_csSup hbdd (mem_range_self n), csSup_le ⟨a 0,mem_range_self 0⟩ ?_⟩
+    rintro _ ⟨m,rfl⟩
+    exact hall m n
+  refine ⟨⟨x,hx⟩, ?_⟩
+  intro hlim
+  refine ⟨x,hx,?_⟩
+  intro y hy
+  by_contra hne
+  obtain ⟨N,hN⟩ := Metric.tendsto_atTop.mp hlim |y-x| (abs_pos.mpr (sub_ne_zero.mpr hne))
+  have h := hN N le_rfl
+  rw [Real.dist_eq,sub_zero,abs_of_nonneg (sub_nonneg.mpr (hab N))] at h
+  have hyN := hy N
+  have hxN := hx N
+  have hleft : y-x ≤ b N-a N := by linarith [hyN.2,hxN.1]
+  have hright : -(y-x) ≤ b N-a N := by linarith [hyN.1,hxN.2]
+  have habs : |y-x| ≤ b N-a N := abs_le.mpr ⟨by linarith, hleft⟩
+  linarith
+#print axioms CAL1_T_4_4
+
+theorem CAL1_P_5_2 (u : ℕ → ℝ) (a : ℝ) (φ : ℕ → ℕ)
+    (hu : Lim u a) (hφ : StrictMono φ) :
+    Lim (u ∘ φ) a := by
+  exact hu.comp hφ.tendsto_atTop
+#print axioms CAL1_P_5_2
+
+theorem CAL1_T_5_4 (u : ℕ → ℝ) (hu : Bounded u) :
+    ∃ a : ℝ, Cluster u a := by
+  obtain ⟨M,hM⟩ := hu
+  have hm (n : ℕ) : u n ∈ Icc (-M) M := abs_le.mp (hM n)
+  obtain ⟨a,ha,φ,hφ,hlim⟩ := isCompact_Icc.tendsto_subseq hm
+  exact ⟨a,φ,hφ,hlim⟩
+#print axioms CAL1_T_5_4
+
+theorem CAL1_P_5_6 (u : ℕ → ℝ) (a : ℝ) :
+    Cluster u a ↔ ∀ ε > 0, ∀ N : ℕ, ∃ n≥N, |u n-a|<ε := by
+  constructor
+  · rintro ⟨φ,hφ,hlim⟩ ε he N
+    obtain ⟨M,hM⟩ := Metric.tendsto_atTop.mp hlim ε he
+    let k := max M N
+    have hk : k≤φ k := hφ.id_le k
+    exact ⟨φ k, (le_max_right M N).trans hk,
+      by simpa [Real.dist_eq,Function.comp_def] using hM k (le_max_left M N)⟩
+  · intro h
+    classical
+    let choose (k N : ℕ) : ℕ :=
+      Classical.choose (h (1/((k:ℝ)+1)) (by positivity) N)
+    have hc (k N : ℕ) := Classical.choose_spec
+      (h (1/((k:ℝ)+1)) (by positivity) N)
+    let φ : ℕ → ℕ := Nat.rec (choose 0 0) (fun k p => choose (k+1) (p+1))
+    have hp (k : ℕ) : |u (φ k)-a| < 1/((k:ℝ)+1) := by
+      cases k with
+      | zero => exact (hc 0 0).2
+      | succ k => exact (hc (k+1) (φ k+1)).2
+    have hφ : StrictMono φ := strictMono_nat_of_lt_succ (fun k => by
+      change φ k < choose (k+1) (φ k+1)
+      exact lt_of_lt_of_le (Nat.lt_succ_self _) (hc (k+1) (φ k+1)).1)
+    refine ⟨φ,hφ,Metric.tendsto_atTop.mpr ?_⟩
+    intro ε he
+    obtain ⟨N,hN,hNe⟩ := CAL1_T_2_5.2 ε he
+    refine ⟨N,?_⟩
+    intro n hn
+    have hNr : 0 < (N:ℝ) := by exact_mod_cast hN
+    have hnR : (N:ℝ) ≤ (n:ℝ) := by exact_mod_cast hn
+    have hbound : 1/((n:ℝ)+1) ≤ 1/(N:ℝ) :=
+      one_div_le_one_div_of_le hNr (by linarith)
+    rw [Real.dist_eq]
+    exact (hp n).trans_le (hbound.trans hNe.le)
+#print axioms CAL1_P_5_6
+
+theorem CAL1_T_5_7 (u : ℕ → ℝ) (a : ℝ) (hb : Bounded u)
+    (hu : ∀ b, Cluster u b → b=a) : Lim u a := by
+  by_contra h
+  rw [Metric.tendsto_atTop] at h
+  push_neg at h
+  obtain ⟨ε,he,hbad⟩ := h
+  classical
+  let pick (N : ℕ) := Classical.choose (hbad N)
+  have hp (N : ℕ) := Classical.choose_spec (hbad N)
+  let φ : ℕ → ℕ := Nat.rec (pick 0) (fun _ p => pick (p+1))
+  have hφ : StrictMono φ := strictMono_nat_of_lt_succ (fun k => by
+    change φ k < pick (φ k+1)
+    exact lt_of_lt_of_le (Nat.lt_succ_self _) (hp (φ k+1)).1)
+  have hbad' (k : ℕ) : ε ≤ dist (u (φ k)) a := by
+    cases k with
+    | zero => exact (hp 0).2
+    | succ k => exact (hp (φ k+1)).2
+  obtain ⟨M,hM⟩ := hb
+  obtain ⟨b,ψ,hψ,hlim⟩ := CAL1_T_5_4 (u ∘ φ) ⟨M,fun n=>hM (φ n)⟩
+  have hba := hu b ⟨φ ∘ ψ,hφ.comp hψ, hlim⟩
+  subst b
+  obtain ⟨N,hN⟩ := Metric.tendsto_atTop.mp hlim ε he
+  exact (not_lt_of_ge (hbad' (ψ N))) (hN N le_rfl)
+#print axioms CAL1_T_5_7
+
+theorem CAL1_T_6_2 (u : ℕ → ℝ) :
+    (∃ a, Lim u a) ↔ CauchySeq u := by
+  constructor
+  · rintro ⟨a,ha⟩
+    exact ha.cauchySeq
+  · intro h
+    exact cauchySeq_tendsto_of_complete h
+#print axioms CAL1_T_6_2
+
+-- 7.4: exact punctured-domain formulation. The accumulation-point
+-- assumption is unnecessary for the sequential equivalence itself.
+theorem CAL1_T_7_4 (f : ℝ → ℝ) (D : Set ℝ) (a L : ℝ) :
+    PLim f D a L ↔
+      ∀ u : ℕ → ℝ, (∀ n, u n ∈ D \ {a}) → Lim u a → Lim (f ∘ u) L := by
+  first
+  | exact tendsto_nhdsWithin_iff_seq_tendsto
+  | exact?
+#print axioms CAL1_T_7_4
+
+theorem CAL1_P_8_2 (f : ℝ → ℝ) (D : Set ℝ) (a : ℝ) (ha : a∈D) :
+    ContinuousWithinAt f D a ↔
+      ∀ u : ℕ → ℝ, (∀ n, u n∈D) → Lim u a → Lim (f ∘ u) (f a) := by
+  first | exact tendsto_nhdsWithin_iff_seq_tendsto | exact?
+#print axioms CAL1_P_8_2
+
+theorem CAL1_T_8_3 (f g : ℝ → ℝ) (D : Set ℝ) (a : ℝ)
+    (hf : ContinuousWithinAt f D a) (hg : ContinuousWithinAt g D a) :
+    ContinuousWithinAt (fun x=>f x+g x) D a ∧
+    ContinuousWithinAt (fun x=>f x-g x) D a ∧
+    ContinuousWithinAt (fun x=>f x*g x) D a ∧
+    ContinuousWithinAt (fun x=>|f x|) D a ∧
+    (g a≠0 → (∀ᶠ x in 𝓝[D] a, g x≠0) ∧
+      ContinuousWithinAt (fun x=>f x/g x) D a) := by
+  refine ⟨hf.add hg,hf.sub hg,hf.mul hg,continuous_abs.continuousAt.comp_continuousWithinAt hf,?_⟩
+  intro h
+  refine ⟨?_,hf.div hg h⟩
+  first | exact hg.eventually_ne h | exact?
+#print axioms CAL1_T_8_3
+
+theorem CAL1_T_8_4 (f g : ℝ → ℝ) (D E : Set ℝ) (a : ℝ)
+    (hm : MapsTo f D E) (hf : ContinuousWithinAt f D a)
+    (hg : ContinuousWithinAt g E (f a)) :
+    ContinuousWithinAt (g ∘ f) D a := by
+  exact hg.comp a hf hm
+#print axioms CAL1_T_8_4
+
+theorem CAL1_P_8_9 (f : ℝ → ℝ) (D : Set ℝ) (a : ℝ)
+    (hf : ContinuousWithinAt f D a) (hp : 0<f a) :
+    ∃ δ > 0, ∀ x∈D, |x-a|<δ → 0<f x := by
+  obtain ⟨δ,hδ,hh⟩ := Metric.continuousWithinAt_iff.mp hf (f a/2) (by linarith)
+  refine ⟨δ,hδ,?_⟩
+  intro x hx hxa
+  have h := hh hx (by simpa [Real.dist_eq] using hxa)
+  rw [Real.dist_eq,abs_lt] at h
+  linarith
+#print axioms CAL1_P_8_9
+
+theorem CAL1_T_9_1 (f : ℝ → ℝ) (a b : ℝ) (hab : a≤b)
+    (hf : ContinuousOn f (Icc a b)) :
+    ∃ u∈Icc a b, ∃ v∈Icc a b, ∀ x∈Icc a b, f u≤f x ∧ f x≤f v := by
+  have hn : (Icc a b).Nonempty := ⟨a,le_rfl,hab⟩
+  obtain ⟨u,hu,hmin⟩ := isCompact_Icc.exists_isMinOn hn hf
+  obtain ⟨v,hv,hmax⟩ := isCompact_Icc.exists_isMaxOn hn hf
+  exact ⟨u,hu,v,hv,fun x hx=>⟨hmin hx,hmax hx⟩⟩
+#print axioms CAL1_T_9_1
+
+theorem CAL1_T_9_2 (f : ℝ → ℝ) (a b c : ℝ) (hab : a≤b)
+    (hf : ContinuousOn f (Icc a b))
+    (hc : c ∈ uIcc (f a) (f b)) :
+    ∃ x∈Icc a b, f x=c := by
+  rcases le_total (f a) (f b) with h|h
+  · rw [uIcc_of_le h] at hc
+    exact intermediate_value_Icc hab hf hc
+  · rw [uIcc_of_ge h] at hc
+    first | exact intermediate_value_Icc' hab hf hc | exact?
+#print axioms CAL1_T_9_2
+
+theorem CAL1_C_9_3 (f : ℝ → ℝ) (I : Set ℝ)
+    (hi : OrdConnected I) (hf : ContinuousOn f I) :
+    OrdConnected (f '' I) ∧
+    (∀ a b : ℝ, a≤b → I=Icc a b →
+      ∃ u∈I, ∃ v∈I, IsLeast (f '' I) (f u) ∧
+        IsGreatest (f '' I) (f v) ∧ f '' I=Icc (f u) (f v)) := by
+  have hconn : IsPreconnected I := hi.isPreconnected
+  have himage : IsPreconnected (f '' I) := hconn.image f hf
+  have ho : OrdConnected (f '' I) := himage.ordConnected
+  refine ⟨ho, ?_⟩
+  intro a b hab hI
+  subst I
+  obtain ⟨u,hu,v,hv,hminmax⟩ := CAL1_T_9_1 f a b hab hf
+  have hl : IsLeast (f '' Icc a b) (f u) := ⟨mem_image_of_mem f hu, by
+    rintro _ ⟨x,hx,rfl⟩; exact (hminmax x hx).1⟩
+  have hh : IsGreatest (f '' Icc a b) (f v) := ⟨mem_image_of_mem f hv, by
+    rintro _ ⟨x,hx,rfl⟩; exact (hminmax x hx).2⟩
+  refine ⟨u,hu,v,hv,hl,hh,Subset.antisymm ?_ (ho.out hl.1 hh.1)⟩
+  intro x hx
+  exact ⟨hl.2 hx,hh.2 hx⟩
+#print axioms CAL1_C_9_3
+
+theorem CAL1_T_10_5 (f : ℝ → ℝ) (a b : ℝ)
+    (hf : ContinuousOn f (Icc a b)) : UniformContinuousOn f (Icc a b) := by
+  exact isCompact_Icc.uniformContinuousOn_of_continuous hf
+#print axioms CAL1_T_10_5
+
+theorem CAL1_P_10_7 (f : ℝ → ℝ) (D : Set ℝ)
+    (hf : UniformContinuousOn f D) (u : ℕ → ℝ) (hu : ∀ n, u n∈D)
+    (hc : CauchySeq u) : CauchySeq (f ∘ u) := by
+  rw [Metric.cauchySeq_iff] at hc ⊢
+  intro ε he
+  obtain ⟨δ,hδ,h⟩ := Metric.uniformContinuousOn_iff.mp hf ε he
+  obtain ⟨N,hN⟩ := hc δ hδ
+  exact ⟨N,fun m hm n hn=>h (hu m) (hu n) (hN m hm n hn)⟩
+#print axioms CAL1_P_10_7
+
+theorem CAL1_C_11_3 (f : ℝ → ℝ) (a A : ℝ)
+    (hf : HasDerivAt f A a) : ContinuousAt f a := hf.continuousAt
+#print axioms CAL1_C_11_3
+
+theorem CAL1_T_11_5 (f g : ℝ → ℝ) (a A B c : ℝ)
+    (hf : HasDerivAt f A a) (hg : HasDerivAt g B a) :
+    HasDerivAt (fun x=>f x+g x) (A+B) a ∧
+    HasDerivAt (fun x=>f x*g x) (A*g a+f a*B) a ∧
+    (g a≠0 → HasDerivAt (fun x=>f x/g x)
+      ((A*g a-f a*B)/(g a)^2) a) ∧
+    HasDerivAt (fun x=>c*f x) (c*A) a := by
+  exact ⟨hf.add hg,hf.mul hg,fun h=>hf.div hg h,hf.const_mul c⟩
+#print axioms CAL1_T_11_5
+
+theorem CAL1_T_11_6 (f g : ℝ → ℝ) (a A B : ℝ)
+    (hf : HasDerivAt f A a) (hg : HasDerivAt g B (f a)) :
+    HasDerivAt (g ∘ f) (B*A) a := by
+  exact hg.comp a hf
+#print axioms CAL1_T_11_6
+
+theorem CAL1_P_11_12 (x : ℝ) :
+    HasDerivAt Real.sin (Real.cos x) x ∧
+    HasDerivAt Real.cos (-Real.sin x) x := by
+  exact ⟨Real.hasDerivAt_sin x,Real.hasDerivAt_cos x⟩
+#print axioms CAL1_P_11_12
+
+theorem CAL1_P_12_2 (f : ℝ → ℝ) (a A : ℝ)
+    (hf : HasDerivAt f A a) (he : IsLocalMin f a ∨ IsLocalMax f a) :
+    A=0 := by
+  rcases he with h|h
+  · rw [← hf.deriv]; exact h.deriv_eq_zero
+  · rw [← hf.deriv]; exact h.deriv_eq_zero
+#print axioms CAL1_P_12_2
+
+theorem CAL1_T_12_3 (f : ℝ → ℝ) (a b : ℝ) (hab : a<b)
+    (hc : ContinuousOn f (Icc a b)) (hd : DifferentiableOn ℝ f (Ioo a b))
+    (he : f a=f b) : ∃ c∈Ioo a b, deriv f c=0 := by
+  first | exact exists_deriv_eq_zero hab hc he hd | exact?
+#print axioms CAL1_T_12_3
+
+theorem CAL1_T_12_4 (f : ℝ → ℝ) (a b : ℝ) (hab : a<b)
+    (hc : ContinuousOn f (Icc a b)) (hd : DifferentiableOn ℝ f (Ioo a b)) :
+    ∃ c∈Ioo a b, f b-f a=deriv f c*(b-a) := by
+  obtain ⟨c,hc',h⟩ := exists_deriv_eq_slope f hab hc hd
+  refine ⟨c,hc',?_⟩
+  have hn : b-a≠0 := sub_ne_zero.mpr (ne_of_gt hab)
+  first | field_simp [hn] at h ⊢; linarith | exact?
+#print axioms CAL1_T_12_4
+
+theorem CAL1_T_12_5 (f g : ℝ → ℝ) (a b : ℝ) (hab : a<b)
+    (hfc : ContinuousOn f (Icc a b)) (hgc : ContinuousOn g (Icc a b))
+    (hfd : DifferentiableOn ℝ f (Ioo a b)) (hgd : DifferentiableOn ℝ g (Ioo a b)) :
+    ∃ c∈Ioo a b, (f b-f a)*deriv g c=(g b-g a)*deriv f c := by
+  first
+  | exact exists_deriv_mul_eq_mul_deriv f g hab hfc hfd hgc hgd
+  | exact?
+#print axioms CAL1_T_12_5
+
+-- 12.6: interval Icc formulation follows from the arbitrary-interval
+-- result by restricting to each pair of endpoints.
+theorem CAL1_C_12_6 (f : ℝ → ℝ) (I : Set ℝ) (hI : OrdConnected I)
+    (hc : ContinuousOn f I) (hd : DifferentiableOn ℝ f (interior I)) :
+    ((∀ x∈interior I, 0≤deriv f x) → MonotoneOn f I) ∧
+    ((∀ x∈interior I, 0<deriv f x) → StrictMonoOn f I) ∧
+    ((∀ x∈interior I, deriv f x=0) → ∀ x∈I, ∀ y∈I, f x=f y) := by
+  have hcI : Convex ℝ I := hI.convex
+  have hmono (g : ℝ → ℝ) (hgc : ContinuousOn g I)
+      (hgd : DifferentiableOn ℝ g (interior I))
+      (hg : ∀ x∈interior I, 0≤deriv g x) : MonotoneOn g I := by
+    first | exact monotoneOn_of_deriv_nonneg hcI hgc hgd hg | exact?
+  refine ⟨hmono f hc hd,?_,?_⟩
+  · intro h
+    first | exact strictMonoOn_of_deriv_pos hcI hc hd h | exact?
+  · intro h x hx y hy
+    have h1 := hmono f hc hd (fun z hz => (h z hz).ge)
+    have h2 := hmono (-f) hc.neg hd.neg (fun z hz => by
+      simp [deriv.neg,h z hz])
+    rcases le_total x y with hxy|hyx
+    · have hp := h1 hx hy hxy
+      have hn := h2 hx hy hxy
+      change -f x ≤ -f y at hn
+      linarith
+    · have hp := h1 hy hx hyx
+      have hn := h2 hy hx hyx
+      change -f y ≤ -f x at hn
+      linarith
+#print axioms CAL1_C_12_6
+
+theorem CAL1_C_12_7 (f : ℝ → ℝ) (a b M : ℝ) (hab : a<b)
+    (hc : ContinuousOn f (Icc a b)) (hd : DifferentiableOn ℝ f (Ioo a b))
+    (hM : ∀ x∈Ioo a b, |deriv f x|≤M) :
+    |f b-f a|≤M*|b-a| := by
+  obtain ⟨x,hx,h⟩ := CAL1_T_12_4 f a b hab hc hd
+  rw [h,abs_mul]
+  exact mul_le_mul_of_nonneg_right (hM x hx) (abs_nonneg _)
+#print axioms CAL1_C_12_7
+
+theorem CAL1_C_14_3 (f T : ℝ → ℝ) (a x ξ M : ℝ) (n : ℕ)
+    (h : f x=T x+iteratedDeriv (n+1) f ξ / ((n+1).factorial:ℝ)*(x-a)^(n+1))
+    (hb : |iteratedDeriv (n+1) f ξ|≤M) :
+    |f x-T x|≤M/((n+1).factorial:ℝ)*|x-a|^(n+1) := by
+  have hfac : 0 < ((n+1).factorial:ℝ) := by positivity
+  rw [h,add_sub_cancel_left,abs_mul,abs_div,abs_of_pos hfac,abs_pow]
+  exact mul_le_mul_of_nonneg_right (div_le_div_of_nonneg_right hb hfac.le) (by positivity)
+#print axioms CAL1_C_14_3
+
+theorem CAL1_P_15_6 (e : ℕ → ℝ) (C : ℝ) (hc : 0<C)
+    (he : ∀ n, 0≤e n) (hstep : ∀ n, e (n+1) ≤ C*(e n)^2)
+    (hsmall : C*e 0<1) :
+    ∀ n, e n ≤ (C*e 0)^(2^n)/C := by
+  have h (n : ℕ) : C*e n ≤ (C*e 0)^(2^n) := by
+    induction n with
+    | zero => simp
+    | succ n ih =>
+      have hnn : 0≤C*e n := mul_nonneg hc.le (he n)
+      have hbase : 0≤(C*e 0)^(2^n) := by positivity
+      have hsq : (C*e n)^2 ≤ ((C*e 0)^(2^n))^2 := by
+        nlinarith [mul_nonneg (sub_nonneg.mpr ih) (add_nonneg hnn hbase)]
+      calc
+        C*e (n+1) ≤ C*(C*(e n)^2) := mul_le_mul_of_nonneg_left (hstep n) hc.le
+        _ = (C*e n)^2 := by ring
+        _ ≤ _ := hsq
+        _ = (C*e 0)^(2^(n+1)) := by rw [← pow_mul,pow_succ]
+  intro n
+  exact (le_div_iff₀ hc).2 (by simpa [mul_comm] using h n)
+#print axioms CAL1_P_15_6
+
+end Tokuron.CAL1

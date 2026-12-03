@@ -27,3 +27,14 @@ $LASTEXITCODE
 ```
 
 実行ログと終了コード、Leanバージョン、Mathlibコミットを保存する。失敗は定理の偽を直ちに意味しない。構文・API差、翻訳、証明の不足、原文の誤りを分類する。
+
+## 科目単位の検証（CAL1-001）
+
+微分積分学Ⅰの定理・命題・系55件のうち42件のLean宣言を `CAL1.lean` に準備した（初回成功済みの1件を再収録）。うち14.3はTaylor剰余表示を仮定した誤差評価部分のみ。残る13件は検証台帳の `pending_items` に記録する。すべて未実行の候補コードであり、API・証明の修正が必要になる場合がある。各宣言の公理出力とエラーを個別に確認し、原文の仮定・結論と照合して判定する。Mathlibの定理利用は原文証明の検証とは区別する。自然数の添字は0始まりに移し替える。
+
+```powershell
+cd "$HOME\MathAI"
+Invoke-WebRequest -Uri "https://raw.githubusercontent.com/HaWkoods/tokuron/main/verification/CAL1.lean" -OutFile ".\TokuronCAL1.lean"
+lake env lean .\TokuronCAL1.lean 2>&1 | Tee-Object -FilePath .\TokuronCAL1.log
+$LASTEXITCODE
+```
