@@ -178,12 +178,74 @@
         "LIN1-T-8.5"
       ],
       "explicit_prior_ref_count": 22
+    },
+    {
+      "id": "TOP",
+      "title": "位相空間論",
+      "semester": 2,
+      "lectures": 15,
+      "source_blob_sha": "b89668ca57cb48a9d7ded63cad52ae31337671b1",
+      "path": "knowledge/TOP.json",
+      "counts": {
+        "定義": 28,
+        "例": 13,
+        "命題": 22,
+        "例題": 12,
+        "問": 30,
+        "定理": 26,
+        "系": 8
+      },
+      "total": 139,
+      "unresolved_explicit_refs": [],
+      "unnumbered": 0,
+      "without_proof": [],
+      "explicit_prior_knowledge_ids": [
+        "LIN1-D-12.1",
+        "LIN1-C-12.4",
+        "CAL1-T-9.1",
+        "SET-P-8.3",
+        "CAL1-C-2.6",
+        "SET-P-8.4",
+        "CAL1-T-8.3",
+        "SET-D-9.3",
+        "SET-T-9.6",
+        "LIN1-C-12.5",
+        "SET-A-13.2",
+        "SET-T-12.3",
+        "SET-C-12.4",
+        "CAL1-T-4.4",
+        "SET-D-15.7",
+        "SET-T-15.8",
+        "SET-T-15.9",
+        "SET-T-15.10",
+        "CAL1-T-6.2",
+        "CAL1-T-9.2",
+        "CAL1-C-12.7"
+      ],
+      "explicit_concurrent_example_ids": [
+        "LIN2-D-15.6",
+        "LIN2-P-15.7",
+        "CAL2-T-9.3",
+        "LIN2-D-1.1",
+        "LIN2-C-1.4",
+        "CAL2-T-7.5",
+        "CAL2-T-5.2"
+      ],
+      "concurrent_example_count": 5
     }
   ],
   "eligibility": {
     "earlier_semesters_only": true,
     "within_course_earlier_items_only": true,
     "unsolved_exercises_are_not_established": true,
-    "examples_not_general_theorems": true
+    "examples_not_general_theorems": true,
+    "concurrent_exception": {
+      "course_id": "TOP",
+      "allowed_course_ids": [
+        "CAL2",
+        "LIN2"
+      ],
+      "allowed_scope": "explicitly marked examples and worked examples only; never required for the general theory"
+    }
   }
 }
