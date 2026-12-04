@@ -3,7 +3,7 @@ import Mathlib
 set_option autoImplicit false
 namespace Tokuron.LIN1
 
--- LIN1-015: expanded verification candidates.
+-- LIN1-016: expanded verification candidates.
 section Field
 variable {K : Type*} [Field K]
 
@@ -634,6 +634,7 @@ variable {K : Type*} [Field K]
 variable {m n : Type*} [Fintype m] [Fintype n]
 
 -- The column-span version of the augmented-rank criterion.
+omit [Fintype m] in
 theorem solution_iff_column_span (A : Matrix m n K) (b : m → K) :
     (∃ x : n → K, A.mulVec x = b) ↔
       b ∈ Submodule.span K (Set.range A.col) := by
@@ -671,6 +672,7 @@ theorem solution_iff_augmented_rank (A : Matrix m n K) (b : m → K) :
     exact (Submodule.eq_of_le_of_finrank_le
       (Submodule.span_mono (Set.subset_insert b (Set.range A.col))) h.le).symm
 
+omit [Fintype m] in
 theorem matrix_rank_nullity (A : Matrix m n K) :
     A.rank + Module.finrank K (LinearMap.ker A.mulVecLin) =
       Fintype.card n := by
@@ -689,7 +691,7 @@ theorem invertible_matrix_volume_pushforward (A : Matrix n n ℝ)
       (MeasureTheory.volume : MeasureTheory.Measure (n → ℝ)) =
       ENNReal.ofReal (|A.det|⁻¹) •
         (MeasureTheory.volume : MeasureTheory.Measure (n → ℝ)) := by
-  exact Real.map_matrix_volume_pi_eq_smul_volume_pi h
+  simpa only [abs_inv] using Real.map_matrix_volume_pi_eq_smul_volume_pi h
 
 end VolumeScaling
 
@@ -792,5 +794,5 @@ end VolumeScaling
 #print axioms matrix_rank_nullity
 #print axioms invertible_matrix_volume_pushforward
 
-#eval IO.println "END LIN1-015"
+#eval IO.println "END LIN1-016"
 end Tokuron.LIN1
