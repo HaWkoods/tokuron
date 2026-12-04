@@ -3,7 +3,7 @@ import Mathlib
 set_option autoImplicit false
 namespace Tokuron.LIN1
 
--- LIN1-020: expanded verification candidates.
+-- LIN1-021: expanded verification candidates.
 section Field
 variable {K : Type*} [Field K]
 
@@ -883,6 +883,389 @@ theorem orthonormal_coefficient {ι : Type*} [Fintype ι]
 
 end ClosingInner
 
+
+/-
+The following RREF existence proof is adapted from atlas-lean:
+Copyright (c) Meta Platforms, Inc. and affiliates. All rights reserved.
+Source: https://github.com/facebookresearch/atlas-lean/blob/10422dadb5a404492a4946bf74dd6b1afd051669/MathlibExt/LinearAlgebra/Matrix/ReducedRowEchelon.lean
+Apache-2.0; see verification/licenses/atlas-lean-LICENSE.txt.
+Changes: extract existence portion only; place in local namespace; use existing import Mathlib.
+This is a coordinate-basis proof, not a formalization of the lecture's elimination algorithm.
+-/
+namespace RREFSource
+variable {K : Type*} [Field K]
+variable {m n : Type*} [Fintype m] [DecidableEq m] [LinearOrder m]
+  [Fintype n] [LinearOrder n]
+
+private noncomputable def rrefPivotColumns {V : Type*} [AddCommGroup V] [Module K V]
+    (v : n → V) : Finset n := by
+  classical
+  exact Finset.univ.filter fun j ↦ v j ∉ Submodule.span K (v '' Set.Iio j)
+
+private theorem mem_rrefPivotColumns_iff {V : Type*} [AddCommGroup V] [Module K V]
+    (v : n → V) (j : n) :
+    j ∈ rrefPivotColumns (K := K) v ↔ v j ∉ Submodule.span K (v '' Set.Iio j) := by
+  classical
+  simp [rrefPivotColumns]
+
+private theorem rref_mem_span_pivotColumns_le {V : Type*} [AddCommGroup V] [Module K V]
+    (v : n → V) (j : n) :
+    v j ∈ Submodule.span K
+      (v '' {k | k ∈ rrefPivotColumns (K := K) v ∧ k ≤ j}) := by
+  classical
+  refine wellFounded_lt.induction (C := fun j ↦
+    v j ∈ Submodule.span K
+      (v '' {k | k ∈ rrefPivotColumns (K := K) v ∧ k ≤ j})) j ?_
+  intro j ih
+  by_cases hj : j ∈ rrefPivotColumns (K := K) v
+  · exact Submodule.subset_span ⟨j, ⟨hj, le_rfl⟩, rfl⟩
+  · have hjspan : v j ∈ Submodule.span K (v '' Set.Iio j) := by
+      simpa only [mem_rrefPivotColumns_iff, not_not] using hj
+    refine (Submodule.span_le.2 ?_) hjspan
+    rintro _ ⟨k, hk, rfl⟩
+    refine Submodule.span_mono ?_ (ih k hk)
+    rintro _ ⟨p, ⟨hp, hpj⟩, rfl⟩
+    exact ⟨p, ⟨hp, hpj.trans hk.le⟩, rfl⟩
+
+private theorem rrefPivotColumns_linearIndepOn {V : Type*} [AddCommGroup V] [Module K V]
+    (v : n → V) : LinearIndepOn K v (rrefPivotColumns (K := K) v : Set n) := by
+  classical
+  let S := rrefPivotColumns (K := K) v
+  have h : ∀ t : Finset n, t ⊆ S → LinearIndepOn K v (t : Set n) := by
+    intro t
+    refine Finset.induction_on_max t ?_ ?_
+    · intro _
+      simp
+    · intro a s hmax ih hs
+      have hsa : s ⊆ S := fun _ hx ↦ hs (Finset.mem_insert_of_mem hx)
+      have ha : a ∈ S := hs (Finset.mem_insert_self a s)
+      have hnot : v a ∉ Submodule.span K (v '' (s : Set n)) := by
+        intro hva
+        apply (mem_rrefPivotColumns_iff v a).mp ha
+        refine Submodule.span_mono ?_ hva
+        rintro _ ⟨x, hx, rfl⟩
+        exact ⟨x, hmax x hx, rfl⟩
+      simpa only [Finset.coe_insert] using (ih hsa).insert hnot
+  exact h S fun _ ↦ id
+
+private theorem rref_sumExtend_inl {V ι : Type*} [AddCommGroup V] [Module K V]
+    {v : ι → V} (h : LinearIndependent K v) (i : ι) :
+    Module.Basis.sumExtend h (Sum.inl i) = v i := by
+  simp only [Module.Basis.sumExtend, Module.Basis.extend, Set.domRestrict_id, Equiv.trans_def,
+    Module.Basis.coe_reindex, Module.Basis.coe_mk, Function.comp_apply]
+  change ((Equiv.ofInjective v h.injective) i : V) = v i
+  rfl
+
+private theorem rrefPivotColumns_linearIndependent {V : Type*} [AddCommGroup V] [Module K V]
+    (v : n → V) :
+    LinearIndependent K (fun i : Fin (rrefPivotColumns (K := K) v).card ↦
+      v ↑((rrefPivotColumns (K := K) v).orderIsoOfFin rfl i)) := by
+  let S := rrefPivotColumns (K := K) v
+  have hS : LinearIndependent K (fun j : S ↦ v j) :=
+    (rrefPivotColumns_linearIndepOn v).linearIndependent_restrict
+  have h := hS.comp (S.orderIsoOfFin rfl) (S.orderIsoOfFin rfl).injective
+  change LinearIndependent K (fun i : Fin S.card ↦ v ↑(S.orderIsoOfFin rfl i)) at h
+  simpa only [S] using h
+
+omit [DecidableEq m] [LinearOrder m] in
+private theorem rrefPivotColumns_card_le (v : n → (m → K)) :
+    (rrefPivotColumns (K := K) v).card ≤ Fintype.card m := by
+  have h := (rrefPivotColumns_linearIndependent (K := K) v).fintype_card_le_finrank
+  simpa only [Fintype.card_fin, Module.finrank_fintype_fun_eq_card] using h
+
+omit [DecidableEq m] in
+private theorem rref_exists_aligned_basis (v : n → (m → K)) :
+    ∃ (hcard : (rrefPivotColumns (K := K) v).card ≤ Fintype.card m)
+      (b : Module.Basis m K (m → K)),
+      ∀ i : Fin (rrefPivotColumns (K := K) v).card,
+        b (Fintype.orderIsoFinOfCardEq m rfl (Fin.castLE hcard i)) =
+          v ↑((rrefPivotColumns (K := K) v).orderIsoOfFin rfl i) := by
+  classical
+  let S := rrefPivotColumns (K := K) v
+  let piv := fun i : Fin S.card ↦ v ↑(S.orderIsoOfFin rfl i)
+  have hli : LinearIndependent K piv := by
+    simpa only [S, piv] using rrefPivotColumns_linearIndependent (K := K) v
+  have hcard : S.card ≤ Fintype.card m := by
+    simpa only [S] using rrefPivotColumns_card_le (K := K) v
+  let rows := fun i : Fin S.card ↦
+    Fintype.orderIsoFinOfCardEq m rfl (Fin.castLE hcard i)
+  let b₀ := Module.Basis.sumExtend hli
+  let I := Fin S.card ⊕ Module.Basis.sumExtendIndex hli
+  let _ : Finite I := Module.Finite.finite_basis b₀
+  let _ : Fintype I := Fintype.ofFinite I
+  have hcardI : Fintype.card m = Fintype.card I := by
+    rw [← Module.finrank_fintype_fun_eq_card K, Module.finrank_eq_card_basis b₀]
+  let e₀ : m ≃ I := Fintype.equivOfCardEq hcardI
+  have hrows : Function.Injective rows :=
+    (Fintype.orderIsoFinOfCardEq m rfl).injective.comp (Fin.castLE_injective hcard)
+  obtain ⟨σ, hσ⟩ := Equiv.Perm.exists_extending_pair
+    (fun i ↦ e₀ (rows i)) (fun i : Fin S.card ↦ Sum.inl i)
+    (e₀.injective.comp hrows) Sum.inl_injective
+  let e : m ≃ I := e₀.trans σ
+  let b : Module.Basis m K (m → K) := b₀.reindex e.symm
+  refine ⟨hcard, b, ?_⟩
+  intro i
+  rw [Module.Basis.reindex_apply]
+  change b₀ (e (rows i)) = piv i
+  rw [show e (rows i) = Sum.inl i from hσ i]
+  exact rref_sumExtend_inl hli i
+
+omit [DecidableEq m] in
+private theorem rref_rows_strictMono {r : ℕ} (hcard : r ≤ Fintype.card m) :
+    StrictMono (fun i : Fin r ↦
+      Fintype.orderIsoFinOfCardEq m rfl (Fin.castLE hcard i)) :=
+  (Fintype.orderIsoFinOfCardEq m rfl).strictMono.comp (Fin.strictMono_castLE hcard)
+
+omit [DecidableEq m] in
+private theorem rref_exists_row_of_lt_active {r : ℕ} (hcard : r ≤ Fintype.card m)
+    {x : m} {i : Fin r}
+    (hxi : x < Fintype.orderIsoFinOfCardEq m rfl (Fin.castLE hcard i)) :
+    ∃ k : Fin r,
+      Fintype.orderIsoFinOfCardEq m rfl (Fin.castLE hcard k) = x ∧ k < i := by
+  let e := Fintype.orderIsoFinOfCardEq m rfl
+  have hq : e.symm x < Fin.castLE hcard i := by
+    simpa only [e, OrderIso.symm_apply_apply] using (e.symm.lt_iff_lt.mpr hxi)
+  have hqval : (e.symm x).val < i.val := hq
+  let k : Fin r := ⟨(e.symm x).val, hqval.trans i.isLt⟩
+  refine ⟨k, ?_, ?_⟩
+  · have hk : Fin.castLE hcard k = e.symm x := Fin.ext rfl
+    rw [hk, e.apply_symm_apply]
+  · exact hqval
+
+omit [DecidableEq m] in
+private theorem rref_coord_pivot (v : n → (m → K))
+    (hcard : (rrefPivotColumns (K := K) v).card ≤ Fintype.card m)
+    (b : Module.Basis m K (m → K))
+    (hb : ∀ i : Fin (rrefPivotColumns (K := K) v).card,
+      b (Fintype.orderIsoFinOfCardEq m rfl (Fin.castLE hcard i)) =
+        v ↑((rrefPivotColumns (K := K) v).orderIsoOfFin rfl i))
+    (i k : Fin (rrefPivotColumns (K := K) v).card) :
+    b.repr (v ↑((rrefPivotColumns (K := K) v).orderIsoOfFin rfl k))
+        (Fintype.orderIsoFinOfCardEq m rfl (Fin.castLE hcard i)) =
+      if i = k then 1 else 0 := by
+  rw [← hb k, b.repr_self]
+  simp [Finsupp.single_apply, (rref_rows_strictMono hcard).injective.eq_iff, eq_comm]
+
+omit [DecidableEq m] in
+private theorem rref_coord_eq_zero (v : n → (m → K))
+    (hcard : (rrefPivotColumns (K := K) v).card ≤ Fintype.card m)
+    (b : Module.Basis m K (m → K))
+    (hb : ∀ i : Fin (rrefPivotColumns (K := K) v).card,
+      b (Fintype.orderIsoFinOfCardEq m rfl (Fin.castLE hcard i)) =
+        v ↑((rrefPivotColumns (K := K) v).orderIsoOfFin rfl i))
+    (x : m) (j : n)
+    (hx : ∀ i : Fin (rrefPivotColumns (K := K) v).card,
+      (↑((rrefPivotColumns (K := K) v).orderIsoOfFin rfl i) : n) ≤ j →
+        x ≠ Fintype.orderIsoFinOfCardEq m rfl (Fin.castLE hcard i)) :
+    b.repr (v j) x = 0 := by
+  let S := rrefPivotColumns (K := K) v
+  rw [← b.coord_apply]
+  apply LinearMap.mem_ker.mp
+  refine (Submodule.span_le.2 ?_) (rref_mem_span_pivotColumns_le v j)
+  rintro _ ⟨p, ⟨hp, hpj⟩, rfl⟩
+  let i := (S.orderIsoOfFin rfl).symm ⟨p, hp⟩
+  have hip : (↑(S.orderIsoOfFin rfl i) : n) = p := by
+    simp [i]
+  have hpi : (↑(S.orderIsoOfFin rfl i) : n) ≤ j := hip.trans_le hpj
+  change b.coord x (v p) = 0
+  rw [← hip, ← hb i, b.coord_apply, b.repr_self]
+  simp [hx i hpi]
+
+omit [DecidableEq m] in
+private theorem rref_active_isLeadingEntry (v : n → (m → K))
+    (hcard : (rrefPivotColumns (K := K) v).card ≤ Fintype.card m)
+    (b : Module.Basis m K (m → K))
+    (hb : ∀ i : Fin (rrefPivotColumns (K := K) v).card,
+      b (Fintype.orderIsoFinOfCardEq m rfl (Fin.castLE hcard i)) =
+        v ↑((rrefPivotColumns (K := K) v).orderIsoOfFin rfl i))
+    (i : Fin (rrefPivotColumns (K := K) v).card) :
+    Matrix.IsLeadingEntry (fun x j ↦ b.repr (v j) x)
+      (Fintype.orderIsoFinOfCardEq m rfl (Fin.castLE hcard i))
+      ↑((rrefPivotColumns (K := K) v).orderIsoOfFin rfl i) := by
+  constructor
+  · intro j hj
+    apply rref_coord_eq_zero v hcard b hb
+    intro k hkj heq
+    have hik : i = k := (rref_rows_strictMono hcard).injective heq
+    subst k
+    exact (not_le_of_gt hj) hkj
+  · change b.repr (v ↑((rrefPivotColumns (K := K) v).orderIsoOfFin rfl i))
+        (Fintype.orderIsoFinOfCardEq m rfl (Fin.castLE hcard i)) ≠ 0
+    rw [rref_coord_pivot v hcard b hb i i]
+    simp
+
+omit [DecidableEq m] in
+private theorem rref_inactive_row_eq_zero (v : n → (m → K))
+    (hcard : (rrefPivotColumns (K := K) v).card ≤ Fintype.card m)
+    (b : Module.Basis m K (m → K))
+    (hb : ∀ i : Fin (rrefPivotColumns (K := K) v).card,
+      b (Fintype.orderIsoFinOfCardEq m rfl (Fin.castLE hcard i)) =
+        v ↑((rrefPivotColumns (K := K) v).orderIsoOfFin rfl i))
+    (x : m)
+    (hx : ¬ ∃ i : Fin (rrefPivotColumns (K := K) v).card,
+      Fintype.orderIsoFinOfCardEq m rfl (Fin.castLE hcard i) = x) :
+    (fun j ↦ b.repr (v j) x) = 0 := by
+  funext j
+  apply rref_coord_eq_zero v hcard b hb
+  intro i _ hxi
+  exact hx ⟨i, hxi.symm⟩
+
+omit [DecidableEq m] in
+private theorem rref_coordinates_isReducedRowEchelon (v : n → (m → K))
+    (hcard : (rrefPivotColumns (K := K) v).card ≤ Fintype.card m)
+    (b : Module.Basis m K (m → K))
+    (hb : ∀ i : Fin (rrefPivotColumns (K := K) v).card,
+      b (Fintype.orderIsoFinOfCardEq m rfl (Fin.castLE hcard i)) =
+        v ↑((rrefPivotColumns (K := K) v).orderIsoOfFin rfl i)) :
+    Matrix.IsReducedRowEchelon (fun i j ↦ b.repr (v j) i : Matrix m n K) := by
+  let S := rrefPivotColumns (K := K) v
+  let rows := fun i : Fin S.card ↦
+    Fintype.orderIsoFinOfCardEq m rfl (Fin.castLE hcard i)
+  let piv := fun i : Fin S.card ↦ (↑(S.orderIsoOfFin rfl i) : n)
+  let R := fun i j ↦ b.repr (v j) i
+  have hlead : ∀ i : Fin S.card, Matrix.IsLeadingEntry R (rows i) (piv i) := by
+    intro i
+    simpa only [R, rows, piv, S] using rref_active_isLeadingEntry v hcard b hb i
+  have hzero : ∀ x : m, (¬ ∃ i : Fin S.card, rows i = x) → R x = 0 := by
+    intro x hx
+    simpa only [R, rows, S] using rref_inactive_row_eq_zero v hcard b hb x hx
+  have hpiv : StrictMono piv := by
+    intro i k hik
+    exact (S.orderIsoOfFin rfl).strictMono hik
+  refine ⟨?_, ?_, ?_⟩
+  · intro i₁ i₂ hi j hz
+    by_cases hi₂ : ∃ k : Fin S.card, rows k = i₂
+    · obtain ⟨k, rfl⟩ := hi₂
+      by_cases hj : j < piv k
+      · exact (hlead k).1 j hj
+      · have hpj : piv k ≤ j := le_of_not_gt hj
+        obtain ⟨l, hlrow, hlk⟩ := rref_exists_row_of_lt_active hcard hi
+        have hlj : piv l < j := (hpiv hlk).trans_le hpj
+        have hz' : R i₁ (piv l) = 0 := hz (piv l) hlj
+        exfalso
+        apply (hlead l).2
+        have hlrow' : rows l = i₁ := by simpa only [rows, S] using hlrow
+        rw [hlrow']
+        exact hz'
+    · exact congrFun (hzero i₂ hi₂) j
+  · intro i c hc
+    by_cases hi : ∃ k : Fin S.card, rows k = i
+    · obtain ⟨k, rfl⟩ := hi
+      have hc' : Matrix.IsLeadingEntry R (rows k) c := hc
+      have hcpiv : c = piv k := hc'.unique (hlead k)
+      rw [hcpiv]
+      change b.repr (v ↑(S.orderIsoOfFin rfl k))
+          (Fintype.orderIsoFinOfCardEq m rfl (Fin.castLE hcard k)) = 1
+      rw [rref_coord_pivot v hcard b hb k k]
+      simp
+    · exact (hc.row_ne_zero (hzero i hi)).elim
+  · intro i₁ i₂ c hi hc
+    by_cases hi₂ : ∃ k : Fin S.card, rows k = i₂
+    · obtain ⟨k, rfl⟩ := hi₂
+      have hc' : Matrix.IsLeadingEntry R (rows k) c := hc
+      have hcpiv : c = piv k := hc'.unique (hlead k)
+      obtain ⟨l, hlrow, hlk⟩ := rref_exists_row_of_lt_active hcard hi
+      have hlrow' : rows l = i₁ := by simpa only [rows, S] using hlrow
+      rw [← hlrow', hcpiv]
+      change b.repr (v ↑(S.orderIsoOfFin rfl k))
+          (Fintype.orderIsoFinOfCardEq m rfl (Fin.castLE hcard l)) = 0
+      rw [rref_coord_pivot v hcard b hb l k]
+      simp [ne_of_lt hlk]
+    · exact (hc.row_ne_zero (hzero i₂ hi₂)).elim
+
+/--
+**Existence of the reduced row echelon form.** Let $K$ be a field, let $m$ and $n$ be finite
+linearly ordered sets, and let $A$ be an $m \times n$ matrix over $K$. Then there are an
+$m \times n$ matrix $R$ over $K$ in reduced row echelon form and an invertible $m \times m$
+matrix $P$ over $K$ with $R = PA$. In other words, $A$ is row-equivalent to a matrix in reduced
+row echelon form.
+
+Proves `Wanted` entry `exists_isReducedRowEchelon_rowEquivalent`.
+
+Proof: Choose pivot columns greedily (columns outside the span of the earlier ones), extend them
+to a basis of $K^m$ whose order matches the order of the rows, and take $R$ to be the coordinate
+matrix of the columns of $A$ in that basis and $P$ the matrix of the coordinate map.
+
+Sources: Mathlib `docs/undergrad.yaml`, Linear algebra / Matrices / row-reduced matrices;
+G. Strang, Introduction to Linear Algebra, 6th ed., Wellesley-Cambridge Press (2023),
+Section 2.2.
+-/
+theorem exists_isReducedRowEchelon_rowEquivalent
+    (A : Matrix m n K) :
+    ∃ (R : Matrix m n K) (P : Matrix m m K),
+      R.IsReducedRowEchelon ∧ IsUnit P ∧ R = P * A := by
+  classical
+  let v := A.col
+  obtain ⟨hcard, b, hb⟩ := rref_exists_aligned_basis (K := K) v
+  let R : Matrix m n K := fun i j ↦ b.repr (v j) i
+  let P : Matrix m m K := LinearMap.toMatrix' b.equivFun.toLinearMap
+  have hR : R.IsReducedRowEchelon := by
+    simpa only [R] using rref_coordinates_isReducedRowEchelon v hcard b hb
+  have hP : IsUnit P := LinearMap.isUnit_toMatrix'_iff.mpr ⟨
+    LinearMap.GeneralLinearGroup.ofLinearEquiv b.equivFun, rfl⟩
+  have hPA : R = P * A := by
+    ext i j
+    change b.repr (A.col j) i =
+      (LinearMap.toMatrix' b.equivFun.toLinearMap).mulVec (A.col j) i
+    rw [LinearMap.toMatrix'_mulVec]
+    rfl
+  exact ⟨R, P, hR, hP, hPA⟩
+
+
+end RREFSource
+
+section EchelonExistence
+variable {K : Type*} [Field K]
+
+theorem reduced_echelon_exists {m n : ℕ} (A : Matrix (Fin m) (Fin n) K) :
+    ∃ P : Matrix (Fin m) (Fin m) K,
+      IsUnit P ∧ (P * A).IsReducedRowEchelon := by
+  obtain ⟨R, P, hR, hP, hRA⟩ := RREFSource.exists_isReducedRowEchelon_rowEquivalent A
+  exact ⟨P, hP, hRA ▸ hR⟩
+
+theorem echelon_exists {m n : ℕ} (A : Matrix (Fin m) (Fin n) K) :
+    ∃ P : Matrix (Fin m) (Fin m) K,
+      IsUnit P ∧ (P * A).IsRowEchelon := by
+  obtain ⟨P, hP, hR⟩ := reduced_echelon_exists A
+  exact ⟨P, hP, hR.isRowEchelon⟩
+
+-- Every invertible matrix is a finite product of invertible diagonal matrices
+-- and transvections. A diagonal factor represents finitely many row scalings.
+theorem invertible_row_factorization {m : ℕ} (P : Matrix (Fin m) (Fin m) K)
+    (hP : IsUnit P) :
+    ∃ L : List (Matrix (Fin m) (Fin m) K),
+      L.prod = P ∧ ∀ E ∈ L,
+        (∃ d : Fin m → K, (∀ i, d i ≠ 0) ∧ E = Matrix.diagonal d) ∨
+          (∃ t : Matrix.TransvectionStruct (Fin m) K, E = t.toMatrix) := by
+  apply Matrix.diagonal_transvection_induction_of_det_ne_zero
+    (fun M => ∃ L : List (Matrix (Fin m) (Fin m) K),
+      L.prod = M ∧ ∀ E ∈ L,
+        (∃ d : Fin m → K, (∀ i, d i ≠ 0) ∧ E = Matrix.diagonal d) ∨
+          (∃ t : Matrix.TransvectionStruct (Fin m) K, E = t.toMatrix))
+    P ((nonzero_det_iff_unit P).mpr hP)
+  · intro d hd
+    refine ⟨[Matrix.diagonal d], by simp, ?_⟩
+    intro E hE
+    have he : E = Matrix.diagonal d := by simpa using hE
+    left
+    refine ⟨d, ?_, he⟩
+    rw [Matrix.det_diagonal, Finset.prod_ne_zero_iff] at hd
+    exact fun i => hd i (Finset.mem_univ i)
+  · intro t
+    refine ⟨[t.toMatrix], by simp, ?_⟩
+    intro E hE
+    exact Or.inr ⟨t, by simpa using hE⟩
+  · intro A B _ _ hA hB
+    obtain ⟨LA, hLA, ha⟩ := hA
+    obtain ⟨LB, hLB, hb⟩ := hB
+    refine ⟨LA ++ LB, by rw [List.prod_append, hLA, hLB], ?_⟩
+    intro E hE
+    rcases List.mem_append.mp hE with hE | hE
+    · exact ha E hE
+    · exact hb E hE
+
+end EchelonExistence
+
 #print axioms scalar_laws
 #print axioms matrix_assoc
 #print axioms matrix_distrib
@@ -1008,5 +1391,10 @@ end ClosingInner
 #print axioms orthogonal_family_independent
 #print axioms orthonormal_coefficient
 
-#eval IO.println "END LIN1-020"
+#print axioms RREFSource.exists_isReducedRowEchelon_rowEquivalent
+#print axioms reduced_echelon_exists
+#print axioms echelon_exists
+#print axioms invertible_row_factorization
+
+#eval IO.println "END LIN1-021"
 end Tokuron.LIN1
