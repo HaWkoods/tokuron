@@ -93,9 +93,9 @@ $u^2<2$ ならば $v\in S$ かつ $v>u$ となり矛盾する．また $u^2=2$ �
 \begin{problem} $\abs{x-a}\le r$ と $a-r\le x\le a+r$ の同値性を用いて，二つの閉区間 $[a-r,a+r]$ と $[b-s,b+s]$ ($r,s>0$) の共通部分が空でないための必要十分条件が $\abs{a-b}\le r+s$ であることを示せ．\end{problem}
 
 \lec{実数の連続性}\label{l2}
-\begin{df} $A\subset\R$ とする．任意の $a\in A$ に対して $a\le u$ となる $u$ を上界といい，$l\le a$ となる $l$ を下界という．上界（下界）が存在するとき上に（下に）有界という．両方を満たすとき有界という．上界の最小元を上限 $\sup A$，下界の最大元を下限 $\inf A$ と呼ぶ．$\sup A\in A$ のとき $\max A=\sup A$ と書く．最小元も同様である．\end{df}
+\begin{df} $A\subset\R$ とする．任意の $a\in A$ に対して $a\le u$ となる $u$ を上界といい，$l\le a$ となる $l$ を下界という．上界（下界）が存在するとき上に（下に）有界という．両方を満たすとき有界という．上界の集合が最小元をもつとき，その最小元を上限 $\sup A$，下界の集合が最大元をもつとき，その最大元を下限 $\inf A$ と呼ぶ．$\sup A\in A$ のとき $\max A=\sup A$ と書く．最小元も同様である．\end{df}
 \begin{ax}[上限公理]\label{supax} 空でない上に有界な実数の集合は上限をもつ．\end{ax}
-これは本講義で採用する実数の連続性の公理である．$\inf A=-\sup\{-a:a\in A\}$ であるから下限に関する主張も従う．
+これは本講義で採用する実数の連続性の公理である．以下，$\sqrt{0}=0$ と約束する．$\inf A=-\sup\{-a:a\in A\}$ であるから下限に関する主張も従う．
 \begin{pr}[上限の特徴づけ]\label{supchar} $A$ は空でなく上に有界とする．$s=\sup A$ であるための必要十分条件は，
 \[ (i)\ \forall a\in A,\ a\le s,\qquad (ii)\ \forall\varepsilon>0,\ \exists a\in A,\ s-\varepsilon<a \]
 である．\end{pr}
@@ -139,13 +139,13 @@ $s^2<c$ と仮定する．$0<h<\min\{1,(c-s^2)/(2s+1)\}$ ならば $(s+h)^2<c$ �
 \end{center}
 \begin{ex} $1/n\to0$．実際，$\varepsilon>0$ に対して $N>1/\varepsilon$ とすればよい（定理\ref{arch}）．一方 $(-1)^n$ は収束しない．もし $a$ に収束すれば十分大きい偶数と奇数について $\abs{1-a}<1/2$，$\abs{-1-a}<1/2$ となり三角不等式に反する．\end{ex}
 \begin{pr}[極限の一意性・有界性] 収束する数列の極限は一意であり，収束する数列は有界である．\end{pr}
-\begin{proof} $a_n\to a,b$ ならば任意の $\varepsilon>0$ に対し十分大きい $n$ について $\abs{a-b}\le\abs{a-a_n}+\abs{a_n-b}<\varepsilon$．よって $a=b$．また $\varepsilon=1$ に対応する $N$ 以降で $\abs{a_n}\le\abs a+1$ となるから，最初の有限個を含めて有界である．\end{proof}
+\begin{proof} $a_n\to a,b$ ならば任意の $\varepsilon>0$ に対し十分大きい $n$ について $\abs{a-b}\le\abs{a-a_n}+\abs{a_n-b}<\varepsilon$．よって $a=b$．また $\varepsilon=1$ に対応する $N$ 以降で $\abs{a_n}\le\abs a+1$ となるから，例えば $M=\abs a+1+\sum_{k=1}^{N-1}\abs{a_k}$ とすれば，すべての $n$ で $\abs{a_n}\le M$ である（空和は $0$ とする）．\end{proof}
 \begin{thm}[極限の演算法則]\label{limops} $a_n\to a,b_n\to b$ とする．
 \[a_n\pm b_n\to a\pm b,\quad a_nb_n\to ab,\quad \abs{a_n}\to\abs a.\]
 $b\ne0$ ならば十分大きい $n$ で $b_n\ne0$ となり $a_n/b_n\to a/b$．\end{thm}
 \begin{proof} 和は三角不等式と各収束条件に $\varepsilon/2$ を用いて従う．差も同様．積について $M\ge1$ を $\abs{a_n}$ と $\abs b$ の共通上界にとれば，
 \[\abs{a_nb_n-ab}\le M\abs{b_n-b}+M\abs{a_n-a}.\]
-十分大きい $n$ で右辺は任意の $\varepsilon$ 未満となる．絶対値は定理\ref{abs}より従う．$b\ne0$ ならば十分大きい $n$ で $\abs{b_n}\ge\abs b/2$．したがって
+十分大きい $n$ で右辺は任意の $\varepsilon$ 未満となる．絶対値は定理\ref{abs}より従う．$b\ne0$ ならば十分大きい $n$ で $\abs{b_n-b}<\abs b/2$ となり，逆三角不等式から $\abs{b_n}>\abs b/2>0$ である．したがって
 \[\left|\frac1{b_n}-\frac1b\right|\le\frac{2}{b^2}\abs{b_n-b}\to0.\]
 積の場合に帰着して商の法則を得る．\end{proof}
 \begin{thm}[順序と挟撃]\label{squeeze} $a_n\to a,b_n\to b$ かつ十分大きい $n$ で $a_n\le b_n$ ならば $a\le b$．また $a_n\le c_n\le b_n$ かつ $a_n,b_n\to a$ ならば $c_n\to a$．\end{thm}
@@ -205,7 +205,7 @@ $b\ne0$ ならば十分大きい $n$ で $b_n\ne0$ となり $a_n/b_n\to a/b$．
 よって $(a_{n_k})$ は $a$ に収束する．\end{proof}
 \begin{df} 数列 $(a_n)$ のある部分列の極限となる実数を，その数列の集積値という．\end{df}
 \begin{pr}\label{cluster} $a$ が $(a_n)$ の集積値であるための必要十分条件は，任意の $\varepsilon>0$ と $N\in\N$ に対し $n\ge N$ かつ $\abs{a_n-a}<\varepsilon$ となる $n$ が存在することである．\end{pr}
-\begin{proof} 必要性は部分列の収束から従う．十分性については $n_0=0$ とし，$\varepsilon=1/k,N=n_{k-1}+1$ を順に適用すればよい．\end{proof}
+\begin{proof} 必要性は部分列の収束から従う．十分性については $n_0=0$ とし，$\varepsilon=1/k,N=n_{k-1}+1$ を順に適用する．得られる添字は $n_k>n_{k-1}$ かつ $\abs{a_{n_k}-a}<1/k$ を満たすので，$a_{n_k}\to a$ である．\end{proof}
 \begin{thm}[有界数列の収束判定]\label{uniquecluster} 有界な数列が集積値をただ一つ $a$ もつならば，その数列は $a$ に収束する．\end{thm}
 \begin{proof} 収束しないと仮定すると，ある $\varepsilon>0$ に対して $\abs{a_n-a}\ge\varepsilon$ となる添字が無限個存在する．それらから部分列をつくり，定理\ref{bw}を適用すると収束部分列が得られる．その極限 $b$ は定理\ref{limops}, \ref{squeeze}より $\abs{b-a}\ge\varepsilon$ を満たす．$b$ はもとの数列の集積値であり，$b\ne a$ となるので矛盾．\end{proof}
 \begin{worked} $a_n=\cos(n\pi/2)+1/n$ の集積値をすべて求めよ．\end{worked}
@@ -240,7 +240,7 @@ $b\ne0$ ならば十分大きい $n$ で $b_n\ne0$ となり $a_n/b_n\to a/b$．
 \begin{thm}[上極限と下極限]\label{lims} 有界な数列の上極限は最大の集積値，下極限は最小の集積値である．特に，数列が収束するための必要十分条件は上極限と下極限が一致することである．\end{thm}
 \begin{proof} $U=\lim u_n,L=\lim l_n$ とする．$l_n\le a_n\le u_n$ であるから，集積値 $b$ を与える部分列 $a_{n_k}\to b$ に対して $l_{n_k}\le a_{n_k}\le u_{n_k}$ であり，定理\ref{squeeze}より $L\le b\le U$ となる．
 
-任意の $\varepsilon>0$ と $N\in\N$ をとる．十分大きい $n\ge N$ で $\abs{u_n-U}<\varepsilon$ となる．上限の特徴づけにより $k\ge n$ かつ $U-\varepsilon<a_k\le u_n<U+\varepsilon$ となる $k$ が存在する．命題\ref{cluster}より $U$ は集積値である．下限についても同様に，十分大きい $n\ge N$ に対し $L-\varepsilon<l_n\le a_k<L+\varepsilon$ となる $k\ge n$ を選べるから，$L$ は集積値である．
+任意の $\varepsilon>0$ と $N\in\N$ をとる．十分大きい $n\ge N$ で $\abs{u_n-U}<\varepsilon$ となる．$U-\varepsilon<u_n$ であるから，もしすべての $k\ge n$ で $a_k\le U-\varepsilon$ ならば $U-\varepsilon$ が尾部の値の集合の上界となり矛盾する．従って $k\ge n$ かつ $U-\varepsilon<a_k\le u_n<U+\varepsilon$ となる $k$ が存在する．命題\ref{cluster}より $U$ は集積値である．下限についても同様に，十分大きい $n\ge N$ に対し $L-\varepsilon<l_n\le a_k<L+\varepsilon$ となる $k\ge n$ を選べるから，$L$ は集積値である．
 
 $U=L$ ならば $l_n\le a_n\le u_n$ と挟撃の定理から収束する．逆に収束するならばすべての部分列の極限は同一であるから $U=L$ である．\end{proof}
 \begin{problem} $(a_n)$ がCauchy列ならば $u_n-l_n\to0$ であることを示し，定理\ref{lims}から定理\ref{cauchy}の別証明を与えよ．\end{problem}
@@ -275,8 +275,8 @@ $U=L$ ならば $l_n\le a_n\le u_n$ と挟撃の定理から収束する．逆�
 \begin{thm}[数列による特徴づけ]\label{seqlim} $a$ は $D$ の集積点とする．$\lim_{x\to a}f(x)=L$ と，$x_n\in D\setminus\{a\}$，$x_n\to a$ を満たすすべての数列について $f(x_n)\to L$ が成り立つことは同値である．\end{thm}
 \begin{proof} 極限の定義の $\delta$ に対し $x_n\to a$ を用いれば必要性が従う．逆に極限の条件が成り立たないなら，ある $\varepsilon_0>0$ について任意の $n$ に $0<\abs{x_n-a}<1/n$ かつ $\abs{f(x_n)-L}\ge\varepsilon_0$ となる $x_n\in D$ を選べる．これは仮定に反する．\end{proof}
 \noindent\textbf{注．} ここでは第1回で仮定した可算選択公理を用いた．
-\begin{cor} 極限の一意性，和・積・商（分母の極限が非零の場合），順序・挟撃の法則は関数の極限についても成り立つ．\end{cor}
-\begin{proof} 定理\ref{seqlim}により定理\ref{limops}, \ref{squeeze}と数列の極限の一意性を適用すればよい．\end{proof}
+\begin{cor} $a$ を $D$ の集積点とする．$f,g:D\to\R$ の $a$ における極限をそれぞれ $A,B$ とする．極限は一意であり，和と積の極限はそれぞれ $A+B,AB$ である．$B\ne0$ ならば十分小さい穴あき近傍の $D$ 内で $g(x)\ne0$ となり，商の極限は $A/B$ である．そのような近傍で $f(x)\le g(x)$ ならば $A\le B$ であり，$A=B$ かつ $f(x)\le w(x)\le g(x)$ ならば $w:D\to\R$ の極限は $A$ である．\end{cor}
+\begin{proof} $a$ が集積点なので $D\setminus\{a\}$ 内の $a$ に収束する数列が存在する．定理\ref{seqlim}と数列の極限の一意性から関数の極限の一意性が従う．和・積は定理\ref{limops}による．$B\ne0$ の場合，極限の定義に $\varepsilon=\abs B/2$ を用いれば近傍内で $\abs{g(x)}>\abs B/2$ となり，商が定義される．商・順序・挟撃については，任意の $a$ に収束する数列の十分後の項が当該近傍に属することに注意し，定理\ref{limops}, \ref{squeeze}を適用する．\end{proof}
 \begin{df} $D$ において $x>a$ に制限した極限を右極限 $f(a+0)$，$x<a$ に制限した極限を左極限 $f(a-0)$ と呼ぶ（各側の集積点である場合）．両側から近づけるとき，両側の極限が存在し一致することは通常の極限の存在と同値である．\end{df}
 \begin{problem} $f(x)=x/\abs x$ ($x\ne0$) の $0$ における左右の極限を求めよ．$\lim_{x\to0}x\sin(1/x)$ を求めよ．\end{problem}
 \begin{problem} $\lim_{x\to a} f(x)=L\ne0$ ならば，十分小さい穴あき近傍で $f(x)$ は $L$ と同符号となることを示せ．\end{problem}
@@ -292,7 +292,7 @@ $U=L$ ならば $l_n\le a_n\le u_n$ と挟撃の定理から収束する．逆�
 が成り立つことをいう．すべての $a\in D$ で連続であるとき，$f$ は $D$ 上連続という．\end{df}
 $a$ が集積点であるとき，連続性は $\lim_{x\to a}f(x)=f(a)$ と同値である．ある $\delta>0$ に対し $D\cap(a-\delta,a+\delta)=\{a\}$ となる点（孤立点）では任意の関数が連続である．
 \begin{pr}[連続性の数列判定]\label{seqcont} $f$ が $a\in D$ で連続であるための必要十分条件は，$D$ の任意の数列 $x_n\to a$ に対し $f(x_n)\to f(a)$ となることである．\end{pr}
-\begin{proof} 定理\ref{seqlim}と同様に示す．今度は $x_n=a$ の場合も許される．\end{proof}
+\begin{proof} 連続性の定義から必要性が従う．逆に連続でなければ，ある $\varepsilon_0>0$ に対し各 $n$ について $x_n\in D$，$\abs{x_n-a}<1/n$，$\abs{f(x_n)-f(a)}\ge\varepsilon_0$ となる $x_n$ を選べる．これは数列判定の条件に反する．今度は $x_n=a$ の場合も許される．\end{proof}
 \begin{thm}[連続関数の演算]\label{contops} $f,g:D\to\R$ が $a\in D$ で連続ならば $f\pm g,fg,\abs f$ も $a$ で連続である．$g(a)\ne0$ ならば $g\ne0$ となる $a$ の近傍（$D$ 内）で $f/g$ が定義され，$a$ で連続である．\end{thm}
 \begin{proof} 命題\ref{seqcont}と定理\ref{limops}による．$g$ の非零性は $\varepsilon=\abs{g(a)}/2$ を連続性の定義に用いればよい．\end{proof}
 \begin{thm}[合成写像の連続性]\label{compcont} $f:D\to E$ が $a$ で連続，$g:E\to\R$ が $f(a)$ で連続ならば $g\circ f$ は $a$ で連続である．\end{thm}
@@ -355,7 +355,7 @@ Lipschitz連続な関数は一様連続である．逆は一般に成り立た�
 \begin{proof} 一様連続でないとすると，定理\ref{uni_seq}の証明のような数列 $(x_n),(y_n)$ が存在する．定理\ref{bw}により $x_{n_k}\to c\in[a,b]$ となる部分列を選ぶ．$\abs{x_{n_k}-y_{n_k}}\to0$ より $y_{n_k}\to c$．連続性から $f(x_{n_k})-f(y_{n_k})\to0$ となり矛盾する．\end{proof}
 \begin{worked} $x\mapsto x^2$ は $\R$ 上一様連続ではないことを示せ．\end{worked}
 \begin{sol} $x_n=n,y_n=n+1/n$ とすると $y_n-x_n\to0$ であるが，$y_n^2-x_n^2=2+1/n^2\to2$ である．定理\ref{uni_seq}による．\end{sol}
-\begin{pr} 一様連続な関数はCauchy列をCauchy列に移す．\end{pr}
+\begin{pr} 一様連続な関数 $f:D\to\R$ は $D$ 内のCauchy列 $(x_n)$ をCauchy列 $(f(x_n))$ に移す．\end{pr}
 \begin{proof} 任意の $\varepsilon>0$ に対し一様連続性の $\delta$ をとる．$\abs{x_m-x_n}<\delta$ が十分大きい $m,n$ に対して成り立つから，$\abs{f(x_m)-f(x_n)}<\varepsilon$ となる．\end{proof}
 \begin{worked} $f:(0,1)\to\R$ が一様連続ならば $[0,1]$ 上の連続関数に一意に延長できることを示せ．\end{worked}
 \begin{sol} $x_n=1/(n+1)$ とすればCauchy列であるから $(f(x_n))$ はCauchy列であり，定理\ref{cauchy}より極限 $L$ をもつ．$F(0)=L$ と定める．任意の $\varepsilon>0$ に対し一様連続性の $\delta$ を $\varepsilon/2$ についてとり，$0<x_n<\delta/2$ かつ $\abs{f(x_n)-L}<\varepsilon/2$ となる $n$ を固定する．$0<x<\delta/2$ なら $\abs{x-x_n}<\delta$ なので $\abs{f(x)-L}<\varepsilon$．従って $F$ は $0$ で連続である．$1$ においても同様に延長する．一意性は端点への極限の一意性による．\end{sol}
@@ -373,7 +373,7 @@ Lipschitz連続な関数は一様連続である．逆は一般に成り立た�
 が存在するとき $f$ は $a$ で微分可能という．$f'(a)$ を $a$ における微分係数という．$I$ の各点で微分可能なとき $x\mapsto f'(x)$ を導関数という．\end{df}
 \begin{pr}[一次近似]\label{linearapprox} $f$ が $a$ で微分可能で $f'(a)=A$ であることは，
 \[ f(a+h)=f(a)+Ah+h\eta(h),\qquad \lim_{h\to0}\eta(h)=0\]
-と表せることと同値である．\end{pr}
+と表せることと同値である．ここで等式は $h=0$ を含む十分小さい $\abs h$ に対して成り立ち，$\eta(0)=0$ と定めてよい．\end{pr}
 \begin{proof} $h\ne0$ について $\eta(h)=(f(a+h)-f(a))/h-A$ とおけば，定義から直ちに従う．逆に上の表示を $h$ で割れば差商は $A+\eta(h)$ となる．\end{proof}
 このように，微分可能性は関数の局所的な一次近似可能性を意味する．$h\eta(h)$ のような項を $o(h)$ とも書く．
 \begin{cor} 微分可能な関数はその点で連続である．\end{cor}
@@ -436,7 +436,7 @@ Lipschitz連続な関数は一様連続である．逆は一般に成り立た�
 \[(f(b)-f(a))g'(c)=(g(b)-g(a))f'(c)\]
 が成り立つ．\end{thm}
 \begin{proof} $F(x)=(f(b)-f(a))(g(x)-g(a))-(g(b)-g(a))(f(x)-f(a))$ にRolleの定理を適用する．\end{proof}
-\begin{cor}[単調性]\label{monodif} 区間 $I$ 上で微分可能な $f$ に対し，$f'\ge0$ なら $f$ は非減少，$f'>0$ なら狭義増加，$f'=0$ なら定数関数である（区間の端点は連続とする）．\end{cor}
+\begin{cor}[単調性]\label{monodif} 区間 $I$ 上で連続かつその内部で微分可能な $f$ に対し，内部のすべての点で $f'\ge0$ なら $f$ は非減少，$f'>0$ なら狭義増加，$f'=0$ なら $f$ は定数関数である．\end{cor}
 \begin{proof} 任意の $x<y$ について定理\ref{mvt}を $[x,y]$ に適用する．\end{proof}
 \begin{cor}[平均値評価]\label{mvbound} 区間上で連続かつ内部で微分可能な $f$ に対し $\abs{f'}\le M$ なら $\abs{f(x)-f(y)}\le M\abs{x-y}$ である．\end{cor}
 \begin{proof} $x<y$ ならば定理\ref{mvt}よりある $c\in(x,y)$ について $f(y)-f(x)=f'(c)(y-x)$ となる．絶対値をとれば $\abs{f(y)-f(x)}\le M\abs{y-x}$ を得る．$y<x$ の場合は $x,y$ を交換し，$x=y$ の場合は両辺が零である．\end{proof}
@@ -458,7 +458,7 @@ Lipschitz連続な関数は一様連続である．逆は一般に成り立た�
 \begin{proof} 端点の値と等しい場合は明らかなので $f'(a)<\lambda<f'(b)$ と仮定する．$g(x)=f(x)-\lambda x$ とおけば $g'(a)<0<g'(b)$．従って十分小さい $h>0$ について $g(a+h)<g(a)$，$g(b-h)<g(b)$ である（差商の符号を見る）．
 
 $g$ は連続だから定理\ref{evt}より $[a,b]$ 上で最小値をとる．両端点では最小値をとらないので，最小値をとる点 $c$ は内点である．命題\ref{fermat}より $g'(c)=0$，従って $f'(c)=\lambda$．$f'(a)>\lambda>f'(b)$ の場合は $-f$ に帰着する．\end{proof}
-\begin{cor} 微分可能な関数の導関数は，左右の有限な極限が存在し，その値が異なるような不連続点をもたない．\end{cor}
+\begin{cor} 開区間上で微分可能な関数 $f$ の導関数について，内点 $a$ で左右の有限な極限 $L_-,L_+$ が存在すれば $L_-=L_+$ である．\end{cor}
 \begin{proof} 左右の極限を $L_-<L_+$ と仮定する．$(L_-,L_+)$ 内で $f'(a)$ と異なる $\lambda$ をとる．十分近い左側では $f'<\lambda$，右側では $f'>\lambda$ となる．その二点の間でDarbouxの定理を適用すると $f'=\lambda$ となる点が存在するが，それは $a$ でも左右の点でもあり得ない．逆の大小関係も同様．\end{proof}
 \begin{thm}[L'Hôpitalの定理（有限点の $0/0$ 型）]\label{lh} $\delta_0>0$ とし，$f,g$ は $(a-\delta_0,a+\delta_0)$ 上で連続，$a$ を除いて微分可能とする．$f(a)=g(a)=0$，$0<\abs{x-a}<\delta_0$ で $g'(x)\ne0$ と仮定する．$\lim_{x\to a} f'(x)/g'(x)=L\in\R$ ならば，$0<\abs{x-a}<\delta_0$ で $g(x)\ne0$ となり，
 \[\lim_{x\to a}\frac{f(x)}{g(x)}=L.\]
@@ -477,10 +477,10 @@ $g$ は連続だから定理\ref{evt}より $[a,b]$ 上で最小値をとる．�
 \begin{sol} $f'$ が異なる二つの値をとるならば，その間に無理数が存在する（第\ref{l8}回の例題）．Darbouxの定理から $f'$ はその無理数を値としてとるので矛盾．従って $f'$ は定数 $c$ であり，$f(x)-cx$ の導関数は零である．系\ref{monodif}より $f(x)=cx+d$ と表される．\end{sol}
 
 \lec{Taylorの定理}\label{l14}
-\begin{df} $f^{(0)}=f$ とし，$f^{(k)}$ が微分可能なときその導関数を $f^{(k+1)}$ と書く．$f^{(n)}$ まで存在し連続である関数を $C^n$ 級という．$a$ で $n$ 階まで微分可能な関数のTaylor多項式を
+\begin{df} $f^{(0)}=f$ とし，$f^{(k)}$ が微分可能なときその導関数を $f^{(k+1)}$ と書く．$0\le k\le n$ のすべての $k$ について $f^{(k)}$ が存在し連続である関数を $C^n$ 級という（$C^0$ 級は連続を意味する）．$a$ で $n$ 階まで微分可能な関数のTaylor多項式を
 \[ T_n(x;a)=\sum_{k=0}^n\frac{f^{(k)}(a)}{k!}(x-a)^k\qquad(0!=1)\]
 と定める．\end{df}
-\begin{thm}[Taylorの定理（Lagrange剰余項）]\label{taylor} $f$ は $a$ と $x$ を含む開区間で $C^n$ 級であり，その区間で $n+1$ 階微分可能とする．$x\ne a$ ならば $a$ と $x$ の間のある点 $\xi$ について
+\begin{thm}[Taylorの定理（Lagrange剰余項）]\label{taylor} $f$ は $a$ と $x$ を含む開区間で $C^n$ 級であり，その区間で $n+1$ 階微分可能とする．$x\ne a$ ならば $\min\{a,x\}<\xi<\max\{a,x\}$ を満たすある点 $\xi$ について
 \[ f(x)=\sum_{k=0}^n\frac{f^{(k)}(a)}{k!}(x-a)^k+\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-a)^{n+1}\]
 が成り立つ．\end{thm}
 \begin{proof} $R=f(x)-T_n(x;a)$，$A=R/(x-a)^{n+1}$ とおく．関数
@@ -533,7 +533,7 @@ $x_{n+1}$ は点 $(x_n,f(x_n))$ における接線と $x$ 軸との交点の横�
 \fill (2,0) circle(1.6pt) node[below]{$\alpha$};\fill (2.9,0) circle(1.6pt) node[below]{$x_{n+1}$};
 \end{tikzpicture}
 \end{center}
-\begin{thm}[Newton法の局所二次収束]\label{newton} $f$ は零点 $\alpha$ の近傍で $C^2$ 級であり，$f(\alpha)=0,f'(\alpha)\ne0$ とする．このときある $r>0,C>0$ が存在し，$\abs{x_0-\alpha}\le r$ ならNewton反復はすべて定義されて $\alpha$ に収束する．さらに
+\begin{thm}[Newton法の局所二次収束]\label{newton} $I$ を開区間とし，$f:I\to\R$ は $C^2$ 級，$\alpha\in I$，$f(\alpha)=0,f'(\alpha)\ne0$ とする．このときある $r>0,C>0$ が存在し，$\abs{x_0-\alpha}\le r$ ならばすべての $n\ge0$ について $x_n\in I$，$f'(x_n)\ne0$ となり，Newton反復は $\alpha$ に収束する．さらに
 \[\abs{x_{n+1}-\alpha}\le C\abs{x_n-\alpha}^2\]
 が成り立つ．\end{thm}
 \begin{proof} $m=\abs{f'(\alpha)}/2>0$，$M=\abs{f''(\alpha)}+1>0$ とする．$f',f''$ の連続性により，ある $r_0>0$ に対して閉区間 $J=[\alpha-r_0,\alpha+r_0]$ は $f$ が $C^2$ 級である近傍に含まれ，その上で
@@ -555,10 +555,10 @@ $x_0=1$ から始めると $x_1=3/2$，$x_2=17/12$，$x_3=577/408$ となる．$
 \begin{problem} $f(x)=x^2$ にNewton法を適用すると $x_n\ne0$ に対して $x_{n+1}=x_n/2$ となる．この収束が二次収束でないことを示し，単根の仮定 $f'(\alpha)\ne0$ の意味を考えよ．\end{problem}
 
 
-\begin{pr}[二次収束の誤差評価] 定理\ref{newton}の仮定と記号のもとで $e_n=\abs{x_n-\alpha}$ とすると，$Ce_0<1$ の場合
+\begin{pr}[二次収束の誤差評価] $C>0$，$e_n\ge0$ ($n=0,1,\ldots$) とし，すべての $n\ge0$ に対して $e_{n+1}\le Ce_n^2$ とする．$Ce_0<1$ ならばすべての $n\ge0$ について
 \[e_n\le\frac{(Ce_0)^{2^n}}{C}\]
 が成り立つ．\end{pr}
-\begin{proof} $Ce_{n+1}\le (Ce_n)^2$ である．帰納法より $Ce_n\le(Ce_0)^{2^n}$ となる．\end{proof}
+\begin{proof} $0\le Ce_{n+1}\le (Ce_n)^2$ である．$n=0$ では等号が成り立ち，$Ce_n\le(Ce_0)^{2^n}$ を仮定すると非負数の二乗の単調性より $Ce_{n+1}\le(Ce_0)^{2^{n+1}}$ である．帰納法と $C>0$ によって結論を得る．定理\ref{newton}の誤差 $e_n=\abs{x_n-\alpha}$ に適用できる．\end{proof}
 区間二分法の誤差評価は反復回数に対して等比的に減少する．これに対しNewton法では，単根近傍において誤差が反復のたびにほぼ二乗される．ただし大域的な収束が保証されるわけではないため，まず区間二分法で零点を絞り込んでからNewton法を適用することが考えられる．
 
 \Needspace{10\baselineskip}

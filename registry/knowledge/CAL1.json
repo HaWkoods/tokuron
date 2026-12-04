@@ -4,7 +4,7 @@
   "course_title": "微分積分学Ⅰ",
   "semester": 1,
   "source_path": "lectures/CAL1/main.tex",
-  "source_blob_sha": "b369684b76303361d877510bf06bf263a1c77a98",
+  "source_blob_sha": "a2758fd34317aa4c816384fa1e6c7f6d8b3d3eb2",
   "numbering": "lecture.shared_statement_counter",
   "lectures": [
     {
@@ -627,7 +627,7 @@
       "title": "上界・下界・有界性・上限・下限・最大最小元",
       "title_origin": "indexer",
       "status": "defined",
-      "statement_tex": "$A\\subset\\R$ とする．任意の $a\\in A$ に対して $a\\le u$ となる $u$ を上界といい，$l\\le a$ となる $l$ を下界という．上界（下界）が存在するとき上に（下に）有界という．両方を満たすとき有界という．上界の最小元を上限 $\\sup A$，下界の最大元を下限 $\\inf A$ と呼ぶ．$\\sup A\\in A$ のとき $\\max A=\\sup A$ と書く．最小元も同様である．",
+      "statement_tex": "$A\\subset\\R$ とする．任意の $a\\in A$ に対して $a\\le u$ となる $u$ を上界といい，$l\\le a$ となる $l$ を下界という．上界（下界）が存在するとき上に（下に）有界という．両方を満たすとき有界という．上界の集合が最小元をもつとき，その最小元を上限 $\\sup A$，下界の集合が最大元をもつとき，その最大元を下限 $\\inf A$ と呼ぶ．$\\sup A\\in A$ のとき $\\max A=\\sup A$ と書く．最小元も同様である．",
       "tex_labels": [],
       "source": {
         "path": "lectures/CAL1/main.tex",
@@ -984,7 +984,7 @@
         "evidence_last_line": 142
       },
       "explicit_ref_labels": [],
-      "proof_or_solution_tex": "$a_n\\to a,b$ ならば任意の $\\varepsilon>0$ に対し十分大きい $n$ について $\\abs{a-b}\\le\\abs{a-a_n}+\\abs{a_n-b}<\\varepsilon$．よって $a=b$．また $\\varepsilon=1$ に対応する $N$ 以降で $\\abs{a_n}\\le\\abs a+1$ となるから，最初の有限個を含めて有界である．",
+      "proof_or_solution_tex": "$a_n\\to a,b$ ならば任意の $\\varepsilon>0$ に対し十分大きい $n$ について $\\abs{a-b}\\le\\abs{a-a_n}+\\abs{a_n-b}<\\varepsilon$．よって $a=b$．また $\\varepsilon=1$ に対応する $N$ 以降で $\\abs{a_n}\\le\\abs a+1$ となるから，例えば $M=\\abs a+1+\\sum_{k=1}^{N-1}\\abs{a_k}$ とすれば，すべての $n$ で $\\abs{a_n}\\le M$ である（空和は $0$ とする）．",
       "explicit_refs": []
     },
     {
@@ -1011,7 +1011,7 @@
       "explicit_ref_labels": [
         "abs"
       ],
-      "proof_or_solution_tex": "和は三角不等式と各収束条件に $\\varepsilon/2$ を用いて従う．差も同様．積について $M\\ge1$ を $\\abs{a_n}$ と $\\abs b$ の共通上界にとれば，\n\\[\\abs{a_nb_n-ab}\\le M\\abs{b_n-b}+M\\abs{a_n-a}.\\]\n十分大きい $n$ で右辺は任意の $\\varepsilon$ 未満となる．絶対値は定理\\ref{abs}より従う．$b\\ne0$ ならば十分大きい $n$ で $\\abs{b_n}\\ge\\abs b/2$．したがって\n\\[\\left|\\frac1{b_n}-\\frac1b\\right|\\le\\frac{2}{b^2}\\abs{b_n-b}\\to0.\\]\n積の場合に帰着して商の法則を得る．",
+      "proof_or_solution_tex": "和は三角不等式と各収束条件に $\\varepsilon/2$ を用いて従う．差も同様．積について $M\\ge1$ を $\\abs{a_n}$ と $\\abs b$ の共通上界にとれば，\n\\[\\abs{a_nb_n-ab}\\le M\\abs{b_n-b}+M\\abs{a_n-a}.\\]\n十分大きい $n$ で右辺は任意の $\\varepsilon$ 未満となる．絶対値は定理\\ref{abs}より従う．$b\\ne0$ ならば十分大きい $n$ で $\\abs{b_n-b}<\\abs b/2$ となり，逆三角不等式から $\\abs{b_n}>\\abs b/2>0$ である．したがって\n\\[\\left|\\frac1{b_n}-\\frac1b\\right|\\le\\frac{2}{b^2}\\abs{b_n-b}\\to0.\\]\n積の場合に帰着して商の法則を得る．",
       "explicit_refs": [
         {
           "label": "abs",
@@ -1508,7 +1508,7 @@
         "evidence_last_line": 208
       },
       "explicit_ref_labels": [],
-      "proof_or_solution_tex": "必要性は部分列の収束から従う．十分性については $n_0=0$ とし，$\\varepsilon=1/k,N=n_{k-1}+1$ を順に適用すればよい．",
+      "proof_or_solution_tex": "必要性は部分列の収束から従う．十分性については $n_0=0$ とし，$\\varepsilon=1/k,N=n_{k-1}+1$ を順に適用する．得られる添字は $n_k>n_{k-1}$ かつ $\\abs{a_{n_k}-a}<1/k$ を満たすので，$a_{n_k}\\to a$ である．",
       "explicit_refs": []
     },
     {
@@ -1784,7 +1784,7 @@
         "squeeze",
         "cluster"
       ],
-      "proof_or_solution_tex": "$U=\\lim u_n,L=\\lim l_n$ とする．$l_n\\le a_n\\le u_n$ であるから，集積値 $b$ を与える部分列 $a_{n_k}\\to b$ に対して $l_{n_k}\\le a_{n_k}\\le u_{n_k}$ であり，定理\\ref{squeeze}より $L\\le b\\le U$ となる．\n\n任意の $\\varepsilon>0$ と $N\\in\\N$ をとる．十分大きい $n\\ge N$ で $\\abs{u_n-U}<\\varepsilon$ となる．上限の特徴づけにより $k\\ge n$ かつ $U-\\varepsilon<a_k\\le u_n<U+\\varepsilon$ となる $k$ が存在する．命題\\ref{cluster}より $U$ は集積値である．下限についても同様に，十分大きい $n\\ge N$ に対し $L-\\varepsilon<l_n\\le a_k<L+\\varepsilon$ となる $k\\ge n$ を選べるから，$L$ は集積値である．\n\n$U=L$ ならば $l_n\\le a_n\\le u_n$ と挟撃の定理から収束する．逆に収束するならばすべての部分列の極限は同一であるから $U=L$ である．",
+      "proof_or_solution_tex": "$U=\\lim u_n,L=\\lim l_n$ とする．$l_n\\le a_n\\le u_n$ であるから，集積値 $b$ を与える部分列 $a_{n_k}\\to b$ に対して $l_{n_k}\\le a_{n_k}\\le u_{n_k}$ であり，定理\\ref{squeeze}より $L\\le b\\le U$ となる．\n\n任意の $\\varepsilon>0$ と $N\\in\\N$ をとる．十分大きい $n\\ge N$ で $\\abs{u_n-U}<\\varepsilon$ となる．$U-\\varepsilon<u_n$ であるから，もしすべての $k\\ge n$ で $a_k\\le U-\\varepsilon$ ならば $U-\\varepsilon$ が尾部の値の集合の上界となり矛盾する．従って $k\\ge n$ かつ $U-\\varepsilon<a_k\\le u_n<U+\\varepsilon$ となる $k$ が存在する．命題\\ref{cluster}より $U$ は集積値である．下限についても同様に，十分大きい $n\\ge N$ に対し $L-\\varepsilon<l_n\\le a_k<L+\\varepsilon$ となる $k\\ge n$ を選べるから，$L$ は集積値である．\n\n$U=L$ ならば $l_n\\le a_n\\le u_n$ と挟撃の定理から収束する．逆に収束するならばすべての部分列の極限は同一であるから $U=L$ である．",
       "explicit_refs": [
         {
           "label": "squeeze",
@@ -2007,7 +2007,7 @@
       "title": "関数の極限の演算法則",
       "title_origin": "indexer",
       "status": "proof_in_text",
-      "statement_tex": "極限の一意性，和・積・商（分母の極限が非零の場合），順序・挟撃の法則は関数の極限についても成り立つ．",
+      "statement_tex": "$a$ を $D$ の集積点とする．$f,g:D\\to\\R$ の $a$ における極限をそれぞれ $A,B$ とする．極限は一意であり，和と積の極限はそれぞれ $A+B,AB$ である．$B\\ne0$ ならば十分小さい穴あき近傍の $D$ 内で $g(x)\\ne0$ となり，商の極限は $A/B$ である．そのような近傍で $f(x)\\le g(x)$ ならば $A\\le B$ であり，$A=B$ かつ $f(x)\\le w(x)\\le g(x)$ ならば $w:D\\to\\R$ の極限は $A$ である．",
       "tex_labels": [],
       "source": {
         "path": "lectures/CAL1/main.tex",
@@ -2020,7 +2020,7 @@
         "limops",
         "squeeze"
       ],
-      "proof_or_solution_tex": "定理\\ref{seqlim}により定理\\ref{limops}, \\ref{squeeze}と数列の極限の一意性を適用すればよい．",
+      "proof_or_solution_tex": "$a$ が集積点なので $D\\setminus\\{a\\}$ 内の $a$ に収束する数列が存在する．定理\\ref{seqlim}と数列の極限の一意性から関数の極限の一意性が従う．和・積は定理\\ref{limops}による．$B\\ne0$ の場合，極限の定義に $\\varepsilon=\\abs B/2$ を用いれば近傍内で $\\abs{g(x)}>\\abs B/2$ となり，商が定義される．商・順序・挟撃については，任意の $a$ に収束する数列の十分後の項が当該近傍に属することに注意し，定理\\ref{limops}, \\ref{squeeze}を適用する．",
       "explicit_refs": [
         {
           "label": "seqlim",
@@ -2185,16 +2185,9 @@
         "last_line": 294,
         "evidence_last_line": 295
       },
-      "explicit_ref_labels": [
-        "seqlim"
-      ],
-      "proof_or_solution_tex": "定理\\ref{seqlim}と同様に示す．今度は $x_n=a$ の場合も許される．",
-      "explicit_refs": [
-        {
-          "label": "seqlim",
-          "target": "CAL1-T-7.4"
-        }
-      ]
+      "explicit_ref_labels": [],
+      "proof_or_solution_tex": "連続性の定義から必要性が従う．逆に連続でなければ，ある $\\varepsilon_0>0$ に対し各 $n$ について $x_n\\in D$，$\\abs{x_n-a}<1/n$，$\\abs{f(x_n)-f(a)}\\ge\\varepsilon_0$ となる $x_n$ を選べる．これは数列判定の条件に反する．今度は $x_n=a$ の場合も許される．",
+      "explicit_refs": []
     },
     {
       "id": "CAL1-T-8.3",
@@ -2827,7 +2820,7 @@
       "title": "一様連続写像によるCauchy列の保存",
       "title_origin": "indexer",
       "status": "proof_in_text",
-      "statement_tex": "一様連続な関数はCauchy列をCauchy列に移す．",
+      "statement_tex": "一様連続な関数 $f:D\\to\\R$ は $D$ 内のCauchy列 $(x_n)$ をCauchy列 $(f(x_n))$ に移す．",
       "tex_labels": [],
       "source": {
         "path": "lectures/CAL1/main.tex",
@@ -2945,7 +2938,7 @@
       "title": "一次近似",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$f$ が $a$ で微分可能で $f'(a)=A$ であることは，\n\\[ f(a+h)=f(a)+Ah+h\\eta(h),\\qquad \\lim_{h\\to0}\\eta(h)=0\\]\nと表せることと同値である．",
+      "statement_tex": "$f$ が $a$ で微分可能で $f'(a)=A$ であることは，\n\\[ f(a+h)=f(a)+Ah+h\\eta(h),\\qquad \\lim_{h\\to0}\\eta(h)=0\\]\nと表せることと同値である．ここで等式は $h=0$ を含む十分小さい $\\abs h$ に対して成り立ち，$\\eta(0)=0$ と定めてよい．",
       "tex_labels": [
         "linearapprox"
       ],
@@ -3378,7 +3371,7 @@
       "title": "単調性",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "区間 $I$ 上で微分可能な $f$ に対し，$f'\\ge0$ なら $f$ は非減少，$f'>0$ なら狭義増加，$f'=0$ なら定数関数である（区間の端点は連続とする）．",
+      "statement_tex": "区間 $I$ 上で連続かつその内部で微分可能な $f$ に対し，内部のすべての点で $f'\\ge0$ なら $f$ は非減少，$f'>0$ なら狭義増加，$f'=0$ なら $f$ は定数関数である．",
       "tex_labels": [
         "monodif"
       ],
@@ -3579,7 +3572,7 @@
       "title": "導関数の跳躍不連続の不存在",
       "title_origin": "indexer",
       "status": "proof_in_text",
-      "statement_tex": "微分可能な関数の導関数は，左右の有限な極限が存在し，その値が異なるような不連続点をもたない．",
+      "statement_tex": "開区間上で微分可能な関数 $f$ の導関数について，内点 $a$ で左右の有限な極限 $L_-,L_+$ が存在すれば $L_-=L_+$ である．",
       "tex_labels": [],
       "source": {
         "path": "lectures/CAL1/main.tex",
@@ -3730,7 +3723,7 @@
       "title": "高階導関数・C^n級・Taylor多項式",
       "title_origin": "indexer",
       "status": "defined",
-      "statement_tex": "$f^{(0)}=f$ とし，$f^{(k)}$ が微分可能なときその導関数を $f^{(k+1)}$ と書く．$f^{(n)}$ まで存在し連続である関数を $C^n$ 級という．$a$ で $n$ 階まで微分可能な関数のTaylor多項式を\n\\[ T_n(x;a)=\\sum_{k=0}^n\\frac{f^{(k)}(a)}{k!}(x-a)^k\\qquad(0!=1)\\]\nと定める．",
+      "statement_tex": "$f^{(0)}=f$ とし，$f^{(k)}$ が微分可能なときその導関数を $f^{(k+1)}$ と書く．$0\\le k\\le n$ のすべての $k$ について $f^{(k)}$ が存在し連続である関数を $C^n$ 級という（$C^0$ 級は連続を意味する）．$a$ で $n$ 階まで微分可能な関数のTaylor多項式を\n\\[ T_n(x;a)=\\sum_{k=0}^n\\frac{f^{(k)}(a)}{k!}(x-a)^k\\qquad(0!=1)\\]\nと定める．",
       "tex_labels": [],
       "source": {
         "path": "lectures/CAL1/main.tex",
@@ -3751,7 +3744,7 @@
       "title": "Taylorの定理（Lagrange剰余項）",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$f$ は $a$ と $x$ を含む開区間で $C^n$ 級であり，その区間で $n+1$ 階微分可能とする．$x\\ne a$ ならば $a$ と $x$ の間のある点 $\\xi$ について\n\\[ f(x)=\\sum_{k=0}^n\\frac{f^{(k)}(a)}{k!}(x-a)^k+\\frac{f^{(n+1)}(\\xi)}{(n+1)!}(x-a)^{n+1}\\]\nが成り立つ．",
+      "statement_tex": "$f$ は $a$ と $x$ を含む開区間で $C^n$ 級であり，その区間で $n+1$ 階微分可能とする．$x\\ne a$ ならば $\\min\\{a,x\\}<\\xi<\\max\\{a,x\\}$ を満たすある点 $\\xi$ について\n\\[ f(x)=\\sum_{k=0}^n\\frac{f^{(k)}(a)}{k!}(x-a)^k+\\frac{f^{(n+1)}(\\xi)}{(n+1)!}(x-a)^{n+1}\\]\nが成り立つ．",
       "tex_labels": [
         "taylor"
       ],
@@ -3956,7 +3949,7 @@
       "title": "Newton法の局所二次収束",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$f$ は零点 $\\alpha$ の近傍で $C^2$ 級であり，$f(\\alpha)=0,f'(\\alpha)\\ne0$ とする．このときある $r>0,C>0$ が存在し，$\\abs{x_0-\\alpha}\\le r$ ならNewton反復はすべて定義されて $\\alpha$ に収束する．さらに\n\\[\\abs{x_{n+1}-\\alpha}\\le C\\abs{x_n-\\alpha}^2\\]\nが成り立つ．",
+      "statement_tex": "$I$ を開区間とし，$f:I\\to\\R$ は $C^2$ 級，$\\alpha\\in I$，$f(\\alpha)=0,f'(\\alpha)\\ne0$ とする．このときある $r>0,C>0$ が存在し，$\\abs{x_0-\\alpha}\\le r$ ならばすべての $n\\ge0$ について $x_n\\in I$，$f'(x_n)\\ne0$ となり，Newton反復は $\\alpha$ に収束する．さらに\n\\[\\abs{x_{n+1}-\\alpha}\\le C\\abs{x_n-\\alpha}^2\\]\nが成り立つ．",
       "tex_labels": [
         "newton"
       ],
@@ -4060,7 +4053,7 @@
       "title": "二次収束の誤差評価",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "定理\\ref{newton}の仮定と記号のもとで $e_n=\\abs{x_n-\\alpha}$ とすると，$Ce_0<1$ の場合\n\\[e_n\\le\\frac{(Ce_0)^{2^n}}{C}\\]\nが成り立つ．",
+      "statement_tex": "$C>0$，$e_n\\ge0$ ($n=0,1,\\ldots$) とし，すべての $n\\ge0$ に対して $e_{n+1}\\le Ce_n^2$ とする．$Ce_0<1$ ならばすべての $n\\ge0$ について\n\\[e_n\\le\\frac{(Ce_0)^{2^n}}{C}\\]\nが成り立つ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/CAL1/main.tex",
@@ -4071,7 +4064,7 @@
       "explicit_ref_labels": [
         "newton"
       ],
-      "proof_or_solution_tex": "$Ce_{n+1}\\le (Ce_n)^2$ である．帰納法より $Ce_n\\le(Ce_0)^{2^n}$ となる．",
+      "proof_or_solution_tex": "$0\\le Ce_{n+1}\\le (Ce_n)^2$ である．$n=0$ では等号が成り立ち，$Ce_n\\le(Ce_0)^{2^n}$ を仮定すると非負数の二乗の単調性より $Ce_{n+1}\\le(Ce_0)^{2^{n+1}}$ である．帰納法と $C>0$ によって結論を得る．定理\\ref{newton}の誤差 $e_n=\\abs{x_n-\\alpha}$ に適用できる．",
       "explicit_refs": [
         {
           "label": "newton",
