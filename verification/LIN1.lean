@@ -3,7 +3,7 @@ import Mathlib
 set_option autoImplicit false
 namespace Tokuron.LIN1
 
--- LIN1-009: expanded verification candidates.
+-- LIN1-010: expanded verification candidates.
 section Field
 variable {K : Type*} [Field K]
 
@@ -315,5 +315,170 @@ theorem row_scale_preserves_equation (a b k : K) (hk : k ≠ 0) :
 
 end ElementaryOperations
 
-#eval IO.println "END LIN1-009"
+
+section FurtherLinear
+variable {K V W : Type*} [Field K] [AddCommGroup V] [Module K V]
+  [AddCommGroup W] [Module K W]
+
+theorem vector_zero_scalar (a : K) : a • (0 : V) = 0 := smul_zero a
+
+theorem vector_neg_one (v : V) : (-1 : K) • v = -v := neg_one_smul K v
+
+theorem vector_smul_zero_iff (a : K) (v : V) :
+    a • v = 0 ↔ a = 0 ∨ v = 0 := by
+  exact smul_eq_zero
+
+theorem spanning_card_bound {ι : Type*} [Fintype ι] [FiniteDimensional K V]
+    (w : ι → V) (hw : Submodule.span K (Set.range w) = ⊤) :
+    Module.finrank K V ≤ Fintype.card ι := by
+  exact?
+
+theorem exchange_card_bound {ι κ : Type*} [Fintype ι] [Fintype κ]
+    [FiniteDimensional K V] (v : ι → V) (w : κ → V)
+    (hv : LinearIndependent K v) (hw : Submodule.span K (Set.range w) = ⊤) :
+    Fintype.card ι ≤ Fintype.card κ :=
+  le_trans (independent_card_bound hv) (spanning_card_bound w hw)
+
+theorem basis_card_equality {ι κ : Type*} [Fintype ι] [Fintype κ]
+    (b : Module.Basis ι K V) (c : Module.Basis κ K V) :
+    Fintype.card ι = Fintype.card κ :=
+  (finite_basis_card b).symm.trans (finite_basis_card c)
+
+theorem subspace_equal_of_same_dim [FiniteDimensional K V] (U : Submodule K V)
+    (h : Module.finrank K U = Module.finrank K V) : U = ⊤ := by
+  exact?
+
+theorem map_finite_sum {ι : Type*} (s : Finset ι) (v : ι → V)
+    (T : V →ₗ[K] W) : T (∑ i ∈ s, v i) = ∑ i ∈ s, T (v i) := by
+  simp
+
+end FurtherLinear
+
+section Rectangular
+variable {K : Type*} [Field K]
+variable {m n : Type*} [Fintype m] [DecidableEq m] [Fintype n]
+
+theorem rectangular_row_operation (E : Matrix m m K) (A : Matrix m n K)
+    (hE : IsUnit E) (x : n → K) (b : m → K) :
+    (E * A).mulVec x = E.mulVec b ↔ A.mulVec x = b := by
+  rw [← Matrix.mulVec_mulVec]
+  constructor
+  · intro h
+    have hd : IsUnit E.det := by
+      rwa [← Matrix.isUnit_iff_isUnit_det]
+    have hi : E⁻¹ * E = 1 := Matrix.nonsing_inv_mul E hd
+    have hv (y : m → K) : E⁻¹.mulVec (E.mulVec y) = y := by
+      rw [Matrix.mulVec_mulVec, hi, Matrix.one_mulVec]
+    have hh := congrArg (fun y => E⁻¹.mulVec y) h
+    simpa only [hv] using hh
+  · intro h
+    rw [h]
+
+theorem swap_equations (a b c d : K) :
+    (a = b ∧ c = d) ↔ (c = d ∧ a = b) := and_comm
+
+end Rectangular
+
+section FurtherOrthogonality
+variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+
+theorem nearest_orthogonal_unique (x p u : V)
+    (h : @inner ℝ V _ (x-p) (p-u) = 0)
+    (heq : ‖x-p‖ = ‖x-u‖) : u = p := by
+  have he : x-p+(p-u)=x-u := by abel
+  have hh := pythagorean (x-p) (p-u) h
+  rw [he, ← heq] at hh
+  have hz : ‖p-u‖ = 0 := by nlinarith
+  exact (sub_eq_zero.mp (norm_eq_zero.mp hz)).symm
+
+theorem orthogonalization_step (x q : V) (hq : @inner ℝ V _ q q = 1) :
+    @inner ℝ V _ (x - (@inner ℝ V _ x q) • q) q = 0 := by
+  rw [inner_sub_left, real_inner_smul_left, hq, mul_one, sub_self]
+
+end FurtherOrthogonality
+
+section FurtherDeterminant
+variable {K : Type*} [Field K]
+variable {n : Type*} [Fintype n] [DecidableEq n]
+
+theorem det_inverse_formula (A B : Matrix n n K) (h : A*B=1) :
+    B.det = A.det⁻¹ := by
+  have hh : A.det * B.det = 1 := by rw [← Matrix.det_mul, h, Matrix.det_one]
+  have hn := determinant_inverse_nonzero A B h
+  apply (mul_left_cancel₀ hn)
+  rw [hh, mul_inv_cancel₀ hn]
+
+theorem cramer_adjugate_solution (A : Matrix n n K) (x b : n → K)
+    (h : A.mulVec x = b) :
+    A.adjugate.mulVec b = A.det • x := by
+  rw [← h, Matrix.mulVec_mulVec, Matrix.adjugate_mul]
+  simp
+
+end FurtherDeterminant
+
+#print axioms scalar_laws
+#print axioms matrix_assoc
+#print axioms matrix_distrib
+#print axioms transpose_product
+#print axioms inverse_unique
+#print axioms zero_smul_vector
+#print axioms kernel_injective
+#print axioms affine_solution
+#print axioms direct_decomposition_unique
+#print axioms rank_nullity
+#print axioms determinant_product
+#print axioms determinant_transpose
+#print axioms span_minimal
+#print axioms span_contains
+#print axioms independent_coordinates
+#print axioms linear_composition
+#print axioms map_surjective
+#print axioms basis_coordinates
+#print axioms finite_basis_card
+#print axioms sum_intersection_dimension
+#print axioms basis_map_unique
+#print axioms determinant_identity
+#print axioms determinant_inverse_nonzero
+#print axioms right_inverse_is_left_inverse
+#print axioms inner_cauchy_schwarz
+#print axioms norm_triangle
+#print axioms norm_reverse_triangle
+#print axioms independent_subfamily
+#print axioms subspace_dimension_bound
+#print axioms injective_dimension_bound
+#print axioms equal_dimension_injective_surjective
+#print axioms basis_map_exists
+#print axioms linear_map_space_dimension
+#print axioms det_zero_of_repeated_rows
+#print axioms adjugate_product
+#print axioms adjugate_product_other
+#print axioms det_diagonal
+#print axioms nonzero_det_iff_unit
+#print axioms pythagorean
+#print axioms nearest_orthogonal_point
+#print axioms independent_card_bound
+#print axioms independent_full_span
+#print axioms finite_basis_exists
+#print axioms subspace_complement
+#print axioms span_union_eq
+#print axioms independent_span_dimension
+#print axioms row_operation_preserves_solutions
+#print axioms row_add_preserves_equations
+#print axioms row_scale_preserves_equation
+#print axioms vector_zero_scalar
+#print axioms vector_neg_one
+#print axioms vector_smul_zero_iff
+#print axioms spanning_card_bound
+#print axioms exchange_card_bound
+#print axioms basis_card_equality
+#print axioms subspace_equal_of_same_dim
+#print axioms map_finite_sum
+#print axioms rectangular_row_operation
+#print axioms swap_equations
+#print axioms nearest_orthogonal_unique
+#print axioms orthogonalization_step
+#print axioms det_inverse_formula
+#print axioms cramer_adjugate_solution
+
+#eval IO.println "END LIN1-010"
 end Tokuron.LIN1
