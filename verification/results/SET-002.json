@@ -1,0 +1,44 @@
+{
+  "batch": "SET-002",
+  "source_commit": "d805adfbc4633d6dcabd52729ebb1110c7fc621f",
+  "source_blob_sha": "345daf56ec1a12b817d029af69340f2c74937b64",
+  "local_source_sha256": "BF7776DEEB516F37BA3BA092B1726E0CA3AAADC47692D1DA251D4B63FE735C01",
+  "log_sha256": "5e798febe4b9acbe5401ff76e0c91e66d46f57db25f6e14fdefa9197a0bc80f3",
+  "lean_version": "4.37.0-rc2",
+  "lean_commit": "97c12b4b3a30da846df0acb6ea9bedffa21428ea",
+  "mathlib_commit": "0c200c9b54fe785fbaeea52be8f47c60245788bc",
+  "exit_code": 1,
+  "counts": {
+    "planned": 121,
+    "reports": 119,
+    "errors": 39,
+    "warnings": 12,
+    "sorryAx": 8,
+    "missing_reports": 2,
+    "clean_axiom_reports": 111,
+    "initial_declarations_clean": 67
+  },
+  "sorryAx_declarations": [
+    "partition_recovered",
+    "countable_finite_or_denumerable",
+    "int_denumerable",
+    "rat_denumerable",
+    "specified_countable_union",
+    "infinite_iff_proper_equinumerous_subset",
+    "wellordering_statement",
+    "filter_finite_intersection"
+  ],
+  "missing_reports": [
+    "filter_extension",
+    "filter_dichotomy_ultrafilter"
+  ],
+  "additional_review_required": [
+    "schroeder_bernstein",
+    "choice_to_right_inverse",
+    "right_inverse_to_choice",
+    "choice_right_inverse_equiv",
+    "choice_wellorder_zorn_classical"
+  ],
+  "status": "execution_failed",
+  "note": "Clean axiom report is not sufficient if the declaration or its dependencies contain elaboration errors. Read actual uploaded log; local source hash reported by user but not independently matched."
+}
