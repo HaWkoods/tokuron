@@ -3,7 +3,7 @@ import Mathlib
 set_option autoImplicit false
 namespace Tokuron.LIN1
 
--- LIN1-019: expanded verification candidates.
+-- LIN1-020: expanded verification candidates.
 section Field
 variable {K : Type*} [Field K]
 
@@ -760,7 +760,7 @@ theorem independent_subfamily_of_span_dim {ι : Type*} [Fintype ι] (v : ι → 
       Function.Injective a ∧ LinearIndependent K (v ∘ a) := by
   classical
   obtain ⟨κ, a, ha, hsp, hli⟩ := exists_linearIndependent' K v
-  letI : Fintype κ := Fintype.ofInjective a ha
+  let : Fintype κ := Fintype.ofInjective a ha
   have hc : Module.finrank K (Submodule.span K (Set.range v)) = Fintype.card κ := by
     rw [← hsp]
     exact finrank_span_eq_card hli
@@ -807,6 +807,81 @@ theorem echelon_pivot_count {m n : ℕ} (A : Matrix (Fin m) (Fin n) K)
   exact h.rank_eq
 
 end EchelonRank
+
+
+section ClosingAlgebra
+variable {K : Type*} [Field K]
+
+theorem matrix_remaining_distrib {m n p : Type*} [Fintype n]
+    (A B : Matrix m n K) (C : Matrix n p K) :
+    (A+B)*C = A*C+B*C := Matrix.add_mul A B C
+
+theorem matrix_scalar_product {m n p : Type*} [Fintype n]
+    (a : K) (A : Matrix m n K) (B : Matrix n p K) :
+    (a • A)*B = a • (A*B) ∧ A*(a • B) = a • (A*B) :=
+  ⟨Matrix.smul_mul a A B, Matrix.mul_smul A a B⟩
+
+theorem matrix_identity_product {m n : Type*}
+    [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n]
+    (A : Matrix m n K) :
+    (1 : Matrix m m K)*A = A ∧ A*(1 : Matrix n n K) = A :=
+  ⟨Matrix.one_mul A, Matrix.mul_one A⟩
+
+theorem transpose_add_involution {m n : Type*} (A B : Matrix m n K) :
+    (A+B).transpose = A.transpose+B.transpose ∧ A.transpose.transpose=A := by
+  exact ⟨Matrix.transpose_add A B, Matrix.transpose_transpose A⟩
+
+theorem inverse_product {n : Type*} [Fintype n] [DecidableEq n]
+    (A B : Matrix n n K) : (A*B)⁻¹ = B⁻¹*A⁻¹ :=
+  Matrix.mul_inv_rev A B
+
+theorem line_parameter_injective {V : Type*} [AddCommGroup V] [Module K V]
+    (u v : V) (h : u ≠ v) : Function.Injective (fun t : K => u + t • (v-u)) := by
+  intro a b hab
+  have hab' : a • (v-u) = b • (v-u) := add_left_cancel hab
+  have hz : (a-b) • (v-u) = 0 := by rw [sub_smul, hab', sub_self]
+  exact sub_eq_zero.mp ((smul_eq_zero.mp hz).resolve_right (sub_ne_zero.mpr h.symm))
+
+theorem matrix_representation_rank {V W : Type*}
+    [AddCommGroup V] [Module K V] [AddCommGroup W] [Module K W]
+    {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ]
+    (b : Module.Basis ι K V) (c : Module.Basis κ K W)
+    (T : V →ₗ[K] W) :
+    (LinearMap.toMatrix b c T).rank = Module.finrank K (LinearMap.range T) := by
+  rw [Matrix.rank_eq_finrank_range_toLin _ c b, Matrix.toLin_toMatrix]
+
+theorem alternating_swap {V ι : Type*} [AddCommGroup V] [Module K V]
+    [DecidableEq ι] (D : V [⋀^ι]→ₗ[K] K) (v : ι → V)
+    (i j : ι) (h : i ≠ j) :
+    D (v ∘ Equiv.swap i j) = -D v := D.map_swap v h
+
+theorem determinant_leibniz {n : Type*} [Fintype n] [DecidableEq n]
+    (A : Matrix n n K) :
+    A.det = ∑ σ : Equiv.Perm n, Equiv.Perm.sign σ • ∏ j, A (σ j) j :=
+  Matrix.det_apply A
+
+end ClosingAlgebra
+
+section ClosingInner
+variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+
+theorem cauchy_schwarz_equality (x y : V) :
+    ‖@inner ℝ V _ x y‖ = ‖x‖ * ‖y‖ ↔
+      x = 0 ∨ ∃ a : ℝ, y = a • x :=
+  (norm_inner_eq_norm_tfae ℝ x y).out 1 3
+
+theorem orthogonal_family_independent {ι : Type*} (q : ι → V)
+    (hz : ∀ i, q i ≠ 0)
+    (ho : Pairwise (fun i j => @inner ℝ V _ (q i) (q j) = 0)) :
+    LinearIndependent ℝ q :=
+  linearIndependent_of_ne_zero_of_inner_eq_zero hz ho
+
+theorem orthonormal_coefficient {ι : Type*} [Fintype ι]
+    (q : ι → V) (hq : Orthonormal ℝ q) (a : ι → ℝ) (i : ι) :
+    @inner ℝ V _ (q i) (∑ j, a j • q j) = a i :=
+  hq.inner_right_fintype a i
+
+end ClosingInner
 
 #print axioms scalar_laws
 #print axioms matrix_assoc
@@ -920,5 +995,18 @@ end EchelonRank
 #print axioms exists_nonzero_minor_of_rank
 #print axioms echelon_pivot_count
 
-#eval IO.println "END LIN1-019"
+#print axioms matrix_remaining_distrib
+#print axioms matrix_scalar_product
+#print axioms matrix_identity_product
+#print axioms transpose_add_involution
+#print axioms inverse_product
+#print axioms line_parameter_injective
+#print axioms matrix_representation_rank
+#print axioms alternating_swap
+#print axioms determinant_leibniz
+#print axioms cauchy_schwarz_equality
+#print axioms orthogonal_family_independent
+#print axioms orthonormal_coefficient
+
+#eval IO.println "END LIN1-020"
 end Tokuron.LIN1
