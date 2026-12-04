@@ -548,7 +548,7 @@
       "path": "verification/CAL1.lean",
       "source_blob_sha": "1a169fb20f83111d358981efba341c529a65ed3a",
       "pdf_source_blob_sha": "e07598cd39056f2b1cba6652856bc9efa9d54cc2",
-      "status": "prepared_unrun",
+      "status": "lean_all_passed",
       "items": [
         "CAL1-P-1.3",
         "CAL1-P-1.5",
@@ -609,7 +609,12 @@
       "patched_items": [
         "CAL1-T-6.5"
       ],
-      "scope": "Only CAL1-T-6.5 proof modified to explicitly convert inequalities and tail membership. Replay required."
+      "scope": "55/55 declarations accepted by Lean according to uploaded complete log, no errors or sorryAx; manual statement review separate; original proof and curriculum dependency audit pending.",
+      "run_evidence": "verification/results/CAL1-007.json",
+      "statement_review": {
+        "verified_count": 48,
+        "scope_review_required_count": 7
+      }
     }
   ],
   "records": [
@@ -651,16 +656,21 @@
         "last_line": 54,
         "evidence_last_line": 55
       },
-      "status": "lean_passed_pending_statement_review",
+      "status": "statement_verified",
       "course_batch": "CAL1-007",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_P_1_3",
-      "course_batch_status": "replay_pending",
-      "verification_scope": "Candidate proof; run and statement correspondence review pending.",
+      "course_batch_status": "lean_passed",
+      "verification_scope": "Lean accepted formalized declaration; manual statement correspondence reviewed, with usual domain extensions and 0-based reindexing. Original printed proof not verified.",
       "previous_run": {
         "batch": "CAL1-006",
         "status": "lean_passed_pending_statement_review",
         "evidence": "verification/results/CAL1-006.json"
-      }
+      },
+      "course_run_evidence": "verification/results/CAL1-007.json",
+      "statement_review": "台帳の原文定理文とLean宣言を照合し、通常の定義の対応のもとで仮定・結論が対応することを確認。",
+      "original_proof_audit": "not_completed",
+      "curriculum_dependency_audit": "not_completed",
+      "run_evidence": "verification/results/CAL1-007.json"
     },
     {
       "id": "CAL1-D-1.4",
@@ -687,16 +697,21 @@
         "last_line": 60,
         "evidence_last_line": 61
       },
-      "status": "lean_passed_pending_statement_review",
+      "status": "statement_verified",
       "course_batch": "CAL1-007",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_P_1_5",
-      "course_batch_status": "replay_pending",
-      "verification_scope": "Candidate proof; run and statement correspondence review pending.",
+      "course_batch_status": "lean_passed",
+      "verification_scope": "Lean accepted formalized declaration; manual statement correspondence reviewed, with usual domain extensions and 0-based reindexing. Original printed proof not verified.",
       "previous_run": {
         "batch": "CAL1-006",
         "status": "lean_passed_pending_statement_review",
         "evidence": "verification/results/CAL1-006.json"
-      }
+      },
+      "course_run_evidence": "verification/results/CAL1-007.json",
+      "statement_review": "台帳の原文定理文とLean宣言を照合し、通常の定義の対応のもとで仮定・結論が対応することを確認。",
+      "original_proof_audit": "not_completed",
+      "curriculum_dependency_audit": "not_completed",
+      "run_evidence": "verification/results/CAL1-007.json"
     },
     {
       "id": "CAL1-Q-1.6",
@@ -739,19 +754,21 @@
       "status": "statement_verified",
       "batch": "Batch001",
       "lean_declaration": "Tokuron.Batch001.CAL1_T_1_8",
-      "verification_scope": "Candidate proof; run and statement correspondence review pending.",
-      "statement_review": "順序体上の五条件すべてと一致。原文の積の絶対値の証明が省略されているため本文証明は別途補完候補。",
-      "run_evidence": "verification/results/Batch001.json",
+      "verification_scope": "Lean accepted formalized declaration; manual statement correspondence reviewed, with usual domain extensions and 0-based reindexing. Original printed proof not verified.",
+      "statement_review": "五条件すべて対応。初回Batch001の検証も保持。原文の積の絶対値の証明省略は別途補完候補。",
+      "run_evidence": "verification/results/CAL1-007.json",
       "original_proof_audit": "not_completed",
       "curriculum_dependency_audit": "not_completed",
       "course_batch": "CAL1-007",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_1_8",
-      "course_batch_status": "replay_pending",
+      "course_batch_status": "lean_passed",
       "previous_run": {
         "batch": "CAL1-006",
         "status": "lean_passed_pending_statement_review",
         "evidence": "verification/results/CAL1-006.json"
-      }
+      },
+      "course_run_evidence": "verification/results/CAL1-007.json",
+      "prior_run_evidence": "verification/results/Batch001.json"
     },
     {
       "id": "CAL1-W-1.9",
@@ -792,16 +809,21 @@
         "last_line": 76,
         "evidence_last_line": 77
       },
-      "status": "lean_passed_pending_statement_review",
+      "status": "statement_verified",
       "course_batch": "CAL1-007",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_P_1_11",
-      "course_batch_status": "replay_pending",
-      "verification_scope": "Candidate proof; run and statement correspondence review pending.",
+      "course_batch_status": "lean_passed",
+      "verification_scope": "Lean accepted formalized declaration; manual statement correspondence reviewed, with usual domain extensions and 0-based reindexing. Original printed proof not verified.",
       "previous_run": {
         "batch": "CAL1-006",
         "status": "lean_passed_pending_statement_review",
         "evidence": "verification/results/CAL1-006.json"
-      }
+      },
+      "course_run_evidence": "verification/results/CAL1-007.json",
+      "statement_review": "台帳の原文定理文とLean宣言を照合し、通常の定義の対応のもとで仮定・結論が対応することを確認。",
+      "original_proof_audit": "not_completed",
+      "curriculum_dependency_audit": "not_completed",
+      "run_evidence": "verification/results/CAL1-007.json"
     },
     {
       "id": "CAL1-W-1.12",
@@ -829,16 +851,21 @@
         "last_line": 87,
         "evidence_last_line": 90
       },
-      "status": "lean_passed_pending_statement_review",
+      "status": "statement_verified",
       "course_batch": "CAL1-007",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_P_1_13",
-      "course_batch_status": "replay_pending",
-      "verification_scope": "Candidate proof; run and statement correspondence review pending.",
+      "course_batch_status": "lean_passed",
+      "verification_scope": "Lean accepted formalized declaration; manual statement correspondence reviewed, with usual domain extensions and 0-based reindexing. Original printed proof not verified.",
       "previous_run": {
         "batch": "CAL1-006",
         "status": "lean_passed_pending_statement_review",
         "evidence": "verification/results/CAL1-006.json"
-      }
+      },
+      "course_run_evidence": "verification/results/CAL1-007.json",
+      "statement_review": "台帳の原文定理文とLean宣言を照合し、通常の定義の対応のもとで仮定・結論が対応することを確認。",
+      "original_proof_audit": "not_completed",
+      "curriculum_dependency_audit": "not_completed",
+      "run_evidence": "verification/results/CAL1-007.json"
     },
     {
       "id": "CAL1-Q-1.14",
@@ -891,16 +918,21 @@
         "last_line": 99,
         "evidence_last_line": 100
       },
-      "status": "lean_passed_pending_statement_review",
+      "status": "statement_verified",
       "course_batch": "CAL1-007",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_P_2_3",
-      "course_batch_status": "replay_pending",
-      "verification_scope": "Candidate proof; run and statement correspondence review pending.",
+      "course_batch_status": "lean_passed",
+      "verification_scope": "Lean accepted formalized declaration; manual statement correspondence reviewed, with usual domain extensions and 0-based reindexing. Original printed proof not verified.",
       "previous_run": {
         "batch": "CAL1-006",
         "status": "lean_passed_pending_statement_review",
         "evidence": "verification/results/CAL1-006.json"
-      }
+      },
+      "course_run_evidence": "verification/results/CAL1-007.json",
+      "statement_review": "台帳の原文定理文とLean宣言を照合し、通常の定義の対応のもとで仮定・結論が対応することを確認。",
+      "original_proof_audit": "not_completed",
+      "curriculum_dependency_audit": "not_completed",
+      "run_evidence": "verification/results/CAL1-007.json"
     },
     {
       "id": "CAL1-E-2.4",
@@ -927,16 +959,21 @@
         "last_line": 102,
         "evidence_last_line": 103
       },
-      "status": "lean_passed_pending_statement_review",
+      "status": "statement_verified",
       "course_batch": "CAL1-007",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_2_5",
-      "course_batch_status": "replay_pending",
-      "verification_scope": "Candidate proof; run and statement correspondence review pending.",
+      "course_batch_status": "lean_passed",
+      "verification_scope": "Lean accepted formalized declaration; manual statement correspondence reviewed, with usual domain extensions and 0-based reindexing. Original printed proof not verified.",
       "previous_run": {
         "batch": "CAL1-006",
         "status": "lean_passed_pending_statement_review",
         "evidence": "verification/results/CAL1-006.json"
-      }
+      },
+      "course_run_evidence": "verification/results/CAL1-007.json",
+      "statement_review": "台帳の原文定理文とLean宣言を照合し、通常の定義の対応のもとで仮定・結論が対応することを確認。",
+      "original_proof_audit": "not_completed",
+      "curriculum_dependency_audit": "not_completed",
+      "run_evidence": "verification/results/CAL1-007.json"
     },
     {
       "id": "CAL1-C-2.6",
@@ -950,16 +987,21 @@
         "last_line": 104,
         "evidence_last_line": 105
       },
-      "status": "lean_passed_pending_statement_review",
+      "status": "statement_verified",
       "course_batch": "CAL1-007",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_C_2_6",
-      "course_batch_status": "replay_pending",
-      "verification_scope": "Candidate proof; run and statement correspondence review pending.",
+      "course_batch_status": "lean_passed",
+      "verification_scope": "Lean accepted formalized declaration; manual statement correspondence reviewed, with usual domain extensions and 0-based reindexing. Original printed proof not verified.",
       "previous_run": {
         "batch": "CAL1-006",
         "status": "lean_passed_pending_statement_review",
         "evidence": "verification/results/CAL1-006.json"
-      }
+      },
+      "course_run_evidence": "verification/results/CAL1-007.json",
+      "statement_review": "台帳の原文定理文とLean宣言を照合し、通常の定義の対応のもとで仮定・結論が対応することを確認。",
+      "original_proof_audit": "not_completed",
+      "curriculum_dependency_audit": "not_completed",
+      "run_evidence": "verification/results/CAL1-007.json"
     },
     {
       "id": "CAL1-Q-2.7",
@@ -986,16 +1028,21 @@
         "last_line": 107,
         "evidence_last_line": 110
       },
-      "status": "lean_passed_pending_statement_review",
+      "status": "statement_verified",
       "course_batch": "CAL1-007",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_2_8",
-      "course_batch_status": "replay_pending",
-      "verification_scope": "Candidate proof; run and statement correspondence review pending.",
+      "course_batch_status": "lean_passed",
+      "verification_scope": "Lean accepted formalized declaration; manual statement correspondence reviewed, with usual domain extensions and 0-based reindexing. Original printed proof not verified.",
       "previous_run": {
         "batch": "CAL1-006",
         "status": "lean_passed_pending_statement_review",
         "evidence": "verification/results/CAL1-006.json"
-      }
+      },
+      "course_run_evidence": "verification/results/CAL1-007.json",
+      "statement_review": "台帳の原文定理文とLean宣言を照合し、通常の定義の対応のもとで仮定・結論が対応することを確認。",
+      "original_proof_audit": "not_completed",
+      "curriculum_dependency_audit": "not_completed",
+      "run_evidence": "verification/results/CAL1-007.json"
     },
     {
       "id": "CAL1-C-2.9",
@@ -1009,16 +1056,21 @@
         "last_line": 111,
         "evidence_last_line": 114
       },
-      "status": "lean_passed_pending_statement_review",
+      "status": "statement_verified",
       "course_batch": "CAL1-007",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_C_2_9",
-      "course_batch_status": "replay_pending",
-      "verification_scope": "Candidate proof; run and statement correspondence review pending.",
+      "course_batch_status": "lean_passed",
+      "verification_scope": "Lean accepted formalized declaration; manual statement correspondence reviewed, with usual domain extensions and 0-based reindexing. Original printed proof not verified.",
       "previous_run": {
         "batch": "CAL1-006",
         "status": "lean_passed_pending_statement_review",
         "evidence": "verification/results/CAL1-006.json"
-      }
+      },
+      "course_run_evidence": "verification/results/CAL1-007.json",
+      "statement_review": "台帳の原文定理文とLean宣言を照合し、通常の定義の対応のもとで仮定・結論が対応することを確認。",
+      "original_proof_audit": "not_completed",
+      "curriculum_dependency_audit": "not_completed",
+      "run_evidence": "verification/results/CAL1-007.json"
     },
     {
       "id": "CAL1-W-2.10",
@@ -1099,16 +1151,21 @@
         "last_line": 139,
         "evidence_last_line": 140
       },
-      "status": "lean_passed_pending_statement_review",
+      "status": "statement_verified",
       "course_batch": "CAL1-007",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_P_3_3",
-      "course_batch_status": "replay_pending",
-      "verification_scope": "Candidate proof; run and statement correspondence review pending.",
+      "course_batch_status": "lean_passed",
+      "verification_scope": "Lean accepted formalized declaration; manual statement correspondence reviewed, with usual domain extensions and 0-based reindexing. Original printed proof not verified.",
       "previous_run": {
         "batch": "CAL1-006",
         "status": "lean_passed_pending_statement_review",
         "evidence": "verification/results/CAL1-006.json"
-      }
+      },
+      "course_run_evidence": "verification/results/CAL1-007.json",
+      "statement_review": "台帳の原文定理文とLean宣言を照合し、通常の定義の対応のもとで仮定・結論が対応することを確認。",
+      "original_proof_audit": "not_completed",
+      "curriculum_dependency_audit": "not_completed",
+      "run_evidence": "verification/results/CAL1-007.json"
     },
     {
       "id": "CAL1-T-3.4",
@@ -1122,16 +1179,21 @@
         "last_line": 143,
         "evidence_last_line": 148
       },
-      "status": "lean_passed_pending_statement_review",
+      "status": "statement_verified",
       "course_batch": "CAL1-007",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_3_4",
-      "course_batch_status": "replay_pending",
-      "verification_scope": "Candidate proof; run and statement correspondence review pending.",
+      "course_batch_status": "lean_passed",
+      "verification_scope": "Lean accepted formalized declaration; manual statement correspondence reviewed, with usual domain extensions and 0-based reindexing. Original printed proof not verified.",
       "previous_run": {
         "batch": "CAL1-006",
         "status": "lean_passed_pending_statement_review",
         "evidence": "verification/results/CAL1-006.json"
-      }
+      },
+      "course_run_evidence": "verification/results/CAL1-007.json",
+      "statement_review": "台帳の原文定理文とLean宣言を照合し、通常の定義の対応のもとで仮定・結論が対応することを確認。",
+      "original_proof_audit": "not_completed",
+      "curriculum_dependency_audit": "not_completed",
+      "run_evidence": "verification/results/CAL1-007.json"
     },
     {
       "id": "CAL1-T-3.5",
@@ -1145,16 +1207,21 @@
         "last_line": 149,
         "evidence_last_line": 150
       },
-      "status": "lean_passed_pending_statement_review",
+      "status": "statement_verified",
       "course_batch": "CAL1-007",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_3_5",
-      "course_batch_status": "replay_pending",
-      "verification_scope": "Candidate proof; run and statement correspondence review pending.",
+      "course_batch_status": "lean_passed",
+      "verification_scope": "Lean accepted formalized declaration; manual statement correspondence reviewed, with usual domain extensions and 0-based reindexing. Original printed proof not verified.",
       "previous_run": {
         "batch": "CAL1-006",
         "status": "lean_passed_pending_statement_review",
         "evidence": "verification/results/CAL1-006.json"
-      }
+      },
+      "course_run_evidence": "verification/results/CAL1-007.json",
+      "statement_review": "台帳の原文定理文とLean宣言を照合し、通常の定義の対応のもとで仮定・結論が対応することを確認。",
+      "original_proof_audit": "not_completed",
+      "curriculum_dependency_audit": "not_completed",
+      "run_evidence": "verification/results/CAL1-007.json"
     },
     {
       "id": "CAL1-W-3.6",
@@ -1248,16 +1315,21 @@
         "last_line": 167,
         "evidence_last_line": 168
       },
-      "status": "lean_passed_pending_statement_review",
+      "status": "statement_verified",
       "course_batch": "CAL1-007",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_4_2",
-      "course_batch_status": "replay_pending",
-      "verification_scope": "Candidate proof; run and statement correspondence review pending.",
+      "course_batch_status": "lean_passed",
+      "verification_scope": "Lean accepted formalized declaration; manual statement correspondence reviewed, with usual domain extensions and 0-based reindexing. Original printed proof not verified.",
       "previous_run": {
         "batch": "CAL1-006",
         "status": "lean_passed_pending_statement_review",
         "evidence": "verification/results/CAL1-006.json"
-      }
+      },
+      "course_run_evidence": "verification/results/CAL1-007.json",
+      "statement_review": "台帳の原文定理文とLean宣言を照合し、通常の定義の対応のもとで仮定・結論が対応することを確認。",
+      "original_proof_audit": "not_completed",
+      "curriculum_dependency_audit": "not_completed",
+      "run_evidence": "verification/results/CAL1-007.json"
     },
     {
       "id": "CAL1-P-4.3",
@@ -1271,16 +1343,21 @@
         "last_line": 169,
         "evidence_last_line": 170
       },
-      "status": "lean_passed_pending_statement_review",
+      "status": "statement_verified",
       "course_batch": "CAL1-007",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_P_4_3",
-      "course_batch_status": "replay_pending",
-      "verification_scope": "Statement candidate; proof-search tactic is untested and may fail, substantive proof not yet completed.",
+      "course_batch_status": "lean_passed",
+      "verification_scope": "Lean accepted formalized declaration; manual statement correspondence reviewed, with usual domain extensions and 0-based reindexing. Original printed proof not verified.",
       "previous_run": {
         "batch": "CAL1-006",
         "status": "lean_passed_pending_statement_review",
         "evidence": "verification/results/CAL1-006.json"
-      }
+      },
+      "course_run_evidence": "verification/results/CAL1-007.json",
+      "statement_review": "一般順序体で形式化し、実数の上限公理を仮定していない。Archimedes性も仮定するが両端の単調収束を用いる形式証明では不要。",
+      "original_proof_audit": "not_completed",
+      "curriculum_dependency_audit": "not_completed",
+      "run_evidence": "verification/results/CAL1-007.json"
     },
     {
       "id": "CAL1-T-4.4",
@@ -1294,16 +1371,21 @@
         "last_line": 171,
         "evidence_last_line": 172
       },
-      "status": "lean_passed_pending_statement_review",
+      "status": "statement_verified",
       "course_batch": "CAL1-007",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_4_4",
-      "course_batch_status": "replay_pending",
-      "verification_scope": "Candidate proof; run and statement correspondence review pending.",
+      "course_batch_status": "lean_passed",
+      "verification_scope": "Lean accepted formalized declaration; manual statement correspondence reviewed, with usual domain extensions and 0-based reindexing. Original printed proof not verified.",
       "previous_run": {
         "batch": "CAL1-006",
         "status": "lean_passed_pending_statement_review",
         "evidence": "verification/results/CAL1-006.json"
-      }
+      },
+      "course_run_evidence": "verification/results/CAL1-007.json",
+      "statement_review": "台帳の原文定理文とLean宣言を照合し、通常の定義の対応のもとで仮定・結論が対応することを確認。",
+      "original_proof_audit": "not_completed",
+      "curriculum_dependency_audit": "not_completed",
+      "run_evidence": "verification/results/CAL1-007.json"
     },
     {
       "id": "CAL1-W-4.5",
@@ -1384,16 +1466,21 @@
         "last_line": 190,
         "evidence_last_line": 191
       },
-      "status": "lean_passed_pending_statement_review",
+      "status": "statement_verified",
       "course_batch": "CAL1-007",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_P_5_2",
-      "course_batch_status": "replay_pending",
-      "verification_scope": "Candidate proof; run and statement correspondence review pending.",
+      "course_batch_status": "lean_passed",
+      "verification_scope": "Lean accepted formalized declaration; manual statement correspondence reviewed, with usual domain extensions and 0-based reindexing. Original printed proof not verified.",
       "previous_run": {
         "batch": "CAL1-006",
         "status": "lean_passed_pending_statement_review",
         "evidence": "verification/results/CAL1-006.json"
-      }
+      },
+      "course_run_evidence": "verification/results/CAL1-007.json",
+      "statement_review": "台帳の原文定理文とLean宣言を照合し、通常の定義の対応のもとで仮定・結論が対応することを確認。",
+      "original_proof_audit": "not_completed",
+      "curriculum_dependency_audit": "not_completed",
+      "run_evidence": "verification/results/CAL1-007.json"
     },
     {
       "id": "CAL1-E-5.3",
@@ -1420,16 +1507,21 @@
         "last_line": 193,
         "evidence_last_line": 198
       },
-      "status": "lean_passed_pending_statement_review",
+      "status": "statement_verified",
       "course_batch": "CAL1-007",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_5_4",
-      "course_batch_status": "replay_pending",
-      "verification_scope": "Candidate proof; run and statement correspondence review pending.",
+      "course_batch_status": "lean_passed",
+      "verification_scope": "Lean accepted formalized declaration; manual statement correspondence reviewed, with usual domain extensions and 0-based reindexing. Original printed proof not verified.",
       "previous_run": {
         "batch": "CAL1-006",
         "status": "lean_passed_pending_statement_review",
         "evidence": "verification/results/CAL1-006.json"
-      }
+      },
+      "course_run_evidence": "verification/results/CAL1-007.json",
+      "statement_review": "台帳の原文定理文とLean宣言を照合し、通常の定義の対応のもとで仮定・結論が対応することを確認。",
+      "original_proof_audit": "not_completed",
+      "curriculum_dependency_audit": "not_completed",
+      "run_evidence": "verification/results/CAL1-007.json"
     },
     {
       "id": "CAL1-D-5.5",
@@ -1456,16 +1548,21 @@
         "last_line": 200,
         "evidence_last_line": 201
       },
-      "status": "lean_passed_pending_statement_review",
+      "status": "statement_verified",
       "course_batch": "CAL1-007",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_P_5_6",
-      "course_batch_status": "replay_pending",
-      "verification_scope": "Candidate proof; run and statement correspondence review pending.",
+      "course_batch_status": "lean_passed",
+      "verification_scope": "Lean accepted formalized declaration; manual statement correspondence reviewed, with usual domain extensions and 0-based reindexing. Original printed proof not verified.",
       "previous_run": {
         "batch": "CAL1-006",
         "status": "lean_passed_pending_statement_review",
         "evidence": "verification/results/CAL1-006.json"
-      }
+      },
+      "course_run_evidence": "verification/results/CAL1-007.json",
+      "statement_review": "台帳の原文定理文とLean宣言を照合し、通常の定義の対応のもとで仮定・結論が対応することを確認。",
+      "original_proof_audit": "not_completed",
+      "curriculum_dependency_audit": "not_completed",
+      "run_evidence": "verification/results/CAL1-007.json"
     },
     {
       "id": "CAL1-T-5.7",
@@ -1479,16 +1576,21 @@
         "last_line": 202,
         "evidence_last_line": 203
       },
-      "status": "lean_passed_pending_statement_review",
+      "status": "statement_verified",
       "course_batch": "CAL1-007",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_5_7",
-      "course_batch_status": "replay_pending",
-      "verification_scope": "Candidate proof; run and statement correspondence review pending.",
+      "course_batch_status": "lean_passed",
+      "verification_scope": "Lean accepted formalized declaration; manual statement correspondence reviewed, with usual domain extensions and 0-based reindexing. Original printed proof not verified.",
       "previous_run": {
         "batch": "CAL1-006",
         "status": "lean_passed_pending_statement_review",
         "evidence": "verification/results/CAL1-006.json"
-      }
+      },
+      "course_run_evidence": "verification/results/CAL1-007.json",
+      "statement_review": "集積値が高々一つとの仮定で証明。非空性は有界性から従い原文を含む。",
+      "original_proof_audit": "not_completed",
+      "curriculum_dependency_audit": "not_completed",
+      "run_evidence": "verification/results/CAL1-007.json"
     },
     {
       "id": "CAL1-W-5.8",
@@ -1569,16 +1671,21 @@
         "last_line": 217,
         "evidence_last_line": 222
       },
-      "status": "lean_passed_pending_statement_review",
+      "status": "statement_verified",
       "course_batch": "CAL1-007",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_6_2",
-      "course_batch_status": "replay_pending",
-      "verification_scope": "Candidate proof; run and statement correspondence review pending.",
+      "course_batch_status": "lean_passed",
+      "verification_scope": "Lean accepted formalized declaration; manual statement correspondence reviewed, with usual domain extensions and 0-based reindexing. Original printed proof not verified.",
       "previous_run": {
         "batch": "CAL1-006",
         "status": "lean_passed_pending_statement_review",
         "evidence": "verification/results/CAL1-006.json"
-      }
+      },
+      "course_run_evidence": "verification/results/CAL1-007.json",
+      "statement_review": "台帳の原文定理文とLean宣言を照合し、通常の定義の対応のもとで仮定・結論が対応することを確認。",
+      "original_proof_audit": "not_completed",
+      "curriculum_dependency_audit": "not_completed",
+      "run_evidence": "verification/results/CAL1-007.json"
     },
     {
       "id": "CAL1-W-6.3",
@@ -1619,16 +1726,21 @@
         "last_line": 233,
         "evidence_last_line": 234
       },
-      "status": "prepared_unrun",
+      "status": "statement_verified",
       "course_batch": "CAL1-007",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_6_5",
-      "course_batch_status": "prepared_unrun",
-      "verification_scope": "Statement candidate; proof-search tactic is untested and may fail, substantive proof not yet completed.",
+      "course_batch_status": "lean_passed",
+      "verification_scope": "Lean accepted formalized declaration; manual statement correspondence reviewed, with usual domain extensions and 0-based reindexing. Original printed proof not verified.",
       "previous_run": {
         "batch": "CAL1-006",
         "status": "failed_or_tainted",
         "evidence": "verification/results/CAL1-006.json"
-      }
+      },
+      "course_run_evidence": "verification/results/CAL1-007.json",
+      "statement_review": "尾部上限・下限の収束、最大・最小集積値、収束との同値を全て収録。",
+      "original_proof_audit": "not_completed",
+      "curriculum_dependency_audit": "not_completed",
+      "run_evidence": "verification/results/CAL1-007.json"
     },
     {
       "id": "CAL1-Q-6.6",
@@ -1735,16 +1847,21 @@
         "last_line": 264,
         "evidence_last_line": 265
       },
-      "status": "lean_passed_pending_statement_review",
+      "status": "statement_verified",
       "course_batch": "CAL1-007",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_7_4",
-      "course_batch_status": "replay_pending",
-      "verification_scope": "Candidate proof; run and statement correspondence review pending.",
+      "course_batch_status": "lean_passed",
+      "verification_scope": "Lean accepted formalized declaration; manual statement correspondence reviewed, with usual domain extensions and 0-based reindexing. Original printed proof not verified.",
       "previous_run": {
         "batch": "CAL1-006",
         "status": "lean_passed_pending_statement_review",
         "evidence": "verification/results/CAL1-006.json"
-      }
+      },
+      "course_run_evidence": "verification/results/CAL1-007.json",
+      "statement_review": "集積点条件を外したより一般的な数列判定を証明。",
+      "original_proof_audit": "not_completed",
+      "curriculum_dependency_audit": "not_completed",
+      "run_evidence": "verification/results/CAL1-007.json"
     },
     {
       "id": "CAL1-C-7.5",
@@ -1758,16 +1875,21 @@
         "last_line": 267,
         "evidence_last_line": 268
       },
-      "status": "lean_passed_pending_statement_review",
+      "status": "statement_verified",
       "course_batch": "CAL1-007",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_C_7_5",
-      "course_batch_status": "replay_pending",
-      "verification_scope": "Candidate proof; run and statement correspondence review pending.",
+      "course_batch_status": "lean_passed",
+      "verification_scope": "Lean accepted formalized declaration; manual statement correspondence reviewed, with usual domain extensions and 0-based reindexing. Original printed proof not verified.",
       "previous_run": {
         "batch": "CAL1-006",
         "status": "lean_passed_pending_statement_review",
         "evidence": "verification/results/CAL1-006.json"
-      }
+      },
+      "course_run_evidence": "verification/results/CAL1-007.json",
+      "statement_review": "穿孔相対近傍のNeBotで集積点条件を表現し、全ての記載法則を収録。",
+      "original_proof_audit": "not_completed",
+      "curriculum_dependency_audit": "not_completed",
+      "run_evidence": "verification/results/CAL1-007.json"
     },
     {
       "id": "CAL1-D-7.6",
@@ -1860,16 +1982,21 @@
         "last_line": 283,
         "evidence_last_line": 284
       },
-      "status": "lean_passed_pending_statement_review",
+      "status": "statement_verified",
       "course_batch": "CAL1-007",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_P_8_2",
-      "course_batch_status": "replay_pending",
-      "verification_scope": "Candidate proof; run and statement correspondence review pending.",
+      "course_batch_status": "lean_passed",
+      "verification_scope": "Lean accepted formalized declaration; manual statement correspondence reviewed, with usual domain extensions and 0-based reindexing. Original printed proof not verified.",
       "previous_run": {
         "batch": "CAL1-006",
         "status": "lean_passed_pending_statement_review",
         "evidence": "verification/results/CAL1-006.json"
-      }
+      },
+      "course_run_evidence": "verification/results/CAL1-007.json",
+      "statement_review": "台帳の原文定理文とLean宣言を照合し、通常の定義の対応のもとで仮定・結論が対応することを確認。",
+      "original_proof_audit": "not_completed",
+      "curriculum_dependency_audit": "not_completed",
+      "run_evidence": "verification/results/CAL1-007.json"
     },
     {
       "id": "CAL1-T-8.3",
@@ -1883,16 +2010,21 @@
         "last_line": 285,
         "evidence_last_line": 286
       },
-      "status": "lean_passed_pending_statement_review",
+      "status": "statement_verified",
       "course_batch": "CAL1-007",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_8_3",
-      "course_batch_status": "replay_pending",
-      "verification_scope": "Candidate proof; run and statement correspondence review pending.",
+      "course_batch_status": "lean_passed",
+      "verification_scope": "Lean accepted formalized declaration; manual statement correspondence reviewed, with usual domain extensions and 0-based reindexing. Original printed proof not verified.",
       "previous_run": {
         "batch": "CAL1-006",
         "status": "lean_passed_pending_statement_review",
         "evidence": "verification/results/CAL1-006.json"
-      }
+      },
+      "course_run_evidence": "verification/results/CAL1-007.json",
+      "statement_review": "台帳の原文定理文とLean宣言を照合し、通常の定義の対応のもとで仮定・結論が対応することを確認。",
+      "original_proof_audit": "not_completed",
+      "curriculum_dependency_audit": "not_completed",
+      "run_evidence": "verification/results/CAL1-007.json"
     },
     {
       "id": "CAL1-T-8.4",
@@ -1906,16 +2038,21 @@
         "last_line": 287,
         "evidence_last_line": 288
       },
-      "status": "lean_passed_pending_statement_review",
+      "status": "statement_verified",
       "course_batch": "CAL1-007",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_8_4",
-      "course_batch_status": "replay_pending",
-      "verification_scope": "Candidate proof; run and statement correspondence review pending.",
+      "course_batch_status": "lean_passed",
+      "verification_scope": "Lean accepted formalized declaration; manual statement correspondence reviewed, with usual domain extensions and 0-based reindexing. Original printed proof not verified.",
       "previous_run": {
         "batch": "CAL1-006",
         "status": "lean_passed_pending_statement_review",
         "evidence": "verification/results/CAL1-006.json"
-      }
+      },
+      "course_run_evidence": "verification/results/CAL1-007.json",
+      "statement_review": "台帳の原文定理文とLean宣言を照合し、通常の定義の対応のもとで仮定・結論が対応することを確認。",
+      "original_proof_audit": "not_completed",
+      "curriculum_dependency_audit": "not_completed",
+      "run_evidence": "verification/results/CAL1-007.json"
     },
     {
       "id": "CAL1-E-8.5",
@@ -1956,16 +2093,21 @@
         "last_line": 292,
         "evidence_last_line": 293
       },
-      "status": "lean_passed_pending_statement_review",
+      "status": "statement_verified",
       "course_batch": "CAL1-007",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_8_7",
-      "course_batch_status": "replay_pending",
-      "verification_scope": "Statement candidate; proof-search tactic is untested and may fail, substantive proof not yet completed.",
+      "course_batch_status": "lean_passed",
+      "verification_scope": "Lean accepted formalized declaration; manual statement correspondence reviewed, with usual domain extensions and 0-based reindexing. Original printed proof not verified.",
       "previous_run": {
         "batch": "CAL1-006",
         "status": "lean_passed_pending_statement_review",
         "evidence": "verification/results/CAL1-006.json"
-      }
+      },
+      "course_run_evidence": "verification/results/CAL1-007.json",
+      "statement_review": "台帳の原文定理文とLean宣言を照合し、通常の定義の対応のもとで仮定・結論が対応することを確認。",
+      "original_proof_audit": "not_completed",
+      "curriculum_dependency_audit": "not_completed",
+      "run_evidence": "verification/results/CAL1-007.json"
     },
     {
       "id": "CAL1-W-8.8",
@@ -1993,16 +2135,21 @@
         "last_line": 298,
         "evidence_last_line": 299
       },
-      "status": "lean_passed_pending_statement_review",
+      "status": "statement_verified",
       "course_batch": "CAL1-007",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_P_8_9",
-      "course_batch_status": "replay_pending",
-      "verification_scope": "Candidate proof; run and statement correspondence review pending.",
+      "course_batch_status": "lean_passed",
+      "verification_scope": "Lean accepted formalized declaration; manual statement correspondence reviewed, with usual domain extensions and 0-based reindexing. Original printed proof not verified.",
       "previous_run": {
         "batch": "CAL1-006",
         "status": "lean_passed_pending_statement_review",
         "evidence": "verification/results/CAL1-006.json"
-      }
+      },
+      "course_run_evidence": "verification/results/CAL1-007.json",
+      "statement_review": "台帳の原文定理文とLean宣言を照合し、通常の定義の対応のもとで仮定・結論が対応することを確認。",
+      "original_proof_audit": "not_completed",
+      "curriculum_dependency_audit": "not_completed",
+      "run_evidence": "verification/results/CAL1-007.json"
     },
     {
       "id": "CAL1-W-8.10",
@@ -2030,16 +2177,21 @@
         "last_line": 307,
         "evidence_last_line": 310
       },
-      "status": "lean_passed_pending_statement_review",
+      "status": "lean_passed_statement_scope_review_required",
       "course_batch": "CAL1-007",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_9_1",
-      "course_batch_status": "replay_pending",
-      "verification_scope": "Candidate proof; run and statement correspondence review pending.",
+      "course_batch_status": "lean_passed",
+      "verification_scope": "Lean accepted formalized declaration; original wording/scope requires review.",
       "previous_run": {
         "batch": "CAL1-006",
         "status": "lean_passed_pending_statement_review",
         "evidence": "verification/results/CAL1-006.json"
-      }
+      },
+      "course_run_evidence": "verification/results/CAL1-007.json",
+      "statement_review": "原文の閉区間 [a,b] に a≤b が明示されていない。非空閉区間という慣例で解釈すれば対応するが、a>b を許すと結論は偽。明記を推奨。",
+      "original_proof_audit": "not_completed",
+      "curriculum_dependency_audit": "not_completed",
+      "run_evidence": "verification/results/CAL1-007.json"
     },
     {
       "id": "CAL1-T-9.2",
@@ -2053,16 +2205,21 @@
         "last_line": 311,
         "evidence_last_line": 312
       },
-      "status": "lean_passed_pending_statement_review",
+      "status": "lean_passed_statement_scope_review_required",
       "course_batch": "CAL1-007",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_9_2",
-      "course_batch_status": "replay_pending",
-      "verification_scope": "Candidate proof; run and statement correspondence review pending.",
+      "course_batch_status": "lean_passed",
+      "verification_scope": "Lean accepted formalized declaration; original wording/scope requires review.",
       "previous_run": {
         "batch": "CAL1-006",
         "status": "lean_passed_pending_statement_review",
         "evidence": "verification/results/CAL1-006.json"
-      }
+      },
+      "course_run_evidence": "verification/results/CAL1-007.json",
+      "statement_review": "Leanは a≤b を明示。原文の閉区間に非空条件を明記することを推奨。",
+      "original_proof_audit": "not_completed",
+      "curriculum_dependency_audit": "not_completed",
+      "run_evidence": "verification/results/CAL1-007.json"
     },
     {
       "id": "CAL1-C-9.3",
@@ -2076,16 +2233,21 @@
         "last_line": 321,
         "evidence_last_line": 322
       },
-      "status": "lean_passed_pending_statement_review",
+      "status": "lean_passed_statement_scope_review_required",
       "course_batch": "CAL1-007",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_C_9_3",
-      "course_batch_status": "replay_pending",
-      "verification_scope": "Candidate proof; run and statement correspondence review pending.",
+      "course_batch_status": "lean_passed",
+      "verification_scope": "Lean accepted formalized declaration; original wording/scope requires review.",
       "previous_run": {
         "batch": "CAL1-006",
         "status": "lean_passed_pending_statement_review",
         "evidence": "verification/results/CAL1-006.json"
-      }
+      },
+      "course_run_evidence": "verification/results/CAL1-007.json",
+      "statement_review": "閉区間の場合の結論は a≤b を仮定。空区間を含むと min/max が未定義なので、非空条件を明記することを推奨。",
+      "original_proof_audit": "not_completed",
+      "curriculum_dependency_audit": "not_completed",
+      "run_evidence": "verification/results/CAL1-007.json"
     },
     {
       "id": "CAL1-W-9.4",
@@ -2205,16 +2367,21 @@
         "last_line": 341,
         "evidence_last_line": 342
       },
-      "status": "lean_passed_pending_statement_review",
+      "status": "statement_verified",
       "course_batch": "CAL1-007",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_10_4",
-      "course_batch_status": "replay_pending",
-      "verification_scope": "Candidate proof; run and statement correspondence review pending.",
+      "course_batch_status": "lean_passed",
+      "verification_scope": "Lean accepted formalized declaration; manual statement correspondence reviewed, with usual domain extensions and 0-based reindexing. Original printed proof not verified.",
       "previous_run": {
         "batch": "CAL1-006",
         "status": "lean_passed_pending_statement_review",
         "evidence": "verification/results/CAL1-006.json"
-      }
+      },
+      "course_run_evidence": "verification/results/CAL1-007.json",
+      "statement_review": "台帳の原文定理文とLean宣言を照合し、通常の定義の対応のもとで仮定・結論が対応することを確認。",
+      "original_proof_audit": "not_completed",
+      "curriculum_dependency_audit": "not_completed",
+      "run_evidence": "verification/results/CAL1-007.json"
     },
     {
       "id": "CAL1-T-10.5",
@@ -2228,16 +2395,21 @@
         "last_line": 343,
         "evidence_last_line": 344
       },
-      "status": "lean_passed_pending_statement_review",
+      "status": "statement_verified",
       "course_batch": "CAL1-007",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_10_5",
-      "course_batch_status": "replay_pending",
-      "verification_scope": "Candidate proof; run and statement correspondence review pending.",
+      "course_batch_status": "lean_passed",
+      "verification_scope": "Lean accepted formalized declaration; manual statement correspondence reviewed, with usual domain extensions and 0-based reindexing. Original printed proof not verified.",
       "previous_run": {
         "batch": "CAL1-006",
         "status": "lean_passed_pending_statement_review",
         "evidence": "verification/results/CAL1-006.json"
-      }
+      },
+      "course_run_evidence": "verification/results/CAL1-007.json",
+      "statement_review": "台帳の原文定理文とLean宣言を照合し、通常の定義の対応のもとで仮定・結論が対応することを確認。",
+      "original_proof_audit": "not_completed",
+      "curriculum_dependency_audit": "not_completed",
+      "run_evidence": "verification/results/CAL1-007.json"
     },
     {
       "id": "CAL1-W-10.6",
@@ -2265,16 +2437,21 @@
         "last_line": 347,
         "evidence_last_line": 348
       },
-      "status": "lean_passed_pending_statement_review",
+      "status": "statement_verified",
       "course_batch": "CAL1-007",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_P_10_7",
-      "course_batch_status": "replay_pending",
-      "verification_scope": "Candidate proof; run and statement correspondence review pending.",
+      "course_batch_status": "lean_passed",
+      "verification_scope": "Lean accepted formalized declaration; manual statement correspondence reviewed, with usual domain extensions and 0-based reindexing. Original printed proof not verified.",
       "previous_run": {
         "batch": "CAL1-006",
         "status": "lean_passed_pending_statement_review",
         "evidence": "verification/results/CAL1-006.json"
-      }
+      },
+      "course_run_evidence": "verification/results/CAL1-007.json",
+      "statement_review": "台帳の原文定理文とLean宣言を照合し、通常の定義の対応のもとで仮定・結論が対応することを確認。",
+      "original_proof_audit": "not_completed",
+      "curriculum_dependency_audit": "not_completed",
+      "run_evidence": "verification/results/CAL1-007.json"
     },
     {
       "id": "CAL1-W-10.8",
@@ -2342,16 +2519,21 @@
         "last_line": 365,
         "evidence_last_line": 366
       },
-      "status": "lean_passed_pending_statement_review",
+      "status": "statement_verified",
       "course_batch": "CAL1-007",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_P_11_2",
-      "course_batch_status": "replay_pending",
-      "verification_scope": "Statement candidate; proof-search tactic is untested and may fail, substantive proof not yet completed.",
+      "course_batch_status": "lean_passed",
+      "verification_scope": "Lean accepted formalized declaration; manual statement correspondence reviewed, with usual domain extensions and 0-based reindexing. Original printed proof not verified.",
       "previous_run": {
         "batch": "CAL1-006",
         "status": "lean_passed_pending_statement_review",
         "evidence": "verification/results/CAL1-006.json"
-      }
+      },
+      "course_run_evidence": "verification/results/CAL1-007.json",
+      "statement_review": "局所的な等式と穿孔近傍極限で一次近似を表現。",
+      "original_proof_audit": "not_completed",
+      "curriculum_dependency_audit": "not_completed",
+      "run_evidence": "verification/results/CAL1-007.json"
     },
     {
       "id": "CAL1-C-11.3",
@@ -2365,16 +2547,21 @@
         "last_line": 368,
         "evidence_last_line": 369
       },
-      "status": "lean_passed_pending_statement_review",
+      "status": "statement_verified",
       "course_batch": "CAL1-007",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_C_11_3",
-      "course_batch_status": "replay_pending",
-      "verification_scope": "Candidate proof; run and statement correspondence review pending.",
+      "course_batch_status": "lean_passed",
+      "verification_scope": "Lean accepted formalized declaration; manual statement correspondence reviewed, with usual domain extensions and 0-based reindexing. Original printed proof not verified.",
       "previous_run": {
         "batch": "CAL1-006",
         "status": "lean_passed_pending_statement_review",
         "evidence": "verification/results/CAL1-006.json"
-      }
+      },
+      "course_run_evidence": "verification/results/CAL1-007.json",
+      "statement_review": "台帳の原文定理文とLean宣言を照合し、通常の定義の対応のもとで仮定・結論が対応することを確認。",
+      "original_proof_audit": "not_completed",
+      "curriculum_dependency_audit": "not_completed",
+      "run_evidence": "verification/results/CAL1-007.json"
     },
     {
       "id": "CAL1-E-11.4",
@@ -2401,16 +2588,21 @@
         "last_line": 377,
         "evidence_last_line": 382
       },
-      "status": "lean_passed_pending_statement_review",
+      "status": "statement_verified",
       "course_batch": "CAL1-007",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_11_5",
-      "course_batch_status": "replay_pending",
-      "verification_scope": "Candidate proof; run and statement correspondence review pending.",
+      "course_batch_status": "lean_passed",
+      "verification_scope": "Lean accepted formalized declaration; manual statement correspondence reviewed, with usual domain extensions and 0-based reindexing. Original printed proof not verified.",
       "previous_run": {
         "batch": "CAL1-006",
         "status": "lean_passed_pending_statement_review",
         "evidence": "verification/results/CAL1-006.json"
-      }
+      },
+      "course_run_evidence": "verification/results/CAL1-007.json",
+      "statement_review": "台帳の原文定理文とLean宣言を照合し、通常の定義の対応のもとで仮定・結論が対応することを確認。",
+      "original_proof_audit": "not_completed",
+      "curriculum_dependency_audit": "not_completed",
+      "run_evidence": "verification/results/CAL1-007.json"
     },
     {
       "id": "CAL1-T-11.6",
@@ -2424,16 +2616,21 @@
         "last_line": 383,
         "evidence_last_line": 384
       },
-      "status": "lean_passed_pending_statement_review",
+      "status": "statement_verified",
       "course_batch": "CAL1-007",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_11_6",
-      "course_batch_status": "replay_pending",
-      "verification_scope": "Candidate proof; run and statement correspondence review pending.",
+      "course_batch_status": "lean_passed",
+      "verification_scope": "Lean accepted formalized declaration; manual statement correspondence reviewed, with usual domain extensions and 0-based reindexing. Original printed proof not verified.",
       "previous_run": {
         "batch": "CAL1-006",
         "status": "lean_passed_pending_statement_review",
         "evidence": "verification/results/CAL1-006.json"
-      }
+      },
+      "course_run_evidence": "verification/results/CAL1-007.json",
+      "statement_review": "局所定義の関数を実数全体への延長で表現。微分可能性は近傍に依存。",
+      "original_proof_audit": "not_completed",
+      "curriculum_dependency_audit": "not_completed",
+      "run_evidence": "verification/results/CAL1-007.json"
     },
     {
       "id": "CAL1-T-11.7",
@@ -2447,16 +2644,21 @@
         "last_line": 385,
         "evidence_last_line": 388
       },
-      "status": "lean_passed_pending_statement_review",
+      "status": "statement_verified",
       "course_batch": "CAL1-007",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_11_7",
-      "course_batch_status": "replay_pending",
-      "verification_scope": "Statement candidate; proof-search tactic is untested and may fail, substantive proof not yet completed.",
+      "course_batch_status": "lean_passed",
+      "verification_scope": "Lean accepted formalized declaration; manual statement correspondence reviewed, with usual domain extensions and 0-based reindexing. Original printed proof not verified.",
       "previous_run": {
         "batch": "CAL1-006",
         "status": "lean_passed_pending_statement_review",
         "evidence": "verification/results/CAL1-006.json"
-      }
+      },
+      "course_run_evidence": "verification/results/CAL1-007.json",
+      "statement_review": "逆写像を像上の左逆の条件で表し、像の近傍性を証明して微分可能性を示す。",
+      "original_proof_audit": "not_completed",
+      "curriculum_dependency_audit": "not_completed",
+      "run_evidence": "verification/results/CAL1-007.json"
     },
     {
       "id": "CAL1-Q-11.8",
@@ -2522,16 +2724,21 @@
         "last_line": 400,
         "evidence_last_line": 403
       },
-      "status": "lean_passed_pending_statement_review",
+      "status": "statement_verified",
       "course_batch": "CAL1-007",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_P_11_12",
-      "course_batch_status": "replay_pending",
-      "verification_scope": "Candidate proof; run and statement correspondence review pending.",
+      "course_batch_status": "lean_passed",
+      "verification_scope": "Lean accepted formalized declaration; manual statement correspondence reviewed, with usual domain extensions and 0-based reindexing. Original printed proof not verified.",
       "previous_run": {
         "batch": "CAL1-006",
         "status": "lean_passed_pending_statement_review",
         "evidence": "verification/results/CAL1-006.json"
-      }
+      },
+      "course_run_evidence": "verification/results/CAL1-007.json",
+      "statement_review": "台帳の原文定理文とLean宣言を照合し、通常の定義の対応のもとで仮定・結論が対応することを確認。",
+      "original_proof_audit": "not_completed",
+      "curriculum_dependency_audit": "not_completed",
+      "run_evidence": "verification/results/CAL1-007.json"
     },
     {
       "id": "CAL1-Q-11.13",
@@ -2571,16 +2778,21 @@
         "last_line": 408,
         "evidence_last_line": 409
       },
-      "status": "lean_passed_pending_statement_review",
+      "status": "statement_verified",
       "course_batch": "CAL1-007",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_P_12_2",
-      "course_batch_status": "replay_pending",
-      "verification_scope": "Candidate proof; run and statement correspondence review pending.",
+      "course_batch_status": "lean_passed",
+      "verification_scope": "Lean accepted formalized declaration; manual statement correspondence reviewed, with usual domain extensions and 0-based reindexing. Original printed proof not verified.",
       "previous_run": {
         "batch": "CAL1-006",
         "status": "lean_passed_pending_statement_review",
         "evidence": "verification/results/CAL1-006.json"
-      }
+      },
+      "course_run_evidence": "verification/results/CAL1-007.json",
+      "statement_review": "台帳の原文定理文とLean宣言を照合し、通常の定義の対応のもとで仮定・結論が対応することを確認。",
+      "original_proof_audit": "not_completed",
+      "curriculum_dependency_audit": "not_completed",
+      "run_evidence": "verification/results/CAL1-007.json"
     },
     {
       "id": "CAL1-T-12.3",
@@ -2594,16 +2806,21 @@
         "last_line": 410,
         "evidence_last_line": 411
       },
-      "status": "lean_passed_pending_statement_review",
+      "status": "statement_verified",
       "course_batch": "CAL1-007",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_12_3",
-      "course_batch_status": "replay_pending",
-      "verification_scope": "Candidate proof; run and statement correspondence review pending.",
+      "course_batch_status": "lean_passed",
+      "verification_scope": "Lean accepted formalized declaration; manual statement correspondence reviewed, with usual domain extensions and 0-based reindexing. Original printed proof not verified.",
       "previous_run": {
         "batch": "CAL1-006",
         "status": "lean_passed_pending_statement_review",
         "evidence": "verification/results/CAL1-006.json"
-      }
+      },
+      "course_run_evidence": "verification/results/CAL1-007.json",
+      "statement_review": "台帳の原文定理文とLean宣言を照合し、通常の定義の対応のもとで仮定・結論が対応することを確認。",
+      "original_proof_audit": "not_completed",
+      "curriculum_dependency_audit": "not_completed",
+      "run_evidence": "verification/results/CAL1-007.json"
     },
     {
       "id": "CAL1-T-12.4",
@@ -2617,16 +2834,21 @@
         "last_line": 414,
         "evidence_last_line": 415
       },
-      "status": "lean_passed_pending_statement_review",
+      "status": "lean_passed_statement_scope_review_required",
       "course_batch": "CAL1-007",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_12_4",
-      "course_batch_status": "replay_pending",
-      "verification_scope": "Candidate proof; run and statement correspondence review pending.",
+      "course_batch_status": "lean_passed",
+      "verification_scope": "Lean accepted formalized declaration; original wording/scope requires review.",
       "previous_run": {
         "batch": "CAL1-006",
         "status": "lean_passed_pending_statement_review",
         "evidence": "verification/results/CAL1-006.json"
-      }
+      },
+      "course_run_evidence": "verification/results/CAL1-007.json",
+      "statement_review": "Leanは a<b を仮定。原文は直前のRolleの定理と異なりこの条件を明示していない。a=b では内点の存在が偽。追記が必要。",
+      "original_proof_audit": "not_completed",
+      "curriculum_dependency_audit": "not_completed",
+      "run_evidence": "verification/results/CAL1-007.json"
     },
     {
       "id": "CAL1-T-12.5",
@@ -2640,16 +2862,21 @@
         "last_line": 426,
         "evidence_last_line": 427
       },
-      "status": "lean_passed_pending_statement_review",
+      "status": "lean_passed_statement_scope_review_required",
       "course_batch": "CAL1-007",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_12_5",
-      "course_batch_status": "replay_pending",
-      "verification_scope": "Candidate proof; run and statement correspondence review pending.",
+      "course_batch_status": "lean_passed",
+      "verification_scope": "Lean accepted formalized declaration; original wording/scope requires review.",
       "previous_run": {
         "batch": "CAL1-006",
         "status": "lean_passed_pending_statement_review",
         "evidence": "verification/results/CAL1-006.json"
-      }
+      },
+      "course_run_evidence": "verification/results/CAL1-007.json",
+      "statement_review": "Leanは a<b を仮定。原文にこの条件を明記する必要がある。",
+      "original_proof_audit": "not_completed",
+      "curriculum_dependency_audit": "not_completed",
+      "run_evidence": "verification/results/CAL1-007.json"
     },
     {
       "id": "CAL1-C-12.6",
@@ -2663,16 +2890,21 @@
         "last_line": 428,
         "evidence_last_line": 429
       },
-      "status": "lean_passed_pending_statement_review",
+      "status": "statement_verified",
       "course_batch": "CAL1-007",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_C_12_6",
-      "course_batch_status": "replay_pending",
-      "verification_scope": "Candidate proof; run and statement correspondence review pending.",
+      "course_batch_status": "lean_passed",
+      "verification_scope": "Lean accepted formalized declaration; manual statement correspondence reviewed, with usual domain extensions and 0-based reindexing. Original printed proof not verified.",
       "previous_run": {
         "batch": "CAL1-006",
         "status": "lean_passed_pending_statement_review",
         "evidence": "verification/results/CAL1-006.json"
-      }
+      },
+      "course_run_evidence": "verification/results/CAL1-007.json",
+      "statement_review": "台帳の原文定理文とLean宣言を照合し、通常の定義の対応のもとで仮定・結論が対応することを確認。",
+      "original_proof_audit": "not_completed",
+      "curriculum_dependency_audit": "not_completed",
+      "run_evidence": "verification/results/CAL1-007.json"
     },
     {
       "id": "CAL1-C-12.7",
@@ -2685,16 +2917,21 @@
         "first_line": 430,
         "last_line": 430
       },
-      "status": "lean_passed_pending_statement_review",
+      "status": "statement_verified",
       "course_batch": "CAL1-007",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_C_12_7",
-      "course_batch_status": "replay_pending",
-      "verification_scope": "Candidate proof; run and statement correspondence review pending.",
+      "course_batch_status": "lean_passed",
+      "verification_scope": "Lean accepted formalized declaration; manual statement correspondence reviewed, with usual domain extensions and 0-based reindexing. Original printed proof not verified.",
       "previous_run": {
         "batch": "CAL1-006",
         "status": "lean_passed_pending_statement_review",
         "evidence": "verification/results/CAL1-006.json"
-      }
+      },
+      "course_run_evidence": "verification/results/CAL1-007.json",
+      "statement_review": "任意の二点を昇順に並べ、閉部分区間に適用できる。等しい二点では自明。原文を含む。",
+      "original_proof_audit": "not_completed",
+      "curriculum_dependency_audit": "not_completed",
+      "run_evidence": "verification/results/CAL1-007.json"
     },
     {
       "id": "CAL1-Q-12.8",
@@ -2761,16 +2998,21 @@
         "last_line": 445,
         "evidence_last_line": 448
       },
-      "status": "lean_passed_pending_statement_review",
+      "status": "statement_verified",
       "course_batch": "CAL1-007",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_13_2",
-      "course_batch_status": "replay_pending",
-      "verification_scope": "Statement candidate; proof-search tactic is untested and may fail, substantive proof not yet completed.",
+      "course_batch_status": "lean_passed",
+      "verification_scope": "Lean accepted formalized declaration; manual statement correspondence reviewed, with usual domain extensions and 0-based reindexing. Original printed proof not verified.",
       "previous_run": {
         "batch": "CAL1-006",
         "status": "lean_passed_pending_statement_review",
         "evidence": "verification/results/CAL1-006.json"
-      }
+      },
+      "course_run_evidence": "verification/results/CAL1-007.json",
+      "statement_review": "台帳の原文定理文とLean宣言を照合し、通常の定義の対応のもとで仮定・結論が対応することを確認。",
+      "original_proof_audit": "not_completed",
+      "curriculum_dependency_audit": "not_completed",
+      "run_evidence": "verification/results/CAL1-007.json"
     },
     {
       "id": "CAL1-C-13.3",
@@ -2784,16 +3026,21 @@
         "last_line": 449,
         "evidence_last_line": 450
       },
-      "status": "lean_passed_pending_statement_review",
+      "status": "statement_verified",
       "course_batch": "CAL1-007",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_C_13_3",
-      "course_batch_status": "replay_pending",
-      "verification_scope": "Statement candidate; proof-search tactic is untested and may fail, substantive proof not yet completed.",
+      "course_batch_status": "lean_passed",
+      "verification_scope": "Lean accepted formalized declaration; manual statement correspondence reviewed, with usual domain extensions and 0-based reindexing. Original printed proof not verified.",
       "previous_run": {
         "batch": "CAL1-006",
         "status": "lean_passed_pending_statement_review",
         "evidence": "verification/results/CAL1-006.json"
-      }
+      },
+      "course_run_evidence": "verification/results/CAL1-007.json",
+      "statement_review": "台帳の原文定理文とLean宣言を照合し、通常の定義の対応のもとで仮定・結論が対応することを確認。",
+      "original_proof_audit": "not_completed",
+      "curriculum_dependency_audit": "not_completed",
+      "run_evidence": "verification/results/CAL1-007.json"
     },
     {
       "id": "CAL1-T-13.4",
@@ -2807,16 +3054,21 @@
         "last_line": 453,
         "evidence_last_line": 454
       },
-      "status": "lean_passed_pending_statement_review",
+      "status": "lean_passed_statement_scope_review_required",
       "course_batch": "CAL1-007",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_13_4",
-      "course_batch_status": "replay_pending",
-      "verification_scope": "Statement candidate; proof-search tactic is untested and may fail, substantive proof not yet completed.",
+      "course_batch_status": "lean_passed",
+      "verification_scope": "Lean accepted formalized declaration; original wording/scope requires review.",
       "previous_run": {
         "batch": "CAL1-006",
         "status": "lean_passed_pending_statement_review",
         "evidence": "verification/results/CAL1-006.json"
-      }
+      },
+      "course_run_evidence": "verification/results/CAL1-007.json",
+      "statement_review": "Leanの除法は分母0でも定義される。極限等式は検証済みだが、原文の商の定義可能性（十分近い穿孔近傍で g≠0）を独立した結論として未検証。原文証明ではRolleにより示している。",
+      "original_proof_audit": "not_completed",
+      "curriculum_dependency_audit": "not_completed",
+      "run_evidence": "verification/results/CAL1-007.json"
     },
     {
       "id": "CAL1-W-13.5",
@@ -2884,16 +3136,21 @@
         "last_line": 469,
         "evidence_last_line": 474
       },
-      "status": "lean_passed_pending_statement_review",
+      "status": "statement_verified",
       "course_batch": "CAL1-007",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_14_2",
-      "course_batch_status": "replay_pending",
-      "verification_scope": "Statement candidate; proof-search tactic is untested and may fail, substantive proof not yet completed.",
+      "course_batch_status": "lean_passed",
+      "verification_scope": "Lean accepted formalized declaration; manual statement correspondence reviewed, with usual domain extensions and 0-based reindexing. Original printed proof not verified.",
       "previous_run": {
         "batch": "CAL1-006",
         "status": "lean_passed_pending_statement_review",
         "evidence": "verification/results/CAL1-006.json"
-      }
+      },
+      "course_run_evidence": "verification/results/CAL1-007.json",
+      "statement_review": "C^n と n+1 階微分可能性を区別し、C^(n+1)を要求しない。",
+      "original_proof_audit": "not_completed",
+      "curriculum_dependency_audit": "not_completed",
+      "run_evidence": "verification/results/CAL1-007.json"
     },
     {
       "id": "CAL1-C-14.3",
@@ -2906,16 +3163,21 @@
         "first_line": 475,
         "last_line": 477
       },
-      "status": "lean_passed_pending_statement_review",
+      "status": "lean_passed_statement_scope_review_required",
       "course_batch": "CAL1-007",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_C_14_3",
-      "course_batch_status": "replay_pending",
-      "verification_scope": "Candidate proof; run and statement correspondence review pending.",
+      "course_batch_status": "lean_passed",
+      "verification_scope": "Lean accepted formalized declaration; original wording/scope requires review.",
       "previous_run": {
         "batch": "CAL1-006",
         "status": "lean_passed_pending_statement_review",
         "evidence": "verification/results/CAL1-006.json"
-      }
+      },
+      "course_run_evidence": "verification/results/CAL1-007.json",
+      "statement_review": "Leanは x≠a を明示。直前のTaylor定理の仮定を引き継ぐなら一致する。x=a を含める場合は Taylor多項式の中心での値から自明だが、その場合の形式証明は未収録。",
+      "original_proof_audit": "not_completed",
+      "curriculum_dependency_audit": "not_completed",
+      "run_evidence": "verification/results/CAL1-007.json"
     },
     {
       "id": "CAL1-W-14.4",
@@ -2943,16 +3205,21 @@
         "last_line": 484,
         "evidence_last_line": 485
       },
-      "status": "lean_passed_pending_statement_review",
+      "status": "statement_verified",
       "course_batch": "CAL1-007",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_C_14_5",
-      "course_batch_status": "replay_pending",
-      "verification_scope": "Statement candidate; proof-search tactic is untested and may fail, substantive proof not yet completed.",
+      "course_batch_status": "lean_passed",
+      "verification_scope": "Lean accepted formalized declaration; manual statement correspondence reviewed, with usual domain extensions and 0-based reindexing. Original printed proof not verified.",
       "previous_run": {
         "batch": "CAL1-006",
         "status": "lean_passed_pending_statement_review",
         "evidence": "verification/results/CAL1-006.json"
-      }
+      },
+      "course_run_evidence": "verification/results/CAL1-007.json",
+      "statement_review": "台帳の原文定理文とLean宣言を照合し、通常の定義の対応のもとで仮定・結論が対応することを確認。",
+      "original_proof_audit": "not_completed",
+      "curriculum_dependency_audit": "not_completed",
+      "run_evidence": "verification/results/CAL1-007.json"
     },
     {
       "id": "CAL1-Q-14.6",
@@ -3019,16 +3286,21 @@
         "last_line": 517,
         "evidence_last_line": 522
       },
-      "status": "lean_passed_pending_statement_review",
+      "status": "statement_verified",
       "course_batch": "CAL1-007",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_15_2",
-      "course_batch_status": "replay_pending",
-      "verification_scope": "Statement candidate; proof-search tactic is untested and may fail, substantive proof not yet completed.",
+      "course_batch_status": "lean_passed",
+      "verification_scope": "Lean accepted formalized declaration; manual statement correspondence reviewed, with usual domain extensions and 0-based reindexing. Original printed proof not verified.",
       "previous_run": {
         "batch": "CAL1-006",
         "status": "lean_passed_pending_statement_review",
         "evidence": "verification/results/CAL1-006.json"
-      }
+      },
+      "course_run_evidence": "verification/results/CAL1-007.json",
+      "statement_review": "すべての反復点が定義域内で分母非零、収束、二次誤差評価を明示。",
+      "original_proof_audit": "not_completed",
+      "curriculum_dependency_audit": "not_completed",
+      "run_evidence": "verification/results/CAL1-007.json"
     },
     {
       "id": "CAL1-W-15.3",
@@ -3082,16 +3354,21 @@
         "last_line": 533,
         "evidence_last_line": 534
       },
-      "status": "lean_passed_pending_statement_review",
+      "status": "statement_verified",
       "course_batch": "CAL1-007",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_P_15_6",
-      "course_batch_status": "replay_pending",
-      "verification_scope": "Candidate proof; run and statement correspondence review pending.",
+      "course_batch_status": "lean_passed",
+      "verification_scope": "Lean accepted formalized declaration; manual statement correspondence reviewed, with usual domain extensions and 0-based reindexing. Original printed proof not verified.",
       "previous_run": {
         "batch": "CAL1-006",
         "status": "lean_passed_pending_statement_review",
         "evidence": "verification/results/CAL1-006.json"
-      }
+      },
+      "course_run_evidence": "verification/results/CAL1-007.json",
+      "statement_review": "Newton反復に限らず非負誤差列の二次評価から導く。Ce₀<1 は評価式自体に不要だが原文通り保持。",
+      "original_proof_audit": "not_completed",
+      "curriculum_dependency_audit": "not_completed",
+      "run_evidence": "verification/results/CAL1-007.json"
     },
     {
       "id": "LIN1-D-1.1",
