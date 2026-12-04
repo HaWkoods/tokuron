@@ -3,7 +3,7 @@ import Mathlib
 set_option autoImplicit false
 namespace Tokuron.LIN1
 
--- LIN1-013: expanded verification candidates.
+-- LIN1-014: expanded verification candidates.
 section Field
 variable {K : Type*} [Field K]
 
@@ -554,8 +554,8 @@ section MatrixRepresentation
 variable {K V W X : Type*} [Field K]
   [AddCommGroup V] [Module K V] [AddCommGroup W] [Module K W]
   [AddCommGroup X] [Module K X]
-variable {ι κ λ' : Type*} [Fintype ι] [DecidableEq ι]
-  [Fintype κ] [DecidableEq κ] [Fintype λ'] [DecidableEq λ']
+variable {ι κ idxX : Type*} [Fintype ι] [DecidableEq ι]
+  [Fintype κ] [DecidableEq κ] [Fintype idxX] [DecidableEq idxX]
 
 theorem matrix_representation_coordinates
     (b : Module.Basis ι K V) (c : Module.Basis κ K W)
@@ -565,7 +565,7 @@ theorem matrix_representation_coordinates
 
 theorem matrix_representation_composition
     (b : Module.Basis ι K V) (c : Module.Basis κ K W)
-    (d : Module.Basis λ' K X) (T : V →ₗ[K] W) (S : W →ₗ[K] X) :
+    (d : Module.Basis idxX K X) (T : V →ₗ[K] W) (S : W →ₗ[K] X) :
     LinearMap.toMatrix b d (S.comp T) =
       LinearMap.toMatrix c d S * LinearMap.toMatrix b c T := by
   exact LinearMap.toMatrix_comp b c d S T
@@ -580,7 +580,8 @@ theorem change_basis_representation
     (T : V →ₗ[K] W) :
     LinearMap.toMatrix b' c' T =
       c'.toMatrix c * LinearMap.toMatrix b c T * b.toMatrix b' := by
-  exact?
+  symm
+  rw [basis_toMatrix_mul_linearMap_toMatrix, linearMap_toMatrix_mul_basis_toMatrix]
 
 end MatrixRepresentation
 
@@ -717,5 +718,5 @@ end NormalizedGramSchmidt
 #print axioms normalized_gram_schmidt
 #print axioms normalized_gram_schmidt_prefix
 
-#eval IO.println "END LIN1-013"
+#eval IO.println "END LIN1-014"
 end Tokuron.LIN1
