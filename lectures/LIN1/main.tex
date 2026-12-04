@@ -1,7 +1,7 @@
 % !TeX program = pLaTeX
-% UTF-8; platex -kanji=utf8 CAL1.tex (twice), dvipdfmx CAL1.dvi
-\documentclass[a4paper,11pt,nomag,dvipdfmx]{jsarticle}
-\usepackage[a4paper,top=25mm,bottom=25mm,left=25mm,right=25mm,headheight=15pt]{geometry}
+% UTF-8; platex -kanji=utf8 LIN1.tex (twice), dvipdfmx LIN1.dvi
+\documentclass[a5paper,10pt,nomag,dvipdfmx]{jsarticle}
+\usepackage[a5paper,top=17mm,bottom=17mm,left=16mm,right=16mm,headheight=15pt]{geometry}
 \usepackage{amsmath,amssymb,amsthm,bm,lmodern}
 \usepackage[dvipdfmx]{graphicx}
 \usepackage{tikz}
@@ -9,7 +9,9 @@
 \usepackage[dvipdfmx,hidelinks,bookmarksnumbered]{hyperref}
 \usepackage{pxjahyper}
 \setlength{\parindent}{1zw}
-\setlength{\parskip}{0pt}
+\setlength{\parskip}{1pt}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
 \setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
 \setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
 \setcounter{tocdepth}{1}
@@ -35,33 +37,38 @@
 {\large 線形方程式・線形空間・行列式}\par\vspace{3mm}
 学部1年次前期\qquad 全15回\par\vspace{6mm}
 \end{center}
-\noindent\textbf{前提知識}\quad 高等学校までの数学と基礎的な論理．同時開講の集合と論理・微分積分学 I の知識は仮定しない．
+\noindent\textbf{前提知識}\quad 高等学校までの数学（整数の整除，素数，実数・複素数の演算，平方根，初等幾何），命題論理，数学的帰納法を仮定する．集合・写像の基本用語は第1回で導入する．同時開講の集合と論理・微分積分学 I の知識，極限，測度論は仮定しない．
 
 \noindent\textbf{到達目標}\quad 連立一次方程式の解法を出発点として，線形空間と線形写像の理論を構築する．次元定理により方程式の解の構造を明らかにし，Euclid内積と行列式を導入して代数と幾何を結びつける．
 
 \noindent\textbf{本講義の方針}\quad 有限次元を中心とし，計算手続きの背後にある一般的な定理を証明する．後期の微分積分学 II，線形代数学 II および位相空間論に必要となる知識を確立する．
 \hypersetup{pdftitle={線形代数学 I},pdfauthor={特論},pdfsubject={学部1年次前期 全15回}}
+\clearpage
 \begingroup\small\tableofcontents\endgroup\clearpage
 \lec{数ベクトルとスカラー}\label{l1}
 \subsection*{体と記号}
 集合 $A$ の元であることを $x\in A$，$A$ のすべての元が $B$ に属することを $A\subset B$ と書く．$\{x\in A:P(x)\}$ は条件 $P(x)$ を満たす元の集合である．集合の和・共通部分を $A\cup B,A\cap B$ と書く．写像 $f:A\to B$ は各 $x\in A$ にただ一つの $f(x)\in B$ を対応させる．異なる元が異なる像をもつとき単射，$B$ の各元がある元の像であるとき全射，両方を満たすとき全単射という．
+集合 $A,B$ の直積 $A\times B$ は順序対 $(a,b)$ ($a\in A,b\in B$) の集合である．写像 $f:A\to B,g:B\to C$ の合成 $g\circ f:A\to C$ を $(g\circ f)(x)=g(f(x))$ と定める．各元を自身に移す写像を恒等写像 $\mathrm{id}_A$ といい，全単射 $f$ について $f(x)=y$ となる唯一の $x$ を $y$ に対応させる写像を逆写像 $f^{-1}$ という．元の個数が自然数である集合を有限集合と呼ぶ．自然数は $0$ から始める．
+\begin{df}[二項演算] 集合 $X$ 上の二項演算とは写像 $X\times X\to X$ である．値を $x*y$ と書く．任意の $x,y,z$ について $(x*y)*z=x*(y*z)$ が成り立つとき結合的，$x*y=y*x$ が成り立つとき可換という．すべての $x$ に対して $e*x=x*e=x$ となる $e$ を単位元，$x*y=y*x=e$ となる $y$ を $x$ の逆元という．\end{df}
+単位元の一意性は $e=e*e'=e'$ から，結合的な演算での逆元の一意性は $y=y*(x*z)=(y*x)*z=z$ から従う．
 \begin{df}[体] 集合 $\F$ に加法と乗法が定められ，次が成り立つとき体という．
 \begin{enumerate}\item 加法は結合的かつ可換であり，単位元 $0$ と各元の逆元 $-a$ が存在する．
 \item 乗法は結合的かつ可換であり，単位元 $1\ne0$ と各非零元の逆元 $a^{-1}$ が存在する．
-\item 任意の $a,b,c\in\F$ について $a(b+c)=ab+ac$ が成り立つ．\end{enumerate}\end{df}
+\item 任意の $a,b,c\in\F$ について $a(b+c)=ab+ac$ が成り立つ（分配律）．\end{enumerate}
+$a-b=a+(-b)$，$a/b=ab^{-1}$ ($b\ne0$) と定める．有限和 $\sum$，有限積 $\prod$ は順次加法，乗法を適用した値であり，空和を $0$，空積を $1$ とする．\end{df}
 \begin{ex} 有理数体 $\Q$，実数体 $\R$，複素数体 $\C$ を例とする．整数全体 $\Z$ は体ではない．素数 $p$ に対して，整数を $p$ で割った余りの集合 $\{0,1,\ldots,p-1\}$ は，和・積を $p$ で割った余りで定めると体となる．非零な余り $a$ の倍数 $a,2a,\ldots,(p-1)a$ は互いに異なる非零な余りを与えるから，そのうち一つは $1$ である．\end{ex}
 \begin{pr} 体において $0a=0$，$(-a)b=-(ab)$ が成り立ち，$ab=0$ ならば $a=0$ または $b=0$ である．\end{pr}
 \begin{proof} $0a=(0+0)a=0a+0a$ から第一式を得る．$ab+(-a)b=(a-a)b=0$ から第二式を得る．$a\ne0$ ならば $ab=0$ の両辺に $a^{-1}$ を掛ければ $b=0$ である．\end{proof}
 以下，一般の定義・定理では $\F$ は任意の体とする．具体的な数値の計算例・演習は特に断らない限り実数体上で考える．実数・複素数の通常の演算，実数の大小関係と非負数の平方根は高校数学として用いるが，実数の完備性や極限は用いない．
 \subsection*{座標ベクトル}
-\begin{df} $n$ を正整数とする．$\F$ の元を $n$ 個並べた組全体を $\F^n$ と書く．その元は列ベクトル $x=(x_1,\ldots,x_n)^t$ で表す．加法，スカラー倍を
+\begin{df} $n$ を正整数とする．$\F$ の元を $n$ 個並べた組全体を $\F^n$ と書く．その元を数ベクトルと呼び，縦に並べた列ベクトル $x=(x_1,\ldots,x_n)^t$ で表す（ここで上付き $t$ は縦に並べる記号である）．体の元をスカラーと呼ぶ．加法，スカラー倍を
 \[ (x+y)_i=x_i+y_i,\qquad (ax)_i=ax_i \quad(1\le i\le n)\]
 で定める．各成分が零であるベクトルを $0$ と書く．$\F^0$ は空の組のみからなる零空間を表すものとする．\end{df}
 \begin{pr} $\F^n$ の加法は結合的かつ可換で，零ベクトルおよび加法の逆元をもつ．また
 \[a(x+y)=ax+ay,\quad(a+b)x=ax+bx,\quad a(bx)=(ab)x,\quad1x=x\]
 が成り立つ．\end{pr}
 \begin{proof} 各成分について体の公理を適用すればよい．例えば $(a(x+y))_i=a(x_i+y_i)=ax_i+ay_i$ である．\end{proof}
-\begin{df} ベクトル $v_1,\ldots,v_r$ とスカラー $a_1,\ldots,a_r$ に対し，$\sum_{j=1}^r a_jv_j$ を線形結合という．第 $i$ 成分のみ $1$，他は $0$ であるベクトルを $e_i$ とすると，$x=\sum_{i=1}^n x_i e_i$ である．\end{df}
+\begin{df} ベクトル $v_1,\ldots,v_r$ とスカラー $a_1,\ldots,a_r$ に対し，$\sum_{j=1}^r a_jv_j$ を線形結合という．第 $i$ 成分のみ $1$，他は $0$ であるベクトルを $e_i$ と書き，標準ベクトルと呼ぶ．各成分を比較すると $x=\sum_{i=1}^n x_i e_i$ である．\end{df}
 \begin{center}
 \begin{tikzpicture}[scale=.95,>=stealth]
 \draw[->] (-.2,0)--(4,0) node[right]{$x_1$};\draw[->] (0,-.2)--(0,2.8) node[above]{$x_2$};
@@ -87,7 +94,11 @@
 このように行列の積は一般に可換でない．\end{ex}
 \begin{thm}[行列演算の法則]\label{matlaw} 積と和が定義できるサイズにおいて，結合律 $(AB)C=A(BC)$，分配律 $A(B+C)=AB+AC$，$(A+B)C=AC+BC$，スカラーとの両立性 $(aA)B=a(AB)=A(aB)$ が成り立つ．また $I_mA=AI_n=A$．\end{thm}
 \begin{proof} $C$ のサイズを $p\times q$ とすると，
-\[((AB)C)_{ij}=\sum_{k=1}^p\sum_{l=1}^n a_{il}b_{lk}c_{kj}=\sum_{l=1}^n a_{il}\sum_{k=1}^p b_{lk}c_{kj}=(A(BC))_{ij}.\]
+\[\begin{aligned}
+((AB)C)_{ij}&=\sum_{k=1}^p\sum_{l=1}^n a_{il}b_{lk}c_{kj}\\
+&=\sum_{l=1}^n a_{il}\sum_{k=1}^p b_{lk}c_{kj}\\
+&=(A(BC))_{ij}.
+\end{aligned}\]
 有限和の順序の交換と体の分配律を用いた．他の公式も成分を比較して従う．\end{proof}
 \begin{df} $A=(a_{ij})$ の行と列を交換した $n\times m$ 行列 $A^t=(a_{ji})$ を転置行列という．\end{df}
 \begin{pr} $(A+B)^t=A^t+B^t$，$(A^t)^t=A$，$(AB)^t=B^tA^t$ が成り立つ．\end{pr}
@@ -110,7 +121,7 @@
 \begin{problem} $A,B$ が $n$ 次正方行列で $AB=BA$ なら，$(A+B)^2=A^2+2AB+B^2$ を示せ．逆にこの等式から $AB=BA$ が従うか．\end{problem}
 
 \lec{連立一次方程式}\label{l3}
-\begin{df} $A\in\mat_{m,n}(\F)$，$b\in\F^m$ に対し，$Ax=b$ を連立一次方程式という．$A$ を係数行列，$(A\mid b)$ を拡大係数行列という．$b=0$ のとき斉次，そうでないとき非斉次という．\end{df}
+\begin{df} $A\in\mat_{m,n}(\F)$，$b\in\F^m$ に対し，未知の列ベクトル $x\in\F^n$ についての等式 $Ax=b$ を連立一次方程式という．これを満たす $x$ を解，解全体を解集合という．$A$ を係数行列，$(A\mid b)$ を拡大係数行列という．$b=0$ のとき斉次，そうでないとき非斉次という．\end{df}
 方程式の解を変えずに，その表示を簡単にすることを考える．
 \begin{df} 行列の行に対する次の三操作を行基本変形という．
 \begin{enumerate}\item 二つの行を交換する．\item 一つの行を非零スカラー倍する．\item 一つの行に別の行のスカラー倍を加える．\end{enumerate}\end{df}
@@ -118,16 +129,23 @@
 \begin{proof} 第一の操作は方程式の順序を変えるだけである．第二，第三の操作を施しても，もとの解は変形後の方程式を満たす．各操作は同種の逆操作によって戻せるため，逆も成り立つ．\end{proof}
 \begin{df} 行列の非零行における最初の非零成分を主成分（pivot）と呼ぶ．零行が末尾にあり，各非零行の主成分の列番号が上から下に狭義増加するとき，階段形という．\end{df}
 \begin{thm}[階段形への変形]\label{echelon} 任意の行列は有限回の行基本変形によって階段形にできる．\end{thm}
-\begin{proof} 零行列なら終了する．非零成分のある最も左の列 $j$ を選び，その列の非零成分をもつ行を第一行と交換する．第一行の $j$ 成分を $a\ne0$ とする．第 $i$ 行から $(a_{ij}/a)$ 倍の第一行を引けば，第一行より下の第 $j$ 列が零となる．残った行について同じ操作を繰り返す．既に処理した列より左には非零成分が生じない．処理する行数が毎回減少するので有限回で終わる．\end{proof}
-\begin{thm}[解の存在判定]\label{consistent} 拡大係数行列を階段形にしたとき，係数部分がすべて零で右辺のみ非零である行があれば解は存在しない．そのような行がなければ解は存在する．この場合，係数部分の主成分のない列に対応する未知数を自由に選ぶことにより，すべての解がただ一つずつ定まる．\end{thm}
-\begin{proof} 前半の行は $0=c$ ($c\ne0$) を表す．そうでなければ，主成分のない列の未知数を任意に固定し，最下段の非零行から上に向かって解く．主成分は非零なので，対応する未知数を一意に定められる．零行の方程式は常に満たされる．命題\ref{rowsol}により，もとの方程式にも同じ結論が成り立つ．\end{proof}
+\begin{proof} 行数 $m$ に関する帰納法による．$m=0$ または全成分が零なら既に階段形である．そうでなければ非零成分を含む最も左の列 $j$ を選ぶ．その列の非零成分を含む行を第一行と交換し，第一行の $j$ 成分を $a\ne0$ とする．各 $i>1$ について第 $i$ 行から $(a_{ij}/a)$ 倍の第一行を引く．
+これで第一行より下の行の第 $1$ 列から第 $j$ 列までの成分はすべて零となる．残りの $m-1$ 行に帰納法を適用し，その行のみに行基本変形を施す．零である最初の $j$ 列は零のままであり，残りの非零行の主成分は第 $j$ 列より右にある．第一行の主成分と合わせて全体が階段形となる．\end{proof}
+\begin{thm}[解の存在判定]\label{consistent} 拡大係数行列を階段形にしたとき，係数部分がすべて零で右辺のみ非零である行があれば解は存在しない．そのような行がなければ解は存在する．この場合，係数部分の主成分のない列に対応する未知数（自由変数）を任意に指定すると，その指定を満たす解がただ一つ存在する．\end{thm}
+\begin{proof} 前半の行は $0=c$ ($c\ne0$) を表す．そうでなければ，主成分のない列の未知数を任意に固定し，最下段の非零行から上に向かって解く．第 $i$ 非零行の主成分の列番号を $j_i$ とする．$j_1<\cdots<j_r$ であるから，逆順に
+\[
+x_{j_i}=\frac{b_i-\sum_{k>j_i}a_{ik}x_k}{a_{i j_i}}
+\]
+と定める際，右辺の未知数はすべて既に定まっている．分母は非零であるから各段で解は存在して一意であり，帰納的に全非零行を満たす唯一の解が得られる．零行の方程式は常に満たされる．命題\ref{rowsol}により，もとの方程式にも同じ結論が成り立つ．\end{proof}
 \begin{worked} 実数体上で次の方程式を解け．
 \[\begin{cases}x+2y-z=1,\\2x+3y+z=4,\\3x+5y=5.\end{cases}\]
 \end{worked}
 \begin{sol} 拡大係数行列を変形する．
-\[\left(\begin{array}{rrr|r}1&2&-1&1\\2&3&1&4\\3&5&0&5\end{array}\right)
-\longrightarrow\left(\begin{array}{rrr|r}1&2&-1&1\\0&-1&3&2\\0&-1&3&2\end{array}\right)
-\longrightarrow\left(\begin{array}{rrr|r}1&2&-1&1\\0&-1&3&2\\0&0&0&0\end{array}\right).\]
+\[\begin{aligned}
+&\left(\begin{array}{rrr|r}1&2&-1&1\\2&3&1&4\\3&5&0&5\end{array}\right)\\
+&\quad\longrightarrow\left(\begin{array}{rrr|r}1&2&-1&1\\0&-1&3&2\\0&-1&3&2\end{array}\right)\\
+&\quad\longrightarrow\left(\begin{array}{rrr|r}1&2&-1&1\\0&-1&3&2\\0&0&0&0\end{array}\right).
+\end{aligned}\]
 $z=t$ とおくと $y=3t-2$，$x=5-5t$ である．従って解全体は $(5,-2,0)^t+t(-5,3,1)^t$ ($t\in\R$)．\end{sol}
 \begin{worked} 上の方程式の第三式の右辺だけを $6$ に変えるとどうなるか．\end{worked}
 \begin{sol} 最終行が $(0,0,0\mid1)$ となる．従って解は存在しない．\end{sol}
@@ -137,7 +155,7 @@ $z=t$ とおくと $y=3t-2$，$x=5-5t$ である．従って解全体は $(5,-2,
 \lec{Gauss消去法}\label{l4}
 \begin{df} 階段形において，すべての主成分が $1$ であり，主成分のある各列の他の成分がすべて零であるものを簡約階段形という．\end{df}
 \begin{pr} 任意の行列を行基本変形によって簡約階段形にできる．\end{pr}
-\begin{proof} 定理\ref{echelon}によって階段形にした後，各非零行を主成分の逆数倍する．下の非零行から順に，その主成分の上側の成分を行の加算によって零にすればよい．\end{proof}
+\begin{proof} 定理\ref{echelon}によって階段形にした後，各非零行を主成分の逆数倍する．最下段の非零行から上に向かい，主成分が $1$ である行の適当な倍を上の各行から引く．その行の主成分より左は零なので，上の行の主成分は変わらない．処理済みの主成分の列では，現在の行の成分は既に零である．従って処理済みの列も変わらず，有限回で簡約階段形になる．\end{proof}
 \begin{df} $I_m$ に一回の行基本変形を施して得られる $m$ 次行列を基本行列という．\end{df}
 \begin{pr}\label{elem} $A$ に行基本変形を施した行列は，対応する基本行列 $E$ により $EA$ と表される．基本行列は可逆である．\end{pr}
 \begin{proof} 行の交換・スカラー倍・他の行の倍の加算は，それぞれ $E$ の行と $A$ の列との積で同じ操作となる．逆操作の基本行列を $F$ とすれば，$I_m$ に二つの操作を順に適用して $FE=EF=I_m$ を得る．\end{proof}
@@ -148,10 +166,10 @@ $z=t$ とおくと $y=3t-2$，$x=5-5t$ である．従って解全体は $(5,-2,
 \begin{worked} $A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$ の逆行列を求めよ（$\R$ 上）．\end{worked}
 \begin{sol}
 \[\begin{aligned}
-&\left(\begin{array}{rr|rr}1&2&1&0\\3&4&0&1\end{array}\right)\longrightarrow
-\left(\begin{array}{rr|rr}1&2&1&0\\0&-2&-3&1\end{array}\right)\\[4pt]
-&\hspace{1em}\longrightarrow\left(\begin{array}{rr|rr}1&2&1&0\\0&1&3/2&-1/2\end{array}\right)\longrightarrow
-\left(\begin{array}{rr|rr}1&0&-2&1\\0&1&3/2&-1/2\end{array}\right).
+&\left(\begin{array}{rr|rr}1&2&1&0\\3&4&0&1\end{array}\right)\\
+&\quad\longrightarrow\left(\begin{array}{rr|rr}1&2&1&0\\0&-2&-3&1\end{array}\right)\\
+&\quad\longrightarrow\left(\begin{array}{rr|rr}1&2&1&0\\0&1&3/2&-1/2\end{array}\right)\\
+&\quad\longrightarrow\left(\begin{array}{rr|rr}1&0&-2&1\\0&1&3/2&-1/2\end{array}\right).
 \end{aligned}\]
 従って $A^{-1}=\begin{pmatrix}-2&1\\3/2&-1/2\end{pmatrix}$．\end{sol}
 \begin{cor} $n$ 次正方行列 $A,B$ について $AB=I_n$ ならば $BA=I_n$ である．\end{cor}
@@ -172,7 +190,7 @@ $z=t$ とおくと $y=3t-2$，$x=5-5t$ である．従って解全体は $(5,-2,
 \item $a(bu)=(ab)u$，$1u=u$．\end{enumerate}\end{df}
 \begin{pr} 線形空間で零ベクトルと各元の加法逆元は一意である．また $0u=0$，$a0=0$，$(-1)u=-u$ が成り立つ．$au=0$ なら $a=0$ または $u=0$ である．\end{pr}
 \begin{proof} 二つの零元があれば $0=0+0'=0'$．二つの逆元 $v,w$ があれば $v=v+(u+w)=(v+u)+w=w$ である．$0u=0u+0u$，$a0=a0+a0$ の両辺からそれぞれ $0u,a0$ を引けば最初の二式を得る．$u+(-1)u=(1-1)u=0$ より第三式．$a\ne0$ のとき $au=0$ に $a^{-1}$ を作用させると $u=0$．\end{proof}
-\begin{ex} $\F^n$，行列全体 $\mat_{m,n}(\F)$ は成分ごとの演算で線形空間となる．多項式全体 $\F[t]$ も通常の和・スカラー倍で線形空間となる．ここで多項式は有限個の係数の形式的な列とみなす（有限体では多項式関数と区別する必要がある）．\end{ex}
+\begin{ex} $\F^n$，行列全体 $\mat_{m,n}(\F)$ は成分ごとの演算で線形空間となる．多項式全体 $\F[t]$ も通常の和・スカラー倍で線形空間となる．ここで多項式とは形式的な和 $\sum_{k=0}^d a_kt^k$ であり，末尾に零係数を補った列が一致するとき同じとする．和とスカラー倍は係数ごとに定める．非零多項式の非零係数の最大添字を次数という．零多項式は任意の非負整数 $d$ に対して次数 $d$ 以下に含める．\end{ex}
 \begin{ex} 集合 $X$ から $\F$ への写像全体を $\mathrm{Map}(X,\F)$ と書く．$(f+g)(x)=f(x)+g(x)$，$(af)(x)=af(x)$ と定めると線形空間となる．零元は恒等的に零の関数である．\end{ex}
 \begin{df}[部分空間] 線形空間 $V$ の部分集合 $W$ が，$V$ の演算を制限したものにより線形空間になるとき $W$ を $V$ の部分空間という．\end{df}
 \begin{thm}[部分空間の判定]\label{subtest} $W\subset V$ が部分空間であるための必要十分条件は $0\in W$，かつ任意の $u,v\in W,a,b\in\F$ に対して $au+bv\in W$ となることである．\end{thm}
@@ -201,12 +219,12 @@ $z=t$ とおくと $y=3t-2$，$x=5-5t$ である．従って解全体は $(5,-2,
 \draw[->](-.3,0)--(4.2,0);\draw[->](0,-.2)--(0,2.6);\draw[->,thick](0,0)--(2,.5) node[below right]{$u$};\draw[->,thick](0,0)--(.8,1.7) node[above]{$v$};\draw[dashed](2,.5)--(2.8,2.2)--(.8,1.7);\draw[->,thick](0,0)--(2.8,2.2) node[above right]{$u+v$};\node at (2.7,-.45){$u,v$ が独立なら平面を生成};
 \end{tikzpicture}\end{center}
 \begin{thm}[交換補題]\label{exchange} $w_1,\ldots,w_n$ が $V$ を生成し，$v_1,\ldots,v_r$ が線形独立なら $r\le n$ である．さらに生成列のうち $r$ 個を $v_1,\ldots,v_r$ に置き換えても $V$ を生成するようにできる．\end{thm}
-\begin{proof} $v_1=\sum a_iw_i$ と表す．$v_1\ne0$ だから $a_j\ne0$ となる $j$ が存在する．この式から $w_j$ を解けば，$w_j$ を $v_1$ に置き換えた列は $V$ を生成する．一般に $k$ 回の置換後に $v_1,\ldots,v_k$ と残りの $w_i$ で $V$ が生成されるとする．$v_{k+1}$ をこの列で表すと，残りの $w_i$ の係数のうち少なくとも一つは非零である（そうでなければ $v_i$ の独立性に反する）．その $w_i$ を置き換えればよい．従って $v_i$ の個数はもとの $w_i$ の個数を超えられず，主張が従う．\end{proof}
+\begin{proof} $r=0$ の場合は何も置き換える必要がない．$r>0$ として $v_1=\sum a_iw_i$ と表す．$v_1\ne0$ だから $a_j\ne0$ となる $j$ が存在する．この式から $w_j$ を解けば，$w_j$ を $v_1$ に置き換えた列は $V$ を生成する．一般に $k$ 回の置換後に $v_1,\ldots,v_k$ と残りの $w_i$ で $V$ が生成されるとする．$v_{k+1}$ をこの列で表すと，残りの $w_i$ の係数のうち少なくとも一つは非零である（そうでなければ $v_i$ の独立性に反する）．その $w_i$ を置き換えればよい．従って $v_i$ の個数はもとの $w_i$ の個数を超えられず，主張が従う．\end{proof}
 \begin{problem} $\F[t]$ が有限生成でないことを示せ．（任意の有限列の多項式の次数には上界がある．）\end{problem}
 \begin{problem} $\F^n$ において $n+1$ 個のベクトルは線形従属となることを交換補題から示せ．\end{problem}
 
 \lec{基底と次元}\label{l7}
-\begin{df}[基底] 線形独立であり，かつ $V$ を生成する有限列 $v_1,\ldots,v_n$ を $V$ の基底という．一般の線形空間では線形独立な生成集合を基底というが，本講義では有限基底を中心に扱う．\end{df}
+\begin{df}[基底] 線形独立であり，かつ $V$ を生成する有限列 $v_1,\ldots,v_n$ を $V$ の基底という．一般の線形空間では線形独立な生成集合を基底という．有限の場合は，その元を並べた列と同一視する（線形独立な列には同じ元が二度現れない）．\end{df}
 \begin{thm}[基底の特徴づけ]\label{unique} 有限列が $V$ の基底であることと，任意の $v\in V$ がその列の線形結合として一意に表されることは同値である．\end{thm}
 \begin{proof} 表示の存在は生成性，表示の一意性は二つの表示の差をとったときの線形独立性に相当する．逆に $0$ の表示の一意性から線形独立性が従う．\end{proof}
 \begin{thm}[基底の存在と拡張]\label{extend} $V$ が有限生成ならば有限基底をもつ．さらに $V$ の任意の有限線形独立列は基底に拡張できる．\end{thm}
@@ -220,7 +238,10 @@ $z=t$ とおくと $y=3t-2$，$x=5-5t$ である．従って解全体は $(5,-2,
 \begin{worked} $\R^4$ の部分空間
 \[W=\{(x_1,x_2,x_3,x_4)^t:x_1+x_2+x_3=0,\ x_2+x_4=0\}\]
 の基底を求めよ．\end{worked}
-\begin{sol} $x_2=s,x_3=t$ とおくと $x_1=-s-t,x_4=-s$．よって $(-1,1,0,-1)^t,(-1,0,1,0)^t$ が生成する．第二，第三成分により独立性も従う．$\dim W=2$．\end{sol}
+\begin{sol} $x_2=s,x_3=t$ とおくと $x_1=-s-t,x_4=-s$．よって
+\[(-1,1,0,-1)^t,\quad (-1,0,1,0)^t\]
+が生成する．第二，第三成分により独立性も従う．$\dim W=2$．\end{sol}
+正方行列 $A$ について $A^t=A$ のとき $A$ を対称行列という．
 \begin{problem} 対称行列全体の線形空間の基底を一つ与え，次元が $n(n+1)/2$ であることを示せ．\end{problem}
 \begin{problem} $n$ 次元線形空間の相異なる二つの $(n-1)$ 次元部分空間が，一方に他方を含まないことを示せ．\end{problem}
 
@@ -267,7 +288,7 @@ $z=t$ とおくと $y=3t-2$，$x=5-5t$ である．従って解全体は $(5,-2,
 \draw[->,thick](-1.42,-1.35)--(2.95,-1.35) node[midway,above]{$T$};
 \end{tikzpicture}\end{center}
 \begin{pr} 線形写像の合成は線形写像である．$V$ から $W$ への線形写像全体 $\mathcal L(V,W)$ は，各 $v\in V$ での値に対する演算により線形空間となる．\end{pr}
-\begin{proof} $S:W\to U$ も線形なら $(S\circ T)(au+bv)=aS(T(u))+bS(T(v))$．和とスカラー倍については線形写像の定義を直接確かめればよい．その他の公理は写像の線形空間の部分空間として従う．\end{proof}
+\begin{proof} $S:W\to U$ も線形なら $(S\circ T)(au+bv)=aS(T(u))+bS(T(v))$．和とスカラー倍については線形写像の定義を直接確かめればよい．写像全体に $(f+g)(v)=f(v)+g(v)$，$(af)(v)=af(v)$ を定めると，線形空間の公理は各 $v$ において $W$ の公理から従う．線形写像全体は零写像 $v\mapsto0$ を含み，和とスカラー倍について閉じるから，部分空間の判定を適用できる．\end{proof}
 \begin{df} 全単射な線形写像を同型写像という．同型写像が存在するとき $V\cong W$ と書く．\end{df}
 \begin{pr} 同型写像の逆写像は線形写像である．\end{pr}
 \begin{proof} $y=T(u),z=T(v)$ と表すと $T^{-1}(ay+bz)=T^{-1}(T(au+bv))=au+bv$．\end{proof}
@@ -282,14 +303,16 @@ $z=t$ とおくと $y=3t-2$，$x=5-5t$ である．従って解全体は $(5,-2,
 \begin{thm}[次元定理]\label{ranknull} $V$ は有限次元とし，$T:V\to W$ は線形写像とする．このとき $\im T$ は有限次元で，
 \[\dim V=\dim\ker T+\dim\im T\]
 が成り立つ．\end{thm}
-\begin{proof} $\ker T$ の基底を $u_1,\ldots,u_r$ とし，定理\ref{extend}により $V$ の基底 $u_1,\ldots,u_r,v_1,\ldots,v_s$ に拡張する．$V$ の任意の元の表示に $T$ を作用させると，$T(v_1),\ldots,T(v_s)$ が $\im T$ を生成することがわかる．一方 $\sum_i a_iT(v_i)=0$ なら $\sum_i a_iv_i\in\ker T$ だから，ある $b_j$ により
+\begin{proof} $\ker T$ の基底を $u_1,\ldots,u_r$ とし，定理\ref{extend}により $V$ の基底
+\[u_1,\ldots,u_r,\quad v_1,\ldots,v_s\]
+に拡張する．$V$ の任意の元の表示に $T$ を作用させると，$T(v_1),\ldots,T(v_s)$ が $\im T$ を生成することがわかる．一方 $\sum_i a_iT(v_i)=0$ なら $\sum_i a_iv_i\in\ker T$ だから，ある $b_j$ により
 \[\sum_i a_iv_i-\sum_j b_ju_j=0.\]
 基底の独立性から全 $a_i=0$ である．従って $T(v_i)$ の列は像の基底となり，$\dim V=r+s$ が主張の等式である．\end{proof}
-\begin{df} $\dim\im T$ を $T$ の階数（rank），$\dim\ker T$ を退化次数（nullity）という．行列 $A$ の階数 $\rank A$ は $T_A$ の階数と定める．\end{df}
+\begin{df} 定義域 $V$ が有限次元であるとき，$\dim\im T$ を $T$ の階数（rank），$\dim\ker T$ を退化次数（nullity）という．行列 $A$ の階数 $\rank A$ は $T_A$ の階数と定める．\end{df}
 \begin{cor}\label{inj-surj} $\dim V=\dim W<\infty$ ならば線形写像 $T:V\to W$ に対して単射，全射，同型写像であることは互いに同値である．\end{cor}
 \begin{proof} 命題\ref{kerim}と定理\ref{ranknull}より，単射であることは $\dim\im T=\dim V=\dim W$ と同値．系\ref{subdim}よりこれは $\im T=W$ と同値である．\end{proof}
 \begin{pr}\label{rowrank} $A$ の階段形における非零行の個数を $r$ とすると $\rank A=r$ である．また行ベクトルの生成部分空間の次元も $r$ に等しい（行階数と列階数の一致）．\end{pr}
-\begin{proof} 第3回の解法では $Ax=0$ の自由変数は $n-r$ 個である．それらを一つずつ $1$，他を $0$ として得た解は，後退代入の線形性により核の基底となる．よって定理\ref{ranknull}から $\rank A=n-(n-r)=r$．行基本変形は行の生成部分空間を変えない．階段形の非零行は，非自明な線形結合において最も上の非零係数の行の主成分を見ると独立であることがわかる．従って行階数も $r$ である．\end{proof}
+\begin{proof} 第3回の解法では $Ax=0$ の自由変数は $n-r$ 個である．それらを一つずつ $1$，他を $0$ として得た解は，後退代入の線形性により核の基底となる．よって定理\ref{ranknull}から $\rank A=n-(n-r)=r$．行基本変形後の各行は変形前の行の線形結合であり，逆操作も行基本変形だから，両者の生成部分空間は一致する．階段形の非零行は，非自明な線形結合において最も上の非零係数の行の主成分を見ると独立であることがわかる．従って行階数も $r$ である．\end{proof}
 \begin{cor}[解の存在と階数]\label{rkcons} $Ax=b$ が解をもつための必要十分条件は $\rank A=\rank(A\mid b)$ である．解が存在するとき，自由変数の個数は $n-\rank A$ である．\end{cor}
 \begin{proof} $b\in\im T_A$ であることは，$A$ の列の生成部分空間に $b$ を加えても次元が増えないことと同値である．後半は階段形による解法から従う．\end{proof}
 \begin{worked} $A=\begin{pmatrix}1&2&3\\2&4&6\\1&1&1\end{pmatrix}$ の核と像の基底を求めよ．\end{worked}
@@ -333,7 +356,7 @@ $z=t$ とおくと $y=3t-2$，$x=5-5t$ である．従って解全体は $(5,-2,
 ここでは実数体上の座標空間に限る．後の多変数微分法に必要な距離や長さの評価を代数的に確立する．
 \begin{df} $x,y\in\R^n$ に対して
 \[\langle x,y\rangle=\sum_{i=1}^n x_i y_i=x^ty,\qquad\norm{x}=\sqrt{\langle x,x\rangle}\]
-を標準内積およびEuclidノルムという．\end{df}
+を標準内積およびEuclidノルムという．ノルムの値をベクトルの長さとも呼ぶ．\end{df}
 \begin{pr} 標準内積は各変数について線形であり対称である．$\langle x,x\rangle\ge0$ であり，等号は $x=0$ のときに限る．\end{pr}
 \begin{proof} 和の分配律と積の可換性から従う．最後の性質は $\sum_i x_i^2$ が非負で，非零な成分があれば正であることによる．\end{proof}
 \begin{thm}[Cauchy--Schwarzの不等式]\label{CS} 任意の $x,y\in\R^n$ に対して
@@ -341,14 +364,14 @@ $z=t$ とおくと $y=3t-2$，$x=5-5t$ である．従って解全体は $(5,-2,
 が成り立つ．等号成立の必要十分条件は $x,y$ が線形従属であることである．\end{thm}
 \begin{proof} $y=0$ なら自明．$y\ne0$ とし $t=\langle x,y\rangle/\norm{y}^2$ とおくと
 \[0\le\norm{x-ty}^2=\norm{x}^2-\frac{\langle x,y\rangle^2}{\norm{y}^2}.\]
-両辺を $\norm{y}^2$ 倍し平方根をとれば不等式を得る．等号成立は $x-ty=0$ と同値である．\end{proof}
+両辺を $\norm{y}^2$ 倍し平方根をとれば不等式を得る．等号成立は $x-ty=0$ と同値である．$y\ne0$ の下で $x,y$ が線形従属なら $x=cy$ となる $c$ が存在し，内積の線形性から $c=t$ である．逆も明らかなので等号条件が従う．\end{proof}
 \begin{cor}[三角不等式]\label{tri} $\norm{x+y}\le\norm{x}+\norm{y}$ が成り立つ．また $|\norm{x}-\norm{y}|\le\norm{x-y}$ である．\end{cor}
 \begin{proof} $\norm{x+y}^2=\norm{x}^2+2\langle x,y\rangle+\norm{y}^2\le(\norm{x}+\norm{y})^2$．逆三角不等式は $x=(x-y)+y$ および $y=(y-x)+x$ に三角不等式を適用して従う．\end{proof}
 \begin{cor}[線形写像の評価]\label{bound} $A=(a_{ij})\in\mat_{m,n}(\R)$ とすると
 \[\norm{Ax}\le\Bigl(\sum_{i=1}^m\sum_{j=1}^n a_{ij}^2\Bigr)^{1/2}\norm{x}.\]
 \end{cor}
 \begin{proof} 各行に定理\ref{CS}を適用すると $(\sum_j a_{ij}x_j)^2\le(\sum_j a_{ij}^2)\norm{x}^2$ である．これを $i$ について加え平方根をとる．\end{proof}
-\begin{df} $\langle x,y\rangle=0$ のとき直交するという．ベクトル列が互いに直交し，それぞれ長さが $1$ であるとき正規直交列という．\end{df}
+\begin{df} $\langle x,y\rangle=0$ のとき直交するという．ベクトル列が互いに直交し，それぞれ長さが $1$ であるとき正規直交列という．部分空間の基底が正規直交列であるとき正規直交基底という．\end{df}
 \begin{pr} 非零ベクトルからなる互いに直交する列は線形独立である．正規直交列 $q_1,\ldots,q_r$ に対して $v=\sum_i a_iq_i$ なら $a_i=\langle v,q_i\rangle$ である．\end{pr}
 \begin{proof} $\sum_i a_iv_i=0$ の両辺と $v_j$ の内積をとると $a_j\norm{v_j}^2=0$．第二の主張も同じ計算で従う．\end{proof}
 \begin{thm}[Gram--Schmidtの直交化法]\label{gs} 線形独立列 $v_1,\ldots,v_r$ に対して
@@ -361,7 +384,7 @@ $z=t$ とおくと $y=3t-2$，$x=5-5t$ である．従って解全体は $(5,-2,
 \begin{worked} $v_1=(1,1,0)^t,v_2=(1,0,1)^t$ を直交化せよ．\end{worked}
 \begin{sol} $q_1=(1,1,0)^t/\sqrt2$．$\langle v_2,q_1\rangle=1/\sqrt2$ だから $u_2=(1/2,-1/2,1)^t$．従って $q_2=(1,-1,2)^t/\sqrt6$．\end{sol}
 \begin{pr}[直交射影]\label{proj} $U\subset\R^n$ の正規直交基底を $q_1,\ldots,q_r$ とする．任意の $x\in\R^n$ に対し $p=\sum_i\langle x,q_i\rangle q_i$ は $U$ に属し，$x-p$ は $U$ のすべての元と直交する．さらに $\norm{x-p}\le\norm{x-u}$ ($u\in U$) であり，等号は $u=p$ のときに限る．\end{pr}
-\begin{proof} 各 $q_j$ と $x-p$ の内積は零なので直交性が従う．$x-u=(x-p)+(p-u)$ において二項は直交するから $\norm{x-u}^2=\norm{x-p}^2+\norm{p-u}^2$．これにより主張が従う．\end{proof}
+\begin{proof} $p$ は基底の線形結合だから $U$ に属する．各 $j$ について $\langle p,q_j\rangle=\langle x,q_j\rangle$ なので，$\langle x-p,q_j\rangle=0$．任意の $u\in U$ は $q_j$ の線形結合であるから $\langle x-p,u\rangle=0$ となる．$x-u=(x-p)+(p-u)$ において二項は直交するから $\norm{x-u}^2=\norm{x-p}^2+\norm{p-u}^2$．これにより主張が従う．\end{proof}
 \begin{problem} $\R^n$ において $\max_i|x_i|\le\norm{x}\le\sqrt n\max_i|x_i|$ を示せ．\end{problem}
 \begin{problem} $Q$ の列が正規直交列であることと $Q^tQ=I$ であることが同値であることを示せ．$Q$ が正方行列なら $Q^{-1}=Q^t$ となる．\end{problem}
 
@@ -382,13 +405,16 @@ $z=t$ とおくと $y=3t-2$，$x=5-5t$ である．従って解全体は $(5,-2,
 添字が重複する項は交代性により零である．重複しない場合は $i_j=\sigma(j)$ と書ける．隣接する逆順の二項を交換して転倒を一つずつ減らすと，$N(\sigma)$ 回の交換で $(1,\ldots,n)$ となる．命題\ref{altswap}により $D(e_{\sigma(1)},\ldots,e_{\sigma(n)})=\operatorname{sgn}(\sigma)$ である．従って表示式以外の値はとれない．
 
 逆に表示式で $D$ を定める．各項が各列の成分をちょうど一つずつ含むから多重線形である．第 $p$ 列と第 $q$ 列が一致する場合，置換 $\sigma$ の第 $p,q$ 成分を交換した置換を対応させると，積の値は等しく符号が逆になる．この対応により項が対となって打ち消し合うので $D=0$．従って交代的である．単位行列では恒等置換の項のみが $1$ であり，他は零である．\end{proof}
-\begin{cor}\label{allalt} 任意の交代多重線形形式 $D$ について $D(a_1,\ldots,a_n)=D(e_1,\ldots,e_n)\det A$ が成り立つ．\end{cor}
+\begin{cor}\label{allalt} 任意の交代多重線形形式 $D$ について
+\[D(a_1,\ldots,a_n)=D(e_1,\ldots,e_n)\det A\]
+が成り立つ．\end{cor}
 \begin{proof} 定理\ref{detexist}の一意性の証明において規格化条件 $D(e_1,\ldots,e_n)=1$ を仮定しないで展開すればよい．\end{proof}
 \begin{ex} $n=2$ の場合，置換は二つなので
 \[\det\begin{pmatrix}a&b\\c&d\end{pmatrix}=ad-bc.\]
 $n=3$ の場合は六つの置換から
 \[\det\begin{pmatrix}a&b&c\\d&e&f\\g&h&i\end{pmatrix}=aei+bfg+cdh-ceg-bdi-afh\]
 を得る．この六項による計算法をSarrusの方法という（$n=3$ に限る）．\end{ex}
+上の行列式の表示式をLeibniz公式という．正方行列の $a_{ii}$ を対角成分と呼ぶ．$i>j$ なら $a_{ij}=0$ となる行列を上三角行列，$i<j$ なら $a_{ij}=0$ となる行列を下三角行列という．
 \begin{pr}\label{triangdet} 上三角行列 $A$ の行列式は対角成分の積である．下三角行列についても同様である．\end{pr}
 \begin{proof} 上三角行列で $\sigma$ の項が非零なら $\sigma(j)\le j$ がすべての $j$ で成り立つ．置換なので $\sum_j\sigma(j)=\sum_jj$ であり，従ってすべて等号となる．下三角行列では不等号が逆になるだけである．\end{proof}
 \begin{problem} 二つの列が比例する行列の行列式が零になることを，定義から示せ．\end{problem}
@@ -406,12 +432,16 @@ $n=3$ の場合は六つの置換から
 \begin{enumerate}\item 行の交換：$-1$ 倍になる．\item 行の $c$ 倍：$c$ 倍になる．\item 別の行の $c$ 倍を加える：値は変わらない．\end{enumerate}
 第三の主張は，多重線形性によって生じる追加の項が二つの同じ行を含むことによる．
 \begin{thm}[可逆性の判定]\label{detinv} $A\in\mat_{n,n}(\F)$ が可逆であることと $\det A\ne0$ は同値である．可逆であれば $\det A^{-1}=(\det A)^{-1}$．\end{thm}
-\begin{proof} 可逆なら定理\ref{detprod}より $1=\det(AA^{-1})=\det A\det A^{-1}$ である．逆に $A$ が可逆でなければ，定理\ref{inv}によりその階段形には零行が存在する．零行を含む行列の行列式は零である．行基本変形は行列式に非零スカラーを掛けるだけなので $\det A=0$ である．\end{proof}
+\begin{proof} 可逆なら定理\ref{detprod}より $1=\det(AA^{-1})=\det A\det A^{-1}$ である．逆に $A$ が可逆でなければ，定理\ref{inv}によりその階段形には零行が存在する．零行を含む行列の行列式は零である．転置の公式から行に関しても交代多重線形性が成り立つ．従って行の交換は $-1$ 倍，行の非零スカラー倍はそのスカラー倍，別の行の倍の加算は値を不変にする（追加項には同じ行が二つある）．ゆえに行基本変形は行列式に非零スカラーを掛けるだけなので $\det A=0$ である．\end{proof}
 \begin{worked} 次の行列式を行基本変形によって求めよ．
 \[\det\begin{pmatrix}1&2&3\\2&5&8\\3&8&14\end{pmatrix}.\]
 \end{worked}
 \begin{sol} 第二行から第一行の $2$ 倍，第三行から第一行の $3$ 倍を引き，次いで第三行から第二行の $2$ 倍を引く．
-\[\begin{pmatrix}1&2&3\\2&5&8\\3&8&14\end{pmatrix}\longrightarrow\begin{pmatrix}1&2&3\\0&1&2\\0&2&5\end{pmatrix}\longrightarrow\begin{pmatrix}1&2&3\\0&1&2\\0&0&1\end{pmatrix}.\]
+\[\begin{aligned}
+&\begin{pmatrix}1&2&3\\2&5&8\\3&8&14\end{pmatrix}\\
+&\quad\longrightarrow\begin{pmatrix}1&2&3\\0&1&2\\0&2&5\end{pmatrix}
+\longrightarrow\begin{pmatrix}1&2&3\\0&1&2\\0&0&1\end{pmatrix}.
+\end{aligned}\]
 行列式は変わらないので命題\ref{triangdet}により答は $1$ である．\end{sol}
 \subsection*{余因子展開}
 \begin{df} 行列 $A$ の第 $i$ 行と第 $j$ 列を除いた行列を $A_{ij}$ とする．$C_{ij}=(-1)^{i+j}\det A_{ij}$ を $(i,j)$ 余因子という．$0$ 次行列の行列式は $1$ と約束する．\end{df}
@@ -422,7 +452,7 @@ $n=3$ の場合は六つの置換から
 \begin{thm}[余因子行列と逆行列]\label{adj} $\operatorname{adj}(A)=(C_{ji})$ と定めると
 \[A\operatorname{adj}(A)=\operatorname{adj}(A)A=(\det A)I_n.\]
 従って $\det A\ne0$ ならば $A^{-1}=\operatorname{adj}(A)/\det A$ である．\end{thm}
-\begin{proof} 左の積の $(i,j)$ 成分は $\sum_k a_{ik}C_{jk}$ である．$i=j$ なら行に関する余因子展開より $\det A$．$i\ne j$ なら $A$ の第 $j$ 行を第 $i$ 行に置き換えた行列の第 $j$ 行に関する展開であり，二つの行が同じなので零である．右の積については列に関する展開を用いて同様に示される．\end{proof}
+\begin{proof} 左の積の $(i,j)$ 成分は $\sum_k a_{ik}C_{jk}$ である．$i=j$ なら行に関する余因子展開より $\det A$．$i\ne j$ なら $A$ の第 $j$ 行を第 $i$ 行に置き換えた行列の第 $j$ 行に関する展開であり，二つの行が同じなので零である．右の積については列に関する展開を用いて同様に示される．$\det A\ne0$ なら両積を $\det A$ で割り，逆行列の定義により最後の公式を得る．\end{proof}
 \begin{problem} $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ の余因子行列を求め，$ad-bc\ne0$ のときの逆行列の公式を導け．\end{problem}
 \begin{problem} 可逆行列 $P$ について $\det(P^{-1}AP)=\det A$ であることを示せ．従って作用素の行列表示の行列式は基底に依存しない．\end{problem}
 
@@ -443,7 +473,7 @@ $n=3$ の場合は六つの置換から
 \subsection*{行列式と幾何}
 実数体に戻る．$v_1,\ldots,v_n\in\R^n$ の平行体とは
 \[P(v_1,\ldots,v_n)=\Bigl\{\sum_{i=1}^n t_iv_i:0\le t_i\le1\Bigr\}\]
-である．一次元では長さ，二次元では底辺と高さの積，三次元では底面積と高さの積によってその大きさを測る．一般次元でも独立な辺に対し底面の大きさに直交方向の高さを掛けるという規則で幾何学的体積を定める（従属な辺の場合は $0$）．この節の体積はこの規則に基づくもので，一般の集合の測度は後続科目で扱う．
+である．一次元では長さ，二次元では底辺と高さの積，三次元では底面積と高さの積によってその大きさを測る．一般次元については次の再帰的な規則を採用する．空の辺の列に対する大きさを $1$ とする．$v_1,\ldots,v_k$ が線形独立なら，先行する辺の生成部分空間への $v_k$ の直交射影を $p_k$ とし，先行する辺の大きさに高さ $\norm{v_k-p_k}$ を掛けて $k$ 次元の大きさとする．線形従属なら大きさを $0$ とする．$k=n$ の大きさを体積と呼ぶ．この節の体積はこの規則に基づくもので，一般の集合の測度は後続科目で扱う．
 \begin{thm}[平行体の体積]\label{vol} $A=(v_1,\ldots,v_n)\in\mat_{n,n}(\R)$ とすると，$P(v_1,\ldots,v_n)$ の体積は $|\det A|$ である．\end{thm}
 \begin{proof} 列が従属なら体積は定義により零，行列式も定理\ref{detinv}によって零である．独立な場合は定理\ref{gs}により $v_i$ から直交化した $u_i$ および正規直交列 $q_i=u_i/\norm{u_i}$ を得る．第 $i$ 辺の先行する辺の生成部分空間に対する高さは $\norm{u_i}$ なので，底面と高さの規則を繰り返すと体積は $\prod_i\norm{u_i}$ となる．
 
