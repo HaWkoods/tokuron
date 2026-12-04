@@ -3,7 +3,7 @@ import Mathlib
 set_option autoImplicit false
 namespace Tokuron.LIN1
 
--- LIN1-006: expanded verification candidates.
+-- LIN1-007: expanded verification candidates.
 section Field
 variable {K : Type*} [Field K]
 
@@ -259,7 +259,7 @@ theorem independent_full_span {ι : Type*} [Fintype ι]
   exact LinearIndependent.span_eq_top_of_card_eq_finrank' h hc
 
 theorem finite_basis_exists [FiniteDimensional K V] :
-    ∃ b : Module.Basis (Fin (Module.finrank K V)) K V, True := by
+    ∃ _b : Module.Basis (Fin (Module.finrank K V)) K V, True := by
   exact ⟨Module.finBasis K V, trivial⟩
 
 theorem subspace_complement [FiniteDimensional K V] (U : Submodule K V) :
@@ -287,10 +287,17 @@ theorem row_operation_preserves_solutions (E A : Matrix n n K)
   rw [← Matrix.mulVec_mulVec]
   constructor
   · intro h
-    have hi : E⁻¹ * E = 1 := Matrix.nonsing_inv_mul E (Matrix.isUnit_iff_isUnit_det.mp hE)
-    have hh := congrArg (fun y => E⁻¹.mulVec y) h
-    rw [← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec, hi] at hh
-    simpa using hh
+    have hd : IsUnit E.det := by
+      rwa [← Matrix.isUnit_iff_isUnit_det]
+    have hi : E⁻¹ * E = 1 := Matrix.nonsing_inv_mul E hd
+    calc
+      A.mulVec x = (E⁻¹ * E).mulVec (A.mulVec x) := by
+        rw [hi, Matrix.one_mulVec]
+      _ = E⁻¹.mulVec (E.mulVec (A.mulVec x)) := by
+        rw [Matrix.mulVec_mulVec]
+      _ = E⁻¹.mulVec (E.mulVec b) := congrArg (fun y => E⁻¹.mulVec y) h
+      _ = (E⁻¹ * E).mulVec b := by rw [Matrix.mulVec_mulVec]
+      _ = b := by rw [hi, Matrix.one_mulVec]
   · intro h
     rw [h]
 
@@ -312,5 +319,5 @@ theorem row_scale_preserves_equation (a b k : K) (hk : k ≠ 0) :
 
 end ElementaryOperations
 
-#eval IO.println "END LIN1-006"
+#eval IO.println "END LIN1-007"
 end Tokuron.LIN1
