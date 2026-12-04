@@ -3,7 +3,7 @@ import Mathlib
 set_option autoImplicit false
 namespace Tokuron.LIN1
 
--- LIN1-014: expanded verification candidates.
+-- LIN1-015: expanded verification candidates.
 section Field
 variable {K : Type*} [Field K]
 
@@ -557,12 +557,14 @@ variable {K V W X : Type*} [Field K]
 variable {ι κ idxX : Type*} [Fintype ι] [DecidableEq ι]
   [Fintype κ] [DecidableEq κ] [Fintype idxX] [DecidableEq idxX]
 
+omit [DecidableEq κ] in
 theorem matrix_representation_coordinates
     (b : Module.Basis ι K V) (c : Module.Basis κ K W)
     (T : V →ₗ[K] W) (x : V) :
     (LinearMap.toMatrix b c T).mulVec (b.repr x) = c.repr (T x) := by
   exact LinearMap.toMatrix_mulVec_repr b c T x
 
+omit [DecidableEq idxX] in
 theorem matrix_representation_composition
     (b : Module.Basis ι K V) (c : Module.Basis κ K W)
     (d : Module.Basis idxX K X) (T : V →ₗ[K] W) (S : W →ₗ[K] X) :
@@ -575,6 +577,7 @@ theorem change_basis_inverse
     b.toMatrix b' * b'.toMatrix b = 1 := by
   exact Module.Basis.toMatrix_mul_toMatrix_flip b b'
 
+omit [DecidableEq κ] in
 theorem change_basis_representation
     (b b' : Module.Basis ι K V) (c c' : Module.Basis κ K W)
     (T : V →ₗ[K] W) :
@@ -624,6 +627,71 @@ theorem normalized_gram_schmidt_prefix {n : ℕ} (v : Fin n → V) (i : Fin n) :
   rw [InnerProductSpace.span_gramSchmidtNormed, gram_schmidt_prefix_span]
 
 end NormalizedGramSchmidt
+
+
+section ConsistencyAndRank
+variable {K : Type*} [Field K]
+variable {m n : Type*} [Fintype m] [Fintype n]
+
+-- The column-span version of the augmented-rank criterion.
+theorem solution_iff_column_span (A : Matrix m n K) (b : m → K) :
+    (∃ x : n → K, A.mulVec x = b) ↔
+      b ∈ Submodule.span K (Set.range A.col) := by
+  rw [← Matrix.range_mulVecLin]
+  rfl
+
+theorem solution_iff_augmented_span (A : Matrix m n K) (b : m → K) :
+    (∃ x : n → K, A.mulVec x = b) ↔
+      Submodule.span K (insert b (Set.range A.col)) =
+        Submodule.span K (Set.range A.col) := by
+  rw [solution_iff_column_span]
+  constructor
+  · intro hb
+    apply le_antisymm
+    · apply Submodule.span_le.mpr
+      intro y hy
+      rcases Set.mem_insert_iff.mp hy with rfl | hy
+      · exact hb
+      · exact Submodule.subset_span hy
+    · exact Submodule.span_mono (Set.subset_insert _ _)
+  · intro h
+    have hb : b ∈ Submodule.span K (insert b (Set.range A.col)) :=
+      Submodule.subset_span (Set.mem_insert _ _)
+    rwa [h] at hb
+
+theorem solution_iff_augmented_rank (A : Matrix m n K) (b : m → K) :
+    (∃ x : n → K, A.mulVec x = b) ↔
+      Module.finrank K (Submodule.span K (insert b (Set.range A.col))) =
+        Module.finrank K (Submodule.span K (Set.range A.col)) := by
+  rw [solution_iff_augmented_span]
+  constructor
+  · intro h
+    rw [h]
+  · intro h
+    exact (Submodule.eq_of_le_of_finrank_le
+      (Submodule.span_mono (Set.subset_insert b (Set.range A.col))) h.le).symm
+
+theorem matrix_rank_nullity (A : Matrix m n K) :
+    A.rank + Module.finrank K (LinearMap.ker A.mulVecLin) =
+      Fintype.card n := by
+  rw [← Matrix.finrank_range_mulVecLin,
+    LinearMap.finrank_range_add_finrank_ker, Module.finrank_pi]
+
+end ConsistencyAndRank
+
+section VolumeScaling
+variable {n : Type*} [Fintype n] [DecidableEq n]
+
+-- Pushforward of Lebesgue measure; this is the invertible case.
+theorem invertible_matrix_volume_pushforward (A : Matrix n n ℝ)
+    (h : A.det ≠ 0) :
+    MeasureTheory.Measure.map A.mulVecLin
+      (MeasureTheory.volume : MeasureTheory.Measure (n → ℝ)) =
+      ENNReal.ofReal (|A.det|⁻¹) •
+        (MeasureTheory.volume : MeasureTheory.Measure (n → ℝ)) := by
+  exact Real.map_matrix_volume_pi_eq_smul_volume_pi h
+
+end VolumeScaling
 
 #print axioms scalar_laws
 #print axioms matrix_assoc
@@ -718,5 +786,11 @@ end NormalizedGramSchmidt
 #print axioms normalized_gram_schmidt
 #print axioms normalized_gram_schmidt_prefix
 
-#eval IO.println "END LIN1-014"
+#print axioms solution_iff_column_span
+#print axioms solution_iff_augmented_span
+#print axioms solution_iff_augmented_rank
+#print axioms matrix_rank_nullity
+#print axioms invertible_matrix_volume_pushforward
+
+#eval IO.println "END LIN1-015"
 end Tokuron.LIN1
