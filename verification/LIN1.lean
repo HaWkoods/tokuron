@@ -3,7 +3,7 @@ import Mathlib
 set_option autoImplicit false
 namespace Tokuron.LIN1
 
--- LIN1-005: expanded verification candidates.
+-- LIN1-006: expanded verification candidates.
 section Field
 variable {K : Type*} [Field K]
 
@@ -250,30 +250,30 @@ variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
 theorem independent_card_bound {ι : Type*} [Fintype ι]
     [FiniteDimensional K V] {v : ι → V} (h : LinearIndependent K v) :
     Fintype.card ι ≤ Module.finrank K V := by
-  exact?
+  exact LinearIndependent.fintype_card_le_finrank h
 
 theorem independent_full_span {ι : Type*} [Fintype ι]
     [FiniteDimensional K V] {v : ι → V} (h : LinearIndependent K v)
     (hc : Fintype.card ι = Module.finrank K V) :
     Submodule.span K (Set.range v) = ⊤ := by
-  exact?
+  exact LinearIndependent.span_eq_top_of_card_eq_finrank' h hc
 
 theorem finite_basis_exists [FiniteDimensional K V] :
     ∃ b : Module.Basis (Fin (Module.finrank K V)) K V, True := by
-  exact ⟨FiniteDimensional.finBasis K V, trivial⟩
+  exact ⟨Module.finBasis K V, trivial⟩
 
 theorem subspace_complement [FiniteDimensional K V] (U : Submodule K V) :
     ∃ W : Submodule K V, IsCompl U W := by
-  exact?
+  exact Submodule.exists_isCompl U
 
 theorem span_union_eq (s t : Set V) :
     Submodule.span K (s ∪ t) = Submodule.span K s ⊔ Submodule.span K t := by
-  exact?
+  exact Submodule.span_union s t
 
 theorem independent_span_dimension {ι : Type*} [Fintype ι]
     {v : ι → V} (h : LinearIndependent K v) :
     Module.finrank K (Submodule.span K (Set.range v)) = Fintype.card ι := by
-  exact?
+  exact finrank_span_eq_card h
 
 end BasisExtension
 
@@ -284,7 +284,7 @@ variable {n : Type*} [Fintype n] [DecidableEq n]
 theorem row_operation_preserves_solutions (E A : Matrix n n K)
     (hE : IsUnit E) (x b : n → K) :
     (E * A).mulVec x = E.mulVec b ↔ A.mulVec x = b := by
-  rw [Matrix.mulVec_mulVec]
+  rw [← Matrix.mulVec_mulVec]
   constructor
   · intro h
     have hi : E⁻¹ * E = 1 := Matrix.nonsing_inv_mul E (Matrix.isUnit_iff_isUnit_det.mp hE)
@@ -312,5 +312,5 @@ theorem row_scale_preserves_equation (a b k : K) (hk : k ≠ 0) :
 
 end ElementaryOperations
 
-#eval IO.println "END LIN1-005"
+#eval IO.println "END LIN1-006"
 end Tokuron.LIN1
