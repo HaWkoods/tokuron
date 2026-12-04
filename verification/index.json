@@ -23,7 +23,7 @@
       "path": "verification/CAL1.lean",
       "source_blob_sha": "0ec68b3d6b49ad15dc15423facbd6eb7a998068d",
       "pdf_source_blob_sha": "e07598cd39056f2b1cba6652856bc9efa9d54cc2",
-      "status": "prepared_unrun",
+      "status": "superseded_unrun",
       "items": [
         "CAL1-P-1.3",
         "CAL1-P-1.5",
@@ -139,7 +139,87 @@
         }
       ],
       "execution": "single Lean process; independent declarations; check each #print axioms, not only exit code",
-      "scope": "statement proof candidates; not original proof audit"
+      "scope": "statement proof candidates; not original proof audit",
+      "superseded_by": "CAL1-002"
+    },
+    {
+      "id": "CAL1-002",
+      "course_id": "CAL1",
+      "path": "verification/CAL1.lean",
+      "source_blob_sha": "b029e07f717aca88d370eada6b121f3265356153",
+      "pdf_source_blob_sha": "e07598cd39056f2b1cba6652856bc9efa9d54cc2",
+      "status": "prepared_unrun",
+      "items": [
+        "CAL1-P-1.3",
+        "CAL1-P-1.5",
+        "CAL1-T-1.8",
+        "CAL1-P-1.11",
+        "CAL1-P-1.13",
+        "CAL1-P-2.3",
+        "CAL1-T-2.5",
+        "CAL1-C-2.6",
+        "CAL1-T-2.8",
+        "CAL1-C-2.9",
+        "CAL1-P-3.3",
+        "CAL1-T-3.4",
+        "CAL1-T-3.5",
+        "CAL1-T-4.2",
+        "CAL1-P-4.3",
+        "CAL1-T-4.4",
+        "CAL1-P-5.2",
+        "CAL1-T-5.4",
+        "CAL1-P-5.6",
+        "CAL1-T-5.7",
+        "CAL1-T-6.2",
+        "CAL1-T-6.5",
+        "CAL1-T-7.4",
+        "CAL1-C-7.5",
+        "CAL1-P-8.2",
+        "CAL1-T-8.3",
+        "CAL1-T-8.4",
+        "CAL1-T-8.7",
+        "CAL1-P-8.9",
+        "CAL1-T-9.1",
+        "CAL1-T-9.2",
+        "CAL1-C-9.3",
+        "CAL1-T-10.4",
+        "CAL1-T-10.5",
+        "CAL1-P-10.7",
+        "CAL1-P-11.2",
+        "CAL1-C-11.3",
+        "CAL1-T-11.5",
+        "CAL1-T-11.6",
+        "CAL1-T-11.7",
+        "CAL1-P-11.12",
+        "CAL1-P-12.2",
+        "CAL1-T-12.3",
+        "CAL1-T-12.4",
+        "CAL1-T-12.5",
+        "CAL1-C-12.6",
+        "CAL1-C-12.7",
+        "CAL1-T-13.2",
+        "CAL1-C-13.3",
+        "CAL1-T-13.4",
+        "CAL1-T-14.2",
+        "CAL1-C-14.3",
+        "CAL1-C-14.5",
+        "CAL1-T-15.2",
+        "CAL1-P-15.6"
+      ],
+      "proof_search_only_items": [
+        "CAL1-P-4.3",
+        "CAL1-T-6.5",
+        "CAL1-T-8.7",
+        "CAL1-P-11.2",
+        "CAL1-T-11.7",
+        "CAL1-T-13.2",
+        "CAL1-C-13.3",
+        "CAL1-T-13.4",
+        "CAL1-T-14.2",
+        "CAL1-C-14.5",
+        "CAL1-T-15.2"
+      ],
+      "scope": "55 statement candidates in one file; no claim of successful execution; 11 require substantive proof work or successful library search; dependent declarations may fail or contain recovery sorryAx on errors."
     }
   ],
   "records": [
@@ -182,10 +262,10 @@
         "evidence_last_line": 55
       },
       "status": "prepared_unrun",
-      "course_batch": "CAL1-001",
+      "course_batch": "CAL1-002",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_P_1_3",
       "course_batch_status": "prepared_unrun",
-      "verification_scope": "Candidate statement formalization with Mathlib; run and correspondence review pending."
+      "verification_scope": "Candidate proof; run and statement correspondence review pending."
     },
     {
       "id": "CAL1-D-1.4",
@@ -213,10 +293,10 @@
         "evidence_last_line": 61
       },
       "status": "prepared_unrun",
-      "course_batch": "CAL1-001",
+      "course_batch": "CAL1-002",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_P_1_5",
       "course_batch_status": "prepared_unrun",
-      "verification_scope": "Candidate statement formalization with Mathlib; run and correspondence review pending."
+      "verification_scope": "Candidate proof; run and statement correspondence review pending."
     },
     {
       "id": "CAL1-Q-1.6",
@@ -259,12 +339,12 @@
       "status": "statement_verified",
       "batch": "Batch001",
       "lean_declaration": "Tokuron.Batch001.CAL1_T_1_8",
-      "verification_scope": "Candidate statement formalization with Mathlib; run and correspondence review pending.",
+      "verification_scope": "Candidate proof; run and statement correspondence review pending.",
       "statement_review": "順序体上の五条件すべてと一致。原文の積の絶対値の証明が省略されているため本文証明は別途補完候補。",
       "run_evidence": "verification/results/Batch001.json",
       "original_proof_audit": "not_completed",
       "curriculum_dependency_audit": "not_completed",
-      "course_batch": "CAL1-001",
+      "course_batch": "CAL1-002",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_1_8",
       "course_batch_status": "prepared_unrun"
     },
@@ -308,10 +388,10 @@
         "evidence_last_line": 77
       },
       "status": "prepared_unrun",
-      "course_batch": "CAL1-001",
+      "course_batch": "CAL1-002",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_P_1_11",
       "course_batch_status": "prepared_unrun",
-      "verification_scope": "Candidate statement formalization with Mathlib; run and correspondence review pending."
+      "verification_scope": "Candidate proof; run and statement correspondence review pending."
     },
     {
       "id": "CAL1-W-1.12",
@@ -340,10 +420,10 @@
         "evidence_last_line": 90
       },
       "status": "prepared_unrun",
-      "course_batch": "CAL1-001",
+      "course_batch": "CAL1-002",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_P_1_13",
       "course_batch_status": "prepared_unrun",
-      "verification_scope": "Candidate statement formalization with Mathlib; run and correspondence review pending."
+      "verification_scope": "Candidate proof; run and statement correspondence review pending."
     },
     {
       "id": "CAL1-Q-1.14",
@@ -397,10 +477,10 @@
         "evidence_last_line": 100
       },
       "status": "prepared_unrun",
-      "course_batch": "CAL1-001",
+      "course_batch": "CAL1-002",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_P_2_3",
       "course_batch_status": "prepared_unrun",
-      "verification_scope": "Candidate statement formalization with Mathlib; run and correspondence review pending."
+      "verification_scope": "Candidate proof; run and statement correspondence review pending."
     },
     {
       "id": "CAL1-E-2.4",
@@ -428,10 +508,10 @@
         "evidence_last_line": 103
       },
       "status": "prepared_unrun",
-      "course_batch": "CAL1-001",
+      "course_batch": "CAL1-002",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_2_5",
       "course_batch_status": "prepared_unrun",
-      "verification_scope": "Candidate statement formalization with Mathlib; run and correspondence review pending."
+      "verification_scope": "Candidate proof; run and statement correspondence review pending."
     },
     {
       "id": "CAL1-C-2.6",
@@ -446,10 +526,10 @@
         "evidence_last_line": 105
       },
       "status": "prepared_unrun",
-      "course_batch": "CAL1-001",
+      "course_batch": "CAL1-002",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_C_2_6",
       "course_batch_status": "prepared_unrun",
-      "verification_scope": "Candidate statement formalization with Mathlib; run and correspondence review pending."
+      "verification_scope": "Candidate proof; run and statement correspondence review pending."
     },
     {
       "id": "CAL1-Q-2.7",
@@ -477,10 +557,10 @@
         "evidence_last_line": 110
       },
       "status": "prepared_unrun",
-      "course_batch": "CAL1-001",
+      "course_batch": "CAL1-002",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_2_8",
       "course_batch_status": "prepared_unrun",
-      "verification_scope": "Candidate statement formalization with Mathlib; run and correspondence review pending."
+      "verification_scope": "Candidate proof; run and statement correspondence review pending."
     },
     {
       "id": "CAL1-C-2.9",
@@ -495,10 +575,10 @@
         "evidence_last_line": 114
       },
       "status": "prepared_unrun",
-      "course_batch": "CAL1-001",
+      "course_batch": "CAL1-002",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_C_2_9",
       "course_batch_status": "prepared_unrun",
-      "verification_scope": "Candidate statement formalization with Mathlib; run and correspondence review pending."
+      "verification_scope": "Candidate proof; run and statement correspondence review pending."
     },
     {
       "id": "CAL1-W-2.10",
@@ -580,10 +660,10 @@
         "evidence_last_line": 140
       },
       "status": "prepared_unrun",
-      "course_batch": "CAL1-001",
+      "course_batch": "CAL1-002",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_P_3_3",
       "course_batch_status": "prepared_unrun",
-      "verification_scope": "Candidate statement formalization with Mathlib; run and correspondence review pending."
+      "verification_scope": "Candidate proof; run and statement correspondence review pending."
     },
     {
       "id": "CAL1-T-3.4",
@@ -598,10 +678,10 @@
         "evidence_last_line": 148
       },
       "status": "prepared_unrun",
-      "course_batch": "CAL1-001",
+      "course_batch": "CAL1-002",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_3_4",
       "course_batch_status": "prepared_unrun",
-      "verification_scope": "Candidate statement formalization with Mathlib; run and correspondence review pending."
+      "verification_scope": "Candidate proof; run and statement correspondence review pending."
     },
     {
       "id": "CAL1-T-3.5",
@@ -616,10 +696,10 @@
         "evidence_last_line": 150
       },
       "status": "prepared_unrun",
-      "course_batch": "CAL1-001",
+      "course_batch": "CAL1-002",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_3_5",
       "course_batch_status": "prepared_unrun",
-      "verification_scope": "Candidate statement formalization with Mathlib; run and correspondence review pending."
+      "verification_scope": "Candidate proof; run and statement correspondence review pending."
     },
     {
       "id": "CAL1-W-3.6",
@@ -714,10 +794,10 @@
         "evidence_last_line": 168
       },
       "status": "prepared_unrun",
-      "course_batch": "CAL1-001",
+      "course_batch": "CAL1-002",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_4_2",
       "course_batch_status": "prepared_unrun",
-      "verification_scope": "Candidate statement formalization with Mathlib; run and correspondence review pending."
+      "verification_scope": "Candidate proof; run and statement correspondence review pending."
     },
     {
       "id": "CAL1-P-4.3",
@@ -731,8 +811,11 @@
         "last_line": 169,
         "evidence_last_line": 170
       },
-      "status": "unreviewed",
-      "formalization_pending_reason": "一般のArchimedes順序体での単調収束性から上限公理への導出。実数に限定しない。"
+      "status": "statement_prepared_proof_search_unrun",
+      "course_batch": "CAL1-002",
+      "course_lean_declaration": "Tokuron.CAL1.CAL1_P_4_3",
+      "course_batch_status": "statement_prepared_proof_search_unrun",
+      "verification_scope": "Statement candidate; proof-search tactic is untested and may fail, substantive proof not yet completed."
     },
     {
       "id": "CAL1-T-4.4",
@@ -747,10 +830,10 @@
         "evidence_last_line": 172
       },
       "status": "prepared_unrun",
-      "course_batch": "CAL1-001",
+      "course_batch": "CAL1-002",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_4_4",
       "course_batch_status": "prepared_unrun",
-      "verification_scope": "Candidate statement formalization with Mathlib; run and correspondence review pending."
+      "verification_scope": "Candidate proof; run and statement correspondence review pending."
     },
     {
       "id": "CAL1-W-4.5",
@@ -832,10 +915,10 @@
         "evidence_last_line": 191
       },
       "status": "prepared_unrun",
-      "course_batch": "CAL1-001",
+      "course_batch": "CAL1-002",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_P_5_2",
       "course_batch_status": "prepared_unrun",
-      "verification_scope": "Candidate statement formalization with Mathlib; run and correspondence review pending."
+      "verification_scope": "Candidate proof; run and statement correspondence review pending."
     },
     {
       "id": "CAL1-E-5.3",
@@ -863,10 +946,10 @@
         "evidence_last_line": 198
       },
       "status": "prepared_unrun",
-      "course_batch": "CAL1-001",
+      "course_batch": "CAL1-002",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_5_4",
       "course_batch_status": "prepared_unrun",
-      "verification_scope": "Candidate statement formalization with Mathlib; run and correspondence review pending."
+      "verification_scope": "Candidate proof; run and statement correspondence review pending."
     },
     {
       "id": "CAL1-D-5.5",
@@ -894,10 +977,10 @@
         "evidence_last_line": 201
       },
       "status": "prepared_unrun",
-      "course_batch": "CAL1-001",
+      "course_batch": "CAL1-002",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_P_5_6",
       "course_batch_status": "prepared_unrun",
-      "verification_scope": "Candidate statement formalization with Mathlib; run and correspondence review pending."
+      "verification_scope": "Candidate proof; run and statement correspondence review pending."
     },
     {
       "id": "CAL1-T-5.7",
@@ -912,10 +995,10 @@
         "evidence_last_line": 203
       },
       "status": "prepared_unrun",
-      "course_batch": "CAL1-001",
+      "course_batch": "CAL1-002",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_5_7",
       "course_batch_status": "prepared_unrun",
-      "verification_scope": "Candidate statement formalization with Mathlib; run and correspondence review pending."
+      "verification_scope": "Candidate proof; run and statement correspondence review pending."
     },
     {
       "id": "CAL1-W-5.8",
@@ -997,10 +1080,10 @@
         "evidence_last_line": 222
       },
       "status": "prepared_unrun",
-      "course_batch": "CAL1-001",
+      "course_batch": "CAL1-002",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_6_2",
       "course_batch_status": "prepared_unrun",
-      "verification_scope": "Candidate statement formalization with Mathlib; run and correspondence review pending."
+      "verification_scope": "Candidate proof; run and statement correspondence review pending."
     },
     {
       "id": "CAL1-W-6.3",
@@ -1041,8 +1124,11 @@
         "last_line": 233,
         "evidence_last_line": 234
       },
-      "status": "unreviewed",
-      "formalization_pending_reason": "尾部の上限・下限の極限と集積値の対応を定義から照合する。"
+      "status": "statement_prepared_proof_search_unrun",
+      "course_batch": "CAL1-002",
+      "course_lean_declaration": "Tokuron.CAL1.CAL1_T_6_5",
+      "course_batch_status": "statement_prepared_proof_search_unrun",
+      "verification_scope": "Statement candidate; proof-search tactic is untested and may fail, substantive proof not yet completed."
     },
     {
       "id": "CAL1-Q-6.6",
@@ -1150,10 +1236,10 @@
         "evidence_last_line": 265
       },
       "status": "prepared_unrun",
-      "course_batch": "CAL1-001",
+      "course_batch": "CAL1-002",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_7_4",
       "course_batch_status": "prepared_unrun",
-      "verification_scope": "Candidate statement formalization with Mathlib; run and correspondence review pending."
+      "verification_scope": "Candidate proof; run and statement correspondence review pending."
     },
     {
       "id": "CAL1-C-7.5",
@@ -1167,8 +1253,11 @@
         "last_line": 267,
         "evidence_last_line": 268
       },
-      "status": "unreviewed",
-      "formalization_pending_reason": "穴あき相対近傍の非自明性、極限の一意性、演算と順序の全条件。"
+      "status": "prepared_unrun",
+      "course_batch": "CAL1-002",
+      "course_lean_declaration": "Tokuron.CAL1.CAL1_C_7_5",
+      "course_batch_status": "prepared_unrun",
+      "verification_scope": "Candidate proof; run and statement correspondence review pending."
     },
     {
       "id": "CAL1-D-7.6",
@@ -1262,10 +1351,10 @@
         "evidence_last_line": 284
       },
       "status": "prepared_unrun",
-      "course_batch": "CAL1-001",
+      "course_batch": "CAL1-002",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_P_8_2",
       "course_batch_status": "prepared_unrun",
-      "verification_scope": "Candidate statement formalization with Mathlib; run and correspondence review pending."
+      "verification_scope": "Candidate proof; run and statement correspondence review pending."
     },
     {
       "id": "CAL1-T-8.3",
@@ -1280,10 +1369,10 @@
         "evidence_last_line": 286
       },
       "status": "prepared_unrun",
-      "course_batch": "CAL1-001",
+      "course_batch": "CAL1-002",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_8_3",
       "course_batch_status": "prepared_unrun",
-      "verification_scope": "Candidate statement formalization with Mathlib; run and correspondence review pending."
+      "verification_scope": "Candidate proof; run and statement correspondence review pending."
     },
     {
       "id": "CAL1-T-8.4",
@@ -1298,10 +1387,10 @@
         "evidence_last_line": 288
       },
       "status": "prepared_unrun",
-      "course_batch": "CAL1-001",
+      "course_batch": "CAL1-002",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_8_4",
       "course_batch_status": "prepared_unrun",
-      "verification_scope": "Candidate statement formalization with Mathlib; run and correspondence review pending."
+      "verification_scope": "Candidate proof; run and statement correspondence review pending."
     },
     {
       "id": "CAL1-E-8.5",
@@ -1342,8 +1431,11 @@
         "last_line": 292,
         "evidence_last_line": 293
       },
-      "status": "unreviewed",
-      "formalization_pending_reason": "区間と狭義単調性、像上の逆関数の連続性。"
+      "status": "statement_prepared_proof_search_unrun",
+      "course_batch": "CAL1-002",
+      "course_lean_declaration": "Tokuron.CAL1.CAL1_T_8_7",
+      "course_batch_status": "statement_prepared_proof_search_unrun",
+      "verification_scope": "Statement candidate; proof-search tactic is untested and may fail, substantive proof not yet completed."
     },
     {
       "id": "CAL1-W-8.8",
@@ -1372,10 +1464,10 @@
         "evidence_last_line": 299
       },
       "status": "prepared_unrun",
-      "course_batch": "CAL1-001",
+      "course_batch": "CAL1-002",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_P_8_9",
       "course_batch_status": "prepared_unrun",
-      "verification_scope": "Candidate statement formalization with Mathlib; run and correspondence review pending."
+      "verification_scope": "Candidate proof; run and statement correspondence review pending."
     },
     {
       "id": "CAL1-W-8.10",
@@ -1404,10 +1496,10 @@
         "evidence_last_line": 310
       },
       "status": "prepared_unrun",
-      "course_batch": "CAL1-001",
+      "course_batch": "CAL1-002",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_9_1",
       "course_batch_status": "prepared_unrun",
-      "verification_scope": "Candidate statement formalization with Mathlib; run and correspondence review pending."
+      "verification_scope": "Candidate proof; run and statement correspondence review pending."
     },
     {
       "id": "CAL1-T-9.2",
@@ -1422,10 +1514,10 @@
         "evidence_last_line": 312
       },
       "status": "prepared_unrun",
-      "course_batch": "CAL1-001",
+      "course_batch": "CAL1-002",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_9_2",
       "course_batch_status": "prepared_unrun",
-      "verification_scope": "Candidate statement formalization with Mathlib; run and correspondence review pending."
+      "verification_scope": "Candidate proof; run and statement correspondence review pending."
     },
     {
       "id": "CAL1-C-9.3",
@@ -1440,10 +1532,10 @@
         "evidence_last_line": 322
       },
       "status": "prepared_unrun",
-      "course_batch": "CAL1-001",
+      "course_batch": "CAL1-002",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_C_9_3",
       "course_batch_status": "prepared_unrun",
-      "verification_scope": "Candidate statement formalization with Mathlib; run and correspondence review pending."
+      "verification_scope": "Candidate proof; run and statement correspondence review pending."
     },
     {
       "id": "CAL1-W-9.4",
@@ -1563,8 +1655,11 @@
         "last_line": 341,
         "evidence_last_line": 342
       },
-      "status": "unreviewed",
-      "formalization_pending_reason": "一様連続性の両方向の数列判定。"
+      "status": "prepared_unrun",
+      "course_batch": "CAL1-002",
+      "course_lean_declaration": "Tokuron.CAL1.CAL1_T_10_4",
+      "course_batch_status": "prepared_unrun",
+      "verification_scope": "Candidate proof; run and statement correspondence review pending."
     },
     {
       "id": "CAL1-T-10.5",
@@ -1579,10 +1674,10 @@
         "evidence_last_line": 344
       },
       "status": "prepared_unrun",
-      "course_batch": "CAL1-001",
+      "course_batch": "CAL1-002",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_10_5",
       "course_batch_status": "prepared_unrun",
-      "verification_scope": "Candidate statement formalization with Mathlib; run and correspondence review pending."
+      "verification_scope": "Candidate proof; run and statement correspondence review pending."
     },
     {
       "id": "CAL1-W-10.6",
@@ -1611,10 +1706,10 @@
         "evidence_last_line": 348
       },
       "status": "prepared_unrun",
-      "course_batch": "CAL1-001",
+      "course_batch": "CAL1-002",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_P_10_7",
       "course_batch_status": "prepared_unrun",
-      "verification_scope": "Candidate statement formalization with Mathlib; run and correspondence review pending."
+      "verification_scope": "Candidate proof; run and statement correspondence review pending."
     },
     {
       "id": "CAL1-W-10.8",
@@ -1682,8 +1777,11 @@
         "last_line": 365,
         "evidence_last_line": 366
       },
-      "status": "unreviewed",
-      "formalization_pending_reason": "差商と一次近似の剰余を同じ局所条件で対応づける。"
+      "status": "statement_prepared_proof_search_unrun",
+      "course_batch": "CAL1-002",
+      "course_lean_declaration": "Tokuron.CAL1.CAL1_P_11_2",
+      "course_batch_status": "statement_prepared_proof_search_unrun",
+      "verification_scope": "Statement candidate; proof-search tactic is untested and may fail, substantive proof not yet completed."
     },
     {
       "id": "CAL1-C-11.3",
@@ -1698,10 +1796,10 @@
         "evidence_last_line": 369
       },
       "status": "prepared_unrun",
-      "course_batch": "CAL1-001",
+      "course_batch": "CAL1-002",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_C_11_3",
       "course_batch_status": "prepared_unrun",
-      "verification_scope": "Candidate statement formalization with Mathlib; run and correspondence review pending."
+      "verification_scope": "Candidate proof; run and statement correspondence review pending."
     },
     {
       "id": "CAL1-E-11.4",
@@ -1729,10 +1827,10 @@
         "evidence_last_line": 382
       },
       "status": "prepared_unrun",
-      "course_batch": "CAL1-001",
+      "course_batch": "CAL1-002",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_11_5",
       "course_batch_status": "prepared_unrun",
-      "verification_scope": "Candidate statement formalization with Mathlib; run and correspondence review pending."
+      "verification_scope": "Candidate proof; run and statement correspondence review pending."
     },
     {
       "id": "CAL1-T-11.6",
@@ -1747,10 +1845,10 @@
         "evidence_last_line": 384
       },
       "status": "prepared_unrun",
-      "course_batch": "CAL1-001",
+      "course_batch": "CAL1-002",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_11_6",
       "course_batch_status": "prepared_unrun",
-      "verification_scope": "Candidate statement formalization with Mathlib; run and correspondence review pending."
+      "verification_scope": "Candidate proof; run and statement correspondence review pending."
     },
     {
       "id": "CAL1-T-11.7",
@@ -1764,8 +1862,11 @@
         "last_line": 385,
         "evidence_last_line": 388
       },
-      "status": "unreviewed",
-      "formalization_pending_reason": "局所逆関数と逆関数の微分。"
+      "status": "statement_prepared_proof_search_unrun",
+      "course_batch": "CAL1-002",
+      "course_lean_declaration": "Tokuron.CAL1.CAL1_T_11_7",
+      "course_batch_status": "statement_prepared_proof_search_unrun",
+      "verification_scope": "Statement candidate; proof-search tactic is untested and may fail, substantive proof not yet completed."
     },
     {
       "id": "CAL1-Q-11.8",
@@ -1832,10 +1933,10 @@
         "evidence_last_line": 403
       },
       "status": "prepared_unrun",
-      "course_batch": "CAL1-001",
+      "course_batch": "CAL1-002",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_P_11_12",
       "course_batch_status": "prepared_unrun",
-      "verification_scope": "Candidate statement formalization with Mathlib; run and correspondence review pending."
+      "verification_scope": "Candidate proof; run and statement correspondence review pending."
     },
     {
       "id": "CAL1-Q-11.13",
@@ -1876,10 +1977,10 @@
         "evidence_last_line": 409
       },
       "status": "prepared_unrun",
-      "course_batch": "CAL1-001",
+      "course_batch": "CAL1-002",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_P_12_2",
       "course_batch_status": "prepared_unrun",
-      "verification_scope": "Candidate statement formalization with Mathlib; run and correspondence review pending."
+      "verification_scope": "Candidate proof; run and statement correspondence review pending."
     },
     {
       "id": "CAL1-T-12.3",
@@ -1894,10 +1995,10 @@
         "evidence_last_line": 411
       },
       "status": "prepared_unrun",
-      "course_batch": "CAL1-001",
+      "course_batch": "CAL1-002",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_12_3",
       "course_batch_status": "prepared_unrun",
-      "verification_scope": "Candidate statement formalization with Mathlib; run and correspondence review pending."
+      "verification_scope": "Candidate proof; run and statement correspondence review pending."
     },
     {
       "id": "CAL1-T-12.4",
@@ -1912,10 +2013,10 @@
         "evidence_last_line": 415
       },
       "status": "prepared_unrun",
-      "course_batch": "CAL1-001",
+      "course_batch": "CAL1-002",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_12_4",
       "course_batch_status": "prepared_unrun",
-      "verification_scope": "Candidate statement formalization with Mathlib; run and correspondence review pending."
+      "verification_scope": "Candidate proof; run and statement correspondence review pending."
     },
     {
       "id": "CAL1-T-12.5",
@@ -1930,10 +2031,10 @@
         "evidence_last_line": 427
       },
       "status": "prepared_unrun",
-      "course_batch": "CAL1-001",
+      "course_batch": "CAL1-002",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_12_5",
       "course_batch_status": "prepared_unrun",
-      "verification_scope": "Candidate statement formalization with Mathlib; run and correspondence review pending."
+      "verification_scope": "Candidate proof; run and statement correspondence review pending."
     },
     {
       "id": "CAL1-C-12.6",
@@ -1948,10 +2049,10 @@
         "evidence_last_line": 429
       },
       "status": "prepared_unrun",
-      "course_batch": "CAL1-001",
+      "course_batch": "CAL1-002",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_C_12_6",
       "course_batch_status": "prepared_unrun",
-      "verification_scope": "Candidate statement formalization with Mathlib; run and correspondence review pending."
+      "verification_scope": "Candidate proof; run and statement correspondence review pending."
     },
     {
       "id": "CAL1-C-12.7",
@@ -1965,10 +2066,10 @@
         "last_line": 430
       },
       "status": "prepared_unrun",
-      "course_batch": "CAL1-001",
+      "course_batch": "CAL1-002",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_C_12_7",
       "course_batch_status": "prepared_unrun",
-      "verification_scope": "Candidate statement formalization with Mathlib; run and correspondence review pending."
+      "verification_scope": "Candidate proof; run and statement correspondence review pending."
     },
     {
       "id": "CAL1-Q-12.8",
@@ -2035,8 +2136,11 @@
         "last_line": 445,
         "evidence_last_line": 448
       },
-      "status": "unreviewed",
-      "formalization_pending_reason": "Darboux定理。連続な導関数という強い仮定を追加しない。"
+      "status": "statement_prepared_proof_search_unrun",
+      "course_batch": "CAL1-002",
+      "course_lean_declaration": "Tokuron.CAL1.CAL1_T_13_2",
+      "course_batch_status": "statement_prepared_proof_search_unrun",
+      "verification_scope": "Statement candidate; proof-search tactic is untested and may fail, substantive proof not yet completed."
     },
     {
       "id": "CAL1-C-13.3",
@@ -2050,8 +2154,11 @@
         "last_line": 449,
         "evidence_last_line": 450
       },
-      "status": "unreviewed",
-      "formalization_pending_reason": "左右の有限極限とDarboux性による跳躍排除。"
+      "status": "statement_prepared_proof_search_unrun",
+      "course_batch": "CAL1-002",
+      "course_lean_declaration": "Tokuron.CAL1.CAL1_C_13_3",
+      "course_batch_status": "statement_prepared_proof_search_unrun",
+      "verification_scope": "Statement candidate; proof-search tactic is untested and may fail, substantive proof not yet completed."
     },
     {
       "id": "CAL1-T-13.4",
@@ -2065,8 +2172,11 @@
         "last_line": 453,
         "evidence_last_line": 454
       },
-      "status": "unreviewed",
-      "formalization_pending_reason": "有限点の0/0型、近傍の微分可能性と分母の非零性。"
+      "status": "statement_prepared_proof_search_unrun",
+      "course_batch": "CAL1-002",
+      "course_lean_declaration": "Tokuron.CAL1.CAL1_T_13_4",
+      "course_batch_status": "statement_prepared_proof_search_unrun",
+      "verification_scope": "Statement candidate; proof-search tactic is untested and may fail, substantive proof not yet completed."
     },
     {
       "id": "CAL1-W-13.5",
@@ -2134,8 +2244,11 @@
         "last_line": 469,
         "evidence_last_line": 474
       },
-      "status": "unreviewed",
-      "formalization_pending_reason": "Lagrange剰余項。n+1階導関数の連続性を余計に仮定しない。"
+      "status": "statement_prepared_proof_search_unrun",
+      "course_batch": "CAL1-002",
+      "course_lean_declaration": "Tokuron.CAL1.CAL1_T_14_2",
+      "course_batch_status": "statement_prepared_proof_search_unrun",
+      "verification_scope": "Statement candidate; proof-search tactic is untested and may fail, substantive proof not yet completed."
     },
     {
       "id": "CAL1-C-14.3",
@@ -2149,11 +2262,10 @@
         "last_line": 477
       },
       "status": "prepared_unrun",
-      "course_batch": "CAL1-001",
+      "course_batch": "CAL1-002",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_C_14_3",
       "course_batch_status": "prepared_unrun",
-      "verification_scope": "Conditional algebraic remainder bound only; does not yet prove full Taylor corollary.",
-      "partial_coverage": true
+      "verification_scope": "Candidate proof; run and statement correspondence review pending."
     },
     {
       "id": "CAL1-W-14.4",
@@ -2181,8 +2293,11 @@
         "last_line": 484,
         "evidence_last_line": 485
       },
-      "status": "unreviewed",
-      "formalization_pending_reason": "C²級の極値判定と狭義局所極値。"
+      "status": "statement_prepared_proof_search_unrun",
+      "course_batch": "CAL1-002",
+      "course_lean_declaration": "Tokuron.CAL1.CAL1_C_14_5",
+      "course_batch_status": "statement_prepared_proof_search_unrun",
+      "verification_scope": "Statement candidate; proof-search tactic is untested and may fail, substantive proof not yet completed."
     },
     {
       "id": "CAL1-Q-14.6",
@@ -2249,8 +2364,11 @@
         "last_line": 517,
         "evidence_last_line": 522
       },
-      "status": "unreviewed",
-      "formalization_pending_reason": "Newton反復の局所存在・非零分母・収束・二次誤差をすべて含める。"
+      "status": "statement_prepared_proof_search_unrun",
+      "course_batch": "CAL1-002",
+      "course_lean_declaration": "Tokuron.CAL1.CAL1_T_15_2",
+      "course_batch_status": "statement_prepared_proof_search_unrun",
+      "verification_scope": "Statement candidate; proof-search tactic is untested and may fail, substantive proof not yet completed."
     },
     {
       "id": "CAL1-W-15.3",
@@ -2305,10 +2423,10 @@
         "evidence_last_line": 534
       },
       "status": "prepared_unrun",
-      "course_batch": "CAL1-001",
+      "course_batch": "CAL1-002",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_P_15_6",
       "course_batch_status": "prepared_unrun",
-      "verification_scope": "Candidate statement formalization with Mathlib; run and correspondence review pending."
+      "verification_scope": "Candidate proof; run and statement correspondence review pending."
     },
     {
       "id": "LIN1-D-1.1",

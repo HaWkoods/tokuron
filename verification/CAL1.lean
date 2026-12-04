@@ -2,6 +2,7 @@ import Mathlib
 
 set_option autoImplicit false
 set_option maxHeartbeats 150000
+-- Proof-search candidates below may fail. No sorry/admit/axiom is introduced.
 set_option maxRecDepth 1000
 
 open Set Filter Topology
@@ -20,12 +21,14 @@ abbrev PLim (f : ℝ → ℝ) (D : Set ℝ) (a L : ℝ) : Prop :=
   Tendsto f (𝓝[D \ {a}] a) (𝓝 L)
 
 -- 1.3
+#eval IO.println "CHECK CAL1_P_1_3"
 theorem CAL1_P_1_3 {K : Type*} [Field K] (a b : K) :
     0*a = 0 ∧ (-a)*b = -(a*b) ∧ (a*b = 0 → a=0 ∨ b=0) := by
   exact ⟨zero_mul _, neg_mul _ _, fun h => mul_eq_zero.mp h⟩
 #print axioms CAL1_P_1_3
 
 -- 1.5
+#eval IO.println "CHECK CAL1_P_1_5"
 theorem CAL1_P_1_5 {K : Type*} [Field K] [LinearOrder K]
     [IsStrictOrderedRing K] (a b c : K) :
     (0<a → 0<b → 0<a*b) ∧ (a≠0 → 0<a^2) ∧
@@ -35,6 +38,7 @@ theorem CAL1_P_1_5 {K : Type*} [Field K] [LinearOrder K]
 #print axioms CAL1_P_1_5
 
 -- 1.8: independently replay the successful first batch.
+#eval IO.println "CHECK CAL1_T_1_8"
 theorem CAL1_T_1_8 {K : Type*} [Field K] [LinearOrder K]
     [IsStrictOrderedRing K] (a b : K) :
     0 ≤ |a| ∧ (|a| = 0 ↔ a = 0) ∧ |a*b| = |a|*|b| ∧
@@ -50,6 +54,7 @@ theorem CAL1_T_1_8 {K : Type*} [Field K] [LinearOrder K]
   constructor <;> linarith
 #print axioms CAL1_T_1_8
 
+#eval IO.println "CHECK CAL1_P_1_11"
 theorem CAL1_P_1_11 : ¬ ∃ q : ℚ, q^2 = 2 := by
   rintro ⟨q,hq⟩
   have h : (q : ℝ)^2 = 2 := by exact_mod_cast hq
@@ -63,6 +68,7 @@ theorem CAL1_P_1_11 : ¬ ∃ q : ℚ, q^2 = 2 := by
   simpa using hs
 #print axioms CAL1_P_1_11
 
+#eval IO.println "CHECK CAL1_P_1_13"
 theorem CAL1_P_1_13 {K : Type*} [Field K] [LinearOrder K]
     [IsStrictOrderedRing K] (a b c d : K) :
     |(|a-b|-|c-d|)| ≤ |a-c|+|b-d| := by
@@ -73,6 +79,7 @@ theorem CAL1_P_1_13 {K : Type*} [Field K] [LinearOrder K]
 #print axioms CAL1_P_1_13
 
 -- IsLUB encodes the PDF definition of least upper bound.
+#eval IO.println "CHECK CAL1_P_2_3"
 theorem CAL1_P_2_3 (A : Set ℝ) (s : ℝ) (hne : A.Nonempty)
     (hb : BddAbove A) :
     IsLUB A s ↔ (∀ a ∈ A, a ≤ s) ∧
@@ -94,6 +101,7 @@ theorem CAL1_P_2_3 (A : Set ℝ) (s : ℝ) (hne : A.Nonempty)
     linarith
 #print axioms CAL1_P_2_3
 
+#eval IO.println "CHECK CAL1_T_2_5"
 theorem CAL1_T_2_5 :
     (∀ x : ℝ, ∃ n : ℕ, 0<n ∧ x < (n:ℝ)) ∧
     (∀ ε : ℝ, 0<ε → ∃ n : ℕ, 0<n ∧ 1/(n:ℝ)<ε) := by
@@ -110,11 +118,13 @@ theorem CAL1_T_2_5 :
   linarith
 #print axioms CAL1_T_2_5
 
+#eval IO.println "CHECK CAL1_C_2_6"
 theorem CAL1_C_2_6 (a b : ℝ) (h : a<b) :
     ∃ q : ℚ, a < (q:ℝ) ∧ (q:ℝ) < b := by
   exact exists_rat_btwn h
 #print axioms CAL1_C_2_6
 
+#eval IO.println "CHECK CAL1_T_2_8"
 theorem CAL1_T_2_8 (c : ℝ) (hc : 0<c) :
     ∃! s : ℝ, 0<s ∧ s^2=c := by
   refine ⟨Real.sqrt c, ⟨Real.sqrt_pos.2 hc, Real.sq_sqrt hc.le⟩, ?_⟩
@@ -125,6 +135,7 @@ theorem CAL1_T_2_8 (c : ℝ) (hc : 0<c) :
   rcases mul_eq_zero.mp hfac with h|h <;> linarith [hy.1]
 #print axioms CAL1_T_2_8
 
+#eval IO.println "CHECK CAL1_C_2_9"
 theorem CAL1_C_2_9 (c : ℝ) (hc : 0<c) (m : ℕ) (hm : 0<m) :
     ∃! s : ℝ, 0<s ∧ s^m=c := by
   have hmR : (m:ℝ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hm)
@@ -147,6 +158,7 @@ theorem CAL1_C_2_9 (c : ℝ) (hc : 0<c) (m : ℕ) (hm : 0<m) :
     linarith [hy.2,hp]
 #print axioms CAL1_C_2_9
 
+#eval IO.println "CHECK CAL1_P_3_3"
 theorem CAL1_P_3_3 (u : ℕ → ℝ) (a b : ℝ) (ha : Lim u a) :
     (Lim u b → a=b) ∧ Bounded u := by
   refine ⟨fun hb => tendsto_nhds_unique ha hb, ?_⟩
@@ -170,6 +182,7 @@ theorem CAL1_P_3_3 (u : ℕ → ℝ) (a b : ℝ) (ha : Lim u a) :
     linarith [abs_nonneg a]
 #print axioms CAL1_P_3_3
 
+#eval IO.println "CHECK CAL1_T_3_4"
 theorem CAL1_T_3_4 (u v : ℕ → ℝ) (a b : ℝ)
     (hu : Lim u a) (hv : Lim v b) :
     Lim (fun n=>u n+v n) (a+b) ∧ Lim (fun n=>u n-v n) (a-b) ∧
@@ -179,7 +192,7 @@ theorem CAL1_T_3_4 (u v : ℕ → ℝ) (a b : ℝ)
   · exact (continuous_abs.continuousAt.tendsto.comp hu)
   · intro hb
     have he : ∀ᶠ n in atTop, v n≠0 := by
-      obtain ⟨N,hN⟩ := Metric.tendsto_atTop.mp hv (|b|/2) (by positivity)
+      obtain ⟨N,hN⟩ := Metric.tendsto_atTop.mp hv (|b|/2) (div_pos (abs_pos.mpr hb) (by norm_num))
       filter_upwards [eventually_ge_atTop N] with n hn
       intro hzero
       have hd := hN n hn
@@ -188,6 +201,7 @@ theorem CAL1_T_3_4 (u v : ℕ → ℝ) (a b : ℝ)
     exact ⟨he,hu.div hv hb⟩
 #print axioms CAL1_T_3_4
 
+#eval IO.println "CHECK CAL1_T_3_5"
 theorem CAL1_T_3_5 (u v w : ℕ → ℝ) (a b : ℝ)
     (hu : Lim u a) (hv : Lim v b) :
     ((∀ᶠ n in atTop, u n≤v n) → a≤b) ∧
@@ -199,6 +213,7 @@ theorem CAL1_T_3_5 (u v w : ℕ → ℝ) (a b : ℝ)
     (fun n => (hw n).1) (fun n => (hw n).2)
 #print axioms CAL1_T_3_5
 
+#eval IO.println "CHECK CAL1_T_4_2"
 theorem CAL1_T_4_2 (u : ℕ → ℝ) :
     (Monotone u → BddAbove (range u) → Lim u (sSup (range u))) ∧
     (Antitone u → BddBelow (range u) → Lim u (sInf (range u))) := by
@@ -210,6 +225,22 @@ theorem CAL1_T_4_2 (u : ℕ → ℝ) :
 #print axioms CAL1_T_4_2
 
 -- 4.4: intersection, and uniqueness when lengths tend to zero.
+-- CAL1-P-4.3: general ordered field, not specialized to ℝ.
+-- The explicit epsilon definition avoids assuming order completeness.
+#eval IO.println "CHECK CAL1_P_4_3"
+theorem CAL1_P_4_3 {K : Type*} [Field K] [LinearOrder K]
+    [IsStrictOrderedRing K] [Archimedean K]
+    (hmono : ∀ u : ℕ → K, Monotone u → BddAbove (range u) →
+      ∃ s : K, ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, |u n - s| < ε)
+    (A : Set K) (hne : A.Nonempty) (hb : BddAbove A) :
+    ∃ s : K, IsLUB A s := by
+  classical
+  -- Search for a library characterization of monotone completeness.
+  -- This is an untested proof-search candidate, not a verified proof.
+  exact?
+#print axioms CAL1_P_4_3
+
+#eval IO.println "CHECK CAL1_T_4_4"
 theorem CAL1_T_4_4 (a b : ℕ → ℝ) (hab : ∀ n, a n≤b n)
     (hnest : ∀ n, Icc (a (n+1)) (b (n+1)) ⊆ Icc (a n) (b n)) :
     (∃ x : ℝ, ∀ n, x ∈ Icc (a n) (b n)) ∧
@@ -247,12 +278,14 @@ theorem CAL1_T_4_4 (a b : ℕ → ℝ) (hab : ∀ n, a n≤b n)
   linarith
 #print axioms CAL1_T_4_4
 
+#eval IO.println "CHECK CAL1_P_5_2"
 theorem CAL1_P_5_2 (u : ℕ → ℝ) (a : ℝ) (φ : ℕ → ℕ)
     (hu : Lim u a) (hφ : StrictMono φ) :
     Lim (u ∘ φ) a := by
   exact hu.comp hφ.tendsto_atTop
 #print axioms CAL1_P_5_2
 
+#eval IO.println "CHECK CAL1_T_5_4"
 theorem CAL1_T_5_4 (u : ℕ → ℝ) (hu : Bounded u) :
     ∃ a : ℝ, Cluster u a := by
   obtain ⟨M,hM⟩ := hu
@@ -261,6 +294,7 @@ theorem CAL1_T_5_4 (u : ℕ → ℝ) (hu : Bounded u) :
   exact ⟨a,φ,hφ,hlim⟩
 #print axioms CAL1_T_5_4
 
+#eval IO.println "CHECK CAL1_P_5_6"
 theorem CAL1_P_5_6 (u : ℕ → ℝ) (a : ℝ) :
     Cluster u a ↔ ∀ ε > 0, ∀ N : ℕ, ∃ n≥N, |u n-a|<ε := by
   constructor
@@ -297,6 +331,7 @@ theorem CAL1_P_5_6 (u : ℕ → ℝ) (a : ℝ) :
     exact (hp n).trans_le (hbound.trans hNe.le)
 #print axioms CAL1_P_5_6
 
+#eval IO.println "CHECK CAL1_T_5_7"
 theorem CAL1_T_5_7 (u : ℕ → ℝ) (a : ℝ) (hb : Bounded u)
     (hu : ∀ b, Cluster u b → b=a) : Lim u a := by
   by_contra h
@@ -322,6 +357,7 @@ theorem CAL1_T_5_7 (u : ℕ → ℝ) (a : ℝ) (hb : Bounded u)
   exact (not_lt_of_ge (hbad' (ψ N))) (hN N le_rfl)
 #print axioms CAL1_T_5_7
 
+#eval IO.println "CHECK CAL1_T_6_2"
 theorem CAL1_T_6_2 (u : ℕ → ℝ) :
     (∃ a, Lim u a) ↔ CauchySeq u := by
   constructor
@@ -331,8 +367,23 @@ theorem CAL1_T_6_2 (u : ℕ → ℝ) :
     exact cauchySeq_tendsto_of_complete h
 #print axioms CAL1_T_6_2
 
+-- CAL1-T-6.5: tails, their limits, extremal cluster values.
+#eval IO.println "CHECK CAL1_T_6_5"
+theorem CAL1_T_6_5 (u : ℕ → ℝ) (hb : Bounded u) :
+    ∃ U L : ℝ,
+      Lim (fun n => sSup (u '' {k : ℕ | n ≤ k})) U ∧
+      Lim (fun n => sInf (u '' {k : ℕ | n ≤ k})) L ∧
+      IsGreatest {a : ℝ | Cluster u a} U ∧
+      IsLeast {a : ℝ | Cluster u a} L ∧
+      ((∃ a : ℝ, Lim u a) ↔ U = L) := by
+  classical
+  -- Candidate: bridge the tail-sup/inf definition with Filter.limsup/liminf.
+  exact?
+#print axioms CAL1_T_6_5
+
 -- 7.4: exact punctured-domain formulation. The accumulation-point
 -- assumption is unnecessary for the sequential equivalence itself.
+#eval IO.println "CHECK CAL1_T_7_4"
 theorem CAL1_T_7_4 (f : ℝ → ℝ) (D : Set ℝ) (a L : ℝ) :
     PLim f D a L ↔
       ∀ u : ℕ → ℝ, (∀ n, u n ∈ D \ {a}) → Lim u a → Lim (f ∘ u) L := by
@@ -341,12 +392,39 @@ theorem CAL1_T_7_4 (f : ℝ → ℝ) (D : Set ℝ) (a L : ℝ) :
   | exact?
 #print axioms CAL1_T_7_4
 
+-- CAL1-C-7.5: punctured relative neighborhood; nontriviality is the
+-- accumulation-point condition in filter language.
+#eval IO.println "CHECK CAL1_C_7_5"
+theorem CAL1_C_7_5 (f g w : ℝ → ℝ) (D : Set ℝ) (a A B : ℝ)
+    [NeBot (𝓝[D \ {a}] a)]
+    (hf : PLim f D a A) (hg : PLim g D a B) :
+    (∀ L, PLim f D a L → A = L) ∧
+    PLim (fun x => f x + g x) D a (A+B) ∧
+    PLim (fun x => f x * g x) D a (A*B) ∧
+    (B ≠ 0 → (∀ᶠ x in 𝓝[D \ {a}] a, g x ≠ 0) ∧
+      PLim (fun x => f x / g x) D a (A/B)) ∧
+    ((∀ᶠ x in 𝓝[D \ {a}] a, f x ≤ g x) → A ≤ B) ∧
+    (A=B → (∀ᶠ x in 𝓝[D \ {a}] a, f x ≤ w x ∧ w x ≤ g x) →
+      PLim w D a A) := by
+  refine ⟨fun L h => tendsto_nhds_unique hf h, hf.add hg, hf.mul hg, ?_, ?_, ?_⟩
+  · intro hB
+    refine ⟨?_, hf.div hg hB⟩
+    exact hg.eventually_ne hB
+  · exact fun h => le_of_tendsto_of_tendsto hf hg h
+  · intro h hw
+    subst B
+    exact tendsto_of_tendsto_of_tendsto_of_le_of_le' hf hg
+      (hw.mono fun _ hx => hx.1) (hw.mono fun _ hx => hx.2)
+#print axioms CAL1_C_7_5
+
+#eval IO.println "CHECK CAL1_P_8_2"
 theorem CAL1_P_8_2 (f : ℝ → ℝ) (D : Set ℝ) (a : ℝ) (ha : a∈D) :
     ContinuousWithinAt f D a ↔
       ∀ u : ℕ → ℝ, (∀ n, u n∈D) → Lim u a → Lim (f ∘ u) (f a) := by
   first | exact tendsto_nhdsWithin_iff_seq_tendsto | exact?
 #print axioms CAL1_P_8_2
 
+#eval IO.println "CHECK CAL1_T_8_3"
 theorem CAL1_T_8_3 (f g : ℝ → ℝ) (D : Set ℝ) (a : ℝ)
     (hf : ContinuousWithinAt f D a) (hg : ContinuousWithinAt g D a) :
     ContinuousWithinAt (fun x=>f x+g x) D a ∧
@@ -361,6 +439,7 @@ theorem CAL1_T_8_3 (f g : ℝ → ℝ) (D : Set ℝ) (a : ℝ)
   first | exact hg.eventually_ne h | exact?
 #print axioms CAL1_T_8_3
 
+#eval IO.println "CHECK CAL1_T_8_4"
 theorem CAL1_T_8_4 (f g : ℝ → ℝ) (D E : Set ℝ) (a : ℝ)
     (hm : MapsTo f D E) (hf : ContinuousWithinAt f D a)
     (hg : ContinuousWithinAt g E (f a)) :
@@ -368,6 +447,21 @@ theorem CAL1_T_8_4 (f g : ℝ → ℝ) (D E : Set ℝ) (a : ℝ)
   exact hg.comp a hf hm
 #print axioms CAL1_T_8_4
 
+-- CAL1-T-8.7: g is the inverse on the image (outside it is irrelevant).
+#eval IO.println "CHECK CAL1_T_8_7"
+theorem CAL1_T_8_7 (f g : ℝ → ℝ) (I : Set ℝ)
+    (hi : OrdConnected I) (hf : ContinuousOn f I)
+    (hm : StrictMonoOn f I ∨ StrictAntiOn f I)
+    (hg : ∀ x ∈ I, g (f x) = x) :
+    ContinuousOn g (f '' I) := by
+  classical
+  -- Candidate: use order-connectedness and strict monotonicity.
+  rcases hm with hm | hm
+  · exact?
+  · exact?
+#print axioms CAL1_T_8_7
+
+#eval IO.println "CHECK CAL1_P_8_9"
 theorem CAL1_P_8_9 (f : ℝ → ℝ) (D : Set ℝ) (a : ℝ)
     (hf : ContinuousWithinAt f D a) (hp : 0<f a) :
     ∃ δ > 0, ∀ x∈D, |x-a|<δ → 0<f x := by
@@ -379,6 +473,7 @@ theorem CAL1_P_8_9 (f : ℝ → ℝ) (D : Set ℝ) (a : ℝ)
   linarith
 #print axioms CAL1_P_8_9
 
+#eval IO.println "CHECK CAL1_T_9_1"
 theorem CAL1_T_9_1 (f : ℝ → ℝ) (a b : ℝ) (hab : a≤b)
     (hf : ContinuousOn f (Icc a b)) :
     ∃ u∈Icc a b, ∃ v∈Icc a b, ∀ x∈Icc a b, f u≤f x ∧ f x≤f v := by
@@ -388,6 +483,7 @@ theorem CAL1_T_9_1 (f : ℝ → ℝ) (a b : ℝ) (hab : a≤b)
   exact ⟨u,hu,v,hv,fun x hx=>⟨hmin hx,hmax hx⟩⟩
 #print axioms CAL1_T_9_1
 
+#eval IO.println "CHECK CAL1_T_9_2"
 theorem CAL1_T_9_2 (f : ℝ → ℝ) (a b c : ℝ) (hab : a≤b)
     (hf : ContinuousOn f (Icc a b))
     (hc : c ∈ uIcc (f a) (f b)) :
@@ -399,6 +495,7 @@ theorem CAL1_T_9_2 (f : ℝ → ℝ) (a b c : ℝ) (hab : a≤b)
     first | exact intermediate_value_Icc' hab hf hc | exact?
 #print axioms CAL1_T_9_2
 
+#eval IO.println "CHECK CAL1_C_9_3"
 theorem CAL1_C_9_3 (f : ℝ → ℝ) (I : Set ℝ)
     (hi : OrdConnected I) (hf : ContinuousOn f I) :
     OrdConnected (f '' I) ∧
@@ -421,11 +518,60 @@ theorem CAL1_C_9_3 (f : ℝ → ℝ) (I : Set ℝ)
   exact ⟨hl.2 hx,hh.2 hx⟩
 #print axioms CAL1_C_9_3
 
+-- CAL1-T-10.4: both directions, exactly the sequential criterion.
+#eval IO.println "CHECK CAL1_T_10_4"
+theorem CAL1_T_10_4 (f : ℝ → ℝ) (D : Set ℝ) :
+    UniformContinuousOn f D ↔
+      ∀ u v : ℕ → ℝ, (∀ n, u n ∈ D) → (∀ n, v n ∈ D) →
+        Lim (fun n => u n-v n) 0 → Lim (fun n => f (u n)-f (v n)) 0 := by
+  constructor
+  · intro hf u v hu hv hlim
+    rw [Metric.tendsto_atTop] at hlim ⊢
+    intro ε he
+    obtain ⟨δ,hδ,hfδ⟩ := Metric.uniformContinuousOn_iff.mp hf ε he
+    obtain ⟨N,hN⟩ := hlim δ hδ
+    refine ⟨N,?_⟩
+    intro n hn
+    have h := hN n hn
+    rw [Real.dist_eq,sub_zero] at h
+    have hf' := hfδ (hu n) (hv n) (by simpa [Real.dist_eq] using h)
+    simpa [Real.dist_eq] using hf'
+  · intro hs
+    classical
+    by_contra hn
+    rw [Metric.uniformContinuousOn_iff] at hn
+    push_neg at hn
+    obtain ⟨ε,hε,hbad⟩ := hn
+    have hh (n : ℕ) := hbad (1/((n:ℝ)+1)) (by positivity)
+    choose u hu v hv hdist hbad' using hh
+    have hlim : Lim (fun n => u n-v n) 0 := by
+      rw [Metric.tendsto_atTop]
+      intro δ hδ
+      obtain ⟨N,hN,hNδ⟩ := CAL1_T_2_5.2 δ hδ
+      refine ⟨N,?_⟩
+      intro n hn
+      have hnR : (N:ℝ) ≤ (n:ℝ) := by exact_mod_cast hn
+      have hNR : 0 < (N:ℝ) := by exact_mod_cast hN
+      have hb : 1/((n:ℝ)+1) ≤ 1/(N:ℝ) :=
+        one_div_le_one_div_of_le hNR (by linarith)
+      have hd := hdist n
+      rw [Real.dist_eq] at hd
+      simpa [Real.dist_eq] using (hd.trans_le (hb.trans hNδ.le))
+    obtain ⟨N,hN⟩ := Metric.tendsto_atTop.mp (hs u v hu hv hlim) ε hε
+    have h := hN N le_rfl
+    have hb := hbad' N
+    rw [Real.dist_eq] at hb
+    rw [Real.dist_eq,sub_zero] at h
+    exact (not_lt_of_ge hb) h
+#print axioms CAL1_T_10_4
+
+#eval IO.println "CHECK CAL1_T_10_5"
 theorem CAL1_T_10_5 (f : ℝ → ℝ) (a b : ℝ)
     (hf : ContinuousOn f (Icc a b)) : UniformContinuousOn f (Icc a b) := by
   exact isCompact_Icc.uniformContinuousOn_of_continuous hf
 #print axioms CAL1_T_10_5
 
+#eval IO.println "CHECK CAL1_P_10_7"
 theorem CAL1_P_10_7 (f : ℝ → ℝ) (D : Set ℝ)
     (hf : UniformContinuousOn f D) (u : ℕ → ℝ) (hu : ∀ n, u n∈D)
     (hc : CauchySeq u) : CauchySeq (f ∘ u) := by
@@ -436,10 +582,22 @@ theorem CAL1_P_10_7 (f : ℝ → ℝ) (D : Set ℝ)
   exact ⟨N,fun m hm n hn=>h (hu m) (hu n) (hN m hm n hn)⟩
 #print axioms CAL1_P_10_7
 
+-- CAL1-P-11.2: a local equality is used since the PDF function is local.
+#eval IO.println "CHECK CAL1_P_11_2"
+theorem CAL1_P_11_2 (f : ℝ → ℝ) (a A : ℝ) :
+    HasDerivAt f A a ↔
+      ∃ η : ℝ → ℝ, Tendsto η (𝓝[≠] (0:ℝ)) (𝓝 0) ∧
+        (∀ᶠ h in 𝓝 (0:ℝ), f (a+h)=f a+A*h+h*η h) := by
+  -- Candidate: derive via the difference quotient characterization.
+  exact?
+#print axioms CAL1_P_11_2
+
+#eval IO.println "CHECK CAL1_C_11_3"
 theorem CAL1_C_11_3 (f : ℝ → ℝ) (a A : ℝ)
     (hf : HasDerivAt f A a) : ContinuousAt f a := hf.continuousAt
 #print axioms CAL1_C_11_3
 
+#eval IO.println "CHECK CAL1_T_11_5"
 theorem CAL1_T_11_5 (f g : ℝ → ℝ) (a A B c : ℝ)
     (hf : HasDerivAt f A a) (hg : HasDerivAt g B a) :
     HasDerivAt (fun x=>f x+g x) (A+B) a ∧
@@ -450,18 +608,35 @@ theorem CAL1_T_11_5 (f g : ℝ → ℝ) (a A B c : ℝ)
   exact ⟨hf.add hg,hf.mul hg,fun h=>hf.div hg h,hf.const_mul c⟩
 #print axioms CAL1_T_11_5
 
+#eval IO.println "CHECK CAL1_T_11_6"
 theorem CAL1_T_11_6 (f g : ℝ → ℝ) (a A B : ℝ)
     (hf : HasDerivAt f A a) (hg : HasDerivAt g B (f a)) :
     HasDerivAt (g ∘ f) (B*A) a := by
   exact hg.comp a hf
 #print axioms CAL1_T_11_6
 
+-- CAL1-T-11.7: inverse defined on f(I), with arbitrary extension.
+#eval IO.println "CHECK CAL1_T_11_7"
+theorem CAL1_T_11_7 (f g : ℝ → ℝ) (I : Set ℝ) (a A : ℝ)
+    (hi : OrdConnected I) (ho : IsOpen I) (ha : a ∈ I)
+    (hf : ContinuousOn f I) (hm : StrictMonoOn f I ∨ StrictAntiOn f I)
+    (hinv : ∀ x ∈ I, g (f x) = x)
+    (hd : HasDerivAt f A a) (hA : A ≠ 0) :
+    HasDerivAt g (1/A) (f a) := by
+  classical
+  -- Candidate: continuity of the inverse and the local inverse derivative API.
+  have hg := CAL1_T_8_7 f g I hi hf hm hinv
+  exact?
+#print axioms CAL1_T_11_7
+
+#eval IO.println "CHECK CAL1_P_11_12"
 theorem CAL1_P_11_12 (x : ℝ) :
     HasDerivAt Real.sin (Real.cos x) x ∧
     HasDerivAt Real.cos (-Real.sin x) x := by
   exact ⟨Real.hasDerivAt_sin x,Real.hasDerivAt_cos x⟩
 #print axioms CAL1_P_11_12
 
+#eval IO.println "CHECK CAL1_P_12_2"
 theorem CAL1_P_12_2 (f : ℝ → ℝ) (a A : ℝ)
     (hf : HasDerivAt f A a) (he : IsLocalMin f a ∨ IsLocalMax f a) :
     A=0 := by
@@ -470,12 +645,14 @@ theorem CAL1_P_12_2 (f : ℝ → ℝ) (a A : ℝ)
   · rw [← hf.deriv]; exact h.deriv_eq_zero
 #print axioms CAL1_P_12_2
 
+#eval IO.println "CHECK CAL1_T_12_3"
 theorem CAL1_T_12_3 (f : ℝ → ℝ) (a b : ℝ) (hab : a<b)
     (hc : ContinuousOn f (Icc a b)) (hd : DifferentiableOn ℝ f (Ioo a b))
     (he : f a=f b) : ∃ c∈Ioo a b, deriv f c=0 := by
   first | exact exists_deriv_eq_zero hab hc he hd | exact?
 #print axioms CAL1_T_12_3
 
+#eval IO.println "CHECK CAL1_T_12_4"
 theorem CAL1_T_12_4 (f : ℝ → ℝ) (a b : ℝ) (hab : a<b)
     (hc : ContinuousOn f (Icc a b)) (hd : DifferentiableOn ℝ f (Ioo a b)) :
     ∃ c∈Ioo a b, f b-f a=deriv f c*(b-a) := by
@@ -485,6 +662,7 @@ theorem CAL1_T_12_4 (f : ℝ → ℝ) (a b : ℝ) (hab : a<b)
   first | field_simp [hn] at h ⊢; linarith | exact?
 #print axioms CAL1_T_12_4
 
+#eval IO.println "CHECK CAL1_T_12_5"
 theorem CAL1_T_12_5 (f g : ℝ → ℝ) (a b : ℝ) (hab : a<b)
     (hfc : ContinuousOn f (Icc a b)) (hgc : ContinuousOn g (Icc a b))
     (hfd : DifferentiableOn ℝ f (Ioo a b)) (hgd : DifferentiableOn ℝ g (Ioo a b)) :
@@ -496,6 +674,7 @@ theorem CAL1_T_12_5 (f g : ℝ → ℝ) (a b : ℝ) (hab : a<b)
 
 -- 12.6: interval Icc formulation follows from the arbitrary-interval
 -- result by restricting to each pair of endpoints.
+#eval IO.println "CHECK CAL1_C_12_6"
 theorem CAL1_C_12_6 (f : ℝ → ℝ) (I : Set ℝ) (hI : OrdConnected I)
     (hc : ContinuousOn f I) (hd : DifferentiableOn ℝ f (interior I)) :
     ((∀ x∈interior I, 0≤deriv f x) → MonotoneOn f I) ∧
@@ -524,6 +703,7 @@ theorem CAL1_C_12_6 (f : ℝ → ℝ) (I : Set ℝ) (hI : OrdConnected I)
       linarith
 #print axioms CAL1_C_12_6
 
+#eval IO.println "CHECK CAL1_C_12_7"
 theorem CAL1_C_12_7 (f : ℝ → ℝ) (a b M : ℝ) (hab : a<b)
     (hc : ContinuousOn f (Icc a b)) (hd : DifferentiableOn ℝ f (Ioo a b))
     (hM : ∀ x∈Ioo a b, |deriv f x|≤M) :
@@ -533,15 +713,113 @@ theorem CAL1_C_12_7 (f : ℝ → ℝ) (a b M : ℝ) (hab : a<b)
   exact mul_le_mul_of_nonneg_right (hM x hx) (abs_nonneg _)
 #print axioms CAL1_C_12_7
 
-theorem CAL1_C_14_3 (f T : ℝ → ℝ) (a x ξ M : ℝ) (n : ℕ)
+-- CAL1-T-13.2: no continuity of the derivative is assumed.
+#eval IO.println "CHECK CAL1_T_13_2"
+theorem CAL1_T_13_2 (f : ℝ → ℝ) (I : Set ℝ)
+    (hi : OrdConnected I) (ho : IsOpen I) (hd : DifferentiableOn ℝ f I)
+    (a b λ : ℝ) (ha : a ∈ I) (hb : b ∈ I) (hab : a < b)
+    (hλ : λ ∈ uIcc (deriv f a) (deriv f b)) :
+    ∃ c ∈ Icc a b, deriv f c = λ := by
+  have hsub : Icc a b ⊆ I := hi.out ha hb
+  have hder : ∀ x ∈ Icc a b, HasDerivAt f (deriv f x) x := by
+    intro x hx
+    exact ((hd x (hsub hx)).differentiableAt (ho.mem_nhds (hsub hx))).hasDerivAt
+  -- Candidate: library Darboux theorem for derivatives.
+  exact?
+#print axioms CAL1_T_13_2
+
+#eval IO.println "CHECK CAL1_C_13_3"
+theorem CAL1_C_13_3 (f : ℝ → ℝ) (I : Set ℝ) (hi : OrdConnected I)
+    (ho : IsOpen I) (hd : DifferentiableOn ℝ f I) (a L R : ℝ) (ha : a ∈ I)
+    (hl : Tendsto (deriv f) (𝓝[Iio a] a) (𝓝 L))
+    (hr : Tendsto (deriv f) (𝓝[Ioi a] a) (𝓝 R)) : L = R := by
+  -- Candidate: Darboux and unequal finite one-sided limits.
+  exact?
+#print axioms CAL1_C_13_3
+
+#eval IO.println "CHECK CAL1_T_13_4"
+theorem CAL1_T_13_4 (f g : ℝ → ℝ) (a L δ : ℝ) (hδ : 0 < δ)
+    (hfc : ContinuousOn f (Ioo (a-δ) (a+δ)))
+    (hgc : ContinuousOn g (Ioo (a-δ) (a+δ)))
+    (hf0 : f a = 0) (hg0 : g a = 0)
+    (hfd : ∀ x ∈ Ioo (a-δ) (a+δ), x ≠ a → DifferentiableAt ℝ f x)
+    (hgd : ∀ x ∈ Ioo (a-δ) (a+δ), x ≠ a → DifferentiableAt ℝ g x)
+    (hgn : ∀ x ∈ Ioo (a-δ) (a+δ), x ≠ a → deriv g x ≠ 0)
+    (hlim : Tendsto (fun x => deriv f x / deriv g x) (𝓝[≠] a) (𝓝 L)) :
+    Tendsto (fun x => f x / g x) (𝓝[≠] a) (𝓝 L) := by
+  -- Candidate: local zero/zero L'Hopital theorem.
+  exact?
+#print axioms CAL1_T_13_4
+
+noncomputable def TaylorPolynomial (f : ℝ → ℝ) (a x : ℝ) (n : ℕ) : ℝ :=
+  ∑ k ∈ Finset.range (n+1), iteratedDeriv k f a / (k.factorial : ℝ) * (x-a)^k
+
+-- CAL1-T-14.2: C^n plus existence of derivative n+1, not C^(n+1).
+#eval IO.println "CHECK CAL1_T_14_2"
+theorem CAL1_T_14_2 (f : ℝ → ℝ) (I : Set ℝ) (a x : ℝ) (n : ℕ)
+    (hi : OrdConnected I) (ho : IsOpen I) (ha : a ∈ I) (hx : x ∈ I)
+    (hne : x ≠ a) (hc : ContDiffOn ℝ n f I)
+    (hd : ∀ t ∈ I, DifferentiableAt ℝ (iteratedDeriv n f) t) :
+    ∃ ξ ∈ Ioo (min a x) (max a x),
+      f x = TaylorPolynomial f a x n +
+        iteratedDeriv (n+1) f ξ / ((n+1).factorial : ℝ) * (x-a)^(n+1) := by
+  -- Candidate: local Taylor theorem with Lagrange remainder.
+  exact?
+#print axioms CAL1_T_14_2
+
+theorem TaylorErrorAlgebra (f T : ℝ → ℝ) (a x ξ M : ℝ) (n : ℕ)
     (h : f x=T x+iteratedDeriv (n+1) f ξ / ((n+1).factorial:ℝ)*(x-a)^(n+1))
     (hb : |iteratedDeriv (n+1) f ξ|≤M) :
     |f x-T x|≤M/((n+1).factorial:ℝ)*|x-a|^(n+1) := by
   have hfac : 0 < ((n+1).factorial:ℝ) := by positivity
   rw [h,add_sub_cancel_left,abs_mul,abs_div,abs_of_pos hfac,abs_pow]
   exact mul_le_mul_of_nonneg_right (div_le_div_of_nonneg_right hb hfac.le) (by positivity)
+#eval IO.println "CHECK CAL1_C_14_3"
+theorem CAL1_C_14_3 (f : ℝ → ℝ) (I : Set ℝ) (a x M : ℝ) (n : ℕ)
+    (hi : OrdConnected I) (ho : IsOpen I) (ha : a ∈ I) (hx : x ∈ I)
+    (hne : x ≠ a) (hc : ContDiffOn ℝ n f I)
+    (hd : ∀ t ∈ I, DifferentiableAt ℝ (iteratedDeriv n f) t)
+    (hb : ∀ t ∈ Ioo (min a x) (max a x), |iteratedDeriv (n+1) f t| ≤ M) :
+    |f x-TaylorPolynomial f a x n| ≤ M/((n+1).factorial:ℝ)*|x-a|^(n+1) := by
+  obtain ⟨ξ,hξ,heq⟩ := CAL1_T_14_2 f I a x n hi ho ha hx hne hc hd
+  exact TaylorErrorAlgebra f (fun t => TaylorPolynomial f a t n) a x ξ M n heq (hb ξ hξ)
 #print axioms CAL1_C_14_3
 
+-- CAL1-C-14.5: strict local minimum / maximum.
+#eval IO.println "CHECK CAL1_C_14_5"
+theorem CAL1_C_14_5 (f : ℝ → ℝ) (a : ℝ) (I : Set ℝ)
+    (hi : OrdConnected I) (ho : IsOpen I) (ha : a ∈ I)
+    (hc : ContDiffOn ℝ 2 f I) (hzero : deriv f a = 0) :
+    (0 < iteratedDeriv 2 f a →
+      ∃ r > 0, ∀ x : ℝ, 0 < |x-a| → |x-a| < r → f a < f x) ∧
+    (iteratedDeriv 2 f a < 0 →
+      ∃ r > 0, ∀ x : ℝ, 0 < |x-a| → |x-a| < r → f x < f a) := by
+  -- Candidate: local second derivative test.
+  constructor <;> intro h <;> exact?
+#print axioms CAL1_C_14_5
+
+noncomputable def NewtonStep (f : ℝ → ℝ) (x : ℝ) : ℝ :=
+  x - f x / deriv f x
+
+noncomputable def NewtonSequence (f : ℝ → ℝ) (x₀ : ℝ) : ℕ → ℝ :=
+  Nat.rec x₀ (fun _ x => NewtonStep f x)
+
+-- CAL1-T-15.2: nonzero denominators explicitly required, since Lean
+-- division is totalized. Convergence alone does not imply definedness.
+#eval IO.println "CHECK CAL1_T_15_2"
+theorem CAL1_T_15_2 (f : ℝ → ℝ) (α : ℝ) (I : Set ℝ)
+    (hi : OrdConnected I) (ho : IsOpen I) (hα : α ∈ I)
+    (hc : ContDiffOn ℝ 2 f I) (hf : f α = 0) (hd : deriv f α ≠ 0) :
+    ∃ r > 0, ∃ C > 0, ∀ x₀ : ℝ, |x₀-α| ≤ r →
+      (∀ n, NewtonSequence f x₀ n ∈ I ∧ deriv f (NewtonSequence f x₀ n) ≠ 0) ∧
+      Lim (NewtonSequence f x₀) α ∧
+      (∀ n, |NewtonSequence f x₀ (n+1)-α| ≤
+        C*|NewtonSequence f x₀ n-α|^2) := by
+  -- Candidate: local quadratic Newton estimate plus induction.
+  exact?
+#print axioms CAL1_T_15_2
+
+#eval IO.println "CHECK CAL1_P_15_6"
 theorem CAL1_P_15_6 (e : ℕ → ℝ) (C : ℝ) (hc : 0<C)
     (he : ∀ n, 0≤e n) (hstep : ∀ n, e (n+1) ≤ C*(e n)^2)
     (hsmall : C*e 0<1) :

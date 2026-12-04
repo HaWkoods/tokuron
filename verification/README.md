@@ -38,3 +38,7 @@ Invoke-WebRequest -Uri "https://raw.githubusercontent.com/HaWkoods/tokuron/main/
 lake env lean .\TokuronCAL1.lean 2>&1 | Tee-Object -FilePath .\TokuronCAL1.log
 $LASTEXITCODE
 ```
+
+## CAL1-002（単一ファイル版）
+
+55件の定理・命題・系を `verification/CAL1.lean` の一つのファイルに収録。11件は定理文を用意したうえで未実行の `exact?` 等による証明探索候補とし、完成した証明とはみなさない。各項目の CHECK と公理出力、エラー、終了コードを確認する。依存する宣言は先行宣言のエラーの影響を受ける。原文証明、定義の対応、学期制約、例題は別途監査する。旧CAL1-001は未実行のまま置換した。
