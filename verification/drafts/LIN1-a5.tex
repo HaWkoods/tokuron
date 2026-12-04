@@ -238,7 +238,9 @@ $z=t$ とおくと $y=3t-2$，$x=5-5t$ である．従って解全体は $(5,-2,
 \begin{worked} $\R^4$ の部分空間
 \[W=\{(x_1,x_2,x_3,x_4)^t:x_1+x_2+x_3=0,\ x_2+x_4=0\}\]
 の基底を求めよ．\end{worked}
-\begin{sol} $x_2=s,x_3=t$ とおくと $x_1=-s-t,x_4=-s$．よって $(-1,1,0,-1)^t,(-1,0,1,0)^t$ が生成する．第二，第三成分により独立性も従う．$\dim W=2$．\end{sol}
+\begin{sol} $x_2=s,x_3=t$ とおくと $x_1=-s-t,x_4=-s$．よって
+\[(-1,1,0,-1)^t,\quad (-1,0,1,0)^t\]
+が生成する．第二，第三成分により独立性も従う．$\dim W=2$．\end{sol}
 正方行列 $A$ について $A^t=A$ のとき $A$ を対称行列という．
 \begin{problem} 対称行列全体の線形空間の基底を一つ与え，次元が $n(n+1)/2$ であることを示せ．\end{problem}
 \begin{problem} $n$ 次元線形空間の相異なる二つの $(n-1)$ 次元部分空間が，一方に他方を含まないことを示せ．\end{problem}
@@ -301,7 +303,9 @@ $z=t$ とおくと $y=3t-2$，$x=5-5t$ である．従って解全体は $(5,-2,
 \begin{thm}[次元定理]\label{ranknull} $V$ は有限次元とし，$T:V\to W$ は線形写像とする．このとき $\im T$ は有限次元で，
 \[\dim V=\dim\ker T+\dim\im T\]
 が成り立つ．\end{thm}
-\begin{proof} $\ker T$ の基底を $u_1,\ldots,u_r$ とし，定理\ref{extend}により $V$ の基底 $u_1,\ldots,u_r,v_1,\ldots,v_s$ に拡張する．$V$ の任意の元の表示に $T$ を作用させると，$T(v_1),\ldots,T(v_s)$ が $\im T$ を生成することがわかる．一方 $\sum_i a_iT(v_i)=0$ なら $\sum_i a_iv_i\in\ker T$ だから，ある $b_j$ により
+\begin{proof} $\ker T$ の基底を $u_1,\ldots,u_r$ とし，定理\ref{extend}により $V$ の基底
+\[u_1,\ldots,u_r,\quad v_1,\ldots,v_s\]
+に拡張する．$V$ の任意の元の表示に $T$ を作用させると，$T(v_1),\ldots,T(v_s)$ が $\im T$ を生成することがわかる．一方 $\sum_i a_iT(v_i)=0$ なら $\sum_i a_iv_i\in\ker T$ だから，ある $b_j$ により
 \[\sum_i a_iv_i-\sum_j b_ju_j=0.\]
 基底の独立性から全 $a_i=0$ である．従って $T(v_i)$ の列は像の基底となり，$\dim V=r+s$ が主張の等式である．\end{proof}
 \begin{df} 定義域 $V$ が有限次元であるとき，$\dim\im T$ を $T$ の階数（rank），$\dim\ker T$ を退化次数（nullity）という．行列 $A$ の階数 $\rank A$ は $T_A$ の階数と定める．\end{df}
@@ -401,7 +405,9 @@ $z=t$ とおくと $y=3t-2$，$x=5-5t$ である．従って解全体は $(5,-2,
 添字が重複する項は交代性により零である．重複しない場合は $i_j=\sigma(j)$ と書ける．隣接する逆順の二項を交換して転倒を一つずつ減らすと，$N(\sigma)$ 回の交換で $(1,\ldots,n)$ となる．命題\ref{altswap}により $D(e_{\sigma(1)},\ldots,e_{\sigma(n)})=\operatorname{sgn}(\sigma)$ である．従って表示式以外の値はとれない．
 
 逆に表示式で $D$ を定める．各項が各列の成分をちょうど一つずつ含むから多重線形である．第 $p$ 列と第 $q$ 列が一致する場合，置換 $\sigma$ の第 $p,q$ 成分を交換した置換を対応させると，積の値は等しく符号が逆になる．この対応により項が対となって打ち消し合うので $D=0$．従って交代的である．単位行列では恒等置換の項のみが $1$ であり，他は零である．\end{proof}
-\begin{cor}\label{allalt} 任意の交代多重線形形式 $D$ について $D(a_1,\ldots,a_n)=D(e_1,\ldots,e_n)\det A$ が成り立つ．\end{cor}
+\begin{cor}\label{allalt} 任意の交代多重線形形式 $D$ について
+\[D(a_1,\ldots,a_n)=D(e_1,\ldots,e_n)\det A\]
+が成り立つ．\end{cor}
 \begin{proof} 定理\ref{detexist}の一意性の証明において規格化条件 $D(e_1,\ldots,e_n)=1$ を仮定しないで展開すればよい．\end{proof}
 \begin{ex} $n=2$ の場合，置換は二つなので
 \[\det\begin{pmatrix}a&b\\c&d\end{pmatrix}=ad-bc.\]
