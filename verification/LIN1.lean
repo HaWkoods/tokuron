@@ -1401,8 +1401,6 @@ theorem dependence_from_span_of_others {ι : Type*} (v : ι → V) (i : ι)
     (h : v i ∈ Submodule.span K (v '' ({i}ᶜ : Set ι))) :
     ¬ LinearIndependent K v := by
   intro hv
-  have hsub : LinearIndepOn K v ({i}ᶜ : Set ι) := by
-    exact hv.comp Subtype.val Subtype.val_injective
   have hall : LinearIndepOn K v (insert i ({i}ᶜ : Set ι)) := by
     exact hv.comp Subtype.val Subtype.val_injective
   exact ((linearIndepOn_insert (by simp : i ∉ ({i}ᶜ : Set ι))).mp hall).2 h
