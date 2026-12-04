@@ -3,7 +3,7 @@ import Mathlib
 set_option autoImplicit false
 namespace Tokuron.LIN1
 
--- LIN1-004: expanded verification candidates.
+-- LIN1-005: expanded verification candidates.
 section Field
 variable {K : Type*} [Field K]
 
@@ -243,5 +243,74 @@ theorem nearest_orthogonal_point (x p u : V)
 
 end Orthogonality
 
-#eval IO.println "END LIN1-004"
+
+section BasisExtension
+variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
+
+theorem independent_card_bound {ι : Type*} [Fintype ι]
+    [FiniteDimensional K V] {v : ι → V} (h : LinearIndependent K v) :
+    Fintype.card ι ≤ Module.finrank K V := by
+  exact?
+
+theorem independent_full_span {ι : Type*} [Fintype ι]
+    [FiniteDimensional K V] {v : ι → V} (h : LinearIndependent K v)
+    (hc : Fintype.card ι = Module.finrank K V) :
+    Submodule.span K (Set.range v) = ⊤ := by
+  exact?
+
+theorem finite_basis_exists [FiniteDimensional K V] :
+    ∃ b : Module.Basis (Fin (Module.finrank K V)) K V, True := by
+  exact ⟨FiniteDimensional.finBasis K V, trivial⟩
+
+theorem subspace_complement [FiniteDimensional K V] (U : Submodule K V) :
+    ∃ W : Submodule K V, IsCompl U W := by
+  exact?
+
+theorem span_union_eq (s t : Set V) :
+    Submodule.span K (s ∪ t) = Submodule.span K s ⊔ Submodule.span K t := by
+  exact?
+
+theorem independent_span_dimension {ι : Type*} [Fintype ι]
+    {v : ι → V} (h : LinearIndependent K v) :
+    Module.finrank K (Submodule.span K (Set.range v)) = Fintype.card ι := by
+  exact?
+
+end BasisExtension
+
+section ElementaryOperations
+variable {K : Type*} [Field K]
+variable {n : Type*} [Fintype n] [DecidableEq n]
+
+theorem row_operation_preserves_solutions (E A : Matrix n n K)
+    (hE : IsUnit E) (x b : n → K) :
+    (E * A).mulVec x = E.mulVec b ↔ A.mulVec x = b := by
+  rw [Matrix.mulVec_mulVec]
+  constructor
+  · intro h
+    have hi : E⁻¹ * E = 1 := Matrix.nonsing_inv_mul E (Matrix.isUnit_iff_isUnit_det.mp hE)
+    have hh := congrArg (fun y => E⁻¹.mulVec y) h
+    rw [← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec, hi] at hh
+    simpa using hh
+  · intro h
+    rw [h]
+
+theorem row_add_preserves_equations (a b c d k : K) :
+    (a = b ∧ c = d) ↔ (a = b ∧ c + k*a = d + k*b) := by
+  constructor
+  · rintro ⟨h₁,h₂⟩
+    simp [h₁,h₂]
+  · rintro ⟨h₁,h₂⟩
+    exact ⟨h₁, add_right_cancel (by simpa only [h₁] using h₂)⟩
+
+theorem row_scale_preserves_equation (a b k : K) (hk : k ≠ 0) :
+    k*a = k*b ↔ a=b := by
+  constructor
+  · intro h
+    exact mul_left_cancel₀ hk h
+  · intro h
+    rw [h]
+
+end ElementaryOperations
+
+#eval IO.println "END LIN1-005"
 end Tokuron.LIN1
