@@ -3,7 +3,7 @@ import Mathlib
 set_option autoImplicit false
 namespace Tokuron.LIN1
 
--- LIN1-007: expanded verification candidates.
+-- LIN1-008: expanded verification candidates.
 section Field
 variable {K : Type*} [Field K]
 
@@ -294,7 +294,7 @@ theorem row_operation_preserves_solutions (E A : Matrix n n K)
       A.mulVec x = (E⁻¹ * E).mulVec (A.mulVec x) := by
         rw [hi, Matrix.one_mulVec]
       _ = E⁻¹.mulVec (E.mulVec (A.mulVec x)) := by
-        rw [Matrix.mulVec_mulVec]
+        exact (Matrix.mulVec_mulVec E⁻¹ E (A.mulVec x)).symm
       _ = E⁻¹.mulVec (E.mulVec b) := congrArg (fun y => E⁻¹.mulVec y) h
       _ = (E⁻¹ * E).mulVec b := by rw [Matrix.mulVec_mulVec]
       _ = b := by rw [hi, Matrix.one_mulVec]
@@ -319,5 +319,5 @@ theorem row_scale_preserves_equation (a b k : K) (hk : k ≠ 0) :
 
 end ElementaryOperations
 
-#eval IO.println "END LIN1-007"
+#eval IO.println "END LIN1-008"
 end Tokuron.LIN1
