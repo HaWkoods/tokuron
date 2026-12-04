@@ -3,7 +3,7 @@ import Mathlib
 set_option autoImplicit false
 namespace Tokuron.LIN1
 
--- LIN1-012: expanded verification candidates.
+-- LIN1-013: expanded verification candidates.
 section Field
 variable {K : Type*} [Field K]
 
@@ -527,6 +527,103 @@ theorem gram_schmidt_prefix_span {n : ℕ} (v : Fin n → V) (i : Fin n) :
 
 end GramSchmidt
 
+
+section DeterminantCharacterization
+variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
+variable {ι : Type*} [Fintype ι] [DecidableEq ι]
+
+theorem alternating_determinant_normalized (e : Module.Basis ι K V) :
+    e.det e = 1 := e.det_self
+
+theorem alternating_determinant_multiple (e : Module.Basis ι K V)
+    (D : V [⋀^ι]→ₗ[K] K) : D = D e • e.det := by
+  exact D.eq_smul_basis_det e
+
+theorem alternating_determinant_unique (e : Module.Basis ι K V) :
+    ∃! D : V [⋀^ι]→ₗ[K] K, D e = 1 := by
+  refine ⟨e.det, e.det_self, ?_⟩
+  intro D hD
+  rw [D.eq_smul_basis_det e, hD, one_smul]
+
+theorem determinant_basis_matrix (e : Module.Basis ι K V) (v : ι → V) :
+    e.det v = (e.toMatrix v).det := e.det_apply v
+
+end DeterminantCharacterization
+
+section MatrixRepresentation
+variable {K V W X : Type*} [Field K]
+  [AddCommGroup V] [Module K V] [AddCommGroup W] [Module K W]
+  [AddCommGroup X] [Module K X]
+variable {ι κ λ' : Type*} [Fintype ι] [DecidableEq ι]
+  [Fintype κ] [DecidableEq κ] [Fintype λ'] [DecidableEq λ']
+
+theorem matrix_representation_coordinates
+    (b : Module.Basis ι K V) (c : Module.Basis κ K W)
+    (T : V →ₗ[K] W) (x : V) :
+    (LinearMap.toMatrix b c T).mulVec (b.repr x) = c.repr (T x) := by
+  exact LinearMap.toMatrix_mulVec_repr b c T x
+
+theorem matrix_representation_composition
+    (b : Module.Basis ι K V) (c : Module.Basis κ K W)
+    (d : Module.Basis λ' K X) (T : V →ₗ[K] W) (S : W →ₗ[K] X) :
+    LinearMap.toMatrix b d (S.comp T) =
+      LinearMap.toMatrix c d S * LinearMap.toMatrix b c T := by
+  exact LinearMap.toMatrix_comp b c d S T
+
+theorem change_basis_inverse
+    (b b' : Module.Basis ι K V) :
+    b.toMatrix b' * b'.toMatrix b = 1 := by
+  exact Module.Basis.toMatrix_mul_toMatrix_flip b b'
+
+theorem change_basis_representation
+    (b b' : Module.Basis ι K V) (c c' : Module.Basis κ K W)
+    (T : V →ₗ[K] W) :
+    LinearMap.toMatrix b' c' T =
+      c'.toMatrix c * LinearMap.toMatrix b c T * b.toMatrix b' := by
+  exact?
+
+end MatrixRepresentation
+
+section TriangularAndRank
+variable {K : Type*} [Field K]
+
+theorem det_upper_triangular {n : ℕ} (A : Matrix (Fin n) (Fin n) K)
+    (h : A.IsUpperTriangular) : A.det = ∏ i, A i i := by
+  exact Matrix.det_of_isUpperTriangular h
+
+theorem det_lower_triangular {n : ℕ} (A : Matrix (Fin n) (Fin n) K)
+    (h : A.IsLowerTriangular) : A.det = ∏ i, A i i := by
+  exact Matrix.det_of_isLowerTriangular A h
+
+theorem rank_preserved_left {m n : Type*}
+    [Fintype m] [DecidableEq m] [Fintype n]
+    (E : Matrix m m K) (A : Matrix m n K) (h : E.det ≠ 0) :
+    (E * A).rank = A.rank := by
+  exact Matrix.rank_mul_eq_right_of_det_ne_zero E A h
+
+theorem rank_preserved_right {m n : Type*}
+    [Fintype m] [Fintype n] [DecidableEq n]
+    (A : Matrix m n K) (E : Matrix n n K) (h : E.det ≠ 0) :
+    (A * E).rank = A.rank := by
+  exact Matrix.rank_mul_eq_left_of_det_ne_zero E A h
+
+end TriangularAndRank
+
+section NormalizedGramSchmidt
+variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+
+theorem normalized_gram_schmidt {n : ℕ} (v : Fin n → V)
+    (hv : LinearIndependent ℝ v) :
+    Orthonormal ℝ (InnerProductSpace.gramSchmidtNormed ℝ v) := by
+  exact InnerProductSpace.gramSchmidtNormed_orthonormal hv
+
+theorem normalized_gram_schmidt_prefix {n : ℕ} (v : Fin n → V) (i : Fin n) :
+    Submodule.span ℝ (InnerProductSpace.gramSchmidtNormed ℝ v '' Set.Iic i) =
+      Submodule.span ℝ (v '' Set.Iic i) := by
+  rw [InnerProductSpace.span_gramSchmidtNormed, gram_schmidt_prefix_span]
+
+end NormalizedGramSchmidt
+
 #print axioms scalar_laws
 #print axioms matrix_assoc
 #print axioms matrix_distrib
@@ -605,5 +702,20 @@ end GramSchmidt
 #print axioms gram_schmidt_nonzero
 #print axioms gram_schmidt_prefix_span
 
-#eval IO.println "END LIN1-012"
+#print axioms alternating_determinant_normalized
+#print axioms alternating_determinant_multiple
+#print axioms alternating_determinant_unique
+#print axioms determinant_basis_matrix
+#print axioms matrix_representation_coordinates
+#print axioms matrix_representation_composition
+#print axioms change_basis_inverse
+#print axioms change_basis_representation
+#print axioms det_upper_triangular
+#print axioms det_lower_triangular
+#print axioms rank_preserved_left
+#print axioms rank_preserved_right
+#print axioms normalized_gram_schmidt
+#print axioms normalized_gram_schmidt_prefix
+
+#eval IO.println "END LIN1-013"
 end Tokuron.LIN1
