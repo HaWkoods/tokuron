@@ -3,7 +3,7 @@ import Mathlib
 set_option autoImplicit false
 namespace Tokuron.LIN1
 
--- LIN1-017: expanded verification candidates.
+-- LIN1-018: expanded verification candidates.
 section Field
 variable {K : Type*} [Field K]
 
@@ -701,6 +701,7 @@ section RemainingRank
 variable {K : Type*} [Field K]
 variable {m n : Type*} [Fintype m] [Fintype n]
 
+omit [Fintype m] in
 theorem rank_upper_bound_nonzero_rows (A : Matrix m n K)
     (s : Finset m) (h : Function.support A.row ⊆ (s : Set m)) :
     A.rank ≤ s.card :=
@@ -731,11 +732,16 @@ theorem matrix_volume_image (A : Matrix n n ℝ) (s : Set (n → ℝ)) :
       ENNReal.ofReal |A.det| * MeasureTheory.volume s := by
   rw [MeasureTheory.Measure.addHaar_image_linearMap, Matrix.det_mulVecLin]
 
+omit [DecidableEq n] in
+theorem unit_cube_volume :
+    MeasureTheory.volume (Set.pi Set.univ (fun _ : n => Set.Icc (0 : ℝ) 1)) = 1 := by
+  rw [Set.pi_univ_Icc, Real.volume_Icc_pi]
+  simp
+
 theorem parallelepiped_volume (A : Matrix n n ℝ) :
     MeasureTheory.volume (A.mulVecLin '' Set.pi Set.univ (fun _ : n => Set.Icc (0 : ℝ) 1)) =
       ENNReal.ofReal |A.det| := by
-  rw [matrix_volume_image]
-  simp [MeasureTheory.volume_pi_pi, Real.volume_Icc]
+  rw [matrix_volume_image, unit_cube_volume, mul_one]
 
 theorem singular_parallelepiped_volume_zero (A : Matrix n n ℝ)
     (h : A.det = 0) :
@@ -848,8 +854,9 @@ end FullVolume
 #print axioms row_rank_of_spanning_rows
 #print axioms square_rank_normal_form
 #print axioms matrix_volume_image
+#print axioms unit_cube_volume
 #print axioms parallelepiped_volume
 #print axioms singular_parallelepiped_volume_zero
 
-#eval IO.println "END LIN1-017"
+#eval IO.println "END LIN1-018"
 end Tokuron.LIN1
