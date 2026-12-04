@@ -3,7 +3,7 @@ import Mathlib
 set_option autoImplicit false
 namespace Tokuron.LIN1
 
--- LIN1-021: expanded verification candidates.
+-- LIN1-022: expanded verification candidates.
 section Field
 variable {K : Type*} [Field K]
 
@@ -1266,6 +1266,128 @@ theorem invertible_row_factorization {m : ℕ} (P : Matrix (Fin m) (Fin m) K)
 
 end EchelonExistence
 
+
+section AuditSubspace
+variable {K V W : Type*} [Field K] [AddCommGroup V] [Module K V]
+  [AddCommGroup W] [Module K W]
+
+theorem subspace_criterion (S : Set V) :
+    (∃ U : Submodule K V, (U : Set V) = S) ↔
+      (0 : V) ∈ S ∧ ∀ (a b : K) (u v : V), u ∈ S → v ∈ S →
+        a • u + b • v ∈ S := by
+  constructor
+  · rintro ⟨U, rfl⟩
+    exact ⟨U.zero_mem, fun a b u v hu hv => U.add_mem (U.smul_mem a hu) (U.smul_mem b hv)⟩
+  · rintro ⟨h0, h⟩
+    let U : Submodule K V :=
+      { carrier := S
+        zero_mem' := h0
+        add_mem' := fun {u v} hu hv => by simpa using h 1 1 u v hu hv
+        smul_mem' := fun a u hu => by simpa using h a 0 u 0 hu h0 }
+    exact ⟨U, rfl⟩
+
+theorem independent_insert_criterion (s : Set V) (v : V)
+    (hv : v ∉ s) (hs : LinearIndepOn K id s) :
+    LinearIndepOn K id (insert v s) ↔ v ∉ Submodule.span K s := by
+  rw [linearIndepOn_id_insert hv, and_iff_right hs]
+
+theorem linear_map_zero_and_combination {ι : Type*} [Fintype ι]
+    (T : V →ₗ[K] W) (a : ι → K) (v : ι → V) :
+    T 0 = 0 ∧ T (∑ i, a i • v i) = ∑ i, a i • T (v i) := by
+  exact ⟨map_zero T, by simp⟩
+
+theorem inverse_map_linearity (T : V ≃ₗ[K] W)
+    (a b : K) (u v : W) :
+    T.symm (a • u + b • v) = a • T.symm u + b • T.symm v := by
+  simp
+
+theorem direct_decomposition_disjoint (U S : Submodule K V)
+    (h : ∀ u u' s s' : V, u ∈ U → u' ∈ U → s ∈ S → s' ∈ S →
+      u+s=u'+s' → u=u' ∧ s=s') : Disjoint U S := by
+  rw [disjoint_iff]
+  apply le_antisymm
+  · intro x hx
+    have hz := h x 0 (-x) 0 hx.1 U.zero_mem (S.neg_mem hx.2) S.zero_mem (by simp)
+    simpa using hz.1
+  · exact bot_le
+
+end AuditSubspace
+
+section AuditMatrix
+variable {K : Type*} [Field K]
+variable {m n : Type*} [Fintype m] [DecidableEq m]
+
+theorem elementary_scale_representation (A : Matrix m n K)
+    (i : m) (c : K) :
+    Matrix.rowScale i c * A = A.updateRow i (c • A.row i) :=
+  Matrix.rowScale_mul i c A
+
+theorem elementary_add_representation (A : Matrix m n K)
+    (i j : m) (c : K) :
+    Matrix.transvection i j c * A = A.updateRow i (A.row i + c • A.row j) := by
+  ext a b
+  by_cases ha : a = i
+  · subst a
+    simp [Matrix.transvection_mul_apply_same, Matrix.updateRow_apply]
+  · simp [Matrix.transvection_mul_apply_of_ne, Matrix.updateRow_apply, ha]
+
+theorem elementary_scale_invertible (i : m) (c : K) (h : c ≠ 0) :
+    IsUnit (Matrix.rowScale i c) := by
+  rw [← nonzero_det_iff_unit, Matrix.rowScale, Matrix.det_diagonal]
+  apply Finset.prod_ne_zero_iff.mpr
+  intro j hj
+  by_cases hj' : j = i
+  · subst j
+    simpa using h
+  · simp [Pi.mulSingle, hj']
+
+theorem invertible_iff_trivial_kernel (A : Matrix m m K) :
+    IsUnit A ↔ ∀ x : m → K, A.mulVec x = 0 → x = 0 := by
+  rw [← Matrix.mulVec_injective_iff_isUnit]
+  change Function.Injective A.mulVecLin ↔ _
+  rw [LinearMap.ker_eq_bot.symm]
+  exact LinearMap.ker_eq_bot'
+
+theorem adjugate_inverse_explicit (A : Matrix m m K) :
+    A⁻¹ = A.det⁻¹ • A.adjugate := by
+  rw [Matrix.inv_def, Ring.inverse_eq_inv]
+
+end AuditMatrix
+
+section AuditCoordinates
+variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
+
+theorem basis_coordinate_unique {ι : Type*} [Fintype ι]
+    (b : Module.Basis ι K V) (v : V) :
+    ∃! a : ι → K, (∑ i, a i • b i) = v := by
+  classical
+  refine ⟨b.equivFun v, ?_, ?_⟩
+  · exact b.sum_repr v
+  · intro a ha
+    have he : b.equivFun.symm a = v := by
+      rw [b.equivFun_symm_apply]
+      exact ha
+    exact b.equivFun.symm.injective (he.trans (b.equivFun.symm_apply_apply v).symm)
+
+end AuditCoordinates
+
+section AuditProjection
+variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+
+theorem orthonormal_projection_residual {ι : Type*} [Fintype ι]
+    (q : ι → V) (hq : Orthonormal ℝ q) (x : V) (i : ι) :
+    @inner ℝ V _ (q i) (x - ∑ j, (@inner ℝ V _ (q j) x) • q j) = 0 := by
+  rw [inner_sub_right, hq.inner_right_fintype]
+  exact sub_self _
+
+theorem orthonormal_projection_in_span {ι : Type*} [Fintype ι]
+    (q : ι → V) (x : V) :
+    (∑ j, (@inner ℝ V _ (q j) x) • q j) ∈ Submodule.span ℝ (Set.range q) := by
+  exact Submodule.sum_mem _ (fun j _ =>
+    Submodule.smul_mem _ _ (Submodule.subset_span ⟨j, rfl⟩))
+
+end AuditProjection
+
 #print axioms scalar_laws
 #print axioms matrix_assoc
 #print axioms matrix_distrib
@@ -1396,5 +1518,19 @@ end EchelonExistence
 #print axioms echelon_exists
 #print axioms invertible_row_factorization
 
-#eval IO.println "END LIN1-021"
+#print axioms subspace_criterion
+#print axioms independent_insert_criterion
+#print axioms linear_map_zero_and_combination
+#print axioms inverse_map_linearity
+#print axioms direct_decomposition_disjoint
+#print axioms elementary_scale_representation
+#print axioms elementary_add_representation
+#print axioms elementary_scale_invertible
+#print axioms invertible_iff_trivial_kernel
+#print axioms adjugate_inverse_explicit
+#print axioms basis_coordinate_unique
+#print axioms orthonormal_projection_residual
+#print axioms orthonormal_projection_in_span
+
+#eval IO.println "END LIN1-022"
 end Tokuron.LIN1
