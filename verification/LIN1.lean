@@ -3,7 +3,7 @@ import Mathlib
 set_option autoImplicit false
 namespace Tokuron.LIN1
 
--- Initial verification candidates; compilation status must be checked separately.
+-- LIN1-002: expanded verification candidates.
 section Field
 variable {K : Type*} [Field K]
 
@@ -84,4 +84,85 @@ theorem determinant_transpose (A : Matrix n n K) :
     A.transpose.det=A.det := Matrix.det_transpose A
 
 end Determinant
+
+section MoreLinear
+variable {K V W X : Type*} [Field K]
+  [AddCommGroup V] [Module K V] [AddCommGroup W] [Module K W]
+  [AddCommGroup X] [Module K X]
+
+theorem span_minimal (s : Set V) (U : Submodule K V) :
+    Submodule.span K s ≤ U ↔ s ⊆ U := Submodule.span_le
+
+theorem span_contains (s : Set V) : s ⊆ Submodule.span K s :=
+  Submodule.subset_span
+
+theorem independent_coordinates {n : Type*} (v : n → V)
+    (h : LinearIndependent K v) (i : n) : v i ≠ 0 := by
+  exact h.ne_zero i
+
+theorem linear_composition (S : W →ₗ[K] X) (T : V →ₗ[K] W)
+    (a : K) (u v : V) :
+    S (T (a • u + v)) = a • S (T u) + S (T v) := by
+  simp
+
+theorem map_surjective (T : V →ₗ[K] W) :
+    Function.Surjective T ↔ LinearMap.range T = ⊤ := by
+  exact LinearMap.range_eq_top.symm
+
+theorem basis_coordinates {ι : Type*} (b : Module.Basis ι K V)
+    (v : V) : b.repr.symm (b.repr v) = v := by simp
+
+theorem finite_basis_card {ι : Type*} [Fintype ι]
+    (b : Module.Basis ι K V) :
+    Module.finrank K V = Fintype.card ι := by
+  exact Module.finrank_eq_card_basis b
+
+theorem sum_intersection_dimension [FiniteDimensional K V] (U S : Submodule K V) :
+    Module.finrank K (U ⊔ S : Submodule K V) +
+      Module.finrank K (U ⊓ S : Submodule K V) =
+    Module.finrank K U + Module.finrank K S := by
+  exact Submodule.finrank_sup_add_finrank_inf_eq U S
+
+theorem basis_map_unique {ι : Type*} (b : Module.Basis ι K V)
+    (S T : V →ₗ[K] W) (h : ∀ i, S (b i) = T (b i)) : S = T := by
+  exact b.ext h
+
+end MoreLinear
+
+section MoreMatrix
+variable {K : Type*} [Field K]
+variable {n : Type*} [Fintype n] [DecidableEq n]
+
+theorem determinant_identity : (1 : Matrix n n K).det = 1 := Matrix.det_one
+
+theorem determinant_inverse_nonzero (A B : Matrix n n K)
+    (h : A * B = 1) : A.det ≠ 0 := by
+  have he : A.det * B.det = 1 := by
+    rw [← Matrix.det_mul, h, Matrix.det_one]
+  intro hz
+  rw [hz, zero_mul] at he
+  exact zero_ne_one he
+
+theorem right_inverse_is_left_inverse (A B : Matrix n n K)
+    (h : A * B = 1) : B * A = 1 := by
+  exact mul_eq_one_comm.mp h
+
+end MoreMatrix
+
+section Inner
+variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+
+theorem inner_cauchy_schwarz (x y : V) :
+    ‖@inner ℝ V _ x y‖ ≤ ‖x‖ * ‖y‖ := by
+  exact norm_inner_le_norm x y
+
+theorem norm_triangle (x y : V) : ‖x+y‖ ≤ ‖x‖+‖y‖ := norm_add_le x y
+
+theorem norm_reverse_triangle (x y : V) :
+    |‖x‖-‖y‖| ≤ ‖x-y‖ := by
+  exact abs_norm_sub_norm_le x y
+
+end Inner
+
+#eval IO.println "END LIN1-002"
 end Tokuron.LIN1
