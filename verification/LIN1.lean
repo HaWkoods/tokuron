@@ -3,7 +3,7 @@ import Mathlib
 set_option autoImplicit false
 namespace Tokuron.LIN1
 
--- LIN1-022: expanded verification candidates.
+-- LIN1-023: expanded verification candidates.
 section Field
 variable {K : Type*} [Field K]
 
@@ -1388,6 +1388,70 @@ theorem orthonormal_projection_in_span {ι : Type*} [Fintype ι]
 
 end AuditProjection
 
+
+section AuditRemaining
+variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
+
+theorem coordinate_vector_laws {n : Type*} (a b : K) (u v : n → K) :
+    a • (u+v) = a • u + a • v ∧ (a+b) • u = a • u + b • u ∧
+      a • (b • u) = (a*b) • u ∧ (1 : K) • u = u := by
+  exact ⟨smul_add a u v, add_smul a b u, smul_smul a b u, one_smul K u⟩
+
+theorem dependence_from_span_of_others {ι : Type*} (v : ι → V) (i : ι)
+    (h : v i ∈ Submodule.span K (v '' ({i}ᶜ : Set ι))) :
+    ¬ LinearIndependent K v := by
+  intro hv
+  have hsub : LinearIndepOn K v ({i}ᶜ : Set ι) := by
+    exact hv.comp Subtype.val Subtype.val_injective
+  have hall : LinearIndepOn K v (insert i ({i}ᶜ : Set ι)) := by
+    exact hv.comp Subtype.val Subtype.val_injective
+  exact ((linearIndepOn_insert (by simp : i ∉ ({i}ᶜ : Set ι))).mp hall).2 h
+
+theorem finite_dimensional_coordinate_equiv [FiniteDimensional K V] :
+    Nonempty (V ≃ₗ[K] (Fin (Module.finrank K V) → K)) :=
+  ⟨(Module.finBasis K V).equivFun⟩
+
+end AuditRemaining
+
+section AuditNormAndSign
+
+-- Squared Euclidean matrix estimate, avoiding an implicit sup norm on functions.
+theorem matrix_euclidean_bound_squared {m n : Type*} [Fintype m] [Fintype n]
+    (A : Matrix m n ℝ) (x : n → ℝ) :
+    (∑ i, (A.mulVec x i)^2) ≤ (∑ i, ∑ j, (A i j)^2) * (∑ j, (x j)^2) := by
+  rw [Finset.sum_mul]
+  apply Finset.sum_le_sum
+  intro i hi
+  change (∑ j, A i j * x j)^2 ≤ (∑ j, (A i j)^2) * (∑ j, (x j)^2)
+  exact Finset.sum_mul_sq_le_sq_mul_sq Finset.univ (A i) x
+
+theorem permutation_inverse_sign {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (σ : Equiv.Perm ι) :
+    Equiv.Perm.sign σ.symm = Equiv.Perm.sign σ := Equiv.Perm.sign_symm σ
+
+theorem permutation_swap_sign {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (σ : Equiv.Perm ι) (i j : ι) (h : i ≠ j) :
+    Equiv.Perm.sign (σ * Equiv.swap i j) = -Equiv.Perm.sign σ := by
+  rw [map_mul, Equiv.Perm.sign_swap h, mul_neg, mul_one]
+
+theorem orthogonal_matrix_abs_det {n : Type*} [Fintype n] [DecidableEq n]
+    (Q : Matrix n n ℝ) (h : Q.transpose * Q = 1) : |Q.det| = 1 := by
+  have hh := congrArg Matrix.det h
+  rw [Matrix.det_mul, Matrix.det_transpose, Matrix.det_one] at hh
+  have ha : |Q.det| * |Q.det| = 1 := by
+    rw [← abs_mul, hh, abs_one]
+  nlinarith [abs_nonneg Q.det]
+
+theorem geometric_volume_from_qr {n : ℕ} (A Q R : Matrix (Fin n) (Fin n) ℝ)
+    (hA : A = Q * R) (hQ : Q.transpose * Q = 1)
+    (hR : R.IsUpperTriangular) (hd : ∀ i, 0 ≤ R i i) :
+    |A.det| = ∏ i, R i i := by
+  rw [hA, Matrix.det_mul, abs_mul, orthogonal_matrix_abs_det Q hQ, one_mul,
+    Matrix.det_of_isUpperTriangular hR, abs_of_nonneg]
+  exact Finset.prod_nonneg (fun i _ => hd i)
+
+end AuditNormAndSign
+
 #print axioms scalar_laws
 #print axioms matrix_assoc
 #print axioms matrix_distrib
@@ -1532,5 +1596,14 @@ end AuditProjection
 #print axioms orthonormal_projection_residual
 #print axioms orthonormal_projection_in_span
 
-#eval IO.println "END LIN1-022"
+#print axioms coordinate_vector_laws
+#print axioms dependence_from_span_of_others
+#print axioms finite_dimensional_coordinate_equiv
+#print axioms matrix_euclidean_bound_squared
+#print axioms permutation_inverse_sign
+#print axioms permutation_swap_sign
+#print axioms orthogonal_matrix_abs_det
+#print axioms geometric_volume_from_qr
+
+#eval IO.println "END LIN1-023"
 end Tokuron.LIN1
