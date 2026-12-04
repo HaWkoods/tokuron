@@ -1,6 +1,6 @@
 import Mathlib
 
--- Audit revision CAL1-004. Unresolved proofs are explicit failures.
+-- Audit revision CAL1-005. All 55 statements have proof candidates; not yet replayed.
 
 set_option autoImplicit false
 set_option maxHeartbeats 150000
@@ -237,7 +237,82 @@ theorem CAL1_P_4_3 {K : Type*} [Field K] [LinearOrder K]
       ∃ s : K, ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, |u n - s| < ε)
     (A : Set K) (hne : A.Nonempty) (hb : BddAbove A) :
     ∃ s : K, IsLUB A s := by
-  fail "UNRESOLVED: substantive proof still required"
+  classical
+  obtain ⟨a,ha⟩ := hne
+  obtain ⟨b,hb⟩ := hb
+  let step (p : K × K) : K × K :=
+    let m := (p.1+p.2)/2
+    if m ∈ upperBounds A then (p.1,m) else (m,p.2)
+  let p : ℕ → K × K := Nat.rec (a-1,b) (fun _ q => step q)
+  let l (n : ℕ) := (p n).1
+  let r (n : ℕ) := (p n).2
+  have hinv (n : ℕ) : l n ∉ upperBounds A ∧ r n ∈ upperBounds A := by
+    induction n with
+    | zero =>
+      change a-1 ∉ upperBounds A ∧ b ∈ upperBounds A
+      exact ⟨fun h => (not_le_of_gt (by linarith : a-1<a)) (h ha),hb⟩
+    | succ n ih =>
+      change (step (p n)).1 ∉ upperBounds A ∧ (step (p n)).2 ∈ upperBounds A
+      dsimp [step]
+      split_ifs with h
+      · exact ⟨ih.1,h⟩
+      · exact ⟨h,ih.2⟩
+  have hlr (n m : ℕ) : l n ≤ r m := by
+    by_contra! h
+    apply (hinv n).1
+    intro x hx
+    exact ((hinv m).2 hx).trans h.le
+  have hstep (n : ℕ) : l n ≤ l (n+1) ∧ r (n+1) ≤ r n ∧
+      r (n+1)-l (n+1)=(r n-l n)/2 := by
+    have h := hlr n n
+    change (p n).1 ≤ (p n).2 at h
+    change (p n).1 ≤ (step (p n)).1 ∧ (step (p n)).2 ≤ (p n).2 ∧
+      (step (p n)).2-(step (p n)).1=((p n).2-(p n).1)/2
+    dsimp [step]
+    split_ifs <;> constructor <;> try linarith <;> constructor <;> linarith
+  have hlm : Monotone l := monotone_nat_of_le_succ (fun n => (hstep n).1)
+  have hrm : Monotone (fun n => -r n) :=
+    monotone_nat_of_le_succ (fun n => neg_le_neg (hstep n).2.1)
+  obtain ⟨z,hz⟩ := hmono l hlm ⟨r 0,by rintro _ ⟨n,rfl⟩; exact hlr n 0⟩
+  obtain ⟨w,hw⟩ := hmono (fun n => -r n) hrm
+    ⟨-l 0,by rintro _ ⟨n,rfl⟩; exact neg_le_neg (hlr 0 n)⟩
+  have hzw : z+w=0 := by
+    by_contra hne
+    let e := |z+w|/8
+    have he : 0<e := div_pos (abs_pos.mpr hne) (by norm_num)
+    obtain ⟨N,hN⟩ := hz e he
+    obtain ⟨M,hM⟩ := hw e he
+    let k := max N M
+    have hkN : N≤k := le_max_left _ _
+    have hkM : M≤k := le_max_right _ _
+    have h1 := abs_lt.mp (hN k hkN)
+    have h2 := abs_lt.mp (hM k hkM)
+    have h3 := abs_lt.mp (hN (k+1) (by omega))
+    have h4 := abs_lt.mp (hM (k+1) (by omega))
+    have hs := (hstep k).2.2
+    change -e < -r k-w ∧ -r k-w < e at h2
+    change -e < -r (k+1)-w ∧ -r (k+1)-w < e at h4
+    rcases lt_or_gt_of_ne hne with h|h
+    · have heq : e=-(z+w)/8 := by dsimp [e]; rw [abs_of_neg h]
+      linarith [h1.1,h1.2,h2.1,h2.2,h3.1,h3.2,h4.1,h4.2]
+    · have heq : e=(z+w)/8 := by dsimp [e]; rw [abs_of_pos h]
+      linarith [h1.1,h1.2,h2.1,h2.2,h3.1,h3.2,h4.1,h4.2]
+  refine ⟨z,?_,?_⟩
+  · intro x hx
+    by_contra! hh
+    obtain ⟨N,hN⟩ := hw ((x-z)/2) (by linarith)
+    have h := abs_lt.mp (hN N le_rfl)
+    change -((x-z)/2) < -r N-w ∧ -r N-w < (x-z)/2 at h
+    have hr := (hinv N).2 hx
+    linarith [h.1]
+  · intro t ht
+    by_contra! hh
+    obtain ⟨N,hN⟩ := hz ((z-t)/2) (by linarith)
+    have h := abs_lt.mp (hN N le_rfl)
+    apply (hinv N).1
+    intro x hx
+    have hxt := ht hx
+    linarith [h.1]
 #print axioms CAL1_P_4_3
 
 #eval IO.println "CHECK CAL1_T_4_4"
@@ -377,7 +452,80 @@ theorem CAL1_T_6_5 (u : ℕ → ℝ) (hb : Bounded u) :
       IsGreatest {a : ℝ | Cluster u a} U ∧
       IsLeast {a : ℝ | Cluster u a} L ∧
       ((∃ a : ℝ, Lim u a) ↔ U = L) := by
-  fail "UNRESOLVED: substantive proof still required"
+  obtain ⟨M,hM⟩ := hb
+  let S (n : ℕ) := u '' {k : ℕ | n ≤ k}
+  let up (n : ℕ) := sSup (S n)
+  let lo (n : ℕ) := sInf (S n)
+  have hne (n : ℕ) : (S n).Nonempty := ⟨u n,⟨n,le_rfl,rfl⟩⟩
+  have hba (n : ℕ) : BddAbove (S n) := ⟨M,by
+    rintro _ ⟨k,hk,rfl⟩
+    exact (abs_le.mp (hM k)).2⟩
+  have hbb (n : ℕ) : BddBelow (S n) := ⟨-M,by
+    rintro _ ⟨k,hk,rfl⟩
+    exact (abs_le.mp (hM k)).1⟩
+  have hsub {n m : ℕ} (h : n≤m) : S m ⊆ S n := by
+    rintro _ ⟨k,hk,rfl⟩
+    exact ⟨k,h.trans hk,rfl⟩
+  have hupper (n k : ℕ) (h : n≤k) : u k≤up n :=
+    le_csSup (hba n) ⟨k,h,rfl⟩
+  have hlower (n k : ℕ) (h : n≤k) : lo n≤u k :=
+    csInf_le (hbb n) ⟨k,h,rfl⟩
+  have ham : Antitone up := fun n m h => csSup_le_csSup (hba n) (hne m) (hsub h)
+  have hlm : Monotone lo := fun n m h => csInf_le_csInf (hbb n) (hne m) (hsub h)
+  have hUbb : BddBelow (range up) := ⟨-M,by
+    rintro _ ⟨n,rfl⟩
+    exact ((abs_le.mp (hM n)).1).trans (hupper n n le_rfl)⟩
+  have hLba : BddAbove (range lo) := ⟨M,by
+    rintro _ ⟨n,rfl⟩
+    exact (hlower n n le_rfl).trans ((abs_le.mp (hM n)).2)⟩
+  let U := sInf (range up)
+  let L := sSup (range lo)
+  have hU : Lim up U := (CAL1_T_4_2 up).2 ham hUbb
+  have hL : Lim lo L := (CAL1_T_4_2 lo).1 hlm hLba
+  have hUc : Cluster u U := by
+    apply (CAL1_P_5_6 u U).2
+    intro ε he N
+    obtain ⟨n,hn⟩ := Metric.tendsto_atTop.mp hU ε he
+    let k := max n N
+    have h := hn k (le_max_left _ _)
+    rw [Real.dist_eq,abs_lt] at h
+    obtain ⟨y,hy,hy'⟩ := exists_lt_of_lt_csSup (hne k) (show U-ε<up k by linarith [h.1])
+    obtain ⟨j,hj,rfl⟩ := hy
+    have hj' := hupper k j hj
+    exact ⟨j,(le_max_right n N).trans hj,abs_lt.mpr ⟨by linarith,by linarith [h.2]⟩⟩
+  have hLc : Cluster u L := by
+    apply (CAL1_P_5_6 u L).2
+    intro ε he N
+    obtain ⟨n,hn⟩ := Metric.tendsto_atTop.mp hL ε he
+    let k := max n N
+    have h := hn k (le_max_left _ _)
+    rw [Real.dist_eq,abs_lt] at h
+    obtain ⟨y,hy,hy'⟩ := exists_lt_of_csInf_lt (hne k) (show lo k<L+ε by linarith [h.2])
+    obtain ⟨j,hj,rfl⟩ := hy
+    have hj' := hlower k j hj
+    exact ⟨j,(le_max_right n N).trans hj,abs_lt.mpr ⟨by linarith [h.1],by linarith⟩⟩
+  have hgreat : IsGreatest {a : ℝ | Cluster u a} U := by
+    refine ⟨hUc,?_⟩
+    rintro x ⟨φ,hφ,hx⟩
+    exact le_of_tendsto_of_tendsto hx (hU.comp hφ.tendsto_atTop)
+      (Eventually.of_forall (fun n => hupper (φ n) (φ n) le_rfl))
+  have hleast : IsLeast {a : ℝ | Cluster u a} L := by
+    refine ⟨hLc,?_⟩
+    rintro x ⟨φ,hφ,hx⟩
+    exact le_of_tendsto_of_tendsto (hL.comp hφ.tendsto_atTop) hx
+      (Eventually.of_forall (fun n => hlower (φ n) (φ n) le_rfl))
+  refine ⟨U,L,hU,hL,hgreat,hleast,?_⟩
+  constructor
+  · rintro ⟨x,hx⟩
+    obtain ⟨φ,hφ,hφU⟩ := hUc
+    obtain ⟨ψ,hψ,hψL⟩ := hLc
+    exact (tendsto_nhds_unique hφU (hx.comp hφ.tendsto_atTop)).trans
+      (tendsto_nhds_unique (hx.comp hψ.tendsto_atTop) hψL)
+  · intro he
+    refine ⟨L,?_⟩
+    have hU' : Lim up L := he ▸ hU
+    exact tendsto_of_tendsto_of_tendsto_of_le_of_le hL hU'
+      (fun n => hlower n n le_rfl) (fun n => hupper n n le_rfl)
 #print axioms CAL1_T_6_5
 
 -- 7.4: exact punctured-domain formulation. The accumulation-point
@@ -1058,6 +1206,33 @@ theorem CAL1_C_14_3 (f : ℝ → ℝ) (I : Set ℝ) (a x M : ℝ) (n : ℕ)
 #print axioms CAL1_C_14_3
 
 -- CAL1-C-14.5: strict local minimum / maximum.
+-- The C^2 hypotheses imply the local derivative facts used below.
+theorem C2Facts (f : ℝ → ℝ) (I : Set ℝ) (ho : IsOpen I)
+    (hc : ContDiffOn ℝ 2 f I) :
+    ContinuousOn (deriv f) I ∧ ContinuousOn (iteratedDeriv 2 f) I ∧
+      (∀ t∈I, DifferentiableAt ℝ (iteratedDeriv 1 f) t) := by
+  have h1 : ContinuousOn (iteratedDeriv 1 f) I :=
+    (hc.continuousOn_iteratedDerivWithin (m := 1) (by norm_num) ho.uniqueDiffOn).congr
+      (fun t ht => (iteratedDerivWithin_of_isOpen ho ht).symm)
+  have h2 : ContinuousOn (iteratedDeriv 2 f) I :=
+    (hc.continuousOn_iteratedDerivWithin (m := 2) (by norm_num) ho.uniqueDiffOn).congr
+      (fun t ht => (iteratedDerivWithin_of_isOpen ho ht).symm)
+  have h3 : DifferentiableOn ℝ (iteratedDeriv 1 f) I :=
+    (hc.differentiableOn_iteratedDerivWithin (m := 1) (by norm_num) ho.uniqueDiffOn).congr
+      (fun t ht => (iteratedDerivWithin_of_isOpen ho ht).symm)
+  exact ⟨by simpa only [iteratedDeriv_one] using h1,h2,
+    fun t ht => (h3 t ht).differentiableAt (ho.mem_nhds ht)⟩
+
+theorem TaylorOne (f : ℝ → ℝ) (I : Set ℝ) (hi : OrdConnected I) (ho : IsOpen I)
+    (hc : ContDiffOn ℝ 2 f I) (a x : ℝ) (ha : a∈I) (hx : x∈I) (hne : x≠a) :
+    ∃ t∈Ioo (min a x) (max a x),
+      f x=f a+deriv f a*(x-a)+iteratedDeriv 2 f t/2*(x-a)^2 := by
+  obtain ⟨t,ht,he⟩ := CAL1_T_14_2 f I a x 1 hi ho ha hx hne
+    (hc.of_le (by norm_num)) (C2Facts f I ho hc).2.2
+  refine ⟨t,ht,?_⟩
+  norm_num [TaylorPolynomial,Finset.sum_range_succ,iteratedDeriv_one] at he
+  linarith
+
 #eval IO.println "CHECK CAL1_C_14_5"
 theorem CAL1_C_14_5 (f : ℝ → ℝ) (a : ℝ) (I : Set ℝ)
     (hi : OrdConnected I) (ho : IsOpen I) (ha : a ∈ I)
@@ -1066,7 +1241,50 @@ theorem CAL1_C_14_5 (f : ℝ → ℝ) (a : ℝ) (I : Set ℝ)
       ∃ r > 0, ∀ x : ℝ, 0 < |x-a| → |x-a| < r → f a < f x) ∧
     (iteratedDeriv 2 f a < 0 →
       ∃ r > 0, ∀ x : ℝ, 0 < |x-a| → |x-a| < r → f x < f a) := by
-  fail "UNRESOLVED: substantive proof still required"
+  have hca : ContinuousAt (iteratedDeriv 2 f) a :=
+    ((C2Facts f I ho hc).2.1 a ha).continuousAt (ho.mem_nhds ha)
+  obtain ⟨d,hd,hI⟩ := Metric.mem_nhds_iff.mp (ho.mem_nhds ha)
+  have aux (r x t : ℝ) (hr : 0<r) (hx : |x-a|<r)
+      (ht : t∈Ioo (min a x) (max a x)) : |t-a|<r := by
+    rw [abs_lt] at hx ⊢
+    rcases le_total a x with h|h
+    · rw [min_eq_left h,max_eq_right h] at ht
+      exact ⟨by linarith [ht.1],by linarith [ht.2]⟩
+    · rw [min_eq_right h,max_eq_left h] at ht
+      exact ⟨by linarith [ht.1],by linarith [ht.2]⟩
+  constructor
+  · intro hp
+    obtain ⟨δ,hδ,hh⟩ := Metric.continuousAt_iff.mp hca (iteratedDeriv 2 f a) hp
+    refine ⟨min d δ,lt_min hd hδ,?_⟩
+    intro x hxn hx
+    have hxd : |x-a|<d := hx.trans_le (min_le_left _ _)
+    have hxI : x∈I := hI (by simpa [Metric.mem_ball,Real.dist_eq] using hxd)
+    have hne : x≠a := sub_ne_zero.mp (abs_pos.mp hxn)
+    obtain ⟨t,ht,he⟩ := TaylorOne f I hi ho hc a x ha hxI hne
+    have htd := aux δ x t hδ (hx.trans_le (min_le_right _ _)) ht
+    have h := hh (by simpa [Real.dist_eq] using htd)
+    rw [Real.dist_eq,abs_lt] at h
+    have hpos : 0<iteratedDeriv 2 f t := by linarith [h.1]
+    rw [he,hzero,zero_mul,add_zero]
+    have hprod := mul_pos (div_pos hpos (by norm_num : (0:ℝ)<2))
+      (sq_pos_of_ne_zero (sub_ne_zero.mpr hne))
+    linarith
+  · intro hp
+    obtain ⟨δ,hδ,hh⟩ := Metric.continuousAt_iff.mp hca (-iteratedDeriv 2 f a) (by linarith)
+    refine ⟨min d δ,lt_min hd hδ,?_⟩
+    intro x hxn hx
+    have hxd : |x-a|<d := hx.trans_le (min_le_left _ _)
+    have hxI : x∈I := hI (by simpa [Metric.mem_ball,Real.dist_eq] using hxd)
+    have hne : x≠a := sub_ne_zero.mp (abs_pos.mp hxn)
+    obtain ⟨t,ht,he⟩ := TaylorOne f I hi ho hc a x ha hxI hne
+    have htd := aux δ x t hδ (hx.trans_le (min_le_right _ _)) ht
+    have h := hh (by simpa [Real.dist_eq] using htd)
+    rw [Real.dist_eq,abs_lt] at h
+    have hneg : iteratedDeriv 2 f t<0 := by linarith [h.2]
+    rw [he,hzero,zero_mul,add_zero]
+    have hprod := mul_neg_of_neg_of_pos (div_neg_of_neg_of_pos hneg (by norm_num : (0:ℝ)<2))
+      (sq_pos_of_ne_zero (sub_ne_zero.mpr hne))
+    linarith
 #print axioms CAL1_C_14_5
 
 noncomputable def NewtonStep (f : ℝ → ℝ) (x : ℝ) : ℝ :=
@@ -1086,7 +1304,143 @@ theorem CAL1_T_15_2 (f : ℝ → ℝ) (α : ℝ) (I : Set ℝ)
       Lim (NewtonSequence f x₀) α ∧
       (∀ n, |NewtonSequence f x₀ (n+1)-α| ≤
         C*|NewtonSequence f x₀ n-α|^2) := by
-  fail "UNRESOLVED: substantive proof still required"
+  have hcont1 : ContinuousAt (deriv f) α :=
+    ((C2Facts f I ho hc).1 α hα).continuousAt (ho.mem_nhds hα)
+  have hcont2 : ContinuousAt (iteratedDeriv 2 f) α :=
+    ((C2Facts f I ho hc).2.1 α hα).continuousAt (ho.mem_nhds hα)
+  let m := |deriv f α|/2
+  let M := |iteratedDeriv 2 f α|+1
+  have hm : 0<m := div_pos (abs_pos.mpr hd) (by norm_num)
+  have hM : 0<M := by dsimp [M]; linarith [abs_nonneg (iteratedDeriv 2 f α)]
+  obtain ⟨d,hdpos,hI⟩ := Metric.mem_nhds_iff.mp (ho.mem_nhds hα)
+  obtain ⟨d1,hd1,h1⟩ := Metric.continuousAt_iff.mp hcont1 m hm
+  obtain ⟨d2,hd2,h2⟩ := Metric.continuousAt_iff.mp hcont2 1 zero_lt_one
+  let C := M/(2*m)
+  have hC : 0<C := div_pos hM (by positivity)
+  let r := min (min d (min d1 d2)/2) (1/(2*C))
+  have hr : 0<r := lt_min (div_pos (lt_min hdpos (lt_min hd1 hd2)) (by norm_num))
+    (div_pos zero_lt_one (by positivity))
+  have hrd : r<d := by
+    have h := min_le_left (min d (min d1 d2)/2) (1/(2*C))
+    have h' := min_le_left d (min d1 d2)
+    dsimp [r]; linarith
+  have hrd1 : r<d1 := by
+    have h := min_le_left (min d (min d1 d2)/2) (1/(2*C))
+    have h' := min_le_right d (min d1 d2)
+    have h'' := min_le_left d1 d2
+    dsimp [r]; linarith
+  have hrd2 : r<d2 := by
+    have h := min_le_left (min d (min d1 d2)/2) (1/(2*C))
+    have h' := min_le_right d (min d1 d2)
+    have h'' := min_le_right d1 d2
+    dsimp [r]; linarith
+  have hCr : C*r≤1/2 := by
+    have h : r≤1/(2*C) := min_le_right _ _
+    have h' := (le_div_iff₀ (show 0<2*C by positivity)).mp h
+    linarith
+  have hlocal (x : ℝ) (hx : |x-α|≤r) : x∈I ∧ m≤|deriv f x| ∧
+      |iteratedDeriv 2 f x|≤M := by
+    have hxI : x∈I := hI (by
+      rw [Metric.mem_ball,Real.dist_eq]
+      exact hx.trans_lt hrd)
+    have h := h1 (show dist x α<d1 by rw [Real.dist_eq]; exact hx.trans_lt hrd1)
+    have h' := h2 (show dist x α<d2 by rw [Real.dist_eq]; exact hx.trans_lt hrd2)
+    rw [Real.dist_eq] at h h'
+    have ht := abs_add_le (deriv f α-deriv f x) (deriv f x)
+    rw [sub_add_cancel,abs_sub_comm (deriv f α) (deriv f x)] at ht
+    have ht' := abs_add_le (iteratedDeriv 2 f x-iteratedDeriv 2 f α) (iteratedDeriv 2 f α)
+    rw [sub_add_cancel] at ht'
+    exact ⟨hxI,by dsimp [m] at *; linarith,by dsimp [M]; linarith⟩
+  have hstep (x : ℝ) (hx : |x-α|≤r) :
+      |NewtonStep f x-α|≤C*|x-α|^2 := by
+    have hxI := (hlocal x hx).1
+    have hn : deriv f x≠0 := by
+      intro hz
+      have hh := (hlocal x hx).2.1
+      rw [hz,abs_zero] at hh
+      linarith
+    by_cases he : x=α
+    · subst x
+      simp [NewtonStep,hf]
+    obtain ⟨t,ht,htay⟩ := TaylorOne f I hi ho hc x α hxI hα (Ne.symm he)
+    have htbound : |t-α|≤r := by
+      rw [abs_le] at hx ⊢
+      rcases le_total x α with hh|hh
+      · rw [min_eq_left hh,max_eq_right hh] at ht
+        exact ⟨by linarith [ht.1,hx.1],by linarith [ht.2]⟩
+      · rw [min_eq_right hh,max_eq_left hh] at ht
+        exact ⟨by linarith [ht.1],by linarith [ht.2,hx.2]⟩
+    have htM := (hlocal t htbound).2.2
+    have heq : NewtonStep f x-α = iteratedDeriv 2 f t*(x-α)^2/(2*deriv f x) := by
+      unfold NewtonStep
+      field_simp [hn]
+      rw [hf] at htay
+      nlinarith [htay]
+    rw [heq,abs_div,abs_mul,abs_pow,abs_mul,abs_of_pos (by norm_num : (0:ℝ)<2)]
+    have hden : 0<2*|deriv f x| := by positivity
+    have hden' : 2*m≤2*|deriv f x| := by linarith [(hlocal x hx).2.1]
+    calc
+      |iteratedDeriv 2 f t|*|x-α|^2/(2*|deriv f x|) ≤
+          M*|x-α|^2/(2*|deriv f x|) :=
+        div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right htM (sq_nonneg _)) hden.le
+      _ ≤ M*|x-α|^2/(2*m) :=
+        div_le_div_of_nonneg_left (mul_nonneg hM.le (sq_nonneg _)) (by positivity) hden'
+      _ = C*|x-α|^2 := by dsimp [C]; ring
+  refine ⟨r,hr,C,hC,?_⟩
+  intro x₀ hx₀
+  let x := NewtonSequence f x₀
+  let e (n : ℕ) := |x n-α|
+  have hen (n : ℕ) : 0≤e n := abs_nonneg _
+  have hxstep (n : ℕ) : x (n+1)=NewtonStep f (x n) := rfl
+  have hhalf (n : ℕ) (hn : e n≤r) : e (n+1)≤e n/2 := by
+    have hq : e (n+1)≤C*(e n)^2 := by
+      change |x (n+1)-α|≤C*|x n-α|^2
+      rw [hxstep]
+      exact hstep _ hn
+    have hce : C*e n≤1/2 := (mul_le_mul_of_nonneg_left hn hC.le).trans hCr
+    have hmul := mul_le_mul_of_nonneg_right hce (hen n)
+    nlinarith [hq,hmul]
+  have her (n : ℕ) : e n≤r := by
+    induction n with
+    | zero => exact hx₀
+    | succ n ih => linarith [hhalf n ih]
+  have hgeom (n : ℕ) : e n*((n:ℝ)+1)≤e 0 := by
+    induction n with
+    | zero => simp
+    | succ n ih =>
+      have h := hhalf n (her n)
+      have hn : 0≤(n:ℝ) := by positivity
+      have hp := mul_le_mul_of_nonneg_right h (show 0≤(n:ℝ)+2 by linarith)
+      have hp' := mul_nonneg (hen n) hn
+      push_cast
+      nlinarith
+  refine ⟨?_,?_,?_⟩
+  · intro n
+    have h := hlocal (x n) (her n)
+    refine ⟨h.1,?_⟩
+    intro hz
+    have hh := h.2.1
+    rw [hz,abs_zero] at hh
+    linarith
+  · apply Metric.tendsto_atTop.mpr
+    intro ε he
+    obtain ⟨N,hN⟩ := exists_nat_gt (e 0/ε)
+    refine ⟨N,?_⟩
+    intro n hn
+    have hNr : (N:ℝ)≤(n:ℝ) := by exact_mod_cast hn
+    have hnε : e 0 < ε*((n:ℝ)+1) := by
+      have h := (div_lt_iff₀ he).mp hN
+      have hp := mul_le_mul_of_nonneg_right hNr he.le
+      nlinarith
+    have hlt : e n<ε := by
+      by_contra! h
+      have hp := mul_le_mul_of_nonneg_right h (show 0≤(n:ℝ)+1 by positivity)
+      linarith [hgeom n]
+    simpa [Real.dist_eq,e,x] using hlt
+  · intro n
+    change |x (n+1)-α|≤C*|x n-α|^2
+    rw [hxstep]
+    exact hstep _ (her n)
 #print axioms CAL1_T_15_2
 
 #eval IO.println "CHECK CAL1_P_15_6"
@@ -1111,5 +1465,5 @@ theorem CAL1_P_15_6 (e : ℕ → ℝ) (C : ℝ) (hc : 0<C)
   exact (le_div_iff₀ hc).2 (by simpa [mul_comm] using h n)
 #print axioms CAL1_P_15_6
 
-#eval IO.println "END CAL1-004"
+#eval IO.println "END CAL1-005"
 end Tokuron.CAL1

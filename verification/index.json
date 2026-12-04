@@ -313,7 +313,7 @@
       "path": "verification/CAL1.lean",
       "source_blob_sha": "a4c2c8400e93d3466b2c17a1d4e033ba78da1f33",
       "pdf_source_blob_sha": "e07598cd39056f2b1cba6652856bc9efa9d54cc2",
-      "status": "prepared_unrun",
+      "status": "executed_with_unresolved_proofs",
       "items": [
         "CAL1-P-1.3",
         "CAL1-P-1.5",
@@ -389,7 +389,82 @@
       "dependent_candidate_items": [
         "CAL1-C-14.3"
       ],
-      "scope": "All 55 statements in one file. Seven substantive new proof candidates, four explicitly unresolved, Taylor corollary to be replayed. Not executed."
+      "scope": "All 55 statements in one file. Seven substantive new proof candidates, four explicitly unresolved, Taylor corollary to be replayed. Not executed.",
+      "run_evidence": "verification/results/CAL1-004.json",
+      "superseded_by": "CAL1-005"
+    },
+    {
+      "id": "CAL1-005",
+      "course_id": "CAL1",
+      "path": "verification/CAL1.lean",
+      "source_blob_sha": "61ac1cf13de19c27b18f76fbf1334a9ef6bb9404",
+      "pdf_source_blob_sha": "e07598cd39056f2b1cba6652856bc9efa9d54cc2",
+      "status": "prepared_unrun",
+      "items": [
+        "CAL1-P-1.3",
+        "CAL1-P-1.5",
+        "CAL1-T-1.8",
+        "CAL1-P-1.11",
+        "CAL1-P-1.13",
+        "CAL1-P-2.3",
+        "CAL1-T-2.5",
+        "CAL1-C-2.6",
+        "CAL1-T-2.8",
+        "CAL1-C-2.9",
+        "CAL1-P-3.3",
+        "CAL1-T-3.4",
+        "CAL1-T-3.5",
+        "CAL1-T-4.2",
+        "CAL1-P-4.3",
+        "CAL1-T-4.4",
+        "CAL1-P-5.2",
+        "CAL1-T-5.4",
+        "CAL1-P-5.6",
+        "CAL1-T-5.7",
+        "CAL1-T-6.2",
+        "CAL1-T-6.5",
+        "CAL1-T-7.4",
+        "CAL1-C-7.5",
+        "CAL1-P-8.2",
+        "CAL1-T-8.3",
+        "CAL1-T-8.4",
+        "CAL1-T-8.7",
+        "CAL1-P-8.9",
+        "CAL1-T-9.1",
+        "CAL1-T-9.2",
+        "CAL1-C-9.3",
+        "CAL1-T-10.4",
+        "CAL1-T-10.5",
+        "CAL1-P-10.7",
+        "CAL1-P-11.2",
+        "CAL1-C-11.3",
+        "CAL1-T-11.5",
+        "CAL1-T-11.6",
+        "CAL1-T-11.7",
+        "CAL1-P-11.12",
+        "CAL1-P-12.2",
+        "CAL1-T-12.3",
+        "CAL1-T-12.4",
+        "CAL1-T-12.5",
+        "CAL1-C-12.6",
+        "CAL1-C-12.7",
+        "CAL1-T-13.2",
+        "CAL1-C-13.3",
+        "CAL1-T-13.4",
+        "CAL1-T-14.2",
+        "CAL1-C-14.3",
+        "CAL1-C-14.5",
+        "CAL1-T-15.2",
+        "CAL1-P-15.6"
+      ],
+      "new_proof_candidates": [
+        "CAL1-P-4.3",
+        "CAL1-T-6.5",
+        "CAL1-C-14.5",
+        "CAL1-T-15.2"
+      ],
+      "unresolved_proof_items": [],
+      "scope": "All 55 statements have substantive candidate proofs; last four untested; do not infer proof success."
     }
   ],
   "records": [
@@ -432,14 +507,14 @@
         "evidence_last_line": 55
       },
       "status": "lean_passed_pending_statement_review",
-      "course_batch": "CAL1-004",
+      "course_batch": "CAL1-005",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_P_1_3",
       "course_batch_status": "replay_pending",
       "verification_scope": "Candidate proof; run and statement correspondence review pending.",
       "previous_run": {
-        "batch": "CAL1-003",
+        "batch": "CAL1-004",
         "status": "lean_passed_pending_statement_review",
-        "evidence": "verification/results/CAL1-003.json"
+        "evidence": "verification/results/CAL1-004.json"
       }
     },
     {
@@ -468,14 +543,14 @@
         "evidence_last_line": 61
       },
       "status": "lean_passed_pending_statement_review",
-      "course_batch": "CAL1-004",
+      "course_batch": "CAL1-005",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_P_1_5",
       "course_batch_status": "replay_pending",
       "verification_scope": "Candidate proof; run and statement correspondence review pending.",
       "previous_run": {
-        "batch": "CAL1-003",
+        "batch": "CAL1-004",
         "status": "lean_passed_pending_statement_review",
-        "evidence": "verification/results/CAL1-003.json"
+        "evidence": "verification/results/CAL1-004.json"
       }
     },
     {
@@ -524,13 +599,13 @@
       "run_evidence": "verification/results/Batch001.json",
       "original_proof_audit": "not_completed",
       "curriculum_dependency_audit": "not_completed",
-      "course_batch": "CAL1-004",
+      "course_batch": "CAL1-005",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_1_8",
       "course_batch_status": "replay_pending",
       "previous_run": {
-        "batch": "CAL1-003",
+        "batch": "CAL1-004",
         "status": "lean_passed_pending_statement_review",
-        "evidence": "verification/results/CAL1-003.json"
+        "evidence": "verification/results/CAL1-004.json"
       }
     },
     {
@@ -573,14 +648,14 @@
         "evidence_last_line": 77
       },
       "status": "lean_passed_pending_statement_review",
-      "course_batch": "CAL1-004",
+      "course_batch": "CAL1-005",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_P_1_11",
       "course_batch_status": "replay_pending",
       "verification_scope": "Candidate proof; run and statement correspondence review pending.",
       "previous_run": {
-        "batch": "CAL1-003",
+        "batch": "CAL1-004",
         "status": "lean_passed_pending_statement_review",
-        "evidence": "verification/results/CAL1-003.json"
+        "evidence": "verification/results/CAL1-004.json"
       }
     },
     {
@@ -610,14 +685,14 @@
         "evidence_last_line": 90
       },
       "status": "lean_passed_pending_statement_review",
-      "course_batch": "CAL1-004",
+      "course_batch": "CAL1-005",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_P_1_13",
       "course_batch_status": "replay_pending",
       "verification_scope": "Candidate proof; run and statement correspondence review pending.",
       "previous_run": {
-        "batch": "CAL1-003",
+        "batch": "CAL1-004",
         "status": "lean_passed_pending_statement_review",
-        "evidence": "verification/results/CAL1-003.json"
+        "evidence": "verification/results/CAL1-004.json"
       }
     },
     {
@@ -672,14 +747,14 @@
         "evidence_last_line": 100
       },
       "status": "lean_passed_pending_statement_review",
-      "course_batch": "CAL1-004",
+      "course_batch": "CAL1-005",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_P_2_3",
       "course_batch_status": "replay_pending",
       "verification_scope": "Candidate proof; run and statement correspondence review pending.",
       "previous_run": {
-        "batch": "CAL1-003",
+        "batch": "CAL1-004",
         "status": "lean_passed_pending_statement_review",
-        "evidence": "verification/results/CAL1-003.json"
+        "evidence": "verification/results/CAL1-004.json"
       }
     },
     {
@@ -708,14 +783,14 @@
         "evidence_last_line": 103
       },
       "status": "lean_passed_pending_statement_review",
-      "course_batch": "CAL1-004",
+      "course_batch": "CAL1-005",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_2_5",
       "course_batch_status": "replay_pending",
       "verification_scope": "Candidate proof; run and statement correspondence review pending.",
       "previous_run": {
-        "batch": "CAL1-003",
+        "batch": "CAL1-004",
         "status": "lean_passed_pending_statement_review",
-        "evidence": "verification/results/CAL1-003.json"
+        "evidence": "verification/results/CAL1-004.json"
       }
     },
     {
@@ -731,14 +806,14 @@
         "evidence_last_line": 105
       },
       "status": "lean_passed_pending_statement_review",
-      "course_batch": "CAL1-004",
+      "course_batch": "CAL1-005",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_C_2_6",
       "course_batch_status": "replay_pending",
       "verification_scope": "Candidate proof; run and statement correspondence review pending.",
       "previous_run": {
-        "batch": "CAL1-003",
+        "batch": "CAL1-004",
         "status": "lean_passed_pending_statement_review",
-        "evidence": "verification/results/CAL1-003.json"
+        "evidence": "verification/results/CAL1-004.json"
       }
     },
     {
@@ -767,14 +842,14 @@
         "evidence_last_line": 110
       },
       "status": "lean_passed_pending_statement_review",
-      "course_batch": "CAL1-004",
+      "course_batch": "CAL1-005",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_2_8",
       "course_batch_status": "replay_pending",
       "verification_scope": "Candidate proof; run and statement correspondence review pending.",
       "previous_run": {
-        "batch": "CAL1-003",
+        "batch": "CAL1-004",
         "status": "lean_passed_pending_statement_review",
-        "evidence": "verification/results/CAL1-003.json"
+        "evidence": "verification/results/CAL1-004.json"
       }
     },
     {
@@ -790,14 +865,14 @@
         "evidence_last_line": 114
       },
       "status": "lean_passed_pending_statement_review",
-      "course_batch": "CAL1-004",
+      "course_batch": "CAL1-005",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_C_2_9",
       "course_batch_status": "replay_pending",
       "verification_scope": "Candidate proof; run and statement correspondence review pending.",
       "previous_run": {
-        "batch": "CAL1-003",
+        "batch": "CAL1-004",
         "status": "lean_passed_pending_statement_review",
-        "evidence": "verification/results/CAL1-003.json"
+        "evidence": "verification/results/CAL1-004.json"
       }
     },
     {
@@ -880,14 +955,14 @@
         "evidence_last_line": 140
       },
       "status": "lean_passed_pending_statement_review",
-      "course_batch": "CAL1-004",
+      "course_batch": "CAL1-005",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_P_3_3",
       "course_batch_status": "replay_pending",
       "verification_scope": "Candidate proof; run and statement correspondence review pending.",
       "previous_run": {
-        "batch": "CAL1-003",
+        "batch": "CAL1-004",
         "status": "lean_passed_pending_statement_review",
-        "evidence": "verification/results/CAL1-003.json"
+        "evidence": "verification/results/CAL1-004.json"
       }
     },
     {
@@ -903,14 +978,14 @@
         "evidence_last_line": 148
       },
       "status": "lean_passed_pending_statement_review",
-      "course_batch": "CAL1-004",
+      "course_batch": "CAL1-005",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_3_4",
       "course_batch_status": "replay_pending",
       "verification_scope": "Candidate proof; run and statement correspondence review pending.",
       "previous_run": {
-        "batch": "CAL1-003",
+        "batch": "CAL1-004",
         "status": "lean_passed_pending_statement_review",
-        "evidence": "verification/results/CAL1-003.json"
+        "evidence": "verification/results/CAL1-004.json"
       }
     },
     {
@@ -926,14 +1001,14 @@
         "evidence_last_line": 150
       },
       "status": "lean_passed_pending_statement_review",
-      "course_batch": "CAL1-004",
+      "course_batch": "CAL1-005",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_3_5",
       "course_batch_status": "replay_pending",
       "verification_scope": "Candidate proof; run and statement correspondence review pending.",
       "previous_run": {
-        "batch": "CAL1-003",
+        "batch": "CAL1-004",
         "status": "lean_passed_pending_statement_review",
-        "evidence": "verification/results/CAL1-003.json"
+        "evidence": "verification/results/CAL1-004.json"
       }
     },
     {
@@ -1029,14 +1104,14 @@
         "evidence_last_line": 168
       },
       "status": "lean_passed_pending_statement_review",
-      "course_batch": "CAL1-004",
+      "course_batch": "CAL1-005",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_4_2",
       "course_batch_status": "replay_pending",
       "verification_scope": "Candidate proof; run and statement correspondence review pending.",
       "previous_run": {
-        "batch": "CAL1-003",
+        "batch": "CAL1-004",
         "status": "lean_passed_pending_statement_review",
-        "evidence": "verification/results/CAL1-003.json"
+        "evidence": "verification/results/CAL1-004.json"
       }
     },
     {
@@ -1051,15 +1126,15 @@
         "last_line": 169,
         "evidence_last_line": 170
       },
-      "status": "unresolved_proof",
-      "course_batch": "CAL1-004",
+      "status": "prepared_unrun",
+      "course_batch": "CAL1-005",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_P_4_3",
-      "course_batch_status": "unresolved_proof",
+      "course_batch_status": "prepared_unrun",
       "verification_scope": "Statement candidate; proof-search tactic is untested and may fail, substantive proof not yet completed.",
       "previous_run": {
-        "batch": "CAL1-003",
+        "batch": "CAL1-004",
         "status": "failed_or_tainted",
-        "evidence": "verification/results/CAL1-003.json"
+        "evidence": "verification/results/CAL1-004.json"
       }
     },
     {
@@ -1075,14 +1150,14 @@
         "evidence_last_line": 172
       },
       "status": "lean_passed_pending_statement_review",
-      "course_batch": "CAL1-004",
+      "course_batch": "CAL1-005",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_4_4",
       "course_batch_status": "replay_pending",
       "verification_scope": "Candidate proof; run and statement correspondence review pending.",
       "previous_run": {
-        "batch": "CAL1-003",
+        "batch": "CAL1-004",
         "status": "lean_passed_pending_statement_review",
-        "evidence": "verification/results/CAL1-003.json"
+        "evidence": "verification/results/CAL1-004.json"
       }
     },
     {
@@ -1165,14 +1240,14 @@
         "evidence_last_line": 191
       },
       "status": "lean_passed_pending_statement_review",
-      "course_batch": "CAL1-004",
+      "course_batch": "CAL1-005",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_P_5_2",
       "course_batch_status": "replay_pending",
       "verification_scope": "Candidate proof; run and statement correspondence review pending.",
       "previous_run": {
-        "batch": "CAL1-003",
+        "batch": "CAL1-004",
         "status": "lean_passed_pending_statement_review",
-        "evidence": "verification/results/CAL1-003.json"
+        "evidence": "verification/results/CAL1-004.json"
       }
     },
     {
@@ -1201,14 +1276,14 @@
         "evidence_last_line": 198
       },
       "status": "lean_passed_pending_statement_review",
-      "course_batch": "CAL1-004",
+      "course_batch": "CAL1-005",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_5_4",
       "course_batch_status": "replay_pending",
       "verification_scope": "Candidate proof; run and statement correspondence review pending.",
       "previous_run": {
-        "batch": "CAL1-003",
+        "batch": "CAL1-004",
         "status": "lean_passed_pending_statement_review",
-        "evidence": "verification/results/CAL1-003.json"
+        "evidence": "verification/results/CAL1-004.json"
       }
     },
     {
@@ -1237,14 +1312,14 @@
         "evidence_last_line": 201
       },
       "status": "lean_passed_pending_statement_review",
-      "course_batch": "CAL1-004",
+      "course_batch": "CAL1-005",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_P_5_6",
       "course_batch_status": "replay_pending",
       "verification_scope": "Candidate proof; run and statement correspondence review pending.",
       "previous_run": {
-        "batch": "CAL1-003",
+        "batch": "CAL1-004",
         "status": "lean_passed_pending_statement_review",
-        "evidence": "verification/results/CAL1-003.json"
+        "evidence": "verification/results/CAL1-004.json"
       }
     },
     {
@@ -1260,14 +1335,14 @@
         "evidence_last_line": 203
       },
       "status": "lean_passed_pending_statement_review",
-      "course_batch": "CAL1-004",
+      "course_batch": "CAL1-005",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_5_7",
       "course_batch_status": "replay_pending",
       "verification_scope": "Candidate proof; run and statement correspondence review pending.",
       "previous_run": {
-        "batch": "CAL1-003",
+        "batch": "CAL1-004",
         "status": "lean_passed_pending_statement_review",
-        "evidence": "verification/results/CAL1-003.json"
+        "evidence": "verification/results/CAL1-004.json"
       }
     },
     {
@@ -1350,14 +1425,14 @@
         "evidence_last_line": 222
       },
       "status": "lean_passed_pending_statement_review",
-      "course_batch": "CAL1-004",
+      "course_batch": "CAL1-005",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_6_2",
       "course_batch_status": "replay_pending",
       "verification_scope": "Candidate proof; run and statement correspondence review pending.",
       "previous_run": {
-        "batch": "CAL1-003",
+        "batch": "CAL1-004",
         "status": "lean_passed_pending_statement_review",
-        "evidence": "verification/results/CAL1-003.json"
+        "evidence": "verification/results/CAL1-004.json"
       }
     },
     {
@@ -1399,15 +1474,15 @@
         "last_line": 233,
         "evidence_last_line": 234
       },
-      "status": "unresolved_proof",
-      "course_batch": "CAL1-004",
+      "status": "prepared_unrun",
+      "course_batch": "CAL1-005",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_6_5",
-      "course_batch_status": "unresolved_proof",
+      "course_batch_status": "prepared_unrun",
       "verification_scope": "Statement candidate; proof-search tactic is untested and may fail, substantive proof not yet completed.",
       "previous_run": {
-        "batch": "CAL1-003",
+        "batch": "CAL1-004",
         "status": "failed_or_tainted",
-        "evidence": "verification/results/CAL1-003.json"
+        "evidence": "verification/results/CAL1-004.json"
       }
     },
     {
@@ -1516,14 +1591,14 @@
         "evidence_last_line": 265
       },
       "status": "lean_passed_pending_statement_review",
-      "course_batch": "CAL1-004",
+      "course_batch": "CAL1-005",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_7_4",
       "course_batch_status": "replay_pending",
       "verification_scope": "Candidate proof; run and statement correspondence review pending.",
       "previous_run": {
-        "batch": "CAL1-003",
+        "batch": "CAL1-004",
         "status": "lean_passed_pending_statement_review",
-        "evidence": "verification/results/CAL1-003.json"
+        "evidence": "verification/results/CAL1-004.json"
       }
     },
     {
@@ -1539,14 +1614,14 @@
         "evidence_last_line": 268
       },
       "status": "lean_passed_pending_statement_review",
-      "course_batch": "CAL1-004",
+      "course_batch": "CAL1-005",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_C_7_5",
       "course_batch_status": "replay_pending",
       "verification_scope": "Candidate proof; run and statement correspondence review pending.",
       "previous_run": {
-        "batch": "CAL1-003",
+        "batch": "CAL1-004",
         "status": "lean_passed_pending_statement_review",
-        "evidence": "verification/results/CAL1-003.json"
+        "evidence": "verification/results/CAL1-004.json"
       }
     },
     {
@@ -1641,14 +1716,14 @@
         "evidence_last_line": 284
       },
       "status": "lean_passed_pending_statement_review",
-      "course_batch": "CAL1-004",
+      "course_batch": "CAL1-005",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_P_8_2",
       "course_batch_status": "replay_pending",
       "verification_scope": "Candidate proof; run and statement correspondence review pending.",
       "previous_run": {
-        "batch": "CAL1-003",
+        "batch": "CAL1-004",
         "status": "lean_passed_pending_statement_review",
-        "evidence": "verification/results/CAL1-003.json"
+        "evidence": "verification/results/CAL1-004.json"
       }
     },
     {
@@ -1664,14 +1739,14 @@
         "evidence_last_line": 286
       },
       "status": "lean_passed_pending_statement_review",
-      "course_batch": "CAL1-004",
+      "course_batch": "CAL1-005",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_8_3",
       "course_batch_status": "replay_pending",
       "verification_scope": "Candidate proof; run and statement correspondence review pending.",
       "previous_run": {
-        "batch": "CAL1-003",
+        "batch": "CAL1-004",
         "status": "lean_passed_pending_statement_review",
-        "evidence": "verification/results/CAL1-003.json"
+        "evidence": "verification/results/CAL1-004.json"
       }
     },
     {
@@ -1687,14 +1762,14 @@
         "evidence_last_line": 288
       },
       "status": "lean_passed_pending_statement_review",
-      "course_batch": "CAL1-004",
+      "course_batch": "CAL1-005",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_8_4",
       "course_batch_status": "replay_pending",
       "verification_scope": "Candidate proof; run and statement correspondence review pending.",
       "previous_run": {
-        "batch": "CAL1-003",
+        "batch": "CAL1-004",
         "status": "lean_passed_pending_statement_review",
-        "evidence": "verification/results/CAL1-003.json"
+        "evidence": "verification/results/CAL1-004.json"
       }
     },
     {
@@ -1736,15 +1811,15 @@
         "last_line": 292,
         "evidence_last_line": 293
       },
-      "status": "prepared_unrun",
-      "course_batch": "CAL1-004",
+      "status": "lean_passed_pending_statement_review",
+      "course_batch": "CAL1-005",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_8_7",
-      "course_batch_status": "prepared_unrun",
+      "course_batch_status": "replay_pending",
       "verification_scope": "Statement candidate; proof-search tactic is untested and may fail, substantive proof not yet completed.",
       "previous_run": {
-        "batch": "CAL1-003",
-        "status": "failed_or_tainted",
-        "evidence": "verification/results/CAL1-003.json"
+        "batch": "CAL1-004",
+        "status": "lean_passed_pending_statement_review",
+        "evidence": "verification/results/CAL1-004.json"
       }
     },
     {
@@ -1774,14 +1849,14 @@
         "evidence_last_line": 299
       },
       "status": "lean_passed_pending_statement_review",
-      "course_batch": "CAL1-004",
+      "course_batch": "CAL1-005",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_P_8_9",
       "course_batch_status": "replay_pending",
       "verification_scope": "Candidate proof; run and statement correspondence review pending.",
       "previous_run": {
-        "batch": "CAL1-003",
+        "batch": "CAL1-004",
         "status": "lean_passed_pending_statement_review",
-        "evidence": "verification/results/CAL1-003.json"
+        "evidence": "verification/results/CAL1-004.json"
       }
     },
     {
@@ -1811,14 +1886,14 @@
         "evidence_last_line": 310
       },
       "status": "lean_passed_pending_statement_review",
-      "course_batch": "CAL1-004",
+      "course_batch": "CAL1-005",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_9_1",
       "course_batch_status": "replay_pending",
       "verification_scope": "Candidate proof; run and statement correspondence review pending.",
       "previous_run": {
-        "batch": "CAL1-003",
+        "batch": "CAL1-004",
         "status": "lean_passed_pending_statement_review",
-        "evidence": "verification/results/CAL1-003.json"
+        "evidence": "verification/results/CAL1-004.json"
       }
     },
     {
@@ -1834,14 +1909,14 @@
         "evidence_last_line": 312
       },
       "status": "lean_passed_pending_statement_review",
-      "course_batch": "CAL1-004",
+      "course_batch": "CAL1-005",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_9_2",
       "course_batch_status": "replay_pending",
       "verification_scope": "Candidate proof; run and statement correspondence review pending.",
       "previous_run": {
-        "batch": "CAL1-003",
+        "batch": "CAL1-004",
         "status": "lean_passed_pending_statement_review",
-        "evidence": "verification/results/CAL1-003.json"
+        "evidence": "verification/results/CAL1-004.json"
       }
     },
     {
@@ -1857,14 +1932,14 @@
         "evidence_last_line": 322
       },
       "status": "lean_passed_pending_statement_review",
-      "course_batch": "CAL1-004",
+      "course_batch": "CAL1-005",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_C_9_3",
       "course_batch_status": "replay_pending",
       "verification_scope": "Candidate proof; run and statement correspondence review pending.",
       "previous_run": {
-        "batch": "CAL1-003",
+        "batch": "CAL1-004",
         "status": "lean_passed_pending_statement_review",
-        "evidence": "verification/results/CAL1-003.json"
+        "evidence": "verification/results/CAL1-004.json"
       }
     },
     {
@@ -1986,14 +2061,14 @@
         "evidence_last_line": 342
       },
       "status": "lean_passed_pending_statement_review",
-      "course_batch": "CAL1-004",
+      "course_batch": "CAL1-005",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_10_4",
       "course_batch_status": "replay_pending",
       "verification_scope": "Candidate proof; run and statement correspondence review pending.",
       "previous_run": {
-        "batch": "CAL1-003",
+        "batch": "CAL1-004",
         "status": "lean_passed_pending_statement_review",
-        "evidence": "verification/results/CAL1-003.json"
+        "evidence": "verification/results/CAL1-004.json"
       }
     },
     {
@@ -2009,14 +2084,14 @@
         "evidence_last_line": 344
       },
       "status": "lean_passed_pending_statement_review",
-      "course_batch": "CAL1-004",
+      "course_batch": "CAL1-005",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_10_5",
       "course_batch_status": "replay_pending",
       "verification_scope": "Candidate proof; run and statement correspondence review pending.",
       "previous_run": {
-        "batch": "CAL1-003",
+        "batch": "CAL1-004",
         "status": "lean_passed_pending_statement_review",
-        "evidence": "verification/results/CAL1-003.json"
+        "evidence": "verification/results/CAL1-004.json"
       }
     },
     {
@@ -2046,14 +2121,14 @@
         "evidence_last_line": 348
       },
       "status": "lean_passed_pending_statement_review",
-      "course_batch": "CAL1-004",
+      "course_batch": "CAL1-005",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_P_10_7",
       "course_batch_status": "replay_pending",
       "verification_scope": "Candidate proof; run and statement correspondence review pending.",
       "previous_run": {
-        "batch": "CAL1-003",
+        "batch": "CAL1-004",
         "status": "lean_passed_pending_statement_review",
-        "evidence": "verification/results/CAL1-003.json"
+        "evidence": "verification/results/CAL1-004.json"
       }
     },
     {
@@ -2122,15 +2197,15 @@
         "last_line": 365,
         "evidence_last_line": 366
       },
-      "status": "prepared_unrun",
-      "course_batch": "CAL1-004",
+      "status": "lean_passed_pending_statement_review",
+      "course_batch": "CAL1-005",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_P_11_2",
-      "course_batch_status": "prepared_unrun",
+      "course_batch_status": "replay_pending",
       "verification_scope": "Statement candidate; proof-search tactic is untested and may fail, substantive proof not yet completed.",
       "previous_run": {
-        "batch": "CAL1-003",
-        "status": "failed_or_tainted",
-        "evidence": "verification/results/CAL1-003.json"
+        "batch": "CAL1-004",
+        "status": "lean_passed_pending_statement_review",
+        "evidence": "verification/results/CAL1-004.json"
       }
     },
     {
@@ -2146,14 +2221,14 @@
         "evidence_last_line": 369
       },
       "status": "lean_passed_pending_statement_review",
-      "course_batch": "CAL1-004",
+      "course_batch": "CAL1-005",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_C_11_3",
       "course_batch_status": "replay_pending",
       "verification_scope": "Candidate proof; run and statement correspondence review pending.",
       "previous_run": {
-        "batch": "CAL1-003",
+        "batch": "CAL1-004",
         "status": "lean_passed_pending_statement_review",
-        "evidence": "verification/results/CAL1-003.json"
+        "evidence": "verification/results/CAL1-004.json"
       }
     },
     {
@@ -2182,14 +2257,14 @@
         "evidence_last_line": 382
       },
       "status": "lean_passed_pending_statement_review",
-      "course_batch": "CAL1-004",
+      "course_batch": "CAL1-005",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_11_5",
       "course_batch_status": "replay_pending",
       "verification_scope": "Candidate proof; run and statement correspondence review pending.",
       "previous_run": {
-        "batch": "CAL1-003",
+        "batch": "CAL1-004",
         "status": "lean_passed_pending_statement_review",
-        "evidence": "verification/results/CAL1-003.json"
+        "evidence": "verification/results/CAL1-004.json"
       }
     },
     {
@@ -2205,14 +2280,14 @@
         "evidence_last_line": 384
       },
       "status": "lean_passed_pending_statement_review",
-      "course_batch": "CAL1-004",
+      "course_batch": "CAL1-005",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_11_6",
       "course_batch_status": "replay_pending",
       "verification_scope": "Candidate proof; run and statement correspondence review pending.",
       "previous_run": {
-        "batch": "CAL1-003",
+        "batch": "CAL1-004",
         "status": "lean_passed_pending_statement_review",
-        "evidence": "verification/results/CAL1-003.json"
+        "evidence": "verification/results/CAL1-004.json"
       }
     },
     {
@@ -2227,15 +2302,15 @@
         "last_line": 385,
         "evidence_last_line": 388
       },
-      "status": "prepared_unrun",
-      "course_batch": "CAL1-004",
+      "status": "lean_passed_pending_statement_review",
+      "course_batch": "CAL1-005",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_11_7",
-      "course_batch_status": "prepared_unrun",
+      "course_batch_status": "replay_pending",
       "verification_scope": "Statement candidate; proof-search tactic is untested and may fail, substantive proof not yet completed.",
       "previous_run": {
-        "batch": "CAL1-003",
-        "status": "failed_or_tainted",
-        "evidence": "verification/results/CAL1-003.json"
+        "batch": "CAL1-004",
+        "status": "lean_passed_pending_statement_review",
+        "evidence": "verification/results/CAL1-004.json"
       }
     },
     {
@@ -2303,14 +2378,14 @@
         "evidence_last_line": 403
       },
       "status": "lean_passed_pending_statement_review",
-      "course_batch": "CAL1-004",
+      "course_batch": "CAL1-005",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_P_11_12",
       "course_batch_status": "replay_pending",
       "verification_scope": "Candidate proof; run and statement correspondence review pending.",
       "previous_run": {
-        "batch": "CAL1-003",
+        "batch": "CAL1-004",
         "status": "lean_passed_pending_statement_review",
-        "evidence": "verification/results/CAL1-003.json"
+        "evidence": "verification/results/CAL1-004.json"
       }
     },
     {
@@ -2352,14 +2427,14 @@
         "evidence_last_line": 409
       },
       "status": "lean_passed_pending_statement_review",
-      "course_batch": "CAL1-004",
+      "course_batch": "CAL1-005",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_P_12_2",
       "course_batch_status": "replay_pending",
       "verification_scope": "Candidate proof; run and statement correspondence review pending.",
       "previous_run": {
-        "batch": "CAL1-003",
+        "batch": "CAL1-004",
         "status": "lean_passed_pending_statement_review",
-        "evidence": "verification/results/CAL1-003.json"
+        "evidence": "verification/results/CAL1-004.json"
       }
     },
     {
@@ -2375,14 +2450,14 @@
         "evidence_last_line": 411
       },
       "status": "lean_passed_pending_statement_review",
-      "course_batch": "CAL1-004",
+      "course_batch": "CAL1-005",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_12_3",
       "course_batch_status": "replay_pending",
       "verification_scope": "Candidate proof; run and statement correspondence review pending.",
       "previous_run": {
-        "batch": "CAL1-003",
+        "batch": "CAL1-004",
         "status": "lean_passed_pending_statement_review",
-        "evidence": "verification/results/CAL1-003.json"
+        "evidence": "verification/results/CAL1-004.json"
       }
     },
     {
@@ -2398,14 +2473,14 @@
         "evidence_last_line": 415
       },
       "status": "lean_passed_pending_statement_review",
-      "course_batch": "CAL1-004",
+      "course_batch": "CAL1-005",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_12_4",
       "course_batch_status": "replay_pending",
       "verification_scope": "Candidate proof; run and statement correspondence review pending.",
       "previous_run": {
-        "batch": "CAL1-003",
+        "batch": "CAL1-004",
         "status": "lean_passed_pending_statement_review",
-        "evidence": "verification/results/CAL1-003.json"
+        "evidence": "verification/results/CAL1-004.json"
       }
     },
     {
@@ -2421,14 +2496,14 @@
         "evidence_last_line": 427
       },
       "status": "lean_passed_pending_statement_review",
-      "course_batch": "CAL1-004",
+      "course_batch": "CAL1-005",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_12_5",
       "course_batch_status": "replay_pending",
       "verification_scope": "Candidate proof; run and statement correspondence review pending.",
       "previous_run": {
-        "batch": "CAL1-003",
+        "batch": "CAL1-004",
         "status": "lean_passed_pending_statement_review",
-        "evidence": "verification/results/CAL1-003.json"
+        "evidence": "verification/results/CAL1-004.json"
       }
     },
     {
@@ -2444,14 +2519,14 @@
         "evidence_last_line": 429
       },
       "status": "lean_passed_pending_statement_review",
-      "course_batch": "CAL1-004",
+      "course_batch": "CAL1-005",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_C_12_6",
       "course_batch_status": "replay_pending",
       "verification_scope": "Candidate proof; run and statement correspondence review pending.",
       "previous_run": {
-        "batch": "CAL1-003",
+        "batch": "CAL1-004",
         "status": "lean_passed_pending_statement_review",
-        "evidence": "verification/results/CAL1-003.json"
+        "evidence": "verification/results/CAL1-004.json"
       }
     },
     {
@@ -2466,14 +2541,14 @@
         "last_line": 430
       },
       "status": "lean_passed_pending_statement_review",
-      "course_batch": "CAL1-004",
+      "course_batch": "CAL1-005",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_C_12_7",
       "course_batch_status": "replay_pending",
       "verification_scope": "Candidate proof; run and statement correspondence review pending.",
       "previous_run": {
-        "batch": "CAL1-003",
+        "batch": "CAL1-004",
         "status": "lean_passed_pending_statement_review",
-        "evidence": "verification/results/CAL1-003.json"
+        "evidence": "verification/results/CAL1-004.json"
       }
     },
     {
@@ -2541,15 +2616,15 @@
         "last_line": 445,
         "evidence_last_line": 448
       },
-      "status": "prepared_unrun",
-      "course_batch": "CAL1-004",
+      "status": "lean_passed_pending_statement_review",
+      "course_batch": "CAL1-005",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_13_2",
-      "course_batch_status": "prepared_unrun",
+      "course_batch_status": "replay_pending",
       "verification_scope": "Statement candidate; proof-search tactic is untested and may fail, substantive proof not yet completed.",
       "previous_run": {
-        "batch": "CAL1-003",
-        "status": "failed_or_tainted",
-        "evidence": "verification/results/CAL1-003.json"
+        "batch": "CAL1-004",
+        "status": "lean_passed_pending_statement_review",
+        "evidence": "verification/results/CAL1-004.json"
       }
     },
     {
@@ -2564,15 +2639,15 @@
         "last_line": 449,
         "evidence_last_line": 450
       },
-      "status": "prepared_unrun",
-      "course_batch": "CAL1-004",
+      "status": "lean_passed_pending_statement_review",
+      "course_batch": "CAL1-005",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_C_13_3",
-      "course_batch_status": "prepared_unrun",
+      "course_batch_status": "replay_pending",
       "verification_scope": "Statement candidate; proof-search tactic is untested and may fail, substantive proof not yet completed.",
       "previous_run": {
-        "batch": "CAL1-003",
-        "status": "failed_or_tainted",
-        "evidence": "verification/results/CAL1-003.json"
+        "batch": "CAL1-004",
+        "status": "lean_passed_pending_statement_review",
+        "evidence": "verification/results/CAL1-004.json"
       }
     },
     {
@@ -2587,15 +2662,15 @@
         "last_line": 453,
         "evidence_last_line": 454
       },
-      "status": "prepared_unrun",
-      "course_batch": "CAL1-004",
+      "status": "lean_passed_pending_statement_review",
+      "course_batch": "CAL1-005",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_13_4",
-      "course_batch_status": "prepared_unrun",
+      "course_batch_status": "replay_pending",
       "verification_scope": "Statement candidate; proof-search tactic is untested and may fail, substantive proof not yet completed.",
       "previous_run": {
-        "batch": "CAL1-003",
-        "status": "failed_or_tainted",
-        "evidence": "verification/results/CAL1-003.json"
+        "batch": "CAL1-004",
+        "status": "lean_passed_pending_statement_review",
+        "evidence": "verification/results/CAL1-004.json"
       }
     },
     {
@@ -2664,15 +2739,15 @@
         "last_line": 469,
         "evidence_last_line": 474
       },
-      "status": "prepared_unrun",
-      "course_batch": "CAL1-004",
+      "status": "lean_passed_pending_statement_review",
+      "course_batch": "CAL1-005",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_14_2",
-      "course_batch_status": "prepared_unrun",
+      "course_batch_status": "replay_pending",
       "verification_scope": "Statement candidate; proof-search tactic is untested and may fail, substantive proof not yet completed.",
       "previous_run": {
-        "batch": "CAL1-003",
-        "status": "failed_or_tainted",
-        "evidence": "verification/results/CAL1-003.json"
+        "batch": "CAL1-004",
+        "status": "lean_passed_pending_statement_review",
+        "evidence": "verification/results/CAL1-004.json"
       }
     },
     {
@@ -2686,15 +2761,15 @@
         "first_line": 475,
         "last_line": 477
       },
-      "status": "prepared_unrun",
-      "course_batch": "CAL1-004",
+      "status": "lean_passed_pending_statement_review",
+      "course_batch": "CAL1-005",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_C_14_3",
-      "course_batch_status": "prepared_unrun",
+      "course_batch_status": "replay_pending",
       "verification_scope": "Candidate proof; run and statement correspondence review pending.",
       "previous_run": {
-        "batch": "CAL1-003",
-        "status": "failed_or_tainted",
-        "evidence": "verification/results/CAL1-003.json"
+        "batch": "CAL1-004",
+        "status": "lean_passed_pending_statement_review",
+        "evidence": "verification/results/CAL1-004.json"
       }
     },
     {
@@ -2723,15 +2798,15 @@
         "last_line": 484,
         "evidence_last_line": 485
       },
-      "status": "unresolved_proof",
-      "course_batch": "CAL1-004",
+      "status": "prepared_unrun",
+      "course_batch": "CAL1-005",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_C_14_5",
-      "course_batch_status": "unresolved_proof",
+      "course_batch_status": "prepared_unrun",
       "verification_scope": "Statement candidate; proof-search tactic is untested and may fail, substantive proof not yet completed.",
       "previous_run": {
-        "batch": "CAL1-003",
+        "batch": "CAL1-004",
         "status": "failed_or_tainted",
-        "evidence": "verification/results/CAL1-003.json"
+        "evidence": "verification/results/CAL1-004.json"
       }
     },
     {
@@ -2799,15 +2874,15 @@
         "last_line": 517,
         "evidence_last_line": 522
       },
-      "status": "unresolved_proof",
-      "course_batch": "CAL1-004",
+      "status": "prepared_unrun",
+      "course_batch": "CAL1-005",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_T_15_2",
-      "course_batch_status": "unresolved_proof",
+      "course_batch_status": "prepared_unrun",
       "verification_scope": "Statement candidate; proof-search tactic is untested and may fail, substantive proof not yet completed.",
       "previous_run": {
-        "batch": "CAL1-003",
+        "batch": "CAL1-004",
         "status": "failed_or_tainted",
-        "evidence": "verification/results/CAL1-003.json"
+        "evidence": "verification/results/CAL1-004.json"
       }
     },
     {
@@ -2863,14 +2938,14 @@
         "evidence_last_line": 534
       },
       "status": "lean_passed_pending_statement_review",
-      "course_batch": "CAL1-004",
+      "course_batch": "CAL1-005",
       "course_lean_declaration": "Tokuron.CAL1.CAL1_P_15_6",
       "course_batch_status": "replay_pending",
       "verification_scope": "Candidate proof; run and statement correspondence review pending.",
       "previous_run": {
-        "batch": "CAL1-003",
+        "batch": "CAL1-004",
         "status": "lean_passed_pending_statement_review",
-        "evidence": "verification/results/CAL1-003.json"
+        "evidence": "verification/results/CAL1-004.json"
       }
     },
     {
