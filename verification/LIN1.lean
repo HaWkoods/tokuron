@@ -3,7 +3,7 @@ import Mathlib
 set_option autoImplicit false
 namespace Tokuron.LIN1
 
--- LIN1-002: expanded verification candidates.
+-- LIN1-003: expanded verification candidates.
 section Field
 variable {K : Type*} [Field K]
 
@@ -156,13 +156,91 @@ theorem inner_cauchy_schwarz (x y : V) :
     ‖@inner ℝ V _ x y‖ ≤ ‖x‖ * ‖y‖ := by
   exact norm_inner_le_norm x y
 
+omit [InnerProductSpace ℝ V] in
 theorem norm_triangle (x y : V) : ‖x+y‖ ≤ ‖x‖+‖y‖ := norm_add_le x y
 
+omit [InnerProductSpace ℝ V] in
 theorem norm_reverse_triangle (x y : V) :
     |‖x‖-‖y‖| ≤ ‖x-y‖ := by
   exact abs_norm_sub_norm_le x y
 
 end Inner
 
-#eval IO.println "END LIN1-002"
+
+section BasisAndDimension
+variable {K V W : Type*} [Field K] [AddCommGroup V] [Module K V]
+  [AddCommGroup W] [Module K W]
+
+theorem independent_subfamily {ι κ : Type*} {v : ι → V}
+    (h : LinearIndependent K v) (f : κ → ι) (hf : Function.Injective f) :
+    LinearIndependent K (v ∘ f) := h.comp f hf
+
+theorem subspace_dimension_bound [FiniteDimensional K V] (U : Submodule K V) :
+    Module.finrank K U ≤ Module.finrank K V := by
+  exact Submodule.finrank_le U
+
+theorem injective_dimension_bound [FiniteDimensional K V] [FiniteDimensional K W]
+    (T : V →ₗ[K] W) (h : Function.Injective T) :
+    Module.finrank K V ≤ Module.finrank K W := by
+  exact LinearMap.finrank_le_finrank_of_injective h
+
+theorem equal_dimension_injective_surjective
+    [FiniteDimensional K V] [FiniteDimensional K W]
+    (T : V →ₗ[K] W) (h : Module.finrank K V = Module.finrank K W) :
+    Function.Injective T ↔ Function.Surjective T := by
+  exact LinearMap.injective_iff_surjective_of_finrank_eq_finrank h
+
+theorem basis_map_exists {ι : Type*} (b : Module.Basis ι K V) (w : ι → W) :
+    ∃ T : V →ₗ[K] W, ∀ i, T (b i) = w i := by
+  exact ⟨b.constr K w, fun i => b.constr_basis K w i⟩
+
+theorem linear_map_space_dimension [FiniteDimensional K V] [FiniteDimensional K W] :
+    Module.finrank K (V →ₗ[K] W) = Module.finrank K V * Module.finrank K W := by
+  exact?
+
+end BasisAndDimension
+
+section MoreDet
+variable {K n : Type*} [Field K] [Fintype n] [DecidableEq n]
+
+theorem det_zero_of_repeated_rows (A : Matrix n n K) (i j : n)
+    (hij : i ≠ j) (h : A i = A j) : A.det = 0 := by
+  exact?
+
+theorem adjugate_product (A : Matrix n n K) :
+    A * A.adjugate = A.det • (1 : Matrix n n K) := by
+  exact?
+
+theorem adjugate_product_other (A : Matrix n n K) :
+    A.adjugate * A = A.det • (1 : Matrix n n K) := by
+  exact?
+
+theorem det_diagonal (d : n → K) :
+    (Matrix.diagonal d).det = ∏ i, d i := by
+  exact Matrix.det_diagonal d
+
+theorem nonzero_det_iff_unit (A : Matrix n n K) :
+    A.det ≠ 0 ↔ IsUnit A := by
+  rw [Matrix.isUnit_iff_isUnit_det, isUnit_iff_ne_zero]
+
+end MoreDet
+
+section Orthogonality
+variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+
+theorem pythagorean (x y : V) (h : @inner ℝ V _ x y = 0) :
+    ‖x+y‖^2 = ‖x‖^2 + ‖y‖^2 := by
+  exact?
+
+theorem nearest_orthogonal_point (x p u : V)
+    (h : @inner ℝ V _ (x-p) (p-u) = 0) :
+    ‖x-p‖ ≤ ‖x-u‖ := by
+  have he : x-p+(p-u)=x-u := by abel
+  have hh := pythagorean (x-p) (p-u) h
+  rw [he] at hh
+  nlinarith [norm_nonneg (x-p), norm_nonneg (x-u), sq_nonneg ‖p-u‖]
+
+end Orthogonality
+
+#eval IO.println "END LIN1-003"
 end Tokuron.LIN1
