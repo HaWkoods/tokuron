@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "course_id": "CAL1",
+  "based_on_batch": "CAL1-007",
+  "run_evidence": "verification/results/CAL1-007.json",
+  "previous_source_blob_sha": "e07598cd39056f2b1cba6652856bc9efa9d54cc2",
+  "source_blob_sha": "b369684b76303361d877510bf06bf263a1c77a98",
+  "pdf_blob_sha": "8bd2618d0f9631b8064120850e2a8a66186f9bcc",
+  "pages": 25,
+  "numbered_items": 146,
+  "lectures": 15,
+  "changed_statements": [
+    "CAL1-P-4.3",
+    "CAL1-T-9.1",
+    "CAL1-T-9.2",
+    "CAL1-C-9.3",
+    "CAL1-T-12.4",
+    "CAL1-T-12.5",
+    "CAL1-T-13.4",
+    "CAL1-C-14.3"
+  ],
+  "changed_proofs_or_solutions": [
+    "CAL1-T-1.8",
+    "CAL1-P-4.3",
+    "CAL1-W-4.5",
+    "CAL1-T-6.5",
+    "CAL1-C-12.7",
+    "CAL1-T-13.4",
+    "CAL1-C-14.3",
+    "CAL1-C-14.5",
+    "CAL1-T-15.2"
+  ],
+  "statement_scope_resolved": [
+    "CAL1-T-9.1",
+    "CAL1-T-9.2",
+    "CAL1-C-9.3",
+    "CAL1-T-12.4",
+    "CAL1-T-12.5"
+  ],
+  "additional_lean_check_required": [
+    "CAL1-T-13.4",
+    "CAL1-C-14.3"
+  ],
+  "statement_correspondence": {
+    "matched": 53,
+    "pending": 2,
+    "total": 55
+  },
+  "unchanged_lean_code_blob_sha": "1a169fb20f83111d358981efba341c529a65ed3a",
+  "original_proof_audit": "not_completed; selected proofs revised using Lean evidence and elementary arguments",
+  "explicit_ref_check": {
+    "unresolved": [],
+    "forward_refs": []
+  },
+  "build": {
+    "engine": "pLaTeX + dvipdfmx",
+    "compile_errors": 0,
+    "undefined_references": 0,
+    "overfull_boxes": 0,
+    "font_size_substitution_warnings": true,
+    "rendered_pages": 25
+  },
+  "notes": [
+    "CAL1-P-4.3: 両端の収束を用いるLeanの議論を反映し、Archimedes性が不要であることを注記。",
+    "CAL1-W-4.5: Newton反復の単調性は第2項以降と訂正し、正値性を明記。",
+    "旧検証ログは旧原稿SHAを参照するため書き換えない。",
+    "全55宣言はCAL1-007で成功したが、改訂原稿の追加結論2件は未実行。"
+  ]
+}
