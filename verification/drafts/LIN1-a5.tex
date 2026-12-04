@@ -94,7 +94,11 @@ $a-b=a+(-b)$，$a/b=ab^{-1}$ ($b\ne0$) と定める．有限和 $\sum$，有限�
 このように行列の積は一般に可換でない．\end{ex}
 \begin{thm}[行列演算の法則]\label{matlaw} 積と和が定義できるサイズにおいて，結合律 $(AB)C=A(BC)$，分配律 $A(B+C)=AB+AC$，$(A+B)C=AC+BC$，スカラーとの両立性 $(aA)B=a(AB)=A(aB)$ が成り立つ．また $I_mA=AI_n=A$．\end{thm}
 \begin{proof} $C$ のサイズを $p\times q$ とすると，
-\[((AB)C)_{ij}=\sum_{k=1}^p\sum_{l=1}^n a_{il}b_{lk}c_{kj}=\sum_{l=1}^n a_{il}\sum_{k=1}^p b_{lk}c_{kj}=(A(BC))_{ij}.\]
+\[\begin{aligned}
+((AB)C)_{ij}&=\sum_{k=1}^p\sum_{l=1}^n a_{il}b_{lk}c_{kj}\\
+&=\sum_{l=1}^n a_{il}\sum_{k=1}^p b_{lk}c_{kj}\\
+&=(A(BC))_{ij}.
+\end{aligned}\]
 有限和の順序の交換と体の分配律を用いた．他の公式も成分を比較して従う．\end{proof}
 \begin{df} $A=(a_{ij})$ の行と列を交換した $n\times m$ 行列 $A^t=(a_{ji})$ を転置行列という．\end{df}
 \begin{pr} $(A+B)^t=A^t+B^t$，$(A^t)^t=A$，$(AB)^t=B^tA^t$ が成り立つ．\end{pr}
@@ -117,7 +121,7 @@ $a-b=a+(-b)$，$a/b=ab^{-1}$ ($b\ne0$) と定める．有限和 $\sum$，有限�
 \begin{problem} $A,B$ が $n$ 次正方行列で $AB=BA$ なら，$(A+B)^2=A^2+2AB+B^2$ を示せ．逆にこの等式から $AB=BA$ が従うか．\end{problem}
 
 \lec{連立一次方程式}\label{l3}
-\begin{df} $A\in\mat_{m,n}(\F)$，$b\in\F^m$ に対し，$Ax=b$ を連立一次方程式という．$A$ を係数行列，$(A\mid b)$ を拡大係数行列という．$b=0$ のとき斉次，そうでないとき非斉次という．\end{df}
+\begin{df} $A\in\mat_{m,n}(\F)$，$b\in\F^m$ に対し，未知の列ベクトル $x\in\F^n$ についての等式 $Ax=b$ を連立一次方程式という．これを満たす $x$ を解，解全体を解集合という．$A$ を係数行列，$(A\mid b)$ を拡大係数行列という．$b=0$ のとき斉次，そうでないとき非斉次という．\end{df}
 方程式の解を変えずに，その表示を簡単にすることを考える．
 \begin{df} 行列の行に対する次の三操作を行基本変形という．
 \begin{enumerate}\item 二つの行を交換する．\item 一つの行を非零スカラー倍する．\item 一つの行に別の行のスカラー倍を加える．\end{enumerate}\end{df}
@@ -128,14 +132,20 @@ $a-b=a+(-b)$，$a/b=ab^{-1}$ ($b\ne0$) と定める．有限和 $\sum$，有限�
 \begin{proof} 行数 $m$ に関する帰納法による．$m=0$ または全成分が零なら既に階段形である．そうでなければ非零成分を含む最も左の列 $j$ を選ぶ．その列の非零成分を含む行を第一行と交換し，第一行の $j$ 成分を $a\ne0$ とする．各 $i>1$ について第 $i$ 行から $(a_{ij}/a)$ 倍の第一行を引く．
 これで第一行より下の行の第 $1$ 列から第 $j$ 列までの成分はすべて零となる．残りの $m-1$ 行に帰納法を適用し，その行のみに行基本変形を施す．零である最初の $j$ 列は零のままであり，残りの非零行の主成分は第 $j$ 列より右にある．第一行の主成分と合わせて全体が階段形となる．\end{proof}
 \begin{thm}[解の存在判定]\label{consistent} 拡大係数行列を階段形にしたとき，係数部分がすべて零で右辺のみ非零である行があれば解は存在しない．そのような行がなければ解は存在する．この場合，係数部分の主成分のない列に対応する未知数（自由変数）を任意に指定すると，その指定を満たす解がただ一つ存在する．\end{thm}
-\begin{proof} 前半の行は $0=c$ ($c\ne0$) を表す．そうでなければ，主成分のない列の未知数を任意に固定し，最下段の非零行から上に向かって解く．主成分は非零なので，対応する未知数を一意に定められる．零行の方程式は常に満たされる．命題\ref{rowsol}により，もとの方程式にも同じ結論が成り立つ．\end{proof}
+\begin{proof} 前半の行は $0=c$ ($c\ne0$) を表す．そうでなければ，主成分のない列の未知数を任意に固定し，最下段の非零行から上に向かって解く．第 $i$ 非零行の主成分の列番号を $j_i$ とする．$j_1<\cdots<j_r$ であるから，逆順に
+\[
+x_{j_i}=\frac{b_i-\sum_{k>j_i}a_{ik}x_k}{a_{i j_i}}
+\]
+と定める際，右辺の未知数はすべて既に定まっている．分母は非零であるから各段で解は存在して一意であり，帰納的に全非零行を満たす唯一の解が得られる．零行の方程式は常に満たされる．命題\ref{rowsol}により，もとの方程式にも同じ結論が成り立つ．\end{proof}
 \begin{worked} 実数体上で次の方程式を解け．
 \[\begin{cases}x+2y-z=1,\\2x+3y+z=4,\\3x+5y=5.\end{cases}\]
 \end{worked}
 \begin{sol} 拡大係数行列を変形する．
-\[\left(\begin{array}{rrr|r}1&2&-1&1\\2&3&1&4\\3&5&0&5\end{array}\right)
-\longrightarrow\left(\begin{array}{rrr|r}1&2&-1&1\\0&-1&3&2\\0&-1&3&2\end{array}\right)
-\longrightarrow\left(\begin{array}{rrr|r}1&2&-1&1\\0&-1&3&2\\0&0&0&0\end{array}\right).\]
+\[\begin{aligned}
+&\left(\begin{array}{rrr|r}1&2&-1&1\\2&3&1&4\\3&5&0&5\end{array}\right)\\
+&\quad\longrightarrow\left(\begin{array}{rrr|r}1&2&-1&1\\0&-1&3&2\\0&-1&3&2\end{array}\right)\\
+&\quad\longrightarrow\left(\begin{array}{rrr|r}1&2&-1&1\\0&-1&3&2\\0&0&0&0\end{array}\right).
+\end{aligned}\]
 $z=t$ とおくと $y=3t-2$，$x=5-5t$ である．従って解全体は $(5,-2,0)^t+t(-5,3,1)^t$ ($t\in\R$)．\end{sol}
 \begin{worked} 上の方程式の第三式の右辺だけを $6$ に変えるとどうなるか．\end{worked}
 \begin{sol} 最終行が $(0,0,0\mid1)$ となる．従って解は存在しない．\end{sol}
@@ -156,10 +166,10 @@ $z=t$ とおくと $y=3t-2$，$x=5-5t$ である．従って解全体は $(5,-2,
 \begin{worked} $A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$ の逆行列を求めよ（$\R$ 上）．\end{worked}
 \begin{sol}
 \[\begin{aligned}
-&\left(\begin{array}{rr|rr}1&2&1&0\\3&4&0&1\end{array}\right)\longrightarrow
-\left(\begin{array}{rr|rr}1&2&1&0\\0&-2&-3&1\end{array}\right)\\[4pt]
-&\hspace{1em}\longrightarrow\left(\begin{array}{rr|rr}1&2&1&0\\0&1&3/2&-1/2\end{array}\right)\longrightarrow
-\left(\begin{array}{rr|rr}1&0&-2&1\\0&1&3/2&-1/2\end{array}\right).
+&\left(\begin{array}{rr|rr}1&2&1&0\\3&4&0&1\end{array}\right)\\
+&\quad\longrightarrow\left(\begin{array}{rr|rr}1&2&1&0\\0&-2&-3&1\end{array}\right)\\
+&\quad\longrightarrow\left(\begin{array}{rr|rr}1&2&1&0\\0&1&3/2&-1/2\end{array}\right)\\
+&\quad\longrightarrow\left(\begin{array}{rr|rr}1&0&-2&1\\0&1&3/2&-1/2\end{array}\right).
 \end{aligned}\]
 従って $A^{-1}=\begin{pmatrix}-2&1\\3/2&-1/2\end{pmatrix}$．\end{sol}
 \begin{cor} $n$ 次正方行列 $A,B$ について $AB=I_n$ ならば $BA=I_n$ である．\end{cor}
@@ -421,7 +431,11 @@ $n=3$ の場合は六つの置換から
 \[\det\begin{pmatrix}1&2&3\\2&5&8\\3&8&14\end{pmatrix}.\]
 \end{worked}
 \begin{sol} 第二行から第一行の $2$ 倍，第三行から第一行の $3$ 倍を引き，次いで第三行から第二行の $2$ 倍を引く．
-\[\begin{pmatrix}1&2&3\\2&5&8\\3&8&14\end{pmatrix}\longrightarrow\begin{pmatrix}1&2&3\\0&1&2\\0&2&5\end{pmatrix}\longrightarrow\begin{pmatrix}1&2&3\\0&1&2\\0&0&1\end{pmatrix}.\]
+\[\begin{aligned}
+&\begin{pmatrix}1&2&3\\2&5&8\\3&8&14\end{pmatrix}\\
+&\quad\longrightarrow\begin{pmatrix}1&2&3\\0&1&2\\0&2&5\end{pmatrix}
+\longrightarrow\begin{pmatrix}1&2&3\\0&1&2\\0&0&1\end{pmatrix}.
+\end{aligned}\]
 行列式は変わらないので命題\ref{triangdet}により答は $1$ である．\end{sol}
 \subsection*{余因子展開}
 \begin{df} 行列 $A$ の第 $i$ 行と第 $j$ 列を除いた行列を $A_{ij}$ とする．$C_{ij}=(-1)^{i+j}\det A_{ij}$ を $(i,j)$ 余因子という．$0$ 次行列の行列式は $1$ と約束する．\end{df}
