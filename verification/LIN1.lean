@@ -3,7 +3,7 @@ import Mathlib
 set_option autoImplicit false
 namespace Tokuron.LIN1
 
--- LIN1-018: expanded verification candidates.
+-- LIN1-019: expanded verification candidates.
 section Field
 variable {K : Type*} [Field K]
 
@@ -750,6 +750,64 @@ theorem singular_parallelepiped_volume_zero (A : Matrix n n ℝ)
 
 end FullVolume
 
+
+section MaximalMinor
+variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
+
+-- Extract an independent subfamily whose cardinality is the dimension of the span.
+theorem independent_subfamily_of_span_dim {ι : Type*} [Fintype ι] (v : ι → V) :
+    ∃ a : Fin (Module.finrank K (Submodule.span K (Set.range v))) → ι,
+      Function.Injective a ∧ LinearIndependent K (v ∘ a) := by
+  classical
+  obtain ⟨κ, a, ha, hsp, hli⟩ := exists_linearIndependent' K v
+  letI : Fintype κ := Fintype.ofInjective a ha
+  have hc : Module.finrank K (Submodule.span K (Set.range v)) = Fintype.card κ := by
+    rw [← hsp]
+    exact finrank_span_eq_card hli
+  let e : Fin (Module.finrank K (Submodule.span K (Set.range v))) ≃ κ :=
+    Fintype.equivOfCardEq (by simpa using hc)
+  exact ⟨a ∘ e, ha.comp e.injective, hli.comp e e.injective⟩
+
+end MaximalMinor
+
+section MatrixMaximalMinor
+variable {K : Type*} [Field K]
+variable {m n : Type*} [Fintype m] [Fintype n]
+
+theorem exists_nonzero_minor_of_rank (A : Matrix m n K) :
+    ∃ (r : Fin A.rank → m) (c : Fin A.rank → n),
+      Function.Injective r ∧ Function.Injective c ∧ (A.submatrix r c).det ≠ 0 := by
+  classical
+  have hr := independent_subfamily_of_span_dim (K := K) A.row
+  rw [Matrix.finrank_span_range_row] at hr
+  obtain ⟨r, hir, hrows⟩ := hr
+  let B : Matrix (Fin A.rank) n K := A.submatrix r id
+  have hb : LinearIndependent K B.row := by
+    exact hrows
+  have hbr : B.rank = A.rank := by
+    simpa using hb.rank_matrix
+  have hc := independent_subfamily_of_span_dim (K := K) B.col
+  rw [Matrix.finrank_span_range_col, hbr] at hc
+  obtain ⟨c, hic, hcols⟩ := hc
+  have hC : LinearIndependent K (A.submatrix r c).col := by
+    exact hcols
+  refine ⟨r, c, hir, hic, ?_⟩
+  rw [← Matrix.separatingRight_iff_det_ne_zero,
+    Matrix.separatingRight_iff_mulVec_injective, Matrix.mulVec_injective_iff]
+  exact hC
+
+end MatrixMaximalMinor
+
+section EchelonRank
+variable {K : Type*} [Field K]
+
+theorem echelon_pivot_count {m n : ℕ} (A : Matrix (Fin m) (Fin n) K)
+    (p : Fin m → WithTop (Fin n)) (h : A.IsPivotedBy p) :
+    A.rank = (Finset.univ.filter (fun i => p i ≠ ⊤)).card := by
+  exact h.rank_eq
+
+end EchelonRank
+
 #print axioms scalar_laws
 #print axioms matrix_assoc
 #print axioms matrix_distrib
@@ -858,5 +916,9 @@ end FullVolume
 #print axioms parallelepiped_volume
 #print axioms singular_parallelepiped_volume_zero
 
-#eval IO.println "END LIN1-018"
+#print axioms independent_subfamily_of_span_dim
+#print axioms exists_nonzero_minor_of_rank
+#print axioms echelon_pivot_count
+
+#eval IO.println "END LIN1-019"
 end Tokuron.LIN1
