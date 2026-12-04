@@ -3,7 +3,7 @@ import Mathlib
 set_option autoImplicit false
 namespace Tokuron.LIN1
 
--- LIN1-011: expanded verification candidates.
+-- LIN1-012: expanded verification candidates.
 section Field
 variable {K : Type*} [Field K]
 
@@ -417,6 +417,116 @@ theorem cramer_adjugate_solution (A : Matrix n n K) (x b : n → K)
 
 end FurtherDeterminant
 
+
+section BasisExchange
+variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
+
+-- Extension inside a prescribed generating set, including the zero space.
+theorem basis_extension_inside_span (s t : Set V)
+    (hs : LinearIndepOn K id s) (hst : s ⊆ t)
+    (ht : Submodule.span K t = ⊤) :
+    ∃ (u : Set V) (b : Module.Basis u K V),
+      s ⊆ Set.range b ∧ Set.range b ⊆ t := by
+  let ht' : (⊤ : Submodule K V) ≤ Submodule.span K t := ht.ge
+  exact ⟨hs.extend hst, Module.Basis.extendLe hs hst ht',
+    Module.Basis.subset_extendLe hs hst ht',
+    Module.Basis.extendLe_subset hs hst ht'⟩
+
+-- A basis containing the independent set and using only the original generators
+-- for any new vectors.
+theorem exchange_basis_from_generators (s t : Set V)
+    (hs : LinearIndepOn K id s) (ht : Submodule.span K t = ⊤) :
+    ∃ (u : Set V) (b : Module.Basis u K V),
+      s ⊆ Set.range b ∧ Set.range b ⊆ s ∪ t := by
+  apply basis_extension_inside_span s (s ∪ t) hs Set.subset_union_left
+  rw [Submodule.span_union, ht, sup_top_eq]
+
+end BasisExchange
+
+section MoreRank
+variable {K : Type*} [Field K]
+
+theorem row_column_rank {m n : Type*} [Fintype m] [Fintype n]
+    (A : Matrix m n K) : A.transpose.rank = A.rank := by
+  exact Matrix.rank_transpose A
+
+theorem nonzero_minor_rank_lower_bound {m n : Type*} [Fintype m] [Fintype n]
+    {k : ℕ} (A : Matrix m n K) (r : Fin k → m) (c : Fin k → n)
+    (h : (A.submatrix r c).det ≠ 0) : k ≤ A.rank := by
+  have hu : IsUnit (A.submatrix r c) :=
+    (nonzero_det_iff_unit (A.submatrix r c)).mp h
+  have hr := Matrix.rank_of_isUnit (A.submatrix r c) hu
+  have hb := Matrix.rank_submatrix_le A r c
+  rw [hr, Fintype.card_fin] at hb
+  exact hb
+
+end MoreRank
+
+section CofactorAndCramer
+variable {K : Type*} [Field K]
+
+theorem row_cofactor_expansion {n : ℕ}
+    (A : Matrix (Fin (n+1)) (Fin (n+1)) K) (i : Fin (n+1)) :
+    A.det = ∑ j : Fin (n+1), (-1 : K) ^ (i.val + j.val) *
+      A i j * (A.submatrix i.succAbove j.succAbove).det := by
+  exact Matrix.det_succ_row A i
+
+theorem column_cofactor_expansion {n : ℕ}
+    (A : Matrix (Fin (n+1)) (Fin (n+1)) K) (j : Fin (n+1)) :
+    A.det = ∑ i : Fin (n+1), (-1 : K) ^ (i.val + j.val) *
+      A i j * (A.submatrix i.succAbove j.succAbove).det := by
+  exact Matrix.det_succ_column A j
+
+variable {n : Type*} [Fintype n] [DecidableEq n]
+
+theorem det_column_add (A : Matrix n n K) (j : n) (u v : n → K) :
+    (A.updateCol j (u+v)).det =
+      (A.updateCol j u).det + (A.updateCol j v).det :=
+  Matrix.det_updateCol_add A j u v
+
+theorem det_column_scale (A : Matrix n n K) (j : n) (a : K) (u : n → K) :
+    (A.updateCol j (a • u)).det = a * (A.updateCol j u).det :=
+  Matrix.det_updateCol_smul A j a u
+
+theorem det_repeated_columns (A : Matrix n n K) (i j : n)
+    (hij : i ≠ j) (h : ∀ k, A k i = A k j) : A.det = 0 :=
+  Matrix.det_zero_of_column_eq hij h
+
+theorem cramer_column_formula (A : Matrix n n K) (x b : n → K)
+    (hd : A.det ≠ 0) (h : A.mulVec x = b) (i : n) :
+    x i = (A.updateCol i b).det / A.det := by
+  have hh := cramer_adjugate_solution A x b h
+  have hc : (A.updateCol i b).det = A.det * x i := by
+    have hvec : A.cramer b = A.det • x := by
+      rw [Matrix.cramer_eq_adjugate_mulVec, hh]
+    have hi := congrFun hvec i
+    simpa only [Matrix.cramer_apply, Pi.smul_apply, smul_eq_mul] using hi
+  rw [hc, mul_comm]
+  exact (mul_div_cancel_right₀ (x i) hd).symm
+
+end CofactorAndCramer
+
+section GramSchmidt
+variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+
+theorem gram_schmidt_orthogonal {n : ℕ} (v : Fin n → V) :
+    Pairwise (fun i j => @inner ℝ V _
+      (InnerProductSpace.gramSchmidt ℝ v i)
+      (InnerProductSpace.gramSchmidt ℝ v j) = 0) := by
+  exact InnerProductSpace.gramSchmidt_pairwise_orthogonal ℝ v
+
+theorem gram_schmidt_nonzero {n : ℕ} (v : Fin n → V)
+    (hv : LinearIndependent ℝ v) (i : Fin n) :
+    InnerProductSpace.gramSchmidt ℝ v i ≠ 0 := by
+  exact InnerProductSpace.gramSchmidt_ne_zero i hv
+
+theorem gram_schmidt_prefix_span {n : ℕ} (v : Fin n → V) (i : Fin n) :
+    Submodule.span ℝ (InnerProductSpace.gramSchmidt ℝ v '' Set.Iic i) =
+      Submodule.span ℝ (v '' Set.Iic i) := by
+  exact InnerProductSpace.span_gramSchmidt_Iic ℝ v i
+
+end GramSchmidt
+
 #print axioms scalar_laws
 #print axioms matrix_assoc
 #print axioms matrix_distrib
@@ -481,5 +591,19 @@ end FurtherDeterminant
 #print axioms det_inverse_formula
 #print axioms cramer_adjugate_solution
 
-#eval IO.println "END LIN1-011"
+#print axioms basis_extension_inside_span
+#print axioms exchange_basis_from_generators
+#print axioms row_column_rank
+#print axioms nonzero_minor_rank_lower_bound
+#print axioms row_cofactor_expansion
+#print axioms column_cofactor_expansion
+#print axioms det_column_add
+#print axioms det_column_scale
+#print axioms det_repeated_columns
+#print axioms cramer_column_formula
+#print axioms gram_schmidt_orthogonal
+#print axioms gram_schmidt_nonzero
+#print axioms gram_schmidt_prefix_span
+
+#eval IO.println "END LIN1-012"
 end Tokuron.LIN1
