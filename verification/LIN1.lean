@@ -3,7 +3,7 @@ import Mathlib
 set_option autoImplicit false
 namespace Tokuron.LIN1
 
--- LIN1-010: expanded verification candidates.
+-- LIN1-011: expanded verification candidates.
 section Field
 variable {K : Type*} [Field K]
 
@@ -331,7 +331,7 @@ theorem vector_smul_zero_iff (a : K) (v : V) :
 theorem spanning_card_bound {ι : Type*} [Fintype ι] [FiniteDimensional K V]
     (w : ι → V) (hw : Submodule.span K (Set.range w) = ⊤) :
     Module.finrank K V ≤ Fintype.card ι := by
-  exact?
+  exact finrank_le_of_span_eq_top hw
 
 theorem exchange_card_bound {ι κ : Type*} [Fintype ι] [Fintype κ]
     [FiniteDimensional K V] (v : ι → V) (w : κ → V)
@@ -346,7 +346,7 @@ theorem basis_card_equality {ι κ : Type*} [Fintype ι] [Fintype κ]
 
 theorem subspace_equal_of_same_dim [FiniteDimensional K V] (U : Submodule K V)
     (h : Module.finrank K U = Module.finrank K V) : U = ⊤ := by
-  exact?
+  exact Submodule.eq_top_of_finrank_eq h
 
 theorem map_finite_sum {ι : Type*} (s : Finset ι) (v : ι → V)
     (T : V →ₗ[K] W) : T (∑ i ∈ s, v i) = ∑ i ∈ s, T (v i) := by
@@ -374,6 +374,7 @@ theorem rectangular_row_operation (E : Matrix m m K) (A : Matrix m n K)
   · intro h
     rw [h]
 
+omit [Field K] in
 theorem swap_equations (a b c d : K) :
     (a = b ∧ c = d) ↔ (c = d ∧ a = b) := and_comm
 
@@ -411,8 +412,8 @@ theorem det_inverse_formula (A B : Matrix n n K) (h : A*B=1) :
 theorem cramer_adjugate_solution (A : Matrix n n K) (x b : n → K)
     (h : A.mulVec x = b) :
     A.adjugate.mulVec b = A.det • x := by
-  rw [← h, Matrix.mulVec_mulVec, Matrix.adjugate_mul]
-  simp
+  rw [← h, Matrix.mulVec_mulVec, Matrix.adjugate_mul,
+    Matrix.smul_mulVec, Matrix.one_mulVec]
 
 end FurtherDeterminant
 
@@ -480,5 +481,5 @@ end FurtherDeterminant
 #print axioms det_inverse_formula
 #print axioms cramer_adjugate_solution
 
-#eval IO.println "END LIN1-010"
+#eval IO.println "END LIN1-011"
 end Tokuron.LIN1
