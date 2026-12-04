@@ -1,6 +1,6 @@
 import Mathlib
 
--- Audit revision CAL1-003. Unresolved proofs are explicit failures.
+-- Audit revision CAL1-004. Unresolved proofs are explicit failures.
 
 set_option autoImplicit false
 set_option maxHeartbeats 150000
@@ -484,7 +484,68 @@ theorem CAL1_T_8_7 (f g : ℝ → ℝ) (I : Set ℝ)
     (hm : StrictMonoOn f I ∨ StrictAntiOn f I)
     (hg : ∀ x ∈ I, g (f x) = x) :
     ContinuousOn g (f '' I) := by
-  fail "UNRESOLVED: substantive proof still required"
+  classical
+  rintro _ ⟨x,hx,rfl⟩
+  apply Metric.continuousWithinAt_iff.mpr
+  intro ε he
+  let dl := if x-ε ∈ I then |f (x-ε)-f x| else 1
+  let dr := if x+ε ∈ I then |f (x+ε)-f x| else 1
+  have hne (y : ℝ) (hy : y∈I) (h : y≠x) : f y≠f x := by
+    intro hh
+    apply h
+    calc
+      y = g (f y) := (hg y hy).symm
+      _ = g (f x) := congrArg g hh
+      _ = x := hg x hx
+  have hdl : 0 < dl := by
+    dsimp [dl]
+    split_ifs with h
+    · exact abs_pos.mpr (sub_ne_zero.mpr (hne _ h (by linarith)))
+    · norm_num
+  have hdr : 0 < dr := by
+    dsimp [dr]
+    split_ifs with h
+    · exact abs_pos.mpr (sub_ne_zero.mpr (hne _ h (by linarith)))
+    · norm_num
+  refine ⟨min dl dr,lt_min hdl hdr,?_⟩
+  rintro _ ⟨z,hz,rfl⟩ hd
+  rw [Real.dist_eq,hg z hz,hg x hx,abs_lt]
+  rw [Real.dist_eq] at hd
+  have hl : |f z-f x| < dl := hd.trans_le (min_le_left _ _)
+  have hr : |f z-f x| < dr := hd.trans_le (min_le_right _ _)
+  constructor
+  · by_contra! hh
+    have hh' : z ≤ x-ε := by linarith
+    have hleft : x-ε ∈ I := hi.out hz hx ⟨hh',by linarith⟩
+    dsimp [dl] at hl
+    rw [if_pos hleft] at hl
+    rcases hm with hm|hm
+    · have h₁ := hm.monotoneOn hz hleft hh'
+      have h₂ := hm hleft hx (by linarith : x-ε<x)
+      rw [abs_of_nonpos (by linarith : f z-f x≤0),
+          abs_of_nonpos (by linarith : f (x-ε)-f x≤0)] at hl
+      linarith
+    · have h₁ := hm.antitoneOn hz hleft hh'
+      have h₂ := hm hleft hx (by linarith : x-ε<x)
+      rw [abs_of_nonneg (by linarith : 0≤f z-f x),
+          abs_of_nonneg (by linarith : 0≤f (x-ε)-f x)] at hl
+      linarith
+  · by_contra! hh
+    have hh' : x+ε ≤ z := by linarith
+    have hright : x+ε ∈ I := hi.out hx hz ⟨by linarith,hh'⟩
+    dsimp [dr] at hr
+    rw [if_pos hright] at hr
+    rcases hm with hm|hm
+    · have h₁ := hm.monotoneOn hright hz hh'
+      have h₂ := hm hx hright (by linarith : x<x+ε)
+      rw [abs_of_nonneg (by linarith : 0≤f z-f x),
+          abs_of_nonneg (by linarith : 0≤f (x+ε)-f x)] at hr
+      linarith
+    · have h₁ := hm.antitoneOn hright hz hh'
+      have h₂ := hm hx hright (by linarith : x<x+ε)
+      rw [abs_of_nonpos (by linarith : f z-f x≤0),
+          abs_of_nonpos (by linarith : f (x+ε)-f x≤0)] at hr
+      linarith
 #print axioms CAL1_T_8_7
 
 #eval IO.println "CHECK CAL1_P_8_9"
@@ -616,7 +677,31 @@ theorem CAL1_P_11_2 (f : ℝ → ℝ) (a A : ℝ) :
     HasDerivAt f A a ↔
       ∃ η : ℝ → ℝ, Tendsto η (𝓝[≠] (0:ℝ)) (𝓝 0) ∧
         (∀ᶠ h in 𝓝 (0:ℝ), f (a+h)=f a+A*h+h*η h) := by
-  fail "UNRESOLVED: substantive proof still required"
+  rw [hasDerivAt_iff_tendsto_slope_zero]
+  constructor
+  · intro h
+    let η : ℝ → ℝ := fun t => t⁻¹ * (f (a+t)-f a)-A
+    have hq : Tendsto (fun t : ℝ => t⁻¹ * (f (a+t)-f a)) (𝓝[≠] 0) (𝓝 A) := by
+      simpa only [smul_eq_mul] using h
+    have hη : Tendsto η (𝓝[≠] 0) (𝓝 0) := by
+      simpa [η] using hq.sub (tendsto_const_nhds (x := A))
+    refine ⟨η,hη,Eventually.of_forall ?_⟩
+    intro t
+    by_cases ht : t=0
+    · simp [ht]
+    · dsimp [η]
+      field_simp [ht]
+      <;> ring
+  · rintro ⟨η,hη,heq⟩
+    have hA : Tendsto (fun t : ℝ => A+η t) (𝓝[≠] 0) (𝓝 A) := by
+      simpa using (tendsto_const_nhds (x := A)).add hη
+    apply hA.congr'
+    filter_upwards [heq.filter_mono nhdsWithin_le_nhds,
+      self_mem_nhdsWithin (a := (0:ℝ)) (s := ({0}ᶜ : Set ℝ))] with t ht ht'
+    have hn : t≠0 := by simpa using ht'
+    rw [ht,smul_eq_mul]
+    field_simp [hn]
+    <;> ring
 #print axioms CAL1_P_11_2
 
 #eval IO.println "CHECK CAL1_C_11_3"
@@ -650,7 +735,36 @@ theorem CAL1_T_11_7 (f g : ℝ → ℝ) (I : Set ℝ) (a A : ℝ)
     (hinv : ∀ x ∈ I, g (f x) = x)
     (hd : HasDerivAt f A a) (hA : A ≠ 0) :
     HasDerivAt g (1/A) (f a) := by
-  fail "UNRESOLVED: substantive proof still required"
+  have hga : g (f a)=a := hinv a ha
+  have hgc : ContinuousOn g (f '' I) := CAL1_T_8_7 f g I hi hf hm hinv
+  obtain ⟨r,hr,hrI⟩ := Metric.mem_nhds_iff.mp (ho.mem_nhds ha)
+  have hl : a-r/2 ∈ I := hrI (by
+    rw [Metric.mem_ball,Real.dist_eq]
+    rw [show a-r/2-a = -(r/2) by ring, abs_neg,abs_of_pos (by linarith : 0<r/2)]
+    linarith)
+  have hu : a+r/2 ∈ I := hrI (by
+    rw [Metric.mem_ball,Real.dist_eq]
+    rw [show a+r/2-a = r/2 by ring,abs_of_pos (by linarith : 0<r/2)]
+    linarith)
+  have himage : OrdConnected (f '' I) := (CAL1_C_9_3 f I hi hf).1
+  have hn : f '' I ∈ 𝓝 (f a) := by
+    rcases hm with hm|hm
+    · have h₁ := hm hl ha (by linarith : a-r/2<a)
+      have h₂ := hm ha hu (by linarith : a<a+r/2)
+      exact mem_of_superset (isOpen_Ioo.mem_nhds ⟨h₁,h₂⟩)
+        (fun _ ht => himage.out (mem_image_of_mem f hl) (mem_image_of_mem f hu) ⟨ht.1.le,ht.2.le⟩)
+    · have h₁ := hm hl ha (by linarith : a-r/2<a)
+      have h₂ := hm ha hu (by linarith : a<a+r/2)
+      exact mem_of_superset (isOpen_Ioo.mem_nhds ⟨h₂,h₁⟩)
+        (fun _ ht => himage.out (mem_image_of_mem f hu) (mem_image_of_mem f hl) ⟨ht.1.le,ht.2.le⟩)
+  have hgat : ContinuousAt g (f a) :=
+    (hgc _ (mem_image_of_mem f ha)).continuousAt hn
+  have hfg : ∀ᶠ y in 𝓝 (f a), f (g y)=y := by
+    filter_upwards [hn] with y hy
+    obtain ⟨z,hz,rfl⟩ := hy
+    rw [hinv z hz]
+  have hd' : HasDerivAt f A (g (f a)) := by rw [hga]; exact hd
+  simpa only [one_div] using HasDerivAt.of_local_left_inverse hgat hd' hA hfg
 #print axioms CAL1_T_11_7
 
 #eval IO.println "CHECK CAL1_P_11_12"
@@ -742,7 +856,15 @@ theorem CAL1_T_13_2 (f : ℝ → ℝ) (I : Set ℝ)
     (a b ell : ℝ) (ha : a ∈ I) (hb : b ∈ I) (hab : a < b)
     (hell : ell ∈ uIcc (deriv f a) (deriv f b)) :
     ∃ c ∈ Icc a b, deriv f c = ell := by
-  fail "UNRESOLVED: substantive proof still required"
+  have hsub : Icc a b ⊆ I := hi.out ha hb
+  have hder : ∀ x∈Icc a b, DifferentiableAt ℝ f x := by
+    intro x hx
+    exact (hd x (hsub hx)).differentiableAt (ho.mem_nhds (hsub hx))
+  have himage : OrdConnected (deriv f '' Icc a b) :=
+    (ordConnected_Icc : OrdConnected (Icc a b)).image_deriv hder
+  exact himage.uIcc_subset
+    (mem_image_of_mem (deriv f) (show a∈Icc a b from ⟨le_rfl,hab.le⟩))
+    (mem_image_of_mem (deriv f) (show b∈Icc a b from ⟨hab.le,le_rfl⟩)) hell
 #print axioms CAL1_T_13_2
 
 #eval IO.println "CHECK CAL1_C_13_3"
@@ -750,7 +872,88 @@ theorem CAL1_C_13_3 (f : ℝ → ℝ) (I : Set ℝ) (hi : OrdConnected I)
     (ho : IsOpen I) (hd : DifferentiableOn ℝ f I) (a L R : ℝ) (ha : a ∈ I)
     (hl : Tendsto (deriv f) (𝓝[Iio a] a) (𝓝 L))
     (hr : Tendsto (deriv f) (𝓝[Ioi a] a) (𝓝 R)) : L = R := by
-  fail "UNRESOLVED: substantive proof still required"
+  by_contra hne
+  have hgap : min L R < max L R := by
+    rcases lt_or_gt_of_ne hne with h|h
+    · simpa [min_eq_left h.le,max_eq_right h.le] using h
+    · simpa [min_eq_right h.le,max_eq_left h.le] using h
+  obtain ⟨m,hm₁,hm₂⟩ := exists_between hgap
+  obtain ⟨k,hk₁,hk₂⟩ := exists_between hm₁
+  let ell := if m=deriv f a then k else m
+  have he₁ : min L R < ell := by
+    dsimp [ell]; split_ifs <;> linarith
+  have he₂ : ell < max L R := by
+    dsimp [ell]; split_ifs <;> linarith
+  have hena : ell≠deriv f a := by
+    dsimp [ell]; split_ifs with h
+    · linarith
+    · exact h
+  have heL : ell≠L := by
+    rcases le_total L R with h|h
+    · rw [min_eq_left h] at he₁; linarith
+    · rw [max_eq_left h] at he₂; linarith
+  have heR : ell≠R := by
+    rcases le_total L R with h|h
+    · rw [max_eq_right h] at he₂; linarith
+    · rw [min_eq_right h] at he₁; linarith
+  obtain ⟨dl,hdl,hl'⟩ := Metric.tendsto_nhdsWithin_nhds.mp hl |ell-L|
+    (abs_pos.mpr (sub_ne_zero.mpr heL))
+  obtain ⟨dr,hdr,hr'⟩ := Metric.tendsto_nhdsWithin_nhds.mp hr |ell-R|
+    (abs_pos.mpr (sub_ne_zero.mpr heR))
+  obtain ⟨d,hdpos,hdI⟩ := Metric.mem_nhds_iff.mp (ho.mem_nhds ha)
+  let r := min (min dl dr) d / 2
+  have hrpos : 0<r := div_pos (lt_min (lt_min hdl hdr) hdpos) (by norm_num)
+  have hrl : r<dl := by
+    have := min_le_left (min dl dr) d
+    have := min_le_left dl dr
+    dsimp [r]; linarith
+  have hrr : r<dr := by
+    have := min_le_left (min dl dr) d
+    have := min_le_right dl dr
+    dsimp [r]; linarith
+  have hrd : r<d := by
+    have := min_le_right (min dl dr) d
+    dsimp [r]; linarith
+  have hdist (x : ℝ) (hx : x∈Icc (a-r) (a+r)) : dist x a ≤ r := by
+    rw [Real.dist_eq,abs_le]
+    exact ⟨by linarith [hx.1],by linarith [hx.2]⟩
+  have hmem (x : ℝ) (hx : x∈Icc (a-r) (a+r)) : x∈I :=
+    hdI (show x∈Metric.ball a d from (hdist x hx).trans_lt hrd)
+  have hleft (x : ℝ) (hx : x∈Icc (a-r) (a+r)) (hxa : x<a) :
+      |deriv f x-L| < |ell-L| := by
+    simpa only [Real.dist_eq] using hl' (show x∈Iio a from hxa) ((hdist x hx).trans_lt hrl)
+  have hright (x : ℝ) (hx : x∈Icc (a-r) (a+r)) (hxa : a<x) :
+      |deriv f x-R| < |ell-R| := by
+    simpa only [Real.dist_eq] using hr' (show x∈Ioi a from hxa) ((hdist x hx).trans_lt hrr)
+  have hxl : a-r∈Icc (a-r) (a+r) := ⟨le_rfl,by linarith⟩
+  have hxr : a+r∈Icc (a-r) (a+r) := ⟨by linarith,le_rfl⟩
+  have hell : ell∈uIcc (deriv f (a-r)) (deriv f (a+r)) := by
+    have h₁ := hleft _ hxl (by linarith)
+    have h₂ := hright _ hxr (by linarith)
+    rcases lt_or_gt_of_ne hne with h|h
+    · rw [min_eq_left h.le] at he₁
+      rw [max_eq_right h.le] at he₂
+      rw [abs_of_pos (sub_pos.mpr he₁),abs_lt] at h₁
+      rw [abs_of_neg (sub_neg.mpr he₂),abs_lt] at h₂
+      rw [uIcc_of_le (by linarith [h₁.2,h₂.1])]
+      exact ⟨by linarith [h₁.2],by linarith [h₂.1]⟩
+    · rw [min_eq_right h.le] at he₁
+      rw [max_eq_left h.le] at he₂
+      rw [abs_of_neg (sub_neg.mpr he₂),abs_lt] at h₁
+      rw [abs_of_pos (sub_pos.mpr he₁),abs_lt] at h₂
+      rw [uIcc_of_ge (by linarith [h₁.1,h₂.2])]
+      exact ⟨by linarith [h₂.2],by linarith [h₁.1]⟩
+  obtain ⟨c,hc,hce⟩ := CAL1_T_13_2 f I hi ho hd (a-r) (a+r) ell
+    (hmem _ hxl) (hmem _ hxr) (by linarith) hell
+  rcases lt_trichotomy c a with h|h|h
+  · have hh := hleft c hc h
+    rw [hce] at hh
+    exact (lt_irrefl _) hh
+  · subst c
+    exact hena hce.symm
+  · have hh := hright c hc h
+    rw [hce] at hh
+    exact (lt_irrefl _) hh
 #print axioms CAL1_C_13_3
 
 #eval IO.println "CHECK CAL1_T_13_4"
@@ -763,7 +966,26 @@ theorem CAL1_T_13_4 (f g : ℝ → ℝ) (a L δ : ℝ) (hδ : 0 < δ)
     (hgn : ∀ x ∈ Ioo (a-δ) (a+δ), x ≠ a → deriv g x ≠ 0)
     (hlim : Tendsto (fun x => deriv f x / deriv g x) (𝓝[≠] a) (𝓝 L)) :
     Tendsto (fun x => f x / g x) (𝓝[≠] a) (𝓝 L) := by
-  fail "UNRESOLVED: substantive proof still required"
+  have ha : a ∈ Ioo (a-δ) (a+δ) := ⟨by linarith,by linarith⟩
+  have hn : Ioo (a-δ) (a+δ) ∈ 𝓝[≠] a :=
+    mem_nhdsWithin_of_mem_nhds (isOpen_Ioo.mem_nhds ha)
+  have hp : ({a}ᶜ : Set ℝ) ∈ 𝓝[≠] a := self_mem_nhdsWithin
+  have hff : ∀ᶠ x in 𝓝[≠] a, HasDerivAt f (deriv f x) x := by
+    filter_upwards [hn,hp] with x hx hxa
+    exact (hfd x hx (by simpa using hxa)).hasDerivAt
+  have hgg : ∀ᶠ x in 𝓝[≠] a, HasDerivAt g (deriv g x) x := by
+    filter_upwards [hn,hp] with x hx hxa
+    exact (hgd x hx (by simpa using hxa)).hasDerivAt
+  have hnon : ∀ᶠ x in 𝓝[≠] a, deriv g x ≠ 0 := by
+    filter_upwards [hn,hp] with x hx hxa
+    exact hgn x hx (by simpa using hxa)
+  have hfl : Tendsto f (𝓝[≠] a) (𝓝 0) := by
+    rw [← hf0]
+    exact ((hfc a ha).continuousAt (isOpen_Ioo.mem_nhds ha)).tendsto.mono_left nhdsWithin_le_nhds
+  have hgl : Tendsto g (𝓝[≠] a) (𝓝 0) := by
+    rw [← hg0]
+    exact ((hgc a ha).continuousAt (isOpen_Ioo.mem_nhds ha)).tendsto.mono_left nhdsWithin_le_nhds
+  exact HasDerivAt.lhopital_zero_nhdsNE hff hgg hnon hfl hgl hlim
 #print axioms CAL1_T_13_4
 
 noncomputable def TaylorPolynomial (f : ℝ → ℝ) (a x : ℝ) (n : ℕ) : ℝ :=
@@ -778,7 +1000,43 @@ theorem CAL1_T_14_2 (f : ℝ → ℝ) (I : Set ℝ) (a x : ℝ) (n : ℕ)
     ∃ ξ ∈ Ioo (min a x) (max a x),
       f x = TaylorPolynomial f a x n +
         iteratedDeriv (n+1) f ξ / ((n+1).factorial : ℝ) * (x-a)^(n+1) := by
-  fail "UNRESOLVED: substantive proof still required"
+  let J := uIcc a x
+  let K := uIoo a x
+  have hJI : J ⊆ I := hi.uIcc_subset ha hx
+  have hKJ : K ⊆ J := by
+    intro t ht
+    exact ⟨ht.1.le,ht.2.le⟩
+  have hu : UniqueDiffOn ℝ J := uniqueDiffOn_uIcc (Ne.symm hne)
+  have heq (k : ℕ) (hk : k≤n) (t : ℝ) (ht : t∈J) :
+      iteratedDerivWithin k f J t = iteratedDeriv k f t := by
+    have hct : ContDiffAt ℝ n f t := (hc t (hJI ht)).contDiffAt (ho.mem_nhds (hJI ht))
+    exact iteratedDerivWithin_eq_iteratedDeriv hu (hct.of_le (by exact_mod_cast hk)) ht
+  have hdiff : DifferentiableOn ℝ (iteratedDerivWithin n f J) K := by
+    intro t ht
+    apply (hd t (hJI (hKJ ht))).differentiableWithinAt.congr
+    · intro y hy
+      exact heq n le_rfl y (hKJ hy)
+    · exact heq n le_rfl t (hKJ ht)
+  obtain ⟨ξ,hξ,hTaylor⟩ := taylor_mean_remainder_lagrange (Ne.symm hne) (hc.mono hJI) hdiff
+  have hJnhds : J∈𝓝 ξ := mem_of_superset (isOpen_Ioo.mem_nhds hξ) hKJ
+  have hnext : iteratedDerivWithin (n+1) f J ξ = iteratedDeriv (n+1) f ξ := by
+    rw [iteratedDerivWithin_succ,iteratedDeriv_succ]
+    rw [derivWithin_congr (fun y hy => heq n le_rfl y hy) (heq n le_rfl ξ (hKJ hξ))]
+    exact derivWithin_of_mem_nhds hJnhds
+  have hpoly : taylorWithinEval f n J a x = TaylorPolynomial f a x n := by
+    rw [taylor_within_apply,TaylorPolynomial]
+    apply Finset.sum_congr rfl
+    intro k hk
+    rw [heq k (by have := Finset.mem_range.mp hk; omega) a (show a∈J from left_mem_uIcc)]
+    simp only [smul_eq_mul,div_eq_mul_inv]
+    ring
+  change f x - taylorWithinEval f n J a x =
+    iteratedDerivWithin (n+1) f J ξ * (x-a)^(n+1) / ((n+1).factorial:ℝ) at hTaylor
+  rw [hpoly,hnext] at hTaylor
+  refine ⟨ξ,hξ,?_⟩
+  rw [div_eq_mul_inv] at hTaylor ⊢
+  linarith [show iteratedDeriv (n+1) f ξ * (x-a)^(n+1) * ((n+1).factorial:ℝ)⁻¹ =
+    iteratedDeriv (n+1) f ξ * ((n+1).factorial:ℝ)⁻¹ * (x-a)^(n+1) by ring]
 #print axioms CAL1_T_14_2
 
 theorem TaylorErrorAlgebra (f T : ℝ → ℝ) (a x ξ M : ℝ) (n : ℕ)
@@ -853,5 +1111,5 @@ theorem CAL1_P_15_6 (e : ℕ → ℝ) (C : ℝ) (hc : 0<C)
   exact (le_div_iff₀ hc).2 (by simpa [mul_comm] using h n)
 #print axioms CAL1_P_15_6
 
-#eval IO.println "END CAL1-003"
+#eval IO.println "END CAL1-004"
 end Tokuron.CAL1
