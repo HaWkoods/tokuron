@@ -2,7 +2,9 @@ import Mathlib
 
 namespace Tokuron.SET
 
--- SET-002: coverage of all 54 numbered theorem/proposition/corollary blocks; see audit map.
+universe u v
+
+-- SET-003: coverage of all 54 numbered theorem/proposition/corollary blocks; see audit map.
 -- Types model a fixed universe of objects; Set α models subsets of α.
 -- ZFC axioms and the equivalence of choice principles need a separate audit.
 
@@ -514,6 +516,7 @@ theorem partition_recovered (D : Set (Set α)) (h : IsPartition D) :
         exact hu U ⟨hU,hx⟩ ▸ hy
       · intro hy
         exact ⟨T,hT.1,hy,hT.2⟩
+    change {y | partitionRelation D y x} ∈ D
     rw [he]
     exact hT.1
   · intro hs
@@ -715,11 +718,13 @@ theorem embedding_laws :
   rintro ⟨e⟩ ⟨f⟩
   exact ⟨e.trans f⟩
 
-theorem schroeder_bernstein (f : α → β) (g : β → α)
+theorem schroeder_bernstein {A : Type u} {B : Type v}
+    (f : A → B) (g : B → A)
     (hf : Function.Injective f) (hg : Function.Injective g) :
-    Nonempty (α ≃ β) := by
-  have h := le_antisymm (Cardinal.mk_le_of_injective hf) (Cardinal.mk_le_of_injective hg)
-  exact?
+    Nonempty (A ≃ B) := by
+  exact Cardinal.lift_mk_eq'.mp (le_antisymm
+    (Cardinal.lift_mk_le_lift_mk_of_injective hf)
+    (Cardinal.lift_mk_le_lift_mk_of_injective hg))
 
 theorem finite_subset (A B : Set α) (h : B.Finite) (hs : A ⊆ B) :
     A.Finite := h.subset hs
@@ -746,18 +751,19 @@ theorem countable_finite_or_denumerable :
   classical
   constructor
   · intro h
-    letI : Countable α := h
     by_cases hf : Finite α
     · exact Or.inl hf
     · right
-      haveI : Infinite α := not_finite_iff_infinite.mp hf
-      exact schroeder_bernstein (Classical.choose ((countable_injection α).mp h))
-        (Infinite.natEmbedding α) (Classical.choose_spec ((countable_injection α).mp h))
+      have : Infinite α := not_finite_iff_infinite.mp hf
+      obtain ⟨f,hf'⟩ := (countable_injection α).mp h
+      exact schroeder_bernstein f (Infinite.natEmbedding α) hf'
         (Infinite.natEmbedding α).injective
-  · rintro (h | ⟨e⟩)
-    · letI : Finite α := h
+  · intro h
+    rcases h with h | h
+    · let : Finite α := h
       infer_instance
-    · exact (countable_injection α).mpr ⟨e,e.injective⟩
+    · obtain ⟨e⟩ := h
+      exact (countable_injection α).mpr ⟨e,e.injective⟩
 
 theorem nat_product_denumerable : Nonempty ((ℕ × ℕ) ≃ ℕ) := by
   exact schroeder_bernstein (Classical.choose ((countable_injection (ℕ × ℕ)).mp countable_nat_product))
@@ -765,10 +771,10 @@ theorem nat_product_denumerable : Nonempty ((ℕ × ℕ) ≃ ℕ) := by
     (fun a b h => congrArg Prod.fst h)
 
 theorem int_denumerable : Nonempty (ℤ ≃ ℕ) := by
-  exact (countable_finite_or_denumerable.mp countable_int).resolve_left (not_finite ℤ)
+  exact (countable_finite_or_denumerable.mp countable_int).resolve_left (not_finite_iff_infinite.mpr (inferInstance : Infinite ℤ))
 
 theorem rat_denumerable : Nonempty (ℚ ≃ ℕ) := by
-  exact (countable_finite_or_denumerable.mp countable_rat).resolve_left (not_finite ℚ)
+  exact (countable_finite_or_denumerable.mp countable_rat).resolve_left (not_finite_iff_infinite.mpr (inferInstance : Infinite ℚ))
 
 theorem countable_product [Countable α] [Countable β] : Countable (α × β) := inferInstance
 
@@ -785,7 +791,8 @@ theorem specified_countable_union (A : ℕ → Set α) (f : ∀ n, ℕ → α)
   · rw [← h n hn]
     exact Set.countable_range _
   · have he : A n = ∅ := by
-      simpa [Set.nonempty_iff_ne_empty] using hn
+      by_contra hne
+      exact hn (Set.ne_empty_iff_nonempty.mp hne)
     rw [he]
     exact Set.countable_empty
 
@@ -809,32 +816,32 @@ theorem infinite_iff_proper_equinumerous_subset :
   classical
   constructor
   · intro h
-    letI : Infinite α := h
+    let : Infinite α := h
     let e := Infinite.natEmbedding α
     let f : α → α := fun x => if hx : x ∈ Set.range e then
       e (Classical.choose hx + 1) else x
     have hf : Function.Injective f := by
       intro x y he
       by_cases hx : x ∈ Set.range e <;> by_cases hy : y ∈ Set.range e
-      · simp only [f, dif_pos hx, dif_pos hy] at he
+      · simp only [f, dite_eq_left hx, dite_eq_left hy] at he
         have hxy := Nat.add_right_cancel (e.injective he)
         rw [← Classical.choose_spec hx, ← Classical.choose_spec hy, hxy]
-      · simp only [f,dif_pos hx,dif_neg hy] at he
+      · simp only [f,dite_eq_left hx,dite_eq_right hy] at he
         exact False.elim (hy ⟨_,he⟩)
-      · simp only [f,dif_neg hx,dif_pos hy] at he
+      · simp only [f,dite_eq_right hx,dite_eq_left hy] at he
         exact False.elim (hx ⟨_,he.symm⟩)
-      · simpa [f,hx,hy] using he
+      · simpa only [f,dite_eq_right hx,dite_eq_right hy] using he
     have hn : e 0 ∉ Set.range f := by
       rintro ⟨x,hx⟩
       by_cases h : x ∈ Set.range e
-      · have he := e.injective (show e (Classical.choose h + 1) = e 0 by simpa [f,h] using hx)
+      · have he := e.injective (show e (Classical.choose h + 1) = e 0 by simpa only [f,dite_eq_left h] using hx)
         omega
-      · exact h ⟨0,(show x = e 0 by simpa [f,h] using hx).symm⟩
+      · exact h ⟨0,(show x = e 0 by simpa only [f,dite_eq_right h] using hx).symm⟩
     refine ⟨Set.range f,fun h => hn (h.symm ▸ Set.mem_univ _),?_⟩
     exact ⟨Equiv.ofInjective f hf⟩
   · rintro ⟨S,hS,⟨e⟩⟩
     by_contra hn
-    haveI : Finite α := not_infinite_iff_finite.mp hn
+    have : Finite α := not_infinite_iff_finite.mp hn
     have hf : (Set.univ : Set α).Finite := Set.toFinite _
     have hs : S ⊂ (Set.univ : Set α) := lt_of_le_of_ne (Set.subset_univ _) hS
     have hlt := Cardinal.card_lt_card_of_right_finite hf hs
@@ -876,7 +883,7 @@ theorem choice_right_inverse_equiv : ChoiceU.{u} ↔ RightInverseU.{u} :=
 
 theorem wellordering_statement (α : Type u) :
     ∃ r : α → α → Prop, IsWellOrder α r := by
-  obtain ⟨r,hr,_⟩ := Ordinal.exists_ord_eq α
+  obtain ⟨r,hr,_⟩ := Cardinal.exists_ord_eq α
   exact ⟨r,hr⟩
 
 -- This establishes the equivalence of statements in ambient classical Lean,
@@ -922,6 +929,7 @@ theorem nat_sequence_cardinality : Cardinal.mk (ℕ → ℕ) = Cardinal.continuu
 end CompletionArithmetic
 
 section CompletionFilters
+open Filter
 variable {α : Type*}
 
 theorem filter_extension (F : Filter α) [NeBot F] :
@@ -949,9 +957,48 @@ theorem filter_dichotomy_ultrafilter (F : Filter α) [NeBot F]
   · intro hs hsc
     have he : (∅ : Set α) ∈ F := by
       simpa using Filter.inter_mem hs hsc
-    exact Filter.empty_notMem he
+    exact Filter.empty_notMem F he
 
 end CompletionFilters
+
+
+section RemainingCoverage
+variable {A : Type u}
+
+theorem finite_size_unique {m n : ℕ} (e : A ≃ Fin m) (f : A ≃ Fin n) :
+    m = n := by
+  exact le_antisymm
+    (finite_pigeonhole (e.symm.trans f) (e.symm.trans f).injective)
+    (finite_pigeonhole (f.symm.trans e) (f.symm.trans e).injective)
+
+theorem finite_indexed_union {ι : Type*} [Finite ι] (S : ι → Set A)
+    (h : ∀ i, (S i).Finite) : (⋃ i, S i).Finite := by
+  exact Set.finite_iUnion h
+
+theorem finite_indexed_product {ι : Type*} [Finite ι] (B : ι → Type*)
+    [∀ i, Finite (B i)] : Finite ((i : ι) → B i) := inferInstance
+
+theorem countable_union_general {ι : Type*} [Countable ι] (S : ι → Set A)
+    (h : ∀ i, (S i).Countable) : (⋃ i, S i).Countable :=
+  Set.countable_iUnion h
+
+-- The enumeration is given only for the nonempty members.
+theorem specified_countable_union_dependent (S : ℕ → Set A)
+    (f : ∀ n, (S n).Nonempty → ℕ → S n)
+    (h : ∀ n hn, Function.Surjective (f n hn)) :
+    (⋃ n, S n).Countable := by
+  classical
+  apply Set.countable_iUnion
+  intro n
+  by_cases hn : (S n).Nonempty
+  · exact (Set.countable_iff_exists_surjective hn).mpr ⟨f n hn,h n hn⟩
+  · have he : S n = ∅ := by
+      by_contra hne
+      exact hn (Set.ne_empty_iff_nonempty.mp hne)
+    rw [he]
+    exact Set.countable_empty
+
+end RemainingCoverage
 
 #print axioms double_negation
 #print axioms logic_demorgan_and
@@ -1076,5 +1123,11 @@ end CompletionFilters
 #print axioms ultrafilter_dichotomy
 #print axioms filter_dichotomy_ultrafilter
 
-#eval IO.println "END SET-002"
+#print axioms finite_size_unique
+#print axioms finite_indexed_union
+#print axioms finite_indexed_product
+#print axioms countable_union_general
+#print axioms specified_countable_union_dependent
+
+#eval IO.println "END SET-003"
 end Tokuron.SET
