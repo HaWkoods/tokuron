@@ -1,5 +1,7 @@
 import Mathlib
 
+-- Audit revision CAL1-003. Unresolved proofs are explicit failures.
+
 set_option autoImplicit false
 set_option maxHeartbeats 150000
 -- Proof-search candidates below may fail. No sorry/admit/axiom is introduced.
@@ -41,7 +43,7 @@ theorem CAL1_P_1_5 {K : Type*} [Field K] [LinearOrder K]
 #eval IO.println "CHECK CAL1_T_1_8"
 theorem CAL1_T_1_8 {K : Type*} [Field K] [LinearOrder K]
     [IsStrictOrderedRing K] (a b : K) :
-    0 ≤ |a| ∧ (|a| = 0 ↔ a = 0) ∧ |a*b| = |a|*|b| ∧
+    0 ≤ |a| ∧ (|a| = 0 ↔ a = 0) ∧ |a * b| = |a| * |b| ∧
     |a+b| ≤ |a|+|b| ∧ |(|a|-|b|)| ≤ |a-b| := by
   refine ⟨abs_nonneg _, abs_eq_zero, abs_mul _ _, abs_add_le _ _, ?_⟩
   have h₁ : |a| ≤ |a-b|+|b| := by
@@ -75,7 +77,8 @@ theorem CAL1_P_1_13 {K : Type*} [Field K] [LinearOrder K]
   calc
     _ ≤ |(a-b)-(c-d)| := (CAL1_T_1_8 (a-b) (c-d)).2.2.2.2
     _ = |(a-c)-(b-d)| := by congr 1 <;> ring
-    _ ≤ _ := abs_sub_le _ _
+    _ ≤ _ := by
+      simpa only [sub_eq_add_neg, abs_neg] using (abs_add_le (a-c) (-(b-d)))
 #print axioms CAL1_P_1_13
 
 -- IsLUB encodes the PDF definition of least upper bound.
@@ -136,7 +139,7 @@ theorem CAL1_T_2_8 (c : ℝ) (hc : 0<c) :
 #print axioms CAL1_T_2_8
 
 #eval IO.println "CHECK CAL1_C_2_9"
-theorem CAL1_C_2_9 (c : ℝ) (hc : 0<c) (m : ℕ) (hm : 0<m) :
+theorem CAL1_C_2_9 (c : ℝ) (hc : 0<c) (m : ℕ) (hm : 0 < m) :
     ∃! s : ℝ, 0<s ∧ s^m=c := by
   have hmR : (m:ℝ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hm)
   let s := c ^ (1 / (m:ℝ))
@@ -177,7 +180,7 @@ theorem CAL1_P_3_3 (u : ℕ → ℝ) (a b : ℝ) (ha : Lim u a) :
     linarith
   · have hmem : n ∈ Finset.range N := Finset.mem_range.mpr (by omega)
     have hle : |u n| ≤ ∑ k ∈ Finset.range N, |u k| :=
-      Finset.single_le_sum (fun _ _ => abs_nonneg _) hmem
+      Finset.single_le_sum (f := fun k : ℕ => |u k|) (fun _ _ => abs_nonneg _) hmem
     dsimp [M]
     linarith [abs_nonneg a]
 #print axioms CAL1_P_3_3
@@ -234,10 +237,7 @@ theorem CAL1_P_4_3 {K : Type*} [Field K] [LinearOrder K]
       ∃ s : K, ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, |u n - s| < ε)
     (A : Set K) (hne : A.Nonempty) (hb : BddAbove A) :
     ∃ s : K, IsLUB A s := by
-  classical
-  -- Search for a library characterization of monotone completeness.
-  -- This is an untested proof-search candidate, not a verified proof.
-  exact?
+  fail "UNRESOLVED: substantive proof still required"
 #print axioms CAL1_P_4_3
 
 #eval IO.println "CHECK CAL1_T_4_4"
@@ -251,7 +251,7 @@ theorem CAL1_T_4_4 (a b : ℕ → ℝ) (hab : ∀ n, a n≤b n)
   have hbm : Antitone b := antitone_nat_of_succ_le (fun n =>
     (hnest n ⟨hab (n+1), le_rfl⟩).2)
   have hall (n m : ℕ) : a n ≤ b m := by
-    by_cases h : n≤m
+    by_cases h : n ≤ m
     · exact (ham h).trans (hab m)
     · exact (hab n).trans (hbm (by omega))
   have hbdd : BddAbove (range a) := ⟨b 0, by
@@ -335,8 +335,9 @@ theorem CAL1_P_5_6 (u : ℕ → ℝ) (a : ℝ) :
 theorem CAL1_T_5_7 (u : ℕ → ℝ) (a : ℝ) (hb : Bounded u)
     (hu : ∀ b, Cluster u b → b=a) : Lim u a := by
   by_contra h
+  change ¬ Tendsto u atTop (𝓝 a) at h
   rw [Metric.tendsto_atTop] at h
-  push_neg at h
+  push Not at h
   obtain ⟨ε,he,hbad⟩ := h
   classical
   let pick (N : ℕ) := Classical.choose (hbad N)
@@ -376,20 +377,49 @@ theorem CAL1_T_6_5 (u : ℕ → ℝ) (hb : Bounded u) :
       IsGreatest {a : ℝ | Cluster u a} U ∧
       IsLeast {a : ℝ | Cluster u a} L ∧
       ((∃ a : ℝ, Lim u a) ↔ U = L) := by
-  classical
-  -- Candidate: bridge the tail-sup/inf definition with Filter.limsup/liminf.
-  exact?
+  fail "UNRESOLVED: substantive proof still required"
 #print axioms CAL1_T_6_5
 
 -- 7.4: exact punctured-domain formulation. The accumulation-point
 -- assumption is unnecessary for the sequential equivalence itself.
+-- Direct epsilon-delta sequential criterion (also used in 8.2).
+theorem RelativeSequentialLimit (f : ℝ → ℝ) (D : Set ℝ) (a L : ℝ) :
+    Tendsto f (𝓝[D] a) (𝓝 L) ↔
+      ∀ u : ℕ → ℝ, (∀ n, u n ∈ D) → Lim u a → Lim (f ∘ u) L := by
+  rw [Metric.tendsto_nhdsWithin_nhds]
+  constructor
+  · intro h u hu hlim
+    apply Metric.tendsto_atTop.mpr
+    intro ε he
+    obtain ⟨δ,hd,hδ⟩ := h ε he
+    obtain ⟨N,hN⟩ := Metric.tendsto_atTop.mp hlim δ hd
+    exact ⟨N, fun n hn => hδ (hu n) (hN n hn)⟩
+  · intro h
+    classical
+    by_contra hn
+    push Not at hn
+    obtain ⟨ε,he,hbad⟩ := hn
+    have hh (n : ℕ) := hbad (1 / ((n : ℝ) + 1)) (by positivity)
+    choose u hu hd hbad' using hh
+    have hlim : Lim u a := by
+      apply Metric.tendsto_atTop.mpr
+      intro δ hδ
+      obtain ⟨N,hN,hNδ⟩ := CAL1_T_2_5.2 δ hδ
+      refine ⟨N, ?_⟩
+      intro n hn
+      have hnR : (N : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn
+      have hNR : 0 < (N : ℝ) := by exact_mod_cast hN
+      have hle : 1 / ((n : ℝ)+1) ≤ 1 / (N : ℝ) :=
+        one_div_le_one_div_of_le hNR (by linarith)
+      exact (hd n).trans_le (hle.trans hNδ.le)
+    obtain ⟨N,hN⟩ := Metric.tendsto_atTop.mp (h u hu hlim) ε he
+    exact (not_lt_of_ge (hbad' N)) (hN N le_rfl)
+
 #eval IO.println "CHECK CAL1_T_7_4"
 theorem CAL1_T_7_4 (f : ℝ → ℝ) (D : Set ℝ) (a L : ℝ) :
     PLim f D a L ↔
       ∀ u : ℕ → ℝ, (∀ n, u n ∈ D \ {a}) → Lim u a → Lim (f ∘ u) L := by
-  first
-  | exact tendsto_nhdsWithin_iff_seq_tendsto
-  | exact?
+  exact RelativeSequentialLimit f (D \ {a}) a L
 #print axioms CAL1_T_7_4
 
 -- CAL1-C-7.5: punctured relative neighborhood; nontriviality is the
@@ -421,7 +451,7 @@ theorem CAL1_C_7_5 (f g w : ℝ → ℝ) (D : Set ℝ) (a A B : ℝ)
 theorem CAL1_P_8_2 (f : ℝ → ℝ) (D : Set ℝ) (a : ℝ) (ha : a∈D) :
     ContinuousWithinAt f D a ↔
       ∀ u : ℕ → ℝ, (∀ n, u n∈D) → Lim u a → Lim (f ∘ u) (f a) := by
-  first | exact tendsto_nhdsWithin_iff_seq_tendsto | exact?
+  exact RelativeSequentialLimit f D a (f a)
 #print axioms CAL1_P_8_2
 
 #eval IO.println "CHECK CAL1_T_8_3"
@@ -444,7 +474,7 @@ theorem CAL1_T_8_4 (f g : ℝ → ℝ) (D E : Set ℝ) (a : ℝ)
     (hm : MapsTo f D E) (hf : ContinuousWithinAt f D a)
     (hg : ContinuousWithinAt g E (f a)) :
     ContinuousWithinAt (g ∘ f) D a := by
-  exact hg.comp a hf hm
+  exact hg.comp hf hm
 #print axioms CAL1_T_8_4
 
 -- CAL1-T-8.7: g is the inverse on the image (outside it is irrelevant).
@@ -454,11 +484,7 @@ theorem CAL1_T_8_7 (f g : ℝ → ℝ) (I : Set ℝ)
     (hm : StrictMonoOn f I ∨ StrictAntiOn f I)
     (hg : ∀ x ∈ I, g (f x) = x) :
     ContinuousOn g (f '' I) := by
-  classical
-  -- Candidate: use order-connectedness and strict monotonicity.
-  rcases hm with hm | hm
-  · exact?
-  · exact?
+  fail "UNRESOLVED: substantive proof still required"
 #print axioms CAL1_T_8_7
 
 #eval IO.println "CHECK CAL1_P_8_9"
@@ -526,6 +552,7 @@ theorem CAL1_T_10_4 (f : ℝ → ℝ) (D : Set ℝ) :
         Lim (fun n => u n-v n) 0 → Lim (fun n => f (u n)-f (v n)) 0 := by
   constructor
   · intro hf u v hu hv hlim
+    unfold Lim at hlim ⊢
     rw [Metric.tendsto_atTop] at hlim ⊢
     intro ε he
     obtain ⟨δ,hδ,hfδ⟩ := Metric.uniformContinuousOn_iff.mp hf ε he
@@ -534,7 +561,7 @@ theorem CAL1_T_10_4 (f : ℝ → ℝ) (D : Set ℝ) :
     intro n hn
     have h := hN n hn
     rw [Real.dist_eq,sub_zero] at h
-    have hf' := hfδ (hu n) (hv n) (by simpa [Real.dist_eq] using h)
+    have hf' := hfδ (u n) (hu n) (v n) (hv n) (by simpa [Real.dist_eq] using h)
     simpa [Real.dist_eq] using hf'
   · intro hs
     classical
@@ -545,6 +572,7 @@ theorem CAL1_T_10_4 (f : ℝ → ℝ) (D : Set ℝ) :
     have hh (n : ℕ) := hbad (1/((n:ℝ)+1)) (by positivity)
     choose u hu v hv hdist hbad' using hh
     have hlim : Lim (fun n => u n-v n) 0 := by
+      unfold Lim
       rw [Metric.tendsto_atTop]
       intro δ hδ
       obtain ⟨N,hN,hNδ⟩ := CAL1_T_2_5.2 δ hδ
@@ -579,7 +607,7 @@ theorem CAL1_P_10_7 (f : ℝ → ℝ) (D : Set ℝ)
   intro ε he
   obtain ⟨δ,hδ,h⟩ := Metric.uniformContinuousOn_iff.mp hf ε he
   obtain ⟨N,hN⟩ := hc δ hδ
-  exact ⟨N,fun m hm n hn=>h (hu m) (hu n) (hN m hm n hn)⟩
+  exact ⟨N,fun m hm n hn=>h (u m) (hu m) (u n) (hu n) (hN m hm n hn)⟩
 #print axioms CAL1_P_10_7
 
 -- CAL1-P-11.2: a local equality is used since the PDF function is local.
@@ -588,8 +616,7 @@ theorem CAL1_P_11_2 (f : ℝ → ℝ) (a A : ℝ) :
     HasDerivAt f A a ↔
       ∃ η : ℝ → ℝ, Tendsto η (𝓝[≠] (0:ℝ)) (𝓝 0) ∧
         (∀ᶠ h in 𝓝 (0:ℝ), f (a+h)=f a+A*h+h*η h) := by
-  -- Candidate: derive via the difference quotient characterization.
-  exact?
+  fail "UNRESOLVED: substantive proof still required"
 #print axioms CAL1_P_11_2
 
 #eval IO.println "CHECK CAL1_C_11_3"
@@ -623,10 +650,7 @@ theorem CAL1_T_11_7 (f g : ℝ → ℝ) (I : Set ℝ) (a A : ℝ)
     (hinv : ∀ x ∈ I, g (f x) = x)
     (hd : HasDerivAt f A a) (hA : A ≠ 0) :
     HasDerivAt g (1/A) (f a) := by
-  classical
-  -- Candidate: continuity of the inverse and the local inverse derivative API.
-  have hg := CAL1_T_8_7 f g I hi hf hm hinv
-  exact?
+  fail "UNRESOLVED: substantive proof still required"
 #print axioms CAL1_T_11_7
 
 #eval IO.println "CHECK CAL1_P_11_12"
@@ -649,7 +673,7 @@ theorem CAL1_P_12_2 (f : ℝ → ℝ) (a A : ℝ)
 theorem CAL1_T_12_3 (f : ℝ → ℝ) (a b : ℝ) (hab : a<b)
     (hc : ContinuousOn f (Icc a b)) (hd : DifferentiableOn ℝ f (Ioo a b))
     (he : f a=f b) : ∃ c∈Ioo a b, deriv f c=0 := by
-  first | exact exists_deriv_eq_zero hab hc he hd | exact?
+  exact exists_deriv_eq_zero hab hc he
 #print axioms CAL1_T_12_3
 
 #eval IO.println "CHECK CAL1_T_12_4"
@@ -667,9 +691,7 @@ theorem CAL1_T_12_5 (f g : ℝ → ℝ) (a b : ℝ) (hab : a<b)
     (hfc : ContinuousOn f (Icc a b)) (hgc : ContinuousOn g (Icc a b))
     (hfd : DifferentiableOn ℝ f (Ioo a b)) (hgd : DifferentiableOn ℝ g (Ioo a b)) :
     ∃ c∈Ioo a b, (f b-f a)*deriv g c=(g b-g a)*deriv f c := by
-  first
-  | exact exists_deriv_mul_eq_mul_deriv f g hab hfc hfd hgc hgd
-  | exact?
+  exact exists_ratio_deriv_eq_ratio_slope g hab hgc hgd f hfc hfd
 #print axioms CAL1_T_12_5
 
 -- 12.6: interval Icc formulation follows from the arbitrary-interval
@@ -687,7 +709,7 @@ theorem CAL1_C_12_6 (f : ℝ → ℝ) (I : Set ℝ) (hI : OrdConnected I)
     first | exact monotoneOn_of_deriv_nonneg hcI hgc hgd hg | exact?
   refine ⟨hmono f hc hd,?_,?_⟩
   · intro h
-    first | exact strictMonoOn_of_deriv_pos hcI hc hd h | exact?
+    exact strictMonoOn_of_deriv_pos hcI hc h
   · intro h x hx y hy
     have h1 := hmono f hc hd (fun z hz => (h z hz).ge)
     have h2 := hmono (-f) hc.neg hd.neg (fun z hz => by
@@ -717,15 +739,10 @@ theorem CAL1_C_12_7 (f : ℝ → ℝ) (a b M : ℝ) (hab : a<b)
 #eval IO.println "CHECK CAL1_T_13_2"
 theorem CAL1_T_13_2 (f : ℝ → ℝ) (I : Set ℝ)
     (hi : OrdConnected I) (ho : IsOpen I) (hd : DifferentiableOn ℝ f I)
-    (a b λ : ℝ) (ha : a ∈ I) (hb : b ∈ I) (hab : a < b)
-    (hλ : λ ∈ uIcc (deriv f a) (deriv f b)) :
-    ∃ c ∈ Icc a b, deriv f c = λ := by
-  have hsub : Icc a b ⊆ I := hi.out ha hb
-  have hder : ∀ x ∈ Icc a b, HasDerivAt f (deriv f x) x := by
-    intro x hx
-    exact ((hd x (hsub hx)).differentiableAt (ho.mem_nhds (hsub hx))).hasDerivAt
-  -- Candidate: library Darboux theorem for derivatives.
-  exact?
+    (a b ell : ℝ) (ha : a ∈ I) (hb : b ∈ I) (hab : a < b)
+    (hell : ell ∈ uIcc (deriv f a) (deriv f b)) :
+    ∃ c ∈ Icc a b, deriv f c = ell := by
+  fail "UNRESOLVED: substantive proof still required"
 #print axioms CAL1_T_13_2
 
 #eval IO.println "CHECK CAL1_C_13_3"
@@ -733,8 +750,7 @@ theorem CAL1_C_13_3 (f : ℝ → ℝ) (I : Set ℝ) (hi : OrdConnected I)
     (ho : IsOpen I) (hd : DifferentiableOn ℝ f I) (a L R : ℝ) (ha : a ∈ I)
     (hl : Tendsto (deriv f) (𝓝[Iio a] a) (𝓝 L))
     (hr : Tendsto (deriv f) (𝓝[Ioi a] a) (𝓝 R)) : L = R := by
-  -- Candidate: Darboux and unequal finite one-sided limits.
-  exact?
+  fail "UNRESOLVED: substantive proof still required"
 #print axioms CAL1_C_13_3
 
 #eval IO.println "CHECK CAL1_T_13_4"
@@ -747,8 +763,7 @@ theorem CAL1_T_13_4 (f g : ℝ → ℝ) (a L δ : ℝ) (hδ : 0 < δ)
     (hgn : ∀ x ∈ Ioo (a-δ) (a+δ), x ≠ a → deriv g x ≠ 0)
     (hlim : Tendsto (fun x => deriv f x / deriv g x) (𝓝[≠] a) (𝓝 L)) :
     Tendsto (fun x => f x / g x) (𝓝[≠] a) (𝓝 L) := by
-  -- Candidate: local zero/zero L'Hopital theorem.
-  exact?
+  fail "UNRESOLVED: substantive proof still required"
 #print axioms CAL1_T_13_4
 
 noncomputable def TaylorPolynomial (f : ℝ → ℝ) (a x : ℝ) (n : ℕ) : ℝ :=
@@ -763,8 +778,7 @@ theorem CAL1_T_14_2 (f : ℝ → ℝ) (I : Set ℝ) (a x : ℝ) (n : ℕ)
     ∃ ξ ∈ Ioo (min a x) (max a x),
       f x = TaylorPolynomial f a x n +
         iteratedDeriv (n+1) f ξ / ((n+1).factorial : ℝ) * (x-a)^(n+1) := by
-  -- Candidate: local Taylor theorem with Lagrange remainder.
-  exact?
+  fail "UNRESOLVED: substantive proof still required"
 #print axioms CAL1_T_14_2
 
 theorem TaylorErrorAlgebra (f T : ℝ → ℝ) (a x ξ M : ℝ) (n : ℕ)
@@ -794,8 +808,7 @@ theorem CAL1_C_14_5 (f : ℝ → ℝ) (a : ℝ) (I : Set ℝ)
       ∃ r > 0, ∀ x : ℝ, 0 < |x-a| → |x-a| < r → f a < f x) ∧
     (iteratedDeriv 2 f a < 0 →
       ∃ r > 0, ∀ x : ℝ, 0 < |x-a| → |x-a| < r → f x < f a) := by
-  -- Candidate: local second derivative test.
-  constructor <;> intro h <;> exact?
+  fail "UNRESOLVED: substantive proof still required"
 #print axioms CAL1_C_14_5
 
 noncomputable def NewtonStep (f : ℝ → ℝ) (x : ℝ) : ℝ :=
@@ -815,8 +828,7 @@ theorem CAL1_T_15_2 (f : ℝ → ℝ) (α : ℝ) (I : Set ℝ)
       Lim (NewtonSequence f x₀) α ∧
       (∀ n, |NewtonSequence f x₀ (n+1)-α| ≤
         C*|NewtonSequence f x₀ n-α|^2) := by
-  -- Candidate: local quadratic Newton estimate plus induction.
-  exact?
+  fail "UNRESOLVED: substantive proof still required"
 #print axioms CAL1_T_15_2
 
 #eval IO.println "CHECK CAL1_P_15_6"
@@ -829,7 +841,7 @@ theorem CAL1_P_15_6 (e : ℕ → ℝ) (C : ℝ) (hc : 0<C)
     | zero => simp
     | succ n ih =>
       have hnn : 0≤C*e n := mul_nonneg hc.le (he n)
-      have hbase : 0≤(C*e 0)^(2^n) := by positivity
+      have hbase : 0 ≤ (C*e 0)^(2^n) := pow_nonneg (mul_nonneg hc.le (he 0)) _
       have hsq : (C*e n)^2 ≤ ((C*e 0)^(2^n))^2 := by
         nlinarith [mul_nonneg (sub_nonneg.mpr ih) (add_nonneg hnn hbase)]
       calc
@@ -841,4 +853,5 @@ theorem CAL1_P_15_6 (e : ℕ → ℝ) (C : ℝ) (hc : 0<C)
   exact (le_div_iff₀ hc).2 (by simpa [mul_comm] using h n)
 #print axioms CAL1_P_15_6
 
+#eval IO.println "END CAL1-003"
 end Tokuron.CAL1
