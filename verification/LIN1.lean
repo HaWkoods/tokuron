@@ -3,7 +3,7 @@ import Mathlib
 set_option autoImplicit false
 namespace Tokuron.LIN1
 
--- LIN1-016: expanded verification candidates.
+-- LIN1-017: expanded verification candidates.
 section Field
 variable {K : Type*} [Field K]
 
@@ -641,6 +641,7 @@ theorem solution_iff_column_span (A : Matrix m n K) (b : m → K) :
   rw [← Matrix.range_mulVecLin]
   rfl
 
+omit [Fintype m] in
 theorem solution_iff_augmented_span (A : Matrix m n K) (b : m → K) :
     (∃ x : n → K, A.mulVec x = b) ↔
       Submodule.span K (insert b (Set.range A.col)) =
@@ -694,6 +695,54 @@ theorem invertible_matrix_volume_pushforward (A : Matrix n n ℝ)
   simpa only [abs_inv] using Real.map_matrix_volume_pi_eq_smul_volume_pi h
 
 end VolumeScaling
+
+
+section RemainingRank
+variable {K : Type*} [Field K]
+variable {m n : Type*} [Fintype m] [Fintype n]
+
+theorem rank_upper_bound_nonzero_rows (A : Matrix m n K)
+    (s : Finset m) (h : Function.support A.row ⊆ (s : Set m)) :
+    A.rank ≤ s.card :=
+  Matrix.rank_le_card_of_support_subset A s h
+
+theorem rank_of_independent_rows (A : Matrix m n K)
+    (h : LinearIndependent K A.row) :
+    A.rank = Fintype.card m := h.rank_matrix
+
+theorem row_rank_of_spanning_rows (A : Matrix m n K) :
+    Module.finrank K (Submodule.span K (Set.range A.row)) = A.rank :=
+  Matrix.finrank_span_range_row A
+
+theorem square_rank_normal_form [DecidableEq m] (A : Matrix m m K) :
+    ∃ (P Q : Matrix m m K)
+      (e : m ≃ Fin A.rank ⊕ Fin (Fintype.card m - A.rank)),
+      IsUnit P ∧ IsUnit Q ∧
+      P * A * Q = (Matrix.fromBlocks 1 0 0 0).submatrix e e := by
+  exact Matrix.exists_rank_normal_form A
+
+end RemainingRank
+
+section FullVolume
+variable {n : Type*} [Fintype n] [DecidableEq n]
+
+theorem matrix_volume_image (A : Matrix n n ℝ) (s : Set (n → ℝ)) :
+    MeasureTheory.volume (A.mulVecLin '' s) =
+      ENNReal.ofReal |A.det| * MeasureTheory.volume s := by
+  rw [MeasureTheory.Measure.addHaar_image_linearMap, Matrix.det_mulVecLin]
+
+theorem parallelepiped_volume (A : Matrix n n ℝ) :
+    MeasureTheory.volume (A.mulVecLin '' Set.pi Set.univ (fun _ : n => Set.Icc (0 : ℝ) 1)) =
+      ENNReal.ofReal |A.det| := by
+  rw [matrix_volume_image]
+  simp [MeasureTheory.volume_pi_pi, Real.volume_Icc]
+
+theorem singular_parallelepiped_volume_zero (A : Matrix n n ℝ)
+    (h : A.det = 0) :
+    MeasureTheory.volume (A.mulVecLin '' Set.pi Set.univ (fun _ : n => Set.Icc (0 : ℝ) 1)) = 0 := by
+  rw [parallelepiped_volume, h, abs_zero, ENNReal.ofReal_zero]
+
+end FullVolume
 
 #print axioms scalar_laws
 #print axioms matrix_assoc
@@ -794,5 +843,13 @@ end VolumeScaling
 #print axioms matrix_rank_nullity
 #print axioms invertible_matrix_volume_pushforward
 
-#eval IO.println "END LIN1-016"
+#print axioms rank_upper_bound_nonzero_rows
+#print axioms rank_of_independent_rows
+#print axioms row_rank_of_spanning_rows
+#print axioms square_rank_normal_form
+#print axioms matrix_volume_image
+#print axioms parallelepiped_volume
+#print axioms singular_parallelepiped_volume_zero
+
+#eval IO.println "END LIN1-017"
 end Tokuron.LIN1
