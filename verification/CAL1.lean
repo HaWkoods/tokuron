@@ -1,6 +1,6 @@
 import Mathlib
 
--- Audit revision CAL1-006. Fix the four remaining diagnostics from CAL1-005.
+-- Audit revision CAL1-007. Explicit tail-set membership in the last unresolved theorem.
 
 set_option autoImplicit false
 set_option maxHeartbeats 150000
@@ -462,7 +462,10 @@ theorem CAL1_T_6_5 (u : ℕ → ℝ) (hb : Bounded u) :
   let S (n : ℕ) := u '' {k : ℕ | n ≤ k}
   let up (n : ℕ) := sSup (S n)
   let lo (n : ℕ) := sInf (S n)
-  have hne (n : ℕ) : (S n).Nonempty := ⟨u n,⟨n,le_rfl,rfl⟩⟩
+  have hmem (n k : ℕ) (h : n ≤ k) : u k ∈ S n := by
+    change u k ∈ u '' {j : ℕ | n ≤ j}
+    exact ⟨k, (show k ∈ {j : ℕ | n ≤ j} from h), rfl⟩
+  have hne (n : ℕ) : (S n).Nonempty := ⟨u n, hmem n n (le_refl n)⟩
   have hba (n : ℕ) : BddAbove (S n) := ⟨M,by
     rintro _ ⟨k,hk,rfl⟩
     exact (abs_le.mp (hM k)).2⟩
@@ -471,11 +474,11 @@ theorem CAL1_T_6_5 (u : ℕ → ℝ) (hb : Bounded u) :
     exact (abs_le.mp (hM k)).1⟩
   have hsub {n m : ℕ} (h : n ≤ m) : S m ⊆ S n := by
     rintro _ ⟨k,hk,rfl⟩
-    exact ⟨k,h.trans hk,rfl⟩
+    exact hmem n k (h.trans (show m ≤ k from hk))
   have hupper (n k : ℕ) (h : n ≤ k) : u k ≤ up n :=
-    le_csSup (hba n) ⟨k,h,rfl⟩
+    le_csSup (hba n) (hmem n k h)
   have hlower (n k : ℕ) (h : n ≤ k) : lo n ≤ u k :=
-    csInf_le (hbb n) ⟨k,h,rfl⟩
+    csInf_le (hbb n) (hmem n k h)
   have ham : Antitone up := fun n m h => csSup_le_csSup (hba n) (hne m) (hsub h)
   have hlm : Monotone lo := fun n m h => csInf_le_csInf (hbb n) (hne m) (hsub h)
   have hUbb : BddBelow (range up) := ⟨-M,by
@@ -497,8 +500,9 @@ theorem CAL1_T_6_5 (u : ℕ → ℝ) (hb : Bounded u) :
     rw [Real.dist_eq,abs_lt] at h
     obtain ⟨y,hy,hy'⟩ := exists_lt_of_lt_csSup (hne k) (show U-ε < up k by linarith [h.1])
     obtain ⟨j,hj,rfl⟩ := hy
-    have hj' := hupper k j hj
-    exact ⟨j,(le_max_right n N).trans hj,abs_lt.mpr ⟨by linarith,by linarith [h.2]⟩⟩
+    have hjle : k ≤ j := hj
+    have hj' := hupper k j hjle
+    exact ⟨j,(le_max_right n N).trans hjle,abs_lt.mpr ⟨by linarith,by linarith [h.2]⟩⟩
   have hLc : Cluster u L := by
     apply (CAL1_P_5_6 u L).2
     intro ε he N
@@ -508,8 +512,9 @@ theorem CAL1_T_6_5 (u : ℕ → ℝ) (hb : Bounded u) :
     rw [Real.dist_eq,abs_lt] at h
     obtain ⟨y,hy,hy'⟩ := exists_lt_of_csInf_lt (hne k) (show lo k < L+ε by linarith [h.2])
     obtain ⟨j,hj,rfl⟩ := hy
-    have hj' := hlower k j hj
-    exact ⟨j,(le_max_right n N).trans hj,abs_lt.mpr ⟨by linarith [h.1],by linarith⟩⟩
+    have hjle : k ≤ j := hj
+    have hj' := hlower k j hjle
+    exact ⟨j,(le_max_right n N).trans hjle,abs_lt.mpr ⟨by linarith [h.1],by linarith⟩⟩
   have hgreat : IsGreatest {a : ℝ | Cluster u a} U := by
     refine ⟨hUc,?_⟩
     rintro x ⟨φ,hφ,hx⟩
@@ -1471,5 +1476,5 @@ theorem CAL1_P_15_6 (e : ℕ → ℝ) (C : ℝ) (hc : 0<C)
   exact (le_div_iff₀ hc).2 (by simpa [mul_comm] using h n)
 #print axioms CAL1_P_15_6
 
-#eval IO.println "END CAL1-006"
+#eval IO.println "END CAL1-007"
 end Tokuron.CAL1
