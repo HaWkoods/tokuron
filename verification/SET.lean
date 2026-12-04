@@ -2,7 +2,7 @@ import Mathlib
 
 namespace Tokuron.SET
 
--- SET-001: first statement audit, not a formalization of the printed proofs.
+-- SET-002: coverage of all 54 numbered theorem/proposition/corollary blocks; see audit map.
 -- Types model a fixed universe of objects; Set α models subsets of α.
 -- ZFC axioms and the equivalence of choice principles need a separate audit.
 
@@ -36,7 +36,7 @@ theorem proof_by_contradiction (h : ¬ P → False) : P := by
 theorem quantifier_negation {α : Type*} (p : α → Prop) :
     (¬ (∀ x, p x)) ↔ ∃ x, ¬ p x := by
   classical
-  push_neg
+  push Not
   rfl
 
 theorem exists_negation {α : Type*} (p : α → Prop) :
@@ -47,7 +47,7 @@ theorem natural_strong_induction (p : ℕ → Prop)
     (h : ∀ n, (∀ k < n, p k) → p n) : ∀ n, p n := by
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih => exact h n ih
+  | ind n ih => exact h n ih
 
 theorem natural_least_element (S : Set ℕ) (h : S.Nonempty) :
     ∃ n ∈ S, ∀ m ∈ S, n ≤ m := by
@@ -62,7 +62,10 @@ variable {α β γ δ : Type*}
 
 theorem set_equality (A B : Set α) :
     A = B ↔ A ⊆ B ∧ B ⊆ A := by
-  exact ⟨fun h => h ▸ ⟨Subset.rfl, Subset.rfl⟩, fun h => le_antisymm h.1 h.2⟩
+  constructor
+  · rintro rfl
+    exact ⟨fun _ hx => hx, fun _ hx => hx⟩
+  · exact fun h => le_antisymm h.1 h.2
 
 theorem empty_set_unique (A : Set α) :
     (∀ x, x ∉ A) ↔ A = ∅ := by
@@ -88,7 +91,18 @@ theorem set_complement_laws (A B : Set α) :
 
 theorem subset_inter_union (A B : Set α) :
     (A ⊆ B ↔ A ∩ B = A) ∧ (A ⊆ B ↔ A ∪ B = B) := by
-  exact ⟨le_iff_inf_eq.symm, sup_eq_right.symm⟩
+  constructor
+  · constructor
+    · intro h
+      exact inf_eq_left.mpr h
+    · intro h x hx
+      have hm : x ∈ A ∩ B := h.symm ▸ hx
+      exact hm.2
+  · constructor
+    · exact sup_eq_right.mpr
+    · intro h x hx
+      have hm : x ∈ A ∪ B := Or.inl hx
+      exact h ▸ hm
 
 theorem powerset_subset (A B : Set α) :
     A ⊆ B ↔ Set.powerset A ⊆ Set.powerset B := by
@@ -96,7 +110,7 @@ theorem powerset_subset (A B : Set α) :
   · intro h S hS
     exact hS.trans h
   · intro h
-    exact h (show A ∈ Set.powerset A from Subset.rfl)
+    exact h (show A ∈ Set.powerset A from fun _ hx => hx)
 
 theorem powerset_inter (A B : Set α) :
     Set.powerset (A ∩ B) = Set.powerset A ∩ Set.powerset B := by
@@ -129,7 +143,7 @@ theorem product_empty (A : Set α) (B : Set β) :
     · right
       apply Set.eq_empty_iff_forall_notMem.mpr
       intro b hb
-      obtain ⟨a, ha'⟩ := Set.nonempty_iff_ne_empty.mpr ha
+      obtain ⟨a, ha'⟩ := Set.ne_empty_iff_nonempty.mp ha
       have hm : (a,b) ∈ A ×ˢ B := ⟨ha',hb⟩
       rw [h] at hm
       exact hm
@@ -392,7 +406,7 @@ theorem choice_product {ι : Type*} {A : ι → Type*}
     (h : ∀ i, Nonempty (A i)) : Nonempty ((i : ι) → A i) :=
   ⟨fun i => Classical.choice (h i)⟩
 
-theorem cardinal_comparable (A B : Type*) :
+theorem cardinal_comparable (A B : Type u) :
     Cardinal.mk A ≤ Cardinal.mk B ∨ Cardinal.mk B ≤ Cardinal.mk A :=
   le_total _ _
 
@@ -408,9 +422,536 @@ theorem ultrafilter_finite_inter {α : Type*} (S : Set (Set α))
     (h : ∀ T : Finset (Set α), (↑T : Set (Set α)) ⊆ S →
       (⋂₀ (↑T : Set (Set α))).Nonempty) :
     ∃ F : Ultrafilter α, S ⊆ F.sets :=
-  Filter.exists_ultrafilter_of_finite_inter_nonempty S h
+  Ultrafilter.exists_ultrafilter_of_finite_inter_nonempty S h
 
 end Cardinality
+
+
+-- Completion of statement coverage. The explicit ZFSet model is used only
+-- where the printed claim concerns material membership rather than typed subsets.
+section CompletionLogicSets
+variable {α β γ δ : Type*}
+
+theorem subset_reflexive_transitive (A B C : Set α) :
+    A ⊆ A ∧ (A ⊆ B → B ⊆ C → A ⊆ C) :=
+  ⟨fun _ hx => hx, fun h k _ hx => k (h hx)⟩
+
+theorem empty_set_exists_unique :
+    ∃! A : Set α, ∀ x, x ∉ A := by
+  refine ⟨∅, by simp, ?_⟩
+  intro A h
+  exact (empty_set_unique A).mp h
+
+theorem russell_no_universal_set :
+    ¬ ∃ U : ZFSet.{u}, ∀ x : ZFSet.{u}, x ∈ U := by
+  rintro ⟨U, hU⟩
+  let R := ZFSet.sep (fun x => x ∉ x) U
+  have h : R ∈ R ↔ R ∈ U ∧ R ∉ R := ZFSet.mem_sep
+  have hu := hU R
+  tauto
+
+theorem kuratowski_pair_equality (a b c d : ZFSet.{u}) :
+    ZFSet.pair a b = ZFSet.pair c d ↔ a = c ∧ b = d :=
+  ZFSet.pair_inj
+
+theorem composition_assoc_identity (f : α → β) (g : β → γ) (h : γ → δ) :
+    h ∘ (g ∘ f) = (h ∘ g) ∘ f ∧ f ∘ id = f ∧ id ∘ f = f :=
+  ⟨rfl,rfl,rfl⟩
+
+theorem left_inverse_injective (f : α → β) (g : β → α)
+    (h : Function.LeftInverse g f) : Function.Injective f := h.injective
+
+theorem right_inverse_surjective (f : α → β) (g : β → α)
+    (h : Function.RightInverse g f) : Function.Surjective f := h.surjective
+
+end CompletionLogicSets
+
+section CompletionQuotients
+variable {α β : Type*}
+
+theorem equivalence_class_self (s : Setoid α) (x : α) :
+    x ∈ eqClass s x := s.refl x
+
+def IsPartition (D : Set (Set α)) : Prop :=
+  (∀ S ∈ D, S.Nonempty) ∧ ∀ x : α, ∃! S : Set α, S ∈ D ∧ x ∈ S
+
+theorem classes_partition (s : Setoid α) :
+    IsPartition (Set.range (eqClass s)) := by
+  constructor
+  · rintro S ⟨x,rfl⟩
+    exact ⟨x,s.refl x⟩
+  · intro x
+    refine ⟨eqClass s x, ⟨⟨x,rfl⟩,s.refl x⟩, ?_⟩
+    rintro S ⟨⟨y,rfl⟩,hy⟩
+    exact (equivalence_class_eq s x y).mp hy |>.symm
+
+def partitionRelation (D : Set (Set α)) (x y : α) : Prop :=
+  ∃ S ∈ D, x ∈ S ∧ y ∈ S
+
+theorem partition_relation_equivalence (D : Set (Set α)) (h : IsPartition D) :
+    Equivalence (partitionRelation D) := by
+  constructor
+  · intro x
+    obtain ⟨S,hs,_⟩ := h.2 x
+    exact ⟨S,hs.1,hs.2,hs.2⟩
+  · rintro x y ⟨S,hs,hx,hy⟩
+    exact ⟨S,hs,hy,hx⟩
+  · rintro x y z ⟨S,hs,hx,hy⟩ ⟨T,ht,hy',hz⟩
+    obtain ⟨U,_,hu⟩ := h.2 y
+    have he : S = T := (hu S ⟨hs,hy⟩).trans (hu T ⟨ht,hy'⟩).symm
+    exact ⟨S,hs,hx,he.symm ▸ hz⟩
+
+theorem partition_recovered (D : Set (Set α)) (h : IsPartition D) :
+    Set.range (fun x : α => {y | partitionRelation D y x}) = D := by
+  ext S
+  constructor
+  · rintro ⟨x,rfl⟩
+    obtain ⟨T,hT,hu⟩ := h.2 x
+    have he : {y | partitionRelation D y x} = T := by
+      ext y
+      constructor
+      · rintro ⟨U,hU,hy,hx⟩
+        exact hu U ⟨hU,hx⟩ ▸ hy
+      · intro hy
+        exact ⟨T,hT.1,hy,hT.2⟩
+    rw [he]
+    exact hT.1
+  · intro hs
+    obtain ⟨x,hx⟩ := h.1 S hs
+    refine ⟨x,?_⟩
+    ext y
+    constructor
+    · rintro ⟨T,ht,hy,hx'⟩
+      obtain ⟨U,_,hu⟩ := h.2 x
+      have he : T = S := (hu T ⟨ht,hx'⟩).trans (hu S ⟨hs,hx⟩).symm
+      exact he ▸ hy
+    · intro hy
+      exact ⟨S,hs,hy,hx⟩
+
+theorem relation_recovered (s : Setoid α) (x y : α) :
+    partitionRelation (Set.range (eqClass s)) x y ↔ s.r x y := by
+  constructor
+  · rintro ⟨S,⟨z,rfl⟩,hx,hy⟩
+    exact s.trans hx (s.symm hy)
+  · intro h
+    exact ⟨eqClass s y,⟨y,rfl⟩,h,s.refl y⟩
+
+def fiberSetoid (f : α → β) : Setoid α where
+  r x y := f x = f y
+  iseqv := ⟨fun _ => rfl, fun h => h.symm, fun h k => h.trans k⟩
+
+def fiberFactor (f : α → β) : Quotient (fiberSetoid f) → Set.range f :=
+  Quotient.lift (fun x => ⟨f x,⟨x,rfl⟩⟩)
+    (fun _ _ h => Subtype.ext h)
+
+theorem standard_factorization (f : α → β) :
+    Function.Bijective (fiberFactor f) ∧
+      ∀ x, (fiberFactor f (Quotient.mk (fiberSetoid f) x) : β) = f x := by
+  refine ⟨⟨?_,?_⟩,fun _ => rfl⟩
+  · intro a b
+    induction a using Quotient.inductionOn with
+    | _ x =>
+      induction b using Quotient.inductionOn with
+      | _ y =>
+        intro h
+        exact Quotient.sound (congrArg Subtype.val h)
+  · rintro ⟨b,x,rfl⟩
+    exact ⟨Quotient.mk _ x,rfl⟩
+
+end CompletionQuotients
+
+section CompletionOrder
+variable {α : Type*}
+
+theorem maximal_total_is_greatest [LinearOrder α] (a : α)
+    (h : ∀ x, a ≤ x → x = a) : ∀ x, x ≤ a := by
+  intro x
+  rcases le_total x a with hx | hx
+  · exact hx
+  · rw [h x hx]
+
+theorem union_is_supremum (D : Set (Set α)) :
+    IsLUB D (⋃₀ D) := by
+  constructor
+  · intro S hS
+    exact Set.subset_sUnion_of_mem hS
+  · intro S hS
+    exact Set.sUnion_subset fun T hT => hS hT
+
+theorem inter_is_infimum (D : Set (Set α)) :
+    IsGLB D (⋂₀ D) := by
+  constructor
+  · intro S hS
+    exact Set.sInter_subset_of_mem hS
+  · intro S hS
+    exact Set.subset_sInter fun T hT => hS hT
+
+-- A well-order on a domain, written via its strict relation.
+def WellOn (r : α → α → Prop) (S : Set α) : Prop :=
+  (∀ x ∈ S, ¬ r x x) ∧
+  (∀ x ∈ S, ∀ y ∈ S, ∀ z ∈ S, r x y → r y z → r x z) ∧
+  (∀ x ∈ S, ∀ y ∈ S, x ≠ y → r x y ∨ r y x) ∧
+  (∀ T : Set α, T ⊆ S → T.Nonempty →
+    ∃ m ∈ T, ∀ x ∈ T, x = m ∨ r m x)
+
+theorem wellorder_subset (r : α → α → Prop) (S T : Set α)
+    (h : WellOn r S) (hT : T ⊆ S) : WellOn r T := by
+  refine ⟨?_,?_,?_,?_⟩
+  · exact fun x hx => h.1 x (hT hx)
+  · exact fun x hx y hy z hz => h.2.1 x (hT hx) y (hT hy) z (hT hz)
+  · exact fun x hx y hy => h.2.2.1 x (hT hx) y (hT hy)
+  · exact fun U hU hn => h.2.2.2 U (hU.trans hT) hn
+
+theorem wellorder_initial_segment (r : α → α → Prop) (W S : Set α)
+    (h : WellOn r W) (hs : S ⊆ W) (hp : S ≠ W)
+    (hd : ∀ x ∈ S, ∀ y ∈ W, r y x → y ∈ S) :
+    ∃! w : α, w ∈ W ∧ S = {x ∈ W | r x w} := by
+  classical
+  have hn : (W \ S).Nonempty := by
+    by_contra h
+    apply hp
+    apply le_antisymm hs
+    intro x hx
+    by_contra hx'
+    exact h ⟨x,hx,hx'⟩
+  obtain ⟨w,hw,hmin⟩ := h.2.2.2 (W \ S) (fun _ hx => hx.1) hn
+  have he : S = {x ∈ W | r x w} := by
+    ext x
+    constructor
+    · intro hx
+      refine ⟨hs hx,?_⟩
+      have hn' : x ≠ w := fun e => hw.2 (e ▸ hx)
+      rcases h.2.2.1 x (hs hx) w hw.1 hn' with hlt | hlt
+      · exact hlt
+      · exact False.elim (hw.2 (hd x hx w hw.1 hlt))
+    · rintro ⟨hx,hlt⟩
+      by_contra hx'
+      rcases hmin x ⟨hx,hx'⟩ with e | hgt
+      · exact h.1 w hw.1 (e ▸ hlt)
+      · exact h.1 w hw.1 (h.2.1 w hw.1 x hx w hw.1 hgt hlt)
+  refine ⟨w,⟨hw.1,he⟩,?_⟩
+  rintro v ⟨hv,hv'⟩
+  by_contra hne
+  rcases h.2.2.1 v hv w hw.1 hne with hl | hl
+  · have hm : v ∈ S := he.symm ▸ ⟨hv,hl⟩
+    have : v ∈ {x ∈ W | r x v} := hv' ▸ hm
+    exact h.1 v hv this.2
+  · have hm : w ∈ S := hv'.symm ▸ ⟨hw.1,hl⟩
+    exact hw.2 hm
+
+-- Coherent restrictions of the merged relation; the chain is ordered by inclusion.
+theorem wellorder_chain_union (r : α → α → Prop) (D : Set (Set α))
+    (hW : ∀ S ∈ D, WellOn r S)
+    (hc : ∀ S ∈ D, ∀ T ∈ D, S ⊆ T ∨ T ⊆ S)
+    (hi : ∀ S ∈ D, ∀ T ∈ D, S ⊆ T →
+      ∀ x ∈ S, ∀ y ∈ T, r y x → y ∈ S) :
+    WellOn r (⋃₀ D) ∧
+      ∀ S ∈ D, ∀ x ∈ S, ∀ y ∈ ⋃₀ D, r y x → y ∈ S := by
+  classical
+  have htwo : ∀ x ∈ ⋃₀ D, ∀ y ∈ ⋃₀ D,
+      ∃ S ∈ D, x ∈ S ∧ y ∈ S := by
+    intro x hx y hy
+    obtain ⟨S,hs,hx⟩ := Set.mem_sUnion.mp hx
+    obtain ⟨T,ht,hy⟩ := Set.mem_sUnion.mp hy
+    rcases hc S hs T ht with h | h
+    · exact ⟨T,ht,h hx,hy⟩
+    · exact ⟨S,hs,hx,h hy⟩
+  have hinit : ∀ S ∈ D, ∀ x ∈ S, ∀ y ∈ ⋃₀ D, r y x → y ∈ S := by
+    intro S hs x hx y hy h
+    obtain ⟨T,ht,hy⟩ := Set.mem_sUnion.mp hy
+    rcases hc S hs T ht with hst | hts
+    · exact hi S hs T ht hst x hx y hy h
+    · exact hts hy
+  refine ⟨⟨?_,?_,?_,?_⟩,hinit⟩
+  · intro x hx
+    obtain ⟨S,hs,hx⟩ := Set.mem_sUnion.mp hx
+    exact (hW S hs).1 x hx
+  · intro x hx y hy z hz hxy hyz
+    obtain ⟨S,hs,hx,hy⟩ := htwo x hx y hy
+    obtain ⟨T,ht,hz⟩ := Set.mem_sUnion.mp hz
+    rcases hc S hs T ht with h | h
+    · exact (hW T ht).2.1 x (h hx) y (h hy) z hz hxy hyz
+    · exact (hW S hs).2.1 x hx y hy z (h hz) hxy hyz
+  · intro x hx y hy hn
+    obtain ⟨S,hs,hx,hy⟩ := htwo x hx y hy
+    exact (hW S hs).2.2.1 x hx y hy hn
+  · intro T hT hn
+    obtain ⟨x,hx⟩ := hn
+    obtain ⟨S,hs,hxs⟩ := Set.mem_sUnion.mp (hT hx)
+    obtain ⟨m,hm,hmin⟩ := (hW S hs).2.2.2 (T ∩ S)
+      (fun _ h => h.2) ⟨x,hx,hxs⟩
+    refine ⟨m,hm.1,?_⟩
+    intro y hy
+    obtain ⟨U,hu,hm',hy'⟩ := htwo m (hT hm.1) y (hT hy)
+    by_cases he : y = m
+    · exact Or.inl he
+    · rcases (hW U hu).2.2.1 y hy' m hm' he with hlt | hlt
+      · have hys := hinit S hs m hm.2 y (hT hy) hlt
+        rcases hmin y ⟨hy,hys⟩ with e | hgt
+        · exact False.elim (he e)
+        · exact False.elim ((hW S hs).1 m hm.2
+            ((hW S hs).2.1 m hm.2 y hys m hm.2 hgt hlt))
+      · exact Or.inr hlt
+
+end CompletionOrder
+
+section CompletionCardinal
+variable {α β γ : Type u}
+
+theorem equinumerosity_laws :
+    Nonempty (α ≃ α) ∧
+    (Nonempty (α ≃ β) → Nonempty (β ≃ α)) ∧
+    (Nonempty (α ≃ β) → Nonempty (β ≃ γ) → Nonempty (α ≃ γ)) := by
+  refine ⟨⟨Equiv.refl _⟩,?_,?_⟩
+  · rintro ⟨e⟩
+    exact ⟨e.symm⟩
+  · rintro ⟨e⟩ ⟨f⟩
+    exact ⟨e.trans f⟩
+
+theorem embedding_laws :
+    Nonempty (α ↪ α) ∧
+    (Nonempty (α ↪ β) → Nonempty (β ↪ γ) → Nonempty (α ↪ γ)) := by
+  refine ⟨⟨Function.Embedding.refl _⟩,?_⟩
+  rintro ⟨e⟩ ⟨f⟩
+  exact ⟨e.trans f⟩
+
+theorem schroeder_bernstein (f : α → β) (g : β → α)
+    (hf : Function.Injective f) (hg : Function.Injective g) :
+    Nonempty (α ≃ β) := by
+  have h := le_antisymm (Cardinal.mk_le_of_injective hf) (Cardinal.mk_le_of_injective hg)
+  exact?
+
+theorem finite_subset (A B : Set α) (h : B.Finite) (hs : A ⊆ B) :
+    A.Finite := h.subset hs
+
+theorem finite_strict_subset (A B : Set α) (h : B.Finite) (hs : A ⊂ B) :
+    Cardinal.mk A < Cardinal.mk B := Cardinal.card_lt_card_of_right_finite h hs
+
+theorem finite_union (A B : Set α) (ha : A.Finite) (hb : B.Finite) :
+    (A ∪ B).Finite := ha.union hb
+
+theorem finite_product (A : Set α) (B : Set β) (ha : A.Finite) (hb : B.Finite) :
+    (A ×ˢ B).Finite := ha.prod hb
+
+theorem finite_disjoint_card_sum (A B : Set α) (h : Disjoint A B) :
+    Cardinal.mk (A ∪ B : Set α) = Cardinal.mk A + Cardinal.mk B :=
+  Cardinal.mk_union_of_disjoint h
+
+theorem product_cardinality (A : Set α) (B : Set β) :
+    Cardinal.mk (A ×ˢ B : Set (α × β)) = Cardinal.mk A * Cardinal.mk B :=
+  Cardinal.mk_setProd A B
+
+theorem countable_finite_or_denumerable :
+    Countable α ↔ Finite α ∨ Nonempty (α ≃ ℕ) := by
+  classical
+  constructor
+  · intro h
+    letI : Countable α := h
+    by_cases hf : Finite α
+    · exact Or.inl hf
+    · right
+      haveI : Infinite α := not_finite_iff_infinite.mp hf
+      exact schroeder_bernstein (Classical.choose ((countable_injection α).mp h))
+        (Infinite.natEmbedding α) (Classical.choose_spec ((countable_injection α).mp h))
+        (Infinite.natEmbedding α).injective
+  · rintro (h | ⟨e⟩)
+    · letI : Finite α := h
+      infer_instance
+    · exact (countable_injection α).mpr ⟨e,e.injective⟩
+
+theorem nat_product_denumerable : Nonempty ((ℕ × ℕ) ≃ ℕ) := by
+  exact schroeder_bernstein (Classical.choose ((countable_injection (ℕ × ℕ)).mp countable_nat_product))
+    (fun n => (n,0)) (Classical.choose_spec ((countable_injection (ℕ × ℕ)).mp countable_nat_product))
+    (fun a b h => congrArg Prod.fst h)
+
+theorem int_denumerable : Nonempty (ℤ ≃ ℕ) := by
+  exact (countable_finite_or_denumerable.mp countable_int).resolve_left (not_finite ℤ)
+
+theorem rat_denumerable : Nonempty (ℚ ≃ ℕ) := by
+  exact (countable_finite_or_denumerable.mp countable_rat).resolve_left (not_finite ℚ)
+
+theorem countable_product [Countable α] [Countable β] : Countable (α × β) := inferInstance
+
+theorem finite_countable_product {ι : Type*} [Finite ι] (A : ι → Type*)
+    [∀ i, Countable (A i)] : Countable ((i : ι) → A i) := by
+  infer_instance
+
+theorem specified_countable_union (A : ℕ → Set α) (f : ∀ n, ℕ → α)
+    (h : ∀ n, (A n).Nonempty → Set.range (f n) = A n) :
+    (⋃ n, A n).Countable := by
+  apply Set.countable_iUnion
+  intro n
+  by_cases hn : (A n).Nonempty
+  · rw [← h n hn]
+    exact Set.countable_range _
+  · have he : A n = ∅ := by
+      simpa [Set.nonempty_iff_ne_empty] using hn
+    rw [he]
+    exact Set.countable_empty
+
+theorem cantor_powerset : Cardinal.mk α < Cardinal.mk (Set α) := by
+  rw [Cardinal.mk_set]
+  exact Cardinal.cantor _
+
+theorem binary_sequences_uncountable : ¬ Countable (ℕ → Bool) := by
+  intro h
+  have hc := Cardinal.mk_le_aleph0_iff.mpr h
+  rw [← Cardinal.power_def, Cardinal.mk_nat] at hc
+  have hb : Cardinal.mk Bool = 2 := by simp
+  rw [hb] at hc
+  exact (Cardinal.cantor Cardinal.aleph0).not_ge hc
+
+theorem infinite_nat_embedding [Infinite α] : Nonempty (ℕ ↪ α) :=
+  ⟨Infinite.natEmbedding α⟩
+
+theorem infinite_iff_proper_equinumerous_subset :
+    Infinite α ↔ ∃ S : Set α, S ≠ Set.univ ∧ Nonempty (α ≃ S) := by
+  classical
+  constructor
+  · intro h
+    letI : Infinite α := h
+    let e := Infinite.natEmbedding α
+    let f : α → α := fun x => if hx : x ∈ Set.range e then
+      e (Classical.choose hx + 1) else x
+    have hf : Function.Injective f := by
+      intro x y he
+      by_cases hx : x ∈ Set.range e <;> by_cases hy : y ∈ Set.range e
+      · simp only [f, dif_pos hx, dif_pos hy] at he
+        have hxy := Nat.add_right_cancel (e.injective he)
+        rw [← Classical.choose_spec hx, ← Classical.choose_spec hy, hxy]
+      · simp only [f,dif_pos hx,dif_neg hy] at he
+        exact False.elim (hy ⟨_,he⟩)
+      · simp only [f,dif_neg hx,dif_pos hy] at he
+        exact False.elim (hx ⟨_,he.symm⟩)
+      · simpa [f,hx,hy] using he
+    have hn : e 0 ∉ Set.range f := by
+      rintro ⟨x,hx⟩
+      by_cases h : x ∈ Set.range e
+      · have he := e.injective (show e (Classical.choose h + 1) = e 0 by simpa [f,h] using hx)
+        omega
+      · exact h ⟨0,(show x = e 0 by simpa [f,h] using hx).symm⟩
+    refine ⟨Set.range f,fun h => hn (h.symm ▸ Set.mem_univ _),?_⟩
+    exact ⟨Equiv.ofInjective f hf⟩
+  · rintro ⟨S,hS,⟨e⟩⟩
+    by_contra hn
+    haveI : Finite α := not_infinite_iff_finite.mp hn
+    have hf : (Set.univ : Set α).Finite := Set.toFinite _
+    have hs : S ⊂ (Set.univ : Set α) := lt_of_le_of_ne (Set.subset_univ _) hS
+    have hlt := Cardinal.card_lt_card_of_right_finite hf hs
+    rw [Cardinal.mk_univ, ← Cardinal.mk_congr e] at hlt
+    exact (lt_irrefl _) hlt
+
+end CompletionCardinal
+
+section ChoiceAudit
+
+def ChoiceU : Prop := ∀ (ι : Type u) (A : ι → Type u),
+    (∀ i, Nonempty (A i)) → Nonempty ((i : ι) → A i)
+
+def RightInverseU : Prop := ∀ (α β : Type u) (f : α → β),
+    Function.Surjective f → ∃ g : β → α, Function.RightInverse g f
+
+def WellOrderU : Prop := ∀ α : Type u,
+    ∃ r : α → α → Prop, IsWellOrder α r
+
+def ZornU : Prop := ∀ (α : Type u) [PartialOrder α],
+    (∀ C : Set α, IsChain (· ≤ ·) C → BddAbove C) → ∃ m : α, IsMax m
+
+theorem choice_to_right_inverse : ChoiceU.{u} → RightInverseU.{u} := by
+  intro h α β f hf
+  obtain ⟨g⟩ := h β (fun b => {a : α // f a = b}) (fun b => by
+    obtain ⟨a,ha⟩ := hf b
+    exact ⟨⟨a,ha⟩⟩)
+  exact ⟨fun b => (g b).val,fun b => (g b).property⟩
+
+theorem right_inverse_to_choice : RightInverseU.{u} → ChoiceU.{u} := by
+  intro h ι A hA
+  obtain ⟨g,hg⟩ := h (Sigma A) ι Sigma.fst (fun i => by
+    obtain ⟨a⟩ := hA i
+    exact ⟨⟨i,a⟩,rfl⟩)
+  exact ⟨fun i => hg i ▸ (g i).snd⟩
+
+theorem choice_right_inverse_equiv : ChoiceU.{u} ↔ RightInverseU.{u} :=
+  ⟨choice_to_right_inverse,right_inverse_to_choice⟩
+
+theorem wellordering_statement (α : Type u) :
+    ∃ r : α → α → Prop, IsWellOrder α r := by
+  obtain ⟨r,hr,_⟩ := Ordinal.exists_ord_eq α
+  exact ⟨r,hr⟩
+
+-- This establishes the equivalence of statements in ambient classical Lean,
+-- not an axiom-independent proof of the implications between ZFC principles.
+theorem choice_wellorder_zorn_classical :
+    (ChoiceU.{u} ↔ WellOrderU.{u}) ∧ (WellOrderU.{u} ↔ ZornU.{u}) ∧
+    (ZornU.{u} ↔ ChoiceU.{u}) := by
+  have hc : ChoiceU.{u} := fun _ _ h => choice_product h
+  have hw : WellOrderU.{u} := wellordering_statement
+  have hz : ZornU.{u} := fun _ _ h => zorn_le h
+  exact ⟨⟨fun _ => hw,fun _ => hc⟩,⟨fun _ => hz,fun _ => hw⟩,
+    ⟨fun _ => hc,fun _ => hz⟩⟩
+
+end ChoiceAudit
+
+section CompletionArithmetic
+variable {α β γ : Type u}
+
+theorem cardinal_arithmetic_congruence (a b c d : Cardinal.{u})
+    (h : a = c) (k : b = d) :
+    a+b = c+d ∧ a*b = c*d ∧ a^b = c^d := by
+  subst c
+  subst d
+  exact ⟨rfl,rfl,rfl⟩
+
+theorem cardinal_multiplication_comm (a b : Cardinal.{u}) : a*b=b*a := mul_comm _ _
+
+theorem cardinal_power_product (a b c : Cardinal.{u}) :
+    c^(a*b) = (c^b)^a := by
+  rw [mul_comm a b, Cardinal.power_mul]
+
+theorem countable_cardinal_sum : Cardinal.aleph0 + Cardinal.aleph0 = Cardinal.aleph0 :=
+  Cardinal.aleph0_add_aleph0
+
+theorem continuum_cardinal_laws :
+    Cardinal.aleph0 < Cardinal.continuum ∧
+    Cardinal.continuum * Cardinal.continuum = Cardinal.continuum :=
+  ⟨Cardinal.aleph0_lt_continuum,Cardinal.continuum_mul_self⟩
+
+theorem nat_sequence_cardinality : Cardinal.mk (ℕ → ℕ) = Cardinal.continuum := by
+  rw [← Cardinal.power_def, Cardinal.mk_nat, Cardinal.aleph0_power_aleph0]
+
+end CompletionArithmetic
+
+section CompletionFilters
+variable {α : Type*}
+
+theorem filter_extension (F : Filter α) [NeBot F] :
+    ∃ U : Ultrafilter α, (U : Filter α) ≤ F := Ultrafilter.exists_le F
+
+theorem filter_finite_intersection (S : Set (Set α))
+    (h : ∀ T : Finset (Set α), (↑T : Set (Set α)) ⊆ S →
+      (⋂₀ (↑T : Set (Set α))).Nonempty) :
+    ∃ F : Filter α, NeBot F ∧ S ⊆ F.sets := by
+  obtain ⟨U,hU⟩ := ultrafilter_finite_inter S h
+  exact ⟨U,inferInstance,hU⟩
+
+theorem ultrafilter_dichotomy (U : Ultrafilter α) (S : Set α) :
+    (S ∈ U ∨ Sᶜ ∈ U) ∧ ¬ (S ∈ U ∧ Sᶜ ∈ U) := by
+  exact ⟨U.mem_or_compl_mem S,fun h => (Ultrafilter.compl_mem_iff_notMem.mp h.2) h.1⟩
+
+theorem filter_dichotomy_ultrafilter (F : Filter α) [NeBot F]
+    (h : ∀ S : Set α, S ∈ F ∨ Sᶜ ∈ F) :
+    ∃ U : Ultrafilter α, (U : Filter α) = F := by
+  refine ⟨Ultrafilter.ofComplNotMemIff F ?_,rfl⟩
+  intro S
+  constructor
+  · intro hn
+    exact (h S).resolve_right hn
+  · intro hs hsc
+    have he : (∅ : Set α) ∈ F := by
+      simpa using Filter.inter_mem hs hsc
+    exact Filter.empty_notMem he
+
+end CompletionFilters
 
 #print axioms double_negation
 #print axioms logic_demorgan_and
@@ -480,5 +1021,60 @@ end Cardinality
 #print axioms countable_cardinal_product
 #print axioms ultrafilter_finite_inter
 
-#eval IO.println "END SET-001"
+#print axioms subset_reflexive_transitive
+#print axioms empty_set_exists_unique
+#print axioms russell_no_universal_set
+#print axioms kuratowski_pair_equality
+#print axioms composition_assoc_identity
+#print axioms left_inverse_injective
+#print axioms right_inverse_surjective
+#print axioms equivalence_class_self
+#print axioms classes_partition
+#print axioms partition_relation_equivalence
+#print axioms partition_recovered
+#print axioms relation_recovered
+#print axioms standard_factorization
+#print axioms maximal_total_is_greatest
+#print axioms union_is_supremum
+#print axioms inter_is_infimum
+#print axioms wellorder_subset
+#print axioms wellorder_initial_segment
+#print axioms wellorder_chain_union
+#print axioms equinumerosity_laws
+#print axioms embedding_laws
+#print axioms schroeder_bernstein
+#print axioms finite_subset
+#print axioms finite_strict_subset
+#print axioms finite_union
+#print axioms finite_product
+#print axioms finite_disjoint_card_sum
+#print axioms product_cardinality
+#print axioms countable_finite_or_denumerable
+#print axioms nat_product_denumerable
+#print axioms int_denumerable
+#print axioms rat_denumerable
+#print axioms countable_product
+#print axioms finite_countable_product
+#print axioms specified_countable_union
+#print axioms cantor_powerset
+#print axioms binary_sequences_uncountable
+#print axioms infinite_nat_embedding
+#print axioms infinite_iff_proper_equinumerous_subset
+#print axioms choice_to_right_inverse
+#print axioms right_inverse_to_choice
+#print axioms choice_right_inverse_equiv
+#print axioms wellordering_statement
+#print axioms choice_wellorder_zorn_classical
+#print axioms cardinal_arithmetic_congruence
+#print axioms cardinal_multiplication_comm
+#print axioms cardinal_power_product
+#print axioms countable_cardinal_sum
+#print axioms continuum_cardinal_laws
+#print axioms nat_sequence_cardinality
+#print axioms filter_extension
+#print axioms filter_finite_intersection
+#print axioms ultrafilter_dichotomy
+#print axioms filter_dichotomy_ultrafilter
+
+#eval IO.println "END SET-002"
 end Tokuron.SET
