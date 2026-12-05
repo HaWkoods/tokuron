@@ -5,7 +5,7 @@ open scoped BigOperators InnerProductSpace
 
 namespace Tokuron.LIN2
 
--- LIN2-014. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
+-- LIN2-015. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
 -- Library results are not a verification of the printed proofs.
 -- Mathlib's inner product is linear in the second slot; the lecture
 -- uses the reversed convention.
@@ -1978,6 +1978,203 @@ theorem complex_normal_spectral_full {H : Type*}
 
 end NormalSpectralCompletion012
 
+
+section RankApproximation015
+variable {𝕜 E F : Type*} [RCLike 𝕜]
+  [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E]
+  [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 F]
+
+noncomputable def truncateOperator (T : E →ₗ[𝕜] F)
+    (v : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E) (k : ℕ) :
+    E →ₗ[𝕜] F :=
+  v.toBasis.constr 𝕜 (fun i => if i.val < k then T (v i) else 0)
+
+theorem truncate_on_basis (T : E →ₗ[𝕜] F)
+    (v : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E) (k : ℕ)
+    (i : Fin (Module.finrank 𝕜 E)) :
+    truncateOperator T v k (v i) = if i.val < k then T (v i) else 0 := by
+  exact v.toBasis.constr_basis _ _ _
+
+theorem truncate_formula (T : E →ₗ[𝕜] F)
+    (v : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E) (k : ℕ) (x : E) :
+    truncateOperator T v k x = ∑ i : Fin (Module.finrank 𝕜 E),
+      if i.val < k then inner 𝕜 (v i) x • T (v i) else 0 := by
+  calc
+    truncateOperator T v k x =
+        truncateOperator T v k (∑ i, inner 𝕜 (v i) x • v i) :=
+      congrArg (truncateOperator T v k) (v.sum_repr' x).symm
+    _ = _ := by
+      rw [map_sum]
+      apply Finset.sum_congr rfl
+      intro i _
+      rw [map_smul,truncate_on_basis]
+      split_ifs <;> simp
+
+theorem truncate_rank_bound (T : E →ₗ[𝕜] F)
+    (v : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E) (k : ℕ) :
+    Module.finrank 𝕜 (truncateOperator T v k).range ≤ k := by
+  classical
+  let I := (Finset.univ : Finset (Fin (Module.finrank 𝕜 E))).filter (fun i => i.val < k)
+  let J := I.image (fun i => T (v i))
+  have hle : (truncateOperator T v k).range ≤ Submodule.span 𝕜 (J : Set F) := by
+    rintro y ⟨x,rfl⟩
+    rw [truncate_formula]
+    apply Submodule.sum_mem
+    intro i _
+    split_ifs with hi
+    · apply Submodule.smul_mem
+      apply Submodule.subset_span
+      exact Finset.mem_coe.mpr (Finset.mem_image.mpr ⟨i,Finset.mem_filter.mpr ⟨Finset.mem_univ _,hi⟩,rfl⟩)
+    · exact Submodule.zero_mem _
+  have hc : I.card ≤ k := by
+    have hcount : (I.card : ℝ) =
+        ∑ i : Fin (Module.finrank 𝕜 E), if i.val < k then (1:ℝ) else 0 := by
+      rw [Finset.sum_ite]
+      simp [I]
+    rw [count_initial_segment] at hcount
+    exact_mod_cast (show (I.card : ℝ) ≤ (k : ℝ) by rw [hcount]; exact_mod_cast min_le_right _ _)
+  calc
+    Module.finrank 𝕜 (truncateOperator T v k).range ≤
+        Module.finrank 𝕜 (Submodule.span 𝕜 (J : Set F)) := Submodule.finrank_mono hle
+    _ ≤ J.card := finrank_span_finset_le_card J
+    _ ≤ I.card := Finset.card_image_le
+    _ ≤ k := hc
+
+theorem singular_basis_vector_norm (T : E →ₗ[𝕜] F)
+    (v : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E)
+    (h : ∀ i,T.adjoint (T (v i))=(((T.singularValues i)^2 : ℝ) : 𝕜) • v i)
+    (i : Fin (Module.finrank 𝕜 E)) :
+    ‖T (v i)‖=T.singularValues i := by
+  have he := adjoint_relation T (v i) (T (v i))
+  rw [h i,inner_smul_right,inner_self_eq_norm_sq_to_K,inner_self_eq_norm_sq_to_K,
+    v.orthonormal.norm_eq_one] at he
+  have he' : ‖T (v i)‖^2=T.singularValues i ^ 2 := by
+    simpa [RCLike.ofReal_pow] using congrArg RCLike.re he
+  nlinarith [norm_nonneg (T (v i)),T.singularValues_nonneg i]
+
+theorem truncate_frobenius_error (T : E →ₗ[𝕜] F)
+    (v : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E)
+    (h : ∀ i,T.adjoint (T (v i))=(((T.singularValues i)^2 : ℝ) : 𝕜) • v i)
+    (k : ℕ) :
+    Pending.FrobeniusSq (T-truncateOperator T v k) v =
+      ∑ i : Fin (Module.finrank 𝕜 E), if k ≤ i.val then T.singularValues i ^ 2 else 0 := by
+  unfold Pending.FrobeniusSq
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [LinearMap.sub_apply,truncate_on_basis]
+  by_cases hi : i.val < k
+  · simp [hi,not_le_of_gt hi]
+  · simp [hi,Nat.le_of_not_gt hi,singular_basis_vector_norm T v h i]
+
+theorem truncate_exact_of_rank_le (T : E →ₗ[𝕜] F)
+    (v : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E)
+    (h : ∀ i,T.adjoint (T (v i))=(((T.singularValues i)^2 : ℝ) : 𝕜) • v i)
+    (k : ℕ) (hk : Module.finrank 𝕜 T.range ≤ k) :
+    truncateOperator T v k=T := by
+  apply v.toBasis.ext
+  intro i
+  rw [truncate_on_basis]
+  split_ifs with hi
+  · rfl
+  · have hz := T.singularValues_eq_zero_iff_le_finrank_range.mpr (hk.trans (Nat.le_of_not_gt hi))
+    have hn := singular_basis_vector_norm T v h i
+    rw [hz] at hn
+    exact (norm_eq_zero.mp hn).symm
+
+-- Rank-nullity yields a nonzero kernel vector on any subspace whose
+-- dimension exceeds the rank of the competing approximation.
+theorem low_rank_kernel_on_subspace (B : E →ₗ[𝕜] F)
+    (U : Submodule 𝕜 E) (h : Module.finrank 𝕜 B.range < Module.finrank 𝕜 U) :
+    ∃ x : U, (x:E) ≠ 0 ∧ B x=0 := by
+  let L := B.comp U.subtype
+  have hr : L.range ≤ B.range := by
+    rintro y ⟨x,rfl⟩
+    exact ⟨(x:E),rfl⟩
+  have hd := Submodule.finrank_mono hr
+  have he := L.finrank_range_add_finrank_ker
+  have hp : 0 < Module.finrank 𝕜 L.ker := by omega
+  obtain ⟨x,hx⟩ := Module.finrank_pos_iff_exists_ne_zero.mp hp
+  refine ⟨x.val,?_,x.property⟩
+  intro hz
+  apply hx
+  apply Subtype.ext
+  apply Subtype.ext
+  exact hz
+
+theorem prefix_subspace_dimension
+    (v : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E)
+    (k : ℕ) (hk : k ≤ Module.finrank 𝕜 E) :
+    Module.finrank 𝕜 (Submodule.span 𝕜
+      (Set.range (fun i : Fin k => v ⟨i.val,i.isLt.trans_le hk⟩)))=k := by
+  have hi : Function.Injective (fun i : Fin k =>
+      (⟨i.val,i.isLt.trans_le hk⟩ : Fin (Module.finrank 𝕜 E))) := by
+    intro i j h
+    exact Fin.ext (congrArg Fin.val h)
+  simpa using finrank_span_eq_card (v.toBasis.linearIndependent.comp _ hi)
+
+theorem prefix_subspace_support
+    (v : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E)
+    (k : ℕ) (hk : k ≤ Module.finrank 𝕜 E) (x : E)
+    (hx : x ∈ Submodule.span 𝕜
+      (Set.range (fun i : Fin k => v ⟨i.val,i.isLt.trans_le hk⟩)))
+    (j : Fin (Module.finrank 𝕜 E)) (hj : k ≤ j.val) :
+    inner 𝕜 (v j) x=0 := by
+  have hle : Submodule.span 𝕜
+      (Set.range (fun i : Fin k => v ⟨i.val,i.isLt.trans_le hk⟩)) ≤
+        (v.toBasis.coord j).ker := by
+    apply Submodule.span_le.mpr
+    rintro _ ⟨i,rfl⟩
+    change v.toBasis.coord j (v ⟨i.val,i.isLt.trans_le hk⟩)=0
+    rw [Basis.coord_apply,OrthonormalBasis.coe_toBasis_repr_apply,OrthonormalBasis.repr_apply_apply]
+    have hne : j ≠ (⟨i.val,i.isLt.trans_le hk⟩ : Fin (Module.finrank 𝕜 E)) := by
+      intro he
+      have he' := congrArg Fin.val he
+      omega
+    exact v.orthonormal.inner_eq_zero hne
+  have he : v.toBasis.coord j x=0 := hle hx
+  simpa only [Basis.coord_apply,OrthonormalBasis.coe_toBasis_repr_apply,
+    OrthonormalBasis.repr_apply_apply] using he
+
+-- Operator-norm lower bound for every rank-k competitor.
+theorem eckart_young_operator_lower (T B : E →ₗ[𝕜] F)
+    (v : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E)
+    (h : ∀ i,T.adjoint (T (v i))=(((T.singularValues i)^2 : ℝ) : 𝕜) • v i)
+    (k : ℕ) (hk : k < Module.finrank 𝕜 T.range)
+    (hB : Module.finrank 𝕜 B.range ≤ k) :
+    T.singularValues k ≤ ‖(T-B).toContinuousLinearMap‖ := by
+  have hkn : k+1 ≤ Module.finrank 𝕜 E := by
+    by_contra! hh
+    have hp := T.singularValues_pos_iff_lt_finrank_range.mpr hk
+    rw [T.singularValues_of_finrank_le (by omega)] at hp
+    exact (lt_irrefl 0) hp
+  let U := Submodule.span 𝕜 (Set.range
+    (fun i : Fin (k+1) => v ⟨i.val,i.isLt.trans_le hkn⟩))
+  have hd : Module.finrank 𝕜 U=k+1 := prefix_subspace_dimension v (k+1) hkn
+  obtain ⟨x,hx,hBx⟩ := low_rank_kernel_on_subspace B U (by omega)
+  let y : E := (x:E)
+  have hny : 0 < ‖y‖ := norm_pos_iff.mpr hx
+  have hs : T.singularValues k ^ 2 * ‖y‖^2 ≤ ‖T y‖^2 := by
+    rw [singular_weighted_norm T v h y,← v.sum_sq_norm_inner_right y,Finset.mul_sum]
+    apply Finset.sum_le_sum
+    intro i _
+    by_cases hi : i.val ≤ k
+    · have hh := T.singularValues_antitone hi
+      have hsq : T.singularValues k ^ 2 ≤ T.singularValues i ^ 2 := by
+        nlinarith [mul_nonneg (sub_nonneg.mpr hh)
+          (add_nonneg (T.singularValues_nonneg i) (T.singularValues_nonneg k))]
+      exact mul_le_mul_of_nonneg_right hsq (sq_nonneg _)
+    · have hz := prefix_subspace_support v (k+1) hkn y x.property i (by omega)
+      simp [hz]
+  have hl : T.singularValues k * ‖y‖ ≤ ‖T y‖ := by
+    rw [← mul_pow] at hs
+    nlinarith [norm_nonneg (T y),mul_nonneg (T.singularValues_nonneg k) (norm_nonneg y)]
+  have hu := (T-B).toContinuousLinearMap.le_opNorm y
+  change ‖T y-B y‖ ≤ ‖(T-B).toContinuousLinearMap‖ * ‖y‖ at hu
+  rw [show B y=0 from hBx,sub_zero] at hu
+  exact (mul_le_mul_right hny).mp (hl.trans hu)
+
+end RankApproximation015
+
 #print axioms quotient_dimension
 #print axioms quotient_kernel
 #print axioms quotient_surjective
@@ -2202,5 +2399,16 @@ end NormalSpectralCompletion012
 #print axioms orthonormal_eigenbasis_implies_normal
 #print axioms complex_normal_spectral_full
 
-#eval IO.println "END LIN2-014"
+#print axioms truncate_on_basis
+#print axioms truncate_formula
+#print axioms truncate_rank_bound
+#print axioms singular_basis_vector_norm
+#print axioms truncate_frobenius_error
+#print axioms truncate_exact_of_rank_le
+#print axioms low_rank_kernel_on_subspace
+#print axioms prefix_subspace_dimension
+#print axioms prefix_subspace_support
+#print axioms eckart_young_operator_lower
+
+#eval IO.println "END LIN2-015"
 end Tokuron.LIN2
