@@ -83,3 +83,20 @@ Darboux の実際の分割・上下和・標本和の定義を追加したが、
 - CAL2-003 source commit: `6c8413f73c45cd86fb320fe639302a99e9a10c00`、blob: `ba29258c7affad83e7fd497de07b94e7a5370d8c`。
 - 検査宣言110件を同じ順で維持。Fin の引数、部分列の定理名、合成時の点の一致、minSmoothness、階乗記法、Haar測度の名前空間、積分公式の適用、不要な仮定を修正。
 - 未実行。原稿との対応に関する上記の留保はすべて継続する。特に Darboux/Jordan と Lebesgue の橋渡しおよび原稿証明は未完。
+
+## CAL2-004 対応補完
+
+CAL2-003 は全110宣言が成功（エラー・警告・sorryAx なし）。実行記録は [CAL2-003.json](../results/CAL2-003.json)。
+
+CAL2-004: commit `f59145f652db734f26bf87c1f5001facee8cb811`、blob `67e08a07f5d1f3abe4fbbb7446654a71cd104132`、122宣言（未実行）。前回の110件を保持した。
+
+| 項目 | 追加候補 | 留保 |
+|---|---|---|
+| 1–4 | darboux_actual_criterion, darboux_value_identification, partition_cell_integral_bounds | 実際の分割の共通細分と上下和の有界性、全区間の積分の挟み撃ちはまだ仮定。セル単位の評価を追加。 |
+| 13 | log_integral_definition | Lebesgue 区間積分による対数の定義。Riemann 積分との一般の同一視は未完。 |
+| 20 | series_root_divergence_from_frequent_lower_bound | 根の上極限から頻繁な下界を導く部分未完。 |
+| 23 | alternating_convergence_and_error | 交代級数の収束と各部分和の誤差を一括形式化。自然数は0始まり。 |
+| 48 | lagrange_regular_multipliers | 全射な制約微分に対する乗数の正規化。有限次元の座標・勾配表示は未完。 |
+| 50–51 | box_volume_measure_agreement, jordan_null_measure_bound, jordan_null_is_measure_zero, jordan_null_compact_measure_zero, jordan_measurable_frontier_measure_zero | 矩形体積の一致、有限被覆によるJordan零集合からLebesgue零集合への一方向。境界判定の逆方向・指示関数のDarboux可積分性の同値は未完。 |
+
+この補完によって原稿の64件が完全に形式化されたとはしない。特にJordan積分の構成、変数変換公式のJordan版、偏微分と高階微分の対応、原稿証明の依存関係は未完。
