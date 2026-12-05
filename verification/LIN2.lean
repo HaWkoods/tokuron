@@ -5,7 +5,7 @@ open scoped BigOperators InnerProductSpace
 
 namespace Tokuron.LIN2
 
--- LIN2-027. Work in progress. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
+-- LIN2-028. Work in progress. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
 -- Library results are not a verification of the printed proofs.
 -- Mathlib's inner product is linear in the second slot; the lecture
 -- uses the reversed convention.
@@ -3853,7 +3853,9 @@ theorem jordan_general_kernel_dimension (T : Module.End K V) (J : Pending.Jordan
   calc
     _ = Fintype.card (Σ i : Fin J.r, Fin (jordanGeneralLength T J a k i)) :=
       finrank_span_eq_card hli
-    _ = _ := by simp [Fintype.card_sigma,jordanGeneralLength]
+    _ = _ := by
+      rw [Fintype.card_sigma]
+      simp only [Fintype.card_fin, jordanGeneralLength]
 
 -- The nullity differences identify the multiplicity of each pair (eigenvalue,length).
 theorem jordan_block_multiplicity_unique (T : Module.End K V)
@@ -4303,5 +4305,5 @@ end Inner025
 #print axioms cauchy_schwarz_equality_full
 #print axioms unitary_basis_full
 
-#eval IO.println "END LIN2-027"
+#eval IO.println "END LIN2-028"
 end Tokuron.LIN2
