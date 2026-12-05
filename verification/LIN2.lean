@@ -5,7 +5,7 @@ open scoped BigOperators InnerProductSpace
 
 namespace Tokuron.LIN2
 
--- LIN2-043. Work in progress. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
+-- LIN2-044. Work in progress. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
 -- Library results are not a verification of the printed proofs.
 -- Mathlib's inner product is linear in the second slot; the lecture
 -- uses the reversed convention.
@@ -6189,7 +6189,8 @@ theorem matrix_cayley_hamilton_by_coefficients (A : Matrix ι ι K) :
     _ = ∑ j ∈ Finset.range n,A^j*(D j-A*D (j+1)) := by
       apply Finset.sum_congr rfl
       intro j _
-      rw [hc,Algebra.smul_def,Algebra.commutes]
+      rw [hc,Algebra.smul_def]
+      exact (Algebra.commutes (A.charpoly.coeff j) (A^j)).eq
     _ = D 0-A^n*D n := cayley_hamilton_coefficient_telescope A D n
     _ = 0 := by rw [hD0,hDn,mul_zero,sub_zero]
 
@@ -6317,8 +6318,7 @@ theorem positive_operator_square_root_by_spectrum (B : E →ₗ[𝕜] E) :
     rw [← hR.2]
     change R (R (c i))=_
     rw [hRc,map_smul,hRc,smul_smul]
-    norm_cast
-    ring
+    norm_cast <;> ring
   have hSc := hS.2.2.2 (μ i^2) (sq_nonneg _) (c i) hBc
   change S (c i)=_ at hSc
   rw [Real.sqrt_sq (hμ i)] at hSc
@@ -6359,7 +6359,7 @@ theorem complex_polynomial_root_from_minimum (p : ℂ[X]) (hp : 0<p.degree) :
       rw [he,Polynomial.eval_zero,sub_add_cancel] at h
       simpa using (sub_eq_zero.mp h.symm)
     rw [hconst] at hp
-    exact (not_lt_of_ge Polynomial.degree_C_le) hp
+    exact (not_lt_of_ge (Polynomial.degree_C_le : (C a).degree ≤ 0)) hp
   let k := q.rootMultiplicity 0
   obtain ⟨r,hr,hrnd⟩ := Polynomial.exists_eq_pow_rootMultiplicity_mul_and_not_dvd q hq 0
   have hfactor : q=X^k*r := by simpa [k] using hr
@@ -6425,7 +6425,8 @@ theorem complex_polynomial_root_from_minimum (p : ℂ[X]) (hp : 0<p.degree) :
       t^k*‖w‖^k*‖r.eval x-r.eval 0‖ ≤
           t^k*‖w‖^k*(‖r.eval 0‖/2) :=
         mul_le_mul_of_nonneg_left herror.le (by positivity)
-      _=t^k*‖a‖/2 := by rw [mul_assoc,mul_div_assoc,hnormw]
+      _=(t^k*(‖w‖^k*‖r.eval 0‖))/2 := by ring
+      _=t^k*‖a‖/2 := by rw [hnormw]
   have hlt : ‖p.eval (x+z)‖<‖a‖ := by
     rw [heval]
     calc
@@ -6438,5 +6439,40 @@ theorem complex_polynomial_root_from_minimum (p : ℂ[X]) (hp : 0<p.degree) :
 
 #print axioms complex_polynomial_root_from_minimum
 
-#eval IO.println "END LIN2-043"
+
+-- Remove one linear factor at a time, using the preceding root existence
+-- proof rather than the algebraic-closure instance.
+theorem complex_monic_factorization_by_induction (p : ℂ[X]) (hp : p.Monic) :
+    ∃ l : List ℂ, l.length=p.natDegree ∧
+      p=(l.map (fun z => X-C z)).prod := by
+  classical
+  generalize hn : p.natDegree=n
+  induction n using Nat.strong_induction_on generalizing p with
+  | ind n ih =>
+    by_cases hz : n=0
+    · have hdeg : p.natDegree=0 := hn.trans hz
+      have he : p=1 := by
+        rw [Polynomial.eq_C_of_natDegree_eq_zero hdeg]
+        rw [← Polynomial.leadingCoeff, hp.leadingCoeff, C_1]
+      exact ⟨[],by simp [hdeg],by simp [he]⟩
+    · have hpos : 0<p.degree := by
+        rw [Polynomial.degree_eq_natDegree hp.ne_zero,hn]
+        exact_mod_cast Nat.pos_of_ne_zero hz
+      obtain ⟨a,ha⟩ := complex_polynomial_root_from_minimum p hpos
+      obtain ⟨q,hq⟩ := Polynomial.dvd_iff_isRoot.mpr ha
+      have hmon : q.Monic := (Polynomial.monic_X_sub_C a).of_mul_monic_left
+        (hq ▸ hp)
+      have hdeg : n=1+q.natDegree := by
+        rw [← hn,hq,Polynomial.natDegree_mul (Polynomial.X_sub_C_ne_zero a)
+          hmon.ne_zero,Polynomial.natDegree_X_sub_C]
+      obtain ⟨l,hl,he⟩ := ih q.natDegree (by omega) q hmon rfl
+      refine ⟨a::l,?_,?_⟩
+      · simp [hl]
+        omega
+      · simp only [List.map_cons,List.prod_cons]
+        exact hq.trans (congrArg (fun f : ℂ[X] => (X-C a)*f) he)
+
+#print axioms complex_monic_factorization_by_induction
+
+#eval IO.println "END LIN2-044"
 end Tokuron.LIN2
