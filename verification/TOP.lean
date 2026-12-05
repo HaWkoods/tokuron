@@ -8,7 +8,8 @@ Mathlib alternative proofs are used. No claim of compilation success.
 Coverage is partial: selected statements across lectures 1–15.
 -/
 namespace Tokuron.TOP
-open Set Filter Topology
+open Set Filter Topology TopologicalSpace
+noncomputable section
 universe u v w
 section Metric
 variable {X : Type u} [MetricSpace X]
@@ -28,7 +29,9 @@ theorem p1_3b (x y u v : X) :
   have h₁ := p1_3a x u y
   have h₂ := p1_3a y v u
   rw [dist_comm y u, dist_comm v u] at h₂
-  have h₃ := abs_add (dist x y - dist u y) (dist u y - dist u v)
+  have h₃ : |(dist x y - dist u y) + (dist u y - dist u v)| ≤
+      |dist x y - dist u y| + |dist u y - dist u v| := by
+    exact abs_add_le _ _
   calc
     |dist x y - dist u v| =
         |(dist x y - dist u y) + (dist u y - dist u v)| := by ring_nf
@@ -194,7 +197,7 @@ theorem p3_7 (t₁ t₂ : TopologicalSpace X) (B C : Set (Set X))
     exact ⟨W, hW, hxW, hWV.trans hVU⟩
 
 -- TOP-D-3.4 / TOP-T-3.5: generated topology and finite intersections.
--- The finite-intersection basis characterization still needs a separate theorem.
+-- The finite-intersection basis characterization is t3_5b below.
 def d3_4Generated (S : Set (Set X)) : TopologicalSpace X :=
   TopologicalSpace.generateFrom S
 
@@ -367,7 +370,7 @@ theorem p10_2d (h : ∀ x : X, IsClosed ({x} : Set X)) : T1Space X :=
 
 -- TOP-T-10.3
 theorem t10_3a : T2Space X ↔ IsClosed {p : X × X | p.1 = p.2} := by
-  first | exact t2Space_iff_isClosed_diagonal | exact?
+  exact t2_iff_isClosed_diagonal
 theorem t10_3b [T2Space X] (s : ℕ → X) (x y : X)
     (hx : Tendsto s atTop (𝓝 x)) (hy : Tendsto s atTop (𝓝 y)) :
     x = y := tendsto_nhds_unique hx hy
@@ -404,7 +407,7 @@ theorem t11_2a [CompactSpace X] {J : Type w} (F : J → Set X)
   obtain ⟨s, hs⟩ := (isCompact_univ : IsCompact (univ : Set X)).elim_finite_subfamily_closed F hc hd
   obtain ⟨x, hx⟩ := hf s
   exact Set.disjoint_left.mp hs (Set.mem_univ x) hx
--- Converse FIP direction remains to be added.
+-- Converse FIP direction is t11_2b below.
 
 -- TOP-T-11.3
 theorem t11_3a [CompactSpace X] (A : Set X) (hA : IsClosed A) :
@@ -593,7 +596,7 @@ def d15_4b (A : Set X) : Prop :=
 -- TOP-T-15.5 (dense open intersections)
 theorem t15_5a (G : ℕ → Set X) (ho : ∀ n, IsOpen (G n))
     (hd : ∀ n, Dense (G n)) : Dense (⋂ n, G n) := by
-  first | exact dense_iInter_of_isOpen ho hd | exact?
+  exact dense_iInter_of_isOpen_nat ho hd
 end Category
 
 #print axioms p10_2a
@@ -658,7 +661,7 @@ def d2_5 (t₁ t₂ : TopologicalSpace X) : Prop :=
 -- TOP-P-2.6
 theorem p2_6a (T : Set (TopologicalSpace X)) (U : Set X) :
     (sSup T).IsOpen U ↔ ∀ t ∈ T, t.IsOpen U := by
-  first | exact isOpen_sSup_iff | exact?
+  exact isOpen_sSup_iff
 theorem p2_6b (S : Set (Set X)) :
     ∃ t : TopologicalSpace X, (∀ U ∈ S, t.IsOpen U) ∧
       ∀ t' : TopologicalSpace X, (∀ U ∈ S, t'.IsOpen U) → d2_5 t t' := by
@@ -698,7 +701,15 @@ theorem p4_2b (B : Set (Set X)) (hB : IsTopologicalBasis B)
 -- TOP-T-4.4: closure characterized by arbitrary neighborhoods.
 theorem t4_4a (A : Set X) (x : X) :
     x ∈ closure A ↔ ∀ U ∈ 𝓝 x, (U ∩ A).Nonempty := by
-  first | exact mem_closure_iff_nhds | exact?
+  constructor
+  · intro h U hU
+    obtain ⟨V, hVU, hVo, hxV⟩ := mem_nhds_iff.mp hU
+    obtain ⟨y, hyV, hyA⟩ := mem_closure_iff.mp h V hVo hxV
+    exact ⟨y, hVU hyV, hyA⟩
+  · intro h
+    apply mem_closure_iff.mpr
+    intro V hVo hxV
+    exact h V (hVo.mem_nhds hxV)
 
 -- TOP-C-4.7
 theorem c4_7a (A : Set X) :
@@ -746,10 +757,10 @@ theorem p5_6b (e : X ≃ Y) : Continuous e.symm ↔ IsClosedMap e := by
 theorem p6_2b (A : Set X) (B : Set A) :
     IsClosed B ↔ ∃ F : Set X, IsClosed F ∧
       (Subtype.val : A → X) ⁻¹' F = B := by
-  first | exact isClosed_induced_iff | exact?
+  exact isClosed_induced_iff
 theorem p6_2c (A : Set X) (B : Set A) :
     closure B = (Subtype.val : A → X) ⁻¹' closure (Subtype.val '' B) := by
-  first | exact IsInducing.subtypeVal.closure_eq_preimage_closure_image B | exact?
+  exact IsInducing.subtypeVal.closure_eq_preimage_closure_image B
 theorem p6_2d (A : Set X) (B : Set (Set X)) (hB : IsTopologicalBasis B) :
     IsTopologicalBasis ((fun U => (Subtype.val : A → X) ⁻¹' U) '' B) :=
   IsInducing.subtypeVal.isTopologicalBasis hB
@@ -919,6 +930,7 @@ variable {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
 theorem t5_2e (S : Set (Set Y)) (hS : (inferInstance : TopologicalSpace Y) = generateFrom S)
     (f : X → Y) :
     Continuous f ↔ ∀ U ∈ S, IsOpen (f ⁻¹' U) := by
+  change @Continuous X Y _ (inferInstance : TopologicalSpace Y) f ↔ _
   rw [hS]
   exact continuous_generateFrom_iff
 
@@ -935,7 +947,7 @@ theorem p8_2d (q : X → Y) (V : Set Y) :
 -- TOP-D-6.1: open subsets of a subspace are traces of ambient opens.
 theorem d6_1 (A : Set X) (U : Set A) :
     IsOpen U ↔ ∃ V : Set X, IsOpen V ∧ (Subtype.val : A → X) ⁻¹' V = U := by
-  first | exact isOpen_induced_iff | exact?
+  exact isOpen_induced_iff
 
 -- TOP-D-6.4: Mathlib embedding compared with homeomorphism onto the range.
 theorem d6_4 (f : X → Y) (hf : IsEmbedding f) :
@@ -955,8 +967,8 @@ theorem t7_3b (t : TopologicalSpace (∀ j, X j))
     (h : ∀ j, @Continuous (∀ i, X i) (X j) t inferInstance (fun x => x j)) :
     t ≤ (inferInstance : TopologicalSpace (∀ j, X j)) := by
   have h' : @Continuous (∀ j, X j) (∀ j, X j) t inferInstance id := by
-    letI : TopologicalSpace (∀ j, X j) := t
-    exact continuous_pi h
+    apply continuous_pi_iff.mpr
+    exact h
   simpa using h'.le_induced
 
 -- TOP-C-7.4: product of homeomorphisms.
@@ -1020,7 +1032,7 @@ theorem p10_5c
 
 -- TOP-P-10.7: closed subspaces inherit normality.
 theorem p10_7i [NormalSpace X] (A : Set X) (hA : IsClosed A) : NormalSpace A := by
-  first | exact (hA.isClosedEmbedding_subtypeVal).normalSpace | exact?
+  exact (hA.isClosedEmbedding_subtypeVal).normalSpace
 
 -- TOP-T-11.4: separate a compact set from an outside point by disjoint opens.
 theorem t11_4b [T2Space X] (K : Set X) (hK : IsCompact K)
@@ -1087,4 +1099,152 @@ end ConnectedSupplement
 #print axioms p14_2b
 #print axioms t14_6c
 #print axioms t14_6b
+section DefinitionAlignment
+variable {X : Type u} {Y : Type v}
+variable [TopologicalSpace X] [TopologicalSpace Y]
+-- TOP-D-4.1: the filter representation of an ordinary neighborhood.
+theorem d4_1a (x : X) (U : Set X) :
+    d4_1Neighborhood x U ↔ U ∈ 𝓝 x := by
+  constructor
+  · rintro ⟨V, ho, hx, hs⟩
+    exact mem_of_superset (ho.mem_nhds hx) hs
+  · intro h
+    obtain ⟨V, hs, ho, hx⟩ := mem_nhds_iff.mp h
+    exact ⟨V, ho, hx, hs⟩
+
+def d4_1LocalBasis (x : X) (B : Set (Set X)) : Prop :=
+  (∀ U ∈ B, IsOpen U ∧ x ∈ U) ∧
+  ∀ V ∈ 𝓝 x, ∃ U ∈ B, U ⊆ V
+
+-- TOP-D-4.3: exact set-family definitions in the manuscript.
+theorem d4_3a (A : Set X) :
+    interior A = ⋃₀ {U : Set X | IsOpen U ∧ U ⊆ A} := rfl
+theorem d4_3b (A : Set X) :
+    closure A = ⋂₀ {F : Set X | IsClosed F ∧ A ⊆ F} := rfl
+theorem d4_3c (A : Set X) :
+    frontier A = closure A ∩ closure Aᶜ := by
+  rw [frontier, Set.diff_eq, closure_eq_compl_interior_compl (s := Aᶜ), compl_compl]
+
+-- TOP-D-5.1: pointwise continuity with ordinary neighborhoods.
+theorem d5_1a (f : X → Y) :
+    Continuous f ↔ ∀ V : Set Y, IsOpen V → IsOpen (f ⁻¹' V) :=
+  continuous_def
+theorem d5_1b (f : X → Y) (x : X) :
+    ContinuousAt f x ↔ ∀ V ∈ 𝓝 (f x), ∃ U ∈ 𝓝 x, MapsTo f U V := by
+  constructor
+  · intro h V hV
+    exact ⟨f ⁻¹' V, h hV, fun _ hx => hx⟩
+  · intro h
+    change Tendsto f (𝓝 x) (𝓝 (f x))
+    intro V hV
+    obtain ⟨U, hU, hmap⟩ := h V hV
+    exact mem_of_superset hU hmap
+
+-- TOP-D-5.5: exact definitions of open/closed maps.
+theorem d5_5a (f : X → Y) :
+    IsOpenMap f ↔ ∀ A : Set X, IsOpen A → IsOpen (f '' A) := Iff.rfl
+theorem d5_5b (f : X → Y) :
+    IsClosedMap f ↔ ∀ A : Set X, IsClosed A → IsClosed (f '' A) := Iff.rfl
+
+-- TOP-D-10.4: the manuscript includes T1 in regularity and normality.
+def d10_4Regular : Prop := T1Space X ∧ RegularSpace X
+def d10_4Normal : Prop := T1Space X ∧ NormalSpace X
+
+-- TOP-D-11.1: open cover formulation, not a Hausdorff condition.
+theorem d11_1 (A : Set X) :
+    IsCompact A ↔ ∀ (J : Type u) (U : J → Set X),
+      (∀ j, IsOpen (U j)) → A ⊆ ⋃ j, U j →
+      ∃ F : Finset J, A ⊆ ⋃ j ∈ F, U j := by
+  constructor
+  · intro h J U ho hc
+    exact h.elim_finite_subcover U ho hc
+  · intro h
+    apply isCompact_of_finite_subcover
+    intro J U ho hc
+    exact h J U ho hc
+
+-- TOP-D-12.1: filter order vs membership of all neighborhoods.
+theorem d12_1a (F : Filter X) (x : X) :
+    d12_1 F x ↔ ∀ U ∈ 𝓝 x, U ∈ F := Iff.rfl
+
+-- TOP-P-12.3: membership in the pushforward ultrafilter.
+theorem p12_3c (F : Ultrafilter X) (f : X → Y) (B : Set Y) :
+    B ∈ F.map f ↔ f ⁻¹' B ∈ F := by
+  rfl
+
+-- TOP-D-14.5: an arc is a path with an embedding into the ambient space.
+def d14_5Arc {x y : X} (p : Path x y) : Prop :=
+  IsEmbedding (p : Set.Icc (0 : ℝ) 1 → X)
+
+-- TOP-D-14.7: component is the union of all preconnected sets containing x.
+theorem d14_7 (x : X) :
+    connectedComponent x = ⋃₀ {A : Set X | IsPreconnected A ∧ x ∈ A} := by
+  apply Subset.antisymm
+  · intro y hy
+    exact Set.mem_sUnion.mpr ⟨connectedComponent x,
+      ⟨isPreconnected_connectedComponent, mem_connectedComponent⟩, hy⟩
+  · intro y hy
+    obtain ⟨A, hA, hyA⟩ := Set.mem_sUnion.mp hy
+    exact hA.1.subset_connectedComponent hA.2 hyA
+
+-- TOP-T-14.6: continuous image in the manuscript's empty-allowed convention.
+theorem t14_6e (f : X → Y) (hf : Continuous f) (hs : Function.Surjective f)
+    (h : d14_5 (X := X)) : d14_5 (X := Y) := by
+  intro y z
+  obtain ⟨a, rfl⟩ := hs y
+  obtain ⟨b, rfl⟩ := hs z
+  exact (h a b : Joined a b).map hf
+end DefinitionAlignment
+
+section MetricDefinitionAlignment
+variable {X : Type u} [MetricSpace X]
+-- TOP-D-1.1: elementary distance axioms.
+theorem d1_1 (x y z : X) :
+    0 ≤ dist x y ∧ (dist x y = 0 ↔ x = y) ∧
+      dist x y = dist y x ∧ dist x z ≤ dist x y + dist y z :=
+  ⟨dist_nonneg, dist_eq_zero, dist_comm _ _, dist_triangle _ _ _⟩
+
+-- TOP-P-6.5: the subtype metric induces precisely the relative topology.
+theorem p6_5b (A : Set X) (U : Set A) :
+    d1_4Open U ↔ ∃ V : Set X, IsOpen V ∧ (Subtype.val : A → X) ⁻¹' V = U :=
+  (t2_3 U).symm.trans (d6_1 A U)
+
+-- TOP-D-13.1: epsilon characterization of Cauchy sequences.
+theorem d13_1a (s : ℕ → X) :
+    CauchySeq s ↔ ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, ∀ m ≥ N, dist (s n) (s m) < ε := by
+  first | exact Metric.cauchySeq_iff | exact?
+
+-- TOP-D-13.3: sequential compactness in explicit sequence form.
+theorem d13_3a (A : Set X) :
+    IsSeqCompact A ↔ ∀ s : ℕ → X, (∀ n, s n ∈ A) →
+      ∃ x ∈ A, ∃ φ : ℕ → ℕ, StrictMono φ ∧ Tendsto (s ∘ φ) atTop (𝓝 x) :=
+  Iff.rfl
+end MetricDefinitionAlignment
+
+#print axioms d4_1a
+#print axioms d4_1LocalBasis
+#print axioms d4_3a
+#print axioms d4_3b
+#print axioms d4_3c
+#print axioms d5_1a
+#print axioms d5_1b
+#print axioms d5_5a
+#print axioms d5_5b
+#print axioms d10_4Regular
+#print axioms d10_4Normal
+#print axioms d11_1
+#print axioms d12_1a
+#print axioms p12_3c
+#print axioms d14_5Arc
+#print axioms d14_7
+#print axioms t14_6e
+#print axioms d1_1
+#print axioms p6_5b
+#print axioms d13_1a
+#print axioms d13_3a
+#print axioms d1_4Open
+#print axioms d4_1Neighborhood
+#print axioms d3_4Generated
+#print axioms d8_1
+#print axioms d9_1
 end Tokuron.TOP
