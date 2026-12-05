@@ -5,7 +5,7 @@ open scoped BigOperators InnerProductSpace
 
 namespace Tokuron.LIN2
 
--- LIN2-047. Work in progress. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
+-- LIN2-048. Work in progress. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
 -- Library results are not a verification of the printed proofs.
 -- Mathlib's inner product is linear in the second slot; the lecture
 -- uses the reversed convention.
@@ -6546,14 +6546,14 @@ end SpectralInduction045
 
 -- Induction is parameterized by the eigenvalue existence result and by
 -- whether self-adjointness must be preserved (the real case).
-universe u v
-theorem normal_span_by_dimension_induction {𝕜 : Type u} [RCLike 𝕜]
+universe u045 v045
+theorem normal_span_by_dimension_induction {𝕜 : Type u045} [RCLike 𝕜]
     (symmetric : Bool)
-    (hex : ∀ (H : Type v) [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]
+    (hex : ∀ (H : Type v045) [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]
       [FiniteDimensional 𝕜 H] [Nontrivial H] (T : H →ₗ[𝕜] H),
       IsStarNormal T → (symmetric=true → T.IsSymmetric) → ∃ a : 𝕜,T.HasEigenvalue a)
     (n : ℕ) :
-    ∀ (H : Type v) [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]
+    ∀ (H : Type v045) [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]
       [FiniteDimensional 𝕜 H] (T : H →ₗ[𝕜] H),
       Module.finrank 𝕜 H=n → IsStarNormal T →
       (symmetric=true → T.IsSymmetric) → (⨆ a : 𝕜,T.eigenspace a)=⊤ := by
@@ -6902,5 +6902,110 @@ end PrimaryGeometric047
 #print axioms jordan_minpoly_multiplicity_geometric
 #print axioms jordan_polynomial_geometric
 
-#eval IO.println "END LIN2-047"
+
+-- Lecture 13: a real symmetric matrix acquires a complex eigenvector;
+-- the eigenvalue is real and either its real or imaginary part is nonzero.
+theorem real_symmetric_has_eigenvalue_by_complexification {H : Type*}
+    [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
+    [Nontrivial H] (T : H →ₗ[ℝ] H) (h : T.IsSymmetric) :
+    ∃ a : ℝ,T.HasEigenvalue a := by
+  classical
+  let n := Fin (Module.finrank ℝ H)
+  let b := stdOrthonormalBasis ℝ H
+  let A : Matrix n n ℝ := LinearMap.toMatrix b.toBasis b.toBasis T
+  have ha : T=T.adjoint := (adjoint_unique T T).mpr h
+  have hA : A.conjTranspose=A := by
+    rw [← adjoint_matrix b b T,← ha]
+  let M : Matrix n n ℂ := A.map (fun r : ℝ => (r : ℂ))
+  have hM : M.IsHermitian := by
+    change M.conjTranspose=M
+    ext i j
+    have hh := congrArg (fun C : Matrix n n ℝ => C i j) hA
+    simpa [M,Matrix.conjTranspose_apply,Matrix.map_apply] using
+      congrArg (fun r : ℝ => (r : ℂ)) hh
+  let E := EuclideanSpace ℂ n
+  let c := EuclideanSpace.basisFun n ℂ
+  let R : E →ₗ[ℂ] E := M.toLin c.toBasis c.toBasis
+  have hR : R.IsSymmetric := (Matrix.isSymmetric_toLin_iff c).mpr hM
+  have hd : 0<Module.finrank ℝ H := Module.finrank_pos
+  letI : Nonempty n := ⟨⟨0,hd⟩⟩
+  letI : Nontrivial E := by
+    change Nontrivial (EuclideanSpace ℂ n)
+    infer_instance
+  obtain ⟨μ,hμ⟩ := eigenvalue_exists_complex R
+  obtain ⟨v,hv,hv0⟩ := hμ.exists_hasEigenvector
+  have hμreal : (μ.re : ℂ)=μ :=
+    (RCLike.conj_eq_iff_re.mp (hR.conj_eigenvalue_eq_self hμ))
+  let z : n → ℂ := fun i => c.toBasis.repr v i
+  have hz0 : z≠0 := by
+    intro he
+    apply hv0
+    apply c.toBasis.repr.injective
+    ext i
+    exact congrFun he i
+  have hz : M.mulVec z=μ • z := by
+    have he := LinearMap.toMatrix_mulVec_repr c.toBasis c.toBasis R v
+    rw [Matrix.toMatrix_toLin] at he
+    rw [mem_eigenspace_iff.mp hv,map_smul] at he
+    ext i
+    exact congrFun he i
+  let x : n → ℝ := fun i => (z i).re
+  let y : n → ℝ := fun i => (z i).im
+  have hx : A.mulVec x=μ.re • x := by
+    ext i
+    have he := congrArg Complex.reLm (congrFun hz i)
+    rw [← hμreal] at he
+    simpa [M,x,Matrix.mulVec,dotProduct,map_sum,Complex.mul_re,Pi.smul_apply,
+      smul_eq_mul] using he
+  have hy : A.mulVec y=μ.re • y := by
+    ext i
+    have he := congrArg Complex.imLm (congrFun hz i)
+    rw [← hμreal] at he
+    simpa [M,y,Matrix.mulVec,dotProduct,map_sum,Complex.mul_im,Pi.smul_apply,
+      smul_eq_mul] using he
+  have hxy : x≠0 ∨ y≠0 := by
+    by_contra! he
+    apply hz0
+    funext i
+    apply Complex.ext
+    · exact congrFun he.1 i
+    · exact congrFun he.2 i
+  obtain ⟨w,hw,hwa⟩ : ∃ w : n → ℝ,w≠0 ∧ A.mulVec w=μ.re • w := by
+    rcases hxy with h0|h0
+    · exact ⟨x,h0,hx⟩
+    · exact ⟨y,h0,hy⟩
+  let e := b.toBasis.equivFun
+  let u := e.symm w
+  have hu : u≠0 := by
+    intro he
+    apply hw
+    rw [← e.apply_symm_apply w,show e.symm w=0 from he,map_zero]
+  have hTu : T u=μ.re • u := by
+    apply e.injective
+    have he := LinearMap.toMatrix_mulVec_repr b.toBasis b.toBasis T u
+    change A.mulVec (e u)=e (T u) at he
+    rw [show e u=w from e.apply_symm_apply w,hwa] at he
+    rw [map_smul,show e u=w from e.apply_symm_apply w]
+    exact he.symm
+  exact ⟨μ.re,hasEigenvalue_of_hasEigenvector ⟨mem_eigenspace_iff.mpr hTu,hu⟩⟩
+
+theorem real_selfadjoint_spectral_complexification_induction {H : Type*}
+    [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
+    (T : H →ₗ[ℝ] H) : Pending.RealSpectralConverseGoal T := by
+  constructor
+  · intro h
+    have hn := symmetric_is_normal T h
+    have hs : (⨆ a : ℝ,T.eigenspace a)=⊤ :=
+      normal_span_by_dimension_induction true
+        (fun W _ _ _ _ R _ hR =>
+          real_symmetric_has_eigenvalue_by_complexification R (hR rfl))
+        (Module.finrank ℝ H) H T rfl hn (fun _ => h)
+    obtain ⟨b,d,hd⟩ := normal_spanning_eigenspaces_basis T hn hs
+    exact ⟨b,d,by simpa using hd⟩
+  · exact (selfadjoint_spectral_equivalence T).mpr
+
+#print axioms real_symmetric_has_eigenvalue_by_complexification
+#print axioms real_selfadjoint_spectral_complexification_induction
+
+#eval IO.println "END LIN2-048"
 end Tokuron.LIN2
