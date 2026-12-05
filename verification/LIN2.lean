@@ -5,7 +5,7 @@ open scoped BigOperators InnerProductSpace
 
 namespace Tokuron.LIN2
 
--- LIN2-048. Work in progress. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
+-- LIN2-049. Work in progress. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
 -- Library results are not a verification of the printed proofs.
 -- Mathlib's inner product is linear in the second slot; the lecture
 -- uses the reversed convention.
@@ -7007,5 +7007,74 @@ theorem real_selfadjoint_spectral_complexification_induction {H : Type*}
 #print axioms real_symmetric_has_eigenvalue_by_complexification
 #print axioms real_selfadjoint_spectral_complexification_induction
 
-#eval IO.println "END LIN2-048"
+
+-- Final statement-level bridges: identify the dual basis itself with
+-- the delta functionals; make the unit-sphere definition of the
+-- operator norm explicit (including the zero-dimensional domain).
+section FinalStatements049
+variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
+
+theorem dual_basis_delta_full {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (b : Basis ι K V) :
+    ∃ d : Basis ι K (Module.Dual K V),
+      (∀ i j, d i (b j)=if i=j then 1 else 0) ∧
+      (∀ i (f : Module.Dual K V),
+        (∀ j, f (b j)=if i=j then 1 else 0) → f=d i) := by
+  classical
+  refine ⟨b.dualBasis,?_,?_⟩
+  · intro i j
+    simpa [eq_comm] using b.dualBasis_apply_self i j
+  · intro i f hf
+    apply b.ext
+    intro j
+    rw [hf,b.dualBasis_apply_self]
+    simp [eq_comm]
+
+end FinalStatements049
+
+section NormStatement049
+variable {𝕜 E F : Type*} [RCLike 𝕜]
+  [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E]
+  [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 F]
+
+theorem operator_norm_attained_on_unit_sphere (T : E →ₗ[𝕜] F) [Nontrivial E] :
+    IsGreatest {r : ℝ | ∃ x : E, ‖x‖=1 ∧ r=‖T x‖}
+      ‖T.toContinuousLinearMap‖ := by
+  have hbound (x : E) (hx : ‖x‖=1) : ‖T x‖≤‖T.toContinuousLinearMap‖ := by
+    have he := T.toContinuousLinearMap.le_opNorm x
+    simpa [hx] using he
+  refine ⟨?_,?_⟩
+  · obtain ⟨v,hv⟩ := svd_right_basis T
+    let i : Fin (Module.finrank 𝕜 E) := ⟨0,Module.finrank_pos⟩
+    refine ⟨v i,v.orthonormal.norm_eq_one i,?_⟩
+    by_cases hT : T=0
+    · subst T
+      simp
+    · rw [operator_norm_max_singular T hT]
+      have he := adjoint_relation T (v i) (T (v i))
+      rw [hv i,inner_smul_right,inner_self_eq_norm_sq_to_K,inner_self_eq_norm_sq_to_K,
+        v.orthonormal.norm_eq_one] at he
+      have he' : ‖T (v i)‖^2=T.singularValues 0 ^ 2 := by
+        simpa [i,RCLike.ofReal_pow] using congrArg RCLike.re he
+      nlinarith [norm_nonneg (T (v i)),T.singularValues_nonneg 0]
+  · intro r hr
+    obtain ⟨x,hx,rfl⟩ := hr
+    exact hbound x hx
+
+theorem operator_norm_zero_dimensional_domain (T : E →ₗ[𝕜] F)
+    (h : Module.finrank 𝕜 E=0) : ‖T.toContinuousLinearMap‖=0 := by
+  letI : Subsingleton E := Module.finrank_zero_iff.mp h
+  have he : T=0 := by
+    ext x
+    have hx : x=0 := Subsingleton.elim _ _
+    simp [hx]
+  simp [he]
+
+end NormStatement049
+
+#print axioms dual_basis_delta_full
+#print axioms operator_norm_attained_on_unit_sphere
+#print axioms operator_norm_zero_dimensional_domain
+
+#eval IO.println "END LIN2-049"
 end Tokuron.LIN2
