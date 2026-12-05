@@ -5,7 +5,7 @@ open scoped BigOperators InnerProductSpace
 
 namespace Tokuron.LIN2
 
--- LIN2-017. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
+-- LIN2-018. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
 -- Library results are not a verification of the printed proofs.
 -- Mathlib's inner product is linear in the second slot; the lecture
 -- uses the reversed convention.
@@ -2692,5 +2692,94 @@ end RankApproximation017
 #print axioms eckart_young_frobenius_optimal
 #print axioms eckart_young_full
 
-#eval IO.println "END LIN2-017"
+-- Lecture 9: Jordan chains and recovery of the block lengths.
+section Jordan018
+variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
+
+theorem jordan_shift_on_basis (T : Module.End K V) (J : Pending.JordanData T)
+    (i : Fin J.r) (j : Fin (J.s i)) :
+    (T - J.a i • (1 : Module.End K V)) (J.b ⟨i,j⟩) =
+      if j.val = 0 then 0 else J.b ⟨i,⟨j.val-1,
+        lt_of_le_of_lt (Nat.sub_le _ _) j.isLt⟩⟩ := by
+  rw [LinearMap.sub_apply, J.action]
+  simp
+
+theorem jordan_shift_power_on_basis (T : Module.End K V) (J : Pending.JordanData T)
+    (i : Fin J.r) (j : Fin (J.s i)) (k : ℕ) :
+    ((T - J.a i • (1 : Module.End K V))^k) (J.b ⟨i,j⟩) =
+      if k ≤ j.val then J.b ⟨i,⟨j.val-k,
+        lt_of_le_of_lt (Nat.sub_le _ _) j.isLt⟩⟩ else 0 := by
+  induction k generalizing j with
+  | zero => simp
+  | succ k ih =>
+    rw [pow_succ]
+    change ((T - J.a i • (1 : Module.End K V))^k)
+      ((T - J.a i • (1 : Module.End K V)) (J.b ⟨i,j⟩)) = _
+    rw [jordan_shift_on_basis T J]
+    by_cases hj : j.val = 0
+    · simp [hj]
+    · rw [if_neg hj, ih]
+      split_ifs with h1 h2
+      · congr 2
+        omega
+      · omega
+      · omega
+      · rfl
+
+theorem jordan_shift_power_kills_iff (T : Module.End K V) (J : Pending.JordanData T)
+    (i : Fin J.r) (j : Fin (J.s i)) (k : ℕ) :
+    ((T - J.a i • (1 : Module.End K V))^k) (J.b ⟨i,j⟩) = 0 ↔
+      j.val < k := by
+  rw [jordan_shift_power_on_basis T J]
+  split_ifs with h
+  · exact iff_of_false (J.b.ne_zero _) (by omega)
+  · exact iff_of_true rfl (by omega)
+
+theorem jordan_shift_block_exponent (T : Module.End K V) (J : Pending.JordanData T)
+    (i : Fin J.r) (k : ℕ) :
+    (∀ j : Fin (J.s i),
+      ((T - J.a i • (1 : Module.End K V))^k) (J.b ⟨i,j⟩) = 0) ↔
+        J.s i ≤ k := by
+  constructor
+  · intro h
+    let j : Fin (J.s i) := ⟨J.s i - 1, by have hp := J.positive i; omega⟩
+    have hh := (jordan_shift_power_kills_iff T J i j k).mp (h j)
+    change J.s i - 1 < k at hh
+    have hp := J.positive i
+    omega
+  · intro h j
+    exact (jordan_shift_power_kills_iff T J i j k).mpr (lt_of_lt_of_le j.isLt h)
+
+-- The combinatorial part of the nullity formula, conditional on a block
+-- decomposition and the individual block nullities.
+theorem jordan_nullity_difference {r : ℕ} (s : Fin r → ℕ) (k : ℕ) :
+    (∑ i, min k (s i)) +
+      (∑ i : Fin r, if k < s i then (1 : ℕ) else 0) =
+      ∑ i, min (k+1) (s i) := by
+  classical
+  rw [← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro i _
+  split_ifs <;> omega
+
+theorem jordan_exact_length_count {r : ℕ} (s : Fin r → ℕ) (k : ℕ) :
+    (∑ i : Fin r, if k+1 < s i then (1 : ℕ) else 0) +
+      (∑ i : Fin r, if s i = k+1 then (1 : ℕ) else 0) =
+      ∑ i : Fin r, if k < s i then (1 : ℕ) else 0 := by
+  classical
+  rw [← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro i _
+  split_ifs <;> omega
+
+end Jordan018
+
+#print axioms jordan_shift_on_basis
+#print axioms jordan_shift_power_on_basis
+#print axioms jordan_shift_power_kills_iff
+#print axioms jordan_shift_block_exponent
+#print axioms jordan_nullity_difference
+#print axioms jordan_exact_length_count
+
+#eval IO.println "END LIN2-018"
 end Tokuron.LIN2
