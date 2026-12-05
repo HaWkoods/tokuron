@@ -5,7 +5,7 @@ open scoped BigOperators InnerProductSpace
 
 namespace Tokuron.LIN2
 
--- LIN2-038. Work in progress. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
+-- LIN2-039. Work in progress. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
 -- Library results are not a verification of the printed proofs.
 -- Mathlib's inner product is linear in the second slot; the lecture
 -- uses the reversed convention.
@@ -5772,5 +5772,176 @@ theorem complex_nth_root_from_log (z : ℂ) (k : ℕ) (hk : 0<k) :
 
 #print axioms complex_nth_root_from_log
 
-#eval IO.println "END LIN2-038"
+
+-- Lectures 3 and 8: choose an element of least degree, as in the notes,
+-- rather than use Cayley--Hamilton or the Euclidean gcd for existence.
+section LeastDegree039
+variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
+  [FiniteDimensional K V]
+
+theorem annihilator_exists_from_dependent_powers (T : Module.End K V) :
+    ∃ p : K[X], p≠0 ∧ aeval T p=0 := by
+  classical
+  let n := Module.finrank K (Module.End K V)
+  let v : Fin (n+1) → Module.End K V := fun i => T^i.val
+  have hdep : ¬ LinearIndependent K v := by
+    intro h
+    have hc := h.fintype_card_le_finrank
+    rw [Fintype.card_fin] at hc
+    change n+1≤n at hc
+    omega
+  rw [linearIndependent_iff'] at hdep
+  push_neg at hdep
+  obtain ⟨S,c,hzero,i,hi,hci⟩ := hdep
+  let p : K[X] := ∑ j ∈ S, monomial j.val (c j)
+  have hp : p.coeff i.val=c i := by
+    dsimp [p]
+    rw [Polynomial.coeff_sum,Finset.sum_eq_single i]
+    · simp
+    · intro j _ hji
+      rw [Polynomial.coeff_monomial]
+      split_ifs with he
+      · exact False.elim (hji (Fin.ext he))
+      · rfl
+    · exact fun h => False.elim (h hi)
+  refine ⟨p,?_,?_⟩
+  · intro h
+    rw [h,Polynomial.coeff_zero] at hp
+    exact hci hp.symm
+  · dsimp [p]
+    simp only [map_sum,Polynomial.aeval_monomial,Algebra.algebraMap_eq_smul_one,
+      smul_mul_assoc,one_mul]
+    exact hzero
+
+theorem monic_annihilator_from_dependent_powers (T : Module.End K V) :
+    ∃ p : K[X], p.Monic ∧ aeval T p=0 := by
+  classical
+  obtain ⟨p,hp,hz⟩ := annihilator_exists_from_dependent_powers T
+  refine ⟨C p.leadingCoeff⁻¹*p,?_,?_⟩
+  · exact Polynomial.monic_C_mul_of_mul_leadingCoeff_eq_one
+      (inv_mul_cancel₀ (Polynomial.leadingCoeff_ne_zero.mpr hp))
+  · rw [map_mul,hz,mul_zero]
+
+theorem minimal_polynomial_by_least_degree (T : Module.End K V) :
+    ∃! m : K[X], m.Monic ∧ aeval T m=0 ∧
+      (∀ p : K[X], aeval T p=0 ↔ m ∣ p) := by
+  classical
+  let P : ℕ → Prop := fun n => ∃ p : K[X], p.Monic ∧ aeval T p=0 ∧ p.natDegree=n
+  have hex : ∃ n,P n := by
+    obtain ⟨p,hp,hz⟩ := monic_annihilator_from_dependent_powers T
+    exact ⟨p.natDegree,p,hp,hz,rfl⟩
+  obtain ⟨m,hm,hma,hmn⟩ := Nat.find_spec hex
+  have hmin (p : K[X]) (hp : p.Monic) (ha : aeval T p=0) :
+      m.natDegree≤p.natDegree := by
+    rw [hmn]
+    exact Nat.find_min' hex ⟨p,hp,ha,rfl⟩
+  have hdiv (p : K[X]) : aeval T p=0 ↔ m ∣ p := by
+    constructor
+    · intro hp
+      obtain ⟨q,r,hqr,hr⟩ := polynomial_division p m hm.ne_zero
+      have hra : aeval T r=0 := by
+        rw [hqr,map_add,map_mul,hma,mul_zero,zero_add] at hp
+        exact hp
+      have hr0 : r=0 := by
+        rcases hr with hr|hr
+        · exact hr
+        · by_contra hne
+          let r' := normalize r
+          have hmon : r'.Monic := Polynomial.monic_normalize hne
+          have ha' : aeval T r'=0 := by
+            change aeval T (normalize r)=0
+            rw [normalize_apply,map_mul,hra,zero_mul]
+          have hle := hmin r' hmon ha'
+          change m.natDegree≤(normalize r).natDegree at hle
+          rw [Polynomial.natDegree_normalize] at hle
+          rw [Polynomial.degree_eq_natDegree hne,Polynomial.degree_eq_natDegree hm.ne_zero] at hr
+          exact (not_lt_of_ge hle) (by exact_mod_cast hr)
+      refine ⟨q,?_⟩
+      simpa [hr0,mul_comm] using hqr
+    · rintro ⟨q,rfl⟩
+      rw [map_mul,hma,zero_mul]
+  refine ⟨m,⟨hm,hma,hdiv⟩,?_⟩
+  intro p hp
+  exact dvd_antisymm_of_normalize_eq hp.1.normalize_eq_self hm.normalize_eq_self
+    ((hp.2.2 m).mp hma) ((hdiv p).mp hp.2.1)
+
+theorem minimal_polynomial_printed_proof (T : Module.End K V) :
+    Pending.MinimalPolynomialUniqueGoal T := by
+  obtain ⟨m,hm,_⟩ := minimal_polynomial_by_least_degree T
+  have hmin (q : K[X]) (hq : q.Monic) (hz : aeval T q=0) : m.degree≤q.degree :=
+    Polynomial.degree_le_of_dvd ((hm.2.2 q).mp hz) hq.ne_zero
+  refine ⟨m,⟨hm.1,hm.2.1,hmin⟩,?_⟩
+  intro p hp
+  have hd := (hm.2.2 p).mp hp.2.1
+  have he : p.degree=m.degree :=
+    le_antisymm (hp.2.2 m hm.1 hm.2.1) (hmin p hp.1 hp.2.1)
+  exact Polynomial.eq_of_monic_of_dvd_of_natDegree_le hm.1 hp.1 hd
+    (by rw [← Polynomial.degree_eq_natDegree hp.1.ne_zero,
+      ← Polynomial.degree_eq_natDegree hm.1.ne_zero] at *; exact_mod_cast he.le)
+
+end LeastDegree039
+
+section BezoutLeast039
+variable {K : Type*} [Field K]
+
+theorem monic_gcd_by_least_degree (p q : K[X]) : Pending.MonicGCDGoal p q := by
+  classical
+  intro hpq
+  let L : K[X] → Prop := fun d => ∃ a b : K[X], d=a*p+b*q
+  let P : ℕ → Prop := fun n => ∃ d : K[X], d≠0 ∧ L d ∧ d.natDegree=n
+  have hex : ∃ n,P n := by
+    rcases hpq with hp|hq
+    · exact ⟨p.natDegree,p,hp,⟨1,0,by simp⟩,rfl⟩
+    · exact ⟨q.natDegree,q,hq,⟨0,1,by simp⟩,rfl⟩
+  obtain ⟨g,hg,⟨a,b,hab⟩,hgn⟩ := Nat.find_spec hex
+  let d := normalize g
+  have hd : d.Monic := Polynomial.monic_normalize hg
+  have hdn : d.natDegree=Nat.find hex := by
+    dsimp [d]
+    rw [Polynomial.natDegree_normalize,hgn]
+  have hdL : L d := by
+    refine ⟨a*(normUnit g : K[X]),b*(normUnit g : K[X]),?_⟩
+    change normalize g=_
+    rw [normalize_apply,hab]
+    ring
+  have hmin (r : K[X]) (hr : r≠0) (hL : L r) : d.natDegree≤r.natDegree := by
+    rw [hdn]
+    exact Nat.find_min' hex ⟨r,hr,hL,rfl⟩
+  have hdiv (f : K[X]) (hf : L f) : d ∣ f := by
+    obtain ⟨u,v,huv⟩ := hf
+    obtain ⟨c,e,hce,he⟩ := polynomial_division f d hd.ne_zero
+    obtain ⟨a',b',hdab⟩ := hdL
+    have heL : L e := by
+      refine ⟨u-c*a',v-c*b',?_⟩
+      calc
+        e=f-c*d := by rw [hce]; ring
+        _=(u-c*a')*p+(v-c*b')*q := by rw [huv,hdab]; ring
+    have he0 : e=0 := by
+      rcases he with he|he
+      · exact he
+      · by_contra hne
+        have hle := hmin e hne heL
+        rw [Polynomial.degree_eq_natDegree hne,Polynomial.degree_eq_natDegree hd.ne_zero] at he
+        exact (not_lt_of_ge hle) (by exact_mod_cast he)
+    exact ⟨c,by simpa [he0,mul_comm] using hce⟩
+  have hdp : d∣p := hdiv p ⟨1,0,by simp⟩
+  have hdq : d∣q := hdiv q ⟨0,1,by simp⟩
+  have hgreat (t : K[X]) (hp : t∣p) (hq : t∣q) : t∣d := by
+    obtain ⟨u,v,huv⟩ := hdL
+    rw [huv]
+    exact dvd_add (dvd_mul_of_dvd_right hp _) (dvd_mul_of_dvd_right hq _)
+  refine ⟨d,⟨hd,hdp,hdq,hgreat,hdL⟩,?_⟩
+  intro d' h
+  exact dvd_antisymm_of_normalize_eq h.1.normalize_eq_self hd.normalize_eq_self
+    (hgreat d' h.2.1 h.2.2.1) (h.2.2.2.1 d hdp hdq)
+
+end BezoutLeast039
+
+#print axioms annihilator_exists_from_dependent_powers
+#print axioms monic_annihilator_from_dependent_powers
+#print axioms minimal_polynomial_by_least_degree
+#print axioms minimal_polynomial_printed_proof
+#print axioms monic_gcd_by_least_degree
+
+#eval IO.println "END LIN2-039"
 end Tokuron.LIN2
