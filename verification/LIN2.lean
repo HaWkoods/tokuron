@@ -5,7 +5,7 @@ open scoped BigOperators InnerProductSpace
 
 namespace Tokuron.LIN2
 
--- LIN2-045. Work in progress. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
+-- LIN2-046. Work in progress. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
 -- Library results are not a verification of the printed proofs.
 -- Mathlib's inner product is linear in the second slot; the lecture
 -- uses the reversed convention.
@@ -6652,5 +6652,108 @@ theorem real_selfadjoint_spectral_by_induction {H : Type*}
 #print axioms complex_normal_spectral_by_induction
 #print axioms real_selfadjoint_spectral_by_induction
 
-#eval IO.println "END LIN2-045"
+
+-- Lectures 8 and 9: a polynomial nonzero at the eigenvalue acts
+-- invertibly on a nilpotent perturbation of that scalar.
+section PrimaryInverse046
+variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
+
+theorem polynomial_nilpotent_perturbation_inverse (T : Module.End K V)
+    (a : K) (q : K[X]) (hq : q.eval a≠0)
+    (hn : IsNilpotent (T-a • (1 : Module.End K V))) :
+    ∃ Q : Module.End K V, aeval T q*Q=1 ∧ Q*aeval T q=1 := by
+  have hd : (X-C a) ∣ q-C (q.eval a) := by
+    apply Polynomial.dvd_iff_isRoot.mpr
+    simp [Polynomial.IsRoot]
+  obtain ⟨p,hp⟩ := hd
+  let N := T-a • (1 : Module.End K V)
+  let M := N*aeval T p
+  have hN : Commute N (aeval T p) := by
+    change N*aeval T p=aeval T p*N
+    have hc := polynomial_evaluation_commutes T (X-C a) p
+    simpa [N,aeval_C,Algebra.algebraMap_eq_smul_one] using hc
+  obtain ⟨s,hs⟩ := hn
+  have hM : M^s=0 := by
+    change (N*aeval T p)^s=0
+    rw [hN.mul_pow,show N^s=0 from hs,zero_mul]
+  have he : aeval T q=q.eval a • 1+M := by
+    have hq' : q=C (q.eval a)+(X-C a)*p := by
+      linear_combination hp
+    rw [hq',map_add,map_mul,aeval_C,Algebra.algebraMap_eq_smul_one,
+      show aeval T (X-C a)=N by simp [N,aeval_C,Algebra.algebraMap_eq_smul_one]]
+  let Q : Module.End K V := (q.eval a)⁻¹ •
+    (∑ j ∈ Finset.range s,(-(q.eval a)⁻¹ • M)^j)
+  refine ⟨Q,?_⟩
+  rw [he]
+  exact nilpotent_scalar_shift_inverse M (q.eval a) hq s hM
+
+theorem polynomial_restrict_intertwines (T : Module.End K V)
+    (U : Submodule K V) (hU : ∀ x ∈ U,T x∈U)
+    (p : K[X]) (x : U) :
+    ((aeval (T.restrict hU) p x : U) : V)=aeval T p (x : V) := by
+  have hpow (k : ℕ) :
+      (((T.restrict hU)^k x : U) : V)=(T^k) (x : V) := by
+    induction k with
+    | zero => rfl
+    | succ k ih =>
+      rw [pow_succ',pow_succ']
+      change T (((T.restrict hU)^k x : U) : V)=T ((T^k) (x : V))
+      rw [ih]
+  induction p using Polynomial.induction_on' with
+  | add p q hp hq =>
+    rw [map_add,map_add,LinearMap.add_apply,LinearMap.add_apply]
+    change ((aeval (T.restrict hU) p x : U) : V)+
+      ((aeval (T.restrict hU) q x : U) : V)=_
+    rw [hp,hq]
+  | monomial n a =>
+    rw [Polynomial.aeval_monomial,Polynomial.aeval_monomial]
+    change a • (((T.restrict hU)^n x : U) : V)=a • ((T^n) (x : V))
+    rw [hpow]
+
+theorem polynomial_injective_on_generalized_vectors (T : Module.End K V)
+    (a : K) (q : K[X]) (hq : q.eval a≠0) (l : ℕ) (x : V)
+    (hx : ((T-a • (1 : Module.End K V))^l) x=0)
+    (hz : aeval T q x=0) : x=0 := by
+  let G := T.genEigenspace a (l : ℕ∞)
+  have hxG : x∈G := by
+    change x∈T.genEigenspace a (l : ℕ∞)
+    rw [Module.End.genEigenspace_nat]
+    exact hx
+  obtain ⟨hT,N,hn,he⟩ := primary_restriction_nilpotent T a l
+  let A : Module.End K G := T.restrict hT
+  have hnil : IsNilpotent (A-a • (1 : Module.End K G)) := by
+    change IsNilpotent (T.restrict hT-a • 1)
+    rw [he,add_sub_cancel_left]
+    exact hn
+  obtain ⟨Q,_,hQ⟩ := polynomial_nilpotent_perturbation_inverse A a q hq hnil
+  let y : G := ⟨x,hxG⟩
+  have hy : aeval A q y=0 := by
+    apply Subtype.ext
+    rw [polynomial_restrict_intertwines T G hT q y]
+    exact hz
+  have hzero : y=0 := by
+    have h := LinearMap.congr_fun hQ y
+    change Q (aeval A q y)=y at h
+    rw [hy,map_zero] at h
+    exact h.symm
+  exact congrArg Subtype.val hzero
+
+-- On a generalized eigenspace belonging to a different eigenvalue,
+-- even an arbitrary power of the shifted operator has trivial kernel.
+theorem wrong_generalized_eigenspace_kernel (T : Module.End K V) (a b : K)
+    (hab : a≠b) (l k : ℕ) (x : V)
+    (hx : ((T-a • (1 : Module.End K V))^l) x=0)
+    (hy : ((T-b • (1 : Module.End K V))^k) x=0) : x=0 := by
+  apply polynomial_injective_on_generalized_vectors T a ((X-C b)^k)
+    (by simpa using pow_ne_zero k (sub_ne_zero.mpr hab)) l x hx
+  rwa [aeval_linear_power]
+
+end PrimaryInverse046
+
+#print axioms polynomial_nilpotent_perturbation_inverse
+#print axioms polynomial_restrict_intertwines
+#print axioms polynomial_injective_on_generalized_vectors
+#print axioms wrong_generalized_eigenspace_kernel
+
+#eval IO.println "END LIN2-046"
 end Tokuron.LIN2
