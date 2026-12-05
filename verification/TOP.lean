@@ -5,7 +5,7 @@ import Mathlib
 Work in progress. Not a verification submission.
 Source: lectures/TOP/main.tex; registry/knowledge/TOP.json.
 Mathlib alternative proofs are used. No claim of compilation success.
-Coverage is partial: lectures 1–5, selected statements only.
+Coverage is partial: lectures 1–9, selected statements only.
 -/
 namespace Tokuron.TOP
 open Set Filter Topology
@@ -170,4 +170,187 @@ end MetricContinuity
 #print axioms p5_4a
 #print axioms p5_4b
 #print axioms c5_3
+section Basis
+variable {X : Type u} [TopologicalSpace X]
+-- TOP-D-3.1: IsTopologicalBasis.
+-- TOP-P-3.7: local refinement implies inclusion of open families.
+theorem p3_7 (t₁ t₂ : TopologicalSpace X) (B C : Set (Set X))
+    (hB : ∀ U, t₁.IsOpen U ↔ ∀ x ∈ U, ∃ V ∈ B, x ∈ V ∧ V ⊆ U)
+    (hC : ∀ U, t₂.IsOpen U ↔ ∀ x ∈ U, ∃ V ∈ C, x ∈ V ∧ V ⊆ U) :
+    (∀ U, t₁.IsOpen U → t₂.IsOpen U) ↔
+      (∀ V ∈ B, ∀ x ∈ V, ∃ W ∈ C, x ∈ W ∧ W ⊆ V) := by
+  constructor
+  · intro h V hV
+    apply (hC V).mp
+    apply h
+    apply (hB V).mpr
+    intro x hx
+    exact ⟨V, hV, hx, Subset.rfl⟩
+  · intro h U hU
+    apply (hC U).mpr
+    intro x hx
+    obtain ⟨V, hV, hxV, hVU⟩ := (hB U).mp hU x hx
+    obtain ⟨W, hW, hxW, hWV⟩ := h V hV x hxV
+    exact ⟨W, hW, hxW, hWV.trans hVU⟩
+
+-- TOP-D-3.4 / TOP-T-3.5: generated topology and finite intersections.
+-- The finite-intersection basis characterization still needs a separate theorem.
+def d3_4Generated (S : Set (Set X)) : TopologicalSpace X :=
+  TopologicalSpace.generateFrom S
+
+-- TOP-T-3.5 (minimality)
+theorem t3_5a (S : Set (Set X)) (t : TopologicalSpace X)
+    (h : ∀ U ∈ S, t.IsOpen U) :
+    t ≤ TopologicalSpace.generateFrom S := by
+  exact TopologicalSpace.le_generateFrom h
+end Basis
+
+section Subspace
+variable {X : Type u} {Y : Type v} {Z : Type w}
+variable [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
+-- TOP-D-6.1: subtype topology, induced by inclusion.
+-- TOP-D-6.4: IsEmbedding.
+-- TOP-P-6.2 (closed sets)
+theorem p6_2a (A : Set X) (F : Set X) (hF : IsClosed F) :
+    IsClosed ((Subtype.val : A → X) ⁻¹' F) :=
+  hF.preimage continuous_subtype_val
+
+-- TOP-T-6.3
+theorem t6_3a (A : Set X) : Continuous (Subtype.val : A → X) :=
+  continuous_subtype_val
+theorem t6_3b (A : Set X) (g : Z → A) :
+    Continuous g ↔ Continuous (fun z => (g z : X)) := by
+  constructor
+  · intro h
+    exact continuous_subtype_val.comp h
+  · intro h
+    exact Continuous.subtype_mk h _
+
+-- TOP-P-6.5 (restriction)
+theorem p6_5a (A : Set X) (f : X → Y) (hf : Continuous f) :
+    Continuous (fun x : A => f x) :=
+  hf.comp continuous_subtype_val
+end Subspace
+
+section Product
+universe i
+variable {I : Type i} {X : I → Type u} {Y : I → Type v}
+variable [∀ j, TopologicalSpace (X j)] [∀ j, TopologicalSpace (Y j)]
+variable {Z : Type w} [TopologicalSpace Z]
+-- TOP-D-7.1: dependent function space with the Mathlib product topology.
+-- TOP-T-7.3 (continuity equivalence)
+theorem t7_3a (f : Z → ∀ j, X j) :
+    Continuous f ↔ ∀ j, Continuous (fun z => f z j) := by
+  constructor
+  · intro hf j
+    exact (continuous_apply j).comp hf
+  · intro h
+    exact continuous_pi h
+
+-- TOP-C-7.4 (componentwise continuous maps)
+theorem c7_4a (f : ∀ j, X j → Y j) (hf : ∀ j, Continuous (f j)) :
+    Continuous (fun x : (∀ j, X j) => fun j => f j (x j)) := by
+  apply continuous_pi
+  intro j
+  exact (hf j).comp (continuous_apply j)
+end Product
+
+section QuotientTopology
+variable {X : Type u} {Y : Type v} {Z : Type w}
+variable [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
+-- TOP-D-8.1: coinduced topology with surjectivity.
+def d8_1 (q : X → Y) : Prop :=
+  Function.Surjective q ∧
+    ∀ V : Set Y, IsOpen V ↔ IsOpen (q ⁻¹' V)
+
+-- TOP-P-8.2 (open and closed surjections)
+theorem p8_2a (q : X → Y) (hs : Function.Surjective q)
+    (hc : Continuous q) (ho : IsOpenMap q) : d8_1 q := by
+  refine ⟨hs, ?_⟩
+  intro V
+  constructor
+  · exact fun h => h.preimage hc
+  · intro h
+    have hh := ho (q ⁻¹' V) h
+    rwa [Set.image_preimage_eq V hs] at hh
+
+theorem p8_2b (q : X → Y) (hs : Function.Surjective q)
+    (hc : Continuous q) (hf : IsClosedMap q) : d8_1 q := by
+  refine ⟨hs, ?_⟩
+  intro V
+  constructor
+  · exact fun h => h.preimage hc
+  · intro h
+    have hh : IsClosed (q ⁻¹' Vᶜ) := by
+      exact h.isClosed_compl
+    have hh' := hf (q ⁻¹' Vᶜ) hh
+    rw [Set.image_preimage_eq Vᶜ hs] at hh'
+    simpa using hh'.isOpen_compl
+
+-- TOP-T-8.3 (universal property)
+theorem t8_3a (q : X → Y) (hq : d8_1 q) (g : Y → Z) :
+    Continuous g ↔ Continuous (g ∘ q) := by
+  constructor
+  · intro hg
+    apply hg.comp
+    exact continuous_def.mpr (fun V hV => (hq.2 V).mp hV)
+  · intro hg
+    apply continuous_def.mpr
+    intro V hV
+    exact (hq.2 (g ⁻¹' V)).mpr (hV.preimage hg)
+
+-- TOP-T-8.3 (unique descent, including continuity)
+theorem t8_3b (q : X → Y) (hq : d8_1 q) (f : X → Z)
+    (hf : Continuous f) (h : ∀ x y, q x = q y → f x = f y) :
+    ∃! g : Y → Z, Continuous g ∧ g ∘ q = f := by
+  classical
+  let s : Y → X := fun y => Classical.choose (hq.1 y)
+  have hs (y : Y) : q (s y) = y := Classical.choose_spec (hq.1 y)
+  let g : Y → Z := f ∘ s
+  have he : g ∘ q = f := by
+    funext x
+    exact h (s (q x)) x (hs (q x))
+  refine ⟨g, ⟨(t8_3a q hq g).mpr (by rw [he]; exact hf), he⟩, ?_⟩
+  intro g' hg'
+  funext y
+  obtain ⟨x, hx⟩ := hq.1 y
+  subst y
+  exact (congrFun hg'.2 x).trans (congrFun he x).symm
+end QuotientTopology
+
+section Sequences
+variable {X : Type u} {Y : Type v}
+variable [TopologicalSpace X] [TopologicalSpace Y]
+-- TOP-D-9.1
+def d9_1 (s : ℕ → X) (x : X) : Prop := Tendsto s atTop (𝓝 x)
+-- TOP-P-9.2 (continuous maps preserve limits)
+theorem p9_2b (f : X → Y) (hf : Continuous f) (s : ℕ → X)
+    (x : X) (hs : d9_1 s x) : d9_1 (f ∘ s) (f x) :=
+  hf.continuousAt.tendsto.comp hs
+-- TOP-D-9.3: FirstCountableTopology, SecondCountableTopology, SeparableSpace.
+end Sequences
+
+section MetricSequences
+variable {X : Type u} [MetricSpace X]
+-- TOP-P-9.2 (metric characterization)
+theorem p9_2a (s : ℕ → X) (x : X) :
+    d9_1 s x ↔ Tendsto (fun n => dist (s n) x) atTop (𝓝 0) := by
+  exact tendsto_iff_dist_tendsto_zero
+end MetricSequences
+
+#print axioms p3_7
+#print axioms t3_5a
+#print axioms p6_2a
+#print axioms t6_3a
+#print axioms t6_3b
+#print axioms p6_5a
+#print axioms t7_3a
+#print axioms c7_4a
+#print axioms p8_2a
+#print axioms p8_2b
+#print axioms t8_3a
+#print axioms t8_3b
+#print axioms p9_2a
+#print axioms p9_2b
+
 end Tokuron.TOP
