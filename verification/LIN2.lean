@@ -698,6 +698,120 @@ theorem low_rank_operator_lower_bound {E F : Type*}
 
 end ConditionalEstimates
 
+
+section MoreCoverage
+
+theorem complex_polynomial_minimum (p : ℂ[X]) (h : 0 < p.degree) :
+    ∃ z : ℂ, ∀ w : ℂ, ‖p.eval z‖ ≤ ‖p.eval w‖ := by
+  obtain ⟨z,hz⟩ := complex_polynomial_root p h
+  exact ⟨z,fun w => by simpa [Polynomial.IsRoot.def.mp hz] using norm_nonneg (p.eval w)⟩
+
+theorem complex_polynomial_splits (p : ℂ[X]) : p.Splits :=
+  IsAlgClosed.splits p
+
+theorem complex_primary_decomposition {V : Type*} [AddCommGroup V] [Module ℂ V]
+    [FiniteDimensional ℂ V] (T : Module.End ℂ V) :
+    (⨆ a : ℂ, T.genEigenspace a (Module.finrank ℂ V)) = ⊤ ∧
+      iSupIndep (fun a => T.genEigenspace a (Module.finrank ℂ V)) := by
+  refine ⟨?_,T.independent_genEigenspace _⟩
+  simp_rw [← T.maxGenEigenspace_eq_genEigenspace_finrank]
+  exact T.iSup_maxGenEigenspace_eq_top
+
+theorem diagonalization_minpoly_dvd {K V ι : Type*} [Field K]
+    [AddCommGroup V] [Module K V] [Fintype ι]
+    (T : Module.End K V) (b : Basis ι K V) (d : ι → K)
+    (h : ∀ i, T (b i) = d i • b i) :
+    minpoly K T ∣ ∏ i, (X-C (d i)) := by
+  apply (minpoly_divisibility T _).mp
+  apply b.ext
+  intro i
+  rw [eigenvector_polynomial T _ _ _ (h i)]
+  simp [Polynomial.eval_prod, Finset.prod_eq_zero (Finset.mem_univ i)]
+
+end MoreCoverage
+
+section FurtherInner
+variable {𝕜 E F : Type*} [RCLike 𝕜]
+  [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E]
+  [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 F]
+
+theorem cauchy_schwarz_equality (x y : E) (hx : x ≠ 0) (hy : y ≠ 0) :
+    ‖inner 𝕜 x y‖=‖x‖*‖y‖ ↔ ∃ a : 𝕜, a ≠ 0 ∧ y=a • x :=
+  norm_inner_eq_norm_iff hx hy
+
+theorem gram_schmidt_normalized_prefix {n : ℕ} (v : Fin n → E) (j : Fin n) :
+    Submodule.span 𝕜 (InnerProductSpace.gramSchmidtNormed 𝕜 v '' Set.Iic j) =
+      Submodule.span 𝕜 (v '' Set.Iic j) := by
+  rw [InnerProductSpace.span_gramSchmidtNormed,gram_schmidt_prefix_span]
+
+theorem adjoint_matrix {ι κ : Type*} [Fintype ι] [Fintype κ]
+    [DecidableEq ι] [DecidableEq κ]
+    (b : OrthonormalBasis ι 𝕜 E) (c : OrthonormalBasis κ 𝕜 F) (T : E →ₗ[𝕜] F) :
+    LinearMap.toMatrix c.toBasis b.toBasis T.adjoint =
+      (LinearMap.toMatrix b.toBasis c.toBasis T).conjTranspose :=
+  LinearMap.toMatrix_adjoint b c T
+
+theorem normal_norm [CompleteSpace E] (T : E →L[𝕜] E) (h : IsStarNormal T) :
+    ∀ x, ‖T x‖=‖T.adjoint x‖ :=
+  ContinuousLinearMap.isStarNormal_iff_norm_eq_adjoint.mp h
+
+theorem isometry_adjoint [CompleteSpace E] [CompleteSpace F] (T : E →L[𝕜] F) :
+    Isometry T ↔ T.adjoint.comp T=1 :=
+  ContinuousLinearMap.isometry_iff_adjoint_comp_self T
+
+theorem normal_equation_minimizers [CompleteSpace E] [CompleteSpace F]
+    (T : E →L[𝕜] F) (b : F) (x : E) :
+    (∀ z : E, ‖b-T x‖ ≤ ‖b-T z‖) ↔ T.adjoint (T x)=T.adjoint b := by
+  rw [T.forall_norm_sub_apply_le_iff_adjoint_apply_sub_eq_zero,map_sub,sub_eq_zero,eq_comm]
+
+-- A nonzero singular value provides the corresponding normalized left vector.
+theorem singular_left_vector_norm_real {E F : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    (T : E →ₗ[ℝ] F) (v : E) (s : ℝ) (hs : 0 < s) (hv : ‖v‖=1)
+    (he : T.adjoint (T v)=s^2 • v) : ‖s⁻¹ • T v‖=1 := by
+  have h : inner ℝ (T v) (T v)=s^2 := by
+    rw [← LinearMap.adjoint_inner_right,he,inner_smul_right]
+    simp [real_inner_self_eq_norm_sq,hv]
+  have hsq : ‖T v‖^2=s^2 := by simpa [real_inner_self_eq_norm_sq] using h
+  have hn : ‖T v‖=s := by nlinarith [norm_nonneg (T v)]
+  rw [norm_smul,hn,Real.norm_eq_abs,abs_of_pos (inv_pos.mpr hs),inv_mul_cancel₀ hs.ne']
+
+end FurtherInner
+
+section RankApproximation
+-- The finite scalar inequality used in the Frobenius estimate.
+theorem weighted_tail_bound {n : ℕ} (a w : Fin n → ℝ) (k : ℕ)
+    (c : ℝ) (hc : 0 ≤ c) (hw : ∀ i, 0 ≤ w i ∧ w i ≤ 1)
+    (ha : ∀ i, if i.val < k then c ≤ a i else a i ≤ c)
+    (hs : ∑ i,w i ≤ k) :
+    ∑ i,a i*w i ≤ ∑ i,(if i.val < k then a i else 0) := by
+  classical
+  have hk : (∑ i : Fin n, if i.val < k then (1:ℝ) else 0) = min n k := by
+    exact?
+  have hk' : ∑ i,w i ≤ ∑ i : Fin n, if i.val < k then (1:ℝ) else 0 := by
+    rw [hk]
+    push_cast
+    apply le_min hs
+    calc
+      ∑ i,w i ≤ ∑ _i : Fin n,(1:ℝ) := Finset.sum_le_sum fun i _ => (hw i).2
+      _ = n := by simp
+  have hpoint : ∀ i : Fin n, a i*w i ≤
+      (if i.val < k then a i else 0) + c*(w i-(if i.val < k then 1 else 0)) := by
+    intro i
+    specialize ha i
+    split_ifs at ha ⊢ with hi
+    · nlinarith [mul_nonneg (sub_nonneg.mpr ha) (sub_nonneg.mpr (hw i).2)]
+    · nlinarith [mul_nonneg (sub_nonneg.mpr ha) (hw i).1]
+  calc
+    ∑ i,a i*w i ≤ ∑ i,((if i.val < k then a i else 0)+c*(w i-(if i.val < k then 1 else 0))) :=
+      Finset.sum_le_sum fun i _ => hpoint i
+    _ ≤ _ := by
+      rw [Finset.sum_add_distrib,← Finset.mul_sum,Finset.sum_sub_distrib]
+      linarith [mul_nonpos_of_nonneg_of_nonpos hc (sub_nonpos.mpr hs)]
+
+end RankApproximation
+
 #print axioms quotient_dimension
 #print axioms quotient_kernel
 #print axioms quotient_surjective
@@ -808,6 +922,19 @@ end ConditionalEstimates
 #print axioms principal_axis_diagonal
 #print axioms frobenius_diagonal
 #print axioms low_rank_operator_lower_bound
+
+#print axioms complex_polynomial_minimum
+#print axioms complex_polynomial_splits
+#print axioms complex_primary_decomposition
+#print axioms diagonalization_minpoly_dvd
+#print axioms cauchy_schwarz_equality
+#print axioms gram_schmidt_normalized_prefix
+#print axioms adjoint_matrix
+#print axioms normal_norm
+#print axioms isometry_adjoint
+#print axioms normal_equation_minimizers
+#print axioms singular_left_vector_norm_real
+#print axioms weighted_tail_bound
 
 #eval IO.println "END LIN2-002"
 end Tokuron.LIN2
