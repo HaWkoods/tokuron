@@ -5,7 +5,7 @@ open scoped BigOperators InnerProductSpace
 
 namespace Tokuron.LIN2
 
--- LIN2-025. Work in progress. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
+-- LIN2-026. Work in progress. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
 -- Library results are not a verification of the printed proofs.
 -- Mathlib's inner product is linear in the second slot; the lecture
 -- uses the reversed convention.
@@ -2806,7 +2806,7 @@ theorem jordan_nilpotent_power_on_basis (N : Module.End K V)
         lt_of_le_of_lt (Nat.sub_le _ _) j.isLt⟩⟩ else 0 := by
   simpa [ha i] using jordan_shift_power_on_basis N J i j k
 
-def jordanKernelIndex {r : ℕ} (s : Fin r → ℕ) (k : ℕ) :=
+abbrev jordanKernelIndex {r : ℕ} (s : Fin r → ℕ) (k : ℕ) :=
   Σ i : Fin r, Fin (min k (s i))
 
 def jordanKernelEmbedding {r : ℕ} (s : Fin r → ℕ) (k : ℕ) :
@@ -2928,6 +2928,8 @@ theorem jordan_nilpotent_block_count_unique (N : Module.End K V)
       ∑ i : Fin J'.r, if l < J'.s i then (1 : ℕ) else 0 := by
     have h1 := jordan_nullity_difference J.s l
     have h2 := jordan_nullity_difference J'.s l
+    have h3 := h l
+    have h4 := h (l+1)
     omega
   have h1 := jordan_exact_length_count J.s k
   have h2 := jordan_exact_length_count J'.s k
@@ -3381,7 +3383,7 @@ private theorem jordan_exists_chainBasis_of_isNilpotent_aux
       (∀ i, f (b ⟨i, 0⟩) = 0) ∧
         ∀ i (j : Fin (d i)), f (b ⟨i, j.succ⟩) = b ⟨i, j.castSucc⟩ := by
   induction hn : finrank K V using Nat.strong_induction_on generalizing V with
-  | h n ih =>
+  | ind n ih =>
       by_cases hn0 : n = 0
       · have hzero : finrank K V = 0 := hn.trans hn0
         have _ : Subsingleton V := Module.finrank_zero_iff.mp hzero
@@ -3595,7 +3597,7 @@ theorem complex_jordan_exists {V : Type*} [AddCommGroup V] [Module ℂ V]
 
 -- Lecture 9: blockwise coordinate recurrence for an arbitrary eigenvalue.
 section Jordan022
-variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
+variable {K V : Type*} [Field K] [DecidableEq K] [AddCommGroup V] [Module K V]
 
 theorem jordan_coord_shift (T : Module.End K V) (J : Pending.JordanData T)
     (a : K) (i : Fin J.r) (j : Fin (J.s i)) (x : V) :
@@ -3612,8 +3614,8 @@ theorem jordan_coord_shift (T : Module.End K V) (J : Pending.JordanData T)
     change c ((T-a • (1 : Module.End K V)) (J.b ⟨l,m⟩)) =
       (J.a i-a) * c (J.b ⟨l,m⟩)+d (J.b ⟨l,m⟩)
     rw [LinearMap.sub_apply, J.action]
-    simp only [LinearMap.smul_apply, LinearMap.one_apply, map_sub, map_add, map_smul,
-      smul_eq_mul]
+    rw [LinearMap.smul_apply, show (1 : Module.End K V) (J.b ⟨l,m⟩) = J.b ⟨l,m⟩ from rfl]
+    simp only [map_sub, map_add, map_smul, smul_eq_mul]
     by_cases hli : l = i
     · subst l
       by_cases hm : m.val=0
@@ -3632,10 +3634,9 @@ theorem jordan_coord_shift (T : Module.End K V) (J : Pending.JordanData T)
       · rw [if_neg hm]
         have hd : c (J.b ⟨i,⟨m.val-1,
             lt_of_le_of_lt (Nat.sub_le _ _) m.isLt⟩⟩) = d (J.b ⟨i,m⟩) := by
-          dsimp [c,d]
-          rw [dual_coordinate_delta]
-          split_ifs with h
-          · rw [dual_coordinate_delta]
+          dsimp only [c,d]
+          by_cases h : j.val+1 < J.s i
+          · rw [dif_pos h, dual_coordinate_delta, dual_coordinate_delta]
             have he : (⟨i,j⟩ : Σ i : Fin J.r, Fin (J.s i)) =
                 ⟨i,⟨m.val-1,lt_of_le_of_lt (Nat.sub_le _ _) m.isLt⟩⟩ ↔
                 (⟨i,⟨j.val+1,h⟩⟩ : Σ i : Fin J.r, Fin (J.s i)) = ⟨i,m⟩ := by
@@ -3653,12 +3654,15 @@ theorem jordan_coord_shift (T : Module.End K V) (J : Pending.JordanData T)
                   Fin.ext (by omega)
                 rw [hj']
             rw [if_congr he rfl rfl]
-          · rw [if_neg]
-            intro he
-            have hv := congrArg (fun z : Σ i : Fin J.r, Fin (J.s i) => z.2.val) he
-            change j.val=m.val-1 at hv
-            have hlt := m.isLt
-            omega
+          · rw [dif_neg h, LinearMap.zero_apply, dual_coordinate_delta]
+            have hn : (⟨i,j⟩ : Σ i : Fin J.r, Fin (J.s i)) ≠
+                ⟨i,⟨m.val-1,lt_of_le_of_lt (Nat.sub_le _ _) m.isLt⟩⟩ := by
+              intro he
+              have hv := congrArg (fun z : Σ i : Fin J.r, Fin (J.s i) => z.2.val) he
+              change j.val=m.val-1 at hv
+              have hlt := m.isLt
+              omega
+            rw [if_neg hn]
         rw [hd]
         ring
     · have hz : c (J.b ⟨l,m⟩)=0 := by
@@ -3675,9 +3679,9 @@ theorem jordan_coord_shift (T : Module.End K V) (J : Pending.JordanData T)
         · simp
       rw [hz,hd]
       simp only [mul_zero,zero_add,sub_zero]
-      split_ifs
+      split_ifs with hm
       · simp
-      · dsimp [c]
+      · dsimp only [c]
         rw [dual_coordinate_delta,if_neg]
         intro h
         exact hli (congrArg Sigma.fst h).symm
@@ -3699,7 +3703,7 @@ theorem jordan_wrong_block_injective (T : Module.End K V) (J : Pending.JordanDat
       J.b.coord ⟨i,j⟩ x=0 := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro j hj
       have he := jordan_coord_shift T J a i j x
       rw [hx j] at he
@@ -3909,8 +3913,9 @@ theorem jordan_block_permutation (T : Module.End K V) (J J' : Pending.JordanData
 end Jordan022
 
 theorem complex_jordan_full {V : Type*} [AddCommGroup V] [Module ℂ V]
-    [FiniteDimensional ℂ V] (T : Module.End ℂ V) : Pending.ComplexJordanGoal T :=
-  ⟨complex_jordan_exists T,jordan_block_permutation T⟩
+    [FiniteDimensional ℂ V] (T : Module.End ℂ V) : Pending.ComplexJordanGoal T := by
+  classical
+  exact ⟨complex_jordan_exists T,jordan_block_permutation T⟩
 
 #print axioms jordan_coord_shift
 #print axioms jordan_wrong_block_injective
@@ -3970,7 +3975,7 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
 noncomputable def frobeniusImage
     (v : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E) (T : E →ₗ[𝕜] F) :
     PiLp 2 (fun _ : Fin (Module.finrank 𝕜 E) => F) :=
-  PiLp.toLp 2 (fun i => T (v i))
+  WithLp.toLp 2 (fun i => T (v i))
 
 theorem frobenius_image_norm
     (v : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E) (T : E →ₗ[𝕜] F) :
@@ -4071,11 +4076,18 @@ theorem least_squares_svd_formula_full (T : E →ₗ[𝕜] F) (b : F)
   let c : Fin (Module.finrank 𝕜 E) → 𝕜 := fun i =>
     if hi : i.val<Module.finrank 𝕜 T.range then
       inner 𝕜 (u ⟨i.val,hi.trans_le hr⟩) b / (T.singularValues i : 𝕜) else 0
-  let x : E := ∑ i, c i • v i
+  let x : E := ∑ i : Fin (Module.finrank 𝕜 E),
+    if hi : i.val<Module.finrank 𝕜 T.range then
+      (inner 𝕜 (u ⟨i.val,hi.trans_le hr⟩) b / (T.singularValues i : 𝕜)) • v i else 0
   change T.adjoint (T x)=T.adjoint b ∧
     ∀ y, T.adjoint (T y)=T.adjoint b → ‖x‖≤‖y‖
-  have hc (i : Fin (Module.finrank 𝕜 E)) : inner 𝕜 (v i) x=c i :=
-    svd_synthesis_coordinate v c i
+  have hx : x = ∑ i, c i • v i := by
+    apply Finset.sum_congr rfl
+    intro i _
+    by_cases hi : i.val<Module.finrank 𝕜 T.range <;> simp [c,hi]
+  have hc (i : Fin (Module.finrank 𝕜 E)) : inner 𝕜 (v i) x=c i := by
+    rw [hx]
+    exact svd_synthesis_coordinate v c i
   have hs (i : Fin (Module.finrank 𝕜 E)) (hi : i.val<Module.finrank 𝕜 T.range) :
       (T.singularValues i : 𝕜)≠0 := by
     exact_mod_cast (ne_of_gt (T.singularValues_pos_iff_lt_finrank_range.mpr hi))
@@ -4151,7 +4163,7 @@ theorem jordan_block_size_le_finrank (T : Module.End K V)
 
 -- Lecture 9, first half of the polynomial corollary: the algebraic
 -- multiplicity is the dimension of the maximal generalized eigenspace.
-theorem jordan_charpoly_multiplicity (T : Module.End K V)
+theorem jordan_charpoly_multiplicity [DecidableEq K] (T : Module.End K V)
     (J : Pending.JordanData T) (a : K) :
     Polynomial.rootMultiplicity a T.charpoly =
       ∑ i : Fin J.r, if J.a i=a then J.s i else 0 := by
@@ -4194,10 +4206,7 @@ theorem diagonalizable_iff_eigenspaces_span (T : Module.End K V) :
     rw [Basis.reindex_apply]
     apply Module.End.mem_eigenspace_iff.mp
     change b (e.symm i) ∈ A (e.symm i).1
-    rw [show b (e.symm i) =
-        ((Module.finBasis K (A (e.symm i).1)) (e.symm i).2 : A (e.symm i).1) by
-      simp [b,DirectSum.IsInternal.collectedBasis_coe]]
-    exact ((Module.finBasis K (A (e.symm i).1)) (e.symm i).2).property
+    exact hA.collectedBasis_mem (fun a => Module.finBasis K (A a)) (e.symm i)
 
 end Algebra025
 
@@ -4207,7 +4216,7 @@ variable {𝕜 E : Type*} [RCLike 𝕜]
 
 -- Lecture 10: equality in Cauchy--Schwarz, including zero vectors.
 theorem cauchy_schwarz_equality_full (x y : E) :
-    Pending.CSFullEqualityGoal x y := by
+    Pending.CSFullEqualityGoal (𝕜 := 𝕜) x y := by
   classical
   change (‖inner 𝕜 x y‖=‖x‖*‖y‖) ↔ ¬ LinearIndependent 𝕜 (![x,y] : Fin 2 → E)
   by_cases hx : x=0
@@ -4250,7 +4259,8 @@ theorem unitary_basis_full (T : E →ₗ[𝕜] E) : Pending.UnitaryBasisGoal T :
     refine ⟨b,b.map L,?_⟩
     intro i
     change T (b i)=(b.map L) i
-    simp [L,e]
+    rw [OrthonormalBasis.map_apply]
+    rfl
   · rintro ⟨b,c,h⟩
     have ha : T.adjoint.comp T=1 := by
       apply b.toBasis.ext
@@ -4276,5 +4286,5 @@ end Inner025
 #print axioms cauchy_schwarz_equality_full
 #print axioms unitary_basis_full
 
-#eval IO.println "END LIN2-025"
+#eval IO.println "END LIN2-026"
 end Tokuron.LIN2
