@@ -524,7 +524,7 @@ def d14_5 : Prop := ∀ x y : X, Nonempty (Path x y)
 theorem t14_6a (h : d14_5 (X := X)) : PreconnectedSpace X := by
   by_cases hX : Nonempty X
   · letI := hX
-    letI : PathConnectedSpace X := ⟨fun x y => h x y⟩
+    letI : PathConnectedSpace X := ⟨hX, fun x y => h x y⟩
     infer_instance
   · letI : IsEmpty X := not_nonempty_iff.mp hX
     infer_instance
@@ -570,7 +570,7 @@ theorem t15_2 (q : ℝ≥0) (T : X → X) (h : ContractingWith q T) :
       (∀ x : X, Tendsto (fun n : ℕ => T^[n] x) atTop (𝓝 p)) ∧
       (∀ (x : X) (n : ℕ), dist (T^[n] x) p ≤
         (q : ℝ)^n / (1 - (q : ℝ)) * dist (T x) x) := by
-  refine ⟨h.fixedPoint T, h.fixedPoint_isFixedPt, ?_, ?_, ?_⟩
+  refine ⟨ContractingWith.fixedPoint T h, h.fixedPoint_isFixedPt, ?_, ?_, ?_⟩
   · intro z hz
     exact h.fixedPoint_unique hz
   · intro x
@@ -578,7 +578,9 @@ theorem t15_2 (q : ℝ≥0) (T : X → X) (h : ContractingWith q T) :
   · intro x n
     have hh := h.apriori_dist_iterate_fixedPoint_le x n
     rw [dist_comm x (T x)] at hh
-    convert hh using 1 <;> ring
+    calc
+      _ ≤ dist (T x) x * (q : ℝ)^n / (1 - (q : ℝ)) := hh
+      _ = _ := by ring
 end FixedPoints
 
 section Category
@@ -910,4 +912,179 @@ end BaireSupplement
 #print axioms p7_2
 #print axioms t15_5b
 #print axioms c15_6
+section UniversalPropertiesSupplement
+open TopologicalSpace
+variable {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
+-- TOP-T-5.2: continuity tested on a subbasis.
+theorem t5_2e (S : Set (Set Y)) (hS : (inferInstance : TopologicalSpace Y) = generateFrom S)
+    (f : X → Y) :
+    Continuous f ↔ ∀ U ∈ S, IsOpen (f ⁻¹' U) := by
+  rw [hS]
+  exact continuous_generateFrom_iff
+
+-- TOP-P-8.2: coinduced topology is the finest making q continuous.
+-- Mathlib's order is reverse inclusion of the open families.
+theorem p8_2c (q : X → Y) (t : TopologicalSpace Y) :
+    @Continuous X Y inferInstance t q ↔
+      TopologicalSpace.coinduced q (inferInstance : TopologicalSpace X) ≤ t :=
+  continuous_iff_coinduced_le
+theorem p8_2d (q : X → Y) (V : Set Y) :
+    (TopologicalSpace.coinduced q (inferInstance : TopologicalSpace X)).IsOpen V ↔
+      IsOpen (q ⁻¹' V) := Iff.rfl
+
+-- TOP-D-6.1: open subsets of a subspace are traces of ambient opens.
+theorem d6_1 (A : Set X) (U : Set A) :
+    IsOpen U ↔ ∃ V : Set X, IsOpen V ∧ (Subtype.val : A → X) ⁻¹' V = U := by
+  first | exact isOpen_induced_iff | exact?
+
+-- TOP-D-6.4: Mathlib embedding compared with homeomorphism onto the range.
+theorem d6_4 (f : X → Y) (hf : IsEmbedding f) :
+    ∃ e : X ≃ₜ Set.range f, ∀ x, (e x : Y) = f x := by
+  first
+  | exact ⟨hf.toHomeomorph, fun _ => rfl⟩
+  | exact ⟨Homeomorph.ofEmbedding f hf, fun _ => rfl⟩
+  | exact?
+end UniversalPropertiesSupplement
+
+section ProductSupplement
+open TopologicalSpace
+variable {J : Type w} {X : J → Type u} {Y : J → Type v}
+variable [∀ j, TopologicalSpace (X j)] [∀ j, TopologicalSpace (Y j)]
+-- TOP-T-7.3: coarsest topology making all projections continuous.
+theorem t7_3b (t : TopologicalSpace (∀ j, X j))
+    (h : ∀ j, @Continuous (∀ i, X i) (X j) t inferInstance (fun x => x j)) :
+    t ≤ (inferInstance : TopologicalSpace (∀ j, X j)) := by
+  have h' : @Continuous (∀ j, X j) (∀ j, X j) t inferInstance id := by
+    letI : TopologicalSpace (∀ j, X j) := t
+    exact continuous_pi h
+  simpa using h'.le_induced
+
+-- TOP-C-7.4: product of homeomorphisms.
+theorem c7_4b (e : ∀ j, X j ≃ₜ Y j) :
+    ∃ H : (∀ j, X j) ≃ₜ (∀ j, Y j), ∀ x j, H x j = e j (x j) := by
+  let H : (∀ j, X j) ≃ₜ (∀ j, Y j) :=
+    { toEquiv :=
+        { toFun := fun x j => e j (x j)
+          invFun := fun y j => (e j).symm (y j)
+          left_inv := by intro x; funext j; simp
+          right_inv := by intro y; funext j; simp }
+      continuous_toFun := continuous_pi fun j => (e j).continuous.comp (continuous_apply j)
+      continuous_invFun := continuous_pi fun j => (e j).symm.continuous.comp (continuous_apply j) }
+  exact ⟨H, fun _ _ => rfl⟩
+
+-- TOP-P-10.7: separation under arbitrary products.
+theorem p10_7e [∀ j, T0Space (X j)] : T0Space (∀ j, X j) := inferInstance
+theorem p10_7f [∀ j, T1Space (X j)] : T1Space (∀ j, X j) := inferInstance
+theorem p10_7g [∀ j, T2Space (X j)] : T2Space (∀ j, X j) := inferInstance
+theorem p10_7h [∀ j, RegularSpace (X j)] : RegularSpace (∀ j, X j) := inferInstance
+
+-- TOP-T-14.6: product of nonempty path-connected spaces.
+theorem t14_6d [∀ j, PathConnectedSpace (X j)] :
+    PathConnectedSpace (∀ j, X j) := inferInstance
+end ProductSupplement
+
+section SeparationSupplement
+variable {X : Type u} [TopologicalSpace X]
+-- TOP-P-10.5: regularity iff open neighborhoods can be shrunk.
+theorem p10_5a : RegularSpace X ↔
+    ∀ (x : X) (U : Set X), IsOpen U → x ∈ U →
+      ∃ V : Set X, IsOpen V ∧ x ∈ V ∧ closure V ⊆ U := by
+  have he := (regularSpace_tfae X).out 0 3
+  constructor
+  · intro h x U ho hx
+    obtain ⟨F, hFn, hFc, hFU⟩ := he.mp h x U (ho.mem_nhds hx)
+    refine ⟨interior F, isOpen_interior, mem_interior_iff_mem_nhds.mpr hFn, ?_⟩
+    exact (closure_minimal interior_subset hFc).trans hFU
+  · intro h
+    apply he.mpr
+    intro x U hU
+    obtain ⟨W, hWU, hWo, hxW⟩ := mem_nhds_iff.mp hU
+    obtain ⟨V, hVo, hxV, hVW⟩ := h x W hWo hxW
+    exact ⟨closure V, mem_of_superset (hVo.mem_nhds hxV) subset_closure,
+      isClosed_closure, hVW.trans hWU⟩
+
+-- TOP-P-10.5: converse of normal shrinking property.
+theorem p10_5c
+    (h : ∀ (F U : Set X), IsClosed F → IsOpen U → F ⊆ U →
+      ∃ V : Set X, IsOpen V ∧ F ⊆ V ∧ closure V ⊆ U) : NormalSpace X := by
+  constructor
+  intro F K hF hK hd
+  have hsub : F ⊆ Kᶜ := by
+    intro x hx hk
+    exact Set.disjoint_left.mp hd hx hk
+  obtain ⟨V, hVo, hFV, hVK⟩ := h F Kᶜ hF hK.isOpen_compl hsub
+  refine ⟨V, (closure V)ᶜ, hVo, isClosed_closure.isOpen_compl, hFV, ?_, ?_⟩
+  · intro x hx hk
+    exact (hVK hk) hx
+  · exact Set.disjoint_left.mpr fun x hx hv => hv (subset_closure hx)
+
+-- TOP-P-10.7: closed subspaces inherit normality.
+theorem p10_7i [NormalSpace X] (A : Set X) (hA : IsClosed A) : NormalSpace A := by
+  first | exact (hA.isClosedEmbedding_subtypeVal).normalSpace | exact?
+
+-- TOP-T-11.4: separate a compact set from an outside point by disjoint opens.
+theorem t11_4b [T2Space X] (K : Set X) (hK : IsCompact K)
+    (x : X) (hx : x ∉ K) :
+    ∃ U V : Set X, IsOpen U ∧ IsOpen V ∧ K ⊆ U ∧ x ∈ V ∧ Disjoint U V :=
+  hK.separation_of_notMem hx
+end SeparationSupplement
+
+section ConnectedSupplement
+variable {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
+-- TOP-P-14.2: no continuous surjection to the discrete two-point space.
+theorem p14_2b : PreconnectedSpace X ↔
+    ¬ ∃ f : X → Bool, Continuous f ∧ Function.Surjective f := by
+  classical
+  constructor
+  · intro h
+    letI := h
+    rintro ⟨f, hf, hs⟩
+    have hc : IsClopen (f ⁻¹' ({true} : Set Bool)) :=
+      (isClopen_discrete _).preimage hf
+    obtain ⟨a, ha⟩ := hs true
+    obtain ⟨b, hb⟩ := hs false
+    have ha' : a ∈ f ⁻¹' ({true} : Set Bool) := by simp [ha]
+    have hb' : b ∉ f ⁻¹' ({true} : Set Bool) := by simp [hb]
+    rcases (preconnectedSpace_iff_clopen.mp h) _ hc with he | he
+    · simpa [he] using ha'
+    · exact hb' (by simp [he])
+  · intro h
+    apply preconnectedSpace_of_forall_constant
+    intro f hf x y
+    by_contra hn
+    apply h
+    refine ⟨f, hf, ?_⟩
+    intro b
+    cases hfx : f x <;> cases hfy : f y <;> cases b <;>
+      simp_all <;> first | exact ⟨x, hfx⟩ | exact ⟨y, hfy⟩
+
+-- TOP-T-14.6: continuous image of a path-connected set.
+theorem t14_6c (A : Set X) (hA : IsPathConnected A) (f : X → Y)
+    (hf : Continuous f) : IsPathConnected (f '' A) := hA.image hf
+
+-- TOP-T-14.6: nonempty convex subsets in Euclidean space.
+theorem t14_6b (n : ℕ) (A : Set (EuclideanSpace ℝ (Fin n)))
+    (hA : Convex ℝ A) (hn : A.Nonempty) : IsPathConnected A := by
+  first | exact hA.isPathConnected hn | exact?
+end ConnectedSupplement
+
+#print axioms t5_2e
+#print axioms p8_2c
+#print axioms p8_2d
+#print axioms d6_1
+#print axioms d6_4
+#print axioms t7_3b
+#print axioms c7_4b
+#print axioms p10_7e
+#print axioms p10_7f
+#print axioms p10_7g
+#print axioms p10_7h
+#print axioms t14_6d
+#print axioms p10_5a
+#print axioms p10_5c
+#print axioms p10_7i
+#print axioms t11_4b
+#print axioms p14_2b
+#print axioms t14_6c
+#print axioms t14_6b
 end Tokuron.TOP
