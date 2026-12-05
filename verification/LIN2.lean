@@ -459,7 +459,7 @@ theorem upper_triangular_coordinate {n0 : ℕ} (A : Matrix (Fin n0) (Fin n0) K)
 
 theorem gram_adjoint_equation (G H B : Matrix n n K)
     (hG : IsUnit G) (h : G*B=H) : B=G⁻¹*H := by
-  rw [← h,← mul_assoc,Matrix.nonsing_inv_mul G (Matrix.isUnit_iff_isUnit_det.mp hG),one_mul]
+  rw [← h,← mul_assoc,Matrix.nonsing_inv_mul G ((G.isUnit_iff_isUnit_det).mp hG),one_mul]
 
 end MatrixChecks
 
@@ -793,7 +793,7 @@ end FurtherInner
 section RankApproximation
 -- The finite scalar inequality used in the Frobenius estimate.
 theorem count_initial_segment {n k : ℕ} :
-    (∑ i : Fin n, if i.val < k then (1:ℝ) else 0) = (min n k : ℝ) := by
+    (∑ i : Fin n, if i.val < k then (1:ℝ) else 0) = ((min n k : ℕ) : ℝ) := by
   by_cases hk : k ≤ n
   · rw [min_eq_right hk, Finset.sum_ite]
     simp only [Finset.sum_const_zero, add_zero, Finset.sum_const, nsmul_eq_mul, mul_one]
@@ -813,7 +813,7 @@ theorem weighted_tail_bound {n : ℕ} (a w : Fin n → ℝ) (k : ℕ)
   have hk' : ∑ i,w i ≤ ∑ i : Fin n, if i.val < k then (1:ℝ) else 0 := by
     rw [hk]
     rw [Nat.cast_min]
-    apply le_min hs
+    refine le_min ?_ hs
     calc
       ∑ i,w i ≤ ∑ _i : Fin n,(1:ℝ) := Finset.sum_le_sum fun i _ => (hw i).2
       _ = n := by simp
@@ -823,7 +823,7 @@ theorem weighted_tail_bound {n : ℕ} (a w : Fin n → ℝ) (k : ℕ)
     specialize ha i
     split_ifs at ha ⊢ with hi
     · have hh := mul_nonneg (sub_nonneg.mpr ha) (sub_nonneg.mpr (hw i).2)
-      linarith only [show a i*w i ≤ a i+c*(w i-1) by nlinarith only [hh]]
+      nlinarith only [hh]
     · have hh := mul_nonneg (sub_nonneg.mpr ha) (hw i).1
       nlinarith only [hh]
   calc
@@ -831,7 +831,7 @@ theorem weighted_tail_bound {n : ℕ} (a w : Fin n → ℝ) (k : ℕ)
       Finset.sum_le_sum fun i _ => hpoint i
     _ ≤ _ := by
       rw [Finset.sum_add_distrib,← Finset.mul_sum,Finset.sum_sub_distrib]
-      linarith [mul_nonpos_of_nonneg_of_nonpos hc (sub_nonpos.mpr hs)]
+      linarith [mul_nonpos_of_nonneg_of_nonpos hc (sub_nonpos.mpr hk')]
 
 end RankApproximation
 
