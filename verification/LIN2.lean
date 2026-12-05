@@ -5,7 +5,7 @@ open scoped BigOperators InnerProductSpace
 
 namespace Tokuron.LIN2
 
--- LIN2-036. Work in progress. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
+-- LIN2-037. Work in progress. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
 -- Library results are not a verification of the printed proofs.
 -- Mathlib's inner product is linear in the second slot; the lecture
 -- uses the reversed convention.
@@ -5610,5 +5610,153 @@ end SVDWitness036
 #print axioms svd_with_gram_basis
 #print axioms eckart_young_in_singular_bases
 
-#eval IO.println "END LIN2-036"
+
+-- Definition-level bridges and independent versions of selected printed
+-- proofs. The earlier Mathlib-based declarations remain available.
+section DefinitionBridges037
+variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
+  [FiniteDimensional K V]
+
+theorem diagonalizable_matrix_iff (T : Module.End K V) :
+    Pending.DiagonalizableGoal T ↔
+      ∃ (b : Basis (Fin (Module.finrank K V)) K V) (d : Fin (Module.finrank K V) → K),
+        LinearMap.toMatrix b b T=Matrix.diagonal d := by
+  classical
+  constructor
+  · rintro ⟨b,d,hd⟩
+    refine ⟨b,d,?_⟩
+    ext i j
+    rw [LinearMap.toMatrix_apply,hd j,map_smul,Finsupp.smul_apply,
+      Basis.repr_self,Finsupp.single_apply,Matrix.diagonal_apply]
+    by_cases hij : i=j
+    · subst j
+      simp
+    · simp [hij,hij.symm]
+  · rintro ⟨b,d,hd⟩
+    refine ⟨b,d,?_⟩
+    intro j
+    apply b.repr.injective
+    ext i
+    have he := congrArg (fun A : Matrix (Fin (Module.finrank K V))
+      (Fin (Module.finrank K V)) K => A i j) hd
+    rw [LinearMap.toMatrix_apply,Matrix.diagonal_apply] at he
+    rw [map_smul,Finsupp.smul_apply,Basis.repr_self,Finsupp.single_apply]
+    by_cases hij : i=j
+    · subst j
+      simpa using he
+    · simpa [hij,hij.symm] using he
+
+theorem complete_flag_endpoints (T : Module.End K V)
+    (U : Fin (Module.finrank K V+1) → Submodule K V)
+    (hm : Monotone U) (hd : ∀ j,Module.finrank K (U j)=j.val) :
+    U 0=⊥ ∧ U (Fin.last (Module.finrank K V))=⊤ ∧
+      ∀ i : Fin (Module.finrank K V),U i.castSucc<U i.succ := by
+  refine ⟨?_,?_,?_⟩
+  · apply Submodule.finrank_eq_zero.mp
+    simpa using hd 0
+  · apply Submodule.eq_top_of_finrank_eq
+    exact hd _
+  · intro i
+    have hle : U i.castSucc≤U i.succ := hm (by
+      change i.val≤i.val+1
+      omega)
+    apply lt_of_le_of_ne hle
+    intro he
+    have h := congrArg (fun P : Submodule K V => Module.finrank K P) he
+    rw [hd,hd] at h
+    change i.val=i.val+1 at h
+    omega
+
+theorem coprime_kernel_direct_sum (T : Module.End K V) (p q : K[X])
+    (h : IsCoprime p q) :
+    LinearMap.ker (aeval T (p*q)) =
+      LinearMap.ker (aeval T p) ⊔ LinearMap.ker (aeval T q) ∧
+      Disjoint (LinearMap.ker (aeval T p)) (LinearMap.ker (aeval T q)) := by
+  refine ⟨coprime_kernel_sup T p q h,?_⟩
+  obtain ⟨a,b,hab⟩ := h
+  rw [disjoint_iff_inf_le]
+  intro x hx
+  have h0 := coprime_kernel_disjoint T p q a b hab x hx.1 hx.2
+  simp [h0]
+
+-- The chain at the top of a nilpotent Jordan block has exactly its
+-- declared length, including blocks of size one.
+theorem jordan_chain_exact_length (N : Module.End K V)
+    (J : Pending.JordanData N) (ha : ∀ i,J.a i=0) (i : Fin J.r) :
+    ∃ v : V, (N^(J.s i)) v=0 ∧ (N^(J.s i-1)) v≠0 := by
+  let j : Fin (J.s i) := ⟨J.s i-1,by have h := J.positive i; omega⟩
+  refine ⟨J.b ⟨i,j⟩,?_,?_⟩
+  · have h := (jordan_shift_power_kills_iff N J i j (J.s i)).mpr j.isLt
+    simpa [ha i] using h
+  · intro h
+    have h' : ((N-J.a i • (1 : Module.End K V))^(J.s i-1)) (J.b ⟨i,j⟩)=0 := by
+      simpa [ha i] using h
+    have hc := (jordan_shift_power_kills_iff N J i j (J.s i-1)).mp h'
+    change J.s i-1<J.s i-1 at hc
+    exact (lt_irrefl _) hc
+
+end DefinitionBridges037
+
+-- Lecture 5. Attainment of a minimum follows from growth at infinity
+-- and compactness, not from the fundamental theorem of algebra.
+theorem complex_polynomial_minimum_from_growth (p : ℂ[X]) (h : 0<p.degree) :
+    ∃ z : ℂ, ∀ w : ℂ, ‖p.eval z‖≤‖p.eval w‖ := by
+  have ht : Filter.Tendsto (fun z : ℂ => ‖p.eval z‖)
+      (Bornology.cobounded ℂ) Filter.atTop :=
+    p.tendsto_norm_atTop h tendsto_norm_cobounded_atTop
+  have hev := ht.eventually_ge_atTop (‖p.eval 0‖+1)
+  obtain ⟨R,_,hR⟩ := (Metric.hasBasis_cobounded_compl_closedBall (0 : ℂ)).eventually_iff.mp hev
+  let S := Metric.closedBall (0 : ℂ) (max R 0)
+  have h0 : (0 : ℂ)∈S := by
+    change (0 : ℂ)∈Metric.closedBall 0 (max R 0)
+    simp
+  have hc : IsCompact S := Metric.isCompact_closedBall _ _
+  have hf : Continuous (fun z : ℂ => ‖p.eval z‖) := p.continuous.norm
+  obtain ⟨z,hz,hm⟩ := hc.exists_isMinOn ⟨0,h0⟩ hf.continuousOn
+  refine ⟨z,?_⟩
+  intro w
+  by_cases hw : w∈S
+  · exact hm hw
+  · have hw' : w∉Metric.closedBall (0 : ℂ) R := by
+      intro h'
+      apply hw
+      exact Metric.closedBall_subset_closedBall (le_max_left _ _) h'
+    have hw'' := hR hw'
+    have hz0 := hm h0
+    linarith
+
+section RieszPrinted037
+variable {𝕜 E : Type*} [RCLike 𝕜]
+  [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E]
+
+theorem riesz_basis_formula {ι : Type*} [Fintype ι]
+    (b : OrthonormalBasis ι 𝕜 E) (f : Module.Dual 𝕜 E) :
+    ∀ x : E, f x=inner 𝕜 (∑ i,star (f (b i)) • b i) x := by
+  classical
+  let y : E := ∑ i,star (f (b i)) • b i
+  have h (j : ι) : f (b j)=inner 𝕜 y (b j) := by
+    dsimp [y]
+    rw [sum_inner]
+    simp only [inner_smul_left,star_star]
+    rw [Finset.sum_eq_single j]
+    · simp [orthonormal_iff_ite.mp b.orthonormal]
+    · intro i _ hij
+      simp [b.orthonormal.inner_eq_zero hij]
+    · simp
+  intro x
+  have he : f=algebraicRiesz (𝕜 := 𝕜) y := by
+    apply b.toBasis.ext
+    exact h
+  exact LinearMap.congr_fun he x
+
+end RieszPrinted037
+
+#print axioms diagonalizable_matrix_iff
+#print axioms complete_flag_endpoints
+#print axioms coprime_kernel_direct_sum
+#print axioms jordan_chain_exact_length
+#print axioms complex_polynomial_minimum_from_growth
+#print axioms riesz_basis_formula
+
+#eval IO.println "END LIN2-037"
 end Tokuron.LIN2
