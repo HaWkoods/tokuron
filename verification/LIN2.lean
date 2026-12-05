@@ -7,7 +7,7 @@ open scoped BigOperators InnerProductSpace
 
 namespace Tokuron.LIN2
 
--- LIN2-053. Correction of errors reported in LIN2-052.
+-- LIN2-054. Correction of errors reported in LIN2-052.
 -- Alternative valid proofs and Mathlib are permitted; printed-proof fidelity is not certified.
 -- Mathlib's inner product is linear in the second slot; the lecture
 -- uses the reversed convention.
@@ -4318,6 +4318,8 @@ end Inner025
 
 -- Lectures 11, 12 and 15. The Gram convention here is linear in the
 -- second argument, as in Mathlib, rather than the printed convention.
+set_option maxRecDepth 2048
+
 section Gram030
 open scoped ComplexOrder
 variable {𝕜 E F : Type*} [RCLike 𝕜]
@@ -4670,7 +4672,7 @@ theorem diagonalization_criterion_full [FiniteDimensional K V] (T : Module.End K
     apply (diagonalizable_iff_eigenspaces_span T).mpr
     apply top_unique
     rw [← split_distinct_eigenspaces_span T a ha hm]
-    exact iSup_le (fun i => le_iSup Module.End.eigenspace T (a i))
+    exact iSup_le (fun i => le_iSup (Module.End.eigenspace T) (a i))
 
 -- Equality of two operators is tested on the eigenspaces in a spanning
 -- family; this is the comparison of actions used in the printed proof.
@@ -6307,7 +6309,8 @@ theorem real_spectral_multiplier_coordinate {ι : Type*} [Fintype ι]
     orthonormal_eigenbasis_adjoint S b (fun j => (d j : 𝕜))
       (real_spectral_multiplier_on_basis b d) i
   change inner 𝕜 (b i) (S x)=_
-  rw [← LinearMap.adjoint_inner_left,hS,inner_smul_left,star_star]
+  rw [← LinearMap.adjoint_inner_left,hS,inner_smul_left]
+  simp only [starRingEnd_apply,star_star]
 
 theorem real_spectral_multiplier_positive {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι 𝕜 E) (d : ι → ℝ) (hd : ∀ i,0 ≤ d i) :
@@ -6321,7 +6324,9 @@ theorem real_spectral_multiplier_positive {ι : Type*} [Fintype ι]
       real_spectral_multiplier_on_basis b _ i,map_smul,
       orthonormal_eigenbasis_adjoint A b (fun j => ((Real.sqrt (d j) : ℝ) : 𝕜))
         (real_spectral_multiplier_on_basis b _) i,
-      RCLike.conj_ofReal,smul_smul,real_spectral_multiplier_on_basis]
+      smul_smul]
+    change ((Real.sqrt (d i) : ℝ) : 𝕜) * star ((Real.sqrt (d i) : ℝ) : 𝕜) • b i = realSpectralMultiplier b d (b i)
+    rw [show star ((Real.sqrt (d i) : ℝ) : 𝕜) = ((Real.sqrt (d i) : ℝ) : 𝕜) by simp [RCLike.star_def],real_spectral_multiplier_on_basis]
     have h : Real.sqrt (d i)*Real.sqrt (d i)=d i := Real.mul_self_sqrt (hd i)
     exact congrArg (fun z : 𝕜 => z • b i) (by exact_mod_cast h)
   rw [← he]
@@ -6345,20 +6350,24 @@ theorem positive_square_root_spectral_formula (B : E →ₗ[𝕜] E)
   have hBeq : B=realSpectralMultiplier b d := by
     apply b.toBasis.ext
     intro i
+    change B (b i)=realSpectralMultiplier b d (b i)
     rw [hb,real_spectral_multiplier_on_basis]
+  change S.IsPositive ∧ S.comp S=B ∧ (∀ x, S x=∑ i, inner 𝕜 (b i) x • (((Real.sqrt (d i) : ℝ) : 𝕜) • b i)) ∧ (∀ μ : ℝ, 0 ≤ μ → ∀ x : E,B x=(μ : 𝕜) • x → S x=((Real.sqrt μ : ℝ) : 𝕜) • x)
   refine ⟨real_spectral_multiplier_positive b _ (fun i => Real.sqrt_nonneg _),?_,?_,?_⟩
   · apply b.toBasis.ext
     intro i
     change S (S (b i))=B (b i)
-    rw [show S (b i)=((Real.sqrt (d i) : ℝ) : 𝕜) • b i from
-      real_spectral_multiplier_on_basis b _ i,map_smul,
-      show S (b i)=((Real.sqrt (d i) : ℝ) : 𝕜) • b i from
-      real_spectral_multiplier_on_basis b _ i,smul_smul,hb]
+    have hSi : S (b i)=((Real.sqrt (d i) : ℝ) : 𝕜) • b i := real_spectral_multiplier_on_basis b _ i
+    rw [hSi,map_smul,hSi,smul_smul,hb]
     exact congrArg (fun z : 𝕜 => z • b i) (by exact_mod_cast Real.mul_self_sqrt (hd i))
   · intro x
     calc
       S x=S (∑ i,inner 𝕜 (b i) x • b i) := congrArg S (b.sum_repr' x).symm
-      _=_ := by simp only [map_sum,map_smul,S,real_spectral_multiplier_on_basis]
+      _=_ := by
+        rw [map_sum]
+        apply Finset.sum_congr rfl
+        intro i _
+        rw [map_smul,show S (b i)=((Real.sqrt (d i) : ℝ) : 𝕜) • b i from real_spectral_multiplier_on_basis b _ i]
   · intro μ hμ x hx
     apply b.toBasis.repr.injective
     ext i
@@ -6383,6 +6392,7 @@ theorem positive_operator_square_root_by_spectrum (B : E →ₗ[𝕜] E) :
   let d := hB.1.eigenvalues rfl
   let S := realSpectralMultiplier b (fun i => Real.sqrt (d i))
   have hS := positive_square_root_spectral_formula B hB
+  change S.IsPositive ∧ S.comp S=B ∧ _ at hS
   refine ⟨S,⟨hS.1,hS.2.1⟩,?_⟩
   intro R hR
   let c := hR.1.1.eigenvectorBasis rfl
@@ -7133,12 +7143,7 @@ theorem operator_norm_attained_on_unit_sphere (T : E →ₗ[𝕜] F) [Nontrivial
     · subst T
       simp
     · rw [operator_norm_max_singular T hT]
-      have he := adjoint_relation T (v i) (T (v i))
-      rw [hv i,inner_smul_right,inner_self_eq_norm_sq_to_K,inner_self_eq_norm_sq_to_K,
-        v.orthonormal.norm_eq_one] at he
-      have he' : ‖T (v i)‖^2=T.singularValues 0 ^ 2 := by
-        simpa [i,RCLike.ofReal_pow] using congrArg RCLike.re he
-      nlinarith [norm_nonneg (T (v i)),T.singularValues_nonneg 0]
+      simpa only [i] using (singular_basis_vector_norm T v hv i).symm
   · intro r hr
     obtain ⟨x,hx,rfl⟩ := hr
     exact hbound x hx
@@ -7158,5 +7163,5 @@ end NormStatement049
 #print axioms operator_norm_attained_on_unit_sphere
 #print axioms operator_norm_zero_dimensional_domain
 
-#eval IO.println "END LIN2-053"
+#eval IO.println "END LIN2-054"
 end Tokuron.LIN2
