@@ -1771,7 +1771,8 @@ theorem q3_8a : @IsTopologicalBasis ℝ sorgenfreyTopology sorgenfreyBasis := by
 
 theorem q3_8b : d2_5 (inferInstance : TopologicalSpace ℝ) sorgenfreyTopology := by
   intro U ho
-  have hb := @IsTopologicalBasis.isOpen_iff ℝ sorgenfreyTopology U sorgenfreyBasis q3_8a
+  have hb : sorgenfreyTopology.IsOpen U ↔
+      ∀ x ∈ U, ∃ V ∈ sorgenfreyBasis, x ∈ V ∧ V ⊆ U := q3_8a.isOpen_iff
   apply hb.mpr
   intro x hx
   obtain ⟨r,hr,hs⟩ := Metric.isOpen_iff.mp ho x hx
@@ -2312,7 +2313,9 @@ section FinalFourExamples
 -- TOP-E-11.8: the interval with its endpoints identified.
 -- EndpointIdent identifies precisely the two endpoints; the complex unit
 -- circle represents the planar circle by real and imaginary coordinates.
-theorem e11_8 : Nonempty (Quot (AddCircle.EndpointIdent (1 : ℝ) 0) ≃ₜ Circle) := by
+theorem e11_8 :
+    letI : Fact (0 < (1 : ℝ)) := ⟨by norm_num⟩
+    Nonempty (Quot (AddCircle.EndpointIdent (1 : ℝ) 0) ≃ₜ Circle) := by
   letI : Fact (0 < (1 : ℝ)) := ⟨by norm_num⟩
   exact ⟨(AddCircle.homeoIccQuot (1 : ℝ) 0).symm.trans
     (AddCircle.homeomorphCircle (by norm_num))⟩
@@ -2370,9 +2373,9 @@ theorem e15_8 {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   have hmap : ∀ x ∈ B, G x + y ∈ B := by
     intro x hx
     have hx' : ‖x‖ ≤ r := by simpa [B,Metric.mem_closedBall,dist_eq_norm] using hx
-    have hxG := hG x hx 0 hzero
     have hg0 : G 0 = 0 := by simp [G,h0]
-    rw [hg0,sub_zero,sub_zero] at hxG
+    have hxG : ‖G x‖ ≤ (q : ℝ) * ‖x‖ := by
+      simpa only [hg0,sub_zero] using hG x hx 0 hzero
     have hn : ‖G x + y‖ ≤ r := by
       calc
         ‖G x + y‖ ≤ ‖G x‖ + ‖y‖ := norm_add_le _ _
@@ -2391,8 +2394,7 @@ theorem e15_8 {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     simpa [dist_eq_norm,add_sub_add_right_eq_sub] using hG x x.property z z.property
   obtain ⟨p,hp,hu,_,_⟩ := t15_2 q T hT
   have hfix : F (p : E) = y := by
-    have he : G p + y = (p : E) := congrArg Subtype.val hp
-    dsimp [G] at he
+    have he : (p : E) - F (p : E) + y = (p : E) := congrArg Subtype.val hp
     exact (sub_eq_zero.mp (show F (p : E) - y = 0 by
       calc
         F (p : E) - y = (p : E) - ((p : E) - F (p : E) + y) := by abel
@@ -2499,7 +2501,9 @@ theorem e14_10b : ¬ IsPathConnected boundedSineCurve := by
   obtain ⟨δ,hδ,hd⟩ := Metric.continuousAt_iff.mp (hv.continuousAt (x := t0)) 1 (by norm_num)
   let t1 : unitInterval := ⟨min ((t0 : ℝ)+δ/2) 1,
     le_min (by linarith [t0.property.1]) zero_le_one,min_le_right _ _⟩
-  have ht01 : t0 < t1 := lt_min (by linarith) ht0
+  have ht01 : t0 < t1 := by
+    change (t0 : ℝ) < min ((t0 : ℝ)+δ/2) 1
+    exact lt_min (by linarith) ht0
   have hu1 : 0 < (p t1).1 := by
     rcases hmem t1 with ⟨x,hx,he⟩ | ⟨y,hy,he⟩
     · simpa [← he] using hx.1
@@ -2519,7 +2523,8 @@ theorem e14_10b : ¬ IsPathConnected boundedSineCurve := by
       linarith [min_le_left ((t0 : ℝ)+δ/2) (1 : ℝ)]
     refine ⟨t,?_,?_⟩
     · simpa [Real.dist_eq] using hd t hdt
-    · rw [sineGraph_of_positive (hmem t) (he ▸ hx.1),he,hs]
+    · have hp : 0 < (p t).1 := by rw [he]; exact hx.1
+      rw [sineGraph_of_positive (hmem t) hp,he,hs]
   obtain ⟨t,hpos,hepos⟩ := hnear 1 (by norm_num)
   obtain ⟨s,hneg,heneg⟩ := hnear (-1) (by norm_num)
   rw [hepos] at hpos
