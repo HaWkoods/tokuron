@@ -175,3 +175,11 @@
 - [LIN2-013 実行記録](../results/LIN2-013.json)：174公理報告、171標準公理のみ、3 sorryAx、2エラー、0警告、終了コード1。normal_orthogonal_eigenspaces、normal_orthogonal_complement_invariant、orthonormal_eigenbasis_adjoint、orthonormal_eigenbasis_implies_normal は成功。直接の失敗は complex_normal_eigenspaces_span の Submodule.mem_iInf.mpr。
 - LIN2-014 commit `1da8e8578f65594e8711fccbfb581f9b04ef301d`、blob `893a5ebe046358a41fc4e308a2ed9b895f16d19b`。全174検査を同一順序で維持。Mathlib 固定版 Algebra/Module/Submodule/Lattice.lean で mem_iInf の部分空間族が明示引数であることを確認し、`rw [Submodule.mem_iInf] at hx ⊢` に置換。未実行。数学的主張に変更なし。
 - Jordan 標準形、Eckart–Young、スペクトル射影等の未証明部分は残る。原稿全63項目の完全な対応・原稿の証明と依存関係の監査は未完。原稿・公開PDFは変更しない。
+
+## LIN2-014 成功・LIN2-015 低階数近似の補完
+
+- [LIN2-014 実行記録](../results/LIN2-014.json)：174/174 標準公理のみ、0エラー、0警告、0 sorryAx、終了コード0。複素正規作用素のスペクトル定理の両方向が成功。アップロード原本を読み取りハッシュを計算。
+- LIN2-015 commit `73325cff12c6b9c0dc8566397263a2982b732074`、blob `bbf5eaf575e99d6033c2bdbac22a6139add3a695`。既存174検査を順序も含め維持し10宣言追加、184検査。未実行。
+- 項目63：truncateOperator を基底から構成し、truncate_on_basis, truncate_formula, truncate_rank_bound, singular_basis_vector_norm, truncate_frobenius_error, truncate_exact_of_rank_le を追加。打切りの階数上界、Frobenius平方誤差の末尾和、階数が k 以下なら元の作用素に一致することの証明候補。
+- low_rank_kernel_on_subspace, prefix_subspace_dimension, prefix_subspace_support, eckart_young_operator_lower を追加。階数・退化次数定理によって上位 k+1 個の右特異ベクトルの張る空間内に競合近似の核の非零元を取り、作用素ノルム誤差の下界を示す候補。作用素ノルムの打切り上界と Frobenius 最適性の下界は未証明で、Pending.EckartYoungGoal 全体の証明には未到達。
+- Jordan 標準形、その他の Pending の未対応主張、原稿全63項目の逐条対応と原稿証明・依存関係の監査は未完。日本語原稿・公開PDFは変更しない。
