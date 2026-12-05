@@ -207,14 +207,14 @@
 
 \lec{コンパクト空間}\label{l11}
 \begin{df}[コンパクト性] $X$ の開集合族で和が $X$ となるものを開被覆という．任意の開被覆が有限部分被覆をもつとき $X$ はコンパクトという．部分集合が相対位相でコンパクトなときコンパクト部分集合という．Hausdorff性は定義に含めない．\end{df}
-\begin{thm}[有限交叉性による判定]\label{fipcompact} コンパクト性は，有限個ずつの共通部分が空でない閉集合族の全共通部分が空でないことと同値である．\end{thm}
-\begin{proof} 開被覆の有限部分被覆が存在しないことと，その補集合族が有限交叉性をもち全共通部分が空であることはDe Morganの法則（集合と論理 命題8.3）により同値である．\end{proof}
+\begin{thm}[有限交叉性による判定]\label{fipcompact} コンパクト性は，有限交叉性をもつ閉集合族の全共通部分が空でないことと同値である．ここで有限交叉性とは，空族を含む任意の有限部分族の共通部分が空でないことをいう．\end{thm}
+\begin{proof} 開被覆の有限部分被覆が存在しないことと，その補集合族が有限交叉性をもち全共通部分が空であることはDe Morganの法則（集合と論理 命題8.3）により同値である．空族の和を空集合，共通部分を $X$ とするので，$X=\varnothing$ の場合にもこの同値性は成立する．\end{proof}
 \begin{thm}[コンパクト性の保存]\label{compactpres} コンパクト空間の閉部分空間および連続像はコンパクトである．コンパクト部分集合の有限和もコンパクトである．\end{thm}
 \begin{proof} 閉部分空間 $A$ の相対開被覆を全体の開集合で表し $X\setminus A$ を加えて有限部分被覆を得る．連続像では開被覆を逆像で引き戻す．有限和は各部分集合を有限個で覆い，それらを合わせる．\end{proof}
 \begin{thm}[Hausdorff空間のコンパクト部分集合]\label{compactclosed} Hausdorff空間 $X$ のコンパクト部分集合 $K$ は閉である．より強く，$x\notin K$ と $K$ は交わらない開近傍で分離できる．\end{thm}
-\begin{proof} 各 $y\in K$ に対し $x,y$ の交わらない開近傍 $U_y,V_y$ をとる．$V_y$ の有限個で $K$ を覆い，対応する $U_y$ の共通部分と $V_y$ の和をとれば所望の近傍である．よって $X\setminus K$ は開である．\end{proof}
+\begin{proof} $K=\varnothing$ なら $X,\varnothing$ で分離できる．そうでなければ各 $y\in K$ に対し $x\in U_y,\ y\in V_y$ となる交わらない開近傍をとる．$V_{y_1},\ldots,V_{y_m}$ で $K$ を覆い，$U=\bigcap_{j=1}^m U_{y_j}$，$V=\bigcup_{j=1}^m V_{y_j}$ とおく．$x\in U,\ K\subset V$ であり $U\cap V=\varnothing$ だから所望の分離を得る．よって $X\setminus K$ は開である．\end{proof}
 \begin{cor}[連続全単射の同相判定]\label{comphomeo} コンパクト空間からHausdorff空間への連続全単射は同相写像である．\end{cor}
-\begin{proof} 定理\ref{compactpres}，\ref{compactclosed}より閉集合の像は閉である．命題\ref{homeo}による．\end{proof}
+\begin{proof} 連続全単射を $f:X\to Y$ とする．$X$ の閉集合 $F$ は定理\ref{compactpres}でコンパクトであり，$f(F)$ もコンパクトである．$Y$ はHausdorffなので定理\ref{compactclosed}により $f(F)$ は閉である．従って $f$ は閉写像であり，命題\ref{homeo}によって同相写像である．\end{proof}
 \begin{thm}[コンパクトHausdorff空間の正規性]\label{compactnormal} コンパクトHausdorff空間は正規である．\end{thm}
 \begin{proof} 交わらない閉集合 $A,B$ はコンパクトである．各 $a\in A$ と $B$ を定理\ref{compactclosed}で分離する開集合 $U_a,V_a$ をとる．$A$ を覆う有限個の $U_a$ の和と，対応する $V_a$ の共通部分が分離を与える．\end{proof}
 \begin{worked}[閉区間のコンパクト性]\label{intervalcompact} $[a,b]\subset\R$ がコンパクトであることを示せ．\end{worked}
@@ -233,7 +233,7 @@
 \begin{thm}[Tychonoffの定理]\label{tychonoff} 任意のコンパクト空間族 $(X_i)_{i\in I}$ の積空間はコンパクトである．\end{thm}
 \begin{proof} 積が空なら自明．積上の超フィルター $\mathcal F$ をとる．各 $\pi_{i*}\mathcal F$ は命題\ref{ultraimage}により超フィルターなので定理\ref{ultracompact}で極限をもつ．集合と論理 公理13.2により各成分の極限 $x_i$ を選ぶ．$x=(x_i)$ の基本開近傍は有限個の $\pi_i^{-1}(U_i)$ の共通部分であり，各逆像は $\mathcal F$ に属する．従って全ての基本開近傍，ゆえに全ての近傍が $\mathcal F$ に属する．定理\ref{ultracompact}による．\end{proof}
 \begin{cor}[閉矩形とCantor空間]\label{rectangle} $\prod_{i=1}^n[a_i,b_i]$ はEuclid位相でコンパクトである．また離散二点集合の可算積 $\{0,1\}^{\N}$ はコンパクトである．\end{cor}
-\begin{proof} 閉区間は例題\ref{intervalcompact}でコンパクト．有限二点空間も定義によりコンパクトである．有限積の最大値距離とEuclid距離は $\max_i|x_i|\le\norm{x}\le\sqrt n\max_i|x_i|$ により同じ位相を与える（系\ref{metriccont}）．定理\ref{tychonoff}を適用する．\end{proof}
+\begin{proof} 閉区間は例題\ref{intervalcompact}でコンパクト．有限二点空間も定義によりコンパクトである．定理\ref{tychonoff}を適用する．有限積の最大値距離とEuclid距離は $\max_i|x_i|\le\norm{x}\le\sqrt n\max_i|x_i|$ により同じ位相を与える．実際，$n\ge1$ ではこの評価により一方の開球の中に他方の十分小さい開球が含まれるので，命題\ref{basiscomp}を適用できる．$n=0$ の空積は一点集合である．\end{proof}
 \begin{worked}[有限積における管状近傍] $K$ がコンパクトで，$X\times K$ の開集合 $O$ が $\{x\}\times K$ を含むとする．$x$ の開近傍 $U$ で $U\times K\subset O$ となるものの存在を示せ．\end{worked}
 \begin{sol} 各 $y\in K$ に対して $(x,y)\in U_y\times V_y\subset O$ をとる．$V_y$ から有限部分被覆を選び，対応する $U_y$ の共通部分を $U$ とすればよい．$K=\varnothing$ の場合も自明．\end{sol}
 \begin{problem}[超フィルターの極限の一意性] Hausdorff空間では超フィルターの極限は一意であることを示せ．\end{problem}
@@ -257,29 +257,29 @@
 \begin{thm}[コンパクト距離空間上の一様連続性]\label{uniform} コンパクト距離空間から距離空間への連続写像は一様連続である．すなわち任意の $\varepsilon>0$ に対し $\delta>0$ が存在し，$d(x,y)<\delta$ なら $d(f(x),f(y))<\varepsilon$ である．\end{thm}
 \begin{proof} 否定すればある $\varepsilon>0$ と $d(x_n,y_n)<1/n$，$d(f(x_n),f(y_n))\ge\varepsilon$ となる列が存在する．定理\ref{metriccompact}により $x_n$ の収束部分列をとれば，対応する $y_n$ も同じ極限に収束する．連続性に矛盾する．\end{proof}
 \begin{ex}[完備と有界だけでは足りない] 無限集合に離散距離を入れるとCauchy列は最終的に一定なので完備であり，直径は1である．しかし半径 $1/2$ の球による有限被覆は存在しない．\end{ex}
-\begin{ex}[同時開講科目の応用例：行列の集合] $n$ 次実直交行列の集合 $O(n)=\{A:A^{\mathsf t}A=I\}$ はコンパクトである．積の成分は多項式なのでこの集合は閉である．各列の長さは1だから $\norm{A}_F=\sqrt n$（線形代数学 II 定義15.6）．系\ref{heineborel}による．\end{ex}
+\begin{ex}[同時開講科目の応用例：行列の集合] $n$ 次実直交行列の集合 $O(n)=\{A:A^{\mathsf t}A=I\}$ はコンパクトである．各成分 $(A^{\mathsf t}A)_{ij}=\sum_k a_{ki}a_{kj}$ は連続なので，$O(n)$ は恒等行列の逆像として閉である（定理\ref{cont}，命題\ref{sep}）．さらに各列について $\sum_k a_{kj}^2=1$ だから $|a_{ij}|\le1$ である．従って $O(n)$ は閉矩形 $[-1,1]^{n^2}$ の閉部分空間であり，系\ref{rectangle}，定理\ref{compactpres}よりコンパクトである．別に $\norm{A}_F=\sqrt n$（線形代数学 II 定義15.6）から系\ref{heineborel}を適用してもよい．\end{ex}
 \begin{problem}[Euclid空間の完備性] $\R^n$ のEuclid距離に関する完備性を微分積分学 I 定理6.2から導け．\end{problem}
 \begin{problem}[閉集合の減少列] コンパクト距離空間の空でない閉集合の減少列は共通点をもつことを示せ．\end{problem}
 
 \lec{連結性}\label{l14}
-\begin{df}[連結性] 位相空間 $X$ が互いに交わらない二つの非空開集合の和として表されないとき，連結という．部分集合の連結性は相対位相に関するものとする．\end{df}
+\begin{df}[連結性] 位相空間 $X$ が互いに交わらない二つの非空開集合の和として表されないとき，連結という．従って空空間と一点空間も連結である．部分集合の連結性は相対位相に関するものとする．\end{df}
 \begin{pr}[連結性の判定]\label{connectedclopen} $X$ が連結であることと，開かつ閉な集合が $\varnothing,X$ のみであることは同値である．また二点離散空間への連続全射が存在しないこととも同値である．\end{pr}
 \begin{proof} 分離を与える二開集合は互いの補集合である．二点離散空間への全射の二つのファイバーがこの分離を与え，逆に分離からそのような写像が定まる．\end{proof}
 \begin{thm}[連続像と閉包の連結性]\label{connectedpres} 連結空間の連続像は連結である．連結集合 $A$ に対し $A\subset B\subset\cl A$ なら $B$ も連結である．共通点をもつ連結集合族の和は連結である．\end{thm}
 \begin{proof} 像の分離は逆像で元の分離を与える．$B$ の分離があれば $A$ は片側に含まれるが，他方は $B$ で空でない開集合であり $A$ の稠密性に反する．共通点をもつ集合族では，和を分離すると共通点を含む側に各連結集合が含まれてしまう．\end{proof}
 \begin{thm}[実数直線の連結部分集合]\label{intervalconn} $\R$ の部分集合が連結であることと区間であることは同値である（空集合・一点集合を含む）．\end{thm}
 \begin{proof} 区間でないなら $a<c<b$ で $a,b$ が集合に属し $c$ が属さないものがあり，二つの半直線で分離される．逆に区間が分離されていれば $a<b$ を異なる側から選び，$[a,b]$ 上で片側の指示関数を考える．両側が相対開なのでこの関数は連続だが，0と1をとり中間の値をとらない．微分積分学 I 定理9.2に矛盾する．\end{proof}
-\begin{df}[道連結性と弧] 任意の二点 $x,y$ に対して連続写像 $c:[0,1]\to X$ で $c(0)=x,c(1)=y$ を満たすものが存在するとき道連結（文献によって弧状連結ともいう）という．ここでは単射な道で像への同相写像となるものを弧と区別する．\end{df}
+\begin{df}[道連結性と弧] 任意の二点 $x,y$ に対して連続写像 $c:[0,1]\to X$ で $c(0)=x,c(1)=y$ を満たすものが存在するとき道連結（文献によって弧状連結ともいう）という．この写像を $x$ から $y$ への道という．空空間もこの定義では道連結である．ここでは単射な道で像への同相写像となるものを弧と区別する．\end{df}
 \begin{thm}[道連結性と連結性]\label{pathconn} 道連結空間は連結である．任意の非空な凸集合 $A\subset\R^n$（任意の二点を結ぶ線分を含む集合） は道連結である．連続像および非空な道連結空間の任意積は道連結である．\end{thm}
-\begin{proof} 空でない道連結空間で一点 $x$ を固定すると，$x$ と各点を結ぶ道の像の和で空間が得られる．定理\ref{intervalconn}，\ref{connectedpres}による．凸集合では $c(t)=(1-t)x+ty$ とすればよい．連続像では写像を合成する．積では各成分で道を選び，定理\ref{produniv}を適用する（選択公理）．\end{proof}
+\begin{proof} 空でない道連結空間で一点 $x$ を固定すると，$x$ と各点を結ぶ道の像の和で空間が得られる．定理\ref{intervalconn}，\ref{connectedpres}による．空空間は連結である．凸集合では $c(t)=(1-t)x+ty$ とすればよい．連続像では写像を合成する．積では任意の二点をとり，各成分で対応する二点を結ぶ道を選ぶ（選択公理）．これらを成分とする道は定理\ref{produniv}により連続である．\end{proof}
 \begin{df}[連結成分] $x$ を含む連結部分集合すべての和を $x$ の連結成分という．\end{df}
 \begin{pr}[連結成分の性質]\label{components} 連結成分は極大な連結部分集合であり，閉集合である．異なる成分は交わらず，成分全体は空間の分割となる．\end{pr}
-\begin{proof} 定理\ref{connectedpres}で和が連結となり極大性をもつ．その閉包も連結だから極大性により閉である．二成分が交わればその和が連結なので一致する．\end{proof}
+\begin{proof} 定理\ref{connectedpres}で $x$ を含む連結部分集合の和が連結となる．それより大きい連結集合は再び $x$ を含むから，この和の定義により存在しない．その閉包も連結だから極大性により閉である．二成分が交わればその和が連結なので極大性により一致する．各点は自身の成分に属するから，成分全体は分割をなす．\end{proof}
 \begin{thm}[連結空間の積]\label{connprod} 非空な連結空間の任意積は連結である．\end{thm}
-\begin{proof} まず二因子では固定した $x_0,y_0$ に対し $\{x_0\}\times Y$ と各 $X\times\{y\}$ は連結で交わる．それらの和が全体なので定理\ref{connectedpres}を適用する．有限積は帰納法による．一般の積で一点 $a$ を選ぶ（選択公理）．有限個の成分だけを $a$ から変えた部分集合は有限積と同相で連結であり，共通点 $a$ をもつ．その和は積の基本開集合のすべての非空なものに交わるので稠密かつ連結．閉包も連結である．\end{proof}
-\begin{ex}[連結だが道連結でない集合] $A=\{(x,\sin(1/x)):0<x\le1\}$ と $X=A\cup(\{0\}\times[-1,1])$ を考える．$A$ は区間の連続像で，$X\subset\cl A$（各 $y\in[-1,1]$ について $\sin\theta=y$ とし $x_k=1/(\theta+2\pi k)$ をとる）なので連結である．$x=0$ の点から $A$ への道 $c(t)=(u(t),v(t))$ があれば，$u(1)>0$ として $u=0$ となる最後の時刻 $t_0<1$ が存在する（零点集合は空でない閉区間の閉部分集合なのでコンパクトで，最大値をもつ）．$t>t_0$ で $u(t)>0$，かつ $u(t)\to0$．任意の十分短い右区間で $u$ は中間値の定理により正の十分小さい値をすべてとるから，$v=\sin(1/u)$ はその区間で1と$-1$をとる．$v$ の $t_0$ での連続性に矛盾する．\end{ex}
+\begin{proof} まず二因子について $x_0\in X$ を固定する．各 $y\in Y$ に対し $\{x_0\}\times Y$ と $X\times\{y\}$ はそれぞれ $Y,X$ と同相であり，$(x_0,y)$ で交わるのでその和 $C_y$ は連結である．全ての $C_y$ は $\{x_0\}\times Y$ を含むから，定理\ref{connectedpres}により $\bigcup_{y\in Y}C_y=X\times Y$ は連結である．有限積は帰納法による（空積は一点）．一般の積で一点 $a$ を選ぶ（選択公理）．有限個の成分だけを $a$ から変えた部分集合は有限積と同相で連結であり，共通点 $a$ をもつ．任意の非空基本開集合について，その有限個の制限成分だけを選んで変えればこの和に属する点を得る．従って和は稠密かつ連結であり，閉包も連結である．\end{proof}
+\begin{ex}[連結だが道連結でない集合] $A=\{(x,\sin(1/x)):0<x\le1\}$ と $X=A\cup(\{0\}\times[-1,1])$ を考える．$A$ は区間の連続像なので連結である．各 $y\in[-1,1]$ に対し $\sin\theta=y$ となる $\theta$ を選ぶと，十分大きい整数 $k$ に対し $x_k=1/(\theta+2\pi k)$ は $0<x_k\le1$ を満たし，$(x_k,y)\to(0,y)$ となる．従って $A\subset X\subset\cl A$ であり，定理\ref{connectedpres}より $X$ は連結である．一方，$c(t)=(u(t),v(t))$ が $(0,0)$ と $(1,\sin 1)$ を結ぶ $X$ 内の道であると仮定する．$u$ の零点集合は $[0,1]$ の非空閉部分集合なので最後の零点 $t_0<1$ が存在する（微分積分学 I 定理9.1）．$v$ の連続性により $t_0<t_1\le1$ を $t\in[t_0,t_1]$ なら $|v(t)-v(t_0)|<1$ となるようにとる．$u(t_1)>0$ であるから中間値の定理により $u([t_0,t_1])$ は $[0,u(t_1)]$ を含む．この範囲に $\sin(1/x)=1$ および $\sin(1/x)=-1$ となる正の $x$ が存在するので，ある $s,t\in[t_0,t_1]$ で $v(s)=1,\ v(t)=-1$ となる．すると $2=|v(s)-v(t)|<2$ となり矛盾する．\end{ex}
 \begin{problem}[次元の区別] $\R$ と $\R^2$ は同相でないことを，一点を除いた空間の連結性で示せ．\end{problem}
-\begin{problem}[局所定数写像] 連結空間上の局所定数写像は定数であることを示せ（局所定数とは各点の近傍で一定という意味）．\end{problem}
+\begin{problem}[局所定数写像] 連結空間 $X$ 上の局所定数写像 $f$ は定数であることを示せ．ここで局所定数とは各点の近傍で一定であることをいい，定数とは任意の $x,y\in X$ に対し $f(x)=f(y)$ となることをいう（空空間も含む）．\end{problem}
 
 \lec{完備距離空間の応用}\label{l15}
 \begin{df}[縮小写像] 距離空間の自己写像 $T:X\to X$ がある $0\le q<1$ に対し $d(Tx,Ty)\le qd(x,y)$ を満たすとき縮小写像という．\end{df}
@@ -296,7 +296,7 @@
 \begin{proof} すべて内部が空なら空間全体が第一類となり定理\ref{baire}に反する．\end{proof}
 \begin{worked}[非可算性の別証明] 空でない孤立点のない完備距離空間は非可算であることを示せ．\end{worked}
 \begin{sol} 一点集合は閉で内部が空である．可算であれば一点集合の可算和となって系\ref{bairecover}に反する．特に $\R$ に適用できる．\end{sol}
-\begin{ex}[同時開講科目の応用例：逆関数定理] 微分積分学 II 定理9.3の証明では，$F(0)=0,DF(0)=I$ と規格化し，$T_y(x)=x-F(x)+y$ を十分小さい閉球上で考える．$\norm{I-DF(x)}_{\rm op}\le q<1$ となる半径 $r>0$ を選び，$\norm y<(1-q)r$ とすればその閉球を自身に移す．微分積分学 II 定理7.5の平均値評価により縮小写像となり，閉球の完備性（微分積分学 II 定理5.2，命題\ref{completeclosed}）と定理\ref{banach}から方程式 $F(x)=y$ の局所解の存在・一意性が従う．これは一般定理が具体的な解析学の証明を統一する例である．\end{ex}
+\begin{ex}[同時開講科目の応用例：逆関数定理] 微分積分学 II 定理9.3の証明では，$C^1$ 級写像を $F(0)=0,\ DF(0)=I$ と規格化する．$0\le q<1$ を選び（例えば $q=1/2$），$\norm{I-DF(x)}_{\rm op}\le q$ が全点で成立するよう，定義域内の十分小さい閉球 $K=\{x:\norm{x}\le r\}$（$r>0$）をとる．$G(x)=x-F(x)$ とおけば，微分積分学 II 定理7.5の平均値評価から $x,z\in K$ に対し $\norm{G(x)-G(z)}\le q\norm{x-z}$ である．特に $G(0)=0$ より $\norm{G(x)}\le q\norm x$．$\norm y<(1-q)r$ に対し $T_y(x)=G(x)+y$ とおくと，\[\norm{T_y(x)}\le q\norm x+\norm y< qr+(1-q)r=r,\qquad \norm{T_y(x)-T_y(z)}\le q\norm{x-z}.\]従って $T_y:K\to K$ は縮小写像である．$K$ は非空完備（微分積分学 II 定理5.2，命題\ref{completeclosed}）なので定理\ref{banach}によって唯一の不動点 $p$ が存在する．$T_y(p)=p$ と $F(p)=y$ は同値であるから，方程式 $F(x)=y$ は $K$ 内で唯一の解をもち，その解は実際 $\norm p<r$ を満たす．これは一般定理が具体的な解析学の証明を統一する例である．\end{ex}
 \begin{problem}[完備性の必要性] 完備性を除くと定理\ref{banach}が成立しない例を与えよ．\end{problem}
 \begin{problem}[Baireの定理の適用] 非空な完備距離空間を閉集合 $F_n$ の増加列の和で表すとき，ある $F_n$ は開球を含むことを示せ．\end{problem}
 
