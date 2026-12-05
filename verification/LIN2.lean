@@ -5,7 +5,7 @@ open scoped BigOperators InnerProductSpace
 
 namespace Tokuron.LIN2
 
--- LIN2-019. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
+-- LIN2-020. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
 -- Library results are not a verification of the printed proofs.
 -- Mathlib's inner product is linear in the second slot; the lecture
 -- uses the reversed convention.
@@ -2794,5 +2794,155 @@ end Jordan018
 #print axioms jordan_nullity_difference
 #print axioms jordan_exact_length_count
 
-#eval IO.println "END LIN2-019"
+-- Lecture 9: identify the kernel of a nilpotent Jordan decomposition.
+section Jordan020
+variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
+
+theorem jordan_nilpotent_power_on_basis (N : Module.End K V)
+    (J : Pending.JordanData N) (ha : ∀ i, J.a i = 0)
+    (i : Fin J.r) (j : Fin (J.s i)) (k : ℕ) :
+    (N^k) (J.b ⟨i,j⟩) =
+      if k ≤ j.val then J.b ⟨i,⟨j.val-k,
+        lt_of_le_of_lt (Nat.sub_le _ _) j.isLt⟩⟩ else 0 := by
+  simpa [ha i] using jordan_shift_power_on_basis N J i j k
+
+def jordanKernelIndex {r : ℕ} (s : Fin r → ℕ) (k : ℕ) :=
+  Σ i : Fin r, Fin (min k (s i))
+
+def jordanKernelEmbedding {r : ℕ} (s : Fin r → ℕ) (k : ℕ) :
+    jordanKernelIndex s k → (Σ i : Fin r, Fin (s i)) :=
+  fun z => ⟨z.1, ⟨z.2.val, z.2.isLt.trans_le (min_le_right _ _)⟩⟩
+
+theorem jordan_kernel_embedding_injective {r : ℕ} (s : Fin r → ℕ) (k : ℕ) :
+    Function.Injective (jordanKernelEmbedding s k) := by
+  rintro ⟨i,j⟩ ⟨i',j'⟩ h
+  have hi : i = i' := congrArg Sigma.fst h
+  subst i'
+  have hj := congrArg (fun z : Σ i : Fin r, Fin (s i) => z.2.val) h
+  have he : j = j' := Fin.ext hj
+  subst j'
+  rfl
+
+theorem jordan_nilpotent_kernel_coordinate (N : Module.End K V)
+    (J : Pending.JordanData N) (ha : ∀ i, J.a i = 0)
+    (k : ℕ) (x : V) (hx : (N^k) x = 0)
+    (i : Fin J.r) (j : Fin (J.s i)) (hj : k ≤ j.val) :
+    J.b.coord ⟨i,j⟩ x = 0 := by
+  classical
+  let t : Fin (J.s i) := ⟨j.val-k,
+    lt_of_le_of_lt (Nat.sub_le _ _) j.isLt⟩
+  have hm : (J.b.coord ⟨i,t⟩).comp (N^k) = J.b.coord ⟨i,j⟩ := by
+    apply J.b.ext
+    rintro ⟨l,m⟩
+    change J.b.coord ⟨i,t⟩ ((N^k) (J.b ⟨l,m⟩)) =
+      J.b.coord ⟨i,j⟩ (J.b ⟨l,m⟩)
+    rw [jordan_nilpotent_power_on_basis N J ha]
+    by_cases hl : l = i
+    · subst l
+      by_cases hk : k ≤ m.val
+      · rw [if_pos hk, dual_coordinate_delta, dual_coordinate_delta]
+        have he : (⟨i,t⟩ : Σ i : Fin J.r, Fin (J.s i)) =
+            ⟨i,⟨m.val-k,lt_of_le_of_lt (Nat.sub_le _ _) m.isLt⟩⟩ ↔
+            (⟨i,j⟩ : Σ i : Fin J.r, Fin (J.s i)) = ⟨i,m⟩ := by
+          constructor
+          · intro h
+            have hv := congrArg (fun z : Σ i : Fin J.r, Fin (J.s i) => z.2.val) h
+            change j.val-k = m.val-k at hv
+            have hjm : j = m := Fin.ext (by omega)
+            subst m
+            rfl
+          · intro h
+            have hv := congrArg (fun z : Σ i : Fin J.r, Fin (J.s i) => z.2.val) h
+            change j.val = m.val at hv
+            have hjm : j = m := Fin.ext hv
+            subst m
+            rfl
+        rw [if_congr he rfl rfl]
+      · rw [if_neg hk, map_zero, dual_coordinate_delta]
+        have hne : (⟨i,j⟩ : Σ i : Fin J.r, Fin (J.s i)) ≠ ⟨i,m⟩ := by
+          intro h
+          have hv := congrArg (fun z : Σ i : Fin J.r, Fin (J.s i) => z.2.val) h
+          change j.val = m.val at hv
+          omega
+        simp [hne]
+    · have hne : (⟨i,j⟩ : Σ i : Fin J.r, Fin (J.s i)) ≠ ⟨l,m⟩ :=
+        fun h => hl (congrArg Sigma.fst h).symm
+      rw [dual_coordinate_delta, if_neg hne]
+      split_ifs with hk
+      · rw [dual_coordinate_delta, if_neg]
+        intro h
+        exact hl (congrArg Sigma.fst h).symm
+      · simp
+  have h := LinearMap.congr_fun hm x
+  simpa [LinearMap.comp_apply,hx] using h.symm
+
+theorem jordan_nilpotent_kernel_span (N : Module.End K V)
+    (J : Pending.JordanData N) (ha : ∀ i, J.a i = 0) (k : ℕ) :
+    LinearMap.ker (N^k) =
+      Submodule.span K (Set.range (fun z : jordanKernelIndex J.s k =>
+        J.b (jordanKernelEmbedding J.s k z))) := by
+  classical
+  apply le_antisymm
+  · intro x hx
+    have hx0 : (N^k) x = 0 := hx
+    rw [← J.b.sum_repr x]
+    apply Submodule.sum_mem
+    rintro ⟨i,j⟩ _
+    by_cases hj : j.val < k
+    · let z : jordanKernelIndex J.s k := ⟨i,⟨j.val,lt_min hj j.isLt⟩⟩
+      have he : jordanKernelEmbedding J.s k z = ⟨i,j⟩ := by
+        congr
+      apply Submodule.smul_mem
+      apply Submodule.subset_span
+      exact ⟨z, congrArg J.b he⟩
+    · have hz := jordan_nilpotent_kernel_coordinate N J ha k x hx0 i j (Nat.le_of_not_gt hj)
+      rw [Basis.coord_apply] at hz
+      simp [hz]
+  · apply Submodule.span_le.mpr
+    rintro _ ⟨⟨i,j⟩,rfl⟩
+    change (N^k) (J.b ⟨i,⟨j.val,j.isLt.trans_le (min_le_right _ _)⟩⟩) = 0
+    rw [jordan_nilpotent_power_on_basis N J ha]
+    have hj : j.val < k := j.isLt.trans_le (min_le_left _ _)
+    simp [not_le_of_gt hj]
+
+theorem jordan_nilpotent_kernel_dimension (N : Module.End K V)
+    (J : Pending.JordanData N) (ha : ∀ i, J.a i = 0) (k : ℕ) :
+    Module.finrank K (LinearMap.ker (N^k)) = ∑ i : Fin J.r, min k (J.s i) := by
+  classical
+  rw [jordan_nilpotent_kernel_span N J ha k]
+  have hli := J.b.linearIndependent.comp _ (jordan_kernel_embedding_injective J.s k)
+  rw [finrank_span_eq_card hli]
+  change Fintype.card (Σ i : Fin J.r, Fin (min k (J.s i))) = _
+  simp [Fintype.card_sigma]
+
+theorem jordan_nilpotent_block_count_unique (N : Module.End K V)
+    (J J' : Pending.JordanData N) (ha : ∀ i, J.a i = 0)
+    (ha' : ∀ i, J'.a i = 0) (k : ℕ) :
+    (∑ i : Fin J.r, if J.s i = k+1 then (1 : ℕ) else 0) =
+    (∑ i : Fin J'.r, if J'.s i = k+1 then (1 : ℕ) else 0) := by
+  have h (l : ℕ) : (∑ i : Fin J.r, min l (J.s i)) =
+      ∑ i : Fin J'.r, min l (J'.s i) := by
+    rw [← jordan_nilpotent_kernel_dimension N J ha l,
+      ← jordan_nilpotent_kernel_dimension N J' ha' l]
+  have hcount (l : ℕ) : (∑ i : Fin J.r, if l < J.s i then (1 : ℕ) else 0) =
+      ∑ i : Fin J'.r, if l < J'.s i then (1 : ℕ) else 0 := by
+    have h1 := jordan_nullity_difference J.s l
+    have h2 := jordan_nullity_difference J'.s l
+    omega
+  have h1 := jordan_exact_length_count J.s k
+  have h2 := jordan_exact_length_count J'.s k
+  have h3 := hcount k
+  have h4 := hcount (k+1)
+  omega
+
+end Jordan020
+
+#print axioms jordan_nilpotent_power_on_basis
+#print axioms jordan_kernel_embedding_injective
+#print axioms jordan_nilpotent_kernel_coordinate
+#print axioms jordan_nilpotent_kernel_span
+#print axioms jordan_nilpotent_kernel_dimension
+#print axioms jordan_nilpotent_block_count_unique
+
+#eval IO.println "END LIN2-020"
 end Tokuron.LIN2
