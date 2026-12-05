@@ -5,7 +5,7 @@ open scoped BigOperators InnerProductSpace
 
 namespace Tokuron.LIN2
 
--- LIN2-029. Work in progress. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
+-- LIN2-030. Work in progress. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
 -- Library results are not a verification of the printed proofs.
 -- Mathlib's inner product is linear in the second slot; the lecture
 -- uses the reversed convention.
@@ -4313,5 +4313,198 @@ end Inner025
 #print axioms cauchy_schwarz_equality_full
 #print axioms unitary_basis_full
 
-#eval IO.println "END LIN2-029"
+
+-- Lectures 11, 12 and 15. The Gram convention here is linear in the
+-- second argument, as in Mathlib, rather than the printed convention.
+section Gram030
+variable {𝕜 E F : Type*} [RCLike 𝕜]
+  [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E]
+  [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 F]
+
+theorem gram_matrix_adjoint_full {ι κ : Type*} [Fintype ι] [Fintype κ]
+    [DecidableEq ι] [DecidableEq κ]
+    (b : Basis ι 𝕜 E) (c : Basis κ 𝕜 F) (T : E →ₗ[𝕜] F) :
+    Pending.GramMatrixGoal b c T := by
+  classical
+  let G : Matrix ι ι 𝕜 := Matrix.gram 𝕜 b
+  let H : Matrix κ κ 𝕜 := Matrix.gram 𝕜 c
+  let A := LinearMap.toMatrix b c T
+  let B := LinearMap.toMatrix c b T.adjoint
+  change IsUnit G ∧ B=G⁻¹*A.conjTranspose*H
+  have hG : IsUnit G := (Matrix.posDef_gram_of_linearIndependent b.linearIndependent).isUnit
+  have he : G*B=A.conjTranspose*H := by
+    ext i j
+    have hB : T.adjoint (c j) = ∑ l : ι, B l j • b l := by
+      simpa only [B,LinearMap.toMatrix_apply] using (b.sum_repr (T.adjoint (c j))).symm
+    have hA : T (b i) = ∑ l : κ, A l i • c l := by
+      simpa only [A,LinearMap.toMatrix_apply] using (c.sum_repr (T (b i))).symm
+    calc
+      (G*B) i j = inner 𝕜 (b i) (T.adjoint (c j)) := by
+        rw [hB,inner_sum,Matrix.mul_apply]
+        apply Finset.sum_congr rfl
+        intro l _
+        change inner 𝕜 (b i) (b l)*B l j=inner 𝕜 (b i) (B l j • b l)
+        rw [inner_smul_right,mul_comm]
+      _ = inner 𝕜 (T (b i)) (c j) := (adjoint_relation T (b i) (c j)).symm
+      _ = (A.conjTranspose*H) i j := by
+        rw [hA,sum_inner,Matrix.mul_apply]
+        apply Finset.sum_congr rfl
+        intro l _
+        rw [inner_smul_left]
+        rfl
+  refine ⟨hG,?_⟩
+  rw [mul_assoc,← he,← mul_assoc,
+    Matrix.nonsing_inv_mul G ((G.isUnit_iff_isUnit_det).mp hG),one_mul]
+
+end Gram030
+
+section Orthogonal030
+variable {𝕜 E : Type*} [RCLike 𝕜]
+  [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E]
+
+theorem orthogonal_spectral_sum_full (T : E →ₗ[𝕜] E) :
+    Pending.OrthogonalSpectralSumGoal T := by
+  classical
+  intro h
+  have hn := orthonormal_eigenbasis_implies_normal T h
+  obtain ⟨b,d,hd⟩ := h
+  let S : Finset 𝕜 := Finset.univ.image d
+  let e : ↥S ≃ Fin (Fintype.card ↥S) := Fintype.equivFin _
+  let a : Fin (Fintype.card ↥S) → 𝕜 := fun i => (e.symm i).val
+  have ha : Function.Injective a := Subtype.coe_injective.comp e.symm.injective
+  have hmem (i : Fin (Fintype.card ↥S)) : ∃ j, d j=a i := by
+    have hi : a i ∈ S := (e.symm i).property
+    obtain ⟨j,_,hj⟩ := Finset.mem_image.mp hi
+    exact ⟨j,hj⟩
+  have hidx (j : Fin (Module.finrank 𝕜 E)) :
+      ∃ i, a i=d j := by
+    let z : ↥S := ⟨d j,Finset.mem_image.mpr ⟨j,Finset.mem_univ _,rfl⟩⟩
+    exact ⟨e z,by simp [a,z]⟩
+  refine ⟨Fintype.card ↥S,a,ha,?_,?_,normal_orthogonal_eigenspaces T hn⟩
+  · intro i
+    obtain ⟨j,hj⟩ := hmem i
+    rw [← hj]
+    intro hbot
+    have hb : b j ∈ Module.End.eigenspace T (d j) := mem_eigenspace_iff.mpr (hd j)
+    rw [hbot,Submodule.mem_bot] at hb
+    exact b.orthonormal.ne_zero j hb
+  · have hp (i : Fin (Fintype.card ↥S)) (j : Fin (Module.finrank 𝕜 E)) :
+        (Module.End.eigenspace T (a i)).starProjection (b j) =
+          if a i=d j then b j else 0 := by
+      by_cases hij : a i=d j
+      · rw [if_pos hij,hij]
+        exact Submodule.starProjection_eq_self_iff.mpr (mem_eigenspace_iff.mpr (hd j))
+      · rw [if_neg hij]
+        have hj : b j ∈ (Module.End.eigenspace T (a i))ᗮ := by
+          intro y hy
+          exact normal_distinct_eigenvectors_orthogonal T hn _ _ hij y (b j)
+            (mem_eigenspace_iff.mp hy) (hd j)
+        have hz : b j ∈ (Module.End.eigenspace T (a i)).starProjection.ker := by
+          rw [Submodule.ker_starProjection]
+          exact hj
+        exact hz
+    let P : Fin (Fintype.card ↥S) → (E →ₗ[𝕜] E) :=
+      fun i => (Module.End.eigenspace T (a i)).starProjection.toLinearMap
+    have he : T=∑ i,a i • P i := by
+      apply b.toBasis.ext
+      intro j
+      change T (b j) = (∑ i,a i • P i) (b j)
+      rw [hd j,LinearMap.sum_apply]
+      simp only [LinearMap.smul_apply]
+      obtain ⟨i,hi⟩ := hidx j
+      rw [Finset.sum_eq_single i]
+      · change d j • b j = a i • (Module.End.eigenspace T (a i)).starProjection (b j)
+        rw [hp,if_pos hi,hi]
+      · intro l _ hl
+        change a l • (Module.End.eigenspace T (a l)).starProjection (b j)=0
+        rw [hp,if_neg]
+        · simp
+        · intro heq
+          exact hl (ha (heq.trans hi.symm))
+      · simp
+    intro x
+    have hx := LinearMap.congr_fun he x
+    simpa only [LinearMap.sum_apply,LinearMap.smul_apply,P,
+      ContinuousLinearMap.coe_coe] using hx
+
+end Orthogonal030
+
+section Principal030
+variable {n : Type*} [Fintype n] [DecidableEq n]
+
+theorem principal_axes_full (A : Matrix n n ℝ) : Pending.PrincipalAxesGoal A := by
+  classical
+  intro hA
+  have hH : A.IsHermitian := by
+    change A.conjTranspose=A
+    simpa using hA
+  let Q : Matrix n n ℝ := hH.eigenvectorUnitary
+  let d : n → ℝ := hH.eigenvalues
+  have hQtQ : Q.transpose*Q=1 := by
+    simpa [Q] using Unitary.coe_star_mul_self hH.eigenvectorUnitary
+  have hQQt : Q*Q.transpose=1 := by
+    simpa [Q] using Unitary.coe_mul_star_self hH.eigenvectorUnitary
+  have hD : Q.transpose*A*Q=Matrix.diagonal d := by
+    have he := hH.conjStarAlgAut_star_eigenvectorUnitary
+    simpa [Q,d,conjStarAlgAut_star_apply,RCLike.ofReal_real_eq_id] using he
+  have hq (y : n → ℝ) :
+      dotProduct (Matrix.mulVec Q y) (Matrix.mulVec A (Matrix.mulVec Q y)) =
+        ∑ i,d i*(y i)^2 := by
+    calc
+      _ = dotProduct y (Matrix.mulVec Q.transpose (Matrix.mulVec A (Matrix.mulVec Q y))) := by
+        symm
+        exact Matrix.dotProduct_transpose_mulVec Q y _
+      _ = dotProduct y (Matrix.mulVec (Q.transpose*A*Q) y) := by
+        rw [Matrix.mulVec_mulVec,Matrix.mulVec_mulVec]
+      _ = _ := by rw [hD,principal_axis_diagonal]
+  have hleft (y : n → ℝ) : Matrix.mulVec Q.transpose (Matrix.mulVec Q y)=y := by
+    rw [Matrix.mulVec_mulVec,hQtQ,Matrix.one_mulVec]
+  have hright (x : n → ℝ) : Matrix.mulVec Q (Matrix.mulVec Q.transpose x)=x := by
+    rw [Matrix.mulVec_mulVec,hQQt,Matrix.one_mulVec]
+  refine ⟨Q,d,hQtQ,hQQt,hD,hq,?_⟩
+  constructor
+  · intro h i
+    let y : n → ℝ := Pi.single i 1
+    have hy : y≠0 := by
+      intro hz
+      have he := congrFun hz i
+      simp [y] at he
+    have hQy : Matrix.mulVec Q y≠0 := by
+      intro hz
+      apply hy
+      rw [← hleft y,hz,Matrix.mulVec_zero]
+    have hp := h (Matrix.mulVec Q y) hQy
+    rw [hq] at hp
+    have he : (∑ j,d j*(y j)^2)=d i := by
+      rw [Finset.sum_eq_single i]
+      · simp [y]
+      · intro j _ hj
+        simp [y,Pi.single_apply,hj]
+      · simp
+    rwa [he] at hp
+  · intro h x hx
+    let y := Matrix.mulVec Q.transpose x
+    have hy : y≠0 := by
+      intro hz
+      apply hx
+      rw [← hright x,show Matrix.mulVec Q.transpose x=0 from hz,Matrix.mulVec_zero]
+    have hxy : Matrix.mulVec Q y=x := hright x
+    rw [← hxy,hq]
+    obtain ⟨i,hi⟩ : ∃ i,y i≠0 := by
+      by_contra! hzero
+      apply hy
+      funext j
+      exact hzero j
+    apply Finset.sum_pos'
+    · intro j _
+      exact mul_nonneg (le_of_lt (h j)) (sq_nonneg _)
+    · exact ⟨i,Finset.mem_univ _,mul_pos (h i) (sq_pos_of_ne_zero hi)⟩
+
+end Principal030
+
+#print axioms gram_matrix_adjoint_full
+#print axioms orthogonal_spectral_sum_full
+#print axioms principal_axes_full
+
+#eval IO.println "END LIN2-030"
 end Tokuron.LIN2
