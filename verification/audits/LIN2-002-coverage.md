@@ -183,3 +183,10 @@
 - 項目63：truncateOperator を基底から構成し、truncate_on_basis, truncate_formula, truncate_rank_bound, singular_basis_vector_norm, truncate_frobenius_error, truncate_exact_of_rank_le を追加。打切りの階数上界、Frobenius平方誤差の末尾和、階数が k 以下なら元の作用素に一致することの証明候補。
 - low_rank_kernel_on_subspace, prefix_subspace_dimension, prefix_subspace_support, eckart_young_operator_lower を追加。階数・退化次数定理によって上位 k+1 個の右特異ベクトルの張る空間内に競合近似の核の非零元を取り、作用素ノルム誤差の下界を示す候補。作用素ノルムの打切り上界と Frobenius 最適性の下界は未証明で、Pending.EckartYoungGoal 全体の証明には未到達。
 - Jordan 標準形、その他の Pending の未対応主張、原稿全63項目の逐条対応と原稿証明・依存関係の監査は未完。日本語原稿・公開PDFは変更しない。
+
+## LIN2-016 修正・作用素ノルムでの最良近似
+
+- [LIN2-015 実行記録](../results/LIN2-015.json)：184公理報告、180標準公理のみ、4 sorryAx、6エラー、2警告、終了コード1。打切り作用素の基底への作用・具体表示・階数評価・特異基底の像のノルム・Frobenius平方誤差・部分空間上の核の非零元の存在は成功。
+- LIN2-016 commit `94c90bf31b4bb93dd6aec1e43f470e4263f64291`、blob `e8495efb0ea82dc1728966caa936f3b1bf6290c1`。既存184検査を順序も含め維持し6件追加（190検査、未実行）。4失敗宣言について基底の強制型変換、Fin の添字の型と等式、正数による不等式の約分を修正し、2警告について不要な有限次元インスタンスを omit する。
+- 項目63：tailProjection, tail_projection_basis, tail_projection_coordinate, truncate_residual_factor, truncate_operator_upper, truncate_operator_error, eckart_young_operator_optimal を追加。補座標射影と特異値による二乗ノルム表示から作用素ノルム誤差の上界、正確な値、任意の低階数競合に対する最適性を示す証明候補。前回の下界の修正成功にも依存する。
+- Frobeniusノルムの最適性の下界は未証明。Jordan標準形、その他 Pending の未対応主張、全63項目の逐条対応・原稿証明および依存関係の監査は未完。今回は追加証明を作用素ノルム側に限定した。日本語原稿・公開PDFは変更しない。
