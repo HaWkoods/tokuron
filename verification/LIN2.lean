@@ -5,7 +5,7 @@ open scoped BigOperators InnerProductSpace
 
 namespace Tokuron.LIN2
 
--- LIN2-008. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
+-- LIN2-009. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
 -- Library results are not a verification of the printed proofs.
 -- Mathlib's inner product is linear in the second slot; the lecture
 -- uses the reversed convention.
@@ -1553,7 +1553,7 @@ theorem singular_weighted_norm (T : E →ₗ[𝕜] F)
         intro i _
         rw [inner_smul_right,inner_smul_right,← inner_conj_symm x (v i)]
         change inner 𝕜 (v i) x * (↑(T.singularValues i ^ 2) * star (inner 𝕜 (v i) x)) = _
-        rw [mul_left_comm, RCLike.mul_conj, RCLike.ofReal_mul]
+        rw [mul_left_comm, RCLike.star_def, RCLike.mul_conj, ← RCLike.ofReal_pow, RCLike.ofReal_mul]
   exact_mod_cast he
 
 theorem operator_norm_max_singular (T : E →ₗ[𝕜] F) :
@@ -1628,7 +1628,7 @@ theorem symmetric_quadratic_form (T : E →ₗ[𝕜] E) (h : T.IsSymmetric) (x :
   change RCLike.re (inner 𝕜 (inner 𝕜 (v i) x • ((d i : 𝕜) • v i)) x) =
     d i * ‖inner 𝕜 (v i) x‖^2
   rw [inner_smul_left,inner_smul_left,RCLike.conj_ofReal]
-  rw [mul_left_comm,RCLike.conj_mul,RCLike.re_ofReal_mul,RCLike.ofReal_re]
+  rw [mul_left_comm,RCLike.conj_mul,RCLike.re_ofReal_mul,RCLike.re_ofReal_pow]
 
 theorem positive_eigenvalues_equivalence (T : E →ₗ[𝕜] E) (h : T.IsSymmetric) :
     Pending.PositiveEigenvaluesGoal T h := by
@@ -1665,6 +1665,93 @@ theorem positive_eigenvalues_equivalence (T : E →ₗ[𝕜] E) (h : T.IsSymmetr
         ⟨i,Finset.mem_univ _,mul_pos (hd i) (sq_pos_of_ne_zero (norm_ne_zero_iff.mpr hi))⟩
 
 end FurtherCompletion008
+
+
+section PolarCompletion009
+variable {𝕜 E F : Type*} [RCLike 𝕜]
+  [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E]
+  [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 F]
+
+-- The positive square root has the same kernel and pointwise norm as T.
+theorem polar_square_kernel (T : E →ₗ[𝕜] F) (S : E →ₗ[𝕜] E)
+    (hS : S.IsPositive) (hEq : S.comp S=T.adjoint.comp T) :
+    S.ker=T.ker := by
+  have hs : S.adjoint.comp S=T.adjoint.comp T := by rw [hS.adjoint_eq,hEq]
+  rw [← adjoint_square_kernel S,hs,adjoint_square_kernel T]
+
+theorem polar_square_norm (T : E →ₗ[𝕜] F) (S : E →ₗ[𝕜] E)
+    (hS : S.IsPositive) (hEq : S.comp S=T.adjoint.comp T) (x : E) :
+    ‖S x‖=‖T x‖ := by
+  have hs : S.adjoint.comp S=T.adjoint.comp T := by rw [hS.adjoint_eq,hEq]
+  have he := congrArg (fun A : E →ₗ[𝕜] E => inner 𝕜 x (A x)) hs
+  change inner 𝕜 x (S.adjoint (S x)) = inner 𝕜 x (T.adjoint (T x)) at he
+  rw [← adjoint_relation S x (S x),← adjoint_relation T x (T x)] at he
+  have hr := congrArg RCLike.re he
+  simp only [inner_self_eq_norm_sq_to_K,RCLike.re_ofReal_pow] at hr
+  nlinarith [norm_nonneg (S x),norm_nonneg (T x)]
+
+-- For a given positive square root, construct the canonical partial isometry
+-- using the quotient by its kernel and extend by orthogonal projection.
+theorem polar_decomposition_given_root (T : E →ₗ[𝕜] F) (S : E →ₗ[𝕜] E) :
+    Pending.PolarGoal T S := by
+  intro hS hEq
+  have hk := polar_square_kernel T S hS hEq
+  have hr : S.range=T.kerᗮ := by
+    calc
+      S.range=S.adjoint.range := by rw [hS.adjoint_eq]
+      _=S.kerᗮ := adjoint_range_kernel S
+      _=T.kerᗮ := by rw [hk]
+  let L := S.ker.liftQ T (le_of_eq hk)
+  let R := L.comp S.quotKerEquivRange.symm.toLinearMap
+  let Q := R.comp S.range.orthogonalProjectionOnto.toLinearMap
+  have hQS : ∀ x, Q (S x)=T x := by
+    intro x
+    have hx : S x ∈ S.range := ⟨x,rfl⟩
+    have hp : S.range.orthogonalProjectionOnto (S x)=⟨S x,hx⟩ := by
+      apply Subtype.ext
+      exact S.range.starProjection_eq_self_iff.mpr hx
+    change L (S.quotKerEquivRange.symm (S.range.orthogonalProjectionOnto (S x)))=T x
+    rw [hp,S.quotKerEquivRange_symm_apply_image]
+    rfl
+  have hQker : ∀ x ∈ T.ker, Q x=0 := by
+    intro x hx
+    have ho : x ∈ S.rangeᗮ := by
+      rw [hr]
+      exact T.ker.le_orthogonal_orthogonal hx
+    change R (S.range.orthogonalProjectionOnto x)=0
+    rw [S.range.orthogonalProjectionOnto_eq_zero_iff.mpr ho,map_zero]
+  refine ⟨Q,⟨?_,hQker,?_,?_⟩,?_⟩
+  · apply LinearMap.ext
+    exact hQS
+  · intro x hx
+    have hmem : x ∈ S.range := hr.symm ▸ hx
+    obtain ⟨z,rfl⟩ := hmem
+    rw [hQS]
+    exact (polar_square_norm T S hS hEq z).symm
+  · intro y hy
+    obtain ⟨x,rfl⟩ := hy
+    refine ⟨S x,?_,hQS x⟩
+    rw [← hr]
+    exact ⟨x,rfl⟩
+  · intro Q' hQ'
+    apply LinearMap.ext
+    intro x
+    let p := T.ker.starProjection x
+    have hp : p ∈ T.ker := T.ker.starProjection_apply_mem x
+    have hrem : x-p ∈ S.range := by
+      rw [hr]
+      exact projection_residual T.ker x
+    obtain ⟨z,hz⟩ := hrem
+    have he : Q' (x-p)=Q (x-p) := by
+      rw [← hz,hQS]
+      exact LinearMap.congr_fun hQ'.1 z
+    have hsum : p+(x-p)=x := by abel
+    calc
+      Q' x=Q' p+Q' (x-p) := by rw [← map_add,hsum]
+      _=Q p+Q (x-p) := by rw [hQ'.2.1 p hp,hQker p hp,he]
+      _=Q x := by rw [← map_add,hsum]
+
+end PolarCompletion009
 
 #print axioms quotient_dimension
 #print axioms quotient_kernel
@@ -1869,5 +1956,9 @@ end FurtherCompletion008
 #print axioms symmetric_quadratic_form
 #print axioms positive_eigenvalues_equivalence
 
-#eval IO.println "END LIN2-008"
+#print axioms polar_square_kernel
+#print axioms polar_square_norm
+#print axioms polar_decomposition_given_root
+
+#eval IO.println "END LIN2-009"
 end Tokuron.LIN2
