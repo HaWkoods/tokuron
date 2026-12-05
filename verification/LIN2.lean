@@ -5,7 +5,7 @@ open scoped BigOperators InnerProductSpace
 
 namespace Tokuron.LIN2
 
--- LIN2-018. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
+-- LIN2-019. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
 -- Library results are not a verification of the printed proofs.
 -- Mathlib's inner product is linear in the second slot; the lecture
 -- uses the reversed convention.
@@ -2719,12 +2719,25 @@ theorem jordan_shift_power_on_basis (T : Module.End K V) (J : Pending.JordanData
     by_cases hj : j.val = 0
     · simp [hj]
     · rw [if_neg hj, ih]
-      split_ifs with h1 h2
-      · congr 2
+      have hk : (k ≤ (⟨j.val - 1,
+          lt_of_le_of_lt (Nat.sub_le _ _) j.isLt⟩ : Fin (J.s i)).val) ↔
+          k + 1 ≤ j.val := by
+        change (k ≤ j.val - 1) ↔ k + 1 ≤ j.val
         omega
-      · omega
-      · omega
-      · rfl
+      rw [if_congr hk rfl rfl]
+      by_cases h : k + 1 ≤ j.val
+      · simp only [if_pos h]
+        have he : (⟨(⟨j.val - 1,
+            lt_of_le_of_lt (Nat.sub_le _ _) j.isLt⟩ : Fin (J.s i)).val - k,
+            lt_of_le_of_lt (Nat.sub_le _ _)
+              (⟨j.val - 1, lt_of_le_of_lt (Nat.sub_le _ _) j.isLt⟩ :
+                Fin (J.s i)).isLt⟩ : Fin (J.s i)) =
+            ⟨j.val - (k + 1), lt_of_le_of_lt (Nat.sub_le _ _) j.isLt⟩ := by
+          apply Fin.ext
+          change j.val - 1 - k = j.val - (k + 1)
+          omega
+        rw [he]
+      · simp [h]
 
 theorem jordan_shift_power_kills_iff (T : Module.End K V) (J : Pending.JordanData T)
     (i : Fin J.r) (j : Fin (J.s i)) (k : ℕ) :
@@ -2781,5 +2794,5 @@ end Jordan018
 #print axioms jordan_nullity_difference
 #print axioms jordan_exact_length_count
 
-#eval IO.println "END LIN2-018"
+#eval IO.println "END LIN2-019"
 end Tokuron.LIN2
