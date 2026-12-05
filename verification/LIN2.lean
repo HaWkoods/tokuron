@@ -1133,7 +1133,7 @@ structure JordanData (T : Module.End K V) where
     (if j.val=0 then 0 else b ⟨i,⟨j.val-1,
       lt_of_le_of_lt (Nat.sub_le _ _) j.isLt⟩⟩)
 
-def NilpotentChainBasisGoal (N : Module.End K V) : Prop :=
+def NilpotentChainBasisGoal [FiniteDimensional K V] (N : Module.End K V) : Prop :=
   IsNilpotent N → ∃ J : JordanData N, ∀ i, J.a i=0
 
 
@@ -1233,14 +1233,65 @@ def FrobeniusGoal (T : E →ₗ[𝕜] F)
 -- of Mathlib's singular values.
 def EckartYoungGoal (T : E →ₗ[𝕜] F)
     (v : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E) (k : ℕ) : Prop :=
+  (∀ i, T.adjoint (T (v i)) = (((T.singularValues i)^2 : ℝ) : 𝕜) • v i) →
   ∃ R : E →ₗ[𝕜] F, Module.finrank 𝕜 R.range ≤ k ∧
     (∀ x, R x=∑ i : Fin (Module.finrank 𝕜 E),
       if i.val<k then inner 𝕜 (v i) x • T (v i) else 0) ∧
     (∀ B : E →ₗ[𝕜] F, Module.finrank 𝕜 B.range ≤ k →
       ‖(T-R).toContinuousLinearMap‖≤‖(T-B).toContinuousLinearMap‖ ∧
-      FrobeniusSq (T-R) v ≤ FrobeniusSq (T-B) v)
+      FrobeniusSq (T-R) v ≤ FrobeniusSq (T-B) v) ∧
+    (k < Module.finrank 𝕜 T.range →
+      ‖(T-R).toContinuousLinearMap‖=T.singularValues k ∧
+      FrobeniusSq (T-R) v =
+        ∑ i : Fin (Module.finrank 𝕜 E), if k ≤ i.val then T.singularValues i ^ 2 else 0) ∧
+    (Module.finrank 𝕜 T.range ≤ k → R=T)
+
+def UnitaryBasisGoal (T : E →ₗ[𝕜] E) : Prop :=
+  (T.adjoint.comp T=1 ∧ T.comp T.adjoint=1) ↔
+    ∃ b c : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E,
+      ∀ i, T (b i)=c i
+
+def PolarUnitaryGoal (T S Q : E →ₗ[𝕜] E) : Prop :=
+  Function.Bijective T → Q.comp S=T → S.IsPositive →
+    S.comp S=T.adjoint.comp T → (∀ x, ‖Q x‖=‖x‖) →
+    Q.adjoint.comp Q=1 ∧ Q.comp Q.adjoint=1
+
+def LeastSquaresSVDFormulaGoal (T : E →ₗ[𝕜] F) (b : F)
+    (v : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E)
+    (u : OrthonormalBasis (Fin (Module.finrank 𝕜 F)) 𝕜 F) : Prop :=
+  (∀ i j, (i : Fin (Module.finrank 𝕜 E)).val=(j : Fin (Module.finrank 𝕜 F)).val →
+      i.val < Module.finrank 𝕜 T.range → T (v i)=(T.singularValues i : 𝕜) • u j) →
+  (∀ i : Fin (Module.finrank 𝕜 E), Module.finrank 𝕜 T.range ≤ i.val → T (v i)=0) →
+  ∀ hr : Module.finrank 𝕜 T.range ≤ Module.finrank 𝕜 F,
+    let x₀ : E := ∑ i : Fin (Module.finrank 𝕜 E),
+      if hi : i.val < Module.finrank 𝕜 T.range then
+        (inner 𝕜 (u ⟨i.val,hi.trans_le hr⟩) b / (T.singularValues i : 𝕜)) • v i
+      else 0
+    T.adjoint (T x₀)=T.adjoint b ∧
+      ∀ y, T.adjoint (T y)=T.adjoint b → ‖x₀‖≤‖y‖
+
+def FrobeniusNormAxiomsGoal
+    (v : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E) : Prop :=
+  let N := fun T : E →ₗ[𝕜] F => Real.sqrt (FrobeniusSq T v)
+  (∀ T, 0 ≤ N T) ∧ (∀ T, N T=0 ↔ T=0) ∧
+    (∀ (a : 𝕜) T, N (a • T)=‖a‖*N T) ∧
+    (∀ T R, N (T+R)≤N T+N R)
 
 end Inner
+
+section RealPrincipal
+variable {n : Type*} [Fintype n] [DecidableEq n]
+
+def PrincipalAxesGoal (A : Matrix n n ℝ) : Prop :=
+  A.transpose=A → ∃ (Q : Matrix n n ℝ) (d : n → ℝ),
+    Q.transpose*Q=1 ∧ Q*Q.transpose=1 ∧
+    Q.transpose*A*Q=Matrix.diagonal d ∧
+    (∀ y : n → ℝ,
+      dotProduct (Matrix.mulVec Q y) (Matrix.mulVec A (Matrix.mulVec Q y)) =
+        ∑ i,d i*(y i)^2) ∧
+    ((∀ x : n → ℝ,x≠0 → 0<dotProduct x (Matrix.mulVec A x)) ↔ ∀ i,0<d i)
+
+end RealPrincipal
 
 section ComplexNormal
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [FiniteDimensional ℂ E]
@@ -1427,6 +1478,11 @@ end Pending
 #check Pending.FrobeniusGoal
 #check Pending.EckartYoungGoal
 #check Pending.ComplexNormalSpectralGoal
+#check Pending.UnitaryBasisGoal
+#check Pending.PolarUnitaryGoal
+#check Pending.LeastSquaresSVDFormulaGoal
+#check Pending.FrobeniusNormAxiomsGoal
+#check Pending.PrincipalAxesGoal
 
 #eval IO.println "END LIN2-005"
 end Tokuron.LIN2
