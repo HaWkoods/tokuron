@@ -5,7 +5,7 @@ open scoped BigOperators InnerProductSpace
 
 namespace Tokuron.LIN2
 
--- LIN2-032. Work in progress. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
+-- LIN2-033. Work in progress. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
 -- Library results are not a verification of the printed proofs.
 -- Mathlib's inner product is linear in the second slot; the lecture
 -- uses the reversed convention.
@@ -4966,5 +4966,135 @@ end Flags032
 #print axioms jordan_basis_triangular
 #print axioms complex_triangularization_full
 
-#eval IO.println "END LIN2-032"
+
+-- Lecture 9: the exponent of a linear factor in the minimal polynomial
+-- equals the largest length of a Jordan chain with that eigenvalue.
+section JordanPolynomial033
+variable {K V : Type*} [Field K] [DecidableEq K]
+  [AddCommGroup V] [Module K V] [FiniteDimensional K V]
+
+theorem coprime_linear_factor_of_eval_ne_zero (a : K) (q : K[X])
+    (hq : q.eval a≠0) : IsCoprime (X-C a) q := by
+  have hd : (X-C a) ∣ q-C (q.eval a) := by
+    apply Polynomial.dvd_iff_isRoot.mpr
+    simp [Polynomial.IsRoot]
+  obtain ⟨u,hu⟩ := hd
+  have hq' : q=(X-C a)*u+C (q.eval a) := by
+    rw [← hu]
+    ring
+  refine ⟨-(C (q.eval a)⁻¹)*u,C (q.eval a)⁻¹,?_⟩
+  calc
+    _ = C (q.eval a)⁻¹ * C (q.eval a) := by rw [hq']; ring
+    _ = 1 := by rw [← C_mul,inv_mul_cancel₀ hq,C_1]
+
+theorem jordan_kernel_stable_at_max_length (T : Module.End K V)
+    (J : Pending.JordanData T) (a : K) (k l : ℕ)
+    (hk : ∀ i, J.a i=a → J.s i≤k)
+    (hl : ∀ i, J.a i=a → J.s i≤l)
+    (hkl : k≤l) :
+    LinearMap.ker ((T-a • (1 : Module.End K V))^k) =
+      LinearMap.ker ((T-a • (1 : Module.End K V))^l) := by
+  classical
+  apply Submodule.eq_of_le_of_finrank_le
+  · rw [← Module.End.genEigenspace_nat,← Module.End.genEigenspace_nat]
+    exact (T.genEigenspace a).monotone (by exact_mod_cast hkl)
+  · rw [jordan_general_kernel_dimension T J a l,
+      jordan_general_kernel_dimension T J a k]
+    apply le_of_eq
+    apply Finset.sum_congr rfl
+    intro i _
+    by_cases hi : J.a i=a
+    · simp [hi,min_eq_right (hk i hi),min_eq_right (hl i hi)]
+    · simp [hi]
+
+theorem jordan_minpoly_multiplicity (T : Module.End K V)
+    (J : Pending.JordanData T) (a : K) :
+    Polynomial.rootMultiplicity a (minpoly K T) =
+      Finset.univ.sup (fun i : Fin J.r => if J.a i=a then J.s i else 0) := by
+  classical
+  let m := minpoly K T
+  let k := Polynomial.rootMultiplicity a m
+  let M := Finset.univ.sup (fun i : Fin J.r => if J.a i=a then J.s i else 0)
+  let p : K[X] := X-C a
+  have hm0 : m≠0 := (minpoly_monic T).ne_zero
+  obtain ⟨q,hq,hn⟩ := Polynomial.exists_eq_pow_rootMultiplicity_mul_and_not_dvd m hm0 a
+  change m=p^k*q at hq
+  change ¬ p ∣ q at hn
+  have hq0 : q≠0 := by
+    intro h
+    apply hm0
+    rw [hq,h,mul_zero]
+  have hqe : q.eval a≠0 := fun h => hn (Polynomial.dvd_iff_isRoot.mpr h)
+  have hc : IsCoprime p q := coprime_linear_factor_of_eval_ne_zero a q hqe
+  have ha : aeval T (p^k*q)=0 := by
+    rw [← hq]
+    exact minpoly.aeval K T
+  -- All generalized vectors for a are already killed by the k-th power.
+  have hkill (l : ℕ) (x : V) (hx : aeval T (p^l) x=0) :
+      aeval T (p^k) x=0 := by
+    let w := aeval T (p^k) x
+    have hwq : aeval T q w=0 := by
+      change (aeval T q * aeval T (p^k)) x=0
+      rw [← map_mul,mul_comm q (p^k),ha,LinearMap.zero_apply]
+    have hwp : aeval T (p^l) w=0 := by
+      change (aeval T (p^l)*aeval T (p^k)) x=0
+      rw [polynomial_evaluation_commutes T (p^l) (p^k)]
+      change aeval T (p^k) (aeval T (p^l) x)=0
+      rw [hx,map_zero]
+    obtain ⟨u,v,huv⟩ := (hc.pow_left : IsCoprime (p^l) q)
+    exact coprime_kernel_disjoint T _ _ u v huv w hwp hwq
+  have hMk : M≤k := by
+    apply Finset.sup_le
+    intro i _
+    by_cases hi : J.a i=a
+    · rw [if_pos hi]
+      apply (jordan_shift_block_exponent T J i k).mp
+      intro j
+      have h0 : aeval T (p^(J.s i)) (J.b ⟨i,j⟩)=0 := by
+        change aeval T ((X-C a)^(J.s i)) (J.b ⟨i,j⟩)=0
+        rw [aeval_linear_power,← hi]
+        exact (jordan_shift_power_kills_iff T J i j (J.s i)).mpr j.isLt
+      have hz := hkill (J.s i) (J.b ⟨i,j⟩) h0
+      change aeval T ((X-C a)^k) (J.b ⟨i,j⟩)=0 at hz
+      rw [aeval_linear_power,← hi] at hz
+      exact hz
+    · simp [hi]
+  have hM (i : Fin J.r) (hi : J.a i=a) : J.s i≤M := by
+    have h := Finset.le_sup (f := fun i : Fin J.r => if J.a i=a then J.s i else 0)
+      (Finset.mem_univ i)
+    simpa [M,hi] using h
+  have he : LinearMap.ker (aeval T (p^M))=LinearMap.ker (aeval T (p^k)) := by
+    change LinearMap.ker (aeval T ((X-C a)^M))=
+      LinearMap.ker (aeval T ((X-C a)^k))
+    rw [aeval_linear_power,aeval_linear_power]
+    exact jordan_kernel_stable_at_max_length T J a M k hM
+      (fun i hi => (hM i hi).trans hMk) hMk
+  have hsmall : aeval T (p^M*q)=0 := by
+    have hh : LinearMap.ker (aeval T (p^M*q))=⊤ := by
+      rw [coprime_kernel_sup T _ _ hc.pow_left,he,
+        ← coprime_kernel_sup T _ _ hc.pow_left,ha,LinearMap.ker_zero]
+    exact LinearMap.ker_eq_top.mp hh
+  have hdvd : m ∣ p^M*q := (minpoly_divisibility T _).mp hsmall
+  have hrootq : q.rootMultiplicity a=0 :=
+    Polynomial.rootMultiplicity_eq_zero (fun h => hqe h)
+  have hnonzero : p^M*q≠0 := mul_ne_zero
+    (pow_ne_zero _ (Polynomial.X_sub_C_ne_zero a)) hq0
+  have hle := Polynomial.rootMultiplicity_le_rootMultiplicity_of_dvd hnonzero hdvd a
+  change k≤Polynomial.rootMultiplicity a (p^M*q) at hle
+  rw [mul_comm,show p=X-C a from rfl,
+    Polynomial.rootMultiplicity_mul_X_sub_C_pow hq0,hrootq,zero_add] at hle
+  exact le_antisymm hle hMk
+
+theorem jordan_polynomial_full (T : Module.End K V) : Pending.JordanPolynomialGoal T := by
+  intro J a
+  exact ⟨jordan_charpoly_multiplicity T J a,jordan_minpoly_multiplicity T J a⟩
+
+end JordanPolynomial033
+
+#print axioms coprime_linear_factor_of_eval_ne_zero
+#print axioms jordan_kernel_stable_at_max_length
+#print axioms jordan_minpoly_multiplicity
+#print axioms jordan_polynomial_full
+
+#eval IO.println "END LIN2-033"
 end Tokuron.LIN2
