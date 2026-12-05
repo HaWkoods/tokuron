@@ -4,7 +4,7 @@
   "course_title": "位相空間論",
   "semester": 2,
   "source_path": "lectures/TOP/main.tex",
-  "source_blob_sha": "b89668ca57cb48a9d7ded63cad52ae31337671b1",
+  "source_blob_sha": "c646df3cf09f7a6785d283cf483a5bef155aa33a",
   "numbering": "lecture.shared_statement_counter",
   "prerequisites": [
     {
@@ -318,10 +318,8 @@
       ],
       "concurrent_example_ids": [],
       "prior_knowledge_ids": [
-        "SET-D-15.7",
-        "SET-T-15.8",
         "SET-T-15.9",
-        "SET-T-15.10",
+        "SET-T-15.8",
         "SET-A-13.2"
       ],
       "concurrent_example_only_ids": []
@@ -376,7 +374,9 @@
       ],
       "concurrent_example_ids": [],
       "prior_knowledge_ids": [
-        "CAL1-T-9.2"
+        "CAL1-T-9.2",
+        "CAL1-A-2.2",
+        "CAL1-P-2.3"
       ],
       "concurrent_example_only_ids": []
     },
@@ -2905,7 +2905,7 @@
       "title": "有限交叉性による判定",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "コンパクト性は，有限個ずつの共通部分が空でない閉集合族の全共通部分が空でないことと同値である．",
+      "statement_tex": "コンパクト性は，有限交叉性をもつ閉集合族の全共通部分が空でないことと同値である．ここで有限交叉性とは，空族を含む任意の有限部分族の共通部分が空でないことをいう．",
       "tex_labels": [
         "fipcompact"
       ],
@@ -2921,7 +2921,7 @@
       ],
       "concurrent_example_only_ids": [],
       "concurrent_example_only": false,
-      "proof_or_solution_tex": "開被覆の有限部分被覆が存在しないことと，その補集合族が有限交叉性をもち全共通部分が空であることはDe Morganの法則（集合と論理 命題8.3）により同値である．",
+      "proof_or_solution_tex": "開被覆の有限部分被覆が存在しないことと，その補集合族が有限交叉性をもち全共通部分が空であることはDe Morganの法則（集合と論理 命題8.3）により同値である．空族の和を空集合，共通部分を $X$ とするので，$X=\\varnothing$ の場合にもこの同値性は成立する．",
       "explicit_refs": []
     },
     {
@@ -2977,7 +2977,7 @@
       "prior_knowledge_ids": [],
       "concurrent_example_only_ids": [],
       "concurrent_example_only": false,
-      "proof_or_solution_tex": "各 $y\\in K$ に対し $x,y$ の交わらない開近傍 $U_y,V_y$ をとる．$V_y$ の有限個で $K$ を覆い，対応する $U_y$ の共通部分と $V_y$ の和をとれば所望の近傍である．よって $X\\setminus K$ は開である．",
+      "proof_or_solution_tex": "$K=\\varnothing$ なら $X,\\varnothing$ で分離できる．そうでなければ各 $y\\in K$ に対し $x\\in U_y,\\ y\\in V_y$ となる交わらない開近傍をとる．$V_{y_1},\\ldots,V_{y_m}$ で $K$ を覆い，$U=\\bigcap_{j=1}^m U_{y_j}$，$V=\\bigcup_{j=1}^m V_{y_j}$ とおく．$x\\in U,\\ K\\subset V$ であり $U\\cap V=\\varnothing$ だから所望の分離を得る．よって $X\\setminus K$ は開である．",
       "explicit_refs": []
     },
     {
@@ -3009,7 +3009,7 @@
       "prior_knowledge_ids": [],
       "concurrent_example_only_ids": [],
       "concurrent_example_only": false,
-      "proof_or_solution_tex": "定理\\ref{compactpres}，\\ref{compactclosed}より閉集合の像は閉である．命題\\ref{homeo}による．",
+      "proof_or_solution_tex": "連続全単射を $f:X\\to Y$ とする．$X$ の閉集合 $F$ は定理\\ref{compactpres}でコンパクトであり，$f(F)$ もコンパクトである．$Y$ はHausdorffなので定理\\ref{compactclosed}により $f(F)$ は閉である．従って $f$ は閉写像であり，命題\\ref{homeo}によって同相写像である．",
       "explicit_refs": [
         {
           "label": "compactpres",
@@ -3334,25 +3334,25 @@
       },
       "explicit_ref_labels": [
         "intervalcompact",
-        "metriccont",
-        "tychonoff"
+        "tychonoff",
+        "basiscomp"
       ],
       "prior_knowledge_ids": [],
       "concurrent_example_only_ids": [],
       "concurrent_example_only": false,
-      "proof_or_solution_tex": "閉区間は例題\\ref{intervalcompact}でコンパクト．有限二点空間も定義によりコンパクトである．有限積の最大値距離とEuclid距離は $\\max_i|x_i|\\le\\norm{x}\\le\\sqrt n\\max_i|x_i|$ により同じ位相を与える（系\\ref{metriccont}）．定理\\ref{tychonoff}を適用する．",
+      "proof_or_solution_tex": "閉区間は例題\\ref{intervalcompact}でコンパクト．有限二点空間も定義によりコンパクトである．定理\\ref{tychonoff}を適用する．有限積の最大値距離とEuclid距離は $\\max_i|x_i|\\le\\norm{x}\\le\\sqrt n\\max_i|x_i|$ により同じ位相を与える．実際，$n\\ge1$ ではこの評価により一方の開球の中に他方の十分小さい開球が含まれるので，命題\\ref{basiscomp}を適用できる．$n=0$ の空積は一点集合である．",
       "explicit_refs": [
         {
           "label": "intervalcompact",
           "target": "TOP-W-11.7"
         },
         {
-          "label": "metriccont",
-          "target": "TOP-C-5.3"
-        },
-        {
           "label": "tychonoff",
           "target": "TOP-T-12.4"
+        },
+        {
+          "label": "basiscomp",
+          "target": "TOP-P-3.7"
         }
       ]
     },
@@ -3665,7 +3665,7 @@
       "title": "同時開講科目の応用例：行列の集合",
       "title_origin": "source",
       "status": "example",
-      "statement_tex": "$n$ 次実直交行列の集合 $O(n)=\\{A:A^{\\mathsf t}A=I\\}$ はコンパクトである．積の成分は多項式なのでこの集合は閉である．各列の長さは1だから $\\norm{A}_F=\\sqrt n$（線形代数学 II 定義15.6）．系\\ref{heineborel}による．",
+      "statement_tex": "$n$ 次実直交行列の集合 $O(n)=\\{A:A^{\\mathsf t}A=I\\}$ はコンパクトである．各成分 $(A^{\\mathsf t}A)_{ij}=\\sum_k a_{ki}a_{kj}$ は連続なので，$O(n)$ は恒等行列の逆像として閉である（定理\\ref{cont}，命題\\ref{sep}）．さらに各列について $\\sum_k a_{kj}^2=1$ だから $|a_{ij}|\\le1$ である．従って $O(n)$ は閉矩形 $[-1,1]^{n^2}$ の閉部分空間であり，系\\ref{rectangle}，定理\\ref{compactpres}よりコンパクトである．別に $\\norm{A}_F=\\sqrt n$（線形代数学 II 定義15.6）から系\\ref{heineborel}を適用してもよい．",
       "tex_labels": [],
       "source": {
         "path": "lectures/TOP/main.tex",
@@ -3673,6 +3673,10 @@
         "last_line": 260
       },
       "explicit_ref_labels": [
+        "cont",
+        "sep",
+        "rectangle",
+        "compactpres",
         "heineborel"
       ],
       "prior_knowledge_ids": [],
@@ -3681,6 +3685,22 @@
       ],
       "concurrent_example_only": true,
       "explicit_refs": [
+        {
+          "label": "cont",
+          "target": "TOP-T-5.2"
+        },
+        {
+          "label": "sep",
+          "target": "TOP-P-10.2"
+        },
+        {
+          "label": "rectangle",
+          "target": "TOP-C-12.5"
+        },
+        {
+          "label": "compactpres",
+          "target": "TOP-T-11.3"
+        },
         {
           "label": "heineborel",
           "target": "TOP-C-13.5"
@@ -3748,7 +3768,7 @@
       "title": "連結性",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "位相空間 $X$ が互いに交わらない二つの非空開集合の和として表されないとき，連結という．部分集合の連結性は相対位相に関するものとする．",
+      "statement_tex": "位相空間 $X$ が互いに交わらない二つの非空開集合の和として表されないとき，連結という．従って空空間と一点空間も連結である．部分集合の連結性は相対位相に関するものとする．",
       "tex_labels": [],
       "source": {
         "path": "lectures/TOP/main.tex",
@@ -3858,7 +3878,7 @@
       "title": "道連結性と弧",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "任意の二点 $x,y$ に対して連続写像 $c:[0,1]\\to X$ で $c(0)=x,c(1)=y$ を満たすものが存在するとき道連結（文献によって弧状連結ともいう）という．ここでは単射な道で像への同相写像となるものを弧と区別する．",
+      "statement_tex": "任意の二点 $x,y$ に対して連続写像 $c:[0,1]\\to X$ で $c(0)=x,c(1)=y$ を満たすものが存在するとき道連結（文献によって弧状連結ともいう）という．この写像を $x$ から $y$ への道という．空空間もこの定義では道連結である．ここでは単射な道で像への同相写像となるものを弧と区別する．",
       "tex_labels": [],
       "source": {
         "path": "lectures/TOP/main.tex",
@@ -3900,7 +3920,7 @@
       "prior_knowledge_ids": [],
       "concurrent_example_only_ids": [],
       "concurrent_example_only": false,
-      "proof_or_solution_tex": "空でない道連結空間で一点 $x$ を固定すると，$x$ と各点を結ぶ道の像の和で空間が得られる．定理\\ref{intervalconn}，\\ref{connectedpres}による．凸集合では $c(t)=(1-t)x+ty$ とすればよい．連続像では写像を合成する．積では各成分で道を選び，定理\\ref{produniv}を適用する（選択公理）．",
+      "proof_or_solution_tex": "空でない道連結空間で一点 $x$ を固定すると，$x$ と各点を結ぶ道の像の和で空間が得られる．定理\\ref{intervalconn}，\\ref{connectedpres}による．空空間は連結である．凸集合では $c(t)=(1-t)x+ty$ とすればよい．連続像では写像を合成する．積では任意の二点をとり，各成分で対応する二点を結ぶ道を選ぶ（選択公理）．これらを成分とする道は定理\\ref{produniv}により連続である．",
       "explicit_refs": [
         {
           "label": "intervalconn",
@@ -3967,7 +3987,7 @@
       "prior_knowledge_ids": [],
       "concurrent_example_only_ids": [],
       "concurrent_example_only": false,
-      "proof_or_solution_tex": "定理\\ref{connectedpres}で和が連結となり極大性をもつ．その閉包も連結だから極大性により閉である．二成分が交わればその和が連結なので一致する．",
+      "proof_or_solution_tex": "定理\\ref{connectedpres}で $x$ を含む連結部分集合の和が連結となる．それより大きい連結集合は再び $x$ を含むから，この和の定義により存在しない．その閉包も連結だから極大性により閉である．二成分が交わればその和が連結なので極大性により一致する．各点は自身の成分に属するから，成分全体は分割をなす．",
       "explicit_refs": [
         {
           "label": "connectedpres",
@@ -4002,7 +4022,7 @@
       "prior_knowledge_ids": [],
       "concurrent_example_only_ids": [],
       "concurrent_example_only": false,
-      "proof_or_solution_tex": "まず二因子では固定した $x_0,y_0$ に対し $\\{x_0\\}\\times Y$ と各 $X\\times\\{y\\}$ は連結で交わる．それらの和が全体なので定理\\ref{connectedpres}を適用する．有限積は帰納法による．一般の積で一点 $a$ を選ぶ（選択公理）．有限個の成分だけを $a$ から変えた部分集合は有限積と同相で連結であり，共通点 $a$ をもつ．その和は積の基本開集合のすべての非空なものに交わるので稠密かつ連結．閉包も連結である．",
+      "proof_or_solution_tex": "まず二因子について $x_0\\in X$ を固定する．各 $y\\in Y$ に対し $\\{x_0\\}\\times Y$ と $X\\times\\{y\\}$ はそれぞれ $Y,X$ と同相であり，$(x_0,y)$ で交わるのでその和 $C_y$ は連結である．全ての $C_y$ は $\\{x_0\\}\\times Y$ を含むから，定理\\ref{connectedpres}により $\\bigcup_{y\\in Y}C_y=X\\times Y$ は連結である．有限積は帰納法による（空積は一点）．一般の積で一点 $a$ を選ぶ（選択公理）．有限個の成分だけを $a$ から変えた部分集合は有限積と同相で連結であり，共通点 $a$ をもつ．任意の非空基本開集合について，その有限個の制限成分だけを選んで変えればこの和に属する点を得る．従って和は稠密かつ連結であり，閉包も連結である．",
       "explicit_refs": [
         {
           "label": "connectedpres",
@@ -4021,18 +4041,34 @@
       "title": "連結だが道連結でない集合",
       "title_origin": "source",
       "status": "example",
-      "statement_tex": "$A=\\{(x,\\sin(1/x)):0<x\\le1\\}$ と $X=A\\cup(\\{0\\}\\times[-1,1])$ を考える．$A$ は区間の連続像で，$X\\subset\\cl A$（各 $y\\in[-1,1]$ について $\\sin\\theta=y$ とし $x_k=1/(\\theta+2\\pi k)$ をとる）なので連結である．$x=0$ の点から $A$ への道 $c(t)=(u(t),v(t))$ があれば，$u(1)>0$ として $u=0$ となる最後の時刻 $t_0<1$ が存在する（零点集合は空でない閉区間の閉部分集合なのでコンパクトで，最大値をもつ）．$t>t_0$ で $u(t)>0$，かつ $u(t)\\to0$．任意の十分短い右区間で $u$ は中間値の定理により正の十分小さい値をすべてとるから，$v=\\sin(1/u)$ はその区間で1と$-1$をとる．$v$ の $t_0$ での連続性に矛盾する．",
+      "statement_tex": "$A=\\{(x,\\sin(1/x)):0<x\\le1\\}$ と $X=A\\cup(\\{0\\}\\times[-1,1])$ を考える．$A$ は区間の連続像なので連結である．各 $y\\in[-1,1]$ に対し $\\sin\\theta=y$ となる $\\theta$ を選ぶと，十分大きい整数 $k$ に対し $x_k=1/(\\theta+2\\pi k)$ は $0<x_k\\le1$ を満たし，$(x_k,y)\\to(0,y)$ となる．従って $A\\subset X\\subset\\cl A$ であり，定理\\ref{connectedpres}より $X$ は連結である．一方，$c(t)=(u(t),v(t))$ が $(0,0)$ と $(1,\\sin 1)$ を結ぶ $X$ 内の道であると仮定する．$u$ の零点集合 $Z$ は $[0,1]$ の非空閉部分集合である．微分積分学 I 公理2.2により $t_0=\\sup Z$ が存在し，命題2.3により任意の $t_0$ の近傍は $Z$ と交わるので，定理\\ref{closure}より $t_0\\in Z$ である．$u(1)=1$ だから $t_0<1$ となり，$t_0$ は最後の零点である．$v$ の連続性により $t_0<t_1\\le1$ を $t\\in[t_0,t_1]$ なら $|v(t)-v(t_0)|<1$ となるようにとる．$u(t_1)>0$ であるから中間値の定理により $u([t_0,t_1])$ は $[0,u(t_1)]$ を含む．この範囲に $\\sin(1/x)=1$ および $\\sin(1/x)=-1$ となる正の $x$ が存在するので，ある $s,t\\in[t_0,t_1]$ で $v(s)=1,\\ v(t)=-1$ となる．すると $2=|v(s)-v(t)|<2$ となり矛盾する．",
       "tex_labels": [],
       "source": {
         "path": "lectures/TOP/main.tex",
         "first_line": 280,
         "last_line": 280
       },
-      "explicit_ref_labels": [],
-      "prior_knowledge_ids": [],
+      "explicit_ref_labels": [
+        "connectedpres",
+        "closure"
+      ],
+      "prior_knowledge_ids": [
+        "CAL1-A-2.2",
+        "CAL1-P-2.3",
+        "CAL1-T-9.2"
+      ],
       "concurrent_example_only_ids": [],
       "concurrent_example_only": false,
-      "explicit_refs": []
+      "explicit_refs": [
+        {
+          "label": "connectedpres",
+          "target": "TOP-T-14.3"
+        },
+        {
+          "label": "closure",
+          "target": "TOP-T-4.4"
+        }
+      ]
     },
     {
       "id": "TOP-Q-14.11",
@@ -4069,7 +4105,7 @@
       "title": "局所定数写像",
       "title_origin": "source",
       "status": "exercise_unsolved",
-      "statement_tex": "連結空間上の局所定数写像は定数であることを示せ（局所定数とは各点の近傍で一定という意味）．",
+      "statement_tex": "連結空間 $X$ 上の局所定数写像 $f$ は定数であることを示せ．ここで局所定数とは各点の近傍で一定であることをいい，定数とは任意の $x,y\\in X$ に対し $f(x)=f(y)$ となることをいう（空空間も含む）．",
       "tex_labels": [],
       "source": {
         "path": "lectures/TOP/main.tex",
@@ -4313,7 +4349,7 @@
       "title": "同時開講科目の応用例：逆関数定理",
       "title_origin": "source",
       "status": "example",
-      "statement_tex": "微分積分学 II 定理9.3の証明では，$F(0)=0,DF(0)=I$ と規格化し，$T_y(x)=x-F(x)+y$ を十分小さい閉球上で考える．$\\norm{I-DF(x)}_{\\rm op}\\le q<1$ となる半径 $r>0$ を選び，$\\norm y<(1-q)r$ とすればその閉球を自身に移す．微分積分学 II 定理7.5の平均値評価により縮小写像となり，閉球の完備性（微分積分学 II 定理5.2，命題\\ref{completeclosed}）と定理\\ref{banach}から方程式 $F(x)=y$ の局所解の存在・一意性が従う．これは一般定理が具体的な解析学の証明を統一する例である．",
+      "statement_tex": "微分積分学 II 定理9.3の証明では，$C^1$ 級写像を $F(0)=0,\\ DF(0)=I$ と規格化する．$0\\le q<1$ を選び（例えば $q=1/2$），$\\norm{I-DF(x)}_{\\rm op}\\le q$ が全点で成立するよう，定義域内の十分小さい閉球 $K=\\{x:\\norm{x}\\le r\\}$（$r>0$）をとる．$G(x)=x-F(x)$ とおけば，微分積分学 II 定理7.5の平均値評価から $x,z\\in K$ に対し $\\norm{G(x)-G(z)}\\le q\\norm{x-z}$ である．特に $G(0)=0$ より $\\norm{G(x)}\\le q\\norm x$．$\\norm y<(1-q)r$ に対し $T_y(x)=G(x)+y$ とおくと，\\[\\norm{T_y(x)}\\le q\\norm x+\\norm y< qr+(1-q)r=r,\\qquad \\norm{T_y(x)-T_y(z)}\\le q\\norm{x-z}.\\]従って $T_y:K\\to K$ は縮小写像である．$K$ は非空完備（微分積分学 II 定理5.2，命題\\ref{completeclosed}）なので定理\\ref{banach}によって唯一の不動点 $p$ が存在する．$T_y(p)=p$ と $F(p)=y$ は同値であるから，方程式 $F(x)=y$ は $K$ 内で唯一の解をもち，その解は実際 $\\norm p<r$ を満たす．これは一般定理が具体的な解析学の証明を統一する例である．",
       "tex_labels": [],
       "source": {
         "path": "lectures/TOP/main.tex",
@@ -4414,12 +4450,12 @@
     "SET-T-12.3",
     "SET-C-12.4",
     "CAL1-T-4.4",
-    "SET-D-15.7",
-    "SET-T-15.8",
     "SET-T-15.9",
-    "SET-T-15.10",
+    "SET-T-15.8",
     "CAL1-T-6.2",
     "CAL1-T-9.2",
+    "CAL1-A-2.2",
+    "CAL1-P-2.3",
     "CAL1-C-12.7"
   ],
   "explicit_concurrent_example_ids": [
