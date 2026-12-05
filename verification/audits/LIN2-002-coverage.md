@@ -117,3 +117,10 @@
 - 射影の基底展開では部分空間からの持ち上げと係数の置換を分離。SVDの左基底拡張で部分集合の所属を数値不等式として明示。正行列の平方根では ComplexOrder スコープと非負性の同値を明示。不等号の構文、報告された不要 simp 引数と非推奨記法を修正。
 - 項目15,16: invariant_polynomial_full, minimal_polynomial_unique を追加。項目53: selfadjoint_spectral_equivalence を追加。項目62: frobenius_adjoint_sum, frobenius_basis_independent, frobenius_singular_values, frobenius_full を追加。最後の2件は svd_full_basis に依存するのでその成功が必要。
 - 005で least_squares_unique_minimum_norm は正常。006の追加候補は未実行。Frobeniusノルム公理、一般の複素正規作用素のスペクトル定理、Jordan標準形、極分解、Eckart–Youngなどは引き続き証明未完。Pending の型出力は証明と区別する。原稿・公開PDFは変更しない。
+
+## LIN2-007 修正と証明補完
+
+- [LIN2-006 実行記録](../results/LIN2-006.json)：150公理報告、149標準公理のみ、1 sorryAx、1エラー、0警告。svd_full_basis、projection_basis_formula、最小多項式の一意性、不変部分空間、自己随伴スペクトルの逆方向、Frobeniusの基底不変性・特異値表示が成功。36個の型検査も出力あり。
+- LIN2-007 commit `e1d180abd259caf25ec7f05576e9831e7656fd98`、blob `b920aacb53a737f40ba855e7f414abe1349323d0`。150検査を維持し4件追加（154宣言、未実行）。正行列の平方根の一意性で pow_two による積表示を明示。
+- 項目12: polynomial_division_unique_full。項目49: unitary_criterion_full。項目58: singular_weighted_norm, operator_norm_max_singular。証明候補であり実行成功を未確認。
+- Jordan標準形、一般の複素正規スペクトル定理、作用素の正平方根への橋渡し、極分解、Eckart–Young、その他の Pending 目標の未完了部分は引き続き残る。原稿の証明・依存関係の監査未完。原稿・公開PDFは変更しない。
