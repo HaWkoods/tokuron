@@ -5,7 +5,7 @@ open scoped BigOperators InnerProductSpace
 
 namespace Tokuron.LIN2
 
--- LIN2-021. Work in progress. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
+-- LIN2-022. Work in progress. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
 -- Library results are not a verification of the printed proofs.
 -- Mathlib's inner product is linear in the second slot; the lecture
 -- uses the reversed convention.
@@ -3592,5 +3592,334 @@ theorem complex_jordan_exists {V : Type*} [AddCommGroup V] [Module ℂ V]
 #print axioms complex_jordan_exists
 
 
-#eval IO.println "END LIN2-021"
+
+-- Lecture 9: blockwise coordinate recurrence for an arbitrary eigenvalue.
+section Jordan022
+variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
+
+theorem jordan_coord_shift (T : Module.End K V) (J : Pending.JordanData T)
+    (a : K) (i : Fin J.r) (j : Fin (J.s i)) (x : V) :
+    J.b.coord ⟨i,j⟩ ((T-a • (1 : Module.End K V)) x) =
+      (J.a i-a) * J.b.coord ⟨i,j⟩ x +
+      (if h : j.val+1 < J.s i then J.b.coord ⟨i,⟨j.val+1,h⟩⟩ x else 0) := by
+  classical
+  let c := J.b.coord ⟨i,j⟩
+  let d : V →ₗ[K] K := if h : j.val+1 < J.s i then
+    J.b.coord ⟨i,⟨j.val+1,h⟩⟩ else 0
+  have he : c.comp (T-a • (1 : Module.End K V)) = (J.a i-a) • c+d := by
+    apply J.b.ext
+    rintro ⟨l,m⟩
+    change c ((T-a • (1 : Module.End K V)) (J.b ⟨l,m⟩)) =
+      (J.a i-a) * c (J.b ⟨l,m⟩)+d (J.b ⟨l,m⟩)
+    rw [LinearMap.sub_apply, J.action]
+    simp only [LinearMap.smul_apply, LinearMap.one_apply, map_sub, map_add, map_smul,
+      smul_eq_mul]
+    by_cases hli : l = i
+    · subst l
+      by_cases hm : m.val=0
+      · rw [if_pos hm, map_zero]
+        have hd : d (J.b ⟨i,m⟩)=0 := by
+          dsimp [d]
+          split_ifs with h
+          · rw [dual_coordinate_delta, if_neg]
+            intro hh
+            have hv := congrArg (fun z : Σ i : Fin J.r, Fin (J.s i) => z.2.val) hh
+            change j.val+1=m.val at hv
+            omega
+          · simp
+        rw [hd]
+        ring
+      · rw [if_neg hm]
+        have hd : c (J.b ⟨i,⟨m.val-1,
+            lt_of_le_of_lt (Nat.sub_le _ _) m.isLt⟩⟩) = d (J.b ⟨i,m⟩) := by
+          dsimp [c,d]
+          rw [dual_coordinate_delta]
+          split_ifs with h
+          · rw [dual_coordinate_delta]
+            have he : (⟨i,j⟩ : Σ i : Fin J.r, Fin (J.s i)) =
+                ⟨i,⟨m.val-1,lt_of_le_of_lt (Nat.sub_le _ _) m.isLt⟩⟩ ↔
+                (⟨i,⟨j.val+1,h⟩⟩ : Σ i : Fin J.r, Fin (J.s i)) = ⟨i,m⟩ := by
+              constructor
+              · intro he
+                have hv := congrArg (fun z : Σ i : Fin J.r, Fin (J.s i) => z.2.val) he
+                change j.val=m.val-1 at hv
+                have hm' : (⟨j.val+1,h⟩ : Fin (J.s i)) = m := Fin.ext (by omega)
+                rw [hm']
+              · intro he
+                have hv := congrArg (fun z : Σ i : Fin J.r, Fin (J.s i) => z.2.val) he
+                change j.val+1=m.val at hv
+                have hj' : j = (⟨m.val-1,
+                    lt_of_le_of_lt (Nat.sub_le _ _) m.isLt⟩ : Fin (J.s i)) :=
+                  Fin.ext (by omega)
+                rw [hj']
+            rw [if_congr he rfl rfl]
+          · rw [if_neg]
+            intro he
+            have hv := congrArg (fun z : Σ i : Fin J.r, Fin (J.s i) => z.2.val) he
+            change j.val=m.val-1 at hv
+            have hlt := m.isLt
+            omega
+        rw [hd]
+        ring
+    · have hz : c (J.b ⟨l,m⟩)=0 := by
+        dsimp [c]
+        rw [dual_coordinate_delta, if_neg]
+        intro h
+        exact hli (congrArg Sigma.fst h).symm
+      have hd : d (J.b ⟨l,m⟩)=0 := by
+        dsimp [d]
+        split_ifs
+        · rw [dual_coordinate_delta, if_neg]
+          intro h
+          exact hli (congrArg Sigma.fst h).symm
+        · simp
+      rw [hz,hd]
+      simp only [mul_zero,zero_add,sub_zero]
+      split_ifs
+      · simp
+      · dsimp [c]
+        rw [dual_coordinate_delta,if_neg]
+        intro h
+        exact hli (congrArg Sigma.fst h).symm
+  have hx := LinearMap.congr_fun he x
+  change c ((T-a • (1 : Module.End K V)) x) = (J.a i-a)*c x+d x at hx
+  simpa only [c,d,ite_apply] using hx
+
+-- On a block with the wrong eigenvalue, the shifted operator is injective
+-- on its coordinates: descend from the final coordinate to the first.
+theorem jordan_wrong_block_injective (T : Module.End K V) (J : Pending.JordanData T)
+    (a : K) (i : Fin J.r) (ha : J.a i ≠ a) (x : V)
+    (hx : ∀ j : Fin (J.s i),
+      J.b.coord ⟨i,j⟩ ((T-a • (1 : Module.End K V)) x)=0) :
+    ∀ j : Fin (J.s i), J.b.coord ⟨i,j⟩ x=0 := by
+  classical
+  have h : ∀ n : ℕ, ∀ j : Fin (J.s i), J.s i-j.val=n →
+      J.b.coord ⟨i,j⟩ x=0 := by
+    intro n
+    induction n using Nat.strong_induction_on with
+    | h n ih =>
+      intro j hj
+      have he := jordan_coord_shift T J a i j x
+      rw [hx j] at he
+      by_cases hs : j.val+1<J.s i
+      · rw [dif_pos hs] at he
+        have hlt : J.s i-(j.val+1)<n := by
+          have hlt := j.isLt
+          omega
+        have hz := ih _ hlt ⟨j.val+1,hs⟩ rfl
+        rw [hz,add_zero] at he
+        exact (mul_eq_zero.mp he.symm).resolve_left (sub_ne_zero.mpr ha)
+      · rw [dif_neg hs,add_zero] at he
+        exact (mul_eq_zero.mp he.symm).resolve_left (sub_ne_zero.mpr ha)
+  intro j
+  exact h _ j rfl
+
+theorem jordan_general_kernel_coordinate (T : Module.End K V) (J : Pending.JordanData T)
+    (a : K) (k : ℕ) (x : V) (hx : ((T-a • (1 : Module.End K V))^k) x=0)
+    (i : Fin J.r) (j : Fin (J.s i)) (hj : J.a i≠a ∨ k≤j.val) :
+    J.b.coord ⟨i,j⟩ x=0 := by
+  classical
+  induction k generalizing x j with
+  | zero =>
+    have hx0 : x=0 := by simpa using hx
+    simp [hx0]
+  | succ k ih =>
+    let A := T-a • (1 : Module.End K V)
+    have hx' : (A^k) (A x)=0 := by
+      change (A^(k+1)) x=0 at hx
+      rw [pow_succ] at hx
+      exact hx
+    by_cases ha : J.a i=a
+    · have hj' : k+1≤j.val := hj.resolve_left (not_not_intro ha)
+      let p : Fin (J.s i) := ⟨j.val-1,lt_of_le_of_lt (Nat.sub_le _ _) j.isLt⟩
+      have hp : k≤p.val := by
+        change k≤j.val-1
+        omega
+      have hz := ih (A x) hx' p (Or.inr hp)
+      have he := jordan_coord_shift T J a i p x
+      change J.b.coord ⟨i,p⟩ (A x)=_ at he
+      rw [hz,ha,sub_self,zero_mul,zero_add] at he
+      have hs : p.val+1<J.s i := by
+        change j.val-1+1<J.s i
+        have hlt := j.isLt
+        omega
+      rw [dif_pos hs] at he
+      have hjp : (⟨p.val+1,hs⟩ : Fin (J.s i))=j := by
+        apply Fin.ext
+        change j.val-1+1=j.val
+        omega
+      rw [hjp] at he
+      exact he.symm
+    · apply jordan_wrong_block_injective T J a i ha x
+      intro m
+      exact ih (A x) hx' m (Or.inl ha)
+
+noncomputable def jordanGeneralLength (T : Module.End K V) (J : Pending.JordanData T)
+    (a : K) (k : ℕ) (i : Fin J.r) : ℕ :=
+  if J.a i=a then min k (J.s i) else 0
+
+theorem jordan_general_length_le (T : Module.End K V) (J : Pending.JordanData T)
+    (a : K) (k : ℕ) (i : Fin J.r) :
+    jordanGeneralLength T J a k i ≤ J.s i := by
+  classical
+  unfold jordanGeneralLength
+  split_ifs
+  · exact min_le_right _ _
+  · omega
+
+noncomputable def jordanGeneralEmbedding (T : Module.End K V) (J : Pending.JordanData T)
+    (a : K) (k : ℕ) : (Σ i : Fin J.r, Fin (jordanGeneralLength T J a k i)) →
+      (Σ i : Fin J.r, Fin (J.s i)) :=
+  fun z => ⟨z.1,⟨z.2.val,z.2.isLt.trans_le (jordan_general_length_le T J a k z.1)⟩⟩
+
+theorem jordan_general_embedding_injective (T : Module.End K V) (J : Pending.JordanData T)
+    (a : K) (k : ℕ) : Function.Injective (jordanGeneralEmbedding T J a k) := by
+  rintro ⟨i,j⟩ ⟨i',j'⟩ h
+  have hi : i=i' := congrArg Sigma.fst h
+  subst i'
+  have hv := congrArg (fun z : Σ i : Fin J.r, Fin (J.s i) => z.2.val) h
+  have he : j=j' := Fin.ext hv
+  subst j'
+  rfl
+
+theorem jordan_general_kernel_span (T : Module.End K V) (J : Pending.JordanData T)
+    (a : K) (k : ℕ) :
+    LinearMap.ker ((T-a • (1 : Module.End K V))^k) =
+      Submodule.span K (Set.range (fun z => J.b (jordanGeneralEmbedding T J a k z))) := by
+  classical
+  apply le_antisymm
+  · intro x hx
+    have hx0 : ((T-a • (1 : Module.End K V))^k) x=0 := hx
+    rw [← J.b.sum_repr x]
+    apply Submodule.sum_mem
+    rintro ⟨i,j⟩ _
+    by_cases hj : J.a i=a ∧ j.val<k
+    · let z : Σ i : Fin J.r, Fin (jordanGeneralLength T J a k i) :=
+        ⟨i,⟨j.val,by simpa [jordanGeneralLength,hj.1] using lt_min hj.2 j.isLt⟩⟩
+      have he : jordanGeneralEmbedding T J a k z = ⟨i,j⟩ := by
+        congr
+      apply Submodule.smul_mem
+      apply Submodule.subset_span
+      exact ⟨z,congrArg J.b he⟩
+    · have hc : J.a i≠a ∨ k≤j.val := by
+        by_cases ha : J.a i=a
+        · exact Or.inr (Nat.le_of_not_gt fun h => hj ⟨ha,h⟩)
+        · exact Or.inl ha
+      have hz := jordan_general_kernel_coordinate T J a k x hx0 i j hc
+      rw [Basis.coord_apply] at hz
+      simp [hz]
+  · apply Submodule.span_le.mpr
+    rintro _ ⟨⟨i,j⟩,rfl⟩
+    have hj := j.isLt
+    by_cases ha : J.a i=a
+    · have hk : j.val<k := by
+        rw [jordanGeneralLength,if_pos ha] at hj
+        exact hj.trans_le (min_le_left _ _)
+      change ((T-a • (1 : Module.End K V))^k)
+        (J.b ⟨i,⟨j.val,j.isLt.trans_le (jordan_general_length_le T J a k i)⟩⟩)=0
+      rw [← ha]
+      apply (jordan_shift_power_kills_iff T J i _ k).mpr
+      exact hk
+    · simp [jordanGeneralLength,ha] at hj
+
+theorem jordan_general_kernel_dimension (T : Module.End K V) (J : Pending.JordanData T)
+    (a : K) (k : ℕ) :
+    Module.finrank K (LinearMap.ker ((T-a • (1 : Module.End K V))^k)) =
+      ∑ i : Fin J.r, if J.a i=a then min k (J.s i) else 0 := by
+  classical
+  rw [jordan_general_kernel_span T J a k]
+  have hli := J.b.linearIndependent.comp _ (jordan_general_embedding_injective T J a k)
+  rw [finrank_span_eq_card hli]
+  change Fintype.card (Σ i : Fin J.r, Fin (jordanGeneralLength T J a k i)) = _
+  simp [Fintype.card_sigma,jordanGeneralLength]
+
+-- The nullity differences identify the multiplicity of each pair (eigenvalue,length).
+theorem jordan_block_multiplicity_unique (T : Module.End K V)
+    (J J' : Pending.JordanData T) (a : K) (k : ℕ) :
+    (∑ i : Fin J.r, if J.a i=a ∧ J.s i=k then (1 : ℕ) else 0) =
+    (∑ i : Fin J'.r, if J'.a i=a ∧ J'.s i=k then (1 : ℕ) else 0) := by
+  classical
+  let s : Fin J.r → ℕ := fun i => if J.a i=a then J.s i else 0
+  let s' : Fin J'.r → ℕ := fun i => if J'.a i=a then J'.s i else 0
+  have h (l : ℕ) : (∑ i : Fin J.r,min l (s i))=∑ i : Fin J'.r,min l (s' i) := by
+    have h1 := jordan_general_kernel_dimension T J a l
+    have h2 := jordan_general_kernel_dimension T J' a l
+    have hs : (∑ i : Fin J.r,min l (s i)) =
+        ∑ i : Fin J.r,if J.a i=a then min l (J.s i) else 0 := by
+      apply Finset.sum_congr rfl
+      intro i _
+      by_cases hi : J.a i=a <;> simp [s,hi]
+    have hs' : (∑ i : Fin J'.r,min l (s' i)) =
+        ∑ i : Fin J'.r,if J'.a i=a then min l (J'.s i) else 0 := by
+      apply Finset.sum_congr rfl
+      intro i _
+      by_cases hi : J'.a i=a <;> simp [s',hi]
+    rw [hs,hs',← h1,← h2]
+  have hc (l : ℕ) : (∑ i : Fin J.r,if l<s i then (1 : ℕ) else 0)=
+      ∑ i : Fin J'.r,if l<s' i then (1 : ℕ) else 0 := by
+    have h1 := jordan_nullity_difference s l
+    have h2 := jordan_nullity_difference s' l
+    have h3 := h l
+    have h4 := h (l+1)
+    omega
+  cases k with
+  | zero =>
+    have h0 : ∀ i : Fin J.r, J.s i ≠ 0 := fun i => Nat.ne_of_gt (J.positive i)
+    have h0' : ∀ i : Fin J'.r, J'.s i ≠ 0 := fun i => Nat.ne_of_gt (J'.positive i)
+    simp [h0,h0']
+  | succ k =>
+    have h1 := jordan_exact_length_count s k
+    have h2 := jordan_exact_length_count s' k
+    have h3 := hc k
+    have h4 := hc (k+1)
+    have he : (∑ i : Fin J.r,if s i=k+1 then (1 : ℕ) else 0)=
+        ∑ i : Fin J'.r,if s' i=k+1 then (1 : ℕ) else 0 := by omega
+    have hs : (∑ i : Fin J.r,if s i=k+1 then (1 : ℕ) else 0)=
+        ∑ i : Fin J.r,if J.a i=a ∧ J.s i=k+1 then (1 : ℕ) else 0 := by
+      apply Finset.sum_congr rfl
+      intro i _
+      by_cases hi : J.a i=a <;> simp [s,hi]
+    have hs' : (∑ i : Fin J'.r,if s' i=k+1 then (1 : ℕ) else 0)=
+        ∑ i : Fin J'.r,if J'.a i=a ∧ J'.s i=k+1 then (1 : ℕ) else 0 := by
+      apply Finset.sum_congr rfl
+      intro i _
+      by_cases hi : J'.a i=a <;> simp [s',hi]
+    exact hs.symm.trans (he.trans hs')
+
+theorem jordan_block_permutation (T : Module.End K V) (J J' : Pending.JordanData T) :
+    ∃ e : Fin J.r ≃ Fin J'.r, ∀ i, J.s i=J'.s (e i) ∧ J.a i=J'.a (e i) := by
+  classical
+  let f : Fin J.r → K × ℕ := fun i => (J.a i,J.s i)
+  let g : Fin J'.r → K × ℕ := fun i => (J'.a i,J'.s i)
+  have hc (p : K × ℕ) : Fintype.card {i // f i=p} = Fintype.card {i // g i=p} := by
+    rw [Fintype.card_subtype, Fintype.card_subtype]
+    have he := jordan_block_multiplicity_unique T J J' p.1 p.2
+    simpa [f,g,Finset.sum_ite,Finset.sum_const,Prod.mk.injEq] using he
+  let E (p : K × ℕ) : {i // f i=p} ≃ {i // g i=p} :=
+    Fintype.equivOfCardEq (hc p)
+  let e := Equiv.ofFiberEquiv E
+  refine ⟨e,?_⟩
+  intro i
+  have h := Equiv.ofFiberEquiv_map E i
+  change (J'.a (e i),J'.s (e i))=(J.a i,J.s i) at h
+  exact ⟨(congrArg Prod.snd h).symm,(congrArg Prod.fst h).symm⟩
+
+end Jordan022
+
+theorem complex_jordan_full {V : Type*} [AddCommGroup V] [Module ℂ V]
+    [FiniteDimensional ℂ V] (T : Module.End ℂ V) : Pending.ComplexJordanGoal T :=
+  ⟨complex_jordan_exists T,jordan_block_permutation T⟩
+
+#print axioms jordan_coord_shift
+#print axioms jordan_wrong_block_injective
+#print axioms jordan_general_kernel_coordinate
+#print axioms jordan_general_length_le
+#print axioms jordan_general_embedding_injective
+#print axioms jordan_general_kernel_span
+#print axioms jordan_general_kernel_dimension
+#print axioms jordan_block_multiplicity_unique
+#print axioms jordan_block_permutation
+#print axioms complex_jordan_full
+
+#eval IO.println "END LIN2-022"
 end Tokuron.LIN2
