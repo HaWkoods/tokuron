@@ -5,7 +5,7 @@ open scoped BigOperators InnerProductSpace
 
 namespace Tokuron.LIN2
 
--- LIN2-015. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
+-- LIN2-016. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
 -- Library results are not a verification of the printed proofs.
 -- Mathlib's inner product is linear in the second slot; the lecture
 -- uses the reversed convention.
@@ -1989,6 +1989,7 @@ noncomputable def truncateOperator (T : E →ₗ[𝕜] F)
     E →ₗ[𝕜] F :=
   v.toBasis.constr 𝕜 (fun i => if i.val < k then T (v i) else 0)
 
+omit [FiniteDimensional 𝕜 E] [FiniteDimensional 𝕜 F] in
 theorem truncate_on_basis (T : E →ₗ[𝕜] F)
     (v : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E) (k : ℕ)
     (i : Fin (Module.finrank 𝕜 E)) :
@@ -2073,6 +2074,7 @@ theorem truncate_exact_of_rank_le (T : E →ₗ[𝕜] F)
     truncateOperator T v k=T := by
   apply v.toBasis.ext
   intro i
+  change truncateOperator T v k (v i)=T (v i)
   rw [truncate_on_basis]
   split_ifs with hi
   · rfl
@@ -2083,6 +2085,7 @@ theorem truncate_exact_of_rank_le (T : E →ₗ[𝕜] F)
 
 -- Rank-nullity yields a nonzero kernel vector on any subspace whose
 -- dimension exceeds the rank of the competing approximation.
+omit [FiniteDimensional 𝕜 F] in
 theorem low_rank_kernel_on_subspace (B : E →ₗ[𝕜] F)
     (U : Submodule 𝕜 E) (h : Module.finrank 𝕜 B.range < Module.finrank 𝕜 U) :
     ∃ x : U, (x:E) ≠ 0 ∧ B x=0 := by
@@ -2109,8 +2112,11 @@ theorem prefix_subspace_dimension
   have hi : Function.Injective (fun i : Fin k =>
       (⟨i.val,i.isLt.trans_le hk⟩ : Fin (Module.finrank 𝕜 E))) := by
     intro i j h
-    exact Fin.ext (congrArg Fin.val h)
-  simpa using finrank_span_eq_card (v.toBasis.linearIndependent.comp _ hi)
+    apply Fin.ext
+    exact congrArg (fun z : Fin (Module.finrank 𝕜 E) => z.val) h
+  have hli : LinearIndependent 𝕜 (fun i : Fin k => v ⟨i.val,i.isLt.trans_le hk⟩) :=
+    v.toBasis.linearIndependent.comp _ hi
+  simpa only [Fintype.card_fin] using finrank_span_eq_card hli
 
 theorem prefix_subspace_support
     (v : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E)
@@ -2128,8 +2134,8 @@ theorem prefix_subspace_support
     rw [Basis.coord_apply,OrthonormalBasis.coe_toBasis_repr_apply,OrthonormalBasis.repr_apply_apply]
     have hne : j ≠ (⟨i.val,i.isLt.trans_le hk⟩ : Fin (Module.finrank 𝕜 E)) := by
       intro he
-      have he' := congrArg Fin.val he
-      omega
+      have he' : j.val=i.val := congrArg (fun z : Fin (Module.finrank 𝕜 E) => z.val) he
+      exact (not_lt_of_ge hj) (he' ▸ i.isLt)
     exact v.orthonormal.inner_eq_zero hne
   have he : v.toBasis.coord j x=0 := hle hx
   simpa only [Basis.coord_apply,OrthonormalBasis.coe_toBasis_repr_apply,
@@ -2171,9 +2177,120 @@ theorem eckart_young_operator_lower (T B : E →ₗ[𝕜] F)
   have hu := (T-B).toContinuousLinearMap.le_opNorm y
   change ‖T y-B y‖ ≤ ‖(T-B).toContinuousLinearMap‖ * ‖y‖ at hu
   rw [show B y=0 from hBx,sub_zero] at hu
-  exact (mul_le_mul_right hny).mp (hl.trans hu)
+  exact le_of_mul_le_mul_right (hl.trans hu) hny
 
 end RankApproximation015
+
+
+section RankApproximation016
+variable {𝕜 E F : Type*} [RCLike 𝕜]
+  [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E]
+  [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 F]
+
+-- The complementary coordinate projection removes the first k coordinates.
+noncomputable def tailProjection
+    (v : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E) (k : ℕ) : E →ₗ[𝕜] E :=
+  1-truncateOperator (1 : E →ₗ[𝕜] E) v k
+
+theorem tail_projection_basis
+    (v : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E) (k : ℕ)
+    (i : Fin (Module.finrank 𝕜 E)) :
+    tailProjection v k (v i) = if i.val < k then 0 else v i := by
+  unfold tailProjection
+  rw [LinearMap.sub_apply,truncate_on_basis]
+  split_ifs <;> simp
+
+theorem tail_projection_coordinate
+    (v : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E) (k : ℕ)
+    (i : Fin (Module.finrank 𝕜 E)) (x : E) :
+    inner 𝕜 (v i) (tailProjection v k x) =
+      if i.val < k then 0 else inner 𝕜 (v i) x := by
+  classical
+  let f := (v.toBasis.coord i).comp (tailProjection v k)
+  let g : E →ₗ[𝕜] 𝕜 := if i.val < k then 0 else v.toBasis.coord i
+  have he : f=g := by
+    apply v.toBasis.ext
+    intro j
+    change v.toBasis.coord i (tailProjection v k (v j))=g (v j)
+    rw [tail_projection_basis]
+    by_cases hij : i=j
+    · subst j
+      by_cases hi : i.val < k
+      · simp [g,hi]
+      · simp [g,hi]
+    · have hz : v.toBasis.coord i (v j)=0 := by
+        rw [Basis.coord_apply,OrthonormalBasis.coe_toBasis_repr_apply,
+          OrthonormalBasis.repr_apply_apply]
+        exact v.orthonormal.inner_eq_zero hij
+      by_cases hj : j.val < k <;> by_cases hi : i.val < k <;> simp [g,hi,hj,hz]
+  have hx := LinearMap.congr_fun he x
+  change v.toBasis.coord i (tailProjection v k x)=g x at hx
+  by_cases hi : i.val < k
+  · simpa [g,hi,Basis.coord_apply,OrthonormalBasis.coe_toBasis_repr_apply,
+      OrthonormalBasis.repr_apply_apply] using hx
+  · simpa [g,hi,Basis.coord_apply,OrthonormalBasis.coe_toBasis_repr_apply,
+      OrthonormalBasis.repr_apply_apply] using hx
+
+theorem truncate_residual_factor (T : E →ₗ[𝕜] F)
+    (v : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E) (k : ℕ) :
+    T-truncateOperator T v k=T.comp (tailProjection v k) := by
+  apply v.toBasis.ext
+  intro i
+  change T (v i)-truncateOperator T v k (v i)=T (tailProjection v k (v i))
+  rw [truncate_on_basis,tail_projection_basis]
+  split_ifs <;> simp
+
+theorem truncate_operator_upper (T : E →ₗ[𝕜] F)
+    (v : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E)
+    (h : ∀ i,T.adjoint (T (v i))=(((T.singularValues i)^2 : ℝ) : 𝕜) • v i)
+    (k : ℕ) :
+    ‖(T-truncateOperator T v k).toContinuousLinearMap‖ ≤ T.singularValues k := by
+  apply (T-truncateOperator T v k).toContinuousLinearMap.opNorm_le_bound
+    (T.singularValues_nonneg k)
+  intro x
+  change ‖(T-truncateOperator T v k) x‖ ≤ T.singularValues k * ‖x‖
+  rw [truncate_residual_factor,LinearMap.comp_apply]
+  have hs : ‖T (tailProjection v k x)‖^2 ≤ (T.singularValues k * ‖x‖)^2 := by
+    rw [singular_weighted_norm T v h,mul_pow,← v.sum_sq_norm_inner_right x,Finset.mul_sum]
+    apply Finset.sum_le_sum
+    intro i _
+    rw [tail_projection_coordinate]
+    by_cases hi : i.val < k
+    · simpa only [if_pos hi,norm_zero,zero_pow (by decide : 2 ≠ 0),mul_zero] using
+        (mul_nonneg (sq_nonneg (T.singularValues k)) (sq_nonneg ‖inner 𝕜 (v i) x‖))
+    · rw [if_neg hi]
+      have hh := T.singularValues_antitone (Nat.le_of_not_gt hi)
+      have hsq : T.singularValues i ^ 2 ≤ T.singularValues k ^ 2 := by
+        nlinarith [mul_nonneg (sub_nonneg.mpr hh)
+          (add_nonneg (T.singularValues_nonneg k) (T.singularValues_nonneg i))]
+      exact mul_le_mul_of_nonneg_right hsq (sq_nonneg _)
+  nlinarith [norm_nonneg (T (tailProjection v k x)),
+    mul_nonneg (T.singularValues_nonneg k) (norm_nonneg x)]
+
+theorem truncate_operator_error (T : E →ₗ[𝕜] F)
+    (v : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E)
+    (h : ∀ i,T.adjoint (T (v i))=(((T.singularValues i)^2 : ℝ) : 𝕜) • v i)
+    (k : ℕ) :
+    ‖(T-truncateOperator T v k).toContinuousLinearMap‖ = T.singularValues k := by
+  apply le_antisymm (truncate_operator_upper T v h k)
+  by_cases hk : k < Module.finrank 𝕜 T.range
+  · exact eckart_young_operator_lower T (truncateOperator T v k) v h k hk
+      (truncate_rank_bound T v k)
+  · rw [T.singularValues_eq_zero_iff_le_finrank_range.mpr (Nat.le_of_not_gt hk)]
+    exact norm_nonneg _
+
+theorem eckart_young_operator_optimal (T B : E →ₗ[𝕜] F)
+    (v : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E)
+    (h : ∀ i,T.adjoint (T (v i))=(((T.singularValues i)^2 : ℝ) : 𝕜) • v i)
+    (k : ℕ) (hB : Module.finrank 𝕜 B.range ≤ k) :
+    ‖(T-truncateOperator T v k).toContinuousLinearMap‖ ≤ ‖(T-B).toContinuousLinearMap‖ := by
+  rw [truncate_operator_error T v h k]
+  by_cases hk : k < Module.finrank 𝕜 T.range
+  · exact eckart_young_operator_lower T B v h k hk hB
+  · rw [T.singularValues_eq_zero_iff_le_finrank_range.mpr (Nat.le_of_not_gt hk)]
+    exact norm_nonneg _
+
+end RankApproximation016
 
 #print axioms quotient_dimension
 #print axioms quotient_kernel
@@ -2410,5 +2527,12 @@ end RankApproximation015
 #print axioms prefix_subspace_support
 #print axioms eckart_young_operator_lower
 
-#eval IO.println "END LIN2-015"
+#print axioms tail_projection_basis
+#print axioms tail_projection_coordinate
+#print axioms truncate_residual_factor
+#print axioms truncate_operator_upper
+#print axioms truncate_operator_error
+#print axioms eckart_young_operator_optimal
+
+#eval IO.println "END LIN2-016"
 end Tokuron.LIN2
