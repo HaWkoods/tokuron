@@ -4,7 +4,7 @@
   "course_title": "線形代数学Ⅱ",
   "semester": 2,
   "source_path": "lectures/LIN2/main.tex",
-  "source_blob_sha": "9eadb97ee487cfa2a5af886cbd4936ec7a50e48e",
+  "source_blob_sha": "13fb03ce04776be631c1830505f330c76b8f1cc1",
   "numbering": "lecture.shared_statement_counter",
   "prerequisites": [
     {
@@ -1971,7 +1971,7 @@
         "eigsum"
       ],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "対角行列の基底は固有ベクトルからなる．逆に各固有空間の基底を合わせれば対角表示となる．このとき異なる固有値の積 $\\prod_i(X-\\lambda_i)$ は $T$ を消し，命題\\ref{evaleig}から各因子が最小多項式を割るので最小多項式はその積である．逆に $m_T=\\prod_i(X-\\lambda_i)$ とする．\n\\[e_i(X)=\\prod_{j\\ne i}\\frac{X-\\lambda_j}{\\lambda_i-\\lambda_j}.\\]\n$\\sum_i e_i=1$ は両辺の差が次数 $r-1$ 以下で $r$ 個の根をもつため成立する（系\\ref{factor}）．また $(X-\\lambda_i)e_i$ は $m_T$ の倍数である．従って $v=\\sum_i e_i(T)v$ は固有空間の元の和である．定理\\ref{eigsum}で直和となる．",
+      "proof_or_solution_tex": "対角行列の基底は固有ベクトルからなる．逆に各固有空間の基底を合わせれば対角表示となる．零空間では $I=0$，$m_T=1$ であり，空基底について主張が成立する．以下 $V\\ne0$ とする．対角化可能なら相異なる固有値 $\\lambda_1,\\ldots,\\lambda_r$ の積 $p=\\prod_i(X-\\lambda_i)$ は全固有基底上で零となるので $p(T)=0$，従って $m_T\\mid p$ である．一方，命題\\ref{evaleig}から $m_T(\\lambda_i)=0$．因数定理で $X-\\lambda_1$ を除くと，残りの各 $\\lambda_i$ では除いた因子の値が非零なので商も零となる．これを繰り返せば $p\\mid m_T$．両者はモニックだから等しい．逆に $m_T=\\prod_i(X-\\lambda_i)$ とする．$r=0$ なら $m_T(T)=I=0$ となり $V=0$ であるから，以下 $r\\ge1$ としてよい．\n\\[e_i(X)=\\prod_{j\\ne i}\\frac{X-\\lambda_j}{\\lambda_i-\\lambda_j}.\\]\n$\\sum_i e_i=1$ は両辺の差が次数 $r-1$ 以下で $r$ 個の根をもつため成立する（系\\ref{factor}）．また $(X-\\lambda_i)e_i$ は $m_T$ の倍数である．従って $v=\\sum_i e_i(T)v$ は固有空間の元の和である．定理\\ref{eigsum}で直和となる．",
       "explicit_refs": [
         {
           "label": "evaleig",
@@ -2415,7 +2415,7 @@
         "chainbasis"
       ],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "定理\\ref{fta}と定理\\ref{primary}で一般固有空間に分け，定理\\ref{chainbasis}を各冪零部分に適用する．一意性については固有値 $\\lambda$ を固定し $d_k=\\dim\\ker(T-\\lambda I)^k$，$d_0=0$ とおく．他の固有値のブロックは可逆なので寄与しない．長さ $s$ の $\\lambda$-ブロックの核の次元は $\\min(k,s)$ であるから\n\\[d_k-d_{k-1}=\\#\\{\\lambda\\text{ のブロックで長さ }\\ge k\\} .\\]\n従って長さ $k$ の個数は $2d_k-d_{k-1}-d_{k+1}$ であり，作用素そのものから決まる．",
+      "proof_or_solution_tex": "定理\\ref{fta}と定理\\ref{primary}で一般固有空間に分け，定理\\ref{chainbasis}を各冪零部分に適用する．一意性については固有値 $\\lambda$ を固定し $d_k=\\dim\\ker(T-\\lambda I)^k$，$d_0=0$ とおく．固有値 $\\mu\\ne\\lambda$ のブロックでは $T-\\lambda I=(\\mu-\\lambda)I+N$ が有限等比和により可逆なので核に寄与しない．長さ $s$ の $\\lambda$-ブロックの鎖基底を $b_1,\\ldots,b_s$ とすれば $Nb_1=0$，$Nb_j=b_{j-1}$ ($j>1$) である．従って $N^kb_j=0$ ($j\\le k$)，$N^kb_j=b_{j-k}$ ($j>k$)．後者の像は独立だから $\\ker N^k=\\Span(b_1,\\ldots,b_{\\min(k,s)})$ となり，その次元は $\\min(k,s)$ である．ブロックごとの核の直和から\n\\[d_k-d_{k-1}=\\#\\{\\lambda\\text{ のブロックで長さ }\\ge k\\} .\\]\n従って長さ $k$ の個数は $2d_k-d_{k-1}-d_{k+1}$ であり，作用素そのものから決まる．",
       "explicit_refs": [
         {
           "label": "fta",
@@ -3345,7 +3345,7 @@
         "normalnorm"
       ],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "正規直交基底で対角なら随伴は共役対角行列なので可換である．逆に正規とする．正の次元では系\\ref{ceig}から単位固有ベクトル $e$ が存在し $Te=\\lambda e$．命題\\ref{normalnorm}より $T^\\dagger e=\\bar\\lambda e$ である．$x\\perp e$ なら $\\ip{Tx}{e}=\\ip{x}{T^\\dagger e}=0$，同様に $\\ip{T^\\dagger x}{e}=0$．従って $e^\\perp$ は両作用素について不変であり，制限同士も随伴で可換である．次元について帰納法を適用し $e^\\perp$ の正規直交固有基底を $e$ に合わせる．",
+      "proof_or_solution_tex": "正規直交基底で対角なら随伴は共役対角行列なので可換である．逆に正規とする．零次元では空基底が所望の基底である．正の次元では系\\ref{ceig}から単位固有ベクトル $e$ が存在し $Te=\\lambda e$．命題\\ref{normalnorm}より $T^\\dagger e=\\bar\\lambda e$ である．$x\\perp e$ なら $\\ip{Tx}{e}=\\ip{x}{T^\\dagger e}=0$，同様に $\\ip{T^\\dagger x}{e}=0$．従って $M=e^\\perp$ は両作用素について不変である．$x,y\\in M$ で $\\ip{(T|_M)x}{y}=\\ip{x}{(T^\\dagger|_M)y}$ だから随伴の一意性より $(T|_M)^\\dagger=T^\\dagger|_M$．積も制限と可換なので $T|_M$ は正規である．$\\dim M=\\dim V-1$ であるから次元について帰納法を適用し $e^\\perp$ の正規直交固有基底を $e$ に合わせる．",
       "explicit_refs": [
         {
           "label": "ceig",
@@ -3620,7 +3620,7 @@
       "title": "特異値分解",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$\\rank T=r$ とする．$V,W$ に正規直交基底 $(v_j),(u_i)$ が存在し，$Tv_j=\\sigma_j u_j$ ($1\\le j\\le r$)，$Tv_j=0$ ($j>r$) となる．従って行列表示は $A=U\\Sigma V^\\dagger$（$U,V$ はユニタリ，$\\Sigma$ は長方形対角行列）である．",
+      "statement_tex": "$\\rank T=r$ とする．$V,W$ に正規直交基底 $(v_j),(u_i)$ が存在し，$Tv_j=\\sigma_j u_j$ ($1\\le j\\le r$)，$Tv_j=0$ ($j>r$) となる．従って，任意に固定した $V,W$ の正規直交基底に関する $T$ の行列 $A$ は $A=U\\Sigma V_0^\\dagger$ と分解できる．ここで $U,V_0$ はそれぞれ出力側・入力側のユニタリ行列，$\\Sigma$ は長方形対角行列で，第 $j,j$ 成分が $\\sigma_j$ ($j\\le r$)，他の成分は零である．",
       "tex_labels": [
         "svd"
       ],
@@ -3635,7 +3635,7 @@
         "gs"
       ],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "正作用素 $T^\\dagger T$ の正規直交固有基底をとる．定理\\ref{adjker}と次元定理より正固有値の個数は $r$．$u_i=Tv_i/\\sigma_i$ とおくと\n\\[\\ip{u_i}{u_j}=\\frac{\\ip{v_i}{T^\\dagger Tv_j}}{\\sigma_i\\sigma_j}=\\delta_{ij}.\\]\nこの正規直交列を $W$ の正規直交基底に拡張する（基底拡張と定理\\ref{gs}）．零固有値の $v_j$ は $\\ker T$ に属する．これで $T$ の行列は $\\Sigma$ となり，標準座標へ戻せば表示式を得る．",
+      "proof_or_solution_tex": "正作用素 $T^\\dagger T$ の正規直交固有基底をとる．定理\\ref{adjker}と次元定理より正固有値の個数は $r$．$u_i=Tv_i/\\sigma_i$ とおくと\n\\[\\ip{u_i}{u_j}=\\frac{\\ip{v_i}{T^\\dagger Tv_j}}{\\sigma_i\\sigma_j}=\\delta_{ij}.\\]\nこの正規直交列を $W$ の正規直交基底に拡張する（基底拡張と定理\\ref{gs}）．零固有値の $v_j$ は $\\ker T$ に属する．これで特異基底間の行列は $\\Sigma$ となる．固定した正規直交基底に関する $u_i,v_j$ の座標を列に並べた行列をそれぞれ $U,V_0$ とする．列の正規直交性から $U^\\dagger U=I$，$V_0^\\dagger V_0=I$ であり，正方行列なので逆行列は各共役転置である．$Av_j$ の座標関係を列ごとに書けば $AV_0=U\\Sigma$ となる．よって $A=U\\Sigma V_0^\\dagger$．",
       "explicit_refs": [
         {
           "label": "adjker",
@@ -3670,7 +3670,7 @@
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "$x=\\sum_j x_jv_j$ とすれば $\\norm{Tx}^2=\\sum_{j\\le r}\\sigma_j^2|x_j|^2\\le\\sigma_1^2\\norm{x}^2$ であり，$x=v_1$ で等号が成立する．",
+      "proof_or_solution_tex": "$x=\\sum_j x_jv_j$ とすれば $\\norm{Tx}^2=\\sum_{j\\le r}\\sigma_j^2|x_j|^2\\le\\sigma_1^2\\norm{x}^2$ であり，$x=v_1$ で等号が成立する．$T=0$ の場合，$V\\ne0$ なら単位球面は空でなく全ての値が0なので上限は0である．$V=0$ では定義の約束により0である．従って $V\\ne0$ の場合には上限は常に達成される．",
       "explicit_refs": []
     },
     {
@@ -4020,7 +4020,7 @@
       "title": "最良低階数近似",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$0\\le k<r$ とし，$T_kx=\\sum_{j=1}^k\\sigma_j\\ip{x}{v_j}u_j$ とおく．階数 $k$ 以下の全ての線形写像 $B:V\\to W$ に対して\n\\[\\norm{T-B}_{\\mathrm{op}}\\ge\\sigma_{k+1},\\qquad \\norm{T-B}_{\\mathrm F}^2\\ge\\sum_{j>k}\\sigma_j^2 .\\]\n両不等式で $B=T_k$ のとき等号が成り立つ．$k\\ge r$ のときは $T$ 自身が最良近似である．",
+      "statement_tex": "整数 $k\\ge0$ に対し，$T_kx=\\sum_{j=1}^{\\min(k,r)}\\sigma_j\\ip{x}{v_j}u_j$ とおく．$\\rank T_k\\le k$ である．$k<r$ のとき，階数 $k$ 以下の全ての線形写像 $B:V\\to W$ に対して\n\\[\\norm{T-B}_{\\mathrm{op}}\\ge\\sigma_{k+1},\\qquad \\norm{T-B}_{\\mathrm F}^2\\ge\\sum_{j>k}\\sigma_j^2 .\\]\n両不等式で $B=T_k$ のとき等号が成り立つ．$k\\ge r$ のときは $T_k=T$ であり，両誤差は0となる．",
       "tex_labels": [
         "ey"
       ],
@@ -4036,7 +4036,7 @@
         "frobenius"
       ],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "$\\Span(v_1,\\ldots,v_{k+1})$ 上の $B$ の制限は階数が高々 $k$ なので，次元定理でその核に単位ベクトル $x$ がある．すると $\\norm{(T-B)x}=\\norm{Tx}\\ge\\sigma_{k+1}$．Frobeniusノルムについては $P$ を $\\im B$ への直交射影とし，$\\norm{(T-B)v_j}^2\\ge\\norm{(I-P)Tv_j}^2$ を和にする．$a_j=\\norm{Pu_j}^2$ とすれば $0\\le a_j\\le1$，$\\sum_{j=1}^r a_j\\le\\rank B\\le k$（$\\im B$ の正規直交基底で射影公式を展開し，$W$ の基底 $(u_i)$ について系\\ref{oncoord}を用いる）．よって\n\\[\\norm{T-B}_{\\mathrm F}^2\\ge\\sum_{j=1}^r\\sigma_j^2(1-a_j)\\ge\\sum_{j=k+1}^r\\sigma_j^2.\\]\n最後の不等式は $\\sum_{j\\le k}\\sigma_j^2(1-a_j)\\ge\\sigma_{k+1}^2\\sum_{j\\le k}(1-a_j)\\ge\\sigma_{k+1}^2\\sum_{j>k}a_j$ による．$T-T_k$ は残りの特異値のみを持つので，系\\ref{opnorm}と命題\\ref{frobenius}で等号となる．",
+      "proof_or_solution_tex": "$\\im T_k\\subset\\Span(u_1,\\ldots,u_{\\min(k,r)})$ より $\\rank T_k\\le k$．$k\\ge r$ なら特異値分解の全ての非零項を含むので $T_k=T$ である．以下 $k<r$ とする．$\\Span(v_1,\\ldots,v_{k+1})$ 上の $B$ の制限は階数が高々 $k$ なので，次元定理でその核に単位ベクトル $x$ がある．すると $\\norm{(T-B)x}=\\norm{Tx}\\ge\\sigma_{k+1}$．Frobeniusノルムについては $P$ を $\\im B$ への直交射影とし，$\\norm{(T-B)v_j}^2\\ge\\norm{(I-P)Tv_j}^2$ を和にする．$a_j=\\norm{Pu_j}^2$ とすれば $0\\le a_j\\le1$，$\\sum_{j=1}^r a_j\\le\\rank B\\le k$（$\\im B$ の正規直交基底で射影公式を展開し，$W$ の基底 $(u_i)$ について系\\ref{oncoord}を用いる）．よって\n\\[\\norm{T-B}_{\\mathrm F}^2\\ge\\sum_{j=1}^r\\sigma_j^2(1-a_j)\\ge\\sum_{j=k+1}^r\\sigma_j^2.\\]\n最後の不等式は $\\sum_{j\\le k}\\sigma_j^2(1-a_j)\\ge\\sigma_{k+1}^2\\sum_{j\\le k}(1-a_j)\\ge\\sigma_{k+1}^2\\sum_{j>k}a_j$ による．$T-T_k$ は残りの特異値のみを持つので，系\\ref{opnorm}と命題\\ref{frobenius}で等号となる．",
       "explicit_refs": [
         {
           "label": "oncoord",
