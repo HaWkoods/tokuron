@@ -647,4 +647,267 @@ end Category
 #print axioms d15_4a
 #print axioms d15_4b
 #print axioms t15_5a
+section CoverageSupplement
+open TopologicalSpace
+variable {X : Type u} {Y : Type v}
+-- TOP-D-2.5: Mathlib orders topologies in reverse order of open families.
+def d2_5 (t₁ t₂ : TopologicalSpace X) : Prop :=
+  ∀ U : Set X, t₁.IsOpen U → t₂.IsOpen U
+-- TOP-P-2.6
+theorem p2_6a (T : Set (TopologicalSpace X)) (U : Set X) :
+    (sSup T).IsOpen U ↔ ∀ t ∈ T, t.IsOpen U := by
+  first | exact isOpen_sSup_iff | exact?
+theorem p2_6b (S : Set (Set X)) :
+    ∃ t : TopologicalSpace X, (∀ U ∈ S, t.IsOpen U) ∧
+      ∀ t' : TopologicalSpace X, (∀ U ∈ S, t'.IsOpen U) → d2_5 t t' := by
+  refine ⟨generateFrom S, ?_, ?_⟩
+  · intro U hU
+    exact GenerateOpen.basic U hU
+  · intro t' ht'
+    exact le_generateFrom ht'
+
+-- TOP-T-3.2: existence AND uniqueness of topology with prescribed basis.
+theorem t3_2 (B : Set (Set X)) :
+    (∃! t : TopologicalSpace X, @IsTopologicalBasis X t B) ↔
+      (⋃₀ B = univ ∧
+        ∀ U ∈ B, ∀ V ∈ B, ∀ x ∈ U ∩ V,
+          ∃ W ∈ B, x ∈ W ∧ W ⊆ U ∩ V) := by
+  constructor
+  · rintro ⟨t, ht, _⟩
+    exact ⟨ht.sUnion_eq, ht.exists_subset_inter⟩
+  · rintro ⟨hcover, hrefine⟩
+    refine ⟨generateFrom B, ⟨hrefine, hcover, rfl⟩, ?_⟩
+    intro t ht
+    exact ht.eq_generateFrom
+
+-- TOP-D-3.4 / TOP-T-3.5: finite intersections, including empty intersection.
+theorem t3_5b (S : Set (Set X)) :
+    @IsTopologicalBasis X (generateFrom S)
+      ((fun F : Set (Set X) => ⋂₀ F) '' {F | F.Finite ∧ F ⊆ S}) :=
+  @isTopologicalBasis_of_subbasis X (generateFrom S) S rfl
+
+variable [TopologicalSpace X] [TopologicalSpace Y]
+-- TOP-P-4.2: basis elements containing the point form a local basis.
+theorem p4_2b (B : Set (Set X)) (hB : IsTopologicalBasis B)
+    (x : X) (U : Set X) :
+    U ∈ 𝓝 x ↔ ∃ V ∈ B, x ∈ V ∧ V ⊆ U :=
+  hB.mem_nhds_iff
+
+-- TOP-T-4.4: closure characterized by arbitrary neighborhoods.
+theorem t4_4a (A : Set X) (x : X) :
+    x ∈ closure A ↔ ∀ U ∈ 𝓝 x, (U ∩ A).Nonempty := by
+  first | exact mem_closure_iff_nhds | exact?
+
+-- TOP-C-4.7
+theorem c4_7a (A : Set X) :
+    Dense A ↔ ∀ U : Set X, IsOpen U → U.Nonempty → (U ∩ A).Nonempty := by
+  simpa using (isTopologicalBasis_opens (α := X)).dense_iff (s := A)
+theorem c4_7b (B : Set (Set X)) (hB : IsTopologicalBasis B) (A : Set X) :
+    Dense A ↔ ∀ U ∈ B, U.Nonempty → (U ∩ A).Nonempty :=
+  hB.dense_iff
+
+-- TOP-P-5.6: bijection, inverse continuity, open/closed maps.
+theorem p5_6a (e : X ≃ Y) : Continuous e.symm ↔ IsOpenMap e := by
+  constructor
+  · intro h U hU
+    have he : e '' U = e.symm ⁻¹' U := by
+      ext y
+      simp
+    rw [he]
+    exact hU.preimage h
+  · intro h
+    apply continuous_def.mpr
+    intro U hU
+    have he : e.symm ⁻¹' U = e '' U := by
+      ext y
+      simp
+    rw [he]
+    exact h U hU
+theorem p5_6b (e : X ≃ Y) : Continuous e.symm ↔ IsClosedMap e := by
+  constructor
+  · intro h U hU
+    have he : e '' U = e.symm ⁻¹' U := by
+      ext y
+      simp
+    rw [he]
+    exact hU.preimage h
+  · intro h
+    apply continuous_iff_isClosed.mpr
+    intro U hU
+    have he : e.symm ⁻¹' U = e '' U := by
+      ext y
+      simp
+    rw [he]
+    exact h U hU
+
+-- TOP-P-6.2: all closed sets and closure of a subset in the subspace.
+theorem p6_2b (A : Set X) (B : Set A) :
+    IsClosed B ↔ ∃ F : Set X, IsClosed F ∧
+      (Subtype.val : A → X) ⁻¹' F = B := by
+  first | exact isClosed_induced_iff | exact?
+theorem p6_2c (A : Set X) (B : Set A) :
+    closure B = (Subtype.val : A → X) ⁻¹' closure (Subtype.val '' B) := by
+  first | exact IsInducing.subtypeVal.closure_eq_preimage_closure_image B | exact?
+theorem p6_2d (A : Set X) (B : Set (Set X)) (hB : IsTopologicalBasis B) :
+    IsTopologicalBasis ((fun U => (Subtype.val : A → X) ⁻¹' U) '' B) :=
+  IsInducing.subtypeVal.isTopologicalBasis hB
+
+-- TOP-T-9.4
+theorem t9_4a [FirstCountableTopology X] (A : Set X) (x : X) :
+    x ∈ closure A ↔ ∃ s : ℕ → X, (∀ n, s n ∈ A) ∧ Tendsto s atTop (𝓝 x) :=
+  mem_closure_iff_seq_limit
+theorem t9_4b [FirstCountableTopology X] (f : X → Y) :
+    Continuous f ↔ ∀ (s : ℕ → X) (x : X),
+      Tendsto s atTop (𝓝 x) → Tendsto (f ∘ s) atTop (𝓝 (f x)) := by
+  constructor
+  · intro h s x hs
+    exact h.continuousAt.tendsto.comp hs
+  · intro h
+    apply SeqContinuous.continuous
+    intro x s hs
+    exact h s x hs
+
+-- TOP-P-9.5
+theorem p9_5a [SecondCountableTopology X] : FirstCountableTopology X :=
+  inferInstance
+theorem p9_5b [SecondCountableTopology X] : SeparableSpace X :=
+  inferInstance
+theorem p9_5c [SecondCountableTopology X] {J : Type w} (U : J → Set X)
+    (ho : ∀ j, IsOpen (U j)) (hc : (⋃ j, U j) = univ) :
+    ∃ J' : Set J, J'.Countable ∧ (⋃ j ∈ J', U j) = univ := by
+  obtain ⟨J', hJ', he⟩ := isOpen_iUnion_countable U ho
+  exact ⟨J', hJ', he.trans hc⟩
+
+-- TOP-P-10.5: normal shrinking property.
+theorem p10_5b [NormalSpace X] (F U : Set X) (hF : IsClosed F)
+    (hU : IsOpen U) (hFU : F ⊆ U) :
+    ∃ V : Set X, IsOpen V ∧ F ⊆ V ∧ closure V ⊆ U :=
+  normal_exists_closure_subset hF hU hFU
+
+-- TOP-T-11.2 converse (same universe as X, adequate for families of subsets).
+theorem t11_2b
+    (h : ∀ (J : Type u) (F : J → Set X), (∀ j, IsClosed (F j)) →
+      (∀ s : Finset J, (⋂ j ∈ s, F j).Nonempty) →
+      (⋂ j, F j).Nonempty) : IsCompact (univ : Set X) := by
+  apply isCompact_of_finite_subfamily_closed
+  intro J F hc hd
+  by_contra hn
+  have hf : ∀ s : Finset J, (⋂ j ∈ s, F j).Nonempty := by
+    intro s
+    by_contra hs
+    apply hn
+    refine ⟨s, Set.disjoint_left.mpr ?_⟩
+    intro x _ hx
+    exact hs ⟨x, hx⟩
+  obtain ⟨x, hx⟩ := h J F hc hf
+  exact Set.disjoint_left.mp hd (Set.mem_univ x) hx
+
+-- TOP-P-14.2 (clopen criterion)
+theorem p14_2a : PreconnectedSpace X ↔
+    ∀ U : Set X, IsClopen U → U = ∅ ∨ U = univ :=
+  preconnectedSpace_iff_clopen
+end CoverageSupplement
+
+section MetricBasisSupplement
+open TopologicalSpace
+variable {X : Type u} [MetricSpace X]
+-- TOP-C-3.3
+theorem c3_3a : IsTopologicalBasis
+    {U : Set X | ∃ (x : X) (r : ℝ), 0 < r ∧ U = Metric.ball x r} := by
+  apply isTopologicalBasis_of_isOpen_of_nhds
+  · rintro U ⟨x, r, hr, rfl⟩
+    exact Metric.isOpen_ball
+  · intro x U hx ho
+    obtain ⟨r, hr, hsub⟩ := Metric.isOpen_iff.mp ho x hx
+    exact ⟨Metric.ball x r, ⟨x, r, hr, rfl⟩, Metric.mem_ball_self hr, hsub⟩
+theorem c3_3b : IsTopologicalBasis
+    {U : Set X | ∃ (x : X) (r : ℚ), 0 < r ∧ U = Metric.ball x (r : ℝ)} := by
+  apply isTopologicalBasis_of_isOpen_of_nhds
+  · rintro U ⟨x, r, hr, rfl⟩
+    exact Metric.isOpen_ball
+  · intro x U hx ho
+    obtain ⟨r, hr, hsub⟩ := Metric.isOpen_iff.mp ho x hx
+    obtain ⟨q, hq0, hqr⟩ := exists_rat_btwn hr
+    have hq : 0 < q := by exact_mod_cast hq0
+    exact ⟨Metric.ball x (q : ℝ), ⟨x, q, hq, rfl⟩,
+      Metric.mem_ball_self hq0, (Metric.ball_subset_ball hqr.le).trans hsub⟩
+
+-- TOP-T-9.6
+theorem t9_6a : FirstCountableTopology X := inferInstance
+theorem t9_6b : SecondCountableTopology X ↔ SeparableSpace X := by
+  constructor
+  · intro h
+    letI := h
+    infer_instance
+  · intro h
+    letI := h
+    first | exact UniformSpace.secondCountable_of_separable X | infer_instance
+end MetricBasisSupplement
+
+section ProductBasisSupplement
+open TopologicalSpace
+variable {J : Type w} {X : J → Type u} [∀ j, TopologicalSpace (X j)]
+-- TOP-P-7.2: finite support boxes; unspecified coordinates are unrestricted.
+theorem p7_2 : IsTopologicalBasis
+    {S : Set (∀ j, X j) | ∃ (U : ∀ j, Set (X j)) (F : Finset J),
+      (∀ j, j ∈ F → IsOpen (U j)) ∧ S = (F : Set J).pi U} := by
+  exact isTopologicalBasis_pi (fun j => isTopologicalBasis_opens)
+end ProductBasisSupplement
+
+section BaireSupplement
+variable {X : Type u} [MetricSpace X] [CompleteSpace X]
+-- TOP-T-15.5: first category sets have empty interior.
+theorem t15_5b (A : Set X) (hA : d15_4b A) : interior A = ∅ := by
+  obtain ⟨F, hF, rfl⟩ := hA
+  have hclosed : ∀ n, IsClosed (closure (F n)) := fun _ => isClosed_closure
+  have hnd : ∀ n, IsNowhereDense (closure (F n)) := by
+    intro n
+    change interior (closure (closure (F n))) = ∅
+    rw [isClosed_closure.closure_eq]
+    exact hF n
+  have he := interior_iUnion_eq_empty_of_isClosed_nat hclosed hnd
+  apply Set.eq_empty_iff_forall_notMem.mpr
+  intro x hx
+  have hsub : (⋃ n, F n) ⊆ ⋃ n, closure (F n) :=
+    Set.iUnion_mono fun n => subset_closure
+  have hx' := interior_mono hsub hx
+  rw [he] at hx'
+  exact hx'
+
+-- TOP-C-15.6
+theorem c15_6 [Nonempty X] (F : ℕ → Set X)
+    (hc : ∀ n, IsClosed (F n)) (hcover : (⋃ n, F n) = univ) :
+    ∃ n, (interior (F n)).Nonempty :=
+  nonempty_interior_of_iUnion_of_closed hc hcover
+end BaireSupplement
+
+#print axioms d2_5
+#print axioms p2_6a
+#print axioms p2_6b
+#print axioms t3_2
+#print axioms t3_5b
+#print axioms p4_2b
+#print axioms t4_4a
+#print axioms c4_7a
+#print axioms c4_7b
+#print axioms p5_6a
+#print axioms p5_6b
+#print axioms p6_2b
+#print axioms p6_2c
+#print axioms p6_2d
+#print axioms t9_4a
+#print axioms t9_4b
+#print axioms p9_5a
+#print axioms p9_5b
+#print axioms p9_5c
+#print axioms p10_5b
+#print axioms t11_2b
+#print axioms p14_2a
+#print axioms c3_3a
+#print axioms c3_3b
+#print axioms t9_6a
+#print axioms t9_6b
+#print axioms p7_2
+#print axioms t15_5b
+#print axioms c15_6
 end Tokuron.TOP
