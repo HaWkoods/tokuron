@@ -5,7 +5,7 @@ open scoped BigOperators InnerProductSpace
 
 namespace Tokuron.LIN2
 
--- LIN2-039. Work in progress. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
+-- LIN2-040. Work in progress. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
 -- Library results are not a verification of the printed proofs.
 -- Mathlib's inner product is linear in the second slot; the lecture
 -- uses the reversed convention.
@@ -5943,5 +5943,136 @@ end BezoutLeast039
 #print axioms minimal_polynomial_printed_proof
 #print axioms monic_gcd_by_least_degree
 
-#eval IO.println "END LIN2-039"
+
+-- Lecture 9: explicit matrix entries in the ordered chain basis.
+section JordanMatrix040
+variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
+
+def jordanBlock (a : K) (s : ℕ) : Matrix (Fin s) (Fin s) K :=
+  fun i j => (if i=j then a else 0)+(if i.val+1=j.val then 1 else 0)
+
+theorem jordan_block_diagonal (a : K) (s : ℕ) (i : Fin s) :
+    jordanBlock a s i i=a := by
+  simp [jordanBlock]
+
+theorem jordan_block_superdiagonal (a : K) (s : ℕ) (i j : Fin s)
+    (h : i.val+1=j.val) : jordanBlock a s i j=1 := by
+  have hne : i≠j := by
+    intro he
+    subst j
+    omega
+  simp [jordanBlock,hne,h]
+
+theorem jordan_block_other_entries (a : K) (s : ℕ) (i j : Fin s)
+    (h : i≠j) (h' : i.val+1≠j.val) : jordanBlock a s i j=0 := by
+  simp [jordanBlock,h,h']
+
+theorem jordan_block_matrix_entries (T : Module.End K V) (J : Pending.JordanData T)
+    (i : Fin J.r) (j k : Fin (J.s i)) :
+    LinearMap.toMatrix J.b J.b T ⟨i,j⟩ ⟨i,k⟩ =
+      jordanBlock (J.a i) (J.s i) j k := by
+  classical
+  have hdiag : J.b.coord ⟨i,j⟩ (J.b ⟨i,k⟩)=if j=k then 1 else 0 := by
+    rw [dual_coordinate_delta]
+    have he : (⟨i,j⟩ : Σ l : Fin J.r, Fin (J.s l))=⟨i,k⟩ ↔ j=k := by
+      constructor
+      · intro h
+        exact Fin.ext (congrArg (fun z : Σ l : Fin J.r, Fin (J.s l) => z.2.val) h)
+      · rintro rfl
+        rfl
+    rw [if_congr he rfl rfl]
+  rw [LinearMap.toMatrix_apply,← Basis.coord_apply,J.action,map_add,map_smul,hdiag]
+  simp only [smul_eq_mul,jordanBlock]
+  by_cases hk : k.val=0
+  · rw [if_pos hk,map_zero,if_neg (by omega : j.val+1≠k.val)]
+    split_ifs <;> simp
+  · rw [if_neg hk,dual_coordinate_delta]
+    have he : (⟨i,j⟩ : Σ l : Fin J.r, Fin (J.s l))=
+        ⟨i,⟨k.val-1,lt_of_le_of_lt (Nat.sub_le _ _) k.isLt⟩⟩ ↔ j.val+1=k.val := by
+      constructor
+      · intro h
+        have hv := congrArg (fun z : Σ l : Fin J.r, Fin (J.s l) => z.2.val) h
+        change j.val=k.val-1 at hv
+        omega
+      · intro h
+        have hj : j=(⟨k.val-1,lt_of_le_of_lt (Nat.sub_le _ _) k.isLt⟩ : Fin (J.s i)) := by
+          apply Fin.ext
+          change j.val=k.val-1
+          omega
+        rw [hj]
+    rw [if_congr he rfl rfl]
+    by_cases h : j=k <;> simp [h]
+
+theorem jordan_off_block_zero (T : Module.End K V) (J : Pending.JordanData T)
+    (i l : Fin J.r) (h : i≠l) (j : Fin (J.s i)) (k : Fin (J.s l)) :
+    LinearMap.toMatrix J.b J.b T ⟨i,j⟩ ⟨l,k⟩=0 := by
+  classical
+  have hz (m : Fin (J.s l)) : J.b.coord ⟨i,j⟩ (J.b ⟨l,m⟩)=0 := by
+    rw [dual_coordinate_delta,if_neg]
+    exact fun he => h (congrArg Sigma.fst he)
+  rw [LinearMap.toMatrix_apply,← Basis.coord_apply,J.action,map_add,map_smul,hz,smul_zero,zero_add]
+  split_ifs
+  · exact map_zero _
+  · exact hz _
+
+theorem complex_jordan_matrix_exists {V : Type*} [AddCommGroup V] [Module ℂ V]
+    [FiniteDimensional ℂ V] (T : Module.End ℂ V) :
+    ∃ J : Pending.JordanData T,
+      (∀ i j k, LinearMap.toMatrix J.b J.b T ⟨i,j⟩ ⟨i,k⟩ =
+        jordanBlock (J.a i) (J.s i) j k) ∧
+      (∀ i l, i≠l → ∀ j k, LinearMap.toMatrix J.b J.b T ⟨i,j⟩ ⟨l,k⟩=0) ∧
+      (∀ J' : Pending.JordanData T, ∃ e : Fin J.r ≃ Fin J'.r,
+        ∀ i, J.s i=J'.s (e i) ∧ J.a i=J'.a (e i)) := by
+  obtain ⟨J⟩ := complex_jordan_exists T
+  exact ⟨J,jordan_block_matrix_entries T J,jordan_off_block_zero T J,
+    jordan_block_permutation T J⟩
+
+end JordanMatrix040
+
+-- Lecture 15: the matrix of a real symmetric bilinear form, and its
+-- diagonal quadratic expression in an arbitrary basis.
+section Quadratic040
+variable {V ι : Type*} [AddCommGroup V] [Module ℝ V] [Fintype ι] [DecidableEq ι]
+
+noncomputable def quadraticFromBilinear (B : LinearMap.BilinForm ℝ V) (x : V) : ℝ := B x x
+
+theorem quadratic_form_matrix (B : LinearMap.BilinForm ℝ V)
+    (b : Basis ι ℝ V) (hB : ∀ x y, B x y=B y x) :
+    ∃ A : Matrix ι ι ℝ, A.transpose=A ∧
+      (∀ i j, A i j=B (b i) (b j)) ∧
+      (∀ x, quadraticFromBilinear B x=
+        dotProduct (fun i => b.repr x i) (Matrix.mulVec A (fun i => b.repr x i))) := by
+  classical
+  let A : Matrix ι ι ℝ := fun i j => B (b i) (b j)
+  refine ⟨A,?_,fun _ _ => rfl,?_⟩
+  · ext i j
+    exact hB (b j) (b i)
+  · intro x
+    let c : ι → ℝ := fun i => b.repr x i
+    have hx : (∑ i,c i • b i)=x := b.sum_repr x
+    change B x x=dotProduct c (Matrix.mulVec A c)
+    calc
+      B x x = B (∑ i,c i • b i) (∑ j,c j • b j) := by rw [hx]
+      _ = ∑ i,c i*(∑ j,A i j*c j) := by
+        simp only [map_sum,LinearMap.sum_apply,map_smul,LinearMap.smul_apply,smul_eq_mul]
+        apply Finset.sum_congr rfl
+        intro i _
+        rw [Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro j _
+        dsimp [A]
+        ring
+      _ = _ := rfl
+
+end Quadratic040
+
+#print axioms jordan_block_diagonal
+#print axioms jordan_block_superdiagonal
+#print axioms jordan_block_other_entries
+#print axioms jordan_block_matrix_entries
+#print axioms jordan_off_block_zero
+#print axioms complex_jordan_matrix_exists
+#print axioms quadratic_form_matrix
+
+#eval IO.println "END LIN2-040"
 end Tokuron.LIN2
