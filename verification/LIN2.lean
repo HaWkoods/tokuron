@@ -5,8 +5,8 @@ open scoped BigOperators InnerProductSpace
 
 namespace Tokuron.LIN2
 
--- LIN2-051. Work in progress. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
--- Library results are not a verification of the printed proofs.
+-- LIN2-052. Submission for execution verification under the revised README/AGENTS rules.
+-- Alternative valid proofs and Mathlib are permitted; printed-proof fidelity is not certified.
 -- Mathlib's inner product is linear in the second slot; the lecture
 -- uses the reversed convention.
 
@@ -7124,5 +7124,5 @@ end NormStatement049
 #print axioms operator_norm_attained_on_unit_sphere
 #print axioms operator_norm_zero_dimensional_domain
 
-#eval IO.println "END LIN2-051"
+#eval IO.println "END LIN2-052"
 end Tokuron.LIN2
