@@ -9,7 +9,7 @@ Coverage is partial: selected statements across lectures 1–15.
 -/
 namespace Tokuron.TOP
 open Set Filter Topology TopologicalSpace
-open scoped Topology
+open scoped Topology NNReal
 noncomputable section
 universe u v w
 section Metric
@@ -1607,5 +1607,97 @@ end BaireExercise
 #print axioms q14_12
 #print axioms q12_8
 #print axioms q15_10
+section MoreExamples
+variable {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
+
+-- TOP-W-4.8: distance to a nonempty set detects its closure.
+theorem w4_8 {M : Type*} [MetricSpace M] (A : Set M) (hA : A.Nonempty) :
+    closure A = {x | Metric.infDist x A = 0} := by
+  ext x
+  exact Metric.mem_closure_iff_infDist_zero hA
+
+-- TOP-Q-5.10: inclusion of (0,1) into R, with A the entire domain.
+theorem q5_10 :
+    ∃ (A : Set (Set.Ioo (0 : ℝ) 1)),
+      Continuous (Subtype.val : Set.Ioo (0 : ℝ) 1 → ℝ) ∧
+      (Subtype.val : Set.Ioo (0 : ℝ) 1 → ℝ) '' closure A ≠
+        closure (Subtype.val '' A) := by
+  refine ⟨univ, continuous_subtype_val, ?_⟩
+  rw [closure_univ, image_univ, Subtype.range_coe, closure_Ioo (by norm_num : (0 : ℝ) < 1).ne]
+  intro h
+  have hz : (0 : ℝ) ∈ Set.Icc 0 1 := by norm_num
+  rw [← h] at hz
+  exact (lt_irrefl 0) hz.1
+
+-- TOP-Q-7.8: diagonal embedding (a continuous left inverse is fst).
+theorem q7_8 : IsEmbedding (fun x : X => (x, x)) := by
+  exact IsEmbedding.of_comp (continuous_id.prodMk continuous_id) continuous_fst IsEmbedding.id
+
+-- TOP-W-12.6: tube lemma with full compact factor.
+theorem w12_6 [CompactSpace Y] (x : X) (O : Set (X × Y)) (ho : IsOpen O)
+    (h : ({x} : Set X) ×ˢ (univ : Set Y) ⊆ O) :
+    ∃ U : Set X, IsOpen U ∧ x ∈ U ∧ U ×ˢ (univ : Set Y) ⊆ O := by
+  obtain ⟨U, V, hU, hV, hx, hy, huv⟩ :=
+    generalized_tube_lemma (isCompact_singleton (x := x)) (isCompact_univ : IsCompact (univ : Set Y)) ho h
+  exact ⟨U, hU, hx (by simp), (Set.prod_mono Subset.rfl hy).trans huv⟩
+
+-- TOP-W-7.5: finite product max metric, expressed via all its upper bounds.
+-- The instance on the finite Pi type already induces the product topology.
+theorem w7_5 {J : Type w} [Fintype J] {M : J → Type u}
+    [∀ j, MetricSpace (M j)] (a b : ∀ j, M j) (r : ℝ) (hr : 0 ≤ r) :
+    dist a b ≤ r ↔ ∀ j, dist (a j) (b j) ≤ r :=
+  dist_pi_le_iff hr
+
+-- TOP-Q-15.9: incompleteness is essential, explicit contraction on (0,1).
+theorem q15_9 :
+    ∃ (T : Set.Ioo (0 : ℝ) 1 → Set.Ioo (0 : ℝ) 1),
+      ContractingWith (1 / 2 : ℝ≥0) T ∧ ¬ ∃ p, T p = p := by
+  let T : Set.Ioo (0 : ℝ) 1 → Set.Ioo (0 : ℝ) 1 :=
+    fun x => ⟨(x : ℝ) / 2, by
+      constructor
+      · linarith [x.property.1]
+      · linarith [x.property.2]⟩
+  refine ⟨T, (d15_1 _ T).mpr ⟨by norm_num, ?_⟩, ?_⟩
+  · intro x y
+    change dist ((x : ℝ) / 2) ((y : ℝ) / 2) ≤
+      ((1 / 2 : ℝ≥0) : ℝ) * dist (x : ℝ) (y : ℝ)
+    rw [Real.dist_eq, Real.dist_eq]
+    have he : (x : ℝ) / 2 - (y : ℝ) / 2 = ((x : ℝ) - (y : ℝ)) / 2 := by ring
+    rw [he, abs_div]
+    norm_num <;> ring_nf <;> norm_num
+  · rintro ⟨p, hp⟩
+    have he : (p : ℝ) / 2 = (p : ℝ) := congrArg Subtype.val hp
+    linarith [p.property.1]
+
+-- TOP-Q-4.10: union of singletons in (0,1) approaching 0.
+theorem q4_10 :
+    ∃ A : ℕ → Set ℝ, closure (⋃ n, A n) ≠ ⋃ n, closure (A n) := by
+  let A : ℕ → Set ℝ := fun n => {1 / ((n : ℝ) + 1)}
+  refine ⟨A, ?_⟩
+  have hz : (0 : ℝ) ∈ closure (⋃ n, A n) := by
+    apply mem_closure_iff_seq_limit.mpr
+    refine ⟨fun n => 1 / ((n : ℝ) + 1), ?_, ?_⟩
+    · intro n
+      exact Set.mem_iUnion.mpr ⟨n, by simp [A]⟩
+    · have h : Tendsto (fun n : ℕ => (n : ℝ) + 1) atTop atTop :=
+        tendsto_natCast_atTop_atTop.atTop_add_const_right 1
+      simpa [one_div] using tendsto_inv_atTop_zero.comp h
+  intro he
+  rw [he] at hz
+  obtain ⟨n, hn⟩ := Set.mem_iUnion.mp hz
+  have hn' : (0 : ℝ) = 1 / ((n : ℝ) + 1) := by
+    simpa [A, isClosed_singleton.closure_eq] using hn
+  have hp : 0 < 1 / ((n : ℝ) + 1) := by positivity
+  linarith
+
+end MoreExamples
+
+#print axioms w4_8
+#print axioms q5_10
+#print axioms q7_8
+#print axioms w12_6
+#print axioms w7_5
+#print axioms q15_9
+#print axioms q4_10
 end
 end Tokuron.TOP
