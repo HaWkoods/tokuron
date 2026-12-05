@@ -5,7 +5,7 @@ open scoped BigOperators InnerProductSpace
 
 namespace Tokuron.LIN2
 
--- LIN2-030. Work in progress. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
+-- LIN2-031. Work in progress. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
 -- Library results are not a verification of the printed proofs.
 -- Mathlib's inner product is linear in the second slot; the lecture
 -- uses the reversed convention.
@@ -4506,5 +4506,228 @@ end Principal030
 #print axioms orthogonal_spectral_sum_full
 #print axioms principal_axes_full
 
-#eval IO.println "END LIN2-030"
+
+-- Lectures 7 and 8: pairwise coprime primary factors and polynomial
+-- spectral projections. No algebraic-closure hypothesis is added.
+section Primary031
+variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
+
+theorem coprime_linear_factors (a b : K) (h : a≠b) :
+    IsCoprime (X-C a) (X-C b) :=
+  Polynomial.isCoprime_X_sub_C_of_isUnit_sub (sub_ne_zero.mpr h).isUnit
+
+theorem kernel_product_le_iSup {ι : Type*} (T : Module.End K V)
+    (p : ι → K[X]) (hp : Pairwise (fun i j => IsCoprime (p i) (p j)))
+    (S : Finset ι) :
+    LinearMap.ker (aeval T (∏ i ∈ S,p i)) ≤ ⨆ i,LinearMap.ker (aeval T (p i)) := by
+  classical
+  induction S using Finset.induction_on with
+  | empty => simp
+  | @insert i S hi ih =>
+    rw [Finset.prod_insert hi,coprime_kernel_sup T _ _]
+    · exact sup_le (le_iSup _ i) ih
+    · exact IsCoprime.prod_right (fun j hj => hp (fun h => hi (h ▸ hj)))
+
+theorem aeval_linear_power (T : Module.End K V) (a : K) (s : ℕ) :
+    aeval T ((X-C a)^s)=(T-a • (1 : Module.End K V))^s := by
+  rw [map_pow,map_sub,aeval_X,aeval_C,Algebra.algebraMap_eq_smul_one]
+
+theorem primary_decomposition_full [FiniteDimensional K V] (T : Module.End K V)
+    {r : ℕ} (a : Fin r → K) (s : Fin r → ℕ) :
+    Pending.PrimaryDecompositionGoal T a s := by
+  classical
+  intro ha hs hm
+  let p : Fin r → K[X] := fun i => (X-C (a i))^(s i)
+  let G : Fin r → Submodule K V := fun i => LinearMap.ker ((T-a i • 1)^(s i))
+  have hp : Pairwise (fun i j => IsCoprime (p i) (p j)) := by
+    intro i j hij
+    exact (coprime_linear_factors (a i) (a j) (ha.ne hij)).pow
+  have hG (i : Fin r) : LinearMap.ker (aeval T (p i))=G i := by
+    rw [show p i=(X-C (a i))^(s i) from rfl,aeval_linear_power]
+  have htop : (⨆ i,G i)=⊤ := by
+    have h := kernel_product_le_iSup T p hp Finset.univ
+    have hm' : (∏ i ∈ Finset.univ,p i)=minpoly K T := hm.symm
+    rw [hm',minpoly.aeval,LinearMap.ker_zero] at h
+    simp_rw [hG] at h
+    exact top_unique h
+  have hind : iSupIndep G := by
+    apply (T.independent_maxGenEigenspace.comp ha).mono
+    intro i
+    change LinearMap.ker ((T-a i • 1)^(s i)) ≤ T.maxGenEigenspace (a i)
+    rw [← Module.End.genEigenspace_nat]
+    exact T.genEigenspace_le_maximal (a i) (s i)
+  refine ⟨htop,hind,?_,?_⟩
+  · intro i x hx
+    change x ∈ G i at hx
+    change T x ∈ G i
+    rw [← hG i] at hx ⊢
+    exact polynomial_kernel_invariant T (p i) x hx
+  · intro i x hx
+    exact hx
+
+theorem eigenspace_kernel_shift (T : Module.End K V) (a : K) :
+    T.eigenspace a=LinearMap.ker (T-a • (1 : Module.End K V)) := by
+  ext x
+  rw [Module.End.mem_eigenspace_iff,LinearMap.mem_ker,LinearMap.sub_apply]
+  change T x=a • x ↔ T x-a • x=0
+  exact sub_eq_zero.symm
+
+theorem split_distinct_eigenspaces_span [FiniteDimensional K V] (T : Module.End K V)
+    {r : ℕ} (a : Fin r → K) (ha : Function.Injective a)
+    (hm : minpoly K T=∏ i,(X-C (a i))) :
+    (⨆ i,T.eigenspace (a i))=⊤ := by
+  have h := primary_decomposition_full T a (fun _ => 1) ha (fun _ => by decide)
+    (by simpa only [pow_one] using hm)
+  have ht := h.1
+  simpa only [pow_one,← eigenspace_kernel_shift] using ht
+
+theorem diagonalization_criterion_full [FiniteDimensional K V] (T : Module.End K V) :
+    Pending.DiagonalizationCriterionGoal T := by
+  classical
+  refine ⟨diagonalizable_iff_eigenspaces_span T,?_⟩
+  constructor
+  · rintro ⟨b,d,hd⟩
+    let S : Finset K := Finset.univ.image d
+    let e : ↥S ≃ Fin (Fintype.card ↥S) := Fintype.equivFin _
+    let a : Fin (Fintype.card ↥S) → K := fun i => (e.symm i).val
+    have ha : Function.Injective a := Subtype.coe_injective.comp e.symm.injective
+    let p : K[X] := ∏ i,(X-C (a i))
+    have hpa : aeval T p=0 := by
+      apply b.ext
+      intro j
+      rw [eigenvector_polynomial T p (d j) (b j) (hd j)]
+      let z : ↥S := ⟨d j,Finset.mem_image.mpr ⟨j,Finset.mem_univ _,rfl⟩⟩
+      have h : a (e z)=d j := by simp [a,z]
+      have hz : p.eval (d j)=0 := by
+        dsimp [p]
+        rw [Polynomial.eval_prod]
+        apply Finset.prod_eq_zero (Finset.mem_univ (e z))
+        simp [h]
+      rw [hz,zero_smul,LinearMap.zero_apply]
+    have hdvd : minpoly K T ∣ p := (minpoly_divisibility T p).mp hpa
+    have hpdvd : p ∣ minpoly K T := by
+      apply Fintype.prod_dvd_of_coprime
+      · intro i j hij
+        exact coprime_linear_factors _ _ (ha.ne hij)
+      · intro i
+        apply Polynomial.dvd_iff_isRoot.mpr
+        have hi : a i ∈ S := (e.symm i).property
+        obtain ⟨j,_,hj⟩ := Finset.mem_image.mp hi
+        rw [← hj]
+        exact eigenvalue_minpoly_root T (d j) (b j) (b.ne_zero j) (hd j)
+    have hmonic : p.Monic := Polynomial.monic_prod_X_sub_C a Finset.univ
+    refine ⟨Fintype.card ↥S,a,ha,?_⟩
+    exact dvd_antisymm_of_normalize_eq (minpoly_monic T).normalize_eq_self
+      hmonic.normalize_eq_self hdvd hpdvd
+  · rintro ⟨r,a,ha,hm⟩
+    apply (diagonalizable_iff_eigenspaces_span T).mpr
+    apply top_unique
+    rw [← split_distinct_eigenspaces_span T a ha hm]
+    exact iSup_le (fun i => le_iSup T.eigenspace (a i))
+
+-- Equality of two operators is tested on the eigenspaces in a spanning
+-- family; this is the comparison of actions used in the printed proof.
+theorem linear_map_eq_on_spanning_eigenspaces {r : ℕ} (T : Module.End K V)
+    (a : Fin r → K) (ht : (⨆ i,T.eigenspace (a i))=⊤)
+    (A B : Module.End K V)
+    (h : ∀ i x, T x=a i • x → A x=B x) : A=B := by
+  have hk : (⨆ i,T.eigenspace (a i)) ≤ LinearMap.ker (A-B) := by
+    apply iSup_le
+    intro i x hx
+    change A x-B x=0
+    exact sub_eq_zero.mpr (h i x (Module.End.mem_eigenspace_iff.mp hx))
+  rw [ht] at hk
+  ext x
+  have hx : x ∈ LinearMap.ker (A-B) := hk (Submodule.mem_top)
+  change A x-B x=0 at hx
+  exact sub_eq_zero.mp hx
+
+theorem lagrange_eval_delta {r : ℕ} (a : Fin r → K) (ha : Function.Injective a)
+    (i j : Fin r) :
+    (Lagrange.basis Finset.univ a i).eval (a j)=if i=j then 1 else 0 := by
+  classical
+  by_cases h : i=j
+  · subst j
+    rw [if_pos rfl]
+    exact Lagrange.eval_basis_self ha.injOn (Finset.mem_univ i)
+  · rw [if_neg h]
+    exact Lagrange.eval_basis_of_ne h (Finset.mem_univ j)
+
+theorem spectral_projection_full [FiniteDimensional K V] (T : Module.End K V)
+    {r : ℕ} (a : Fin r → K) : Pending.SpectralProjectionGoal T a := by
+  classical
+  intro ha hm
+  have ht := split_distinct_eigenspaces_span T a ha hm
+  let P : Fin r → Module.End K V := fun i => aeval T (Lagrange.basis Finset.univ a i)
+  have hP (i j : Fin r) (x : V) (hx : T x=a j • x) :
+      P i x=if i=j then x else 0 := by
+    change aeval T (Lagrange.basis Finset.univ a i) x=_
+    rw [eigenvector_polynomial T _ _ _ hx,lagrange_eval_delta a ha]
+    split_ifs <;> simp
+  refine ⟨P,fun i => rfl,?_,?_,?_,?_⟩
+  · intro i
+    have hc : T*P i=a i • P i := by
+      apply linear_map_eq_on_spanning_eigenspaces T a ht
+      intro j x hx
+      change T (P i x)=a i • P i x
+      rw [hP i j x hx]
+      split_ifs with h
+      · simpa [h] using hx
+      · simp
+    apply le_antisymm
+    · rintro y ⟨x,rfl⟩
+      apply Module.End.mem_eigenspace_iff.mpr
+      exact LinearMap.congr_fun hc x
+    · intro x hx
+      exact ⟨x,by simpa using hP i i x (Module.End.mem_eigenspace_iff.mp hx)⟩
+  · intro i j
+    apply linear_map_eq_on_spanning_eigenspaces T a ht
+    intro l x hx
+    change P i (P j x)=(if i=j then P i else 0) x
+    rw [hP j l x hx]
+    by_cases hj : j=l
+    · subst l
+      rw [if_pos rfl,hP i j x hx]
+      by_cases hij : i=j <;> simp [hij,hP i j x hx]
+    · rw [if_neg hj,map_zero]
+      by_cases hij : i=j
+      · subst i
+        simp [hP j l x hx,hj]
+      · simp [hij]
+  · apply linear_map_eq_on_spanning_eigenspaces T a ht
+    intro j x hx
+    rw [LinearMap.sum_apply]
+    change (∑ i,P i x)=x
+    simp_rw [hP _ j x hx]
+    rw [Finset.sum_eq_single j]
+    · simp
+    · intro i _ hi
+      simp [hi]
+    · simp
+  · intro p
+    apply linear_map_eq_on_spanning_eigenspaces T a ht
+    intro j x hx
+    rw [eigenvector_polynomial T p _ _ hx,LinearMap.sum_apply]
+    simp only [LinearMap.smul_apply]
+    simp_rw [hP _ j x hx]
+    rw [Finset.sum_eq_single j]
+    · simp
+    · intro i _ hi
+      simp [hi]
+    · simp
+
+end Primary031
+
+#print axioms coprime_linear_factors
+#print axioms kernel_product_le_iSup
+#print axioms aeval_linear_power
+#print axioms primary_decomposition_full
+#print axioms eigenspace_kernel_shift
+#print axioms split_distinct_eigenspaces_span
+#print axioms diagonalization_criterion_full
+#print axioms linear_map_eq_on_spanning_eigenspaces
+#print axioms lagrange_eval_delta
+#print axioms spectral_projection_full
+
+#eval IO.println "END LIN2-031"
 end Tokuron.LIN2
