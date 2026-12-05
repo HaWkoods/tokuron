@@ -147,3 +147,11 @@
 - LIN2-010 commit `5713c9fa2d5cbce9b3fad41d1e3c072ad2f47741`、blob `00d2b12b606ef51a620a067f98c376f6b2a693d4`。160検査を順序も含め維持し3件追加、163検査。未実行。
 - 項目56: positive_operator_square_root。有限次元の正規直交座標による代数同型と LinearMap.posSemidef_toMatrix_iff を用いて既に成功した正半定値行列の平方根定理を移す。項目59: polar_decomposition_full, polar_bijective_unitary。正平方根と部分等長写像の組の存在・一意性及び全単射の場合のユニタリ性の証明候補。Mathlib の行列平方根定理の利用は原稿内の証明を形式化したことにはならない。
 - Jordan 標準形、複素正規作用素のスペクトル定理、Eckart–Young、その他 Pending の未証明主張は残る。全63項目の逐条対応と原稿証明・依存関係の監査は未完。日本語原稿・公開PDFは未変更。
+
+## LIN2-011 修正・正規作用素の補完
+
+- [LIN2-010 実行記録](../results/LIN2-010.json)：163公理報告、161標準公理のみ、2 sorryAx、1エラー、0警告、終了コード1。positive_operator_square_root の PartialOrder インスタンス不足とその従属宣言 polar_decomposition_full が未成功。polar_bijective_unitary は成功。
+- LIN2-011 commit `0a37145a76768939122df6613f65f61b2040de8a`、blob `f0d831e676a03e6c48e2acaa1ae3f266e56cd732`。163検査を順序も含め維持、4件追加、計167。未実行。
+- 項目56,59：RootCompletion010 に既存の行列平方根と同じ ComplexOrder MatrixOrder スコープを追加。数学的仮定は変更しない。
+- 項目50,52,54：normal_kernel_adjoint、normal_shift_full、normal_eigenvector_adjoint、normal_distinct_eigenvectors_orthogonal を追加。正規作用素と随伴の核の一致、スカラーシフトの正規性、随伴の固有ベクトル、異なる固有値の直交性を示す証明候補。正規作用素の完全な正規直交固有基底の存在は未証明。
+- Jordan 標準形、複素正規スペクトル定理、Eckart–Young、その他の逐条対応は未完。追加証明と修正は実行未確認。日本語原稿・公開PDFは変更しない。
