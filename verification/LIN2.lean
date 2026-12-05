@@ -5,7 +5,7 @@ open scoped BigOperators InnerProductSpace
 
 namespace Tokuron.LIN2
 
--- LIN2-013. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
+-- LIN2-014. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
 -- Library results are not a verification of the printed proofs.
 -- Mathlib's inner product is linear in the second slot; the lecture
 -- uses the reversed convention.
@@ -1911,9 +1911,9 @@ theorem complex_normal_eigenspaces_span {H : Type*}
     change x ∈ (⨆ a : ℂ,Module.End.eigenspace T a)ᗮ at hx
     change T x ∈ (⨆ a : ℂ,Module.End.eigenspace T a)ᗮ
     rw [← Submodule.iInf_orthogonal] at hx ⊢
-    apply Submodule.mem_iInf.mpr
+    rw [Submodule.mem_iInf] at hx ⊢
     intro a
-    exact normal_orthogonal_complement_invariant T h a x (Submodule.mem_iInf.mp hx a)
+    exact normal_orthogonal_complement_invariant T h a x (hx a)
   change U=⊥
   by_cases hn : Nontrivial U
   · let := hn
@@ -2202,5 +2202,5 @@ end NormalSpectralCompletion012
 #print axioms orthonormal_eigenbasis_implies_normal
 #print axioms complex_normal_spectral_full
 
-#eval IO.println "END LIN2-013"
+#eval IO.println "END LIN2-014"
 end Tokuron.LIN2
