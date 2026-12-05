@@ -86,3 +86,26 @@
 - LIN2-004 commit `f6138925c2578e109adae4a1f0bd4640178dd5c5`、blob `4301687e106ff65998481369b3035a0b55d0f641`。検査対象122件を維持。
 - Mathlib の apply_eigenvectorBasis は simp 補題であるため、無制限の simpa が証明項の型を True に簡約していた。LinearMap.comp_apply のみに簡約を限定して対応させる。自己随伴作用素に関する不要な有限次元性仮定2件を omit で除去。
 - 修正版未実行。全63項目の定理文・証明への完全対応は未達で、Jordan 標準形・一般の正規作用素・SVD・極分解・Eckart–Young の存在や最適性等の残存課題を引き続き保持する。原稿・公開PDFは未変更。
+
+## LIN2-004 成功・LIN2-005 統合版
+
+- [LIN2-004 実行記録](../results/LIN2-004.json)：122/122、エラー・警告・sorryAx なし。実行ログの SHA256 を原本から計算。
+- LIN2-005: commit `2f0a7ca1cdfcd461fcac370eb7a89935a7e11a8d`、blob `1e175817eef7bc5bb528e8577a694792c4f7b5b6`。122検査を順序も含め保持し、21証明候補を追加（143宣言、未実行）。別途36個の命題型を #check により型検査する。#check は証明ではない。
+
+| 原稿項目 | 補完する宣言・明示的な証明目標 |
+|---|---|
+| 4,6,7,9,10 | dual_basis_evaluation, dual_transpose_matrix, quotient_dual_natural_range, dual_injectivity_equivalence, dual_surjectivity_equivalence, bidual_evaluation_isomorphism |
+| 12,15,16,20,25,26,29,30,31,33 | Pending.DivisionUniqueGoal, InvariantPolynomialGoal, MinimalPolynomialUniqueGoal, GeometricMultiplicityGoal, FlagEquivalenceGoal, ComplexTriangularizationGoal, DiagonalizationCriterionGoal, SpectralProjectionGoal, MonicGCDGoal, PrimaryDecompositionGoal |
+| 23,32,34 | complex_monic_factorization, coprime_kernel_isCompl_on_top, generalized_eigenspace_kernel |
+| 35–37 | Pending.NilpotentChainBasisGoal, ComplexJordanGoal, JordanPolynomialGoal。鎖基底・Jordan標準形の存在と一意性を命題として明記、証明未完成 |
+| 38,42–47 | Pending.CSFullEqualityGoal, projection_range_kernel, projection_unique_minimizer, projection_basis_formula, riesz_algebraic, adjoint_unique, adjoint_conjugate_linear |
+| 49–55 | Pending.UnitaryCriterionGoal, UnitaryBasisGoal, NormalShiftGoal, GramMatrixGoal, ComplexNormalSpectralGoal, RealSpectralConverseGoal, OrthogonalSpectralSumGoal, PositiveEigenvaluesGoal |
+| 56 | positive_matrix_square_root（行列版、未実行）、Pending.PositiveRootGoal（作用素版との橋渡し未証明） |
+| 57 | FullSVDGoal, singular_right_zero, svd_left_orthonormal_family, svd_full_basis（左右の完全な基底の存在の証明候補、未実行）。ユニタリ行列による表示との対応は別途確認 |
+| 58–60 | Pending.OperatorNormGoal, PolarGoal, PolarUnitaryGoal, PrincipalAxesGoal |
+| 61 | normal_solution_difference, least_squares_unique_minimum_norm（未実行）、Pending.LeastSquaresSVDFormulaGoal |
+| 62–63 | Pending.FrobeniusGoal, FrobeniusNormAxiomsGoal, EckartYoungGoal。基底不変性・最適性・等号を含む命題として明記、証明未完成 |
+
+### 状態の区別
+
+`Pending` は定理文を表す Prop の定義であり、仮定として他の定理を証明するものでも、証明済みの theorem でもない。既存の `#print axioms` はすべて維持。追加の21件は実行ログで確認が必要。35個の Pending 目標のうち LeastSquaresMinNormGoal は証明候補あり、残りは未証明。全63項目の完全証明を達成したとはしない。原稿の厳密な逐条対応（特に双対の自然同型、Rieszの共役線形性、Gram行列・スペクトル射影・SVDの行列表示等）もなお未完。既存のGoogle Drive参照記録は LIN2-001-plan.md に保持。原稿・公開PDFは未変更。
