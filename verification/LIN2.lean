@@ -5,7 +5,7 @@ open scoped BigOperators InnerProductSpace
 
 namespace Tokuron.LIN2
 
--- LIN2-002. Statements based on lectures/LIN2/main.tex.
+-- LIN2-003. Statements based on lectures/LIN2/main.tex.
 -- Library results are not a verification of the printed proofs.
 -- Mathlib's inner product is linear in the second slot; the lecture
 -- uses the reversed convention.
@@ -29,6 +29,7 @@ omit [FiniteDimensional K V] in
 theorem quotient_surjective (U : Submodule K V) :
     Function.Surjective U.mkQ := U.mkQ_surjective
 
+omit [FiniteDimensional K V] [FiniteDimensional K W] in
 theorem quotient_universal (U : Submodule K V) (T : V →ₗ[K] W) :
     U ≤ LinearMap.ker T ↔ ∃! S : V ⧸ U →ₗ[K] W, S.comp U.mkQ = T := by
   constructor
@@ -51,6 +52,7 @@ theorem first_isomorphism (T : V →ₗ[K] W) :
     Nonempty ((V ⧸ LinearMap.ker T) ≃ₗ[K] LinearMap.range T) :=
   ⟨T.quotKerEquivRange⟩
 
+omit [FiniteDimensional K V] in
 theorem dual_dimension : Module.finrank K (Module.Dual K V) = Module.finrank K V :=
   Subspace.dual_finrank_eq
 
@@ -73,6 +75,7 @@ theorem annihilator_dimension (U : Submodule K V) :
   have h := Subspace.finrank_add_finrank_dualAnnihilator_eq U
   omega
 
+omit [FiniteDimensional K V] in
 theorem double_annihilator (U : Submodule K V) :
     U.dualAnnihilator.dualCoannihilator = U :=
   Subspace.dualAnnihilator_dualCoannihilator_eq
@@ -82,6 +85,7 @@ theorem quotient_dual (U : Submodule K V) :
   classical
   exact ⟨(Basis.ofVectorSpace K (V ⧸ U)).toDualEquiv.symm.trans (Subspace.quotEquivAnnihilator U)⟩
 
+omit [FiniteDimensional K V] [FiniteDimensional K W] in
 theorem dual_kernel (T : V →ₗ[K] W) :
     LinearMap.ker T.dualMap = (LinearMap.range T).dualAnnihilator :=
   LinearMap.ker_dualMap_eq_dualAnnihilator_range T
@@ -131,6 +135,7 @@ theorem polynomial_evaluation_commutes (T : Module.End K V) (p q : K[X]) :
     aeval T p * aeval T q = aeval T q * aeval T p := by
   rw [← map_mul,← map_mul,mul_comm p q]
 
+omit [FiniteDimensional K V] in
 theorem polynomial_kernel_invariant (T : Module.End K V) (p : K[X])
     (v : V) (h : aeval T p v = 0) : aeval T p (T v) = 0 := by
   have hc := polynomial_evaluation_commutes T p X
@@ -200,6 +205,7 @@ theorem coprime_kernel_decomposition (T : Module.End K V)
   · have he := congrArg (fun r : K[X] => aeval T r v) hab
     simpa [map_add,add_comm] using he.symm
 
+omit [FiniteDimensional K V] in
 theorem coprime_kernel_disjoint (T : Module.End K V)
     (p q a b : K[X]) (hab : a*p+b*q=1) (v : V)
     (hp : aeval T p v = 0) (hq : aeval T q v = 0) : v = 0 := by
@@ -287,12 +293,7 @@ theorem diagonal_singular_square {n : Type*} [Fintype n] [DecidableEq n]
     (σ : n → ℝ) :
     (Matrix.diagonal σ).transpose * Matrix.diagonal σ =
       Matrix.diagonal (fun i => σ i^2) := by
-  have ht : (Matrix.diagonal σ).transpose = Matrix.diagonal σ := by
-    ext i j
-    by_cases h : i = j
-    · subst j; simp
-    · simp [Matrix.transpose_apply,Matrix.diagonal_apply_ne h,Matrix.diagonal_apply_ne h.symm]
-  rw [ht,Matrix.diagonal_mul_diagonal]
+  rw [Matrix.diagonal_transpose,Matrix.diagonal_mul_diagonal]
   congr
   funext i
   ring
@@ -357,7 +358,7 @@ theorem polynomial_ring_laws (p q r : K[X]) :
 theorem polynomial_division (p q : K[X]) (hq : q ≠ 0) :
     ∃ a b : K[X], p = a*q+b ∧ (b=0 ∨ b.degree < q.degree) := by
   refine ⟨p/q,p%q,?_,?_⟩
-  · exact (EuclideanDomain.div_add_mod p q).symm
+  · simpa [mul_comm] using (EuclideanDomain.div_add_mod p q).symm
   · by_cases h : p%q=0
     · exact Or.inl h
     · exact Or.inr (Polynomial.degree_mod_lt p hq)
@@ -385,10 +386,10 @@ theorem eigenvalue_minpoly_root (T : Module.End K V) (a : K) (v : V)
   rw [minpoly.aeval, LinearMap.zero_apply] at he
   exact (smul_eq_zero.mp he.symm).resolve_right hv
 
-theorem bezout_gcd (p q : K[X]) :
+theorem bezout_gcd (p q : K[X]) [DecidableEq K[X]] :
     ∃ a b : K[X], a*p+b*q = EuclideanDomain.gcd p q := by
   exact ⟨EuclideanDomain.gcdA p q,EuclideanDomain.gcdB p q,
-    (EuclideanDomain.gcd_eq_gcd_ab p q).symm⟩
+    by simpa [mul_comm] using (EuclideanDomain.gcd_eq_gcd_ab p q).symm⟩
 
 theorem coprime_kernel_sup (T : Module.End K V) (p q : K[X])
     (h : IsCoprime p q) :
@@ -451,13 +452,14 @@ theorem diagonal_charpoly (d : n → K) :
 -- An invariant flag is expressed using coordinate initial spans.
 theorem upper_triangular_coordinate {n0 : ℕ} (A : Matrix (Fin n0) (Fin n0) K)
     (h : ∀ i j, j < i → A i j = 0) :
-    ∀ j : Fin n0, ∀ i : Fin n0, j < i → (A *ᵥ (Pi.single j 1)) i = 0 := by
+    ∀ j : Fin n0, ∀ i : Fin n0, j < i → (Matrix.mulVec A (Pi.single j 1)) i = 0 := by
   intro j i hij
-  simpa [Matrix.mulVec, dotProduct] using h i j hij
+  rw [Matrix.mulVec_single_one]
+  exact h i j hij
 
 theorem gram_adjoint_equation (G H B : Matrix n n K)
     (hG : IsUnit G) (h : G*B=H) : B=G⁻¹*H := by
-  rw [← h,← mul_assoc,Matrix.nonsing_inv_mul G hG,one_mul]
+  rw [← h,← mul_assoc,Matrix.nonsing_inv_mul G (Matrix.isUnit_iff_isUnit_det.mp hG),one_mul]
 
 end MatrixChecks
 
@@ -520,15 +522,18 @@ variable {𝕜 E F G : Type*} [RCLike 𝕜]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 F]
   [NormedAddCommGroup G] [InnerProductSpace 𝕜 G] [FiniteDimensional 𝕜 G]
 
+omit [FiniteDimensional 𝕜 E] in
 theorem pythagoras (x y : E) (h : inner 𝕜 x y=0) :
-    ‖x+y‖^2=‖x‖^2+‖y‖^2 :=
-  norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero x y h
+    ‖x+y‖^2=‖x‖^2+‖y‖^2 := by
+  simpa only [pow_two] using norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero x y h
 
+omit [FiniteDimensional 𝕜 E] in
 theorem gram_schmidt_orthonormal {n : ℕ} (v : Fin n → E)
     (h : LinearIndependent 𝕜 v) :
     Orthonormal 𝕜 (InnerProductSpace.gramSchmidtNormed 𝕜 v) :=
   InnerProductSpace.gramSchmidtNormed_orthonormal h
 
+omit [FiniteDimensional 𝕜 E] in
 theorem gram_schmidt_prefix_span {n : ℕ} (v : Fin n → E) (j : Fin n) :
     Submodule.span 𝕜 (InnerProductSpace.gramSchmidt 𝕜 v '' Set.Iic j) =
       Submodule.span 𝕜 (v '' Set.Iic j) :=
@@ -539,10 +544,12 @@ theorem orthonormal_basis_exists :
   obtain ⟨s,b,_⟩ := exists_orthonormalBasis (𝕜 := 𝕜) (E := E)
   exact ⟨s,⟨b⟩⟩
 
+omit [FiniteDimensional 𝕜 E] in
 theorem orthonormal_expansion {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι 𝕜 E) (x : E) :
     (∑ i, inner 𝕜 (b i) x • b i)=x := b.sum_repr' x
 
+omit [FiniteDimensional 𝕜 E] in
 theorem parseval {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι 𝕜 E) (x : E) :
     (∑ i, ‖inner 𝕜 (b i) x‖^2)=‖x‖^2 := b.sum_sq_norm_inner_right x
 
@@ -564,7 +571,7 @@ theorem projection_best (U : Submodule 𝕜 E) (x : E) :
 
 theorem riesz_representation_continuous (f : StrongDual 𝕜 E) :
     ∃! y : E, ∀ x : E, f x=inner 𝕜 y x := by
-  letI := FiniteDimensional.completeSpace 𝕜 E
+  let := FiniteDimensional.completeSpace 𝕜 E
   refine ⟨(InnerProductSpace.toDual 𝕜 E).symm f,?_,?_⟩
   · intro x
     exact (InnerProductSpace.toDual_symm_apply).symm
@@ -585,10 +592,10 @@ theorem gram_positive (T : E →ₗ[𝕜] F) :
     (T.adjoint.comp T).IsPositive := T.isPositive_adjoint_comp_self
 
 theorem selfadjoint_eigenvalues_real (T : E →ₗ[𝕜] E) (h : T.IsSymmetric)
-    (a : 𝕜) (ha : T.HasEigenvalue a) : star a=a := h.conj_eigenvalue_eq_self ha
+    (a : 𝕜) (ha : Module.End.HasEigenvalue T a) : star a=a := h.conj_eigenvalue_eq_self ha
 
 theorem selfadjoint_eigenspaces_orthogonal (T : E →ₗ[𝕜] E) (h : T.IsSymmetric) :
-    OrthogonalFamily 𝕜 (fun a => T.eigenspace a) (fun a => (T.eigenspace a).subtypeₗᵢ) :=
+    OrthogonalFamily 𝕜 (fun a => Module.End.eigenspace T a) (fun a => (Module.End.eigenspace T a).subtypeₗᵢ) :=
   h.orthogonalFamily_eigenspaces
 
 theorem positive_eigenvalues (T : E →ₗ[𝕜] E) (h : T.IsPositive)
@@ -611,17 +618,16 @@ theorem singular_values_gram (T : E →ₗ[𝕜] F) (i : Fin (Module.finrank �
 
 theorem svd_right_basis (T : E →ₗ[𝕜] F) :
     ∃ b : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E,
-      ∀ i, T.adjoint (T (b i)) = ((T.singularValues i)^2 : ℝ) • b i := by
+      ∀ i, T.adjoint (T (b i)) = (((T.singularValues i)^2 : ℝ) : 𝕜) • b i := by
   refine ⟨T.isSymmetric_adjoint_comp_self.eigenvectorBasis rfl,?_⟩
   intro i
   rw [T.sq_singularValues_fin rfl i]
   simpa using T.isSymmetric_adjoint_comp_self.apply_eigenvectorBasis rfl i
 
 -- Normal equations in the continuous-linear-map formulation.
-theorem normal_equation_iff (T : E →L[𝕜] F) (b : F) (x : E) :
+omit [FiniteDimensional 𝕜 E] [FiniteDimensional 𝕜 F] in
+theorem normal_equation_iff [CompleteSpace E] [CompleteSpace F] (T : E →L[𝕜] F) (b : F) (x : E) :
     (‖b-T x‖ = ⨅ z : T.range, ‖b-z‖) ↔ T.adjoint (T x)=T.adjoint b := by
-  letI := FiniteDimensional.completeSpace 𝕜 E
-  letI := FiniteDimensional.completeSpace 𝕜 F
   rw [T.norm_eq_iInf_range_iff_adjoint_apply_eq_zero, map_sub, sub_eq_zero, eq_comm]
 
 theorem normal_equation_exists (T : E →ₗ[𝕜] F) (b : F) :
@@ -668,7 +674,7 @@ theorem diagonal_operator_bound {n : Type*} [Fintype n]
 
 theorem principal_axis_diagonal {n : Type*} [Fintype n] [DecidableEq n]
     (d x : n → ℝ) :
-    dotProduct x (Matrix.diagonal d *ᵥ x)=∑ i,d i*(x i)^2 := by
+    dotProduct x (Matrix.mulVec (Matrix.diagonal d) x)=∑ i,d i*(x i)^2 := by
   simp only [Matrix.mulVec_diagonal,dotProduct]
   apply Finset.sum_congr rfl
   intro i _
@@ -683,7 +689,7 @@ theorem frobenius_diagonal {n : Type*} [Fintype n] [DecidableEq n]
   rw [Finset.sum_eq_single i]
   · simp
   · intro j _ h
-    simp [Matrix.diagonal_apply_ne h.symm]
+    simp [Matrix.diagonal_apply_ne d h.symm]
   · simp
 
 -- Lower bound once a unit vector in the intersection with ker B is found.
@@ -704,7 +710,7 @@ section MoreCoverage
 theorem complex_polynomial_minimum (p : ℂ[X]) (h : 0 < p.degree) :
     ∃ z : ℂ, ∀ w : ℂ, ‖p.eval z‖ ≤ ‖p.eval w‖ := by
   obtain ⟨z,hz⟩ := complex_polynomial_root p h
-  exact ⟨z,fun w => by simpa [Polynomial.IsRoot.def.mp hz] using norm_nonneg (p.eval w)⟩
+  exact ⟨z,fun w => by simp [Polynomial.IsRoot.def.mp hz]⟩
 
 theorem complex_polynomial_splits (p : ℂ[X]) : p.Splits :=
   IsAlgClosed.splits p
@@ -735,10 +741,12 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
   [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 F]
 
+omit [FiniteDimensional 𝕜 E] in
 theorem cauchy_schwarz_equality (x y : E) (hx : x ≠ 0) (hy : y ≠ 0) :
     ‖inner 𝕜 x y‖=‖x‖*‖y‖ ↔ ∃ a : 𝕜, a ≠ 0 ∧ y=a • x :=
   norm_inner_eq_norm_iff hx hy
 
+omit [FiniteDimensional 𝕜 E] in
 theorem gram_schmidt_normalized_prefix {n : ℕ} (v : Fin n → E) (j : Fin n) :
     Submodule.span 𝕜 (InnerProductSpace.gramSchmidtNormed 𝕜 v '' Set.Iic j) =
       Submodule.span 𝕜 (v '' Set.Iic j) := by
@@ -751,14 +759,17 @@ theorem adjoint_matrix {ι κ : Type*} [Fintype ι] [Fintype κ]
       (LinearMap.toMatrix b.toBasis c.toBasis T).conjTranspose :=
   LinearMap.toMatrix_adjoint b c T
 
+omit [FiniteDimensional 𝕜 E] in
 theorem normal_norm [CompleteSpace E] (T : E →L[𝕜] E) (h : IsStarNormal T) :
     ∀ x, ‖T x‖=‖T.adjoint x‖ :=
   ContinuousLinearMap.isStarNormal_iff_norm_eq_adjoint.mp h
 
+omit [FiniteDimensional 𝕜 E] [FiniteDimensional 𝕜 F] in
 theorem isometry_adjoint [CompleteSpace E] [CompleteSpace F] (T : E →L[𝕜] F) :
     Isometry T ↔ T.adjoint.comp T=1 :=
   ContinuousLinearMap.isometry_iff_adjoint_comp_self T
 
+omit [FiniteDimensional 𝕜 E] [FiniteDimensional 𝕜 F] in
 theorem normal_equation_minimizers [CompleteSpace E] [CompleteSpace F]
     (T : E →L[𝕜] F) (b : F) (x : E) :
     (∀ z : E, ‖b-T x‖ ≤ ‖b-T z‖) ↔ T.adjoint (T x)=T.adjoint b := by
@@ -772,7 +783,7 @@ theorem singular_left_vector_norm_real {E F : Type*}
     (he : T.adjoint (T v)=s^2 • v) : ‖s⁻¹ • T v‖=1 := by
   have h : inner ℝ (T v) (T v)=s^2 := by
     rw [← LinearMap.adjoint_inner_right,he,inner_smul_right]
-    simp [real_inner_self_eq_norm_sq,hv]
+    simp [hv]
   have hsq : ‖T v‖^2=s^2 := by simpa [real_inner_self_eq_norm_sq] using h
   have hn : ‖T v‖=s := by nlinarith [norm_nonneg (T v)]
   rw [norm_smul,hn,Real.norm_eq_abs,abs_of_pos (inv_pos.mpr hs),inv_mul_cancel₀ hs.ne']
@@ -781,17 +792,27 @@ end FurtherInner
 
 section RankApproximation
 -- The finite scalar inequality used in the Frobenius estimate.
+theorem count_initial_segment {n k : ℕ} :
+    (∑ i : Fin n, if i.val < k then (1:ℝ) else 0) = (min n k : ℝ) := by
+  by_cases hk : k ≤ n
+  · rw [min_eq_right hk, Finset.sum_ite]
+    simp only [Finset.sum_const_zero, add_zero, Finset.sum_const, nsmul_eq_mul, mul_one]
+    exact_mod_cast ((Fintype.card_subtype (fun i : Fin n => i.val < k)).symm.trans
+      (Fintype.card_fin_lt_of_le hk))
+  · have h : ∀ i : Fin n, i.val < k := fun i => lt_of_lt_of_le i.isLt (Nat.le_of_not_ge hk)
+    simp [h,min_eq_left (Nat.le_of_not_ge hk)]
+
+set_option maxHeartbeats 2000000 in
 theorem weighted_tail_bound {n : ℕ} (a w : Fin n → ℝ) (k : ℕ)
     (c : ℝ) (hc : 0 ≤ c) (hw : ∀ i, 0 ≤ w i ∧ w i ≤ 1)
     (ha : ∀ i, if i.val < k then c ≤ a i else a i ≤ c)
     (hs : ∑ i,w i ≤ k) :
     ∑ i,a i*w i ≤ ∑ i,(if i.val < k then a i else 0) := by
   classical
-  have hk : (∑ i : Fin n, if i.val < k then (1:ℝ) else 0) = min n k := by
-    exact?
+  have hk := count_initial_segment (n := n) (k := k)
   have hk' : ∑ i,w i ≤ ∑ i : Fin n, if i.val < k then (1:ℝ) else 0 := by
     rw [hk]
-    push_cast
+    rw [Nat.cast_min]
     apply le_min hs
     calc
       ∑ i,w i ≤ ∑ _i : Fin n,(1:ℝ) := Finset.sum_le_sum fun i _ => (hw i).2
@@ -801,8 +822,10 @@ theorem weighted_tail_bound {n : ℕ} (a w : Fin n → ℝ) (k : ℕ)
     intro i
     specialize ha i
     split_ifs at ha ⊢ with hi
-    · nlinarith [mul_nonneg (sub_nonneg.mpr ha) (sub_nonneg.mpr (hw i).2)]
-    · nlinarith [mul_nonneg (sub_nonneg.mpr ha) (hw i).1]
+    · have hh := mul_nonneg (sub_nonneg.mpr ha) (sub_nonneg.mpr (hw i).2)
+      linarith only [show a i*w i ≤ a i+c*(w i-1) by nlinarith only [hh]]
+    · have hh := mul_nonneg (sub_nonneg.mpr ha) (hw i).1
+      nlinarith only [hh]
   calc
     ∑ i,a i*w i ≤ ∑ i,((if i.val < k then a i else 0)+c*(w i-(if i.val < k then 1 else 0))) :=
       Finset.sum_le_sum fun i _ => hpoint i
@@ -936,5 +959,7 @@ end RankApproximation
 #print axioms singular_left_vector_norm_real
 #print axioms weighted_tail_bound
 
-#eval IO.println "END LIN2-002"
+#print axioms count_initial_segment
+
+#eval IO.println "END LIN2-003"
 end Tokuron.LIN2
