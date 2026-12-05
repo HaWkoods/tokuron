@@ -1699,5 +1699,218 @@ end MoreExamples
 #print axioms w7_5
 #print axioms q15_9
 #print axioms q4_10
+section RemainingConcreteExamples
+open scoped NNReal
+-- TOP-W-1.6: the supremum metric of continuous functions on the closed unit interval.
+theorem w1_6 (f g h : ContinuousMap (Set.Icc (0 : ℝ) 1) ℝ) :
+    dist f g = (⨆ x, |f x - g x|) ∧
+    (dist f g = 0 ↔ f = g) ∧ dist f g = dist g f ∧
+    dist f h ≤ dist f g + dist g h := by
+  refine ⟨?_, dist_eq_zero, dist_comm _ _, dist_triangle _ _ _⟩
+  rw [ContinuousMap.dist_eq_iSup]
+  simp only [Real.dist_eq]
+
+-- TOP-E-1.7: in orthonormal coordinates finite-dimensional linear maps
+-- are matrices. The scoped metric is the Frobenius metric (real or complex).
+open scoped Matrix.Norms.Frobenius in
+theorem e1_7 {𝕜 : Type*} [RCLike 𝕜] (m n : ℕ)
+    (S T U : Matrix (Fin m) (Fin n) 𝕜) :
+    dist S T = ‖S - T‖ ∧ (dist S T = 0 ↔ S = T) ∧
+    dist S T = dist T S ∧ dist S U ≤ dist S T + dist T U :=
+  ⟨dist_eq_norm _ _, dist_eq_zero, dist_comm _ _, dist_triangle _ _ _⟩
+
+-- TOP-W-2.7: complements of the four specified open sets, on Fin 3.
+theorem w2_7 (F : Set (Fin 3)) :
+    (Fᶜ = ∅ ∨ Fᶜ = {0} ∨ Fᶜ = {0, 1} ∨ Fᶜ = univ) ↔
+    (F = univ ∨ F = {1, 2} ∨ F = {2} ∨ F = ∅) := by
+  classical
+  have h₁ : ({0} : Set (Fin 3))ᶜ = {1, 2} := by
+    ext x; fin_cases x <;> decide
+  have h₂ : ({0, 1} : Set (Fin 3))ᶜ = {2} := by
+    ext x; fin_cases x <;> decide
+  constructor
+  · rintro (h | h | h | h)
+    · exact Or.inl (by simpa using congrArg Set.compl h)
+    · exact Or.inr (Or.inl (by simpa [h₁] using congrArg Set.compl h))
+    · exact Or.inr (Or.inr (Or.inl (by simpa [h₂] using congrArg Set.compl h)))
+    · exact Or.inr (Or.inr (Or.inr (by simpa using congrArg Set.compl h)))
+  · rintro (rfl | rfl | rfl | rfl)
+    · simp
+    · right; left; rw [← h₁, compl_compl]
+    · right; right; left; rw [← h₂, compl_compl]
+    · simp
+
+-- TOP-W-3.6: the two families of open rays are the usual subbasis.
+theorem w3_6 :
+    (inferInstance : TopologicalSpace ℝ) =
+      generateFrom {U : Set ℝ | ∃ a : ℝ, U = Ioi a ∨ U = Iio a} :=
+  OrderTopology.topology_eq_generate_intervals
+
+-- TOP-Q-3.8: construct the precise half-open interval topology, without
+-- depending on the separate Counterexamples library.
+def sorgenfreyBasis : Set (Set ℝ) :=
+  {U | ∃ a b : ℝ, a < b ∧ U = Ico a b}
+def sorgenfreyTopology : TopologicalSpace ℝ :=
+  generateFrom sorgenfreyBasis
+
+theorem q3_8a : @IsTopologicalBasis ℝ sorgenfreyTopology sorgenfreyBasis := by
+  refine ⟨?_, ?_, rfl⟩
+  · rintro U ⟨a,b,hab,rfl⟩ V ⟨c,d,hcd,rfl⟩ x hx
+    have hxab : x ∈ Ico a b := hx.1
+    have hxcd : x ∈ Ico c d := hx.2
+    have he : x < min b d := lt_min hxab.2 hxcd.2
+    refine ⟨Ico x (min b d), ⟨x,min b d,he,rfl⟩, ⟨le_rfl,he⟩, ?_⟩
+    intro y hy
+    exact ⟨⟨hxab.1.trans hy.1, hy.2.trans_le (min_le_left _ _)⟩,
+      ⟨hxcd.1.trans hy.1, hy.2.trans_le (min_le_right _ _)⟩⟩
+  · apply Set.eq_univ_of_forall
+    intro x
+    exact Set.mem_sUnion.mpr ⟨Ico x (x+1), ⟨x,x+1,by linarith,rfl⟩,
+      ⟨le_rfl,by linarith⟩⟩
+
+theorem q3_8b : d2_5 (inferInstance : TopologicalSpace ℝ) sorgenfreyTopology := by
+  intro U ho
+  have hb := @IsTopologicalBasis.isOpen_iff ℝ sorgenfreyTopology U sorgenfreyBasis q3_8a
+  apply hb.mpr
+  intro x hx
+  obtain ⟨r,hr,hs⟩ := Metric.isOpen_iff.mp ho x hx
+  refine ⟨Ico x (x+r), ⟨x,x+r,by linarith,rfl⟩, ⟨le_rfl,by linarith⟩, ?_⟩
+  intro y hy
+  apply hs
+  change dist y x < r
+  rw [Real.dist_eq, abs_of_nonneg (sub_nonneg.mpr hy.1)]
+  linarith [hy.2]
+
+theorem q3_8c : ¬ d2_5 sorgenfreyTopology (inferInstance : TopologicalSpace ℝ) := by
+  intro h
+  have ho : sorgenfreyTopology.IsOpen (Ico (0 : ℝ) 1) :=
+    GenerateOpen.basic _ ⟨0,1,by norm_num,rfl⟩
+  have ho' := h _ ho
+  obtain ⟨r,hr,hs⟩ := Metric.isOpen_iff.mp ho' 0 (by norm_num)
+  have hm : -r/2 ∈ Metric.ball (0 : ℝ) r := by
+    change dist (-r/2) 0 < r
+    rw [Real.dist_eq, sub_zero, abs_of_nonpos (by linarith)]
+    linarith
+  have hn : (0 : ℝ) ≤ -r/2 := (hs hm).1
+  linarith
+
+-- TOP-Q-5.9: express both metric-open families directly in terms of
+-- the distance functions. This proves equality of the induced topologies.
+def openByDist {X : Type*} (d : X → X → ℝ) (U : Set X) : Prop :=
+  ∀ x ∈ U, ∃ r > 0, ∀ y, d x y < r → y ∈ U
+theorem q5_9 {X : Type*} (d₁ d₂ : X → X → ℝ) (c C : ℝ)
+    (hc : 0 < c) (hC : 0 < C)
+    (h : ∀ x y, c * d₁ x y ≤ d₂ x y ∧ d₂ x y ≤ C * d₁ x y)
+    (U : Set X) : openByDist d₁ U ↔ openByDist d₂ U := by
+  constructor
+  · intro ho x hx
+    obtain ⟨r,hr,hs⟩ := ho x hx
+    refine ⟨c*r,mul_pos hc hr,?_⟩
+    intro y hy
+    apply hs
+    exact (mul_lt_mul_left hc).mp ((h x y).1.trans_lt hy)
+  · intro ho x hx
+    obtain ⟨r,hr,hs⟩ := ho x hx
+    refine ⟨r/C,div_pos hr hC,?_⟩
+    intro y hy
+    apply hs
+    have hh : C * d₁ x y < r := by
+      rw [mul_comm]
+      exact (lt_div_iff₀ hC).mp hy
+    exact (h x y).2.trans_lt hh
+
+-- TOP-Q-3.9: a positive scalar multiple gives the same open families.
+theorem q3_9 {X : Type*} (d : X → X → ℝ) (c : ℝ) (hc : 0 < c)
+    (U : Set X) : openByDist d U ↔ openByDist (fun x y => c * d x y) U :=
+  q5_9 d _ c c hc hc (fun _ _ => ⟨le_rfl,le_rfl⟩) U
+
+-- TOP-W-5.7: first claim (the interval homeomorphism). The discrete
+-- identity example is treated separately below.
+theorem w5_7a : Nonempty (Set.Ioo (-1 : ℝ) 1 ≃ₜ ℝ) :=
+  ⟨(orderIsoIooNegOneOne ℝ).toHomeomorph.symm⟩
+theorem w5_7b : @Continuous ℝ ℝ ⊥ inferInstance id ∧
+    ¬ @Continuous ℝ ℝ inferInstance ⊥ id := by
+  refine ⟨continuous_def.mpr (fun _ _ => trivial), ?_⟩
+  intro hc
+  have ho : IsOpen ({0} : Set ℝ) := hc.isOpen_preimage _ (by trivial)
+  obtain ⟨r,hr,hs⟩ := Metric.isOpen_iff.mp ho 0 (by simp)
+  have hm : r/2 ∈ Metric.ball (0 : ℝ) r := by
+    change dist (r/2) 0 < r
+    rw [Real.dist_eq,sub_zero,abs_of_nonneg (by linarith)]
+    linarith
+  have he : r/2 = 0 := hs hm
+  linarith
+
+-- TOP-W-8.4: R / Z in Mathlib is AddCircle 1; Circle is the complex
+-- unit circle, identified with the planar unit circle in coordinates.
+theorem w8_4 : ∃ H : AddCircle (1 : ℝ) ≃ₜ Circle,
+    ∀ t : ℝ, H (t : AddCircle (1 : ℝ)) = Circle.exp (2 * Real.pi * t) := by
+  refine ⟨AddCircle.homeomorphCircle (by norm_num), ?_⟩
+  intro t
+  rw [AddCircle.homeomorphCircle_apply, AddCircle.toCircle_apply_mk]
+  norm_num
+
+-- TOP-W-15.3: existence and uniqueness of the fixed point in [0,1].
+theorem w15_3 : ∃! x : ℝ, x ∈ Icc (0 : ℝ) 1 ∧ Real.cos x = x := by
+  let f : ℝ → ℝ := fun x => Real.cos x - x
+  have hf : Continuous f := Real.continuous_cos.sub continuous_id
+  have hzero : (0 : ℝ) ∈ Icc (f 1) (f 0) := by
+    constructor
+    · dsimp [f]; linarith [Real.cos_le_one 1]
+    · norm_num [f]
+  obtain ⟨x,hx,he⟩ := intermediate_value_Icc' (by norm_num : (0 : ℝ) ≤ 1) hf.continuousOn hzero
+  have hxfix : Real.cos x = x := by dsimp [f] at he; linarith
+  refine ⟨x,⟨hx,hxfix⟩,?_⟩
+  intro y hy
+  rcases lt_trichotomy y x with h | h | h
+  · have hh := Real.cos_lt_cos_of_nonneg_of_le_pi hy.1.1
+        (by linarith [hx.2,Real.pi_gt_three]) h
+    linarith [hy.2,hxfix]
+  · exact h
+  · have hh := Real.cos_lt_cos_of_nonneg_of_le_pi hx.1
+        (by linarith [hy.1.2,Real.pi_gt_three]) h
+    linarith [hy.2,hxfix]
+
+-- TOP-W-15.7: Baire argument. No isolated points means no open singleton.
+theorem w15_7 {X : Type*} [MetricSpace X] [CompleteSpace X] [Nonempty X]
+    (h : ∀ x : X, ¬ IsOpen ({x} : Set X)) : ¬ Countable X := by
+  intro hc
+  letI := hc
+  obtain ⟨s,hs⟩ := exists_surjective_nat X
+  let F : ℕ → Set X := fun n => {s n}
+  have hcover : (⋃ n, F n) = univ := by
+    apply Set.eq_univ_of_forall
+    intro x
+    obtain ⟨n,rfl⟩ := hs x
+    exact Set.mem_iUnion.mpr ⟨n,by simp [F]⟩
+  obtain ⟨n,hn⟩ := c15_6 F (fun _ => isClosed_singleton) hcover
+  obtain ⟨x,hx⟩ := hn
+  have hxs : x = s n := interior_subset hx
+  have he : interior (F n) = F n := by
+    apply Subset.antisymm interior_subset
+    intro y hy
+    have hy' : y = s n := hy
+    simpa [hy',hxs] using hx
+  exact h (s n) (by rw [← he]; exact isOpen_interior)
+
+end RemainingConcreteExamples
+
+#print axioms w1_6
+#print axioms e1_7
+#print axioms w2_7
+#print axioms w3_6
+#print axioms sorgenfreyBasis
+#print axioms sorgenfreyTopology
+#print axioms q3_8a
+#print axioms q3_8b
+#print axioms q3_8c
+#print axioms openByDist
+#print axioms q5_9
+#print axioms q3_9
+#print axioms w5_7a
+#print axioms w5_7b
+#print axioms w8_4
+#print axioms w15_3
+#print axioms w15_7
 end
 end Tokuron.TOP
