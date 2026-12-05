@@ -124,3 +124,11 @@
 - LIN2-007 commit `e1d180abd259caf25ec7f05576e9831e7656fd98`、blob `b920aacb53a737f40ba855e7f414abe1349323d0`。150検査を維持し4件追加（154宣言、未実行）。正行列の平方根の一意性で pow_two による積表示を明示。
 - 項目12: polynomial_division_unique_full。項目49: unitary_criterion_full。項目58: singular_weighted_norm, operator_norm_max_singular。証明候補であり実行成功を未確認。
 - Jordan標準形、一般の複素正規スペクトル定理、作用素の正平方根への橋渡し、極分解、Eckart–Young、その他の Pending 目標の未完了部分は引き続き残る。原稿の証明・依存関係の監査未完。原稿・公開PDFは変更しない。
+
+## LIN2-008 修正と補完
+
+- [LIN2-007 実行記録](../results/LIN2-007.json)：154公理報告（重複なし）、152標準公理のみ、2 sorryAx、5エラー、11警告、終了コード1。正行列の平方根の存在・一意性、多項式除法の一意性、ユニタリ作用素の判定は正常。失敗は singular_weighted_norm とそれに依存する operator_norm_max_singular。
+- LIN2-008 commit `1ede248994b6021addd66f36bb6dc44929dd42cc`、blob `bd4499042d784f13c394f0035f29dbf52ae0f7d8`。既存154検査の順序を保持し3宣言を追加、計157。36の命題型検査も保持。未実行。
+- 特異値を含む有限和の添字 Fin (finrank 𝕜 E) を明示し、RCLike.ofReal_pow、ofReal_mul によるスカラー変換を明示。haveI に関する警告を修正。派生する未実行 tactic 警告の解消は次回ログで確認する。
+- 項目55: symmetric_quadratic_form, positive_eigenvalues_equivalence（正作用素・正定値の固有値判定）。項目59: polar_unitary_full（全空間で等長であることを仮定したユニタリ性。極分解の存在・一意性の証明ではない）。追加証明は未実行。
+- Jordan 標準形、複素正規作用素一般のスペクトル定理、極分解、Eckart–Young 等は未完。正行列の平方根の成功と作用素版への橋渡しも区別する。原稿・公開PDFは未変更。
