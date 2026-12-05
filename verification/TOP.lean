@@ -1314,5 +1314,298 @@ end CompactFinalSupplement
 #print axioms d13_3b
 #print axioms t10_6c
 #print axioms t11_6b
+section FurtherCoreCoverage
+variable {X : Type u} [TopologicalSpace X]
+-- TOP-D-9.3: converse to the countable basis characterization.
+theorem d9_3c (B : Set (Set X)) (hc : B.Countable) (hb : IsTopologicalBasis B) :
+    SecondCountableTopology X :=
+  ⟨⟨B, hc, hb.eq_generateFrom⟩⟩
+theorem d9_3d (A : Set X) (hc : A.Countable) (hd : Dense A) :
+    SeparableSpace X := ⟨⟨A, hc, hd⟩⟩
+
+-- TOP-D-9.1: convergence in the original eventual membership formulation.
+theorem d9_1a (s : ℕ → X) (x : X) :
+    d9_1 s x ↔ ∀ U ∈ 𝓝 x, ∃ N : ℕ, ∀ n ≥ N, s n ∈ U := by
+  constructor
+  · intro h U hU
+    exact eventually_atTop.mp (h.eventually hU)
+  · intro h
+    intro U hU
+    exact eventually_atTop.mpr (h U hU)
+
+-- TOP-P-2.2: construction of topology from a family of closed sets.
+def p2_2d (C : Set (Set X)) (he : ∅ ∈ C) (hu : univ ∈ C)
+    (hi : ∀ D : Set (Set X), D ⊆ C → ⋂₀ D ∈ C)
+    (hj : ∀ A ∈ C, ∀ B ∈ C, A ∪ B ∈ C) : TopologicalSpace X where
+  IsOpen U := Uᶜ ∈ C
+  isOpen_univ := by simpa using he
+  isOpen_inter := by
+    intro A B hA hB
+    rw [Set.compl_inter]
+    exact hj _ hA _ hB
+  isOpen_sUnion := by
+    intro S hS
+    rw [Set.compl_sUnion]
+    apply hi
+    rintro A ⟨B, hB, rfl⟩
+    exact hS B hB
+
+-- TOP-D-14.1: separation formulation includes the empty space.
+theorem d14_1 (h : PreconnectedSpace X) (U V : Set X)
+    (hu : IsOpen U) (hv : IsOpen V) (hc : U ∪ V = univ)
+    (hd : Disjoint U V) : U = ∅ ∨ V = ∅ := by
+  letI := h
+  by_contra hn
+  push_neg at hn
+  have hne := nonempty_inter hu hv hc (Set.nonempty_iff_ne_empty.mpr hn.1)
+    (Set.nonempty_iff_ne_empty.mpr hn.2)
+  obtain ⟨x, hxU, hxV⟩ := hne
+  exact Set.disjoint_left.mp hd hxU hxV
+end FurtherCoreCoverage
+
+section ExamplesMetric
+variable {X : Type u} {Y : Type v} [MetricSpace X] [MetricSpace Y]
+-- TOP-E-1.2: Euclidean distance.
+theorem e1_2a (n : ℕ) (x y : EuclideanSpace ℝ (Fin n)) :
+    dist x y = ‖x - y‖ := dist_eq_norm _ _
+-- TOP-E-1.2: discrete distance satisfies every distance axiom.
+noncomputable def discreteDist {A : Type*} (x y : A) : ℝ := by
+  classical
+  exact if x = y then 0 else 1
+theorem e1_2b {A : Type*} (x y z : A) :
+    0 ≤ discreteDist x y ∧ (discreteDist x y = 0 ↔ x = y) ∧
+    discreteDist x y = discreteDist y x ∧
+    discreteDist x z ≤ discreteDist x y + discreteDist y z := by
+  classical
+  by_cases hxy : x = y
+  · subst y
+    simp [discreteDist]
+  · by_cases hyz : y = z
+    · subst z
+      simp [discreteDist, hxy, Ne.symm hxy]
+    · by_cases hxz : x = z <;> simp [discreteDist, hxy, Ne.symm hxy, hyz, hxz]
+
+-- TOP-Q-1.8: truncation of the distance at 1.
+theorem q1_8 (x y z : X) :
+    0 ≤ min (dist x y) 1 ∧
+    (min (dist x y) 1 = 0 ↔ x = y) ∧
+    min (dist x y) 1 = min (dist y x) 1 ∧
+    min (dist x z) 1 ≤ min (dist x y) 1 + min (dist y z) 1 := by
+  refine ⟨le_min dist_nonneg (by norm_num), ?_, ?_, ?_⟩
+  · constructor
+    · intro h
+      by_cases hh : dist x y ≤ 1
+      · exact dist_eq_zero.mp (by simpa [min_eq_left hh] using h)
+      · rw [min_eq_right (le_of_not_ge hh)] at h
+        norm_num at h
+    · rintro rfl
+      simp
+  · rw [dist_comm x y]
+  · have ht := dist_triangle x y z
+    have hx : 0 ≤ dist x y := dist_nonneg
+    have hy : 0 ≤ dist y z := dist_nonneg
+    have hz : 0 ≤ dist x z := dist_nonneg
+    by_cases ha : dist x y ≤ 1
+    · rw [min_eq_left ha]
+      by_cases hb : dist y z ≤ 1
+      · rw [min_eq_left hb]
+        exact (min_le_left _ _).trans ht
+      · rw [min_eq_right (le_of_not_ge hb)]
+        linarith [min_le_right (dist x z) (1 : ℝ)]
+    · rw [min_eq_right (le_of_not_ge ha)]
+      have hn : 0 ≤ min (dist y z) 1 := le_min hy (by norm_num)
+      linarith [min_le_right (dist x z) (1 : ℝ)]
+-- TOP-Q-1.9: actual product metric is the maximum metric.
+theorem q1_9 (x y : X × Y) :
+    dist x y = max (dist x.1 y.1) (dist x.2 y.2) := rfl
+
+-- TOP-Q-2.9: finite metric spaces have discrete topology.
+theorem q2_9 [Finite X] : DiscreteTopology X := inferInstance
+
+-- TOP-Q-4.9: boundary of complement and of union.
+theorem q4_9a (A : Set X) : frontier Aᶜ = frontier A := frontier_compl
+theorem q4_9b (A B : Set X) : frontier (A ∪ B) ⊆ frontier A ∪ frontier B := by
+  rw [frontier, frontier, frontier, closure_union]
+  intro x hx
+  have hnA : x ∉ interior A := fun h => hx.2 (interior_mono Set.subset_union_left h)
+  have hnB : x ∉ interior B := fun h => hx.2 (interior_mono Set.subset_union_right h)
+  rcases hx.1 with h | h
+  · exact Or.inl ⟨h, hnA⟩
+  · exact Or.inr ⟨h, hnB⟩
+
+-- TOP-Q-13.9: Euclidean space is complete.
+theorem q13_9 (n : ℕ) : CompleteSpace (EuclideanSpace ℝ (Fin n)) := inferInstance
+end ExamplesMetric
+
+section ExamplesTopology
+variable {X : Type u} {Y : Type v} {Z : Type w}
+variable [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
+-- TOP-E-2.4: discrete and indiscrete topologies, cofinite topology.
+theorem e2_4a (U : Set X) : (⊥ : TopologicalSpace X).IsOpen U := by
+  trivial
+theorem e2_4b (U : Set X) : (⊤ : TopologicalSpace X).IsOpen U ↔ U = ∅ ∨ U = univ := by
+  first | exact isOpen_top_iff | rfl
+theorem e2_4c (U : Set (CofiniteTopology X)) :
+    IsOpen U ↔ U = ∅ ∨ Uᶜ.Finite :=
+  CofiniteTopology.isOpen_iff'
+
+-- TOP-Q-6.7: an open subset of an open subspace is ambient open.
+theorem q6_7 (A : Set X) (hA : IsOpen A) (U : Set A) (hU : IsOpen U) :
+    IsOpen ((Subtype.val : A → X) '' U) :=
+  hA.isOpenMap_subtypeVal U hU
+
+-- TOP-Q-6.8: successive induced topologies equal directly induced topology.
+theorem q6_8 (A : Set X) (B : Set A) :
+    (inferInstance : TopologicalSpace B) =
+      TopologicalSpace.induced (fun b : B => ((b : A) : X)) inferInstance := by
+  rfl
+
+-- TOP-Q-8.6: composite quotient maps.
+theorem q8_6 (q : X → Y) (r : Y → Z) (hq : d8_1 q) (hr : d8_1 r) :
+    d8_1 (r ∘ q) := by
+  refine ⟨hr.1.comp hq.1, ?_⟩
+  intro V
+  exact (hr.2 V).trans (hq.2 (r ⁻¹' V))
+
+-- TOP-Q-8.7: open sets in the collapse quotient, explicitly in terms of
+-- the equivalence relation whose only nonsingleton class is A.
+def collapseRel (A : Set X) (x y : X) : Prop := x = y ∨ (x ∈ A ∧ y ∈ A)
+def collapseSetoid (A : Set X) : Setoid X where
+  r := collapseRel A
+  iseqv := ⟨fun x => Or.inl rfl, by
+    intro x y h
+    rcases h with h | ⟨hx, hy⟩
+    · exact Or.inl h.symm
+    · exact Or.inr ⟨hy, hx⟩, by
+    intro x y z h₁ h₂
+    rcases h₁ with h₁ | ⟨hx, hy⟩
+    · subst y; exact h₂
+    · rcases h₂ with h₂ | ⟨hy', hz⟩
+      · subst z; exact Or.inr ⟨hx, hy⟩
+      · exact Or.inr ⟨hx, hz⟩⟩
+theorem q8_7 (A : Set X) (V : Set (Quotient (collapseSetoid A))) :
+    IsOpen V ↔ IsOpen (Quotient.mk (collapseSetoid A) ⁻¹' V) := Iff.rfl
+
+-- TOP-Q-9.8 and TOP-Q-9.9
+theorem q9_8 [SecondCountableTopology X] (A : Set X) :
+    SecondCountableTopology A := inferInstance
+theorem q9_9 (n : ℕ) : SecondCountableTopology (EuclideanSpace ℝ (Fin n)) := inferInstance
+
+-- TOP-Q-10.9
+theorem q10_9 [T1Space X] [RegularSpace X] : T2Space X := inferInstance
+-- TOP-Q-10.10
+theorem q10_10 [T2Space Y] (f g : X → Y) (hf : Continuous f) (hg : Continuous g) :
+    IsClosed {x : X | f x = g x} := isClosed_eq hf hg
+
+-- TOP-W-11.7
+theorem w11_7 (a b : ℝ) : IsCompact (Set.Icc a b) := isCompact_Icc
+-- TOP-Q-11.9
+theorem q11_9 [Infinite X] [DiscreteTopology X] : ¬ CompactSpace X := by
+  intro h
+  letI := h
+  have hF := (isCompact_univ : IsCompact (univ : Set X)).finite_of_discrete
+  exact Set.infinite_univ hF
+-- TOP-Q-11.10
+theorem q11_10 : CompactSpace (CofiniteTopology X) := inferInstance
+
+-- TOP-Q-12.7
+theorem q12_7 [T2Space X] (F : Ultrafilter X) (x y : X)
+    (hx : (F : Filter X) ≤ 𝓝 x) (hy : (F : Filter X) ≤ 𝓝 y) : x = y :=
+  tendsto_nhds_unique (f := id) (by simpa using hx) (by simpa using hy)
+
+-- TOP-Q-13.10
+theorem q13_10 [CompactSpace X] (F : ℕ → Set X) (hc : ∀ n, IsClosed (F n))
+    (hn : ∀ n, (F n).Nonempty) (hm : Antitone F) :
+    (⋂ n, F n).Nonempty := by
+  apply t11_2a F hc
+  intro s
+  let m := s.sup id
+  obtain ⟨x, hx⟩ := hn m
+  refine ⟨x, Set.mem_iInter.mpr fun n => Set.mem_iInter.mpr fun hn => ?_⟩
+  exact hm (Finset.le_sup (f := id) hn) hx
+
+-- TOP-Q-14.12: locally constant maps are constant, including empty domain.
+theorem q14_12 [PreconnectedSpace X] (f : X → Y)
+    (h : ∀ x : X, ∃ U ∈ 𝓝 x, ∀ y ∈ U, f y = f x) :
+    ∀ x y, f x = f y := by
+  classical
+  intro x y
+  let A : Set X := {z | f z = f x}
+  have ho : IsOpen A := by
+    apply isOpen_iff_mem_nhds.mpr
+    intro z hz
+    obtain ⟨U, hU, he⟩ := h z
+    exact mem_of_superset hU fun t ht => (he t ht).trans hz
+  have hoc : IsOpen Aᶜ := by
+    apply isOpen_iff_mem_nhds.mpr
+    intro z hz
+    obtain ⟨U, hU, he⟩ := h z
+    exact mem_of_superset hU fun t ht htA => hz ((he t ht).symm.trans htA)
+  have hc : IsClopen A := ⟨by simpa using hoc.isClosed_compl, ho⟩
+  have hA : A.Nonempty := ⟨x, rfl⟩
+  have he := hc.eq_univ hA
+  have hy : y ∈ A := by rw [he]; exact Set.mem_univ y
+  exact hy.symm
+end ExamplesTopology
+
+section ExamplesProducts
+variable {J : Type w} {X : J → Type u}
+variable [∀ j, TopologicalSpace (X j)]
+-- TOP-Q-12.8: compact nonempty product implies every factor compact.
+theorem q12_8 [CompactSpace (∀ j, X j)] (a : ∀ j, X j) (j : J) :
+    CompactSpace (X j) := by
+  classical
+  have hsurj : Function.Surjective (fun x : (∀ i, X i) => x j) := by
+    intro b
+    exact ⟨Function.update a j b, by simp⟩
+  exact hsurj.compactSpace (continuous_apply j)
+end ExamplesProducts
+
+section BaireExercise
+variable {X : Type u} [MetricSpace X] [CompleteSpace X] [Nonempty X]
+-- TOP-Q-15.10: monotonicity of the cover is actually unnecessary.
+theorem q15_10 (F : ℕ → Set X) (hc : ∀ n, IsClosed (F n))
+    (hcover : (⋃ n, F n) = univ) :
+    ∃ n (x : X) (r : ℝ), 0 < r ∧ Metric.ball x r ⊆ F n := by
+  obtain ⟨n, x, hx⟩ := c15_6 F hc hcover
+  obtain ⟨r, hr, hsub⟩ := Metric.isOpen_iff.mp isOpen_interior x hx
+  exact ⟨n, x, r, hr, hsub.trans interior_subset⟩
+end BaireExercise
+
+#print axioms d9_3c
+#print axioms d9_3d
+#print axioms d9_1a
+#print axioms p2_2d
+#print axioms d14_1
+#print axioms e1_2a
+#print axioms discreteDist
+#print axioms e1_2b
+#print axioms q1_8
+#print axioms q1_9
+#print axioms q2_9
+#print axioms q4_9a
+#print axioms q4_9b
+#print axioms q13_9
+#print axioms e2_4a
+#print axioms e2_4b
+#print axioms e2_4c
+#print axioms q6_7
+#print axioms q6_8
+#print axioms q8_6
+#print axioms collapseRel
+#print axioms collapseSetoid
+#print axioms q8_7
+#print axioms q9_8
+#print axioms q9_9
+#print axioms q10_9
+#print axioms q10_10
+#print axioms w11_7
+#print axioms q11_9
+#print axioms q11_10
+#print axioms q12_7
+#print axioms q13_10
+#print axioms q14_12
+#print axioms q12_8
+#print axioms q15_10
 end
 end Tokuron.TOP
