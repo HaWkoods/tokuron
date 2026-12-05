@@ -7,7 +7,7 @@ open scoped BigOperators InnerProductSpace
 
 namespace Tokuron.LIN2
 
--- LIN2-055. Correction of errors reported in LIN2-054.
+-- LIN2-056. Correction of errors reported in LIN2-055.
 -- Alternative valid proofs and Mathlib are permitted; printed-proof fidelity is not certified.
 -- Mathlib's inner product is linear in the second slot; the lecture
 -- uses the reversed convention.
@@ -4741,8 +4741,7 @@ theorem spectral_projection_full [FiniteDimensional K V] (T : Module.End K V)
       rw [if_pos rfl,hP i j x hx]
       by_cases hij : i=j
       · subst i
-        rw [if_pos rfl]
-        exact (hP j j x hx).symm
+        simpa using (hP j j x hx).symm
       · simp [hij]
     · rw [if_neg hj,map_zero]
       by_cases hij : i=j
@@ -5366,9 +5365,11 @@ theorem orthonormal_change_matrix_unitary {ι : Type*} [Fintype ι] [DecidableEq
     rw [← adjoint_matrix c b I,hI]
   refine ⟨?_,?_⟩
   · rw [hU,← LinearMap.toMatrix_comp c.toBasis b.toBasis c.toBasis]
+    rw [show I.comp (LinearMap.id : E →ₗ[𝕜] E)=LinearMap.id by simp [I]]
     change c.toBasis.toMatrix (c.toBasis : ι → E)=1
     exact Basis.toMatrix_self _
   · rw [hU,← LinearMap.toMatrix_comp b.toBasis c.toBasis b.toBasis]
+    rw [show (LinearMap.id : E →ₗ[𝕜] E).comp I=LinearMap.id by simp [I]]
     change b.toBasis.toMatrix (b.toBasis : ι → E)=1
     exact Basis.toMatrix_self _
 
@@ -5575,10 +5576,16 @@ theorem complex_flag_by_quotient_induction (n : ℕ) :
         simp [hx0]
       · simp only [F,if_neg hj]
         refine ⟨?_,?_⟩
-        · change Module.finrank ℂ ((P (idx j)).comap U.mkQ : Submodule ℂ V)=j.val
-          rw [quotient_preimage_finrank,hUdim,(hPd (idx j)).1]
-          change 1+(j.val-1)=j.val
-          omega
+        · have he : F j = (P (idx j)).comap U.mkQ := by simp [F,hj]
+          change Module.finrank ℂ (F j)=j.val
+          calc
+            Module.finrank ℂ (F j) =
+                Module.finrank ℂ ((P (idx j)).comap U.mkQ) :=
+              congrArg (fun S : Submodule ℂ V => Module.finrank ℂ S) he
+            _ = j.val := by
+              rw [quotient_preimage_finrank,hUdim,(hPd (idx j)).1]
+              change 1+(j.val-1)=j.val
+              omega
         · intro x hx
           change U.mkQ (T x) ∈ P (idx j)
           exact (hPd (idx j)).2 (U.mkQ x) hx
@@ -7159,5 +7166,5 @@ end NormStatement049
 #print axioms operator_norm_attained_on_unit_sphere
 #print axioms operator_norm_zero_dimensional_domain
 
-#eval IO.println "END LIN2-055"
+#eval IO.println "END LIN2-056"
 end Tokuron.LIN2
