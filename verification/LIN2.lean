@@ -7,7 +7,7 @@ open scoped BigOperators InnerProductSpace
 
 namespace Tokuron.LIN2
 
--- LIN2-054. Correction of errors reported in LIN2-052.
+-- LIN2-055. Correction of errors reported in LIN2-054.
 -- Alternative valid proofs and Mathlib are permitted; printed-proof fidelity is not certified.
 -- Mathlib's inner product is linear in the second slot; the lecture
 -- uses the reversed convention.
@@ -4359,10 +4359,10 @@ theorem gram_matrix_adjoint_full {ι κ : Type*} [Fintype ι] [Fintype κ]
         rfl
   refine ⟨hG,?_⟩
   calc
-    B = (G⁻¹ * G) * B := by rw [Matrix.nonsing_inv_mul G ((G.isUnit_iff_isUnit_det).mp hG),one_mul]
-    _ = G⁻¹ * (G * B) := mul_assoc _ _ _
+    B = (G⁻¹ * G) * B := by rw [Matrix.nonsing_inv_mul G ((G.isUnit_iff_isUnit_det).mp hG),Matrix.one_mul]
+    _ = G⁻¹ * (G * B) := Matrix.mul_assoc _ _ _
     _ = G⁻¹ * (A.conjTranspose * H) := by rw [he]
-    _ = G⁻¹ * A.conjTranspose * H := (mul_assoc _ _ _).symm
+    _ = G⁻¹ * A.conjTranspose * H := (Matrix.mul_assoc _ _ _).symm
 
 end Gram030
 
@@ -4452,10 +4452,10 @@ theorem principal_axes_full (A : Matrix n n ℝ) : Pending.PrincipalAxesGoal A :
   have hQtQ : Q.transpose*Q=1 := by
     simpa only [Q,Matrix.star_eq_conjTranspose,Matrix.conjTranspose_eq_transpose_of_trivial] using Unitary.coe_star_mul_self hH.eigenvectorUnitary
   have hQQt : Q*Q.transpose=1 := by
-    simpa only [Q,Matrix.star_eq_conjTranspose,Matrix.conjTranspose_eq_transpose_of_trivial] using Unitary.coe_mul_star_self hH.eigenvectorUnitary
+    simpa only [Q,Unitary.coe_star,Matrix.star_eq_conjTranspose,Matrix.conjTranspose_eq_transpose_of_trivial] using Unitary.coe_mul_star_self hH.eigenvectorUnitary
   have hD : Q.transpose*A*Q=Matrix.diagonal d := by
     have he := hH.conjStarAlgAut_star_eigenvectorUnitary
-    simpa only [Q,d,Matrix.star_eq_conjTranspose,Matrix.conjTranspose_eq_transpose_of_trivial] using he
+    simpa [Q,d,Unitary.conjStarAlgAut_apply,Unitary.coe_star,Matrix.star_eq_conjTranspose,Matrix.conjTranspose_eq_transpose_of_trivial] using he
   have hq (y : n → ℝ) :
       dotProduct (Matrix.mulVec Q y) (Matrix.mulVec A (Matrix.mulVec Q y)) =
         ∑ i,d i*(y i)^2 := by
@@ -4624,7 +4624,9 @@ theorem split_distinct_eigenspaces_span [FiniteDimensional K V] (T : Module.End 
     apply top_unique
     intro x _
     have hx : (∑ i,aeval T (e i) x)=x := by
-      simpa only [LinearMap.sum_apply] using LinearMap.congr_fun hsum x
+      have hh := LinearMap.congr_fun hsum x
+      change (∑ i,aeval T (e i)) x=x at hh
+      simpa only [LinearMap.sum_apply] using hh
     rw [← hx]
     apply Submodule.sum_mem
     intro i _
@@ -4739,7 +4741,8 @@ theorem spectral_projection_full [FiniteDimensional K V] (T : Module.End K V)
       rw [if_pos rfl,hP i j x hx]
       by_cases hij : i=j
       · subst i
-        simpa only [if_pos rfl] using (hP j j x hx).symm
+        rw [if_pos rfl]
+        exact (hP j j x hx).symm
       · simp [hij]
     · rw [if_neg hj,map_zero]
       by_cases hij : i=j
@@ -5222,8 +5225,7 @@ theorem orthogonal_projection_eq_lagrange (T : E →ₗ[𝕜] E) (hn : IsStarNor
   rw [eigenvector_polynomial T _ _ _ hx,lagrange_eval_delta a ha]
   by_cases hij : i=j
   · subst j
-    simp only [if_pos rfl,one_smul]
-    exact Submodule.starProjection_eq_self_iff.mpr (Module.End.mem_eigenspace_iff.mpr hx)
+    simpa using (Submodule.starProjection_eq_self_iff.mpr (Module.End.mem_eigenspace_iff.mpr hx) : (Module.End.eigenspace T (a i)).starProjection x=x)
   · rw [if_neg hij,zero_smul]
     have horth : x ∈ (Module.End.eigenspace T (a i))ᗮ := by
       intro y hy
@@ -5364,9 +5366,11 @@ theorem orthonormal_change_matrix_unitary {ι : Type*} [Fintype ι] [DecidableEq
     rw [← adjoint_matrix c b I,hI]
   refine ⟨?_,?_⟩
   · rw [hU,← LinearMap.toMatrix_comp c.toBasis b.toBasis c.toBasis]
-    simp [I]
+    change c.toBasis.toMatrix (c.toBasis : ι → E)=1
+    exact Basis.toMatrix_self _
   · rw [hU,← LinearMap.toMatrix_comp b.toBasis c.toBasis b.toBasis]
-    simp [I]
+    change b.toBasis.toMatrix (b.toBasis : ι → E)=1
+    exact Basis.toMatrix_self _
 
 theorem svd_in_fixed_orthonormal_coordinates (T : E →ₗ[𝕜] F)
     (b : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E)
@@ -5376,9 +5380,8 @@ theorem svd_in_fixed_orthonormal_coordinates (T : E →ₗ[𝕜] F)
       U.conjTranspose*U=1 ∧ U*U.conjTranspose=1 ∧
       V.conjTranspose*V=1 ∧ V*V.conjTranspose=1 ∧
       LinearMap.toMatrix b.toBasis c.toBasis T =
-        U * ((fun i j => if i.val=j.val ∧ j.val < Module.finrank 𝕜 T.range then
-          (T.singularValues j : 𝕜) else 0) :
-          Matrix (Fin (Module.finrank 𝕜 F)) (Fin (Module.finrank 𝕜 E)) 𝕜) * V.conjTranspose := by
+        U * (Matrix.of (fun (i : Fin (Module.finrank 𝕜 F)) (j : Fin (Module.finrank 𝕜 E)) => if i.val=j.val ∧ j.val < Module.finrank 𝕜 T.range then
+          (T.singularValues j : 𝕜) else 0)) * V.conjTranspose := by
   classical
   obtain ⟨v,u,h⟩ := svd_rectangular_matrix T
   let I : E →ₗ[𝕜] E := LinearMap.id
@@ -5395,9 +5398,8 @@ theorem svd_in_fixed_orthonormal_coordinates (T : E →ₗ[𝕜] F)
   have hV' : V.conjTranspose=LinearMap.toMatrix b.toBasis v.toBasis I := by
     rw [← adjoint_matrix v b I,hI]
   have hD : LinearMap.toMatrix v.toBasis u.toBasis T =
-      (fun i j => if i.val=j.val ∧ j.val < Module.finrank 𝕜 T.range then
-        (T.singularValues j : 𝕜) else 0 :
-        Matrix (Fin (Module.finrank 𝕜 F)) (Fin (Module.finrank 𝕜 E)) 𝕜) := Matrix.ext h
+      Matrix.of (fun (i : Fin (Module.finrank 𝕜 F)) (j : Fin (Module.finrank 𝕜 E)) => if i.val=j.val ∧ j.val < Module.finrank 𝕜 T.range then
+        (T.singularValues j : 𝕜) else 0) := Matrix.ext h
   refine ⟨U,V,hU.1,hU.2,hV.1,hV.2,?_⟩
   rw [← hD,hV']
   change _ = (LinearMap.toMatrix u.toBasis c.toBasis J *
@@ -5573,8 +5575,8 @@ theorem complex_flag_by_quotient_induction (n : ℕ) :
         simp [hx0]
       · simp only [F,if_neg hj]
         refine ⟨?_,?_⟩
-        · change Module.finrank ℂ (if j.val=0 then ⊥ else (P (idx j)).comap U.mkQ)=j.val
-          rw [if_neg hj,quotient_preimage_finrank,hUdim,(hPd (idx j)).1]
+        · change Module.finrank ℂ ((P (idx j)).comap U.mkQ : Submodule ℂ V)=j.val
+          rw [quotient_preimage_finrank,hUdim,(hPd (idx j)).1]
           change 1+(j.val-1)=j.val
           omega
         · intro x hx
@@ -5672,7 +5674,7 @@ theorem eckart_young_in_singular_bases (T : E →ₗ[𝕜] F) (k : ℕ) :
     intro i _
     by_cases hi : i.val < k
     · by_cases hj : i.val < Module.finrank 𝕜 T.range
-      · simp only [if_pos hi,dif_pos ⟨hi,hj⟩]
+      · rw [if_pos hi, dif_pos (show i.val < k ∧ i.val < Module.finrank 𝕜 T.range from ⟨hi,hj⟩)]
         rw [hv i ⟨i.val,hj.trans_le hr⟩ rfl hj,smul_smul,mul_comm]
       · simp [hi,hj,hz i (Nat.le_of_not_gt hj)]
     · simp [hi]
@@ -5722,7 +5724,7 @@ theorem diagonalizable_matrix_iff (T : Module.End K V) :
     by_cases hij : i=j
     · subst j
       simpa using he
-    · simpa [hij,hij.symm] using he
+    · simpa [hij,Ne.symm hij] using he
 
 theorem complete_flag_endpoints (T : Module.End K V)
     (U : Fin (Module.finrank K V+1) → Submodule K V)
@@ -5878,10 +5880,7 @@ theorem annihilator_exists_from_dependent_powers (T : Module.End K V) :
       exact map_sum (Polynomial.lcoeff K i.val) _ _,Finset.sum_eq_single i]
     · simp
     · intro j _ hji
-      rw [Polynomial.coeff_monomial]
-      split_ifs with he
-      · exact False.elim (hji (Fin.ext he))
-      · rfl
+      rw [Polynomial.coeff_monomial_apply,if_neg (fun he => hji (Fin.ext he))]
     · exact fun h => False.elim (h hi)
   refine ⟨p,?_,?_⟩
   · intro h
@@ -6325,7 +6324,7 @@ theorem real_spectral_multiplier_positive {ι : Type*} [Fintype ι]
       orthonormal_eigenbasis_adjoint A b (fun j => ((Real.sqrt (d j) : ℝ) : 𝕜))
         (real_spectral_multiplier_on_basis b _) i,
       smul_smul]
-    change ((Real.sqrt (d i) : ℝ) : 𝕜) * star ((Real.sqrt (d i) : ℝ) : 𝕜) • b i = realSpectralMultiplier b d (b i)
+    change (((Real.sqrt (d i) : ℝ) : 𝕜) * star ((Real.sqrt (d i) : ℝ) : 𝕜)) • b i = realSpectralMultiplier b d (b i)
     rw [show star ((Real.sqrt (d i) : ℝ) : 𝕜) = ((Real.sqrt (d i) : ℝ) : 𝕜) by simp [RCLike.star_def],real_spectral_multiplier_on_basis]
     have h : Real.sqrt (d i)*Real.sqrt (d i)=d i := Real.mul_self_sqrt (hd i)
     exact congrArg (fun z : 𝕜 => z • b i) (by exact_mod_cast h)
@@ -6608,7 +6607,7 @@ theorem eigenspaces_span_lift_from_complement (T : E →ₗ[𝕜] E)
   let U := Module.End.eigenspace T a
   let W := Uᗮ
   let L := ⨆ b : 𝕜,Module.End.eigenspace T b
-  have hU : U ≤ L := le_iSup _ a
+  have hU : U ≤ L := le_iSup (Module.End.eigenspace T) a
   have hW' : W ≤ L := by
     have hsub : (⨆ b : 𝕜,Module.End.eigenspace (T.restrict hW) b) ≤ L.comap W.subtype := by
       apply iSup_le
@@ -6655,11 +6654,7 @@ theorem normal_span_by_dimension_induction {𝕜 : Type u045} [RCLike 𝕜]
     intro H _ _ _ T hn hT hS
     by_cases hz : n=0
     · have hzero : Module.finrank 𝕜 H=0 := hn.trans hz
-      letI : Subsingleton H := by
-        by_contra! h
-        haveI : Nontrivial H := not_subsingleton_iff_nontrivial.mp h
-        have hp : 0 < Module.finrank 𝕜 H := Module.finrank_pos
-        omega
+      letI : Subsingleton H := Module.finrank_zero_iff.mp hzero
       exact Subsingleton.elim _ _
     · letI : Nontrivial H := (Module.finrank_pos_iff (R := 𝕜) (M := H)).mp (by omega)
       obtain ⟨a,ha⟩ := hex H T hT hS
@@ -6686,13 +6681,13 @@ theorem normal_spanning_eigenspaces_basis (T : E →ₗ[𝕜] E)
     (h : IsStarNormal T) (hs : (⨆ a : 𝕜,Module.End.eigenspace T a)=⊤) :
     Pending.OrthogonalEigenbasis T := by
   classical
-  have hf : OrthogonalFamily 𝕜 (fun a : Eigenvalues T => Module.End.eigenspace T a)
+  have hf : OrthogonalFamily 𝕜 (fun a : Module.End.Eigenvalues T => Module.End.eigenspace T a)
       (fun a => (Module.End.eigenspace T a).subtypeₗᵢ) :=
     (normal_orthogonal_eigenspaces T h).comp Subtype.coe_injective
-  have hb : (⨆ a : Eigenvalues T,Module.End.eigenspace T a)ᗮ=⊥ := by
+  have hb : (⨆ a : Module.End.Eigenvalues T,Module.End.eigenspace T a)ᗮ=⊥ := by
     change (⨆ a : {a : 𝕜 // Module.End.eigenspace T a≠⊥},Module.End.eigenspace T a)ᗮ=⊥
     rw [iSup_ne_bot_subtype,hs,Submodule.top_orthogonal_eq_bot]
-  have hi : DirectSum.IsInternal (fun a : Eigenvalues T => Module.End.eigenspace T a) :=
+  have hi : DirectSum.IsInternal (fun a : Module.End.Eigenvalues T => Module.End.eigenspace T a) :=
     hf.isInternal_iff.mpr hb
   refine ⟨hi.subordinateOrthonormalBasis rfl hf,
     fun i => (hi.subordinateOrthonormalBasisIndex rfl i hf).val,?_⟩
@@ -6771,7 +6766,8 @@ theorem polynomial_nilpotent_perturbation_inverse (T : Module.End K V)
   have he : aeval T q=q.eval a • 1+M := by
     have hq' : q=C (q.eval a)+(X-C a)*p := by
       linear_combination hp
-    rw [hq',map_add,map_mul,aeval_C,Algebra.algebraMap_eq_smul_one,
+    conv_lhs => rw [hq']
+    rw [map_add,map_mul,aeval_C,Algebra.algebraMap_eq_smul_one,
       show aeval T (X-C a)=N by simp [N,aeval_C,Algebra.algebraMap_eq_smul_one]]
   let Q : Module.End K V := (q.eval a)⁻¹ •
     (∑ j ∈ Finset.range s,(-(q.eval a)⁻¹ • M)^j)
@@ -6784,12 +6780,12 @@ theorem polynomial_restrict_intertwines (T : Module.End K V)
     (p : K[X]) (x : U) :
     ((aeval (T.restrict hU) p x : U) : V)=aeval T p (x : V) := by
   have hpow (k : ℕ) :
-      (((T.restrict hU)^k x : U) : V)=(T^k) (x : V) := by
+      ((((T.restrict hU)^k) x : U) : V)=(T^k) (x : V) := by
     induction k with
     | zero => rfl
     | succ k ih =>
       rw [pow_succ',pow_succ']
-      change T (((T.restrict hU)^k x : U) : V)=T ((T^k) (x : V))
+      change T ((((T.restrict hU)^k) x : U) : V)=T ((T^k) (x : V))
       rw [ih]
   induction p using Polynomial.induction_on' with
   | add p q hp hq =>
@@ -6799,7 +6795,7 @@ theorem polynomial_restrict_intertwines (T : Module.End K V)
     rw [hp,hq]
   | monomial n a =>
     rw [Polynomial.aeval_monomial,Polynomial.aeval_monomial]
-    change a • (((T.restrict hU)^n x : U) : V)=a • ((T^n) (x : V))
+    change a • ((((T.restrict hU)^n) x : U) : V)=a • ((T^n) (x : V))
     rw [hpow]
 
 theorem polynomial_injective_on_generalized_vectors (T : Module.End K V)
@@ -7037,7 +7033,7 @@ theorem real_symmetric_has_eigenvalue_by_complexification {H : Type*}
     exact congrFun he i
   have hz : M.mulVec z=μ • z := by
     have he := LinearMap.toMatrix_mulVec_repr c.toBasis c.toBasis R v
-    rw [Matrix.toMatrix_toLin] at he
+    rw [LinearMap.toMatrix_toLin] at he
     rw [Module.End.mem_eigenspace_iff.mp hv,map_smul] at he
     ext i
     exact congrFun he i
@@ -7163,5 +7159,5 @@ end NormStatement049
 #print axioms operator_norm_attained_on_unit_sphere
 #print axioms operator_norm_zero_dimensional_domain
 
-#eval IO.println "END LIN2-054"
+#eval IO.println "END LIN2-055"
 end Tokuron.LIN2
