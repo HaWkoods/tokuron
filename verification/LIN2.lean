@@ -5,7 +5,7 @@ open scoped BigOperators InnerProductSpace
 
 namespace Tokuron.LIN2
 
--- LIN2-007. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
+-- LIN2-008. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
 -- Library results are not a verification of the printed proofs.
 -- Mathlib's inner product is linear in the second slot; the lecture
 -- uses the reversed convention.
@@ -1534,18 +1534,18 @@ theorem singular_weighted_norm (T : E →ₗ[𝕜] F)
     (v : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E)
     (h : ∀ i, T.adjoint (T (v i)) = (((T.singularValues i)^2 : ℝ) : 𝕜) • v i)
     (x : E) :
-    ‖T x‖^2 = ∑ i, T.singularValues i ^ 2 * ‖inner 𝕜 (v i) x‖^2 := by
+    ‖T x‖^2 = ∑ i : Fin (Module.finrank 𝕜 E), T.singularValues i ^ 2 * ‖inner 𝕜 (v i) x‖^2 := by
   have hAx : T.adjoint (T x) =
-      ∑ i, inner 𝕜 (v i) x • ((((T.singularValues i)^2 : ℝ) : 𝕜) • v i) := by
+      ∑ i : Fin (Module.finrank 𝕜 E), inner 𝕜 (v i) x • ((((T.singularValues i)^2 : ℝ) : 𝕜) • v i) := by
     let A := T.adjoint.comp T
     change A x = _
     calc
-      A x = A (∑ i, inner 𝕜 (v i) x • v i) := congrArg A (v.sum_repr' x).symm
+      A x = A (∑ i : Fin (Module.finrank 𝕜 E), inner 𝕜 (v i) x • v i) := congrArg A (v.sum_repr' x).symm
       _ = _ := by simp only [map_sum,map_smul,A,LinearMap.comp_apply,h]
   have he : ((‖T x‖^2 : ℝ) : 𝕜) =
-      ∑ i, (((T.singularValues i ^ 2 * ‖inner 𝕜 (v i) x‖^2 : ℝ)) : 𝕜) := by
+      ∑ i : Fin (Module.finrank 𝕜 E), (((T.singularValues i ^ 2 * ‖inner 𝕜 (v i) x‖^2 : ℝ)) : 𝕜) := by
     calc
-      ((‖T x‖^2 : ℝ) : 𝕜) = inner 𝕜 (T x) (T x) := by rw [inner_self_eq_norm_sq_to_K]; push_cast
+      ((‖T x‖^2 : ℝ) : 𝕜) = inner 𝕜 (T x) (T x) := by rw [inner_self_eq_norm_sq_to_K, RCLike.ofReal_pow]
       _ = inner 𝕜 x (T.adjoint (T x)) := adjoint_relation T x (T x)
       _ = _ := by
         rw [hAx,inner_sum]
@@ -1553,8 +1553,7 @@ theorem singular_weighted_norm (T : E →ₗ[𝕜] F)
         intro i _
         rw [inner_smul_right,inner_smul_right,← inner_conj_symm x (v i)]
         change inner 𝕜 (v i) x * (↑(T.singularValues i ^ 2) * star (inner 𝕜 (v i) x)) = _
-        rw [mul_left_comm, RCLike.mul_conj]
-        push_cast
+        rw [mul_left_comm, RCLike.mul_conj, RCLike.ofReal_mul]
   exact_mod_cast he
 
 theorem operator_norm_max_singular (T : E →ₗ[𝕜] F) :
@@ -1564,7 +1563,7 @@ theorem operator_norm_max_singular (T : E →ₗ[𝕜] F) :
   have hr : 0 < Module.finrank 𝕜 E := by
     by_contra! h
     have hzero : Module.finrank 𝕜 E=0 := by omega
-    haveI : Subsingleton E := Module.finrank_zero_iff.mp hzero
+    have : Subsingleton E := Module.finrank_zero_iff.mp hzero
     apply hT
     ext x
     have hx : x=0 := Subsingleton.elim _ _
@@ -1597,6 +1596,75 @@ theorem operator_norm_max_singular (T : E →ₗ[𝕜] F) :
     simpa [hnorm,v.orthonormal.norm_eq_one] using hb
 
 end InnerCompletion007
+
+
+section FurtherCompletion008
+variable {𝕜 E F : Type*} [RCLike 𝕜]
+  [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E]
+  [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 F]
+
+theorem polar_unitary_full (T S Q : E →ₗ[𝕜] E) :
+    Pending.PolarUnitaryGoal T S Q := by
+  intro _ _ _ _ hQ
+  exact (unitary_criterion_full Q).mpr ((LinearMap.norm_map_iff_inner_map_map Q).mp hQ)
+
+-- Real quadratic form expressed in an orthonormal eigenbasis.
+theorem symmetric_quadratic_form (T : E →ₗ[𝕜] E) (h : T.IsSymmetric) (x : E) :
+    RCLike.re (inner 𝕜 (T x) x) =
+      ∑ i : Fin (Module.finrank 𝕜 E),
+        h.eigenvalues rfl i * ‖inner 𝕜 (h.eigenvectorBasis rfl i) x‖^2 := by
+  let v := h.eigenvectorBasis rfl
+  let d := h.eigenvalues rfl
+  have he : T x = ∑ i : Fin (Module.finrank 𝕜 E),
+      inner 𝕜 (v i) x • ((d i : 𝕜) • v i) := by
+    calc
+      T x = T (∑ i : Fin (Module.finrank 𝕜 E), inner 𝕜 (v i) x • v i) :=
+        congrArg T (v.sum_repr' x).symm
+      _ = _ := by simp only [map_sum,map_smul,v,d,h.apply_eigenvectorBasis]
+  change RCLike.re (inner 𝕜 (T x) x) = _
+  rw [he,sum_inner,map_sum]
+  apply Finset.sum_congr rfl
+  intro i _
+  change RCLike.re (inner 𝕜 (inner 𝕜 (v i) x • ((d i : 𝕜) • v i)) x) =
+    d i * ‖inner 𝕜 (v i) x‖^2
+  rw [inner_smul_left,inner_smul_left,RCLike.conj_ofReal]
+  rw [mul_left_comm,RCLike.conj_mul,RCLike.re_ofReal_mul,RCLike.ofReal_re]
+
+theorem positive_eigenvalues_equivalence (T : E →ₗ[𝕜] E) (h : T.IsSymmetric) :
+    Pending.PositiveEigenvaluesGoal T h := by
+  constructor
+  · constructor
+    · intro hp i
+      exact hp.nonneg_eigenvalues rfl i
+    · intro hd
+      refine ⟨h,fun x => ?_⟩
+      rw [symmetric_quadratic_form T h x]
+      exact Finset.sum_nonneg (fun i _ => mul_nonneg (hd i) (sq_nonneg _))
+  · constructor
+    · intro hp i
+      let v := h.eigenvectorBasis rfl
+      have hn : ‖v i‖=1 := v.norm_eq_one i
+      have hv : v i ≠ 0 := by
+        intro hz
+        simp [hz] at hn
+      have he := hp (v i) hv
+      change 0 < RCLike.re (inner 𝕜 (T (v i)) (v i)) at he
+      rw [show T (v i)=(h.eigenvalues rfl i : 𝕜) • v i from h.apply_eigenvectorBasis rfl i,
+        inner_smul_left,RCLike.conj_ofReal,inner_self_eq_norm_sq_to_K,hn] at he
+      simpa only [RCLike.ofReal_one,one_pow,mul_one,RCLike.ofReal_re] using he
+    · intro hd x hx
+      rw [symmetric_quadratic_form T h x]
+      let v := h.eigenvectorBasis rfl
+      have hsome : ∃ i, inner 𝕜 (v i) x ≠ 0 := by
+        by_contra! hz
+        apply hx
+        rw [← v.sum_repr' x]
+        simp [hz]
+      obtain ⟨i,hi⟩ := hsome
+      exact Finset.sum_pos' (fun j _ => mul_nonneg (le_of_lt (hd j)) (sq_nonneg _))
+        ⟨i,Finset.mem_univ _,mul_pos (hd i) (sq_pos_of_ne_zero (norm_ne_zero_iff.mpr hi))⟩
+
+end FurtherCompletion008
 
 #print axioms quotient_dimension
 #print axioms quotient_kernel
@@ -1797,5 +1865,9 @@ end InnerCompletion007
 #print axioms singular_weighted_norm
 #print axioms operator_norm_max_singular
 
-#eval IO.println "END LIN2-007"
+#print axioms polar_unitary_full
+#print axioms symmetric_quadratic_form
+#print axioms positive_eigenvalues_equivalence
+
+#eval IO.println "END LIN2-008"
 end Tokuron.LIN2
