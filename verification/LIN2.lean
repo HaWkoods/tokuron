@@ -5,7 +5,7 @@ open scoped BigOperators InnerProductSpace
 
 namespace Tokuron.LIN2
 
--- LIN2-024. Work in progress. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
+-- LIN2-025. Work in progress. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
 -- Library results are not a verification of the printed proofs.
 -- Mathlib's inner product is linear in the second slot; the lecture
 -- uses the reversed convention.
@@ -4168,5 +4168,113 @@ end Multiplicity024
 #print axioms jordan_block_size_le_finrank
 #print axioms jordan_charpoly_multiplicity
 
-#eval IO.println "END LIN2-024"
+
+section Algebra025
+variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
+
+-- Lecture 7: the direct-sum characterization of an eigenbasis, over any field.
+theorem diagonalizable_iff_eigenspaces_span (T : Module.End K V) :
+    Pending.DiagonalizableGoal T ↔ (⨆ a, T.eigenspace a)=⊤ := by
+  classical
+  constructor
+  · rintro ⟨b,d,hd⟩
+    exact eigenbasis_spans_eigenspaces T b d hd
+  · intro h
+    let A : K → Submodule K V := T.eigenspace
+    have hA : DirectSum.IsInternal A :=
+      DirectSum.isInternal_submodule_of_iSupIndep_of_iSup_eq_top T.eigenspaces_iSupIndep h
+    let I := Σ a : K, Fin (Module.finrank K (A a))
+    let b : Basis I K V := hA.collectedBasis (fun a => Module.finBasis K (A a))
+    letI : Finite I := Module.Finite.finite_basis b
+    letI : Fintype I := Fintype.ofFinite I
+    let e : I ≃ Fin (Module.finrank K V) :=
+      Fintype.equivOfCardEq (by rw [Fintype.card_fin,Module.finrank_eq_card_basis b])
+    refine ⟨b.reindex e,fun i => (e.symm i).1,?_⟩
+    intro i
+    rw [Basis.reindex_apply]
+    apply Module.End.mem_eigenspace_iff.mp
+    change b (e.symm i) ∈ A (e.symm i).1
+    rw [show b (e.symm i) =
+        ((Module.finBasis K (A (e.symm i).1)) (e.symm i).2 : A (e.symm i).1) by
+      simp [b,DirectSum.IsInternal.collectedBasis_coe]]
+    exact ((Module.finBasis K (A (e.symm i).1)) (e.symm i).2).property
+
+end Algebra025
+
+section Inner025
+variable {𝕜 E : Type*} [RCLike 𝕜]
+  [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E]
+
+-- Lecture 10: equality in Cauchy--Schwarz, including zero vectors.
+theorem cauchy_schwarz_equality_full (x y : E) :
+    Pending.CSFullEqualityGoal x y := by
+  classical
+  change (‖inner 𝕜 x y‖=‖x‖*‖y‖) ↔ ¬ LinearIndependent 𝕜 (![x,y] : Fin 2 → E)
+  by_cases hx : x=0
+  · subst x
+    have hdep : ¬ LinearIndependent 𝕜 (![0,y] : Fin 2 → E) := by
+      intro h
+      exact h.ne_zero (0 : Fin 2) (by simp)
+    simp [hdep]
+  · by_cases hy : y=0
+    · subst y
+      have hdep : ¬ LinearIndependent 𝕜 (![x,0] : Fin 2 → E) := by
+        intro h
+        exact h.ne_zero (1 : Fin 2) (by simp)
+      simp [hdep]
+    · rw [cauchy_schwarz_equality x y hx hy, LinearIndependent.pair_iff' hx]
+      constructor
+      · rintro ⟨a,ha,he⟩ h
+        exact h a he.symm
+      · intro h
+        push_neg at h
+        obtain ⟨a,he⟩ := h
+        refine ⟨a,?_,he.symm⟩
+        intro ha
+        exact hy (by simpa [ha] using he.symm)
+
+-- Lecture 12: unitary operators are exactly the maps carrying an
+-- orthonormal basis to an orthonormal basis.
+theorem unitary_basis_full (T : E →ₗ[𝕜] E) : Pending.UnitaryBasisGoal T := by
+  classical
+  constructor
+  · intro h
+    have hi := (unitary_criterion_full T).mp h
+    have hl : Function.LeftInverse T.adjoint T := fun x => LinearMap.congr_fun h.1 x
+    have hr : Function.RightInverse T.adjoint T := fun x => LinearMap.congr_fun h.2 x
+    let e : E ≃ₗ[𝕜] E := LinearEquiv.ofBijective T ⟨hl.injective,hr.surjective⟩
+    let L : E ≃ₗᵢ[𝕜] E := e.isometryOfInner (by
+      intro x y
+      exact hi x y)
+    let b := stdOrthonormalBasis 𝕜 E
+    refine ⟨b,b.map L,?_⟩
+    intro i
+    change T (b i)=(b.map L) i
+    simp [L,e]
+  · rintro ⟨b,c,h⟩
+    have ha : T.adjoint.comp T=1 := by
+      apply b.toBasis.ext
+      intro i
+      change T.adjoint (T (b i))=b i
+      apply b.toBasis.repr.injective
+      ext j
+      simp only [OrthonormalBasis.coe_toBasis_repr_apply,OrthonormalBasis.repr_apply_apply]
+      rw [LinearMap.adjoint_inner_right,h i,h j]
+      rw [orthonormal_iff_ite.mp c.orthonormal,orthonormal_iff_ite.mp b.orthonormal]
+    have hl : Function.LeftInverse T.adjoint T := fun x => LinearMap.congr_fun ha x
+    have hs := (LinearMap.injective_iff_surjective (f := T)).mp hl.injective
+    refine ⟨ha,?_⟩
+    apply LinearMap.ext
+    intro y
+    obtain ⟨x,rfl⟩ := hs y
+    change T (T.adjoint (T x))=T x
+    rw [hl x]
+
+end Inner025
+
+#print axioms diagonalizable_iff_eigenspaces_span
+#print axioms cauchy_schwarz_equality_full
+#print axioms unitary_basis_full
+
+#eval IO.println "END LIN2-025"
 end Tokuron.LIN2
