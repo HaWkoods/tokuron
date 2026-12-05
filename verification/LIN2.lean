@@ -5,7 +5,7 @@ open scoped BigOperators InnerProductSpace
 
 namespace Tokuron.LIN2
 
--- LIN2-041. Work in progress. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
+-- LIN2-042. Work in progress. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
 -- Library results are not a verification of the printed proofs.
 -- Mathlib's inner product is linear in the second slot; the lecture
 -- uses the reversed convention.
@@ -6147,5 +6147,192 @@ end ShiftInverse041
 #print axioms cayley_hamilton_coefficient_telescope
 #print axioms nilpotent_scalar_shift_inverse
 
-#eval IO.println "END LIN2-041"
+
+-- Lecture 6: left multiplication by the characteristic matrix, followed
+-- by coefficient comparison and a finite telescoping sum.
+section CayleyHamilton042
+variable {K ι : Type*} [Field K] [Fintype ι] [DecidableEq ι]
+
+theorem matrix_cayley_hamilton_by_coefficients (A : Matrix ι ι K) :
+    aeval A A.charpoly=0 := by
+  classical
+  let B : (Matrix ι ι K)[X] := matPolyEquiv (Matrix.adjugate (Matrix.charmatrix A))
+  have hmat : Matrix.charmatrix A * Matrix.adjugate (Matrix.charmatrix A) =
+      A.charpoly • (1 : Matrix ι ι K[X]) := Matrix.mul_adjugate _
+  have hpoly : (X-C A)*B=A.charpoly.map (algebraMap K (Matrix ι ι K)) := by
+    have h := congrArg matPolyEquiv hmat
+    simpa only [map_mul,Matrix.matPolyEquiv_charmatrix,matPolyEquiv_smul_one,B] using h
+  let D : ℕ → Matrix ι ι K := fun j => if j=0 then 0 else B.coeff (j-1)
+  have hc (j : ℕ) : D j-A*D (j+1) =
+      algebraMap K (Matrix ι ι K) (A.charpoly.coeff j) := by
+    have h := congrArg (fun p : (Matrix ι ι K)[X] => p.coeff j) hpoly
+    rw [sub_mul,Polynomial.coeff_sub,Polynomial.coeff_C_mul,Polynomial.coeff_map] at h
+    cases j with
+    | zero => simpa [D,Polynomial.coeff_X_mul_zero] using h
+    | succ j => simpa [D,Polynomial.coeff_X_mul] using h
+  let n := max A.charpoly.natDegree (B.natDegree+1)+1
+  have hn : A.charpoly.natDegree<n := by
+    dsimp [n]
+    omega
+  have hBn : B.natDegree<n-1 := by
+    dsimp [n]
+    omega
+  have hD0 : D 0=0 := by simp [D]
+  have hDn : D n=0 := by
+    dsimp [D]
+    have hn0 : n≠0 := by omega
+    rw [if_neg hn0,Polynomial.coeff_eq_zero_of_natDegree_lt hBn]
+  calc
+    aeval A A.charpoly =
+        ∑ j ∈ Finset.range n,A.charpoly.coeff j • A^j :=
+      Polynomial.aeval_eq_sum_range' hn A
+    _ = ∑ j ∈ Finset.range n,A^j*(D j-A*D (j+1)) := by
+      apply Finset.sum_congr rfl
+      intro j _
+      rw [hc,Algebra.smul_def,Algebra.commutes]
+    _ = D 0-A^n*D n := cayley_hamilton_coefficient_telescope A D n
+    _ = 0 := by rw [hD0,hDn,mul_zero,sub_zero]
+
+theorem cayley_hamilton_printed_proof {V : Type*} [AddCommGroup V] [Module K V]
+    [FiniteDimensional K V] (T : Module.End K V) : aeval T T.charpoly=0 := by
+  let b := Module.finBasis K V
+  let e := LinearMap.toMatrixAlgEquiv b
+  apply e.injective
+  rw [← Polynomial.aeval_algHom_apply, map_zero,
+    ← characteristic_basis_independence T b]
+  exact matrix_cayley_hamilton_by_coefficients (e T)
+
+end CayleyHamilton042
+
+-- Lecture 14: construct a positive square root by a diagonal spectral
+-- expansion, then compare it on the eigenvectors of any other positive root.
+section SquareRoot042
+variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E]
+
+noncomputable def realSpectralMultiplier {ι : Type*} [Fintype ι]
+    (b : OrthonormalBasis ι 𝕜 E) (d : ι → ℝ) : E →ₗ[𝕜] E :=
+  b.toBasis.constr 𝕜 (fun i => (d i : 𝕜) • b i)
+
+theorem real_spectral_multiplier_on_basis {ι : Type*} [Fintype ι]
+    (b : OrthonormalBasis ι 𝕜 E) (d : ι → ℝ) (i : ι) :
+    realSpectralMultiplier b d (b i)=(d i : 𝕜) • b i :=
+  b.toBasis.constr_basis _ _ _
+
+theorem real_spectral_multiplier_coordinate {ι : Type*} [Fintype ι]
+    (b : OrthonormalBasis ι 𝕜 E) (d : ι → ℝ) (i : ι) (x : E) :
+    inner 𝕜 (b i) (realSpectralMultiplier b d x) =
+      (d i : 𝕜)*inner 𝕜 (b i) x := by
+  let S := realSpectralMultiplier b d
+  have hS : S.adjoint (b i)=star (d i : 𝕜) • b i :=
+    orthonormal_eigenbasis_adjoint S b (fun j => (d j : 𝕜))
+      (real_spectral_multiplier_on_basis b d) i
+  change inner 𝕜 (b i) (S x)=_
+  rw [← LinearMap.adjoint_inner_left,hS,inner_smul_left,star_star]
+
+theorem real_spectral_multiplier_positive {ι : Type*} [Fintype ι]
+    (b : OrthonormalBasis ι 𝕜 E) (d : ι → ℝ) (hd : ∀ i,0≤d i) :
+    (realSpectralMultiplier b d).IsPositive := by
+  let A := realSpectralMultiplier b (fun i => Real.sqrt (d i))
+  have he : A.adjoint.comp A=realSpectralMultiplier b d := by
+    apply b.toBasis.ext
+    intro i
+    change A.adjoint (A (b i))=_
+    rw [show A (b i)=((Real.sqrt (d i) : ℝ) : 𝕜) • b i from
+      real_spectral_multiplier_on_basis b _ i,map_smul,
+      orthonormal_eigenbasis_adjoint A b (fun j => ((Real.sqrt (d j) : ℝ) : 𝕜))
+        (real_spectral_multiplier_on_basis b _) i,
+      RCLike.conj_ofReal,smul_smul,real_spectral_multiplier_on_basis]
+    have h : Real.sqrt (d i)*Real.sqrt (d i)=d i := Real.mul_self_sqrt (hd i)
+    exact congrArg (fun z : 𝕜 => z • b i) (by exact_mod_cast h)
+  rw [← he]
+  exact gram_positive A
+
+theorem positive_square_root_spectral_formula (B : E →ₗ[𝕜] E)
+    (hB : B.IsPositive) :
+    let b := hB.1.eigenvectorBasis rfl
+    let d := hB.1.eigenvalues rfl
+    let S := realSpectralMultiplier b (fun i => Real.sqrt (d i))
+    S.IsPositive ∧ S.comp S=B ∧
+      (∀ x, S x=∑ i, inner 𝕜 (b i) x • (((Real.sqrt (d i) : ℝ) : 𝕜) • b i)) ∧
+      (∀ μ : ℝ, 0≤μ → ∀ x : E,B x=(μ : 𝕜) • x → S x=((Real.sqrt μ : ℝ) : 𝕜) • x) := by
+  classical
+  let b := hB.1.eigenvectorBasis rfl
+  let d := hB.1.eigenvalues rfl
+  let S := realSpectralMultiplier b (fun i => Real.sqrt (d i))
+  have hd (i : Fin (Module.finrank 𝕜 E)) : 0≤d i := hB.nonneg_eigenvalues rfl i
+  have hb (i : Fin (Module.finrank 𝕜 E)) : B (b i)=(d i : 𝕜) • b i :=
+    hB.1.apply_eigenvectorBasis rfl i
+  have hBeq : B=realSpectralMultiplier b d := by
+    apply b.toBasis.ext
+    intro i
+    rw [hb,real_spectral_multiplier_on_basis]
+  refine ⟨real_spectral_multiplier_positive b _ (fun i => Real.sqrt_nonneg _),?_,?_,?_⟩
+  · apply b.toBasis.ext
+    intro i
+    change S (S (b i))=B (b i)
+    rw [show S (b i)=((Real.sqrt (d i) : ℝ) : 𝕜) • b i from
+      real_spectral_multiplier_on_basis b _ i,map_smul,
+      show S (b i)=((Real.sqrt (d i) : ℝ) : 𝕜) • b i from
+      real_spectral_multiplier_on_basis b _ i,smul_smul,hb]
+    exact congrArg (fun z : 𝕜 => z • b i) (by exact_mod_cast Real.mul_self_sqrt (hd i))
+  · intro x
+    calc
+      S x=S (∑ i,inner 𝕜 (b i) x • b i) := congrArg S (b.sum_repr' x).symm
+      _=_ := by simp only [map_sum,map_smul,S,real_spectral_multiplier_on_basis]
+  · intro μ hμ x hx
+    apply b.toBasis.repr.injective
+    ext i
+    simp only [OrthonormalBasis.coe_toBasis_repr_apply,OrthonormalBasis.repr_apply_apply]
+    change inner 𝕜 (b i) (S x)=inner 𝕜 (b i) (((Real.sqrt μ : ℝ) : 𝕜) • x)
+    rw [real_spectral_multiplier_coordinate,inner_smul_right]
+    have he := congrArg (fun y : E => inner 𝕜 (b i) y) hx
+    rw [hBeq,real_spectral_multiplier_coordinate,inner_smul_right] at he
+    by_cases hi : d i=μ
+    · rw [hi]
+    · have hne : (d i : 𝕜)-(μ : 𝕜)≠0 := by
+        apply sub_ne_zero.mpr
+        exact_mod_cast hi
+      have hz : ((d i : 𝕜)-(μ : 𝕜))*inner 𝕜 (b i) x=0 := by
+        rw [sub_mul,he,sub_self]
+      rw [(mul_eq_zero.mp hz).resolve_left hne,mul_zero,mul_zero]
+
+theorem positive_operator_square_root_by_spectrum (B : E →ₗ[𝕜] E) :
+    Pending.PositiveRootGoal B := by
+  intro hB
+  let b := hB.1.eigenvectorBasis rfl
+  let d := hB.1.eigenvalues rfl
+  let S := realSpectralMultiplier b (fun i => Real.sqrt (d i))
+  have hS := positive_square_root_spectral_formula B hB
+  refine ⟨S,⟨hS.1,hS.2.1⟩,?_⟩
+  intro R hR
+  let c := hR.1.1.eigenvectorBasis rfl
+  let μ := hR.1.1.eigenvalues rfl
+  have hμ (i : Fin (Module.finrank 𝕜 E)) : 0≤μ i := hR.1.nonneg_eigenvalues rfl i
+  have hRc (i : Fin (Module.finrank 𝕜 E)) : R (c i)=(μ i : 𝕜) • c i :=
+    hR.1.1.apply_eigenvectorBasis rfl i
+  apply c.toBasis.ext
+  intro i
+  have hBc : B (c i)=((μ i^2 : ℝ) : 𝕜) • c i := by
+    rw [← hR.2]
+    change R (R (c i))=_
+    rw [hRc,map_smul,hRc,smul_smul]
+    norm_cast
+    ring
+  have hSc := hS.2.2.2 (μ i^2) (sq_nonneg _) (c i) hBc
+  change S (c i)=_ at hSc
+  rw [Real.sqrt_sq (hμ i)] at hSc
+  exact (hRc i).trans hSc.symm
+
+end SquareRoot042
+
+#print axioms matrix_cayley_hamilton_by_coefficients
+#print axioms cayley_hamilton_printed_proof
+#print axioms real_spectral_multiplier_on_basis
+#print axioms real_spectral_multiplier_coordinate
+#print axioms real_spectral_multiplier_positive
+#print axioms positive_square_root_spectral_formula
+#print axioms positive_operator_square_root_by_spectrum
+
+#eval IO.println "END LIN2-042"
 end Tokuron.LIN2
