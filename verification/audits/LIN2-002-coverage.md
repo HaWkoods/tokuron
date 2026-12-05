@@ -1,0 +1,73 @@
+# LIN2-002 全63項目の対応監査
+
+原稿 blob `9eadb97ee487cfa2a5af886cbd4936ec7a50e48e`、検証コード commit `d0202f5c7283a93220d35927400be43812476227`、blob `017177fc0b12161920a5478667e70a3e95c25eb4`。121宣言・未実行。全63項目に候補を割り当てたが、部分補題を全主張の検証として数えない。
+
+| 番号 | 原稿の主張 | Lean宣言 | 対応・不足 |
+|---|---|---|---|
+| 1 | 商空間の線形性 | `quotient_dimension`, `quotient_kernel`, `quotient_surjective` | 演算の代表元独立性は商の構成に依存 |
+| 2 | 商写像の普遍性 | `quotient_universal` | 同値・一意性 |
+| 3 | 線形写像の準同型定理 | `first_isomorphism` | 同型の存在。自然性は別途 |
+| 4 | 双対基底 | `dual_coordinate_unique`, `dual_coordinate_delta`, `dual_basis_exists`, `dual_dimension` | 基底の存在と座標の対応を照合 |
+| 5 | 双対の演算法則 | `dual_identity`, `dual_composition`, `dual_linearity` | 対応 |
+| 6 | 双対写像の行列 | `dual_transpose_entries` | 成分対応。行列等式への橋渡し |
+| 7 | 零化空間と次元 | `annihilator_dimension`, `double_annihilator`, `quotient_dual` | 同型存在。自然な引き戻しとの一致未完 |
+| 8 | 核・像の双対関係 | `dual_kernel`, `dual_range`, `dual_rank` | 対応 |
+| 9 | 双対による単射・全射の交換 | `dual_injective_of_surjective`, `dual_surjective_of_injective` | 逆方向未完 |
+| 10 | 二重双対 | `bidual_equivalence`, `bidual_naturality` | 評価写像との一致を監査 |
+| 11 | 多項式の基本演算 | `polynomial_ring_laws`, `polynomial_degree_mul` | 対応 |
+| 12 | 多項式の除法 | `polynomial_division` | 存在。一意性未完 |
+| 13 | 因数定理 | `polynomial_factor`, `polynomial_root_count` | 根の重複度込み上界 |
+| 14 | 代入の演算法則 | `polynomial_evaluation`, `polynomial_evaluation_commutes` | 対応 |
+| 15 | 多項式による不変部分空間 | `polynomial_kernel_invariant`, `polynomial_image_invariant` | 任意の不変部分空間への作用未完 |
+| 16 | 最小多項式 | `minpoly_annihilates`, `minpoly_divisibility`, `minpoly_minimal`, `minpoly_monic` | 最小性・整除。明示的一意性未完 |
+| 17 | 特性多項式の基本性質 | `characteristic_polynomial`, `characteristic_basis_independence`, `eigenvalue_characteristic_root` | 対応 |
+| 18 | 多項式と固有ベクトル | `eigenvector_polynomial`, `eigenvalue_minpoly_root` | 対応 |
+| 19 | 異なる固有空間の直和 | `eigenspaces_independent` | 対応 |
+| 20 | 幾何重複度の評価 | `diagonal_charpoly`, `eigenspaces_independent` | 部分：一般の幾何重複度上界未完 |
+| 21 | 複素数の冪根 | `complex_nth_root` | 対応 |
+| 22 | 多項式の絶対値の最小点 | `complex_polynomial_minimum` | 後続の代数学の基本定理を利用。原稿順序の証明未検証 |
+| 23 | 代数学の基本定理 | `complex_polynomial_root`, `complex_polynomial_splits`, `complex_roots_count` | 対応 |
+| 24 | 複素作用素の固有値存在 | `eigenvalue_exists_complex` | 非零有限次元 |
+| 25 | 不変旗の特徴づけ | `upper_triangular_coordinate` | 部分：不変旗との同値未完 |
+| 26 | 複素作用素の三角化 | `complex_primary_decomposition`, `eigenvalue_exists_complex`, `upper_triangular_coordinate` | 部分：三角化の存在未完 |
+| 27 | Cayley--Hamiltonの定理 | `cayley_hamilton` | 対応 |
+| 28 | 最小多項式と特性多項式 | `minimal_divides_characteristic`, `minpoly_degree_bound` | 対応 |
+| 29 | 対角化の判定 | `eigenbasis_spans_eigenspaces`, `eigenspaces_independent`, `diagonalization_minpoly_dvd` | 部分：相異なる一次因子・逆方向未完 |
+| 30 | スペクトル射影の多項式表示 | `spectral_sum_on_components`, `spectral_polynomial_on_components` | 部分：Lagrange射影の構成・冪等性未完 |
+| 31 | Bézout恒等式 | `bezout_gcd`, `bezout_coprime` | 部分：モニック最大公約多項式の一意性未完 |
+| 32 | 互いに素な因子による核の分解 | `coprime_kernel_decomposition`, `coprime_kernel_disjoint`, `coprime_kernel_sup` | 対応 |
+| 33 | 一次分解 | `complex_primary_decomposition`, `generalized_eigenspaces_independent`, `nilpotent_shift` | 複素版。一般分解体・制限作用素の冪零性未完 |
+| 34 | 一般固有空間の安定化 | `generalized_eigenspace_stabilizes` | 対応 |
+| 35 | 冪零作用素の鎖基底 | `nilpotent_chain_power` | 部分：鎖基底の存在未完 |
+| 36 | Jordan標準形 | `jordan_chain_eigenvector`, `jordan_block_count_step`, `nilpotent_chain_power` | 部分：標準形の存在・一意性未完 |
+| 37 | 標準形と二つの多項式 | `diagonal_charpoly`, `jordan_block_count_step` | 部分：特性・最小多項式のブロック公式未完 |
+| 38 | Cauchy--Schwarzの不等式 | `cauchy_schwarz`, `cauchy_schwarz_equality` | 等号は非零の場合。零ベクトルを含む線形従属との対応未完 |
+| 39 | ノルムと三角不等式 | `norm_homogeneous`, `triangle`, `pythagoras` | 対応 |
+| 40 | Gram--Schmidtの直交化 | `gram_schmidt_orthonormal`, `gram_schmidt_normalized_prefix`, `orthonormal_basis_exists` | 対応 |
+| 41 | 正規直交座標 | `orthonormal_expansion`, `parseval` | 引数の逆転 |
+| 42 | 直交分解 | `orthogonal_decomposition`, `projection_residual`, `orthonormal_expansion` | 射影の基底表示は未完 |
+| 43 | 直交射影の基本性質 | `projection_idempotent`, `projection_contraction`, `projection_kernel` | 像・核を同一空間の射影で照合する必要あり |
+| 44 | 最良近似 | `projection_best` | 最小性。唯一性未完 |
+| 45 | 有限次元Riesz表現 | `riesz_representation_continuous` | 連続双対版。代数的双対との橋渡し未完 |
+| 46 | 随伴の存在・行列表示 | `adjoint_relation`, `adjoint_matrix` | 存在はMathlib定義を利用。一意性未完 |
+| 47 | 随伴の演算法則 | `adjoint_involutive`, `adjoint_composition` | 共役線形性未完 |
+| 48 | 随伴の核と像 | `adjoint_kernel_range`, `adjoint_range_kernel`, `adjoint_square_kernel` | 対応 |
+| 49 | ユニタリ作用素の特徴づけ | `isometry_adjoint` | 部分：全射性・基底写像との同値未完 |
+| 50 | 正規作用素のノルム等式 | `normal_norm` | 部分：シフトの正規性、核の等式未完 |
+| 51 | 一般の基底における随伴 | `gram_adjoint_equation` | 条件付き代数計算。内積から行列等式の導出未完 |
+| 52 | 複素正規作用素のスペクトル定理 | `normal_norm`, `selfadjoint_orthonormal_eigenbasis` | 部分：複素正規作用素一般の固有基底の存在・逆方向未完 |
+| 53 | 実自己随伴作用素のスペクトル定理 | `selfadjoint_orthonormal_eigenbasis` | 実自己随伴の対角化。逆方向未完 |
+| 54 | 直交スペクトル分解 | `selfadjoint_eigenspaces_orthogonal`, `spectral_sum_on_components` | 自己随伴版。複素正規一般と射影表示未完 |
+| 55 | 正作用素の固有値判定 | `gram_positive`, `positive_eigenvalues` | 正の固有値判定の逆方向と正定値版未完 |
+| 56 | 正作用素の平方根 | `positive_square_root_diagonal` | 部分：一般作用素の正平方根の存在・一意性未完 |
+| 57 | 特異値分解 | `singular_values_nonnegative`, `singular_values_sorted`, `singular_values_rank`, `singular_values_gram`, `svd_right_basis`, `singular_left_vector_norm_real` | 部分：左右の完全な基底・分解行列未完 |
+| 58 | 作用素ノルム | `diagonal_operator_bound`, `singular_values_sorted` | 部分：一般作用素の最大特異値との一致未完 |
+| 59 | 極分解 | `polar_isometry_on_range` | 部分：極分解の構成・一意性・ユニタリ性未完 |
+| 60 | 主軸変換 | `selfadjoint_orthonormal_eigenbasis`, `principal_axis_diagonal`, `positive_eigenvalues` | 部分：座標変換と正定値の同値未完 |
+| 61 | 最小二乗法 | `normal_equation_iff`, `normal_equation_exists`, `normal_equation_minimizers` | 最小二乗解の存在と特徴づけ。ノルム最小解とSVD表示未完 |
+| 62 | Frobeniusノルムの不変性 | `frobenius_diagonal`, `singular_values_gram` | 部分：基底不変性・ノルム公理未完 |
+| 63 | 最良低階数近似 | `low_rank_operator_lower_bound`, `weighted_tail_bound` | 部分：次元によるベクトル選択・Frobeniusの評価と最適性未完 |
+
+## 留保
+
+全63件の完全形式化は未達。特にJordan標準形の存在・一意性、複素正規作用素のスペクトル定理、SVD・極分解の存在、Eckart–Young定理は補助命題段階。複素内積の引数の順序は原稿とMathlibで逆。初回参照のAxler第4版は LIN2-001-plan.md に記録。初回ログの修正は未実行。原稿は変更しない。
