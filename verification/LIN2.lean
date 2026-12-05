@@ -5,7 +5,7 @@ open scoped BigOperators InnerProductSpace
 
 namespace Tokuron.LIN2
 
--- LIN2-003. Statements based on lectures/LIN2/main.tex.
+-- LIN2-004. Statements based on lectures/LIN2/main.tex.
 -- Library results are not a verification of the printed proofs.
 -- Mathlib's inner product is linear in the second slot; the lecture
 -- uses the reversed convention.
@@ -591,9 +591,11 @@ theorem adjoint_composition (T : E →ₗ[𝕜] F) (S : F →ₗ[𝕜] G) :
 theorem gram_positive (T : E →ₗ[𝕜] F) :
     (T.adjoint.comp T).IsPositive := T.isPositive_adjoint_comp_self
 
+omit [FiniteDimensional 𝕜 E] in
 theorem selfadjoint_eigenvalues_real (T : E →ₗ[𝕜] E) (h : T.IsSymmetric)
     (a : 𝕜) (ha : Module.End.HasEigenvalue T a) : star a=a := h.conj_eigenvalue_eq_self ha
 
+omit [FiniteDimensional 𝕜 E] in
 theorem selfadjoint_eigenspaces_orthogonal (T : E →ₗ[𝕜] E) (h : T.IsSymmetric) :
     OrthogonalFamily 𝕜 (fun a => Module.End.eigenspace T a) (fun a => (Module.End.eigenspace T a).subtypeₗᵢ) :=
   h.orthogonalFamily_eigenspaces
@@ -622,7 +624,8 @@ theorem svd_right_basis (T : E →ₗ[𝕜] F) :
   refine ⟨T.isSymmetric_adjoint_comp_self.eigenvectorBasis rfl,?_⟩
   intro i
   rw [T.sq_singularValues_fin rfl i]
-  simpa using T.isSymmetric_adjoint_comp_self.apply_eigenvectorBasis rfl i
+  simpa only [LinearMap.comp_apply] using
+    T.isSymmetric_adjoint_comp_self.apply_eigenvectorBasis rfl i
 
 -- Normal equations in the continuous-linear-map formulation.
 omit [FiniteDimensional 𝕜 E] [FiniteDimensional 𝕜 F] in
@@ -961,5 +964,5 @@ end RankApproximation
 
 #print axioms count_initial_segment
 
-#eval IO.println "END LIN2-003"
+#eval IO.println "END LIN2-004"
 end Tokuron.LIN2
