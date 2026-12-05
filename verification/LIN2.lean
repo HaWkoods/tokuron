@@ -5,7 +5,7 @@ open scoped BigOperators InnerProductSpace
 
 namespace Tokuron.LIN2
 
--- LIN2-020. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
+-- LIN2-021. Work in progress. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
 -- Library results are not a verification of the printed proofs.
 -- Mathlib's inner product is linear in the second slot; the lecture
 -- uses the reversed convention.
@@ -2944,5 +2944,653 @@ end Jordan020
 #print axioms jordan_nilpotent_kernel_dimension
 #print axioms jordan_nilpotent_block_count_unique
 
-#eval IO.println "END LIN2-020"
+
+/-
+Jordan-chain existence proof adapted from Deicyde/atlas-lean, revision 035e1808,
+MathlibExt/LinearAlgebra/Matrix/JordanNormalForm.lean (blob dca741e6db467a7da519185110ba157d94d56aeb).
+Copyright (c) Meta Platforms, Inc. and affiliates. All rights reserved.
+Modifications: namespace isolation, omit the matrix corollaries, adapt the
+chain representation to Pending.JordanData. The original proof follows the
+range-induction argument in lecture 9. This is a work-in-progress, not a
+verified result for the pinned Mathlib environment.
+Original LICENSE follows (applies to the adapted portion).
+
+Codebase is not intended for use to train, fine-tune, distill, evaluate, or otherwise develop ML models
+
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+
+-/
+namespace JordanExistence021
+universe v
+variable {K : Type*} [Field K]
+
+private def jordanRangeMap
+    {V : Type*} [AddCommGroup V] [Module K V] (f : Module.End K V) :
+    V →ₗ[K] f.range :=
+  f.codRestrict f.range fun x => ⟨x, rfl⟩
+
+private noncomputable def jordanRangePreimage
+    {V : Type*} [AddCommGroup V] [Module K V] (f : Module.End K V) (x : f.range) : V :=
+  Classical.choose x.property
+
+private theorem jordanRangePreimage_spec
+    {V : Type*} [AddCommGroup V] [Module K V] (f : Module.End K V) (x : f.range) :
+    f (jordanRangePreimage f x) = x :=
+  Classical.choose_spec x.property
+
+private noncomputable def jordanLiftedChains
+    {V ι : Type*} [AddCommGroup V] [Module K V] (f : Module.End K V)
+    (d : ι → ℕ) (b : Basis (Σ i, Fin (d i + 1)) K f.range) :
+    (Σ i, Fin (d i + 1 + 1)) → V :=
+  fun p => Fin.lastCases
+    (jordanRangePreimage f (b ⟨p.1, Fin.last (d p.1)⟩))
+    (fun q => (b ⟨p.1, q⟩ : f.range).1) p.2
+
+private def jordanAugmentEquiv {ι J : Type*} (d : ι → ℕ) :
+    ((Σ i, Fin (d i + 1 + 1)) ⊕ J) ≃
+      (Σ q : ι ⊕ J, Fin (Sum.elim (fun i => d i + 1) (fun _ => 0) q + 1)) where
+  toFun
+    | Sum.inl p => ⟨Sum.inl p.1, p.2⟩
+    | Sum.inr j => ⟨Sum.inr j, 0⟩
+  invFun
+    | ⟨Sum.inl i, j⟩ => Sum.inl ⟨i, j⟩
+    | ⟨Sum.inr j, _⟩ => Sum.inr j
+  left_inv x := by cases x <;> rfl
+  right_inv x := by
+    obtain ⟨i, j⟩ := x
+    cases i with
+    | inl i => rfl
+    | inr i =>
+      change (⟨Sum.inr i, (0 : Fin 1)⟩ :
+        Σ q : ι ⊕ J, Fin (Sum.elim (fun i => d i + 1) (fun _ => 0) q + 1)) =
+          ⟨Sum.inr i, j⟩
+      congr
+      apply Fin.ext
+      omega
+
+private theorem jordan_sumExtend_inl
+    {V ι : Type*} [AddCommGroup V] [Module K V]
+    (c : ι → V) (hc : LinearIndependent K c) (i : ι) :
+    Basis.sumExtend hc (Sum.inl i) = c i := by
+  simp [Basis.sumExtend]
+  rfl
+
+private theorem jordan_liftedChains_linearIndependent
+    {V W ι : Type*} [AddCommGroup V] [Module K V] [AddCommGroup W] [Module K W]
+    [Finite ι] (d : ι → ℕ) (b : Basis (Σ i, Fin (d i + 1)) K W)
+    (F : V →ₗ[K] W) (E : W →ₗ[K] V) (hE : E.ker = ⊥)
+    (c : (Σ i, Fin (d i + 1 + 1)) → V)
+    (hc0 : ∀ i, F (c ⟨i, 0⟩) = 0)
+    (hcs : ∀ i (j : Fin (d i + 1)), F (c ⟨i, j.succ⟩) = b ⟨i, j⟩)
+    (hc0' : ∀ i, c ⟨i, 0⟩ = E (b ⟨i, 0⟩)) :
+    LinearIndependent K c := by
+  let _ := Fintype.ofFinite ι
+  rw [Fintype.linearIndependent_iff]
+  intro a ha
+  have hFa : ∑ p, a p • F (c p) = 0 := calc
+    _ = F (∑ p, a p • c p) := by simp
+    _ = 0 := by rw [ha, map_zero]
+  have himage : ∑ p : Σ i, Fin (d i + 1), a ⟨p.1, p.2.succ⟩ • b p = 0 := by
+    rw [Fintype.sum_sigma] at hFa ⊢
+    simpa only [Fin.sum_univ_succ, hc0, hcs, smul_zero, zero_add] using hFa
+  have hsucc := (Fintype.linearIndependent_iff.mp b.linearIndependent)
+    (fun p => a ⟨p.1, p.2.succ⟩) himage
+  have hsucc' : ∀ i (j : Fin (d i + 1)), a ⟨i, j.succ⟩ = 0 :=
+    fun i j => hsucc ⟨i, j⟩
+  have hbottom : ∑ i, a ⟨i, 0⟩ • E (b ⟨i, 0⟩) = 0 := by
+    rw [Fintype.sum_sigma] at ha
+    calc
+      _ = ∑ i, ∑ j, a ⟨i, j⟩ • c ⟨i, j⟩ := by
+        apply Finset.sum_congr rfl
+        intro i _
+        rw [Fin.sum_univ_succ, hc0']
+        simp [hsucc']
+      _ = 0 := ha
+  have hbottomLI : LinearIndependent K (fun i => E (b ⟨i, 0⟩)) :=
+    (b.linearIndependent.comp (fun i => ⟨i, 0⟩) (by
+      intro i j h
+      exact (Sigma.ext_iff.mp h).1)).map' E hE
+  have hzero := (Fintype.linearIndependent_iff.mp hbottomLI)
+    (fun i => a ⟨i, 0⟩) hbottom
+  rintro ⟨i, j⟩
+  refine Fin.cases (hzero i) (fun q => ?_) j
+  simpa using hsucc' i q
+
+private theorem jordan_nilpotentRangeStep
+    {V ι : Type v} [AddCommGroup V] [Module K V] [FiniteDimensional K V] [Finite ι]
+    (f : Module.End K V) (d : ι → ℕ)
+    (b : Basis (Σ i, Fin (d i + 1)) K f.range)
+    (hmap : Set.MapsTo f f.range f.range)
+    (hz : ∀ i, (f.restrict hmap) (b ⟨i, 0⟩) = 0)
+    (hs : ∀ i (j : Fin (d i)),
+      (f.restrict hmap) (b ⟨i, j.succ⟩) = b ⟨i, j.castSucc⟩) :
+    ∃ (ι' : Type v) (_ : Fintype ι') (d' : ι' → ℕ)
+      (b' : Basis (Σ i, Fin (d' i + 1)) K V),
+      (∀ i, f (b' ⟨i, 0⟩) = 0) ∧
+        ∀ i (j : Fin (d' i)), f (b' ⟨i, j.succ⟩) = b' ⟨i, j.castSucc⟩ := by
+  let _ := Fintype.ofFinite ι
+  let c := jordanLiftedChains f d b
+  have hc0 : ∀ i, jordanRangeMap f (c ⟨i, 0⟩) = 0 := by
+    intro i
+    have h0 : (0 : Fin (d i + 1 + 1)) = (0 : Fin (d i + 1)).castSucc := by rfl
+    rw [h0]
+    simp only [c, jordanLiftedChains, Fin.lastCases_castSucc]
+    exact hz i
+  have hcs : ∀ i (j : Fin (d i + 1)),
+      jordanRangeMap f (c ⟨i, j.succ⟩) = b ⟨i, j⟩ := by
+    intro i j
+    refine Fin.lastCases ?_ (fun q => ?_) j
+    · rw [Fin.succ_last]
+      simp only [Nat.succ_eq_add_one, c, jordanLiftedChains, Fin.lastCases_last]
+      apply Subtype.ext
+      exact jordanRangePreimage_spec f (b ⟨i, Fin.last (d i)⟩)
+    · rw [Fin.succ_castSucc]
+      simp only [c, jordanLiftedChains, Fin.lastCases_castSucc]
+      exact hs i q
+  have hc0' : ∀ i, c ⟨i, 0⟩ = f.range.subtype (b ⟨i, 0⟩) := by
+    intro i
+    have h0 : (0 : Fin (d i + 1 + 1)) = (0 : Fin (d i + 1)).castSucc := by rfl
+    rw [h0]
+    simp only [c, jordanLiftedChains, Fin.lastCases_castSucc]
+    rfl
+  have hc : LinearIndependent K c :=
+    jordan_liftedChains_linearIndependent d b (jordanRangeMap f) f.range.subtype
+      (by simp) c hc0 hcs hc0'
+  let B := Basis.sumExtend hc
+  let J := Basis.sumExtendIndex hc
+  let g : f.range →ₗ[K] V := b.constr K fun p => c ⟨p.1, p.2.succ⟩
+  have hFg : jordanRangeMap f ∘ₗ g = LinearMap.id := by
+    apply b.ext
+    intro p
+    rw [LinearMap.comp_apply]
+    change jordanRangeMap f ((b.constr K fun p => c ⟨p.1, p.2.succ⟩) (b p)) = _
+    rw [Basis.constr_basis]
+    exact hcs p.1 p.2
+  let w : ((Σ i, Fin (d i + 1 + 1)) ⊕ J) → V := fun q =>
+    match q with
+    | Sum.inl p => c p
+    | Sum.inr j => B (Sum.inr j) - g (jordanRangeMap f (B (Sum.inr j)))
+  have hgmem (x : f.range) : g x ∈ Submodule.span K (Set.range c) := by
+    rw [← b.sum_repr x]
+    simp only [map_sum, map_smul, g, Basis.constr_basis]
+    exact Submodule.sum_mem _ fun p _ =>
+      Submodule.smul_mem _ _ (Submodule.subset_span
+        (Set.mem_range_self (⟨p.1, p.2.succ⟩ : Σ i, Fin (d i + 1 + 1))))
+  have hcspan : Submodule.span K (Set.range c) ≤ Submodule.span K (Set.range w) :=
+    Submodule.span_mono <| by
+      rintro _ ⟨p, rfl⟩
+      exact Set.mem_range_self (Sum.inl p)
+  have hwspan : ⊤ ≤ Submodule.span K (Set.range w) := by
+    rw [← B.span_eq]
+    apply Submodule.span_le.2
+    rintro _ ⟨q, rfl⟩
+    cases q with
+    | inl p =>
+      rw [jordan_sumExtend_inl c hc p]
+      exact Submodule.subset_span (Set.mem_range_self (Sum.inl p))
+    | inr j =>
+      rw [show B (Sum.inr j) =
+        w (Sum.inr j) + g (jordanRangeMap f (B (Sum.inr j))) by simp [w]]
+      exact Submodule.add_mem _ (Submodule.subset_span (Set.mem_range_self (Sum.inr j)))
+        (hcspan (hgmem _))
+  let _ : Finite ((Σ i, Fin (d i + 1 + 1)) ⊕ J) := Module.Finite.finite_basis B
+  let _ : Finite J := Finite.of_injective
+    (fun j : J => (Sum.inr j : (Σ i, Fin (d i + 1 + 1)) ⊕ J)) Sum.inr_injective
+  let _ := Fintype.ofFinite J
+  let D := basisOfTopLeSpanOfCardEqFinrank w hwspan
+    (Module.finrank_eq_card_basis B).symm
+  have hwker (j : J) : f (w (Sum.inr j)) = 0 := by
+    change f (B (Sum.inr j) - g (jordanRangeMap f (B (Sum.inr j)))) = 0
+    have hh := DFunLike.congr_fun hFg (jordanRangeMap f (B (Sum.inr j)))
+    have hh' : f (g (jordanRangeMap f (B (Sum.inr j)))) = f (B (Sum.inr j)) := by
+      have hh' := congrArg Subtype.val hh
+      change f (g (jordanRangeMap f (B (Sum.inr j)))) = f (B (Sum.inr j)) at hh'
+      exact hh'
+    rw [map_sub, hh']
+    simp
+  let d' : ι ⊕ J → ℕ := Sum.elim (fun i => d i + 1) (fun _ => 0)
+  let e := jordanAugmentEquiv (J := J) d
+  let b' := D.reindex e
+  have hc0V : ∀ i, f (c ⟨i, 0⟩) = 0 := by
+    intro i
+    have hi := congrArg Subtype.val (hc0 i)
+    change f (c ⟨i, 0⟩) = 0 at hi
+    exact hi
+  have hcsV : ∀ i (q : Fin (d i + 1)), f (c ⟨i, q.succ⟩) = c ⟨i, q.castSucc⟩ := by
+    intro i q
+    have hi := congrArg Subtype.val (hcs i q)
+    change f (c ⟨i, q.succ⟩) = (b ⟨i, q⟩ : f.range).1 at hi
+    simpa only [c, jordanLiftedChains, Fin.lastCases_castSucc] using hi
+  refine ⟨ι ⊕ J, inferInstance, d', b', ?_, ?_⟩
+  · rintro (i | j)
+    · simp only [b', d', e, D, w, Basis.reindex_apply, jordanAugmentEquiv,
+        coe_basisOfTopLeSpanOfCardEqFinrank]
+      convert hc0V i using 1
+      rfl
+    · simpa [b', d', e, D, w, Basis.reindex_apply, jordanAugmentEquiv] using hwker j
+  · rintro (i | j) q
+    · simpa [b', d', e, D, w, Basis.reindex_apply, jordanAugmentEquiv] using hcsV i q
+    · exact Fin.elim0 q
+
+private theorem jordan_exists_chainBasis_of_isNilpotent_aux
+    {V : Type v} [AddCommGroup V] [Module K V] [FiniteDimensional K V]
+    (f : Module.End K V) (hf : IsNilpotent f) :
+    ∃ (ι : Type v) (_ : Fintype ι) (d : ι → ℕ)
+      (b : Basis (Σ i, Fin (d i + 1)) K V),
+      (∀ i, f (b ⟨i, 0⟩) = 0) ∧
+        ∀ i (j : Fin (d i)), f (b ⟨i, j.succ⟩) = b ⟨i, j.castSucc⟩ := by
+  induction hn : finrank K V using Nat.strong_induction_on generalizing V with
+  | h n ih =>
+      by_cases hn0 : n = 0
+      · have hzero : finrank K V = 0 := hn.trans hn0
+        have _ : Subsingleton V := Module.finrank_zero_iff.mp hzero
+        let ι := PEmpty
+        let d : ι → ℕ := PEmpty.elim
+        let b : Basis (Σ i, Fin (d i + 1)) K V := Basis.empty V
+        refine ⟨ι, inferInstance, d, b, ?_, ?_⟩
+        · intro i
+          exact i.elim
+        · intro i
+          exact i.elim
+      · have hnpos : 0 < n := Nat.pos_of_ne_zero hn0
+        let _ : Nontrivial V := Module.nontrivial_of_finrank_pos (hn.symm ▸ hnpos)
+        have hmap : Set.MapsTo f f.range f.range := by
+          rintro _ ⟨x, rfl⟩
+          exact ⟨f x, rfl⟩
+        have hrange : f.range ≠ ⊤ := by
+          intro htop
+          exact hf.not_isUnit ((LinearMap.isUnit_iff_range_eq_top f).2 htop)
+        have hrank : finrank K f.range < n := by
+          rw [← hn]
+          exact Submodule.finrank_lt hrange
+        have hfr : IsNilpotent (f.restrict hmap) :=
+          Module.End.isNilpotent.restrict hmap hf
+        obtain ⟨ι, hι, d, b, hz, hs⟩ :=
+          ih (finrank K f.range) hrank (f.restrict hmap) hfr rfl
+        let _ : Fintype ι := hι
+        exact jordan_nilpotentRangeStep f d b hmap hz hs
+
+
+/-- A nilpotent endomorphism has a basis made of Jordan chains. -/
+theorem exists_jordanBasis_of_isNilpotent
+    {V : Type v} [AddCommGroup V] [Module K V] [FiniteDimensional K V]
+    (f : Module.End K V) (hf : IsNilpotent f) :
+    ∃ (k : ℕ) (d : Fin k → ℕ) (b : Basis (Σ i, Fin (d i + 1)) K V),
+      (∀ i, f (b ⟨i, 0⟩) = 0) ∧
+      (∀ i (j : Fin (d i)), f (b ⟨i, j.succ⟩) = b ⟨i, j.castSucc⟩) := by
+  classical
+  obtain ⟨ι, hι, d, b, hzero, hsucc⟩ := jordan_exists_chainBasis_of_isNilpotent_aux f hf
+  let _ : Fintype ι := hι
+  let eι := Fintype.equivFin ι
+  let d' : Fin (Fintype.card ι) → ℕ := fun i ↦ d (eι.symm i)
+  let eσ : (Σ i, Fin (d i + 1)) ≃ (Σ i, Fin (d' i + 1)) :=
+    Equiv.sigmaCongrLeft' eι
+  let b' := b.reindex eσ
+  have hzero' : ∀ i, f (b' ⟨i, 0⟩) = 0 := by
+    intro i
+    simpa [b', eσ, d', eι, Basis.reindex_apply, Equiv.sigmaCongrLeft'] using
+      hzero (eι.symm i)
+  have hsucc' : ∀ i (j : Fin (d' i)),
+      f (b' ⟨i, j.succ⟩) = b' ⟨i, j.castSucc⟩ := by
+    intro i j
+    simpa [b', eσ, d', eι, Basis.reindex_apply, Equiv.sigmaCongrLeft'] using
+      hsucc (eι.symm i) j
+  exact ⟨Fintype.card ι, d', b', hzero', hsucc'⟩
+
+private theorem jordan_isInternal_maxGenEigenspace_roots
+    {V : Type v} [DecidableEq K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
+    (f : Module.End K V) (hf : f.charpoly.Splits) :
+    DirectSum.IsInternal
+      (fun μ : f.charpoly.roots.toFinset ↦ f.maxGenEigenspace (μ : K)) := by
+  classical
+  let S := f.charpoly.roots.toFinset
+  let A : S → Submodule K V := fun μ ↦ f.maxGenEigenspace (μ : K)
+  have hind : iSupIndep A :=
+    f.independent_maxGenEigenspace.comp Subtype.coe_injective
+  have hfinrank : finrank K (↑(⨆ μ, A μ)) = ∑ μ, finrank K (A μ) := by
+    calc
+      finrank K (↑(⨆ μ, A μ)) =
+          finrank K (LinearMap.range (DirectSum.coeLinearMap A)) := by
+            rw [DirectSum.range_coeLinearMap]
+      _ = finrank K (DirectSum S fun μ ↦ A μ) :=
+        LinearMap.finrank_range_of_inj hind.dfinsupp_lsum_injective
+      _ = ∑ μ, finrank K (A μ) := Module.finrank_directSum K (fun μ : S ↦ A μ)
+  have hsum : ∑ μ : S, f.charpoly.rootMultiplicity (μ : K) = finrank K V := by
+    calc
+      ∑ μ : S, f.charpoly.rootMultiplicity (μ : K) =
+          ∑ μ ∈ f.charpoly.roots.toFinset, f.charpoly.roots.count μ := by
+            simpa only [S, Polynomial.count_roots] using
+              (Finset.sum_subtype f.charpoly.roots.toFinset (fun _ ↦ Iff.rfl)
+                (fun μ ↦ f.charpoly.rootMultiplicity μ)).symm
+      _ = f.charpoly.roots.card := Multiset.toFinset_sum_count_eq _
+      _ = f.charpoly.natDegree := hf.natDegree_eq_card_roots.symm
+      _ = finrank K V := f.charpoly_natDegree
+  have htop : ⨆ μ, A μ = ⊤ := by
+    apply Submodule.eq_top_of_finrank_eq
+    rw [hfinrank]
+    simpa only [A, LinearMap.finrank_maxGenEigenspace_eq] using hsum
+  simpa only [A, S] using
+    DirectSum.isInternal_submodule_of_iSupIndep_of_iSup_eq_top hind htop
+
+/-- An endomorphism with split characteristic polynomial has a Jordan-chain basis. -/
+theorem exists_jordanBasis_of_charpoly_splits
+    {V : Type v} [AddCommGroup V] [Module K V] [FiniteDimensional K V]
+    (f : Module.End K V) (hf : f.charpoly.Splits) :
+    ∃ (k : ℕ) (d : Fin k → ℕ) (μ : Fin k → K)
+      (b : Basis (Σ i, Fin (d i + 1)) K V),
+      (∀ i, f (b ⟨i, 0⟩) = μ i • b ⟨i, 0⟩) ∧
+      (∀ i (j : Fin (d i)),
+        f (b ⟨i, j.succ⟩) = μ i • b ⟨i, j.succ⟩ + b ⟨i, j.castSucc⟩) := by
+  classical
+  let S := f.charpoly.roots.toFinset
+  let E : S → Submodule K V := fun a ↦ f.maxGenEigenspace (a : K)
+  let hsub (a : S) : Set.MapsTo (f - algebraMap K (Module.End K V) (a : K)) (E a) (E a) :=
+    f.mapsTo_maxGenEigenspace_of_comm
+      (Algebra.mul_sub_algebraMap_commutes f (a : K)) (a : K)
+  let N (a : S) : Module.End K (E a) :=
+    (f - algebraMap K (Module.End K V) (a : K)).restrict (hsub a)
+  have hnil (a : S) : IsNilpotent (N a) := by
+    simpa only [N, E, hsub] using
+      f.isNilpotent_restrict_maxGenEigenspace_sub_algebraMap (a : K) (hsub a)
+  have hex (a : S) := exists_jordanBasis_of_isNilpotent (N a) (hnil a)
+  choose k d b hb using hex
+  have hzeroN (a : S) := (hb a).1
+  have hsuccN (a : S) := (hb a).2
+  have hzeroV (a : S) (i : Fin (k a)) :
+      f (b a ⟨i, 0⟩ : E a) = (a : K) • (b a ⟨i, 0⟩ : E a) := by
+    have h := congrArg Subtype.val (hzeroN a i)
+    change f (b a ⟨i, 0⟩ : E a) - (a : K) • (b a ⟨i, 0⟩ : E a) = 0 at h
+    exact sub_eq_zero.mp h
+  have hsuccV (a : S) (i : Fin (k a)) (j : Fin (d a i)) :
+      f (b a ⟨i, j.succ⟩ : E a) =
+        (a : K) • (b a ⟨i, j.succ⟩ : E a) + (b a ⟨i, j.castSucc⟩ : E a) := by
+    have h := congrArg Subtype.val (hsuccN a i j)
+    change f (b a ⟨i, j.succ⟩ : E a) - (a : K) • (b a ⟨i, j.succ⟩ : E a) =
+      (b a ⟨i, j.castSucc⟩ : E a) at h
+    rw [sub_eq_iff_eq_add] at h
+    simpa only [add_comm] using h
+  let hinter : DirectSum.IsInternal E := by
+    simpa only [E, S] using jordan_isInternal_maxGenEigenspace_roots f hf
+  let B := hinter.collectedBasis b
+  let I := Σ a : S, Fin (k a)
+  let dI : I → ℕ := fun q ↦ d q.1 q.2
+  let μI : I → K := fun q ↦ (q.1 : K)
+  let eassoc : (Σ a : S, Σ i : Fin (k a), Fin (d a i + 1)) ≃
+      (Σ q : I, Fin (dI q + 1)) :=
+    (Equiv.sigmaAssoc (fun a (i : Fin (k a)) ↦ Fin (d a i + 1))).symm
+  let BI := B.reindex eassoc
+  have hzeroI : ∀ q, f (BI ⟨q, 0⟩) = μI q • BI ⟨q, 0⟩ := by
+    rintro ⟨a, i⟩
+    simpa [BI, B, eassoc, dI, μI, Basis.reindex_apply, Equiv.sigmaAssoc,
+      DirectSum.IsInternal.collectedBasis_coe] using hzeroV a i
+  have hsuccI : ∀ q (j : Fin (dI q)),
+      f (BI ⟨q, j.succ⟩) = μI q • BI ⟨q, j.succ⟩ + BI ⟨q, j.castSucc⟩ := by
+    rintro ⟨a, i⟩ j
+    simpa [BI, B, eassoc, dI, μI, Basis.reindex_apply, Equiv.sigmaAssoc,
+      DirectSum.IsInternal.collectedBasis_coe] using hsuccV a i j
+  let eI := Fintype.equivFin I
+  let d' : Fin (Fintype.card I) → ℕ := fun i ↦ dI (eI.symm i)
+  let μ' : Fin (Fintype.card I) → K := fun i ↦ μI (eI.symm i)
+  let eσ : (Σ q, Fin (dI q + 1)) ≃ (Σ i, Fin (d' i + 1)) :=
+    Equiv.sigmaCongrLeft' eI
+  let b' := BI.reindex eσ
+  have hzero' : ∀ i, f (b' ⟨i, 0⟩) = μ' i • b' ⟨i, 0⟩ := by
+    intro i
+    simpa [b', eσ, d', μ', eI, Basis.reindex_apply, Equiv.sigmaCongrLeft'] using
+      hzeroI (eI.symm i)
+  have hsucc' : ∀ i (j : Fin (d' i)),
+      f (b' ⟨i, j.succ⟩) = μ' i • b' ⟨i, j.succ⟩ + b' ⟨i, j.castSucc⟩ := by
+    intro i j
+    simpa [b', eσ, d', μ', eI, Basis.reindex_apply, Equiv.sigmaCongrLeft'] using
+      hsuccI (eI.symm i) j
+  exact ⟨Fintype.card I, d', μ', b', hzero', hsucc'⟩
+
+
+end JordanExistence021
+
+-- Convert the zero/successor description of each chain into the course's
+-- JordanData representation without changing the statement to be proved.
+noncomputable def jordanDataOfChains {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
+    (T : Module.End K V) {r : ℕ} (d : Fin r → ℕ) (μ : Fin r → K)
+    (b : Basis (Σ i : Fin r, Fin (d i + 1)) K V)
+    (hz : ∀ i, T (b ⟨i,0⟩) = μ i • b ⟨i,0⟩)
+    (hs : ∀ i (j : Fin (d i)), T (b ⟨i,j.succ⟩) =
+      μ i • b ⟨i,j.succ⟩ + b ⟨i,j.castSucc⟩) : Pending.JordanData T := by
+  refine ⟨r,fun i => d i+1,μ,fun i => Nat.succ_pos _,b,?_⟩
+  intro i j
+  refine Fin.cases ?_ (fun q => ?_) j
+  · simpa using hz i
+  · rw [if_neg (by simp : q.succ.val ≠ 0)]
+    have he : (⟨q.succ.val-1,lt_of_le_of_lt (Nat.sub_le _ _) q.succ.isLt⟩ :
+        Fin (d i+1)) = q.castSucc := by
+      apply Fin.ext
+      simp
+    rw [he]
+    exact hs i q
+
+theorem nilpotent_chain_basis_full {K V : Type*} [Field K] [AddCommGroup V]
+    [Module K V] [FiniteDimensional K V] (N : Module.End K V) :
+    Pending.NilpotentChainBasisGoal N := by
+  intro hN
+  obtain ⟨r,d,b,hz,hs⟩ := JordanExistence021.exists_jordanBasis_of_isNilpotent N hN
+  let J := jordanDataOfChains N d (fun _ => 0) b (by simpa using hz) (by simpa using hs)
+  exact ⟨J,fun i => rfl⟩
+
+theorem jordan_exists_of_splits {K V : Type*} [Field K] [AddCommGroup V]
+    [Module K V] [FiniteDimensional K V] (T : Module.End K V)
+    (hT : T.charpoly.Splits) : Nonempty (Pending.JordanData T) := by
+  obtain ⟨r,d,μ,b,hz,hs⟩ := JordanExistence021.exists_jordanBasis_of_charpoly_splits T hT
+  exact ⟨jordanDataOfChains T d μ b hz hs⟩
+
+theorem complex_jordan_exists {V : Type*} [AddCommGroup V] [Module ℂ V]
+    [FiniteDimensional ℂ V] (T : Module.End ℂ V) : Nonempty (Pending.JordanData T) :=
+  jordan_exists_of_splits T (complex_polynomial_splits T.charpoly)
+
+#print axioms nilpotent_chain_basis_full
+#print axioms jordan_exists_of_splits
+#print axioms complex_jordan_exists
+
+
+#eval IO.println "END LIN2-021"
 end Tokuron.LIN2
