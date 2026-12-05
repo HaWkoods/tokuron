@@ -5,7 +5,7 @@ open scoped BigOperators InnerProductSpace
 
 namespace Tokuron.LIN2
 
--- LIN2-016. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
+-- LIN2-017. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
 -- Library results are not a verification of the printed proofs.
 -- Mathlib's inner product is linear in the second slot; the lecture
 -- uses the reversed convention.
@@ -2292,6 +2292,157 @@ theorem eckart_young_operator_optimal (T B : E →ₗ[𝕜] F)
 
 end RankApproximation016
 
+section RankApproximation017
+variable {𝕜 E F : Type*} [RCLike 𝕜]
+  [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E]
+  [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 F]
+
+-- Parseval weights of the first k vectors of a second orthonormal basis.
+noncomputable def prefixWeight
+    (v u : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E)
+    (k : ℕ) (i : Fin (Module.finrank 𝕜 E)) : ℝ :=
+  ∑ j : Fin (Module.finrank 𝕜 E), if j.val < k then ‖inner 𝕜 (v i) (u j)‖^2 else 0
+
+theorem prefix_weight_bounds
+    (v u : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E)
+    (k : ℕ) (i : Fin (Module.finrank 𝕜 E)) :
+    0 ≤ prefixWeight v u k i ∧ prefixWeight v u k i ≤ 1 := by
+  unfold prefixWeight
+  constructor
+  · apply Finset.sum_nonneg
+    intro j _
+    split_ifs <;> first | exact le_rfl | positivity
+  · calc
+      _ ≤ ∑ j : Fin (Module.finrank 𝕜 E), ‖inner 𝕜 (v i) (u j)‖^2 := by
+        apply Finset.sum_le_sum
+        intro j _
+        split_ifs <;> first | exact le_rfl | positivity
+      _ = 1 := by rw [u.sum_sq_norm_inner_left, v.orthonormal.norm_eq_one] <;> norm_num
+
+theorem prefix_weight_sum
+    (v u : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E) (k : ℕ) :
+    ∑ i : Fin (Module.finrank 𝕜 E), prefixWeight v u k i = ((min (Module.finrank 𝕜 E) k : ℕ) : ℝ) := by
+  classical
+  unfold prefixWeight
+  rw [Finset.sum_comm, ← count_initial_segment (n := Module.finrank 𝕜 E) (k := k)]
+  apply Finset.sum_congr rfl
+  intro j _
+  by_cases hj : j.val < k
+  · simp only [if_pos hj]
+    rw [v.sum_sq_norm_inner_right, u.orthonormal.norm_eq_one] <;> norm_num
+  · simp [hj]
+
+theorem prefix_singular_energy (T : E →ₗ[𝕜] F)
+    (v u : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E)
+    (h : ∀ i,T.adjoint (T (v i))=(((T.singularValues i)^2 : ℝ) : 𝕜) • v i)
+    (k : ℕ) :
+    (∑ j : Fin (Module.finrank 𝕜 E), if j.val < k then ‖T (u j)‖^2 else 0) ≤
+      ∑ i : Fin (Module.finrank 𝕜 E), if i.val < k then T.singularValues i ^ 2 else 0 := by
+  classical
+  have he : (∑ j : Fin (Module.finrank 𝕜 E), if j.val < k then ‖T (u j)‖^2 else 0) =
+      ∑ i : Fin (Module.finrank 𝕜 E), T.singularValues i ^ 2 * prefixWeight v u k i := by
+    calc
+      _ = ∑ j : Fin (Module.finrank 𝕜 E), ∑ i : Fin (Module.finrank 𝕜 E),
+          if j.val < k then T.singularValues i ^ 2 * ‖inner 𝕜 (v i) (u j)‖^2 else 0 := by
+        apply Finset.sum_congr rfl
+        intro j _
+        by_cases hj : j.val < k
+        · simp only [if_pos hj, singular_weighted_norm T v h (u j)]
+        · simp [hj]
+      _ = ∑ i : Fin (Module.finrank 𝕜 E), ∑ j : Fin (Module.finrank 𝕜 E),
+          if j.val < k then T.singularValues i ^ 2 * ‖inner 𝕜 (v i) (u j)‖^2 else 0 := Finset.sum_comm
+      _ = _ := by
+        apply Finset.sum_congr rfl
+        intro i _
+        rw [prefixWeight, Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro j _
+        by_cases hj : j.val < k <;> simp [hj]
+  rw [he]
+  apply weighted_tail_bound (fun i : Fin (Module.finrank 𝕜 E) => T.singularValues i ^ 2)
+    (prefixWeight v u k) k (T.singularValues k ^ 2) (sq_nonneg _)
+    (prefix_weight_bounds v u k)
+  · intro i
+    by_cases hi : i.val < k
+    · rw [if_pos hi]
+      have hh := T.singularValues_antitone (Nat.le_of_lt hi)
+      nlinarith [mul_nonneg (sub_nonneg.mpr hh)
+        (add_nonneg (T.singularValues_nonneg i) (T.singularValues_nonneg k))]
+    · rw [if_neg hi]
+      have hh := T.singularValues_antitone (Nat.le_of_not_gt hi)
+      nlinarith [mul_nonneg (sub_nonneg.mpr hh)
+        (add_nonneg (T.singularValues_nonneg k) (T.singularValues_nonneg i))]
+  · rw [prefix_weight_sum]
+    exact_mod_cast min_le_right (Module.finrank 𝕜 E) k
+
+-- A singular basis of the competitor is adapted to its kernel, so no
+-- separate basis-extension or dimension argument is necessary.
+theorem eckart_young_frobenius_lower (T B : E →ₗ[𝕜] F)
+    (v : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E)
+    (h : ∀ i,T.adjoint (T (v i))=(((T.singularValues i)^2 : ℝ) : 𝕜) • v i)
+    (k : ℕ) (hB : Module.finrank 𝕜 B.range ≤ k) :
+    (∑ i : Fin (Module.finrank 𝕜 E), if k ≤ i.val then T.singularValues i ^ 2 else 0) ≤
+      Pending.FrobeniusSq (T-B) v := by
+  classical
+  obtain ⟨u,hu⟩ := svd_right_basis B
+  rw [frobenius_basis_independent (T-B) v u]
+  have hprefix := prefix_singular_energy T v u h k
+  have htail : (∑ j, if k ≤ j.val then ‖T (u j)‖^2 else 0) ≤
+      Pending.FrobeniusSq (T-B) u := by
+    unfold Pending.FrobeniusSq
+    apply Finset.sum_le_sum
+    intro j _
+    by_cases hj : k ≤ j.val
+    · have hz := B.singularValues_eq_zero_iff_le_finrank_range.mpr (hB.trans hj)
+      have hn := singular_basis_vector_norm B u hu j
+      rw [hz] at hn
+      have hb := norm_eq_zero.mp hn
+      simp [hj,LinearMap.sub_apply,hb]
+    · rw [if_neg hj]
+      exact sq_nonneg _
+  have htotal := frobenius_singular_values T u
+  unfold Pending.FrobeniusSq at htotal
+  have hsplit : (∑ j : Fin (Module.finrank 𝕜 E), if j.val < k then ‖T (u j)‖^2 else 0) +
+      (∑ j, if k ≤ j.val then ‖T (u j)‖^2 else 0) = ∑ j : Fin (Module.finrank 𝕜 E), ‖T (u j)‖^2 := by
+    rw [← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro j _
+    by_cases hj : j.val < k
+    · simp [hj,not_le_of_gt hj]
+    · simp [hj,Nat.le_of_not_gt hj]
+  have hsplit' : (∑ i : Fin (Module.finrank 𝕜 E), if i.val < k then T.singularValues i ^ 2 else 0) +
+      (∑ i : Fin (Module.finrank 𝕜 E), if k ≤ i.val then T.singularValues i ^ 2 else 0) =
+      ∑ i : Fin (Module.finrank 𝕜 E), T.singularValues i ^ 2 := by
+    rw [← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro i _
+    by_cases hi : i.val < k
+    · simp [hi,not_le_of_gt hi]
+    · simp [hi,Nat.le_of_not_gt hi]
+  linarith only [hprefix,htail,htotal,hsplit,hsplit']
+
+theorem eckart_young_frobenius_optimal (T B : E →ₗ[𝕜] F)
+    (v : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E)
+    (h : ∀ i,T.adjoint (T (v i))=(((T.singularValues i)^2 : ℝ) : 𝕜) • v i)
+    (k : ℕ) (hB : Module.finrank 𝕜 B.range ≤ k) :
+    Pending.FrobeniusSq (T-truncateOperator T v k) v ≤ Pending.FrobeniusSq (T-B) v := by
+  rw [truncate_frobenius_error T v h k]
+  exact eckart_young_frobenius_lower T B v h k hB
+
+theorem eckart_young_full (T : E →ₗ[𝕜] F)
+    (v : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E) (k : ℕ) :
+    Pending.EckartYoungGoal T v k := by
+  intro h
+  refine ⟨truncateOperator T v k, truncate_rank_bound T v k, truncate_formula T v k, ?_, ?_, ?_⟩
+  · intro B hB
+    exact ⟨eckart_young_operator_optimal T B v h k hB,
+      eckart_young_frobenius_optimal T B v h k hB⟩
+  · intro _
+    exact ⟨truncate_operator_error T v h k, truncate_frobenius_error T v h k⟩
+  · exact truncate_exact_of_rank_le T v h k
+
+end RankApproximation017
+
 #print axioms quotient_dimension
 #print axioms quotient_kernel
 #print axioms quotient_surjective
@@ -2534,5 +2685,12 @@ end RankApproximation016
 #print axioms truncate_operator_error
 #print axioms eckart_young_operator_optimal
 
-#eval IO.println "END LIN2-016"
+#print axioms prefix_weight_bounds
+#print axioms prefix_weight_sum
+#print axioms prefix_singular_energy
+#print axioms eckart_young_frobenius_lower
+#print axioms eckart_young_frobenius_optimal
+#print axioms eckart_young_full
+
+#eval IO.println "END LIN2-017"
 end Tokuron.LIN2
