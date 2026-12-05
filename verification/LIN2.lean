@@ -5,7 +5,7 @@ open scoped BigOperators InnerProductSpace
 
 namespace Tokuron.LIN2
 
--- LIN2-050. Work in progress. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
+-- LIN2-051. Work in progress. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
 -- Library results are not a verification of the printed proofs.
 -- Mathlib's inner product is linear in the second slot; the lecture
 -- uses the reversed convention.
@@ -5621,20 +5621,34 @@ theorem eckart_young_in_singular_bases (T : E →ₗ[𝕜] F) (k : ℕ) :
           if h : i.val<k ∧ i.val<Module.finrank 𝕜 T.range then
             ((T.singularValues i : 𝕜)*inner 𝕜 (v i) x) • u ⟨i.val,h.2.trans_le hr⟩
           else 0) ∧
-      Pending.EckartYoungGoal T v k := by
+      Module.finrank 𝕜 (truncateOperator T v k).range≤k ∧
+      (∀ B : E →ₗ[𝕜] F, Module.finrank 𝕜 B.range≤k →
+        T.singularValues k≤‖(T-B).toContinuousLinearMap‖ ∧
+        (∑ i : Fin (Module.finrank 𝕜 E), if k≤i.val then T.singularValues i^2 else 0)≤
+          Pending.FrobeniusSq (T-B) v) ∧
+      ‖(T-truncateOperator T v k).toContinuousLinearMap‖=T.singularValues k ∧
+      Pending.FrobeniusSq (T-truncateOperator T v k) v=
+        (∑ i : Fin (Module.finrank 𝕜 E), if k≤i.val then T.singularValues i^2 else 0) ∧
+      (Module.finrank 𝕜 T.range≤k → truncateOperator T v k=T) := by
   classical
   obtain ⟨v,u,hg,hv,hz⟩ := svd_with_gram_basis T
-  refine ⟨v,u,hv,hz,?_,eckart_young_full T v k⟩
-  intro hr x
-  rw [truncate_formula]
-  apply Finset.sum_congr rfl
-  intro i _
-  by_cases hi : i.val<k
-  · by_cases hj : i.val<Module.finrank 𝕜 T.range
-    · simp only [if_pos hi,dif_pos ⟨hi,hj⟩]
-      rw [hv i ⟨i.val,hj.trans_le hr⟩ rfl hj,smul_smul,mul_comm]
-    · simp [hi,hj,hz i (Nat.le_of_not_gt hj)]
-  · simp [hi]
+  have hop := truncate_operator_error T v hg k
+  have hf := truncate_frobenius_error T v hg k
+  refine ⟨v,u,hv,hz,?_,truncate_rank_bound T v k,?_,hop,hf,
+    truncate_exact_of_rank_le T v hg k⟩
+  · intro hr x
+    rw [truncate_formula]
+    apply Finset.sum_congr rfl
+    intro i _
+    by_cases hi : i.val<k
+    · by_cases hj : i.val<Module.finrank 𝕜 T.range
+      · simp only [if_pos hi,dif_pos ⟨hi,hj⟩]
+        rw [hv i ⟨i.val,hj.trans_le hr⟩ rfl hj,smul_smul,mul_comm]
+      · simp [hi,hj,hz i (Nat.le_of_not_gt hj)]
+    · simp [hi]
+  · intro B hB
+    exact ⟨hop ▸ eckart_young_operator_optimal T B v hg k hB,
+      hf ▸ eckart_young_frobenius_optimal T B v hg k hB⟩
 
 end SVDWitness036
 
@@ -7110,5 +7124,5 @@ end NormStatement049
 #print axioms operator_norm_attained_on_unit_sphere
 #print axioms operator_norm_zero_dimensional_domain
 
-#eval IO.println "END LIN2-050"
+#eval IO.println "END LIN2-051"
 end Tokuron.LIN2
