@@ -9,6 +9,7 @@ Coverage is partial: selected statements across lectures 1–15.
 -/
 namespace Tokuron.TOP
 open Set Filter Topology TopologicalSpace
+open scoped Topology
 noncomputable section
 universe u v w
 section Metric
@@ -428,8 +429,10 @@ theorem t11_4a [T2Space X] (K : Set X) (hK : IsCompact K) :
 theorem c11_5 [CompactSpace X] [T2Space Y] (e : X ≃ Y)
     (he : Continuous e) :
     ∃ h : X ≃ₜ Y, ∀ x, h x = e x := by
-  let h : X ≃ₜ Y := e.toHomeomorphOfContinuous he
-  exact ⟨h, fun _ => rfl⟩
+  have hc : IsClosedMap e := by
+    intro A hA
+    exact (hA.isCompact.image he).isClosed
+  exact ⟨e.toHomeomorphOfContinuousClosed he hc, fun _ => rfl⟩
 
 -- TOP-T-11.6
 theorem t11_6 [CompactSpace X] [T2Space X] : NormalSpace X := inferInstance
@@ -463,7 +466,7 @@ theorem t12_4 : CompactSpace (∀ j, X j) := inferInstance
 -- TOP-C-12.5 (closed rectangles in a finite product)
 theorem c12_5a (n : ℕ) (a b : Fin n → ℝ) :
     IsCompact (Set.pi Set.univ (fun j => Set.Icc (a j) (b j))) := by
-  exact isCompact_pi_infinite (fun j => isCompact_Icc)
+  exact isCompact_univ_pi (fun j => isCompact_Icc)
 theorem c12_5b : CompactSpace (ℕ → Bool) := inferInstance
 end CompactProducts
 
@@ -477,7 +480,7 @@ theorem p13_2b (s : ℕ → X) (x : X) (φ : ℕ → ℕ)
     (hs : CauchySeq s) (hφ : StrictMono φ)
     (h : Tendsto (s ∘ φ) atTop (𝓝 x)) :
     Tendsto s atTop (𝓝 x) := by
-  first | exact tendsto_nhds_of_cauchySeq_of_subseq hs hφ.tendsto_atTop h | exact?
+  exact tendsto_nhds_of_cauchySeq_of_subseq hs hφ.tendsto_atTop h
 theorem p13_2c [CompleteSpace X] (A : Set X) (hA : IsClosed A) :
     IsComplete A := hA.isComplete
 theorem p13_2d (A : Set X) (hA : IsComplete A) : IsClosed A := hA.isClosed
@@ -485,15 +488,15 @@ theorem p13_2d (A : Set X) (hA : IsComplete A) : IsClosed A := hA.isClosed
 -- TOP-D-13.3: TotallyBounded, IsSeqCompact.
 -- TOP-T-13.4
 theorem t13_4a : IsCompact (univ : Set X) ↔ IsSeqCompact (univ : Set X) := by
-  first | exact isCompact_iff_isSeqCompact | exact?
+  exact isCompact_iff_isSeqCompact
 theorem t13_4b : IsCompact (univ : Set X) ↔
     IsComplete (univ : Set X) ∧ TotallyBounded (univ : Set X) := by
-  first | exact isCompact_iff_isComplete_totallyBounded | exact?
+  exact isCompact_iff_totallyBounded_isComplete.trans and_comm
 
 -- TOP-C-13.5
 theorem c13_5 (n : ℕ) (A : Set (EuclideanSpace ℝ (Fin n))) :
     IsCompact A ↔ IsClosed A ∧ Bornology.IsBounded A := by
-  first | exact isCompact_iff_isClosed_bounded | exact?
+  exact Metric.isCompact_iff_isClosed_bounded
 
 -- TOP-T-13.6
 theorem t13_6 [CompactSpace X] (f : X → Y) (hf : Continuous f) :
@@ -518,7 +521,7 @@ theorem t14_3c (x : X) (S : Set (Set X))
 
 -- TOP-T-14.4
 theorem t14_4 (A : Set ℝ) : IsPreconnected A ↔ Set.OrdConnected A := by
-  first | exact isPreconnected_iff_ordConnected | exact?
+  exact isPreconnected_iff_ordConnected
 
 -- TOP-D-14.5: Path; formulation allowing empty spaces.
 def d14_5 : Prop := ∀ x y : X, Nonempty (Path x y)
@@ -526,11 +529,13 @@ def d14_5 : Prop := ∀ x y : X, Nonempty (Path x y)
 -- TOP-T-14.6 (path-connected implies preconnected)
 theorem t14_6a (h : d14_5 (X := X)) : PreconnectedSpace X := by
   by_cases hX : Nonempty X
-  · letI := hX
-    letI : PathConnectedSpace X := ⟨hX, fun x y => h x y⟩
+  · letI : PathConnectedSpace X := ⟨hX, fun x y => h x y⟩
     infer_instance
   · letI : IsEmpty X := not_nonempty_iff.mp hX
-    infer_instance
+    apply preconnectedSpace_iff_univ.mpr
+    have hu : (univ : Set X) = ∅ := by ext x; exact isEmptyElim x
+    rw [hu]
+    exact isPreconnected_empty
 
 -- TOP-D-14.7: connectedComponent.
 -- TOP-P-14.8
@@ -854,7 +859,7 @@ theorem t9_6b : SecondCountableTopology X ↔ SeparableSpace X := by
     infer_instance
   · intro h
     letI := h
-    first | exact UniformSpace.secondCountable_of_separable X | infer_instance
+    exact UniformSpace.secondCountable_of_separable X
 end MetricBasisSupplement
 
 section ProductBasisSupplement
@@ -952,10 +957,7 @@ theorem d6_1 (A : Set X) (U : Set A) :
 -- TOP-D-6.4: Mathlib embedding compared with homeomorphism onto the range.
 theorem d6_4 (f : X → Y) (hf : IsEmbedding f) :
     ∃ e : X ≃ₜ Set.range f, ∀ x, (e x : Y) = f x := by
-  first
-  | exact ⟨hf.toHomeomorph, fun _ => rfl⟩
-  | exact ⟨Homeomorph.ofEmbedding f hf, fun _ => rfl⟩
-  | exact?
+  exact ⟨hf.toHomeomorph, fun _ => rfl⟩
 end UniversalPropertiesSupplement
 
 section ProductSupplement
@@ -1001,7 +1003,7 @@ variable {X : Type u} [TopologicalSpace X]
 theorem p10_5a : RegularSpace X ↔
     ∀ (x : X) (U : Set X), IsOpen U → x ∈ U →
       ∃ V : Set X, IsOpen V ∧ x ∈ V ∧ closure V ⊆ U := by
-  have he := (regularSpace_tfae X).out 0 3
+  have he := (regularSpace_tfae X).out 1 4
   constructor
   · intro h x U ho hx
     obtain ⟨F, hFn, hFc, hFU⟩ := he.mp h x U (ho.mem_nhds hx)
@@ -1077,7 +1079,7 @@ theorem t14_6c (A : Set X) (hA : IsPathConnected A) (f : X → Y)
 -- TOP-T-14.6: nonempty convex subsets in Euclidean space.
 theorem t14_6b (n : ℕ) (A : Set (EuclideanSpace ℝ (Fin n)))
     (hA : Convex ℝ A) (hn : A.Nonempty) : IsPathConnected A := by
-  first | exact hA.isPathConnected hn | exact?
+  exact hA.isPathConnected hn
 end ConnectedSupplement
 
 #print axioms t5_2e
@@ -1212,7 +1214,7 @@ theorem p6_5b (A : Set X) (U : Set A) :
 -- TOP-D-13.1: epsilon characterization of Cauchy sequences.
 theorem d13_1a (s : ℕ → X) :
     CauchySeq s ↔ ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, ∀ m ≥ N, dist (s n) (s m) < ε := by
-  first | exact Metric.cauchySeq_iff | exact?
+  exact Metric.cauchySeq_iff
 
 -- TOP-D-13.3: sequential compactness in explicit sequence form.
 theorem d13_3a (A : Set X) :
@@ -1247,4 +1249,70 @@ end MetricDefinitionAlignment
 #print axioms d3_4Generated
 #print axioms d8_1
 #print axioms d9_1
+section FinalDefinitionSupplement
+variable {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
+-- TOP-D-3.1: basis as the local refinement formulation.
+theorem d3_1 (B : Set (Set X)) (h : IsTopologicalBasis B) (U : Set X) :
+    IsOpen U ↔ ∀ x ∈ U, ∃ V ∈ B, x ∈ V ∧ V ⊆ U :=
+  h.isOpen_iff
+
+-- TOP-D-3.4: the actual finite intersections forming the subbasis definition.
+def d3_4 (S : Set (Set X)) : Prop :=
+  IsTopologicalBasis ((fun F : Set (Set X) => ⋂₀ F) '' {F | F.Finite ∧ F ⊆ S})
+
+-- TOP-D-5.5: continuous bijections with continuous inverse give homeomorphisms.
+theorem d5_5c (e : X ≃ Y) (hf : Continuous e) (hg : Continuous e.symm) :
+    ∃ H : X ≃ₜ Y, ∀ x, H x = e x :=
+  ⟨{ toEquiv := e, continuous_toFun := hf, continuous_invFun := hg }, fun _ => rfl⟩
+
+-- TOP-D-9.3: second countability and separability with actual sets.
+theorem d9_3a [SecondCountableTopology X] :
+    ∃ B : Set (Set X), B.Countable ∧ IsTopologicalBasis B := by
+  obtain ⟨B, hc, _, hb⟩ := exists_countable_basis X
+  exact ⟨B, hc, hb⟩
+theorem d9_3b [SeparableSpace X] :
+    ∃ A : Set X, A.Countable ∧ Dense A := exists_countable_dense X
+
+-- TOP-T-10.6 and TOP-T-11.6: the manuscript's T1 convention.
+end FinalDefinitionSupplement
+
+section MetricFinalSupplement
+variable {X : Type u} [MetricSpace X]
+-- TOP-D-13.1: equivalence, not only the implication from completeness.
+theorem d13_1b : CompleteSpace X ↔
+    ∀ s : ℕ → X, CauchySeq s → ∃ x : X, Tendsto s atTop (𝓝 x) := by
+  constructor
+  · intro h s hs
+    letI := h
+    exact cauchySeq_tendsto_of_complete hs
+  · exact complete_of_cauchySeq_tendsto
+
+-- TOP-D-13.3: finite ball covering formulation of total boundedness.
+theorem d13_3b (A : Set X) :
+    TotallyBounded A ↔ ∀ ε > 0, ∃ F : Set X, F.Finite ∧
+      A ⊆ ⋃ y ∈ F, Metric.ball y ε :=
+  Metric.totallyBounded_iff
+
+-- TOP-T-10.6: the T1 requirements of both manuscript notions.
+theorem t10_6c : d10_4Regular (X := X) ∧ d10_4Normal (X := X) :=
+  ⟨⟨inferInstance, inferInstance⟩, ⟨inferInstance, inferInstance⟩⟩
+end MetricFinalSupplement
+
+section CompactFinalSupplement
+variable {X : Type u} [TopologicalSpace X] [CompactSpace X] [T2Space X]
+-- TOP-T-11.6: normality with T1 included.
+theorem t11_6b : d10_4Normal (X := X) :=
+  ⟨inferInstance, inferInstance⟩
+end CompactFinalSupplement
+
+#print axioms d3_1
+#print axioms d3_4
+#print axioms d5_5c
+#print axioms d9_3a
+#print axioms d9_3b
+#print axioms d13_1b
+#print axioms d13_3b
+#print axioms t10_6c
+#print axioms t11_6b
+end
 end Tokuron.TOP
