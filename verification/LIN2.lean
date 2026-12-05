@@ -5,7 +5,7 @@ open scoped BigOperators InnerProductSpace
 
 namespace Tokuron.LIN2
 
--- LIN2-049. Work in progress. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
+-- LIN2-050. Work in progress. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
 -- Library results are not a verification of the printed proofs.
 -- Mathlib's inner product is linear in the second slot; the lecture
 -- uses the reversed convention.
@@ -4576,10 +4576,44 @@ theorem split_distinct_eigenspaces_span [FiniteDimensional K V] (T : Module.End 
     {r : ℕ} (a : Fin r → K) (ha : Function.Injective a)
     (hm : minpoly K T=∏ i,(X-C (a i))) :
     (⨆ i,T.eigenspace (a i))=⊤ := by
-  have h := primary_decomposition_full T a (fun _ => 1) ha (fun _ => by decide)
-    (by simpa only [pow_one] using hm)
-  have ht := h.1
-  simpa only [pow_one,← eigenspace_kernel_shift] using ht
+  classical
+  by_cases hr : r=0
+  · subst r
+    have hm1 : minpoly K T=1 := by simpa using hm
+    have h1 : (1 : Module.End K V)=0 := by
+      simpa [hm1] using minpoly.aeval K T
+    apply top_unique
+    intro x _
+    have hx : x=0 := LinearMap.congr_fun h1 x
+    rw [hx]
+    exact Submodule.zero_mem _
+  · let e : Fin r → K[X] := fun i => Lagrange.basis Finset.univ a i
+    have hne : (Finset.univ : Finset (Fin r)).Nonempty :=
+      ⟨⟨0,Nat.pos_of_ne_zero hr⟩,Finset.mem_univ _⟩
+    have hs : (∑ i,e i)=1 := Lagrange.sum_basis ha.injOn hne
+    have hmemb (i : Fin r) (x : V) : aeval T (e i) x ∈ T.eigenspace (a i) := by
+      let c : K[X] := ∏ j ∈ Finset.univ.erase i,C ((a i-a j)⁻¹)
+      have hp : (X-C (a i))*e i=minpoly K T*c := by
+        dsimp [e,Lagrange.basis,Lagrange.basisDivisor,c]
+        rw [Finset.prod_mul_distrib,hm,
+          ← Finset.mul_prod_erase Finset.univ (fun j => X-C (a j)) (Finset.mem_univ i)]
+        ring
+      have hz : aeval T ((X-C (a i))*e i)=0 := by
+        rw [hp,map_mul,minpoly.aeval,zero_mul]
+      rw [eigenspace_kernel_shift,LinearMap.mem_ker]
+      rw [map_mul,show aeval T (X-C (a i))=T-a i • (1 : Module.End K V) by
+        simp [Algebra.algebraMap_eq_smul_one]] at hz
+      exact LinearMap.congr_fun hz x
+    have hsum : (∑ i,aeval T (e i))=1 := by
+      rw [← map_sum,hs,map_one]
+    apply top_unique
+    intro x _
+    have hx : (∑ i,aeval T (e i) x)=x := by
+      simpa only [LinearMap.sum_apply,LinearMap.one_apply] using LinearMap.congr_fun hsum x
+    rw [← hx]
+    apply Submodule.sum_mem
+    intro i _
+    exact le_iSup (fun j => T.eigenspace (a j)) i (hmemb i x)
 
 theorem diagonalization_criterion_full [FiniteDimensional K V] (T : Module.End K V) :
     Pending.DiagonalizationCriterionGoal T := by
@@ -7076,5 +7110,5 @@ end NormStatement049
 #print axioms operator_norm_attained_on_unit_sphere
 #print axioms operator_norm_zero_dimensional_domain
 
-#eval IO.println "END LIN2-049"
+#eval IO.println "END LIN2-050"
 end Tokuron.LIN2
