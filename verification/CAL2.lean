@@ -5,7 +5,7 @@ open scoped Topology BigOperators NNReal
 
 namespace Tokuron.CAL2
 
--- CAL2-004: bridge and correspondence checks statement and reduction checks. Interval and measure integrals in Mathlib are
+-- CAL2-005: repair filter proof and local binder warnings. Interval and measure integrals in Mathlib are
 -- Lebesgue integrals, not the Darboux/Jordan definitions in the lecture.
 -- Their correspondence and the printed proofs are separate obligations.
 
@@ -825,7 +825,7 @@ theorem darboux_actual_criterion {a b : ℝ} (f : ℝ → ℝ)
       lowerSum f P ≤ lowerSum f R ∧ upperSum f R ≤ upperSum f Q) :
     DarbouxIntegrable (a := a) (b := b) f ↔
       ∀ ε > 0, ∃ P : Partition a b, upperSum f P - lowerSum f P < ε := by
-  letI := hne
+  let := hne
   let l := sSup (Set.range (lowerSum (a := a) (b := b) f))
   let u := sInf (Set.range (upperSum (a := a) (b := b) f))
   have hlow : ∀ P : Partition a b, lowerSum f P ≤ l :=
@@ -855,14 +855,14 @@ theorem darboux_actual_criterion {a b : ℝ} (f : ℝ → ℝ)
 -- Lebesgue values, without assuming the two values are equal.
 theorem darboux_value_identification {a b : ℝ} (f : ℝ → ℝ)
     (hne : Nonempty (Partition a b))
-    (hl : BddAbove (Set.range (lowerSum (a := a) (b := b) f)))
-    (hu : BddBelow (Set.range (upperSum (a := a) (b := b) f)))
+    (_hl : BddAbove (Set.range (lowerSum (a := a) (b := b) f)))
+    (_hu : BddBelow (Set.range (upperSum (a := a) (b := b) f)))
     (h : DarbouxIntegrable (a := a) (b := b) f)
     (hb : ∀ P : Partition a b,
       lowerSum f P ≤ (∫ x in a..b, f x) ∧
         (∫ x in a..b, f x) ≤ upperSum f P) :
     sSup (Set.range (lowerSum (a := a) (b := b) f)) = ∫ x in a..b, f x := by
-  letI := hne
+  let := hne
   apply le_antisymm
   · apply csSup_le (Set.range_nonempty _)
     rintro _ ⟨P,rfl⟩
@@ -928,7 +928,9 @@ theorem series_root_divergence_from_frequent_lower_bound (a : ℕ → ℂ)
   intro hs
   have ht : Tendsto (fun n => ‖a n‖) atTop (𝓝 0) := by
     simpa using hs.tendsto_atTop_zero.norm
-  exact h.not_eventually (ht.eventually (gt_mem_nhds (show (0 : ℝ) < 1 by norm_num)))
+  apply h
+  filter_upwards [ht.eventually (gt_mem_nhds (show (0 : ℝ) < 1 by norm_num))] with n hn
+  exact not_le.mpr hn
 
 end FurtherSeriesAudit
 
@@ -1136,5 +1138,5 @@ end LagrangeNormalization
 #print axioms jordan_measurable_frontier_measure_zero
 #print axioms lagrange_regular_multipliers
 
-#eval IO.println "END CAL2-004"
+#eval IO.println "END CAL2-005"
 end Tokuron.CAL2
