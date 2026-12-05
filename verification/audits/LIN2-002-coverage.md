@@ -169,3 +169,9 @@
 - LIN2-013 commit `df59f67465f087bba21cc2ac4070eb7caace029c`、blob `34b4d0094e3d2eb68b0138ac8a7992b0afba753e`。174検査を順序も含め保持。未実行。
 - 項目52,54：Module.End.eigenspace の完全修飾名を使用し、直交補空間の不変性は Submodule.mem_iInf を介して証明。随伴の固有基底に対する作用は正規直交基底の座標写像の単射性と内積表示を利用する。定理文の数学的内容は変更しない。追加の定理はなし。
 - Jordan 標準形、Eckart–Young、スペクトル射影の具体表示等の未証明部分を維持。全63項目への完全対応、原稿内の証明・依存関係の監査は未完。日本語原稿・公開PDFは未変更。
+
+## LIN2-014 修正
+
+- [LIN2-013 実行記録](../results/LIN2-013.json)：174公理報告、171標準公理のみ、3 sorryAx、2エラー、0警告、終了コード1。normal_orthogonal_eigenspaces、normal_orthogonal_complement_invariant、orthonormal_eigenbasis_adjoint、orthonormal_eigenbasis_implies_normal は成功。直接の失敗は complex_normal_eigenspaces_span の Submodule.mem_iInf.mpr。
+- LIN2-014 commit `1da8e8578f65594e8711fccbfb581f9b04ef301d`、blob `893a5ebe046358a41fc4e308a2ed9b895f16d19b`。全174検査を同一順序で維持。Mathlib 固定版 Algebra/Module/Submodule/Lattice.lean で mem_iInf の部分空間族が明示引数であることを確認し、`rw [Submodule.mem_iInf] at hx ⊢` に置換。未実行。数学的主張に変更なし。
+- Jordan 標準形、Eckart–Young、スペクトル射影等の未証明部分は残る。原稿全63項目の完全な対応・原稿の証明と依存関係の監査は未完。原稿・公開PDFは変更しない。
