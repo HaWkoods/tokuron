@@ -5,7 +5,7 @@ open scoped BigOperators InnerProductSpace
 
 namespace Tokuron.LIN2
 
--- LIN2-042. Work in progress. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
+-- LIN2-043. Work in progress. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
 -- Library results are not a verification of the printed proofs.
 -- Mathlib's inner product is linear in the second slot; the lecture
 -- uses the reversed convention.
@@ -6334,5 +6334,109 @@ end SquareRoot042
 #print axioms positive_square_root_spectral_formula
 #print axioms positive_operator_square_root_by_spectrum
 
-#eval IO.println "END LIN2-042"
+
+-- Lecture 5: local descent at a nonzero minimum. Factor the translated
+-- difference by its exact order at zero. Continuity of the remaining
+-- polynomial gives the small remainder estimate.
+theorem complex_polynomial_root_from_minimum (p : ℂ[X]) (hp : 0<p.degree) :
+    ∃ z : ℂ,p.IsRoot z := by
+  classical
+  obtain ⟨z,hz⟩ := complex_polynomial_minimum_from_growth p hp
+  refine ⟨z,?_⟩
+  change p.eval z=0
+  by_contra h0
+  let a := p.eval z
+  let q := p.comp (X+C z)-C a
+  have hqeval (x : ℂ) : q.eval x=p.eval (x+z)-a := by
+    simp [q,Polynomial.eval_comp]
+  have hq0 : q.eval 0=0 := by simp [hqeval,a]
+  have hq : q≠0 := by
+    intro he
+    have hconst : p=C a := by
+      apply Polynomial.funext
+      intro x
+      have h := hqeval (x-z)
+      rw [he,Polynomial.eval_zero,sub_add_cancel] at h
+      simpa using (sub_eq_zero.mp h.symm)
+    rw [hconst] at hp
+    exact (not_lt_of_ge Polynomial.degree_C_le) hp
+  let k := q.rootMultiplicity 0
+  obtain ⟨r,hr,hrnd⟩ := Polynomial.exists_eq_pow_rootMultiplicity_mul_and_not_dvd q hq 0
+  have hfactor : q=X^k*r := by simpa [k] using hr
+  have hr0 : r.eval 0≠0 := by
+    intro he
+    exact hrnd (Polynomial.dvd_iff_isRoot.mpr he)
+  have hk : 0<k := by
+    by_contra! h
+    have h' : k=0 := by omega
+    rw [hfactor,h',pow_zero,one_mul] at hq0
+    exact hr0 hq0
+  obtain ⟨w,hw⟩ := complex_nth_root_from_log (-a/r.eval 0) k hk
+  have ha : a≠0 := h0
+  have hwn : w^k*r.eval 0 = -a := by
+    rw [hw,div_mul_cancel₀ _ hr0]
+  have hnormw : ‖w‖^k*‖r.eval 0‖=‖a‖ := by
+    have h := congrArg norm hwn
+    simpa only [norm_mul,norm_pow,norm_neg] using h
+  have hcont : ContinuousAt (fun x : ℂ => r.eval x) 0 := r.continuous.continuousAt
+  obtain ⟨δ,hδ,hnear⟩ := Metric.continuousAt_iff.mp hcont
+    (‖r.eval 0‖/2) (div_pos (norm_pos_iff.mpr hr0) (by norm_num))
+  let t : ℝ := min (δ/(‖w‖+1)) 1 / 2
+  have hwden : 0<‖w‖+1 := by positivity
+  have ht : 0<t := by
+    dsimp [t]
+    positivity
+  have ht1 : t<1 := by
+    have hm := min_le_right (δ/(‖w‖+1)) (1:ℝ)
+    dsimp [t]
+    linarith
+  have htδ : t*(‖w‖+1)<δ := by
+    have hm := min_le_left (δ/(‖w‖+1)) (1:ℝ)
+    have hle : t≤δ/(‖w‖+1)/2 := by dsimp [t]; linarith
+    have hh : t*(‖w‖+1)≤δ/2 := by
+      apply (le_div_iff₀ hwden).mp
+      convert hle using 1 <;> field_simp <;> ring
+    linarith
+  let x : ℂ := (t : ℂ)*w
+  have hnx : ‖x‖=t*‖w‖ := by
+    simp [x,norm_mul,Complex.norm_real,abs_of_pos ht]
+  have hxd : dist x 0<δ := by
+    rw [dist_zero_right,hnx]
+    nlinarith
+  have herror : ‖r.eval x-r.eval 0‖<‖r.eval 0‖/2 := by
+    have he := hnear hxd
+    simpa only [dist_eq_norm] using he
+  have htkn : 0<t^k := pow_pos ht _
+  have htkl : t^k≤1 := pow_le_one₀ ht.le ht1.le
+  have heval : p.eval (x+z)=
+      (1-(t^k : ℂ))*a+x^k*(r.eval x-r.eval 0) := by
+    have he := hqeval x
+    rw [hfactor,Polynomial.eval_mul,Polynomial.eval_pow,Polynomial.eval_X] at he
+    have hxa : x^k*r.eval 0=-(t^k : ℂ)*a := by
+      simp only [x,mul_pow,mul_assoc,hwn]
+      ring
+    linear_combination -he+hxa
+  have hfirst : ‖(1-(t^k : ℂ))*a‖=(1-t^k)*‖a‖ := by
+    rw [norm_mul,← Complex.ofReal_pow,← Complex.ofReal_one,← Complex.ofReal_sub,
+      Complex.norm_real,abs_of_nonneg (sub_nonneg.mpr htkl)]
+  have hsecond : ‖x^k*(r.eval x-r.eval 0)‖≤t^k*‖a‖/2 := by
+    rw [norm_mul,norm_pow,hnx,mul_pow]
+    calc
+      t^k*‖w‖^k*‖r.eval x-r.eval 0‖ ≤
+          t^k*‖w‖^k*(‖r.eval 0‖/2) :=
+        mul_le_mul_of_nonneg_left herror.le (by positivity)
+      _=t^k*‖a‖/2 := by rw [mul_assoc,mul_div_assoc,hnormw]
+  have hlt : ‖p.eval (x+z)‖<‖a‖ := by
+    rw [heval]
+    calc
+      _ ≤ ‖(1-(t^k : ℂ))*a‖+‖x^k*(r.eval x-r.eval 0)‖ := norm_add_le _ _
+      _ ≤ (1-t^k)*‖a‖+t^k*‖a‖/2 := by rw [hfirst]; exact add_le_add_left hsecond _
+      _ < ‖a‖ := by
+        have hpos : 0<t^k*‖a‖ := mul_pos htkn (norm_pos_iff.mpr ha)
+        linarith
+  exact (not_lt_of_ge (hz (x+z))) hlt
+
+#print axioms complex_polynomial_root_from_minimum
+
+#eval IO.println "END LIN2-043"
 end Tokuron.LIN2
