@@ -5,7 +5,7 @@ open scoped BigOperators InnerProductSpace
 
 namespace Tokuron.LIN2
 
--- LIN2-010. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
+-- LIN2-011. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
 -- Library results are not a verification of the printed proofs.
 -- Mathlib's inner product is linear in the second slot; the lecture
 -- uses the reversed convention.
@@ -1755,6 +1755,7 @@ end PolarCompletion009
 
 
 section RootCompletion010
+open scoped ComplexOrder MatrixOrder
 variable {𝕜 E F : Type*} [RCLike 𝕜]
   [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 F]
@@ -1816,6 +1817,67 @@ theorem polar_bijective_unitary (T S Q : E →ₗ[𝕜] E)
   exact Submodule.mem_top
 
 end RootCompletion010
+
+
+section NormalCompletion011
+variable {𝕜 E : Type*} [RCLike 𝕜]
+  [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E]
+
+theorem normal_kernel_adjoint (T : E →ₗ[𝕜] E) (h : IsStarNormal T) :
+    T.ker=T.adjoint.ker := by
+  have hc : T.adjoint.comp T=T.comp T.adjoint := h.star_comm_self
+  have ha : (T.comp T.adjoint).ker=T.adjoint.ker := by
+    simpa only [adjoint_involutive] using adjoint_square_kernel T.adjoint
+  calc
+    T.ker=(T.adjoint.comp T).ker := (adjoint_square_kernel T).symm
+    _=(T.comp T.adjoint).ker := by rw [hc]
+    _=T.adjoint.ker := ha
+
+theorem normal_shift_full (T : E →ₗ[𝕜] E) (a : 𝕜) :
+    Pending.NormalShiftGoal T a := by
+  intro h
+  letI : IsStarNormal T := h
+  letI : IsStarNormal (a • (1 : E →ₗ[𝕜] E)) := by
+    constructor
+    change star (a • (1 : E →ₗ[𝕜] E)) * (a • 1) =
+      (a • 1) * star (a • (1 : E →ₗ[𝕜] E))
+    simp only [star_smul,star_one,smul_mul_assoc,mul_smul_comm,one_mul,mul_one,smul_smul]
+    rw [mul_comm (star a) a]
+  have hc : Commute T (star (a • (1 : E →ₗ[𝕜] E))) := by
+    change T * star (a • (1 : E →ₗ[𝕜] E)) = star (a • (1 : E →ₗ[𝕜] E)) * T
+    simp only [star_smul,star_one,smul_mul_assoc,mul_smul_comm,mul_one,one_mul]
+  have hn := hc.isStarNormal_sub
+  refine ⟨hn,?_⟩
+  have he := normal_kernel_adjoint (T-a • 1) hn
+  have hadj : (T-a • 1).adjoint=T.adjoint-star a • 1 := by
+    change star (T-a • (1 : E →ₗ[𝕜] E)) = star T-star a • 1
+    rw [star_sub,star_smul,star_one]
+  rwa [hadj] at he
+
+theorem normal_eigenvector_adjoint (T : E →ₗ[𝕜] E) (h : IsStarNormal T)
+    (a : 𝕜) (x : E) (hx : T x=a • x) :
+    T.adjoint x=star a • x := by
+  have hk := (normal_shift_full T a h).2
+  have hm : x ∈ (T-a • 1).ker := by
+    change T x-a • x=0
+    rw [hx,sub_self]
+  rw [hk] at hm
+  change T.adjoint x-star a • x=0 at hm
+  exact sub_eq_zero.mp hm
+
+theorem normal_distinct_eigenvectors_orthogonal (T : E →ₗ[𝕜] E)
+    (h : IsStarNormal T) (a b : 𝕜) (hab : a ≠ b) (x y : E)
+    (hx : T x=a • x) (hy : T y=b • y) : inner 𝕜 x y=0 := by
+  have hy' := normal_eigenvector_adjoint T h b y hy
+  have he := adjoint_relation T x y
+  rw [hx,hy',inner_smul_left,inner_smul_right] at he
+  have hs : star a ≠ star b := fun h' => hab (star_injective h')
+  have hz : (star a-star b)*inner 𝕜 x y=0 := by
+    rw [sub_mul]
+    exact sub_eq_zero.mpr he
+  exact (mul_eq_zero.mp hz).resolve_left (sub_ne_zero.mpr hs)
+
+end NormalCompletion011
 
 #print axioms quotient_dimension
 #print axioms quotient_kernel
@@ -2028,5 +2090,10 @@ end RootCompletion010
 #print axioms polar_decomposition_full
 #print axioms polar_bijective_unitary
 
-#eval IO.println "END LIN2-010"
+#print axioms normal_kernel_adjoint
+#print axioms normal_shift_full
+#print axioms normal_eigenvector_adjoint
+#print axioms normal_distinct_eigenvectors_orthogonal
+
+#eval IO.println "END LIN2-011"
 end Tokuron.LIN2
