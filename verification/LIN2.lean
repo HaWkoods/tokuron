@@ -5,7 +5,7 @@ open scoped BigOperators InnerProductSpace
 
 namespace Tokuron.LIN2
 
--- LIN2-001. Statements based on lectures/LIN2/main.tex.
+-- LIN2-002. Statements based on lectures/LIN2/main.tex.
 -- Library results are not a verification of the printed proofs.
 -- Mathlib's inner product is linear in the second slot; the lecture
 -- uses the reversed convention.
@@ -21,9 +21,11 @@ theorem quotient_dimension (U : Submodule K V) :
   have h := U.finrank_quotient_add_finrank
   omega
 
+omit [FiniteDimensional K V] in
 theorem quotient_kernel (U : Submodule K V) :
     LinearMap.ker U.mkQ = U := U.ker_mkQ
 
+omit [FiniteDimensional K V] in
 theorem quotient_surjective (U : Submodule K V) :
     Function.Surjective U.mkQ := U.mkQ_surjective
 
@@ -33,9 +35,10 @@ theorem quotient_universal (U : Submodule K V) (T : V →ₗ[K] W) :
   · intro h
     refine ⟨U.liftQ T h, U.liftQ_mkQ T h, ?_⟩
     intro S hS
-    ext y
+    apply LinearMap.ext
+    intro y
     obtain ⟨x,rfl⟩ := U.mkQ_surjective y
-    exact LinearMap.congr_fun hS x
+    exact LinearMap.congr_fun (hS.trans (U.liftQ_mkQ T h).symm) x
   · rintro ⟨S,hS,_⟩ x hx
     rw [LinearMap.mem_ker, ← hS, LinearMap.comp_apply]
     have h : U.mkQ x = 0 := by
@@ -43,19 +46,23 @@ theorem quotient_universal (U : Submodule K V) (T : V →ₗ[K] W) :
       exact hx
     rw [h,map_zero]
 
+omit [FiniteDimensional K V] [FiniteDimensional K W] in
 theorem first_isomorphism (T : V →ₗ[K] W) :
     Nonempty ((V ⧸ LinearMap.ker T) ≃ₗ[K] LinearMap.range T) :=
   ⟨T.quotKerEquivRange⟩
 
 theorem dual_dimension : Module.finrank K (Module.Dual K V) = Module.finrank K V :=
-  Module.dual_finrank_eq
+  Subspace.dual_finrank_eq
 
+omit [FiniteDimensional K V] in
 theorem dual_identity : (LinearMap.id : V →ₗ[K] V).dualMap = LinearMap.id :=
   LinearMap.dualMap_id
 
+omit [FiniteDimensional K V] [FiniteDimensional K W] in
 theorem dual_composition (T : V →ₗ[K] W) (S : W →ₗ[K] Z) :
     (S.comp T).dualMap = T.dualMap.comp S.dualMap := rfl
 
+omit [FiniteDimensional K V] [FiniteDimensional K W] in
 theorem dual_linearity (T R : V →ₗ[K] W) (a b : K) :
     (a • T + b • R).dualMap = a • T.dualMap + b • R.dualMap := by
   ext f x
@@ -63,25 +70,28 @@ theorem dual_linearity (T R : V →ₗ[K] W) (a b : K) :
 
 theorem annihilator_dimension (U : Submodule K V) :
     Module.finrank K U.dualAnnihilator = Module.finrank K V - Module.finrank K U := by
-  have h := U.finrank_add_finrank_dualAnnihilator_eq
+  have h := Subspace.finrank_add_finrank_dualAnnihilator_eq U
   omega
 
 theorem double_annihilator (U : Submodule K V) :
     U.dualAnnihilator.dualCoannihilator = U :=
-  Submodule.dualAnnihilator_dualCoannihilator_eq
+  Subspace.dualAnnihilator_dualCoannihilator_eq
 
 theorem quotient_dual (U : Submodule K V) :
     Nonempty (Module.Dual K (V ⧸ U) ≃ₗ[K] U.dualAnnihilator) := by
-  exact ⟨(Basis.ofVectorSpace K (V ⧸ U)).toDualEquiv.symm.trans U.quotEquivAnnihilator⟩
+  classical
+  exact ⟨(Basis.ofVectorSpace K (V ⧸ U)).toDualEquiv.symm.trans (Subspace.quotEquivAnnihilator U)⟩
 
 theorem dual_kernel (T : V →ₗ[K] W) :
     LinearMap.ker T.dualMap = (LinearMap.range T).dualAnnihilator :=
-  LinearMap.ker_dualMap_eq_dualAnnihilator_range
+  LinearMap.ker_dualMap_eq_dualAnnihilator_range T
 
+omit [FiniteDimensional K V] [FiniteDimensional K W] in
 theorem dual_range (T : V →ₗ[K] W) :
     LinearMap.range T.dualMap = (LinearMap.ker T).dualAnnihilator :=
   LinearMap.range_dualMap_eq_dualAnnihilator_ker T
 
+omit [FiniteDimensional K V] [FiniteDimensional K W] in
 theorem dual_rank (T : V →ₗ[K] W) :
     Module.finrank K (LinearMap.range T.dualMap) = Module.finrank K (LinearMap.range T) :=
   LinearMap.finrank_range_dualMap_eq_finrank_range T
@@ -90,6 +100,7 @@ theorem bidual_equivalence :
     Nonempty (V ≃ₗ[K] Module.Dual K (Module.Dual K V)) :=
   ⟨Module.evalEquiv K V⟩
 
+omit [FiniteDimensional K V] [FiniteDimensional K W] in
 theorem bidual_naturality (T : V →ₗ[K] W) (v : V) (f : Module.Dual K W) :
     (Module.Dual.eval K W (T v)) f =
       (T.dualMap.dualMap (Module.Dual.eval K V v)) f := rfl
@@ -108,12 +119,14 @@ theorem polynomial_factor (p : K[X]) (a : K) :
     p.eval a = 0 ↔ X - C a ∣ p := by
   exact Polynomial.dvd_iff_isRoot.symm
 
+omit [FiniteDimensional K V] in
 theorem polynomial_evaluation (T : Module.End K V) (p q : K[X]) :
     aeval T (p+q) = aeval T p + aeval T q ∧
     aeval T (p*q) = aeval T p * aeval T q ∧
     aeval T (1 : K[X]) = 1 :=
   ⟨map_add _ _ _,map_mul _ _ _,map_one _⟩
 
+omit [FiniteDimensional K V] in
 theorem polynomial_evaluation_commutes (T : Module.End K V) (p q : K[X]) :
     aeval T p * aeval T q = aeval T q * aeval T p := by
   rw [← map_mul,← map_mul,mul_comm p q]
@@ -126,9 +139,11 @@ theorem polynomial_kernel_invariant (T : Module.End K V) (p : K[X])
   change aeval T p (T v) = T (aeval T p v) at he
   rw [he,h,map_zero]
 
+omit [FiniteDimensional K V] in
 theorem minpoly_annihilates (T : Module.End K V) :
     aeval T (minpoly K T) = 0 := minpoly.aeval K T
 
+omit [FiniteDimensional K V] in
 theorem minpoly_divisibility (T : Module.End K V) (p : K[X]) :
     aeval T p = 0 ↔ minpoly K T ∣ p := by
   constructor
@@ -145,10 +160,12 @@ theorem characteristic_basis_independence {ι : Type*} [Fintype ι] [DecidableEq
     (LinearMap.toMatrix b b T).charpoly = T.charpoly :=
   T.charpoly_toMatrix b
 
+omit [FiniteDimensional K V] in
 theorem eigenvector_polynomial (T : Module.End K V) (p : K[X]) (a : K) (v : V)
     (h : T v = a • v) : aeval T p v = p.eval a • v :=
   Module.End.aeval_apply_of_mem_apply_eq_smul h
 
+omit [FiniteDimensional K V] in
 theorem eigenspaces_independent (T : Module.End K V) :
     iSupIndep T.eigenspace := T.eigenspaces_iSupIndep
 
@@ -166,6 +183,7 @@ theorem bezout_coprime (p q : K[X]) (h : IsCoprime p q) :
     ∃ a b : K[X], a*p+b*q=1 := h
 
 -- Explicit algebraic reduction for the two-factor primary decomposition.
+omit [FiniteDimensional K V] in
 theorem coprime_kernel_decomposition (T : Module.End K V)
     (p q a b : K[X]) (hab : a*p+b*q=1) (v : V)
     (hv : aeval T (p*q) v = 0) :
@@ -186,7 +204,7 @@ theorem coprime_kernel_disjoint (T : Module.End K V)
     (p q a b : K[X]) (hab : a*p+b*q=1) (v : V)
     (hp : aeval T p v = 0) (hq : aeval T q v = 0) : v = 0 := by
   have he := congrArg (fun r : K[X] => aeval T r v) hab
-  simp only [map_add,map_mul] at he
+  simp only [map_add,map_mul,map_one] at he
   change aeval T a (aeval T p v) + aeval T b (aeval T q v) = (1 : Module.End K V) v at he
   simpa [hp,hq] using he.symm
 
@@ -201,11 +219,13 @@ variable {𝕜 E F G : Type*} [RCLike 𝕜]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 F]
   [NormedAddCommGroup G] [InnerProductSpace 𝕜 G] [FiniteDimensional 𝕜 G]
 
+omit [FiniteDimensional 𝕜 E] in
 theorem cauchy_schwarz (x y : E) :
     ‖@inner 𝕜 E _ y x‖ ≤ ‖x‖*‖y‖ := by
   rw [mul_comm]
   exact norm_inner_le_norm y x
 
+omit [FiniteDimensional 𝕜 E] in
 theorem norm_homogeneous (a : 𝕜) (x : E) :
     ‖a • x‖ = ‖a‖*‖x‖ := norm_smul a x
 
@@ -245,10 +265,10 @@ theorem adjoint_rank (T : E →ₗ[𝕜] F) :
 
 theorem selfadjoint_orthonormal_eigenbasis (T : E →ₗ[𝕜] E) (h : T.IsSymmetric) :
     ∃ b : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E,
-      ∃ λ : Fin (Module.finrank 𝕜 E) → ℝ, ∀ i, T (b i) = (λ i : 𝕜) • b i := by
+      ∃ μ : Fin (Module.finrank 𝕜 E) → ℝ, ∀ i, T (b i) = (μ i : 𝕜) • b i := by
   refine ⟨h.eigenvectorBasis rfl,h.eigenvalues rfl,?_⟩
   intro i
-  exact Module.End.mem_eigenspace_iff.mp (h.hasEigenvector_eigenvectorBasis rfl i).1
+  exact h.apply_eigenvectorBasis rfl i
 
 end InnerProduct
 
@@ -267,7 +287,12 @@ theorem diagonal_singular_square {n : Type*} [Fintype n] [DecidableEq n]
     (σ : n → ℝ) :
     (Matrix.diagonal σ).transpose * Matrix.diagonal σ =
       Matrix.diagonal (fun i => σ i^2) := by
-  rw [Matrix.transpose_diagonal,Matrix.diagonal_mul_diagonal]
+  have ht : (Matrix.diagonal σ).transpose = Matrix.diagonal σ := by
+    ext i j
+    by_cases h : i = j
+    · subst j; simp
+    · simp [Matrix.transpose_apply,Matrix.diagonal_apply_ne h,Matrix.diagonal_apply_ne h.symm]
+  rw [ht,Matrix.diagonal_mul_diagonal]
   congr
   funext i
   ring
@@ -280,6 +305,398 @@ theorem least_squares_from_orthogonal_residual
   nlinarith [norm_nonneg u,norm_nonneg (u+v),sq_nonneg ‖v‖]
 
 end DecompositionChecks
+
+
+section MoreDual
+variable {K V W : Type*} [Field K] [AddCommGroup V] [Module K V]
+  [AddCommGroup W] [Module K W]
+
+theorem dual_coordinate_unique {ι : Type*} [Fintype ι] (b : Basis ι K V)
+    (i : ι) (f : Module.Dual K V) (h : ∀ j, f (b j) = b.coord i (b j)) :
+    f = b.coord i := by
+  apply b.ext
+  exact h
+
+theorem dual_coordinate_delta {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (b : Basis ι K V) (i j : ι) :
+    b.coord i (b j) = if i = j then 1 else 0 := by
+  simp [Basis.coord_apply, Finsupp.single_apply, eq_comm]
+
+theorem dual_basis_exists {ι : Type*} [Fintype ι] (b : Basis ι K V) :
+    Nonempty (Basis ι K (Module.Dual K V)) := by
+  classical
+  exact ⟨b.dualBasis⟩
+
+theorem dual_transpose_entries {ι κ : Type*} [Fintype ι] [Fintype κ]
+    (b : Basis ι K V) (c : Basis κ K W) (T : V →ₗ[K] W) (i : ι) (j : κ) :
+    T.dualMap (c.coord j) (b i) = c.coord j (T (b i)) := rfl
+
+theorem dual_injective_of_surjective (T : V →ₗ[K] W)
+    (h : Function.Surjective T) : Function.Injective T.dualMap := by
+  intro f g he
+  ext y
+  obtain ⟨x,rfl⟩ := h y
+  exact LinearMap.congr_fun he x
+
+theorem dual_surjective_of_injective (T : V →ₗ[K] W)
+    (h : Function.Injective T) : Function.Surjective T.dualMap := by
+  rw [← LinearMap.range_eq_top, LinearMap.range_dualMap_eq_dualAnnihilator_ker,
+    LinearMap.ker_eq_bot.mpr h]
+  simp
+
+end MoreDual
+
+section MorePolynomial
+variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
+
+theorem polynomial_ring_laws (p q r : K[X]) :
+    p+q=q+p ∧ (p+q)+r=p+(q+r) ∧ p*q=q*p ∧
+      (p*q)*r=p*(q*r) ∧ p*(q+r)=p*q+p*r :=
+  ⟨add_comm _ _,add_assoc _ _ _,mul_comm _ _,mul_assoc _ _ _,mul_add _ _ _⟩
+
+theorem polynomial_division (p q : K[X]) (hq : q ≠ 0) :
+    ∃ a b : K[X], p = a*q+b ∧ (b=0 ∨ b.degree < q.degree) := by
+  refine ⟨p/q,p%q,?_,?_⟩
+  · exact (EuclideanDomain.div_add_mod p q).symm
+  · by_cases h : p%q=0
+    · exact Or.inl h
+    · exact Or.inr (Polynomial.degree_mod_lt p hq)
+
+theorem polynomial_root_count (p : K[X]) : p.roots.card ≤ p.natDegree :=
+  Polynomial.card_roots' p
+
+theorem polynomial_image_invariant (T : Module.End K V) (p : K[X])
+    (x : V) (hx : x ∈ LinearMap.range (aeval T p)) :
+    T x ∈ LinearMap.range (aeval T p) := by
+  obtain ⟨v,rfl⟩ := hx
+  refine ⟨T v,?_⟩
+  have he := LinearMap.congr_fun (polynomial_evaluation_commutes T p X) v
+  simpa using he
+
+theorem minpoly_minimal (T : Module.End K V) (p : K[X])
+    (hm : p.Monic) (hp : aeval T p = 0) :
+    (minpoly K T).degree ≤ p.degree :=
+  minpoly.min K T hm hp
+
+theorem eigenvalue_minpoly_root (T : Module.End K V) (a : K) (v : V)
+    (hv : v ≠ 0) (h : T v = a • v) :
+    (minpoly K T).eval a = 0 := by
+  have he := eigenvector_polynomial T (minpoly K T) a v h
+  rw [minpoly.aeval, LinearMap.zero_apply] at he
+  exact (smul_eq_zero.mp he.symm).resolve_right hv
+
+theorem bezout_gcd (p q : K[X]) :
+    ∃ a b : K[X], a*p+b*q = EuclideanDomain.gcd p q := by
+  exact ⟨EuclideanDomain.gcdA p q,EuclideanDomain.gcdB p q,
+    (EuclideanDomain.gcd_eq_gcd_ab p q).symm⟩
+
+theorem coprime_kernel_sup (T : Module.End K V) (p q : K[X])
+    (h : IsCoprime p q) :
+    LinearMap.ker (aeval T (p*q)) =
+      LinearMap.ker (aeval T p) ⊔ LinearMap.ker (aeval T q) := by
+  obtain ⟨a,b,hab⟩ := h
+  apply le_antisymm
+  · intro v hv
+    obtain ⟨x,y,hx,hy,he⟩ := coprime_kernel_decomposition T p q a b hab v hv
+    exact Submodule.mem_sup.mpr ⟨x,hx,y,hy,he.symm⟩
+  · apply sup_le
+    · intro v hv
+      change aeval T (p*q) v = 0
+      rw [mul_comm p q,map_mul]
+      change aeval T q (aeval T p v) = 0
+      rw [show aeval T p v = 0 from hv,map_zero]
+    · intro v hv
+      change aeval T (p*q) v = 0
+      rw [map_mul]
+      change aeval T p (aeval T q v) = 0
+      rw [show aeval T q v = 0 from hv,map_zero]
+
+theorem generalized_eigenspaces_independent (T : Module.End K V) (k : ℕ∞) :
+    iSupIndep (fun a => T.genEigenspace a k) := T.independent_genEigenspace k
+
+variable [FiniteDimensional K V]
+
+theorem eigenvalue_characteristic_root (T : Module.End K V) (a : K) :
+    T.HasEigenvalue a ↔ T.charpoly.IsRoot a :=
+  T.hasEigenvalue_iff_isRoot_charpoly a
+
+theorem minpoly_monic (T : Module.End K V) : (minpoly K T).Monic := by
+  apply minpoly.monic
+  exact ⟨T.charpoly,T.charpoly_monic,T.aeval_self_charpoly⟩
+
+theorem minpoly_degree_bound (T : Module.End K V) :
+    (minpoly K T).natDegree ≤ Module.finrank K V := by
+  rw [← T.charpoly_natDegree]
+  exact Polynomial.natDegree_le_of_dvd T.minpoly_dvd_charpoly T.charpoly_monic.ne_zero
+
+theorem eigenvalue_exists_complex {E : Type*} [AddCommGroup E] [Module ℂ E]
+    [FiniteDimensional ℂ E] [Nontrivial E] (T : Module.End ℂ E) :
+    ∃ a : ℂ, T.HasEigenvalue a := T.exists_eigenvalue
+
+end MorePolynomial
+
+theorem complex_nth_root (z : ℂ) (k : ℕ) (hk : 0 < k) :
+    ∃ w : ℂ, w^k=z := IsAlgClosed.exists_pow_nat_eq z hk
+
+theorem complex_roots_count (p : ℂ[X]) : p.roots.card = p.natDegree :=
+  IsAlgClosed.card_roots_eq_natDegree
+
+section MatrixChecks
+variable {K : Type*} [Field K] {n : Type*} [Fintype n] [DecidableEq n]
+
+theorem diagonal_charpoly (d : n → K) :
+    (Matrix.diagonal d).charpoly = ∏ i, (X-C (d i)) :=
+  Matrix.charpoly_diagonal d
+
+-- An invariant flag is expressed using coordinate initial spans.
+theorem upper_triangular_coordinate {n0 : ℕ} (A : Matrix (Fin n0) (Fin n0) K)
+    (h : ∀ i j, j < i → A i j = 0) :
+    ∀ j : Fin n0, ∀ i : Fin n0, j < i → (A *ᵥ (Pi.single j 1)) i = 0 := by
+  intro j i hij
+  simpa [Matrix.mulVec, dotProduct] using h i j hij
+
+theorem gram_adjoint_equation (G H B : Matrix n n K)
+    (hG : IsUnit G) (h : G*B=H) : B=G⁻¹*H := by
+  rw [← h,← mul_assoc,Matrix.nonsing_inv_mul G hG,one_mul]
+
+end MatrixChecks
+
+section SpectralAlgebra
+variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
+
+-- The complete direct sum is an explicit premise in this spectral identity.
+theorem spectral_sum_on_components {ι : Type*} [Fintype ι]
+    (T : Module.End K V) (d : ι → K) (v : ι → V)
+    (hv : ∀ i, T (v i) = d i • v i) :
+    T (∑ i,v i) = ∑ i,d i • v i := by
+  rw [map_sum]
+  exact Finset.sum_congr rfl fun i _ => hv i
+
+theorem spectral_polynomial_on_components {ι : Type*} [Fintype ι]
+    (T : Module.End K V) (p : K[X]) (d : ι → K) (v : ι → V)
+    (hv : ∀ i, T (v i) = d i • v i) :
+    aeval T p (∑ i,v i) = ∑ i,p.eval (d i) • v i := by
+  rw [map_sum]
+  exact Finset.sum_congr rfl fun i _ => eigenvector_polynomial T p _ _ (hv i)
+
+theorem eigenbasis_spans_eigenspaces {ι : Type*}
+    (T : Module.End K V) (b : Basis ι K V) (d : ι → K)
+    (h : ∀ i, T (b i) = d i • b i) :
+    (⨆ a, T.eigenspace a) = ⊤ := by
+  apply top_unique
+  rw [← b.span_eq]
+  apply Submodule.span_le.mpr
+  rintro _ ⟨i,rfl⟩
+  exact (le_iSup T.eigenspace (d i)) (Module.End.mem_eigenspace_iff.mpr (h i))
+
+-- Chain recurrence and its elementary consequences. Existence of a chain
+-- basis, uniqueness of block lengths and their multiplicity formula remain separate.
+theorem nilpotent_chain_power (N : Module.End K V) (v : ℕ → V)
+    (h0 : v 0=0) (h : ∀ k, N (v (k+1))=v k) (k : ℕ) :
+    (N^k) (v k)=0 := by
+  induction k with
+  | zero => simpa using h0
+  | succ k ih =>
+    rw [pow_succ]
+    change (N^k) (N (v (k+1)))=0
+    rw [h,ih]
+
+theorem jordan_chain_eigenvector (N T : Module.End K V) (a : K)
+    (h : T=a • 1+N) (v : V) (hv : N v=0) : T v=a • v := by
+  rw [h]
+  simp [hv]
+
+-- Recover the number of blocks of length >= k from their contribution to
+-- the nullity of N^k. The rank/nullity computation on a chain is not assumed proved.
+theorem jordan_block_count_step (s k : ℕ) :
+    min (k+1) s-min k s = if k<s then 1 else 0 := by
+  split <;> omega
+
+end SpectralAlgebra
+
+section MoreInner
+variable {𝕜 E F G : Type*} [RCLike 𝕜]
+  [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E]
+  [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 F]
+  [NormedAddCommGroup G] [InnerProductSpace 𝕜 G] [FiniteDimensional 𝕜 G]
+
+theorem pythagoras (x y : E) (h : inner 𝕜 x y=0) :
+    ‖x+y‖^2=‖x‖^2+‖y‖^2 :=
+  norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero x y h
+
+theorem gram_schmidt_orthonormal {n : ℕ} (v : Fin n → E)
+    (h : LinearIndependent 𝕜 v) :
+    Orthonormal 𝕜 (InnerProductSpace.gramSchmidtNormed 𝕜 v) :=
+  InnerProductSpace.gramSchmidtNormed_orthonormal h
+
+theorem gram_schmidt_prefix_span {n : ℕ} (v : Fin n → E) (j : Fin n) :
+    Submodule.span 𝕜 (InnerProductSpace.gramSchmidt 𝕜 v '' Set.Iic j) =
+      Submodule.span 𝕜 (v '' Set.Iic j) :=
+  InnerProductSpace.span_gramSchmidt_Iic 𝕜 v j
+
+theorem orthonormal_basis_exists :
+    ∃ (s : Finset E), Nonempty (OrthonormalBasis s 𝕜 E) := by
+  obtain ⟨s,b,_⟩ := exists_orthonormalBasis (𝕜 := 𝕜) (E := E)
+  exact ⟨s,⟨b⟩⟩
+
+theorem orthonormal_expansion {ι : Type*} [Fintype ι]
+    (b : OrthonormalBasis ι 𝕜 E) (x : E) :
+    (∑ i, inner 𝕜 (b i) x • b i)=x := b.sum_repr' x
+
+theorem parseval {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι 𝕜 E) (x : E) :
+    (∑ i, ‖inner 𝕜 (b i) x‖^2)=‖x‖^2 := b.sum_sq_norm_inner_right x
+
+theorem projection_kernel (U : Submodule 𝕜 E) :
+    U.orthogonalProjectionOnto.ker=Uᗮ := U.ker_orthogonalProjectionOnto
+
+theorem projection_best (U : Submodule 𝕜 E) (x : E) :
+    ∀ u : U, ‖x-U.starProjection x‖ ≤ ‖x-(u:E)‖ := by
+  intro u
+  let a := x-U.starProjection x
+  let b := U.starProjection x-(u:E)
+  have hb : b ∈ U := U.sub_mem (U.orthogonalProjectionOnto x).property u.property
+  have ha : a ∈ Uᗮ := U.sub_starProjection_mem_orthogonal x
+  have he : inner 𝕜 b a=0 := ha b hb
+  have he' : ‖b+a‖^2=‖b‖^2+‖a‖^2 := pythagoras b a he
+  have hsum : b+a=x-(u:E) := by dsimp [a,b]; abel
+  rw [hsum] at he'
+  nlinarith [norm_nonneg a,norm_nonneg (x-(u:E)),sq_nonneg ‖b‖]
+
+theorem riesz_representation_continuous (f : StrongDual 𝕜 E) :
+    ∃! y : E, ∀ x : E, f x=inner 𝕜 y x := by
+  letI := FiniteDimensional.completeSpace 𝕜 E
+  refine ⟨(InnerProductSpace.toDual 𝕜 E).symm f,?_,?_⟩
+  · intro x
+    exact (InnerProductSpace.toDual_symm_apply).symm
+  · intro y hy
+    apply (InnerProductSpace.toDual 𝕜 E).injective
+    rw [LinearIsometryEquiv.apply_symm_apply]
+    ext x
+    exact (hy x).symm
+
+theorem adjoint_involutive (T : E →ₗ[𝕜] F) :
+    T.adjoint.adjoint=T := T.adjoint_adjoint
+
+theorem adjoint_composition (T : E →ₗ[𝕜] F) (S : F →ₗ[𝕜] G) :
+    (S.comp T).adjoint=T.adjoint.comp S.adjoint :=
+  LinearMap.adjoint_comp S T
+
+theorem gram_positive (T : E →ₗ[𝕜] F) :
+    (T.adjoint.comp T).IsPositive := T.isPositive_adjoint_comp_self
+
+theorem selfadjoint_eigenvalues_real (T : E →ₗ[𝕜] E) (h : T.IsSymmetric)
+    (a : 𝕜) (ha : T.HasEigenvalue a) : star a=a := h.conj_eigenvalue_eq_self ha
+
+theorem selfadjoint_eigenspaces_orthogonal (T : E →ₗ[𝕜] E) (h : T.IsSymmetric) :
+    OrthogonalFamily 𝕜 (fun a => T.eigenspace a) (fun a => (T.eigenspace a).subtypeₗᵢ) :=
+  h.orthogonalFamily_eigenspaces
+
+theorem positive_eigenvalues (T : E →ₗ[𝕜] E) (h : T.IsPositive)
+    (i : Fin (Module.finrank 𝕜 E)) : 0 ≤ h.isSymmetric.eigenvalues rfl i :=
+  h.nonneg_eigenvalues rfl i
+
+theorem singular_values_nonnegative (T : E →ₗ[𝕜] F) (i : ℕ) :
+    0 ≤ T.singularValues i := T.singularValues_nonneg i
+
+theorem singular_values_sorted (T : E →ₗ[𝕜] F) :
+    Antitone T.singularValues := T.singularValues_antitone
+
+theorem singular_values_rank (T : E →ₗ[𝕜] F) (i : ℕ) :
+    0 < T.singularValues i ↔ i < Module.finrank 𝕜 T.range :=
+  T.singularValues_pos_iff_lt_finrank_range
+
+theorem singular_values_gram (T : E →ₗ[𝕜] F) (i : Fin (Module.finrank 𝕜 E)) :
+    T.singularValues i ^ 2 = T.isSymmetric_adjoint_comp_self.eigenvalues rfl i :=
+  T.sq_singularValues_fin rfl i
+
+theorem svd_right_basis (T : E →ₗ[𝕜] F) :
+    ∃ b : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E,
+      ∀ i, T.adjoint (T (b i)) = ((T.singularValues i)^2 : ℝ) • b i := by
+  refine ⟨T.isSymmetric_adjoint_comp_self.eigenvectorBasis rfl,?_⟩
+  intro i
+  rw [T.sq_singularValues_fin rfl i]
+  simpa using T.isSymmetric_adjoint_comp_self.apply_eigenvectorBasis rfl i
+
+-- Normal equations in the continuous-linear-map formulation.
+theorem normal_equation_iff (T : E →L[𝕜] F) (b : F) (x : E) :
+    (‖b-T x‖ = ⨅ z : T.range, ‖b-z‖) ↔ T.adjoint (T x)=T.adjoint b := by
+  letI := FiniteDimensional.completeSpace 𝕜 E
+  letI := FiniteDimensional.completeSpace 𝕜 F
+  rw [T.norm_eq_iInf_range_iff_adjoint_apply_eq_zero, map_sub, sub_eq_zero, eq_comm]
+
+theorem normal_equation_exists (T : E →ₗ[𝕜] F) (b : F) :
+    ∃ x, T.adjoint (T x)=T.adjoint b := by
+  have hb : T.adjoint b ∈ T.adjoint.range := ⟨b,rfl⟩
+  rw [← T.range_adjoint_comp_self] at hb
+  exact hb
+
+end MoreInner
+
+section ConditionalEstimates
+
+-- The positive square root construction in diagonal coordinates.
+theorem positive_square_root_diagonal {n : Type*} [Fintype n] [DecidableEq n]
+    (d : n → ℝ) (h : ∀ i, 0 ≤ d i) :
+    (Matrix.diagonal (fun i => Real.sqrt (d i)))^2=Matrix.diagonal d := by
+  rw [pow_two,Matrix.diagonal_mul_diagonal]
+  congr
+  funext i
+  exact Real.mul_self_sqrt (h i)
+
+theorem polar_isometry_on_range {E F : Type*}
+    [NormedAddCommGroup E] [NormedAddCommGroup F]
+    [NormedSpace ℝ E] [NormedSpace ℝ F]
+    (T : E →ₗ[ℝ] F) (S : E →ₗ[ℝ] E) (Q : E →ₗ[ℝ] F)
+    (hf : Q.comp S=T) (hn : ∀ x, ‖S x‖=‖T x‖) (y : E) (hy : y ∈ S.range) :
+    ‖Q y‖=‖y‖ := by
+  obtain ⟨x,rfl⟩ := hy
+  rw [show Q (S x)=T x from LinearMap.congr_fun hf x,hn]
+
+theorem diagonal_operator_bound {n : Type*} [Fintype n]
+    (s x : n → ℝ) (M : ℝ) (hM : 0 ≤ M) (h : ∀ i, |s i| ≤ M) :
+    (∑ i, (s i*x i)^2) ≤ M^2 * ∑ i,x i^2 := by
+  rw [Finset.mul_sum]
+  apply Finset.sum_le_sum
+  intro i _
+  have hs : s i ^ 2 ≤ M^2 := by
+    calc
+      s i ^ 2 = |s i| ^ 2 := by rw [sq_abs]
+      _ ≤ M^2 := by nlinarith [mul_nonneg (sub_nonneg.mpr (h i)) (add_nonneg (abs_nonneg (s i)) hM)]
+  calc
+    (s i*x i)^2 = s i^2*x i^2 := by ring
+    _ ≤ M^2*x i^2 := mul_le_mul_of_nonneg_right hs (sq_nonneg _)
+
+theorem principal_axis_diagonal {n : Type*} [Fintype n] [DecidableEq n]
+    (d x : n → ℝ) :
+    dotProduct x (Matrix.diagonal d *ᵥ x)=∑ i,d i*(x i)^2 := by
+  simp only [Matrix.mulVec_diagonal,dotProduct]
+  apply Finset.sum_congr rfl
+  intro i _
+  ring
+
+theorem frobenius_diagonal {n : Type*} [Fintype n] [DecidableEq n]
+    (d : n → ℝ) :
+    (∑ i, ∑ j, (Matrix.diagonal d i j)^2)=∑ i,d i^2 := by
+  apply Finset.sum_congr rfl
+  intro i _
+  classical
+  rw [Finset.sum_eq_single i]
+  · simp
+  · intro j _ h
+    simp [Matrix.diagonal_apply_ne h.symm]
+  · simp
+
+-- Lower bound once a unit vector in the intersection with ker B is found.
+theorem low_rank_operator_lower_bound {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (T B : E →L[ℝ] F) (v : E) (s : ℝ)
+    (hv : ‖v‖=1) (hb : B v=0) (ht : s ≤ ‖T v‖) :
+    s ≤ ‖T-B‖ := by
+  have h := (T-B).le_opNorm v
+  simpa [hv,hb] using ht.trans (show ‖T v‖ ≤ ‖T-B‖ by simpa [hv,hb] using h)
+
+end ConditionalEstimates
 
 #print axioms quotient_dimension
 #print axioms quotient_kernel
@@ -333,5 +750,64 @@ end DecompositionChecks
 #print axioms diagonal_singular_square
 #print axioms least_squares_from_orthogonal_residual
 
-#eval IO.println "END LIN2-001"
+#print axioms dual_coordinate_unique
+#print axioms dual_coordinate_delta
+#print axioms dual_basis_exists
+#print axioms dual_transpose_entries
+#print axioms dual_injective_of_surjective
+#print axioms dual_surjective_of_injective
+#print axioms polynomial_ring_laws
+#print axioms polynomial_division
+#print axioms polynomial_root_count
+#print axioms polynomial_image_invariant
+#print axioms minpoly_minimal
+#print axioms eigenvalue_minpoly_root
+#print axioms bezout_gcd
+#print axioms coprime_kernel_sup
+#print axioms generalized_eigenspaces_independent
+#print axioms eigenvalue_characteristic_root
+#print axioms minpoly_monic
+#print axioms minpoly_degree_bound
+#print axioms eigenvalue_exists_complex
+#print axioms complex_nth_root
+#print axioms complex_roots_count
+#print axioms diagonal_charpoly
+#print axioms upper_triangular_coordinate
+#print axioms gram_adjoint_equation
+#print axioms spectral_sum_on_components
+#print axioms spectral_polynomial_on_components
+#print axioms eigenbasis_spans_eigenspaces
+#print axioms nilpotent_chain_power
+#print axioms jordan_chain_eigenvector
+#print axioms jordan_block_count_step
+#print axioms pythagoras
+#print axioms gram_schmidt_orthonormal
+#print axioms gram_schmidt_prefix_span
+#print axioms orthonormal_basis_exists
+#print axioms orthonormal_expansion
+#print axioms parseval
+#print axioms projection_kernel
+#print axioms projection_best
+#print axioms riesz_representation_continuous
+#print axioms adjoint_involutive
+#print axioms adjoint_composition
+#print axioms gram_positive
+#print axioms selfadjoint_eigenvalues_real
+#print axioms selfadjoint_eigenspaces_orthogonal
+#print axioms positive_eigenvalues
+#print axioms singular_values_nonnegative
+#print axioms singular_values_sorted
+#print axioms singular_values_rank
+#print axioms singular_values_gram
+#print axioms svd_right_basis
+#print axioms normal_equation_iff
+#print axioms normal_equation_exists
+#print axioms positive_square_root_diagonal
+#print axioms polar_isometry_on_range
+#print axioms diagonal_operator_bound
+#print axioms principal_axis_diagonal
+#print axioms frobenius_diagonal
+#print axioms low_rank_operator_lower_bound
+
+#eval IO.println "END LIN2-002"
 end Tokuron.LIN2
