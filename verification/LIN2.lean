@@ -5,7 +5,7 @@ open scoped BigOperators InnerProductSpace
 
 namespace Tokuron.LIN2
 
--- LIN2-031. Work in progress. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
+-- LIN2-032. Work in progress. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
 -- Library results are not a verification of the printed proofs.
 -- Mathlib's inner product is linear in the second slot; the lecture
 -- uses the reversed convention.
@@ -4729,5 +4729,242 @@ end Primary031
 #print axioms lagrange_eval_delta
 #print axioms spectral_projection_full
 
-#eval IO.println "END LIN2-031"
+
+-- Lecture 6. Prefixes of a basis and complete invariant flags.
+section Flags032
+variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
+variable {n : ℕ}
+
+def basisPrefix (b : Basis (Fin n) K V) (j : Fin (n+1)) : Submodule K V :=
+  Submodule.span K (Set.range (fun i : Fin j.val => b (Fin.castLE (by omega : j.val≤n) i)))
+
+theorem basis_prefix_monotone (b : Basis (Fin n) K V) : Monotone (basisPrefix b) := by
+  intro j k hjk
+  apply Submodule.span_le.mpr
+  rintro _ ⟨i,rfl⟩
+  apply Submodule.subset_span
+  let l : Fin k.val := ⟨i.val,i.isLt.trans_le hjk⟩
+  exact ⟨l,by congr⟩
+
+theorem basis_prefix_finrank (b : Basis (Fin n) K V) (j : Fin (n+1)) :
+    Module.finrank K (basisPrefix b j)=j.val := by
+  have hinj : Function.Injective (Fin.castLE (by omega : j.val≤n)) := by
+    intro i l h
+    apply Fin.ext
+    exact congrArg Fin.val h
+  have hli : LinearIndependent K
+      (fun i : Fin j.val => b (Fin.castLE (by omega : j.val≤n) i)) :=
+    b.linearIndependent.comp _ hinj
+  simpa only [basisPrefix,Fintype.card_fin] using finrank_span_eq_card hli
+
+theorem basis_mem_prefix_iff (b : Basis (Fin n) K V) (j : Fin (n+1)) (i : Fin n) :
+    b i ∈ basisPrefix b j ↔ i.val<j.val := by
+  classical
+  constructor
+  · intro h
+    by_contra! hi
+    have hk : basisPrefix b j ≤ LinearMap.ker (b.coord i) := by
+      apply Submodule.span_le.mpr
+      rintro _ ⟨l,rfl⟩
+      change b.coord i (b (Fin.castLE (by omega : j.val≤n) l))=0
+      rw [dual_coordinate_delta,if_neg]
+      intro he
+      have he' := congrArg Fin.val he
+      change i.val=l.val at he'
+      have hl := l.isLt
+      omega
+    have hz := hk h
+    change b.coord i (b i)=0 at hz
+    rw [dual_coordinate_delta,if_pos rfl] at hz
+    exact one_ne_zero hz
+  · intro h
+    apply Submodule.subset_span
+    exact ⟨⟨i.val,h⟩,by congr⟩
+
+theorem basis_prefix_coordinate_zero (b : Basis (Fin n) K V) (j : Fin (n+1))
+    (x : V) (hx : x ∈ basisPrefix b j) (i : Fin n) (hi : j.val≤i.val) :
+    b.repr x i=0 := by
+  classical
+  have hk : basisPrefix b j ≤ LinearMap.ker (b.coord i) := by
+    apply Submodule.span_le.mpr
+    rintro _ ⟨l,rfl⟩
+    change b.coord i (b (Fin.castLE (by omega : j.val≤n) l))=0
+    rw [dual_coordinate_delta,if_neg]
+    intro he
+    have he' := congrArg Fin.val he
+    change i.val=l.val at he'
+    have hl := l.isLt
+    omega
+  have hz := hk hx
+  change b.coord i x=0 at hz
+  simpa only [Basis.coord_apply] using hz
+
+theorem triangular_basis_gives_flag [FiniteDimensional K V] (T : Module.End K V) :
+    Pending.TriangularBasisGoal T → Pending.InvariantFlagGoal T := by
+  classical
+  rintro ⟨b,hb⟩
+  refine ⟨basisPrefix b,basis_prefix_monotone b,fun j => ⟨basis_prefix_finrank b j,?_⟩⟩
+  have hgen (i : Fin (Module.finrank K V)) (hi : i.val<j.val) :
+      T (b i) ∈ basisPrefix b j := by
+    rw [← b.sum_repr (T (b i))]
+    apply Submodule.sum_mem
+    intro l _
+    by_cases hl : l.val<j.val
+    · exact Submodule.smul_mem _ _ ((basis_mem_prefix_iff b j l).mpr hl)
+    · have hlt : i<l := by
+        change i.val<l.val
+        omega
+      have hz := hb l i hlt
+      rw [LinearMap.toMatrix_apply] at hz
+      simp [hz]
+  have hmap : basisPrefix b j ≤ (basisPrefix b j).comap T := by
+    apply Submodule.span_le.mpr
+    rintro _ ⟨i,rfl⟩
+    apply hgen
+    exact i.isLt
+  intro x hx
+  exact hmap hx
+
+-- Choose one vector at each strict step, and prove independence of all
+-- initial segments. Equal dimensions then identify their spans with the flag.
+theorem flag_gives_triangular_basis [FiniteDimensional K V] (T : Module.End K V) :
+    Pending.InvariantFlagGoal T → Pending.TriangularBasisGoal T := by
+  classical
+  rintro ⟨U,hU,h⟩
+  let n := Module.finrank K V
+  have hstep (i : Fin n) : ∃ x : V, x ∈ U i.succ ∧ x ∉ U i.castSucc := by
+    have hle : U i.castSucc≤U i.succ := hU (by
+      change i.val≤i.val+1
+      omega)
+    have hne : U i.castSucc≠U i.succ := by
+      intro he
+      have he' := congrArg (fun S : Submodule K V => Module.finrank K S) he
+      rw [(h i.castSucc).1,(h i.succ).1] at he'
+      change i.val=i.val+1 at he'
+      omega
+    exact SetLike.exists_of_lt (lt_of_le_of_ne hle hne)
+  choose v hv hvnot using hstep
+  have hprefix (k : ℕ) (hk : k≤n) :
+      Submodule.span K (Set.range (fun i : Fin k => v (Fin.castLE hk i))) ≤
+        U ⟨k,by omega⟩ := by
+    apply Submodule.span_le.mpr
+    rintro _ ⟨i,rfl⟩
+    apply hU (show (Fin.castLE hk i).succ≤(⟨k,by omega⟩ : Fin (n+1)) by
+      change i.val+1≤k
+      have hi := i.isLt
+      omega)
+    exact hv _
+  have hli (k : ℕ) (hk : k≤n) :
+      LinearIndependent K (fun i : Fin k => v (Fin.castLE hk i)) := by
+    induction k with
+    | zero => exact linearIndependent_empty_type
+    | succ k ih =>
+      rw [linearIndependent_finSucc']
+      constructor
+      · have hle : k≤n := by omega
+        have he : Fin.init (fun i : Fin (k+1) => v (Fin.castLE hk i)) =
+            (fun i : Fin k => v (Fin.castLE hle i)) := by
+          funext i
+          congr
+        rw [he]
+        exact ih hle
+      · intro hbad
+        let i : Fin n := Fin.castLE hk (Fin.last k)
+        have hle : k≤n := by omega
+        have he : Fin.init (fun i : Fin (k+1) => v (Fin.castLE hk i)) =
+            (fun i : Fin k => v (Fin.castLE hle i)) := by
+          funext j
+          congr
+        rw [he] at hbad
+        have hmem := hprefix k hle hbad
+        exact hvnot i hmem
+  have hvli : LinearIndependent K v := by
+    simpa using hli n le_rfl
+  have hspan : Submodule.span K (Set.range v)=⊤ := by
+    apply Submodule.eq_top_of_finrank_eq
+    simpa only [Fintype.card_fin] using finrank_span_eq_card hvli
+  let b : Basis (Fin n) K V := Basis.mk hvli (by rw [hspan])
+  have hb : ∀ i,b i=v i := fun i => Basis.mk_apply _ _ _
+  have hUeq (j : Fin (n+1)) : basisPrefix b j=U j := by
+    apply Submodule.eq_of_le_of_finrank_le
+    · have hp := hprefix j.val (by omega : j.val≤n)
+      simpa only [basisPrefix,hb] using hp
+    · rw [basis_prefix_finrank,(h j).1]
+  refine ⟨b,?_⟩
+  intro i j hij
+  rw [LinearMap.toMatrix_apply]
+  apply basis_prefix_coordinate_zero b j.succ
+  · rw [hUeq]
+    apply (h j.succ).2
+    rw [hb]
+    exact hv j
+  · change j.val+1≤i.val
+    exact Nat.succ_le_of_lt hij
+
+theorem flag_equivalence_full [FiniteDimensional K V] (T : Module.End K V) :
+    Pending.FlagEquivalenceGoal T :=
+  ⟨triangular_basis_gives_flag T,flag_gives_triangular_basis T⟩
+
+-- The already constructed Jordan basis can be ordered by consecutive blocks.
+-- This gives a second proof of complex triangularization, rather than the
+-- quotient-space induction printed in lecture 6.
+theorem jordan_basis_triangular [FiniteDimensional K V] (T : Module.End K V)
+    (J : Pending.JordanData T) : Pending.TriangularBasisGoal T := by
+  classical
+  have hs : (∑ i : Fin J.r,J.s i)=Module.finrank K V := by
+    rw [Module.finrank_eq_card_basis J.b]
+    simp [Fintype.card_sigma]
+  let e : (Σ i : Fin J.r,Fin (J.s i)) ≃ Fin (Module.finrank K V) :=
+    finSigmaFinEquiv.trans (finCongr hs)
+  let b := J.b.reindex e
+  have heval (i : Fin J.r) (j : Fin (J.s i)) :
+      (e ⟨i,j⟩).val = (∑ l : Fin i, J.s (Fin.castLE i.isLt.le l))+j.val := by
+    simpa [e] using (finSigmaFinEquiv_apply (n := J.s) ⟨i,j⟩)
+  refine ⟨b,?_⟩
+  intro i j hij
+  obtain ⟨⟨l,m⟩,hej⟩ := e.surjective j
+  have hb (z : Σ i : Fin J.r,Fin (J.s i)) : b (e z)=J.b z := by
+    simp [b,Basis.reindex_apply]
+  rw [LinearMap.toMatrix_apply,← hej,hb,J.action]
+  rw [map_add,map_smul,Finsupp.add_apply,Finsupp.smul_apply]
+  have hne : e ⟨l,m⟩≠i := by
+    rw [hej]
+    exact ne_of_lt hij
+  have hz : b.repr (J.b ⟨l,m⟩) i=0 := by
+    rw [← hb ⟨l,m⟩,Basis.repr_self,Finsupp.single_apply]
+    simp [hne]
+  rw [hz,smul_zero,zero_add]
+  by_cases hm : m.val=0
+  · simp [hm]
+  · rw [if_neg hm]
+    let p : Fin (J.s l) := ⟨m.val-1,lt_of_le_of_lt (Nat.sub_le _ _) m.isLt⟩
+    change b.repr (J.b ⟨l,p⟩) i=0
+    have hlt : e ⟨l,p⟩<e ⟨l,m⟩ := by
+      change (e ⟨l,p⟩).val<(e ⟨l,m⟩).val
+      rw [heval,heval]
+      change _+(m.val-1)<_+m.val
+      omega
+    rw [← hb ⟨l,p⟩,Basis.repr_self,Finsupp.single_apply]
+    have hij' : e ⟨l,m⟩<i := by simpa only [hej] using hij
+    have hne' : e ⟨l,p⟩≠i := ne_of_lt (hlt.trans hij')
+    simp [hne']
+
+theorem complex_triangularization_full {V : Type*} [AddCommGroup V] [Module ℂ V]
+    [FiniteDimensional ℂ V] (T : Module.End ℂ V) : Pending.ComplexTriangularizationGoal T := by
+  obtain ⟨J⟩ := complex_jordan_exists T
+  exact jordan_basis_triangular T J
+
+end Flags032
+
+#print axioms basis_prefix_monotone
+#print axioms basis_prefix_finrank
+#print axioms basis_mem_prefix_iff
+#print axioms basis_prefix_coordinate_zero
+#print axioms triangular_basis_gives_flag
+#print axioms flag_gives_triangular_basis
+#print axioms flag_equivalence_full
+#print axioms jordan_basis_triangular
+#print axioms complex_triangularization_full
+
+#eval IO.println "END LIN2-032"
 end Tokuron.LIN2
