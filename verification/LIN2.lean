@@ -5,7 +5,7 @@ open scoped BigOperators InnerProductSpace
 
 namespace Tokuron.LIN2
 
--- LIN2-033. Work in progress. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
+-- LIN2-034. Work in progress. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
 -- Library results are not a verification of the printed proofs.
 -- Mathlib's inner product is linear in the second slot; the lecture
 -- uses the reversed convention.
@@ -4526,7 +4526,7 @@ theorem kernel_product_le_iSup {ι : Type*} (T : Module.End K V)
   | @insert i S hi ih =>
     rw [Finset.prod_insert hi,coprime_kernel_sup T _ _]
     · exact sup_le (le_iSup _ i) ih
-    · exact IsCoprime.prod_right (fun j hj => hp (fun h => hi (h ▸ hj)))
+    · exact IsCoprime.prod_right (fun j hj => hp (by intro h; subst j; exact hi hj))
 
 theorem aeval_linear_power (T : Module.End K V) (a : K) (s : ℕ) :
     aeval T ((X-C a)^s)=(T-a • (1 : Module.End K V))^s := by
@@ -4984,7 +4984,9 @@ theorem coprime_linear_factor_of_eval_ne_zero (a : K) (q : K[X])
     ring
   refine ⟨-(C (q.eval a)⁻¹)*u,C (q.eval a)⁻¹,?_⟩
   calc
-    _ = C (q.eval a)⁻¹ * C (q.eval a) := by rw [hq']; ring
+    _ = -(C (q.eval a)⁻¹)*u*(X-C a) +
+        C (q.eval a)⁻¹*((X-C a)*u+C (q.eval a)) := by rw [← hq']
+    _ = C (q.eval a)⁻¹ * C (q.eval a) := by ring
     _ = 1 := by rw [← C_mul,inv_mul_cancel₀ hq,C_1]
 
 theorem jordan_kernel_stable_at_max_length (T : Module.End K V)
@@ -5096,5 +5098,136 @@ end JordanPolynomial033
 #print axioms jordan_minpoly_multiplicity
 #print axioms jordan_polynomial_full
 
-#eval IO.println "END LIN2-033"
+
+-- Additional bridges for the exact printed corollaries and matrix formulas.
+section PrimaryCorollary034
+variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
+  [FiniteDimensional K V]
+
+theorem primary_factor_kernel_stabilization (T : Module.End K V)
+    {r : ℕ} (a : Fin r → K) (s : Fin r → ℕ) (ha : Function.Injective a)
+    (hm : minpoly K T=∏ i,(X-C (a i))^(s i)) (i : Fin r) :
+    LinearMap.ker ((T-a i • (1 : Module.End K V))^(s i)) =
+      LinearMap.ker ((T-a i • (1 : Module.End K V))^(Module.finrank K V)) := by
+  classical
+  let p : K[X] := X-C (a i)
+  let q : K[X] := ∏ j ∈ Finset.univ.erase i,(X-C (a j))^(s j)
+  have hmul : p^(s i)*q=minpoly K T := by
+    rw [hm]
+    exact Finset.mul_prod_erase _ (fun j => (X-C (a j))^(s j)) (Finset.mem_univ i)
+  have hc : IsCoprime p q := by
+    apply IsCoprime.prod_right
+    intro j hj
+    have hji := (Finset.mem_erase.mp hj).1
+    exact (coprime_linear_factors (a i) (a j) (ha.ne hji.symm)).pow_right
+  have hz : aeval T (p^(s i)*q)=0 := by
+    rw [hmul,minpoly.aeval]
+  have hk (k : ℕ) (x : V) (hx : aeval T (p^k) x=0) :
+      aeval T (p^(s i)) x=0 := by
+    let w := aeval T (p^(s i)) x
+    have h1 : aeval T q w=0 := by
+      change (aeval T q*aeval T (p^(s i))) x=0
+      rw [← map_mul,mul_comm q (p^(s i)),hz,LinearMap.zero_apply]
+    have h2 : aeval T (p^k) w=0 := by
+      change (aeval T (p^k)*aeval T (p^(s i))) x=0
+      rw [polynomial_evaluation_commutes T (p^k) (p^(s i))]
+      change aeval T (p^(s i)) (aeval T (p^k) x)=0
+      rw [hx,map_zero]
+    obtain ⟨u,v,huv⟩ := (hc.pow_left : IsCoprime (p^k) q)
+    exact coprime_kernel_disjoint T _ _ u v huv w h2 h1
+  apply le_antisymm
+  · rw [← generalized_eigenspace_kernel]
+    rw [← Module.End.genEigenspace_nat]
+    exact T.genEigenspace_le_maximal (a i) (s i)
+  · intro x hx
+    have h0 : aeval T (p^(Module.finrank K V)) x=0 := by
+      change aeval T ((X-C (a i))^(Module.finrank K V)) x=0
+      rw [aeval_linear_power]
+      exact hx
+    have h1 := hk (Module.finrank K V) x h0
+    change aeval T ((X-C (a i))^(s i)) x=0 at h1
+    rw [aeval_linear_power] at h1
+    exact h1
+
+end PrimaryCorollary034
+
+section SpectralCorollary034
+variable {𝕜 E F : Type*} [RCLike 𝕜]
+  [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E]
+  [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 F]
+
+theorem orthogonal_projection_eq_lagrange (T : E →ₗ[𝕜] E) (hn : IsStarNormal T)
+    {r : ℕ} (a : Fin r → 𝕜) (ha : Function.Injective a)
+    (hm : minpoly 𝕜 T=∏ i,(X-C (a i))) (i : Fin r) :
+    (T.eigenspace (a i)).starProjection.toLinearMap =
+      aeval T (Lagrange.basis Finset.univ a i) := by
+  classical
+  apply linear_map_eq_on_spanning_eigenspaces T a (split_distinct_eigenspaces_span T a ha hm)
+  intro j x hx
+  change (T.eigenspace (a i)).starProjection x =
+    aeval T (Lagrange.basis Finset.univ a i) x
+  rw [eigenvector_polynomial T _ _ _ hx,lagrange_eval_delta a ha]
+  by_cases hij : i=j
+  · subst j
+    simp only [if_pos rfl,one_smul]
+    exact Submodule.starProjection_eq_self_iff.mpr (mem_eigenspace_iff.mpr hx)
+  · rw [if_neg hij,zero_smul]
+    have horth : x ∈ (T.eigenspace (a i))ᗮ := by
+      intro y hy
+      exact normal_distinct_eigenvectors_orthogonal T hn _ _ (ha.ne hij) y x
+        (mem_eigenspace_iff.mp hy) hx
+    have hk : x ∈ (T.eigenspace (a i)).starProjection.ker := by
+      rw [Submodule.ker_starProjection]
+      exact horth
+    exact hk
+
+-- The rectangular matrix in singular bases has exactly the singular
+-- values on its leading diagonal, and zero elsewhere.
+theorem svd_rectangular_matrix (T : E →ₗ[𝕜] F) :
+    ∃ v : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E,
+      ∃ u : OrthonormalBasis (Fin (Module.finrank 𝕜 F)) 𝕜 F,
+        ∀ i j, LinearMap.toMatrix v.toBasis u.toBasis T i j =
+          if i.val=j.val ∧ j.val<Module.finrank 𝕜 T.range then
+            (T.singularValues j : 𝕜) else 0 := by
+  classical
+  obtain ⟨v,u,hv,hz⟩ := svd_full_basis T
+  refine ⟨v,u,?_⟩
+  intro i j
+  rw [LinearMap.toMatrix_apply]
+  by_cases hj : j.val<Module.finrank 𝕜 T.range
+  · have hr : Module.finrank 𝕜 T.range≤Module.finrank 𝕜 F := Submodule.finrank_le _
+    let l : Fin (Module.finrank 𝕜 F) := ⟨j.val,hj.trans_le hr⟩
+    rw [hv j l rfl hj,map_smul,Finsupp.smul_apply,Basis.repr_self,Finsupp.single_apply]
+    by_cases hi : i.val=j.val
+    · have hil : l=i := Fin.ext hi.symm
+      simp [hi,hj,hil]
+    · have hil : l≠i := by
+        intro he
+        exact hi (congrArg Fin.val he).symm
+      simp [hi,hj,hil]
+  · rw [hz j (Nat.le_of_not_gt hj),map_zero]
+    simp [hj]
+
+-- Frobenius norm squared equals the sum of the squared absolute values
+-- of every matrix entry in orthonormal bases.
+theorem frobenius_matrix_entries (T : E →ₗ[𝕜] F)
+    (v : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E)
+    (u : OrthonormalBasis (Fin (Module.finrank 𝕜 F)) 𝕜 F) :
+    Pending.FrobeniusSq T v =
+      ∑ j,∑ i, ‖LinearMap.toMatrix v.toBasis u.toBasis T i j‖^2 := by
+  unfold Pending.FrobeniusSq
+  apply Finset.sum_congr rfl
+  intro j _
+  simp only [LinearMap.toMatrix_apply,OrthonormalBasis.coe_toBasis_repr_apply,
+    OrthonormalBasis.repr_apply_apply]
+  exact (parseval u (T (v j))).symm
+
+end SpectralCorollary034
+
+#print axioms primary_factor_kernel_stabilization
+#print axioms orthogonal_projection_eq_lagrange
+#print axioms svd_rectangular_matrix
+#print axioms frobenius_matrix_entries
+
+#eval IO.println "END LIN2-034"
 end Tokuron.LIN2
