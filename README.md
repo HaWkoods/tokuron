@@ -43,3 +43,41 @@
 - [位相空間論（全15回、A4・18ページ）](docs/pdf/TOP.pdf) — [pLaTeX正本](lectures/TOP/main.tex)
 
 微分積分学Ⅰの完成版は単一の main.tex に統合されており、旧 `01.tex` は履歴用で参照しない。
+
+## Lean形式検証：VSCodeターミナル用コマンドの必須規約
+
+講義レジュメの形式検証では、GitHub上の講義原稿（`lectures/COURSE_ID/main.tex`）と公開PDFを参照し、Leanコードを `verification/COURSE_ID.lean` に保存する。ユーザーへ提示するVSCodeのPowerShellターミナル用コマンドは、以下の一括貼り付け形式に統一する。
+
+- 新しいLeanコードをGitHubへコミットしてから、その実在する完全なコミットSHAを指定したraw URLを提示する。mainなどの可変参照や未確認のSHAを使用しない。
+- 科目ID・検証番号（3桁）・コミットSHAを実際の対象に合わせ、Leanファイル名、ログ名、ログ見出しを一致させる。
+- `$HOME\MathAI` で実行し、Leanのバージョン、Mathlibのコミット、検証対象ファイルのSHA256、Leanの全出力（標準エラーを含む）、終了コードをUTF-8のログに記録する。
+- Lean実行直後に終了コードを保存し、最後に終了コードを表示してエクスプローラーを開く。ユーザーには生成された結果ログを返送してもらう。
+- 手動ダウンロードやCopy-Itemを標準手順にせず、実際に取得・保存できたGitHub上のコードを対象とする。未検証のコードを検証済みと扱わない。
+
+以下はLIN2の検証015における指定形式の例である。以後の検証では実際の新しいコミットSHAと検証番号に置換する。
+
+```powershell
+cd "$HOME\MathAI"
+
+Invoke-WebRequest -Uri "https://raw.githubusercontent.com/HaWkoods/tokuron/73325cff12c6b9c0dc8566397263a2982b732074/verification/LIN2.lean" -OutFile ".\LIN2_v015.lean"
+
+"=== LIN2 Verification 015 ===" | Set-Content .\LIN2_result015.txt -Encoding UTF8
+
+lake env lean --version | Out-File .\LIN2_result015.txt -Append -Encoding UTF8
+
+git -C .lake/packages/mathlib rev-parse HEAD | Out-File .\LIN2_result015.txt -Append -Encoding UTF8
+
+Get-FileHash .\LIN2_v015.lean -Algorithm SHA256 | Out-File .\LIN2_result015.txt -Append -Encoding UTF8
+
+lake env lean .\LIN2_v015.lean 2>&1 | Tee-Object -Variable leanOutput
+
+$code = $LASTEXITCODE
+
+$leanOutput | Out-File .\LIN2_result015.txt -Append -Encoding UTF8
+
+"Exit code: $code" | Out-File .\LIN2_result015.txt -Append -Encoding UTF8
+
+$code
+
+explorer "$HOME\MathAI"
+```
