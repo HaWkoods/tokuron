@@ -5,7 +5,7 @@ open scoped BigOperators InnerProductSpace
 
 namespace Tokuron.LIN2
 
--- LIN2-034. Work in progress. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
+-- LIN2-035. Work in progress. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
 -- Library results are not a verification of the printed proofs.
 -- Mathlib's inner product is linear in the second slot; the lecture
 -- uses the reversed convention.
@@ -5229,5 +5229,169 @@ end SpectralCorollary034
 #print axioms svd_rectangular_matrix
 #print axioms frobenius_matrix_entries
 
-#eval IO.println "END LIN2-034"
+
+-- Supplementary statements required by the printed conclusions.
+section PrimaryRestriction035
+variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
+
+theorem primary_restriction_nilpotent (T : Module.End K V) (a : K) (s : ℕ) :
+    let G := T.genEigenspace a (s : ℕ∞)
+    ∃ hT : ∀ x ∈ G, T x ∈ G,
+      ∃ N : Module.End K G, IsNilpotent N ∧ T.restrict hT=a • 1+N := by
+  let G := T.genEigenspace a (s : ℕ∞)
+  have hT : ∀ x ∈ G,T x ∈ G := by
+    intro x hx
+    exact Module.End.mapsTo_genEigenspace_of_comm (Commute.refl T) a _ hx
+  have hN : ∀ x ∈ G,(T-a • (1 : Module.End K V)) x ∈ G := by
+    intro x hx
+    change T x-a • x ∈ G
+    exact G.sub_mem (hT x hx) (G.smul_mem a hx)
+  refine ⟨hT,(T-a • (1 : Module.End K V)).restrict hN,?_,?_⟩
+  · exact Module.End.isNilpotent_restrict_genEigenspace_nat T a s hN
+  · ext x
+    apply Subtype.ext
+    change T (x : V)=a • (x : V)+(T (x : V)-a • (x : V))
+    abel
+
+end PrimaryRestriction035
+
+section InnerBridges035
+variable {𝕜 E F : Type*} [RCLike 𝕜]
+  [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E]
+  [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 F]
+
+noncomputable def algebraicRiesz (y : E) : Module.Dual 𝕜 E :=
+  (InnerProductSpace.toDualMap 𝕜 E y).toLinearMap
+
+theorem algebraic_riesz_conjugate_bijection :
+    Function.Bijective (algebraicRiesz (𝕜 := 𝕜) (E := E)) ∧
+      (∀ y x : E, algebraicRiesz (𝕜 := 𝕜) y x=inner 𝕜 y x) ∧
+      (∀ y z : E, algebraicRiesz (𝕜 := 𝕜) (y+z)=algebraicRiesz y+algebraicRiesz z) ∧
+      (∀ (a : 𝕜) (y : E), algebraicRiesz (𝕜 := 𝕜) (a • y)=star a • algebraicRiesz y) := by
+  refine ⟨⟨?_,?_⟩,fun y x => rfl,?_,?_⟩
+  · intro y z h
+    have hz : ∀ x : E,inner 𝕜 y x=inner 𝕜 z x := by
+      intro x
+      exact LinearMap.congr_fun h x
+    have h0 : inner 𝕜 (y-z) (y-z)=0 := by
+      rw [inner_sub_left,hz,sub_self]
+    exact sub_eq_zero.mp (inner_self_eq_zero.mp h0)
+  · intro f
+    obtain ⟨y,hy,_⟩ := riesz_algebraic f
+    refine ⟨y,?_⟩
+    ext x
+    exact (hy x).symm
+  · intro y z
+    ext x
+    change inner 𝕜 (y+z) x=inner 𝕜 y x+inner 𝕜 z x
+    exact inner_add_left _ _ _
+  · intro a y
+    ext x
+    change inner 𝕜 (a • y) x=star a*inner 𝕜 y x
+    exact inner_smul_left _ _ _
+
+-- The change-of-orthonormal-basis matrix and its reverse are
+-- conjugate transposes; both products are identity matrices.
+theorem orthonormal_change_matrix_unitary {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (b c : OrthonormalBasis ι 𝕜 E) :
+    let U := LinearMap.toMatrix c.toBasis b.toBasis (LinearMap.id : E →ₗ[𝕜] E)
+    U.conjTranspose*U=1 ∧ U*U.conjTranspose=1 := by
+  let I : E →ₗ[𝕜] E := LinearMap.id
+  let U := LinearMap.toMatrix c.toBasis b.toBasis I
+  have hI : I.adjoint=I := by
+    apply (LinearMap.eq_adjoint_iff _ _).mpr
+    intro y x
+    rfl
+  have hU : U.conjTranspose=LinearMap.toMatrix b.toBasis c.toBasis I := by
+    rw [← adjoint_matrix c b I,hI]
+  refine ⟨?_,?_⟩
+  · rw [hU,← LinearMap.toMatrix_comp c.toBasis b.toBasis c.toBasis,I]
+    simp
+  · rw [hU,← LinearMap.toMatrix_comp b.toBasis c.toBasis b.toBasis,I]
+    simp
+
+theorem svd_in_fixed_orthonormal_coordinates (T : E →ₗ[𝕜] F)
+    (b : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E)
+    (c : OrthonormalBasis (Fin (Module.finrank 𝕜 F)) 𝕜 F) :
+    ∃ (U : Matrix (Fin (Module.finrank 𝕜 F)) (Fin (Module.finrank 𝕜 F)) 𝕜)
+      (V : Matrix (Fin (Module.finrank 𝕜 E)) (Fin (Module.finrank 𝕜 E)) 𝕜),
+      U.conjTranspose*U=1 ∧ U*U.conjTranspose=1 ∧
+      V.conjTranspose*V=1 ∧ V*V.conjTranspose=1 ∧
+      LinearMap.toMatrix b.toBasis c.toBasis T =
+        U * (fun i j => if i.val=j.val ∧ j.val<Module.finrank 𝕜 T.range then
+          (T.singularValues j : 𝕜) else 0 :
+          Matrix (Fin (Module.finrank 𝕜 F)) (Fin (Module.finrank 𝕜 E)) 𝕜) * V.conjTranspose := by
+  classical
+  obtain ⟨v,u,h⟩ := svd_rectangular_matrix T
+  let I : E →ₗ[𝕜] E := LinearMap.id
+  let J : F →ₗ[𝕜] F := LinearMap.id
+  let U := LinearMap.toMatrix u.toBasis c.toBasis J
+  let V := LinearMap.toMatrix v.toBasis b.toBasis I
+  have hU := orthonormal_change_matrix_unitary c u
+  have hV := orthonormal_change_matrix_unitary b v
+  have hI : I.adjoint=I := by
+    apply (LinearMap.eq_adjoint_iff _ _).mpr
+    intro y x
+    rfl
+  have hV' : V.conjTranspose=LinearMap.toMatrix b.toBasis v.toBasis I := by
+    rw [← adjoint_matrix v b I,hI]
+  have hD : LinearMap.toMatrix v.toBasis u.toBasis T =
+      (fun i j => if i.val=j.val ∧ j.val<Module.finrank 𝕜 T.range then
+        (T.singularValues j : 𝕜) else 0 :
+        Matrix (Fin (Module.finrank 𝕜 F)) (Fin (Module.finrank 𝕜 E)) 𝕜) := Matrix.ext h
+  refine ⟨U,V,hU.1,hU.2,hV.1,hV.2,?_⟩
+  rw [← hD,hV']
+  change _ = (LinearMap.toMatrix u.toBasis c.toBasis J *
+    LinearMap.toMatrix v.toBasis u.toBasis T) *
+    LinearMap.toMatrix b.toBasis v.toBasis I
+  rw [← LinearMap.toMatrix_comp v.toBasis u.toBasis c.toBasis,
+    ← LinearMap.toMatrix_comp b.toBasis v.toBasis c.toBasis]
+  simp [I,J]
+
+theorem eckart_young_exists (T : E →ₗ[𝕜] F) (k : ℕ) :
+    ∃ v : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E,
+      (∀ i, T.adjoint (T (v i))=(((T.singularValues i)^2 : ℝ) : 𝕜) • v i) ∧
+        Pending.EckartYoungGoal T v k := by
+  obtain ⟨v,hv⟩ := svd_right_basis T
+  exact ⟨v,hv,eckart_young_full T v k⟩
+
+-- Explicitly connect the spectral decomposition with its polynomial
+-- projection formula, with the same family of distinct eigenvalues.
+theorem orthogonal_spectral_polynomial_full (T : E →ₗ[𝕜] E)
+    (h : Pending.OrthogonalEigenbasis T) :
+    ∃ (r : ℕ) (a : Fin r → 𝕜), Function.Injective a ∧
+      minpoly 𝕜 T=∏ i,(X-C (a i)) ∧
+      (∀ i, (T.eigenspace (a i)).starProjection.toLinearMap =
+        aeval T (Lagrange.basis Finset.univ a i)) ∧
+      (∀ x, T x=∑ i,a i • (T.eigenspace (a i)).starProjection x) ∧
+      OrthogonalFamily 𝕜 (fun a => T.eigenspace a) (fun a => (T.eigenspace a).subtypeₗᵢ) := by
+  classical
+  have hn := orthonormal_eigenbasis_implies_normal T h
+  obtain ⟨b,d,hd⟩ := h
+  have hdiag : Pending.DiagonalizableGoal T := ⟨b.toBasis,d,hd⟩
+  obtain ⟨r,a,ha,hm⟩ := (diagonalization_criterion_full T).2.mp hdiag
+  have hp := orthogonal_projection_eq_lagrange T hn a ha hm
+  obtain ⟨P,hP,_,_,_,hpoly⟩ := spectral_projection_full T a ha hm
+  have hPeq (i : Fin r) : P i=(T.eigenspace (a i)).starProjection.toLinearMap := by
+    rw [hp i,hP i]
+    rfl
+  refine ⟨r,a,ha,hm,hp,?_,normal_orthogonal_eigenspaces T hn⟩
+  have he := hpoly X
+  rw [aeval_X] at he
+  simp only [Polynomial.eval_X] at he
+  simp_rw [hPeq] at he
+  intro x
+  have hx := LinearMap.congr_fun he x
+  simpa only [LinearMap.sum_apply,LinearMap.smul_apply,ContinuousLinearMap.coe_coe] using hx
+
+end InnerBridges035
+
+#print axioms primary_restriction_nilpotent
+#print axioms algebraic_riesz_conjugate_bijection
+#print axioms orthonormal_change_matrix_unitary
+#print axioms svd_in_fixed_orthonormal_coordinates
+#print axioms eckart_young_exists
+#print axioms orthogonal_spectral_polynomial_full
+
+#eval IO.println "END LIN2-035"
 end Tokuron.LIN2
