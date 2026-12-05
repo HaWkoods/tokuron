@@ -2,7 +2,7 @@ import Mathlib
 
 /-!
 # TOP — 位相空間論
-Full-source revised verification candidate (TOP 002; fixes from TOP_result001.txt).
+Full-source revised verification candidate (TOP 003; fixes from TOP_result002.txt).
 Source: lectures/TOP/main.tex; registry/knowledge/TOP.json.
 Mathlib alternative proofs are used. No claim of compilation success.
 All 139 registry IDs are represented. Static review and supplements included.
@@ -1139,7 +1139,8 @@ theorem d5_1b (f : X → Y) (x : X) :
     change Tendsto f (𝓝 x) (𝓝 (f x))
     intro V hV
     obtain ⟨U, hU, hmap⟩ := h V hV
-    exact mem_of_superset hU (show U ⊆ f ⁻¹' V from hmap)
+    change f ⁻¹' V ∈ 𝓝 x
+    exact Filter.mem_of_superset hU (show U ⊆ f ⁻¹' V from hmap)
 
 -- TOP-D-5.5: exact definitions of open/closed maps.
 theorem d5_5a (f : X → Y) :
@@ -1807,7 +1808,9 @@ theorem q5_9 {X : Type*} (d₁ d₂ : X → X → ℝ) (c C : ℝ)
     refine ⟨c*r,mul_pos hc hr,?_⟩
     intro y hy
     apply hs
-    exact (mul_lt_mul_left₀ hc).mp ((h x y).1.trans_lt hy)
+    by_contra! hn
+    have hh := mul_le_mul_of_nonneg_left hn hc.le
+    exact (not_lt_of_ge (hh.trans (h x y).1)) hy
   · intro ho x hx
     obtain ⟨r,hr,hs⟩ := ho x hx
     refine ⟨r/C,div_pos hr hC,?_⟩
@@ -1833,7 +1836,7 @@ theorem w5_7b : @Continuous ℝ ℝ ⊥ inferInstance id ∧
   intro hc
   have ho : IsOpen ({0} : Set ℝ) := by
     have hd : (⊥ : TopologicalSpace ℝ).IsOpen ({0} : Set ℝ) := by trivial
-    exact hc _ hd
+    exact (@continuous_def ℝ ℝ (inferInstance : TopologicalSpace ℝ) ⊥ id).mp hc _ hd
   obtain ⟨r,hr,hs⟩ := Metric.isOpen_iff.mp ho 0 (by simp)
   have hm : r/2 ∈ Metric.ball (0 : ℝ) r := by
     change dist (r/2) 0 < r
@@ -2032,8 +2035,8 @@ theorem w6_6a :
   · exact isOpen_Iio.preimage (continuous_subtypeVal : Continuous (Subtype.val : unitSeg → ℝ))
   · exact (isOpen_Ioi (a := (0 : ℝ))).preimage (continuous_subtypeVal : Continuous (Subtype.val : unitSeg → ℝ))
 theorem w6_6b :
-    closure {x : unitSeg | (x : ℝ) < 1/2} = {x | (x : ℝ) ≤ 1/2} ∧
-    closure {x : unitSeg | 0 < (x : ℝ)} = univ := by
+    closure {x : unitSeg | (x : ℝ) < 1/2} = {x : unitSeg | (x : ℝ) ≤ 1/2} ∧
+    closure {x : unitSeg | 0 < (x : ℝ)} = (univ : Set unitSeg) := by
   have h₁ : (Subtype.val : unitSeg → ℝ) '' {x : unitSeg | (x : ℝ) < 1/2} =
       Ico (0 : ℝ) (1/2) := by
     ext z
@@ -2121,8 +2124,8 @@ section LastExamples
 theorem e8_5 {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] (U W : Submodule ℝ E) (h : IsCompl U W) :
     Nonempty ((E ⧸ U) ≃ₜ W) := by
-  have ht : IsTopCompl U W := h.isTopCompl_iff.mpr
-    (U.projection W h).continuous_of_finiteDimensional
+  have ht : Submodule.IsTopCompl U W := ⟨h,
+    (U.projection W h).continuous_of_finiteDimensional⟩
   exact ⟨(U.quotientEquivOfIsTopCompl W ht).toHomeomorph⟩
 
 -- TOP-E-9.7: cocountable topology, given explicitly on the original type.
@@ -2276,7 +2279,7 @@ theorem e13_7a (X : Type*) :
     have hh := hN n hn N le_rfl
     change discreteDist (s n) (s N) < 1/2 at hh
     by_contra hne
-    simp [discreteDist,hne] at hh
+    norm_num [discreteDist,hne] at hh
   exact ⟨s N,tendsto_const_nhds.congr' (eventually_atTop.mpr ⟨N,fun n hn => (he n hn).symm⟩)⟩
 
 theorem e13_7b (X : Type*) [Infinite X] :
@@ -2396,9 +2399,8 @@ theorem e15_8 {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     simpa [B,Metric.mem_closedBall,dist_eq_norm] using hn
   let T : B → B := fun x => ⟨G x + y,hmap x x.property⟩
   letI : Nonempty B := ⟨⟨0,hzero⟩⟩
-  letI : CompleteSpace B := by
-    dsimp [B]
-    infer_instance
+  letI : CompleteSpace B := IsComplete.completeSpace_coe
+    (Metric.isClosed_closedBall : IsClosed B).isComplete
   have hT : ContractingWith q T := by
     apply (d15_1 q T).mpr
     refine ⟨hq,?_⟩
