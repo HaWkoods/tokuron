@@ -5,7 +5,7 @@ open scoped Topology BigOperators NNReal
 
 namespace Tokuron.CAL2
 
--- CAL2-002: expanded statement and reduction checks. Interval and measure integrals in Mathlib are
+-- CAL2-003: repaired expanded statement and reduction checks. Interval and measure integrals in Mathlib are
 -- Lebesgue integrals, not the Darboux/Jordan definitions in the lecture.
 -- Their correspondence and the printed proofs are separate obligations.
 
@@ -314,7 +314,7 @@ theorem width_nonnegative {a b : ℝ} (P : Partition a b) (i : Fin P.n) :
     0 ≤ width P i := by
   apply sub_nonneg.mpr
   apply P.strict.monotone
-  exact Fin.castSucc_le_succ
+  exact Fin.castSucc_le_succ i
 
 theorem tagged_sum_bounds {a b : ℝ} (f : ℝ → ℝ) (P : Partition a b)
     (tag : Fin P.n → ℝ) (ht : ∀ i, tag i ∈ cell P i)
@@ -526,7 +526,7 @@ theorem euclidean_sequential_compact {n : ℕ} (K : Set (Euc n)) :
 theorem euclidean_bounded_subsequence {n : ℕ} (u : ℕ → Euc n)
     (h : Bornology.IsBounded (Set.range u)) :
     ∃ x : Euc n, ∃ φ : ℕ → ℕ, StrictMono φ ∧ Tendsto (u ∘ φ) atTop (𝓝 x) := by
-  obtain ⟨x,_,φ,hφ,ht⟩ := Metric.tendsto_subseq_of_bounded h (fun k => ⟨k,rfl⟩)
+  obtain ⟨x,_,φ,hφ,ht⟩ := tendsto_subseq_of_bounded h (fun k => ⟨k,rfl⟩)
   exact ⟨x,φ,hφ,ht⟩
 
 theorem closed_sequence_direction {n : ℕ} (K : Set (Euc n)) (hK : IsClosed K)
@@ -575,7 +575,7 @@ theorem direction_derivative (f : E → F) (a v : E) (A : E →L[ℝ] F)
     HasDerivAt (fun t : ℝ => f (a+t • v)) (A v) 0 := by
   have h : HasDerivAt (fun t : ℝ => a+t • v) v 0 := by
     simpa using ((hasDerivAt_id (0 : ℝ)).smul_const v).const_add a
-  exact hf.comp_hasDerivAt 0 (by simpa using h)
+  exact hf.comp_hasDerivAt_of_eq 0 h (by simp)
 
 theorem local_min_stationary (f : E → ℝ) (a : E) (h : IsLocalMin f a) :
     fderiv ℝ f a = 0 := h.fderiv_eq_zero
@@ -585,7 +585,7 @@ theorem local_max_stationary (f : E → ℝ) (a : E) (h : IsLocalMax f a) :
 
 theorem second_derivative_symmetry (f : E → F) (a : E)
     (h : ContDiffAt ℝ 2 f a) :
-    IsSymmSndFDerivAt ℝ f a := h.isSymmSndFDerivAt (by simp [minSmoothness])
+    IsSymmSndFDerivAt ℝ f a := h.isSymmSndFDerivAt (by rw [minSmoothness_of_isRCLikeNormedField])
 
 theorem quadratic_positive_remainder {q r c t : ℝ}
     (ht : 0 < t) (hc : 0 < c) (hq : c*t^2 ≤ q) (hr : |r| ≤ c/2*t^2) :
@@ -608,7 +608,7 @@ theorem taylor_line_remainder (g : ℝ → ℝ) (k : ℕ)
     (h : ContDiffOn ℝ (k+1) g (uIcc 0 1)) :
     ∃ t ∈ uIoo (0 : ℝ) 1,
       g 1 - taylorWithinEval g k (uIcc 0 1) 0 1 =
-        iteratedDeriv (k+1) g t * (1-0 : ℝ)^(k+1)/(k+1)! :=
+        iteratedDeriv (k+1) g t * (1-0 : ℝ)^(k+1)/(Nat.factorial (k+1) : ℝ) :=
   taylor_mean_remainder_lagrange_iteratedDeriv (by norm_num) h
 end Taylor
 
@@ -646,6 +646,7 @@ theorem implicit_tangent_derivative (d : ImplicitFunctionData ℝ E F G) (v : G)
     d.rightDeriv (fderiv ℝ (d.implicitFunction (d.leftFun d.pt)) (d.rightFun d.pt) v) = v :=
   ⟨d.leftDeriv_fderiv_implicitFunction v,d.rightDeriv_fderiv_implicitFunction v⟩
 
+omit [CompleteSpace E] [CompleteSpace F] [CompleteSpace G] in
 theorem implicit_derivative_algebra (A : E →L[ℝ] F) (B : G ≃L[ℝ] F)
     (D : E →L[ℝ] G) (h : ∀ v, A v + B (D v) = 0) :
     ∀ v, D v = -B.symm (A v) := by
@@ -654,6 +655,7 @@ theorem implicit_derivative_algebra (A : E →L[ℝ] F) (B : G ≃L[ℝ] F)
   rw [map_neg,B.apply_symm_apply]
   exact eq_neg_of_add_eq_zero_left (by rw [add_comm]; exact h v)
 
+omit [CompleteSpace E] [CompleteSpace F] in
 theorem constraint_curve_tangent (F₀ : E → F) (γ : ℝ → E)
     (v : E) (A : E →L[ℝ] F)
     (hg : HasDerivAt γ v 0) (hF : HasFDerivAt F₀ A (γ 0))
@@ -696,7 +698,7 @@ theorem jordan_null_subset {n : ℕ} (S T : Set (Fin n → ℝ))
   exact ⟨k,a,b,hs.trans hc,hv⟩
 
 theorem jordan_box_volume_nonnegative {n : ℕ} (a b : Fin n → ℝ) :
-    0 ≤ boxVolume a b := Finset.prod_nonneg fun i _ => le_max_right _ _
+    0 ≤ boxVolume a b := Finset.prod_nonneg fun _ _ => le_max_right _ _
 
 theorem jordan_coordinate_flat_box {n : ℕ} (a b : Fin n → ℝ)
     (i : Fin n) (h : a i = b i) : boxVolume a b = 0 := by
@@ -756,6 +758,7 @@ theorem fubini_indicator_measure (f : ℝ × ℝ → ℝ) (S : Set (ℝ × ℝ))
 end ProductIntegral
 
 section Jacobian
+open MeasureTheory.Measure
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] (μ : Measure E) [IsAddHaarMeasure μ]
 
@@ -794,14 +797,7 @@ theorem polar_measure_formula (f : ℝ × ℝ → ℝ) :
 theorem disk_area_radial_calculation (R : ℝ) :
     (∫ r in 0..R, (2*Real.pi)*r) = Real.pi*R^2 := by
   rw [intervalIntegral.integral_const_mul]
-  have h : (∫ r in 0..R, r) = R^2/2 := by
-    have h' := intervalIntegral.integral_eq_sub_of_hasDerivAt
-      (f := fun t : ℝ => t^2/2) (f' := fun t : ℝ => t)
-      (a := 0) (b := R) (fun x _ => by
-        convert ((hasDerivAt_id x).pow 2).div_const 2 using 1 <;> ring)
-      (continuous_id.intervalIntegrable 0 R)
-    simpa using h'
-  rw [h]
+  rw [integral_id]
   ring
 
 theorem gaussian_integrable : Integrable (fun x : ℝ => Real.exp (-x^2)) := by
@@ -927,5 +923,5 @@ end Polar
 #print axioms gaussian_integrable
 #print axioms gaussian_improper_value
 
-#eval IO.println "END CAL2-002"
+#eval IO.println "END CAL2-003"
 end Tokuron.CAL2
