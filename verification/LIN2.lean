@@ -1,11 +1,13 @@
 import Mathlib
 
+set_option maxErrors 300
+
 open Module Polynomial
 open scoped BigOperators InnerProductSpace
 
 namespace Tokuron.LIN2
 
--- LIN2-052. Submission for execution verification under the revised README/AGENTS rules.
+-- LIN2-053. Correction of errors reported in LIN2-052.
 -- Alternative valid proofs and Mathlib are permitted; printed-proof fidelity is not certified.
 -- Mathlib's inner product is linear in the second slot; the lecture
 -- uses the reversed convention.
@@ -4317,6 +4319,7 @@ end Inner025
 -- Lectures 11, 12 and 15. The Gram convention here is linear in the
 -- second argument, as in Mathlib, rather than the printed convention.
 section Gram030
+open scoped ComplexOrder
 variable {𝕜 E F : Type*} [RCLike 𝕜]
   [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 F]
@@ -4353,8 +4356,11 @@ theorem gram_matrix_adjoint_full {ι κ : Type*} [Fintype ι] [Fintype κ]
         rw [inner_smul_left]
         rfl
   refine ⟨hG,?_⟩
-  rw [mul_assoc,← he,← mul_assoc,
-    Matrix.nonsing_inv_mul G ((G.isUnit_iff_isUnit_det).mp hG),one_mul]
+  calc
+    B = (G⁻¹ * G) * B := by rw [Matrix.nonsing_inv_mul G ((G.isUnit_iff_isUnit_det).mp hG),one_mul]
+    _ = G⁻¹ * (G * B) := mul_assoc _ _ _
+    _ = G⁻¹ * (A.conjTranspose * H) := by rw [he]
+    _ = G⁻¹ * A.conjTranspose * H := (mul_assoc _ _ _).symm
 
 end Gram030
 
@@ -4385,7 +4391,8 @@ theorem orthogonal_spectral_sum_full (T : E →ₗ[𝕜] E) :
     obtain ⟨j,hj⟩ := hmem i
     rw [← hj]
     intro hbot
-    have hb : b j ∈ Module.End.eigenspace T (d j) := mem_eigenspace_iff.mpr (hd j)
+    change Module.End.eigenspace T (d j)=⊥ at hbot
+    have hb : b j ∈ Module.End.eigenspace T (d j) := Module.End.mem_eigenspace_iff.mpr (hd j)
     rw [hbot,Submodule.mem_bot] at hb
     exact b.orthonormal.ne_zero j hb
   · have hp (i : Fin (Fintype.card ↥S)) (j : Fin (Module.finrank 𝕜 E)) :
@@ -4393,12 +4400,12 @@ theorem orthogonal_spectral_sum_full (T : E →ₗ[𝕜] E) :
           if a i=d j then b j else 0 := by
       by_cases hij : a i=d j
       · rw [if_pos hij,hij]
-        exact Submodule.starProjection_eq_self_iff.mpr (mem_eigenspace_iff.mpr (hd j))
+        exact Submodule.starProjection_eq_self_iff.mpr (Module.End.mem_eigenspace_iff.mpr (hd j))
       · rw [if_neg hij]
         have hj : b j ∈ (Module.End.eigenspace T (a i))ᗮ := by
           intro y hy
           exact normal_distinct_eigenvectors_orthogonal T hn _ _ hij y (b j)
-            (mem_eigenspace_iff.mp hy) (hd j)
+            (Module.End.mem_eigenspace_iff.mp hy) (hd j)
         have hz : b j ∈ (Module.End.eigenspace T (a i)).starProjection.ker := by
           rw [Submodule.ker_starProjection]
           exact hj
@@ -4441,19 +4448,19 @@ theorem principal_axes_full (A : Matrix n n ℝ) : Pending.PrincipalAxesGoal A :
   let Q : Matrix n n ℝ := hH.eigenvectorUnitary
   let d : n → ℝ := hH.eigenvalues
   have hQtQ : Q.transpose*Q=1 := by
-    simpa [Q] using Unitary.coe_star_mul_self hH.eigenvectorUnitary
+    simpa only [Q,Matrix.star_eq_conjTranspose,Matrix.conjTranspose_eq_transpose_of_trivial] using Unitary.coe_star_mul_self hH.eigenvectorUnitary
   have hQQt : Q*Q.transpose=1 := by
-    simpa [Q] using Unitary.coe_mul_star_self hH.eigenvectorUnitary
+    simpa only [Q,Matrix.star_eq_conjTranspose,Matrix.conjTranspose_eq_transpose_of_trivial] using Unitary.coe_mul_star_self hH.eigenvectorUnitary
   have hD : Q.transpose*A*Q=Matrix.diagonal d := by
     have he := hH.conjStarAlgAut_star_eigenvectorUnitary
-    simpa [Q,d,conjStarAlgAut_star_apply,RCLike.ofReal_real_eq_id] using he
+    simpa only [Q,d,Matrix.star_eq_conjTranspose,Matrix.conjTranspose_eq_transpose_of_trivial] using he
   have hq (y : n → ℝ) :
       dotProduct (Matrix.mulVec Q y) (Matrix.mulVec A (Matrix.mulVec Q y)) =
         ∑ i,d i*(y i)^2 := by
     calc
       _ = dotProduct y (Matrix.mulVec Q.transpose (Matrix.mulVec A (Matrix.mulVec Q y))) := by
         symm
-        exact Matrix.dotProduct_transpose_mulVec Q y _
+        rw [Matrix.dotProduct_transpose_mulVec Q y _,dotProduct_comm]
       _ = dotProduct y (Matrix.mulVec (Q.transpose*A*Q) y) := by
         rw [Matrix.mulVec_mulVec,Matrix.mulVec_mulVec]
       _ = _ := by rw [hD,principal_axis_diagonal]
@@ -4522,10 +4529,16 @@ theorem kernel_product_le_iSup {ι : Type*} (T : Module.End K V)
     LinearMap.ker (aeval T (∏ i ∈ S,p i)) ≤ ⨆ i,LinearMap.ker (aeval T (p i)) := by
   classical
   induction S using Finset.induction_on with
-  | empty => simp
+  | empty =>
+    simp only [Finset.prod_empty,map_one]
+    have hz : LinearMap.ker (1 : Module.End K V)=⊥ := by
+      change LinearMap.ker (LinearMap.id : V →ₗ[K] V)=⊥
+      simp
+    rw [hz]
+    exact bot_le
   | @insert i S hi ih =>
     rw [Finset.prod_insert hi,coprime_kernel_sup T _ _]
-    · exact sup_le (le_iSup _ i) ih
+    · exact sup_le (le_iSup (fun j => LinearMap.ker (aeval T (p j))) i) ih
     · exact IsCoprime.prod_right (fun j hj => hp (by intro h; subst j; exact hi hj))
 
 theorem aeval_linear_power (T : Module.End K V) (a : K) (s : ℕ) :
@@ -4566,7 +4579,7 @@ theorem primary_decomposition_full [FiniteDimensional K V] (T : Module.End K V)
     exact hx
 
 theorem eigenspace_kernel_shift (T : Module.End K V) (a : K) :
-    T.eigenspace a=LinearMap.ker (T-a • (1 : Module.End K V)) := by
+    Module.End.eigenspace T a=LinearMap.ker (T-a • (1 : Module.End K V)) := by
   ext x
   rw [Module.End.mem_eigenspace_iff,LinearMap.mem_ker,LinearMap.sub_apply]
   change T x=a • x ↔ T x-a • x=0
@@ -4575,7 +4588,7 @@ theorem eigenspace_kernel_shift (T : Module.End K V) (a : K) :
 theorem split_distinct_eigenspaces_span [FiniteDimensional K V] (T : Module.End K V)
     {r : ℕ} (a : Fin r → K) (ha : Function.Injective a)
     (hm : minpoly K T=∏ i,(X-C (a i))) :
-    (⨆ i,T.eigenspace (a i))=⊤ := by
+    (⨆ i,Module.End.eigenspace T (a i))=⊤ := by
   classical
   by_cases hr : r=0
   · subst r
@@ -4591,7 +4604,7 @@ theorem split_distinct_eigenspaces_span [FiniteDimensional K V] (T : Module.End 
     have hne : (Finset.univ : Finset (Fin r)).Nonempty :=
       ⟨⟨0,Nat.pos_of_ne_zero hr⟩,Finset.mem_univ _⟩
     have hs : (∑ i,e i)=1 := Lagrange.sum_basis ha.injOn hne
-    have hmemb (i : Fin r) (x : V) : aeval T (e i) x ∈ T.eigenspace (a i) := by
+    have hmemb (i : Fin r) (x : V) : aeval T (e i) x ∈ Module.End.eigenspace T (a i) := by
       let c : K[X] := ∏ j ∈ Finset.univ.erase i,C ((a i-a j)⁻¹)
       have hp : (X-C (a i))*e i=minpoly K T*c := by
         dsimp [e,Lagrange.basis,Lagrange.basisDivisor,c]
@@ -4609,11 +4622,11 @@ theorem split_distinct_eigenspaces_span [FiniteDimensional K V] (T : Module.End 
     apply top_unique
     intro x _
     have hx : (∑ i,aeval T (e i) x)=x := by
-      simpa only [LinearMap.sum_apply,LinearMap.one_apply] using LinearMap.congr_fun hsum x
+      simpa only [LinearMap.sum_apply] using LinearMap.congr_fun hsum x
     rw [← hx]
     apply Submodule.sum_mem
     intro i _
-    exact le_iSup (fun j => T.eigenspace (a j)) i (hmemb i x)
+    exact le_iSup (fun j => Module.End.eigenspace T (a j)) i (hmemb i x)
 
 theorem diagonalization_criterion_full [FiniteDimensional K V] (T : Module.End K V) :
     Pending.DiagonalizationCriterionGoal T := by
@@ -4657,15 +4670,15 @@ theorem diagonalization_criterion_full [FiniteDimensional K V] (T : Module.End K
     apply (diagonalizable_iff_eigenspaces_span T).mpr
     apply top_unique
     rw [← split_distinct_eigenspaces_span T a ha hm]
-    exact iSup_le (fun i => le_iSup T.eigenspace (a i))
+    exact iSup_le (fun i => le_iSup Module.End.eigenspace T (a i))
 
 -- Equality of two operators is tested on the eigenspaces in a spanning
 -- family; this is the comparison of actions used in the printed proof.
 theorem linear_map_eq_on_spanning_eigenspaces {r : ℕ} (T : Module.End K V)
-    (a : Fin r → K) (ht : (⨆ i,T.eigenspace (a i))=⊤)
+    (a : Fin r → K) (ht : (⨆ i,Module.End.eigenspace T (a i))=⊤)
     (A B : Module.End K V)
     (h : ∀ i x, T x=a i • x → A x=B x) : A=B := by
-  have hk : (⨆ i,T.eigenspace (a i)) ≤ LinearMap.ker (A-B) := by
+  have hk : (⨆ i,Module.End.eigenspace T (a i)) ≤ LinearMap.ker (A-B) := by
     apply iSup_le
     intro i x hx
     change A x-B x=0
@@ -4722,7 +4735,10 @@ theorem spectral_projection_full [FiniteDimensional K V] (T : Module.End K V)
     by_cases hj : j=l
     · subst l
       rw [if_pos rfl,hP i j x hx]
-      by_cases hij : i=j <;> simp [hij,hP i j x hx]
+      by_cases hij : i=j
+      · subst i
+        simpa only [if_pos rfl] using (hP j j x hx).symm
+      · simp [hij]
     · rw [if_neg hj,map_zero]
       by_cases hij : i=j
       · subst i
@@ -4769,8 +4785,8 @@ section Flags032
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
 variable {n : ℕ}
 
-def basisPrefix (b : Basis (Fin n) K V) (j : Fin (n+1)) : Submodule K V :=
-  Submodule.span K (Set.range (fun i : Fin j.val => b (Fin.castLE (by omega : j.val≤n) i)))
+noncomputable def basisPrefix (b : Basis (Fin n) K V) (j : Fin (n+1)) : Submodule K V :=
+  Submodule.span K (Set.range (fun i : Fin j.val => b (Fin.castLE (by omega : j.val ≤ n) i)))
 
 theorem basis_prefix_monotone (b : Basis (Fin n) K V) : Monotone (basisPrefix b) := by
   intro j k hjk
@@ -4782,17 +4798,18 @@ theorem basis_prefix_monotone (b : Basis (Fin n) K V) : Monotone (basisPrefix b)
 
 theorem basis_prefix_finrank (b : Basis (Fin n) K V) (j : Fin (n+1)) :
     Module.finrank K (basisPrefix b j)=j.val := by
-  have hinj : Function.Injective (Fin.castLE (by omega : j.val≤n)) := by
+  have hinj : Function.Injective (Fin.castLE (by omega : j.val ≤ n)) := by
     intro i l h
     apply Fin.ext
-    exact congrArg Fin.val h
+    exact congrArg (fun z : Fin n => z.val) h
   have hli : LinearIndependent K
-      (fun i : Fin j.val => b (Fin.castLE (by omega : j.val≤n) i)) :=
+      (fun i : Fin j.val => b (Fin.castLE (by omega : j.val ≤ n) i)) :=
     b.linearIndependent.comp _ hinj
-  simpa only [basisPrefix,Fintype.card_fin] using finrank_span_eq_card hli
+  change Module.finrank K (Submodule.span K (Set.range (fun i : Fin j.val => b (Fin.castLE (by omega : j.val ≤ n) i))))=j.val
+  rw [finrank_span_eq_card hli,Fintype.card_fin]
 
 theorem basis_mem_prefix_iff (b : Basis (Fin n) K V) (j : Fin (n+1)) (i : Fin n) :
-    b i ∈ basisPrefix b j ↔ i.val<j.val := by
+    b i ∈ basisPrefix b j ↔ i.val < j.val := by
   classical
   constructor
   · intro h
@@ -4800,7 +4817,7 @@ theorem basis_mem_prefix_iff (b : Basis (Fin n) K V) (j : Fin (n+1)) (i : Fin n)
     have hk : basisPrefix b j ≤ LinearMap.ker (b.coord i) := by
       apply Submodule.span_le.mpr
       rintro _ ⟨l,rfl⟩
-      change b.coord i (b (Fin.castLE (by omega : j.val≤n) l))=0
+      change b.coord i (b (Fin.castLE (by omega : j.val ≤ n) l))=0
       rw [dual_coordinate_delta,if_neg]
       intro he
       have he' := congrArg Fin.val he
@@ -4816,13 +4833,13 @@ theorem basis_mem_prefix_iff (b : Basis (Fin n) K V) (j : Fin (n+1)) (i : Fin n)
     exact ⟨⟨i.val,h⟩,by congr⟩
 
 theorem basis_prefix_coordinate_zero (b : Basis (Fin n) K V) (j : Fin (n+1))
-    (x : V) (hx : x ∈ basisPrefix b j) (i : Fin n) (hi : j.val≤i.val) :
+    (x : V) (hx : x ∈ basisPrefix b j) (i : Fin n) (hi : j.val ≤ i.val) :
     b.repr x i=0 := by
   classical
   have hk : basisPrefix b j ≤ LinearMap.ker (b.coord i) := by
     apply Submodule.span_le.mpr
     rintro _ ⟨l,rfl⟩
-    change b.coord i (b (Fin.castLE (by omega : j.val≤n) l))=0
+    change b.coord i (b (Fin.castLE (by omega : j.val ≤ n) l))=0
     rw [dual_coordinate_delta,if_neg]
     intro he
     have he' := congrArg Fin.val he
@@ -4838,15 +4855,15 @@ theorem triangular_basis_gives_flag [FiniteDimensional K V] (T : Module.End K V)
   classical
   rintro ⟨b,hb⟩
   refine ⟨basisPrefix b,basis_prefix_monotone b,fun j => ⟨basis_prefix_finrank b j,?_⟩⟩
-  have hgen (i : Fin (Module.finrank K V)) (hi : i.val<j.val) :
+  have hgen (i : Fin (Module.finrank K V)) (hi : i.val < j.val) :
       T (b i) ∈ basisPrefix b j := by
     rw [← b.sum_repr (T (b i))]
     apply Submodule.sum_mem
     intro l _
-    by_cases hl : l.val<j.val
+    by_cases hl : l.val < j.val
     · exact Submodule.smul_mem _ _ ((basis_mem_prefix_iff b j l).mpr hl)
-    · have hlt : i<l := by
-        change i.val<l.val
+    · have hlt : i < l := by
+        change i.val < l.val
         omega
       have hz := hb l i hlt
       rw [LinearMap.toMatrix_apply] at hz
@@ -4867,8 +4884,8 @@ theorem flag_gives_triangular_basis [FiniteDimensional K V] (T : Module.End K V)
   rintro ⟨U,hU,h⟩
   let n := Module.finrank K V
   have hstep (i : Fin n) : ∃ x : V, x ∈ U i.succ ∧ x ∉ U i.castSucc := by
-    have hle : U i.castSucc≤U i.succ := hU (by
-      change i.val≤i.val+1
+    have hle : U i.castSucc ≤ U i.succ := hU (by
+      change i.val ≤ i.val+1
       omega)
     have hne : U i.castSucc≠U i.succ := by
       intro he
@@ -4878,24 +4895,24 @@ theorem flag_gives_triangular_basis [FiniteDimensional K V] (T : Module.End K V)
       omega
     exact SetLike.exists_of_lt (lt_of_le_of_ne hle hne)
   choose v hv hvnot using hstep
-  have hprefix (k : ℕ) (hk : k≤n) :
+  have hprefix (k : ℕ) (hk : k ≤ n) :
       Submodule.span K (Set.range (fun i : Fin k => v (Fin.castLE hk i))) ≤
         U ⟨k,by omega⟩ := by
     apply Submodule.span_le.mpr
     rintro _ ⟨i,rfl⟩
-    apply hU (show (Fin.castLE hk i).succ≤(⟨k,by omega⟩ : Fin (n+1)) by
-      change i.val+1≤k
+    apply hU (show (Fin.castLE hk i).succ ≤ (⟨k,by omega⟩ : Fin (n+1)) by
+      change i.val+1 ≤ k
       have hi := i.isLt
       omega)
     exact hv _
-  have hli (k : ℕ) (hk : k≤n) :
+  have hli (k : ℕ) (hk : k ≤ n) :
       LinearIndependent K (fun i : Fin k => v (Fin.castLE hk i)) := by
     induction k with
     | zero => exact linearIndependent_empty_type
     | succ k ih =>
       rw [linearIndependent_finSucc']
       constructor
-      · have hle : k≤n := by omega
+      · have hle : k ≤ n := by omega
         have he : Fin.init (fun i : Fin (k+1) => v (Fin.castLE hk i)) =
             (fun i : Fin k => v (Fin.castLE hle i)) := by
           funext i
@@ -4904,7 +4921,7 @@ theorem flag_gives_triangular_basis [FiniteDimensional K V] (T : Module.End K V)
         exact ih hle
       · intro hbad
         let i : Fin n := Fin.castLE hk (Fin.last k)
-        have hle : k≤n := by omega
+        have hle : k ≤ n := by omega
         have he : Fin.init (fun i : Fin (k+1) => v (Fin.castLE hk i)) =
             (fun i : Fin k => v (Fin.castLE hle i)) := by
           funext j
@@ -4921,7 +4938,7 @@ theorem flag_gives_triangular_basis [FiniteDimensional K V] (T : Module.End K V)
   have hb : ∀ i,b i=v i := fun i => Basis.mk_apply _ _ _
   have hUeq (j : Fin (n+1)) : basisPrefix b j=U j := by
     apply Submodule.eq_of_le_of_finrank_le
-    · have hp := hprefix j.val (by omega : j.val≤n)
+    · have hp := hprefix j.val (by omega : j.val ≤ n)
       simpa only [basisPrefix,hb] using hp
     · rw [basis_prefix_finrank,(h j).1]
   refine ⟨b,?_⟩
@@ -4932,7 +4949,7 @@ theorem flag_gives_triangular_basis [FiniteDimensional K V] (T : Module.End K V)
     apply (h j.succ).2
     rw [hb]
     exact hv j
-  · change j.val+1≤i.val
+  · change j.val+1 ≤ i.val
     exact Nat.succ_le_of_lt hij
 
 theorem flag_equivalence_full [FiniteDimensional K V] (T : Module.End K V) :
@@ -4973,13 +4990,13 @@ theorem jordan_basis_triangular [FiniteDimensional K V] (T : Module.End K V)
   · rw [if_neg hm]
     let p : Fin (J.s l) := ⟨m.val-1,lt_of_le_of_lt (Nat.sub_le _ _) m.isLt⟩
     change b.repr (J.b ⟨l,p⟩) i=0
-    have hlt : e ⟨l,p⟩<e ⟨l,m⟩ := by
-      change (e ⟨l,p⟩).val<(e ⟨l,m⟩).val
+    have hlt : e ⟨l,p⟩ < e ⟨l,m⟩ := by
+      change (e ⟨l,p⟩).val < (e ⟨l,m⟩).val
       rw [heval,heval]
       change _+(m.val-1)<_+m.val
       omega
     rw [← hb ⟨l,p⟩,Basis.repr_self,Finsupp.single_apply]
-    have hij' : e ⟨l,m⟩<i := by simpa only [hej] using hij
+    have hij' : e ⟨l,m⟩ < i := by simpa only [hej] using hij
     have hne' : e ⟨l,p⟩≠i := ne_of_lt (hlt.trans hij')
     simp [hne']
 
@@ -5025,9 +5042,9 @@ theorem coprime_linear_factor_of_eval_ne_zero (a : K) (q : K[X])
 
 theorem jordan_kernel_stable_at_max_length (T : Module.End K V)
     (J : Pending.JordanData T) (a : K) (k l : ℕ)
-    (hk : ∀ i, J.a i=a → J.s i≤k)
-    (hl : ∀ i, J.a i=a → J.s i≤l)
-    (hkl : k≤l) :
+    (hk : ∀ i, J.a i=a → J.s i ≤ k)
+    (hl : ∀ i, J.a i=a → J.s i ≤ l)
+    (hkl : k ≤ l) :
     LinearMap.ker ((T-a • (1 : Module.End K V))^k) =
       LinearMap.ker ((T-a • (1 : Module.End K V))^l) := by
   classical
@@ -5079,7 +5096,7 @@ theorem jordan_minpoly_multiplicity (T : Module.End K V)
       rw [hx,map_zero]
     obtain ⟨u,v,huv⟩ := (hc.pow_left : IsCoprime (p^l) q)
     exact coprime_kernel_disjoint T _ _ u v huv w hwp hwq
-  have hMk : M≤k := by
+  have hMk : M ≤ k := by
     apply Finset.sup_le
     intro i _
     by_cases hi : J.a i=a
@@ -5095,7 +5112,7 @@ theorem jordan_minpoly_multiplicity (T : Module.End K V)
       rw [aeval_linear_power,← hi] at hz
       exact hz
     · simp [hi]
-  have hM (i : Fin J.r) (hi : J.a i=a) : J.s i≤M := by
+  have hM (i : Fin J.r) (hi : J.a i=a) : J.s i ≤ M := by
     have h := Finset.le_sup (f := fun i : Fin J.r => if J.a i=a then J.s i else 0)
       (Finset.mem_univ i)
     simpa [M,hi] using h
@@ -5116,7 +5133,7 @@ theorem jordan_minpoly_multiplicity (T : Module.End K V)
   have hnonzero : p^M*q≠0 := mul_ne_zero
     (pow_ne_zero _ (Polynomial.X_sub_C_ne_zero a)) hq0
   have hle := Polynomial.rootMultiplicity_le_rootMultiplicity_of_dvd hnonzero hdvd a
-  change k≤Polynomial.rootMultiplicity a (p^M*q) at hle
+  change k ≤ Polynomial.rootMultiplicity a (p^M*q) at hle
   rw [mul_comm,show p=X-C a from rfl,
     Polynomial.rootMultiplicity_mul_X_sub_C_pow hq0,hrootq,zero_add] at hle
   exact le_antisymm hle hMk
@@ -5193,24 +5210,24 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
 theorem orthogonal_projection_eq_lagrange (T : E →ₗ[𝕜] E) (hn : IsStarNormal T)
     {r : ℕ} (a : Fin r → 𝕜) (ha : Function.Injective a)
     (hm : minpoly 𝕜 T=∏ i,(X-C (a i))) (i : Fin r) :
-    (T.eigenspace (a i)).starProjection.toLinearMap =
+    (Module.End.eigenspace T (a i)).starProjection.toLinearMap =
       aeval T (Lagrange.basis Finset.univ a i) := by
   classical
   apply linear_map_eq_on_spanning_eigenspaces T a (split_distinct_eigenspaces_span T a ha hm)
   intro j x hx
-  change (T.eigenspace (a i)).starProjection x =
+  change (Module.End.eigenspace T (a i)).starProjection x =
     aeval T (Lagrange.basis Finset.univ a i) x
   rw [eigenvector_polynomial T _ _ _ hx,lagrange_eval_delta a ha]
   by_cases hij : i=j
   · subst j
     simp only [if_pos rfl,one_smul]
-    exact Submodule.starProjection_eq_self_iff.mpr (mem_eigenspace_iff.mpr hx)
+    exact Submodule.starProjection_eq_self_iff.mpr (Module.End.mem_eigenspace_iff.mpr hx)
   · rw [if_neg hij,zero_smul]
-    have horth : x ∈ (T.eigenspace (a i))ᗮ := by
+    have horth : x ∈ (Module.End.eigenspace T (a i))ᗮ := by
       intro y hy
       exact normal_distinct_eigenvectors_orthogonal T hn _ _ (ha.ne hij) y x
-        (mem_eigenspace_iff.mp hy) hx
-    have hk : x ∈ (T.eigenspace (a i)).starProjection.ker := by
+        (Module.End.mem_eigenspace_iff.mp hy) hx
+    have hk : x ∈ (Module.End.eigenspace T (a i)).starProjection.ker := by
       rw [Submodule.ker_starProjection]
       exact horth
     exact hk
@@ -5221,17 +5238,20 @@ theorem svd_rectangular_matrix (T : E →ₗ[𝕜] F) :
     ∃ v : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E,
       ∃ u : OrthonormalBasis (Fin (Module.finrank 𝕜 F)) 𝕜 F,
         ∀ i j, LinearMap.toMatrix v.toBasis u.toBasis T i j =
-          if i.val=j.val ∧ j.val<Module.finrank 𝕜 T.range then
+          if i.val=j.val ∧ j.val < Module.finrank 𝕜 T.range then
             (T.singularValues j : 𝕜) else 0 := by
   classical
   obtain ⟨v,u,hv,hz⟩ := svd_full_basis T
   refine ⟨v,u,?_⟩
   intro i j
   rw [LinearMap.toMatrix_apply]
-  by_cases hj : j.val<Module.finrank 𝕜 T.range
-  · have hr : Module.finrank 𝕜 T.range≤Module.finrank 𝕜 F := Submodule.finrank_le _
+  change u.toBasis.repr (T (v j)) i= _
+  by_cases hj : j.val < Module.finrank 𝕜 T.range
+  · have hr : Module.finrank 𝕜 T.range ≤ Module.finrank 𝕜 F := Submodule.finrank_le _
     let l : Fin (Module.finrank 𝕜 F) := ⟨j.val,hj.trans_le hr⟩
-    rw [hv j l rfl hj,map_smul,Finsupp.smul_apply,Basis.repr_self,Finsupp.single_apply]
+    rw [hv j l rfl hj,map_smul,Finsupp.smul_apply]
+    change (T.singularValues j : 𝕜) * u.toBasis.repr (u.toBasis l) i = _
+    rw [Basis.repr_self,Finsupp.single_apply]
     by_cases hi : i.val=j.val
     · have hil : l=i := Fin.ext hi.symm
       simp [hi,hj,hil]
@@ -5282,7 +5302,8 @@ theorem primary_restriction_nilpotent (T : Module.End K V) (a : K) (s : ℕ) :
     exact G.sub_mem (hT x hx) (G.smul_mem a hx)
   refine ⟨hT,(T-a • (1 : Module.End K V)).restrict hN,?_,?_⟩
   · exact Module.End.isNilpotent_restrict_genEigenspace_nat T a s hN
-  · ext x
+  · apply LinearMap.ext
+    intro x
     apply Subtype.ext
     change T (x : V)=a • (x : V)+(T (x : V)-a • (x : V))
     abel
@@ -5333,16 +5354,17 @@ theorem orthonormal_change_matrix_unitary {ι : Type*} [Fintype ι] [DecidableEq
   let I : E →ₗ[𝕜] E := LinearMap.id
   let U := LinearMap.toMatrix c.toBasis b.toBasis I
   have hI : I.adjoint=I := by
-    apply (LinearMap.eq_adjoint_iff _ _).mpr
+    symm
+    apply (LinearMap.eq_adjoint_iff I I).mpr
     intro y x
     rfl
   have hU : U.conjTranspose=LinearMap.toMatrix b.toBasis c.toBasis I := by
     rw [← adjoint_matrix c b I,hI]
   refine ⟨?_,?_⟩
-  · rw [hU,← LinearMap.toMatrix_comp c.toBasis b.toBasis c.toBasis,I]
-    simp
-  · rw [hU,← LinearMap.toMatrix_comp b.toBasis c.toBasis b.toBasis,I]
-    simp
+  · rw [hU,← LinearMap.toMatrix_comp c.toBasis b.toBasis c.toBasis]
+    simp [I]
+  · rw [hU,← LinearMap.toMatrix_comp b.toBasis c.toBasis b.toBasis]
+    simp [I]
 
 theorem svd_in_fixed_orthonormal_coordinates (T : E →ₗ[𝕜] F)
     (b : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E)
@@ -5352,8 +5374,8 @@ theorem svd_in_fixed_orthonormal_coordinates (T : E →ₗ[𝕜] F)
       U.conjTranspose*U=1 ∧ U*U.conjTranspose=1 ∧
       V.conjTranspose*V=1 ∧ V*V.conjTranspose=1 ∧
       LinearMap.toMatrix b.toBasis c.toBasis T =
-        U * (fun i j => if i.val=j.val ∧ j.val<Module.finrank 𝕜 T.range then
-          (T.singularValues j : 𝕜) else 0 :
+        U * ((fun i j => if i.val=j.val ∧ j.val < Module.finrank 𝕜 T.range then
+          (T.singularValues j : 𝕜) else 0) :
           Matrix (Fin (Module.finrank 𝕜 F)) (Fin (Module.finrank 𝕜 E)) 𝕜) * V.conjTranspose := by
   classical
   obtain ⟨v,u,h⟩ := svd_rectangular_matrix T
@@ -5364,13 +5386,14 @@ theorem svd_in_fixed_orthonormal_coordinates (T : E →ₗ[𝕜] F)
   have hU := orthonormal_change_matrix_unitary c u
   have hV := orthonormal_change_matrix_unitary b v
   have hI : I.adjoint=I := by
-    apply (LinearMap.eq_adjoint_iff _ _).mpr
+    symm
+    apply (LinearMap.eq_adjoint_iff I I).mpr
     intro y x
     rfl
   have hV' : V.conjTranspose=LinearMap.toMatrix b.toBasis v.toBasis I := by
     rw [← adjoint_matrix v b I,hI]
   have hD : LinearMap.toMatrix v.toBasis u.toBasis T =
-      (fun i j => if i.val=j.val ∧ j.val<Module.finrank 𝕜 T.range then
+      (fun i j => if i.val=j.val ∧ j.val < Module.finrank 𝕜 T.range then
         (T.singularValues j : 𝕜) else 0 :
         Matrix (Fin (Module.finrank 𝕜 F)) (Fin (Module.finrank 𝕜 E)) 𝕜) := Matrix.ext h
   refine ⟨U,V,hU.1,hU.2,hV.1,hV.2,?_⟩
@@ -5395,10 +5418,10 @@ theorem orthogonal_spectral_polynomial_full (T : E →ₗ[𝕜] E)
     (h : Pending.OrthogonalEigenbasis T) :
     ∃ (r : ℕ) (a : Fin r → 𝕜), Function.Injective a ∧
       minpoly 𝕜 T=∏ i,(X-C (a i)) ∧
-      (∀ i, (T.eigenspace (a i)).starProjection.toLinearMap =
+      (∀ i, (Module.End.eigenspace T (a i)).starProjection.toLinearMap =
         aeval T (Lagrange.basis Finset.univ a i)) ∧
-      (∀ x, T x=∑ i,a i • (T.eigenspace (a i)).starProjection x) ∧
-      OrthogonalFamily 𝕜 (fun a => T.eigenspace a) (fun a => (T.eigenspace a).subtypeₗᵢ) := by
+      (∀ x, T x=∑ i,a i • (Module.End.eigenspace T (a i)).starProjection x) ∧
+      OrthogonalFamily 𝕜 (fun a => Module.End.eigenspace T a) (fun a => (Module.End.eigenspace T a).subtypeₗᵢ) := by
   classical
   have hn := orthonormal_eigenbasis_implies_normal T h
   obtain ⟨b,d,hd⟩ := h
@@ -5406,7 +5429,7 @@ theorem orthogonal_spectral_polynomial_full (T : E →ₗ[𝕜] E)
   obtain ⟨r,a,ha,hm⟩ := (diagonalization_criterion_full T).2.mp hdiag
   have hp := orthogonal_projection_eq_lagrange T hn a ha hm
   obtain ⟨P,hP,_,_,_,hpoly⟩ := spectral_projection_full T a ha hm
-  have hPeq (i : Fin r) : P i=(T.eigenspace (a i)).starProjection.toLinearMap := by
+  have hPeq (i : Fin r) : P i=(Module.End.eigenspace T (a i)).starProjection.toLinearMap := by
     rw [hp i,hP i]
     rfl
   refine ⟨r,a,ha,hm,hp,?_,normal_orthogonal_eigenspaces T hn⟩
@@ -5472,7 +5495,9 @@ theorem quotient_preimage_finrank (U : Submodule K V) (P : Submodule K (V ⧸ U)
   have hdim := f.finrank_range_add_finrank_ker
   rw [LinearMap.range_eq_top.mpr hsurj,finrank_top] at hdim
   have hkerdim : Module.finrank K f.ker=Module.finrank K U := by
-    rw [← hker,Submodule.finrank_map_subtype_eq]
+    calc
+      Module.finrank K f.ker=Module.finrank K (f.ker.map S.subtype) := (Submodule.finrank_map_subtype_eq _ _).symm
+      _=Module.finrank K U := congrArg (fun P : Submodule K V => Module.finrank K P) hker
   rw [hkerdim] at hdim
   change Module.finrank K S=Module.finrank K U+Module.finrank K P
   omega
@@ -5499,12 +5524,12 @@ theorem complex_flag_by_quotient_induction (n : ℕ) :
     simp [hx0]
   | succ n ih =>
     intro V _ _ _ hd T
-    letI : Nontrivial V := Module.finrank_pos_iff.mp (by omega)
+    letI : Nontrivial V := (Module.finrank_pos_iff (R := ℂ) (M := V)).mp (by omega)
     obtain ⟨a,ha⟩ := T.exists_eigenvalue
     obtain ⟨v,hv,hv0⟩ := ha.exists_hasEigenvector
     have he := Module.End.mem_eigenspace_iff.mp hv
     let U : Submodule ℂ V := Submodule.span ℂ {v}
-    have hU : U≤U.comap T := by
+    have hU : U ≤ U.comap T := by
       apply Submodule.span_le.mpr
       intro x hx
       have hxv : x=v := Set.mem_singleton_iff.mp hx
@@ -5526,14 +5551,16 @@ theorem complex_flag_by_quotient_induction (n : ℕ) :
     refine ⟨F,?_,?_⟩
     · intro i j hij
       by_cases hi : i.val=0
-      · simp [F,hi]
+      · change (if i.val=0 then ⊥ else (P (idx i)).comap U.mkQ) ≤ F j
+        rw [if_pos hi]
+        exact bot_le
       · have hj : j.val≠0 := by
-          change i.val≤j.val at hij
+          change i.val ≤ j.val at hij
           omega
         simp only [F,if_neg hi,if_neg hj]
         apply Submodule.comap_mono
         apply hP
-        change i.val-1≤j.val-1
+        change i.val-1 ≤ j.val-1
         exact Nat.sub_le_sub_right hij _
     · intro j
       by_cases hj : j.val=0
@@ -5544,7 +5571,8 @@ theorem complex_flag_by_quotient_induction (n : ℕ) :
         simp [hx0]
       · simp only [F,if_neg hj]
         refine ⟨?_,?_⟩
-        · rw [quotient_preimage_finrank,hUdim,(hPd (idx j)).1]
+        · change Module.finrank ℂ (if j.val=0 then ⊥ else (P (idx j)).comap U.mkQ)=j.val
+          rw [if_neg hj,quotient_preimage_finrank,hUdim,(hPd (idx j)).1]
           change 1+(j.val-1)=j.val
           omega
         · intro x hx
@@ -5567,8 +5595,8 @@ theorem svd_with_gram_basis (T : E →ₗ[𝕜] F) :
       ∃ u : OrthonormalBasis (Fin (Module.finrank 𝕜 F)) 𝕜 F,
         (∀ i, T.adjoint (T (v i)) = (((T.singularValues i)^2 : ℝ) : 𝕜) • v i) ∧
         (∀ i j, (i : Fin (Module.finrank 𝕜 E)).val=(j : Fin (Module.finrank 𝕜 F)).val →
-          i.val<Module.finrank 𝕜 T.range → T (v i)=(T.singularValues i : 𝕜) • u j) ∧
-        (∀ i, Module.finrank 𝕜 T.range≤(i : Fin (Module.finrank 𝕜 E)).val → T (v i)=0) := by
+          i.val < Module.finrank 𝕜 T.range → T (v i)=(T.singularValues i : 𝕜) • u j) ∧
+        (∀ i, Module.finrank 𝕜 T.range ≤ (i : Fin (Module.finrank 𝕜 E)).val → T (v i)=0) := by
   classical
   obtain ⟨v,hv⟩ := svd_right_basis T
   let r := Module.finrank 𝕜 T.range
@@ -5614,22 +5642,22 @@ theorem eckart_young_in_singular_bases (T : E →ₗ[𝕜] F) (k : ℕ) :
     ∃ (v : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E)
       (u : OrthonormalBasis (Fin (Module.finrank 𝕜 F)) 𝕜 F),
       (∀ i j, (i : Fin (Module.finrank 𝕜 E)).val=(j : Fin (Module.finrank 𝕜 F)).val →
-        i.val<Module.finrank 𝕜 T.range → T (v i)=(T.singularValues i : 𝕜) • u j) ∧
-      (∀ i, Module.finrank 𝕜 T.range≤(i : Fin (Module.finrank 𝕜 E)).val → T (v i)=0) ∧
-      (∀ hr : Module.finrank 𝕜 T.range≤Module.finrank 𝕜 F, ∀ x,
+        i.val < Module.finrank 𝕜 T.range → T (v i)=(T.singularValues i : 𝕜) • u j) ∧
+      (∀ i, Module.finrank 𝕜 T.range ≤ (i : Fin (Module.finrank 𝕜 E)).val → T (v i)=0) ∧
+      (∀ hr : Module.finrank 𝕜 T.range ≤ Module.finrank 𝕜 F, ∀ x,
         truncateOperator T v k x=∑ i : Fin (Module.finrank 𝕜 E),
-          if h : i.val<k ∧ i.val<Module.finrank 𝕜 T.range then
+          if h : i.val < k ∧ i.val < Module.finrank 𝕜 T.range then
             ((T.singularValues i : 𝕜)*inner 𝕜 (v i) x) • u ⟨i.val,h.2.trans_le hr⟩
           else 0) ∧
-      Module.finrank 𝕜 (truncateOperator T v k).range≤k ∧
-      (∀ B : E →ₗ[𝕜] F, Module.finrank 𝕜 B.range≤k →
+      Module.finrank 𝕜 (truncateOperator T v k).range ≤ k ∧
+      (∀ B : E →ₗ[𝕜] F, Module.finrank 𝕜 B.range ≤ k →
         T.singularValues k≤‖(T-B).toContinuousLinearMap‖ ∧
-        (∑ i : Fin (Module.finrank 𝕜 E), if k≤i.val then T.singularValues i^2 else 0)≤
+        (∑ i : Fin (Module.finrank 𝕜 E), if k ≤ i.val then T.singularValues i^2 else 0)≤
           Pending.FrobeniusSq (T-B) v) ∧
       ‖(T-truncateOperator T v k).toContinuousLinearMap‖=T.singularValues k ∧
       Pending.FrobeniusSq (T-truncateOperator T v k) v=
-        (∑ i : Fin (Module.finrank 𝕜 E), if k≤i.val then T.singularValues i^2 else 0) ∧
-      (Module.finrank 𝕜 T.range≤k → truncateOperator T v k=T) := by
+        (∑ i : Fin (Module.finrank 𝕜 E), if k ≤ i.val then T.singularValues i^2 else 0) ∧
+      (Module.finrank 𝕜 T.range ≤ k → truncateOperator T v k=T) := by
   classical
   obtain ⟨v,u,hg,hv,hz⟩ := svd_with_gram_basis T
   have hop := truncate_operator_error T v hg k
@@ -5640,8 +5668,8 @@ theorem eckart_young_in_singular_bases (T : E →ₗ[𝕜] F) (k : ℕ) :
     rw [truncate_formula]
     apply Finset.sum_congr rfl
     intro i _
-    by_cases hi : i.val<k
-    · by_cases hj : i.val<Module.finrank 𝕜 T.range
+    by_cases hi : i.val < k
+    · by_cases hj : i.val < Module.finrank 𝕜 T.range
       · simp only [if_pos hi,dif_pos ⟨hi,hj⟩]
         rw [hv i ⟨i.val,hj.trans_le hr⟩ rfl hj,smul_smul,mul_comm]
       · simp [hi,hj,hz i (Nat.le_of_not_gt hj)]
@@ -5679,7 +5707,7 @@ theorem diagonalizable_matrix_iff (T : Module.End K V) :
     by_cases hij : i=j
     · subst j
       simp
-    · simp [hij,hij.symm]
+    · simp [hij,Ne.symm hij]
   · rintro ⟨b,d,hd⟩
     refine ⟨b,d,?_⟩
     intro j
@@ -5698,15 +5726,15 @@ theorem complete_flag_endpoints (T : Module.End K V)
     (U : Fin (Module.finrank K V+1) → Submodule K V)
     (hm : Monotone U) (hd : ∀ j,Module.finrank K (U j)=j.val) :
     U 0=⊥ ∧ U (Fin.last (Module.finrank K V))=⊤ ∧
-      ∀ i : Fin (Module.finrank K V),U i.castSucc<U i.succ := by
+      ∀ i : Fin (Module.finrank K V),U i.castSucc < U i.succ := by
   refine ⟨?_,?_,?_⟩
   · apply Submodule.finrank_eq_zero.mp
     simpa using hd 0
   · apply Submodule.eq_top_of_finrank_eq
     exact hd _
   · intro i
-    have hle : U i.castSucc≤U i.succ := hm (by
-      change i.val≤i.val+1
+    have hle : U i.castSucc ≤ U i.succ := hm (by
+      change i.val ≤ i.val+1
       omega)
     apply lt_of_le_of_ne hle
     intro he
@@ -5740,14 +5768,14 @@ theorem jordan_chain_exact_length (N : Module.End K V)
     have h' : ((N-J.a i • (1 : Module.End K V))^(J.s i-1)) (J.b ⟨i,j⟩)=0 := by
       simpa [ha i] using h
     have hc := (jordan_shift_power_kills_iff N J i j (J.s i-1)).mp h'
-    change J.s i-1<J.s i-1 at hc
+    change J.s i-1 < J.s i-1 at hc
     exact (lt_irrefl _) hc
 
 end DefinitionBridges037
 
 -- Lecture 5. Attainment of a minimum follows from growth at infinity
 -- and compactness, not from the fundamental theorem of algebra.
-theorem complex_polynomial_minimum_from_growth (p : ℂ[X]) (h : 0<p.degree) :
+theorem complex_polynomial_minimum_from_growth (p : ℂ[X]) (h : 0 < p.degree) :
     ∃ z : ℂ, ∀ w : ℂ, ‖p.eval z‖≤‖p.eval w‖ := by
   have ht : Filter.Tendsto (fun z : ℂ => ‖p.eval z‖)
       (Bornology.cobounded ℂ) Filter.atTop :=
@@ -5758,7 +5786,7 @@ theorem complex_polynomial_minimum_from_growth (p : ℂ[X]) (h : 0<p.degree) :
   have h0 : (0 : ℂ)∈S := by
     change (0 : ℂ)∈Metric.closedBall 0 (max R 0)
     simp
-  have hc : IsCompact S := Metric.isCompact_closedBall _ _
+  have hc : IsCompact S := isCompact_closedBall _ _
   have hf : Continuous (fun z : ℂ => ‖p.eval z‖) := p.continuous.norm
   obtain ⟨z,hz,hm⟩ := hc.exists_isMinOn ⟨0,h0⟩ hf.continuousOn
   refine ⟨z,?_⟩
@@ -5770,7 +5798,7 @@ theorem complex_polynomial_minimum_from_growth (p : ℂ[X]) (h : 0<p.degree) :
       apply hw
       exact Metric.closedBall_subset_closedBall (le_max_left _ _) h'
     have hw'' := hR hw'
-    have hz0 := hm h0
+    have hz0 : ‖p.eval z‖≤‖p.eval 0‖ := hm h0
     linarith
 
 section RieszPrinted037
@@ -5809,7 +5837,7 @@ end RieszPrinted037
 
 -- Existence of complex roots of a number without assuming algebraic
 -- closure: the exponential/logarithm formulation of polar coordinates.
-theorem complex_nth_root_from_log (z : ℂ) (k : ℕ) (hk : 0<k) :
+theorem complex_nth_root_from_log (z : ℂ) (k : ℕ) (hk : 0 < k) :
     ∃ w : ℂ,w^k=z := by
   by_cases hz : z=0
   · exact ⟨0,by simp [hz,ne_of_gt hk]⟩
@@ -5836,7 +5864,7 @@ theorem annihilator_exists_from_dependent_powers (T : Module.End K V) :
     intro h
     have hc := h.fintype_card_le_finrank
     rw [Fintype.card_fin] at hc
-    change n+1≤n at hc
+    change n+1 ≤ n at hc
     omega
   rw [linearIndependent_iff'] at hdep
   push_neg at hdep
@@ -5844,7 +5872,8 @@ theorem annihilator_exists_from_dependent_powers (T : Module.End K V) :
   let p : K[X] := ∑ j ∈ S, monomial j.val (c j)
   have hp : p.coeff i.val=c i := by
     dsimp [p]
-    rw [Polynomial.coeff_sum,Finset.sum_eq_single i]
+    rw [show (∑ j ∈ S, monomial j.val (c j)).coeff i.val = ∑ j ∈ S, (monomial j.val (c j)).coeff i.val by
+      exact map_sum (Polynomial.lcoeff K i.val) _ _,Finset.sum_eq_single i]
     · simp
     · intro j _ hji
       rw [Polynomial.coeff_monomial]
@@ -5880,7 +5909,7 @@ theorem minimal_polynomial_by_least_degree (T : Module.End K V) :
     exact ⟨p.natDegree,p,hp,hz,rfl⟩
   obtain ⟨m,hm,hma,hmn⟩ := Nat.find_spec hex
   have hmin (p : K[X]) (hp : p.Monic) (ha : aeval T p=0) :
-      m.natDegree≤p.natDegree := by
+      m.natDegree ≤ p.natDegree := by
     rw [hmn]
     exact Nat.find_min' hex ⟨p,hp,ha,rfl⟩
   have hdiv (p : K[X]) : aeval T p=0 ↔ m ∣ p := by
@@ -5900,7 +5929,7 @@ theorem minimal_polynomial_by_least_degree (T : Module.End K V) :
             change aeval T (normalize r)=0
             rw [normalize_apply,map_mul,hra,zero_mul]
           have hle := hmin r' hmon ha'
-          change m.natDegree≤(normalize r).natDegree at hle
+          change m.natDegree ≤ (normalize r).natDegree at hle
           rw [Polynomial.natDegree_normalize] at hle
           rw [Polynomial.degree_eq_natDegree hne,Polynomial.degree_eq_natDegree hm.ne_zero] at hr
           exact (not_lt_of_ge hle) (by exact_mod_cast hr)
@@ -5916,7 +5945,7 @@ theorem minimal_polynomial_by_least_degree (T : Module.End K V) :
 theorem minimal_polynomial_printed_proof (T : Module.End K V) :
     Pending.MinimalPolynomialUniqueGoal T := by
   obtain ⟨m,hm,_⟩ := minimal_polynomial_by_least_degree T
-  have hmin (q : K[X]) (hq : q.Monic) (hz : aeval T q=0) : m.degree≤q.degree :=
+  have hmin (q : K[X]) (hq : q.Monic) (hz : aeval T q=0) : m.degree ≤ q.degree :=
     Polynomial.degree_le_of_dvd ((hm.2.2 q).mp hz) hq.ne_zero
   refine ⟨m,⟨hm.1,hm.2.1,hmin⟩,?_⟩
   intro p hp
@@ -5953,7 +5982,7 @@ theorem monic_gcd_by_least_degree (p q : K[X]) : Pending.MonicGCDGoal p q := by
     change normalize g=_
     rw [normalize_apply,hab]
     ring
-  have hmin (r : K[X]) (hr : r≠0) (hL : L r) : d.natDegree≤r.natDegree := by
+  have hmin (r : K[X]) (hr : r≠0) (hL : L r) : d.natDegree ≤ r.natDegree := by
     rw [hdn]
     exact Nat.find_min' hex ⟨r,hr,hL,rfl⟩
   have hdiv (f : K[X]) (hf : L f) : d ∣ f := by
@@ -6106,10 +6135,11 @@ theorem quadratic_form_matrix (B : LinearMap.BilinForm ℝ V)
         simp only [map_sum,LinearMap.sum_apply,map_smul,LinearMap.smul_apply,smul_eq_mul]
         apply Finset.sum_congr rfl
         intro i _
-        rw [Finset.mul_sum]
+        simp only [Finset.mul_sum]
         apply Finset.sum_congr rfl
         intro j _
         dsimp [A]
+        rw [hB (b j) (b i)]
         ring
       _ = _ := rfl
 
@@ -6172,7 +6202,7 @@ theorem nilpotent_scalar_shift_inverse (N : Module.End K V) (c : K)
   let M : Module.End K V := -c⁻¹ • N
   have hM : M^s=0 := by
     dsimp [M]
-    rw [smul_pow,hN,smul_zero]
+    rw [_root_.smul_pow,hN,smul_zero]
   have hA : c • (1 : Module.End K V)+N=c • (1-M) := by
     dsimp [M]
     rw [smul_sub,smul_smul, mul_neg, mul_inv_cancel₀ hc, neg_one_smul,sub_neg_eq_add]
@@ -6219,17 +6249,17 @@ theorem matrix_cayley_hamilton_by_coefficients (A : Matrix ι ι K) :
     | zero => simpa [D,Polynomial.coeff_X_mul_zero] using h
     | succ j => simpa [D,Polynomial.coeff_X_mul] using h
   let n := max A.charpoly.natDegree (B.natDegree+1)+1
-  have hn : A.charpoly.natDegree<n := by
+  have hn : A.charpoly.natDegree < n := by
     dsimp [n]
     omega
-  have hBn : B.natDegree<n-1 := by
+  have hBn : B.natDegree < n-1 := by
     dsimp [n]
     omega
   have hD0 : D 0=0 := by simp [D]
   have hDn : D n=0 := by
     dsimp [D]
     have hn0 : n≠0 := by omega
-    rw [if_neg hn0,Polynomial.coeff_eq_zero_of_natDegree_lt hBn]
+    exact Polynomial.coeff_eq_zero_of_natDegree_lt hBn
   calc
     aeval A A.charpoly =
         ∑ j ∈ Finset.range n,A.charpoly.coeff j • A^j :=
@@ -6238,7 +6268,7 @@ theorem matrix_cayley_hamilton_by_coefficients (A : Matrix ι ι K) :
       apply Finset.sum_congr rfl
       intro j _
       rw [hc,Algebra.smul_def]
-      exact (Algebra.commutes (A.charpoly.coeff j) (A^j)).eq
+      exact Algebra.commutes (A.charpoly.coeff j) (A^j)
     _ = D 0-A^n*D n := cayley_hamilton_coefficient_telescope A D n
     _ = 0 := by rw [hD0,hDn,mul_zero,sub_zero]
 
@@ -6280,7 +6310,7 @@ theorem real_spectral_multiplier_coordinate {ι : Type*} [Fintype ι]
   rw [← LinearMap.adjoint_inner_left,hS,inner_smul_left,star_star]
 
 theorem real_spectral_multiplier_positive {ι : Type*} [Fintype ι]
-    (b : OrthonormalBasis ι 𝕜 E) (d : ι → ℝ) (hd : ∀ i,0≤d i) :
+    (b : OrthonormalBasis ι 𝕜 E) (d : ι → ℝ) (hd : ∀ i,0 ≤ d i) :
     (realSpectralMultiplier b d).IsPositive := by
   let A := realSpectralMultiplier b (fun i => Real.sqrt (d i))
   have he : A.adjoint.comp A=realSpectralMultiplier b d := by
@@ -6304,12 +6334,12 @@ theorem positive_square_root_spectral_formula (B : E →ₗ[𝕜] E)
     let S := realSpectralMultiplier b (fun i => Real.sqrt (d i))
     S.IsPositive ∧ S.comp S=B ∧
       (∀ x, S x=∑ i, inner 𝕜 (b i) x • (((Real.sqrt (d i) : ℝ) : 𝕜) • b i)) ∧
-      (∀ μ : ℝ, 0≤μ → ∀ x : E,B x=(μ : 𝕜) • x → S x=((Real.sqrt μ : ℝ) : 𝕜) • x) := by
+      (∀ μ : ℝ, 0 ≤ μ → ∀ x : E,B x=(μ : 𝕜) • x → S x=((Real.sqrt μ : ℝ) : 𝕜) • x) := by
   classical
   let b := hB.1.eigenvectorBasis rfl
   let d := hB.1.eigenvalues rfl
   let S := realSpectralMultiplier b (fun i => Real.sqrt (d i))
-  have hd (i : Fin (Module.finrank 𝕜 E)) : 0≤d i := hB.nonneg_eigenvalues rfl i
+  have hd (i : Fin (Module.finrank 𝕜 E)) : 0 ≤ d i := hB.nonneg_eigenvalues rfl i
   have hb (i : Fin (Module.finrank 𝕜 E)) : B (b i)=(d i : 𝕜) • b i :=
     hB.1.apply_eigenvectorBasis rfl i
   have hBeq : B=realSpectralMultiplier b d := by
@@ -6357,7 +6387,7 @@ theorem positive_operator_square_root_by_spectrum (B : E →ₗ[𝕜] E) :
   intro R hR
   let c := hR.1.1.eigenvectorBasis rfl
   let μ := hR.1.1.eigenvalues rfl
-  have hμ (i : Fin (Module.finrank 𝕜 E)) : 0≤μ i := hR.1.nonneg_eigenvalues rfl i
+  have hμ (i : Fin (Module.finrank 𝕜 E)) : 0 ≤ μ i := hR.1.nonneg_eigenvalues rfl i
   have hRc (i : Fin (Module.finrank 𝕜 E)) : R (c i)=(μ i : 𝕜) • c i :=
     hR.1.1.apply_eigenvectorBasis rfl i
   apply c.toBasis.ext
@@ -6386,7 +6416,7 @@ end SquareRoot042
 -- Lecture 5: local descent at a nonzero minimum. Factor the translated
 -- difference by its exact order at zero. Continuity of the remaining
 -- polynomial gives the small remainder estimate.
-theorem complex_polynomial_root_from_minimum (p : ℂ[X]) (hp : 0<p.degree) :
+theorem complex_polynomial_root_from_minimum (p : ℂ[X]) (hp : 0 < p.degree) :
     ∃ z : ℂ,p.IsRoot z := by
   classical
   obtain ⟨z,hz⟩ := complex_polynomial_minimum_from_growth p hp
@@ -6414,7 +6444,7 @@ theorem complex_polynomial_root_from_minimum (p : ℂ[X]) (hp : 0<p.degree) :
   have hr0 : r.eval 0≠0 := by
     intro he
     exact hrnd (Polynomial.dvd_iff_isRoot.mpr he)
-  have hk : 0<k := by
+  have hk : 0 < k := by
     by_contra! h
     have h' : k=0 := by omega
     rw [hfactor,h',pow_zero,one_mul] at hq0
@@ -6431,31 +6461,31 @@ theorem complex_polynomial_root_from_minimum (p : ℂ[X]) (hp : 0<p.degree) :
     (‖r.eval 0‖/2) (div_pos (norm_pos_iff.mpr hr0) (by norm_num))
   let t : ℝ := min (δ/(‖w‖+1)) 1 / 2
   have hwden : 0<‖w‖+1 := by positivity
-  have ht : 0<t := by
+  have ht : 0 < t := by
     dsimp [t]
     positivity
-  have ht1 : t<1 := by
+  have ht1 : t < 1 := by
     have hm := min_le_right (δ/(‖w‖+1)) (1:ℝ)
     dsimp [t]
     linarith
-  have htδ : t*(‖w‖+1)<δ := by
+  have htδ : t*(‖w‖+1) < δ := by
     have hm := min_le_left (δ/(‖w‖+1)) (1:ℝ)
-    have hle : t≤δ/(‖w‖+1)/2 := by dsimp [t]; linarith
-    have hh : t*(‖w‖+1)≤δ/2 := by
+    have hle : t ≤ δ/(‖w‖+1)/2 := by dsimp [t]; linarith
+    have hh : t*(‖w‖+1) ≤ δ/2 := by
       apply (le_div_iff₀ hwden).mp
       convert hle using 1 <;> field_simp <;> ring
     linarith
   let x : ℂ := (t : ℂ)*w
   have hnx : ‖x‖=t*‖w‖ := by
     simp [x,norm_mul,Complex.norm_real,abs_of_pos ht]
-  have hxd : dist x 0<δ := by
+  have hxd : dist x 0 < δ := by
     rw [dist_zero_right,hnx]
     nlinarith
   have herror : ‖r.eval x-r.eval 0‖<‖r.eval 0‖/2 := by
     have he := hnear hxd
     simpa only [dist_eq_norm] using he
-  have htkn : 0<t^k := pow_pos ht _
-  have htkl : t^k≤1 := pow_le_one₀ ht.le ht1.le
+  have htkn : 0 < t^k := pow_pos ht _
+  have htkl : t^k ≤ 1 := pow_le_one₀ ht.le ht1.le
   have heval : p.eval (x+z)=
       (1-(t^k : ℂ))*a+x^k*(r.eval x-r.eval 0) := by
     have he := hqeval x
@@ -6466,7 +6496,8 @@ theorem complex_polynomial_root_from_minimum (p : ℂ[X]) (hp : 0<p.degree) :
     linear_combination -he+hxa
   have hfirst : ‖(1-(t^k : ℂ))*a‖=(1-t^k)*‖a‖ := by
     rw [norm_mul,← Complex.ofReal_pow,← Complex.ofReal_one,← Complex.ofReal_sub,
-      Complex.norm_real,abs_of_nonneg (sub_nonneg.mpr htkl)]
+      Complex.norm_real]
+    rw [Real.norm_eq_abs,abs_of_nonneg (sub_nonneg.mpr htkl)]
   have hsecond : ‖x^k*(r.eval x-r.eval 0)‖≤t^k*‖a‖/2 := by
     rw [norm_mul,norm_pow,hnx,mul_pow]
     calc
@@ -6479,9 +6510,9 @@ theorem complex_polynomial_root_from_minimum (p : ℂ[X]) (hp : 0<p.degree) :
     rw [heval]
     calc
       _ ≤ ‖(1-(t^k : ℂ))*a‖+‖x^k*(r.eval x-r.eval 0)‖ := norm_add_le _ _
-      _ ≤ (1-t^k)*‖a‖+t^k*‖a‖/2 := by rw [hfirst]; exact add_le_add_left hsecond _
+      _ ≤ (1-t^k)*‖a‖+t^k*‖a‖/2 := by rw [hfirst]; exact add_le_add_right hsecond _
       _ < ‖a‖ := by
-        have hpos : 0<t^k*‖a‖ := mul_pos htkn (norm_pos_iff.mpr ha)
+        have hpos : 0 < t^k*‖a‖ := mul_pos htkn (norm_pos_iff.mpr ha)
         linarith
   exact (not_lt_of_ge (hz (x+z))) hlt
 
@@ -6501,9 +6532,11 @@ theorem complex_monic_factorization_by_induction (p : ℂ[X]) (hp : p.Monic) :
     · have hdeg : p.natDegree=0 := hn.trans hz
       have he : p=1 := by
         rw [Polynomial.eq_C_of_natDegree_eq_zero hdeg]
-        rw [← Polynomial.leadingCoeff, hp.leadingCoeff, C_1]
-      exact ⟨[],by simp [hdeg],by simp [he]⟩
-    · have hpos : 0<p.degree := by
+        have hc : p.coeff 0=1 := by
+          simpa [Polynomial.leadingCoeff,hdeg] using hp.leadingCoeff
+        rw [hc,C_1]
+      exact ⟨[],by simp [hz],by simp [he]⟩
+    · have hpos : 0 < p.degree := by
         rw [Polynomial.degree_eq_natDegree hp.ne_zero,hn]
         exact_mod_cast Nat.pos_of_ne_zero hz
       obtain ⟨a,ha⟩ := complex_polynomial_root_from_minimum p hpos
@@ -6545,34 +6578,35 @@ theorem normal_restriction (T : E →ₗ[𝕜] E) (W : Submodule 𝕜 E)
   change (T.restrict hT).adjoint.comp (T.restrict hT)=
     (T.restrict hT).comp (T.restrict hT).adjoint
   rw [normal_restriction_adjoint T W hT hA]
-  ext x
+  apply LinearMap.ext
+  intro x
   apply Subtype.ext
   change T.adjoint (T (x : E))=T (T.adjoint (x : E))
   exact LinearMap.congr_fun h.star_comm_self x
 
 theorem normal_orthogonal_complement_adjoint_invariant (T : E →ₗ[𝕜] E)
     (h : IsStarNormal T) (a : 𝕜) (x : E)
-    (hx : x ∈ (T.eigenspace a)ᗮ) : T.adjoint x ∈ (T.eigenspace a)ᗮ := by
+    (hx : x ∈ (Module.End.eigenspace T a)ᗮ) : T.adjoint x ∈ (Module.End.eigenspace T a)ᗮ := by
   intro y hy
-  have he : T y=a • y := mem_eigenspace_iff.mp hy
+  have he : T y=a • y := Module.End.mem_eigenspace_iff.mp hy
   rw [← adjoint_relation T y x,he,inner_smul_left,hx y hy,mul_zero]
 
 theorem eigenspaces_span_lift_from_complement (T : E →ₗ[𝕜] E)
-    (a : 𝕜) (hW : ∀ x ∈ (T.eigenspace a)ᗮ,T x ∈ (T.eigenspace a)ᗮ)
-    (hs : (⨆ b : 𝕜,(T.restrict hW).eigenspace b)=⊤) :
-    (⨆ b : 𝕜,T.eigenspace b)=⊤ := by
-  let U := T.eigenspace a
+    (a : 𝕜) (hW : ∀ x ∈ (Module.End.eigenspace T a)ᗮ,T x ∈ (Module.End.eigenspace T a)ᗮ)
+    (hs : (⨆ b : 𝕜,Module.End.eigenspace (T.restrict hW) b)=⊤) :
+    (⨆ b : 𝕜,Module.End.eigenspace T b)=⊤ := by
+  let U := Module.End.eigenspace T a
   let W := Uᗮ
-  let L := ⨆ b : 𝕜,T.eigenspace b
-  have hU : U≤L := le_iSup _ a
-  have hW' : W≤L := by
-    have hsub : (⨆ b : 𝕜,(T.restrict hW).eigenspace b)≤L.comap W.subtype := by
+  let L := ⨆ b : 𝕜,Module.End.eigenspace T b
+  have hU : U ≤ L := le_iSup _ a
+  have hW' : W ≤ L := by
+    have hsub : (⨆ b : 𝕜,Module.End.eigenspace (T.restrict hW) b) ≤ L.comap W.subtype := by
       apply iSup_le
       intro b x hx
       change (x : E)∈L
-      apply le_iSup (fun b => T.eigenspace b) b
-      apply mem_eigenspace_iff.mpr
-      exact congrArg Subtype.val (mem_eigenspace_iff.mp hx)
+      apply le_iSup (fun b => Module.End.eigenspace T b) b
+      apply Module.End.mem_eigenspace_iff.mpr
+      exact congrArg Subtype.val (Module.End.mem_eigenspace_iff.mp hx)
     rw [hs] at hsub
     intro x hx
     exact hsub (show (⟨x,hx⟩ : W)∈(⊤ : Submodule 𝕜 W) from Submodule.mem_top)
@@ -6581,13 +6615,13 @@ theorem eigenspaces_span_lift_from_complement (T : E →ₗ[𝕜] E)
   exact sup_le hU hW'
 
 theorem eigenspace_complement_finrank_lt (T : E →ₗ[𝕜] E)
-    (a : 𝕜) (ha : T.HasEigenvalue a) :
-    Module.finrank 𝕜 (T.eigenspace a)ᗮ < Module.finrank 𝕜 E := by
-  have hne : T.eigenspace a≠⊥ := hasEigenvalue_iff.mp ha
-  have hp : 0<Module.finrank 𝕜 (T.eigenspace a) := by
+    (a : 𝕜) (ha : Module.End.HasEigenvalue T a) :
+    Module.finrank 𝕜 (Module.End.eigenspace T a)ᗮ < Module.finrank 𝕜 E := by
+  have hne : Module.End.eigenspace T a≠⊥ := Module.End.hasEigenvalue_iff.mp ha
+  have hp : 0 < Module.finrank 𝕜 (Module.End.eigenspace T a) := by
     by_contra! hz
     exact hne (Submodule.finrank_eq_zero.mp (Nat.eq_zero_of_le_zero hz))
-  have hd := (T.eigenspace a).finrank_add_finrank_orthogonal
+  have hd := (Module.End.eigenspace T a).finrank_add_finrank_orthogonal
   omega
 
 end SpectralInduction045
@@ -6599,12 +6633,12 @@ theorem normal_span_by_dimension_induction {𝕜 : Type u045} [RCLike 𝕜]
     (symmetric : Bool)
     (hex : ∀ (H : Type v045) [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]
       [FiniteDimensional 𝕜 H] [Nontrivial H] (T : H →ₗ[𝕜] H),
-      IsStarNormal T → (symmetric=true → T.IsSymmetric) → ∃ a : 𝕜,T.HasEigenvalue a)
+      IsStarNormal T → (symmetric=true → T.IsSymmetric) → ∃ a : 𝕜,Module.End.HasEigenvalue T a)
     (n : ℕ) :
     ∀ (H : Type v045) [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]
       [FiniteDimensional 𝕜 H] (T : H →ₗ[𝕜] H),
       Module.finrank 𝕜 H=n → IsStarNormal T →
-      (symmetric=true → T.IsSymmetric) → (⨆ a : 𝕜,T.eigenspace a)=⊤ := by
+      (symmetric=true → T.IsSymmetric) → (⨆ a : 𝕜,Module.End.eigenspace T a)=⊤ := by
   classical
   induction n using Nat.strong_induction_on with
   | ind n ih =>
@@ -6614,17 +6648,17 @@ theorem normal_span_by_dimension_induction {𝕜 : Type u045} [RCLike 𝕜]
       letI : Subsingleton H := by
         by_contra! h
         haveI : Nontrivial H := not_subsingleton_iff_nontrivial.mp h
-        have hp : 0<Module.finrank 𝕜 H := Module.finrank_pos
+        have hp : 0 < Module.finrank 𝕜 H := Module.finrank_pos
         omega
       exact Subsingleton.elim _ _
-    · letI : Nontrivial H := Module.finrank_pos_iff.mp (by omega)
+    · letI : Nontrivial H := (Module.finrank_pos_iff (R := 𝕜) (M := H)).mp (by omega)
       obtain ⟨a,ha⟩ := hex H T hT hS
-      let W := (T.eigenspace a)ᗮ
+      let W := (Module.End.eigenspace T a)ᗮ
       have hw : ∀ x ∈ W,T x∈W := fun x hx =>
         normal_orthogonal_complement_invariant T hT a x hx
       have hwa : ∀ x ∈ W,T.adjoint x∈W := fun x hx =>
         normal_orthogonal_complement_adjoint_invariant T hT a x hx
-      have hdim : Module.finrank 𝕜 W<n := by
+      have hdim : Module.finrank 𝕜 W < n := by
         rw [← hn]
         exact eigenspace_complement_finrank_lt T a ha
       have hnorm := normal_restriction T W hT hw hwa
@@ -6639,21 +6673,21 @@ variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E]
   [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E]
 
 theorem normal_spanning_eigenspaces_basis (T : E →ₗ[𝕜] E)
-    (h : IsStarNormal T) (hs : (⨆ a : 𝕜,T.eigenspace a)=⊤) :
+    (h : IsStarNormal T) (hs : (⨆ a : 𝕜,Module.End.eigenspace T a)=⊤) :
     Pending.OrthogonalEigenbasis T := by
   classical
-  have hf : OrthogonalFamily 𝕜 (fun a : Eigenvalues T => T.eigenspace a)
-      (fun a => (T.eigenspace a).subtypeₗᵢ) :=
+  have hf : OrthogonalFamily 𝕜 (fun a : Eigenvalues T => Module.End.eigenspace T a)
+      (fun a => (Module.End.eigenspace T a).subtypeₗᵢ) :=
     (normal_orthogonal_eigenspaces T h).comp Subtype.coe_injective
-  have hb : (⨆ a : Eigenvalues T,T.eigenspace a)ᗮ=⊥ := by
-    change (⨆ a : {a : 𝕜 // T.eigenspace a≠⊥},T.eigenspace a)ᗮ=⊥
+  have hb : (⨆ a : Eigenvalues T,Module.End.eigenspace T a)ᗮ=⊥ := by
+    change (⨆ a : {a : 𝕜 // Module.End.eigenspace T a≠⊥},Module.End.eigenspace T a)ᗮ=⊥
     rw [iSup_ne_bot_subtype,hs,Submodule.top_orthogonal_eq_bot]
-  have hi : DirectSum.IsInternal (fun a : Eigenvalues T => T.eigenspace a) :=
+  have hi : DirectSum.IsInternal (fun a : Eigenvalues T => Module.End.eigenspace T a) :=
     hf.isInternal_iff.mpr hb
   refine ⟨hi.subordinateOrthonormalBasis rfl hf,
     fun i => (hi.subordinateOrthonormalBasisIndex rfl i hf).val,?_⟩
   intro i
-  exact mem_eigenspace_iff.mp (hi.subordinateOrthonormalBasis_subordinate rfl i hf)
+  exact Module.End.mem_eigenspace_iff.mp (hi.subordinateOrthonormalBasis_subordinate rfl i hf)
 
 theorem symmetric_is_normal (T : E →ₗ[𝕜] E) (h : T.IsSymmetric) : IsStarNormal T := by
   have he : T=T.adjoint := (adjoint_unique T T).mpr h
@@ -6681,7 +6715,7 @@ theorem real_selfadjoint_spectral_by_induction {H : Type*}
   constructor
   · intro h
     have hn := symmetric_is_normal T h
-    have hs : (⨆ a : ℝ,T.eigenspace a)=⊤ :=
+    have hs : (⨆ a : ℝ,Module.End.eigenspace T a)=⊤ :=
       normal_span_by_dimension_induction true
         (fun W _ _ _ _ R _ hR => ⟨_,(hR rfl).hasEigenvalue_iSup_of_finiteDimensional⟩)
         (Module.finrank ℝ H) H T rfl hn (fun _ => h)
@@ -6897,7 +6931,7 @@ theorem jordan_minpoly_multiplicity_geometric (T : Module.End K V)
       rw [← aeval_linear_power]
       exact hwp
     exact polynomial_injective_on_generalized_vectors T a q hqe l w hw hwq
-  have hMk : M≤k := by
+  have hMk : M ≤ k := by
     apply Finset.sup_le
     intro i _
     by_cases hi : J.a i=a
@@ -6913,7 +6947,7 @@ theorem jordan_minpoly_multiplicity_geometric (T : Module.End K V)
       rw [aeval_linear_power,← hi] at hz
       exact hz
     · simp [hi]
-  have hM (i : Fin J.r) (hi : J.a i=a) : J.s i≤M := by
+  have hM (i : Fin J.r) (hi : J.a i=a) : J.s i ≤ M := by
     have h := Finset.le_sup (f := fun i : Fin J.r => if J.a i=a then J.s i else 0)
       (Finset.mem_univ i)
     simpa [M,hi] using h
@@ -6934,7 +6968,7 @@ theorem jordan_minpoly_multiplicity_geometric (T : Module.End K V)
   have hnonzero : p^M*q≠0 := mul_ne_zero
     (pow_ne_zero _ (Polynomial.X_sub_C_ne_zero a)) hq0
   have hle := Polynomial.rootMultiplicity_le_rootMultiplicity_of_dvd hnonzero hdvd a
-  change k≤Polynomial.rootMultiplicity a (p^M*q) at hle
+  change k ≤ Polynomial.rootMultiplicity a (p^M*q) at hle
   rw [mul_comm,show p=X-C a from rfl,
     Polynomial.rootMultiplicity_mul_X_sub_C_pow hq0,hrootq,zero_add] at hle
   exact le_antisymm hle hMk
@@ -6956,7 +6990,7 @@ end PrimaryGeometric047
 theorem real_symmetric_has_eigenvalue_by_complexification {H : Type*}
     [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
     [Nontrivial H] (T : H →ₗ[ℝ] H) (h : T.IsSymmetric) :
-    ∃ a : ℝ,T.HasEigenvalue a := by
+    ∃ a : ℝ,Module.End.HasEigenvalue T a := by
   classical
   let n := Fin (Module.finrank ℝ H)
   let b := stdOrthonormalBasis ℝ H
@@ -6975,7 +7009,7 @@ theorem real_symmetric_has_eigenvalue_by_complexification {H : Type*}
   let c := EuclideanSpace.basisFun n ℂ
   let R : E →ₗ[ℂ] E := M.toLin c.toBasis c.toBasis
   have hR : R.IsSymmetric := (Matrix.isSymmetric_toLin_iff c).mpr hM
-  have hd : 0<Module.finrank ℝ H := Module.finrank_pos
+  have hd : 0 < Module.finrank ℝ H := Module.finrank_pos
   letI : Nonempty n := ⟨⟨0,hd⟩⟩
   letI : Nontrivial E := by
     change Nontrivial (EuclideanSpace ℂ n)
@@ -6994,7 +7028,7 @@ theorem real_symmetric_has_eigenvalue_by_complexification {H : Type*}
   have hz : M.mulVec z=μ • z := by
     have he := LinearMap.toMatrix_mulVec_repr c.toBasis c.toBasis R v
     rw [Matrix.toMatrix_toLin] at he
-    rw [mem_eigenspace_iff.mp hv,map_smul] at he
+    rw [Module.End.mem_eigenspace_iff.mp hv,map_smul] at he
     ext i
     exact congrFun he i
   let x : n → ℝ := fun i => (z i).re
@@ -7035,7 +7069,7 @@ theorem real_symmetric_has_eigenvalue_by_complexification {H : Type*}
     rw [show e u=w from e.apply_symm_apply w,hwa] at he
     rw [map_smul,show e u=w from e.apply_symm_apply w]
     exact he.symm
-  exact ⟨μ.re,hasEigenvalue_of_hasEigenvector ⟨mem_eigenspace_iff.mpr hTu,hu⟩⟩
+  exact ⟨μ.re,Module.End.hasEigenvalue_of_hasEigenvector ⟨Module.End.mem_eigenspace_iff.mpr hTu,hu⟩⟩
 
 theorem real_selfadjoint_spectral_complexification_induction {H : Type*}
     [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
@@ -7043,7 +7077,7 @@ theorem real_selfadjoint_spectral_complexification_induction {H : Type*}
   constructor
   · intro h
     have hn := symmetric_is_normal T h
-    have hs : (⨆ a : ℝ,T.eigenspace a)=⊤ :=
+    have hs : (⨆ a : ℝ,Module.End.eigenspace T a)=⊤ :=
       normal_span_by_dimension_induction true
         (fun W _ _ _ _ R _ hR =>
           real_symmetric_has_eigenvalue_by_complexification R (hR rfl))
@@ -7124,5 +7158,5 @@ end NormStatement049
 #print axioms operator_norm_attained_on_unit_sphere
 #print axioms operator_norm_zero_dimensional_domain
 
-#eval IO.println "END LIN2-052"
+#eval IO.println "END LIN2-053"
 end Tokuron.LIN2
