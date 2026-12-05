@@ -2,11 +2,11 @@ import Mathlib
 
 /-!
 # TOP — 位相空間論
-Work in progress. Not a verification submission.
+Full-source first verification candidate (TOP 001).
 Source: lectures/TOP/main.tex; registry/knowledge/TOP.json.
 Mathlib alternative proofs are used. No claim of compilation success.
-All 139 registry IDs are represented in this working draft.
-Semantic coverage and compilation remain to be checked.
+All 139 registry IDs are represented. Static review and supplements included.
+Compilation and axiom results must be checked in the user's environment.
 -/
 namespace Tokuron.TOP
 open Set Filter Topology TopologicalSpace
@@ -783,7 +783,7 @@ theorem t9_4b [FirstCountableTopology X] (f : X → Y) :
     exact h.continuousAt.tendsto.comp hs
   · intro h
     apply SeqContinuous.continuous
-    intro x s hs
+    intro s x hs
     exact h s x hs
 
 -- TOP-P-9.5
@@ -1269,7 +1269,7 @@ theorem d5_5c (e : X ≃ Y) (hf : Continuous e) (hg : Continuous e.symm) :
 -- TOP-D-9.3: second countability and separability with actual sets.
 theorem d9_3a [SecondCountableTopology X] :
     ∃ B : Set (Set X), B.Countable ∧ IsTopologicalBasis B := by
-  obtain ⟨B, hc, _, hb⟩ := exists_countable_basis X
+  obtain ⟨B, hc, _, hb⟩ := exists_countable_basis
   exact ⟨B, hc, hb⟩
 theorem d9_3b [SeparableSpace X] :
     ∃ A : Set X, A.Countable ∧ Dense A := exists_countable_dense X
@@ -2549,5 +2549,159 @@ end BoundedSineCurve
 #print axioms e14_10a
 #print axioms sineGraph_of_positive
 #print axioms e14_10b
+section FinalCoreAudit
+variable {X : Type u} [TopologicalSpace X]
+
+-- TOP-D-2.1: explicit topology axioms and complement definition.
+theorem d2_1a : IsOpen (∅ : Set X) ∧ IsOpen (univ : Set X) :=
+  ⟨isOpen_empty,isOpen_univ⟩
+theorem d2_1b (S : Set (Set X)) (h : ∀ U ∈ S, IsOpen U) :
+    IsOpen (⋃₀ S) := isOpen_sUnion h
+theorem d2_1c (U V : Set X) (hU : IsOpen U) (hV : IsOpen V) :
+    IsOpen (U ∩ V) := hU.inter hV
+theorem d2_1d (A : Set X) : IsClosed A ↔ IsOpen Aᶜ :=
+  isOpen_compl_iff.symm
+
+-- TOP-P-4.2: basis elements actually satisfy both local-basis clauses.
+theorem p4_2c (B : Set (Set X)) (hB : IsTopologicalBasis B) (x : X) :
+    d4_1LocalBasis x {U ∈ B | x ∈ U} := by
+  constructor
+  · intro U hU
+    exact ⟨hB.isOpen hU.1,hU.2⟩
+  · intro V hV
+    obtain ⟨U,hU,hx,hsub⟩ := hB.mem_nhds_iff.mp hV
+    exact ⟨U,⟨hU,hx⟩,hsub⟩
+
+-- TOP-D-9.3: a countable local basis of open neighborhoods at each point.
+theorem d9_3e [FirstCountableTopology X] (x : X) :
+    ∃ B : Set (Set X), B.Countable ∧ d4_1LocalBasis x B := by
+  classical
+  letI : (𝓝 x).IsCountablyGenerated := FirstCountableTopology.nhds_generated_countable x
+  obtain ⟨s,hs⟩ := Filter.exists_antitone_basis (𝓝 x)
+  have hn (n : ℕ) : s n ∈ 𝓝 x := hs.toHasBasis.mem_of_mem (by trivial)
+  have hw (n : ℕ) : ∃ U : Set X, U ⊆ s n ∧ IsOpen U ∧ x ∈ U :=
+    mem_nhds_iff.mp (hn n)
+  choose U hsub hopen hmem using hw
+  refine ⟨Set.range U,Set.countable_range U,?_⟩
+  constructor
+  · rintro V ⟨n,rfl⟩
+    exact ⟨hopen n,hmem n⟩
+  · intro V hV
+    obtain ⟨n,_,hsV⟩ := hs.toHasBasis.mem_iff.mp hV
+    exact ⟨U n,⟨n,rfl⟩,(hsub n).trans hsV⟩
+
+-- TOP-D-10.1: the original open-set separation definitions.
+theorem d10_1a : T0Space X ↔
+    Pairwise (fun x y : X => ∃ U : Set X, IsOpen U ∧ Xor (x ∈ U) (y ∈ U)) :=
+  t0Space_iff_exists_isOpen_xor_mem X
+theorem d10_1b : T1Space X ↔
+    Pairwise (fun x y : X => ∃ U : Set X, IsOpen U ∧ x ∈ U ∧ y ∉ U) :=
+  t1Space_iff_exists_open
+theorem d10_1c : T2Space X ↔
+    ∀ x y : X, x ≠ y → ∃ U V : Set X,
+      IsOpen U ∧ IsOpen V ∧ x ∈ U ∧ y ∈ V ∧ Disjoint U V := by
+  constructor
+  · intro h x y hxy
+    letI := h
+    exact t2_separation hxy
+  · intro h
+    exact ⟨fun hxy => h _ _ hxy⟩
+
+-- TOP-P-10.5: include the T1 convention explicitly.
+theorem p10_5d [T1Space X] : d10_4Regular (X := X) ↔
+    ∀ (x : X) (U : Set X), IsOpen U → x ∈ U →
+      ∃ V : Set X, IsOpen V ∧ x ∈ V ∧ closure V ⊆ U := by
+  exact (and_iff_right (inferInstance : T1Space X)).trans p10_5a
+theorem p10_5e [T1Space X] : d10_4Normal (X := X) ↔
+    ∀ (F U : Set X), IsClosed F → IsOpen U → F ⊆ U →
+      ∃ V : Set X, IsOpen V ∧ F ⊆ V ∧ closure V ⊆ U := by
+  constructor
+  · intro h F U hF hU hFU
+    letI := h.2
+    exact p10_5b F U hF hU hFU
+  · intro h
+    exact ⟨inferInstance,p10_5c h⟩
+
+-- TOP-P-10.7: the complete T1-inclusive conclusions.
+theorem p10_7j (h : d10_4Regular (X := X)) (A : Set X) :
+    d10_4Regular (X := A) := by
+  letI := h.1
+  letI := h.2
+  exact ⟨inferInstance,inferInstance⟩
+theorem p10_7k (h : d10_4Normal (X := X)) (A : Set X) (hA : IsClosed A) :
+    d10_4Normal (X := A) := by
+  letI := h.1
+  letI := h.2
+  exact ⟨inferInstance,p10_7i A hA⟩
+
+-- TOP-P-14.8: maximality and the actual covering property.
+theorem p14_8f (x : X) (A : Set X) (hA : IsPreconnected A)
+    (h : connectedComponent x ⊆ A) : A = connectedComponent x :=
+  Subset.antisymm (hA.subset_connectedComponent (h mem_connectedComponent)) h
+theorem p14_8g : (⋃ x : X, connectedComponent x) = univ := by
+  apply Set.eq_univ_of_forall
+  intro x
+  exact Set.mem_iUnion.mpr ⟨x,mem_connectedComponent⟩
+end FinalCoreAudit
+
+section FinalProductAudit
+variable {J : Type w} {X : J → Type u} [∀ j, TopologicalSpace (X j)]
+-- TOP-D-7.1: the product topology is generated by inverse images of opens.
+theorem d7_1 :
+    (inferInstance : TopologicalSpace (∀ j, X j)) =
+    generateFrom {U : Set (∀ j, X j) | ∃ (j : J) (V : Set (X j)),
+      IsOpen V ∧ U = (fun x => x j) ⁻¹' V} := by
+  let S : Set (Set (∀ j, X j)) := {U | ∃ (j : J) (V : Set (X j)),
+    IsOpen V ∧ U = (fun x => x j) ⁻¹' V}
+  apply le_antisymm
+  · apply le_generateFrom
+    rintro U ⟨j,V,hV,rfl⟩
+    exact hV.preimage (continuous_apply j)
+  · apply t7_3b
+    intro j
+    apply continuous_def.mpr
+    intro V hV
+    exact GenerateOpen.basic _ ⟨j,V,hV,rfl⟩
+
+-- TOP-P-10.7: arbitrary product of manuscript-regular spaces.
+theorem p10_7l (h : ∀ j, d10_4Regular (X := X j)) :
+    d10_4Regular (X := ∀ j, X j) := by
+  letI : ∀ j, T1Space (X j) := fun j => (h j).1
+  letI : ∀ j, RegularSpace (X j) := fun j => (h j).2
+  exact ⟨inferInstance,inferInstance⟩
+end FinalProductAudit
+
+section FinalMetricAudit
+variable {X : Type u} {Y : Type v} [MetricSpace X] [MetricSpace Y]
+-- TOP-D-1.4: exact open ball membership.
+theorem d1_4Ball (x y : X) (r : ℝ) :
+    y ∈ Metric.ball x r ↔ dist x y < r := by
+  rw [Metric.mem_ball,dist_comm]
+
+-- TOP-T-13.6: explicit epsilon-delta conclusion.
+theorem t13_6b [CompactSpace X] (f : X → Y) (hf : Continuous f) :
+    ∀ ε > 0, ∃ δ > 0, ∀ x y : X, dist x y < δ → dist (f x) (f y) < ε :=
+  Metric.uniformContinuous_iff.mp (t13_6 f hf)
+end FinalMetricAudit
+
+#print axioms d2_1a
+#print axioms d2_1b
+#print axioms d2_1c
+#print axioms d2_1d
+#print axioms p4_2c
+#print axioms d9_3e
+#print axioms d10_1a
+#print axioms d10_1b
+#print axioms d10_1c
+#print axioms p10_5d
+#print axioms p10_5e
+#print axioms p10_7j
+#print axioms p10_7k
+#print axioms p14_8f
+#print axioms p14_8g
+#print axioms d7_1
+#print axioms p10_7l
+#print axioms d1_4Ball
+#print axioms t13_6b
 end
 end Tokuron.TOP
