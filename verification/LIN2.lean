@@ -946,8 +946,11 @@ theorem adjoint_unique (T : E →ₗ[𝕜] F) (S : F →ₗ[𝕜] E) :
 
 theorem adjoint_conjugate_linear (T R : E →ₗ[𝕜] F) (a b : 𝕜) :
     (a • T+b • R).adjoint = star a • T.adjoint+star b • R.adjoint := by
-  rw [map_add,map_smulₛₗ,map_smulₛₗ]
-  rfl
+  symm
+  apply (LinearMap.eq_adjoint_iff _ _).mpr
+  intro y x
+  simp [inner_add_left,inner_add_right,inner_smul_left,inner_smul_right,
+    LinearMap.adjoint_inner_left]
 
 theorem riesz_algebraic (f : Module.Dual 𝕜 E) :
     ∃! y : E, ∀ x : E, f x = inner 𝕜 y x := by
@@ -1301,6 +1304,46 @@ end ComplexNormal
 
 end Pending
 
+
+section LeastSquaresCompletion
+variable {𝕜 E F : Type*} [RCLike 𝕜]
+  [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E]
+  [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 F]
+
+theorem normal_solution_difference (T : E →ₗ[𝕜] F) (b : F) (x y : E)
+    (hx : T.adjoint (T x)=T.adjoint b) :
+    T.adjoint (T y)=T.adjoint b ↔ y-x ∈ T.ker := by
+  rw [← T.ker_adjoint_comp_self,LinearMap.mem_ker,LinearMap.comp_apply,map_sub,map_sub,
+    hx,sub_eq_zero]
+
+theorem least_squares_unique_minimum_norm (T : E →ₗ[𝕜] F) (b : F) :
+    Pending.LeastSquaresMinNormGoal T b := by
+  obtain ⟨x,hx⟩ := normal_equation_exists T b
+  let p := T.ker.starProjection x
+  let z := x-p
+  have hp : p ∈ T.ker := T.ker.starProjection_apply_mem x
+  have hz : T.adjoint (T z)=T.adjoint b := by
+    apply (normal_solution_difference T b x z hx).mpr
+    have he : z-x = -p := by dsimp [z]; abel
+    rw [he]
+    exact T.ker.neg_mem hp
+  have ho : z ∈ T.kerᗮ := T.ker.sub_starProjection_mem_orthogonal x
+  have hh : ∀ y : E, T.adjoint (T y)=T.adjoint b → ‖y‖^2=‖y-z‖^2+‖z‖^2 := by
+    intro y hy
+    have hd := (normal_solution_difference T b z y hz).mp hy
+    have he := pythagoras (y-z) z (ho (y-z) hd)
+    simpa only [sub_add_cancel] using he
+  refine ⟨z,⟨hz,?_⟩,?_⟩
+  · intro y hy
+    nlinarith [hh y hy,norm_nonneg z,norm_nonneg y,sq_nonneg ‖y-z‖]
+  · intro y hy
+    have hle := hy.2 z hz
+    have hsq := mul_nonneg (sub_nonneg.mpr hle) (add_nonneg (norm_nonneg z) (norm_nonneg y))
+    have he : ‖y-z‖=0 := by nlinarith [hh y hy.1,sq_nonneg ‖y-z‖]
+    exact sub_eq_zero.mp (norm_eq_zero.mp he)
+
+end LeastSquaresCompletion
+
 #print axioms quotient_dimension
 #print axioms quotient_kernel
 #print axioms quotient_surjective
@@ -1483,6 +1526,9 @@ end Pending
 #check Pending.LeastSquaresSVDFormulaGoal
 #check Pending.FrobeniusNormAxiomsGoal
 #check Pending.PrincipalAxesGoal
+
+#print axioms normal_solution_difference
+#print axioms least_squares_unique_minimum_norm
 
 #eval IO.println "END LIN2-005"
 end Tokuron.LIN2
