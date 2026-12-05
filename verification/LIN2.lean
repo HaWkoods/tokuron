@@ -7,7 +7,7 @@ open scoped BigOperators InnerProductSpace
 
 namespace Tokuron.LIN2
 
--- LIN2-056. Correction of errors reported in LIN2-055.
+-- LIN2-057. Correction of errors reported in LIN2-056.
 -- Alternative valid proofs and Mathlib are permitted; printed-proof fidelity is not certified.
 -- Mathlib's inner product is linear in the second slot; the lecture
 -- uses the reversed convention.
@@ -5366,12 +5366,10 @@ theorem orthonormal_change_matrix_unitary {ι : Type*} [Fintype ι] [DecidableEq
   refine ⟨?_,?_⟩
   · rw [hU,← LinearMap.toMatrix_comp c.toBasis b.toBasis c.toBasis]
     rw [show I.comp (LinearMap.id : E →ₗ[𝕜] E)=LinearMap.id by simp [I]]
-    change c.toBasis.toMatrix (c.toBasis : ι → E)=1
-    exact Basis.toMatrix_self _
+    exact LinearMap.toMatrix_id c.toBasis
   · rw [hU,← LinearMap.toMatrix_comp b.toBasis c.toBasis b.toBasis]
     rw [show (LinearMap.id : E →ₗ[𝕜] E).comp I=LinearMap.id by simp [I]]
-    change b.toBasis.toMatrix (b.toBasis : ι → E)=1
-    exact Basis.toMatrix_self _
+    exact LinearMap.toMatrix_id b.toBasis
 
 theorem svd_in_fixed_orthonormal_coordinates (T : E →ₗ[𝕜] F)
     (b : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E)
@@ -5576,7 +5574,9 @@ theorem complex_flag_by_quotient_induction (n : ℕ) :
         simp [hx0]
       · simp only [F,if_neg hj]
         refine ⟨?_,?_⟩
-        · have he : F j = (P (idx j)).comap U.mkQ := by simp [F,hj]
+        · have he : F j = (P (idx j)).comap U.mkQ := by
+            change (if j.val=0 then (⊥ : Submodule ℂ V) else (P (idx j)).comap U.mkQ) = (P (idx j)).comap U.mkQ
+            exact if_neg hj
           change Module.finrank ℂ (F j)=j.val
           calc
             Module.finrank ℂ (F j) =
@@ -7166,5 +7166,5 @@ end NormStatement049
 #print axioms operator_norm_attained_on_unit_sphere
 #print axioms operator_norm_zero_dimensional_domain
 
-#eval IO.println "END LIN2-056"
+#eval IO.println "END LIN2-057"
 end Tokuron.LIN2
