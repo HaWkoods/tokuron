@@ -5,7 +5,7 @@ open scoped BigOperators InnerProductSpace
 
 namespace Tokuron.LIN2
 
--- LIN2-004. Statements based on lectures/LIN2/main.tex.
+-- LIN2-005. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
 -- Library results are not a verification of the printed proofs.
 -- Mathlib's inner product is linear in the second slot; the lecture
 -- uses the reversed convention.
@@ -838,6 +838,418 @@ theorem weighted_tail_bound {n : ℕ} (a w : Fin n → ℝ) (k : ℕ)
 
 end RankApproximation
 
+
+-- LIN2-005: additional proofs and explicit, unproved manuscript targets.
+-- Definitions ending in Goal describe propositions. They are NOT proofs.
+section FullAlgebra
+variable {K V W : Type*} [Field K] [AddCommGroup V] [Module K V]
+  [AddCommGroup W] [Module K W]
+
+theorem dual_injectivity_equivalence (T : V →ₗ[K] W) :
+    Function.Injective T ↔ Function.Surjective T.dualMap :=
+  LinearMap.dualMap_surjective_iff.symm
+
+theorem dual_surjectivity_equivalence (T : V →ₗ[K] W) :
+    Function.Surjective T ↔ Function.Injective T.dualMap :=
+  LinearMap.dualMap_injective_iff.symm
+
+theorem dual_basis_evaluation {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (b : Basis ι K V) (i j : ι) :
+    b.dualBasis i (b j) = if i = j then 1 else 0 := by
+  simpa [eq_comm] using b.dualBasis_apply_self i j
+
+theorem dual_transpose_matrix {ι κ : Type*} [Fintype ι] [Fintype κ]
+    [DecidableEq ι] [DecidableEq κ]
+    (b : Basis ι K V) (c : Basis κ K W) (T : V →ₗ[K] W) :
+    LinearMap.toMatrix c.dualBasis b.dualBasis T.dualMap =
+      (LinearMap.toMatrix b c T).transpose := by
+  ext i j
+  simp [LinearMap.toMatrix_apply,Matrix.transpose_apply,Basis.dualBasis_apply]
+
+theorem quotient_dual_natural_range (U : Submodule K V) :
+    LinearMap.range U.mkQ.dualMap = U.dualAnnihilator :=
+  U.range_dualMap_mkQ_eq
+
+
+theorem bidual_evaluation_isomorphism [FiniteDimensional K V] :
+    ∃ e : V ≃ₗ[K] Module.Dual K (Module.Dual K V),
+      ∀ v f, e v f = f v :=
+  ⟨Module.evalEquiv K V,fun _ _ => rfl⟩
+
+theorem coprime_kernel_isCompl_on_top (T : Module.End K V)
+    (p q : K[X]) (h : IsCoprime p q) (hz : aeval T (p*q) = 0) :
+    IsCompl (LinearMap.ker (aeval T p)) (LinearMap.ker (aeval T q)) := by
+  obtain ⟨a,b,hab⟩ := h
+  constructor
+  · rw [disjoint_iff_inf_le]
+    intro v hv
+    have h0 := coprime_kernel_disjoint T p q a b hab v hv.1 hv.2
+    simpa [h0]
+  · rw [codisjoint_iff_le_sup, ← coprime_kernel_sup T p q ⟨a,b,hab⟩,hz]
+    simp
+
+theorem complex_monic_factorization (p : ℂ[X]) (h : p.Monic) :
+    p = (p.roots.map (fun z => X - C z)).prod ∧
+      p.roots.card = p.natDegree :=
+  ⟨(complex_polynomial_splits p).eq_prod_roots_of_monic h,complex_roots_count p⟩
+
+theorem generalized_eigenspace_kernel [FiniteDimensional K V]
+    (T : Module.End K V) (a : K) :
+    T.maxGenEigenspace a = LinearMap.ker ((T-a • 1)^(Module.finrank K V)) := by
+  rw [generalized_eigenspace_stabilizes,Module.End.genEigenspace_nat]
+
+end FullAlgebra
+
+section FullInner
+variable {𝕜 E F : Type*} [RCLike 𝕜]
+  [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E]
+  [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 F]
+
+theorem projection_range_kernel (U : Submodule 𝕜 E) :
+    U.starProjection.range = U ∧ U.starProjection.ker = Uᗮ :=
+  ⟨U.range_starProjection,U.ker_starProjection⟩
+
+theorem projection_unique_minimizer (U : Submodule 𝕜 E) (x : E) :
+    ∃! u : U, ∀ v : U, ‖x-(u:E)‖ ≤ ‖x-(v:E)‖ := by
+  refine ⟨U.orthogonalProjectionOnto x,projection_best U x,?_⟩
+  intro u hu
+  let a := x-U.starProjection x
+  let b := U.starProjection x-(u:E)
+  have hb : b ∈ U := U.sub_mem (U.orthogonalProjectionOnto x).property u.property
+  have ha : a ∈ Uᗮ := U.sub_starProjection_mem_orthogonal x
+  have he := pythagoras b a (ha b hb)
+  have hsum : b+a=x-(u:E) := by dsimp [a,b]; abel
+  rw [hsum] at he
+  have hle : ‖x-(u:E)‖ ≤ ‖a‖ := hu (U.orthogonalProjectionOnto x)
+  have hz : ‖b‖=0 := by
+    have hsq := mul_nonneg (sub_nonneg.mpr hle)
+      (add_nonneg (norm_nonneg a) (norm_nonneg (x-(u:E))))
+    nlinarith [sq_nonneg ‖b‖]
+  apply Subtype.ext
+  exact (sub_eq_zero.mp (norm_eq_zero.mp hz)).symm
+
+theorem projection_basis_formula (U : Submodule 𝕜 E)
+    {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι 𝕜 U) (x : E) :
+    U.starProjection x = ∑ i, inner 𝕜 (b i : E) x • (b i : E) := by
+  have h := congrArg (fun z : U => (z : E)) (b.sum_repr' (U.orthogonalProjectionOnto x))
+  have hinner : ∀ i, inner 𝕜 (b i : E) (U.starProjection x) = inner 𝕜 (b i : E) x := by
+    intro i
+    have hz := (U.sub_starProjection_mem_orthogonal x) (b i) (b i).property
+    rw [inner_sub_right,sub_eq_zero] at hz
+    exact hz.symm
+  simpa only [Submodule.coe_sum,Submodule.coe_smul,Submodule.coe_inner,hinner,
+    Submodule.starProjection_apply] using h.symm
+
+theorem adjoint_unique (T : E →ₗ[𝕜] F) (S : F →ₗ[𝕜] E) :
+    S = T.adjoint ↔ ∀ y x, inner 𝕜 (S y) x = inner 𝕜 y (T x) :=
+  LinearMap.eq_adjoint_iff S T
+
+theorem adjoint_conjugate_linear (T R : E →ₗ[𝕜] F) (a b : 𝕜) :
+    (a • T+b • R).adjoint = star a • T.adjoint+star b • R.adjoint := by
+  rw [map_add,map_smulₛₗ,map_smulₛₗ]
+  rfl
+
+theorem riesz_algebraic (f : Module.Dual 𝕜 E) :
+    ∃! y : E, ∀ x : E, f x = inner 𝕜 y x := by
+  exact riesz_representation_continuous (LinearMap.toContinuousLinearMap f)
+
+theorem singular_right_zero (T : E →ₗ[𝕜] F) (v : E)
+    (h : T.adjoint (T v)=0) : T v=0 := by
+  have h' : v ∈ (T.adjoint.comp T).ker := h
+  rw [T.ker_adjoint_comp_self] at h'
+  exact h'
+
+-- The two complete orthonormal bases in the manuscript, with a shared
+-- zero-based index for the nonzero singular values.
+def FullSVDGoal (T : E →ₗ[𝕜] F) : Prop :=
+  ∃ v : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E,
+    ∃ u : OrthonormalBasis (Fin (Module.finrank 𝕜 F)) 𝕜 F,
+      (∀ i : Fin (Module.finrank 𝕜 E), ∀ j : Fin (Module.finrank 𝕜 F),
+        i.val=j.val → i.val < Module.finrank 𝕜 T.range →
+          T (v i) = (T.singularValues i : 𝕜) • u j) ∧
+      (∀ i : Fin (Module.finrank 𝕜 E),
+        Module.finrank 𝕜 T.range ≤ i.val → T (v i)=0)
+
+-- Prove the left singular family before extending it to a full basis.
+theorem svd_left_orthonormal_family (T : E →ₗ[𝕜] F)
+    (v : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E)
+    (h : ∀ i, T.adjoint (T (v i)) = (((T.singularValues i)^2 : ℝ) : 𝕜) • v i) :
+    Orthonormal 𝕜 (fun i : {i : Fin (Module.finrank 𝕜 E) //
+      i.val < Module.finrank 𝕜 T.range} =>
+      (↑(T.singularValues i.val) : 𝕜)⁻¹ • T (v i.val)) := by
+  classical
+  rw [orthonormal_iff_ite]
+  intro i j
+  have hi : (T.singularValues i.val : ℝ) ≠ 0 :=
+    ne_of_gt (T.singularValues_pos_iff_lt_finrank_range.mpr i.property)
+  have hj : (T.singularValues j.val : ℝ) ≠ 0 :=
+    ne_of_gt (T.singularValues_pos_iff_lt_finrank_range.mpr j.property)
+  have hi' : (T.singularValues i.val : 𝕜) ≠ 0 := by exact_mod_cast hi
+  have hj' : (T.singularValues j.val : 𝕜) ≠ 0 := by exact_mod_cast hj
+  simp only [inner_smul_left,inner_smul_right, ← LinearMap.adjoint_inner_right,h]
+  rw [(orthonormal_iff_ite.mp v.orthonormal) i.val j.val]
+  by_cases he : i=j
+  · subst j
+    simp [hi',map_inv₀,RCLike.conj_ofReal, RCLike.ofReal_pow]
+    field_simp
+  · have hne : i.val ≠ j.val := fun hh => he (Subtype.ext hh)
+    simp [he,hne]
+
+-- The finite-dimensional extension theorem completes the partial family.
+theorem svd_full_basis (T : E →ₗ[𝕜] F) : FullSVDGoal T := by
+  classical
+  obtain ⟨v,hv⟩ := svd_right_basis T
+  let r := Module.finrank 𝕜 T.range
+  let n := Module.finrank 𝕜 E
+  let m := Module.finrank 𝕜 F
+  have hrn : r ≤ n := by
+    by_contra! hh
+    have hp := T.singularValues_pos_iff_lt_finrank_range.mpr hh
+    rw [T.singularValues_of_finrank_le (le_refl n)] at hp
+    exact (lt_irrefl 0) hp
+  let S : Set (Fin m) := {j | j.val < r}
+  let w : Fin m → F := fun j => if hj : j.val < r then
+    (↑(T.singularValues j) : 𝕜)⁻¹ • T (v ⟨j.val,hj.trans_le hrn⟩) else 0
+  have hw : Orthonormal 𝕜 (S.domRestrict w) := by
+    let e : S → {i : Fin n // i.val < r} := fun j =>
+      ⟨⟨j.val.val,j.property.trans_le hrn⟩,j.property⟩
+    have he : Function.Injective e := by
+      intro a b hab
+      apply Subtype.ext
+      apply Fin.ext
+      exact congrArg (fun z : {i : Fin n // i.val < r} => z.val.val) hab
+    have h := (svd_left_orthonormal_family T v hv).comp e he
+    convert h using 1
+    funext j
+    simp [S,w,e,Set.domRestrict,j.property]
+  obtain ⟨u,hu⟩ := hw.exists_orthonormalBasis_extension_of_card_eq
+    (by simp [m])
+  refine ⟨v,u,?_,?_⟩
+  · intro i j hij hi
+    have hj : j.val < r := by omega
+    rw [hu j hj]
+    have he : (⟨j.val,hj.trans_le hrn⟩ : Fin n) = i := Fin.ext hij.symm
+    simp only [w,dif_pos hj,he,← hij]
+    have hs : (T.singularValues i : 𝕜) ≠ 0 := by
+      exact_mod_cast (ne_of_gt (T.singularValues_pos_iff_lt_finrank_range.mpr hi))
+    rw [smul_smul,mul_inv_cancel₀ hs,one_smul]
+  · intro i hi
+    apply singular_right_zero T
+    rw [hv i,T.singularValues_eq_zero_iff_le_finrank_range.mpr hi]
+    simp
+
+end FullInner
+
+section PositiveRootMatrix
+open scoped MatrixOrder
+variable {𝕜 n : Type*} [RCLike 𝕜] [Fintype n] [DecidableEq n]
+
+theorem positive_matrix_square_root (B : Matrix n n 𝕜) (hB : B.PosSemidef) :
+    ∃! S : Matrix n n 𝕜, S.PosSemidef ∧ S^2=B := by
+  have hb : 0 ≤ B := hB.nonneg
+  refine ⟨CFC.sqrt B,⟨(CFC.sqrt_nonneg B).posSemidef,CFC.sq_sqrt B⟩,?_⟩
+  intro S hS
+  exact (CFC.sqrt_eq_iff B S hb hS.1.nonneg).mpr hS.2 |>.symm
+
+end PositiveRootMatrix
+
+-- Explicit remaining propositions, kept separate from proved declarations.
+-- No axiom, sorry, or assumption of any of these propositions is introduced.
+namespace Pending
+
+section Algebra
+variable {K V W : Type*} [Field K] [AddCommGroup V] [Module K V]
+  [AddCommGroup W] [Module K W]
+
+def DivisionUniqueGoal (f g : K[X]) : Prop :=
+  g ≠ 0 → ∃! qr : K[X] × K[X],
+    f=qr.1*g+qr.2 ∧ (qr.2=0 ∨ qr.2.degree<g.degree)
+
+def InvariantPolynomialGoal (T : Module.End K V) (U : Submodule K V) : Prop :=
+  (∀ x ∈ U, T x ∈ U) → ∀ p : K[X], ∀ x ∈ U, aeval T p x ∈ U
+
+def MinimalPolynomialUniqueGoal [FiniteDimensional K V] (T : Module.End K V) : Prop :=
+  ∃! p : K[X], p.Monic ∧ aeval T p=0 ∧
+    ∀ q : K[X], q.Monic → aeval T q=0 → p.degree≤q.degree
+
+def GeometricMultiplicityGoal [FiniteDimensional K V] (T : Module.End K V) (a : K) : Prop :=
+  Module.finrank K (T.eigenspace a) ≤ Polynomial.rootMultiplicity a T.charpoly
+
+def MonicGCDGoal (p q : K[X]) : Prop :=
+  (p ≠ 0 ∨ q ≠ 0) → ∃! d : K[X], d.Monic ∧ d ∣ p ∧ d ∣ q ∧
+    (∀ g : K[X], g ∣ p → g ∣ q → g ∣ d) ∧ ∃ a b : K[X], d=a*p+b*q
+
+def TriangularBasisGoal [FiniteDimensional K V] (T : Module.End K V) : Prop :=
+  ∃ b : Basis (Fin (Module.finrank K V)) K V,
+    ∀ i j : Fin (Module.finrank K V), j<i → LinearMap.toMatrix b b T i j=0
+
+def InvariantFlagGoal [FiniteDimensional K V] (T : Module.End K V) : Prop :=
+  ∃ U : Fin (Module.finrank K V+1) → Submodule K V,
+    Monotone U ∧ ∀ j, Module.finrank K (U j)=j.val ∧ ∀ x ∈ U j, T x ∈ U j
+
+def FlagEquivalenceGoal [FiniteDimensional K V] (T : Module.End K V) : Prop :=
+  TriangularBasisGoal T ↔ InvariantFlagGoal T
+
+def DiagonalizableGoal [FiniteDimensional K V] (T : Module.End K V) : Prop :=
+  ∃ b : Basis (Fin (Module.finrank K V)) K V, ∃ d : Fin (Module.finrank K V) → K,
+    ∀ i, T (b i)=d i • b i
+
+def DiagonalizationCriterionGoal [FiniteDimensional K V] (T : Module.End K V) : Prop :=
+  (DiagonalizableGoal T ↔ (⨆ a, T.eigenspace a)=⊤) ∧
+  (DiagonalizableGoal T ↔ ∃ (r : ℕ) (a : Fin r → K),
+    Function.Injective a ∧ minpoly K T=∏ i, (X-C (a i)))
+
+def SpectralProjectionGoal [FiniteDimensional K V] (T : Module.End K V)
+    {r : ℕ} (a : Fin r → K) : Prop :=
+  Function.Injective a → minpoly K T=∏ i, (X-C (a i)) →
+    ∃ P : Fin r → Module.End K V,
+      (∀ i, P i = aeval T (∏ j ∈ Finset.univ.erase i,
+        C ((a i-a j)⁻¹)*(X-C (a j)))) ∧
+      (∀ i, LinearMap.range (P i)=T.eigenspace (a i)) ∧
+      (∀ i j, P i*P j=if i=j then P i else 0) ∧
+      (∑ i,P i)=1 ∧ (∀ p : K[X], aeval T p=∑ i,p.eval (a i) • P i)
+
+def PrimaryDecompositionGoal [FiniteDimensional K V] (T : Module.End K V)
+    {r : ℕ} (a : Fin r → K) (s : Fin r → ℕ) : Prop :=
+  Function.Injective a → (∀ i, 0<s i) →
+  minpoly K T=∏ i,(X-C (a i))^(s i) →
+    let G := fun i => LinearMap.ker ((T-a i • 1)^(s i))
+    (⨆ i,G i)=⊤ ∧ iSupIndep G ∧
+      (∀ i x, x ∈ G i → T x ∈ G i) ∧
+      (∀ i x, x ∈ G i → ((T-a i • 1)^(s i)) x=0)
+
+end Algebra
+
+section Jordan
+variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
+
+structure JordanData (T : Module.End K V) where
+  r : ℕ
+  s : Fin r → ℕ
+  a : Fin r → K
+  positive : ∀ i, 0<s i
+  b : Basis (Σ i : Fin r, Fin (s i)) K V
+  action : ∀ i j, T (b ⟨i,j⟩) = a i • b ⟨i,j⟩ +
+    (if j.val=0 then 0 else b ⟨i,⟨j.val-1,
+      lt_of_le_of_lt (Nat.sub_le _ _) j.isLt⟩⟩)
+
+def NilpotentChainBasisGoal (N : Module.End K V) : Prop :=
+  IsNilpotent N → ∃ J : JordanData N, ∀ i, J.a i=0
+
+
+def JordanPolynomialGoal [DecidableEq K] (T : Module.End K V) [FiniteDimensional K V] : Prop :=
+  ∀ (J : JordanData T) (a : K),
+    Polynomial.rootMultiplicity a T.charpoly =
+      (∑ i : Fin J.r, if J.a i=a then J.s i else 0) ∧
+    Polynomial.rootMultiplicity a (minpoly K T) =
+      (Finset.univ.sup (fun i : Fin J.r => if J.a i=a then J.s i else 0))
+
+end Jordan
+
+section ComplexJordan
+variable {V : Type*} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
+
+def ComplexJordanGoal (T : Module.End ℂ V) : Prop :=
+  Nonempty (JordanData T) ∧ ∀ J J' : JordanData T,
+    ∃ e : Fin J.r ≃ Fin J'.r, ∀ i, J.s i=J'.s (e i) ∧ J.a i=J'.a (e i)
+
+def ComplexTriangularizationGoal (T : Module.End ℂ V) : Prop :=
+  TriangularBasisGoal T
+
+end ComplexJordan
+
+section Inner
+variable {𝕜 E F : Type*} [RCLike 𝕜]
+  [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E]
+  [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 F]
+
+def CSFullEqualityGoal (x y : E) : Prop :=
+  (‖inner 𝕜 x y‖=‖x‖*‖y‖) ↔ ¬ LinearIndependent 𝕜 (![x,y] : Fin 2 → E)
+
+def UnitaryCriterionGoal (T : E →ₗ[𝕜] E) : Prop :=
+  (T.adjoint.comp T=1 ∧ T.comp T.adjoint=1) ↔
+    ∀ x y, inner 𝕜 (T x) (T y)=inner 𝕜 x y
+
+def NormalShiftGoal (T : E →ₗ[𝕜] E) (a : 𝕜) : Prop :=
+  IsStarNormal T → IsStarNormal (T-a • 1) ∧
+    LinearMap.ker (T-a • 1)=LinearMap.ker (T.adjoint-star a • 1)
+
+def GramMatrixGoal {ι κ : Type*} [Fintype ι] [Fintype κ]
+    [DecidableEq ι] [DecidableEq κ]
+    (b : Basis ι 𝕜 E) (c : Basis κ 𝕜 F) (T : E →ₗ[𝕜] F) : Prop :=
+  let G : Matrix ι ι 𝕜 := fun i j => inner 𝕜 (b i) (b j)
+  let H : Matrix κ κ 𝕜 := fun i j => inner 𝕜 (c i) (c j)
+  let A := LinearMap.toMatrix b c T
+  IsUnit G ∧ LinearMap.toMatrix c b T.adjoint=G⁻¹*A.conjTranspose*H
+
+def OrthogonalEigenbasis (T : E →ₗ[𝕜] E) : Prop :=
+  ∃ b : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E,
+    ∃ d : Fin (Module.finrank 𝕜 E) → 𝕜, ∀ i,T (b i)=d i • b i
+
+def RealSpectralConverseGoal (T : E →ₗ[𝕜] E) : Prop :=
+  T.IsSymmetric ↔ ∃ b : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E,
+    ∃ d : Fin (Module.finrank 𝕜 E) → ℝ, ∀ i,T (b i)=(d i : 𝕜) • b i
+
+def OrthogonalSpectralSumGoal (T : E →ₗ[𝕜] E) : Prop :=
+  OrthogonalEigenbasis T →
+    ∃ (r : ℕ) (a : Fin r → 𝕜), Function.Injective a ∧
+      (∀ i, Module.End.HasEigenvalue T (a i)) ∧
+      (∀ x, T x=∑ i,a i • (Module.End.eigenspace T (a i)).starProjection x) ∧
+      OrthogonalFamily 𝕜 (fun a => Module.End.eigenspace T a)
+        (fun a => (Module.End.eigenspace T a).subtypeₗᵢ)
+
+def PositiveEigenvaluesGoal (T : E →ₗ[𝕜] E) (h : T.IsSymmetric) : Prop :=
+  (T.IsPositive ↔ ∀ i : Fin (Module.finrank 𝕜 E), 0≤h.eigenvalues rfl i) ∧
+  ((∀ x : E, x≠0 → 0<RCLike.re (inner 𝕜 (T x) x)) ↔
+    ∀ i : Fin (Module.finrank 𝕜 E), 0<h.eigenvalues rfl i)
+
+def PositiveRootGoal (B : E →ₗ[𝕜] E) : Prop :=
+  B.IsPositive → ∃! S : E →ₗ[𝕜] E, S.IsPositive ∧ S.comp S=B
+
+def OperatorNormGoal (T : E →ₗ[𝕜] F) : Prop :=
+  T≠0 → ‖T.toContinuousLinearMap‖=T.singularValues 0
+
+def PolarGoal (T : E →ₗ[𝕜] F) (S : E →ₗ[𝕜] E) : Prop :=
+  S.IsPositive → S.comp S=T.adjoint.comp T →
+    ∃! Q : E →ₗ[𝕜] F, Q.comp S=T ∧
+      (∀ x ∈ T.ker, Q x=0) ∧
+      (∀ x ∈ T.kerᗮ, ‖Q x‖=‖x‖) ∧
+      (∀ y ∈ T.range, ∃ x ∈ T.kerᗮ, Q x=y)
+
+def LeastSquaresMinNormGoal (T : E →ₗ[𝕜] F) (b : F) : Prop :=
+  ∃! x : E, T.adjoint (T x)=T.adjoint b ∧
+    ∀ y : E, T.adjoint (T y)=T.adjoint b → ‖x‖≤‖y‖
+
+noncomputable def FrobeniusSq {ι : Type*} [Fintype ι]
+    (T : E →ₗ[𝕜] F) (v : OrthonormalBasis ι 𝕜 E) : ℝ :=
+  ∑ i, ‖T (v i)‖^2
+
+def FrobeniusGoal (T : E →ₗ[𝕜] F)
+    (v w : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E) : Prop :=
+  FrobeniusSq T v = FrobeniusSq T w ∧
+  FrobeniusSq T v = ∑ i : Fin (Module.finrank 𝕜 E), T.singularValues i ^ 2
+
+-- Direct operator and Frobenius optimality, using the zero-based indexing
+-- of Mathlib's singular values.
+def EckartYoungGoal (T : E →ₗ[𝕜] F)
+    (v : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E) (k : ℕ) : Prop :=
+  ∃ R : E →ₗ[𝕜] F, Module.finrank 𝕜 R.range ≤ k ∧
+    (∀ x, R x=∑ i : Fin (Module.finrank 𝕜 E),
+      if i.val<k then inner 𝕜 (v i) x • T (v i) else 0) ∧
+    (∀ B : E →ₗ[𝕜] F, Module.finrank 𝕜 B.range ≤ k →
+      ‖(T-R).toContinuousLinearMap‖≤‖(T-B).toContinuousLinearMap‖ ∧
+      FrobeniusSq (T-R) v ≤ FrobeniusSq (T-B) v)
+
+end Inner
+
+section ComplexNormal
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [FiniteDimensional ℂ E]
+def ComplexNormalSpectralGoal (T : E →ₗ[ℂ] E) : Prop :=
+  IsStarNormal T ↔ OrthogonalEigenbasis T
+end ComplexNormal
+
+end Pending
+
 #print axioms quotient_dimension
 #print axioms quotient_kernel
 #print axioms quotient_surjective
@@ -964,5 +1376,57 @@ end RankApproximation
 
 #print axioms count_initial_segment
 
-#eval IO.println "END LIN2-004"
+#print axioms dual_injectivity_equivalence
+#print axioms dual_surjectivity_equivalence
+#print axioms dual_basis_evaluation
+#print axioms dual_transpose_matrix
+#print axioms quotient_dual_natural_range
+#print axioms bidual_evaluation_isomorphism
+#print axioms coprime_kernel_isCompl_on_top
+#print axioms complex_monic_factorization
+#print axioms generalized_eigenspace_kernel
+#print axioms projection_range_kernel
+#print axioms projection_unique_minimizer
+#print axioms projection_basis_formula
+#print axioms adjoint_unique
+#print axioms adjoint_conjugate_linear
+#print axioms riesz_algebraic
+#print axioms singular_right_zero
+#print axioms svd_left_orthonormal_family
+#print axioms svd_full_basis
+#print axioms positive_matrix_square_root
+
+#check FullSVDGoal
+#check Pending.DivisionUniqueGoal
+#check Pending.InvariantPolynomialGoal
+#check Pending.MinimalPolynomialUniqueGoal
+#check Pending.GeometricMultiplicityGoal
+#check Pending.MonicGCDGoal
+#check Pending.TriangularBasisGoal
+#check Pending.InvariantFlagGoal
+#check Pending.FlagEquivalenceGoal
+#check Pending.DiagonalizableGoal
+#check Pending.DiagonalizationCriterionGoal
+#check Pending.SpectralProjectionGoal
+#check Pending.PrimaryDecompositionGoal
+#check Pending.NilpotentChainBasisGoal
+#check Pending.JordanPolynomialGoal
+#check Pending.ComplexJordanGoal
+#check Pending.ComplexTriangularizationGoal
+#check Pending.CSFullEqualityGoal
+#check Pending.UnitaryCriterionGoal
+#check Pending.NormalShiftGoal
+#check Pending.GramMatrixGoal
+#check Pending.RealSpectralConverseGoal
+#check Pending.OrthogonalSpectralSumGoal
+#check Pending.PositiveEigenvaluesGoal
+#check Pending.PositiveRootGoal
+#check Pending.OperatorNormGoal
+#check Pending.PolarGoal
+#check Pending.LeastSquaresMinNormGoal
+#check Pending.FrobeniusGoal
+#check Pending.EckartYoungGoal
+#check Pending.ComplexNormalSpectralGoal
+
+#eval IO.println "END LIN2-005"
 end Tokuron.LIN2
