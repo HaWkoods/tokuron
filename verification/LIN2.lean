@@ -5,7 +5,7 @@ open scoped BigOperators InnerProductSpace
 
 namespace Tokuron.LIN2
 
--- LIN2-023. Work in progress. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
+-- LIN2-024. Work in progress. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
 -- Library results are not a verification of the printed proofs.
 -- Mathlib's inner product is linear in the second slot; the lecture
 -- uses the reversed convention.
@@ -3683,7 +3683,9 @@ theorem jordan_coord_shift (T : Module.End K V) (J : Pending.JordanData T)
         exact hli (congrArg Sigma.fst h).symm
   have hx := LinearMap.congr_fun he x
   change c ((T-a • (1 : Module.End K V)) x) = (J.a i-a)*c x+d x at hx
-  simpa only [c,d,ite_apply] using hx
+  by_cases h : j.val+1<J.s i
+  · simpa [c,d,h] using hx
+  · simpa [c,d,h] using hx
 
 -- On a block with the wrong eigenvalue, the shifted operator is injective
 -- on its coordinates: descend from the final coordinate to the first.
@@ -4034,8 +4036,7 @@ theorem svd_image_coordinate (T : E →ₗ[𝕜] F)
   simp only [inner_smul_right]
   rw [Finset.sum_eq_single i]
   · rw [hv i j rfl hi,inner_smul_right,orthonormal_iff_ite.mp u.orthonormal j j]
-    simp
-    ring
+    simp <;> ring
   · intro l _ hli
     by_cases hl : l.val<Module.finrank 𝕜 T.range
     · let m : Fin (Module.finrank 𝕜 F) := ⟨l.val,hl.trans_le hr⟩
@@ -4125,5 +4126,47 @@ end Inner023
 #print axioms svd_synthesis_coordinate
 #print axioms least_squares_svd_formula_full
 
-#eval IO.println "END LIN2-023"
+
+section Multiplicity024
+variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
+
+-- Lecture 4, geometric multiplicity. This uses the library theorem;
+-- it does not claim to formalize the particular printed determinant proof.
+theorem geometric_multiplicity_full (T : Module.End K V) (a : K) :
+    Pending.GeometricMultiplicityGoal T a :=
+  LinearMap.finrank_eigenspace_le T a
+
+theorem jordan_block_size_le_finrank (T : Module.End K V)
+    (J : Pending.JordanData T) (i : Fin J.r) :
+    J.s i ≤ Module.finrank K V := by
+  classical
+  let f : Fin (J.s i) → (Σ j : Fin J.r, Fin (J.s j)) := fun j => ⟨i,j⟩
+  have hf : Function.Injective f := by
+    intro j j' h
+    apply Fin.ext
+    exact congrArg (fun z : Σ j : Fin J.r, Fin (J.s j) => z.2.val) h
+  have hc := Fintype.card_le_of_injective f hf
+  rw [Fintype.card_fin,← Module.finrank_eq_card_basis J.b] at hc
+  exact hc
+
+-- Lecture 9, first half of the polynomial corollary: the algebraic
+-- multiplicity is the dimension of the maximal generalized eigenspace.
+theorem jordan_charpoly_multiplicity (T : Module.End K V)
+    (J : Pending.JordanData T) (a : K) :
+    Polynomial.rootMultiplicity a T.charpoly =
+      ∑ i : Fin J.r, if J.a i=a then J.s i else 0 := by
+  classical
+  rw [← LinearMap.finrank_maxGenEigenspace_eq T a, generalized_eigenspace_kernel]
+  rw [jordan_general_kernel_dimension T J a (Module.finrank K V)]
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [min_eq_right (jordan_block_size_le_finrank T J i)]
+
+end Multiplicity024
+
+#print axioms geometric_multiplicity_full
+#print axioms jordan_block_size_le_finrank
+#print axioms jordan_charpoly_multiplicity
+
+#eval IO.println "END LIN2-024"
 end Tokuron.LIN2
