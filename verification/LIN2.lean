@@ -5,7 +5,7 @@ open scoped BigOperators InnerProductSpace
 
 namespace Tokuron.LIN2
 
--- LIN2-009. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
+-- LIN2-010. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
 -- Library results are not a verification of the printed proofs.
 -- Mathlib's inner product is linear in the second slot; the lecture
 -- uses the reversed convention.
@@ -1753,6 +1753,70 @@ theorem polar_decomposition_given_root (T : E →ₗ[𝕜] F) (S : E →ₗ[𝕜
 
 end PolarCompletion009
 
+
+section RootCompletion010
+variable {𝕜 E F : Type*} [RCLike 𝕜]
+  [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E]
+  [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 F]
+
+-- Transport existence and uniqueness of the positive matrix square root
+-- through an orthonormal coordinate algebra equivalence.
+theorem positive_operator_square_root (B : E →ₗ[𝕜] E) :
+    Pending.PositiveRootGoal B := by
+  intro hB
+  let b := stdOrthonormalBasis 𝕜 E
+  let e := LinearMap.toMatrixAlgEquiv b.toBasis
+  have hpos (A : E →ₗ[𝕜] E) : (e A).PosSemidef ↔ A.IsPositive :=
+    LinearMap.posSemidef_toMatrix_iff b
+  obtain ⟨M,hM,huniq⟩ := positive_matrix_square_root (e B) ((hpos B).mpr hB)
+  let S := e.symm M
+  have hSM : e S=M := e.apply_symm_apply M
+  have hSpos : S.IsPositive := (hpos S).mp (hSM.symm ▸ hM.1)
+  have hSq : S.comp S=B := by
+    apply e.injective
+    change e (S*S)=e B
+    rw [map_mul,hSM,← pow_two]
+    exact hM.2
+  refine ⟨S,⟨hSpos,hSq⟩,?_⟩
+  intro R hR
+  apply e.injective
+  rw [hSM]
+  apply huniq
+  refine ⟨(hpos R).mpr hR.1,?_⟩
+  rw [pow_two,← map_mul]
+  exact congrArg e hR.2
+
+-- Unique ordered pair (positive factor, canonical partial isometry).
+theorem polar_decomposition_full (T : E →ₗ[𝕜] F) :
+    ∃! SQ : (E →ₗ[𝕜] E) × (E →ₗ[𝕜] F),
+      SQ.1.IsPositive ∧ SQ.1.comp SQ.1=T.adjoint.comp T ∧
+      SQ.2.comp SQ.1=T ∧
+      (∀ x ∈ T.ker, SQ.2 x=0) ∧
+      (∀ x ∈ T.kerᗮ, ‖SQ.2 x‖=‖x‖) ∧
+      (∀ y ∈ T.range, ∃ x ∈ T.kerᗮ, SQ.2 x=y) := by
+  obtain ⟨S,hS,hSun⟩ := positive_operator_square_root (T.adjoint.comp T) (gram_positive T)
+  obtain ⟨Q,hQ,hQun⟩ := polar_decomposition_given_root T S hS.1 hS.2
+  refine ⟨(S,Q),⟨hS.1,hS.2,hQ⟩,?_⟩
+  rintro ⟨S',Q'⟩ h
+  change S'.IsPositive ∧ S'.comp S'=T.adjoint.comp T ∧ _ at h
+  have he : S'=S := hSun S' ⟨h.1,h.2.1⟩
+  subst S'
+  exact Prod.ext rfl (hQun Q' h.2.2)
+
+theorem polar_bijective_unitary (T S Q : E →ₗ[𝕜] E)
+    (hT : Function.Bijective T) (hQ : Q.comp S=T)
+    (hS : S.IsPositive) (hSq : S.comp S=T.adjoint.comp T)
+    (hiso : ∀ x ∈ T.kerᗮ, ‖Q x‖=‖x‖) :
+    Q.adjoint.comp Q=1 ∧ Q.comp Q.adjoint=1 := by
+  have hk : T.ker=⊥ := LinearMap.ker_eq_bot.mpr hT.1
+  apply polar_unitary_full T S Q hT hQ hS hSq
+  intro x
+  apply hiso
+  rw [hk,Submodule.bot_orthogonal_eq_top]
+  exact Submodule.mem_top
+
+end RootCompletion010
+
 #print axioms quotient_dimension
 #print axioms quotient_kernel
 #print axioms quotient_surjective
@@ -1960,5 +2024,9 @@ end PolarCompletion009
 #print axioms polar_square_norm
 #print axioms polar_decomposition_given_root
 
-#eval IO.println "END LIN2-009"
+#print axioms positive_operator_square_root
+#print axioms polar_decomposition_full
+#print axioms polar_bijective_unitary
+
+#eval IO.println "END LIN2-010"
 end Tokuron.LIN2
