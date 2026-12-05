@@ -5,7 +5,7 @@ open scoped BigOperators InnerProductSpace
 
 namespace Tokuron.LIN2
 
--- LIN2-011. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
+-- LIN2-012. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
 -- Library results are not a verification of the printed proofs.
 -- Mathlib's inner product is linear in the second slot; the lecture
 -- uses the reversed convention.
@@ -1836,12 +1836,12 @@ theorem normal_kernel_adjoint (T : E →ₗ[𝕜] E) (h : IsStarNormal T) :
 theorem normal_shift_full (T : E →ₗ[𝕜] E) (a : 𝕜) :
     Pending.NormalShiftGoal T a := by
   intro h
-  letI : IsStarNormal T := h
-  letI : IsStarNormal (a • (1 : E →ₗ[𝕜] E)) := by
+  let : IsStarNormal T := h
+  let : IsStarNormal (a • (1 : E →ₗ[𝕜] E)) := by
     constructor
     change star (a • (1 : E →ₗ[𝕜] E)) * (a • 1) =
       (a • 1) * star (a • (1 : E →ₗ[𝕜] E))
-    simp only [star_smul,star_one,smul_mul_assoc,mul_smul_comm,one_mul,mul_one,smul_smul]
+    simp only [star_smul,star_one,mul_smul_comm,mul_one,smul_smul]
     rw [mul_comm (star a) a]
   have hc : Commute T (star (a • (1 : E →ₗ[𝕜] E))) := by
     change T * star (a • (1 : E →ₗ[𝕜] E)) = star (a • (1 : E →ₗ[𝕜] E)) * T
@@ -1878,6 +1878,103 @@ theorem normal_distinct_eigenvectors_orthogonal (T : E →ₗ[𝕜] E)
   exact (mul_eq_zero.mp hz).resolve_left (sub_ne_zero.mpr hs)
 
 end NormalCompletion011
+
+
+section NormalSpectralCompletion012
+open Module.End
+variable {𝕜 E : Type*} [RCLike 𝕜]
+  [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E]
+
+theorem normal_orthogonal_eigenspaces (T : E →ₗ[𝕜] E) (h : IsStarNormal T) :
+    OrthogonalFamily 𝕜 (fun a => T.eigenspace a) (fun a => (T.eigenspace a).subtypeₗᵢ) := by
+  rintro a b hab ⟨x,hx⟩ ⟨y,hy⟩
+  exact normal_distinct_eigenvectors_orthogonal T h a b hab x y
+    (mem_eigenspace_iff.mp hx) (mem_eigenspace_iff.mp hy)
+
+theorem normal_orthogonal_complement_invariant (T : E →ₗ[𝕜] E)
+    (h : IsStarNormal T) (a : 𝕜) (v : E) (hv : v ∈ (T.eigenspace a)ᗮ) :
+    T v ∈ (T.eigenspace a)ᗮ := by
+  intro w hw
+  have he := normal_eigenvector_adjoint T h a w (mem_eigenspace_iff.mp hw)
+  rw [← LinearMap.adjoint_inner_left,he,inner_smul_left,hv w hw,mul_zero]
+
+-- The following complement/direct-sum argument follows the structure of
+-- Mathlib/Analysis/InnerProductSpace/Spectrum.lean (Heather Macbeth,
+-- Apache-2.0), replacing symmetry by normality and using algebraic closure.
+theorem complex_normal_eigenspaces_span {H : Type*}
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [FiniteDimensional ℂ H]
+    (T : H →ₗ[ℂ] H) (h : IsStarNormal T) :
+    (⨆ a : ℂ,T.eigenspace a)ᗮ=⊥ := by
+  let U : Submodule ℂ H := (⨆ a : ℂ,T.eigenspace a)ᗮ
+  have hU : ∀ x ∈ U,T x ∈ U := by
+    intro x hx
+    change x ∈ (⨆ a : ℂ,T.eigenspace a)ᗮ at hx
+    change T x ∈ (⨆ a : ℂ,T.eigenspace a)ᗮ
+    rw [← Submodule.iInf_orthogonal] at hx ⊢
+    exact T.iInf_invariant (normal_orthogonal_complement_invariant T h) x hx
+  change U=⊥
+  by_cases hn : Nontrivial U
+  · letI := hn
+    obtain ⟨a,ha⟩ := eigenvalue_exists_complex (T.restrict hU)
+    have hd : Disjoint (T.eigenspace a) U :=
+      ((Submodule.isOrtho_orthogonal_right (⨆ b : ℂ,T.eigenspace b)).mono_left
+        (le_iSup T.eigenspace a)).disjoint
+    have hb := eigenspace_restrict_eq_bot hU hd
+    exact False.elim ((hasEigenvalue_iff.mp ha) hb)
+  · have := not_nontrivial_iff_subsingleton.mp hn
+    exact Submodule.eq_bot_of_subsingleton
+
+theorem complex_normal_eigenbasis_exists {H : Type*}
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [FiniteDimensional ℂ H]
+    (T : H →ₗ[ℂ] H) (h : IsStarNormal T) :
+    Pending.OrthogonalEigenbasis T := by
+  classical
+  have hf : OrthogonalFamily ℂ (fun a : Eigenvalues T => T.eigenspace a)
+      (fun a => (T.eigenspace a).subtypeₗᵢ) :=
+    (normal_orthogonal_eigenspaces T h).comp Subtype.coe_injective
+  have hb : (⨆ a : Eigenvalues T,T.eigenspace a)ᗮ=⊥ := by
+    change (⨆ a : {a : ℂ // T.eigenspace a ≠ ⊥},T.eigenspace a)ᗮ=⊥
+    rw [iSup_ne_bot_subtype]
+    exact complex_normal_eigenspaces_span T h
+  have hi : DirectSum.IsInternal (fun a : Eigenvalues T => T.eigenspace a) :=
+    hf.isInternal_iff.mpr hb
+  refine ⟨hi.subordinateOrthonormalBasis rfl hf,
+    fun i => (hi.subordinateOrthonormalBasisIndex rfl i hf).val,?_⟩
+  intro i
+  exact mem_eigenspace_iff.mp (hi.subordinateOrthonormalBasis_subordinate rfl i hf)
+
+theorem orthonormal_eigenbasis_adjoint (T : E →ₗ[𝕜] E)
+    {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι 𝕜 E)
+    (d : ι → 𝕜) (h : ∀ i,T (b i)=d i • b i) (i : ι) :
+    T.adjoint (b i)=star (d i) • b i := by
+  classical
+  apply ext_inner_right_basis b.toBasis
+  intro j
+  change inner 𝕜 (T.adjoint (b i)) (b j)=inner 𝕜 (star (d i) • b i) (b j)
+  rw [LinearMap.adjoint_inner_left,h j,inner_smul_right,inner_smul_left,star_star,
+    orthonormal_iff_ite.mp b.orthonormal i j]
+  by_cases hij : i=j
+  · subst j
+    simp
+  · simp [hij]
+
+theorem orthonormal_eigenbasis_implies_normal (T : E →ₗ[𝕜] E)
+    (h : Pending.OrthogonalEigenbasis T) : IsStarNormal T := by
+  obtain ⟨b,d,hd⟩ := h
+  have ha := orthonormal_eigenbasis_adjoint T b d hd
+  constructor
+  change T.adjoint.comp T=T.comp T.adjoint
+  apply b.toBasis.ext
+  intro i
+  change T.adjoint (T (b i))=T (T.adjoint (b i))
+  rw [hd i,ha i,map_smul,map_smul,ha i,hd i,smul_smul,smul_smul,mul_comm (d i)]
+
+theorem complex_normal_spectral_full {H : Type*}
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [FiniteDimensional ℂ H]
+    (T : H →ₗ[ℂ] H) : Pending.ComplexNormalSpectralGoal T :=
+  ⟨complex_normal_eigenbasis_exists T,orthonormal_eigenbasis_implies_normal T⟩
+
+end NormalSpectralCompletion012
 
 #print axioms quotient_dimension
 #print axioms quotient_kernel
@@ -2095,5 +2192,13 @@ end NormalCompletion011
 #print axioms normal_eigenvector_adjoint
 #print axioms normal_distinct_eigenvectors_orthogonal
 
-#eval IO.println "END LIN2-011"
+#print axioms normal_orthogonal_eigenspaces
+#print axioms normal_orthogonal_complement_invariant
+#print axioms complex_normal_eigenspaces_span
+#print axioms complex_normal_eigenbasis_exists
+#print axioms orthonormal_eigenbasis_adjoint
+#print axioms orthonormal_eigenbasis_implies_normal
+#print axioms complex_normal_spectral_full
+
+#eval IO.println "END LIN2-012"
 end Tokuron.LIN2
