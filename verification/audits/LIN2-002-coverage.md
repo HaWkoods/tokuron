@@ -140,3 +140,10 @@
 - RCLike.star_def と ofReal_pow / re_ofReal_pow を明示し、2箇所の共役・埋め込みの rewrite 失敗を修正。
 - 項目59: polar_square_kernel, polar_square_norm, polar_decomposition_given_root。正平方根 S が与えられた場合の核・ノルム一致、商空間の同型と直交射影を利用した部分等長写像の構成・一意性の証明候補。作用素版の正平方根の存在・一意性は別途必要で、今回の命題はその存在を仮定している。新規証明は未実行。
 - Jordan 標準形、複素正規作用素一般のスペクトル定理、作用素版正平方根、Eckart–Young 等の未完を維持。原稿の証明・依存関係の監査未完。原稿・公開PDFは未変更。
+
+## LIN2-009 成功・LIN2-010 補完
+
+- [LIN2-009 実行記録](../results/LIN2-009.json)：160/160標準公理のみ、0エラー、0警告、0 sorryAx、終了コード0。実際のアップロードファイルから集計しSHA256を算出。最大特異値による作用素ノルム、正作用素・正定値の固有値判定、正平方根を与えた極分解が成功。
+- LIN2-010 commit `5713c9fa2d5cbce9b3fad41d1e3c072ad2f47741`、blob `00d2b12b606ef51a620a067f98c376f6b2a693d4`。160検査を順序も含め維持し3件追加、163検査。未実行。
+- 項目56: positive_operator_square_root。有限次元の正規直交座標による代数同型と LinearMap.posSemidef_toMatrix_iff を用いて既に成功した正半定値行列の平方根定理を移す。項目59: polar_decomposition_full, polar_bijective_unitary。正平方根と部分等長写像の組の存在・一意性及び全単射の場合のユニタリ性の証明候補。Mathlib の行列平方根定理の利用は原稿内の証明を形式化したことにはならない。
+- Jordan 標準形、複素正規作用素のスペクトル定理、Eckart–Young、その他 Pending の未証明主張は残る。全63項目の逐条対応と原稿証明・依存関係の監査は未完。日本語原稿・公開PDFは未変更。
