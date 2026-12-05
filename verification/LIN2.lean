@@ -5,7 +5,7 @@ open scoped BigOperators InnerProductSpace
 
 namespace Tokuron.LIN2
 
--- LIN2-040. Work in progress. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
+-- LIN2-041. Work in progress. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
 -- Library results are not a verification of the printed proofs.
 -- Mathlib's inner product is linear in the second slot; the lecture
 -- uses the reversed convention.
@@ -5875,9 +5875,10 @@ theorem minimal_polynomial_printed_proof (T : Module.End K V) :
   have hd := (hm.2.2 p).mp hp.2.1
   have he : p.degree=m.degree :=
     le_antisymm (hp.2.2 m hm.1 hm.2.1) (hmin p hp.1 hp.2.1)
-  exact Polynomial.eq_of_monic_of_dvd_of_natDegree_le hm.1 hp.1 hd
-    (by rw [← Polynomial.degree_eq_natDegree hp.1.ne_zero,
-      ← Polynomial.degree_eq_natDegree hm.1.ne_zero] at *; exact_mod_cast he.le)
+  apply Polynomial.eq_of_monic_of_dvd_of_natDegree_le hm.1 hp.1 hd
+  rw [Polynomial.degree_eq_natDegree hp.1.ne_zero,
+      Polynomial.degree_eq_natDegree hm.1.ne_zero] at he
+  exact_mod_cast he.le
 
 end LeastDegree039
 
@@ -6074,5 +6075,77 @@ end Quadratic040
 #print axioms complex_jordan_matrix_exists
 #print axioms quadratic_form_matrix
 
-#eval IO.println "END LIN2-040"
+
+-- The finite geometric series used in the proofs of lectures 8 and 9.
+section FiniteSeries041
+variable {R : Type*} [Ring R]
+
+theorem geometric_sum_right_telescope (N : R) (n : ℕ) :
+    (∑ j ∈ Finset.range n,N^j)*(1-N)=1-N^n := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [Finset.sum_range_succ,add_mul,ih,pow_succ]
+    noncomm_ring
+
+theorem geometric_sum_left_telescope (N : R) (n : ℕ) :
+    (1-N)*(∑ j ∈ Finset.range n,N^j)=1-N^n := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [Finset.sum_range_succ,mul_add,ih,pow_succ']
+    noncomm_ring
+
+theorem one_sub_nilpotent_explicit_inverse (N : R) (n : ℕ) (h : N^n=0) :
+    (∑ j ∈ Finset.range n,N^j)*(1-N)=1 ∧
+      (1-N)*(∑ j ∈ Finset.range n,N^j)=1 := by
+  rw [geometric_sum_right_telescope,geometric_sum_left_telescope,h,sub_zero]
+  exact ⟨rfl,rfl⟩
+
+-- Coefficient telescoping in the printed Cayley--Hamilton proof.
+theorem cayley_hamilton_coefficient_telescope (A : R) (B : ℕ → R) (n : ℕ) :
+    (∑ j ∈ Finset.range n,A^j*(B j-A*B (j+1)))=B 0-A^n*B n := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [Finset.sum_range_succ,ih,pow_succ]
+    noncomm_ring
+
+end FiniteSeries041
+
+section ShiftInverse041
+variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
+
+theorem nilpotent_scalar_shift_inverse (N : Module.End K V) (c : K)
+    (hc : c≠0) (s : ℕ) (hN : N^s=0) :
+    let A := c • (1 : Module.End K V)+N
+    let Q := c⁻¹ • (∑ j ∈ Finset.range s,(-c⁻¹ • N)^j)
+    A*Q=1 ∧ Q*A=1 := by
+  let M : Module.End K V := -c⁻¹ • N
+  have hM : M^s=0 := by
+    dsimp [M]
+    rw [smul_pow,hN,smul_zero]
+  have hA : c • (1 : Module.End K V)+N=c • (1-M) := by
+    dsimp [M]
+    rw [smul_sub,smul_smul, mul_neg, mul_inv_cancel₀ hc, neg_one_smul,sub_neg_eq_add]
+  let S : Module.End K V := ∑ j ∈ Finset.range s,M^j
+  have he := one_sub_nilpotent_explicit_inverse M s hM
+  change (c • (1 : Module.End K V)+N)*(c⁻¹ • S)=1 ∧
+    (c⁻¹ • S)*(c • (1 : Module.End K V)+N)=1
+  rw [hA]
+  constructor
+  · rw [smul_mul_assoc,mul_smul_comm,smul_smul,mul_inv_cancel₀ hc,one_smul]
+    exact he.2
+  · rw [smul_mul_assoc,mul_smul_comm,smul_smul,inv_mul_cancel₀ hc,one_smul]
+    exact he.1
+
+end ShiftInverse041
+
+#print axioms geometric_sum_right_telescope
+#print axioms geometric_sum_left_telescope
+#print axioms one_sub_nilpotent_explicit_inverse
+#print axioms cayley_hamilton_coefficient_telescope
+#print axioms nilpotent_scalar_shift_inverse
+
+#eval IO.println "END LIN2-041"
 end Tokuron.LIN2
