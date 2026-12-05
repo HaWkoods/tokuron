@@ -162,3 +162,10 @@
 - LIN2-012 commit `043d09f396c9adfe48dd722373e6a32cdbae58f5`、blob `497bd88496a95b7f47c3359fc6e872b22461df17`。167検査を維持、7件追加、174検査。未実行。letI を let に変更し、不要 simp 引数2件を削除。
 - 項目52,54：normal_orthogonal_eigenspaces、normal_orthogonal_complement_invariant、complex_normal_eigenspaces_span、complex_normal_eigenbasis_exists、orthonormal_eigenbasis_adjoint、orthonormal_eigenbasis_implies_normal、complex_normal_spectral_full を追加。固有空間の直交補空間を制限し、代数的閉体上の固有値存在から矛盾を導き、直和に従属する正規直交基底を構成する。逆方向も定理文として証明候補を追加。Mathlib Spectrum.lean の構成を参考にした旨をコードに明記。実行未確認。
 - Jordan 標準形、Eckart–Young、スペクトル射影の具体表示等の未証明部分を維持。全63項目への完全対応、原稿内の証明・依存関係の監査は未完。日本語原稿・公開PDFは未変更。
+
+## LIN2-013 修正
+
+- [LIN2-012 実行記録](../results/LIN2-012.json)：174対象、172公理報告、167標準公理のみ、5 sorryAx、2報告なし、18エラー、0警告、終了コード1。既存167件は正常。追加7件は名前空間の不一致と存在しない補題の影響により未成功。
+- LIN2-013 commit `df59f67465f087bba21cc2ac4070eb7caace029c`、blob `34b4d0094e3d2eb68b0138ac8a7992b0afba753e`。174検査を順序も含め保持。未実行。
+- 項目52,54：Module.End.eigenspace の完全修飾名を使用し、直交補空間の不変性は Submodule.mem_iInf を介して証明。随伴の固有基底に対する作用は正規直交基底の座標写像の単射性と内積表示を利用する。定理文の数学的内容は変更しない。追加の定理はなし。
+- Jordan 標準形、Eckart–Young、スペクトル射影の具体表示等の未証明部分を維持。全63項目への完全対応、原稿内の証明・依存関係の監査は未完。日本語原稿・公開PDFは未変更。
