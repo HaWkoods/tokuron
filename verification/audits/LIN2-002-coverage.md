@@ -109,3 +109,11 @@
 ### 状態の区別
 
 `Pending` は定理文を表す Prop の定義であり、仮定として他の定理を証明するものでも、証明済みの theorem でもない。既存の `#print axioms` はすべて維持。追加の21件は実行ログで確認が必要。35個の Pending 目標のうち LeastSquaresMinNormGoal は証明候補あり、残りは未証明。全63項目の完全証明を達成したとはしない。原稿の厳密な逐条対応（特に双対の自然同型、Rieszの共役線形性、Gram行列・スペクトル射影・SVDの行列表示等）もなお未完。既存のGoogle Drive参照記録は LIN2-001-plan.md に保持。原稿・公開PDFは未変更。
+
+## LIN2-006 修正・証明補完
+
+- [LIN2-005 実行記録](../results/LIN2-005.json)：143公理報告、140標準公理のみ、3 sorryAx、6エラー、6警告、終了コード1。既存122件は正常。36件の #check 出力はあるが TriangularBasisGoal の構文エラーを含む。
+- LIN2-006 commit `828fb69d455c9d99d1fac63f607480a87dd06d6a`、blob `8335fb377792b0eb43950650ba5870dcde5cb792`。全143検査の順序を維持し7宣言追加、計150検査。36の命題型検査を維持。未実行。
+- 射影の基底展開では部分空間からの持ち上げと係数の置換を分離。SVDの左基底拡張で部分集合の所属を数値不等式として明示。正行列の平方根では ComplexOrder スコープと非負性の同値を明示。不等号の構文、報告された不要 simp 引数と非推奨記法を修正。
+- 項目15,16: invariant_polynomial_full, minimal_polynomial_unique を追加。項目53: selfadjoint_spectral_equivalence を追加。項目62: frobenius_adjoint_sum, frobenius_basis_independent, frobenius_singular_values, frobenius_full を追加。最後の2件は svd_full_basis に依存するのでその成功が必要。
+- 005で least_squares_unique_minimum_norm は正常。006の追加候補は未実行。Frobeniusノルム公理、一般の複素正規作用素のスペクトル定理、Jordan標準形、極分解、Eckart–Youngなどは引き続き証明未完。Pending の型出力は証明と区別する。原稿・公開PDFは変更しない。
