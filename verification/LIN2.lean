@@ -5,7 +5,7 @@ open scoped BigOperators InnerProductSpace
 
 namespace Tokuron.LIN2
 
--- LIN2-026. Work in progress. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
+-- LIN2-027. Work in progress. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
 -- Library results are not a verification of the printed proofs.
 -- Mathlib's inner product is linear in the second slot; the lecture
 -- uses the reversed convention.
@@ -2910,10 +2910,12 @@ theorem jordan_nilpotent_kernel_dimension (N : Module.End K V)
     Module.finrank K (LinearMap.ker (N^k)) = ∑ i : Fin J.r, min k (J.s i) := by
   classical
   rw [jordan_nilpotent_kernel_span N J ha k]
-  have hli := J.b.linearIndependent.comp _ (jordan_kernel_embedding_injective J.s k)
-  rw [finrank_span_eq_card hli]
-  change Fintype.card (Σ i : Fin J.r, Fin (min k (J.s i))) = _
-  simp [Fintype.card_sigma]
+  have hli : LinearIndependent K (fun z : jordanKernelIndex J.s k =>
+      J.b (jordanKernelEmbedding J.s k z)) :=
+    J.b.linearIndependent.comp _ (jordan_kernel_embedding_injective J.s k)
+  calc
+    _ = Fintype.card (jordanKernelIndex J.s k) := finrank_span_eq_card hli
+    _ = _ := by simp [jordanKernelIndex,Fintype.card_sigma]
 
 theorem jordan_nilpotent_block_count_unique (N : Module.End K V)
     (J J' : Pending.JordanData N) (ha : ∀ i, J.a i = 0)
@@ -3644,14 +3646,20 @@ theorem jordan_coord_shift (T : Module.End K V) (J : Pending.JordanData T)
               · intro he
                 have hv := congrArg (fun z : Σ i : Fin J.r, Fin (J.s i) => z.2.val) he
                 change j.val=m.val-1 at hv
-                have hm' : (⟨j.val+1,h⟩ : Fin (J.s i)) = m := Fin.ext (by omega)
+                have hm' : (⟨j.val+1,h⟩ : Fin (J.s i)) = m := by
+                  apply Fin.ext
+                  change j.val+1=m.val
+                  omega
                 rw [hm']
               · intro he
                 have hv := congrArg (fun z : Σ i : Fin J.r, Fin (J.s i) => z.2.val) he
                 change j.val+1=m.val at hv
                 have hj' : j = (⟨m.val-1,
                     lt_of_le_of_lt (Nat.sub_le _ _) m.isLt⟩ : Fin (J.s i)) :=
-                  Fin.ext (by omega)
+                  by
+                    apply Fin.ext
+                    change j.val=m.val-1
+                    omega
                 rw [hj']
             rw [if_congr he rfl rfl]
           · rw [dif_neg h, LinearMap.zero_apply, dual_coordinate_delta]
@@ -3818,14 +3826,19 @@ theorem jordan_general_kernel_span (T : Module.End K V) (J : Pending.JordanData 
     rintro _ ⟨⟨i,j⟩,rfl⟩
     have hj := j.isLt
     by_cases ha : J.a i=a
-    · have hk : j.val<k := by
-        rw [jordanGeneralLength,if_pos ha] at hj
-        exact hj.trans_le (min_le_left _ _)
+    · have hlen : jordanGeneralLength T J a k i = min k (J.s i) := by
+        simp [jordanGeneralLength,ha]
+      have hk : j.val<k := by
+        calc
+          j.val < jordanGeneralLength T J a k i := j.isLt
+          _ = min k (J.s i) := hlen
+          _ ≤ k := min_le_left _ _
       change ((T-a • (1 : Module.End K V))^k)
         (J.b ⟨i,⟨j.val,j.isLt.trans_le (jordan_general_length_le T J a k i)⟩⟩)=0
-      rw [← ha]
-      apply (jordan_shift_power_kills_iff T J i _ k).mpr
-      exact hk
+      have hA : T-a • (1 : Module.End K V) = T-J.a i • (1 : Module.End K V) := by
+        rw [ha]
+      rw [hA]
+      exact (jordan_shift_power_kills_iff T J i _ k).mpr hk
     · simp [jordanGeneralLength,ha] at hj
 
 theorem jordan_general_kernel_dimension (T : Module.End K V) (J : Pending.JordanData T)
@@ -3834,10 +3847,13 @@ theorem jordan_general_kernel_dimension (T : Module.End K V) (J : Pending.Jordan
       ∑ i : Fin J.r, if J.a i=a then min k (J.s i) else 0 := by
   classical
   rw [jordan_general_kernel_span T J a k]
-  have hli := J.b.linearIndependent.comp _ (jordan_general_embedding_injective T J a k)
-  rw [finrank_span_eq_card hli]
-  change Fintype.card (Σ i : Fin J.r, Fin (jordanGeneralLength T J a k i)) = _
-  simp [Fintype.card_sigma,jordanGeneralLength]
+  have hli : LinearIndependent K (fun z : Σ i : Fin J.r, Fin (jordanGeneralLength T J a k i) =>
+      J.b (jordanGeneralEmbedding T J a k z)) :=
+    J.b.linearIndependent.comp _ (jordan_general_embedding_injective T J a k)
+  calc
+    _ = Fintype.card (Σ i : Fin J.r, Fin (jordanGeneralLength T J a k i)) :=
+      finrank_span_eq_card hli
+    _ = _ := by simp [Fintype.card_sigma,jordanGeneralLength]
 
 -- The nullity differences identify the multiplicity of each pair (eigenvalue,length).
 theorem jordan_block_multiplicity_unique (T : Module.End K V)
@@ -3898,8 +3914,9 @@ theorem jordan_block_permutation (T : Module.End K V) (J J' : Pending.JordanData
   let f : Fin J.r → K × ℕ := fun i => (J.a i,J.s i)
   let g : Fin J'.r → K × ℕ := fun i => (J'.a i,J'.s i)
   have hc (p : K × ℕ) : Fintype.card {i // f i=p} = Fintype.card {i // g i=p} := by
+    rcases p with ⟨a,k⟩
     rw [Fintype.card_subtype, Fintype.card_subtype]
-    have he := jordan_block_multiplicity_unique T J J' p.1 p.2
+    have he := jordan_block_multiplicity_unique T J J' a k
     simpa [f,g,Finset.sum_ite,Finset.sum_const,Prod.mk.injEq] using he
   let E (p : K × ℕ) : {i // f i=p} ≃ {i // g i=p} :=
     Fintype.equivOfCardEq (hc p)
@@ -4286,5 +4303,5 @@ end Inner025
 #print axioms cauchy_schwarz_equality_full
 #print axioms unitary_basis_full
 
-#eval IO.println "END LIN2-026"
+#eval IO.println "END LIN2-027"
 end Tokuron.LIN2
