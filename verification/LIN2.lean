@@ -5,7 +5,7 @@ open scoped BigOperators InnerProductSpace
 
 namespace Tokuron.LIN2
 
--- LIN2-035. Work in progress. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
+-- LIN2-036. Work in progress. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
 -- Library results are not a verification of the printed proofs.
 -- Mathlib's inner product is linear in the second slot; the lecture
 -- uses the reversed convention.
@@ -5393,5 +5393,222 @@ end InnerBridges035
 #print axioms eckart_young_exists
 #print axioms orthogonal_spectral_polynomial_full
 
-#eval IO.println "END LIN2-035"
+
+-- Lecture 6: the printed induction through a one-dimensional
+-- invariant subspace and its quotient, independently of Jordan theory.
+section QuotientFlag036
+variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
+    [FiniteDimensional K V]
+
+theorem quotient_preimage_finrank (U : Submodule K V) (P : Submodule K (V ⧸ U)) :
+    Module.finrank K (P.comap U.mkQ)=Module.finrank K U+Module.finrank K P := by
+  let S := P.comap U.mkQ
+  let f : S →ₗ[K] P := (U.mkQ.comp S.subtype).codRestrict P (fun x => x.property)
+  have hsurj : Function.Surjective f := by
+    intro y
+    obtain ⟨x,hx⟩ := U.mkQ_surjective (y : V ⧸ U)
+    have hxS : x ∈ S := by
+      change U.mkQ x ∈ P
+      rw [hx]
+      exact y.property
+    refine ⟨⟨x,hxS⟩,?_⟩
+    apply Subtype.ext
+    exact hx
+  have hker : f.ker.map S.subtype=U := by
+    ext x
+    constructor
+    · rintro ⟨y,hy,rfl⟩
+      have hf : f y=0 := hy
+      have he : U.mkQ (y : V)=0 :=
+        congrArg (fun z : P => (z : V ⧸ U)) hf
+      rw [← U.ker_mkQ]
+      exact he
+    · intro hx
+      have he : U.mkQ x=0 := by
+        rw [← U.ker_mkQ] at hx
+        exact hx
+      have hxS : x ∈ S := by
+        change U.mkQ x ∈ P
+        rw [he]
+        exact P.zero_mem
+      refine ⟨⟨x,hxS⟩,?_,rfl⟩
+      change f ⟨x,hxS⟩=0
+      apply Subtype.ext
+      exact he
+  have hdim := f.finrank_range_add_finrank_ker
+  rw [LinearMap.range_eq_top.mpr hsurj,finrank_top] at hdim
+  have hkerdim : Module.finrank K f.ker=Module.finrank K U := by
+    rw [← hker,Submodule.finrank_map_subtype_eq]
+  rw [hkerdim] at hdim
+  change Module.finrank K S=Module.finrank K U+Module.finrank K P
+  omega
+
+end QuotientFlag036
+
+universe u
+
+theorem complex_flag_by_quotient_induction (n : ℕ) :
+    ∀ (V : Type u) [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V],
+      Module.finrank ℂ V=n → ∀ T : Module.End ℂ V, Pending.InvariantFlagGoal T := by
+  classical
+  induction n with
+  | zero =>
+    intro V _ _ _ hd T
+    refine ⟨fun _ => ⊥,fun _ _ _ => le_rfl,?_⟩
+    intro j
+    have hj : j.val=0 := by
+      have h := j.isLt
+      omega
+    refine ⟨by simp [hj],?_⟩
+    intro x hx
+    have hx0 : x=0 := hx
+    simp [hx0]
+  | succ n ih =>
+    intro V _ _ _ hd T
+    letI : Nontrivial V := Module.finrank_pos_iff.mp (by omega)
+    obtain ⟨a,ha⟩ := T.exists_eigenvalue
+    obtain ⟨v,hv,hv0⟩ := ha.exists_hasEigenvector
+    have he := Module.End.mem_eigenspace_iff.mp hv
+    let U : Submodule ℂ V := Submodule.span ℂ {v}
+    have hU : U≤U.comap T := by
+      apply Submodule.span_le.mpr
+      intro x hx
+      have hxv : x=v := Set.mem_singleton_iff.mp hx
+      subst x
+      change T v∈U
+      rw [he]
+      exact U.smul_mem a (Submodule.subset_span (Set.mem_singleton v))
+    let Tq : Module.End ℂ (V ⧸ U) := U.mapQ U T hU
+    have hUdim : Module.finrank ℂ U=1 := finrank_span_singleton hv0
+    have hQ : Module.finrank ℂ (V ⧸ U)=n := by
+      have hh := U.finrank_quotient_add_finrank
+      omega
+    obtain ⟨P,hP,hPd⟩ := ih (V ⧸ U) hQ Tq
+    let idx (j : Fin (Module.finrank ℂ V+1)) :
+        Fin (Module.finrank ℂ (V ⧸ U)+1) :=
+      ⟨j.val-1,by have hj:=j.isLt; omega⟩
+    let F : Fin (Module.finrank ℂ V+1) → Submodule ℂ V :=
+      fun j => if j.val=0 then ⊥ else (P (idx j)).comap U.mkQ
+    refine ⟨F,?_,?_⟩
+    · intro i j hij
+      by_cases hi : i.val=0
+      · simp [F,hi]
+      · have hj : j.val≠0 := by
+          change i.val≤j.val at hij
+          omega
+        simp only [F,if_neg hi,if_neg hj]
+        apply Submodule.comap_mono
+        apply hP
+        change i.val-1≤j.val-1
+        exact Nat.sub_le_sub_right hij _
+    · intro j
+      by_cases hj : j.val=0
+      · simp only [F,if_pos hj]
+        refine ⟨by simp [hj],?_⟩
+        intro x hx
+        have hx0 : x=0 := hx
+        simp [hx0]
+      · simp only [F,if_neg hj]
+        refine ⟨?_,?_⟩
+        · rw [quotient_preimage_finrank,hUdim,(hPd (idx j)).1]
+          change 1+(j.val-1)=j.val
+          omega
+        · intro x hx
+          change U.mkQ (T x) ∈ P (idx j)
+          exact (hPd (idx j)).2 (U.mkQ x) hx
+
+theorem complex_triangularization_printed_proof {V : Type*}
+    [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V] (T : Module.End ℂ V) :
+    Pending.TriangularBasisGoal T :=
+  flag_gives_triangular_basis T
+    (complex_flag_by_quotient_induction (Module.finrank ℂ V) V rfl T)
+
+section SVDWitness036
+variable {𝕜 E F : Type*} [RCLike 𝕜]
+  [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E]
+  [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 F]
+
+theorem svd_with_gram_basis (T : E →ₗ[𝕜] F) :
+    ∃ v : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E,
+      ∃ u : OrthonormalBasis (Fin (Module.finrank 𝕜 F)) 𝕜 F,
+        (∀ i, T.adjoint (T (v i)) = (((T.singularValues i)^2 : ℝ) : 𝕜) • v i) ∧
+        (∀ i j, (i : Fin (Module.finrank 𝕜 E)).val=(j : Fin (Module.finrank 𝕜 F)).val →
+          i.val<Module.finrank 𝕜 T.range → T (v i)=(T.singularValues i : 𝕜) • u j) ∧
+        (∀ i, Module.finrank 𝕜 T.range≤(i : Fin (Module.finrank 𝕜 E)).val → T (v i)=0) := by
+  classical
+  obtain ⟨v,hv⟩ := svd_right_basis T
+  let r := Module.finrank 𝕜 T.range
+  let n := Module.finrank 𝕜 E
+  let m := Module.finrank 𝕜 F
+  have hrn : r ≤ n := by
+    by_contra! hh
+    have hp := T.singularValues_pos_iff_lt_finrank_range.mpr hh
+    rw [T.singularValues_of_finrank_le (le_refl n)] at hp
+    exact (lt_irrefl 0) hp
+  let S : Set (Fin m) := {j | j.val < r}
+  let w : Fin m → F := fun j => if hj : j.val < r then
+    (↑(T.singularValues j) : 𝕜)⁻¹ • T (v ⟨j.val,hj.trans_le hrn⟩) else 0
+  have hw : Orthonormal 𝕜 (S.domRestrict w) := by
+    let e : S → {i : Fin n // i.val < r} := fun j =>
+      ⟨⟨j.val.val,j.property.trans_le hrn⟩,j.property⟩
+    have he : Function.Injective e := by
+      intro a b hab
+      apply Subtype.ext
+      apply Fin.ext
+      exact congrArg (fun z : {i : Fin n // i.val < r} => z.val.val) hab
+    have h := (svd_left_orthonormal_family T v hv).comp e he
+    convert h using 1
+    funext j
+    have hj : j.val.val < r := j.property
+    simp [w,e,Set.domRestrict,hj]
+  obtain ⟨u,hu⟩ := hw.exists_orthonormalBasis_extension_of_card_eq
+    (by simp [m])
+  refine ⟨v,u,hv,?_,?_⟩
+  · intro i j hij hi
+    have hj : j.val < r := by omega
+    rw [hu j hj]
+    simp only [w,dite_eq_left hj,← hij]
+    have hs : (T.singularValues i : 𝕜) ≠ 0 := by
+      exact_mod_cast (ne_of_gt (T.singularValues_pos_iff_lt_finrank_range.mpr hi))
+    rw [smul_smul,mul_inv_cancel₀ hs,one_smul]
+  · intro i hi
+    apply singular_right_zero T
+    rw [hv i,T.singularValues_eq_zero_iff_le_finrank_range.mpr hi]
+    simp
+
+theorem eckart_young_in_singular_bases (T : E →ₗ[𝕜] F) (k : ℕ) :
+    ∃ (v : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E)
+      (u : OrthonormalBasis (Fin (Module.finrank 𝕜 F)) 𝕜 F),
+      (∀ i j, (i : Fin (Module.finrank 𝕜 E)).val=(j : Fin (Module.finrank 𝕜 F)).val →
+        i.val<Module.finrank 𝕜 T.range → T (v i)=(T.singularValues i : 𝕜) • u j) ∧
+      (∀ i, Module.finrank 𝕜 T.range≤(i : Fin (Module.finrank 𝕜 E)).val → T (v i)=0) ∧
+      (∀ hr : Module.finrank 𝕜 T.range≤Module.finrank 𝕜 F, ∀ x,
+        truncateOperator T v k x=∑ i : Fin (Module.finrank 𝕜 E),
+          if h : i.val<k ∧ i.val<Module.finrank 𝕜 T.range then
+            ((T.singularValues i : 𝕜)*inner 𝕜 (v i) x) • u ⟨i.val,h.2.trans_le hr⟩
+          else 0) ∧
+      Pending.EckartYoungGoal T v k := by
+  classical
+  obtain ⟨v,u,hg,hv,hz⟩ := svd_with_gram_basis T
+  refine ⟨v,u,hv,hz,?_,eckart_young_full T v k⟩
+  intro hr x
+  rw [truncate_formula]
+  apply Finset.sum_congr rfl
+  intro i _
+  by_cases hi : i.val<k
+  · by_cases hj : i.val<Module.finrank 𝕜 T.range
+    · simp only [if_pos hi,dif_pos ⟨hi,hj⟩]
+      rw [hv i ⟨i.val,hj.trans_le hr⟩ rfl hj,smul_smul,mul_comm]
+    · simp [hi,hj,hz i (Nat.le_of_not_gt hj)]
+  · simp [hi]
+
+end SVDWitness036
+
+#print axioms quotient_preimage_finrank
+#print axioms complex_flag_by_quotient_induction
+#print axioms complex_triangularization_printed_proof
+#print axioms svd_with_gram_basis
+#print axioms eckart_young_in_singular_bases
+
+#eval IO.println "END LIN2-036"
 end Tokuron.LIN2
