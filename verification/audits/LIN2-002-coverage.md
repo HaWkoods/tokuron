@@ -132,3 +132,11 @@
 - 特異値を含む有限和の添字 Fin (finrank 𝕜 E) を明示し、RCLike.ofReal_pow、ofReal_mul によるスカラー変換を明示。haveI に関する警告を修正。派生する未実行 tactic 警告の解消は次回ログで確認する。
 - 項目55: symmetric_quadratic_form, positive_eigenvalues_equivalence（正作用素・正定値の固有値判定）。項目59: polar_unitary_full（全空間で等長であることを仮定したユニタリ性。極分解の存在・一意性の証明ではない）。追加証明は未実行。
 - Jordan 標準形、複素正規作用素一般のスペクトル定理、極分解、Eckart–Young 等は未完。正行列の平方根の成功と作用素版への橋渡しも区別する。原稿・公開PDFは未変更。
+
+## LIN2-009 修正と極分解の補完
+
+- [LIN2-008 実行記録](../results/LIN2-008.json)：157公理報告、153標準公理のみ、4 sorryAx、2エラー、0警告、終了コード1。polar_unitary_full は正常。失敗は singular_weighted_norm、symmetric_quadratic_form とそれぞれの従属宣言。
+- LIN2-009 commit `61f0551ac21bdfcc3749a2617c13d5e3380f6b6d`、blob `cdfd9f7dc6f3868f6e74886ae49a2d9ad706f972`。既存157検査の順序を維持し3宣言追加、計160。未実行。
+- RCLike.star_def と ofReal_pow / re_ofReal_pow を明示し、2箇所の共役・埋め込みの rewrite 失敗を修正。
+- 項目59: polar_square_kernel, polar_square_norm, polar_decomposition_given_root。正平方根 S が与えられた場合の核・ノルム一致、商空間の同型と直交射影を利用した部分等長写像の構成・一意性の証明候補。作用素版の正平方根の存在・一意性は別途必要で、今回の命題はその存在を仮定している。新規証明は未実行。
+- Jordan 標準形、複素正規作用素一般のスペクトル定理、作用素版正平方根、Eckart–Young 等の未完を維持。原稿の証明・依存関係の監査未完。原稿・公開PDFは未変更。
