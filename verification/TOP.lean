@@ -1831,7 +1831,9 @@ theorem w5_7b : @Continuous ℝ ℝ ⊥ inferInstance id ∧
     ¬ @Continuous ℝ ℝ inferInstance ⊥ id := by
   refine ⟨continuous_def.mpr (fun _ _ => trivial), ?_⟩
   intro hc
-  have ho : IsOpen ({0} : Set ℝ) := (@continuous_def ℝ ℝ _ ⊥ id).mp hc _ (by trivial)
+  have ho : IsOpen ({0} : Set ℝ) := by
+    have hd : (⊥ : TopologicalSpace ℝ).IsOpen ({0} : Set ℝ) := by trivial
+    exact hc _ hd
   obtain ⟨r,hr,hs⟩ := Metric.isOpen_iff.mp ho 0 (by simp)
   have hm : r/2 ∈ Metric.ball (0 : ℝ) r := by
     change dist (r/2) 0 < r
@@ -2074,7 +2076,7 @@ theorem e5_8 {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 theorem q14_11 : ¬ Nonempty (ℝ ≃ₜ (Fin 2 → ℝ)) := by
   rintro ⟨e⟩
   have hr : 1 < Module.rank ℝ (Fin 2 → ℝ) := by
-    rw [Module.rank_fun']
+    rw [rank_fun']
     norm_num
   have hc := (isConnected_compl_singleton_of_one_lt_rank hr (e 0)).isPreconnected
   have hi := hc.image e.symm e.symm.continuous.continuousOn
@@ -2119,11 +2121,9 @@ section LastExamples
 theorem e8_5 {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] (U W : Submodule ℝ E) (h : IsCompl U W) :
     Nonempty ((E ⧸ U) ≃ₜ W) := by
-  letI : IsClosed (U : Set E) := U.isClosed_of_finiteDimensional
-  let L := U.quotientEquivOfIsCompl W h
-  have hL : Continuous L := L.toLinearMap.continuous_of_finiteDimensional
-  have hS : Continuous L.symm := L.symm.toLinearMap.continuous_of_finiteDimensional
-  exact ⟨{ toEquiv := L.toEquiv, continuous_toFun := hL, continuous_invFun := hS }⟩
+  have ht : IsTopCompl U W := h.isTopCompl_iff.mpr
+    (U.projection W h).continuous_of_finiteDimensional
+  exact ⟨(U.quotientEquivOfIsTopCompl W ht).toHomeomorph⟩
 
 -- TOP-E-9.7: cocountable topology, given explicitly on the original type.
 def cocountableTopology (X : Type*) : TopologicalSpace X where
@@ -2620,7 +2620,7 @@ theorem d10_1c : T2Space X ↔
     letI := h
     exact t2_separation hxy
   · intro h
-    exact ⟨h⟩
+    exact ⟨fun {x y} hxy => h x y hxy⟩
 
 -- TOP-P-10.5: include the T1 convention explicitly.
 theorem p10_5d [T1Space X] : d10_4Regular (X := X) ↔
