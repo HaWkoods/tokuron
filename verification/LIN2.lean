@@ -5,7 +5,7 @@ open scoped BigOperators InnerProductSpace
 
 namespace Tokuron.LIN2
 
--- LIN2-044. Work in progress. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
+-- LIN2-045. Work in progress. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
 -- Library results are not a verification of the printed proofs.
 -- Mathlib's inner product is linear in the second slot; the lecture
 -- uses the reversed convention.
@@ -6474,5 +6474,183 @@ theorem complex_monic_factorization_by_induction (p : ℂ[X]) (hp : p.Monic) :
 
 #print axioms complex_monic_factorization_by_induction
 
-#eval IO.println "END LIN2-044"
+
+-- Lecture 13: restriction to an invariant orthogonal complement.
+section SpectralInduction045
+variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E]
+
+theorem normal_restriction_adjoint (T : E →ₗ[𝕜] E) (W : Submodule 𝕜 E)
+    (hT : ∀ x ∈ W,T x ∈ W) (hA : ∀ x ∈ W,T.adjoint x ∈ W) :
+    (T.restrict hT).adjoint=T.adjoint.restrict hA := by
+  symm
+  apply (adjoint_unique (T.restrict hT) (T.adjoint.restrict hA)).mpr
+  intro y x
+  change inner 𝕜 (T.adjoint (y : E)) (x : E)=inner 𝕜 (y : E) (T (x : E))
+  exact (adjoint_unique T T.adjoint).mp rfl y x
+
+theorem normal_restriction (T : E →ₗ[𝕜] E) (W : Submodule 𝕜 E)
+    (h : IsStarNormal T) (hT : ∀ x ∈ W,T x ∈ W)
+    (hA : ∀ x ∈ W,T.adjoint x ∈ W) :
+    IsStarNormal (T.restrict hT) := by
+  constructor
+  change (T.restrict hT).adjoint.comp (T.restrict hT)=
+    (T.restrict hT).comp (T.restrict hT).adjoint
+  rw [normal_restriction_adjoint T W hT hA]
+  ext x
+  apply Subtype.ext
+  change T.adjoint (T (x : E))=T (T.adjoint (x : E))
+  exact LinearMap.congr_fun h.star_comm_self x
+
+theorem normal_orthogonal_complement_adjoint_invariant (T : E →ₗ[𝕜] E)
+    (h : IsStarNormal T) (a : 𝕜) (x : E)
+    (hx : x ∈ (T.eigenspace a)ᗮ) : T.adjoint x ∈ (T.eigenspace a)ᗮ := by
+  intro y hy
+  have he : T y=a • y := mem_eigenspace_iff.mp hy
+  rw [← adjoint_relation T y x,he,inner_smul_left,hx y hy,mul_zero]
+
+theorem eigenspaces_span_lift_from_complement (T : E →ₗ[𝕜] E)
+    (a : 𝕜) (hW : ∀ x ∈ (T.eigenspace a)ᗮ,T x ∈ (T.eigenspace a)ᗮ)
+    (hs : (⨆ b : 𝕜,(T.restrict hW).eigenspace b)=⊤) :
+    (⨆ b : 𝕜,T.eigenspace b)=⊤ := by
+  let U := T.eigenspace a
+  let W := Uᗮ
+  let L := ⨆ b : 𝕜,T.eigenspace b
+  have hU : U≤L := le_iSup _ a
+  have hW' : W≤L := by
+    have hsub : (⨆ b : 𝕜,(T.restrict hW).eigenspace b)≤L.comap W.subtype := by
+      apply iSup_le
+      intro b x hx
+      change (x : E)∈L
+      apply le_iSup (fun b => T.eigenspace b) b
+      apply mem_eigenspace_iff.mpr
+      exact congrArg Subtype.val (mem_eigenspace_iff.mp hx)
+    rw [hs] at hsub
+    intro x hx
+    exact hsub (show (⟨x,hx⟩ : W)∈(⊤ : Submodule 𝕜 W) from Submodule.mem_top)
+  apply top_unique
+  rw [← (orthogonal_decomposition U).sup_eq_top]
+  exact sup_le hU hW'
+
+theorem eigenspace_complement_finrank_lt (T : E →ₗ[𝕜] E)
+    (a : 𝕜) (ha : T.HasEigenvalue a) :
+    Module.finrank 𝕜 (T.eigenspace a)ᗮ < Module.finrank 𝕜 E := by
+  have hne : T.eigenspace a≠⊥ := hasEigenvalue_iff.mp ha
+  have hp : 0<Module.finrank 𝕜 (T.eigenspace a) := by
+    by_contra! hz
+    exact hne (Submodule.finrank_eq_zero.mp (Nat.eq_zero_of_le_zero hz))
+  have hd := (T.eigenspace a).finrank_add_finrank_orthogonal
+  omega
+
+end SpectralInduction045
+
+-- Induction is parameterized by the eigenvalue existence result and by
+-- whether self-adjointness must be preserved (the real case).
+universe u v
+theorem normal_span_by_dimension_induction {𝕜 : Type u} [RCLike 𝕜]
+    (symmetric : Bool)
+    (hex : ∀ (H : Type v) [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]
+      [FiniteDimensional 𝕜 H] [Nontrivial H] (T : H →ₗ[𝕜] H),
+      IsStarNormal T → (symmetric=true → T.IsSymmetric) → ∃ a : 𝕜,T.HasEigenvalue a)
+    (n : ℕ) :
+    ∀ (H : Type v) [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]
+      [FiniteDimensional 𝕜 H] (T : H →ₗ[𝕜] H),
+      Module.finrank 𝕜 H=n → IsStarNormal T →
+      (symmetric=true → T.IsSymmetric) → (⨆ a : 𝕜,T.eigenspace a)=⊤ := by
+  classical
+  induction n using Nat.strong_induction_on with
+  | ind n ih =>
+    intro H _ _ _ T hn hT hS
+    by_cases hz : n=0
+    · have hzero : Module.finrank 𝕜 H=0 := hn.trans hz
+      letI : Subsingleton H := by
+        by_contra! h
+        haveI : Nontrivial H := not_subsingleton_iff_nontrivial.mp h
+        have hp : 0<Module.finrank 𝕜 H := Module.finrank_pos
+        omega
+      exact Subsingleton.elim _ _
+    · letI : Nontrivial H := Module.finrank_pos_iff.mp (by omega)
+      obtain ⟨a,ha⟩ := hex H T hT hS
+      let W := (T.eigenspace a)ᗮ
+      have hw : ∀ x ∈ W,T x∈W := fun x hx =>
+        normal_orthogonal_complement_invariant T hT a x hx
+      have hwa : ∀ x ∈ W,T.adjoint x∈W := fun x hx =>
+        normal_orthogonal_complement_adjoint_invariant T hT a x hx
+      have hdim : Module.finrank 𝕜 W<n := by
+        rw [← hn]
+        exact eigenspace_complement_finrank_lt T a ha
+      have hnorm := normal_restriction T W hT hw hwa
+      have hsym : symmetric=true → (T.restrict hw).IsSymmetric := by
+        intro h
+        exact (hS h).restrict_invariant hw
+      have hspan := ih (Module.finrank 𝕜 W) hdim W (T.restrict hw) rfl hnorm hsym
+      exact eigenspaces_span_lift_from_complement T a hw hspan
+
+section SpectralAssembly045
+variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E]
+
+theorem normal_spanning_eigenspaces_basis (T : E →ₗ[𝕜] E)
+    (h : IsStarNormal T) (hs : (⨆ a : 𝕜,T.eigenspace a)=⊤) :
+    Pending.OrthogonalEigenbasis T := by
+  classical
+  have hf : OrthogonalFamily 𝕜 (fun a : Eigenvalues T => T.eigenspace a)
+      (fun a => (T.eigenspace a).subtypeₗᵢ) :=
+    (normal_orthogonal_eigenspaces T h).comp Subtype.coe_injective
+  have hb : (⨆ a : Eigenvalues T,T.eigenspace a)ᗮ=⊥ := by
+    change (⨆ a : {a : 𝕜 // T.eigenspace a≠⊥},T.eigenspace a)ᗮ=⊥
+    rw [iSup_ne_bot_subtype,hs,Submodule.top_orthogonal_eq_bot]
+  have hi : DirectSum.IsInternal (fun a : Eigenvalues T => T.eigenspace a) :=
+    hf.isInternal_iff.mpr hb
+  refine ⟨hi.subordinateOrthonormalBasis rfl hf,
+    fun i => (hi.subordinateOrthonormalBasisIndex rfl i hf).val,?_⟩
+  intro i
+  exact mem_eigenspace_iff.mp (hi.subordinateOrthonormalBasis_subordinate rfl i hf)
+
+theorem symmetric_is_normal (T : E →ₗ[𝕜] E) (h : T.IsSymmetric) : IsStarNormal T := by
+  have he : T=T.adjoint := (adjoint_unique T T).mpr h
+  constructor
+  change T.adjoint.comp T=T.comp T.adjoint
+  rw [← he]
+
+end SpectralAssembly045
+
+theorem complex_normal_spectral_by_induction {H : Type*}
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [FiniteDimensional ℂ H]
+    (T : H →ₗ[ℂ] H) : Pending.ComplexNormalSpectralGoal T := by
+  refine ⟨?_,orthonormal_eigenbasis_implies_normal T⟩
+  intro h
+  apply normal_spanning_eigenspaces_basis T h
+  exact normal_span_by_dimension_induction false
+    (fun W _ _ _ _ R _ _ => eigenvalue_exists_complex R)
+    (Module.finrank ℂ H) H T rfl h (by simp)
+
+-- For real self-adjoint maps, use the existence of an eigenvalue from
+-- the Rayleigh quotient theorem, not the full spectral theorem.
+theorem real_selfadjoint_spectral_by_induction {H : Type*}
+    [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
+    (T : H →ₗ[ℝ] H) : Pending.RealSpectralConverseGoal T := by
+  constructor
+  · intro h
+    have hn := symmetric_is_normal T h
+    have hs : (⨆ a : ℝ,T.eigenspace a)=⊤ :=
+      normal_span_by_dimension_induction true
+        (fun W _ _ _ _ R _ hR => ⟨_,(hR rfl).hasEigenvalue_iSup_of_finiteDimensional⟩)
+        (Module.finrank ℝ H) H T rfl hn (fun _ => h)
+    obtain ⟨b,d,hd⟩ := normal_spanning_eigenspaces_basis T hn hs
+    exact ⟨b,d,by simpa using hd⟩
+  · exact (selfadjoint_spectral_equivalence T).mpr
+
+#print axioms normal_restriction_adjoint
+#print axioms normal_restriction
+#print axioms normal_orthogonal_complement_adjoint_invariant
+#print axioms eigenspaces_span_lift_from_complement
+#print axioms eigenspace_complement_finrank_lt
+#print axioms normal_span_by_dimension_induction
+#print axioms normal_spanning_eigenspaces_basis
+#print axioms symmetric_is_normal
+#print axioms complex_normal_spectral_by_induction
+#print axioms real_selfadjoint_spectral_by_induction
+
+#eval IO.println "END LIN2-045"
 end Tokuron.LIN2
