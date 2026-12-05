@@ -1,0 +1,83 @@
+{
+  "batch": "TOP-003-pdf-revision",
+  "parent_result": "verification/results/TOP-003.json",
+  "original_source_blob_sha": "b89668ca57cb48a9d7ded63cad52ae31337671b1",
+  "revised_source_commit": "29509d3b4720ccfcf18d6697473a07dfe07601a3",
+  "revised_source_blob_sha": "c646df3cf09f7a6785d283cf483a5bef155aa33a",
+  "revised_knowledge_blob_sha": "7c20fa16d94c64372858734a722c98d153a0e808",
+  "lean_source_commit": "aecebdffe8dd1672785b8d513fbbe1ba8c0518bd",
+  "lean_source_blob_sha": "e1fb3f469fd1a87ef70beda873eed156c1a232c4",
+  "lean_execution_status": "lean_all_passed_for_fixed_289_declarations",
+  "revised_source_audit": "Selective statement and proof alignment; 13 revised registry items, no numbering changes. No claim that the revised printed proof steps themselves were formally verified. No code changes; existing run evidence remains valid for the fixed Lean file.",
+  "revised_items": {
+    "TOP-T-11.2": [
+      "t11_2a",
+      "t11_2b"
+    ],
+    "TOP-T-11.4": [
+      "t11_4a",
+      "t11_4b"
+    ],
+    "TOP-C-11.5": [
+      "c11_5"
+    ],
+    "TOP-C-12.5": [
+      "c12_5a",
+      "c12_5b"
+    ],
+    "TOP-E-13.8": [
+      "e13_8"
+    ],
+    "TOP-D-14.1": [
+      "d14_1",
+      "p14_2a"
+    ],
+    "TOP-D-14.5": [
+      "d14_5",
+      "d14_5Arc"
+    ],
+    "TOP-T-14.6": [
+      "t14_6a",
+      "t14_6b",
+      "t14_6c",
+      "t14_6d",
+      "t14_6e"
+    ],
+    "TOP-P-14.8": [
+      "p14_8a",
+      "p14_8b",
+      "p14_8c",
+      "p14_8d",
+      "p14_8e",
+      "p14_8f",
+      "p14_8g"
+    ],
+    "TOP-T-14.9": [
+      "t14_9"
+    ],
+    "TOP-E-14.10": [
+      "e14_10a",
+      "e14_10b"
+    ],
+    "TOP-Q-14.12": [
+      "q14_12"
+    ],
+    "TOP-E-15.8": [
+      "e15_8"
+    ]
+  },
+  "method_differences": [
+    "The product connectedness proof is elementary in the manuscript; Lean uses Mathlib's connected product instance.",
+    "Orthogonal matrices: add componentwise compact box proof as in Lean; retain valid Frobenius norm argument.",
+    "The sine curve proof follows the oscillation and last-zero argument of Lean.",
+    "The local inverse example spells out the complete closed ball, contraction inequality and fixed point equivalence in Lean.",
+    "The original cosine fixed-point exercise remains a contraction proof; Lean uses intermediate value and monotonicity."
+  ],
+  "reference_review": [
+    "Rafael López, Point-Set Topology (2024): section 8.1 (connectedness), section 8.4 (paths), section 9.1 (compactness), Exercise 9.23 (orthogonal group); inspected supplied Drive text. Existing bibliography retained."
+  ],
+  "build_workflow_run": 47559068940,
+  "build_status": "in_progress_at_recording",
+  "visual_audit": "not_completed",
+  "registry_total": 139
+}
