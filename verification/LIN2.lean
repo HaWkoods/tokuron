@@ -5,7 +5,7 @@ open scoped BigOperators InnerProductSpace
 
 namespace Tokuron.LIN2
 
--- LIN2-022. Work in progress. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
+-- LIN2-023. Work in progress. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
 -- Library results are not a verification of the printed proofs.
 -- Mathlib's inner product is linear in the second slot; the lecture
 -- uses the reversed convention.
@@ -3921,5 +3921,209 @@ theorem complex_jordan_full {V : Type*} [AddCommGroup V] [Module ℂ V]
 #print axioms jordan_block_permutation
 #print axioms complex_jordan_full
 
-#eval IO.println "END LIN2-022"
+
+section Algebra023
+variable {K : Type*} [Field K]
+
+-- Lecture 8, Bezout identity: normalize the Euclidean gcd, retaining its
+-- explicit Bezout coefficients.
+theorem monic_gcd_full (p q : K[X]) : Pending.MonicGCDGoal p q := by
+  classical
+  intro hpq
+  let g := EuclideanDomain.gcd p q
+  have hg : g≠0 := by
+    intro h
+    have hp := EuclideanDomain.gcd_dvd_left p q
+    have hq := EuclideanDomain.gcd_dvd_right p q
+    change g ∣ p at hp
+    change g ∣ q at hq
+    rw [h,zero_dvd_iff] at hp hq
+    exact hpq.elim (fun h => h hp) (fun h => h hq)
+  let d := normalize g
+  have hd : d.Monic := Polynomial.monic_normalize hg
+  have hdp : d ∣ p := normalize_dvd_iff.mpr (EuclideanDomain.gcd_dvd_left p q)
+  have hdq : d ∣ q := normalize_dvd_iff.mpr (EuclideanDomain.gcd_dvd_right p q)
+  have hgreat : ∀ t : K[X], t ∣ p → t ∣ q → t ∣ d := by
+    intro t hp hq
+    exact dvd_normalize_iff.mpr (EuclideanDomain.dvd_gcd hp hq)
+  obtain ⟨a,b,hab⟩ := bezout_gcd p q
+  have hbez : ∃ a b : K[X], d=a*p+b*q := by
+    refine ⟨(normUnit g : K[X])*a,(normUnit g : K[X])*b,?_⟩
+    change normalize g=_
+    rw [normalize_apply,show g=a*p+b*q from hab.symm]
+    ring
+  refine ⟨d,⟨hd,hdp,hdq,hgreat,hbez⟩,?_⟩
+  intro d' h
+  exact dvd_antisymm_of_normalize_eq h.1.normalize_eq_self hd.normalize_eq_self
+    (hgreat d' h.2.1 h.2.2.1) (h.2.2.2.1 d hdp hdq)
+
+end Algebra023
+
+section Inner023
+variable {𝕜 E F : Type*} [RCLike 𝕜]
+  [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E]
+  [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 F]
+
+-- The Frobenius norm is exactly the product L2 norm of the basis images.
+noncomputable def frobeniusImage
+    (v : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E) (T : E →ₗ[𝕜] F) :
+    PiLp 2 (fun _ : Fin (Module.finrank 𝕜 E) => F) :=
+  PiLp.toLp 2 (fun i => T (v i))
+
+theorem frobenius_image_norm
+    (v : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E) (T : E →ₗ[𝕜] F) :
+    ‖frobeniusImage v T‖ = Real.sqrt (Pending.FrobeniusSq T v) := by
+  rw [PiLp.norm_eq_of_L2]
+  rfl
+
+theorem frobenius_norm_axioms_full
+    (v : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E) :
+    Pending.FrobeniusNormAxiomsGoal (F := F) v := by
+  change (∀ T : E →ₗ[𝕜] F, 0≤Real.sqrt (Pending.FrobeniusSq T v)) ∧
+    (∀ T : E →ₗ[𝕜] F, Real.sqrt (Pending.FrobeniusSq T v)=0 ↔ T=0) ∧
+    (∀ (a : 𝕜) (T : E →ₗ[𝕜] F), Real.sqrt (Pending.FrobeniusSq (a • T) v)=
+      ‖a‖*Real.sqrt (Pending.FrobeniusSq T v)) ∧
+    (∀ T R : E →ₗ[𝕜] F, Real.sqrt (Pending.FrobeniusSq (T+R) v)≤
+      Real.sqrt (Pending.FrobeniusSq T v)+Real.sqrt (Pending.FrobeniusSq R v))
+  simp_rw [← frobenius_image_norm]
+  refine ⟨fun T => norm_nonneg _,?_,?_,?_⟩
+  · intro T
+    rw [norm_eq_zero]
+    constructor
+    · intro h
+      apply v.toBasis.ext
+      intro i
+      have he := congrArg (fun z : PiLp 2 (fun _ : Fin (Module.finrank 𝕜 E) => F) => z i) h
+      simpa [frobeniusImage] using he
+    · intro h
+      subst T
+      ext i
+      simp [frobeniusImage]
+  · intro a T
+    have h : frobeniusImage v (a • T)=a • frobeniusImage v T := by
+      ext i
+      rfl
+    rw [h,norm_smul]
+  · intro T R
+    have h : frobeniusImage v (T+R)=frobeniusImage v T+frobeniusImage v R := by
+      ext i
+      rfl
+    rw [h]
+    exact norm_add_le _ _
+
+-- Lecture 14: coefficients of a map expressed in its singular bases.
+theorem svd_image_coordinate (T : E →ₗ[𝕜] F)
+    (v : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E)
+    (u : OrthonormalBasis (Fin (Module.finrank 𝕜 F)) 𝕜 F)
+    (hv : ∀ i j, (i : Fin (Module.finrank 𝕜 E)).val=(j : Fin (Module.finrank 𝕜 F)).val →
+      i.val < Module.finrank 𝕜 T.range → T (v i)=(T.singularValues i : 𝕜) • u j)
+    (hz : ∀ i, Module.finrank 𝕜 T.range≤(i : Fin (Module.finrank 𝕜 E)).val → T (v i)=0)
+    (hr : Module.finrank 𝕜 T.range≤Module.finrank 𝕜 F)
+    (i : Fin (Module.finrank 𝕜 E)) (hi : i.val<Module.finrank 𝕜 T.range) (x : E) :
+    inner 𝕜 (u ⟨i.val,hi.trans_le hr⟩) (T x) =
+      (T.singularValues i : 𝕜)*inner 𝕜 (v i) x := by
+  classical
+  let j : Fin (Module.finrank 𝕜 F) := ⟨i.val,hi.trans_le hr⟩
+  change inner 𝕜 (u j) (T x)=_
+  have hTx : T x=∑ l : Fin (Module.finrank 𝕜 E),inner 𝕜 (v l) x • T (v l) := by
+    calc
+      T x=T (∑ l : Fin (Module.finrank 𝕜 E),inner 𝕜 (v l) x • v l) :=
+        congrArg T (v.sum_repr' x).symm
+      _=_ := by simp only [map_sum,map_smul]
+  rw [hTx,inner_sum]
+  simp only [inner_smul_right]
+  rw [Finset.sum_eq_single i]
+  · rw [hv i j rfl hi,inner_smul_right,orthonormal_iff_ite.mp u.orthonormal j j]
+    simp
+    ring
+  · intro l _ hli
+    by_cases hl : l.val<Module.finrank 𝕜 T.range
+    · let m : Fin (Module.finrank 𝕜 F) := ⟨l.val,hl.trans_le hr⟩
+      have hjm : j≠m := by
+        intro he
+        have hval := congrArg Fin.val he
+        exact hli (Fin.ext hval.symm)
+      rw [hv l m rfl hl,inner_smul_right,u.orthonormal.inner_eq_zero hjm]
+      simp
+    · rw [hz l (Nat.le_of_not_gt hl),inner_zero_right,mul_zero]
+  · simp
+
+theorem svd_synthesis_coordinate
+    (v : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E)
+    (c : Fin (Module.finrank 𝕜 E) → 𝕜) (i : Fin (Module.finrank 𝕜 E)) :
+    inner 𝕜 (v i) (∑ l, c l • v l) = c i := by
+  classical
+  rw [inner_sum]
+  simp only [inner_smul_right]
+  rw [Finset.sum_eq_single i]
+  · simp [orthonormal_iff_ite.mp v.orthonormal]
+  · intro l _ hli
+    rw [v.orthonormal.inner_eq_zero hli.symm,mul_zero]
+  · simp
+
+theorem least_squares_svd_formula_full (T : E →ₗ[𝕜] F) (b : F)
+    (v : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E)
+    (u : OrthonormalBasis (Fin (Module.finrank 𝕜 F)) 𝕜 F) :
+    Pending.LeastSquaresSVDFormulaGoal T b v u := by
+  classical
+  intro hv hz hr
+  let c : Fin (Module.finrank 𝕜 E) → 𝕜 := fun i =>
+    if hi : i.val<Module.finrank 𝕜 T.range then
+      inner 𝕜 (u ⟨i.val,hi.trans_le hr⟩) b / (T.singularValues i : 𝕜) else 0
+  let x : E := ∑ i, c i • v i
+  change T.adjoint (T x)=T.adjoint b ∧
+    ∀ y, T.adjoint (T y)=T.adjoint b → ‖x‖≤‖y‖
+  have hc (i : Fin (Module.finrank 𝕜 E)) : inner 𝕜 (v i) x=c i :=
+    svd_synthesis_coordinate v c i
+  have hs (i : Fin (Module.finrank 𝕜 E)) (hi : i.val<Module.finrank 𝕜 T.range) :
+      (T.singularValues i : 𝕜)≠0 := by
+    exact_mod_cast (ne_of_gt (T.singularValues_pos_iff_lt_finrank_range.mpr hi))
+  have hTx (i : Fin (Module.finrank 𝕜 E)) (hi : i.val<Module.finrank 𝕜 T.range) :
+      inner 𝕜 (u ⟨i.val,hi.trans_le hr⟩) (T x)=
+        inner 𝕜 (u ⟨i.val,hi.trans_le hr⟩) b := by
+    rw [svd_image_coordinate T v u hv hz hr i hi x,hc]
+    simp only [c,dif_pos hi]
+    field_simp [hs i hi]
+  have hn : T.adjoint (T x)=T.adjoint b := by
+    have h (i : Fin (Module.finrank 𝕜 E)) :
+        inner 𝕜 (v i) (T.adjoint (T x))=inner 𝕜 (v i) (T.adjoint b) := by
+      rw [← adjoint_relation T (v i) (T x),← adjoint_relation T (v i) b]
+      by_cases hi : i.val<Module.finrank 𝕜 T.range
+      · rw [hv i ⟨i.val,hi.trans_le hr⟩ rfl hi,inner_smul_left,inner_smul_left,hTx i hi]
+      · rw [hz i (Nat.le_of_not_gt hi),inner_zero_left,inner_zero_left]
+    rw [← v.sum_repr' (T.adjoint (T x)),← v.sum_repr' (T.adjoint b)]
+    simp_rw [h]
+  refine ⟨hn,?_⟩
+  intro y hy
+  have hTy : T y=T x := by
+    have h := (normal_solution_difference T b x y hn).mp hy
+    change T (y-x)=0 at h
+    rw [map_sub,sub_eq_zero] at h
+    exact h
+  have he (i : Fin (Module.finrank 𝕜 E)) (hi : i.val<Module.finrank 𝕜 T.range) :
+      inner 𝕜 (v i) y=inner 𝕜 (v i) x := by
+    apply mul_left_cancel₀ (hs i hi)
+    rw [← svd_image_coordinate T v u hv hz hr i hi y,
+      ← svd_image_coordinate T v u hv hz hr i hi x,hTy]
+  have hsq : ‖x‖^2≤‖y‖^2 := by
+    rw [← parseval v x,← parseval v y]
+    apply Finset.sum_le_sum
+    intro i _
+    by_cases hi : i.val<Module.finrank 𝕜 T.range
+    · rw [he i hi]
+    · rw [hc]
+      simp only [c,dif_neg hi,norm_zero,zero_pow (by decide : 2≠0)]
+      positivity
+  nlinarith [norm_nonneg x,norm_nonneg y]
+
+end Inner023
+
+#print axioms monic_gcd_full
+#print axioms frobenius_image_norm
+#print axioms frobenius_norm_axioms_full
+#print axioms svd_image_coordinate
+#print axioms svd_synthesis_coordinate
+#print axioms least_squares_svd_formula_full
+
+#eval IO.println "END LIN2-023"
 end Tokuron.LIN2
