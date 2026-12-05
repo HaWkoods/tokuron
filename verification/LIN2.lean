@@ -5,7 +5,7 @@ open scoped BigOperators InnerProductSpace
 
 namespace Tokuron.LIN2
 
--- LIN2-046. Work in progress. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
+-- LIN2-047. Work in progress. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
 -- Library results are not a verification of the printed proofs.
 -- Mathlib's inner product is linear in the second slot; the lecture
 -- uses the reversed convention.
@@ -6755,5 +6755,152 @@ end PrimaryInverse046
 #print axioms polynomial_injective_on_generalized_vectors
 #print axioms wrong_generalized_eigenspace_kernel
 
-#eval IO.println "END LIN2-046"
+
+-- Replace the coprime-kernel step in the earlier proofs by the
+-- geometric-series inverse on the generalized eigenspace.
+section PrimaryGeometric047
+variable {K V : Type*} [Field K] [DecidableEq K] [AddCommGroup V]
+  [Module K V] [FiniteDimensional K V]
+
+theorem primary_factor_kernel_stabilization_geometric (T : Module.End K V)
+    {r : ℕ} (a : Fin r → K) (s : Fin r → ℕ) (ha : Function.Injective a)
+    (hm : minpoly K T=∏ i,(X-C (a i))^(s i)) (i : Fin r) :
+    LinearMap.ker ((T-a i • (1 : Module.End K V))^(s i)) =
+      LinearMap.ker ((T-a i • (1 : Module.End K V))^(Module.finrank K V)) := by
+  classical
+  let p : K[X] := X-C (a i)
+  let q : K[X] := ∏ j ∈ Finset.univ.erase i,(X-C (a j))^(s j)
+  have hmul : p^(s i)*q=minpoly K T := by
+    rw [hm]
+    exact Finset.mul_prod_erase _ (fun j => (X-C (a j))^(s j)) (Finset.mem_univ i)
+  have hqe : q.eval (a i)≠0 := by
+    dsimp [q]
+    rw [Polynomial.eval_prod]
+    apply Finset.prod_ne_zero_iff.mpr
+    intro j hj
+    have hji := (Finset.mem_erase.mp hj).1
+    simpa using pow_ne_zero (s j) (sub_ne_zero.mpr (ha.ne hji.symm))
+  have hz : aeval T (p^(s i)*q)=0 := by
+    rw [hmul,minpoly.aeval]
+  have hk (k : ℕ) (x : V) (hx : aeval T (p^k) x=0) :
+      aeval T (p^(s i)) x=0 := by
+    let w := aeval T (p^(s i)) x
+    have h1 : aeval T q w=0 := by
+      change (aeval T q*aeval T (p^(s i))) x=0
+      rw [← map_mul,mul_comm q (p^(s i)),hz,LinearMap.zero_apply]
+    have h2 : aeval T (p^k) w=0 := by
+      change (aeval T (p^k)*aeval T (p^(s i))) x=0
+      rw [polynomial_evaluation_commutes T (p^k) (p^(s i))]
+      change aeval T (p^(s i)) (aeval T (p^k) x)=0
+      rw [hx,map_zero]
+    have hw : ((T-a i • (1 : Module.End K V))^k) w=0 := by
+      rw [← aeval_linear_power]
+      exact h2
+    exact polynomial_injective_on_generalized_vectors T (a i) q hqe k w hw h1
+  apply le_antisymm
+  · rw [← generalized_eigenspace_kernel]
+    rw [← Module.End.genEigenspace_nat]
+    exact T.genEigenspace_le_maximal (a i) (s i)
+  · intro x hx
+    have h0 : aeval T (p^(Module.finrank K V)) x=0 := by
+      change aeval T ((X-C (a i))^(Module.finrank K V)) x=0
+      rw [aeval_linear_power]
+      exact hx
+    have h1 := hk (Module.finrank K V) x h0
+    change aeval T ((X-C (a i))^(s i)) x=0 at h1
+    rw [aeval_linear_power] at h1
+    exact h1
+
+theorem jordan_minpoly_multiplicity_geometric (T : Module.End K V)
+    (J : Pending.JordanData T) (a : K) :
+    Polynomial.rootMultiplicity a (minpoly K T) =
+      Finset.univ.sup (fun i : Fin J.r => if J.a i=a then J.s i else 0) := by
+  classical
+  let m := minpoly K T
+  let k := Polynomial.rootMultiplicity a m
+  let M := Finset.univ.sup (fun i : Fin J.r => if J.a i=a then J.s i else 0)
+  let p : K[X] := X-C a
+  have hm0 : m≠0 := (minpoly_monic T).ne_zero
+  obtain ⟨q,hq,hn⟩ := Polynomial.exists_eq_pow_rootMultiplicity_mul_and_not_dvd m hm0 a
+  change m=p^k*q at hq
+  change ¬ p ∣ q at hn
+  have hq0 : q≠0 := by
+    intro h
+    apply hm0
+    rw [hq,h,mul_zero]
+  have hqe : q.eval a≠0 := fun h => hn (Polynomial.dvd_iff_isRoot.mpr h)
+  have hc : IsCoprime p q := coprime_linear_factor_of_eval_ne_zero a q hqe
+  have ha : aeval T (p^k*q)=0 := by
+    rw [← hq]
+    exact minpoly.aeval K T
+  -- All generalized vectors for a are already killed by the k-th power.
+  have hkill (l : ℕ) (x : V) (hx : aeval T (p^l) x=0) :
+      aeval T (p^k) x=0 := by
+    let w := aeval T (p^k) x
+    have hwq : aeval T q w=0 := by
+      change (aeval T q * aeval T (p^k)) x=0
+      rw [← map_mul,mul_comm q (p^k),ha,LinearMap.zero_apply]
+    have hwp : aeval T (p^l) w=0 := by
+      change (aeval T (p^l)*aeval T (p^k)) x=0
+      rw [polynomial_evaluation_commutes T (p^l) (p^k)]
+      change aeval T (p^k) (aeval T (p^l) x)=0
+      rw [hx,map_zero]
+    have hw : ((T-a • (1 : Module.End K V))^l) w=0 := by
+      rw [← aeval_linear_power]
+      exact hwp
+    exact polynomial_injective_on_generalized_vectors T a q hqe l w hw hwq
+  have hMk : M≤k := by
+    apply Finset.sup_le
+    intro i _
+    by_cases hi : J.a i=a
+    · rw [if_pos hi]
+      apply (jordan_shift_block_exponent T J i k).mp
+      intro j
+      have h0 : aeval T (p^(J.s i)) (J.b ⟨i,j⟩)=0 := by
+        change aeval T ((X-C a)^(J.s i)) (J.b ⟨i,j⟩)=0
+        rw [aeval_linear_power,← hi]
+        exact (jordan_shift_power_kills_iff T J i j (J.s i)).mpr j.isLt
+      have hz := hkill (J.s i) (J.b ⟨i,j⟩) h0
+      change aeval T ((X-C a)^k) (J.b ⟨i,j⟩)=0 at hz
+      rw [aeval_linear_power,← hi] at hz
+      exact hz
+    · simp [hi]
+  have hM (i : Fin J.r) (hi : J.a i=a) : J.s i≤M := by
+    have h := Finset.le_sup (f := fun i : Fin J.r => if J.a i=a then J.s i else 0)
+      (Finset.mem_univ i)
+    simpa [M,hi] using h
+  have he : LinearMap.ker (aeval T (p^M))=LinearMap.ker (aeval T (p^k)) := by
+    change LinearMap.ker (aeval T ((X-C a)^M))=
+      LinearMap.ker (aeval T ((X-C a)^k))
+    rw [aeval_linear_power,aeval_linear_power]
+    exact jordan_kernel_stable_at_max_length T J a M k hM
+      (fun i hi => (hM i hi).trans hMk) hMk
+  have hsmall : aeval T (p^M*q)=0 := by
+    have hh : LinearMap.ker (aeval T (p^M*q))=⊤ := by
+      rw [coprime_kernel_sup T _ _ hc.pow_left,he,
+        ← coprime_kernel_sup T _ _ hc.pow_left,ha,LinearMap.ker_zero]
+    exact LinearMap.ker_eq_top.mp hh
+  have hdvd : m ∣ p^M*q := (minpoly_divisibility T _).mp hsmall
+  have hrootq : q.rootMultiplicity a=0 :=
+    Polynomial.rootMultiplicity_eq_zero (fun h => hqe h)
+  have hnonzero : p^M*q≠0 := mul_ne_zero
+    (pow_ne_zero _ (Polynomial.X_sub_C_ne_zero a)) hq0
+  have hle := Polynomial.rootMultiplicity_le_rootMultiplicity_of_dvd hnonzero hdvd a
+  change k≤Polynomial.rootMultiplicity a (p^M*q) at hle
+  rw [mul_comm,show p=X-C a from rfl,
+    Polynomial.rootMultiplicity_mul_X_sub_C_pow hq0,hrootq,zero_add] at hle
+  exact le_antisymm hle hMk
+
+theorem jordan_polynomial_geometric (T : Module.End K V) :
+    Pending.JordanPolynomialGoal T := by
+  intro J a
+  exact ⟨jordan_charpoly_multiplicity T J a,jordan_minpoly_multiplicity_geometric T J a⟩
+
+end PrimaryGeometric047
+
+#print axioms primary_factor_kernel_stabilization_geometric
+#print axioms jordan_minpoly_multiplicity_geometric
+#print axioms jordan_polynomial_geometric
+
+#eval IO.println "END LIN2-047"
 end Tokuron.LIN2
