@@ -2,7 +2,7 @@ import Mathlib
 
 /-!
 # TOP — 位相空間論
-Full-source first verification candidate (TOP 001).
+Full-source revised verification candidate (TOP 002; fixes from TOP_result001.txt).
 Source: lectures/TOP/main.tex; registry/knowledge/TOP.json.
 Mathlib alternative proofs are used. No claim of compilation success.
 All 139 registry IDs are represented. Static review and supplements included.
@@ -207,7 +207,7 @@ def d3_4Generated (S : Set (Set X)) : TopologicalSpace X :=
 theorem t3_5a (S : Set (Set X)) (t : TopologicalSpace X)
     (h : ∀ U ∈ S, t.IsOpen U) :
     t ≤ TopologicalSpace.generateFrom S := by
-  exact TopologicalSpace.le_generateFrom h
+  exact le_generateFrom_iff_subset_isOpen.mpr h
 end Basis
 
 section Subspace
@@ -218,23 +218,23 @@ variable [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
 -- TOP-P-6.2 (closed sets)
 theorem p6_2a (A : Set X) (F : Set X) (hF : IsClosed F) :
     IsClosed ((Subtype.val : A → X) ⁻¹' F) :=
-  hF.preimage continuous_subtype_val
+  hF.preimage continuous_subtypeVal
 
 -- TOP-T-6.3
 theorem t6_3a (A : Set X) : Continuous (Subtype.val : A → X) :=
-  continuous_subtype_val
+  continuous_subtypeVal
 theorem t6_3b (A : Set X) (g : Z → A) :
     Continuous g ↔ Continuous (fun z => (g z : X)) := by
   constructor
   · intro h
-    exact continuous_subtype_val.comp h
+    exact continuous_subtypeVal.comp h
   · intro h
     exact Continuous.subtype_mk h _
 
 -- TOP-P-6.5 (restriction)
 theorem p6_5a (A : Set X) (f : X → Y) (hf : Continuous f) :
     Continuous (fun x : A => f x) :=
-  hf.comp continuous_subtype_val
+  hf.comp continuous_subtypeVal
 end Subspace
 
 section Product
@@ -501,7 +501,7 @@ theorem c13_5 (n : ℕ) (A : Set (EuclideanSpace ℝ (Fin n))) :
 
 -- TOP-T-13.6
 theorem t13_6 [CompactSpace X] (f : X → Y) (hf : Continuous f) :
-    UniformContinuous f := hf.uniformContinuous
+    UniformContinuous f := CompactSpace.uniformContinuous_of_continuous hf
 end Completeness
 
 section Connectedness
@@ -687,7 +687,7 @@ theorem t3_2 (B : Set (Set X)) :
   · rintro ⟨t, ht, _⟩
     exact ⟨ht.sUnion_eq, ht.exists_subset_inter⟩
   · rintro ⟨hcover, hrefine⟩
-    refine ⟨generateFrom B, ⟨hrefine, hcover, rfl⟩, ?_⟩
+    refine ⟨generateFrom B, @IsTopologicalBasis.mk X (generateFrom B) B hrefine hcover rfl, ?_⟩
     intro t ht
     exact ht.eq_generateFrom
 
@@ -968,11 +968,9 @@ variable [∀ j, TopologicalSpace (X j)] [∀ j, TopologicalSpace (Y j)]
 -- TOP-T-7.3: coarsest topology making all projections continuous.
 theorem t7_3b (t : TopologicalSpace (∀ j, X j))
     (h : ∀ j, @Continuous (∀ i, X i) (X j) t inferInstance (fun x => x j)) :
-    t ≤ (inferInstance : TopologicalSpace (∀ j, X j)) := by
-  have h' : @Continuous (∀ j, X j) (∀ j, X j) t inferInstance id := by
-    apply continuous_pi_iff.mpr
-    exact h
-  simpa using h'.le_induced
+    t ≤ (Pi.topologicalSpace : TopologicalSpace (∀ j, X j)) := by
+  change t ≤ ⨅ j, TopologicalSpace.induced (fun x : (∀ j, X j) => x j) inferInstance
+  exact le_iInf fun j => continuous_iff_le_induced.mp (h j)
 
 -- TOP-C-7.4: product of homeomorphisms.
 theorem c7_4b (e : ∀ j, X j ≃ₜ Y j) :
@@ -1141,7 +1139,7 @@ theorem d5_1b (f : X → Y) (x : X) :
     change Tendsto f (𝓝 x) (𝓝 (f x))
     intro V hV
     obtain ⟨U, hU, hmap⟩ := h V hV
-    exact mem_of_superset hU hmap
+    exact mem_of_superset hU (show U ⊆ f ⁻¹' V from hmap)
 
 -- TOP-D-5.5: exact definitions of open/closed maps.
 theorem d5_5a (f : X → Y) :
@@ -1196,7 +1194,7 @@ theorem t14_6e (f : X → Y) (hf : Continuous f) (hs : Function.Surjective f)
   intro y z
   obtain ⟨a, rfl⟩ := hs y
   obtain ⟨b, rfl⟩ := hs z
-  exact (h a b : Joined a b).map hf
+  exact Joined.map (h a b : Joined a b) hf
 end DefinitionAlignment
 
 section MetricDefinitionAlignment
@@ -1269,7 +1267,7 @@ theorem d5_5c (e : X ≃ Y) (hf : Continuous e) (hg : Continuous e.symm) :
 -- TOP-D-9.3: second countability and separability with actual sets.
 theorem d9_3a [SecondCountableTopology X] :
     ∃ B : Set (Set X), B.Countable ∧ IsTopologicalBasis B := by
-  obtain ⟨B, hc, _, hb⟩ := exists_countable_basis
+  obtain ⟨B, hc, _, hb⟩ := exists_countable_basis X
   exact ⟨B, hc, hb⟩
 theorem d9_3b [SeparableSpace X] :
     ∃ A : Set X, A.Countable ∧ Dense A := exists_countable_dense X
@@ -1286,7 +1284,7 @@ theorem d13_1b : CompleteSpace X ↔
   · intro h s hs
     letI := h
     exact cauchySeq_tendsto_of_complete hs
-  · exact complete_of_cauchySeq_tendsto
+  · exact UniformSpace.complete_of_cauchySeq_tendsto
 
 -- TOP-D-13.3: finite ball covering formulation of total boundedness.
 theorem d13_3b (A : Set X) :
@@ -1358,8 +1356,7 @@ theorem d14_1 (h : PreconnectedSpace X) (U V : Set X)
   letI := h
   by_contra hn
   push_neg at hn
-  have hne := nonempty_inter hu hv hc (Set.nonempty_iff_ne_empty.mpr hn.1)
-    (Set.nonempty_iff_ne_empty.mpr hn.2)
+  have hne := nonempty_inter hu hv hc hn.1 hn.2
   obtain ⟨x, hxU, hxV⟩ := hne
   exact Set.disjoint_left.mp hd hxU hxV
 end FurtherCoreCoverage
@@ -1384,7 +1381,7 @@ theorem e1_2b {A : Type*} (x y z : A) :
   · by_cases hyz : y = z
     · subst z
       simp [discreteDist, hxy, Ne.symm hxy]
-    · by_cases hxz : x = z <;> simp [discreteDist, hxy, Ne.symm hxy, hyz, hxz]
+    · by_cases hxz : x = z <;> simp [discreteDist, hxy, Ne.symm hxy, hyz, Ne.symm hyz, hxz]
 
 -- TOP-Q-1.8: truncation of the distance at 1.
 theorem q1_8 (x y z : X) :
@@ -1424,7 +1421,7 @@ theorem q1_9 (x y : X × Y) :
 theorem q2_9 [Finite X] : DiscreteTopology X := inferInstance
 
 -- TOP-Q-4.9: boundary of complement and of union.
-theorem q4_9a (A : Set X) : frontier Aᶜ = frontier A := frontier_compl
+theorem q4_9a (A : Set X) : frontier Aᶜ = frontier A := frontier_compl A
 theorem q4_9b (A B : Set X) : frontier (A ∪ B) ⊆ frontier A ∪ frontier B := by
   rw [frontier, frontier, frontier, closure_union]
   intro x hx
@@ -1445,7 +1442,7 @@ variable [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
 theorem e2_4a (U : Set X) : (⊥ : TopologicalSpace X).IsOpen U := by
   trivial
 theorem e2_4b (U : Set X) : (⊤ : TopologicalSpace X).IsOpen U ↔ U = ∅ ∨ U = univ := by
-  first | exact isOpen_top_iff | rfl
+  exact TopologicalSpace.isOpen_top_iff U
 theorem e2_4c (U : Set (CofiniteTopology X)) :
     IsOpen U ↔ U = ∅ ∨ Uᶜ.Finite :=
   CofiniteTopology.isOpen_iff'
@@ -1459,7 +1456,7 @@ theorem q6_7 (A : Set X) (hA : IsOpen A) (U : Set A) (hU : IsOpen U) :
 theorem q6_8 (A : Set X) (B : Set A) :
     (inferInstance : TopologicalSpace B) =
       TopologicalSpace.induced (fun b : B => ((b : A) : X)) inferInstance := by
-  rfl
+  exact induced_compose
 
 -- TOP-Q-8.6: composite quotient maps.
 theorem q8_6 (q : X → Y) (r : Y → Z) (hq : d8_1 q) (hr : d8_1 r) :
@@ -1512,7 +1509,7 @@ theorem q11_10 : CompactSpace (CofiniteTopology X) := inferInstance
 -- TOP-Q-12.7
 theorem q12_7 [T2Space X] (F : Ultrafilter X) (x y : X)
     (hx : (F : Filter X) ≤ 𝓝 x) (hy : (F : Filter X) ≤ 𝓝 y) : x = y :=
-  tendsto_nhds_unique (f := id) (by simpa using hx) (by simpa using hy)
+  (t2_iff_ultrafilter.mp (inferInstance : T2Space X)) F hx hy
 
 -- TOP-Q-13.10
 theorem q13_10 [CompactSpace X] (F : ℕ → Set X) (hc : ∀ n, IsClosed (F n))
@@ -1567,7 +1564,7 @@ variable {X : Type u} [MetricSpace X] [CompleteSpace X] [Nonempty X]
 -- TOP-Q-15.10: monotonicity of the cover is actually unnecessary.
 theorem q15_10 (F : ℕ → Set X) (hc : ∀ n, IsClosed (F n))
     (hcover : (⋃ n, F n) = univ) :
-    ∃ n (x : X) (r : ℝ), 0 < r ∧ Metric.ball x r ⊆ F n := by
+    ∃ (n : ℕ) (x : X) (r : ℝ), 0 < r ∧ Metric.ball x r ⊆ F n := by
   obtain ⟨n, x, hx⟩ := c15_6 F hc hcover
   obtain ⟨r, hr, hsub⟩ := Metric.isOpen_iff.mp isOpen_interior x hx
   exact ⟨n, x, r, hr, hsub.trans interior_subset⟩
@@ -1623,7 +1620,7 @@ theorem q5_10 :
       Continuous (Subtype.val : Set.Ioo (0 : ℝ) 1 → ℝ) ∧
       (Subtype.val : Set.Ioo (0 : ℝ) 1 → ℝ) '' closure A ≠
         closure (Subtype.val '' A) := by
-  refine ⟨univ, continuous_subtype_val, ?_⟩
+  refine ⟨univ, continuous_subtypeVal, ?_⟩
   rw [closure_univ, image_univ, Subtype.range_coe, closure_Ioo (by norm_num : (0 : ℝ) < 1).ne]
   intro h
   have hz : (0 : ℝ) ∈ Set.Icc 0 1 := by norm_num
@@ -1681,8 +1678,8 @@ theorem q4_10 :
     · intro n
       exact Set.mem_iUnion.mpr ⟨n, by simp [A]⟩
     · have h : Tendsto (fun n : ℕ => (n : ℝ) + 1) atTop atTop :=
-        tendsto_natCast_atTop_atTop.atTop_add_const_right 1
-      simpa [one_div] using tendsto_inv_atTop_zero.comp h
+        tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop
+      simpa [one_div, Function.comp_def] using tendsto_inv_atTop_zero.comp h
   intro he
   rw [he] at hz
   obtain ⟨n, hn⟩ := Set.mem_iUnion.mp hz
@@ -1731,10 +1728,10 @@ theorem w2_7 (F : Set (Fin 3)) :
     ext x; fin_cases x <;> decide
   constructor
   · rintro (h | h | h | h)
-    · exact Or.inl (by simpa using congrArg Set.compl h)
-    · exact Or.inr (Or.inl (by simpa [h₁] using congrArg Set.compl h))
-    · exact Or.inr (Or.inr (Or.inl (by simpa [h₂] using congrArg Set.compl h)))
-    · exact Or.inr (Or.inr (Or.inr (by simpa using congrArg Set.compl h)))
+    · exact Or.inl (by simpa using congrArg (fun A : Set (Fin 3) => Aᶜ) h)
+    · exact Or.inr (Or.inl (by simpa [h₁] using congrArg (fun A : Set (Fin 3) => Aᶜ) h))
+    · exact Or.inr (Or.inr (Or.inl (by simpa [h₂] using congrArg (fun A : Set (Fin 3) => Aᶜ) h)))
+    · exact Or.inr (Or.inr (Or.inr (by simpa using congrArg (fun A : Set (Fin 3) => Aᶜ) h)))
   · rintro (rfl | rfl | rfl | rfl)
     · simp
     · right; left; rw [← h₁, compl_compl]
@@ -1755,7 +1752,7 @@ def sorgenfreyTopology : TopologicalSpace ℝ :=
   generateFrom sorgenfreyBasis
 
 theorem q3_8a : @IsTopologicalBasis ℝ sorgenfreyTopology sorgenfreyBasis := by
-  refine ⟨?_, ?_, rfl⟩
+  refine @IsTopologicalBasis.mk ℝ sorgenfreyTopology sorgenfreyBasis ?_ ?_ rfl
   · rintro U ⟨a,b,hab,rfl⟩ V ⟨c,d,hcd,rfl⟩ x hx
     have hxab : x ∈ Ico a b := hx.1
     have hxcd : x ∈ Ico c d := hx.2
@@ -1772,7 +1769,7 @@ theorem q3_8a : @IsTopologicalBasis ℝ sorgenfreyTopology sorgenfreyBasis := by
 theorem q3_8b : d2_5 (inferInstance : TopologicalSpace ℝ) sorgenfreyTopology := by
   intro U ho
   have hb : sorgenfreyTopology.IsOpen U ↔
-      ∀ x ∈ U, ∃ V ∈ sorgenfreyBasis, x ∈ V ∧ V ⊆ U := q3_8a.isOpen_iff
+      ∀ x ∈ U, ∃ V ∈ sorgenfreyBasis, x ∈ V ∧ V ⊆ U := @IsTopologicalBasis.isOpen_iff ℝ sorgenfreyTopology _ _ q3_8a
   apply hb.mpr
   intro x hx
   obtain ⟨r,hr,hs⟩ := Metric.isOpen_iff.mp ho x hx
@@ -1810,7 +1807,7 @@ theorem q5_9 {X : Type*} (d₁ d₂ : X → X → ℝ) (c C : ℝ)
     refine ⟨c*r,mul_pos hc hr,?_⟩
     intro y hy
     apply hs
-    exact (mul_lt_mul_left hc).mp ((h x y).1.trans_lt hy)
+    exact (mul_lt_mul_left₀ hc).mp ((h x y).1.trans_lt hy)
   · intro ho x hx
     obtain ⟨r,hr,hs⟩ := ho x hx
     refine ⟨r/C,div_pos hr hC,?_⟩
@@ -1834,7 +1831,7 @@ theorem w5_7b : @Continuous ℝ ℝ ⊥ inferInstance id ∧
     ¬ @Continuous ℝ ℝ inferInstance ⊥ id := by
   refine ⟨continuous_def.mpr (fun _ _ => trivial), ?_⟩
   intro hc
-  have ho : IsOpen ({0} : Set ℝ) := hc.isOpen_preimage _ (by trivial)
+  have ho : IsOpen ({0} : Set ℝ) := (@continuous_def ℝ ℝ _ ⊥ id).mp hc _ (by trivial)
   obtain ⟨r,hr,hs⟩ := Metric.isOpen_iff.mp ho 0 (by simp)
   have hm : r/2 ∈ Metric.ball (0 : ℝ) r := by
     change dist (r/2) 0 < r
@@ -1893,7 +1890,10 @@ theorem w15_7 {X : Type*} [MetricSpace X] [CompleteSpace X] [Nonempty X]
     intro y hy
     have hy' : y = s n := hy
     simpa [hy',hxs] using hx
-  exact h (s n) (by rw [← he]; exact isOpen_interior)
+  apply h (s n)
+  change IsOpen (F n)
+  rw [← he]
+  exact isOpen_interior
 
 end RemainingConcreteExamples
 
@@ -1956,7 +1956,7 @@ theorem q2_8 : ∃ t₁ t₂ : TopologicalSpace (Fin 3),
   rintro ⟨t,ht⟩
   have ha := (ht A).mpr (Or.inl (Or.inr (Or.inl rfl)))
   have hb := (ht B).mpr (Or.inr (Or.inr (Or.inl rfl)))
-  have hab : t.IsOpen (A ∪ B) := @IsOpen.union _ t _ _ ha hb
+  have hab : t.IsOpen (A ∪ B) := @IsOpen.union _ _ _ t ha hb
   have h := (ht (A ∪ B)).mp hab
   change (A ∪ B = ∅ ∨ A ∪ B = A ∨ A ∪ B = univ) ∨
     (A ∪ B = ∅ ∨ A ∪ B = B ∨ A ∪ B = univ) at h
@@ -1979,7 +1979,7 @@ def boxBasis : Set (Set (ℕ → ℝ)) :=
   {S | ∃ U : ℕ → Set ℝ, (∀ n, IsOpen (U n)) ∧ S = Set.pi univ U}
 def boxTopology : TopologicalSpace (ℕ → ℝ) := generateFrom boxBasis
 theorem e7_6a : @IsTopologicalBasis (ℕ → ℝ) boxTopology boxBasis := by
-  refine ⟨?_,?_,rfl⟩
+  refine @IsTopologicalBasis.mk (ℕ → ℝ) boxTopology boxBasis ?_ ?_ rfl
   · rintro S ⟨U,hU,rfl⟩ T ⟨V,hV,rfl⟩ x hx
     refine ⟨Set.pi univ (fun n => U n ∩ V n),
       ⟨_,fun n => (hU n).inter (hV n),rfl⟩,?_,?_⟩
@@ -2026,8 +2026,9 @@ def unitSeg := Set.Icc (0 : ℝ) 1
 theorem w6_6a :
     IsOpen {x : unitSeg | (x : ℝ) < 1/2} ∧
     IsOpen {x : unitSeg | 0 < (x : ℝ)} := by
-  exact ⟨isOpen_Iio.preimage continuous_subtype_val,
-    isOpen_Ioi.preimage continuous_subtype_val⟩
+  constructor
+  · exact isOpen_Iio.preimage (continuous_subtypeVal : Continuous (Subtype.val : unitSeg → ℝ))
+  · exact (isOpen_Ioi (a := (0 : ℝ))).preimage (continuous_subtypeVal : Continuous (Subtype.val : unitSeg → ℝ))
 theorem w6_6b :
     closure {x : unitSeg | (x : ℝ) < 1/2} = {x | (x : ℝ) ≤ 1/2} ∧
     closure {x : unitSeg | 0 < (x : ℝ)} = univ := by
@@ -2050,11 +2051,13 @@ theorem w6_6b :
   constructor
   · rw [IsInducing.subtypeVal.closure_eq_preimage_closure_image,h₁,
       closure_Ico (by norm_num : (0 : ℝ) ≠ 1/2)]
-    ext x
+    apply Set.ext
+    intro x
     exact ⟨fun hx => hx.2,fun hx => ⟨x.property.1,hx⟩⟩
   · rw [IsInducing.subtypeVal.closure_eq_preimage_closure_image,h₂,
       closure_Ioc (by norm_num : (0 : ℝ) ≠ 1)]
-    ext x
+    apply Set.ext
+    intro x
     exact ⟨fun _ => Set.mem_univ x,fun _ => x.property⟩
 
 -- TOP-E-5.8: local homeomorphism from C1 regularity and invertible derivative.
@@ -2071,7 +2074,7 @@ theorem e5_8 {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 theorem q14_11 : ¬ Nonempty (ℝ ≃ₜ (Fin 2 → ℝ)) := by
   rintro ⟨e⟩
   have hr : 1 < Module.rank ℝ (Fin 2 → ℝ) := by
-    rw [Module.rank_fin_fun]
+    rw [Module.rank_fun']
     norm_num
   have hc := (isConnected_compl_singleton_of_one_lt_rank hr (e 0)).isPreconnected
   have hi := hc.image e.symm e.symm.continuous.continuousOn
@@ -2116,6 +2119,7 @@ section LastExamples
 theorem e8_5 {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] (U W : Submodule ℝ E) (h : IsCompl U W) :
     Nonempty ((E ⧸ U) ≃ₜ W) := by
+  letI : IsClosed (U : Set E) := U.isClosed_of_finiteDimensional
   let L := U.quotientEquivOfIsCompl W h
   have hL : Continuous L := L.toLinearMap.continuous_of_finiteDimensional
   have hS : Continuous L.symm := L.symm.toLinearMap.continuous_of_finiteDimensional
@@ -2176,7 +2180,7 @@ theorem e9_7b {X : Type*} [Uncountable X] (x : X) :
   · have hh : (univ : Set X).Countable := by
       rw [← Set.union_compl_self ({x} : Set X)]
       exact (Set.countable_singleton x).union hc
-    exact not_countable X (Set.countable_univ_iff.mp hh)
+    exact not_countable (Set.countable_univ_iff.mp hh)
 
 theorem e9_7c {X : Type*} [Uncountable X] :
     ¬ @FirstCountableTopology X (cocountableTopology X) := by
@@ -2254,7 +2258,8 @@ def discreteMetricSpace (X : Type*) : MetricSpace X := by
       intro y hy
       by_cases he : x = y
       · simpa [← he] using hx
-      · simp [discreteDist,he] at hy
+      · exfalso
+        norm_num [discreteDist,he] at hy
     · intro _
       trivial
   · intro x y h
@@ -2263,7 +2268,7 @@ def discreteMetricSpace (X : Type*) : MetricSpace X := by
 theorem e13_7a (X : Type*) :
     @CompleteSpace X (discreteMetricSpace X).toUniformSpace := by
   letI : MetricSpace X := discreteMetricSpace X
-  apply complete_of_cauchySeq_tendsto
+  apply UniformSpace.complete_of_cauchySeq_tendsto
   intro s hs
   obtain ⟨N,hN⟩ := Metric.cauchySeq_iff.mp hs (1/2) (by norm_num)
   have he : ∀ n ≥ N, s n = s N := by
@@ -2292,7 +2297,8 @@ theorem e13_7b (X : Type*) [Infinite X] :
       change discreteDist x y < 1/2 at hxy
       by_cases he : x = y
       · simpa [he] using hyF
-      · simp [discreteDist,he] at hxy
+      · exfalso
+        norm_num [discreteDist,he] at hxy
     exact Set.infinite_univ (hF.subset hall)
 
 end LastExamples
@@ -2338,10 +2344,16 @@ theorem e13_8 (n : ℕ) :
     · exact continuous_const
   refine hK.of_isClosed_subset hc ?_
   intro A hA i j
-  have hU : A ∈ Matrix.unitaryGroup (Fin n) ℝ :=
-    Matrix.mem_orthogonalGroup_iff'.mpr hA
-  have hb := Matrix.entry_norm_bound_of_unitary hU i j
-  exact abs_le.mp (by simpa [Real.norm_eq_abs] using hb)
+  have hA' : A.transpose * A = 1 := hA
+  have hsum : ∑ k : Fin n, (A k j)^2 = 1 := by
+    have he := congrArg (fun M : Matrix (Fin n) (Fin n) ℝ => M j j) hA'
+    simpa [Matrix.mul_apply, Matrix.transpose_apply, pow_two] using he
+  have hsq : (A i j)^2 ≤ 1 := by
+    rw [← hsum]
+    exact Finset.single_le_sum (f := fun k : Fin n => (A k j)^2)
+      (fun k _ => sq_nonneg _) (Finset.mem_univ i)
+  change -1 ≤ A i j ∧ A i j ≤ 1
+  constructor <;> nlinarith
 
 -- TOP-E-15.8: quantitative contraction argument on the closed ball.
 -- The derivative bound is expressed with DF-I instead of I-DF
@@ -2366,7 +2378,6 @@ theorem e15_8 {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
       (φ := ContinuousLinearMap.id ℝ E) hd hb hz hx
     have he : G x - G z = -(F x - F z - (ContinuousLinearMap.id ℝ E) (x-z)) := by
       dsimp [G]
-      simp only [ContinuousLinearMap.id_apply]
       abel
     rw [he,norm_neg]
     exact hh
@@ -2385,7 +2396,9 @@ theorem e15_8 {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     simpa [B,Metric.mem_closedBall,dist_eq_norm] using hn
   let T : B → B := fun x => ⟨G x + y,hmap x x.property⟩
   letI : Nonempty B := ⟨⟨0,hzero⟩⟩
-  letI : CompleteSpace B := isClosed_closedBall.isComplete.completeSpace_coe
+  letI : CompleteSpace B := by
+    dsimp [B]
+    infer_instance
   have hT : ContractingWith q T := by
     apply (d15_1 q T).mpr
     refine ⟨hq,?_⟩
@@ -2469,8 +2482,8 @@ theorem e14_10a : IsPreconnected boundedSineCurve := by
     · apply Tendsto.prodMk_nhds
       · apply squeeze_zero (fun n => (hx n).1.le) (fun n => (hx n).2)
         have hh : Tendsto (fun n : ℕ => (n : ℝ)+1) atTop atTop :=
-          tendsto_natCast_atTop_atTop.atTop_add_const_right 1
-        simpa [one_div] using tendsto_inv_atTop_zero.comp hh
+          tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop
+        simpa [one_div, Function.comp_def] using tendsto_inv_atTop_zero.comp hh
       · exact tendsto_const_nhds
 
 theorem sineGraph_of_positive {p : ℝ × ℝ} (hp : p ∈ boundedSineCurve)
@@ -2496,7 +2509,8 @@ theorem e14_10b : ¬ IsPathConnected boundedSineCurve := by
   have ht0 : t0 < 1 := by
     apply lt_of_le_of_ne (unitInterval.le_one t0)
     intro he
-    rw [he,Path.target p] at hz
+    have he' : t0 = (1 : unitInterval) := Subtype.ext he
+    rw [he',Path.target p] at hz
     norm_num at hz
   obtain ⟨δ,hδ,hd⟩ := Metric.continuousAt_iff.mp (hv.continuousAt (x := t0)) 1 (by norm_num)
   let t1 : unitInterval := ⟨min ((t0 : ℝ)+δ/2) 1,
@@ -2518,11 +2532,12 @@ theorem e14_10b : ¬ IsPathConnected boundedSineCurve := by
     obtain ⟨t,ht,he⟩ := hIV ⟨hx.1.le,hx.2⟩
     have hdt : dist t t0 < δ := by
       change dist (t : ℝ) (t0 : ℝ) < δ
-      rw [Real.dist_eq,abs_of_nonneg (sub_nonneg.mpr ht.1)]
+      rw [Real.dist_eq,abs_of_nonneg (sub_nonneg.mpr (show (t0 : ℝ) ≤ (t : ℝ) from ht.1))]
       have hle : (t : ℝ) ≤ min ((t0 : ℝ)+δ/2) 1 := ht.2
       linarith [min_le_left ((t0 : ℝ)+δ/2) (1 : ℝ)]
+    change (p t).1 = x at he
     refine ⟨t,?_,?_⟩
-    · simpa [Real.dist_eq] using hd t hdt
+    · simpa [Real.dist_eq] using hd hdt
     · have hp : 0 < (p t).1 := by rw [he]; exact hx.1
       rw [sineGraph_of_positive (hmem t) hp,he,hs]
   obtain ⟨t,hpos,hepos⟩ := hnear 1 (by norm_num)
@@ -2605,7 +2620,7 @@ theorem d10_1c : T2Space X ↔
     letI := h
     exact t2_separation hxy
   · intro h
-    exact ⟨fun hxy => h _ _ hxy⟩
+    exact ⟨h⟩
 
 -- TOP-P-10.5: include the T1 convention explicitly.
 theorem p10_5d [T1Space X] : d10_4Regular (X := X) ↔
@@ -2657,7 +2672,7 @@ theorem d7_1 :
   · apply le_generateFrom
     rintro U ⟨j,V,hV,rfl⟩
     exact hV.preimage (continuous_apply j)
-  · apply t7_3b
+  · apply t7_3b (J := J) (X := X)
     intro j
     apply continuous_def.mpr
     intro V hV
