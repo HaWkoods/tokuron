@@ -1,0 +1,43 @@
+name: Check CAL2 draft PDF
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'verification/drafts/CAL2-a5.tex'
+      - '.github/workflows/check-cal2-draft.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: tokuron-cal2-draft
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install pLaTeX
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-lang-japanese texlive-latex-extra texlive-fonts-recommended poppler-utils lmodern fonts-ipafont
+      - name: Compile draft and collect diagnostics
+        run: |
+          set -euo pipefail
+          mkdir -p draft-build
+          cp verification/drafts/CAL2-a5.tex draft-build/CAL2.tex
+          cd draft-build
+          platex -kanji=utf8 -interaction=nonstopmode -halt-on-error CAL2.tex > pass1.txt 2>&1 || { tail -100 pass1.txt; exit 1; }
+          platex -kanji=utf8 -interaction=nonstopmode -halt-on-error CAL2.tex > pass2.txt 2>&1 || { tail -100 pass2.txt; exit 1; }
+          dvipdfmx CAL2.dvi
+          pdfinfo CAL2.pdf | tee pdfinfo.txt
+          grep -E 'Overfull|Underfull|Warning|undefined' CAL2.log > diagnostics.txt || true
+          cat diagnostics.txt
+          if grep -Ei 'undefined references|undefined citations|Reference .* undefined|Citation .* undefined' CAL2.log; then exit 1; fi
+          pdftoppm -r 110 -png CAL2.pdf page
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: CAL2-A5-draft
+          path: draft-build/
+          if-no-files-found: warn
