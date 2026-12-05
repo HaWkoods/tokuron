@@ -100,3 +100,10 @@ CAL2-004: commit `f59145f652db734f26bf87c1f5001facee8cb811`、blob `67e08a07f5d1
 | 50–51 | box_volume_measure_agreement, jordan_null_measure_bound, jordan_null_is_measure_zero, jordan_null_compact_measure_zero, jordan_measurable_frontier_measure_zero | 矩形体積の一致、有限被覆によるJordan零集合からLebesgue零集合への一方向。境界判定の逆方向・指示関数のDarboux可積分性の同値は未完。 |
 
 この補完によって原稿の64件が完全に形式化されたとはしない。特にJordan積分の構成、変数変換公式のJordan版、偏微分と高階微分の対応、原稿証明の依存関係は未完。
+
+## CAL2-005 修正
+
+- CAL2-004: 122公理報告、121正常報告、1 sorryAx、1エラー、4警告。詳細は [CAL2-004.json](../results/CAL2-004.json)。Darbouxの条件付き補題、Jordan零集合からLebesgue零集合への一方向、交代級数、正則な制約微分に対する乗数正規化は実行成功。
+- CAL2-005 commit: `adace31c957da5d80a17e5bd1af2f9e0b9bde01c`、blob: `8872b62d8d747cc85d820eb4c44074a08e6d270f`。
+- 122件の検査対象を保持。頻繁に成立する下界と零への収束の矛盾を Filter.Eventually の直接証明に修正し、letI と未使用変数の警告を修正。未実行。
+- 全64件の完全な定理文対応、共通細分、Jordan境界判定、原稿証明・依存関係監査は未完。公開原稿は変更しない。
