@@ -5,7 +5,7 @@ open scoped Topology BigOperators NNReal
 
 namespace Tokuron.CAL2
 
--- CAL2-003: repaired expanded statement and reduction checks. Interval and measure integrals in Mathlib are
+-- CAL2-004: bridge and correspondence checks statement and reduction checks. Interval and measure integrals in Mathlib are
 -- Lebesgue integrals, not the Darboux/Jordan definitions in the lecture.
 -- Their correspondence and the printed proofs are separate obligations.
 
@@ -811,6 +811,206 @@ theorem gaussian_improper_value (a b : ℕ → ℝ)
 
 end Polar
 
+
+section DarbouxBridge
+
+-- Common refinements are an explicit hypothesis, rather than silently
+-- assuming the refinement geometry has been formalized.
+theorem darboux_actual_criterion {a b : ℝ} (f : ℝ → ℝ)
+    (hne : Nonempty (Partition a b))
+    (hl : BddAbove (Set.range (lowerSum (a := a) (b := b) f)))
+    (hu : BddBelow (Set.range (upperSum (a := a) (b := b) f)))
+    (hcross : ∀ P Q : Partition a b, lowerSum f P ≤ upperSum f Q)
+    (href : ∀ P Q : Partition a b, ∃ R : Partition a b,
+      lowerSum f P ≤ lowerSum f R ∧ upperSum f R ≤ upperSum f Q) :
+    DarbouxIntegrable (a := a) (b := b) f ↔
+      ∀ ε > 0, ∃ P : Partition a b, upperSum f P - lowerSum f P < ε := by
+  letI := hne
+  let l := sSup (Set.range (lowerSum (a := a) (b := b) f))
+  let u := sInf (Set.range (upperSum (a := a) (b := b) f))
+  have hlow : ∀ P : Partition a b, lowerSum f P ≤ l :=
+    fun P => le_csSup hl ⟨P,rfl⟩
+  have hupp : ∀ P : Partition a b, u ≤ upperSum f P :=
+    fun P => csInf_le hu ⟨P,rfl⟩
+  have hle : l ≤ u := by
+    apply le_csInf (Set.range_nonempty _)
+    rintro _ ⟨Q,rfl⟩
+    apply csSup_le (Set.range_nonempty _)
+    rintro _ ⟨P,rfl⟩
+    exact hcross P Q
+  have hap : ∀ ε > 0, ∃ P : Partition a b,
+      l-ε < lowerSum f P ∧ upperSum f P < u+ε := by
+    intro ε hε
+    obtain ⟨x,hx,hx'⟩ := exists_lt_of_lt_csSup (Set.range_nonempty
+      (lowerSum (a := a) (b := b) f)) (show l-ε < l by linarith)
+    obtain ⟨P,rfl⟩ := hx
+    obtain ⟨y,hy,hy'⟩ := exists_lt_of_csInf_lt (Set.range_nonempty
+      (upperSum (a := a) (b := b) f)) (show u < u+ε by linarith)
+    obtain ⟨Q,rfl⟩ := hy
+    obtain ⟨R,hR,hR'⟩ := href P Q
+    exact ⟨R,hx'.trans_le hR,hR'.trans_lt hy'⟩
+  exact darboux_gap_criterion _ _ l u hlow hupp hle hap
+
+-- A bridge from certified integral bounds to equality of Darboux and
+-- Lebesgue values, without assuming the two values are equal.
+theorem darboux_value_identification {a b : ℝ} (f : ℝ → ℝ)
+    (hne : Nonempty (Partition a b))
+    (hl : BddAbove (Set.range (lowerSum (a := a) (b := b) f)))
+    (hu : BddBelow (Set.range (upperSum (a := a) (b := b) f)))
+    (h : DarbouxIntegrable (a := a) (b := b) f)
+    (hb : ∀ P : Partition a b,
+      lowerSum f P ≤ (∫ x in a..b, f x) ∧
+        (∫ x in a..b, f x) ≤ upperSum f P) :
+    sSup (Set.range (lowerSum (a := a) (b := b) f)) = ∫ x in a..b, f x := by
+  letI := hne
+  apply le_antisymm
+  · apply csSup_le (Set.range_nonempty _)
+    rintro _ ⟨P,rfl⟩
+    exact (hb P).1
+  · change sSup (Set.range (lowerSum (a := a) (b := b) f)) =
+      sInf (Set.range (upperSum (a := a) (b := b) f)) at h
+    rw [h]
+    apply le_csInf (Set.range_nonempty _)
+    rintro _ ⟨P,rfl⟩
+    exact (hb P).2
+
+theorem partition_cell_integral_bounds {a b : ℝ} (f : ℝ → ℝ)
+    (P : Partition a b) (i : Fin P.n)
+    (hf : IntervalIntegrable f volume (P.points i.castSucc) (P.points i.succ))
+    (hl : BddBelow (f '' cell P i)) (hu : BddAbove (f '' cell P i)) :
+    sInf (f '' cell P i) * width P i ≤
+        (∫ x in P.points i.castSucc..P.points i.succ, f x) ∧
+      (∫ x in P.points i.castSucc..P.points i.succ, f x) ≤
+        sSup (f '' cell P i) * width P i := by
+  exact integral_two_sided_bound f _ _ _ _
+    (P.strict.monotone (Fin.castSucc_le_succ i)) hf
+    (fun x hx => ⟨csInf_le hl ⟨x,hx,rfl⟩,le_csSup hu ⟨x,hx,rfl⟩⟩)
+
+theorem log_integral_definition (x : ℝ) (hx : 0 < x) :
+    (∫ t in 1..x, t⁻¹) = Real.log x := by
+  rw [integral_inv_of_pos one_pos hx, div_one]
+
+end DarbouxBridge
+
+section FurtherSeriesAudit
+theorem alternating_convergence_and_error (b : ℕ → ℝ)
+    (hm : Antitone b) (hn : ∀ n, 0 ≤ b n)
+    (hz : Tendsto b atTop (𝓝 0)) :
+    ∃ L : ℝ, Tendsto (fun n => ∑ i ∈ Finset.range n, (-1)^i*b i) atTop (𝓝 L) ∧
+      ∀ n, |L - (∑ i ∈ Finset.range n, (-1)^i*b i)| ≤ b n := by
+  obtain ⟨L,hL⟩ := hm.tendsto_alternating_series_of_tendsto_zero hz
+  refine ⟨L,hL,?_⟩
+  intro n
+  let S := fun k : ℕ => ∑ i ∈ Finset.range k, (-1 : ℝ)^i*b i
+  have hstep : S (n+1) - S n = (-1 : ℝ)^n*b n := by
+    simp [S, Finset.sum_range_succ]
+  have habs : |S (n+1)-S n| ≤ b n := by
+    rw [hstep,abs_mul,abs_pow]
+    simp [abs_of_nonneg (hn n)]
+  have heven : ∀ k : ℕ, S (2*k) ≤ L := fun k => hm.alternating_series_le_tendsto hL k
+  have hodd : ∀ k : ℕ, L ≤ S (2*k+1) := fun k => hm.tendsto_le_alternating_series hL k
+  rcases Nat.even_or_odd n with ⟨k,hk⟩ | ⟨k,hk⟩
+  · have he : n = 2*k := by omega
+    have hs : S n ≤ L := he ▸ heven k
+    have ht : L ≤ S (n+1) := by rw [he]; exact hodd k
+    exact alternating_remainder_bound (S n) (S (n+1)) L (b n)
+      ⟨min_le_iff.mpr (Or.inl hs),le_max_iff.mpr (Or.inr ht)⟩ habs
+  · have he : n = 2*k+1 := by omega
+    have hs : L ≤ S n := he ▸ hodd k
+    have ht : S (n+1) ≤ L := by
+      rw [show n+1 = 2*(k+1) by omega]
+      exact heven (k+1)
+    exact alternating_remainder_bound (S n) (S (n+1)) L (b n)
+      ⟨min_le_iff.mpr (Or.inr ht),le_max_iff.mpr (Or.inl hs)⟩ habs
+
+theorem series_root_divergence_from_frequent_lower_bound (a : ℕ → ℂ)
+    (h : ∃ᶠ n in atTop, 1 ≤ ‖a n‖) : ¬ Summable a := by
+  intro hs
+  have ht : Tendsto (fun n => ‖a n‖) atTop (𝓝 0) := by
+    simpa using hs.tendsto_atTop_zero.norm
+  exact h.not_eventually (ht.eventually (gt_mem_nhds (show (0 : ℝ) < 1 by norm_num)))
+
+end FurtherSeriesAudit
+
+section JordanBridge
+open scoped ENNReal
+
+theorem box_volume_measure_agreement {n : ℕ} (a b : Fin n → ℝ) :
+    volume (boxSet a b) = ENNReal.ofReal (boxVolume a b) := by
+  rw [boxSet, Set.pi_univ_Icc, Real.volume_Icc_pi]
+  unfold boxVolume
+  rw [ENNReal.ofReal_prod_of_nonneg]
+  · apply Finset.prod_congr rfl
+    intro i _
+    by_cases h : 0 ≤ b i-a i
+    · rw [max_eq_left h]
+    · rw [max_eq_right (le_of_not_ge h), ENNReal.ofReal_zero,
+        ENNReal.ofReal_eq_zero.mpr (le_of_not_ge h)]
+  · exact fun _ _ => le_max_right _ _
+
+theorem jordan_null_measure_bound {n : ℕ} (S : Set (Fin n → ℝ))
+    (h : JordanNull S) (ε : ℝ) (hε : 0 < ε) :
+    volume S ≤ ENNReal.ofReal ε := by
+  obtain ⟨k,a,b,hc,hv⟩ := h ε hε
+  calc
+    volume S ≤ volume (⋃ j, boxSet (a j) (b j)) := measure_mono hc
+    _ ≤ ∑' j, volume (boxSet (a j) (b j)) := measure_iUnion_le _
+    _ = ENNReal.ofReal (∑ j, boxVolume (a j) (b j)) := by
+      rw [tsum_fintype]
+      simp_rw [box_volume_measure_agreement]
+      rw [ENNReal.ofReal_sum_of_nonneg]
+      exact fun j _ => jordan_box_volume_nonnegative (a j) (b j)
+    _ ≤ ENNReal.ofReal ε := ENNReal.ofReal_le_ofReal hv.le
+
+theorem jordan_null_is_measure_zero {n : ℕ} (S : Set (Fin n → ℝ))
+    (h : JordanNull S) : volume S = 0 := by
+  have hb := jordan_null_measure_bound S h 1 one_pos
+  have ht : volume S ≠ ⊤ := ne_of_lt (hb.trans_lt ENNReal.ofReal_lt_top)
+  by_contra hn
+  have hp : 0 < (volume S).toReal := ENNReal.toReal_pos hn ht
+  have he := jordan_null_measure_bound S h ((volume S).toReal/2) (by linarith)
+  have he' := ENNReal.toReal_mono ENNReal.ofReal_ne_top he
+  rw [ENNReal.toReal_ofReal (by positivity : 0 ≤ (volume S).toReal/2)] at he'
+  linarith
+
+theorem jordan_null_compact_measure_zero {n : ℕ} (S : Set (Fin n → ℝ))
+    (h : JordanNull S) : volume (closure S) = 0 :=
+  jordan_null_is_measure_zero _ (jordan_null_closed_cover S h)
+
+theorem jordan_measurable_frontier_measure_zero {n : ℕ} (S : Set (Fin n → ℝ))
+    (h : JordanMeasurable S) : volume (frontier S) = 0 :=
+  jordan_null_is_measure_zero _ h.2
+
+end JordanBridge
+
+section LagrangeNormalization
+variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+  [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
+
+theorem lagrange_regular_multipliers (f : E → F) (g : E → ℝ) (a : E)
+    (A : E →L[ℝ] F) (B : E →L[ℝ] ℝ)
+    (he : IsLocalExtrOn g {x | f x = f a} a)
+    (hf : HasStrictFDerivAt f A a) (hg : HasStrictFDerivAt g B a)
+    (hs : Function.Surjective A) :
+    ∃ L : Module.Dual ℝ F, ∀ x, B x = L (A x) := by
+  obtain ⟨L,c,hn,h⟩ := lagrange_general_multipliers f g a A B he hf hg
+  have hc : c ≠ 0 := by
+    intro hc
+    have hz : L = 0 := by
+      ext y
+      obtain ⟨x,rfl⟩ := hs y
+      simpa [hc] using h x
+    exact hn (by simp [hz,hc])
+  refine ⟨(-c⁻¹) • L,?_⟩
+  intro x
+  have hx := h x
+  change L (A x)+c*B x=0 at hx
+  change B x = -c⁻¹*L (A x)
+  field_simp
+  nlinarith
+
+end LagrangeNormalization
+
 #print axioms darboux_gap_criterion
 #print axioms continuous_interval_integrable
 #print axioms integral_additivity
@@ -923,5 +1123,18 @@ end Polar
 #print axioms gaussian_integrable
 #print axioms gaussian_improper_value
 
-#eval IO.println "END CAL2-003"
+#print axioms darboux_actual_criterion
+#print axioms darboux_value_identification
+#print axioms partition_cell_integral_bounds
+#print axioms log_integral_definition
+#print axioms alternating_convergence_and_error
+#print axioms series_root_divergence_from_frequent_lower_bound
+#print axioms box_volume_measure_agreement
+#print axioms jordan_null_measure_bound
+#print axioms jordan_null_is_measure_zero
+#print axioms jordan_null_compact_measure_zero
+#print axioms jordan_measurable_frontier_measure_zero
+#print axioms lagrange_regular_multipliers
+
+#eval IO.println "END CAL2-004"
 end Tokuron.CAL2
