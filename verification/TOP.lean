@@ -1912,5 +1912,201 @@ end RemainingConcreteExamples
 #print axioms w8_4
 #print axioms w15_3
 #print axioms w15_7
+section ConcreteTopologyCompletion
+-- TOP-Q-2.8: a three-point counterexample.
+def oneOpenTopology {X : Type*} (A : Set X) : TopologicalSpace X where
+  IsOpen U := U = ∅ ∨ U = A ∨ U = univ
+  isOpen_univ := Or.inr (Or.inr rfl)
+  isOpen_inter := by
+    rintro U V (rfl | rfl | rfl) (rfl | rfl | rfl) <;> simp
+  isOpen_sUnion := by
+    classical
+    intro S hS
+    by_cases hu : univ ∈ S
+    · right; right
+      exact Set.eq_univ_of_forall fun x => Set.mem_sUnion.mpr ⟨univ,hu,Set.mem_univ x⟩
+    · by_cases ha : A ∈ S
+      · right; left
+        apply Subset.antisymm
+        · intro x hx
+          obtain ⟨U,hU,hxU⟩ := Set.mem_sUnion.mp hx
+          rcases hS U hU with he | he | he
+          · simpa [he] using hxU
+          · simpa [he] using hxU
+          · exact (hu (he ▸ hU)).elim
+        · intro x hx
+          exact Set.mem_sUnion.mpr ⟨A,ha,hx⟩
+      · left
+        apply Set.eq_empty_iff_forall_notMem.mpr
+        intro x hx
+        obtain ⟨U,hU,hxU⟩ := Set.mem_sUnion.mp hx
+        rcases hS U hU with he | he | he
+        · simpa [he] using hxU
+        · exact ha (he ▸ hU)
+        · exact hu (he ▸ hU)
+
+theorem q2_8 : ∃ t₁ t₂ : TopologicalSpace (Fin 3),
+    ¬ ∃ t : TopologicalSpace (Fin 3), ∀ U : Set (Fin 3),
+      t.IsOpen U ↔ t₁.IsOpen U ∨ t₂.IsOpen U := by
+  let A : Set (Fin 3) := {0}
+  let B : Set (Fin 3) := {1}
+  refine ⟨oneOpenTopology A,oneOpenTopology B,?_⟩
+  rintro ⟨t,ht⟩
+  have ha := (ht A).mpr (Or.inl (Or.inr (Or.inl rfl)))
+  have hb := (ht B).mpr (Or.inr (Or.inr (Or.inl rfl)))
+  have hab : t.IsOpen (A ∪ B) := @IsOpen.union _ t _ _ ha hb
+  have h := (ht (A ∪ B)).mp hab
+  change (A ∪ B = ∅ ∨ A ∪ B = A ∨ A ∪ B = univ) ∨
+    (A ∪ B = ∅ ∨ A ∪ B = B ∨ A ∪ B = univ) at h
+  rcases h with (he | he | he) | (he | he | he)
+  · have hm : (0 : Fin 3) ∈ A ∪ B := by simp [A]
+    rw [he] at hm; exact hm
+  · have hm : (1 : Fin 3) ∈ A ∪ B := by simp [B]
+    rw [he] at hm; simpa [A] using hm
+  · have hm : (2 : Fin 3) ∈ A ∪ B := by rw [he]; trivial
+    simpa [A,B] using hm
+  · have hm : (1 : Fin 3) ∈ A ∪ B := by simp [B]
+    rw [he] at hm; exact hm
+  · have hm : (0 : Fin 3) ∈ A ∪ B := by simp [A]
+    rw [he] at hm; simpa [B] using hm
+  · have hm : (2 : Fin 3) ∈ A ∪ B := by rw [he]; trivial
+    simpa [A,B] using hm
+
+-- TOP-E-7.6: box topology and its strict difference from the product.
+def boxBasis : Set (Set (ℕ → ℝ)) :=
+  {S | ∃ U : ℕ → Set ℝ, (∀ n, IsOpen (U n)) ∧ S = Set.pi univ U}
+def boxTopology : TopologicalSpace (ℕ → ℝ) := generateFrom boxBasis
+theorem e7_6a : @IsTopologicalBasis (ℕ → ℝ) boxTopology boxBasis := by
+  refine ⟨?_,?_,rfl⟩
+  · rintro S ⟨U,hU,rfl⟩ T ⟨V,hV,rfl⟩ x hx
+    refine ⟨Set.pi univ (fun n => U n ∩ V n),
+      ⟨_,fun n => (hU n).inter (hV n),rfl⟩,?_,?_⟩
+    · intro n hn
+      exact ⟨hx.1 n hn,hx.2 n hn⟩
+    · intro y hy
+      exact ⟨fun n hn => (hy n hn).1,fun n hn => (hy n hn).2⟩
+  · apply Set.eq_univ_of_forall
+    intro x
+    exact Set.mem_sUnion.mpr ⟨Set.pi univ (fun _ => univ),
+      ⟨_,fun _ => isOpen_univ,rfl⟩,by simp⟩
+
+def unitBox : Set (ℕ → ℝ) := Set.pi univ (fun _ => Ioo (-1 : ℝ) 1)
+theorem e7_6b : boxTopology.IsOpen unitBox ∧ ¬ IsOpen unitBox := by
+  refine ⟨GenerateOpen.basic _ ⟨_,fun _ => isOpen_Ioo,rfl⟩,?_⟩
+  intro ho
+  have hz : (fun _ : ℕ => (0 : ℝ)) ∈ unitBox := by
+    intro n hn; norm_num
+  obtain ⟨F,U,hU,hsub⟩ := isOpen_pi_iff.mp ho _ hz
+  classical
+  let j : ℕ := F.sup id + 1
+  have hj : j ∉ F := by
+    intro h
+    have hh := Finset.le_sup (f := id) h
+    change j ≤ F.sup id at hh
+    dsimp [j] at hh
+    omega
+  let y : ℕ → ℝ := fun n => if n = j then 2 else 0
+  have hy : y ∈ (F : Set ℕ).pi U := by
+    intro n hn
+    have hnj : n ≠ j := fun he => hj (he ▸ hn)
+    simpa [y,hnj] using (hU n hn).2
+  have hbad := hsub hy j (Set.mem_univ j)
+  norm_num [y] at hbad
+
+-- TOP-Q-7.7: product of arbitrary subspaces with their relative topologies.
+theorem q7_7 {J : Type w} {X : J → Type u} [∀ j, TopologicalSpace (X j)]
+    (A : ∀ j, Set (X j)) :
+    IsEmbedding (fun x : (∀ j, A j) => fun j => (x j : X j)) :=
+  IsEmbedding.piMap (fun j => IsEmbedding.subtypeVal)
+
+-- TOP-W-6.6: relative open intervals and their closures in [0,1].
+def unitSeg := Set.Icc (0 : ℝ) 1
+theorem w6_6a :
+    IsOpen {x : unitSeg | (x : ℝ) < 1/2} ∧
+    IsOpen {x : unitSeg | 0 < (x : ℝ)} := by
+  exact ⟨isOpen_Iio.preimage continuous_subtype_val,
+    isOpen_Ioi.preimage continuous_subtype_val⟩
+theorem w6_6b :
+    closure {x : unitSeg | (x : ℝ) < 1/2} = {x | (x : ℝ) ≤ 1/2} ∧
+    closure {x : unitSeg | 0 < (x : ℝ)} = univ := by
+  have h₁ : (Subtype.val : unitSeg → ℝ) '' {x : unitSeg | (x : ℝ) < 1/2} =
+      Ico (0 : ℝ) (1/2) := by
+    ext z
+    constructor
+    · rintro ⟨x,hx,rfl⟩
+      exact ⟨x.property.1,hx⟩
+    · intro hz
+      exact ⟨⟨z,⟨hz.1,by linarith [hz.2]⟩⟩,hz.2,rfl⟩
+  have h₂ : (Subtype.val : unitSeg → ℝ) '' {x : unitSeg | 0 < (x : ℝ)} =
+      Ioc (0 : ℝ) 1 := by
+    ext z
+    constructor
+    · rintro ⟨x,hx,rfl⟩
+      exact ⟨hx,x.property.2⟩
+    · intro hz
+      exact ⟨⟨z,⟨hz.1.le,hz.2⟩⟩,hz.1,rfl⟩
+  constructor
+  · rw [IsInducing.subtypeVal.closure_eq_preimage_closure_image,h₁,
+      closure_Ico (by norm_num : (0 : ℝ) ≠ 1/2)]
+    ext x
+    exact ⟨fun hx => hx.2,fun hx => ⟨x.property.1,hx⟩⟩
+  · rw [IsInducing.subtypeVal.closure_eq_preimage_closure_image,h₂,
+      closure_Ioc (by norm_num : (0 : ℝ) ≠ 1)]
+    ext x
+    exact ⟨fun _ => Set.mem_univ x,fun _ => x.property⟩
+
+-- TOP-E-5.8: local homeomorphism from C1 regularity and invertible derivative.
+theorem e5_8 {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [CompleteSpace E] [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
+    (f : E → F) (a : E) (D : E ≃L[ℝ] F)
+    (hc : ContDiffAt ℝ 1 f a) (hd : HasFDerivAt f (D : E →L[ℝ] F) a) :
+    ∃ e : OpenPartialHomeomorph E F, a ∈ e.source ∧ (e : E → F) = f := by
+  have hs := hc.hasStrictFDerivAt hd (by norm_num)
+  exact ⟨hs.toOpenPartialHomeomorph f,hs.mem_toOpenPartialHomeomorph_source,rfl⟩
+
+-- TOP-Q-14.11: real line and plane cannot be homeomorphic because their
+-- punctured spaces have different connectedness.
+theorem q14_11 : ¬ Nonempty (ℝ ≃ₜ (Fin 2 → ℝ)) := by
+  rintro ⟨e⟩
+  have hr : 1 < Module.rank ℝ (Fin 2 → ℝ) := by
+    rw [Module.rank_fin_fun]
+    norm_num
+  have hc := (isConnected_compl_singleton_of_one_lt_rank hr (e 0)).isPreconnected
+  have hi := hc.image e.symm e.symm.continuous.continuousOn
+  have he : e.symm '' ({e 0}ᶜ : Set (Fin 2 → ℝ)) = ({0}ᶜ : Set ℝ) := by
+    ext x
+    constructor
+    · rintro ⟨y,hy,rfl⟩
+      intro hz
+      apply hy
+      change y = e 0
+      rw [← hz]
+      exact (e.apply_symm_apply y).symm
+    · intro hx
+      refine ⟨e x,?_,e.symm_apply_apply x⟩
+      intro heq
+      exact hx (e.injective heq)
+  rw [he] at hi
+  have ho := isPreconnected_iff_ordConnected.mp hi
+  have hm : (0 : ℝ) ∈ ({0}ᶜ : Set ℝ) :=
+    ho.out (show (-1 : ℝ) ∈ ({0}ᶜ : Set ℝ) by norm_num)
+      (show (1 : ℝ) ∈ ({0}ᶜ : Set ℝ) by norm_num) (by norm_num)
+  simpa using hm
+
+end ConcreteTopologyCompletion
+
+#print axioms oneOpenTopology
+#print axioms q2_8
+#print axioms boxBasis
+#print axioms boxTopology
+#print axioms e7_6a
+#print axioms unitBox
+#print axioms e7_6b
+#print axioms q7_7
+#print axioms unitSeg
+#print axioms w6_6a
+#print axioms w6_6b
+#print axioms e5_8
+#print axioms q14_11
 end
 end Tokuron.TOP
