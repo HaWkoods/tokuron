@@ -5,7 +5,7 @@ open scoped BigOperators InnerProductSpace
 
 namespace Tokuron.LIN2
 
--- LIN2-005. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
+-- LIN2-006. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
 -- Library results are not a verification of the printed proofs.
 -- Mathlib's inner product is linear in the second slot; the lecture
 -- uses the reversed convention.
@@ -864,7 +864,7 @@ theorem dual_transpose_matrix {ι κ : Type*} [Fintype ι] [Fintype κ]
     LinearMap.toMatrix c.dualBasis b.dualBasis T.dualMap =
       (LinearMap.toMatrix b c T).transpose := by
   ext i j
-  simp [LinearMap.toMatrix_apply,Matrix.transpose_apply,Basis.dualBasis_apply]
+  simp [LinearMap.toMatrix_apply,Matrix.transpose_apply]
 
 theorem quotient_dual_natural_range (U : Submodule K V) :
     LinearMap.range U.mkQ.dualMap = U.dualAnnihilator :=
@@ -884,7 +884,7 @@ theorem coprime_kernel_isCompl_on_top (T : Module.End K V)
   · rw [disjoint_iff_inf_le]
     intro v hv
     have h0 := coprime_kernel_disjoint T p q a b hab v hv.1 hv.2
-    simpa [h0]
+    simp [h0]
   · rw [codisjoint_iff_le_sup, ← coprime_kernel_sup T p q ⟨a,b,hab⟩,hz]
     simp
 
@@ -937,8 +937,11 @@ theorem projection_basis_formula (U : Submodule 𝕜 E)
     have hz := (U.sub_starProjection_mem_orthogonal x) (b i) (b i).property
     rw [inner_sub_right,sub_eq_zero] at hz
     exact hz.symm
-  simpa only [Submodule.coe_sum,Submodule.coe_smul,Submodule.coe_inner,hinner,
-    Submodule.starProjection_apply] using h.symm
+  calc
+    U.starProjection x = ∑ i, inner 𝕜 (b i : E) (U.starProjection x) • (b i : E) := by
+      simpa only [Submodule.coe_sum,Submodule.coe_smul,Submodule.coe_inner,
+        Submodule.starProjection_apply] using h.symm
+    _ = _ := by simp_rw [hinner]
 
 theorem adjoint_unique (T : E →ₗ[𝕜] F) (S : F →ₗ[𝕜] E) :
     S = T.adjoint ↔ ∀ y x, inner 𝕜 (S y) x = inner 𝕜 y (T x) :=
@@ -993,7 +996,7 @@ theorem svd_left_orthonormal_family (T : E →ₗ[𝕜] F)
   rw [(orthonormal_iff_ite.mp v.orthonormal) i.val j.val]
   by_cases he : i=j
   · subst j
-    simp [hi',map_inv₀,RCLike.conj_ofReal, RCLike.ofReal_pow]
+    simp [map_inv₀,RCLike.conj_ofReal, RCLike.ofReal_pow]
     field_simp
   · have hne : i.val ≠ j.val := fun hh => he (Subtype.ext hh)
     simp [he,hne]
@@ -1024,15 +1027,15 @@ theorem svd_full_basis (T : E →ₗ[𝕜] F) : FullSVDGoal T := by
     have h := (svd_left_orthonormal_family T v hv).comp e he
     convert h using 1
     funext j
-    simp [S,w,e,Set.domRestrict,j.property]
+    have hj : j.val.val < r := j.property
+    simp [w,e,Set.domRestrict,hj]
   obtain ⟨u,hu⟩ := hw.exists_orthonormalBasis_extension_of_card_eq
     (by simp [m])
   refine ⟨v,u,?_,?_⟩
   · intro i j hij hi
     have hj : j.val < r := by omega
     rw [hu j hj]
-    have he : (⟨j.val,hj.trans_le hrn⟩ : Fin n) = i := Fin.ext hij.symm
-    simp only [w,dif_pos hj,he,← hij]
+    simp only [w,dite_eq_left hj,← hij]
     have hs : (T.singularValues i : 𝕜) ≠ 0 := by
       exact_mod_cast (ne_of_gt (T.singularValues_pos_iff_lt_finrank_range.mpr hi))
     rw [smul_smul,mul_inv_cancel₀ hs,one_smul]
@@ -1044,15 +1047,15 @@ theorem svd_full_basis (T : E →ₗ[𝕜] F) : FullSVDGoal T := by
 end FullInner
 
 section PositiveRootMatrix
-open scoped MatrixOrder
+open scoped MatrixOrder ComplexOrder
 variable {𝕜 n : Type*} [RCLike 𝕜] [Fintype n] [DecidableEq n]
 
 theorem positive_matrix_square_root (B : Matrix n n 𝕜) (hB : B.PosSemidef) :
     ∃! S : Matrix n n 𝕜, S.PosSemidef ∧ S^2=B := by
   have hb : 0 ≤ B := hB.nonneg
-  refine ⟨CFC.sqrt B,⟨(CFC.sqrt_nonneg B).posSemidef,CFC.sq_sqrt B⟩,?_⟩
+  refine ⟨CFC.sqrt B,⟨Matrix.nonneg_iff_posSemidef.mp (CFC.sqrt_nonneg B),CFC.sq_sqrt B⟩,?_⟩
   intro S hS
-  exact (CFC.sqrt_eq_iff B S hb hS.1.nonneg).mpr hS.2 |>.symm
+  exact ((CFC.sqrt_eq_iff B S hb hS.1.nonneg).mpr hS.2).symm
 
 end PositiveRootMatrix
 
@@ -1084,7 +1087,7 @@ def MonicGCDGoal (p q : K[X]) : Prop :=
 
 def TriangularBasisGoal [FiniteDimensional K V] (T : Module.End K V) : Prop :=
   ∃ b : Basis (Fin (Module.finrank K V)) K V,
-    ∀ i j : Fin (Module.finrank K V), j<i → LinearMap.toMatrix b b T i j=0
+    ∀ i j : Fin (Module.finrank K V), j < i → LinearMap.toMatrix b b T i j=0
 
 def InvariantFlagGoal [FiniteDimensional K V] (T : Module.End K V) : Prop :=
   ∃ U : Fin (Module.finrank K V+1) → Submodule K V,
@@ -1344,6 +1347,113 @@ theorem least_squares_unique_minimum_norm (T : E →ₗ[𝕜] F) (b : F) :
 
 end LeastSquaresCompletion
 
+
+section AlgebraCompletion
+variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
+
+theorem minimal_polynomial_unique [FiniteDimensional K V] (T : Module.End K V) :
+    Pending.MinimalPolynomialUniqueGoal T := by
+  refine ⟨minpoly K T,⟨minpoly_monic T,minpoly_annihilates T,?_⟩,?_⟩
+  · intro q hq hq0
+    exact minpoly_minimal T q hq hq0
+  · intro p hp
+    exact minpoly.unique K T hp.1 hp.2.1 hp.2.2
+
+theorem invariant_polynomial_full (T : Module.End K V) (U : Submodule K V) :
+    Pending.InvariantPolynomialGoal T U := by
+  intro h p
+  induction p using Polynomial.induction_on' with
+  | add p q hp hq =>
+    intro x hx
+    rw [map_add, LinearMap.add_apply]
+    exact U.add_mem (hp x hx) (hq x hx)
+  | monomial n a =>
+    intro x hx
+    have hn : ∀ k : ℕ, (T^k) x ∈ U := by
+      intro k
+      induction k with
+      | zero => simpa using hx
+      | succ k ih =>
+        rw [pow_succ']
+        exact h _ ih
+    rw [Polynomial.aeval_monomial]
+    change a • ((T^n) x) ∈ U
+    exact U.smul_mem a (hn n)
+
+end AlgebraCompletion
+
+section SpectralCompletion
+variable {𝕜 E F : Type*} [RCLike 𝕜]
+  [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E]
+  [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 F]
+
+theorem selfadjoint_spectral_equivalence (T : E →ₗ[𝕜] E) :
+    Pending.RealSpectralConverseGoal T := by
+  constructor
+  · exact selfadjoint_orthonormal_eigenbasis T
+  · rintro ⟨b,d,hd⟩
+    have h : T = T.adjoint := by
+      apply (LinearMap.eq_adjoint_iff_basis b.toBasis b.toBasis T T).mpr
+      intro i j
+      change inner 𝕜 (T (b i)) (b j) = inner 𝕜 (b i) (T (b j))
+      rw [hd i,hd j,inner_smul_left,inner_smul_right]
+      classical
+      rw [orthonormal_iff_ite.mp b.orthonormal i j]
+      by_cases hij : i=j
+      · subst j
+        simp [RCLike.conj_ofReal]
+      · simp [hij]
+    exact (LinearMap.eq_adjoint_iff T T).mp h
+
+-- Double application of Parseval, without assuming basis independence.
+theorem frobenius_adjoint_sum {ι κ : Type*} [Fintype ι] [Fintype κ]
+    (T : E →ₗ[𝕜] F) (v : OrthonormalBasis ι 𝕜 E)
+    (u : OrthonormalBasis κ 𝕜 F) :
+    (∑ i, ‖T (v i)‖^2) = ∑ j, ‖T.adjoint (u j)‖^2 := by
+  calc
+    (∑ i, ‖T (v i)‖^2) = ∑ i, ∑ j, ‖inner 𝕜 (u j) (T (v i))‖^2 := by
+      apply Finset.sum_congr rfl
+      intro i _
+      exact (u.sum_sq_norm_inner_right (T (v i))).symm
+    _ = ∑ j, ∑ i, ‖inner 𝕜 (T.adjoint (u j)) (v i)‖^2 := by
+      simp_rw [← LinearMap.adjoint_inner_left]
+      exact Finset.sum_comm
+    _ = _ := by
+      apply Finset.sum_congr rfl
+      intro j _
+      exact v.sum_sq_norm_inner_left (T.adjoint (u j))
+
+theorem frobenius_basis_independent {ι κ : Type*} [Fintype ι] [Fintype κ]
+    (T : E →ₗ[𝕜] F) (v : OrthonormalBasis ι 𝕜 E)
+    (w : OrthonormalBasis κ 𝕜 E) :
+    Pending.FrobeniusSq T v = Pending.FrobeniusSq T w := by
+  obtain ⟨s,u,_⟩ := exists_orthonormalBasis (𝕜 := 𝕜) (E := F)
+  unfold Pending.FrobeniusSq
+  exact (frobenius_adjoint_sum T v u).trans (frobenius_adjoint_sum T w u).symm
+
+theorem frobenius_singular_values (T : E →ₗ[𝕜] F)
+    (v : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E) :
+    Pending.FrobeniusSq T v = ∑ i : Fin (Module.finrank 𝕜 E), T.singularValues i ^ 2 := by
+  obtain ⟨w,u,hw,hz⟩ := svd_full_basis T
+  rw [frobenius_basis_independent T v w]
+  unfold Pending.FrobeniusSq
+  apply Finset.sum_congr rfl
+  intro i _
+  by_cases hi : i.val < Module.finrank 𝕜 T.range
+  · let j : Fin (Module.finrank 𝕜 F) := ⟨i.val,hi.trans_le T.range.finrank_le⟩
+    rw [hw i j rfl hi,norm_smul,u.orthonormal.norm_eq_one,mul_one,
+      RCLike.norm_ofReal,abs_of_nonneg (T.singularValues_nonneg i)]
+  · have hle := Nat.le_of_not_gt hi
+    rw [hz i hle,T.singularValues_eq_zero_iff_le_finrank_range.mpr hle]
+    simp
+
+theorem frobenius_full (T : E →ₗ[𝕜] F)
+    (v w : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E) :
+    Pending.FrobeniusGoal T v w :=
+  ⟨frobenius_basis_independent T v w,frobenius_singular_values T v⟩
+
+end SpectralCompletion
+
 #print axioms quotient_dimension
 #print axioms quotient_kernel
 #print axioms quotient_surjective
@@ -1530,5 +1640,13 @@ end LeastSquaresCompletion
 #print axioms normal_solution_difference
 #print axioms least_squares_unique_minimum_norm
 
-#eval IO.println "END LIN2-005"
+#print axioms minimal_polynomial_unique
+#print axioms invariant_polynomial_full
+#print axioms selfadjoint_spectral_equivalence
+#print axioms frobenius_adjoint_sum
+#print axioms frobenius_basis_independent
+#print axioms frobenius_singular_values
+#print axioms frobenius_full
+
+#eval IO.println "END LIN2-006"
 end Tokuron.LIN2
