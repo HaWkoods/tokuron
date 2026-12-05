@@ -155,3 +155,10 @@
 - 項目56,59：RootCompletion010 に既存の行列平方根と同じ ComplexOrder MatrixOrder スコープを追加。数学的仮定は変更しない。
 - 項目50,52,54：normal_kernel_adjoint、normal_shift_full、normal_eigenvector_adjoint、normal_distinct_eigenvectors_orthogonal を追加。正規作用素と随伴の核の一致、スカラーシフトの正規性、随伴の固有ベクトル、異なる固有値の直交性を示す証明候補。正規作用素の完全な正規直交固有基底の存在は未証明。
 - Jordan 標準形、複素正規スペクトル定理、Eckart–Young、その他の逐条対応は未完。追加証明と修正は実行未確認。日本語原稿・公開PDFは変更しない。
+
+## LIN2-011 成功・LIN2-012 補完
+
+- [LIN2-011 実行記録](../results/LIN2-011.json)：167/167 標準公理のみ、0エラー、4警告、0 sorryAx、終了コード0。正作用素の平方根、極分解の存在・一意性、正規作用素のシフトと固有ベクトルの直交性が成功。
+- LIN2-012 commit `043d09f396c9adfe48dd722373e6a32cdbae58f5`、blob `497bd88496a95b7f47c3359fc6e872b22461df17`。167検査を維持、7件追加、174検査。未実行。letI を let に変更し、不要 simp 引数2件を削除。
+- 項目52,54：normal_orthogonal_eigenspaces、normal_orthogonal_complement_invariant、complex_normal_eigenspaces_span、complex_normal_eigenbasis_exists、orthonormal_eigenbasis_adjoint、orthonormal_eigenbasis_implies_normal、complex_normal_spectral_full を追加。固有空間の直交補空間を制限し、代数的閉体上の固有値存在から矛盾を導き、直和に従属する正規直交基底を構成する。逆方向も定理文として証明候補を追加。Mathlib Spectrum.lean の構成を参考にした旨をコードに明記。実行未確認。
+- Jordan 標準形、Eckart–Young、スペクトル射影の具体表示等の未証明部分を維持。全63項目への完全対応、原稿内の証明・依存関係の監査は未完。日本語原稿・公開PDFは未変更。
