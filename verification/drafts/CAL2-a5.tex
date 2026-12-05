@@ -149,7 +149,17 @@ $u,v$ が $C^1$ 級なら $\int_a^b uv'=[uv]_a^b-\int_a^b u'v$．\end{thm}
 \begin{df}[絶対収束・条件収束] $\sum |a_n|$ が収束するとき $\sum a_n$ は絶対収束するという．収束するが絶対収束しないとき条件収束という．\end{df}
 \begin{thm}[絶対収束と並べ替え]\label{absseries} 絶対収束級数は収束し，任意の全単射 $\sigma:\N\to\N$ による並べ替え $\sum a_{\sigma(n)}$ は同じ和に収束する．\end{thm}
 \begin{proof} 三角不等式と定理\ref{seriesc}により収束する．$\sum_{n>N}|a_n|<\varepsilon$ となる $N$ を選ぶ．十分大きい $m$ で $\{1,\dots,N\}\subset\{\sigma(1),\dots,\sigma(m)\}$．並べ替えた部分和と元の和との差は，残っている添字がすべて $N$ より大きいから，有限和の三角不等式を極限に移して $\varepsilon$ 以下である．\end{proof}
-\begin{thm}[比判定法と根判定法]\label{ratiotest} $a_n$ を複素数または実数とする．$\limsup |a_n|^{1/n}<1$ なら絶対収束し，$\limsup |a_n|^{1/n}>1$ なら発散する（上極限は非有界の場合 $+\infty$ も許す）．$a_n\ne0$ が十分大きい $n$ で成り立つとき，$\limsup |a_{n+1}/a_n|<1$ なら絶対収束し，$\liminf |a_{n+1}/a_n|>1$ なら発散する．\end{thm}
+\begin{thm}[比判定法と根判定法]\label{ratiotest} $a_n$ を複素数または実数とする．根判定法では
+\[\begin{aligned}
+\limsup |a_n|^{1/n}<1&\implies\text{絶対収束},\\
+\limsup |a_n|^{1/n}>1&\implies\text{発散}
+\end{aligned}\]
+となる（上極限には $+\infty$ も許す）．十分大きい $n$ で $a_n\ne0$ なら，比判定法では
+\[\begin{aligned}
+\limsup |a_{n+1}/a_n|<1&\implies\text{絶対収束},\\
+\liminf |a_{n+1}/a_n|>1&\implies\text{発散}
+\end{aligned}\]
+となる．\end{thm}
 \begin{proof} 根判定の収束側はある $r<1$ について十分大きい $n$ で $|a_n|\le r^n$ となることから比較判定．発散側は無限個の $n$ で $|a_n|>1$ となる．比判定の収束側は十分大きい $n$ に対する $|a_{n+1}|\le r|a_n|$ を反復する．発散側は同様に $r>1$ で下から評価すれば一般項が0に近づかない．上極限・下極限の性質は微分積分学 I 定義6.4，定理6.5による（非有界の場合は尾部の上限・下限を拡張実数で考える）．\end{proof}
 \begin{thm}[積分判定法]\label{integraltest} $f:[1,\infty)\to[0,\infty)$ が非増加なら $\sum_{n=1}^\infty f(n)$ と $\int_1^\infty f$ の収束は同値である．\end{thm}
 \begin{proof} 各 $[n,n+1]$ で $f(n+1)\le f(x)\le f(n)$．積分して足すと
@@ -162,7 +172,9 @@ $u,v$ が $C^1$ 級なら $\int_a^b uv'=[uv]_a^b-\int_a^b u'v$．\end{thm}
 \begin{worked}[収束の判定] $\sum n!/n^n$ と $\sum(-1)^{n-1}/n$ を判定せよ．\end{worked}
 \begin{sol} 第一の項の比は $(n/(n+1))^n$ である．二項展開 $(1+1/n)^n\ge2$ より比は $1/2$ 以下なので絶対収束する．第二は定理\ref{alternating}で収束するが $p$ 級数の判定により絶対収束しない．\end{sol}
 \begin{problem}[比・根判定の限界] 判定の境界値が1の収束級数と発散級数をそれぞれ挙げよ．\end{problem}
-\begin{problem}[級数の積の準備] 絶対収束級数 $\sum a_n,\sum b_n$ に対し $\sum_{k=2}^\infty\sum_{i+j=k}|a_i b_j|$ が収束することを示せ．\end{problem}
+\begin{problem}[級数の積の準備] 絶対収束級数 $\sum a_n,\sum b_n$ に対し
+\[\sum_{k=2}^\infty\sum_{i+j=k}|a_i b_j|\]
+が収束することを示せ．\end{problem}
 
 \lec{Euclid空間の極限}\label{l5}
 以下，$\R^n$ のノルムは線形代数学 I 定義12.1のEuclidノルムを用いる．その三角不等式（線形代数学 I 系12.4）および成分から直接得られる評価
@@ -215,7 +227,9 @@ $u,v$ が $C^1$ 級なら $\int_a^b uv'=[uv]_a^b-\int_a^b u'v$．\end{thm}
 \lec{微分の演算法則}\label{l7}
 \begin{thm}[全微分の線形性と積の微分]\label{diffrules} $f,g$ が $a$ で微分可能なら $D(\alpha f+\beta g)(a)=\alpha Df(a)+\beta Dg(a)$．実数値の場合は
 \[D(fg)(a)h=f(a)Dg(a)h+g(a)Df(a)h.\]
-$g(a)\ne0$ のとき商についても $D(f/g)(a)h=(g(a)Df(a)h-f(a)Dg(a)h)/g(a)^2$ が成り立つ．\end{thm}
+$g(a)\ne0$ のとき商についても
+\[D(f/g)(a)h=\frac{g(a)Df(a)h-f(a)Dg(a)h}{g(a)^2}\]
+が成り立つ．\end{thm}
 \begin{proof} 一次近似の式を加えれば線形性が従う．積の展開において増分の積は $O(\norm h^2)=o(\norm h)$ である．ここで $O(\norm h^2)$ はある定数倍の $\norm h^2$ 以下という意味である．逆数は $1/g(a+h)-1/g(a)=-(g(a+h)-g(a))/(g(a+h)g(a))$ を用いる．連続性により分母は0から離れるので一次近似が得られる．\end{proof}
 \begin{thm}[連鎖律]\label{chain} $f:U\subset\R^n\to V\subset\R^m$，$g:V\to\R^p$ ($U,V$ は開) とする．$f$ が $a$ で，$g$ が $b=f(a)$ で微分可能なら
 \[D(g\circ f)(a)=Dg(b)\circ Df(a).\]
@@ -372,7 +386,10 @@ Jordan零集合 $N$ の閉包も零集合であり，$\partial N\subset\overline
 \begin{worked}[切片から体積を求める] $E=\{(x,y,z):0\le z\le1,\ 0\le x,y\le1-z\}$ の体積を求めよ．\end{worked}
 \begin{sol} $E$ は有限個の半空間の共通部分で有界であり，境界は有限個の平面に含まれる．これらは座標を入れ替えて有界矩形上の一次関数のグラフで覆えるのでJordan可測である．各高さ $z$ の断面積は $(1-z)^2$．系\ref{fubinijordan}より $\vol(E)=\int_0^1(1-z)^2\dd z=1/3$．\end{sol}
 \begin{problem}[積分順序の変更] $\int_0^1\int_{x^2}^1 f(x,y)\dd y\dd x$ を逆順で表せ（$f$ は連続）．\end{problem}
-\begin{problem}[積の積分] 連続関数 $f:Q\to\R,g:R\to\R$ に対し $\int_{Q\times R}f(x)g(y)\dd(x,y)=(\int_Qf)(\int_Rg)$ を示せ．\end{problem}
+\begin{problem}[積の積分] 連続関数 $f:Q\to\R,g:R\to\R$ に対し
+\[\int_{Q\times R}f(x)g(y)\dd(x,y)
+=\left(\int_Qf\right)\left(\int_Rg\right)\]
+を示せ．\end{problem}
 
 \lec{変数変換公式 I}\label{l13}
 変数変換の証明には微分の近似誤差だけでなく，近似された領域の体積を制御する必要がある．ここではJordan体積と線形写像の関係を先に確立する．
@@ -458,7 +475,9 @@ $D_R\subset[-R,R]^2\subset D_{\sqrt2 R}$ であり，非負関数の積分は順
 \end{tikzpicture}
 \end{center}
 \begin{worked}[球の体積] 半径 $R$ の三次元球の体積を求めよ．\end{worked}
-\begin{sol} 球面は上下二つの連続グラフであり，これらは閉矩形上に $\pm\sqrt{\max(0,R^2-x^2-y^2)}$ と連続延長できるためJordan零集合である．高さ $z$ の切片は半径 $\sqrt{R^2-z^2}$ の円板であるから系\ref{fubinijordan}と系\ref{radial}により
+\begin{sol} 球面は上下二つの連続グラフであり，これらは閉矩形上の連続関数
+\[\pm\sqrt{\max(0,R^2-x^2-y^2)}\]
+のグラフに含まれるためJordan零集合である．高さ $z$ の切片は半径 $\sqrt{R^2-z^2}$ の円板であるから系\ref{fubinijordan}と系\ref{radial}により
 \[\vol(B_R)=\int_{-R}^R\pi(R^2-z^2)\dd z=\frac{4\pi}3R^3.\]
 \end{sol}
 \begin{worked}[二次形式とGauss積分] $a>0,ac-b^2>0$ とし $q(x,y)=ax^2+2bxy+cy^2$ とする．$[-R,R]^2$ 上の $e^{-q}$ の積分の $R\to\infty$ における極限を求めよ．\end{worked}
