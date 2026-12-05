@@ -5,7 +5,7 @@ open scoped BigOperators InnerProductSpace
 
 namespace Tokuron.LIN2
 
--- LIN2-037. Work in progress. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
+-- LIN2-038. Work in progress. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
 -- Library results are not a verification of the printed proofs.
 -- Mathlib's inner product is linear in the second slot; the lecture
 -- uses the reversed convention.
@@ -5758,5 +5758,19 @@ end RieszPrinted037
 #print axioms complex_polynomial_minimum_from_growth
 #print axioms riesz_basis_formula
 
-#eval IO.println "END LIN2-037"
+
+-- Existence of complex roots of a number without assuming algebraic
+-- closure: the exponential/logarithm formulation of polar coordinates.
+theorem complex_nth_root_from_log (z : ℂ) (k : ℕ) (hk : 0<k) :
+    ∃ w : ℂ,w^k=z := by
+  by_cases hz : z=0
+  · exact ⟨0,by simp [hz,ne_of_gt hk]⟩
+  · refine ⟨Complex.exp (Complex.log z/(k : ℂ)),?_⟩
+    rw [← Complex.exp_mul_natCast]
+    have hk' : (k : ℂ)≠0 := by exact_mod_cast (ne_of_gt hk)
+    rw [div_mul_cancel₀ _ hk',Complex.exp_log hz]
+
+#print axioms complex_nth_root_from_log
+
+#eval IO.println "END LIN2-038"
 end Tokuron.LIN2
