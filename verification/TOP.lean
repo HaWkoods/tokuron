@@ -5,7 +5,8 @@ import Mathlib
 Work in progress. Not a verification submission.
 Source: lectures/TOP/main.tex; registry/knowledge/TOP.json.
 Mathlib alternative proofs are used. No claim of compilation success.
-Coverage is partial: selected statements across lectures 1–15.
+All 139 registry IDs are represented in this working draft.
+Semantic coverage and compilation remain to be checked.
 -/
 namespace Tokuron.TOP
 open Set Filter Topology TopologicalSpace
@@ -2194,7 +2195,7 @@ theorem e10_8a : @T0Space Bool sierpinskiTopology ∧
     ¬ @T1Space Bool sierpinskiTopology := by
   letI : TopologicalSpace Bool := sierpinskiTopology
   constructor
-  · apply t0Space_iff_exists_isOpen_xor.mpr
+  · apply (t0Space_iff_exists_isOpen_xor_mem Bool).mpr
     intro x y hxy
     cases x <;> cases y
     · exact (hxy rfl).elim
@@ -2306,5 +2307,242 @@ end LastExamples
 #print axioms discreteMetricSpace
 #print axioms e13_7a
 #print axioms e13_7b
+section FinalFourExamples
+
+-- TOP-E-11.8: the interval with its endpoints identified.
+-- EndpointIdent identifies precisely the two endpoints; the complex unit
+-- circle represents the planar circle by real and imaginary coordinates.
+theorem e11_8 : Nonempty (Quot (AddCircle.EndpointIdent (1 : ℝ) 0) ≃ₜ Circle) := by
+  letI : Fact (0 < (1 : ℝ)) := ⟨by norm_num⟩
+  exact ⟨(AddCircle.homeoIccQuot (1 : ℝ) 0).symm.trans
+    (AddCircle.homeomorphCircle (by norm_num))⟩
+
+-- TOP-E-13.8: compactness of the actual real orthogonal matrices.
+-- Alternative to the Frobenius radius argument: each entry lies in [-1,1],
+-- so the set is closed inside a compact finite product of intervals.
+theorem e13_8 (n : ℕ) :
+    IsCompact {A : Matrix (Fin n) (Fin n) ℝ | A.transpose * A = 1} := by
+  let K : Set (Matrix (Fin n) (Fin n) ℝ) := (Set.Icc (-1 : ℝ) 1).matrix
+  have hK : IsCompact K := isCompact_Icc.matrix
+  have hc : IsClosed {A : Matrix (Fin n) (Fin n) ℝ | A.transpose * A = 1} := by
+    apply isClosed_eq
+    · apply continuous_pi
+      intro i
+      apply continuous_pi
+      intro j
+      simp only [Matrix.mul_apply, Matrix.transpose_apply]
+      fun_prop
+    · exact continuous_const
+  refine hK.of_isClosed_subset hc ?_
+  intro A hA i j
+  have hU : A ∈ Matrix.unitaryGroup (Fin n) ℝ :=
+    Matrix.mem_orthogonalGroup_iff'.mpr hA
+  have hb := Matrix.entry_norm_bound_of_unitary hU i j
+  exact abs_le.mp (by simpa [Real.norm_eq_abs] using hb)
+
+-- TOP-E-15.8: quantitative contraction argument on the closed ball.
+-- The derivative bound is expressed with DF-I instead of I-DF
+-- (equal norms); the normalized derivative at 0 is not needed once
+-- the uniform estimate on the ball is available.
+theorem e15_8 {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [CompleteSpace E] (F : E → E) (h0 : F 0 = 0)
+    (r : ℝ) (hr : 0 < r) (q : ℝ≥0) (hq : q < 1)
+    (hd : ∀ x ∈ Metric.closedBall (0 : E) r, DifferentiableAt ℝ F x)
+    (hb : ∀ x ∈ Metric.closedBall (0 : E) r,
+      ‖fderiv ℝ F x - ContinuousLinearMap.id ℝ E‖ ≤ (q : ℝ))
+    (y : E) (hy : ‖y‖ < (1 - (q : ℝ)) * r) :
+    ∃! x : E, x ∈ Metric.closedBall (0 : E) r ∧ F x = y := by
+  let B := Metric.closedBall (0 : E) r
+  have hzero : (0 : E) ∈ B := Metric.mem_closedBall_self hr.le
+  have hqR : (q : ℝ) < 1 := by exact_mod_cast hq
+  have hq0 : 0 ≤ (q : ℝ) := q.coe_nonneg
+  let G : E → E := fun x => x - F x
+  have hG : ∀ x ∈ B, ∀ z ∈ B, ‖G x - G z‖ ≤ (q : ℝ) * ‖x - z‖ := by
+    intro x hx z hz
+    have hh := (convex_closedBall (0 : E) r).norm_image_sub_le_of_norm_fderiv_le'
+      (φ := ContinuousLinearMap.id ℝ E) hd hb hz hx
+    have he : G x - G z = -(F x - F z - (ContinuousLinearMap.id ℝ E) (x-z)) := by
+      dsimp [G]
+      simp only [ContinuousLinearMap.id_apply]
+      abel
+    rw [he,norm_neg]
+    exact hh
+  have hmap : ∀ x ∈ B, G x + y ∈ B := by
+    intro x hx
+    have hx' : ‖x‖ ≤ r := by simpa [B,Metric.mem_closedBall,dist_eq_norm] using hx
+    have hxG := hG x hx 0 hzero
+    have hg0 : G 0 = 0 := by simp [G,h0]
+    rw [hg0,sub_zero,sub_zero] at hxG
+    have hn : ‖G x + y‖ ≤ r := by
+      calc
+        ‖G x + y‖ ≤ ‖G x‖ + ‖y‖ := norm_add_le _ _
+        _ ≤ (q : ℝ)*r + (1-(q : ℝ))*r :=
+          add_le_add (hxG.trans (mul_le_mul_of_nonneg_left hx' hq0)) hy.le
+        _ = r := by ring
+    simpa [B,Metric.mem_closedBall,dist_eq_norm] using hn
+  let T : B → B := fun x => ⟨G x + y,hmap x x.property⟩
+  letI : Nonempty B := ⟨⟨0,hzero⟩⟩
+  letI : CompleteSpace B := isClosed_closedBall.isComplete.completeSpace_coe
+  have hT : ContractingWith q T := by
+    apply (d15_1 q T).mpr
+    refine ⟨hq,?_⟩
+    intro x z
+    change dist (G x + y) (G z + y) ≤ (q : ℝ) * dist (x : E) (z : E)
+    simpa [dist_eq_norm,add_sub_add_right_eq_sub] using hG x x.property z z.property
+  obtain ⟨p,hp,hu,_,_⟩ := t15_2 q T hT
+  have hfix : F (p : E) = y := by
+    have he : G p + y = (p : E) := congrArg Subtype.val hp
+    dsimp [G] at he
+    exact (sub_eq_zero.mp (show F (p : E) - y = 0 by
+      calc
+        F (p : E) - y = (p : E) - ((p : E) - F (p : E) + y) := by abel
+        _ = 0 := by rw [he,sub_self]))
+  refine ⟨(p : E),⟨p.property,hfix⟩,?_⟩
+  intro z hz
+  have htz : T (⟨z,hz.1⟩ : B) = ⟨z,hz.1⟩ := by
+    apply Subtype.ext
+    change z - F z + y = z
+    rw [hz.2,sub_add_cancel]
+  exact congrArg Subtype.val (hu _ htz)
+
+end FinalFourExamples
+
+section BoundedSineCurve
+open Real
+-- TOP-E-14.10: the manuscript's bounded curve, not the larger graph on Ioi 0.
+-- Proof strategy: oscillating sequence and last zero of the horizontal
+-- coordinate, as in the manuscript. Related upstream formalization:
+-- Daniele Bolla and David Loeffler, Counterexamples/TopologistsSineCurve.lean
+-- (Apache-2.0); no dependency on the Counterexamples package is required.
+def sineGraph : Set (ℝ × ℝ) := (fun x : ℝ => (x,Real.sin x⁻¹)) '' Ioc 0 1
+def sineVertical : Set (ℝ × ℝ) := (fun y : ℝ => ((0 : ℝ),y)) '' Icc (-1) 1
+def boundedSineCurve : Set (ℝ × ℝ) := sineGraph ∪ sineVertical
+
+def oscillationSeq (y : ℝ) (n : ℕ) : ℝ :=
+  1 / (Real.arcsin y + ((n : ℝ)+1)*(2*Real.pi))
+
+theorem oscillationSeq_pos (y : ℝ) (n : ℕ) : 0 < oscillationSeq y n := by
+  rw [oscillationSeq,one_div_pos]
+  nlinarith [Real.pi_pos,Real.neg_pi_div_two_le_arcsin y,show 0 ≤ (n : ℝ) by positivity]
+
+theorem oscillationSeq_sin {y : ℝ} (hy : y ∈ Icc (-1) 1) (n : ℕ) :
+    Real.sin (oscillationSeq y n)⁻¹ = y := by
+  simpa [oscillationSeq, -Nat.cast_add, ← Nat.cast_succ] using Real.sin_arcsin' hy
+
+theorem oscillationSeq_limit (y : ℝ) : Tendsto (oscillationSeq y) atTop (𝓝 0) := by
+  refine Tendsto.comp (g := fun k : ℝ => 1 / (Real.arcsin y + (k+1)*(2*Real.pi))) ?_
+    tendsto_natCast_atTop_atTop
+  simp only [one_div]
+  apply tendsto_inv_atTop_zero.comp
+  apply tendsto_atTop_add_const_left
+  exact (tendsto_atTop_add_const_right _ _ tendsto_id).atTop_mul_const (by positivity)
+
+theorem smallOscillation {y a : ℝ} (hy : y ∈ Icc (-1) 1) (ha : 0 < a) :
+    ∃ x ∈ Ioc 0 a, Real.sin x⁻¹ = y := by
+  obtain ⟨N,hN⟩ := (Metric.tendsto_nhds.mp (oscillationSeq_limit y) (a/2) (by positivity)).exists
+  have hp := oscillationSeq_pos y N
+  rw [Real.dist_eq,sub_zero,abs_of_pos hp] at hN
+  exact ⟨oscillationSeq y N,⟨hp,by linarith⟩,oscillationSeq_sin hy N⟩
+
+theorem e14_10a : IsPreconnected boundedSineCurve := by
+  have hG : IsPreconnected sineGraph := by
+    apply isPreconnected_Ioc.image
+    exact continuousOn_id.prodMk (by fun_prop (discharger := grind))
+  apply hG.subset_closure Set.subset_union_left
+  intro p hp
+  rcases hp with hp | hp
+  · exact subset_closure hp
+  · obtain ⟨y,hy,rfl⟩ := hp
+    apply mem_closure_iff_seq_limit.mpr
+    -- Choose oscillations of size at most 1/(n+1).
+    have hsmall (n : ℕ) : ∃ x ∈ Ioc 0 (1 / ((n : ℝ)+1)), Real.sin x⁻¹ = y :=
+      smallOscillation hy (by positivity)
+    choose x hx hsin using hsmall
+    refine ⟨fun n => (x n,y),?_,?_⟩
+    · intro n
+      refine ⟨x n,⟨(hx n).1,?_⟩,by simp [hsin n]⟩
+      exact (hx n).2.trans (by
+        apply (div_le_iff₀ (by positivity : 0 < (n : ℝ)+1)).mpr
+        linarith [show 0 ≤ (n : ℝ) by positivity])
+    · apply Tendsto.prodMk_nhds
+      · apply squeeze_zero (fun n => (hx n).1.le) (fun n => (hx n).2)
+        have hh : Tendsto (fun n : ℕ => (n : ℝ)+1) atTop atTop :=
+          tendsto_natCast_atTop_atTop.atTop_add_const_right 1
+        simpa [one_div] using tendsto_inv_atTop_zero.comp hh
+      · exact tendsto_const_nhds
+
+theorem sineGraph_of_positive {p : ℝ × ℝ} (hp : p ∈ boundedSineCurve)
+    (hx : 0 < p.1) : p.2 = Real.sin p.1⁻¹ := by
+  rcases hp with ⟨x,_,rfl⟩ | ⟨y,_,rfl⟩
+  · rfl
+  · exact (lt_irrefl 0 hx).elim
+
+theorem e14_10b : ¬ IsPathConnected boundedSineCurve := by
+  intro hc
+  have h0 : ((0 : ℝ), (0 : ℝ)) ∈ boundedSineCurve :=
+    Or.inr ⟨0,by norm_num,rfl⟩
+  have h1 : ((1 : ℝ), Real.sin 1⁻¹) ∈ boundedSineCurve :=
+    Or.inl ⟨1,by norm_num,rfl⟩
+  have hj := hc.joinedIn _ h0 _ h1
+  let p := hj.somePath
+  have hmem (t : unitInterval) : p t ∈ boundedSineCurve := hj.somePath_mem t
+  have hu : Continuous (fun t => (p t).1) := continuous_fst.comp p.continuous
+  have hv : Continuous (fun t => (p t).2) := continuous_snd.comp p.continuous
+  let t0 : unitInterval := sSup {t | (p t).1 = 0}
+  have hz : (p t0).1 = 0 :=
+    (isClosed_singleton.preimage hu).sSup_mem ⟨0,by simp [p]⟩
+  have ht0 : t0 < 1 := by
+    apply lt_of_le_of_ne (unitInterval.le_one t0)
+    intro he
+    rw [he,Path.target p] at hz
+    norm_num at hz
+  obtain ⟨δ,hδ,hd⟩ := Metric.continuousAt_iff.mp (hv.continuousAt (x := t0)) 1 (by norm_num)
+  let t1 : unitInterval := ⟨min ((t0 : ℝ)+δ/2) 1,
+    le_min (by linarith [t0.property.1]) zero_le_one,min_le_right _ _⟩
+  have ht01 : t0 < t1 := lt_min (by linarith) ht0
+  have hu1 : 0 < (p t1).1 := by
+    rcases hmem t1 with ⟨x,hx,he⟩ | ⟨y,hy,he⟩
+    · simpa [← he] using hx.1
+    · have hz1 : (p t1).1 = 0 := by rw [← he]
+      exact (not_le_of_gt ht01 (le_sSup hz1)).elim
+  have hIV : Icc 0 (p t1).1 ⊆ (fun t => (p t).1) '' Icc t0 t1 := by
+    have h := intermediate_value_Icc ht01.le hu.continuousOn
+    simpa [hz] using h
+  have hnear (y : ℝ) (hy : y ∈ Icc (-1) 1) :
+      ∃ t : unitInterval, |(p t).2 - (p t0).2| < 1 ∧ (p t).2 = y := by
+    obtain ⟨x,hx,hs⟩ := smallOscillation hy hu1
+    obtain ⟨t,ht,he⟩ := hIV ⟨hx.1.le,hx.2⟩
+    have hdt : dist t t0 < δ := by
+      change dist (t : ℝ) (t0 : ℝ) < δ
+      rw [Real.dist_eq,abs_of_nonneg (sub_nonneg.mpr ht.1)]
+      have hle : (t : ℝ) ≤ min ((t0 : ℝ)+δ/2) 1 := ht.2
+      linarith [min_le_left ((t0 : ℝ)+δ/2) (1 : ℝ)]
+    refine ⟨t,?_,?_⟩
+    · simpa [Real.dist_eq] using hd t hdt
+    · rw [sineGraph_of_positive (hmem t) (he ▸ hx.1),he,hs]
+  obtain ⟨t,hpos,hepos⟩ := hnear 1 (by norm_num)
+  obtain ⟨s,hneg,heneg⟩ := hnear (-1) (by norm_num)
+  rw [hepos] at hpos
+  rw [heneg] at hneg
+  have hA := abs_lt.mp hpos
+  have hB := abs_lt.mp hneg
+  linarith
+
+end BoundedSineCurve
+
+#print axioms e11_8
+#print axioms e13_8
+#print axioms e15_8
+#print axioms sineGraph
+#print axioms sineVertical
+#print axioms boundedSineCurve
+#print axioms oscillationSeq
+#print axioms oscillationSeq_pos
+#print axioms oscillationSeq_sin
+#print axioms oscillationSeq_limit
+#print axioms smallOscillation
+#print axioms e14_10a
+#print axioms sineGraph_of_positive
+#print axioms e14_10b
 end
 end Tokuron.TOP
