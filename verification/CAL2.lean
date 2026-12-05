@@ -5,7 +5,7 @@ open scoped Topology BigOperators NNReal
 
 namespace Tokuron.CAL2
 
--- CAL2-001: initial checks. Interval and measure integrals in Mathlib are
+-- CAL2-002: expanded statement and reduction checks. Interval and measure integrals in Mathlib are
 -- Lebesgue integrals, not the Darboux/Jordan definitions in the lecture.
 -- Their correspondence and the printed proofs are separate obligations.
 
@@ -150,7 +150,7 @@ theorem euclidean_complete (n : ℕ) (u : ℕ → Euc n) (h : CauchySeq u) :
 
 theorem euclidean_compact (n : ℕ) (K : Set (Euc n)) :
     IsCompact K ↔ IsClosed K ∧ Bornology.IsBounded K :=
-  isCompact_iff_isClosed_bounded
+  Metric.isCompact_iff_isClosed_bounded
 
 theorem closure_frontier_closed {n : ℕ} (S : Set (Euc n)) :
     IsClosed (closure S) ∧ IsClosed (frontier S) :=
@@ -257,6 +257,7 @@ variable {E F : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 
+omit [CompleteSpace F] in
 theorem inverse_local_smooth (f : E → F) (a : E) (A : E ≃L[ℝ] F)
     (hf : ContDiffAt ℝ 1 f a) (hd : HasFDerivAt f (A : E →L[ℝ] F) a) :
     ∃ g : F → E, g (f a) = a ∧ ContDiffAt ℝ 1 g (f a) := by
@@ -277,6 +278,542 @@ end Volume
 theorem gaussian_value :
     (∫ x : ℝ, Real.exp (-x^2)) = Real.sqrt Real.pi := by
   simpa using integral_gaussian 1
+
+
+section ConcreteDarboux
+
+-- Partition points and tags; endpoints and strict monotonicity are explicit.
+structure Partition (a b : ℝ) where
+  n : ℕ
+  points : Fin (n+1) → ℝ
+  first : points 0 = a
+  last : points (Fin.last n) = b
+  strict : StrictMono points
+
+def width {a b : ℝ} (P : Partition a b) (i : Fin P.n) : ℝ :=
+  P.points i.succ - P.points i.castSucc
+
+def cell {a b : ℝ} (P : Partition a b) (i : Fin P.n) : Set ℝ :=
+  Icc (P.points i.castSucc) (P.points i.succ)
+
+noncomputable def upperSum {a b : ℝ} (f : ℝ → ℝ) (P : Partition a b) : ℝ :=
+  ∑ i : Fin P.n, sSup (f '' cell P i) * width P i
+
+noncomputable def lowerSum {a b : ℝ} (f : ℝ → ℝ) (P : Partition a b) : ℝ :=
+  ∑ i : Fin P.n, sInf (f '' cell P i) * width P i
+
+noncomputable def taggedSum {a b : ℝ} (f : ℝ → ℝ) (P : Partition a b)
+    (tag : Fin P.n → ℝ) : ℝ :=
+  ∑ i : Fin P.n, f (tag i) * width P i
+
+def DarbouxIntegrable {a b : ℝ} (f : ℝ → ℝ) : Prop :=
+  sSup (Set.range (lowerSum (a := a) (b := b) f)) =
+    sInf (Set.range (upperSum (a := a) (b := b) f))
+
+theorem width_nonnegative {a b : ℝ} (P : Partition a b) (i : Fin P.n) :
+    0 ≤ width P i := by
+  apply sub_nonneg.mpr
+  apply P.strict.monotone
+  exact Fin.castSucc_le_succ
+
+theorem tagged_sum_bounds {a b : ℝ} (f : ℝ → ℝ) (P : Partition a b)
+    (tag : Fin P.n → ℝ) (ht : ∀ i, tag i ∈ cell P i)
+    (hl : ∀ i, BddBelow (f '' cell P i))
+    (hu : ∀ i, BddAbove (f '' cell P i)) :
+    lowerSum f P ≤ taggedSum f P tag ∧ taggedSum f P tag ≤ upperSum f P := by
+  constructor
+  · apply Finset.sum_le_sum
+    intro i _
+    exact mul_le_mul_of_nonneg_right (csInf_le (hl i) ⟨tag i,ht i,rfl⟩)
+      (width_nonnegative P i)
+  · apply Finset.sum_le_sum
+    intro i _
+    exact mul_le_mul_of_nonneg_right (le_csSup (hu i) ⟨tag i,ht i,rfl⟩)
+      (width_nonnegative P i)
+
+theorem tagged_error_from_gap {l u t I ε : ℝ}
+    (htl : l ≤ t) (htu : t ≤ u) (hil : l ≤ I) (hiu : I ≤ u)
+    (h : u-l < ε) : |t-I| < ε := by
+  rw [abs_lt]
+  constructor <;> linarith
+
+theorem refinement_lower_bound {ι κ : Type*} [Fintype ι] [Fintype κ]
+    (m : ι → ℝ) (m' : κ → ℝ) (w : κ → ℝ) (p : κ → ι)
+    (hw : ∀ j, 0 ≤ w j) (hm : ∀ j, m (p j) ≤ m' j) :
+    (∑ j, m (p j) * w j) ≤ ∑ j, m' j * w j := by
+  exact Finset.sum_le_sum fun j _ => mul_le_mul_of_nonneg_right (hm j) (hw j)
+
+theorem refinement_upper_bound {ι κ : Type*} [Fintype ι] [Fintype κ]
+    (M : ι → ℝ) (M' : κ → ℝ) (w : κ → ℝ) (p : κ → ι)
+    (hw : ∀ j, 0 ≤ w j) (hm : ∀ j, M' j ≤ M (p j)) :
+    (∑ j, M' j * w j) ≤ ∑ j, M (p j) * w j := by
+  exact Finset.sum_le_sum fun j _ => mul_le_mul_of_nonneg_right (hm j) (hw j)
+
+end ConcreteDarboux
+
+section FurtherInterval
+
+theorem monotone_interval_integrable (f : ℝ → ℝ) (a b : ℝ)
+    (h : MonotoneOn f (uIcc a b) ∨ AntitoneOn f (uIcc a b)) :
+    IntervalIntegrable f volume a b := by
+  rcases h with h | h
+  · exact h.intervalIntegrable
+  · exact h.intervalIntegrable
+
+theorem integral_linear_integrable (f g : ℝ → ℝ) (a b c d : ℝ)
+    (hf : IntervalIntegrable f volume a b) (hg : IntervalIntegrable g volume a b) :
+    IntervalIntegrable (fun x => c*f x+d*g x) volume a b ∧
+      (∫ x in a..b, c*f x+d*g x) =
+        c*(∫ x in a..b, f x)+d*(∫ x in a..b, g x) := by
+  have hcf := hf.const_mul c
+  have hdg := hg.const_mul d
+  exact ⟨hcf.add hdg, by rw [intervalIntegral.integral_add hcf hdg,
+    intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul]⟩
+
+theorem integral_abs_integrable (f : ℝ → ℝ) (a b : ℝ)
+    (h : IntervalIntegrable f volume a b) :
+    IntervalIntegrable (fun x => |f x|) volume a b := h.abs
+
+theorem integral_product_continuous (f g : ℝ → ℝ) (a b : ℝ)
+    (hf : IntervalIntegrable f volume a b) (hg : ContinuousOn g (uIcc a b)) :
+    IntervalIntegrable (fun x => f x*g x) volume a b := hf.mul_continuousOn hg
+
+theorem integral_split_iff (f : ℝ → ℝ) (a b c : ℝ)
+    (hab : a ≤ b) (hbc : b ≤ c) :
+    IntervalIntegrable f volume a c ↔
+      IntervalIntegrable f volume a b ∧ IntervalIntegrable f volume b c := by
+  constructor
+  · intro h
+    refine ⟨h.mono_set ?_, h.mono_set ?_⟩
+    · rw [uIcc_of_le hab,uIcc_of_le (hab.trans hbc)]
+      exact Icc_subset_Icc le_rfl hbc
+    · rw [uIcc_of_le hbc,uIcc_of_le (hab.trans hbc)]
+      exact Icc_subset_Icc hab le_rfl
+  · exact fun h => h.1.trans h.2
+
+theorem integral_two_sided_bound (f : ℝ → ℝ) (a b m M : ℝ)
+    (hab : a ≤ b) (hf : IntervalIntegrable f volume a b)
+    (h : ∀ x ∈ Icc a b, m ≤ f x ∧ f x ≤ M) :
+    m*(b-a) ≤ (∫ x in a..b, f x) ∧
+      (∫ x in a..b, f x) ≤ M*(b-a) := by
+  constructor
+  · have h' := intervalIntegral.integral_mono_on hab
+      (intervalIntegrable_const (c := m)) hf (fun x hx => (h x hx).1)
+    simpa [intervalIntegral.integral_const,mul_comm] using h'
+  · have h' := intervalIntegral.integral_mono_on hab hf
+      (intervalIntegrable_const (c := M)) (fun x hx => (h x hx).2)
+    simpa [intervalIntegral.integral_const,mul_comm] using h'
+
+theorem primitive_lipschitz_estimate (f : ℝ → ℝ) (a x y C : ℝ)
+    (hax : IntervalIntegrable f volume a x) (hxy : IntervalIntegrable f volume x y)
+    (hb : ∀ t ∈ uIoc x y, |f t| ≤ C) :
+    |(∫ t in a..y, f t) - (∫ t in a..x, f t)| ≤ C * |y-x| := by
+  rw [← intervalIntegral.integral_add_adjacent_intervals hax hxy, add_sub_cancel_left]
+  exact integral_norm_bound f x y C hb
+
+theorem integral_mean_value_from_intermediate (f : ℝ → ℝ) (a b m M : ℝ)
+    (hab : a < b) (hf : IntervalIntegrable f volume a b)
+    (hb : ∀ x ∈ Icc a b, m ≤ f x ∧ f x ≤ M)
+    (hiv : ∀ t ∈ Icc m M, ∃ c ∈ Icc a b, f c = t) :
+    ∃ c ∈ Icc a b, (∫ x in a..b, f x) = f c*(b-a) := by
+  have h := integral_two_sided_bound f a b m M hab.le hf hb
+  have hp : 0 < b-a := sub_pos.mpr hab
+  obtain ⟨c,hc,he⟩ := hiv ((∫ x in a..b, f x)/(b-a))
+    ⟨(le_div_iff₀ hp).mpr h.1,(div_le_iff₀ hp).mpr h.2⟩
+  refine ⟨c,hc,?_⟩
+  rw [he,div_mul_cancel₀ _ hp.ne']
+
+theorem substitution_integral (f f' g : ℝ → ℝ) (a b : ℝ)
+    (h : ∀ x ∈ uIcc a b, HasDerivAt f (f' x) x)
+    (hc : ContinuousOn f' (uIcc a b)) (hg : ContinuousOn g (f '' uIcc a b)) :
+    (∫ x in a..b, g (f x)*f' x) = ∫ x in f a..f b, g x :=
+  intervalIntegral.integral_comp_mul_deriv' h hc hg
+
+theorem integration_by_parts (u v u' v' : ℝ → ℝ) (a b : ℝ)
+    (hu : ∀ x ∈ uIcc a b, HasDerivAt u (u' x) x)
+    (hv : ∀ x ∈ uIcc a b, HasDerivAt v (v' x) x)
+    (hiu : IntervalIntegrable u' volume a b)
+    (hiv : IntervalIntegrable v' volume a b) :
+    (∫ x in a..b, u x*v' x) = u b*v b-u a*v a-(∫ x in a..b, u' x*v x) :=
+  intervalIntegral.integral_mul_deriv_eq_deriv_mul hu hv hiu hiv
+
+-- Tail Cauchy criterion for any real-valued primitive; integral additivity
+-- identifies the difference with the interval integral.
+theorem primitive_cauchy_criterion (F : ℕ → ℝ) :
+    CauchySeq F ↔ ∃ l : ℝ, Tendsto F atTop (𝓝 l) :=
+  ⟨cauchySeq_tendsto_of_complete, fun ⟨_,h⟩ => h.cauchySeq⟩
+
+theorem improper_absolute_convergence (f : ℝ → ℝ) (a b : ℕ → ℝ)
+    (h : Integrable f) (ha : Tendsto a atTop atBot) (hb : Tendsto b atTop atTop) :
+    Tendsto (fun n => ∫ x in a n..b n, f x) atTop (𝓝 (∫ x, f x)) :=
+  intervalIntegral_tendsto_integral h ha hb
+
+theorem improper_comparison (f g : ℝ → ℝ)
+    (hf : AEStronglyMeasurable f volume) (hg : Integrable g)
+    (h : ∀ x, |f x| ≤ g x) : Integrable f := by
+  apply hg.mono' hf
+  exact Eventually.of_forall fun x => by simpa [Real.norm_eq_abs] using h x
+
+end FurtherInterval
+
+section FurtherSeries
+
+theorem complex_components_tendsto (u : ℕ → ℂ) (z : ℂ)
+    (h : Tendsto u atTop (𝓝 z)) :
+    Tendsto (fun n => (u n).re) atTop (𝓝 z.re) ∧
+      Tendsto (fun n => (u n).im) atTop (𝓝 z.im) :=
+  ⟨Complex.continuous_re.continuousAt.tendsto.comp h,
+    Complex.continuous_im.continuousAt.tendsto.comp h⟩
+
+theorem series_partial_cauchy (a : ℕ → ℂ) (h : Summable a) :
+    CauchySeq (fun n => ∑ k ∈ Finset.range n, a k) :=
+  h.hasSum.tendsto_sum_nat.cauchySeq
+
+theorem series_positive_criterion (a : ℕ → ℝ) (h : ∀ n, 0 ≤ a n) :
+    Summable a ↔ ¬ Tendsto (fun n => ∑ k ∈ Finset.range n, a k) atTop atTop :=
+  summable_iff_not_tendsto_nat_atTop_of_nonneg h
+
+theorem series_rearrangement_summable (a : ℕ → ℂ) (e : ℕ ≃ ℕ)
+    (h : Summable a) :
+    Summable (fun n => a (e n)) := (e.summable_iff).mpr h
+
+theorem series_ratio_converges (a : ℕ → ℂ) (q : ℝ) (hq : q < 1)
+    (h : ∀ᶠ n in atTop, ‖a (n+1)‖ ≤ q*‖a n‖) :
+    Summable (fun n => ‖a n‖) := by
+  apply summable_of_ratio_norm_eventually_le hq
+  simpa only [Real.norm_eq_abs,abs_of_nonneg (norm_nonneg _)] using h
+
+theorem series_ratio_diverges (a : ℕ → ℂ) (q : ℝ) (hq : 1 < q)
+    (hn : ∃ᶠ n in atTop, ‖a n‖ ≠ 0)
+    (h : ∀ᶠ n in atTop, q*‖a n‖ ≤ ‖a (n+1)‖) :
+    ¬ Summable a := not_summable_of_ratio_norm_eventually_ge hq hn h
+
+theorem series_geometric_majorant (a : ℕ → ℂ) (q : ℝ)
+    (hq : |q| < 1) (h : ∀ n, ‖a n‖ ≤ q^n) :
+    Summable (fun n => ‖a n‖) :=
+  Summable.of_nonneg_of_le (fun _ => norm_nonneg _) h
+    (summable_geometric_of_abs_lt_one hq)
+
+-- Integral test: the two finite comparison bounds are the input here.
+theorem integral_test_bounded_equivalence (S I : ℕ → ℝ) (c : ℝ)
+    (h : ∀ n, I n ≤ S n ∧ S n ≤ c+I n) :
+    (∃ M, ∀ n, S n ≤ M) ↔ (∃ M, ∀ n, I n ≤ M) := by
+  constructor
+  · rintro ⟨M,hM⟩
+    exact ⟨M,fun n => (h n).1.trans (hM n)⟩
+  · rintro ⟨M,hM⟩
+    exact ⟨c+M,fun n => by linarith [(h n).2,hM n]⟩
+
+-- Alternating-series remainder once consecutive partial sums bracket the limit.
+theorem alternating_remainder_bound (S T L b : ℝ)
+    (h : min S T ≤ L ∧ L ≤ max S T) (hb : |T-S| ≤ b) :
+    |L-S| ≤ b := by
+  rw [abs_le] at hb ⊢
+  rcases le_total S T with hst | hts
+  · rw [min_eq_left hst,max_eq_right hst] at h
+    constructor <;> linarith [h.1,h.2,hb.1,hb.2]
+  · rw [min_eq_right hts,max_eq_left hts] at h
+    constructor <;> linarith [h.1,h.2,hb.1,hb.2]
+
+end FurtherSeries
+
+section FurtherEuclidean
+
+theorem euclidean_sequential_compact {n : ℕ} (K : Set (Euc n)) :
+    IsSeqCompact K ↔ IsClosed K ∧ Bornology.IsBounded K := by
+  rw [← isCompact_iff_isSeqCompact, euclidean_compact]
+
+theorem euclidean_bounded_subsequence {n : ℕ} (u : ℕ → Euc n)
+    (h : Bornology.IsBounded (Set.range u)) :
+    ∃ x : Euc n, ∃ φ : ℕ → ℕ, StrictMono φ ∧ Tendsto (u ∘ φ) atTop (𝓝 x) := by
+  obtain ⟨x,_,φ,hφ,ht⟩ := Metric.tendsto_subseq_of_bounded h (fun k => ⟨k,rfl⟩)
+  exact ⟨x,φ,hφ,ht⟩
+
+theorem closed_sequence_direction {n : ℕ} (K : Set (Euc n)) (hK : IsClosed K)
+    (u : ℕ → Euc n) (x : Euc n) (hu : ∀ k, u k ∈ K)
+    (ht : Tendsto u atTop (𝓝 x)) : x ∈ K :=
+  hK.mem_of_tendsto ht (Eventually.of_forall hu)
+
+theorem compact_finite_subcover {n : ℕ} (K : Set (Euc n)) (hK : IsCompact K)
+    {ι : Type*} (U : ι → Set (Euc n)) (ho : ∀ i, IsOpen (U i))
+    (hc : K ⊆ ⋃ i, U i) :
+    ∃ t : Finset ι, K ⊆ ⋃ i ∈ t, U i :=
+  hK.elim_finite_subcover U ho hc
+
+theorem continuous_preimage_open {n m : ℕ} (f : Euc n → Euc m)
+    (hf : Continuous f) (V : Set (Euc m)) (hV : IsOpen V) :
+    IsOpen (f ⁻¹' V) := hV.preimage hf
+
+theorem compact_extrema {n : ℕ} (K : Set (Euc n)) (hK : IsCompact K)
+    (hn : K.Nonempty) (f : Euc n → ℝ) (hf : ContinuousOn f K) :
+    (∃ x ∈ K, ∀ y ∈ K, f x ≤ f y) ∧
+    (∃ x ∈ K, ∀ y ∈ K, f y ≤ f x) := by
+  exact ⟨hK.exists_isMinOn hn hf,hK.exists_isMaxOn hn hf⟩
+
+end FurtherEuclidean
+
+section FurtherDerivative
+variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup F] [NormedSpace ℝ F]
+
+theorem continuous_linear_continuous (A : E →L[ℝ] F) : Continuous A := A.continuous
+
+theorem c1_characterization (f : E → F) :
+    ContDiff ℝ 1 f ↔ Differentiable ℝ f ∧ Continuous (fderiv ℝ f) :=
+  contDiff_one_iff_fderiv
+
+theorem derivative_scalar (f : E → F) (a : E) (A : E →L[ℝ] F)
+    (c : ℝ) (hf : HasFDerivAt f A a) :
+    HasFDerivAt (c • f) (c • A) a := hf.const_smul c
+
+theorem derivative_product (f g : E → ℝ) (a : E) (A B : E →L[ℝ] ℝ)
+    (hf : HasFDerivAt f A a) (hg : HasFDerivAt g B a) :
+    HasFDerivAt (f*g) (f a • B + g a • A) a := hf.mul hg
+
+theorem direction_derivative (f : E → F) (a v : E) (A : E →L[ℝ] F)
+    (hf : HasFDerivAt f A a) :
+    HasDerivAt (fun t : ℝ => f (a+t • v)) (A v) 0 := by
+  have h : HasDerivAt (fun t : ℝ => a+t • v) v 0 := by
+    simpa using ((hasDerivAt_id (0 : ℝ)).smul_const v).const_add a
+  exact hf.comp_hasDerivAt 0 (by simpa using h)
+
+theorem local_min_stationary (f : E → ℝ) (a : E) (h : IsLocalMin f a) :
+    fderiv ℝ f a = 0 := h.fderiv_eq_zero
+
+theorem local_max_stationary (f : E → ℝ) (a : E) (h : IsLocalMax f a) :
+    fderiv ℝ f a = 0 := h.fderiv_eq_zero
+
+theorem second_derivative_symmetry (f : E → F) (a : E)
+    (h : ContDiffAt ℝ 2 f a) :
+    IsSymmSndFDerivAt ℝ f a := h.isSymmSndFDerivAt (by simp [minSmoothness])
+
+theorem quadratic_positive_remainder {q r c t : ℝ}
+    (ht : 0 < t) (hc : 0 < c) (hq : c*t^2 ≤ q) (hr : |r| ≤ c/2*t^2) :
+    0 < q+r := by
+  have hp : 0 < c*t^2 := mul_pos hc (sq_pos_of_pos ht)
+  have hn := (abs_le.mp hr).1
+  nlinarith
+
+theorem quadratic_negative_remainder {q r c t : ℝ}
+    (ht : 0 < t) (hc : 0 < c) (hq : q ≤ -c*t^2) (hr : |r| ≤ c/2*t^2) :
+    q+r < 0 := by
+  have hp : 0 < c*t^2 := mul_pos hc (sq_pos_of_pos ht)
+  have hn := (abs_le.mp hr).2
+  nlinarith
+
+end FurtherDerivative
+
+section Taylor
+theorem taylor_line_remainder (g : ℝ → ℝ) (k : ℕ)
+    (h : ContDiffOn ℝ (k+1) g (uIcc 0 1)) :
+    ∃ t ∈ uIoo (0 : ℝ) 1,
+      g 1 - taylorWithinEval g k (uIcc 0 1) 0 1 =
+        iteratedDeriv (k+1) g t * (1-0 : ℝ)^(k+1)/(k+1)! :=
+  taylor_mean_remainder_lagrange_iteratedDeriv (by norm_num) h
+end Taylor
+
+section FurtherInverse
+variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+  [NormedAddCommGroup F] [NormedSpace ℝ F]
+
+theorem inverse_local_two_sided (f : E → F) (a : E) (A : E ≃L[ℝ] F)
+    (h : HasStrictFDerivAt f (A : E →L[ℝ] F) a) :
+    ∃ g : F → E, (∀ᶠ x in 𝓝 a, g (f x) = x) ∧
+      (∀ᶠ y in 𝓝 (f a), f (g y) = y) ∧
+      HasFDerivAt g (A.symm : F →L[ℝ] E) (f a) :=
+  ⟨h.localInverse f A a,h.eventually_left_inverse,h.eventually_right_inverse,
+    h.to_localInverse.hasFDerivAt⟩
+
+theorem everywhere_invertible_open (f : E → F) (A : E → E ≃L[ℝ] F)
+    (h : ∀ x, HasStrictFDerivAt f (A x : E →L[ℝ] F) x) :
+    IsOpenMap f := isOpenMap_of_hasStrictFDerivAt_equiv h
+
+end FurtherInverse
+
+section Implicit
+variable {E F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+  [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
+  [NormedAddCommGroup G] [NormedSpace ℝ G] [CompleteSpace G]
+
+theorem implicit_local_equations (d : ImplicitFunctionData ℝ E F G) :
+    (∀ᶠ x in 𝓝 d.pt, d.leftFun x = d.leftFun d.pt ↔
+      d.implicitFunction (d.leftFun d.pt) (d.rightFun x) = x) ∧
+    DifferentiableAt ℝ (d.implicitFunction (d.leftFun d.pt)) (d.rightFun d.pt) :=
+  ⟨d.leftFun_eq_iff_implicitFunction,d.differentiableAt_implicitFunction⟩
+
+theorem implicit_tangent_derivative (d : ImplicitFunctionData ℝ E F G) (v : G) :
+    d.leftDeriv (fderiv ℝ (d.implicitFunction (d.leftFun d.pt)) (d.rightFun d.pt) v) = 0 ∧
+    d.rightDeriv (fderiv ℝ (d.implicitFunction (d.leftFun d.pt)) (d.rightFun d.pt) v) = v :=
+  ⟨d.leftDeriv_fderiv_implicitFunction v,d.rightDeriv_fderiv_implicitFunction v⟩
+
+theorem implicit_derivative_algebra (A : E →L[ℝ] F) (B : G ≃L[ℝ] F)
+    (D : E →L[ℝ] G) (h : ∀ v, A v + B (D v) = 0) :
+    ∀ v, D v = -B.symm (A v) := by
+  intro v
+  apply B.injective
+  rw [map_neg,B.apply_symm_apply]
+  exact eq_neg_of_add_eq_zero_left (by rw [add_comm]; exact h v)
+
+theorem constraint_curve_tangent (F₀ : E → F) (γ : ℝ → E)
+    (v : E) (A : E →L[ℝ] F)
+    (hg : HasDerivAt γ v 0) (hF : HasFDerivAt F₀ A (γ 0))
+    (hc : ∀ t, F₀ (γ t) = 0) : A v = 0 := by
+  have hd := hF.comp_hasDerivAt 0 hg
+  have he : F₀ ∘ γ = fun _ : ℝ => (0 : F) := funext hc
+  rw [he] at hd
+  exact hd.unique (hasDerivAt_const 0 (0 : F))
+
+theorem lagrange_general_multipliers (f : E → F) (g : E → ℝ) (a : E)
+    (A : E →L[ℝ] F) (B : E →L[ℝ] ℝ)
+    (he : IsLocalExtrOn g {x | f x = f a} a)
+    (hf : HasStrictFDerivAt f A a) (hg : HasStrictFDerivAt g B a) :
+    ∃ (L : Module.Dual ℝ F) (c : ℝ), (L,c) ≠ 0 ∧
+      ∀ x, L (A x)+c • B x=0 :=
+  he.exists_linear_map_of_hasStrictFDerivAt hf hg
+
+end Implicit
+
+section JordanReduction
+-- Finite closed rectangular covers, using explicit products of side lengths.
+-- The volume is not defined to be Lebesgue measure.
+def boxSet {n : ℕ} (a b : Fin n → ℝ) : Set (Fin n → ℝ) :=
+  Set.pi Set.univ (fun i => Icc (a i) (b i))
+
+noncomputable def boxVolume {n : ℕ} (a b : Fin n → ℝ) : ℝ :=
+  ∏ i, max (b i-a i) 0
+
+def JordanNull {n : ℕ} (S : Set (Fin n → ℝ)) : Prop :=
+  ∀ ε > 0, ∃ (k : ℕ) (a b : Fin k → Fin n → ℝ),
+    S ⊆ ⋃ j, boxSet (a j) (b j) ∧ (∑ j, boxVolume (a j) (b j)) < ε
+
+def JordanMeasurable {n : ℕ} (S : Set (Fin n → ℝ)) : Prop :=
+  Bornology.IsBounded S ∧ JordanNull (frontier S)
+
+theorem jordan_null_subset {n : ℕ} (S T : Set (Fin n → ℝ))
+    (h : JordanNull T) (hs : S ⊆ T) : JordanNull S := by
+  intro ε hε
+  obtain ⟨k,a,b,hc,hv⟩ := h ε hε
+  exact ⟨k,a,b,hs.trans hc,hv⟩
+
+theorem jordan_box_volume_nonnegative {n : ℕ} (a b : Fin n → ℝ) :
+    0 ≤ boxVolume a b := Finset.prod_nonneg fun i _ => le_max_right _ _
+
+theorem jordan_coordinate_flat_box {n : ℕ} (a b : Fin n → ℝ)
+    (i : Fin n) (h : a i = b i) : boxVolume a b = 0 := by
+  unfold boxVolume
+  apply Finset.prod_eq_zero (Finset.mem_univ i)
+  rw [h,sub_self,max_self]
+
+theorem jordan_boundary_null_from_indicator_oscillation {n : ℕ}
+    (S : Set (Fin n → ℝ)) (h : JordanNull (frontier S))
+    (hb : Bornology.IsBounded S) : JordanMeasurable S := ⟨hb,h⟩
+
+-- Do not count the preceding boundary-definition theorem as the Darboux
+-- equivalence. The indicator-function bridge must still be proved.
+theorem jordan_null_closed_cover {n : ℕ} (S : Set (Fin n → ℝ))
+    (h : JordanNull S) : JordanNull (closure S) := by
+  intro ε hε
+  obtain ⟨k,a,b,hc,hv⟩ := h ε hε
+  have hb : ∀ j : Fin k, IsClosed (boxSet (a j) (b j)) := by
+    intro j
+    exact isClosed_set_pi fun i _ => isClosed_Icc
+  exact ⟨k,a,b,closure_minimal hc (isClosed_iUnion_of_finite hb),hv⟩
+
+theorem box_continuous_measure_integrable {n : ℕ} (f : (Fin n → ℝ) → ℝ)
+    (a b : Fin n → ℝ) (h : ContinuousOn f (boxSet a b)) :
+    IntegrableOn f (boxSet a b) := by
+  apply h.integrableOn_compact
+  exact isCompact_univ_pi fun i => isCompact_Icc
+
+-- Squeezing slice integrals between lower and upper rectangular sums.
+theorem fubini_slice_squeeze (L I U J ε : ℝ)
+    (hI : L ≤ I ∧ I ≤ U) (hJ : L ≤ J ∧ J ≤ U)
+    (he : U-L < ε) : |I-J| < ε :=
+  tagged_error_from_gap hI.1 hI.2 hJ.1 hJ.2 he
+
+theorem graph_region_closed {n : ℕ} (Q : Set (Fin n → ℝ))
+    (u v : (Fin n → ℝ) → ℝ) (hQ : IsClosed Q)
+    (hu : Continuous u) (hv : Continuous v) :
+    IsClosed {p : (Fin n → ℝ) × ℝ | p.1 ∈ Q ∧ u p.1 ≤ p.2 ∧ p.2 ≤ v p.1} := by
+  exact (hQ.preimage continuous_fst).inter
+    ((isClosed_le (hu.comp continuous_fst) continuous_snd).inter
+      (isClosed_le continuous_snd (hv.comp continuous_fst)))
+
+end JordanReduction
+
+section ProductIntegral
+theorem fubini_measure (f : ℝ × ℝ → ℝ) (Q R : Set ℝ)
+    (h : IntegrableOn f (Q ×ˢ R) (volume.prod volume)) :
+    (∫ z in Q ×ˢ R, f z ∂(volume.prod volume)) =
+      ∫ x in Q, ∫ y in R, f (x,y) :=
+  MeasureTheory.setIntegral_prod f h
+
+theorem fubini_indicator_measure (f : ℝ × ℝ → ℝ) (S : Set (ℝ × ℝ))
+    (h : Integrable (S.indicator f) (volume.prod volume)) :
+    (∫ z, S.indicator f z ∂(volume.prod volume)) =
+      ∫ x, ∫ y, S.indicator f (x,y) :=
+  MeasureTheory.integral_prod _ h
+end ProductIntegral
+
+section Jacobian
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [MeasurableSpace E] [BorelSpace E] (μ : Measure E) [IsAddHaarMeasure μ]
+
+theorem differentiable_null_image_measure (f : E → E) (S : Set E)
+    (hd : DifferentiableOn ℝ f S) (h : μ S = 0) :
+    μ (f '' S) = 0 :=
+  MeasureTheory.addHaar_image_eq_zero_of_differentiableOn_of_addHaar_eq_zero μ hd h
+
+theorem volume_change_measure (f : E → E) (D : E → E →L[ℝ] E)
+    (S : Set E) (hs : MeasurableSet S)
+    (hd : ∀ x ∈ S, HasFDerivWithinAt f (D x) S x) (hi : InjOn f S) :
+    μ (f '' S) = ∫⁻ x in S, ENNReal.ofReal |(D x).det| ∂μ :=
+  (MeasureTheory.lintegral_abs_det_fderiv_eq_addHaar_image μ hs hd hi).symm
+
+theorem change_variables_measure (f : E → E) (D : E → E →L[ℝ] E)
+    (S : Set E) (hs : MeasurableSet S)
+    (hd : ∀ x ∈ S, HasFDerivWithinAt f (D x) S x) (hi : InjOn f S)
+    (g : E → ℝ) :
+    (∫ y in f '' S, g y ∂μ) =
+      ∫ x in S, |(D x).det| • g (f x) ∂μ :=
+  MeasureTheory.integral_image_eq_integral_abs_det_fderiv_smul μ hs hd hi g
+
+theorem local_volume_measure_estimate (A : E →L[ℝ] E) (m : ℝ≥0)
+    (h : ENNReal.ofReal |A.det| < m) :
+    ∀ᶠ δ in 𝓝[>] (0 : ℝ≥0), ∀ (S : Set E) (f : E → E),
+      ApproximatesLinearOn f A S δ → μ (f '' S) ≤ m * μ S :=
+  MeasureTheory.addHaar_image_le_mul_of_det_lt μ A h
+
+end Jacobian
+
+section Polar
+theorem polar_measure_formula (f : ℝ × ℝ → ℝ) :
+    (∫ p in polarCoord.target, p.1 • f (polarCoord.symm p)) = ∫ p, f p :=
+  integral_comp_polarCoord_symm f
+
+theorem disk_area_radial_calculation (R : ℝ) :
+    (∫ r in 0..R, (2*Real.pi)*r) = Real.pi*R^2 := by
+  rw [intervalIntegral.integral_const_mul]
+  have h : (∫ r in 0..R, r) = R^2/2 := by
+    have h' := intervalIntegral.integral_eq_sub_of_hasDerivAt
+      (f := fun t : ℝ => t^2/2) (f' := fun t : ℝ => t)
+      (a := 0) (b := R) (fun x _ => by
+        convert ((hasDerivAt_id x).pow 2).div_const 2 using 1 <;> ring)
+      (continuous_id.intervalIntegrable 0 R)
+    simpa using h'
+  rw [h]
+  ring
+
+theorem gaussian_integrable : Integrable (fun x : ℝ => Real.exp (-x^2)) := by
+  simpa using integrable_exp_neg_mul_sq (b := 1) one_pos
+
+theorem gaussian_improper_value (a b : ℕ → ℝ)
+    (ha : Tendsto a atTop atBot) (hb : Tendsto b atTop atTop) :
+    Tendsto (fun n => ∫ x in a n..b n, Real.exp (-x^2)) atTop (𝓝 (Real.sqrt Real.pi)) := by
+  rw [← gaussian_value]
+  exact intervalIntegral_tendsto_integral gaussian_integrable ha hb
+
+end Polar
 
 #print axioms darboux_gap_criterion
 #print axioms continuous_interval_integrable
@@ -320,5 +857,75 @@ theorem gaussian_value :
 #print axioms linear_measure_volume
 #print axioms gaussian_value
 
-#eval IO.println "END CAL2-001"
+#print axioms width_nonnegative
+#print axioms tagged_sum_bounds
+#print axioms tagged_error_from_gap
+#print axioms refinement_lower_bound
+#print axioms refinement_upper_bound
+#print axioms monotone_interval_integrable
+#print axioms integral_linear_integrable
+#print axioms integral_abs_integrable
+#print axioms integral_product_continuous
+#print axioms integral_split_iff
+#print axioms integral_two_sided_bound
+#print axioms primitive_lipschitz_estimate
+#print axioms integral_mean_value_from_intermediate
+#print axioms substitution_integral
+#print axioms integration_by_parts
+#print axioms primitive_cauchy_criterion
+#print axioms improper_absolute_convergence
+#print axioms improper_comparison
+#print axioms complex_components_tendsto
+#print axioms series_partial_cauchy
+#print axioms series_positive_criterion
+#print axioms series_rearrangement_summable
+#print axioms series_ratio_converges
+#print axioms series_ratio_diverges
+#print axioms series_geometric_majorant
+#print axioms integral_test_bounded_equivalence
+#print axioms alternating_remainder_bound
+#print axioms euclidean_sequential_compact
+#print axioms euclidean_bounded_subsequence
+#print axioms closed_sequence_direction
+#print axioms compact_finite_subcover
+#print axioms continuous_preimage_open
+#print axioms compact_extrema
+#print axioms continuous_linear_continuous
+#print axioms c1_characterization
+#print axioms derivative_scalar
+#print axioms derivative_product
+#print axioms direction_derivative
+#print axioms local_min_stationary
+#print axioms local_max_stationary
+#print axioms second_derivative_symmetry
+#print axioms quadratic_positive_remainder
+#print axioms quadratic_negative_remainder
+#print axioms taylor_line_remainder
+#print axioms inverse_local_two_sided
+#print axioms everywhere_invertible_open
+#print axioms implicit_local_equations
+#print axioms implicit_tangent_derivative
+#print axioms implicit_derivative_algebra
+#print axioms constraint_curve_tangent
+#print axioms lagrange_general_multipliers
+#print axioms jordan_null_subset
+#print axioms jordan_box_volume_nonnegative
+#print axioms jordan_coordinate_flat_box
+#print axioms jordan_boundary_null_from_indicator_oscillation
+#print axioms jordan_null_closed_cover
+#print axioms box_continuous_measure_integrable
+#print axioms fubini_slice_squeeze
+#print axioms graph_region_closed
+#print axioms fubini_measure
+#print axioms fubini_indicator_measure
+#print axioms differentiable_null_image_measure
+#print axioms volume_change_measure
+#print axioms change_variables_measure
+#print axioms local_volume_measure_estimate
+#print axioms polar_measure_formula
+#print axioms disk_area_radial_calculation
+#print axioms gaussian_integrable
+#print axioms gaussian_improper_value
+
+#eval IO.println "END CAL2-002"
 end Tokuron.CAL2
