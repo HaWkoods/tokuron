@@ -5,7 +5,7 @@ import Mathlib
 Work in progress. Not a verification submission.
 Source: lectures/TOP/main.tex; registry/knowledge/TOP.json.
 Mathlib alternative proofs are used. No claim of compilation success.
-Coverage is partial: lectures 1–9, selected statements only.
+Coverage is partial: selected statements across lectures 1–15.
 -/
 namespace Tokuron.TOP
 open Set Filter Topology
@@ -353,4 +353,298 @@ end MetricSequences
 #print axioms p9_2a
 #print axioms p9_2b
 
+section Separation
+variable {X : Type u} [TopologicalSpace X]
+-- TOP-D-10.1: T0Space, T1Space, T2Space.
+-- TOP-D-10.4: RegularSpace / NormalSpace together with T1Space.
+-- TOP-P-10.2
+theorem p10_2a [T2Space X] : T1Space X := inferInstance
+theorem p10_2b [T1Space X] : T0Space X := inferInstance
+theorem p10_2c [T1Space X] (x : X) : IsClosed ({x} : Set X) :=
+  isClosed_singleton
+theorem p10_2d (h : ∀ x : X, IsClosed ({x} : Set X)) : T1Space X :=
+  ⟨h⟩
+
+-- TOP-T-10.3
+theorem t10_3a : T2Space X ↔ IsClosed {p : X × X | p.1 = p.2} := by
+  first | exact t2Space_iff_isClosed_diagonal | exact?
+theorem t10_3b [T2Space X] (s : ℕ → X) (x y : X)
+    (hx : Tendsto s atTop (𝓝 x)) (hy : Tendsto s atTop (𝓝 y)) :
+    x = y := tendsto_nhds_unique hx hy
+
+-- TOP-P-10.7 (subspaces)
+theorem p10_7a [T0Space X] (A : Set X) : T0Space A := inferInstance
+theorem p10_7b [T1Space X] (A : Set X) : T1Space A := inferInstance
+theorem p10_7c [T2Space X] (A : Set X) : T2Space A := inferInstance
+theorem p10_7d [RegularSpace X] (A : Set X) : RegularSpace A := inferInstance
+end Separation
+
+section MetricSeparation
+variable {X : Type u} [MetricSpace X]
+theorem p10_2e : T2Space X := inferInstance
+-- TOP-T-10.6
+theorem t10_6a : NormalSpace X := inferInstance
+theorem t10_6b : RegularSpace X := inferInstance
+end MetricSeparation
+
+section Compactness
+variable {X : Type u} {Y : Type v}
+variable [TopologicalSpace X] [TopologicalSpace Y]
+-- TOP-D-11.1: CompactSpace and IsCompact (no T2 assumption).
+-- TOP-T-11.2: finite intersection property, empty finite family included.
+theorem t11_2a [CompactSpace X] {J : Type w} (F : J → Set X)
+    (hc : ∀ j, IsClosed (F j))
+    (hf : ∀ s : Finset J, (⋂ j ∈ s, F j).Nonempty) :
+    (⋂ j, F j).Nonempty := by
+  by_contra hn
+  have hd : Disjoint (univ : Set X) (⋂ j, F j) := by
+    rw [Set.disjoint_left]
+    intro x _ hx
+    exact hn ⟨x, hx⟩
+  obtain ⟨s, hs⟩ := (isCompact_univ : IsCompact (univ : Set X)).elim_finite_subfamily_closed F hc hd
+  obtain ⟨x, hx⟩ := hf s
+  exact Set.disjoint_left.mp hs (Set.mem_univ x) hx
+-- Converse FIP direction remains to be added.
+
+-- TOP-T-11.3
+theorem t11_3a [CompactSpace X] (A : Set X) (hA : IsClosed A) :
+    IsCompact A := hA.isCompact
+theorem t11_3b (A : Set X) (hA : IsCompact A) (f : X → Y)
+    (hf : Continuous f) : IsCompact (f '' A) := hA.image hf
+theorem t11_3c (A B : Set X) (hA : IsCompact A) (hB : IsCompact B) :
+    IsCompact (A ∪ B) := hA.union hB
+theorem t11_3d {J : Type w} (s : Finset J) (F : J → Set X)
+    (hf : ∀ j ∈ s, IsCompact (F j)) : IsCompact (⋃ j ∈ s, F j) :=
+  s.isCompact_biUnion hf
+
+-- TOP-T-11.4 (closedness)
+theorem t11_4a [T2Space X] (K : Set X) (hK : IsCompact K) :
+    IsClosed K := hK.isClosed
+
+-- TOP-C-11.5
+theorem c11_5 [CompactSpace X] [T2Space Y] (e : X ≃ Y)
+    (he : Continuous e) :
+    ∃ h : X ≃ₜ Y, ∀ x, h x = e x := by
+  let h : X ≃ₜ Y := e.toHomeomorphOfContinuous he
+  exact ⟨h, fun _ => rfl⟩
+
+-- TOP-T-11.6
+theorem t11_6 [CompactSpace X] [T2Space X] : NormalSpace X := inferInstance
+end Compactness
+
+section Ultrafilters
+variable {X : Type u} {Y : Type v}
+variable [TopologicalSpace X] [TopologicalSpace Y]
+-- TOP-D-12.1
+def d12_1 (F : Filter X) (x : X) : Prop := F ≤ 𝓝 x
+
+-- TOP-T-12.2
+theorem t12_2 : IsCompact (univ : Set X) ↔
+    ∀ F : Ultrafilter X, ∃ x : X, (F : Filter X) ≤ 𝓝 x := by
+  rw [isCompact_iff_ultrafilter_le_nhds]
+  simp
+
+-- TOP-P-12.3: ultrafilter image and preservation of convergence.
+def p12_3a (F : Ultrafilter X) (f : X → Y) : Ultrafilter Y := F.map f
+theorem p12_3b (F : Ultrafilter X) (f : X → Y) (x : X)
+    (hf : Continuous f) (hx : (F : Filter X) ≤ 𝓝 x) :
+    ((F.map f : Ultrafilter Y) : Filter Y) ≤ 𝓝 (f x) := by
+  exact (Filter.map_mono hx).trans hf.continuousAt
+end Ultrafilters
+
+section CompactProducts
+variable {J : Type w} {X : J → Type u}
+variable [∀ j, TopologicalSpace (X j)] [∀ j, CompactSpace (X j)]
+-- TOP-T-12.4: arbitrary products, including empty index types.
+theorem t12_4 : CompactSpace (∀ j, X j) := inferInstance
+-- TOP-C-12.5 (closed rectangles in a finite product)
+theorem c12_5a (n : ℕ) (a b : Fin n → ℝ) :
+    IsCompact (Set.pi Set.univ (fun j => Set.Icc (a j) (b j))) := by
+  exact isCompact_pi_infinite (fun j => isCompact_Icc)
+theorem c12_5b : CompactSpace (ℕ → Bool) := inferInstance
+end CompactProducts
+
+section Completeness
+variable {X : Type u} {Y : Type v} [MetricSpace X] [MetricSpace Y]
+-- TOP-D-13.1: CauchySeq, CompleteSpace.
+-- TOP-P-13.2
+theorem p13_2a (s : ℕ → X) (x : X) (h : Tendsto s atTop (𝓝 x)) :
+    CauchySeq s := h.cauchySeq
+theorem p13_2b (s : ℕ → X) (x : X) (φ : ℕ → ℕ)
+    (hs : CauchySeq s) (hφ : StrictMono φ)
+    (h : Tendsto (s ∘ φ) atTop (𝓝 x)) :
+    Tendsto s atTop (𝓝 x) := by
+  first | exact tendsto_nhds_of_cauchySeq_of_subseq hs hφ.tendsto_atTop h | exact?
+theorem p13_2c [CompleteSpace X] (A : Set X) (hA : IsClosed A) :
+    IsComplete A := hA.isComplete
+theorem p13_2d (A : Set X) (hA : IsComplete A) : IsClosed A := hA.isClosed
+
+-- TOP-D-13.3: TotallyBounded, IsSeqCompact.
+-- TOP-T-13.4
+theorem t13_4a : IsCompact (univ : Set X) ↔ IsSeqCompact (univ : Set X) := by
+  first | exact isCompact_iff_isSeqCompact | exact?
+theorem t13_4b : IsCompact (univ : Set X) ↔
+    IsComplete (univ : Set X) ∧ TotallyBounded (univ : Set X) := by
+  first | exact isCompact_iff_isComplete_totallyBounded | exact?
+
+-- TOP-C-13.5
+theorem c13_5 (n : ℕ) (A : Set (EuclideanSpace ℝ (Fin n))) :
+    IsCompact A ↔ IsClosed A ∧ Bornology.IsBounded A := by
+  first | exact isCompact_iff_isClosed_bounded | exact?
+
+-- TOP-T-13.6
+theorem t13_6 [CompactSpace X] (f : X → Y) (hf : Continuous f) :
+    UniformContinuous f := hf.uniformContinuous
+end Completeness
+
+section Connectedness
+variable {X : Type u} {Y : Type v}
+variable [TopologicalSpace X] [TopologicalSpace Y]
+-- TOP-D-14.1: use IsPreconnected / PreconnectedSpace because the
+-- manuscript includes the empty set as connected.
+-- TOP-T-14.3
+theorem t14_3a (A : Set X) (hA : IsPreconnected A) (f : X → Y)
+    (hf : Continuous f) : IsPreconnected (f '' A) :=
+  hA.image f hf.continuousOn
+theorem t14_3b (A B : Set X) (hA : IsPreconnected A)
+    (hAB : A ⊆ B) (hBA : B ⊆ closure A) : IsPreconnected B :=
+  hA.subset_closure hAB hBA
+theorem t14_3c (x : X) (S : Set (Set X))
+    (hx : ∀ A ∈ S, x ∈ A) (hS : ∀ A ∈ S, IsPreconnected A) :
+    IsPreconnected (⋃₀ S) := isPreconnected_sUnion x S hx hS
+
+-- TOP-T-14.4
+theorem t14_4 (A : Set ℝ) : IsPreconnected A ↔ Set.OrdConnected A := by
+  first | exact isPreconnected_iff_ordConnected | exact?
+
+-- TOP-D-14.5: Path; formulation allowing empty spaces.
+def d14_5 : Prop := ∀ x y : X, Nonempty (Path x y)
+
+-- TOP-T-14.6 (path-connected implies preconnected)
+theorem t14_6a (h : d14_5 (X := X)) : PreconnectedSpace X := by
+  by_cases hX : Nonempty X
+  · letI := hX
+    letI : PathConnectedSpace X := ⟨fun x y => h x y⟩
+    infer_instance
+  · letI : IsEmpty X := not_nonempty_iff.mp hX
+    infer_instance
+
+-- TOP-D-14.7: connectedComponent.
+-- TOP-P-14.8
+theorem p14_8a (x : X) : IsPreconnected (connectedComponent x) :=
+  isPreconnected_connectedComponent
+theorem p14_8b (x : X) (A : Set X) (hA : IsPreconnected A)
+    (hx : x ∈ A) : A ⊆ connectedComponent x :=
+  hA.subset_connectedComponent hx
+theorem p14_8c (x : X) : IsClosed (connectedComponent x) :=
+  isClosed_connectedComponent
+theorem p14_8d (x y : X) (h : connectedComponent x ≠ connectedComponent y) :
+    Disjoint (connectedComponent x) (connectedComponent y) :=
+  connectedComponent_disjoint h
+theorem p14_8e (x : X) : x ∈ connectedComponent x := mem_connectedComponent
+end Connectedness
+
+section ConnectedProducts
+variable {J : Type w} {X : J → Type u}
+variable [∀ j, TopologicalSpace (X j)] [∀ j, ConnectedSpace (X j)]
+-- TOP-T-14.9
+theorem t14_9 : ConnectedSpace (∀ j, X j) := inferInstance
+end ConnectedProducts
+
+section FixedPoints
+open scoped NNReal
+open Function
+variable {X : Type u} [MetricSpace X]
+-- TOP-D-15.1: Mathlib ContractingWith; nonnegative constant encoded by NNReal.
+-- The distance-form equivalence is recorded separately.
+theorem d15_1 (q : ℝ≥0) (T : X → X) :
+    ContractingWith q T ↔
+      q < 1 ∧ ∀ x y, dist (T x) (T y) ≤ (q : ℝ) * dist x y := by
+  change (q < 1 ∧ LipschitzWith q T) ↔ _
+  rw [lipschitzWith_iff_dist_le_mul]
+
+variable [Nonempty X] [CompleteSpace X]
+-- TOP-T-15.2: one point, uniqueness, iteration convergence and error bound.
+theorem t15_2 (q : ℝ≥0) (T : X → X) (h : ContractingWith q T) :
+    ∃ p : X, T p = p ∧ (∀ z : X, T z = z → z = p) ∧
+      (∀ x : X, Tendsto (fun n : ℕ => T^[n] x) atTop (𝓝 p)) ∧
+      (∀ (x : X) (n : ℕ), dist (T^[n] x) p ≤
+        (q : ℝ)^n / (1 - (q : ℝ)) * dist (T x) x) := by
+  refine ⟨h.fixedPoint T, h.fixedPoint_isFixedPt, ?_, ?_, ?_⟩
+  · intro z hz
+    exact h.fixedPoint_unique hz
+  · intro x
+    exact h.tendsto_iterate_fixedPoint x
+  · intro x n
+    have hh := h.apriori_dist_iterate_fixedPoint_le x n
+    rw [dist_comm x (T x)] at hh
+    convert hh using 1 <;> ring
+end FixedPoints
+
+section Category
+variable {X : Type u} [MetricSpace X] [CompleteSpace X]
+-- TOP-D-15.4: nowhere dense and countable union of nowhere dense sets.
+def d15_4a (A : Set X) : Prop := interior (closure A) = ∅
+def d15_4b (A : Set X) : Prop :=
+  ∃ F : ℕ → Set X, (∀ n, d15_4a (F n)) ∧ A = ⋃ n, F n
+
+-- TOP-T-15.5 (dense open intersections)
+theorem t15_5a (G : ℕ → Set X) (ho : ∀ n, IsOpen (G n))
+    (hd : ∀ n, Dense (G n)) : Dense (⋂ n, G n) := by
+  first | exact dense_iInter_of_isOpen ho hd | exact?
+end Category
+
+#print axioms p10_2a
+#print axioms p10_2b
+#print axioms p10_2c
+#print axioms p10_2d
+#print axioms t10_3a
+#print axioms t10_3b
+#print axioms p10_7a
+#print axioms p10_7b
+#print axioms p10_7c
+#print axioms p10_7d
+#print axioms p10_2e
+#print axioms t10_6a
+#print axioms t10_6b
+#print axioms t11_2a
+#print axioms t11_3a
+#print axioms t11_3b
+#print axioms t11_3c
+#print axioms t11_3d
+#print axioms t11_4a
+#print axioms c11_5
+#print axioms t11_6
+#print axioms d12_1
+#print axioms t12_2
+#print axioms p12_3a
+#print axioms p12_3b
+#print axioms t12_4
+#print axioms c12_5a
+#print axioms c12_5b
+#print axioms p13_2a
+#print axioms p13_2b
+#print axioms p13_2c
+#print axioms p13_2d
+#print axioms t13_4a
+#print axioms t13_4b
+#print axioms c13_5
+#print axioms t13_6
+#print axioms t14_3a
+#print axioms t14_3b
+#print axioms t14_3c
+#print axioms t14_4
+#print axioms d14_5
+#print axioms t14_6a
+#print axioms p14_8a
+#print axioms p14_8b
+#print axioms p14_8c
+#print axioms p14_8d
+#print axioms p14_8e
+#print axioms t14_9
+#print axioms d15_1
+#print axioms t15_2
+#print axioms d15_4a
+#print axioms d15_4b
+#print axioms t15_5a
 end Tokuron.TOP
