@@ -5,7 +5,7 @@ open scoped BigOperators InnerProductSpace
 
 namespace Tokuron.LIN2
 
--- LIN2-006. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
+-- LIN2-007. Expanded statements and explicit open proof targets based on lectures/LIN2/main.tex.
 -- Library results are not a verification of the printed proofs.
 -- Mathlib's inner product is linear in the second slot; the lecture
 -- uses the reversed convention.
@@ -1055,7 +1055,7 @@ theorem positive_matrix_square_root (B : Matrix n n 𝕜) (hB : B.PosSemidef) :
   have hb : 0 ≤ B := hB.nonneg
   refine ⟨CFC.sqrt B,⟨Matrix.nonneg_iff_posSemidef.mp (CFC.sqrt_nonneg B),CFC.sq_sqrt B⟩,?_⟩
   intro S hS
-  exact ((CFC.sqrt_eq_iff B S hb hS.1.nonneg).mpr hS.2).symm
+  exact ((CFC.sqrt_eq_iff B S hb hS.1.nonneg).mpr (by simpa only [pow_two] using hS.2)).symm
 
 end PositiveRootMatrix
 
@@ -1454,6 +1454,150 @@ theorem frobenius_full (T : E →ₗ[𝕜] F)
 
 end SpectralCompletion
 
+
+section FurtherCompletion007
+variable {K : Type*} [Field K]
+
+theorem polynomial_division_unique_full (f g : K[X]) :
+    Pending.DivisionUniqueGoal f g := by
+  intro hg
+  obtain ⟨a,b,hab,hb⟩ := polynomial_division f g hg
+  refine ⟨(a,b),⟨hab,hb⟩,?_⟩
+  rintro ⟨c,d⟩ ⟨hcd,hd⟩
+  change f=c*g+d at hcd
+  change d=0 ∨ d.degree<g.degree at hd
+  have hb' : b.degree < g.degree := by
+    rcases hb with h | h
+    · rw [h,Polynomial.degree_zero]
+      exact bot_lt_iff_ne_bot.mpr (Polynomial.degree_ne_bot.mpr hg)
+    · exact h
+  have hd' : d.degree < g.degree := by
+    rcases hd with h | h
+    · rw [h,Polynomial.degree_zero]
+      exact bot_lt_iff_ne_bot.mpr (Polynomial.degree_ne_bot.mpr hg)
+    · exact h
+  have hdiff : (c-a)*g=b-d := by
+    linear_combination hab-hcd
+  have hca : c=a := by
+    by_contra hne
+    have hneq : c-a ≠ 0 := sub_ne_zero.mpr hne
+    have hlt : (b-d).degree < g.degree :=
+      (Polynomial.degree_sub_le b d).trans_lt (max_lt_iff.mpr ⟨hb',hd'⟩)
+    have hle : g.degree ≤ ((c-a)*g).degree := by
+      rw [Polynomial.degree_mul, Polynomial.degree_eq_natDegree hneq, Polynomial.degree_eq_natDegree hg]
+      exact_mod_cast (Nat.le_add_left g.natDegree (c-a).natDegree)
+    rw [hdiff] at hle
+    exact (not_lt_of_ge hle) hlt
+  subst c
+  have hdb : d=b := by
+    rw [hab] at hcd
+    exact (add_left_cancel hcd).symm
+  simp [hdb]
+
+end FurtherCompletion007
+
+section InnerCompletion007
+variable {𝕜 E F : Type*} [RCLike 𝕜]
+  [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E]
+  [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 F]
+
+theorem unitary_criterion_full (T : E →ₗ[𝕜] E) :
+    Pending.UnitaryCriterionGoal T := by
+  constructor
+  · rintro ⟨h,_⟩ x y
+    rw [adjoint_relation T x (T y)]
+    have hy := LinearMap.congr_fun h y
+    change T.adjoint (T y)=y at hy
+    rw [hy]
+  · intro h
+    have hi : ∀ x y, inner 𝕜 x (T.adjoint (T y))=inner 𝕜 x y := by
+      intro x y
+      rw [← adjoint_relation T x (T y),h]
+    have hl : T.adjoint.comp T=1 := by
+      apply LinearMap.ext
+      intro y
+      change T.adjoint (T y)=y
+      have hz : inner 𝕜 (T.adjoint (T y)-y) (T.adjoint (T y)-y)=0 := by
+        rw [inner_sub_right,hi,sub_self]
+      exact sub_eq_zero.mp ((inner_self_eq_zero (𝕜 := 𝕜)).mp hz)
+    have hleft : Function.LeftInverse T.adjoint T := fun x => LinearMap.congr_fun hl x
+    have hs := (LinearMap.injective_iff_surjective (f := T)).mp hleft.injective
+    refine ⟨hl,?_⟩
+    apply LinearMap.ext
+    intro y
+    obtain ⟨x,rfl⟩ := hs y
+    change T (T.adjoint (T x))=T x
+    rw [hleft x]
+
+-- Squared norm from a complete singular right basis.
+theorem singular_weighted_norm (T : E →ₗ[𝕜] F)
+    (v : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E)
+    (h : ∀ i, T.adjoint (T (v i)) = (((T.singularValues i)^2 : ℝ) : 𝕜) • v i)
+    (x : E) :
+    ‖T x‖^2 = ∑ i, T.singularValues i ^ 2 * ‖inner 𝕜 (v i) x‖^2 := by
+  have hAx : T.adjoint (T x) =
+      ∑ i, inner 𝕜 (v i) x • ((((T.singularValues i)^2 : ℝ) : 𝕜) • v i) := by
+    let A := T.adjoint.comp T
+    change A x = _
+    calc
+      A x = A (∑ i, inner 𝕜 (v i) x • v i) := congrArg A (v.sum_repr' x).symm
+      _ = _ := by simp only [map_sum,map_smul,A,LinearMap.comp_apply,h]
+  have he : ((‖T x‖^2 : ℝ) : 𝕜) =
+      ∑ i, (((T.singularValues i ^ 2 * ‖inner 𝕜 (v i) x‖^2 : ℝ)) : 𝕜) := by
+    calc
+      ((‖T x‖^2 : ℝ) : 𝕜) = inner 𝕜 (T x) (T x) := by rw [inner_self_eq_norm_sq_to_K]; push_cast
+      _ = inner 𝕜 x (T.adjoint (T x)) := adjoint_relation T x (T x)
+      _ = _ := by
+        rw [hAx,inner_sum]
+        apply Finset.sum_congr rfl
+        intro i _
+        rw [inner_smul_right,inner_smul_right,← inner_conj_symm x (v i)]
+        change inner 𝕜 (v i) x * (↑(T.singularValues i ^ 2) * star (inner 𝕜 (v i) x)) = _
+        rw [mul_left_comm, RCLike.mul_conj]
+        push_cast
+  exact_mod_cast he
+
+theorem operator_norm_max_singular (T : E →ₗ[𝕜] F) :
+    Pending.OperatorNormGoal T := by
+  intro hT
+  obtain ⟨v,hv⟩ := svd_right_basis T
+  have hr : 0 < Module.finrank 𝕜 E := by
+    by_contra! h
+    have hzero : Module.finrank 𝕜 E=0 := by omega
+    haveI : Subsingleton E := Module.finrank_zero_iff.mp hzero
+    apply hT
+    ext x
+    have hx : x=0 := Subsingleton.elim _ _
+    simp [hx]
+  let i : Fin (Module.finrank 𝕜 E) := ⟨0,hr⟩
+  have h0 : 0 ≤ T.singularValues 0 := T.singularValues_nonneg 0
+  apply le_antisymm
+  · apply T.toContinuousLinearMap.opNorm_le_bound h0
+    intro x
+    change ‖T x‖ ≤ T.singularValues 0 * ‖x‖
+    have hs : ‖T x‖^2 ≤ (T.singularValues 0 * ‖x‖)^2 := by
+      rw [singular_weighted_norm T v hv x,mul_pow,← v.sum_sq_norm_inner_right x,Finset.mul_sum]
+      apply Finset.sum_le_sum
+      intro j _
+      have hh := T.singularValues_antitone (Nat.zero_le j.val)
+      have hsq : T.singularValues j ^ 2 ≤ T.singularValues 0 ^ 2 := by
+        nlinarith [T.singularValues_nonneg j,mul_nonneg (sub_nonneg.mpr hh)
+          (add_nonneg h0 (T.singularValues_nonneg j))]
+      exact mul_le_mul_of_nonneg_right hsq (sq_nonneg _)
+    nlinarith [norm_nonneg (T x),mul_nonneg h0 (norm_nonneg x)]
+  · have hnorm : ‖T (v i)‖=T.singularValues 0 := by
+      have he := adjoint_relation T (v i) (T (v i))
+      rw [hv i,inner_smul_right,inner_self_eq_norm_sq_to_K,inner_self_eq_norm_sq_to_K,
+        v.orthonormal.norm_eq_one] at he
+      have he' : ‖T (v i)‖^2=T.singularValues 0 ^ 2 := by
+        simpa [i, RCLike.ofReal_pow] using congrArg RCLike.re he
+      nlinarith [norm_nonneg (T (v i))]
+    have hb := T.toContinuousLinearMap.le_opNorm (v i)
+    change ‖T (v i)‖ ≤ ‖T.toContinuousLinearMap‖ * ‖v i‖ at hb
+    simpa [hnorm,v.orthonormal.norm_eq_one] using hb
+
+end InnerCompletion007
+
 #print axioms quotient_dimension
 #print axioms quotient_kernel
 #print axioms quotient_surjective
@@ -1648,5 +1792,10 @@ end SpectralCompletion
 #print axioms frobenius_singular_values
 #print axioms frobenius_full
 
-#eval IO.println "END LIN2-006"
+#print axioms polynomial_division_unique_full
+#print axioms unitary_criterion_full
+#print axioms singular_weighted_norm
+#print axioms operator_norm_max_singular
+
+#eval IO.println "END LIN2-007"
 end Tokuron.LIN2
