@@ -2108,5 +2108,203 @@ end ConcreteTopologyCompletion
 #print axioms w6_6b
 #print axioms e5_8
 #print axioms q14_11
+section LastExamples
+-- TOP-E-8.5: complementary subspaces in finite-dimensional real normed
+-- spaces. The quotient norm topology agrees with the quotient topology.
+theorem e8_5 {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] (U W : Submodule ℝ E) (h : IsCompl U W) :
+    Nonempty ((E ⧸ U) ≃ₜ W) := by
+  let L := U.quotientEquivOfIsCompl W h
+  have hL : Continuous L := L.toLinearMap.continuous_of_finiteDimensional
+  have hS : Continuous L.symm := L.symm.toLinearMap.continuous_of_finiteDimensional
+  exact ⟨{ toEquiv := L.toEquiv, continuous_toFun := hL, continuous_invFun := hS }⟩
+
+-- TOP-E-9.7: cocountable topology, given explicitly on the original type.
+def cocountableTopology (X : Type*) : TopologicalSpace X where
+  IsOpen U := U = ∅ ∨ Uᶜ.Countable
+  isOpen_univ := by simp
+  isOpen_inter := by
+    intro U V hu hv
+    rcases hu with rfl | hu
+    · simp
+    rcases hv with rfl | hv
+    · simp
+    · right
+      rw [Set.compl_inter]
+      exact hu.union hv
+  isOpen_sUnion := by
+    classical
+    intro S hS
+    by_cases he : ⋃₀ S = ∅
+    · exact Or.inl he
+    · right
+      obtain ⟨x,hx⟩ := Set.nonempty_iff_ne_empty.mpr he
+      obtain ⟨U,hU,hxU⟩ := Set.mem_sUnion.mp hx
+      rcases hS U hU with heU | hc
+      · simpa [heU] using hxU
+      · exact hc.mono (Set.compl_subset_compl.mpr (Set.subset_sUnion_of_mem hU))
+
+theorem e9_7a {X : Type*} (s : ℕ → X) (x : X) :
+    @Tendsto ℕ X s atTop (@nhds X (cocountableTopology X) x) ↔
+    ∀ᶠ n in atTop, s n = x := by
+  letI : TopologicalSpace X := cocountableTopology X
+  constructor
+  · intro h
+    let B : Set X := Set.range s \ {x}
+    have hc : B.Countable := (Set.countable_range s).mono Set.diff_subset
+    have ho : IsOpen Bᶜ := by
+      change Bᶜ = ∅ ∨ (Bᶜ)ᶜ.Countable
+      exact Or.inr (by simpa using hc)
+    have hx : x ∈ Bᶜ := by simp [B]
+    have he := h.eventually (ho.mem_nhds hx)
+    filter_upwards [he] with n hn
+    by_contra hne
+    exact hn ⟨⟨n,rfl⟩,hne⟩
+  · intro h
+    exact tendsto_const_nhds.congr' (by filter_upwards [h] with n hn; exact hn.symm)
+
+theorem e9_7b {X : Type*} [Uncountable X] (x : X) :
+    @Dense X (cocountableTopology X) ({x}ᶜ : Set X) := by
+  letI : TopologicalSpace X := cocountableTopology X
+  apply (dense_compl_singleton_iff_not_open).mpr
+  intro ho
+  change ({x} : Set X) = ∅ ∨ ({x} : Set X)ᶜ.Countable at ho
+  rcases ho with he | hc
+  · exact Set.singleton_ne_empty x he
+  · have hh : (univ : Set X).Countable := by
+      rw [← Set.union_compl_self ({x} : Set X)]
+      exact (Set.countable_singleton x).union hc
+    exact not_countable X (Set.countable_univ_iff.mp hh)
+
+theorem e9_7c {X : Type*} [Uncountable X] :
+    ¬ @FirstCountableTopology X (cocountableTopology X) := by
+  letI : TopologicalSpace X := cocountableTopology X
+  intro h
+  letI := h
+  have hX : Nonempty X := inferInstance
+  obtain ⟨x⟩ := hX
+  obtain ⟨s,hs,ht⟩ := mem_closure_iff_seq_limit.mp (e9_7b x x)
+  have he := (e9_7a s x).mp ht
+  obtain ⟨N,hN⟩ := eventually_atTop.mp he
+  exact hs N (hN N le_rfl)
+
+-- TOP-E-10.8: Sierpinski topology and infinite cofinite topology.
+def sierpinskiTopology : TopologicalSpace Bool := oneOpenTopology {true}
+theorem e10_8a : @T0Space Bool sierpinskiTopology ∧
+    ¬ @T1Space Bool sierpinskiTopology := by
+  letI : TopologicalSpace Bool := sierpinskiTopology
+  constructor
+  · apply t0Space_iff_exists_isOpen_xor.mpr
+    intro x y hxy
+    cases x <;> cases y
+    · exact (hxy rfl).elim
+    · exact ⟨{true},Or.inr (Or.inl rfl),by simp⟩
+    · exact ⟨{true},Or.inr (Or.inl rfl),by simp⟩
+    · exact (hxy rfl).elim
+  · intro h
+    letI := h
+    have ho : IsOpen ({false} : Set Bool) := by
+      have hc : IsClosed ({true} : Set Bool) := isClosed_singleton
+      convert hc.isOpen_compl using 1
+      ext b; cases b <;> simp
+    change ({false} : Set Bool) = ∅ ∨ {false} = {true} ∨ {false} = univ at ho
+    rcases ho with he | he | he
+    · exact Set.singleton_ne_empty false he
+    · have hm : false ∈ ({false} : Set Bool) := by simp
+      rw [he] at hm; simp at hm
+    · have hm : true ∈ ({false} : Set Bool) := by rw [he]; trivial
+      simp at hm
+
+theorem e10_8b {X : Type*} [Infinite X] :
+    T1Space (CofiniteTopology X) ∧ ¬ T2Space (CofiniteTopology X) := by
+  constructor
+  · constructor
+    intro x
+    exact CofiniteTopology.isClosed_iff.mpr (Or.inr (Set.finite_singleton x))
+  · intro h
+    letI := h
+    have hnt : Nontrivial (CofiniteTopology X) := inferInstance
+    obtain ⟨x,y,hxy⟩ := exists_pair_ne (CofiniteTopology X)
+    obtain ⟨U,V,hu,hv,hx,hy,hd⟩ := t2_separation hxy
+    have hU := CofiniteTopology.isOpen_iff.mp hu ⟨x,hx⟩
+    have hV := CofiniteTopology.isOpen_iff.mp hv ⟨y,hy⟩
+    have hcov : (univ : Set (CofiniteTopology X)) ⊆ Uᶜ ∪ Vᶜ := by
+      intro z hz
+      by_cases hzu : z ∈ U
+      · exact Or.inr (fun hzv => Set.disjoint_left.mp hd hzu hzv)
+      · exact Or.inl hzu
+    exact Set.infinite_univ ((hU.union hV).subset hcov)
+
+-- TOP-E-13.7: bounded, complete discrete metric on an infinite set.
+def discreteMetricSpace (X : Type*) : MetricSpace X := by
+  letI : TopologicalSpace X := ⊥
+  refine MetricSpace.ofDistTopology discreteDist ?_ ?_ ?_ ?_ ?_
+  · intro x
+    simp [discreteDist]
+  · intro x y
+    exact (e1_2b x y x).2.2.1
+  · intro x y z
+    exact (e1_2b x y z).2.2.2
+  · intro U
+    constructor
+    · intro _ x hx
+      refine ⟨1/2,by norm_num,?_⟩
+      intro y hy
+      by_cases he : x = y
+      · simpa [← he] using hx
+      · simp [discreteDist,he] at hy
+    · intro _
+      trivial
+  · intro x y h
+    exact (e1_2b x y x).2.1.mp h
+
+theorem e13_7a (X : Type*) :
+    @CompleteSpace X (discreteMetricSpace X).toUniformSpace := by
+  letI : MetricSpace X := discreteMetricSpace X
+  apply complete_of_cauchySeq_tendsto
+  intro s hs
+  obtain ⟨N,hN⟩ := Metric.cauchySeq_iff.mp hs (1/2) (by norm_num)
+  have he : ∀ n ≥ N, s n = s N := by
+    intro n hn
+    have hh := hN n hn N le_rfl
+    change discreteDist (s n) (s N) < 1/2 at hh
+    by_contra hne
+    simp [discreteDist,hne] at hh
+  exact ⟨s N,tendsto_const_nhds.congr' (eventually_atTop.mpr ⟨N,fun n hn => (he n hn).symm⟩)⟩
+
+theorem e13_7b (X : Type*) [Infinite X] :
+    letI : MetricSpace X := discreteMetricSpace X
+    (∀ x y : X, dist x y ≤ 1) ∧ ¬ TotallyBounded (univ : Set X) := by
+  letI : MetricSpace X := discreteMetricSpace X
+  constructor
+  · intro x y
+    change discreteDist x y ≤ 1
+    classical
+    by_cases h : x = y <;> simp [discreteDist,h]
+  · intro ht
+    obtain ⟨F,hF,hcov⟩ := Metric.totallyBounded_iff.mp ht (1/2) (by norm_num)
+    have hall : (univ : Set X) ⊆ F := by
+      intro x hx
+      obtain ⟨y,hy⟩ := Set.mem_iUnion.mp (hcov hx)
+      obtain ⟨hyF,hxy⟩ := Set.mem_iUnion.mp hy
+      change discreteDist x y < 1/2 at hxy
+      by_cases he : x = y
+      · simpa [he] using hyF
+      · simp [discreteDist,he] at hxy
+    exact Set.infinite_univ (hF.subset hall)
+
+end LastExamples
+
+#print axioms e8_5
+#print axioms cocountableTopology
+#print axioms e9_7a
+#print axioms e9_7b
+#print axioms e9_7c
+#print axioms sierpinskiTopology
+#print axioms e10_8a
+#print axioms e10_8b
+#print axioms discreteMetricSpace
+#print axioms e13_7a
+#print axioms e13_7b
 end
 end Tokuron.TOP
