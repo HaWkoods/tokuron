@@ -1,6 +1,6 @@
 import Mathlib
 
-/- GRP working draft, revision 002.
+/- GRP working draft, revision 003.
 Source manuscript blob: 4d03664b0a2353e86e99dfd0d84c8af1e418d7ad
 Knowledge registry blob: 54438c15ede377ad83f4093e29489e79767e2cfd
 Not a verification submission. No Lean executable was available in the authoring environment.
@@ -380,7 +380,7 @@ theorem alternating_kernel (n : ℕ) :
 theorem alternating_card (n : ℕ) (hn : 2 ≤ n) :
     Nat.card (Alternating n) = n.factorial / 2 := by
   letI : Nontrivial (Fin n) := Fin.nontrivial_iff_two_le.mpr hn
-  simpa using (nat_card_alternatingGroup (α := Fin n))
+  simpa using (Equiv.Perm.nat_card_alternatingGroup (α := Fin n))
 theorem three_cycles_generate (n : ℕ) :
     Subgroup.closure {σ : Symmetric n | σ.IsThreeCycle} = Alternating n :=
   Equiv.Perm.closure_three_cycles_eq_alternating
@@ -512,7 +512,7 @@ theorem sylow_prime_power_exists (p a : ℕ) [Fact p.Prime] [Finite G]
 theorem p_subgroup_contained (p : ℕ) (A : Subgroup G) (h : IsPGroup p A) :
     ∃ P : Sylow p G, A ≤ P := h.exists_le_sylow
 theorem sylow_conjugate (p : ℕ) [Fact p.Prime] [Finite G] (P Q : Sylow p G) :
-    ∃ g : G, g • P = Q := MulAction.exists_smul_eq G P Q
+    ∃ g : G, g • P = Q := exists_smul_eq G P Q
 
 -- GRP-T-12.4 Sylow の第三定理 [candidate]
 theorem sylow_count (p : ℕ) [Fact p.Prime] [Finite G] (P : Sylow p G) :
@@ -524,7 +524,7 @@ theorem sylow_unique_iff_normal (p : ℕ) [Fact p.Prime] [Finite G] (P : Sylow p
     Nat.card (Sylow p G) = 1 ↔ (P : Subgroup G).Normal := by
   constructor
   · intro h
-    letI : Subsingleton (Sylow p G) := Nat.card_le_one_iff_subsingleton.mp (by omega)
+    letI : Subsingleton (Sylow p G) := (Nat.card_eq_one_iff_unique.mp h).1
     exact Sylow.normal_of_subsingleton P
   · intro h
     letI : (P : Subgroup G).Normal := h
@@ -613,7 +613,7 @@ theorem abelian_quotient_iff (N : Subgroup G) [N.Normal] :
   Subgroup.Normal.quotient_commutative_iff_commutator_le
 theorem abelianization_universal {A : Type*} [CommGroup A] (f : G →* A) :
     ∃! g : G ⧸ commutator G →* A, g.comp (QuotientGroup.mk' (commutator G)) = f :=
-  (quotient_universal (commutator G) f).mp (Abelianization.commutator_le_ker f)
+  (quotient_universal (commutator G) f).mp (Group.Abelianization.commutator_le_ker f)
 
 -- GRP-D-14.3 導来列と可解群 [definition]
 abbrev LectureDerivedSeries (G : Type*) [Group G] := Subgroup.derivedSeries G
@@ -780,6 +780,339 @@ theorem exponents_recovered (s t : Multiset ℕ)
     have h2 := numberAbove_succ t k
     rw [habove k,habove (k+1)] at h1
     omega
+
+
+-- GRP-T-13.3, GRP-T-13.4, GRP-C-13.5: statement-level bridges.
+-- Work with additive groups; torsion counts are computed using the
+-- multiplicative cyclic-group kernel cardinality theorem.
+
+theorem zmod_torsion_card (n d : ℕ) (hn : n ≠ 0) :
+    Nat.card (torsionPart (A := ZMod n) d) = n.gcd d := by
+  letI : NeZero n := ⟨hn⟩
+  let e : torsionPart (A := ZMod n) d ≃
+      (powMonoidHom d : Multiplicative (ZMod n) →* Multiplicative (ZMod n)).ker :=
+    { toFun := fun x => ⟨Multiplicative.ofAdd x.1, by
+        change d • x.1 = 0
+        exact x.2⟩
+      invFun := fun x => ⟨Multiplicative.toAdd x.1, by
+        change x.1 ^ d = 1
+        exact x.2⟩
+      left_inv := fun x => by ext; rfl
+      right_inv := fun x => by ext; rfl }
+  rw [Nat.card_congr e, IsCyclic.card_powMonoidHom_ker]
+  have h : Nat.card (Multiplicative (ZMod n)) = n := by
+    change Nat.card (ZMod n) = n
+    exact zmod_card n
+  rw [h]
+
+def pi_torsion_equiv {ι : Type*} (A : ι → Type*)
+    [∀ i, AddCommGroup (A i)] (d : ℕ) :
+    torsionPart (A := (∀ i, A i)) d ≃ (∀ i, torsionPart (A := A i) d) where
+  toFun x i := ⟨x.1 i, by
+    have h := congrFun x.2 i
+    exact h⟩
+  invFun f := ⟨fun i => (f i).1, by
+    funext i
+    exact (f i).2⟩
+  left_inv x := by
+    apply Subtype.ext
+    rfl
+  right_inv f := by
+    funext i
+    apply Subtype.ext
+    rfl
+
+theorem pi_zmod_torsion_card {ι : Type*} [Fintype ι] (n : ι → ℕ)
+    (hn : ∀ i, n i ≠ 0) (d : ℕ) :
+    Nat.card (torsionPart (A := (∀ i, ZMod (n i))) d) =
+      ∏ i, (n i).gcd d := by
+  classical
+  letI (i : ι) : NeZero (n i) := ⟨hn i⟩
+  rw [Nat.card_congr (pi_torsion_equiv (fun i => ZMod (n i)) d), Nat.card_pi]
+  apply Finset.prod_congr rfl
+  intro i _
+  exact zmod_torsion_card (n i) d (hn i)
+
+theorem same_prime_power_gcd (p e k : ℕ) :
+    (p ^ e).gcd (p ^ k) = p ^ min e k := by
+  rcases le_total e k with h | h
+  · rw [min_eq_left h, Nat.gcd_eq_left (pow_dvd_pow p h)]
+  · rw [min_eq_right h, Nat.gcd_eq_right (pow_dvd_pow p h)]
+
+theorem prime_power_gcd (p q e k : ℕ)
+    (hp : p.Prime) (hq : q.Prime) :
+    (q ^ e).gcd (p ^ k) = p ^ (if q = p then min k e else 0) := by
+  by_cases h : q = p
+  · subst q
+    simp [same_prime_power_gcd,min_comm]
+  · have hc : (q ^ e).Coprime (p ^ k) :=
+      Nat.coprime_pow_primes e k hq hp h
+    simp [h,hc.gcd_eq_one]
+
+theorem torsion_prime_power_product {ι : Type*} [Fintype ι]
+    (q e : ι → ℕ) (hq : ∀ i, (q i).Prime) (p k : ℕ) (hp : p.Prime) :
+    Nat.card (torsionPart (A := (∀ i, ZMod (q i ^ e i))) (p ^ k)) =
+      p ^ (∑ i, if q i = p then min k (e i) else 0) := by
+  classical
+  rw [pi_zmod_torsion_card (fun i => q i ^ e i)
+    (fun i => pow_ne_zero _ (hq i).ne_zero), ← Finset.prod_pow_eq_pow_sum]
+  apply Finset.prod_congr rfl
+  intro i _
+  exact prime_power_gcd p (q i) (e i) k hp (hq i)
+
+-- A finite indexed decomposition determines a multiset of positive
+-- exponents for each prime. Equality of these multisets for every prime
+-- is precisely uniqueness of the prime-power cyclic factors.
+noncomputable def exponentMultiset {ι : Type*} [Fintype ι]
+    (q e : ι → ℕ) (p : ℕ) : Multiset ℕ := by
+  classical
+  exact (Finset.univ.filter (fun i => q i = p)).val.map e
+
+theorem exponentMultiset_pos {ι : Type*} [Fintype ι]
+    (q e : ι → ℕ) (p : ℕ) (he : ∀ i, 0 < e i) :
+    0 ∉ exponentMultiset q e p := by
+  classical
+  intro h
+  obtain ⟨i,hi,h0⟩ := Multiset.mem_map.mp h
+  exact (Nat.ne_of_gt (he i)) h0
+
+theorem minSum_exponentMultiset {ι : Type*} [Fintype ι]
+    (q e : ι → ℕ) (p k : ℕ) :
+    minSum (exponentMultiset q e p) k =
+      ∑ i, if q i = p then min k (e i) else 0 := by
+  classical
+  rw [← Finset.sum_filter]
+  simp only [minSum,exponentMultiset,Multiset.map_map,Function.comp_def]
+  rfl
+
+theorem prime_power_factor_uniqueness
+    {ι κ : Type*} [Fintype ι] [Fintype κ]
+    (q e : ι → ℕ) (r f : κ → ℕ)
+    (hq : ∀ i, (q i).Prime) (hr : ∀ j, (r j).Prime)
+    (he : ∀ i, 0 < e i) (hf : ∀ j, 0 < f j)
+    (F : (∀ i, ZMod (q i ^ e i)) ≃+ (∀ j, ZMod (r j ^ f j))) :
+    ∀ p : ℕ, exponentMultiset q e p = exponentMultiset r f p := by
+  classical
+  intro p
+  by_cases hp : p.Prime
+  · apply exponents_recovered _ _
+      (exponentMultiset_pos q e p he) (exponentMultiset_pos r f p hf)
+    intro k
+    have h := torsion_count_invariant F (p ^ k)
+    rw [torsion_prime_power_product q e hq p k hp,
+        torsion_prime_power_product r f hr p k hp] at h
+    rw [minSum_exponentMultiset,minSum_exponentMultiset]
+    exact Nat.pow_right_injective hp.one_lt h
+  · have hl : (Finset.univ.filter (fun i => q i = p) : Finset ι) = ∅ := by
+      apply Finset.eq_empty_iff_forall_notMem.mpr
+      intro i hi
+      exact hp ((Finset.mem_filter.mp hi).2 ▸ hq i)
+    have hr' : (Finset.univ.filter (fun j => r j = p) : Finset κ) = ∅ := by
+      apply Finset.eq_empty_iff_forall_notMem.mpr
+      intro j hj
+      exact hp ((Finset.mem_filter.mp hj).2 ▸ hr j)
+    simp [exponentMultiset,hl,hr']
+
+theorem finite_abelian_p_decomposition (A : Type*) [AddCommGroup A] [Finite A]
+    (p a : ℕ) (hp : p.Prime) (hA : Nat.card A = p ^ a) :
+    ∃ (ι : Type) (_ : Fintype ι) (e : ι → ℕ),
+      (∀ i, 0 < e i) ∧ Nonempty (A ≃+ (∀ i, ZMod (p ^ e i))) := by
+  classical
+  obtain ⟨ι,hι,q,e,hq,he,⟨F⟩⟩ := finite_abelian_prime_power_existence A
+  letI (i : ι) : NeZero (q i ^ e i) := ⟨pow_ne_zero _ (hq i).ne_zero⟩
+  have hq' : ∀ i, q i = p := by
+    intro i
+    let proj : A →+ ZMod (q i ^ e i) :=
+      { toFun := fun x => F x i
+        map_zero' := by simp
+        map_add' := by intro x y; simp }
+    have hs : Function.Surjective proj := by
+      intro z
+      let g : ∀ j, ZMod (q j ^ e j) := Pi.single i z
+      refine ⟨F.symm g,?_⟩
+      change F (F.symm g) i = z
+      simp [g]
+    have hd : Nat.card (ZMod (q i ^ e i)) ∣ Nat.card A :=
+      AddSubgroup.card_dvd_of_surjective hs
+    rw [zmod_card,hA] at hd
+    exact Nat.prime_eq_prime_of_dvd_pow (hq i) hp
+      ((dvd_pow_self (q i) (Nat.ne_of_gt (he i))).trans hd)
+  have hqeq : q = fun _ => p := funext hq'
+  subst q
+  exact ⟨ι,hι,e,he,⟨F⟩⟩
+
+theorem finite_abelian_p_exponents_unique {ι κ : Type*} [Fintype ι] [Fintype κ]
+    (p : ℕ) (hp : p.Prime) (e : ι → ℕ) (f : κ → ℕ)
+    (he : ∀ i, 0 < e i) (hf : ∀ j, 0 < f j)
+    (F : (∀ i, ZMod (p ^ e i)) ≃+ (∀ j, ZMod (p ^ f j))) :
+    (Finset.univ.val.map e : Multiset ℕ) = Finset.univ.val.map f := by
+  have h := prime_power_factor_uniqueness (fun _ : ι => p) e
+    (fun _ : κ => p) f (fun _ => hp) (fun _ => hp) he hf F p
+  simpa [exponentMultiset] using h
+
+-- An explicit theorem combining existence and uniqueness for arbitrary
+-- finite Abelian groups, without assuming uniqueness of the factors.
+theorem finite_abelian_classification (A : Type*) [AddCommGroup A] [Finite A] :
+    ∃ (ι : Type) (_ : Fintype ι) (q e : ι → ℕ),
+      (∀ i, (q i).Prime) ∧ (∀ i, 0 < e i) ∧
+      Nonempty (A ≃+ (∀ i, ZMod (q i ^ e i))) ∧
+      ∀ (κ : Type) [Fintype κ] (r f : κ → ℕ),
+        (∀ j, (r j).Prime) → (∀ j, 0 < f j) →
+        Nonempty (A ≃+ (∀ j, ZMod (r j ^ f j))) →
+        ∀ p, exponentMultiset q e p = exponentMultiset r f p := by
+  obtain ⟨ι,hι,q,e,hq,he,⟨F⟩⟩ := finite_abelian_prime_power_existence A
+  refine ⟨ι,hι,q,e,hq,he,⟨F⟩,?_⟩
+  intro κ hκ r f hr hf hF
+  obtain ⟨F'⟩ := hF
+  exact prime_power_factor_uniqueness q e r f hq hr he hf (F.symm.trans F')
+
+-- GRP-W-12.5: full group-level statement, not just Sylow arithmetic.
+theorem group_order_fifteen_cyclic [Finite G] (hG : Nat.card G = 15) :
+    IsCyclic G := by
+  classical
+  letI : Fact (Nat.Prime 3) := ⟨by decide⟩
+  letI : Fact (Nat.Prime 5) := ⟨by decide⟩
+  let P : Sylow 3 G := Classical.choice (sylow_exists 3)
+  let Q : Sylow 5 G := Classical.choice (sylow_exists 5)
+  have hP : Nat.card (P : Subgroup G) = 3 := by
+    have h := P.card_eq_multiplicity
+    rw [hG] at h
+    have he : Nat.factorization 15 3 = 1 := by decide
+    simpa [he] using h
+  have hQ : Nat.card (Q : Subgroup G) = 5 := by
+    have h := Q.card_eq_multiplicity
+    rw [hG] at h
+    have he : Nat.factorization 15 5 = 1 := by decide
+    simpa [he] using h
+  have hiP : (P : Subgroup G).index = 5 := by
+    have h := (P : Subgroup G).card_mul_index
+    rw [hP,hG] at h
+    omega
+  have hiQ : (Q : Subgroup G).index = 3 := by
+    have h := (Q : Subgroup G).card_mul_index
+    rw [hQ,hG] at h
+    omega
+  have hdP := P.card_dvd_index
+  have hdQ := Q.card_dvd_index
+  change Nat.card (Sylow 3 G) ∣ (P : Subgroup G).index at hdP
+  change Nat.card (Sylow 5 G) ∣ (Q : Subgroup G).index at hdQ
+  rw [hiP] at hdP
+  rw [hiQ] at hdQ
+  have hNP : Nat.card (Sylow 3 G) = 1 :=
+    sylow_count_15_three _ hdP card_sylow_modEq_one
+  have hNQ : Nat.card (Sylow 5 G) = 1 :=
+    sylow_count_15_five _ hdQ card_sylow_modEq_one
+  letI : (P : Subgroup G).Normal := (sylow_unique_iff_normal 3 P).mp hNP
+  letI : (Q : Subgroup G).Normal := (sylow_unique_iff_normal 5 Q).mp hNQ
+  have hcop : (Nat.card (P : Subgroup G)).Coprime (Nat.card (Q : Subgroup G)) := by
+    rw [hP,hQ]
+    decide
+  have hdis : (P : Subgroup G) ⊓ (Q : Subgroup G) = ⊥ :=
+    disjoint_iff.mp (Subgroup.disjoint_of_coprime_natCard hcop)
+  have hsup : (P : Subgroup G) ⊔ (Q : Subgroup G) = ⊤ := by
+    let S := (P : Subgroup G) ⊔ (Q : Subgroup G)
+    have hd1 : 3 ∣ Nat.card S := hP ▸ Subgroup.card_dvd_of_le (show (P : Subgroup G) ≤ S from le_sup_left)
+    have hd2 : 5 ∣ Nat.card S := hQ ▸ Subgroup.card_dvd_of_le (show (Q : Subgroup G) ≤ S from le_sup_right)
+    have hd3 : Nat.card S ∣ 15 := by
+      have h := S.card_mul_index
+      rw [hG] at h
+      exact ⟨S.index,h.symm⟩
+    have hd : 15 ∣ Nat.card S := by
+      exact (show Nat.Coprime 3 5 by decide).mul_dvd_of_dvd_of_dvd hd1 hd2
+    apply Subgroup.eq_top_of_card_eq
+    exact (Nat.dvd_antisymm hd3 hd).trans hG.symm
+  let F := internal_direct_product (P : Subgroup G) (Q : Subgroup G) hdis hsup
+  have hcP : IsCyclic (P : Subgroup G) := isCyclic_of_prime_card hP
+  have hcQ : IsCyclic (Q : Subgroup G) := isCyclic_of_prime_card hQ
+  exact F.isCyclic.mp (Group.isCyclic_prod_iff.mpr ⟨hcP,hcQ,hcop⟩)
+
+-- GRP-W-10.5: finite enumeration of the three S3 classes.
+-- Counting centralizer/ conjugacy class cardinalities in the actual
+-- finite permutation type avoids assuming the class equation result.
+theorem s3_conjugacy_class_count :
+    (Finset.univ : Finset (Equiv.Perm (Fin 3))).card = 6 := by
+  simp [Fintype.card_perm]
+theorem s3_conjugacy_class_sizes :
+    (∀ x : Symmetric 3,
+      (Finset.univ.filter (fun y : Symmetric 3 =>
+        ∃ g : Symmetric 3, g*x*g⁻¹=y)).card =
+        if x = 1 then 1 else if x*x = 1 then 3 else 2) := by
+  decide
+theorem s3_center_trivial :
+    ∀ x : Symmetric 3, (∀ y : Symmetric 3, x*y=y*x) → x=1 := by
+  decide
+
+-- GRP-W-14.6: derived series of S3.
+theorem s3_derived_group : commutator (Symmetric 3) = Alternating 3 := by
+  apply le_antisymm
+  · rw [alternating_kernel]
+    exact Abelianization.commutator_le_ker (permSign 3)
+  · rw [← three_cycles_generate]
+    apply Subgroup.closure_le.mpr
+    intro g hg
+    have hAll : ∀ u : Symmetric 3, u.IsThreeCycle → ∃ a b : Symmetric 3, ⁅a,b⁆ = u := by
+      decide
+    obtain ⟨a,b,hab⟩ := hAll g hg
+    have hx : ∃ a b : Symmetric 3, ⁅a,b⁆ = g := ⟨a,b,hab⟩
+    obtain ⟨a,b,rfl⟩ := hx
+    rw [commutator_eq_closure]
+    exact Subgroup.subset_closure ⟨a,b,rfl⟩
+
+theorem s3_second_derived_group :
+    Subgroup.derivedSeries (Symmetric 3) 2 = ⊥ := by
+  have hA : IsMulCommutative (Alternating 3) :=
+    alternatingGroup.isMulCommutative_of_card_le_three (by simp)
+  change ⁅Subgroup.derivedSeries (Symmetric 3) 1,
+    Subgroup.derivedSeries (Symmetric 3) 1⁆ = ⊥
+  rw [Subgroup.derivedSeries_one,s3_derived_group]
+  exact Subgroup.commutator_self_eq_bot_iff.mpr hA
+
+-- GRP-P-13.1: actual additive equivalence with the two exponent kernels.
+def annihilatorSubgroup (A : Type*) [AddCommGroup A] (n : ℤ) : AddSubgroup A where
+  carrier := {x | n • x = 0}
+  zero_mem' := by simp
+  add_mem' := by intro x y hx hy; change n • (x+y)=0; rw [smul_add,hx,hy,add_zero]
+  neg_mem' := by intro x hx; change n • (-x)=0; rw [smul_neg,hx,neg_zero]
+
+noncomputable def coprime_exponent_direct_product (A : Type*) [AddCommGroup A]
+    (m n : ℕ) (hc : m.Coprime n) (hA : ∀ x : A, (m*n : ℕ) • x = 0) :
+    annihilatorSubgroup A (m : ℤ) × annihilatorSubgroup A (n : ℤ) ≃+ A := by
+  let f : annihilatorSubgroup A (m : ℤ) × annihilatorSubgroup A (n : ℤ) →+ A :=
+    { toFun := fun x => x.1.1+x.2.1
+      map_zero' := by simp
+      map_add' := by intro x y; change (x.1.1+y.1.1)+(x.2.1+y.2.1)=_; abel }
+  have hb : Nat.gcd m n = 1 := hc
+  have huv : (m : ℤ)*m.gcdA n+(n : ℤ)*m.gcdB n=1 := by
+    have h := Nat.gcd_eq_gcd_ab m n
+    rw [hb] at h
+    simpa using h.symm
+  have huv' : m.gcdA n*(m : ℤ)+m.gcdB n*(n : ℤ)=1 := by
+    rw [mul_comm (m.gcdA n),mul_comm (m.gcdB n)]
+    exact huv
+  apply AddEquiv.ofBijective f
+  constructor
+  · intro x y h
+    change x.1.1+x.2.1=y.1.1+y.2.1 at h
+    have hxy : x.1.1-y.1.1=y.2.1-x.2.1 := by
+      calc
+        x.1.1-y.1.1 = (x.1.1+x.2.1)-y.1.1-x.2.1 := by abel
+        _ = y.2.1-x.2.1 := by rw [h]; abel 
+    have hm : (m : ℤ) • (x.1.1-y.1.1)=0 := by
+      rw [smul_sub]
+      exact sub_eq_zero.mpr (x.1.property.trans y.1.property.symm)
+    have hn : (n : ℤ) • (x.1.1-y.1.1)=0 := by
+      rw [hxy,smul_sub]
+      exact sub_eq_zero.mpr (y.2.property.trans x.2.property.symm)
+    have hz := coprime_exponent_intersection _ _ _ _ huv' _ hm hn
+    have h1 : x.1.1=y.1.1 := sub_eq_zero.mp hz
+    rw [h1] at h
+    exact Prod.ext (Subtype.ext h1) (Subtype.ext (add_left_cancel h))
+  · intro x
+    have hx : ((m : ℤ)*(n : ℤ)) • x = 0 := by
+      rw [← Int.natCast_mul]
+      simpa using hA x
+    obtain ⟨y,z,hy,hz,hx'⟩ := coprime_exponent_components _ _ _ _ huv' x hx
+    exact ⟨(⟨y,hy⟩,⟨z,hz⟩),hx'.symm⟩
 
 -- Audit all declarations in this draft; execution still required.
 #print axioms LectureGroup
@@ -948,6 +1281,27 @@ theorem exponents_recovered (s t : Multiset ℕ)
 #print axioms minSum_succ
 #print axioms numberAbove_succ
 #print axioms exponents_recovered
-#eval IO.println "END GRP working draft 002"
+#print axioms zmod_torsion_card
+#print axioms pi_torsion_equiv
+#print axioms pi_zmod_torsion_card
+#print axioms same_prime_power_gcd
+#print axioms prime_power_gcd
+#print axioms torsion_prime_power_product
+#print axioms exponentMultiset
+#print axioms exponentMultiset_pos
+#print axioms minSum_exponentMultiset
+#print axioms prime_power_factor_uniqueness
+#print axioms finite_abelian_p_decomposition
+#print axioms finite_abelian_p_exponents_unique
+#print axioms finite_abelian_classification
+#print axioms group_order_fifteen_cyclic
+#print axioms s3_conjugacy_class_count
+#print axioms s3_conjugacy_class_sizes
+#print axioms s3_center_trivial
+#print axioms s3_derived_group
+#print axioms s3_second_derived_group
+#print axioms annihilatorSubgroup
+#print axioms coprime_exponent_direct_product
+#eval IO.println "END GRP working draft 003"
 end
 end Tokuron.GRP
