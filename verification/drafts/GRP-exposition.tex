@@ -1,0 +1,479 @@
+% !TeX program = pLaTeX
+\documentclass[a4paper,11pt,nomag,dvipdfmx]{jsarticle}
+\input{../../tex/tokuron-preamble.tex}
+\usepackage{needspace}
+\newcommand{\lec}[1]{\Needspace{9\baselineskip}\section{#1}}
+\newtheoremstyle{note}{7pt}{7pt}{\normalfont}{}{\bfseries}{}{1zw}{}
+\theoremstyle{note}
+\newtheorem{df}{定義}[section]
+\newtheorem{thm}[df]{定理}
+\newtheorem{pr}[df]{命題}
+\newtheorem{cor}[df]{系}
+\newtheorem{worked}[df]{例題}
+\newtheorem{problem}[df]{問}
+\renewcommand{\proofname}{証明}
+\newenvironment{sol}{\begin{proof}[解]}{\end{proof}}
+\tokuronheader{群論}
+\begin{document}
+\begin{center}
+{\large 特論}\par\vspace{7mm}
+{\LARGE\bfseries 群論}\par\vspace{4mm}
+{\large 群作用と有限群の構造}\par\vspace{3mm}
+学部2年次前期\qquad 全15回
+\end{center}
+\noindent\textbf{前提知識}\quad 集合と論理，線形代数学 I・II．整数の初等的な除法，素因数分解と最大公約数の基本性質は高校数学の範囲の事実として用いる．Bézout の等式は第3回で導く．環論・加群論・圏論は仮定しない．
+
+\noindent\textbf{到達目標}\quad 群と準同型，商群を理解し，群作用による計数を通じてSylowの定理を導く．有限Abel群の構造定理と非可換単純群の例までを証明し，後続のGalois理論・表現論等に備える．
+
+\hypersetup{pdftitle={群論},pdfauthor={特論}}
+\tableofcontents\clearpage
+\lec{群の定義と基本例}
+群論は，整数の加法，非零数の乗法，置換の合成，可逆行列の積といった異なる演算を共通の公理の下で扱う．ここで重要なのは，元が数であるか写像であるかではなく，演算の結合性と逆操作の存在である．以後，乗法記法では積の順序を保ち，特に可換性を仮定した箇所と仮定しない箇所を区別する．
+
+\begin{df}[群]\label{group} 集合 $G$ に二項演算 $G\times G\to G$，$(a,b)\mapsto ab$ があり，結合律 $(ab)c=a(bc)$，単位元 $1$ の存在（$1a=a1=a$），各元の逆元の存在（$ab=ba=1$ となる $b$）を満たすとき群という．さらに $ab=ba$ が常に成り立つとき Abel 群という．有限群の元の個数を位数 $|G|$ とする．Abel 群を加法で書くとき単位元は $0$，逆元は $-a$ と書く．\end{df}
+\begin{pr}[単位元・逆元と消去律]\label{cancel} 単位元と各元の逆元は一意である．$(ab)^{-1}=b^{-1}a^{-1}$ であり，$ab=ac$ または $ba=ca$ なら $b=c$ である．\end{pr}
+\begin{proof} 単位元 $e,e'$ に対し $e=ee'=e'$ である．$b,c$ が $a$ の逆元なら $b=b(ac)=(ba)c=c$ である．
+積の逆元については，結合律と逆元の性質から
+\[
+(ab)(b^{-1}a^{-1})=a(bb^{-1})a^{-1}=1,\qquad
+(b^{-1}a^{-1})(ab)=b^{-1}(a^{-1}a)b=1
+\]
+となるので，逆元の一意性により従う．また $ab=ac$ の両辺に左から $a^{-1}$ を掛ければ $b=c$，$ba=ca$ の場合には右から掛ければよい．
+ここで積の逆元の因子の順序が逆になることに注意する．一般の群では積の順序を交換できないためである．\end{proof}
+\begin{pr}[整数冪]\label{powers} $a^0=1$，$a^{n+1}=a^na$ ($n\ge0$)，$a^{-n}=(a^n)^{-1}$ ($n>0$) と定めると，$a^ma^n=a^{m+n}$，$(a^m)^n=a^{mn}$ ($m,n\in\mathbb Z$) が成り立つ．\end{pr}
+\begin{proof} まず $m,n\ge0$ の場合，$a^ma^0=a^m$ と
+\[
+a^ma^{n+1}=(a^ma^n)a=a^{m+n+1}
+\]
+から帰納法（集合と論理 公理2.7）により第一式が従う．$a$ と $a^{-1}$ は交換するから，$a^r(a^{-1})^r=1$ ($r\ge0$) であり，$a^{-r}=(a^{-1})^r$ とも書ける．例えば $m\ge0$，$n=-r$ ($r>0$) のときは，$m\ge r$ なら $a^m a^{-r}=a^{m-r}a^ra^{-r}=a^{m-r}$，$m<r$ なら $a^m a^{-r}=a^ma^{-m}a^{-(r-m)}$ となる．逆の順序の場合も $a$ と $a^{-1}$ が交換するので同様であり，両指数が負の場合は $a^{-1}$ の非負整数冪の積に帰着する．
+第二式は $n\ge0$ のとき第一式を繰り返せばよい．$n<0$ のときは $(a^m)^{-n}$ の逆元をとり，第一式による $(a^k)^{-1}=a^{-k}$ を用いる．\end{proof}
+\begin{pr}[加法群・乗法群・置換群・一般線形群]\label{basicexamples} 整数全体 $\mathbb Z$ と線形空間 $V$ は加法について Abel 群，体 $K$ の非零元全体 $K^\times=K\setminus\{0\}$ は乗法について Abel 群である．集合 $X$ の全単射全体 $\operatorname{Sym}(X)$ は合成について群である．体 $K$ 上の可逆 $n$ 次正方行列全体 $\operatorname{GL}_n(K)$ は行列積について群である．また線形空間 $V$ の線形自己同型全体 $\operatorname{GL}(V)$ は合成について群である．\end{pr}
+\begin{proof} 加法群と乗法群の公理は整数の演算，線形空間の定義および体の定義（線形代数学 I 定義1.1，定義5.1）から従う．特に体では非零元の積は非零であり，乗法逆元も非零であるので，$K^\times$ の内部で演算を行える．
+置換について，写像の合成と逆写像の性質（集合と論理 定義7.1，定理7.4）により，全単射の合成は全単射であり，恒等写像が単位元，逆写像が群の逆元となる．結合律は写像の合成の結合律である．一般線形群では，行列演算の法則と逆行列の積公式（線形代数学 I 定理2.4，命題2.8）から積の可逆性・結合律が従い，単位行列と逆行列が単位元・逆元となる．線形写像の合成と逆の線形性（線形代数学 I 命題9.6，命題9.8）から $\operatorname{GL}(V)$ についても同じ議論が成り立つ．\end{proof}
+\begin{worked}[非可換群の例]\label{noncomm} $\operatorname{GL}_2(\mathbb R)$ が Abel 群でないことを示せ．\end{worked}
+\begin{sol} $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$，$B=\begin{pmatrix}1&0\\1&1\end{pmatrix}$ とおく．両者の行列式は $1$ なので可逆である．ところが
+\[
+AB=\begin{pmatrix}2&1\\1&1\end{pmatrix},\qquad
+BA=\begin{pmatrix}1&1\\1&2\end{pmatrix}
+\]
+であり，積の順序を交換すると異なる行列になる．従って群の演算は可換でない．\end{sol}
+\begin{problem}[逆元をとる写像]\label{q1} 写像 $a\mapsto a^{-1}$ が積を保つことと $G$ が Abel 群であることが同値であることを示せ．\end{problem}
+
+\lec{部分群と生成}
+群の一部の元だけを取り出したとき，同じ演算で再び群が得られるとは限らない．部分群を調べる際には演算の閉性を確認する必要がある．逆に，ある元たちを必ず含む部分群を構成したいときには，それらから積と逆元によって到達できる元を集める．これが生成部分群の考え方である．
+
+\begin{df}[部分群]\label{subgroup} 群 $G$ の部分集合 $H$ が同じ演算に関して群となるとき部分群といい，$H\le G$ と書く．\end{df}
+\begin{thm}[部分群判定法]\label{subcriterion} 空でない部分集合 $H\subset G$ が部分群であることと，任意の $a,b\in H$ に対し $ab^{-1}\in H$ が成り立つことは同値である．\end{thm}
+\begin{proof} 部分群であれば逆元と積について閉じているから必要条件を満たす．逆に $H$ は空でないので $a\in H$ を一つ選べる．仮定を $(a,a)$ に適用すると $aa^{-1}=1\in H$，さらに $(1,b)$ に適用すると任意の $b\in H$ について $b^{-1}\in H$ を得る．従って $a,b\in H$ なら $b^{-1}\in H$ であり，再び仮定を適用して $a(b^{-1})^{-1}=ab\in H$ となる．結合律は $G$ から受け継がれるので，$H$ は $1$ を単位元とする群である．
+この判定法では単位元・逆元・積という三条件を，空でないことと一つの条件にまとめている．\end{proof}
+\begin{df}[生成部分群]\label{generated} $S\subset G$ を含むすべての部分群の共通部分を $\langle S\rangle$ と書き，$S$ の生成する部分群という．$G=\langle S\rangle$ なら $S$ を生成系という．\end{df}
+\begin{pr}[生成部分群の具体形]\label{words} 部分群の任意の共通部分は部分群である（空族の共通部分は $G$ とする）．$\langle S\rangle$ は $s_1^{\varepsilon_1}\cdots s_r^{\varepsilon_r}$ ($r\ge0,\ s_i\in S,\ \varepsilon_i=\pm1$) 全体である．空積は $1$ とする．\end{pr}
+\begin{proof} 任意の部分群は $1$ を含むため，共通部分は空でない．共通部分の元 $a,b$ に対して，各部分群が $ab^{-1}$ を含むから，共通部分もこれを含む．定理\ref{subcriterion}を適用する．空族の場合も $G$ は部分群である．
+次に表示された語の集合を $W$ とおく．二つの語を連結すると再び語となり，逆元は
+\[
+(s_1^{\varepsilon_1}\cdots s_r^{\varepsilon_r})^{-1}
+=s_r^{-\varepsilon_r}\cdots s_1^{-\varepsilon_1}
+\]
+である（命題\ref{cancel}）．空積も含むので $W$ は部分群である．各 $s\in S$ は長さ一の語であるから $S\subset W$，従って $\langle S\rangle\subset W$．一方 $S$ を含む部分群はすべての語を含むので，それらの共通部分にも $W$ が含まれる．これで両者が一致する．\end{proof}
+\begin{df}[中心と中心化群]\label{center} $S\subset G$ に対し $C_G(S)=\{g\in G:gs=sg\ (\forall s\in S)\}$ を中心化群といい，$Z(G)=C_G(G)$ を中心という．$C_G(\{a\})$ は $C_G(a)$ と略す．\end{df}
+\begin{pr}[中心化群は部分群]\label{centersub} $C_G(S)\le G$ である．特に $Z(G)$ は Abel 部分群である．\end{pr}
+\begin{proof} $1$ は任意の $s\in S$ と交換する．$bs=sb$ の両辺に左と右から $b^{-1}$ を掛けると $sb^{-1}=b^{-1}s$ を得る．従って $a,b\in C_G(S)$ なら任意の $s\in S$ について
+\[
+ab^{-1}s=asb^{-1}=sab^{-1}
+\]
+となり，$ab^{-1}\in C_G(S)$ である．定理\ref{subcriterion}から部分群である．$a,b\in Z(G)$ の場合には，特に $a$ は $b$ と交換するので中心は Abel 群となる．\end{proof}
+\begin{problem}[共通部分と和集合]\label{q2} 二つの部分群 $H,K$ について，$H\cup K$ が部分群となるための必要十分条件を求めよ．\end{problem}
+
+\lec{巡回群と元の位数}
+一元から生成される部分群の構造は，異なる整数冪がいつ同じ元になるかによって決まる．その条件は整数の加法部分群の構造に帰着する．まず整数の部分群を分類し，そこから巡回群の部分群と元の位数を調べる．
+
+\begin{df}[巡回群・元の位数]\label{cyclic} 一元 $a$ で生成される群を巡回群という．$\langle a\rangle=\{a^n:n\in\mathbb Z\}$ である．$a^n=1$ となる正整数があればその最小値を $\operatorname{ord}(a)$ とし，なければ位数は無限とする．\end{df}
+\begin{pr}[整数の部分群と Bézout の等式]\label{zsub} 加法群 $\mathbb Z$ の部分群は一意の非負整数 $d$ により $d\mathbb Z$ と書ける．特に整数 $m,n$ がともに零でなければ，ある整数 $u,v$ に対して $\gcd(m,n)=um+vn$ である．ここで「ともに零でない」とは $(m,n)\ne(0,0)$ の意味である．\end{pr}
+\begin{proof} 零部分群では $d=0$ とする．それ以外の部分群 $H$ は非零元とその加法逆元を含むため，正元を含む．正元のうち最小のものを $d$ とする．$d$ の整数倍はすべて $H$ に属するから $d\mathbb Z\subset H$．逆に $t\in H$ を $t=qd+r$，$0\le r<d$ と除法で表すと，$r=t-qd\in H$ である．$d$ の最小性により $r=0$ となり $H\subset d\mathbb Z$ を得る．$d>0$ の場合，$d$ は $H$ の最小の正元なので一意である．
+$m\mathbb Z+n\mathbb Z$ は加法と逆元について閉じた非零部分群だから $d\mathbb Z$ ($d>0$) と書ける．$m,n\in d\mathbb Z$ より $d$ は公約数であり，$d\in m\mathbb Z+n\mathbb Z$ よりある整数 $u,v$ について $d=um+vn$ である．任意の公約数はこの右辺を割るので $d=\gcd(m,n)$ である．\end{proof}
+\begin{thm}[冪の一致条件]\label{powereq} $a$ の位数が有限 $d$ なら $a^m=a^n$ と $d\mid(m-n)$ は同値であり，$|\langle a\rangle|=d$．位数が無限なら整数冪はすべて相異なる．\end{thm}
+\begin{proof} $L=\{k\in\mathbb Z:a^k=1\}$ とおく．$0\in L$ であり，$m,n\in L$ なら $a^{m-n}=a^m(a^n)^{-1}=1$ なので，定理\ref{subcriterion}により $L$ は加法群 $\mathbb Z$ の部分群である．命題\ref{zsub}により $L=d\mathbb Z$ と書ける．有限位数の場合には $d$ は $L$ の最小正元，すなわち $\operatorname{ord}(a)$ であり，無限位数の場合には $L=\{0\}$ である．
+命題\ref{powers}と消去律により $a^m=a^n$ と $m-n\in L$ は同値である．有限の場合は任意の整数 $m$ を $m=qd+r$ ($0\le r<d$) と書けば $a^m=a^r$ であり，異なる $r$ の冪は一致条件により異なる．よって $|\langle a\rangle|=d$．無限の場合には一致条件が $m=n$ となる．\end{proof}
+\begin{thm}[巡回群の部分群]\label{cycsub} 巡回群の任意の部分群は巡回群である．位数 $n$ の巡回群には各正の約数 $d\mid n$ に対し位数 $d$ の部分群がただ一つ存在する．\end{thm}
+\begin{proof} $G=\langle a\rangle$，$H\le G$ とし $L=\{k\in\mathbb Z:a^k\in H\}$ とおく．$0\in L$ であり，$k,l\in L$ なら $a^{k-l}=a^k(a^l)^{-1}\in H$ だから $L$ は加法部分群である．命題\ref{zsub}で $L=m\mathbb Z$ と書けば，$H$ の元はちょうど $a^{mt}$ ($t\in\mathbb Z$) であり $H=\langle a^m\rangle$．
+$|G|=n$ の場合には $a^n=1\in H$ なので $n\in m\mathbb Z$，すなわち $m$ は $n$ の正の約数である．定理\ref{powereq}から $(a^m)^t=1$ と $n\mid mt$ は同値である．$m\mid n$ より最小の正の $t$ は $n/m$，従って $|H|=n/m$．逆に各 $d\mid n$ に対して $\langle a^{n/d}\rangle$ は位数 $d$ であり，そのような部分群では必ず $m=n/d$ となるから一意である．\end{proof}
+\begin{cor}[冪の位数]\label{orderpower} $\operatorname{ord}(a)=n<\infty$ なら $\operatorname{ord}(a^k)=n/\gcd(n,k)$．\end{cor}
+\begin{proof} $g=\gcd(n,k)$，$n=gn_0$，$k=gk_0$ とおく．定理\ref{powereq}より $(a^k)^t=1$ と $n\mid kt$ は同値である．これは $n_0\mid k_0t$ と同値であり，$\gcd(n_0,k_0)=1$ なので Bézout の等式（命題\ref{zsub}）を用いて $n_0\mid t$ と同値になる．実際 $un_0+vk_0=1$ の両辺に $t$ を掛ければこの含意が分かる．最小の正の $t$ は $n_0=n/g$ である．\end{proof}
+\begin{problem}[生成元の個数]\label{q3} 位数 $12$ の巡回群の生成元と各部分群をすべて求めよ．\end{problem}
+
+\lec{剰余類と Lagrange の定理}
+有限群の元の個数と部分群の元の個数を比較するためには，部分群と同じ大きさをもつ集合によって群を分割するのが自然である．左剰余類はそのための集合である．この段階で得られるのは集合の分割であり，剰余類同士の積が定まるかどうかは次回の問題である．
+
+\begin{df}[剰余類と指数]\label{cosets} $H\le G$，$a\in G$ に対し $aH=\{ah:h\in H\}$，$Ha=\{ha:h\in H\}$ を左・右剰余類という．左剰余類全体を $G/H$ と書き，その濃度 $[G:H]$ を指数という．この段階では商群の演算を仮定しない．\end{df}
+\begin{pr}[剰余類分解]\label{cosetpartition} $aH=bH$ と $a^{-1}b\in H$ は同値である．左剰余類は $G$ の分割をなし，各剰余類と $H$ は全単射で対応する．\end{pr}
+\begin{proof} $a^{-1}b\in H$ なら $b=ah$ となる $h\in H$ がある．$hH=H$（左乗法 $h$ と $h^{-1}$ が互いに逆）より $bH=aH$．逆に $aH=bH$ なら $b\in bH=aH$ だから $b=ah$，$a^{-1}b=h\in H$ である．
+関係 $a\sim b\Leftrightarrow a^{-1}b\in H$ は，$a^{-1}a=1$，$(a^{-1}b)^{-1}=b^{-1}a$，$(a^{-1}b)(b^{-1}c)=a^{-1}c$ により反射的・対称的・推移的である．$a$ の同値類は $aH$ であるから，同値類による分割（集合と論理 命題9.2，定理9.4）を得る．写像 $H\to aH$，$h\mapsto ah$ は逆写像 $x\mapsto a^{-1}x$ を持つので全単射である．\end{proof}
+\begin{thm}[Lagrange の定理]\label{lagrange} 有限群 $G$ と部分群 $H$ に対し $|G|=[G:H]|H|$．特に $|H|\mid |G|$．\end{thm}
+\begin{proof} 命題\ref{cosetpartition}により，相異なる左剰余類 $a_1H,\ldots,a_rH$ は互いに交わらず，その和集合は $G$ となる．ここで $r=[G:H]$ である．各 $a_iH$ の元の個数は全単射 $h\mapsto a_ih$ により $|H|$ である．従って
+\[
+|G|=\sum_{i=1}^r|a_iH|=r|H|=[G:H]|H|.
+\]
+この式は部分群の元の個数と剰余類の個数を結びつけるものであり，$H$ の正規性は必要ない．\end{proof}
+\begin{cor}[有限群の元の位数]\label{orderdiv} 有限群 $G$ の任意の元 $a$ の位数は $|G|$ を割り，$a^{|G|}=1$．素数位数の群は巡回群である．\end{cor}
+\begin{proof} 有限群では $a$ の整数冪がすべて相異なることはないから $\operatorname{ord}(a)$ は有限である．定理\ref{powereq}と定理\ref{lagrange}により
+\[
+\operatorname{ord}(a)=|\langle a\rangle|\mid |G|.
+\]
+再び定理\ref{powereq}により $a^{|G|}=1$ となる．$|G|=p$ が素数なら，非単位元 $a$ の位数は $1$ ではなく $p$ の約数だから $p$ である．従って $\langle a\rangle$ は $G$ と同数の元をもち，$G=\langle a\rangle$ となる．\end{proof}
+\begin{pr}[指数の乗法性]\label{indexmult} 有限群の部分群 $K\le H\le G$ に対し $[G:K]=[G:H][H:K]$．\end{pr}
+\begin{proof} 定理\ref{lagrange}によれば $|G|=[G:H]|H|$，$|H|=[H:K]|K|$ である．代入して $|G|=[G:H][H:K]|K|$．一方 $|G|=[G:K]|K|$ でもある．$|K|>0$ なので約して主張を得る．\end{proof}
+\begin{problem}[位数の制約]\label{q4} 位数 $18$ の群の元について，Lagrange の定理から排除できる位数を述べよ．また位数 $9$ の部分群の指数を求めよ．\end{problem}
+
+\lec{正規部分群と商群}
+剰余類 $aH$ によって群の元を同一視するとき，集合としての商だけでなく群の演算も残したい．しかし代表元を変えると積が変わり得る．正規部分群はこの困難を解消する条件である．以下では正規性の異なる表現を比較してから商群を構成する．
+
+\begin{df}[正規部分群]\label{normal} $N\le G$ が任意の $g\in G$ に対して $gNg^{-1}=N$ を満たすとき正規部分群といい，$N\trianglelefteq G$ と書く．\end{df}
+\begin{pr}[正規性の判定]\label{normalcrit} $N\le G$ について，正規性，任意の $g$ に対する $gN=Ng$，任意の $g$ に対する $gNg^{-1}\subset N$ は同値である．指数 $2$ の部分群は正規である．\end{pr}
+\begin{proof} 任意の $g$ に対し $gNg^{-1}=N$ と $gN=Ng$ は集合の右に $g$ または $g^{-1}$ を掛けることによって互いに導ける．等号から包含は直ちに従う．逆にすべての $g$ について $gNg^{-1}\subset N$ なら，$g^{-1}$ に対しても $g^{-1}Ng\subset N$ が成立する．両側を $g$ で共役すれば $N\subset gNg^{-1}$ となり等号を得る．
+指数 $2$ の場合，左剰余類は $N$ と $G\setminus N$ の二つである．逆元写像は左剰余類 $gN$ を右剰余類 $Ng^{-1}$ に送るから右剰余類の個数も二つであり，これらも $N$ とその補集合である．従って $g\in N$ のとき $gN=Ng=N$，$g\notin N$ のとき $gN=Ng=G\setminus N$ である．\end{proof}
+\begin{thm}[商群の構成]\label{quotient} $N\trianglelefteq G$ に対し $(aN)(bN)=abN$ で $G/N$ に群構造が定まる．単位元は $N$，$(aN)^{-1}=a^{-1}N$ である．\end{thm}
+\begin{proof} 代表元を $a'=an$，$b'=bm$ ($n,m\in N$) に取り替えると
+\[
+a'b'=anbm=ab(b^{-1}nb)m.
+\]
+正規性により $b^{-1}nb\in N$ であり，$(b^{-1}nb)m\in N$ となる．よって $a'b'N=abN$ である．これは積の値が代表元によらないことを意味する．
+こうして定まった演算について
+\[
+((aN)(bN))(cN)=(ab)cN=a(bc)N=(aN)((bN)(cN))
+\]
+であり，$N=1N$ が単位元，$a^{-1}N$ が $aN$ の両側逆元となる．従って $G/N$ は群である．正規性はまさに，二つ目の代表元 $b$ を越えて $n$ を移すときに必要となる条件である．\end{proof}
+\begin{pr}[中心による商]\label{centralquot} $Z(G)\trianglelefteq G$ である．$G/Z(G)$ が巡回群なら $G$ は Abel 群である．\end{pr}
+\begin{proof} $z\in Z(G)$ なら任意の $g$ について $gzg^{-1}=z$ であるから $gZ(G)g^{-1}=Z(G)$．従って中心による商群が定義できる．$Z=Z(G)$ と略し，$G/Z=\langle aZ\rangle$ と仮定する．任意の $x,y\in G$ についてある整数 $m,n$ が存在して $xZ=a^mZ$，$yZ=a^nZ$ となる（命題\ref{powers}）．命題\ref{cosetpartition}より $x=a^mz$，$y=a^nw$ と書ける（$z,w\in Z$）．
+$z,w$ はすべての元と交換するので
+\[
+xy=a^ma^nzw=a^{m+n}zw=a^{n+m}wz=yx.
+\]
+ここでは，$x,y$ 自身が $a$ の冪とは限らないが，中心に属する因子を除けばどちらも同じ元の冪であることを用いた．\end{proof}
+\begin{worked}[整数の合同類]\label{integerquot} $n\ge1$ とする．$\mathbb Z/n\mathbb Z$ の群構造を記述せよ．\end{worked}
+\begin{sol} $\mathbb Z$ は Abel 群なので $n\mathbb Z$ は正規である．商の演算は合同類の加法で，$[1]$ が生成する位数 $n$ の巡回群である（集合と論理 例9.5の合同関係）．\end{sol}
+\begin{problem}[正規部分群の共通部分]\label{q5} 正規部分群の任意の共通部分が正規部分群であることを示せ．\end{problem}
+
+\lec{準同型と準同型定理}
+群の構造を比較する写像として，演算を保つ写像を考える．準同型の核は，どの元が単位元と同一視されるかを記録し，像は写像によって残る群構造を記録する．第一準同型定理は，この二つを商群を通じて結びつける．
+
+\begin{df}[準同型・核・像]\label{hom} 群の写像 $f:G\to H$ が $f(ab)=f(a)f(b)$ を満たすとき準同型という．全単射準同型を同型とし $G\simeq H$ と書く．$\ker f=\{g:f(g)=1\}$，$\operatorname{Im}f=\{f(g):g\in G\}$ を核，像という．\end{df}
+\begin{pr}[準同型の基本性質]\label{homprops} 準同型は単位元と逆元を保ち，像は部分群，核は正規部分群である．単射であることと核が $\{1\}$ であることは同値である．全単射準同型の逆も準同型である．\end{pr}
+\begin{proof} $f(1)=f(1)^2$ を消去すると $f(1)=1$．従って $f(a)f(a^{-1})=f(aa^{-1})=1$ から $f(a^{-1})=f(a)^{-1}$．
+像と核はいずれも単位元を含み，$f(a)f(b)^{-1}=f(ab^{-1})$ より定理\ref{subcriterion}を満たす．特に $k,l\in\ker f$ なら $f(kl^{-1})=1$．さらに $g\in G$，$k\in\ker f$ に対し $f(gkg^{-1})=f(g)1f(g)^{-1}=1$ だから，命題\ref{normalcrit}より核は正規である．
+$f(a)=f(b)$ と $f(a^{-1}b)=1$ は同値である．核が自明なら後者から $a=b$，逆に単射なら $f(a)=f(1)$ から $a=1$ となる．全単射の場合，任意の $u,v\in H$ を $u=f(a)$，$v=f(b)$ と書けば
+\[
+f^{-1}(uv)=f^{-1}(f(ab))=ab=f^{-1}(u)f^{-1}(v)
+\]
+となり，逆写像も準同型である．\end{proof}
+\begin{thm}[商群の普遍性]\label{quotuniv} $N\trianglelefteq G$ とし $q:G\to G/N$，$q(g)=gN$ とする．準同型 $f:G\to H$ について $N\subset\ker f$ と $f=\bar f\circ q$ を満たす準同型 $\bar f:G/N\to H$ の存在は同値である．存在すれば一意である．\end{thm}
+\begin{proof} $f=\bar f\circ q$ なら $n\in N$ に対して $f(n)=\bar f(N)=1$ であるから $N\subset\ker f$．
+逆に $N\subset\ker f$ とする．$aN=bN$ なら $a^{-1}b\in N$ より $f(a)^{-1}f(b)=1$ であり，$f(a)=f(b)$ となる．従って商写像の普遍性（集合と論理 定理9.6）により
+\[
+\bar f:G/N\longrightarrow H,\qquad \bar f(aN)=f(a)
+\]
+が代表元によらず定まり，$f=\bar f\circ q$ を満たす．また $\bar f((aN)(bN))=f(ab)=f(a)f(b)=\bar f(aN)\bar f(bN)$ だから準同型である．$q$ は全射なので，上の式はすべての剰余類における $\bar f$ の値を指定しており，一意性も従う．\end{proof}
+\begin{thm}[第一準同型定理]\label{iso1} 任意の準同型 $f:G\to H$ に対し $G/\ker f\simeq\operatorname{Im}f$．\end{thm}
+\begin{proof} $N=\ker f$ とおくと命題\ref{homprops}から $N$ は正規であり，定理\ref{quotuniv}を適用できる．終域を $\operatorname{Im}f$ に制限して
+\[
+\bar f:G/N\longrightarrow\operatorname{Im}f,\qquad aN\longmapsto f(a)
+\]
+を得る．任意の像の元は $f(a)$ と書けるので全射である．$\bar f(aN)=1$ なら $a\in N$ であり $aN=N$，従って核は自明である．命題\ref{homprops}によって単射となるので $\bar f$ は同型である．
+この定理により，準同型で同じ値に移る元を同一視した群は，準同型の像として具体的に実現できる．\end{proof}
+\begin{worked}[行列式準同型]\label{det} $\operatorname{GL}_n(K)$ の行列式準同型から商群を求めよ．\end{worked}
+\begin{sol} 行列式の積公式と可逆性の判定（線形代数学 I 定理14.1，定理14.3）より $\det:\operatorname{GL}_n(K)\to K^\times$ は準同型である．$n\ge1$ なら $\operatorname{diag}(t,1,\ldots,1)$ により全射．核を $\operatorname{SL}_n(K)$ と書けば $\operatorname{GL}_n(K)/\operatorname{SL}_n(K)\simeq K^\times$．\end{sol}
+\begin{cor}[巡回群の同型分類]\label{cycclass} 無限巡回群は $\mathbb Z$ と同型であり，位数 $n$ の巡回群は $\mathbb Z/n\mathbb Z$ と同型である．\end{cor}
+\begin{proof} $G=\langle a\rangle$ とし，加法群 $\mathbb Z$ から $G$ への写像 $f(k)=a^k$ を考える．命題\ref{powers}により $f(k+l)=f(k)f(l)$ であり，生成の定義から全射である．定理\ref{powereq}により無限位数なら $\ker f=\{0\}$，位数 $n$ なら $\ker f=n\mathbb Z$ である．定理\ref{iso1}によりそれぞれ $G\simeq\mathbb Z/\{0\}\simeq\mathbb Z$，$G\simeq\mathbb Z/n\mathbb Z$ を得る．\end{proof}
+\begin{problem}[準同型の決定]\label{q6} $\mathbb Z/12\mathbb Z$ から $\mathbb Z/18\mathbb Z$ への準同型をすべて求めよ．\end{problem}
+
+\lec{部分群の対応と直積}
+商群が分かれば，商群の部分群から元の群の部分群を復元できる．さらに群の内部に互いに独立に動く二つの正規部分群が存在すれば，群全体を二つの群の積として記述できる．これらは後に有限群を分類する際の基本的な手段となる．
+
+\begin{thm}[部分群対応定理]\label{correspond} 全射準同型 $q:G\to H$ に対し，$\ker q$ を含む $G$ の部分群と $H$ の部分群は $K\mapsto q(K)$，$L\mapsto q^{-1}(L)$ によって包含を保つ全単射で対応する．正規性も対応する．\end{thm}
+\begin{proof} 像が部分群であることは命題\ref{homprops}による．逆像も単位元を含み，$q(ab^{-1})=q(a)q(b)^{-1}$ より定理\ref{subcriterion}を満たす．さらに $\ker q$ は任意の部分群の逆像に含まれる．
+$L\le H$ について，全射性により任意の $l\in L$ はある $g\in q^{-1}(L)$ の像であるから $q(q^{-1}(L))=L$．$\ker q\subset K\le G$ のとき，$q(g)\in q(K)$ なら $q(g)=q(k)$ となる $k\in K$ があり，$k^{-1}g\in\ker q\subset K$ なので $g=k(k^{-1}g)\in K$．従って $q^{-1}(q(K))=K$．両操作は包含を保つため所望の対応を得る．
+$K\trianglelefteq G$ なら $q(g)q(K)q(g)^{-1}=q(gKg^{-1})=q(K)$．$q$ の全射性によって $q(K)$ は正規である．逆に $L\trianglelefteq H$ なら $q(gag^{-1})\in L$ ($a\in q^{-1}(L)$) となるので，命題\ref{normalcrit}より逆像は正規である．\end{proof}
+\begin{thm}[第二・第三準同型定理]\label{iso23} $H\le G$，$N\trianglelefteq G$ なら $HN=\{hn:h\in H,n\in N\}\le G$，$H\cap N\trianglelefteq H$，$H/(H\cap N)\simeq HN/N$．また $N\subset M$，$N,M\trianglelefteq G$ なら $(G/N)/(M/N)\simeq G/M$．\end{thm}
+\begin{proof} 商写像 $q:G\to G/N$ に対し $q(g)\in q(H)$ と，ある $h\in H$ について $q(h^{-1}g)=N$ となることは同値である．後者は $g\in hN$ と同値なので $q^{-1}(q(H))=HN$ である．従って定理\ref{correspond}により $HN$ は部分群である．制限した準同型 $q|_H:H\to HN/N$ は全射で核は $H\cap N$ だから，命題\ref{homprops}と定理\ref{iso1}を適用して第一の同型を得る．
+第二の主張では $gN\mapsto gM$ が $N\subset M$ によって代表元によらず定まる．これは積を保つ全射であり，$gM=M$ と $g\in M$ は同値である．従ってその核は $M/N$ であり，定理\ref{iso1}を適用する．\end{proof}
+\begin{df}[直積]\label{direct} 有限個の群 $G_i$ の直積集合 $\prod_{i=1}^rG_i$ に成分ごとの積を定めた群を直積という．自然な射影は準同型である．空の直積は自明群とする．\end{df}
+\begin{thm}[内部直積]\label{internaldirect} $H,K\trianglelefteq G$，$H\cap K=\{1\}$，$HK=G$ なら $(h,k)\mapsto hk$ は $H\times K\simeq G$ を与える．\end{thm}
+\begin{proof} $h\in H$，$k\in K$ とする．$H$ の正規性から $kh^{-1}k^{-1}\in H$ なので $hkh^{-1}k^{-1}\in H$．同様に $K$ の正規性から $hkh^{-1}\in K$ なので同じ元は $K$ にも属する．交わりが自明だから $hkh^{-1}k^{-1}=1$，すなわち $hk=kh$．
+従って積写像 $\phi(h,k)=hk$ について
+\[
+\phi(h_1h_2,k_1k_2)=h_1h_2k_1k_2=h_1k_1h_2k_2
+=\phi(h_1,k_1)\phi(h_2,k_2).
+\]
+仮定 $HK=G$ により全射であり，$hk=1$ なら $h=k^{-1}\in H\cap K$ より $h=k=1$ である．命題\ref{homprops}によって単射となる．従って内部の二部分群から外部直積と同型な群が得られる．\end{proof}
+\begin{worked}[中国剰余型の同型]\label{crt} 正整数 $m,n$ が互いに素なら $\mathbb Z/mn\mathbb Z\simeq\mathbb Z/m\mathbb Z\times\mathbb Z/n\mathbb Z$ を示せ．\end{worked}
+\begin{sol} 整数 $x$ を二つの合同類に送る写像
+\[
+f:\mathbb Z\longrightarrow\mathbb Z/m\mathbb Z\times\mathbb Z/n\mathbb Z,\quad
+x\longmapsto(x+m\mathbb Z,x+n\mathbb Z)
+\]
+は加法を保つ．核は $m\mathbb Z\cap n\mathbb Z$ である．互いに素な $m,n$ の双方で割れる整数は $mn$ で割れるから，核は $mn\mathbb Z$ である．定理\ref{iso1}により誘導写像は単射であり，定理\ref{powereq}により両辺はともに $mn$ 個の元をもつので全射でもある．\end{sol}
+\begin{problem}[直積の巡回性]\label{q7} 二つの有限巡回群の直積が巡回群となる必要十分条件を求めよ．\end{problem}
+
+\lec{置換群}
+置換は群の元の具体的なモデルである．置換を一つずつ列挙するよりも，点をどの順序で巡回させるかによって記述する方が積や位数の計算に適している．また行列式を用いることで，置換を二種類に分ける準同型を構成する．
+
+\begin{df}[対称群と巡回置換]\label{symmetric} $S_n=\operatorname{Sym}(\{1,\ldots,n\})$ とおく．相異なる $a_1,\ldots,a_r$ に対し $(a_1\,\cdots\,a_r)$ は $a_i\mapsto a_{i+1}$（添字は巡回）とし，他の点を固定する置換である．$r=2$ の巡回置換を互換という．合成は右から作用させる．\end{df}
+\begin{thm}[互いに素な巡回置換への分解]\label{cycles} 任意の置換は長さ $2$ 以上の互いに台の交わらない巡回置換の積に，因子の順序と各巡回置換の巡回的な書き換えを除いて一意に分解される．その位数は各長さの最小公倍数である．恒等置換では空積とし位数を $1$ とする．\end{thm}
+\begin{proof} 任意の点 $a$ について有限列の反復 $a,\sigma(a),\sigma^2(a),\ldots$ のどこかで二項が一致する．$\sigma^i(a)=\sigma^j(a)$ ($i<j$) なら $\sigma^{-i}$ を作用させて $\sigma^{j-i}(a)=a$ となる．従って最小の正整数 $r$ で $\sigma^r(a)=a$ となるものがあり，$a,\ldots,\sigma^{r-1}(a)$ は互いに異なる．この点集合は $\sigma$ と $\sigma^{-1}$ で不変であり，その上で $\sigma$ は一つの巡回置換として作用する．
+残りの点から同じ操作を繰り返せば点集合全体を分割する．長さ一の因子を除いて各巡回置換の積を作ると，各点における作用が $\sigma$ に一致する．また各因子の台は，ある点を整数回反復して得られる集合として $\sigma$ 自身によって定まる．巡回置換の点の順序も $\sigma$ の作用によって決まり，始点を選ぶ自由と因子を並べる順序の自由だけが残る．
+互いに台の交わらない置換は交換する．$\sigma^k=1$ となるには各巡回因子の全点が元の点に戻ることが必要十分であり，長さ $r_i$ の因子では $r_i\mid k$ が必要十分である．従って最小の正の $k$ は $\operatorname{lcm}(r_1,\ldots,r_t)$ となる．\end{proof}
+\begin{pr}[互換による生成]\label{transpositions} $S_n$ は互換によって生成される．\end{pr}
+\begin{proof} 合成は右から作用するので
+\[
+(a_1\,a_2\,\cdots\,a_r)=(a_1\,a_r)(a_1\,a_{r-1})\cdots(a_1\,a_2).
+\]
+実際，右辺は $a_1$ を $a_2$ へ送り，$2\le i<r$ に対して $a_i$ を途中で $a_1$ に移したのち $a_{i+1}$ に送る．$a_r$ は $a_1$ に移り，それ以外の点は固定される．従って各巡回因子が互換の積で表される．定理\ref{cycles}を用いれば任意の置換も互換の積で表される．\end{proof}
+\begin{df}[符号と交代群]\label{sign} $\sigma\in S_n$ の置換行列 $P_\sigma$ を $P_\sigma e_i=e_{\sigma(i)}$ で定め，$\operatorname{sgn}(\sigma)=\det P_\sigma\in\{1,-1\}$（実数上で計算）を符号という．$A_n=\ker(\operatorname{sgn})$ を交代群という．\end{df}
+\begin{pr}[符号と三巡回置換]\label{alternating} $n\ge2$ なら $\operatorname{sgn}:S_n\to\{1,-1\}$ は全射準同型，$|A_n|=n!/2$．$A_n$ は長さ $3$ の巡回置換によって生成される．\end{pr}
+\begin{proof} 標準ベクトルに作用させて $P_{\sigma\tau}=P_\sigma P_\tau$ を得る．行列式の積公式（線形代数学 I 定理14.1）により符号は積を保つ．互換の置換行列は単位行列の二列を交換したものなので行列式は $-1$ である（同 命題13.4および行列式の交代性）．命題\ref{transpositions}により任意の置換の符号は $\pm1$ であり，互換が存在する $n\ge2$ では全射となる．$S_n$ の元は各点の像を順次選ぶと $n!$ 個である．第一準同型定理と Lagrange の定理（定理\ref{iso1}，定理\ref{lagrange}）から $[S_n:A_n]=2$，$|A_n|=n!/2$ を得る．
+任意の三巡回置換は二互換の積なので符号 $1$ である．逆に符号 $1$ の置換を互換の積で表せば，その因子数は偶数である．隣接する互換を二つずつ組にする．同じ互換の積は恒等置換，一点を共有する二互換の積は三巡回置換である．台が交わらない場合には
+\[
+(ab)(cd)=(acb)(acd)
+\]
+と書ける（各点への作用を比較する）．従って各組を三巡回置換の積で置き換えられる．これで生成が示された．\end{proof}
+\begin{worked}[二面体群]\label{dihedral} $n\ge3$ の正 $n$ 角形の頂点を $\mathbb Z/n\mathbb Z$ で番号づけ，$r(i)=i+1,\ s(i)=-i$ とおく．$D_{2n}=\langle r,s\rangle$ の位数を求めよ．\end{worked}
+\begin{sol} $r^n=s^2=1$ は頂点への作用から従う．また $srs(i)=s(-i+1)=i-1=r^{-1}(i)$ である．従って $sr=r^{-1}s$，一般に $sr^j=r^{-j}s$ となる．任意の語において $s$ を右へ移動し，$s^2=1$ と $r^n=1$ を用いると $r^i$ または $r^is$ ($0\le i<n$) に整理できる．
+$r^i=r^j$ なら $0$ への作用を比較して $i=j$，$r^is=r^js$ なら右から $s$ を掛けて同じ結論を得る．二型が一致すれば $s=r^k$ となるが，$s(0)=0$ より $k\equiv0\pmod n$ となり $s$ は恒等置換でなければならない．これは $n\ge3$ では $s(1)=-1\ne1$ であることに反する．従ってちょうど $2n$ 個の元がある．\end{sol}
+\begin{problem}[巡回型]\label{q8} $S_5$ の元がとり得る位数をすべて求めよ．\end{problem}
+
+\lec{群作用と軌道}
+これまでの置換群では群そのものが集合の全単射から成っていた．一般の群も，その元をある集合の全単射として作用させることで具体的に扱える．一つの点から到達できる範囲と，その点を動かさない群元を対応させることが本節の目的である．
+
+\begin{df}[群作用]\label{action} 群 $G$ と集合 $X$ に対し，写像 $G\times X\to X$，$(g,x)\mapsto gx$ が $1x=x$，$(gh)x=g(hx)$ を満たすとき左作用という．\end{df}
+\begin{pr}[作用と置換準同型]\label{actionhom} 左作用と準同型 $G\to\operatorname{Sym}(X)$ は一対一に対応する．\end{pr}
+\begin{proof} 作用から $\rho(g)(x)=gx$ を定めれば $\rho(g^{-1})$ が逆写像であり $\rho(gh)=\rho(g)\rho(h)$．逆に準同型 $\rho$ から $gx=\rho(g)(x)$ とすれば作用の二条件が成立する．\end{proof}
+\begin{thm}[Cayley の定理]\label{cayley} 任意の群 $G$ は $\operatorname{Sym}(G)$ の部分群と同型である．\end{thm}
+\begin{proof} 左乗法 $gx$ は $G$ の $G$ 自身への作用である．命題\ref{actionhom}による準同型は $1$ における値が $g$ なので単射．定理\ref{iso1}を用いる．\end{proof}
+\begin{df}[軌道・固定部分群]\label{orbit} 作用 $G\curvearrowright X$ に対し $Gx=\{gx:g\in G\}$ を軌道，$G_x=\{g:gx=x\}$ を固定部分群（安定化群）という．軌道がただ一つで $X\ne\varnothing$ のとき推移的という．\end{df}
+\begin{thm}[軌道・固定部分群定理]\label{orbitstab} 軌道は $X$ の分割をなし，$G_x\le G$ である．写像 $gG_x\mapsto gx$ は $G/G_x$ から $Gx$ への全単射である．特に有限群なら $|Gx|=[G:G_x]$．\end{thm}
+\begin{proof} $x\sim y$ をある $g\in G$ について $y=gx$ と書けることとする．$1x=x$ で反射性，$y=gx$ なら $x=g^{-1}y$ で対称性，$z=hy$ なら $z=(hg)x$ で推移性が従う．同値類が軌道そのものであるから軌道は $X$ を分割する．
+$G_x$ は $1$ を含む．$h\in G_x$ なら $h^{-1}x=h^{-1}(hx)=x$，$g\in G_x$ なら $(gh^{-1})x=gx=x$ となるので定理\ref{subcriterion}を適用できる．
+任意の $g,h\in G$ について
+\[
+gx=hx\quad\Longleftrightarrow\quad(h^{-1}g)x=x
+\quad\Longleftrightarrow\quad h^{-1}g\in G_x.
+\]
+最後の条件は命題\ref{cosetpartition}により $gG_x=hG_x$ と同値である．従って $gG_x\mapsto gx$ は代表元によらず定まり，しかも単射である．軌道の定義から全射でもある．有限群なら全単射の両辺を数えれば $|Gx|=[G:G_x]$ が従う．
+この対応によって，作用の対象の個数を群の部分群の指数として計算できる．\end{proof}
+\begin{worked}[剰余類への作用]\label{cosetaction} $H\le G$ に対し $G/H$ への作用を与え，$H$ の固定部分群を求めよ．\end{worked}
+\begin{sol} $g(aH)=(ga)H$ とおく．代表元によらず作用が定まる．$gH=H$ と $g\in H$ が同値なので固定部分群は $H$．\end{sol}
+\begin{problem}[作用の核]\label{q9} 剰余類への作用の核が $\bigcap_{g\in G}gHg^{-1}$ であることを示せ．\end{problem}
+
+\lec{共役作用と類等式}
+群自身に対する共役作用では，元の積の構造が作用によって保たれる．固定部分群は与えられた元と交換する元の集合になる．従って軌道の計数によって，可換性に関わる群の情報を位数の等式に変換できる．
+
+\begin{df}[共役と正規化群]\label{conjugation} $G$ の $G$ 自身への作用 $g\cdot x=gxg^{-1}$ を共役作用という．軌道を共役類という．部分群 $H$ の正規化群を $N_G(H)=\{g:gHg^{-1}=H\}$ とする．\end{df}
+\begin{pr}[共役作用の固定部分群]\label{conjstab} 共役作用における $x$ の固定部分群は $C_G(x)$ である．部分群全体への共役作用における $H$ の固定部分群は $N_G(H)$ である．特に $H\trianglelefteq N_G(H)\le G$．\end{pr}
+\begin{proof} $gxg^{-1}=x$ と $gx=xg$ は同値であるから，共役作用における固定部分群は $C_G(x)$ にほかならない．共役 $c_g:x\mapsto gxg^{-1}$ は逆写像 $c_{g^{-1}}$ をもち，$c_g(xy)=c_g(x)c_g(y)$ だから自己同型である．従って部分群を部分群に送り，$c_g(c_h(H))=c_{gh}(H)$，$c_1(H)=H$ より部分群全体にも作用を与える．その固定部分群の定義が $N_G(H)$ である．定理\ref{orbitstab}によりこれは部分群である．$h\in H$ について $hHh^{-1}=H$ だから $H\le N_G(H)$．また正規化群の各元による共役は定義上 $H$ を不変に保つので $H\trianglelefteq N_G(H)$ となる．\end{proof}
+\begin{thm}[類等式]\label{classeq} 有限群 $G$ の非中心的な共役類の代表元を $x_1,\ldots,x_r$ とすると
+\[|G|=|Z(G)|+\sum_{i=1}^r[G:C_G(x_i)].\]\end{thm}
+\begin{proof} 命題\ref{conjstab}と軌道・固定部分群定理（定理\ref{orbitstab}）により，$x_i$ の共役類の位数は $[G:C_G(x_i)]$ である．一点の共役類をもつ元 $x$ は，すべての $g\in G$ について $gxg^{-1}=x$ を満たすから中心の元にほかならない．逆に中心の元はそれぞれ一点の共役類をなす．
+従って $G$ は中心の各元の一点集合と，代表元 $x_1,\ldots,x_r$ をもつ非中心的な共役類とに重複なく分割される．その個数を加えれば式を得る．特に右辺の非中心項はすべて $|G|$ の $1$ より大きい約数である（定理\ref{lagrange}）．\end{proof}
+\begin{pr}[共役による置換の巡回型]\label{cycconj} $S_n$ の二元が共役であることと巡回分解における長さの多重集合（固定点も含む）が一致することは同値である．\end{pr}
+\begin{proof} $\sigma=(a_1\,\cdots\,a_r)$ のとき，$\tau\sigma\tau^{-1}$ は $\tau(a_i)$ を $\tau(a_{i+1})$ に送り，他の点を固定する．従って
+\[
+\tau(a_1\,\cdots\,a_r)\tau^{-1}=(\tau(a_1)\,\cdots\,\tau(a_r)).
+\]
+共役は因子の積を保つので，巡回分解の各因子にこの式を適用すれば，長さの多重集合が変わらないことを得る．
+逆に同じ長さの因子を一対一に対応させ，対応する巡回置換の点を巡回順に並べたとき同じ位置の点を対応させる．固定点も長さ一の因子とみなす．各分解が点集合を分割しているので，これらの対応を合わせると全単射 $\tau$ が得られる．上の式から $\tau\sigma\tau^{-1}$ はもう一方の置換に等しい．\end{proof}
+\begin{worked}[非可換群の共役類]\label{s3classes} $S_3$ の共役類と中心を求めよ．\end{worked}
+\begin{sol} 巡回型によって恒等置換一元，互換三元，三巡回置換二元に分かれる．従って類等式は $6=1+3+2$，中心は自明である．\end{sol}
+\begin{problem}[共役類の大きさ]\label{q10} $D_{2n}$ の回転 $r^k$ の共役類を求めよ．\end{problem}
+
+\lec{有限群の計数と Cauchy の定理}
+有限群の作用による軌道分割は，単に集合を分類するだけでなく，元の存在を示す手段にもなる．特に作用する群の位数が素数冪なら，一点でない軌道の個数には共通の素因数が現れる．これを利用して固定点に関する合同式を導く．
+
+\begin{df}[$p$ 群]\label{pgroup} 素数 $p$ に対して位数が $p^a$ ($a\ge0$) の有限群を $p$ 群という．作用 $G\curvearrowright X$ で $X^G=\{x:gx=x\ (\forall g\in G)\}$ と書く．\end{df}
+\begin{thm}[固定点の合同式]\label{fixedmod} 有限 $p$ 群 $P$ が有限集合 $X$ に作用するとき $|X|\equiv |X^P|\pmod p$．\end{thm}
+\begin{proof} 軌道・固定部分群定理（定理\ref{orbitstab}）により，各軌道の位数は $|P|$ を割る．$|P|$ は $p$ の冪だから軌道の位数も $p$ の冪である．軌道が一点であることはすべての $g\in P$ がその点を固定することと同値であり，一点軌道の個数は $|X^P|$ である．他の軌道の位数は $p$ の倍数であるから，軌道分割の位数を足し合わせて
+\[
+|X|=|X^P|+\sum_{\substack{O:\,\text{軌道}\\ |O|>1}}|O|\equiv |X^P|\pmod p
+\]
+を得る．\end{proof}
+\begin{cor}[$p$ 群の中心]\label{pcenter} 非自明な有限 $p$ 群 $P$ について $p\mid |Z(P)|$．特に中心は非自明である．\end{cor}
+\begin{proof} 共役作用の固定点は中心である．定理\ref{fixedmod}より $|Z(P)|\equiv |P|\equiv0\pmod p$．中心は単位元を含む．\end{proof}
+\begin{thm}[Cauchy の定理]\label{cauchy} 有限群 $G$ の位数を割る任意の素数 $p$ に対し，位数 $p$ の元が存在する．\end{thm}
+\begin{proof} $X=\{(x_1,\ldots,x_p)\in G^p:x_1\cdots x_p=1\}$ とおく．最初の $p-1$ 個を任意に選ぶと $x_p=(x_1\cdots x_{p-1})^{-1}$ と一意に定まるので $|X|=|G|^{p-1}$ である．
+巡回移動 $T(x_1,\ldots,x_p)=(x_2,\ldots,x_p,x_1)$ を考える．$x_1\cdots x_p=1$ なら
+\[
+x_2\cdots x_px_1=x_1^{-1}(x_1\cdots x_p)x_1=1
+\]
+であるから $T$ は $X$ を保つ．$T^p=1$ なので，$\mathbb Z/p\mathbb Z$ の元 $[k]$ を $T^k$ に対応させる準同型を通じて位数 $p$ の巡回群が $X$ に作用する（命題\ref{actionhom}）．
+固定点であることは $T$ で不変であることと同値であり，そのような組は $(x,\ldots,x)$ で $x^p=1$ を満たすものに限る．$p\mid |G|$ より $p\mid |X|$ であるから，定理\ref{fixedmod}によれば $x^p=1$ を満たす元の個数は $p$ の倍数である．$x=1$ はその一つなので個数は少なくとも $p$，従って非単位元 $x$ が存在する．その位数は $p$ を割り $1$ ではないので $p$ である（定理\ref{powereq}）．\end{proof}
+\begin{thm}[軌道数公式]\label{burnside} 有限群 $G$ が有限集合 $X$ に作用するとき，軌道数は
+\[\frac1{|G|}\sum_{g\in G}|\{x\in X:gx=x\}|\]
+である．\end{thm}
+\begin{proof} 集合 $F=\{(g,x)\in G\times X:gx=x\}$ を，第一成分と第二成分のそれぞれについて数える．第一成分 $g$ を固定したときの個数は $|\{x\in X:gx=x\}|$，第二成分 $x$ を固定したときの個数は $|G_x|$ だから
+\[
+|F|=\sum_{g\in G}|\{x\in X:gx=x\}|=\sum_{x\in X}|G_x|.
+\]
+定理\ref{orbitstab}と Lagrange の定理により，軌道 $O$ に属する任意の $x$ について $|G_x|=|G|/|O|$ である．従って $O$ の寄与は $\sum_{x\in O}|G_x|=|G|$ となる．軌道の個数を $r$ とすると $|F|=r|G|$．両辺を $|G|$ で割って主張を得る．
+個々の軌道を列挙する代わりに，各群元が固定する点の個数を調べることがこの公式の特徴である．\end{proof}
+\begin{problem}[回転と彩色]\label{q11} 正方形の頂点を二色で彩色する．回転で移り合うものを同一視した彩色の個数を求めよ．\end{problem}
+
+\lec{Sylow の定理}
+Lagrange の定理は部分群の位数に必要な整除条件を与えるが，約数に対応する部分群の存在までは保証しない．Sylow の定理は素数冪について，最大の可能な位数の部分群が存在すること，それらが互いに共役であること，その個数の制約を与える．三つの主張は別々の問題を解決するが，前の回で確立した作用と固定点の計数が共通の手段になる．
+
+\begin{df}[Sylow 部分群]\label{sylowdef} 有限群 $G$ について $|G|=p^am$，$p\nmid m$ とする．位数 $p^a$ の部分群を $p$-Sylow 部分群という．その全体を $\operatorname{Syl}_p(G)$ と書く．\end{df}
+\begin{thm}[Sylow の第一定理]\label{sylow1} 有限群には任意の素数 $p$ に対し $p$-Sylow 部分群が存在する．\end{thm}
+\begin{proof} $|G|$ に関する強い帰納法（集合と論理 系2.9）を用いる．$|G|=p^am$ ($p\nmid m$) と書く．$a=0$ なら自明部分群が所望の位数 $1$ をもつ．以下 $a\ge1$ とする．
+まず指数 $[G:H]$ が $p$ で割れない真部分群 $H$ が存在する場合を考える．Lagrange の定理から $|G|=[G:H]|H|$ であるから $|H|$ を割る $p$ の最大冪も $p^a$ である．$|H|<|G|$ なので帰納法を適用して $H$ の位数 $p^a$ の部分群を得る．これは $G$ の部分群でもある．
+そのような真部分群が存在しないとする．非中心元 $x$ に対して中心化群 $C_G(x)$ は真部分群である．従ってその指数は仮定より $p$ の倍数である．類等式（定理\ref{classeq}）において非中心項がすべて $p$ で割れ，左辺も $p$ で割れるので $p\mid |Z(G)|$ となる．Cauchy の定理（定理\ref{cauchy}）を $Z(G)$ に適用し，位数 $p$ の元 $z$ を選ぶ．$N=\langle z\rangle$ は中心に含まれるので正規である．
+$G/N$ の位数は $p^{a-1}m$ で $|G/N|<|G|$．帰納法により商群の位数 $p^{a-1}$ の部分群 $Q$ が存在する．商写像 $q:G\to G/N$ に対して $P=q^{-1}(Q)$ は定理\ref{correspond}により部分群である．制限 $q|_P$ は $Q$ への全射で核は $N$ だから，第一準同型定理と Lagrange の定理から
+\[
+|P|=|N|\,|P/N|=p\cdot p^{a-1}=p^a
+\]
+を得る．これで両場合に証明された．\end{proof}
+\begin{thm}[Sylow の第二定理]\label{sylow2} 任意の $p$ 部分群（位数が $p$ の冪の部分群）$H$ はある $p$-Sylow 部分群に含まれる．特にすべての $p$-Sylow 部分群は共役である．\end{thm}
+\begin{proof} 第一定理で $P\in\operatorname{Syl}_p(G)$ を一つとる．$H$ を左乗法により $G/P$ に作用させる（例題\ref{cosetaction}）．Lagrange の定理から $|G/P|=m$ は $p$ で割れない．$H$ は有限 $p$ 群であるから定理\ref{fixedmod}より $|(G/P)^H|\equiv m\not\equiv0\pmod p$ であり，固定される剰余類 $gP$ が存在する．
+固定されるとは任意の $h\in H$ について $hgP=gP$ が成り立つことである．命題\ref{cosetpartition}よりこれは $g^{-1}hg\in P$ と同値である．従って $g^{-1}Hg\subset P$，すなわち $H\subset gPg^{-1}$ となる．共役は群の自己同型なので $gPg^{-1}$ の位数も $p^a$ である．
+特に $H$ 自身が Sylow 部分群であれば包含の両辺が同じ有限位数をもつので等号となる．任意の Sylow 部分群 $H$ が $P$ と共役であることが従う．\end{proof}
+\begin{thm}[Sylow の第三定理]\label{sylow3} $n_p=|\operatorname{Syl}_p(G)|$ とすると
+\[n_p=[G:N_G(P)],\qquad n_p\mid m,\qquad n_p\equiv1\pmod p.\]
+特に $n_p=1$ と $P\trianglelefteq G$ は同値である．\end{thm}
+\begin{proof} $G$ の Sylow 部分群全体への共役作用は第二定理により推移的である．$P$ の固定部分群は $N_G(P)$ だから，定理\ref{orbitstab}より $n_p=[G:N_G(P)]$ となる．また $P\le N_G(P)\le G$ なので指数の乗法性（命題\ref{indexmult}）から
+\[
+m=[G:P]=[G:N_G(P)][N_G(P):P]
+\]
+であり，$n_p\mid m$ を得る．
+次に作用する群を $P$ に制限し，Sylow 部分群全体に共役で作用させる．$P$ 自身はこの作用で固定される．別の固定点 $Q$ があれば $P\le N_G(Q)$ となる．正規化群の中で $Q$ は正規なので，第二準同型定理（定理\ref{iso23}）を $N_G(Q)$ に適用すると $PQ$ は部分群であり
+\[
+PQ/Q\simeq P/(P\cap Q).
+\]
+右辺の位数は $|P|/|P\cap Q|$，すなわち $p$ の冪である．従って $|PQ|=|Q|\cdot|P/(P\cap Q)|$ も $p$ の冪である．しかし $PQ\le G$ なのでその位数は $p^a$ を超えない．$|Q|=p^a$ かつ $Q\subset PQ$ より $PQ=Q$，$P\subset Q$，さらに等位数より $P=Q$ である．固定点は $P$ ただ一つなので定理\ref{fixedmod}から $n_p\equiv1\pmod p$．
+$n_p=1$ なら任意の共役 $gPg^{-1}$ が $P$ そのものだから正規である．逆に正規なら共役類が一点であり，第二定理からすべての Sylow 部分群が $P$ に等しい．\end{proof}
+\begin{worked}[位数15の群]\label{order15} 位数 $15$ の群は巡回群であることを示せ．\end{worked}
+\begin{sol} 第三定理より $n_5\mid3$，$n_5\equiv1\pmod5$ なので $n_5=1$ である．同じく $n_3\mid5$，$n_3\equiv1\pmod3$ から $n_3=1$．従って位数 $3,5$ の Sylow 部分群 $P,Q$ はともに正規である．
+$P\cap Q$ の位数は $3,5$ の双方を割るので $1$ である．第二準同型定理により $PQ/Q\simeq P/(P\cap Q)\simeq P$ だから $|PQ|=|Q||P|=15$，よって $PQ=G$．内部直積定理（定理\ref{internaldirect}）から $G\simeq P\times Q$．素数位数の群は巡回群なので，系\ref{cycclass}と例題\ref{crt}より
+\[
+G\simeq\mathbb Z/3\mathbb Z\times\mathbb Z/5\mathbb Z\simeq\mathbb Z/15\mathbb Z.
+\]
+この例では Sylow 部分群の個数の制約だけから群の同型型まで決定できた．\end{sol}
+\begin{problem}[Sylow 部分群の個数]\label{q12} 位数 $21$，$35$，$56$ の群について各素数に対する Sylow 部分群数の可能性を第三定理から求めよ．\end{problem}
+
+\lec{有限 Abel 群の構造}
+有限 Abel 群の分類では二段階の分解を行う．まず互いに異なる素数に対応する部分群を分離し，次に一つの素数について巡回群への分解を構成する．存在だけでは分類にならないので，最後に分解の因子が群の同型型から一意に定まることを示す．
+
+\begin{pr}[互いに素な指数への分解]\label{coprimepart} 加法的 Abel 群 $A$ が $mnA=0$（すべての $x\in A$ について $mnx=0$）を満たし $\gcd(m,n)=1$ なら，$A=A[m]\oplus A[n]$．ここで $A[d]=\{x:dx=0\}$，$\oplus$ は内部直積を加法で表した記号である．\end{pr}
+\begin{proof} $A[d]$ は零元を含み，$dx=dy=0$ なら $d(x-y)=0$ なので部分群である．命題\ref{zsub}から $um+vn=1$ となる整数 $u,v$ が存在する．従って任意の $x\in A$ は
+\[
+x=umx+vnx
+\]
+と書ける．仮定 $mnA=0$ により $n(umx)=0$，$m(vnx)=0$ なので第一項は $A[n]$，第二項は $A[m]$ に属する．よって $A=A[m]+A[n]$．一方 $x\in A[m]\cap A[n]$ なら同じ等式の右辺の両項が零となり $x=0$．両部分群は Abel 群の部分群なので正規であり，定理\ref{internaldirect}により内部直積である．
+この分解では，元が消える整数倍の条件を互いに素な二つの条件に分離している．\end{proof}
+\begin{cor}[素数ごとの分解]\label{primary} 有限 Abel 群 $A$ は各素数 $p\mid |A|$ に対する $p$-Sylow 部分群の直積である．\end{cor}
+\begin{proof} $|A|=\prod_p p^{a_p}$ と書く．系\ref{orderdiv}から $|A|x=0$ ($x\in A$) である．互いに素な $p^{a_p}$ と残りの素数冪の積に命題\ref{coprimepart}を適用し，残りの因子にも同じ操作を繰り返せば $A=\bigoplus_p A[p^{a_p}]$ を得る．
+各因子 $B=A[p^{a_p}]$ の位数が $p$ の冪であることを示す．もし別の素数 $q$ が $|B|$ を割るなら，Cauchy の定理により位数 $q$ の元 $b$ が $B$ に存在する．しかし $p^{a_p}b=0$ なので位数 $q$ は $p^{a_p}$ を割ることになり，矛盾である．従って $|B|$ は $p$ の冪である．直積の位数を比較すれば，その冪の指数は素因数分解の一意性により $a_p$ となる．よって各因子は対応する Sylow 部分群である．\end{proof}
+\begin{thm}[有限 Abel $p$ 群の巡回分解]\label{abelianp} 有限 Abel $p$ 群は位数が $p$ の正の冪である巡回群の有限直積と同型である．\end{thm}
+\begin{proof} $|A|$ に関する帰納法を用いる．$A=\{0\}$ は空の直積である．非自明な $A$ の元の位数はすべて $p$ の冪なので，最大位数を $p^e$ とし，位数 $p^e$ の元 $a$ を選べる．全ての元の位数は $p^e$ を割るから $p^eA=0$ である．目標は $\langle a\rangle$ を一つの直積因子として取り出すことである．そのために $C=\mathbb Z/p^e\mathbb Z$ とおき，$B_0=\langle a\rangle$ 上の同型 $f_0:B_0\to C$，$f_0(a)=1$ を $A$ 全体まで延長する．
+いま $B_0\subset B\le A$ 上に延長 $f:B\to C$ が定まっているとし，$B\ne A$ なら $x\notin B$ をとる．$A$ は Abel 群なので $A/B$ が定まり，$x+B$ は非零で $p^e(x+B)=B$ である．従ってその位数を $p^k$ とすれば $1\le k\le e$，$p^kx\in B$ となる．
+$f$ を $B+\langle x\rangle$ に延長するには $x$ の像 $y\in C$ を定める必要があり，$p^kx\in B$ であるから $p^ky=f(p^kx)$ でなければならない．この方程式が解けることを示す．
+\[
+p^{e-k}f(p^kx)=f(p^ex)=f(0)=0.
+\]
+$C$ の元 $u$ が $p^{e-k}u=0$ を満たすとは，整数代表 $t$ について $p^e\mid p^{e-k}t$，すなわち $p^k\mid t$ ということである．従って $f(p^kx)=p^ky$ となる $y\in C$ を選べる．
+そこで
+\[
+f'(b+tx)=f(b)+ty\qquad(b\in B,\ t\in\mathbb Z)
+\]
+と定める．二つの表示 $b+tx=b'+t'x$ があれば $(t-t')x=b'-b\in B$ である．商群における $x+B$ の位数の定義により $t-t'=lp^k$ となる整数 $l$ が存在する．従って
+\[
+f(b')-f(b)=f((t-t')x)=l f(p^kx)=lp^ky=(t-t')y,
+\]
+すなわち $f(b)+ty=f(b')+t'y$ となる．よって $f'$ は表示によらず定まり，加法を保ち，$t=0$ とすれば $f$ の延長であることが分かる．
+$B+\langle x\rangle$ は $B$ を真に含むため，有限性によりこの延長操作を繰り返せば $A$ 上の準同型 $f$ が得られる．その $B_0$ への制限は初めの同型 $f_0$ のままである．任意の $x\in A$ について $f(x)=f(b)$ となる $b\in B_0$ が一意に存在し，$x-b\in\ker f$．従って $A=B_0+\ker f$．$B_0\cap\ker f=\{0\}$ は $f_0$ の単射性による．内部直積定理から $A\simeq B_0\times\ker f$ である．
+$B_0$ は非自明なので $|\ker f|<|A|$．$\ker f$ も有限 Abel $p$ 群であり帰納法を適用できる．これを $B_0\simeq\mathbb Z/p^e\mathbb Z$ と合わせて所望の分解を得る．\end{proof}
+\begin{thm}[巡回分解の一意性]\label{abelianunique} 有限 Abel $p$ 群の分解 $A\simeq\prod_{i=1}^r\mathbb Z/p^{e_i}\mathbb Z$ ($e_i\ge1$) に現れる指数の多重集合は $A$ により一意に定まる．\end{thm}
+\begin{proof} 各 $k\ge0$ について $A[p^k]=\{x:p^kx=0\}$ は群の同型によって対応する部分群である．従ってその位数は群の同型型のみから定まる．$|A[p^k]|=p^{b_k}$ と書く．
+一つの因子 $\mathbb Z/p^{e_i}\mathbb Z$ において $p^kx=0$ である条件は，整数代表 $t$ に対して $p^{e_i}\mid p^kt$ という条件である．$k\ge e_i$ なら全ての $p^{e_i}$ 個の元がこれを満たし，$k<e_i$ なら $p^{e_i-k}$ の倍数の合同類だけなので $p^k$ 個である．よって直積の各成分を独立に数えると
+\[
+|A[p^k]|=\prod_{i=1}^r p^{\min(k,e_i)},\qquad
+b_k=\sum_{i=1}^r\min(k,e_i).
+\]
+$k\ge1$ とすると $\min(k,e_i)-\min(k-1,e_i)$ は $e_i\ge k$ のとき $1$，それ以外のとき $0$ である．従って $b_k-b_{k-1}$ は $e_i\ge k$ となる因子数を表す．特に指数がちょうど $k$ である因子の個数は
+\[
+(b_k-b_{k-1})-(b_{k+1}-b_k)=2b_k-b_{k-1}-b_{k+1}.
+\]
+右辺は群から定まるから，各指数の重複度が一意に定まり，順序を除く分解の一意性が従う．\end{proof}
+\begin{cor}[有限 Abel 群の基本定理]\label{abelianclass} 任意の有限 Abel 群は素数冪位数の巡回群の有限直積と同型であり，その素数冪の多重集合は一意である．\end{cor}
+\begin{proof} 系\ref{primary}と定理\ref{abelianp}，定理\ref{abelianunique}を組み合わせる．各 $p$ 成分は $A[p^{a_p}]$ として群から一意に定まる．\end{proof}
+\begin{worked}[位数72の Abel 群]\label{abelian72} 位数 $72$ の Abel 群を同型を除いて分類せよ．\end{worked}
+\begin{sol} $72=2^3 3^2$ より，系\ref{primary}に従い位数 $8$ と位数 $9$ の Abel 群をそれぞれ分類すればよい．$C_n=\mathbb Z/n\mathbb Z$ と書く．定理\ref{abelianp}による $2$ 成分の指数の和は $3$ なので，$3$，$2+1$，$1+1+1$ の三通りがある．同様に $3$ 成分の指数の和は $2$ なので $2$，$1+1$ の二通りである．従って六つの候補は
+\[
+\begin{array}{ll}
+C_8\times C_9,&C_8\times C_3^2,\\
+C_4\times C_2\times C_9,&C_4\times C_2\times C_3^2,\\
+C_2^3\times C_9,&C_2^3\times C_3^2.
+\end{array}
+\]
+定理\ref{abelianunique}より素数成分の指数の多重集合が異なるものは同型でない．従って重複はなく，ちょうど六通りである．\end{sol}
+\begin{problem}[指数と巡回群]\label{q13} 有限 Abel 群が巡回群となる必要十分条件を，各素数成分の巡回分解を用いて記述せよ．\end{problem}
+
+\lec{交換子群と可解群}
+非可換群から可換群を得るためには，二元の積の順序を変える際に生じる差を消す必要がある．交換子群はこの差を集めた部分群である．交換子群を繰り返しとることで，可換群を段階的に積み重ねて得られる群を特徴づける．
+
+\begin{df}[交換子と交換子群]\label{commutator} $[a,b]=aba^{-1}b^{-1}$ とし，すべての交換子が生成する部分群を $G'=[G,G]$ という．\end{df}
+\begin{thm}[Abel 化]\label{abelianization} $G'\trianglelefteq G$ で $G/G'$ は Abel 群である．$N\trianglelefteq G$ に対し $G/N$ が Abel 群であることと $G'\subset N$ は同値である．Abel 群への任意の準同型は $G/G'$ を経由して一意に分解する．\end{thm}
+\begin{proof} 任意の $g,a,b\in G$ について
+\[
+g[a,b]g^{-1}=[gag^{-1},gbg^{-1}]
+\]
+であるから，共役は交換子全体をそれ自身に送り，その生成部分群 $G'$ を不変に保つ（命題\ref{words}）．従って $G'\trianglelefteq G$．
+一般に $N\trianglelefteq G$ のとき，商における $aN,bN$ の交換子は $[a,b]N$ である．二元が交換することと交換子が単位元であることは同値だから，商群が Abel 群である条件はすべての $[a,b]$ が $N$ に属することである．これは $G'\subset N$ と同値である．特に $N=G'$ とすれば $G/G'$ は Abel 群である．
+Abel 群への準同型 $f$ については $f([a,b])=[f(a),f(b)]=1$ なので $\ker f$ がすべての交換子を含み，従って $G'\subset\ker f$ である．定理\ref{quotuniv}により $G/G'$ を経由する準同型が一意に定まる．\end{proof}
+\begin{df}[導来列と可解群]\label{solvable} $G^{(0)}=G$，$G^{(i+1)}=(G^{(i)})'$ と定める．ある有限の $r$ で $G^{(r)}=\{1\}$ となる群を可解群という．\end{df}
+\begin{pr}[可解性と部分群・商・拡大]\label{solvprops} 可解群の部分群と準同型像は可解である．$N\trianglelefteq G$ について $N$ と $G/N$ が可解なら $G$ も可解である．\end{pr}
+\begin{proof} $H\le G$ なら $H$ の交換子はすべて $G$ の交換子でもあるから $H'\le G'$．同じ議論を導来列の各段に適用すると $H^{(i)}\le G^{(i)}$ が全ての $i$ について成立する．従って $G^{(r)}=\{1\}$ なら $H^{(r)}=\{1\}$ である．
+準同型 $f:G\to K$ については $f([a,b])=[f(a),f(b)]$ である．$f(G')$ の生成元はこの形の交換子であり，逆に $f(G)$ における全ての交換子もこの形である（命題\ref{words}）．従って $f(G')=f(G)'$ であり，帰納的に $f(G^{(i)})=f(G)^{(i)}$．可解性が像に移ることが分かる．
+次に $q:G\to G/N$ を商写像とし，$(G/N)^{(r)}=\{N\}$ とする．いま示した像と導来列の関係から $q(G^{(r)})=\{N\}$ だから $G^{(r)}\subset\ker q=N$ となる．$N^{(s)}=\{1\}$ と仮定すれば部分群に関する議論を $G^{(r)}\le N$ に適用して
+\[
+G^{(r+s)}=(G^{(r)})^{(s)}\le N^{(s)}=\{1\}.
+\]
+従って $G$ は可解である．\end{proof}
+\begin{cor}[有限 $p$ 群の可解性]\label{psolvable} 有限 $p$ 群は可解である．\end{cor}
+\begin{proof} 位数による帰納法を用いる．自明群は可解である．非自明な有限 $p$ 群 $P$ について，系\ref{pcenter}により中心 $Z(P)$ は非自明である．中心は Abel 群だから交換子群は自明で，可解である．$P/Z(P)$ は定理\ref{lagrange}により位数 $|P|/|Z(P)|$ の $p$ 群であり，中心が非自明なのでその位数は $|P|$ より小さい．帰納法によりこの商群も可解である．従って命題\ref{solvprops}の拡大に関する主張を適用でき，$P$ は可解となる．\end{proof}
+\begin{worked}[対称群の導来列]\label{s3solv} $S_3$ の導来列を求めよ．\end{worked}
+\begin{sol} 符号準同型は Abel 群 $\{1,-1\}$ への準同型なので，定理\ref{abelianization}により $S_3'\subset A_3$．一方
+\[
+[(12),(23)]=(12)(23)(12)(23)=((12)(23))^2
+\]
+は非自明な三巡回置換である．$A_3$ は位数 $3$ なのでその非単位元が全体を生成する（系\ref{orderdiv}）．従って $A_3\subset S_3'$ も成り立ち，$S_3'=A_3$ である．$A_3$ は巡回群で Abel 群だからその交換子群は自明．以上より導来列は $S_3\supset A_3\supset\{1\}$ となる．\end{sol}
+\begin{problem}[Abel 群への準同型]\label{q14} $D_{2n}$ の交換子群と Abel 化を求めよ．\end{problem}
+
+\lec{有限群の構造と単純群}
+有限群の構造を正規部分群と商群によって調べるとき，それ以上非自明な正規部分群に分けられない群が重要になる．最後に素数位数の Abel 単純群と対照的な例として $A_5$ を扱う．その単純性は，これまでに導いた共役類の計数と Lagrange の定理だけを用いて示す．
+
+\begin{df}[単純群]\label{simple} 自明群でなく，正規部分群が $\{1\}$ と自身に限られる群を単純群という．\end{df}
+\begin{pr}[有限単純 Abel 群]\label{simpleabelian} 有限 Abel 群が単純であることと素数位数の巡回群であることは同値である．\end{pr}
+\begin{proof} 非自明な有限 Abel 単純群 $G$ をとる．Abel 群ではすべての部分群が正規である．非単位元 $a$ に対する $\langle a\rangle$ は非自明な部分群なので，単純性から $G=\langle a\rangle$，すなわち巡回群である．もし $|G|$ が合成数なら真の約数 $d$ ($1<d<|G|$) に対して定理\ref{cycsub}が非自明な真部分群を与えるので矛盾する．従って $|G|$ は素数である．逆に素数位数の巡回群の部分群の位数は Lagrange の定理により $1$ または $|G|$ に限られるので単純である．\end{proof}
+\begin{thm}[位数 $p^2$ の群]\label{p2} 素数 $p$ に対し位数 $p^2$ の群は Abel 群で，$\mathbb Z/p^2\mathbb Z$ または $(\mathbb Z/p\mathbb Z)^2$ と同型である．\end{thm}
+\begin{proof} 系\ref{pcenter}により $p\mid |Z(G)|$ であり，Lagrange の定理から $|Z(G)|\mid p^2$ だから $|Z(G)|$ は $p$ または $p^2$ である．もし $|Z(G)|=p$ なら $|G/Z(G)|=p$ となり，系\ref{orderdiv}により $G/Z(G)$ は巡回群である．命題\ref{centralquot}から $G$ は Abel 群となるが，このとき $Z(G)=G$ となって $|Z(G)|=p$ に反する．従って $|Z(G)|=p^2$ であり，$Z(G)=G$，すなわち $G$ は Abel 群である．
+有限 Abel 群の基本定理（系\ref{abelianclass}）により $G$ は素数 $p$ の冪位数の巡回群の直積となる．位数が $p^2$ なので指数の和は $2$ であり，$2$ または $1+1$ の二通りしかない．よって主張の二つの群を得る．\end{proof}
+\begin{thm}[$A_5$ の単純性]\label{a5} 交代群 $A_5$ は非可換単純群である．\end{thm}
+\begin{proof} 命題\ref{alternating}により $|A_5|=5!/2=60$ である．長さ $r$ の巡回置換は $r-1$ 個の互換の積だから符号は $(-1)^{r-1}$ である（命題\ref{transpositions}）．互いに素な巡回置換への分解の可能性を調べると，偶置換の巡回型は恒等置換，三巡回置換，二互換の積，五巡回置換の四種に限られる．
+三巡回置換は台の三点の選び方 $\binom53=10$ 通りとその三点上の巡回順序二通りから $20$ 元．二互換の積は固定点の選び方五通りと残り四点の二組への分け方三通りから $15$ 元．五巡回置換は一つの始点を固定して残りの四点の並び方を数えると $4!=24$ 元である．従って $1+20+15+24=60$ となる．
+次にそれぞれの巡回型の元 $x$ に対して $C_{A_5}(x)$ の位数を求める．命題\ref{cycconj}の共役の公式より，$x$ と交換する置換は $x$ の巡回分解を保たなければならない．
+\begin{enumerate}
+\item $x=(123)$ の場合．三点の集合 $\{1,2,3\}$ と固定点集合 $\{4,5\}$ をそれぞれ保つ．三点上では $1$ の像を選ぶと $x$ と交換する条件により $2=x(1)$，$3=x^2(1)$ の像も決まり，$x$ の三つの冪に限る．残り二点上の置換は任意なので $|C_{S_5}(x)|=3\cdot2=6$．この中心化群には奇置換 $(45)$ が含まれる．
+\item $x=(12)(34)$ の場合．固定点 $5$ を固定し，二つの二点集合 $\{1,2\}$，$\{3,4\}$ を保つか交換する．それぞれの二点集合内で一つの点の像を選ぶと，他方の像は交換条件から決まる．従って $2\cdot2\cdot2=8$ 通りであり，いずれも交換条件を満たす．中心化群は奇置換 $(12)$ を含む．
+\item $x$ が五巡回置換の場合．一点 $a$ の像を選ぶと $x^j(a)$ の像は $x^j$ をその像に作用させたものに限られる．全ての点がこの形なので，交換する置換は $x$ の五つの冪だけである．これらは全て偶置換である．
+\end{enumerate}
+最初の二場合では符号の中心化群への制限が全射で，核が $C_{S_5}(x)\cap A_5=C_{A_5}(x)$ となる．第一準同型定理と Lagrange の定理からその位数はそれぞれ $6/2=3$，$8/2=4$ である．第三の場合には $|C_{A_5}(x)|=5$ である．
+軌道・固定部分群定理（定理\ref{orbitstab}）から各共役類の位数は三巡回置換で $60/3=20$，二互換の積で $60/4=15$，五巡回置換で $60/5=12$．従って前二種はそれぞれ一つの共役類をなし，五巡回置換は二つの共役類に分かれる．類等式は
+\[
+60=1+20+15+12+12.
+\]
+正規部分群 $N$ は各元の全共役類を含むから共役類の和集合であり，単位元の共役類を必ず含む．非自明な真の $N$ があれば $|N|$ は $1$ に $20,15,12,12$ の空でない真の部分集合の和を加えた値である．可能な値は $13,16,21,25,28,33,36,40,45,48$ であり，どれも $60$ を割らない．Lagrange の定理に矛盾するため $A_5$ は単純である．また一点でない共役類をもつので非可換である．\end{proof}
+\begin{cor}[非可解群の存在]\label{nonsolvable} $A_5$ は可解でない．従って $n\ge5$ の $S_n$ と $A_n$ は可解でない．\end{cor}
+\begin{proof} $A_5$ は非可換であるから，交換しない二元の交換子は単位元でなく $A_5'$ は非自明である．定理\ref{abelianization}により交換子群は正規であり，単純性（定理\ref{a5}）から $A_5'=A_5$ となる．従って導来列のすべての項が $A_5$ そのものであり，自明群に到達しない．
+$n\ge5$ なら最初の五点に $A_5$ を作用させ，残りの点を固定することで $A_5$ は $S_n$ の部分群として実現される．この拡張は偶置換であることを保つため $A_n$ の部分群でもある．もし $S_n$ または $A_n$ が可解なら命題\ref{solvprops}からその部分群 $A_5$ も可解となり矛盾する．\end{proof}
+\begin{problem}[単純群と Sylow 部分群]\label{q15} 位数 $30$ の群は単純でないことを示せ．ヒント：Sylow 部分群の個数と位数 $3,5$ の元の個数を比較せよ．\end{problem}
+
+\begin{thebibliography}{9}
+\bibitem{lang} Serge Lang, \textit{Undergraduate Algebra}, 3rd ed., Springer, 2005, Chapters I--II (especially Chapter II, \S\S1,3--9).
+\end{thebibliography}
+\end{document}
