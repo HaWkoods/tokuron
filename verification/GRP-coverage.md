@@ -2,8 +2,8 @@
 
 - 原稿 blob: `4d03664b0a2353e86e99dfd0d84c8af1e418d7ad`
 - 知識台帳 blob: `54438c15ede377ad83f4093e29489e79767e2cfd`
-- Lean blob: `70f164154ef0da2cded0321b5d1b142cd77497ec`
-- Lean原稿コミット: `cf3ecd160d512e79df2a6b6bf77c52329bfe03e3`
+- Lean blob: `e29986b416240883548ab1313bae2d45455ab05a`
+- Lean原稿コミット: `0cf080ace15bd5a441278ae53b062f38a9d37be4`
 - 全15回、形式化対象81項目（未解答の問15項目を除く）。
 - 全項目を対応表に載せたが、未完了項目がある。候補コードは未実行、検証成功を意味しない。
 - 原稿は変更していない。公開PDFは未作成。
@@ -167,4 +167,10 @@
 
 008: Lean 4.37.0-rc2、Mathlib `0c200c9b54fe785fbaeea52be8f47c60245788bc`、ファイルSHA256 `A003F7F279429B6D66057204211DABD053D55BA885AFE18CDEFB2D88C6F0BF38`。終了コード1、エラー5件、監査278件、sorryAx依存9件、標準公理のみまたは公理なし269件。修正対象は S3 の交換子群（3乗が1という計算可能な述語に変換）、位数p²の群の分類（有限次元基底の型明示）、因子の直積同型（添字全射性で依存型の輸送を除去）、置換行列（逆置換の表現）、部分群の共役作用（準同型への明示的変換）。宣言278件・原稿・知識台帳を保持。009は未実行。
 
-009 コミット `cf3ecd160d512e79df2a6b6bf77c52329bfe03e3`、blob `70f164154ef0da2cded0321b5d1b142cd77497ec`。
+009 コミット `cf3ecd160d512e79df2a6b6bf77c52329bfe03e3`、blob `e29986b416240883548ab1313bae2d45455ab05a`。
+
+## 009 実行結果・010 修正
+
+009: Lean 4.37.0-rc2、Mathlib `0c200c9b54fe785fbaeea52be8f47c60245788bc`、SHA256 `34BC0039AEC406BB6C54F02960904B40DC1F51A00BCB2A764705DB55C84D5562`。終了コード1、エラー2件、監査278件、sorryAx依存4件（s3_derived_group, s3_second_derived_group, s3_derived_series_start, prime_square_group_classification）、標準公理のみまたは公理なし274件。010では orderOf の等式を逆向きrwで使用せず順方向のsimpで指数だけ書き換え、位数p²の群の分類では既に得ているFiniteDimensionalを再利用しModule.Freeの型を明示した。原稿・台帳・278宣言の主張は変更していない。010は未実行。
+
+010 コミット `0cf080ace15bd5a441278ae53b062f38a9d37be4`、blob `e29986b416240883548ab1313bae2d45455ab05a`。
