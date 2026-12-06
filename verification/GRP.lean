@@ -1,9 +1,9 @@
 import Mathlib
 
-/- GRP verification candidate 010.
+/- GRP verification candidate 011.
 Source manuscript blob: 4d03664b0a2353e86e99dfd0d84c8af1e418d7ad
 Knowledge registry blob: 54438c15ede377ad83f4093e29489e79767e2cfd
-Revision after the 009 run (2 errors, 4 sorryAx dependencies, exit code 1); not verified. No Lean executable was available in the authoring environment.
+Revision after the 010 run (1 error, 1 sorryAx dependency, exit code 1); not verified. No Lean executable was available in the authoring environment.
 Mathlib alternative proofs are allowed. Coverage is described in GRP-coverage.md.
 -/
 set_option maxErrors 300
@@ -1200,7 +1200,8 @@ theorem prime_square_group_classification [Finite G] (p : ℕ) [Fact p.Prime]
     rw [hcard] at hdim
     have hn : Module.finrank (ZMod p) (Additive G) = 2 :=
       Nat.pow_right_injective (Fact.out : p.Prime).one_lt hdim
-    letI : Module.Free (ZMod p) (Additive G) := inferInstance
+    letI : Module.Free (ZMod p) (Additive G) :=
+      Module.Free.of_divisionRing (ZMod p) (Additive G)
     let b : Module.Basis (Fin 2) (ZMod p) (Additive G) :=
       Module.finBasisOfFinrankEq (ZMod p) (Additive G) hn
     exact ⟨b.equivFun.toAddEquiv.trans (two_coordinate_add_equiv (ZMod p))⟩
@@ -2366,6 +2367,6 @@ noncomputable def primary_decomposition_chosen (A : Type*) [CommGroup A] [Finite
 #print axioms unique_dependent_group_product
 #print axioms chosen_sylow
 #print axioms primary_decomposition_chosen
-#eval IO.println "END GRP Verification 010"
+#eval IO.println "END GRP Verification 011"
 end
 end Tokuron.GRP
