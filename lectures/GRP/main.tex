@@ -20,7 +20,7 @@
 {\large 群作用と有限群の構造}\par\vspace{3mm}
 学部2年次前期\qquad 全15回
 \end{center}
-\noindent\textbf{前提知識}\quad 集合と論理，線形代数学 I・II．整数の初等的な除法，素因数分解，最大公約数とBézoutの等式は高校数学の範囲の事実として用いる．環論・加群論・圏論は仮定しない．
+\noindent\textbf{前提知識}\quad 集合と論理，線形代数学 I・II．整数の初等的な除法，素因数分解と最大公約数の基本性質は高校数学の範囲の事実として用いる．Bézout の等式は第3回で導く．環論・加群論・圏論は仮定しない．
 
 \noindent\textbf{到達目標}\quad 群と準同型，商群を理解し，群作用による計数を通じてSylowの定理を導く．有限Abel群の構造定理と非可換単純群の例までを証明し，後続のGalois理論・表現論等に備える．
 
@@ -32,8 +32,8 @@
 \begin{proof} 単位元 $e,e'$ に対し $e=ee'=e'$．$b,c$ が $a$ の逆元なら $b=b(ac)=(ba)c=c$．積の逆元の式は両側から掛けて確かめる．消去律は $a^{-1}$ を適切な側から掛ければよい．\end{proof}
 \begin{pr}[整数冪]\label{powers} $a^0=1$，$a^{n+1}=a^na$ ($n\ge0$)，$a^{-n}=(a^n)^{-1}$ ($n>0$) と定めると，$a^ma^n=a^{m+n}$，$(a^m)^n=a^{mn}$ ($m,n\in\mathbb Z$) が成り立つ．\end{pr}
 \begin{proof} 非負整数の場合は帰納法（集合と論理 公理2.7）による．$a$ と $a^{-1}$ は交換するため，負の冪を含む積は相反する因子を消去して非負の場合に帰着する．第二式は第一式を繰り返し，負の $n$ では逆元をとる．\end{proof}
-\begin{pr}[置換群と一般線形群]\label{basicexamples} 集合 $X$ の全単射全体 $\operatorname{Sym}(X)$ は合成について群である．体 $K$ 上の可逆 $n$ 次正方行列全体 $\operatorname{GL}_n(K)$ は行列積について群である．また線形空間 $V$ の線形自己同型全体 $\operatorname{GL}(V)$ は合成について群である．\end{pr}
-\begin{proof} 写像の合成と逆写像の性質（集合と論理 定義7.1，定理7.4）から第一の主張を得る．行列演算の法則と逆行列の積公式（線形代数学 I 定理2.4，命題2.8）から第二を得る．線形写像の合成と逆の線形性（線形代数学 I 命題9.6，命題9.8）から第三を得る．\end{proof}
+\begin{pr}[加法群・乗法群・置換群・一般線形群]\label{basicexamples} 整数全体 $\mathbb Z$ と線形空間 $V$ は加法について Abel 群，体 $K$ の非零元全体 $K^\times=K\setminus\{0\}$ は乗法について Abel 群である．集合 $X$ の全単射全体 $\operatorname{Sym}(X)$ は合成について群である．体 $K$ 上の可逆 $n$ 次正方行列全体 $\operatorname{GL}_n(K)$ は行列積について群である．また線形空間 $V$ の線形自己同型全体 $\operatorname{GL}(V)$ は合成について群である．\end{pr}
+\begin{proof} 加法群と乗法群の公理は整数の演算，線形空間の定義および体の定義（線形代数学 I 定義1.1，定義5.1）から従う．写像の合成と逆写像の性質（集合と論理 定義7.1，定理7.4）から置換群を得る．行列演算の法則と逆行列の積公式（線形代数学 I 定理2.4，命題2.8）から一般線形群を得る．線形写像の合成と逆の線形性（線形代数学 I 命題9.6，命題9.8）から $\operatorname{GL}(V)$ についての主張を得る．\end{proof}
 \begin{worked}[非可換群の例]\label{noncomm} $\operatorname{GL}_2(\mathbb R)$ が Abel 群でないことを示せ．\end{worked}
 \begin{sol} $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$，$B=\begin{pmatrix}1&0\\1&1\end{pmatrix}$ とおく．両者の行列式は $1$ であるが，$AB$ と $BA$ の左上成分はそれぞれ $2,1$ である．\end{sol}
 \begin{problem}[逆元をとる写像]\label{q1} 写像 $a\mapsto a^{-1}$ が積を保つことと $G$ が Abel 群であることが同値であることを示せ．\end{problem}
@@ -52,8 +52,8 @@
 
 \lec{巡回群と元の位数}
 \begin{df}[巡回群・元の位数]\label{cyclic} 一元 $a$ で生成される群を巡回群という．$\langle a\rangle=\{a^n:n\in\mathbb Z\}$ である．$a^n=1$ となる正整数があればその最小値を $\operatorname{ord}(a)$ とし，なければ位数は無限とする．\end{df}
-\begin{pr}[整数の部分群]\label{zsub} 加法群 $\mathbb Z$ の部分群は一意の非負整数 $d$ により $d\mathbb Z$ と書ける．\end{pr}
-\begin{proof} 零部分群では $d=0$．それ以外では最小の正元 $d$ をとる．任意の $m$ を $m=qd+r$，$0\le r<d$ と除法で表すと $r=m-qd$ も部分群に属するため $r=0$．逆の包含と一意性は明らか．\end{proof}
+\begin{pr}[整数の部分群と Bézout の等式]\label{zsub} 加法群 $\mathbb Z$ の部分群は一意の非負整数 $d$ により $d\mathbb Z$ と書ける．特に整数 $m,n$ がともに零でなければ，ある整数 $u,v$ に対して $\gcd(m,n)=um+vn$ である．ここで「ともに零でない」とは $(m,n)\ne(0,0)$ の意味である．\end{pr}
+\begin{proof} 零部分群では $d=0$．それ以外では最小の正元 $d$ をとる．任意の元 $t$ を $t=qd+r$，$0\le r<d$ と除法で表すと $r=t-qd$ も部分群に属するため $r=0$．逆の包含と一意性は明らか．$m\mathbb Z+n\mathbb Z$ は非零部分群なので $d\mathbb Z$ ($d>0$) と書ける．$d$ は $m,n$ の公約数であり，任意の公約数は $d=um+vn$ を割るので $d=\gcd(m,n)$ となる．\end{proof}
 \begin{thm}[冪の一致条件]\label{powereq} $a$ の位数が有限 $d$ なら $a^m=a^n$ と $d\mid(m-n)$ は同値であり，$|\langle a\rangle|=d$．位数が無限なら整数冪はすべて相異なる．\end{thm}
 \begin{proof} $\{k\in\mathbb Z:a^k=1\}$ は命題\ref{powers}と定理\ref{subcriterion}により部分群である．命題\ref{zsub}から有限位数の場合は $d\mathbb Z$，無限の場合は $\{0\}$．$a^m=a^n$ と $a^{m-n}=1$ は同値である．有限の場合 $1,a,\ldots,a^{d-1}$ が相異なりすべての冪を尽くす．\end{proof}
 \begin{thm}[巡回群の部分群]\label{cycsub} 巡回群の任意の部分群は巡回群である．位数 $n$ の巡回群には各正の約数 $d\mid n$ に対し位数 $d$ の部分群がただ一つ存在する．\end{thm}
@@ -72,7 +72,7 @@
 \begin{proof} $\langle a\rangle$ は有限部分群であり定理\ref{powereq}，定理\ref{lagrange}を用いる．素数位数の場合，非単位元の位数は $1$ でないので群の位数に等しい．\end{proof}
 \begin{pr}[指数の乗法性]\label{indexmult} 有限群の部分群 $K\le H\le G$ に対し $[G:K]=[G:H][H:K]$．\end{pr}
 \begin{proof} 定理\ref{lagrange}を三つの包含に適用し，位数の比を計算する．\end{proof}
-\begin{problem}[Lagrange の逆]\label{q4} $S_3$ の部分群の位数として可能な値を予想し，後の置換群の記述を用いて確かめよ．\end{problem}
+\begin{problem}[位数の制約]\label{q4} 位数 $18$ の群の元について，Lagrange の定理から排除できる位数を述べよ．また位数 $9$ の部分群の指数を求めよ．\end{problem}
 
 \lec{正規部分群と商群}
 \begin{df}[正規部分群]\label{normal} $N\le G$ が任意の $g\in G$ に対して $gNg^{-1}=N$ を満たすとき正規部分群といい，$N\trianglelefteq G$ と書く．\end{df}
