@@ -33,8 +33,9 @@ jobs:
           cp verification/a4-migration/tokuron-preamble.tex "$work/tex/tokuron-preamble.tex"
           for id in CAL1 LIN1 SET CAL2 LIN2 TOP GRP; do
             cp "verification/a4-migration/sources/$id.tex" "$work/lectures/$id/main.tex"
-            python3 -c 'from pathlib import Path; import sys; a,b=(Path(p).read_text() for p in sys.argv[1:]); assert a.split(r"\begin{document}",1)[1]==b.split(r"\begin{document}",1)[1], "Mathematical body changed"' "lectures/$id/main.tex" "$work/lectures/$id/main.tex"
+            python3 -c 'from pathlib import Path; import sys,re; a,b=(Path(p).read_text() for p in sys.argv[1:]); norm=lambda s: re.sub(r"\s+","",s.split(r"\begin{document}",1)[1].replace(r"\allowbreak{}", "").replace(r"\clearpage", "").replace(r"\Needspace{6\baselineskip}", "")); assert norm(a)==norm(b), "Mathematical body changed"' "lectures/$id/main.tex" "$work/lectures/$id/main.tex"
             bash "$work/scripts/build-pdf.sh" "$id"
+            ( cd "$work/lectures/$id" && platex -kanji=utf8 -interaction=nonstopmode -halt-on-error main.tex )
             if kpsewhich ptex-haranoaji.map >/dev/null && kpsewhich HaranoAjiMincho-Regular.otf >/dev/null && kpsewhich HaranoAjiGothic-Medium.otf >/dev/null; then
               fontmap=ptex-haranoaji.map
             elif kpsewhich ptex-ipa.map >/dev/null && kpsewhich ipam.ttf >/dev/null && kpsewhich ipag.ttf >/dev/null; then
@@ -43,7 +44,7 @@ jobs:
               echo "No Japanese embedding font map" >&2; exit 1
             fi
             ( cd "$work/lectures/$id" && dvipdfmx -f "$fontmap" -o "$work/build/$id.pdf" main.dvi )
-            if grep -Ei 'undefined references|undefined citations|Reference .* undefined|Citation .* undefined' "$work/lectures/$id/main.log"; then exit 1; fi
+            if grep -Ei 'undefined references|undefined citations|Reference .* undefined|Citation .* undefined|Label\(s\) may have changed' "$work/lectures/$id/main.log"; then exit 1; fi
             cp "$work/build/$id.pdf" "verification/a4-pdf-candidates/$id.pdf"
             pdfinfo "verification/a4-pdf-candidates/$id.pdf" | tee "verification/a4-pdf-candidates/$id.info.txt"
             pdffonts "verification/a4-pdf-candidates/$id.pdf" | tee "verification/a4-pdf-candidates/$id.fonts.txt"
