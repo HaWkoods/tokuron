@@ -50,15 +50,15 @@
 
 ## 公開レジュメ
 
-全7科目のA4組版を実施。集合と論理・線形代数学Ⅱ・位相空間論・群論は数学本文不変の正式な組版改訂版に差し替えた。微分積分学Ⅰ・Ⅱおよび線形代数学Ⅰは現行原稿と旧知識台帳の内容差が残るため、A4組版確認版を先行公開し、旧正式版を保持する。[組版検査・移行記録](verification/a4-layout-review-2026-12-07.md)。分量・内容の増補は未完了。
+全7科目のA4組版を実施。集合と論理・線形代数学Ⅱ・位相空間論・群論は数学本文不変の正式な組版改訂版に差し替えた。微分積分学Ⅰ・Ⅱおよび線形代数学Ⅰは現行原稿と旧知識台帳の内容差が残るため、A4組版確認版を先行公開し、旧正式版を保持する。[組版検査・移行記録](verification/a4-layout-review-2026-12-07.md)。分量・内容の増補は未完了。全7科目の行間・定理前後・独立数式の余白を圧縮した組版改訂版（計125頁）を公開した。[行間・ページ数の検査記録](verification/compact-layout-review-2026-12-07.md)。
 
-- [微分積分学Ⅰ（A4組版確認版・22ページ・全15回）](docs/pdf-a4/CAL1.pdf) — [旧正式A5版・31ページ](docs/pdf/CAL1.pdf) — 原稿・台帳照合中
-- [線形代数学Ⅰ（A4組版確認版・24ページ・全15回）](docs/pdf-a4/LIN1.pdf) — [旧正式A5版・36ページ](docs/pdf/LIN1.pdf) — 原稿・台帳照合中
-- [集合と論理（全15回、A4・20ページ）](docs/pdf/SET.pdf) — [pLaTeX正本](lectures/SET/main.tex)
-- [微分積分学Ⅱ（A4組版確認版・25ページ・全15回）](docs/pdf-a4/CAL2.pdf) — [旧正式A5版・37ページ](docs/pdf/CAL2.pdf) — 原稿・台帳照合中
-- [線形代数学Ⅱ（全15回、A4・19ページ）](docs/pdf/LIN2.pdf) — [pLaTeX正本](lectures/LIN2/main.tex)
-- [位相空間論（全15回、A4・18ページ）](docs/pdf/TOP.pdf) — [pLaTeX正本](lectures/TOP/main.tex)
-- [群論（全15回、A4・13ページ）](docs/pdf/GRP.pdf) — [pLaTeX正本](lectures/GRP/main.tex)
+- [微分積分学Ⅰ（A4組版確認版・19ページ・全15回）](docs/pdf-a4/CAL1.pdf) — [旧正式A5版・31ページ](docs/pdf/CAL1.pdf) — 原稿・台帳照合中
+- [線形代数学Ⅰ（A4組版確認版・21ページ・全15回）](docs/pdf-a4/LIN1.pdf) — [旧正式A5版・36ページ](docs/pdf/LIN1.pdf) — 原稿・台帳照合中
+- [集合と論理（全15回、A4・19ページ）](docs/pdf/SET.pdf) — [pLaTeX正本](lectures/SET/main.tex)
+- [微分積分学Ⅱ（A4組版確認版・22ページ・全15回）](docs/pdf-a4/CAL2.pdf) — [旧正式A5版・37ページ](docs/pdf/CAL2.pdf) — 原稿・台帳照合中
+- [線形代数学Ⅱ（全15回、A4・17ページ）](docs/pdf/LIN2.pdf) — [pLaTeX正本](lectures/LIN2/main.tex)
+- [位相空間論（全15回、A4・16ページ）](docs/pdf/TOP.pdf) — [pLaTeX正本](lectures/TOP/main.tex)
+- [群論（全15回、A4・11ページ）](docs/pdf/GRP.pdf) — [pLaTeX正本](lectures/GRP/main.tex)
 
 微分積分学Ⅰの完成版は単一の main.tex に統合されており、旧 `01.tex` は履歴用で参照しない。
 
