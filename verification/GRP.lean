@@ -1,6 +1,6 @@
 import Mathlib
 
-/- GRP working draft, revision 004.
+/- GRP working draft, revision 005.
 Source manuscript blob: 4d03664b0a2353e86e99dfd0d84c8af1e418d7ad
 Knowledge registry blob: 54438c15ede377ad83f4093e29489e79767e2cfd
 Not a verification submission. No Lean executable was available in the authoring environment.
@@ -133,7 +133,12 @@ theorem cyclic_subgroup_unique [IsCyclic G] [Finite G] (H K : Subgroup G)
     (h : Nat.card H = Nat.card K) : H = K := IsCyclic.subgroup_eq_iff_card_eq.mpr h
 theorem cyclic_subgroup_exists [IsCyclic G] [Finite G] (d : ℕ)
     (hd : d ∣ Nat.card G) : ∃ H : Subgroup G, Nat.card H = d := by
-  exact?
+  obtain ⟨g,hg⟩ := isCyclic_iff_exists_orderOf_eq_natCard.mp (inferInstance : IsCyclic G)
+  have hd0 : d ≠ 0 := (Nat.pos_of_dvd_of_pos hd Nat.card_pos).ne'
+  have hgo : orderOf g ≠ 0 := by rw [hg]; exact Nat.card_pos.ne'
+  have hdiv : d ∣ orderOf g := hg ▸ hd
+  refine ⟨Subgroup.zpowers (g ^ (orderOf g / d)),?_⟩
+  rw [Nat.card_zpowers,orderOf_pow_orderOf_div hgo hdiv]
 
 -- GRP-C-3.5 冪の位数 [candidate]
 theorem order_of_power (a : G) (k : ℕ) (ha : IsOfFinOrder a) :
@@ -213,8 +218,7 @@ theorem normal_conjugation (H : Subgroup G) :
     exact h.conj_mem x hx g
   · intro h
     exact ⟨fun x hx g => h g x hx⟩
-theorem normal_index_two (H : Subgroup G) (h : H.index = 2) : H.Normal := by
-  exact?
+theorem normal_index_two (H : Subgroup G) (h : H.index = 2) : H.Normal := Subgroup.normal_of_index_eq_two h
 
 -- GRP-T-5.3 商群の構成 [candidate]
 def quotient_group (N : Subgroup G) [N.Normal] : Group (G ⧸ N) := inferInstance
@@ -244,8 +248,7 @@ abbrev homImage (f : G →* H) := f.range
 theorem hom_one_inv (f : G →* H) (a : G) :
     f 1 = 1 ∧ f a⁻¹ = (f a)⁻¹ := by simp
 theorem hom_kernel_normal (f : G →* H) : f.ker.Normal := inferInstance
-theorem hom_injective_iff (f : G →* H) : Function.Injective f ↔ f.ker = ⊥ := by
-  exact?
+theorem hom_injective_iff (f : G →* H) : Function.Injective f ↔ f.ker = ⊥ := (MonoidHom.ker_eq_bot_iff f).symm
 theorem inverse_iso_mul (e : G ≃* H) (a b : H) :
     e.symm (a*b) = e.symm a * e.symm b := map_mul e.symm a b
 
@@ -285,7 +288,7 @@ noncomputable def infinite_cyclic_model [IsCyclic G] [Infinite G] :
 noncomputable def quotient_subgroup_correspondence (N : Subgroup G) [N.Normal] :
     Subgroup (G ⧸ N) ≃o Set.Ici N := QuotientGroup.comapMk'OrderIso N
 theorem correspondence_map_comap (f : G →* H) (hf : Function.Surjective f) (L : Subgroup H) :
-    (L.comap f).map f = L := by exact?
+    (L.comap f).map f = L := Subgroup.map_comap_eq_self_of_surjective hf L
 
 -- GRP-T-7.2 第二・第三準同型定理 [candidate]
 -- Supremum/product identification still to be checked.
@@ -436,10 +439,7 @@ theorem orbit_card_index {X : Type*} [MulAction G X] (x : X) :
 -- GRP-W-9.6 剰余類への作用 [candidate]
 def coset_action (A : Subgroup G) : MulAction G (G ⧸ A) := inferInstance
 theorem coset_stabilizer (A : Subgroup G) :
-    MulAction.stabilizer G (QuotientGroup.mk (1 : G) : G ⧸ A) = A := by
-  ext g
-  change (g • (QuotientGroup.mk (1 : G) : G ⧸ A)) = QuotientGroup.mk (1 : G) ↔ g ∈ A
-  exact?
+    MulAction.stabilizer G (QuotientGroup.mk (1 : G) : G ⧸ A) = A := MulAction.stabilizer_quotient A
 
 -- GRP-D-10.1 共役と正規化群 [definition]
 abbrev conjugationAction (G : Type*) [Group G] := ConjAct G
@@ -864,10 +864,9 @@ theorem torsion_prime_power_product {ι : Type*} [Fintype ι]
 -- A finite indexed decomposition determines a multiset of positive
 -- exponents for each prime. Equality of these multisets for every prime
 -- is precisely uniqueness of the prime-power cyclic factors.
-noncomputable def exponentMultiset {ι : Type*} [Fintype ι]
-    (q e : ι → ℕ) (p : ℕ) : Multiset ℕ := by
-  classical
-  exact (Finset.univ.filter (fun i => q i = p)).val.map e
+def exponentMultiset {ι : Type*} [Fintype ι]
+    (q e : ι → ℕ) (p : ℕ) : Multiset ℕ :=
+  (Finset.univ.filter (fun i => q i = p)).val.map e
 
 theorem exponentMultiset_pos {ι : Type*} [Fintype ι]
     (q e : ι → ℕ) (p : ℕ) (he : ∀ i, 0 < e i) :
@@ -1355,6 +1354,409 @@ theorem conjugacy_card_centralizer_index [Finite G] (g : G) :
   simp only [Nat.card_eq_fintype_card]
   exact ConjClasses.card_carrier g
 
+
+-- GRP-P-2.4. A word is a finite list of elements of S or their inverses.
+def SignedLetters (S : Set G) (w : List G) : Prop :=
+  ∀ a ∈ w, a ∈ S ∨ a⁻¹ ∈ S
+
+theorem signed_word_inverse (S : Set G) (w : List G)
+    (hw : SignedLetters S w) :
+    ∃ v : List G, SignedLetters S v ∧ v.prod = w.prod⁻¹ := by
+  induction w with
+  | nil => exact ⟨[],by simp [SignedLetters],by simp⟩
+  | cons a w ih =>
+    have ha := hw a (by simp)
+    have hrest : SignedLetters S w := fun b hb => hw b (by simp [hb])
+    obtain ⟨v,hv,hprod⟩ := ih hrest
+    refine ⟨v ++ [a⁻¹],?_,?_⟩
+    · intro x hx
+      rw [List.mem_append,List.mem_singleton] at hx
+      rcases hx with hx | rfl
+      · exact hv x hx
+      · simpa [inv_inv,or_comm] using ha
+    · simp [List.prod_append,hprod,mul_inv_rev]
+
+theorem generated_signed_words (S : Set G) (g : G) :
+    g ∈ Subgroup.closure S ↔
+      ∃ w : List G, SignedLetters S w ∧ w.prod = g := by
+  constructor
+  · intro hg
+    induction hg using Subgroup.closure_induction with
+    | mem x hx =>
+      exact ⟨[x],by simpa [SignedLetters] using Or.inl hx,by simp⟩
+    | one => exact ⟨[],by simp [SignedLetters],by simp⟩
+    | mul x y hx hy ihx ihy =>
+      obtain ⟨u,hu,rfl⟩ := ihx
+      obtain ⟨v,hv,rfl⟩ := ihy
+      refine ⟨u++v,?_,List.prod_append u v⟩
+      intro a ha
+      rcases List.mem_append.mp ha with h | h
+      · exact hu a h
+      · exact hv a h
+    | inv x hx ih =>
+      obtain ⟨w,hw,rfl⟩ := ih
+      exact signed_word_inverse S w hw
+  · rintro ⟨w,hw,rfl⟩
+    induction w with
+    | nil => simp
+    | cons a w ih =>
+      have ha : a ∈ Subgroup.closure S := by
+        rcases hw a (by simp) with ha | ha
+        · exact Subgroup.subset_closure ha
+        · simpa using (Subgroup.closure S).inv_mem (Subgroup.subset_closure ha)
+      exact (Subgroup.closure S).mul_mem ha (ih (fun b hb => hw b (by simp [hb])))
+
+-- GRP-P-3.2: integer subgroups have a unique nonnegative generator.
+theorem integer_subgroup_nonnegative_generator (H : AddSubgroup ℤ) :
+    ∃! n : ℕ, AddSubgroup.zmultiples (n : ℤ) = H := by
+  obtain ⟨a,ha⟩ := H.isAddCyclic_iff_exists_zmultiples_eq.mp (Int.subgroup_cyclic H)
+  have hgen : AddSubgroup.zmultiples (a.natAbs : ℤ) = H :=
+    (Int.zmultiples_natAbs a).trans ha
+  refine ⟨a.natAbs,hgen,?_⟩
+  intro n hn
+  have h : AddSubgroup.zmultiples (n : ℤ) =
+      AddSubgroup.zmultiples (a.natAbs : ℤ) := hn.trans hgen.symm
+  have h1 := Int.zmultiples_le_zmultiples_iff.mp h.le
+  have h2 := Int.zmultiples_le_zmultiples_iff.mp h.ge
+  exact Nat.dvd_antisymm (by exact_mod_cast h2) (by exact_mod_cast h1)
+
+-- GRP-P-4.2: explicit cover and disjoint-or-equal assertion.
+theorem left_cosets_cover (A : Subgroup G) :
+    ∀ x : G, ∃ a : G, x ∈ leftCosetSet A a :=
+  fun x => ⟨x,1,A.one_mem,mul_one x⟩
+theorem left_cosets_disjoint_or_equal (A : Subgroup G) (a b : G) :
+    leftCosetSet A a = leftCosetSet A b ∨
+      Disjoint (leftCosetSet A a) (leftCosetSet A b) := by
+  by_cases h : ∃ x ∈ leftCosetSet A a, x ∈ leftCosetSet A b
+  · left
+    obtain ⟨x,hx,hy⟩ := h
+    apply (coset_equal_iff A a b).mpr
+    have hx' := (coset_membership_equiv A a x).mp hx
+    have hy' := (coset_membership_equiv A b x).mp hy
+    have hm := A.mul_mem hx' (A.inv_mem hy')
+    convert hm using 1 <;> group
+  · right
+    exact Set.disjoint_left.mpr (fun x hx hy => h ⟨x,hx,hy⟩)
+
+-- GRP-P-5.2: left/right coset equality characterizes normality.
+theorem normal_iff_cosets (N : Subgroup G) :
+    N.Normal ↔ ∀ g : G, leftCosetSet N g = rightCosetSet N g := by
+  constructor
+  · intro hn g
+    ext x
+    constructor
+    · rintro ⟨a,ha,rfl⟩
+      exact ⟨g*a*g⁻¹,hn.conj_mem a ha g,by group⟩
+    · rintro ⟨a,ha,rfl⟩
+      exact ⟨g⁻¹*a*g,by simpa using hn.conj_mem a ha g⁻¹,by group⟩
+  · intro hn
+    apply (normal_conjugation N).mpr
+    intro g x hx
+    have hl : g*x ∈ leftCosetSet N g := ⟨x,hx,rfl⟩
+    rw [hn g] at hl
+    obtain ⟨a,ha,he⟩ := hl
+    have h : g*x*g⁻¹ = a := by rw [← he]; group
+    simpa [h] using ha
+
+-- GRP-W-5.5: the actual quotient of integers by multiples of n.
+noncomputable def integer_quotient_zmod (n : ℕ) :
+    ℤ ⧸ AddSubgroup.zmultiples (n : ℤ) ≃+ ZMod n :=
+  Int.quotientZMultiplesNatEquivZMod n
+theorem integer_quotient_one_generates (n : ℕ) (hn : n ≠ 0) :
+    AddSubgroup.zmultiples (1 : ZMod n) = ⊤ := by
+  letI : NeZero n := ⟨hn⟩
+  apply AddSubgroup.eq_top_of_card_eq
+  rw [Nat.card_zmultiples,ZMod.addOrderOf_one,zmod_card]
+
+-- GRP-T-7.1. Both directions of the correspondence and normality.
+theorem correspondence_comap_map (f : G →* H) (K : Subgroup G) (hk : f.ker ≤ K) :
+    (K.map f).comap f = K := Subgroup.comap_map_eq_self hk
+theorem correspondence_normal (f : G →* H) (hf : Function.Surjective f)
+    (K : Subgroup G) (hk : f.ker ≤ K) :
+    K.Normal ↔ (K.map f).Normal := by
+  have h := Subgroup.normal_comap_iff_of_surjective (H := K.map f) hf
+  rw [correspondence_comap_map f K hk] at h
+  exact h
+theorem correspondence_inclusion (f : G →* H) (K L : Subgroup G)
+    (hk : f.ker ≤ K) (hl : f.ker ≤ L) :
+    K ≤ L ↔ K.map f ≤ L.map f := by
+  constructor
+  · exact Subgroup.map_mono
+  · intro h
+    have h' := Subgroup.comap_mono (f := f) h
+    simpa [correspondence_comap_map f K hk,correspondence_comap_map f L hl] using h'
+
+-- GRP-P-9.2 and GRP-T-9.5.
+theorem action_of_hom_apply {X : Type*} (f : G →* Equiv.Perm X) (g : G) (x : X) :
+    @SMul.smul G X (action_of_hom f).toSMul g x = f g x := rfl
+theorem action_hom_roundtrip {X : Type*} (f : G →* Equiv.Perm X) :
+    letI : MulAction G X := action_of_hom f
+    action_to_hom X = f := by
+  letI : MulAction G X := action_of_hom f
+  ext g x
+  rfl
+theorem action_roundtrip_apply {X : Type*} [MulAction G X] (g : G) (x : X) :
+    @SMul.smul G X (action_of_hom (action_to_hom X)).toSMul g x = g • x := rfl
+theorem orbits_partition {X : Type*} [MulAction G X] (x y : X) :
+    MulAction.orbit G x = MulAction.orbit G y ∨
+      Disjoint (MulAction.orbit G x) (MulAction.orbit G y) := by
+  by_cases h : ∃ z ∈ MulAction.orbit G x, z ∈ MulAction.orbit G y
+  · obtain ⟨z,hx,hy⟩ := h
+    left
+    exact ((MulAction.orbit_eq_iff).mpr hx).symm.trans ((MulAction.orbit_eq_iff).mpr hy)
+  · right
+    exact Set.disjoint_left.mpr (fun z hz hz' => h ⟨z,hz,hz'⟩)
+theorem orbit_representative {X : Type*} [MulAction G X] (x : X) (g : G) :
+    ((orbit_stabilizer x) (QuotientGroup.mk g) : X) = g • x :=
+  MulAction.orbitEquivQuotientStabilizer_symm_apply G x g
+theorem conjugation_stabilizer (g : G) :
+    MulAction.stabilizer (ConjAct G) g = Subgroup.centralizer {ConjAct.toConjAct g} :=
+  ConjAct.stabilizer_eq_centralizer g
+theorem subgroup_conjugation_stabilizer (A : Subgroup G) (g : G) :
+    A.map (MulAut.conj g) = A ↔ g ∈ Subgroup.normalizer (A : Set G) :=
+  Subgroup.mem_normalizer_iff_map_conj_eq.symm
+
+-- GRP-W-8.6: permutations of the vertices of a regular polygon.
+def rotationPerm {n : ℕ} (a : ZMod n) : Equiv.Perm (ZMod n) where
+  toFun x := x+a
+  invFun x := x-a
+  left_inv x := by abel
+  right_inv x := by abel
+def reflectionPerm {n : ℕ} (a : ZMod n) : Equiv.Perm (ZMod n) where
+  toFun x := -x-a
+  invFun x := -x-a
+  left_inv x := by abel
+  right_inv x := by abel
+
+def dihedralPermHom (n : ℕ) : DihedralGroup n →* Equiv.Perm (ZMod n) where
+  toFun
+    | .r a => rotationPerm a
+    | .sr a => reflectionPerm a
+  map_one' := by
+    ext x
+    change x+0=x
+    simp
+  map_mul' := by
+    rintro (a|a) (b|b) <;> ext x <;>
+      simp only [DihedralGroup.r_mul_r,DihedralGroup.r_mul_sr,
+        DihedralGroup.sr_mul_r,DihedralGroup.sr_mul_sr,Equiv.Perm.mul_apply,
+        rotationPerm,reflectionPerm,Equiv.coe_fn_mk] <;> abel
+
+theorem dihedralPerm_injective (n : ℕ) (hn : 3 ≤ n) :
+    Function.Injective (dihedralPermHom n) := by
+  letI : NeZero n := ⟨by omega⟩
+  have htwo : (2 : ZMod n) ≠ 0 := by
+    rw [← Nat.cast_ofNat,ZMod.natCast_eq_zero_iff]
+    intro h
+    have := Nat.le_of_dvd (by decide : 0 < 2) h
+    omega
+  rintro (a|a) (b|b) h
+  all_goals
+    have h0 := congrArg (fun σ : Equiv.Perm (ZMod n) => σ 0) h
+    have h1 := congrArg (fun σ : Equiv.Perm (ZMod n) => σ 1) h
+  · change (0 : ZMod n)+a=0+b at h0
+    simp at h0
+    rw [h0]
+  · change (0 : ZMod n)+a= -0-b at h0
+    change (1 : ZMod n)+a= -1-b at h1
+    have ha : a = -b := by simpa using h0
+    exfalso
+    apply htwo
+    rw [ha] at h1
+    linear_combination h1
+  · change -(0 : ZMod n)-a=0+b at h0
+    change -(1 : ZMod n)-a=1+b at h1
+    have hb : b = -a := by simpa [eq_comm] using h0
+    exfalso
+    apply htwo
+    rw [hb] at h1
+    linear_combination -h1
+  · change -(0 : ZMod n)-a= -0-b at h0
+    have ha : a=b := by simpa using h0
+    rw [ha]
+
+theorem dihedral_generated (n : ℕ) (hn : 3 ≤ n) :
+    (dihedralPermHom n).range =
+      Subgroup.closure {rotationPerm (1 : ZMod n), reflectionPerm (0 : ZMod n)} := by
+  classical
+  letI : NeZero n := ⟨by omega⟩
+  let S : Subgroup (Equiv.Perm (ZMod n)) :=
+    Subgroup.closure {rotationPerm (1 : ZMod n),reflectionPerm (0 : ZMod n)}
+  have hr : rotationPerm (1 : ZMod n) ∈ S := Subgroup.subset_closure (by simp)
+  have hs : reflectionPerm (0 : ZMod n) ∈ S := Subgroup.subset_closure (by simp)
+  have hrot (a : ZMod n) : dihedralPermHom n (.r a) ∈ S := by
+    have h : (DihedralGroup.r (1 : ZMod n)) ^ a.val = DihedralGroup.r a := by
+      rw [DihedralGroup.r_one_pow,ZMod.natCast_zmod_val]
+    rw [← h,map_pow]
+    exact S.pow_mem hr _
+  apply le_antisymm
+  · rintro σ ⟨g,rfl⟩
+    cases g with
+    | r a => exact hrot a
+    | sr a =>
+      have h : (DihedralGroup.sr (0 : ZMod n)) * DihedralGroup.r a = .sr a := by simp
+      rw [← h,map_mul]
+      exact S.mul_mem hs (hrot a)
+  · apply Subgroup.closure_le.mpr
+    intro σ hσ
+    simp only [Set.mem_insert_iff,Set.mem_singleton_iff] at hσ
+    rcases hσ with rfl | rfl
+    · exact ⟨DihedralGroup.r 1,rfl⟩
+    · exact ⟨DihedralGroup.sr 0,rfl⟩
+
+theorem dihedral_polygon_order (n : ℕ) (hn : 3 ≤ n) :
+    Nat.card (Subgroup.closure {rotationPerm (1 : ZMod n),reflectionPerm (0 : ZMod n)}) =
+      2*n := by
+  rw [← dihedral_generated n hn]
+  let f := dihedralPermHom n
+  have h : Function.Bijective f.rangeRestrict := by
+    refine ⟨?_, f.rangeRestrict_surjective⟩
+    intro x y hxy
+    exact dihedralPerm_injective n hn (congrArg Subtype.val hxy)
+  exact (Nat.card_congr (Equiv.ofBijective f.rangeRestrict h)).symm.trans DihedralGroup.nat_card
+
+-- Factor multiplicities characterize isomorphism in both directions.
+-- The reverse implication uses a bijection matching factors with the
+-- same pair (prime, exponent), not the forward uniqueness theorem.
+theorem exponent_fiber_card {ι : Type*} [Fintype ι] (q e : ι → ℕ)
+    (p k : ℕ) :
+    (exponentMultiset q e p).count k =
+      Fintype.card {i : ι // q i = p ∧ e i = k} := by
+  classical
+  rw [Fintype.card_subtype]
+  change (exponentMultiset q e p).count k =
+    (Finset.univ.filter (fun i => q i = p ∧ e i = k)).card
+  rw [exponentMultiset,Multiset.count_eq_card_filter_eq,Multiset.filter_map,
+    Multiset.card_map]
+  change ((Finset.univ.filter (fun i => q i = p)).filter (fun i => e i = k)).card = _
+  rw [Finset.filter_filter]
+  congr 1
+  ext i
+  simp [and_comm,and_left_comm]
+
+noncomputable def factor_index_equiv {ι κ : Type*} [Fintype ι] [Fintype κ]
+    (q e : ι → ℕ) (r f : κ → ℕ)
+    (h : ∀ p, exponentMultiset q e p = exponentMultiset r f p) :
+    {E : ι ≃ κ // ∀ i, q i = r (E i) ∧ e i = f (E i)} := by
+  classical
+  let u : ι → ℕ × ℕ := fun i => (q i,e i)
+  let v : κ → ℕ × ℕ := fun j => (r j,f j)
+  let F (a : ℕ × ℕ) : {i : ι // u i = a} ≃ {j : κ // v j = a} := by
+    apply Fintype.equivOfCardEq
+    have h' := congrArg (fun s : Multiset ℕ => s.count a.2) (h a.1)
+    rw [exponent_fiber_card,exponent_fiber_card] at h'
+    let eu : {i : ι // u i = a} ≃ {i : ι // q i = a.1 ∧ e i = a.2} :=
+      Equiv.subtypeEquivRight (by intro i; simp [u,Prod.ext_iff])
+    let ev : {j : κ // v j = a} ≃ {j : κ // r j = a.1 ∧ f j = a.2} :=
+      Equiv.subtypeEquivRight (by intro j; simp [v,Prod.ext_iff])
+    exact (Fintype.card_congr eu).trans (h'.trans (Fintype.card_congr ev).symm)
+  let E : ι ≃ κ := (Equiv.sigmaFiberEquiv u).symm.trans
+    ((Equiv.sigmaCongrRight F).trans (Equiv.sigmaFiberEquiv v))
+  refine ⟨E,?_⟩
+  intro i
+  have hi : v (E i) = u i := (F (u i) ⟨i,rfl⟩).property
+  exact ⟨(congrArg Prod.fst hi).symm,(congrArg Prod.snd hi).symm⟩
+
+noncomputable def equal_factors_add_equiv {ι κ : Type*} [Fintype ι] [Fintype κ]
+    (q e : ι → ℕ) (r f : κ → ℕ)
+    (h : ∀ p, exponentMultiset q e p = exponentMultiset r f p) :
+    (∀ i, ZMod (q i ^ e i)) ≃+ (∀ j, ZMod (r j ^ f j)) := by
+  let E := (factor_index_equiv q e r f h).val
+  have hE := (factor_index_equiv q e r f h).property
+  let P (i : ι) : ZMod (q i ^ e i) ≃+ ZMod (r (E i) ^ f (E i)) := by
+    rw [(hE i).1,(hE i).2]
+    exact AddEquiv.refl _
+  let F : (∀ i, ZMod (q i ^ e i)) ≃ (∀ j, ZMod (r j ^ f j)) :=
+    Equiv.piCongr E (fun i => (P i).toEquiv)
+  exact { F with map_add' := by
+    intro x y
+    funext j
+    simp [F,Equiv.piCongr, map_add] }
+
+-- The six representative lists correspond to the actual direct products.
+def order72Factors (i : Fin 6) : List (ℕ × ℕ) :=
+  match i.val with
+  | 0 => [(2,3),(3,2)]
+  | 1 => [(2,3),(3,1),(3,1)]
+  | 2 => [(2,2),(2,1),(3,2)]
+  | 3 => [(2,2),(2,1),(3,1),(3,1)]
+  | 4 => [(2,1),(2,1),(2,1),(3,2)]
+  | _ => [(2,1),(2,1),(2,1),(3,1),(3,1)]
+def order72Index (i : Fin 6) := Fin (order72Factors i).length
+def order72Prime (i : Fin 6) (j : order72Index i) := ((order72Factors i).get j).1
+def order72Exponent (i : Fin 6) (j : order72Index i) := ((order72Factors i).get j).2
+abbrev Order72Model (i : Fin 6) :=
+  ∀ j : order72Index i, ZMod (order72Prime i j ^ order72Exponent i j)
+theorem order72_models_valid (i : Fin 6) :
+    (∀ j : order72Index i, (order72Prime i j).Prime) ∧
+      (∀ j : order72Index i, 0 < order72Exponent i j) := by
+  fin_cases i <;> decide
+theorem order72_model_card (i : Fin 6) : Nat.card (Order72Model i) = 72 := by
+  rw [prime_power_product_card _ _ (order72_models_valid i).1]
+  fin_cases i <;> decide
+theorem order72_model_other_prime (i : Fin 6) (p : ℕ) (hp2 : p ≠ 2) (hp3 : p ≠ 3) :
+    exponentMultiset (order72Prime i) (order72Exponent i) p = 0 := by
+  have h : ∀ j : order72Index i, order72Prime i j = 2 ∨ order72Prime i j = 3 := by
+    fin_cases i <;> decide
+  have hz : (Finset.univ.filter (fun j : order72Index i => order72Prime i j = p)) = ∅ := by
+    ext j
+    simp only [Finset.mem_filter,Finset.mem_univ,true_and,Finset.notMem_empty,iff_false]
+    rcases h j with h2 | h3 <;> simp [h2,h3,Ne.symm hp2,Ne.symm hp3]
+  simp [exponentMultiset,hz]
+
+theorem order72_model_matching
+    {ι : Type*} [Fintype ι] (q e : ι → ℕ)
+    (h2 : exponentMultiset q e 2 = {3} ∨ exponentMultiset q e 2 = {2,1} ∨
+      exponentMultiset q e 2 = {1,1,1})
+    (h3 : exponentMultiset q e 3 = {2} ∨ exponentMultiset q e 3 = {1,1})
+    (hother : ∀ p, p ≠ 2 → p ≠ 3 → exponentMultiset q e p = 0) :
+    ∃ i : Fin 6, ∀ p, exponentMultiset q e p =
+      exponentMultiset (order72Prime i) (order72Exponent i) p := by
+  have matchModel (i : Fin 6)
+      (h2' : exponentMultiset q e 2 = exponentMultiset (order72Prime i) (order72Exponent i) 2)
+      (h3' : exponentMultiset q e 3 = exponentMultiset (order72Prime i) (order72Exponent i) 3) :
+      ∀ p, exponentMultiset q e p =
+        exponentMultiset (order72Prime i) (order72Exponent i) p := by
+    intro p
+    by_cases hp2 : p = 2
+    · simpa [hp2] using h2'
+    by_cases hp3 : p = 3
+    · simpa [hp3] using h3'
+    rw [hother p hp2 hp3,order72_model_other_prime i p hp2 hp3]
+  rcases h2 with h2|h2|h2 <;> rcases h3 with h3|h3
+  · exact ⟨0,matchModel 0 (h2.trans (by decide)) (h3.trans (by decide))⟩
+  · exact ⟨1,matchModel 1 (h2.trans (by decide)) (h3.trans (by decide))⟩
+  · exact ⟨2,matchModel 2 (h2.trans (by decide)) (h3.trans (by decide))⟩
+  · exact ⟨3,matchModel 3 (h2.trans (by decide)) (h3.trans (by decide))⟩
+  · exact ⟨4,matchModel 4 (h2.trans (by decide)) (h3.trans (by decide))⟩
+  · exact ⟨5,matchModel 5 (h2.trans (by decide)) (h3.trans (by decide))⟩
+
+theorem order72_models_pairwise_nonisomorphic (i j : Fin 6)
+    (F : Order72Model i ≃+ Order72Model j) : i = j := by
+  have hi := order72_models_valid i
+  have hj := order72_models_valid j
+  have h := prime_power_factor_uniqueness (order72Prime i) (order72Exponent i)
+    (order72Prime j) (order72Exponent j) hi.1 hj.1 hi.2 hj.2 F
+  have h2 := h 2
+  have h3 := h 3
+  have hAll : ∀ a b : Fin 6,
+      exponentMultiset (order72Prime a) (order72Exponent a) 2 =
+        exponentMultiset (order72Prime b) (order72Exponent b) 2 →
+      exponentMultiset (order72Prime a) (order72Exponent a) 3 =
+        exponentMultiset (order72Prime b) (order72Exponent b) 3 → a=b := by
+    decide
+  exact hAll i j h2 h3
+
+theorem order72_classification (A : Type*) [AddCommGroup A] [Finite A]
+    (hA : Nat.card A = 72) :
+    ∃! i : Fin 6, Nonempty (A ≃+ Order72Model i) := by
+  obtain ⟨ι,hι,q,e,hq,he,⟨F⟩,h2,h3,hother⟩ := order72_factor_patterns A hA
+  obtain ⟨i,hi⟩ := order72_model_matching q e h2 h3 hother
+  let E := F.trans (equal_factors_add_equiv q e (order72Prime i) (order72Exponent i) hi)
+  refine ⟨i,⟨E⟩,?_⟩
+  rintro j ⟨F'⟩
+  exact order72_models_pairwise_nonisomorphic j i (F'.symm.trans E)
+
 -- Audit all declarations in this draft; execution still required.
 #print axioms LectureGroup
 #print axioms LectureAbelian
@@ -1560,6 +1962,45 @@ theorem conjugacy_card_centralizer_index [Finite G] (g : G) :
 #print axioms permutation_determinant_sign
 #print axioms class_equation
 #print axioms conjugacy_card_centralizer_index
-#eval IO.println "END GRP working draft 004"
+#print axioms SignedLetters
+#print axioms signed_word_inverse
+#print axioms generated_signed_words
+#print axioms integer_subgroup_nonnegative_generator
+#print axioms left_cosets_cover
+#print axioms left_cosets_disjoint_or_equal
+#print axioms normal_iff_cosets
+#print axioms integer_quotient_zmod
+#print axioms integer_quotient_one_generates
+#print axioms correspondence_comap_map
+#print axioms correspondence_normal
+#print axioms correspondence_inclusion
+#print axioms action_of_hom_apply
+#print axioms action_hom_roundtrip
+#print axioms action_roundtrip_apply
+#print axioms orbits_partition
+#print axioms orbit_representative
+#print axioms conjugation_stabilizer
+#print axioms subgroup_conjugation_stabilizer
+#print axioms rotationPerm
+#print axioms reflectionPerm
+#print axioms dihedralPermHom
+#print axioms dihedralPerm_injective
+#print axioms dihedral_generated
+#print axioms dihedral_polygon_order
+#print axioms exponent_fiber_card
+#print axioms factor_index_equiv
+#print axioms equal_factors_add_equiv
+#print axioms order72Factors
+#print axioms order72Index
+#print axioms order72Prime
+#print axioms order72Exponent
+#print axioms Order72Model
+#print axioms order72_models_valid
+#print axioms order72_model_card
+#print axioms order72_model_other_prime
+#print axioms order72_model_matching
+#print axioms order72_models_pairwise_nonisomorphic
+#print axioms order72_classification
+#eval IO.println "END GRP working draft 005"
 end
 end Tokuron.GRP
