@@ -1,9 +1,9 @@
 import Mathlib
 
-/- GRP working draft, revision 006b.
+/- GRP verification candidate 007.
 Source manuscript blob: 4d03664b0a2353e86e99dfd0d84c8af1e418d7ad
 Knowledge registry blob: 54438c15ede377ad83f4093e29489e79767e2cfd
-Not a verification submission. No Lean executable was available in the authoring environment.
+Initial whole-course verification candidate, not verified. No Lean executable was available in the authoring environment.
 Mathlib alternative proofs are allowed. Coverage is described in GRP-coverage.md.
 -/
 set_option maxErrors 300
@@ -110,7 +110,7 @@ theorem powers_membership (a g : G) :
 
 -- GRP-P-3.2 整数の部分群と Bézout の等式 [partial]
 -- Nonnegative generator existence/uniqueness needs explicit formulation.
-theorem integer_subgroup_cyclic (H : AddSubgroup ℤ) : IsAddCyclic H := Int.subgroup_cyclic H
+theorem integer_subgroup_cyclic (H : AddSubgroup ℤ) : IsAddCyclic H := H.isAddCyclic
 theorem bezout_integer (m n : ℤ) :
     (Int.gcd m n : ℤ) = m * Int.gcdA m n + n * Int.gcdB m n := by
   exact Int.gcd_eq_gcd_ab m n
@@ -277,7 +277,7 @@ theorem determinant_multiplicative {n : ℕ} (A B : Matrix (Fin n) (Fin n) ℝ) 
     (A*B).det = A.det * B.det := Matrix.det_mul A B
 
 -- GRP-C-6.6 巡回群の同型分類 [candidate]
-noncomputable def finite_cyclic_model [IsCyclic G] :
+noncomputable def finite_cyclic_model [Finite G] [IsCyclic G] :
     Multiplicative (ZMod (Nat.card G)) ≃* G := zmodCyclicMulEquiv ‹IsCyclic G›
 noncomputable def infinite_cyclic_model [IsCyclic G] [Infinite G] :
     Multiplicative ℤ ≃* G := intCyclicMulEquiv
@@ -459,7 +459,7 @@ theorem normal_in_normalizer (A : Subgroup G) :
 -- GRP-T-10.3 類等式 [partial]
 -- Need specialize to conjugacy classes and split central from noncentral terms.
 noncomputable def orbit_partition_equiv {X : Type*} [MulAction G X] :
-    X ≃ (Σ ω : MulAction.orbitRel.Quotient G X, G ⧸ MulAction.stabilizer G ω.out) :=
+    X ≃ (Σ ω : Quotient (MulAction.orbitRel G X), G ⧸ MulAction.stabilizer G ω.out) :=
   MulAction.selfEquivSigmaOrbitsQuotientStabilizer G X
 
 -- GRP-P-10.4 共役による置換の巡回型 [candidate]
@@ -495,9 +495,9 @@ theorem cauchy (p : ℕ) [Fact p.Prime] [Finite G] (h : p ∣ Nat.card G) :
 
 -- GRP-T-11.5 軌道数公式 [candidate]
 theorem burnside_count (X : Type*) [Fintype G] [MulAction G X]
-    [Fintype (MulAction.orbitRel.Quotient G X)] [∀ g : G, Fintype (MulAction.fixedBy X g)] :
+    [Fintype (Quotient (MulAction.orbitRel G X))] [∀ g : G, Fintype (MulAction.fixedBy X g)] :
     (∑ g : G, Fintype.card (MulAction.fixedBy X g)) =
-      Fintype.card (MulAction.orbitRel.Quotient G X) * Fintype.card G :=
+      Fintype.card (Quotient (MulAction.orbitRel G X)) * Fintype.card G :=
   MulAction.sum_card_fixedBy_eq_card_orbits_mul_card_group G X
 
 -- GRP-D-12.1 Sylow 部分群 [definition]
@@ -1014,8 +1014,12 @@ theorem group_order_fifteen_cyclic [Finite G] (hG : Nat.card G = 15) :
     disjoint_iff.mp (Subgroup.disjoint_of_coprime_natCard hcop)
   have hsup : (P : Subgroup G) ⊔ (Q : Subgroup G) = ⊤ := by
     let S := (P : Subgroup G) ⊔ (Q : Subgroup G)
-    have hd1 : 3 ∣ Nat.card S := hP ▸ Subgroup.card_dvd_of_le (show (P : Subgroup G) ≤ S from le_sup_left)
-    have hd2 : 5 ∣ Nat.card S := hQ ▸ Subgroup.card_dvd_of_le (show (Q : Subgroup G) ≤ S from le_sup_right)
+    have hd1 : 3 ∣ Nat.card S := by
+      rw [← hP]
+      exact Subgroup.card_dvd_of_le (show (P : Subgroup G) ≤ S from le_sup_left)
+    have hd2 : 5 ∣ Nat.card S := by
+      rw [← hQ]
+      exact Subgroup.card_dvd_of_le (show (Q : Subgroup G) ≤ S from le_sup_right)
     have hd3 : Nat.card S ∣ 15 := by
       have h := S.card_mul_index
       rw [hG] at h
@@ -1416,7 +1420,7 @@ theorem generated_signed_words (S : Set G) (g : G) :
 -- GRP-P-3.2: integer subgroups have a unique nonnegative generator.
 theorem integer_subgroup_nonnegative_generator (H : AddSubgroup ℤ) :
     ∃! n : ℕ, AddSubgroup.zmultiples (n : ℤ) = H := by
-  obtain ⟨a,ha⟩ := H.isAddCyclic_iff_exists_zmultiples_eq.mp (Int.subgroup_cyclic H)
+  obtain ⟨a,ha⟩ := H.isAddCyclic_iff_exists_zmultiples_eq.mp H.isAddCyclic
   have hgen : AddSubgroup.zmultiples (a.natAbs : ℤ) = H :=
     (Int.zmultiples_natAbs a).trans ha
   refine ⟨a.natAbs,hgen,?_⟩
@@ -1911,11 +1915,11 @@ theorem full_cycle_lengths_partition {X : Type*} [Fintype X] [DecidableEq X]
 
 -- GRP-T-11.5: the quotient form of Burnside's formula.
 theorem burnside_quotient (X : Type*) [Fintype G] [MulAction G X]
-    [Fintype (MulAction.orbitRel.Quotient G X)] [∀ g : G, Fintype (MulAction.fixedBy X g)] :
-    Fintype.card (MulAction.orbitRel.Quotient G X) =
+    [Fintype (Quotient (MulAction.orbitRel G X))] [∀ g : G, Fintype (MulAction.fixedBy X g)] :
+    Fintype.card (Quotient (MulAction.orbitRel G X)) =
       (∑ g : G, Fintype.card (MulAction.fixedBy X g)) / Fintype.card G := by
   rw [burnside_count X]
-  exact (Nat.mul_div_cancel _ Fintype.card_pos).symm
+  simp
 
 -- GRP-D-12.1: the subgroup of the prescribed order is Sylow, not just a p-subgroup.
 noncomputable def sylow_of_card (p : ℕ) [Fact p.Prime] [Finite G]
@@ -1929,7 +1933,108 @@ theorem cyclic_subgroup_exists_unique [Finite G] [IsCyclic G] (d : ℕ)
   obtain ⟨A,hA⟩ := cyclic_subgroup_exists d hd
   exact ⟨A,hA,fun B hB => cyclic_subgroup_unique B A (hB.trans hA.symm)⟩
 
--- Audit all declarations in this draft; execution still required.
+
+-- GRP-D-8.1 / GRP-T-8.2: ordered cycle notation is the list of distinct
+-- vertices read in cyclic order. The convention agrees with right-to-left
+-- composition, and rotation of a list represents the same cycle.
+def orderedCycle {X : Type*} [DecidableEq X] (l : List X) : Equiv.Perm X :=
+  l.formPerm
+
+theorem ordered_cycle_apply {X : Type*} [DecidableEq X] (l : List X)
+    (h : l.Nodup) (i : ℕ) (hi : i < l.length) :
+    orderedCycle l l[i] =
+      l[(i + 1) % l.length]'(Nat.mod_lt _ (i.zero_le.trans_lt hi)) :=
+  List.formPerm_apply_getElem l h i hi
+
+theorem ordered_cycle_fixes_outside {X : Type*} [DecidableEq X] (l : List X)
+    (x : X) (hx : x ∉ l) : orderedCycle l x = x :=
+  List.formPerm_apply_of_notMem hx
+
+theorem ordered_cycle_is_cycle {X : Type*} [DecidableEq X] (l : List X)
+    (hl : l.Nodup) (hn : 2 ≤ l.length) :
+    (orderedCycle l).IsCycle :=
+  List.isCycle_formPerm hl hn
+
+theorem ordered_cycle_rotate {X : Type*} [DecidableEq X] (l : List X)
+    (hl : l.Nodup) (k : ℕ) :
+    orderedCycle (l.rotate k) = orderedCycle l :=
+  List.formPerm_rotate l hl k
+
+theorem ordered_cycle_equality {X : Type*} [DecidableEq X] (l l' : List X)
+    (hl : l.Nodup) (hl' : l'.Nodup) (h2 : 2 ≤ l.length) (h2' : 2 ≤ l'.length) :
+    orderedCycle l = orderedCycle l' ↔ l ~r l' := by
+  change l.formPerm = l'.formPerm ↔ _
+  rw [List.formPerm_eq_formPerm_iff hl hl']
+  constructor
+  · rintro (h|h)
+    · exact h
+    · omega
+  · exact Or.inl
+
+-- GRP-T-9.5: every point lies in an orbit.
+theorem orbits_cover {X : Type*} [MulAction G X] (x : X) :
+    ∃ y : X, x ∈ MulAction.orbit G y :=
+  ⟨x,⟨1,one_smul G x⟩⟩
+
+-- GRP-T-12.4: bridge the exact prime-power decomposition of the order
+-- in the manuscript to the cardinality of the Sylow subgroup and index.
+theorem sylow_index_remainder [Finite G] (p a m : ℕ) [Fact p.Prime]
+    (hG : Nat.card G = p^a*m) (hm : ¬ p ∣ m) (P : Sylow p G) :
+    Nat.card P = p^a ∧ (P : Subgroup G).index = m := by
+  have hp : p.Prime := Fact.out
+  have hpow : p^a ≠ 0 := pow_ne_zero _ hp.ne_zero
+  have hm0 : m ≠ 0 := by
+    intro hz
+    apply hm
+    rw [hz]
+    exact dvd_zero p
+  have hf : (Nat.card G).factorization p = a := by
+    rw [hG,Nat.factorization_mul hpow hm0,hp.factorization_pow,
+      Finsupp.add_apply,Finsupp.single_eq_same,Nat.factorization_eq_zero_of_not_dvd hm,add_zero]
+  have hc : Nat.card P = p^a := by rw [P.card_eq_multiplicity,hf]
+  refine ⟨hc,?_⟩
+  have h := (P : Subgroup G).card_mul_index
+  change Nat.card P * (P : Subgroup G).index = Nat.card G at h
+  rw [hc,hG] at h
+  exact Nat.eq_of_mul_eq_mul_left (Nat.pos_of_ne_zero hpow) h
+
+theorem sylow_count_remainder [Finite G] (p a m : ℕ) [Fact p.Prime]
+    (hG : Nat.card G = p^a*m) (hm : ¬ p ∣ m) (P : Sylow p G) :
+    Nat.card (Sylow p G) = (Subgroup.normalizer (P : Set G)).index ∧
+      Nat.card (Sylow p G) ∣ m ∧ Nat.card (Sylow p G) ≡ 1 [MOD p] := by
+  have h := sylow_count p P
+  rw [(sylow_index_remainder p a m hG hm P).2] at h
+  exact h
+
+-- GRP-C-13.2: remove the redundant product over all Sylow subgroups,
+-- using uniqueness in a commutative group.
+noncomputable def unique_dependent_group_product {ι : Type*} [Subsingleton ι]
+    (i : ι) (B : ι → Type*) [∀ j, Group (B j)] :
+    (∀ j, B j) ≃* B i where
+  toFun f := f i
+  invFun b j := (Subsingleton.elim i j) ▸ b
+  left_inv f := by
+    funext j
+    have h : i = j := Subsingleton.elim _ _
+    subst j
+    rfl
+  right_inv b := by simp
+  map_mul' _ _ := rfl
+
+noncomputable def chosen_sylow (A : Type*) [CommGroup A] [Finite A]
+    (p : (Nat.card A).primeFactors) : Sylow p A := Classical.choice Sylow.nonempty
+
+noncomputable def primary_decomposition_chosen (A : Type*) [CommGroup A] [Finite A] :
+    (∀ p : (Nat.card A).primeFactors, chosen_sylow A p) ≃* A := by
+  let E (p : (Nat.card A).primeFactors) :
+      (∀ P : Sylow p A, P) ≃* chosen_sylow A p := by
+    letI : Fact (Nat.Prime (p : ℕ)) := ⟨Nat.prime_of_mem_primeFactors p.property⟩
+    let P := chosen_sylow A p
+    letI : Unique (Sylow p A) := Sylow.unique_of_normal P inferInstance
+    exact unique_dependent_group_product P (fun Q : Sylow p A => Q)
+  exact (MulEquiv.piCongrRight E).symm.trans (primary_decomposition A)
+
+-- Audit all declarations in this initial verification candidate; execution still required.
 #print axioms LectureGroup
 #print axioms LectureAbelian
 #print axioms groupOrder
@@ -2196,6 +2301,18 @@ theorem cyclic_subgroup_exists_unique [Finite G] [IsCyclic G] (d : ℕ)
 #print axioms burnside_quotient
 #print axioms sylow_of_card
 #print axioms cyclic_subgroup_exists_unique
-#eval IO.println "END GRP working draft 006b"
+#print axioms orderedCycle
+#print axioms ordered_cycle_apply
+#print axioms ordered_cycle_fixes_outside
+#print axioms ordered_cycle_is_cycle
+#print axioms ordered_cycle_rotate
+#print axioms ordered_cycle_equality
+#print axioms orbits_cover
+#print axioms sylow_index_remainder
+#print axioms sylow_count_remainder
+#print axioms unique_dependent_group_product
+#print axioms chosen_sylow
+#print axioms primary_decomposition_chosen
+#eval IO.println "END GRP Verification 007"
 end
 end Tokuron.GRP
