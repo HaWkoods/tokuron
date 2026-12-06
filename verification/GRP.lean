@@ -1,6 +1,6 @@
 import Mathlib
 
-/- GRP working draft, revision 001.
+/- GRP working draft, revision 002.
 Source manuscript blob: 4d03664b0a2353e86e99dfd0d84c8af1e418d7ad
 Knowledge registry blob: 54438c15ede377ad83f4093e29489e79767e2cfd
 Not a verification submission. No Lean executable was available in the authoring environment.
@@ -366,8 +366,7 @@ theorem permutation_order_lcm {X : Type*} [Fintype X] [DecidableEq X] (σ : Equi
 
 -- GRP-P-8.3 互換による生成 [candidate]
 theorem swaps_generate (n : ℕ) :
-    Subgroup.closure {σ : Symmetric n | σ.IsSwap} = ⊤ := by
-  exact?
+    Subgroup.closure {σ : Symmetric n | σ.IsSwap} = ⊤ := Equiv.Perm.closure_isSwap
 
 -- GRP-D-8.4 符号と交代群 [partial]
 -- Determinant of the real permutation matrix has not been connected to sign.
@@ -513,8 +512,7 @@ theorem sylow_prime_power_exists (p a : ℕ) [Fact p.Prime] [Finite G]
 theorem p_subgroup_contained (p : ℕ) (A : Subgroup G) (h : IsPGroup p A) :
     ∃ P : Sylow p G, A ≤ P := h.exists_le_sylow
 theorem sylow_conjugate (p : ℕ) [Fact p.Prime] [Finite G] (P Q : Sylow p G) :
-    ∃ g : G, g • P = Q := by
-  exact?
+    ∃ g : G, g • P = Q := MulAction.exists_smul_eq G P Q
 
 -- GRP-T-12.4 Sylow の第三定理 [candidate]
 theorem sylow_count (p : ℕ) [Fact p.Prime] [Finite G] (P : Sylow p G) :
@@ -530,7 +528,7 @@ theorem sylow_unique_iff_normal (p : ℕ) [Fact p.Prime] [Finite G] (P : Sylow p
     exact Sylow.normal_of_subsingleton P
   · intro h
     letI : (P : Subgroup G).Normal := h
-    letI : Unique (Sylow p G) := Sylow.unique_of_normal P
+    letI : Unique (Sylow p G) := Sylow.unique_of_normal P h
     simp
 
 -- GRP-W-12.5 位数15の群 [partial]
@@ -680,6 +678,108 @@ theorem symmetric_not_solvable (n : ℕ) (h : 5 ≤ n) :
   intro hs
   letI : Group.IsSolvable (Symmetric n) := hs
   exact alternating_not_solvable n h (inferInstance : Group.IsSolvable (Alternating n))
+
+
+-- Additional statement-level candidates. The manuscript and its registry are unchanged.
+theorem sign_surjective (n : ℕ) (hn : 2 ≤ n) :
+    Function.Surjective (permSign n) := by
+  letI : Nontrivial (Fin n) := Fin.nontrivial_iff_two_le.mpr hn
+  exact Equiv.Perm.sign_surjective
+
+-- Deleting the trivial factors of the prime-power product, not assuming
+-- that every factor has positive exponent in the library's theorem.
+noncomputable def drop_trivial_factors {ι : Type*} (p e : ι → ℕ) :
+    ((i : ι) → ZMod (p i ^ e i)) ≃+ ((i : {i : ι // 0 < e i}) → ZMod (p i.1 ^ e i.1)) := by
+  classical
+  refine
+    { toFun := fun f i => f i.1
+      invFun := fun f i => if h : 0 < e i then f ⟨i,h⟩ else 0
+      left_inv := ?_
+      right_inv := ?_
+      map_add' := ?_ }
+  · intro f
+    funext i
+    by_cases h : 0 < e i
+    · simp [h]
+    · have he : e i = 0 := by omega
+      haveI : Subsingleton (ZMod (p i ^ e i)) := by
+        rw [he,pow_zero]
+        infer_instance
+      exact Subsingleton.elim _ _
+  · intro f
+    funext i
+    simp [i.property]
+  · intro x y
+    rfl
+
+theorem finite_abelian_prime_power_existence (A : Type*) [AddCommGroup A] [Finite A] :
+    ∃ (ι : Type) (_ : Fintype ι) (p e : ι → ℕ),
+      (∀ i, Nat.Prime (p i)) ∧ (∀ i, 0 < e i) ∧
+      Nonempty (A ≃+ ((i : ι) → ZMod (p i ^ e i))) := by
+  classical
+  obtain ⟨ι,hι,p,hp,e,⟨f⟩⟩ := abelian_prime_power_decomposition_with_trivial_factors A
+  refine ⟨{i : ι // 0 < e i},inferInstance,fun i => p i.1,fun i => e i.1,
+    fun i => hp i.1,fun i => i.property,?_⟩
+  exact ⟨f.trans (drop_trivial_factors p e)⟩
+
+-- Recover a multiset from the cardinality exponents in the printed
+-- proof. This is the arithmetic component of uniqueness.
+def minSum (s : Multiset ℕ) (k : ℕ) : ℕ :=
+  (s.map (fun e => min k e)).sum
+
+def numberAbove (s : Multiset ℕ) (k : ℕ) : ℕ :=
+  (s.filter (fun e => k < e)).card
+
+theorem minSum_succ (s : Multiset ℕ) (k : ℕ) :
+    minSum s (k+1) = minSum s k + numberAbove s k := by
+  induction s using Multiset.induction_on with
+  | empty => simp [minSum,numberAbove]
+  | cons e s ih =>
+    by_cases h : k < e
+    · have h1 : min (k+1) e = k+1 := min_eq_left (by omega)
+      have h2 : min k e = k := min_eq_left (by omega)
+      simp [minSum,numberAbove,h,h1,h2] at ih ⊢
+      omega
+    · have h1 : min (k+1) e = e := min_eq_right (by omega)
+      have h2 : min k e = e := min_eq_right (by omega)
+      simp [minSum,numberAbove,h,h1,h2] at ih ⊢
+      omega
+
+theorem numberAbove_succ (s : Multiset ℕ) (k : ℕ) :
+    numberAbove s k = numberAbove s (k+1) + s.count (k+1) := by
+  induction s using Multiset.induction_on with
+  | empty => simp [numberAbove]
+  | cons e s ih =>
+    by_cases h : e = k+1
+    · subst e
+      simp [numberAbove] at ih ⊢
+      omega
+    · by_cases h1 : k < e
+      · have h2 : k+1 < e := by omega
+        simp [numberAbove,h,h1,h2,Ne.symm h] at ih ⊢
+        omega
+      · have h2 : ¬ k+1 < e := by omega
+        simp [numberAbove,h,h1,h2,Ne.symm h] at ih ⊢
+        omega
+
+theorem exponents_recovered (s t : Multiset ℕ)
+    (hs : 0 ∉ s) (ht : 0 ∉ t)
+    (h : ∀ k : ℕ, minSum s k = minSum t k) : s = t := by
+  have habove : ∀ k, numberAbove s k = numberAbove t k := by
+    intro k
+    have h1 := minSum_succ s k
+    have h2 := minSum_succ t k
+    rw [h k,h (k+1)] at h1
+    omega
+  apply Multiset.ext.mpr
+  intro k
+  cases k with
+  | zero => simp [Multiset.count_eq_zero_of_notMem hs,Multiset.count_eq_zero_of_notMem ht]
+  | succ k =>
+    have h1 := numberAbove_succ s k
+    have h2 := numberAbove_succ t k
+    rw [habove k,habove (k+1)] at h1
+    omega
 
 -- Audit all declarations in this draft; execution still required.
 #print axioms LectureGroup
@@ -840,6 +940,14 @@ theorem symmetric_not_solvable (n : ℕ) (h : 5 ≤ n) :
 #print axioms a5_noncommutative
 #print axioms alternating_not_solvable
 #print axioms symmetric_not_solvable
-#eval IO.println "END GRP working draft 001"
+#print axioms sign_surjective
+#print axioms drop_trivial_factors
+#print axioms finite_abelian_prime_power_existence
+#print axioms minSum
+#print axioms numberAbove
+#print axioms minSum_succ
+#print axioms numberAbove_succ
+#print axioms exponents_recovered
+#eval IO.println "END GRP working draft 002"
 end
 end Tokuron.GRP
