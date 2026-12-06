@@ -1,9 +1,9 @@
 import Mathlib
 
-/- GRP verification candidate 008.
+/- GRP verification candidate 009.
 Source manuscript blob: 4d03664b0a2353e86e99dfd0d84c8af1e418d7ad
 Knowledge registry blob: 54438c15ede377ad83f4093e29489e79767e2cfd
-Revision after the 007 run (exit code 1); not verified. No Lean executable was available in the authoring environment.
+Revision after the 008 run (5 errors, 9 sorryAx dependencies, exit code 1); not verified. No Lean executable was available in the authoring environment.
 Mathlib alternative proofs are allowed. Coverage is described in GRP-coverage.md.
 -/
 set_option maxErrors 300
@@ -1083,9 +1083,16 @@ theorem s3_derived_group : commutator (Symmetric 3) = Alternating 3 := by
   · rw [← three_cycles_generate]
     apply (Subgroup.closure_le _).mpr
     intro g hg
-    have hAll : ∀ u : Symmetric 3, u.IsThreeCycle → ∃ a b : Symmetric 3, ⁅a,b⁆ = u := by
+    have hAll : ∀ u : Symmetric 3, u^3 = 1 →
+        ∃ a b : Symmetric 3, a*b*a⁻¹*b⁻¹ = u := by
       decide
-    obtain ⟨a,b,rfl⟩ := hAll g hg
+    have hthree : g.IsThreeCycle := hg
+    have hpow : g^3 = 1 := by
+      rw [← hthree.orderOf]
+      exact pow_orderOf_eq_one g
+    obtain ⟨a,b,hab⟩ := hAll g hpow
+    have hc : ⁅a,b⁆ = g := hab
+    rw [← hc]
     rw [commutator_eq_closure]
     exact Subgroup.subset_closure ⟨a,b,rfl⟩
 
@@ -1194,12 +1201,11 @@ theorem prime_square_group_classification [Finite G] (p : ℕ) [Fact p.Prime]
     rw [hcard] at hdim
     have hn : Module.finrank (ZMod p) (Additive G) = 2 :=
       Nat.pow_right_injective (Fact.out : p.Prime).one_lt hdim
-    let b := Module.finBasis (ZMod p) (Additive G)
-    let f := b.equivFun
-    have hF : Nonempty (Additive G ≃+ (Fin 2 → ZMod p)) := by
-      rw [← hn]
-      exact ⟨f.toAddEquiv⟩
-    exact ⟨hF.some.trans (two_coordinate_add_equiv (ZMod p))⟩
+    letI : Module.Finite (ZMod p) (Additive G) :=
+      Module.finite_of_finrank_pos (by rw [hn]; decide)
+    let b : Module.Basis (Fin 2) (ZMod p) (Additive G) :=
+      Module.finBasisOfFinrankEq (ZMod p) (Additive G) hn
+    exact ⟨b.equivFun.toAddEquiv.trans (two_coordinate_add_equiv (ZMod p))⟩
 
 -- GRP-W-13.6. Compute the total exponent at each prime directly from
 -- the cardinality of the prime-power decomposition.
@@ -1716,6 +1722,7 @@ noncomputable def equal_factors_add_equiv {ι κ : Type*} [Fintype ι] [Fintype 
   refine { toEquiv := F, map_add' := ?_ }
   intro x y
   funext j
+  obtain ⟨i,rfl⟩ := E.surjective j
   simp [F,Equiv.piCongr, map_add]
 
 -- The six representative lists correspond to the actual direct products.
@@ -1829,12 +1836,12 @@ theorem lecture_perm_matrix_basis (n : ℕ) (σ : Symmetric n) (i : Fin n) :
   by_cases h : j = σ i
   · subst j
     simp
-  · have hn : σ⁻¹ j ≠ i := by
+  · have hn : σ.symm j ≠ i := by
       intro he
       apply h
       calc
-        j = σ (σ⁻¹ j) := by simp
-        _ = σ i := by rw [he]
+        j = σ (σ.symm j) := (σ.apply_symm_apply j).symm
+        _ = σ i := congrArg σ he
     simp [Function.comp_apply,Pi.single_apply,h,hn]
 
 -- GRP-T-7.2: the product set HN is precisely the subgroup H ⊔ N.
@@ -1938,11 +1945,14 @@ def subgroupConjugationAction (G : Type*) [Group G] : MulAction G (Subgroup G) w
     ext x
     simp [Subgroup.mem_map,MulAut.conj_apply]
   mul_smul g h A := by
-    change A.map (MulAut.conj (g*h)) = (A.map (MulAut.conj h)).map (MulAut.conj g)
+    change A.map (MulAut.conj (g*h)).toMonoidHom =
+      (A.map (MulAut.conj h).toMonoidHom).map (MulAut.conj g).toMonoidHom
     rw [Subgroup.map_map]
-    congr 1
-    ext x
-    simp [MulAut.conj_apply,mul_assoc,mul_inv_rev]
+    have he : (MulAut.conj (g*h)).toMonoidHom =
+        (MulAut.conj g).toMonoidHom.comp (MulAut.conj h).toMonoidHom := by
+      ext x
+      simp [MulAut.conj_apply,mul_assoc,mul_inv_rev]
+    rw [he]
 
 theorem subgroup_action_stabilizer (A : Subgroup G) :
     letI : MulAction G (Subgroup G) := subgroupConjugationAction G
@@ -2358,6 +2368,6 @@ noncomputable def primary_decomposition_chosen (A : Type*) [CommGroup A] [Finite
 #print axioms unique_dependent_group_product
 #print axioms chosen_sylow
 #print axioms primary_decomposition_chosen
-#eval IO.println "END GRP Verification 008"
+#eval IO.println "END GRP Verification 009"
 end
 end Tokuron.GRP
