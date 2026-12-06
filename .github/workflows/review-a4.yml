@@ -1,0 +1,82 @@
+name: Review uniform A4 lecture PDFs
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'verification/a4-migration/**'
+      - '.github/workflows/review-a4.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: tokuron-a4-review
+  cancel-in-progress: true
+jobs:
+  review:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install pLaTeX and PDF inspection tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-lang-japanese texlive-latex-extra texlive-fonts-recommended poppler-utils lmodern fonts-ipafont
+      - name: Compile and inspect seven A4 candidates
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/tokuron-a4"
+          mkdir -p "$work" verification/a4-pdf-candidates
+          cp -a lectures tex scripts "$work/"
+          cp verification/a4-migration/tokuron-layout.tex "$work/tex/tokuron-layout.tex"
+          cp verification/a4-migration/tokuron-preamble.tex "$work/tex/tokuron-preamble.tex"
+          for id in CAL1 LIN1 SET CAL2 LIN2 TOP GRP; do
+            cp "verification/a4-migration/sources/$id.tex" "$work/lectures/$id/main.tex"
+            python3 -c 'from pathlib import Path; import sys; a,b=(Path(p).read_text() for p in sys.argv[1:]); assert a.split(r"\begin{document}",1)[1]==b.split(r"\begin{document}",1)[1], "Mathematical body changed"' "lectures/$id/main.tex" "$work/lectures/$id/main.tex"
+            bash "$work/scripts/build-pdf.sh" "$id"
+            if kpsewhich ptex-haranoaji.map >/dev/null && kpsewhich HaranoAjiMincho-Regular.otf >/dev/null && kpsewhich HaranoAjiGothic-Medium.otf >/dev/null; then
+              fontmap=ptex-haranoaji.map
+            elif kpsewhich ptex-ipa.map >/dev/null && kpsewhich ipam.ttf >/dev/null && kpsewhich ipag.ttf >/dev/null; then
+              fontmap=ptex-ipa.map
+            else
+              echo "No Japanese embedding font map" >&2; exit 1
+            fi
+            ( cd "$work/lectures/$id" && dvipdfmx -f "$fontmap" -o "$work/build/$id.pdf" main.dvi )
+            if grep -Ei 'undefined references|undefined citations|Reference .* undefined|Citation .* undefined' "$work/lectures/$id/main.log"; then exit 1; fi
+            cp "$work/build/$id.pdf" "verification/a4-pdf-candidates/$id.pdf"
+            pdfinfo "verification/a4-pdf-candidates/$id.pdf" | tee "verification/a4-pdf-candidates/$id.info.txt"
+            pdffonts "verification/a4-pdf-candidates/$id.pdf" | tee "verification/a4-pdf-candidates/$id.fonts.txt"
+            awk 'NR > 2 && NF >= 5 && $(NF-4) != "yes" {bad=1} END {exit bad}' "verification/a4-pdf-candidates/$id.fonts.txt"
+            grep -E 'Overfull|Underfull|LaTeX Warning' "$work/lectures/$id/main.log" > "verification/a4-pdf-candidates/$id.warnings.txt" || true
+            cp "$work/lectures/$id/main.aux" "verification/a4-pdf-candidates/$id.aux"
+          done
+          python3 - <<'PY'
+          import pathlib, re
+          for p in pathlib.Path('verification/a4-pdf-candidates').glob('*.info.txt'):
+              m=re.search(r'Page size:\s+([\d.]+) x ([\d.]+) pts',p.read_text())
+              assert m and abs(float(m[1])-595.28)<2 and abs(float(m[2])-841.89)<2, p
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lecture-pdfs-a4-review
+          path: verification/a4-pdf-candidates/*
+          if-no-files-found: error
+      - name: Save review candidates without replacing public PDFs
+        shell: bash
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f verification/a4-pdf-candidates
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Build seven uniform A4 review PDFs"
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then exit 0; fi
+            git fetch origin main
+            if ! git diff --quiet "$GITHUB_SHA" origin/main -- lectures tex scripts verification/a4-migration .github/workflows/review-a4.yml; then
+              echo "Source changed during review build; refusing to save stale PDFs."
+              exit 1
+            fi
+            git rebase origin/main
+          done
+          exit 1

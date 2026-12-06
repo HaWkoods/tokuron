@@ -1,0 +1,403 @@
+% !TeX program = pLaTeX
+% UTF-8; platex -kanji=utf8 SET.tex (twice), dvipdfmx CAL1.dvi
+\documentclass[a4paper,11pt,nomag,dvipdfmx]{jsarticle}
+\input{../../tex/tokuron-layout.tex}
+\usepackage{amsmath,amssymb,amsthm,bm,lmodern}
+\usepackage[dvipdfmx]{graphicx}
+\usepackage{tikz}
+\usepackage[dvipdfmx,hidelinks,bookmarksnumbered]{hyperref}
+\usepackage{pxjahyper}
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{0em}{2.5em}}
+\makeatother
+\newcommand{\R}{\mathbb R}\newcommand{\Q}{\mathbb Q}\newcommand{\N}{\mathbb N}\newcommand{\Z}{\mathbb Z}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\lec}[1]{\Needspace{9\baselineskip}\section{#1}}
+\newtheoremstyle{note}{7pt}{7pt}{\normalfont}{}{\bfseries}{}{1zw}{}
+\theoremstyle{note}
+\newtheorem{df}{定義}[section]
+\newtheorem{thm}[df]{定理}\newtheorem{pr}[df]{命題}\newtheorem{cor}[df]{系}\newtheorem{ax}[df]{公理}\newtheorem{ex}[df]{例}\newtheorem{problem}[df]{問}\newtheorem{worked}[df]{例題}
+\renewcommand{\proofname}{証明}
+\newenvironment{sol}{\begin{proof}[解]}{\end{proof}}
+\newcommand{\reflec}[1]{第\ref{#1}回}
+\newcommand{\F}{\mathbb K}\newcommand{\C}{\mathbb C}\newcommand{\mat}{\mathrm M}\newcommand{\rank}{\operatorname{rank}}\newcommand{\Span}{\operatorname{span}}\newcommand{\im}{\operatorname{Im}}\newcommand{\diag}{\operatorname{diag}}\newcommand{\norm}[1]{\lVert #1\rVert}
+\tokuronheader{集合と論理}
+\begin{document}
+\begin{center}
+{\large 特論}\par\vspace{9mm}
+{\LARGE\bfseries 集合と論理}\par\vspace{4mm}
+{\large 写像・順序・無限集合}\par\vspace{3mm}
+学部1年次前期\qquad 全15回\par\vspace{6mm}
+\end{center}
+\noindent\textbf{前提知識}\quad 高等学校までの数学と基礎的な論理．同時開講の微分積分学 I・線形代数学 I の知識は仮定しない．
+
+\noindent\textbf{到達目標}\quad 集合・写像を用いて数学的対象を記述し，同値関係，順序，濃度の理論を構築する．選択公理と整列定理，Zornの補題の同値性を証明し，後続の代数・解析・位相の基礎を確立する．
+
+\noindent\textbf{本講義の方針}\quad 古典論理と素朴な公理的集合論の立場を採る．自然数の通常の演算と帰納法を出発点とし，集合の存在を保証する公理を必要に応じて明示する．形式体系の構成や無矛盾性の議論は後続科目に譲る．選択公理を要する箇所を区別する．
+\hypersetup{pdftitle={集合と論理},pdfauthor={特論},pdfsubject={学部1年次前期 全15回}}
+\begingroup\small\tableofcontents\endgroup\clearpage
+\lec{数学的命題と論理記号}\label{l1}
+数学的な議論では，対象の性質と，性質から別の性質を導く規則とを区別する．ここでは古典論理を用い，形式的証明体系そのものは扱わない．
+\begin{df}[命題と論理結合子] 真または偽のいずれかの真理値をもつ文を命題という．命題 $P,Q$ に対し，否定 $\neg P$，連言 $P\land Q$，選言 $P\lor Q$，含意 $P\Rightarrow Q$，同値 $P\Leftrightarrow Q$ を次の真理値で定める．選言は両方が真の場合も含む．\end{df}
+\begin{center}
+\begin{tabular}{cc|ccccc}$P$&$Q$&$\neg P$&$P\land Q$&$P\lor Q$&$P\Rightarrow Q$&$P\Leftrightarrow Q$\\\hline
+真&真&偽&真&真&真&真\\真&偽&偽&偽&真&偽&偽\\偽&真&真&偽&真&真&偽\\偽&偽&真&偽&偽&真&真
+\end{tabular}
+\end{center}
+\begin{pr}[論理結合子の基本法則]\label{logic} 次の論理式の同値が成り立つ．
+\begin{align*}
+\neg\neg P&\Leftrightarrow P,\\
+\neg(P\land Q)&\Leftrightarrow(\neg P\lor\neg Q),\\
+\neg(P\lor Q)&\Leftrightarrow(\neg P\land\neg Q),\\
+(P\Rightarrow Q)&\Leftrightarrow(\neg P\lor Q)\Leftrightarrow(\neg Q\Rightarrow\neg P),\\
+(P\Leftrightarrow Q)&\Leftrightarrow((P\Rightarrow Q)\land(Q\Rightarrow P)).
+\end{align*}\end{pr}
+\begin{proof} いずれも真理値表の対応する列が一致することを確認すればよい．例えば $P\Rightarrow Q$ が偽であるのは $P$ が真かつ $Q$ が偽のときに限る．これは $\neg Q\Rightarrow\neg P$ が偽である場合と一致する．\end{proof}
+\begin{df}[述語と量化] 変数 $x$ の値により命題が定まる式 $P(x)$ を述語という．$\forall x\in X\,P(x)$ は $X$ のすべての元で $P$ が真であること，$\exists x\in X\,P(x)$ は $P$ が真となる元が少なくとも一つ存在することを表す．$\exists!x\in X\,P(x)$ はそのような元がただ一つ存在することを表す．量化される変数を束縛変数といい，量化の作用範囲外にある変数を自由変数という．\end{df}
+\begin{pr}[量化記号の否定]\label{quantneg} 次が成り立つ．
+\[\neg(\forall x\in X\,P(x))\Leftrightarrow\exists x\in X\,\neg P(x),\qquad
+\neg(\exists x\in X\,P(x))\Leftrightarrow\forall x\in X\,\neg P(x).\]
+\end{pr}
+\begin{proof} すべての元が性質を満たすことの否定は，性質を満たさない元が存在することである．第二式は第一式に $\neg P$ を用いて二重否定を除けばよい．\end{proof}
+\begin{ex}[量化の順序] 整数について $\forall x\exists y\ (x<y)$ は真であるが，$\exists y\forall x\ (x<y)$ は偽である．前者では $y=x+1$ と選べるが，後者では一つの $y$ が全整数より大きいことを要求している．\end{ex}
+\begin{worked}[一意存在の表現] $\exists!x\,P(x)$ を存在と一意性に分けよ．\end{worked}
+\begin{sol} $(\exists x\,P(x))\land(\forall x\forall y\,((P(x)\land P(y))\Rightarrow x=y))$ である．存在を示さずに一意性だけを示しても不十分である．\end{sol}
+\begin{problem} $\forall x\exists y\forall z\ P(x,y,z)$ の否定を書け．\end{problem}
+\begin{problem} $P\Rightarrow Q$ と $Q\Rightarrow R$ から $P\Rightarrow R$ が従うことを真理値表で確かめよ．\end{problem}
+
+\lec{証明法}\label{l2}
+\begin{df}[必要条件・十分条件] $P\Rightarrow Q$ が真であるとき，$P$ を $Q$ の十分条件，$Q$ を $P$ の必要条件という．$P\Leftrightarrow Q$ のとき互いに必要十分条件であるという．$Q\Rightarrow P$ を逆，$\neg Q\Rightarrow\neg P$ を対偶という．\end{df}
+\begin{pr}[直接証明・対偶・背理法] $P\Rightarrow Q$ を示すには $P$ を仮定して $Q$ を導けばよい．また $\neg Q$ を仮定して $\neg P$ を導いてもよい．命題 $P$ を示すために $\neg P$ から矛盾を導く方法を背理法という．\end{pr}
+\begin{proof} 第一は含意の真理値の定義，第二は命題\ref{logic}による．第三では $\neg P$ が真なら矛盾が真となるため $\neg P$ は偽，従って $P$ は真である．\end{proof}
+\begin{worked}[対偶の利用] 整数 $n$ の平方が偶数なら $n$ は偶数であることを示せ．\end{worked}
+\begin{sol} $n$ が奇数なら $n=2k+1$ と書けて $n^2=2(2k^2+2k)+1$ は奇数である．対偶を示したので結論を得る．逆も成り立つ（$n=2k$ なら $n^2=4k^2$）．\end{sol}
+\begin{worked}[背理法による不存在] 最大の整数は存在しないことを示せ．\end{worked}
+\begin{sol} 最大の整数 $m$ が存在すると仮定すると，整数 $m+1$ は $m$ より大きい．矛盾する．\end{sol}
+\begin{df}[反例] 全称命題 $\forall x\,P(x)$ に対して $\neg P(a)$ を満たす $a$ を反例という．命題\ref{quantneg}により反例が一つあれば全称命題は偽である．\end{df}
+\begin{ex}[逆は成立しない] $n$ が4の倍数ならば偶数であるが，逆は $n=2$ を反例とする．\end{ex}
+\begin{ax}[自然数の帰納法]\label{ind} $\N=\{1,2,\ldots\}$ とする．$P(1)$ が真であり，すべての $n\in\N$ について $P(n)\Rightarrow P(n+1)$ が成り立つならば $\forall n\in\N\,P(n)$ が成り立つ．本講義では自然数の通常の演算とこの原理を仮定する．$\N_0=\{0\}\cup\N$ についても始点を0とした同じ原理が成り立つ．\end{ax}
+\begin{pr}[自然数の整列性]\label{natwell} 自然数の空でない部分集合は最小元をもつ．\end{pr}
+\begin{proof} 最小元がないと仮定する．すると1は属さない．1から $n$ までのどの数も属さないと仮定すれば，$n+1$ が属すると最小元となるのでこれも属さない．帰納法により集合は空となり矛盾する．\end{proof}
+\begin{cor}[強い帰納法] 任意の $n\in\N$ に対し，すべての $k<n$ で $P(k)$ が成立するという仮定から $P(n)$ が従うなら，すべての $n$ で $P(n)$ が成立する．\end{cor}
+\begin{proof} 反例があればその最小元 $n$ に仮定を適用して矛盾する．\end{proof}
+\begin{worked}[帰納法の例] $1+3+\cdots+(2n-1)=n^2$ を示せ．\end{worked}
+\begin{sol} $n=1$ では成立する．$n$ で成立すれば次の和は $n^2+2n+1=(n+1)^2$ である．公理\ref{ind}を適用する．\end{sol}
+\begin{problem} $n\ge1$ に対し $2^n\ge n+1$ を示せ．\end{problem}
+\begin{problem} 「$a^2=b^2$ なら $a=b$」に整数の反例を与え，仮定を追加して真となる命題を作れ．\end{problem}
+
+\lec{集合}\label{l3}
+集合そのものをより基本的な概念で定義することはせず，所属 $\in$ を基本概念とする．集合を元とする集合も考える．本講義で扱う集合の存在については，次の諸公理と以降の公理を用いる．
+\begin{ax}[外延性]\label{ext} 二つの集合 $A,B$ が等しいことと，すべての $x$ について $x\in A\Leftrightarrow x\in B$ であることは同値である．\end{ax}
+\begin{df}[包含] $\forall x\in A\ (x\in B)$ のとき $A\subset B$ と書く．等号を許す．$A\subset B$ かつ $A\ne B$ のとき真部分集合といい $A\subsetneq B$ と書く．\end{df}
+\begin{pr}[集合の等式の判定]\label{subeq} $A=B$ と $A\subset B$ かつ $B\subset A$ は同値である．また $A\subset A$ であり，$A\subset B, B\subset C$ ならば $A\subset C$ である．\end{pr}
+\begin{proof} 包含の定義と外延性による．推移性については $x\in A$ から $x\in B$，次いで $x\in C$ を得る．\end{proof}
+\begin{ax}[分出]\label{sep} 集合 $A$ と，元の性質を表す式 $P(x)$ に対し，$x\in A$ かつ $P(x)$ を満たす元全体は集合をなす．これを $\{x\in A:P(x)\}$ と書く．\end{ax}
+\begin{ax}[対と和集合の存在]\label{pairunion} 任意の集合 $a,b$ に対し $a,b$ のみを元とする集合 $\{a,b\}$ が存在する．また集合 $\mathcal A$ に属する集合の元全体 $\bigcup\mathcal A$ は集合をなす．\end{ax}
+\begin{ax}[置換の原理]\label{replace} 集合 $A$ の各元 $x$ に対し，ある式で集合 $y$ が一意に定まるならば，得られる $y$ 全体は集合をなす．\end{ax}
+\begin{pr}[空集合の存在と一意性] 元を一つも含まない集合がただ一つ存在する．これを $\varnothing$ と書く．任意の集合 $A$ に対して $\varnothing\subset A$ である．\end{pr}
+\begin{proof} 既に存在を仮定した自然数全体から $\{n\in\N:n\ne n\}$ を分出すれば存在する．元をもたない二集合は外延性により一致する．空集合に属するが $A$ に属さない元はないので包含も従う．\end{proof}
+\begin{ex}[所属と包含] $\varnothing\subset\{\varnothing\}$ かつ $\varnothing\in\{\varnothing\}$ である．しかし $\{\varnothing\}\notin\{\varnothing\}$ である．所属と包含は異なる関係である．\end{ex}
+\begin{thm}[Russellのパラドックス]\label{russell} すべての集合を元とする集合は存在しない．\end{thm}
+\begin{proof} そのような集合 $U$ が存在すると仮定する．分出により $R=\{x\in U:x\notin x\}$ は集合となる．従って $R\in U$ であり，$R\in R\Leftrightarrow R\notin R$ となる．これは矛盾である．\end{proof}
+このため条件だけから無制限に集合を作ることはできない．条件を満たす対象をすべて論じることはできても，それらが一つの集合をなすことは別に保証しなければならない．
+\begin{problem} $A\subset B$ かつ $B\in C$ から $A\in C$ は一般には従わないことを示せ．\end{problem}
+\begin{problem} $\{a,b\}=\{c,d\}$ なら $(a=c\land b=d)\lor(a=d\land b=c)$ を示せ．\end{problem}
+
+\lec{集合の演算}\label{l4}
+\begin{df}[集合の演算] 集合 $A,B$ に対し
+\[A\cup B=\{x:x\in A\lor x\in B\},\quad A\cap B=\{x\in A:x\in B\},\quad A\setminus B=\{x\in A:x\notin B\}\]
+と定める．共通の全体集合 $X$ の部分集合 $A$ に対し $A^c=X\setminus A$ を補集合という．$A\cup B$ は $\bigcup\{A,B\}$ として存在し，他は分出で存在する．\end{df}
+\begin{pr}[集合演算の法則]\label{setlaws} 和・共通部分は可換，結合的である．また
+\begin{align*}
+ A\cap(B\cup C)&=(A\cap B)\cup(A\cap C),\\
+ A\cup(B\cap C)&=(A\cup B)\cap(A\cup C),\\
+ (A\cup B)^c&=A^c\cap B^c,\qquad (A\cap B)^c=A^c\cup B^c.
+\end{align*}
+さらに $A\subset B\Leftrightarrow A\cap B=A\Leftrightarrow A\cup B=B$ である．\end{pr}
+\begin{proof} 各辺への所属条件を比較する．第一式では $x\in A$ かつ ($x\in B$ または $x\in C$) であることが，右辺への所属と同値である．補集合の式は命題\ref{logic}による．包含と和・共通部分の関係は定義から従う．\end{proof}
+\begin{center}\begin{tikzpicture}[scale=.9]
+\draw (-2,-1.2) rectangle (2,1.2);\node at (1.75,1) {$X$};
+\begin{scope}\clip (-.55,0) circle (.9);\fill[gray!35] (.55,0) circle (.9);\end{scope}
+\draw (-.55,0) circle (.9);\draw (.55,0) circle (.9);\node at (-1,0) {$A$};\node at (1,0) {$B$};\node[below] at (0,-1.2) {$A\cap B$};
+\end{tikzpicture}\end{center}
+\begin{ax}[冪集合]\label{power} 任意の集合 $A$ の部分集合全体は集合をなす．これを $\mathcal P(A)$ と書き，冪集合という．\end{ax}
+\begin{ex}[冪集合の例] $A=\{a,b\}$ ($a\ne b$) のとき $\mathcal P(A)=\{\varnothing,\{a\},\{b\},A\}$ である．$\mathcal P(\varnothing)=\{\varnothing\}$ であり，冪集合は常に空でない．\end{ex}
+\begin{df}[対称差] $A\triangle B=(A\setminus B)\cup(B\setminus A)$ と定める．\end{df}
+\begin{worked}[対称差の消去] $A\triangle B=\varnothing$ と $A=B$ が同値であることを示せ．\end{worked}
+\begin{sol} 左辺が空なら $A\setminus B=B\setminus A=\varnothing$ だから $A\subset B,B\subset A$ である．命題\ref{subeq}により等しい．逆は明らかである．\end{sol}
+\begin{pr}[冪集合と包含] $A\subset B$ と $\mathcal P(A)\subset\mathcal P(B)$ は同値であり，$\mathcal P(A\cap B)=\mathcal P(A)\cap\mathcal P(B)$ である．\end{pr}
+\begin{proof} $A\subset B$ なら $S\subset A$ は $S\subset B$ を導く．逆は $A\in\mathcal P(A)$ による．第二式は $S\subset A\cap B$ が $S\subset A$ かつ $S\subset B$ と同値であることによる．\end{proof}
+\begin{problem} $A\triangle(B\triangle C)=(A\triangle B)\triangle C$ を示せ．\end{problem}
+\begin{problem} $\mathcal P(A\cup B)=\mathcal P(A)\cup\mathcal P(B)$ が成立するための必要十分条件を求めよ．\end{problem}
+
+\lec{直積と関係}\label{l5}
+\begin{df}[順序対] $(a,b)=\{\{a\},\{a,b\}\}$ と定める．この集合は公理\ref{pairunion}により存在する．\end{df}
+\begin{pr}[順序対の相等]\label{paireq} $(a,b)=(c,d)$ と $a=c,b=d$ は同値である．\end{pr}
+\begin{proof} 順序対を構成するすべての集合に共通する元は $a$ のみであるから，等しければ $a=c$．構成する集合の和は $\{a,b\}$ であるから $\{a,b\}=\{a,d\}$ となり $b=d$ が従う（$b=a$ の場合も含む）．逆は定義による．\end{proof}
+\begin{df}[直積] $A\times B=\{(a,b):a\in A,b\in B\}$ と定める．順序対は $\mathcal P(\mathcal P(A\cup B))$ の元なので分出で存在する．多項の組は順序対を繰り返して定める．\end{df}
+\begin{pr}[直積の演算] $(A\cup B)\times C=(A\times C)\cup(B\times C)$，$(A\cap B)\times C=(A\times C)\cap(B\times C)$ である．また $A\times B=\varnothing$ と $A=\varnothing$ または $B=\varnothing$ は同値である．\end{pr}
+\begin{proof} 各順序対の所属条件を比較すれば最初の二式を得る．両方の集合が空でなければそれぞれ一元をとって直積の元を作れる．逆は定義から従う．\end{proof}
+\begin{df}[二項関係] $R\subset A\times B$ を $A$ から $B$ への二項関係といい，$(a,b)\in R$ を $aRb$ と書く．$A=B$ のとき $A$ 上の関係という．$A$ 上の関係について
+\begin{enumerate}\item すべての $a$ で $aRa$（反射律），\item $aRb\Rightarrow bRa$（対称律），\item $aRb\land bRa\Rightarrow a=b$（反対称律），\item $aRb\land bRc\Rightarrow aRc$（推移律）
+\end{enumerate}を考える．\end{df}
+\begin{ex}[関係の具体例] 整数の大小関係 $\le$ は反射的，反対称的，推移的である．整数の差が偶数であるという関係は反射的，対称的，推移的である．いずれも他方の性質は一般には満たさない．\end{ex}
+\begin{df}[逆関係と関係の合成] $R\subset A\times B,S\subset B\times C$ に対し
+\[R^{-1}=\{(b,a):(a,b)\in R\},\quad S\circ R=\{(a,c):\exists b\in B\ (aRb\land bSc)\}\]
+と定める．後者は $A\times C$ の部分集合である．\end{df}
+\begin{pr}[関係の合成の結合律] 合成が定義されるとき $T\circ(S\circ R)=(T\circ S)\circ R$ である．また $(S\circ R)^{-1}=R^{-1}\circ S^{-1}$ である．\end{pr}
+\begin{proof} $(a,d)$ が第一の等式のいずれかの辺に属する条件は $aRb,bSc,cTd$ を満たす $b,c$ が存在することである．第二式は順序対の向きを逆にして存在条件を書き直せばよい．\end{proof}
+\begin{worked}[関係の合成の計算] 整数上で $aRb\Leftrightarrow b=a+1$，$bSc\Leftrightarrow c=2b$ とする．$S\circ R$ を求めよ．\end{worked}
+\begin{sol} 中間の元 $b$ は $a+1$ に限るから $a(S\circ R)c\Leftrightarrow c=2a+2$ である．\end{sol}
+\begin{problem} 関係 $R$ の推移性は $R\circ R\subset R$ と同値であることを示せ．\end{problem}
+\begin{problem} 対称的かつ反対称的な関係はどのような形であるか．\end{problem}
+
+\lec{写像}\label{l6}
+\begin{df}[写像]\label{map} 関係 $f\subset A\times B$ が，任意の $a\in A$ に対して $(a,b)\in f$ となる $b\in B$ をただ一つもつとき，$A$ から $B$ への写像という．この $b$ を $f(a)$ と書き，写像を $f:A\to B$ と表す．$A$ を定義域，$B$ を終域という．写像の等しさには定義域・終域の一致も要求する．$f$ の関係としての集合をグラフという．\end{df}
+\begin{pr}[写像の等しさ] 二つの写像 $f,g:A\to B$ について $f=g$ と $\forall a\in A\, f(a)=g(a)$ は同値である．\end{pr}
+\begin{proof} 各 $a$ の像が等しいことは二つのグラフの元が一致することと同値である．外延性を用いる．\end{proof}
+\begin{df}[写像の集合] $A$ から $B$ への写像全体を $B^A$ または $\mathrm{Map}(A,B)$ と書く．固定された $A,B$ に対して写像は $\mathcal P(A\times B)$ の元として分出できる．\end{df}
+\begin{ex}[空集合からの写像] $B^\varnothing$ は空のグラフをもつ唯一の写像からなる．$A\ne\varnothing$ なら $\varnothing^A=\varnothing$ である．\end{ex}
+\begin{df}[像と逆像]\label{image} $f:A\to B$ に対し $S\subset A,T\subset B$ の像，逆像をそれぞれ
+\[f(S)=\{b\in B:\exists a\in S\ (f(a)=b)\},\qquad f^{-1}(T)=\{a\in A:f(a)\in T\}\]
+と定める．$f(A)$ を写像 $f$ の像という．逆像の記号は逆写像の存在を仮定しない．\end{df}
+\begin{df}[単射・全射・全単射]\label{inj} $f:A\to B$ が単射であるとは $f(a)=f(a')\Rightarrow a=a'$ が成立すること，全射であるとは $f(A)=B$ であることをいう．両者を満たす写像を全単射という．\end{df}
+\begin{pr}[単射と全射のファイバーによる判定] $b\in B$ に対して $f^{-1}(\{b\})$ を $b$ のファイバーという．$f$ が単射であることとすべてのファイバーが高々一元からなることは同値である．全射であることとすべてのファイバーが非空であることは同値である．\end{pr}
+\begin{proof} 二元が同じファイバーに属することは像が等しいことにほかならない．ファイバーが非空であることは $b\in f(A)$ と同値である．\end{proof}
+\begin{center}\begin{tikzpicture}[>=stealth,scale=.85]
+\draw (-2,0) ellipse (.8 and 1.25);\draw (2,0) ellipse (.8 and 1.25);
+\node at (-2,1.5){$A$};\node at (2,1.5){$B$};
+\foreach \y in {.7,0,-.7}{\fill (-2,\y) circle (2pt);\fill (2,\y) circle (2pt);}
+\draw[->] (-1.9,.7)--(1.9,.7);\draw[->] (-1.9,0)--(1.9,.7);\draw[->] (-1.9,-.7)--(1.9,-.7);
+\node[above] at (0,1){$f$};\node[below] at (0,-1.35){単射でも全射でもない例};
+\end{tikzpicture}\end{center}
+\begin{worked}[終域と全射性] $f:\Z\to\Z$, $f(n)=2n$ は単射であるが全射でないことを示せ．\end{worked}
+\begin{sol} $2m=2n$ なら $m=n$ なので単射である．1のファイバーが空なので全射ではない．終域を偶数全体に変更すれば全単射になる．\end{sol}
+\begin{problem} $f:\Z\to\Z$, $f(n)=|n|$ の像とファイバーを求めよ．\end{problem}
+\begin{problem} $A\ne\varnothing$ のとき定数写像 $A\to B$ が単射または全射となる条件を求めよ．\end{problem}
+
+\lec{写像の合成と逆写像}\label{l7}
+\begin{df}[合成と恒等写像] $f:A\to B,g:B\to C$ に対し $(g\circ f)(a)=g(f(a))$ で合成写像 $g\circ f:A\to C$ を定める．$\mathrm{id}_A(a)=a$ で恒等写像を定める．\end{df}
+\begin{pr}[合成の基本性質]\label{compose} 写像の合成は結合的であり，$f\circ\mathrm{id}_A=\mathrm{id}_B\circ f=f$ である．単射同士の合成は単射，全射同士の合成は全射である．また $g\circ f$ が単射なら $f$ は単射，$g\circ f$ が全射なら $g$ は全射である．\end{pr}
+\begin{proof} 結合律は両辺の任意の元での値が $h(g(f(a)))$ であることによる．単射の合成について $g(f(a))=g(f(a'))$ から順に $f(a)=f(a')$，$a=a'$ を得る．全射の合成では $c$ の原像 $b$ をとり，さらに $b$ の原像 $a$ をとる．最後の二主張は $f(a)=f(a')\Rightarrow(g\circ f)(a)=(g\circ f)(a')$ と $(g\circ f)(A)\subset g(B)$ から従う．\end{proof}
+\begin{df}[逆写像・左逆・右逆] $g:B\to A$ が $g\circ f=\mathrm{id}_A$ を満たすとき左逆，$f\circ g=\mathrm{id}_B$ を満たすとき右逆という．両方を満たすとき逆写像といい $f^{-1}$ と書く．\end{df}
+\begin{thm}[逆写像の存在と一意性]\label{inverse} $f$ が全単射であることと逆写像をもつことは同値である．その場合逆写像は一意である．\end{thm}
+\begin{proof} 逆写像があれば命題\ref{compose}によって単射かつ全射である．逆に全単射なら各 $b$ のファイバーは一元のみを含むから，その元を $g(b)$ とすれば写像 $g$ が定まり，両方の恒等式を満たす．この $g$ は一意である．選択公理は不要である．\end{proof}
+\begin{pr}[片側逆の性質] 左逆をもつ写像は単射，右逆をもつ写像は全射である．$A\ne\varnothing$ ならば単射 $f:A\to B$ は左逆をもつ．\end{pr}
+\begin{proof} 前半は命題\ref{compose}による．後半は一元 $a_0\in A$ を固定し，$b\in f(A)$ ではその唯一の原像を，それ以外では $a_0$ を対応させればよい．全射の右逆の存在は第13回で扱う．\end{proof}
+\begin{thm}[像と逆像の演算法則]\label{imglaws} $S,S'\subset A,T,T'\subset B$ とする．
+\begin{align*}
+f(S\cup S')&=f(S)\cup f(S'),& f(S\cap S')&\subset f(S)\cap f(S'),\\
+f^{-1}(T\cup T')&=f^{-1}(T)\cup f^{-1}(T'),& f^{-1}(T\cap T')&=f^{-1}(T)\cap f^{-1}(T'),\\
+f^{-1}(B\setminus T)&=A\setminus f^{-1}(T),& f(f^{-1}(T))&=T\cap f(A),\\
+S&\subset f^{-1}(f(S)).&&
+\end{align*}
+単射なら第一行の包含と最後の包含は等号である．\end{thm}
+\begin{proof} 像について $b\in f(S\cup S')$ とは $S$ または $S'$ に $b$ の原像があることである．共通部分の元の像は双方の像に属する．単射なら双方の原像は一致するから逆包含も成立する．逆像については $a$ の像が $T$ や $T'$ に属する条件を書き換えればよい．$b\in f(f^{-1}(T))$ と $b\in T$ かつ $b$ に原像があることは同値である．最後の包含は $a\in S$ なら $f(a)\in f(S)$ から従い，単射なら $f(a)=f(s)$ ($s\in S$) から $a=s$ を得る．\end{proof}
+\begin{ex}[像と共通部分] $f:\Z\to\Z$, $f(n)=n^2$，$S=\{-1\},S'=\{1\}$ とする．$f(S\cap S')=\varnothing$ だが $f(S)\cap f(S')=\{1\}$ である．これは像が共通部分を保存しない例である．\end{ex}
+\begin{problem} $f^{-1}(f(S))=S$ がすべての $S\subset A$ で成り立つことと $f$ が単射であることの同値性を示せ．\end{problem}
+\begin{problem} 全単射 $f,g$ が合成できるとき $(g\circ f)^{-1}=f^{-1}\circ g^{-1}$ を示せ．\end{problem}
+
+\lec{集合族}\label{l8}
+\begin{df}[添字集合と集合族] 集合 $I$ の各元 $i$ に集合 $A_i$ を対応させる写像を集合族 $(A_i)_{i\in I}$ という．その値域が集合をなすことは置換の原理により保証される．\end{df}
+\begin{df}[任意和と任意共通部分] $A_i\subset X$ とする．
+\[\bigcup_{i\in I}A_i=\{x\in X:\exists i\in I\ (x\in A_i)\},\quad
+\bigcap_{i\in I}A_i=\{x\in X:\forall i\in I\ (x\in A_i)\}.\]
+空の添字集合に対して前者は $\varnothing$，後者は $X$ である．共通部分は空族のとき全体集合を明示する必要がある．\end{df}
+\begin{pr}[任意のDe Morganの法則]\label{demorgan} 共通の全体集合 $X$ において
+\[\left(\bigcup_{i\in I}A_i\right)^c=\bigcap_{i\in I}A_i^c,\qquad
+\left(\bigcap_{i\in I}A_i\right)^c=\bigcup_{i\in I}A_i^c.\]
+\end{pr}
+\begin{proof} 第一式の左辺に $x$ が属することは，$x\in A_i$ を満たす $i$ が存在しないことと同値である．命題\ref{quantneg}によりすべての $i$ で $x\notin A_i$ となる．第二式も同様である．\end{proof}
+\begin{pr}[逆像と任意の集合演算]\label{preimagefamily} $f:X\to Y$，$B_i\subset Y$ とすると
+\[f^{-1}\left(\bigcup_{i\in I}B_i\right)=\bigcup_{i\in I}f^{-1}(B_i),\qquad
+f^{-1}\left(\bigcap_{i\in I}B_i\right)=\bigcap_{i\in I}f^{-1}(B_i).\]
+\end{pr}
+\begin{proof} 第一式では $f(x)\in B_i$ となる $i$ が存在することを両辺の所属条件とする．第二式ではすべての $i$ について $f(x)\in B_i$ が成立することを用いる．\end{proof}
+\begin{df}[集合族の直積]\label{product} $U=\bigcup_{i\in I} A_i$ とする．直積を
+\[\prod_{i\in I} A_i=\{a\in U^I:\forall i\in I\ (a(i)\in A_i)\}\]
+と定める．元を $(a_i)_{i\in I}$ と書く．$I=\varnothing$ の場合は空の写像一つからなる．各 $i$ での値をとる写像 $\pi_i:\prod_j A_j\to A_i$ を射影という．\end{df}
+\begin{thm}[直積への写像の特徴づけ]\label{productup} 写像 $f_i:X\to A_i$ の族が与えられたとき，すべての $i$ で $\pi_i\circ f=f_i$ となる写像 $f:X\to\prod_i A_i$ がただ一つ存在する．\end{thm}
+\begin{proof} $f(x)=(f_i(x))_{i\in I}$ と定める．これは各 $i$ の成分が $A_i$ に属するため直積の元である．各成分が指定されているので一意である．この構成には選択公理は不要である．\end{proof}
+\begin{ex}[無限直積] $A_i=\{0,1\}$，$I=\N$ のとき直積は0と1からなる無限列全体である．一つでも空の因子があれば非空添字の直積は空になる．逆は一般の集合族では選択公理に関係する．\end{ex}
+\begin{worked}[指示関数] $S\subset X$ に対し $\chi_S:X\to\{0,1\}$ を $x\in S$ のとき1，それ以外で0と定める．$S\mapsto\chi_S$ が $\mathcal P(X)$ から $\{0,1\}^X$ への全単射であることを示せ．\end{worked}
+\begin{sol} $\chi_S$ から $S=\chi_S^{-1}(\{1\})$ を復元できる．任意の $g:X\to\{0,1\}$ は $S=g^{-1}(\{1\})$ の指示関数である．\end{sol}
+\begin{problem} $A\cap\bigcup_i B_i=\bigcup_i(A\cap B_i)$ を示せ．\end{problem}
+\begin{problem} $A\times(B\times C)$ と $(A\times B)\times C$ の間に自然な全単射を与えよ．\end{problem}
+
+\lec{同値関係}\label{l9}
+\begin{df}[同値関係] 集合 $X$ 上の反射的，対称的かつ推移的な関係を同値関係といい，$x\sim y$ と書く．$[x]=\{y\in X:y\sim x\}$ を $x$ の同値類という．\end{df}
+\begin{pr}[同値類の基本性質]\label{classes} $x\in[x]$ であり，次の三条件は同値である．
+\[x\sim y,\qquad [x]=[y],\qquad [x]\cap[y]\ne\varnothing.\]
+\end{pr}
+\begin{proof} 反射律により $x\in[x]$．$x\sim y$ なら推移律と対称律により $z\sim x$ と $z\sim y$ は同値である．等しい同値類は非空である．共通の元 $z$ があれば $x\sim z\sim y$ なので $x\sim y$．\end{proof}
+\begin{df}[分割と商集合] $X$ の空でない部分集合からなる族で，各元がただ一つの集合に属するもの（重複のない集合として考える）を分割という．同値類の集合 $X/{\sim}=\{[x]:x\in X\}$ を商集合といい，$q:X\to X/{\sim}$，$q(x)=[x]$ を商写像という．\end{df}
+\begin{thm}[同値関係と分割の対応] 同値関係の同値類全体は分割をなす．逆に分割 $\mathcal D$ に対し，同じ $D\in\mathcal D$ に属するという関係は同値関係であり，その同値類全体は $\mathcal D$ である．これらの対応は互いに逆である．\end{thm}
+\begin{proof} 命題\ref{classes}より同値類は非空で，等しくない同値類同士は交わらず，全体を覆う．逆に分割では各元の属する集合が一意なので，反射律・対称律は明らかであり，共通の中間元を含む二つの集合は一致するため推移律も成り立つ．その同値類は元の分割の各集合そのものである．\end{proof}
+\begin{ex}[整数の合同関係] 正整数 $m$ について $a\sim b\Leftrightarrow m\mid(a-b)$ と定める．差の加法と符号反転により同値関係である．商集合は $[0],\ldots,[m-1]$ の $m$ 元からなる（整数の除法による）．\end{ex}
+\begin{thm}[商写像の普遍性]\label{quotup} $q:X\to X/{\sim}$ と写像 $f:X\to Y$ に対して，$f=\bar f\circ q$ となる写像 $\bar f:X/{\sim}\to Y$ が存在するための必要十分条件は，$x\sim x'\Rightarrow f(x)=f(x')$ である．存在すれば一意である．\end{thm}
+\begin{proof} 必要性は $q(x)=q(x')$ から従う．十分性は $\bar f([x])=f(x)$ と定めることで示す．同値類の代表元を取り替えても値が変わらないので，写像として正しく定まる．商写像は全射であるから一意である．\end{proof}
+\begin{center}\begin{tikzpicture}[>=stealth]
+\node (X) at (0,1.2){$X$};\node (Q) at (4,1.2){$X/{\sim}$};\node (Y) at (4,-.4){$Y$};
+\draw[->] (X)--node[above]{$q$}(Q);\draw[->] (X)--node[below left]{$f$}(Y);\draw[->,dashed] (Q)--node[right]{$\bar f$}(Y);
+\end{tikzpicture}\end{center}
+\begin{thm}[写像の標準分解]\label{factor} $f:X\to Y$ に対し $x\sim x'\Leftrightarrow f(x)=f(x')$ と定めると同値関係であり，$\bar f:X/{\sim}\to f(X)$，$[x]\mapsto f(x)$ は全単射である．従って $f$ は商写像・全単射・包含写像の合成に分解される．\end{thm}
+\begin{proof} 等号の反射律，対称律，推移律によって同値関係となる．定理\ref{quotup}により写像が定まり，$\bar f([x])=\bar f([x'])$ なら定義により $[x]=[x']$．像への全射性は明らかである．\end{proof}
+\begin{worked}[代表元に依存しない演算] 整数の法 $m$ の合同関係について $[a]+[b]=[a+b]$ が定義できることを示せ．\end{worked}
+\begin{sol} $a\sim a',b\sim b'$ なら $(a+b)-(a'+b')=(a-a')+(b-b')$ は $m$ の倍数である．従って右辺は代表元に依存しない．\end{sol}
+\begin{problem} 同じ商集合に $[a][b]=[ab]$ が定義できることを示せ．\end{problem}
+\begin{problem} $f:X\to Y$ が単射であることと，定理\ref{factor}の同値類がすべて一元集合であることが同値であることを示せ．\end{problem}
+
+\lec{順序集合}\label{l10}
+\begin{df}[半順序と全順序] 反射的，反対称的かつ推移的な関係 $\le$ を半順序という．任意の二元 $x,y$ に対し $x\le y$ または $y\le x$ なら全順序という．$x\le y$ かつ $x\ne y$ を $x<y$ と書く．半順序を備えた集合を順序集合という．\end{df}
+\begin{ex}[包含順序と整除順序] $\mathcal P(X)$ は包含について順序集合である（命題\ref{subeq}）．$X$ に異なる二元があれば全順序ではない．正整数の関係 $a\le_d b\Leftrightarrow a\mid b$ も半順序である．反対称律は正整数で互いに割り切るなら等しいことから従う．\end{ex}
+\begin{df}[最大元・極大元] 順序集合 $P$ において $m\in P$ が任意の $x\in P$ に対して $x\le m$ なら最大元という．$m<x$ となる $x\in P$ が存在しないとき極大元という．順序を逆にして最小元・極小元を定義する．\end{df}
+\begin{pr}[最大元と極大元] 最大元は一意であり極大元である．全順序集合において極大元は最大元である．\end{pr}
+\begin{proof} 最大元が二つあれば互いに以下となるので反対称律で一致する．最大元より大きい元は存在しない．全順序で極大元 $m$ があれば任意の $x$ について $x\le m$ でなければ $m<x$ となるため矛盾する．\end{proof}
+\begin{ex}[最大元が存在しない例] $\{\{1\},\{2\}\}$ を包含で順序づけると両元が極大であるが最大元はない．\end{ex}
+\begin{df}[上界・下界・上限・下限] $S\subset P$ のすべての $s$ に対して $s\le u$ なら $u\in P$ を上界という．上界全体の最小元を上限と呼ぶ．順序を逆にして下界・下限を定義する．上限は存在する場合に一意である．\end{df}
+\begin{pr}[包含順序の上限と下限]\label{supset} $\mathcal A\subset\mathcal P(X)$ に対して，包含順序での上限は $\bigcup\mathcal A$，下限は $\bigcap\mathcal A$（空族の場合は $X$）である．\end{pr}
+\begin{proof} 各 $A\in\mathcal A$ は和に含まれ，すべての $A$ を含む集合は和を含む．よって和は最小上界である．共通部分については包含の向きを逆にすればよい．\end{proof}
+\begin{df}[鎖・整列集合・初切片]\label{wellorder} $P$ の部分集合で誘導順序が全順序となるものを鎖という．全順序集合 $W$ が整列されているとは，空でない任意の部分集合が最小元をもつことをいう．$w\in W$ に対して $W_{<w}=\{v\in W:v<w\}$ を $w$ の初切片という．\end{df}
+\begin{pr}[整列集合の基本性質]\label{initial} 整列集合の部分集合は誘導順序について整列される．下に閉じた部分集合 $S$（$s\in S,v<s\Rightarrow v\in S$）が真部分集合ならば $S=W_{<w}$ となる一意の $w\in W$ が存在する．\end{pr}
+\begin{proof} 部分集合の非空部分集合は $W$ の非空部分集合でもあるので最小元をもつ．$S\ne W$ なら $w=\min(W\setminus S)$ とおく．$v<w$ は $S$ に属し，$w$ 以上の元は下への閉性から $S$ に属さない．一意性は $w$ が補集合の最小元であることによる．\end{proof}
+\begin{worked}[辞書式順序] 二つの整列集合 $A,B$ に対し $A\times B$ を第一成分を優先する辞書式順序で整列できることを示せ．\end{worked}
+\begin{sol} $(a,b)<(a',b')$ を $a<a'$ または $a=a',b<b'$ と定める．全順序の公理は成分を比較すれば従う．非空部分集合 $S$ について第一成分全体の最小元 $a$ をとり，$\{b:(a,b)\in S\}$ の最小元 $b$ をとれば $(a,b)$ は $S$ の最小元である．\end{sol}
+\begin{problem} 整列集合には狭義減少する無限列が存在しないことを示せ．\end{problem}
+\begin{problem} $\mathcal P(\N)$ で極大元と最大元を求めよ．有限部分集合全体の順序集合ではどうか．\end{problem}
+
+\lec{集合の濃度}\label{l11}
+\begin{df}[濃度の比較] 集合 $A,B$ の間に全単射が存在するとき $A\sim_c B$ または $|A|=|B|$ と書き，等濃度という．単射 $A\to B$ が存在するとき $|A|\le |B|$ と書く．ここでは $|A|$ を比較のための記号として用い，濃度を代表する集合の選定は行わない．$|A|\le |B|$ かつ $|A|\ne|B|$ を $|A|<|B|$ と書く．\end{df}
+\begin{pr}[濃度比較の基本性質] 等濃度は反射律・対称律・推移律を満たす．濃度の大小は反射律・推移律を満たす．\end{pr}
+\begin{proof} 恒等写像，逆写像，合成写像を用いればよい（命題\ref{compose}，定理\ref{inverse}）．\end{proof}
+\begin{thm}[Schröder--Bernsteinの定理]\label{sb} 単射 $f:A\to B$ と $g:B\to A$ が存在するならば $A,B$ の間に全単射が存在する．\end{thm}
+\begin{proof} $A_0=A\setminus g(B)$ とし，$A_{n+1}=g(f(A_n))$ ($n\ge0$) と定める．$S=\bigcup_{n\ge0}A_n$ とおく．すると $S=A_0\cup g(f(S))$ であり，二項は交わらない．特に $A\setminus S\subset g(B)$ である．
+\[h(a)=\begin{cases} f(a)&(a\in S),\\g^{-1}(a)&(a\in A\setminus S)\end{cases}\]
+と定める（第二式の逆は $g:B\to g(B)$ の逆写像である）．単射 $f$ は $S$ を $f(S)$ に全単射に移す．また
+\[g(B\setminus f(S))=g(B)\setminus g(f(S))=A\setminus S\]
+であるから，$g^{-1}$ は $A\setminus S$ を $B\setminus f(S)$ に全単射に移す．二つの部分の像は交わらず，和が $B$ となる．従って $h$ は全単射である．\end{proof}
+\begin{center}\begin{tikzpicture}[>=stealth,scale=.95]
+\node at (0,1.15){$A$};\node at (4,1.15){$B$};
+\draw (0,-1.2) rectangle (1.5,.8);\draw (3,-1.2) rectangle (4.5,.8);\draw (0,-.1)--(1.5,-.1);\draw (3,-.1)--(4.5,-.1);
+\node at (.75,.35){$S$};\node at (.75,-.65){$A\setminus S$};\node at (3.75,.35){$f(S)$};\node at (3.75,-.65){$B\setminus f(S)$};
+\draw[->] (1.5,.35)--node[above]{$f$}(3,.35);\draw[->] (1.5,-.65)--node[above]{$g^{-1}$}(3,-.65);
+\end{tikzpicture}\end{center}
+\begin{df}[有限集合と無限集合] $[n]=\{1,\ldots,n\}$，$[0]=\varnothing$ とする．ある $n\in\N_0$ について $A$ と $[n]$ が等濃度であるとき有限集合という．そうでないとき無限集合という．\end{df}
+\begin{thm}[鳩の巣原理]\label{pigeon} $m>n$ ならば $[m]\to[n]$ なる単射は存在しない．従って有限集合の元の個数は一意である．\end{thm}
+\begin{proof} $n$ について帰納法で示す．$n=0$ のとき明らかである．$n+1$ に対し $m>n+1$ とし単射 $f:[m]\to[n+1]$ が存在すると仮定する．値域の置換を合成して $f(m)=n+1$ としてよい．単射性により $f$ を $[m-1]$ に制限すると $[n]$ への単射が得られるが，$m-1>n$ なので帰納法の仮定に反する．個数の一意性は全単射が両向きの単射を与えることによる．\end{proof}
+\begin{cor}[有限集合の部分集合] 有限集合 $A$ の任意の部分集合は有限であり，真部分集合の個数は $A$ より小さい．\end{cor}
+\begin{proof} $[n]$ の部分集合について $n$ の帰納法で示す．$n$ を含まなければ $[n-1]$ の部分集合であり，含めば $n$ を除いた集合の個数に1を加えればよい．真部分集合については除いた元が少なくとも一つあるため個数は $n-1$ 以下である．一般の $A$ では全単射を用いる．\end{proof}
+\begin{pr}[有限集合の和と直積] 有限集合の有限和，有限直積は有限である．二つの有限集合 $A,B$ が互いに素なら $|A\cup B|=|A|+|B|$（右辺は自然数の和），また $|A\times B|=|A|\,|B|$（右辺は自然数の積）である．\end{pr}
+\begin{proof} $A,B$ の元をそれぞれ列挙し，$A$ の列に $B\setminus A$ の列を続ければ和の重複のない列挙を得る．互いに素なら長さは両列の長さの和である．直積は $A$ の各元ごとに $B$ の全元を並べることで列挙できる．空集合の場合も含めて積の公式が従う．有限個の場合は帰納法で示される．\end{proof}
+\begin{worked}[無限集合の判定] $\N$ と偶数の正整数全体が等濃度であることを示し，$\N$ が無限集合であることを示せ．\end{worked}
+\begin{sol} $n\mapsto2n$ は全単射である．偶数全体は $\N$ の真部分集合であるから，$\N$ が有限なら前の系に反する．\end{sol}
+\begin{problem} 有限集合 $A$ 上の写像 $f:A\to A$ について，単射性と全射性の同値性を示せ．\end{problem}
+\begin{problem} $|A|\le|B|\le|C|$ かつ $|C|\le|A|$ なら三集合は等濃度であることを示せ．\end{problem}
+
+\lec{可算集合}\label{l12}
+\begin{df}[可算集合] $\N$ と等濃度である集合を可算無限集合といい，有限集合または可算無限集合を高々可算集合という．高々可算でない集合を非可算集合という．\end{df}
+\begin{thm}[高々可算性の判定]\label{count} 集合 $A$ が高々可算であることと，単射 $A\to\N$ が存在することは同値である．$A\ne\varnothing$ ならば，さらに全射 $\N\to A$ が存在することと同値である．\end{thm}
+\begin{proof} 高々可算なら単射をもつ．逆に $A$ を $\N$ の部分集合 $S$ と同一視する．$S$ が無限なら，最小元を順に除いて得る列 $s_1<s_2<\cdots$ は全ての $S$ の元を尽くす．実際 $s\in S$ より小さい自然数は有限個なので，いつまでも $s$ が選ばれないことはない．選択は最小元により一意に定まる．よって $S\sim_c\N$．$A\ne\varnothing$ が単射をもてば第7回の片側逆の性質から全射 $\N\to A$ を得る．全射 $p:\N\to A$ があれば，各 $a$ の原像の最小元をとる写像 $A\to\N$ は単射である．\end{proof}
+\begin{thm}[自然数の直積の可算性]\label{nn} $\N\times\N$ は可算無限集合である．従って高々可算集合の有限直積は高々可算である．\end{thm}
+\begin{proof} $(i,j)$ を $i+j=2,3,\ldots$ の順に，和が等しいものは $i$ の昇順に並べれば全ての組がちょうど一度現れる．厳密には $i+j=s$ の組は $s-1$ 個であり，番号は $(s-2)(s-1)/2+i$ となる．これは全単射である．二つの高々可算集合の直積は $\N^2$ に単射をもつから定理\ref{count}により高々可算である．有限直積については帰納法による．\end{proof}
+\begin{center}\begin{tikzpicture}[>=stealth,scale=.72]
+\foreach \i in {1,...,5}{\foreach \j in {1,...,5}{\fill (\i,\j) circle (2pt);}}
+\foreach \k in {1,...,5}{\node[below] at (\k,.8){\small\k};\node[left] at (.8,\k){\small\k};}
+\draw[->,thick] (1,1)--(1,2)--(2,1)--(1,3)--(2,2)--(3,1)--(1,4)--(2,3)--(3,2)--(4,1);
+\end{tikzpicture}\end{center}
+\begin{cor}[整数と有理数の可算性] $\Z,\Q$ は可算無限集合である．\end{cor}
+\begin{proof} $0,1,-1,2,-2,\ldots$ と並べることで $\Z$ は可算無限である．$\Z\times\N$ は定理\ref{nn}で可算であり，$(p,q)\mapsto p/q$ は $\Q$ への全射である．定理\ref{count}より高々可算であり，$\N\subset\Q$ なので無限である．\end{proof}
+\begin{pr}[列挙が指定された可算和]\label{countspecified} 高々可算集合の列 $(A_n)$ に対して，非空な各 $A_n$ の全射 $f_n:\N\to A_n$ が族として既に与えられているなら，$\bigcup_n A_n$ は高々可算である．\end{pr}
+\begin{proof} 和が非空なら $a_0$ をその元として一つ固定する．$F(n,k)=f_n(k)$ ($A_n\ne\varnothing$)，$F(n,k)=a_0$ ($A_n=\varnothing$) と定めると $\N^2$ から和への全射となる．定理\ref{nn}と定理\ref{count}より結論を得る．一般の場合に列挙を同時に選ぶ問題は次回で扱う．\end{proof}
+\begin{thm}[Cantorの定理]\label{cantor} 任意の集合 $A$ に対し $|A|<|\mathcal P(A)|$ である．\end{thm}
+\begin{proof} $a\mapsto\{a\}$ は単射である．全射 $f:A\to\mathcal P(A)$ が存在すると仮定する．$D=\{a\in A:a\notin f(a)\}$ とおくと $D\in\mathcal P(A)$．全射性から $f(d)=D$ となる $d\in A$ がある．しかし $d\in D\Leftrightarrow d\notin D$ となり矛盾する．従って全単射はない．\end{proof}
+\begin{cor}[二進無限列の非可算性] $\{0,1\}^{\N}$ は非可算である．\end{cor}
+\begin{proof} 第8回の指示関数による全単射から $\mathcal P(\N)$ と等濃度である．Cantorの定理と定理\ref{count}より高々可算ではない．\end{proof}
+\begin{problem} 有限語（0と1の有限列）全体は高々可算であることを，語の長さと二進表示を用いて示せ．\end{problem}
+\begin{problem} $A$ が無限なら $\mathcal P(A)$ から $A$ への単射は存在しないことを示せ（実は有限でも成立する）．\end{problem}
+
+\lec{選択公理}\label{l13}
+これまで有限個の集合から元を選ぶ操作，または最小元など一意に指定できる元を選ぶ操作を用いた．無限個の集合に対して各元を選ぶ方法が存在するとは限らず，その存在を次の公理で仮定する．
+\begin{df}[選択関数] 非空集合の族 $(A_i)_{i\in I}$ に対し，すべての $i\in I$ について $c(i)\in A_i$ を満たす写像 $c:I\to\bigcup_i A_i$ を選択関数という．\end{df}
+\begin{ax}[選択公理]\label{ac} 非空集合のみからなる任意の集合族は選択関数をもつ．特に添字集合が $\N$ である場合を可算選択公理という．\end{ax}
+\begin{thm}[選択公理の同値な表現]\label{acequiv} 次の三条件は同値である．
+\begin{enumerate}\item 選択公理．\item 非空集合からなる任意の集合族の直積は非空である．\item 任意の全射は右逆をもつ．\end{enumerate}\end{thm}
+\begin{proof} (1) と (2) は定義\ref{product}から同値である．(1) なら全射 $p:X\to Y$ の非空ファイバーの族 $(p^{-1}(\{y\}))_{y\in Y}$ に選択公理を適用して $s:Y\to X$ を得る．すると $p(s(y))=y$ なので (3)．(3) なら非空集合族に対し
+\[X=\{(i,a):i\in I,a\in A_i\},\qquad p:X\to I,\ (i,a)\mapsto i\]
+は全射である．右逆 $s$ は $s(i)=(i,c(i))$ の形であるから $c$ が選択関数となる．\end{proof}
+\begin{cor}[高々可算集合の可算和]\label{countunion} 可算個の高々可算集合の和は高々可算である．\end{cor}
+\begin{proof} 非空の各 $A_n$ について全射 $\N\to A_n$ の集合は定理\ref{count}により非空である．選択公理（ここでは可算選択で十分）によりこれらから全射の族を選び，命題\ref{countspecified}を適用する．\end{proof}
+\begin{thm}[無限集合と可算無限部分集合]\label{infinite} 無限集合 $A$ は可算無限部分集合をもつ．さらに $A$ が無限であることと，$A$ がその真部分集合と等濃度であることは同値である（選択公理のもとで）．\end{thm}
+\begin{proof} $A$ の非空部分集合全体に対する選択関数 $c$ を一つ固定する．$a_1=c(A)$ とし，$a_{n+1}=c(A\setminus\{a_1,\ldots,a_n\})$ とする．$A$ が無限なので各段階の差集合は非空である．こうして異なる元の列 $(a_n)$ を得る．$a_n\mapsto a_{n+1}$，列に属さない元はそのままとする写像は $A\to A\setminus\{a_1\}$ の全単射である．逆は有限集合の真部分集合の個数が小さいことから従う．\end{proof}
+\begin{worked}[選択と一意な対応] 全単射の逆写像を作るのに選択公理が必要か．\end{worked}
+\begin{sol} 不要である．定理\ref{inverse}で各ファイバーは一元集合であり，その唯一の元との対応は既にグラフの反転として定まる．任意に選ぶ必要がある非空ファイバーの族とは異なる．\end{sol}
+\begin{problem} 任意の非空集合 $A$ に対し $A^\N\ne\varnothing$ であることを選択公理を用いず示せ．\end{problem}
+\begin{problem} 選択公理を用いて無限集合が相異なる可算無限個の元からなる部分集合とその補集合に分割できることを示せ．\end{problem}
+
+\lec{整列定理とZornの補題}\label{l14}
+\begin{df}[初切片としての延長] $S,T\subset X$ に整列順序が与えられているとき，$S$ の順序が $T$ の誘導順序と一致し，$S=T$ または $S=T_{<t}$ ($t\in T$) であるなら，$T$ は $S$ の初切片としての延長であるという．\end{df}
+\begin{pr}[整列順序の整合的な合併]\label{wellunion} 初切片としての延長関係について鎖をなす整列された部分集合の族は，その和集合に各順序を合わせることで整列される．各部分集合は和集合の下に閉じた部分集合となる．\end{pr}
+\begin{proof} 鎖なので任意の有限個の元は一つの部分集合に属する．そこで順序の比較を行えば延長関係によって選び方に依存せず，全順序となる．和の非空部分集合 $U$ から一元 $u$ をとり，$u$ を含む族の一つ $S$ をとる．$U\cap S$ は非空でその最小元 $m$ がある．$S$ の外の元は $S$ のどの元よりも大きい（鎖で $S$ を延長する部分集合に属する）．従って $m$ は $U$ 全体の最小元である．最後の主張も初切片延長の定義から従う．空の鎖の和は空の整列集合とする．\end{proof}
+\begin{thm}[整列定理]\label{wellthm} 選択公理のもとで任意の集合 $X$ に整列順序を入れることができる．\end{thm}
+\begin{proof} $X$ の非空部分集合全体に対する選択関数 $c$ を固定する．$S\subset X$ の整列順序が各 $s\in S$ について
+\[s=c(X\setminus S_{<s})\]
+を満たすとき，この順序付き部分集合を適合的と呼ぶ．空集合は適合的である．適合的な順序付き部分集合全体は $\mathcal P(X)\times\mathcal P(X\times X)$ の部分集合として存在する．
+
+まず任意の二つ $S,T$ が初切片延長関係で比較可能であることを示す．$s\in S\cap T$ について，両方での $s$ の初切片が集合として等しく，その順序も一致するような $s$ 全体を $D$ とおく．$s\in D$ より小さい元は両方での初切片が一致するので $D$ に属する．従って $D$ は両方の下に閉じた部分集合であり，その上の順序は一致する．もし $D$ が両方の真部分集合なら，命題\ref{initial}によって $s=\min(S\setminus D),t=\min(T\setminus D)$ が存在し，両者の初切片は $D$ である．適合性から $s=c(X\setminus D)=t$ となる．すると $s\in D$ となり矛盾する．よって少なくとも一方は $D$ に等しい．これが比較可能性を示す．
+
+適合的な部分集合すべての和を $W$ とする．命題\ref{wellunion}により整列され，各適合的部分集合は $W$ の初切片または全体となる．$w\in W$ の初切片は $w$ を含む適合的部分集合の中での初切片と一致するから $W$ 自身も適合的である．もし $W\ne X$ なら $c(X\setminus W)$ を最後に付加すれば，さらに大きい適合的部分集合を得る．これは $W$ がすべての和であることに矛盾する．従って $W=X$ である．\end{proof}
+\begin{df}[Zornの補題の条件] 順序集合 $P$ の任意の鎖 $C\subset P$ が $P$ 内に上界をもつという条件を考える．空の鎖も含めるため，この条件は $P\ne\varnothing$ を要求する．\end{df}
+\begin{thm}[Zornの補題]\label{zorn} 任意の鎖が上界をもつ順序集合は極大元をもつ．整列定理からこの主張が従う．\end{thm}
+\begin{proof} $P$ に元の半順序とは別に整列順序 $\prec$ を入れる．$P$ の各 $p$ を整列順序に従って調べ，既に採用したすべての元と半順序で比較可能なら $p$ を採用し，そうでなければ採用しないという規則を考える．
+
+この規則が全体で実行できることを確認する．$P$ の初切片または全体を定義域とする0,1値写像で，各点の値がそれ以前の値から上の規則で決まっているものを許容写像とする（1が採用を表す）．二つの許容写像は共通の定義域で一致する．異なる値があれば最初の相違点で，それ以前の値は一致するため規則によって同じ値が要求され，矛盾する．従って全許容写像のグラフの和は許容写像となる．もし定義域が $P$ 全体でないなら，残りの最小元で規則に従って値を定め延長できるので，すべての和であることに反する．
+
+こうして得た採用元の集合 $C$ は鎖である．採用されなかった元はある採用元と比較不能なので，$C$ に加えられない．従って $C$ は包含について極大な鎖である．仮定により $C$ の上界 $u\in P$ が存在する．$u$ は全ての $C$ の元と比較可能なので $u\in C$．もし $u<v$ なら $v$ も $C$ の全元以上であり，鎖に追加できる．極大性により $v\in C$，従って $v\le u$ となって矛盾する．ゆえに $u$ は極大元である．\end{proof}
+\begin{thm}[選択公理・整列定理・Zornの補題の同値性]\label{three} 上の三原理は互いに同値である．\end{thm}
+\begin{proof} 既に選択公理から整列定理，整列定理からZornの補題を導いた．Zornの補題を仮定し，非空集合族 $(A_i)_{i\in I}$ に対して部分集合 $J\subset I$ 上の選択関数全体を考え，グラフの包含で順序づける．空写像を含む．鎖のグラフの和は，各定義域で値が一致するので，定義域の和の上の選択関数となる．従って全ての鎖は上界をもち，極大な部分選択関数 $c$ が存在する．定義域が $I$ に等しくなければ，残る添字 $i$ を一つとり $a\in A_i$ を選んで延長できる．矛盾するから $c$ は全域の選択関数である．\end{proof}
+\begin{worked}[極大な鎖の存在] 任意の順序集合 $P$ について，極大な鎖が存在することをZornの補題から示せ．\end{worked}
+\begin{sol} 鎖全体を包含で順序づける．その鎖の和は，再び $P$ の鎖であり上界を与える．空集合も鎖である．Zornの補題より極大元が存在する．\end{sol}
+\begin{problem} 整列定理から直接選択公理が従うことを，各 $A_i$ の最小元を用いて示せ．\end{problem}
+\begin{problem} Zornの補題で鎖の上界が集合自身に属するという条件が重要であることを，$\N$ の通常の順序で説明せよ．\end{problem}
+
+\lec{無限集合の構造}\label{l15}
+\begin{thm}[濃度の比較可能性]\label{cardcomp} 選択公理のもとで任意の二集合 $A,B$ について $|A|\le|B|$ または $|B|\le|A|$ が成り立つ．\end{thm}
+\begin{proof} $A$ の部分集合から $B$ への単射全体をグラフの包含で順序づける．空写像が存在し，鎖の和は単射である（任意の二組は鎖の一つの元に含まれる）．Zornの補題により極大な部分単射 $f$ を得る．定義域が $A$ 全体であれば前者が成立する．そうでなければ $a\in A\setminus\operatorname{dom}f$ をとれる．$B\setminus f(\operatorname{dom}f)$ に元 $b$ が存在すれば $(a,b)$ を追加して単射を延長でき，極大性に反する．従って $f$ は $B$ への全射であり，逆写像は $B\to A$ の単射を与える．\end{proof}
+\begin{df}[濃度の演算] 濃度の和・積・冪をそれぞれ
+\[|A|+|B|=|(A\times\{0\})\cup(B\times\{1\})|,\qquad
+|A|\,|B|=|A\times B|,\qquad |B|^{|A|}=|B^A|\]
+で表す．自然数の濃度を $\aleph_0=|\N|$ と書き，$\mathfrak c=2^{\aleph_0}=|\mathcal P(\N)|$ を連続体濃度という．\end{df}
+\begin{pr}[濃度演算の整合性] 上の演算は集合を等濃度な集合に置き換えても値が変わらない．積は可換であり，積の冪に関して
+\[|C|^{|A|\,|B|}=(|C|^{|B|})^{|A|}\]
+が成り立つ．\end{pr}
+\begin{proof} 全単射 $u:A\to A',v:B\to B'$ は直積の全単射 $(a,b)\mapsto(u(a),v(b))$ と，写像集合の全単射 $f\mapsto v\circ f\circ u^{-1}$ を与える．直和のタグ付き集合も成分ごとに全単射が得られる．積の可換性は順序対の交換による．最後の式は $f:A\times B\to C$ に対し $g(a)(b)=f(a,b)$ とすることで全単射 $C^{A\times B}\to(C^B)^A$ が得られることによる．逆対応は $g$ に対して $(a,b)\mapsto g(a)(b)$ である．\end{proof}
+\begin{pr}[可算濃度の演算] $\aleph_0+\aleph_0=\aleph_0$，$\aleph_0\cdot\aleph_0=\aleph_0$，$\aleph_0<\mathfrak c$，$\mathfrak c\cdot\mathfrak c=\mathfrak c$ が成り立つ．\end{pr}
+\begin{proof} 最初の式は自然数を奇数と偶数に分ければよい．第二式は定理\ref{nn}，第三式は定理\ref{cantor}による．最後の式は二つの二進無限列を奇数番目・偶数番目に交互に配置すると，一つの二進無限列との全単射が得られることによる．\end{proof}
+\begin{thm}[可算列の集合の濃度]\label{nseq} $|\N^\N|=\mathfrak c$ である．\end{thm}
+\begin{proof} 0,1列を各成分に1を足して自然数列へ移すと単射を得る．逆に自然数列 $f$ はそのグラフ $\{(n,f(n)):n\in\N\}$ によって $\mathcal P(\N^2)$ の元となり，この対応は単射である．定理\ref{nn}により $|\mathcal P(\N^2)|=\mathfrak c$ だからSchröder--Bernsteinの定理を適用する．\end{proof}
+\begin{worked}[連続体濃度の具体的実現] 有理数の下方に閉じた，空でなく全体でもなく最大元をもたない部分集合（Dedekind切断）の全体 $D$ の濃度を求めよ．\end{worked}
+\begin{sol} $D\subset\mathcal P(\Q)$ なので $|D|\le\mathfrak c$ である．逆に二進無限列 $b=(b_n)$ に対して，有理数 $s_k=\sum_{n=1}^k 2b_n3^{-n}$ を用い
+\[D_b=\{q\in\Q:\exists k\in\N\ (q<s_k)\}\]
+とおく．$0\le s_k\le1$ なので空でも全体でもなく，下方に閉じ，任意の $q<s_k$ に対し $q<(q+s_k)/2<s_k$ だから最大元をもたない．相異なる二列 $b,d$ の最初の相違点を $m$ とし $b_m=0,d_m=1$ とする．共通の第 $m-1$ 項までの和を $t$ とすれば，$b$ のすべての部分和は $t+3^{-m}$ 以下，$d$ の第 $m$ 部分和は $t+2\cdot3^{-m}$ である．この二つの有理数の間の有理数は $D_d$ に属するが $D_b$ に属さない．従って $b\mapsto D_b$ は単射である．定理\ref{sb}より $|D|=\mathfrak c$．実数をDedekind切断として構成した場合，これは実数集合の濃度を与える．実数の構成・完備性は本講義の範囲外である．\end{sol}
+\begin{df}[フィルター] 非空集合 $X$ の部分集合族 $\mathcal F\subset\mathcal P(X)$ が $X\in\mathcal F$，$\varnothing\notin\mathcal F$，$A,B\in\mathcal F\Rightarrow A\cap B\in\mathcal F$，$A\in\mathcal F,A\subset B\subset X\Rightarrow B\in\mathcal F$ を満たすときフィルターという．包含について極大なフィルターを超フィルターという．\end{df}
+\begin{thm}[超フィルターの存在]\label{ultra} 任意のフィルターは超フィルターに含まれる．\end{thm}
+\begin{proof} 与えられたフィルター $\mathcal F$ を含むフィルター全体を包含で順序づける．空鎖には $\mathcal F$ が上界を与える．非空鎖の和は $X$ を含み空集合を含まず，上方に閉じている．和の二元は鎖の一つのフィルターに同時に属するので，共通部分も和に属する．従って和はフィルターであり，鎖の上界である．Zornの補題を適用して極大フィルターを得る．\end{proof}
+\begin{thm}[有限交叉性とフィルター]\label{fip} $X\ne\varnothing$ とし，$\mathcal A\subset\mathcal P(X)$ の任意の有限個の元の共通部分が非空であるとする（有限交叉性）．このとき $\mathcal A$ を含むフィルターが存在する．\end{thm}
+\begin{proof} $\mathcal A$ の有限個の元の共通部分を含む $X$ の部分集合全体を $\mathcal F$ とする．空の共通部分は $X$ である．有限交叉性により $\varnothing\notin\mathcal F$．$X\in\mathcal F$ と上方閉性は定義から従う．二つの元を与える有限共通部分をさらに交わらせれば，それらの共通部分が $\mathcal F$ に属することが分かる．従って $\mathcal F$ はフィルターであり $\mathcal A\subset\mathcal F$ である．\end{proof}
+\begin{thm}[超フィルターの特徴づけ]\label{ultrachar} フィルター $\mathcal U$ が超フィルターであるための必要十分条件は，任意の $A\subset X$ について $A\in\mathcal U$ または $X\setminus A\in\mathcal U$ が成り立つことである．両方が属することはない．\end{thm}
+\begin{proof} 両方が属せば共通部分である空集合が属して矛盾する．$\mathcal U$ が極大で $A\notin\mathcal U$ とする．もし $X\setminus A\notin\mathcal U$ なら，任意の $B\in\mathcal U$ は $A$ と交わる（交わらなければ $B\subset X\setminus A$ となる）．従って $\mathcal U\cup\{A\}$ は有限交叉性をもち，定理\ref{fip}によりこれを含むフィルターが存在し，極大性に反する．逆に条件が成立するなら，真に大きいフィルターは $\mathcal U$ に属さないある $A$ と，既に $\mathcal U$ に属するその補集合をともに含むことになり矛盾する．\end{proof}
+\begin{problem} $|\N^\N|=|\mathcal P(\N)|$ を別の具体的な単射の組によって示せ．\end{problem}
+\begin{problem} 無限集合 $X$ に対し $\{A\subset X:X\setminus A\text{ は有限}\}$ がフィルターであることを示し，定理\ref{ultra}によってこれを含む超フィルターの存在を導け．\end{problem}
+
+\Needspace{8\baselineskip}\section*{後続講義への接続}\addcontentsline{toc}{section}{後続講義への接続}
+\begin{description}
+\item[位相空間論] 任意和・共通部分，逆像の法則，直積・商写像の特徴づけを開集合系の定義および積位相・商位相に用いる．整列性・選択公理・超フィルターの存在は積のコンパクト性の議論に利用する．
+\item[線形代数学 II・代数学] 商集合の普遍性を商空間・剰余群・剰余環に，Zornの補題を極大な部分構造の存在に用いる．
+\item[解析学・確率論] 可算集合，可算和，選択公理は点列による特徴づけ，測度論，確率空間の構成に利用する．
+\item[数理論理学・公理的集合論] 本講義の論理記号および公理を形式的に扱い，証明と意味論，順序数と基数の理論へ進む．
+\end{description}
+\section*{参考文献}\addcontentsline{toc}{section}{参考文献}
+\begin{enumerate}
+\item Paul R. Halmos, \textit{Naive Set Theory}, Springer, 1974. \url{https://doi.org/10.1007/978-1-4757-1645-0}．主として第1--10節，第14--17節，第22--25節を参照．
+\end{enumerate}
+本文は特論のカリキュラムに従う独自の構成である．論理と証明法の導入，定理の配置，例題・演習は本講義の到達目標に合わせて構成した．
+\end{document}

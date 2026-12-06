@@ -1,0 +1,10 @@
+% Shared A4 portrait layout for Tokuron. No mathematical definitions.
+\usepackage[a4paper,top=25mm,bottom=25mm,left=25mm,right=25mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr,needspace}
+\newcommand{\tokuronheader}[1]{\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 特論\quad #1}\fancyhead[R]{\small\thepage}\renewcommand{\headrulewidth}{0.3pt}}
+\setlength{\parindent}{1zw}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setcounter{tocdepth}{1}
