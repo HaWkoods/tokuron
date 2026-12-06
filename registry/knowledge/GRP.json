@@ -4,7 +4,7 @@
   "course_title": "群論",
   "semester": 3,
   "source_path": "lectures/GRP/main.tex",
-  "source_blob_sha": "8b0dc55e70828084fdd8722a1dffa56e0aba2a34",
+  "source_blob_sha": "4d03664b0a2353e86e99dfd0d84c8af1e418d7ad",
   "numbering": "lecture.shared_statement_counter",
   "prerequisites": [
     {
@@ -40,6 +40,8 @@
       ],
       "prior_knowledge_ids": [
         "SET-A-2.7",
+        "LIN1-D-1.1",
+        "LIN1-D-5.1",
         "SET-D-7.1",
         "SET-T-7.4",
         "LIN1-T-2.4",
@@ -389,10 +391,10 @@
       "number": "1.4",
       "kind": "命題",
       "environment": "pr",
-      "title": "置換群と一般線形群",
+      "title": "加法群・乗法群・置換群・一般線形群",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "集合 $X$ の全単射全体 $\\operatorname{Sym}(X)$ は合成について群である．体 $K$ 上の可逆 $n$ 次正方行列全体 $\\operatorname{GL}_n(K)$ は行列積について群である．また線形空間 $V$ の線形自己同型全体 $\\operatorname{GL}(V)$ は合成について群である．",
+      "statement_tex": "整数全体 $\\mathbb Z$ と線形空間 $V$ は加法について Abel 群，体 $K$ の非零元全体 $K^\\times=K\\setminus\\{0\\}$ は乗法について Abel 群である．集合 $X$ の全単射全体 $\\operatorname{Sym}(X)$ は合成について群である．体 $K$ 上の可逆 $n$ 次正方行列全体 $\\operatorname{GL}_n(K)$ は行列積について群である．また線形空間 $V$ の線形自己同型全体 $\\operatorname{GL}(V)$ は合成について群である．",
       "tex_labels": [
         "basicexamples"
       ],
@@ -404,6 +406,8 @@
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [
+        "LIN1-D-1.1",
+        "LIN1-D-5.1",
         "SET-D-7.1",
         "SET-T-7.4",
         "LIN1-T-2.4",
@@ -411,7 +415,7 @@
         "LIN1-P-9.6",
         "LIN1-P-9.8"
       ],
-      "proof_or_solution_tex": "写像の合成と逆写像の性質（集合と論理 定義7.1，定理7.4）から第一の主張を得る．行列演算の法則と逆行列の積公式（線形代数学 I 定理2.4，命題2.8）から第二を得る．線形写像の合成と逆の線形性（線形代数学 I 命題9.6，命題9.8）から第三を得る．",
+      "proof_or_solution_tex": "加法群と乗法群の公理は整数の演算，線形空間の定義および体の定義（線形代数学 I 定義1.1，定義5.1）から従う．写像の合成と逆写像の性質（集合と論理 定義7.1，定理7.4）から置換群を得る．行列演算の法則と逆行列の積公式（線形代数学 I 定理2.4，命題2.8）から一般線形群を得る．線形写像の合成と逆の線形性（線形代数学 I 命題9.6，命題9.8）から $\\operatorname{GL}(V)$ についての主張を得る．",
       "explicit_refs": []
     },
     {
@@ -684,10 +688,10 @@
       "number": "3.2",
       "kind": "命題",
       "environment": "pr",
-      "title": "整数の部分群",
+      "title": "整数の部分群と Bézout の等式",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "加法群 $\\mathbb Z$ の部分群は一意の非負整数 $d$ により $d\\mathbb Z$ と書ける．",
+      "statement_tex": "加法群 $\\mathbb Z$ の部分群は一意の非負整数 $d$ により $d\\mathbb Z$ と書ける．特に整数 $m,n$ がともに零でなければ，ある整数 $u,v$ に対して $\\gcd(m,n)=um+vn$ である．ここで「ともに零でない」とは $(m,n)\\ne(0,0)$ の意味である．",
       "tex_labels": [
         "zsub"
       ],
@@ -699,7 +703,7 @@
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "零部分群では $d=0$．それ以外では最小の正元 $d$ をとる．任意の $m$ を $m=qd+r$，$0\\le r<d$ と除法で表すと $r=m-qd$ も部分群に属するため $r=0$．逆の包含と一意性は明らか．",
+      "proof_or_solution_tex": "零部分群では $d=0$．それ以外では最小の正元 $d$ をとる．任意の元 $t$ を $t=qd+r$，$0\\le r<d$ と除法で表すと $r=t-qd$ も部分群に属するため $r=0$．逆の包含と一意性は明らか．$m\\mathbb Z+n\\mathbb Z$ は非零部分群なので $d\\mathbb Z$ ($d>0$) と書ける．$d$ は $m,n$ の公約数であり，任意の公約数は $d=um+vn$ を割るので $d=\\gcd(m,n)$ となる．",
       "explicit_refs": []
     },
     {
@@ -1005,10 +1009,10 @@
       "number": "4.6",
       "kind": "問",
       "environment": "problem",
-      "title": "Lagrange の逆",
+      "title": "位数の制約",
       "title_origin": "source",
       "status": "exercise_unsolved",
-      "statement_tex": "$S_3$ の部分群の位数として可能な値を予想し，後の置換群の記述を用いて確かめよ．",
+      "statement_tex": "位数 $18$ の群の元について，Lagrange の定理から排除できる位数を述べよ．また位数 $9$ の部分群の指数を求めよ．",
       "tex_labels": [
         "q4"
       ],
@@ -3077,11 +3081,13 @@
     {
       "title": "整数の初等的な事実",
       "status": "assumed_school_arithmetic",
-      "statement_tex": "整数の除法，素因数分解，最大公約数とBézoutの等式"
+      "statement_tex": "整数の除法，素因数分解，最大公約数の基本性質"
     }
   ],
   "explicit_prior_knowledge_ids": [
     "SET-A-2.7",
+    "LIN1-D-1.1",
+    "LIN1-D-5.1",
     "SET-D-7.1",
     "SET-T-7.4",
     "LIN1-T-2.4",
