@@ -1,6 +1,6 @@
-# GRP 現行形式化対応表 006b（提出前）
+# GRP 現行形式化対応表 007（初回検証候補・未実行）
 
-固定原稿 blob `4d03664b0a2353e86e99dfd0d84c8af1e418d7ad`、知識台帳 blob `54438c15ede377ad83f4093e29489e79767e2cfd`、Lean blob `95da95efdc4143af0da637a77035bbf3e0d3f077`。
+固定原稿 blob `4d03664b0a2353e86e99dfd0d84c8af1e418d7ad`、知識台帳 blob `54438c15ede377ad83f4093e29489e79767e2cfd`、Lean blob `23c523a6425ba94fb93c51c41b977492b8438656`。
 
 対象81件。下表は原稿の仮定・結論と候補宣言の対応を静的に整理したもの。全宣言は未実行。宣言名があることは完全な定式化・証明の成功を意味しない。未解答の問15件は対象外。別証明の相違は GRP-coverage.md を参照。原稿・台帳は変更していない。
 
@@ -43,8 +43,8 @@
 | GRP-D-7.3 | 直積 | `product_group`、`product_projection` | 型検査・仮定と結論の再確認 |
 | GRP-T-7.4 | 内部直積 | `internal_direct_product` | 型検査・仮定と結論の再確認 |
 | GRP-W-7.5 | 中国剰余型の同型 | `chinese_remainder` | 型検査・仮定と結論の再確認 |
-| GRP-D-8.1 | 対称群と巡回置換 | `Symmetric`、`transposition`、`cyclicPermutation` | 明示された順序付き巡回記法 (a₁ … aᵣ) の構成と IsCycle の対応を確認する余地あり。 |
-| GRP-T-8.2 | 互いに素な巡回置換への分解 | `cycle_factor_unique`、`permutation_order_lcm`、`cycle_factor_exists` | 型検査・仮定と結論の再確認 |
+| GRP-D-8.1 | 対称群と巡回置換 | `Symmetric`、`transposition`、`cyclicPermutation`、`orderedCycle`、`ordered_cycle_apply`、`ordered_cycle_fixes_outside`、`ordered_cycle_is_cycle` | 型検査未実行。 |
+| GRP-T-8.2 | 互いに素な巡回置換への分解 | `cycle_factor_unique`、`permutation_order_lcm`、`cycle_factor_exists`、`ordered_cycle_rotate`、`ordered_cycle_equality` | 型検査・仮定と結論の再確認 |
 | GRP-P-8.3 | 互換による生成 | `swaps_generate` | 型検査・仮定と結論の再確認 |
 | GRP-D-8.4 | 符号と交代群 | `permSign`、`Alternating`、`alternating_kernel`、`lecturePermMatrix`、`lecture_perm_matrix_basis`、`lecture_perm_matrix_sign` | 原稿の向きに合わせた置換行列の候補を追加したが、基底への作用と符号の型検査を要する。 |
 | GRP-P-8.5 | 符号と三巡回置換 | `alternating_card`、`three_cycles_generate`、`sign_surjective` | 型検査・仮定と結論の再確認 |
@@ -53,7 +53,7 @@
 | GRP-P-9.2 | 作用と置換準同型 | `action_to_hom`、`action_of_hom`、`action_of_hom_apply`、`action_hom_roundtrip`、`action_roundtrip_apply` | 型検査・仮定と結論の再確認 |
 | GRP-T-9.3 | Cayley の定理 | `regular_perm_hom`、`regular_perm_injective`、`cayley_embedding` | 型検査・仮定と結論の再確認 |
 | GRP-D-9.4 | 軌道・固定部分群 | `orbitOf`、`stabilizerOf`、`LectureTransitive` | 型検査・仮定と結論の再確認 |
-| GRP-T-9.5 | 軌道・固定部分群定理 | `orbit_stabilizer`、`orbit_card_index`、`orbits_partition`、`orbit_representative` | 軌道分割の被覆は mem_orbit_self で直接得られるが独立宣言は未追加。 |
+| GRP-T-9.5 | 軌道・固定部分群定理 | `orbit_stabilizer`、`orbit_card_index`、`orbits_partition`、`orbit_representative`、`orbits_cover` | 型検査未実行。 |
 | GRP-W-9.6 | 剰余類への作用 | `coset_action`、`coset_stabilizer` | 型検査・仮定と結論の再確認 |
 | GRP-D-10.1 | 共役と正規化群 | `conjugationAction`、`normalizerOf`、`conjugacyClasses`、`conjugation_action_formula` | 型検査・仮定と結論の再確認 |
 | GRP-P-10.2 | 共役作用の固定部分群 | `normalizer_contains`、`normal_in_normalizer`、`conjugation_stabilizer`、`subgroupConjugationAction`、`subgroup_action_stabilizer` | 型検査・仮定と結論の再確認 |
@@ -68,10 +68,10 @@
 | GRP-D-12.1 | Sylow 部分群 | `LectureSylow`、`sylow_card`、`sylow_of_card` | 型検査・仮定と結論の再確認 |
 | GRP-T-12.2 | Sylow の第一定理 | `sylow_exists`、`sylow_prime_power_exists` | 型検査・仮定と結論の再確認 |
 | GRP-T-12.3 | Sylow の第二定理 | `p_subgroup_contained`、`sylow_conjugate` | 型検査・仮定と結論の再確認 |
-| GRP-T-12.4 | Sylow の第三定理 | `sylow_count`、`sylow_unique_iff_normal` | Sylowの指数 m と原稿の p^a m 表記の一致を明示する補題は未追加。 |
+| GRP-T-12.4 | Sylow の第三定理 | `sylow_count`、`sylow_unique_iff_normal`、`sylow_index_remainder`、`sylow_count_remainder` | 型検査未実行。 |
 | GRP-W-12.5 | 位数15の群 | `sylow_count_15_five`、`sylow_count_15_three`、`group_order_fifteen_cyclic` | 型検査・仮定と結論の再確認 |
 | GRP-P-13.1 | 互いに素な指数への分解 | `coprime_exponent_components`、`coprime_exponent_intersection`、`annihilatorSubgroup`、`coprime_exponent_direct_product` | 型検査・仮定と結論の再確認 |
-| GRP-C-13.2 | 素数ごとの分解 | `primary_decomposition` | 各素数にただ一つのSylow部分群を選ぶ直積との同型を明示する余地あり。 |
+| GRP-C-13.2 | 素数ごとの分解 | `primary_decomposition`、`chosen_sylow`、`primary_decomposition_chosen` | 型検査未実行。 |
 | GRP-T-13.3 | 有限 Abel $p$ 群の巡回分解 | `abelian_prime_power_decomposition_with_trivial_factors`、`finite_abelian_p_decomposition` | 型検査・仮定と結論の再確認 |
 | GRP-T-13.4 | 巡回分解の一意性 | `torsionPart`、`torsionPartEquiv`、`torsion_count_invariant`、`min_difference`、`finite_abelian_p_exponents_unique` | 型検査・仮定と結論の再確認 |
 | GRP-C-13.5 | 有限 Abel 群の基本定理 | `finite_abelian_cyclic_product`、`finite_abelian_classification`、`prime_power_factor_uniqueness` | 型検査・仮定と結論の再確認 |
@@ -88,8 +88,8 @@
 | GRP-T-15.4 | $A_5$ の単純性 | `a5_simple`、`a5_noncommutative` | 型検査・仮定と結論の再確認 |
 | GRP-C-15.5 | 非可解群の存在 | `alternating_not_solvable`、`symmetric_not_solvable` | 型検査・仮定と結論の再確認 |
 
-## 提出条件
+## 初回検証の条件
 
-- 現段階は作業版。少なくとも巡回記法、素数ごとのSylow直積、指数 m の橋渡しを再確認し、未実行コードの整合性を確認する。
-- 公理依存性監査 266 件の命令を設置したが未実行。
-- Lean/lake は制作環境で利用できず、ユーザーのMathlib版との照合も未了。正式なユーザー実行依頼は保留する。
+- 全81件の候補宣言を記述。検証成功・完成認定ではない。
+- 公理依存性監査 278 件、未実行。Leanの実行ログを受領して修正・判定する。
+- 固定コミット `bb9db4d963dce83dcd35a8e8e7a5ae1590035162`。原稿・台帳は不変。
