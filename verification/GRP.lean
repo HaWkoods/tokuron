@@ -1,14 +1,14 @@
 import Mathlib
 
-/- GRP verification candidate 007.
+/- GRP verification candidate 008.
 Source manuscript blob: 4d03664b0a2353e86e99dfd0d84c8af1e418d7ad
 Knowledge registry blob: 54438c15ede377ad83f4093e29489e79767e2cfd
-Initial whole-course verification candidate, not verified. No Lean executable was available in the authoring environment.
+Revision after the 007 run (exit code 1); not verified. No Lean executable was available in the authoring environment.
 Mathlib alternative proofs are allowed. Coverage is described in GRP-coverage.md.
 -/
 set_option maxErrors 300
 set_option maxHeartbeats 800000
-open scoped BigOperators DirectSum
+open scoped BigOperators DirectSum commutatorElement Matrix
 open Subgroup MulAction
 namespace Tokuron.GRP
 noncomputable section
@@ -96,7 +96,9 @@ abbrev centerOf (G : Type*) [Group G] := Subgroup.center G
 abbrev centralizerOf (S : Set G) := Subgroup.centralizer S
 
 -- GRP-P-2.6 中心化群は部分群 [candidate]
-theorem center_commutative (a b : Subgroup.center G) : a * b = b * a := mul_comm a b
+theorem center_commutative (a b : Subgroup.center G) : a * b = b * a := by
+  apply Subtype.ext
+  exact Subgroup.mem_center_iff.mp b.property a.val
 theorem centralizer_membership (S : Set G) (g : G) :
     g ∈ Subgroup.centralizer S ↔ ∀ s ∈ S, g * s = s * g := by
   simp [Subgroup.mem_centralizer_iff, eq_comm]
@@ -387,7 +389,7 @@ theorem alternating_kernel (n : ℕ) :
 theorem alternating_card (n : ℕ) (hn : 2 ≤ n) :
     Nat.card (Alternating n) = n.factorial / 2 := by
   letI : Nontrivial (Fin n) := Fin.nontrivial_iff_two_le.mpr hn
-  simpa using (Equiv.Perm.nat_card_alternatingGroup (α := Fin n))
+  simpa using (nat_card_alternatingGroup (α := Fin n))
 theorem three_cycles_generate (n : ℕ) :
     Subgroup.closure {σ : Symmetric n | σ.IsThreeCycle} = Alternating n :=
   Equiv.Perm.closure_three_cycles_eq_alternating
@@ -406,8 +408,14 @@ def action_to_hom (X : Type*) [MulAction G X] : G →* Equiv.Perm X :=
   MulAction.toPermHom G X
 def action_of_hom {X : Type*} (f : G →* Equiv.Perm X) : MulAction G X where
   smul g x := f g x
-  one_smul x := by rw [map_one]; rfl
-  mul_smul g h x := by rw [map_mul]; rfl
+  one_smul x := by
+    change f 1 x = x
+    rw [map_one]
+    rfl
+  mul_smul g h x := by
+    change f (g*h) x = f g (f h x)
+    rw [map_mul]
+    rfl
 
 -- GRP-T-9.3 Cayley の定理 [candidate]
 def regular_perm_hom : G →* Equiv.Perm G := MulAction.toPermHom G G
@@ -480,7 +488,7 @@ theorem pgroup_card_iff (p : ℕ) [Fact p.Prime] [Finite G] :
 theorem fixed_point_congruence (p : ℕ) [Fact p.Prime] [Finite G]
     (hp : IsPGroup p G) (X : Type*) [Finite X] [MulAction G X] :
     Nat.card X ≡ Nat.card (MulAction.fixedPoints G X) [MOD p] :=
-  hp.card_modEq_card_fixedPoints
+  hp.card_modEq_card_fixedPoints X
 
 -- GRP-C-11.3 $p$ 群の中心 [candidate]
 theorem pgroup_center_card (p a : ℕ) [Fact p.Prime] (h : Nat.card G = p^a) (ha : 0 < a) :
@@ -523,7 +531,7 @@ theorem sylow_count (p : ℕ) [Fact p.Prime] [Finite G] (P : Sylow p G) :
     Nat.card (Sylow p G) = (Subgroup.normalizer (P : Set G)).index ∧
     Nat.card (Sylow p G) ∣ (P : Subgroup G).index ∧
     Nat.card (Sylow p G) ≡ 1 [MOD p] :=
-  ⟨P.card_eq_index_normalizer,P.card_dvd_index,card_sylow_modEq_one⟩
+  ⟨P.card_eq_index_normalizer,P.card_dvd_index,card_sylow_modEq_one p G⟩
 theorem sylow_unique_iff_normal (p : ℕ) [Fact p.Prime] [Finite G] (P : Sylow p G) :
     Nat.card (Sylow p G) = 1 ↔ (P : Subgroup G).Normal := by
   constructor
@@ -539,10 +547,10 @@ theorem sylow_unique_iff_normal (p : ℕ) [Fact p.Prime] [Finite G] (P : Sylow p
 -- Group-level cyclicity still needs assembly.
 theorem sylow_count_15_five (n : ℕ) (h1 : n ∣ 3) (h2 : n ≡ 1 [MOD 5]) : n = 1 := by
   have hn : n ≤ 3 := Nat.le_of_dvd (by decide) h1
-  interval_cases n <;> norm_num [Nat.ModEq] at h1 h2 ⊢
+  interval_cases n <;> norm_num [Nat.ModEq] at *
 theorem sylow_count_15_three (n : ℕ) (h1 : n ∣ 5) (h2 : n ≡ 1 [MOD 3]) : n = 1 := by
   have hn : n ≤ 5 := Nat.le_of_dvd (by decide) h1
-  interval_cases n <;> norm_num [Nat.ModEq] at h1 h2 ⊢
+  interval_cases n <;> norm_num [Nat.ModEq] at *
 
 -- GRP-P-13.1 互いに素な指数への分解 [partial]
 -- Need internal direct product equivalence and Bézout instantiation.
@@ -578,14 +586,18 @@ theorem abelian_prime_power_decomposition_with_trivial_factors
 
 -- GRP-T-13.4 巡回分解の一意性 [partial]
 -- Main uniqueness theorem still missing: torsion cardinality formula and recovery of multiset.
-def torsionPart {A : Type*} [AddCommGroup A] (k : ℕ) :=
+abbrev torsionPart {A : Type*} [AddCommGroup A] (k : ℕ) :=
     {x : A // k • x = 0}
 def torsionPartEquiv {A B : Type*} [AddCommGroup A] [AddCommGroup B]
     (f : A ≃+ B) (k : ℕ) : torsionPart (A := A) k ≃ torsionPart (A := B) k where
-  toFun x := ⟨f x,by rw [← map_nsmul,x.property,map_zero]⟩
-  invFun y := ⟨f.symm y,by rw [← map_nsmul,y.property,map_zero]⟩
-  left_inv x := by ext; simp
-  right_inv y := by ext; simp
+  toFun x := ⟨f x.val,by rw [← map_nsmul,x.property,map_zero]⟩
+  invFun y := ⟨f.symm y.val,by rw [← map_nsmul,y.property,map_zero]⟩
+  left_inv x := by
+    apply Subtype.ext
+    exact f.symm_apply_apply x.val
+  right_inv y := by
+    apply Subtype.ext
+    exact f.apply_symm_apply y.val
 theorem torsion_count_invariant {A B : Type*} [AddCommGroup A] [AddCommGroup B]
     (f : A ≃+ B) (k : ℕ) :
     Nat.card (torsionPart (A := A) k) = Nat.card (torsionPart (A := B) k) :=
@@ -688,7 +700,7 @@ theorem symmetric_not_solvable (n : ℕ) (h : 5 ≤ n) :
 theorem sign_surjective (n : ℕ) (hn : 2 ≤ n) :
     Function.Surjective (permSign n) := by
   letI : Nontrivial (Fin n) := Fin.nontrivial_iff_two_le.mpr hn
-  exact Equiv.Perm.sign_surjective
+  exact Equiv.Perm.sign_surjective (Fin n)
 
 -- Deleting the trivial factors of the prime-power product, not assuming
 -- that every factor has positive exponent in the library's theorem.
@@ -801,8 +813,8 @@ theorem zmod_torsion_card (n d : ℕ) (hn : n ≠ 0) :
       invFun := fun x => ⟨Multiplicative.toAdd x.1, by
         change x.1 ^ d = 1
         exact x.2⟩
-      left_inv := fun x => by ext; rfl
-      right_inv := fun x => by ext; rfl }
+      left_inv := fun x => Subtype.ext rfl
+      right_inv := fun x => Subtype.ext rfl }
   rw [Nat.card_congr e, IsCyclic.card_powMonoidHom_ker]
   have h : Nat.card (Multiplicative (ZMod n)) = n := by
     change Nat.card (ZMod n) = n
@@ -980,12 +992,26 @@ theorem group_order_fifteen_cyclic [Finite G] (hG : Nat.card G = 15) :
   have hP : Nat.card (P : Subgroup G) = 3 := by
     have h := P.card_eq_multiplicity
     rw [hG] at h
-    have he : Nat.factorization 15 3 = 1 := by decide
+    have he : Nat.factorization 15 3 = 1 := by
+      have hf : (15 : ℕ).factorization = Finsupp.single 3 1 + Finsupp.single 5 1 := by
+        rw [show (15 : ℕ) = 3^1 * 5^1 by decide,
+          Nat.factorization_mul (by decide) (by decide),
+          (show Nat.Prime 3 by decide).factorization_pow,
+          (show Nat.Prime 5 by decide).factorization_pow]
+      rw [hf,Finsupp.add_apply,Finsupp.single_apply,Finsupp.single_apply]
+      decide
     simpa [he] using h
   have hQ : Nat.card (Q : Subgroup G) = 5 := by
     have h := Q.card_eq_multiplicity
     rw [hG] at h
-    have he : Nat.factorization 15 5 = 1 := by decide
+    have he : Nat.factorization 15 5 = 1 := by
+      have hf : (15 : ℕ).factorization = Finsupp.single 3 1 + Finsupp.single 5 1 := by
+        rw [show (15 : ℕ) = 3^1 * 5^1 by decide,
+          Nat.factorization_mul (by decide) (by decide),
+          (show Nat.Prime 3 by decide).factorization_pow,
+          (show Nat.Prime 5 by decide).factorization_pow]
+      rw [hf,Finsupp.add_apply,Finsupp.single_apply,Finsupp.single_apply]
+      decide
     simpa [he] using h
   have hiP : (P : Subgroup G).index = 5 := by
     have h := (P : Subgroup G).card_mul_index
@@ -1002,9 +1028,9 @@ theorem group_order_fifteen_cyclic [Finite G] (hG : Nat.card G = 15) :
   rw [hiP] at hdP
   rw [hiQ] at hdQ
   have hNP : Nat.card (Sylow 3 G) = 1 :=
-    sylow_count_15_three _ hdP card_sylow_modEq_one
+    sylow_count_15_three _ hdP (card_sylow_modEq_one 3 G)
   have hNQ : Nat.card (Sylow 5 G) = 1 :=
-    sylow_count_15_five _ hdQ card_sylow_modEq_one
+    sylow_count_15_five _ hdQ (card_sylow_modEq_one 5 G)
   letI : (P : Subgroup G).Normal := (sylow_unique_iff_normal 3 P).mp hNP
   letI : (Q : Subgroup G).Normal := (sylow_unique_iff_normal 5 Q).mp hNQ
   have hcop : (Nat.card (P : Subgroup G)).Coprime (Nat.card (Q : Subgroup G)) := by
@@ -1038,7 +1064,7 @@ theorem group_order_fifteen_cyclic [Finite G] (hG : Nat.card G = 15) :
 -- finite permutation type avoids assuming the class equation result.
 theorem s3_group_card :
     (Finset.univ : Finset (Equiv.Perm (Fin 3))).card = 6 := by
-  simp [Fintype.card_perm]
+  norm_num [Fintype.card_perm,Nat.factorial]
 theorem s3_conjugacy_class_sizes :
     (∀ x : Symmetric 3,
       (Finset.univ.filter (fun y : Symmetric 3 =>
@@ -1115,7 +1141,7 @@ noncomputable def coprime_exponent_direct_product (A : Type*) [AddCommGroup A]
   · intro x
     have hx : ((m : ℤ)*(n : ℤ)) • x = 0 := by
       rw [← Int.natCast_mul]
-      simpa using hA x
+      exact (natCast_zsmul x (m*n)).trans (hA x)
     obtain ⟨y,z,hy,hz,hx'⟩ := coprime_exponent_components _ _ _ _ huv' x hx
     exact ⟨(⟨y,hy⟩,⟨z,hz⟩),hx'.symm⟩
 
@@ -1164,10 +1190,10 @@ theorem prime_square_group_classification [Finite G] (p : ℕ) [Fact p.Prime]
     letI : FiniteDimensional (ZMod p) (Additive G) := by
       infer_instance
     have hcard : Nat.card (Additive G) = p^2 := hG
-    have hdim := Module.natCard_eq_pow_finrank (K := ZMod p) (V := Additive G)
-    rw [hcard,zmod_card] at hdim
+    have hdim := FiniteField.pow_finrank_eq_natCard p (Additive G)
+    rw [hcard] at hdim
     have hn : Module.finrank (ZMod p) (Additive G) = 2 :=
-      (Nat.pow_right_injective (Fact.out : p.Prime).one_lt hdim).symm
+      Nat.pow_right_injective (Fact.out : p.Prime).one_lt hdim
     let b := Module.finBasis (ZMod p) (Additive G)
     let f := b.equivFun
     have hF : Nonempty (Additive G ≃+ (Fin 2 → ZMod p)) := by
@@ -1199,7 +1225,6 @@ theorem exponentMultiset_sum {ι : Type*} [Fintype ι]
   apply Finset.sum_congr rfl
   intro i _
   rw [(hq i).factorization_pow,Finsupp.single_apply]
-  split <;> simp_all [eq_comm]
 
 theorem positive_multiset_sum_zero (s : Multiset ℕ) (hpos : 0 ∉ s)
     (hs : s.sum = 0) : s = 0 := by
@@ -1291,19 +1316,21 @@ theorem order72_factor_patterns (A : Type*) [AddCommGroup A] [Finite A]
     (Nat.card_congr F.toEquiv).symm.trans hA
   have hsum (p : ℕ) : (exponentMultiset q e p).sum = (72 : ℕ).factorization p :=
     (exponentMultiset_sum q e hq p).trans (congrArg (fun n : ℕ => n.factorization p) hcard)
+  have h72 : (72 : ℕ).factorization =
+      Finsupp.single 2 3 + Finsupp.single 3 2 := by
+    have hmul : (72 : ℕ) = 2^3 * 3^2 := by decide
+    rw [hmul,Nat.factorization_mul (by decide) (by decide),
+      (show Nat.Prime 2 by decide).factorization_pow,
+      (show Nat.Prime 3 by decide).factorization_pow]
   refine ⟨ι,hι,q,e,hq,he,⟨F⟩,?_,?_,?_⟩
   · apply positive_multiset_sum_three _ (exponentMultiset_pos q e 2 he)
-    exact (hsum 2).trans (by decide)
+    rw [hsum,h72,Finsupp.add_apply,Finsupp.single_apply,Finsupp.single_apply]
+    decide
   · apply positive_multiset_sum_two _ (exponentMultiset_pos q e 3 he)
-    exact (hsum 3).trans (by decide)
+    rw [hsum,h72,Finsupp.add_apply,Finsupp.single_apply,Finsupp.single_apply]
+    decide
   · intro p hp2 hp3
     apply positive_multiset_sum_zero _ (exponentMultiset_pos q e p he)
-    have h72 : (72 : ℕ).factorization =
-        Finsupp.single 2 3 + Finsupp.single 3 2 := by
-      have hmul : (72 : ℕ) = 2^3 * 3^2 := by decide
-      rw [hmul,Nat.factorization_mul (by decide) (by decide),
-        (show Nat.Prime 2 by decide).factorization_pow,
-        (show Nat.Prime 3 by decide).factorization_pow]
     rw [hsum,h72,Finsupp.add_apply,Finsupp.single_apply,Finsupp.single_apply]
     simp [hp2,hp3,Ne.symm hp2,Ne.symm hp3]
 
@@ -1399,7 +1426,7 @@ theorem generated_signed_words (S : Set G) (g : G) :
     | mul x y hx hy ihx ihy =>
       obtain ⟨u,hu,rfl⟩ := ihx
       obtain ⟨v,hv,rfl⟩ := ihy
-      refine ⟨u++v,?_,List.prod_append u v⟩
+      refine ⟨u++v,?_,List.prod_append⟩
       intro a ha
       rcases List.mem_append.mp ha with h | h
       · exact hu a h
@@ -1531,13 +1558,21 @@ theorem subgroup_conjugation_stabilizer (A : Subgroup G) (g : G) :
 def rotationPerm {n : ℕ} (a : ZMod n) : Equiv.Perm (ZMod n) where
   toFun x := x+a
   invFun x := x-a
-  left_inv x := by abel
-  right_inv x := by abel
+  left_inv x := by
+    change (x+a)-a=x
+    exact add_sub_cancel_right x a
+  right_inv x := by
+    change (x-a)+a=x
+    exact sub_add_cancel x a
 def reflectionPerm {n : ℕ} (a : ZMod n) : Equiv.Perm (ZMod n) where
   toFun x := -x-a
   invFun x := -x-a
-  left_inv x := by abel
-  right_inv x := by abel
+  left_inv x := by
+    change -(-x-a)-a=x
+    ring
+  right_inv x := by
+    change -(-x-a)-a=x
+    ring
 
 def dihedralPermHom (n : ℕ) : DihedralGroup n →* Equiv.Perm (ZMod n) where
   toFun
@@ -1551,15 +1586,15 @@ def dihedralPermHom (n : ℕ) : DihedralGroup n →* Equiv.Perm (ZMod n) where
     rintro (a|a) (b|b) <;> ext x <;>
       simp only [DihedralGroup.r_mul_r,DihedralGroup.r_mul_sr,
         DihedralGroup.sr_mul_r,DihedralGroup.sr_mul_sr,Equiv.Perm.mul_apply,
-        rotationPerm,reflectionPerm,Equiv.coe_fn_mk] <;> abel
+        rotationPerm,reflectionPerm,Equiv.coe_fn_mk] <;> ring
 
 theorem dihedralPerm_injective (n : ℕ) (hn : 3 ≤ n) :
     Function.Injective (dihedralPermHom n) := by
   letI : NeZero n := ⟨by omega⟩
   have htwo : (2 : ZMod n) ≠ 0 := by
-    rw [← Nat.cast_ofNat,ZMod.natCast_eq_zero_iff]
     intro h
-    have := Nat.le_of_dvd (by decide : 0 < 2) h
+    have hd : n ∣ 2 := (ZMod.natCast_eq_zero_iff 2 n).mp h
+    have := Nat.le_of_dvd (by decide : 0 < 2) hd
     omega
   rintro (a|a) (b|b) h
   all_goals
@@ -1608,7 +1643,7 @@ theorem dihedral_generated (n : ℕ) (hn : 3 ≤ n) :
       have h : (DihedralGroup.sr (0 : ZMod n)) * DihedralGroup.r a = .sr a := by simp
       rw [← h,map_mul]
       exact S.mul_mem hs (hrot a)
-  · apply Subgroup.closure_le.mpr
+  · apply (Subgroup.closure_le _).mpr
     intro σ hσ
     simp only [Set.mem_insert_iff,Set.mem_singleton_iff] at hσ
     rcases hσ with rfl | rfl
@@ -1639,11 +1674,11 @@ theorem exponent_fiber_card {ι : Type*} [Fintype ι] (q e : ι → ℕ)
     (Finset.univ.filter (fun i => q i = p ∧ e i = k)).card
   rw [exponentMultiset,Multiset.count_eq_card_filter_eq,Multiset.filter_map,
     Multiset.card_map]
-  change ((Finset.univ.filter (fun i => q i = p)).filter (fun i => e i = k)).card = _
+  change ((Finset.univ.filter (fun i => q i = p)).filter (fun i => k = e i)).card = _
   rw [Finset.filter_filter]
   congr 1
   ext i
-  simp [and_comm,and_left_comm]
+  simp [eq_comm, and_comm,and_left_comm]
 
 noncomputable def factor_index_equiv {ι κ : Type*} [Fintype ι] [Fintype κ]
     (q e : ι → ℕ) (r f : κ → ℕ)
@@ -1678,10 +1713,10 @@ noncomputable def equal_factors_add_equiv {ι κ : Type*} [Fintype ι] [Fintype 
     exact (ZMod.ringEquivCongr (congrArg₂ (· ^ ·) (hE i).1 (hE i).2)).toAddEquiv
   let F : (∀ i, ZMod (q i ^ e i)) ≃ (∀ j, ZMod (r j ^ f j)) :=
     Equiv.piCongr E (fun i => (P i).toEquiv)
-  exact { F with map_add' := by
-    intro x y
-    funext j
-    simp [F,Equiv.piCongr, map_add] }
+  refine { toEquiv := F, map_add' := ?_ }
+  intro x y
+  funext j
+  simp [F,Equiv.piCongr, map_add]
 
 -- The six representative lists correspond to the actual direct products.
 def order72Factors (i : Fin 6) : List (ℕ × ℕ) :=
@@ -1711,7 +1746,9 @@ theorem order72_model_other_prime (i : Fin 6) (p : ℕ) (hp2 : p ≠ 2) (hp3 : p
   have hz : (Finset.univ.filter (fun j : order72Index i => order72Prime i j = p)) = ∅ := by
     ext j
     simp only [Finset.mem_filter,Finset.mem_univ,true_and,Finset.notMem_empty,iff_false]
-    rcases h j with h2 | h3 <;> simp [h2,h3,Ne.symm hp2,Ne.symm hp3]
+    rcases h j with h2 | h3
+    · simp [h2,Ne.symm hp2]
+    · simp [h3,Ne.symm hp3]
   simp [exponentMultiset,hz]
 
 theorem order72_model_matching
@@ -1785,8 +1822,8 @@ def lecturePermMatrix (n : ℕ) (σ : Symmetric n) :
     Matrix (Fin n) (Fin n) ℝ := (σ⁻¹).permMatrix ℝ
 
 theorem lecture_perm_matrix_basis (n : ℕ) (σ : Symmetric n) (i : Fin n) :
-    lecturePermMatrix n σ *ᵥ (Pi.single i (1 : ℝ)) =
-      Pi.single (σ i) (1 : ℝ) := by
+    Matrix.mulVec (lecturePermMatrix n σ) (Pi.single i (1 : ℝ) : Fin n → ℝ) =
+      (Pi.single (σ i) (1 : ℝ) : Fin n → ℝ) := by
   rw [lecturePermMatrix,Matrix.permMatrix_mulVec]
   funext j
   by_cases h : j = σ i
@@ -1825,7 +1862,12 @@ theorem full_cycle_lengths_conjugacy {X : Type*} [Fintype X] [DecidableEq X]
       apply Multiset.filter_eq_self.mpr
       intro k hk
       exact Equiv.Perm.one_lt_of_mem_cycleType hk
-    simpa [fullCycleLengths,Multiset.filter_add,hf] using h'
+    have hz (n : ℕ) : (Multiset.replicate n 1).filter (fun k : ℕ => 1 < k) = 0 := by
+      apply Multiset.filter_eq_nil.mpr
+      intro a ha
+      rw [Multiset.eq_of_mem_replicate ha]
+      decide
+    simpa [fullCycleLengths,Multiset.filter_add,hf,hz] using h'
 
 -- GRP-C-11.3: the center is nontrivial, not merely of divisible order.
 theorem nontrivial_pgroup_center (p : ℕ) [Fact p.Prime] [Finite G]
@@ -1840,6 +1882,7 @@ def s3Representative (i : Fin 3) : Symmetric 3 :=
 theorem s3_representative_unique :
     ∀ x : Symmetric 3, ∃! i : Fin 3,
       ∃ g : Symmetric 3, g * s3Representative i * g⁻¹ = x := by
+  unfold ExistsUnique
   decide
 
 theorem s3_representative_sizes :
@@ -1891,9 +1934,11 @@ theorem conjugation_action_formula (g x : G) :
 def subgroupConjugationAction (G : Type*) [Group G] : MulAction G (Subgroup G) where
   smul g A := A.map (MulAut.conj g)
   one_smul A := by
+    change A.map (MulAut.conj (1 : G)) = A
     ext x
     simp [Subgroup.mem_map,MulAut.conj_apply]
   mul_smul g h A := by
+    change A.map (MulAut.conj (g*h)) = (A.map (MulAut.conj h)).map (MulAut.conj g)
     rw [Subgroup.map_map]
     congr 1
     ext x
@@ -2313,6 +2358,6 @@ noncomputable def primary_decomposition_chosen (A : Type*) [CommGroup A] [Finite
 #print axioms unique_dependent_group_product
 #print axioms chosen_sylow
 #print axioms primary_decomposition_chosen
-#eval IO.println "END GRP Verification 007"
+#eval IO.println "END GRP Verification 008"
 end
 end Tokuron.GRP
