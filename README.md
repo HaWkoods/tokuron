@@ -16,7 +16,8 @@
 - 定義、命題、定理、証明、例を中心とし、数学的な厳密性と簡潔さを両立させる。
 - 理論の導入動機と主要な帰結を示し、既知とする結果と証明する結果を区別する。
 - 参考文献を明示する。
-- 分量の参考値は全15回でA4換算30〜60頁程度とする。ただし固定の制約ではなく、内容と通読時間に応じて調整する。
+- 重要な証明の中間段階、具体例・反例・応用、各回の演習を充実させ、Lean検証やコンパイル成功とは別に講義内容の完成度を判定する。既存公開科目も順次見直す。初回の横断点検は[分量・内容再点検記録](verification/volume-review-2026-12-07.md)を参照。
+- 分量の標準は全15回でA4換算30〜60頁程度（1回あたり概ね2〜4頁）とする。30頁相当未満は内容の不足を点検・補完し、短い方が適切な場合は理由を記録してユーザーの承認を得る。ページ数を稼ぐための組版変更・水増しは認めない。詳細はAGENTS.md「分量・講義内容の充実度および完成判定」に従う。
 - 原稿はpLaTeXとし、1科目の全15回を一冊のPDFにまとめる。30回の合冊は行わず、長い理論は独立した15回の科目に分割する。
 
 ## 必須制作規約
@@ -47,10 +48,10 @@
 
 ## 公開レジュメ
 
-- [微分積分学Ⅰ（全15回、A4・25ページ）](docs/pdf/CAL1.pdf) — [pLaTeX正本](lectures/CAL1/main.tex)
-- [線形代数学Ⅰ（全15回、A4・23ページ）](docs/pdf/LIN1.pdf) — [pLaTeX正本](lectures/LIN1/main.tex)
+- [微分積分学Ⅰ（全15回、A5・31ページ）](docs/pdf/CAL1.pdf) — [pLaTeX正本](lectures/CAL1/main.tex)
+- [線形代数学Ⅰ（全15回、A5・36ページ）](docs/pdf/LIN1.pdf) — [pLaTeX正本](lectures/LIN1/main.tex)
 - [集合と論理（全15回、A4・20ページ）](docs/pdf/SET.pdf) — [pLaTeX正本](lectures/SET/main.tex)
-- [微分積分学Ⅱ（全15回、A4・24ページ）](docs/pdf/CAL2.pdf) — [pLaTeX正本](lectures/CAL2/main.tex)
+- [微分積分学Ⅱ（全15回、A5・37ページ）](docs/pdf/CAL2.pdf) — [pLaTeX正本](lectures/CAL2/main.tex)
 - [線形代数学Ⅱ（全15回、A4・19ページ）](docs/pdf/LIN2.pdf) — [pLaTeX正本](lectures/LIN2/main.tex)
 - [位相空間論（全15回、A4・19ページ）](docs/pdf/TOP.pdf) — [pLaTeX正本](lectures/TOP/main.tex)
 - [群論（全15回、A4・13ページ）](docs/pdf/GRP.pdf) — [pLaTeX正本](lectures/GRP/main.tex)
