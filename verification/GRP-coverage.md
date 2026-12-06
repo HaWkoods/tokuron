@@ -1,18 +1,18 @@
-# GRP 形式化作業記録 007（提出前・未完成）
+# GRP 形式化作業記録（012 実行検証成功）
 
 - 原稿 blob: `4d03664b0a2353e86e99dfd0d84c8af1e418d7ad`
 - 知識台帳 blob: `54438c15ede377ad83f4093e29489e79767e2cfd`
 - Lean blob: `22d6f9e7d6d9f72a051b7d152cee47b05a29a47e`
 - Lean原稿コミット: `df81e47eafe2391856d03cef96fa156541c57215`
 - 全15回、形式化対象81項目（未解答の問15項目を除く）。
-- 全項目を対応表に載せたが、未完了項目がある。候補コードは未実行、検証成功を意味しない。
+- 012 の全279宣言が実行検証に成功。現行の対応表は GRP-targets.md。以下の旧版の対応表と作業履歴は歴史的記録。
 - 原稿は変更していない。公開PDFは未作成。
 - 環境: lean/lake 未導入、コンテナから GitHub への直接接続は DNS エラー。GitHub連携によって原稿とMathlibの現行公開ソースを確認したが、ユーザー環境のMathlib版とは照合できていない。
-- 候補証明に exact? を含む。未実行であり成功は未確認。明示的な未証明公理は導入していない。
-- 全宣言に #print axioms を設定したが監査は未実行。
+- 012 には明示的な sorry、admit、独自公理はない。
+- 012 の全279件の #print axioms 出力を確認済み。
 - Mathlibによる数学的主張の検証を目標とし、印刷原稿と同じ証明過程の検証ではない。
 
-## 対応表
+## 旧版の対応表（歴史的記録）
 
 状態: definition = Mathlib 定義対応候補; candidate = 定理・証明候補（未実行）; partial = 一部のみ・補題・未完了; pending = 未着手。candidate は完成や検証済みを意味しない。
 
@@ -167,22 +167,37 @@
 
 008: Lean 4.37.0-rc2、Mathlib `0c200c9b54fe785fbaeea52be8f47c60245788bc`、ファイルSHA256 `A003F7F279429B6D66057204211DABD053D55BA885AFE18CDEFB2D88C6F0BF38`。終了コード1、エラー5件、監査278件、sorryAx依存9件、標準公理のみまたは公理なし269件。修正対象は S3 の交換子群（3乗が1という計算可能な述語に変換）、位数p²の群の分類（有限次元基底の型明示）、因子の直積同型（添字全射性で依存型の輸送を除去）、置換行列（逆置換の表現）、部分群の共役作用（準同型への明示的変換）。宣言278件・原稿・知識台帳を保持。009は未実行。
 
-009 コミット `cf3ecd160d512e79df2a6b6bf77c52329bfe03e3`、blob `22d6f9e7d6d9f72a051b7d152cee47b05a29a47e`。
+009 コミット `cf3ecd160d512e79df2a6b6bf77c52329bfe03e3`、blob `70f164154ef0da2cded0321b5d1b142cd77497ec`。
 
 ## 009 実行結果・010 修正
 
 009: Lean 4.37.0-rc2、Mathlib `0c200c9b54fe785fbaeea52be8f47c60245788bc`、SHA256 `34BC0039AEC406BB6C54F02960904B40DC1F51A00BCB2A764705DB55C84D5562`。終了コード1、エラー2件、監査278件、sorryAx依存4件（s3_derived_group, s3_second_derived_group, s3_derived_series_start, prime_square_group_classification）、標準公理のみまたは公理なし274件。010では orderOf の等式を逆向きrwで使用せず順方向のsimpで指数だけ書き換え、位数p²の群の分類では既に得ているFiniteDimensionalを再利用しModule.Freeの型を明示した。原稿・台帳・278宣言の主張は変更していない。010は未実行。
 
-010 コミット `0cf080ace15bd5a441278ae53b062f38a9d37be4`、blob `22d6f9e7d6d9f72a051b7d152cee47b05a29a47e`。
+010 コミット `0cf080ace15bd5a441278ae53b062f38a9d37be4`、blob `e29986b416240883548ab1313bae2d45455ab05a`。
 
 ## 010 実行結果・011 修正
 
 010: Lean 4.37.0-rc2、Mathlib `0c200c9b54fe785fbaeea52be8f47c60245788bc`、SHA256 `39F98FA31F8C8E87DE719D5B49B5A26EF67DB01E5548E135E07D5897DE1E2097`。終了コード1、エラー1件、監査278件、sorryAx依存1件（prime_square_group_classification）、標準公理のみまたは公理なし277件。011では同じMathlibコミットの Mathlib/LinearAlgebra/Basis/VectorSpace.lean で確認した Module.Free.of_divisionRing K V を明示的に適用し、自由加群の型クラス探索を回避する。原稿・台帳・278宣言の主張は変更していない。011は未実行。
 
-011 コミット `cb28a6685793735a40f9131150593a03cb5eb685`、blob `22d6f9e7d6d9f72a051b7d152cee47b05a29a47e`。
+011 コミット `cb28a6685793735a40f9131150593a03cb5eb685`、blob `93999e7c01e7ff611c468f439699d8e9370030c2`。
 
 ## 011 実行結果・012 修正
 
 011: Lean 4.37.0-rc2、Mathlib `0c200c9b54fe785fbaeea52be8f47c60245788bc`、SHA256 `6B82FD6C5A8657085C71DA91170E7015567D1B89F7A4E4807C83955BC2A94461`。終了コード1、エラー1件、監査278件、sorryAx依存1件（prime_square_group_classification）、標準公理のみまたは公理なし277件。012では任意の有限 ZMod p ベクトル空間に対する補題 zmod_rank_two_add_equiv に基底構成を分離し、有限生成性を finrank > 0 から明示的に構成する。補題の公理監査を追加して計279件。既存278宣言の主張、原稿・台帳は変更なし。012は未実行。
 
 012 コミット `df81e47eafe2391856d03cef96fa156541c57215`、blob `22d6f9e7d6d9f72a051b7d152cee47b05a29a47e`。
+
+## 012 実行検証成功（確定）
+
+ユーザー提出の GRP_result012.txt を全件確認。ファイルSHA256（ログ記載値とGitHub固定コミットの実データを独立に計算して一致確認）: `D9DE54909E616360B15111AD5AA4B2C701CF846703000888BD36561AE11FBE4D`。
+
+- Lean 4.37.0-rc2 / Windows x86_64 / Lean commit `97c12b4b3a30da846df0acb6ea9bedffa21428ea`
+- Mathlib commit `0c200c9b54fe785fbaeea52be8f47c60245788bc`
+- Lean固定コミット `df81e47eafe2391856d03cef96fa156541c57215`、blob `22d6f9e7d6d9f72a051b7d152cee47b05a29a47e`
+- 原稿 blob `4d03664b0a2353e86e99dfd0d84c8af1e418d7ad`、台帳 blob `54438c15ede377ad83f4093e29489e79767e2cfd`。現行版と一致。
+- 終了コード0、終端マーカー END GRP Verification 012、エラー0、警告59件。
+- 監査279件、名前の重複0、全 #print axioms 宣言名集合とログ名集合の一致をSHA256で確認（private名は末尾名に正規化）。
+- 公理なし18宣言。公理依存は propext（258件）、Classical.choice（209件）、Quot.sound（232件）のみ（件数は重複あり）。sorryAx・独自公理0件。
+- ログ原本のSHA256 `31ab60a0fc4e16c99c0bb54175f1f2cc781fcb42d9dface5cfabcad7485436ab`。
+- 対応表81件の各宣言は監査対象に含まれる。問15件（未解答）は対象外。別証明を含む数学的主張の形式検証であり、原稿の全証明手順の逐語的な検証ではない。
+- 警告は主にclass定義のreducibility、未使用の引数・simp引数、letIのスタイル等。成功版を固定し、不要な修正・再検証は行わない。PDF組版・公開は未実施。
