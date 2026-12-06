@@ -8,3 +8,28 @@
 \setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
 \setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
 \setcounter{tocdepth}{1}
+
+% Compact lecture-note spacing (2026-12-07). Keep 11pt and A4 geometry.
+\usepackage{etoolbox}
+\makeatletter
+\AtBeginDocument{%
+  \linespread{0.92}\selectfont
+  \raggedbottom
+  \setlength{\abovedisplayskip}{5pt plus 1pt minus 1pt}%
+  \setlength{\belowdisplayskip}{5pt plus 1pt minus 1pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt minus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 1pt minus 1pt}%
+  \setlength{\jot}{2.5pt}%
+  \@ifundefined{thm@space@setup}{}{%
+    \def\thm@space@setup{\thm@preskip=4pt plus 1pt minus 1pt\relax
+      \thm@postskip=\thm@preskip}%
+    \@ifundefined{th@note}{}{%
+      \g@addto@macro\th@note{\thm@preskip=4pt plus 1pt minus 1pt\relax
+        \thm@postskip=\thm@preskip}}%
+  }%
+  \@ifundefined{proof}{}{%
+    \patchcmd{\proof}{6\p@\@plus6\p@\relax}{3\p@\@plus1\p@\relax}{}%
+      {\PackageWarning{tokuron-layout}{Proof spacing patch unavailable}}%
+  }%
+}
+\makeatother
