@@ -1,0 +1,105 @@
+# GRP 形式化作業記録 001（提出前・未完成）
+
+- 原稿 blob: `4d03664b0a2353e86e99dfd0d84c8af1e418d7ad`
+- 知識台帳 blob: `54438c15ede377ad83f4093e29489e79767e2cfd`
+- Lean blob: `f2d0ccd8268ff131dcbcb18df630e6e0f3f7b97d`
+- Lean原稿コミット: `7a2df335a70fca2ad945e69c9462c87bd545b55e`
+- 全15回、形式化対象81項目（未解答の問15項目を除く）。
+- 全項目を対応表に載せたが、未完了項目がある。候補コードは未実行、検証成功を意味しない。
+- 原稿は変更していない。公開PDFは未作成。
+- 環境: lean/lake 未導入、コンテナから GitHub への直接接続は DNS エラー。GitHub連携によって原稿とMathlibの現行公開ソースを確認したが、ユーザー環境のMathlib版とは照合できていない。
+- 候補証明に exact? を含む。未実行であり成功は未確認。明示的な未証明公理は導入していない。
+- 全宣言に #print axioms を設定したが監査は未実行。
+- Mathlibによる数学的主張の検証を目標とし、印刷原稿と同じ証明過程の検証ではない。
+
+## 対応表
+
+状態: definition = Mathlib 定義対応候補; candidate = 定理・証明候補（未実行）; partial = 一部のみ・補題・未完了; pending = 未着手。candidate は完成や検証済みを意味しない。
+
+| 知識ID | 名称 | 状態 | 備考 |
+|---|---|---|---|
+| GRP-D-1.1 | 群 | definition |  |
+| GRP-P-1.2 | 単位元・逆元と消去律 | candidate |  |
+| GRP-P-1.3 | 整数冪 | candidate |  |
+| GRP-P-1.4 | 加法群・乗法群・置換群・一般線形群 | candidate |  |
+| GRP-W-1.5 | 非可換群の例 | partial | Need lift the two matrices into GL₂ and verify determinant/invertibility. |
+| GRP-D-2.1 | 部分群 | definition |  |
+| GRP-T-2.2 | 部分群判定法 | candidate |  |
+| GRP-D-2.3 | 生成部分群 | definition |  |
+| GRP-P-2.4 | 生成部分群の具体形 | partial | Finite signed words representation still needs explicit bridge. |
+| GRP-D-2.5 | 中心と中心化群 | definition |  |
+| GRP-P-2.6 | 中心化群は部分群 | candidate |  |
+| GRP-D-3.1 | 巡回群・元の位数 | definition |  |
+| GRP-P-3.2 | 整数の部分群と Bézout の等式 | partial | Nonnegative generator existence/uniqueness needs explicit formulation. |
+| GRP-T-3.3 | 冪の一致条件 | candidate |  |
+| GRP-T-3.4 | 巡回群の部分群 | partial | Existence proof uses exact? and has not been run. |
+| GRP-C-3.5 | 冪の位数 | candidate |  |
+| GRP-D-4.1 | 剰余類と指数 | definition |  |
+| GRP-P-4.2 | 剰余類分解 | partial | Partition property still requires its own theorem. |
+| GRP-T-4.3 | Lagrange の定理 | candidate |  |
+| GRP-C-4.4 | 有限群の元の位数 | candidate |  |
+| GRP-P-4.5 | 指数の乗法性 | candidate |  |
+| GRP-D-5.1 | 正規部分群 | definition |  |
+| GRP-P-5.2 | 正規性の判定 | partial | Equality of left and right coset sets not yet stated. |
+| GRP-T-5.3 | 商群の構成 | candidate |  |
+| GRP-P-5.4 | 中心による商 | candidate |  |
+| GRP-W-5.5 | 整数の合同類 | partial | Explicit identification of quotient and class of 1 remains. |
+| GRP-D-6.1 | 準同型・核・像 | definition |  |
+| GRP-P-6.2 | 準同型の基本性質 | candidate |  |
+| GRP-T-6.3 | 商群の普遍性 | candidate |  |
+| GRP-T-6.4 | 第一準同型定理 | candidate |  |
+| GRP-W-6.5 | 行列式準同型 | partial | Need general field GL determinant, surjectivity and kernel SL quotient. |
+| GRP-C-6.6 | 巡回群の同型分類 | candidate |  |
+| GRP-T-7.1 | 部分群対応定理 | partial | General surjection reverse composite and normality correspondence need bridge. |
+| GRP-T-7.2 | 第二・第三準同型定理 | candidate | Supremum/product identification still to be checked. |
+| GRP-D-7.3 | 直積 | definition |  |
+| GRP-T-7.4 | 内部直積 | candidate |  |
+| GRP-W-7.5 | 中国剰余型の同型 | candidate |  |
+| GRP-D-8.1 | 対称群と巡回置換 | definition |  |
+| GRP-T-8.2 | 互いに素な巡回置換への分解 | candidate |  |
+| GRP-P-8.3 | 互換による生成 | candidate |  |
+| GRP-D-8.4 | 符号と交代群 | partial | Determinant of the real permutation matrix has not been connected to sign. |
+| GRP-P-8.5 | 符号と三巡回置換 | partial | Sign surjectivity still needs explicit proof. |
+| GRP-W-8.6 | 二面体群 | partial | Permutation realization by r(i)=i+1 and s(i)=-i not yet linked. |
+| GRP-D-9.1 | 群作用 | definition |  |
+| GRP-P-9.2 | 作用と置換準同型 | partial | Inverse correspondence needs round-trip verification. |
+| GRP-T-9.3 | Cayley の定理 | candidate |  |
+| GRP-D-9.4 | 軌道・固定部分群 | definition |  |
+| GRP-T-9.5 | 軌道・固定部分群定理 | partial | Orbit partition and representative-level formula need explicit theorem. |
+| GRP-W-9.6 | 剰余類への作用 | candidate |  |
+| GRP-D-10.1 | 共役と正規化群 | definition |  |
+| GRP-P-10.2 | 共役作用の固定部分群 | partial | Stabilizer equalities for both conjugation actions still missing. |
+| GRP-T-10.3 | 類等式 | partial | Need specialize to conjugacy classes and split central from noncentral terms. |
+| GRP-P-10.4 | 共役による置換の巡回型 | candidate |  |
+| GRP-W-10.5 | 非可換群の共役類 | pending | Three conjugacy classes of sizes 1,3,2 and trivial center require concrete finite enumeration. |
+| GRP-D-11.1 | $p$ 群 | definition |  |
+| GRP-T-11.2 | 固定点の合同式 | candidate |  |
+| GRP-C-11.3 | $p$ 群の中心 | candidate |  |
+| GRP-T-11.4 | Cauchy の定理 | candidate |  |
+| GRP-T-11.5 | 軌道数公式 | candidate |  |
+| GRP-D-12.1 | Sylow 部分群 | definition |  |
+| GRP-T-12.2 | Sylow の第一定理 | candidate |  |
+| GRP-T-12.3 | Sylow の第二定理 | candidate |  |
+| GRP-T-12.4 | Sylow の第三定理 | candidate |  |
+| GRP-W-12.5 | 位数15の群 | partial | Group-level cyclicity still needs assembly. |
+| GRP-P-13.1 | 互いに素な指数への分解 | partial | Need internal direct product equivalence and Bézout instantiation. |
+| GRP-C-13.2 | 素数ごとの分解 | candidate | Mathlib uses all Sylow subgroups; in Abelian case each set is singleton. |
+| GRP-T-13.3 | 有限 Abel $p$ 群の巡回分解 | partial | Need eliminate exponent 0 factors and show all remaining primes equal p in a p-group. |
+| GRP-T-13.4 | 巡回分解の一意性 | partial | Main uniqueness theorem still missing: torsion cardinality formula and recovery of multiset. |
+| GRP-C-13.5 | 有限 Abel 群の基本定理 | partial | This weaker auxiliary statement is not the target: prime-power existence with positive exponents and full uniqueness pending. |
+| GRP-W-13.6 | 位数72の Abel 群 | pending | Six isomorphism classes and representatives require the classification theorem and arithmetic. |
+| GRP-D-14.1 | 交換子と交換子群 | definition |  |
+| GRP-T-14.2 | Abel 化 | candidate |  |
+| GRP-D-14.3 | 導来列と可解群 | definition |  |
+| GRP-P-14.4 | 可解性と部分群・商・拡大 | candidate |  |
+| GRP-C-14.5 | 有限 $p$ 群の可解性 | candidate | Alternative via Mathlib nilpotence. |
+| GRP-W-14.6 | 対称群の導来列 | partial | Need exact derived subgroup A₃ and second derived subgroup trivial. |
+| GRP-D-15.1 | 単純群 | definition |  |
+| GRP-P-15.2 | 有限単純 Abel 群 | candidate |  |
+| GRP-T-15.3 | 位数 $p^2$ の群 | partial | Need two concrete isomorphism types. |
+| GRP-T-15.4 | $A_5$ の単純性 | candidate | Mathlib general simplicity theorem rather than printed class equation proof. |
+| GRP-C-15.5 | 非可解群の存在 | candidate |  |
+
+## 未完了の扱い
+
+提出条件を満たさないため、ユーザーにPowerShellによる検証を依頼しない。特に有限Abel群の正指数素数冪分解・一意性、位数72の分類、位数15および素数平方の群の分類、具体的置換群の実現を完成させる必要がある。原稿の定理を弱めた補助定理は対応表に明示し、主定理の代用にしない。
