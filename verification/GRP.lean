@@ -1,9 +1,9 @@
 import Mathlib
 
-/- GRP verification candidate 009.
+/- GRP verification candidate 010.
 Source manuscript blob: 4d03664b0a2353e86e99dfd0d84c8af1e418d7ad
 Knowledge registry blob: 54438c15ede377ad83f4093e29489e79767e2cfd
-Revision after the 008 run (5 errors, 9 sorryAx dependencies, exit code 1); not verified. No Lean executable was available in the authoring environment.
+Revision after the 009 run (2 errors, 4 sorryAx dependencies, exit code 1); not verified. No Lean executable was available in the authoring environment.
 Mathlib alternative proofs are allowed. Coverage is described in GRP-coverage.md.
 -/
 set_option maxErrors 300
@@ -1088,8 +1088,7 @@ theorem s3_derived_group : commutator (Symmetric 3) = Alternating 3 := by
       decide
     have hthree : g.IsThreeCycle := hg
     have hpow : g^3 = 1 := by
-      rw [← hthree.orderOf]
-      exact pow_orderOf_eq_one g
+      simpa only [hthree.orderOf] using (pow_orderOf_eq_one g)
     obtain ⟨a,b,hab⟩ := hAll g hpow
     have hc : ⁅a,b⁆ = g := hab
     rw [← hc]
@@ -1201,8 +1200,7 @@ theorem prime_square_group_classification [Finite G] (p : ℕ) [Fact p.Prime]
     rw [hcard] at hdim
     have hn : Module.finrank (ZMod p) (Additive G) = 2 :=
       Nat.pow_right_injective (Fact.out : p.Prime).one_lt hdim
-    letI : Module.Finite (ZMod p) (Additive G) :=
-      Module.finite_of_finrank_pos (by rw [hn]; decide)
+    letI : Module.Free (ZMod p) (Additive G) := inferInstance
     let b : Module.Basis (Fin 2) (ZMod p) (Additive G) :=
       Module.finBasisOfFinrankEq (ZMod p) (Additive G) hn
     exact ⟨b.equivFun.toAddEquiv.trans (two_coordinate_add_equiv (ZMod p))⟩
@@ -2368,6 +2366,6 @@ noncomputable def primary_decomposition_chosen (A : Type*) [CommGroup A] [Finite
 #print axioms unique_dependent_group_product
 #print axioms chosen_sylow
 #print axioms primary_decomposition_chosen
-#eval IO.println "END GRP Verification 009"
+#eval IO.println "END GRP Verification 010"
 end
 end Tokuron.GRP
