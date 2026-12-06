@@ -1,6 +1,6 @@
 import Mathlib
 
-/- GRP working draft, revision 005.
+/- GRP working draft, revision 006.
 Source manuscript blob: 4d03664b0a2353e86e99dfd0d84c8af1e418d7ad
 Knowledge registry blob: 54438c15ede377ad83f4093e29489e79767e2cfd
 Not a verification submission. No Lean executable was available in the authoring environment.
@@ -77,7 +77,7 @@ theorem subgroup_criterion (S : Set G) :
 -- GRP-D-2.3 生成部分群 [definition]
 abbrev generated (S : Set G) := Subgroup.closure S
 theorem generated_le_iff (S : Set G) (H : Subgroup G) :
-    generated S ≤ H ↔ S ⊆ (H : Set G) := Subgroup.closure_le
+    generated S ≤ H ↔ S ⊆ (H : Set G) := Subgroup.closure_le H
 
 -- GRP-P-2.4 生成部分群の具体形 [partial]
 -- Finite signed words representation still needs explicit bridge.
@@ -88,7 +88,7 @@ theorem generated_as_intersection (S : Set G) :
   apply le_antisymm
   · apply le_sInf
     intro H hH
-    exact Subgroup.closure_le.mpr hH
+    exact (Subgroup.closure_le H).mpr hH
   · exact sInf_le (show S ⊆ (Subgroup.closure S : Set G) from Subgroup.subset_closure)
 
 -- GRP-D-2.5 中心と中心化群 [definition]
@@ -134,7 +134,6 @@ theorem cyclic_subgroup_unique [IsCyclic G] [Finite G] (H K : Subgroup G)
 theorem cyclic_subgroup_exists [IsCyclic G] [Finite G] (d : ℕ)
     (hd : d ∣ Nat.card G) : ∃ H : Subgroup G, Nat.card H = d := by
   obtain ⟨g,hg⟩ := isCyclic_iff_exists_orderOf_eq_natCard.mp (inferInstance : IsCyclic G)
-  have hd0 : d ≠ 0 := (Nat.pos_of_dvd_of_pos hd Nat.card_pos).ne'
   have hgo : orderOf g ≠ 0 := by rw [hg]; exact Nat.card_pos.ne'
   have hdiv : d ∣ orderOf g := by rw [hg]; exact hd
   refine ⟨Subgroup.zpowers (g ^ (orderOf g / d)),?_⟩
@@ -142,11 +141,11 @@ theorem cyclic_subgroup_exists [IsCyclic G] [Finite G] (d : ℕ)
 
 -- GRP-C-3.5 冪の位数 [candidate]
 theorem order_of_power (a : G) (k : ℕ) (ha : IsOfFinOrder a) :
-    orderOf (a ^ k) = orderOf a / Nat.gcd (orderOf a) k := ha.orderOf_pow
+    orderOf (a ^ k) = orderOf a / Nat.gcd (orderOf a) k := ha.orderOf_pow a k
 theorem order_of_integer_power (a : G) (k : ℤ) (ha : IsOfFinOrder a) :
     orderOf (a ^ k) = orderOf a / Nat.gcd (orderOf a) k.natAbs := by
   rw [← orderOf_pow_natAbs]
-  exact ha.orderOf_pow
+  exact ha.orderOf_pow a k.natAbs
 
 -- GRP-D-4.1 剰余類と指数 [definition]
 def leftCosetSet (H : Subgroup G) (a : G) : Set G := {x | ∃ h ∈ H, a * h = x}
@@ -314,7 +313,7 @@ noncomputable def internal_direct_product (A B : Subgroup G) [A.Normal] [B.Norma
   have hc : ∀ a : A, ∀ b : B, Commute (a : G) (b : G) := by
     intro a b
     have h : ⁅(a : G),(b : G)⁆ ∈ ⁅A,B⁆ := Subgroup.commutator_mem_commutator a.property b.property
-    have hh : ⁅(a : G),(b : G)⁆ ∈ A ⊓ B := Subgroup.commutator_le_inf h
+    have hh : ⁅(a : G),(b : G)⁆ ∈ A ⊓ B := (Subgroup.commutator_le_inf (H₁ := A) (H₂ := B)) h
     rw [hi,Subgroup.mem_bot] at hh
     exact commutatorElement_eq_one_iff_commute.mp hh
   let f : A × B →* G :=
@@ -324,8 +323,12 @@ noncomputable def internal_direct_product (A B : Subgroup G) [A.Normal] [B.Norma
         intro x y
         change ((x.1 : G) * (y.1 : G)) * ((x.2 : G) * (y.2 : G)) =
           ((x.1 : G) * (x.2 : G)) * ((y.1 : G) * (y.2 : G))
-        simp only [mul_assoc]
-        rw [(hc y.1 x.2).eq] }
+        calc
+          ((x.1 : G) * (y.1 : G)) * ((x.2 : G) * (y.2 : G)) =
+            (x.1 : G) * ((y.1 : G) * (x.2 : G)) * (y.2 : G) := by simp [mul_assoc]
+          _ = ((x.1 : G) * (x.2 : G)) * ((y.1 : G) * (y.2 : G)) := by
+            rw [(hc y.1 x.2).eq]
+            simp [mul_assoc] }
   apply MulEquiv.ofBijective f
   constructor
   · intro x y h
@@ -335,7 +338,7 @@ noncomputable def internal_direct_product (A B : Subgroup G) [A.Normal] [B.Norma
         (y.1 : G)⁻¹ * x.1 = (y.1 : G)⁻¹ * ((x.1 : G) * x.2) * (x.2 : G)⁻¹ := by group
         _ = (y.2 : G) * (x.2 : G)⁻¹ := by rw [h]; group
     have hm : (y.1 : G)⁻¹ * x.1 ∈ A ⊓ B := ⟨A.mul_mem (A.inv_mem y.1.property) x.1.property,
-      hxy ▸ B.mul_mem y.2.property (B.inv_mem x.2.property)⟩
+      hxy.symm ▸ B.mul_mem y.2.property (B.inv_mem x.2.property)⟩
     rw [hi,Subgroup.mem_bot] at hm
     have h1 : (x.1 : G) = y.1 := by
       calc
@@ -451,7 +454,7 @@ abbrev conjugacyClasses (G : Type*) [Group G] := ConjClasses G
 theorem normalizer_contains (A : Subgroup G) : A ≤ Subgroup.normalizer (A : Set G) :=
   Subgroup.le_normalizer
 theorem normal_in_normalizer (A : Subgroup G) :
-    (A.subgroupOf (Subgroup.normalizer (A : Set G))).Normal := Subgroup.normal_in_normalizer
+    (A.subgroupOf (Subgroup.normalizer (A : Set G))).Normal := inferInstance
 
 -- GRP-T-10.3 類等式 [partial]
 -- Need specialize to conjugacy classes and split central from noncentral terms.
@@ -536,10 +539,10 @@ theorem sylow_unique_iff_normal (p : ℕ) [Fact p.Prime] [Finite G] (P : Sylow p
 -- Group-level cyclicity still needs assembly.
 theorem sylow_count_15_five (n : ℕ) (h1 : n ∣ 3) (h2 : n ≡ 1 [MOD 5]) : n = 1 := by
   have hn : n ≤ 3 := Nat.le_of_dvd (by decide) h1
-  interval_cases n <;> decide at h1 h2 ⊢
+  interval_cases n <;> norm_num [Nat.ModEq] at h1 h2 ⊢
 theorem sylow_count_15_three (n : ℕ) (h1 : n ∣ 5) (h2 : n ≡ 1 [MOD 3]) : n = 1 := by
   have hn : n ≤ 5 := Nat.le_of_dvd (by decide) h1
-  interval_cases n <;> decide at h1 h2 ⊢
+  interval_cases n <;> norm_num [Nat.ModEq] at h1 h2 ⊢
 
 -- GRP-P-13.1 互いに素な指数への分解 [partial]
 -- Need internal direct product equivalence and Bézout instantiation.
@@ -605,7 +608,7 @@ theorem finite_abelian_cyclic_product (A : Type*) [CommGroup A] [Finite A] :
 def commutatorElement (a b : G) : G := a*b*a⁻¹*b⁻¹
 abbrev derivedSubgroup (G : Type*) [Group G] := commutator G
 theorem derived_closure : derivedSubgroup G = Subgroup.closure (commutatorSet G) :=
-  commutator_eq_closure
+  commutator_eq_closure G
 
 -- GRP-T-14.2 Abel 化 [candidate]
 theorem derived_normal : (commutator G).Normal := inferInstance
@@ -1046,15 +1049,13 @@ theorem s3_center_trivial :
 theorem s3_derived_group : commutator (Symmetric 3) = Alternating 3 := by
   apply le_antisymm
   · rw [alternating_kernel]
-    exact Abelianization.commutator_le_ker (permSign 3)
+    exact Group.Abelianization.commutator_le_ker (permSign 3)
   · rw [← three_cycles_generate]
-    apply Subgroup.closure_le.mpr
+    apply (Subgroup.closure_le _).mpr
     intro g hg
     have hAll : ∀ u : Symmetric 3, u.IsThreeCycle → ∃ a b : Symmetric 3, ⁅a,b⁆ = u := by
       decide
-    obtain ⟨a,b,hab⟩ := hAll g hg
-    have hx : ∃ a b : Symmetric 3, ⁅a,b⁆ = g := ⟨a,b,hab⟩
-    obtain ⟨a,b,rfl⟩ := hx
+    obtain ⟨a,b,rfl⟩ := hAll g hg
     rw [commutator_eq_closure]
     exact Subgroup.subset_closure ⟨a,b,rfl⟩
 
@@ -1132,7 +1133,7 @@ theorem prime_square_noncyclic_exponent [Finite G] (p : ℕ) [Fact p.Prime]
   apply orderOf_dvd_iff_pow_eq_one.mp
   rw [he]
   have hk'' : k ≤ 1 := by omega
-  exact pow_dvd_pow p hk''
+  simpa using (pow_dvd_pow p hk'')
 
 noncomputable def two_coordinate_add_equiv (A : Type*) [AddCommGroup A] :
     (Fin 2 → A) ≃+ A × A where
@@ -1667,8 +1668,7 @@ noncomputable def equal_factors_add_equiv {ι κ : Type*} [Fintype ι] [Fintype 
   let E := (factor_index_equiv q e r f h).val
   have hE := (factor_index_equiv q e r f h).property
   let P (i : ι) : ZMod (q i ^ e i) ≃+ ZMod (r (E i) ^ f (E i)) := by
-    rw [(hE i).1,(hE i).2]
-    exact AddEquiv.refl _
+    exact (ZMod.ringEquivCongr (congrArg₂ (· ^ ·) (hE i).1 (hE i).2)).toAddEquiv
   let F : (∀ i, ZMod (q i ^ e i)) ≃ (∀ j, ZMod (r j ^ f j)) :=
     Equiv.piCongr E (fun i => (P i).toEquiv)
   exact { F with map_add' := by
@@ -1685,7 +1685,7 @@ def order72Factors (i : Fin 6) : List (ℕ × ℕ) :=
   | 3 => [(2,2),(2,1),(3,1),(3,1)]
   | 4 => [(2,1),(2,1),(2,1),(3,2)]
   | _ => [(2,1),(2,1),(2,1),(3,1),(3,1)]
-def order72Index (i : Fin 6) := Fin (order72Factors i).length
+abbrev order72Index (i : Fin 6) := Fin (order72Factors i).length
 def order72Prime (i : Fin 6) (j : order72Index i) := ((order72Factors i).get j).1
 def order72Exponent (i : Fin 6) (j : order72Index i) := ((order72Factors i).get j).2
 abbrev Order72Model (i : Fin 6) :=
@@ -1759,6 +1759,111 @@ theorem order72_classification (A : Type*) [AddCommGroup A] [Finite A]
   refine ⟨i,⟨E⟩,?_⟩
   rintro j ⟨F'⟩
   exact order72_models_pairwise_nonisomorphic j i (F'.symm.trans E)
+
+
+-- GRP-T-8.2: existence, in addition to uniqueness of the finite set of cycles.
+theorem cycle_factor_exists {X : Type*} [Fintype X] [DecidableEq X]
+    (σ : Equiv.Perm X) :
+    ∃ l : List (Equiv.Perm X), l.Nodup ∧
+      (∀ f ∈ l, Equiv.Perm.IsCycle f) ∧
+      l.Pairwise Equiv.Perm.Disjoint ∧ l.prod = σ := by
+  obtain ⟨l,hl,he⟩ := σ.cycleFactorsFinset.exists_list_nodup_eq
+  refine ⟨l,hl,(cycle_factor_unique σ l hl).mp ?_⟩
+  exact he.symm
+
+-- GRP-D-8.4: Mathlib's permMatrix acts by precomposition.
+-- Invert the permutation so that P_sigma e_i = e_(sigma i),
+-- which is the convention in the lecture.
+def lecturePermMatrix (n : ℕ) (σ : Symmetric n) :
+    Matrix (Fin n) (Fin n) ℝ := (σ⁻¹).permMatrix ℝ
+
+theorem lecture_perm_matrix_basis (n : ℕ) (σ : Symmetric n) (i : Fin n) :
+    lecturePermMatrix n σ *ᵥ (Pi.single i (1 : ℝ)) =
+      Pi.single (σ i) (1 : ℝ) := by
+  rw [lecturePermMatrix,Matrix.permMatrix_mulVec]
+  funext j
+  by_cases h : j = σ i
+  · subst j
+    simp
+  · have hn : σ⁻¹ j ≠ i := by
+      intro he
+      apply h
+      calc
+        j = σ (σ⁻¹ j) := by simp
+        _ = σ i := by rw [he]
+    simp [Function.comp_apply,Pi.single_apply,h,hn]
+
+-- GRP-T-7.2: the product set HN is precisely the subgroup H ⊔ N.
+theorem subgroup_product_membership (A N : Subgroup G) [N.Normal] (x : G) :
+    x ∈ A ⊔ N ↔ ∃ a ∈ A, ∃ n ∈ N, a*n=x :=
+  Subgroup.mem_sup_of_normal_right
+
+-- GRP-P-10.4: the full cycle lengths also record the singleton cycles.
+def fullCycleLengths {X : Type*} [Fintype X] [DecidableEq X]
+    (σ : Equiv.Perm X) : Multiset ℕ :=
+  σ.cycleType + Multiset.replicate (Fintype.card X - σ.cycleType.sum) 1
+
+theorem full_cycle_lengths_conjugacy {X : Type*} [Fintype X] [DecidableEq X]
+    (σ τ : Equiv.Perm X) :
+    IsConj σ τ ↔ fullCycleLengths σ = fullCycleLengths τ := by
+  constructor
+  · intro h
+    unfold fullCycleLengths
+    rw [(permutation_conjugacy σ τ).mp h]
+  · intro h
+    apply (permutation_conjugacy σ τ).mpr
+    have h' := congrArg (Multiset.filter (fun k : ℕ => 1 < k)) h
+    have hf (π : Equiv.Perm X) :
+        π.cycleType.filter (fun k => 1 < k) = π.cycleType := by
+      apply Multiset.filter_eq_self.mpr
+      intro k hk
+      exact Equiv.Perm.one_lt_of_mem_cycleType hk
+    simpa [fullCycleLengths,Multiset.filter_add,hf] using h'
+
+-- GRP-C-11.3: the center is nontrivial, not merely of divisible order.
+theorem nontrivial_pgroup_center (p : ℕ) [Fact p.Prime] [Finite G]
+    [Nontrivial G] (h : IsPGroup p G) :
+    Nontrivial (Subgroup.center G) := h.center_nontrivial
+
+-- GRP-W-10.5: choose explicit representatives and classify every element.
+def s3Representative (i : Fin 3) : Symmetric 3 :=
+  if i = 0 then 1 else if i = 1 then Equiv.swap 0 1
+  else Equiv.swap 0 1 * Equiv.swap 1 2
+
+theorem s3_representative_unique :
+    ∀ x : Symmetric 3, ∃! i : Fin 3,
+      ∃ g : Symmetric 3, g * s3Representative i * g⁻¹ = x := by
+  decide
+
+theorem s3_representative_sizes :
+    ∀ i : Fin 3, (Finset.univ.filter
+      (fun x : Symmetric 3 => ∃ g : Symmetric 3,
+        g * s3Representative i * g⁻¹ = x)).card =
+          (if i = 0 then 1 else if i = 1 then 3 else 2) := by
+  decide
+
+-- GRP-P-15.2: include cyclicity in the equivalence stated in the lecture.
+theorem simple_abelian_iff_prime_cyclic (A : Type*) [CommGroup A] [Finite A] :
+    IsSimpleGroup A ↔ (Nat.card A).Prime ∧ IsCyclic A := by
+  rw [simple_abelian_iff_prime]
+  exact ⟨fun h => ⟨h,prime_order_cyclic h⟩,And.left⟩
+
+-- GRP-P-14.4: the image itself, with no extra surjectivity assumption.
+theorem solvable_range [Group.IsSolvable G] (f : G →* H) :
+    Group.IsSolvable f.range :=
+  Group.isSolvable_of_surjective f.rangeRestrict_surjective
+
+-- GRP-T-14.2: the abelianization is commutative explicitly.
+theorem abelianization_commutative : IsMulCommutative (G ⧸ commutator G) :=
+  (abelian_quotient_iff (commutator G)).mpr le_rfl
+
+-- GRP-W-14.6: the first derived subgroup, with the zeroth term.
+theorem s3_derived_series_start :
+    Subgroup.derivedSeries (Symmetric 3) 0 = ⊤ ∧
+    Subgroup.derivedSeries (Symmetric 3) 1 = Alternating 3 ∧
+    Subgroup.derivedSeries (Symmetric 3) 2 = ⊥ := by
+  exact ⟨rfl,(Subgroup.derivedSeries_one _).trans s3_derived_group,
+    s3_second_derived_group⟩
 
 -- Audit all declarations in this draft; execution still required.
 #print axioms LectureGroup
@@ -2004,6 +2109,20 @@ theorem order72_classification (A : Type*) [AddCommGroup A] [Finite A]
 #print axioms order72_model_matching
 #print axioms order72_models_pairwise_nonisomorphic
 #print axioms order72_classification
-#eval IO.println "END GRP working draft 005"
+#print axioms cycle_factor_exists
+#print axioms lecturePermMatrix
+#print axioms lecture_perm_matrix_basis
+#print axioms subgroup_product_membership
+#print axioms fullCycleLengths
+#print axioms full_cycle_lengths_conjugacy
+#print axioms nontrivial_pgroup_center
+#print axioms s3Representative
+#print axioms s3_representative_unique
+#print axioms s3_representative_sizes
+#print axioms simple_abelian_iff_prime_cyclic
+#print axioms solvable_range
+#print axioms abelianization_commutative
+#print axioms s3_derived_series_start
+#eval IO.println "END GRP working draft 006"
 end
 end Tokuron.GRP
