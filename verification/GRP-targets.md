@@ -1,6 +1,6 @@
-# GRP 現行形式化対応表 011（再検証候補・未実行）
+# GRP 現行形式化対応表 012（再検証候補・未実行）
 
-固定原稿 blob `4d03664b0a2353e86e99dfd0d84c8af1e418d7ad`、知識台帳 blob `54438c15ede377ad83f4093e29489e79767e2cfd`、Lean blob `93999e7c01e7ff611c468f439699d8e9370030c2`。
+固定原稿 blob `4d03664b0a2353e86e99dfd0d84c8af1e418d7ad`、知識台帳 blob `54438c15ede377ad83f4093e29489e79767e2cfd`、Lean blob `22d6f9e7d6d9f72a051b7d152cee47b05a29a47e`。
 
 対象81件。下表は原稿の仮定・結論と候補宣言の対応を静的に整理したもの。全宣言は未実行。宣言名があることは完全な定式化・証明の成功を意味しない。未解答の問15件は対象外。別証明の相違は GRP-coverage.md を参照。原稿・台帳は変更していない。
 
@@ -84,12 +84,12 @@
 | GRP-W-14.6 | 対称群の導来列 | `s3_solvable`、`s3_derived_group`、`s3_second_derived_group`、`s3_derived_series_start` | 型検査・仮定と結論の再確認 |
 | GRP-D-15.1 | 単純群 | `LectureSimple` | 型検査・仮定と結論の再確認 |
 | GRP-P-15.2 | 有限単純 Abel 群 | `simple_abelian_iff_prime`、`simple_abelian_iff_prime_cyclic` | 型検査・仮定と結論の再確認 |
-| GRP-T-15.3 | 位数 $p^2$ の群 | `prime_square_commutative`、`prime_square_group_classification` | 可換群構造の型クラス推論と線形空間を用いた別証明の型検査を要する。 |
+| GRP-T-15.3 | 位数 $p^2$ の群 | `prime_square_commutative`、`prime_square_group_classification`、`zmod_rank_two_add_equiv` | 可換群構造の型クラス推論と線形空間を用いた別証明の型検査を要する。 |
 | GRP-T-15.4 | $A_5$ の単純性 | `a5_simple`、`a5_noncommutative` | 型検査・仮定と結論の再確認 |
 | GRP-C-15.5 | 非可解群の存在 | `alternating_not_solvable`、`symmetric_not_solvable` | 型検査・仮定と結論の再確認 |
 
 ## 初回検証の条件
 
 - 全81件の候補宣言を記述。検証成功・完成認定ではない。
-- 公理依存性監査 278 件、未実行。Leanの実行ログを受領して修正・判定する。
-- 固定コミット `cb28a6685793735a40f9131150593a03cb5eb685`。原稿・台帳は不変。
+- 公理依存性監査 279 件、未実行。Leanの実行ログを受領して修正・判定する。
+- 固定コミット `df81e47eafe2391856d03cef96fa156541c57215`。原稿・台帳は不変。
