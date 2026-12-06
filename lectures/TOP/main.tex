@@ -1,22 +1,15 @@
 % !TeX program = pLaTeX
 % UTF-8; platex -kanji=utf8 LIN2.tex (twice), dvipdfmx LIN2.dvi
 \documentclass[a4paper,11pt,nomag,dvipdfmx]{jsarticle}
-\usepackage[a4paper,top=25mm,bottom=25mm,left=25mm,right=25mm,headheight=15pt]{geometry}
+\input{../../tex/tokuron-layout.tex}
 \usepackage{amsmath,amssymb,amsthm,bm,lmodern}
 \usepackage[dvipdfmx]{graphicx}
 \usepackage{tikz}
-\usepackage{fancyhdr,needspace}
 \usepackage[dvipdfmx,hidelinks,bookmarksnumbered]{hyperref}
 \usepackage{pxjahyper}
-\setlength{\parindent}{1zw}
-\setlength{\parskip}{0pt}
-\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
-\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
-\setcounter{tocdepth}{1}
 \makeatletter
 \renewcommand*\l@section{\@dottedtocline{1}{0em}{2.5em}}
 \makeatother
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 特論\quad 位相空間論}\fancyhead[R]{\small\thepage}\renewcommand{\headrulewidth}{0.3pt}
 \newcommand{\R}{\mathbb R}\newcommand{\Q}{\mathbb Q}\newcommand{\N}{\mathbb N}\newcommand{\Z}{\mathbb Z}
 \newcommand{\abs}[1]{\lvert #1\rvert}
 \newcommand{\lec}[1]{\Needspace{9\baselineskip}\section{#1}}
@@ -32,6 +25,7 @@
 \newcommand{\End}{\operatorname{End}}\newcommand{\Hom}{\operatorname{Hom}}\newcommand{\tr}{\operatorname{tr}}
 \newcommand{\prior}[2]{（#1 #2）}
 \newcommand{\cl}[1]{\overline{#1}}\newcommand{\Int}{\operatorname{Int}}\newcommand{\bd}{\partial}\newcommand{\calT}{\mathcal T}\newcommand{\calB}{\mathcal B}\newcommand{\calU}{\mathcal U}
+\tokuronheader{位相空間論}
 \begin{document}
 \begin{center}
 {\large 特論}\par\vspace{9mm}
@@ -305,7 +299,7 @@
 \noindent\textbf{多様体論・代数的位相幾何学}\quad Hausdorff性，第二可算性，部分空間・積空間・商空間を局所座標や貼り合わせに用いる．道連結性は基本群の基礎となる．\par\medskip
 \noindent\textbf{代数学・圏論}\quad 相対位相，積位相，商位相の普遍性は写像による構造の特徴づけを示す具体例となる．\par\medskip
 \noindent\textbf{測度論}\quad 開集合・閉集合から生成される集合族を考え，一般の測度と位相との関係を調べる．
-\clearpage
+\Needspace{6\baselineskip}
 \section*{参考文献}\addcontentsline{toc}{section}{参考文献}
 \begin{enumerate}
 \item Rafael L\'opez, \textit{Point-Set Topology}, Springer, 2024. \url{https://doi.org/10.1007/978-3-031-58513-5}．第2--10章（位相，距離，連続性，積，連結性，コンパクト性，商）．

@@ -1,22 +1,15 @@
 % !TeX program = pLaTeX
 % UTF-8; platex -kanji=utf8 LIN2.tex (twice), dvipdfmx LIN2.dvi
 \documentclass[a4paper,11pt,nomag,dvipdfmx]{jsarticle}
-\usepackage[a4paper,top=25mm,bottom=25mm,left=25mm,right=25mm,headheight=15pt]{geometry}
+\input{../../tex/tokuron-layout.tex}
 \usepackage{amsmath,amssymb,amsthm,bm,lmodern}
 \usepackage[dvipdfmx]{graphicx}
 \usepackage{tikz}
-\usepackage{fancyhdr,needspace}
 \usepackage[dvipdfmx,hidelinks,bookmarksnumbered]{hyperref}
 \usepackage{pxjahyper}
-\setlength{\parindent}{1zw}
-\setlength{\parskip}{0pt}
-\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
-\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
-\setcounter{tocdepth}{1}
 \makeatletter
 \renewcommand*\l@section{\@dottedtocline{1}{0em}{2.5em}}
 \makeatother
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 特論\quad 線形代数学 II}\fancyhead[R]{\small\thepage}\renewcommand{\headrulewidth}{0.3pt}
 \newcommand{\R}{\mathbb R}\newcommand{\Q}{\mathbb Q}\newcommand{\N}{\mathbb N}\newcommand{\Z}{\mathbb Z}
 \newcommand{\abs}[1]{\lvert #1\rvert}
 \newcommand{\lec}[1]{\Needspace{9\baselineskip}\section{#1}}
@@ -31,6 +24,7 @@
 \newcommand{\ip}[2]{\langle #1,#2\rangle}
 \newcommand{\End}{\operatorname{End}}\newcommand{\Hom}{\operatorname{Hom}}\newcommand{\tr}{\operatorname{tr}}
 \newcommand{\prior}[2]{（#1 #2）}
+\tokuronheader{線形代数学 II}
 \begin{document}
 \begin{center}
 {\large 特論}\par\vspace{9mm}

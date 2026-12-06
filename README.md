@@ -41,7 +41,7 @@
 新規チャットや実行環境の変更時にも、PDF制作を不可能と判断する前に、以下の経路を順に確認する。ローカルのネットワーク接続、TeX環境、GitHub連携の一つが利用できないことは、PDF制作全体が不可能であることを意味しない。過去のチャットの成功・失敗の記憶ではなく、現在のリポジトリと実行環境を確認すること。
 
 1. **正本と進捗の確認。** GitHub連携で README.md、AGENTS.md、対象科目の lectures/COURSE_ID/main.tex、知識台帳、該当する検証記録、docs/pdf/ の公開状況を取得する。コンテナから git clone や raw URL への直接接続に失敗しても、GitHub連携によるテキスト取得・更新を試す。Lean成功記録がある場合はコード・原稿・台帳の固定blobを照合し、組版のみの作業で不要な再検証を要求しない。
-2. **既設のGitHub Actionsを優先的に確認する。** [Build lecture PDFs](.github/workflows/build-pdf.yml) が標準のリモートビルド経路である。GitHub上の [実行画面](https://github.com/HaWkoods/tokuron/actions/workflows/build-pdf.yml) から workflow_dispatch により main を対象として実行できる。また、main の lectures/**、tex/**、scripts/build-pdf.sh、当該ワークフローに対する実際の変更の push で自動起動する。README.md の変更だけでは起動しない。ワークフローは pLaTeX・dvipdfmx 等をインストールし、docs/pdf/ に既に存在する各科目のPDFを再生成、未解決参照を検査し、成果物を保存して公開用PDFをコミットする。新規科目の初回公開は既存PDFの再生成とは区別し、対象科目がビルド対象に含まれるよう整備する。
+2. **既設のGitHub Actionsを優先的に確認する。** [Build lecture PDFs](.github/workflows/build-pdf.yml) が標準のリモートビルド経路である。GitHub上の [実行画面](https://github.com/HaWkoods/tokuron/actions/workflows/build-pdf.yml) から workflow_dispatch により main を対象として実行できる。また、main の lectures/**、tex/**、scripts/build-pdf.sh、当該ワークフローに対する実際の変更の push で自動起動する。README.md の変更だけでは起動しない。別経路で作成・全ページ検査したPDFと同一の候補原稿・台帳・PDF blobを原子的に反映する場合のみ、検査記録を伴うコミットに `[reviewed-pdf]` を付け、既設ワークフローによる不要な再ビルド・未検査PDFへの上書きを回避する。通常の原稿変更ではこの標識を用いない。ワークフローは pLaTeX・dvipdfmx 等をインストールし、docs/pdf/ に既に存在する各科目のPDFを再生成、未解決参照を検査し、成果物を保存して公開用PDFをコミットする。新規科目の初回公開は既存PDFの再生成とは区別し、対象科目がビルド対象に含まれるよう整備する。
 3. **実行可能な経路を使って作業する。** 正当な組版・原稿修正が必要ならGitHubに保存し、自動ビルドを利用する。原稿の数学的内容は無断変更せず、原稿変更時は知識台帳と同期し、変更の性質を記録する。再ビルドの起動だけを目的とする無意味な原稿変更や、不要なワークフロー改変は行わない。変更が不要なら手動起動を利用する。連携で直接起動できない場合は、他の利用可能な実行経路を確認し、それでも不可なら上記実行画面で Run workflow → main → Run workflow の操作のみを具体的に依頼する。実際に起動していないのに起動済みと報告しない。
 4. **ローカル経路も確認する。** pLaTeX、dvipdfmx の有無を実際のコマンドで確認し、利用可能ならGitHub連携等で取得した正本と必要な依存ファイルを用いて bash scripts/build-pdf.sh COURSE_ID を実行する。取得元と版を照合し、欠落・文字化け・取得時の切り詰めがある原稿を正本として使わない。ローカルにTeXがない場合でも第2項の経路を確認する。
 5. **ビルドと最終版判定を区別する。** Actionsの実行状況、ジョブの成否、ログ、成果物、docs/pdf/ のコミット履歴を確認する。既存PDFが最新原稿に対応しているかは原稿の版とビルド対象の版を照合して判断する。ビルド成功後もAGENTS.mdに従い、全ページの数式・日本語・図版・改ページ・参照を検査する。成果物が取得できない場合は公開PDF・Actions成果物等の取得経路を検討し、未実施の目視検査を完了扱いしない。必要に応じてページ数や公開サイトの表示も同期する。
@@ -50,14 +50,14 @@
 
 ## 公開レジュメ
 
-現行のA5版3科目はA4統一規約への移行対象。以下は現に公開されている旧版の実寸・ページ数であり、移行完了を意味しない。
+全7科目のA4組版を実施。集合と論理・線形代数学Ⅱ・位相空間論・群論は数学本文不変の正式な組版改訂版に差し替えた。微分積分学Ⅰ・Ⅱおよび線形代数学Ⅰは現行原稿と旧知識台帳の内容差が残るため、A4組版確認版を先行公開し、旧正式版を保持する。[組版検査・移行記録](verification/a4-layout-review-2026-12-07.md)。分量・内容の増補は未完了。
 
-- [微分積分学Ⅰ（全15回、A5・31ページ）](docs/pdf/CAL1.pdf) — [pLaTeX正本](lectures/CAL1/main.tex)
-- [線形代数学Ⅰ（全15回、A5・36ページ）](docs/pdf/LIN1.pdf) — [pLaTeX正本](lectures/LIN1/main.tex)
+- [微分積分学Ⅰ（A4組版確認版・22ページ・全15回）](docs/pdf-a4/CAL1.pdf) — [旧正式A5版・31ページ](docs/pdf/CAL1.pdf) — 原稿・台帳照合中
+- [線形代数学Ⅰ（A4組版確認版・24ページ・全15回）](docs/pdf-a4/LIN1.pdf) — [旧正式A5版・36ページ](docs/pdf/LIN1.pdf) — 原稿・台帳照合中
 - [集合と論理（全15回、A4・20ページ）](docs/pdf/SET.pdf) — [pLaTeX正本](lectures/SET/main.tex)
-- [微分積分学Ⅱ（全15回、A5・37ページ）](docs/pdf/CAL2.pdf) — [pLaTeX正本](lectures/CAL2/main.tex)
+- [微分積分学Ⅱ（A4組版確認版・25ページ・全15回）](docs/pdf-a4/CAL2.pdf) — [旧正式A5版・37ページ](docs/pdf/CAL2.pdf) — 原稿・台帳照合中
 - [線形代数学Ⅱ（全15回、A4・19ページ）](docs/pdf/LIN2.pdf) — [pLaTeX正本](lectures/LIN2/main.tex)
-- [位相空間論（全15回、A4・19ページ）](docs/pdf/TOP.pdf) — [pLaTeX正本](lectures/TOP/main.tex)
+- [位相空間論（全15回、A4・18ページ）](docs/pdf/TOP.pdf) — [pLaTeX正本](lectures/TOP/main.tex)
 - [群論（全15回、A4・13ページ）](docs/pdf/GRP.pdf) — [pLaTeX正本](lectures/GRP/main.tex)
 
 微分積分学Ⅰの完成版は単一の main.tex に統合されており、旧 `01.tex` は履歴用で参照しない。
