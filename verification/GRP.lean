@@ -1,6 +1,6 @@
 import Mathlib
 
-/- GRP working draft, revision 003.
+/- GRP working draft, revision 004.
 Source manuscript blob: 4d03664b0a2353e86e99dfd0d84c8af1e418d7ad
 Knowledge registry blob: 54438c15ede377ad83f4093e29489e79767e2cfd
 Not a verification submission. No Lean executable was available in the authoring environment.
@@ -192,7 +192,8 @@ theorem element_order_divides [Finite G] (a : G) :
     orderOf a ∣ Nat.card G ∧ a ^ Nat.card G = 1 := by
   exact ⟨orderOf_dvd_natCard a,orderOf_dvd_iff_pow_eq_one.mp (orderOf_dvd_natCard a)⟩
 theorem prime_order_cyclic [Finite G] (h : (Nat.card G).Prime) : IsCyclic G := by
-  exact?
+  letI : Fact (Nat.card G).Prime := ⟨h⟩
+  exact isCyclic_of_prime_card rfl
 
 -- GRP-P-4.5 指数の乗法性 [candidate]
 theorem index_multiplicative (K H : Subgroup G) (h : K ≤ H) :
@@ -342,7 +343,7 @@ noncomputable def internal_direct_product (A B : Subgroup G) [A.Normal] [B.Norma
     exact Prod.ext (Subtype.ext h1) (Subtype.ext (mul_left_cancel h))
   · intro g
     have hg : g ∈ A ⊔ B := by rw [hs]; exact Subgroup.mem_top g
-    obtain ⟨a,ha,b,hb,hab⟩ : ∃ a ∈ A, ∃ b ∈ B, a*b = g := by exact?
+    obtain ⟨a,ha,b,hb,hab⟩ := Subgroup.mem_sup_of_normal_right.mp hg
     exact ⟨(⟨a,ha⟩,⟨b,hb⟩),hab⟩
 
 -- GRP-W-7.5 中国剰余型の同型 [candidate]
@@ -1114,6 +1115,246 @@ noncomputable def coprime_exponent_direct_product (A : Type*) [AddCommGroup A]
     obtain ⟨y,z,hy,hz,hx'⟩ := coprime_exponent_components _ _ _ _ huv' x hx
     exact ⟨(⟨y,hy⟩,⟨z,hz⟩),hx'.symm⟩
 
+
+-- GRP-T-15.3. In the noncyclic case every element is killed by p.
+-- Regard the additive version as a vector space over ZMod p.
+-- This is a different proof of the classification than the printed one.
+theorem prime_square_noncyclic_exponent [Finite G] (p : ℕ) [Fact p.Prime]
+    (hG : Nat.card G = p^2) (hcyc : ¬ IsCyclic G) :
+    ∀ x : G, x^p = 1 := by
+  intro x
+  have hd := orderOf_dvd_natCard x
+  rw [hG] at hd
+  obtain ⟨k,hk,he⟩ := (Nat.dvd_prime_pow (Fact.out : p.Prime)).mp hd
+  have hk' : k ≠ 2 := by
+    intro h
+    subst k
+    exact hcyc (isCyclic_of_orderOf_eq_card x (he.trans hG.symm))
+  apply orderOf_dvd_iff_pow_eq_one.mp
+  rw [he]
+  have hk'' : k ≤ 1 := by omega
+  exact pow_dvd_pow p hk''
+
+noncomputable def two_coordinate_add_equiv (A : Type*) [AddCommGroup A] :
+    (Fin 2 → A) ≃+ A × A where
+  toEquiv := finTwoArrowEquiv A
+  map_add' := by intro x y; rfl
+
+theorem prime_square_group_classification [Finite G] (p : ℕ) [Fact p.Prime]
+    (hG : Nat.card G = p^2) :
+    letI : CommGroup G := IsPGroup.commGroupOfCardEqPrimeSq hG
+    Nonempty (Additive G ≃+ ZMod (p^2)) ∨
+    Nonempty (Additive G ≃+ ZMod p × ZMod p) := by
+  letI : CommGroup G := IsPGroup.commGroupOfCardEqPrimeSq hG
+  by_cases hc : IsCyclic G
+  · left
+    have hca : IsAddCyclic (Additive G) := isAddCyclic_additive_iff.mpr hc
+    have hcard : Nat.card (Additive G) = p^2 := hG
+    rw [← hcard]
+    exact ⟨(zmodAddCyclicAddEquiv hca).symm⟩
+  · right
+    have hkill : ∀ x : Additive G, p • x = 0 := by
+      intro x
+      exact prime_square_noncyclic_exponent p hG hc x
+    letI : Module (ZMod p) (Additive G) := AddCommGroup.zmodModule hkill
+    letI : FiniteDimensional (ZMod p) (Additive G) := by
+      infer_instance
+    have hcard : Nat.card (Additive G) = p^2 := hG
+    have hdim := Module.natCard_eq_pow_finrank (K := ZMod p) (V := Additive G)
+    rw [hcard,zmod_card] at hdim
+    have hn : Module.finrank (ZMod p) (Additive G) = 2 :=
+      (Nat.pow_right_injective (Fact.out : p.Prime).one_lt hdim).symm
+    let b := Module.finBasis (ZMod p) (Additive G)
+    let f := b.equivFun
+    have hF : Nonempty (Additive G ≃+ (Fin 2 → ZMod p)) := by
+      rw [← hn]
+      exact ⟨f.toAddEquiv⟩
+    exact ⟨hF.some.trans (two_coordinate_add_equiv (ZMod p))⟩
+
+-- GRP-W-13.6. Compute the total exponent at each prime directly from
+-- the cardinality of the prime-power decomposition.
+theorem prime_power_product_card {ι : Type*} [Fintype ι] (q e : ι → ℕ)
+    (hq : ∀ i, (q i).Prime) :
+    Nat.card (∀ i, ZMod (q i ^ e i)) = ∏ i, q i ^ e i := by
+  classical
+  letI (i : ι) : NeZero (q i ^ e i) := ⟨pow_ne_zero _ (hq i).ne_zero⟩
+  rw [Nat.card_pi]
+  exact Finset.prod_congr rfl (fun i _ => zmod_card _)
+
+theorem exponentMultiset_sum {ι : Type*} [Fintype ι]
+    (q e : ι → ℕ) (hq : ∀ i, (q i).Prime) (p : ℕ) :
+    (exponentMultiset q e p).sum =
+      (Nat.card (∀ i, ZMod (q i ^ e i))).factorization p := by
+  classical
+  rw [prime_power_product_card q e hq,
+      Nat.factorization_prod_apply (fun i _ => pow_ne_zero _ (hq i).ne_zero)]
+  simp only [exponentMultiset]
+  change (∑ i ∈ Finset.univ.filter (fun i => q i = p), e i) =
+    ∑ i, (q i ^ e i).factorization p
+  rw [Finset.sum_filter]
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [(hq i).factorization_pow,Finsupp.single_apply]
+  split <;> simp_all [eq_comm]
+
+theorem positive_multiset_sum_zero (s : Multiset ℕ) (hpos : 0 ∉ s)
+    (hs : s.sum = 0) : s = 0 := by
+  apply Multiset.eq_zero_iff_forall_notMem.mpr
+  intro a ha
+  have hz := (Multiset.sum_eq_zero_iff.mp hs) a ha
+  exact hpos (hz ▸ ha)
+
+theorem positive_multiset_sum_one (s : Multiset ℕ) (hpos : 0 ∉ s)
+    (hs : s.sum = 1) : s = {1} := by
+  induction s using Multiset.induction_on with
+  | empty => simp at hs
+  | cons a t ih =>
+    have ha : 0 < a := by
+      by_contra! h
+      have he : a = 0 := by omega
+      exact hpos (by simp [he])
+    have ht : 0 ∉ t := fun h => hpos (by simp [h])
+    rw [Multiset.sum_cons] at hs
+    have h1 : a = 1 := by omega
+    have h0 : t.sum = 0 := by omega
+    rw [h1,positive_multiset_sum_zero t ht h0]
+    rfl
+
+theorem positive_multiset_sum_two (s : Multiset ℕ) (hpos : 0 ∉ s)
+    (hs : s.sum = 2) : s = {2} ∨ s = {1,1} := by
+  induction s using Multiset.induction_on with
+  | empty => simp at hs
+  | cons a t ih =>
+    have ha : 0 < a := by
+      by_contra! h
+      have he : a = 0 := by omega
+      exact hpos (by simp [he])
+    have ht : 0 ∉ t := fun h => hpos (by simp [h])
+    rw [Multiset.sum_cons] at hs
+    have hh : a = 1 ∨ a = 2 := by omega
+    rcases hh with rfl | rfl
+    · right
+      have h1 : t.sum = 1 := by omega
+      rw [positive_multiset_sum_one t ht h1]
+      rfl
+    · left
+      have h0 : t.sum = 0 := by omega
+      rw [positive_multiset_sum_zero t ht h0]
+      rfl
+
+theorem positive_multiset_sum_three (s : Multiset ℕ) (hpos : 0 ∉ s)
+    (hs : s.sum = 3) : s = {3} ∨ s = {2,1} ∨ s = {1,1,1} := by
+  induction s using Multiset.induction_on with
+  | empty => simp at hs
+  | cons a t ih =>
+    have ha : 0 < a := by
+      by_contra! h
+      have he : a = 0 := by omega
+      exact hpos (by simp [he])
+    have ht : 0 ∉ t := fun h => hpos (by simp [h])
+    rw [Multiset.sum_cons] at hs
+    have hh : a = 1 ∨ a = 2 ∨ a = 3 := by omega
+    rcases hh with rfl | rfl | rfl
+    · have h2 : t.sum = 2 := by omega
+      rcases positive_multiset_sum_two t ht h2 with h | h
+      · right; left
+        rw [h]
+        decide
+      · right; right
+        rw [h]
+        rfl
+    · right; left
+      have h1 : t.sum = 1 := by omega
+      rw [positive_multiset_sum_one t ht h1]
+      rfl
+    · left
+      have h0 : t.sum = 0 := by omega
+      rw [positive_multiset_sum_zero t ht h0]
+      rfl
+
+theorem order72_factor_patterns (A : Type*) [AddCommGroup A] [Finite A]
+    (hA : Nat.card A = 72) :
+    ∃ (ι : Type) (_ : Fintype ι) (q e : ι → ℕ),
+      (∀ i, (q i).Prime) ∧ (∀ i, 0 < e i) ∧
+      Nonempty (A ≃+ (∀ i, ZMod (q i ^ e i))) ∧
+      (exponentMultiset q e 2 = {3} ∨ exponentMultiset q e 2 = {2,1} ∨
+        exponentMultiset q e 2 = {1,1,1}) ∧
+      (exponentMultiset q e 3 = {2} ∨ exponentMultiset q e 3 = {1,1}) ∧
+      (∀ p, p ≠ 2 → p ≠ 3 → exponentMultiset q e p = 0) := by
+  classical
+  obtain ⟨ι,hι,q,e,hq,he,⟨F⟩⟩ := finite_abelian_prime_power_existence A
+  have hcard : Nat.card (∀ i, ZMod (q i ^ e i)) = 72 :=
+    (Nat.card_congr F.toEquiv).symm.trans hA
+  have hsum (p : ℕ) : (exponentMultiset q e p).sum = (72 : ℕ).factorization p :=
+    (exponentMultiset_sum q e hq p).trans (congrArg (fun n : ℕ => n.factorization p) hcard)
+  refine ⟨ι,hι,q,e,hq,he,⟨F⟩,?_,?_,?_⟩
+  · apply positive_multiset_sum_three _ (exponentMultiset_pos q e 2 he)
+    exact (hsum 2).trans (by decide)
+  · apply positive_multiset_sum_two _ (exponentMultiset_pos q e 3 he)
+    exact (hsum 3).trans (by decide)
+  · intro p hp2 hp3
+    apply positive_multiset_sum_zero _ (exponentMultiset_pos q e p he)
+    have h72 : (72 : ℕ).factorization =
+        Finsupp.single 2 3 + Finsupp.single 3 2 := by
+      have hmul : (72 : ℕ) = 2^3 * 3^2 := by decide
+      rw [hmul,Nat.factorization_mul (by decide) (by decide),
+        (show Nat.Prime 2 by decide).factorization_pow,
+        (show Nat.Prime 3 by decide).factorization_pow]
+    rw [hsum,h72,Finsupp.add_apply,Finsupp.single_apply,Finsupp.single_apply]
+    simp [hp2,hp3,Ne.symm hp2,Ne.symm hp3]
+
+-- GRP-W-1.5 and GRP-W-6.5: genuine GL statements.
+theorem real_gl2_noncommutative :
+    ¬ IsMulCommutative (Matrix.GeneralLinearGroup (Fin 2) ℝ) := by
+  let A : Matrix (Fin 2) (Fin 2) ℝ := !![1,1;0,1]
+  let B : Matrix (Fin 2) (Fin 2) ℝ := !![1,0;1,1]
+  let U := Matrix.GeneralLinearGroup.mkOfDetNeZero A (by norm_num [A,Matrix.det_fin_two])
+  let V := Matrix.GeneralLinearGroup.mkOfDetNeZero B (by norm_num [B,Matrix.det_fin_two])
+  intro h
+  have huv := h.is_comm.comm U V
+  have hm := congrArg (fun x : Matrix.GeneralLinearGroup (Fin 2) ℝ =>
+    (x : Matrix (Fin 2) (Fin 2) ℝ)) huv
+  apply real_matrix_noncommute
+  simpa [U,V,A,B,Matrix.GeneralLinearGroup.coe_mul] using hm
+
+theorem determinant_surjective (K : Type*) [Field K] (n : ℕ) (hn : 0 < n) :
+    Function.Surjective
+      (Matrix.GeneralLinearGroup.det : Matrix.GeneralLinearGroup (Fin n) K → Kˣ) := by
+  letI : Nonempty (Fin n) := ⟨⟨0,hn⟩⟩
+  exact Matrix.GeneralLinearGroup.det_surjective
+
+noncomputable def gl_det_quotient_equiv (K : Type*) [Field K] (n : ℕ) (hn : 0 < n) :
+    Matrix.GeneralLinearGroup (Fin n) K ⧸
+      (Matrix.GeneralLinearGroup.det : Matrix.GeneralLinearGroup (Fin n) K →* Kˣ).ker ≃* Kˣ :=
+  QuotientGroup.quotientKerEquivOfSurjective _ (determinant_surjective K n hn)
+
+theorem determinant_kernel_description (K : Type*) [Field K] (n : ℕ)
+    (g : Matrix.GeneralLinearGroup (Fin n) K) :
+    g ∈ (Matrix.GeneralLinearGroup.det : Matrix.GeneralLinearGroup (Fin n) K →* Kˣ).ker ↔
+      (g : Matrix (Fin n) (Fin n) K).det = 1 := by
+  change Matrix.GeneralLinearGroup.det g = 1 ↔ _
+  exact Units.ext_iff
+
+theorem permutation_determinant_sign (n : ℕ) (σ : Symmetric n) :
+    (σ.permMatrix ℝ).det = ((Equiv.Perm.sign σ : ℤˣ) : ℤ) := by
+  simpa using (Matrix.det_permutation (R := ℝ) σ)
+
+-- GRP-T-10.3: class equation, including noncentral restriction.
+theorem class_equation [Finite G] :
+    Nat.card (Subgroup.center G) +
+      ∑ᶠ x ∈ ConjClasses.noncenter G, Nat.card x.carrier = Nat.card G :=
+  Group.nat_card_center_add_sum_card_noncenter_eq_card G
+
+theorem conjugacy_card_centralizer_index [Finite G] (g : G) :
+    Nat.card (ConjClasses.mk g).carrier = (Subgroup.centralizer {g}).index := by
+  classical
+  letI := Fintype.ofFinite G
+  letI := Fintype.ofFinite (ConjClasses.mk g).carrier
+  letI := Fintype.ofFinite (MulAction.stabilizer (ConjAct G) g)
+  rw [Subgroup.index_eq_card_div, ← ConjAct.stabilizer_eq_centralizer g]
+  simp only [Nat.card_eq_fintype_card]
+  exact ConjClasses.card_carrier g
+
 -- Audit all declarations in this draft; execution still required.
 #print axioms LectureGroup
 #print axioms LectureAbelian
@@ -1302,6 +1543,23 @@ noncomputable def coprime_exponent_direct_product (A : Type*) [AddCommGroup A]
 #print axioms s3_second_derived_group
 #print axioms annihilatorSubgroup
 #print axioms coprime_exponent_direct_product
-#eval IO.println "END GRP working draft 003"
+#print axioms prime_square_noncyclic_exponent
+#print axioms two_coordinate_add_equiv
+#print axioms prime_square_group_classification
+#print axioms prime_power_product_card
+#print axioms exponentMultiset_sum
+#print axioms positive_multiset_sum_zero
+#print axioms positive_multiset_sum_one
+#print axioms positive_multiset_sum_two
+#print axioms positive_multiset_sum_three
+#print axioms order72_factor_patterns
+#print axioms real_gl2_noncommutative
+#print axioms determinant_surjective
+#print axioms gl_det_quotient_equiv
+#print axioms determinant_kernel_description
+#print axioms permutation_determinant_sign
+#print axioms class_equation
+#print axioms conjugacy_card_centralizer_index
+#eval IO.println "END GRP working draft 004"
 end
 end Tokuron.GRP
