@@ -1,6 +1,6 @@
 import Mathlib
 
-/- GRP working draft, revision 006.
+/- GRP working draft, revision 006b.
 Source manuscript blob: 4d03664b0a2353e86e99dfd0d84c8af1e418d7ad
 Knowledge registry blob: 54438c15ede377ad83f4093e29489e79767e2cfd
 Not a verification submission. No Lean executable was available in the authoring environment.
@@ -1032,7 +1032,7 @@ theorem group_order_fifteen_cyclic [Finite G] (hG : Nat.card G = 15) :
 -- GRP-W-10.5: finite enumeration of the three S3 classes.
 -- Counting centralizer/ conjugacy class cardinalities in the actual
 -- finite permutation type avoids assuming the class equation result.
-theorem s3_conjugacy_class_count :
+theorem s3_group_card :
     (Finset.univ : Finset (Equiv.Perm (Fin 3))).card = 6 := by
   simp [Fintype.card_perm]
 theorem s3_conjugacy_class_sizes :
@@ -1347,13 +1347,16 @@ theorem class_equation [Finite G] :
 
 theorem conjugacy_card_centralizer_index [Finite G] (g : G) :
     Nat.card (ConjClasses.mk g).carrier = (Subgroup.centralizer {g}).index := by
-  classical
-  letI := Fintype.ofFinite G
-  letI := Fintype.ofFinite (ConjClasses.mk g).carrier
-  letI := Fintype.ofFinite (MulAction.stabilizer (ConjAct G) g)
-  rw [Subgroup.index_eq_card_div, ← ConjAct.stabilizer_eq_centralizer g]
-  simp only [Nat.card_eq_fintype_card]
-  exact ConjClasses.card_carrier g
+  calc
+    Nat.card (ConjClasses.mk g).carrier =
+        Nat.card (MulAction.orbit (ConjAct G) g) := by
+          rw [ConjAct.orbit_eq_carrier_conjClasses]
+    _ = (MulAction.stabilizer (ConjAct G) g).index :=
+      orbit_card_index (G := ConjAct G) g
+    _ = (Subgroup.centralizer {g}).index := by
+      rw [Subgroup.centralizer_eq_comap_stabilizer]
+      exact (Subgroup.index_comap_of_surjective _
+        ConjAct.toConjAct.surjective).symm
 
 
 -- GRP-P-2.4. A word is a finite list of elements of S or their inverses.
@@ -1865,6 +1868,67 @@ theorem s3_derived_series_start :
   exact ⟨rfl,(Subgroup.derivedSeries_one _).trans s3_derived_group,
     s3_second_derived_group⟩
 
+
+-- GRP-D-8.4: the determinant is unchanged by inverting the permutation.
+theorem lecture_perm_matrix_sign (n : ℕ) (σ : Symmetric n) :
+    (lecturePermMatrix n σ).det = ((Equiv.Perm.sign σ : ℤˣ) : ℤ) := by
+  simp [lecturePermMatrix,Matrix.det_permutation,Equiv.Perm.sign_inv]
+
+-- GRP-D-9.4: transitive means nonempty with a single orbit.
+def LectureTransitive (G X : Type*) [Group G] [MulAction G X] : Prop :=
+  Nonempty X ∧ ∀ x y : X, ∃ g : G, g • x = y
+
+-- GRP-D-10.1: the conjugation action uses an explicit type tag in Mathlib.
+theorem conjugation_action_formula (g x : G) :
+    ConjAct.toConjAct g • x = g*x*g⁻¹ :=
+  ConjAct.toConjAct_smul g x
+
+-- GRP-P-10.2: define the action on the entire set of subgroups.
+def subgroupConjugationAction (G : Type*) [Group G] : MulAction G (Subgroup G) where
+  smul g A := A.map (MulAut.conj g)
+  one_smul A := by
+    ext x
+    simp [Subgroup.mem_map,MulAut.conj_apply]
+  mul_smul g h A := by
+    rw [Subgroup.map_map]
+    congr 1
+    ext x
+    simp [MulAut.conj_apply,mul_assoc,mul_inv_rev]
+
+theorem subgroup_action_stabilizer (A : Subgroup G) :
+    letI : MulAction G (Subgroup G) := subgroupConjugationAction G
+    MulAction.stabilizer G A = Subgroup.normalizer (A : Set G) := by
+  letI : MulAction G (Subgroup G) := subgroupConjugationAction G
+  ext g
+  change A.map (MulAut.conj g) = A ↔ _
+  exact subgroup_conjugation_stabilizer A g
+
+-- GRP-P-10.4: the number of singleton cycles is the number of fixed points.
+theorem full_cycle_lengths_partition {X : Type*} [Fintype X] [DecidableEq X]
+    (σ : Equiv.Perm X) :
+    fullCycleLengths σ = σ.partition.parts := by
+  rw [Equiv.Perm.parts_partition,fullCycleLengths,Equiv.Perm.sum_cycleType]
+
+-- GRP-T-11.5: the quotient form of Burnside's formula.
+theorem burnside_quotient (X : Type*) [Fintype G] [MulAction G X]
+    [Fintype (MulAction.orbitRel.Quotient G X)] [∀ g : G, Fintype (MulAction.fixedBy X g)] :
+    Fintype.card (MulAction.orbitRel.Quotient G X) =
+      (∑ g : G, Fintype.card (MulAction.fixedBy X g)) / Fintype.card G := by
+  rw [burnside_count X]
+  exact (Nat.mul_div_cancel _ Fintype.card_pos).symm
+
+-- GRP-D-12.1: the subgroup of the prescribed order is Sylow, not just a p-subgroup.
+noncomputable def sylow_of_card (p : ℕ) [Fact p.Prime] [Finite G]
+    (A : Subgroup G) (h : Nat.card A = p ^ (Nat.card G).factorization p) :
+    Sylow p G := Sylow.ofCard A h
+
+-- GRP-T-3.4: existence and uniqueness in one declaration.
+theorem cyclic_subgroup_exists_unique [Finite G] [IsCyclic G] (d : ℕ)
+    (hd : d ∣ Nat.card G) :
+    ∃! A : Subgroup G, Nat.card A = d := by
+  obtain ⟨A,hA⟩ := cyclic_subgroup_exists d hd
+  exact ⟨A,hA,fun B hB => cyclic_subgroup_unique B A (hB.trans hA.symm)⟩
+
 -- Audit all declarations in this draft; execution still required.
 #print axioms LectureGroup
 #print axioms LectureAbelian
@@ -2046,7 +2110,7 @@ theorem s3_derived_series_start :
 #print axioms finite_abelian_p_exponents_unique
 #print axioms finite_abelian_classification
 #print axioms group_order_fifteen_cyclic
-#print axioms s3_conjugacy_class_count
+#print axioms s3_group_card
 #print axioms s3_conjugacy_class_sizes
 #print axioms s3_center_trivial
 #print axioms s3_derived_group
@@ -2123,6 +2187,15 @@ theorem s3_derived_series_start :
 #print axioms solvable_range
 #print axioms abelianization_commutative
 #print axioms s3_derived_series_start
-#eval IO.println "END GRP working draft 006"
+#print axioms lecture_perm_matrix_sign
+#print axioms LectureTransitive
+#print axioms conjugation_action_formula
+#print axioms subgroupConjugationAction
+#print axioms subgroup_action_stabilizer
+#print axioms full_cycle_lengths_partition
+#print axioms burnside_quotient
+#print axioms sylow_of_card
+#print axioms cyclic_subgroup_exists_unique
+#eval IO.println "END GRP working draft 006b"
 end
 end Tokuron.GRP
