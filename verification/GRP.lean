@@ -136,7 +136,7 @@ theorem cyclic_subgroup_exists [IsCyclic G] [Finite G] (d : ℕ)
   obtain ⟨g,hg⟩ := isCyclic_iff_exists_orderOf_eq_natCard.mp (inferInstance : IsCyclic G)
   have hd0 : d ≠ 0 := (Nat.pos_of_dvd_of_pos hd Nat.card_pos).ne'
   have hgo : orderOf g ≠ 0 := by rw [hg]; exact Nat.card_pos.ne'
-  have hdiv : d ∣ orderOf g := hg ▸ hd
+  have hdiv : d ∣ orderOf g := by rw [hg]; exact hd
   refine ⟨Subgroup.zpowers (g ^ (orderOf g / d)),?_⟩
   rw [Nat.card_zpowers,orderOf_pow_orderOf_div hgo hdiv]
 
@@ -1383,7 +1383,10 @@ theorem generated_signed_words (S : Set G) (g : G) :
   · intro hg
     induction hg using Subgroup.closure_induction with
     | mem x hx =>
-      exact ⟨[x],by simpa [SignedLetters] using Or.inl hx,by simp⟩
+      refine ⟨[x],?_,by simp⟩
+      intro a ha
+      have he : a = x := List.mem_singleton.mp ha
+      exact Or.inl (he.symm ▸ hx)
     | one => exact ⟨[],by simp [SignedLetters],by simp⟩
     | mul x y hx hy ihx ihy =>
       obtain ⟨u,hu,rfl⟩ := ihx
