@@ -162,9 +162,9 @@ $F$ が $A$ を含む閉集合であることと $X\setminus F$ が $X\setminus 
 (A\cap U)\cap(A\cap V)=A\cap(U\cap V)
 \]
 により位相の公理を満たす．$A$ における補集合は $A\setminus(A\cap U)=A\cap(X\setminus U)$ なので相対閉集合はちょうど $A\cap F$ の形である．
-$B\subset A$ に対し，$A\cap F$ が $B$ を含むことと $F$ が $B$ を含むことは同値である．従って $A$ での閉包を $\cl_A B$ と書くと
+$B\subset A$ に対し，$A\cap F$ が $B$ を含むことと $F$ が $B$ を含むことは同値である．従って $A$ での閉包を $\operatorname{cl}_A B$ と書くと
 \[
-\cl_A B=\bigcap_{F\text{ closed in }X,\ B\subset F}(A\cap F)
+\operatorname{cl}_A B=\bigcap_{F\text{ closed in }X,\ B\subset F}(A\cap F)
 =A\cap\cl B.
 \]
 $X$ の開基を $\calB$ とすると，$U=\bigcup_i B_i$ ($B_i\in\calB$) より $A\cap U=\bigcup_i(A\cap B_i)$ である．これにより相対位相の開基の表示も従う．
@@ -272,7 +272,7 @@ V=\{x:d(x,B)<d(x,A)\}
 \begin{pr}[分離公理の保存]\label{seppreserve} $T_0,T_1,T_2$ および正則性は部分空間と任意積に保存される．正規性は閉部分空間に保存される．\end{pr}
 \begin{proof} 部分空間では異なる二点を分離する開集合を部分空間に制限すれば $T_0,T_1,T_2$ が保存される．正則性について，$x\in A\cap U$ ($U$ は全体空間で開) とする．全体空間で正則性の判定（命題\ref{regular}）を適用して $x\in V\subset\cl V\subset U$ とすれば，閉包の相対公式（命題\ref{subspace}）から
 \[
-\cl_A(A\cap V)=A\cap\cl{A\cap V}\subset A\cap\cl V\subset A\cap U.
+\operatorname{cl}_A(A\cap V)=A\cap\cl{A\cap V}\subset A\cap\cl V\subset A\cap U.
 \]
 再び正則性の判定を適用する．
 積空間の異なる二点には異なる成分が存在する．その成分で分離する開集合を選び，射影による逆像をとれば $T_0,T_1,T_2$ の各条件が成立する．正則性では基本開近傍 $U=\bigcap_{i\in F}\pi_i^{-1}(U_i)$ ($F$ は有限集合) をとる．各制限成分について $x_i\in V_i\subset\cl{V_i}\subset U_i$ となる開集合を選び $V=\bigcap_{i\in F}\pi_i^{-1}(V_i)$ とする．射影の連続性により各 $\pi_i^{-1}(\cl{V_i})$ は $V$ を含む閉集合であるから，
@@ -384,7 +384,7 @@ d(y_{n_j},x)\le d(y_{n_j},x_{n_j})+d(x_{n_j},x)\to0
 \begin{proof} 分離を与える二開集合は互いの補集合である．二点離散空間への全射の二つのファイバーがこの分離を与え，逆に分離からそのような写像が定まる．\end{proof}
 \begin{thm}[連続像と閉包の連結性]\label{connectedpres} 連結空間の連続像は連結である．連結集合 $A$ に対し $A\subset B\subset\cl A$ なら $B$ も連結である．共通点をもつ連結集合族の和は連結である．\end{thm}
 \begin{proof} 連結空間 $X$ の連続像 $f(X)$ が相対開な互いに交わらない非空集合 $U,V$ の和に分かれるとすれば，逆像 $f^{-1}(U),f^{-1}(V)$ はともに非空開で互いに交わらず，その和は $X$ である．これは連結性に反する．
-次に $A\subset B\subset\cl A$ で $A$ が連結とする．$B=U\sqcup V$ という分離があれば，$A=(A\cap U)\sqcup(A\cap V)$ で両項は $A$ の相対開集合である．$A$ の連結性により，例えば $A\subset U$ となる．しかし $B$ の任意の点は $\cl A$ に属するので相対閉包公式（命題\ref{subspace}）より $\cl_B A=B$ である．非空な相対開集合 $V$ は $A$ と交わらなければならず矛盾する．従って $B$ は連結である．
+次に $A\subset B\subset\cl A$ で $A$ が連結とする．$B=U\sqcup V$ という分離があれば，$A=(A\cap U)\sqcup(A\cap V)$ で両項は $A$ の相対開集合である．$A$ の連結性により，例えば $A\subset U$ となる．しかし $B$ の任意の点は $\cl A$ に属するので相対閉包公式（命題\ref{subspace}）より $\operatorname{cl}_B A=B$ である．非空な相対開集合 $V$ は $A$ と交わらなければならず矛盾する．従って $B$ は連結である．
 最後に，共通点 $a$ をもつ連結集合族 $(A_i)$ の和に分離があると仮定する．$a$ を含む側を $U$ とすると，各 $A_i$ は連結であるため反対側と交われず $A_i\subset U$ となる．従って和全体が $U$ に含まれてしまい，分離の他方が非空であることに反する．\end{proof}
 \begin{thm}[実数直線の連結部分集合]\label{intervalconn} $\R$ の部分集合が連結であることと区間であることは同値である（空集合・一点集合を含む）．\end{thm}
 \begin{proof} 区間でないなら $a<c<b$ で $a,b$ が集合に属し $c$ が属さないものがあり，二つの半直線で分離される．逆に区間が分離されていれば $a<b$ を異なる側から選び，$[a,b]$ 上で片側の指示関数を考える．両側が相対開なのでこの関数は連続だが，0と1をとり中間の値をとらない．微分積分学 I 定理9.2に矛盾する．\end{proof}

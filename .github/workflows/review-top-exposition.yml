@@ -1,0 +1,37 @@
+name: Review expanded topology exposition
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'verification/drafts/TOP-exposition.tex'
+      - '.github/workflows/review-grp-exposition.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install TeX and PDF inspection tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-lang-japanese texlive-latex-extra texlive-fonts-recommended poppler-utils lmodern fonts-ipafont
+      - name: Build expanded manuscript as a draft
+        run: |
+          set -euo pipefail
+          cp verification/drafts/TOP-exposition.tex lectures/TOP/main.tex
+          bash scripts/build-pdf.sh TOP
+          (cd lectures/TOP && platex -kanji=utf8 -interaction=nonstopmode -halt-on-error main.tex && dvipdfmx -f ptex-haranoaji.map -o ../../build/TOP.pdf main.dvi)
+          if grep -Ei 'undefined references|undefined citations|Reference .* undefined|Citation .* undefined|Label\(s\) may have changed' lectures/TOP/main.log; then exit 1; fi
+          mkdir -p build/review
+          cp build/TOP.pdf build/review/TOP-exposition-draft.pdf
+          cp lectures/TOP/main.{aux,log,tex} build/review/
+          pdfinfo build/review/TOP-exposition-draft.pdf | tee build/review/info.txt
+          pdffonts build/review/TOP-exposition-draft.pdf | tee build/review/fonts.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TOP-exposition-review
+          path: build/review/
+          if-no-files-found: error
