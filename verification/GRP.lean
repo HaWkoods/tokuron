@@ -1,9 +1,9 @@
 import Mathlib
 
-/- GRP verification candidate 011.
+/- GRP verification candidate 012.
 Source manuscript blob: 4d03664b0a2353e86e99dfd0d84c8af1e418d7ad
 Knowledge registry blob: 54438c15ede377ad83f4093e29489e79767e2cfd
-Revision after the 010 run (1 error, 1 sorryAx dependency, exit code 1); not verified. No Lean executable was available in the authoring environment.
+Revision after the 011 run (1 error, 1 sorryAx dependency, exit code 1); not verified. No Lean executable was available in the authoring environment.
 Mathlib alternative proofs are allowed. Coverage is described in GRP-coverage.md.
 -/
 set_option maxErrors 300
@@ -1176,6 +1176,23 @@ noncomputable def two_coordinate_add_equiv (A : Type*) [AddCommGroup A] :
   toEquiv := finTwoArrowEquiv A
   map_add' := by intro x y; rfl
 
+-- The generic vector-space argument avoids typeclass inference through the
+-- locally installed commutative group structure on Additive G.
+private theorem zmod_rank_two_add_equiv (p : ℕ) [Fact p.Prime]
+    (V : Type*) [AddCommGroup V] [Module (ZMod p) V] [Finite V]
+    (hV : Nat.card V = p^2) : Nonempty (V ≃+ ZMod p × ZMod p) := by
+  have hdim := FiniteField.pow_finrank_eq_natCard p V
+  rw [hV] at hdim
+  have hn : Module.finrank (ZMod p) V = 2 :=
+    Nat.pow_right_injective (Fact.out : p.Prime).one_lt hdim
+  letI hfree : Module.Free (ZMod p) V :=
+    Module.Free.of_divisionRing (ZMod p) V
+  letI hfinite : Module.Finite (ZMod p) V :=
+    Module.finite_of_finrank_pos (show 0 < Module.finrank (ZMod p) V by rw [hn]; decide)
+  let b : Module.Basis (Fin 2) (ZMod p) V :=
+    Module.finBasisOfFinrankEq (ZMod p) V hn
+  exact ⟨b.equivFun.toAddEquiv.trans (two_coordinate_add_equiv (ZMod p))⟩
+
 theorem prime_square_group_classification [Finite G] (p : ℕ) [Fact p.Prime]
     (hG : Nat.card G = p^2) :
     letI : CommGroup G := IsPGroup.commGroupOfCardEqPrimeSq hG
@@ -1193,18 +1210,7 @@ theorem prime_square_group_classification [Finite G] (p : ℕ) [Fact p.Prime]
       intro x
       exact prime_square_noncyclic_exponent p hG hc x
     letI : Module (ZMod p) (Additive G) := AddCommGroup.zmodModule hkill
-    letI : FiniteDimensional (ZMod p) (Additive G) := by
-      infer_instance
-    have hcard : Nat.card (Additive G) = p^2 := hG
-    have hdim := FiniteField.pow_finrank_eq_natCard p (Additive G)
-    rw [hcard] at hdim
-    have hn : Module.finrank (ZMod p) (Additive G) = 2 :=
-      Nat.pow_right_injective (Fact.out : p.Prime).one_lt hdim
-    letI : Module.Free (ZMod p) (Additive G) :=
-      Module.Free.of_divisionRing (ZMod p) (Additive G)
-    let b : Module.Basis (Fin 2) (ZMod p) (Additive G) :=
-      Module.finBasisOfFinrankEq (ZMod p) (Additive G) hn
-    exact ⟨b.equivFun.toAddEquiv.trans (two_coordinate_add_equiv (ZMod p))⟩
+    exact zmod_rank_two_add_equiv p (Additive G) hG
 
 -- GRP-W-13.6. Compute the total exponent at each prime directly from
 -- the cardinality of the prime-power decomposition.
@@ -2278,6 +2284,7 @@ noncomputable def primary_decomposition_chosen (A : Type*) [CommGroup A] [Finite
 #print axioms coprime_exponent_direct_product
 #print axioms prime_square_noncyclic_exponent
 #print axioms two_coordinate_add_equiv
+#print axioms zmod_rank_two_add_equiv
 #print axioms prime_square_group_classification
 #print axioms prime_power_product_card
 #print axioms exponentMultiset_sum
@@ -2367,6 +2374,6 @@ noncomputable def primary_decomposition_chosen (A : Type*) [CommGroup A] [Finite
 #print axioms unique_dependent_group_product
 #print axioms chosen_sylow
 #print axioms primary_decomposition_chosen
-#eval IO.println "END GRP Verification 011"
+#eval IO.println "END GRP Verification 012"
 end
 end Tokuron.GRP
