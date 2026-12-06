@@ -10,7 +10,6 @@
 \setcounter{tocdepth}{1}
 
 % Compact lecture-note spacing (2026-12-07). Keep 11pt and A4 geometry.
-\usepackage{etoolbox}
 \makeatletter
 \AtBeginDocument{%
   \linespread{0.92}\selectfont
@@ -28,8 +27,10 @@
         \thm@postskip=\thm@preskip}}%
   }%
   \@ifundefined{proof}{}{%
-    \patchcmd{\proof}{6\p@\@plus6\p@\relax}{3\p@\@plus1\p@\relax}{}%
-      {\PackageWarning{tokuron-layout}{Proof spacing patch unavailable}}%
+    \renewenvironment{proof}[1][\proofname]{\par
+      \pushQED{\qed}\normalfont\topsep3\p@\@plus1\p@\relax
+      \trivlist\item[\hskip\labelsep\itshape #1\@addpunct{.}]\ignorespaces
+    }{\popQED\endtrivlist\@endpefalse}%
   }%
 }
 \makeatother
