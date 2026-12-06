@@ -39,16 +39,33 @@ jobs:
             fi
             cp "build/$id.pdf" "$pdf"
           done
+      - name: Build unpublished GRP review candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ ! -f docs/pdf/GRP.pdf ]]; then
+            bash scripts/build-pdf.sh GRP
+            pdfinfo build/GRP.pdf
+            if grep -Ei 'undefined references|undefined citations|Reference .* undefined|Citation .* undefined' lectures/GRP/main.log; then
+              echo "Unresolved references: GRP" >&2
+              exit 1
+            fi
+            mkdir -p verification/pdf-candidates
+            cp build/GRP.pdf verification/pdf-candidates/GRP.pdf
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: lecture-pdfs
-          path: docs/pdf/*.pdf
+          path: |
+            docs/pdf/*.pdf
+            verification/pdf-candidates/*.pdf
           if-no-files-found: error
       - name: Commit compiled PDFs
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add docs/pdf
+          if [[ -d verification/pdf-candidates ]]; then git add verification/pdf-candidates; fi
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Build lecture PDFs"
           for attempt in 1 2 3; do
