@@ -1881,6 +1881,295 @@ theorem p4_6_open_euclidean {E X : Type*} [NormedAddCommGroup E] [NormedSpace �
   obtain ⟨K,hK,hKn⟩ := exists_compact_mem_nhds x
   exact ⟨K,hK,hKn⟩
 
+
+-- ANA1-D-12.1 [full_candidate / supplement]
+-- Original Riemann definitions, distinct from the provisional Bochner versions.
+def FourierCoeffD (f : ℝ → ℂ) (k : ℤ) : ℂ :=
+  (1 / (2 * (Real.pi : ℂ))) *
+    CDIntegral (-Real.pi) Real.pi (fun x => f x*Complex.exp (-(k : ℂ)*x*Complex.I))
+
+def FourierSumD (f : ℝ → ℂ) (N : ℕ) (x : ℝ) : ℂ :=
+  ∑ k ∈ Finset.Icc (-(N : ℤ)) (N : ℤ), FourierCoeffD f k * Complex.exp ((k : ℂ)*x*Complex.I)
+
+
+-- ANA1-D-12.3 [partial_candidate / supplement]
+def IntegralInnerD (f g : ℝ → ℂ) : ℂ :=
+  (1 / (2 * (Real.pi : ℂ))) *
+    CDIntegral (-Real.pi) Real.pi (fun x => f x * star (g x))
+
+def MeanSquareNormD (f : ℝ → ℂ) : ℝ :=
+  Real.sqrt (IntegralInnerD f f).re
+-- Positivity and the norm/seminorm correspondence are still separate obligations.
+
+
+-- ANA1-D-13.1 [full_candidate / supplement]
+def PeriodicConvolutionD (f g : ℝ → ℂ) (x : ℝ) : ℂ :=
+  (1 / (2 * (Real.pi : ℂ))) * CDIntegral (-Real.pi) Real.pi (fun t => f (x-t)*g t)
+
+
+-- ANA1-D-14.1 [full_candidate / supplement]
+def FejerAverageD (f : ℝ → ℂ) (N : ℕ) (x : ℝ) : ℂ :=
+  (1 / (N+1 : ℂ)) * ∑ j ∈ Finset.range (N+1), FourierSumD f j x
+
+
+-- ANA1-P-12.5 [partial_candidate / supplement]
+-- The Riemann integral respects conjugation on functions with integrable
+-- real and imaginary parts. First establish the sign reversal law for both
+-- lower and upper sums.
+theorem dlocal_neg (upper : Bool) (f : ℝ → ℝ) (l u M : ℝ)
+    (hlu : l ≤ u) (h : ∀ x ∈ Icc l u, |f x| ≤ M) :
+    DLocal upper (fun x => -f x) l u = -DLocal (!upper) f l u := by
+  have hneg : ∀ x ∈ Icc l u, |(-f x)| ≤ M := fun x hx => by simpa using h x hx
+  obtain ⟨hfb,hfa⟩ := dlocal_image_bounded f l u M h
+  obtain ⟨hnb,hna⟩ := dlocal_image_bounded (fun x => -f x) l u M hneg
+  have hfn : (f '' Icc l u).Nonempty := ⟨f l,⟨l,⟨le_rfl,hlu⟩,rfl⟩⟩
+  have hnn : ((fun x => -f x) '' Icc l u).Nonempty :=
+    ⟨-f l,⟨l,⟨le_rfl,hlu⟩,rfl⟩⟩
+  cases upper
+  · simp only [DLocal, Bool.false_eq_true, Bool.not_false, if_false, if_true]
+    apply le_antisymm
+    · have hs : sSup (f '' Icc l u) ≤ -sInf ((fun x => -f x) '' Icc l u) := by
+        apply csSup_le hfn
+        rintro y ⟨x,hx,rfl⟩
+        have hh := csInf_le hnb (show -f x ∈ (fun x => -f x) '' Icc l u from ⟨x,hx,rfl⟩)
+        linarith
+      linarith
+    · apply le_csInf hnn
+      rintro y ⟨x,hx,rfl⟩
+      have hh := le_csSup hfa (show f x ∈ f '' Icc l u from ⟨x,hx,rfl⟩)
+      linarith
+  · simp only [DLocal, Bool.not_true, Bool.false_eq_true, if_true, if_false]
+    apply le_antisymm
+    · apply csSup_le hnn
+      rintro y ⟨x,hx,rfl⟩
+      have hh := csInf_le hfb (show f x ∈ f '' Icc l u from ⟨x,hx,rfl⟩)
+      linarith
+    · have hs : -sSup ((fun x => -f x) '' Icc l u) ≤ sInf (f '' Icc l u) := by
+        apply le_csInf hfn
+        rintro y ⟨x,hx,rfl⟩
+        have hh := le_csSup hna (show -f x ∈ (fun x => -f x) '' Icc l u from ⟨x,hx,rfl⟩)
+        linarith
+      linarith
+
+theorem dsum_neg {a b : ℝ} (upper : Bool) (f : ℝ → ℝ) (P : DPartition a b)
+    (hf : DBounded a b f) :
+    DSum upper (fun x => -f x) P = -DSum (!upper) f P := by
+  obtain ⟨M,_,hM⟩ := hf
+  unfold DSum
+  rw [← Finset.sum_neg_distrib]
+  apply Finset.sum_congr rfl
+  intro i hi
+  rw [dlocal_neg upper f _ _ M (P.mono (by omega))
+    (fun x hx => hM x (dpart_interval_subset P (Finset.mem_range.mp hi) hx)), neg_mul]
+
+theorem dintegral_neg (a b : ℝ) (hab : a ≤ b) (upper : Bool) (f : ℝ → ℝ)
+    (hf : DBounded a b f) :
+    DIntegral a b upper (fun x => -f x) = -DIntegral a b (!upper) f := by
+  haveI : Nonempty (DPartition a b) := dpart_nonempty hab
+  have hn : DBounded a b (fun x => -f x) := by
+    obtain ⟨M,hM,h⟩ := hf
+    exact ⟨M,hM,fun x hx => by simpa using h x hx⟩
+  obtain ⟨hfb,hfa⟩ := dintegral_range_bounded (!upper) f hf
+  obtain ⟨hnb,hna⟩ := dintegral_range_bounded upper (fun x => -f x) hn
+  cases upper
+  · simp only [DIntegral, Bool.false_eq_true, Bool.not_false, if_false, if_true] at *
+    apply le_antisymm
+    · apply csSup_le (Set.range_nonempty _)
+      rintro y ⟨P,rfl⟩
+      rw [dsum_neg false f P hf]
+      exact neg_le_neg (csInf_le hfb ⟨P,rfl⟩)
+    · have hh : -sSup (Set.range (DSum (a:=a) (b:=b) false (fun x => -f x))) ≤
+          sInf (Set.range (DSum (a:=a) (b:=b) true f)) := by
+        apply le_csInf (Set.range_nonempty _)
+        rintro y ⟨P,rfl⟩
+        have hp := le_csSup hna
+          (show DSum false (fun x => -f x) P ∈ Set.range (DSum (a:=a) (b:=b) false (fun x => -f x)) from ⟨P,rfl⟩)
+        rw [dsum_neg false f P hf] at hp
+        linarith
+      linarith
+  · simp only [DIntegral, Bool.not_true, Bool.false_eq_true, if_false, if_true] at *
+    apply le_antisymm
+    · have hh : sSup (Set.range (DSum (a:=a) (b:=b) false f)) ≤
+          -sInf (Set.range (DSum (a:=a) (b:=b) true (fun x => -f x))) := by
+        apply csSup_le (Set.range_nonempty _)
+        rintro y ⟨P,rfl⟩
+        have hp := csInf_le hnb
+          (show DSum true (fun x => -f x) P ∈ Set.range (DSum (a:=a) (b:=b) true (fun x => -f x)) from ⟨P,rfl⟩)
+        rw [dsum_neg true f P hf] at hp
+        linarith
+      linarith
+    · apply le_csInf (Set.range_nonempty _)
+      rintro y ⟨P,rfl⟩
+      rw [dsum_neg true f P hf]
+      exact neg_le_neg (le_csSup hfa ⟨P,rfl⟩)
+
+theorem cdintegral_conj (a b : ℝ) (hab : a ≤ b) (f : ℝ → ℂ)
+    (hf : CDIntegrable a b f) :
+    CDIntegral a b (fun x => star (f x)) = star (CDIntegral a b f) := by
+  have h := dintegral_neg a b hab false (fun x => (f x).im) hf.2.1
+  rw [← hf.2.2] at h
+  unfold CDIntegral
+  simp only [Complex.star_def, Complex.conj_re, Complex.conj_im, h, Bool.not_false,
+    map_add, map_mul, Complex.conj_ofReal, Complex.conj_I, Complex.ofReal_neg]
+  ring
+
+-- Actual Riemann coefficient conjugacy. The integrability of f times a
+-- trigonometric monomial must be deduced from the printed hypothesis in
+-- a separate closure lemma, not silently assumed in the completed target.
+theorem p12_5_conj_d (f : ℝ → ℝ) (k : ℤ)
+    (hf : CDIntegrable (-Real.pi) Real.pi
+      (fun x => (f x : ℂ)*Complex.exp (-(k : ℂ)*x*Complex.I))) :
+    FourierCoeffD (fun x => (f x : ℂ)) (-k) =
+      star (FourierCoeffD (fun x => (f x : ℂ)) k) := by
+  have heq : (fun x : ℝ => (f x : ℂ)*Complex.exp (-((-k : ℤ) : ℂ)*x*Complex.I)) =
+      (fun x : ℝ => star ((f x : ℂ)*Complex.exp (-(k : ℂ)*x*Complex.I))) := by
+    funext x
+    simp only [Complex.star_def, map_mul, Complex.conj_ofReal, ← Complex.exp_conj,
+      map_neg, Complex.conj_I, Complex.conj_intCast, Int.cast_neg, neg_neg]
+    congr 1
+    congr 1
+    ring
+  unfold FourierCoeffD
+  rw [heq, cdintegral_conj _ _ (by linarith [Real.pi_pos]) _ hf]
+  simp [Complex.star_def]
+
+
+-- ANA1-P-12.7 [partial_candidate / supplement]
+-- L² bound on continuous functions on the normalized circle.
+-- This is the Hilbert-space realization of the upper norm inequality.
+-- A Riemann identification and a sequence disproving the reverse inequality
+-- are still needed for the original statement.
+theorem p12_7_circle_bound {T : ℝ} [Fact (0 < T)] (f : C(AddCircle T,ℂ)) :
+    (∫ t : AddCircle T, ‖f t‖^2 ∂AddCircle.haarAddCircle) ≤ ‖f‖^2 := by
+  have hf : Integrable (fun t : AddCircle T => ‖f t‖^2) AddCircle.haarAddCircle :=
+    (f.continuous.norm.pow 2).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
+  calc
+    _ ≤ ∫ _ : AddCircle T, ‖f‖^2 ∂AddCircle.haarAddCircle := by
+      apply integral_mono hf (integrable_const _)
+      intro t
+      exact pow_le_pow_left₀ (norm_nonneg _) (ContinuousMap.norm_coe_le_norm f t) _
+    _ = ‖f‖^2 := by simp
+
+
+-- ANA1-T-13.4 [partial_candidate / supplement]
+-- Oscillatory-remainder step of the pointwise Fourier convergence proof.
+-- A separate proof must identify the Riemann remainder with a Fourier
+-- transform of the integrable symmetric difference quotient.
+open scoped FourierTransform in
+theorem pointwise_fourier_oscillatory_remainder (s : ℕ → ℂ) (L : ℂ) (q : ℝ → ℂ)
+    (w : ℕ → ℝ) (hw : Tendsto w atTop (cocompact ℝ))
+    (h : ∀ N, s N - L = 𝓕 q (w N)) :
+    Tendsto s atTop (𝓝 L) := by
+  have ht := (Real.zero_at_infty_fourier q).comp hw
+  have ht' : Tendsto (fun N => s N-L) atTop (𝓝 0) := by
+    exact ht.congr (fun N => (h N).symm)
+  simpa using ht'.add (tendsto_const_nhds (x := L))
+
+
+-- ANA1-C-13.5 [partial_candidate / supplement]
+-- Differentiability supplies the exact O(t) estimate needed in the local
+-- Fourier convergence theorem, not a global Lipschitz hypothesis.
+theorem differentiable_local_linear_bound {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (f : ℝ → E) (x : ℝ) (d : E) (hd : HasDerivAt f d x) :
+    ∃ δ C : ℝ, 0 < δ ∧ 0 < C ∧ ∀ t : ℝ, 0 < t → t < δ →
+      ‖f (x+t)-f x‖ + ‖f (x-t)-f x‖ ≤ C*t := by
+  have hO := hd.isLittleO.bound (show (0 : ℝ) < 1 by norm_num)
+  obtain ⟨δ,hδ,hδb⟩ := Metric.eventually_nhds_iff.mp hO
+  have hbound (y : ℝ) (hy : dist y x < δ) : ‖f y-f x‖ ≤ (‖d‖+1)*‖y-x‖ := by
+    have h := hδb hy
+    have ht := norm_add_le (f y-f x-(y-x) • d) ((y-x) • d)
+    rw [sub_add_cancel, norm_smul] at ht
+    nlinarith
+  refine ⟨δ,2*(‖d‖+1),hδ,by positivity,?_⟩
+  intro t ht htd
+  have hp : dist (x+t) x < δ := by rw [Real.dist_eq]; simpa [abs_of_pos ht] using htd
+  have hm : dist (x-t) x < δ := by
+    rw [Real.dist_eq, show x-t-x = -t by ring, abs_neg, abs_of_pos ht]
+    exact htd
+  have h1 := hbound (x+t) hp
+  have h2 := hbound (x-t) hm
+  rw [show x+t-x=t by ring, Real.norm_eq_abs, abs_of_pos ht] at h1
+  rw [show x-t-x=-t by ring, norm_neg, Real.norm_eq_abs, abs_of_pos ht] at h2
+  linarith
+
+
+-- ANA1-C-13.7 [partial_candidate / supplement]
+-- Exact local vanishing estimate for the difference, which is the input
+-- to 13.4. No regularity is required away from the indicated neighborhood.
+theorem localization_difference_bound (f g : ℝ → ℂ) (x δ : ℝ)
+    (hδ : 0 < δ) (h : ∀ y, |y-x| < δ → f y = g y) :
+    ∀ t : ℝ, 0 < t → t < δ →
+      ‖(f (x+t)-g (x+t))‖ + ‖(f (x-t)-g (x-t))‖ ≤ t := by
+  intro t ht htd
+  have hp : |x+t-x| < δ := by rw [show x+t-x=t by ring, abs_of_pos ht]; exact htd
+  have hm : |x-t-x| < δ := by rw [show x-t-x=-t by ring, abs_neg, abs_of_pos ht]; exact htd
+  simp [h _ hp,h _ hm,ht.le]
+-- The convergence consequence still depends on the completed 13.4 and
+-- Riemann-integral linearity.
+
+
+-- ANA1-T-14.3 [partial_candidate / supplement]
+-- Standard dense-subspace convergence principle, proved directly.
+-- Applies to Fejér averages once their uniform operator bound and convergence
+-- on trigonometric polynomials have been proved.
+theorem uniform_approximation_from_dense {𝕜 E : Type*} [RCLike 𝕜]
+    [NormedAddCommGroup E] [NormedSpace 𝕜 E]
+    (T : ℕ → E →L[𝕜] E) (S : Set E) (hS : Dense S) (C : ℝ) (hC : 0 ≤ C)
+    (hT : ∀ n, ‖T n‖ ≤ C) (hconv : ∀ y ∈ S, Tendsto (fun n => T n y) atTop (𝓝 y))
+    (x : E) : Tendsto (fun n => T n x) atTop (𝓝 x) := by
+  rw [Metric.tendsto_nhds]
+  intro ε hε
+  let δ := ε/(2*(C+1))
+  have hδ : 0 < δ := div_pos hε (by linarith)
+  have hx : x ∈ closure S := hS x
+  obtain ⟨y,hy,hxy⟩ := (Metric.mem_closure_iff.mp hx) δ hδ
+  have hnear : ‖x-y‖ < δ := by simpa [dist_eq_norm,norm_sub_rev] using hxy
+  filter_upwards [(Metric.tendsto_nhds.mp (hconv y hy)) (ε/2) (by linarith)] with n hn
+  rw [dist_eq_norm] at hn ⊢
+  have h1 : ‖T n x-T n y‖ ≤ C*‖x-y‖ := by
+    rw [← map_sub]
+    exact ((T n).le_opNorm (x-y)).trans (mul_le_mul_of_nonneg_right (hT n) (norm_nonneg _))
+  have h2 : ‖T n x-x‖ ≤ ‖T n x-T n y‖ + (‖T n y-y‖ + ‖y-x‖) := by
+    calc
+      _ ≤ ‖T n x-T n y‖ + ‖T n y-x‖ := by
+        simpa only [dist_eq_norm] using dist_triangle (T n x) (T n y) x
+      _ ≤ _ := add_le_add_left (by simpa only [dist_eq_norm] using dist_triangle (T n y) y x) _
+  rw [norm_sub_rev y x] at h2
+  have hδeq : δ*(2*(C+1)) = ε := by dsimp [δ]; field_simp
+  nlinarith [mul_le_mul_of_nonneg_left hnear.le hC]
+
+
+-- ANA1-T-15.1 [partial_candidate / supplement]
+-- Cofinality of symmetric integer intervals makes the unordered HasSum
+-- result into the exact symmetric Fourier partial-sum convergence in L².
+theorem symmetric_integer_intervals_tendsto :
+    Tendsto (fun N : ℕ => Finset.Icc (-(N : ℤ)) (N : ℤ)) atTop atTop := by
+  apply Monotone.tendsto_atTop_finset
+  · intro m n hmn
+    apply Finset.Icc_subset_Icc
+    · exact neg_le_neg (by exact_mod_cast hmn)
+    · exact_mod_cast hmn
+  · intro k
+    refine ⟨k.natAbs, Finset.mem_Icc.mpr ?_⟩
+    constructor <;> omega
+
+theorem t15_1_symmetric_circle {T : ℝ} [Fact (0 < T)]
+    (f : MeasureTheory.Lp ℂ 2 (@AddCircle.haarAddCircle T inferInstance)) :
+    Tendsto (fun N : ℕ => ∑ k ∈ Finset.Icc (-(N : ℤ)) (N : ℤ),
+      AddCircle.fourierCoeff f k • AddCircle.fourierLp 2 k)
+      atTop (𝓝 f) :=
+  (AddCircle.hasSum_fourier_series_L2 f).comp symmetric_integer_intervals_tendsto
+
+
+-- ANA1-C-15.6 [partial_candidate / supplement]
+-- The normalized circle L² Fourier coefficient map is the Hilbert basis
+-- representation, hence an actual linear isometry into ℓ².
+theorem c15_6_circle_repr {T : ℝ} [Fact (0 < T)]
+    (f : MeasureTheory.Lp ℂ 2 (@AddCircle.haarAddCircle T inferInstance)) :
+    (∀ k : ℤ, AddCircle.fourierBasis.repr f k = AddCircle.fourierCoeff f k) ∧
+    ‖AddCircle.fourierBasis.repr f‖ = ‖f‖ :=
+  ⟨AddCircle.fourierBasis_repr f, AddCircle.fourierBasis.repr.norm_map f⟩
+
 -- Axiom audit of every declaration in this development file.
 #print axioms d1_1
 #print axioms p1_2
@@ -2054,5 +2343,24 @@ theorem p4_6_open_euclidean {E X : Type*} [NormedAddCommGroup E] [NormedSpace �
 #print axioms p9_6_cartesian
 #print axioms p4_6_compact_neighborhood
 #print axioms p4_6_open_euclidean
+#print axioms FourierCoeffD
+#print axioms FourierSumD
+#print axioms IntegralInnerD
+#print axioms MeanSquareNormD
+#print axioms PeriodicConvolutionD
+#print axioms FejerAverageD
+#print axioms dlocal_neg
+#print axioms dsum_neg
+#print axioms dintegral_neg
+#print axioms cdintegral_conj
+#print axioms p12_5_conj_d
+#print axioms p12_7_circle_bound
+#print axioms pointwise_fourier_oscillatory_remainder
+#print axioms differentiable_local_linear_bound
+#print axioms localization_difference_bound
+#print axioms uniform_approximation_from_dense
+#print axioms symmetric_integer_intervals_tendsto
+#print axioms t15_1_symmetric_circle
+#print axioms c15_6_circle_repr
 end
 end Tokuron.ANA1
