@@ -1,0 +1,73 @@
+\documentclass[a4paper,11pt,nomag,dvipdfmx]{jsarticle}
+\input{../../tex/tokuron-preamble.tex}
+\usepackage{lmodern}
+\tokuronheader{解析学 I}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb K}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\ip}[2]{\langle#1,#2\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\lec}[1]{\Needspace{9\baselineskip}\section{#1}}
+\newcommand{\prior}[2]{\textnormal{（#1：#2）}}
+\newtheoremstyle{note}{7pt}{7pt}{\normalfont}{}{\bfseries}{}{1zw}{}
+\theoremstyle{note}
+\newtheorem{df}{定義}[section]
+\newtheorem{pr}[df]{命題}
+\newtheorem{thm}[df]{定理}
+\newtheorem{cor}[df]{系}
+\newtheorem{ex}[df]{例}
+\newtheorem{worked}[df]{例題}
+\newtheorem{problem}[df]{問}
+\renewcommand{\proofname}{証明}
+\newenvironment{sol}{\begin{proof}[解]}{\end{proof}}
+\allowdisplaybreaks[2]
+\begin{document}
+\hypersetup{pdftitle={解析学 I},pdfauthor={特論},pdfsubject={学部2年次前期 全15回・執筆中}}
+\begin{center}
+{\large 特論}\par\vspace{5mm}
+{\LARGE\bfseries 解析学 I}\par\vspace{3mm}
+{\large ノルム空間・関数級数・Fourier級数}\par\vspace{3mm}
+学部2年次前期\qquad 全15回\qquad 第1稿（執筆中）
+\end{center}
+\noindent\textbf{前提知識}\quad 微分積分学 II，線形代数学 II，位相空間論．実数の完備性，実・複素級数，Riemann積分，距離空間の完備性とコンパクト性，内積と有限次元線形代数を用いる．
+
+\noindent\textbf{到達目標}\quad 関数の収束をノルム空間の収束として理解し，極限と積分・微分の交換の条件を明らかにする．冪級数によって複素指数関数を構成し，Fourier級数による周期関数の近似と収束を証明する．
+以下，体 $\F$ は $\R$ または $\C$，$\N=\{1,2,\ldots\}$ とする．先行科目の結果は科目名と定理名で参照する．
+\tableofcontents
+\input{01.tex}
+\input{02.tex}
+\input{03.tex}
+\input{04.tex}
+\input{05.tex}
+\input{06.tex}
+\input{07.tex}
+\input{08.tex}
+\input{09.tex}
+\input{10.tex}
+\input{11.tex}
+\input{12.tex}
+\input{13.tex}
+\input{14.tex}
+\input{15.tex}
+\Needspace{8\baselineskip}
+\section*{後続講義への接続}
+\addcontentsline{toc}{section}{後続講義への接続}
+\begin{description}
+\item[解析学 II] Riemann積分と平均二乗近似を，一般の測度とLebesgue積分による関数空間へ拡張する．
+\item[複素解析学 I] 複素微分と冪級数の理論を出発点として，Cauchyの積分定理・積分公式と正則関数の解析性へ進む．
+\item[関数解析学 I] Banach空間と作用素ノルムを基礎として，Hilbert空間の射影定理および有界線形汎関数の理論を学ぶ．
+\item[偏微分方程式論 I] Fourier級数を用いた熱方程式・波動方程式の解の構成と収束を扱う．
+\end{description}
+\Needspace{7\baselineskip}
+\section*{参考文献}
+\addcontentsline{toc}{section}{参考文献}
+\begin{enumerate}
+\item Stephen Abbott, \textit{Understanding Analysis}, 2nd ed., Springer, 2015. 第6章（関数列・関数級数，冪級数）．
+\item Elias M. Stein and Rami Shakarchi, \textit{Fourier Analysis: An Introduction}, Princeton University Press, 2003. 第2--3章（Fourier級数，核，収束）．
+\item John B. Conway, \textit{A Course in Functional Analysis}, 2nd ed., Springer, 1990. 第I章第3節，第II章第1節（有界線形写像の初等性質）．
+\end{enumerate}
+\end{document}

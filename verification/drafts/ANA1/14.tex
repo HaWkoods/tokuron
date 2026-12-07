@@ -1,0 +1,65 @@
+\lec{Fejérの定理と三角多項式近似}\label{l14}
+Dirichlet核は負の値もとるので，部分和の一様収束を直ちには保証しない．部分和を平均することで非負の積分核を構成できる．
+\begin{df}[Cesàro平均とFejér核]\label{fejerdef}
+$\sigma_Nf=(N+1)^{-1}\sum_{j=0}^N S_jf$，
+$K_N=(N+1)^{-1}\sum_{j=0}^N D_j$ とおく．
+\end{df}
+\begin{pr}[Fejér核の性質]\label{fejerkernel}
+\[
+\begin{aligned}
+K_N(t)&=\sum_{k=-N}^N\left(1-\frac{|k|}{N+1}\right)e^{ikt}\\
+&=\frac1{N+1}\left|\sum_{j=0}^Ne^{ijt}\right|^2
+=\frac1{N+1}\frac{\sin^2((N+1)t/2)}{\sin^2(t/2)}
+\quad(t\notin2\pi\Z).
+\end{aligned}
+\]
+特に $K_N\ge0$，$(2\pi)^{-1}\int_{-\pi}^\pi K_N=1$，$K_N(0)=N+1$．任意の $0<\delta<\pi$ について
+$\sup_{\delta\le|t|\le\pi}K_N(t)\le((N+1)\sin^2(\delta/2))^{-1}$ である．さらに $\sigma_Nf=f*K_N$ である．
+\end{pr}
+\begin{proof}
+$e^{ikt}$ は $j\ge|k|$ を満たす $D_j$ に現れ，その個数は $N+1-|k|$ である．
+一方絶対値の二乗を展開すると $\sum_{j,l=0}^Ne^{i(j-l)t}$ となる．差 $k$ をもつ組の個数も $N+1-|k|$ なので第二の表示を得る．等比和とEulerの公式から正弦の比が得られる．
+積分は定数項だけが残る．$t=0$ の値は第二の表示による．$\delta\le |t|\le\pi$ で $\sin^2(t/2)\ge\sin^2(\delta/2)$，分子は1以下なので評価を得る．畳み込み表示は命題\ref{dirichletkernel}を平均することで従う．
+\end{proof}
+\begin{thm}[Fejérの定理]\label{fejer}
+任意の $f\in C_{\rm per}$ に対して $\sigma_Nf$ は $\R$ 上で $f$ に一様収束する．
+\end{thm}
+\begin{proof}
+$f$ は一周期の閉区間上で有界であり，周期性により $\R$ 全体で有界である．また $f$ は $\R$ 上一様連続である．実際，$x$ を周期の整数倍だけ移動して $[-\pi,\pi]$ に入れれば，$|t|\le1$ について $x-t$ も $[-\pi-1,\pi+1]$ に入る．この閉区間での一様連続性（位相空間論：コンパクト距離空間上の一様連続性）を用いることができる．
+任意の $\varepsilon>0$ に対し $0<\delta<\pi$ を選び，$|t|<\delta$ なら全ての $x$ について $|f(x-t)-f(x)|<\varepsilon$ とする．
+核の積分値が1であることから
+\[
+\sigma_Nf(x)-f(x)=\frac1{2\pi}\int_{-\pi}^\pi (f(x-t)-f(x))K_N(t)\dd t .
+\]
+非負性を使い $|t|<\delta$ の部分の絶対値は $\varepsilon$ 以下となる．残りの部分について命題\ref{fejerkernel}を用い，$M=\norm f_\infty$ とすれば
+\[
+\sup_x|\sigma_Nf(x)-f(x)|
+\le\varepsilon+\frac{2M}{(N+1)\sin^2(\delta/2)} .
+\]
+$\delta$ は $N,x$ に依存しない．$N\to\infty$ とした後 $\varepsilon\downarrow0$ とすれば一様収束を得る．
+\end{proof}
+\begin{cor}[三角多項式の一様稠密性]\label{trigdense}
+任意の $f\in C_{\rm per}$ と $\varepsilon>0$ に対して三角多項式 $P$ が存在し $\norm{f-P}_\infty<\varepsilon$ となる．また $C_{\rm per}$ の関数は全Fourier係数によって一意に決まる．
+\end{cor}
+\begin{proof}
+$\sigma_Nf$ は三角多項式なので定理\ref{fejer}を適用する．$f,g$ の全係数が一致すれば $\sigma_N(f-g)=0$ がすべての $N$ で成立する．一様極限が $f-g$ なので $f=g$．
+\end{proof}
+\begin{worked}[Lipschitz関数の近似誤差]
+$f\in C_{\rm per}$ が $|f(x-t)-f(x)|\le L|t|$ を満たすとする．Fejér平均の誤差の具体的上界を求めよ．
+\end{worked}
+\begin{sol}
+$0<\delta<\pi$ とし，定理\ref{fejer}の証明の前半を $L\delta$ で評価する．
+$0\le\delta/2\le\pi/2$ では $\sin(\delta/2)\ge\delta/\pi$（正弦の凹性または平均値の定理）だから
+\[
+\norm{\sigma_Nf-f}_\infty\le
+L\delta+\frac{2\pi^2\norm f_\infty}{(N+1)\delta^2}.
+\]
+例えば $\delta=(N+1)^{-1/3}$ ととれば $O((N+1)^{-1/3})$ の誤差評価が得られる．これは最良の評価を主張するものではないが，核の集中から具体的な近似精度が導けることを示す．
+\end{sol}
+\begin{problem}[三角多項式の係数]
+$P(x)=\sum_{|k|\le m}c_ke^{ikx}$ に対し $N\ge m$ なら
+$\sigma_NP=\sum_{|k|\le m}(1-|k|/(N+1))c_ke^{ikx}$ となることを示せ．
+\end{problem}
+\begin{problem}[非負性の保存]
+$f\in C_{\rm per}$ が実数値で $m\le f\le M$ なら $m\le \sigma_Nf\le M$ が成立することを示せ．
+\end{problem}

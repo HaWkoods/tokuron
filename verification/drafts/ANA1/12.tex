@@ -1,0 +1,85 @@
+\lec{Fourier係数と直交性}\label{l12}
+周期関数を三角関数の有限和によって近似する．どの係数を選べばよいかは，線形代数学 II の正規直交列の考え方によって決まる．
+以下 $C_{\rm per}$ を $\R$ 上の連続な $2\pi$ 周期複素数値関数全体とする．また $[-\pi,\pi]$ 上でRiemann可積分な有界周期関数も必要に応じて考える（端点の値は周期性に合わせる）．
+\begin{df}[Fourier係数と部分和]\label{fourierdef}
+有界Riemann可積分な $2\pi$ 周期関数 $f$ に対し
+\[
+\widehat f(k)=\frac1{2\pi}\int_{-\pi}^{\pi}f(x)e^{-ikx}\dd x
+\quad(k\in\Z),\qquad
+S_Nf(x)=\sum_{k=-N}^N\widehat f(k)e^{ikx}
+\]
+と定め，それぞれFourier係数，Fourier部分和という．
+\end{df}
+\begin{pr}[周期積分と指数関数の直交性]\label{orthogonal}
+可積分周期関数の一周期の積分は積分区間の始点に依存しない．
+特に整数 $j,k$ について
+\[
+\frac1{2\pi}\int_{-\pi}^{\pi} e^{ijx}\overline{e^{ikx}}\dd x
+=\begin{cases}1&j=k,\\0&j\ne k.\end{cases}
+\]
+\end{pr}
+\begin{proof}
+始点を $-\pi$ から $-\pi+h$ ($0\le h\le2\pi$) に移すと，区間の加法性と周期性により失った長さ $h$ の部分と加えた部分の積分が一致する．整数周期分の移動でも不変だから任意の始点について従う（微分積分学 II：区間加法性，置換積分と部分積分）．
+$j=k$ なら被積分関数は1である．$j\ne k$ なら原始関数 $e^{i(j-k)x}/(i(j-k))$ の両端の値が一致するから積分は0である．
+\end{proof}
+\begin{df}[平均二乗ノルム]\label{meansquare}
+$f,g\in C_{\rm per}$ に対して
+\[
+\ip fg=\frac1{2\pi}\int_{-\pi}^{\pi} f(x)\overline{g(x)}\dd x,\qquad
+\norm f_2=\sqrt{\ip ff}
+\]
+と定める．有界可積分関数一般についても同じ式を用いるが，この場合 $\norm f_2=0$ から $f=0$ が従うとは限らない．
+\end{df}
+\begin{pr}[最小二乗近似とBesselの不等式]\label{bessel}
+有界可積分周期関数 $f$ と三角多項式 $P=\sum_{|k|\le N} c_ke^{ikx}$ について
+\[
+\begin{aligned}
+\norm{f-P}_2^2
+&=\norm{f-S_Nf}_2^2+\sum_{|k|\le N}|c_k-\widehat f(k)|^2,\\
+\norm{f-S_Nf}_2^2&=\norm f_2^2-\sum_{|k|\le N}|\widehat f(k)|^2 .
+\end{aligned}
+\]
+従って $S_Nf$ は平均二乗誤差を最小にする唯一の三角多項式であり，
+$\sum_{k\in\Z}|\widehat f(k)|^2\le\norm f_2^2$ である．
+\end{pr}
+\begin{proof}
+命題\ref{orthogonal}により $e_k(x)=e^{ikx}$ は正規直交列である．
+各 $|k|\le N$ に対し
+$\ip{f-S_Nf}{e_k}=\widehat f(k)-\widehat f(k)=0$．
+ゆえに $f-S_Nf$ は $S_Nf-P$ に直交する．積分の線形性から二乗を展開すると交差項が消え，
+\[
+\norm{f-P}_2^2=\norm{f-S_Nf}_2^2+\norm{S_Nf-P}_2^2.
+\]
+右辺第2項を直交性で計算して第一の等式を得る．$P=0$ として第二の等式を得る．各項が非負なので最小は係数が全て一致する場合だけであり，部分和の非負性と有界性からBesselの不等式が従う．
+この議論は有限次元の直交射影（線形代数学 II：直交分解）と同じ構造をもつが，一般の可積分関数については内積の正定値性を仮定せずに二乗の恒等式だけを使った．
+\end{proof}
+\begin{pr}[実Fourier係数]\label{realcoeff}
+$f$ が実数値なら $\widehat f(-k)=\overline{\widehat f(k)}$ であり，
+\[
+S_Nf(x)=\frac{a_0}{2}+\sum_{k=1}^N(a_k\cos kx+b_k\sin kx),
+\quad
+a_k=\frac1\pi\int_{-\pi}^\pi f(x)\cos kx\dd x,\quad
+b_k=\frac1\pi\int_{-\pi}^\pi f(x)\sin kx\dd x .
+\]
+\end{pr}
+\begin{proof}
+Eulerの公式により $\widehat f(k)=(a_k-ib_k)/2$．共役と積分が交換できることから $\widehat f(-k)=\overline{\widehat f(k)}$．正負の項を対にして整理する．
+\end{proof}
+\begin{worked}[鋸歯状の関数]\label{sawtooth}
+$-\pi<x<\pi$ で $f(x)=x$ とし周期的に延長する（端点の値を0とする）．Fourier係数を求めよ．
+\end{worked}
+\begin{sol}
+奇関数なので $a_k=0$．$k\ge1$ について部分積分で
+\[
+b_k=\frac2\pi\int_0^\pi x\sin kx\dd x
+=\frac2\pi\left[-\frac{x\cos kx}{k}+\frac{\sin kx}{k^2}\right]_0^\pi
+=\frac{2(-1)^{k+1}}k.
+\]
+従って $S_Nf(x)=2\sum_{k=1}^N(-1)^{k+1}\sin(kx)/k$．この段階では部分和の収束先をまだ断定していない．
+\end{sol}
+\begin{problem}[偶関数]
+$[-\pi,\pi]$ 上の $|x|$ の周期延長について $a_k,b_k$ を求めよ．
+\end{problem}
+\begin{problem}[係数の安定性]
+有界可積分周期関数 $f,g$ について $|\widehat f(k)-\widehat g(k)|\le\norm{f-g}_\infty$ を示せ．
+\end{problem}

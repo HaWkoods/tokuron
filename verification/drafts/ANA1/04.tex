@@ -1,0 +1,62 @@
+\lec{関数列の収束}\label{l4}
+前回の一様ノルムは有界関数に対して定義したが，関数列の収束概念は有界性を必要としない．
+\begin{df}[各点収束と一様収束]\label{uniformdef}
+集合 $D$ 上の $X$ 値関数列 $(f_n)$ と関数 $f$ について，各点収束とは任意の $t\in D$ で $f_n(t)\to f(t)$ が成立することをいう．一様収束とは
+\[
+\forall\varepsilon>0\ \exists N\ \forall n\ge N\ \forall t\in D:
+\quad\norm{f_n(t)-f(t)}<\varepsilon
+\]
+が成立することをいう．一様収束の場合は $f_n\rightrightarrows f$ と書く．
+\end{df}
+各点収束では $N$ が $t$ に依存してよい．一様収束は同じ $N$ を全ての点に用いるという，より強い条件である．有界関数空間では $\norm{f_n-f}_\infty\to0$ と同値である．
+\begin{thm}[一様Cauchy判定]\label{uniformcauchy}
+$X$ がBanach空間のとき，$(f_n)$ が $D$ 上一様収束することと
+\[
+\forall\varepsilon>0\ \exists N\ \forall m,n\ge N\ \forall t\in D:
+\quad\norm{f_n(t)-f_m(t)}<\varepsilon
+\]
+は同値である．
+\end{thm}
+\begin{proof}
+必要性は三角不等式である．十分性は定理\ref{bcomplete}の各点極限と誤差評価の議論をそのまま適用する．その証明のうち $f$ の有界性を確認する段階は不要であり，$f_n$ 自体が有界でなくても差についての評価が成立する．
+\end{proof}
+\begin{thm}[一様極限の連続性]\label{uniformcontinuity}
+位相空間 $D$ 上の連続写像 $f_n:D\to X$ が一様収束するなら極限 $f$ も連続である．
+\end{thm}
+\begin{proof}
+定理\ref{bcomplete}の最後の三項評価は有界性を仮定していない．それを任意の $a\in D$ で適用する．
+\end{proof}
+\begin{worked}[各点収束の失敗例]
+$f_n(t)=t^n$ ($0\le t\le1$) の各点極限と一様収束性を調べよ．
+\end{worked}
+\begin{sol}
+$t<1$ で0へ収束し $t=1$ では1だから極限は不連続である．定理\ref{uniformcontinuity}より一様収束しない．直接には $0\le t<1$ における $\sup t^n=1$ なので，誤差の上限は全ての $n$ で1である．一方 $[0,r]$ ($r<1$) 上の誤差は $r^n$ 以下であり一様収束する．
+\end{sol}
+\begin{df}[広義一様収束]\label{localuniform}
+位相空間 $D$ の任意のコンパクト部分集合上で一様収束するとき，広義一様収束するという．
+\end{df}
+\begin{pr}[局所コンパクトな定義域]
+$D$ の各点がコンパクトな近傍をもつとする．連続写像列が広義一様収束すれば極限は連続である．特に $\R^d,\C$ の開集合で成立する．
+\end{pr}
+\begin{proof}
+各点 $a$ のコンパクト近傍 $K$ 上で定理\ref{uniformcontinuity}により極限の制限は連続である．$K$ は $a$ を含む開集合を含むから $a$ での連続性が従う．Euclid空間の開集合では，点を中心とする十分小さな閉球をとればコンパクトである（微分積分学 II：閉有界集合の特徴づけ，位相空間論：距離空間のコンパクト性の同値条件）．
+\end{proof}
+\begin{thm}[Diniの定理]\label{dini}
+コンパクト空間 $K$ 上の実数値連続関数 $f_n$ が各点で連続関数 $f$ に単調に収束する（全点で非増加，または全点で非減少）ならば一様収束する．
+\end{thm}
+\begin{proof}
+非増加の場合を示す．$g_n=f_n-f\ge0$ は非増加で各点0へ収束する．
+任意の $\varepsilon>0$ について $U_n=\{x:g_n(x)<\varepsilon\}$ は開集合で，$U_n\subset U_{n+1}$，$\bigcup_nU_n=K$ である．コンパクト性から有限個の $U_n$ で $K$ を覆える．その添字の最大を $N$ とすれば $K=U_N$ であり，$n\ge N$ について全点で $g_n(x)<\varepsilon$ となる．非減少の場合は符号を変える．
+\end{proof}
+\begin{worked}[収束の範囲]
+$f_n(x)=x/(1+nx^2)$ ($x\in\R$) は0へ一様収束するか．
+\end{worked}
+\begin{sol}
+$1+nx^2\ge2\sqrt n|x|$ より $|f_n(x)|\le1/(2\sqrt n)$．$x=1/\sqrt n$ で等号が成立する．従って一様収束する．各点極限の計算だけでなく上限の評価が重要である．
+\end{sol}
+\begin{problem}[移動する山]
+$f_n(x)=\max(0,1-|x-n|)$ ($x\in\R$) が0へ広義一様収束するが一様収束しないことを示せ．
+\end{problem}
+\begin{problem}[Diniの仮定]
+コンパクト性，単調性，極限の連続性の各仮定を一つずつ除くとDiniの定理が成立しない例を与えよ．
+\end{problem}

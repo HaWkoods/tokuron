@@ -1,0 +1,79 @@
+\lec{冪級数の演算とTaylor展開}\label{l8}
+収束半径の内部では，冪級数を有限多項式に近い形で扱える．その根拠は閉円板上の一様収束と絶対収束である．
+\begin{thm}[Cauchy積]\label{cauchyprod}
+複素数級数 $\sum_{n\ge0}a_n,\sum_{n\ge0}b_n$ が絶対収束するとき
+$c_n=\sum_{k=0}^n a_kb_{n-k}$ とおけば $\sum c_n$ は絶対収束し，
+\[
+\sum_{n=0}^\infty c_n=\left(\sum_{n=0}^\infty a_n\right)
+\left(\sum_{n=0}^\infty b_n\right).
+\]
+\end{thm}
+\begin{proof}
+$\sum_{n=0}^N|c_n|\le\sum_{i+j\le N}|a_i||b_j|
+\le(\sum_i|a_i|)(\sum_j|b_j|)$ であるから，正項級数の有界性判定により絶対収束する．
+$A=\sum a_i,B=\sum b_j$ とおく．有限矩形和 $\sum_{0\le i,j\le N}a_ib_j$ は部分和の積なので $AB$ に収束する．
+三角形和との差は $0\le i,j\le N,\ i+j>N$ の項の和であり，この条件では $i>N/2$ または $j>N/2$ である．従って差の絶対値は
+\[
+\left(\sum_{i>N/2}|a_i|\right)\left(\sum_j|b_j|\right)
++\left(\sum_i|a_i|\right)\left(\sum_{j>N/2}|b_j|\right)\to0.
+\]
+両方の極限は一致する．
+\end{proof}
+\begin{cor}[冪級数の積]
+二つの冪級数 $\sum a_nz^n,\sum b_nz^n$ の収束半径を $R_a,R_b$ とすれば，$|z|<\min(R_a,R_b)$ において積は $\sum c_nz^n$ に等しい．ただし $c_n=\sum_{k=0}^n a_kb_{n-k}$ である．
+\end{cor}
+\begin{proof}
+数の級数 $\sum a_nz^n,\sum b_nz^n$ は定理\ref{radius}により絶対収束する．定理\ref{cauchyprod}を適用する．
+\end{proof}
+\begin{thm}[冪級数の項別微分（実変数）]\label{powerdiff}
+収束半径 $R>0$ の冪級数 $F(x)=\sum_{n=0}^\infty a_nx^n$ ($x\in(-R,R)$) は無限回微分可能で，
+\[
+F^{(k)}(x)=\sum_{n=k}^\infty n(n-1)\cdots(n-k+1)a_nx^{n-k}.
+\]
+導関数の冪級数の収束半径も $R$ である．
+\end{thm}
+\begin{proof}
+$0<r<s<R$ をとる．$\sum |a_n|s^n$ は収束するから $|a_n|s^n\le M$ である．$|x|\le r$ で $n\ge k$ に対し
+\[
+|n(n-1)\cdots(n-k+1)a_nx^{n-k}|
+\le M r^{-k}n^k(r/s)^n .
+\]
+右辺の級数は比判定法で収束する．従って各 $k$ の導関数級数は $[-r,r]$ 上で一様収束し，系\ref{termwise}を順に適用できる．
+$k=1$ の導関数級数の半径は少なくとも $R$ である．逆に導関数級数がある $|x|>0$ で絶対収束すれば $\sum_{n\ge1}|a_n||x|^n\le |x|\sum_{n\ge1}n|a_n||x|^{n-1}$ も収束する．定理\ref{radius}から導関数級数の半径は $R$ を超えない．繰り返せば各階について成立する．
+\end{proof}
+\begin{cor}[係数の一意性]\label{coeffunique}
+$F(x)=\sum a_nx^n$ が0の近傍で成立すれば $a_k=F^{(k)}(0)/k!$ である．従って同じ関数を表す正の収束半径をもつ冪級数の係数は一致する．
+\end{cor}
+\begin{proof}
+定理\ref{powerdiff}で $x=0$ とする．第 $k$ 微分では $n=k$ の項だけが残る．
+\end{proof}
+\begin{worked}[対数関数の展開]
+$-1<x<1$ における $\log(1+x)$ の冪級数表示と $x=1$ における極限を求めよ．
+\end{worked}
+\begin{sol}
+等比級数により $1/(1+t)=\sum_{n=0}^\infty(-t)^n$ ($|t|<1$)．0から $x$ までの閉区間で一様収束するから項別積分できる．微分積分学 II の対数関数の微分公式と合わせて
+\[
+\log(1+x)=\sum_{n=1}^\infty \frac{(-1)^{n-1}}{n}x^n .
+\]
+$x=1$ で右辺は交代級数として収束する．定理\ref{abel}と対数関数の連続性により和は $\log2$ である．
+\end{sol}
+\begin{pr}[Taylor展開の十分条件]\label{taylorsufficient}
+実関数 $f$ が $[-r,r]$ を含む開区間で無限回微分可能で，ある $M,A>0$ について
+$\sup_{|x|\le r}|f^{(n)}(x)|\le MA^n n!$ ($n\ge0$) とする．
+$|x|\le r$ かつ $A|x|<1$ なら
+\[
+f(x)=\sum_{n=0}^\infty \frac{f^{(n)}(0)}{n!}x^n .
+\]
+\end{pr}
+\begin{proof}
+微分積分学 I のTaylorの定理（Lagrange形剰余）により次数 $N$ の剰余は $f^{(N+1)}(\xi)x^{N+1}/(N+1)!$ ($\xi$ は0と $x$ の間) であり，絶対値は $M(A|x|)^{N+1}$ 以下となる．これが0へ収束する．
+\end{proof}
+\begin{ex}[滑らかさと冪級数表示の相違]
+$f(x)=e^{-1/x^2}$ ($x\ne0$)，$f(0)=0$ は無限回微分可能であるが，0の周りで冪級数表示できない．実際 $x\ne0$ では $f^{(k)}(x)=P_k(1/x)e^{-1/x^2}$ となる多項式 $P_k$ が微分と帰納法で得られる．指数関数の増大が任意の多項式より速いことから，この式を $x$ で割っても0へ収束する．帰納的に $f^{(k)}(0)=0$ であり，係数の一意性から冪級数表示があれば恒等的に0となって矛盾する．この評価は既習の実指数関数にTaylorの定理を適用して $e^t\ge t^m/m!$ ($t\ge0$，任意の整数 $m\ge0$) を得ることから従う．
+\end{ex}
+\begin{problem}[級数の積と微分]
+$\sum_{n=0}^\infty(n+1)x^n=1/(1-x)^2$ ($|x|<1$) をCauchy積と項別微分の二通りで示せ．
+\end{problem}
+\begin{problem}[展開の一意性]
+$\sum a_nx^n$ が0の近傍で偶関数なら奇数次係数がすべて0となることを示せ．
+\end{problem}

@@ -1,0 +1,73 @@
+\lec{関数空間と数列空間}\label{l3}
+定義域の点ごとの値を比較するだけでは，関数全体の近似の精度は分からない．そこで誤差の上限を用いる．
+\begin{df}[有界関数空間]\label{bspace}
+非空集合 $D$ とノルム空間 $X$ に対し，有界写像 $f:D\to X$ の全体を $B(D,X)$ と書く．演算は各点で定め，
+\[
+\norm{f}_\infty=\sup_{t\in D}\norm{f(t)}
+\]
+とする．$D$ が位相空間の場合，有界連続写像の全体を $C_b(D,X)$ とする．
+\end{df}
+\begin{thm}[一様ノルムの完備性]\label{bcomplete}
+$X$ がBanach空間なら $B(D,X)$ は一様ノルムについてBanach空間である．$D$ が位相空間なら $C_b(D,X)$ もBanach空間である．
+\end{thm}
+\begin{proof}
+各点でノルムの条件を適用し上限をとれば，$\norm{\cdot}_\infty$ はノルムである．$(f_n)$ をCauchy列とする．任意の $t\in D$ で
+$\norm{f_n(t)-f_m(t)}\le\norm{f_n-f_m}_\infty$ なので $f_n(t)$ は $X$ 内でCauchy列となる．その極限を $f(t)$ とする．
+任意の $\varepsilon>0$ に対して $N$ を選び，$m,n\ge N$ で $\norm{f_n-f_m}_\infty<\varepsilon/2$ とする．$t,n$ を固定して $m\to\infty$ とすれば
+\[
+\norm{f_n(t)-f(t)}\le\varepsilon/2\qquad(t\in D,n\ge N)
+\]
+である．$f_N$ が有界なので $f$ も有界であり，上限をとって $\norm{f_n-f}_\infty\le\varepsilon/2$ を得る．
+$f_n$ が連続なら $f$ も連続である．実際，点 $a\in D$ と $\varepsilon>0$ に対し $\norm{f-f_n}_\infty<\varepsilon/3$ を満たす $n$ を固定する．$f_n$ の連続性から $a$ のある近傍 $U$ で $\norm{f_n(t)-f_n(a)}<\varepsilon/3$ となる．
+\[
+\norm{f(t)-f(a)}
+\le\norm{f(t)-f_n(t)}+\norm{f_n(t)-f_n(a)}
++\norm{f_n(a)-f(a)}<\varepsilon .
+\]
+従って $C_b(D,X)$ は閉部分空間であり，命題\ref{finitebanach}により完備である．
+\end{proof}
+\begin{cor}[コンパクト空間上の連続関数]
+コンパクト空間 $K$ 上の連続写像 $K\to X$ は有界であり，$X$ がBanach空間なら $C(K,X)$ は一様ノルムについてBanach空間である．
+\end{cor}
+\begin{proof}
+ノルムの連続性と位相空間論のコンパクト性の保存から，ノルムの像は $\R$ のコンパクト部分集合なので有界である．定理\ref{bcomplete}を適用する．
+\end{proof}
+\begin{df}[数列空間]\label{seqspaces}
+$\F$ 値数列について
+\[
+\begin{aligned}
+\ell^\infty&=\{x=(x_j):\sup_j|x_j|<\infty\},\\
+c_0&=\{x=(x_j):x_j\to0\},\\
+\ell^1&=\{x=(x_j):\sum_j|x_j|<\infty\}
+\end{aligned}
+\]
+とおく．前二者には最大値ノルム，$\ell^1$ には $\norm{x}_1=\sum_j|x_j|$ を入れる．
+\end{df}
+\begin{thm}[数列空間の完備性]\label{seqcomplete}
+$\ell^\infty,c_0,\ell^1$ はBanach空間である．
+\end{thm}
+\begin{proof}
+$\ell^\infty=B(\N,\F)$ だから定理\ref{bcomplete}による．
+$c_0$ の列 $x^{(m)}$ が $\ell^\infty$ で $x$ に収束するとする．
+$\norm{x-x^{(m)}}_\infty<\varepsilon/2$ となる $m$ を固定し，十分大きい $j$ について $|x^{(m)}_j|<\varepsilon/2$ とすれば $|x_j|<\varepsilon$．ゆえに $c_0$ は閉であり完備である．
+$\ell^1$ のCauchy列 $x^{(m)}$ について各成分の極限を $x_j$ とする．$\norm{x^{(m)}-x^{(n)}}_1<\varepsilon$ ($m,n\ge M$) なら任意の $J$ に対して
+\[
+\sum_{j=1}^J|x^{(m)}_j-x_j|
+=\lim_{n\to\infty}\sum_{j=1}^J|x^{(m)}_j-x^{(n)}_j|\le\varepsilon .
+\]
+$J$ を大きくしても上界が一定なので正項級数の判定（微分積分学 II：正項級数と比較判定）から $\sum_j|x_j-x^{(m)}_j|\le\varepsilon$．三角不等式より $x\in\ell^1$，かつ $x^{(m)}\to x$ である．
+\end{proof}
+\begin{worked}[有限台数列の閉包]
+最大値ノルムを入れた $\ell^\infty$ において $c_{00}$ の閉包を求めよ．
+\end{worked}
+\begin{sol}
+$c_0$ は閉で $c_{00}\subset c_0$ だから閉包は $c_0$ に含まれる．逆に $x\in c_0$ の最初の $N$ 成分を残した列 $x^{[N]}$ は有限台であり，
+$\norm{x-x^{[N]}}_\infty=\sup_{j>N}|x_j|\to0$．従って閉包は $c_0$ である．
+一方 $\ell^\infty$ の定数列 $(1,1,\ldots)$ は任意の有限台列と距離が1以上であり，有限台列では近似できない．
+\end{sol}
+\begin{problem}[二つのノルム]
+$\ell^1\subset c_0$ と $\norm{x}_\infty\le\norm{x}_1$ を示せ．逆向きの一定定数による評価が成立しないことを示せ．
+\end{problem}
+\begin{problem}[連続関数の部分空間]
+$C([0,1],\R)$ の部分空間 $\{f:f(0)=0\}$ がBanach空間であることを示せ．
+\end{problem}

@@ -1,0 +1,68 @@
+\lec{複素微分の基礎}\label{l10}
+複素数による差商は実数による方向微分より強い条件である．実二次元の微分のうち複素線形なものを抽出する．
+\begin{df}[複素微分可能性]\label{complexdiff}
+開集合 $U\subset\C$ 上の関数 $f:U\to\C$ に対し
+\[
+f'(z)=\lim_{h\to0,\,h\ne0}\frac{f(z+h)-f(z)}{h}
+\]
+が複素数として存在するとき $z$ で複素微分可能という．全点で複素微分可能な関数を正則という．
+\end{df}
+\begin{pr}[複素微分と実全微分]\label{crlinear}
+$f=u+iv$ を $\R^2$ から $\R^2$ への写像とみなす．$z=x+iy$ で複素微分可能であることと，実全微分が存在して複素線形であることは同値である．このとき
+\[
+u_x=v_y,\qquad u_y=-v_x,\qquad f'(z)=u_x+iv_x.
+\]
+逆に $u,v$ が $C^1$ 級でこの二つの等式（Cauchy--Riemann方程式）を満たすなら $f$ は正則である．
+\end{pr}
+\begin{proof}
+複素微分が $A$ なら $f(z+h)-f(z)=Ah+r(h)$，$|r(h)|/|h|\to0$ である．$h\mapsto Ah$ は実線形であるから実全微分の定義（微分積分学 II：全微分）を満たす．逆に全微分が複素線形なら $A=Df(z)(1)$ として $Df(z)(h)=Ah$ なので差商の極限が存在する．
+$A=p+iq$ による乗法の実行列は
+\[
+\begin{pmatrix}p&-q\\q&p\end{pmatrix}.
+\]
+これと実全微分のJacobi行列（微分積分学 II：全微分の行列表示）を比較して方程式を得る．$C^1$ 級の場合は実全微分が存在する（微分積分学 II：$C^1$ 級写像の微分可能性）から，方程式を満たせばこの形の行列となり十分性が従う．
+\end{proof}
+\begin{pr}[複素微分の演算法則]
+複素微分可能な関数の和・積は複素微分可能であり，分母が零でない商も複素微分可能である．合成について $(g\circ f)'(z)=g'(f(z))f'(z)$ が成立する．
+\end{pr}
+\begin{proof}
+複素微分可能性は連続性を含む（命題\ref{crlinear}と微分積分学 II：全微分の一意性と連続性）．
+差商を分解すれば
+\[
+\frac{f(z+h)g(z+h)-f(z)g(z)}h
+=f(z+h)\frac{g(z+h)-g(z)}h+g(z)\frac{f(z+h)-f(z)}h
+\]
+となり極限から積の公式を得る．商は逆数の差を通分して積の公式を用いる．合成は実全微分の連鎖律（微分積分学 II：連鎖律）と複素線形写像の合成が複素数の積に対応することから従う．
+\end{proof}
+\begin{thm}[冪級数の複素微分]\label{complexpowerdiff}
+収束半径 $R>0$ の冪級数 $f(z)=\sum_{n=0}^\infty a_nz^n$ は $|z|<R$ 上で正則であり，
+$f'(z)=\sum_{n=1}^\infty na_nz^{n-1}$ である．繰り返し微分できる．
+\end{thm}
+\begin{proof}
+$|z|<r<s<R$ と選び，$|z+h|\le r$ となる $h\ne0$ を考える．差の因数分解から
+\[
+\frac{(z+h)^n-z^n}{h}=\sum_{j=0}^{n-1}(z+h)^jz^{n-1-j},
+\quad
+\left|\frac{(z+h)^n-z^n}{h}\right|\le nr^{n-1}.
+\]
+$\sum n|a_n|r^{n-1}$ は定理\ref{powerdiff}の証明中の絶対収束評価により収束する．よって差商の級数の尾部は $h$ によらず小さい．
+有限個の項について $h\to0$ とすれば $nz^{n-1}$ へ収束する．先に尾部を制御し次に有限和の極限をとることにより，差商全体が $\sum na_nz^{n-1}$ に収束する．導関数級数の半径は $R$ なので繰り返し適用できる．
+\end{proof}
+\begin{cor}[複素初等関数の微分]
+$(e^z)'=e^z$，$(\sin z)'=\cos z$，$(\cos z)'=-\sin z$ が $\C$ 全体で成立する．
+\end{cor}
+\begin{proof}
+定理\ref{complexpowerdiff}と第9回の冪級数表示から従う．
+\end{proof}
+\begin{worked}[共役写像]
+$f(z)=\bar z$ がどの点でも複素微分可能でないことを示せ．
+\end{worked}
+\begin{sol}
+差商は $\bar h/h$ であり，実数 $h$ に沿うと1，純虚数 $h$ に沿うと $-1$ である．二つの極限が一致しない．実全微分は存在するが，実行列 $\operatorname{diag}(1,-1)$ は複素線形でない．
+\end{sol}
+\begin{problem}[原点だけでの微分]
+$f(z)=|z|^2$ が原点で複素微分可能であるが他の点では複素微分可能でないことを示せ．
+\end{problem}
+\begin{problem}[調和関数]
+$u,v$ が $C^2$ 級で $u+iv$ が正則なら $u_{xx}+u_{yy}=v_{xx}+v_{yy}=0$ を示せ（微分積分学 II：混合偏導関数の交換）．
+\end{problem}

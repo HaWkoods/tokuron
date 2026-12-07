@@ -1,0 +1,66 @@
+\lec{複素指数関数と三角関数}\label{l9}
+実指数関数は微分積分学 II で対数関数の逆写像として導入した．複素数全体への拡張には冪級数を使う．
+\begin{df}[複素指数関数]\label{expdef}
+$z\in\C$ について
+\[
+E(z)=\sum_{n=0}^\infty\frac{z^n}{n!}
+\]
+と定める．比判定法により収束半径は無限大である．
+\end{df}
+\begin{thm}[指数関数の加法公式]\label{expadd}
+任意の $z,w\in\C$ について
+\[
+E(z+w)=E(z)E(w),\qquad E(0)=1,\qquad E(z)\ne0.
+\]
+実数 $x$ について $E(x)=\exp x$（微分積分学 II で定めた実指数関数）である．
+\end{thm}
+\begin{proof}
+二つの絶対収束級数のCauchy積の第 $n$ 項は二項定理により
+\[
+\sum_{k=0}^n\frac{z^kw^{n-k}}{k!(n-k)!}
+=\frac{(z+w)^n}{n!}.
+\]
+定理\ref{cauchyprod}より加法公式が得られる．$E(0)=1$ と $E(z)E(-z)=1$ から零点がない．
+実軸上では定理\ref{powerdiff}より $E'(x)=E(x)$ である．実指数関数についても $\exp'(x)=\exp(x)$ が成立する（微分積分学 II：対数と指数関数）．積の微分公式を適用すると $(E(x)\exp(-x))'=0$．平均値の定理により定数であり，$x=0$ で1だから一致する．以下 $E(z)=e^z$ と書く．
+\end{proof}
+\begin{cor}[実指数関数の増大]
+任意の整数 $m\ge0$ について $\lim_{t\to\infty}t^me^{-t}=0$ である．
+\end{cor}
+\begin{proof}
+$t>0$ で指数級数の全項が非負なので $e^t\ge t^{m+1}/(m+1)!$．よって $0\le t^me^{-t}\le(m+1)!/t\to0$．
+\end{proof}
+\begin{df}[複素三角関数]\label{complextrig}
+$\cos z=(e^{iz}+e^{-iz})/2$，$\sin z=(e^{iz}-e^{-iz})/(2i)$ と定める．
+\end{df}
+\begin{pr}[Eulerの公式と三角関数]
+任意の $z\in\C$ で
+\[
+\cos z=\sum_{n=0}^\infty\frac{(-1)^nz^{2n}}{(2n)!},\qquad
+\sin z=\sum_{n=0}^\infty\frac{(-1)^nz^{2n+1}}{(2n+1)!}
+\]
+であり $e^{iz}=\cos z+i\sin z$ である．実軸上の値は既習の三角関数と一致する．
+\end{pr}
+\begin{proof}
+指数級数を偶数項・奇数項に分ければ表示が得られる（絶対収束により部分和を分けてよい）．定義からEulerの公式は直ちに得られる．
+実数 $x$ に対して級数で定めた関数を $C(x),S(x)$ と書く．項別微分で $C'=-S,S'=C$，$C(0)=1,S(0)=0$ である．既習の三角関数 $c(x),s(x)$ も同じ微分関係を満たす．$u=C-c,v=S-s$ とすれば $(u^2+v^2)'=2u(-v)+2vu=0$，初期値は0である．従って $u=v=0$ で一致する．
+\end{proof}
+\begin{pr}[複素指数の絶対値と周期]\label{expmod}
+$z=x+iy$ ($x,y\in\R$) に対して
+$e^z=e^x(\cos y+i\sin y)$，$|e^z|=e^x$ であり，
+$e^z=e^w$ と $z-w\in2\pi i\Z$ は同値である．
+\end{pr}
+\begin{proof}
+加法公式とEulerの公式を適用する．絶対値は $\cos^2y+\sin^2y=1$ から従う．$e^{z-w}=1$ なら絶対値により実部は0，虚部は実三角関数の周期性から $2\pi$ の整数倍である．逆は周期性から従う．
+\end{proof}
+\begin{worked}[1の冪根と直交性]
+$m\ge1$ とし $\omega=e^{2\pi i/m}$ とおく．整数 $k$ について $\sum_{j=0}^{m-1}\omega^{jk}$ を求めよ．
+\end{worked}
+\begin{sol}
+$m$ が $k$ を割る場合は全項1で和は $m$．そうでなければ $\omega^k\ne1$ だから有限等比和の公式により $(1-\omega^{km})/(1-\omega^k)=0$ である．この消去は異なる周波数の直交性の離散版である．
+\end{sol}
+\begin{problem}[加法公式]
+複素三角関数の加法公式と $\cos^2z+\sin^2z=1$ を指数関数の加法公式から導け．
+\end{problem}
+\begin{problem}[複素指数の方程式]
+$e^z=-2$ を満たすすべての $z\in\C$ を求めよ．
+\end{problem}

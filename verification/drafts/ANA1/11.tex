@@ -1,0 +1,70 @@
+\lec{有界線形写像}\label{l11}
+線形写像が連続であることを保証するには，無限次元ではノルムによる評価が必要である．ここでは関数の積分や評価を線形写像として扱い，極限の交換を統一的に捉える．
+\begin{thm}[線形写像の連続性判定]\label{boundedoperator}
+ノルム空間 $X,Y$ 間の線形写像 $T:X\to Y$ について，次は同値である．
+\begin{enumerate}
+\item $T$ は連続である．
+\item $T$ は0で連続である．
+\item ある $C\ge0$ が存在し全ての $x\in X$ に対し $\norm{Tx}\le C\norm{x}$．
+\end{enumerate}
+\end{thm}
+\begin{proof}
+(i)なら(ii)である．(ii)ならある $\delta>0$ について $\norm{x}<\delta$ のとき $\norm{Tx}<1$．$x\ne0$ に対して $v=\delta x/(2\norm{x})$ をとると $\norm{v}=\delta/2$ なので
+$\norm{Tx}=(2\norm{x}/\delta)\norm{Tv}\le(2/\delta)\norm{x}$ となる．$x=0$ でも成立する．
+(iii)なら $\norm{Tx-Ty}\le C\norm{x-y}$ であるから連続である．
+\end{proof}
+\begin{df}[作用素ノルム]\label{opnorm}
+上の同値条件を満たす線形写像を有界線形写像という．その全体を $\mathcal L(X,Y)$ と書き，
+\[
+\norm T=\sup_{\norm{x}\le1}\norm{Tx}
+\]
+を作用素ノルムと呼ぶ．
+\end{df}
+\begin{pr}[作用素ノルムの基本性質]\label{opproperties}
+$\mathcal L(X,Y)$ は作用素ノルムについてノルム空間であり，
+$\norm{Tx}\le\norm T\norm x$，$\norm{ST}\le\norm S\norm T$ （合成が定義されるとき）である．
+\end{pr}
+\begin{proof}
+$x\ne0$ を $\norm x$ で規格化すれば最初の評価が従う．三角不等式・斉次性は単位球上で各点の評価をとればよい．$\norm T=0$ なら $Tx=0$ が全点で成立する．
+$\norm{STx}\le\norm S\norm{Tx}\le\norm S\norm T\norm x$ であるから合成の評価を得る．
+\end{proof}
+\begin{thm}[作用素空間の完備性]\label{opcomplete}
+$Y$ がBanach空間なら $\mathcal L(X,Y)$ はBanach空間である．
+\end{thm}
+\begin{proof}
+作用素ノルムでのCauchy列 $(T_n)$ に対して任意の $x$ で
+$\norm{T_nx-T_mx}\le\norm{T_n-T_m}\norm x$．従って $Tx=\lim_nT_nx$ が存在する．命題\ref{normops}により $T$ は線形である．
+$\varepsilon>0$ に対し $m,n\ge N$ で $\norm{T_n-T_m}<\varepsilon$ とする．固定した $n,x$ で $m\to\infty$ とすれば
+$\norm{T_nx-Tx}\le\varepsilon\norm x$．従って $\norm{Tx}\le(\norm{T_N}+\varepsilon)\norm x$ となり $T$ は有界である．単位球で上限をとれば $\norm{T_n-T}\le\varepsilon$ を得る．
+\end{proof}
+\begin{thm}[Neumann級数]\label{neumann}
+Banach空間 $X$ 上の有界線形作用素 $A$ が $\norm A<1$ を満たすなら，$I-A$ は有界な逆写像をもち，
+\[
+(I-A)^{-1}=\sum_{n=0}^\infty A^n,\qquad
+\norm{(I-A)^{-1}}\le\frac1{1-\norm A}.
+\]
+\end{thm}
+\begin{proof}
+命題\ref{opproperties}より $\norm{A^n}\le\norm{A}^{\,n}$である．定理\ref{opcomplete}と定理\ref{normseries}により級数は作用素ノルムで収束し，和を $B$ とする．
+有限和 $B_N=\sum_{n=0}^N A^n$ について $(I-A)B_N=B_N(I-A)=I-A^{N+1}$．作用素ノルムの合成評価より極限をとって $(I-A)B=B(I-A)=I$．最後の評価は等比級数の和から従う．
+\end{proof}
+\begin{worked}[積分作用素のノルム]
+$X=C([0,1],\C)$ 上の作用素 $(Tf)(x)=\int_0^x f(t)\dd t$ の作用素ノルムを求めよ．
+\end{worked}
+\begin{sol}
+命題\ref{complexbound}により $|Tf(x)|\le x\norm f_\infty\le\norm f_\infty$．積分によって定まる関数は連続（実部・虚部に微分積分学 II の微分積分学の基本定理 I を適用）である．定数関数 $f=1$ で $\norm f_\infty=1$，$\norm{Tf}_\infty=1$ となるため $\norm T=1$．
+\end{sol}
+\begin{worked}[積分方程式の解]
+$g\in C([0,1],\C)$ と $|\lambda|<1$ について
+$f(x)-\lambda\int_0^x f(t)\dd t=g(x)$ を満たす連続関数の存在と一意性を示せ．
+\end{worked}
+\begin{sol}
+前例の $T$ に対し $\norm{\lambda T}=|\lambda|<1$ だから，定理\ref{neumann}より
+$f=\sum_{n=0}^\infty\lambda^nT^ng$ が唯一の解である．有限和で打ち切った誤差は $\norm g_\infty|\lambda|^{N+1}/(1-|\lambda|)$ 以下である．これは関数の方程式がBanach空間の線形方程式になる例である．
+\end{sol}
+\begin{problem}[評価写像]
+非空集合 $D$ の点 $t$ について $B(D,\F)\to\F,\ f\mapsto f(t)$ の作用素ノルムを求めよ．
+\end{problem}
+\begin{problem}[逆写像の安定性]
+Banach空間上で $T$ が有界な逆写像をもち，$\norm{T^{-1}(S-T)}<1$ なら $S$ も有界な逆写像をもつことを示せ．
+\end{problem}

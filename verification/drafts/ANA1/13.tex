@@ -1,0 +1,85 @@
+\lec{Fourier部分和とDirichlet核}\label{l13}
+Fourier係数は全区間の積分で定まる．部分和が点 $x$ の関数値を近似する理由を明らかにするため，積分核を導入する．
+\begin{df}[周期畳み込み]
+有界可積分周期関数 $f,g$ について，積分が存在するとき
+$(f*g)(x)=(2\pi)^{-1}\int_{-\pi}^\pi f(x-t)g(t)\dd t$ と定める．以下は一方が三角多項式の場合など，積分の存在が保証される場合に用いる．
+\end{df}
+\begin{pr}[Dirichlet核]\label{dirichletkernel}
+$D_N(t)=\sum_{k=-N}^Ne^{ikt}$ とおくと
+\[
+S_Nf=f*D_N,\qquad
+D_N(t)=\frac{\sin((N+\tfrac12)t)}{\sin(t/2)}
+\quad(t\notin2\pi\Z),\qquad D_N(0)=2N+1 .
+\]
+また $(2\pi)^{-1}\int_{-\pi}^{\pi}D_N=1$ である．
+\end{pr}
+\begin{proof}
+Fourier係数の定義と有限和の交換により
+\[
+S_Nf(x)=\frac1{2\pi}\int_{-\pi}^\pi f(y)D_N(x-y)\dd y.
+\]
+置換 $t=x-y$ と周期積分の不変性（命題\ref{orthogonal}）で畳み込み表示を得る．
+$t\notin2\pi\Z$ では有限等比和により
+$D_N(t)=e^{-iNt}(1-e^{i(2N+1)t})/(1-e^{it})$．分子と分母から半角の指数因子をくくり出しEulerの公式を適用すると正弦の比となる．積分は $k=0$ の項だけが残る．
+\end{proof}
+\begin{thm}[Riemann--Lebesgueの補題]\label{rl}
+有限区間 $[a,b]$ 上の複素数値Riemann可積分関数 $g$ について
+\[
+\lim_{\lambda\to+\infty}\int_a^b g(t)e^{i\lambda t}\dd t=0 .
+\]
+特に $\widehat f(k)\to0$ ($|k|\to\infty$) である．
+\end{thm}
+\begin{proof}
+まず区分的定数関数 $s$ で示す．各区間の定数を $s_j$ とすれば
+\[
+\left|\int_{t_{j-1}}^{t_j}s_je^{i\lambda t}\dd t\right|
+\le\frac{2|s_j|}{|\lambda|}.
+\]
+有限和は0へ収束する．
+一般の $g=u+iv$ について $\varepsilon>0$ を固定する．Darboux条件により実部・虚部の上和と下和の差が共に $\varepsilon/2$ 未満となる共通分割をとる．各小区間から標本点を選んで $s$ をその点での値をとる階段関数とすれば
+$\int|g-s|\le\int|u-\operatorname{Re}s|+\int|v-\operatorname{Im}s|<\varepsilon$．分割点の有限個の値は積分に影響しない（Darboux条件でそれらを含む小区間の長さの総和を任意に小さくできる）．
+よって
+\[
+\left|\int g(t)e^{i\lambda t}\dd t\right|
+\le\varepsilon+\left|\int s(t)e^{i\lambda t}\dd t\right|.
+\]
+$\lambda\to+\infty$ とした後 $\varepsilon\downarrow0$ とすれば結論を得る．負の周波数の場合も同様に $|\lambda|\to\infty$ の評価が使える．
+\end{proof}
+\begin{thm}[一点におけるFourier収束]\label{pointfourier}
+$f$ は有界Riemann可積分な周期関数とし，点 $x$ で左右極限 $f(x+),f(x-)$ が存在するとする．さらにある $\delta,C>0$ が存在して $0<t<\delta$ について
+\[
+|f(x+t)-f(x+)|+|f(x-t)-f(x-)|\le Ct
+\]
+が成り立つなら，
+$\lim_{N\to\infty}S_Nf(x)=(f(x+)+f(x-))/2$ である．
+\end{thm}
+\begin{proof}
+$D_N$ は偶関数なので，$A=(f(x+)+f(x-))/2$ とおけば
+\[
+S_Nf(x)-A
+=\frac1{2\pi}\int_0^\pi
+\frac{f(x+t)+f(x-t)-2A}{\sin(t/2)}
+\sin((N+\tfrac12)t)\dd t.
+\]
+分母は $t>0$ で零でない．$t\downarrow0$ において $\sin(t/2)/t\to1/2$ であり，仮定から商は有界である．
+任意の $\eta>0$ について $[\eta,\pi]$ 上では $f$ の平行移動・反転が可積分で，連続な $1/\sin(t/2)$ との積も可積分である（微分積分学 II：積・絶対値の可積分性）．0近傍の小区間の振幅を有界性で評価すると商は $[0,\pi]$ 上でも可積分となる．実際 $[0,\eta]$ の上下和の差は $2M\eta$ 以下（実部・虚部の各上界 $M$）なのでDarboux条件を満たす．
+定理\ref{rl}を正弦の指数表示に適用すれば右辺は0へ収束する．
+\end{proof}
+\begin{cor}[微分可能な点での収束]
+$f$ が点 $x$ で微分可能なら $S_Nf(x)\to f(x)$ である．
+\end{cor}
+\begin{proof}
+微分可能性から左右極限は $f(x)$ であり，差商は0近傍で有界だから定理\ref{pointfourier}の仮定を満たす．
+\end{proof}
+\begin{worked}[鋸歯状関数の収束点]
+例題\ref{sawtooth}のFourier部分和の各点極限を求めよ．
+\end{worked}
+\begin{sol}
+$-\pi<x<\pi$ では微分可能だから $x$ に収束する．$x=\pi$ の左右極限は $-\pi,\pi$ で，両側で傾き1の一次関数であるから定理\ref{pointfourier}により極限は0．周期性により他の点も決まる．ジャンプ点での関数の値はFourier係数を変えない．
+\end{sol}
+\begin{problem}[半周期で符号が変わる関数]
+$0<x<\pi$ で1，$-\pi<x<0$ で $-1$ の周期関数についてFourier級数を求め，跳躍点での収束値を調べよ．
+\end{problem}
+\begin{problem}[局所性]
+有界可積分周期関数 $f,g$ が $x$ の近傍で一致するなら $S_Nf(x)-S_Ng(x)\to0$ を示せ．
+\end{problem}

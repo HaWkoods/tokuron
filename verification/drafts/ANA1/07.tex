@@ -1,0 +1,55 @@
+\lec{冪級数と収束半径}\label{l7}
+冪級数では係数列だけから収束する領域が決まる．複素数値の級数を最初から考えると，後の複素微分にも同じ結果を利用できる．
+\begin{df}[冪級数と収束半径]\label{powerdef}
+複素数列 $(a_n)_{n\ge0}$ と $a\in\C$ に対し $\sum_{n=0}^\infty a_n(z-a)^n$ を中心 $a$ の冪級数という．
+\[
+L=\limsup_{n\to\infty}|a_n|^{1/n},\qquad R=1/L
+\]
+とおく．$L=0$ なら $R=\infty$，$L=\infty$ なら $R=0$ と約束し，$R$ を収束半径という．
+\end{df}
+\begin{thm}[Cauchy--Hadamardの公式]\label{radius}
+冪級数は $|z-a|<R$ で絶対収束し，$|z-a|>R$ で発散する．任意の $0\le r<R$ に対し閉円板 $|z-a|\le r$ 上で一様収束する．
+\end{thm}
+\begin{proof}
+$z=a$ では定数項以外0である．$|z-a|>0$ について根判定法（微分積分学 II：比判定法と根判定法）に現れる上極限は $L|z-a|$ である．これが1未満か1より大きいかに応じて絶対収束または発散する．$0<r<R$ なら $\sum |a_n|r^n$ が収束するので，$|z-a|\le r$ 上で $|a_n(z-a)^n|\le|a_n|r^n$ にM判定法を適用できる．$r=0$ の場合は明らかである．
+$R$ は円板内部での収束と外部での発散の境界を与えるが，境界円上の挙動を決めるものではない．
+\end{proof}
+\begin{ex}[境界円上の収束]
+$\sum z^n$，$\sum_{n\ge1}z^n/n$，$\sum_{n\ge1}z^n/n^2$ は全て収束半径1である．
+第1は $|z|=1$ で一般項が0へ収束しない．第2は $z=1$ で発散し $z=-1$ で交代級数として収束する．第3は境界円全体で絶対収束する．従って収束半径だけでは境界の収束は分からない．
+\end{ex}
+\begin{pr}[収束点からの半径評価]\label{radiuspoint}
+$\sum a_n(z-a)^n$ が $z_0\ne a$ で収束するなら，$R\ge |z_0-a|$ である．
+\end{pr}
+\begin{proof}
+一般項は有界なのである $M$ に対し $|a_n||z_0-a|^n\le M$ となる．$r<|z_0-a|$ のとき
+$|a_n|r^n\le M(r/|z_0-a|)^n$ だから絶対収束する．定理\ref{radius}の発散側から半径の下界を得る．
+\end{proof}
+\begin{thm}[Abelの極限定理]\label{abel}
+$\sum_{n=0}^\infty a_n$ が複素数級数として収束し，和を $S$ とする．このとき $\sum a_nt^n$ は $0\le t\le1$ で一様収束し，
+\[
+\lim_{t\uparrow1}\sum_{n=0}^\infty a_nt^n=S.
+\]
+\end{thm}
+\begin{proof}
+$\varepsilon>0$ に対しCauchy判定により $M$ を選び，$k\ge m\ge M$ で $|\sum_{j=m}^k a_j|<\varepsilon$ とする．
+命題\ref{summationparts}を $b_k=t^k$ に適用すると
+\[
+\left|\sum_{k=m}^N a_kt^k\right|
+\le\varepsilon\left(t^N+\sum_{k=m}^{N-1}(t^k-t^{k+1})\right)
+=\varepsilon t^m\le\varepsilon .
+\]
+この評価は $t\in[0,1]$ 全体で成立する．一様Cauchy判定により一様収束し，連続な有限和の一様極限は連続だから $t=1$ での値 $S$ と左極限が一致する．
+\end{proof}
+\begin{worked}[比からの半径計算]
+$\sum_{n=0}^\infty (n+1)z^n/3^n$ の収束半径と $|z|=R$ での収束を調べよ．
+\end{worked}
+\begin{sol}
+$|a_{n+1}/a_n|=(n+2)/(3(n+1))\to1/3$．比判定法により $|z|<3$ で収束，$|z|>3$ で発散するので $R=3$．$|z|=3$ では一般項の絶対値が $n+1$ となり発散する．
+\end{sol}
+\begin{problem}[極端な半径]
+$\sum n!z^n$ と $\sum z^n/n!$ の収束半径を求めよ．
+\end{problem}
+\begin{problem}[境界点への接近]
+$|w|=R$ ($0<R<\infty$) で $\sum a_nw^n$ が収束するなら，$t\uparrow1$ において $\sum a_n(tw)^n\to\sum a_nw^n$ を示せ（中心は0とする）．
+\end{problem}

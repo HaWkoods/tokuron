@@ -1,0 +1,67 @@
+\lec{極限と積分・微分の交換}\label{l5}
+関数列の極限を求めた後に積分・微分することと，各関数を先に積分・微分してから極限をとることが同じ結果を与える条件を調べる．
+\begin{thm}[一様極限とRiemann積分]\label{uniformintegral}
+$[a,b]$ 上の実数値Riemann可積分関数列 $f_n$ が $f$ に一様収束するなら $f$ はRiemann可積分であり，
+\[
+\int_a^b f(x)\dd x=\lim_{n\to\infty}\int_a^b f_n(x)\dd x.
+\]
+\end{thm}
+\begin{proof}
+$f_n$ の一つとの一様誤差が有限であるから $f$ は有界である．$a=b$ なら明らかなので $a<b$ とする．
+$\norm{f-f_n}_\infty\le\eta$ のとき，任意の分割 $P$ の各小区間 $J$ で $\sup_J f\le\sup_J f_n+\eta$，$\inf_J f\ge\inf_J f_n-\eta$ である．
+従って
+\[
+U(f,P)-L(f,P)\le U(f_n,P)-L(f_n,P)+2\eta(b-a).
+\]
+任意の $\varepsilon>0$ に対してまず $\eta<\varepsilon/(4(b-a))$ を満たすよう $n$ を選び，次に $f_n$ の可積分性により最初の差が $\varepsilon/2$ 未満の分割を選ぶ．微分積分学 II のDarbouxの判定条件より $f$ は可積分である．
+積分の線形性と評価（微分積分学 II：積分の線形性と順序，積分の評価）により
+\[
+\left|\int_a^b f-\int_a^b f_n\right|
+\le(b-a)\norm{f-f_n}_\infty\to0.
+\]
+\end{proof}
+\begin{df}[複素数値関数の積分]\label{complexint}
+実部 $u$ と虚部 $v$ がRiemann可積分な複素数値関数 $f=u+iv$ の積分を $\int f=\int u+i\int v$ と定める．
+\end{df}
+\begin{pr}[複素積分の評価]\label{complexbound}
+複素数値可積分関数 $f$ について $|f|$ は可積分であり，
+\[
+\left|\int_a^b f\right|\le\int_a^b |f|\qquad(a\le b).
+\]
+定理\ref{uniformintegral}は複素数値の場合にも成立する．
+\end{pr}
+\begin{proof}
+$||f(x)|-|f(y)||\le|f(x)-f(y)|\le|u(x)-u(y)|+|v(x)-v(y)|$．共通細分とDarboux条件から $|f|$ は可積分である．
+$I=\int f\ne0$ なら $\lambda=\overline I/|I|$ とおくと
+$|I|=\operatorname{Re}(\lambda I)=\int\operatorname{Re}(\lambda f)\le\int |f|$．$I=0$ なら明らかである．一様極限の主張は実部・虚部に定理\ref{uniformintegral}を適用すればよい．
+\end{proof}
+\begin{thm}[導関数列の一様収束]\label{uniformderivative}
+$f_n:[a,b]\to\F$ は連続で $(a,b)$ で微分可能とする．$(f_n')$ が $(a,b)$ 上で $g$ に一様収束し，ある $c\in[a,b]$ で $f_n(c)$ が収束するならば，$f_n$ は $[a,b]$ 上である $f$ に一様収束し，$(a,b)$ で $f'=g$ である．
+\end{thm}
+\begin{proof}
+実数値の場合は平均値の定理（微分積分学 I）により
+\[
+|(f_n-f_m)(x)-(f_n-f_m)(c)|
+\le |x-c|\sup_{(a,b)}|f_n'-f_m'|.
+\]
+複素数値でもこの評価は成立する．左辺の差を $w$ とし，$w\ne0$ なら実数値関数 $\operatorname{Re}(\bar w(f_n-f_m)/|w|)$ に平均値の定理を適用すればよい．
+従って $\norm{f_n-f_m}_\infty\le |f_n(c)-f_m(c)|+(b-a)\norm{f_n'-f_m'}_\infty$．右辺は大きい $m,n$ について任意に小さいから，一様Cauchy判定で $f_n\rightrightarrows f$ となる．
+次に $x\in(a,b)$ を固定し，$x+h\in(a,b),h\ne0$ とする．先の平均値評価を $x,x+h$ に適用し $m\to\infty$ とすれば
+\[
+\left|\frac{f(x+h)-f(x)}h-\frac{f_n(x+h)-f_n(x)}h\right|
+\le\sup_{(a,b)}|g-f_n'|.
+\]
+$\varepsilon>0$ に対し右辺が $\varepsilon/3$ 未満となる $n$ を固定する．十分小さい $h$ では $f_n$ の微分可能性により第2の商と $f_n'(x)$ の差が $\varepsilon/3$ 未満である．さらに $|f_n'(x)-g(x)|<\varepsilon/3$ を合わせれば $f'(x)=g(x)$ が従う．
+\end{proof}
+\begin{worked}[一様収束だけでは微分できない]
+$f_n(x)=\sqrt{x^2+n^{-2}}$ ($-1\le x\le1$) の極限を調べよ．
+\end{worked}
+\begin{sol}
+$0\le f_n(x)-|x|\le n^{-1}$ なので一様収束する．しかし極限 $|x|$ は0で微分不可能である．導関数 $x/\sqrt{x^2+n^{-2}}$ の各点極限は0で不連続であり，一様収束しない（定理\ref{uniformcontinuity}）．微分の交換には関数そのものの一様収束よりも導関数の制御が必要である．
+\end{sol}
+\begin{problem}[積分の交換の反例]
+$[0,1]$ 上の連続関数列で，各点0へ収束するが積分値が0へ収束しないものを構成せよ．
+\end{problem}
+\begin{problem}[一つの点の仮定]
+導関数列の一様収束だけでは元の関数列が収束しない例を与えよ．また定理\ref{uniformderivative}の結論を開区間に局所化せよ．
+\end{problem}

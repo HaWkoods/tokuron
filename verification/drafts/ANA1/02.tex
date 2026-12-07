@@ -1,0 +1,69 @@
+\lec{Banach空間とノルム級数}\label{l2}
+数列の収束だけではなく，級数の収束を調べる際にも完備性が重要である．複素数の場合と同じく，部分和のCauchy性から和の存在を導きたい．
+\begin{df}[Banach空間と級数]\label{banachdef}
+ノルムから誘導される距離について完備なノルム空間をBanach空間という．
+$x_n\in X$ の級数 $\sum_{n=1}^\infty x_n$ が収束するとは，部分和 $s_N=\sum_{n=1}^N x_n$ が $X$ 内で収束することをいう．
+$\sum_n\norm{x_n}$ が実数級数として収束するとき絶対収束という．
+\end{df}
+\begin{pr}[完備な部分空間と有限次元空間]\label{finitebanach}
+Banach空間の閉線形部分空間はBanach空間である．任意の有限次元ノルム空間はBanach空間である．従ってノルム空間の有限次元部分空間は閉である．
+\end{pr}
+\begin{proof}
+第1の主張は位相空間論の完備性の基本性質の適用である．有限次元については定理\ref{equivnorm}により座標最大値ノルムだけを考えればよい．Cauchy列の各座標は $\F$ 内でCauchy列なので収束する（微分積分学 I：実数のCauchy判定，微分積分学 II：複素数の完備性）．有限個の座標の極限を並べれば空間内の極限を得る．最後は完備部分集合が閉であること（位相空間論：完備性の基本性質）による．
+\end{proof}
+\begin{thm}[級数のCauchy判定と絶対収束]\label{normseries}
+Banach空間 $X$ の級数 $\sum x_n$ が収束するための必要十分条件は
+\[
+\forall\varepsilon>0\ \exists N\ \forall m>n\ge N:
+\quad \norm{\sum_{k=n+1}^m x_k}<\varepsilon
+\]
+である．特に絶対収束なら収束し，その尾部について
+\[
+\norm{\sum_{k=n+1}^\infty x_k}\le
+\sum_{k=n+1}^\infty\norm{x_k}
+\]
+が成り立つ．
+\end{thm}
+\begin{proof}
+Cauchy条件は部分和の差に対する条件そのものである．完備性により十分性が従う．
+$\sum\norm{x_k}$ が収束すれば，実数級数のCauchy判定（微分積分学 II：級数のCauchy判定）と三角不等式から
+\[
+\norm{s_m-s_n}\le\sum_{k=n+1}^m\norm{x_k}
+\]
+は任意に小さくなる．よって $s_m$ は収束する．$n$ を固定し $m\to\infty$ とすればノルムの連続性により最後の評価を得る．
+\end{proof}
+\begin{thm}[絶対収束による完備性の特徴づけ]\label{banachcharacter}
+ノルム空間 $X$ がBanach空間であることと，任意の絶対収束級数が $X$ 内で収束することは同値である．
+\end{thm}
+\begin{proof}
+必要性は定理\ref{normseries}による．逆に $(x_n)$ をCauchy列とする．Cauchy性により狭義増加な添字列 $(n_j)$ を選び，$m,n\ge n_j$ なら $\norm{x_m-x_n}\le2^{-j}$ となるようにできる．
+$u_j=x_{n_{j+1}}-x_{n_j}$ とおくと
+\[
+\sum_{j=1}^\infty\norm{u_j}\le\sum_{j=1}^\infty2^{-j}=1.
+\]
+仮定により $\sum u_j=u$ が $X$ 内で存在する．有限和は $x_{n_{k+1}}-x_{n_1}$ に等しいから，$x_{n_j}\to x_{n_1}+u$．Cauchy列が収束部分列をもてば元の列も同じ極限をもつ（位相空間論：完備性の基本性質）．
+\end{proof}
+\begin{pr}[絶対収束級数の並べ替え]\label{rearrange}
+Banach空間で絶対収束する級数は，任意の全単射 $\sigma:\N\to\N$ による並べ替えでも同じ和に収束する．
+\end{pr}
+\begin{proof}
+$\sum\norm{x_n}$ の並べ替えは微分積分学 II の絶対収束と並べ替えの定理で同じ和をもつので，並べ替えたベクトル級数も収束する．
+$\sum_{k>N}\norm{x_k}<\varepsilon$ を満たす $N$ を固定し，$\sigma(1),\ldots,\sigma(m)$ が $1,\ldots,N$ を全て含むほど $m$ を大きくする．$l\ge\max_{j\le m}\sigma(j)$ なら
+\[
+\norm{\sum_{k=1}^l x_k-\sum_{j=1}^m x_{\sigma(j)}}\le
+\sum_{k>N}\norm{x_k}.
+\]
+$l$ を無限に大きくした後 $m\to\infty$ とすれば二つの和の距離は $\varepsilon$ 以下となる．
+\end{proof}
+\begin{worked}[完備性を欠く空間]
+有限個の成分を除いて0である数列全体 $c_{00}$ に最大値ノルムを入れる．この空間の非完備性を示せ．
+\end{worked}
+\begin{sol}
+第 $n$ 成分だけ1である列を $e_n$ とする．$\sum 2^{-n}e_n$ は絶対収束の条件を満たす．部分和が $c_{00}$ 内で $x$ に収束すれば，各固定成分の差はノルム以下なので $x_n=2^{-n}$ でなければならない．これは有限台ではない．定理\ref{banachcharacter}により非完備である．
+\end{sol}
+\begin{problem}[収束級数の一般項]
+ノルム空間で $\sum x_n$ が収束すれば $x_n\to0$ を示せ．逆が成立しない例を与えよ．
+\end{problem}
+\begin{problem}[幾何的誤差評価]
+Banach空間で $\norm{x_{n+1}-x_n}\le Cq^n$ ($C>0,0<q<1$) なら $x_n$ は収束する．極限 $x$ に対する $\norm{x-x_n}$ の上界を求めよ．
+\end{problem}

@@ -1,0 +1,69 @@
+\lec{関数級数と一様収束判定}\label{l6}
+関数級数とは関数列の部分和の極限である．数の級数の比較判定を関数全体に適用することで，一様収束の十分条件を得る．
+\begin{df}[関数級数]
+$f_n:D\to X$ に対し部分和 $S_N=\sum_{n=1}^N f_n$ を考え，$(S_N)$ の各点収束，一様収束をそれぞれ級数 $\sum f_n$ の各点収束，一様収束という．
+\end{df}
+\begin{thm}[WeierstrassのM判定法]\label{mtest}
+$X$ をBanach空間とし，$\norm{f_n(t)}\le M_n$ ($t\in D$)，$M_n\ge0$ かつ $\sum M_n$ が収束するとする．このとき $\sum f_n$ は $D$ 上一様収束し，
+\[
+\sup_{t\in D}\norm{\sum_{n>N}f_n(t)}\le\sum_{n>N}M_n
+\]
+が成立する．
+\end{thm}
+\begin{proof}
+任意の $m>N$，$t\in D$ について $\norm{\sum_{n=N+1}^m f_n(t)}\le\sum_{n=N+1}^m M_n$．右辺は $t$ によらず小さくなる．定理\ref{uniformcauchy}から一様収束し，$m\to\infty$ として尾部の評価を得る．
+\end{proof}
+\begin{cor}[項別積分と項別微分]\label{termwise}
+$[a,b]$ 上の実または複素数値可積分関数 $f_n$ の級数が一様収束すれば，
+\[
+\int_a^b\sum_{n=1}^\infty f_n=\sum_{n=1}^\infty\int_a^b f_n.
+\]
+また各 $f_n$ が連続かつ内部で微分可能で，$\sum f_n'$ が内部で一様収束し，一点 $c$ で $\sum f_n(c)$ が収束するなら，$\sum f_n$ は一様収束し内部で $(\sum f_n)'=\sum f_n'$ である．
+\end{cor}
+\begin{proof}
+部分和に定理\ref{uniformintegral}，命題\ref{complexbound}，定理\ref{uniformderivative}を適用する．有限和の積分・微分の線形性から結論が従う．
+\end{proof}
+\begin{pr}[Abel変換]\label{summationparts}
+$\F$ 値列 $(a_n),(b_n)$ と整数 $m\le N$ に対し $A_k=\sum_{j=m}^k a_j$ とおくと，
+\[
+\sum_{k=m}^N a_kb_k=A_Nb_N+\sum_{k=m}^{N-1}A_k(b_k-b_{k+1}).
+\]
+\end{pr}
+\begin{proof}
+$A_{m-1}=0$ と定め $a_k=A_k-A_{k-1}$ を代入し，添字を一つずらして引き算すればよい．この恒等式は離散的な部分積分と解釈できる．
+\end{proof}
+\begin{thm}[一様Dirichlet判定]\label{dirichlettest}
+$D$ 上の複素数値関数 $a_n$ の部分和が $|\sum_{j=1}^n a_j(t)|\le C$ で一様有界とする．実数値関数 $b_n$ は各点で $b_n(t)\ge b_{n+1}(t)\ge0$ を満たし，0へ一様収束するとする．このとき $\sum a_nb_n$ は一様収束する．
+\end{thm}
+\begin{proof}
+任意の $m\le k$ について $|\sum_{j=m}^k a_j(t)|\le2C$ である．命題\ref{summationparts}により
+\[
+\left|\sum_{k=m}^N a_k(t)b_k(t)\right|
+\le2C\bigl(b_N(t)+\sum_{k=m}^{N-1}(b_k(t)-b_{k+1}(t))\bigr)
+=2Cb_m(t).
+\]
+右辺は $t$ によらず0に近づく．定理\ref{uniformcauchy}より結論を得る．
+\end{proof}
+\begin{worked}[条件付きでの一様収束]
+$[0,1]$ 上の級数 $\sum_{n=1}^\infty (-1)^{n-1}/(n+x)$ の一様収束を示せ．
+\end{worked}
+\begin{sol}
+$a_n=(-1)^{n-1}$ の部分和は0または1であり，$b_n(x)=1/(n+x)$ は非増加，$\sup b_n=1/n\to0$．定理\ref{dirichlettest}より一様収束する．ただし $x=0$ で絶対値の級数は調和級数となるので絶対収束しない．M判定法は必要条件ではない．
+\end{sol}
+\begin{worked}[積分による級数の計算]
+$0\le x\le1$ において $F(x)=\sum_{n=1}^\infty x^n/n^2$ とする．$\int_0^1 F(x)\dd x$ を級数の和で表せ．
+\end{worked}
+\begin{sol}
+各項は $1/n^2$ 以下なのでM判定法で一様収束し，項別積分により
+\[
+\int_0^1F(x)\dd x=\sum_{n=1}^\infty\frac1{n^2(n+1)}
+=\sum_{n=1}^\infty\frac1{n^2}-1 .
+\]
+最後は $1/(n^2(n+1))=1/n^2-1/n+1/(n+1)$ と有限和の望遠鏡型の消去による．
+\end{sol}
+\begin{problem}[関数級数の微分]
+$\sum_{n=1}^\infty \sin(nx)/n^3$ が $\R$ 上で $C^1$ 級関数を与えることを示し，導関数を求めよ．
+\end{problem}
+\begin{problem}[一様収束の領域]
+$\sum_{n=1}^\infty x^n$ の $[0,r]$ ($0<r<1$) 上での一様収束を示せ．$[0,1)$ 上で一様収束しないことを示せ．
+\end{problem}

@@ -1,0 +1,74 @@
+\lec{ノルム空間}\label{l1}
+関数を数の集合としてではなく，一つの空間の元として扱うには，二つの関数の差の大きさを測る方法が必要である．距離空間の理論と線形空間の理論を結びつけるのがノルムである．
+\begin{df}[ノルム空間]\label{normdef}
+$\F$ 上の線形空間 $X$ の写像 $\norm{\cdot}:X\to[0,\infty)$ が次を満たすときノルムという．
+\begin{enumerate}
+\item $\norm{x}=0\Longleftrightarrow x=0$．
+\item $\norm{\lambda x}=|\lambda|\norm{x}$．
+\item $\norm{x+y}\le\norm{x}+\norm{y}$．
+\end{enumerate}
+ノルムを備えた線形空間をノルム空間といい，$d(x,y)=\norm{x-y}$ による距離を考える．
+\end{df}
+\begin{pr}[逆三角不等式と距離]\label{normmetric}
+ノルム空間では $d$ は距離であり，
+\[
+|\norm{x}-\norm{y}|\le\norm{x-y}.
+\]
+特にノルムは連続である．
+\end{pr}
+\begin{proof}
+距離の非負性と分離性は第1条件，対称性は第2条件，三角不等式は第3条件による．
+$x=(x-y)+y$ より $\norm{x}-\norm{y}\le\norm{x-y}$．$x,y$ を交換して逆側の評価を得る．したがって $x_n\to x$ なら $\norm{x_n}\to\norm{x}$ である（位相空間論：距離空間の収束と連続写像）．
+\end{proof}
+\begin{ex}[数ベクトル空間のノルム]
+$\F^d$ 上で
+\[
+\norm{x}_1=\sum_{j=1}^d |x_j|,\quad
+\norm{x}_2=\sqrt{\sum_{j=1}^d |x_j|^2},\quad
+\norm{x}_\infty=\max_{1\le j\le d}|x_j|
+\]
+はノルムである．第2の三角不等式はCauchy--Schwarz不等式から従う（線形代数学 II：内積空間）．
+また $\norm{x}_\infty\le\norm{x}_2\le\sqrt d\norm{x}_\infty$，$\norm{x}_2\le\norm{x}_1\le\sqrt d\norm{x}_2$ である．ノルムは異なるが，収束する点列とその極限は同じである．
+\end{ex}
+\begin{pr}[線形演算の連続性]\label{normops}
+$x_n\to x$，$y_n\to y$，$\lambda_n\to\lambda$ なら
+$x_n+y_n\to x+y$，$\lambda_n x_n\to\lambda x$ である．
+\end{pr}
+\begin{proof}
+$\norm{(x_n+y_n)-(x+y)}\le\norm{x_n-x}+\norm{y_n-y}$．
+また
+\[
+\norm{\lambda_nx_n-\lambda x}
+\le|\lambda_n|\norm{x_n-x}+|\lambda_n-\lambda|\norm{x}.
+\]
+収束列 $(\lambda_n)$ は有界なので右辺は0へ収束する．
+\end{proof}
+\begin{thm}[有限次元空間におけるノルムの同値性]\label{equivnorm}
+有限次元線形空間 $X$ 上の二つのノルム $\norm{\cdot}_a,\norm{\cdot}_b$ に対し，ある $c,C>0$ が存在して
+\[
+c\norm{x}_a\le\norm{x}_b\le C\norm{x}_a\qquad(x\in X)
+\]
+となる．したがって収束，Cauchy性，開集合は両ノルムについて一致する．
+\end{thm}
+\begin{proof}
+零空間の場合は明らかなので $\dim X=d>0$ とする．基底 $(e_j)_{j=1}^d$ を固定し，$x=\sum_j t_je_j$ に対して $\norm{x}_0=\max_j|t_j|$ とおく．任意のノルム $p$ について
+\[
+p(x)\le\sum_j |t_j|p(e_j)\le C_p\norm{x}_0,\qquad
+C_p=\sum_jp(e_j)>0.
+\]
+逆三角不等式により $|p(x)-p(y)|\le C_p\norm{x-y}_0$ なので $p$ は座標の連続関数である．座標空間の集合 $S=\{t:\max_j|t_j|=1\}$ は閉有界である（複素の場合は実 $2d$ 次元とみなす）．微分積分学 II の閉有界集合の特徴づけと最大・最小値定理により，$p(\sum_jt_je_j)$ は $S$ 上で最小値 $c_p$ をとる．$S$ に零ベクトルは含まれないから $c_p>0$ である．
+$x\ne0$ なら $x/\norm{x}_0$ の座標が $S$ に属するので $p(x)\ge c_p\norm{x}_0$．各ノルムにこの議論を適用して所望の評価を得る．球の包含関係および距離の比較から最後の主張が従う．
+\end{proof}
+\begin{worked}[単位球の比較]
+$\R^2$ の $\norm{\cdot}_1$ と $\norm{\cdot}_\infty$ の閉単位球を記述し，同値性の最良定数を求めよ．
+\end{worked}
+\begin{sol}
+前者は $|x|+|y|\le1$ で囲まれる菱形，後者は $|x|,|y|\le1$ の正方形である．
+$\norm{v}_\infty\le\norm{v}_1\le2\norm{v}_\infty$ であり，$v=(1,0),(1,1)$ がそれぞれ等号を実現する．従って1と2を改善できない．有限次元でも距離の数値はノルムの選択に依存する．
+\end{sol}
+\begin{problem}[部分空間と収束]
+ノルム空間の線形部分空間の閉包が線形部分空間であることを示せ．
+\end{problem}
+\begin{problem}[ノルムと内積]
+$\R^2$ の最大値ノルムについて $\norm{x+y}^2+\norm{x-y}^2=2\norm{x}^2+2\norm{y}^2$ が一般には成立しないことを示し，内積から誘導されないことを説明せよ．
+\end{problem}
