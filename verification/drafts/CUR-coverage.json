@@ -70,7 +70,7 @@
   "partial_candidate_count": 91,
   "unformalized_count": 14,
   "complete_verified_count": 0,
-  "execution": "Diagnostic 006: 1 error; new repairs and chart inverse/tangent candidates pending diagnostic.",
+  "execution": "Diagnostic 007: all 219 axiom audits clean; exit code 1 due to unknown simp identifier. Repaired; new graph candidates pending diagnostic.",
   "audit_declarations": [
     "V",
     "V2",
@@ -290,7 +290,16 @@
     "chart_inverse_local_extension",
     "p6_4_transition_smooth",
     "t7_2_tangent_range",
-    "t7_2_dimension"
+    "t7_2_dimension",
+    "rowProjection",
+    "rowProjection_apply",
+    "linearMap2_columns",
+    "rank_two_cross_ne_zero",
+    "minor_injective",
+    "rank_two_coordinate_minor",
+    "immersion_coordinate_graph",
+    "graph_is_regular",
+    "p6_7_local_regular_image"
   ],
   "targets": [
     {
@@ -903,7 +912,11 @@
       "declarations": [
         "local_smooth_inverse_same_dim",
         "immersion_inverse_extension",
-        "chart_inverse_local_extension"
+        "chart_inverse_local_extension",
+        "rowProjection",
+        "rank_two_coordinate_minor",
+        "immersion_coordinate_graph",
+        "graph_is_regular"
       ],
       "statement_tex": "正則曲面は各点の近傍で適当な二つの座標を独立変数とする滑らかなグラフとなる．逆に局所的にこの形をもつ部分集合は正則曲面である．",
       "source": {
@@ -950,7 +963,10 @@
       "status": "partial_candidate_unexecuted",
       "declarations": [
         "injective_derivative_left_inverse",
-        "immersion_inverse_extension"
+        "immersion_inverse_extension",
+        "rank_two_coordinate_minor",
+        "immersion_coordinate_graph",
+        "p6_7_local_regular_image"
       ],
       "statement_tex": "滑らかな写像 $X:U\\to\\mathbb R^3$ が階数2を持つならば，各 $q\\in U$ の十分小さい近傍 $V$ において $X|_V$ は正則曲面 $X(V)$ の局所座標となる．ただし $X(U)$ 全体が正則曲面であるとは限らない．",
       "source": {
@@ -2044,7 +2060,8 @@
     "Added actual Frenet differentiation of a differentiable orthonormal pair, curvature scaling and the zero-torsion implication. Deriving the differentiability/orthonormal hypotheses from each regular curve and the converse plane implication still need completion.",
     "Actual mixed Fréchet-derivative compatibility and autonomous local ODE uniqueness candidates are included. Need smooth-chart construction of moving-frame equations, global time-dependent linear ODE existence, and derivation of chart geodesic fields.",
     "One-patch weighted area and area change-of-variable candidates use actual Mathlib Jacobian theorem with chart Gram determinant; Riemann/Jordan equivalence and finite patch gluing remain unproved.",
-    "Added smooth local inverse extension from injective immersion differential, chart transition smoothness, and tangent velocity/range equivalence with dimension. General linear projection rather than explicit two-coordinate minor is used; equivalence to coordinate graph, regular level surfaces, and complete tangent projection/Gauss diffeomorphism still need proof. New code pending diagnostic."
+    "Added smooth local inverse extension from injective immersion differential, chart transition smoothness, and tangent velocity/range equivalence with dimension. General linear projection rather than explicit two-coordinate minor is used; equivalence to coordinate graph, regular level surfaces, and complete tangent projection/Gauss diffeomorphism still need proof. New code pending diagnostic.",
+    "Added explicit coordinate-minor selection, graph representation, regularity of smooth graphs and local immersion image regularity candidates. Need relative-open graph equivalence for preexisting regular surface, exact chart on W, and level-set construction; execution pending."
   ],
   "diagnostic_runs": [
     {
@@ -2136,6 +2153,19 @@
         "frameCompatibility_of_derivatives"
       ],
       "remarks": "Chart integral and area change proofs now compile. One smoothness-index condition remains, repaired by explicit real RCLike instance; additional chart inverse and tangent range candidates await execution."
+    },
+    {
+      "source_commit": "b5b387f64bb07912df0e048506aaad87028c8441",
+      "diagnostic_commit": "b57837870ce53abf85285224b1362199297676ff",
+      "run_id": 47939855526,
+      "job_id": 147050222956,
+      "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "lean": "4.36.0",
+      "outcome": "compile_failed",
+      "error_count": 1,
+      "audit_count": 219,
+      "failed_audit_declarations": [],
+      "remarks": "All 219 audited declarations had only standard axioms. Exit code 1 because an unused unknown simp identifier pow_eq_zero was flagged. Replaced with explicit proof; new coordinate minor and graph candidates pending."
     }
   ]
 }
