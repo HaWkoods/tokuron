@@ -3443,6 +3443,284 @@ theorem parseval_D_integral (f : ℝ → ℂ) (hf : CDIntegrable (-Real.pi) Real
   congr 1
   ring
 
+
+
+-- Riemann--Lebesgue: zero extension to the line is used solely as an
+-- alternative proof. The hypothesis and conclusion use the Darboux integral.
+def OscIntegralD (a b : ℝ) (g : ℝ → ℂ) (λ : ℝ) : ℂ :=
+  CDIntegral a b (fun t => g t*Complex.exp ((λ : ℂ)*t*Complex.I))
+
+theorem oscillatory_integrand_D (a b : ℝ) (hab : a ≤ b) (g : ℝ → ℂ)
+    (hg : CDIntegrable a b g) (λ : ℝ) :
+    CDIntegrable a b (fun t => g t*Complex.exp ((λ : ℂ)*t*Complex.I)) := by
+  apply cdintegrable_mul a b hab _ _ hg
+  apply cdintegrable_continuousOn a b hab
+  fun_prop
+
+open scoped FourierTransform in
+theorem oscIntegralD_eq_fourier (a b : ℝ) (hab : a ≤ b) (g : ℝ → ℂ)
+    (hg : CDIntegrable a b g) (λ : ℝ) :
+    OscIntegralD a b g λ =
+      𝓕 ((Ioc a b).indicator g) (-λ/(2*Real.pi)) := by
+  unfold OscIntegralD
+  rw [(complex_darboux_interval_bridge a b hab _
+      (oscillatory_integrand_D a b hab g hg λ)).2,
+    intervalIntegral.integral_of_le hab,Real.fourier_real_eq_integral_exp_smul,
+    ← integral_indicator measurableSet_Ioc]
+  apply integral_congr_ae
+  apply Eventually.of_forall
+  intro t
+  by_cases ht : t ∈ Ioc a b
+  · rw [Set.indicator_of_mem ht,Set.indicator_of_mem ht,smul_eq_mul,mul_comm (Complex.exp _)]
+    congr 2
+    push_cast
+    field_simp [Real.pi_ne_zero,Complex.ofReal_ne_zero.mpr Real.pi_ne_zero]
+    ring
+  · rw [Set.indicator_of_notMem ht,Set.indicator_of_notMem ht,smul_zero]
+
+theorem t13_3_darboux_cocompact (a b : ℝ) (hab : a ≤ b) (g : ℝ → ℂ)
+    (hg : CDIntegrable a b g) :
+    Tendsto (OscIntegralD a b g) (cocompact ℝ) (𝓝 0) := by
+  have hscale : Tendsto (fun λ : ℝ => -λ/(2*Real.pi)) (cocompact ℝ) (cocompact ℝ) := by
+    rw [← cobounded_eq_cocompact,← tendsto_norm_atTop_iff_cobounded]
+    simp only [norm_div,norm_neg,Real.norm_eq_abs,abs_of_pos (show 0<2*Real.pi by positivity)]
+    have ht : Tendsto (fun λ : ℝ => |λ|) (cocompact ℝ) atTop := by
+      simpa only [Real.norm_eq_abs] using (tendsto_norm_cocompact_atTop (E := ℝ))
+    exact ht.atTop_div_const (by positivity)
+  have ht := (Real.zero_at_infty_fourier ((Ioc a b).indicator g)).comp hscale
+  exact ht.congr (fun λ => (oscIntegralD_eq_fourier a b hab g hg λ).symm)
+
+theorem t13_3_darboux (a b : ℝ) (hab : a ≤ b) (g : ℝ → ℂ)
+    (hg : CDIntegrable a b g) :
+    Tendsto (OscIntegralD a b g) atTop (𝓝 0) :=
+  (t13_3_darboux_cocompact a b hab g hg).mono_left atTop_le_cocompact
+
+theorem t13_3_fourierCoeffD (f : ℝ → ℂ)
+    (hf : CDIntegrable (-Real.pi) Real.pi f) :
+    Tendsto (FourierCoeffD f) (cocompact ℤ) (𝓝 0) := by
+  have hcast : Tendsto (fun k : ℤ => -(k : ℝ)) (cocompact ℤ) (cocompact ℝ) := by
+    rw [← cobounded_eq_cocompact,← tendsto_norm_atTop_iff_cobounded]
+    simpa only [norm_neg,Int.norm_cast_real] using
+      (tendsto_norm_cocompact_atTop (E := ℤ))
+  have ht := (t13_3_darboux_cocompact _ _ fourier_interval_nonempty.le f hf).comp hcast
+  have ht' := (tendsto_const_nhds (x := (1/(2*(Real.pi : ℂ))))).mul ht
+  simpa [FourierCoeffD,OscIntegralD,Function.comp_def] using ht'
+
+-- Periodic integral invariance, provided the two intervals are Riemann
+-- integrable (the manuscript's integrable periodic-function convention).
+theorem p12_2_periodic_D (T x y : ℝ) (hT : 0 < T) (f : ℝ → ℂ)
+    (hper : Function.Periodic f T)
+    (hx : CDIntegrable x (x+T) f) (hy : CDIntegrable y (y+T) f) :
+    CDIntegral x (x+T) f = CDIntegral y (y+T) f := by
+  rw [(complex_darboux_interval_bridge x (x+T) (by linarith) f hx).2,
+    (complex_darboux_interval_bridge y (y+T) (by linarith) f hy).2]
+  exact hper.intervalIntegral_add_eq x y
+
+theorem fourier_monomial_circle (k : ℤ) (x : ℝ) :
+    @AddCircle.fourier (2*Real.pi) k (x : AddCircle (2*Real.pi)) =
+      Complex.exp ((k : ℂ)*x*Complex.I) := by
+  rw [AddCircle.fourier_coe_apply]
+  congr 1
+  push_cast
+  field_simp [Complex.ofReal_ne_zero.mpr Real.pi_ne_zero]
+  ring
+
+theorem fourier_coeff_circle_bridge (F : AddCircle (2*Real.pi) → ℂ)
+    (hf : CDIntegrable (-Real.pi) Real.pi (fun x : ℝ => F (x : AddCircle (2*Real.pi))))
+    (k : ℤ) :
+    FourierCoeffD (fun x : ℝ => F (x : AddCircle (2*Real.pi))) k =
+      AddCircle.fourierCoeff F k := by
+  letI : Fact (0 < 2*Real.pi) := ⟨by positivity⟩
+  rw [fourier_coeff_bridge _ hf,AddCircle.fourierCoeffOn_eq_integral,
+    AddCircle.fourierCoeff_eq_intervalIntegral F k (-Real.pi)]
+  have hperiod : Real.pi-(-Real.pi)=2*Real.pi := by ring
+  rw [hperiod]
+  rw [show -Real.pi+2*Real.pi=Real.pi by ring]
+
+theorem fourier_coeff_monomial_D (j k : ℤ) :
+    FourierCoeffD (fun x => Complex.exp ((j : ℂ)*x*Complex.I)) k =
+      if k=j then 1 else 0 := by
+  letI : Fact (0 < 2*Real.pi) := ⟨by positivity⟩
+  have hf : CDIntegrable (-Real.pi) Real.pi
+      (fun x : ℝ => @AddCircle.fourier (2*Real.pi) j (x : AddCircle (2*Real.pi))) := by
+    simpa only [fourier_monomial_circle] using fourier_monomial_D j
+  have hh := fourier_coeff_circle_bridge (@AddCircle.fourier (2*Real.pi) j) hf k
+  rw [AddCircle.fourierCoeff_fourier] at hh
+  simpa only [fourier_monomial_circle,Pi.single_apply] using hh
+
+theorem p12_2_orthogonal_D (j k : ℤ) :
+    (1/(2*(Real.pi : ℂ))) *
+      CDIntegral (-Real.pi) Real.pi (fun x =>
+        Complex.exp ((j : ℂ)*x*Complex.I)*star (Complex.exp ((k : ℂ)*x*Complex.I))) =
+      if j=k then 1 else 0 := by
+  have h : (fun x : ℝ => Complex.exp ((j : ℂ)*x*Complex.I)*
+        star (Complex.exp ((k : ℂ)*x*Complex.I))) =
+      (fun x : ℝ => Complex.exp ((j : ℂ)*x*Complex.I)*
+        Complex.exp (-(k : ℂ)*x*Complex.I)) := by
+    funext x
+    congr 1
+    rw [Complex.star_def,← Complex.exp_conj]
+    congr 1
+    simp only [map_mul,Complex.conj_intCast,Complex.conj_ofReal,Complex.conj_I]
+    ring
+  rw [h]
+  change FourierCoeffD (fun x => Complex.exp ((j : ℂ)*x*Complex.I)) k = _
+  rw [fourier_coeff_monomial_D]
+  by_cases h : j=k <;> simp_all [eq_comm]
+
+-- Finite linearity of Fourier coefficients on the Riemann domain.
+theorem cdintegrable_const (a b : ℝ) (hab : a ≤ b) (z : ℂ) :
+    CDIntegrable a b (fun _ => z) :=
+  cdintegrable_continuousOn a b hab _ continuousOn_const
+
+theorem cdintegrable_neg (a b : ℝ) (hab : a ≤ b) (f : ℝ → ℂ)
+    (hf : CDIntegrable a b f) : CDIntegrable a b (fun x => -f x) := by
+  exact ⟨by simpa only [Complex.neg_re] using dintegrable_neg a b hab _ hf.1,
+    by simpa only [Complex.neg_im] using dintegrable_neg a b hab _ hf.2⟩
+
+theorem cdintegrable_sub (a b : ℝ) (hab : a ≤ b) (f g : ℝ → ℂ)
+    (hf : CDIntegrable a b f) (hg : CDIntegrable a b g) :
+    CDIntegrable a b (fun x => f x-g x) := by
+  simpa only [sub_eq_add_neg] using cdintegrable_add a b hab f _ hf
+    (cdintegrable_neg a b hab g hg)
+
+theorem fourier_coeff_add_D (f g : ℝ → ℂ)
+    (hf : CDIntegrable (-Real.pi) Real.pi f) (hg : CDIntegrable (-Real.pi) Real.pi g)
+    (k : ℤ) :
+    FourierCoeffD (fun x => f x+g x) k = FourierCoeffD f k+FourierCoeffD g k := by
+  have hm := oscillatory_integrand_D _ _ fourier_interval_nonempty.le f hf (-(k : ℝ))
+  have hn := oscillatory_integrand_D _ _ fourier_interval_nonempty.le g hg (-(k : ℝ))
+  have hEq : (fun x : ℝ => (f x+g x)*Complex.exp (-(k : ℂ)*x*Complex.I)) =
+      (fun x : ℝ => f x*Complex.exp (-(k : ℂ)*x*Complex.I)+
+        g x*Complex.exp (-(k : ℂ)*x*Complex.I)) := by
+    funext x; ring
+  unfold FourierCoeffD
+  rw [hEq,cdintegral_add _ _ fourier_interval_nonempty.le _ _
+      (by simpa using hm) (by simpa using hn),mul_add]
+
+theorem fourier_coeff_const_mul_D (f : ℝ → ℂ) (z : ℂ)
+    (hf : CDIntegrable (-Real.pi) Real.pi f) (k : ℤ) :
+    FourierCoeffD (fun x => z*f x) k = z*FourierCoeffD f k := by
+  rw [fourier_coeff_bridge _ (cdintegrable_mul _ _ fourier_interval_nonempty.le _ _
+    (cdintegrable_const _ _ fourier_interval_nonempty.le z) hf),
+    fourier_coeff_bridge f hf]
+  exact AddCircle.fourierCoeffOn_const_mul f z k fourier_interval_nonempty
+
+theorem fourier_coeff_sub_D (f g : ℝ → ℂ)
+    (hf : CDIntegrable (-Real.pi) Real.pi f) (hg : CDIntegrable (-Real.pi) Real.pi g)
+    (k : ℤ) :
+    FourierCoeffD (fun x => f x-g x) k = FourierCoeffD f k-FourierCoeffD g k := by
+  simp only [sub_eq_add_neg]
+  rw [fourier_coeff_add_D f _ hf (cdintegrable_neg _ _ fourier_interval_nonempty.le g hg)]
+  have hh := fourier_coeff_const_mul_D g (-1) hg k
+  simpa using hh
+
+def FourierPolyD (S : Finset ℤ) (c : ℤ → ℂ) (x : ℝ) : ℂ :=
+  ∑ k ∈ S, c k * Complex.exp ((k : ℂ)*x*Complex.I)
+
+theorem fourier_poly_continuous (S : Finset ℤ) (c : ℤ → ℂ) :
+    Continuous (FourierPolyD S c) := by
+  unfold FourierPolyD
+  fun_prop
+
+theorem fourier_poly_integrable (S : Finset ℤ) (c : ℤ → ℂ) :
+    CDIntegrable (-Real.pi) Real.pi (FourierPolyD S c) :=
+  cdintegrable_continuousOn _ _ fourier_interval_nonempty.le _
+    (fourier_poly_continuous S c).continuousOn
+
+theorem fourier_coeff_poly_D (S : Finset ℤ) (c : ℤ → ℂ) (k : ℤ) :
+    FourierCoeffD (FourierPolyD S c) k = if k ∈ S then c k else 0 := by
+  classical
+  induction S using Finset.induction_on with
+  | empty => simp [FourierPolyD,FourierCoeffD,cdintegral_zero _ _ fourier_interval_nonempty.le]
+  | insert j S hj ih =>
+    have hp : FourierPolyD (insert j S) c = fun x =>
+        c j * Complex.exp ((j : ℂ)*x*Complex.I)+FourierPolyD S c x := by
+      funext x
+      simp [FourierPolyD,Finset.sum_insert hj]
+    rw [hp,fourier_coeff_add_D _ _
+      (cdintegrable_mul _ _ fourier_interval_nonempty.le _ _
+        (cdintegrable_const _ _ fourier_interval_nonempty.le (c j)) (fourier_monomial_D j))
+      (fourier_poly_integrable S c),fourier_coeff_const_mul_D _ _ (fourier_monomial_D j),
+      fourier_coeff_monomial_D,ih]
+    by_cases hk : k=j
+    · subst k; simp [hj]
+    · simp [hk]
+
+def MeanSquareEnergyD (f : ℝ → ℂ) : ℝ :=
+  (2*Real.pi)⁻¹*DIntegral (-Real.pi) Real.pi false (fun x => ‖f x‖^2)
+
+theorem fourier_square_summable_D (f : ℝ → ℂ)
+    (hf : CDIntegrable (-Real.pi) Real.pi f) :
+    Summable (fun k : ℤ => ‖FourierCoeffD f k‖^2) := by
+  simp_rw [fourier_coeff_bridge f hf]
+  exact (AddCircle.hasSum_sq_fourierCoeffOn fourier_interval_nonempty
+    (cdintegrable_memLp _ _ fourier_interval_nonempty.le f hf 2)).summable
+
+-- Best approximation identity via Parseval applied to f-P. This proof
+-- uses the stronger library theorem and is not a reproduction of the lecture's
+-- elementary finite-dimensional orthogonality argument.
+theorem p12_4_energy_D (f : ℝ → ℂ) (hf : CDIntegrable (-Real.pi) Real.pi f)
+    (S : Finset ℤ) (c : ℤ → ℂ) :
+    MeanSquareEnergyD (fun x => f x-FourierPolyD S c x) =
+      MeanSquareEnergyD f -
+        (∑ k ∈ S, ‖FourierCoeffD f k‖^2) +
+        ∑ k ∈ S, ‖FourierCoeffD f k-c k‖^2 := by
+  classical
+  let P := FourierPolyD S c
+  let g := fun x => f x-P x
+  have hP : CDIntegrable (-Real.pi) Real.pi P := fourier_poly_integrable S c
+  have hg := cdintegrable_sub _ _ fourier_interval_nonempty.le f P hf hP
+  let A (k : ℤ) := ‖FourierCoeffD g k‖^2
+  let B (k : ℤ) := ‖FourierCoeffD f k‖^2
+  have hA : Summable A := fourier_square_summable_D g hg
+  have hB : Summable B := fourier_square_summable_D f hf
+  have hEq (k : ℤ) : FourierCoeffD g k =
+      FourierCoeffD f k-(if k ∈ S then c k else 0) := by
+    dsimp [g,P]
+    rw [fourier_coeff_sub_D f _ hf hP,fourier_coeff_poly_D]
+  have hzero : ∀ k ∉ S, A k-B k=0 := by
+    intro k hk
+    simp [A,B,hEq,hk]
+  have hs := tsum_eq_sum (s := S) hzero
+  rw [hA.tsum_sub hB,Finset.sum_sub_distrib] at hs
+  have hsum : (∑ k ∈ S, A k) = ∑ k ∈ S, ‖FourierCoeffD f k-c k‖^2 := by
+    apply Finset.sum_congr rfl
+    intro k hk
+    simp [A,hEq,hk]
+  rw [hsum] at hs
+  have hpa := parseval_D_integral g hg
+  have hpb := parseval_D_integral f hf
+  change (∑' k, A k) = MeanSquareEnergyD g at hpa
+  change (∑' k, B k) = MeanSquareEnergyD f at hpb
+  rw [hpa,hpb] at hs
+  change MeanSquareEnergyD g = _
+  linarith
+
+theorem t15_1_energy_convergence_D (f : ℝ → ℂ)
+    (hf : CDIntegrable (-Real.pi) Real.pi f) :
+    Tendsto (fun N : ℕ => MeanSquareEnergyD (fun x => f x-FourierSumD f N x))
+      atTop (𝓝 0) := by
+  have hs := (fourier_square_summable_D f hf).hasSum
+  have ht := hs.comp symmetric_integer_intervals_tendsto
+  have heq := parseval_D_integral f hf
+  change (∑' k : ℤ, ‖FourierCoeffD f k‖^2) = MeanSquareEnergyD f at heq
+  rw [heq] at ht
+  have hE (N : ℕ) : MeanSquareEnergyD (fun x => f x-FourierSumD f N x) =
+      MeanSquareEnergyD f -
+        ∑ k ∈ Finset.Icc (-(N : ℤ)) (N : ℤ), ‖FourierCoeffD f k‖^2 := by
+    have h := p12_4_energy_D f hf (Finset.Icc (-(N : ℤ)) (N : ℤ)) (FourierCoeffD f)
+    simpa [FourierPolyD,FourierSumD] using h
+  have hlim := (tendsto_const_nhds (x := MeanSquareEnergyD f)).sub ht
+  simpa only [sub_self] using hlim.congr (fun N => (hE N).symm)
+
+theorem t15_1_root_convergence_D (f : ℝ → ℂ)
+    (hf : CDIntegrable (-Real.pi) Real.pi f) :
+    Tendsto (fun N : ℕ => Real.sqrt (MeanSquareEnergyD (fun x => f x-FourierSumD f N x)))
+      atTop (𝓝 0) := by
+  have h := Real.continuous_sqrt.continuousAt.tendsto.comp (t15_1_energy_convergence_D f hf)
+  simpa [Function.comp_def] using h
+
 -- Axiom audit of every declaration in this development file.
 #print axioms d1_1
 #print axioms p1_2
@@ -3718,5 +3996,31 @@ theorem parseval_D_integral (f : ℝ → ℂ) (hf : CDIntegrable (-Real.pi) Real
 #print axioms fourier_coeff_bridge
 #print axioms dintegrable_norm_sq
 #print axioms parseval_D_integral
+#print axioms OscIntegralD
+#print axioms oscillatory_integrand_D
+#print axioms oscIntegralD_eq_fourier
+#print axioms t13_3_darboux_cocompact
+#print axioms t13_3_darboux
+#print axioms t13_3_fourierCoeffD
+#print axioms p12_2_periodic_D
+#print axioms fourier_monomial_circle
+#print axioms fourier_coeff_circle_bridge
+#print axioms fourier_coeff_monomial_D
+#print axioms p12_2_orthogonal_D
+#print axioms cdintegrable_const
+#print axioms cdintegrable_neg
+#print axioms cdintegrable_sub
+#print axioms fourier_coeff_add_D
+#print axioms fourier_coeff_const_mul_D
+#print axioms fourier_coeff_sub_D
+#print axioms FourierPolyD
+#print axioms fourier_poly_continuous
+#print axioms fourier_poly_integrable
+#print axioms fourier_coeff_poly_D
+#print axioms MeanSquareEnergyD
+#print axioms fourier_square_summable_D
+#print axioms p12_4_energy_D
+#print axioms t15_1_energy_convergence_D
+#print axioms t15_1_root_convergence_D
 end
 end Tokuron.ANA1
