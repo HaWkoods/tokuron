@@ -2208,7 +2208,25 @@ theorem rank_two_cross_ne_zero (A : V2 →L[ℝ] V3) (hA : Function.Injective A)
     funext j
     change v j = (v i/u i)*u j
     field_simp [hi]
-    fin_cases i <;> fin_cases j <;> nlinarith only [h0,h1,h2]
+    fin_cases i <;> fin_cases j
+    · change v 0 * u 0 = v 0 * u 0
+      rfl
+    · change v 1 * u 0 = v 0 * u 1
+      nlinarith only [h0,h1,h2]
+    · change v 2 * u 0 = v 0 * u 2
+      nlinarith only [h0,h1,h2]
+    · change v 0 * u 1 = v 1 * u 0
+      nlinarith only [h0,h1,h2]
+    · change v 1 * u 1 = v 1 * u 1
+      rfl
+    · change v 2 * u 1 = v 1 * u 2
+      nlinarith only [h0,h1,h2]
+    · change v 0 * u 2 = v 2 * u 0
+      nlinarith only [h0,h1,h2]
+    · change v 1 * u 2 = v 2 * u 1
+      nlinarith only [h0,h1,h2]
+    · change v 2 * u 2 = v 2 * u 2
+      rfl
   have he : A (coordinateBasis 1) = A ((v i/u i) • coordinateBasis 0) := by
     rw [map_smul]
     exact hdep
