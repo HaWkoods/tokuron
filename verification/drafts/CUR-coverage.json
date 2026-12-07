@@ -67,8 +67,8 @@
     }
   ],
   "target_count": 105,
-  "partial_candidate_count": 67,
-  "unformalized_count": 38,
+  "partial_candidate_count": 69,
+  "unformalized_count": 36,
   "complete_verified_count": 0,
   "execution": "not run; local Lean/lake absent and container DNS resolution to github.com failed; Mathlib source interfaces inspected through GitHub connector",
   "audit_declarations": [
@@ -212,7 +212,23 @@
     "p5_5_sup_complete",
     "p15_3_local_system",
     "p15_2_speed_constant",
-    "p15_8_clairaut_derivative"
+    "p15_8_clairaut_derivative",
+    "Mat3",
+    "matProd",
+    "matProd_assoc",
+    "matProd_add_right",
+    "matProd_sub_right",
+    "matProd_zero",
+    "hasDerivAt_frameProduct",
+    "frameCompatibility",
+    "frameConnection",
+    "connectionResidual",
+    "t13_2_gauss_coeff",
+    "t13_2_codazzi_coeff",
+    "gram_change_entries",
+    "p11_2_normal_change",
+    "p12_7_two_lines",
+    "p12_7_rank_one"
   ],
   "targets": [
     {
@@ -1060,7 +1076,8 @@
       "declarations": [
         "p8_2_det",
         "p8_2_quadratic",
-        "p8_2_positive"
+        "p8_2_positive",
+        "gram_change_entries"
       ],
       "statement_tex": "$G$ は正定値であり $EH-F^2=|X_u\\times X_v|^2>0$．$Y=X\\circ\\phi$ なら $G_Y=D\\phi^t(G_X\\circ\\phi)D\\phi$．",
       "source": {
@@ -1349,8 +1366,10 @@
       "id": "CUR-P-11.2",
       "title": "座標変換",
       "lecture": 11,
-      "status": "not_formalized",
-      "declarations": [],
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "p11_2_normal_change"
+      ],
       "statement_tex": "$Y=X\\circ\\phi$ に対し，法線を同じ向きに選ぶと $B_Y=D\\phi^t(B_X\\circ\\phi)D\\phi$ である．",
       "source": {
         "path": "lectures/CUR/11.tex",
@@ -1524,7 +1543,9 @@
       "lecture": 12,
       "status": "partial_candidate_unexecuted",
       "declarations": [
-        "p12_7_no_direction"
+        "p12_7_no_direction",
+        "p12_7_two_lines",
+        "p12_7_rank_one"
       ],
       "statement_tex": "$K>0$ の点には漸近方向が存在しない．$K<0$ の点には相異なる二つの漸近方向がある．$K=0$ で $A\\ne0$ なら一つ，$A=0$ ならすべての方向が漸近方向である．",
       "source": {
@@ -1587,8 +1608,13 @@
       "id": "CUR-T-13.2",
       "title": "Gauss・Codazzi方程式",
       "lecture": 13,
-      "status": "not_formalized",
-      "declarations": [],
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "frameCompatibility",
+        "hasDerivAt_frameProduct",
+        "t13_2_gauss_coeff",
+        "t13_2_codazzi_coeff"
+      ],
       "statement_tex": "\\[\n R^l{}_{kij}=\\partial_i\\Gamma^l_{jk}-\\partial_j\\Gamma^l_{ik}\n +\\Gamma^m_{jk}\\Gamma^l_{im}-\\Gamma^m_{ik}\\Gamma^l_{jm}\n =b_{jk}b_{im}g^{ml}-b_{ik}b_{jm}g^{ml},\n\\]\n\\[\n \\partial_i b_{jk}-\\Gamma^m_{ij}b_{mk}-\\Gamma^m_{ik}b_{jm}\n =\\partial_j b_{ik}-\\Gamma^m_{ji}b_{mk}-\\Gamma^m_{jk}b_{im}.\n\\]",
       "source": {
         "path": "lectures/CUR/13.tex",
@@ -1871,6 +1897,7 @@
     "Surface chart smoothness, intrinsic area gluing, global linear ODE, geodesic local existence, first variation, Gauss–Codazzi and full Theorema Egregium are not proved.",
     "Shape operator ambient linear map is only a pointwise model, not a complete intrinsic tangent-space construction.",
     "No execution request until all targets covered and checked.",
-    "Analytic bridge additions prove derivative identities and local ODE existence candidates, but global intervals, regularity, uniqueness and manifold correspondence are incomplete."
+    "Analytic bridge additions prove derivative identities and local ODE existence candidates, but global intervals, regularity, uniqueness and manifold correspondence are incomplete.",
+    "Gauss–Codazzi coefficient proof now included from moving-frame mixed derivative compatibility; smooth chart-to-frame construction and proof of the exact compatibility hypotheses from the geometric definitions remain to be connected."
   ]
 }

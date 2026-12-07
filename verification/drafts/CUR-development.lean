@@ -981,6 +981,161 @@ theorem p15_8_clairaut_derivative
   simp [Function.comp_def] at *
   nlinarith [hzero]
 
+
+/-! Coordinate compatibility, including the coefficient-level Gauss--Codazzi
+equations. The hypotheses are the differentiated moving-frame equations and
+equality of the mixed derivatives, not the Gauss or Codazzi conclusion. The
+construction of these equations from every surface chart remains separate. -/
+
+abbrev Mat3 := Fin 3 → Fin 3 → ℝ
+
+def matProd (A B : Mat3) : Mat3 :=
+  fun i j => ∑ k, A i k * B k j
+
+theorem matProd_assoc (A B C : Mat3) :
+    matProd (matProd A B) C = matProd A (matProd B C) := by
+  funext i j
+  simp [matProd, Fin.sum_univ_succ] <;> ring
+
+theorem matProd_add_right (A B C : Mat3) :
+    matProd A (B+C) = matProd A B + matProd A C := by
+  funext i j
+  simp [matProd, Fin.sum_univ_succ] <;> ring
+
+theorem matProd_sub_right (A B C : Mat3) :
+    matProd A (B-C) = matProd A B - matProd A C := by
+  funext i j
+  simp [matProd, Fin.sum_univ_succ] <;> ring
+
+theorem matProd_zero (A : Mat3) : matProd A 0 = 0 := by
+  funext i j
+  simp [matProd]
+
+-- Actual derivative of the frame product, entry by entry.
+theorem hasDerivAt_frameProduct {A B : ℝ → Mat3} {dA dB : Mat3} {t : ℝ}
+    (hA : ∀ i j, HasDerivAt (fun s => A s i j) (dA i j) t)
+    (hB : ∀ i j, HasDerivAt (fun s => B s i j) (dB i j) t)
+    (i j : Fin 3) :
+    HasDerivAt (fun s => matProd (A s) (B s) i j)
+      ((matProd dA (B t) + matProd (A t) dB) i j) t := by
+  change HasDerivAt (fun s => ∑ k : Fin 3, A s i k * B s k j)
+    ((∑ k : Fin 3, dA i k * B t k j) + ∑ k : Fin 3, A t i k * dB k j) t
+  rw [← Finset.sum_add_distrib]
+  exact HasDerivAt.fun_sum (fun k _ => (hA i k).mul (hB k j))
+
+-- Derive the connection compatibility relation from equality of the two
+-- expanded mixed derivatives, by independence of the moving frame.
+theorem frameCompatibility (F U V dU₂ dV₁ : Mat3)
+    (hF : Function.Injective (matProd F))
+    (hmix : matProd (matProd F U) V + matProd F dV₁ =
+      matProd (matProd F V) U + matProd F dU₂) :
+    dV₁-dU₂+matProd U V-matProd V U = 0 := by
+  apply hF
+  rw [matProd_zero, matProd_sub_right, matProd_add_right,
+    matProd_sub_right, ← matProd_assoc, ← matProd_assoc]
+  have h := hmix
+  abel_nf at h ⊢
+  exact sub_eq_zero.mpr h
+
+def frameConnection
+    (Γ : Fin 2 → Fin 2 → Fin 2 → ℝ)
+    (b S : Fin 2 → Fin 2 → ℝ) (i : Fin 2) : Mat3 :=
+  ![![Γ 0 i 0, Γ 0 i 1, -S 0 i],
+    ![Γ 1 i 0, Γ 1 i 1, -S 1 i],
+    ![b i 0, b i 1, 0]]
+
+def connectionResidual
+    (Γ dΓ₁ dΓ₂ : Fin 2 → Fin 2 → Fin 2 → ℝ)
+    (b db₁ db₂ S dS₁ dS₂ : Fin 2 → Fin 2 → ℝ) : Mat3 :=
+  frameConnection dΓ₁ db₁ dS₁ 1 - frameConnection dΓ₂ db₂ dS₂ 0 +
+    matProd (frameConnection Γ b S 0) (frameConnection Γ b S 1) -
+    matProd (frameConnection Γ b S 1) (frameConnection Γ b S 0)
+
+-- CUR-T-13.2: top-left block is the Gauss equation, with S = G⁻¹B.
+theorem t13_2_gauss_coeff
+    (Γ dΓ₁ dΓ₂ : Fin 2 → Fin 2 → Fin 2 → ℝ)
+    (b db₁ db₂ S dS₁ dS₂ : Fin 2 → Fin 2 → ℝ)
+    (h : connectionResidual Γ dΓ₁ dΓ₂ b db₁ db₂ S dS₁ dS₂ = 0)
+    (l k : Fin 2) :
+    dΓ₁ l 1 k - dΓ₂ l 0 k +
+      (∑ m : Fin 2, Γ m 1 k * Γ l 0 m - Γ m 0 k * Γ l 1 m) =
+    b 1 k * S l 0 - b 0 k * S l 1 := by
+  have hh := congrFun (congrFun h l.castSucc) k.castSucc
+  fin_cases l <;> fin_cases k <;>
+    simp [connectionResidual, frameConnection, matProd, Fin.sum_univ_succ] at hh ⊢ <;>
+    nlinarith
+
+-- CUR-T-13.2: lower-left block gives the Codazzi equation.
+theorem t13_2_codazzi_coeff
+    (Γ dΓ₁ dΓ₂ : Fin 2 → Fin 2 → Fin 2 → ℝ)
+    (b db₁ db₂ S dS₁ dS₂ : Fin 2 → Fin 2 → ℝ)
+    (h : connectionResidual Γ dΓ₁ dΓ₂ b db₁ db₂ S dS₁ dS₂ = 0)
+    (hsym : ∀ m, Γ m 0 1 = Γ m 1 0) (k : Fin 2) :
+    db₁ 1 k - (∑ m : Fin 2, Γ m 0 1 * b m k + Γ m 0 k * b 1 m) =
+    db₂ 0 k - (∑ m : Fin 2, Γ m 1 0 * b m k + Γ m 1 k * b 0 m) := by
+  have hh := congrFun (congrFun h (2 : Fin 3)) k.castSucc
+  have h0 := hsym 0
+  have h1 := hsym 1
+  fin_cases k <;>
+    simp [connectionResidual, frameConnection, matProd, Fin.sum_univ_succ] at hh ⊢ <;>
+    nlinarith
+
+-- CUR-P-8.2: coordinate change of the Gram bilinear form in two dimensions.
+theorem gram_change_entries (u v : V3) (a b c d : ℝ) :
+    gram (a • u+c • v) (b • u+d • v) =
+      (!![a,b;c,d] : Matrix (Fin 2) (Fin 2) ℝ).transpose *
+        gram u v * (!![a,b;c,d] : Matrix (Fin 2) (Fin 2) ℝ) := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [gram, Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_succ,
+      dot_add_left, dot_add_right, dot_smul_left, dot_smul_right] <;> ring
+
+-- CUR-P-11.2: second derivative terms in tangent directions have zero
+-- normal component, giving the second-form coordinate law at the point.
+theorem p11_2_normal_change (n u v U W Z : V3) (a b c d e f : ℝ)
+    (hu : dot u n = 0) (hv : dot v n = 0) :
+    dot ((a*b) • U + (a*d+b*c) • W + (c*d) • Z + e • u + f • v) n =
+      a*b*dot U n + (a*d+b*c)*dot W n + c*d*dot Z n := by
+  simp [dot_add_left, dot_smul_left, hu, hv] <;> ring
+
+-- CUR-P-12.7: both negative-curvature lines at a diagonalized point.
+theorem p12_7_two_lines (k l a b : ℝ) (h : k*l < 0) :
+    k*a^2+l*b^2=0 ↔
+      b = Real.sqrt (-k/l)*a ∨ b = -Real.sqrt (-k/l)*a := by
+  have hl : l ≠ 0 := by
+    intro hz
+    simp [hz] at h
+  have hr : 0 < -k/l := by
+    rcases (mul_neg_iff.mp h) with h' | h'
+    · exact div_pos_of_neg_of_neg (neg_neg_of_pos h'.1) h'.2
+    · exact div_pos (neg_pos.mpr h'.1) h'.2
+  have hs : (Real.sqrt (-k/l))^2 = -k/l := Real.sq_sqrt hr.le
+  have hmul : l*(Real.sqrt (-k/l))^2 = -k := by
+    rw [hs]
+    field_simp
+  constructor
+  · intro he
+    have hsq : l*(b^2-(Real.sqrt (-k/l)*a)^2)=0 := by
+      calc
+        l*(b^2-(Real.sqrt (-k/l)*a)^2) =
+            l*b^2-(l*(Real.sqrt (-k/l))^2)*a^2 := by ring
+        _ = 0 := by rw [hmul]; linarith
+    have hz : b^2-(Real.sqrt (-k/l)*a)^2=0 := (mul_eq_zero.mp hsq).resolve_left hl
+    have hfac : (b-Real.sqrt (-k/l)*a)*(b+Real.sqrt (-k/l)*a)=0 := by
+      nlinarith [hz]
+    rcases mul_eq_zero.mp hfac with heq | heq
+    · left; linarith
+    · right; linarith
+  · rintro (rfl | rfl) <;>
+      calc
+        _ = k*a^2 + (l*(Real.sqrt (-k/l))^2)*a^2 := by ring
+        _ = 0 := by rw [hmul]; ring
+
+-- CUR-P-12.7: the rank-one and zero quadratic forms.
+theorem p12_7_rank_one (k a b : ℝ) (hk : k ≠ 0) :
+    k*a^2+(0:ℝ)*b^2=0 ↔ a=0 := by
+  simp [hk, pow_eq_zero]
+
 end
 end Tokuron.CUR
 
@@ -1126,4 +1281,20 @@ namespace Tokuron.CUR
 #print axioms p15_3_local_system
 #print axioms p15_2_speed_constant
 #print axioms p15_8_clairaut_derivative
+#print axioms Mat3
+#print axioms matProd
+#print axioms matProd_assoc
+#print axioms matProd_add_right
+#print axioms matProd_sub_right
+#print axioms matProd_zero
+#print axioms hasDerivAt_frameProduct
+#print axioms frameCompatibility
+#print axioms frameConnection
+#print axioms connectionResidual
+#print axioms t13_2_gauss_coeff
+#print axioms t13_2_codazzi_coeff
+#print axioms gram_change_entries
+#print axioms p11_2_normal_change
+#print axioms p12_7_two_lines
+#print axioms p12_7_rank_one
 end Tokuron.CUR
