@@ -1,0 +1,807 @@
+{
+  "course_id": "ANA1",
+  "status": "incomplete_unexecuted_development",
+  "fixed_manuscript_commit": "6acca2d4ea5dd21af72921d049b8eab9dcc750f9",
+  "ledger_blob": "b99fdfa03d5fa1622778bce0e6a91ff914056049",
+  "pdf_blob": "6094d4758c764f432dc96075d20eebe3ba3db0c6",
+  "lean_path": "verification/ANA1.lean",
+  "lean_blob": "7abab7845b2ea63ee7b73d0eb88eebdb60aea7c7",
+  "lean_commit": "f27ad3342c7d3c343c7f898eb7fc573bd6a5483e",
+  "counts": {
+    "full_candidate": 33,
+    "partial_candidate": 31,
+    "not_started": 25
+  },
+  "targets": [
+    {
+      "id": "ANA1-D-1.1",
+      "title": "ノルム空間",
+      "status": "full_candidate",
+      "declarations": [
+        "d1_1"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-P-1.2",
+      "title": "逆三角不等式と距離",
+      "status": "full_candidate",
+      "declarations": [
+        "p1_2",
+        "p1_2_cont"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-P-1.4",
+      "title": "線形演算の連続性",
+      "status": "full_candidate",
+      "declarations": [
+        "p1_4"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-T-1.5",
+      "title": "有限次元空間におけるノルムの同値性",
+      "status": "partial_candidate",
+      "declarations": [
+        "t1_5_bounds"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-P-1.7",
+      "title": "内積から誘導されるノルムと平行四辺形則",
+      "status": "full_candidate",
+      "declarations": [
+        "p1_7"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-D-2.1",
+      "title": "Banach空間と級数",
+      "status": "full_candidate",
+      "declarations": [
+        "PartialSums",
+        "SeriesConverges",
+        "AbsConverges"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-P-2.2",
+      "title": "完備な部分空間と有限次元空間",
+      "status": "full_candidate",
+      "declarations": [
+        "p2_2_closed",
+        "p2_2_finite",
+        "p2_2_finite_closed"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-T-2.3",
+      "title": "級数のCauchy判定と絶対収束",
+      "status": "full_candidate",
+      "declarations": [
+        "t2_3_cauchy",
+        "t2_3_tail_cauchy",
+        "t2_3_abs",
+        "t2_3_tail"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-T-2.4",
+      "title": "絶対収束による完備性の特徴づけ",
+      "status": "partial_candidate",
+      "declarations": [
+        "t2_4_forward"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-P-2.5",
+      "title": "絶対収束級数の並べ替え",
+      "status": "full_candidate",
+      "declarations": [
+        "p2_5"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-P-2.7",
+      "title": "級数の線形性と有限項の除去",
+      "status": "partial_candidate",
+      "declarations": [
+        "p2_7_linear"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-D-3.1",
+      "title": "有界関数空間",
+      "status": "full_candidate",
+      "declarations": [
+        "BoundedFunctions",
+        "BoundedContinuousFunctions"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-T-3.2",
+      "title": "一様ノルムの完備性",
+      "status": "full_candidate",
+      "declarations": [
+        "t3_2_bounded",
+        "t3_2_continuous"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-C-3.3",
+      "title": "コンパクト空間上の連続関数",
+      "status": "full_candidate",
+      "declarations": [
+        "c3_3_bounded",
+        "c3_3_complete"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-D-3.4",
+      "title": "数列空間",
+      "status": "partial_candidate",
+      "declarations": [
+        "EllInf",
+        "EllOne",
+        "IsCZero",
+        "CZero"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-T-3.5",
+      "title": "数列空間の完備性",
+      "status": "partial_candidate",
+      "declarations": [
+        "t3_5_inf",
+        "t3_5_one"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-D-3.7",
+      "title": "二乗可和な数列",
+      "status": "full_candidate",
+      "declarations": [
+        "EllTwo"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-T-3.8",
+      "title": "二乗可和列の完備性",
+      "status": "partial_candidate",
+      "declarations": [
+        "t3_8_complete",
+        "t3_8_norm"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-D-4.1",
+      "title": "各点収束と一様収束",
+      "status": "full_candidate",
+      "declarations": [
+        "Pointwise",
+        "Uniformly",
+        "d4_1_iff"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-T-4.2",
+      "title": "一様Cauchy判定",
+      "status": "full_candidate",
+      "declarations": [
+        "t4_2"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-T-4.3",
+      "title": "一様極限の連続性",
+      "status": "full_candidate",
+      "declarations": [
+        "t4_3"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-D-4.5",
+      "title": "広義一様収束",
+      "status": "full_candidate",
+      "declarations": [
+        "LocallyUniformOnCompacts"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-P-4.6",
+      "title": "局所コンパクトな定義域",
+      "status": "partial_candidate",
+      "declarations": [
+        "p4_6"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-T-4.7",
+      "title": "Diniの定理",
+      "status": "full_candidate",
+      "declarations": [
+        "t4_7"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-D-4.9",
+      "title": "同程度連続性",
+      "status": "full_candidate",
+      "declarations": [
+        "EquicontinuousMetric"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-T-4.10",
+      "title": "Arzelà--Ascoliの定理（コンパクト距離空間）",
+      "status": "partial_candidate",
+      "declarations": [
+        "t4_10_finite_net"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-T-5.1",
+      "title": "一様極限とRiemann積分",
+      "status": "not_started",
+      "declarations": [],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-D-5.2",
+      "title": "複素数値関数の積分",
+      "status": "partial_candidate",
+      "declarations": [
+        "ComplexIntervalIntegral"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-P-5.3",
+      "title": "複素積分の評価",
+      "status": "partial_candidate",
+      "declarations": [
+        "p5_3_bochner_bound"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-T-5.4",
+      "title": "導関数列の一様収束",
+      "status": "partial_candidate",
+      "declarations": [
+        "t5_4_deriv"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-P-5.6",
+      "title": "広義一様収束と微分",
+      "status": "not_started",
+      "declarations": [],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-D-6.1",
+      "title": "関数級数",
+      "status": "full_candidate",
+      "declarations": [
+        "FunctionPartialSums"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-T-6.2",
+      "title": "WeierstrassのM判定法",
+      "status": "full_candidate",
+      "declarations": [
+        "t6_2",
+        "t6_2_tail"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-C-6.3",
+      "title": "項別積分と項別微分",
+      "status": "not_started",
+      "declarations": [],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-P-6.4",
+      "title": "Abel変換",
+      "status": "partial_candidate",
+      "declarations": [
+        "p6_4"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-T-6.5",
+      "title": "一様Dirichlet判定",
+      "status": "not_started",
+      "declarations": [],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-P-6.8",
+      "title": "関数級数の積の十分条件",
+      "status": "not_started",
+      "declarations": [],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-D-7.1",
+      "title": "冪級数と収束半径",
+      "status": "partial_candidate",
+      "declarations": [
+        "PowerSum",
+        "PowerRadius"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-T-7.2",
+      "title": "Cauchy--Hadamardの公式",
+      "status": "not_started",
+      "declarations": [],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-P-7.4",
+      "title": "収束点からの半径評価",
+      "status": "partial_candidate",
+      "declarations": [
+        "p7_4_inside"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-T-7.5",
+      "title": "Abelの極限定理",
+      "status": "not_started",
+      "declarations": [],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-P-7.7",
+      "title": "係数と収束半径の比較",
+      "status": "partial_candidate",
+      "declarations": [
+        "p7_7_comparison"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-T-8.1",
+      "title": "Cauchy積",
+      "status": "partial_candidate",
+      "declarations": [
+        "CauchyProduct",
+        "t8_1_antidiag"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-C-8.2",
+      "title": "冪級数の積",
+      "status": "not_started",
+      "declarations": [],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-T-8.3",
+      "title": "冪級数の項別微分（実変数）",
+      "status": "not_started",
+      "declarations": [],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-C-8.4",
+      "title": "係数の一意性",
+      "status": "not_started",
+      "declarations": [],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-P-8.6",
+      "title": "Taylor展開の十分条件",
+      "status": "not_started",
+      "declarations": [],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-P-8.8",
+      "title": "冪級数の項別積分と中心の移動",
+      "status": "not_started",
+      "declarations": [],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-D-9.1",
+      "title": "複素指数関数",
+      "status": "full_candidate",
+      "declarations": [
+        "d9_1_series"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-T-9.2",
+      "title": "指数関数の加法公式",
+      "status": "full_candidate",
+      "declarations": [
+        "t9_2"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-C-9.3",
+      "title": "実指数関数の増大",
+      "status": "full_candidate",
+      "declarations": [
+        "c9_3"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-D-9.4",
+      "title": "複素三角関数",
+      "status": "full_candidate",
+      "declarations": [
+        "d9_4"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-P-9.5",
+      "title": "Eulerの公式と三角関数",
+      "status": "partial_candidate",
+      "declarations": [
+        "p9_5_euler",
+        "p9_5_real"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-P-9.6",
+      "title": "複素指数の絶対値と周期",
+      "status": "partial_candidate",
+      "declarations": [
+        "p9_6_norm",
+        "p9_6_period"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-P-9.8",
+      "title": "双曲線関数と指数表示",
+      "status": "partial_candidate",
+      "declarations": [
+        "CoshExp",
+        "SinhExp",
+        "p9_8_identity"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-D-10.1",
+      "title": "複素微分可能性",
+      "status": "full_candidate",
+      "declarations": [
+        "ComplexDifferentiable",
+        "HolomorphicOn"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-P-10.2",
+      "title": "複素微分と実全微分",
+      "status": "partial_candidate",
+      "declarations": [
+        "p10_2_real"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-P-10.3",
+      "title": "複素微分の演算法則",
+      "status": "full_candidate",
+      "declarations": [
+        "p10_3",
+        "p10_3_chain"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-T-10.4",
+      "title": "冪級数の複素微分",
+      "status": "not_started",
+      "declarations": [],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-C-10.5",
+      "title": "複素初等関数の微分",
+      "status": "full_candidate",
+      "declarations": [
+        "c10_5"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-P-10.7",
+      "title": "複素微分と方向に依存しない拡大率",
+      "status": "partial_candidate",
+      "declarations": [
+        "p10_7_scale",
+        "p10_7_injective"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-T-11.1",
+      "title": "線形写像の連続性判定",
+      "status": "full_candidate",
+      "declarations": [
+        "t11_1"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-D-11.2",
+      "title": "作用素ノルム",
+      "status": "full_candidate",
+      "declarations": [
+        "d11_2"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-P-11.3",
+      "title": "作用素ノルムの基本性質",
+      "status": "full_candidate",
+      "declarations": [
+        "p11_3"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-T-11.4",
+      "title": "作用素空間の完備性",
+      "status": "full_candidate",
+      "declarations": [
+        "t11_4"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-T-11.5",
+      "title": "Neumann級数",
+      "status": "partial_candidate",
+      "declarations": [
+        "t11_5_series"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-P-11.8",
+      "title": "有限次元の場合の有界性",
+      "status": "full_candidate",
+      "declarations": [
+        "p11_8"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-D-12.1",
+      "title": "Fourier係数と部分和",
+      "status": "partial_candidate",
+      "declarations": [
+        "FourierCoeffInterval",
+        "FourierSumInterval"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-P-12.2",
+      "title": "周期積分と指数関数の直交性",
+      "status": "partial_candidate",
+      "declarations": [
+        "p12_2_circle"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-D-12.3",
+      "title": "平均二乗ノルム",
+      "status": "partial_candidate",
+      "declarations": [
+        "MeanSquare",
+        "IntegralInner"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-P-12.4",
+      "title": "最小二乗近似とBesselの不等式",
+      "status": "not_started",
+      "declarations": [],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-P-12.5",
+      "title": "実Fourier係数",
+      "status": "not_started",
+      "declarations": [],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-P-12.7",
+      "title": "平均二乗ノルムと積分内積",
+      "status": "not_started",
+      "declarations": [],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-D-13.1",
+      "title": "周期畳み込み",
+      "status": "partial_candidate",
+      "declarations": [
+        "PeriodicConvolution"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-P-13.2",
+      "title": "Dirichlet核",
+      "status": "partial_candidate",
+      "declarations": [
+        "DirichletKernel",
+        "p13_2_zero"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-T-13.3",
+      "title": "Riemann--Lebesgueの補題",
+      "status": "not_started",
+      "declarations": [],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-T-13.4",
+      "title": "一点におけるFourier収束",
+      "status": "not_started",
+      "declarations": [],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-C-13.5",
+      "title": "微分可能な点での収束",
+      "status": "not_started",
+      "declarations": [],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-C-13.7",
+      "title": "Fourier部分和の局所化原理",
+      "status": "not_started",
+      "declarations": [],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-D-14.1",
+      "title": "Cesàro平均とFejér核",
+      "status": "full_candidate",
+      "declarations": [
+        "FejerAverage",
+        "FejerKernel"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-P-14.2",
+      "title": "Fejér核の性質",
+      "status": "not_started",
+      "declarations": [],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-T-14.3",
+      "title": "Fejérの定理",
+      "status": "not_started",
+      "declarations": [],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-C-14.4",
+      "title": "三角多項式の一様稠密性",
+      "status": "partial_candidate",
+      "declarations": [
+        "c14_4_circle_dense"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-P-14.6",
+      "title": "Fejér平均の作用素としての性質",
+      "status": "not_started",
+      "declarations": [],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-C-14.7",
+      "title": "多項式による一様近似",
+      "status": "not_started",
+      "declarations": [],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-T-15.1",
+      "title": "連続周期関数の平均二乗収束とParseval等式",
+      "status": "partial_candidate",
+      "declarations": [
+        "t15_1_parseval",
+        "t15_1_sum"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-P-15.2",
+      "title": "区分的連続関数への拡張",
+      "status": "partial_candidate",
+      "declarations": [
+        "p15_2_interval_parseval"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-T-15.3",
+      "title": "滑らかな周期関数の一様収束",
+      "status": "partial_candidate",
+      "declarations": [
+        "t15_3_summable"
+      ],
+      "execution": "not_run"
+    },
+    {
+      "id": "ANA1-C-15.6",
+      "title": "二乗可和列としてのFourier係数",
+      "status": "not_started",
+      "declarations": [],
+      "execution": "not_run"
+    }
+  ],
+  "theorem_audits": 66,
+  "notes": [
+    "full_candidate は全主張に対応する候補であり、型検査・意味照合未完。exact? は実行前の探索戦術。",
+    "partial_candidate の補助結果は対象の完成に数えない。Riemann・Bochner積分の同一性は未証明。",
+    "Lean実行環境なし。ユーザーへ提出する検証版ではない。"
+  ]
+}
