@@ -2774,6 +2774,202 @@ theorem complex_darboux_interval_bridge (a b : ℝ) (hab : a ≤ b) (f : ℝ →
   rw [her,hei,← heq,intervalIntegral.integral_add hre him]
   congr 1 <;> exact?
 
+
+
+-- A common refinement is constructed from the finite union of partition points.
+def DNodes {a b : ℝ} (P : DPartition a b) : Finset ℝ :=
+  (Finset.range (P.n+1)).image P.point
+
+theorem dnodes_mem {a b : ℝ} (P : DPartition a b) {i : ℕ} (hi : i ≤ P.n) :
+    P.point i ∈ DNodes P := Finset.mem_image.mpr ⟨i,Finset.mem_range.mpr (by omega),rfl⟩
+
+theorem dnodes_bounds {a b : ℝ} (P : DPartition a b) {x : ℝ} (hx : x ∈ DNodes P) :
+    x ∈ Icc a b := by
+  obtain ⟨i,hi,rfl⟩ := Finset.mem_image.mp hx
+  rw [← P.first,← P.last]
+  exact ⟨P.mono (Nat.zero_le i),P.mono (by have := Finset.mem_range.mp hi; omega)⟩
+
+theorem dpartition_of_nodes (a b : ℝ) (S : Finset ℝ)
+    (ha : a ∈ S) (hb : b ∈ S) (hS : ∀ x ∈ S, x ∈ Icc a b) :
+    ∃ P : DPartition a b, DNodes P = S := by
+  classical
+  have hcard : 0 < S.card := Finset.card_pos.mpr ⟨a,ha⟩
+  let n := S.card-1
+  let E := S.orderEmbOfFin (show S.card = n+1 by dsimp [n]; omega)
+  let p (i : ℕ) : ℝ := E ⟨min i n,by omega⟩
+  have hmono : Monotone p := by
+    intro i j hij
+    exact E.monotone (show min i n ≤ min j n from min_le_min_right n hij)
+  have hstrict (i : ℕ) (hi : i < n) : p i < p (i+1) := by
+    apply E.strictMono
+    change min i n < min (i+1) n
+    omega
+  have hmem (i : ℕ) : p i ∈ S := S.orderEmbOfFin_mem _ _
+  have hsurj (x : ℝ) (hx : x ∈ S) : ∃ i ≤ n, p i = x := by
+    have h : x ∈ Set.range E := by
+      rw [Finset.range_orderEmbOfFin]
+      exact hx
+    obtain ⟨i,hi⟩ := h
+    refine ⟨i.val,by omega,?_⟩
+    simpa [p,min_eq_left (show i.val ≤ n by omega)] using hi
+  have hfirst : p 0 = a := by
+    obtain ⟨i,hi,he⟩ := hsurj a ha
+    exact le_antisymm (he ▸ hmono (Nat.zero_le i)) (hS _ (hmem 0)).1
+  have hlast : p n = b := by
+    obtain ⟨i,hi,he⟩ := hsurj b hb
+    exact le_antisymm (hS _ (hmem n)).2 (he ▸ hmono hi)
+  let P : DPartition a b := ⟨n,p,hmono,hfirst,hlast,hstrict⟩
+  refine ⟨P,?_⟩
+  ext x
+  constructor
+  · intro hx
+    obtain ⟨i,hi,rfl⟩ := Finset.mem_image.mp hx
+    exact hmem i
+  · intro hx
+    obtain ⟨i,hi,he⟩ := hsurj x hx
+    exact Finset.mem_image.mpr ⟨i,Finset.mem_range.mpr (by omega),he⟩
+
+theorem dpart_common_refinement {a b : ℝ} (P Q : DPartition a b) :
+    ∃ R : DPartition a b, DNodes P ⊆ DNodes R ∧ DNodes Q ⊆ DNodes R := by
+  classical
+  let S := DNodes P ∪ DNodes Q
+  have ha : a ∈ S := by
+    rw [← P.first]
+    exact Finset.mem_union_left _ (dnodes_mem P (Nat.zero_le _))
+  have hb : b ∈ S := by
+    rw [← P.last]
+    exact Finset.mem_union_left _ (dnodes_mem P le_rfl)
+  obtain ⟨R,hR⟩ := dpartition_of_nodes a b S ha hb (by
+    intro x hx
+    rcases Finset.mem_union.mp hx with hp | hq
+    · exact dnodes_bounds P hp
+    · exact dnodes_bounds Q hq)
+  refine ⟨R,?_,?_⟩
+  · rw [hR]; exact Finset.subset_union_left
+  · rw [hR]; exact Finset.subset_union_right
+
+-- Every closed cell of the refinement lies in a closed cell of the old
+-- partition. The right endpoint belongs to a unique old half-open cell.
+theorem dpart_refinement_cell {a b : ℝ} (P R : DPartition a b)
+    (href : DNodes P ⊆ DNodes R) (i : ℕ) (hi : i < R.n) :
+    ∃ j < P.n, Icc (R.point i) (R.point (i+1)) ⊆ Icc (P.point j) (P.point (j+1)) := by
+  have hright : R.point (i+1) ∈ Ioc a b := by
+    apply dpart_cell_subset_Ioc R i hi
+    exact ⟨R.strict_step i hi,le_rfl⟩
+  obtain ⟨j,hj,hxj⟩ := dpart_cell_exists P _ hright
+  have hleft : P.point j ≤ R.point i := by
+    by_contra hn
+    have hlt : R.point i < P.point j := lt_of_not_ge hn
+    have hnode := href (dnodes_mem P hj.le)
+    obtain ⟨k,hk,hke⟩ := Finset.mem_image.mp hnode
+    have hki : i < k := by
+      by_contra hn'
+      have h := R.mono (le_of_not_gt hn')
+      rw [hke] at h
+      exact (not_le_of_gt hlt) h
+    have hik : k < i+1 := by
+      by_contra hn'
+      have h := R.mono (le_of_not_gt hn')
+      rw [hke] at h
+      exact (not_le_of_gt hxj.1) h
+    omega
+  exact ⟨j,hj,fun x hx => ⟨hleft.trans hx.1,hx.2.trans hxj.2⟩⟩
+
+theorem dlocal_mono_interval (f : ℝ → ℝ) (l u l' u' M : ℝ)
+    (hlu : l ≤ u) (hlu' : l' ≤ u')
+    (hsub : Icc l' u' ⊆ Icc l u)
+    (hf : ∀ x ∈ Icc l u, |f x| ≤ M) :
+    DLocal false f l u ≤ DLocal false f l' u' ∧
+      DLocal true f l' u' ≤ DLocal true f l u := by
+  have h₁ : (f '' Icc l u).Nonempty := ⟨f l,⟨l,⟨le_rfl,hlu⟩,rfl⟩⟩
+  have h₂ : (f '' Icc l' u').Nonempty := ⟨f l',⟨l',⟨le_rfl,hlu'⟩,rfl⟩⟩
+  obtain ⟨hlo,hup⟩ := dlocal_image_bounded f l u M hf
+  change sInf (f '' Icc l u) ≤ sInf (f '' Icc l' u') ∧
+    sSup (f '' Icc l' u') ≤ sSup (f '' Icc l u)
+  exact ⟨le_csInf h₂ (by rintro y ⟨x,hx,rfl⟩; exact csInf_le hlo ⟨x,hsub hx,rfl⟩),
+    csSup_le h₂ (by rintro y ⟨x,hx,rfl⟩; exact le_csSup hup ⟨x,hsub hx,rfl⟩)⟩
+
+theorem dsum_refinement {a b : ℝ} (f : ℝ → ℝ) (hf : DBounded a b f)
+    (P R : DPartition a b) (href : DNodes P ⊆ DNodes R) :
+    DSum false f P ≤ DSum false f R ∧ DSum true f R ≤ DSum true f P := by
+  obtain ⟨M,hM,hfM⟩ := hf
+  let μ : Measure ℝ := volume.restrict (Ioc a b)
+  have hpoint (x : ℝ) (hx : x ∈ Ioc a b) :
+      DStep false f P x ≤ DStep false f R x ∧ DStep true f R x ≤ DStep true f P x := by
+    obtain ⟨i,hi,hxi⟩ := dpart_cell_exists R x hx
+    obtain ⟨j,hj,hsub⟩ := dpart_refinement_cell P R href i hi
+    have hright : R.point (i+1) ≤ P.point (j+1) :=
+      (hsub ⟨R.mono (by omega),le_rfl⟩).2
+    have hleft : P.point j ≤ R.point i :=
+      (hsub ⟨le_rfl,R.mono (by omega)⟩).1
+    have hxj : x ∈ Ioc (P.point j) (P.point (j+1)) :=
+      ⟨hleft.trans_lt hxi.1,hxi.2.trans hright⟩
+    rw [dstep_on_cell false f P j hj x hxj,dstep_on_cell false f R i hi x hxi,
+      dstep_on_cell true f R i hi x hxi,dstep_on_cell true f P j hj x hxj]
+    exact dlocal_mono_interval f _ _ _ _ M (P.mono (by omega)) (R.mono (by omega)) hsub
+      (fun y hy => hfM y (dpart_interval_subset P hj hy))
+  have h1 : DStep false f P ≤ᵐ[μ] DStep false f R := by
+    filter_upwards [ae_restrict_mem (μ := volume) measurableSet_Ioc] with x hx
+    exact (hpoint x hx).1
+  have h2 : DStep true f R ≤ᵐ[μ] DStep true f P := by
+    filter_upwards [ae_restrict_mem (μ := volume) measurableSet_Ioc] with x hx
+    exact (hpoint x hx).2
+  have h1' := integral_mono_ae (dstep_integrable false f P hf) (dstep_integrable false f R hf) h1
+  have h2' := integral_mono_ae (dstep_integrable true f R hf) (dstep_integrable true f P hf) h2
+  rw [dstep_integral false f P hf,dstep_integral false f R hf] at h1'
+  rw [dstep_integral true f R hf,dstep_integral true f P hf] at h2'
+  exact ⟨h1',h2'⟩
+
+theorem dsum_lower_le_upper {a b : ℝ} (f : ℝ → ℝ) (hf : DBounded a b f)
+    (P Q : DPartition a b) : DSum false f P ≤ DSum true f Q := by
+  let μ : Measure ℝ := volume.restrict (Ioc a b)
+  have h : DStep false f P ≤ᵐ[μ] DStep true f Q := by
+    filter_upwards [ae_restrict_mem (μ := volume) measurableSet_Ioc] with x hx
+    exact (dstep_sandwich f P Q hf x hx).1.trans (dstep_sandwich f P Q hf x hx).2
+  have ht := integral_mono_ae (dstep_integrable false f P hf) (dstep_integrable true f Q hf) h
+  rwa [dstep_integral false f P hf,dstep_integral true f Q hf] at ht
+
+theorem dintegral_lower_le_upper (a b : ℝ) (hab : a ≤ b) (f : ℝ → ℝ)
+    (hf : DBounded a b f) :
+    DIntegral a b false f ≤ DIntegral a b true f := by
+  haveI : Nonempty (DPartition a b) := dpart_nonempty hab
+  change sSup (Set.range (DSum (a:=a) (b:=b) false f)) ≤
+    sInf (Set.range (DSum (a:=a) (b:=b) true f))
+  apply csSup_le (Set.range_nonempty _)
+  rintro y ⟨P,rfl⟩
+  apply le_csInf (Set.range_nonempty _)
+  rintro z ⟨Q,rfl⟩
+  exact dsum_lower_le_upper f hf P Q
+
+theorem dgap_criterion (a b : ℝ) (hab : a ≤ b) (f : ℝ → ℝ) (hf : DBounded a b f) :
+    DIntegrable a b f ↔ ∀ ε : ℝ, 0 < ε → ∃ P : DPartition a b,
+      DSum true f P-DSum false f P < ε := by
+  classical
+  haveI : Nonempty (DPartition a b) := dpart_nonempty hab
+  constructor
+  · intro hi ε hε
+    let J := DIntegral a b false f
+    have hlo : J-ε/2 < sSup (Set.range (DSum (a:=a) (b:=b) false f)) := by
+      change J-ε/2 < J; linarith
+    have hup : sInf (Set.range (DSum (a:=a) (b:=b) true f)) < J+ε/2 := by
+      change DIntegral a b true f < J+ε/2
+      rw [← hi.2]; change J < J+ε/2; linarith
+    obtain ⟨_,⟨P,rfl⟩,hP⟩ := exists_lt_of_lt_csSup (Set.range_nonempty _) hlo
+    obtain ⟨_,⟨Q,rfl⟩,hQ⟩ := exists_lt_of_csInf_lt (Set.range_nonempty _) hup
+    obtain ⟨R,hRP,hRQ⟩ := dpart_common_refinement P Q
+    have hl := (dsum_refinement f hf P R hRP).1
+    have hu := (dsum_refinement f hf Q R hRQ).2
+    exact ⟨R,by linarith⟩
+  · intro h
+    refine ⟨hf,le_antisymm (dintegral_lower_le_upper a b hab f hf) ?_⟩
+    by_contra! hlt
+    obtain ⟨P,hP⟩ := h (DIntegral a b true f-DIntegral a b false f) (by linarith)
+    have hlo : DSum false f P ≤ DIntegral a b false f :=
+      le_csSup (dintegral_range_bounded false f hf).2 ⟨P,rfl⟩
+    have hup : DIntegral a b true f ≤ DSum true f P :=
+      csInf_le (dintegral_range_bounded true f hf).1 ⟨P,rfl⟩
+    linarith
+
 -- Axiom audit of every declaration in this development file.
 #print axioms d1_1
 #print axioms p1_2
@@ -3005,5 +3201,16 @@ theorem complex_darboux_interval_bridge (a b : ℝ) (hab : a ≤ b) (f : ℝ →
 #print axioms dstep_integrable
 #print axioms darboux_interval_bridge
 #print axioms complex_darboux_interval_bridge
+#print axioms DNodes
+#print axioms dnodes_mem
+#print axioms dnodes_bounds
+#print axioms dpartition_of_nodes
+#print axioms dpart_common_refinement
+#print axioms dpart_refinement_cell
+#print axioms dlocal_mono_interval
+#print axioms dsum_refinement
+#print axioms dsum_lower_le_upper
+#print axioms dintegral_lower_le_upper
+#print axioms dgap_criterion
 end
 end Tokuron.ANA1
