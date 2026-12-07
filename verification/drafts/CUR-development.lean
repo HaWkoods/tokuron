@@ -2903,7 +2903,7 @@ def uniformPartition (a b : ℝ) (hab : a < b) (m : ℕ) (hm : 0 < m) :
     have hij' : (i.val:ℝ) < j.val := by exact_mod_cast hij
     have hba : 0 < b-a := sub_pos.mpr hab
     have hm' : 0 < (m:ℝ) := by exact_mod_cast hm
-    exact add_lt_add_left (div_lt_div_of_pos_right (mul_lt_mul_of_pos_left hij' hba) hm') _
+    exact add_lt_add_right (div_lt_div_of_pos_right (mul_lt_mul_of_pos_left hij' hba) hm') _
   first := by simp
   last := by
     have hm' : (m:ℝ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hm)
@@ -2914,10 +2914,8 @@ def uniformPartition (a b : ℝ) (hab : a < b) (m : ℕ) (hm : 0 < m) :
 theorem partition_point_mem {a b : ℝ} (P : Partition a b) (i : Fin (P.m+1)) :
     P.t i ∈ Icc a b := by
   constructor
-  · rw [← P.first]
-    exact P.mono.monotone (Fin.zero_le i)
-  · rw [← P.last]
-    exact P.mono.monotone (Fin.le_last i)
+  · exact P.first ▸ P.mono.monotone (Fin.zero_le i)
+  · exact P.last ▸ P.mono.monotone (Fin.le_last i)
 
 theorem uniformPartition_mesh (a b : ℝ) (hab : a < b) (m : ℕ) (hm : 0 < m)
     (i : Fin m) :
@@ -2951,7 +2949,7 @@ theorem speedIntegral_le_length {n : ℕ} (γ : ℝ → V n) (a b : ℝ)
   have hg : Continuous g := e.continuous.comp hd
   have huc : UniformContinuousOn g (Icc a b) :=
     isCompact_Icc.uniformContinuousOn_of_continuous hg.continuousOn
-  have hLtop : curveLength γ a b ≠ ∞ :=
+  have hLtop : curveLength γ a b ≠ (⊤ : ℝ≥0∞) :=
     ne_top_of_le_ne_top ENNReal.ofReal_ne_top (length_le_speedIntegral γ a b hγ hd)
   have hSnonneg : 0 ≤ speedIntegral γ a b := by
     unfold speedIntegral
@@ -3030,6 +3028,216 @@ theorem t2_2_global_C1_length {n : ℕ} (γ : ℝ → V n) (a b : ℝ)
     curveLength γ a b = ENNReal.ofReal (speedIntegral γ a b) :=
   le_antisymm (length_le_speedIntegral γ a b hγ hd)
     (speedIntegral_le_length γ a b hab hγ hd)
+
+
+/-! Taylor expansions of actual curves and normal sections. -/
+
+open Asymptotics in
+theorem taylor_three_curve {n : ℕ} (α : ℝ → V n) (s : ℝ)
+    (hα : ContDiff ℝ 3 α) :
+    (fun x => α x - (α s + (x-s) • deriv α s +
+      ((x-s)^2/2) • deriv (deriv α) s +
+      ((x-s)^3/6) • deriv (deriv (deriv α)) s))
+      =o[𝓝 s] (fun x => (x-s)^3) := by
+  have h := taylor_isLittleO_univ (x₀ := s) hα
+  have he (x : ℝ) : taylorWithinEval α 3 univ s x =
+      α s + (x-s) • deriv α s + ((x-s)^2/2) • deriv (deriv α) s +
+        ((x-s)^3/6) • deriv (deriv (deriv α)) s := by
+    rw [show (3:ℕ)=2+1 by rfl,taylorWithinEval_succ,
+      show (2:ℕ)=1+1 by rfl,taylorWithinEval_succ,
+      show (1:ℕ)=0+1 by rfl,taylorWithinEval_succ,taylor_within_zero_eval]
+    simp only [iteratedDerivWithin_univ,iteratedDeriv_succ,iteratedDeriv_one]
+    funext i
+    norm_num [Nat.factorial]
+    <;> ring
+  simpa only [he] using h
+
+-- CUR-P-4.5: the third derivative is derived by differentiating the
+-- Frenet tangent equation, not postulated as a Taylor coefficient.
+theorem frenet_third_derivative (α T N B : ℝ → V3) (κ τ : ℝ → ℝ)
+    (s : ℝ) (hT : deriv α = T)
+    (hTN : deriv T = fun x => κ x • N x)
+    (hκ : DifferentiableAt ℝ κ s)
+    (hN : HasDerivAt N ((-κ s) • T s + τ s • B s) s) :
+    deriv (deriv (deriv α)) s =
+      (-(κ s)^2) • T s + deriv κ s • N s + (κ s*τ s) • B s := by
+  rw [hT,hTN]
+  have h := (hκ.hasDerivAt.smul hN).deriv
+  rw [h]
+  funext i
+  change deriv κ s * N s i + κ s * (-κ s*T s i+τ s*B s i) =
+    -(κ s)^2*T s i+deriv κ s*N s i+(κ s*τ s)*B s i
+  ring
+
+open Asymptotics in
+theorem p4_5_frenet_taylor (α T N B : ℝ → V3) (κ τ : ℝ → ℝ)
+    (s : ℝ) (hα : ContDiff ℝ 3 α) (hT : deriv α=T)
+    (hTN : deriv T=fun x => κ x • N x) (hκ : DifferentiableAt ℝ κ s)
+    (hN : HasDerivAt N ((-κ s) • T s+τ s • B s) s) :
+    (fun x => α x-(α s+(x-s) • T s+
+      ((x-s)^2/2) • (κ s • N s)+((x-s)^3/6) •
+      ((-(κ s)^2) • T s+deriv κ s • N s+(κ s*τ s) • B s)))
+      =o[𝓝 s] (fun x => (x-s)^3) := by
+  have h := taylor_three_curve α s hα
+  have h2 : deriv (deriv α) s = κ s • N s := by rw [hT,hTN]
+  simpa only [frenet_third_derivative α T N B κ τ s hT hTN hκ hN,h2,hT] using h
+
+open Asymptotics in
+theorem taylor_two_scalar (f : ℝ → ℝ) (s : ℝ) (hf : ContDiff ℝ 2 f) :
+    (fun x => f x-(f s+(x-s)*deriv f s+
+      ((x-s)^2/2)*deriv (deriv f) s)) =o[𝓝 s] (fun x => (x-s)^2) := by
+  have h := taylor_isLittleO_univ (x₀ := s) hf
+  have he (x : ℝ) : taylorWithinEval f 2 univ s x =
+      f s+(x-s)*deriv f s+((x-s)^2/2)*deriv (deriv f) s := by
+    rw [show (2:ℕ)=1+1 by rfl,taylorWithinEval_succ,
+      show (1:ℕ)=0+1 by rfl,taylorWithinEval_succ,taylor_within_zero_eval]
+    simp only [iteratedDerivWithin_univ,iteratedDeriv_succ,iteratedDeriv_one,smul_eq_mul]
+    norm_num [Nat.factorial]
+    <;> ring
+  simpa only [he] using h
+
+-- CUR-P-11.12: derive the actual scalar normal Taylor expansion from
+-- the derivatives of a surface section.  The identification of the
+-- second derivative with the second form in arbitrary charts is separate.
+open Asymptotics in
+theorem p11_12_section_taylor (γ : ℝ → V3) (n : V3)
+    (hγ : ContDiff ℝ 2 γ) (horth : dot (deriv γ 0) n=0) :
+    (fun t => dot (γ t-γ 0) n -
+      (t^2/2)*dot (deriv (deriv γ) 0) n) =o[𝓝 (0:ℝ)] (fun t => t^2) := by
+  let f := fun t => dot (γ t-γ 0) n
+  have hf : ContDiff ℝ 2 f := by unfold f dot; fun_prop
+  have hd : deriv f = fun t => dot (deriv γ t) n := by
+    funext t
+    have h := hasDerivAt_dot
+      (((hγ.differentiable (by norm_num) t).hasDerivAt).sub_const (γ 0))
+      (hasDerivAt_const t n)
+    simpa [f,dot] using h.deriv
+  have hdd : deriv (deriv f) 0=dot (deriv (deriv γ) 0) n := by
+    rw [hd]
+    have h := hasDerivAt_dot ((hγ.differentiable_deriv_two 0).hasDerivAt)
+      (hasDerivAt_const (0:ℝ) n)
+    simpa [dot] using h.deriv
+  have h0 : f 0=0 := by simp [f,dot]
+  have h1 : deriv f 0=0 := by rw [hd]; exact horth
+  simpa only [h0,h1,hdd,sub_zero,mul_zero,zero_add,add_zero] using
+    (taylor_two_scalar f 0 hf)
+
+/-! Similarities. Use the determinant of a genuine orthogonal matrix
+and derive the transformation of the triple product. -/
+
+def columns3 (u v w : V3) : Matrix (Fin 3) (Fin 3) ℝ :=
+  fun i j => ![u i,v i,w i] j
+
+theorem triple_eq_det_columns (u v w : V3) :
+    triple u v w = (columns3 u v w).det := by
+  rw [Matrix.det_fin_three]
+  simp [triple,dot3,cross,columns3]
+  <;> ring
+
+theorem columns3_mul (Q : Matrix (Fin 3) (Fin 3) ℝ) (u v w : V3) :
+    columns3 (Q.mulVec u) (Q.mulVec v) (Q.mulVec w) = Q*columns3 u v w := by
+  ext i j
+  fin_cases j <;> simp [columns3,Matrix.mul_apply,Matrix.mulVec,dotProduct]
+
+theorem triple_mulVec (Q : Matrix (Fin 3) (Fin 3) ℝ) (u v w : V3) :
+    triple (Q.mulVec u) (Q.mulVec v) (Q.mulVec w) = Q.det*triple u v w := by
+  rw [triple_eq_det_columns,columns3_mul,Matrix.det_mul,← triple_eq_det_columns]
+
+theorem dot_mulVec_orthogonal (Q : Matrix (Fin 3) (Fin 3) ℝ)
+    (hQ : Q.transpose*Q=1) (u v : V3) :
+    dot (Q.mulVec u) (Q.mulVec v)=dot u v := by
+  change dotProduct (Q.mulVec u) (Q.mulVec v)=dotProduct u v
+  rw [← Matrix.vecMul_transpose,Matrix.dotProduct_mulVec,Matrix.vecMul_vecMul]
+  rw [← Matrix.transpose_mul, hQ]
+  simp
+
+theorem enorm_mulVec_orthogonal (Q : Matrix (Fin 3) (Fin 3) ℝ)
+    (hQ : Q.transpose*Q=1) (u : V3) :
+    enorm (Q.mulVec u)=enorm u := by
+  unfold enorm sqnorm
+  rw [dot_mulVec_orthogonal Q hQ]
+
+theorem cross_sqnorm_mulVec_orthogonal (Q : Matrix (Fin 3) (Fin 3) ℝ)
+    (hQ : Q.transpose*Q=1) (u v : V3) :
+    sqnorm (cross (Q.mulVec u) (Q.mulVec v))=sqnorm (cross u v) := by
+  rw [lagrange_identity,lagrange_identity]
+  simp only [sqnorm,dot_mulVec_orthogonal Q hQ]
+
+theorem cross_scale_both (a : ℝ) (u v : V3) :
+    cross (a • u) (a • v)=a^2 • cross u v := by
+  funext i
+  fin_cases i <;> simp [cross] <;> ring
+
+-- CUR-P-4.11: curvature and torsion of a transformed three-jet.
+-- Translation has no derivative; the actual derivative bridge follows.
+theorem p4_11_similarity_jet (Q : Matrix (Fin 3) (Fin 3) ℝ)
+    (hQ : Q.transpose*Q=1) (a : ℝ) (ha : 0<a) (v w z : V3) :
+    spatialCurvature (a • Q.mulVec v) (a • Q.mulVec w)=
+      a⁻¹*spatialCurvature v w ∧
+    spatialTorsion (a • Q.mulVec v) (a • Q.mulVec w) (a • Q.mulVec z)=
+      (a⁻¹*Q.det)*spatialTorsion v w z := by
+  have hc := cross_sqnorm_mulVec_orthogonal Q hQ v w
+  have hcn : enorm (cross (Q.mulVec v) (Q.mulVec w))=enorm (cross v w) :=
+    congrArg Real.sqrt hc
+  constructor
+  · unfold spatialCurvature
+    rw [cross_scale_both,enorm_smul,enorm_smul,hcn,enorm_mulVec_orthogonal Q hQ,
+      abs_of_pos ha,abs_of_nonneg (sq_nonneg a),mul_pow]
+    by_cases h : enorm v=0
+    · simp [h]
+    · field_simp [ha.ne',h] <;> ring
+  · unfold spatialTorsion triple
+    rw [cross_scale_both,dot_smul_left,dot_smul_right,sqnorm_smul,hc]
+    change a^2*(a*triple (Q.mulVec v) (Q.mulVec w) (Q.mulVec z)) /
+      ((a^2)^2*sqnorm (cross v w)) =
+        a⁻¹*Q.det*(triple v w z/sqnorm (cross v w))
+    rw [triple_mulVec]
+    by_cases h : sqnorm (cross v w)=0
+    · simp [h]
+    · field_simp [ha.ne',h] <;> ring
+
+def similarityLinear (Q : Matrix (Fin 3) (Fin 3) ℝ) (a : ℝ) : V3 →L[ℝ] V3 :=
+  LinearMap.toContinuousLinearMap
+    { toFun := fun v => a • Q.mulVec v
+      map_add' := by intro u v; simp [Matrix.mulVec_add,smul_add]
+      map_smul' := by intro c v; simp [Matrix.mulVec_smul,smul_comm] }
+
+theorem similarity_derivative (Q : Matrix (Fin 3) (Fin 3) ℝ) (a : ℝ)
+    (b : V3) (γ : ℝ → V3) (t : ℝ) (hγ : DifferentiableAt ℝ γ t) :
+    deriv (fun s => similarityLinear Q a (γ s)+b) t =
+      similarityLinear Q a (deriv γ t) :=
+  (((similarityLinear Q a).hasFDerivAt.comp_hasDerivAt t hγ.hasDerivAt).add_const b).deriv
+
+/-! The coordinate equations are invariant under equal metric fields
+in the same coordinate domain. Unlike just assuming equal Christoffel
+symbols, here equality follows from the derivatives of the metric. -/
+
+def chartChristoffel (X : V2 → V3) (q : V2) : Fin 2 → Fin 2 → Fin 2 → ℝ :=
+  christoffel (chartMetric X q)⁻¹
+    (fun i j l => coordinateDerivative (fun x => chartMetric X x j l) i q)
+
+theorem chartChristoffel_eq_of_metric_germ (X Y : V2 → V3) (q : V2)
+    (h : chartMetric X =ᶠ[𝓝 q] chartMetric Y) :
+    chartChristoffel X q = chartChristoffel Y q := by
+  have h0 := h.self_of_nhds
+  have h1 : (fun i j l => coordinateDerivative (fun x => chartMetric X x j l) i q) =
+      (fun i j l => coordinateDerivative (fun x => chartMetric Y x j l) i q) := by
+    funext i j l
+    have he : (fun x => chartMetric X x j l) =ᶠ[𝓝 q] (fun x => chartMetric Y x j l) := by
+      filter_upwards [h] with x hx
+      rw [hx]
+    unfold coordinateDerivative
+    rw [he.fderiv_eq]
+  unfold chartChristoffel
+  rw [h0,h1]
+
+-- CUR-C-15.6: equality of the actual coordinate metric fields implies
+-- equality of the geodesic residuals at every point of the overlap.
+theorem c15_6_equal_metric_residual (X Y : V2 → V3) (q v a : V2)
+    (h : chartMetric X =ᶠ[𝓝 q] chartMetric Y) :
+    geodesicResidual (chartChristoffel X q) v a=0 ↔
+      geodesicResidual (chartChristoffel Y q) v a=0 := by
+  rw [chartChristoffel_eq_of_metric_germ X Y q h]
 
 end
 end Tokuron.CUR
@@ -3294,4 +3502,23 @@ namespace Tokuron.CUR
 #print axioms partition_speed_sum
 #print axioms speedIntegral_le_length
 #print axioms t2_2_global_C1_length
+#print axioms taylor_three_curve
+#print axioms frenet_third_derivative
+#print axioms p4_5_frenet_taylor
+#print axioms taylor_two_scalar
+#print axioms p11_12_section_taylor
+#print axioms columns3
+#print axioms triple_eq_det_columns
+#print axioms columns3_mul
+#print axioms triple_mulVec
+#print axioms dot_mulVec_orthogonal
+#print axioms enorm_mulVec_orthogonal
+#print axioms cross_sqnorm_mulVec_orthogonal
+#print axioms cross_scale_both
+#print axioms p4_11_similarity_jet
+#print axioms similarityLinear
+#print axioms similarity_derivative
+#print axioms chartChristoffel
+#print axioms chartChristoffel_eq_of_metric_germ
+#print axioms c15_6_equal_metric_residual
 end Tokuron.CUR
