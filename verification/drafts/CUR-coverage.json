@@ -1,0 +1,1821 @@
+{
+  "course_id": "CUR",
+  "state": "development_only_not_for_submission",
+  "source_commit": "d64c6bcce57a490466b457f89ec46bc18a30abd0",
+  "pdf_blob": "be091f8dddfa2f6d500a19b8bb52183308f092ad",
+  "registry_blob": "a2b8c12313593242ec687697c2d3c9b0df1fb968",
+  "source_files": [
+    {
+      "path": "lectures/CUR/01.tex",
+      "blob_sha": "532ac4423398f205525a629feaaf93a25db8a30d"
+    },
+    {
+      "path": "lectures/CUR/02.tex",
+      "blob_sha": "3164ec9c625aae29d7f520e0400311e1b6293715"
+    },
+    {
+      "path": "lectures/CUR/03.tex",
+      "blob_sha": "9cf0cedaf296a82da950dce1587b5283f02fc84b"
+    },
+    {
+      "path": "lectures/CUR/04.tex",
+      "blob_sha": "feff0015bb55c02e366ca9ce46e70dfb362d76de"
+    },
+    {
+      "path": "lectures/CUR/05.tex",
+      "blob_sha": "df9d50d26190beb9d5661e5df5f72ee0761ac633"
+    },
+    {
+      "path": "lectures/CUR/06.tex",
+      "blob_sha": "258e422c2e514f62d6d972465bbe829bdd9eff61"
+    },
+    {
+      "path": "lectures/CUR/07.tex",
+      "blob_sha": "dd08a451c9c8b96f55b89037ffb9d88fdd82a778"
+    },
+    {
+      "path": "lectures/CUR/08.tex",
+      "blob_sha": "98ea3bea4847cfa59ce5551ef58931752df16160"
+    },
+    {
+      "path": "lectures/CUR/09.tex",
+      "blob_sha": "16cf0cb5670e2873da52c6a2aae1111f022dc605"
+    },
+    {
+      "path": "lectures/CUR/10.tex",
+      "blob_sha": "41df8b1a36d1c09a1e4eb4eb6a480678e92a0441"
+    },
+    {
+      "path": "lectures/CUR/11.tex",
+      "blob_sha": "de9c03d04551841a12441b6ab5caf8fb690db8d8"
+    },
+    {
+      "path": "lectures/CUR/12.tex",
+      "blob_sha": "ad2d9afae917237d5f44621e437b5091d8218419"
+    },
+    {
+      "path": "lectures/CUR/13.tex",
+      "blob_sha": "6a819b4c2efe858ee6dcbf1585d5c209ce44493b"
+    },
+    {
+      "path": "lectures/CUR/14.tex",
+      "blob_sha": "36a813a77d839f60f47e1f12f74274062fbacdbe"
+    },
+    {
+      "path": "lectures/CUR/15.tex",
+      "blob_sha": "e09c08fb8c61fbf75c28ea95aa23ac2a18092aa7"
+    }
+  ],
+  "target_count": 105,
+  "partial_candidate_count": 60,
+  "unformalized_count": 45,
+  "complete_verified_count": 0,
+  "execution": "not run; no local Lean/lake available",
+  "audit_declarations": [
+    "V",
+    "V2",
+    "V3",
+    "dot",
+    "sqnorm",
+    "enorm",
+    "dot_comm",
+    "dot_add_left",
+    "dot_smul_left",
+    "dot_add_right",
+    "dot_smul_right",
+    "sqnorm_nonneg",
+    "enorm_sq",
+    "sqnorm_eq_zero_iff",
+    "enorm_pos",
+    "cross",
+    "triple",
+    "dot3",
+    "cross_left_orthogonal",
+    "cross_right_orthogonal",
+    "lagrange_identity",
+    "cross_reparam",
+    "triple_reparam",
+    "SmoothCurve",
+    "RegularCurve",
+    "Reparametrization",
+    "OrientationPreserving",
+    "tangentLine",
+    "p1_3_line",
+    "p1_3_regular",
+    "PeriodicCurve",
+    "SimpleClosedImage",
+    "p1_12_projection",
+    "Partition",
+    "polygonLength",
+    "curveLength",
+    "speedIntegral",
+    "p2_7_chord",
+    "J",
+    "det2",
+    "SignedCurvature",
+    "planeCurvature",
+    "j_sq",
+    "j_orthogonal",
+    "p3_2_frenet",
+    "p3_7_det",
+    "p3_5_radius",
+    "unitTangent",
+    "spatialCurvature",
+    "spatialTorsion",
+    "principalNormal",
+    "binormal",
+    "torsionFromFrame",
+    "p4_2_cross",
+    "p4_7_torsion",
+    "projectedAcceleration",
+    "p4_9_orthogonal",
+    "curvatureVector",
+    "frenetMatrix",
+    "t5_1_skew",
+    "p5_8_axis_derivative",
+    "SurfaceChart",
+    "RegularSurface",
+    "tangentVelocities",
+    "chartTangent",
+    "unitNormal",
+    "unitNormal_orthogonal",
+    "SurfaceSmooth",
+    "GlobalNormal",
+    "IsSurfaceGradient",
+    "normalProjection",
+    "p7_14",
+    "firstForm",
+    "gram",
+    "PreservesFirstForm",
+    "p8_2_det",
+    "p8_2_quadratic",
+    "p8_2_positive",
+    "p8_9_density",
+    "p8_11_gradient",
+    "areaDensity",
+    "p9_1_speed",
+    "c9_7_density",
+    "shapeOperator",
+    "p10_2_tangent",
+    "t10_4_entries",
+    "secondForm",
+    "t11_3_normal",
+    "geodesicCurvature",
+    "normalCurvature",
+    "p11_5_meusnier",
+    "p11_7_pythagoras",
+    "p11_10_ratio",
+    "gaussian",
+    "meanCurvature",
+    "IsAsymptotic",
+    "t12_1_euler",
+    "p12_7_no_direction",
+    "shapeEntries",
+    "p12_10_det",
+    "p12_10_mean",
+    "christoffel",
+    "p13_1_symm",
+    "covariantComponents",
+    "IsParallel",
+    "p13_5_metric",
+    "t14_1_contraction",
+    "c14_2_obstruction",
+    "p14_4_conformal_products",
+    "p14_8_expansion",
+    "IsGeodesic",
+    "geodesicResidual",
+    "p15_8_conserved_derivative",
+    "p15_8_speed",
+    "p15_12_lower_bound"
+  ],
+  "targets": [
+    {
+      "id": "CUR-D-1.1",
+      "title": "曲線と正則性",
+      "lecture": 1,
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "SmoothCurve",
+        "RegularCurve"
+      ],
+      "statement_tex": "内点を持つ区間 $I\\subset\\mathbb R$ 上の滑らかな写像 $\\gamma:I\\to\\mathbb R^n$ を曲線という．$\\gamma'(t)\\ne0$ がすべての $t \\in I$ で成り立つとき正則という．本講義では特記しない限り滑らかとは $C^\\infty$ 級をいう．端点では近傍への滑らかな延長を仮定する．",
+      "source": {
+        "path": "lectures/CUR/01.tex",
+        "blob_sha": "532ac4423398f205525a629feaaf93a25db8a30d",
+        "first_line": 3,
+        "last_line": 3
+      }
+    },
+    {
+      "id": "CUR-D-1.2",
+      "title": "再パラメータ化",
+      "lecture": 1,
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "Reparametrization",
+        "OrientationPreserving"
+      ],
+      "statement_tex": "区間間の滑らかな微分同相 $\\phi:J\\to I$ によって $\\widetilde\\gamma=\\gamma\\circ\\phi$ とする操作を再パラメータ化という．$\\phi'>0$ のとき向きを保つという．",
+      "source": {
+        "path": "lectures/CUR/01.tex",
+        "blob_sha": "532ac4423398f205525a629feaaf93a25db8a30d",
+        "first_line": 4,
+        "last_line": 4
+      }
+    },
+    {
+      "id": "CUR-P-1.3",
+      "title": "速度と接線",
+      "lecture": 1,
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "p1_3_line",
+        "p1_3_regular"
+      ],
+      "statement_tex": "正則性および直線 $\\gamma(t)+\\mathbb R\\gamma'(t)$ は再パラメータ化に依存しない．",
+      "source": {
+        "path": "lectures/CUR/01.tex",
+        "blob_sha": "532ac4423398f205525a629feaaf93a25db8a30d",
+        "first_line": 5,
+        "last_line": 6
+      }
+    },
+    {
+      "id": "CUR-P-1.4",
+      "title": "局所グラフ表示",
+      "lecture": 1,
+      "status": "not_formalized",
+      "declarations": [],
+      "statement_tex": "正則曲線は各パラメータ値の近傍で，ある座標を独立変数とする滑らかなグラフとして表示できる．",
+      "source": {
+        "path": "lectures/CUR/01.tex",
+        "blob_sha": "532ac4423398f205525a629feaaf93a25db8a30d",
+        "first_line": 7,
+        "last_line": 8
+      }
+    },
+    {
+      "id": "CUR-P-1.6",
+      "title": "正則点の局所単射性",
+      "lecture": 1,
+      "status": "not_formalized",
+      "declarations": [],
+      "statement_tex": "正則曲線 $\\gamma$ とパラメータ値 $t_0$ に対し，$\\gamma$ がその像への同相写像となるような $t_0$ の相対開近傍 $J$ が存在する．",
+      "source": {
+        "path": "lectures/CUR/01.tex",
+        "blob_sha": "532ac4423398f205525a629feaaf93a25db8a30d",
+        "first_line": 11,
+        "last_line": 12
+      }
+    },
+    {
+      "id": "CUR-P-1.8",
+      "title": "接線の極限表示",
+      "lecture": 1,
+      "status": "not_formalized",
+      "declarations": [],
+      "statement_tex": "$\\gamma$ が $t_0$ で正則ならば\n\\[\n \\lim_{h\\to0}\\frac{\\gamma(t_0+h)-\\gamma(t_0)}{h}=\\gamma'(t_0),\\qquad\n \\lim_{h\\to0+}\\frac{\\gamma(t_0+h)-\\gamma(t_0)}\n {|\\gamma(t_0+h)-\\gamma(t_0)|}=\\frac{\\gamma'(t_0)}{|\\gamma'(t_0)|}.\n\\]",
+      "source": {
+        "path": "lectures/CUR/01.tex",
+        "blob_sha": "532ac4423398f205525a629feaaf93a25db8a30d",
+        "first_line": 15,
+        "last_line": 21
+      }
+    },
+    {
+      "id": "CUR-D-1.10",
+      "title": "閉曲線と周期表示",
+      "lecture": 1,
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "PeriodicCurve",
+        "SimpleClosedImage"
+      ],
+      "statement_tex": "滑らかな曲線 $\\gamma:\\mathbb R\\to\\mathbb R^n$ について，ある $P>0$ に対して $\\gamma(t+P)=\\gamma(t)$ がすべての $t$ で成立するとき周期的という．正則な周期表示が一周期内で単射である場合，その像を単純閉曲線という．ここで単射性は半開区間 $[0,P)$ について要求する．\n周期表示では $\\gamma^{(k)}(0)=\\gamma^{(k)}(P)$ がすべての $k\\ge0$ について成立する．単に閉区間の両端の位置が一致するだけでは，接線や高階微分の一致は保証されない．従って閉じた像を扱うときにも，媒介変数の継ぎ目での滑らかさを確認する必要がある．",
+      "source": {
+        "path": "lectures/CUR/01.tex",
+        "blob_sha": "532ac4423398f205525a629feaaf93a25db8a30d",
+        "first_line": 24,
+        "last_line": 25
+      }
+    },
+    {
+      "id": "CUR-P-1.12",
+      "title": "二階微分の再パラメータ化",
+      "lecture": 1,
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "p1_12_projection"
+      ],
+      "statement_tex": "$\\widetilde\\gamma=\\gamma\\circ\\phi$ とし，$\\gamma$ が正則であるとする．各点の接線方向に垂直な部分空間への直交射影を $P^\\perp$ とすれば\n\\[\n P^\\perp\\widetilde\\gamma''(u)\n  =\\phi'(u)^2 P^\\perp\\gamma''(\\phi(u)).\n\\]",
+      "source": {
+        "path": "lectures/CUR/01.tex",
+        "blob_sha": "532ac4423398f205525a629feaaf93a25db8a30d",
+        "first_line": 29,
+        "last_line": 40
+      }
+    },
+    {
+      "id": "CUR-D-2.1",
+      "title": "長さ",
+      "lecture": 2,
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "Partition",
+        "polygonLength",
+        "curveLength"
+      ],
+      "statement_tex": "$\\gamma:[a,b]\\to\\mathbb R^n$ に対し\n\\[\n L(\\gamma)=\\sup_P\\sum_{i=1}^m|\\gamma(t_i)-\\gamma(t_{i-1})|,\n \\quad P=(a=t_0<\\cdots<t_m=b)\n\\]\nと定める（上限は $+ \\infty$ を許す）．",
+      "source": {
+        "path": "lectures/CUR/02.tex",
+        "blob_sha": "3164ec9c625aae29d7f520e0400311e1b6293715",
+        "first_line": 3,
+        "last_line": 8
+      }
+    },
+    {
+      "id": "CUR-T-2.2",
+      "title": "長さ公式",
+      "lecture": 2,
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "speedIntegral"
+      ],
+      "statement_tex": "$\\gamma$ が $C^1$ 級ならば $L(\\gamma)=\\int_a^b|\\gamma'(t)|\\,dt$ である．",
+      "source": {
+        "path": "lectures/CUR/02.tex",
+        "blob_sha": "3164ec9c625aae29d7f520e0400311e1b6293715",
+        "first_line": 9,
+        "last_line": 15
+      }
+    },
+    {
+      "id": "CUR-T-2.3",
+      "title": "弧長パラメータ",
+      "lecture": 2,
+      "status": "not_formalized",
+      "declarations": [],
+      "statement_tex": "正則曲線には単位速度の再パラメータ化が存在し，向きを保つ単位速度パラメータは定数の加算を除いて一意である．",
+      "source": {
+        "path": "lectures/CUR/02.tex",
+        "blob_sha": "3164ec9c625aae29d7f520e0400311e1b6293715",
+        "first_line": 16,
+        "last_line": 17
+      }
+    },
+    {
+      "id": "CUR-P-2.5",
+      "title": "長さの加法性",
+      "lecture": 2,
+      "status": "not_formalized",
+      "declarations": [],
+      "statement_tex": "$a<c<b$ とすると $C^1$ 級曲線について $L(\\gamma|_{[a,b]})=L(\\gamma|_{[a,c]})+L(\\gamma|_{[c,b]})$ が成り立つ．また正則でなくても長さ公式は成立する．",
+      "source": {
+        "path": "lectures/CUR/02.tex",
+        "blob_sha": "3164ec9c625aae29d7f520e0400311e1b6293715",
+        "first_line": 19,
+        "last_line": 20
+      }
+    },
+    {
+      "id": "CUR-P-2.7",
+      "title": "弦と弧の比較",
+      "lecture": 2,
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "p2_7_chord"
+      ],
+      "statement_tex": "$C^1$ 級曲線では $|\\gamma(b)-\\gamma(a)|\\le L(\\gamma)$．正則曲線で両者が等しくなるのは，ある単位ベクトル $e$ と正の関数 $v$ により $\\gamma'=ve$ と書ける場合に限る．",
+      "source": {
+        "path": "lectures/CUR/02.tex",
+        "blob_sha": "3164ec9c625aae29d7f520e0400311e1b6293715",
+        "first_line": 33,
+        "last_line": 39
+      }
+    },
+    {
+      "id": "CUR-P-2.9",
+      "title": "周期曲線の弧長表示",
+      "lecture": 2,
+      "status": "not_formalized",
+      "declarations": [],
+      "statement_tex": "正則な $P$ 周期曲線 $\\gamma:\\mathbb R\\to\\mathbb R^n$ の一周期の長さを $L>0$ とすれば，弧長表示 $\\alpha$ は $\\mathbb R$ 全体で定義され，$L$ 周期である．",
+      "source": {
+        "path": "lectures/CUR/02.tex",
+        "blob_sha": "3164ec9c625aae29d7f520e0400311e1b6293715",
+        "first_line": 41,
+        "last_line": 47
+      }
+    },
+    {
+      "id": "CUR-P-2.11",
+      "title": "区分的に滑らかな曲線",
+      "lecture": 2,
+      "status": "not_formalized",
+      "declarations": [],
+      "statement_tex": "連続な曲線 $\\gamma:[a,b]\\to\\mathbb R^n$ に対して有限分割 $a=t_0<\\cdots<t_m=b$ が存在し，各閉小区間への制限が $C^1$ 級であるとする．このとき\n\\[\n L(\\gamma)=\\sum_{j=1}^m\n                 \\int_{t_{j-1}}^{t_j}|\\gamma'(t)|\\,dt .\n\\]",
+      "source": {
+        "path": "lectures/CUR/02.tex",
+        "blob_sha": "3164ec9c625aae29d7f520e0400311e1b6293715",
+        "first_line": 54,
+        "last_line": 60
+      }
+    },
+    {
+      "id": "CUR-D-3.1",
+      "title": "符号付き曲率",
+      "lecture": 3,
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "SignedCurvature"
+      ],
+      "statement_tex": "単位速度曲線 $\\alpha$ に対し $T=\\alpha'$，$N=JT$ とおく．$T'=\\kappa N$ を満たす実数値関数 $\\kappa$ を符号付き曲率という．",
+      "source": {
+        "path": "lectures/CUR/03.tex",
+        "blob_sha": "9cf0cedaf296a82da950dce1587b5283f02fc84b",
+        "first_line": 3,
+        "last_line": 3
+      }
+    },
+    {
+      "id": "CUR-P-3.2",
+      "title": "平面のFrenet公式",
+      "lecture": 3,
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "p3_2_frenet",
+        "planeCurvature"
+      ],
+      "statement_tex": "$T'=\\kappa N,\\ N'=-\\kappa T$ であり，一般の正則パラメータについて，その向きに沿った符号付き曲率は\n\\[\n \\kappa=\\frac{\\det(\\gamma',\\gamma'')}{|\\gamma'|^3}.\n\\]",
+      "source": {
+        "path": "lectures/CUR/03.tex",
+        "blob_sha": "9cf0cedaf296a82da950dce1587b5283f02fc84b",
+        "first_line": 4,
+        "last_line": 8
+      }
+    },
+    {
+      "id": "CUR-T-3.3",
+      "title": "平面曲線の基本定理",
+      "lecture": 3,
+      "status": "not_formalized",
+      "declarations": [],
+      "statement_tex": "区間 $I$ と $s_0 \\in I$，および $I$ 上の滑らかな実数値関数 $\\kappa$ と初期点 $p$，単位初期接線 $T_0=(\\cos\\theta_0,\\sin\\theta_0)$ を与えると，それらをもつ単位速度曲線は一意に存在する．",
+      "source": {
+        "path": "lectures/CUR/03.tex",
+        "blob_sha": "9cf0cedaf296a82da950dce1587b5283f02fc84b",
+        "first_line": 9,
+        "last_line": 14
+      }
+    },
+    {
+      "id": "CUR-P-3.5",
+      "title": "接触円",
+      "lecture": 3,
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "p3_5_radius"
+      ],
+      "statement_tex": "単位速度平面曲線の点 $s_0$ で $\\kappa(s_0)\\ne0$ とする．その点の位置，速度，加速度に一致する単位速度円弧は一意である．中心は $C=\\alpha(s_0)+N(s_0)/\\kappa(s_0)$，半径は $1/|\\kappa(s_0)|$ である．",
+      "source": {
+        "path": "lectures/CUR/03.tex",
+        "blob_sha": "9cf0cedaf296a82da950dce1587b5283f02fc84b",
+        "first_line": 16,
+        "last_line": 26
+      }
+    },
+    {
+      "id": "CUR-P-3.7",
+      "title": "向きの反転",
+      "lecture": 3,
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "p3_7_det"
+      ],
+      "statement_tex": "向きを反転する再パラメータ化は符号付き曲率の符号を反転させる．また平面の直交変換 $Q$ による曲率の変化は $\\widetilde\\kappa=(\\det Q)\\kappa$ である．",
+      "source": {
+        "path": "lectures/CUR/03.tex",
+        "blob_sha": "9cf0cedaf296a82da950dce1587b5283f02fc84b",
+        "first_line": 33,
+        "last_line": 34
+      }
+    },
+    {
+      "id": "CUR-P-3.9",
+      "title": "接線角の持ち上げ",
+      "lecture": 3,
+      "status": "not_formalized",
+      "declarations": [],
+      "statement_tex": "単位速度平面曲線の任意の区間 $I$ と $s_0\\in I$ に対し，滑らかな実数値関数 $\\theta$ が存在し\n\\[\n T(s)=(\\cos\\theta(s),\\sin\\theta(s)),\\qquad\n \\theta'(s)=\\kappa(s)\n\\]\nとなる．$\\theta(s_0)$ を $T(s_0)$ に合わせて指定すれば一意である．",
+      "source": {
+        "path": "lectures/CUR/03.tex",
+        "blob_sha": "9cf0cedaf296a82da950dce1587b5283f02fc84b",
+        "first_line": 36,
+        "last_line": 46
+      }
+    },
+    {
+      "id": "CUR-C-3.10",
+      "title": "閉曲線の全曲率",
+      "lecture": 3,
+      "status": "not_formalized",
+      "declarations": [],
+      "statement_tex": "正則な $P$ 周期平面曲線を弧長表示し，一周期の長さを $L$ とすると，\n\\[\n \\int_0^L \\kappa(s)\\,ds=2\\pi m\\quad(m\\in\\mathbb Z)\n\\]\nである．",
+      "source": {
+        "path": "lectures/CUR/03.tex",
+        "blob_sha": "9cf0cedaf296a82da950dce1587b5283f02fc84b",
+        "first_line": 47,
+        "last_line": 53
+      }
+    },
+    {
+      "id": "CUR-D-4.1",
+      "title": "Frenet標構",
+      "lecture": 4,
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "unitTangent",
+        "principalNormal",
+        "binormal",
+        "torsionFromFrame"
+      ],
+      "statement_tex": "単位速度空間曲線について $T=\\alpha'$，$\\kappa=|T'|$ とし，$\\kappa>0$ の範囲で $N=T'/\\kappa,\\ B=T\\times N$ とおく．捩率は $\\tau=-\\langle B',N\\rangle$ と定める．",
+      "source": {
+        "path": "lectures/CUR/04.tex",
+        "blob_sha": "feff0015bb55c02e366ca9ce46e70dfb362d76de",
+        "first_line": 3,
+        "last_line": 3
+      }
+    },
+    {
+      "id": "CUR-P-4.2",
+      "title": "一般パラメータにおける曲率と捩率",
+      "lecture": 4,
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "spatialCurvature",
+        "spatialTorsion",
+        "p4_2_cross"
+      ],
+      "statement_tex": "一般の正則曲線では第一式が常に成り立ち，第二式は $\\gamma'\\times\\gamma''\\ne0$ の範囲で成り立つ．\n\\[\n \\kappa=\\frac{|\\gamma'\\times\\gamma''|}{|\\gamma'|^3},\\qquad\n \\tau=\\frac{\\det(\\gamma',\\gamma'',\\gamma''')}{|\\gamma'\\times\\gamma''|^2}.\n\\]",
+      "source": {
+        "path": "lectures/CUR/04.tex",
+        "blob_sha": "feff0015bb55c02e366ca9ce46e70dfb362d76de",
+        "first_line": 4,
+        "last_line": 9
+      }
+    },
+    {
+      "id": "CUR-P-4.3",
+      "title": "平面性の判定",
+      "lecture": 4,
+      "status": "not_formalized",
+      "declarations": [],
+      "statement_tex": "$\\kappa>0$ の連結区間において $\\tau=0$ であることと，曲線がある平面に含まれることは同値である．",
+      "source": {
+        "path": "lectures/CUR/04.tex",
+        "blob_sha": "feff0015bb55c02e366ca9ce46e70dfb362d76de",
+        "first_line": 10,
+        "last_line": 11
+      }
+    },
+    {
+      "id": "CUR-P-4.5",
+      "title": "接触平面と三次近似",
+      "lecture": 4,
+      "status": "not_formalized",
+      "declarations": [],
+      "statement_tex": "$\\kappa(s_0)>0$ とする．$p=\\alpha(s_0)$ における接触平面とは $p+\\operatorname{span}(T,N)$ をいう．Frenet標構を $s_0$ で評価すれば\n\\[\n \\alpha(s_0+h)=p+hT+\\frac{h^2}2\\kappa N\n +\\frac{h^3}6(-\\kappa^2T+\\kappa'N+\\kappa\\tau B)+o(h^3).\n\\]",
+      "source": {
+        "path": "lectures/CUR/04.tex",
+        "blob_sha": "feff0015bb55c02e366ca9ce46e70dfb362d76de",
+        "first_line": 13,
+        "last_line": 19
+      }
+    },
+    {
+      "id": "CUR-P-4.7",
+      "title": "曲率と捩率のパラメータ不変性",
+      "lecture": 4,
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "p4_7_torsion",
+        "cross_reparam",
+        "triple_reparam"
+      ],
+      "statement_tex": "正則な再パラメータ化は曲率を保存し，捩率が定義される点では捩率も保存する．",
+      "source": {
+        "path": "lectures/CUR/04.tex",
+        "blob_sha": "feff0015bb55c02e366ca9ce46e70dfb362d76de",
+        "first_line": 30,
+        "last_line": 31
+      }
+    },
+    {
+      "id": "CUR-P-4.9",
+      "title": "外積と曲率ベクトル",
+      "lecture": 4,
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "projectedAcceleration",
+        "p4_9_orthogonal",
+        "curvatureVector"
+      ],
+      "statement_tex": "正則曲線 $\\gamma$ に対し，$v=|\\gamma'|$ とし，接線の単位ベクトルを $T=\\gamma'/v$ とする．弧長について微分した曲率ベクトルは\n\\[\n \\frac{dT}{ds}=\\frac{1}{v^2}\n       \\left(\\gamma''-\\frac{\\langle\\gamma'',\\gamma'\\rangle}{v^2}\n                                      \\gamma'\\right).\n\\]",
+      "source": {
+        "path": "lectures/CUR/04.tex",
+        "blob_sha": "feff0015bb55c02e366ca9ce46e70dfb362d76de",
+        "first_line": 33,
+        "last_line": 40
+      }
+    },
+    {
+      "id": "CUR-P-4.11",
+      "title": "相似変換と曲率",
+      "lecture": 4,
+      "status": "not_formalized",
+      "declarations": [],
+      "statement_tex": "$a>0$，$Q$ を直交行列とし $\\widetilde\\gamma=aQ\\gamma+b$ とする．曲率は $a^{-1}\\kappa$，捩率が定義される範囲では $\\widetilde\\tau=a^{-1}(\\det Q)\\tau$ となる．",
+      "source": {
+        "path": "lectures/CUR/04.tex",
+        "blob_sha": "feff0015bb55c02e366ca9ce46e70dfb362d76de",
+        "first_line": 54,
+        "last_line": 55
+      }
+    },
+    {
+      "id": "CUR-T-5.1",
+      "title": "Frenet--Serret公式",
+      "lecture": 5,
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "frenetMatrix",
+        "t5_1_skew"
+      ],
+      "statement_tex": "$\\kappa>0$ の単位速度空間曲線について\n\\[\n T'=\\kappa N,\\quad N'=-\\kappa T+\\tau B,\\quad B'=-\\tau N.\n\\]",
+      "source": {
+        "path": "lectures/CUR/05.tex",
+        "blob_sha": "df9d50d26190beb9d5661e5df5f72ee0761ac633",
+        "first_line": 2,
+        "last_line": 6
+      }
+    },
+    {
+      "id": "CUR-P-5.2",
+      "title": "線形系の存在と一意性",
+      "lecture": 5,
+      "status": "not_formalized",
+      "declarations": [],
+      "statement_tex": "連続な行列関数 $A$ と初期行列 $Y_0$ に対し $Y'=YA,\\ Y(s_0)=Y_0$ は区間全体で一意に解をもつ．",
+      "source": {
+        "path": "lectures/CUR/05.tex",
+        "blob_sha": "df9d50d26190beb9d5661e5df5f72ee0761ac633",
+        "first_line": 7,
+        "last_line": 14
+      }
+    },
+    {
+      "id": "CUR-T-5.3",
+      "title": "空間曲線の基本定理",
+      "lecture": 5,
+      "status": "not_formalized",
+      "declarations": [],
+      "statement_tex": "滑らかな $\\kappa>0,\\tau$ は，向きを保つ剛体運動を除いて一意に単位速度空間曲線を定める．",
+      "source": {
+        "path": "lectures/CUR/05.tex",
+        "blob_sha": "df9d50d26190beb9d5661e5df5f72ee0761ac633",
+        "first_line": 15,
+        "last_line": 20
+      }
+    },
+    {
+      "id": "CUR-P-5.5",
+      "title": "行列関数の空間の完備性",
+      "lecture": 5,
+      "status": "not_formalized",
+      "declarations": [],
+      "statement_tex": "コンパクト区間 $J$ 上の連続な実 $m\\times n$ 行列関数全体は，上限 Frobenius ノルムによる距離について完備である．",
+      "source": {
+        "path": "lectures/CUR/05.tex",
+        "blob_sha": "df9d50d26190beb9d5661e5df5f72ee0761ac633",
+        "first_line": 22,
+        "last_line": 31
+      }
+    },
+    {
+      "id": "CUR-P-5.7",
+      "title": "曲線の合同判定における初期条件",
+      "lecture": 5,
+      "status": "not_formalized",
+      "declarations": [],
+      "statement_tex": "同一区間の単位速度空間曲線 $\\alpha,\\beta$ が正曲率を持ち，曲率と捩率が一致するならば，一つの行列 $Q$（$Q^tQ=I,\\det Q=1$）と一つの定数ベクトル $a$ により $\\beta=Q\\alpha+a$ と書ける．",
+      "source": {
+        "path": "lectures/CUR/05.tex",
+        "blob_sha": "df9d50d26190beb9d5661e5df5f72ee0761ac633",
+        "first_line": 38,
+        "last_line": 39
+      }
+    },
+    {
+      "id": "CUR-P-5.8",
+      "title": "一定方向を持つ接線と一般螺旋",
+      "lecture": 5,
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "p5_8_axis_derivative"
+      ],
+      "statement_tex": "正曲率の単位速度空間曲線について，接線 $T$ がある一定単位ベクトル $e$ と一定角をなすことと，$\\tau/\\kappa$ が一定であることは同値である．",
+      "source": {
+        "path": "lectures/CUR/05.tex",
+        "blob_sha": "df9d50d26190beb9d5661e5df5f72ee0761ac633",
+        "first_line": 40,
+        "last_line": 50
+      }
+    },
+    {
+      "id": "CUR-D-6.1",
+      "title": "正則曲面",
+      "lecture": 6,
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "SurfaceChart",
+        "RegularSurface"
+      ],
+      "statement_tex": "$S\\subset\\mathbb R^3$ に相対位相を入れる．各 $p\\in S$ が，開集合 $U\\subset\\mathbb R^2$ から $S$ の相対開近傍 $W$ への同相写像 $X:U\\to W$ をもち，$X$ が滑らかで $\\operatorname{rank}DX=2$ であるとき，$S$ を正則曲面という．$X$ を局所座標表示という．",
+      "source": {
+        "path": "lectures/CUR/06.tex",
+        "blob_sha": "258e422c2e514f62d6d972465bbe829bdd9eff61",
+        "first_line": 3,
+        "last_line": 3
+      }
+    },
+    {
+      "id": "CUR-T-6.2",
+      "title": "局所グラフ表示",
+      "lecture": 6,
+      "status": "not_formalized",
+      "declarations": [],
+      "statement_tex": "正則曲面は各点の近傍で適当な二つの座標を独立変数とする滑らかなグラフとなる．逆に局所的にこの形をもつ部分集合は正則曲面である．",
+      "source": {
+        "path": "lectures/CUR/06.tex",
+        "blob_sha": "258e422c2e514f62d6d972465bbe829bdd9eff61",
+        "first_line": 4,
+        "last_line": 5
+      }
+    },
+    {
+      "id": "CUR-C-6.3",
+      "title": "正則等位面",
+      "lecture": 6,
+      "status": "not_formalized",
+      "declarations": [],
+      "statement_tex": "開集合 $V\\subset\\mathbb R^3$ 上の滑らかな $f:V\\to\\mathbb R$ に対し $\\nabla f\\ne0$ が $f^{-1}(c)$ 上で成り立つならば，空でない等位面は正則曲面である．",
+      "source": {
+        "path": "lectures/CUR/06.tex",
+        "blob_sha": "258e422c2e514f62d6d972465bbe829bdd9eff61",
+        "first_line": 6,
+        "last_line": 7
+      }
+    },
+    {
+      "id": "CUR-P-6.4",
+      "title": "座標変換",
+      "lecture": 6,
+      "status": "not_formalized",
+      "declarations": [],
+      "statement_tex": "二つの局所座標の重なりで $X^{-1}\\circ Y$ は滑らかな微分同相である．",
+      "source": {
+        "path": "lectures/CUR/06.tex",
+        "blob_sha": "258e422c2e514f62d6d972465bbe829bdd9eff61",
+        "first_line": 8,
+        "last_line": 9
+      }
+    },
+    {
+      "id": "CUR-P-6.7",
+      "title": "局所パラメータと像の位相",
+      "lecture": 6,
+      "status": "not_formalized",
+      "declarations": [],
+      "statement_tex": "滑らかな写像 $X:U\\to\\mathbb R^3$ が階数2を持つならば，各 $q\\in U$ の十分小さい近傍 $V$ において $X|_V$ は正則曲面 $X(V)$ の局所座標となる．ただし $X(U)$ 全体が正則曲面であるとは限らない．",
+      "source": {
+        "path": "lectures/CUR/06.tex",
+        "blob_sha": "258e422c2e514f62d6d972465bbe829bdd9eff61",
+        "first_line": 22,
+        "last_line": 23
+      }
+    },
+    {
+      "id": "CUR-P-6.9",
+      "title": "局所定義関数による特徴付け",
+      "lecture": 6,
+      "status": "not_formalized",
+      "declarations": [],
+      "statement_tex": "部分集合 $S\\subset\\mathbb R^3$ が正則曲面であるための必要十分条件は，各 $p\\in S$ に対し周囲空間の開近傍 $V$ と滑らかな実数値関数 $f:V\\to\\mathbb R$ が存在し，\n\\[\n S\\cap V=f^{-1}(0),\\qquad df(q)\\ne0\n \\quad(q\\in S\\cap V)\n\\]\nとなることである．",
+      "source": {
+        "path": "lectures/CUR/06.tex",
+        "blob_sha": "258e422c2e514f62d6d972465bbe829bdd9eff61",
+        "first_line": 34,
+        "last_line": 41
+      }
+    },
+    {
+      "id": "CUR-D-7.1",
+      "title": "接空間",
+      "lecture": 7,
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "tangentVelocities",
+        "chartTangent"
+      ],
+      "statement_tex": "$p\\in S$ に対し $T_pS$ を，$p$ を通る滑らかな曲線 $\\gamma$ が $S$ 内を動くときの速度 $\\gamma'(0)$ の全体とする．",
+      "source": {
+        "path": "lectures/CUR/07.tex",
+        "blob_sha": "dd08a451c9c8b96f55b89037ffb9d88fdd82a778",
+        "first_line": 2,
+        "last_line": 2
+      }
+    },
+    {
+      "id": "CUR-T-7.2",
+      "title": "接平面の座標表示",
+      "lecture": 7,
+      "status": "not_formalized",
+      "declarations": [],
+      "statement_tex": "$p=X(u,v)$ なら $T_pS=\\operatorname{span}(X_u,X_v)$ である．特に二次元線形部分空間である．",
+      "source": {
+        "path": "lectures/CUR/07.tex",
+        "blob_sha": "dd08a451c9c8b96f55b89037ffb9d88fdd82a778",
+        "first_line": 3,
+        "last_line": 4
+      }
+    },
+    {
+      "id": "CUR-C-7.3",
+      "title": "等位面の接平面",
+      "lecture": 7,
+      "status": "not_formalized",
+      "declarations": [],
+      "statement_tex": "$S=f^{-1}(c)$ が第6回の条件を満たすなら $T_pS=\\ker Df(p)=(\\mathbb R\\nabla f(p))^\\perp$．",
+      "source": {
+        "path": "lectures/CUR/07.tex",
+        "blob_sha": "dd08a451c9c8b96f55b89037ffb9d88fdd82a778",
+        "first_line": 5,
+        "last_line": 6
+      }
+    },
+    {
+      "id": "CUR-D-7.4",
+      "title": "単位法線",
+      "lecture": 7,
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "unitNormal",
+        "unitNormal_orthogonal"
+      ],
+      "statement_tex": "$n=(X_u\\times X_v)/|X_u\\times X_v|$ を局所単位法線とする．座標変換 $\\phi$ によって $Y=X\\circ\\phi$ とすれば\n\\[\n Y_1\\times Y_2=(\\det D\\phi)((X_u\\times X_v)\\circ\\phi)\n\\]\nである．従って法線は符号を除いて座標によらない．",
+      "source": {
+        "path": "lectures/CUR/07.tex",
+        "blob_sha": "dd08a451c9c8b96f55b89037ffb9d88fdd82a778",
+        "first_line": 7,
+        "last_line": 11
+      }
+    },
+    {
+      "id": "CUR-D-7.5",
+      "title": "向き付け",
+      "lecture": 7,
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "GlobalNormal"
+      ],
+      "statement_tex": "曲面全体で滑らかに変化する単位法線を選ぶことを向き付けという．滑らかさは各局所座標における合成で判定する．",
+      "source": {
+        "path": "lectures/CUR/07.tex",
+        "blob_sha": "dd08a451c9c8b96f55b89037ffb9d88fdd82a778",
+        "first_line": 12,
+        "last_line": 12
+      }
+    },
+    {
+      "id": "CUR-D-7.7",
+      "title": "曲面上の滑らかな写像",
+      "lecture": 7,
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "SurfaceSmooth"
+      ],
+      "statement_tex": "正則曲面 $S$ の開部分 $W$ 上の写像 $f:W\\to\\mathbb R^m$ が滑らかであるとは，各局所座標 $X$ において $f\\circ X$ が滑らかなことをいう．曲面 $S'$ に値を取る写像にもこの定義を適用する．座標変換が滑らかであるから，条件は座標選択によらない．",
+      "source": {
+        "path": "lectures/CUR/07.tex",
+        "blob_sha": "dd08a451c9c8b96f55b89037ffb9d88fdd82a778",
+        "first_line": 14,
+        "last_line": 14
+      }
+    },
+    {
+      "id": "CUR-P-7.8",
+      "title": "接写像",
+      "lecture": 7,
+      "status": "not_formalized",
+      "declarations": [],
+      "statement_tex": "滑らかな $f:W\\to\\mathbb R^m$ に対し線形写像 $df_p:T_pS\\to\\mathbb R^m$ が\n\\[\n df_p(\\gamma'(0))=(f\\circ\\gamma)'(0)\n\\]\nにより一意に定まる．$f$ が正則曲面 $S'$ に値を取るときは，像が $T_{f(p)}S'$ に含まれる．合成可能な滑らかな写像について $d(g\\circ f)_p=dg_{f(p)}df_p$ である．",
+      "source": {
+        "path": "lectures/CUR/07.tex",
+        "blob_sha": "dd08a451c9c8b96f55b89037ffb9d88fdd82a778",
+        "first_line": 15,
+        "last_line": 20
+      }
+    },
+    {
+      "id": "CUR-P-7.10",
+      "title": "正則曲面の局所的な法線の選択",
+      "lecture": 7,
+      "status": "not_formalized",
+      "declarations": [],
+      "statement_tex": "同じ連結な座標近傍における任意の二つの滑らかな単位法線 $n,\\widetilde n$ は，全域で一致するか全域で符号が反対である．",
+      "source": {
+        "path": "lectures/CUR/07.tex",
+        "blob_sha": "dd08a451c9c8b96f55b89037ffb9d88fdd82a778",
+        "first_line": 26,
+        "last_line": 27
+      }
+    },
+    {
+      "id": "CUR-P-7.12",
+      "title": "接平面への射影による座標",
+      "lecture": 7,
+      "status": "not_formalized",
+      "declarations": [],
+      "statement_tex": "$p\\in S$ とし，$P:\\mathbb R^3\\to T_pS$ を直交射影とする．$q\\mapsto P(q-p)$ は $p$ のある曲面内開近傍を $T_pS$ 内の原点近傍へ微分同相に移す．",
+      "source": {
+        "path": "lectures/CUR/07.tex",
+        "blob_sha": "dd08a451c9c8b96f55b89037ffb9d88fdd82a778",
+        "first_line": 38,
+        "last_line": 45
+      }
+    },
+    {
+      "id": "CUR-D-7.13",
+      "title": "曲面上の勾配",
+      "lecture": 7,
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "IsSurfaceGradient"
+      ],
+      "statement_tex": "滑らかな実数値関数 $f$ に対し，すべての $\\xi\\in T_pS$ について $\\langle\\operatorname{grad}_S f,\\xi\\rangle=df_p(\\xi)$ となる接ベクトルを曲面上の勾配という．",
+      "source": {
+        "path": "lectures/CUR/07.tex",
+        "blob_sha": "dd08a451c9c8b96f55b89037ffb9d88fdd82a778",
+        "first_line": 46,
+        "last_line": 46
+      }
+    },
+    {
+      "id": "CUR-P-7.14",
+      "title": "勾配の射影公式",
+      "lecture": 7,
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "normalProjection",
+        "p7_14"
+      ],
+      "statement_tex": "$f=F|_S$ となる周囲空間の滑らかな関数 $F$ があるとき，\n\\[\n \\operatorname{grad}_S f=\\nabla F-\\langle\\nabla F,n\\rangle n .\n\\]",
+      "source": {
+        "path": "lectures/CUR/07.tex",
+        "blob_sha": "dd08a451c9c8b96f55b89037ffb9d88fdd82a778",
+        "first_line": 47,
+        "last_line": 51
+      }
+    },
+    {
+      "id": "CUR-D-8.1",
+      "title": "第一基本形式",
+      "lecture": 8,
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "firstForm",
+        "gram"
+      ],
+      "statement_tex": "$I_p(\\xi,\\eta)=\\langle\\xi,\\eta\\rangle$（$\\xi,\\eta\\in T_pS$）とする．局所座標において\n\\[\n G=\\begin{pmatrix}E&F\\\\F&H\\end{pmatrix},\\quad\n E=\\langle X_u,X_u\\rangle,\\quad F=\\langle X_u,X_v\\rangle,\\quad H=\\langle X_v,X_v\\rangle\n\\]\nと書く．慣用的な第三係数 $G$ と行列との混同を避けるため第三係数を $H$ とする．",
+      "source": {
+        "path": "lectures/CUR/08.tex",
+        "blob_sha": "98ea3bea4847cfa59ce5551ef58931752df16160",
+        "first_line": 3,
+        "last_line": 8
+      }
+    },
+    {
+      "id": "CUR-P-8.2",
+      "title": "正定値性と変換則",
+      "lecture": 8,
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "p8_2_det",
+        "p8_2_quadratic",
+        "p8_2_positive"
+      ],
+      "statement_tex": "$G$ は正定値であり $EH-F^2=|X_u\\times X_v|^2>0$．$Y=X\\circ\\phi$ なら $G_Y=D\\phi^t(G_X\\circ\\phi)D\\phi$．",
+      "source": {
+        "path": "lectures/CUR/08.tex",
+        "blob_sha": "98ea3bea4847cfa59ce5551ef58931752df16160",
+        "first_line": 9,
+        "last_line": 10
+      }
+    },
+    {
+      "id": "CUR-D-8.3",
+      "title": "局所等長写像",
+      "lecture": 8,
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "PreservesFirstForm"
+      ],
+      "statement_tex": "曲面の開部分間の滑らかな微分同相 $f$ が各点で $I_{f(p)}(Df\\,\\xi,Df\\,\\eta)=I_p(\\xi,\\eta)$ を満たすとき等長写像という．微分は座標で定め，連鎖律により接空間の写像として座標によらない．",
+      "source": {
+        "path": "lectures/CUR/08.tex",
+        "blob_sha": "98ea3bea4847cfa59ce5551ef58931752df16160",
+        "first_line": 11,
+        "last_line": 11
+      }
+    },
+    {
+      "id": "CUR-P-8.6",
+      "title": "曲面間の微分と計量行列",
+      "lecture": 8,
+      "status": "not_formalized",
+      "declarations": [],
+      "statement_tex": "曲面間の微分同相 $f$ が座標 $X,Y$ の下で $\\psi=Y^{-1}\\circ f\\circ X$ と表されるとする．$f$ が局所等長写像であるための必要十分条件は\n\\[\n G_X(q)=D\\psi(q)^tG_Y(\\psi(q))D\\psi(q)\n\\]\nである．",
+      "source": {
+        "path": "lectures/CUR/08.tex",
+        "blob_sha": "98ea3bea4847cfa59ce5551ef58931752df16160",
+        "first_line": 14,
+        "last_line": 19
+      }
+    },
+    {
+      "id": "CUR-P-8.9",
+      "title": "計量からの面積密度",
+      "lecture": 8,
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "p8_9_density"
+      ],
+      "statement_tex": "座標接ベクトルが生成する平行四辺形の面積は $\\sqrt{EH-F^2}$ である．直交座標では $\\sqrt{EH}$ となる．",
+      "source": {
+        "path": "lectures/CUR/08.tex",
+        "blob_sha": "98ea3bea4847cfa59ce5551ef58931752df16160",
+        "first_line": 34,
+        "last_line": 36
+      }
+    },
+    {
+      "id": "CUR-P-8.11",
+      "title": "計量と勾配の座標表示",
+      "lecture": 8,
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "p8_11_gradient"
+      ],
+      "statement_tex": "第7回の勾配について $f\\circ X=\\widetilde f$ とする．$a$ を勾配の座標成分とすると\n\\[\n a=G^{-1}\n  \\begin{pmatrix}\\partial_u\\widetilde f\\\\ \\partial_v\\widetilde f\\end{pmatrix},\n \\qquad\n |\\operatorname{grad}_S f|^2=\n (D\\widetilde f)G^{-1}(D\\widetilde f)^t.\n\\]",
+      "source": {
+        "path": "lectures/CUR/08.tex",
+        "blob_sha": "98ea3bea4847cfa59ce5551ef58931752df16160",
+        "first_line": 52,
+        "last_line": 60
+      }
+    },
+    {
+      "id": "CUR-P-8.12",
+      "title": "計量の局所比較",
+      "lecture": 8,
+      "status": "not_formalized",
+      "declarations": [],
+      "statement_tex": "座標定義域のコンパクト部分 $C$ 上である定数 $0<m\\le M<\\infty$ が存在し，\n\\[\n m|a|^2\\le a^tG(q)a\\le M|a|^2\n       \\quad(q\\in C,\\ a\\in\\mathbb R^2)\n\\]\nが成り立つ．",
+      "source": {
+        "path": "lectures/CUR/08.tex",
+        "blob_sha": "98ea3bea4847cfa59ce5551ef58931752df16160",
+        "first_line": 61,
+        "last_line": 68
+      }
+    },
+    {
+      "id": "CUR-P-9.1",
+      "title": "長さと角度",
+      "lecture": 9,
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "p9_1_speed"
+      ],
+      "statement_tex": "$\\gamma=X\\circ c$，$c=(u,v)$ とすれば\n\\[\n L(\\gamma)=\\int\\sqrt{c'^tGc'}\\,dt,\\qquad\n \\cos\\angle(\\xi,\\eta)=\\frac{a^tGb}{\\sqrt{a^tGa}\\sqrt{b^tGb}}\n\\]\nである．ただし非零接ベクトルの座標を $a,b$ とした．",
+      "source": {
+        "path": "lectures/CUR/09.tex",
+        "blob_sha": "16cf0cb5670e2873da52c6a2aae1111f022dc605",
+        "first_line": 2,
+        "last_line": 8
+      }
+    },
+    {
+      "id": "CUR-D-9.2",
+      "title": "面積",
+      "lecture": 9,
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "areaDensity"
+      ],
+      "statement_tex": "一つの局所座標内のコンパクトなJordan可測領域 $D$ に対し\n\\[\n A(X(D))=\\int_D\\sqrt{\\det G}\\,du\\,dv\n\\]\nと定める．複数の座標を用いるときは，コンパクトな座標部分の有限和で，それぞれの相対境界がJordan零集合，かつ異なる部分の相対内部が互いに交わらない場合に，面積を各部分の面積の和と定める．",
+      "source": {
+        "path": "lectures/CUR/09.tex",
+        "blob_sha": "16cf0cb5670e2873da52c6a2aae1111f022dc605",
+        "first_line": 9,
+        "last_line": 13
+      }
+    },
+    {
+      "id": "CUR-T-9.3",
+      "title": "座標不変性",
+      "lecture": 9,
+      "status": "not_formalized",
+      "declarations": [],
+      "statement_tex": "上の面積は局所座標の取り方によらない．",
+      "source": {
+        "path": "lectures/CUR/09.tex",
+        "blob_sha": "16cf0cb5670e2873da52c6a2aae1111f022dc605",
+        "first_line": 14,
+        "last_line": 15
+      }
+    },
+    {
+      "id": "CUR-C-9.7",
+      "title": "等長写像と面積",
+      "lecture": 9,
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "c9_7_density"
+      ],
+      "statement_tex": "局所等長写像は，定義された面積を保存する．",
+      "source": {
+        "path": "lectures/CUR/09.tex",
+        "blob_sha": "16cf0cb5670e2873da52c6a2aae1111f022dc605",
+        "first_line": 42,
+        "last_line": 43
+      }
+    },
+    {
+      "id": "CUR-P-9.9",
+      "title": "曲面の面積の積分表示",
+      "lecture": 9,
+      "status": "not_formalized",
+      "declarations": [],
+      "statement_tex": "第9回の面積が定義されたコンパクト部分 $D_S$ 上の連続実数値関数 $f$ に対して，座標表示で\n\\[\n \\int_{D_S} f\\,dA=\\int_D(f\\circ X)\\sqrt{\\det G}\\,du\\,dv\n\\]\nと置き，有限分割の場合は各部分の和とする．この値は座標および許された有限分割によらない．",
+      "source": {
+        "path": "lectures/CUR/09.tex",
+        "blob_sha": "16cf0cb5670e2873da52c6a2aae1111f022dc605",
+        "first_line": 45,
+        "last_line": 56
+      }
+    },
+    {
+      "id": "CUR-D-10.1",
+      "title": "Gauss写像",
+      "lecture": 10,
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "GlobalNormal"
+      ],
+      "statement_tex": "曲面の相対開集合 $W\\subset S$ 上の滑らかな単位法線 $n:W\\to S^2$ をGauss写像という．その微分 $dn_p$ は接ベクトルの方向における法線の変化を表す．",
+      "source": {
+        "path": "lectures/CUR/10.tex",
+        "blob_sha": "41df8b1a36d1c09a1e4eb4eb6a480678e92a0441",
+        "first_line": 3,
+        "last_line": 3
+      }
+    },
+    {
+      "id": "CUR-P-10.2",
+      "title": "法線微分の値域",
+      "lecture": 10,
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "p10_2_tangent"
+      ],
+      "statement_tex": "$dn_p(T_pS)\\subset T_pS$ である．",
+      "source": {
+        "path": "lectures/CUR/10.tex",
+        "blob_sha": "41df8b1a36d1c09a1e4eb4eb6a480678e92a0441",
+        "first_line": 4,
+        "last_line": 5
+      }
+    },
+    {
+      "id": "CUR-D-10.3",
+      "title": "形作用素",
+      "lecture": 10,
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "shapeOperator"
+      ],
+      "statement_tex": "$A_p=-dn_p:T_pS\\to T_pS$ を形作用素という．",
+      "source": {
+        "path": "lectures/CUR/10.tex",
+        "blob_sha": "41df8b1a36d1c09a1e4eb4eb6a480678e92a0441",
+        "first_line": 6,
+        "last_line": 6
+      }
+    },
+    {
+      "id": "CUR-T-10.4",
+      "title": "自己随伴性",
+      "lecture": 10,
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "t10_4_entries"
+      ],
+      "statement_tex": "$A_p$ は第一基本形式について自己随伴である．",
+      "source": {
+        "path": "lectures/CUR/10.tex",
+        "blob_sha": "41df8b1a36d1c09a1e4eb4eb6a480678e92a0441",
+        "first_line": 7,
+        "last_line": 12
+      }
+    },
+    {
+      "id": "CUR-P-10.7",
+      "title": "法線が一定である場合",
+      "lecture": 10,
+      "status": "not_formalized",
+      "declarations": [],
+      "statement_tex": "連結な正則曲面 $S$ で各点の形作用素が零ならば $S$ はあるアフィン平面の相対開部分である．",
+      "source": {
+        "path": "lectures/CUR/10.tex",
+        "blob_sha": "41df8b1a36d1c09a1e4eb4eb6a480678e92a0441",
+        "first_line": 25,
+        "last_line": 26
+      }
+    },
+    {
+      "id": "CUR-P-10.10",
+      "title": "Gauss写像が座標となる条件",
+      "lecture": 10,
+      "status": "not_formalized",
+      "declarations": [],
+      "statement_tex": "$p\\in S$ で形作用素 $A_p$ が可逆なら，Gauss写像は $p$ のある開近傍から単位球面の開部分への微分同相を与える．逆にGauss写像が局所微分同相であれば $A_p$ は可逆である．",
+      "source": {
+        "path": "lectures/CUR/10.tex",
+        "blob_sha": "41df8b1a36d1c09a1e4eb4eb6a480678e92a0441",
+        "first_line": 29,
+        "last_line": 30
+      }
+    },
+    {
+      "id": "CUR-P-10.12",
+      "title": "剛体運動と形作用素",
+      "lecture": 10,
+      "status": "not_formalized",
+      "declarations": [],
+      "statement_tex": "曲面を $\\Phi(p)=Qp+b$（$Q$ は直交行列）で移し，法線を $\\widetilde n(\\Phi(p))=Qn(p)$ と定める．このとき\n\\[\n \\widetilde A_{\\Phi(p)}=QA_pQ^{-1}\n\\]\nが接平面上の線形写像として成り立つ．",
+      "source": {
+        "path": "lectures/CUR/10.tex",
+        "blob_sha": "41df8b1a36d1c09a1e4eb4eb6a480678e92a0441",
+        "first_line": 39,
+        "last_line": 45
+      }
+    },
+    {
+      "id": "CUR-D-11.1",
+      "title": "第二基本形式",
+      "lecture": 11,
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "secondForm"
+      ],
+      "statement_tex": "$II_p(\\xi,\\eta)=\\langle A_p\\xi,\\eta\\rangle$ と定める．その座標行列を $B=(b_{ij})$ とすると\n\\[\n b_{ij}=\\langle X_{ij},n\\rangle,\\qquad [A]=G^{-1}B.\n\\]\n最後の式は $B=G[A]$（自己随伴性を用いる）から従う．",
+      "source": {
+        "path": "lectures/CUR/11.tex",
+        "blob_sha": "de9c03d04551841a12441b6ab5caf8fb690db8d8",
+        "first_line": 2,
+        "last_line": 6
+      }
+    },
+    {
+      "id": "CUR-P-11.2",
+      "title": "座標変換",
+      "lecture": 11,
+      "status": "not_formalized",
+      "declarations": [],
+      "statement_tex": "$Y=X\\circ\\phi$ に対し，法線を同じ向きに選ぶと $B_Y=D\\phi^t(B_X\\circ\\phi)D\\phi$ である．",
+      "source": {
+        "path": "lectures/CUR/11.tex",
+        "blob_sha": "de9c03d04551841a12441b6ab5caf8fb690db8d8",
+        "first_line": 7,
+        "last_line": 8
+      }
+    },
+    {
+      "id": "CUR-T-11.3",
+      "title": "法曲率",
+      "lecture": 11,
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "t11_3_normal"
+      ],
+      "statement_tex": "単位速度曲線 $\\gamma$ が曲面上にあり $\\gamma(0)=p,\\gamma'(0)=\\xi$ なら\n\\[\n \\langle\\gamma''(0),n(p)\\rangle=II_p(\\xi,\\xi).\n\\]\n従って曲線の加速度の法線成分は曲線の選び方ではなく単位接方向のみによる．",
+      "source": {
+        "path": "lectures/CUR/11.tex",
+        "blob_sha": "de9c03d04551841a12441b6ab5caf8fb690db8d8",
+        "first_line": 9,
+        "last_line": 14
+      }
+    },
+    {
+      "id": "CUR-P-11.5",
+      "title": "Meusnierの定理",
+      "lecture": 11,
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "p11_5_meusnier"
+      ],
+      "statement_tex": "単位速度の曲面上の曲線について，その点で曲率 $\\kappa>0$ とし主法線を $N$ とする．曲面の法線との角を $\\theta$ とすれば\n\\[\n II(T,T)=\\kappa\\cos\\theta.\n\\]",
+      "source": {
+        "path": "lectures/CUR/11.tex",
+        "blob_sha": "de9c03d04551841a12441b6ab5caf8fb690db8d8",
+        "first_line": 16,
+        "last_line": 21
+      }
+    },
+    {
+      "id": "CUR-D-11.6",
+      "title": "測地曲率",
+      "lecture": 11,
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "geodesicCurvature",
+        "normalCurvature"
+      ],
+      "statement_tex": "向き付けを局所的に固定した曲面上の単位速度曲線について，$J_pT=n(p)\\times T$ とし，$k_g=\\langle\\gamma'',J_pT\\rangle$ を符号付き測地曲率とする．$k_n=II(T,T)$ を法曲率とする．",
+      "source": {
+        "path": "lectures/CUR/11.tex",
+        "blob_sha": "de9c03d04551841a12441b6ab5caf8fb690db8d8",
+        "first_line": 22,
+        "last_line": 22
+      }
+    },
+    {
+      "id": "CUR-P-11.7",
+      "title": "曲率の分解",
+      "lecture": 11,
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "p11_7_pythagoras"
+      ],
+      "statement_tex": "$\\gamma''=k_g(n\\times T)+k_n n$ であり，$\\kappa^2=k_g^2+k_n^2$ が成り立つ．",
+      "source": {
+        "path": "lectures/CUR/11.tex",
+        "blob_sha": "de9c03d04551841a12441b6ab5caf8fb690db8d8",
+        "first_line": 23,
+        "last_line": 24
+      }
+    },
+    {
+      "id": "CUR-P-11.10",
+      "title": "任意の速さにおける法曲率",
+      "lecture": 11,
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "p11_10_ratio"
+      ],
+      "statement_tex": "正則曲線 $\\gamma$ が曲面内にあり $v=|\\gamma'|$ とすると\n\\[\n k_n=\\frac{\\langle\\gamma'',n\\rangle}{v^2}\n     =\\frac{II(\\gamma',\\gamma')}{I(\\gamma',\\gamma')}.\n\\]",
+      "source": {
+        "path": "lectures/CUR/11.tex",
+        "blob_sha": "de9c03d04551841a12441b6ab5caf8fb690db8d8",
+        "first_line": 39,
+        "last_line": 45
+      }
+    },
+    {
+      "id": "CUR-P-11.12",
+      "title": "第二基本形式による二次近似",
+      "lecture": 11,
+      "status": "not_formalized",
+      "declarations": [],
+      "statement_tex": "$p=X(0)$ とし，$a\\in\\mathbb R^2$ を座標方向とする．接平面からの符号付き距離について\n\\[\n \\langle X(ta)-p,n(p)\\rangle\n      =\\frac{t^2}{2}a^tB(p)a+o(t^2)\n\\]\nが成り立つ．",
+      "source": {
+        "path": "lectures/CUR/11.tex",
+        "blob_sha": "de9c03d04551841a12441b6ab5caf8fb690db8d8",
+        "first_line": 57,
+        "last_line": 64
+      }
+    },
+    {
+      "id": "CUR-T-12.1",
+      "title": "主方向とEuler公式",
+      "lecture": 12,
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "t12_1_euler"
+      ],
+      "statement_tex": "形作用素の固有値を $k_1,k_2$ とすると，正規直交固有基底 $e_1,e_2$ が存在する．単位接ベクトル $\\xi=\\cos\\theta\\,e_1+\\sin\\theta\\,e_2$ に対して\n\\[\n II(\\xi,\\xi)=k_1\\cos^2\\theta+k_2\\sin^2\\theta.\n\\]",
+      "source": {
+        "path": "lectures/CUR/12.tex",
+        "blob_sha": "ad2d9afae917237d5f44621e437b5091d8218419",
+        "first_line": 2,
+        "last_line": 6
+      }
+    },
+    {
+      "id": "CUR-D-12.2",
+      "title": "曲率の不変量",
+      "lecture": 12,
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "gaussian",
+        "meanCurvature"
+      ],
+      "statement_tex": "$K=\\det A=k_1k_2$ をGauss曲率，$M=\\frac12\\operatorname{tr}A=(k_1+k_2)/2$ を平均曲率という．従って\n\\[\n K=\\frac{\\det B}{\\det G},\\qquad M=\\tfrac12\\operatorname{tr}(G^{-1}B).\n\\]\n法線反転で $K$ は不変，$M$ は符号を変える．$k_1=k_2$ の点を臍点という．",
+      "source": {
+        "path": "lectures/CUR/12.tex",
+        "blob_sha": "ad2d9afae917237d5f44621e437b5091d8218419",
+        "first_line": 7,
+        "last_line": 11
+      }
+    },
+    {
+      "id": "CUR-P-12.4",
+      "title": "接平面との位置関係",
+      "lecture": 12,
+      "status": "not_formalized",
+      "declarations": [],
+      "statement_tex": "$K(p)>0$ なら曲面は局所的に接平面の一方の側にある．$K(p)<0$ なら任意の点近傍で接平面の両側に曲面の点がある．",
+      "source": {
+        "path": "lectures/CUR/12.tex",
+        "blob_sha": "ad2d9afae917237d5f44621e437b5091d8218419",
+        "first_line": 17,
+        "last_line": 18
+      }
+    },
+    {
+      "id": "CUR-D-12.6",
+      "title": "漸近方向",
+      "lecture": 12,
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "IsAsymptotic"
+      ],
+      "statement_tex": "非零接ベクトル $\\xi$ が $II(\\xi,\\xi)=0$ を満たすとき，その張る直線を漸近方向という．",
+      "source": {
+        "path": "lectures/CUR/12.tex",
+        "blob_sha": "ad2d9afae917237d5f44621e437b5091d8218419",
+        "first_line": 31,
+        "last_line": 31
+      }
+    },
+    {
+      "id": "CUR-P-12.7",
+      "title": "Gauss曲率による漸近方向の分類",
+      "lecture": 12,
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "p12_7_no_direction"
+      ],
+      "statement_tex": "$K>0$ の点には漸近方向が存在しない．$K<0$ の点には相異なる二つの漸近方向がある．$K=0$ で $A\\ne0$ なら一つ，$A=0$ ならすべての方向が漸近方向である．",
+      "source": {
+        "path": "lectures/CUR/12.tex",
+        "blob_sha": "ad2d9afae917237d5f44621e437b5091d8218419",
+        "first_line": 32,
+        "last_line": 33
+      }
+    },
+    {
+      "id": "CUR-P-12.10",
+      "title": "主曲率の計算法",
+      "lecture": 12,
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "shapeEntries",
+        "p12_10_det",
+        "p12_10_mean"
+      ],
+      "statement_tex": "$G$ と $B$ が第一・第二基本形式の行列ならば，主曲率は\n\\[\n \\det(B-\\lambda G)=0\n\\]\nの二つの根である．特に $G=\\left(\\begin{smallmatrix}E&F\\\\F&H\\end{smallmatrix}\\right)$，$B=\\left(\\begin{smallmatrix}L&N\\\\N&P\\end{smallmatrix}\\right)$ と書くと\n\\[\n K=\\frac{LP-N^2}{EH-F^2},\\qquad\n M=\\frac{HL-2FN+EP}{2(EH-F^2)}.\n\\]",
+      "source": {
+        "path": "lectures/CUR/12.tex",
+        "blob_sha": "ad2d9afae917237d5f44621e437b5091d8218419",
+        "first_line": 40,
+        "last_line": 53
+      }
+    },
+    {
+      "id": "CUR-T-12.12",
+      "title": "グラフの面積の第一変分",
+      "lecture": 12,
+      "status": "not_formalized",
+      "declarations": [],
+      "statement_tex": "コンパクト矩形 $D$ 上で滑らかなグラフ $h$ を考え，$D$ の内部に台を持つ滑らかな関数 $\\phi$ による変形 $h+\\varepsilon\\phi$ を取る．面積を $A(\\varepsilon)$ とすると\n\\[\n A'(0)=-2\\int_D M\\phi\\,du\\,dv.\n\\]\n従って任意のこのような変形について面積が停留することと，$D$ の内部で $M=0$ であることは同値である．",
+      "source": {
+        "path": "lectures/CUR/12.tex",
+        "blob_sha": "ad2d9afae917237d5f44621e437b5091d8218419",
+        "first_line": 65,
+        "last_line": 80
+      }
+    },
+    {
+      "id": "CUR-P-13.1",
+      "title": "Gauss・Weingarten公式",
+      "lecture": 13,
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "christoffel",
+        "p13_1_symm"
+      ],
+      "statement_tex": "\\[\n X_{ij}=\\Gamma^k_{ij}X_k+b_{ij}n,\\qquad\n n_i=-b_{ij}g^{jk}X_k,\n\\quad\n \\Gamma^k_{ij}=\\tfrac12g^{kl}(\\partial_i g_{jl}+\\partial_jg_{il}-\\partial_lg_{ij}).\n\\]",
+      "source": {
+        "path": "lectures/CUR/13.tex",
+        "blob_sha": "6a819b4c2efe858ee6dcbf1585d5c209ce44493b",
+        "first_line": 3,
+        "last_line": 14
+      }
+    },
+    {
+      "id": "CUR-T-13.2",
+      "title": "Gauss・Codazzi方程式",
+      "lecture": 13,
+      "status": "not_formalized",
+      "declarations": [],
+      "statement_tex": "\\[\n R^l{}_{kij}=\\partial_i\\Gamma^l_{jk}-\\partial_j\\Gamma^l_{ik}\n +\\Gamma^m_{jk}\\Gamma^l_{im}-\\Gamma^m_{ik}\\Gamma^l_{jm}\n =b_{jk}b_{im}g^{ml}-b_{ik}b_{jm}g^{ml},\n\\]\n\\[\n \\partial_i b_{jk}-\\Gamma^m_{ij}b_{mk}-\\Gamma^m_{ik}b_{jm}\n =\\partial_j b_{ik}-\\Gamma^m_{ji}b_{mk}-\\Gamma^m_{jk}b_{im}.\n\\]",
+      "source": {
+        "path": "lectures/CUR/13.tex",
+        "blob_sha": "6a819b4c2efe858ee6dcbf1585d5c209ce44493b",
+        "first_line": 15,
+        "last_line": 25
+      }
+    },
+    {
+      "id": "CUR-P-13.4",
+      "title": "曲面上の接ベクトルの微分の接成分",
+      "lecture": 13,
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "covariantComponents"
+      ],
+      "statement_tex": "曲線 $\\gamma=X(c(t))$ に沿う滑らかな接ベクトル場を $V=v^kX_k$ と書く．$V'$ の接成分 $D_tV$ は\n\\[\n D_tV=(\\dot v^l+\\Gamma^l_{ik}\\dot c^iv^k)X_l\n\\]\nである．",
+      "source": {
+        "path": "lectures/CUR/13.tex",
+        "blob_sha": "6a819b4c2efe858ee6dcbf1585d5c209ce44493b",
+        "first_line": 27,
+        "last_line": 32
+      }
+    },
+    {
+      "id": "CUR-P-13.5",
+      "title": "計量と接成分の微分",
+      "lecture": 13,
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "p13_5_metric"
+      ],
+      "statement_tex": "曲線上の接ベクトル場 $V,W$ に対し\n\\[\n \\frac d{dt}\\langle V,W\\rangle\n =\\langle D_tV,W\\rangle+\\langle V,D_tW\\rangle.\n\\]",
+      "source": {
+        "path": "lectures/CUR/13.tex",
+        "blob_sha": "6a819b4c2efe858ee6dcbf1585d5c209ce44493b",
+        "first_line": 33,
+        "last_line": 39
+      }
+    },
+    {
+      "id": "CUR-D-13.8",
+      "title": "平行な接ベクトル場",
+      "lecture": 13,
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "IsParallel"
+      ],
+      "statement_tex": "曲線 $\\gamma$ に沿う滑らかな接ベクトル場 $V$ に対して $D_tV=0$ が成り立つとき，$V$ は曲線に沿って平行であるという．",
+      "source": {
+        "path": "lectures/CUR/13.tex",
+        "blob_sha": "6a819b4c2efe858ee6dcbf1585d5c209ce44493b",
+        "first_line": 60,
+        "last_line": 60
+      }
+    },
+    {
+      "id": "CUR-P-13.9",
+      "title": "平行移動の存在と内積の保存",
+      "lecture": 13,
+      "status": "not_formalized",
+      "declarations": [],
+      "statement_tex": "一つの座標近傍内に含まれる曲線に対し，任意の初期接ベクトルから始まる平行な接ベクトル場は一意に存在する．また二つの平行なベクトル場 $V,W$ の内積は一定である．",
+      "source": {
+        "path": "lectures/CUR/13.tex",
+        "blob_sha": "6a819b4c2efe858ee6dcbf1585d5c209ce44493b",
+        "first_line": 61,
+        "last_line": 67
+      }
+    },
+    {
+      "id": "CUR-T-14.1",
+      "title": "Gaussの驚異の定理",
+      "lecture": 14,
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "t14_1_contraction"
+      ],
+      "statement_tex": "Gauss曲率は第一基本形式およびその二階までの偏微分のみで決まる．特に局所等長写像で保存される．",
+      "source": {
+        "path": "lectures/CUR/14.tex",
+        "blob_sha": "36a813a77d839f60f47e1f12f74274062fbacdbe",
+        "first_line": 6,
+        "last_line": 11
+      }
+    },
+    {
+      "id": "CUR-C-14.2",
+      "title": "系14.2",
+      "lecture": 14,
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "c14_2_obstruction"
+      ],
+      "statement_tex": "球面と平面の開部分の間には局所等長写像は存在しない．",
+      "source": {
+        "path": "lectures/CUR/14.tex",
+        "blob_sha": "36a813a77d839f60f47e1f12f74274062fbacdbe",
+        "first_line": 12,
+        "last_line": 13
+      }
+    },
+    {
+      "id": "CUR-P-14.4",
+      "title": "共形座標のGauss曲率",
+      "lecture": 14,
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "p14_4_conformal_products"
+      ],
+      "statement_tex": "$G=e^{2h}I_2$ と書ける座標では\n\\[\n K=-e^{-2h}(h_{uu}+h_{vv})\n\\]\nである．",
+      "source": {
+        "path": "lectures/CUR/14.tex",
+        "blob_sha": "36a813a77d839f60f47e1f12f74274062fbacdbe",
+        "first_line": 24,
+        "last_line": 37
+      }
+    },
+    {
+      "id": "CUR-P-14.8",
+      "title": "直交座標における曲率の計算公式",
+      "lecture": 14,
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "p14_8_expansion"
+      ],
+      "statement_tex": "$G=\\operatorname{diag}(E,H)$（$E,H>0$）とすると\n\\[\n K=-\\frac1{2\\sqrt{EH}}\\left\\{\n   \\partial_u\\left(\\frac{H_u}{\\sqrt{EH}}\\right)\n   +\\partial_v\\left(\\frac{E_v}{\\sqrt{EH}}\\right)\\right\\}.\n\\]",
+      "source": {
+        "path": "lectures/CUR/14.tex",
+        "blob_sha": "36a813a77d839f60f47e1f12f74274062fbacdbe",
+        "first_line": 48,
+        "last_line": 67
+      }
+    },
+    {
+      "id": "CUR-D-15.1",
+      "title": "測地線",
+      "lecture": 15,
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "IsGeodesic"
+      ],
+      "statement_tex": "曲面上の正則曲線 $\\gamma$ の加速度が常に接平面に直交するとき，その曲線を測地線という（アフィンパラメータを用いる）．",
+      "source": {
+        "path": "lectures/CUR/15.tex",
+        "blob_sha": "e09c08fb8c61fbf75c28ea95aa23ac2a18092aa7",
+        "first_line": 2,
+        "last_line": 2
+      }
+    },
+    {
+      "id": "CUR-P-15.2",
+      "title": "測地線方程式",
+      "lecture": 15,
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "geodesicResidual"
+      ],
+      "statement_tex": "$\\gamma=X(c(t))$ が測地線となる必要十分条件は\n\\[\n \\ddot c^k+\\Gamma^k_{ij}(c)\\dot c^i\\dot c^j=0\\quad(k=1,2)\n\\]\nである．測地線の速さは一定である．",
+      "source": {
+        "path": "lectures/CUR/15.tex",
+        "blob_sha": "e09c08fb8c61fbf75c28ea95aa23ac2a18092aa7",
+        "first_line": 3,
+        "last_line": 8
+      }
+    },
+    {
+      "id": "CUR-P-15.3",
+      "title": "局所存在と一意性",
+      "lecture": 15,
+      "status": "not_formalized",
+      "declarations": [],
+      "statement_tex": "初期点と非零初期接ベクトルに対し，十分小さい時間区間に一意な測地線が存在する．",
+      "source": {
+        "path": "lectures/CUR/15.tex",
+        "blob_sha": "e09c08fb8c61fbf75c28ea95aa23ac2a18092aa7",
+        "first_line": 9,
+        "last_line": 15
+      }
+    },
+    {
+      "id": "CUR-T-15.4",
+      "title": "長さの停留条件",
+      "lecture": 15,
+      "status": "not_formalized",
+      "declarations": [],
+      "statement_tex": "単位速度曲線の固定端点を保つ任意の滑らかな曲面内変分について長さの第一変分が零であることと，測地線であることは同値である．",
+      "source": {
+        "path": "lectures/CUR/15.tex",
+        "blob_sha": "e09c08fb8c61fbf75c28ea95aa23ac2a18092aa7",
+        "first_line": 16,
+        "last_line": 22
+      }
+    },
+    {
+      "id": "CUR-C-15.6",
+      "title": "局所等長写像による測地線の保存",
+      "lecture": 15,
+      "status": "not_formalized",
+      "declarations": [],
+      "statement_tex": "局所等長写像はアフィンパラメータで表示された測地線を測地線に移す．",
+      "source": {
+        "path": "lectures/CUR/15.tex",
+        "blob_sha": "e09c08fb8c61fbf75c28ea95aa23ac2a18092aa7",
+        "first_line": 24,
+        "last_line": 25
+      }
+    },
+    {
+      "id": "CUR-P-15.8",
+      "title": "回転面上の測地線とClairautの関係",
+      "lecture": 15,
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "p15_8_conserved_derivative",
+        "p15_8_speed"
+      ],
+      "statement_tex": "$G=\\operatorname{diag}(1,\\rho(u)^2)$ の座標で単位速度測地線 $c(t)=(u(t),v(t))$ は\n\\[\n \\rho(u)^2\\dot v=C,\\qquad \\dot u^2+C^2/\\rho(u)^2=1\n\\]\nを満たす．$\\beta$ を母線方向との角とし，向き付きの $\\sin\\beta=\\rho\\dot v$ とすれば $\\rho\\sin\\beta=C$ である．",
+      "source": {
+        "path": "lectures/CUR/15.tex",
+        "blob_sha": "e09c08fb8c61fbf75c28ea95aa23ac2a18092aa7",
+        "first_line": 32,
+        "last_line": 38
+      }
+    },
+    {
+      "id": "CUR-P-15.9",
+      "title": "最短曲線の必要条件",
+      "lecture": 15,
+      "status": "not_formalized",
+      "declarations": [],
+      "statement_tex": "正則な滑らかな曲線が固定端点間で長さを最小にするなら，弧長表示では測地線である．",
+      "source": {
+        "path": "lectures/CUR/15.tex",
+        "blob_sha": "e09c08fb8c61fbf75c28ea95aa23ac2a18092aa7",
+        "first_line": 39,
+        "last_line": 40
+      }
+    },
+    {
+      "id": "CUR-D-15.11",
+      "title": "曲面内の距離",
+      "lecture": 15,
+      "status": "not_formalized",
+      "declarations": [],
+      "statement_tex": "道連結な正則曲面上の二点 $p,q$ に対し，$p$ と $q$ を結ぶ区分的に滑らかな経路の長さの下限を $d_S(p,q)$ とする．",
+      "source": {
+        "path": "lectures/CUR/15.tex",
+        "blob_sha": "e09c08fb8c61fbf75c28ea95aa23ac2a18092aa7",
+        "first_line": 42,
+        "last_line": 42
+      }
+    },
+    {
+      "id": "CUR-P-15.12",
+      "title": "距離の性質と局所比較",
+      "lecture": 15,
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "p15_12_lower_bound"
+      ],
+      "statement_tex": "$d_S$ は有限値の距離となり，$|p-q|\\le d_S(p,q)$ が成り立つ．また各点 $p$ の十分小さい座標近傍では，座標 $q=X(a)$，$p=X(a_0)$ に対してある $C>0$ により $d_S(p,q)\\le C|a-a_0|$ となる．",
+      "source": {
+        "path": "lectures/CUR/15.tex",
+        "blob_sha": "e09c08fb8c61fbf75c28ea95aa23ac2a18092aa7",
+        "first_line": 43,
+        "last_line": 45
+      }
+    }
+  ],
+  "limitations": [
+    "Partial statements and definitions do not establish equivalence to full manuscript claims.",
+    "Ambient finite tuples carry a Pi norm in Lean; Euclidean metric defined separately. Analytic norm equivalence still needed.",
+    "Length supremum and speed integral are separate; no proof of the length formula or Riemann/Bochner correspondence.",
+    "Surface chart smoothness, intrinsic area gluing, global linear ODE, geodesic local existence, first variation, Gauss–Codazzi and full Theorema Egregium are not proved.",
+    "Shape operator ambient linear map is only a pointwise model, not a complete intrinsic tangent-space construction.",
+    "No execution request until all targets covered and checked."
+  ]
+}
