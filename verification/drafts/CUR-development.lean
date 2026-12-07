@@ -1741,7 +1741,8 @@ theorem mixed_partial_derivative {F : Type*} [NormedAddCommGroup F] [NormedSpace
     have h'' := h'.unique h
     simpa [coordinateDerivative] using h''
   rw [hder,hder]
-  exact (hf.isSymmSndFDerivAt (by simp [minSmoothness])).eq _ _
+  exact (hf.isSymmSndFDerivAt (by
+    rw [minSmoothness, if_pos (show IsRCLikeNormedField ℝ from inferInstance)])).eq _ _
 
 theorem partial_matProd (F A : V2 → Mat3) (i : Fin 2) (x : V2)
     (hF : DifferentiableAt ℝ F x) (hA : DifferentiableAt ℝ A x) :
