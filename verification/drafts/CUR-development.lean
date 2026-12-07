@@ -3615,6 +3615,287 @@ theorem p5_2_matrix_interval (A : ℝ → Mat3) (I : Set ℝ)
 
 end LinearODEGlobal
 
+
+/-! Reconstruction of Frenet frames and curves on an open interval.
+Orthogonality and positive orientation are conclusions of the ODE,
+not additional assumptions on the chosen solution. -/
+
+def transpose3 (F : Mat3) : Mat3 := fun i j => F j i
+
+def frameColumn (F : Mat3) (j : Fin 3) : V3 := fun i => F i j
+
+def identity3 : Mat3 := (1 : Matrix (Fin 3) (Fin 3) ℝ)
+
+theorem frenetMatrix_smooth (κ τ : ℝ → ℝ) (I : Set ℝ)
+    (hκ : ContDiffOn ℝ ∞ κ I) (hτ : ContDiffOn ℝ ∞ τ I) :
+    ContDiffOn ℝ ∞ (fun t => (frenetMatrix (κ t) (τ t) : Mat3)) I := by
+  apply contDiffOn_pi.mpr
+  intro i
+  apply contDiffOn_pi.mpr
+  intro j
+  fin_cases i <;> fin_cases j <;> simp [frenetMatrix] <;> fun_prop
+
+theorem frame_matrix_smooth (F A : ℝ → Mat3) (I : Set ℝ) (hI : IsOpen I)
+    (hA : ContDiffOn ℝ ∞ A I)
+    (hF : ∀ t∈I, HasDerivAt F (matProd (F t) (A t)) t) :
+    ContDiffOn ℝ ∞ F I := by
+  apply contDiffOn_infty.mpr
+  intro n
+  induction n with
+  | zero =>
+    exact contDiffOn_zero.mpr (fun t ht => (hF t ht).continuousAt.continuousWithinAt)
+  | succ n ih =>
+    have hd : DifferentiableOn ℝ F I :=
+      fun t ht => (hF t ht).differentiableAt.differentiableWithinAt
+    have hp : ContDiffOn ℝ n (fun t => matProd (F t) (A t)) I := by
+      have hAn := hA.of_le (show (n:ℕ∞ω)≤∞ by simp)
+      unfold matProd
+      fun_prop
+    apply (contDiffOn_succ_iff_deriv_of_isOpen hI).mpr
+    refine ⟨hd,by simp,?_⟩
+    exact hp.congr (fun t ht => (hF t ht).deriv)
+
+theorem frenet_rowGram_derivative (F : ℝ → Mat3) (t : ℝ)
+    (k l : ℝ) (h : HasDerivAt F (matProd (F t) (frenetMatrix k l)) t)
+    (i j : Fin 3) :
+    HasDerivAt (fun s => matProd (F s) (transpose3 (F s)) i j) 0 t := by
+  have h' := hasDerivAt_pi.mp h
+  have hd := hasDerivAt_frameProduct
+    (fun a b => (hasDerivAt_pi.mp (h' a)) b)
+    (fun a b => (hasDerivAt_pi.mp (h' b)) a) i j
+  apply hd.congr_deriv
+  change matProd (matProd (F t) (frenetMatrix k l)) (transpose3 (F t)) i j +
+    matProd (F t) (transpose3 (matProd (F t) (frenetMatrix k l))) i j = 0
+  simp [matProd,transpose3,frenetMatrix,Fin.sum_univ_succ]
+  <;> ring
+
+theorem frenet_rowGram_constant (F : ℝ → Mat3) (κ τ : ℝ → ℝ)
+    (I : Set ℝ) (hI : IsOpen I) (hconn : IsPreconnected I)
+    (s : ℝ) (hs : s∈I) (h₀ : F s=identity3)
+    (hF : ∀ t∈I, HasDerivAt F (matProd (F t) (frenetMatrix (κ t) (τ t))) t) :
+    ∀ t∈I, matProd (F t) (transpose3 (F t))=identity3 := by
+  intro t ht
+  funext i j
+  let f := fun t => matProd (F t) (transpose3 (F t)) i j
+  have hd : ∀ t∈I, HasDerivAt f 0 t :=
+    fun t ht => frenet_rowGram_derivative F t (κ t) (τ t) (hF t ht) i j
+  have he := hI.is_const_of_deriv_eq_zero hconn (f := f)
+    (fun t ht => (hd t ht).differentiableAt.differentiableWithinAt)
+    (fun t ht => (hd t ht).deriv) ht hs
+  change matProd (F t) (transpose3 (F t)) i j = _
+  change matProd (F t) (transpose3 (F t)) i j =
+    matProd (F s) (transpose3 (F s)) i j at he
+  rw [he,h₀]
+  fin_cases i <;> fin_cases j <;>
+    simp [identity3,matProd,transpose3,Fin.sum_univ_succ,Matrix.one_apply]
+
+theorem rowGram_to_columnGram (F : Mat3)
+    (hF : matProd F (transpose3 F)=identity3) :
+    matProd (transpose3 F) F=identity3 := by
+  change (F : Matrix (Fin 3) (Fin 3) ℝ) * (F : Matrix (Fin 3) (Fin 3) ℝ).transpose=1 at hF
+  change (F : Matrix (Fin 3) (Fin 3) ℝ).transpose * (F : Matrix (Fin 3) (Fin 3) ℝ)=1
+  exact Matrix.mul_eq_one_comm.mp hF
+
+theorem frameColumn_orthonormal (F : Mat3)
+    (hF : matProd (transpose3 F) F=identity3) (i j : Fin 3) :
+    dot (frameColumn F i) (frameColumn F j)=identity3 i j :=
+  congrFun (congrFun hF i) j
+
+theorem connected_sign_constant {E : Type*} [TopologicalSpace E]
+    (I : Set E) (hI : IsPreconnected I) (f : E → ℝ)
+    (hf : ContinuousOn f I) (hsgn : ∀ t∈I, f t=1 ∨ f t= -1)
+    (s : E) (hs : s∈I) (h₀ : f s=1) :
+    ∀ t∈I, f t=1 := by
+  have hsub : f '' I⊆Ioi (0:ℝ) ∪ Iio 0 := by
+    rintro y ⟨t,ht,rfl⟩
+    rcases hsgn t ht with h|h
+    · left; rw [h]; norm_num
+    · right; rw [h]; norm_num
+  have hdis : Disjoint (Ioi (0:ℝ)) (Iio 0) := by
+    rw [Set.disjoint_left]
+    intro x hx hy
+    change 0<x at hx
+    change x<0 at hy
+    linarith
+  rcases IsPreconnected.subset_or_subset isOpen_Ioi isOpen_Iio hdis hsub
+      (hI.image f hf) with hp|hn
+  · intro t ht
+    have hh := hp (show f t∈f '' I from ⟨t,ht,rfl⟩)
+    change 0<f t at hh
+    rcases hsgn t ht with h|h
+    · exact h
+    · linarith
+  · have hh := hn (show f s∈f '' I from ⟨s,hs,rfl⟩)
+    change f s<0 at hh
+    linarith
+
+theorem frenet_det_one (F : ℝ → Mat3) (I : Set ℝ) (hI : IsPreconnected I)
+    (hf : ContinuousOn F I) (s : ℝ) (hs : s∈I) (h₀ : F s=identity3)
+    (hrow : ∀ t∈I, matProd (F t) (transpose3 (F t))=identity3) :
+    ∀ t∈I, (F t : Matrix (Fin 3) (Fin 3) ℝ).det=1 := by
+  let f := fun t => (F t : Matrix (Fin 3) (Fin 3) ℝ).det
+  have hfc : ContinuousOn f I := by unfold f; simp_rw [Matrix.det_fin_three]; fun_prop
+  have hs' : f s=1 := by simp [f,h₀,identity3]
+  apply connected_sign_constant I hI f hfc _ s hs hs'
+  intro t ht
+  have h := hrow t ht
+  change (F t : Matrix (Fin 3) (Fin 3) ℝ) * (F t : Matrix (Fin 3) (Fin 3) ℝ).transpose=1 at h
+  have hh := congrArg Matrix.det h
+  rw [Matrix.det_mul,Matrix.det_transpose,Matrix.det_one] at hh
+  change f t*f t=1 at hh
+  have hfac : (f t-1)*(f t+1)=0 := by nlinarith only [hh]
+  rcases mul_eq_zero.mp hfac with h|h
+  · left; linarith
+  · right; linarith
+
+theorem oriented_columns_cross (F : Mat3)
+    (hF : matProd (transpose3 F) F=identity3)
+    (hdet : (F : Matrix (Fin 3) (Fin 3) ℝ).det=1) :
+    cross (frameColumn F 0) (frameColumn F 1)=frameColumn F 2 := by
+  let T := frameColumn F 0
+  let N := frameColumn F 1
+  let B := frameColumn F 2
+  have hT : sqnorm T=1 := by simpa [T,sqnorm,identity3] using frameColumn_orthonormal F hF 0 0
+  have hN : sqnorm N=1 := by simpa [N,sqnorm,identity3] using frameColumn_orthonormal F hF 1 1
+  have hB : sqnorm B=1 := by simpa [B,sqnorm,identity3] using frameColumn_orthonormal F hF 2 2
+  have hTN : dot T N=0 := by simpa [T,N,identity3,Matrix.one_apply] using frameColumn_orthonormal F hF 0 1
+  have hc : sqnorm (cross T N)=1 := by rw [lagrange_identity,hT,hN,hTN]; norm_num
+  have he : columns3 T N B=(F : Matrix (Fin 3) (Fin 3) ℝ) := by
+    ext i j
+    fin_cases j <;> rfl
+  have hd : dot (cross T N) B=1 := by
+    change triple T N B=1
+    rw [triple_eq_det_columns,he,hdet]
+  have hz : sqnorm (cross T N-B)=0 := by
+    unfold sqnorm
+    rw [dot_sub_left,dot_comm (cross T N) (cross T N-B),dot_sub_left,
+      dot_comm B (cross T N-B),dot_sub_left,dot_comm B (cross T N)]
+    change sqnorm (cross T N)-dot B (cross T N)-
+      (dot (cross T N) B-sqnorm B)=0
+    rw [dot_comm B (cross T N),hc,hB,hd]
+    ring
+  exact sub_eq_zero.mp ((sqnorm_eq_zero_iff _).mp hz)
+
+theorem frameColumn_derivative (F : ℝ → Mat3) (t : ℝ) (dF : Mat3)
+    (h : HasDerivAt F dF t) (j : Fin 3) :
+    HasDerivAt (fun s => frameColumn (F s) j) (frameColumn dF j) t := by
+  apply hasDerivAt_pi.mpr
+  intro i
+  exact (hasDerivAt_pi.mp ((hasDerivAt_pi.mp h) i)) j
+
+theorem frenetColumn_equations (F : Mat3) (k τ : ℝ) :
+    frameColumn (matProd F (frenetMatrix k τ)) 0 = k • frameColumn F 1 ∧
+    frameColumn (matProd F (frenetMatrix k τ)) 1 =
+      (-k) • frameColumn F 0+τ • frameColumn F 2 ∧
+    frameColumn (matProd F (frenetMatrix k τ)) 2=(-τ) • frameColumn F 1 := by
+  constructor
+  · funext i; simp [matProd,frameColumn,frenetMatrix,Fin.sum_univ_succ]
+  constructor
+  · funext i; simp [matProd,frameColumn,frenetMatrix,Fin.sum_univ_succ]; ring
+  · funext i; simp [matProd,frameColumn,frenetMatrix,Fin.sum_univ_succ]
+
+-- Frame reconstruction on an arbitrary open connected interval from
+-- prescribed smooth curvature and torsion, with orientation fixed.
+theorem frenet_frame_exists (κ τ : ℝ → ℝ) (I : Set ℝ)
+    (hI : IsOpen I) (hconn : IsPreconnected I)
+    (hint : ∀ a∈I, ∀ b∈I, Icc a b⊆I)
+    (s : ℝ) (hs : s∈I) (hκ : ContDiffOn ℝ ∞ κ I)
+    (hτ : ContDiffOn ℝ ∞ τ I) :
+    ∃ F : ℝ → Mat3, F s=identity3 ∧ ContDiffOn ℝ ∞ F I ∧
+      (∀ t∈I, HasDerivAt F (matProd (F t) (frenetMatrix (κ t) (τ t))) t) ∧
+      (∀ t∈I, matProd (transpose3 (F t)) (F t)=identity3) ∧
+      (∀ t∈I, cross (frameColumn (F t) 0) (frameColumn (F t) 1)=frameColumn (F t) 2) := by
+  let A := fun t => (frenetMatrix (κ t) (τ t) : Mat3)
+  have hA : ContDiffOn ℝ ∞ A I := frenetMatrix_smooth κ τ I hκ hτ
+  obtain ⟨F,h₀,hFw,huniq⟩ := p5_2_matrix_interval A I hint s hs identity3 hA.continuousOn
+  have hF : ∀ t∈I, HasDerivAt F (matProd (F t) (A t)) t :=
+    fun t ht => (hFw t ht).hasDerivAt (hI.mem_nhds ht)
+  have hsm := frame_matrix_smooth F A I hI hA hF
+  have hrow := frenet_rowGram_constant F κ τ I hI hconn s hs h₀ hF
+  have hcol : ∀ t∈I, matProd (transpose3 (F t)) (F t)=identity3 :=
+    fun t ht => rowGram_to_columnGram (F t) (hrow t ht)
+  have hdet := frenet_det_one F I hconn hsm.continuousOn s hs h₀ hrow
+  exact ⟨F,h₀,hsm,hF,hcol,fun t ht => oriented_columns_cross (F t) (hcol t ht) (hdet t ht)⟩
+
+-- CUR-T-5.3, existence part: integrate the actual tangent of the
+-- reconstructed frame. The curvature and torsion use their geometric
+-- definitions (unit-speed acceleration and derivative of the binormal).
+theorem t5_3_curve_exists_open (κ τ : ℝ → ℝ) (I : Set ℝ)
+    (hI : IsOpen I) (hconn : IsPreconnected I)
+    (hint : ∀ a∈I, ∀ b∈I, Icc a b⊆I)
+    (s : ℝ) (hs : s∈I) (p : V3)
+    (hκ : ContDiffOn ℝ ∞ κ I) (hτ : ContDiffOn ℝ ∞ τ I)
+    (hpos : ∀ t∈I, 0<κ t) :
+    ∃ α : ℝ → V3, α s=p ∧ ContDiffOn ℝ ∞ α I ∧
+      (∀ t∈I, sqnorm (deriv α t)=1 ∧ enorm (deriv (deriv α) t)=κ t ∧
+        torsionFromFrame
+          (deriv (fun u => cross (deriv α u) (principalNormal (deriv (deriv α) u))) t)
+          (principalNormal (deriv (deriv α) t))=τ t) := by
+  obtain ⟨F,h₀,hsm,hF,hcol,hcross⟩ :=
+    frenet_frame_exists κ τ I hI hconn hint s hs hκ hτ
+  let T := fun t => frameColumn (F t) 0
+  let N := fun t => frameColumn (F t) 1
+  let B := fun t => frameColumn (F t) 2
+  have hTsm : ContDiffOn ℝ ∞ T I := by
+    apply contDiffOn_pi.mpr
+    intro i
+    exact (contDiffOn_pi.mp ((contDiffOn_pi.mp hsm) i)) 0
+  have hTd : ∀ t∈I, HasDerivAt T (κ t • N t) t := by
+    intro t ht
+    exact (frameColumn_derivative F t _ (hF t ht) 0).congr_deriv
+      (frenetColumn_equations (F t) (κ t) (τ t)).1
+  have hBd : ∀ t∈I, HasDerivAt B ((-τ t) • N t) t := by
+    intro t ht
+    exact (frameColumn_derivative F t _ (hF t ht) 2).congr_deriv
+      (frenetColumn_equations (F t) (κ t) (τ t)).2.2
+  have hTunit : ∀ t∈I, sqnorm (T t)=1 := by
+    intro t ht
+    simpa [T,sqnorm,identity3] using frameColumn_orthonormal (F t) (hcol t ht) 0 0
+  have hNunit : ∀ t∈I, sqnorm (N t)=1 := by
+    intro t ht
+    simpa [N,sqnorm,identity3] using frameColumn_orthonormal (F t) (hcol t ht) 1 1
+  let α : ℝ → V3 := fun t => p + ∫ u in s..t, T u
+  have hαd : ∀ t∈I, HasDerivAt α (T t) t := by
+    intro t ht
+    have hsub : uIcc s t⊆I := by
+      rw [uIcc]
+      rcases min_choice s t with ha|ha <;> rcases max_choice s t with hb|hb <;>
+        rw [ha,hb] <;> apply hint <;> assumption
+    have hTc := hTsm.continuousOn
+    exact (intervalIntegral.integral_hasDerivAt_right
+      ((hTc.mono hsub).intervalIntegrable)
+      (ContinuousOn.stronglyMeasurableAtFilter hI hTc t ht)
+      (hTc.continuousAt (hI.mem_nhds ht))).const_add p
+  have hαsm : ContDiffOn ℝ ∞ α I := by
+    apply (contDiffOn_infty_iff_deriv_of_isOpen hI).mpr
+    exact ⟨fun t ht => (hαd t ht).differentiableAt.differentiableWithinAt,
+      hTsm.congr (fun t ht => (hαd t ht).deriv)⟩
+  have hacc : ∀ t∈I, deriv (deriv α) t=κ t • N t := by
+    intro t ht
+    have he : deriv α =ᶠ[𝓝 t] T := by
+      filter_upwards [hI.mem_nhds ht] with u hu
+      exact (hαd u hu).deriv
+    rw [he.deriv_eq,(hTd t ht).deriv]
+  have hnormal : ∀ t∈I, principalNormal (deriv (deriv α) t)=N t := by
+    intro t ht
+    have hN : enorm (N t)=1 := by simp [enorm,hNunit t ht]
+    unfold principalNormal
+    rw [hacc t ht,enorm_smul,abs_of_pos (hpos t ht),hN,mul_one,smul_smul,
+      inv_mul_cancel₀ (hpos t ht).ne',one_smul]
+  refine ⟨α,by simp [α],hαsm,?_⟩
+  intro t ht
+  refine ⟨by rw [(hαd t ht).deriv]; exact hTunit t ht,?_,?_⟩
+  · rw [hacc t ht,enorm_smul,abs_of_pos (hpos t ht)]
+    simp [enorm,hNunit t ht]
+  · have he : (fun u => cross (deriv α u) (principalNormal (deriv (deriv α) u))) =ᶠ[𝓝 t] B := by
+      filter_upwards [hI.mem_nhds ht] with u hu
+      rw [(hαd u hu).deriv,hnormal u hu]
+      exact hcross u hu
+    rw [he.deriv_eq, (hBd t ht).deriv, hnormal t ht]
+    unfold torsionFromFrame
+    rw [dot_smul_left,show dot (N t) (N t)=1 from hNunit t ht]
+    ring
+
 end
 end Tokuron.CUR
 
@@ -3912,4 +4193,20 @@ namespace Tokuron.CUR
 #print axioms interval_compact_nhds
 #print axioms p5_2_interval_linear_exists_unique
 #print axioms p5_2_matrix_interval
+#print axioms transpose3
+#print axioms frameColumn
+#print axioms identity3
+#print axioms frenetMatrix_smooth
+#print axioms frame_matrix_smooth
+#print axioms frenet_rowGram_derivative
+#print axioms frenet_rowGram_constant
+#print axioms rowGram_to_columnGram
+#print axioms frameColumn_orthonormal
+#print axioms connected_sign_constant
+#print axioms frenet_det_one
+#print axioms oriented_columns_cross
+#print axioms frameColumn_derivative
+#print axioms frenetColumn_equations
+#print axioms frenet_frame_exists
+#print axioms t5_3_curve_exists_open
 end Tokuron.CUR
