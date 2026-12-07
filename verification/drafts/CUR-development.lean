@@ -94,25 +94,21 @@ def triple (x y z : V3) : ℝ := dot (cross x y) z
 
 theorem dot3 (x y : V3) :
     dot x y = x 0 * y 0 + x 1 * y 1 + x 2 * y 2 := by
-  simp [dot, Fin.sum_univ_succ]
-  ring
+  simp [dot, Fin.sum_univ_succ] <;> ring
 
 theorem cross_left_orthogonal (x y : V3) : dot (cross x y) x = 0 := by
   rw [dot3]
-  simp [cross]
-  ring
+  simp [cross] <;> ring
 
 theorem cross_right_orthogonal (x y : V3) : dot (cross x y) y = 0 := by
   rw [dot3]
-  simp [cross]
-  ring
+  simp [cross] <;> ring
 
 theorem lagrange_identity (x y : V3) :
     sqnorm (cross x y) = sqnorm x * sqnorm y - dot x y ^ 2 := by
   unfold sqnorm
   repeat rw [dot3]
-  simp [cross]
-  ring
+  simp [cross] <;> ring
 
 theorem cross_reparam (v a : V3) (p q : ℝ) :
     cross (p • v) (p^2 • a + q • v) = p^3 • cross v a := by
@@ -133,7 +129,7 @@ theorem triple_reparam (v a b : V3) (p q r : ℝ) :
 
 -- CUR-D-1.1: interval smoothness via local smooth extensions.
 def SmoothCurve {n : ℕ} (I : Set ℝ) (γ : ℝ → V n) : Prop :=
-  IsConvex ℝ I ∧ (interior I).Nonempty ∧
+  Convex ℝ I ∧ (interior I).Nonempty ∧
   ∀ t ∈ I, ∃ U : Set ℝ, IsOpen U ∧ t ∈ U ∧ ContDiffOn ℝ ⊤ γ U
 
 def RegularCurve {n : ℕ} (I : Set ℝ) (γ : ℝ → V n) : Prop :=
@@ -422,8 +418,7 @@ def PreservesFirstForm (T T' : Submodule ℝ V3) (L : T →ₗ[ℝ] T') : Prop :
 -- CUR-P-8.2: coordinate Gram determinant.
 theorem p8_2_det (u v : V3) : (gram u v).det = sqnorm (cross u v) := by
   rw [Matrix.det_fin_two, lagrange_identity]
-  simp [gram, sqnorm, dot_comm v u]
-  ring
+  simp [gram, sqnorm, dot_comm v u] <;> ring
 
 theorem p8_2_quadratic (u v : V3) (a b : ℝ) :
     sqnorm (a • u + b • v) =
@@ -692,6 +687,300 @@ theorem p15_12_lower_bound (L : Set ℝ) (d : ℝ) (hne : L.Nonempty)
     (hl : ∀ x ∈ L, d ≤ x) : d ≤ sInf L := by
   exact le_csInf hne hl
 
+
+/-! Analytic bridges: derivatives are actual Mathlib derivatives of curves,
+not merely independent formal jet variables. -/
+
+theorem hasDerivAt_dot {n : ℕ} {x y : ℝ → V n} {u v : V n} {t : ℝ}
+    (hx : HasDerivAt x u t) (hy : HasDerivAt y v t) :
+    HasDerivAt (fun s => dot (x s) (y s))
+      (dot u (y t) + dot (x t) v) t := by
+  unfold dot
+  rw [← Finset.sum_add_distrib]
+  apply HasDerivAt.fun_sum
+  intro i _
+  exact ((hasDerivAt_pi.mp hx) i).mul ((hasDerivAt_pi.mp hy) i)
+
+theorem hasDerivAt_sqnorm {n : ℕ} {x : ℝ → V n} {u : V n} {t : ℝ}
+    (h : HasDerivAt x u t) :
+    HasDerivAt (fun s => sqnorm (x s)) (2 * dot u (x t)) t := by
+  unfold sqnorm
+  convert hasDerivAt_dot h h using 1
+  rw [dot_comm (x t) u]
+  ring
+
+theorem hasDerivAt_cross {x y : ℝ → V3} {u v : V3} {t : ℝ}
+    (hx : HasDerivAt x u t) (hy : HasDerivAt y v t) :
+    HasDerivAt (fun s => cross (x s) (y s))
+      (cross u (y t) + cross (x t) v) t := by
+  have hx' := hasDerivAt_pi.mp hx
+  have hy' := hasDerivAt_pi.mp hy
+  apply hasDerivAt_pi.mpr
+  intro i
+  fin_cases i
+  · convert ((hx' 1).mul (hy' 2)).sub ((hx' 2).mul (hy' 1)) using 1 <;>
+      simp [cross] <;> ring
+  · convert ((hx' 2).mul (hy' 0)).sub ((hx' 0).mul (hy' 2)) using 1 <;>
+      simp [cross] <;> ring
+  · convert ((hx' 0).mul (hy' 1)).sub ((hx' 1).mul (hy' 0)) using 1 <;>
+      simp [cross] <;> ring
+
+-- CUR-P-1.3: derivative and local nonvanishing from an actual inverse germ.
+theorem p1_3_chain {n : ℕ} (γ : ℝ → V n) (φ ψ : ℝ → ℝ) (t : ℝ)
+    (hγ : DifferentiableAt ℝ γ (φ t)) (hφ : DifferentiableAt ℝ φ t)
+    (hψ : DifferentiableAt ℝ ψ (φ t))
+    (hinv : (ψ ∘ φ) =ᶠ[𝓝 t] (fun u => u)) :
+    deriv (γ ∘ φ) t = deriv φ t • deriv γ (φ t) ∧
+      deriv φ t ≠ 0 ∧
+      (deriv (γ ∘ φ) t ≠ 0 ↔ deriv γ (φ t) ≠ 0) ∧
+      tangentLine (γ (φ t)) (deriv (γ ∘ φ) t) =
+        tangentLine (γ (φ t)) (deriv γ (φ t)) := by
+  have hc := (hγ.hasDerivAt.scomp t hφ.hasDerivAt).deriv
+  have hprod : deriv ψ (φ t) * deriv φ t = 1 := by
+    have h1 := hψ.hasDerivAt.comp t hφ.hasDerivAt
+    have h2 : HasDerivAt (ψ ∘ φ) 1 t :=
+      (hasDerivAt_id t).congr_of_eventuallyEq hinv
+    exact h1.unique h2
+  have hn : deriv φ t ≠ 0 := by
+    intro hz
+    simp [hz] at hprod
+  refine ⟨hc, hn, ?_, ?_⟩
+  · rw [hc]
+    exact p1_3_regular hn
+  · rw [hc]
+    exact p1_3_line _ _ _ hn
+
+-- CUR-P-1.8: first secant limit, in the finite-tuple topology.
+theorem p1_8_secant {n : ℕ} (γ : ℝ → V n) (t : ℝ)
+    (hγ : DifferentiableAt ℝ γ t) :
+    Tendsto (fun h : ℝ => h⁻¹ • (γ (t+h)-γ t))
+      (𝓝[≠] (0 : ℝ)) (𝓝 (deriv γ t)) :=
+  hγ.hasDerivAt.tendsto_slope_zero
+
+-- CUR-P-1.12: actual second derivative of the composition at a point.
+theorem p1_12_second_chain {n : ℕ} (γ : ℝ → V n) (φ : ℝ → ℝ) (t : ℝ)
+    (hγ : Differentiable ℝ γ) (hφ : Differentiable ℝ φ)
+    (hγ' : DifferentiableAt ℝ (deriv γ) (φ t))
+    (hφ' : DifferentiableAt ℝ (deriv φ) t) :
+    deriv (deriv (γ ∘ φ)) t =
+      (deriv φ t)^2 • deriv (deriv γ) (φ t) +
+        deriv (deriv φ) t • deriv γ (φ t) := by
+  have hfun : deriv (γ ∘ φ) = fun s => deriv φ s • deriv γ (φ s) := by
+    funext s
+    exact ((hγ (φ s)).hasDerivAt.scomp s (hφ s).hasDerivAt).deriv
+  rw [hfun]
+  have hd := hφ'.hasDerivAt.smul (hγ'.hasDerivAt.scomp t (hφ t).hasDerivAt)
+  convert hd.deriv using 1
+  rw [smul_smul]
+  rw [pow_two, add_comm]
+
+-- CUR-P-3.2: differentiating N = JT gives the second Frenet equation.
+theorem hasDerivAt_J {T : ℝ → V2} {v : V2} {t : ℝ}
+    (h : HasDerivAt T v t) :
+    HasDerivAt (fun s => J (T s)) (J v) t := by
+  have h' := hasDerivAt_pi.mp h
+  apply hasDerivAt_pi.mpr
+  intro i
+  fin_cases i
+  · simpa [J] using (h' 1).neg
+  · simpa [J] using h' 0
+
+theorem p3_2_normal_derivative {T : ℝ → V2} {t k : ℝ}
+    (h : HasDerivAt T (k • J (T t)) t) :
+    HasDerivAt (fun s => J (T s)) (-k • T t) t := by
+  convert hasDerivAt_J h using 1
+  exact (p3_2_frenet (T t) k).symm
+
+-- CUR-P-3.9, CUR-T-3.3: actual integration and differentiation for globally
+-- continuous prescribed curvature. Interval smoothness and reconstruction
+-- of the full general interval statement remain separate.
+open MeasureTheory in
+theorem continuous_primitive_derivative {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [CompleteSpace E]
+    (f : ℝ → E) (hf : Continuous f) (s₀ s : ℝ) :
+    HasDerivAt (fun x => ∫ u in s₀..x, f u) (f s) s := by
+  apply intervalIntegral.integral_hasDerivAt_right
+  · exact hf.intervalIntegrable _ _
+  · exact hf.stronglyMeasurable.stronglyMeasurableAtFilter
+  · exact hf.continuousAt
+
+def tangentAngle (k : ℝ → ℝ) (s₀ θ₀ : ℝ) (s : ℝ) : ℝ :=
+  θ₀ + ∫ t in s₀..s, k t
+
+theorem tangentAngle_derivative (k : ℝ → ℝ) (hk : Continuous k)
+    (s₀ θ₀ s : ℝ) :
+    HasDerivAt (tangentAngle k s₀ θ₀) (k s) s := by
+  simpa [tangentAngle] using (continuous_primitive_derivative k hk s₀ s).const_add θ₀
+
+def angleVector (θ : ℝ) : V2 := ![Real.cos θ, Real.sin θ]
+
+theorem angleVector_unit (θ : ℝ) : sqnorm (angleVector θ) = 1 := by
+  simp [sqnorm, dot, angleVector, Fin.sum_univ_succ]
+  nlinarith [Real.sin_sq_add_cos_sq θ]
+
+theorem angleVector_derivative {θ : ℝ → ℝ} {d t : ℝ}
+    (h : HasDerivAt θ d t) :
+    HasDerivAt (fun s => angleVector (θ s)) (d • J (angleVector (θ t))) t := by
+  apply hasDerivAt_pi.mpr
+  intro i
+  fin_cases i
+  · convert (Real.hasDerivAt_cos (θ t)).comp t h using 1 <;>
+      simp [angleVector, J, Function.comp_def] <;> ring
+  · convert (Real.hasDerivAt_sin (θ t)).comp t h using 1 <;>
+      simp [angleVector, J, Function.comp_def] <;> ring
+
+-- Actual existence of a globally differentiable plane tangent with
+-- prescribed curvature coefficient and prescribed initial angle.
+theorem t3_3_tangent_exists (k : ℝ → ℝ) (hk : Continuous k)
+    (s₀ θ₀ : ℝ) :
+    ∃ T : ℝ → V2, T s₀ = angleVector θ₀ ∧
+      (∀ s, sqnorm (T s) = 1) ∧
+      ∀ s, HasDerivAt T (k s • J (T s)) s := by
+  let θ := tangentAngle k s₀ θ₀
+  refine ⟨fun s => angleVector (θ s), ?_, ?_, ?_⟩
+  · simp [θ, tangentAngle]
+  · intro s
+    exact angleVector_unit _
+  · intro s
+    exact angleVector_derivative (tangentAngle_derivative k hk s₀ θ₀ s)
+
+-- Uniqueness of the tangent ODE on the real line.
+theorem t3_3_tangent_unique (k : ℝ → ℝ) (T U : ℝ → V2) (s₀ : ℝ)
+    (hT : ∀ s, HasDerivAt T (k s • J (T s)) s)
+    (hU : ∀ s, HasDerivAt U (k s • J (U s)) s)
+    (h0 : T s₀ = U s₀) : T = U := by
+  have hJ : ∀ a b : V2, J (a-b) = J a-J b := by
+    intro a b
+    funext i
+    fin_cases i <;> simp [J] <;> ring
+  have hd : ∀ s, HasDerivAt (fun t => T t-U t)
+      (k s • J (T s-U s)) s := by
+    intro s
+    convert (hT s).sub (hU s) using 1
+    rw [hJ, smul_sub]
+  have hz : ∀ s, HasDerivAt (fun t => sqnorm (T t-U t)) 0 s := by
+    intro s
+    convert hasDerivAt_sqnorm (hd s) using 1
+    rw [dot_smul_left, dot_comm (J (T s-U s)) (T s-U s), j_orthogonal]
+    ring
+  have hc : ∀ s, sqnorm (T s-U s) = 0 := by
+    intro s
+    have h := is_const_of_deriv_eq_zero
+      (fun t => (hz t).differentiableAt) (fun t => (hz t).deriv) s s₀
+    simpa [h0, sqnorm, dot] using h
+  funext s
+  exact sub_eq_zero.mp ((sqnorm_eq_zero_iff _).mp (hc s))
+
+-- Construct the actual curve by integrating its tangent.
+theorem t3_3_curve_exists_C1 (k : ℝ → ℝ) (hk : Continuous k)
+    (s₀ θ₀ : ℝ) (p : V2) :
+    ∃ α T : ℝ → V2, α s₀ = p ∧ T s₀ = angleVector θ₀ ∧
+      (∀ s, HasDerivAt α (T s) s) ∧
+      (∀ s, sqnorm (T s) = 1) ∧
+      ∀ s, HasDerivAt T (k s • J (T s)) s := by
+  obtain ⟨T, h0, hu, hd⟩ := t3_3_tangent_exists k hk s₀ θ₀
+  have hc : Continuous T := continuous_iff_continuousAt.mpr
+    (fun s => (hd s).continuousAt)
+  let α : ℝ → V2 := fun s => p + ∫ u in s₀..s, T u
+  refine ⟨α,T,by simp [α],h0,?_,hu,hd⟩
+  intro s
+  simpa [α] using (continuous_primitive_derivative T hc s₀ s).const_add p
+
+-- CUR-P-7.8: chain rule for a chart-composed map.
+theorem p7_8_chart_derivative {m : ℕ} (X : V2 → V3) (f : V3 → V m)
+    (q : V2) (a : V2)
+    (hX : DifferentiableAt ℝ X q) (hf : DifferentiableAt ℝ f (X q)) :
+    fderiv ℝ (f ∘ X) q a = fderiv ℝ f (X q) (fderiv ℝ X q a) := by
+  have h := hf.hasFDerivAt.comp q hX.hasFDerivAt
+  rw [h.fderiv]
+  rfl
+
+-- CUR-C-7.3: velocity of an actual level-set curve lies in the kernel.
+theorem c7_3_kernel (f : V3 → ℝ) (γ : ℝ → V3)
+    (v : V3) (c : ℝ) (t : ℝ)
+    (hγ : HasDerivAt γ v t) (hf : DifferentiableAt ℝ f (γ t))
+    (hlevel : (f ∘ γ) =ᶠ[𝓝 t] (fun _ => c)) :
+    fderiv ℝ f (γ t) v = 0 := by
+  have h := hf.hasFDerivAt.comp_hasDerivAt t hγ
+  exact h.unique ((hasDerivAt_const t c).congr_of_eventuallyEq hlevel)
+
+-- CUR-P-10.2: differentiated unit normal for an actual curve of normals.
+theorem p10_2_normal_derivative {n : ℝ → V3} {n' : V3} {t : ℝ}
+    (hn : HasDerivAt n n' t)
+    (hu : (fun s => sqnorm (n s)) =ᶠ[𝓝 t] (fun _ => (1 : ℝ))) :
+    dot n' (n t) = 0 := by
+  have h := (hasDerivAt_sqnorm hn).unique
+    ((hasDerivAt_const t (1 : ℝ)).congr_of_eventuallyEq hu)
+  linarith
+
+-- CUR-T-11.3: differentiate actual velocity-normal orthogonality.
+theorem t11_3_derivative_normal {T n : ℝ → V3} {a dn : V3} {t : ℝ}
+    (hT : HasDerivAt T a t) (hn : HasDerivAt n dn t)
+    (ho : (fun s => dot (T s) (n s)) =ᶠ[𝓝 t] (fun _ => (0 : ℝ))) :
+    dot a (n t) = -dot (T t) dn := by
+  have h := (hasDerivAt_dot hT hn).unique
+    ((hasDerivAt_const t (0 : ℝ)).congr_of_eventuallyEq ho)
+  linarith
+
+-- CUR-P-13.5: actual product rule with the normal components removed.
+theorem p13_5_derivative {v w : ℝ → V3} {vt wt n : V3} {a b t : ℝ}
+    (hv : HasDerivAt v (vt+a • n) t)
+    (hw : HasDerivAt w (wt+b • n) t)
+    (hvn : dot n (v t) = 0) (hwn : dot n (w t) = 0) :
+    HasDerivAt (fun s => dot (v s) (w s))
+      (dot vt (w t)+dot (v t) wt) t :=
+  (hasDerivAt_dot hv hw).congr_deriv
+    (p13_5_metric (v t) (w t) vt wt n a b hvn hwn)
+
+-- CUR-P-5.5: Mathlib's continuous-map completeness uses the sup Pi norm.
+-- The Frobenius-norm equivalence is not yet included.
+theorem p5_5_sup_complete (a b : ℝ) (m n : ℕ) :
+    CompleteSpace C(Set.Icc a b, V (m*n)) := by infer_instance
+
+-- CUR-P-15.3: Picard-Lindelöf, autonomous finite-dimensional analytic core.
+-- Applying to the chart geodesic field, chart confinement and uniqueness
+-- of the actual curve remain obligations.
+theorem p15_3_local_system {n : ℕ} (f : V n → V n) (y₀ : V n)
+    (hf : ContDiffAt ℝ 1 f y₀) :
+    ∃ y : ℝ → V n, y 0 = y₀ ∧ ∃ δ > (0 : ℝ),
+      ∀ t ∈ Ioo (-δ) δ, HasDerivAt y (f (y t)) t := by
+  obtain ⟨y,h0,δ,hδ,hd⟩ :=
+    hf.exists_forall_mem_closedBall_exists_eq_forall_mem_Ioo_hasDerivAt₀ 0
+  refine ⟨y,h0,δ,hδ,?_⟩
+  simpa using hd
+
+-- CUR-P-15.2: squared speed is constant for actual geodesic acceleration
+-- satisfying the orthogonality condition on a connected open interval.
+theorem p15_2_speed_constant (I : Set ℝ) (hI : IsOpen I)
+    (hconn : IsPreconnected I) (γ : ℝ → V3)
+    (hd : ∀ t ∈ I, DifferentiableAt ℝ (deriv γ) t)
+    (ho : ∀ t ∈ I, dot (deriv (deriv γ) t) (deriv γ t) = 0)
+    {s t : ℝ} (hs : s ∈ I) (ht : t ∈ I) :
+    sqnorm (deriv γ s) = sqnorm (deriv γ t) := by
+  have hzero : ∀ t ∈ I, HasDerivAt (fun s => sqnorm (deriv γ s)) 0 t := by
+    intro t ht
+    simpa [ho t ht] using hasDerivAt_sqnorm (hd t ht).hasDerivAt
+  apply hI.is_const_of_deriv_eq_zero hconn
+  · exact fun t ht => (hzero t ht).differentiableAt.differentiableWithinAt
+  · exact fun t ht => (hzero t ht).deriv
+  · exact hs
+  · exact ht
+
+-- CUR-P-15.8: derivative of an actual Clairaut first integral.
+theorem p15_8_clairaut_derivative
+    {ρ u v : ℝ → ℝ} {ρ' u' v' v'' t : ℝ}
+    (hρ : HasDerivAt ρ ρ' (u t)) (hu : HasDerivAt u u' t)
+    (hv : HasDerivAt v v' t) (hv' : HasDerivAt (deriv v) v'' t)
+    (hn : ρ (u t) ≠ 0)
+    (heq : v'' + 2*(ρ'/ρ (u t))*u'*v' = 0) :
+    HasDerivAt (fun s => ρ (u s)^2 * deriv v s) 0 t := by
+  have h := (((hρ.comp t hu).pow 2).mul hv')
+  convert h using 1
+  rw [hv.deriv]
+  have hzero := p15_8_conserved_derivative (ρ (u t)) ρ' u' v' v'' hn heq
+  simp [Function.comp_def] at *
+  nlinarith [hzero]
+
 end
 end Tokuron.CUR
 
@@ -811,4 +1100,30 @@ namespace Tokuron.CUR
 #print axioms p15_8_conserved_derivative
 #print axioms p15_8_speed
 #print axioms p15_12_lower_bound
+#print axioms hasDerivAt_dot
+#print axioms hasDerivAt_sqnorm
+#print axioms hasDerivAt_cross
+#print axioms p1_3_chain
+#print axioms p1_8_secant
+#print axioms p1_12_second_chain
+#print axioms hasDerivAt_J
+#print axioms p3_2_normal_derivative
+#print axioms continuous_primitive_derivative
+#print axioms tangentAngle
+#print axioms tangentAngle_derivative
+#print axioms angleVector
+#print axioms angleVector_unit
+#print axioms angleVector_derivative
+#print axioms t3_3_tangent_exists
+#print axioms t3_3_tangent_unique
+#print axioms t3_3_curve_exists_C1
+#print axioms p7_8_chart_derivative
+#print axioms c7_3_kernel
+#print axioms p10_2_normal_derivative
+#print axioms t11_3_derivative_normal
+#print axioms p13_5_derivative
+#print axioms p5_5_sup_complete
+#print axioms p15_3_local_system
+#print axioms p15_2_speed_constant
+#print axioms p15_8_clairaut_derivative
 end Tokuron.CUR

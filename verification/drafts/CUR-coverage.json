@@ -67,10 +67,10 @@
     }
   ],
   "target_count": 105,
-  "partial_candidate_count": 60,
-  "unformalized_count": 45,
+  "partial_candidate_count": 67,
+  "unformalized_count": 38,
   "complete_verified_count": 0,
-  "execution": "not run; no local Lean/lake available",
+  "execution": "not run; local Lean/lake absent and container DNS resolution to github.com failed; Mathlib source interfaces inspected through GitHub connector",
   "audit_declarations": [
     "V",
     "V2",
@@ -186,7 +186,33 @@
     "geodesicResidual",
     "p15_8_conserved_derivative",
     "p15_8_speed",
-    "p15_12_lower_bound"
+    "p15_12_lower_bound",
+    "hasDerivAt_dot",
+    "hasDerivAt_sqnorm",
+    "hasDerivAt_cross",
+    "p1_3_chain",
+    "p1_8_secant",
+    "p1_12_second_chain",
+    "hasDerivAt_J",
+    "p3_2_normal_derivative",
+    "continuous_primitive_derivative",
+    "tangentAngle",
+    "tangentAngle_derivative",
+    "angleVector",
+    "angleVector_unit",
+    "angleVector_derivative",
+    "t3_3_tangent_exists",
+    "t3_3_tangent_unique",
+    "t3_3_curve_exists_C1",
+    "p7_8_chart_derivative",
+    "c7_3_kernel",
+    "p10_2_normal_derivative",
+    "t11_3_derivative_normal",
+    "p13_5_derivative",
+    "p5_5_sup_complete",
+    "p15_3_local_system",
+    "p15_2_speed_constant",
+    "p15_8_clairaut_derivative"
   ],
   "targets": [
     {
@@ -230,7 +256,8 @@
       "status": "partial_candidate_unexecuted",
       "declarations": [
         "p1_3_line",
-        "p1_3_regular"
+        "p1_3_regular",
+        "p1_3_chain"
       ],
       "statement_tex": "正則性および直線 $\\gamma(t)+\\mathbb R\\gamma'(t)$ は再パラメータ化に依存しない．",
       "source": {
@@ -272,8 +299,10 @@
       "id": "CUR-P-1.8",
       "title": "接線の極限表示",
       "lecture": 1,
-      "status": "not_formalized",
-      "declarations": [],
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "p1_8_secant"
+      ],
       "statement_tex": "$\\gamma$ が $t_0$ で正則ならば\n\\[\n \\lim_{h\\to0}\\frac{\\gamma(t_0+h)-\\gamma(t_0)}{h}=\\gamma'(t_0),\\qquad\n \\lim_{h\\to0+}\\frac{\\gamma(t_0+h)-\\gamma(t_0)}\n {|\\gamma(t_0+h)-\\gamma(t_0)|}=\\frac{\\gamma'(t_0)}{|\\gamma'(t_0)|}.\n\\]",
       "source": {
         "path": "lectures/CUR/01.tex",
@@ -305,7 +334,8 @@
       "lecture": 1,
       "status": "partial_candidate_unexecuted",
       "declarations": [
-        "p1_12_projection"
+        "p1_12_projection",
+        "p1_12_second_chain"
       ],
       "statement_tex": "$\\widetilde\\gamma=\\gamma\\circ\\phi$ とし，$\\gamma$ が正則であるとする．各点の接線方向に垂直な部分空間への直交射影を $P^\\perp$ とすれば\n\\[\n P^\\perp\\widetilde\\gamma''(u)\n  =\\phi'(u)^2 P^\\perp\\gamma''(\\phi(u)).\n\\]",
       "source": {
@@ -444,7 +474,9 @@
       "status": "partial_candidate_unexecuted",
       "declarations": [
         "p3_2_frenet",
-        "planeCurvature"
+        "planeCurvature",
+        "hasDerivAt_J",
+        "p3_2_normal_derivative"
       ],
       "statement_tex": "$T'=\\kappa N,\\ N'=-\\kappa T$ であり，一般の正則パラメータについて，その向きに沿った符号付き曲率は\n\\[\n \\kappa=\\frac{\\det(\\gamma',\\gamma'')}{|\\gamma'|^3}.\n\\]",
       "source": {
@@ -458,8 +490,12 @@
       "id": "CUR-T-3.3",
       "title": "平面曲線の基本定理",
       "lecture": 3,
-      "status": "not_formalized",
-      "declarations": [],
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "t3_3_tangent_exists",
+        "t3_3_tangent_unique",
+        "t3_3_curve_exists_C1"
+      ],
       "statement_tex": "区間 $I$ と $s_0 \\in I$，および $I$ 上の滑らかな実数値関数 $\\kappa$ と初期点 $p$，単位初期接線 $T_0=(\\cos\\theta_0,\\sin\\theta_0)$ を与えると，それらをもつ単位速度曲線は一意に存在する．",
       "source": {
         "path": "lectures/CUR/03.tex",
@@ -504,8 +540,13 @@
       "id": "CUR-P-3.9",
       "title": "接線角の持ち上げ",
       "lecture": 3,
-      "status": "not_formalized",
-      "declarations": [],
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "tangentAngle",
+        "tangentAngle_derivative",
+        "angleVector_derivative",
+        "t3_3_tangent_unique"
+      ],
       "statement_tex": "単位速度平面曲線の任意の区間 $I$ と $s_0\\in I$ に対し，滑らかな実数値関数 $\\theta$ が存在し\n\\[\n T(s)=(\\cos\\theta(s),\\sin\\theta(s)),\\qquad\n \\theta'(s)=\\kappa(s)\n\\]\nとなる．$\\theta(s_0)$ を $T(s_0)$ に合わせて指定すれば一意である．",
       "source": {
         "path": "lectures/CUR/03.tex",
@@ -692,8 +733,10 @@
       "id": "CUR-P-5.5",
       "title": "行列関数の空間の完備性",
       "lecture": 5,
-      "status": "not_formalized",
-      "declarations": [],
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "p5_5_sup_complete"
+      ],
       "statement_tex": "コンパクト区間 $J$ 上の連続な実 $m\\times n$ 行列関数全体は，上限 Frobenius ノルムによる距離について完備である．",
       "source": {
         "path": "lectures/CUR/05.tex",
@@ -854,8 +897,10 @@
       "id": "CUR-C-7.3",
       "title": "等位面の接平面",
       "lecture": 7,
-      "status": "not_formalized",
-      "declarations": [],
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "c7_3_kernel"
+      ],
       "statement_tex": "$S=f^{-1}(c)$ が第6回の条件を満たすなら $T_pS=\\ker Df(p)=(\\mathbb R\\nabla f(p))^\\perp$．",
       "source": {
         "path": "lectures/CUR/07.tex",
@@ -917,8 +962,10 @@
       "id": "CUR-P-7.8",
       "title": "接写像",
       "lecture": 7,
-      "status": "not_formalized",
-      "declarations": [],
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "p7_8_chart_derivative"
+      ],
       "statement_tex": "滑らかな $f:W\\to\\mathbb R^m$ に対し線形写像 $df_p:T_pS\\to\\mathbb R^m$ が\n\\[\n df_p(\\gamma'(0))=(f\\circ\\gamma)'(0)\n\\]\nにより一意に定まる．$f$ が正則曲面 $S'$ に値を取るときは，像が $T_{f(p)}S'$ に含まれる．合成可能な滑らかな写像について $d(g\\circ f)_p=dg_{f(p)}df_p$ である．",
       "source": {
         "path": "lectures/CUR/07.tex",
@@ -1197,7 +1244,8 @@
       "lecture": 10,
       "status": "partial_candidate_unexecuted",
       "declarations": [
-        "p10_2_tangent"
+        "p10_2_tangent",
+        "p10_2_normal_derivative"
       ],
       "statement_tex": "$dn_p(T_pS)\\subset T_pS$ である．",
       "source": {
@@ -1317,7 +1365,8 @@
       "lecture": 11,
       "status": "partial_candidate_unexecuted",
       "declarations": [
-        "t11_3_normal"
+        "t11_3_normal",
+        "t11_3_derivative_normal"
       ],
       "statement_tex": "単位速度曲線 $\\gamma$ が曲面上にあり $\\gamma(0)=p,\\gamma'(0)=\\xi$ なら\n\\[\n \\langle\\gamma''(0),n(p)\\rangle=II_p(\\xi,\\xi).\n\\]\n従って曲線の加速度の法線成分は曲線の選び方ではなく単位接方向のみによる．",
       "source": {
@@ -1570,7 +1619,8 @@
       "lecture": 13,
       "status": "partial_candidate_unexecuted",
       "declarations": [
-        "p13_5_metric"
+        "p13_5_metric",
+        "p13_5_derivative"
       ],
       "statement_tex": "曲線上の接ベクトル場 $V,W$ に対し\n\\[\n \\frac d{dt}\\langle V,W\\rangle\n =\\langle D_tV,W\\rangle+\\langle V,D_tW\\rangle.\n\\]",
       "source": {
@@ -1696,7 +1746,8 @@
       "lecture": 15,
       "status": "partial_candidate_unexecuted",
       "declarations": [
-        "geodesicResidual"
+        "geodesicResidual",
+        "p15_2_speed_constant"
       ],
       "statement_tex": "$\\gamma=X(c(t))$ が測地線となる必要十分条件は\n\\[\n \\ddot c^k+\\Gamma^k_{ij}(c)\\dot c^i\\dot c^j=0\\quad(k=1,2)\n\\]\nである．測地線の速さは一定である．",
       "source": {
@@ -1710,8 +1761,10 @@
       "id": "CUR-P-15.3",
       "title": "局所存在と一意性",
       "lecture": 15,
-      "status": "not_formalized",
-      "declarations": [],
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "p15_3_local_system"
+      ],
       "statement_tex": "初期点と非零初期接ベクトルに対し，十分小さい時間区間に一意な測地線が存在する．",
       "source": {
         "path": "lectures/CUR/15.tex",
@@ -1755,7 +1808,8 @@
       "status": "partial_candidate_unexecuted",
       "declarations": [
         "p15_8_conserved_derivative",
-        "p15_8_speed"
+        "p15_8_speed",
+        "p15_8_clairaut_derivative"
       ],
       "statement_tex": "$G=\\operatorname{diag}(1,\\rho(u)^2)$ の座標で単位速度測地線 $c(t)=(u(t),v(t))$ は\n\\[\n \\rho(u)^2\\dot v=C,\\qquad \\dot u^2+C^2/\\rho(u)^2=1\n\\]\nを満たす．$\\beta$ を母線方向との角とし，向き付きの $\\sin\\beta=\\rho\\dot v$ とすれば $\\rho\\sin\\beta=C$ である．",
       "source": {
@@ -1816,6 +1870,7 @@
     "Length supremum and speed integral are separate; no proof of the length formula or Riemann/Bochner correspondence.",
     "Surface chart smoothness, intrinsic area gluing, global linear ODE, geodesic local existence, first variation, Gauss–Codazzi and full Theorema Egregium are not proved.",
     "Shape operator ambient linear map is only a pointwise model, not a complete intrinsic tangent-space construction.",
-    "No execution request until all targets covered and checked."
+    "No execution request until all targets covered and checked.",
+    "Analytic bridge additions prove derivative identities and local ODE existence candidates, but global intervals, regularity, uniqueness and manifold correspondence are incomplete."
   ]
 }
