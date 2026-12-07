@@ -5,11 +5,10 @@
   "ledger_blob": "b99fdfa03d5fa1622778bce0e6a91ff914056049",
   "pdf_blob": "6094d4758c764f432dc96075d20eebe3ba3db0c6",
   "lean_path": "verification/ANA1.lean",
-  "lean_blob": "e52539e824eebf47fa6fde95c1752f52e3fb914b",
-  "lean_commit": "d5f98dc9100bccff6d08afe5c7772f058de3e9bc",
+  "lean_blob": "01a77677f2fc27765a90d9e439752a848a31071f",
+  "lean_commit": "3a125a09e3f3011f6e4b0efb49e07273858806b7",
   "counts": {
-    "full_candidate": 88,
-    "partial_candidate": 1
+    "full_candidate": 89
   },
   "targets": [
     {
@@ -854,9 +853,21 @@
     {
       "id": "ANA1-P-12.7",
       "title": "平均二乗ノルムと積分内積",
-      "status": "partial_candidate",
+      "status": "full_candidate",
       "declarations": [
-        "p12_7_circle_bound"
+        "p12_7_circle_bound",
+        "integralInner_add_D",
+        "integralInner_smul_D",
+        "integralInner_symm_D",
+        "meanSquare_triangle_D",
+        "meanSquare_smul_D",
+        "meanSquare_positive_definite_D",
+        "PeriodicSupNormD",
+        "periodicSupNorm_bound_D",
+        "periodicSupNorm_le_D",
+        "meanSquare_sup_bound_D",
+        "dirichlet_meanSquare_D",
+        "p12_7_no_reverse_D"
       ],
       "execution": "not_run"
     },
@@ -1103,7 +1114,7 @@
       "execution": "not_run"
     }
   ],
-  "theorem_audits": 405,
+  "theorem_audits": 416,
   "notes": [
     "full_candidate は全主張に対応する候補であり、型検査・意味照合未完。exact? は実行前の探索戦術。",
     "partial_candidate の補助結果は対象の完成に数えない。Riemann・Bochner積分の同一性は未証明。",
@@ -1139,9 +1150,10 @@
     "冪級数微分後の係数を(n+1)a_{n+1}で定義し、MathlibのderivSeriesの半径下界・係数ノルム評価と、逆方向の可和性比較により半径一致を記述。複素微分定理から実変数への制限、帰納的高階微分公式（添字をn+kへ移した積）、原点の係数復元と実軸近傍での一意性、複素微分反復を追加。8.3/8.4/10.4を全主張候補へ。型検査前。",
     "8.8の前半：原始関数の係数列を0とa_n/(n+1)で定義し、微分後の係数と半径一致、微積分基本定理とDarboux橋渡しにより正負のx双方の向き付きRiemann積分の式を記述。中心移動の明示的二項係数式とその絶対収束が未完のため部分候補のまま。新規コードの近傍微分等のAPIを一部修正。型検査前。",
     "10.2：実・虚軸方向の微分を実全微分の1,Iでの値と同定し、実部・虚部の四偏微分の公式、複素線形性との同値性、開集合上のC¹座標関数のCR方程式から正則性を導く候補を追加。型検査前。",
-    "8.8後半：添字n=k+lによる明示的二項係数列を定義し、changeOriginSeriesの絶対可和性・有限集合の個数・多重線形写像の評価と総和の交換を用いて中心移動の公式を記述。前回の向き付きDarboux積分公式と合わせ全主張候補。型検査前。"
+    "8.8後半：添字n=k+lによる明示的二項係数列を定義し、changeOriginSeriesの絶対可和性・有限集合の個数・多重線形写像の評価と総和の交換を用いて中心移動の公式を記述。前回の向き付きDarboux積分公式と合わせ全主張候補。型検査前。",
+    "12.7：元のDarboux積分内積の第一変数線形性・共役対称性、自己内積の非負実数性（既存inner_self_energy_D）、連続周期関数での正定値性、平均二乗ノルムの三角不等式・斉次性を記述。円周上の連続関数と一様ノルムの同定（上下評価）、平均二乗ノルムの上界とDirichlet核による逆評価の不成立を追加。原稿のテント関数と異なる反例。全89項目の候補が揃ったが型検査および独立の意味照合は未実施。"
   ],
-  "declaration_audits": 481,
+  "declaration_audits": 493,
   "auxiliary_developments": [
     {
       "name": "Darboux_to_interval_integral",
