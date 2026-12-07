@@ -3880,6 +3880,252 @@ theorem c15_6_smul_D (f : ℝ → ℂ) (hf : CDIntegrable (-Real.pi) Real.pi f) 
   ext k
   exact fourier_coeff_const_mul_D f z hf k
 
+
+
+-- Finite kernel algebra. The square identity is proved by recurrence
+-- rather than counting all pairs in the double sum.
+def ExpMode (k : ℤ) (t : ℝ) : ℂ :=
+  Complex.exp ((k : ℂ)*t*Complex.I)
+
+def PositiveModes (n : ℕ) (t : ℝ) : ℂ :=
+  ∑ j ∈ Finset.range n, ExpMode (j : ℤ) t
+
+theorem expMode_zero (t : ℝ) : ExpMode 0 t = 1 := by
+  simp [ExpMode]
+
+theorem expMode_add (j k : ℤ) (t : ℝ) :
+    ExpMode (j+k) t = ExpMode j t*ExpMode k t := by
+  unfold ExpMode
+  push_cast
+  rw [← Complex.exp_add]
+  congr 1
+  ring
+
+theorem expMode_conj (j : ℤ) (t : ℝ) :
+    star (ExpMode j t) = ExpMode (-j) t := by
+  unfold ExpMode
+  rw [Complex.star_def,← Complex.exp_conj]
+  congr 1
+  simp only [map_mul,Complex.conj_intCast,Complex.conj_ofReal,Complex.conj_I,Int.cast_neg]
+  ring
+
+theorem expMode_unit (j : ℤ) (t : ℝ) : ‖ExpMode j t‖ = 1 := by
+  unfold ExpMode
+  rw [Complex.norm_exp]
+  simp [Complex.mul_re,Complex.mul_im]
+
+theorem expMode_nat_pow (n : ℕ) (t : ℝ) :
+    ExpMode (n : ℤ) t = ExpMode 1 t^n := by
+  induction n with
+  | zero => simp [expMode_zero]
+  | succ n ih =>
+    rw [Nat.cast_succ,expMode_add,ih,pow_succ]
+
+theorem positiveModes_succ_shift (n : ℕ) (t : ℝ) :
+    PositiveModes (n+1) t = 1+ExpMode 1 t*PositiveModes n t := by
+  unfold PositiveModes
+  rw [Finset.sum_range_succ',expMode_zero,Finset.mul_sum,add_comm]
+  congr 1
+  apply Finset.sum_congr rfl
+  intro j hj
+  rw [Nat.cast_succ,expMode_add,mul_comm]
+
+theorem dirichlet_zero_index (t : ℝ) : DirichletKernel 0 t = 1 := by
+  simp [DirichletKernel,ExpMode,← expMode_zero t]
+
+theorem dirichlet_succ (n : ℕ) (t : ℝ) :
+    DirichletKernel (n+1) t = DirichletKernel n t+
+      ExpMode ((n : ℤ)+1) t+ExpMode (-(n : ℤ)-1) t := by
+  classical
+  have hset : Finset.Icc (-((n+1 : ℕ) : ℤ)) ((n+1 : ℕ) : ℤ) =
+      insert (-(n : ℤ)-1) (insert ((n : ℤ)+1)
+        (Finset.Icc (-(n : ℤ)) (n : ℤ))) := by
+    ext k
+    simp only [Finset.mem_Icc,Finset.mem_insert,Nat.cast_succ]
+    omega
+  unfold DirichletKernel
+  rw [hset,Finset.sum_insert (by simp [Finset.mem_Icc]; omega),
+    Finset.sum_insert (by simp [Finset.mem_Icc])]
+  unfold ExpMode
+  ring
+
+theorem dirichlet_positive_modes (n : ℕ) (t : ℝ) :
+    DirichletKernel n t = PositiveModes (n+1) t+star (PositiveModes (n+1) t)-1 := by
+  induction n with
+  | zero =>
+    rw [dirichlet_zero_index]
+    simp [PositiveModes,expMode_zero]
+  | succ n ih =>
+    rw [dirichlet_succ,ih]
+    have hP : PositiveModes (n+1+1) t =
+        PositiveModes (n+1) t+ExpMode ((n : ℤ)+1) t := by
+      unfold PositiveModes
+      rw [Finset.sum_range_succ,Nat.cast_succ]
+    rw [hP,map_add,expMode_conj]
+    congr 1 <;> ring
+
+theorem positiveModes_norm_square (n : ℕ) (t : ℝ) :
+    (‖PositiveModes (n+1) t‖^2 : ℝ) = (∑ j ∈ Finset.range (n+1),
+      DirichletKernel j t).re := by
+  have hC (m : ℕ) :
+      (∑ j ∈ Finset.range (m+1), DirichletKernel j t) =
+        PositiveModes (m+1) t*star (PositiveModes (m+1) t) := by
+    induction m with
+    | zero => simp [dirichlet_zero_index,PositiveModes,expMode_zero]
+    | succ m ih =>
+      rw [Finset.sum_range_succ,ih,dirichlet_positive_modes,
+        positiveModes_succ_shift (m+1) t]
+      let z := ExpMode 1 t
+      let Q := PositiveModes (m+1) t
+      have hz : z*star z=1 := by
+        rw [Complex.star_def,Complex.mul_conj']
+        simp [z,expMode_unit]
+      change Q*star Q+(1+z*Q+star (1+z*Q)-1) =
+        (1+z*Q)*star (1+z*Q)
+      simp only [map_add,map_mul,map_one]
+      calc
+        _ = 1+z*Q+star z*star Q+Q*star Q := by ring
+        _ = 1+z*Q+star z*star Q+(z*star z)*(Q*star Q) := by rw [hz,one_mul]
+        _ = _ := by ring
+  rw [hC,Complex.star_def,Complex.mul_conj',Complex.ofReal_re]
+  
+theorem fejer_square_identity (n : ℕ) (t : ℝ) :
+    FejerKernel n t = (FejerSquare n t : ℂ) := by
+  have hC (m : ℕ) :
+      (∑ j ∈ Finset.range (m+1), DirichletKernel j t) =
+        PositiveModes (m+1) t*star (PositiveModes (m+1) t) := by
+    induction m with
+    | zero => simp [dirichlet_zero_index,PositiveModes,expMode_zero]
+    | succ m ih =>
+      rw [Finset.sum_range_succ,ih,dirichlet_positive_modes,
+        positiveModes_succ_shift (m+1) t]
+      let z := ExpMode 1 t
+      let Q := PositiveModes (m+1) t
+      have hz : z*star z=1 := by
+        rw [Complex.star_def,Complex.mul_conj']
+        simp [z,expMode_unit]
+      change Q*star Q+(1+z*Q+star (1+z*Q)-1) =
+        (1+z*Q)*star (1+z*Q)
+      simp only [map_add,map_mul,map_one]
+      calc
+        _ = 1+z*Q+star z*star Q+Q*star Q := by ring
+        _ = 1+z*Q+star z*star Q+(z*star z)*(Q*star Q) := by rw [hz,one_mul]
+        _ = _ := by ring
+  unfold FejerKernel FejerSquare
+  rw [hC,Complex.star_def,Complex.mul_conj']
+  simp only [PositiveModes,ExpMode,Int.cast_natCast,Complex.ofReal_div,Complex.ofReal_pow,Nat.cast_add,Nat.cast_one]
+  ring
+
+theorem fejer_kernel_nonneg_real (n : ℕ) (t : ℝ) :
+    0 ≤ (FejerKernel n t).re ∧ (FejerKernel n t).im=0 := by
+  rw [fejer_square_identity,Complex.ofReal_re,Complex.ofReal_im]
+  exact ⟨p14_2_square_nonneg n t,rfl⟩
+
+theorem fejer_kernel_at_zero (n : ℕ) : FejerKernel n 0=(n+1 : ℂ) := by
+  rw [fejer_square_identity,p14_2_square_zero]
+  push_cast
+  rfl
+
+theorem positiveModes_geom (n : ℕ) (t : ℝ) :
+    PositiveModes n t*(1-ExpMode 1 t)=1-ExpMode (n : ℤ) t := by
+  simp_rw [PositiveModes,expMode_nat_pow]
+  exact geom_sum_mul_neg _ _
+
+theorem expMode_half_sine (t : ℝ) :
+    1-ExpMode 1 t =
+      -2*Complex.I*Complex.exp ((t/2 : ℝ)*Complex.I)*(Real.sin (t/2) : ℂ) := by
+  have h1 : Complex.exp ((t/2 : ℝ)*Complex.I)*
+      Complex.exp ((t/2 : ℝ)*Complex.I)=ExpMode 1 t := by
+    rw [← Complex.exp_add]
+    unfold ExpMode
+    push_cast
+    congr 1
+    ring
+  have h2 : Complex.exp ((t/2 : ℝ)*Complex.I)*
+      Complex.exp (-(t/2 : ℝ)*Complex.I)=1 := by
+    rw [← Complex.exp_add]
+    rw [show ((t/2 : ℝ) : ℂ)*Complex.I+(-(t/2 : ℝ) : ℂ)*Complex.I=0 by push_cast; ring,Complex.exp_zero]
+  have hs : Complex.exp (-(t/2 : ℝ)*Complex.I)-
+      Complex.exp ((t/2 : ℝ)*Complex.I) =
+        -2*Complex.I*(Real.sin (t/2) : ℂ) := by
+    rw [Complex.exp_mul_I,Complex.exp_mul_I,Complex.cos_neg,Complex.sin_neg]
+    rw [← Complex.ofReal_sin]
+    ring
+  calc
+    1-ExpMode 1 t =
+      Complex.exp ((t/2 : ℝ)*Complex.I)*
+        (Complex.exp (-(t/2 : ℝ)*Complex.I)-
+          Complex.exp ((t/2 : ℝ)*Complex.I)) := by rw [mul_sub,h1,h2]
+    _ = _ := by rw [hs]; ring
+
+theorem expMode_sub_one_norm (t : ℝ) :
+    ‖1-ExpMode 1 t‖ = 2*|Real.sin (t/2)| := by
+  rw [expMode_half_sine,norm_mul,norm_mul,norm_mul,Complex.norm_I,
+    Complex.norm_exp_ofReal_mul_I,Complex.norm_real,Real.norm_eq_abs]
+  norm_num
+
+theorem fejer_sine_ratio (n : ℕ) (t : ℝ) (ht : Real.sin (t/2) ≠ 0) :
+    FejerSquare n t =
+      Real.sin (((n+1 : ℕ) : ℝ)*t/2)^2 / ((n+1 : ℝ)*Real.sin (t/2)^2) := by
+  have hgeom := congrArg norm (positiveModes_geom (n+1) t)
+  rw [norm_mul,expMode_sub_one_norm] at hgeom
+  have he : ExpMode ((n+1 : ℕ) : ℤ) t =
+      ExpMode 1 (((n+1 : ℕ) : ℝ)*t) := by
+    unfold ExpMode
+    push_cast
+    congr 1
+    ring
+  rw [he,expMode_sub_one_norm] at hgeom
+  have hden : 0 < |Real.sin (t/2)| := abs_pos.mpr ht
+  have hQ : ‖PositiveModes (n+1) t‖ =
+      |Real.sin (((n+1 : ℕ) : ℝ)*t/2)|/|Real.sin (t/2)| := by
+    apply (eq_div_iff hden.ne').2
+    linarith
+  unfold FejerSquare
+  change ‖PositiveModes (n+1) t‖^2/(n+1 : ℝ) = _
+  rw [hQ,div_pow,sq_abs,sq_abs]
+  field_simp
+  ring
+
+-- Off the origin, the Fejer mass is bounded by the inverse of N+1.
+theorem fejer_localization_bound (n : ℕ) (δ t : ℝ)
+    (hδ : 0<δ) (hδπ : δ<Real.pi) (htδ : δ≤|t|) (htπ : |t|≤Real.pi) :
+    FejerSquare n t ≤ ((n+1 : ℝ)*Real.sin (δ/2)^2)⁻¹ := by
+  have hsδ : 0 < Real.sin (δ/2) :=
+    Real.sin_pos_of_pos_of_lt_pi (by linarith) (by linarith)
+  have hs : Real.sin (δ/2) ≤ Real.sin (|t|/2) :=
+    Real.strictMonoOn_sin.monotoneOn
+      ⟨by linarith [Real.pi_pos],by linarith⟩
+      ⟨by linarith [abs_nonneg t,Real.pi_pos],by linarith⟩ (by linarith)
+  have habs : |Real.sin (t/2)| = Real.sin (|t|/2) := by
+    by_cases h : 0≤t
+    · rw [abs_of_nonneg h,abs_of_nonneg]
+      exact le_trans hsδ.le hs
+    · rw [abs_of_neg (lt_of_not_ge h),show -t/2=-(t/2) by ring,Real.sin_neg]
+      have hneg : Real.sin (t/2)≤0 := by
+        have hs' := hs
+        rw [abs_of_neg (lt_of_not_ge h),show -t/2=-(t/2) by ring,Real.sin_neg] at hs'
+        linarith
+      exact abs_of_nonpos hneg
+  have ht : Real.sin (t/2) ≠ 0 := by
+    intro hh
+    rw [hh,abs_zero] at habs
+    linarith
+  rw [fejer_sine_ratio n t ht]
+  have hn : 0<(n+1 : ℝ) := by positivity
+  have hsq : Real.sin (δ/2)^2 ≤ Real.sin (t/2)^2 := by
+    rw [← sq_abs (Real.sin (t/2)),habs]
+    nlinarith [mul_nonneg hsδ.le (sub_nonneg.mpr hs),sq_nonneg (Real.sin (|t|/2)-Real.sin (δ/2))]
+  have hden : 0<(n+1 : ℝ)*Real.sin (t/2)^2 := by positivity
+  have hnum : Real.sin (((n+1 : ℕ) : ℝ)*t/2)^2≤1 := by
+    nlinarith [Real.sin_sq_add_cos_sq (((n+1 : ℕ) : ℝ)*t/2)]
+  calc
+    _ ≤ 1/((n+1 : ℝ)*Real.sin (t/2)^2) :=
+      div_le_div_of_nonneg_right hnum hden.le
+    _ ≤ ((n+1 : ℝ)*Real.sin (δ/2)^2)⁻¹ := by
+      rw [← one_div]
+      exact one_div_le_one_div_of_le (by positivity) (mul_le_mul_of_nonneg_left hsq hn.le)
+
 -- Axiom audit of every declaration in this development file.
 #print axioms d1_1
 #print axioms p1_2
@@ -4197,5 +4443,25 @@ theorem c15_6_smul_D (f : ℝ → ℂ) (hf : CDIntegrable (-Real.pi) Real.pi f) 
 #print axioms c15_6_norm_D
 #print axioms c15_6_add_D
 #print axioms c15_6_smul_D
+#print axioms ExpMode
+#print axioms PositiveModes
+#print axioms expMode_zero
+#print axioms expMode_add
+#print axioms expMode_conj
+#print axioms expMode_unit
+#print axioms expMode_nat_pow
+#print axioms positiveModes_succ_shift
+#print axioms dirichlet_zero_index
+#print axioms dirichlet_succ
+#print axioms dirichlet_positive_modes
+#print axioms positiveModes_norm_square
+#print axioms fejer_square_identity
+#print axioms fejer_kernel_nonneg_real
+#print axioms fejer_kernel_at_zero
+#print axioms positiveModes_geom
+#print axioms expMode_half_sine
+#print axioms expMode_sub_one_norm
+#print axioms fejer_sine_ratio
+#print axioms fejer_localization_bound
 end
 end Tokuron.ANA1
