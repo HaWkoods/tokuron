@@ -5,11 +5,11 @@
   "ledger_blob": "b99fdfa03d5fa1622778bce0e6a91ff914056049",
   "pdf_blob": "6094d4758c764f432dc96075d20eebe3ba3db0c6",
   "lean_path": "verification/ANA1.lean",
-  "lean_blob": "4161ae6ca8af369160a623f37f1b64aae19d7ced",
-  "lean_commit": "60fb73126ddbcc54e27fed51bec8a0091b988419",
+  "lean_blob": "c37d1a924b413c8f99883960dcbd6eaf75f794ce",
+  "lean_commit": "76bd39b075ae65fecceeda25fddf8713ebc5d984",
   "counts": {
-    "full_candidate": 64,
-    "partial_candidate": 25
+    "full_candidate": 66,
+    "partial_candidate": 23
   },
   "targets": [
     {
@@ -326,10 +326,12 @@
     {
       "id": "ANA1-P-5.3",
       "title": "複素積分の評価",
-      "status": "partial_candidate",
+      "status": "full_candidate",
       "declarations": [
         "p5_3_bochner_bound",
-        "p5_3_complex_uniform"
+        "p5_3_complex_uniform",
+        "cdintegrable_norm",
+        "p5_3_darboux_norm"
       ],
       "execution": "not_run"
     },
@@ -375,11 +377,15 @@
     {
       "id": "ANA1-C-6.3",
       "title": "項別積分と項別微分",
-      "status": "partial_candidate",
+      "status": "full_candidate",
       "declarations": [
         "c6_3_bochner_majorant",
         "c6_3_ordered_derivative",
-        "c6_3_darboux_partial_sum_limit"
+        "c6_3_darboux_partial_sum_limit",
+        "cdintegral_partial_sum",
+        "c6_3_darboux_integral",
+        "dintegral_partial_sum",
+        "c6_3_real_darboux_integral"
       ],
       "execution": "not_run"
     },
@@ -941,7 +947,7 @@
       "execution": "not_run"
     }
   ],
-  "theorem_audits": 190,
+  "theorem_audits": 208,
   "notes": [
     "full_candidate は全主張に対応する候補であり、型検査・意味照合未完。exact? は実行前の探索戦術。",
     "partial_candidate の補助結果は対象の完成に数えない。Riemann・Bochner積分の同一性は未証明。",
@@ -956,9 +962,10 @@
     "第1・3・4・10回の補完：有限次元ノルムの同値性の収束・Cauchy性・開集合、c0の零収束と完備性、ℓ1/ℓ∞の所属条件・ノルム、ℓ2の内積と有限台列稠密性、Ascoliの一様収束部分列、複素微分の実線形同値・内積の拡大を追加。CRの座標偏微分との対応は未完。全て型検査前の候補。",
     "有界関数のCauchy積をlp∞のBanach代数により形式化、項別微分を順序付き部分和から証明する候補、複素多項式近似を実部・虚部の近似から構成。項別積分の有限線形性は未完。",
     "Darboux上和・下和に対応する半開区間の階段関数を構成し、その積分を上和・下和に一致させる。可積分な実関数を可測な可算上限・下限で挟み、a.e.一致を積分の等式から導く片方向橋渡し候補を追加。複素数値は成分に適用。Riemann可積分性の逆方向は主張せず、実行・型検査未実施。",
-    "分割点有限集合の順序埋込から共通細分を作り、各細分区間が元の区間に含まれること、上和・下和の単調性、上下和差による可積分判定を追加。実行未確認。"
+    "分割点有限集合の順序埋込から共通細分を作り、各細分区間が元の区間に含まれること、上和・下和の単調性、上下和差による可積分判定を追加。実行未確認。",
+    "上下和差判定と共通細分によって、実可積分関数の加法、複素可積分関数の加法と絶対値の可積分性を直接記述。積分値の加法性と複素積分の評価は先行の片方向橋渡しを経由。実・複素級数の項別積分を順序付き部分和の極限として追加。P-5.3/C-6.3を全主張候補へ更新（型検査・意味照合未完）。"
   ],
-  "declaration_audits": 241,
+  "declaration_audits": 260,
   "auxiliary_developments": [
     {
       "name": "Darboux_to_interval_integral",
@@ -995,6 +1002,31 @@
         "dsum_lower_le_upper",
         "dintegral_lower_le_upper",
         "dgap_criterion"
+      ]
+    },
+    {
+      "name": "Darboux_oscillation_and_linearity",
+      "status": "unexecuted_candidate",
+      "declarations": [
+        "DOsc",
+        "dlocal_diff_le_osc",
+        "dosc_le_of_pair_bound",
+        "dsum_gap_eq_osc",
+        "dintegrable_of_pairwise_bound",
+        "dintegrable_const",
+        "dintegrable_add",
+        "cdintegrable_add",
+        "cdintegral_add",
+        "cdintegrable_zero",
+        "cdintegral_zero",
+        "cdintegrable_norm",
+        "p5_3_darboux_norm",
+        "cdintegral_partial_sum",
+        "c6_3_darboux_integral",
+        "dintegral_add",
+        "dintegral_real_zero",
+        "dintegral_partial_sum",
+        "c6_3_real_darboux_integral"
       ]
     }
   ]
