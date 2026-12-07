@@ -20,6 +20,7 @@ jobs:
         run: |
           set -euo pipefail
           bash scripts/build-pdf.sh CUR
+          (cd lectures/CUR && platex -kanji=utf8 -interaction=nonstopmode -halt-on-error main.tex)
           if kpsewhich ptex-haranoaji.map && kpsewhich HaranoAjiMincho-Regular.otf; then
             (cd lectures/CUR && dvipdfmx -f ptex-haranoaji.map -o ../../build/CUR.pdf main.dvi)
           elif kpsewhich ptex-ipa.map && kpsewhich ipam.ttf; then
