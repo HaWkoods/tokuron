@@ -2914,8 +2914,8 @@ def uniformPartition (a b : ℝ) (hab : a < b) (m : ℕ) (hm : 0 < m) :
 theorem partition_point_mem {a b : ℝ} (P : Partition a b) (i : Fin (P.m+1)) :
     P.t i ∈ Icc a b := by
   constructor
-  · exact P.first ▸ P.mono.monotone (Fin.zero_le i)
-  · exact P.last ▸ P.mono.monotone (Fin.le_last i)
+  · exact P.first.ge.trans (P.mono.monotone (Fin.zero_le i))
+  · exact (P.mono.monotone (Fin.le_last i)).trans P.last.le
 
 theorem uniformPartition_mesh (a b : ℝ) (hab : a < b) (m : ℕ) (hm : 0 < m)
     (i : Fin m) :
@@ -3043,9 +3043,8 @@ theorem taylor_three_curve {n : ℕ} (α : ℝ → V n) (s : ℝ)
   have he (x : ℝ) : taylorWithinEval α 3 univ s x =
       α s + (x-s) • deriv α s + ((x-s)^2/2) • deriv (deriv α) s +
         ((x-s)^3/6) • deriv (deriv (deriv α)) s := by
-    rw [show (3:ℕ)=2+1 by rfl,taylorWithinEval_succ,
-      show (2:ℕ)=1+1 by rfl,taylorWithinEval_succ,
-      show (1:ℕ)=0+1 by rfl,taylorWithinEval_succ,taylor_within_zero_eval]
+    rw [taylorWithinEval_succ α 2,taylorWithinEval_succ α 1,
+      taylorWithinEval_succ α 0,taylor_within_zero_eval]
     simp only [iteratedDerivWithin_univ,iteratedDeriv_succ,iteratedDeriv_one]
     funext i
     norm_num [Nat.factorial]
@@ -3063,9 +3062,10 @@ theorem frenet_third_derivative (α T N B : ℝ → V3) (κ τ : ℝ → ℝ)
       (-(κ s)^2) • T s + deriv κ s • N s + (κ s*τ s) • B s := by
   rw [hT,hTN]
   have h := (hκ.hasDerivAt.smul hN).deriv
+  change deriv (fun x => κ x • N x) s = _ at h
   rw [h]
   funext i
-  change deriv κ s * N s i + κ s * (-κ s*T s i+τ s*B s i) =
+  change κ s * (-κ s*T s i+τ s*B s i) + deriv κ s * N s i =
     -(κ s)^2*T s i+deriv κ s*N s i+(κ s*τ s)*B s i
   ring
 
@@ -3080,7 +3080,8 @@ theorem p4_5_frenet_taylor (α T N B : ℝ → V3) (κ τ : ℝ → ℝ)
       =o[𝓝 s] (fun x => (x-s)^3) := by
   have h := taylor_three_curve α s hα
   have h2 : deriv (deriv α) s = κ s • N s := by rw [hT,hTN]
-  simpa only [frenet_third_derivative α T N B κ τ s hT hTN hκ hN,h2,hT] using h
+  rw [frenet_third_derivative α T N B κ τ s hT hTN hκ hN,h2,hT] at h
+  exact h
 
 open Asymptotics in
 theorem taylor_two_scalar (f : ℝ → ℝ) (s : ℝ) (hf : ContDiff ℝ 2 f) :
@@ -3089,8 +3090,7 @@ theorem taylor_two_scalar (f : ℝ → ℝ) (s : ℝ) (hf : ContDiff ℝ 2 f) :
   have h := taylor_isLittleO_univ (x₀ := s) hf
   have he (x : ℝ) : taylorWithinEval f 2 univ s x =
       f s+(x-s)*deriv f s+((x-s)^2/2)*deriv (deriv f) s := by
-    rw [show (2:ℕ)=1+1 by rfl,taylorWithinEval_succ,
-      show (1:ℕ)=0+1 by rfl,taylorWithinEval_succ,taylor_within_zero_eval]
+    rw [taylorWithinEval_succ f 1,taylorWithinEval_succ f 0,taylor_within_zero_eval]
     simp only [iteratedDerivWithin_univ,iteratedDeriv_succ,iteratedDeriv_one,smul_eq_mul]
     norm_num [Nat.factorial]
     <;> ring
@@ -3148,7 +3148,7 @@ theorem dot_mulVec_orthogonal (Q : Matrix (Fin 3) (Fin 3) ℝ)
     dot (Q.mulVec u) (Q.mulVec v)=dot u v := by
   change dotProduct (Q.mulVec u) (Q.mulVec v)=dotProduct u v
   rw [← Matrix.vecMul_transpose,Matrix.dotProduct_mulVec,Matrix.vecMul_vecMul]
-  rw [← Matrix.transpose_mul, hQ]
+  rw [hQ]
   simp
 
 theorem enorm_mulVec_orthogonal (Q : Matrix (Fin 3) (Fin 3) ℝ)
@@ -3200,7 +3200,9 @@ def similarityLinear (Q : Matrix (Fin 3) (Fin 3) ℝ) (a : ℝ) : V3 →L[ℝ] V
   LinearMap.toContinuousLinearMap
     { toFun := fun v => a • Q.mulVec v
       map_add' := by intro u v; simp [Matrix.mulVec_add,smul_add]
-      map_smul' := by intro c v; simp [Matrix.mulVec_smul,smul_comm] }
+      map_smul' := by
+        intro c v
+        rw [Matrix.mulVec_smul,smul_smul,smul_smul,mul_comm a c] }
 
 theorem similarity_derivative (Q : Matrix (Fin 3) (Fin 3) ℝ) (a : ℝ)
     (b : V3) (γ : ℝ → V3) (t : ℝ) (hγ : DifferentiableAt ℝ γ t) :
