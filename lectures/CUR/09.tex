@@ -19,5 +19,28 @@
  2\pi r^2\int_\varepsilon^{\pi-\varepsilon}\sin\theta\,d\theta=4\pi r^2\cos\varepsilon.
 \]
 上下の極冠は第6回のグラフ表示を用いると，半径 $r\sin\varepsilon$ の円板上のグラフとなる．面積密度は $r/\sqrt{r^2-u^2-v^2}\le1/\cos\varepsilon$ だから各極冠の面積は $\pi r^2\sin^2\varepsilon/\cos\varepsilon$ 以下である．帯と極冠の境界の円は座標でJordan零集合である（滑らかな曲線のコンパクトな像は，短いパラメータ区間ごとに一辺 $O(1/N)$ の正方形で覆えば全面積が $O(1/N)$ となる）．従って加法性と $\varepsilon\to0$ により球面全体の面積は $4\pi r^2$ である．
-\statement{問}{} トーラスの面積が $4\pi^2Rr$ であることを示せ．
+\statement{例題}{（トーラスの面積）} 第7回の座標でトーラスの面積を求める．
+\solutionhead $G=\operatorname{diag}((R+r\cos v)^2,r^2)$ であり，$R-r>0$ だから
+\[
+ \sqrt{\det G}=r(R+r\cos v).
+\]
+$[0,2\pi]^2$ を各角度方向に二分し，四つの閉矩形に分ける．それぞれは角度を局所的に一意に選べる開矩形に含まれる．継ぎ目は滑らかな曲線の有限和で Jordan 零集合となる．従って第9回の面積の加法性によって
+\[
+ \begin{aligned}
+ A(S)&=\int_0^{2\pi}\int_0^{2\pi}r(R+r\cos v)\,du\,dv\\
+ &=2\pi r[ Rv+r\sin v]_0^{2\pi}=4\pi^2Rr .
+ \end{aligned}
+\]
+これは母線の円周 $2\pi r$ と中心の回転軌道の長さ $2\pi R$ の積に等しい．
+\statement{例題}{（回転放物面の面積）} $0\le u\le a$ とし $X=(u\cos v,u\sin v,u^2)$ とおく．頂点ではこの極座標は正則でないが，曲面自体は $z=x^2+y^2$ のグラフである．
+\solutionhead $u>0$ の領域では $E=1+4u^2,F=0,H=u^2$ だから
+\[
+ A=2\pi\int_0^a u\sqrt{1+4u^2}\,du
+ =\frac{\pi}{6}\big((1+4a^2)^{3/2}-1\big).
+\]
+下端を $\varepsilon>0$ とする帯でまず公式を適用し，残った頂点付近は平面グラフとして扱う．その面積は $\pi\varepsilon^2\sqrt{1+4\varepsilon^2}$ 以下であり，$\varepsilon\to0$ で零になる．
+\statement{系}{（等長写像と面積）} 局所等長写像は，定義された面積を保存する．
+\proofhead 定義域の座標 $X$ を像へ移して $f\circ X$ を像の座標とすれば計量行列は一致する．従って面積密度および積分は一致する．有限個の部分の面積は加法性による．\proofend
+\statement{例題}{（緯線の長さと面積）} 半径 $r$ の球面で余緯度 $\theta$ の緯線の長さは $2\pi r\sin\theta$ である．また二つの余緯度 $\theta_1,\theta_2$ の間の帯の面積は $2\pi r^2(\cos\theta_1-\cos\theta_2)$ となる．前者は一次元の長さ公式，後者は二次元の面積公式から得られる．
+\statement{問}{} トーラスの外側（$\cos v\ge0$）と内側（$\cos v\le0$）の面積をそれぞれ求めよ．
 \statement{問}{} グラフ $z=h(x,y)$ の面積が平面への射影の面積以上であることを示し，矩形領域における等号条件を求めよ．

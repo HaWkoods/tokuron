@@ -10,5 +10,25 @@
 \statement{命題}{（平面性の判定）} $\kappa>0$ の連結区間において $\tau=0$ であることと，曲線がある平面に含まれることは同値である．
 \proofhead $\tau=0$ なら $B'=0$ なので $B=B_0$．$\langle\alpha,B_0\rangle'=0$ より平面に含まれる．逆に曲線が平面に含まれれば $T,N$ はその平面に平行であり，連続な単位法線 $B$ は一定である．\proofend
 \statement{例題}{（円螺旋）} $\gamma(t)=(a\cos t,a\sin t,bt)$，$a>0$ では $\kappa=a/(a^2+b^2)$，$\tau=b/(a^2+b^2)$．$b=0$ のときのみ平面曲線となる．
+\statement{命題}{（接触平面と三次近似）} $\kappa(s_0)>0$ とする．$p=\alpha(s_0)$ における接触平面とは $p+\operatorname{span}(T,N)$ をいう．Frenet標構を $s_0$ で評価すれば
+\[
+ \alpha(s_0+h)=p+hT+\frac{h^2}2\kappa N
+ +\frac{h^3}6(-\kappa^2T+\kappa'N+\kappa\tau B)+o(h^3).
+\]
+\proofhead $\alpha'=T$，$\alpha''=\kappa N$．直交性を微分して $\langle N',T\rangle=-\kappa$，$\langle N',N\rangle=0$，$\langle N',B\rangle=\tau$ を得る．従って $\alpha'''=\kappa'N+\kappa(-\kappa T+\tau B)$ である．各成分に微分積分学 I「Taylorの定理」を適用すればよい．\proofend
+特に接触平面からの符号付き距離は $\kappa\tau h^3/6+o(h^3)$ である．$\tau\ne0$ なら曲線は三次の項で平面の両側へ離れる．曲率は二次の曲がり，捩率は曲がる平面の回転として区別される．
+\statement{例題}{（円螺旋の標構の計算）} $a>0,c=\sqrt{a^2+b^2}$ とし，$t=s/c$ とおく．
+\solutionhead 第2回の単位速度表示を微分すると
+\[
+ T=c^{-1}(-a\sin t,a\cos t,b),\qquad
+ N=(-\cos t,-\sin t,0),
+\]
+\[
+ B=c^{-1}(b\sin t,-b\cos t,a).
+\]
+$T'=(a/c^2)N$，$B'=-(b/c^2)N$ なので $\kappa=a/c^2,\tau=b/c^2$ である．$T$ と $z$ 軸との角の余弦は $b/c$ で一定であり，$B$ の $z$ 成分は $a/c$ である．軸方向は $bT+aB=(0,0,c)$ となる．
+\statement{命題}{（曲率と捩率のパラメータ不変性）} 正則な再パラメータ化は曲率を保存し，捩率が定義される点では捩率も保存する．
+\proofhead $\widetilde\gamma'\times\widetilde\gamma''=(\phi')^3(\gamma'\times\gamma'')\circ\phi$ であるから曲率の分子・分母はともに $|\phi'|^3$ 倍される．三階微分は $(\gamma'''\circ\phi)(\phi')^3+3(\gamma''\circ\phi)\phi'\phi''+(\gamma'\circ\phi)\phi'''$．行列式の交代性により分子は $(\phi')^6$ 倍され，外積のノルムの二乗も同じ倍率である．よって捩率は向きを反転しても保存される．\proofend
+\statement{例} $\gamma(t)=(t,t^3,0)$ は正則だが原点で曲率は零となる．原点を除けば捩率は零であるものの，原点では $N,B$ を公式通りに定義できない．空間曲線の基本定理で $\kappa>0$ を課す理由の一つである．
 \statement{問}{} 外積の上記ノルム公式を成分計算で証明せよ．
 \statement{問}{} $\gamma(t)=(t,t^2,t^3)$ の曲率と捩率を求めよ．

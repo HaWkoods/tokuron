@@ -16,5 +16,27 @@
 \statement{定理}{（弧長パラメータ）} 正則曲線には単位速度の再パラメータ化が存在し，向きを保つ単位速度パラメータは定数の加算を除いて一意である．
 \proofhead $s(t)=\int_{t_0}^t|\gamma'(u)|\,du$ とおくと $s'>0$ である．従って $s$ は単射であり局所逆写像は貼り合わさって滑らかな逆写像 $t(s)$ を与える．$\alpha(s)=\gamma(t(s))$ とすれば $|\alpha'|=|\gamma'|/s'=1$．二つの単位速度表示を結ぶ向きを保つ変換 $\phi$ は $|\phi'|=1$ かつ $\phi'>0$ を満たすので $\phi'=1$ である．\proofend
 \statement{例題}{（螺旋）} $\gamma(t)=(a\cos t,a\sin t,bt)$，$a>0$ とする．速度の長さは $c=\sqrt{a^2+b^2}$ であり，$s=ct$ とすれば単位速度表示は $(a\cos(s/c),a\sin(s/c),bs/c)$ となる．
+\statement{命題}{（長さの加法性）} $a<c<b$ とすると $C^1$ 級曲線について $L(\gamma|_{[a,b]})=L(\gamma|_{[a,c]})+L(\gamma|_{[c,b]})$ が成り立つ．また正則でなくても長さ公式は成立する．
+\proofhead 長さ公式と Riemann 積分の区間加法性による．分割和から直接示すには，分割に $c$ を追加すると三角不等式により和が減らないことを利用する．追加後の和は左右の和に分解されるので上からの評価が得られる．逆に左右で上限に任意に近い分割をとって併合すれば逆不等式を得る．\proofend
+\statement{例題}{（放物線の弧長）} $\gamma(t)=(t,t^2)$ の $0\le t\le a$（$a>0$）における長さを求める．
+\solutionhead 長さ公式から $L=\int_0^a\sqrt{1+4t^2}\,dt$ である．$x=2t$ と置換し，さらに $x=\sinh u$ とおくと
+\[
+ L=\frac12\int_0^{\operatorname{arsinh}(2a)}\cosh^2u\,du
+ =\frac14[u+\sinh u\cosh u]_0^{\operatorname{arsinh}(2a)}
+\]
+を得る．ここで $\sinh u=(e^u-e^{-u})/2$，$\cosh u=(e^u+e^{-u})/2$，$\operatorname{arsinh}x=\log(x+\sqrt{1+x^2})$ である．従って
+\[
+ L=\frac a2\sqrt{1+4a^2}
+   +\frac14\log(2a+\sqrt{1+4a^2}).
+\]
+この例では元のパラメータ $t$ は水平座標であり，等しい時間間隔で等しい長さを進むわけではない．
+\statement{命題}{（弦と弧の比較）} $C^1$ 級曲線では $|\gamma(b)-\gamma(a)|\le L(\gamma)$．正則曲線で両者が等しくなるのは，ある単位ベクトル $e$ と正の関数 $v$ により $\gamma'=ve$ と書ける場合に限る．
+\proofhead 不等式は一つの区間からなる分割をとればよい．等号が成立するとき，正則性より長さは正なので $e=(\gamma(b)-\gamma(a))/|\gamma(b)-\gamma(a)|$ とおける．基本定理より
+\[
+ 0=L-|\gamma(b)-\gamma(a)|=
+ \int_a^b (|\gamma'(t)|-\langle e,\gamma'(t)\rangle)\,dt.
+\]
+被積分関数は Cauchy--Schwarz の不等式（線形代数学 I 定理12.3）により非負で連続である．積分が零なので恒等的に零となり，等号条件より $\gamma'=|\gamma'|e$．逆は積分すればよい．\proofend
+\statement{例} 単位円を一周する曲線は端点が一致するが長さは $2\pi$ である．長さは端点間距離でなく，曲線に沿って実際に進む距離である．
 \statement{問}{} 曲線の長さが向きを反転する再パラメータ化でも不変であることを，分割による定義と積分公式の両方から示せ．
 \statement{問}{} $\gamma(t)=(t,t^2)$，$0\le t\le1$ の長さを求めよ．

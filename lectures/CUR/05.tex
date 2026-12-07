@@ -19,5 +19,23 @@
 \]
 を初期値 $F_0\in SO(3)$ で解く（$SO(3)$ は行列式1の直交行列の集合を表すだけであり，群論を仮定しない）．$(FF^t)'=F(A+A^t)F^t=0$ より $FF^t=I$．行列式は連続で初期値1なので常に1．$\alpha(s)=p+\int_{s_0}^{s}T(u)\,du$ とおく．$|T|=1$，$T\prime=\kappa N$ と $B\prime=-\tau N$ から，$\alpha$ は所定の曲率と捩率をもつ．初期標構・初期点を剛体運動で一致させれば線形系の一意性により二曲線は一致する．\proofend
 \statement{例}{} $\kappa,\tau$ が定数なら $\tau T+\kappa B$ は一定ベクトルである．従って接線と一定方向との角度は一定である．
+\statement{命題}{（行列関数の空間の完備性）} コンパクト区間 $J$ 上の連続な実 $m\times n$ 行列関数全体は，上限 Frobenius ノルムによる距離について完備である．
+\proofhead $|C|_F^2=\sum_{i,j}c_{ij}^2$ と定める．線形代数学 I の Cauchy--Schwarz の不等式により
+\[
+ |CD|_F^2=\sum_{i,j}\left|\sum_k c_{ik}d_{kj}\right|^2
+ \le \sum_{i,j}\left(\sum_k c_{ik}^2\right)
+                 \left(\sum_k d_{kj}^2\right)=|C|_F^2|D|_F^2.
+\]
+上限距離で Cauchy となる列 $Y_j$ をとる．各 $s$ について $Y_j(s)$ は Euclid 空間の Cauchy 列なので微分積分学 II 定理5.2 により極限 $Y(s)$ を持つ．任意の $\varepsilon>0$ について十分大きい $j,k$ で全点にわたり $|Y_j(s)-Y_k(s)|_F\le\varepsilon$．$k\to\infty$ とすれば $\sup_s|Y_j(s)-Y(s)|_F\le\varepsilon$ である．
+$s_0\in J$ に対し，この上限が $\varepsilon/3$ 未満となる $j$ を固定する．$Y_j$ の連続性により $s$ が $s_0$ に十分近ければ $|Y_j(s)-Y_j(s_0)|_F<\varepsilon/3$．三角不等式から $|Y(s)-Y(s_0)|_F<\varepsilon$ が従う．従って極限も連続であり，完備性が示された．\proofend
+この証明は一般の関数解析を前提としない．第5回の線形系ではこの距離を用いて縮小写像原理を適用できる．
+\statement{例題}{（定曲率・定捩率の復元）} $k>0$，$q\in\mathbb R$ が一定とする．曲率 $k$，捩率 $q$ の単位速度曲線を具体的に構成する．
+\solutionhead $d=\sqrt{k^2+q^2}$，$a=k/d^2$，$b=q/d^2$ とおく．$a^2+b^2=d^{-2}$ であるから，第4回の計算により
+\[
+ \alpha(s)=(a\cos(ds),a\sin(ds),bds)
+\]
+は単位速度で，$\kappa=k,\tau=q$ を満たす．基本定理より任意の同じ曲率・捩率を持つ曲線はこれと向きを保つ剛体運動で一致する．また $q=0$ の場合は半径 $1/k$ の円である．
+\statement{命題}{（曲線の合同判定における初期条件）} 同一区間の単位速度空間曲線 $\alpha,\beta$ が正曲率を持ち，曲率と捩率が一致するならば，一つの行列 $Q$（$Q^tQ=I,\det Q=1$）と一つの定数ベクトル $a$ により $\beta=Q\alpha+a$ と書ける．
+\proofhead 共通の $s_0$ で両標構を $F_\alpha,F_\beta$ とすると $Q=F_\beta(s_0)F_\alpha(s_0)^t$ は向きを保つ直交行列である．$QF_\alpha$ と $F_\beta$ は同じ方程式と初期値を持つので一致する．第一列を比較して $\beta'=Q\alpha'$．積分すると $\beta=Q\alpha+\beta(s_0)-Q\alpha(s_0)$ である．\proofend
 \statement{問}{} $\kappa$ と $\tau$ が定数で $\kappa>0$ なら曲線は円螺旋と合同であることを前回の例と基本定理から示せ．
 \statement{問}{} 向きを反転するEuclid等長変換による曲率・捩率の変化を調べよ．

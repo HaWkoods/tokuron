@@ -13,5 +13,28 @@
 従って曲線の加速度の法線成分は曲線の選び方ではなく単位接方向のみによる．
 \proofhead $\langle\gamma',n(\gamma)\rangle=0$ を微分すると $\langle\gamma'',n\rangle=-\langle\gamma',dn(\gamma')\rangle$．定義を代入する．\proofend
 \statement{例題}{（法断面）} 単位接ベクトル $\xi$ と $n(p)$ が張る平面を $p$ を通るように取る．この平面と曲面との交線は $p$ の近傍で正則曲線となる．実際，$\xi$ に直交する接単位ベクトル $w$ を選び，$g(q)=\langle X(q)-p,w\rangle$ とおけば $Dg\ne0$ なので陰関数定理が適用できる．交線を単位速度化すると加速度は $\xi$ に直交し，かつ断面の平面内にあるので $n(p)$ に平行である．断面平面に順序付き基底 $(\xi,n(p))$ が与える向きを入れ，初期接線を $\xi$ とすると，その点の符号付き曲率は $II(\xi,\xi)$ である．
+\statement{命題}{（Meusnierの定理）} 単位速度の曲面上の曲線について，その点で曲率 $\kappa>0$ とし主法線を $N$ とする．曲面の法線との角を $\theta$ とすれば
+\[
+ II(T,T)=\kappa\cos\theta.
+\]
+\proofhead 第4回より $\gamma''=\kappa N$ である．前述の法曲率公式によって $II(T,T)=\langle\gamma'',n\rangle=\kappa\langle N,n\rangle$．これが求める式である．\proofend
+同じ接方向を持つ曲線の曲率は一般には一致しないが，曲率ベクトルの法線成分は一定となる．法断面は加速度の接成分が消えるような曲線を与える．
+\statement{定義}{（測地曲率）} 向き付けを局所的に固定した曲面上の単位速度曲線について，$J_pT=n(p)\times T$ とし，$k_g=\langle\gamma'',J_pT\rangle$ を符号付き測地曲率とする．$k_n=II(T,T)$ を法曲率とする．
+\statement{命題}{（曲率の分解）} $\gamma''=k_g(n\times T)+k_n n$ であり，$\kappa^2=k_g^2+k_n^2$ が成り立つ．
+\proofhead $|T|=1$ なので $\gamma''\perp T$．$n\times T,n$ は $T^\perp$ の正規直交基底であるため分解が成立する．ノルムの二乗を取って後式を得る．法線を反転すれば両符号付き曲率の符号が変わるが，二乗和は変わらない．\proofend
+\statement{例題}{（球面の緯線の二つの曲率）} $0<\theta<\pi$ とし $\gamma(s)=r(\sin\theta\cos t,\sin\theta\sin t,\cos\theta)$，$t=s/(r\sin\theta)$ とする．
+\solutionhead $T=(-\sin t,\cos t,0)$，$\gamma''=-(\cos t,\sin t,0)/(r\sin\theta)$．外向き法線は $n=\gamma/r$ であり，
+\[
+ k_n=-1/r,\qquad
+ n\times T=(-\cos\theta\cos t,-\cos\theta\sin t,\sin\theta),
+ \qquad k_g=\frac{\cot\theta}{r}.
+\]
+従って $\kappa^2=1/(r^2\sin^2\theta)$ となる．緯線の曲率は緯度に依存するが法曲率は一定であり，赤道でのみ測地曲率が零になる．
+\statement{例題}{（グラフの第二基本形式）} $h(u,v)$ のグラフで上向き法線を選ぶ．$X_{ij}$ の水平成分は零なので
+\[
+ B=\frac1{\sqrt{1+|\nabla h|^2}}
+    \begin{pmatrix}h_{uu}&h_{uv}\\h_{uv}&h_{vv}\end{pmatrix}.
+\]
+特に水平接平面を持つ点では $G=I_2$ であり形作用素の行列が Hessian と一致する．一般の点では $G^{-1}B$ を用いなければならない．
 \statement{問}{} グラフ $X=(u,v,h)$ の第二基本形式を求めよ．
 \statement{問}{} 曲面上の単位速度曲線の曲率が法曲率の絶対値以上であることを示し，等号条件を求めよ．

@@ -24,5 +24,38 @@
 \]
 \proofhead $\partial_i X_{jk}$ にGauss公式を代入して微分する．接成分の係数は $\partial_i\Gamma^l_{jk}+\Gamma^m_{jk}\Gamma^l_{im}-b_{jk}b_{im}g^{ml}$ であり，法成分は $\partial_i b_{jk}+\Gamma^m_{jk}b_{im}$ である．$i,j$ を交換した式と比較し，$\Gamma^m_{ij}=\Gamma^m_{ji}$ を用いると両式を得る．\proofend
 \statement{例}{} 平面の直交座標ではすべての $\Gamma,b$ が零である．円柱の第8回の座標も $\Gamma=0$ だが $b_{11}=-1/r$ である．Gauss方程式は $\det B=0$ であることに対応する．
-\statement{問}{} 直交座標 $G=\operatorname{diag}(E,H)$ の六つの独立な $\Gamma^k_{ij}$ を求めよ．
-\statement{問}{} $B=\lambda G$ が開連結座標領域で成立するときCodazzi方程式から $\lambda$ が一定であることを示せ．
+\statement{命題}{（曲面上の接ベクトルの微分の接成分）} 曲線 $\gamma=X(c(t))$ に沿う滑らかな接ベクトル場を $V=v^kX_k$ と書く．$V'$ の接成分 $D_tV$ は
+\[
+ D_tV=(\dot v^l+\Gamma^l_{ik}\dot c^iv^k)X_l
+\]
+である．
+\proofhead 積の微分によって $V'=\dot v^kX_k+v^k\dot c^iX_{ik}$ となる．Gauss公式で $X_{ik}$ を分解し法成分を除けば式を得る．定義は周囲空間の微分の直交射影であるため座標に依存しない．\proofend
+\statement{命題}{（計量と接成分の微分）} 曲線上の接ベクトル場 $V,W$ に対し
+\[
+ \frac d{dt}\langle V,W\rangle
+ =\langle D_tV,W\rangle+\langle V,D_tW\rangle.
+\]
+\proofhead 内積の積の微分を用いる．$V'$ の法成分は $W$ と直交し，$W'$ の法成分は $V$ と直交するので，それぞれを接成分に置換しても内積の値は変わらない．\proofend
+従って曲面内のベクトルの変化を測るためには $\Gamma$ が必要であり，その値は第一基本形式から計算できる．
+\statement{例題}{（直交座標での基本係数）} $G=\operatorname{diag}(E,H)$ とすると，公式に代入して
+\[
+\begin{array}{lll}
+ \Gamma^1_{11}=E_u/(2E),&
+ \Gamma^1_{12}=E_v/(2E),&
+ \Gamma^1_{22}=-H_u/(2E),\\
+ \Gamma^2_{11}=-E_v/(2H),&
+ \Gamma^2_{12}=H_u/(2H),&
+ \Gamma^2_{22}=H_v/(2H).
+\end{array}
+\]
+球面の余緯度 $\theta$，経度 $\varphi$ に対しては $E=r^2,H=r^2\sin^2\theta$ なので非零となり得るものは
+$\Gamma^1_{22}=-\sin\theta\cos\theta,\ \Gamma^2_{12}=\Gamma^2_{21}=\cot\theta$
+だけである．
+\statement{例題}{（Codazzi方程式と全臍点曲面）} 連結な座標領域で $B=\lambda G$ とする．
+\solutionhead $\partial_i g_{jk}=\Gamma^m_{ij}g_{mk}+\Gamma^m_{ik}g_{jm}$ は内積の微分とGauss公式から従う．Codazzi方程式に $b_{jk}=\lambda g_{jk}$ を代入すると計量の微分の項が相殺し，
+\[
+ (\partial_i\lambda)g_{jk}=(\partial_j\lambda)g_{ik}
+\]
+を得る．$i=1,j=2$ とし $k=1,2$ を代入すると $G$ の二行の線形独立性から $\partial_1\lambda=\partial_2\lambda=0$．従って $\lambda$ は一定である．$\lambda=0$ なら平面の部分である．$\lambda\ne0$ なら $n_i=-\lambda X_i$ より $X+\lambda^{-1}n$ が一定であり，半径 $1/|\lambda|$ の球面の部分となる．
+\statement{問}{} 平面の極座標の $\Gamma^k_{ij}$ を計算し，Gauss曲率が零になることを確かめよ．
+\statement{問}{} $D_tV=0$ を満たす二つの接ベクトル場の内積が一定となることを示せ．

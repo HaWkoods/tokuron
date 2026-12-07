@@ -11,5 +11,28 @@
 \statement{定義}{（局所等長写像）} 曲面の開部分間の滑らかな微分同相 $f$ が各点で $I_{f(p)}(Df\,\xi,Df\,\eta)=I_p(\xi,\eta)$ を満たすとき等長写像という．微分は座標で定め，連鎖律により接空間の写像として座標によらない．
 \statement{例題}{（円柱の展開）} $X(u,v)=(r\cos(u/r),r\sin(u/r),v)$ では $E=H=1,F=0$．幅 $2\pi r$ 未満の開帯に制限すれば，平面の帯と円柱の対応部分との等長写像を得る．周囲空間における直線性は保存されないが，曲面内の長さと角度は保存される．
 \statement{例}{} 球面の座標 $X(\theta,\varphi)=r(\sin\theta\cos\varphi,\sin\theta\sin\varphi,\cos\theta)$ では $G=\operatorname{diag}(r^2,r^2\sin^2\theta)$．$0<\theta<\pi$ とし，$\varphi$ の範囲を長さ $2\pi$ 未満に制限する．
+\statement{命題}{（曲面間の微分と計量行列）} 曲面間の微分同相 $f$ が座標 $X,Y$ の下で $\psi=Y^{-1}\circ f\circ X$ と表されるとする．$f$ が局所等長写像であるための必要十分条件は
+\[
+ G_X(q)=D\psi(q)^tG_Y(\psi(q))D\psi(q)
+\]
+である．
+\proofhead 第7回の接写像により $df(DXa)=DY\,D\psi\,a$ である．従って任意の $a,b\in\mathbb R^2$ に対し，移した接ベクトルの内積は $a^tD\psi^tG_YD\psi b$ となる．元の内積は $a^tG_Xb$ だから，両者がすべての $a,b$ について一致することと行列等式は同値である．\proofend
+\statement{例題}{（グラフの計量と伸び）} $X(u,v)=(u,v,h(u,v))$ とする．
+\solutionhead $X_u=(1,0,h_u),X_v=(0,1,h_v)$ より
+\[
+ G=I_2+\nabla h\,(\nabla h)^t,\qquad
+ a^tGa=|a|^2+(\nabla h\cdot a)^2.
+\]
+従って水平面への射影は接ベクトルの長さを増加させない．勾配が零でない点では $\nabla h$ に直交する方向の長さは保存されるが，勾配方向の長さは $\sqrt{1+|\nabla h|^2}$ 倍に伸びる．線形代数学 II の実自己随伴作用素のスペクトル定理の具体例である．
+\statement{例題}{（立体射影の計量）} 第6回の球面座標 $X$ において $d=1+u^2+v^2$ とおく．
+\solutionhead
+\[
+ X_u=\frac{2}{d^2}(d-2u^2,-2uv,2u),\qquad
+ X_v=\frac{2}{d^2}(-2uv,d-2v^2,2v).
+\]
+内積を展開すると $|X_u|^2=|X_v|^2=4/d^2$，$\langle X_u,X_v\rangle=0$ である．従って $G=(4/d^2)I_2$．この座標ではすべての方向の長さが同じ倍率 $2/d$ で変化する．よって角度は保存されるが一般に長さは保存されない．
+\statement{命題}{（計量からの面積密度）} 座標接ベクトルが生成する平行四辺形の面積は $\sqrt{EH-F^2}$ である．直交座標では $\sqrt{EH}$ となる．
+\proofhead 面積は $|X_u|$ と，$X_v$ の $X_u$ に垂直な成分のノルムとの積である．線形代数学 I「直交射影」により後者の二乗は $H-F^2/E$ であるから，積の二乗は $EH-F^2$．この量は座標が直交していなくても正である．\proofend
+この面積密度を積分することにより次回の面積の定義が得られる．
 \statement{問}{} グラフの第一基本形式を求めよ．
 \statement{問}{} 回転面 $X(u,v)=(\rho(u)\cos v,\rho(u)\sin v,z(u))$（$\rho>0,\rho'^2+z'^2>0$）の第一基本形式を求めよ．
