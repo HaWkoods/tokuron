@@ -1,0 +1,12 @@
+{
+  "source_commit": "bc1ec139ef7e6cf7ed82dff2d2ebba3237fcba2b",
+  "diagnostic_commit": "0a73a2a87f9ccdc5b7294411654893a2baad12e9",
+  "run_id": 47938534053,
+  "job_id": 147045565128,
+  "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "lean": "4.36.0",
+  "outcome": "compile_failed",
+  "error_count": 33,
+  "audit_count": 192,
+  "remarks": "The earlier Frenet simplification error no longer appears. Newly introduced identifier `partial` is a reserved Lean keyword and caused cascading parser failures. Rename to coordinateDerivative. Added chart integration code after diagnostic; pending check."
+}

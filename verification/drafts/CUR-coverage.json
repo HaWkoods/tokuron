@@ -67,10 +67,10 @@
     }
   ],
   "target_count": 105,
-  "partial_candidate_count": 83,
-  "unformalized_count": 22,
+  "partial_candidate_count": 85,
+  "unformalized_count": 20,
   "complete_verified_count": 0,
-  "execution": "Diagnostic 003 failed with one error; latest source includes fix and additional bridge lemmas, pending diagnostic 004.",
+  "execution": "Diagnostic 004 failed due to reserved identifier parser errors; renamed identifier, added one-patch integral candidates; pending diagnostic 005.",
   "audit_declarations": [
     "V",
     "V2",
@@ -261,14 +261,29 @@
     "t5_1_actual_frame",
     "p4_3_plane_of_zero_torsion",
     "coordinateBasis",
-    "partial",
+    "coordinateDerivative",
     "hasDerivAt_affine_line",
     "hasDerivAt_direction",
     "mixed_partial_derivative",
     "partial_matProd",
     "frameCompatibility_of_derivatives",
     "p15_3_local_system_unique",
-    "p13_9_parallel_inner_constant"
+    "p13_9_parallel_inner_constant",
+    "chartMetric",
+    "chartDensity",
+    "chartIntegral",
+    "chartArea",
+    "coordinateBasis_single",
+    "vector2_decomposition",
+    "coordinateMatrix",
+    "coordinateMatrix_entry",
+    "coordinateMatrix_det",
+    "chartMetric_det_nonnegative",
+    "chartMetric_change",
+    "sqrt_gram_change",
+    "chartDensity_change",
+    "chartIntegral_change",
+    "chartArea_change"
   ],
   "targets": [
     {
@@ -1123,7 +1138,8 @@
       "status": "partial_candidate_unexecuted",
       "declarations": [
         "firstForm",
-        "gram"
+        "gram",
+        "chartMetric"
       ],
       "statement_tex": "$I_p(\\xi,\\eta)=\\langle\\xi,\\eta\\rangle$（$\\xi,\\eta\\in T_pS$）とする．局所座標において\n\\[\n G=\\begin{pmatrix}E&F\\\\F&H\\end{pmatrix},\\quad\n E=\\langle X_u,X_u\\rangle,\\quad F=\\langle X_u,X_v\\rangle,\\quad H=\\langle X_v,X_v\\rangle\n\\]\nと書く．慣用的な第三係数 $G$ と行列との混同を避けるため第三係数を $H$ とする．",
       "source": {
@@ -1142,7 +1158,9 @@
         "p8_2_det",
         "p8_2_quadratic",
         "p8_2_positive",
-        "gram_change_entries"
+        "gram_change_entries",
+        "chartMetric_change",
+        "coordinateMatrix_det"
       ],
       "statement_tex": "$G$ は正定値であり $EH-F^2=|X_u\\times X_v|^2>0$．$Y=X\\circ\\phi$ なら $G_Y=D\\phi^t(G_X\\circ\\phi)D\\phi$．",
       "source": {
@@ -1257,7 +1275,9 @@
       "lecture": 9,
       "status": "partial_candidate_unexecuted",
       "declarations": [
-        "areaDensity"
+        "areaDensity",
+        "chartDensity",
+        "chartArea"
       ],
       "statement_tex": "一つの局所座標内のコンパクトなJordan可測領域 $D$ に対し\n\\[\n A(X(D))=\\int_D\\sqrt{\\det G}\\,du\\,dv\n\\]\nと定める．複数の座標を用いるときは，コンパクトな座標部分の有限和で，それぞれの相対境界がJordan零集合，かつ異なる部分の相対内部が互いに交わらない場合に，面積を各部分の面積の和と定める．",
       "source": {
@@ -1271,8 +1291,12 @@
       "id": "CUR-T-9.3",
       "title": "座標不変性",
       "lecture": 9,
-      "status": "not_formalized",
-      "declarations": [],
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "chartDensity_change",
+        "chartIntegral_change",
+        "chartArea_change"
+      ],
       "statement_tex": "上の面積は局所座標の取り方によらない．",
       "source": {
         "path": "lectures/CUR/09.tex",
@@ -1301,8 +1325,11 @@
       "id": "CUR-P-9.9",
       "title": "曲面の面積の積分表示",
       "lecture": 9,
-      "status": "not_formalized",
-      "declarations": [],
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "chartIntegral",
+        "chartIntegral_change"
+      ],
       "statement_tex": "第9回の面積が定義されたコンパクト部分 $D_S$ 上の連続実数値関数 $f$ に対して，座標表示で\n\\[\n \\int_{D_S} f\\,dA=\\int_D(f\\circ X)\\sqrt{\\det G}\\,du\\,dv\n\\]\nと置き，有限分割の場合は各部分の和とする．この値は座標および許された有限分割によらない．",
       "source": {
         "path": "lectures/CUR/09.tex",
@@ -1688,7 +1715,7 @@
         "hasDerivAt_frameProduct",
         "t13_2_gauss_coeff",
         "t13_2_codazzi_coeff",
-        "partial",
+        "coordinateDerivative",
         "mixed_partial_derivative",
         "partial_matProd",
         "frameCompatibility_of_derivatives"
@@ -1988,7 +2015,8 @@
     "Gauss–Codazzi coefficient proof now included from moving-frame mixed derivative compatibility; smooth chart-to-frame construction and proof of the exact compatibility hypotheses from the geometric definitions remain to be connected.",
     "Corrected ContDiff order from ⊤ (analytic ω) to ∞ (smooth). Added actual local scalar inverse/graph candidates, arc-length primitive identities (not polygonal length equality), bilinear coordinate criterion, compactness bounds (ambient norm must be identified with Euclidean length), intrinsic path infimum and chord lower bound. Full smoothness/interval and geometric compatibility obligations remain.",
     "Added actual Frenet differentiation of a differentiable orthonormal pair, curvature scaling and the zero-torsion implication. Deriving the differentiability/orthonormal hypotheses from each regular curve and the converse plane implication still need completion.",
-    "Actual mixed Fréchet-derivative compatibility and autonomous local ODE uniqueness candidates are included. Need smooth-chart construction of moving-frame equations, global time-dependent linear ODE existence, and derivation of chart geodesic fields."
+    "Actual mixed Fréchet-derivative compatibility and autonomous local ODE uniqueness candidates are included. Need smooth-chart construction of moving-frame equations, global time-dependent linear ODE existence, and derivation of chart geodesic fields.",
+    "One-patch weighted area and area change-of-variable candidates use actual Mathlib Jacobian theorem with chart Gram determinant; Riemann/Jordan equivalence and finite patch gluing remain unproved."
   ],
   "diagnostic_runs": [
     {
@@ -2034,6 +2062,18 @@
         "t5_1_actual_frame"
       ],
       "remarks": "Gauss–Codazzi coefficients and periodic integral repairs succeeded. One Frenet proof simplification error remains; fixed in new source, together with additional mixed derivative/ODE candidates not included in this run."
+    },
+    {
+      "source_commit": "bc1ec139ef7e6cf7ed82dff2d2ebba3237fcba2b",
+      "diagnostic_commit": "0a73a2a87f9ccdc5b7294411654893a2baad12e9",
+      "run_id": 47938534053,
+      "job_id": 147045565128,
+      "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "lean": "4.36.0",
+      "outcome": "compile_failed",
+      "error_count": 33,
+      "audit_count": 192,
+      "remarks": "The earlier Frenet simplification error no longer appears. Newly introduced identifier `partial` is a reserved Lean keyword and caused cascading parser failures. Rename to coordinateDerivative. Added chart integration code after diagnostic; pending check."
     }
   ]
 }
