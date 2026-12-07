@@ -19,17 +19,65 @@ jobs:
         run: |
           set -euo pipefail
           tmp="$(mktemp -d)"
-          gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts/16049236564/zip" > "$tmp/a.zip"
+          gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts/16097831006/zip" > "$tmp/a.zip"
           unzip -q "$tmp/a.zip" -d "$tmp"
           for f in verification/drafts/ANA1/*.tex; do
             cmp "$f" "$tmp/$(basename "$f")"
           done
-          test "$(git hash-object "$tmp/ANA1-draft.pdf")" = 6094d4758c764f432dc96075d20eebe3ba3db0c6
+          test "$(git hash-object "$tmp/ANA1-draft.pdf")" = 6035e5ce13038c4bf23ef33761e386cd0bba54b8
+          test "$(git hash-object verification/drafts/ANA1-knowledge.json)" = b6c25c8174ff5a172362d69e39f7a104e8699c94
+          test "$(find verification/drafts/ANA1 -maxdepth 1 -name '*.tex' | wc -l)" -eq 16
           mkdir -p docs/pdf-revised
           cp "$tmp/ANA1-draft.pdf" docs/pdf-revised/ANA1.pdf
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          def replace_once(path, old, new):
+              p = Path(path)
+              s = p.read_text(encoding="utf-8")
+              if new in s and old not in s:
+                  return
+              if s.count(old) != 1:
+                  raise ValueError(f"Unexpected publication label in {path}: {old}")
+              p.write_text(s.replace(old, new, 1), encoding="utf-8")
+          replace_once("README.md",
+              "- [解析学Ⅰ（確認版・A4・32頁・全15回）](docs/pdf-revised/ANA1.pdf) — [原稿](verification/drafts/ANA1/main.tex) — [検査記録](verification/drafts/ANA1-review.md)。ユーザーの指示による確認用先行公開。数学査読・Lean検証は未完了。",
+              "- [解析学Ⅰ（第2稿・改訂確認版・A4・32頁・全15回）](docs/pdf-revised/ANA1.pdf) — [原稿](verification/drafts/ANA1/main.tex) — [改訂・公開記録](verification/drafts/ANA1-pdf-revision-007.json)。Lean実行検証007は全493宣言成功。第2稿の独立した意味照合・数学査読は未完了。")
+          replace_once("docs/index.html",
+              '<span>ANA1</span><span class="ready">確認版公開</span>',
+              '<span>ANA1</span><span class="ready">第2稿公開</span>')
+          replace_once("docs/index.html",
+              'href="pdf-revised/ANA1.pdf">確認版を閲覧',
+              'href="pdf-revised/ANA1.pdf">改訂確認版を閲覧')
+          replace_once("docs/index.html",
+              'A4 · 32ページ · 全15回 · 確認版（査読・Lean未完）',
+              'A4 · 32ページ · 全15回 · 第2稿（改訂確認版・数学査読中）')
+          p = Path("verification/drafts/ANA1-pdf-revision-007.json")
+          r = json.loads(p.read_text(encoding="utf-8"))
+          if r["revised_ledger_blob"] != "b6c25c8174ff5a172362d69e39f7a104e8699c94":
+              raise ValueError("Ledger version mismatch")
+          r["status"] = "revised_preview_published"
+          r["publication"] = {
+              "path": "docs/pdf-revised/ANA1.pdf",
+              "build_run_id": 47903967328,
+              "artifact_id": 16097831006,
+              "source_commit": "ac8d5f74f70f2d304dc50334c11eb33224c24813",
+              "published_pdf_blob": "6035e5ce13038c4bf23ef33761e386cd0bba54b8",
+              "source_files_matched": 16,
+              "pages": 32, "paper": "A4",
+              "all_fonts_embedded": True,
+              "undefined_references": 0,
+              "overfull_underfull": 0,
+              "render_comparison": "All 32 pages pixel-identical at 72 dpi to the locally inspected revised PDF; extracted text identical.",
+              "observed_local_pdf_blob": "577e191485a96d6b961eae1610adb986e199a711",
+              "local_blob_note": "Observed local attachment bytes differ from the hash in the earlier revision record. The newly downloaded artifact is independently source-matched and render-checked; publish this exact artifact.",
+              "status_note": "User authorized preview publication; exhaustive semantic review remains pending."
+          }
+          p.write_text(json.dumps(r, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          PY
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add docs/pdf-revised/ANA1.pdf
+          git add docs/pdf-revised/ANA1.pdf docs/index.html README.md verification/drafts/ANA1-pdf-revision-007.json
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m "Publish inspected 32-page Analysis I preview"
+          git commit -m "Publish inspected Analysis I second draft (32 pages)"
           git push origin HEAD:main
