@@ -21,7 +21,7 @@ $[a,b]$ 上の実または複素数値可積分関数 $f_n$ の級数が一様�
 また各 $f_n$ が連続かつ内部で微分可能で，$\sum f_n'$ が内部で一様収束し，一点 $c$ で $\sum f_n(c)$ が収束するなら，$\sum f_n$ は一様収束し内部で $(\sum f_n)'=\sum f_n'$ である．
 \end{cor}
 \begin{proof}
-部分和に定理\ref{uniformintegral}，命題\ref{complexbound}，定理\ref{uniformderivative}を適用する．有限和の積分・微分の線形性から結論が従う．
+$S_N=\sum_{n=1}^N f_n$ とおく．各 $S_N$ は可積分であり，その一様極限も定理\ref{uniformintegral}（複素数値の場合は命題\ref{complexbound}）により可積分である．$\int S_N=\sum_{n=1}^N\int f_n$ の両辺の極限をとれば前半を得る．後半では $S_N'=\sum_{n=1}^N f_n'$ と $S_N(c)$ がそれぞれ仮定を満たすことから，定理\ref{uniformderivative}を適用する．
 \end{proof}
 \begin{pr}[Abel変換]\label{summationparts}
 $\F$ 値列 $(a_n),(b_n)$ と整数 $m\le N$ に対し $A_k=\sum_{j=m}^k a_j$ とおくと，

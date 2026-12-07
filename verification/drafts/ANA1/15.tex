@@ -37,7 +37,7 @@ $k\ne0$ に対し部分積分を二回行う．$f,f'$ はともに周期的な�
 \widehat f(k)=\frac1{ik}\widehat {f'}(k)
 =\frac1{(ik)^2}\widehat {f''}(k).
 \]
-命題\ref{complexbound}から $|\widehat f(k)|\le\norm{f''}_\infty/k^2$．$p$ 級数の収束（微分積分学 II：$p$ 級数）とM判定法によりFourier級数は一様収束する．和を $g$ とすると $g$ は連続であり，項別積分と直交性から $\widehat g(k)=\widehat f(k)$．系\ref{trigdense}による係数の一意性で $g=f$ である．
+命題\ref{complexbound}から $|\widehat f(k)|\le\norm{f''}_\infty/k^2$．$p$ 級数の収束（微分積分学 II：$p$ 級数）とM判定法によりFourier級数は一様収束する．正負の添字を合わせた絶対値の和が有限なので，対称部分和 $S_Nf$ の一様極限 $g$ は連続周期関数である．固定した $k$ について $S_Nf(x)e^{-ikx}\to g(x)e^{-ikx}$ は一様収束する．命題\ref{complexbound}により積分を極限と交換でき，$N\ge|k|$ では直交性から $\widehat{S_Nf}(k)=\widehat f(k)$ であるから $\widehat g(k)=\widehat f(k)$．系\ref{trigdense}による係数の一意性で $g=f$ である．
 \end{proof}
 \begin{worked}[Basel級数の計算]
 $\sum_{k=1}^\infty1/k^2$ をFourier級数から求めよ．

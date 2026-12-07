@@ -74,13 +74,13 @@ $\norm{v}_\infty\le\norm{v}_1\le2\norm{v}_\infty$ であり，$v=(1,0),(1,1)$ �
 が成立する．
 \end{pr}
 \begin{proof}
-正定値性と斉次性は内積の公理から従う．線形代数学 II のCauchy--Schwarz不等式の証明は次元に依存しない：$y\ne0$ なら
+まず $q(x)=\sqrt{\ip xx}$ とおく．正定値性と斉次性は内積の公理から従う．この段階ではまだ三角不等式を仮定しない．線形代数学 II のCauchy--Schwarz不等式の証明は次元に依存しない：$y\ne0$ なら
 \[
-0\le\norm{x-\lambda y}^2
-=\norm{x}^2-\frac{|\ip xy|^2}{\norm{y}^2},
-\quad\lambda=\frac{\ip xy}{\norm y^2}.
+0\le q(x-\lambda y)^2
+=q(x)^2-\frac{|\ip xy|^2}{q(y)^2},
+\quad\lambda=\frac{\ip xy}{q(y)^2}.
 \]
-従って $\norm{x+y}^2\le(\norm{x}+\norm y)^2$ であり三角不等式が従う．
+従って $|\ip xy|\le q(x)q(y)$（$y=0$ の場合も明らか）であり，$q(x+y)^2=q(x)^2+2\operatorname{Re}\ip xy+q(y)^2\le(q(x)+q(y))^2$ となる．平方根をとれば三角不等式が従う．よって $q$ はノルムである．
 平行四辺形則は二つの二乗を展開すると混合項が符号を変えて消えることから従う．
 \end{proof}
 \begin{worked}[関数の二つのノルム]

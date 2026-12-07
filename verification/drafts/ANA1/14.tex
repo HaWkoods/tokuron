@@ -13,7 +13,7 @@ K_N(t)&=\sum_{k=-N}^N\left(1-\frac{|k|}{N+1}\right)e^{ikt}\\
 \quad(t\notin2\pi\Z).
 \end{aligned}
 \]
-特に $K_N\ge0$，$(2\pi)^{-1}\int_{-\pi}^\pi K_N=1$，$K_N(0)=N+1$．任意の $0<\delta<\pi$ について
+第2の表示は全ての $t$ で成立する．特に $K_N\ge0$，$(2\pi)^{-1}\int_{-\pi}^\pi K_N=1$，$K_N(0)=N+1$．任意の $0<\delta<\pi$ について
 $\sup_{\delta\le|t|\le\pi}K_N(t)\le((N+1)\sin^2(\delta/2))^{-1}$ である．さらに $\sigma_Nf=f*K_N$ である．
 \end{pr}
 \begin{proof}
@@ -75,7 +75,7 @@ $g(t)=f(\cos t)$ とおくと連続な偶周期関数である．系\ref{trigden
 $P_{\rm even}(t)=(P(t)+P(-t))/2$ も同じ誤差で $g$ を近似する．偶な三角多項式は $\sum_{k=0}^m c_k\cos kt$ の形に書ける．
 $\cos0t=1$，$\cos t$ を出発点とし，加法公式から
 $\cos((k+1)t)=2\cos t\cos kt-\cos((k-1)t)$ が成り立つ．帰納的に $\cos kt=T_k(\cos t)$ となる多項式 $T_k$ が存在する．
-従って $P_{\rm even}(t)=p(\cos t)$ となる多項式 $p$ を得る．$\cos$ は $[0,\pi]$ から $[-1,1]$ への全射だから
+従って $P_{\rm even}(t)=p(\cos t)$ となる多項式 $p$ を得る．$f$ が実数値なら $p$ の各係数を実部に置き換えても，実数 $x$ に対し $|f(x)-\operatorname{Re}p(x)|\le|f(x)-p(x)|$ だから近似誤差は増えない．これにより $\F=\R$ の場合にも実係数の多項式を選べる．$\cos$ は $[0,\pi]$ から $[-1,1]$ への全射だから
 \[
 \sup_{x\in[-1,1]}|f(x)-p(x)|
 =\sup_{t\in[0,\pi]}|g(t)-P_{\rm even}(t)|<\varepsilon.
