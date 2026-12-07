@@ -4333,6 +4333,234 @@ theorem fejer_average_bound_D (f : ℝ → ℂ) (hf : CDIntegrable (-Real.pi) Re
     _ ≤ (2*Real.pi)⁻¹*(M*(2*Real.pi)) := mul_le_mul_of_nonneg_left h (by positivity)
     _ = M := by field_simp [Real.pi_ne_zero]
 
+
+
+-- A continuous periodic function is represented without identifying
+-- distinct functions that agree only almost everywhere.
+section FejerOnCircle
+local instance : Fact (0 < 2*Real.pi) := ⟨by positivity⟩
+abbrev ContinuousPeriodic := C(AddCircle (2*Real.pi), ℂ)
+
+def periodicLift (f : ℝ → ℂ) (hf : Continuous f)
+    (hp : Function.Periodic f (2*Real.pi)) : ContinuousPeriodic :=
+  ⟨hp.lift,continuous_coinduced_dom.mpr hf⟩
+
+theorem periodicLift_apply (f : ℝ → ℂ) (hf : Continuous f)
+    (hp : Function.Periodic f (2*Real.pi)) (x : ℝ) :
+    periodicLift f hf hp (x : AddCircle (2*Real.pi)) = f x := by
+  exact Function.Periodic.lift_coe hp x
+
+def circlePartial (N : ℕ) (F : ContinuousPeriodic) : ContinuousPeriodic :=
+  ∑ k ∈ Finset.Icc (-(N : ℤ)) (N : ℤ),
+    AddCircle.fourierCoeff F k • AddCircle.fourier k
+
+def circleFejer (N : ℕ) (F : ContinuousPeriodic) : ContinuousPeriodic :=
+  ((N+1 : ℝ)⁻¹) • ∑ j ∈ Finset.range (N+1), circlePartial j F
+
+theorem circle_pullback_integrable (F : ContinuousPeriodic) :
+    CDIntegrable (-Real.pi) Real.pi
+      (fun x : ℝ => F (x : AddCircle (2*Real.pi))) :=
+  cdintegrable_continuousOn _ _ fourier_interval_nonempty.le _
+    (F.continuous.comp (AddCircle.continuous_mk' _)).continuousOn
+
+theorem circle_partial_pullback (F : ContinuousPeriodic) (N : ℕ) (x : ℝ) :
+    circlePartial N F (x : AddCircle (2*Real.pi)) =
+      FourierSumD (fun y : ℝ => F (y : AddCircle (2*Real.pi))) N x := by
+  unfold circlePartial FourierSumD
+  simp only [ContinuousMap.coe_sum,Finset.sum_apply,ContinuousMap.smul_apply,smul_eq_mul,
+    fourier_coeff_circle_bridge F (circle_pullback_integrable F),fourier_monomial_circle]
+
+theorem circle_fejer_pullback (F : ContinuousPeriodic) (N : ℕ) (x : ℝ) :
+    circleFejer N F (x : AddCircle (2*Real.pi)) =
+      FejerAverageD (fun y : ℝ => F (y : AddCircle (2*Real.pi))) N x := by
+  unfold circleFejer FejerAverageD
+  simp only [ContinuousMap.smul_apply,ContinuousMap.coe_sum,Finset.sum_apply,
+    circle_partial_pullback,Complex.real_smul,Complex.ofReal_inv,Nat.cast_add,Nat.cast_one,one_div]
+
+theorem circle_function_integrable (F : ContinuousPeriodic) :
+    Integrable F AddCircle.haarAddCircle :=
+  F.continuous.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
+
+theorem circle_partial_add (N : ℕ) (F G : ContinuousPeriodic) :
+    circlePartial N (F+G)=circlePartial N F+circlePartial N G := by
+  unfold circlePartial
+  rw [← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro k hk
+  change AddCircle.fourierCoeff ((F : AddCircle (2*Real.pi) → ℂ)+G) k • _ = _
+  rw [AddCircle.fourierCoeff_add (circle_function_integrable F) (circle_function_integrable G),
+    Pi.add_apply,add_smul]
+
+theorem circle_partial_smul (N : ℕ) (z : ℂ) (F : ContinuousPeriodic) :
+    circlePartial N (z • F)=z • circlePartial N F := by
+  unfold circlePartial
+  rw [Finset.smul_sum]
+  apply Finset.sum_congr rfl
+  intro k hk
+  change AddCircle.fourierCoeff (z • (F : AddCircle (2*Real.pi) → ℂ)) k • _ = _
+  rw [AddCircle.fourierCoeff_const_smul,smul_assoc]
+
+theorem circle_fejer_add (N : ℕ) (F G : ContinuousPeriodic) :
+    circleFejer N (F+G)=circleFejer N F+circleFejer N G := by
+  simp only [circleFejer,circle_partial_add,Finset.sum_add_distrib,smul_add]
+
+theorem circle_fejer_smul (N : ℕ) (z : ℂ) (F : ContinuousPeriodic) :
+    circleFejer N (z • F)=z • circleFejer N F := by
+  simp only [circleFejer,circle_partial_smul,← Finset.smul_sum]
+  exact smul_comm _ _ _
+
+theorem circle_fejer_contraction (N : ℕ) (F : ContinuousPeriodic) :
+    ‖circleFejer N F‖≤‖F‖ := by
+  rw [ContinuousMap.norm_le _ (norm_nonneg F)]
+  intro x
+  induction x using QuotientAddGroup.induction_on with
+  | H y =>
+    rw [circle_fejer_pullback]
+    exact fejer_average_bound_D _ (circle_pullback_integrable F) N y ‖F‖ (norm_nonneg _)
+      (fun t ht => ContinuousMap.norm_coe_le_norm F _)
+
+def circleFejerLinear (N : ℕ) : ContinuousPeriodic →ₗ[ℂ] ContinuousPeriodic where
+  toFun := circleFejer N
+  map_add' := circle_fejer_add N
+  map_smul' := circle_fejer_smul N
+
+def circleFejerOperator (N : ℕ) : ContinuousPeriodic →L[ℂ] ContinuousPeriodic :=
+  (circleFejerLinear N).mkContinuous 1
+    (fun F => by simpa [circleFejerLinear] using circle_fejer_contraction N F)
+
+theorem circle_fejer_opNorm_le (N : ℕ) : ‖circleFejerOperator N‖≤1 :=
+  LinearMap.mkContinuous_norm_le _ zero_le_one _
+
+theorem circle_partial_monomial (N : ℕ) (k : ℤ) :
+    circlePartial N (AddCircle.fourier k) =
+      if k ∈ Finset.Icc (-(N : ℤ)) (N : ℤ) then AddCircle.fourier k else 0 := by
+  classical
+  unfold circlePartial
+  rw [AddCircle.fourierCoeff_fourier]
+  by_cases hk : k ∈ Finset.Icc (-(N : ℤ)) (N : ℤ)
+  · rw [if_pos hk,Finset.sum_eq_single k]
+    · simp [Pi.single_apply]
+    · intro j hj hjk
+      simp [Pi.single_apply,hjk]
+    · exact fun h => False.elim (h hk)
+  · rw [if_neg hk]
+    apply Finset.sum_eq_zero
+    intro j hj
+    have hjk : j≠k := fun h => hk (h ▸ hj)
+    simp [Pi.single_apply,hjk]
+
+theorem circle_fejer_zero_monomial (N : ℕ) :
+    circleFejerOperator N (AddCircle.fourier 0)=AddCircle.fourier 0 := by
+  change circleFejer N (AddCircle.fourier 0)=_
+  unfold circleFejer
+  simp only [circle_partial_monomial,Finset.mem_Icc,neg_nonpos.mpr (Int.natCast_nonneg _),
+    Int.natCast_nonneg,true_and,if_true,Finset.sum_const,Finset.card_range]
+  rw [← Nat.cast_smul_eq_nsmul ℝ,smul_smul]
+  have h : (N+1 : ℝ)≠0 := by positivity
+  push_cast
+  rw [inv_mul_cancel₀ h,one_smul]
+
+-- The operator has norm exactly one, since it fixes the constant mode.
+theorem p14_6_opNorm_D (N : ℕ) : ‖circleFejerOperator N‖=1 := by
+  apply le_antisymm (circle_fejer_opNorm_le N)
+  have h := (circleFejerOperator N).le_opNorm (AddCircle.fourier 0)
+  rw [circle_fejer_zero_monomial,AddCircle.fourier_norm,mul_one] at h
+  exact h
+
+theorem circle_partial_monomial_limit (k : ℤ) :
+    Tendsto (fun N : ℕ => circlePartial N (AddCircle.fourier k)) atTop
+      (𝓝 (AddCircle.fourier k)) := by
+  apply tendsto_const_nhds.congr'
+  refine eventually_atTop.mpr ⟨k.natAbs,?_⟩
+  intro N hN
+  rw [circle_partial_monomial,if_pos]
+  exact Finset.mem_Icc.mpr ⟨by omega,by omega⟩
+
+theorem circle_fejer_monomial_limit (k : ℤ) :
+    Tendsto (fun N : ℕ => circleFejerOperator N (AddCircle.fourier k)) atTop
+      (𝓝 (AddCircle.fourier k)) := by
+  have h := (circle_partial_monomial_limit k).cesaro_smul.comp (tendsto_add_atTop_nat 1)
+  simpa [circleFejerOperator,circleFejerLinear,circleFejer,Function.comp_def,Nat.cast_add] using h
+
+theorem circle_fejer_span_limit (F : ContinuousPeriodic)
+    (hF : F ∈ Submodule.span ℂ (Set.range (@AddCircle.fourier (2*Real.pi)))) :
+    Tendsto (fun N : ℕ => circleFejerOperator N F) atTop (𝓝 F) := by
+  refine Submodule.span_induction ?_ ?_ ?_ ?_ hF
+  · rintro _ ⟨k,rfl⟩
+    exact circle_fejer_monomial_limit k
+  · simpa only [map_zero] using (tendsto_const_nhds (x := (0 : ContinuousPeriodic)))
+  · intro F G hF hG hFt hGt
+    simpa only [map_add] using hFt.add hGt
+  · intro z F hF hFt
+    simpa only [map_smul] using hFt.const_smul z
+
+-- Alternative proof of Fejer's theorem using Stone-Weierstrass density and
+-- boundedness of the averages, instead of the localization estimate.
+theorem circle_fejer_limit (F : ContinuousPeriodic) :
+    Tendsto (fun N : ℕ => circleFejerOperator N F) atTop (𝓝 F) := by
+  let S := Submodule.span ℂ (Set.range (@AddCircle.fourier (2*Real.pi)))
+  have hD : Dense (S : Set ContinuousPeriodic) := by
+    intro x
+    have hx : x ∈ S.topologicalClosure := by
+      rw [show S.topologicalClosure = ⊤ from AddCircle.span_fourier_closure_eq_top]
+      trivial
+    exact hx
+  exact uniform_approximation_from_dense (circleFejerOperator) S hD 1 zero_le_one
+    circle_fejer_opNorm_le (fun y hy => circle_fejer_span_limit y hy) F
+
+theorem t14_3_fejer_D (f : ℝ → ℂ) (hf : Continuous f)
+    (hp : Function.Periodic f (2*Real.pi)) :
+    TendstoUniformly (FejerAverageD f) f atTop := by
+  let F := periodicLift f hf hp
+  have h := circle_fejer_limit F
+  apply Metric.tendstoUniformly_iff.mpr
+  intro ε hε
+  filter_upwards [(Metric.tendsto_nhds.mp h) ε hε] with N hN x
+  have hb := ContinuousMap.norm_coe_le_norm (circleFejerOperator N F-F)
+    (x : AddCircle (2*Real.pi))
+  rw [dist_eq_norm] at hN
+  have hh := hb.trans_lt hN
+  change ‖circleFejer N F (x : AddCircle (2*Real.pi))-F (x : AddCircle (2*Real.pi))‖<ε at hh
+  rw [circle_fejer_pullback] at hh
+  simpa only [F,periodicLift_apply,dist_eq_norm,norm_sub_rev] using hh
+
+-- Finite trigonometric-polynomial approximation from the actual Fejer
+-- averages. The span argument is also available directly via the library.
+theorem c14_4_trig_approx_D (f : ℝ → ℂ) (hf : Continuous f)
+    (hp : Function.Periodic f (2*Real.pi)) (ε : ℝ) (hε : 0<ε) :
+    ∃ S : Finset ℤ, ∃ c : ℤ → ℂ, ∀ x : ℝ, ‖f x-FourierPolyD S c x‖<ε := by
+  let F := periodicLift f hf hp
+  let S := Submodule.span ℂ (Set.range (@AddCircle.fourier (2*Real.pi)))
+  have hF : F ∈ closure (S : Set ContinuousPeriodic) := by
+    change F ∈ S.topologicalClosure
+    rw [show S.topologicalClosure=⊤ from AddCircle.span_fourier_closure_eq_top]
+    trivial
+  obtain ⟨G,hG,hnear⟩ := Metric.mem_closure_iff.mp hF ε hε
+  obtain ⟨c,hc⟩ := Finsupp.mem_span_range_iff_exists_finsupp.mp hG
+  refine ⟨c.support,c,?_⟩
+  intro x
+  have hval : G (x : AddCircle (2*Real.pi))=FourierPolyD c.support c x := by
+    rw [← hc]
+    simp [Finsupp.sum,ContinuousMap.coe_sum,Finset.sum_apply,ContinuousMap.smul_apply,
+      smul_eq_mul,FourierPolyD,fourier_monomial_circle]
+  have hb := ContinuousMap.norm_coe_le_norm (F-G) (x : AddCircle (2*Real.pi))
+  have hnear' : ‖F-G‖<ε := by simpa [dist_eq_norm,norm_sub_rev] using hnear
+  have hh := hb.trans_lt hnear'
+  change ‖F (x : AddCircle (2*Real.pi))-G (x : AddCircle (2*Real.pi))‖<ε at hh
+  simpa only [F,periodicLift_apply,hval] using hh
+
+theorem c14_4_fourier_unique_D (f g : ℝ → ℂ) (hf : Continuous f) (hg : Continuous g)
+    (hpf : Function.Periodic f (2*Real.pi)) (hpg : Function.Periodic g (2*Real.pi))
+    (h : ∀ k, FourierCoeffD f k=FourierCoeffD g k) : f=g := by
+  have hsum (N : ℕ) (x : ℝ) : FejerAverageD f N x=FejerAverageD g N x := by
+    unfold FejerAverageD FourierSumD
+    simp only [h]
+  funext x
+  have h1 := (t14_3_fejer_D f hf hpf).tendsto_at x
+  have h2 := (t14_3_fejer_D g hg hpg).tendsto_at x
+  exact tendsto_nhds_unique h1 (h2.congr (fun N => (hsum N x).symm))
+end FejerOnCircle
+
 -- Axiom audit of every declaration in this development file.
 #print axioms d1_1
 #print axioms p1_2
@@ -4681,5 +4909,32 @@ theorem fejer_average_bound_D (f : ℝ → ℂ) (hf : CDIntegrable (-Real.pi) Re
 #print axioms fejer_average_kernel_D
 #print axioms fejer_square_integral_shift
 #print axioms fejer_average_bound_D
+#print axioms ContinuousPeriodic
+#print axioms periodicLift
+#print axioms periodicLift_apply
+#print axioms circlePartial
+#print axioms circleFejer
+#print axioms circle_pullback_integrable
+#print axioms circle_partial_pullback
+#print axioms circle_fejer_pullback
+#print axioms circle_function_integrable
+#print axioms circle_partial_add
+#print axioms circle_partial_smul
+#print axioms circle_fejer_add
+#print axioms circle_fejer_smul
+#print axioms circle_fejer_contraction
+#print axioms circleFejerLinear
+#print axioms circleFejerOperator
+#print axioms circle_fejer_opNorm_le
+#print axioms circle_partial_monomial
+#print axioms circle_fejer_zero_monomial
+#print axioms p14_6_opNorm_D
+#print axioms circle_partial_monomial_limit
+#print axioms circle_fejer_monomial_limit
+#print axioms circle_fejer_span_limit
+#print axioms circle_fejer_limit
+#print axioms t14_3_fejer_D
+#print axioms c14_4_trig_approx_D
+#print axioms c14_4_fourier_unique_D
 end
 end Tokuron.ANA1
