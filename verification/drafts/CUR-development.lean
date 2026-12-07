@@ -2903,7 +2903,7 @@ def uniformPartition (a b : ℝ) (hab : a < b) (m : ℕ) (hm : 0 < m) :
     have hij' : (i.val:ℝ) < j.val := by exact_mod_cast hij
     have hba : 0 < b-a := sub_pos.mpr hab
     have hm' : 0 < (m:ℝ) := by exact_mod_cast hm
-    exact add_lt_add_left (div_lt_div_of_pos_right (mul_lt_mul_of_pos_left hij' hba) hm') _
+    exact add_lt_add_right (div_lt_div_of_pos_right (mul_lt_mul_of_pos_left hij' hba) hm') _
   first := by simp
   last := by
     have hm' : (m:ℝ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hm)
@@ -2914,10 +2914,8 @@ def uniformPartition (a b : ℝ) (hab : a < b) (m : ℕ) (hm : 0 < m) :
 theorem partition_point_mem {a b : ℝ} (P : Partition a b) (i : Fin (P.m+1)) :
     P.t i ∈ Icc a b := by
   constructor
-  · rw [← P.first]
-    exact P.mono.monotone (Fin.zero_le i)
-  · rw [← P.last]
-    exact P.mono.monotone (Fin.le_last i)
+  · exact P.first ▸ P.mono.monotone (Fin.zero_le i)
+  · exact P.last ▸ P.mono.monotone (Fin.le_last i)
 
 theorem uniformPartition_mesh (a b : ℝ) (hab : a < b) (m : ℕ) (hm : 0 < m)
     (i : Fin m) :
@@ -2951,7 +2949,7 @@ theorem speedIntegral_le_length {n : ℕ} (γ : ℝ → V n) (a b : ℝ)
   have hg : Continuous g := e.continuous.comp hd
   have huc : UniformContinuousOn g (Icc a b) :=
     isCompact_Icc.uniformContinuousOn_of_continuous hg.continuousOn
-  have hLtop : curveLength γ a b ≠ ∞ :=
+  have hLtop : curveLength γ a b ≠ (⊤ : ℝ≥0∞) :=
     ne_top_of_le_ne_top ENNReal.ofReal_ne_top (length_le_speedIntegral γ a b hγ hd)
   have hSnonneg : 0 ≤ speedIntegral γ a b := by
     unfold speedIntegral
