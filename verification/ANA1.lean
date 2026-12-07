@@ -2170,6 +2170,254 @@ theorem c15_6_circle_repr {T : ℝ} [Fact (0 < T)]
     ‖AddCircle.fourierBasis.repr f‖ = ‖f‖ :=
   ⟨AddCircle.fourierBasis_repr f, AddCircle.fourierBasis.repr.norm_map f⟩
 
+
+-- ANA1-T-1.5 [full_candidate / supplement]
+section EquivalentNorms
+variable {𝕜 X Y : Type*} [RCLike 𝕜]
+  [NormedAddCommGroup X] [NormedSpace 𝕜 X] [FiniteDimensional 𝕜 X]
+  [NormedAddCommGroup Y] [NormedSpace 𝕜 Y] [FiniteDimensional 𝕜 Y]
+
+-- Two norms on the same vector space are represented by two normed copies
+-- and the linear equivalence identifying their underlying vectors.
+theorem t1_5_tendsto (e : X ≃ₗ[𝕜] Y) (u : ℕ → X) (x : X) :
+    Tendsto u atTop (𝓝 x) ↔ Tendsto (fun n => e (u n)) atTop (𝓝 (e x)) := by
+  let E := e.toContinuousLinearEquiv
+  constructor
+  · intro h
+    exact E.continuous.continuousAt.tendsto.comp h
+  · intro h
+    have h' := E.symm.continuous.continuousAt.tendsto.comp h
+    simpa [E, Function.comp_def] using h'
+
+theorem t1_5_open (e : X ≃ₗ[𝕜] Y) (S : Set X) :
+    IsOpen S ↔ IsOpen (e '' S) := by
+  let E := e.toContinuousLinearEquiv
+  constructor
+  · intro h
+    exact E.toHomeomorph.isOpenMap S h
+  · intro h
+    have hp := h.preimage E.continuous
+    have heq : E ⁻¹' (e '' S) = S := by
+      ext x
+      simp only [Set.mem_preimage, Set.mem_image]
+      exact ⟨fun ⟨y,hy,he⟩ => (e.injective he) ▸ hy, fun hx => ⟨x,hx,rfl⟩⟩
+    rwa [heq] at hp
+
+theorem t1_5_cauchy (e : X ≃ₗ[𝕜] Y) (u : ℕ → X) :
+    CauchySeq u ↔ CauchySeq (fun n => e (u n)) := by
+  obtain ⟨c,C,hc,hC,h⟩ := t1_5_bounds e
+  constructor
+  · intro hu
+    rw [Metric.cauchySeq_iff] at hu ⊢
+    intro ε hε
+    obtain ⟨N,hN⟩ := hu (ε/C) (div_pos hε hC)
+    refine ⟨N,fun m hm n hn => ?_⟩
+    have hb := (h (u m-u n)).2
+    rw [map_sub] at hb
+    rw [dist_eq_norm]
+    apply hb.trans_lt
+    have hmn := hN m hm n hn
+    rw [dist_eq_norm] at hmn
+    have hlt := (lt_div_iff₀ hC).mp hmn
+    nlinarith
+  · intro hu
+    rw [Metric.cauchySeq_iff] at hu ⊢
+    intro ε hε
+    obtain ⟨N,hN⟩ := hu (c*ε) (mul_pos hc hε)
+    refine ⟨N,fun m hm n hn => ?_⟩
+    have hb := (h (u m-u n)).1
+    rw [map_sub] at hb
+    have hmn := hN m hm n hn
+    rw [dist_eq_norm] at hmn ⊢
+    exact (mul_lt_mul_left₀ hc).mp (hb.trans_lt hmn)
+end EquivalentNorms
+
+
+-- ANA1-D-3.4 [full_candidate / supplement]
+-- On the discrete natural numbers, vanishing at infinity means tending
+-- to zero along atTop, and the inherited norm is the supremum norm.
+abbrev CZeroSpace (𝕜 : Type*) [RCLike 𝕜] :=
+  ZeroAtInftyContinuousMap ℕ 𝕜
+
+theorem d3_4_czero_tends {𝕜 : Type*} [RCLike 𝕜] (a : CZeroSpace 𝕜) :
+    Tendsto (fun n : ℕ => a n) atTop (𝓝 0) := by
+  simpa only [Filter.cocompact_eq_atTop] using zero_at_infty a
+
+def czeroOfSequence {𝕜 : Type*} [RCLike 𝕜] (a : ℕ → 𝕜)
+    (ha : Tendsto a atTop (𝓝 0)) : CZeroSpace 𝕜 :=
+  ⟨⟨a, continuous_of_discreteTopology⟩, by simpa only [Filter.cocompact_eq_atTop] using ha⟩
+
+theorem d3_4_czero_coe {𝕜 : Type*} [RCLike 𝕜] (a : ℕ → 𝕜)
+    (ha : Tendsto a atTop (𝓝 0)) (n : ℕ) :
+    czeroOfSequence a ha n = a n := rfl
+
+theorem d3_4_inf_membership {𝕜 : Type*} [RCLike 𝕜] (a : ℕ → 𝕜) :
+    Memℓp a (⊤ : ℝ≥0∞) ↔ ∃ M : ℝ, ∀ n, ‖a n‖ ≤ M := by
+  rw [memℓp_infty_iff]
+  constructor
+  · rintro ⟨M,hM⟩
+    exact ⟨M,fun n => hM ⟨n,rfl⟩⟩
+  · rintro ⟨M,hM⟩
+    exact ⟨M,by rintro _ ⟨n,rfl⟩; exact hM n⟩
+
+theorem d3_4_one_membership {𝕜 : Type*} [RCLike 𝕜] (a : ℕ → 𝕜) :
+    Memℓp a (1 : ℝ≥0∞) ↔ Summable (fun n => ‖a n‖) := by
+  simpa using (memℓp_gen_iff (p := (1 : ℝ≥0∞)) (f := a) (by norm_num))
+
+theorem d3_4_inf_norm {𝕜 : Type*} [RCLike 𝕜] (a : EllInf 𝕜) :
+    ‖a‖ = ⨆ n, ‖a n‖ := lp.norm_eq_ciSup a
+
+theorem d3_4_one_norm {𝕜 : Type*} [RCLike 𝕜] (a : EllOne 𝕜) :
+    ‖a‖ = ∑' n, ‖a n‖ := by
+  simpa using lp.norm_rpow_eq_tsum (p := (1 : ℝ≥0∞)) (by norm_num) a
+
+theorem d3_4_czero_norm {𝕜 : Type*} [RCLike 𝕜] (a : CZeroSpace 𝕜) :
+    ‖a‖ = ⨆ n, ‖a n‖ := by
+  change ‖a.toBCF‖ = _
+  exact?
+
+
+-- ANA1-T-3.5 [full_candidate / supplement]
+theorem t3_5_czero (𝕜 : Type*) [RCLike 𝕜] : CompleteSpace (CZeroSpace 𝕜) :=
+  inferInstance
+
+
+-- ANA1-T-3.8 [full_candidate / supplement]
+-- The manuscript uses linearity in the first inner-product argument;
+-- Mathlib uses linearity in the second, hence the reversal of arguments.
+theorem t3_8_inner {𝕜 : Type*} [RCLike 𝕜] (x y : EllTwo 𝕜) :
+    inner 𝕜 y x = ∑' n, x n * star (y n) := by
+  rw [lp.inner_eq_tsum]
+  congr 1
+  funext n
+  simp [RCLike.inner_apply, mul_comm]
+
+theorem t3_8_dense_finite_support {𝕜 : Type*} [RCLike 𝕜] :
+    Dense {a : EllTwo 𝕜 | Set.Finite {n : ℕ | a n ≠ 0}} := by
+  classical
+  intro a
+  have hs : HasSum (fun n : ℕ => lp.single (2 : ℝ≥0∞) n (a n)) a :=
+    lp.hasSum_single (by simp) a
+  have ht := hs.tendsto_sum_nat
+  apply mem_closure_of_tendsto ht
+  apply Eventually.of_forall
+  intro N
+  change Set.Finite {n : ℕ | (∑ i ∈ Finset.range N, lp.single (2 : ℝ≥0∞) i (a i)) n ≠ 0}
+  apply (Finset.range N).finite_toSet.subset
+  intro n hn
+  by_contra h
+  apply hn
+  rw [lp.coeFn_sum]
+  simp only [Finset.sum_apply]
+  apply Finset.sum_eq_zero
+  intro i hi
+  have hin : i ≠ n := fun heq => h (heq ▸ hi)
+  simp [lp.single_apply, Pi.single, hin, Ne.symm hin]
+
+
+-- ANA1-T-4.10 [full_candidate / supplement]
+-- Alternative library proof via compactness in the sup-norm function space.
+-- Uniform boundedness provides a single compact closed ball in the scalar field.
+theorem t4_10_ascoli {K 𝕜 : Type*} [MetricSpace K] [CompactSpace K] [RCLike 𝕜]
+    (f : ℕ → C(K,𝕜)) (M : ℝ)
+    (hb : ∀ n x, ‖f n x‖ ≤ M)
+    (he : EquicontinuousMetric (fun n x => f n x)) :
+    ∃ g : C(K,𝕜), ∃ φ : ℕ → ℕ, StrictMono φ ∧
+      TendstoUniformly (fun n x => f (φ n) x) g atTop := by
+  let F : ℕ → BoundedContinuousFunction K 𝕜 := fun n =>
+    BoundedContinuousFunction.mkOfCompact (f n)
+  have heq : Equicontinuous (fun n x => F n x) := by
+    apply UniformEquicontinuous.equicontinuous
+    apply Metric.uniformEquicontinuous_iff.mpr
+    intro ε hε
+    obtain ⟨δ,hδ,h⟩ := he ε hε
+    exact ⟨δ,hδ,fun x y hxy n => by simpa [F,dist_eq_norm] using h x y hxy n⟩
+  let A := Set.range F
+  have heA : Equicontinuous (fun a : A => (a.val : K → 𝕜)) := by
+    have h := heq
+    exact?
+  have hcompact : IsCompact (closure A) := by
+    apply BoundedContinuousFunction.arzela_ascoli (Metric.closedBall (0 : 𝕜) M)
+      (isCompact_closedBall _ _) A
+    · intro a x ha
+      obtain ⟨n,rfl⟩ := ha
+      simpa [F,Metric.mem_closedBall,dist_zero_right] using hb n x
+    · exact heA
+  obtain ⟨g,hg,φ,hφ,ht⟩ := hcompact.tendsto_subseq (fun n => subset_closure (Set.mem_range_self n))
+  refine ⟨g.toContinuousMap,φ,hφ,?_⟩
+  exact BoundedContinuousFunction.tendsto_iff_tendstoUniformly.mp ht
+
+
+-- ANA1-P-10.2 [partial_candidate / supplement]
+-- Real-linear differential is complex-linear precisely when it commutes with
+-- multiplication by i. Its values are then determined by the image of 1.
+theorem real_linear_mul_I_iff (L : ℂ →L[ℝ] ℂ) :
+    L Complex.I = Complex.I * L 1 ↔ ∀ w : ℂ, L w = w * L 1 := by
+  constructor
+  · intro h w
+    have hw : w = w.re • (1 : ℂ) + w.im • Complex.I := by
+      simpa [Complex.real_smul] using (Complex.re_add_im w).symm
+    calc
+      L w = L (w.re • (1 : ℂ) + w.im • Complex.I) := congrArg L hw
+      _ = w.re • L 1 + w.im • L Complex.I := by rw [map_add,map_smul,map_smul]
+      _ = w * L 1 := by rw [h]; conv_rhs => rw [hw]; simp [Complex.real_smul]; ring
+  · intro h
+    exact h Complex.I
+
+theorem p10_2_cr_matrix (L : ℂ →L[ℝ] ℂ) :
+    ((L 1).re = (L Complex.I).im ∧ (L Complex.I).re = -(L 1).im) ↔
+      ∀ w : ℂ, L w = w * L 1 := by
+  rw [← real_linear_mul_I_iff]
+  constructor
+  · rintro ⟨h₁,h₂⟩
+    apply Complex.ext
+    · simpa [Complex.mul_re] using h₂
+    · simpa [Complex.mul_im] using h₁.symm
+  · intro h
+    rw [h]
+    simp [Complex.mul_re,Complex.mul_im]
+
+theorem p10_2_cr_converse (f : ℂ → ℂ) (z : ℂ) (L : ℂ →L[ℝ] ℂ)
+    (hL : HasFDerivAt f L z)
+    (hcr : (L 1).re = (L Complex.I).im ∧ (L Complex.I).re = -(L 1).im) :
+    HasDerivAt f (L 1) z := by
+  apply HasDerivAt.of_isLittleO
+  have hl := hL.isLittleO
+  have hm := (p10_2_cr_matrix L).mp hcr
+  simpa only [hm,smul_eq_mul] using hl
+
+theorem p10_2_cr_forward (f : ℂ → ℂ) (z d : ℂ) (h : HasDerivAt f d z) :
+    ∃ L : ℂ →L[ℝ] ℂ, HasFDerivAt f L z ∧
+      (L 1).re = (L Complex.I).im ∧ (L Complex.I).re = -(L 1).im ∧ L 1 = d := by
+  refine ⟨d • (1 : ℂ →L[ℝ] ℂ), h.complexToReal_fderiv, ?_⟩
+  simp [Complex.mul_re,Complex.mul_im]
+-- The identification of the four coordinate partial derivatives with these
+-- entries, and the C¹-coordinate criterion for real differentiability, remain.
+
+
+-- ANA1-P-10.7 [full_candidate / supplement]
+theorem p10_7_real_similarity (f : ℂ → ℂ) (z d : ℂ)
+    (hd : HasDerivAt f d z) (hn : d ≠ 0) :
+    ∃ L : ℂ →L[ℝ] ℂ, HasFDerivAt f L z ∧ Function.Bijective L ∧
+      (∀ v : ℂ, ‖L v‖ = ‖d‖*‖v‖) ∧
+      (∀ v w : ℂ, (L v).re*(L w).re + (L v).im*(L w).im =
+        ‖d‖^2*(v.re*w.re+v.im*w.im)) := by
+  let L : ℂ →L[ℝ] ℂ := d • (1 : ℂ →L[ℝ] ℂ)
+  have hL (v : ℂ) : L v = d*v := by simp [L,smul_eq_mul]
+  refine ⟨L,hd.complexToReal_fderiv,⟨?_,?_⟩,?_,?_⟩
+  · intro v w h
+    rw [hL,hL] at h
+    exact mul_left_cancel₀ hn h
+  · intro v
+    refine ⟨d⁻¹*v,?_⟩
+    rw [hL,← mul_assoc,mul_inv_cancel₀ hn,one_mul]
+  · intro v
+    rw [hL,norm_mul]
+  · intro v w
+    rw [hL,hL,RCLike.norm_sq_eq_def]
+    simp only [Complex.mul_re,Complex.mul_im,RCLike.re_to_complex,RCLike.im_to_complex]
+    ring
+
 -- Axiom audit of every declaration in this development file.
 #print axioms d1_1
 #print axioms p1_2
@@ -2362,5 +2610,26 @@ theorem c15_6_circle_repr {T : ℝ} [Fact (0 < T)]
 #print axioms symmetric_integer_intervals_tendsto
 #print axioms t15_1_symmetric_circle
 #print axioms c15_6_circle_repr
+#print axioms t1_5_tendsto
+#print axioms t1_5_open
+#print axioms t1_5_cauchy
+#print axioms CZeroSpace
+#print axioms d3_4_czero_tends
+#print axioms czeroOfSequence
+#print axioms d3_4_czero_coe
+#print axioms d3_4_inf_membership
+#print axioms d3_4_one_membership
+#print axioms d3_4_inf_norm
+#print axioms d3_4_one_norm
+#print axioms d3_4_czero_norm
+#print axioms t3_5_czero
+#print axioms t3_8_inner
+#print axioms t3_8_dense_finite_support
+#print axioms t4_10_ascoli
+#print axioms real_linear_mul_I_iff
+#print axioms p10_2_cr_matrix
+#print axioms p10_2_cr_converse
+#print axioms p10_2_cr_forward
+#print axioms p10_7_real_similarity
 end
 end Tokuron.ANA1
