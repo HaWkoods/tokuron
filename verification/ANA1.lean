@@ -1084,6 +1084,255 @@ theorem p14_2_square_zero (N : ℕ) : FejerSquare N 0 = (N+1 : ℝ) := by
     Finset.card_range, nsmul_eq_mul, mul_one, Complex.norm_natCast, Nat.cast_add, Nat.cast_one]
   field_simp
 
+
+-- ANA1-T-5.1: Darboux realization, corresponding to CAL2-D-1.1 and D-1.3.
+-- Partitions are strictly increasing up to their last index. For a=b the
+-- single-point partition has no intervals, giving integral zero.
+structure DPartition (a b : ℝ) where
+  n : ℕ
+  point : ℕ → ℝ
+  mono : Monotone point
+  first : point 0 = a
+  last : point n = b
+  strict_step : ∀ i < n, point i < point (i+1)
+
+def DBounded (a b : ℝ) (f : ℝ → ℝ) : Prop :=
+  ∃ M : ℝ, 0 ≤ M ∧ ∀ x ∈ Icc a b, |f x| ≤ M
+
+def DPartWidth {a b : ℝ} (P : DPartition a b) (i : ℕ) : ℝ :=
+  P.point (i+1) - P.point i
+
+theorem dpart_width_nonneg {a b : ℝ} (P : DPartition a b) (i : ℕ) :
+    0 ≤ DPartWidth P i := sub_nonneg.mpr (P.mono (by omega))
+
+theorem dpart_nonempty {a b : ℝ} (hab : a ≤ b) : Nonempty (DPartition a b) := by
+  rcases eq_or_lt_of_le hab with h | h
+  · subst b
+    exact ⟨⟨0, fun _ => a, fun _ _ _ => le_rfl, rfl, rfl,
+      fun i hi => False.elim (Nat.not_lt_zero i hi)⟩⟩
+  · refine ⟨⟨1, fun i => if i=0 then a else b, ?_, by simp, by simp, ?_⟩⟩
+    · intro i j hij
+      by_cases hi : i=0
+      · by_cases hj : j=0 <;> simp [hi, hj, hab]
+      · have hj : j ≠ 0 := by omega
+        simp [hi, hj]
+    · intro i hi
+      have hi0 : i=0 := by omega
+      simp [hi0, h]
+
+theorem dpart_sum_width {a b : ℝ} (P : DPartition a b) :
+    (∑ i ∈ Finset.range P.n, DPartWidth P i) = b-a := by
+  have ht (m : ℕ) :
+      (∑ i ∈ Finset.range m, DPartWidth P i) = P.point m-P.point 0 := by
+    induction m with
+    | zero => simp
+    | succ m ih =>
+      rw [Finset.sum_range_succ, ih, DPartWidth]
+      ring
+  rw [ht, P.first, P.last]
+
+theorem dpart_interval_subset {a b : ℝ} (P : DPartition a b)
+    {i : ℕ} (hi : i < P.n) :
+    Icc (P.point i) (P.point (i+1)) ⊆ Icc a b := by
+  intro x hx
+  constructor
+  · rw [← P.first]
+    exact (P.mono (Nat.zero_le i)).trans hx.1
+  · rw [← P.last]
+    exact hx.2.trans (P.mono (by omega))
+
+def DLocal (upper : Bool) (f : ℝ → ℝ) (l u : ℝ) : ℝ :=
+  if upper then sSup (f '' Icc l u) else sInf (f '' Icc l u)
+
+def DSum {a b : ℝ} (upper : Bool) (f : ℝ → ℝ) (P : DPartition a b) : ℝ :=
+  ∑ i ∈ Finset.range P.n, DLocal upper f (P.point i) (P.point (i+1)) * DPartWidth P i
+
+-- Upper integral = infimum of upper sums; lower integral = supremum of lower sums.
+def DIntegral (a b : ℝ) (upper : Bool) (f : ℝ → ℝ) : ℝ :=
+  if upper then sInf (Set.range (DSum (a := a) (b := b) true f))
+  else sSup (Set.range (DSum (a := a) (b := b) false f))
+
+def DIntegrable (a b : ℝ) (f : ℝ → ℝ) : Prop :=
+  DBounded a b f ∧ DIntegral a b false f = DIntegral a b true f
+
+theorem dlocal_image_bounded (f : ℝ → ℝ) (l u M : ℝ)
+    (h : ∀ x ∈ Icc l u, |f x| ≤ M) :
+    BddBelow (f '' Icc l u) ∧ BddAbove (f '' Icc l u) := by
+  constructor
+  · refine ⟨-M, ?_⟩
+    rintro y ⟨x,hx,rfl⟩
+    exact (abs_le.mp (h x hx)).1
+  · refine ⟨M, ?_⟩
+    rintro y ⟨x,hx,rfl⟩
+    exact (abs_le.mp (h x hx)).2
+
+theorem dlocal_bound (upper : Bool) (f : ℝ → ℝ) (l u M : ℝ)
+    (hlu : l ≤ u) (h : ∀ x ∈ Icc l u, |f x| ≤ M) :
+    |DLocal upper f l u| ≤ M := by
+  have hn : (f '' Icc l u).Nonempty := ⟨f l, ⟨l, ⟨le_rfl,hlu⟩,rfl⟩⟩
+  obtain ⟨hb,ha⟩ := dlocal_image_bounded f l u M h
+  have hpoint : f l ∈ f '' Icc l u := ⟨l,⟨le_rfl,hlu⟩,rfl⟩
+  have hfl := abs_le.mp (h l ⟨le_rfl,hlu⟩)
+  cases upper
+  · simp only [DLocal, Bool.false_eq_true, if_false]
+    apply abs_le.mpr
+    exact ⟨le_csInf hn (by rintro y ⟨x,hx,rfl⟩; exact (abs_le.mp (h x hx)).1),
+      (csInf_le hb hpoint).trans hfl.2⟩
+  · simp only [DLocal, if_true]
+    apply abs_le.mpr
+    exact ⟨hfl.1.trans (le_csSup ha hpoint),
+      csSup_le hn (by rintro y ⟨x,hx,rfl⟩; exact (abs_le.mp (h x hx)).2)⟩
+
+theorem dlocal_le_add (upper : Bool) (f g : ℝ → ℝ) (l u e M N : ℝ)
+    (hlu : l ≤ u)
+    (hf : ∀ x ∈ Icc l u, |f x| ≤ M)
+    (hg : ∀ x ∈ Icc l u, |g x| ≤ N)
+    (h : ∀ x ∈ Icc l u, f x ≤ g x + e) :
+    DLocal upper f l u ≤ DLocal upper g l u + e := by
+  have hnf : (f '' Icc l u).Nonempty := ⟨f l, ⟨l, ⟨le_rfl,hlu⟩,rfl⟩⟩
+  have hng : (g '' Icc l u).Nonempty := ⟨g l, ⟨l, ⟨le_rfl,hlu⟩,rfl⟩⟩
+  obtain ⟨hfb,hfa⟩ := dlocal_image_bounded f l u M hf
+  obtain ⟨hgb,hga⟩ := dlocal_image_bounded g l u N hg
+  cases upper
+  · simp only [DLocal, Bool.false_eq_true, if_false]
+    have hh : sInf (f '' Icc l u)-e ≤ sInf (g '' Icc l u) := by
+      apply le_csInf hng
+      rintro y ⟨x,hx,rfl⟩
+      have hf' := csInf_le hfb (show f x ∈ f '' Icc l u from ⟨x,hx,rfl⟩)
+      linarith [h x hx]
+    linarith
+  · simp only [DLocal, if_true]
+    apply csSup_le hnf
+    rintro y ⟨x,hx,rfl⟩
+    exact (h x hx).trans (add_le_add_right
+      (le_csSup hga (show g x ∈ g '' Icc l u from ⟨x,hx,rfl⟩)) e)
+
+theorem dsum_bound {a b : ℝ} (upper : Bool) (f : ℝ → ℝ) (P : DPartition a b)
+    (M : ℝ) (hf : ∀ x ∈ Icc a b, |f x| ≤ M) :
+    |DSum upper f P| ≤ M*(b-a) := by
+  have hb (i : ℕ) (hi : i ∈ Finset.range P.n) :
+      |DLocal upper f (P.point i) (P.point (i+1)) * DPartWidth P i| ≤ M * DPartWidth P i := by
+    rw [abs_mul, abs_of_nonneg (dpart_width_nonneg P i)]
+    exact mul_le_mul_of_nonneg_right
+      (dlocal_bound upper f _ _ M (P.mono (by omega))
+        (fun x hx => hf x (dpart_interval_subset P (Finset.mem_range.mp hi) hx)))
+      (dpart_width_nonneg P i)
+  calc
+    |DSum upper f P| ≤ ∑ i ∈ Finset.range P.n,
+        |DLocal upper f (P.point i) (P.point (i+1)) * DPartWidth P i| := by
+      simpa only [DSum, Real.norm_eq_abs] using
+        (norm_sum_le (Finset.range P.n)
+          (fun i => DLocal upper f (P.point i) (P.point (i+1)) * DPartWidth P i))
+    _ ≤ ∑ i ∈ Finset.range P.n, M * DPartWidth P i := Finset.sum_le_sum hb
+    _ = M*(b-a) := by rw [← Finset.mul_sum, dpart_sum_width]
+
+theorem dsum_le_add {a b : ℝ} (upper : Bool) (f g : ℝ → ℝ)
+    (P : DPartition a b) (e M N : ℝ)
+    (hf : ∀ x ∈ Icc a b, |f x| ≤ M)
+    (hg : ∀ x ∈ Icc a b, |g x| ≤ N)
+    (h : ∀ x ∈ Icc a b, f x ≤ g x + e) :
+    DSum upper f P ≤ DSum upper g P + e*(b-a) := by
+  calc
+    DSum upper f P ≤ ∑ i ∈ Finset.range P.n,
+        (DLocal upper g (P.point i) (P.point (i+1)) + e) * DPartWidth P i := by
+      unfold DSum
+      apply Finset.sum_le_sum
+      intro i hi
+      have hs := dpart_interval_subset P (Finset.mem_range.mp hi)
+      exact mul_le_mul_of_nonneg_right
+        (dlocal_le_add upper f g _ _ e M N (P.mono (by omega))
+          (fun x hx => hf x (hs hx)) (fun x hx => hg x (hs hx)) (fun x hx => h x (hs hx)))
+        (dpart_width_nonneg P i)
+    _ = DSum upper g P + e*(b-a) := by
+      simp only [add_mul, Finset.sum_add_distrib, DSum]
+      rw [← Finset.mul_sum, dpart_sum_width]
+
+theorem dintegral_range_bounded {a b : ℝ} (upper : Bool) (f : ℝ → ℝ)
+    (hf : DBounded a b f) :
+    BddBelow (Set.range (DSum (a:=a) (b:=b) upper f)) ∧
+    BddAbove (Set.range (DSum (a:=a) (b:=b) upper f)) := by
+  obtain ⟨M, hM, h⟩ := hf
+  constructor
+  · refine ⟨-(M*(b-a)), ?_⟩
+    rintro y ⟨P,rfl⟩
+    exact (abs_le.mp (dsum_bound upper f P M h)).1
+  · refine ⟨M*(b-a), ?_⟩
+    rintro y ⟨P,rfl⟩
+    exact (abs_le.mp (dsum_bound upper f P M h)).2
+
+theorem dintegral_le_add (a b : ℝ) (hab : a ≤ b)
+    (upper : Bool) (f g : ℝ → ℝ) (e : ℝ)
+    (hf : DBounded a b f) (hg : DBounded a b g)
+    (h : ∀ x ∈ Icc a b, f x ≤ g x + e) :
+    DIntegral a b upper f ≤ DIntegral a b upper g + e*(b-a) := by
+  haveI : Nonempty (DPartition a b) := dpart_nonempty hab
+  obtain ⟨M, hM, hfM⟩ := hf
+  obtain ⟨N, hN, hgN⟩ := hg
+  have hcmp (P : DPartition a b) :=
+    dsum_le_add upper f g P e M N hfM hgN h
+  obtain ⟨hfb,hfa⟩ := dintegral_range_bounded upper f ⟨M,hM,hfM⟩
+  obtain ⟨hgb,hga⟩ := dintegral_range_bounded upper g ⟨N,hN,hgN⟩
+  cases upper
+  · simp only [DIntegral, Bool.false_eq_true, if_false]
+    apply csSup_le (Set.range_nonempty _)
+    rintro y ⟨P,rfl⟩
+    exact (hcmp P).trans
+      (add_le_add_right (le_csSup hga ⟨P,rfl⟩) _)
+  · simp only [DIntegral, if_true]
+    have hh : sInf (Set.range (DSum (a:=a) (b:=b) true f)) - e*(b-a) ≤
+        sInf (Set.range (DSum (a:=a) (b:=b) true g)) := by
+      apply le_csInf (Set.range_nonempty _)
+      rintro y ⟨P,rfl⟩
+      have hh' := csInf_le hfb (show DSum true f P ∈ Set.range (DSum (a:=a) (b:=b) true f) from ⟨P,rfl⟩)
+      linarith [hcmp P]
+    linarith
+
+theorem dintegral_uniform_bound (a b : ℝ) (hab : a ≤ b) (upper : Bool)
+    (f g : ℝ → ℝ) (e : ℝ) (hf : DBounded a b f) (hg : DBounded a b g)
+    (h : ∀ x ∈ Icc a b, |f x - g x| ≤ e) :
+    |DIntegral a b upper f - DIntegral a b upper g| ≤ e*(b-a) := by
+  have h1 := dintegral_le_add a b hab upper f g e hf hg
+    (fun x hx => by have hh := abs_le.mp (h x hx); linarith)
+  have h2 := dintegral_le_add a b hab upper g f e hg hf
+    (fun x hx => by have hh := abs_le.mp (h x hx); linarith)
+  exact abs_le.mpr ⟨by linarith, by linarith⟩
+
+-- The actual uniform-limit theorem for real Darboux integration.
+-- Does not assume measurability or use a Lebesgue integral.
+theorem t5_1_darboux (a b : ℝ) (hab : a ≤ b) (f : ℕ → ℝ → ℝ) (g : ℝ → ℝ)
+    (hf : ∀ n, DIntegrable a b (f n))
+    (hu : ∀ e : ℝ, 0 < e → ∃ N : ℕ, ∀ n ≥ N, ∀ x ∈ Icc a b, |f n x-g x| < e) :
+    DIntegrable a b g ∧
+    Tendsto (fun n => DIntegral a b false (f n)) atTop (𝓝 (DIntegral a b false g)) := by
+  obtain ⟨N, hN⟩ := hu 1 zero_lt_one
+  obtain ⟨M, hM, hMf⟩ := (hf N).1
+  have hg : DBounded a b g := by
+    refine ⟨M+1, by linarith, ?_⟩
+    intro x hx
+    have h1 := abs_le.mp (hN N le_rfl x hx).le
+    have h2 := abs_le.mp (hMf x hx)
+    exact abs_le.mpr ⟨by linarith, by linarith⟩
+  have ht (upper : Bool) :
+      Tendsto (fun n => DIntegral a b upper (f n)) atTop (𝓝 (DIntegral a b upper g)) := by
+    rw [Metric.tendsto_nhds]
+    intro e he
+    let d := e/(b-a+1)
+    have hp : 0 < b-a+1 := by linarith
+    have hd : 0 < d := div_pos he hp
+    obtain ⟨K,hK⟩ := hu d hd
+    refine eventually_atTop.2 ⟨K, ?_⟩
+    intro n hn
+    have hbound := dintegral_uniform_bound a b hab upper (f n) g d (hf n).1 hg
+      (fun x hx => (hK n hn x hx).le)
+    have heq : d*(b-a+1) = e := by
+      dsimp [d]
+      field_simp
+    rw [dist_eq_norm, Real.norm_eq_abs]
+    linarith
+  have ht' : Tendsto (fun n => DIntegral a b false (f n)) atTop (𝓝 (DIntegral a b true g)) :=
+    (ht true).congr (fun n => (hf n).2.symm)
+  exact ⟨⟨hg, tendsto_nhds_unique (ht false) ht'⟩, ht false⟩
+
 -- Axiom audit of every declaration in this development file.
 #print axioms d1_1
 #print axioms p1_2
@@ -1217,5 +1466,25 @@ theorem p14_2_square_zero (N : ℕ) : FejerSquare N 0 = (N+1 : ℝ) := by
 #print axioms FejerSquare
 #print axioms p14_2_square_nonneg
 #print axioms p14_2_square_zero
+#print axioms DPartition
+#print axioms DBounded
+#print axioms DPartWidth
+#print axioms dpart_width_nonneg
+#print axioms dpart_nonempty
+#print axioms dpart_sum_width
+#print axioms dpart_interval_subset
+#print axioms DLocal
+#print axioms DSum
+#print axioms DIntegral
+#print axioms DIntegrable
+#print axioms dlocal_image_bounded
+#print axioms dlocal_bound
+#print axioms dlocal_le_add
+#print axioms dsum_bound
+#print axioms dsum_le_add
+#print axioms dintegral_range_bounded
+#print axioms dintegral_le_add
+#print axioms dintegral_uniform_bound
+#print axioms t5_1_darboux
 end
 end Tokuron.ANA1
