@@ -1666,7 +1666,7 @@ theorem t5_1_actual_frame
   change w = dot w (T t) • T t + dot w (N t) • N t + dot w (B t) • B t at hw
   change z = dot z (T t) • T t + dot z (N t) • N t + dot z (B t) • B t at hz
   rw [hwt,hwn,zero_smul,add_zero] at hw
-  rw [hzt,hzz,zero_smul,zero_add,add_zero] at hz
+  simp only [hzt,hzz,zero_smul,zero_add,add_zero] at hz
   change HasDerivAt N ((-k) • T t +
       torsionFromFrame (deriv B t) (N t) • B t) t ∧
     HasDerivAt B ((-torsionFromFrame (deriv B t) (N t)) • N t) t
