@@ -5,12 +5,11 @@
   "ledger_blob": "b99fdfa03d5fa1622778bce0e6a91ff914056049",
   "pdf_blob": "6094d4758c764f432dc96075d20eebe3ba3db0c6",
   "lean_path": "verification/ANA1.lean",
-  "lean_blob": "8ad330a9b89743732bc60c81512397bac7173c74",
-  "lean_commit": "49ea5947d1b9a1689529b99eec67ae6ac31d959a",
+  "lean_blob": "39d34436c0c90f09a0fe3aa308134384e3bf88f9",
+  "lean_commit": "2b5c7dc374e82ddaa99a7c75510a6f42c500819a",
   "counts": {
-    "full_candidate": 54,
-    "partial_candidate": 29,
-    "not_started": 6
+    "full_candidate": 56,
+    "partial_candidate": 33
   },
   "targets": [
     {
@@ -700,10 +699,12 @@
     {
       "id": "ANA1-D-12.1",
       "title": "Fourier係数と部分和",
-      "status": "partial_candidate",
+      "status": "full_candidate",
       "declarations": [
         "FourierCoeffInterval",
-        "FourierSumInterval"
+        "FourierSumInterval",
+        "FourierCoeffD",
+        "FourierSumD"
       ],
       "execution": "not_run"
     },
@@ -722,7 +723,9 @@
       "status": "partial_candidate",
       "declarations": [
         "MeanSquare",
-        "IntegralInner"
+        "IntegralInner",
+        "IntegralInnerD",
+        "MeanSquareNormD"
       ],
       "execution": "not_run"
     },
@@ -739,23 +742,32 @@
     {
       "id": "ANA1-P-12.5",
       "title": "実Fourier係数",
-      "status": "not_started",
-      "declarations": [],
+      "status": "partial_candidate",
+      "declarations": [
+        "dlocal_neg",
+        "dsum_neg",
+        "dintegral_neg",
+        "cdintegral_conj",
+        "p12_5_conj_d"
+      ],
       "execution": "not_run"
     },
     {
       "id": "ANA1-P-12.7",
       "title": "平均二乗ノルムと積分内積",
-      "status": "not_started",
-      "declarations": [],
+      "status": "partial_candidate",
+      "declarations": [
+        "p12_7_circle_bound"
+      ],
       "execution": "not_run"
     },
     {
       "id": "ANA1-D-13.1",
       "title": "周期畳み込み",
-      "status": "partial_candidate",
+      "status": "full_candidate",
       "declarations": [
-        "PeriodicConvolution"
+        "PeriodicConvolution",
+        "PeriodicConvolutionD"
       ],
       "execution": "not_run"
     },
@@ -781,22 +793,28 @@
     {
       "id": "ANA1-T-13.4",
       "title": "一点におけるFourier収束",
-      "status": "not_started",
-      "declarations": [],
+      "status": "partial_candidate",
+      "declarations": [
+        "pointwise_fourier_oscillatory_remainder"
+      ],
       "execution": "not_run"
     },
     {
       "id": "ANA1-C-13.5",
       "title": "微分可能な点での収束",
-      "status": "not_started",
-      "declarations": [],
+      "status": "partial_candidate",
+      "declarations": [
+        "differentiable_local_linear_bound"
+      ],
       "execution": "not_run"
     },
     {
       "id": "ANA1-C-13.7",
       "title": "Fourier部分和の局所化原理",
-      "status": "not_started",
-      "declarations": [],
+      "status": "partial_candidate",
+      "declarations": [
+        "localization_difference_bound"
+      ],
       "execution": "not_run"
     },
     {
@@ -805,7 +823,8 @@
       "status": "full_candidate",
       "declarations": [
         "FejerAverage",
-        "FejerKernel"
+        "FejerKernel",
+        "FejerAverageD"
       ],
       "execution": "not_run"
     },
@@ -823,8 +842,10 @@
     {
       "id": "ANA1-T-14.3",
       "title": "Fejérの定理",
-      "status": "not_started",
-      "declarations": [],
+      "status": "partial_candidate",
+      "declarations": [
+        "uniform_approximation_from_dense"
+      ],
       "execution": "not_run"
     },
     {
@@ -860,7 +881,9 @@
       "status": "partial_candidate",
       "declarations": [
         "t15_1_parseval",
-        "t15_1_sum"
+        "t15_1_sum",
+        "symmetric_integer_intervals_tendsto",
+        "t15_1_symmetric_circle"
       ],
       "execution": "not_run"
     },
@@ -887,12 +910,13 @@
       "title": "二乗可和列としてのFourier係数",
       "status": "partial_candidate",
       "declarations": [
-        "c15_6_sq_summable"
+        "c15_6_sq_summable",
+        "c15_6_circle_repr"
       ],
       "execution": "not_run"
     }
   ],
-  "theorem_audits": 131,
+  "theorem_audits": 144,
   "notes": [
     "full_candidate は全主張に対応する候補であり、型検査・意味照合未完。exact? は実行前の探索戦術。",
     "partial_candidate の補助結果は対象の完成に数えない。Riemann・Bochner積分の同一性は未証明。",
@@ -902,7 +926,8 @@
     "ANA1-T-5.1 はCAL2-D-1.1/D-1.3に従う狭義単調分割・上和下和・上積分下積分を独自定義し、一様評価と極限交換を直接記述。Bochner積分との同一性は仮定していない。a=b は長さ0の分割。型検査未実施。",
     "Dirichlet判定法とAbelの閉区間一様収束を、順序付き部分和と有限Abel変換の定量評価から直接形式化。Abelの端点の条件収束を無条件和tsumで置き換えていない。コンパイル未実施。",
     "複素Riemann積分をDarboux積分の実部・虚部で定義。実変数・実/複素値の閉区間上の導関数一様極限定理、開区間の広義一様極限を追加。実行未確認。",
-    "Taylor展開の十分条件はLagrange剰余項と幾何級数による直接証明。中心移動は多重線形冪級数版の半径まで対応、二項係数の式・項別Riemann積分は未完。複素指数表示と局所コンパクト性を補完。"
+    "Taylor展開の十分条件はLagrange剰余項と幾何級数による直接証明。中心移動は多重線形冪級数版の半径まで対応、二項係数の式・項別Riemann積分は未完。複素指数表示と局所コンパクト性を補完。",
+    "Fourier係数、部分和、畳み込み、Fejér平均を複素Darboux積分で定義。Riemann積分の符号・共役の関係、係数対称性の一部、微分可能点と局所化の評価、振動積分の帰結、稠密集合上の収束からの一般近似定理、L²対称部分和の収束を追加。核の恒等式・Riemann橋渡し等は部分候補。未着手項目はなくなったが全体完成ではない。"
   ],
-  "declaration_audits": 172
+  "declaration_audits": 191
 }
