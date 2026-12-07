@@ -67,10 +67,10 @@
     }
   ],
   "target_count": 105,
-  "partial_candidate_count": 81,
-  "unformalized_count": 24,
+  "partial_candidate_count": 82,
+  "unformalized_count": 23,
   "complete_verified_count": 0,
-  "execution": "Diagnostic run 47936732527 on prior source failed; repair candidate unverified.",
+  "execution": "Diagnostic 002 failed with 7 errors in 3 declarations; new frame differentiation and repairs pending diagnostic 003.",
   "audit_declarations": [
     "V",
     "V2",
@@ -248,7 +248,18 @@
     "PiecewiseSmoothPath",
     "intrinsicDistance",
     "p15_12_intrinsic_lower",
-    "p15_9_stationary_scalar"
+    "p15_9_stationary_scalar",
+    "enorm_smul",
+    "hasDerivAt_enorm",
+    "normalizing_unit",
+    "p4_7_curvature",
+    "p3_7_signed_reparam",
+    "cross_cross_right",
+    "orthogonal_frame_unique_zero",
+    "dot_sub_left",
+    "frame_decomposition",
+    "t5_1_actual_frame",
+    "p4_3_plane_of_zero_torsion"
   ],
   "targets": [
     {
@@ -577,7 +588,8 @@
       "lecture": 3,
       "status": "partial_candidate_unexecuted",
       "declarations": [
-        "p3_7_det"
+        "p3_7_det",
+        "p3_7_signed_reparam"
       ],
       "statement_tex": "向きを反転する再パラメータ化は符号付き曲率の符号を反転させる．また平面の直交変換 $Q$ による曲率の変化は $\\widetilde\\kappa=(\\det Q)\\kappa$ である．",
       "source": {
@@ -631,7 +643,9 @@
         "unitTangent",
         "principalNormal",
         "binormal",
-        "torsionFromFrame"
+        "torsionFromFrame",
+        "normalizing_unit",
+        "hasDerivAt_enorm"
       ],
       "statement_tex": "単位速度空間曲線について $T=\\alpha'$，$\\kappa=|T'|$ とし，$\\kappa>0$ の範囲で $N=T'/\\kappa,\\ B=T\\times N$ とおく．捩率は $\\tau=-\\langle B',N\\rangle$ と定める．",
       "source": {
@@ -663,8 +677,10 @@
       "id": "CUR-P-4.3",
       "title": "平面性の判定",
       "lecture": 4,
-      "status": "not_formalized",
-      "declarations": [],
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "p4_3_plane_of_zero_torsion"
+      ],
       "statement_tex": "$\\kappa>0$ の連結区間において $\\tau=0$ であることと，曲線がある平面に含まれることは同値である．",
       "source": {
         "path": "lectures/CUR/04.tex",
@@ -695,7 +711,8 @@
       "declarations": [
         "p4_7_torsion",
         "cross_reparam",
-        "triple_reparam"
+        "triple_reparam",
+        "p4_7_curvature"
       ],
       "statement_tex": "正則な再パラメータ化は曲率を保存し，捩率が定義される点では捩率も保存する．",
       "source": {
@@ -744,7 +761,9 @@
       "status": "partial_candidate_unexecuted",
       "declarations": [
         "frenetMatrix",
-        "t5_1_skew"
+        "t5_1_skew",
+        "frame_decomposition",
+        "t5_1_actual_frame"
       ],
       "statement_tex": "$\\kappa>0$ の単位速度空間曲線について\n\\[\n T'=\\kappa N,\\quad N'=-\\kappa T+\\tau B,\\quad B'=-\\tau N.\n\\]",
       "source": {
@@ -1951,7 +1970,8 @@
     "No execution request until all targets covered and checked.",
     "Analytic bridge additions prove derivative identities and local ODE existence candidates, but global intervals, regularity, uniqueness and manifold correspondence are incomplete.",
     "Gauss–Codazzi coefficient proof now included from moving-frame mixed derivative compatibility; smooth chart-to-frame construction and proof of the exact compatibility hypotheses from the geometric definitions remain to be connected.",
-    "Corrected ContDiff order from ⊤ (analytic ω) to ∞ (smooth). Added actual local scalar inverse/graph candidates, arc-length primitive identities (not polygonal length equality), bilinear coordinate criterion, compactness bounds (ambient norm must be identified with Euclidean length), intrinsic path infimum and chord lower bound. Full smoothness/interval and geometric compatibility obligations remain."
+    "Corrected ContDiff order from ⊤ (analytic ω) to ∞ (smooth). Added actual local scalar inverse/graph candidates, arc-length primitive identities (not polygonal length equality), bilinear coordinate criterion, compactness bounds (ambient norm must be identified with Euclidean length), intrinsic path infimum and chord lower bound. Full smoothness/interval and geometric compatibility obligations remain.",
+    "Added actual Frenet differentiation of a differentiable orthonormal pair, curvature scaling and the zero-torsion implication. Deriving the differentiability/orthonormal hypotheses from each regular curve and the converse plane implication still need completion."
   ],
   "diagnostic_runs": [
     {
@@ -1965,6 +1985,23 @@
       "error_count": 19,
       "audit_count": 177,
       "remarks": "Compiler-generated sorryAx dependencies on failed declarations; not proof success. This diagnostic does not establish full manuscript coverage. Fixes applied after this run."
+    },
+    {
+      "source_commit": "50ab8af4d5468b7b29dc2eec20703df849a984a6",
+      "diagnostic_commit": "3148fd1872aae45bafefda4560c698ad53d76509",
+      "run_id": 47937347253,
+      "job_id": 147041414769,
+      "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "lean": "4.36.0",
+      "outcome": "compile_failed",
+      "error_count": 7,
+      "audit_count": 177,
+      "failed_audit_declarations": [
+        "t13_2_gauss_coeff",
+        "t13_2_codazzi_coeff",
+        "periodic_primitive_shift"
+      ],
+      "remarks": "Three declarations still fail; fixes applied. New Frenet declarations added after this diagnostic; not included in its audit."
     }
   ]
 }
