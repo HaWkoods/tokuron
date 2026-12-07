@@ -2684,7 +2684,9 @@ theorem p7_10_normal_sign (X : V2 → V3) (U : Set V2) (n m : V2 → V3)
   have hd : Disjoint (Ioi (0:ℝ)) (Iio 0) := by
     rw [Set.disjoint_left]
     intro x hx hy
-    exact (not_lt_of_ge (le_of_lt hx)) hy
+    change 0 < x at hx
+    change x < 0 at hy
+    linarith
   rcases IsPreconnected.subset_or_subset isOpen_Ioi isOpen_Iio hd hsub
       (hU.image f hfc) with hpos | hneg
   · left
@@ -2747,6 +2749,146 @@ theorem p10_7_flat_chart (X n : V2 → V3) (U : Set V2)
   refine ⟨b,f q₀,hunit q₀ hq₀,?_⟩
   intro q hq
   exact hU.is_const_of_fderiv_eq_zero hconn hfd hfzero hq hq₀
+
+
+/-! Euclidean norm bridge. The product norm on V n is not used in
+the geometric length theorem. We transfer to Mathlib's L² norm. -/
+
+def euclideanLift (n : ℕ) : V n ≃L[ℝ] EuclideanSpace ℝ (Fin n) :=
+  (EuclideanSpace.equiv (𝕜 := ℝ) (ι := Fin n)).symm
+
+theorem euclideanLift_norm {n : ℕ} (v : V n) :
+    ‖euclideanLift n v‖ = enorm v := by
+  rw [EuclideanSpace.norm_eq]
+  unfold enorm sqnorm dot
+  congr 1
+  apply Finset.sum_congr rfl
+  intro i hi
+  change ‖v i‖ ^ 2 = v i * v i
+  rw [Real.norm_eq_abs,sq_abs,pow_two]
+
+theorem euclideanLift_deriv {n : ℕ} (γ : ℝ → V n) (t : ℝ)
+    (h : DifferentiableAt ℝ γ t) :
+    deriv (euclideanLift n ∘ γ) t = euclideanLift n (deriv γ t) :=
+  ((euclideanLift n : V n →L[ℝ] EuclideanSpace ℝ (Fin n)).hasFDerivAt.comp_hasDerivAt t
+    h.hasDerivAt).deriv
+
+-- Exact chord estimate in the Euclidean norm, with the actual speed
+-- integral and no use of the length formula itself.
+theorem chord_le_speedIntegral {n : ℕ} (γ : ℝ → V n) (a b : ℝ)
+    (hab : a ≤ b) (hγ : Differentiable ℝ γ) (hd : Continuous (deriv γ)) :
+    enorm (γ b-γ a) ≤ speedIntegral γ a b := by
+  let e := euclideanLift n
+  let f := e ∘ γ
+  have hfd : Differentiable ℝ f := e.differentiable.comp hγ
+  have hde : deriv f = e ∘ deriv γ := by
+    funext t
+    exact euclideanLift_deriv γ t (hγ t)
+  have hdc : Continuous (deriv f) := hde ▸ e.continuous.comp hd
+  have hFTC : (∫ t in a..b, deriv f t)=f b-f a :=
+    intervalIntegral.integral_deriv_eq_sub (fun t _ => hfd t)
+      (hdc.intervalIntegrable a b)
+  have h := intervalIntegral.norm_integral_le_integral_norm
+    (f := deriv f) (μ := MeasureTheory.volume) hab
+  rw [hFTC] at h
+  have hsub : f b-f a=e (γ b-γ a) := by simp [f,map_sub]
+  rw [hsub,euclideanLift_norm] at h
+  simp only [hde,Function.comp_apply,euclideanLift_norm] at h
+  exact h
+
+theorem fin_telescope {m : ℕ} (F : Fin (m+1) → ℝ) :
+    ∑ i : Fin m, (F i.succ-F i.castSucc) = F (Fin.last m)-F 0 := by
+  induction m with
+  | zero => simp
+  | succ m ih =>
+    rw [Fin.sum_univ_succ]
+    have hh := ih (fun i : Fin (m+1) => F i.succ)
+    rw [show (∑ i : Fin m, (F i.succ.succ-F i.succ.castSucc)) =
+        ∑ i : Fin m, ((fun j : Fin (m+1) => F j.succ) i.succ -
+          (fun j : Fin (m+1) => F j.succ) i.castSucc) by
+          apply Finset.sum_congr rfl
+          intro i _
+          congr 2 <;> rfl]
+    rw [hh]
+    simp only [Fin.succ_last]
+    ring
+
+-- CUR-T-2.2: the polygonal supremum cannot exceed the speed integral.
+theorem length_le_speedIntegral {n : ℕ} (γ : ℝ → V n) (a b : ℝ)
+    (hγ : Differentiable ℝ γ) (hd : Continuous (deriv γ)) :
+    curveLength γ a b ≤ ENNReal.ofReal (speedIntegral γ a b) := by
+  unfold curveLength
+  apply sSup_le
+  rintro x ⟨P,rfl⟩
+  apply ENNReal.ofReal_le_ofReal
+  let F : ℝ → ℝ := fun t => speedIntegral γ a t
+  have hsum : (∑ i : Fin P.m, speedIntegral γ (P.t i.castSucc) (P.t i.succ)) =
+      speedIntegral γ a b := by
+    have he (i : Fin P.m) : speedIntegral γ (P.t i.castSucc) (P.t i.succ) =
+        F (P.t i.succ)-F (P.t i.castSucc) := by
+      have h := speedIntegral_add γ a (P.t i.castSucc) (P.t i.succ) hd
+      dsimp [F]
+      linarith
+    simp_rw [he]
+    rw [fin_telescope (fun i => F (P.t i)),P.first,P.last]
+    simp [F,speedIntegral]
+  rw [← hsum]
+  unfold polygonLength
+  apply Finset.sum_le_sum
+  intro i _
+  exact chord_le_speedIntegral γ _ _ (le_of_lt (P.mono (Fin.castSucc_lt_succ i))) hγ hd
+
+-- A quantitative chord error for a short interval on which the derivative
+-- varies by at most ε. This is the key lower-bound estimate for the
+-- uniform-partition argument.
+theorem short_chord_error {n : ℕ} (γ : ℝ → V n) (a b ε : ℝ)
+    (hab : a ≤ b) (hγ : Differentiable ℝ γ) (hd : Continuous (deriv γ))
+    (hosc : ∀ t ∈ Icc a b, enorm (deriv γ t-deriv γ a) ≤ ε) :
+    speedIntegral γ a b ≤ enorm (γ b-γ a)+2*ε*(b-a) := by
+  let e := euclideanLift n
+  let f := e ∘ γ
+  let g := e ∘ deriv γ
+  have hg : Continuous g := e.continuous.comp hd
+  have hfd : ∀ t, HasDerivAt f (g t) t := fun t =>
+    (e : V n →L[ℝ] EuclideanSpace ℝ (Fin n)).hasFDerivAt.comp_hasDerivAt t
+      (hγ t).hasDerivAt
+  have hFTC : (∫ t in a..b, g t)=f b-f a :=
+    intervalIntegral.integral_eq_sub_of_hasDerivAt (fun t _ => hfd t)
+      (hg.intervalIntegrable a b)
+  have hdiff : ∀ t ∈ Icc a b, ‖g t-g a‖ ≤ ε := by
+    intro t ht
+    rw [show g t-g a=e (deriv γ t-deriv γ a) by simp [g,map_sub],euclideanLift_norm]
+    exact hosc t ht
+  have herr : ‖(f b-f a)-(b-a) • g a‖ ≤ ε*(b-a) := by
+    have h := intervalIntegral.norm_integral_le_of_norm_le_const
+      (f := fun t => g t-g a) (a := a) (b := b) (C := ε) (by
+        intro t ht
+        exact hdiff t (by
+          rw [uIoc_of_le hab] at ht
+          exact Ioc_subset_Icc_self ht))
+    rw [intervalIntegral.integral_sub (hg.intervalIntegrable a b)
+      (continuous_const.intervalIntegrable a b),hFTC,intervalIntegral.integral_const,
+      abs_of_nonneg (sub_nonneg.mpr hab)] at h
+    exact h
+  have hlow : (b-a)*‖g a‖ ≤ ‖f b-f a‖ + ε*(b-a) := by
+    have h := norm_sub_le (f b-f a) ((f b-f a)-(b-a) • g a)
+    rw [sub_sub_cancel,norm_smul,Real.norm_eq_abs,abs_of_nonneg (sub_nonneg.mpr hab)] at h
+    linarith
+  have hupper : (∫ t in a..b, ‖g t‖) ≤ (b-a)*(‖g a‖+ε) := by
+    rw [← intervalIntegral.integral_const]
+    apply intervalIntegral.integral_mono_on hab (hg.norm.intervalIntegrable a b)
+      (continuous_const.intervalIntegrable a b)
+    intro t ht
+    have h := norm_sub_le (g t-g a) (-g a)
+    rw [sub_neg_eq_add,sub_add_cancel,norm_neg] at h
+    linarith [hdiff t ht]
+  have hnorm : ‖f b-f a‖=enorm (γ b-γ a) := by
+    rw [show f b-f a=e (γ b-γ a) by simp [f,map_sub],euclideanLift_norm]
+  have hspeed : (∫ t in a..b, ‖g t‖)=speedIntegral γ a b := by
+    simp [g,Function.comp_def,euclideanLift_norm,speedIntegral]
+  rw [hnorm] at hlow
+  rw [hspeed] at hupper
+  nlinarith only [hlow,hupper]
 
 end
 end Tokuron.CUR
@@ -2998,4 +3140,11 @@ namespace Tokuron.CUR
 #print axioms dot_continuous
 #print axioms p7_10_normal_sign
 #print axioms p10_7_flat_chart
+#print axioms euclideanLift
+#print axioms euclideanLift_norm
+#print axioms euclideanLift_deriv
+#print axioms chord_le_speedIntegral
+#print axioms fin_telescope
+#print axioms length_le_speedIntegral
+#print axioms short_chord_error
 end Tokuron.CUR
