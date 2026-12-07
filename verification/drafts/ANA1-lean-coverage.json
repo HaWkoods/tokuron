@@ -5,11 +5,11 @@
   "ledger_blob": "b99fdfa03d5fa1622778bce0e6a91ff914056049",
   "pdf_blob": "6094d4758c764f432dc96075d20eebe3ba3db0c6",
   "lean_path": "verification/ANA1.lean",
-  "lean_blob": "41b68b7ef586dc196158d7d7f780d2af29b66ebb",
-  "lean_commit": "1a557f263422b2bac74a5a35a0e722e248f801e3",
+  "lean_blob": "9f7c68dfc4e00a6b2f0240bde3c137dceccff9d6",
+  "lean_commit": "4637a0129fc6da25827ecfdb1e0cb13e159a90ac",
   "counts": {
-    "full_candidate": 76,
-    "partial_candidate": 13
+    "full_candidate": 77,
+    "partial_candidate": 12
   },
   "targets": [
     {
@@ -741,14 +741,17 @@
     {
       "id": "ANA1-P-12.2",
       "title": "周期積分と指数関数の直交性",
-      "status": "partial_candidate",
+      "status": "full_candidate",
       "declarations": [
         "p12_2_circle",
         "fourier_monomial_D",
         "fourier_coeff_bridge",
         "p12_2_periodic_D",
         "fourier_coeff_monomial_D",
-        "p12_2_orthogonal_D"
+        "p12_2_orthogonal_D",
+        "dintegrable_periodic_D",
+        "cdintegrable_periodic_D",
+        "p12_2_periodic_exact_D"
       ],
       "execution": "not_run"
     },
@@ -834,7 +837,10 @@
         "dirichlet_sine_mul",
         "dirichlet_sine_ratio",
         "fourier_sum_reflected_integral",
-        "dirichlet_integral_normalized"
+        "dirichlet_integral_normalized",
+        "fourier_sum_convolution_D",
+        "dirichlet_value_zero_D",
+        "dirichlet_normalized_D"
       ],
       "execution": "not_run"
     },
@@ -916,7 +922,10 @@
         "fejer_localization_bound",
         "fejer_integral_shift_D",
         "fejer_average_kernel_D",
-        "fejer_square_integral_shift"
+        "fejer_square_integral_shift",
+        "fejer_average_convolution_D",
+        "fejer_even_D",
+        "fejer_normalized_D"
       ],
       "execution": "not_run"
     },
@@ -1025,7 +1034,7 @@
       "execution": "not_run"
     }
   ],
-  "theorem_audits": 336,
+  "theorem_audits": 346,
   "notes": [
     "full_candidate は全主張に対応する候補であり、型検査・意味照合未完。exact? は実行前の探索戦術。",
     "partial_candidate の補助結果は対象の完成に数えない。Riemann・Bochner積分の同一性は未証明。",
@@ -1051,9 +1060,10 @@
     "連続周期関数のAddCircle上の連続関数への持上げ、原稿のFejér平均との一致、複素線形作用素の構成とノルム1、単項式上のCesàro収束からStone–Weierstrass稠密性を用いる別証明による一様収束、有限三角多項式近似と全係数による一意性を追加。14.3/14.4/14.6を全主張候補に更新。いずれも型検査未実施。",
     "Dirichlet核の偶性・正弦比（分母非零条件）・周期性・反転変数変換による区間積分表示と正規化を追加。局所一次評価から対称差商の一様有界性をJordan不等式で導き、区間積分版の振動積分極限を準備。Riemann畳み込みの可積分性および対称差商の区間可積分性・主定理は続けて補う。型検査未実施。",
     "原稿の有界周期Riemann可積分関数を入力とし、対称差商の有界性とa.e.可測性から区間可積分性を導く別証明を追加。正弦比・周期反転・核正規化で厳密な剰余項表示を作り、区間振動積分の極限を適用する一点収束、微分可能点、局所化原理の全主張候補を記述した。左右極限は一次評価からも従うので主定理では一次評価を直接仮定。Darboux係数との対応は既存橋渡しを使い、補助差商のRiemann可積分性を追加仮定していない。型検査未実施。",
-    "区間制限（両端点追加・細分から部分分割の抽出）、隣接区間の結合、平行移動・反転についてDarboux可積分性を直接保つ候補を追加。型検査未実施。周期移動への適用は次段階。"
+    "区間制限（両端点追加・細分から部分分割の抽出）、隣接区間の結合、平行移動・反転についてDarboux可積分性を直接保つ候補を追加。型検査未実施。周期移動への適用は次段階。",
+    "床関数で周期内に始点を移し、区間制限・平行移動・結合から任意の一周期のDarboux可積分性を導く候補を追加。12.2を全主張候補へ。反転した周期関数と核の積もDarboux可積分であることを示し、13.2/14.2の元の畳み込み定義と核の原点値・正規化に接続。正弦分母非零と整数周期点の対応、Fejérの重み表示は残す。型検査未実施。"
   ],
-  "declaration_audits": 402,
+  "declaration_audits": 412,
   "auxiliary_developments": [
     {
       "name": "Darboux_to_interval_integral",
