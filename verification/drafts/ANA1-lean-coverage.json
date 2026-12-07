@@ -5,11 +5,11 @@
   "ledger_blob": "b99fdfa03d5fa1622778bce0e6a91ff914056049",
   "pdf_blob": "6094d4758c764f432dc96075d20eebe3ba3db0c6",
   "lean_path": "verification/ANA1.lean",
-  "lean_blob": "65ff9e9bf963b3100168cc42588984838e07dcd9",
-  "lean_commit": "7927ce35c545731c5f2e2a2e6f2b13a1d7915098",
+  "lean_blob": "9bf3736e44e5c72d83a4ab5ba793c3795424a5b0",
+  "lean_commit": "ee1c0e0272f535c3dbc7bfc9af1932de42193019",
   "counts": {
-    "full_candidate": 82,
-    "partial_candidate": 7
+    "full_candidate": 83,
+    "partial_candidate": 6
   },
   "targets": [
     {
@@ -758,7 +758,7 @@
     {
       "id": "ANA1-D-12.3",
       "title": "平均二乗ノルム",
-      "status": "partial_candidate",
+      "status": "full_candidate",
       "declarations": [
         "MeanSquare",
         "IntegralInner",
@@ -767,7 +767,14 @@
         "dintegrable_norm_sq",
         "inner_self_energy_D",
         "meansquare_norm_sq_D",
-        "meansquare_norm_eq_sqrt_D"
+        "meansquare_norm_eq_sqrt_D",
+        "PeriodicSpikeD",
+        "periodicSpike_periodic_D",
+        "periodicSpike_zero_D",
+        "periodicSpike_bound_D",
+        "periodicSpike_off_zero_D",
+        "periodicSpike_integrable_D",
+        "d12_3_not_positive_definite_D"
       ],
       "execution": "not_run"
     },
@@ -1063,7 +1070,7 @@
       "execution": "not_run"
     }
   ],
-  "theorem_audits": 373,
+  "theorem_audits": 379,
   "notes": [
     "full_candidate は全主張に対応する候補であり、型検査・意味照合未完。exact? は実行前の探索戦術。",
     "partial_candidate の補助結果は対象の完成に数えない。Riemann・Bochner積分の同一性は未証明。",
@@ -1094,9 +1101,10 @@
     "正弦の零点を整数周期点に対応させ、原稿の非整数周期点条件をそのまま用いたDirichlet/Fejér正弦比の候補を追加。Fejérの重み表示は固定された対称区間での有限和交換と、|k|≤j≤N の個数 N+1−|k| の計算から証明。既存の畳み込み、原点値、正規化、非負性、局所化評価と合わせ13.2/14.2を全主張候補に更新。型検査未実施。",
     "実Fourier係数a_k,b_kをDarboux積分で定義。Euler公式から複素係数との対応、元の実Riemann可積分性のみを仮定する共役対称性、正負のモードの対による実三角関数部分和の式を追加。12.5を全主張候補に更新。型検査未実施。",
     "有限個の例外点を除いて連続な有界関数のDarboux可積分性を、区間端の短い部分の上下和差評価と例外集合に関する有限帰納法から導く別証明を追加。片側極限の存在は仮定しない。実部・虚部の可積分性から既存のParsevalと平均二乗収束候補へ接続し15.2を全主張候補に更新。実行前。",
-    "C²級周期関数について、導関数の周期性、指数関数の微分、部分積分によるFourier係数の微分関係、コンパクト区間上の二階導関数の有界性と1/k²評価、絶対可和性、円周上のMathlib定理とRiemann係数の橋渡し、M判定法による対称部分和の一様収束を記述。15.3を全主張候補に更新。型検査前。"
+    "C²級周期関数について、導関数の周期性、指数関数の微分、部分積分によるFourier係数の微分関係、コンパクト区間上の二階導関数の有界性と1/k²評価、絶対可和性、円周上のMathlib定理とRiemann係数の橋渡し、M判定法による対称部分和の一様収束を記述。15.3を全主張候補に更新。型検査前。",
+    "D-12.3の注意に対し、周期格子上で1、それ以外で0の周期関数を構成。有限個の不連続点を持つ有界関数のRiemann可積分性を利用し、周期内で零測度の点を除き0であることから平均二乗ノルム0かつ点ごとには非零である反例を記述。連続関数上の内積公理・逆評価の不成立はP-12.7の別課題。型検査前。"
   ],
-  "declaration_audits": 441,
+  "declaration_audits": 448,
   "auxiliary_developments": [
     {
       "name": "Darboux_to_interval_integral",
