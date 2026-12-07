@@ -1744,6 +1744,143 @@ theorem p5_6_local {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Compl
     (fun y hy => hpoint y (hs (Metric.ball_subset_closedBall hy)))
     (Metric.mem_ball_self (by positivity))
 
+
+-- ANA1-P-8.6 [full_candidate / supplement]
+-- Taylor remainder with the same derivative bound, using the Lagrange
+-- remainder on the segment joining 0 and x (including negative x).
+theorem p8_6_taylor_error (f : ℝ → ℝ) (U : Set ℝ) (r M A x : ℝ)
+    (ho : IsOpen U) (hU : Icc (-r) r ⊆ U) (hf : ContDiffOn ℝ ⊤ f U)
+    (hM : 0 < M) (hA : 0 < A) (hx : x ∈ Icc (-r) r)
+    (hb : ∀ n : ℕ, ∀ y ∈ Icc (-r) r,
+      |iteratedDeriv n f y| ≤ M*A^n*(n.factorial : ℝ))
+    (N : ℕ) :
+    |f x - ∑ n ∈ Finset.range (N+1), iteratedDeriv n f 0 / (n.factorial : ℝ)*x^n|
+      ≤ M*(A*|x|)^(N+1) := by
+  have hr : 0 ≤ r := by linarith [hx.1,hx.2]
+  have h0 : (0 : ℝ) ∈ Icc (-r) r := ⟨by linarith,hr⟩
+  by_cases hzero : x=0
+  · subst x
+    simp [Finset.sum_eq_single 0, iteratedDeriv_zero]
+  have hseg : uIcc 0 x ⊆ Icc (-r) r := by
+    intro y hy
+    rw [uIcc] at hy
+    exact ⟨(le_min h0.1 hx.1).trans hy.1, hy.2.trans (max_le h0.2 hx.2)⟩
+  have hfd : ContDiffOn ℝ (N+1 : ℕ) f (uIcc 0 x) :=
+    (hf.of_le (by simp)).mono (hseg.trans hU)
+  obtain ⟨y,hy,heq⟩ := taylor_mean_remainder_lagrange_iteratedDeriv
+    (x₀ := 0) (x := x) (n := N) (Ne.symm hzero) hfd
+  have hT : taylorWithinEval f N (uIcc 0 x) 0 x =
+      ∑ n ∈ Finset.range (N+1), iteratedDeriv n f 0 / (n.factorial : ℝ)*x^n := by
+    rw [taylor_within_apply]
+    apply Finset.sum_congr rfl
+    intro n hn
+    have hdiff : ContDiffAt ℝ n f 0 :=
+      (hf.contDiffAt (ho.mem_nhds (hU h0))).of_le (by simp)
+    rw [iteratedDerivWithin_eq_iteratedDeriv (uniqueDiffOn_uIcc (Ne.symm hzero))
+      hdiff (left_mem_uIcc)]
+    simp only [sub_zero, smul_eq_mul, div_eq_mul_inv]
+    ring
+  rw [hT, sub_zero] at heq
+  rw [heq, abs_div, abs_mul, abs_pow,
+    abs_of_nonneg (show 0 ≤ ((N+1).factorial : ℝ) by positivity)]
+  have hy' : y ∈ Icc (-r) r := hseg (uIoo_subset_uIcc_self hy)
+  have hfac : 0 < ((N+1).factorial : ℝ) := by positivity
+  apply (div_le_iff₀ hfac).2
+  calc
+    |iteratedDeriv (N+1) f y| * |x|^(N+1) ≤
+      (M*A^(N+1)*((N+1).factorial : ℝ))*|x|^(N+1) :=
+        mul_le_mul_of_nonneg_right (hb (N+1) y hy') (by positivity)
+    _ = M*(A*|x|)^(N+1)*((N+1).factorial : ℝ) := by rw [mul_pow]; ring
+
+theorem p8_6_taylor (f : ℝ → ℝ) (U : Set ℝ) (r M A x : ℝ)
+    (ho : IsOpen U) (hU : Icc (-r) r ⊆ U) (hf : ContDiffOn ℝ ⊤ f U)
+    (hM : 0 < M) (hA : 0 < A) (hx : x ∈ Icc (-r) r)
+    (hb : ∀ n : ℕ, ∀ y ∈ Icc (-r) r,
+      |iteratedDeriv n f y| ≤ M*A^n*(n.factorial : ℝ))
+    (hsmall : A*|x| < 1) :
+    HasSum (fun n : ℕ => iteratedDeriv n f 0 / (n.factorial : ℝ)*x^n) (f x) := by
+  let a (n : ℕ) := iteratedDeriv n f 0 / (n.factorial : ℝ)*x^n
+  have hq : 0 ≤ A*|x| := by positivity
+  have h0 : (0 : ℝ) ∈ Icc (-r) r := ⟨by linarith [hx.1,hx.2],by linarith [hx.1,hx.2]⟩
+  have hterm (n : ℕ) : ‖a n‖ ≤ M*(A*|x|)^n := by
+    have hfac : 0 < (n.factorial : ℝ) := by positivity
+    have hn : |iteratedDeriv n f 0| / (n.factorial : ℝ) ≤ M*A^n :=
+      (div_le_iff₀ hfac).2 (hb n 0 h0)
+    simp only [a, Real.norm_eq_abs, abs_mul, abs_div, abs_pow, abs_of_nonneg hfac.le, mul_pow]
+    calc
+      _ ≤ M*A^n*|x|^n := mul_le_mul_of_nonneg_right hn (by positivity)
+      _ = _ := by ring
+  have hs : Summable (fun n : ℕ => M*(A*|x|)^n) :=
+    (summable_geometric_of_lt_one hq hsmall).mul_left M
+  have ha : Summable a := hs.of_norm_bounded hterm
+  have hlim : Tendsto (fun N : ℕ => ∑ n ∈ Finset.range (N+1), a n) atTop (𝓝 (f x)) := by
+    rw [Metric.tendsto_nhds]
+    intro ε hε
+    have hp := (tendsto_pow_atTop_nhds_zero_of_lt_one hq hsmall).comp (tendsto_add_atTop_nat 1)
+    have hsmall' : Tendsto (fun N : ℕ => M*(A*|x|)^(N+1)) atTop (𝓝 0) := by
+      simpa [Function.comp_def] using (tendsto_const_nhds (x := M)).mul hp
+    filter_upwards [(tendsto_order.mp hsmall').2 ε hε] with N hN
+    rw [dist_eq_norm, Real.norm_eq_abs, abs_sub_comm]
+    exact (p8_6_taylor_error f U r M A x ho hU hf hM hA hx hb N).trans_lt hN
+  have hts := ha.hasSum.tendsto_sum_nat.comp (tendsto_add_atTop_nat 1)
+  have heq : (∑' n, a n) = f x := tendsto_nhds_unique hts hlim
+  exact heq ▸ ha.hasSum
+
+
+-- ANA1-P-8.8 [partial_candidate / supplement]
+-- Analytic change of center, with the actual radius R-‖w‖.
+-- Identification of each scalar coefficient with the printed binomial sum
+-- and the Riemann termwise integral remain to be proved.
+theorem p8_8_change_center (a : ℕ → ℂ) (w : ℂ)
+    (hw : (‖w‖₊ : ℝ≥0∞) < PowerRadius a) :
+    HasFPowerSeriesOnBall (PowerSum a 0)
+      ((FormalMultilinearSeries.ofScalars ℂ a).changeOrigin w) w
+      (PowerRadius a - ‖w‖₊) := by
+  let p := FormalMultilinearSeries.ofScalars ℂ a
+  have hp : 0 < p.radius := lt_of_le_of_lt (zero_le _) hw
+  have h := (p.hasFPowerSeriesOnBall hp).changeOrigin hw
+  simpa [p, PowerRadius, PowerSum, ← FormalMultilinearSeries.ofScalarsSum,
+    FormalMultilinearSeries.ofScalarsSum_eq_tsum, smul_eq_mul] using h
+
+theorem p8_8_change_center_sum (a : ℕ → ℂ) (w h : ℂ)
+    (hw : (‖w‖₊ : ℝ≥0∞) < PowerRadius a)
+    (hh : (‖h‖₊ : ℝ≥0∞) < PowerRadius a-‖w‖₊) :
+    HasSum (fun n : ℕ => ((FormalMultilinearSeries.ofScalars ℂ a).changeOrigin w) n
+      (fun _ => h)) (PowerSum a 0 (w+h)) := by
+  exact (p8_8_change_center a w hw).hasSum (by simpa using hh)
+
+
+-- ANA1-P-9.6 [full_candidate / supplement]
+theorem p9_6_cartesian (x y : ℝ) :
+    Complex.exp ((x : ℂ)+(y : ℂ)*Complex.I) =
+      (Real.exp x : ℂ)*((Real.cos y : ℂ)+(Real.sin y : ℂ)*Complex.I) := by
+  rw [Complex.exp_add_mul_I]
+  simp only [← Complex.ofReal_exp, ← Complex.ofReal_cos, ← Complex.ofReal_sin]
+
+
+-- ANA1-P-4.6 [full_candidate / supplement]
+theorem p4_6_compact_neighborhood {D X : Type*} [TopologicalSpace D] [NormedAddCommGroup X]
+    (f : ℕ → D → X) (g : D → X) (hf : ∀ n, Continuous (f n))
+    (h : LocallyUniformOnCompacts f g)
+    (hK : ∀ x : D, ∃ K : Set D, IsCompact K ∧ K ∈ 𝓝 x) :
+    Continuous g := by
+  rw [continuous_iff_continuousAt]
+  intro x
+  obtain ⟨K,hkc,hkn⟩ := hK x
+  have hc := (h K hkc).continuousOn (Frequently.of_forall (fun n => (hf n).continuousOn))
+  exact hc.continuousAt hkn
+
+theorem p4_6_open_euclidean {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] [NormedAddCommGroup X] (U : Set E) (ho : IsOpen U)
+    (f : ℕ → U → X) (g : U → X)
+    (hf : ∀ n, Continuous (f n)) (h : LocallyUniformOnCompacts f g) :
+    Continuous g := by
+  apply p4_6_compact_neighborhood f g hf h
+  intro x
+  haveI : LocallyCompactSpace U := ho.locallyCompactSpace
+  obtain ⟨K,hK,hKn⟩ := exists_compact_mem_nhds x
+  exact ⟨K,hK,hKn⟩
+
 -- Axiom audit of every declaration in this development file.
 #print axioms d1_1
 #print axioms p1_2
@@ -1910,5 +2047,12 @@ theorem p5_6_local {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Compl
 #print axioms closed_interval_derivative_bound
 #print axioms t5_4_closed
 #print axioms p5_6_local
+#print axioms p8_6_taylor_error
+#print axioms p8_6_taylor
+#print axioms p8_8_change_center
+#print axioms p8_8_change_center_sum
+#print axioms p9_6_cartesian
+#print axioms p4_6_compact_neighborhood
+#print axioms p4_6_open_euclidean
 end
 end Tokuron.ANA1
