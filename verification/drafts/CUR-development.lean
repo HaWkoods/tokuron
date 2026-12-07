@@ -303,7 +303,7 @@ theorem p4_9_orthogonal (v a : V3) (hv : sqnorm v ≠ 0) :
       dot_smul_left, dot_smul_left]
   unfold sqnorm at hv
   unfold sqnorm
-  field_simp
+  field_simp <;> ring
 
 def curvatureVector (v a : V3) : V3 :=
   (sqnorm v)⁻¹ • projectedAcceleration v a
@@ -580,9 +580,11 @@ theorem p12_10_det (E F H L N P : ℝ) (h : E*H-F^2 ≠ 0) :
     gaussian (shapeEntries E F H L N P) = (L*P-N^2)/(E*H-F^2) := by
   unfold gaussian
   rw [Matrix.det_fin_two]
-  simp [shapeEntries]
-  field_simp
-  <;> ring
+  set d := E*H-F^2 with hd
+  have hd0 : d ≠ 0 := h
+  change ((H*L-F*N)/d)*((E*P-F*N)/d) -
+    ((H*N-F*P)/d)*((E*N-F*L)/d) = (L*P-N^2)/d
+  field_simp [hd0] <;> rw [hd] <;> ring
 
 theorem p12_10_mean (E F H L N P : ℝ) (h : E*H-F^2 ≠ 0) :
     meanCurvature (shapeEntries E F H L N P) =
@@ -719,11 +721,11 @@ theorem hasDerivAt_cross {x y : ℝ → V3} {u v : V3} {t : ℝ}
   intro i
   fin_cases i
   · convert ((hx' 1).mul (hy' 2)).sub ((hx' 2).mul (hy' 1)) using 1 <;>
-      simp [cross] <;> ring
+      first | rfl | (simp [cross] <;> ring)
   · convert ((hx' 2).mul (hy' 0)).sub ((hx' 0).mul (hy' 2)) using 1 <;>
-      simp [cross] <;> ring
+      first | rfl | (simp [cross] <;> ring)
   · convert ((hx' 0).mul (hy' 1)).sub ((hx' 1).mul (hy' 0)) using 1 <;>
-      simp [cross] <;> ring
+      first | rfl | (simp [cross] <;> ring)
 
 -- CUR-P-1.3: derivative and local nonvanishing from an actual inverse germ.
 theorem p1_3_chain {n : ℕ} (γ : ℝ → V n) (φ ψ : ℝ → ℝ) (t : ℝ)
@@ -770,9 +772,10 @@ theorem p1_12_second_chain {n : ℕ} (γ : ℝ → V n) (φ : ℝ → ℝ) (t : 
     exact ((hγ (φ s)).hasDerivAt.scomp s (hφ s).hasDerivAt).deriv
   rw [hfun]
   have hd := hφ'.hasDerivAt.smul (hγ'.hasDerivAt.scomp t (hφ t).hasDerivAt)
-  convert hd.deriv using 1
-  rw [smul_smul]
-  rw [pow_two, add_comm]
+  calc
+    _ = deriv φ t • (deriv φ t • deriv (deriv γ) (φ t)) +
+        deriv (deriv φ) t • deriv γ (φ t) := hd.deriv
+    _ = _ := by rw [smul_smul, ← pow_two]
 
 -- CUR-P-3.2: differentiating N = JT gives the second Frenet equation.
 theorem hasDerivAt_J {T : ℝ → V2} {v : V2} {t : ℝ}
@@ -782,7 +785,8 @@ theorem hasDerivAt_J {T : ℝ → V2} {v : V2} {t : ℝ}
   apply hasDerivAt_pi.mpr
   intro i
   fin_cases i
-  · simpa [J] using (h' 1).neg
+  · change HasDerivAt (fun s => -T s 1) (-v 1) t
+    exact (h' 1).neg
   · simpa [J] using h' 0
 
 theorem p3_2_normal_derivative {T : ℝ → V2} {t k : ℝ}
@@ -810,7 +814,8 @@ def tangentAngle (k : ℝ → ℝ) (s₀ θ₀ : ℝ) (s : ℝ) : ℝ :=
 theorem tangentAngle_derivative (k : ℝ → ℝ) (hk : Continuous k)
     (s₀ θ₀ s : ℝ) :
     HasDerivAt (tangentAngle k s₀ θ₀) (k s) s := by
-  simpa [tangentAngle] using (continuous_primitive_derivative k hk s₀ s).const_add θ₀
+  change HasDerivAt (fun x => θ₀ + ∫ u in s₀..x, k u) (k s) s
+  exact (continuous_primitive_derivative k hk s₀ s).const_add θ₀
 
 def angleVector (θ : ℝ) : V2 := ![Real.cos θ, Real.sin θ]
 
@@ -960,11 +965,10 @@ theorem p15_2_speed_constant (I : Set ℝ) (hI : IsOpen I)
   have hzero : ∀ t ∈ I, HasDerivAt (fun s => sqnorm (deriv γ s)) 0 t := by
     intro t ht
     simpa [ho t ht] using hasDerivAt_sqnorm (hd t ht).hasDerivAt
-  apply hI.is_const_of_deriv_eq_zero hconn
-  · exact fun t ht => (hzero t ht).differentiableAt.differentiableWithinAt
-  · exact fun t ht => (hzero t ht).deriv
-  · exact hs
-  · exact ht
+  exact hI.is_const_of_deriv_eq_zero hconn
+    (f := fun x => sqnorm (deriv γ x))
+    (fun t ht => (hzero t ht).differentiableAt.differentiableWithinAt)
+    (fun t ht => (hzero t ht).deriv) hs ht
 
 -- CUR-P-15.8: derivative of an actual Clairaut first integral.
 theorem p15_8_clairaut_derivative
@@ -975,11 +979,10 @@ theorem p15_8_clairaut_derivative
     (heq : v'' + 2*(ρ'/ρ (u t))*u'*v' = 0) :
     HasDerivAt (fun s => ρ (u s)^2 * deriv v s) 0 t := by
   have h := (((hρ.comp t hu).pow 2).mul hv')
-  convert h using 1
-  rw [hv.deriv]
   have hzero := p15_8_conserved_derivative (ρ (u t)) ρ' u' v' v'' hn heq
-  simp [Function.comp_def] at *
-  nlinarith [hzero]
+  apply h.congr_deriv
+  simp only [Function.comp_apply, Pi.pow_apply, Nat.reduceSub, pow_one, Nat.cast_ofNat, hv.deriv]
+  nlinarith only [hzero]
 
 
 /-! Coordinate compatibility, including the coefficient-level Gauss--Codazzi
@@ -1033,9 +1036,13 @@ theorem frameCompatibility (F U V dU₂ dV₁ : Mat3)
   apply hF
   rw [matProd_zero, matProd_sub_right, matProd_add_right,
     matProd_sub_right, ← matProd_assoc, ← matProd_assoc]
-  have h := hmix
-  abel_nf at h ⊢
-  exact sub_eq_zero.mpr h
+  funext i j
+  have hh := congrFun (congrFun hmix i) j
+  change (matProd (matProd F U) V) i j + (matProd F dV₁) i j =
+    (matProd (matProd F V) U) i j + (matProd F dU₂) i j at hh
+  change (matProd F dV₁) i j - (matProd F dU₂) i j +
+    (matProd (matProd F U) V) i j - (matProd (matProd F V) U) i j = 0
+  linarith only [hh]
 
 def frameConnection
     (Γ : Fin 2 → Fin 2 → Fin 2 → ℝ)
@@ -1058,12 +1065,30 @@ theorem t13_2_gauss_coeff
     (h : connectionResidual Γ dΓ₁ dΓ₂ b db₁ db₂ S dS₁ dS₂ = 0)
     (l k : Fin 2) :
     dΓ₁ l 1 k - dΓ₂ l 0 k +
-      (∑ m : Fin 2, Γ m 1 k * Γ l 0 m - Γ m 0 k * Γ l 1 m) =
+      (∑ m : Fin 2, (Γ m 1 k * Γ l 0 m - Γ m 0 k * Γ l 1 m)) =
     b 1 k * S l 0 - b 0 k * S l 1 := by
   have hh := congrFun (congrFun h l.castSucc) k.castSucc
-  fin_cases l <;> fin_cases k <;>
-    simp [connectionResidual, frameConnection, matProd, Fin.sum_univ_succ] at hh ⊢ <;>
-    nlinarith
+  fin_cases l <;> fin_cases k
+  · change dΓ₁ 0 1 0 - dΓ₂ 0 0 0 +
+      (Γ 0 0 0 * Γ 0 1 0 + Γ 0 0 1 * Γ 1 1 0 + (-S 0 0) * b 1 0) -
+      (Γ 0 1 0 * Γ 0 0 0 + Γ 0 1 1 * Γ 1 0 0 + (-S 0 1) * b 0 0) = 0 at hh
+    simp [Fin.sum_univ_succ]
+    nlinarith only [hh]
+  · change dΓ₁ 0 1 1 - dΓ₂ 0 0 1 +
+      (Γ 0 0 0 * Γ 0 1 1 + Γ 0 0 1 * Γ 1 1 1 + (-S 0 0) * b 1 1) -
+      (Γ 0 1 0 * Γ 0 0 1 + Γ 0 1 1 * Γ 1 0 1 + (-S 0 1) * b 0 1) = 0 at hh
+    simp [Fin.sum_univ_succ]
+    nlinarith only [hh]
+  · change dΓ₁ 1 1 0 - dΓ₂ 1 0 0 +
+      (Γ 1 0 0 * Γ 0 1 0 + Γ 1 0 1 * Γ 1 1 0 + (-S 1 0) * b 1 0) -
+      (Γ 1 1 0 * Γ 0 0 0 + Γ 1 1 1 * Γ 1 0 0 + (-S 1 1) * b 0 0) = 0 at hh
+    simp [Fin.sum_univ_succ]
+    nlinarith only [hh]
+  · change dΓ₁ 1 1 1 - dΓ₂ 1 0 1 +
+      (Γ 1 0 0 * Γ 0 1 1 + Γ 1 0 1 * Γ 1 1 1 + (-S 1 0) * b 1 1) -
+      (Γ 1 1 0 * Γ 0 0 1 + Γ 1 1 1 * Γ 1 0 1 + (-S 1 1) * b 0 1) = 0 at hh
+    simp [Fin.sum_univ_succ]
+    nlinarith only [hh]
 
 -- CUR-T-13.2: lower-left block gives the Codazzi equation.
 theorem t13_2_codazzi_coeff
@@ -1071,14 +1096,22 @@ theorem t13_2_codazzi_coeff
     (b db₁ db₂ S dS₁ dS₂ : Fin 2 → Fin 2 → ℝ)
     (h : connectionResidual Γ dΓ₁ dΓ₂ b db₁ db₂ S dS₁ dS₂ = 0)
     (hsym : ∀ m, Γ m 0 1 = Γ m 1 0) (k : Fin 2) :
-    db₁ 1 k - (∑ m : Fin 2, Γ m 0 1 * b m k + Γ m 0 k * b 1 m) =
-    db₂ 0 k - (∑ m : Fin 2, Γ m 1 0 * b m k + Γ m 1 k * b 0 m) := by
+    db₁ 1 k - (∑ m : Fin 2, (Γ m 0 1 * b m k + Γ m 0 k * b 1 m)) =
+    db₂ 0 k - (∑ m : Fin 2, (Γ m 1 0 * b m k + Γ m 1 k * b 0 m)) := by
   have hh := congrFun (congrFun h (2 : Fin 3)) k.castSucc
   have h0 := hsym 0
   have h1 := hsym 1
-  fin_cases k <;>
-    simp [connectionResidual, frameConnection, matProd, Fin.sum_univ_succ] at hh ⊢ <;>
-    nlinarith
+  fin_cases k
+  · change db₁ 1 0 - db₂ 0 0 +
+      (b 0 0 * Γ 0 1 0 + b 0 1 * Γ 1 1 0 + 0 * b 1 0) -
+      (b 1 0 * Γ 0 0 0 + b 1 1 * Γ 1 0 0 + 0 * b 0 0) = 0 at hh
+    simp [Fin.sum_univ_succ, h0, h1]
+    nlinarith only [hh]
+  · change db₁ 1 1 - db₂ 0 1 +
+      (b 0 0 * Γ 0 1 1 + b 0 1 * Γ 1 1 1 + 0 * b 1 1) -
+      (b 1 0 * Γ 0 0 1 + b 1 1 * Γ 1 0 1 + 0 * b 0 1) = 0 at hh
+    simp [Fin.sum_univ_succ, h0, h1]
+    nlinarith only [hh]
 
 -- CUR-P-8.2: coordinate change of the Gram bilinear form in two dimensions.
 theorem gram_change_entries (u v : V3) (a b c d : ℝ) :
@@ -1285,7 +1318,9 @@ theorem t2_3_unit_parameter_unique (φ : ℝ → ℝ) (s₀ : ℝ)
     simpa [abs_of_pos (hpos s)] using hunit s
   have h : ∀ s, HasDerivAt (fun t => φ t - t) 0 s := by
     intro s
-    simpa [hz s] using (hd s).hasDerivAt.sub (hasDerivAt_id s)
+    have hd' := (hd s).hasDerivAt.sub (hasDerivAt_id s)
+    rw [hz s, sub_self] at hd'
+    exact hd'
   intro s
   have hconst := is_const_of_deriv_eq_zero
     (fun t => (h t).differentiableAt) (fun t => (h t).deriv) s s₀
@@ -1306,7 +1341,8 @@ theorem periodic_primitive_shift (f : ℝ → ℝ) (hf : Continuous f)
         simpa using intervalIntegral.integral_comp_add_right f P
   rw [hshift, add_comm]
   exact (intervalIntegral.integral_add_adjacent_intervals
-    (hf.intervalIntegrable 0 P) (hf.intervalIntegrable P (t+P))).symm
+    (hf.intervalIntegrable (μ := MeasureTheory.volume) 0 P)
+    (hf.intervalIntegrable (μ := MeasureTheory.volume) P (t+P))).symm
 
 -- CUR-P-2.11: finite telescoping of the actual speed integrals.
 -- No statement about the polygonal supremum is inferred from this alone.
