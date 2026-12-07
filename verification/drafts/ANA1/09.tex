@@ -58,6 +58,37 @@ $m\ge1$ とし $\omega=e^{2\pi i/m}$ とおく．整数 $k$ について $\sum_{
 \begin{sol}
 $m$ が $k$ を割る場合は全項1で和は $m$．そうでなければ $\omega^k\ne1$ だから有限等比和の公式により $(1-\omega^{km})/(1-\omega^k)=0$ である．この消去は異なる周波数の直交性の離散版である．
 \end{sol}
+\begin{pr}[双曲線関数と指数表示]
+$\cosh z=(e^z+e^{-z})/2$，$\sinh z=(e^z-e^{-z})/2$ と定める．
+$\cosh^2 z-\sinh^2z=1$，$\cos(iz)=\cosh z$，$\sin(iz)=i\sinh z$ が成り立ち，実変数について $\cosh'=\sinh$，$\sinh'=\cosh$ である．
+\end{pr}
+\begin{proof}
+第一の等式は平方差を展開し $e^ze^{-z}=1$ を使う．次の二式は複素三角関数の定義に $iz$ を代入すればよい．実変数の微分公式は指数関数の微分公式と連鎖律により従う．
+\end{proof}
+\begin{worked}[指数関数の近似]
+任意の $r>0$ に対し $|z|\le r$ で指数関数の次数 $N$ のTaylor多項式との差を評価せよ．
+\end{worked}
+\begin{sol}
+$N+2>r$ とする．尾部の各項について
+\[
+\frac{r^{N+1+j}}{(N+1+j)!}
+\le\frac{r^{N+1}}{(N+1)!}\left(\frac r{N+2}\right)^j
+\quad(j\ge0).
+\]
+従って
+\[
+\sup_{|z|\le r}\left|e^z-\sum_{n=0}^N\frac{z^n}{n!}\right|
+\le \frac{r^{N+1}}{(N+1)!}\frac1{1-r/(N+2)}.
+\]
+右辺は $N\to\infty$ で0へ収束する．特に $z=ix$ とすれば三角関数の近似誤差も同時に評価できる．
+\end{sol}
+\begin{worked}[周期的な複素指数と実方程式]
+実数 $a,b$ に対して $u(x)=\operatorname{Re}(e^{(a+ib)x})$ とおく．$u$ を実三角関数で表し，$u''-2au'+(a^2+b^2)u=0$ を示せ．
+\end{worked}
+\begin{sol}
+命題\ref{expmod}により $u=e^{ax}\cos bx$ である．実変数の指数級数を項別微分すると $v=e^{(a+ib)x}$ に対して $v'=(a+ib)v$，$v''=(a+ib)^2v$．
+$(a+ib)^2-2a(a+ib)+a^2+b^2=0$ だから $v$ は指定の等式を満たす．係数が実数なので実部をとれば $u$ も満たす．後の微分方程式の解法への接続であり，微分方程式の一般解の理論は仮定していない．
+\end{sol}
 \begin{problem}[加法公式]
 複素三角関数の加法公式と $\cos^2z+\sin^2z=1$ を指数関数の加法公式から導け．
 \end{problem}

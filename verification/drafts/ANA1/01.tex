@@ -66,6 +66,36 @@ $\R^2$ の $\norm{\cdot}_1$ と $\norm{\cdot}_\infty$ の閉単位球を記述�
 前者は $|x|+|y|\le1$ で囲まれる菱形，後者は $|x|,|y|\le1$ の正方形である．
 $\norm{v}_\infty\le\norm{v}_1\le2\norm{v}_\infty$ であり，$v=(1,0),(1,1)$ がそれぞれ等号を実現する．従って1と2を改善できない．有限次元でも距離の数値はノルムの選択に依存する．
 \end{sol}
+\begin{pr}[内積から誘導されるノルムと平行四辺形則]\label{parallelogram}
+内積空間 $X$ に対して $\norm{x}=\sqrt{\ip xx}$ はノルムであり，
+\[
+\norm{x+y}^2+\norm{x-y}^2=2\norm{x}^2+2\norm{y}^2
+\]
+が成立する．
+\end{pr}
+\begin{proof}
+正定値性と斉次性は内積の公理から従う．線形代数学 II のCauchy--Schwarz不等式の証明は次元に依存しない：$y\ne0$ なら
+\[
+0\le\norm{x-\lambda y}^2
+=\norm{x}^2-\frac{|\ip xy|^2}{\norm{y}^2},
+\quad\lambda=\frac{\ip xy}{\norm y^2}.
+\]
+従って $\norm{x+y}^2\le(\norm{x}+\norm y)^2$ であり三角不等式が従う．
+平行四辺形則は二つの二乗を展開すると混合項が符号を変えて消えることから従う．
+\end{proof}
+\begin{worked}[関数の二つのノルム]
+$C([0,1],\F)$ 上で
+$p(f)=\sup_{0\le x\le1}|f(x)|$，$q(f)=\int_0^1|f(x)|\dd x$
+を考える．いずれもノルムであるが同値でないことを示せ．
+\end{worked}
+\begin{sol}
+$p$ の三条件は絶対値の性質と上限の性質による．$q$ の斉次性・三角不等式は積分の線形性と順序保存による．$q(f)=0$ かつある点で $|f|>0$ とすると連続性により非退化な区間上で $|f|\ge c>0$ となり，積分の値が正になるので矛盾する．従って正定値性も成立する．
+全ての $f$ について $q(f)\le p(f)$ である．逆向きに $p(f)\le Cq(f)$ となる一定の $C$ が存在すると仮定し，$f_n(x)=x^n$ を代入すれば
+\[
+1=p(f_n)\le Cq(f_n)=\frac C{n+1}
+\]
+となり，$n$ を大きくすると矛盾する．定理\ref{equivnorm}の有限次元という仮定を無限次元へ一般化できない．
+\end{sol}
 \begin{problem}[部分空間と収束]
 ノルム空間の線形部分空間の閉包が線形部分空間であることを示せ．
 \end{problem}

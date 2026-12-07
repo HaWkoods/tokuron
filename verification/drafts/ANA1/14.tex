@@ -56,6 +56,32 @@ L\delta+\frac{2\pi^2\norm f_\infty}{(N+1)\delta^2}.
 \]
 例えば $\delta=(N+1)^{-1/3}$ ととれば $O((N+1)^{-1/3})$ の誤差評価が得られる．これは最良の評価を主張するものではないが，核の集中から具体的な近似精度が導けることを示す．
 \end{sol}
+\begin{pr}[Fejér平均の作用素としての性質]
+$\sigma_N:C_{\rm per}\to C_{\rm per}$ は有界線形写像で，一様ノルムに関する作用素ノルムは1である．
+\end{pr}
+\begin{proof}
+Fourier係数および有限和の線形性から線形性が従う．核が非負で積分値が $2\pi$ であるから
+\[
+|\sigma_Nf(x)|\le\frac1{2\pi}\int_{-\pi}^{\pi}|f(x-t)|K_N(t)\dd t
+\le\norm f_\infty.
+\]
+従って作用素ノルムは1以下である．定数関数 $f=1$ に対して $\sigma_Nf=1$ なので1以上である．
+\end{proof}
+\begin{cor}[多項式による一様近似]\label{weierstrass}
+任意の $f\in C([-1,1],\F)$ と $\varepsilon>0$ に対して一変数多項式 $p$ が存在し，$\sup_{|x|\le1}|f(x)-p(x)|<\varepsilon$ となる．
+\end{cor}
+\begin{proof}
+$g(t)=f(\cos t)$ とおくと連続な偶周期関数である．系\ref{trigdense}により三角多項式 $P$ で $g$ を一様近似する．
+$P_{\rm even}(t)=(P(t)+P(-t))/2$ も同じ誤差で $g$ を近似する．偶な三角多項式は $\sum_{k=0}^m c_k\cos kt$ の形に書ける．
+$\cos0t=1$，$\cos t$ を出発点とし，加法公式から
+$\cos((k+1)t)=2\cos t\cos kt-\cos((k-1)t)$ が成り立つ．帰納的に $\cos kt=T_k(\cos t)$ となる多項式 $T_k$ が存在する．
+従って $P_{\rm even}(t)=p(\cos t)$ となる多項式 $p$ を得る．$\cos$ は $[0,\pi]$ から $[-1,1]$ への全射だから
+\[
+\sup_{x\in[-1,1]}|f(x)-p(x)|
+=\sup_{t\in[0,\pi]}|g(t)-P_{\rm even}(t)|<\varepsilon.
+\]
+一般の非退化閉区間についても一次変換によって同じ結論が成立する．この結果はWeierstrassの多項式近似定理である．
+\end{proof}
 \begin{problem}[三角多項式の係数]
 $P(x)=\sum_{|k|\le m}c_ke^{ikx}$ に対し $N\ge m$ なら
 $\sigma_NP=\sum_{|k|\le m}(1-|k|/(N+1))c_ke^{ikx}$ となることを示せ．

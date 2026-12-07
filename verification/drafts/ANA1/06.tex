@@ -61,6 +61,35 @@ $0\le x\le1$ において $F(x)=\sum_{n=1}^\infty x^n/n^2$ とする．$\int_0^1
 \]
 最後は $1/(n^2(n+1))=1/n^2-1/n+1/(n+1)$ と有限和の望遠鏡型の消去による．
 \end{sol}
+\begin{pr}[関数級数の積の十分条件]
+有界複素数値関数 $f_n,g_n$ ($n\ge0$) が $\sum\norm{f_n}_\infty<\infty$，$\sum\norm{g_n}_\infty<\infty$ を満たすとする．
+$h_n=\sum_{k=0}^n f_kg_{n-k}$ とおけば $\sum h_n$ は一様収束し，その和は $(\sum f_n)(\sum g_n)$ である．
+\end{pr}
+\begin{proof}
+$A_n=\norm{f_n}_\infty$，$B_n=\norm{g_n}_\infty$ とすると
+\[
+\sum_{n=0}^N\norm{h_n}_\infty\le
+\sum_{k+l\le N}A_kB_l\le(\sum A_n)(\sum B_n).
+\]
+従ってM判定法が適用できる．
+積の有限部分和 $\sum_{0\le k,l\le N}f_kg_l$ と $\sum_{n=0}^N h_n$ の差について，$k+l>N$ なら $k>N/2$ または $l>N/2$ であるから
+\[
+\left\|\sum_{0\le k,l\le N}f_kg_l-\sum_{n=0}^Nh_n\right\|_\infty
+\le(\sum_{k>N/2}A_k)(\sum_lB_l)+(\sum_kA_k)(\sum_{l>N/2}B_l).
+\]
+右辺は0へ収束する．二つの部分和が一様収束し一様有界なので積も一様収束し，結論を得る．
+\end{proof}
+\begin{worked}[級数で定まる連続関数と誤差]
+$f(x)=\sum_{n=1}^\infty \cos(nx)/2^n$ の連続性と部分和の誤差を評価せよ．
+\end{worked}
+\begin{sol}
+各項は絶対値が $2^{-n}$ 以下なのでM判定法により $\R$ 上一様収束する．定理\ref{uniformcontinuity}によって連続である．さらに
+\[
+\sup_x\left|f(x)-\sum_{n=1}^N\frac{\cos(nx)}{2^n}\right|\le
+\sum_{n>N}2^{-n}=2^{-N}.
+\]
+$x=0$ において全ての余項の符号は正なので等号が成立し，これが最良の一様誤差評価である．また導関数級数の一般項は $n/2^n$ 以下なので比判定法・M判定法・項別微分により $f$ は $C^1$ 級である．同じ議論を任意の階数で繰り返すことができる．
+\end{sol}
 \begin{problem}[関数級数の微分]
 $\sum_{n=1}^\infty \sin(nx)/n^3$ が $\R$ 上で $C^1$ 級関数を与えることを示し，導関数を求めよ．
 \end{problem}

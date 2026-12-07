@@ -77,9 +77,32 @@ $f$ が点 $x$ で微分可能なら $S_Nf(x)\to f(x)$ である．
 \begin{sol}
 $-\pi<x<\pi$ では微分可能だから $x$ に収束する．$x=\pi$ の左右極限は $-\pi,\pi$ で，両側で傾き1の一次関数であるから定理\ref{pointfourier}により極限は0．周期性により他の点も決まる．ジャンプ点での関数の値はFourier係数を変えない．
 \end{sol}
+\begin{cor}[Fourier部分和の局所化原理]\label{localization}
+有界可積分周期関数 $f,g$ が点 $x$ の近傍で一致するなら
+$S_Nf(x)-S_Ng(x)\to0$ である．
+\end{cor}
+\begin{proof}
+$h=f-g$ は $x$ の近傍で0である．特に左右極限は0で，定理\ref{pointfourier}の仮定を満たす．線形性により $S_Nf-S_Ng=S_Nh$ だから結論が従う．
+Fourier係数の計算には全ての点の関数値が必要であるが，部分和の一点での収束を妨げる現象はその点の近傍に起因する．
+\end{proof}
+\begin{worked}[滑らかさとFourier係数の減衰]
+$f$ が $C^1$ 級の周期関数ならば $k\widehat f(k)\to0$ ($|k|\to\infty$) を示せ．
+\end{worked}
+\begin{sol}
+部分積分を適用すると
+\[
+\widehat{f'}(k)
+=\frac1{2\pi}[f(x)e^{-ikx}]_{-\pi}^{\pi}
++\frac{ik}{2\pi}\int_{-\pi}^{\pi}f(x)e^{-ikx}\dd x
+=ik\widehat f(k)
+\]
+である．境界項は $f$ と指数関数の周期性で消える．
+$f'$ は連続だから定理\ref{rl}を適用でき，$\widehat{f'}(k)\to0$ が従う．
+従って連続性だけで得られる $\widehat f(k)\to0$ より強い減衰が得られる．さらに高階の微分が存在すれば同じ議論を繰り返せる．
+\end{sol}
 \begin{problem}[半周期で符号が変わる関数]
 $0<x<\pi$ で1，$-\pi<x<0$ で $-1$ の周期関数についてFourier級数を求め，跳躍点での収束値を調べよ．
 \end{problem}
-\begin{problem}[局所性]
-有界可積分周期関数 $f,g$ が $x$ の近傍で一致するなら $S_Nf(x)-S_Ng(x)\to0$ を示せ．
+\begin{problem}[一点の値の変更]
+有界可積分周期関数の有限個の点における値だけを変えても，すべてのFourier係数が不変であることを示せ．跳躍点でFourier級数が関数値と一致するとは限らない理由を説明せよ．
 \end{problem}

@@ -62,6 +62,36 @@ $f(x)-\lambda\int_0^x f(t)\dd t=g(x)$ を満たす連続関数の存在と一意
 前例の $T$ に対し $\norm{\lambda T}=|\lambda|<1$ だから，定理\ref{neumann}より
 $f=\sum_{n=0}^\infty\lambda^nT^ng$ が唯一の解である．有限和で打ち切った誤差は $\norm g_\infty|\lambda|^{N+1}/(1-|\lambda|)$ 以下である．これは関数の方程式がBanach空間の線形方程式になる例である．
 \end{sol}
+\begin{pr}[有限次元の場合の有界性]
+有限次元ノルム空間 $X$ から任意のノルム空間 $Y$ への線形写像は有界である．
+\end{pr}
+\begin{proof}
+$X$ の基底 $e_1,\ldots,e_d$ を選ぶ．$x=\sum t_je_j$ とすると
+\[
+\norm{Tx}\le\sum_j|t_j|\norm{Te_j}
+\le\left(\sum_j\norm{Te_j}\right)\max_j|t_j|.
+\]
+定理\ref{equivnorm}により $\max_j|t_j|\le C\norm{x}$ となる定数が存在する．従って定理\ref{boundedoperator}を適用できる．$X$ が零空間の場合は明らかである．
+\end{proof}
+\begin{worked}[連続でない線形写像]
+$C^1([0,1],\R)$ に一様ノルムを入れ，$Df=f'$ を $C([0,1],\R)$ への線形写像とする．$D$ が有界でないことを示せ．
+\end{worked}
+\begin{sol}
+$f_n(x)=x^n/n$ とすれば $\norm{f_n}_\infty=1/n\to0$ であるが，
+$\norm{Df_n}_\infty=\norm{x^{n-1}}_\infty=1$ である．0における連続性が成立しないので有界でない．第5回で関数列の微分と極限の交換に導関数側の条件が必要だった理由を，作用素の連続性からも理解できる．
+\end{sol}
+\begin{worked}[任意の係数をもつVolterra型積分方程式]
+先の積分作用素 $T$ に対し，$\lambda\in\C$ を任意として $I-\lambda T$ の逆写像の存在を示せ．
+\end{worked}
+\begin{sol}
+$n\ge1$ について
+\[
+|T^nf(x)|\le \frac{x^n}{n!}\norm{f}_\infty
+\]
+が帰納的に従う．$n=1$ は既に示した．$n$ で成立すれば次の段階は $\int_0^x t^n/n!\dd t=x^{n+1}/(n+1)!$ による．
+従って $\norm{(\lambda T)^n}\le|\lambda|^n/n!$ であり，$\sum_{n\ge0}(\lambda T)^n$ は作用素ノルムで絶対収束する．定理\ref{neumann}の証明と同じ有限和の恒等式から，極限が $I-\lambda T$ の両側逆となる．そのノルムは $e^{|\lambda|}$ 以下である．
+この例では $\norm{\lambda T}<1$ を要求する一般的なNeumann級数の十分条件よりも，個別の作用素の冪を詳しく評価する方が強い結論を得る．
+\end{sol}
 \begin{problem}[評価写像]
 非空集合 $D$ の点 $t$ について $B(D,\F)\to\F,\ f\mapsto f(t)$ の作用素ノルムを求めよ．
 \end{problem}

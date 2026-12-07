@@ -61,6 +61,35 @@ $l$ を無限に大きくした後 $m\to\infty$ とすれば二つの和の距�
 \begin{sol}
 第 $n$ 成分だけ1である列を $e_n$ とする．$\sum 2^{-n}e_n$ は絶対収束の条件を満たす．部分和が $c_{00}$ 内で $x$ に収束すれば，各固定成分の差はノルム以下なので $x_n=2^{-n}$ でなければならない．これは有限台ではない．定理\ref{banachcharacter}により非完備である．
 \end{sol}
+\begin{pr}[級数の線形性と有限項の除去]
+ノルム空間の収束級数 $\sum x_n,\sum y_n$ と $\alpha,\beta\in\F$ について $\sum(\alpha x_n+\beta y_n)$ は収束し，
+\[
+\sum_{n=1}^\infty(\alpha x_n+\beta y_n)
+=\alpha\sum_{n=1}^\infty x_n+\beta\sum_{n=1}^\infty y_n .
+\]
+有限個の項を除いても収束性は変わらない．
+\end{pr}
+\begin{proof}
+有限部分和についての線形性と命題\ref{normops}により最初の等式が従う．有限個の項の和を $a$ とすると，十分大きい $N$ における新旧の部分和の差は常に $a$ である．従って一方が収束することと他方が収束することは同値である．完備性は不要である．
+\end{proof}
+\begin{worked}[絶対収束と通常の収束の区別]
+任意の非零Banach空間 $X$ において収束するが絶対収束しない級数を構成せよ．
+\end{worked}
+\begin{sol}
+$x\ne0$ を一つとり，$x_n=(-1)^{n-1}x/n$ とする．
+微分積分学 II の交代級数の定理から数の級数の部分和が収束するので，命題\ref{normops}によりベクトル級数も収束する．
+一方 $\sum\norm{x_n}=\norm x\sum1/n$ は発散する．この例は完備性が絶対収束を通常の収束に変換するための条件であって，逆の含意を与える条件ではないことを示す．
+\end{sol}
+\begin{worked}[反復法の誤差と級数]
+Banach空間上の写像 $T$ が $\norm{Tx-Ty}\le q\norm{x-y}$ ($0<q<1$) を満たすとする．$x_{n+1}=Tx_n$ と定めたとき，級数の議論によって不動点の存在を示せ．
+\end{worked}
+\begin{sol}
+これは位相空間論のBanachの不動点定理を適用できる状況であるが，ここでは級数の観点から同じ結論を確認する．帰納的に
+$\norm{x_{n+1}-x_n}\le q^n\norm{x_1-x_0}$．
+従って $\sum_{n\ge0}(x_{n+1}-x_n)$ は絶対収束し，定理\ref{normseries}によりその和を $u$ とすれば $x_n\to p=x_0+u$．連続性から $Tp=p$ であり，二つの不動点 $p,p'$ に対して $\norm{p-p'}\le q\norm{p-p'}$ となるので一意である．さらに
+$\norm{p-x_n}\le q^n\norm{x_1-x_0}/(1-q)$．
+誤差を級数の尾部として評価することが，後の関数級数にも共通する手法となる．
+\end{sol}
 \begin{problem}[収束級数の一般項]
 ノルム空間で $\sum x_n$ が収束すれば $x_n\to0$ を示せ．逆が成立しない例を与えよ．
 \end{problem}

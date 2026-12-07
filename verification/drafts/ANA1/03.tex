@@ -27,7 +27,7 @@ $f_n$ が連続なら $f$ も連続である．実際，点 $a\in D$ と $\varep
 従って $C_b(D,X)$ は閉部分空間であり，命題\ref{finitebanach}により完備である．
 \end{proof}
 \begin{cor}[コンパクト空間上の連続関数]
-コンパクト空間 $K$ 上の連続写像 $K\to X$ は有界であり，$X$ がBanach空間なら $C(K,X)$ は一様ノルムについてBanach空間である．
+非空コンパクト空間 $K$ 上の連続写像 $K\to X$ は有界であり，$X$ がBanach空間なら $C(K,X)$ は一様ノルムについてBanach空間である．
 \end{cor}
 \begin{proof}
 ノルムの連続性と位相空間論のコンパクト性の保存から，ノルムの像は $\R$ のコンパクト部分集合なので有界である．定理\ref{bcomplete}を適用する．
@@ -64,6 +64,39 @@ $J$ を大きくしても上界が一定なので正項級数の判定（微分�
 $c_0$ は閉で $c_{00}\subset c_0$ だから閉包は $c_0$ に含まれる．逆に $x\in c_0$ の最初の $N$ 成分を残した列 $x^{[N]}$ は有限台であり，
 $\norm{x-x^{[N]}}_\infty=\sup_{j>N}|x_j|\to0$．従って閉包は $c_0$ である．
 一方 $\ell^\infty$ の定数列 $(1,1,\ldots)$ は任意の有限台列と距離が1以上であり，有限台列では近似できない．
+\end{sol}
+\begin{df}[二乗可和な数列]
+$\ell^2=\{x=(x_j):\sum_j|x_j|^2<\infty\}$ とおき，$\norm{x}_2=(\sum_j|x_j|^2)^{1/2}$ とする．
+\end{df}
+\begin{thm}[二乗可和列の完備性]\label{l2complete}
+$\ell^2$ はBanach空間であり，
+\[
+\ip xy=\sum_{j=1}^\infty x_j\overline{y_j}
+\]
+はそのノルムを誘導する内積である．有限台列は $\ell^2$ で稠密である．
+\end{thm}
+\begin{proof}
+有限和に対するCauchy--Schwarz不等式（線形代数学 II）から
+\[
+\sum_{j=1}^N |x_jy_j|
+\le\left(\sum_{j=1}^N|x_j|^2\right)^{1/2}
+   \left(\sum_{j=1}^N|y_j|^2\right)^{1/2}
+\le\norm{x}_2\norm{y}_2 .
+\]
+従って内積を定める級数は絶対収束する．$\ell^2$ の線形性は $|x_j+y_j|^2\le2|x_j|^2+2|y_j|^2$ から従う．有限和の恒等式を極限へ移せば内積の公理を満たす．命題\ref{parallelogram}によりノルムの条件も成立する．
+Cauchy列 $(x^{(m)})$ について $|x_j^{(m)}-x_j^{(n)}|\le\norm{x^{(m)}-x^{(n)}}_2$ より各成分の極限 $x_j$ が存在する．
+$m,n\ge M$ で $\norm{x^{(m)}-x^{(n)}}_2<\varepsilon$ とする．有限個の成分について $n\to\infty$ として
+\[
+\sum_{j=1}^J|x_j^{(m)}-x_j|^2\le\varepsilon^2\qquad(J\ge1)
+\]
+を得る．部分和の有界性により $x-x^{(m)}\in\ell^2$ かつ $\norm{x-x^{(m)}}_2\le\varepsilon$．これと $x^{(m)}\in\ell^2$ から $x\in\ell^2$ が従う．最後に最初の $N$ 成分だけを残した有限台列との差のノルムの二乗は $\sum_{j>N}|x_j|^2$ であり0へ収束する．
+\end{proof}
+\begin{worked}[数列空間の包含関係]
+$\ell^1\subset\ell^2\subset c_0$ を示し，いずれも真の包含であることを示せ．
+\end{worked}
+\begin{sol}
+$\ell^1$ の元は有界であり $\sum|x_j|^2\le\norm{x}_\infty\sum|x_j|<\infty$．$\ell^2$ の元については級数の一般項が0へ収束するので $x_j\to0$．
+$(1/j)$ は $\ell^2$ に属するが $\ell^1$ には属さない．$(1/\sqrt j)$ は $c_0$ に属するが $\ell^2$ には属さない．これらは微分積分学 II の $p$ 級数の判定の適用である．
 \end{sol}
 \begin{problem}[二つのノルム]
 $\ell^1\subset c_0$ と $\norm{x}_\infty\le\norm{x}_1$ を示せ．逆向きの一定定数による評価が成立しないことを示せ．

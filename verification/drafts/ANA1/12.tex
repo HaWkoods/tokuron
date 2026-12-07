@@ -56,10 +56,11 @@ $\ip{f-S_Nf}{e_k}=\widehat f(k)-\widehat f(k)=0$．
 \begin{pr}[実Fourier係数]\label{realcoeff}
 $f$ が実数値なら $\widehat f(-k)=\overline{\widehat f(k)}$ であり，
 \[
-S_Nf(x)=\frac{a_0}{2}+\sum_{k=1}^N(a_k\cos kx+b_k\sin kx),
-\quad
-a_k=\frac1\pi\int_{-\pi}^\pi f(x)\cos kx\dd x,\quad
-b_k=\frac1\pi\int_{-\pi}^\pi f(x)\sin kx\dd x .
+\begin{aligned}
+S_Nf(x)&=\frac{a_0}{2}+\sum_{k=1}^N(a_k\cos kx+b_k\sin kx),\\
+a_k&=\frac1\pi\int_{-\pi}^\pi f(x)\cos kx\dd x,\\
+b_k&=\frac1\pi\int_{-\pi}^\pi f(x)\sin kx\dd x .
+\end{aligned}
 \]
 \end{pr}
 \begin{proof}
@@ -76,6 +77,32 @@ b_k=\frac2\pi\int_0^\pi x\sin kx\dd x
 =\frac{2(-1)^{k+1}}k.
 \]
 従って $S_Nf(x)=2\sum_{k=1}^N(-1)^{k+1}\sin(kx)/k$．この段階では部分和の収束先をまだ断定していない．
+\end{sol}
+\begin{pr}[平均二乗ノルムと積分内積]
+$C_{\rm per}$ 上の $\ip fg$ は内積であり，$\norm{\cdot}_2$ はノルムである．さらに $\norm f_2\le\norm f_\infty$ であるが，逆向きに一定の $C$ を用いる評価 $\norm f_\infty\le C\norm f_2$ は成立しない．
+\end{pr}
+\begin{proof}
+第一変数の線形性と共役対称性は複素積分の定義から従う．$f$ が非零であれば連続性からある非退化区間上で $|f|\ge c>0$ となり，$\int |f|^2>0$．命題\ref{parallelogram}によりノルムの性質が従う．上界は積分の順序保存から得られる．
+逆向きについて $f_n(x)=\max(1-n|x|,0)$ ($-\pi\le x\le\pi$) を周期延長する．$\norm{f_n}_\infty=1$ である一方，
+\[
+\norm{f_n}_2^2=\frac1\pi\int_0^{1/n}(1-nx)^2\dd x=\frac1{3\pi n}
+\]
+だから，逆向きの一定定数による評価は不可能である．
+\end{proof}
+\begin{worked}[連続関数の周期延長と係数]
+$f(x)=x^2$ ($-\pi\le x\le\pi$) を周期的に延長し，Fourier係数を求めよ．
+\end{worked}
+\begin{sol}
+端点の値は一致するので周期延長は連続である．偶関数なので $b_k=0$．定数項は $a_0/2=\pi^2/3$．$k\ge1$ について
+\[
+\begin{aligned}
+a_k&=\frac2\pi\int_0^\pi x^2\cos kx\dd x
+=-\frac4{\pi k}\int_0^\pi x\sin kx\dd x\\
+&=\frac{4(-1)^k}{k^2}.
+\end{aligned}
+\]
+従って $S_Nf=\pi^2/3+4\sum_{k=1}^N(-1)^k\cos(kx)/k^2$．
+級数はM判定法で一様収束するが，その和が $f$ に等しいことはFourier係数の一意性を確立した後に従う．
 \end{sol}
 \begin{problem}[偶関数]
 $[-\pi,\pi]$ 上の $|x|$ の周期延長について $a_k,b_k$ を求めよ．
