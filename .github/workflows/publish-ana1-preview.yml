@@ -1,0 +1,35 @@
+name: Publish inspected Analysis I preview
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-ana1-preview.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Verify inspected artifact and copy PDF
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tmp="$(mktemp -d)"
+          gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts/16049236564/zip" > "$tmp/a.zip"
+          unzip -q "$tmp/a.zip" -d "$tmp"
+          for f in verification/drafts/ANA1/*.tex; do
+            cmp "$f" "$tmp/$(basename "$f")"
+          done
+          test "$(git hash-object "$tmp/ANA1-draft.pdf")" = 6094d4758c764f432dc96075d20eebe3ba3db0c6
+          mkdir -p docs/pdf-revised
+          cp "$tmp/ANA1-draft.pdf" docs/pdf-revised/ANA1.pdf
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/pdf-revised/ANA1.pdf
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish inspected 32-page Analysis I preview"
+          git push origin HEAD:main
