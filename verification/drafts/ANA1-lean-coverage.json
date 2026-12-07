@@ -5,11 +5,11 @@
   "ledger_blob": "b99fdfa03d5fa1622778bce0e6a91ff914056049",
   "pdf_blob": "6094d4758c764f432dc96075d20eebe3ba3db0c6",
   "lean_path": "verification/ANA1.lean",
-  "lean_blob": "7db9d52b5c0bb299eb90b981735c8dc423a296c7",
-  "lean_commit": "e586973cfbd02506a734f36c4f7f2755d7d2e311",
+  "lean_blob": "c9c5f27487ee8978499dfc0960ecedb367706e4e",
+  "lean_commit": "d184bb85d3317f85cc7c529a60dd21577a4e852e",
   "counts": {
-    "full_candidate": 68,
-    "partial_candidate": 21
+    "full_candidate": 70,
+    "partial_candidate": 19
   },
   "targets": [
     {
@@ -741,7 +741,7 @@
     {
       "id": "ANA1-P-12.2",
       "title": "周期積分と指数関数の直交性",
-      "status": "full_candidate",
+      "status": "partial_candidate",
       "declarations": [
         "p12_2_circle",
         "fourier_monomial_D",
@@ -761,20 +761,28 @@
         "IntegralInner",
         "IntegralInnerD",
         "MeanSquareNormD",
-        "dintegrable_norm_sq"
+        "dintegrable_norm_sq",
+        "inner_self_energy_D",
+        "meansquare_norm_sq_D",
+        "meansquare_norm_eq_sqrt_D"
       ],
       "execution": "not_run"
     },
     {
       "id": "ANA1-P-12.4",
       "title": "最小二乗近似とBesselの不等式",
-      "status": "partial_candidate",
+      "status": "full_candidate",
       "declarations": [
         "p12_4_bessel",
         "p12_4_finite_orthogonality",
         "p12_4_energy_D",
         "fourier_square_summable_D",
-        "fourier_coeff_poly_D"
+        "fourier_coeff_poly_D",
+        "p12_4_exact_D",
+        "p12_4_second_D",
+        "p12_4_minimum_D",
+        "p12_4_unique_D",
+        "p12_4_bessel_D"
       ],
       "execution": "not_run"
     },
@@ -924,7 +932,7 @@
     {
       "id": "ANA1-T-15.1",
       "title": "連続周期関数の平均二乗収束とParseval等式",
-      "status": "partial_candidate",
+      "status": "full_candidate",
       "declarations": [
         "t15_1_parseval",
         "t15_1_sum",
@@ -933,7 +941,9 @@
         "parseval_D_integral",
         "MeanSquareEnergyD",
         "t15_1_energy_convergence_D",
-        "t15_1_root_convergence_D"
+        "t15_1_root_convergence_D",
+        "t15_1_exact_D",
+        "t15_1_continuous_periodic_D"
       ],
       "execution": "not_run"
     },
@@ -961,19 +971,23 @@
     {
       "id": "ANA1-C-15.6",
       "title": "二乗可和列としてのFourier係数",
-      "status": "partial_candidate",
+      "status": "full_candidate",
       "declarations": [
         "c15_6_sq_summable",
         "c15_6_circle_repr",
         "parseval_D_integral",
         "fourier_coeff_add_D",
         "fourier_coeff_const_mul_D",
-        "fourier_square_summable_D"
+        "fourier_square_summable_D",
+        "FourierSequenceD",
+        "c15_6_norm_D",
+        "c15_6_add_D",
+        "c15_6_smul_D"
       ],
       "execution": "not_run"
     }
   ],
-  "theorem_audits": 244,
+  "theorem_audits": 259,
   "notes": [
     "full_candidate は全主張に対応する候補であり、型検査・意味照合未完。exact? は実行前の探索戦術。",
     "partial_candidate の補助結果は対象の完成に数えない。Riemann・Bochner積分の同一性は未証明。",
@@ -992,9 +1006,10 @@
     "上下和差判定と共通細分によって、実可積分関数の加法、複素可積分関数の加法と絶対値の可積分性を直接記述。積分値の加法性と複素積分の評価は先行の片方向橋渡しを経由。実・複素級数の項別積分を順序付き部分和の極限として追加。P-5.3/C-6.3を全主張候補へ更新（型検査・意味照合未完）。",
     "Mathlib main の integral_finsetSum, intervalIntegral.integral_ofReal, integral_mul_const, norm_integral_le_integral_norm の宣言を照合し、橋渡しの一部を修正。型検査は未実施。",
     "Darboux可積分性の重み付き振幅評価・積・負号・共役・連続関数を追加し、有界Riemann可積分関数のMemLpへの包含、Riemann Fourier係数とMathlibのfourierCoeffOnとの一致、Riemann積分でのParseval等式を記述。対称部分和の平均二乗誤差の収束は未完。全て未実行の候補。",
-    "Riemann–Lebesgue補題を零延長・周波数変換からRiemann積分の主張として記述。周期積分の不変性（各区間可積分の慣例）・直交性を追加。Fourier係数の有限線形性、三角多項式の係数、Parsevalに基づく誤差エネルギー等式と平方根収束を追加。D-12.3の積分内積との厳密な同一性、最小性・一意性等は未完のため12.4/15.1を部分候補に維持。型検査未実施。"
+    "Riemann–Lebesgue補題を零延長・周波数変換からRiemann積分の主張として記述。周期積分の不変性（各区間可積分の慣例）・直交性を追加。Fourier係数の有限線形性、三角多項式の係数、Parsevalに基づく誤差エネルギー等式と平方根収束を追加。D-12.3の積分内積との厳密な同一性、最小性・一意性等は未完のため12.4/15.1を部分候補に維持。型検査未実施。",
+    "固定原稿第12回冒頭を再読し、周期可積分性は[-π,π]のみを仮定していると確認。P-12.2の移動先可積分性は未証明なので全主張候補から部分候補へ戻す。平均二乗ノルムとエネルギーの等式、最小二乗の両恒等式・最小性・一意性・Bessel、連続周期関数のParsevalと平均二乗収束、ℓ²係数写像の加法・斉次性・ノルム保存を追加し、3項目を全主張候補に更新。定義D-12.3の非正定値反例は残る。実行未確認。"
   ],
-  "declaration_audits": 300,
+  "declaration_audits": 316,
   "auxiliary_developments": [
     {
       "name": "Darboux_to_interval_integral",
