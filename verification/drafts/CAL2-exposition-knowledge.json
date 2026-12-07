@@ -4695,7 +4695,9 @@
       "statement_text_match": false,
       "status": "statement_revision_requires_semantic_review",
       "old_statement": "$a<b$ とし，$f:[a,b]\\to\\R$ を有界関数とする．有限列 $P=(a=x_0<x_1<\\cdots<x_N=b)$ を分割といい，$I_i=[x_{i-1},x_i]$，$\\Delta x_i=x_i-x_{i-1}$，$\\|P\\|=\\max_i\\Delta x_i$ とおく．\n\\[M_i=\\sup_{I_i}f,\\quad m_i=\\inf_{I_i}f,\\quad U(f,P)=\\sum_i M_i\\Delta x_i,\\quad L(f,P)=\\sum_i m_i\\Delta x_i.\\]\nこれらを上和，下和という．上限・下限の存在は微分積分学 I 公理2.2による．",
-      "candidate_statement": "$a<b$ とし，$f:[a,b]\\to\\R$ を有界関数とする．有限列 $P=(a=x_0<x_1<\\cdots<x_N=b)$ を分割といい，$I_i=[x_{i-1},x_i]$，$\\Delta x_i=x_i-x_{i-1}$，$\\|P\\|=\\max_i\\Delta x_i$ とおく．\n\\[\\begin{aligned}\nM_i&=\\sup_{I_i}f,\\quad m_i=\\inf_{I_i}f,\\\\\nU(f,P)&=\\sum_i M_i\\Delta x_i,\\\\\nL(f,P)&=\\sum_i m_i\\Delta x_i.\n\\end{aligned}\\]\nこれらを上和，下和という．上限・下限の存在は微分積分学 I 公理2.2による．"
+      "candidate_statement": "$a<b$ とし，$f:[a,b]\\to\\R$ を有界関数とする．有限列 $P=(a=x_0<x_1<\\cdots<x_N=b)$ を分割といい，$I_i=[x_{i-1},x_i]$，$\\Delta x_i=x_i-x_{i-1}$，$\\|P\\|=\\max_i\\Delta x_i$ とおく．\n\\[\\begin{aligned}\nM_i&=\\sup_{I_i}f,\\quad m_i=\\inf_{I_i}f,\\\\\nU(f,P)&=\\sum_i M_i\\Delta x_i,\\\\\nL(f,P)&=\\sum_i m_i\\Delta x_i.\n\\end{aligned}\\]\nこれらを上和，下和という．上限・下限の存在は微分積分学 I 公理2.2による．",
+      "preliminary_semantic_classification": "layout_only",
+      "preliminary_review_note": "上下和の式をalignedで表示したのみ。"
     },
     {
       "old_id": "CAL2-P-1.2",
@@ -4704,7 +4706,9 @@
       "statement_text_match": false,
       "status": "statement_revision_requires_semantic_review",
       "old_statement": "$P\\subset Q$ なら $L(f,P)\\le L(f,Q)\\le U(f,Q)\\le U(f,P)$ である．また任意の分割 $P,Q$ について $L(f,P)\\le U(f,Q)$ が成り立つ．",
-      "candidate_statement": "分割を分割点の集合とみなし，$P\\subset Q$ のとき $Q$ を $P$ の細分という．このとき $L(f,P)\\le L(f,Q)\\le U(f,Q)\\le U(f,P)$ である．また任意の分割 $P,Q$ について $L(f,P)\\le U(f,Q)$ が成り立つ．"
+      "candidate_statement": "分割を分割点の集合とみなし，$P\\subset Q$ のとき $Q$ を $P$ の細分という．このとき $L(f,P)\\le L(f,Q)\\le U(f,Q)\\le U(f,P)$ である．また任意の分割 $P,Q$ について $L(f,P)\\le U(f,Q)$ が成り立つ．",
+      "preliminary_semantic_classification": "definition_clarification",
+      "preliminary_review_note": "分割の包含を分割点集合の包含と明記。結論は同じ。"
     },
     {
       "old_id": "CAL2-D-1.3",
@@ -4804,7 +4808,9 @@
       "statement_text_match": false,
       "status": "statement_revision_requires_semantic_review",
       "old_statement": "有界可積分な $f:[a,b]\\to\\R$ に対し $F(x)=\\int_a^x f(t)\\dd t$ とおく．$F$ はLipschitz連続であり，$f$ が連続な内点 $x$ では $F'(x)=f(x)$ である．端点では対応する片側微分が成り立つ．",
-      "candidate_statement": "有界可積分な $f:[a,b]\\to\\R$ に対し $F(x)=\\int_a^x f(t)\\dd t$ とおく．$F$ はLipschitz連続であり，$f$ が連続な内点 $x$ では $F'(x)=f(x)$ である．端点 $a$ で $f$ が右連続なら $F'_+(a)=f(a)$，端点 $b$ で左連続なら $F'_-(b)=f(b)$ である．"
+      "candidate_statement": "有界可積分な $f:[a,b]\\to\\R$ に対し $F(x)=\\int_a^x f(t)\\dd t$ とおく．$F$ はLipschitz連続であり，$f$ が連続な内点 $x$ では $F'(x)=f(x)$ である．端点 $a$ で $f$ が右連続なら $F'_+(a)=f(a)$，端点 $b$ で左連続なら $F'_-(b)=f(b)$ である．",
+      "preliminary_semantic_classification": "hypothesis_clarification",
+      "preliminary_review_note": "端点での片側連続性を明示。旧文を無条件に解釈すると端点のみ値を変えた関数で反例。旧形式化の端点仮定を照合する。"
     },
     {
       "old_id": "CAL2-T-2.6",
@@ -4876,7 +4882,9 @@
       "statement_text_match": false,
       "status": "statement_revision_requires_semantic_review",
       "old_statement": "$f$ が $[a,\\infty)$ の各有限閉区間で可積分とする．$\\lim_{b\\to\\infty}\\int_a^b f$ が有限に存在するとき $\\int_a^\\infty f$ は収束するという．有限端点 $b$ で非有界となり得る場合も $\\lim_{c\\uparrow b}\\int_a^c f$ で定める．両端が問題となる場合は内部の一点で分け，両方の収束を要求する．無限遠での極限は $\\forall\\varepsilon>0\\ \\exists B\\ \\forall b>B$ によって定義する．",
-      "candidate_statement": "$f$ が $[a,\\infty)$ の各有限閉区間で可積分とする．$\\lim_{b\\to\\infty}\\int_a^b f$ が有限に存在するとき $\\int_a^\\infty f$ は収束するという．有限端点 $b$ で非有界となり得る場合も $\\lim_{c\\uparrow b}\\int_a^c f$ で定める．両端が問題となる場合は内部の一点で分け，両方の収束を要求する．無限遠での極限が $L$ であるとは，任意の $\\varepsilon>0$ に対しある $B\\ge a$ が存在し，$b>B$ なら $|\\int_a^b f-L|<\\varepsilon$ となることである．"
+      "candidate_statement": "$f$ が $[a,\\infty)$ の各有限閉区間で可積分とする．$\\lim_{b\\to\\infty}\\int_a^b f$ が有限に存在するとき $\\int_a^\\infty f$ は収束するという．有限端点 $b$ で非有界となり得る場合も $\\lim_{c\\uparrow b}\\int_a^c f$ で定める．両端が問題となる場合は内部の一点で分け，両方の収束を要求する．無限遠での極限が $L$ であるとは，任意の $\\varepsilon>0$ に対しある $B\\ge a$ が存在し，$b>B$ なら $|\\int_a^b f-L|<\\varepsilon$ となることである．",
+      "preliminary_semantic_classification": "definition_clarification",
+      "preliminary_review_note": "無限遠での極限の量化式に積分値との差の条件を明示。"
     },
     {
       "old_id": "CAL2-T-3.6",
@@ -4976,7 +4984,9 @@
       "statement_text_match": false,
       "status": "statement_revision_requires_semantic_review",
       "old_statement": "$a_n$ を複素数または実数とする．$\\limsup |a_n|^{1/n}<1$ なら絶対収束し，$\\limsup |a_n|^{1/n}>1$ なら発散する（上極限は非有界の場合 $+\\infty$ も許す）．$a_n\\ne0$ が十分大きい $n$ で成り立つとき，$\\limsup |a_{n+1}/a_n|<1$ なら絶対収束し，$\\liminf |a_{n+1}/a_n|>1$ なら発散する．",
-      "candidate_statement": "$a_n$ を複素数または実数とする．根判定法では\n\\[\\begin{aligned}\n\\limsup |a_n|^{1/n}<1&\\implies\\text{絶対収束},\\\\\n\\limsup |a_n|^{1/n}>1&\\implies\\text{発散}\n\\end{aligned}\\]\nとなる（上極限には $+\\infty$ も許す）．十分大きい $n$ で $a_n\\ne0$ なら，比判定法では\n\\[\\begin{aligned}\n\\limsup |a_{n+1}/a_n|<1&\\implies\\text{絶対収束},\\\\\n\\liminf |a_{n+1}/a_n|>1&\\implies\\text{発散}\n\\end{aligned}\\]\nとなる．"
+      "candidate_statement": "$a_n$ を複素数または実数とする．根判定法では\n\\[\\begin{aligned}\n\\limsup |a_n|^{1/n}<1&\\implies\\text{絶対収束},\\\\\n\\limsup |a_n|^{1/n}>1&\\implies\\text{発散}\n\\end{aligned}\\]\nとなる（上極限には $+\\infty$ も許す）．十分大きい $n$ で $a_n\\ne0$ なら，比判定法では\n\\[\\begin{aligned}\n\\limsup |a_{n+1}/a_n|<1&\\implies\\text{絶対収束},\\\\\n\\liminf |a_{n+1}/a_n|>1&\\implies\\text{発散}\n\\end{aligned}\\]\nとなる．",
+      "preliminary_semantic_classification": "layout_only",
+      "preliminary_review_note": "同一の4条件を整列表示した。"
     },
     {
       "old_id": "CAL2-T-4.9",
@@ -5020,7 +5030,9 @@
       "statement_text_match": false,
       "status": "statement_revision_requires_semantic_review",
       "old_statement": "絶対収束級数 $\\sum a_n,\\sum b_n$ に対し $\\sum_{k=2}^\\infty\\sum_{i+j=k}|a_i b_j|$ が収束することを示せ．",
-      "candidate_statement": "絶対収束級数 $\\sum a_n,\\sum b_n$ に対し\n\\[\\sum_{k=2}^\\infty\\sum_{i+j=k}|a_i b_j|\\]\nが収束することを示せ．"
+      "candidate_statement": "絶対収束級数 $\\sum a_n,\\sum b_n$ に対し\n\\[\\sum_{k=2}^\\infty\\sum_{i+j=k}|a_i b_j|\\]\nが収束することを示せ．",
+      "preliminary_semantic_classification": "layout_only",
+      "preliminary_review_note": "同じ級数を独立行に移した。"
     },
     {
       "old_id": "CAL2-D-5.1",
@@ -5043,7 +5055,9 @@
       "statement_text_match": false,
       "status": "statement_revision_requires_semantic_review",
       "old_statement": "$B(a,r)=\\{x:\\norm{x-a}<r\\}$ を開球という．集合 $U\\subset\\R^n$ が開であるとは各 $a\\in U$ に対しある $r>0$ で $B(a,r)\\subset U$ となることをいう．補集合が開である集合を閉集合という．$A$ とその補集合の双方にどの開球も交わる点全体を境界 $\\partial A$ といい，$A\\cup\\partial A$ を閉包 $\\overline A$ とする．",
-      "candidate_statement": "$r>0$ とし，$B(a,r)=\\{x:\\norm{x-a}<r\\}$ を開球，$\\{x:\\norm{x-a}\\le r\\}$ を閉球という．集合 $U\\subset\\R^n$ が開であるとは各 $a\\in U$ に対しある $r>0$ で $B(a,r)\\subset U$ となることをいう．補集合が開である集合を閉集合という．$A$ とその補集合の双方にどの開球も交わる点全体を境界 $\\partial A$ といい，$A\\cup\\partial A$ を閉包 $\\overline A$ とする．$B(a,r)\\subset A$ となる $r>0$ が存在する点 $a$ 全体を内部 $A^\\circ$ という．集合 $D$ の相対開集合とは，ある開集合 $O\\subset\\R^n$ との共通部分 $D\\cap O$ である集合をいう．"
+      "candidate_statement": "$r>0$ とし，$B(a,r)=\\{x:\\norm{x-a}<r\\}$ を開球，$\\{x:\\norm{x-a}\\le r\\}$ を閉球という．集合 $U\\subset\\R^n$ が開であるとは各 $a\\in U$ に対しある $r>0$ で $B(a,r)\\subset U$ となることをいう．補集合が開である集合を閉集合という．$A$ とその補集合の双方にどの開球も交わる点全体を境界 $\\partial A$ といい，$A\\cup\\partial A$ を閉包 $\\overline A$ とする．$B(a,r)\\subset A$ となる $r>0$ が存在する点 $a$ 全体を内部 $A^\\circ$ という．集合 $D$ の相対開集合とは，ある開集合 $O\\subset\\R^n$ との共通部分 $D\\cap O$ である集合をいう．",
+      "preliminary_semantic_classification": "definition_extension",
+      "preliminary_review_note": "開球の半径を正と明記し閉球・内部・相対開集合を定義。旧定義部分を維持し、追加知識を追跡する。"
     },
     {
       "old_id": "CAL2-P-5.4",
@@ -5206,7 +5220,9 @@
       "statement_text_match": false,
       "status": "statement_revision_requires_semantic_review",
       "old_statement": "$f,g$ が $a$ で微分可能なら $D(\\alpha f+\\beta g)(a)=\\alpha Df(a)+\\beta Dg(a)$．実数値の場合は\n\\[D(fg)(a)h=f(a)Dg(a)h+g(a)Df(a)h.\\]\n$g(a)\\ne0$ のとき商についても $D(f/g)(a)h=(g(a)Df(a)h-f(a)Dg(a)h)/g(a)^2$ が成り立つ．",
-      "candidate_statement": "$f,g$ が $a$ で微分可能なら $D(\\alpha f+\\beta g)(a)=\\alpha Df(a)+\\beta Dg(a)$．実数値の場合は\n\\[D(fg)(a)h=f(a)Dg(a)h+g(a)Df(a)h.\\]\n$g(a)\\ne0$ のとき商についても\n\\[D(f/g)(a)h=\\frac{g(a)Df(a)h-f(a)Dg(a)h}{g(a)^2}\\]\nが成り立つ．"
+      "candidate_statement": "$f,g$ が $a$ で微分可能なら $D(\\alpha f+\\beta g)(a)=\\alpha Df(a)+\\beta Dg(a)$．実数値の場合は\n\\[D(fg)(a)h=f(a)Dg(a)h+g(a)Df(a)h.\\]\n$g(a)\\ne0$ のとき商についても\n\\[D(f/g)(a)h=\\frac{g(a)Df(a)h-f(a)Dg(a)h}{g(a)^2}\\]\nが成り立つ．",
+      "preliminary_semantic_classification": "layout_only",
+      "preliminary_review_note": "商の微分公式を同値な分数表示にした。"
     },
     {
       "old_id": "CAL2-T-7.2",
@@ -5285,7 +5301,9 @@
       "statement_text_match": false,
       "status": "statement_revision_requires_semantic_review",
       "old_statement": "$f:U\\to\\R$ が $C^{k+1}$ 級で線分 $[a,a+h]\\subset U$ とする．$T_j(h)=\\sum_{i_1,\\ldots,i_j=1}^n (\\partial_{i_1}\\cdots\\partial_{i_j}f)(a)h_{i_1}\\cdots h_{i_j}$，$T_0=f(a)$ とすると，ある $\\theta\\in(0,1)$ に対し\n\\[f(a+h)=\\sum_{j=0}^k\\frac{T_j(h)}{j!}+\\frac1{(k+1)!}\\sum_{i_1,\\ldots,i_{k+1}}(\\partial_{i_1}\\cdots\\partial_{i_{k+1}} f)(a+\\theta h)h_{i_1}\\cdots h_{i_{k+1}}.\\]\n特に $C^2$ 級の場合，$h\\to0$ で\n\\[ f(a+h)=f(a)+\\langle\\nabla f(a),h\\rangle+\\tfrac12 h^tH_f(a)h+o(\\norm h^2).\\]",
-      "candidate_statement": "$f:U\\to\\R$ が $C^{k+1}$ 級で線分 $[a,a+h]\\subset U$ とする．$T_0(x;h)=f(x)$ とし，$j\\ge1$ に対し\n\\[T_j(x;h)=\\sum_{i_1,\\ldots,i_j=1}^n\n(\\partial_{i_1}\\cdots\\partial_{i_j}f)(x)\nh_{i_1}\\cdots h_{i_j}\\]\nとおく．ある $\\theta\\in(0,1)$ に対し\n\\[\\begin{aligned}\nf(a+h)&=\\sum_{j=0}^k\\frac{T_j(a;h)}{j!}\\\\\n&\\quad+\\frac{T_{k+1}(a+\\theta h;h)}{(k+1)!}.\n\\end{aligned}\\]\n特に $C^2$ 級の場合，$h\\to0$ で\n\\[ f(a+h)=f(a)+\\langle\\nabla f(a),h\\rangle+\\tfrac12 h^tH_f(a)h+o(\\norm h^2).\\]"
+      "candidate_statement": "$f:U\\to\\R$ が $C^{k+1}$ 級で線分 $[a,a+h]\\subset U$ とする．$T_0(x;h)=f(x)$ とし，$j\\ge1$ に対し\n\\[T_j(x;h)=\\sum_{i_1,\\ldots,i_j=1}^n\n(\\partial_{i_1}\\cdots\\partial_{i_j}f)(x)\nh_{i_1}\\cdots h_{i_j}\\]\nとおく．ある $\\theta\\in(0,1)$ に対し\n\\[\\begin{aligned}\nf(a+h)&=\\sum_{j=0}^k\\frac{T_j(a;h)}{j!}\\\\\n&\\quad+\\frac{T_{k+1}(a+\\theta h;h)}{(k+1)!}.\n\\end{aligned}\\]\n特に $C^2$ 級の場合，$h\\to0$ で\n\\[ f(a+h)=f(a)+\\langle\\nabla f(a),h\\rangle+\\tfrac12 h^tH_f(a)h+o(\\norm h^2).\\]",
+      "preliminary_semantic_classification": "equivalent_reformulation",
+      "preliminary_review_note": "T_jを評価点xも引数とする記法に改めた。同じ有限和・同じ剰余項。"
     },
     {
       "old_id": "CAL2-D-8.4",
@@ -5343,7 +5361,9 @@
       "statement_text_match": false,
       "status": "statement_revision_requires_semantic_review",
       "old_statement": "閉球 $K=\\{x:\\norm{x-a}\\le r\\}$ を自身に移す写像 $T$ が，ある $0\\le q<1$ について $\\norm{T(x)-T(y)}\\le q\\norm{x-y}$ を満たすなら，$T$ は $K$ にただ一つ不動点をもつ．",
-      "candidate_statement": "$r\\ge0$ とし，閉球 $K=\\{x:\\norm{x-a}\\le r\\}$ を自身に移す写像 $T$ が，ある $0\\le q<1$ について $\\norm{T(x)-T(y)}\\le q\\norm{x-y}$ を満たすなら，$T$ は $K$ にただ一つ不動点をもつ．"
+      "candidate_statement": "$r\\ge0$ とし，閉球 $K=\\{x:\\norm{x-a}\\le r\\}$ を自身に移す写像 $T$ が，ある $0\\le q<1$ について $\\norm{T(x)-T(y)}\\le q\\norm{x-y}$ を満たすなら，$T$ は $K$ にただ一つ不動点をもつ．",
+      "preliminary_semantic_classification": "hypothesis_clarification",
+      "preliminary_review_note": "閉球の半径r≥0を明記。r<0まで含めると空集合で不動点が存在しない。旧形式化の仮定を照合する。"
     },
     {
       "old_id": "CAL2-T-9.3",
@@ -5443,7 +5463,9 @@
       "statement_text_match": false,
       "status": "statement_revision_requires_semantic_review",
       "old_statement": "有界関数 $f:Q\\to\\R$ について\n\\[U(f,P)=\\sum_{J\\in P}(\\sup_J f)|J|,\\qquad L(f,P)=\\sum_{J\\in P}(\\inf_J f)|J|.\\]\n$\\inf_P U(f,P)=\\sup_P L(f,P)$ のとき可積分といい，共通値を $\\int_Q f(x)\\dd x$ とする．",
-      "candidate_statement": "有界関数 $f:Q\\to\\R$ について\n\\[\\begin{aligned}\nU(f,P)&=\\sum_{J\\in P}(\\sup_J f)|J|,\\\\\nL(f,P)&=\\sum_{J\\in P}(\\inf_J f)|J|.\n\\end{aligned}\\]\n$\\inf_P U(f,P)=\\sup_P L(f,P)$ のとき可積分といい，共通値を $\\int_Q f(x)\\dd x$ とする．"
+      "candidate_statement": "有界関数 $f:Q\\to\\R$ について\n\\[\\begin{aligned}\nU(f,P)&=\\sum_{J\\in P}(\\sup_J f)|J|,\\\\\nL(f,P)&=\\sum_{J\\in P}(\\inf_J f)|J|.\n\\end{aligned}\\]\n$\\inf_P U(f,P)=\\sup_P L(f,P)$ のとき可積分といい，共通値を $\\int_Q f(x)\\dd x$ とする．",
+      "preliminary_semantic_classification": "layout_only",
+      "preliminary_review_note": "上下和の式を整列表示した。"
     },
     {
       "old_id": "CAL2-T-11.3",
@@ -5473,7 +5495,9 @@
       "statement_text_match": false,
       "status": "statement_revision_requires_semantic_review",
       "old_statement": "有界集合 $E\\subset\\R^n$ を含む矩形 $Q$ 上で指示関数 $\\chi_E$ が可積分であるとき $E$ はJordan可測という．$\\vol(E)=\\int_Q\\chi_E$ をJordan体積と呼ぶ．$f:E\\to\\R$ が有界なら $Q\\setminus E$ で0と延長して可積分な場合に $\\int_E f$ を定義する．定理\\ref{boxint}の分割加法性から十分大きい $Q$ の選択に依存しない．",
-      "candidate_statement": "有界集合 $E\\subset\\R^n$ を含む矩形 $Q$ 上で指示関数（$E$ 上で1，それ以外で0をとる関数）$\\chi_E$ が可積分であるとき $E$ はJordan可測という．$\\vol(E)=\\int_Q\\chi_E$ をJordan体積と呼ぶ．$f:E\\to\\R$ が有界なら $Q\\setminus E$ で0と延長して可積分な場合に $\\int_E f$ を定義する．定理\\ref{boxint}の分割加法性から十分大きい $Q$ の選択に依存しない．"
+      "candidate_statement": "有界集合 $E\\subset\\R^n$ を含む矩形 $Q$ 上で指示関数（$E$ 上で1，それ以外で0をとる関数）$\\chi_E$ が可積分であるとき $E$ はJordan可測という．$\\vol(E)=\\int_Q\\chi_E$ をJordan体積と呼ぶ．$f:E\\to\\R$ が有界なら $Q\\setminus E$ で0と延長して可積分な場合に $\\int_E f$ を定義する．定理\\ref{boxint}の分割加法性から十分大きい $Q$ の選択に依存しない．",
+      "preliminary_semantic_classification": "definition_clarification",
+      "preliminary_review_note": "指示関数の意味を明記。"
     },
     {
       "old_id": "CAL2-T-11.7",
@@ -5559,7 +5583,9 @@
       "statement_text_match": false,
       "status": "statement_revision_requires_semantic_review",
       "old_statement": "連続関数 $f:Q\\to\\R,g:R\\to\\R$ に対し $\\int_{Q\\times R}f(x)g(y)\\dd(x,y)=(\\int_Qf)(\\int_Rg)$ を示せ．",
-      "candidate_statement": "連続関数 $f:Q\\to\\R,g:R\\to\\R$ に対し\n\\[\\int_{Q\\times R}f(x)g(y)\\dd(x,y)\n=\\left(\\int_Qf\\right)\\left(\\int_Rg\\right)\\]\nを示せ．"
+      "candidate_statement": "連続関数 $f:Q\\to\\R,g:R\\to\\R$ に対し\n\\[\\int_{Q\\times R}f(x)g(y)\\dd(x,y)\n=\\left(\\int_Qf\\right)\\left(\\int_Rg\\right)\\]\nを示せ．",
+      "preliminary_semantic_classification": "layout_only",
+      "preliminary_review_note": "積分等式を独立行に移し括弧の大きさを変更。"
     },
     {
       "old_id": "CAL2-D-13.1",
