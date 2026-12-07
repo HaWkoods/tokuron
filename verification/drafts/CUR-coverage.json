@@ -67,8 +67,8 @@
     }
   ],
   "target_count": 105,
-  "partial_candidate_count": 82,
-  "unformalized_count": 23,
+  "partial_candidate_count": 83,
+  "unformalized_count": 22,
   "complete_verified_count": 0,
   "execution": "Diagnostic 002 failed with 7 errors in 3 declarations; new frame differentiation and repairs pending diagnostic 003.",
   "audit_declarations": [
@@ -259,7 +259,16 @@
     "dot_sub_left",
     "frame_decomposition",
     "t5_1_actual_frame",
-    "p4_3_plane_of_zero_torsion"
+    "p4_3_plane_of_zero_torsion",
+    "coordinateBasis",
+    "partial",
+    "hasDerivAt_affine_line",
+    "hasDerivAt_direction",
+    "mixed_partial_derivative",
+    "partial_matProd",
+    "frameCompatibility_of_derivatives",
+    "p15_3_local_system_unique",
+    "p13_9_parallel_inner_constant"
   ],
   "targets": [
     {
@@ -1678,7 +1687,11 @@
         "frameCompatibility",
         "hasDerivAt_frameProduct",
         "t13_2_gauss_coeff",
-        "t13_2_codazzi_coeff"
+        "t13_2_codazzi_coeff",
+        "partial",
+        "mixed_partial_derivative",
+        "partial_matProd",
+        "frameCompatibility_of_derivatives"
       ],
       "statement_tex": "\\[\n R^l{}_{kij}=\\partial_i\\Gamma^l_{jk}-\\partial_j\\Gamma^l_{ik}\n +\\Gamma^m_{jk}\\Gamma^l_{im}-\\Gamma^m_{ik}\\Gamma^l_{jm}\n =b_{jk}b_{im}g^{ml}-b_{ik}b_{jm}g^{ml},\n\\]\n\\[\n \\partial_i b_{jk}-\\Gamma^m_{ij}b_{mk}-\\Gamma^m_{ik}b_{jm}\n =\\partial_j b_{ik}-\\Gamma^m_{ji}b_{mk}-\\Gamma^m_{jk}b_{im}.\n\\]",
       "source": {
@@ -1741,8 +1754,10 @@
       "id": "CUR-P-13.9",
       "title": "平行移動の存在と内積の保存",
       "lecture": 13,
-      "status": "not_formalized",
-      "declarations": [],
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "p13_9_parallel_inner_constant"
+      ],
       "statement_tex": "一つの座標近傍内に含まれる曲線に対し，任意の初期接ベクトルから始まる平行な接ベクトル場は一意に存在する．また二つの平行なベクトル場 $V,W$ の内積は一定である．",
       "source": {
         "path": "lectures/CUR/13.tex",
@@ -1854,7 +1869,8 @@
       "lecture": 15,
       "status": "partial_candidate_unexecuted",
       "declarations": [
-        "p15_3_local_system"
+        "p15_3_local_system",
+        "p15_3_local_system_unique"
       ],
       "statement_tex": "初期点と非零初期接ベクトルに対し，十分小さい時間区間に一意な測地線が存在する．",
       "source": {
@@ -1971,7 +1987,8 @@
     "Analytic bridge additions prove derivative identities and local ODE existence candidates, but global intervals, regularity, uniqueness and manifold correspondence are incomplete.",
     "Gauss–Codazzi coefficient proof now included from moving-frame mixed derivative compatibility; smooth chart-to-frame construction and proof of the exact compatibility hypotheses from the geometric definitions remain to be connected.",
     "Corrected ContDiff order from ⊤ (analytic ω) to ∞ (smooth). Added actual local scalar inverse/graph candidates, arc-length primitive identities (not polygonal length equality), bilinear coordinate criterion, compactness bounds (ambient norm must be identified with Euclidean length), intrinsic path infimum and chord lower bound. Full smoothness/interval and geometric compatibility obligations remain.",
-    "Added actual Frenet differentiation of a differentiable orthonormal pair, curvature scaling and the zero-torsion implication. Deriving the differentiability/orthonormal hypotheses from each regular curve and the converse plane implication still need completion."
+    "Added actual Frenet differentiation of a differentiable orthonormal pair, curvature scaling and the zero-torsion implication. Deriving the differentiability/orthonormal hypotheses from each regular curve and the converse plane implication still need completion.",
+    "Actual mixed Fréchet-derivative compatibility and autonomous local ODE uniqueness candidates are included. Need smooth-chart construction of moving-frame equations, global time-dependent linear ODE existence, and derivation of chart geodesic fields."
   ],
   "diagnostic_runs": [
     {
