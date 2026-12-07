@@ -1960,10 +1960,10 @@ theorem chartArea_change (X : V2 → V3) (φ : V2 → V2)
 formal chart inverse assumed smooth, this extension is constructed from
 the injective derivative and Mathlib's inverse function theorem. -/
 
-theorem local_smooth_inverse_same_dim {n : ℕ} (f : V n → V n) (U : Set V n) (q : V n)
+theorem local_smooth_inverse_same_dim {n : ℕ} (f : V n → V n) (U : Set (V n)) (q : V n)
     (hU : IsOpen U) (hq : q ∈ U) (hf : ContDiffOn ℝ ∞ f U)
     (hinj : Function.Injective (fderiv ℝ f q)) :
-    ∃ (W B : Set V n) (g : V n → V n),
+    ∃ (W B : Set (V n)) (g : V n → V n),
       IsOpen W ∧ q ∈ W ∧ W ⊆ U ∧ IsOpen B ∧
       (∀ x ∈ W, f x ∈ B ∧ g (f x) = x) ∧
       (∀ y ∈ B, g y ∈ W ∧ f (g y) = y) ∧
@@ -2399,14 +2399,20 @@ theorem levelCoordinates_smooth (f : V3 → ℝ) (i j : Fin 3) (U : Set V3)
 theorem levelCoordinates_derivative (f : V3 → ℝ) (i j : Fin 3) (p : V3)
     (hf : DifferentiableAt ℝ f p) :
     HasFDerivAt (levelCoordinates f i j) (levelLinear (fderiv ℝ f p) i j) p := by
-  apply hasFDerivAt_pi.mpr
-  intro k
-  fin_cases k
-  · change HasFDerivAt (fun x : V3 => x i) _ p
-    exact (ContinuousLinearMap.proj i : V3 →L[ℝ] ℝ).hasFDerivAt
-  · change HasFDerivAt (fun x : V3 => x j) _ p
-    exact (ContinuousLinearMap.proj j : V3 →L[ℝ] ℝ).hasFDerivAt
-  · exact hf.hasFDerivAt
+  let L : Fin 3 → V3 →L[ℝ] ℝ :=
+    ![ContinuousLinearMap.proj i, ContinuousLinearMap.proj j, fderiv ℝ f p]
+  have h : ∀ k : Fin 3, HasFDerivAt (fun x => levelCoordinates f i j x k) (L k) p := by
+    intro k
+    fin_cases k
+    · exact (ContinuousLinearMap.proj i : V3 →L[ℝ] ℝ).hasFDerivAt
+    · exact (ContinuousLinearMap.proj j : V3 →L[ℝ] ℝ).hasFDerivAt
+    · exact hf.hasFDerivAt
+  have hh := hasFDerivAt_pi.mpr h
+  have he : ContinuousLinearMap.pi L = levelLinear (fderiv ℝ f p) i j := by
+    ext x k
+    fin_cases k <;> rfl
+  rw [he] at hh
+  exact hh
 
 theorem nonzero_level_minor (A : V3 →L[ℝ] ℝ) (hA : A ≠ 0) :
     ∃ i j : Fin 3, i ≠ j ∧ Function.Injective (levelLinear A i j) := by
