@@ -5,12 +5,12 @@
   "ledger_blob": "b99fdfa03d5fa1622778bce0e6a91ff914056049",
   "pdf_blob": "6094d4758c764f432dc96075d20eebe3ba3db0c6",
   "lean_path": "verification/ANA1.lean",
-  "lean_blob": "7abab7845b2ea63ee7b73d0eb88eebdb60aea7c7",
-  "lean_commit": "f27ad3342c7d3c343c7f898eb7fc573bd6a5483e",
+  "lean_blob": "6309a207fb0205b53b1a9c9878eb19dbc69b03c1",
+  "lean_commit": "8b8df28c0c1b85478bf97bcb662515aaa0ef33ef",
   "counts": {
-    "full_candidate": 33,
-    "partial_candidate": 31,
-    "not_started": 25
+    "full_candidate": 36,
+    "partial_candidate": 37,
+    "not_started": 16
   },
   "targets": [
     {
@@ -328,8 +328,10 @@
     {
       "id": "ANA1-C-6.3",
       "title": "項別積分と項別微分",
-      "status": "not_started",
-      "declarations": [],
+      "status": "partial_candidate",
+      "declarations": [
+        "c6_3_bochner_majorant"
+      ],
       "execution": "not_run"
     },
     {
@@ -351,8 +353,10 @@
     {
       "id": "ANA1-P-6.8",
       "title": "関数級数の積の十分条件",
-      "status": "not_started",
-      "declarations": [],
+      "status": "partial_candidate",
+      "declarations": [
+        "p6_8_banach_ring"
+      ],
       "execution": "not_run"
     },
     {
@@ -384,8 +388,10 @@
     {
       "id": "ANA1-T-7.5",
       "title": "Abelの極限定理",
-      "status": "not_started",
-      "declarations": [],
+      "status": "partial_candidate",
+      "declarations": [
+        "t7_5_limit"
+      ],
       "execution": "not_run"
     },
     {
@@ -400,18 +406,21 @@
     {
       "id": "ANA1-T-8.1",
       "title": "Cauchy積",
-      "status": "partial_candidate",
+      "status": "full_candidate",
       "declarations": [
         "CauchyProduct",
-        "t8_1_antidiag"
+        "t8_1_full"
       ],
       "execution": "not_run"
     },
     {
       "id": "ANA1-C-8.2",
       "title": "冪級数の積",
-      "status": "not_started",
-      "declarations": [],
+      "status": "partial_candidate",
+      "declarations": [
+        "c8_2_product",
+        "c8_2_coeff"
+      ],
       "execution": "not_run"
     },
     {
@@ -481,10 +490,11 @@
     {
       "id": "ANA1-P-9.5",
       "title": "Eulerの公式と三角関数",
-      "status": "partial_candidate",
+      "status": "full_candidate",
       "declarations": [
         "p9_5_euler",
-        "p9_5_real"
+        "p9_5_real",
+        "p9_5_series"
       ],
       "execution": "not_run"
     },
@@ -501,11 +511,13 @@
     {
       "id": "ANA1-P-9.8",
       "title": "双曲線関数と指数表示",
-      "status": "partial_candidate",
+      "status": "full_candidate",
       "declarations": [
         "CoshExp",
         "SinhExp",
-        "p9_8_identity"
+        "p9_8_identity",
+        "p9_8_imaginary",
+        "p9_8_real_derivative"
       ],
       "execution": "not_run"
     },
@@ -541,8 +553,10 @@
     {
       "id": "ANA1-T-10.4",
       "title": "冪級数の複素微分",
-      "status": "not_started",
-      "declarations": [],
+      "status": "partial_candidate",
+      "declarations": [
+        "t10_4_derivative_step"
+      ],
       "execution": "not_run"
     },
     {
@@ -690,8 +704,10 @@
     {
       "id": "ANA1-T-13.3",
       "title": "Riemann--Lebesgueの補題",
-      "status": "not_started",
-      "declarations": [],
+      "status": "partial_candidate",
+      "declarations": [
+        "t13_3_fourier_transform"
+      ],
       "execution": "not_run"
     },
     {
@@ -751,15 +767,19 @@
     {
       "id": "ANA1-P-14.6",
       "title": "Fejér平均の作用素としての性質",
-      "status": "not_started",
-      "declarations": [],
+      "status": "partial_candidate",
+      "declarations": [
+        "p14_6_integral_bound"
+      ],
       "execution": "not_run"
     },
     {
       "id": "ANA1-C-14.7",
       "title": "多項式による一様近似",
-      "status": "not_started",
-      "declarations": [],
+      "status": "partial_candidate",
+      "declarations": [
+        "c14_7_real"
+      ],
       "execution": "not_run"
     },
     {
@@ -793,15 +813,19 @@
     {
       "id": "ANA1-C-15.6",
       "title": "二乗可和列としてのFourier係数",
-      "status": "not_started",
-      "declarations": [],
+      "status": "partial_candidate",
+      "declarations": [
+        "c15_6_sq_summable"
+      ],
       "execution": "not_run"
     }
   ],
-  "theorem_audits": 66,
+  "theorem_audits": 79,
   "notes": [
     "full_candidate は全主張に対応する候補であり、型検査・意味照合未完。exact? は実行前の探索戦術。",
     "partial_candidate の補助結果は対象の完成に数えない。Riemann・Bochner積分の同一性は未証明。",
-    "Lean実行環境なし。ユーザーへ提出する検証版ではない。"
-  ]
+    "Lean実行環境なし。ユーザーへ提出する検証版ではない。",
+    "Mathlib main の Dini, FunctionSeries, Ring/InfiniteSum, Complex/AbelLimit, Trigonometric/Series, Weierstrass, RiemannLebesgueLemma の宣言を確認。ユーザー環境の固定版との差異は実行前に要照合。"
+  ],
+  "declaration_audits": 110
 }
