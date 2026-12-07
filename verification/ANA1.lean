@@ -6308,6 +6308,82 @@ theorem p10_2_C1_coordinates_D (f : ℂ → ℂ) (U : Set ℂ) (hU : IsOpen U)
   rw [hx,hy,hix,hiy] at hc
   exact (p10_2_cr_converse f z L hreal.hasFDerivAt hc).differentiableAt.differentiableWithinAt
 
+
+
+-- Explicit scalar coefficients of a translated formal multilinear series.
+def ShiftedPowerCoeffD (a : ℕ → ℂ) (w : ℂ) (k : ℕ) : ℂ :=
+  ∑' l : ℕ, ((k+l).choose k : ℂ)*a (k+l)*w^l
+
+theorem shiftPowerCoeff_abs_D (a : ℕ → ℂ) (w : ℂ)
+    (hw : (‖w‖₊ : ℝ≥0∞)<PowerRadius a) (k : ℕ) :
+    Summable (fun l : ℕ => ‖((k+l).choose k : ℂ)*a (k+l)*w^l‖) := by
+  let p := FormalMultilinearSeries.ofScalars ℂ a
+  have hs := p.changeOriginSeries_summable_aux₂ hw k
+  have ht := (NNReal.summable_sigma.1 hs).2
+  have he (l : ℕ) :
+      (∑' _s : {s : Finset (Fin (k+l)) // s.card=l},
+        ‖p (k+l)‖₊*‖w‖₊^l) =
+        ((k+l).choose k : ℝ≥0)*‖a (k+l)‖₊*‖w‖₊^l := by
+    rw [tsum_fintype,Finset.sum_const,Finset.card_univ,Fintype.card_finset_len,
+      Fintype.card_fin,Nat.choose_symm_add,nsmul_eq_mul]
+    congr 2
+    apply Subtype.ext
+    exact FormalMultilinearSeries.ofScalars_norm ℂ a _
+  simp_rw [he] at ht
+  have hreal := NNReal.summable_coe.mpr ht
+  simpa only [NNReal.coe_mul,NNReal.coe_pow,NNReal.coe_natCast,coe_nnNorm,norm_mul,
+    norm_pow,Complex.norm_natCast] using hreal
+
+theorem shiftPower_term_D (a : ℕ → ℂ) (k l : ℕ) (w h : ℂ) :
+    ((FormalMultilinearSeries.ofScalars ℂ a).changeOriginSeries k l (fun _ => w))
+      (fun _ => h) =
+        ((k+l).choose k : ℂ)*a (k+l)*w^l*h^k := by
+  classical
+  let p := FormalMultilinearSeries.ofScalars ℂ a
+  have he (s : {s : Finset (Fin (k+l)) // s.card=l}) :
+      p.changeOriginSeriesTerm k l s.val s.property (fun _ => w) (fun _ => h) =
+        a (k+l)*w^l*h^k := by
+    rw [FormalMultilinearSeries.changeOriginSeriesTerm_apply]
+    simp only [p,FormalMultilinearSeries.ofScalars,ContinuousMultilinearMap.smul_apply,
+      ContinuousMultilinearMap.mkPiAlgebraFin_apply,List.prod_ofFn,smul_eq_mul]
+    rw [Finset.prod_piecewise,Finset.univ_inter,Finset.prod_const,Finset.prod_const,
+      s.property,Finset.card_sdiff (Finset.subset_univ _),Finset.card_univ,Fintype.card_fin]
+    rw [Nat.add_sub_cancel]
+    ring
+  change (p.changeOriginSeries k l (fun _ => w)) (fun _ => h)=_
+  simp only [FormalMultilinearSeries.changeOriginSeries,ContinuousMultilinearMap.sum_apply]
+  simp_rw [he]
+  rw [Finset.sum_const,Finset.card_univ,Fintype.card_finset_len,Fintype.card_fin,
+    Nat.choose_symm_add,nsmul_eq_mul]
+  ring
+
+theorem shiftPower_eval_D (a : ℕ → ℂ) (w h : ℂ) (k : ℕ)
+    (hw : (‖w‖₊ : ℝ≥0∞)<PowerRadius a) :
+    ((FormalMultilinearSeries.ofScalars ℂ a).changeOrigin w k) (fun _ => h) =
+      ShiftedPowerCoeffD a w k*h^k := by
+  let p := FormalMultilinearSeries.ofScalars ℂ a
+  have hw' : (‖w‖₊ : ℝ≥0∞)<(p.changeOriginSeries k).radius :=
+    hw.trans_le (p.le_changeOriginSeries_radius k)
+  have hs := (p.changeOriginSeries k).summable (by simpa [Metric.mem_eball] using hw')
+  let E := ContinuousMultilinearMap.apply ℂ (fun _ : Fin k => ℂ) ℂ (fun _ => h)
+  have hm := hs.hasSum.mapL E
+  have hm' : HasSum
+      (fun l : ℕ => ((p.changeOriginSeries k l (fun _ => w)) (fun _ => h)))
+      ((p.changeOrigin w k) (fun _ => h)) := by
+    simpa [E,FormalMultilinearSeries.changeOrigin,FormalMultilinearSeries.sum] using hm
+  simp_rw [shiftPower_term_D a k] at hm'
+  have ht := ((shiftPowerCoeff_abs_D a w hw k).of_norm.hasSum.mul_right (h^k))
+  exact hm'.unique (by simpa [ShiftedPowerCoeffD] using ht)
+
+theorem p8_8_center_exact_D (a : ℕ → ℂ) (w h : ℂ)
+    (hw : (‖w‖₊ : ℝ≥0∞)<PowerRadius a)
+    (hh : (‖h‖₊ : ℝ≥0∞)<PowerRadius a-‖w‖₊) :
+    (∀ k : ℕ, Summable (fun l : ℕ => ‖((k+l).choose k : ℂ)*a (k+l)*w^l‖)) ∧
+      HasSum (fun k => ShiftedPowerCoeffD a w k*h^k) (PowerSum a 0 (w+h)) := by
+  refine ⟨shiftPowerCoeff_abs_D a w hw,?_⟩
+  have hs := p8_8_change_center_sum a w h hw hh
+  simpa only [shiftPower_eval_D a w h _ hw] using hs
+
 -- Axiom audit of every declaration in this development file.
 #print axioms d1_1
 #print axioms p1_2
@@ -6785,5 +6861,10 @@ theorem p10_2_C1_coordinates_D (f : ℂ → ℂ) (U : Set ℂ) (hU : IsOpen U)
 #print axioms cr_real_linear_equivalence_D
 #print axioms p10_2_coordinate_CR_D
 #print axioms p10_2_C1_coordinates_D
+#print axioms ShiftedPowerCoeffD
+#print axioms shiftPowerCoeff_abs_D
+#print axioms shiftPower_term_D
+#print axioms shiftPower_eval_D
+#print axioms p8_8_center_exact_D
 end
 end Tokuron.ANA1
