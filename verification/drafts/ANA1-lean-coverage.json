@@ -5,11 +5,11 @@
   "ledger_blob": "b99fdfa03d5fa1622778bce0e6a91ff914056049",
   "pdf_blob": "6094d4758c764f432dc96075d20eebe3ba3db0c6",
   "lean_path": "verification/ANA1.lean",
-  "lean_blob": "bafef28369d3295f36a1c015e540cdd7045fec16",
-  "lean_commit": "5f8fd8be8480fac4d99ce8373cb7fc4d91096092",
+  "lean_blob": "3981b9d1a625256aeaacf5f232b5af1f5bcbcc43",
+  "lean_commit": "cee22ffa63d73ec94d7de5397149e30429d366db",
   "counts": {
-    "full_candidate": 70,
-    "partial_candidate": 19
+    "full_candidate": 73,
+    "partial_candidate": 16
   },
   "targets": [
     {
@@ -908,30 +908,37 @@
     {
       "id": "ANA1-T-14.3",
       "title": "Fejérの定理",
-      "status": "partial_candidate",
+      "status": "full_candidate",
       "declarations": [
         "uniform_approximation_from_dense",
         "fejer_average_kernel_D",
-        "fejer_average_bound_D"
+        "fejer_average_bound_D",
+        "circle_fejer_limit",
+        "t14_3_fejer_D"
       ],
       "execution": "not_run"
     },
     {
       "id": "ANA1-C-14.4",
       "title": "三角多項式の一様稠密性",
-      "status": "partial_candidate",
+      "status": "full_candidate",
       "declarations": [
-        "c14_4_circle_dense"
+        "c14_4_circle_dense",
+        "c14_4_trig_approx_D",
+        "c14_4_fourier_unique_D"
       ],
       "execution": "not_run"
     },
     {
       "id": "ANA1-P-14.6",
       "title": "Fejér平均の作用素としての性質",
-      "status": "partial_candidate",
+      "status": "full_candidate",
       "declarations": [
         "p14_6_integral_bound",
-        "fejer_average_bound_D"
+        "fejer_average_bound_D",
+        "circleFejerOperator",
+        "circle_fejer_pullback",
+        "p14_6_opNorm_D"
       ],
       "execution": "not_run"
     },
@@ -1003,7 +1010,7 @@
       "execution": "not_run"
     }
   ],
-  "theorem_audits": 288,
+  "theorem_audits": 309,
   "notes": [
     "full_candidate は全主張に対応する候補であり、型検査・意味照合未完。exact? は実行前の探索戦術。",
     "partial_candidate の補助結果は対象の完成に数えない。Riemann・Bochner積分の同一性は未証明。",
@@ -1025,9 +1032,10 @@
     "Riemann–Lebesgue補題を零延長・周波数変換からRiemann積分の主張として記述。周期積分の不変性（各区間可積分の慣例）・直交性を追加。Fourier係数の有限線形性、三角多項式の係数、Parsevalに基づく誤差エネルギー等式と平方根収束を追加。D-12.3の積分内積との厳密な同一性、最小性・一意性等は未完のため12.4/15.1を部分候補に維持。型検査未実施。",
     "固定原稿第12回冒頭を再読し、周期可積分性は[-π,π]のみを仮定していると確認。P-12.2の移動先可積分性は未証明なので全主張候補から部分候補へ戻す。平均二乗ノルムとエネルギーの等式、最小二乗の両恒等式・最小性・一意性・Bessel、連続周期関数のParsevalと平均二乗収束、ℓ²係数写像の加法・斉次性・ノルム保存を追加し、3項目を全主張候補に更新。定義D-12.3の非正定値反例は残る。実行未確認。",
     "Dirichlet核の漸化式、Fejér核の絶対値二乗表示を有限和の漸化式で導く候補、正弦比・非負性・原点値・局所化評価を追加。係数の重み表示、積分1への正規化、畳み込み表示は残るため13.2/14.2の部分候補状態を維持。型検査未実施。",
-    "有限和のRiemann積分、定数倍、Dirichlet/Fejér核のy変数による積分表示、平行移動した核の正規化、非負核からFejér平均の一様ノルム縮小評価を追加。畳み込みのt変数への置換、線形性と作用素ノルムの下界、全体一様収束は残る。"
+    "有限和のRiemann積分、定数倍、Dirichlet/Fejér核のy変数による積分表示、平行移動した核の正規化、非負核からFejér平均の一様ノルム縮小評価を追加。畳み込みのt変数への置換、線形性と作用素ノルムの下界、全体一様収束は残る。",
+    "連続周期関数のAddCircle上の連続関数への持上げ、原稿のFejér平均との一致、複素線形作用素の構成とノルム1、単項式上のCesàro収束からStone–Weierstrass稠密性を用いる別証明による一様収束、有限三角多項式近似と全係数による一意性を追加。14.3/14.4/14.6を全主張候補に更新。いずれも型検査未実施。"
   ],
-  "declaration_audits": 347,
+  "declaration_audits": 374,
   "auxiliary_developments": [
     {
       "name": "Darboux_to_interval_integral",
