@@ -2793,8 +2793,7 @@ theorem chord_le_speedIntegral {n : ℕ} (γ : ℝ → V n) (a b : ℝ)
   rw [hFTC] at h
   have hsub : f b-f a=e (γ b-γ a) := by simp [f,map_sub]
   rw [hsub,euclideanLift_norm] at h
-  simp only [hde,Function.comp_apply,euclideanLift_norm] at h
-  exact h
+  simpa only [hde,Function.comp_apply,e,euclideanLift_norm,speedIntegral] using h
 
 theorem fin_telescope {m : ℕ} (F : Fin (m+1) → ℝ) :
     ∑ i : Fin m, (F i.succ-F i.castSucc) = F (Fin.last m)-F 0 := by
@@ -2810,7 +2809,7 @@ theorem fin_telescope {m : ℕ} (F : Fin (m+1) → ℝ) :
           intro i _
           congr 2 <;> rfl]
     rw [hh]
-    simp only [Fin.succ_last]
+    simp only [Fin.succ_last, Fin.castSucc_zero]
     ring
 
 -- CUR-T-2.2: the polygonal supremum cannot exceed the speed integral.
@@ -2836,7 +2835,7 @@ theorem length_le_speedIntegral {n : ℕ} (γ : ℝ → V n) (a b : ℝ)
   unfold polygonLength
   apply Finset.sum_le_sum
   intro i _
-  exact chord_le_speedIntegral γ _ _ (le_of_lt (P.mono (Fin.castSucc_lt_succ i))) hγ hd
+  exact chord_le_speedIntegral γ _ _ (le_of_lt (P.mono (Fin.castSucc_lt_succ (i := i)))) hγ hd
 
 -- A quantitative chord error for a short interval on which the derivative
 -- varies by at most ε. This is the key lower-bound estimate for the
@@ -2875,17 +2874,19 @@ theorem short_chord_error {n : ℕ} (γ : ℝ → V n) (a b ε : ℝ)
     rw [sub_sub_cancel,norm_smul,Real.norm_eq_abs,abs_of_nonneg (sub_nonneg.mpr hab)] at h
     linarith
   have hupper : (∫ t in a..b, ‖g t‖) ≤ (b-a)*(‖g a‖+ε) := by
-    rw [← intervalIntegral.integral_const]
-    apply intervalIntegral.integral_mono_on hab (hg.norm.intervalIntegrable a b)
-      (continuous_const.intervalIntegrable a b)
-    intro t ht
-    have h := norm_sub_le (g t-g a) (-g a)
-    rw [sub_neg_eq_add,sub_add_cancel,norm_neg] at h
-    linarith [hdiff t ht]
+    calc
+      (∫ t in a..b, ‖g t‖) ≤ ∫ _t in a..b, (‖g a‖+ε) := by
+        apply intervalIntegral.integral_mono_on hab (hg.norm.intervalIntegrable a b)
+          (continuous_const.intervalIntegrable a b)
+        intro t ht
+        have h := norm_sub_le (g t-g a) (-g a)
+        rw [sub_neg_eq_add,sub_add_cancel,norm_neg] at h
+        linarith [hdiff t ht]
+      _ = _ := by rw [intervalIntegral.integral_const]; rfl
   have hnorm : ‖f b-f a‖=enorm (γ b-γ a) := by
     rw [show f b-f a=e (γ b-γ a) by simp [f,map_sub],euclideanLift_norm]
   have hspeed : (∫ t in a..b, ‖g t‖)=speedIntegral γ a b := by
-    simp [g,Function.comp_def,euclideanLift_norm,speedIntegral]
+    simp [g,e,Function.comp_def,euclideanLift_norm,speedIntegral]
   rw [hnorm] at hlow
   rw [hspeed] at hupper
   nlinarith only [hlow,hupper]
@@ -2976,7 +2977,7 @@ theorem speedIntegral_le_length {n : ℕ} (γ : ℝ → V n) (a b : ℝ)
         2*ε*(P.t i.succ-P.t i.castSucc) := by
       let u := P.t i.castSucc
       let v := P.t i.succ
-      have huv : u ≤ v := le_of_lt (P.mono (Fin.castSucc_lt_succ i))
+      have huv : u ≤ v := le_of_lt (P.mono (Fin.castSucc_lt_succ (i := i)))
       apply short_chord_error γ u v ε huv hγ hd
       intro t ht
       have hu : u ∈ Icc a b := partition_point_mem P i.castSucc
