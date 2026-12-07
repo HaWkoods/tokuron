@@ -1,0 +1,37 @@
+name: Review expanded calculus II exposition
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'verification/drafts/CAL2-exposition.tex'
+      - '.github/workflows/review-cal2-exposition.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install TeX and PDF inspection tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-lang-japanese texlive-latex-extra texlive-fonts-recommended poppler-utils lmodern fonts-ipafont
+      - name: Build expanded manuscript as a draft
+        run: |
+          set -euo pipefail
+          cp verification/drafts/CAL2-exposition.tex lectures/CAL2/main.tex
+          bash scripts/build-pdf.sh CAL2
+          (cd lectures/CAL2 && platex -kanji=utf8 -interaction=nonstopmode -halt-on-error main.tex && dvipdfmx -f ptex-haranoaji.map -o ../../build/CAL2.pdf main.dvi)
+          if grep -Ei 'undefined references|undefined citations|Reference .* undefined|Citation .* undefined|Label\(s\) may have changed' lectures/CAL2/main.log; then exit 1; fi
+          mkdir -p build/review
+          cp build/CAL2.pdf build/review/CAL2-exposition-draft.pdf
+          cp lectures/CAL2/main.{aux,log,tex} build/review/
+          pdfinfo build/review/CAL2-exposition-draft.pdf | tee build/review/info.txt
+          pdffonts build/review/CAL2-exposition-draft.pdf | tee build/review/fonts.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CAL2-exposition-review
+          path: build/review/
+          if-no-files-found: error
