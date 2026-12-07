@@ -5,12 +5,12 @@
   "ledger_blob": "b99fdfa03d5fa1622778bce0e6a91ff914056049",
   "pdf_blob": "6094d4758c764f432dc96075d20eebe3ba3db0c6",
   "lean_path": "verification/ANA1.lean",
-  "lean_blob": "85d7e7c19ec76a61a7aac56be4df6cdd271e5f43",
-  "lean_commit": "7461a579af1d24f973a6cd83f06a146deed04223",
+  "lean_blob": "290326ff8cf0fc7d18b5fa41359a504f2a16c07f",
+  "lean_commit": "38e11a9d1300911525d8d14c271216d70b9ba857",
   "counts": {
-    "full_candidate": 44,
+    "full_candidate": 45,
     "partial_candidate": 34,
-    "not_started": 11
+    "not_started": 10
   },
   "targets": [
     {
@@ -270,8 +270,29 @@
     {
       "id": "ANA1-T-5.1",
       "title": "一様極限とRiemann積分",
-      "status": "not_started",
-      "declarations": [],
+      "status": "full_candidate",
+      "declarations": [
+        "DPartition",
+        "DBounded",
+        "DPartWidth",
+        "dpart_width_nonneg",
+        "dpart_nonempty",
+        "dpart_sum_width",
+        "dpart_interval_subset",
+        "DLocal",
+        "DSum",
+        "DIntegral",
+        "DIntegrable",
+        "dlocal_image_bounded",
+        "dlocal_bound",
+        "dlocal_le_add",
+        "dsum_bound",
+        "dsum_le_add",
+        "dintegral_range_bounded",
+        "dintegral_le_add",
+        "dintegral_uniform_bound",
+        "t5_1_darboux"
+      ],
       "execution": "not_run"
     },
     {
@@ -847,13 +868,14 @@
       "execution": "not_run"
     }
   ],
-  "theorem_audits": 100,
+  "theorem_audits": 113,
   "notes": [
     "full_candidate は全主張に対応する候補であり、型検査・意味照合未完。exact? は実行前の探索戦術。",
     "partial_candidate の補助結果は対象の完成に数えない。Riemann・Bochner積分の同一性は未証明。",
     "Lean実行環境なし。ユーザーへ提出する検証版ではない。",
     "Mathlib main の Dini, FunctionSeries, Ring/InfiniteSum, Complex/AbelLimit, Trigonometric/Series, Weierstrass, RiemannLebesgueLemma の宣言を確認。ユーザー環境の固定版との差異は実行前に要照合。",
-    "第2次増補：完備性の逆方向、有限項の除去、冪級数の根上極限と収束・発散・一様収束、半径比較、積、Neumann級数の両側逆と評価を主張全体のコード候補にした。係数回復・滑らかさ・Bessel・Fejér核の一部は未完。実行による確認はまだなし。"
+    "第2次増補：完備性の逆方向、有限項の除去、冪級数の根上極限と収束・発散・一様収束、半径比較、積、Neumann級数の両側逆と評価を主張全体のコード候補にした。係数回復・滑らかさ・Bessel・Fejér核の一部は未完。実行による確認はまだなし。",
+    "ANA1-T-5.1 はCAL2-D-1.1/D-1.3に従う狭義単調分割・上和下和・上積分下積分を独自定義し、一様評価と極限交換を直接記述。Bochner積分との同一性は仮定していない。a=b は長さ0の分割。型検査未実施。"
   ],
-  "declaration_audits": 132
+  "declaration_audits": 152
 }
