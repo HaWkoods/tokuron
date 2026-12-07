@@ -5190,6 +5190,139 @@ theorem dintegrable_reflect_D (a b : ℝ) (hab : a≤b) (f : ℝ → ℝ)
     ring
   exact ⟨Q,by rw [hsum true,hsum false]; exact hP⟩
 
+
+
+-- Shift a full period by an arbitrary real amount. Reduce the starting
+-- point by an integer period, then join two subintervals of a period.
+theorem dintegrable_periodic_D (a T x : ℝ) (hT : 0<T) (f : ℝ → ℝ)
+    (hf : DIntegrable a (a+T) f) (hp : Function.Periodic f T) :
+    DIntegrable x (x+T) f := by
+  let k : ℤ := ⌊(x-a)/T⌋
+  let y : ℝ := x-(k : ℝ)*T
+  have hk₁ : (k : ℝ) ≤ (x-a)/T := Int.floor_le _
+  have hk₂ : (x-a)/T < (k : ℝ)+1 := Int.lt_floor_add_one _
+  have hy₁ : a≤y := by
+    have h := (le_div_iff₀ hT).mp hk₁
+    dsimp [y]
+    linarith
+  have hy₂ : y≤a+T := by
+    have h := (div_lt_iff₀ hT).mp hk₂
+    dsimp [y]
+    linarith
+  have hleft : DIntegrable y (a+T) f :=
+    dintegrable_restrict_D a (a+T) y (a+T) hy₂
+      (fun z hz => ⟨hy₁.trans hz.1,hz.2⟩) f hf
+  have hright : DIntegrable a y f :=
+    dintegrable_restrict_D a (a+T) a y hy₁
+      (fun z hz => ⟨hz.1,hz.2.trans hy₂⟩) f hf
+  have hshift := dintegrable_translate_D a y hy₁ f hright (-T)
+  have he : (fun t => f (t+ -T))=f := by
+    funext t
+    have hh := hp (t-T)
+    rw [sub_add_cancel] at hh
+    simpa [sub_eq_add_neg] using hh.symm
+  rw [he,sub_neg_eq_add,sub_neg_eq_add] at hshift
+  have hy := dintegrable_join_D y (a+T) (y+T) hy₂ (by linarith) f hleft hshift
+  have hx := dintegrable_translate_D y (y+T) (by linarith) f hy (-(k : ℝ)*T)
+  have hperiod : (fun t => f (t+ -(k : ℝ)*T)) = f := by
+    funext t
+    simpa only [Int.cast_neg] using hp.int_mul (-k) t
+  rw [hperiod,show y-(-(k : ℝ)*T)=x by dsimp [y]; ring,
+    show y+T-(-(k : ℝ)*T)=x+T by dsimp [y]; ring] at hx
+  exact hx
+
+theorem cdintegrable_periodic_D (a T x : ℝ) (hT : 0<T) (f : ℝ → ℂ)
+    (hf : CDIntegrable a (a+T) f) (hp : Function.Periodic f T) :
+    CDIntegrable x (x+T) f :=
+  ⟨dintegrable_periodic_D a T x hT _ hf.1 (fun t => congrArg Complex.re (hp t)),
+    dintegrable_periodic_D a T x hT _ hf.2 (fun t => congrArg Complex.im (hp t))⟩
+
+theorem p12_2_periodic_exact_D (a T x : ℝ) (hT : 0<T) (f : ℝ → ℂ)
+    (hf : CDIntegrable a (a+T) f) (hp : Function.Periodic f T) :
+    CDIntegrable x (x+T) f ∧ CDIntegral a (a+T) f=CDIntegral x (x+T) f := by
+  have hx := cdintegrable_periodic_D a T x hT f hf hp
+  exact ⟨hx,p12_2_periodic_D T a x hT f hp hf hx⟩
+
+theorem cdintegrable_periodic_reflection_D (f : ℝ → ℂ)
+    (hf : CDIntegrable (-Real.pi) Real.pi f)
+    (hp : Function.Periodic f (2*Real.pi)) (x : ℝ) :
+    CDIntegrable (-Real.pi) Real.pi (fun t => f (x-t)) := by
+  have hf' : CDIntegrable (-Real.pi) (-Real.pi+2*Real.pi) f := by
+    rwa [show -Real.pi+2*Real.pi=Real.pi by ring]
+  have hi := cdintegrable_periodic_D (-Real.pi) (2*Real.pi) (x-Real.pi)
+    (by positivity) f hf' hp
+  rw [show x-Real.pi+2*Real.pi=x+Real.pi by ring] at hi
+  have h₁ := dintegrable_reflect_D (x-Real.pi) (x+Real.pi)
+    (by linarith [Real.pi_pos]) _ hi.1 x
+  have h₂ := dintegrable_reflect_D (x-Real.pi) (x+Real.pi)
+    (by linarith [Real.pi_pos]) _ hi.2 x
+  rw [show x-(x+Real.pi) = -Real.pi by ring,
+    show x-(x-Real.pi)=Real.pi by ring] at h₁ h₂
+  exact ⟨h₁,h₂⟩
+
+-- Now the reflected convolution is Riemann integrable as well, so the
+-- interval-integral identity can be transported back to the original definition.
+theorem fourier_sum_convolution_D (f : ℝ → ℂ)
+    (hf : CDIntegrable (-Real.pi) Real.pi f)
+    (hp : Function.Periodic f (2*Real.pi)) (N : ℕ) (x : ℝ) :
+    CDIntegrable (-Real.pi) Real.pi (fun t => f (x-t)*DirichletKernel N t) ∧
+      FourierSumD f N x=PeriodicConvolutionD f (DirichletKernel N) x := by
+  have hi := cdintegrable_mul _ _ fourier_interval_nonempty.le _ _
+    (cdintegrable_periodic_reflection_D f hf hp x)
+    (cdintegrable_continuousOn _ _ fourier_interval_nonempty.le _
+      (dirichlet_kernel_continuous N).continuousOn)
+  refine ⟨hi,?_⟩
+  unfold PeriodicConvolutionD
+  rw [(complex_darboux_interval_bridge _ _ fourier_interval_nonempty.le _ hi).2]
+  exact fourier_sum_reflected_integral f hf hp N x
+
+theorem dirichlet_value_zero_D (N : ℕ) : DirichletKernel N 0=(2*(N : ℂ)+1) := by
+  induction N with
+  | zero => simp [dirichlet_zero_index]
+  | succ n ih =>
+    rw [dirichlet_succ,ih]
+    simp only [ExpMode,Complex.ofReal_zero,mul_zero,zero_mul,Complex.exp_zero,Nat.cast_succ]
+    ring
+
+theorem dirichlet_normalized_D (N : ℕ) :
+    (1/(2*(Real.pi : ℂ)))*CDIntegral (-Real.pi) Real.pi (DirichletKernel N)=1 := by
+  rw [(complex_darboux_interval_bridge _ _ fourier_interval_nonempty.le _
+    (cdintegrable_continuousOn _ _ fourier_interval_nonempty.le _
+      (dirichlet_kernel_continuous N).continuousOn)).2]
+  exact dirichlet_integral_normalized N
+
+theorem fejer_average_convolution_D (f : ℝ → ℂ)
+    (hf : CDIntegrable (-Real.pi) Real.pi f)
+    (hp : Function.Periodic f (2*Real.pi)) (N : ℕ) (x : ℝ) :
+    CDIntegrable (-Real.pi) Real.pi (fun t => f (x-t)*FejerKernel N t) ∧
+      FejerAverageD f N x=PeriodicConvolutionD f (FejerKernel N) x := by
+  have hi := cdintegrable_mul _ _ fourier_interval_nonempty.le _ _
+    (cdintegrable_periodic_reflection_D f hf hp x)
+    (cdintegrable_continuousOn _ _ fourier_interval_nonempty.le _
+      (fejer_kernel_continuous N).continuousOn)
+  refine ⟨hi,?_⟩
+  have hK := (fejer_kernel_continuous N).comp (continuous_const.sub continuous_id)
+  have hj := cdintegrable_mul _ _ fourier_interval_nonempty.le _ _ hf
+    (cdintegrable_continuousOn _ _ fourier_interval_nonempty.le _ hK.continuousOn)
+  unfold PeriodicConvolutionD
+  rw [fejer_average_kernel_D f hf N x,
+    (complex_darboux_interval_bridge _ _ fourier_interval_nonempty.le _ hj).2,
+    (complex_darboux_interval_bridge _ _ fourier_interval_nonempty.le _ hi).2,
+    periodic_reflected_integral f _ x hp (fejer_periodic N)]
+
+theorem fejer_even_D (N : ℕ) (t : ℝ) : FejerKernel N (-t)=FejerKernel N t := by
+  unfold FejerKernel
+  congr 1
+  exact Finset.sum_congr rfl (fun j _ => dirichlet_even j t)
+
+theorem fejer_normalized_D (N : ℕ) :
+    (1/(2*(Real.pi : ℂ)))*CDIntegral (-Real.pi) Real.pi (FejerKernel N)=1 := by
+  have h := fejer_integral_shift_D N 0
+  have he : (fun t => FejerKernel N (0-t))=FejerKernel N := by
+    funext t
+    rw [zero_sub,fejer_even_D]
+  rwa [he] at h
+
 -- Axiom audit of every declaration in this development file.
 #print axioms d1_1
 #print axioms p1_2
@@ -5593,5 +5726,15 @@ theorem dintegrable_reflect_D (a b : ℝ) (hab : a≤b) (f : ℝ → ℝ)
 #print axioms dintegrable_join_D
 #print axioms dintegrable_translate_D
 #print axioms dintegrable_reflect_D
+#print axioms dintegrable_periodic_D
+#print axioms cdintegrable_periodic_D
+#print axioms p12_2_periodic_exact_D
+#print axioms cdintegrable_periodic_reflection_D
+#print axioms fourier_sum_convolution_D
+#print axioms dirichlet_value_zero_D
+#print axioms dirichlet_normalized_D
+#print axioms fejer_average_convolution_D
+#print axioms fejer_even_D
+#print axioms fejer_normalized_D
 end
 end Tokuron.ANA1
