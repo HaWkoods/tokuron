@@ -1529,6 +1529,221 @@ theorem t7_5_uniform_segment (a : ℕ → ℂ) (S : ℂ)
     simpa [dist_eq_norm, PartialSums] using hN n hn ⟨1, by simp⟩
   exact tendsto_nhds_unique ht ha
 
+
+-- ANA1-D-5.2 [full_candidate / supplement]
+-- Complex Riemann integral defined componentwise by the Darboux integral.
+-- No Lebesgue integrability hypotheses are inserted.
+def CDIntegrable (a b : ℝ) (f : ℝ → ℂ) : Prop :=
+  DIntegrable a b (fun x => (f x).re) ∧ DIntegrable a b (fun x => (f x).im)
+
+def CDIntegral (a b : ℝ) (f : ℝ → ℂ) : ℂ :=
+  (DIntegral a b false (fun x => (f x).re) : ℂ) +
+    (DIntegral a b false (fun x => (f x).im) : ℂ)*Complex.I
+
+
+-- ANA1-P-5.3 [partial_candidate / supplement]
+-- Complex uniform-limit component, directly for the componentwise Riemann
+-- integral. Integrability of the modulus and the sharp integral bound remain.
+theorem p5_3_complex_uniform (a b : ℝ) (hab : a ≤ b) (f : ℕ → ℝ → ℂ) (g : ℝ → ℂ)
+    (hf : ∀ n, CDIntegrable a b (f n))
+    (hu : ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ x ∈ Icc a b, ‖f n x-g x‖ < ε) :
+    CDIntegrable a b g ∧ Tendsto (fun n => CDIntegral a b (f n)) atTop (𝓝 (CDIntegral a b g)) := by
+  have hre : ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ x ∈ Icc a b,
+      |(f n x).re-(g x).re| < ε := by
+    intro ε hε
+    obtain ⟨N,hN⟩ := hu ε hε
+    refine ⟨N, ?_⟩
+    intro n hn x hx
+    have h := Complex.abs_re_le_norm (f n x-g x)
+    rw [Complex.sub_re] at h
+    exact h.trans_lt (hN n hn x hx)
+  have him : ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ x ∈ Icc a b,
+      |(f n x).im-(g x).im| < ε := by
+    intro ε hε
+    obtain ⟨N,hN⟩ := hu ε hε
+    refine ⟨N, ?_⟩
+    intro n hn x hx
+    have h := Complex.abs_im_le_norm (f n x-g x)
+    rw [Complex.sub_im] at h
+    exact h.trans_lt (hN n hn x hx)
+  obtain ⟨hr, hrt⟩ := t5_1_darboux a b hab (fun n x => (f n x).re)
+    (fun x => (g x).re) (fun n => (hf n).1) hre
+  obtain ⟨hi, hit⟩ := t5_1_darboux a b hab (fun n x => (f n x).im)
+    (fun x => (g x).im) (fun n => (hf n).2) him
+  refine ⟨⟨hr,hi⟩, ?_⟩
+  exact (Complex.continuous_ofReal.continuousAt.tendsto.comp hrt).add
+    ((Complex.continuous_ofReal.continuousAt.tendsto.comp hit).mul tendsto_const_nhds)
+
+
+-- ANA1-T-5.4 [full_candidate / supplement]
+-- Mean-value inequality on a closed interval with derivatives only on its
+-- interior. Extend the interior estimate twice using continuity on the closure.
+theorem closed_interval_derivative_bound {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (a b C : ℝ) (hab : a < b) (f f' : ℝ → E)
+    (hc : ContinuousOn f (Icc a b))
+    (hd : ∀ t ∈ Ioo a b, HasDerivAt f (f' t) t)
+    (hb : ∀ t ∈ Ioo a b, ‖f' t‖ ≤ C)
+    (x y : ℝ) (hx : x ∈ Icc a b) (hy : y ∈ Icc a b) :
+    ‖f y-f x‖ ≤ C*‖y-x‖ := by
+  have hclosure : closure (Ioo a b) = Icc a b := closure_Ioo hab.ne
+  have h0 (u v : ℝ) (hu : u ∈ Ioo a b) (hv : v ∈ Ioo a b) :
+      ‖f v-f u‖ ≤ C*‖v-u‖ :=
+    (convex_Ioo a b).norm_image_sub_le_of_norm_hasDerivWithin_le
+      (fun t ht => (hd t ht).hasDerivWithinAt) hb hu hv
+  have h1 (u : ℝ) (hu : u ∈ Ioo a b) (v : ℝ) (hv : v ∈ Icc a b) :
+      ‖f v-f u‖ ≤ C*‖v-u‖ := by
+    apply le_on_closure (s := Ioo a b) (fun t ht => h0 u t hu ht)
+    · rw [hclosure]
+      exact (hc.sub continuousOn_const).norm
+    · exact (continuous_const.mul (continuous_id.sub continuous_const).norm).continuousOn
+    · simpa [hclosure] using hv
+  apply le_on_closure (s := Ioo a b) (fun t ht => h1 t ht y hy)
+  · rw [hclosure]
+    exact (continuousOn_const.sub hc).norm
+  · exact (continuous_const.mul (continuous_const.sub continuous_id).norm).continuousOn
+  · simpa [hclosure] using hx
+
+theorem t5_4_closed {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+    (a b c : ℝ) (hab : a ≤ b) (hc : c ∈ Icc a b)
+    (f d : ℕ → ℝ → E) (g : ℝ → E) (v : E)
+    (hcont : ∀ n, ContinuousOn (f n) (Icc a b))
+    (hd : ∀ n x, x ∈ Ioo a b → HasDerivAt (f n) (d n x) x)
+    (hu : TendstoUniformlyOn d g atTop (Ioo a b))
+    (hv : Tendsto (fun n => f n c) atTop (𝓝 v)) :
+    ∃ F : ℝ → E, TendstoUniformlyOn f F atTop (Icc a b) ∧
+      ∀ x ∈ Ioo a b, HasDerivAt F (g x) x := by
+  classical
+  by_cases he : a=b
+  · subst b
+    have hc' : c=a := le_antisymm hc.2 hc.1
+    subst c
+    refine ⟨fun _ => v, ?_, ?_⟩
+    · apply Metric.tendstoUniformlyOn_iff.mpr
+      intro ε hε
+      filter_upwards [(Metric.tendsto_nhds.mp hv) ε hε] with n hn x hx
+      have hx' : x=a := le_antisymm hx.2 hx.1
+      simpa [hx', dist_comm] using hn
+    · simp
+  have hab' : a < b := lt_of_le_of_ne hab he
+  have hC : ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ m ≥ N, ∀ n ≥ N,
+      ∀ x : Icc a b, ‖f m x-f n x‖ < ε := by
+    intro ε hε
+    let η := ε/(4*(b-a+1))
+    have hη : 0 < η := div_pos hε (by linarith)
+    obtain ⟨N,hN⟩ := eventually_atTop.mp ((Metric.tendstoUniformlyOn_iff.mp hu) η hη)
+    obtain ⟨M,hM⟩ := eventually_atTop.mp ((Metric.tendsto_nhds.mp hv) (ε/4) (by linarith))
+    refine ⟨max N M, ?_⟩
+    intro m hm n hn x
+    have hdm (t : ℝ) (ht : t ∈ Ioo a b) : ‖d m t-d n t‖ ≤ 2*η := by
+      have h1 := hN m ((le_max_left N M).trans hm) t ht
+      have h2 := hN n ((le_max_left N M).trans hn) t ht
+      have h3 := dist_triangle (d m t) (g t) (d n t)
+      rw [dist_eq_norm, dist_eq_norm, dist_eq_norm] at h3
+      have hm' : ‖d m t-g t‖ < η := by simpa [dist_eq_norm, norm_sub_rev] using h1
+      have hn' : ‖g t-d n t‖ < η := by simpa [dist_eq_norm, norm_sub_rev] using h2
+      linarith
+    have hmv := closed_interval_derivative_bound a b (2*η) hab'
+      (fun t => f m t-f n t) (fun t => d m t-d n t)
+      ((hcont m).sub (hcont n)) (fun t ht => (hd m t ht).sub (hd n t ht)) hdm c x hc x.property
+    have hx : ‖(x : ℝ)-c‖ ≤ b-a := by
+      rw [Real.norm_eq_abs]
+      exact abs_le.mpr ⟨by linarith [x.property.1,hc.2], by linarith [x.property.2,hc.1]⟩
+    have hbase : ‖f m c-f n c‖ < ε/2 := by
+      have hm' := hM m ((le_max_right N M).trans hm)
+      have hn' := hM n ((le_max_right N M).trans hn)
+      have htri := dist_triangle (f m c) v (f n c)
+      rw [dist_eq_norm, dist_eq_norm, dist_eq_norm] at htri
+      rw [dist_eq_norm] at hm' hn'
+      rw [norm_sub_rev v (f n c)] at htri
+      linarith
+    have hηeq : η*(4*(b-a+1))=ε := by dsimp [η]; field_simp
+    have hbound := mul_le_mul_of_nonneg_left hx (show 0 ≤ 2*η by positivity)
+    have htri := norm_add_le (f m x-f n x-(f m c-f n c)) (f m c-f n c)
+    rw [sub_add_cancel] at htri
+    nlinarith
+  obtain ⟨G,hG⟩ := (t4_2 (fun n (x : Icc a b) => f n x)).2 hC
+  let F (x : ℝ) : E := if h : x ∈ Icc a b then G ⟨x,h⟩ else 0
+  have hF : TendstoUniformlyOn f F atTop (Icc a b) := by
+    apply Metric.tendstoUniformlyOn_iff.mpr
+    intro ε hε
+    obtain ⟨N,hN⟩ := hG ε hε
+    refine eventually_atTop.mpr ⟨N, ?_⟩
+    intro n hn x hx
+    simpa [F,hx,dist_eq_norm,norm_sub_rev] using hN n hn ⟨x,hx⟩
+  refine ⟨F,hF, ?_⟩
+  intro x hx
+  exact hasDerivAt_of_tendstoUniformlyOn isOpen_Ioo hu
+    (Eventually.of_forall hd) (fun t ht => hF.tendsto_at (Ioo_subset_Icc_self ht)) hx
+
+
+-- ANA1-P-5.6 [full_candidate / supplement]
+-- Compact-subset convergence on an open interval. Use one larger closed
+-- interval containing both the compact set and the base point.
+theorem p5_6_local {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+    (I : Set ℝ) (ho : IsOpen I) (hconv : Convex ℝ I) (c : ℝ) (hc : c ∈ I)
+    (f d : ℕ → ℝ → E) (g : ℝ → E) (v : E)
+    (hd : ∀ n x, x ∈ I → HasDerivAt (f n) (d n x) x)
+    (hu : ∀ K : Set ℝ, IsCompact K → K ⊆ I → TendstoUniformlyOn d g atTop K)
+    (hv : Tendsto (fun n => f n c) atTop (𝓝 v)) :
+    ∃ F : ℝ → E,
+      (∀ K : Set ℝ, IsCompact K → K ⊆ I → TendstoUniformlyOn f F atTop K) ∧
+      ∀ x ∈ I, HasDerivAt F (g x) x := by
+  classical
+  have hinterval (K : Set ℝ) (hK : IsCompact K) (hKI : K ⊆ I) :
+      ∃ a b : ℝ, a ≤ b ∧ c ∈ Icc a b ∧ K ⊆ Icc a b ∧ Icc a b ⊆ I := by
+    let S := insert c K
+    have hs : IsCompact S := hK.insert c
+    have hsn : S.Nonempty := ⟨c, by simp [S]⟩
+    obtain ⟨a, ha, hamin⟩ := hs.exists_isMinOn hsn continuousOn_id
+    obtain ⟨b, hb, hbmax⟩ := hs.exists_isMaxOn hsn continuousOn_id
+    have hSI : S ⊆ I := by
+      intro x hx
+      rcases Set.mem_insert_iff.mp hx with rfl | hx
+      · exact hc
+      · exact hKI hx
+    have hab : a ≤ b := hamin b hb
+    refine ⟨a,b,hab,⟨hamin c (by simp [S]),hbmax c (by simp [S])⟩,?_,?_⟩
+    · intro x hx
+      have hxs : x ∈ S := by simp [S,hx]
+      exact ⟨hamin x hxs,hbmax x hxs⟩
+    · exact hconv.ordConnected.out (hSI ha) (hSI hb)
+  have hlocal (K : Set ℝ) (hK : IsCompact K) (hKI : K ⊆ I) :
+      ∃ F : ℝ → E, TendstoUniformlyOn f F atTop K := by
+    obtain ⟨a,b,hab,hcab,hsub,hi⟩ := hinterval K hK hKI
+    obtain ⟨F,hF,_⟩ := t5_4_closed a b c hab hcab f d g v
+      (fun n => fun x hx => (hd n x (hi hx)).continuousAt.continuousWithinAt)
+      (fun n x hx => hd n x (hi (Ioo_subset_Icc_self hx)))
+      ((hu _ isCompact_Icc hi).mono Ioo_subset_Icc_self) hv
+    exact ⟨F,hF.mono hsub⟩
+  have hp (x : I) : ∃ y : E, Tendsto (fun n => f n x) atTop (𝓝 y) := by
+    obtain ⟨F,hF⟩ := hlocal {x.val} isCompact_singleton (by simpa using x.property)
+    exact ⟨F x,hF.tendsto_at (by simp)⟩
+  choose G hG using hp
+  let F (x : ℝ) : E := if h : x ∈ I then G ⟨x,h⟩ else 0
+  have hpoint (x : ℝ) (hx : x ∈ I) : Tendsto (fun n => f n x) atTop (𝓝 (F x)) := by
+    simpa [F,hx] using hG ⟨x,hx⟩
+  have hF (K : Set ℝ) (hK : IsCompact K) (hKI : K ⊆ I) :
+      TendstoUniformlyOn f F atTop K := by
+    obtain ⟨L,hL⟩ := hlocal K hK hKI
+    have heq : Set.EqOn L F K := fun x hx =>
+      tendsto_nhds_unique (hL.tendsto_at hx) (hpoint x (hKI hx))
+    apply Metric.tendstoUniformlyOn_iff.mpr
+    intro ε hε
+    filter_upwards [(Metric.tendstoUniformlyOn_iff.mp hL) ε hε] with n hn x hx
+    simpa [← heq hx] using hn x hx
+  refine ⟨F,hF,?_⟩
+  intro x hx
+  obtain ⟨r,hr,hball⟩ := Metric.isOpen_iff.mp ho x hx
+  have hs : Metric.closedBall x (r/2) ⊆ I :=
+    fun y hy => hball ((Metric.mem_ball).mpr
+      ((Metric.mem_closedBall.mp hy).trans_lt (by linarith)))
+  have hder := (hu _ (isCompact_closedBall x (r/2)) hs).mono
+    (Metric.ball_subset_closedBall : Metric.ball x (r/2) ⊆ Metric.closedBall x (r/2))
+  exact hasDerivAt_of_tendstoUniformlyOn Metric.isOpen_ball hder
+    (Eventually.of_forall (fun n y hy => hd n y (hs (Metric.ball_subset_closedBall hy))))
+    (fun y hy => hpoint y (hs (Metric.ball_subset_closedBall hy)))
+    (Metric.mem_ball_self (by positivity))
+
 -- Axiom audit of every declaration in this development file.
 #print axioms d1_1
 #print axioms p1_2
@@ -1689,5 +1904,11 @@ theorem t7_5_uniform_segment (a : ℕ → ℂ) (S : ℂ)
 #print axioms abel_range_norm_bound
 #print axioms t6_5_uniform
 #print axioms t7_5_uniform_segment
+#print axioms CDIntegrable
+#print axioms CDIntegral
+#print axioms p5_3_complex_uniform
+#print axioms closed_interval_derivative_bound
+#print axioms t5_4_closed
+#print axioms p5_6_local
 end
 end Tokuron.ANA1
