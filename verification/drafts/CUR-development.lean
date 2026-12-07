@@ -1741,7 +1741,7 @@ theorem mixed_partial_derivative {F : Type*} [NormedAddCommGroup F] [NormedSpace
     have h'' := h'.unique h
     simpa [coordinateDerivative] using h''
   rw [hder,hder]
-  exact (hf.isSymmSndFDerivAt (by norm_num [minSmoothness])).eq _ _
+  exact (hf.isSymmSndFDerivAt (by simp [minSmoothness])).eq _ _
 
 theorem partial_matProd (F A : V2 → Mat3) (i : Fin 2) (x : V2)
     (hF : DifferentiableAt ℝ F x) (hA : DifferentiableAt ℝ A x) :
@@ -1775,12 +1775,12 @@ theorem frameCompatibility_of_derivatives
   have hm := mixed_partial_derivative F 0 1 x hF
   have hl : coordinateDerivative (coordinateDerivative F 1) 0 x =
       coordinateDerivative (fun y => matProd (F y) (V y)) 0 x := by
-    unfold coordinateDerivative
-    rw [h2.fderiv_eq]
+    change fderiv ℝ (coordinateDerivative F 1) x (coordinateBasis 0) = _
+    rw [h2.fderiv_eq] <;> rfl
   have hr : coordinateDerivative (coordinateDerivative F 0) 1 x =
       coordinateDerivative (fun y => matProd (F y) (U y)) 1 x := by
-    unfold coordinateDerivative
-    rw [h1.fderiv_eq]
+    change fderiv ℝ (coordinateDerivative F 0) x (coordinateBasis 1) = _
+    rw [h1.fderiv_eq] <;> rfl
   rw [hl,hr,partial_matProd F V 0 x hd hV,partial_matProd F U 1 x hd hU,
     h1.self_of_nhds,h2.self_of_nhds] at hm
   exact frameCompatibility (F x) (U x) (V x) (coordinateDerivative U 1 x) (coordinateDerivative V 0 x) hinj hm
@@ -1936,6 +1936,7 @@ theorem chartIntegral_change (X : V2 → V3) (φ : V2 → V2)
     _ = _ := by
       apply setIntegral_congr_fun hD
       intro q hq
+      dsimp only
       rw [chartDensity_change X φ q (hX q hq) (hφ q hq)]
       simp only [smul_eq_mul,Function.comp_apply]
       ring
