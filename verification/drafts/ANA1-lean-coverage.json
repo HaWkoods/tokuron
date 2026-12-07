@@ -5,12 +5,12 @@
   "ledger_blob": "b99fdfa03d5fa1622778bce0e6a91ff914056049",
   "pdf_blob": "6094d4758c764f432dc96075d20eebe3ba3db0c6",
   "lean_path": "verification/ANA1.lean",
-  "lean_blob": "7e6d9378f9e74090a535f4bed0453e85642e8ffe",
-  "lean_commit": "4f756e99ee66edff732e7b708fe0480bbfd9f3c7",
+  "lean_blob": "2b01dfa9ce67c88aa4a1fc877fce8d2c0b7a7a64",
+  "lean_commit": "f28431f16585054af170a0121b162c664e48b0d3",
   "counts": {
-    "full_candidate": 48,
-    "partial_candidate": 32,
-    "not_started": 9
+    "full_candidate": 51,
+    "partial_candidate": 30,
+    "not_started": 8
   },
   "targets": [
     {
@@ -298,9 +298,11 @@
     {
       "id": "ANA1-D-5.2",
       "title": "複素数値関数の積分",
-      "status": "partial_candidate",
+      "status": "full_candidate",
       "declarations": [
-        "ComplexIntervalIntegral"
+        "ComplexIntervalIntegral",
+        "CDIntegrable",
+        "CDIntegral"
       ],
       "execution": "not_run"
     },
@@ -309,24 +311,29 @@
       "title": "複素積分の評価",
       "status": "partial_candidate",
       "declarations": [
-        "p5_3_bochner_bound"
+        "p5_3_bochner_bound",
+        "p5_3_complex_uniform"
       ],
       "execution": "not_run"
     },
     {
       "id": "ANA1-T-5.4",
       "title": "導関数列の一様収束",
-      "status": "partial_candidate",
+      "status": "full_candidate",
       "declarations": [
-        "t5_4_deriv"
+        "t5_4_deriv",
+        "closed_interval_derivative_bound",
+        "t5_4_closed"
       ],
       "execution": "not_run"
     },
     {
       "id": "ANA1-P-5.6",
       "title": "広義一様収束と微分",
-      "status": "not_started",
-      "declarations": [],
+      "status": "full_candidate",
+      "declarations": [
+        "p5_6_local"
+      ],
       "execution": "not_run"
     },
     {
@@ -876,7 +883,7 @@
       "execution": "not_run"
     }
   ],
-  "theorem_audits": 120,
+  "theorem_audits": 124,
   "notes": [
     "full_candidate は全主張に対応する候補であり、型検査・意味照合未完。exact? は実行前の探索戦術。",
     "partial_candidate の補助結果は対象の完成に数えない。Riemann・Bochner積分の同一性は未証明。",
@@ -884,7 +891,8 @@
     "Mathlib main の Dini, FunctionSeries, Ring/InfiniteSum, Complex/AbelLimit, Trigonometric/Series, Weierstrass, RiemannLebesgueLemma の宣言を確認。ユーザー環境の固定版との差異は実行前に要照合。",
     "第2次増補：完備性の逆方向、有限項の除去、冪級数の根上極限と収束・発散・一様収束、半径比較、積、Neumann級数の両側逆と評価を主張全体のコード候補にした。係数回復・滑らかさ・Bessel・Fejér核の一部は未完。実行による確認はまだなし。",
     "ANA1-T-5.1 はCAL2-D-1.1/D-1.3に従う狭義単調分割・上和下和・上積分下積分を独自定義し、一様評価と極限交換を直接記述。Bochner積分との同一性は仮定していない。a=b は長さ0の分割。型検査未実施。",
-    "Dirichlet判定法とAbelの閉区間一様収束を、順序付き部分和と有限Abel変換の定量評価から直接形式化。Abelの端点の条件収束を無条件和tsumで置き換えていない。コンパイル未実施。"
+    "Dirichlet判定法とAbelの閉区間一様収束を、順序付き部分和と有限Abel変換の定量評価から直接形式化。Abelの端点の条件収束を無条件和tsumで置き換えていない。コンパイル未実施。",
+    "複素Riemann積分をDarboux積分の実部・虚部で定義。実変数・実/複素値の閉区間上の導関数一様極限定理、開区間の広義一様極限を追加。実行未確認。"
   ],
-  "declaration_audits": 159
+  "declaration_audits": 165
 }
