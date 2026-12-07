@@ -1,0 +1,52 @@
+name: Publish reviewed exposition previews
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-exposition-previews.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: publish-exposition-previews
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+      - name: Retrieve the exact inspected artifacts and verify all hashes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p docs/pdf-revised
+          while read -r id artifact source_hash pdf_hash pages; do
+            tmp="$(mktemp -d)"
+            gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts/${artifact}/zip" > "$tmp/artifact.zip"
+            unzip -q "$tmp/artifact.zip" -d "$tmp"
+            test "$(git hash-object "$tmp/main.tex")" = "$source_hash"
+            test "$(git hash-object "verification/drafts/$id-exposition.tex")" = "$source_hash"
+            test "$(git hash-object "$tmp/$id-exposition-draft.pdf")" = "$pdf_hash"
+            cp "$tmp/$id-exposition-draft.pdf" "docs/pdf-revised/$id.pdf"
+            echo "$id: $pages pages, $pdf_hash"
+          done <<'EOF'
+          CAL1 16024351180 34946ad3a0785bb584bc8012653016410611ff79 59ba94d5da083c51a1fb92b81d63180bada67d17 29
+          LIN1 16023829112 5efb3559e4d9b219fc3701094a38fe69fe4b840a 19dc0a9162a9c8360698de0888edc18105af1115 28
+          SET 16022143202 d548e53c5bc66638a47a803f222c744a6f90f8ff b4567ce41316331115e34b7a1aaa541ee2040ccb 24
+          CAL2 16031059986 b724b45ad9e27102ae036b74463c4b4f7a006012 c33c0f573a5903deb1be9f49dff8a72d84272f61 28
+          LIN2 16022665706 fafbee7a6bec1cec96f737d2020882654e72e381 3b6bd9858e625f404aebe3bad1d147fc62d905e6 27
+          TOP 16001724450 6f5b5a945690580be203a5380b08bc5fcd781e64 aa7877d0a000b5f0b6432b40978d361a924134c9 23
+          GRP 16002560322 e3b2cbaff9076fe014a6570259f010a18bcfa068 9c11fb8b903a835e4ac65e2fc2cc3d1cf28e8f39 21
+          EOF
+      - name: Commit only the verified preview PDFs
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/pdf-revised/*.pdf
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish inspected exposition preview PDFs (keep official editions)"
+          git push origin HEAD:main
