@@ -4126,6 +4126,213 @@ theorem fejer_localization_bound (n : ℕ) (δ t : ℝ)
       rw [← one_div]
       exact one_div_le_one_div_of_le (by positivity) (mul_le_mul_of_nonneg_left hsq hn.le)
 
+
+
+theorem cdintegral_const_mul (a b : ℝ) (hab : a ≤ b) (z : ℂ) (f : ℝ → ℂ)
+    (hf : CDIntegrable a b f) :
+    CDIntegral a b (fun x => z*f x) = z*CDIntegral a b f := by
+  have hp := cdintegrable_mul a b hab _ _ (cdintegrable_const a b hab z) hf
+  rw [(complex_darboux_interval_bridge a b hab _ hp).2,
+    (complex_darboux_interval_bridge a b hab _ hf).2,intervalIntegral.integral_const_mul]
+
+theorem cdintegral_finset_D {ι : Type*} (a b : ℝ) (hab : a ≤ b)
+    (S : Finset ι) (f : ι → ℝ → ℂ) (hf : ∀ k ∈ S, CDIntegrable a b (f k)) :
+    CDIntegrable a b (fun x => ∑ k ∈ S, f k x) ∧
+      CDIntegral a b (fun x => ∑ k ∈ S, f k x) =
+        ∑ k ∈ S, CDIntegral a b (f k) := by
+  classical
+  induction S using Finset.induction_on with
+  | empty => simp [cdintegrable_zero a b hab,cdintegral_zero a b hab]
+  | insert k S hk ih =>
+    have hkf := hf k (Finset.mem_insert_self _ _)
+    obtain ⟨hi,he⟩ := ih (fun j hj => hf j (Finset.mem_insert_of_mem hj))
+    simp only [Finset.sum_insert hk]
+    exact ⟨cdintegrable_add a b hab _ _ hkf hi,
+      (cdintegral_add a b hab _ _ hkf hi).trans (congrArg (fun w => CDIntegral a b (f k)+w) he)⟩
+
+theorem expMode_sub_arg (k : ℤ) (x y : ℝ) :
+    ExpMode k (x-y) = ExpMode k x*ExpMode (-k) y := by
+  unfold ExpMode
+  push_cast
+  rw [← Complex.exp_add]
+  congr 1
+  ring
+
+theorem dirichlet_kernel_continuous (N : ℕ) :
+    Continuous (DirichletKernel N) := by
+  unfold DirichletKernel
+  fun_prop
+
+theorem fejer_kernel_continuous (N : ℕ) :
+    Continuous (FejerKernel N) := by
+  unfold FejerKernel
+  fun_prop
+
+theorem dirichlet_integral_shift_D (N : ℕ) (x : ℝ) :
+    (1/(2*(Real.pi : ℂ)))*CDIntegral (-Real.pi) Real.pi
+      (fun y => DirichletKernel N (x-y))=1 := by
+  let S := Finset.Icc (-(N : ℤ)) (N : ℤ)
+  let g (k : ℤ) (y : ℝ) := ExpMode k x*ExpMode (-k) y
+  have hi (k : ℤ) (hk : k ∈ S) : CDIntegrable (-Real.pi) Real.pi (g k) := by
+    apply cdintegrable_continuousOn _ _ fourier_interval_nonempty.le
+    dsimp [g,ExpMode]
+    fun_prop
+  have hEq : (fun y => DirichletKernel N (x-y)) = fun y => ∑ k ∈ S, g k y := by
+    funext y
+    unfold DirichletKernel
+    apply Finset.sum_congr rfl
+    intro k hk
+    exact expMode_sub_arg k x y
+  rw [hEq,(cdintegral_finset_D _ _ fourier_interval_nonempty.le S g hi).2,Finset.mul_sum]
+  have hm (k : ℤ) (hk : k ∈ S) :
+      (1/(2*(Real.pi : ℂ)))*CDIntegral (-Real.pi) Real.pi (g k) =
+        if k=0 then 1 else 0 := by
+    dsimp [g]
+    rw [cdintegral_const_mul _ _ fourier_interval_nonempty.le _ _
+      (fourier_monomial_D (-k))]
+    have h := fourier_coeff_monomial_D (-k) 0
+    simp only [FourierCoeffD,Int.cast_zero,neg_zero,zero_mul,Complex.exp_zero,mul_one] at h
+    calc
+      _ = ExpMode k x*((1/(2*(Real.pi : ℂ)))*CDIntegral (-Real.pi) Real.pi
+          (fun y => ExpMode (-k) y)) := by ring
+      _ = _ := by
+        rw [show (1/(2*(Real.pi : ℂ)))*CDIntegral (-Real.pi) Real.pi
+            (fun y => ExpMode (-k) y) = if (0 : ℤ)= -k then 1 else 0 from h]
+        by_cases hk0 : k=0 <;> simp [hk0,expMode_zero]
+  rw [Finset.sum_congr rfl hm]
+  have hzero : (0 : ℤ) ∈ S := by simp [S]
+  simp [hzero]
+
+theorem fejer_integral_shift_D (N : ℕ) (x : ℝ) :
+    (1/(2*(Real.pi : ℂ)))*CDIntegral (-Real.pi) Real.pi
+      (fun y => FejerKernel N (x-y))=1 := by
+  let g (j : ℕ) (y : ℝ) := DirichletKernel j (x-y)
+  have hi (j : ℕ) (hj : j ∈ Finset.range (N+1)) :
+      CDIntegrable (-Real.pi) Real.pi (g j) :=
+    cdintegrable_continuousOn _ _ fourier_interval_nonempty.le _
+      ((dirichlet_kernel_continuous j).comp (continuous_const.sub continuous_id)).continuousOn
+  obtain ⟨hgi,hg⟩ := cdintegral_finset_D _ _ fourier_interval_nonempty.le
+    (Finset.range (N+1)) g hi
+  change (1/(2*(Real.pi : ℂ)))*CDIntegral (-Real.pi) Real.pi
+    (fun y => (1/(N+1 : ℂ))*∑ j ∈ Finset.range (N+1),g j y)=1
+  rw [cdintegral_const_mul _ _ fourier_interval_nonempty.le _ _ hgi,hg]
+  rw [mul_left_comm,Finset.mul_sum]
+  have he : (∑ j ∈ Finset.range (N+1),
+      (1/(2*(Real.pi : ℂ)))*CDIntegral (-Real.pi) Real.pi (g j)) =
+        ∑ _j ∈ Finset.range (N+1), (1 : ℂ) :=
+    Finset.sum_congr rfl (fun j hj => dirichlet_integral_shift_D j x)
+  rw [he]
+  simp only [Finset.sum_const,Finset.card_range,nsmul_eq_mul,mul_one,Nat.cast_add,Nat.cast_one]
+  field_simp
+
+theorem fourier_sum_kernel_D (f : ℝ → ℂ) (hf : CDIntegrable (-Real.pi) Real.pi f)
+    (N : ℕ) (x : ℝ) :
+    FourierSumD f N x =
+      (1/(2*(Real.pi : ℂ)))*CDIntegral (-Real.pi) Real.pi
+        (fun y => f y*DirichletKernel N (x-y)) := by
+  let S := Finset.Icc (-(N : ℤ)) (N : ℤ)
+  let g (k : ℤ) (y : ℝ) := ExpMode k x*(f y*ExpMode (-k) y)
+  have hi (k : ℤ) (hk : k ∈ S) : CDIntegrable (-Real.pi) Real.pi (g k) :=
+    cdintegrable_mul _ _ fourier_interval_nonempty.le _ _
+      (cdintegrable_const _ _ fourier_interval_nonempty.le (ExpMode k x))
+      (cdintegrable_mul _ _ fourier_interval_nonempty.le _ _ hf (fourier_monomial_D (-k)))
+  have he : (fun y => f y*DirichletKernel N (x-y)) = fun y => ∑ k ∈ S, g k y := by
+    funext y
+    unfold DirichletKernel
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro k hk
+    change f y*ExpMode k (x-y) = _
+    rw [expMode_sub_arg]
+    dsimp [g]
+    ring
+  rw [he,(cdintegral_finset_D _ _ fourier_interval_nonempty.le S g hi).2,Finset.mul_sum]
+  unfold FourierSumD
+  apply Finset.sum_congr rfl
+  intro k hk
+  dsimp [g]
+  rw [cdintegral_const_mul _ _ fourier_interval_nonempty.le _ _
+    (cdintegrable_mul _ _ fourier_interval_nonempty.le _ _ hf (fourier_monomial_D (-k)))]
+  unfold FourierCoeffD ExpMode
+  push_cast
+  ring
+
+theorem fejer_average_kernel_D (f : ℝ → ℂ) (hf : CDIntegrable (-Real.pi) Real.pi f)
+    (N : ℕ) (x : ℝ) :
+    FejerAverageD f N x =
+      (1/(2*(Real.pi : ℂ)))*CDIntegral (-Real.pi) Real.pi
+        (fun y => f y*FejerKernel N (x-y)) := by
+  let g (j : ℕ) (y : ℝ) := f y*DirichletKernel j (x-y)
+  have hi (j : ℕ) (hj : j ∈ Finset.range (N+1)) :
+      CDIntegrable (-Real.pi) Real.pi (g j) :=
+    cdintegrable_mul _ _ fourier_interval_nonempty.le _ _ hf
+      (cdintegrable_continuousOn _ _ fourier_interval_nonempty.le _
+        ((dirichlet_kernel_continuous j).comp (continuous_const.sub continuous_id)).continuousOn)
+  obtain ⟨hgi,hg⟩ := cdintegral_finset_D _ _ fourier_interval_nonempty.le
+    (Finset.range (N+1)) g hi
+  have he : (fun y => f y*FejerKernel N (x-y)) =
+      fun y => (1/(N+1 : ℂ))*∑ j ∈ Finset.range (N+1),g j y := by
+    funext y
+    unfold FejerKernel
+    rw [← mul_assoc,mul_comm (f y),mul_assoc,Finset.mul_sum]
+    rfl
+  rw [he,cdintegral_const_mul _ _ fourier_interval_nonempty.le _ _ hgi,hg,
+    mul_left_comm,Finset.mul_sum]
+  unfold FejerAverageD
+  congr 1
+  exact Finset.sum_congr rfl (fun j hj => fourier_sum_kernel_D f hf j x)
+
+-- Exact normalization of the real nonnegative kernel, including translates.
+theorem fejer_square_integral_shift (N : ℕ) (x : ℝ) :
+    (∫ y in -Real.pi..Real.pi, FejerSquare N (x-y))=2*Real.pi := by
+  have hc : Continuous (fun y => FejerKernel N (x-y)) :=
+    (fejer_kernel_continuous N).comp (continuous_const.sub continuous_id)
+  have he := fejer_integral_shift_D N x
+  rw [(complex_darboux_interval_bridge _ _ fourier_interval_nonempty.le _
+    (cdintegrable_continuousOn _ _ fourier_interval_nonempty.le _ hc.continuousOn)).2] at he
+  simp_rw [fejer_square_identity] at he
+  rw [intervalIntegral.integral_ofReal] at he
+  have hne : (2*(Real.pi : ℂ)) ≠ 0 := by
+    exact mul_ne_zero (by norm_num) (Complex.ofReal_ne_zero.mpr Real.pi_ne_zero)
+  have h' : ((∫ y in -Real.pi..Real.pi, FejerSquare N (x-y)) : ℂ)=2*(Real.pi : ℂ) := by
+    field_simp [hne] at he
+    exact he
+  exact_mod_cast h'
+
+-- Contraction in the original supremum norm; no convolution change of
+-- variables is needed, since the equivalent integral is in the y-variable.
+theorem fejer_average_bound_D (f : ℝ → ℂ) (hf : CDIntegrable (-Real.pi) Real.pi f)
+    (N : ℕ) (x M : ℝ) (hM : 0≤M)
+    (hb : ∀ y ∈ Icc (-Real.pi) Real.pi, ‖f y‖≤M) :
+    ‖FejerAverageD f N x‖≤M := by
+  have hc : Continuous (fun y => FejerKernel N (x-y)) :=
+    (fejer_kernel_continuous N).comp (continuous_const.sub continuous_id)
+  have hi := cdintegrable_mul _ _ fourier_interval_nonempty.le _ _ hf
+    (cdintegrable_continuousOn _ _ fourier_interval_nonempty.le _ hc.continuousOn)
+  have hK : Continuous (fun y => FejerSquare N (x-y)) := by
+    unfold FejerSquare
+    fun_prop
+  rw [fejer_average_kernel_D f hf N x,
+    (complex_darboux_interval_bridge _ _ fourier_interval_nonempty.le _ hi).2]
+  simp_rw [fejer_square_identity,mul_comm (f _),← Complex.real_smul]
+  rw [norm_mul]
+  have h := p14_6_integral_bound f (fun y => FejerSquare N (x-y))
+    (-Real.pi) Real.pi M fourier_interval_nonempty.le hM
+    (fun y hy => p14_2_square_nonneg N (x-y)) hb
+    hK.continuousOn.intervalIntegrable
+    (by
+      have h' := (complex_darboux_interval_bridge _ _ fourier_interval_nonempty.le _ hi).1
+      simpa only [fejer_square_identity,mul_comm (f _),← Complex.real_smul] using h')
+  rw [fejer_square_integral_shift] at h
+  have hnorm : ‖(1/(2*(Real.pi : ℂ)))‖=(2*Real.pi)⁻¹ := by
+    rw [norm_div,norm_one,norm_mul,Complex.norm_real,Real.norm_eq_abs,abs_of_pos Real.pi_pos]
+    norm_num
+    ring
+  rw [hnorm]
+  calc
+    _ ≤ (2*Real.pi)⁻¹*(M*(2*Real.pi)) := mul_le_mul_of_nonneg_left h (by positivity)
+    _ = M := by field_simp [Real.pi_ne_zero]
+
 -- Axiom audit of every declaration in this development file.
 #print axioms d1_1
 #print axioms p1_2
@@ -4463,5 +4670,16 @@ theorem fejer_localization_bound (n : ℕ) (δ t : ℝ)
 #print axioms expMode_sub_one_norm
 #print axioms fejer_sine_ratio
 #print axioms fejer_localization_bound
+#print axioms cdintegral_const_mul
+#print axioms cdintegral_finset_D
+#print axioms expMode_sub_arg
+#print axioms dirichlet_kernel_continuous
+#print axioms fejer_kernel_continuous
+#print axioms dirichlet_integral_shift_D
+#print axioms fejer_integral_shift_D
+#print axioms fourier_sum_kernel_D
+#print axioms fejer_average_kernel_D
+#print axioms fejer_square_integral_shift
+#print axioms fejer_average_bound_D
 end
 end Tokuron.ANA1
