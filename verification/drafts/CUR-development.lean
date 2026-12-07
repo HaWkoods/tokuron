@@ -1144,7 +1144,13 @@ theorem p12_7_two_lines (k l a b : ℝ) (h : k*l < 0) :
 -- CUR-P-12.7: the rank-one and zero quadratic forms.
 theorem p12_7_rank_one (k a b : ℝ) (hk : k ≠ 0) :
     k*a^2+(0:ℝ)*b^2=0 ↔ a=0 := by
-  simp [hk, pow_eq_zero]
+  constructor
+  · intro h
+    have h' : k*a^2=0 := by simpa using h
+    have hz := (mul_eq_zero.mp h').resolve_left hk
+    nlinarith only [hz]
+  · rintro rfl
+    simp
 
 
 /-! Local inverses of actual smooth scalar projections. Use the C∞ index
