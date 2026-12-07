@@ -15,7 +15,7 @@ are introduced. Riemann integration is not silently replaced by Lebesgue
 integration: the interval/circle results are explicitly partial bridges.
 -/
 namespace Tokuron.ANA1
-open Set Filter Topology MeasureTheory
+open Set Filter Topology MeasureTheory AddCircle
 open scoped BigOperators Topology NNReal ENNReal
 noncomputable section
 set_option maxHeartbeats 1000000
@@ -225,7 +225,7 @@ theorem t4_2 [CompleteSpace X] (f : ℕ → D → X) :
     intro m hm n hn x
     calc
       ‖f m x - f n x‖ ≤ ‖f m x - g x‖ + ‖f n x - g x‖ := by
-        simpa [norm_sub_rev] using (norm_sub_le (f m x) (g x) (f n x))
+        simpa [dist_eq_norm, norm_sub_rev] using (dist_triangle (f m x) (g x) (f n x))
       _ < ε := by linarith [hN m hm x, hN n hn x]
   · intro h
     classical
@@ -313,9 +313,9 @@ theorem t4_10_finite_net {K 𝕜 : Type*} [MetricSpace K] [RCLike 𝕜]
   have hleft := hE x y hxy m
   have hright := hE x y hxy n
   calc
-    ‖f m x - f n x‖ ≤ ‖f m x - f m y‖ + ‖f m y - f n x‖ := norm_sub_le _ _ _
+    ‖f m x - f n x‖ ≤ ‖f m x - f m y‖ + ‖f m y - f n x‖ := by simpa only [dist_eq_norm] using dist_triangle (f m x) (f m y) (f n x)
     _ ≤ ‖f m x - f m y‖ + (‖f m y - f n y‖ + ‖f n y - f n x‖) :=
-      add_le_add_left (norm_sub_le _ _ _) _
+      add_le_add_left (by simpa only [dist_eq_norm] using dist_triangle (f m y) (f n y) (f n x)) _
     _ < ε := by rw [norm_sub_rev (f n y) (f n x)]; linarith
 
 -- ANA1-D-5.2 [partial_candidate]
@@ -372,10 +372,9 @@ theorem p6_4 {𝕜 : Type*} [RCLike 𝕜] (a b : ℕ → 𝕜) (N : ℕ) :
 
 -- ANA1-D-7.1 [partial_candidate]
 def PowerSum (a : ℕ → ℂ) (c z : ℂ) : ℂ := ∑' n, a n * (z-c)^n
--- Radius via norm summability; equality to the reciprocal root-limsup still required.
+-- Mathlib formal scalar series radius; the reciprocal root-limsup identity is proved below.
 def PowerRadius (a : ℕ → ℂ) : ℝ≥0∞ :=
-  sSup {r : ℝ≥0∞ | ∃ t : ℝ≥0, r = (t : ℝ≥0∞) ∧
-    Summable (fun n : ℕ => ‖a n‖ * (t : ℝ)^n)}
+  (FormalMultilinearSeries.ofScalars ℂ a).radius
 
 -- ANA1-P-7.4 [partial_candidate]
 -- Radius lower-bound mechanism: convergence at a nonzero point forces
@@ -812,6 +811,279 @@ theorem c15_6_sq_summable {T : ℝ} [Fact (0 < T)]
     Summable (fun n : ℤ => ‖fourierCoeff f n‖^2) :=
   (hasSum_sq_fourierCoeff f).summable
 
+
+-- ANA1-T-2.4 [full_candidate / supplement]
+theorem t2_4_iff {X : Type*} [NormedAddCommGroup X] :
+    CompleteSpace X ↔ ∀ a : ℕ → X, AbsConverges a → SeriesConverges a := by
+  constructor
+  · intro h
+    letI := h
+    exact t2_4_forward
+  · intro h
+    apply NormedAddCommGroup.completeSpace_of_summable_imp_tendsto
+    intro u hu
+    exact h u hu
+
+
+-- ANA1-P-2.7 [full_candidate / supplement]
+-- Deleting an arbitrary finite set of indices changes a convergent ordered sum
+-- by precisely the sum of those terms. This does not assume completeness.
+theorem p2_7_remove {X : Type*} [NormedAddCommGroup X]
+    (a : ℕ → X) (F : Finset ℕ) (s : X) :
+    Tendsto (PartialSums a) atTop (𝓝 s) ↔
+    Tendsto (PartialSums (fun n => if n ∈ F then 0 else a n))
+      atTop (𝓝 (s - ∑ i ∈ F, a i)) := by
+  have heq : ∀ᶠ n : ℕ in atTop,
+      PartialSums (fun i => if i ∈ F then 0 else a i) n =
+        PartialSums a n - ∑ i ∈ F, a i := by
+    refine eventually_atTop.2 ⟨F.sup id + 1, ?_⟩
+    intro n hn
+    have hsub : F ⊆ Finset.range n := by
+      intro i hi
+      have hle : i ≤ F.sup id := Finset.le_sup (f := id) hi
+      exact Finset.mem_range.mpr (by omega)
+    have hadd : (∑ i ∈ Finset.range n, (if i ∈ F then 0 else a i) +
+        ∑ i ∈ Finset.range n, (if i ∈ F then a i else 0)) = ∑ i ∈ Finset.range n, a i := by
+      rw [← Finset.sum_add_distrib]
+      apply Finset.sum_congr rfl
+      intro i hi
+      by_cases h : i ∈ F <;> simp [h]
+    have hF : (∑ i ∈ Finset.range n, if i ∈ F then a i else 0) = ∑ i ∈ F, a i := by
+      rw [← Finset.sum_filter]
+      congr 1
+      ext i
+      simp only [Finset.mem_filter]
+      exact ⟨fun h => h.2, fun h => ⟨hsub h, h⟩⟩
+    rw [hF] at hadd
+    unfold PartialSums
+    exact eq_sub_of_add_eq hadd
+  constructor
+  · intro h
+    exact (h.sub tendsto_const_nhds).congr' heq.symm
+  · intro h
+    have h' := h.congr' heq
+    have h'' := h'.add (tendsto_const_nhds (x := ∑ i ∈ F, a i))
+    simpa using h''
+
+
+-- ANA1-D-7.1 [full_candidate / supplement]
+theorem d7_1_radius (a : ℕ → ℂ) :
+    PowerRadius a =
+      (limsup (fun n : ℕ => ((‖a n‖₊ ^ (1 / (n : ℝ)) : ℝ≥0) : ℝ≥0∞)) atTop)⁻¹ := by
+  let p := FormalMultilinearSeries.ofScalars ℂ a
+  have hn (n : ℕ) : ‖p n‖₊ = ‖a n‖₊ := by
+    apply Subtype.ext
+    exact FormalMultilinearSeries.ofScalars_norm ℂ a n
+  have h := p.radius_inv_eq_limsup
+  simp_rw [hn] at h
+  change p.radius = _
+  rw [← h, inv_inv]
+
+
+-- ANA1-T-7.2 [full_candidate / supplement]
+-- Ordered partial sums are used for divergence, including nonabsolute convergence.
+theorem t7_2_abs (a : ℕ → ℂ) (c z : ℂ)
+    (h : (‖z-c‖₊ : ℝ≥0∞) < PowerRadius a) :
+    Summable (fun n : ℕ => ‖a n*(z-c)^n‖) := by
+  let p := FormalMultilinearSeries.ofScalars ℂ a
+  have hs := p.summable_norm_mul_pow (r := ‖z-c‖₊) h
+  simpa only [p, FormalMultilinearSeries.ofScalars_norm, coe_nnNorm, norm_mul, norm_pow] using hs
+
+theorem power_radius_of_ordered_convergence (a : ℕ → ℂ) (c z : ℂ)
+    (h : SeriesConverges (fun n => a n*(z-c)^n)) :
+    (‖z-c‖₊ : ℝ≥0∞) ≤ PowerRadius a := by
+  obtain ⟨S, hS⟩ := h
+  have hnext := hS.comp (tendsto_add_atTop_nat 1)
+  have hterms : Tendsto (fun n => a n*(z-c)^n) atTop (𝓝 0) := by
+    simpa [Function.comp_def, PartialSums, Finset.sum_range_succ] using hnext.sub hS
+  let p := FormalMultilinearSeries.ofScalars ℂ a
+  apply p.le_radius_of_tendsto (r := ‖z-c‖₊)
+  simpa only [p, FormalMultilinearSeries.ofScalars_norm, coe_nnNorm, norm_mul, norm_pow, norm_zero]
+    using hterms.norm
+
+theorem t7_2_diverges (a : ℕ → ℂ) (c z : ℂ)
+    (h : PowerRadius a < (‖z-c‖₊ : ℝ≥0∞)) :
+    ¬ SeriesConverges (fun n => a n*(z-c)^n) :=
+  fun hc => (not_le_of_gt h) (power_radius_of_ordered_convergence a c z hc)
+
+theorem t7_2_uniform (a : ℕ → ℂ) (c : ℂ) (r : ℝ≥0)
+    (hr : (r : ℝ≥0∞) < PowerRadius a) :
+    TendstoUniformlyOn (fun N z => ∑ n ∈ Finset.range N, a n*(z-c)^n)
+      (PowerSum a c) atTop (Metric.closedBall c r) := by
+  let p := FormalMultilinearSeries.ofScalars ℂ a
+  have hs : Summable (fun n : ℕ => ‖a n‖*(r : ℝ)^n) := by
+    simpa only [p, FormalMultilinearSeries.ofScalars_norm] using p.summable_norm_mul_pow hr
+  apply tendstoUniformlyOn_tsum_nat hs
+  intro n z hz
+  rw [Metric.mem_closedBall, dist_eq_norm] at hz
+  rw [norm_mul, norm_pow]
+  exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (norm_nonneg _) hz _) (norm_nonneg _)
+
+
+-- ANA1-P-7.4 [full_candidate / supplement]
+theorem p7_4_ordered (a : ℕ → ℂ) (c z : ℂ) (h : SeriesConverges (fun n => a n*(z-c)^n)) :
+    (‖z-c‖₊ : ℝ≥0∞) ≤ PowerRadius a :=
+  power_radius_of_ordered_convergence a c z h
+
+
+-- ANA1-P-7.7 [full_candidate / supplement]
+theorem p7_7_radius (a b : ℕ → ℂ) (C : ℝ) (hC : 0 < C)
+    (h : ∀ᶠ n in atTop, ‖a n‖ ≤ C * ‖b n‖) :
+    PowerRadius b ≤ PowerRadius a := by
+  apply ENNReal.le_of_forall_nnreal_lt
+  intro r hr
+  let p := FormalMultilinearSeries.ofScalars ℂ a
+  let q := FormalMultilinearSeries.ofScalars ℂ b
+  have hq : Summable (fun n : ℕ => ‖b n‖ * (r : ℝ)^n) := by
+    simpa only [q, FormalMultilinearSeries.ofScalars_norm] using q.summable_norm_mul_pow hr
+  have hs : Summable (fun n : ℕ => C * (‖b n‖ * (r : ℝ)^n)) := hq.mul_left C
+  have hp : Summable (fun n : ℕ => ‖a n‖ * (r : ℝ)^n) := by
+    apply hs.of_norm_bounded_eventually_nat
+    filter_upwards [h] with n hn
+    rw [Real.norm_eq_abs, abs_of_nonneg (by positivity)]
+    calc
+      ‖a n‖ * (r : ℝ)^n ≤ (C * ‖b n‖) * (r : ℝ)^n :=
+        mul_le_mul_of_nonneg_right hn (by positivity)
+      _ = C * (‖b n‖ * (r : ℝ)^n) := mul_assoc _ _ _
+  apply p.le_radius_of_summable_norm
+  simpa only [p, FormalMultilinearSeries.ofScalars_norm] using hp
+
+theorem p7_7_equal (a b : ℕ → ℂ) (C D : ℝ) (hC : 0 < C) (hD : 0 < D)
+    (h1 : ∀ᶠ n in atTop, ‖a n‖ ≤ C * ‖b n‖)
+    (h2 : ∀ᶠ n in atTop, ‖b n‖ ≤ D * ‖a n‖) :
+    PowerRadius a = PowerRadius b :=
+  le_antisymm (p7_7_radius b a D hD h2) (p7_7_radius a b C hC h1)
+
+
+-- ANA1-C-8.2 [full_candidate / supplement]
+theorem c8_2_radius (a b : ℕ → ℂ) (z : ℂ)
+    (ha : (‖z‖₊ : ℝ≥0∞) < PowerRadius a)
+    (hb : (‖z‖₊ : ℝ≥0∞) < PowerRadius b) :
+    HasSum (fun n => CauchyProduct a b n * z^n)
+      ((∑' n, a n*z^n) * (∑' n, b n*z^n)) := by
+  have ha' : Summable (fun n => ‖a n*z^n‖) := by simpa using t7_2_abs a 0 z (by simpa using ha)
+  have hb' : Summable (fun n => ‖b n*z^n‖) := by simpa using t7_2_abs b 0 z (by simpa using hb)
+  simpa only [c8_2_coeff] using c8_2_product a b z ha' hb'
+
+
+-- ANA1-C-8.4 [partial_candidate / supplement]
+-- Scalar-field Taylor coefficient recovery: valid over both ℝ and ℂ.
+-- For a complex-valued series restricted to the real line, the remaining
+-- scalar-restriction argument must identify real iterated derivatives.
+theorem c8_4_scalar {𝕜 : Type*} [RCLike 𝕜] (a : ℕ → 𝕜)
+    (hr : 0 < (FormalMultilinearSeries.ofScalars 𝕜 a).radius) (k : ℕ) :
+    a k = iteratedDeriv k (fun x : 𝕜 => ∑' n, a n*x^n) 0 / (k.factorial : 𝕜) := by
+  let p := FormalMultilinearSeries.ofScalars 𝕜 a
+  have hp : HasFPowerSeriesAt (fun x : 𝕜 => ∑' n, a n*x^n) p 0 := by
+    simpa [p, ← FormalMultilinearSeries.ofScalarsSum, FormalMultilinearSeries.ofScalarsSum_eq_tsum, smul_eq_mul]
+      using (p.hasFPowerSeriesOnBall hr).hasFPowerSeriesAt
+  have ht := hp.analyticAt.hasFPowerSeriesAt
+  have heq := hp.eq_formalMultilinearSeries ht
+  have hc := congrArg (fun q : FormalMultilinearSeries 𝕜 𝕜 𝕜 => q.coeff k) heq
+  simpa [p, FormalMultilinearSeries.coeff_ofScalars] using hc
+
+theorem c8_4_unique {𝕜 : Type*} [RCLike 𝕜] (a b : ℕ → 𝕜)
+    (ha : 0 < (FormalMultilinearSeries.ofScalars 𝕜 a).radius)
+    (hb : 0 < (FormalMultilinearSeries.ofScalars 𝕜 b).radius)
+    (h : ∀ᶠ x : 𝕜 in 𝓝 0, (∑' n, a n*x^n) = (∑' n, b n*x^n)) : a = b := by
+  let p := FormalMultilinearSeries.ofScalars 𝕜 a
+  let q := FormalMultilinearSeries.ofScalars 𝕜 b
+  have hp : HasFPowerSeriesAt (fun x : 𝕜 => ∑' n, a n*x^n) p 0 := by
+    simpa [p, ← FormalMultilinearSeries.ofScalarsSum, FormalMultilinearSeries.ofScalarsSum_eq_tsum, smul_eq_mul]
+      using (p.hasFPowerSeriesOnBall ha).hasFPowerSeriesAt
+  have hq : HasFPowerSeriesAt (fun x : 𝕜 => ∑' n, b n*x^n) q 0 := by
+    simpa [q, ← FormalMultilinearSeries.ofScalarsSum, FormalMultilinearSeries.ofScalarsSum_eq_tsum, smul_eq_mul]
+      using (q.hasFPowerSeriesOnBall hb).hasFPowerSeriesAt
+  exact (FormalMultilinearSeries.ofScalars_series_eq_iff 𝕜 a b).1
+    (hp.eq_formalMultilinearSeries_of_eventually hq h)
+
+
+-- ANA1-T-8.3 [partial_candidate / supplement]
+-- Real scalar coefficients: smoothness follows from analyticity on the radius ball.
+-- Explicit higher derivative series, equality of radii and restriction of complex
+-- coefficients to the real line are separate obligations.
+theorem t8_3_smooth_real (a : ℕ → ℝ)
+    (hr : 0 < (FormalMultilinearSeries.ofScalars ℝ a).radius)
+    (x : ℝ) (hx : (‖x‖₊ : ℝ≥0∞) < (FormalMultilinearSeries.ofScalars ℝ a).radius) :
+    ContDiffAt ℝ ⊤ (fun y : ℝ => ∑' n, a n*y^n) x := by
+  let p := FormalMultilinearSeries.ofScalars ℝ a
+  have h := (p.hasFPowerSeriesOnBall hr).analyticAt_of_mem (y := x) (by simpa using hx)
+  have ha : AnalyticAt ℝ (fun y : ℝ => ∑' n, a n*y^n) x := by
+    simpa [p, ← FormalMultilinearSeries.ofScalarsSum, FormalMultilinearSeries.ofScalarsSum_eq_tsum, smul_eq_mul] using h
+  exact ha.contDiffAt
+
+
+-- ANA1-T-10.4 [partial_candidate / supplement]
+theorem t10_4_analytic (a : ℕ → ℂ) (z : ℂ)
+    (hz : (‖z‖₊ : ℝ≥0∞) < PowerRadius a) :
+    AnalyticAt ℂ (PowerSum a 0) z := by
+  let p := FormalMultilinearSeries.ofScalars ℂ a
+  have hpos : 0 < p.radius := lt_of_le_of_lt (zero_le _) hz
+  have h := (p.hasFPowerSeriesOnBall hpos).analyticAt_of_mem (y := z) (by simpa using hz)
+  simpa [p, PowerSum, ← FormalMultilinearSeries.ofScalarsSum, FormalMultilinearSeries.ofScalarsSum_eq_tsum, smul_eq_mul] using h
+
+theorem t10_4_holomorphic (a : ℕ → ℂ) (z : ℂ)
+    (hz : (‖z‖₊ : ℝ≥0∞) < PowerRadius a) :
+    DifferentiableAt ℂ (PowerSum a 0) z :=
+  (t10_4_analytic a z hz).differentiableAt
+
+
+-- ANA1-T-11.5 [full_candidate / supplement]
+-- The inverse is an actual bounded linear endomorphism (the sum in the
+-- Banach algebra), with both inverse identities and the quantitative bound.
+theorem t11_5_inverse {𝕜 X : Type*} [RCLike 𝕜] [NormedAddCommGroup X]
+    [NormedSpace 𝕜 X] [CompleteSpace X] (A : X →L[𝕜] X) (h : ‖A‖ < 1) :
+    ∃ B : X →L[𝕜] X,
+      B = (∑' n : ℕ, A^n) ∧ B * (1-A) = 1 ∧ (1-A)*B = 1 ∧
+        ‖B‖ ≤ 1 / (1-‖A‖) := by
+  refine ⟨∑' n : ℕ, A^n, rfl, geom_series_mul_neg A h, mul_neg_geom_series A h, ?_⟩
+  have hs : Summable (fun n : ℕ => ‖A‖^n) :=
+    summable_geometric_of_abs_lt_one (by simpa [abs_of_nonneg (norm_nonneg A)] using h)
+  have hb (n : ℕ) : ‖A^n‖ ≤ ‖A‖^n := norm_pow_le A n
+  have hsn : Summable (fun n : ℕ => ‖A^n‖) :=
+    Summable.of_nonneg_of_le (fun n => norm_nonneg _) hb hs
+  calc
+    ‖∑' n : ℕ, A^n‖ ≤ ∑' n : ℕ, ‖A^n‖ := norm_tsum_le_tsum_norm hsn
+    _ ≤ ∑' n : ℕ, ‖A‖^n := hsn.tsum_le_tsum hb hs
+    _ = 1 / (1-‖A‖) := by
+      rw [tsum_geometric_of_abs_lt_one (by simpa [abs_of_nonneg (norm_nonneg A)] using h), one_div]
+
+
+-- ANA1-P-12.4 [partial_candidate / supplement]
+-- Finite and infinite Bessel inequalities with summability of squared coefficients,
+-- for any orthonormal family. This applies to the Haar-circle L² realization.
+-- Minimum-error identities and the Riemann/interval identification remain.
+theorem p12_4_bessel {H J : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    (e : J → H) (he : Orthonormal ℂ e) (x : H) (s : Finset J) :
+    (∑ j ∈ s, ‖inner ℂ (e j) x‖^2) ≤ ‖x‖^2 ∧
+    Summable (fun j => ‖inner ℂ (e j) x‖^2) ∧
+    (∑' j, ‖inner ℂ (e j) x‖^2) ≤ ‖x‖^2 :=
+  ⟨he.sum_inner_products_le x, he.inner_products_summable x, he.tsum_inner_products_le x⟩
+
+theorem p12_4_finite_orthogonality {H J : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    (e : J → H) (he : Orthonormal ℂ e) (x : H) (s : Finset J) {j : J} (hj : j ∈ s) :
+    inner ℂ (e j) (x - ∑ k ∈ s, inner ℂ (e k) x • e k) = 0 := by
+  rw [inner_sub_right, he.inner_right_sum _ hj, sub_self]
+
+
+-- ANA1-P-14.2 [partial_candidate / supplement]
+-- Nonnegative square representation and localization bound in the square
+-- representation. Equality to the Cesàro average of Dirichlet kernels and
+-- normalization of the integral have not yet been established.
+def FejerSquare (N : ℕ) (t : ℝ) : ℝ :=
+  ‖∑ j ∈ Finset.range (N+1), Complex.exp ((j : ℂ)*t*Complex.I)‖^2 / (N+1 : ℝ)
+
+theorem p14_2_square_nonneg (N : ℕ) (t : ℝ) : 0 ≤ FejerSquare N t := by
+  unfold FejerSquare
+  positivity
+
+theorem p14_2_square_zero (N : ℕ) : FejerSquare N 0 = (N+1 : ℝ) := by
+  have hn : (N+1 : ℝ) ≠ 0 := by positivity
+  unfold FejerSquare
+  simp only [Complex.ofReal_zero, mul_zero, zero_mul, Complex.exp_zero, Finset.sum_const,
+    Finset.card_range, nsmul_eq_mul, mul_one, Complex.norm_natCast, Nat.cast_add, Nat.cast_one]
+  field_simp
+
 -- Axiom audit of every declaration in this development file.
 #print axioms d1_1
 #print axioms p1_2
@@ -923,5 +1195,27 @@ theorem c15_6_sq_summable {T : ℝ} [Fact (0 < T)]
 #print axioms t10_4_derivative_step
 #print axioms p14_6_integral_bound
 #print axioms c15_6_sq_summable
+#print axioms t2_4_iff
+#print axioms p2_7_remove
+#print axioms d7_1_radius
+#print axioms t7_2_abs
+#print axioms power_radius_of_ordered_convergence
+#print axioms t7_2_diverges
+#print axioms t7_2_uniform
+#print axioms p7_4_ordered
+#print axioms p7_7_radius
+#print axioms p7_7_equal
+#print axioms c8_2_radius
+#print axioms c8_4_scalar
+#print axioms c8_4_unique
+#print axioms t8_3_smooth_real
+#print axioms t10_4_analytic
+#print axioms t10_4_holomorphic
+#print axioms t11_5_inverse
+#print axioms p12_4_bessel
+#print axioms p12_4_finite_orthogonality
+#print axioms FejerSquare
+#print axioms p14_2_square_nonneg
+#print axioms p14_2_square_zero
 end
 end Tokuron.ANA1
