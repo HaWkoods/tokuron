@@ -117,14 +117,14 @@ theorem t2_3_abs [CompleteSpace X] (a : ℕ → X) (h : AbsConverges a) :
     Summable a ∧ SeriesConverges a ∧ ‖∑' n, a n‖ ≤ ∑' n, ‖a n‖ := by
   have ha : Summable a := h.of_norm
   exact ⟨ha, ⟨∑' n, a n, ha.hasSum.tendsto_sum_nat⟩, by
-    exact?⟩
+    first | exact norm_tsum_le_tsum_norm h | exact?⟩
 
 theorem t2_3_tail [CompleteSpace X] (a : ℕ → X) (h : AbsConverges a) (N : ℕ) :
     Summable (fun n => a (n+N)) ∧
       ‖∑' n, a (n+N)‖ ≤ ∑' n, ‖a (n+N)‖ := by
   have htail : Summable (fun n => ‖a (n+N)‖) := by
     exact?
-  exact ⟨htail.of_norm, by exact?⟩
+  exact ⟨htail.of_norm, by first | exact norm_tsum_le_tsum_norm htail | exact?⟩
 
 -- ANA1-T-2.4 [partial_candidate]
 -- Forward implication; the converse requires construction of a summable telescoping
@@ -279,8 +279,8 @@ theorem t4_7 {K : Type*} [TopologicalSpace K] [CompactSpace K]
     (hm : (∀ x, Monotone (fun n => f n x)) ∨ (∀ x, Antitone (fun n => f n x))) :
     TendstoUniformly f g atTop := by
   rcases hm with hm | hm
-  · exact?
-  · exact?
+  · exact Monotone.tendstoUniformly_of_forall_tendsto hf (fun _ _ h x => hm x h) hg hp
+  · exact Antitone.tendstoUniformly_of_forall_tendsto hf (fun _ _ h x => hm x h) hg hp
 
 -- ANA1-D-4.9 [full_candidate]
 def EquicontinuousMetric {K 𝕜 : Type*} [MetricSpace K] [RCLike 𝕜]
@@ -349,8 +349,7 @@ theorem t6_2 {D X : Type*} [NormedAddCommGroup X] [CompleteSpace X]
     (f : ℕ → D → X) (M : ℕ → ℝ) (hM : Summable M)
     (h : ∀ n x, ‖f n x‖ ≤ M n) :
     TendstoUniformly (FunctionPartialSums f) (fun x => ∑' n, f n x) atTop := by
-  unfold FunctionPartialSums
-  exact?
+  exact tendstoUniformly_tsum_nat hM h
 
 theorem t6_2_tail {D X : Type*} [NormedAddCommGroup X] [CompleteSpace X]
     (f : ℕ → D → X) (M : ℕ → ℝ) (hM : Summable M)
@@ -416,19 +415,13 @@ theorem p7_7_comparison (a b : ℕ → ℂ) (z : ℂ) (C : ℝ) (hC : 0 < C)
 def CauchyProduct (a b : ℕ → ℂ) (n : ℕ) : ℂ :=
   ∑ k ∈ Finset.range (n+1), a k * b (n-k)
 
--- The antidiagonal version is the direct Mathlib Cauchy-product statement.
--- The finite range-to-antidiagonal identity and absolute summability remain to be linked.
-theorem t8_1_antidiag (a b : ℕ → ℂ)
-    (ha : Summable (fun n => ‖a n‖)) (hb : Summable (fun n => ‖b n‖)) :
-    HasSum (fun n => ∑ p ∈ Nat.antidiagonal n, a p.1 * b p.2)
-      ((∑' n, a n) * (∑' n, b n)) := by
-  exact?
 
 -- ANA1-D-9.1 [full_candidate]
 -- The identity is the connection between the series definition and library exp.
 theorem d9_1_series (z : ℂ) :
     HasSum (fun n : ℕ => z^n / (n.factorial : ℂ)) (Complex.exp z) := by
-  exact?
+  rw [Complex.exp_eq_exp_ℂ]
+  exact expSeries_div_hasSum_exp z
 
 -- ANA1-T-9.2 [full_candidate]
 theorem t9_2 (z w : ℂ) (x : ℝ) :
@@ -440,8 +433,8 @@ theorem t9_2 (z w : ℂ) (x : ℝ) :
 
 -- ANA1-C-9.3 [full_candidate]
 theorem c9_3 (m : ℕ) :
-    Tendsto (fun t : ℝ => t^m * Real.exp (-t)) atTop (𝓝 0) := by
-  exact?
+    Tendsto (fun t : ℝ => t^m * Real.exp (-t)) atTop (𝓝 0) :=
+  Real.tendsto_pow_mul_exp_neg_atTop_nhds_zero m
 
 -- ANA1-D-9.4 [full_candidate]
 theorem d9_4 (z : ℂ) :
@@ -655,13 +648,180 @@ theorem t15_3_summable {T : ℝ} [Fact (0 < T)]
     HasSum (fun n : ℤ => fourierCoeff f n • fourier n) f :=
   hasSum_fourier_series_of_summable h
 
--- Axiom audit of every theorem in this development file.
+
+-- ANA1-T-8.1 [full_candidate / supplement]
+-- Direct Cauchy product, including absolute summability of the coefficients.
+theorem t8_1_full (a b : ℕ → ℂ) (ha : Summable (fun n => ‖a n‖))
+    (hb : Summable (fun n => ‖b n‖)) :
+    Summable (fun n => ‖CauchyProduct a b n‖) ∧
+    HasSum (CauchyProduct a b) ((∑' n, a n) * (∑' n, b n)) := by
+  exact ⟨summable_norm_sum_mul_range_of_summable_norm ha hb,
+    hasSum_sum_range_mul_of_summable_norm ha hb⟩
+
+
+-- ANA1-C-8.2 [partial_candidate / supplement]
+-- The hypothesis is the absolute convergence consequence of the radius condition.
+-- The exact radius characterization in 7.2 is still needed.
+theorem c8_2_product (a b : ℕ → ℂ) (z : ℂ)
+    (ha : Summable (fun n => ‖a n*z^n‖))
+    (hb : Summable (fun n => ‖b n*z^n‖)) :
+    HasSum (fun n => CauchyProduct (fun k => a k*z^k) (fun k => b k*z^k) n)
+      ((∑' n, a n*z^n) * (∑' n, b n*z^n)) :=
+  (t8_1_full _ _ ha hb).2
+
+theorem c8_2_coeff (a b : ℕ → ℂ) (z : ℂ) (n : ℕ) :
+    CauchyProduct (fun k => a k*z^k) (fun k => b k*z^k) n =
+    CauchyProduct a b n * z^n := by
+  unfold CauchyProduct
+  rw [Finset.sum_mul]
+  apply Finset.sum_congr rfl
+  intro k hk
+  have hkn : k ≤ n := Nat.le_of_lt_succ (Finset.mem_range.mp hk)
+  calc
+    a k * z^k * (b (n-k) * z^(n-k)) =
+      a k * b (n-k) * (z^k * z^(n-k)) := by ring
+    _ = a k * b (n-k) * z^n := by rw [← pow_add, Nat.add_sub_of_le hkn]
+
+
+-- ANA1-T-7.5 [partial_candidate / supplement]
+-- Abel's boundary limit, with the actual ordered series convergence hypothesis.
+-- Uniform convergence on the entire closed segment remains to be shown.
+theorem t7_5_limit (a : ℕ → ℂ) (S : ℂ)
+    (h : Tendsto (PartialSums a) atTop (𝓝 S)) :
+    Tendsto (fun t : ℝ => ∑' n, a n * (t : ℂ)^n)
+      (𝓝[<] (1 : ℝ)) (𝓝 S) := by
+  have hh := Complex.tendsto_tsum_powerSeries_nhdsWithin_lt
+    (f := a) (l := S) (by simpa [PartialSums] using h)
+  exact hh.comp tendsto_map
+
+
+-- ANA1-P-9.5 [full_candidate / supplement]
+theorem p9_5_series (z : ℂ) :
+    HasSum (fun n : ℕ => (-1)^n*z^(2*n)/((2*n).factorial : ℂ)) (Complex.cos z) ∧
+    HasSum (fun n : ℕ => (-1)^n*z^(2*n+1)/((2*n+1).factorial : ℂ)) (Complex.sin z) :=
+  ⟨Complex.hasSum_cos z, Complex.hasSum_sin z⟩
+
+
+-- ANA1-P-9.8 [full_candidate / supplement]
+theorem p9_8_imaginary (z : ℂ) :
+    Complex.cos (z*Complex.I) = CoshExp z ∧
+    Complex.sin (z*Complex.I) = Complex.I*SinhExp z := by
+  constructor
+  · simpa [CoshExp, Complex.cosh] using Complex.cos_mul_I z
+  · simpa [SinhExp, Complex.sinh, mul_comm] using Complex.sin_mul_I z
+
+theorem p9_8_real_derivative (x : ℝ) :
+    HasDerivAt Real.cosh (Real.sinh x) x ∧
+    HasDerivAt Real.sinh (Real.cosh x) x :=
+  ⟨Real.hasDerivAt_cosh x, Real.hasDerivAt_sinh x⟩
+
+
+-- ANA1-C-14.7 [partial_candidate / supplement]
+-- Real-valued case of the approximation theorem; the complex-valued case
+-- follows by separately approximating the two components, still to be encoded.
+theorem c14_7_real (f : ℝ → ℝ) (hf : ContinuousOn f (Icc (-1 : ℝ) 1))
+    (ε : ℝ) (hε : 0 < ε) :
+    ∃ p : Polynomial ℝ, ∀ x ∈ Icc (-1 : ℝ) 1, |p.eval x - f x| < ε :=
+  exists_polynomial_near_of_continuousOn (-1) 1 f hf ε hε
+
+
+-- ANA1-T-13.3 [partial_candidate / supplement]
+-- Whole-line Riemann–Lebesgue theorem via Mathlib, equivalent to the desired
+-- interval result only after the zero-extension and integral-identity bridge.
+-- This uses the library's normalized transform, not a new definition of the
+-- manuscript's Riemann integral.
+open scoped FourierTransform in
+theorem t13_3_fourier_transform (f : ℝ → ℂ) :
+    Tendsto (𝓕 f) (cocompact ℝ) (𝓝 0) :=
+  Real.zero_at_infty_fourier f
+
+
+-- ANA1-P-6.8 [partial_candidate / supplement]
+-- Banach algebra version, applicable to bounded functions once their
+-- pointwise product and sup norm are identified with a complete normed ring.
+theorem p6_8_banach_ring {A : Type*} [NormedRing A] [CompleteSpace A]
+    (f g : ℕ → A) (hf : Summable (fun n => ‖f n‖))
+    (hg : Summable (fun n => ‖g n‖)) :
+    Summable (fun n => ‖∑ k ∈ Finset.range (n+1), f k*g (n-k)‖) ∧
+    HasSum (fun n => ∑ k ∈ Finset.range (n+1), f k*g (n-k))
+      ((∑' n, f n) * (∑' n, g n)) :=
+  ⟨summable_norm_sum_mul_range_of_summable_norm hf hg,
+    hasSum_sum_range_mul_of_summable_norm hf hg⟩
+
+
+-- ANA1-C-6.3 [partial_candidate / supplement]
+-- Exact termwise integration for Bochner integrals with a summable
+-- numerical majorant. The lecture permits arbitrary uniform convergence
+-- of Riemann integrable terms, so this is a supplemental result only.
+theorem c6_3_bochner_majorant (f : ℕ → ℝ → ℂ) (a b : ℝ)
+    (M : ℕ → ℝ) (hM : Summable M)
+    (hf : ∀ n, IntervalIntegrable (f n) volume a b)
+    (hb : ∀ n x, x ∈ uIcc a b → ‖f n x‖ ≤ M n) :
+    (∫ x in a..b, ∑' n, f n x) = ∑' n, ∫ x in a..b, f n x := by
+  exact?
+
+
+-- ANA1-T-10.4 [partial_candidate / supplement]
+-- Derivative step under the locally summable derivative majorant.
+-- To cover 10.4, derive these bounds from the exact radius and iterate.
+theorem t10_4_derivative_step (a : ℕ → ℂ) (r : ℝ) (hr : 0 < r)
+    (M : ℕ → ℝ) (hM : Summable M)
+    (hbound : ∀ n z, z ∈ Metric.ball (0 : ℂ) r →
+      ‖(n : ℂ)*a n*z^(n-1)‖ ≤ M n)
+    (z : ℂ) (hz : z ∈ Metric.ball (0 : ℂ) r) :
+    HasDerivAt (fun w : ℂ => ∑' n, a n*w^n)
+      (∑' n, (n : ℂ)*a n*z^(n-1)) z := by
+  have hd (n : ℕ) (w : ℂ) : HasDerivAt (fun u : ℂ => a n*u^n)
+      ((n : ℂ)*a n*w^(n-1)) w := by
+    convert (hasDerivAt_pow n w).const_mul (a n) using 1 <;> ring
+  have hs : Summable (fun n : ℕ => a n * (0 : ℂ)^n) := by
+    apply summable_of_ne_finset_zero (s := {0})
+    intro n hn
+    have h : n ≠ 0 := by simpa using hn
+    simp [zero_pow h]
+  exact?
+
+
+-- ANA1-P-14.6 [partial_candidate / supplement]
+-- Nonnegative normalized kernel implies the claimed pointwise contraction.
+-- The actual Fejér kernel positivity and normalization remain to be proved.
+-- This is an auxiliary inequality, not the target with its assumptions changed.
+theorem p14_6_integral_bound (f : ℝ → ℂ) (K : ℝ → ℝ)
+    (a b M : ℝ) (hab : a ≤ b) (hM : 0 ≤ M)
+    (hK : ∀ x ∈ Icc a b, 0 ≤ K x)
+    (hf : ∀ x ∈ Icc a b, ‖f x‖ ≤ M)
+    (hKi : IntervalIntegrable K volume a b)
+    (hfi : IntervalIntegrable (fun x => K x • f x) volume a b) :
+    ‖∫ x in a..b, K x • f x‖ ≤ M * ∫ x in a..b, K x := by
+  apply (intervalIntegral.norm_integral_le_integral_norm (f := fun x => K x • f x) hab).trans
+  rw [← intervalIntegral.integral_const_mul]
+  apply intervalIntegral.integral_mono_on hab hfi.norm (hKi.const_mul M)
+  intro x hx
+  rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (hK x hx)]
+  calc
+    K x * ‖f x‖ ≤ K x*M := mul_le_mul_of_nonneg_left (hf x hx) (hK x hx)
+    _ = M*K x := mul_comm _ _
+
+
+-- ANA1-C-15.6 [partial_candidate / supplement]
+-- Parseval in the L² representation yields the ℓ² membership of the
+-- Fourier coefficient sequence. Norm/linearity for the bundled continuous
+-- periodic space still need the Riemann/interval bridge.
+theorem c15_6_sq_summable {T : ℝ} [Fact (0 < T)]
+    (f : MeasureTheory.Lp ℂ 2 (@AddCircle.haarAddCircle T inferInstance)) :
+    Summable (fun n : ℤ => ‖fourierCoeff f n‖^2) :=
+  (hasSum_sq_fourierCoeff f).summable
+
+-- Axiom audit of every declaration in this development file.
 #print axioms d1_1
 #print axioms p1_2
 #print axioms p1_2_cont
 #print axioms p1_4
 #print axioms t1_5_bounds
 #print axioms p1_7
+#print axioms PartialSums
+#print axioms SeriesConverges
+#print axioms AbsConverges
 #print axioms p2_2_closed
 #print axioms p2_2_finite
 #print axioms p2_2_finite_closed
@@ -672,28 +832,43 @@ theorem t15_3_summable {T : ℝ} [Fact (0 < T)]
 #print axioms t2_4_forward
 #print axioms p2_5
 #print axioms p2_7_linear
+#print axioms BoundedFunctions
+#print axioms BoundedContinuousFunctions
 #print axioms t3_2_bounded
 #print axioms t3_2_continuous
 #print axioms c3_3_bounded
 #print axioms c3_3_complete
+#print axioms EllInf
+#print axioms EllOne
+#print axioms IsCZero
+#print axioms CZero
 #print axioms t3_5_inf
 #print axioms t3_5_one
+#print axioms EllTwo
 #print axioms t3_8_complete
 #print axioms t3_8_norm
+#print axioms Pointwise
+#print axioms Uniformly
 #print axioms d4_1_iff
 #print axioms t4_2
 #print axioms t4_3
+#print axioms LocallyUniformOnCompacts
 #print axioms p4_6
 #print axioms t4_7
+#print axioms EquicontinuousMetric
 #print axioms t4_10_finite_net
+#print axioms ComplexIntervalIntegral
 #print axioms p5_3_bochner_bound
 #print axioms t5_4_deriv
+#print axioms FunctionPartialSums
 #print axioms t6_2
 #print axioms t6_2_tail
 #print axioms p6_4
+#print axioms PowerSum
+#print axioms PowerRadius
 #print axioms p7_4_inside
 #print axioms p7_7_comparison
-#print axioms t8_1_antidiag
+#print axioms CauchyProduct
 #print axioms d9_1_series
 #print axioms t9_2
 #print axioms c9_3
@@ -702,7 +877,11 @@ theorem t15_3_summable {T : ℝ} [Fact (0 < T)]
 #print axioms p9_5_real
 #print axioms p9_6_norm
 #print axioms p9_6_period
+#print axioms CoshExp
+#print axioms SinhExp
 #print axioms p9_8_identity
+#print axioms ComplexDifferentiable
+#print axioms HolomorphicOn
 #print axioms p10_2_real
 #print axioms p10_3
 #print axioms p10_3_chain
@@ -715,12 +894,34 @@ theorem t15_3_summable {T : ℝ} [Fact (0 < T)]
 #print axioms t11_4
 #print axioms t11_5_series
 #print axioms p11_8
+#print axioms FourierCoeffInterval
+#print axioms FourierSumInterval
 #print axioms p12_2_circle
+#print axioms MeanSquare
+#print axioms IntegralInner
+#print axioms PeriodicConvolution
+#print axioms DirichletKernel
 #print axioms p13_2_zero
+#print axioms FejerAverage
+#print axioms FejerKernel
 #print axioms c14_4_circle_dense
 #print axioms t15_1_parseval
 #print axioms t15_1_sum
 #print axioms p15_2_interval_parseval
 #print axioms t15_3_summable
+#print axioms t8_1_full
+#print axioms c8_2_product
+#print axioms c8_2_coeff
+#print axioms t7_5_limit
+#print axioms p9_5_series
+#print axioms p9_8_imaginary
+#print axioms p9_8_real_derivative
+#print axioms c14_7_real
+#print axioms t13_3_fourier_transform
+#print axioms p6_8_banach_ring
+#print axioms c6_3_bochner_majorant
+#print axioms t10_4_derivative_step
+#print axioms p14_6_integral_bound
+#print axioms c15_6_sq_summable
 end
 end Tokuron.ANA1
