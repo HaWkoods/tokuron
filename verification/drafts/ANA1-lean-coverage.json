@@ -5,11 +5,11 @@
   "ledger_blob": "b99fdfa03d5fa1622778bce0e6a91ff914056049",
   "pdf_blob": "6094d4758c764f432dc96075d20eebe3ba3db0c6",
   "lean_path": "verification/ANA1.lean",
-  "lean_blob": "93c1aebe2e1ff0a1ffdc144b7fdc1f41009cba32",
-  "lean_commit": "46a60df458dd1c1466f8a6d82ce602412c4621de",
+  "lean_blob": "7db9d52b5c0bb299eb90b981735c8dc423a296c7",
+  "lean_commit": "e586973cfbd02506a734f36c4f7f2755d7d2e311",
   "counts": {
-    "full_candidate": 66,
-    "partial_candidate": 23
+    "full_candidate": 68,
+    "partial_candidate": 21
   },
   "targets": [
     {
@@ -741,11 +741,14 @@
     {
       "id": "ANA1-P-12.2",
       "title": "周期積分と指数関数の直交性",
-      "status": "partial_candidate",
+      "status": "full_candidate",
       "declarations": [
         "p12_2_circle",
         "fourier_monomial_D",
-        "fourier_coeff_bridge"
+        "fourier_coeff_bridge",
+        "p12_2_periodic_D",
+        "fourier_coeff_monomial_D",
+        "p12_2_orthogonal_D"
       ],
       "execution": "not_run"
     },
@@ -768,7 +771,10 @@
       "status": "partial_candidate",
       "declarations": [
         "p12_4_bessel",
-        "p12_4_finite_orthogonality"
+        "p12_4_finite_orthogonality",
+        "p12_4_energy_D",
+        "fourier_square_summable_D",
+        "fourier_coeff_poly_D"
       ],
       "execution": "not_run"
     },
@@ -817,9 +823,15 @@
     {
       "id": "ANA1-T-13.3",
       "title": "Riemann--Lebesgueの補題",
-      "status": "partial_candidate",
+      "status": "full_candidate",
       "declarations": [
-        "t13_3_fourier_transform"
+        "t13_3_fourier_transform",
+        "OscIntegralD",
+        "oscillatory_integrand_D",
+        "oscIntegralD_eq_fourier",
+        "t13_3_darboux_cocompact",
+        "t13_3_darboux",
+        "t13_3_fourierCoeffD"
       ],
       "execution": "not_run"
     },
@@ -918,7 +930,10 @@
         "t15_1_sum",
         "symmetric_integer_intervals_tendsto",
         "t15_1_symmetric_circle",
-        "parseval_D_integral"
+        "parseval_D_integral",
+        "MeanSquareEnergyD",
+        "t15_1_energy_convergence_D",
+        "t15_1_root_convergence_D"
       ],
       "execution": "not_run"
     },
@@ -929,7 +944,8 @@
       "declarations": [
         "p15_2_interval_parseval",
         "cdintegrable_memLp",
-        "parseval_D_integral"
+        "parseval_D_integral",
+        "t15_1_root_convergence_D"
       ],
       "execution": "not_run"
     },
@@ -949,12 +965,15 @@
       "declarations": [
         "c15_6_sq_summable",
         "c15_6_circle_repr",
-        "parseval_D_integral"
+        "parseval_D_integral",
+        "fourier_coeff_add_D",
+        "fourier_coeff_const_mul_D",
+        "fourier_square_summable_D"
       ],
       "execution": "not_run"
     }
   ],
-  "theorem_audits": 221,
+  "theorem_audits": 244,
   "notes": [
     "full_candidate は全主張に対応する候補であり、型検査・意味照合未完。exact? は実行前の探索戦術。",
     "partial_candidate の補助結果は対象の完成に数えない。Riemann・Bochner積分の同一性は未証明。",
@@ -972,9 +991,10 @@
     "分割点有限集合の順序埋込から共通細分を作り、各細分区間が元の区間に含まれること、上和・下和の単調性、上下和差による可積分判定を追加。実行未確認。",
     "上下和差判定と共通細分によって、実可積分関数の加法、複素可積分関数の加法と絶対値の可積分性を直接記述。積分値の加法性と複素積分の評価は先行の片方向橋渡しを経由。実・複素級数の項別積分を順序付き部分和の極限として追加。P-5.3/C-6.3を全主張候補へ更新（型検査・意味照合未完）。",
     "Mathlib main の integral_finsetSum, intervalIntegral.integral_ofReal, integral_mul_const, norm_integral_le_integral_norm の宣言を照合し、橋渡しの一部を修正。型検査は未実施。",
-    "Darboux可積分性の重み付き振幅評価・積・負号・共役・連続関数を追加し、有界Riemann可積分関数のMemLpへの包含、Riemann Fourier係数とMathlibのfourierCoeffOnとの一致、Riemann積分でのParseval等式を記述。対称部分和の平均二乗誤差の収束は未完。全て未実行の候補。"
+    "Darboux可積分性の重み付き振幅評価・積・負号・共役・連続関数を追加し、有界Riemann可積分関数のMemLpへの包含、Riemann Fourier係数とMathlibのfourierCoeffOnとの一致、Riemann積分でのParseval等式を記述。対称部分和の平均二乗誤差の収束は未完。全て未実行の候補。",
+    "Riemann–Lebesgue補題を零延長・周波数変換からRiemann積分の主張として記述。周期積分の不変性（各区間可積分の慣例）・直交性を追加。Fourier係数の有限線形性、三角多項式の係数、Parsevalに基づく誤差エネルギー等式と平方根収束を追加。D-12.3の積分内積との厳密な同一性、最小性・一意性等は未完のため12.4/15.1を部分候補に維持。型検査未実施。"
   ],
-  "declaration_audits": 274,
+  "declaration_audits": 300,
   "auxiliary_developments": [
     {
       "name": "Darboux_to_interval_integral",
@@ -1056,6 +1076,38 @@
         "fourier_coeff_bridge",
         "dintegrable_norm_sq",
         "parseval_D_integral"
+      ]
+    },
+    {
+      "name": "Riemann_Lebesgue_and_Fourier_energy",
+      "status": "unexecuted_candidate",
+      "declarations": [
+        "OscIntegralD",
+        "oscillatory_integrand_D",
+        "oscIntegralD_eq_fourier",
+        "t13_3_darboux_cocompact",
+        "t13_3_darboux",
+        "t13_3_fourierCoeffD",
+        "p12_2_periodic_D",
+        "fourier_monomial_circle",
+        "fourier_coeff_circle_bridge",
+        "fourier_coeff_monomial_D",
+        "p12_2_orthogonal_D",
+        "cdintegrable_const",
+        "cdintegrable_neg",
+        "cdintegrable_sub",
+        "fourier_coeff_add_D",
+        "fourier_coeff_const_mul_D",
+        "fourier_coeff_sub_D",
+        "FourierPolyD",
+        "fourier_poly_continuous",
+        "fourier_poly_integrable",
+        "fourier_coeff_poly_D",
+        "MeanSquareEnergyD",
+        "fourier_square_summable_D",
+        "p12_4_energy_D",
+        "t15_1_energy_convergence_D",
+        "t15_1_root_convergence_D"
       ]
     }
   ]
