@@ -15,7 +15,7 @@ chart gluing obligations. No assertion of complete manuscript coverage.
 
 namespace Tokuron.CUR
 open Set Filter Topology
-open scoped BigOperators Topology ENNReal ContDiff
+open scoped BigOperators Topology ENNReal ContDiff NNReal
 noncomputable section
 set_option maxHeartbeats 2000000
 
@@ -3092,8 +3092,7 @@ theorem taylor_two_scalar (f : ℝ → ℝ) (s : ℝ) (hf : ContDiff ℝ 2 f) :
       f s+(x-s)*deriv f s+((x-s)^2/2)*deriv (deriv f) s := by
     rw [taylorWithinEval_succ f 1,taylorWithinEval_succ f 0,taylor_within_zero_eval]
     simp only [iteratedDerivWithin_univ,iteratedDeriv_succ,iteratedDeriv_one,smul_eq_mul]
-    norm_num [Nat.factorial]
-    <;> ring
+    norm_num [Nat.factorial] <;> ring <;> simp
   simpa only [he] using h
 
 -- CUR-P-11.12: derive the actual scalar normal Taylor expansion from
@@ -3202,7 +3201,8 @@ def similarityLinear (Q : Matrix (Fin 3) (Fin 3) ℝ) (a : ℝ) : V3 →L[ℝ] V
       map_add' := by intro u v; simp [Matrix.mulVec_add,smul_add]
       map_smul' := by
         intro c v
-        rw [Matrix.mulVec_smul,smul_smul,smul_smul,mul_comm a c] }
+        rw [Matrix.mulVec_smul,smul_smul,smul_smul,mul_comm a c]
+        rfl }
 
 theorem similarity_derivative (Q : Matrix (Fin 3) (Fin 3) ℝ) (a : ℝ)
     (b : V3) (γ : ℝ → V3) (t : ℝ) (hγ : DifferentiableAt ℝ γ t) :
@@ -3313,7 +3313,7 @@ theorem linear_glue_intervals (A : ℝ → E →L[ℝ] E) {a c b : ℝ}
     · exact if_neg h
   refine ⟨w,hwy,hwz,?_⟩
   intro t ht
-  rcases lt_trichotomy t c with hlt | rfl | hgt
+  rcases lt_trichotomy t c with hlt | heq | hgt
   · have htc : t ∈ Icc a c := ⟨ht.1,hlt.le⟩
     have hd := (hy t htc).congr_of_mem hwy htc
     rw [← hwy htc] at hd
@@ -3321,7 +3321,8 @@ theorem linear_glue_intervals (A : ℝ → E →L[ℝ] E) {a c b : ℝ}
     filter_upwards [self_mem_nhdsWithin,mem_nhdsWithin_of_mem_nhds
       (Iio_mem_nhds hlt)] with s hs hsc
     exact ⟨hs.1,hsc.le⟩
-  · have htc₁ : c ∈ Icc a c := ⟨hac,le_rfl⟩
+  · subst t
+    have htc₁ : c ∈ Icc a c := ⟨hac,le_rfl⟩
     have htc₂ : c ∈ Icc c b := ⟨le_rfl,hcb⟩
     have hd₁ := (hy c htc₁).congr_of_mem hwy htc₁
     have hd₂ := (hz c htc₂).congr_of_mem hwz htc₂
@@ -3441,8 +3442,178 @@ theorem local_smooth_system_exists {n : ℕ} (f : V n → V n) (y₀ : V n)
     ∃ y : ℝ → V n, y 0=y₀ ∧ ∃ ε>0,
       ∀ t ∈ Ioo (-ε) ε, HasDerivAt y (f (y t)) t := by
   obtain ⟨y,hy,ε,hε,h⟩ :=
-    exists_forall_mem_closedBall_exists_eq_forall_mem_Ioo_hasDerivAt₀ hf (0:ℝ)
+    hf.exists_forall_mem_closedBall_exists_eq_forall_mem_Ioo_hasDerivAt₀ (0:ℝ)
   exact ⟨y,hy,ε,hε,by simpa using h⟩
+
+
+/-! Coherent gluing of compact linear solutions to an arbitrary real
+interval, including its possible finite endpoints. -/
+
+section LinearODEGlobal
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+
+theorem linearSolutionOn_mono (A : ℝ → E →L[ℝ] E) {I J : Set ℝ}
+    (y : ℝ → E) (h : LinearSolutionOn A I y) (hJI : J⊆I) :
+    LinearSolutionOn A J y :=
+  fun t ht => (h t (hJI ht)).mono hJI
+
+theorem linear_compact_unique (A : ℝ → E →L[ℝ] E) (a b t₀ : ℝ)
+    (ht₀ : t₀ ∈ Icc a b) (hA : ContinuousOn A (Icc a b))
+    (y z : ℝ → E) (hy : LinearSolutionOn A (Icc a b) y)
+    (hz : LinearSolutionOn A (Icc a b) z) (h₀ : y t₀=z t₀) :
+    EqOn y z (Icc a b) := by
+  obtain ⟨p,hp,hmax⟩ := isCompact_Icc.exists_isMaxOn
+    (show (Icc a b).Nonempty from ⟨t₀,ht₀⟩) hA.norm
+  let K := ‖A p‖₊
+  have hLip : ∀ t ∈ Icc a b, LipschitzOnWith K (A t) univ := by
+    intro t ht
+    exact ((ContinuousLinearMap.opNorm_le_iff_lipschitzWith).mp
+      (hmax ht)).lipschitzOnWith
+  have hyc : ContinuousOn y (Icc a b) := HasDerivWithinAt.continuousOn hy
+  have hzc : ContinuousOn z (Icc a b) := HasDerivWithinAt.continuousOn hz
+  have hright : Icc t₀ b⊆Icc a b := fun t ht => ⟨ht₀.1.trans ht.1,ht.2⟩
+  have hleft : Icc a t₀⊆Icc a b := fun t ht => ⟨ht.1,ht.2.trans ht₀.2⟩
+  have hr (f : ℝ → E) (hf : LinearSolutionOn A (Icc a b) f) :
+      ∀ t ∈ Ico t₀ b, HasDerivWithinAt f (A t (f t)) (Ici t) t := by
+    intro t ht
+    have htI : t ∈ Icc a b := ⟨ht₀.1.trans ht.1,ht.2.le⟩
+    apply (hf t htI).mono_of_mem_nhdsWithin
+    filter_upwards [self_mem_nhdsWithin,mem_nhdsWithin_of_mem_nhds
+      (Iio_mem_nhds ht.2)] with s hs hsb
+    exact ⟨htI.1.trans hs,hsb.le⟩
+  have hl (f : ℝ → E) (hf : LinearSolutionOn A (Icc a b) f) :
+      ∀ t ∈ Ioc a t₀, HasDerivWithinAt f (A t (f t)) (Iic t) t := by
+    intro t ht
+    have htI : t ∈ Icc a b := ⟨ht.1.le,ht.2.trans ht₀.2⟩
+    apply (hf t htI).mono_of_mem_nhdsWithin
+    filter_upwards [self_mem_nhdsWithin,mem_nhdsWithin_of_mem_nhds
+      (Ioi_mem_nhds ht.1)] with s hs hsa
+    exact ⟨hsa.le,hs.trans htI.2⟩
+  have heR : EqOn y z (Icc t₀ b) := by
+    apply ODE_solution_unique_of_mem_Icc_right
+      (v := fun t x => A t x) (s := fun _ => univ) (K := K)
+      (fun t ht => hLip t (hright ⟨ht.1,ht.2.le⟩))
+      (hyc.mono hright) (hr y hy) (fun _ _ => trivial)
+      (hzc.mono hright) (hr z hz) (fun _ _ => trivial) h₀
+  have heL : EqOn y z (Icc a t₀) := by
+    apply ODE_solution_unique_of_mem_Icc_left
+      (v := fun t x => A t x) (s := fun _ => univ) (K := K)
+      (fun t ht => hLip t (hleft ⟨ht.1.le,ht.2⟩))
+      (hyc.mono hleft) (hl y hy) (fun _ _ => trivial)
+      (hzc.mono hleft) (hl z hz) (fun _ _ => trivial) h₀
+  intro t ht
+  by_cases h : t≤t₀
+  · exact heL ⟨ht.1,h⟩
+  · exact heR ⟨le_of_lt (lt_of_not_ge h),ht.2⟩
+
+-- Every point of an interval has a compact subinterval containing that
+-- point and the initial point, and forming a relative neighborhood.
+theorem interval_compact_nhds (I : Set ℝ)
+    (hI : ∀ a ∈ I, ∀ b ∈ I, Icc a b ⊆ I)
+    (s t : ℝ) (hs : s∈I) (ht : t∈I) :
+    ∃ a b : ℝ, a∈I ∧ b∈I ∧ s∈Icc a b ∧ t∈Icc a b ∧
+      Icc a b ⊆ I ∧ Icc a b ∈ 𝓝[I] t := by
+  have ha : ∃ a∈I, a≤s ∧ a≤t ∧ Ici a ∈ 𝓝[I] t := by
+    by_cases h : ∃ a∈I, a<t
+    · obtain ⟨u,hu,hut⟩ := h
+      let a := min u s
+      have haI : a∈I := by
+        rcases min_choice u s with h|h
+        · rw [show a=u from h]; exact hu
+        · rw [show a=s from h]; exact hs
+      have hat : a<t := lt_of_le_of_lt (min_le_left _ _) hut
+      exact ⟨a,haI,min_le_right _ _,hat.le,
+        mem_nhdsWithin_of_mem_nhds (Ici_mem_nhds hat)⟩
+    · have hle : ∀ x∈I, t≤x := by
+        intro x hx
+        exact le_of_not_gt (fun hxt => h ⟨x,hx,hxt⟩)
+      exact ⟨t,ht,hle s hs,le_rfl,
+        mem_of_superset self_mem_nhdsWithin (fun x hx => hle x hx)⟩
+  have hb : ∃ b∈I, s≤b ∧ t≤b ∧ Iic b ∈ 𝓝[I] t := by
+    by_cases h : ∃ b∈I, t<b
+    · obtain ⟨u,hu,htu⟩ := h
+      let b := max u s
+      have hbI : b∈I := by
+        rcases max_choice u s with h|h
+        · rw [show b=u from h]; exact hu
+        · rw [show b=s from h]; exact hs
+      have htb : t<b := lt_of_lt_of_le htu (le_max_left _ _)
+      exact ⟨b,hbI,le_max_right _ _,htb.le,
+        mem_nhdsWithin_of_mem_nhds (Iic_mem_nhds htb)⟩
+    · have hle : ∀ x∈I, x≤t := by
+        intro x hx
+        exact le_of_not_gt (fun htx => h ⟨x,hx,htx⟩)
+      exact ⟨t,ht,hle s hs,le_rfl,
+        mem_of_superset self_mem_nhdsWithin (fun x hx => hle x hx)⟩
+  obtain ⟨a,ha,has,hat,hna⟩ := ha
+  obtain ⟨b,hb,hsb,htb,hnb⟩ := hb
+  exact ⟨a,b,ha,hb,⟨has,hsb⟩,⟨hat,htb⟩,hI a ha b hb,inter_mem hna hnb⟩
+
+-- The pointwise chosen compact solutions agree on every compact
+-- subinterval containing the initial point. This is the global
+-- solution, not merely the assertion of local existence.
+theorem p5_2_interval_linear_exists_unique (A : ℝ → E →L[ℝ] E)
+    (I : Set ℝ) (hI : ∀ a ∈ I, ∀ b ∈ I, Icc a b ⊆ I)
+    (s : ℝ) (hs : s∈I) (x₀ : E) (hA : ContinuousOn A I) :
+    ∃ y : ℝ → E, y s=x₀ ∧ LinearSolutionOn A I y ∧
+      ∀ z : ℝ → E, z s=x₀ → LinearSolutionOn A I z → EqOn z y I := by
+  classical
+  have hsub (t : I) : Icc (min s (t:ℝ)) (max s (t:ℝ)) ⊆ I := by
+    rcases min_choice s (t:ℝ) with hl|hl <;>
+      rcases max_choice s (t:ℝ) with hr|hr <;>
+      rw [hl,hr] <;> apply hI <;> assumption
+  have hsol (t : I) : ∃ y : ℝ → E, y s=x₀ ∧
+      LinearSolutionOn A (Icc (min s (t:ℝ)) (max s (t:ℝ))) y :=
+    p5_2_compact_linear_exists A _ _ s ⟨min_le_left _ _,le_max_left _ _⟩ x₀
+      (hA.mono (hsub t))
+  choose u hu₀ hu using hsol
+  let y : ℝ → E := fun t => if ht : t∈I then u ⟨t,ht⟩ t else 0
+  have hys : y s=x₀ := by
+    simp only [y,dif_pos hs,hu₀]
+  have hcohere (a b : ℝ) (hJ : Icc a b ⊆ I) (hsJ : s∈Icc a b)
+      (w : ℝ → E) (hw₀ : w s=x₀) (hw : LinearSolutionOn A (Icc a b) w) :
+      EqOn y w (Icc a b) := by
+    intro t ht
+    have htI := hJ ht
+    have hJt : Icc (min s t) (max s t) ⊆ Icc a b := by
+      intro x hx
+      exact ⟨(le_min hsJ.1 ht.1).trans hx.1,hx.2.trans (max_le hsJ.2 ht.2)⟩
+    have he := linear_compact_unique A (min s t) (max s t) s
+      ⟨min_le_left _ _,le_max_left _ _⟩ (hA.mono (hsub ⟨t,htI⟩))
+      (u ⟨t,htI⟩) w (hu ⟨t,htI⟩)
+      (linearSolutionOn_mono A w hw hJt) ((hu₀ ⟨t,htI⟩).trans hw₀.symm)
+    simp only [y,dif_pos htI]
+    exact he ⟨min_le_right _ _,le_max_right _ _⟩
+  refine ⟨y,hys,?_,?_⟩
+  · intro t ht
+    obtain ⟨a,b,ha,hb,hsJ,htJ,hJ,hn⟩ := interval_compact_nhds I hI s t hs ht
+    obtain ⟨w,hw₀,hw⟩ := p5_2_compact_linear_exists A a b s hsJ x₀ (hA.mono hJ)
+    have he := hcohere a b hJ hsJ w hw₀ hw
+    have hd := (hw t htJ).congr_of_mem he htJ
+    rw [← he htJ] at hd
+    exact hd.mono_of_mem_nhdsWithin hn
+  · intro z hz₀ hz t ht
+    let a := min s t
+    let b := max s t
+    have hJ : Icc a b ⊆ I := hsub ⟨t,ht⟩
+    have hJ₀ : s∈Icc a b := ⟨min_le_left _ _,le_max_left _ _⟩
+    have he := hcohere a b hJ hJ₀ z hz₀ (linearSolutionOn_mono A z hz hJ)
+    exact (he ⟨min_le_right _ _,le_max_right _ _⟩).symm
+
+-- CUR-P-5.2: the whole interval matrix system, with uniqueness as EqOn
+-- (values outside the interval are intentionally not constrained).
+theorem p5_2_matrix_interval (A : ℝ → Mat3) (I : Set ℝ)
+    (hI : ∀ a ∈ I, ∀ b ∈ I, Icc a b ⊆ I)
+    (s : ℝ) (hs : s∈I) (Y₀ : Mat3) (hA : ContinuousOn A I) :
+    ∃ Y : ℝ → Mat3, Y s=Y₀ ∧
+      (∀ t ∈ I, HasDerivWithinAt Y (matProd (Y t) (A t)) I t) ∧
+      ∀ Z : ℝ → Mat3, Z s=Y₀ →
+        (∀ t ∈ I, HasDerivWithinAt Z (matProd (Z t) (A t)) I t) →
+        EqOn Z Y I := by
+  exact p5_2_interval_linear_exists_unique (rightMatrixOperator ∘ A) I hI s hs Y₀
+    (rightMatrixOperator_continuous.comp_continuousOn hA)
+
+end LinearODEGlobal
 
 end
 end Tokuron.CUR
@@ -3736,4 +3907,9 @@ namespace Tokuron.CUR
 #print axioms rightMatrixOperator_continuous
 #print axioms p5_2_matrix_compact_exists
 #print axioms local_smooth_system_exists
+#print axioms linearSolutionOn_mono
+#print axioms linear_compact_unique
+#print axioms interval_compact_nhds
+#print axioms p5_2_interval_linear_exists_unique
+#print axioms p5_2_matrix_interval
 end Tokuron.CUR

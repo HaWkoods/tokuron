@@ -70,7 +70,7 @@
   "partial_candidate_count": 100,
   "unformalized_count": 5,
   "complete_verified_count": 0,
-  "execution": "Diagnostic 013: eight errors, repairs and compact linear ODE development pending diagnostic 014.",
+  "execution": "Diagnostic 014: length formula and cubic Taylor pass; 18 elaboration errors in new parts, repairs and whole interval ODE pending.",
   "audit_declarations": [
     "V",
     "V2",
@@ -359,7 +359,12 @@
     "rightMatrixOperator",
     "rightMatrixOperator_continuous",
     "p5_2_matrix_compact_exists",
-    "local_smooth_system_exists"
+    "local_smooth_system_exists",
+    "linearSolutionOn_mono",
+    "linear_compact_unique",
+    "interval_compact_nhds",
+    "p5_2_interval_linear_exists_unique",
+    "p5_2_matrix_interval"
   ],
   "targets": [
     {
@@ -907,7 +912,12 @@
         "p5_2_compact_linear_exists",
         "p5_2_open_linear_unique",
         "rightMatrixOperator",
-        "p5_2_matrix_compact_exists"
+        "p5_2_matrix_compact_exists",
+        "linearSolutionOn_mono",
+        "linear_compact_unique",
+        "interval_compact_nhds",
+        "p5_2_interval_linear_exists_unique",
+        "p5_2_matrix_interval"
       ],
       "statement_tex": "連続な行列関数 $A$ と初期行列 $Y_0$ に対し $Y'=YA,\\ Y(s_0)=Y_0$ は区間全体で一意に解をもつ．",
       "source": {
@@ -2180,7 +2190,8 @@
     "Euclidean L² norm equivalence, chord bound, polygonal upper bound and local chord approximation error candidates added. Uniform-partition lower bound and interval-local extension remain unproved; no claim of length formula completion.",
     "Added uniform-partition lower estimate and both-direction length formula for globally C¹ curves. These proofs are not yet compiled; the interval-local formulation still needs completion.",
     "Taylor expansions for actual globally C^3 curves and normal sections, similarity jets via determinant and orthogonality, and equality of coordinate geodesic residuals derived from metric germs. Local Taylor wrapper, full geometric Frenet/second form bridges, similarity higher derivatives and geometric geodesic equivalence remain. New code unexecuted.",
-    "Linear system existence on compact intervals derived from a uniform-in-initial-value Picard bound, bisection, and gluing actual one-sided derivatives; uniqueness on compact subinterval interior. Unbounded/open interval exhaustion and full smooth Frenet reconstruction remain. New code not compiled yet."
+    "Linear system existence on compact intervals derived from a uniform-in-initial-value Picard bound, bisection, and gluing actual one-sided derivatives; uniqueness on compact subinterval interior. Unbounded/open interval exhaustion and full smooth Frenet reconstruction remain. New code not compiled yet.",
+    "Whole-interval linear operator and Mat3 equation candidates use coherent compact solutions and relative-neighborhood gluing, including endpoint derivatives. Need verify compilation and equivalence of source smoothness/interval conventions. Smooth Frenet reconstruction is next."
   ],
   "diagnostic_runs": [
     {
@@ -2379,6 +2390,18 @@
       "error_count": 8,
       "audit_count": 278,
       "remarks": "Partition endpoint rewrite, Taylor numeral rewrite, product derivative and orthogonal matrix simplification issues corrected. Linear compact interval candidate added after diagnostic."
+    },
+    {
+      "source_commit": "ba4fee5fc206f41d3628f84540d1aae5f5893003",
+      "diagnostic_commit": "bdebe34fdab534fb4916134aebb43215c32eb402",
+      "run_id": 47943969276,
+      "job_id": 147064449052,
+      "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "lean": "4.36.0",
+      "outcome": "compile_failed",
+      "error_count": 18,
+      "audit_count": 288,
+      "remarks": "Polygonal length formula and cubic Frenet Taylor now audit clean. Remaining scalar Taylor trivial disjunction, semilinear ring hom, NNReal scope, substitution and ODE namespace issues repaired. Whole-interval ODE gluing added after diagnostic."
     }
   ]
 }
