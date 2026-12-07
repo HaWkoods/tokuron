@@ -70,7 +70,7 @@
   "partial_candidate_count": 105,
   "unformalized_count": 0,
   "complete_verified_count": 0,
-  "execution": "Diagnostic 016: global linear ODE passes audits; Frenet reconstruction errors repaired, congruence and sign estimates pending.",
+  "execution": "Diagnostic 017: Frenet/shape elaboration errors repaired; all 105 targets have partial candidate mappings, full coverage not established. First variation candidates pending diagnostic.",
   "audit_declarations": [
     "V",
     "V2",
@@ -405,7 +405,8 @@
     "graphArea_firstVariation_gradient",
     "interval_dot_integrationByParts",
     "velocityLengthVariation",
-    "length_firstVariation_velocity"
+    "length_firstVariation_velocity",
+    "asMatrix3"
   ],
   "targets": [
     {
@@ -2500,6 +2501,18 @@
       "error_count": 13,
       "audit_count": 309,
       "remarks": "Global interval linear ODE now has clean axiom audits. New Frenet errors concern Matrix versus finite function normed space, explicit determinant/transpose, cast and component arithmetic. Fixed in current candidate; congruence and shape sign work also pending."
+    },
+    {
+      "source_commit": "e4622ff997de94fd2bde389e88f011372b8fcc21",
+      "diagnostic_commit": "e9d8ca55c6c239e0f8a703be1a086efbf97dd32c",
+      "run_id": 47946145423,
+      "job_id": 147071997777,
+      "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "lean": "4.36.0",
+      "outcome": "compile_failed",
+      "error_count": 14,
+      "audit_count": 322,
+      "remarks": "Remaining Frenet matrix elaboration, arithmetic, cross smoothness and quadratic notation repaired. First variation candidates newly added and not yet audited."
     }
   ]
 }

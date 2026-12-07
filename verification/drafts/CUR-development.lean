@@ -3622,6 +3622,8 @@ not additional assumptions on the chosen solution. -/
 
 def frenetCoefficients (k τ : ℝ) : Mat3 := fun i j => frenetMatrix k τ i j
 
+def asMatrix3 (F : Mat3) : Matrix (Fin 3) (Fin 3) ℝ := Matrix.of F
+
 def transpose3 (F : Mat3) : Mat3 := fun i j => F j i
 
 def frameColumn (F : Mat3) (j : Fin 3) : V3 := fun i => F i j
@@ -3695,9 +3697,9 @@ theorem frenet_rowGram_constant (F : ℝ → Mat3) (κ τ : ℝ → ℝ)
 theorem rowGram_to_columnGram (F : Mat3)
     (hF : matProd F (transpose3 F)=identity3) :
     matProd (transpose3 F) F=identity3 := by
-  change (F : Matrix (Fin 3) (Fin 3) ℝ) * Matrix.transpose (F : Matrix (Fin 3) (Fin 3) ℝ)=1 at hF
-  change Matrix.transpose (F : Matrix (Fin 3) (Fin 3) ℝ) * (F : Matrix (Fin 3) (Fin 3) ℝ)=1
-  exact Matrix.mul_eq_one_comm.mp hF
+  change asMatrix3 F * (asMatrix3 F).transpose=1 at hF
+  change (asMatrix3 F).transpose * asMatrix3 F=1
+  exact mul_eq_one_comm.mp hF
 
 theorem frameColumn_orthonormal (F : Mat3)
     (hF : matProd (transpose3 F) F=identity3) (i j : Fin 3) :
@@ -3735,14 +3737,17 @@ theorem connected_sign_constant {E : Type*} [TopologicalSpace E]
 theorem frenet_det_one (F : ℝ → Mat3) (I : Set ℝ) (hI : IsPreconnected I)
     (hf : ContinuousOn F I) (s : ℝ) (hs : s∈I) (h₀ : F s=identity3)
     (hrow : ∀ t∈I, matProd (F t) (transpose3 (F t))=identity3) :
-    ∀ t∈I, Matrix.det (F t : Matrix (Fin 3) (Fin 3) ℝ)=1 := by
-  let f := fun t => Matrix.det (F t : Matrix (Fin 3) (Fin 3) ℝ)
-  have hfc : ContinuousOn f I := by unfold f; simp_rw [Matrix.det_fin_three]; fun_prop
-  have hs' : f s=1 := by simp [f,h₀,identity3]
+    ∀ t∈I, Matrix.det (asMatrix3 (F t))=1 := by
+  let f := fun t => Matrix.det (asMatrix3 (F t))
+  have hfc : ContinuousOn f I := by unfold f; simp_rw [Matrix.det_fin_three,asMatrix3,Matrix.of_apply]; fun_prop
+  have hs' : f s=1 := by
+    change (asMatrix3 (F s)).det=1
+    rw [h₀]
+    exact Matrix.det_one
   apply connected_sign_constant I hI f hfc _ s hs hs'
   intro t ht
   have h := hrow t ht
-  change (F t : Matrix (Fin 3) (Fin 3) ℝ) * Matrix.transpose (F t : Matrix (Fin 3) (Fin 3) ℝ)=1 at h
+  change asMatrix3 (F t) * (asMatrix3 (F t)).transpose=1 at h
   have hh := congrArg Matrix.det h
   rw [Matrix.det_mul,Matrix.det_transpose,Matrix.det_one] at hh
   change f t*f t=1 at hh
@@ -3753,7 +3758,7 @@ theorem frenet_det_one (F : ℝ → Mat3) (I : Set ℝ) (hI : IsPreconnected I)
 
 theorem oriented_columns_cross (F : Mat3)
     (hF : matProd (transpose3 F) F=identity3)
-    (hdet : Matrix.det (F : Matrix (Fin 3) (Fin 3) ℝ)=1) :
+    (hdet : Matrix.det (asMatrix3 F)=1) :
     cross (frameColumn F 0) (frameColumn F 1)=frameColumn F 2 := by
   let T := frameColumn F 0
   let N := frameColumn F 1
@@ -3763,7 +3768,7 @@ theorem oriented_columns_cross (F : Mat3)
   have hB : sqnorm B=1 := by simpa [B,sqnorm,identity3] using frameColumn_orthonormal F hF 2 2
   have hTN : dot T N=0 := by simpa [T,N,identity3,Matrix.one_apply] using frameColumn_orthonormal F hF 0 1
   have hc : sqnorm (cross T N)=1 := by rw [lagrange_identity,hT,hN,hTN]; norm_num
-  have he : columns3 T N B=(F : Matrix (Fin 3) (Fin 3) ℝ) := by
+  have he : columns3 T N B=asMatrix3 F := by
     ext i j
     fin_cases j <;> rfl
   have hd : dot (cross T N) B=1 := by
@@ -3933,7 +3938,7 @@ theorem curveFrame_actual_ode (α : ℝ → V3) (I : Set ℝ)
     (hunit : ∀ t∈I, sqnorm (deriv α t)=1)
     (hpos : ∀ t∈I, 0<curveKappa α t) :
     (∀ t∈I, matProd (transpose3 (curveFrame α t)) (curveFrame α t)=identity3) ∧
-    (∀ t∈I, Matrix.det (curveFrame α t : Matrix (Fin 3) (Fin 3) ℝ)=1) ∧
+    (∀ t∈I, Matrix.det (asMatrix3 (curveFrame α t))=1) ∧
     (∀ t∈I, HasDerivAt (curveFrame α)
       (matProd (curveFrame α t) (frenetCoefficients (curveKappa α t) (curveTau α t))) t) := by
   let T := deriv α
@@ -3947,7 +3952,8 @@ theorem curveFrame_actual_ode (α : ℝ → V3) (I : Set ℝ)
     apply h.congr_deriv
     change deriv (deriv α) t = curveKappa α t • curveNormal α t
     unfold curveNormal principalNormal curveKappa
-    rw [smul_smul,mul_inv_cancel₀ (hpos t ht).ne',one_smul]
+    have hk : enorm (deriv (deriv α) t) ≠ 0 := (hpos t ht).ne'
+    rw [smul_smul,mul_inv_cancel₀ hk,one_smul]
   have hNunit : ∀ t∈I, sqnorm (N t)=1 := by
     intro t ht
     have ha : deriv (deriv α) t≠0 := by
@@ -3964,7 +3970,7 @@ theorem curveFrame_actual_ode (α : ℝ → V3) (I : Set ℝ)
       ((hasDerivAt_const t (1:ℝ)).congr_of_eventuallyEq he)
     rw [dot_smul_left,dot_comm (N t) (T t)] at hd
     have hh : 2*curveKappa α t*dot (T t) (N t)=0 := by linarith
-    exact (mul_eq_zero.mp hh).resolve_left (by positivity)
+    exact (mul_eq_zero.mp hh).resolve_left (mul_ne_zero (by norm_num) (hpos t ht).ne')
   have hBunit : ∀ t∈I, sqnorm (B t)=1 := by
     intro t ht
     change sqnorm (cross (T t) (N t))=1
@@ -4003,7 +4009,7 @@ theorem curveFrame_actual_ode (α : ℝ → V3) (I : Set ℝ)
       exact hbn
     · change dot (B t) (B t) = 1
       exact hbu
-  have hdet : ∀ t∈I, Matrix.det (curveFrame α t : Matrix (Fin 3) (Fin 3) ℝ)=1 := by
+  have hdet : ∀ t∈I, Matrix.det (asMatrix3 (curveFrame α t))=1 := by
     intro t ht
     change (columns3 (T t) (N t) (B t)).det=1
     rw [← triple_eq_det_columns]
@@ -4064,17 +4070,20 @@ theorem p5_7_congruence_open (α β : ℝ → V3) (I : Set ℝ)
       ∀ t∈I, β t=Q.mulVec (α t)+b := by
   obtain ⟨hαcol,hαdet,hαF⟩ := curveFrame_actual_ode α I hI hα hαunit hαpos
   obtain ⟨hβcol,hβdet,hβF⟩ := curveFrame_actual_ode β I hI hβ hβunit hβpos
-  let P : Matrix (Fin 3) (Fin 3) ℝ := curveFrame α s
-  let R : Matrix (Fin 3) (Fin 3) ℝ := curveFrame β s
+  let P := asMatrix3 (curveFrame α s)
+  let R := asMatrix3 (curveFrame β s)
   have hP : P.transpose*P=1 := hαcol s hs
   have hR : R.transpose*R=1 := hβcol s hs
-  have hP' : P*P.transpose=1 := Matrix.mul_eq_one_comm.mp hP
+  have hP' : P*P.transpose=1 := mul_eq_one_comm.mp hP
   let Q := R*P.transpose
   have hQ : Q.transpose*Q=1 := by
     dsimp [Q]
     rw [Matrix.transpose_mul,Matrix.transpose_transpose,
       Matrix.mul_assoc,← Matrix.mul_assoc R.transpose, hR,Matrix.one_mul,hP']
-  have hQdet : Q.det=1 := by simp [Q,Matrix.det_mul,Matrix.det_transpose,P,R,hαdet s hs,hβdet s hs]
+  have hQdet : Q.det=1 := by
+    change (R*P.transpose).det=1
+    rw [Matrix.det_mul,Matrix.det_transpose,show R.det=1 from hβdet s hs,
+      show P.det=1 from hαdet s hs,mul_one]
   have hinit : matProd Q (curveFrame α s)=curveFrame β s := by
     change Q*P=R
     dsimp [Q]
@@ -4083,7 +4092,10 @@ theorem p5_7_congruence_open (α β : ℝ → V3) (I : Set ℝ)
   have hκsm := (positive_curvature_normal_smooth α I hI hα hαpos).2
   have hTsm := hα.deriv_of_isOpen hI (m:=∞) (by simp)
   have hNsm := (positive_curvature_normal_smooth α I hI hα hαpos).1
-  have hBsm : ContDiffOn ℝ ∞ (curveBinormal α) I := by unfold curveBinormal cross; fun_prop
+  have hBsm : ContDiffOn ℝ ∞ (curveBinormal α) I := by
+    apply contDiffOn_pi.mpr
+    intro i
+    fin_cases i <;> simp [curveBinormal,cross] <;> fun_prop
   have hτsm : ContDiffOn ℝ ∞ (curveTau α) I := by
     have hd := hBsm.deriv_of_isOpen hI (m:=∞) (by simp)
     unfold curveTau torsionFromFrame dot
@@ -4093,8 +4105,7 @@ theorem p5_7_congruence_open (α β : ℝ → V3) (I : Set ℝ)
       (matProd (matProd Q (curveFrame α t)) (A t)) I t := by
     intro t ht
     have h := hasDerivAt_leftMatrix Q _ _ t (hαF t ht)
-    rw [← matProd_assoc] at h
-    exact h.hasDerivWithinAt
+    exact (h.congr_deriv (matProd_assoc (show Mat3 from Q) (curveFrame α t) (A t)).symm).hasDerivWithinAt
   have hR' : ∀ t∈I, HasDerivWithinAt (curveFrame β)
       (matProd (curveFrame β t) (A t)) I t := by
     intro t ht
@@ -4132,13 +4143,13 @@ estimate is stated separately from the chart Hessian identification. -/
 open Asymptotics in
 theorem positive_quadratic_remainder_sign {E : Type*} [NormedAddCommGroup E]
     (h Q : E → ℝ) (m : ℝ) (hm : 0<m)
-    (hQ : ∀ x, m*‖x‖^2≤Q x)
+    (hQ : ∀ x, m * ‖x‖^2 ≤ Q x)
     (hTaylor : (fun x => h x-Q x/2) =o[𝓝 (0:E)] (fun x => ‖x‖^2)) :
-    ∀ᶠ x in 𝓝 (0:E), x≠0 → 0<h x := by
+    ∀ᶠ x in 𝓝 (0:E), x ≠ 0 → 0 < h x := by
   filter_upwards [hTaylor.bound (show 0<m/4 by linarith)] with x hx
   intro hne
   have hn : 0<‖x‖ := norm_pos_iff.mpr hne
-  change ‖h x-Q x/2‖≤m/4*‖‖x‖^2‖ at hx
+  change ‖h x-Q x/2‖ ≤ m/4 * ‖‖x‖^2‖ at hx
   rw [Real.norm_eq_abs,Real.norm_eq_abs,abs_of_nonneg (sq_nonneg _)] at hx
   have hlo := (abs_le.mp hx).1
   have hmp : 0<m*‖x‖^2 := mul_pos hm (sq_pos_of_pos hn)
@@ -4147,13 +4158,13 @@ theorem positive_quadratic_remainder_sign {E : Type*} [NormedAddCommGroup E]
 open Asymptotics in
 theorem negative_quadratic_remainder_sign {E : Type*} [NormedAddCommGroup E]
     (h Q : E → ℝ) (m : ℝ) (hm : 0<m)
-    (hQ : ∀ x, Q x≤ -m*‖x‖^2)
+    (hQ : ∀ x, Q x ≤ -m * ‖x‖^2)
     (hTaylor : (fun x => h x-Q x/2) =o[𝓝 (0:E)] (fun x => ‖x‖^2)) :
-    ∀ᶠ x in 𝓝 (0:E), x≠0 → h x<0 := by
+    ∀ᶠ x in 𝓝 (0:E), x ≠ 0 → h x < 0 := by
   filter_upwards [hTaylor.bound (show 0<m/4 by linarith)] with x hx
   intro hne
   have hn : 0<‖x‖ := norm_pos_iff.mpr hne
-  change ‖h x-Q x/2‖≤m/4*‖‖x‖^2‖ at hx
+  change ‖h x-Q x/2‖ ≤ m/4 * ‖‖x‖^2‖ at hx
   rw [Real.norm_eq_abs,Real.norm_eq_abs,abs_of_nonneg (sq_nonneg _)] at hx
   have hhi := (abs_le.mp hx).2
   have hmp : 0<m*‖x‖^2 := mul_pos hm (sq_pos_of_pos hn)
@@ -4780,6 +4791,7 @@ namespace Tokuron.CUR
 #print axioms p5_2_interval_linear_exists_unique
 #print axioms p5_2_matrix_interval
 #print axioms frenetCoefficients
+#print axioms asMatrix3
 #print axioms transpose3
 #print axioms frameColumn
 #print axioms identity3
