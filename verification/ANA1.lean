@@ -1,13 +1,13 @@
 import Mathlib
 
 /-!
-# ANA1 — 解析学Ⅰ — verification development draft 005 (diagnostic repair in progress)
+# ANA1 — 解析学Ⅰ — verification development draft 006 (diagnostic repair in progress)
 
 Fixed manuscript: verification/drafts/ANA1/*.tex, commit 6acca2d4ea5dd21af72921d049b8eab9dcc750f9.
 PDF blob: 6094d4758c764f432dc96075d20eebe3ba3db0c6.
 Ledger: b99fdfa03d5fa1622778bce0e6a91ff914056049.
 
-This is NOT a complete submission. Candidate 005 has not been executed.
+This is NOT a complete submission. Candidate 006 has not been executed.
 coverage record distinguishes complete-statement candidates, partial results,
 and missing targets. Mathlib alternative proofs and exact? searches are
 attempts, not evidence of successful compilation. No unproved declarations
@@ -402,31 +402,14 @@ set_option maxHeartbeats 8000000 in
 theorem p7_4_inside (a : ℕ → ℂ) (z w : ℂ) (hz : z ≠ 0)
     (hw : ‖w‖ < ‖z‖) (h : Summable (fun n => a n * z^n)) :
     Summable (fun n => ‖a n * w^n‖) := by
-  have hb : ∃ M : ℝ, ∀ n, ‖a n * z^n‖ ≤ M := by
-    have ht := h.tendsto_atTop_zero
-    obtain ⟨C,hC⟩ := Metric.isBounded_range_iff.mp (Metric.isBounded_range_of_tendsto _ ht)
-    refine ⟨C + ‖a 0 * z^0‖, fun n => ?_⟩
-    have hh := hC n 0
-    rw [dist_eq_norm] at hh
-    calc
-      ‖a n * z^n‖ ≤ ‖a n * z^n - a 0 * z^0‖ + ‖a 0 * z^0‖ := by
-        simpa only [sub_add_cancel] using norm_add_le (a n * z^n - a 0 * z^0) (a 0 * z^0)
-       _ ≤ C + ‖a 0 * z^0‖ := add_le_add_right hh _
-  obtain ⟨M, hM⟩ := hb
-  have hzpos : 0 < ‖z‖ := norm_pos_iff.mpr hz
-  have hr : ‖(‖w‖ / ‖z‖ : ℝ)‖ < 1 := by
-    rw [Real.norm_eq_abs, abs_of_nonneg (by positivity)]
-    exact (div_lt_iff₀ hzpos).2 (by simpa using hw)
-  have hs : Summable (fun n : ℕ => M * (‖w‖ / ‖z‖)^n) :=
-    (summable_geometric_of_norm_lt_one hr).mul_left M
-  apply Summable.of_nonneg_of_le (fun n => norm_nonneg _) _ hs
-  intro n
-  have hh := mul_le_mul_of_nonneg_right (hM n) (pow_nonneg (div_nonneg (norm_nonneg _) hzpos.le) _)
-  calc
-    ‖a n * w^n‖ = ‖a n * z^n‖ * (‖w‖ / ‖z‖)^n := by
-      rw [norm_mul, norm_pow, norm_mul, norm_pow, div_pow]
-      field_simp [hzpos.ne']
-    _ ≤ _ := hh
+  let p := FormalMultilinearSeries.ofScalars ℂ a
+  have hrad : (‖z‖₊ : ℝ≥0∞) ≤ p.radius := by
+    apply p.le_radius_of_tendsto (r := ‖z‖₊)
+    simpa only [p, FormalMultilinearSeries.ofScalars_norm, coe_nnNorm, norm_mul, norm_pow, norm_zero]
+      using h.tendsto_atTop_zero.norm
+  have hw' : (‖w‖₊ : ℝ≥0∞) < (‖z‖₊ : ℝ≥0∞) := by exact_mod_cast hw
+  simpa only [p, FormalMultilinearSeries.ofScalars_norm, coe_nnNorm, norm_mul, norm_pow]
+    using p.summable_norm_mul_pow (r := ‖w‖₊) (hw'.trans_le hrad)
 
 
 
@@ -473,8 +456,9 @@ theorem d9_4 (z : ℂ) :
   constructor
   · rfl
   · unfold Complex.sin
+    simp only [neg_mul]
     field_simp [Complex.I_ne_zero]
-    linear_combination (Complex.exp (-z*Complex.I) - Complex.exp (z*Complex.I)) * Complex.I_sq
+    linear_combination (Complex.exp (-(z*Complex.I)) - Complex.exp (z*Complex.I)) * Complex.I_sq
 
 -- ANA1-P-9.5 [partial_candidate]
 theorem p9_5_euler (z : ℂ) :
@@ -580,11 +564,11 @@ theorem d11_2 (T : X →L[𝕜] Y) :
   have hne : S.Nonempty := ⟨0, 0, by simp, by simp⟩
   have hb : BddAbove S := ⟨‖T‖, by
     rintro r ⟨x,hx,rfl⟩
-    exact T.unit_le_opNorm hx⟩
+    exact T.unit_le_opNorm x hx⟩
   change ‖T‖ = sSup S
   apply le_antisymm _ (csSup_le hne (by
     rintro r ⟨x,hx,rfl⟩
-    exact T.unit_le_opNorm hx))
+    exact T.unit_le_opNorm x hx))
   apply ContinuousLinearMap.opNorm_le_of_unit_norm (f := T)
   · exact le_csSup hb (show 0 ∈ S from ⟨0, by simp, by simp⟩)
   · intro x hx
@@ -808,7 +792,16 @@ theorem c6_3_bochner_majorant (f : ℕ → ℝ → ℂ) (a b : ℝ)
     (hf : ∀ n, IntervalIntegrable (f n) volume a b)
     (hb : ∀ n x, x ∈ uIcc a b → ‖f n x‖ ≤ M n) :
     (∫ x in a..b, ∑' n, f n x) = ∑' n, ∫ x in a..b, f n x := by
-  exact?
+  have hm : HasSum (fun n => ∫ x in a..b, f n x) (∫ x in a..b, ∑' n, f n x) := by
+    apply intervalIntegral.hasSum_integral_of_dominated_convergence (fun n _ => M n)
+    · exact fun n => (intervalIntegrable_iff.mp (hf n)).aestronglyMeasurable
+    · intro n
+      exact Filter.Eventually.of_forall (fun t ht => hb n t (uIoc_subset_uIcc ht))
+    · exact Filter.Eventually.of_forall (fun _ _ => hM)
+    · exact intervalIntegrable_const
+    · exact Filter.Eventually.of_forall (fun t ht =>
+        (hM.of_norm_bounded (fun n => hb n t (uIoc_subset_uIcc ht))).hasSum)
+  exact hm.tsum_eq.symm
 
 
 -- ANA1-T-10.4 [partial_candidate / supplement]
@@ -829,7 +822,9 @@ theorem t10_4_derivative_step (a : ℕ → ℂ) (r : ℝ) (hr : 0 < r)
     intro n hn
     have h : n ≠ 0 := by simpa using hn
     simp [zero_pow h]
-  exact?
+  exact hasDerivAt_tsum_of_isPreconnected hM Metric.isOpen_ball
+    (convex_ball (0 : ℂ) r).isPreconnected (fun n w _ => hd n w) hbound
+    (by simpa using hr) hs hz
 
 
 -- ANA1-P-14.6 [partial_candidate / supplement]
@@ -2568,7 +2563,16 @@ theorem p6_8_bounded_product {D : Type*}
   have hN' : ‖(∑ n ∈ Finset.range N, h n) - (∑' n, f n)*(∑' n, g n)‖ < ε := by
     simpa [h,dist_eq_norm] using hN
   have hb' := hb.trans_lt hN'
-  simpa [h,lp.coeFn_sum,Finset.sum_apply,lp.coeFn_sub,hpoint f hf x,hpoint g hg x,dist_eq_norm,norm_sub_rev] using hb'
+  have hsum : ((∑ n ∈ Finset.range N, h n) : BoundedFunctions D ℂ) x =
+      ∑ n ∈ Finset.range N, ∑ k ∈ Finset.range (n+1), f k x*g (n-k) x := by
+    simp only [lp.coeFn_sum,Finset.sum_apply,h,lp.infty_coeFn_mul,Pi.mul_apply]
+  have hprod : ((∑' n, f n)*(∑' n, g n)) x = (∑' n, f n x)*(∑' n, g n x) := by
+    rw [show ((∑' n, f n)*(∑' n, g n)) x = (∑' n, f n) x * (∑' n, g n) x from rfl,
+      hpoint f hf x,hpoint g hg x]
+  change ‖(∑ n ∈ Finset.range N, h n) x - ((∑' n, f n)*(∑' n, g n)) x‖ < ε at hb'
+  rw [hsum,hprod] at hb'
+  rw [dist_eq_norm,norm_sub_rev]
+  exact hb'
 
 
 -- ANA1-C-6.3 [partial_candidate / supplement]
@@ -3608,11 +3612,13 @@ theorem t13_3_darboux_cocompact (a b : ℝ) (hab : a ≤ b) (g : ℝ → ℂ)
     (hg : CDIntegrable a b g) :
     Tendsto (OscIntegralD a b g) (cocompact ℝ) (𝓝 0) := by
   have hscale : Tendsto (fun freq : ℝ => -freq/(2*Real.pi)) (cocompact ℝ) (cocompact ℝ) := by
-    rw [← Metric.cobounded_eq_cocompact,← tendsto_norm_atTop_iff_cobounded]
-    simp only [norm_div,norm_neg,Real.norm_eq_abs,abs_of_pos (show 0<2*Real.pi by positivity)]
-    have ht : Tendsto (fun freq : ℝ => |freq|) (cocompact ℝ) atTop := by
-      simpa only [Real.norm_eq_abs] using (tendsto_norm_cocompact_atTop (E := ℝ))
-    exact ht.atTop_div_const (by positivity)
+    have ht : Tendsto (fun freq : ℝ => ‖freq‖) (cocompact ℝ) atTop :=
+      tendsto_norm_cocompact_atTop
+    have hn : Tendsto (fun freq : ℝ => ‖-freq/(2*Real.pi)‖) (cocompact ℝ) atTop := by
+      simpa only [norm_div,norm_neg,Real.norm_eq_abs,abs_of_pos (show 0<2*Real.pi by positivity)]
+        using ht.atTop_div_const (show 0<2*Real.pi by positivity)
+    have hh := tendsto_norm_atTop_iff_cobounded.mp hn
+    rwa [Metric.cobounded_eq_cocompact] at hh
   have ht := (Real.zero_at_infty_fourier ((Ioc a b).indicator g)).comp hscale
   exact ht.congr (fun freq => (oscIntegralD_eq_fourier a b hab g hg freq).symm)
 
@@ -3626,9 +3632,11 @@ theorem t13_3_fourierCoeffD (f : ℝ → ℂ)
     (hf : CDIntegrable (-Real.pi) Real.pi f) :
     Tendsto (FourierCoeffD f) (cocompact ℤ) (𝓝 0) := by
   have hcast : Tendsto (fun k : ℤ => -(k : ℝ)) (cocompact ℤ) (cocompact ℝ) := by
-    rw [← Metric.cobounded_eq_cocompact,← tendsto_norm_atTop_iff_cobounded]
-    simpa only [norm_neg,Int.norm_cast_real] using
-      (tendsto_norm_cocompact_atTop (E := ℤ))
+    have hn : Tendsto (fun k : ℤ => ‖-(k : ℝ)‖) (cocompact ℤ) atTop := by
+      simpa only [norm_neg,Int.norm_cast_real] using
+        (show Tendsto (fun k : ℤ => ‖k‖) (cocompact ℤ) atTop from tendsto_norm_cocompact_atTop)
+    have hh := tendsto_norm_atTop_iff_cobounded.mp hn
+    rwa [Metric.cobounded_eq_cocompact] at hh
   have ht := (t13_3_darboux_cocompact _ _ fourier_interval_nonempty.le f hf).comp hcast
   have ht' := (tendsto_const_nhds (x := (1/(2*(Real.pi : ℂ))))).mul ht
   simpa [FourierCoeffD,OscIntegralD,Function.comp_def] using ht'
@@ -3811,7 +3819,8 @@ theorem p12_4_energy_D (f : ℝ → ℂ) (hf : CDIntegrable (-Real.pi) Real.pi f
   have hzero : ∀ k ∉ S, A k-B k=0 := by
     intro k hk
     simp [A,B,hEq,hk]
-  have hs : (∑' k : ℤ, A k-B k) = ∑ k ∈ S, (A k-B k) := tsum_eq_sum hzero
+  have hs : (∑' k : ℤ, (A k-B k)) = ∑ k ∈ S, (A k-B k) :=
+    tsum_eq_sum (s := S) hzero
   rw [hA.tsum_sub hB,Finset.sum_sub_distrib] at hs
   have hsum : (∑ k ∈ S, A k) = ∑ k ∈ S, ‖FourierCoeffD f k-c k‖^2 := by
     apply Finset.sum_congr rfl
@@ -4434,10 +4443,14 @@ theorem fejer_square_integral_shift (N : ℕ) (x : ℝ) :
   rw [intervalIntegral.integral_ofReal] at he
   have hne : (2*(Real.pi : ℂ)) ≠ 0 := by
     exact mul_ne_zero (by norm_num) (Complex.ofReal_ne_zero.mpr Real.pi_ne_zero)
-  have h' : ((∫ y in -Real.pi..Real.pi, FejerSquare N (x-y)) : ℂ)=2*(Real.pi : ℂ) := by
+  have h' : Complex.ofReal (∫ y in -Real.pi..Real.pi, FejerSquare N (x-y))=2*(Real.pi : ℂ) := by
     field_simp [hne] at he
     exact he
-  exact_mod_cast h'
+  have hr : Complex.ofReal (∫ y in -Real.pi..Real.pi, FejerSquare N (x-y)) =
+      Complex.ofReal (2*Real.pi) := by
+    rw [Complex.ofReal_mul,Complex.ofReal_ofNat]
+    exact h'
+  exact Complex.ofReal_injective hr
 
 -- Contraction in the original supremum norm; no convolution change of
 -- variables is needed, since the equivalent integral is in the y-variable.
@@ -4516,7 +4529,8 @@ theorem circle_fejer_pullback (F : ContinuousPeriodic) (N : ℕ) (x : ℝ) :
   unfold circleFejer FejerAverageD
   simp only [ContinuousMap.smul_apply,ContinuousMap.coe_sum,Finset.sum_apply,
     circle_partial_pullback,Complex.real_smul,Complex.ofReal_inv,Nat.cast_add,Nat.cast_one,one_div]
-  norm_cast
+  push_cast
+  rfl
 
 theorem circle_function_integrable (F : ContinuousPeriodic) :
     Integrable F AddCircle.haarAddCircle :=
@@ -4683,8 +4697,10 @@ theorem c14_4_trig_approx_D (f : ℝ → ℂ) (hf : Continuous f)
   intro x
   have hval : G (x : AddCircle (2*Real.pi))=FourierPolyD c.support c x := by
     rw [← hc]
-    simp [Finsupp.sum,ContinuousMap.coe_sum,Finset.sum_apply,ContinuousMap.smul_apply,
-      smul_eq_mul,FourierPolyD,fourier_monomial_circle]
+    simp only [Finsupp.sum,FunLike.coe_sum,Finset.sum_apply,smul_apply,smul_eq_mul,FourierPolyD]
+    apply Finset.sum_congr rfl
+    intro k hk
+    rw [fourier_monomial_circle]
   have hb := ContinuousMap.norm_coe_le_norm (F-G) (x : AddCircle (2*Real.pi))
   have hnear' : ‖F-G‖<ε := by simpa [dist_eq_norm,norm_sub_rev] using hnear
   have hh := hb.trans_lt hnear'
@@ -4859,11 +4875,13 @@ theorem osc_interval_limit (a b : ℝ) (hab : a ≤ b) (q : ℝ → ℂ) :
     Tendsto (fun freq : ℝ => ∫ t in a..b, q t*Complex.exp ((freq : ℂ)*t*Complex.I))
       (cocompact ℝ) (𝓝 0) := by
   have hscale : Tendsto (fun freq : ℝ => -freq/(2*Real.pi)) (cocompact ℝ) (cocompact ℝ) := by
-    rw [← Metric.cobounded_eq_cocompact,← tendsto_norm_atTop_iff_cobounded]
-    simp only [norm_div,norm_neg,Real.norm_eq_abs,abs_of_pos (show 0<2*Real.pi by positivity)]
-    have ht : Tendsto (fun freq : ℝ => |freq|) (cocompact ℝ) atTop := by
-      simpa only [Real.norm_eq_abs] using (tendsto_norm_cocompact_atTop (E := ℝ))
-    exact ht.atTop_div_const (by positivity)
+    have ht : Tendsto (fun freq : ℝ => ‖freq‖) (cocompact ℝ) atTop :=
+      tendsto_norm_cocompact_atTop
+    have hn : Tendsto (fun freq : ℝ => ‖-freq/(2*Real.pi)‖) (cocompact ℝ) atTop := by
+      simpa only [norm_div,norm_neg,Real.norm_eq_abs,abs_of_pos (show 0<2*Real.pi by positivity)]
+        using ht.atTop_div_const (show 0<2*Real.pi by positivity)
+    have hh := tendsto_norm_atTop_iff_cobounded.mp hn
+    rwa [Metric.cobounded_eq_cocompact] at hh
   have ht := (Real.zero_at_infty_fourier ((Ioc a b).indicator q)).comp hscale
   exact ht.congr (fun freq => (osc_interval_eq_fourier a b hab q freq).symm)
 
@@ -5863,7 +5881,7 @@ theorem expMode_derivative_D (k : ℤ) (x : ℝ) :
     HasDerivAt (ExpMode k) (((k : ℂ)*Complex.I)*ExpMode k x) x := by
   have h : HasDerivAt (fun t : ℝ => (t : ℂ)) 1 x := Complex.ofRealCLM.hasFDerivAt.hasDerivAt
   have hd := ((h.const_mul (k : ℂ)).mul_const Complex.I).cexp
-  change HasDerivAt (fun t : ℝ => Complex.exp ((k : ℂ)*(t : ℂ)*Complex.I)) _ x
+  unfold ExpMode
   convert hd using 1 <;> simp only [mul_one] <;> ring
 
 
@@ -5949,7 +5967,7 @@ theorem fourier_C2_decay_D (f : ℝ → ℂ) (hf : ContDiff ℝ 2 f)
   have h1 : ContDiff ℝ 1 f := hf.of_le (by norm_num)
   have h2 : ContDiff ℝ 1 (deriv f) := by
     apply ContDiff.deriv'
-    simpa using hf
+    exact hf.of_le (by norm_num)
   have hper := periodic_derivative_D f _ hp (h1.differentiable (by norm_num))
   have hcont : Continuous (deriv (deriv f)) := h2.continuous_deriv_one
   obtain ⟨B,hB⟩ := isCompact_Icc.bddAbove_image hcont.norm.continuousOn
@@ -6150,8 +6168,9 @@ theorem powerDerivative_radius_D (a : ℕ → ℂ) :
       ‖p.derivSeries.coeff n 1‖ ≤ ‖p.derivSeries.coeff n‖ :=
         by simpa using (p.derivSeries.coeff n).le_opNorm (1 : ℂ)
       _ ≤ ‖p.derivSeries n‖ := by
-        simpa [FormalMultilinearSeries.coeff] using
-          ContinuousMultilinearMap.le_opNorm (p.derivSeries n) (fun _ => (1 : ℂ))
+         change ‖(p.derivSeries n) (fun _ => (1 : ℂ))‖ ≤ ‖p.derivSeries n‖
+         simpa only [norm_one,Finset.prod_const,one_pow,mul_one] using
+           ContinuousMultilinearMap.le_opNorm (p.derivSeries n) (fun _ => (1 : ℂ))
 
 theorem powerSum_complex_derivative_D (a : ℕ → ℂ) (z : ℂ)
     (hz : (‖z‖₊ : ℝ≥0∞)<PowerRadius a) :
@@ -6400,8 +6419,7 @@ theorem cr_directional_derivatives_D (f : ℂ → ℂ) (z : ℂ) (L : ℂ →L[�
     simpa using ((Complex.ofRealCLM.hasFDerivAt.hasDerivAt (x := (0 : ℝ))).mul_const Complex.I).const_add z
   have h₁' : HasFDerivAt f L (z + (0 : ℝ)) := by simpa using h
   have h₂' : HasFDerivAt f L (z + (0 : ℝ) * Complex.I) := by simpa using h
-  exact ⟨(by simpa using h₁'.comp_hasDerivAt 0 h₁),
-    (by simpa using h₂'.comp_hasDerivAt 0 h₂)⟩
+  exact ⟨h₁'.comp_hasDerivAt 0 h₁, h₂'.comp_hasDerivAt 0 h₂⟩
 
 theorem cr_coordinate_entries_D (f : ℂ → ℂ) (z : ℂ) (L : ℂ →L[ℝ] ℂ)
     (h : HasFDerivAt f L z) :
@@ -6442,8 +6460,17 @@ theorem p10_2_coordinate_CR_D (f : ℂ → ℂ) (z : ℂ) (d : ℂ)
       (deriv (fun t : ℝ => (f (z+(t : ℂ))).im) 0 : ℂ)*Complex.I := by
   obtain ⟨L,hL,h₁,h₂,he⟩ := p10_2_cr_forward f z d hd
   obtain ⟨hx,hy,hix,hiy⟩ := cr_coordinate_entries_D f z L hL
+  have hcx : deriv (fun t : ℝ => ((f (z+(t : ℂ))).re : ℂ)) 0 = ((L 1).re : ℂ) := by
+    obtain ⟨hdir,_⟩ := cr_directional_derivatives_D f z L hL
+    have hreal := Complex.reCLM.hasFDerivAt.comp_hasDerivAt 0 hdir
+    exact (Complex.ofRealCLM.hasFDerivAt.comp_hasDerivAt 0 hreal).deriv
+  have hcy : deriv (fun t : ℝ => ((f (z+(t : ℂ))).im : ℂ)) 0 = ((L 1).im : ℂ) := by
+    obtain ⟨hdir,_⟩ := cr_directional_derivatives_D f z L hL
+    have himag := Complex.imCLM.hasFDerivAt.comp_hasDerivAt 0 hdir
+    exact (Complex.ofRealCLM.hasFDerivAt.comp_hasDerivAt 0 himag).deriv
   rw [hx,hy,hix,hiy,← he]
-  exact ⟨h₁,h₂,(Complex.re_add_im (L 1)).symm⟩
+  refine ⟨h₁,h₂,?_⟩
+  first | exact (Complex.re_add_im (L 1)).symm | rw [hcx,hcy]; exact (Complex.re_add_im (L 1)).symm
 
 -- Real C¹ coordinate functions imply real Fréchet differentiability.
 -- The coordinate equations therefore imply complex differentiability
@@ -6514,7 +6541,7 @@ theorem shiftPower_term_D (a : ℕ → ℂ) (k l : ℕ) (w h : ℂ) :
       ContinuousMultilinearMap.mkPiAlgebraFin_apply,List.prod_ofFn,smul_eq_mul]
     rw [Finset.prod_piecewise,Finset.univ_inter,Finset.prod_const,Finset.prod_const,
       s.property,Finset.card_sdiff,Finset.card_univ,Fintype.card_fin]
-    rw [Nat.add_sub_cancel]
+    rw [Finset.inter_univ,s.property,Nat.add_sub_cancel]
     ring
   change (p.changeOriginSeries k l (fun _ => w)) (fun _ => h)=_
   simp only [FormalMultilinearSeries.changeOriginSeries,ContinuousMultilinearMap.sum_apply]
@@ -6537,9 +6564,12 @@ theorem shiftPower_eval_D (a : ℕ → ℂ) (w h : ℂ) (k : ℕ)
       (fun l : ℕ => ((p.changeOriginSeries k l (fun _ => w)) (fun _ => h)))
       ((p.changeOrigin w k) (fun _ => h)) := by
     simpa [E,FormalMultilinearSeries.changeOrigin,FormalMultilinearSeries.sum] using hm
-  simp_rw [shiftPower_term_D a k] at hm'
+  have hm'' : HasSum (fun l : ℕ => (((k+l).choose k : ℂ)*a (k+l)*w^l)*h^k) ((p.changeOrigin w k) (fun _ => h)) := by
+    apply hm'.congr
+    intro l
+    exact shiftPower_term_D a k l w h
   have ht := ((shiftPowerCoeff_abs_D a w hw k).of_norm.hasSum.mul_right (h^k))
-  exact hm'.unique (by simpa [ShiftedPowerCoeffD] using ht)
+  exact hm''.unique (by simpa [ShiftedPowerCoeffD] using ht)
 
 theorem p8_8_center_exact_D (a : ℕ → ℂ) (w h : ℂ)
     (hw : (‖w‖₊ : ℝ≥0∞)<PowerRadius a)
@@ -6587,8 +6617,9 @@ theorem integralInner_symm_D (f g : ℝ → ℂ)
     simp [map_mul,mul_comm]
   unfold IntegralInnerD
   rw [star_mul,← cdintegral_conj _ _ fourier_interval_nonempty.le _ hp,he]
-  congr 1
-  simp [Complex.star_def]
+  have hc : star (1 / (2 * (Real.pi : ℂ))) = 1 / (2 * (Real.pi : ℂ)) := by
+    simp [Complex.star_def]
+  rw [hc,mul_comm]
 
 theorem meanSquare_triangle_D (f g : ℝ → ℂ)
     (hf : CDIntegrable (-Real.pi) Real.pi f)
