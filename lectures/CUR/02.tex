@@ -1,0 +1,20 @@
+\lecture{曲線の長さと弧長パラメータ}
+曲線の長さは速度の積分として表される．この事実は折れ線による幾何学的な長さの定義と結び付く．
+\statement{定義}{（長さ）} $\gamma:[a,b]\to\mathbb R^n$ に対し
+\[
+ L(\gamma)=\sup_P\sum_{i=1}^m|\gamma(t_i)-\gamma(t_{i-1})|,
+ \quad P=(a=t_0<\cdots<t_m=b)
+\]
+と定める．
+\statement{定理}{（長さ公式）} $\gamma$ が $C^1$ 級ならば $L(\gamma)=\int_a^b|\gamma'(t)|\,dt$ である．
+\proofhead 微分積分学Ⅱ「微分積分学の基本定理」から増分は速度の積分である．積分の三角不等式（Riemann和の三角不等式を極限に移す）により任意の分割和は右辺以下である．逆に速度の一様連続性から，分割の幅が十分小さければ各小区間で
+\[
+ |\gamma(t_i)-\gamma(t_{i-1})-\gamma'(t_{i-1})\Delta t_i|
+ \le\varepsilon\Delta t_i .
+\]
+従って折れ線長は速度の左端Riemann和から $\varepsilon(b-a)$ を引いた値以上である．分割幅を零に近づけ，次いで $\varepsilon\to0$ とすれば逆不等式を得る．\proofend
+\statement{定理}{（弧長パラメータ）} 正則曲線には単位速度の再パラメータ化が存在し，向きを保つ単位速度パラメータは定数の加算を除いて一意である．
+\proofhead $s(t)=\int_{t_0}^t|\gamma'(u)|\,du$ とおくと $s'>0$ である．従って $s$ は単射であり局所逆写像は貼り合わさって滑らかな逆写像 $t(s)$ を与える．$\alpha(s)=\gamma(t(s))$ とすれば $|\alpha'|=|\gamma'|/s'=1$．二つの単位速度表示を結ぶ向きを保つ変換 $\phi$ は $|\phi'|=1$ かつ $\phi'>0$ を満たすので $\phi'=1$ である．\proofend
+\statement{例題}{（螺旋）} $\gamma(t)=(a\cos t,a\sin t,bt)$，$a>0$ とする．速度の長さは $c=\sqrt{a^2+b^2}$ であり，$s=ct$ とすれば単位速度表示は $(a\cos(s/c),a\sin(s/c),bs/c)$ となる．
+\statement{問}{} 曲線の長さが向きを反転する再パラメータ化でも不変であることを，分割による定義と積分公式の両方から示せ．
+\statement{問}{} $\gamma(t)=(t,t^2)$，$0\le t\le1$ の長さを求めよ．

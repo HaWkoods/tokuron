@@ -1,0 +1,20 @@
+\lecture{主曲率・Gauss曲率・平均曲率}
+\statement{定理}{（主方向とEuler公式）} 形作用素の固有値を $k_1,k_2$ とすると，正規直交固有基底 $e_1,e_2$ が存在する．単位接ベクトル $\xi=\cos\theta\,e_1+\sin\theta\,e_2$ に対して
+\[
+ II(\xi,\xi)=k_1\cos^2\theta+k_2\sin^2\theta.
+\]
+\proofhead 第10回の自己随伴性と線形代数学Ⅱ「実自己随伴作用素のスペクトル定理」による．内積の交差項は直交性によって零となる．\proofend
+\statement{定義}{（曲率の不変量）} $K=\det A=k_1k_2$ をGauss曲率，$M=\frac12\operatorname{tr}A=(k_1+k_2)/2$ を平均曲率という．従って
+\[
+ K=\frac{\det B}{\det G},\qquad M=\tfrac12\operatorname{tr}(G^{-1}B).
+\]
+法線反転で $K$ は不変，$M$ は符号を変える．$k_1=k_2$ の点を臍点という．
+\statement{例題}{（グラフの曲率）} $X=(u,v,h)$，$w=\sqrt{1+|\nabla h|^2}$ なら $G=I+\nabla h\,\nabla h^t$，$B=w^{-1}\operatorname{Hess}h$ なので
+\[
+ K=\frac{h_{uu}h_{vv}-h_{uv}^2}{(1+h_u^2+h_v^2)^2}.
+\]
+$h=u^2+v^2$ は正曲率，$h=u^2-v^2$ は負曲率をもつ．$h=u^2$ は一方向には曲がるが $K=0$ である．
+\statement{命題}{（接平面との位置関係）} $K(p)>0$ なら曲面は局所的に接平面の一方の側にある．$K(p)<0$ なら任意の点近傍で接平面の両側に曲面の点がある．
+\proofhead 接平面を水平にする剛体運動を施すと $h(0)=0,\nabla h(0)=0$ のグラフを得る．第6回の局所グラフ表示の証明を水平射影に適用できる．微分積分学Ⅱ「多変数Taylor公式」から $h(a)=\frac12 a^tB a+o(|a|^2)$．$K>0$ なら $B$ は正または負定値であり，$K<0$ なら正負の固有方向が存在する．\proofend
+\statement{問}{} トーラスの主曲率・Gauss曲率・平均曲率を求めよ．
+\statement{問}{} $K=0$ であっても接平面の一方の側にあるとは限らない例を，グラフを用いて構成せよ．

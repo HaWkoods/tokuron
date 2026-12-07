@@ -1,0 +1,28 @@
+\lecture{曲面の基本方程式}
+接ベクトルの微分を接成分と法成分に分ける．以下，添字は1,2を動き，反復する上下添字について和を取る．$g_{ij}=\langle X_i,X_j\rangle$，$(g^{ij})=G^{-1}$ と書く．
+\statement{命題}{（Gauss・Weingarten公式）}
+\[
+ X_{ij}=\Gamma^k_{ij}X_k+b_{ij}n,\qquad
+ n_i=-b_{ij}g^{jk}X_k,
+\quad
+ \Gamma^k_{ij}=\tfrac12g^{kl}(\partial_i g_{jl}+\partial_jg_{il}-\partial_lg_{ij}).
+\]
+\proofhead 正規直交でない接基底での分解は一意である．法成分は第二基本形式の定義による．$g_{jl}$ の微分を取り，混合偏微分の交換を利用して三つの式を足し引きすると
+\[
+ 2\langle X_{ij},X_l\rangle=\partial_i g_{jl}+\partial_j g_{il}-\partial_lg_{ij}.
+\]
+逆行列を掛ければ接成分が定まる．法線微分の式は $\langle n_i,X_j\rangle=-b_{ij}$ から従う．\proofend
+\statement{定理}{（Gauss・Codazzi方程式）} 
+\[
+ R^l{}_{kij}=\partial_i\Gamma^l_{jk}-\partial_j\Gamma^l_{ik}
+ +\Gamma^m_{jk}\Gamma^l_{im}-\Gamma^m_{ik}\Gamma^l_{jm}
+ =b_{jk}b_{im}g^{ml}-b_{ik}b_{jm}g^{ml},
+\]
+\[
+ \partial_i b_{jk}-\Gamma^m_{ij}b_{mk}-\Gamma^m_{ik}b_{jm}
+ =\partial_j b_{ik}-\Gamma^m_{ji}b_{mk}-\Gamma^m_{jk}b_{im}.
+\]
+\proofhead $\partial_i X_{jk}$ にGauss公式を代入して微分する．接成分の係数は $\partial_i\Gamma^l_{jk}+\Gamma^m_{jk}\Gamma^l_{im}-b_{jk}b_{im}g^{ml}$ であり，法成分は $\partial_i b_{jk}+\Gamma^m_{jk}b_{im}$ である．$i,j$ を交換した式と比較し，$\Gamma^m_{ij}=\Gamma^m_{ji}$ を用いると両式を得る．\proofend
+\statement{例}{} 平面の直交座標ではすべての $\Gamma,b$ が零である．円柱の第8回の座標も $\Gamma=0$ だが $b_{11}=-1/r$ である．Gauss方程式は $\det B=0$ であることに対応する．
+\statement{問}{} 直交座標 $G=\operatorname{diag}(E,H)$ の六つの独立な $\Gamma^k_{ij}$ を求めよ．
+\statement{問}{} $B=\lambda G$ が開連結座標領域で成立するときCodazzi方程式から $\lambda$ が一定であることを示せ．

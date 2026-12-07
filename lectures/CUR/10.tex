@@ -1,0 +1,15 @@
+\lecture{Gauss写像と形作用素}
+法線の変化は曲面の曲がり方を表す．本回以降は局所的な単位法線 $n$ を一つ固定する．
+\statement{定義}{（Gauss写像）} $n:S\supset W\to S^2$ をGauss写像という．その微分 $dn_p$ は接ベクトルの方向における法線の変化を表す．
+\statement{命題}{（法線微分の値域）} $dn_p(T_pS)\subset T_pS$ である．
+\proofhead $|n|^2=1$ を接方向に微分すれば $\langle dn_p(\xi),n(p)\rangle=0$．接空間は $n(p)^\perp$ に等しい．\proofend
+\statement{定義}{（形作用素）} $A_p=-dn_p:T_pS\to T_pS$ を形作用素という．
+\statement{定理}{（自己随伴性）} $A_p$ は第一基本形式について自己随伴である．
+\proofhead $X_i$ を座標接ベクトルとする．$\langle n,X_j\rangle=0$ の微分から
+\[
+ \langle -n_i,X_j\rangle=\langle n,X_{ij}\rangle.
+\]
+微分積分学Ⅱ「混合偏導関数の交換」により右辺は $i,j$ について対称である．基底で成立するので任意の接ベクトルに対して成立する．\proofend
+\statement{例題}{（平面・球面・円柱）} 平面の法線は一定なので $A=0$．半径 $r$ の球面の外向き法線 $n=X/r$ では $A=-r^{-1}I$．円柱の外向き法線は $(\cos(u/r),\sin(u/r),0)$ であり，第8回の座標で $A(X_u)=-r^{-1}X_u,\ A(X_v)=0$ となる．
+\statement{問}{} 法線の選択を反転すると形作用素がどのように変化するか示せ．
+\statement{問}{} 連結な曲面で各点の形作用素が零ならば，曲面が平面に含まれることを示せ（局所定数性と連結性を利用せよ）．

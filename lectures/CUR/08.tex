@@ -1,0 +1,15 @@
+\lecture{第一基本形式}
+接ベクトルの長さを計るために周囲のEuclid内積を接平面に制限する．
+\statement{定義}{（第一基本形式）} $I_p(\xi,\eta)=\langle\xi,\eta\rangle$（$\xi,\eta\in T_pS$）とする．局所座標において
+\[
+ G=\begin{pmatrix}E&F\\F&H\end{pmatrix},\quad
+ E=\langle X_u,X_u\rangle,\quad F=\langle X_u,X_v\rangle,\quad H=\langle X_v,X_v\rangle
+\]
+と書く．慣用的な第三係数 $G$ と行列との混同を避けるため第三係数を $H$ とする．
+\statement{命題}{（正定値性と変換則）} $G$ は正定値であり $EH-F^2=|X_u\times X_v|^2>0$．$Y=X\circ\phi$ なら $G_Y=D\phi^t(G_X\circ\phi)D\phi$．
+\proofhead $a^tGa=|DXa|^2>0$（$a\ne0$）は階数条件による．行列式の式は外積のノルム公式である．変換則は $DY=DXD\phi$ を $G_Y=DY^tDY$ に代入して得る．\proofend
+\statement{定義}{（局所等長写像）} 曲面の開部分間の滑らかな微分同相 $f$ が各点で $I_{f(p)}(Df\,\xi,Df\,\eta)=I_p(\xi,\eta)$ を満たすとき等長写像という．微分は座標で定め，連鎖律により接空間の写像として座標によらない．
+\statement{例題}{（円柱の展開）} $X(u,v)=(r\cos(u/r),r\sin(u/r),v)$ では $E=H=1,F=0$．幅 $2\pi r$ 未満の開帯に制限すれば，平面の帯と円柱の対応部分との等長写像を得る．周囲空間における直線性は保存されないが，曲面内の長さと角度は保存される．
+\statement{例}{} 球面の座標 $X(\theta,\varphi)=r(\sin\theta\cos\varphi,\sin\theta\sin\varphi,\cos\theta)$ では $G=\operatorname{diag}(r^2,r^2\sin^2\theta)$．$0<\theta<\pi$ とし，$\varphi$ の範囲を長さ $2\pi$ 未満に制限する．
+\statement{問}{} グラフの第一基本形式を求めよ．
+\statement{問}{} 回転面 $X(u,v)=(\rho(u)\cos v,\rho(u)\sin v,z(u))$（$\rho>0,\rho'^2+z'^2>0$）の第一基本形式を求めよ．

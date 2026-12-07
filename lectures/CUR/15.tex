@@ -1,0 +1,21 @@
+\lecture{測地線と曲面の内在的幾何}
+\statement{定義}{（測地線）} 曲面上の正則曲線 $\gamma$ の加速度が常に接平面に直交するとき，その曲線を測地線という（アフィンパラメータを用いる）．
+\statement{命題}{（測地線方程式）} $\gamma=X(c(t))$ が測地線となる必要十分条件は
+\[
+ \ddot c^k+\Gamma^k_{ij}(c)\dot c^i\dot c^j=0\quad(k=1,2)
+\]
+である．測地線の速さは一定である．
+\proofhead 二階連鎖律により $\gamma''=X_k\ddot c^k+X_{ij}\dot c^i\dot c^j$．Gauss公式で接成分を取ると上式を得る．また $(|\gamma'|^2)'=2\langle\gamma'',\gamma'\rangle=0$．\proofend
+\statement{命題}{（局所存在と一意性）} 初期点と非零初期接ベクトルに対し，十分小さい時間区間に一意な測地線が存在する．
+\proofhead $y=(c,\dot c)$ とおけば $y'=f(y)$ という滑らかな一階系になる．初期値 $y_0$ を中心とする定義域内の閉球で $|f|\le M$，$\|Df\|\le L$ とする．微分積分学Ⅱの線分上の平均値評価で $f$ はその球上Lipschitzである．$M\delta$ が球の半径以下かつ $L\delta<1$ となる $\delta>0$ を取ると，その球に値を取る連続関数の完備空間上で $y\mapsto y_0+\int_0^t f(y(s))\,ds$ は縮小写像である．位相空間論「Banachの不動点定理」により解が得られる．局所一意性と一定速度性から正則測地線となる．\proofend
+\statement{定理}{（長さの停留条件）} 単位速度曲線の固定端点を保つ任意の滑らかな曲面内変分について長さの第一変分が零であることと，測地線であることは同値である．
+\proofhead 変分 $\gamma_\varepsilon$ の変分ベクトル $V=\partial_\varepsilon\gamma_\varepsilon|_0$ は接ベクトルであり端点で零である．コンパクト区間上で速度は零から離れているので微分と積分を交換できる（差商の一様収束による）．部分積分により
+\[
+ \left.\frac{dL}{d\varepsilon}\right|_0
+ =\int\langle\gamma',V'\rangle\,dt=-\int\langle\gamma'',V\rangle\,dt.
+\]
+測地線なら右辺は零．逆に接成分が非零となる点があれば，その近傍の座標で接成分に非負の滑らかな台付き関数を掛けた $V$ を取れる．座標を $c+\varepsilon v$ と変化させればこの $V$ は実現され，右辺は負となり矛盾する．\proofend
+\statement{例題}{（球面の測地線）} 球面では単位速度測地線は $\gamma''=\lambda\gamma$ を満たす．$|\gamma|^2=r^2$ を二回微分して $\lambda=-1/r^2$．初期点 $p$ と単位初期速度 $v$ に対し $\gamma(t)=p\cos(t/r)+rv\sin(t/r)$ が解であり，大円の一部となる．
+\statement{問}{} 円柱の測地線が局所展開図上で直線となることを示せ．
+\statement{問}{} 回転面の単位速度測地線に対し $\rho(u)^2\dot v$ が一定となることを測地線方程式から示せ．
+以上で曲面の外在的な曲がり方と内在的な計量の関係を得た．多様体論では局所座標そのものを出発点とし，Riemann幾何学では第一基本形式に相当する計量を一般の多様体に与える．

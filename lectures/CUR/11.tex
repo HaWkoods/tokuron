@@ -1,0 +1,17 @@
+\lecture{第二基本形式と法曲率}
+\statement{定義}{（第二基本形式）} $II_p(\xi,\eta)=\langle A_p\xi,\eta\rangle$ と定める．その座標行列を $B=(b_{ij})$ とすると
+\[
+ b_{ij}=\langle X_{ij},n\rangle,\qquad [A]=G^{-1}B.
+\]
+最後の式は $B=G[A]$（自己随伴性を用いる）から従う．
+\statement{命題}{（座標変換）} $Y=X\circ\phi$ に対し，法線を同じ向きに選ぶと $B_Y=D\phi^t(B_X\circ\phi)D\phi$ である．
+\proofhead 二階連鎖律から $Y_{ij}$ には $X_{kl}\phi_i^k\phi_j^l$ と $X_k\phi_{ij}^k$ の和が現れる．後者は接平面に属するので法線との内積が零になる．\proofend
+\statement{定理}{（法曲率）} 単位速度曲線 $\gamma$ が曲面上にあり $\gamma(0)=p,\gamma'(0)=\xi$ なら
+\[
+ \langle\gamma''(0),n(p)\rangle=II_p(\xi,\xi).
+\]
+従って曲線の加速度の法線成分は曲線の選び方ではなく単位接方向のみによる．
+\proofhead $\langle\gamma',n(\gamma)\rangle=0$ を微分すると $\langle\gamma'',n\rangle=-\langle\gamma',dn(\gamma')\rangle$．定義を代入する．\proofend
+\statement{例題}{（法断面）} 単位接ベクトル $\xi$ と $n(p)$ が張る平面を $p$ を通るように取る．この平面と曲面との交線は $p$ の近傍で正則曲線となる．実際，$\xi$ に直交する接単位ベクトル $w$ を選び，$g(q)=\langle X(q)-p,w\rangle$ とおけば $Dg\ne0$ なので陰関数定理が適用できる．交線を単位速度化すると加速度は $\xi$ に直交し，かつ断面の平面内にあるので $n(p)$ に平行である．その符号付き曲率は $II(\xi,\xi)$ である．
+\statement{問}{} グラフ $X=(u,v,h)$ の第二基本形式を求めよ．
+\statement{問}{} 曲面上の単位速度曲線の曲率が法曲率の絶対値以上であることを示し，等号条件を求めよ．

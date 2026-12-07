@@ -1,0 +1,15 @@
+\lecture{接平面と法線}
+\statement{定義}{（接空間）} $p\in S$ に対し $T_pS$ を，$p$ を通る滑らかな曲線 $\gamma$ が $S$ 内を動くときの速度 $\gamma'(0)$ の全体とする．
+\statement{定理}{（接平面の座標表示）} $p=X(u,v)$ なら $T_pS=\operatorname{span}(X_u,X_v)$ である．特に二次元線形部分空間である．
+\proofhead $\gamma$ を局所座標で $\gamma=X\circ c$ と書ける．前回の局所逆写像の表示により $c$ は滑らかであるから連鎖律で速度は右辺に属する．逆に任意の $aX_u+bX_v$ は $X((u,v)+t(a,b))$ の速度である．\proofend
+\statement{系}{（等位面の接平面）} $S=f^{-1}(c)$ が第6回の条件を満たすなら $T_pS=\ker Df(p)=(\mathbb R\nabla f(p))^\perp$．
+\proofhead 曲線に沿って $f=c$ を微分すると左辺が核に含まれる．$Df(p)$ の階数は1であるから核は二次元であり，次元の一致で等号を得る．\proofend
+\statement{定義}{（単位法線）} $n=(X_u\times X_v)/|X_u\times X_v|$ を局所単位法線とする．座標変換 $\phi$ によって $Y=X\circ\phi$ とすれば
+\[
+ Y_1\times Y_2=(\det D\phi)(X_u\times X_v)
+\]
+である．従って法線は符号を除いて座標によらない．
+\statement{定義}{（向き付け）} 曲面全体で滑らかに変化する単位法線を選ぶことを向き付けという．滑らかさは各局所座標における合成で判定する．
+\statement{例題}{（球面とグラフ）} 球面では $n(p)=p/r$ が外向き法線である．グラフ $X(u,v)=(u,v,h(u,v))$ では $n=(-h_u,-h_v,1)/\sqrt{1+h_u^2+h_v^2}$ を選べる．
+\statement{問}{} 等位面の仮定のもとで $n=\nabla f/|\nabla f|$ が向き付けを与えることを示せ．
+\statement{問}{} トーラスの表示 $X(u,v)=((R+r\cos v)\cos u,(R+r\cos v)\sin u,r\sin v)$，$R>r>0$ の接平面と外向き単位法線を求めよ．

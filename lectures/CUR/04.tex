@@ -1,0 +1,14 @@
+\lecture{空間曲線の曲率と捩率}
+空間では接線の変化だけでなく，曲線を含む局所的な平面の回転も測る必要がある．外積 $x\times y$ は $\langle x\times y,z\rangle=\det(x,y,z)$ によって定める．成分表示から $|x\times y|^2=|x|^2|y|^2-\langle x,y\rangle^2$ が従う．
+\statement{定義}{（Frenet標構）} 単位速度空間曲線について $T=\alpha'$，$\kappa=|T'|$ とし，$\kappa>0$ の範囲で $N=T'/\kappa,\ B=T\times N$ とおく．捩率は $\tau=-\langle B',N\rangle$ と定める．
+\statement{命題}{（一般パラメータにおける曲率と捩率）} $\gamma'\times\gamma''\ne0$ なら
+\[
+ \kappa=\frac{|\gamma'\times\gamma''|}{|\gamma'|^3},\qquad
+ \tau=\frac{\det(\gamma',\gamma'',\gamma''')}{|\gamma'\times\gamma''|^2}.
+\]
+\proofhead $v=|\gamma'|$ とおくと $\gamma'=vT,\ \gamma''=v'T+v^2\kappa N$．したがって $\gamma'\times\gamma''=v^3\kappa B$．$B'$ は $B$ と $T$ に直交する（$\langle B,T\rangle=0$ を微分し $T'=\kappa N$ を用いる）から $B'=-\tau N$（ここで標構の微分は弧長による）．$\langle N',B\rangle=\tau$ であるから $\gamma'''$ の $B$ 成分は $v^3\kappa\tau$．行列式は $v^6\kappa^2\tau$ となる．\proofend
+\statement{命題}{（平面性の判定）} $\kappa>0$ の連結区間において $\tau=0$ であることと，曲線がある平面に含まれることは同値である．
+\proofhead $\tau=0$ なら $B'=0$ なので $B=B_0$．$\langle\alpha,B_0\rangle'=0$ より平面に含まれる．逆に曲線が平面に含まれれば $T,N$ はその平面に平行であり，連続な単位法線 $B$ は一定である．\proofend
+\statement{例題}{（円螺旋）} $\gamma(t)=(a\cos t,a\sin t,bt)$，$a>0$ では $\kappa=a/(a^2+b^2)$，$\tau=b/(a^2+b^2)$．$b=0$ のときのみ平面曲線となる．
+\statement{問}{} 外積の上記ノルム公式を成分計算で証明せよ．
+\statement{問}{} $\gamma(t)=(t,t^2,t^3)$ の曲率と捩率を求めよ．

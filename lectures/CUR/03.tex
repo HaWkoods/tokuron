@@ -1,0 +1,17 @@
+\lecture{平面曲線と符号付き曲率}
+単位速度の平面曲線について，接線の回転の速さを測る．$J(x,y)=(-y,x)$ とする．
+\statement{定義}{（符号付き曲率）} 単位速度曲線 $\alpha$ に対し $T=\alpha'$，$N=JT$ とおく．$T'=\kappa N$ を満たす実数値関数 $\kappa$ を符号付き曲率という．
+\statement{命題}{（平面のFrenet公式）} $T'=\kappa N,\ N'=-\kappa T$ であり，一般の正則パラメータについて
+\[
+ \kappa=\frac{\det(\gamma',\gamma'')}{|\gamma'|^3}.
+\]
+\proofhead $|T|^2=1$ を微分すると $T'\perp T$．$N'=JT'=-\kappa T$．$v=|\gamma'|$ として $\gamma'=vT,\ \gamma''=v'T+v^2\kappa N$ を得る．$\det(T,N)=1$ だから公式が従う．\proofend
+\statement{定理}{（平面曲線の基本定理）} 区間上の滑らかな実数値関数 $\kappa$ と初期点 $p$，単位初期接線 $T_0=(\cos\theta_0,\sin\theta_0)$ を与えると，それらをもつ単位速度曲線は一意に存在する．
+\proofhead $\theta(s)=\theta_0+\int_{s_0}^s\kappa(u)\,du$ とおき，
+\[
+ \alpha(s)=p+\int_{s_0}^s(\cos\theta(u),\sin\theta(u))\,du
+\]
+とすれば存在が従う．一意性のため，同じ曲率をもつ二つの接線 $T_1,T_2$ の差 $w$ を考えると $w'=\kappa Jw$，従って $(|w|^2)'=0$．初期値が零なら $w=0$ であり，初期点も等しいので曲線は一致する．\proofend
+\statement{例題}{（放物線の曲率）} $\gamma(t)=(t,t^2)$ では $\kappa=2/(1+4t^2)^{3/2}$．原点で最大となり，遠方では零に近づく．$\kappa\ne0$ なら $\alpha+\kappa^{-1}N$ を曲率中心という．原点の曲率中心は $(0,1/2)$ である．
+\statement{問}{} 曲率が一定の単位速度平面曲線は直線または円の一部であることを示せ．
+\statement{問}{} 楕円 $(a\cos t,b\sin t)$ の曲率を求め，最大・最小値を決定せよ．
