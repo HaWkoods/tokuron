@@ -1505,6 +1505,226 @@ theorem p15_9_stationary_scalar (L : ℝ → ℝ) (t d : ℝ)
   rw [← hd.deriv]
   exact hmin.deriv_eq_zero
 
+
+/-! Unit normals and moving frames: derive frame differentiation from
+actual derivatives and orthonormality, rather than postulating the three
+Frenet equations as the definition of a curve. -/
+
+theorem enorm_smul {n : ℕ} (a : ℝ) (v : V n) :
+    enorm (a • v) = |a| * enorm v := by
+  unfold enorm sqnorm
+  rw [dot_smul_left, dot_smul_right, ← mul_assoc, ← sq,
+    Real.sqrt_mul (sq_nonneg a), Real.sqrt_sq_eq_abs]
+
+theorem hasDerivAt_enorm {n : ℕ} {x : ℝ → V n} {v : V n} {t : ℝ}
+    (hx : HasDerivAt x v t) (hn : x t ≠ 0) :
+    HasDerivAt (fun s => enorm (x s)) (dot v (x t) / enorm (x t)) t := by
+  have hq : sqnorm (x t) ≠ 0 :=
+    fun h => hn ((sqnorm_eq_zero_iff _).mp h)
+  have h := (hasDerivAt_sqnorm hx).sqrt hq
+  change HasDerivAt (fun s => enorm (x s))
+    ((2*dot v (x t))/(2*enorm (x t))) t at h
+  apply h.congr_deriv
+  have hp := (enorm_pos hn).ne'
+  field_simp [hp] <;> ring
+
+theorem normalizing_unit {n : ℕ} (v : V n) (hv : v ≠ 0) :
+    sqnorm ((enorm v)⁻¹ • v) = 1 := by
+  have hp := (enorm_pos hv).ne'
+  unfold sqnorm
+  rw [dot_smul_left,dot_smul_right]
+  change (enorm v)⁻¹ * ((enorm v)⁻¹ * sqnorm v) = 1
+  rw [← enorm_sq]
+  field_simp [hp]
+
+-- CUR-P-4.7: curvature invariance, including parameter reversal.
+theorem p4_7_curvature (v a : V3) (p q : ℝ) (hp : p ≠ 0) :
+    spatialCurvature (p • v) (p^2 • a + q • v) =
+      spatialCurvature v a := by
+  unfold spatialCurvature
+  rw [cross_reparam, enorm_smul, enorm_smul, abs_pow, mul_pow]
+  by_cases hz : enorm v = 0
+  · simp [hz]
+  · field_simp [hz, abs_ne_zero.mpr hp] <;> ring
+
+-- CUR-P-3.7: actual sign change of signed curvature in the chain-rule jets.
+theorem p3_7_signed_reparam (v a : V2) (p q : ℝ) (hp : p ≠ 0) :
+    planeCurvature (p • v) (p^2 • a + q • v) =
+      (p / |p|) * planeCurvature v a := by
+  unfold planeCurvature
+  rw [p3_7_det, enorm_smul, mul_pow]
+  by_cases hz : enorm v = 0
+  · simp [hz]
+  · rcases lt_or_gt_of_ne hp with hn | hp'
+    · rw [abs_of_neg hn]
+      field_simp [hp,hz] <;> ring
+    · rw [abs_of_pos hp']
+      field_simp [hp,hz] <;> ring
+
+theorem cross_cross_right (x y z : V3) :
+    cross (cross x y) z = dot x z • y - dot y z • x := by
+  funext i
+  fin_cases i <;> simp [cross,dot3] <;> ring
+
+theorem orthogonal_frame_unique_zero (T N w : V3)
+    (hT : sqnorm T = 1) (hN : sqnorm N = 1) (hTN : dot T N = 0)
+    (hwT : dot w T = 0) (hwN : dot w N = 0)
+    (hwB : dot w (cross T N) = 0) : w = 0 := by
+  have hB : sqnorm (cross T N) = 1 := by
+    rw [lagrange_identity,hT,hN,hTN]
+    norm_num
+  have hc : cross (cross T N) w = 0 := by
+    rw [cross_cross_right,dot_comm T w,dot_comm N w,hwT,hwN]
+    simp
+  have h := lagrange_identity (cross T N) w
+  rw [hc,hB,dot_comm (cross T N) w,hwB] at h
+  have hz : sqnorm (0:V3) = 0 := by simp [sqnorm,dot]
+  rw [hz] at h
+  apply (sqnorm_eq_zero_iff w).mp
+  linarith
+
+theorem dot_sub_left {n : ℕ} (x y z : V n) :
+    dot (x-y) z = dot x z - dot y z := by
+  unfold dot
+  rw [← Finset.sum_sub_distrib]
+  apply Finset.sum_congr rfl
+  intro i _
+  change (x i-y i)*z i = _
+  ring
+
+theorem frame_decomposition (T N v : V3)
+    (hT : sqnorm T = 1) (hN : sqnorm N = 1) (hTN : dot T N = 0) :
+    v = dot v T • T + dot v N • N + dot v (cross T N) • cross T N := by
+  let B := cross T N
+  have hB : sqnorm B = 1 := by
+    dsimp [B]
+    rw [lagrange_identity,hT,hN,hTN]
+    norm_num
+  have hBT : dot B T = 0 := cross_left_orthogonal T N
+  have hBN : dot B N = 0 := cross_right_orthogonal T N
+  have hTB : dot T B = 0 := by rwa [dot_comm]
+  have hNB : dot N B = 0 := by rwa [dot_comm]
+  have hNT : dot N T = 0 := by rwa [dot_comm]
+  let w := v-(dot v T • T + dot v N • N + dot v B • B)
+  have hwT : dot w T = 0 := by
+    dsimp [w]
+    simp only [dot_sub_left,dot_add_left,dot_smul_left,hNT,hBT]
+    change dot v T-(dot v T*sqnorm T+dot v N*0+dot v B*0)=0
+    rw [hT]
+    ring
+  have hwN : dot w N = 0 := by
+    dsimp [w]
+    simp only [dot_sub_left,dot_add_left,dot_smul_left,hTN,hBN]
+    change dot v N-(dot v T*0+dot v N*sqnorm N+dot v B*0)=0
+    rw [hN]
+    ring
+  have hwB : dot w B = 0 := by
+    dsimp [w]
+    simp only [dot_sub_left,dot_add_left,dot_smul_left,hTB,hNB]
+    change dot v B-(dot v T*0+dot v N*0+dot v B*sqnorm B)=0
+    rw [hB]
+    ring
+  exact sub_eq_zero.mp (orthogonal_frame_unique_zero T N w hT hN hTN hwT hwN hwB)
+
+-- CUR-T-5.1: Frenet equations at a point of an actual differentiable
+-- orthonormal tangent/principal-normal pair. τ is defined by the binormal
+-- derivative, as in the manuscript.
+theorem t5_1_actual_frame
+    (T N : ℝ → V3) (t k : ℝ) (w : V3)
+    (hdT : HasDerivAt T (k • N t) t) (hdN : HasDerivAt N w t)
+    (hT : ∀ᶠ s in 𝓝 t, sqnorm (T s) = 1)
+    (hN : ∀ᶠ s in 𝓝 t, sqnorm (N s) = 1)
+    (hTN : ∀ᶠ s in 𝓝 t, dot (T s) (N s) = 0) :
+    let B : ℝ → V3 := fun s => cross (T s) (N s)
+    let τ := torsionFromFrame (deriv B t) (N t)
+    HasDerivAt N ((-k) • T t + τ • B t) t ∧
+      HasDerivAt B ((-τ) • N t) t := by
+  dsimp only
+  let B : ℝ → V3 := fun s => cross (T s) (N s)
+  let z : V3 := cross (k • N t) (N t) + cross (T t) w
+  have hdB : HasDerivAt B z t := hasDerivAt_cross hdT hdN
+  have hT0 := hT.self_of_nhds
+  have hN0 := hN.self_of_nhds
+  have hTN0 := hTN.self_of_nhds
+  have hwt : dot w (T t) = -k := by
+    have h := (hasDerivAt_dot hdT hdN).unique
+      ((hasDerivAt_const t (0:ℝ)).congr_of_eventuallyEq hTN)
+    rw [dot_smul_left,show dot (N t) (N t) = 1 from hN0,
+      dot_comm (T t) w] at h
+    linarith
+  have hwn : dot w (N t) = 0 := by
+    have h := (hasDerivAt_sqnorm hdN).unique
+      ((hasDerivAt_const t (1:ℝ)).congr_of_eventuallyEq hN)
+    linarith
+  have hBn : ∀ s, dot (B s) (N s) = 0 :=
+    fun s => cross_right_orthogonal (T s) (N s)
+  have hBt : ∀ s, dot (B s) (T s) = 0 :=
+    fun s => cross_left_orthogonal (T s) (N s)
+  have hB : ∀ᶠ s in 𝓝 t, sqnorm (B s) = 1 := by
+    filter_upwards [hT,hN,hTN] with s hs hn htn
+    dsimp [B]
+    rw [lagrange_identity,hs,hn,htn]
+    norm_num
+  have hzt : dot z (T t) = 0 := by
+    have h := (hasDerivAt_dot hdB hdT).unique
+      ((hasDerivAt_const t (0:ℝ)).congr_of_eventuallyEq
+        (Filter.Eventually.of_forall hBt))
+    rw [dot_smul_right,hBn t] at h
+    linarith
+  have hzz : dot z (B t) = 0 := by
+    have h := (hasDerivAt_sqnorm hdB).unique
+      ((hasDerivAt_const t (1:ℝ)).congr_of_eventuallyEq hB)
+    linarith
+  have hzw : dot z (N t) = -dot w (B t) := by
+    have h := (hasDerivAt_dot hdB hdN).unique
+      ((hasDerivAt_const t (0:ℝ)).congr_of_eventuallyEq
+        (Filter.Eventually.of_forall hBn))
+    rw [dot_comm (B t) w] at h
+    linarith
+  have hw := frame_decomposition (T t) (N t) w hT0 hN0 hTN0
+  have hz := frame_decomposition (T t) (N t) z hT0 hN0 hTN0
+  change w = dot w (T t) • T t + dot w (N t) • N t + dot w (B t) • B t at hw
+  change z = dot z (T t) • T t + dot z (N t) • N t + dot z (B t) • B t at hz
+  rw [hwt,hwn,zero_smul,add_zero] at hw
+  rw [hzt,hzz,zero_smul,zero_add,add_zero] at hz
+  change HasDerivAt N ((-k) • T t +
+      torsionFromFrame (deriv B t) (N t) • B t) t ∧
+    HasDerivAt B ((-torsionFromFrame (deriv B t) (N t)) • N t) t
+  rw [hdB.deriv]
+  unfold torsionFromFrame
+  refine ⟨hdN.congr_deriv ?_,hdB.congr_deriv ?_⟩
+  · rw [hzw,neg_neg]
+    exact hw
+  · simpa using hz
+
+-- CUR-P-4.3, forward implication on a connected open interval, using the
+-- actual Frenet derivative of the binormal.
+theorem p4_3_plane_of_zero_torsion (I : Set ℝ) (hI : IsOpen I)
+    (hconn : IsPreconnected I) (α T B : ℝ → V3) (s₀ : ℝ)
+    (hs₀ : s₀ ∈ I)
+    (hdα : ∀ s ∈ I, HasDerivAt α (T s) s)
+    (hdB : ∀ s ∈ I, HasDerivAt B 0 s)
+    (hB : ∀ s ∈ I, sqnorm (B s) = 1)
+    (hTB : ∀ s ∈ I, dot (T s) (B s) = 0) :
+    ∃ (b : V3) (c : ℝ), sqnorm b = 1 ∧
+      ∀ s ∈ I, dot (α s) b = c := by
+  have hb : ∀ s ∈ I, B s = B s₀ := by
+    intro s hs
+    exact hI.is_const_of_deriv_eq_zero hconn (f := B)
+      (fun t ht => (hdB t ht).differentiableAt.differentiableWithinAt)
+      (fun t ht => (hdB t ht).deriv) hs hs₀
+  have hzero : ∀ s ∈ I, HasDerivAt (fun t => dot (α t) (B s₀)) 0 s := by
+    intro s hs
+    have h := hasDerivAt_dot (hdα s hs) (hasDerivAt_const s (B s₀))
+    have ht : dot (T s) (B s₀) = 0 := by rw [← hb s hs]; exact hTB s hs
+    have hz : dot (α s) (0:V3) = 0 := by simp [dot]
+    simpa [ht,hz] using h
+  refine ⟨B s₀,dot (α s₀) (B s₀),hB s₀ hs₀,?_⟩
+  intro s hs
+  exact hI.is_const_of_deriv_eq_zero hconn (f := fun t => dot (α t) (B s₀))
+    (fun t ht => (hzero t ht).differentiableAt.differentiableWithinAt)
+    (fun t ht => (hzero t ht).deriv) hs hs₀
+
 end
 end Tokuron.CUR
 
@@ -1686,4 +1906,15 @@ namespace Tokuron.CUR
 #print axioms intrinsicDistance
 #print axioms p15_12_intrinsic_lower
 #print axioms p15_9_stationary_scalar
+#print axioms enorm_smul
+#print axioms hasDerivAt_enorm
+#print axioms normalizing_unit
+#print axioms p4_7_curvature
+#print axioms p3_7_signed_reparam
+#print axioms cross_cross_right
+#print axioms orthogonal_frame_unique_zero
+#print axioms dot_sub_left
+#print axioms frame_decomposition
+#print axioms t5_1_actual_frame
+#print axioms p4_3_plane_of_zero_torsion
 end Tokuron.CUR
