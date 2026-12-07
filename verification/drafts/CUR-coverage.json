@@ -67,8 +67,8 @@
     }
   ],
   "target_count": 105,
-  "partial_candidate_count": 99,
-  "unformalized_count": 6,
+  "partial_candidate_count": 100,
+  "unformalized_count": 5,
   "complete_verified_count": 0,
   "execution": "Diagnostic 012: four errors in lower-bound partition construction; repaired, pending new diagnostic.",
   "audit_declarations": [
@@ -349,7 +349,17 @@
     "similarity_derivative",
     "chartChristoffel",
     "chartChristoffel_eq_of_metric_germ",
-    "c15_6_equal_metric_residual"
+    "c15_6_equal_metric_residual",
+    "LinearSolutionOn",
+    "linear_short_interval",
+    "linear_glue_intervals",
+    "linear_interval_pow_bound",
+    "p5_2_compact_linear_exists",
+    "p5_2_open_linear_unique",
+    "rightMatrixOperator",
+    "rightMatrixOperator_continuous",
+    "p5_2_matrix_compact_exists",
+    "local_smooth_system_exists"
   ],
   "targets": [
     {
@@ -888,8 +898,17 @@
       "id": "CUR-P-5.2",
       "title": "線形系の存在と一意性",
       "lecture": 5,
-      "status": "not_formalized",
-      "declarations": [],
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "LinearSolutionOn",
+        "linear_short_interval",
+        "linear_glue_intervals",
+        "linear_interval_pow_bound",
+        "p5_2_compact_linear_exists",
+        "p5_2_open_linear_unique",
+        "rightMatrixOperator",
+        "p5_2_matrix_compact_exists"
+      ],
       "statement_tex": "連続な行列関数 $A$ と初期行列 $Y_0$ に対し $Y'=YA,\\ Y(s_0)=Y_0$ は区間全体で一意に解をもつ．",
       "source": {
         "path": "lectures/CUR/05.tex",
@@ -2029,7 +2048,8 @@
       "status": "partial_candidate_unexecuted",
       "declarations": [
         "p15_3_local_system",
-        "p15_3_local_system_unique"
+        "p15_3_local_system_unique",
+        "local_smooth_system_exists"
       ],
       "statement_tex": "初期点と非零初期接ベクトルに対し，十分小さい時間区間に一意な測地線が存在する．",
       "source": {
@@ -2159,7 +2179,8 @@
     "Normal sign theorem on a connected coordinate domain and affine-plane containment on a flat connected chart; need global chart gluing for flat surfaces, and ambient-to-tangent derivative correspondence for shape operator.",
     "Euclidean L² norm equivalence, chord bound, polygonal upper bound and local chord approximation error candidates added. Uniform-partition lower bound and interval-local extension remain unproved; no claim of length formula completion.",
     "Added uniform-partition lower estimate and both-direction length formula for globally C¹ curves. These proofs are not yet compiled; the interval-local formulation still needs completion.",
-    "Taylor expansions for actual globally C^3 curves and normal sections, similarity jets via determinant and orthogonality, and equality of coordinate geodesic residuals derived from metric germs. Local Taylor wrapper, full geometric Frenet/second form bridges, similarity higher derivatives and geometric geodesic equivalence remain. New code unexecuted."
+    "Taylor expansions for actual globally C^3 curves and normal sections, similarity jets via determinant and orthogonality, and equality of coordinate geodesic residuals derived from metric germs. Local Taylor wrapper, full geometric Frenet/second form bridges, similarity higher derivatives and geometric geodesic equivalence remain. New code unexecuted.",
+    "Linear system existence on compact intervals derived from a uniform-in-initial-value Picard bound, bisection, and gluing actual one-sided derivatives; uniqueness on compact subinterval interior. Unbounded/open interval exhaustion and full smooth Frenet reconstruction remain. New code not compiled yet."
   ],
   "diagnostic_runs": [
     {
