@@ -1666,7 +1666,7 @@ theorem t5_1_actual_frame
   change w = dot w (T t) • T t + dot w (N t) • N t + dot w (B t) • B t at hw
   change z = dot z (T t) • T t + dot z (N t) • N t + dot z (B t) • B t at hz
   rw [hwt,hwn,zero_smul,add_zero] at hw
-  rw [hzt,hzz,zero_smul,zero_add,add_zero] at hz
+  simp only [hzt,hzz,zero_smul,zero_add,add_zero] at hz
   change HasDerivAt N ((-k) • T t +
       torsionFromFrame (deriv B t) (N t) • B t) t ∧
     HasDerivAt B ((-torsionFromFrame (deriv B t) (N t)) • N t) t
@@ -1704,6 +1704,130 @@ theorem p4_3_plane_of_zero_torsion (I : Set ℝ) (hI : IsOpen I)
   exact hI.is_const_of_deriv_eq_zero hconn (f := fun t => dot (α t) (B s₀))
     (fun t ht => (hzero t ht).differentiableAt.differentiableWithinAt)
     (fun t ht => (hzero t ht).deriv) hs hs₀
+
+
+/-! Smooth moving frames: differentiate the frame equations and apply
+symmetry of the actual second Fréchet derivative. This closes the analytic
+mixed-derivative bridge to the coefficient compatibility lemma. -/
+
+def coordinateBasis (i : Fin 2) : V2 := fun j => if j=i then 1 else 0
+
+def partial {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (f : V2 → F) (i : Fin 2) (x : V2) : F :=
+  fderiv ℝ f x (coordinateBasis i)
+
+theorem hasDerivAt_affine_line (x a : V2) :
+    HasDerivAt (fun t : ℝ => x+t • a) a 0 := by
+  simpa using ((hasDerivAt_id (0:ℝ)).smul_const a).const_add x
+
+theorem hasDerivAt_direction {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (f : V2 → F) (i : Fin 2) (x : V2) (hf : DifferentiableAt ℝ f x) :
+    HasDerivAt (fun t : ℝ => f (x+t • coordinateBasis i)) (partial f i x) 0 := by
+  exact hf.hasFDerivAt.comp_hasDerivAt_of_eq 0
+    (hasDerivAt_affine_line x (coordinateBasis i)) (by simp)
+
+theorem mixed_partial_derivative {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (f : V2 → F) (i j : Fin 2) (x : V2) (hf : ContDiffAt ℝ 2 f x) :
+    partial (partial f j) i x = partial (partial f i) j x := by
+  have hd : DifferentiableAt ℝ (fderiv ℝ f) x :=
+    (hf.fderiv_right (m:=1) (by norm_num)).differentiableAt (by norm_num)
+  have hder (k l : Fin 2) : partial (partial f l) k x =
+      fderiv ℝ (fderiv ℝ f) x (coordinateBasis k) (coordinateBasis l) := by
+    have h := (hasDerivAt_direction (fderiv ℝ f) k x hd).clm_apply
+      (hasDerivAt_const (0:ℝ) (coordinateBasis l))
+    have hdiff : DifferentiableAt ℝ (partial f l) x :=
+      ((hf.fderiv_right (m:=1) (by norm_num)).clm_apply contDiffAt_const).differentiableAt (by norm_num)
+    have h' := hasDerivAt_direction (partial f l) k x hdiff
+    have h'' := h'.unique h
+    simpa [partial] using h''
+  rw [hder,hder]
+  exact (hf.isSymmSndFDerivAt (by norm_num [minSmoothness])).eq _ _
+
+theorem partial_matProd (F A : V2 → Mat3) (i : Fin 2) (x : V2)
+    (hF : DifferentiableAt ℝ F x) (hA : DifferentiableAt ℝ A x) :
+    partial (fun y => matProd (F y) (A y)) i x =
+      matProd (partial F i x) (A x) + matProd (F x) (partial A i x) := by
+  have hF' := hasDerivAt_direction F i x hF
+  have hA' := hasDerivAt_direction A i x hA
+  have hProd : DifferentiableAt ℝ (fun y => matProd (F y) (A y)) x := by
+    unfold matProd
+    fun_prop
+  have hleft := hasDerivAt_direction (fun y => matProd (F y) (A y)) i x hProd
+  funext l k
+  have hright := hasDerivAt_frameProduct
+    (hasDerivAt_pi.mp hF' |> fun h a b => (hasDerivAt_pi.mp (h a)) b)
+    (hasDerivAt_pi.mp hA' |> fun h a b => (hasDerivAt_pi.mp (h a)) b) l k
+  have hl := (hasDerivAt_pi.mp ((hasDerivAt_pi.mp hleft) l)) k
+  simpa using hl.unique hright
+
+-- CUR-T-13.2: frame compatibility follows from actual C² mixed derivatives
+-- and the first-order moving-frame equations on a neighborhood.
+theorem frameCompatibility_of_derivatives
+    (F U V : V2 → Mat3) (x : V2)
+    (hF : ContDiffAt ℝ 2 F x)
+    (hU : DifferentiableAt ℝ U x) (hV : DifferentiableAt ℝ V x)
+    (hinj : Function.Injective (matProd (F x)))
+    (h1 : partial F 0 =ᶠ[𝓝 x] fun y => matProd (F y) (U y))
+    (h2 : partial F 1 =ᶠ[𝓝 x] fun y => matProd (F y) (V y)) :
+    partial V 0 x-partial U 1 x+
+      matProd (U x) (V x)-matProd (V x) (U x)=0 := by
+  have hd : DifferentiableAt ℝ F x := hF.differentiableAt (by norm_num)
+  have hm := mixed_partial_derivative F 0 1 x hF
+  have hl : partial (partial F 1) 0 x =
+      partial (fun y => matProd (F y) (V y)) 0 x := by
+    unfold partial
+    rw [h2.fderiv_eq]
+  have hr : partial (partial F 0) 1 x =
+      partial (fun y => matProd (F y) (U y)) 1 x := by
+    unfold partial
+    rw [h1.fderiv_eq]
+  rw [hl,hr,partial_matProd F V 0 x hd hV,partial_matProd F U 1 x hd hU,
+    h1.self_of_nhds,h2.self_of_nhds] at hm
+  exact frameCompatibility (F x) (U x) (V x) (partial U 1 x) (partial V 0 x) hinj hm
+
+/-! Local ODE uniqueness and preservation of inner products along
+parallel fields. -/
+
+-- CUR-P-15.3: actual local uniqueness of the autonomous first-order
+-- system in a neighborhood of its initial value.
+theorem p15_3_local_system_unique {n : ℕ} (f : V n → V n) (y₀ : V n)
+    (hf : ContDiffAt ℝ 1 f y₀) (g h : ℝ → V n)
+    (hg₀ : g 0 = y₀) (hh₀ : h 0 = y₀)
+    (hg : ∀ᶠ t in 𝓝 (0:ℝ), HasDerivAt g (f (g t)) t)
+    (hh : ∀ᶠ t in 𝓝 (0:ℝ), HasDerivAt h (f (h t)) t) :
+    g =ᶠ[𝓝 (0:ℝ)] h := by
+  obtain ⟨K,S,hS,hLip⟩ := hf.exists_lipschitzOnWith
+  have hgc : ContinuousAt g 0 := hg.self_of_nhds.continuousAt
+  have hhc : ContinuousAt h 0 := hh.self_of_nhds.continuousAt
+  have hgS : ∀ᶠ t in 𝓝 (0:ℝ), g t ∈ S :=
+    hgc (hg₀.symm ▸ hS)
+  have hhS : ∀ᶠ t in 𝓝 (0:ℝ), h t ∈ S :=
+    hhc (hh₀.symm ▸ hS)
+  exact ODE_solution_unique_of_eventually
+    (v := fun _ => f) (s := fun _ => S)
+    (Filter.Eventually.of_forall fun _ => hLip)
+    (hg.and hgS) (hh.and hhS) (hg₀.trans hh₀.symm)
+
+-- CUR-P-13.9: actual parallel fields with normal ambient derivatives
+-- preserve the metric along a connected open parameter interval.
+theorem p13_9_parallel_inner_constant (I : Set ℝ) (hI : IsOpen I)
+    (hconn : IsPreconnected I) (V W n : ℝ → V3) (a b : ℝ → ℝ)
+    (hV : ∀ t ∈ I, HasDerivAt V (a t • n t) t)
+    (hW : ∀ t ∈ I, HasDerivAt W (b t • n t) t)
+    (hVn : ∀ t ∈ I, dot (n t) (V t) = 0)
+    (hWn : ∀ t ∈ I, dot (n t) (W t) = 0)
+    {s t : ℝ} (hs : s ∈ I) (ht : t ∈ I) :
+    dot (V s) (W s) = dot (V t) (W t) := by
+  have hz : ∀ t ∈ I, HasDerivAt (fun x => dot (V x) (W x)) 0 t := by
+    intro t ht
+    have h := hasDerivAt_dot (hV t ht) (hW t ht)
+    rw [dot_smul_left,dot_smul_right,dot_comm (V t) (n t),hVn t ht,hWn t ht,
+      mul_zero,mul_zero,add_zero] at h
+    exact h
+  exact hI.is_const_of_deriv_eq_zero hconn
+    (f := fun t => dot (V t) (W t))
+    (fun t ht => (hz t ht).differentiableAt.differentiableWithinAt)
+    (fun t ht => (hz t ht).deriv) hs ht
 
 end
 end Tokuron.CUR
@@ -1897,4 +2021,13 @@ namespace Tokuron.CUR
 #print axioms frame_decomposition
 #print axioms t5_1_actual_frame
 #print axioms p4_3_plane_of_zero_torsion
+#print axioms coordinateBasis
+#print axioms partial
+#print axioms hasDerivAt_affine_line
+#print axioms hasDerivAt_direction
+#print axioms mixed_partial_derivative
+#print axioms partial_matProd
+#print axioms frameCompatibility_of_derivatives
+#print axioms p15_3_local_system_unique
+#print axioms p13_9_parallel_inner_constant
 end Tokuron.CUR
