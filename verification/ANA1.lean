@@ -6219,6 +6219,95 @@ theorem p8_8_termwise_integral_D (a : ℕ → ℂ) (x : ℝ)
     rw [(complex_darboux_interval_bridge x 0 h' _ hi').2,← intervalIntegral.integral_symm]
     exact hFTC
 
+
+
+-- Coordinate partial derivatives along the real and imaginary axes.
+def CRPartialX (f : ℂ → ℂ) (z : ℂ) : ℂ :=
+  deriv (fun t : ℝ => f (z+(t : ℂ))) 0
+
+def CRPartialY (f : ℂ → ℂ) (z : ℂ) : ℂ :=
+  deriv (fun t : ℝ => f (z+(t : ℂ)*Complex.I)) 0
+
+theorem cr_directional_derivatives_D (f : ℂ → ℂ) (z : ℂ) (L : ℂ →L[ℝ] ℂ)
+    (h : HasFDerivAt f L z) :
+    HasDerivAt (fun t : ℝ => f (z+(t : ℂ))) (L 1) 0 ∧
+    HasDerivAt (fun t : ℝ => f (z+(t : ℂ)*Complex.I)) (L Complex.I) 0 := by
+  have h₁ : HasDerivAt (fun t : ℝ => z+(t : ℂ)) 1 0 := by
+    simpa using (Complex.ofRealCLM.hasFDerivAt.hasDerivAt (x := (0 : ℝ))).const_add z
+  have h₂ : HasDerivAt (fun t : ℝ => z+(t : ℂ)*Complex.I) Complex.I 0 := by
+    simpa using ((Complex.ofRealCLM.hasFDerivAt.hasDerivAt (x := (0 : ℝ))).mul_const Complex.I).const_add z
+  exact ⟨(by simpa using h.comp_hasDerivAt 0 h₁),
+    (by simpa using h.comp_hasDerivAt 0 h₂)⟩
+
+theorem cr_coordinate_entries_D (f : ℂ → ℂ) (z : ℂ) (L : ℂ →L[ℝ] ℂ)
+    (h : HasFDerivAt f L z) :
+    deriv (fun t : ℝ => (f (z+(t : ℂ))).re) 0 = (L 1).re ∧
+    deriv (fun t : ℝ => (f (z+(t : ℂ))).im) 0 = (L 1).im ∧
+    deriv (fun t : ℝ => (f (z+(t : ℂ)*Complex.I)).re) 0 = (L Complex.I).re ∧
+    deriv (fun t : ℝ => (f (z+(t : ℂ)*Complex.I)).im) 0 = (L Complex.I).im := by
+  obtain ⟨hx,hy⟩ := cr_directional_derivatives_D f z L h
+  exact ⟨(Complex.reCLM.hasFDerivAt.comp_hasDerivAt 0 hx).deriv,
+    (Complex.imCLM.hasFDerivAt.comp_hasDerivAt 0 hx).deriv,
+    (Complex.reCLM.hasFDerivAt.comp_hasDerivAt 0 hy).deriv,
+    (Complex.imCLM.hasFDerivAt.comp_hasDerivAt 0 hy).deriv⟩
+
+theorem cr_real_linear_equivalence_D (f : ℂ → ℂ) (z : ℂ) :
+    DifferentiableAt ℂ f z ↔
+      ∃ L : ℂ →L[ℝ] ℂ, HasFDerivAt f L z ∧
+        ∀ c v : ℂ, L (c*v)=c*L v := by
+  constructor
+  · intro h
+    obtain ⟨L,hL,h₁,h₂,hd⟩ := p10_2_cr_forward f z (deriv f z) h.hasDerivAt
+    have hmul := (p10_2_cr_matrix L).mp ⟨h₁,h₂⟩
+    refine ⟨L,hL,fun c v => ?_⟩
+    rw [hmul,hmul v]
+    ring
+  · rintro ⟨L,hL,hlin⟩
+    have he := hlin Complex.I 1
+    rw [mul_one] at he
+    have hcr := (p10_2_cr_matrix L).mpr ((real_linear_mul_I_iff L).mp he)
+    exact (p10_2_cr_converse f z L hL hcr).differentiableAt
+
+theorem p10_2_coordinate_CR_D (f : ℂ → ℂ) (z : ℂ) (d : ℂ)
+    (hd : HasDerivAt f d z) :
+    deriv (fun t : ℝ => (f (z+(t : ℂ))).re) 0 =
+      deriv (fun t : ℝ => (f (z+(t : ℂ)*Complex.I)).im) 0 ∧
+    deriv (fun t : ℝ => (f (z+(t : ℂ)*Complex.I)).re) 0 =
+      -deriv (fun t : ℝ => (f (z+(t : ℂ))).im) 0 ∧
+    d = (deriv (fun t : ℝ => (f (z+(t : ℂ))).re) 0 : ℂ)+
+      (deriv (fun t : ℝ => (f (z+(t : ℂ))).im) 0 : ℂ)*Complex.I := by
+  obtain ⟨L,hL,h₁,h₂,he⟩ := p10_2_cr_forward f z d hd
+  obtain ⟨hx,hy,hix,hiy⟩ := cr_coordinate_entries_D f z L hL
+  rw [hx,hy,hix,hiy,← he]
+  exact ⟨h₁,h₂,(Complex.re_add_im (L 1)).symm⟩
+
+-- Real C¹ coordinate functions imply real Fréchet differentiability.
+-- The coordinate equations therefore imply complex differentiability
+-- throughout the open domain, not just at one point.
+theorem p10_2_C1_coordinates_D (f : ℂ → ℂ) (U : Set ℂ) (hU : IsOpen U)
+    (hu : ContDiffOn ℝ 1 (fun z => (f z).re) U)
+    (hv : ContDiffOn ℝ 1 (fun z => (f z).im) U)
+    (hcr : ∀ z ∈ U,
+      deriv (fun t : ℝ => (f (z+(t : ℂ))).re) 0 =
+        deriv (fun t : ℝ => (f (z+(t : ℂ)*Complex.I)).im) 0 ∧
+      deriv (fun t : ℝ => (f (z+(t : ℂ)*Complex.I)).re) 0 =
+        -deriv (fun t : ℝ => (f (z+(t : ℂ))).im) 0) :
+    DifferentiableOn ℂ f U := by
+  intro z hz
+  have hreal : DifferentiableAt ℝ f z := by
+    have hur := ((hu z hz).differentiableWithinAt (by norm_num)).differentiableAt (hU.mem_nhds hz)
+    have hvr := ((hv z hz).differentiableWithinAt (by norm_num)).differentiableAt (hU.mem_nhds hz)
+    have hre := Complex.ofRealCLM.differentiableAt.comp z hur
+    have him := (Complex.ofRealCLM.differentiableAt.comp z hvr).mul_const Complex.I
+    have he : (fun w => ((f w).re : ℂ)+((f w).im : ℂ)*Complex.I)=f :=
+      funext (fun w => Complex.re_add_im (f w))
+    exact he ▸ hre.add him
+  let L := fderiv ℝ f z
+  obtain ⟨hx,hy,hix,hiy⟩ := cr_coordinate_entries_D f z L hreal.hasFDerivAt
+  have hc := hcr z hz
+  rw [hx,hy,hix,hiy] at hc
+  exact (p10_2_cr_converse f z L hreal.hasFDerivAt hc).differentiableAt.differentiableWithinAt
+
 -- Axiom audit of every declaration in this development file.
 #print axioms d1_1
 #print axioms p1_2
@@ -6689,5 +6778,12 @@ theorem p8_8_termwise_integral_D (a : ℕ → ℂ) (x : ℝ)
 #print axioms primitivePower_radius_D
 #print axioms primitivePower_value_D
 #print axioms p8_8_termwise_integral_D
+#print axioms CRPartialX
+#print axioms CRPartialY
+#print axioms cr_directional_derivatives_D
+#print axioms cr_coordinate_entries_D
+#print axioms cr_real_linear_equivalence_D
+#print axioms p10_2_coordinate_CR_D
+#print axioms p10_2_C1_coordinates_D
 end
 end Tokuron.ANA1
