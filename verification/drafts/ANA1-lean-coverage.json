@@ -5,11 +5,11 @@
   "ledger_blob": "b99fdfa03d5fa1622778bce0e6a91ff914056049",
   "pdf_blob": "6094d4758c764f432dc96075d20eebe3ba3db0c6",
   "lean_path": "verification/ANA1.lean",
-  "lean_blob": "2768cf12fb42fd988a3652d40cfe555b9aef5c77",
-  "lean_commit": "1c3183f3d4e01b7020faadf49db66fd8ab55861f",
+  "lean_blob": "99ec2500746473cf666132e8ff9cba8382767cab",
+  "lean_commit": "d97aa8406dda606d57e3cbafccf4775a798c11e0",
   "counts": {
-    "full_candidate": 86,
-    "partial_candidate": 3
+    "full_candidate": 87,
+    "partial_candidate": 2
   },
   "targets": [
     {
@@ -638,13 +638,20 @@
     {
       "id": "ANA1-P-10.2",
       "title": "複素微分と実全微分",
-      "status": "partial_candidate",
+      "status": "full_candidate",
       "declarations": [
         "p10_2_real",
         "real_linear_mul_I_iff",
         "p10_2_cr_matrix",
         "p10_2_cr_converse",
-        "p10_2_cr_forward"
+        "p10_2_cr_forward",
+        "CRPartialX",
+        "CRPartialY",
+        "cr_directional_derivatives_D",
+        "cr_coordinate_entries_D",
+        "cr_real_linear_equivalence_D",
+        "p10_2_coordinate_CR_D",
+        "p10_2_C1_coordinates_D"
       ],
       "execution": "not_run"
     },
@@ -1091,7 +1098,7 @@
       "execution": "not_run"
     }
   ],
-  "theorem_audits": 396,
+  "theorem_audits": 401,
   "notes": [
     "full_candidate は全主張に対応する候補であり、型検査・意味照合未完。exact? は実行前の探索戦術。",
     "partial_candidate の補助結果は対象の完成に数えない。Riemann・Bochner積分の同一性は未証明。",
@@ -1125,9 +1132,10 @@
     "C²級周期関数について、導関数の周期性、指数関数の微分、部分積分によるFourier係数の微分関係、コンパクト区間上の二階導関数の有界性と1/k²評価、絶対可和性、円周上のMathlib定理とRiemann係数の橋渡し、M判定法による対称部分和の一様収束を記述。15.3を全主張候補に更新。型検査前。",
     "D-12.3の注意に対し、周期格子上で1、それ以外で0の周期関数を構成。有限個の不連続点を持つ有界関数のRiemann可積分性を利用し、周期内で零測度の点を除き0であることから平均二乗ノルム0かつ点ごとには非零である反例を記述。連続関数上の内積公理・逆評価の不成立はP-12.7の別課題。型検査前。",
     "冪級数微分後の係数を(n+1)a_{n+1}で定義し、MathlibのderivSeriesの半径下界・係数ノルム評価と、逆方向の可和性比較により半径一致を記述。複素微分定理から実変数への制限、帰納的高階微分公式（添字をn+kへ移した積）、原点の係数復元と実軸近傍での一意性、複素微分反復を追加。8.3/8.4/10.4を全主張候補へ。型検査前。",
-    "8.8の前半：原始関数の係数列を0とa_n/(n+1)で定義し、微分後の係数と半径一致、微積分基本定理とDarboux橋渡しにより正負のx双方の向き付きRiemann積分の式を記述。中心移動の明示的二項係数式とその絶対収束が未完のため部分候補のまま。新規コードの近傍微分等のAPIを一部修正。型検査前。"
+    "8.8の前半：原始関数の係数列を0とa_n/(n+1)で定義し、微分後の係数と半径一致、微積分基本定理とDarboux橋渡しにより正負のx双方の向き付きRiemann積分の式を記述。中心移動の明示的二項係数式とその絶対収束が未完のため部分候補のまま。新規コードの近傍微分等のAPIを一部修正。型検査前。",
+    "10.2：実・虚軸方向の微分を実全微分の1,Iでの値と同定し、実部・虚部の四偏微分の公式、複素線形性との同値性、開集合上のC¹座標関数のCR方程式から正則性を導く候補を追加。型検査前。"
   ],
-  "declaration_audits": 469,
+  "declaration_audits": 476,
   "auxiliary_developments": [
     {
       "name": "Darboux_to_interval_integral",
