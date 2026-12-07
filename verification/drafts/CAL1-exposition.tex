@@ -1,0 +1,580 @@
+\documentclass[a4paper,11pt,nomag,dvipdfmx]{jsarticle}
+\usepackage{amsmath,amssymb,amsthm}
+\input{../../tex/tokuron-layout.tex}
+\newcommand{\R}{\mathbb R}\newcommand{\N}{\mathbb N}\newcommand{\Q}{\mathbb Q}
+\theoremstyle{definition}\newtheorem{thm}{定理}[section]\newtheorem{prop}[thm]{命題}\theoremstyle{definition}\newtheorem{defn}[thm]{定義}\newtheorem{ex}[thm]{例}\newtheorem{remark}[thm]{注意}
+\newtheorem{worked}[thm]{例題}\newtheorem{problem}[thm]{問}
+\renewcommand{\proofname}{証明}
+\newenvironment{sol}{\begin{proof}[解]}{\end{proof}}
+\usepackage[dvipdfmx,bookmarksnumbered=true,hidelinks]{hyperref}
+\usepackage{pxjahyper}
+\tokuronheader{微分積分学 I}
+\begin{document}
+\title{微分積分学 I\\\large 講義レジュメ}
+\author{特論}\date{}\maketitle
+本講義では実数の順序と連続性を出発点とし，数列と関数の極限を経て微分法を展開する．最後に Taylor の定理と Newton 法の収束を扱う．自然数は0から始める．
+\section*{前提知識と記号}
+本講義では，集合と写像の初歩（所属，包含，集合演算，直積，像，合成，単射・全射・全単射），命題論理と量化，数学的帰納法と自然数の再帰的定義，整数・有理数の構成と初等整数論（整除，偶奇，既約分数），および初等幾何（弧度法，単位円による三角関数の定義，加法定理，扇形の面積と三角形の面積の比較）を前提とする．可算個の対象を順次選ぶ操作には通常の集合論の選択原理を用いる．解析学の極限公式は前提としない．実数の構成に先立つ代数的な等式変形，整数の順序と自然数の整列性も既知とする．実数の構成は行わず，第2回で述べる公理を採用する．これら以外の解析学・代数学の概念は本文で導入する．
+$\N=\{0,1,2,\ldots\}$，$\mathbb Z$，$\Q$，$\R$ はそれぞれ自然数，整数，有理数，実数の集合を表す．$\iff$ は必要十分条件を表す．$\{x\in X:P(x)\}$ は条件 $P$ を満たす $X$ の元の集合である．二項関係とは直積 $X\times X$ の部分集合であり，$(a,b)$ がその部分集合に属することを $a\mathrel{R}b$ と書く．有限和・有限積はそれぞれ $\sum,\prod$ で表し，空和は0，空積は1とする．添字 $k$ の範囲を $0\le k<N$ とする有限和を $\sum_{k<N}$ と略記する．
+\clearpage
+{\small\setlength{\parskip}{0pt}\tableofcontents}\clearpage
+\section{順序体と絶対値}
+極限の定義では二つの数の差を絶対値で評価する．まず演算と順序の公理から，その評価に必要な不等式を導く．有理数にも同じ性質があるが，次回には有理数では不足する公理を導入する．
+
+\begin{defn}[二項演算] 集合 $X$ に対する写像 $X\times X\to X$ を二項演算という．その値を $x*y$ と書くとき，任意の $x,y,z\in X$ について $(x*y)*z=x*(y*z)$ が成り立つことを結合律，$x*y=y*x$ が成り立つことを交換律という．結合律を満たす演算を結合的，交換律を満たす演算を可換という．全ての $x$ について $e*x=x*e=x$ となる $e$ を単位元といい，$x*y=y*x=e$ となる $y$ を $x$ の逆元という．\end{defn}
+\begin{defn}[体] 集合 $K$ に二つの二項演算 $+$，$\cdot$ が与えられ，次の条件が成立するとき $K$ を体という．
+\begin{enumerate}
+\item 加法は結合的かつ可換であり，単位元 $0$ をもち，各元 $a$ は加法に関する逆元 $-a$ をもつ．
+\item 乗法は結合的かつ可換であり，単位元 $1\ne0$ をもち，各 $a\ne0$ は乗法に関する逆元 $a^{-1}$ をもつ．
+\item 任意の $a,b,c\in K$ に対し $a(b+c)=ab+ac$ が成立する（分配律）．
+\end{enumerate}
+ここで $ab=a\cdot b$，$a-b=a+(-b)$，$a/b=ab^{-1}$（$b\ne0$）とする．自然数 $n$ に対し， $a^0=1$，$a^{n+1}=a^na$ と定める．単位元の一意性は $e=e*e'=e'$，逆元の一意性は $y=y*(x*z)=(y*x)*z=z$ から従う．\end{defn}
+\begin{prop}体 $K$ の元 $a,b$ に対して $0a=0$, $(-a)b=-ab$ であり，$ab=0$ ならば $a=0$ または $b=0$ である．\end{prop}
+\begin{proof}分配律より $0a=(0+0)a=0a+0a$ である．両辺に $-(0a)$ を加えれば $0a=0$ を得る．また $ab+(-a)b=(a+(-a))b=0b=0$ だから，逆元の一意性により $(-a)b=-(ab)$．$a\ne0$ ならば $ab=0$ の両辺に $a^{-1}$ を乗じて $b=0$ を得る．\end{proof}
+\begin{defn}[全順序と順序体] 集合 $X$ 上の二項関係 $\le$ が，任意の $a,b,c\in X$ について $a\le a$，$a\le b$ かつ $b\le a$ なら $a=b$，$a\le b\le c$ なら $a\le c$，さらに $a\le b$ または $b\le a$ を満たすとき，全順序という．$a<b$ は $a\le b$ かつ $a\ne b$ を表す．$a\ge b$，$a>b$ はそれぞれ $b\le a$，$b<a$ を表す．二元の大きい方を $\max(a,b)$，小さい方を $\min(a,b)$ と書く．
+体 $K$ が全順序をもち，$a\le b$ なら $a+c\le b+c$，$0<a$ かつ $0<b$ なら $0<ab$ が成り立つとき，順序体という．$a>0$ の元を正元，$a<0$ の元を負元といい，$a\ge0$ を非負，$a\le0$ を非正という．絶対値を $|a|=\max(a,-a)$ と定義する．\end{defn}
+\begin{prop}順序体において正元の積は正，非零元の平方は正である．$a<b$ ならば $c>0$ に対し $ac<bc$，$c<0$ に対し $bc<ac$．\end{prop}
+\begin{proof}まず $a<b$ ならば順序と加法の両立性より $0<b-a$ である．$c>0$ のとき，順序体の公理により
+\[(b-a)c>0.\]
+分配律および直前の命題より $(b-a)c=bc-ac$ であるから $ac<bc$ を得る．$c<0$ の場合には $-c>0$ であるので，既に示した結果を $-c$ に適用して $-ac<-bc$ を得る．両辺に $ac+bc$ を加えれば $bc<ac$ となる．
+
+次に $a\ne0$ とする．全順序性により $a>0$ または $a<0$ である．前者では $a^2>0$ は公理から従う．後者では $-a>0$ であり，$(-a)(-a)=a^2$ だからやはり $a^2>0$ である．特に $1=1^2>0$ である．\end{proof}
+\begin{thm}順序体 $K$ の任意の元 $a,b$ について，$|a|\ge0$, $|a|=0\iff a=0$, $|ab|=|a||b|$ であり，
+\[ |a+b|\le |a|+|b|,\qquad ||a|-|b||\le |a-b|.\]
+前者を三角不等式，後者を逆三角不等式という．\end{thm}
+\begin{proof}$a\ge0$ ならば $-a\le0\le a$ であるから $|a|=a$，$a<0$ ならば $a<0<-a$ であるから $|a|=-a$ となる．従って $|a|\ge0$ であり，等号が成り立つのは $a=0$ のときに限る．また $|{-a}|=|a|$ である．
+
+積について，$a,b$ がともに非負なら $|ab|=ab=|a||b|$ である．一方が負ならその元を符号反転して非負の場合に帰着できる．実際，$|(-a)b|=|-ab|=|ab|$ かつ $|-a|=|a|$ であるから，符号反転は示すべき等式の両辺を変えない．
+
+絶対値の定義から任意の $t\ge0$ に対して
+\[|x|\le t\iff -t\le x\le t\]
+である．$-|a|\le a\le |a|$ と $-|b|\le b\le |b|$ を辺々加えると
+\[-(|a|+|b|)\le a+b\le |a|+|b|\]
+となる．従って三角不等式が成立する．さらに $a=(a-b)+b$ に三角不等式を適用すると $|a|-|b|\le|a-b|$ を得る．$a,b$ を交換すれば $|b|-|a|\le|b-a|=|a-b|$ である．この二式を合わせると逆三角不等式を得る．\end{proof}
+\begin{prop}$q^2=2$ を満たす有理数 $q$ は存在しない．\end{prop}
+\begin{proof}有理数を既約分数 $p/r$（$p,r\in\mathbb Z$，$r>0$）で表す．$(p/r)^2=2$ と仮定すると $p^2=2r^2$ より $p$ は偶数である．$p=2k$ とおけば $r^2=2k^2$ だから $r$ も偶数となり，既約性に矛盾する．\end{proof}
+\begin{prop}順序体 $K$ の任意の元 $a,b,c,d$ について，$||a-b|-|c-d||\le |a-c|+|b-d|$．\end{prop}
+\begin{proof}第1回の絶対値に関する定理の最後の不等式と $(a-b)-(c-d)=(a-c)-(b-d)$ による．\end{proof}
+\begin{ex}絶対値は二点間の隔たりを測る．例えば $|x-a|<r$（$r>0$）は $a-r<x<a+r$ と同値である．また二点 $a,b$ に対して $|x-a|+|x-b|\ge|a-b|$ である．$a\le x\le b$ ならば左辺は $(x-a)+(b-x)=b-a$ となって等号が成立する．$x<a$ なら左辺は $a+b-2x>b-a$，$b<x$ なら $2x-a-b>b-a$ である．従って等号成立条件は $a\le x\le b$ である（$b<a$ の場合は端点を交換する）．\end{ex}
+
+\begin{worked}[絶対値の評価の使い方] $a,b,c\in\R$ に対し $|a-c|\le |a-b|+|b-c|$ を示し，さらに $|a-b|\le2$，$|b-c|\le3$ のとき $|a-c|$ の上界を求める．\end{worked}
+\begin{sol} $a-c=(a-b)+(b-c)$ に三角不等式を適用すればよい．従って $|a-c|\le5$ である．点 $b$ を経由することで，直接評価しにくい差を既知の二つの差で評価できる．\end{sol}
+\begin{problem} $|x-a|<r$，$|y-a|<s$ なら $|x-y|<r+s$ であることを示せ．\end{problem}
+\begin{problem} 順序体において $0<a<b$ なら $0<b^{-1}<a^{-1}$ となることを示せ．\end{problem}
+\section{実数の連続性}
+上限は集合の元である必要はないが，その集合の元によって任意の精度で近似できる．この性質を実数の公理として採用することにより，整数や有理数と実数の関係，および根の存在を導く．
+
+\begin{defn}[上界・下界] 全順序集合 $K$ の部分集合 $A$ に対し，全ての $a\in A$ について $a\le b$ となる $b\in K$ を上界，$b\le a$ となる $b$ を下界という．上界（下界）が存在するとき上に（下に）有界という．両方が成立するとき有界という．$A$ に属する上界を最大元 $\max A$，$A$ に属する下界を最小元 $\min A$ という．\end{defn}
+\begin{defn}[上限・下限] 上界全体の最小元を上限 $\sup A$，下界全体の最大元を下限 $\inf A$ という（存在する場合）．これらは $A$ に属するとは限らない．\end{defn}
+\noindent\textbf{実数の公理．} $\R$ は $\Q$ を含む順序体であり，上に有界な非空部分集合は上限をもつ（上限公理）．下に有界な非空部分集合も，$\inf A=-\sup\{-a:a\in A\}$ により下限をもつ．自然数 $n$ は体内では $1$ の $n$ 回の和と同一視する．
+\begin{prop}非空かつ上に有界な $A\subset\R$ と $s\in\R$ に対し，$s=\sup A$ であるための必要十分条件は，$s$ が上界であり，任意の $\varepsilon>0$ に対し $s-\varepsilon<a$ となる $a\in A$ が存在することである．\end{prop}
+\begin{proof}$s=\sup A$ とする．定義により $s$ は上界である．任意に $\varepsilon>0$ をとる．$s-\varepsilon<s$ であるから，上限の最小性により $s-\varepsilon$ は上界ではない．従ってある $a\in A$ に対して $s-\varepsilon<a$ が成り立つ．
+
+逆に二条件を仮定する．任意の上界 $t$ に対し $s\le t$ を示せばよい．もし $t<s$ ならば $\varepsilon=s-t>0$ とおくことにより，$t=s-\varepsilon<a$ となる $a\in A$ が存在する．これは $t$ が上界であることに矛盾する．従って $s$ は上界のうち最小のものである．\end{proof}
+\begin{defn}任意の $x\in K$ に対して $x<n$ となる正整数 $n$ が存在する順序体を Archimedes 的順序体という．\end{defn}
+\begin{thm}任意の実数 $x$ に対し正整数 $n>x$ が存在する．従って任意の $\varepsilon>0$ に対し $1/n<\varepsilon$ となる正整数 $n$ が存在する．\end{thm}
+\begin{proof}自然数全体が上に有界であると仮定する．上限公理により $s=\sup\N$ が存在する．上限の近似性を $\varepsilon=1$ に対して適用すると $s-1<n\le s$ となる自然数 $n$ が存在する．ところが $n+1$ も自然数であり，$n+1>s$ となるので $s$ の上界性に矛盾する．従って自然数全体は上に有界でない．任意の $x$ に対し $\max(x,0)<n$ となる自然数 $n$ が存在し，この $n$ は正である．次に $\varepsilon>0$ に対して $x=1/\varepsilon$ とし，$n>1/\varepsilon$ となる正整数を選ぶ．両辺に $\varepsilon/n>0$ を乗ずれば $1/n<\varepsilon$ となる．\end{proof}
+\begin{prop}実数 $a,b$ が $a<b$ を満たすならば $a<q<b$ となる $q\in\Q$ が存在する．\end{prop}
+\begin{proof}$n(b-a)>1$ となる正整数 $n$ を選び，$na<m$ となる整数 $m$ のうち最小のものをとる．Archimedes 性によりこの集合は非空で下に有界であり，自然数の整列性（自然数の非空部分集合は最小元をもつこと；整数の下に有界な非空部分集合は整数の下界を引いて自然数の集合に移せる）から最小元が存在する．$m-1\le na<m$ だから $na<m\le na+1<nb$．$q=m/n$ とすればよい．\end{proof}
+\begin{thm}実数 $c>0$ に対し $s^2=c$ を満たす正数 $s$ はただ一つ存在する．また正整数 $m$ に対し $s^m=c$ を満たす正数もただ一つ存在する．\end{thm}
+\begin{proof}正整数 $m$ に対し $A=\{t\in\R:t\ge0,\ t^m\le c\}$ とする．$\min(1,c)>0$ は $A$ に属し，$\max(1,c)+1$ は上界である．$s=\sup A$ とおけば $s>0$．$0\le u,v\le s+1$ ならば因数分解
+\[u^m-v^m=(u-v)\sum_{j=0}^{m-1}u^{m-1-j}v^j\]
+（右辺を展開すると中間項が相殺される）より $|u^m-v^m|\le m(s+1)^{m-1}|u-v|$．ここで $B=m(s+1)^{m-1}>0$ とおく．$s^m<c$ なら $0<h<\min(1,(c-s^m)/B)$ に対し $(s+h)^m<c$ となり，上界性に反する．$s^m>c$ なら $0<h<\min(s,1,(s^m-c)/B)$ とすると $(s-h)^m>c$．上の因数分解から任意の $0<u<v$ に対して $u^m<v^m$ であるので $s-h$ は $A$ の上界となり矛盾する．従って $s^m=c$．一意性もこの不等式から従う．$m=2$ の場合を特に $\sqrt c$ と書き，一般に $c^{1/m}$ と書く．\end{proof}
+\begin{ex}$A=\{x\in\Q:x\ge0,\ x^2<2\}$ とおく．$1\in A$ であり2は上界である．実数の範囲では $\sup A=\sqrt2$ である．実際，$x\in A$ なら $x<\sqrt2$ であり，任意の $\varepsilon>0$ に対して有理数の稠密性により $\max(0,\sqrt2-\varepsilon)<q<\sqrt2$ なる有理数をとれる．この $q$ は $A$ に属する．上限の近似性から結論を得る．一方，$\sqrt2$ は有理数でない．有理数の上限候補 $s$ が $\sqrt2$ より小さければ，稠密性により $\max(s,0)<q<\sqrt2$ となる $q\in A$ が存在するので $s$ は上界ではない．$s>\sqrt2$ ならば $\sqrt2<q<s$ なる有理数 $q$ も上界であるから $s$ は最小の上界でない．よって $A$ は $\Q$ の中では上限をもたない．従って順序体であることだけから上限公理は導かれない．\end{ex}
+
+\begin{worked}[上限は最大元とは限らない] $A=\{1-1/n:n\ge1,\ n\in\N\}$ の上限と最大元の有無を調べる．\end{worked}
+\begin{sol} 各元は $1$ より小さいので $1$ は上界である．任意の $\varepsilon>0$ に対し Archimedes 性で $1/n<\varepsilon$ となる正整数 $n$ をとれば $1-\varepsilon<1-1/n$ である．上限の特徴づけから $\sup A=1$．しかし $1\notin A$ なので最大元は存在しない．ここでは上限を得るために集合が最大元を含む必要はない．\end{sol}
+\begin{problem} 非空有界集合 $A,B\subset\R$ に対し $\sup(A\cup B)=\max(\sup A,\sup B)$ を示せ．\end{problem}
+\begin{problem} $A+B=\{a+b:a\in A,b\in B\}$ とおく．非空有界集合 $A,B$ に対し $\sup(A+B)=\sup A+\sup B$ を示せ．\end{problem}
+\section{数列の極限}
+数列の収束は，項がある値に近いという条件が十分大きい添字のすべてについて成立することを意味する．極限値の候補を定めた上で，誤差から必要な添字を求めるという証明の基本を学ぶ．
+
+\begin{defn}[数列] 写像 $u:\N\to K$ を $K$ の元の数列といい，$u(n)=u_n$ と書く．ここで $K$ は順序体とし，以下，特に断らない限り $K=\R$ とする．極限を $\lim_{n\to\infty}u_n=a$ とも書く．$u_n\to a$ とは，任意の $\varepsilon>0$ に対し $N\in\N$ が存在し，$n\ge N$ ならば $|u_n-a|<\varepsilon$ となることをいう．このとき $u$ は $a$ に収束し，$a$ を極限と呼ぶ．また極限をもつ列を収束列という．有界とはある $M\ge0$ に対し全ての $n$ で $|u_n|\le M$ となることをいう．\end{defn}
+\begin{prop}収束列の極限は一意であり，収束列は有界である．\end{prop}
+\begin{proof}$u_n\to a$ かつ $u_n\to b$ とし，$a\ne b$ と仮定する．$\varepsilon=|a-b|/3>0$ に対して，収束の定義から自然数 $N_1,N_2$ を選び，$n\ge N_1$ なら $|u_n-a|<\varepsilon$，$n\ge N_2$ なら $|u_n-b|<\varepsilon$ とする．$n=\max(N_1,N_2)$ に対して
+\[|a-b|\le|a-u_n|+|u_n-b|<2|a-b|/3\]
+となり矛盾する．従って極限は一意である．
+
+次に $\varepsilon=1$ に対する $N$ を選ぶ．$n\ge N$ では $|u_n|\le|u_n-a|+|a|<1+|a|$ である．残りの有限個の項も含めるため
+\[M=|a|+1+\sum_{k<N}|u_k|\]
+とおく．$n<N$ の場合には和の各項が非負であることから $|u_n|\le\sum_{k<N}|u_k|\le M$ となる．従ってすべての $n$ に対し $|u_n|\le M$ が成立する．\end{proof}
+\begin{thm}$u_n\to a$, $v_n\to b$ ならば和，差，積，絶対値の極限はそれぞれ $a+b,a-b,ab,|a|$ である．$b\ne0$ ならば十分大きな $n$ で $v_n\ne0$ かつ $u_n/v_n\to a/b$．\end{thm}
+\begin{proof}任意に $\varepsilon>0$ をとる．まず $|u_n-a|<\varepsilon/2$ および $|v_n-b|<\varepsilon/2$ が同時に成り立つように $N$ を選ぶ．$n\ge N$ ならば
+\begin{align*}
+ |(u_n+v_n)-(a+b)|&\le |u_n-a|+|v_n-b|<\varepsilon,\\
+ |(u_n-v_n)-(a-b)|&\le |u_n-a|+|v_n-b|<\varepsilon.
+\end{align*}
+従って和と差の極限法則が成立する．
+
+積については収束列の有界性から $|u_n|\le M$ となる $M\ge1$ をとる．恒等式
+\[u_nv_n-ab=u_n(v_n-b)+b(u_n-a)\]
+から
+\[|u_nv_n-ab|\le M|v_n-b|+|b||u_n-a|.\]
+ここで $|v_n-b|<\varepsilon/(2M)$，$|u_n-a|<\varepsilon/(2(|b|+1))$ が同時に成り立つように $N$ を選べば，右辺は $\varepsilon$ 未満になる．絶対値については逆三角不等式 $||u_n|-|a||\le |u_n-a|$ が直接使える．
+
+最後に $b\ne0$ とする．ある $N_0$ 以降では $|v_n-b|<|b|/2$ である．逆三角不等式より $|v_n|>|b|/2>0$ だから逆数が定義され，
+\[\left|\frac1{v_n}-\frac1b\right|=\frac{|v_n-b|}{|v_n||b|}\le\frac{2}{|b|^2}|v_n-b|.\]
+任意の $\varepsilon>0$ に対し $n$ をさらに大きくして $|v_n-b|<\varepsilon |b|^2/2$ とすれば，逆数の極限が $1/b$ であることが分かる．有限個の未定義の項には任意の値を補っても収束性に影響しない．積の極限法則を $u_n$ と $1/v_n$ に適用すれば商の法則を得る．なお，以上の証明は任意の順序体について成立する．\end{proof}
+\begin{thm}$u_n\to a$，$v_n\to b$ とする．十分大きな $n$（ある $N$ 以降の全ての $n$）で $u_n\le v_n$ なら $a\le b$．また $a=b$ かつ全ての $n$ で $u_n\le w_n\le v_n$ なら $w_n\to a$．\end{thm}
+\begin{proof}$a>b$ と仮定し，$\varepsilon=(a-b)/3$ とおく．十分大きい $n$ について $u_n>a-\varepsilon$，$v_n<b+\varepsilon$ および $u_n\le v_n$ が同時に成り立つ．ところが $a-\varepsilon>b+\varepsilon$ であるから
+\[u_n>a-\varepsilon>b+\varepsilon>v_n\]
+となり矛盾する．従って $a\le b$ である．
+
+次に $a=b$ とする．任意の $\varepsilon>0$ に対して十分大きい $n$ では
+\[a-\varepsilon<u_n\le w_n\le v_n<a+\varepsilon.\]
+従って $|w_n-a|<\varepsilon$ であり，$w_n\to a$ である．この後半の結果をはさみうちの原理という．不等式が十分大きな添字でのみ成り立つ場合も成立する．\end{proof}
+\begin{ex}$u_n=(3n+1)/(n+2)$ の極限を定義から求める．恒等式 $u_n-3=-5/(n+2)$ により $|u_n-3|=5/(n+2)$ である．任意の $\varepsilon>0$ に対して $N>5/\varepsilon$ となる自然数を選ぶと，$n\ge N$ なら $|u_n-3|<\varepsilon$ である．よって $u_n\to3$ である．\end{ex}
+\begin{ex}$u_n=(-1)^n$ は有界だが収束しない．実際，もし $u_n\to a$ なら，$\varepsilon=1/2$ に対して十分大きな偶数 $n$ とその次の奇数 $n+1$ を選べば $2=|u_{n+1}-u_n|\le|u_{n+1}-a|+|u_n-a|<1$ となり矛盾する．\end{ex}
+
+\begin{worked} 極限の定義により $(2n+3)/(n+1)\to2$ を示す．\end{worked}
+\begin{sol} 差は $(2n+3)/(n+1)-2=1/(n+1)$ である．任意の $\varepsilon>0$ に対し $N>1/\varepsilon$ を選ぶと，$n\ge N$ では $1/(n+1)\le1/(N+1)<\varepsilon$．ここで $N$ は $\varepsilon$ に依存して選んでよいが，選んだ後はすべての $n\ge N$ について評価が成り立つ必要がある．\end{sol}
+\begin{problem} $u_n\to a$ かつ $a>0$ なら，十分大きな $n$ について $u_n>a/2$ であることを示せ．\end{problem}
+\begin{problem} $u_n\to a$ かつ $v_n\to b$ なら $\max(u_n,v_n)\to\max(a,b)$ を示せ．\end{problem}
+\section{単調収束と区間縮小}
+極限の定義を直接用いるには極限値を予想する必要がある．単調性と上からの有界性があれば上限を極限値として選ぶことができる．この原理から，狭まる区間による点の構成にも進む．
+
+\begin{defn}全順序集合の元の列 $u$ が非減少（非増加）であるとは，全ての $n$ で $u_n\le u_{n+1}$（$u_n\ge u_{n+1}$）となることをいう．いずれかの場合を単調という．数列が上に（下に）有界とは，その値域 $\{u_n:n\in\N\}$ が上に（下に）有界であることをいう．\end{defn}
+\begin{defn}[区間] $I\subset\R$ が区間であるとは，$a,b\in I$，$a\le x\le b$ なら $x\in I$ となることである．$[a,b]=\{x:a\le x\le b\}$ を閉区間，$(a,b)=\{x:a<x<b\}$ を開区間という．$a\le b$ のとき閉区間の長さを $b-a$ とする．$[a,b)=\{x:a\le x<b\}$，$(a,b]=\{x:a<x\le b\}$ と書く．同様に半直線 $(-\infty,a)=\{x:x<a\}$，$(a,\infty)=\{x:a<x\}$ を用いる（$\infty$ は実数を表さない）．\end{defn}
+\begin{thm}上に有界な非減少列はその値域の上限に収束する．下に有界な非増加列は下限に収束する．\end{thm}
+\begin{proof}$u_n$ を上に有界な非減少列とし，その値域を $A=\{u_n:n\in\N\}$ とおく．$A$ は非空かつ上に有界だから，上限公理により $s=\sup A$ が存在する．極限の候補として $s$ を選ぶのは，各項が $s$ 以下である一方，$s$ より小さい数は上界ではないためである．
+任意の $\varepsilon>0$ に対し，第2回の上限の特徴づけにより $s-\varepsilon<u_N\le s$ となる $N$ が存在する．非減少性と上界性を合わせると
+\[
+s-\varepsilon<u_N\le u_n\le s\qquad(n\ge N)
+\]
+である．従って $|u_n-s|=s-u_n<\varepsilon$ がすべての $n\ge N$ について成立し，$u_n\to s$ を得る．
+下に有界な非増加列 $u_n$ については $-u_n$ が上に有界な非減少列なので，既に示した結果から $-u_n\to\sup\{-u_n:n\in\N\}$ となる．符号反転と下限の関係により $u_n\to\inf A$ である．\end{proof}
+\begin{prop}Archimedes 的順序体において，上に有界な非減少列が全て収束すると仮定すれば上限公理が成立する．\end{prop}
+\begin{proof}非空で上に有界な $A\subset K$ を任意にとる．$a\in A$ と上界 $b$ をとり $l_0=a-1,r_0=b$ とする．$l_0$ は上界でなく，$r_0$ は上界である．次の再帰式で二数列を定める．$m_n=(l_n+r_n)/2$ として
+\[(l_{n+1},r_{n+1})=\begin{cases}(l_n,m_n)&m_n\text{ が上界のとき},\\(m_n,r_n)&\text{それ以外のとき}.
+\end{cases}\]
+帰納法により各 $l_n$ は上界でなく，各 $r_n$ は上界である．任意の $n,m$ に対し $l_n<r_m$ である．なぜなら $l_n\ge r_m$ なら $l_n$ も上界となるからである．また $l_n<m_n<r_n$ より
+\[l_n\le l_{n+1},\quad r_{n+1}\le r_n,\quad r_{n+1}-l_{n+1}=\frac{r_n-l_n}{2}.\]
+従って $l_n$ と $-r_n$ は上に有界な非減少列である．仮定により $l_n\to z$, $-r_n\to w$ と書ける．第3回の極限法則は順序体でも成立するから，最後の恒等式の両辺の極限をとると
+\[-w-z=\frac{-w-z}{2},\qquad w=-z.\]
+これで両端の列は同じ $z$ に収束する．全ての $x\in A$ に対して $x\le r_n$ であるから，順序に関する極限法則により $x\le z$．従って $z$ は上界である．任意の上界 $t$ は $l_n<t$ を満たすので，再び極限をとって $z\le t$ を得る．従って $z$ は上限であり，$A$ は任意だったから上限公理が成立する．\end{proof}
+\begin{thm}各 $n$ で $a_n,b_n\in\R$，$a_n\le b_n$ とする．閉区間 $[a_n,b_n]$ が $[a_{n+1},b_{n+1}]\subset[a_n,b_n]$ を満たせば共通部分は非空である．さらに $b_n-a_n\to0$ ならば共通部分は一点である．\end{thm}
+\begin{proof}区間の包含から $a_n\le a_{n+1}$，$b_{n+1}\le b_n$ である．任意の $n,m$ に対し $a_n\le b_m$ となる．実際 $n\le m$ なら $a_n\le a_m\le b_m$，$m\le n$ なら $a_n\le b_n\le b_m$ である．従って各 $b_m$ は集合 $\{a_n:n\in\N\}$ の上界である．上限公理により $x=\sup_n a_n$ が存在する．上限が上界であることと最小の上界であることから，すべての $m$ で
+\[
+a_m\le x\le b_m
+\]
+が成立する．ゆえに $x$ は全区間に共通する点である．
+さらに $b_n-a_n\to0$ と仮定し，共通部分の任意の二点 $x,y$ をとる．両点は各 $[a_n,b_n]$ に属するので $|x-y|\le b_n-a_n$ がすべての $n$ で成立する．右辺が零に収束することから $|x-y|\le0$，従って $x=y$ である．
+包含関係は共通点の存在に，長さが零へ収束する条件は一意性に用いられている．\end{proof}
+\begin{ex}$a_0=1$，$a_{n+1}=(a_n+2/a_n)/2$ とおく．全ての項は正である．$a_{n+1}^2-2=(a_n-2/a_n)^2/4\ge0$ より $n\ge1$ では $a_n\ge\sqrt2$．また $a_{n+1}-a_n=(2-a_n^2)/(2a_n)\le0$ である．従って第1項以降は下に有界な非増加列である．極限を $s$ とすると $s\ge\sqrt2>0$ であり，漸化式の両辺で極限をとって $s=(s+2/s)/2$ を得る．従って $s^2=2$，$s=\sqrt2$ である．この反復を第15回で再び扱う．\end{ex}
+
+\begin{worked}[漸化式の極限] $u_0=0$，$u_{n+1}=(1+u_n)/2$ とする．収束を示した上で極限を求める．\end{worked}
+\begin{sol} $0\le u_n\le1$ なら $0\le u_{n+1}\le1$ であり，初項についても成立するので帰納法で全項がこの範囲にある．また $u_{n+1}-u_n=(1-u_n)/2\ge0$ である．従って単調収束定理により極限 $s$ が存在する．漸化式の両辺の極限をとると $s=(1+s)/2$，すなわち $s=1$ である．極限の方程式を解くことだけでは収束の証明にならず，先に極限の存在を保証する必要がある．\end{sol}
+\begin{problem} $u_0=0$，$u_{n+1}=\sqrt{2+u_n}$ のとき，列が収束することを示し，極限を求めよ．\end{problem}
+\begin{problem} $[a_n,b_n]=[0,1+1/(n+1)]$ の共通部分を求め，区間縮小法で長さが零に収束するという仮定の役割を説明せよ．\end{problem}
+\section{部分列と集積値}
+有界な数列が収束するとは限らないが，添字を適切に取り出せば収束する列が得られる．部分列を用いて元の列の集積値を調べ，収束しない場合にどのような振る舞いが残るかを明らかにする．
+
+\begin{defn}全順序集合の間の写像 $\phi$ が狭義増加であるとは，$m<n$ なら $\phi(m)<\phi(n)$ となることをいう．狭義増加写像 $\phi:\N\to\N$ による $u_{\phi(n)}$ を部分列といい，収束する部分列の極限を集積値という．\end{defn}
+\begin{prop}収束列の全ての部分列は同じ極限に収束する．\end{prop}
+\begin{proof}狭義増加写像 $\phi:\N\to\N$ は $\phi(0)\ge0$，$\phi(n+1)\ge\phi(n)+1$ を満たすので，帰納法により $\phi(n)\ge n$ となる．$u_n\to a$ とし，任意の $\varepsilon>0$ に対して $k\ge N$ なら $|u_k-a|<\varepsilon$ となる $N$ をとる．$n\ge N$ なら $\phi(n)\ge n\ge N$ だから $|u_{\phi(n)}-a|<\varepsilon$．これで部分列も $a$ に収束する．\end{proof}
+\begin{thm}有界実数列は収束部分列をもつ（Bolzano--Weierstrass）．\end{thm}
+\begin{proof}$|u_n|\le M$ となる $M>0$ をとり，$I_0=[-M,M]$ とする．以下，無限個の添字 $k$ について $u_k\in I_n$ が成り立つ閉区間 $I_n=[a_n,b_n]$ を構成する．中点 $m_n=(a_n+b_n)/2$ で二分した区間 $[a_n,m_n]$ と $[m_n,b_n]$ の少なくとも一方は無限個の添字に対応する項を含む．もし両方とも有限個しか含まなければ，その和集合も有限個しか含まないからである．そのような一方を $I_{n+1}$ として選ぶ．
+
+構成から $I_{n+1}\subset I_n$ かつ $b_n-a_n=2M/2^n$ である．帰納法により $2^n\ge n+1$ なので，Archimedes 性から区間長は0に収束する．区間縮小の定理により共通部分にはただ一つの点 $a$ がある．
+
+$u_{k_0}\in I_0$ となる添字を一つ選び，$k_n$ を選んだ後は $k_{n+1}>k_n$ かつ $u_{k_{n+1}}\in I_{n+1}$ となるものを選ぶ．これは各区間に対応する添字が無限個存在するため可能である．$u_{k_n}$ と $a$ はともに $I_n$ に属するから
+\[|u_{k_n}-a|\le b_n-a_n=2M/2^n\to0.\]
+従って $u_{k_n}$ は $a$ に収束する部分列である．\end{proof}
+\begin{prop}$a$ が集積値であることと，任意の $\varepsilon>0,N\in\N$ に対し $n\ge N$, $|u_n-a|<\varepsilon$ となる $n$ が存在することは同値である．\end{prop}
+\begin{proof}$a$ が集積値ならば，狭義増加写像 $\phi:\N\to\N$ に対して $u_{\phi(k)}\to a$ と書ける．任意の $\varepsilon>0,N\in\N$ に対し，収束の定義から $k\ge N$ を十分大きく選んで $|u_{\phi(k)}-a|<\varepsilon$ とする．$\phi(k)\ge k\ge N$ だから $n=\phi(k)$ が求める添字である．
+
+逆に条件を仮定する．$\varepsilon=1$，$N=0$ として $|u_{k_0}-a|<1$ となる添字を選ぶ．$k_j$ が定まったならば $\varepsilon=1/(j+2)$，$N=k_j+1$ として
+\[k_{j+1}>k_j,\qquad |u_{k_{j+1}}-a|<1/(j+2)\]
+となる添字を選べる．従って狭義増加列 $k_j$ が得られ，$|u_{k_j}-a|<1/(j+1)$ である．Archimedes 性より右辺は0に収束するから $u_{k_j}\to a$ となる．\end{proof}
+\begin{thm}有界列の全ての集積値が $a$ に等しければ $u_n\to a$．\end{thm}
+\begin{proof}$u_n$ が $a$ に収束しないと仮定する．収束の定義を否定すると，ある $\varepsilon>0$ が存在し，任意の $N$ に対して $n\ge N$ かつ $|u_n-a|\ge\varepsilon$ となる $n$ が存在する．まずそのような $k_0$ を選び，次に $N=k_j+1$ として順次 $k_{j+1}$ を選ぶ．これで
+\[|u_{k_j}-a|\ge\varepsilon\quad(j\in\N)\]
+となる部分列を得る．この部分列も有界であるから Bolzano--Weierstrass の定理によってさらに収束部分列 $u_{k_{\psi(j)}}\to b$ をもつ．合成された添字写像も狭義増加だから $b$ はもとの列の集積値である．仮定より $b=a$．しかし上の不等式の極限をとれば $|b-a|\ge\varepsilon$ であり，矛盾する．\end{proof}
+\begin{ex}$u_n=(-1)^n+1/(n+1)$ の集積値は $1,-1$ の二つである．偶数添字と奇数添字に分ければそれぞれの極限が $1,-1$ である．逆に収束部分列を任意にとると，その添字には偶数か奇数の少なくとも一方が無限個含まれる．その側だけを取り出した部分列は $1$ または $-1$ に収束するので，極限の一意性によって他の集積値はない．\end{ex}
+
+\begin{worked}[集積値の計算] $u_n=\sin(n\pi/2)+1/(n+1)$ の集積値を求める．\end{worked}
+\begin{sol} $n=4k,4k+1,4k+2,4k+3$ の四つの型に分ける．それぞれの部分列は $0,1,0,-1$ に収束する．任意の収束部分列の添字のうち，少なくとも一つの型は無限回現れるから，さらにその型だけの部分列をとれる．その極限は上の三つの値のいずれかであり，元の部分列の極限とも一致する．従って集積値は $-1,0,1$ で尽くされる．\end{sol}
+\begin{problem} 有界列 $(u_n)$ が二つの異なる集積値をもつなら収束しないことを示せ．\end{problem}
+\begin{problem} 非収束列で，収束部分列を一つももたない例を挙げよ．\end{problem}
+\section{Cauchy列と上・下極限}
+極限値が未知でも，数列の後ろの項が互いに近いかを調べることはできる．Cauchy 条件によって実数列の収束を判定し，有界列の尾部の上限・下限から集積値の範囲を決定する．
+
+\begin{defn}任意の $\varepsilon>0$ に対し $N$ が存在し，$m,n\ge N$ なら $|u_m-u_n|<\varepsilon$ となる数列を Cauchy 列という．\end{defn}
+\begin{thm}実数列が収束することと Cauchy 列であることは同値である．\end{thm}
+\begin{proof}$u_n\to a$ とする．任意の $\varepsilon>0$ に対して $n\ge N$ ならば $|u_n-a|<\varepsilon/2$ となる $N$ を選ぶ．$m,n\ge N$ ならば
+\[|u_m-u_n|\le |u_m-a|+|u_n-a|<\varepsilon.\]
+従って $u_n$ は Cauchy 列である．
+
+逆に $u_n$ を Cauchy 列とする．まず $\varepsilon=1$ に対して条件を適用すると，ある $N_0$ 以降では $|u_n-u_{N_0}|<1$ であり，$|u_n|<|u_{N_0}|+1$ である．有限個の先頭の項も含めて有界となる．従って Bolzano--Weierstrass の定理により $u_{k_j}\to a$ となる部分列をとれる．
+
+任意の $\varepsilon>0$ に対し，$m,n\ge N$ なら $|u_m-u_n|<\varepsilon/2$ となる $N$ をとる．部分列の収束と $k_j\ge j$ により，$k_j\ge N$ かつ $|u_{k_j}-a|<\varepsilon/2$ となる一つの $j$ を選ぶことができる．この $j$ を固定すれば，全ての $n\ge N$ について
+\[|u_n-a|\le |u_n-u_{k_j}|+|u_{k_j}-a|<\varepsilon.\]
+よって $u_n\to a$ である．\end{proof}
+\begin{thm}有界列に対し $U_n=\sup_{k\ge n}u_k$, $L_n=\inf_{k\ge n}u_k$ とおく．両列は収束し，その極限 $U,L$ は集積値の最大元，最小元である．これらをそれぞれ上極限 $\limsup_{n\to\infty}u_n$，下極限 $\liminf_{n\to\infty}u_n$ という．また $u_n$ が収束することと $U=L$ は同値である．\end{thm}
+\begin{proof}$S_n=\{u_k:k\ge n\}$ とおく．各 $S_n$ は非空かつ有界であり，$S_{n+1}\subset S_n$ である．従って
+\[L_n\le L_{n+1}\le U_{n+1}\le U_n.\]
+また $|u_k|\le M$ とすれば $-M\le L_n\le U_n\le M$ であるから，単調収束定理により $U_n\to U$，$L_n\to L$ と書ける．
+
+まず $U$ が集積値であることを示す．任意の $\varepsilon>0,N$ に対し $n\ge N$ で $|U_n-U|<\varepsilon/2$ となるものを選ぶ．上限の近似性により $k\ge n$ で $U_n-\varepsilon/2<u_k\le U_n$ となるものが存在する．このとき
+\[U-\varepsilon<u_k<U+\varepsilon\]
+となるから，第5回の集積値の判定条件を満たす．下限についても $L_n\le u_k<L_n+\varepsilon/2$ と選ぶことにより同じ結論を得る．
+
+任意の集積値 $c$ に対し $u_{\phi(j)}\to c$ とする．$L_{\phi(j)}\le u_{\phi(j)}\le U_{\phi(j)}$ である．両端は収束列の部分列だからそれぞれ $L,U$ に収束し，順序保存性から $L\le c\le U$ である．従って $L,U$ は集積値全体の最小元と最大元である．
+
+もし $u_n\to a$ ならばすべての集積値は $a$ であり $L=U=a$ となる．逆に $L=U$ ならば $L_n\le u_n\le U_n$ にはさみうちの原理を適用して $u_n\to L$ を得る．\end{proof}
+\begin{ex}$u_n=(-1)^n+1/(n+1)$ について，前回の例と上・下極限の定理より $\limsup u_n=1$，$\liminf u_n=-1$ である．一般に有界列が収束することは上極限と下極限が一致することに他ならない．\end{ex}
+\begin{ex}$u_n=\sum_{k=0}^n1/2^k$ は Cauchy 列である．実際 $m>n$ ならば有限等比和の公式から $0<u_m-u_n=1/2^n(1-1/2^{m-n})<1/2^n$ である．右辺は0に収束するので Cauchy 条件が従う．なお有限等比和の公式は和に公比を乗じて差をとれば得られる．\end{ex}
+
+\begin{worked}[Cauchy 条件による発散判定] $s_n=\sum_{k=1}^{n}1/k$（$s_0=0$）が Cauchy 列でないことを示す．\end{worked}
+\begin{sol} 正整数 $n$ に対し
+\[
+s_{2n}-s_n=\sum_{k=n+1}^{2n}\frac1k\ge n\frac1{2n}=\frac12.
+\]
+従って $\varepsilon=1/2$ とすると，任意の $N$ に対して $n\ge\max(1,N)$ を選べば $n,2n\ge N$ であるにもかかわらず $|s_{2n}-s_n|\ge\varepsilon$ となる．Cauchy 条件が成立せず，収束判定法から発散する．\end{sol}
+\begin{problem} Cauchy 列 $(u_n),(v_n)$ の和も Cauchy 列であることを定義から示せ．\end{problem}
+\begin{problem} $u_n=(-1)^n(1-1/(n+1))$ の上極限と下極限を求めよ．\end{problem}
+\section{関数の極限}
+数列では添字を大きくすることで極限を考えた．関数の場合には変数を定義域内で一点に近づける．数列による判定を通じて，数列について既に得た極限法則を関数にも移す．
+
+\begin{defn}[近傍・集積点] $a\in\R$，$r>0$ に対して $(a-r,a+r)$ を $a$ の半径 $r$ の近傍，そこから $a$ を除いた集合を除点近傍という．集合 $D\subset\R$ の集積点とは，任意の $r>0$ に対し $0<|x-a|<r$ となる $x\in D$ が存在する点 $a$ をいう．$a\in D$ は要求しない．\end{defn}
+\begin{defn}$D\subset\R$ とし，$f:D\to\R$ とする．$\lim_{x\to a,\ x\in D\setminus\{a\}}f(x)=L$ とは，任意の $\varepsilon>0$ に対し $\delta>0$ が存在し，$x\in D$, $0<|x-a|<\delta$ なら $|f(x)-L|<\varepsilon$ となることである．\end{defn}
+\begin{thm}上の極限条件は，$D\setminus\{a\}$ の任意の点列 $u_n\to a$ に対し $f(u_n)\to L$ となることと同値である．\end{thm}
+\begin{proof}まず関数の極限条件を仮定する．$u_n\in D\setminus\{a\}$ かつ $u_n\to a$ とする．任意の $\varepsilon>0$ に対し，極限条件から対応する $\delta>0$ を選ぶ．数列の収束よりある $N$ が存在し，$n\ge N$ なら $0<|u_n-a|<\delta$ である．従って $|f(u_n)-L|<\varepsilon$ となり $f(u_n)\to L$ を得る．
+
+逆に関数の極限条件が成立しないと仮定する．定義の量化を否定すると，ある $\varepsilon_0>0$ が存在し，任意の $\delta>0$ に対し
+\[x\in D,\quad 0<|x-a|<\delta,\quad |f(x)-L|\ge\varepsilon_0\]
+を満たす $x$ が存在する．$\delta=1/(n+1)$ に対してこのような点を $u_n$ として選ぶ．すると $u_n\ne a$ かつ $u_n\to a$ であるにもかかわらず，すべての $n$ について $|f(u_n)-L|\ge\varepsilon_0$ となる．これは数列についての条件に矛盾する．\end{proof}
+\begin{prop}$f,g,w:D\to\R$ とし，$a$ が $D$ の集積点であり，$a$ における $f,g$ の極限が $A,B$ であるとする．極限は一意であり，和，差，積の極限は $A+B,A-B,AB$．$B\ne0$ なら $a$ の十分近くの除点近傍で $g\ne0$ かつ商の極限は $A/B$．またある除点近傍内の全ての $x\in D$ で $f(x)\le g(x)$ なら $A\le B$，$A=B$ かつある除点近傍内の全ての $x\in D$ で $f(x)\le w(x)\le g(x)$ なら $w$ の極限は $A$．\end{prop}
+\begin{proof}集積点の定義において半径を $1/(n+1)$ として点 $u_n\in D\setminus\{a\}$ を選べば $u_n\to a$ となる．もし $f$ が二つの極限 $A,A'$ をもつなら，判定法よりこの列に沿って $f(u_n)\to A$ かつ $f(u_n)\to A'$ であるから $A=A'$ である．
+
+次に任意の除点列 $u_n\to a$ をとる．$f(u_n)\to A$，$g(u_n)\to B$ だから数列の極限法則により
+\[f(u_n)+g(u_n)\to A+B,\qquad f(u_n)g(u_n)\to AB.\]
+判定法の逆向きにより関数の和と積の極限を得る．差についても同じ議論が成立する．$B\ne0$ の場合，$|g(x)-B|<|B|/2$ となる除点近傍をとれば $|g(x)|>|B|/2$ なので，その近傍では商が定義される．その範囲内で判定法と数列の商の極限法則を用いれば極限は $A/B$ である．
+
+順序について，最初に選んだ除点列の十分後ろでは $f(u_n)\le g(u_n)$ だから $A\le B$ である．さらに $A=B$ で挟み撃ちの仮定を満たす場合は，任意の除点列 $u_n\to a$ の十分後ろで $f(u_n)\le w(u_n)\le g(u_n)$ が成立する．数列のはさみうちの原理から $w(u_n)\to A$ となり，再び判定法によって結論を得る．\end{proof}
+\begin{ex}$f(x)=(x^2-a^2)/(x-a)$ を $\R\setminus\{a\}$ 上で定める．$x\ne a$ なら $f(x)=x+a$ であるから，$|f(x)-2a|=|x-a|$．任意の $\varepsilon>0$ に対して $\delta=\varepsilon$ とすれば $\lim_{x\to a}f(x)=2a$ を得る．この例では $f(a)$ が定義されていないにもかかわらず極限が存在する．\end{ex}
+\begin{remark}$a$ が $D$ の集積点でないとき，ある除点近傍には $D$ の点が存在しない．その場合は極限の条件が任意の $L$ について成立してしまう．従って通常，関数の極限値を論ずる際には集積点であることを要求する．\end{remark}
+
+\begin{worked}[除点近傍における評価] $\lim_{x\to2}x^2=4$ を定義から示す．\end{worked}
+\begin{sol} $|x-2|<1$ なら $|x+2|\le |x-2|+4<5$ なので $|x^2-4|<5|x-2|$ である．従って $\delta=\min(1,\varepsilon/5)$ と選べば $0<|x-2|<\delta$ から $|x^2-4|<\varepsilon$ が従う．このように近傍を先に狭めることで，変数を含む因子の上界を一定にできる．\end{sol}
+\begin{problem} $a\in\R$ に対し $\lim_{x\to a}|x|=|a|$ を定義から示せ．\end{problem}
+\begin{problem} $f(x)=1$ ($x>0$)，$f(x)=-1$ ($x<0$) とする．$x=0$ における極限が存在しないことを数列判定で示せ．\end{problem}
+\section{連続性}
+関数の極限では近づく先の点における値は問わなかった．連続性はその極限と実際の関数値が一致することに対応する．孤立点も含めて定義し，演算と合成によって連続性が保たれることを示す．
+
+\begin{defn}$f:D\to\R$ とする．$a\in D$ において $f$ が連続であるとは，任意の $\varepsilon>0$ に対して $\delta>0$ が存在し，$x\in D$, $|x-a|<\delta$ なら $|f(x)-f(a)|<\varepsilon$ となることをいう．全ての $a\in D$ で連続であるとき $D$ 上で連続という．\end{defn}
+\begin{prop}連続性は，任意の $D$ 内の数列 $u_n\to a$ に対して $f(u_n)\to f(a)$ となることと同値である．\end{prop}
+\begin{proof}連続性を仮定し，$u_n\in D$，$u_n\to a$ とする．任意の $\varepsilon>0$ に対して連続性の定義から $\delta>0$ をとり，$|u_n-a|<\delta$ が成立するように $n$ を大きくすれば $|f(u_n)-f(a)|<\varepsilon$ となる．従って $f(u_n)\to f(a)$ である．
+
+逆に $a$ で連続でなければ，ある $\varepsilon_0>0$ に対して任意の $n$ について $u_n\in D$，$|u_n-a|<1/(n+1)$，$|f(u_n)-f(a)|\ge\varepsilon_0$ となる点を選べる．$u_n\to a$ だが $f(u_n)$ は $f(a)$ に収束しない．これは仮定に反する．\end{proof}
+\begin{thm}同じ集合 $D$ 上で定義され，$a\in D$ で連続な二関数 $f,g$ の和，差，積，および $|f|$ は $a$ で連続である．分母が当該点で非零ならばその近傍でも非零であり，商は連続である．また $f(D)\subset E$ で $f$ が $a$ において，$g$ が $f(a)$ において連続ならば $g\circ f$ は $a$ において連続である．\end{thm}
+\begin{proof}第3回の数列の極限法則を利用するため，$D$ 内の任意の点列 $u_n\to a$ をとる．連続性の数列判定から $f(u_n)\to f(a)$，$g(u_n)\to g(a)$ である．従って
+\[
+f(u_n)+g(u_n)\to f(a)+g(a),\qquad
+f(u_n)g(u_n)\to f(a)g(a).
+\]
+差および絶対値についても同様であり，再び数列判定によりそれらの関数の連続性を得る．
+$g(a)\ne0$ の場合，連続性を $\varepsilon=|g(a)|/2$ に対して適用すれば，十分近い $x\in D$ について
+\[
+|g(x)|\ge |g(a)|-|g(x)-g(a)|>|g(a)|/2
+\]
+となる．従ってこの近傍内では商が定義される．数列の商の極限法則によって $f(u_n)/g(u_n)\to f(a)/g(a)$ となり，商も連続である．
+最後に $f(D)\subset E$ とし，$g:E\to\R$ が $f(a)$ で連続とする．任意の $D$ 内の点列 $u_n\to a$ に対し，$f(u_n)$ は $E$ 内の点列で $f(a)$ に収束するから，$g$ の連続性によって $g(f(u_n))\to g(f(a))$ となる．数列判定から合成の連続性が従う．\end{proof}
+\begin{defn}関数 $f:I\to\R$ が狭義増加（狭義減少）であるとは，$x<y$ なる任意の $x,y\in I$ に対して $f(x)<f(y)$（$f(x)>f(y)$）となることをいう．両者を合わせて狭義単調という．狭義単調関数は単射であり，$f(I)=\{f(x):x\in I\}$ 上に $g(f(x))=x$ により逆関数 $g$ が定まる．\end{defn}
+\begin{thm}区間 $I$ 上の連続な狭義単調関数 $f$ の逆関数は $f(I)$ 上で連続である．\end{thm}
+\begin{proof}狭義単調性から $f$ は単射なので，逆関数 $g:f(I)\to I$ が定義される．任意の $a\in I$ に対し $g$ が $f(a)$ で連続であることを示す．
+$\varepsilon>0$ をとる．$a-\varepsilon\in I$ なら $d_-=|f(a-\varepsilon)-f(a)|>0$ とし，そうでなければ $d_-=1$ とする．同様に $a+\varepsilon\in I$ なら $d_+=|f(a+\varepsilon)-f(a)|>0$，そうでなければ $d_+=1$ とする．$\delta=\min(d_-,d_+)>0$ とおく．
+$y\in f(I)$ で $|y-f(a)|<\delta$ とし，$z=g(y)$ とおく．もし $z\le a-\varepsilon$ なら $z,a\in I$ と区間性により $a-\varepsilon\in I$ である．狭義単調性により（増加の場合にも減少の場合にも）
+\[
+|f(z)-f(a)|\ge |f(a-\varepsilon)-f(a)|=d_-\ge\delta
+\]
+となり矛盾する．$z\ge a+\varepsilon$ の場合も同様である．従って $|z-a|<\varepsilon$，すなわち $|g(y)-g(f(a))|<\varepsilon$ である．
+この証明では $a$ が区間の端点である場合も，その側に離れた点が存在しないことにより扱われている．実際，逆関数の像上での連続性には狭義単調性と定義域の区間性だけで足りる．\end{proof}
+\begin{prop}$f$ が $a$ で連続かつ $f(a)>0$ ならば，$a$ の十分近くの $D$ 内で $f>0$．\end{prop}
+\begin{proof}$f(a)>0$ なので $\varepsilon=f(a)/2>0$ として連続性を適用できる．ある $\delta>0$ が存在し，$x\in D$，$|x-a|<\delta$ なら $|f(x)-f(a)|<f(a)/2$ となる．従って $f(x)>f(a)-f(a)/2=f(a)/2>0$ である．特に点 $a$ での狭義不等式は，連続性によって十分小さい近傍に引き継がれる．\end{proof}
+\begin{ex}任意の $a\in\R$ に対して $x\mapsto x^2$ は $a$ で連続である．$|x-a|<1$ ならば $|x+a|\le |x-a|+2|a|<1+2|a|$ だから
+\[|x^2-a^2|<(1+2|a|)|x-a|\]
+である（$x=a$ のときは左辺は0）．従って $\delta=\min(1,\varepsilon/(1+2|a|))$ をとればよい．この $\delta$ は点 $a$ に依存する．\end{ex}
+
+\begin{worked}[稠密な集合による連続性の判定] $f:\R\to\R$ が $f(x)=0$ ($x\in\Q$)，$f(x)=1$ ($x\notin\Q$) で定義されるとき，どの点でも連続でないことを示す．\end{worked}
+\begin{sol} 任意の $a$ に対して有理数の稠密性から $|q_n-a|<1/(n+1)$ となる有理数 $q_n$ をとれる．また $a-\sqrt2$ に同様の近似を行えば $|r_n-(a-\sqrt2)|<1/(n+1)$ となる有理数 $r_n$ をとれる．$p_n=r_n+\sqrt2$ は無理数であり $p_n\to a$．従って $q_n,p_n$ はともに $a$ に収束するが，像の列はそれぞれ $0,1$ に収束する．両者が同じ $f(a)$ に収束することはできないので，数列判定から $a$ で連続でない．\end{sol}
+\begin{problem} $x\mapsto\sqrt{x}$ が $[0,\infty)$ 上連続であることを，$|\sqrt x-\sqrt y|^2\le |x-y|$ を示して証明せよ．\end{problem}
+\begin{problem} $f,g$ が $\R$ 上連続で，すべての有理数 $q$ で $f(q)=g(q)$ なら $f=g$ であることを示せ．\end{problem}
+\section{閉区間上の連続関数}
+点ごとの連続性から，閉区間全体についての最大値・最小値の存在や中間値の実現を導く．ここでは数列の収束部分列と上限の近似性が主要な道具となる．
+
+\begin{defn}関数 $f:D\to\R$ の値域 $f(D)$ が上に（下に）有界なとき，$f$ は上に（下に）有界という．両方が成立するとき有界という．$f(D)$ の最大元（最小元）を $f$ の最大値（最小値）という．\end{defn}
+\begin{thm}$a\le b$ とする．$[a,b]$ 上の連続関数は最大値と最小値をとる．\end{thm}
+\begin{proof}まず $f$ が有界であることを示す．有界でないとすると各自然数 $n$ に対して $|f(x_n)|>n$ となる $x_n\in[a,b]$ が存在する．数列 $x_n$ は有界だから，収束部分列 $x_{k_j}\to x$ をもつ．$a\le x_{k_j}\le b$ の極限をとると $a\le x\le b$ である．従って連続性により $f(x_{k_j})\to f(x)$ となり，この列は有界である．しかし $|f(x_{k_j})|>k_j\ge j$ であり矛盾する．
+
+そこで $M=\sup f([a,b])$ とおく．上限の近似性から各 $n$ について
+\[M-1/(n+1)<f(y_n)\le M,\qquad y_n\in[a,b]\]
+となる $y_n$ を選ぶ．この列も収束部分列 $y_{l_j}\to v\in[a,b]$ をもつ．はさみうちの原理によって $f(y_n)\to M$ であり，連続性と部分列の極限の一意性から $f(v)=M$ を得る．$-f$ も連続であるので，これに既に示した最大値の存在を適用すると，ある $u\in[a,b]$ に対して $-f(x)\le-f(u)$ が全ての $x\in[a,b]$ で成立する．従って $f(u)$ は最小値である．\end{proof}
+\begin{thm}$[a,b]$ 上の連続関数は $f(a),f(b)$ の間の全ての値をとる（中間値の定理）．\end{thm}
+\begin{proof}$f(a)=c$ または $f(b)=c$ なら端点で実現される．以下 $f(a)<c<f(b)$ とする．$A=\{x\in[a,b]:f(x)\le c\}$ とおく．$a\in A$ で非空，$b$ は上界なので $s=\sup A$ が存在する．$a\le s\le b$ であり，$f(s)$ は定義される．
+各 $n$ について上限の近似性により $s-1/(n+1)<x_n\le s$ となる $x_n\in A$ を選ぶ．すると $x_n\to s$ であり，連続性から $f(x_n)\to f(s)$．$f(x_n)\le c$ の極限をとると $f(s)\le c$ である．ここでは $s$ が $A$ に属することを初めから仮定していない．
+もし $f(s)<c$ なら $f(b)>c$ より $s<b$ である．$c-f(s)>0$ を用いて連続性を適用すると，ある $\delta>0$ について $|x-s|<\delta$，$x\in[a,b]$ なら $f(x)<c$ である．例えば
+\[
+t=s+\tfrac12\min(\delta,b-s)
+\]
+とおけば $s<t\le b$，$|t-s|<\delta$ なので $t\in A$ となる．これは $s$ の上界性に反する．従って $f(s)=c$．$f(b)<c<f(a)$ の場合は $-f$ と $-c$ に適用する．\end{proof}
+\begin{prop}区間の連続像は区間である．非空閉有界区間の連続像は $[\min f,\max f]$ である．\end{prop}
+\begin{proof}$I$ を区間とし，任意の $u,v\in f(I)$ とその間の数 $w$ をとる．$f(x)=u$，$f(y)=v$ となる $x,y\in I$ が存在する．$x=y$ なら $w=u=v$ であり，そうでなければ $x,y$ を端点とする閉区間は $I$ に含まれる．その区間に $f$ を制限して中間値の定理を適用すれば，$f(t)=w$ となる $t\in I$ が得られる．従って $w\in f(I)$ であり，像も区間である．
+$I$ が非空閉有界区間なら最大・最小値の定理により $m=\min f$，$M=\max f$ が実現される．定義から $f(I)\subset[m,M]$，区間性と $m,M\in f(I)$ から $[m,M]\subset f(I)$ である．\end{proof}
+\begin{ex}非空閉区間という条件は重要である．$f(x)=1/x$ は $(0,1]$ 上で連続だが上に有界でない．また $g(x)=x$ は $(0,1)$ 上で有界かつ連続であるが最大値も最小値もとらない．実際，任意の $x\in(0,1)$ に対して $x/2<x<(x+1)/2$ である．\end{ex}
+\begin{ex}多項式 $p(x)=x^3+x-1$ は連続である（和と積の連続性）．$p(0)=-1$，$p(1)=1$ だから中間値の定理により $(0,1)$ に零点が存在する．$0\le x<y\le1$ なら $p(y)-p(x)=(y-x)(y^2+xy+x^2+1)>0$ だからこの区間の零点は一意である．\end{ex}
+
+\begin{worked} $f:[a,b]\to\R$ が連続で全ての $x$ に対して $f(x)>0$ であるとする．正数 $m$ が存在し，すべての $x\in[a,b]$ について $f(x)\ge m$ であることを示す．\end{worked}
+\begin{sol} 最大・最小値の定理から $f$ はある点 $c\in[a,b]$ で最小値をとる．仮定により $m=f(c)>0$ であり，これが全域で有効な下界である．従って逆数 $1/f$ も連続であるだけでなく，$1/f(x)\le1/m$ と評価できる．閉区間の条件を除けば，例えば $(0,1]$ 上の $f(x)=x$ についてこの結論は成り立たない．\end{sol}
+\begin{problem} $x^5+x-1=0$ が $(0,1)$ にただ一つの解をもつことを示せ．\end{problem}
+\begin{problem} $f,g:[0,1]\to\R$ が連続で $f(0)<g(0)$，$f(1)>g(1)$ なら，ある $c\in(0,1)$ で $f(c)=g(c)$ となることを示せ．\end{problem}
+\section{一様連続性}
+連続性で選ぶ近傍の大きさは通常は点に依存する．点によらず一つの近傍の大きさを選べる条件が一様連続性である．この条件を数列で特徴づけ，閉有界区間において自動的に成立することを示す．
+
+\begin{defn}$f:D\to\R$ とする．任意の $\varepsilon>0$ に対し $\delta>0$ が存在し，任意の $x,y\in D$ について $|x-y|<\delta$ なら $|f(x)-f(y)|<\varepsilon$ となるとき，$f$ は $D$ 上で一様連続という．\end{defn}
+\begin{thm}$f:D\to\R$ とする．一様連続性は，$D$ 内の任意の二数列 $u_n,v_n$ に対し $u_n-v_n\to0$ なら $f(u_n)-f(v_n)\to0$ となることと同値である．\end{thm}
+\begin{proof}$f$ が一様連続とする．$u_n,v_n\in D$，$u_n-v_n\to0$ とし，任意の $\varepsilon>0$ をとる．一様連続性により，$x,y\in D$，$|x-y|<\delta$ なら $|f(x)-f(y)|<\varepsilon$ となる $\delta>0$ が存在する．ここで $\delta$ は点 $x,y$ に依存しない．仮定よりある $N$ 以降では $|u_n-v_n|<\delta$ となるので $|f(u_n)-f(v_n)|<\varepsilon$ である．
+
+逆に一様連続でないとする．ある $\varepsilon_0>0$ が存在し，任意の $\delta>0$ に対して $u,v\in D$ で $|u-v|<\delta$ かつ $|f(u)-f(v)|\ge\varepsilon_0$ となるものがある．$\delta=1/(n+1)$ として対応する $u_n,v_n$ を選べば $u_n-v_n\to0$ だが $f(u_n)-f(v_n)$ は0に収束しない．従って数列についての条件に矛盾する．\end{proof}
+\begin{thm}閉有界区間上の連続関数は一様連続である．\end{thm}
+\begin{proof}$f$ が閉有界区間 $[a,b]$ で連続であるとする．一様連続でないと仮定すれば，前定理の証明によりある $\varepsilon_0>0$ と $[a,b]$ 内の二点列 $u_n,v_n$ が存在して
+\[
+|u_n-v_n|<1/(n+1),\qquad |f(u_n)-f(v_n)|\ge\varepsilon_0
+\]
+となる．$u_n$ は有界なので Bolzano--Weierstrass の定理から $u_{\phi(n)}\to x$ となる部分列が存在する．$a\le u_{\phi(n)}\le b$ において極限をとれば $a\le x\le b$ である．従って $x$ における $f$ の連続性を用いることができる．
+同じ添字で $v_{\phi(n)}$ を取り出すと
+\[
+|v_{\phi(n)}-x|\le|v_{\phi(n)}-u_{\phi(n)}|+|u_{\phi(n)}-x|\to0
+\]
+である．従って $v_{\phi(n)}\to x$ であり，連続性によって両方の像は $f(x)$ に収束する．極限法則から $|f(u_{\phi(n)})-f(v_{\phi(n)})|\to0$ となるが，すべての項が $\varepsilon_0$ 以上という条件に反する．
+有界性は収束部分列の存在に，閉区間であることは極限が定義域に属することに必要である．\end{proof}
+\begin{prop}$f:D\to\R$ が一様連続であり，$D$ 内の数列 $u_n$ が Cauchy 列ならば，$f(u_n)$ も Cauchy 列である．\end{prop}
+\begin{proof}任意の $\varepsilon>0$ をとる．一様連続性により，$x,y\in D$ に対して $|x-y|<\delta$ なら $|f(x)-f(y)|<\varepsilon$ となる $\delta>0$ が存在する．$u_n$ は Cauchy 列なので，この $\delta$ に対してある $N$ が存在し $m,n\ge N$ なら $|u_m-u_n|<\delta$ となる．従ってそのようなすべての $m,n$ に対して $|f(u_m)-f(u_n)|<\varepsilon$．よって像の列も Cauchy 列である．
+$u_n$ の極限が $D$ に属するとは限らない．この結果ではその極限における連続性を仮定せず，一様連続性だけを使っている．\end{proof}
+\begin{ex}$f(x)=x^2$ は $\R$ 上で連続だが一様連続でない．実際 $u_n=n$，$v_n=n+1/(n+1)$ とおくと $u_n-v_n\to0$ である一方，
+\[v_n^2-u_n^2=\frac{2n}{n+1}+\frac1{(n+1)^2}\to2.\]
+従って数列による一様連続性の判定条件が成立しない．一方 $[-M,M]$ 上では $|x^2-y^2|\le2M|x-y|$ であるから一様連続性は直接にも確認できる．\end{ex}
+
+\begin{worked}[一様連続関数の端点への延長] $f:(0,1)\to\R$ が一様連続とする．$0$ に近づくときの有限な極限が存在することを示す．\end{worked}
+\begin{sol} $x_n=1/(n+2)$ は $0$ に収束する Cauchy 列である．一様連続性による Cauchy 条件の保存から $f(x_n)$ も Cauchy 列となり，実数の完備性によってある $L\in\R$ に収束する．任意の $y_n\in(0,1)$，$y_n\to0$ に対して $y_n-x_n\to0$ なので，一様連続性の数列判定より $f(y_n)-f(x_n)\to0$．従って $f(y_n)\to L$ である．第7回の関数の極限の数列判定から $\lim_{x\to0,\ x>0}f(x)=L$ となる．そこで $f(0)=L$ と補えば $0$ で連続にできる．\end{sol}
+\begin{problem} $\sqrt{x}$ が $[0,\infty)$ で一様連続であることを示せ．\end{problem}
+\begin{problem} $f(x)=1/x$ が $(0,1]$ 上で一様連続でないことを，二点列を用いて示せ．\end{problem}
+\section{微分}
+連続性は関数の増分が零へ近づくことを述べるが，微分可能性はその増分を変数の増分に比例する項によって近似できることを述べる．一次近似を用いて合成や逆関数の微分法則を導く．
+
+\begin{defn}集合 $D\subset\R$ の点 $a$ が内点であるとは，ある $r>0$ に対して $(a-r,a+r)\subset D$ となることである．内点全体を $D^\circ$（内部）と書く．全ての点が内点である集合を開集合といい，開集合でもある区間を開区間という（非有界の場合も含む）．\end{defn}
+\begin{defn}$f$ が $a$ の近傍で定義されているとする．$\lim_{h\to0,h\ne0}(f(a+h)-f(a))/h=A$ となる実数 $A$ が存在するとき $a$ で微分可能といい，$A$ を微分係数と呼び $f'(a)=A$ と書く．開集合 $D$ の全点で微分可能なら $D$ 上で微分可能という．各点に微分係数を対応させた関数 $f':D\to\R$ を導関数という．\end{defn}
+\begin{prop}微分係数が $A$ であることは，$\eta(h)\to0$ かつ十分小さい $h$ に対して $f(a+h)=f(a)+Ah+h\eta(h)$ となる関数 $\eta$ の存在と同値である．微分可能なら連続である．\end{prop}
+\begin{proof}微分係数が $A$ であるとする．$h\ne0$ に対して
+\[
+\eta(h)=\frac{f(a+h)-f(a)}{h}-A
+\]
+とおき，$\eta(0)=0$ とすれば，微分係数の定義から $\eta(h)\to0$ である．この式を整理すると $f(a+h)=f(a)+Ah+h\eta(h)$ となり，$h=0$ でも成立する．逆にこの形の表示があれば，$h\ne0$ として差商をとると $A+\eta(h)$ になるので極限は $A$ である．
+さらに $f(a+h)-f(a)=h(A+\eta(h))$ において $h\to0$ とすると，積の極限法則から右辺は $0\cdot A=0$ となる．従って $f$ は $a$ で連続である．
+この表示は $Ah$ が増分の一次の主要部分であり，残りを $h$ で割った値が零に近づくことを表す．連鎖律と多変数微分への接続においてこの形が重要になる．\end{proof}
+\begin{thm}$f'(a)=A,g'(a)=B$ とする．和，積，商，定数倍の微分係数はそれぞれ
+\[ A+B,\quad Ag(a)+f(a)B,\quad \frac{Ag(a)-f(a)B}{g(a)^2},\quad cA\]
+である（商について $g(a)\ne0$）．\end{thm}
+\begin{proof}微分係数を定義する極限の中の商 $(f(a+h)-f(a))/h$ を差商という．$h\ne0$ とし，$F_h=(f(a+h)-f(a))/h$，$G_h=(g(a+h)-g(a))/h$ とおく．仮定から $F_h\to A$，$G_h\to B$ である．和と定数倍の差商はそれぞれ $F_h+G_h$，$cF_h$ であるから極限は $A+B,cA$ である．
+
+積については恒等式
+\begin{align*}
+ &f(a+h)g(a+h)-f(a)g(a)\\
+ &=[f(a+h)-f(a)]g(a+h)\\
+ &\quad+f(a)[g(a+h)-g(a)]
+\end{align*}
+を $h$ で割ると $F_hg(a+h)+f(a)G_h$ となる．微分可能性から $g$ は $a$ で連続であるので，極限は $Ag(a)+f(a)B$ である．
+
+商については $g(a)\ne0$ と仮定する．連続性により十分小さい $h$ に対して $g(a+h)\ne0$ である．通分して
+\begin{align*}
+ &\frac{1}{h}\left(\frac{f(a+h)}{g(a+h)}-\frac{f(a)}{g(a)}\right)\\
+ &=\frac{g(a)F_h-f(a)G_h}{g(a+h)g(a)}.
+\end{align*}
+分母の極限は $g(a)^2\ne0$ であるから商の極限法則によって $(Ag(a)-f(a)B)/g(a)^2$ を得る．\end{proof}
+\begin{thm}$f'(a)=A$, $g'(f(a))=B$ ならば $(g\circ f)'(a)=BA$．\end{thm}
+\begin{proof}微分可能性の同値な条件から，$h$ の十分小さい範囲で
+\[k(h):=f(a+h)-f(a)=h(A+\eta_1(h))\]
+と書ける．ただし $\eta_1(h)\to0$ である．同様に $g$ について $t$ が十分小さいとき
+\[g(f(a)+t)-g(f(a))=t(B+\eta_2(t))\]
+と書ける．$\eta_2(t)\to0$ であり，$t=0$ のときは $\eta_2(0)=0$ と定めておく．
+
+$f$ の連続性から $k(h)\to0$ なので，十分小さい $h$ では第2の等式に $t=k(h)$ を代入できる．$h\ne0$ に対し
+\begin{align*}
+ &\frac{g(f(a+h))-g(f(a))}{h}\\
+ &=(A+\eta_1(h))(B+\eta_2(k(h))).
+\end{align*}
+ここでは $k(h)=0$ の場合も等式が成立する．$\eta_2(0)=0$ としたので $\eta_2$ は0で連続であり，$k(h)\to0$ より $\eta_2(k(h))\to0$ である．積の極限法則を使うと右辺の極限は $AB$ となる．\end{proof}
+\begin{thm}開区間 $I$ 上の連続な狭義単調関数 $f$ が $a\in I$ で微分可能で $f'(a)\ne0$ なら，逆関数 $g$ は $f(a)$ で微分可能であり $g'(f(a))=1/f'(a)$．\end{thm}
+\begin{proof}$a$ は開区間 $I$ の内点なので $a-h,a+h\in I$ となる $h>0$ をとれる．狭義単調性により $f(a)$ は $f(a-h),f(a+h)$ の間に厳密にあり，中間値の定理によりその間の値はすべて $f(I)$ に属する．従って $f(a)$ は $f(I)$ の内点である．
+$g$ を逆関数とする．第8回の逆関数の連続性から，$y\to f(a)$ なら $x=g(y)\to a$ である．$y\ne f(a)$ なら $x\ne a$ であり，$y=f(x)$ を代入すると差商は
+\[
+\frac{g(y)-g(f(a))}{y-f(a)}
+=\frac{x-a}{f(x)-f(a)}
+=\left(\frac{f(x)-f(a)}{x-a}\right)^{-1}
+\]
+となる．右辺の括弧内は $f'(a)\ne0$ に収束する．従って逆数の極限法則から $g'(f(a))=1/f'(a)$ である．非零という仮定は逆数をとって極限へ移るために使われる．\end{proof}
+\begin{prop}$(\sin x)'=\cos x$, $(\cos x)'=-\sin x$．\end{prop}
+\begin{proof}弧度法で $0<h<\pi/2$ とすると，単位円の扇形と内接・外接三角形の面積の比較から $\sin h<h<\tan h$．従って $\cos h<\sin h/h<1$．また $0\le1-\cos h=2\sin^2(h/2)\le h^2/2$．偶奇性により負の $h$ にも同じ評価が成立するので，第7回の極限法則により $\sin h/h\to1$，$(\cos h-1)/h\to0$．加法定理で差商を展開すると
+\[\frac{\sin(x+h)-\sin x}{h}=\sin x\frac{\cos h-1}{h}+\cos x\frac{\sin h}{h}\]
+となり，極限は $\cos x$．余弦についても同様に極限をとれば $-\sin x$ を得る．\end{proof}
+\begin{ex}$x\mapsto x^m$（$m$ は正整数）の導関数は $mx^{m-1}$ である．$m=1$ では差商が恒等的に1である．$m$ について公式が成り立つと仮定し，積の微分法則を $x^{m+1}=x^m x$ に適用すれば $(m+1)x^m$ を得る．数学的帰納法により主張が従う．\end{ex}
+\begin{ex}$f(x)=|x|$ は逆三角不等式により $\R$ 上で連続であるが，0で微分可能でない．実際 $h>0$ では差商 $|h|/h=1$，$h<0$ では $|h|/h=-1$ である．正負の数列 $\pm1/(n+1)$ に沿った差商の極限が異なるので，関数の極限の判定法により微分係数は存在しない．\end{ex}
+
+\begin{worked}[逆関数の微分] $f(x)=x^2$ を $(0,\infty)$ 上で考え，$g(y)=\sqrt y$ の導関数を求める．\end{worked}
+\begin{sol} $f$ は連続かつ狭義増加であり，$f'(x)=2x>0$ である．正の平方根の存在から $f((0,\infty))=(0,\infty)$ である．逆関数の微分法則より $y>0$ に対し
+\[
+g'(y)=1/f'(g(y))=1/(2\sqrt y).
+\]
+$y=0$ ではこの公式を適用できない．実際，元の関数の導関数が零になる点であり，定義域も開区間ではない．\end{sol}
+\begin{problem} $f(0)=0$，$f(x)=x\sin(1/x)$ ($x\ne0$) は $0$ で連続だが微分可能でないことを示せ．\end{problem}
+\begin{problem} $f,g$ が $a$ で微分可能で $f(a)=g(a)=0$ なら $(fg)'(a)=0$ であることを示せ．\end{problem}
+\section{平均値の定理}
+一点における微分係数の情報を，区間の両端の関数値の差に結びつけることが平均値の定理の役割である．これによって導関数の符号や上界から関数全体の振る舞いを調べられる．
+
+\begin{defn}関数 $f:I\to\R$ が非減少であるとは $x\le y$ なる任意の $x,y\in I$ に対し $f(x)\le f(y)$ となることである．非増加も逆向きの不等式で定義する．ある $c\in\R$ が存在し全ての $x\in I$ に対して $f(x)=c$ となる関数を定数関数という．\end{defn}
+\begin{defn}$a$ が $f$ の定義域 $D$ に属するとする．ある $r>0$ が存在し，全ての $x\in D$，$|x-a|<r$ について $f(a)\le f(x)$（$f(a)\ge f(x)$）となるとき，$a$ を局所極小点（局所極大点）という．さらに $x\ne a$ に対して不等号が厳密であれば狭義局所極小点（狭義局所極大点）という．局所極小点または局所極大点における値を極値という．\end{defn}
+\begin{prop}定義域の内点 $a$ で微分可能な関数 $f$ について，$a$ が局所極小点または局所極大点ならば $f'(a)=0$．\end{prop}
+\begin{proof}局所極小点の場合，十分小さい $h>0$ について差商は非負，十分小さい $h<0$ について差商は非正である．微分可能性と極限の順序保存により $0\le f'(a)\le0$．局所極大点も同様．\end{proof}
+\begin{thm}$a<b$ とし，$f$ は $[a,b]$ で連続，$(a,b)$ で微分可能とする．$f(a)=f(b)$ ならば $f'(c)=0$ となる $c\in(a,b)$ が存在する（Rolle）．また一般に
+\[f(b)-f(a)=f'(c)(b-a)\]
+となる $c\in(a,b)$ が存在する（Lagrange）．\end{thm}
+\begin{proof}まず $f(a)=f(b)$ の場合を考える．$f$ が定数関数ならば任意の $c\in(a,b)$ で差商が0であり，$f'(c)=0$ となる．定数でないなら，ある $t\in(a,b)$ について $f(t)>f(a)$ または $f(t)<f(a)$ である．前者では最大値をとる点 $c$ は端点ではあり得ない．後者では最小値をとる点 $c$ が端点ではあり得ない．いずれの場合にも局所極値の命題を適用して $f'(c)=0$ を得る．
+
+一般の場合には
+\[H(t)=f(t)-f(a)-\frac{f(b)-f(a)}{b-a}(t-a)\]
+とおく．$H$ は $[a,b]$ で連続，$(a,b)$ で微分可能であり，$H(a)=H(b)=0$ である．既に示した Rolle の定理によって $H'(c)=0$ となる $c\in(a,b)$ が存在する．微分法則から
+\[0=H'(c)=f'(c)-\frac{f(b)-f(a)}{b-a}.\]
+両辺を整理すると求める等式が得られる．\end{proof}
+\begin{thm}同じ仮定を満たす二関数 $f,g$ に対し，ある $c\in(a,b)$ で
+\[(f(b)-f(a))g'(c)=(g(b)-g(a))f'(c)\]
+が成り立つ（Cauchy の平均値の定理）．\end{thm}
+\begin{proof}$A=f(b)-f(a)$，$B=g(b)-g(a)$ とおき，$H(t)=Ag(t)-Bf(t)$ と定める．和と定数倍についての連続性および微分法則から，$H$ は閉区間で連続，その内部で微分可能である．また
+\[H(b)-H(a)=AB-BA=0.\]
+Rolle の定理により $H'(c)=0$ となる $c\in(a,b)$ が存在する．$H'(c)=Ag'(c)-Bf'(c)$ であるから主張を得る．ここでは $B$ や $g'(c)$ が非零であることを仮定していない．\end{proof}
+
+\begin{prop}区間 $I$ 上連続かつ内部で微分可能な $f$ について，内部で $f'\ge0$ なら非減少，$f'>0$ なら狭義増加，$f'=0$ なら定数である．さらに $[a,b]$ 上で平均値の定理の仮定を満たし内部で $|f'|\le M$ なら $|f(b)-f(a)|\le M|b-a|$．\end{prop}
+\begin{proof}区間 $I$ の任意の二点 $x<y$ に対し $[x,y]\subset I$ である．$f$ はその閉区間で連続で，内部で微分可能なので平均値の定理から
+\[
+f(y)-f(x)=f'(c)(y-x)\qquad(x<c<y)
+\]
+を満たす $c$ が存在する．$y-x>0$ だから $f'\ge0$ なら $f(y)\ge f(x)$，$f'>0$ なら $f(y)>f(x)$ である．$f'=0$ なら $f(y)=f(x)$ となり，任意の二点で値が一致する．
+また $a<b$ のとき，$|f'|\le M$ という仮定から上の等式の絶対値をとって $|f(b)-f(a)|\le M(b-a)$ を得る．$a=b$ なら両辺は零である．この評価は導関数の上界から関数の変動の大きさを直接制御する．\end{proof}
+\begin{ex}$x,y\in\R$ に対し $|\sin x-\sin y|\le|x-y|$ が成立する．$x=y$ では明らかであり，$x\ne y$ の場合には両点を端点とする区間で平均値の定理を適用すれば $\sin x-\sin y=(x-y)\cos c$ となる点 $c$ が存在する．$|\cos c|\le1$ より不等式が従う．従って $\sin$ は実数全体で一様連続である．\end{ex}
+
+\begin{worked}[導関数の下界と逆関数] 区間 $I$ で $f$ は連続，内部で微分可能であり，内部の全ての点で $f'(x)\ge m>0$ とする．逆関数 $g$ について $|g(u)-g(v)|\le |u-v|/m$ を示す．\end{worked}
+\begin{sol} 任意の $x<y$ に平均値の定理を適用すれば $f(y)-f(x)=f'(c)(y-x)\ge m(y-x)>0$ となる．従って $f$ は狭義増加で逆関数をもつ．任意の $u=f(x),v=f(y)$ について，順序を必要なら交換すると $|u-v|\ge m|x-y|=m|g(u)-g(v)|$ を得る．従って逆関数は一様連続でもある．\end{sol}
+\begin{problem} $|\cos x-\cos y|\le|x-y|$ を示せ．\end{problem}
+\begin{problem} $f$ が $[a,b]$ で連続，$(a,b)$ で微分可能であり $f'(x)\ne0$ なら，同じ値をとる異なる二点は存在しないことを示せ．\end{problem}
+\section{導関数の中間値性と不定形}
+導関数は連続であるとは限らないが，中間の値を飛ばすことはできない．その性質を極値の存在から導く．さらに二関数の平均値の定理を用いて，不定形の商の極限を計算する．
+
+\begin{thm}開区間 $I$ 上で微分可能な $f$ に対し，$a<b$ が $I$ に属するとき，$f'(a),f'(b)$ の間の値は全て $[a,b]$ 上の導関数の値として現れる（Darboux）．\end{thm}
+\begin{proof}端点の導関数値に等しい値は端点で実現されるから，$f'(a)<\lambda<f'(b)$ の場合を考える．$H(t)=f(t)-\lambda t$ とおくと $H$ は微分可能であり，特に $[a,b]$ で連続である．最大・最小値の定理から最小値をとる点 $c\in[a,b]$ が存在する．
+
+$H'(a)=f'(a)-\lambda<0$ だから，微分係数の定義から十分小さな正の $h$ について
+\[\frac{H(a+h)-H(a)}{h}<0.\]
+従って $H(a+h)<H(a)$ であり，$a$ は最小点ではない．また $H'(b)>0$ なので十分小さな負の $h$ について差商は正となり，$H(b+h)<H(b)$ である．従って $b$ も最小点ではない．よって $a<c<b$ であり，局所極値の命題から $H'(c)=0$，すなわち $f'(c)=\lambda$ を得る．
+
+$f'(b)<\lambda<f'(a)$ の場合には $-f$ に既に示した結果を適用する．このとき導関数の連続性は一切仮定していない．\end{proof}
+\begin{defn}関数 $h:D\to\R$ に対し，$\lim_{x\to a-}h(x)$，$\lim_{x\to a+}h(x)$ をそれぞれ $D\cap(-\infty,a)$，$D\cap(a,\infty)$ に制限した第7回の極限として定義し，左極限，右極限という．以下では対応する側から $a$ に近づく点が任意に存在する場合のみ用いる．\end{defn}
+\begin{prop}開区間上で微分可能な関数の導関数のある内点における有限な左右極限 $L,R$ が存在するなら $L=R$．\end{prop}
+\begin{proof}$L\ne R$ と仮定し，両者の間の $\lambda\ne f'(a)$ を選ぶ．十分小さい $r>0$ に対して，$a-r\le x<a$ なら $|f'(x)-L|<|\lambda-L|$，$a<x\le a+r$ なら $|f'(x)-R|<|\lambda-R|$．よって両端の導関数値は $\lambda$ を挟むが，区間のどの点でも $\lambda$ をとらない．Darboux の定理に反する．\end{proof}
+\begin{thm}$f,g$ は $a$ の開近傍で連続，$f(a)=g(a)=0$ とする．除点近傍で両者が微分可能かつ $g'\ne0$ であり，$f'/g'\to L\in\R$ ならば $f/g\to L$（L'Hôpital の定理）．\end{thm}
+\begin{proof}仮定が成立する近傍の半径を $r>0$ とする．$0<|x-a|<r$ とし，$a,x$ を両端とする閉区間を考える．平均値の定理により両点の間のある $d$ に対して
+\[g(x)-g(a)=g'(d)(x-a).\]
+$g(a)=0$，$d\ne a$，$g'(d)\ne0$ であるから $g(x)\ne0$ である．従って商は除点近傍で定義される．
+
+さらに Cauchy の平均値の定理から両点の間にある $c$ に対して
+\[f(x)g'(c)=g(x)f'(c)\]
+が成り立つ．両方の分母が非零だから $f(x)/g(x)=f'(c)/g'(c)$ である．任意の $\varepsilon>0$ をとる．仮定の極限から $0<|t-a|<\delta$ ならば $|f'(t)/g'(t)-L|<\varepsilon$ となる $0<\delta\le r$ を選ぶ．$0<|x-a|<\delta$ ならば $0<|c-a|<|x-a|<\delta$ であるため
+\[\left|\frac{f(x)}{g(x)}-L\right|<\varepsilon.\]
+従って求める極限が成立する．\end{proof}
+\begin{ex}関数 $f(x)=x^2\sin(1/x)$（$x\ne0$），$f(0)=0$ を考える．$h\ne0$ のとき $|f(h)/h|\le|h|$ だから $f'(0)=0$ である．一方 $x\ne0$ では積と合成の微分法則により
+\[f'(x)=2x\sin(1/x)-\cos(1/x).\]
+$x_n=1/(2\pi(n+1))$ と $y_n=1/((2n+1)\pi)$ はともに0に収束するが，$f'(x_n)=-1$，$f'(y_n)=1$ である．従って $f'$ は0で連続でない．導関数の中間値性は連続性より弱い性質であることが分かる．\end{ex}
+
+\begin{worked}[有理数値の導関数] 開区間 $I$ 上で微分可能な $f$ が，すべての $x\in I$ で $f'(x)\in\Q$ を満たすとする．$f$ の形を求める．\end{worked}
+\begin{sol} もし $f'$ が二つの異なる値 $p<q$ をとれば，Darboux の定理によりその間のすべての値もとる．しかし $p,q$ の間には無理数が存在する（第2回の有理数の稠密性と $\sqrt2$ の無理性から，$\sqrt2$ を適切な有理数だけ平行移動すればよい）．矛盾である．従って $f'=c$ は一定であり，$f(x)-cx$ の導関数は零なので平均値の定理より一定である．よって $f(x)=cx+d$ ($c\in\Q$) となる．\end{sol}
+\begin{problem} $\lim_{x\to0}\sin x/x$ を L'Hôpital の定理で再び求めよ．\end{problem}
+\begin{problem} 微分可能な $f$ の導関数がある点で正の値と負の値を取るとき，その二点の間に導関数が零となる点があることを示せ．\end{problem}
+\section{Taylor の定理}
+一次近似を高次の多項式による近似へ拡張する．近似多項式を与えるだけでなく，元の関数との差が高階導関数によってどう評価できるかを示す．
+
+\begin{defn}[高階導関数] 開区間 $I$ 上の関数 $f$ に対し $f^{(0)}=f$ とし，$f^{(k)}$ が $I$ 上で微分可能なら $f^{(k+1)}=(f^{(k)})'$ と定める．$f^{(n)}$ を $n$ 階導関数という．$f''=f^{(2)}$ と書く．$0\le k\le n$ の全てについて $f^{(k)}$ が存在し連続であるとき $f$ を $C^n$ 級といい，そのような関数全体を $C^n(I)$ と書く．\end{defn}
+\begin{defn} $k!=\prod_{j=1}^k j$ を階乗といい，$0!=1$ とする．$f\in C^n(I)$，$a\in I$ に対し，$a$ を中心とする $n$ 次 Taylor 多項式を
+\[T_n(x)=\sum_{k=0}^{n}\frac{f^{(k)}(a)}{k!}(x-a)^k\]
+と定義する．\end{defn}
+\begin{thm}開区間 $I$ で $f\in C^n(I)$ かつ $f^{(n)}$ が微分可能とする．$a,x\in I$, $x\ne a$ なら，両点の間に $\xi$ が存在し
+\[f(x)=T_n(x)+\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-a)^{n+1}.\]
+\end{thm}
+\begin{proof}$R=f(x)-T_n(x)$ とし，
+\[H(t)=f(t)-T_n(t)-R\frac{(t-a)^{n+1}}{(x-a)^{n+1}}\]
+とおく．$T_n(a)=f(a)$ であるから $H(a)=0$ である．また $H(x)=f(x)-T_n(x)-R=0$ である．
+
+整数冪の微分法則を繰り返し用いると，$0\le k\le n$ に対して
+\[T_n^{(k)}(t)=\sum_{j=k}^n\frac{f^{(j)}(a)}{(j-k)!}(t-a)^{j-k}.\]
+実際，$k=0$ では定義そのものであり，$k$ について成立するとき，定数項を除いて各項を微分すれば $k+1$ の公式となる．ここで $t=a$ とおけば $T_n^{(k)}(a)=f^{(k)}(a)$ である．一方 $(t-a)^{n+1}$ の $k$ 階導関数は $k\le n$ のとき $t=a$ で0となる．従って $H^{(k)}(a)=0$ が $0\le k\le n$ の全てについて成立する．
+
+まず Rolle の定理により $a,x$ の間に $H'(c_1)=0$ となる $c_1$ が存在する．$1\le k\le n$ とし，$H^{(k)}(c_k)=0$ となる $c_k$ が既に得られたとする．$H^{(k)}$ は $a,c_k$ を両端とする閉区間で連続であり，その内部で微分可能である．また $H^{(k)}(a)=H^{(k)}(c_k)=0$ である．従って Rolle の定理から両点の間の点 $c_{k+1}$ に対して $H^{(k+1)}(c_{k+1})=0$ となる．この操作により $\xi=c_{n+1}$ が得られる（$n=0$ なら最初の適用だけでよい）．
+
+$T_n^{(n+1)}=0$ であり，$(t-a)^{n+1}$ の $(n+1)$ 階導関数は $(n+1)!$ であるから
+\[0=H^{(n+1)}(\xi)=f^{(n+1)}(\xi)-R\frac{(n+1)!}{(x-a)^{n+1}}.\]
+これを $R$ について解けば求める公式を得る．\end{proof}
+\begin{prop}直前の定理の仮定のもとで，両点の間の全ての $t$ に対して $|f^{(n+1)}(t)|\le M$ なら
+\[|f(x)-T_n(x)|\le\frac{M}{(n+1)!}|x-a|^{n+1}.\]
+\end{prop}
+\begin{proof}Taylor の等式に絶対値をとる．\end{proof}
+\begin{prop}開区間 $I$，$a\in I$ に対し $f\in C^2(I)$, $f'(a)=0$ とする．$f''(a)>0$ なら $a$ は狭義局所極小点，$f''(a)<0$ なら狭義局所極大点である．\end{prop}
+\begin{proof}$f''(a)>0$ とする．$f''$ の連続性を $\varepsilon=f''(a)/2$ に対して適用すれば，$a$ のある近傍で $f''(t)>f''(a)/2>0$ が成り立つ．その近傍の $x\ne a$ に対し Taylor の定理を $n=1$ について用いると，$a,x$ の間にある $\xi$ に対し
+\[
+f(x)-f(a)=f'(a)(x-a)+\tfrac12 f''(\xi)(x-a)^2
+=\tfrac12 f''(\xi)(x-a)^2>0
+\]
+である．従って $a$ は狭義局所極小点である．$f''(a)<0$ の場合は $-f$ に適用すれば狭義局所極大点となる．
+$f'(a)=0$ だけでは極値であることは分からない．また $f''(a)=0$ の場合にはこの判定法は結論を与えない．\end{proof}
+\begin{ex}$f(x)=\sin x$ を $a=0$，$n=3$ について Taylor の定理で展開すると
+\[\sin x=x-\frac{x^3}{6}+R(x),\qquad |R(x)|\le\frac{|x|^4}{24}\]
+となる．実際 $f(0)=0$，$f'(0)=1$，$f''(0)=0$，$f^{(3)}(0)=-1$ であり，$|f^{(4)}(t)|=|\sin t|\le1$ だからである．$x=0$ では誤差が0なので不等式はその場合にも成立する．特に $x\ne0$ として両辺を $x$ で割れば $\sin x/x$ が1に近づく速さを評価できる．\end{ex}
+
+\begin{worked}[近似値の誤差] $|x|\le1/2$ に対し $1/(1+x)$ を二次 Taylor 多項式で近似し，誤差を評価する．\end{worked}
+\begin{sol} $f(x)=(1+x)^{-1}$ とおくと $f(0)=1$，$f'(0)=-1$，$f''(0)=2$ だから $T_2(x)=1-x+x^2$ である．また $f^{(3)}(t)=-6/(1+t)^4$ であり，$|t|\le1/2$ では $|f^{(3)}(t)|\le96$ となる．Taylor の誤差評価により $|f(x)-T_2(x)|\le16|x|^3$．この例では恒等式 $f(x)-(1-x+x^2)=-x^3/(1+x)$ から，さらに $2|x|^3$ という上界も得られる．一般の関数でこのような恒等式がなくても高階導関数による評価は利用できる．\end{sol}
+\begin{problem} $\cos x$ の $0$ を中心とする三次 Taylor 多項式を求め，誤差を $|x|^4/24$ で評価せよ．\end{problem}
+\begin{problem} $f(x)=x^4$，$g(x)=x^3$ を例に，$f'(0)=f''(0)=0$ のとき二階導関数による判定では極値の有無が決まらないことを説明せよ．\end{problem}
+\section{Newton 法と二次収束}
+方程式の解の存在が分かっても，解の値が直接求められるとは限らない．接線による一次近似を繰り返す Newton 法を構成し，Taylor の定理によってその誤差を定量的に評価する．
+
+\begin{defn}収束列 $x_n\to\alpha$ に対し，誤差 $e_n=|x_n-\alpha|$ がある $C>0$ について十分大きな $n$ で $e_{n+1}\le Ce_n^2$ を満たすとき，ここでは少なくとも二次の収束という．\end{defn}
+\begin{defn}$f'(x)\ne0$ のとき Newton 写像を $N_f(x)=x-f(x)/f'(x)$ と定義し，$x_{n+1}=N_f(x_n)$ とする．\end{defn}
+\begin{thm}開区間 $I$ 上で $f\in C^2(I)$，$\alpha\in I$, $f(\alpha)=0$, $f'(\alpha)\ne0$ とする．ある $r,C>0$ が存在し，$|x_0-\alpha|\le r$ なら全ての反復が $I$ 内で定義され，$x_n\to\alpha$ かつ
+\[|x_{n+1}-\alpha|\le C|x_n-\alpha|^2\]
+が全ての $n$ で成立する．\end{thm}
+\begin{proof}$m=|f'(\alpha)|/2$, $M=|f''(\alpha)|+1$ とおく．連続性によりある $r_0>0$ に対し $[\alpha-r_0,\alpha+r_0]\subset I$ であり，この区間では $|f'|\ge m$, $|f''|\le M$ である．実際，$f'$ の連続性から $|f'(x)-f'(\alpha)|<m$ となる近傍を，$f''$ の連続性から $|f''(x)-f''(\alpha)|<1$ となる近傍をそれぞれとり，両方に含まれる閉区間を選べばよい．逆三角不等式と三角不等式によって所要の評価を得る．$C=M/(2m)$ とし， $0<r\le r_0$ を $Cr\le1/2$ となるように選ぶ．$x\ne\alpha$ に対し $x$ を展開中心として Taylor の定理を適用すると
+\[0=f(x)+f'(x)(\alpha-x)+\tfrac12 f''(\xi)(\alpha-x)^2.\]
+従って
+\[N_f(x)-\alpha=\frac{f''(\xi)}{2f'(x)}(x-\alpha)^2.\]
+$x=\alpha$ の場合も誤差評価は成立する．$e_n=|x_n-\alpha|$ とすると $e_n\le r$ のもとで $e_{n+1}\le Ce_n^2\le e_n/2$．初期値について $e_0\le r$ である．$x_n$ が既に定義され $e_n\le r$ であると仮定すると，$x_n\in I$ であり $|f'(x_n)|\ge m>0$ だから次の項が定義される．上の評価より $e_{n+1}\le e_n/2\le r$ である．従って数学的帰納法により全反復が定義され，同じ閉区間に留まる．また $e_n(n+1)\le e_0$ が帰納法で従う：$e_{n+1}(n+2)\le e_n(n+2)/2\le e_n(n+1)$ である．従って $e_n\le e_0/(n+1)\to0$．\end{proof}
+
+\begin{prop}実数列 $e$ と実数 $C>0$ が $e_n\ge0$, $e_{n+1}\le Ce_n^2$, $Ce_0<1$ を満たすとする（数列についての不等式は全ての $n\in\N$ で成立）．このとき
+\[e_n\le\frac{(Ce_0)^{2^n}}{C}.\]
+\end{prop}
+\begin{proof}$q=Ce_0$ とおくと $0\le q<1$ である．$n=0$ では $Ce_0=q^{2^0}$ である．$Ce_n\le q^{2^n}$ と仮定すれば，両辺は非負だから
+\[Ce_{n+1}\le (Ce_n)^2\le (q^{2^n})^2=q^{2^{n+1}}.\]
+従って帰納法により全ての $n$ で $Ce_n\le q^{2^n}$ となる．$C>0$ で割ればよい．なお，$q<1$ という条件はこの上界が0に収束するための条件である．$q=0$ なら全ての誤差は0であり，$0<q<1$ なら $q^{2^n}\le q^n$ である．$d=1/q-1>0$ とすると，帰納法から $(1+d)^n\ge1+nd$ なので $q^n\le 1/(1+nd)\to0$ である．\end{proof}
+\begin{ex}$c>0$ とし，$f(x)=x^2-c$ に Newton 法を適用すると
+\[x_{n+1}=\frac12\left(x_n+\frac{c}{x_n}\right)\]
+となる．$\alpha=\sqrt c$ とおけば $f(\alpha)=0$，$f'(\alpha)=2\alpha\ne0$ なので局所収束定理が適用できる．さらに $x_n>0$ のとき直接計算により
+\[x_{n+1}-\alpha=\frac{(x_n-\alpha)^2}{2x_n}\ge0.\]
+従って正の初期値から出発すれば第1項以降で $x_n\ge\alpha$ となり，$x_{n+1}\le x_n$ が成立する．単調収束定理と漸化式の極限から $x_n\to\alpha$ が従う．また第1項以降では $e_{n+1}\le e_n^2/(2\alpha)$ である．この例では局所収束定理より広い初期値の範囲で収束が保証される．\end{ex}
+
+\begin{worked}[Newton 法の誤差評価] $f(x)=x^2-2$ に対し $x_0=3/2$ とする．$x_1$ を求め，$\alpha=\sqrt2$ との差を評価する．\end{worked}
+\begin{sol} $x_1=(3/2+4/3)/2=17/12$ である．$(17/12)^2-2=1/144$ なので
+\[
+0<x_1-\sqrt2=\frac{1/144}{17/12+\sqrt2}<\frac1{288}
+\]
+となる（分母は $2$ より大きい）．次の誤差は $e_2=e_1^2/(2x_1)$ であり，$x_1>1$ だから $e_2<1/(2\cdot288^2)$ である．この評価は近似値の桁数が急速に改善される理由を示す．\end{sol}
+\begin{problem} $f(x)=x^2-c$ ($c>0$) について負の初期値から出発した Newton 法が $-\sqrt c$ に収束することを示せ．\end{problem}
+\begin{problem} $f(x)=x^2$ に Newton 法を適用し，$x_0\ne0$ のときの反復を求めよ．単根の仮定がないと二次収束が保証されないことを確認せよ．\end{problem}
+\section*{参考文献}
+\addcontentsline{toc}{section}{参考文献}
+Stephen Abbott, \textit{Understanding Analysis}, 2nd ed., Springer, 2015. 第2章（数列の収束），第4章（関数の極限と連続性），第5章（微分）を参照．本文は特論の講義順序に従う独自の構成である．
+\end{document}
