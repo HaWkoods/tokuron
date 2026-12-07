@@ -1,0 +1,37 @@
+name: Review expanded linear algebra II exposition
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'verification/drafts/LIN2-exposition.tex'
+      - '.github/workflows/review-grp-exposition.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install TeX and PDF inspection tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-lang-japanese texlive-latex-extra texlive-fonts-recommended poppler-utils lmodern fonts-ipafont
+      - name: Build expanded manuscript as a draft
+        run: |
+          set -euo pipefail
+          cp verification/drafts/LIN2-exposition.tex lectures/LIN2/main.tex
+          bash scripts/build-pdf.sh LIN2
+          (cd lectures/LIN2 && platex -kanji=utf8 -interaction=nonstopmode -halt-on-error main.tex && dvipdfmx -f ptex-haranoaji.map -o ../../build/LIN2.pdf main.dvi)
+          if grep -Ei 'undefined references|undefined citations|Reference .* undefined|Citation .* undefined|Label\(s\) may have changed' lectures/LIN2/main.log; then exit 1; fi
+          mkdir -p build/review
+          cp build/LIN2.pdf build/review/LIN2-exposition-draft.pdf
+          cp lectures/LIN2/main.{aux,log,tex} build/review/
+          pdfinfo build/review/LIN2-exposition-draft.pdf | tee build/review/info.txt
+          pdffonts build/review/LIN2-exposition-draft.pdf | tee build/review/fonts.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LIN2-exposition-review
+          path: build/review/
+          if-no-files-found: error
