@@ -4951,6 +4951,245 @@ theorem c13_7_localization_D (f g : ℝ → ℂ) (x : ℝ)
   simp only [zero_add,zero_div] at ht
   exact ht.congr (fun N => fourier_sum_sub_D f g hf hg N x)
 
+
+
+-- Restriction, translation and joining of Darboux partitions.
+-- These lemmas preserve the actual Riemann integrability predicate, not
+-- merely its consequence of Bochner interval integrability.
+theorem dosc_nonneg (f : ℝ → ℝ) (l u M : ℝ) (hlu : l≤u)
+    (hf : ∀ x ∈ Icc l u, |f x|≤M) : 0≤DOsc f l u := by
+  have hh := dlocal_diff_le_osc f l u M hf l l ⟨le_rfl,hlu⟩ ⟨le_rfl,hlu⟩
+  simpa using hh
+
+theorem dpart_gap_nonneg {a b : ℝ} (f : ℝ → ℝ) (hf : DBounded a b f)
+    (P : DPartition a b) (i : ℕ) (hi : i<P.n) :
+    0≤DOsc f (P.point i) (P.point (i+1))*DPartWidth P i := by
+  obtain ⟨M,hM,h⟩ := hf
+  exact mul_nonneg (dosc_nonneg f _ _ M (P.mono (by omega))
+    (fun x hx => h x (dpart_interval_subset P hi hx))) (dpart_width_nonneg P i)
+
+theorem dintegrable_restrict_D (a b u v : ℝ) (huv : u≤v)
+    (hsub : Icc u v ⊆ Icc a b) (f : ℝ → ℝ) (hf : DIntegrable a b f) :
+    DIntegrable u v f := by
+  classical
+  have ha : u ∈ Icc a b := hsub ⟨le_rfl,huv⟩
+  have hb : v ∈ Icc a b := hsub ⟨huv,le_rfl⟩
+  have hab : a≤b := ha.1.trans ha.2
+  obtain ⟨M,hM,hMf⟩ := hf.1
+  have hbnd : DBounded u v f := ⟨M,hM,fun x hx => hMf x (hsub hx)⟩
+  apply (dgap_criterion u v huv f hbnd).2
+  intro ε hε
+  obtain ⟨P,hP⟩ := (dgap_criterion a b hab f hf.1).1 hf ε hε
+  let S := insert u (insert v (DNodes P))
+  have hSa : a ∈ S := by
+    have h := dnodes_mem P (Nat.zero_le P.n)
+    rw [P.first] at h
+    simp [S,h]
+  have hSb : b ∈ S := by
+    have h := dnodes_mem P le_rfl
+    rw [P.last] at h
+    simp [S,h]
+  obtain ⟨Q,hQ⟩ := dpartition_of_nodes a b S hSa hSb (by
+    intro x hx
+    simp only [S,Finset.mem_insert] at hx
+    rcases hx with rfl | rfl | hx
+    · exact ha
+    · exact hb
+    · exact dnodes_bounds P hx)
+  have href : DNodes P ⊆ DNodes Q := by
+    rw [hQ]
+    intro x hx
+    simp [S,hx]
+  have hgap : DSum true f Q-DSum false f Q<ε := by
+    have h := dsum_refinement f hf.1 P Q href
+    linarith [h.1,h.2]
+  have hu : u ∈ DNodes Q := by rw [hQ]; simp [S]
+  have hv : v ∈ DNodes Q := by rw [hQ]; simp [S]
+  obtain ⟨i,hi,hei⟩ := Finset.mem_image.mp hu
+  obtain ⟨j,hj,hej⟩ := Finset.mem_image.mp hv
+  have hi' : i≤Q.n := by have := Finset.mem_range.mp hi; omega
+  have hj' : j≤Q.n := by have := Finset.mem_range.mp hj; omega
+  have hij : i≤j := by
+    by_contra hn
+    have hlt : j<i := by omega
+    have hh := (Q.strict_step j (by omega)).trans_le (Q.mono (show j+1≤i by omega))
+    rw [hej,hei] at hh
+    exact (not_lt_of_ge huv) hh
+  let R : DPartition u v :=
+    ⟨j-i,fun k => Q.point (i+k),fun k l hkl => Q.mono (Nat.add_le_add_left hkl i),
+      by simpa using hei,by simpa [Nat.add_sub_of_le hij] using hej,
+      fun k hk => by
+        have hh := Q.strict_step (i+k) (by omega)
+        simpa only [Nat.add_assoc] using hh⟩
+  refine ⟨R,?_⟩
+  rw [dsum_gap_eq_osc f R,dsum_gap_eq_osc f Q] at *
+  apply lt_of_le_of_lt _ hgap
+  let F (k : ℕ) := DOsc f (Q.point k) (Q.point (k+1))*DPartWidth Q k
+  have hshift : (∑ k ∈ Finset.range R.n, DOsc f (R.point k) (R.point (k+1))*DPartWidth R k)
+      = ∑ k ∈ Finset.range (j-i), F (i+k) := by
+    apply Finset.sum_congr rfl
+    intro k hk
+    simp [R,F,DPartWidth,Nat.add_assoc]
+  rw [hshift]
+  have h1 : (∑ k ∈ Finset.range j, F k) =
+      (∑ k ∈ Finset.range i, F k)+∑ k ∈ Finset.range (j-i), F (i+k) := by
+    have h := Finset.sum_range_add F i (j-i)
+    simpa [Nat.add_sub_of_le hij,Nat.add_comm] using h
+  have hnon : 0≤∑ k ∈ Finset.range i, F k :=
+    Finset.sum_nonneg (fun k hk => dpart_gap_nonneg f hf.1 Q k (by have := Finset.mem_range.mp hk; omega))
+  have h2 : (∑ k ∈ Finset.range j, F k)≤∑ k ∈ Finset.range Q.n, F k := by
+    apply Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_subset_range.mpr hj')
+    intro k hk _
+    exact dpart_gap_nonneg f hf.1 Q k (Finset.mem_range.mp hk)
+  linarith
+
+theorem dintegrable_join_D (a b c : ℝ) (hab : a≤b) (hbc : b≤c)
+    (f : ℝ → ℝ) (hf : DIntegrable a b f) (hg : DIntegrable b c f) :
+    DIntegrable a c f := by
+  obtain ⟨M,hM,hMf⟩ := hf.1
+  obtain ⟨N,hN,hNg⟩ := hg.1
+  have hbnd : DBounded a c f := by
+    refine ⟨max M N,hM.trans (le_max_left _ _),?_⟩
+    intro x hx
+    by_cases h : x≤b
+    · exact (hMf x ⟨hx.1,h⟩).trans (le_max_left _ _)
+    · exact (hNg x ⟨(le_of_not_ge h),hx.2⟩).trans (le_max_right _ _)
+  apply (dgap_criterion a c (hab.trans hbc) f hbnd).2
+  intro ε hε
+  obtain ⟨P,hP⟩ := (dgap_criterion a b hab f hf.1).1 hf (ε/2) (by linarith)
+  obtain ⟨Q,hQ⟩ := (dgap_criterion b c hbc f hg.1).1 hg (ε/2) (by linarith)
+  let r (k : ℕ) := if k≤P.n then P.point k else Q.point (k-P.n)
+  have hrQ (k : ℕ) : r (P.n+k)=Q.point k := by
+    by_cases hk : k=0
+    · subst k
+      simp [r,P.last,Q.first]
+    · rw [show r (P.n+k)=Q.point (P.n+k-P.n) by
+        simp [r,show ¬P.n+k≤P.n by omega]]
+      simp
+  have hrP (k : ℕ) (hk : k≤P.n) : r k=P.point k := if_pos hk
+  have hmono : Monotone r := by
+    intro i j hij
+    by_cases hj : j≤P.n
+    · rw [hrP i (hij.trans hj),hrP j hj]
+      exact P.mono hij
+    · by_cases hi : i≤P.n
+      · rw [hrP i hi,show r j=Q.point (j-P.n) by simp [r,hj]]
+        calc
+          _ ≤ P.point P.n := P.mono hi
+          _ = Q.point 0 := P.last.trans Q.first.symm
+          _ ≤ _ := Q.mono (Nat.zero_le _)
+      · simp only [r,if_neg hi,if_neg hj]
+        exact Q.mono (Nat.sub_le_sub_right hij _)
+  have hstrict (k : ℕ) (hk : k<P.n+Q.n) : r k<r (k+1) := by
+    by_cases h : k<P.n
+    · rw [hrP k h.le,hrP (k+1) (by omega)]
+      exact P.strict_step k h
+    · have he : k=P.n+(k-P.n) := by omega
+      have he' : k+1=P.n+(k-P.n+1) := by omega
+      rw [he,hrQ,show P.n+(k-P.n)+1=P.n+(k-P.n+1) by omega,hrQ]
+      exact Q.strict_step _ (by omega)
+  let R : DPartition a c := ⟨P.n+Q.n,r,hmono,by rw [hrP 0 (Nat.zero_le _),P.first],
+    by rw [hrQ,Q.last],hstrict⟩
+  refine ⟨R,?_⟩
+  rw [dsum_gap_eq_osc f R,dsum_gap_eq_osc f P,dsum_gap_eq_osc f Q] at *
+  change (∑ k ∈ Finset.range (P.n+Q.n), DOsc f (r k) (r (k+1))*(r (k+1)-r k))<ε
+  rw [Finset.sum_range_add]
+  have h1 : (∑ k ∈ Finset.range P.n, DOsc f (r k) (r (k+1))*(r (k+1)-r k)) =
+      ∑ k ∈ Finset.range P.n, DOsc f (P.point k) (P.point (k+1))*DPartWidth P k := by
+    apply Finset.sum_congr rfl
+    intro k hk
+    have h := Finset.mem_range.mp hk
+    rw [hrP k h.le,hrP (k+1) (by omega)]
+    rfl
+  have h2 : (∑ k ∈ Finset.range Q.n, DOsc f (r (P.n+k)) (r (P.n+k+1))*
+      (r (P.n+k+1)-r (P.n+k))) =
+      ∑ k ∈ Finset.range Q.n, DOsc f (Q.point k) (Q.point (k+1))*DPartWidth Q k := by
+    apply Finset.sum_congr rfl
+    intro k hk
+    rw [Nat.add_assoc,hrQ,hrQ]
+    rfl
+  rw [h1,h2]
+  linarith
+
+theorem dintegrable_translate_D (a b : ℝ) (hab : a≤b) (f : ℝ → ℝ)
+    (hf : DIntegrable a b f) (d : ℝ) :
+    DIntegrable (a-d) (b-d) (fun x => f (x+d)) := by
+  obtain ⟨M,hM,hMf⟩ := hf.1
+  have hbnd : DBounded (a-d) (b-d) (fun x => f (x+d)) :=
+    ⟨M,hM,fun x hx => hMf _ ⟨by linarith [hx.1],by linarith [hx.2]⟩⟩
+  apply (dgap_criterion _ _ (by linarith : a-d≤b-d) _ hbnd).2
+  intro ε hε
+  obtain ⟨P,hP⟩ := (dgap_criterion a b hab f hf.1).1 hf ε hε
+  let Q : DPartition (a-d) (b-d) := ⟨P.n,fun k => P.point k-d,
+    fun i j hij => sub_le_sub_right (P.mono hij) _,by rw [P.first],by rw [P.last],
+    fun i hi => sub_lt_sub_right (P.strict_step i hi) _⟩
+  have he (k : ℕ) :
+      (fun x => f (x+d)) '' Icc (Q.point k) (Q.point (k+1)) =
+        f '' Icc (P.point k) (P.point (k+1)) := by
+    ext y
+    constructor
+    · rintro ⟨x,hx,rfl⟩
+      exact ⟨x+d,⟨by dsimp [Q] at hx; linarith [hx.1],
+        by dsimp [Q] at hx; linarith [hx.2]⟩,rfl⟩
+    · rintro ⟨x,hx,rfl⟩
+      refine ⟨x-d,⟨by dsimp [Q]; linarith [hx.1],by dsimp [Q]; linarith [hx.2]⟩,?_⟩
+      rw [sub_add_cancel]
+  have hsum (upper : Bool) : DSum upper (fun x => f (x+d)) Q=DSum upper f P := by
+    unfold DSum
+    apply Finset.sum_congr rfl
+    intro k hk
+    unfold DLocal
+    rw [he]
+    congr 1
+    dsimp [DPartWidth,Q]
+    ring
+  exact ⟨Q,by rw [hsum true,hsum false]; exact hP⟩
+
+theorem dintegrable_reflect_D (a b : ℝ) (hab : a≤b) (f : ℝ → ℝ)
+    (hf : DIntegrable a b f) (d : ℝ) :
+    DIntegrable (d-b) (d-a) (fun x => f (d-x)) := by
+  obtain ⟨M,hM,hMf⟩ := hf.1
+  have hbnd : DBounded (d-b) (d-a) (fun x => f (d-x)) :=
+    ⟨M,hM,fun x hx => hMf _ ⟨by linarith [hx.2],by linarith [hx.1]⟩⟩
+  apply (dgap_criterion _ _ (by linarith : d-b≤d-a) _ hbnd).2
+  intro ε hε
+  obtain ⟨P,hP⟩ := (dgap_criterion a b hab f hf.1).1 hf ε hε
+  let Q : DPartition (d-b) (d-a) := ⟨P.n,fun k => d-P.point (P.n-k),
+    fun i j hij => sub_le_sub_left (P.mono (Nat.sub_le_sub_left hij _)) _,
+    by simp [P.last],by simp [P.first],fun i hi => by
+      apply sub_lt_sub_left
+      have hh := P.strict_step (P.n-(i+1)) (by omega)
+      rwa [show P.n-(i+1)+1=P.n-i by omega] at hh⟩
+  have he (k : ℕ) (hk : k<P.n) :
+      (fun x => f (d-x)) '' Icc (Q.point k) (Q.point (k+1)) =
+        f '' Icc (P.point (P.n-1-k)) (P.point (P.n-1-k+1)) := by
+    have h1 : P.n-k=P.n-1-k+1 := by omega
+    have h2 : P.n-(k+1)=P.n-1-k := by omega
+    ext y
+    constructor
+    · rintro ⟨x,hx,rfl⟩
+      refine ⟨d-x,⟨?_,?_⟩,rfl⟩
+      · dsimp [Q] at hx; rw [← h2]; linarith [hx.2]
+      · dsimp [Q] at hx; rw [← h1]; linarith [hx.1]
+    · rintro ⟨x,hx,rfl⟩
+      refine ⟨d-x,⟨?_,?_⟩,?_⟩
+      · dsimp [Q]; rw [h1]; linarith [hx.2]
+      · dsimp [Q]; rw [h2]; linarith [hx.1]
+      · rw [sub_sub_cancel]
+  have hsum (upper : Bool) : DSum upper (fun x => f (d-x)) Q=DSum upper f P := by
+    unfold DSum
+    rw [← Finset.sum_range_reflect (fun k => DLocal upper f (P.point k) (P.point (k+1))*DPartWidth P k) P.n]
+    apply Finset.sum_congr rfl
+    intro k hk
+    have hk' : k<P.n := Finset.mem_range.mp hk
+    unfold DLocal
+    rw [he k hk']
+    congr 1
+    dsimp [DPartWidth,Q]
+    rw [show P.n-k=P.n-1-k+1 by omega,show P.n-(k+1)=P.n-1-k by omega]
+    ring
+  exact ⟨Q,by rw [hsum true,hsum false]; exact hP⟩
+
 -- Axiom audit of every declaration in this development file.
 #print axioms d1_1
 #print axioms p1_2
@@ -5348,5 +5587,11 @@ theorem c13_7_localization_D (f g : ℝ → ℂ) (x : ℝ)
 #print axioms c13_5_differentiable_D
 #print axioms fourier_sum_sub_D
 #print axioms c13_7_localization_D
+#print axioms dosc_nonneg
+#print axioms dpart_gap_nonneg
+#print axioms dintegrable_restrict_D
+#print axioms dintegrable_join_D
+#print axioms dintegrable_translate_D
+#print axioms dintegrable_reflect_D
 end
 end Tokuron.ANA1
