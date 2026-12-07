@@ -1,13 +1,13 @@
 import Mathlib
 
 /-!
-# ANA1 — 解析学Ⅰ — verification development draft 006 (diagnostic repair in progress)
+# ANA1 — 解析学Ⅰ — verification development draft 007 (diagnostic repair in progress)
 
 Fixed manuscript: verification/drafts/ANA1/*.tex, commit 6acca2d4ea5dd21af72921d049b8eab9dcc750f9.
 PDF blob: 6094d4758c764f432dc96075d20eebe3ba3db0c6.
 Ledger: b99fdfa03d5fa1622778bce0e6a91ff914056049.
 
-This is NOT a complete submission. Candidate 006 has not been executed.
+This is NOT a complete submission. Candidate 007 has not been executed. The companion
 coverage record distinguishes complete-statement candidates, partial results,
 and missing targets. Mathlib alternative proofs and exact? searches are
 attempts, not evidence of successful compilation. No unproved declarations
@@ -807,6 +807,7 @@ theorem c6_3_bochner_majorant (f : ℕ → ℝ → ℂ) (a b : ℝ)
 -- ANA1-T-10.4 [partial_candidate / supplement]
 -- Derivative step under the locally summable derivative majorant.
 -- To cover 10.4, derive these bounds from the exact radius and iterate.
+set_option maxHeartbeats 32000000 in
 theorem t10_4_derivative_step (a : ℕ → ℂ) (r : ℝ) (hr : 0 < r)
     (M : ℕ → ℝ) (hM : Summable M)
     (hbound : ∀ (n : ℕ) (z : ℂ), z ∈ Metric.ball (0 : ℂ) r →
@@ -822,9 +823,13 @@ theorem t10_4_derivative_step (a : ℕ → ℂ) (r : ℝ) (hr : 0 < r)
     intro n hn
     have h : n ≠ 0 := by simpa using hn
     simp [zero_pow h]
-  exact hasDerivAt_tsum_of_isPreconnected hM Metric.isOpen_ball
-    (convex_ball (0 : ℂ) r).isPreconnected (fun n w _ => hd n w) hbound
-    (by simpa using hr) hs hz
+  have hzero : (0 : ℂ) ∈ Metric.ball (0 : ℂ) r := by
+    simpa only [Metric.mem_ball,dist_self] using hr
+  exact hasDerivAt_tsum_of_isPreconnected
+    (g := fun (n : ℕ) (w : ℂ) => a n*w^n)
+    (g' := fun (n : ℕ) (w : ℂ) => (n : ℂ)*a n*w^(n-1))
+    hM Metric.isOpen_ball (convex_ball (0 : ℂ) r).isPreconnected
+    (fun n w _ => hd n w) hbound hzero hs hz
 
 
 -- ANA1-P-14.6 [partial_candidate / supplement]
@@ -3627,7 +3632,7 @@ theorem t13_3_darboux (a b : ℝ) (hab : a ≤ b) (g : ℝ → ℂ)
     Tendsto (OscIntegralD a b g) atTop (𝓝 0) :=
   (t13_3_darboux_cocompact a b hab g hg).mono_left atTop_le_cocompact
 
-set_option maxHeartbeats 8000000 in
+set_option maxHeartbeats 32000000 in
 theorem t13_3_fourierCoeffD (f : ℝ → ℂ)
     (hf : CDIntegrable (-Real.pi) Real.pi f) :
     Tendsto (FourierCoeffD f) (cocompact ℤ) (𝓝 0) := by
@@ -3637,9 +3642,16 @@ theorem t13_3_fourierCoeffD (f : ℝ → ℂ)
         (show Tendsto (fun k : ℤ => ‖k‖) (cocompact ℤ) atTop from tendsto_norm_cocompact_atTop)
     have hh := tendsto_norm_atTop_iff_cobounded.mp hn
     rwa [Metric.cobounded_eq_cocompact] at hh
-  have ht := (t13_3_darboux_cocompact _ _ fourier_interval_nonempty.le f hf).comp hcast
-  have ht' := (tendsto_const_nhds (x := (1/(2*(Real.pi : ℂ))))).mul ht
-  simpa [FourierCoeffD,OscIntegralD,Function.comp_def] using ht'
+  have ht : Tendsto (fun k : ℤ => OscIntegralD (-Real.pi) Real.pi f (-(k : ℝ)))
+      (cocompact ℤ) (𝓝 0) :=
+    (t13_3_darboux_cocompact (-Real.pi) Real.pi fourier_interval_nonempty.le f hf).comp hcast
+  have hc : Tendsto (fun _ : ℤ => (1/(2*(Real.pi : ℂ)))) (cocompact ℤ)
+      (𝓝 (1/(2*(Real.pi : ℂ)))) := tendsto_const_nhds
+  have ht' := hc.mul ht
+  rw [mul_zero] at ht'
+  refine ht'.congr (fun k => ?_)
+  unfold FourierCoeffD OscIntegralD
+  rw [Complex.ofReal_neg, Complex.ofReal_intCast]
 
 -- Periodic integral invariance, provided the two intervals are Riemann
 -- integrable (the manuscript's integrable periodic-function convention).
@@ -6564,10 +6576,13 @@ theorem shiftPower_eval_D (a : ℕ → ℂ) (w h : ℂ) (k : ℕ)
       (fun l : ℕ => ((p.changeOriginSeries k l (fun _ => w)) (fun _ => h)))
       ((p.changeOrigin w k) (fun _ => h)) := by
     simpa [E,FormalMultilinearSeries.changeOrigin,FormalMultilinearSeries.sum] using hm
-  have hm'' : HasSum (fun l : ℕ => (((k+l).choose k : ℂ)*a (k+l)*w^l)*h^k) ((p.changeOrigin w k) (fun _ => h)) := by
-    apply hm'.congr
-    intro l
+  have he : (fun l : ℕ => ((p.changeOriginSeries k l (fun _ => w)) (fun _ => h))) =
+      (fun l : ℕ => (((k+l).choose k : ℂ)*a (k+l)*w^l)*h^k) := by
+    funext l
     exact shiftPower_term_D a k l w h
+  have hm'' : HasSum (fun l : ℕ => (((k+l).choose k : ℂ)*a (k+l)*w^l)*h^k) ((p.changeOrigin w k) (fun _ => h)) := by
+    rw [← he]
+    exact hm'
   have ht := ((shiftPowerCoeff_abs_D a w hw k).of_norm.hasSum.mul_right (h^k))
   exact hm''.unique (by simpa [ShiftedPowerCoeffD] using ht)
 
