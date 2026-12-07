@@ -5951,6 +5951,196 @@ theorem d12_3_not_positive_definite_D :
   unfold MeanSquareEnergyD
   rw [(darboux_interval_bridge _ _ fourier_interval_nonempty.le _ hi).2,he,mul_zero,Real.sqrt_zero]
 
+
+
+-- The differentiated series, with its index shifted to start at zero.
+def PowerDerivativeCoeffs (a : ℕ → ℂ) (n : ℕ) : ℂ :=
+  (n+1 : ℂ)*a (n+1)
+
+theorem powerDerivative_radius_D (a : ℕ → ℂ) :
+    PowerRadius (PowerDerivativeCoeffs a)=PowerRadius a := by
+  let p := FormalMultilinearSeries.ofScalars ℂ a
+  let q := FormalMultilinearSeries.ofScalars ℂ (PowerDerivativeCoeffs a)
+  change q.radius=p.radius
+  apply le_antisymm
+  · apply ENNReal.le_of_forall_nnreal_lt
+    intro r hr
+    have hs := q.summable_norm_mul_pow hr
+    have htail : Summable (fun n : ℕ => ‖a (n+1)‖*(r : ℝ)^(n+1)) := by
+      apply Summable.of_nonneg_of_le (fun n => by positivity) _ (hs.mul_left (r : ℝ))
+      intro n
+      rw [FormalMultilinearSeries.ofScalars_norm,PowerDerivativeCoeffs,norm_mul,pow_succ]
+      have hn : 1≤‖(n+1 : ℂ)‖ := by
+        rw [← Nat.cast_succ,Complex.norm_natCast]
+        positivity
+      nlinarith [mul_le_mul_of_nonneg_right hn (show 0≤‖a (n+1)‖*(r : ℝ)^n*(r : ℝ) by positivity)]
+    apply p.le_radius_of_summable_norm
+    simp only [p,FormalMultilinearSeries.ofScalars_norm]
+    exact (summable_nat_add_iff 1).mp htail
+  · apply le_trans p.radius_le_radius_derivSeries
+    apply FormalMultilinearSeries.radius_le_of_le
+    intro n
+    have hc := p.derivSeries_coeff_one n
+    have hnorm : ‖p.derivSeries.coeff n 1‖=‖PowerDerivativeCoeffs a n‖ := by
+      rw [hc,FormalMultilinearSeries.coeff_ofScalars]
+      simp [PowerDerivativeCoeffs,nsmul_eq_mul]
+    rw [FormalMultilinearSeries.ofScalars_norm,← hnorm]
+    calc
+      ‖p.derivSeries.coeff n 1‖ ≤ ‖p.derivSeries.coeff n‖ :=
+        by simpa using (p.derivSeries.coeff n).le_opNorm (1 : ℂ)
+      _ ≤ ‖p.derivSeries n‖ := by
+        simpa [FormalMultilinearSeries.coeff] using
+          ContinuousMultilinearMap.le_opNorm (p.derivSeries n) (fun _ => (1 : ℂ))
+
+theorem powerSum_complex_derivative_D (a : ℕ → ℂ) (z : ℂ)
+    (hz : (‖z‖₊ : ℝ≥0∞)<PowerRadius a) :
+    HasDerivAt (PowerSum a 0) (PowerSum (PowerDerivativeCoeffs a) 0 z) z := by
+  let p := FormalMultilinearSeries.ofScalars ℂ a
+  have hd := p.hasDerivAt_sum (x := z) (by simpa [p,PowerRadius] using hz)
+  have he : p.sum=PowerSum a 0 := by
+    funext w
+    simp [p,FormalMultilinearSeries.sum,FormalMultilinearSeries.ofScalars_apply_eq,PowerSum,smul_eq_mul]
+  rw [he] at hd
+  convert hd using 1
+  unfold PowerSum
+  simp only [sub_zero,FormalMultilinearSeries.coeff_ofScalars,p,PowerDerivativeCoeffs,nsmul_eq_mul,smul_eq_mul]
+  apply tsum_congr
+  intro n
+  push_cast
+  ring
+
+def RealPowerSumD (a : ℕ → ℂ) (x : ℝ) : ℂ :=
+  PowerSum a 0 (x : ℂ)
+
+def HigherPowerCoeffsD (a : ℕ → ℂ) : ℕ → ℕ → ℂ
+  | 0 => a
+  | k+1 => PowerDerivativeCoeffs (HigherPowerCoeffsD a k)
+
+theorem higherPower_radius_D (a : ℕ → ℂ) (k : ℕ) :
+    PowerRadius (HigherPowerCoeffsD a k)=PowerRadius a := by
+  induction k with
+  | zero => rfl
+  | succ k ih => rw [HigherPowerCoeffsD,powerDerivative_radius_D,ih]
+
+-- Rising consecutive product equals the falling product in the text,
+-- with the original index n replaced by n+k.
+theorem higherPower_coeff_D (a : ℕ → ℂ) (k n : ℕ) :
+    HigherPowerCoeffsD a k n =
+      (∏ j ∈ Finset.range k, ((n+j+1 : ℕ) : ℂ))*a (n+k) := by
+  induction k generalizing n with
+  | zero => simp [HigherPowerCoeffsD]
+  | succ k ih =>
+    rw [HigherPowerCoeffsD,PowerDerivativeCoeffs,ih,Finset.prod_range_succ']
+    push_cast
+    simp only [Nat.add_assoc,Nat.add_comm,Nat.add_left_comm]
+    ring
+
+theorem realPower_derivative_D (a : ℕ → ℂ) (x : ℝ)
+    (hx : (‖(x : ℂ)‖₊ : ℝ≥0∞)<PowerRadius a) :
+    HasDerivAt (RealPowerSumD a)
+      (RealPowerSumD (PowerDerivativeCoeffs a) x) x :=
+  (powerSum_complex_derivative_D a (x : ℂ) hx).comp_ofReal
+
+theorem t8_3_iterated_D (a : ℕ → ℂ) (k : ℕ) (x : ℝ)
+    (hx : (‖(x : ℂ)‖₊ : ℝ≥0∞)<PowerRadius a) :
+    iteratedDeriv k (RealPowerSumD a) x =
+      RealPowerSumD (HigherPowerCoeffsD a k) x := by
+  induction k generalizing x with
+  | zero => rfl
+  | succ k ih =>
+    rw [iteratedDeriv_succ]
+    have hopen : IsOpen {y : ℝ | (‖(y : ℂ)‖₊ : ℝ≥0∞)<PowerRadius a} := by
+      exact isOpen_lt (continuous_coe.comp (continuous_nnnorm.comp Complex.continuous_ofReal)) continuous_const
+    have he : iteratedDeriv k (RealPowerSumD a) =ᶠ[𝓝 x]
+        RealPowerSumD (HigherPowerCoeffsD a k) :=
+      (hopen.mem_nhds hx).mono (fun y hy => ih y hy)
+    have hd := realPower_derivative_D (HigherPowerCoeffsD a k) x
+      (by rwa [higherPower_radius_D])
+    exact (hd.congr_of_eventuallyEq he).deriv
+
+theorem t8_3_formula_D (a : ℕ → ℂ) (k : ℕ) (x : ℝ)
+    (hx : (‖(x : ℂ)‖₊ : ℝ≥0∞)<PowerRadius a) :
+    iteratedDeriv k (RealPowerSumD a) x =
+      ∑' n : ℕ, (∏ j ∈ Finset.range k, ((n+j+1 : ℕ) : ℂ))*
+        a (n+k)*(x : ℂ)^n := by
+  rw [t8_3_iterated_D a k x hx]
+  simp only [RealPowerSumD,PowerSum,sub_zero,higherPower_coeff_D]
+
+theorem t8_3_differentiable_all_D (a : ℕ → ℂ) (k : ℕ) (x : ℝ)
+    (hx : (‖(x : ℂ)‖₊ : ℝ≥0∞)<PowerRadius a) :
+    DifferentiableAt ℝ (iteratedDeriv k (RealPowerSumD a)) x := by
+  have hopen : IsOpen {y : ℝ | (‖(y : ℂ)‖₊ : ℝ≥0∞)<PowerRadius a} := by
+    exact isOpen_lt (continuous_coe.comp (continuous_nnnorm.comp Complex.continuous_ofReal)) continuous_const
+  have he : iteratedDeriv k (RealPowerSumD a) =ᶠ[𝓝 x]
+      RealPowerSumD (HigherPowerCoeffsD a k) :=
+    (hopen.mem_nhds hx).mono (fun y hy => t8_3_iterated_D a k y hy)
+  exact ((realPower_derivative_D (HigherPowerCoeffsD a k) x
+    (by rwa [higherPower_radius_D])).congr_of_eventuallyEq he).differentiableAt
+
+theorem powerSum_zero_D (a : ℕ → ℂ) : PowerSum a 0 0=a 0 := by
+  unfold PowerSum
+  simp only [sub_self]
+  rw [tsum_eq_single 0]
+  · simp
+  · intro n hn
+    simp [zero_pow hn]
+
+theorem c8_4_real_complex_coeff_D (a : ℕ → ℂ)
+    (hr : 0<PowerRadius a) (k : ℕ) :
+    a k=iteratedDeriv k (RealPowerSumD a) 0/(k.factorial : ℂ) := by
+  have hx : (‖((0 : ℝ) : ℂ)‖₊ : ℝ≥0∞)<PowerRadius a := by simpa using hr
+  rw [t8_3_iterated_D a k 0 hx,RealPowerSumD,Complex.ofReal_zero,powerSum_zero_D,
+    higherPower_coeff_D]
+  have hf : (∏ j ∈ Finset.range k, ((0+j+1 : ℕ) : ℂ))=(k.factorial : ℂ) := by
+    induction k with
+    | zero => simp
+    | succ k ih =>
+      rw [Finset.prod_range_succ,ih,Nat.factorial_succ]
+      push_cast
+      simp
+      ring
+  rw [hf]
+  field_simp
+
+theorem c8_4_real_complex_unique_D (a b : ℕ → ℂ)
+    (ha : 0<PowerRadius a) (hb : 0<PowerRadius b)
+    (he : RealPowerSumD a =ᶠ[𝓝 (0 : ℝ)] RealPowerSumD b) : a=b := by
+  have hder (k : ℕ) : iteratedDeriv k (RealPowerSumD a) =ᶠ[𝓝 (0 : ℝ)]
+      iteratedDeriv k (RealPowerSumD b) := by
+    induction k with
+    | zero => exact he
+    | succ k ih =>
+      rw [iteratedDeriv_succ,iteratedDeriv_succ]
+      filter_upwards [ih.eventuallyEq_nhds] with x hx
+      exact hx.deriv_eq
+  funext k
+  rw [c8_4_real_complex_coeff_D a ha k,c8_4_real_complex_coeff_D b hb k,
+    (hder k).eq_of_nhds]
+
+theorem t10_4_exact_D (a : ℕ → ℂ) (z : ℂ)
+    (hz : (‖z‖₊ : ℝ≥0∞)<PowerRadius a) :
+    HasDerivAt (PowerSum a 0)
+      (∑' n : ℕ, (n+1 : ℂ)*a (n+1)*z^n) z := by
+  simpa only [PowerSum,PowerDerivativeCoeffs,sub_zero] using
+    powerSum_complex_derivative_D a z hz
+
+theorem t10_4_iterated_D (a : ℕ → ℂ) (k : ℕ) (z : ℂ)
+    (hz : (‖z‖₊ : ℝ≥0∞)<PowerRadius a) :
+    iteratedDeriv k (PowerSum a 0) z =
+      PowerSum (HigherPowerCoeffsD a k) 0 z := by
+  induction k generalizing z with
+  | zero => rfl
+  | succ k ih =>
+    rw [iteratedDeriv_succ]
+    have hopen : IsOpen {w : ℂ | (‖w‖₊ : ℝ≥0∞)<PowerRadius a} :=
+      isOpen_lt (continuous_coe.comp continuous_nnnorm) continuous_const
+    have he : iteratedDeriv k (PowerSum a 0) =ᶠ[𝓝 z]
+        PowerSum (HigherPowerCoeffsD a k) 0 :=
+      (hopen.mem_nhds hz).mono (fun w hw => ih w hw)
+    have hd := powerSum_complex_derivative_D (HigherPowerCoeffsD a k) z
+      (by rwa [higherPower_radius_D])
+    exact (hd.congr_of_eventuallyEq he).deriv
+
 -- Axiom audit of every declaration in this development file.
 #print axioms d1_1
 #print axioms p1_2
@@ -6400,5 +6590,21 @@ theorem d12_3_not_positive_definite_D :
 #print axioms periodicSpike_off_zero_D
 #print axioms periodicSpike_integrable_D
 #print axioms d12_3_not_positive_definite_D
+#print axioms PowerDerivativeCoeffs
+#print axioms powerDerivative_radius_D
+#print axioms powerSum_complex_derivative_D
+#print axioms RealPowerSumD
+#print axioms HigherPowerCoeffsD
+#print axioms higherPower_radius_D
+#print axioms higherPower_coeff_D
+#print axioms realPower_derivative_D
+#print axioms t8_3_iterated_D
+#print axioms t8_3_formula_D
+#print axioms t8_3_differentiable_all_D
+#print axioms powerSum_zero_D
+#print axioms c8_4_real_complex_coeff_D
+#print axioms c8_4_real_complex_unique_D
+#print axioms t10_4_exact_D
+#print axioms t10_4_iterated_D
 end
 end Tokuron.ANA1
