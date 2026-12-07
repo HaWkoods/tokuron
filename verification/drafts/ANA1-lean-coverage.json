@@ -5,11 +5,11 @@
   "ledger_blob": "b99fdfa03d5fa1622778bce0e6a91ff914056049",
   "pdf_blob": "6094d4758c764f432dc96075d20eebe3ba3db0c6",
   "lean_path": "verification/ANA1.lean",
-  "lean_blob": "9bf3736e44e5c72d83a4ab5ba793c3795424a5b0",
-  "lean_commit": "ee1c0e0272f535c3dbc7bfc9af1932de42193019",
+  "lean_blob": "cc392eb1475c1670f63f815727ef2d5454e19977",
+  "lean_commit": "0b7facc6b0e30a97568cc637b27c8d281b05f5bc",
   "counts": {
-    "full_candidate": 83,
-    "partial_candidate": 6
+    "full_candidate": 86,
+    "partial_candidate": 3
   },
   "targets": [
     {
@@ -500,19 +500,32 @@
     {
       "id": "ANA1-T-8.3",
       "title": "冪級数の項別微分（実変数）",
-      "status": "partial_candidate",
+      "status": "full_candidate",
       "declarations": [
-        "t8_3_smooth_real"
+        "t8_3_smooth_real",
+        "PowerDerivativeCoeffs",
+        "powerDerivative_radius_D",
+        "RealPowerSumD",
+        "HigherPowerCoeffsD",
+        "higherPower_radius_D",
+        "higherPower_coeff_D",
+        "realPower_derivative_D",
+        "t8_3_iterated_D",
+        "t8_3_formula_D",
+        "t8_3_differentiable_all_D"
       ],
       "execution": "not_run"
     },
     {
       "id": "ANA1-C-8.4",
       "title": "係数の一意性",
-      "status": "partial_candidate",
+      "status": "full_candidate",
       "declarations": [
         "c8_4_scalar",
-        "c8_4_unique"
+        "c8_4_unique",
+        "powerSum_zero_D",
+        "c8_4_real_complex_coeff_D",
+        "c8_4_real_complex_unique_D"
       ],
       "execution": "not_run"
     },
@@ -643,11 +656,14 @@
     {
       "id": "ANA1-T-10.4",
       "title": "冪級数の複素微分",
-      "status": "partial_candidate",
+      "status": "full_candidate",
       "declarations": [
         "t10_4_derivative_step",
         "t10_4_analytic",
-        "t10_4_holomorphic"
+        "t10_4_holomorphic",
+        "powerSum_complex_derivative_D",
+        "t10_4_exact_D",
+        "t10_4_iterated_D"
       ],
       "execution": "not_run"
     },
@@ -1070,7 +1086,7 @@
       "execution": "not_run"
     }
   ],
-  "theorem_audits": 379,
+  "theorem_audits": 392,
   "notes": [
     "full_candidate は全主張に対応する候補であり、型検査・意味照合未完。exact? は実行前の探索戦術。",
     "partial_candidate の補助結果は対象の完成に数えない。Riemann・Bochner積分の同一性は未証明。",
@@ -1102,9 +1118,10 @@
     "実Fourier係数a_k,b_kをDarboux積分で定義。Euler公式から複素係数との対応、元の実Riemann可積分性のみを仮定する共役対称性、正負のモードの対による実三角関数部分和の式を追加。12.5を全主張候補に更新。型検査未実施。",
     "有限個の例外点を除いて連続な有界関数のDarboux可積分性を、区間端の短い部分の上下和差評価と例外集合に関する有限帰納法から導く別証明を追加。片側極限の存在は仮定しない。実部・虚部の可積分性から既存のParsevalと平均二乗収束候補へ接続し15.2を全主張候補に更新。実行前。",
     "C²級周期関数について、導関数の周期性、指数関数の微分、部分積分によるFourier係数の微分関係、コンパクト区間上の二階導関数の有界性と1/k²評価、絶対可和性、円周上のMathlib定理とRiemann係数の橋渡し、M判定法による対称部分和の一様収束を記述。15.3を全主張候補に更新。型検査前。",
-    "D-12.3の注意に対し、周期格子上で1、それ以外で0の周期関数を構成。有限個の不連続点を持つ有界関数のRiemann可積分性を利用し、周期内で零測度の点を除き0であることから平均二乗ノルム0かつ点ごとには非零である反例を記述。連続関数上の内積公理・逆評価の不成立はP-12.7の別課題。型検査前。"
+    "D-12.3の注意に対し、周期格子上で1、それ以外で0の周期関数を構成。有限個の不連続点を持つ有界関数のRiemann可積分性を利用し、周期内で零測度の点を除き0であることから平均二乗ノルム0かつ点ごとには非零である反例を記述。連続関数上の内積公理・逆評価の不成立はP-12.7の別課題。型検査前。",
+    "冪級数微分後の係数を(n+1)a_{n+1}で定義し、MathlibのderivSeriesの半径下界・係数ノルム評価と、逆方向の可和性比較により半径一致を記述。複素微分定理から実変数への制限、帰納的高階微分公式（添字をn+kへ移した積）、原点の係数復元と実軸近傍での一意性、複素微分反復を追加。8.3/8.4/10.4を全主張候補へ。型検査前。"
   ],
-  "declaration_audits": 448,
+  "declaration_audits": 464,
   "auxiliary_developments": [
     {
       "name": "Darboux_to_interval_integral",
