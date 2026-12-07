@@ -6552,7 +6552,8 @@ theorem p12_7_no_reverse_D (C : ℝ) :
     by_contra! h
     have hz : MeanSquareNormD f=0 := le_antisymm h hn
     rw [hz] at hs
-    positivity at hs
+    have hN0 : 0 ≤ (N : ℝ) := by positivity
+    nlinarith
   have hsup := periodicSupNorm_bound_D f hc hp 0
   have hzero : ‖f 0‖=2*(N : ℝ)+1 := by
     dsimp [f]
