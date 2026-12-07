@@ -5871,6 +5871,86 @@ theorem t15_3_C2_exact_D (f : ℝ → ℂ) (hf : ContDiff ℝ 2 f)
   filter_upwards [h] with N hN x
   simpa only [FourierSumD,ExpMode] using hN x
 
+
+
+-- Pointwise nonzero functions can have zero mean-square norm.
+-- The periodic spike is supported on a single point of the circle.
+def PeriodicSpikeD (x : ℝ) : ℂ :=
+  if ExpMode 1 x=1 then 1 else 0
+
+theorem periodicSpike_periodic_D : Function.Periodic PeriodicSpikeD (2*Real.pi) := by
+  intro x
+  unfold PeriodicSpikeD
+  rw [expMode_periodic 1 x]
+
+theorem periodicSpike_zero_D : PeriodicSpikeD 0=1 := by
+  simp [PeriodicSpikeD,ExpMode]
+
+theorem periodicSpike_bound_D (x : ℝ) : ‖PeriodicSpikeD x‖≤1 := by
+  unfold PeriodicSpikeD
+  split <;> simp
+
+theorem periodicSpike_off_zero_D (x : ℝ) (hx : x∈Icc (-Real.pi) Real.pi)
+    (h₀ : x≠0) : PeriodicSpikeD x=0 := by
+  have hs : Real.sin (x/2)≠0 := by
+    intro h
+    have h' := (Real.sin_eq_zero_iff_of_lt_of_lt
+      (show -Real.pi<x/2 by linarith [hx.1,Real.pi_pos])
+      (show x/2<Real.pi by linarith [hx.2,Real.pi_pos])).1 h
+    apply h₀
+    linarith
+  have he : ExpMode 1 x≠1 := by
+    intro h
+    have hh := expMode_sub_one_norm x
+    rw [h,sub_self,norm_zero] at hh
+    have hh' : |Real.sin (x/2)|=0 := by linarith
+    exact hs (abs_eq_zero.mp hh')
+  simp [PeriodicSpikeD,he]
+
+theorem periodicSpike_integrable_D : CDIntegrable (-Real.pi) Real.pi PeriodicSpikeD := by
+  have hc : ∀ x ∈ Ioo (-Real.pi) Real.pi, x∉({0} : Finset ℝ) →
+      ContinuousAt PeriodicSpikeD x := by
+    intro x hx hxs
+    have h₀ : x≠0 := by simpa using hxs
+    have ho : IsOpen (Ioo (-Real.pi) Real.pi \ ({0} : Set ℝ)) :=
+      isOpen_Ioo.sdiff isClosed_singleton
+    have hm : Ioo (-Real.pi) Real.pi \ ({0} : Set ℝ) ∈ 𝓝 x :=
+      ho.mem_nhds ⟨hx,by simpa using h₀⟩
+    apply ContinuousAt.congr (continuousAt_const (c := (0 : ℂ)))
+    filter_upwards [hm] with y hy
+    exact periodicSpike_off_zero_D y ⟨hy.1.1.le,hy.1.2.le⟩ (by simpa using hy.2)
+  exact (p15_2_piecewise_D PeriodicSpikeD periodicSpike_periodic_D
+    ⟨1,zero_le_one,periodicSpike_bound_D⟩ ⟨{0},hc⟩).1
+
+theorem d12_3_not_positive_definite_D :
+    ∃ f : ℝ → ℂ, Function.Periodic f (2*Real.pi) ∧
+      CDIntegrable (-Real.pi) Real.pi f ∧ f≠0 ∧ MeanSquareNormD f=0 := by
+  refine ⟨PeriodicSpikeD,periodicSpike_periodic_D,periodicSpike_integrable_D,?_,?_⟩
+  · intro h
+    have hh := congrFun h 0
+    rw [periodicSpike_zero_D] at hh
+    exact one_ne_zero hh
+  have hi := dintegrable_norm_sq _ _ fourier_interval_nonempty.le _
+    periodicSpike_integrable_D
+  have he : (∫ x in -Real.pi..Real.pi, ‖PeriodicSpikeD x‖^2)=0 := by
+    rw [intervalIntegral.integral_of_le fourier_interval_nonempty.le]
+    let μ : Measure ℝ := volume.restrict (Ioc (-Real.pi) Real.pi)
+    have h₀ : ∀ᵐ x ∂μ, x≠0 := by
+      rw [ae_iff]
+      have hset : {x : ℝ | ¬ x≠0} = {0} := by ext x; simp
+      rw [hset]
+      simp [μ,Measure.restrict_apply measurableSet_singleton]
+    have hEq : (fun x => ‖PeriodicSpikeD x‖^2) =ᵐ[μ] (fun _ => (0 : ℝ)) := by
+      filter_upwards [h₀,ae_restrict_mem (μ := volume) measurableSet_Ioc] with x hx hmem
+      rw [periodicSpike_off_zero_D x ⟨hmem.1.le,hmem.2⟩ hx]
+      simp
+    change (∫ x, ‖PeriodicSpikeD x‖^2 ∂μ)=0
+    rw [integral_congr_ae hEq]
+    simp
+  rw [meansquare_norm_eq_sqrt_D _ periodicSpike_integrable_D]
+  unfold MeanSquareEnergyD
+  rw [(darboux_interval_bridge _ _ fourier_interval_nonempty.le _ hi).2,he,mul_zero,Real.sqrt_zero]
+
 -- Axiom audit of every declaration in this development file.
 #print axioms d1_1
 #print axioms p1_2
@@ -6313,5 +6393,12 @@ theorem t15_3_C2_exact_D (f : ℝ → ℂ) (hf : ContDiff ℝ 2 f)
 #print axioms fourier_C2_decay_D
 #print axioms fourier_C2_abs_summable_D
 #print axioms t15_3_C2_exact_D
+#print axioms PeriodicSpikeD
+#print axioms periodicSpike_periodic_D
+#print axioms periodicSpike_zero_D
+#print axioms periodicSpike_bound_D
+#print axioms periodicSpike_off_zero_D
+#print axioms periodicSpike_integrable_D
+#print axioms d12_3_not_positive_definite_D
 end
 end Tokuron.ANA1
