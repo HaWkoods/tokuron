@@ -70,7 +70,7 @@
   "partial_candidate_count": 85,
   "unformalized_count": 20,
   "complete_verified_count": 0,
-  "execution": "Diagnostic 004 failed due to reserved identifier parser errors; renamed identifier, added one-patch integral candidates; pending diagnostic 005.",
+  "execution": "Diagnostic 005: four errors, repaired candidate pending.",
   "audit_declarations": [
     "V",
     "V2",
@@ -2074,6 +2074,24 @@
       "error_count": 33,
       "audit_count": 192,
       "remarks": "The earlier Frenet simplification error no longer appears. Newly introduced identifier `partial` is a reserved Lean keyword and caused cascading parser failures. Rename to coordinateDerivative. Added chart integration code after diagnostic; pending check."
+    },
+    {
+      "source_commit": "522020c6acec5f87c827b2a2fec477563bd259f5",
+      "diagnostic_commit": "7dcf47a9c10a293085325c069fb41cca3f338954",
+      "run_id": 47938961386,
+      "job_id": 147047051991,
+      "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "lean": "4.36.0",
+      "outcome": "compile_failed",
+      "error_count": 4,
+      "audit_count": 212,
+      "failed_audit_declarations": [
+        "mixed_partial_derivative",
+        "frameCompatibility_of_derivatives",
+        "chartIntegral_change",
+        "chartArea_change"
+      ],
+      "remarks": "Frenet and earlier coefficient calculations now compile. Four errors remain in mixed derivative and chart integral bridge; fixes applied."
     }
   ]
 }
