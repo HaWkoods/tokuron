@@ -70,7 +70,7 @@
   "partial_candidate_count": 85,
   "unformalized_count": 20,
   "complete_verified_count": 0,
-  "execution": "Diagnostic 003 failed with one error; latest source includes fix and additional bridge lemmas, pending diagnostic 004.",
+  "execution": "Diagnostic 004 failed due to reserved identifier parser errors; renamed identifier, added one-patch integral candidates; pending diagnostic 005.",
   "audit_declarations": [
     "V",
     "V2",
@@ -261,7 +261,7 @@
     "t5_1_actual_frame",
     "p4_3_plane_of_zero_torsion",
     "coordinateBasis",
-    "partial",
+    "coordinateDerivative",
     "hasDerivAt_affine_line",
     "hasDerivAt_direction",
     "mixed_partial_derivative",
@@ -1715,7 +1715,7 @@
         "hasDerivAt_frameProduct",
         "t13_2_gauss_coeff",
         "t13_2_codazzi_coeff",
-        "partial",
+        "coordinateDerivative",
         "mixed_partial_derivative",
         "partial_matProd",
         "frameCompatibility_of_derivatives"
@@ -2062,6 +2062,18 @@
         "t5_1_actual_frame"
       ],
       "remarks": "Gauss–Codazzi coefficients and periodic integral repairs succeeded. One Frenet proof simplification error remains; fixed in new source, together with additional mixed derivative/ODE candidates not included in this run."
+    },
+    {
+      "source_commit": "bc1ec139ef7e6cf7ed82dff2d2ebba3237fcba2b",
+      "diagnostic_commit": "0a73a2a87f9ccdc5b7294411654893a2baad12e9",
+      "run_id": 47938534053,
+      "job_id": 147045565128,
+      "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "lean": "4.36.0",
+      "outcome": "compile_failed",
+      "error_count": 33,
+      "audit_count": 192,
+      "remarks": "The earlier Frenet simplification error no longer appears. Newly introduced identifier `partial` is a reserved Lean keyword and caused cascading parser failures. Rename to coordinateDerivative. Added chart integration code after diagnostic; pending check."
     }
   ]
 }

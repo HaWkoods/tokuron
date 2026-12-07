@@ -478,7 +478,7 @@ theorem p10_2_tangent (n dn : V3)
   rw [dot_comm n dn] at h
   linarith
 
--- CUR-T-10.4: symmetry from the mixed-partial normal coefficients.
+-- CUR-T-10.4: symmetry from the mixed-coordinateDerivative normal coefficients.
 theorem t10_4_entries (n u v du dv xu_v xv_u : V3)
     (h1 : dot du v = - dot n xu_v)
     (h2 : dot dv u = - dot n xv_u) (hmix : xu_v = xv_u) :
@@ -1712,7 +1712,7 @@ mixed-derivative bridge to the coefficient compatibility lemma. -/
 
 def coordinateBasis (i : Fin 2) : V2 := fun j => if j=i then 1 else 0
 
-def partial {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+def coordinateDerivative {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (f : V2 → F) (i : Fin 2) (x : V2) : F :=
   fderiv ℝ f x (coordinateBasis i)
 
@@ -1722,31 +1722,31 @@ theorem hasDerivAt_affine_line (x a : V2) :
 
 theorem hasDerivAt_direction {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (f : V2 → F) (i : Fin 2) (x : V2) (hf : DifferentiableAt ℝ f x) :
-    HasDerivAt (fun t : ℝ => f (x+t • coordinateBasis i)) (partial f i x) 0 := by
+    HasDerivAt (fun t : ℝ => f (x+t • coordinateBasis i)) (coordinateDerivative f i x) 0 := by
   exact hf.hasFDerivAt.comp_hasDerivAt_of_eq 0
     (hasDerivAt_affine_line x (coordinateBasis i)) (by simp)
 
 theorem mixed_partial_derivative {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (f : V2 → F) (i j : Fin 2) (x : V2) (hf : ContDiffAt ℝ 2 f x) :
-    partial (partial f j) i x = partial (partial f i) j x := by
+    coordinateDerivative (coordinateDerivative f j) i x = coordinateDerivative (coordinateDerivative f i) j x := by
   have hd : DifferentiableAt ℝ (fderiv ℝ f) x :=
     (hf.fderiv_right (m:=1) (by norm_num)).differentiableAt (by norm_num)
-  have hder (k l : Fin 2) : partial (partial f l) k x =
+  have hder (k l : Fin 2) : coordinateDerivative (coordinateDerivative f l) k x =
       fderiv ℝ (fderiv ℝ f) x (coordinateBasis k) (coordinateBasis l) := by
     have h := (hasDerivAt_direction (fderiv ℝ f) k x hd).clm_apply
       (hasDerivAt_const (0:ℝ) (coordinateBasis l))
-    have hdiff : DifferentiableAt ℝ (partial f l) x :=
+    have hdiff : DifferentiableAt ℝ (coordinateDerivative f l) x :=
       ((hf.fderiv_right (m:=1) (by norm_num)).clm_apply contDiffAt_const).differentiableAt (by norm_num)
-    have h' := hasDerivAt_direction (partial f l) k x hdiff
+    have h' := hasDerivAt_direction (coordinateDerivative f l) k x hdiff
     have h'' := h'.unique h
-    simpa [partial] using h''
+    simpa [coordinateDerivative] using h''
   rw [hder,hder]
   exact (hf.isSymmSndFDerivAt (by norm_num [minSmoothness])).eq _ _
 
 theorem partial_matProd (F A : V2 → Mat3) (i : Fin 2) (x : V2)
     (hF : DifferentiableAt ℝ F x) (hA : DifferentiableAt ℝ A x) :
-    partial (fun y => matProd (F y) (A y)) i x =
-      matProd (partial F i x) (A x) + matProd (F x) (partial A i x) := by
+    coordinateDerivative (fun y => matProd (F y) (A y)) i x =
+      matProd (coordinateDerivative F i x) (A x) + matProd (F x) (coordinateDerivative A i x) := by
   have hF' := hasDerivAt_direction F i x hF
   have hA' := hasDerivAt_direction A i x hA
   have hProd : DifferentiableAt ℝ (fun y => matProd (F y) (A y)) x := by
@@ -1767,23 +1767,23 @@ theorem frameCompatibility_of_derivatives
     (hF : ContDiffAt ℝ 2 F x)
     (hU : DifferentiableAt ℝ U x) (hV : DifferentiableAt ℝ V x)
     (hinj : Function.Injective (matProd (F x)))
-    (h1 : partial F 0 =ᶠ[𝓝 x] fun y => matProd (F y) (U y))
-    (h2 : partial F 1 =ᶠ[𝓝 x] fun y => matProd (F y) (V y)) :
-    partial V 0 x-partial U 1 x+
+    (h1 : coordinateDerivative F 0 =ᶠ[𝓝 x] fun y => matProd (F y) (U y))
+    (h2 : coordinateDerivative F 1 =ᶠ[𝓝 x] fun y => matProd (F y) (V y)) :
+    coordinateDerivative V 0 x-coordinateDerivative U 1 x+
       matProd (U x) (V x)-matProd (V x) (U x)=0 := by
   have hd : DifferentiableAt ℝ F x := hF.differentiableAt (by norm_num)
   have hm := mixed_partial_derivative F 0 1 x hF
-  have hl : partial (partial F 1) 0 x =
-      partial (fun y => matProd (F y) (V y)) 0 x := by
-    unfold partial
+  have hl : coordinateDerivative (coordinateDerivative F 1) 0 x =
+      coordinateDerivative (fun y => matProd (F y) (V y)) 0 x := by
+    unfold coordinateDerivative
     rw [h2.fderiv_eq]
-  have hr : partial (partial F 0) 1 x =
-      partial (fun y => matProd (F y) (U y)) 1 x := by
-    unfold partial
+  have hr : coordinateDerivative (coordinateDerivative F 0) 1 x =
+      coordinateDerivative (fun y => matProd (F y) (U y)) 1 x := by
+    unfold coordinateDerivative
     rw [h1.fderiv_eq]
   rw [hl,hr,partial_matProd F V 0 x hd hV,partial_matProd F U 1 x hd hU,
     h1.self_of_nhds,h2.self_of_nhds] at hm
-  exact frameCompatibility (F x) (U x) (V x) (partial U 1 x) (partial V 0 x) hinj hm
+  exact frameCompatibility (F x) (U x) (V x) (coordinateDerivative U 1 x) (coordinateDerivative V 0 x) hinj hm
 
 /-! Local ODE uniqueness and preservation of inner products along
 parallel fields. -/
@@ -1836,7 +1836,7 @@ coordinate plane. Jordan/Riemann correspondence and finite-patch gluing
 remain distinct, explicitly uncompleted tasks. -/
 
 def chartMetric (X : V2 → V3) (q : V2) : Matrix (Fin 2) (Fin 2) ℝ :=
-  gram (partial X 0 q) (partial X 1 q)
+  gram (coordinateDerivative X 0 q) (coordinateDerivative X 1 q)
 
 def chartDensity (X : V2 → V3) (q : V2) : ℝ :=
   Real.sqrt (chartMetric X q).det
@@ -1883,20 +1883,20 @@ theorem chartMetric_change (X : V2 → V3) (φ : V2 → V2) (q : V2)
       (coordinateMatrix (fderiv ℝ φ q)).transpose *
       chartMetric X (φ q) * coordinateMatrix (fderiv ℝ φ q) := by
   let A := coordinateMatrix (fderiv ℝ φ q)
-  let u := partial X 0 (φ q)
-  let v := partial X 1 (φ q)
+  let u := coordinateDerivative X 0 (φ q)
+  let v := coordinateDerivative X 1 (φ q)
   have hchain (j : Fin 2) :
-      partial (X ∘ φ) j q = A 0 j • u + A 1 j • v := by
-    unfold partial
+      coordinateDerivative (X ∘ φ) j q = A 0 j • u + A 1 j • v := by
+    unfold coordinateDerivative
     rw [(hX.hasFDerivAt.comp q hφ.hasFDerivAt).fderiv]
     change fderiv ℝ X (φ q) (fderiv ℝ φ q (coordinateBasis j)) = _
     have hh := vector2_decomposition (fderiv ℝ φ q (coordinateBasis j))
     rw [hh,map_add,map_smul,map_smul]
-    simp only [A,coordinateMatrix_entry,u,v,partial]
+    simp only [A,coordinateMatrix_entry,u,v,coordinateDerivative]
   have hmat : A = !![A 0 0,A 0 1;A 1 0,A 1 1] := by
     ext i j
     fin_cases i <;> fin_cases j <;> rfl
-  change gram (partial (X ∘ φ) 0 q) (partial (X ∘ φ) 1 q) =
+  change gram (coordinateDerivative (X ∘ φ) 0 q) (coordinateDerivative (X ∘ φ) 1 q) =
     A.transpose * gram u v * A
   rw [hchain,hchain]
   calc
@@ -2140,7 +2140,7 @@ namespace Tokuron.CUR
 #print axioms t5_1_actual_frame
 #print axioms p4_3_plane_of_zero_torsion
 #print axioms coordinateBasis
-#print axioms partial
+#print axioms coordinateDerivative
 #print axioms hasDerivAt_affine_line
 #print axioms hasDerivAt_direction
 #print axioms mixed_partial_derivative
