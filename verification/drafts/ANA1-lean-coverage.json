@@ -5,8 +5,8 @@
   "ledger_blob": "b99fdfa03d5fa1622778bce0e6a91ff914056049",
   "pdf_blob": "6094d4758c764f432dc96075d20eebe3ba3db0c6",
   "lean_path": "verification/ANA1.lean",
-  "lean_blob": "ae543f077d5f641f431e1f5226cb3cfc73775e9c",
-  "lean_commit": "eccb28f6677f029c3894ba962ca059d7f11003fc",
+  "lean_blob": "3adc1fecac3ea6f6e3bf58e855e17072255a9733",
+  "lean_commit": "bb9feed1be57017187038c1d2cce6d99ccca1f7c",
   "counts": {
     "full_candidate": 89
   },
@@ -1156,7 +1156,8 @@
     "検証002（旧blob f7186aff859d9d7c88e96fd715eefa4ab1b1cffb）終了コード1、エラー出力199件、監査493対象中488件出力、標準公理のみ254・公理なし5・sorryAx依存227・その他の非標準依存2・出力なし5。公理監査のみで成功とみなさない。検証003候補では予約語freqへの変更（旧λ）、Fourier名前空間、Mathlib固定版のAPI、型注釈、分割点・不等式・証明の修正候補を保存。全体未検証、残存エラーあり。詳細 verification/drafts/ANA1-verification-002.md。",
     "検証003（旧blob 8d2c454c9b94d7b7bfee748261b5099d3e8783cf）終了コード1。ログの機械集計: エラー120件、監査493/493、標準公理のみ286、公理なし3、sorryAx依存204、その他0。タイムアウト宣言を含むので289件は成功済み宣言数ではない。検証004候補は68行位置の修正、Darboux階段関数の構文復旧、実虚部の可積分性、分割点、形式的冪級数和と通常の級数和の明示的な橋渡し、Fourier関連の型推論等。未実行、未修正エラーあり。詳細 verification/drafts/ANA1-verification-003.md。",
     "検証004（旧blob 181f64ddbdb3d6900686d678396e72939aba5cfc）終了コード1、エラー67件（60行）、監査493/493、標準公理のみ390、公理なし3、sorryAx依存100、その他0。実数・複素Darboux積分橋渡しと可積分性の基礎部分は標準公理のみ。検証005候補では61行位置の修正（作用素ノルム、冪級数、Fourier核、最良近似、微分、フィルター等）。監査493件維持。未実行、残存証明エラー・タイムアウトあり。詳細 verification/drafts/ANA1-verification-004.md。",
-    "検証005（blob b8b15463c71838e31975dbba7872ed7331e8ef6f）終了コード1、エラー29件（29行）、監査493/493、標準公理のみ428、公理なし2（タイムアウト）、sorryAx依存63、その他0。検証006候補では24行範囲の修正、収束半径・項別積分・項別微分のMathlib定理直接適用、Fejér核積分、最良近似、Fourier係数、フィルター、Cauchy–Riemann座標等。監査493件維持、未実行、意味照合未完。詳細 verification/drafts/ANA1-verification-005.md。"
+    "検証005（blob b8b15463c71838e31975dbba7872ed7331e8ef6f）終了コード1、エラー29件（29行）、監査493/493、標準公理のみ428、公理なし2（タイムアウト）、sorryAx依存63、その他0。検証006候補では24行範囲の修正、収束半径・項別積分・項別微分のMathlib定理直接適用、Fejér核積分、最良近似、Fourier係数、フィルター、Cauchy–Riemann座標等。監査493件維持、未実行、意味照合未完。詳細 verification/drafts/ANA1-verification-005.md。",
+    "検証006（blob ae543f077d5f641f431e1f5226cb3cfc73775e9c）終了コード1、エラー3件、監査493/493、標準公理のみ489、公理なし2（タイムアウト）、sorryAx依存2、その他0。検証007候補では t10_4_derivative_step、t13_3_fourierCoeffD の型明示と局所 heartbeat 上限32000000、shiftPower_eval_D の項ごとの関数等式による HasSum 書換えを実施。監査493件維持。未実行・意味照合未完。詳細 verification/drafts/ANA1-verification-006.md。"
   ],
   "declaration_audits": 493,
   "auxiliary_developments": [
