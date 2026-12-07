@@ -5411,6 +5411,121 @@ theorem fejer_weighted_sum_D (N : ℕ) (t : ℝ) :
   field_simp [hN]
   ring
 
+
+
+-- Real Fourier coefficients in the original integral convention.
+def RealFourierA (f : ℝ → ℝ) (k : ℤ) : ℝ :=
+  (1/Real.pi)*DIntegral (-Real.pi) Real.pi false (fun x => f x*Real.cos ((k : ℝ)*x))
+
+def RealFourierB (f : ℝ → ℝ) (k : ℤ) : ℝ :=
+  (1/Real.pi)*DIntegral (-Real.pi) Real.pi false (fun x => f x*Real.sin ((k : ℝ)*x))
+
+theorem cdintegrable_ofReal_D (a b : ℝ) (hab : a≤b) (f : ℝ → ℝ)
+    (hf : DIntegrable a b f) : CDIntegrable a b (fun x => (f x : ℂ)) := by
+  constructor
+  · simpa only [Complex.ofReal_re] using hf
+  · simpa only [Complex.ofReal_im] using dintegrable_const a b hab 0
+
+theorem expMode_euler_D (k : ℤ) (x : ℝ) :
+    ExpMode k x = (Real.cos ((k : ℝ)*x) : ℂ)+
+      (Real.sin ((k : ℝ)*x) : ℂ)*Complex.I := by
+  have h := p9_6_cartesian 0 ((k : ℝ)*x)
+  simp only [Complex.ofReal_zero,zero_add,Real.exp_zero,Complex.ofReal_one,one_mul] at h
+  unfold ExpMode
+  push_cast at h
+  exact h
+
+theorem p12_5_coeff_formula_D (f : ℝ → ℝ) (hf : DIntegrable (-Real.pi) Real.pi f) (k : ℤ) :
+    FourierCoeffD (fun x => (f x : ℂ)) k =
+      ((RealFourierA f k : ℂ)-(RealFourierB f k : ℂ)*Complex.I)/2 := by
+  have hcos : DIntegrable (-Real.pi) Real.pi (fun x => f x*Real.cos ((k : ℝ)*x)) :=
+    dintegrable_mul _ _ fourier_interval_nonempty.le _ _ hf
+      (dintegrable_continuousOn _ _ fourier_interval_nonempty.le _ (by fun_prop))
+  have hsin : DIntegrable (-Real.pi) Real.pi (fun x => f x*Real.sin ((k : ℝ)*x)) :=
+    dintegrable_mul _ _ fourier_interval_nonempty.le _ _ hf
+      (dintegrable_continuousOn _ _ fourier_interval_nonempty.le _ (by fun_prop))
+  have he (x : ℝ) :
+      (f x : ℂ)*Complex.exp (-(k : ℂ)*x*Complex.I) =
+        ((f x*Real.cos ((k : ℝ)*x) : ℝ) : ℂ)-
+          ((f x*Real.sin ((k : ℝ)*x) : ℝ) : ℂ)*Complex.I := by
+    rw [← Int.cast_neg]
+    change (f x : ℂ)*ExpMode (-k) x=_
+    rw [expMode_euler_D,Int.cast_neg,neg_mul,Real.cos_neg,Real.sin_neg]
+    push_cast
+    ring
+  have hr : (fun x : ℝ => ((f x : ℂ)*Complex.exp (-(k : ℂ)*x*Complex.I)).re) =
+      fun x => f x*Real.cos ((k : ℝ)*x) := by
+    funext x
+    rw [he]
+    simp [Complex.mul_re]
+  have hi : (fun x : ℝ => ((f x : ℂ)*Complex.exp (-(k : ℂ)*x*Complex.I)).im) =
+      fun x => -(f x*Real.sin ((k : ℝ)*x)) := by
+    funext x
+    rw [he]
+    simp [Complex.mul_im]
+  unfold FourierCoeffD CDIntegral RealFourierA RealFourierB
+  rw [hr,hi,dintegral_neg _ _ fourier_interval_nonempty.le false _ hsin.1,← hsin.2]
+  simp only [Bool.not_false]
+  push_cast
+  ring
+
+theorem p12_5_conj_exact_D (f : ℝ → ℝ) (hf : DIntegrable (-Real.pi) Real.pi f) (k : ℤ) :
+    FourierCoeffD (fun x => (f x : ℂ)) (-k) =
+      star (FourierCoeffD (fun x => (f x : ℂ)) k) := by
+  apply p12_5_conj_d
+  have hi := cdintegrable_ofReal_D _ _ fourier_interval_nonempty.le f hf
+  exact cdintegrable_mul _ _ fourier_interval_nonempty.le _ _ hi
+    (cdintegrable_continuousOn _ _ fourier_interval_nonempty.le _ (by fun_prop))
+
+theorem realFourier_zero_B (f : ℝ → ℝ) : RealFourierB f 0=0 := by
+  unfold RealFourierB
+  simp [dintegral_real_zero _ _ fourier_interval_nonempty.le]
+
+theorem realFourier_pair_D (f : ℝ → ℝ) (hf : DIntegrable (-Real.pi) Real.pi f)
+    (k : ℤ) (x : ℝ) :
+    FourierCoeffD (fun y => (f y : ℂ)) k*ExpMode k x+
+      FourierCoeffD (fun y => (f y : ℂ)) (-k)*ExpMode (-k) x =
+      ((RealFourierA f k*Real.cos ((k : ℝ)*x)+
+        RealFourierB f k*Real.sin ((k : ℝ)*x) : ℝ) : ℂ) := by
+  rw [p12_5_conj_exact_D f hf k,p12_5_coeff_formula_D f hf k,
+    expMode_euler_D k x,expMode_euler_D (-k) x,Int.cast_neg,neg_mul,
+    Real.cos_neg,Real.sin_neg]
+  apply Complex.ext <;>
+    simp [Complex.star_def,Complex.mul_re,Complex.mul_im,Complex.div_re,Complex.div_im] <;> ring
+
+theorem p12_5_real_sum_D (f : ℝ → ℝ) (hf : DIntegrable (-Real.pi) Real.pi f)
+    (N : ℕ) (x : ℝ) :
+    FourierSumD (fun y => (f y : ℂ)) N x =
+      ((RealFourierA f 0/2+
+        ∑ j ∈ Finset.range N,
+          (RealFourierA f ((j+1 : ℕ) : ℤ)*Real.cos (((j+1 : ℕ) : ℝ)*x)+
+           RealFourierB f ((j+1 : ℕ) : ℤ)*Real.sin (((j+1 : ℕ) : ℝ)*x)) : ℝ) : ℂ) := by
+  induction N with
+  | zero =>
+    unfold FourierSumD
+    simp [p12_5_coeff_formula_D f hf 0,realFourier_zero_B]
+  | succ n ih =>
+    let F := fun y : ℝ => (f y : ℂ)
+    have hset : Finset.Icc (-((n+1 : ℕ) : ℤ)) ((n+1 : ℕ) : ℤ) =
+        insert (-((n+1 : ℕ) : ℤ)) (insert ((n+1 : ℕ) : ℤ)
+          (Finset.Icc (-(n : ℤ)) (n : ℤ))) := by
+      ext k
+      simp only [Finset.mem_Icc,Finset.mem_insert,Nat.cast_succ]
+      omega
+    have hs : FourierSumD F (n+1) x =
+        FourierSumD F n x+
+          (FourierCoeffD F ((n+1 : ℕ) : ℤ)*ExpMode ((n+1 : ℕ) : ℤ) x+
+          FourierCoeffD F (-((n+1 : ℕ) : ℤ))*ExpMode (-((n+1 : ℕ) : ℤ)) x) := by
+      unfold FourierSumD
+      rw [hset,Finset.sum_insert (by simp [Finset.mem_Icc]; omega),
+        Finset.sum_insert (by simp [Finset.mem_Icc])]
+      unfold ExpMode
+      ring
+    change FourierSumD F (n+1) x=_
+    rw [hs,realFourier_pair_D f hf,ih,Finset.sum_range_succ]
+    push_cast
+    ring
+
 -- Axiom audit of every declaration in this development file.
 #print axioms d1_1
 #print axioms p1_2
@@ -5831,5 +5946,14 @@ theorem fejer_weighted_sum_D (N : ℕ) (t : ℝ) :
 #print axioms dirichlet_extend_sum
 #print axioms mode_occurrence_sum
 #print axioms fejer_weighted_sum_D
+#print axioms RealFourierA
+#print axioms RealFourierB
+#print axioms cdintegrable_ofReal_D
+#print axioms expMode_euler_D
+#print axioms p12_5_coeff_formula_D
+#print axioms p12_5_conj_exact_D
+#print axioms realFourier_zero_B
+#print axioms realFourier_pair_D
+#print axioms p12_5_real_sum_D
 end
 end Tokuron.ANA1
