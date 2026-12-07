@@ -1741,7 +1741,8 @@ theorem mixed_partial_derivative {F : Type*} [NormedAddCommGroup F] [NormedSpace
     have h'' := h'.unique h
     simpa [coordinateDerivative] using h''
   rw [hder,hder]
-  exact (hf.isSymmSndFDerivAt (by simp [minSmoothness])).eq _ _
+  exact (hf.isSymmSndFDerivAt (by
+    rw [minSmoothness, if_pos (show IsRCLikeNormedField ℝ from inferInstance)])).eq _ _
 
 theorem partial_matProd (F A : V2 → Mat3) (i : Fin 2) (x : V2)
     (hF : DifferentiableAt ℝ F x) (hA : DifferentiableAt ℝ A x) :
@@ -1947,6 +1948,215 @@ theorem chartArea_change (X : V2 → V3) (φ : V2 → V2)
     (hX : ∀ q ∈ D, DifferentiableAt ℝ X (φ q)) :
     chartArea X (φ '' D) = chartArea (X ∘ φ) D :=
   chartIntegral_change X φ D _ hD hinj hφ hX
+
+
+/-! Local inverse extensions for immersed parametrizations. Unlike a
+formal chart inverse assumed smooth, this extension is constructed from
+the injective derivative and Mathlib's inverse function theorem. -/
+
+theorem local_smooth_inverse_same_dim (f : V2 → V2) (U : Set V2) (q : V2)
+    (hU : IsOpen U) (hq : q ∈ U) (hf : ContDiffOn ℝ ∞ f U)
+    (hinj : Function.Injective (fderiv ℝ f q)) :
+    ∃ (W B : Set V2) (g : V2 → V2),
+      IsOpen W ∧ q ∈ W ∧ W ⊆ U ∧ IsOpen B ∧
+      (∀ x ∈ W, f x ∈ B ∧ g (f x) = x) ∧
+      (∀ y ∈ B, g y ∈ W ∧ f (g y) = y) ∧
+      ContDiffOn ℝ ∞ g B := by
+  classical
+  have hft : ContDiffAt ℝ ∞ f q := hf.contDiffAt (hU.mem_nhds hq)
+  let A := fderiv ℝ f q
+  have hk : LinearMap.ker A.toLinearMap = ⊥ := LinearMap.ker_eq_bot.mpr hinj
+  have hdet : A.det ≠ 0 := by
+    intro h
+    exact ((LinearMap.det_eq_zero_iff_ker_ne_bot).mp h) hk
+  let L := A.toContinuousLinearEquivOfDetNeZero hdet
+  have hL : HasFDerivAt f (L : V2 →L[ℝ] V2) q :=
+    (hft.differentiableAt (by simp)).hasFDerivAt
+  let e := hft.toOpenPartialHomeomorph f hL (by simp)
+  have he : (e : V2 → V2) = f := rfl
+  have hqe : q ∈ e.source := hft.mem_toOpenPartialHomeomorph_source hL (by simp)
+  have hd : ContinuousOn (fderiv ℝ f) U :=
+    hf.continuousOn_fderiv_of_isOpen hU (by simp)
+  have hdc : ContinuousOn (fun x => (fderiv ℝ f x).det) U :=
+    ContinuousLinearMap.continuous_det.comp_continuousOn hd
+  let W := (U ∩ (fun x => (fderiv ℝ f x).det) ⁻¹' ({0}:Set ℝ)ᶜ) ∩ e.source
+  have hW : IsOpen W :=
+    (hdc.isOpen_inter_preimage hU isClosed_singleton.isOpen_compl).inter e.open_source
+  have hqW : q ∈ W := ⟨⟨hq,by simpa [A] using hdet⟩,hqe⟩
+  let B := e.target ∩ e.symm ⁻¹' W
+  have hB : IsOpen B := e.continuousOn_symm.isOpen_inter_preimage e.open_target hW
+  have hleft : ∀ x ∈ W, f x ∈ B ∧ e.symm (f x) = x := by
+    intro x hx
+    have hl : e.symm (f x) = x := by rw [← he]; exact e.left_inv hx.2
+    refine ⟨⟨?_,?_⟩,hl⟩
+    · rw [← he]; exact e.map_source hx.2
+    · change e.symm (f x) ∈ W
+      rw [hl]; exact hx
+  have hright : ∀ y ∈ B, e.symm y ∈ W ∧ f (e.symm y) = y := by
+    intro y hy
+    refine ⟨hy.2,?_⟩
+    rw [← he]
+    exact e.right_inv hy.1
+  refine ⟨W,B,e.symm,hW,hqW,fun x hx => hx.1.1,hB,hleft,hright,?_⟩
+  intro y hy
+  have hys : e.symm y ∈ W := hy.2
+  have hfy : ContDiffAt ℝ ∞ f (e.symm y) :=
+    hf.contDiffAt (hU.mem_nhds hys.1.1)
+  have hn : (fderiv ℝ f (e.symm y)).det ≠ 0 := by simpa using hys.1.2
+  let A' := (fderiv ℝ f (e.symm y)).toContinuousLinearEquivOfDetNeZero hn
+  have hA' : HasFDerivAt e (A' : V2 →L[ℝ] V2) (e.symm y) := by
+    rw [he]
+    exact (hfy.differentiableAt (by simp)).hasFDerivAt
+  have hfe : ContDiffAt ℝ ∞ e (e.symm y) := by rw [he]; exact hfy
+  exact (e.contDiffAt_symm hy.1 hA' hfe).contDiffWithinAt
+
+theorem injective_derivative_left_inverse (A : V2 →L[ℝ] V3)
+    (hA : Function.Injective A) :
+    ∃ P : V3 →L[ℝ] V2, ∀ v, P (A v) = v := by
+  obtain ⟨P,hP⟩ := LinearMap.exists_leftInverse_of_injective A.toLinearMap
+    (LinearMap.ker_eq_bot.mpr hA)
+  refine ⟨P.toContinuousLinearMap,?_⟩
+  intro v
+  exact congrArg (fun L : V2 →ₗ[ℝ] V2 => L v) hP
+
+-- CUR-P-6.7: local inverse extension to the ambient space, without any
+-- topology or smoothness assumption on an inverse of the immersion.
+theorem immersion_inverse_extension (X : V2 → V3) (U : Set V2) (q : V2)
+    (hU : IsOpen U) (hq : q ∈ U) (hX : ContDiffOn ℝ ∞ X U)
+    (hRank : Function.Injective (fderiv ℝ X q)) :
+    ∃ (W : Set V2) (O : Set V3) (g : V3 → V2),
+      IsOpen W ∧ q ∈ W ∧ W ⊆ U ∧ IsOpen O ∧ X q ∈ O ∧
+      MapsTo X W O ∧ ContDiffOn ℝ ∞ g O ∧
+      (∀ x ∈ W, g (X x) = x) := by
+  obtain ⟨P,hP⟩ := injective_derivative_left_inverse (fderiv ℝ X q) hRank
+  let f := fun x => P (X x)
+  have hf : ContDiffOn ℝ ∞ f U := hX.continuousLinearMap_comp P
+  have hfd : HasFDerivAt f (P.comp (fderiv ℝ X q)) q :=
+    P.hasFDerivAt.comp q
+      ((hX.contDiffAt (hU.mem_nhds hq)).differentiableAt (by simp)).hasFDerivAt
+  have hfi : Function.Injective (fderiv ℝ f q) := by
+    rw [hfd.fderiv]
+    intro a b hab
+    change P (fderiv ℝ X q a) = P (fderiv ℝ X q b) at hab
+    simpa only [hP] using hab
+  obtain ⟨W,B,g,hW,hqW,hWU,hB,hl,hr,hg⟩ :=
+    local_smooth_inverse_same_dim f U q hU hq hf hfi
+  let O := P ⁻¹' B
+  refine ⟨W,O,g ∘ P,hW,hqW,hWU,hB.preimage P.continuous,(hl q hqW).1,
+    fun x hx => (hl x hx).1,?_,fun x hx => (hl x hx).2⟩
+  exact hg.comp P.contDiff.contDiffOn (fun _ hx => hx)
+
+-- An actual chart inverse is smooth locally as a restriction of the
+-- ambient extension constructed above. The neighborhood is relative open
+-- in the surface, not merely an arbitrary parametrized image.
+theorem chart_inverse_local_extension {S : Set V3} (C : SurfaceChart S)
+    (q : V2) (hq : q ∈ C.U) :
+    ∃ (O : Set V3) (g : V3 → V2), IsOpen O ∧ C.X q ∈ O ∧
+      ContDiffOn ℝ ∞ g O ∧
+      (∀ p ∈ S ∩ O, p ∈ C.W ∧ g p = C.inverse p) := by
+  obtain ⟨W,O,g,hW,hqW,hWU,hO,hpO,hmap,hg,hl⟩ :=
+    immersion_inverse_extension C.X C.U q C.openU hq C.smooth (C.rankTwo q hq)
+  obtain ⟨O₀,hO₀,hC⟩ := C.relativelyOpen
+  have hxW := C.mapsTo hq
+  have hpre : ∃ O₁ : Set V3, IsOpen O₁ ∧ C.X q ∈ O₁ ∧
+      O₁ ∩ C.W ⊆ C.inverse ⁻¹' W := by
+    exact (continuousOn_iff.mp C.inverseContinuous) (C.X q) hxW W hW
+      (by rw [C.leftInv q hq]; exact hqW)
+  obtain ⟨O₁,hO₁,hx₁,hsub⟩ := hpre
+  refine ⟨O ∩ O₀ ∩ O₁,g,(hO.inter hO₀).inter hO₁,
+    ⟨⟨hpO,(hC ▸ hxW).2⟩,hx₁⟩,
+    hg.mono (fun x hx => hx.1.1),?_⟩
+  intro p hp
+  have hpW : p ∈ C.W := by rw [hC]; exact ⟨hp.1,hp.2.1.2⟩
+  have hiW : C.inverse p ∈ W := hsub ⟨hp.2.2,hpW⟩
+  refine ⟨hpW,?_⟩
+  have hh := hl (C.inverse p) hiW
+  rwa [C.rightInv p hpW] at hh
+
+-- CUR-P-6.4: smooth transition on the full coordinate overlap, locally
+-- equal to the composition with the ambient inverse extension.
+theorem p6_4_transition_smooth {S : Set V3} (C D : SurfaceChart S) :
+    ContDiffOn ℝ ∞ (C.inverse ∘ D.X) (D.U ∩ D.X ⁻¹' C.W) := by
+  intro q hq
+  have hp : D.X q ∈ C.W := hq.2
+  let a := C.inverse (D.X q)
+  have ha : a ∈ C.U := C.inverseMapsTo hp
+  have hXa : C.X a = D.X q := C.rightInv _ hp
+  obtain ⟨O,g,hO,hx,hg,he⟩ := chart_inverse_local_extension C a ha
+  rw [hXa] at hx
+  have hD : ContDiffAt ℝ ∞ D.X q := D.smooth.contDiffAt (D.openU.mem_nhds hq.1)
+  have hd : ContDiffAt ℝ ∞ (g ∘ D.X) q :=
+    (hg.contDiffAt (hO.mem_nhds hx)).comp q hD
+  have heq : (C.inverse ∘ D.X) =ᶠ[𝓝 q] (g ∘ D.X) := by
+    filter_upwards [D.openU.mem_nhds hq.1,hD.continuousAt (hO.mem_nhds hx)] with x hu ho
+    exact (he (D.X x) ⟨D.W_subset (D.mapsTo hu),ho⟩).2.symm
+  exact (hd.congr_of_eventuallyEq heq).contDiffWithinAt
+
+-- CUR-T-7.2: the velocity definition of tangent space equals the range
+-- of the derivative for any actual chart, at every point of its domain.
+theorem t7_2_tangent_range {S : Set V3} (C : SurfaceChart S)
+    (q : V2) (hq : q ∈ C.U) :
+    tangentVelocities S (C.X q) = (chartTangent C.X q : Set V3) := by
+  ext v
+  constructor
+  · rintro ⟨γ,ε,hε,hγ0,hγv,hγs,hγS⟩
+    obtain ⟨O,g,hO,hXO,hg,he⟩ := chart_inverse_local_extension C q hq
+    have hγt : ContDiffAt ℝ ∞ γ 0 :=
+      hγs.contDiffAt (isOpen_Ioo.mem_nhds (by constructor <;> linarith))
+    have hγd := hγt.differentiableAt (by simp)
+    have hgo : ContDiffAt ℝ ∞ g (γ 0) := by
+      rw [hγ0]; exact hg.contDiffAt (hO.mem_nhds hXO)
+    have hcomp : DifferentiableAt ℝ (g ∘ γ) 0 :=
+      (hgo.comp 0 hγt).differentiableAt (by simp)
+    have h0S : C.X q ∈ S := C.W_subset (C.mapsTo hq)
+    have hg0 : g (γ 0) = q := by
+      rw [hγ0,(he _ ⟨h0S,hXO⟩).2,C.leftInv q hq]
+    have heq : γ =ᶠ[𝓝 (0:ℝ)] C.X ∘ (g ∘ γ) := by
+      filter_upwards [isOpen_Ioo.mem_nhds (show (0:ℝ) ∈ Ioo (-ε) ε by constructor <;> linarith),
+        hγt.continuousAt (hO.mem_nhds (hγ0.symm ▸ hXO))] with t ht ho
+      have h := he (γ t) ⟨hγS ht,ho⟩
+      change γ t = C.X (g (γ t))
+      rw [h.2,C.rightInv _ h.1]
+    have hXd : DifferentiableAt ℝ C.X ((g ∘ γ) 0) := by
+      change DifferentiableAt ℝ C.X (g (γ 0))
+      rw [hg0]
+      exact (C.smooth.contDiffAt (C.openU.mem_nhds hq)).differentiableAt (by simp)
+    have hder := hXd.hasFDerivAt.comp_hasDerivAt 0 hcomp.hasDerivAt
+    have hval := (hder.congr_of_eventuallyEq heq).deriv
+    rw [hγv] at hval
+    change v = fderiv ℝ C.X (g (γ 0)) (deriv (g ∘ γ) 0) at hval
+    rw [hg0] at hval
+    exact ⟨deriv (g ∘ γ) 0,hval.symm⟩
+  · rintro ⟨a,rfl⟩
+    let c : ℝ → V2 := fun t => q+t • a
+    have hc : Continuous c := by dsimp [c]; fun_prop
+    have hc0 : c 0 = q := by simp [c]
+    have hnb : c ⁻¹' C.U ∈ 𝓝 (0:ℝ) :=
+      hc.continuousAt (C.openU.mem_nhds (hc0.symm ▸ hq))
+    obtain ⟨ε,hε,hball⟩ := Metric.mem_nhds_iff.mp hnb
+    have hmaps : MapsTo c (Ioo (-ε) ε) C.U := by
+      intro t ht
+      apply hball
+      simpa [Real.ball_eq_Ioo] using ht
+    have hcs : ContDiff ℝ ∞ c := by dsimp [c]; fun_prop
+    have hγ : ContDiffOn ℝ ∞ (C.X ∘ c) (Ioo (-ε) ε) :=
+      C.smooth.comp hcs.contDiffOn hmaps
+    refine ⟨C.X ∘ c,ε,hε,by simp [c],?_,hγ,?_⟩
+    · have hX := (C.smooth.contDiffAt (C.openU.mem_nhds hq)).differentiableAt (by simp)
+      have hX' : HasFDerivAt C.X (fderiv ℝ C.X q) (c 0) := by rw [hc0]; exact hX.hasFDerivAt
+      exact (hX'.comp_hasDerivAt 0 (hasDerivAt_affine_line q a)).deriv
+    · intro t ht
+      exact C.W_subset (C.mapsTo (hmaps ht))
+
+-- The dimension assertion of CUR-T-7.2 is not a separate axiom.
+theorem t7_2_dimension {S : Set V3} (C : SurfaceChart S) (q : V2) (hq : q ∈ C.U) :
+    Module.finrank ℝ (chartTangent C.X q) = 2 := by
+  let L := (fderiv ℝ C.X q).toLinearMap
+  have hi : Function.Injective L := C.rankTwo q hq
+  let e := LinearEquiv.ofInjective L hi
+  change Module.finrank ℝ L.range = 2
+  rw [← e.finrank_eq]
+  simp [V2,V,Module.finrank_pi]
 
 end
 end Tokuron.CUR
@@ -2164,4 +2374,11 @@ namespace Tokuron.CUR
 #print axioms chartDensity_change
 #print axioms chartIntegral_change
 #print axioms chartArea_change
+#print axioms local_smooth_inverse_same_dim
+#print axioms injective_derivative_left_inverse
+#print axioms immersion_inverse_extension
+#print axioms chart_inverse_local_extension
+#print axioms p6_4_transition_smooth
+#print axioms t7_2_tangent_range
+#print axioms t7_2_dimension
 end Tokuron.CUR

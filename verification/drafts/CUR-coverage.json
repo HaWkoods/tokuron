@@ -67,10 +67,10 @@
     }
   ],
   "target_count": 105,
-  "partial_candidate_count": 85,
-  "unformalized_count": 20,
+  "partial_candidate_count": 91,
+  "unformalized_count": 14,
   "complete_verified_count": 0,
-  "execution": "Diagnostic 005: four errors, repaired candidate pending.",
+  "execution": "Diagnostic 006: 1 error; new repairs and chart inverse/tangent candidates pending diagnostic.",
   "audit_declarations": [
     "V",
     "V2",
@@ -283,7 +283,14 @@
     "sqrt_gram_change",
     "chartDensity_change",
     "chartIntegral_change",
-    "chartArea_change"
+    "chartArea_change",
+    "local_smooth_inverse_same_dim",
+    "injective_derivative_left_inverse",
+    "immersion_inverse_extension",
+    "chart_inverse_local_extension",
+    "p6_4_transition_smooth",
+    "t7_2_tangent_range",
+    "t7_2_dimension"
   ],
   "targets": [
     {
@@ -892,8 +899,12 @@
       "id": "CUR-T-6.2",
       "title": "局所グラフ表示",
       "lecture": 6,
-      "status": "not_formalized",
-      "declarations": [],
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "local_smooth_inverse_same_dim",
+        "immersion_inverse_extension",
+        "chart_inverse_local_extension"
+      ],
       "statement_tex": "正則曲面は各点の近傍で適当な二つの座標を独立変数とする滑らかなグラフとなる．逆に局所的にこの形をもつ部分集合は正則曲面である．",
       "source": {
         "path": "lectures/CUR/06.tex",
@@ -920,8 +931,10 @@
       "id": "CUR-P-6.4",
       "title": "座標変換",
       "lecture": 6,
-      "status": "not_formalized",
-      "declarations": [],
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "p6_4_transition_smooth"
+      ],
       "statement_tex": "二つの局所座標の重なりで $X^{-1}\\circ Y$ は滑らかな微分同相である．",
       "source": {
         "path": "lectures/CUR/06.tex",
@@ -934,8 +947,11 @@
       "id": "CUR-P-6.7",
       "title": "局所パラメータと像の位相",
       "lecture": 6,
-      "status": "not_formalized",
-      "declarations": [],
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "injective_derivative_left_inverse",
+        "immersion_inverse_extension"
+      ],
       "statement_tex": "滑らかな写像 $X:U\\to\\mathbb R^3$ が階数2を持つならば，各 $q\\in U$ の十分小さい近傍 $V$ において $X|_V$ は正則曲面 $X(V)$ の局所座標となる．ただし $X(U)$ 全体が正則曲面であるとは限らない．",
       "source": {
         "path": "lectures/CUR/06.tex",
@@ -979,8 +995,11 @@
       "id": "CUR-T-7.2",
       "title": "接平面の座標表示",
       "lecture": 7,
-      "status": "not_formalized",
-      "declarations": [],
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "t7_2_tangent_range",
+        "t7_2_dimension"
+      ],
       "statement_tex": "$p=X(u,v)$ なら $T_pS=\\operatorname{span}(X_u,X_v)$ である．特に二次元線形部分空間である．",
       "source": {
         "path": "lectures/CUR/07.tex",
@@ -1060,7 +1079,9 @@
       "lecture": 7,
       "status": "partial_candidate_unexecuted",
       "declarations": [
-        "p7_8_chart_derivative"
+        "p7_8_chart_derivative",
+        "chart_inverse_local_extension",
+        "t7_2_tangent_range"
       ],
       "statement_tex": "滑らかな $f:W\\to\\mathbb R^m$ に対し線形写像 $df_p:T_pS\\to\\mathbb R^m$ が\n\\[\n df_p(\\gamma'(0))=(f\\circ\\gamma)'(0)\n\\]\nにより一意に定まる．$f$ が正則曲面 $S'$ に値を取るときは，像が $T_{f(p)}S'$ に含まれる．合成可能な滑らかな写像について $d(g\\circ f)_p=dg_{f(p)}df_p$ である．",
       "source": {
@@ -1088,8 +1109,11 @@
       "id": "CUR-P-7.12",
       "title": "接平面への射影による座標",
       "lecture": 7,
-      "status": "not_formalized",
-      "declarations": [],
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "local_smooth_inverse_same_dim",
+        "injective_derivative_left_inverse"
+      ],
       "statement_tex": "$p\\in S$ とし，$P:\\mathbb R^3\\to T_pS$ を直交射影とする．$q\\mapsto P(q-p)$ は $p$ のある曲面内開近傍を $T_pS$ 内の原点近傍へ微分同相に移す．",
       "source": {
         "path": "lectures/CUR/07.tex",
@@ -1421,8 +1445,11 @@
       "id": "CUR-P-10.10",
       "title": "Gauss写像が座標となる条件",
       "lecture": 10,
-      "status": "not_formalized",
-      "declarations": [],
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "local_smooth_inverse_same_dim",
+        "p6_4_transition_smooth"
+      ],
       "statement_tex": "$p\\in S$ で形作用素 $A_p$ が可逆なら，Gauss写像は $p$ のある開近傍から単位球面の開部分への微分同相を与える．逆にGauss写像が局所微分同相であれば $A_p$ は可逆である．",
       "source": {
         "path": "lectures/CUR/10.tex",
@@ -2016,7 +2043,8 @@
     "Corrected ContDiff order from ⊤ (analytic ω) to ∞ (smooth). Added actual local scalar inverse/graph candidates, arc-length primitive identities (not polygonal length equality), bilinear coordinate criterion, compactness bounds (ambient norm must be identified with Euclidean length), intrinsic path infimum and chord lower bound. Full smoothness/interval and geometric compatibility obligations remain.",
     "Added actual Frenet differentiation of a differentiable orthonormal pair, curvature scaling and the zero-torsion implication. Deriving the differentiability/orthonormal hypotheses from each regular curve and the converse plane implication still need completion.",
     "Actual mixed Fréchet-derivative compatibility and autonomous local ODE uniqueness candidates are included. Need smooth-chart construction of moving-frame equations, global time-dependent linear ODE existence, and derivation of chart geodesic fields.",
-    "One-patch weighted area and area change-of-variable candidates use actual Mathlib Jacobian theorem with chart Gram determinant; Riemann/Jordan equivalence and finite patch gluing remain unproved."
+    "One-patch weighted area and area change-of-variable candidates use actual Mathlib Jacobian theorem with chart Gram determinant; Riemann/Jordan equivalence and finite patch gluing remain unproved.",
+    "Added smooth local inverse extension from injective immersion differential, chart transition smoothness, and tangent velocity/range equivalence with dimension. General linear projection rather than explicit two-coordinate minor is used; equivalence to coordinate graph, regular level surfaces, and complete tangent projection/Gauss diffeomorphism still need proof. New code pending diagnostic."
   ],
   "diagnostic_runs": [
     {
@@ -2092,6 +2120,22 @@
         "chartArea_change"
       ],
       "remarks": "Frenet and earlier coefficient calculations now compile. Four errors remain in mixed derivative and chart integral bridge; fixes applied."
+    },
+    {
+      "source_commit": "28fa9da6defbd19805814c4dec0d745795bf8873",
+      "diagnostic_commit": "4784c080cee31128cd89da8e38ec2241d6f8e1e4",
+      "run_id": 47939357080,
+      "job_id": 147048420768,
+      "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "lean": "4.36.0",
+      "outcome": "compile_failed",
+      "error_count": 1,
+      "audit_count": 212,
+      "failed_audit_declarations": [
+        "mixed_partial_derivative",
+        "frameCompatibility_of_derivatives"
+      ],
+      "remarks": "Chart integral and area change proofs now compile. One smoothness-index condition remains, repaired by explicit real RCLike instance; additional chart inverse and tangent range candidates await execution."
     }
   ]
 }
