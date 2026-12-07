@@ -1829,6 +1829,124 @@ theorem p13_9_parallel_inner_constant (I : Set ℝ) (hI : IsOpen I)
     (fun t ht => (hz t ht).differentiableAt.differentiableWithinAt)
     (fun t ht => (hz t ht).deriv) hs ht
 
+
+/-! Area and weighted surface integration in a single coordinate patch.
+The actual change-of-variables theorem uses Lebesgue measure on the
+coordinate plane. Jordan/Riemann correspondence and finite-patch gluing
+remain distinct, explicitly uncompleted tasks. -/
+
+def chartMetric (X : V2 → V3) (q : V2) : Matrix (Fin 2) (Fin 2) ℝ :=
+  gram (partial X 0 q) (partial X 1 q)
+
+def chartDensity (X : V2 → V3) (q : V2) : ℝ :=
+  Real.sqrt (chartMetric X q).det
+
+open MeasureTheory in
+def chartIntegral (X : V2 → V3) (D : Set V2) (f : V3 → ℝ) : ℝ :=
+  ∫ q in D, f (X q) * chartDensity X q
+
+def chartArea (X : V2 → V3) (D : Set V2) : ℝ :=
+  chartIntegral X D (fun _ => 1)
+
+theorem coordinateBasis_single (i : Fin 2) :
+    coordinateBasis i = Pi.single i 1 := by
+  classical
+  funext j
+  by_cases h : j=i <;> simp [coordinateBasis,h,Pi.single_apply]
+
+theorem vector2_decomposition (v : V2) :
+    v = v 0 • coordinateBasis 0 + v 1 • coordinateBasis 1 := by
+  funext i
+  fin_cases i <;> simp [coordinateBasis]
+
+def coordinateMatrix (A : V2 →L[ℝ] V2) : Matrix (Fin 2) (Fin 2) ℝ :=
+  LinearMap.toMatrix' A.toLinearMap
+
+theorem coordinateMatrix_entry (A : V2 →L[ℝ] V2) (i j : Fin 2) :
+    coordinateMatrix A i j = A (coordinateBasis j) i := by
+  rw [coordinateBasis_single]
+  exact LinearMap.toMatrix'_apply _ _ _
+
+theorem coordinateMatrix_det (A : V2 →L[ℝ] V2) :
+    (coordinateMatrix A).det = A.det := by
+  exact LinearMap.det_toMatrix' A.toLinearMap
+
+theorem chartMetric_det_nonnegative (X : V2 → V3) (q : V2) :
+    0 ≤ (chartMetric X q).det := by
+  unfold chartMetric
+  rw [p8_2_det]
+  exact sqnorm_nonneg _
+
+theorem chartMetric_change (X : V2 → V3) (φ : V2 → V2) (q : V2)
+    (hX : DifferentiableAt ℝ X (φ q)) (hφ : DifferentiableAt ℝ φ q) :
+    chartMetric (X ∘ φ) q =
+      (coordinateMatrix (fderiv ℝ φ q)).transpose *
+      chartMetric X (φ q) * coordinateMatrix (fderiv ℝ φ q) := by
+  let A := coordinateMatrix (fderiv ℝ φ q)
+  let u := partial X 0 (φ q)
+  let v := partial X 1 (φ q)
+  have hchain (j : Fin 2) :
+      partial (X ∘ φ) j q = A 0 j • u + A 1 j • v := by
+    unfold partial
+    rw [(hX.hasFDerivAt.comp q hφ.hasFDerivAt).fderiv]
+    change fderiv ℝ X (φ q) (fderiv ℝ φ q (coordinateBasis j)) = _
+    have hh := vector2_decomposition (fderiv ℝ φ q (coordinateBasis j))
+    rw [hh,map_add,map_smul,map_smul]
+    simp only [A,coordinateMatrix_entry,u,v,partial]
+  have hmat : A = !![A 0 0,A 0 1;A 1 0,A 1 1] := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> rfl
+  change gram (partial (X ∘ φ) 0 q) (partial (X ∘ φ) 1 q) =
+    A.transpose * gram u v * A
+  rw [hchain,hchain]
+  calc
+    _ = (!![A 0 0,A 0 1;A 1 0,A 1 1] : Matrix (Fin 2) (Fin 2) ℝ).transpose *
+        gram u v * !![A 0 0,A 0 1;A 1 0,A 1 1] :=
+      gram_change_entries u v (A 0 0) (A 0 1) (A 1 0) (A 1 1)
+    _ = _ := by rw [← hmat]
+
+theorem sqrt_gram_change (G P : Matrix (Fin 2) (Fin 2) ℝ) (hG : 0 ≤ G.det) :
+    Real.sqrt (P.transpose * G * P).det = |P.det| * Real.sqrt G.det := by
+  rw [Matrix.det_mul,Matrix.det_mul,Matrix.det_transpose]
+  rw [show P.det*G.det*P.det=P.det^2*G.det by ring,
+    Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq_eq_abs]
+
+theorem chartDensity_change (X : V2 → V3) (φ : V2 → V2) (q : V2)
+    (hX : DifferentiableAt ℝ X (φ q)) (hφ : DifferentiableAt ℝ φ q) :
+    chartDensity (X ∘ φ) q =
+      |(fderiv ℝ φ q).det| * chartDensity X (φ q) := by
+  unfold chartDensity
+  rw [chartMetric_change X φ q hX hφ,
+    sqrt_gram_change _ _ (chartMetric_det_nonnegative X (φ q)),coordinateMatrix_det]
+
+-- CUR-T-9.3, CUR-P-9.9: actual change of variables for weighted area
+-- integrals on one measurable coordinate patch.
+open MeasureTheory in
+theorem chartIntegral_change (X : V2 → V3) (φ : V2 → V2)
+    (D : Set V2) (f : V3 → ℝ) (hD : MeasurableSet D) (hinj : InjOn φ D)
+    (hφ : ∀ q ∈ D, DifferentiableAt ℝ φ q)
+    (hX : ∀ q ∈ D, DifferentiableAt ℝ X (φ q)) :
+    chartIntegral X (φ '' D) f = chartIntegral (X ∘ φ) D f := by
+  unfold chartIntegral
+  calc
+    _ = ∫ q in D, |(fderiv ℝ φ q).det| • (f (X (φ q)) * chartDensity X (φ q)) :=
+      integral_image_eq_integral_abs_det_fderiv_smul volume hD
+        (fun q hq => (hφ q hq).hasFDerivAt.hasFDerivWithinAt) hinj
+        (fun y => f (X y)*chartDensity X y)
+    _ = _ := by
+      apply setIntegral_congr_fun hD
+      intro q hq
+      rw [chartDensity_change X φ q (hX q hq) (hφ q hq)]
+      simp only [smul_eq_mul,Function.comp_apply]
+      ring
+
+theorem chartArea_change (X : V2 → V3) (φ : V2 → V2)
+    (D : Set V2) (hD : MeasurableSet D) (hinj : InjOn φ D)
+    (hφ : ∀ q ∈ D, DifferentiableAt ℝ φ q)
+    (hX : ∀ q ∈ D, DifferentiableAt ℝ X (φ q)) :
+    chartArea X (φ '' D) = chartArea (X ∘ φ) D :=
+  chartIntegral_change X φ D _ hD hinj hφ hX
+
 end
 end Tokuron.CUR
 
@@ -2030,4 +2148,19 @@ namespace Tokuron.CUR
 #print axioms frameCompatibility_of_derivatives
 #print axioms p15_3_local_system_unique
 #print axioms p13_9_parallel_inner_constant
+#print axioms chartMetric
+#print axioms chartDensity
+#print axioms chartIntegral
+#print axioms chartArea
+#print axioms coordinateBasis_single
+#print axioms vector2_decomposition
+#print axioms coordinateMatrix
+#print axioms coordinateMatrix_entry
+#print axioms coordinateMatrix_det
+#print axioms chartMetric_det_nonnegative
+#print axioms chartMetric_change
+#print axioms sqrt_gram_change
+#print axioms chartDensity_change
+#print axioms chartIntegral_change
+#print axioms chartArea_change
 end Tokuron.CUR
