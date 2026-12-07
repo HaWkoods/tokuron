@@ -5,11 +5,11 @@
   "ledger_blob": "b99fdfa03d5fa1622778bce0e6a91ff914056049",
   "pdf_blob": "6094d4758c764f432dc96075d20eebe3ba3db0c6",
   "lean_path": "verification/ANA1.lean",
-  "lean_blob": "fbd0328f1d8474be08018ad9342795a85604352f",
-  "lean_commit": "51fe87c3c32d8081025116ab70a6222383605bc6",
+  "lean_blob": "65ff9e9bf963b3100168cc42588984838e07dcd9",
+  "lean_commit": "7927ce35c545731c5f2e2a2e6f2b13a1d7915098",
   "counts": {
-    "full_candidate": 81,
-    "partial_candidate": 8
+    "full_candidate": 82,
+    "partial_candidate": 7
   },
   "targets": [
     {
@@ -1030,9 +1030,17 @@
     {
       "id": "ANA1-T-15.3",
       "title": "滑らかな周期関数の一様収束",
-      "status": "partial_candidate",
+      "status": "full_candidate",
       "declarations": [
-        "t15_3_summable"
+        "t15_3_summable",
+        "periodic_derivative_D",
+        "expMode_derivative_D",
+        "fourier_coeff_continuous_integral_D",
+        "fourier_derivative_coeff_D",
+        "fourier_coeff_bound_continuous_D",
+        "fourier_C2_decay_D",
+        "fourier_C2_abs_summable_D",
+        "t15_3_C2_exact_D"
       ],
       "execution": "not_run"
     },
@@ -1055,7 +1063,7 @@
       "execution": "not_run"
     }
   ],
-  "theorem_audits": 365,
+  "theorem_audits": 373,
   "notes": [
     "full_candidate は全主張に対応する候補であり、型検査・意味照合未完。exact? は実行前の探索戦術。",
     "partial_candidate の補助結果は対象の完成に数えない。Riemann・Bochner積分の同一性は未証明。",
@@ -1085,9 +1093,10 @@
     "床関数で周期内に始点を移し、区間制限・平行移動・結合から任意の一周期のDarboux可積分性を導く候補を追加。12.2を全主張候補へ。反転した周期関数と核の積もDarboux可積分であることを示し、13.2/14.2の元の畳み込み定義と核の原点値・正規化に接続。正弦分母非零と整数周期点の対応、Fejérの重み表示は残す。型検査未実施。",
     "正弦の零点を整数周期点に対応させ、原稿の非整数周期点条件をそのまま用いたDirichlet/Fejér正弦比の候補を追加。Fejérの重み表示は固定された対称区間での有限和交換と、|k|≤j≤N の個数 N+1−|k| の計算から証明。既存の畳み込み、原点値、正規化、非負性、局所化評価と合わせ13.2/14.2を全主張候補に更新。型検査未実施。",
     "実Fourier係数a_k,b_kをDarboux積分で定義。Euler公式から複素係数との対応、元の実Riemann可積分性のみを仮定する共役対称性、正負のモードの対による実三角関数部分和の式を追加。12.5を全主張候補に更新。型検査未実施。",
-    "有限個の例外点を除いて連続な有界関数のDarboux可積分性を、区間端の短い部分の上下和差評価と例外集合に関する有限帰納法から導く別証明を追加。片側極限の存在は仮定しない。実部・虚部の可積分性から既存のParsevalと平均二乗収束候補へ接続し15.2を全主張候補に更新。実行前。"
+    "有限個の例外点を除いて連続な有界関数のDarboux可積分性を、区間端の短い部分の上下和差評価と例外集合に関する有限帰納法から導く別証明を追加。片側極限の存在は仮定しない。実部・虚部の可積分性から既存のParsevalと平均二乗収束候補へ接続し15.2を全主張候補に更新。実行前。",
+    "C²級周期関数について、導関数の周期性、指数関数の微分、部分積分によるFourier係数の微分関係、コンパクト区間上の二階導関数の有界性と1/k²評価、絶対可和性、円周上のMathlib定理とRiemann係数の橋渡し、M判定法による対称部分和の一様収束を記述。15.3を全主張候補に更新。型検査前。"
   ],
-  "declaration_audits": 433,
+  "declaration_audits": 441,
   "auxiliary_developments": [
     {
       "name": "Darboux_to_interval_integral",
