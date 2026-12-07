@@ -67,8 +67,8 @@
     }
   ],
   "target_count": 105,
-  "partial_candidate_count": 91,
-  "unformalized_count": 14,
+  "partial_candidate_count": 93,
+  "unformalized_count": 12,
   "complete_verified_count": 0,
   "execution": "Diagnostic 007: all 219 axiom audits clean; exit code 1 due to unknown simp identifier. Repaired; new graph candidates pending diagnostic.",
   "audit_declarations": [
@@ -299,7 +299,18 @@
     "rank_two_coordinate_minor",
     "immersion_coordinate_graph",
     "graph_is_regular",
-    "p6_7_local_regular_image"
+    "p6_7_local_regular_image",
+    "basis3",
+    "vector3_decomposition",
+    "levelCoordinates",
+    "levelLinear",
+    "levelCoordinates_smooth",
+    "levelCoordinates_derivative",
+    "nonzero_level_minor",
+    "liftLevel",
+    "liftLevel_smooth",
+    "graph_chart_of_relativelyOpen",
+    "c6_3_regular_level"
   ],
   "targets": [
     {
@@ -930,8 +941,14 @@
       "id": "CUR-C-6.3",
       "title": "正則等位面",
       "lecture": 6,
-      "status": "not_formalized",
-      "declarations": [],
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "levelCoordinates",
+        "levelLinear",
+        "nonzero_level_minor",
+        "graph_chart_of_relativelyOpen",
+        "c6_3_regular_level"
+      ],
       "statement_tex": "開集合 $V\\subset\\mathbb R^3$ 上の滑らかな $f:V\\to\\mathbb R$ に対し $\\nabla f\\ne0$ が $f^{-1}(c)$ 上で成り立つならば，空でない等位面は正則曲面である．",
       "source": {
         "path": "lectures/CUR/06.tex",
@@ -980,8 +997,11 @@
       "id": "CUR-P-6.9",
       "title": "局所定義関数による特徴付け",
       "lecture": 6,
-      "status": "not_formalized",
-      "declarations": [],
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "c6_3_regular_level",
+        "graph_chart_of_relativelyOpen"
+      ],
       "statement_tex": "部分集合 $S\\subset\\mathbb R^3$ が正則曲面であるための必要十分条件は，各 $p\\in S$ に対し周囲空間の開近傍 $V$ と滑らかな実数値関数 $f:V\\to\\mathbb R$ が存在し，\n\\[\n S\\cap V=f^{-1}(0),\\qquad df(q)\\ne0\n \\quad(q\\in S\\cap V)\n\\]\nとなることである．",
       "source": {
         "path": "lectures/CUR/06.tex",
@@ -2061,7 +2081,8 @@
     "Actual mixed Fréchet-derivative compatibility and autonomous local ODE uniqueness candidates are included. Need smooth-chart construction of moving-frame equations, global time-dependent linear ODE existence, and derivation of chart geodesic fields.",
     "One-patch weighted area and area change-of-variable candidates use actual Mathlib Jacobian theorem with chart Gram determinant; Riemann/Jordan equivalence and finite patch gluing remain unproved.",
     "Added smooth local inverse extension from injective immersion differential, chart transition smoothness, and tangent velocity/range equivalence with dimension. General linear projection rather than explicit two-coordinate minor is used; equivalence to coordinate graph, regular level surfaces, and complete tangent projection/Gauss diffeomorphism still need proof. New code pending diagnostic.",
-    "Added explicit coordinate-minor selection, graph representation, regularity of smooth graphs and local immersion image regularity candidates. Need relative-open graph equivalence for preexisting regular surface, exact chart on W, and level-set construction; execution pending."
+    "Added explicit coordinate-minor selection, graph representation, regularity of smooth graphs and local immersion image regularity candidates. Need relative-open graph equivalence for preexisting regular surface, exact chart on W, and level-set construction; execution pending.",
+    "Regular level theorem candidate constructs actual surface charts by inverse theorem in 3D, using the chosen coordinate minor and the level plane. The local defining-function equivalence still needs reverse direction and locality assembly; new code awaiting execution."
   ],
   "diagnostic_runs": [
     {
