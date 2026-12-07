@@ -6384,6 +6384,194 @@ theorem p8_8_center_exact_D (a : ℕ → ℂ) (w h : ℂ)
   have hs := p8_8_change_center_sum a w h hw hh
   simpa only [shiftPower_eval_D a w h _ hw] using hs
 
+
+
+-- Sesquilinearity of the actual Darboux integral pairing.
+theorem integralInner_add_D (f g h : ℝ → ℂ)
+    (hf : CDIntegrable (-Real.pi) Real.pi f)
+    (hg : CDIntegrable (-Real.pi) Real.pi g)
+    (hh : CDIntegrable (-Real.pi) Real.pi h) :
+    IntegralInnerD (fun x => f x+g x) h=IntegralInnerD f h+IntegralInnerD g h := by
+  have hc := cdintegrable_conj _ _ fourier_interval_nonempty.le h hh
+  have h₁ := cdintegrable_mul _ _ fourier_interval_nonempty.le _ _ hf hc
+  have h₂ := cdintegrable_mul _ _ fourier_interval_nonempty.le _ _ hg hc
+  unfold IntegralInnerD
+  simp_rw [add_mul]
+  rw [cdintegral_add _ _ fourier_interval_nonempty.le _ _ h₁ h₂,mul_add]
+
+theorem integralInner_smul_D (f g : ℝ → ℂ) (z : ℂ)
+    (hf : CDIntegrable (-Real.pi) Real.pi f)
+    (hg : CDIntegrable (-Real.pi) Real.pi g) :
+    IntegralInnerD (fun x => z*f x) g=z*IntegralInnerD f g := by
+  have hp := cdintegrable_mul _ _ fourier_interval_nonempty.le _ _ hf
+    (cdintegrable_conj _ _ fourier_interval_nonempty.le g hg)
+  unfold IntegralInnerD
+  simp_rw [mul_assoc]
+  rw [cdintegral_const_mul _ _ fourier_interval_nonempty.le z _ hp]
+  ring
+
+theorem integralInner_symm_D (f g : ℝ → ℂ)
+    (hf : CDIntegrable (-Real.pi) Real.pi f)
+    (hg : CDIntegrable (-Real.pi) Real.pi g) :
+    IntegralInnerD g f=star (IntegralInnerD f g) := by
+  have hp := cdintegrable_mul _ _ fourier_interval_nonempty.le _ _ hf
+    (cdintegrable_conj _ _ fourier_interval_nonempty.le g hg)
+  have he : (fun x => star (f x*star (g x)))=fun x => g x*star (f x) := by
+    funext x
+    simp [map_mul,mul_comm]
+  unfold IntegralInnerD
+  rw [map_mul,← cdintegral_conj _ _ fourier_interval_nonempty.le _ hp,he]
+  congr 1
+  simp [Complex.star_def]
+
+theorem meanSquare_triangle_D (f g : ℝ → ℂ)
+    (hf : CDIntegrable (-Real.pi) Real.pi f)
+    (hg : CDIntegrable (-Real.pi) Real.pi g) :
+    MeanSquareNormD (fun x => f x+g x)≤MeanSquareNormD f+MeanSquareNormD g := by
+  rw [← c15_6_norm_D _ (cdintegrable_add _ _ fourier_interval_nonempty.le f g hf hg),
+    c15_6_add_D f g hf hg,← c15_6_norm_D f hf,← c15_6_norm_D g hg]
+  exact norm_add_le _ _
+
+theorem meanSquare_smul_D (f : ℝ → ℂ) (z : ℂ)
+    (hf : CDIntegrable (-Real.pi) Real.pi f) :
+    MeanSquareNormD (fun x => z*f x)=‖z‖*MeanSquareNormD f := by
+  rw [← c15_6_norm_D _ (cdintegrable_mul _ _ fourier_interval_nonempty.le _ _
+    (cdintegrable_const _ _ fourier_interval_nonempty.le z) hf),
+    c15_6_smul_D f hf z,norm_smul,c15_6_norm_D f hf]
+
+theorem meanSquare_positive_definite_D (f : ℝ → ℂ) (hc : Continuous f)
+    (hp : Function.Periodic f (2*Real.pi)) :
+    MeanSquareNormD f=0 ↔ f=0 := by
+  have hf := cdintegrable_continuousOn _ _ fourier_interval_nonempty.le f hc.continuousOn
+  constructor
+  · intro h
+    have hz : FourierSequenceD f hf=0 := by
+      apply norm_eq_zero.mp
+      rw [c15_6_norm_D f hf,h]
+    have hk (k : ℤ) : FourierCoeffD f k=0 := by
+      have he := congrArg (fun v : lp (fun _ : ℤ => ℂ) (2 : ℝ≥0∞) => v k) hz
+      simpa [FourierSequenceD] using he
+    apply c14_4_fourier_unique_D f (fun _ => 0) hc continuous_const hp (fun _ => rfl)
+    intro k
+    rw [hk]
+    simp [FourierCoeffD,cdintegral_zero _ _ fourier_interval_nonempty.le]
+  · intro h
+    subst f
+    simp [MeanSquareNormD,IntegralInnerD,cdintegral_zero _ _ fourier_interval_nonempty.le]
+
+-- The supremum on the actual continuous periodic function, represented
+-- by the equivalent continuous map on the circle.
+section MeanSquareContinuous
+local instance : Fact (0 < 2*Real.pi) := ⟨by positivity⟩
+
+def PeriodicSupNormD (f : ℝ → ℂ) (hc : Continuous f)
+    (hp : Function.Periodic f (2*Real.pi)) : ℝ :=
+  ‖periodicLift f hc hp‖
+
+theorem periodicSupNorm_bound_D (f : ℝ → ℂ) (hc : Continuous f)
+    (hp : Function.Periodic f (2*Real.pi)) (x : ℝ) :
+    ‖f x‖≤PeriodicSupNormD f hc hp := by
+  have h := ContinuousMap.norm_coe_le_norm (periodicLift f hc hp)
+    (x : AddCircle (2*Real.pi))
+  simpa only [periodicLift_apply,PeriodicSupNormD] using h
+
+theorem periodicSupNorm_le_D (f : ℝ → ℂ) (hc : Continuous f)
+    (hp : Function.Periodic f (2*Real.pi)) (M : ℝ) (hM : 0≤M)
+    (hb : ∀ x : ℝ, ‖f x‖≤M) :
+    PeriodicSupNormD f hc hp≤M := by
+  unfold PeriodicSupNormD
+  rw [ContinuousMap.norm_le _ hM]
+  intro t
+  induction t using QuotientAddGroup.induction_on with
+  | H x => simpa only [periodicLift_apply] using hb x
+
+theorem meanSquare_sup_bound_D (f : ℝ → ℂ) (hc : Continuous f)
+    (hp : Function.Periodic f (2*Real.pi)) :
+    MeanSquareNormD f≤PeriodicSupNormD f hc hp := by
+  let M := PeriodicSupNormD f hc hp
+  have hM : 0≤M := norm_nonneg _
+  have hf := cdintegrable_continuousOn _ _ fourier_interval_nonempty.le f hc.continuousOn
+  have hsq := dintegrable_norm_sq _ _ fourier_interval_nonempty.le f hf
+  have hi : (∫ x in -Real.pi..Real.pi, ‖f x‖^2)≤
+      ∫ _x in -Real.pi..Real.pi, M^2 := by
+    apply intervalIntegral.integral_mono_on fourier_interval_nonempty.le
+      (hc.norm.pow 2).continuousOn.intervalIntegrable intervalIntegrable_const
+    intro x hx
+    exact pow_le_pow_left₀ (norm_nonneg _) (periodicSupNorm_bound_D f hc hp x) 2
+  rw [intervalIntegral.integral_const,show Real.pi- -Real.pi=2*Real.pi by ring,
+    smul_eq_mul] at hi
+  have he : MeanSquareEnergyD f≤M^2 := by
+    unfold MeanSquareEnergyD
+    rw [(darboux_interval_bridge _ _ fourier_interval_nonempty.le _ hsq).2]
+    calc
+      _ ≤ (2*Real.pi)⁻¹*((2*Real.pi)*M^2) :=
+        mul_le_mul_of_nonneg_left hi (by positivity)
+      _ = _ := by field_simp [Real.pi_ne_zero]
+  rw [← meansquare_norm_sq_D f hf] at he
+  exact le_of_sq_le_sq he hM
+
+theorem dirichlet_meanSquare_D (N : ℕ) :
+    MeanSquareNormD (DirichletKernel N)^2=2*(N : ℝ)+1 := by
+  let S := Finset.Icc (-(N : ℤ)) (N : ℤ)
+  have hD : DirichletKernel N=FourierPolyD S (fun _ => 1) := by
+    funext x
+    simp [DirichletKernel,FourierPolyD,S]
+  have hi := cdintegrable_continuousOn _ _ fourier_interval_nonempty.le _
+    (dirichlet_kernel_continuous N).continuousOn
+  rw [meansquare_norm_sq_D _ hi]
+  have h := parseval_D_integral (DirichletKernel N) hi
+  change (∑' k : ℤ, ‖FourierCoeffD (DirichletKernel N) k‖^2)=
+    MeanSquareEnergyD (DirichletKernel N) at h
+  rw [← h]
+  simp_rw [hD,fourier_coeff_poly_D]
+  rw [tsum_eq_sum (s := S) (by intro k hk; simp [hk])]
+  have hc : S.card=2*N+1 := by
+    simp [S,Int.card_Icc]
+    omega
+  calc
+    (∑ k ∈ S, ‖(if k∈S then (1 : ℂ) else 0)‖^2) = (S.card : ℝ) := by
+      calc
+        _ = ∑ _k ∈ S, (1 : ℝ) := Finset.sum_congr rfl (by intro k hk; simp [hk])
+        _ = _ := by simp
+    _ = _ := by rw [hc]; push_cast; ring
+
+-- Dirichlet kernels are a different counterexample from the triangular
+-- spikes of the lecture. Their sup norm grows like N, while the mean
+-- square norm grows like sqrt(N).
+theorem p12_7_no_reverse_D (C : ℝ) :
+    ∃ f : ℝ → ℂ, ∃ hc : Continuous f, ∃ hp : Function.Periodic f (2*Real.pi),
+      C*MeanSquareNormD f<PeriodicSupNormD f hc hp := by
+  obtain ⟨N,hN⟩ := exists_nat_gt (C^2+1)
+  let f := DirichletKernel N
+  let hc := dirichlet_kernel_continuous N
+  let hp := dirichlet_periodic N
+  refine ⟨f,hc,hp,?_⟩
+  have hs : MeanSquareNormD f^2=2*(N : ℝ)+1 := dirichlet_meanSquare_D N
+  have hn : 0≤MeanSquareNormD f := Real.sqrt_nonneg _
+  have hpos : 0<MeanSquareNormD f := by
+    by_contra! h
+    have hz : MeanSquareNormD f=0 := le_antisymm h hn
+    rw [hz] at hs
+    positivity at hs
+  have hsup := periodicSupNorm_bound_D f hc hp 0
+  have hzero : ‖f 0‖=2*(N : ℝ)+1 := by
+    dsimp [f]
+    rw [dirichlet_value_zero_D]
+    norm_cast
+    simp
+  rw [hzero] at hsup
+  have hc' : C<MeanSquareNormD f := by
+    by_contra! h
+    have hC : 0≤C := hn.trans h
+    have hh := mul_le_mul h h hn hC
+    nlinarith
+  calc
+    C*MeanSquareNormD f < MeanSquareNormD f*MeanSquareNormD f :=
+      mul_lt_mul_of_pos_right hc' hpos
+    _ = 2*(N : ℝ)+1 := by rw [← pow_two,hs]
+    _ ≤ _ := hsup
+end MeanSquareContinuous
+
 -- Axiom audit of every declaration in this development file.
 #print axioms d1_1
 #print axioms p1_2
@@ -6866,5 +7054,17 @@ theorem p8_8_center_exact_D (a : ℕ → ℂ) (w h : ℂ)
 #print axioms shiftPower_term_D
 #print axioms shiftPower_eval_D
 #print axioms p8_8_center_exact_D
+#print axioms integralInner_add_D
+#print axioms integralInner_smul_D
+#print axioms integralInner_symm_D
+#print axioms meanSquare_triangle_D
+#print axioms meanSquare_smul_D
+#print axioms meanSquare_positive_definite_D
+#print axioms PeriodicSupNormD
+#print axioms periodicSupNorm_bound_D
+#print axioms periodicSupNorm_le_D
+#print axioms meanSquare_sup_bound_D
+#print axioms dirichlet_meanSquare_D
+#print axioms p12_7_no_reverse_D
 end
 end Tokuron.ANA1
