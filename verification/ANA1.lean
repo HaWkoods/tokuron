@@ -4797,6 +4797,160 @@ theorem pointFourier_quotient_bound (f : ℝ → ℂ) (x : ℝ) (p m : ℂ)
         convert hh using 1 <;> ring
       _ ≤ _ := mul_le_mul_of_nonneg_right (le_max_right _ _) hs.le
 
+
+
+theorem pointFourier_quotient_integrable (f : ℝ → ℂ) (x : ℝ) (p m : ℂ)
+    (hf : CDIntegrable (-Real.pi) Real.pi f)
+    (hp : Function.Periodic f (2*Real.pi))
+    (M C δ : ℝ) (hM : 0≤M) (hC : 0<C) (hδ : 0<δ)
+    (hb : ∀ y, ‖f y‖≤M)
+    (hl : ∀ t, 0<t → t<δ → ‖f (x+t)-p‖+‖f (x-t)-m‖≤C*t) :
+    IntervalIntegrable (PointFourierQuotient f x p m) volume 0 Real.pi := by
+  have hplus : IntervalIntegrable (fun t => f (x+t)) volume 0 Real.pi := by
+    simpa only [sub_self,add_sub_cancel_left] using
+      (periodic_interval_integrable_D f hf hp x (x+Real.pi)).comp_add_left x
+  have hminus : IntervalIntegrable (fun t => f (x-t)) volume 0 Real.pi := by
+    simpa only [sub_self,sub_sub_cancel] using
+      (periodic_interval_integrable_D f hf hp x (x-Real.pi)).comp_sub_left x
+  have hnum := (hplus.sub (intervalIntegrable_const (c := p))).add
+    (hminus.sub (intervalIntegrable_const (c := m)))
+  let μ : Measure ℝ := volume.restrict (Ioc 0 Real.pi)
+  letI : IsFiniteMeasure μ := dvolume_finite 0 Real.pi
+  have hm : AEStronglyMeasurable (PointFourierQuotient f x p m) μ := by
+    unfold PointFourierQuotient
+    apply hnum.aestronglyMeasurable.div
+    exact (show Measurable (fun t : ℝ => (Real.sin (t/2) : ℂ)) by fun_prop).aestronglyMeasurable
+  let B := max (C*Real.pi) ((2*M+‖p‖+‖m‖)*Real.pi/δ)
+  have hi : Integrable (PointFourierQuotient f x p m) μ := by
+    apply (integrable_const B).mono' hm
+    filter_upwards [ae_restrict_mem (μ := volume) measurableSet_Ioc] with t ht
+    exact pointFourier_quotient_bound f x p m M C δ hM hC hδ hb hl t ht
+  exact (intervalIntegrable_iff_integrableOn_Ioc_of_le Real.pi_pos.le).2 hi
+
+-- Exact oscillatory remainder for the original Riemann Fourier partial
+-- sums. The isolated endpoint t=0 need not satisfy the quotient formula.
+theorem pointFourier_remainder_D (f : ℝ → ℂ) (x : ℝ) (p m : ℂ)
+    (hf : CDIntegrable (-Real.pi) Real.pi f)
+    (hp : Function.Periodic f (2*Real.pi)) (N : ℕ) :
+    FourierSumD f N x-(p+m)/2 =
+      (1/(2*(Real.pi : ℂ)))*
+        (∫ t in 0..Real.pi,
+          PointFourierQuotient f x p m t*(Real.sin (((N : ℝ)+1/2)*t) : ℂ)) := by
+  let A := (p+m)/2
+  let K := DirichletKernel N
+  let h (t : ℝ) := (f (x-t)-A)*K t
+  have hK : Continuous K := dirichlet_kernel_continuous N
+  have hm : ∀ a b : ℝ, IntervalIntegrable (fun t => f (x-t)) volume a b := by
+    intro a b
+    have hi := (periodic_interval_integrable_D f hf hp (x-a) (x-b)).comp_sub_left x
+    simpa only [sub_sub_cancel] using hi
+  have hi (a b : ℝ) : IntervalIntegrable h volume a b :=
+    ((hm a b).sub (intervalIntegrable_const (c := A))).mul_continuousOn hK.continuousOn
+  have hneg : IntervalIntegrable (fun t => h (-t)) volume 0 Real.pi := by
+    have hh := (hi 0 (-Real.pi)).comp_sub_left 0
+    simpa only [zero_sub,neg_zero,neg_neg] using hh
+  have hp' : IntervalIntegrable (fun t => f (x-t)*K t) volume (-Real.pi) Real.pi :=
+    (hm _ _).mul_continuousOn hK.continuousOn
+  have hA : IntervalIntegrable (fun t => A*K t) volume (-Real.pi) Real.pi :=
+    (continuous_const.mul hK).continuousOn.intervalIntegrable
+  have hnorm : (1/(2*(Real.pi : ℂ)))*(∫ t in -Real.pi..Real.pi, K t)=1 :=
+    dirichlet_integral_normalized N
+  have hfirst : FourierSumD f N x-A =
+      (1/(2*(Real.pi : ℂ)))*(∫ t in -Real.pi..Real.pi, h t) := by
+    rw [fourier_sum_reflected_integral f hf hp N x]
+    have he : h = fun t => f (x-t)*K t-A*K t := by
+      funext t
+      dsimp [h]
+      ring
+    rw [he,intervalIntegral.integral_sub hp' hA,intervalIntegral.integral_const_mul]
+    calc
+      _ = (1/(2*(Real.pi : ℂ)))*(∫ t in -Real.pi..Real.pi, f (x-t)*K t) -
+          A*((1/(2*(Real.pi : ℂ)))*(∫ t in -Real.pi..Real.pi, K t)) := by rw [hnorm,mul_one]
+      _ = _ := by ring
+  have hsplit : (∫ t in -Real.pi..Real.pi, h t) =
+      ∫ t in 0..Real.pi, (h (-t)+h t) := by
+    rw [intervalIntegral.integral_add hneg (hi _ _),intervalIntegral.integral_comp_neg]
+    simp only [neg_zero]
+    exact (intervalIntegral.integral_add_adjacent_intervals (hi _ _) (hi _ _)).symm
+  have hpoint : Set.EqOn (fun t => h (-t)+h t)
+      (fun t => PointFourierQuotient f x p m t*(Real.sin (((N : ℝ)+1/2)*t) : ℂ))
+      (Ioo 0 Real.pi) := by
+    intro t ht
+    have hs : Real.sin (t/2)≠0 :=
+      (Real.sin_pos_of_pos_of_lt_pi (by linarith [ht.1]) (by linarith [ht.2,Real.pi_pos])).ne'
+    dsimp [h,K,A,PointFourierQuotient]
+    rw [sub_neg_eq_add,dirichlet_even,dirichlet_sine_ratio N t hs]
+    ring
+  rw [hfirst,hsplit,intervalIntegral.integral_congr_Ioo_of_le Real.pi_pos.le hpoint]
+
+theorem t13_4_pointwise_D (f : ℝ → ℂ) (x : ℝ) (p m : ℂ)
+    (hf : CDIntegrable (-Real.pi) Real.pi f)
+    (hp : Function.Periodic f (2*Real.pi))
+    (hb : ∃ M : ℝ, 0≤M ∧ ∀ y, ‖f y‖≤M)
+    (hl : ∃ δ C : ℝ, 0<δ ∧ 0<C ∧
+      ∀ t, 0<t → t<δ → ‖f (x+t)-p‖+‖f (x-t)-m‖≤C*t) :
+    Tendsto (fun N : ℕ => FourierSumD f N x) atTop (𝓝 ((p+m)/2)) := by
+  obtain ⟨M,hM,hb⟩ := hb
+  obtain ⟨δ,C,hδ,hC,hl⟩ := hl
+  have hq := pointFourier_quotient_integrable f x p m hf hp M C δ hM hC hδ hb hl
+  have hfreq : Tendsto (fun N : ℕ => (N : ℝ)+1/2) atTop atTop :=
+    tendsto_atTop_add_const_right _ _ tendsto_natCast_atTop_atTop
+  have hosc := (sine_osc_interval_limit 0 Real.pi Real.pi_pos.le
+    (PointFourierQuotient f x p m) hq).comp hfreq
+  have ht : Tendsto (fun N : ℕ => FourierSumD f N x-(p+m)/2) atTop (𝓝 0) := by
+    have hh := (tendsto_const_nhds (x := (1/(2*(Real.pi : ℂ))))).mul hosc
+    rw [mul_zero] at hh
+    exact hh.congr (fun N => (pointFourier_remainder_D f x p m hf hp N).symm)
+  simpa using ht.add (tendsto_const_nhds (x := (p+m)/2))
+
+-- The one-sided limits are already consequences of the local linear
+-- estimate. In the printed theorem they are additionally stated explicitly.
+theorem c13_5_differentiable_D (f : ℝ → ℂ) (x : ℝ) (d : ℂ)
+    (hf : CDIntegrable (-Real.pi) Real.pi f)
+    (hp : Function.Periodic f (2*Real.pi))
+    (hb : ∃ M : ℝ, 0≤M ∧ ∀ y, ‖f y‖≤M)
+    (hd : HasDerivAt f d x) :
+    Tendsto (fun N : ℕ => FourierSumD f N x) atTop (𝓝 (f x)) := by
+  have hlocal := differentiable_local_linear_bound f x d hd
+  have ht := t13_4_pointwise_D f x (f x) (f x) hf hp hb hlocal
+  convert ht using 1 <;> ring
+
+theorem fourier_sum_sub_D (f g : ℝ → ℂ)
+    (hf : CDIntegrable (-Real.pi) Real.pi f)
+    (hg : CDIntegrable (-Real.pi) Real.pi g) (N : ℕ) (x : ℝ) :
+    FourierSumD (fun y => f y-g y) N x=FourierSumD f N x-FourierSumD g N x := by
+  unfold FourierSumD
+  rw [← Finset.sum_sub_distrib]
+  apply Finset.sum_congr rfl
+  intro k hk
+  rw [fourier_coeff_sub_D f g hf hg,sub_mul]
+
+theorem c13_7_localization_D (f g : ℝ → ℂ) (x : ℝ)
+    (hf : CDIntegrable (-Real.pi) Real.pi f)
+    (hg : CDIntegrable (-Real.pi) Real.pi g)
+    (hpf : Function.Periodic f (2*Real.pi))
+    (hpg : Function.Periodic g (2*Real.pi))
+    (hbf : ∃ M : ℝ, 0≤M ∧ ∀ y, ‖f y‖≤M)
+    (hbg : ∃ M : ℝ, 0≤M ∧ ∀ y, ‖g y‖≤M)
+    (h : ∃ δ : ℝ, 0<δ ∧ ∀ y, |y-x|<δ → f y=g y) :
+    Tendsto (fun N : ℕ => FourierSumD f N x-FourierSumD g N x) atTop (𝓝 0) := by
+  let u (y : ℝ) := f y-g y
+  have hu := cdintegrable_sub _ _ fourier_interval_nonempty.le f g hf hg
+  have hpu : Function.Periodic u (2*Real.pi) := fun y => by dsimp [u]; rw [hpf y,hpg y]
+  obtain ⟨M,hM,hbf⟩ := hbf
+  obtain ⟨L,hL,hbg⟩ := hbg
+  have hbu : ∃ B : ℝ, 0≤B ∧ ∀ y, ‖u y‖≤B :=
+    ⟨M+L,add_nonneg hM hL,fun y => (norm_sub_le _ _).trans (add_le_add (hbf y) (hbg y))⟩
+  obtain ⟨δ,hδ,he⟩ := h
+  have hlocal : ∃ δ C : ℝ, 0<δ ∧ 0<C ∧
+      ∀ t, 0<t → t<δ → ‖u (x+t)-0‖+‖u (x-t)-0‖≤C*t :=
+    ⟨δ,1,hδ,zero_lt_one,by
+      intro t ht htd
+      simpa only [u,sub_zero,one_mul] using localization_difference_bound f g x δ hδ he t ht htd⟩
+  have ht := t13_4_pointwise_D u x 0 0 hu hpu hbu hlocal
+  simp only [zero_add,zero_div] at ht
+  exact ht.congr (fun N => fourier_sum_sub_D f g hf hg N x)
+
 -- Axiom audit of every declaration in this development file.
 #print axioms d1_1
 #print axioms p1_2
@@ -5188,5 +5342,11 @@ theorem pointFourier_quotient_bound (f : ℝ → ℂ) (x : ℝ) (p m : ℂ)
 #print axioms sine_osc_interval_limit
 #print axioms PointFourierQuotient
 #print axioms pointFourier_quotient_bound
+#print axioms pointFourier_quotient_integrable
+#print axioms pointFourier_remainder_D
+#print axioms t13_4_pointwise_D
+#print axioms c13_5_differentiable_D
+#print axioms fourier_sum_sub_D
+#print axioms c13_7_localization_D
 end
 end Tokuron.ANA1
