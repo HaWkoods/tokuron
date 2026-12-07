@@ -5323,6 +5323,94 @@ theorem fejer_normalized_D (N : ℕ) :
     rw [zero_sub,fejer_even_D]
   rwa [he] at h
 
+
+
+theorem sin_half_ne_of_nonperiod (t : ℝ)
+    (ht : ∀ k : ℤ, t ≠ (k : ℝ)*(2*Real.pi)) :
+    Real.sin (t/2)≠0 := by
+  intro h
+  obtain ⟨k,hk⟩ := Real.sin_eq_zero_iff.mp h
+  apply ht k
+  linarith
+
+theorem dirichlet_ratio_nonperiod_D (N : ℕ) (t : ℝ)
+    (ht : ∀ k : ℤ, t ≠ (k : ℝ)*(2*Real.pi)) :
+    DirichletKernel N t =
+      (Real.sin (((N : ℝ)+1/2)*t) : ℂ)/(Real.sin (t/2) : ℂ) :=
+  dirichlet_sine_ratio N t (sin_half_ne_of_nonperiod t ht)
+
+theorem fejer_ratio_nonperiod_D (N : ℕ) (t : ℝ)
+    (ht : ∀ k : ℤ, t ≠ (k : ℝ)*(2*Real.pi)) :
+    FejerKernel N t =
+      ((Real.sin (((N+1 : ℕ) : ℝ)*t/2)^2 /
+        ((N+1 : ℝ)*Real.sin (t/2)^2) : ℝ) : ℂ) := by
+  rw [fejer_square_identity,fejer_sine_ratio N t (sin_half_ne_of_nonperiod t ht)]
+
+-- Counting the occurrences of a mode in the average of symmetric sums.
+-- A mode k occurs exactly for j in [|k|,N].
+theorem symmetric_mode_mem_iff (k : ℤ) (j : ℕ) :
+    k ∈ Finset.Icc (-(j : ℤ)) (j : ℤ) ↔ k.natAbs≤j := by
+  rw [Finset.mem_Icc]
+  omega
+
+theorem dirichlet_extend_sum (j N : ℕ) (hj : j≤N) (t : ℝ) :
+    DirichletKernel j t =
+      ∑ k ∈ Finset.Icc (-(N : ℤ)) (N : ℤ),
+        if k.natAbs≤j then ExpMode k t else 0 := by
+  classical
+  let S := Finset.Icc (-(j : ℤ)) (j : ℤ)
+  let U := Finset.Icc (-(N : ℤ)) (N : ℤ)
+  have hsub : S ⊆ U := by
+    intro k hk
+    exact (symmetric_mode_mem_iff k N).2 (((symmetric_mode_mem_iff k j).1 hk).trans hj)
+  calc
+    DirichletKernel j t = ∑ k ∈ S, ExpMode k t := rfl
+    _ = ∑ k ∈ S, (if k.natAbs≤j then ExpMode k t else 0) := by
+      apply Finset.sum_congr rfl
+      intro k hk
+      rw [if_pos ((symmetric_mode_mem_iff k j).1 hk)]
+    _ = _ := by
+      apply Finset.sum_subset hsub
+      intro k hk hks
+      rw [if_neg (fun h => hks ((symmetric_mode_mem_iff k j).2 h))]
+
+theorem mode_occurrence_sum (k : ℤ) (N : ℕ) (hk : k.natAbs≤N) (z : ℂ) :
+    (∑ j ∈ Finset.range (N+1), if k.natAbs≤j then z else 0) =
+      ((N+1-k.natAbs : ℕ) : ℂ)*z := by
+  classical
+  let T := (Finset.range (N+1)).filter (fun j => k.natAbs≤j)
+  have he : T=Finset.Ico k.natAbs (N+1) := by
+    ext j
+    simp only [T,Finset.mem_filter,Finset.mem_range,Finset.mem_Ico]
+    tauto
+  rw [← Finset.sum_filter]
+  change (∑ j ∈ T, z)=_
+  rw [he,Finset.sum_const,Nat.card_Ico,nsmul_eq_mul]
+
+theorem fejer_weighted_sum_D (N : ℕ) (t : ℝ) :
+    FejerKernel N t =
+      ∑ k ∈ Finset.Icc (-(N : ℤ)) (N : ℤ),
+        (1-((k.natAbs : ℕ) : ℂ)/(N+1 : ℂ))*ExpMode k t := by
+  classical
+  let U := Finset.Icc (-(N : ℤ)) (N : ℤ)
+  have he : (∑ j ∈ Finset.range (N+1),DirichletKernel j t) =
+      ∑ j ∈ Finset.range (N+1),∑ k ∈ U,
+        if k.natAbs≤j then ExpMode k t else 0 := by
+    apply Finset.sum_congr rfl
+    intro j hj
+    exact dirichlet_extend_sum j N (by have := Finset.mem_range.mp hj; omega) t
+  unfold FejerKernel
+  rw [he,Finset.sum_comm,Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro k hk
+  have hk' := (symmetric_mode_mem_iff k N).1 hk
+  rw [mode_occurrence_sum k N hk' (ExpMode k t),
+    Nat.cast_sub (show k.natAbs≤N+1 by omega),Nat.cast_add,Nat.cast_one]
+  have hN : (N+1 : ℂ)≠0 := by
+    exact_mod_cast (show N+1≠0 by omega)
+  field_simp [hN]
+  ring
+
 -- Axiom audit of every declaration in this development file.
 #print axioms d1_1
 #print axioms p1_2
@@ -5736,5 +5824,12 @@ theorem fejer_normalized_D (N : ℕ) :
 #print axioms fejer_average_convolution_D
 #print axioms fejer_even_D
 #print axioms fejer_normalized_D
+#print axioms sin_half_ne_of_nonperiod
+#print axioms dirichlet_ratio_nonperiod_D
+#print axioms fejer_ratio_nonperiod_D
+#print axioms symmetric_mode_mem_iff
+#print axioms dirichlet_extend_sum
+#print axioms mode_occurrence_sum
+#print axioms fejer_weighted_sum_D
 end
 end Tokuron.ANA1
