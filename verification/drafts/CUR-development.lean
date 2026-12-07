@@ -2890,6 +2890,146 @@ theorem short_chord_error {n : ℕ} (γ : ℝ → V n) (a b ε : ℝ)
   rw [hspeed] at hupper
   nlinarith only [hlow,hupper]
 
+
+/-! Uniform partitions and the lower length estimate. -/
+
+def uniformPartition (a b : ℝ) (hab : a < b) (m : ℕ) (hm : 0 < m) :
+    Partition a b where
+  m := m
+  t := fun i => a+(b-a)*(i.val:ℝ)/(m:ℝ)
+  mono := by
+    intro i j hij
+    have hij' : (i.val:ℝ) < j.val := by exact_mod_cast hij
+    have hba : 0 < b-a := sub_pos.mpr hab
+    have hm' : 0 < (m:ℝ) := by exact_mod_cast hm
+    exact add_lt_add_left (div_lt_div_of_pos_right (mul_lt_mul_of_pos_left hij' hba) hm') _
+  first := by simp
+  last := by
+    have hm' : (m:ℝ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hm)
+    simp only [Fin.val_last]
+    field_simp [hm']
+    <;> ring
+
+theorem partition_point_mem {a b : ℝ} (P : Partition a b) (i : Fin (P.m+1)) :
+    P.t i ∈ Icc a b := by
+  constructor
+  · rw [← P.first]
+    exact P.mono.monotone (Fin.zero_le i)
+  · rw [← P.last]
+    exact P.mono.monotone (Fin.le_last i)
+
+theorem uniformPartition_mesh (a b : ℝ) (hab : a < b) (m : ℕ) (hm : 0 < m)
+    (i : Fin m) :
+    let P := uniformPartition a b hab m hm
+    P.t i.succ-P.t i.castSucc=(b-a)/(m:ℝ) := by
+  dsimp [uniformPartition]
+  push_cast
+  ring
+
+theorem partition_speed_sum {n : ℕ} (γ : ℝ → V n) {a b : ℝ}
+    (P : Partition a b) (hd : Continuous (deriv γ)) :
+    (∑ i : Fin P.m, speedIntegral γ (P.t i.castSucc) (P.t i.succ)) =
+      speedIntegral γ a b := by
+  let F : ℝ → ℝ := fun t => speedIntegral γ a t
+  have he (i : Fin P.m) : speedIntegral γ (P.t i.castSucc) (P.t i.succ) =
+      F (P.t i.succ)-F (P.t i.castSucc) := by
+    have h := speedIntegral_add γ a (P.t i.castSucc) (P.t i.succ) hd
+    dsimp [F]
+    linarith
+  simp_rw [he]
+  rw [fin_telescope (fun i => F (P.t i)),P.first,P.last]
+  simp [F,speedIntegral]
+
+-- Lower bound on the supremum using actual fine uniform partitions, not
+-- an identification of length with an integral by definition.
+theorem speedIntegral_le_length {n : ℕ} (γ : ℝ → V n) (a b : ℝ)
+    (hab : a < b) (hγ : Differentiable ℝ γ) (hd : Continuous (deriv γ)) :
+    ENNReal.ofReal (speedIntegral γ a b) ≤ curveLength γ a b := by
+  let e := euclideanLift n
+  let g := e ∘ deriv γ
+  have hg : Continuous g := e.continuous.comp hd
+  have huc : UniformContinuousOn g (Icc a b) :=
+    isCompact_Icc.uniformContinuousOn_of_continuous hg.continuousOn
+  have hLtop : curveLength γ a b ≠ ∞ :=
+    ne_top_of_le_ne_top ENNReal.ofReal_ne_top (length_le_speedIntegral γ a b hγ hd)
+  have hSnonneg : 0 ≤ speedIntegral γ a b := by
+    unfold speedIntegral
+    exact intervalIntegral.integral_nonneg hab.le
+      (fun t ht => Real.sqrt_nonneg _)
+  have happrox (ε : ℝ) (hε : 0 < ε) :
+      speedIntegral γ a b ≤ (curveLength γ a b).toReal+2*ε*(b-a) := by
+    obtain ⟨δ,hδ,hclose⟩ := Metric.uniformContinuousOn_iff.mp huc ε hε
+    obtain ⟨k,hk⟩ := exists_nat_gt ((b-a)/δ)
+    let m := k+1
+    have hm : 0 < m := Nat.succ_pos k
+    have hm' : 0 < (m:ℝ) := by exact_mod_cast hm
+    have hmesh : (b-a)/(m:ℝ) < δ := by
+      apply (div_lt_iff₀ hm').2
+      have hh := (div_lt_iff₀ hδ).mp hk
+      dsimp [m]
+      push_cast
+      nlinarith
+    let P := uniformPartition a b hab m hm
+    have hlocal (i : Fin P.m) :
+        speedIntegral γ (P.t i.castSucc) (P.t i.succ) ≤
+        enorm (γ (P.t i.succ)-γ (P.t i.castSucc))+
+        2*ε*(P.t i.succ-P.t i.castSucc) := by
+      let u := P.t i.castSucc
+      let v := P.t i.succ
+      have huv : u ≤ v := le_of_lt (P.mono (Fin.castSucc_lt_succ i))
+      apply short_chord_error γ u v ε huv hγ hd
+      intro t ht
+      have hu : u ∈ Icc a b := partition_point_mem P i.castSucc
+      have hv : v ∈ Icc a b := partition_point_mem P i.succ
+      have ht' : t ∈ Icc a b := ⟨hu.1.trans ht.1,ht.2.trans hv.2⟩
+      have hdist : dist t u < δ := by
+        rw [Real.dist_eq,abs_of_nonneg (sub_nonneg.mpr ht.1)]
+        have hstep : v-u=(b-a)/(m:ℝ) :=
+          uniformPartition_mesh a b hab m hm i
+        linarith [ht.2]
+      have hh := hclose t ht' u hu hdist
+      have heq : dist (g t) (g u)=enorm (deriv γ t-deriv γ u) := by
+        rw [dist_eq_norm,show g t-g u=e (deriv γ t-deriv γ u) by simp [g,map_sub],
+          euclideanLift_norm]
+      rw [← heq]
+      exact hh.le
+    have hsum := Finset.sum_le_sum (fun i (_ : i ∈ (Finset.univ : Finset (Fin P.m))) => hlocal i)
+    rw [partition_speed_sum γ P hd,Finset.sum_add_distrib,← Finset.mul_sum,
+      fin_telescope P.t,P.first,P.last] at hsum
+    have hp : 0 ≤ polygonLength γ P := by
+      unfold polygonLength
+      exact Finset.sum_nonneg (fun i _ => Real.sqrt_nonneg _)
+    have hpL : ENNReal.ofReal (polygonLength γ P) ≤ curveLength γ a b :=
+      le_sSup (Set.mem_range_self P)
+    have hreal := ENNReal.toReal_mono hLtop hpL
+    rw [ENNReal.toReal_ofReal hp] at hreal
+    change speedIntegral γ a b ≤ polygonLength γ P+2*ε*(b-a) at hsum
+    linarith
+  have hreal : speedIntegral γ a b ≤ (curveLength γ a b).toReal := by
+    by_contra! h
+    let ε := (speedIntegral γ a b-(curveLength γ a b).toReal)/(4*(b-a))
+    have hε : 0 < ε := div_pos (sub_pos.mpr h) (by positivity)
+    have hh := happrox ε hε
+    have he : 2*ε*(b-a)=(speedIntegral γ a b-(curveLength γ a b).toReal)/2 := by
+      dsimp [ε]
+      have hba : b-a ≠ 0 := sub_ne_zero.mpr hab.ne'
+      field_simp [hba]
+      <;> ring
+    rw [he] at hh
+    linarith
+  calc
+    ENNReal.ofReal (speedIntegral γ a b) ≤ ENNReal.ofReal ((curveLength γ a b).toReal) :=
+      ENNReal.ofReal_le_ofReal hreal
+    _ = _ := ENNReal.ofReal_toReal hLtop
+
+-- CUR-T-2.2: actual polygonal length formula for globally C¹ curves.
+-- The manuscript's interval-local smooth extension still needs a wrapper.
+theorem t2_2_global_C1_length {n : ℕ} (γ : ℝ → V n) (a b : ℝ)
+    (hab : a < b) (hγ : Differentiable ℝ γ) (hd : Continuous (deriv γ)) :
+    curveLength γ a b = ENNReal.ofReal (speedIntegral γ a b) :=
+  le_antisymm (length_le_speedIntegral γ a b hγ hd)
+    (speedIntegral_le_length γ a b hab hγ hd)
+
 end
 end Tokuron.CUR
 
@@ -3147,4 +3287,10 @@ namespace Tokuron.CUR
 #print axioms fin_telescope
 #print axioms length_le_speedIntegral
 #print axioms short_chord_error
+#print axioms uniformPartition
+#print axioms partition_point_mem
+#print axioms uniformPartition_mesh
+#print axioms partition_speed_sum
+#print axioms speedIntegral_le_length
+#print axioms t2_2_global_C1_length
 end Tokuron.CUR

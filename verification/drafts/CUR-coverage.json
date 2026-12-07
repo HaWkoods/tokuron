@@ -324,7 +324,13 @@
     "chord_le_speedIntegral",
     "fin_telescope",
     "length_le_speedIntegral",
-    "short_chord_error"
+    "short_chord_error",
+    "uniformPartition",
+    "partition_point_mem",
+    "uniformPartition_mesh",
+    "partition_speed_sum",
+    "speedIntegral_le_length",
+    "t2_2_global_C1_length"
   ],
   "targets": [
     {
@@ -492,7 +498,12 @@
         "chord_le_speedIntegral",
         "fin_telescope",
         "length_le_speedIntegral",
-        "short_chord_error"
+        "short_chord_error",
+        "uniformPartition",
+        "uniformPartition_mesh",
+        "partition_speed_sum",
+        "speedIntegral_le_length",
+        "t2_2_global_C1_length"
       ],
       "statement_tex": "$\\gamma$ が $C^1$ 級ならば $L(\\gamma)=\\int_a^b|\\gamma'(t)|\\,dt$ である．",
       "source": {
@@ -2110,7 +2121,8 @@
     "Added explicit coordinate-minor selection, graph representation, regularity of smooth graphs and local immersion image regularity candidates. Need relative-open graph equivalence for preexisting regular surface, exact chart on W, and level-set construction; execution pending.",
     "Regular level theorem candidate constructs actual surface charts by inverse theorem in 3D, using the chosen coordinate minor and the level plane. The local defining-function equivalence still needs reverse direction and locality assembly; new code awaiting execution.",
     "Normal sign theorem on a connected coordinate domain and affine-plane containment on a flat connected chart; need global chart gluing for flat surfaces, and ambient-to-tangent derivative correspondence for shape operator.",
-    "Euclidean L² norm equivalence, chord bound, polygonal upper bound and local chord approximation error candidates added. Uniform-partition lower bound and interval-local extension remain unproved; no claim of length formula completion."
+    "Euclidean L² norm equivalence, chord bound, polygonal upper bound and local chord approximation error candidates added. Uniform-partition lower bound and interval-local extension remain unproved; no claim of length formula completion.",
+    "Added uniform-partition lower estimate and both-direction length formula for globally C¹ curves. These proofs are not yet compiled; the interval-local formulation still needs completion."
   ],
   "diagnostic_runs": [
     {
