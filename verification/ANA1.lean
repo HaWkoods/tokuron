@@ -1333,6 +1333,202 @@ theorem t5_1_darboux (a b : ℝ) (hab : a ≤ b) (f : ℕ → ℝ → ℝ) (g : 
     (ht true).congr (fun n => (hf n).2.symm)
   exact ⟨⟨hg, tendsto_nhds_unique (ht false) ht'⟩, ht false⟩
 
+
+-- ANA1-P-6.4 [full_candidate / supplement]
+section AbelSummation
+variable {X : Type*} [NormedAddCommGroup X]
+
+theorem partial_sums_shift (a : ℕ → X) (m k : ℕ) :
+    PartialSums a (m+k) = PartialSums a m + PartialSums (fun j => a (m+j)) k := by
+  induction k with
+  | zero => simp [PartialSums]
+  | succ k ih =>
+    rw [Nat.add_succ, show PartialSums a (m+k+1) = PartialSums a (m+k) + a (m+k) by
+      exact Finset.sum_range_succ _ _]
+    rw [show PartialSums (fun j => a (m+j)) (k+1) =
+      PartialSums (fun j => a (m+j)) k + a (m+k) by
+      exact Finset.sum_range_succ _ _]
+    rw [ih, add_assoc]
+
+theorem partial_sums_term_zero {u : X} (a : ℕ → X)
+    (h : Tendsto (PartialSums a) atTop (𝓝 u)) :
+    Tendsto a atTop (𝓝 0) := by
+  have hnext := h.comp (tendsto_add_atTop_nat 1)
+  simpa [Function.comp_def, PartialSums, Finset.sum_range_succ] using hnext.sub h
+
+end AbelSummation
+
+-- A finite summation by parts with N terms. The term involving b N is
+-- convenient for telescoping the estimate. No infinite series is involved.
+theorem abel_range (a b : ℕ → ℂ) (N : ℕ) :
+    (∑ k ∈ Finset.range N, a k * b k) =
+      PartialSums a N * b N +
+        ∑ k ∈ Finset.range N, PartialSums a (k+1) * (b k - b (k+1)) := by
+  induction N with
+  | zero => simp [PartialSums]
+  | succ n ih =>
+    have hA : PartialSums a (n+1) = PartialSums a n + a n :=
+      Finset.sum_range_succ _ _
+    calc
+      (∑ k ∈ Finset.range (n+1), a k*b k) =
+        (∑ k ∈ Finset.range n, a k*b k) + a n*b n := Finset.sum_range_succ _ _
+      _ = PartialSums a n*b n +
+            (∑ k ∈ Finset.range n, PartialSums a (k+1)*(b k-b (k+1))) + a n*b n := by rw [ih]
+      _ = PartialSums a (n+1)*b (n+1) +
+            ((∑ k ∈ Finset.range n, PartialSums a (k+1)*(b k-b (k+1))) +
+              PartialSums a (n+1)*(b n-b (n+1))) := by rw [hA]; ring
+      _ = PartialSums a (n+1)*b (n+1) +
+            ∑ k ∈ Finset.range (n+1), PartialSums a (k+1)*(b k-b (k+1)) := by
+        rw [Finset.sum_range_succ]
+
+-- The printed interval m,...,m+N, represented by its shifted indices.
+theorem p6_4_shift (a b : ℕ → ℂ) (m N : ℕ) :
+    (∑ k ∈ Finset.range (N+1), a (m+k)*b (m+k)) =
+      PartialSums (fun j => a (m+j)) (N+1)*b (m+N) +
+      ∑ k ∈ Finset.range N,
+        PartialSums (fun j => a (m+j)) (k+1)*(b (m+k)-b (m+(k+1))) := by
+  have h := abel_range (fun j => a (m+j)) (fun j => b (m+j)) (N+1)
+  rw [Finset.sum_range_succ (f := fun k => PartialSums (fun j => a (m+j)) (k+1) *
+    (b (m+k)-b (m+(k+1))))] at h
+  rw [h]
+  ring
+
+theorem abel_range_norm_bound (a : ℕ → ℂ) (b : ℕ → ℝ) (B : ℝ) (N : ℕ)
+    (ha : ∀ k, ‖PartialSums a k‖ ≤ B)
+    (hb : ∀ k, 0 ≤ b k) (hm : Antitone b) :
+    ‖∑ k ∈ Finset.range N, a k * (b k : ℂ)‖ ≤ B*b 0 := by
+  have hc (k : ℕ) : 0 ≤ b k - b (k+1) := sub_nonneg.mpr (hm (by omega))
+  have htel (n : ℕ) : (∑ k ∈ Finset.range n, (b k-b (k+1))) = b 0 - b n := by
+    induction n with
+    | zero => simp
+    | succ n ih => rw [Finset.sum_range_succ, ih]; ring
+  rw [abel_range a (fun k => (b k : ℂ)) N]
+  calc
+    _ ≤ ‖PartialSums a N * (b N : ℂ)‖ +
+          ‖∑ k ∈ Finset.range N, PartialSums a (k+1)*((b k : ℂ)-(b (k+1) : ℂ))‖ :=
+      norm_add_le _ _
+    _ ≤ B*b N + ∑ k ∈ Finset.range N, B*(b k-b (k+1)) := by
+      apply add_le_add
+      · rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (hb N)]
+        exact mul_le_mul_of_nonneg_right (ha N) (hb N)
+      · apply (norm_sum_le _ _).trans
+        apply Finset.sum_le_sum
+        intro k hk
+        rw [← Complex.ofReal_sub, norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (hc k)]
+        exact mul_le_mul_of_nonneg_right (ha (k+1)) (hc k)
+    _ = B*b 0 := by rw [← Finset.mul_sum, htel]; ring
+
+
+-- ANA1-T-6.5 [full_candidate / supplement]
+-- Uniform Dirichlet test, for the actual ordered finite partial sums.
+-- No absolute convergence or unordered summability is assumed.
+theorem t6_5_uniform {D : Type*} (a : ℕ → D → ℂ) (b : ℕ → D → ℝ) (C : ℝ)
+    (ha : ∀ n x, ‖PartialSums (fun j => a j x) n‖ ≤ C)
+    (hb : ∀ n x, 0 ≤ b n x)
+    (hm : ∀ x, Antitone (fun n => b n x))
+    (hu : ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ x, b n x < ε) :
+    ∃ g : D → ℂ, Uniformly
+      (fun n x => PartialSums (fun j => a j x * (b j x : ℂ)) n) g := by
+  let B := max C 0
+  have hB : 0 ≤ B := le_max_right _ _
+  have htail (m n : ℕ) (x : D) (hnm : n ≤ m) :
+      ‖PartialSums (fun j => a j x*(b j x : ℂ)) m -
+        PartialSums (fun j => a j x*(b j x : ℂ)) n‖ ≤ 2*B*b n x := by
+    have hshift (k : ℕ) : ‖PartialSums (fun j => a (n+j) x) k‖ ≤ 2*B := by
+      have hEq := partial_sums_shift (fun j => a j x) n k
+      have hEq' : PartialSums (fun j => a (n+j) x) k =
+          PartialSums (fun j => a j x) (n+k) - PartialSums (fun j => a j x) n := by
+        rw [hEq, add_sub_cancel_left]
+      rw [hEq']
+      calc
+        _ ≤ ‖PartialSums (fun j => a j x) (n+k)‖ +
+            ‖PartialSums (fun j => a j x) n‖ := norm_sub_le _ _
+        _ ≤ 2*B := by
+          have h1 := (ha (n+k) x).trans (le_max_left C 0)
+          have h2 := (ha n x).trans (le_max_left C 0)
+          linarith
+    have hEst := abel_range_norm_bound (fun j => a (n+j) x) (fun j => b (n+j) x)
+      (2*B) (m-n) hshift (fun k => hb (n+k) x)
+      (fun i j hij => hm x (Nat.add_le_add_left hij n))
+    have hEq := partial_sums_shift (fun j => a j x*(b j x : ℂ)) n (m-n)
+    rw [Nat.add_sub_of_le hnm] at hEq
+    rw [hEq, add_sub_cancel_left]
+    simpa [PartialSums] using hEst
+  apply (t4_2 _).2
+  intro ε hε
+  let d := ε/(2*B+1)
+  have hpos : 0 < 2*B+1 := by linarith
+  have hd : 0 < d := div_pos hε hpos
+  obtain ⟨N, hN⟩ := hu d hd
+  refine ⟨N, ?_⟩
+  intro m hmN n hnN x
+  have hlt (k : ℕ) (hk : N ≤ k) : 2*B*b k x < ε := by
+    have hle : 2*B*b k x ≤ 2*B*d :=
+      mul_le_mul_of_nonneg_left (hN k hk x).le (by linarith)
+    have heq : d*(2*B+1) = ε := by dsimp [d]; field_simp
+    nlinarith
+  rcases le_total n m with h | h
+  · exact (htail m n x h).trans_lt (hlt n hnN)
+  · rw [norm_sub_rev]
+    exact (htail n m x h).trans_lt (hlt m hmN)
+
+
+-- ANA1-T-7.5 [full_candidate / supplement]
+-- The series at t=1 may be only conditionally convergent. The limit below
+-- is therefore defined by ordered partial sums rather than by an unconditional tsum.
+theorem t7_5_uniform_segment (a : ℕ → ℂ) (S : ℂ)
+    (ha : Tendsto (PartialSums a) atTop (𝓝 S)) :
+    ∃ g : Set.Icc (0 : ℝ) 1 → ℂ,
+      Uniformly (fun n t => PartialSums (fun j => a j*((t : ℝ) : ℂ)^j) n) g ∧
+      g ⟨1, by simp⟩ = S := by
+  have hC := ha.cauchySeq
+  have hunif : ∃ g : Set.Icc (0 : ℝ) 1 → ℂ,
+      Uniformly (fun n t => PartialSums (fun j => a j*((t : ℝ) : ℂ)^j) n) g := by
+    apply (t4_2 _).2
+    intro ε hε
+    obtain ⟨N,hN⟩ := (Metric.cauchySeq_iff.mp hC) (ε/2) (by linarith)
+    refine ⟨N, ?_⟩
+    intro m hm n hn t
+    have hTail (u v : ℕ) (hu : N ≤ u) (hv : N ≤ v) (huv : u ≤ v) :
+        ‖PartialSums (fun j => a j*((t : ℝ) : ℂ)^j) v -
+          PartialSums (fun j => a j*((t : ℝ) : ℂ)^j) u‖ ≤ ε/2 := by
+      have hB (k : ℕ) : ‖PartialSums (fun j => a (u+j)) k‖ ≤ ε/2 := by
+        have hEq := partial_sums_shift a u k
+        have hEq' : PartialSums (fun j => a (u+j)) k =
+            PartialSums a (u+k)-PartialSums a u := by rw [hEq, add_sub_cancel_left]
+        rw [hEq']
+        have hh := hN (u+k) (by omega) u hu
+        simpa only [dist_eq_norm] using hh.le
+      have ht0 : 0 ≤ (t : ℝ) := t.property.1
+      have ht1 : (t : ℝ) ≤ 1 := t.property.2
+      have hm' : Antitone (fun k : ℕ => (t : ℝ)^(u+k)) := by
+        intro i j hij
+        exact pow_le_pow_right_of_le_one₀ ht0 ht1 (Nat.add_le_add_left hij u)
+      have hEst := abel_range_norm_bound (fun j => a (u+j))
+        (fun k => (t : ℝ)^(u+k)) (ε/2) (v-u) hB
+        (fun k => pow_nonneg ht0 _) hm'
+      have hEq := partial_sums_shift (fun j => a j*((t : ℝ) : ℂ)^j) u (v-u)
+      rw [Nat.add_sub_of_le huv] at hEq
+      rw [hEq, add_sub_cancel_left]
+      have hEst' : ‖PartialSums (fun j => a (u+j)*((t : ℝ) : ℂ)^(u+j)) (v-u)‖
+          ≤ (ε/2)*(t : ℝ)^u := by
+        simpa [PartialSums, Complex.ofReal_pow] using hEst
+      exact hEst'.trans (mul_le_of_le_one_right (by linarith) (pow_le_one₀ ht0 ht1))
+    rcases le_total n m with h | h
+    · exact (hTail n m hn hm h).trans_lt (by linarith)
+    · rw [norm_sub_rev]
+      exact (hTail m n hm hn h).trans_lt (by linarith)
+  obtain ⟨g,hg⟩ := hunif
+  refine ⟨g,hg, ?_⟩
+  have ht : Tendsto (PartialSums a) atTop (𝓝 (g ⟨1, by simp⟩)) := by
+    rw [Metric.tendsto_nhds]
+    intro ε hε
+    obtain ⟨N,hN⟩ := hg ε hε
+    refine eventually_atTop.2 ⟨N, ?_⟩
+    intro n hn
+    simpa [dist_eq_norm, PartialSums] using hN n hn ⟨1, by simp⟩
+  exact tendsto_nhds_unique ht ha
+
 -- Axiom audit of every declaration in this development file.
 #print axioms d1_1
 #print axioms p1_2
@@ -1486,5 +1682,12 @@ theorem t5_1_darboux (a b : ℝ) (hab : a ≤ b) (f : ℕ → ℝ → ℝ) (g : 
 #print axioms dintegral_le_add
 #print axioms dintegral_uniform_bound
 #print axioms t5_1_darboux
+#print axioms partial_sums_shift
+#print axioms partial_sums_term_zero
+#print axioms abel_range
+#print axioms p6_4_shift
+#print axioms abel_range_norm_bound
+#print axioms t6_5_uniform
+#print axioms t7_5_uniform_segment
 end
 end Tokuron.ANA1
