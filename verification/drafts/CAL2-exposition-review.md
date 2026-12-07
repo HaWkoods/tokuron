@@ -12,4 +12,10 @@
 
 ## PDF検査経路
 
-コンテナにはpLaTeXとdvipdfmxがあるが，raw.githubusercontent.com のDNS解決ができず正本を直接取得できなかった。公開PDFを上書きしない検査用workflowを既存のTOP草稿ビルドから作成し，pushによる[run 47755218557](https://github.com/HaWkoods/tokuron/actions/runs/47755218557) の起動を確認。PDF実測・全頁検査は実行結果の確認後に行う。
+前回の直接接続試験の実施記録がないため，その成否は本記録では認定しない。公開PDFを上書きしない検査用workflowを既存のTOP草稿ビルドから作成し，pushによる[run 47755218557](https://github.com/HaWkoods/tokuron/actions/runs/47755218557) の起動を確認。PDF実測・全頁検査は実行結果の確認後に行う。
+ 
+## PDF実測・組版検査
+
+- Actions run 47755218557 成功、artifact 16031059986。main.tex の Git blob は候補 `b724b45ad9e27102ae036b74463c4b4f7a006012` と一致。
+- A4縦28頁、326624 bytes、PDF blob `c33c0f573a5903deb1be9f49dff8a72d84272f61`、SHA256 `2b6d50c9df2a9a29d87f81963222e78bc230756d8df3ea50cfcbeb9ba899e6b3`。全28頁の縮小レンダリングを確認。全フォント埋め込み、しおり17件、抽出テキストの置換文字・ページ外単語なし。Overfull/Underfull・未解決参照警告なし。フォントサイズ代替警告は残存。最終頁は後続講義への接続と参考文献。
+- 2026-12-07のユーザー指示により、正式版を維持したまま改訂確認版を公開する。数学的査読・知識台帳照合・必要なLean検証・標準分量は未完了。
