@@ -1,13 +1,13 @@
 import Mathlib
 
 /-!
-# ANA1 — 解析学Ⅰ — verification development draft 003 (diagnostic repair in progress)
+# ANA1 — 解析学Ⅰ — verification development draft 005 (diagnostic repair in progress)
 
 Fixed manuscript: verification/drafts/ANA1/*.tex, commit 6acca2d4ea5dd21af72921d049b8eab9dcc750f9.
 PDF blob: 6094d4758c764f432dc96075d20eebe3ba3db0c6.
 Ledger: b99fdfa03d5fa1622778bce0e6a91ff914056049.
 
-This is NOT a complete submission and has not been executed. The companion
+This is NOT a complete submission. Candidate 005 has not been executed.
 coverage record distinguishes complete-statement candidates, partial results,
 and missing targets. Mathlib alternative proofs and exact? searches are
 attempts, not evidence of successful compilation. No unproved declarations
@@ -398,6 +398,7 @@ def PowerRadius (a : ℕ → ℂ) : ℝ≥0∞ :=
 -- ANA1-P-7.4 [partial_candidate]
 -- Radius lower-bound mechanism: convergence at a nonzero point forces
 -- absolute convergence at every strictly smaller radius.
+set_option maxHeartbeats 8000000 in
 theorem p7_4_inside (a : ℕ → ℂ) (z w : ℂ) (hz : z ≠ 0)
     (hw : ‖w‖ < ‖z‖) (h : Summable (fun n => a n * z^n)) :
     Summable (fun n => ‖a n * w^n‖) := by
@@ -410,7 +411,7 @@ theorem p7_4_inside (a : ℕ → ℂ) (z w : ℂ) (hz : z ≠ 0)
     calc
       ‖a n * z^n‖ ≤ ‖a n * z^n - a 0 * z^0‖ + ‖a 0 * z^0‖ := by
         simpa only [sub_add_cancel] using norm_add_le (a n * z^n - a 0 * z^0) (a 0 * z^0)
-      _ ≤ _ := add_le_add_right hh _
+       _ ≤ C + ‖a 0 * z^0‖ := add_le_add_right hh _
   obtain ⟨M, hM⟩ := hb
   have hzpos : 0 < ‖z‖ := norm_pos_iff.mpr hz
   have hr : ‖(‖w‖ / ‖z‖ : ℝ)‖ < 1 := by
@@ -469,7 +470,11 @@ theorem c9_3 (m : ℕ) :
 theorem d9_4 (z : ℂ) :
     Complex.cos z = (Complex.exp (z*Complex.I) + Complex.exp (-z*Complex.I))/2 ∧
     Complex.sin z = (Complex.exp (z*Complex.I) - Complex.exp (-z*Complex.I))/(2*Complex.I) := by
-  constructor <;> rfl
+  constructor
+  · rfl
+  · unfold Complex.sin
+    field_simp [Complex.I_ne_zero]
+    linear_combination (Complex.exp (-z*Complex.I) - Complex.exp (z*Complex.I)) * Complex.I_sq
 
 -- ANA1-P-9.5 [partial_candidate]
 theorem p9_5_euler (z : ℂ) :
@@ -571,7 +576,19 @@ theorem t11_1 (T : X →ₗ[𝕜] Y) :
 -- X →L[𝕜] Y is the bundled bounded linear map space.
 theorem d11_2 (T : X →L[𝕜] Y) :
     ‖T‖ = sSup {r : ℝ | ∃ x : X, ‖x‖ ≤ 1 ∧ r = ‖T x‖} := by
-  exact?
+  let S : Set ℝ := {r : ℝ | ∃ x : X, ‖x‖ ≤ 1 ∧ r = ‖T x‖}
+  have hne : S.Nonempty := ⟨0, 0, by simp, by simp⟩
+  have hb : BddAbove S := ⟨‖T‖, by
+    rintro r ⟨x,hx,rfl⟩
+    exact T.unit_le_opNorm hx⟩
+  change ‖T‖ = sSup S
+  apply le_antisymm _ (csSup_le hne (by
+    rintro r ⟨x,hx,rfl⟩
+    exact T.unit_le_opNorm hx))
+  apply ContinuousLinearMap.opNorm_le_of_unit_norm (f := T)
+  · exact le_csSup hb (show 0 ∈ S from ⟨0, by simp, by simp⟩)
+  · intro x hx
+    exact le_csSup hb (show ‖T x‖ ∈ S from ⟨x,hx.le,rfl⟩)
 
 -- ANA1-P-11.3 [full_candidate]
 theorem p11_3 (T : X →L[𝕜] Y) (S : Y →L[𝕜] Z) (x : X) :
@@ -628,8 +645,11 @@ def DirichletKernel (N : ℕ) (t : ℝ) : ℂ :=
 
 theorem p13_2_zero (N : ℕ) :
     DirichletKernel N 0 = (2 * N + 1 : ℂ) := by
-  simp [DirichletKernel]
-  exact?
+  have hc : (Finset.Icc (-(N : ℤ)) (N : ℤ)).card = 2*N+1 := by
+    rw [Int.card_Icc]
+    omega
+  simp [DirichletKernel,hc] <;> push_cast <;> ring
+
 
 -- ANA1-D-14.1 [full_candidate]
 def FejerAverage (f : ℝ → ℂ) (N : ℕ) (x : ℝ) : ℂ :=
@@ -1071,7 +1091,9 @@ theorem t10_4_analytic (a : ℕ → ℂ) (z : ℂ)
   have he : p.sum = PowerSum a 0 := by
     change FormalMultilinearSeries.ofScalarsSum (E := ℂ) a = _
     rw [FormalMultilinearSeries.ofScalarsSum_eq_tsum]
-    simp only [PowerSum, sub_zero, smul_eq_mul]
+    funext y
+    change (∑' n : ℕ, a n • y^n) = ∑' n : ℕ, a n*(y-0)^n
+    simp only [sub_zero, smul_eq_mul]
   rw [← he]
   exact h
 
@@ -1141,6 +1163,9 @@ theorem p14_2_square_zero (N : ℕ) : FejerSquare N 0 = (N+1 : ℝ) := by
   unfold FejerSquare
   simp only [Complex.ofReal_zero, mul_zero, zero_mul, Complex.exp_zero, Finset.sum_const,
     Finset.card_range, nsmul_eq_mul, mul_one, Complex.norm_natCast, Nat.cast_add, Nat.cast_one]
+  have hnorm : ‖(N : ℂ) + 1‖ = (N : ℝ) + 1 := by
+    simpa only [Nat.cast_succ] using (Complex.norm_natCast (N+1))
+  rw [hnorm]
   field_simp
 
 
@@ -1562,7 +1587,7 @@ theorem t7_5_uniform_segment (a : ℕ → ℂ) (S : ℂ)
       have ht1 : (t : ℝ) ≤ 1 := t.property.2
       have hm' : Antitone (fun k : ℕ => (t : ℝ)^(u+k)) := by
         intro i j hij
-        exact pow_le_pow_right_of_le_one₀ ht0 ht1 (Nat.add_le_add_left hij u)
+        exact pow_le_pow_of_le_one ht0 ht1 (Nat.add_le_add_left hij u)
       have hEst := abel_range_norm_bound (fun j => a (u+j))
         (fun k => (t : ℝ)^(u+k)) (ε/2) (v-u) hB
         (fun k => pow_nonneg ht0 _) hm'
@@ -1908,9 +1933,11 @@ theorem p8_8_change_center (a : ℕ → ℂ) (w : ℂ)
   have he : p.sum = PowerSum a 0 := by
     change FormalMultilinearSeries.ofScalarsSum (E := ℂ) a = _
     rw [FormalMultilinearSeries.ofScalarsSum_eq_tsum]
-    simp only [PowerSum, sub_zero, smul_eq_mul]
+    funext y
+    change (∑' n : ℕ, a n • y^n) = ∑' n : ℕ, a n*(y-0)^n
+    simp only [sub_zero, smul_eq_mul]
   rw [← he]
-  exact h
+  simpa only [zero_add, p, PowerRadius] using h
 
 
 theorem p8_8_change_center_sum (a : ℕ → ℂ) (w h : ℂ)
@@ -2409,8 +2436,13 @@ theorem t4_10_ascoli {K 𝕜 : Type*} [MetricSpace K] [CompactSpace K] [RCLike �
     exact ⟨δ,hδ,fun x y hxy n => by simpa [F,dist_eq_norm] using h x y hxy n⟩
   let A := Set.range F
   have heA : Equicontinuous (fun a : A => (a.val : K → 𝕜)) := by
-    have h := heq
-    exact?
+    classical
+    let idx : A → ℕ := fun a => Classical.choose a.property
+    have hidx (a : A) : F (idx a) = a.val := Classical.choose_spec a.property
+    have h := heq.comp idx
+    convert h using 1
+    funext a x
+    exact congrArg (fun g : BoundedContinuousFunction K 𝕜 => g x) (hidx a).symm
   have hcompact : IsCompact (closure A) := by
     apply BoundedContinuousFunction.arzela_ascoli (Metric.closedBall (0 : 𝕜) M)
       (isCompact_closedBall _ _) A
@@ -2463,7 +2495,13 @@ theorem p10_2_cr_converse (f : ℂ → ℂ) (z : ℂ) (L : ℂ →L[ℝ] ℂ)
   apply HasDerivAt.of_isLittleO
   have hl := hL.isLittleO
   have hm := (p10_2_cr_matrix L).mp hcr
-  simpa only [hm,smul_eq_mul] using hl
+  have he : (fun y : ℂ => f y - f z - L (y-z)) =
+      (fun y : ℂ => f y - f z - (y-z) • L 1) := by
+    funext y
+    rw [hm (y-z)]
+    rfl
+  rw [← he]
+  exact hl
 
 theorem p10_2_cr_forward (f : ℂ → ℂ) (z d : ℂ) (h : HasDerivAt f d z) :
     ∃ L : ℂ →L[ℝ] ℂ, HasFDerivAt f L z ∧
@@ -2582,9 +2620,9 @@ theorem c14_7_complex (f : ℝ → ℂ) (hf : ContinuousOn f (Icc (-1 : ℝ) 1))
   refine ⟨p.map C + Polynomial.C Complex.I*q.map C,?_⟩
   intro x hx
   have hp' : (p.map C).eval (x : ℂ) = ((p.eval x : ℝ) : ℂ) := by
-    simpa [C] using (Polynomial.eval_map_apply C x p)
+    simpa [C] using (Polynomial.eval_map_apply (p := p) C x)
   have hq' : (q.map C).eval (x : ℂ) = ((q.eval x : ℝ) : ℂ) := by
-    simpa [C] using (Polynomial.eval_map_apply C x q)
+    simpa [C] using (Polynomial.eval_map_apply (p := q) C x)
   rw [Polynomial.eval_add,Polynomial.eval_mul,Polynomial.eval_C,hp',hq']
   have heq : ((p.eval x : ℝ) : ℂ) + Complex.I*((q.eval x : ℝ) : ℂ) - f x =
       ((p.eval x-(f x).re : ℝ) : ℂ) +
@@ -3509,7 +3547,7 @@ theorem fourier_coeff_bridge (f : ℝ → ℂ) (hf : CDIntegrable (-Real.pi) Rea
   rw [mul_comm (Complex.exp _) (f x)]
   congr 2
   field_simp
-  ring
+
 
 theorem dintegrable_norm_sq (a b : ℝ) (hab : a ≤ b) (f : ℝ → ℂ)
     (hf : CDIntegrable a b f) : DIntegrable a b (fun x => ‖f x‖^2) := by
@@ -3562,7 +3600,7 @@ theorem oscIntegralD_eq_fourier (a b : ℝ) (hab : a ≤ b) (g : ℝ → ℂ)
     congr 2
     push_cast
     field_simp [Real.pi_ne_zero,Complex.ofReal_ne_zero.mpr Real.pi_ne_zero]
-    ring
+
   · dsimp only
     rw [Set.indicator_of_notMem ht,Set.indicator_of_notMem ht,smul_zero]
 
@@ -3570,7 +3608,7 @@ theorem t13_3_darboux_cocompact (a b : ℝ) (hab : a ≤ b) (g : ℝ → ℂ)
     (hg : CDIntegrable a b g) :
     Tendsto (OscIntegralD a b g) (cocompact ℝ) (𝓝 0) := by
   have hscale : Tendsto (fun freq : ℝ => -freq/(2*Real.pi)) (cocompact ℝ) (cocompact ℝ) := by
-    rw [← cobounded_eq_cocompact,← tendsto_norm_atTop_iff_cobounded]
+    rw [← Metric.cobounded_eq_cocompact,← tendsto_norm_atTop_iff_cobounded]
     simp only [norm_div,norm_neg,Real.norm_eq_abs,abs_of_pos (show 0<2*Real.pi by positivity)]
     have ht : Tendsto (fun freq : ℝ => |freq|) (cocompact ℝ) atTop := by
       simpa only [Real.norm_eq_abs] using (tendsto_norm_cocompact_atTop (E := ℝ))
@@ -3583,11 +3621,12 @@ theorem t13_3_darboux (a b : ℝ) (hab : a ≤ b) (g : ℝ → ℂ)
     Tendsto (OscIntegralD a b g) atTop (𝓝 0) :=
   (t13_3_darboux_cocompact a b hab g hg).mono_left atTop_le_cocompact
 
+set_option maxHeartbeats 8000000 in
 theorem t13_3_fourierCoeffD (f : ℝ → ℂ)
     (hf : CDIntegrable (-Real.pi) Real.pi f) :
     Tendsto (FourierCoeffD f) (cocompact ℤ) (𝓝 0) := by
   have hcast : Tendsto (fun k : ℤ => -(k : ℝ)) (cocompact ℤ) (cocompact ℝ) := by
-    rw [← cobounded_eq_cocompact,← tendsto_norm_atTop_iff_cobounded]
+    rw [← Metric.cobounded_eq_cocompact,← tendsto_norm_atTop_iff_cobounded]
     simpa only [norm_neg,Int.norm_cast_real] using
       (tendsto_norm_cocompact_atTop (E := ℤ))
   have ht := (t13_3_darboux_cocompact _ _ fourier_interval_nonempty.le f hf).comp hcast
@@ -3772,7 +3811,7 @@ theorem p12_4_energy_D (f : ℝ → ℂ) (hf : CDIntegrable (-Real.pi) Real.pi f
   have hzero : ∀ k ∉ S, A k-B k=0 := by
     intro k hk
     simp [A,B,hEq,hk]
-  have hs := tsum_eq_sum (s := S) hzero
+  have hs : (∑' k : ℤ, A k-B k) = ∑ k ∈ S, (A k-B k) := tsum_eq_sum hzero
   rw [hA.tsum_sub hB,Finset.sum_sub_distrib] at hs
   have hsum : (∑ k ∈ S, A k) = ∑ k ∈ S, ‖FourierCoeffD f k-c k‖^2 := by
     apply Finset.sum_congr rfl
@@ -4014,7 +4053,9 @@ theorem expMode_nat_pow (n : ℕ) (t : ℝ) :
 theorem positiveModes_succ_shift (n : ℕ) (t : ℝ) :
     PositiveModes (n+1) t = 1+ExpMode 1 t*PositiveModes n t := by
   unfold PositiveModes
-  rw [Finset.sum_range_succ',expMode_zero,Finset.mul_sum,add_comm]
+  rw [Finset.sum_range_succ']
+  have h0 : ExpMode ((0 : ℕ) : ℤ) t = 1 := expMode_zero t
+  rw [h0,Finset.mul_sum,add_comm]
   congr 1
   apply Finset.sum_congr rfl
   intro j hj
@@ -4077,7 +4118,8 @@ theorem positiveModes_norm_square (n : ℕ) (t : ℝ) :
         _ = 1+z*Q+star z*star Q+Q*star Q := by ring
         _ = 1+z*Q+star z*star Q+(z*star z)*(Q*star Q) := by rw [hz,one_mul]
         _ = _ := by ring
-  rw [hC,Complex.star_def,Complex.mul_conj',Complex.ofReal_re]
+  rw [hC,Complex.star_def,Complex.mul_conj']
+  rw [← Complex.ofReal_pow,Complex.ofReal_re]
   
 theorem fejer_square_identity (n : ℕ) (t : ℝ) :
     FejerKernel n t = (FejerSquare n t : ℂ) := by
@@ -4101,9 +4143,11 @@ theorem fejer_square_identity (n : ℕ) (t : ℝ) :
         _ = 1+z*Q+star z*star Q+Q*star Q := by ring
         _ = 1+z*Q+star z*star Q+(z*star z)*(Q*star Q) := by rw [hz,one_mul]
         _ = _ := by ring
+  have hp : PositiveModes (n+1) t = ∑ j ∈ Finset.range (n+1), Complex.exp ((j : ℂ)*t*Complex.I) := by
+    simp only [PositiveModes,ExpMode,Int.cast_natCast]
   unfold FejerKernel FejerSquare
-  rw [hC,Complex.star_def,Complex.mul_conj']
-  simp only [PositiveModes,ExpMode,Int.cast_natCast,Complex.ofReal_div,Complex.ofReal_pow,Nat.cast_add,Nat.cast_one]
+  rw [hC,Complex.star_def,Complex.mul_conj',hp]
+  simp only [Complex.ofReal_div,Complex.ofReal_pow,Complex.ofReal_add,Complex.ofReal_natCast,Complex.ofReal_one]
   ring
 
 theorem fejer_kernel_nonneg_real (n : ℕ) (t : ℝ) :
@@ -4189,8 +4233,12 @@ theorem fejer_localization_bound (n : ℕ) (δ t : ℝ)
       ⟨by linarith [abs_nonneg t,Real.pi_pos],by linarith⟩ (by linarith)
   have habs : |Real.sin (t/2)| = Real.sin (|t|/2) := by
     by_cases h : 0≤t
-    · rw [abs_of_nonneg h,abs_of_nonneg]
-      exact le_trans hsδ.le hs
+    · have hsn : 0 ≤ Real.sin (t/2) := by
+        have h' := hs
+        rw [abs_of_nonneg h] at h'
+        exact le_trans hsδ.le h'
+      rw [abs_of_nonneg h,abs_of_nonneg hsn]
+
     · rw [abs_of_neg (lt_of_not_ge h),show -t/2=-(t/2) by ring,Real.sin_neg]
       have hneg : Real.sin (t/2)≤0 := by
         have hs' := hs
@@ -4284,7 +4332,9 @@ theorem dirichlet_integral_shift_D (N : ℕ) (x : ℝ) :
     simp only [FourierCoeffD,Int.cast_zero,neg_zero,zero_mul,Complex.exp_zero,mul_one] at h
     calc
       _ = ExpMode k x*((1/(2*(Real.pi : ℂ)))*CDIntegral (-Real.pi) Real.pi
-          (fun y => ExpMode (-k) y)) := by ring
+          (fun y => ExpMode (-k) y)) := by
+        unfold ExpMode
+        ring
       _ = _ := by
         rw [show (1/(2*(Real.pi : ℂ)))*CDIntegral (-Real.pi) Real.pi
             (fun y => ExpMode (-k) y) = if (0 : ℤ)= -k then 1 else 0 from h]
@@ -4343,7 +4393,7 @@ theorem fourier_sum_kernel_D (f : ℝ → ℂ) (hf : CDIntegrable (-Real.pi) Rea
   dsimp [g, ExpMode]
   rw [cdintegral_const_mul _ _ fourier_interval_nonempty.le _ _
     (cdintegrable_mul _ _ fourier_interval_nonempty.le _ _ hf (fourier_monomial_D (-k)))]
-  unfold FourierCoeffD ExpMode
+  unfold FourierCoeffD
   push_cast
   ring
 
@@ -4466,6 +4516,7 @@ theorem circle_fejer_pullback (F : ContinuousPeriodic) (N : ℕ) (x : ℝ) :
   unfold circleFejer FejerAverageD
   simp only [ContinuousMap.smul_apply,ContinuousMap.coe_sum,Finset.sum_apply,
     circle_partial_pullback,Complex.real_smul,Complex.ofReal_inv,Nat.cast_add,Nat.cast_one,one_div]
+  norm_cast
 
 theorem circle_function_integrable (F : ContinuousPeriodic) :
     Integrable F AddCircle.haarAddCircle :=
@@ -4800,7 +4851,7 @@ theorem osc_interval_eq_fourier (a b : ℝ) (hab : a ≤ b) (q : ℝ → ℂ) (f
     congr 2
     push_cast
     field_simp [Real.pi_ne_zero,Complex.ofReal_ne_zero.mpr Real.pi_ne_zero]
-    ring
+
   · dsimp only
     rw [Set.indicator_of_notMem ht,Set.indicator_of_notMem ht,smul_zero]
 
@@ -4808,7 +4859,7 @@ theorem osc_interval_limit (a b : ℝ) (hab : a ≤ b) (q : ℝ → ℂ) :
     Tendsto (fun freq : ℝ => ∫ t in a..b, q t*Complex.exp ((freq : ℂ)*t*Complex.I))
       (cocompact ℝ) (𝓝 0) := by
   have hscale : Tendsto (fun freq : ℝ => -freq/(2*Real.pi)) (cocompact ℝ) (cocompact ℝ) := by
-    rw [← cobounded_eq_cocompact,← tendsto_norm_atTop_iff_cobounded]
+    rw [← Metric.cobounded_eq_cocompact,← tendsto_norm_atTop_iff_cobounded]
     simp only [norm_div,norm_neg,Real.norm_eq_abs,abs_of_pos (show 0<2*Real.pi by positivity)]
     have ht : Tendsto (fun freq : ℝ => |freq|) (cocompact ℝ) atTop := by
       simpa only [Real.norm_eq_abs] using (tendsto_norm_cocompact_atTop (E := ℝ))
@@ -4864,7 +4915,7 @@ theorem pointFourier_quotient_bound (f : ℝ → ℂ) (x : ℝ) (p m : ℂ)
     (show t/2≤Real.pi/2 by linarith [ht.2])
   have hden : t≤Real.pi*Real.sin (t/2) := by
     have h' := mul_le_mul_of_nonneg_left hsin Real.pi_pos.le
-    have he : Real.pi*(2/Real.pi*(t/2))=t := by field_simp [Real.pi_ne_zero]; ring
+    have he : Real.pi*(2/Real.pi*(t/2))=t := by field_simp [Real.pi_ne_zero]
     rw [he] at h'
     exact h'
   unfold PointFourierQuotient
@@ -4914,8 +4965,9 @@ theorem pointFourier_quotient_integrable (f : ℝ → ℂ) (x : ℝ) (p m : ℂ)
   letI : IsFiniteMeasure μ := dvolume_finite 0 Real.pi
   have hm : AEStronglyMeasurable (PointFourierQuotient f x p m) μ := by
     unfold PointFourierQuotient
-    apply hnum.aestronglyMeasurable.div
-    exact (show Measurable (fun t : ℝ => (Real.sin (t/2) : ℂ)) by fun_prop).aestronglyMeasurable
+    simp only [div_eq_mul_inv]
+    exact hnum.aestronglyMeasurable.mul ((show Measurable (fun t : ℝ => ((Real.sin (t/2) : ℂ)⁻¹)) by fun_prop).aestronglyMeasurable)
+
   let B := max (C*Real.pi) ((2*M+‖p‖+‖m‖)*Real.pi/δ)
   have hi : Integrable (PointFourierQuotient f x p m) μ := by
     apply (integrable_const B).mono' hm
@@ -5526,11 +5578,13 @@ theorem cdintegrable_ofReal_D (a b : ℝ) (hab : a≤b) (f : ℝ → ℝ)
 theorem expMode_euler_D (k : ℤ) (x : ℝ) :
     ExpMode k x = (Real.cos ((k : ℝ)*x) : ℂ)+
       (Real.sin ((k : ℝ)*x) : ℂ)*Complex.I := by
-  have h := p9_6_cartesian 0 ((k : ℝ)*x)
-  simp only [Complex.ofReal_zero,zero_add,Real.exp_zero,Complex.ofReal_one,one_mul] at h
   unfold ExpMode
-  push_cast at h
-  exact h
+  have he : (k : ℂ)*(x : ℂ) = (((k : ℝ)*x : ℝ) : ℂ) := by push_cast; rfl
+  rw [he,Complex.exp_mul_I,← Complex.ofReal_cos,← Complex.ofReal_sin]
+
+
+
+
 
 theorem p12_5_coeff_formula_D (f : ℝ → ℝ) (hf : DIntegrable (-Real.pi) Real.pi f) (k : ℤ) :
     FourierCoeffD (fun x => (f x : ℂ)) k =
@@ -5553,12 +5607,16 @@ theorem p12_5_coeff_formula_D (f : ℝ → ℝ) (hf : DIntegrable (-Real.pi) Rea
   have hr : (fun x : ℝ => ((f x : ℂ)*Complex.exp (-(k : ℂ)*x*Complex.I)).re) =
       fun x => f x*Real.cos ((k : ℝ)*x) := by
     funext x
-    exact congrArg Complex.re (he x) |>.trans (by simp [Complex.mul_re,Complex.sub_re])
+    calc
+      _ = (((f x * Real.cos ((k : ℝ)*x) : ℝ) : ℂ) - ((f x * Real.sin ((k : ℝ)*x) : ℝ) : ℂ)*Complex.I).re := congrArg Complex.re (he x)
+      _ = _ := by simp only [Complex.sub_re,Complex.ofReal_re,Complex.mul_re,Complex.ofReal_im,Complex.I_re,Complex.I_im,mul_zero,zero_mul,sub_zero]
 
   have hi : (fun x : ℝ => ((f x : ℂ)*Complex.exp (-(k : ℂ)*x*Complex.I)).im) =
       fun x => -(f x*Real.sin ((k : ℝ)*x)) := by
     funext x
-    exact congrArg Complex.im (he x) |>.trans (by simp [Complex.mul_im,Complex.sub_im])
+    calc
+      _ = (((f x * Real.cos ((k : ℝ)*x) : ℝ) : ℂ) - ((f x * Real.sin ((k : ℝ)*x) : ℝ) : ℂ)*Complex.I).im := congrArg Complex.im (he x)
+      _ = _ := by simp only [Complex.sub_im,Complex.ofReal_im,Complex.mul_im,Complex.ofReal_re,Complex.I_re,Complex.I_im,mul_one,mul_zero,zero_mul,add_zero,zero_sub]
 
   unfold FourierCoeffD CDIntegral RealFourierA RealFourierB
   rw [hr,hi,dintegral_neg _ _ fourier_interval_nonempty.le false _ hsin.1]
@@ -5803,11 +5861,11 @@ theorem periodic_derivative_D (f : ℝ → ℂ) (T : ℝ)
 
 theorem expMode_derivative_D (k : ℤ) (x : ℝ) :
     HasDerivAt (ExpMode k) (((k : ℂ)*Complex.I)*ExpMode k x) x := by
-  have h : HasDerivAt (fun z : ℂ => Complex.exp ((k : ℂ)*z*Complex.I))
-      (Complex.exp ((k : ℂ)*(x : ℂ)*Complex.I)*((k : ℂ)*Complex.I)) (x : ℂ) := by
-    simpa only [mul_one] using
-      (((hasDerivAt_id (x : ℂ)).const_mul (k : ℂ)).mul_const Complex.I).cexp
-  simpa only [ExpMode,mul_comm] using h.comp_ofReal
+  have h : HasDerivAt (fun t : ℝ => (t : ℂ)) 1 x := Complex.ofRealCLM.hasFDerivAt.hasDerivAt
+  have hd := ((h.const_mul (k : ℂ)).mul_const Complex.I).cexp
+  change HasDerivAt (fun t : ℝ => Complex.exp ((k : ℂ)*(t : ℂ)*Complex.I)) _ x
+  convert hd using 1 <;> simp only [mul_one] <;> ring
+
 
 theorem fourier_coeff_continuous_integral_D (f : ℝ → ℂ) (hc : Continuous f) (k : ℤ) :
     FourierCoeffD f k=(1/(2*(Real.pi : ℂ)))*
@@ -5841,7 +5899,7 @@ theorem fourier_derivative_coeff_D (f : ℝ → ℂ) (hf : ContDiff ℝ 1 f)
   have hright : K Real.pi=K (-Real.pi) := by
     have h := expMode_periodic (-k) (-Real.pi)
     rwa [show -Real.pi+2*Real.pi=Real.pi by ring] at h
-  have h := intervalIntegral.integral_deriv_mul_eq_sub
+  have h := intervalIntegral.integral_deriv_mul_eq_sub (a := -Real.pi) (b := Real.pi)
     (fun x _ => hd x) (fun x _ => hdK x)
     hdf.continuousOn.intervalIntegrable
     (continuous_const.mul hK).continuousOn.intervalIntegrable
@@ -6075,7 +6133,7 @@ theorem powerDerivative_radius_D (a : ℕ → ℂ) :
       rw [FormalMultilinearSeries.ofScalars_norm,PowerDerivativeCoeffs,norm_mul,pow_succ]
       have hn : 1≤‖(n+1 : ℂ)‖ := by
         rw [← Nat.cast_succ,Complex.norm_natCast]
-        positivity
+        exact_mod_cast (Nat.succ_le_succ (Nat.zero_le n))
       nlinarith [mul_le_mul_of_nonneg_right hn (show 0≤‖a (n+1)‖*(r : ℝ)^n*(r : ℝ) by positivity)]
     apply p.le_radius_of_summable_norm
     simp only [p,FormalMultilinearSeries.ofScalars_norm]
@@ -6432,9 +6490,11 @@ theorem shiftPowerCoeff_abs_D (a : ℕ → ℂ) (w : ℂ)
         ((k+l).choose k : ℝ≥0)*‖a (k+l)‖₊*‖w‖₊^l := by
     rw [tsum_fintype,Finset.sum_const,Finset.card_univ,Fintype.card_finset_len,
       Fintype.card_fin,Nat.choose_symm_add,nsmul_eq_mul]
-    congr 2
-    apply Subtype.ext
-    exact FormalMultilinearSeries.ofScalars_norm ℂ a _
+    have hn : ‖p (k+l)‖₊ = ‖a (k+l)‖₊ := by
+      apply Subtype.ext
+      exact FormalMultilinearSeries.ofScalars_norm ℂ a _
+    rw [hn]
+    ring
   simp_rw [he] at ht
   have hreal := NNReal.summable_coe.mpr ht
   simpa only [NNReal.coe_mul,NNReal.coe_pow,NNReal.coe_natCast,coe_nnNorm,norm_mul,
@@ -6453,7 +6513,7 @@ theorem shiftPower_term_D (a : ℕ → ℂ) (k l : ℕ) (w h : ℂ) :
     simp only [p,FormalMultilinearSeries.ofScalars,ContinuousMultilinearMap.smul_apply,
       ContinuousMultilinearMap.mkPiAlgebraFin_apply,List.prod_ofFn,smul_eq_mul]
     rw [Finset.prod_piecewise,Finset.univ_inter,Finset.prod_const,Finset.prod_const,
-      s.property,Finset.card_sdiff (Finset.subset_univ _),Finset.card_univ,Fintype.card_fin]
+      s.property,Finset.card_sdiff,Finset.card_univ,Fintype.card_fin]
     rw [Nat.add_sub_cancel]
     ring
   change (p.changeOriginSeries k l (fun _ => w)) (fun _ => h)=_
@@ -6526,7 +6586,7 @@ theorem integralInner_symm_D (f g : ℝ → ℂ)
     funext x
     simp [map_mul,mul_comm]
   unfold IntegralInnerD
-  rw [map_mul,← cdintegral_conj _ _ fourier_interval_nonempty.le _ hp,he]
+  rw [star_mul,← cdintegral_conj _ _ fourier_interval_nonempty.le _ hp,he]
   congr 1
   simp [Complex.star_def]
 
