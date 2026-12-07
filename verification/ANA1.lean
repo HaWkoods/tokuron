@@ -3211,6 +3211,238 @@ theorem c6_3_real_darboux_integral (a b : ℝ) (hab : a ≤ b) (f : ℕ → ℝ 
     (fun N => (dintegral_partial_sum a b hab f hf N).1) hu
   exact ⟨hg,ht.congr (fun N => (dintegral_partial_sum a b hab f hf N).2)⟩
 
+
+theorem dintegrable_of_weighted_pairwise_bound (a b : ℝ) (hab : a ≤ b)
+    (f g h : ℝ → ℝ) (hf : DIntegrable a b f) (hg : DIntegrable a b g)
+    (hh : DBounded a b h) (A B : ℝ) (hA : 0 ≤ A) (hB : 0 ≤ B)
+    (hLip : ∀ x ∈ Icc a b, ∀ y ∈ Icc a b,
+      |h x-h y| ≤ A*|f x-f y|+B*|g x-g y|) :
+    DIntegrable a b h := by
+  obtain ⟨M,hM,hMf⟩ := hf.1
+  obtain ⟨N,hN,hNg⟩ := hg.1
+  obtain ⟨L,hL,hLh⟩ := hh
+  apply (dgap_criterion a b hab h hh).2
+  intro ε hε
+  let d := ε/(2*(A+B+1))
+  have hd : 0 < d := div_pos hε (by linarith)
+  obtain ⟨P,hP⟩ := (dgap_criterion a b hab f hf.1).1 hf d hd
+  obtain ⟨Q,hQ⟩ := (dgap_criterion a b hab g hg.1).1 hg d hd
+  obtain ⟨R,hRP,hRQ⟩ := dpart_common_refinement P Q
+  have hfR : DSum true f R-DSum false f R < d := by
+    have h := dsum_refinement f hf.1 P R hRP
+    linarith [h.1,h.2]
+  have hgR : DSum true g R-DSum false g R < d := by
+    have h := dsum_refinement g hg.1 Q R hRQ
+    linarith [h.1,h.2]
+  have hR : DSum true h R-DSum false h R ≤
+      A*(DSum true f R-DSum false f R)+B*(DSum true g R-DSum false g R) := by
+    rw [dsum_gap_eq_osc h R,dsum_gap_eq_osc f R,dsum_gap_eq_osc g R,Finset.mul_sum,Finset.mul_sum,← Finset.sum_add_distrib]
+    apply Finset.sum_le_sum
+    intro i hi
+    have hsub := dpart_interval_subset R (Finset.mem_range.mp hi)
+    rw [← mul_assoc,← mul_assoc,← add_mul]
+    apply mul_le_mul_of_nonneg_right _ (dpart_width_nonneg R i)
+    apply dosc_le_of_pair_bound h _ _ _ L (R.mono (by omega)) (fun x hx => hLh x (hsub hx))
+    intro x hx y hy
+    exact (hLip x (hsub hx) y (hsub hy)).trans
+      (add_le_add (mul_le_mul_of_nonneg_left (dlocal_diff_le_osc f _ _ M (fun t ht => hMf t (hsub ht)) x y hx hy) hA)
+        (mul_le_mul_of_nonneg_left (dlocal_diff_le_osc g _ _ N (fun t ht => hNg t (hsub ht)) x y hx hy) hB))
+  have hmul1 := mul_le_mul_of_nonneg_left hfR.le hA
+  have hmul2 := mul_le_mul_of_nonneg_left hgR.le hB
+  have hdeq : d*(2*(A+B+1)) = ε := by dsimp [d]; field_simp
+  exact ⟨R,by nlinarith⟩
+
+
+theorem dintegrable_mul (a b : ℝ) (hab : a ≤ b) (f g : ℝ → ℝ)
+    (hf : DIntegrable a b f) (hg : DIntegrable a b g) :
+    DIntegrable a b (fun x => f x*g x) := by
+  obtain ⟨M,hM,hfM⟩ := hf.1
+  obtain ⟨N,hN,hgN⟩ := hg.1
+  apply dintegrable_of_weighted_pairwise_bound a b hab f g (fun x => f x*g x)
+    hf hg _ N M hN hM
+  · refine ⟨M*N,mul_nonneg hM hN,fun x hx => ?_⟩
+    rw [abs_mul]
+    exact mul_le_mul (hfM x hx) (hgN x hx) (abs_nonneg _) hM
+  · intro x hx y hy
+    have he : f x*g x-f y*g y = (f x-f y)*g x+f y*(g x-g y) := by ring
+    rw [he]
+    calc
+      _ ≤ |(f x-f y)*g x|+|f y*(g x-g y)| := abs_add_le _ _
+      _ ≤ N*|f x-f y|+M*|g x-g y| := by
+        rw [abs_mul,abs_mul,mul_comm N]
+        exact add_le_add (mul_le_mul_of_nonneg_left (hgN x hx) (abs_nonneg _))
+          (mul_le_mul_of_nonneg_right (hfM y hy) (abs_nonneg _))
+
+theorem dintegrable_neg (a b : ℝ) (hab : a ≤ b) (f : ℝ → ℝ)
+    (hf : DIntegrable a b f) : DIntegrable a b (fun x => -f x) := by
+  obtain ⟨M,hM,h⟩ := hf.1
+  refine ⟨⟨M,hM,fun x hx => by simpa using h x hx⟩,?_⟩
+  rw [dintegral_neg a b hab false f hf.1,dintegral_neg a b hab true f hf.1]
+  simpa using congrArg Neg.neg hf.2.symm
+
+theorem cdintegrable_mul (a b : ℝ) (hab : a ≤ b) (f g : ℝ → ℂ)
+    (hf : CDIntegrable a b f) (hg : CDIntegrable a b g) :
+    CDIntegrable a b (fun x => f x*g x) := by
+  constructor
+  · simpa only [Complex.mul_re,sub_eq_add_neg] using
+      dintegrable_add a b hab _ _
+        (dintegrable_mul a b hab _ _ hf.1 hg.1)
+        (dintegrable_neg a b hab _ (dintegrable_mul a b hab _ _ hf.2 hg.2))
+  · simpa only [Complex.mul_im] using
+      dintegrable_add a b hab _ _
+        (dintegrable_mul a b hab _ _ hf.1 hg.2)
+        (dintegrable_mul a b hab _ _ hf.2 hg.1)
+
+theorem cdintegrable_conj (a b : ℝ) (hab : a ≤ b) (f : ℝ → ℂ)
+    (hf : CDIntegrable a b f) :
+    CDIntegrable a b (fun x => star (f x)) := by
+  constructor
+  · simpa only [Complex.star_def,Complex.conj_re] using hf.1
+  · simpa only [Complex.star_def,Complex.conj_im] using dintegrable_neg a b hab _ hf.2
+
+theorem dintegrable_continuousOn (a b : ℝ) (hab : a ≤ b) (f : ℝ → ℝ)
+    (hf : ContinuousOn f (Icc a b)) : DIntegrable a b f := by
+  obtain ⟨M,hM⟩ := isCompact_Icc.bddAbove_image hf.abs
+  have hb : DBounded a b f := ⟨max M 0,le_max_right _ _,
+    fun x hx => (hM ⟨x,hx,rfl⟩).trans (le_max_left _ _)⟩
+  apply (dgap_criterion a b hab f hb).2
+  intro ε hε
+  by_cases he : a=b
+  · subst b
+    let P : DPartition a a := ⟨0,fun _ => a,fun _ _ _ => le_rfl,rfl,rfl,
+      fun i hi => False.elim (Nat.not_lt_zero i hi)⟩
+    exact ⟨P,by simpa [DSum,P] using hε⟩
+  have hab' : a < b := lt_of_le_of_ne hab he
+  let η := ε/(b-a+1)
+  have hη : 0 < η := div_pos hε (by linarith)
+  obtain ⟨δ,hδ,huc⟩ := Metric.uniformContinuousOn_iff.mp
+    (isCompact_Icc.uniformContinuousOn_of_continuous hf) η hη
+  obtain ⟨m,hm⟩ := exists_nat_gt ((b-a)/δ)
+  let n := m+1
+  have hn : 0 < n := by dsimp [n]; omega
+  have hnR : 0 < (n : ℝ) := by exact_mod_cast hn
+  have hstep : (b-a)/(n : ℝ) < δ := by
+    apply (div_lt_iff₀ hnR).2
+    have hh := (div_lt_iff₀ hδ).1 hm
+    have hnM : (m : ℝ) ≤ n := by exact_mod_cast (show m ≤ n by dsimp [n]; omega)
+    nlinarith
+  let p (i : ℕ) := a+(b-a)*((min i n : ℕ) : ℝ)/(n : ℝ)
+  have hmono : Monotone p := by
+    intro i j hij
+    dsimp [p]
+    have h : ((min i n : ℕ) : ℝ) ≤ ((min j n : ℕ) : ℝ) := by exact_mod_cast min_le_min_right n hij
+    exact add_le_add_left (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left h (sub_nonneg.mpr hab)) hnR.le) _
+  have hfirst : p 0=a := by simp [p]
+  have hlast : p n=b := by dsimp [p]; rw [min_self]; field_simp; ring
+  have hwidth (i : ℕ) (hi : i<n) : p (i+1)-p i=(b-a)/(n : ℝ) := by
+    dsimp [p]
+    rw [min_eq_left hi.le,min_eq_left (show i+1 ≤ n by omega),Nat.cast_add,Nat.cast_one]
+    ring
+  have hstrict (i : ℕ) (hi : i<n) : p i < p (i+1) := by
+    have hh := hwidth i hi
+    have hp := div_pos (sub_pos.mpr hab') hnR
+    linarith
+  let P : DPartition a b := ⟨n,p,hmono,hfirst,hlast,hstrict⟩
+  refine ⟨P,?_⟩
+  obtain ⟨L,hL,hLf⟩ := hb
+  rw [dsum_gap_eq_osc]
+  have hest : (∑ i ∈ Finset.range P.n,
+      DOsc f (P.point i) (P.point (i+1))*DPartWidth P i) ≤ η*(b-a) := by
+    rw [← dpart_sum_width P,Finset.mul_sum]
+    apply Finset.sum_le_sum
+    intro i hi
+    have hi' : i<n := Finset.mem_range.mp hi
+    have hs := dpart_interval_subset P hi'
+    apply mul_le_mul_of_nonneg_right _ (dpart_width_nonneg P i)
+    apply dosc_le_of_pair_bound f _ _ η L (P.mono (by omega)) (fun x hx => hLf x (hs hx))
+    intro x hx y hy
+    have hdist : dist x y < δ := by
+      rw [Real.dist_eq]
+      apply lt_of_le_of_lt _ hstep
+      have h1 := hwidth i hi'
+      exact abs_le.mpr ⟨by dsimp [P] at hx hy; linarith [hx.1,hy.2],
+        by dsimp [P] at hx hy; linarith [hx.2,hy.1]⟩
+    have hh := huc x (hs hx) y (hs hy) hdist
+    simpa only [Real.dist_eq] using hh.le
+  have hηeq : η*(b-a+1)=ε := by dsimp [η]; field_simp
+  exact hest.trans_lt (by linarith)
+
+theorem cdintegrable_continuousOn (a b : ℝ) (hab : a ≤ b) (f : ℝ → ℂ)
+    (hf : ContinuousOn f (Icc a b)) : CDIntegrable a b f :=
+  ⟨dintegrable_continuousOn a b hab _ (Complex.continuous_re.comp_continuousOn hf),
+    dintegrable_continuousOn a b hab _ (Complex.continuous_im.comp_continuousOn hf)⟩
+
+-- Common bridge for square-integrable Fourier functions, including bounded
+-- Riemann integrable functions whose values at isolated points are arbitrary.
+theorem cdintegrable_memLp (a b : ℝ) (hab : a ≤ b) (f : ℝ → ℂ)
+    (hf : CDIntegrable a b f) (p : ℝ≥0∞) :
+    MemLp f p (volume.restrict (Ioc a b)) := by
+  letI : IsFiniteMeasure (volume.restrict (Ioc a b)) := dvolume_finite a b
+  have hfi := (intervalIntegrable_iff_integrableOn_Ioc_of_le hab).1
+    (complex_darboux_interval_bridge a b hab f hf).1
+  obtain ⟨M,hM,hfM⟩ := hf.1.1
+  obtain ⟨N,hN,hfN⟩ := hf.2.1
+  apply MemLp.of_bound hfi.aestronglyMeasurable (M+N)
+  filter_upwards [ae_restrict_mem (μ := volume) measurableSet_Ioc] with x hx
+  have h : x ∈ Icc a b := ⟨hx.1.le,hx.2⟩
+  calc
+    ‖f x‖ = ‖((f x).re : ℂ)+((f x).im : ℂ)*Complex.I‖ :=
+      congrArg norm (Complex.re_add_im (f x)).symm
+    _ ≤ ‖((f x).re : ℂ)‖+‖((f x).im : ℂ)*Complex.I‖ := norm_add_le _ _
+    _ = |(f x).re|+|(f x).im| := by
+      rw [norm_mul,Complex.norm_I,mul_one,Complex.norm_real,Complex.norm_real,Real.norm_eq_abs,Real.norm_eq_abs]
+    _ ≤ M+N := add_le_add (hfM x h) (hfN x h)
+
+def FourierPeriod : ℝ := 2*Real.pi
+
+theorem fourier_interval_nonempty : -Real.pi < Real.pi := by linarith [Real.pi_pos]
+
+theorem fourier_monomial_D (k : ℤ) :
+    CDIntegrable (-Real.pi) Real.pi (fun x => Complex.exp ((k : ℂ)*x*Complex.I)) := by
+  apply cdintegrable_continuousOn _ _ fourier_interval_nonempty.le
+  fun_prop
+
+theorem fourier_coeff_bridge (f : ℝ → ℂ) (hf : CDIntegrable (-Real.pi) Real.pi f) (k : ℤ) :
+    FourierCoeffD f k = AddCircle.fourierCoeffOn fourier_interval_nonempty f k := by
+  have hm : CDIntegrable (-Real.pi) Real.pi (fun x => Complex.exp (-(k : ℂ)*x*Complex.I)) := by
+    simpa only [Int.cast_neg] using fourier_monomial_D (-k)
+  have hp := cdintegrable_mul (-Real.pi) Real.pi fourier_interval_nonempty.le f _ hf hm
+  unfold FourierCoeffD
+  rw [(complex_darboux_interval_bridge _ _ fourier_interval_nonempty.le _ hp).2,
+    AddCircle.fourierCoeffOn_eq_integral]
+  have hperiod : Real.pi-(-Real.pi)=2*Real.pi := by ring
+  rw [hperiod]
+  simp only [Complex.real_smul,Complex.ofReal_div,Complex.ofReal_one,Complex.ofReal_mul,Complex.ofReal_ofNat]
+  congr 1
+  apply intervalIntegral.integral_congr
+  intro x hx
+  rw [AddCircle.fourier_coe_apply]
+  simp only [Complex.ofReal_mul,Complex.ofReal_ofNat,Int.cast_neg,smul_eq_mul]
+  have hπ : (2*(Real.pi : ℂ)) ≠ 0 := by
+    exact mul_ne_zero (by norm_num) (Complex.ofReal_ne_zero.mpr Real.pi_ne_zero)
+  rw [mul_comm (Complex.exp _) (f x)]
+  congr 2
+  field_simp
+  ring
+
+theorem dintegrable_norm_sq (a b : ℝ) (hab : a ≤ b) (f : ℝ → ℂ)
+    (hf : CDIntegrable a b f) : DIntegrable a b (fun x => ‖f x‖^2) := by
+  have h := cdintegrable_norm a b hab f hf
+  simpa only [pow_two] using dintegrable_mul a b hab _ _ h h
+
+-- Parseval's identity for the actual Riemann coefficients and Riemann integral.
+-- The mean-square convergence of symmetric partial sums is recorded separately.
+theorem parseval_D_integral (f : ℝ → ℂ) (hf : CDIntegrable (-Real.pi) Real.pi f) :
+    (∑' k : ℤ, ‖FourierCoeffD f k‖^2) =
+      (2*Real.pi)⁻¹*DIntegral (-Real.pi) Real.pi false (fun x => ‖f x‖^2) := by
+  have hL2 := cdintegrable_memLp (-Real.pi) Real.pi fourier_interval_nonempty.le f hf 2
+  have hsq := dintegrable_norm_sq (-Real.pi) Real.pi fourier_interval_nonempty.le f hf
+  simp_rw [fourier_coeff_bridge f hf]
+  rw [AddCircle.tsum_sq_fourierCoeffOn fourier_interval_nonempty hL2,
+    (darboux_interval_bridge _ _ fourier_interval_nonempty.le _ hsq).2,smul_eq_mul]
+  congr 1
+  ring
+
 -- Axiom audit of every declaration in this development file.
 #print axioms d1_1
 #print axioms p1_2
@@ -3472,5 +3704,19 @@ theorem c6_3_real_darboux_integral (a b : ℝ) (hab : a ≤ b) (f : ℕ → ℝ 
 #print axioms dintegral_real_zero
 #print axioms dintegral_partial_sum
 #print axioms c6_3_real_darboux_integral
+#print axioms dintegrable_of_weighted_pairwise_bound
+#print axioms dintegrable_mul
+#print axioms dintegrable_neg
+#print axioms cdintegrable_mul
+#print axioms cdintegrable_conj
+#print axioms dintegrable_continuousOn
+#print axioms cdintegrable_continuousOn
+#print axioms cdintegrable_memLp
+#print axioms FourierPeriod
+#print axioms fourier_interval_nonempty
+#print axioms fourier_monomial_D
+#print axioms fourier_coeff_bridge
+#print axioms dintegrable_norm_sq
+#print axioms parseval_D_integral
 end
 end Tokuron.ANA1
