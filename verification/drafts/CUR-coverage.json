@@ -70,7 +70,7 @@
   "partial_candidate_count": 81,
   "unformalized_count": 24,
   "complete_verified_count": 0,
-  "execution": "not run; local Lean/lake absent and container DNS resolution to github.com failed; Mathlib source interfaces inspected through GitHub connector",
+  "execution": "Diagnostic run 47936732527 on prior source failed; repair candidate unverified.",
   "audit_declarations": [
     "V",
     "V2",
@@ -1952,5 +1952,19 @@
     "Analytic bridge additions prove derivative identities and local ODE existence candidates, but global intervals, regularity, uniqueness and manifold correspondence are incomplete.",
     "Gauss–Codazzi coefficient proof now included from moving-frame mixed derivative compatibility; smooth chart-to-frame construction and proof of the exact compatibility hypotheses from the geometric definitions remain to be connected.",
     "Corrected ContDiff order from ⊤ (analytic ω) to ∞ (smooth). Added actual local scalar inverse/graph candidates, arc-length primitive identities (not polygonal length equality), bilinear coordinate criterion, compactness bounds (ambient norm must be identified with Euclidean length), intrinsic path infimum and chord lower bound. Full smoothness/interval and geometric compatibility obligations remain."
+  ],
+  "diagnostic_runs": [
+    {
+      "source_commit": "a8c6b83bb9139ec289fe8786b760f95d1da7fc3e",
+      "diagnostic_commit": "01cf418287179fcb09f7faed35520259764e7031",
+      "run_id": 47936732527,
+      "job_id": 147039265814,
+      "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "lean": "4.36.0",
+      "outcome": "compile_failed",
+      "error_count": 19,
+      "audit_count": 177,
+      "remarks": "Compiler-generated sorryAx dependencies on failed declarations; not proof success. This diagnostic does not establish full manuscript coverage. Fixes applied after this run."
+    }
   ]
 }
