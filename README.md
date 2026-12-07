@@ -51,6 +51,20 @@
 
 ## 公開レジュメ
 
+### 第一次本文改訂・確認版（2026年12月7日）
+
+ユーザーの指示により、全7科目の数学的な行間を補った改訂候補を閲覧用に先行公開する。正式版・A4組版確認版はそのまま保持する。改訂確認版は執筆中であり、標準分量・数学査読・台帳およびLean照合の完了を意味しない。先行科目の参照番号に未照合の箇所がある。
+
+- [微分積分学Ⅰ（A4・29頁、改訂確認版）](docs/pdf-revised/CAL1.pdf) — [改訂記録](verification/drafts/CAL1-exposition-review.md)
+- [線形代数学Ⅰ（A4・28頁、改訂確認版）](docs/pdf-revised/LIN1.pdf) — [改訂記録](verification/drafts/LIN1-exposition-review.md)
+- [集合と論理（A4・24頁、改訂確認版）](docs/pdf-revised/SET.pdf) — [改訂記録](verification/drafts/SET-exposition-review.md)
+- [微分積分学Ⅱ（A4・28頁、改訂確認版）](docs/pdf-revised/CAL2.pdf) — [改訂記録](verification/drafts/CAL2-exposition-review.md)
+- [線形代数学Ⅱ（A4・27頁、改訂確認版）](docs/pdf-revised/LIN2.pdf) — [改訂記録](verification/drafts/LIN2-exposition-review.md)
+- [位相空間論（A4・23頁、改訂確認版）](docs/pdf-revised/TOP.pdf) — [改訂記録](verification/drafts/TOP-exposition-review.md)
+- [群論（A4・21頁、改訂確認版）](docs/pdf-revised/GRP.pdf) — [改訂記録](verification/drafts/GRP-exposition-review.md)
+
+[全7科目の公開確認記録](verification/exposition-preview-publication-2026-12-07.md)
+
 全7科目のA4組版を実施。集合と論理・線形代数学Ⅱ・位相空間論・群論は数学本文不変の正式な組版改訂版に差し替えた。微分積分学Ⅰ・Ⅱおよび線形代数学Ⅰは現行原稿と旧知識台帳の内容差が残るため、A4組版確認版を先行公開し、旧正式版を保持する。[組版検査・移行記録](verification/a4-layout-review-2026-12-07.md)。分量・内容の増補は未完了。
 
 - [微分積分学Ⅰ（A4組版確認版・22ページ・全15回）](docs/pdf-a4/CAL1.pdf) — [旧正式A5版・31ページ](docs/pdf/CAL1.pdf) — 原稿・台帳照合中
