@@ -2684,7 +2684,9 @@ theorem p7_10_normal_sign (X : V2 → V3) (U : Set V2) (n m : V2 → V3)
   have hd : Disjoint (Ioi (0:ℝ)) (Iio 0) := by
     rw [Set.disjoint_left]
     intro x hx hy
-    exact (not_lt_of_ge (le_of_lt hx)) hy
+    change 0 < x at hx
+    change x < 0 at hy
+    linarith
   rcases IsPreconnected.subset_or_subset isOpen_Ioi isOpen_Iio hd hsub
       (hU.image f hfc) with hpos | hneg
   · left

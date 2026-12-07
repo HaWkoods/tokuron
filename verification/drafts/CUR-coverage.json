@@ -70,7 +70,7 @@
   "partial_candidate_count": 95,
   "unformalized_count": 10,
   "complete_verified_count": 0,
-  "execution": "Diagnostic 009: generic inverse parser and componentwise derivative errors; repaired and new normal sign proofs awaiting check.",
+  "execution": "Diagnostic 010: one error in normal sign proof; fixed, length estimates pending diagnostic.",
   "audit_declarations": [
     "V",
     "V2",
@@ -2245,6 +2245,21 @@
       "error_count": 11,
       "audit_count": 238,
       "remarks": "Generic inverse lemma failed to parse because Set (V n) lacked parentheses; downstream unknown identifiers. Explicitly construct componentwise continuous linear derivative of level coordinates. Normal-sign and flat-chart additions not yet checked."
+    },
+    {
+      "source_commit": "80377f953b0ac1038a2f43154da2f8e2de06b5e5",
+      "diagnostic_commit": "c6e2acce05aa948bc12869b89e302a225f591b2d",
+      "run_id": 47941411410,
+      "job_id": 147055594838,
+      "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "lean": "4.36.0",
+      "outcome": "compile_failed",
+      "error_count": 1,
+      "audit_count": 246,
+      "failed_audit_declarations": [
+        "p7_10_normal_sign"
+      ],
+      "remarks": "All other declarations pass; disjointness of positive and negative half-lines needs explicit unfolding of memberships. Length estimate candidates added after this run."
     }
   ]
 }
