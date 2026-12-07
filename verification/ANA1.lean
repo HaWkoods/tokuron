@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# ANA1 — 解析学Ⅰ — verification development draft 001
+# ANA1 — 解析学Ⅰ — verification development draft 002 (diagnostic repair in progress)
 
 Fixed manuscript: verification/drafts/ANA1/*.tex, commit 6acca2d4ea5dd21af72921d049b8eab9dcc750f9.
 PDF blob: 6094d4758c764f432dc96075d20eebe3ba3db0c6.
@@ -31,7 +31,7 @@ theorem d1_1 (x y : X) (a : 𝕜) :
 
 -- ANA1-P-1.2 [full_candidate]
 theorem p1_2 (x y : X) : |‖x‖ - ‖y‖| ≤ ‖x - y‖ := by
-  exact abs_norm_sub_norm_le' x y
+  exact abs_norm_sub_norm_le x y
 
 theorem p1_2_cont : Continuous (fun x : X => ‖x‖) := continuous_norm
 
@@ -93,11 +93,11 @@ theorem p2_2_closed {𝕜 : Type*} [RCLike 𝕜] [NormedSpace 𝕜 X]
   exact h.isComplete.completeSpace_coe
 
 theorem p2_2_finite {𝕜 : Type*} [RCLike 𝕜] [NormedSpace 𝕜 X]
-    [FiniteDimensional 𝕜 X] : CompleteSpace X := inferInstance
+    [FiniteDimensional 𝕜 X] : CompleteSpace X := FiniteDimensional.complete 𝕜 X
 
 theorem p2_2_finite_closed {𝕜 : Type*} [RCLike 𝕜] [NormedSpace 𝕜 X]
     (S : Submodule 𝕜 X) [FiniteDimensional 𝕜 S] : IsClosed (S : Set X) := by
-  exact?
+  exact Submodule.isClosed_of_finiteDimensional S
 
 -- ANA1-T-2.3 [full_candidate]
 theorem t2_3_cauchy [CompleteSpace X] (a : ℕ → X) :
@@ -111,7 +111,15 @@ theorem t2_3_tail_cauchy [CompleteSpace X] (a : ℕ → X) :
     SeriesConverges a ↔ ∀ ε : ℝ, 0 < ε → ∃ N : ℕ,
       ∀ m n : ℕ, N ≤ m → N ≤ n → ‖PartialSums a m - PartialSums a n‖ < ε := by
   rw [t2_3_cauchy]
-  simpa only [dist_eq_norm] using (Metric.cauchySeq_iff (u := PartialSums a))
+  constructor
+  · intro h ε hε
+    obtain ⟨N, hN⟩ := (Metric.cauchySeq_iff.mp h) ε hε
+    exact ⟨N, fun m n hm hn => by simpa only [dist_eq_norm] using hN m hm n hn⟩
+  · intro h
+    apply Metric.cauchySeq_iff.mpr
+    intro ε hε
+    obtain ⟨N, hN⟩ := h ε hε
+    exact ⟨N, fun m hm n hn => by simpa only [dist_eq_norm] using hN m n hm hn⟩
 
 theorem t2_3_abs [CompleteSpace X] (a : ℕ → X) (h : AbsConverges a) :
     Summable a ∧ SeriesConverges a ∧ ‖∑' n, a n‖ ≤ ∑' n, ‖a n‖ := by
@@ -123,7 +131,7 @@ theorem t2_3_tail [CompleteSpace X] (a : ℕ → X) (h : AbsConverges a) (N : �
     Summable (fun n => a (n+N)) ∧
       ‖∑' n, a (n+N)‖ ≤ ∑' n, ‖a (n+N)‖ := by
   have htail : Summable (fun n => ‖a (n+N)‖) := by
-    exact?
+    exact (summable_nat_add_iff N).mpr h
   exact ⟨htail.of_norm, by first | exact norm_tsum_le_tsum_norm htail | exact?⟩
 
 -- ANA1-T-2.4 [partial_candidate]
@@ -147,7 +155,12 @@ theorem p2_7_linear {𝕜 : Type*} [RCLike 𝕜] [NormedSpace 𝕜 X]
     (hb : Tendsto (PartialSums b) atTop (𝓝 t)) :
     Tendsto (PartialSums (fun n => c • a n + d • b n)) atTop (𝓝 (c • s + d • t)) := by
   have h := (ha.const_smul c).add (hb.const_smul d)
-  simpa [PartialSums, Finset.sum_add_distrib, Finset.smul_sum] using h
+  have heq : PartialSums (fun n => c • a n + d • b n) =
+      (fun n => c • PartialSums a n + d • PartialSums b n) := by
+    funext n
+    simp only [PartialSums, Finset.sum_add_distrib, Finset.smul_sum]
+  rw [heq]
+  exact h
 end Series
 
 -- ANA1-D-3.1 [full_candidate]
@@ -315,7 +328,7 @@ theorem t4_10_finite_net {K 𝕜 : Type*} [MetricSpace K] [RCLike 𝕜]
   calc
     ‖f m x - f n x‖ ≤ ‖f m x - f m y‖ + ‖f m y - f n x‖ := by simpa only [dist_eq_norm] using dist_triangle (f m x) (f m y) (f n x)
     _ ≤ ‖f m x - f m y‖ + (‖f m y - f n y‖ + ‖f n y - f n x‖) :=
-      add_le_add_left (by simpa only [dist_eq_norm] using dist_triangle (f m y) (f n y) (f n x)) _
+      add_le_add_right (by simpa only [dist_eq_norm] using dist_triangle (f m y) (f n y) (f n x)) _
     _ < ε := by rw [norm_sub_rev (f n y) (f n x)]; linarith
 
 -- ANA1-D-5.2 [partial_candidate]
@@ -338,7 +351,7 @@ theorem t5_4_deriv {𝕜 : Type*} [RCLike 𝕜]
     (hu : TendstoUniformlyOn f' g' atTop s)
     (hp : ∀ x ∈ s, Tendsto (fun n => f n x) atTop (𝓝 (g x)))
     (x : 𝕜) (hx : x ∈ s) : HasDerivAt g (g' x) x := by
-  exact hasDerivAt_of_tendstoUniformlyOn hs hu hd hp hx
+  exact hasDerivAt_of_tendstoUniformlyOn hs hu (Filter.Eventually.of_forall hd) hp hx
 
 -- ANA1-D-6.1 [full_candidate]
 def FunctionPartialSums {D X : Type*} [NormedAddCommGroup X]
@@ -355,7 +368,7 @@ theorem t6_2_tail {D X : Type*} [NormedAddCommGroup X] [CompleteSpace X]
     (f : ℕ → D → X) (M : ℕ → ℝ) (hM : Summable M)
     (h : ∀ n x, ‖f n x‖ ≤ M n) (N : ℕ) (x : D) :
     ‖∑' n, f (n+N) x‖ ≤ ∑' n, M (n+N) := by
-  have ht : Summable (fun n => M (n+N)) := by exact?
+  have ht : Summable (fun n => M (n+N)) := by exact (summable_nat_add_iff N).mpr hM
   exact tsum_of_norm_bounded ht.hasSum (fun n => h (n+N) x)
 
 -- ANA1-P-6.4 [partial_candidate]
@@ -367,8 +380,8 @@ theorem p6_4 {𝕜 : Type*} [RCLike 𝕜] (a b : ℕ → 𝕜) (N : ℕ) :
   induction N with
   | zero => simp
   | succ N ih =>
-    rw [Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_succ, ih]
-    ring
+    simp only [Finset.sum_range_succ] at ih ⊢
+    linear_combination ih
 
 -- ANA1-D-7.1 [partial_candidate]
 def PowerSum (a : ℕ → ℂ) (c z : ℂ) : ℂ := ∑' n, a n * (z-c)^n
@@ -427,7 +440,7 @@ theorem t9_2 (z w : ℂ) (x : ℝ) :
     Complex.exp (z+w) = Complex.exp z * Complex.exp w ∧
     Complex.exp 0 = 1 ∧ Complex.exp z ≠ 0 ∧
     Complex.exp (x : ℂ) = (Real.exp x : ℂ) :=
-  ⟨Complex.exp_add z w, Complex.exp_zero, Complex.exp_ne_zero,
+  ⟨Complex.exp_add z w, Complex.exp_zero, Complex.exp_ne_zero z,
     (Complex.ofReal_exp x).symm⟩
 
 -- ANA1-C-9.3 [full_candidate]
@@ -449,7 +462,7 @@ theorem p9_5_euler (z : ℂ) :
 theorem p9_5_real (x : ℝ) :
     Complex.cos (x : ℂ) = (Real.cos x : ℂ) ∧
     Complex.sin (x : ℂ) = (Real.sin x : ℂ) := by
-  constructor <;> exact?
+  exact ⟨(Complex.ofReal_cos x).symm, (Complex.ofReal_sin x).symm⟩
 
 -- ANA1-P-9.6 [partial_candidate]
 theorem p9_6_norm (z : ℂ) : ‖Complex.exp z‖ = Real.exp z.re := by
@@ -576,9 +589,9 @@ def FourierSumInterval (f : ℝ → ℂ) (N : ℕ) (x : ℝ) : ℂ :=
 -- printed Riemann interval identity.
 theorem p12_2_circle {T : ℝ} [Fact (0 < T)] :
     Orthonormal ℂ (fun n : ℤ =>
-      (fourierLp (T := T) 2 n : MeasureTheory.Lp ℂ 2
+      (AddCircle.fourierLp (T := T) 2 n : MeasureTheory.Lp ℂ 2
         (@AddCircle.haarAddCircle T inferInstance))) :=
-  orthonormal_fourier
+  AddCircle.orthonormal_fourier
 
 -- ANA1-D-12.3 [partial_candidate]
 def MeanSquare (f : ℝ → ℂ) : ℝ :=
@@ -612,7 +625,7 @@ def FejerKernel (N : ℕ) (t : ℝ) : ℂ :=
 -- The finite trigonometric-polynomial approximation and uniqueness consequences
 -- must still be extracted and connected to the manuscript.
 theorem c14_4_circle_dense {T : ℝ} [Fact (0 < T)] :
-    (Submodule.span ℂ (Set.range (@fourier T))).topologicalClosure = ⊤ :=
+    (Submodule.span ℂ (Set.range (@AddCircle.fourier T))).topologicalClosure = ⊤ :=
   span_fourier_closure_eq_top
 
 -- ANA1-T-15.1 [partial_candidate]
@@ -621,30 +634,30 @@ theorem c14_4_circle_dense {T : ℝ} [Fact (0 < T)] :
 -- finite intervals are additional obligations before full correspondence.
 theorem t15_1_parseval {T : ℝ} [Fact (0 < T)]
     (f : MeasureTheory.Lp ℂ 2 (@AddCircle.haarAddCircle T inferInstance)) :
-    (∑' n : ℤ, ‖fourierCoeff f n‖^2) =
+    (∑' n : ℤ, ‖AddCircle.fourierCoeff f n‖^2) =
       ∫ t : AddCircle T, ‖f t‖^2 ∂AddCircle.haarAddCircle :=
   tsum_sq_fourierCoeff f
 
 theorem t15_1_sum {T : ℝ} [Fact (0 < T)]
     (f : MeasureTheory.Lp ℂ 2 (@AddCircle.haarAddCircle T inferInstance)) :
-    HasSum (fun n : ℤ => fourierCoeff f n • fourierLp 2 n) f :=
-  hasSum_fourier_series_L2 f
+    HasSum (fun n : ℤ => AddCircle.fourierCoeff f n • AddCircle.fourierLp 2 n) f :=
+  AddCircle.hasSum_fourier_series_L2 f
 
 -- ANA1-P-15.2 [partial_candidate]
 -- General L² identity for the interval; Riemann piecewise-continuity-to-L²
 -- and symmetric partial sum convergence must be proved for the exact lecture target.
 theorem p15_2_interval_parseval {a b : ℝ} {f : ℝ → ℂ}
     (hab : a < b) (h : MemLp f 2 (volume.restrict (Ioc a b))) :
-    (∑' n : ℤ, ‖fourierCoeffOn hab f n‖^2) =
+    (∑' n : ℤ, ‖AddCircle.fourierCoeffOn hab f n‖^2) =
       (b-a)⁻¹ • ∫ x in a..b, ‖f x‖^2 :=
-  tsum_sq_fourierCoeffOn hab h
+  AddCircle.tsum_sq_fourierCoeffOn hab h
 
 -- ANA1-T-15.3 [partial_candidate]
 -- Once coefficient summability is proved, Mathlib yields convergence in C(T,ℂ).
 -- The C² derivative estimate and interval representation have not been formalized.
 theorem t15_3_summable {T : ℝ} [Fact (0 < T)]
-    (f : C(AddCircle T, ℂ)) (h : Summable (fourierCoeff f)) :
-    HasSum (fun n : ℤ => fourierCoeff f n • fourier n) f :=
+    (f : C(AddCircle T, ℂ)) (h : Summable (AddCircle.fourierCoeff f)) :
+    HasSum (fun n : ℤ => AddCircle.fourierCoeff f n • AddCircle.fourier n) f :=
   hasSum_fourier_series_of_summable h
 
 
@@ -808,8 +821,8 @@ theorem p14_6_integral_bound (f : ℝ → ℂ) (K : ℝ → ℝ)
 -- periodic space still need the Riemann/interval bridge.
 theorem c15_6_sq_summable {T : ℝ} [Fact (0 < T)]
     (f : MeasureTheory.Lp ℂ 2 (@AddCircle.haarAddCircle T inferInstance)) :
-    Summable (fun n : ℤ => ‖fourierCoeff f n‖^2) :=
-  (hasSum_sq_fourierCoeff f).summable
+    Summable (fun n : ℤ => ‖AddCircle.fourierCoeff f n‖^2) :=
+  (AddCircle.hasSum_sq_fourierCoeff f).summable
 
 
 -- ANA1-T-2.4 [full_candidate / supplement]
@@ -975,7 +988,7 @@ theorem c8_4_scalar {𝕜 : Type*} [RCLike 𝕜] (a : ℕ → 𝕜)
     a k = iteratedDeriv k (fun x : 𝕜 => ∑' n, a n*x^n) 0 / (k.factorial : 𝕜) := by
   let p := FormalMultilinearSeries.ofScalars 𝕜 a
   have hp : HasFPowerSeriesAt (fun x : 𝕜 => ∑' n, a n*x^n) p 0 := by
-    simpa [p, ← FormalMultilinearSeries.ofScalarsSum, FormalMultilinearSeries.ofScalarsSum_eq_tsum, smul_eq_mul]
+    simpa [p, FormalMultilinearSeries.ofScalarsSum, FormalMultilinearSeries.ofScalarsSum_eq_tsum, smul_eq_mul]
       using (p.hasFPowerSeriesOnBall hr).hasFPowerSeriesAt
   have ht := hp.analyticAt.hasFPowerSeriesAt
   have heq := hp.eq_formalMultilinearSeries ht
@@ -989,10 +1002,10 @@ theorem c8_4_unique {𝕜 : Type*} [RCLike 𝕜] (a b : ℕ → 𝕜)
   let p := FormalMultilinearSeries.ofScalars 𝕜 a
   let q := FormalMultilinearSeries.ofScalars 𝕜 b
   have hp : HasFPowerSeriesAt (fun x : 𝕜 => ∑' n, a n*x^n) p 0 := by
-    simpa [p, ← FormalMultilinearSeries.ofScalarsSum, FormalMultilinearSeries.ofScalarsSum_eq_tsum, smul_eq_mul]
+    simpa [p, FormalMultilinearSeries.ofScalarsSum, FormalMultilinearSeries.ofScalarsSum_eq_tsum, smul_eq_mul]
       using (p.hasFPowerSeriesOnBall ha).hasFPowerSeriesAt
   have hq : HasFPowerSeriesAt (fun x : 𝕜 => ∑' n, b n*x^n) q 0 := by
-    simpa [q, ← FormalMultilinearSeries.ofScalarsSum, FormalMultilinearSeries.ofScalarsSum_eq_tsum, smul_eq_mul]
+    simpa [q, FormalMultilinearSeries.ofScalarsSum, FormalMultilinearSeries.ofScalarsSum_eq_tsum, smul_eq_mul]
       using (q.hasFPowerSeriesOnBall hb).hasFPowerSeriesAt
   exact (FormalMultilinearSeries.ofScalars_series_eq_iff 𝕜 a b).1
     (hp.eq_formalMultilinearSeries_of_eventually hq h)
@@ -1009,7 +1022,7 @@ theorem t8_3_smooth_real (a : ℕ → ℝ)
   let p := FormalMultilinearSeries.ofScalars ℝ a
   have h := (p.hasFPowerSeriesOnBall hr).analyticAt_of_mem (y := x) (by simpa using hx)
   have ha : AnalyticAt ℝ (fun y : ℝ => ∑' n, a n*y^n) x := by
-    simpa [p, ← FormalMultilinearSeries.ofScalarsSum, FormalMultilinearSeries.ofScalarsSum_eq_tsum, smul_eq_mul] using h
+    simpa [p, FormalMultilinearSeries.ofScalarsSum, FormalMultilinearSeries.ofScalarsSum_eq_tsum, smul_eq_mul] using h
   exact ha.contDiffAt
 
 
@@ -1018,9 +1031,9 @@ theorem t10_4_analytic (a : ℕ → ℂ) (z : ℂ)
     (hz : (‖z‖₊ : ℝ≥0∞) < PowerRadius a) :
     AnalyticAt ℂ (PowerSum a 0) z := by
   let p := FormalMultilinearSeries.ofScalars ℂ a
-  have hpos : 0 < p.radius := lt_of_le_of_lt (zero_le _) hz
+  have hpos : 0 < p.radius := lt_of_le_of_lt (show 0 ≤ (‖z‖₊ : ℝ≥0∞) from bot_le) hz
   have h := (p.hasFPowerSeriesOnBall hpos).analyticAt_of_mem (y := z) (by simpa using hz)
-  simpa [p, PowerSum, ← FormalMultilinearSeries.ofScalarsSum, FormalMultilinearSeries.ofScalarsSum_eq_tsum, smul_eq_mul] using h
+  simpa [p, PowerSum, FormalMultilinearSeries.ofScalarsSum, FormalMultilinearSeries.ofScalarsSum_eq_tsum, smul_eq_mul] using h
 
 theorem t10_4_holomorphic (a : ℕ → ℂ) (z : ℂ)
     (hz : (‖z‖₊ : ℝ≥0∞) < PowerRadius a) :
@@ -1204,7 +1217,7 @@ theorem dlocal_le_add (upper : Bool) (f g : ℝ → ℝ) (l u e M N : ℝ)
   · simp only [DLocal, if_true]
     apply csSup_le hnf
     rintro y ⟨x,hx,rfl⟩
-    exact (h x hx).trans (add_le_add_right
+    exact (h x hx).trans (add_le_add_left
       (le_csSup hga (show g x ∈ g '' Icc l u from ⟨x,hx,rfl⟩)) e)
 
 theorem dsum_bound {a b : ℝ} (upper : Bool) (f : ℝ → ℝ) (P : DPartition a b)
@@ -1277,7 +1290,7 @@ theorem dintegral_le_add (a b : ℝ) (hab : a ≤ b)
     apply csSup_le (Set.range_nonempty _)
     rintro y ⟨P,rfl⟩
     exact (hcmp P).trans
-      (add_le_add_right (le_csSup hga ⟨P,rfl⟩) _)
+      (add_le_add_left (le_csSup hga ⟨P,rfl⟩) _)
   · simp only [DIntegral, if_true]
     have hh : sInf (Set.range (DSum (a:=a) (b:=b) true f)) - e*(b-a) ≤
         sInf (Set.range (DSum (a:=a) (b:=b) true g)) := by
@@ -1479,11 +1492,11 @@ theorem t6_5_uniform {D : Type*} (a : ℕ → D → ℂ) (b : ℕ → D → ℝ)
 theorem t7_5_uniform_segment (a : ℕ → ℂ) (S : ℂ)
     (ha : Tendsto (PartialSums a) atTop (𝓝 S)) :
     ∃ g : Set.Icc (0 : ℝ) 1 → ℂ,
-      Uniformly (fun n t => PartialSums (fun j => a j*((t : ℝ) : ℂ)^j) n) g ∧
+      Uniformly (fun n (t : Set.Icc (0 : ℝ) 1) => PartialSums (fun j => a j*((t : ℝ) : ℂ)^j) n) g ∧
       g ⟨1, by simp⟩ = S := by
   have hC := ha.cauchySeq
   have hunif : ∃ g : Set.Icc (0 : ℝ) 1 → ℂ,
-      Uniformly (fun n t => PartialSums (fun j => a j*((t : ℝ) : ℂ)^j) n) g := by
+      Uniformly (fun n (t : Set.Icc (0 : ℝ) 1) => PartialSums (fun j => a j*((t : ℝ) : ℂ)^j) n) g := by
     apply (t4_2 _).2
     intro ε hε
     obtain ⟨N,hN⟩ := (Metric.cauchySeq_iff.mp hC) (ε/2) (by linarith)
@@ -1701,11 +1714,11 @@ theorem p5_6_local {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Compl
       rcases Set.mem_insert_iff.mp hx with rfl | hx
       · exact hc
       · exact hKI hx
-    have hab : a ≤ b := hamin b hb
-    refine ⟨a,b,hab,⟨hamin c (by simp [S]),hbmax c (by simp [S])⟩,?_,?_⟩
+    have hab : a ≤ b := hamin hb
+    refine ⟨a,b,hab,⟨hamin (by simp [S]),hbmax (by simp [S])⟩,?_,?_⟩
     · intro x hx
       have hxs : x ∈ S := by simp [S,hx]
-      exact ⟨hamin x hxs,hbmax x hxs⟩
+      exact ⟨hamin hxs,hbmax hxs⟩
     · exact hconv.ordConnected.out (hSI ha) (hSI hb)
   have hlocal (K : Set ℝ) (hK : IsCompact K) (hKI : K ⊆ I) :
       ∃ F : ℝ → E, TendstoUniformlyOn f F atTop K := by
@@ -1837,9 +1850,9 @@ theorem p8_8_change_center (a : ℕ → ℂ) (w : ℂ)
       ((FormalMultilinearSeries.ofScalars ℂ a).changeOrigin w) w
       (PowerRadius a - ‖w‖₊) := by
   let p := FormalMultilinearSeries.ofScalars ℂ a
-  have hp : 0 < p.radius := lt_of_le_of_lt (zero_le _) hw
+  have hp : 0 < p.radius := lt_of_le_of_lt (show 0 ≤ (‖w‖₊ : ℝ≥0∞) from bot_le) hw
   have h := (p.hasFPowerSeriesOnBall hp).changeOrigin hw
-  simpa [p, PowerRadius, PowerSum, ← FormalMultilinearSeries.ofScalarsSum,
+  simpa [p, PowerRadius, PowerSum, FormalMultilinearSeries.ofScalarsSum,
     FormalMultilinearSeries.ofScalarsSum_eq_tsum, smul_eq_mul] using h
 
 theorem p8_8_change_center_sum (a : ℕ → ℂ) (w h : ℂ)
@@ -1985,6 +1998,7 @@ theorem dintegral_neg (a b : ℝ) (hab : a ≤ b) (upper : Bool) (f : ℝ → �
         have hp := le_csSup hna
           (show DSum false (fun x => -f x) P ∈ Set.range (DSum (a:=a) (b:=b) false (fun x => -f x)) from ⟨P,rfl⟩)
         rw [dsum_neg false f P hf] at hp
+        change -DSum true f P ≤ _ at hp
         linarith
       linarith
   · simp only [DIntegral, Bool.not_true, Bool.false_eq_true, if_false, if_true] at *
@@ -1996,6 +2010,7 @@ theorem dintegral_neg (a b : ℝ) (hab : a ≤ b) (upper : Bool) (f : ℝ → �
         have hp := csInf_le hnb
           (show DSum true (fun x => -f x) P ∈ Set.range (DSum (a:=a) (b:=b) true (fun x => -f x)) from ⟨P,rfl⟩)
         rw [dsum_neg true f P hf] at hp
+        change _ ≤ -DSum false f P at hp
         linarith
       linarith
     · apply le_csInf (Set.range_nonempty _)
@@ -2007,6 +2022,7 @@ theorem cdintegral_conj (a b : ℝ) (hab : a ≤ b) (f : ℝ → ℂ)
     (hf : CDIntegrable a b f) :
     CDIntegral a b (fun x => star (f x)) = star (CDIntegral a b f) := by
   have h := dintegral_neg a b hab false (fun x => (f x).im) hf.2.1
+  change DIntegral a b false (fun x => -(f x).im) = -DIntegral a b true (fun x => (f x).im) at h
   rw [← hf.2.2] at h
   unfold CDIntegral
   simp only [Complex.star_def, Complex.conj_re, Complex.conj_im, h, Bool.not_false,
@@ -2229,7 +2245,7 @@ theorem t1_5_cauchy (e : X ≃ₗ[𝕜] Y) (u : ℕ → X) :
     rw [map_sub] at hb
     have hmn := hN m hm n hn
     rw [dist_eq_norm] at hmn ⊢
-    exact (mul_lt_mul_left₀ hc).mp (hb.trans_lt hmn)
+    exact (mul_lt_mul_iff_left₀ hc).mp (hb.trans_lt hmn)
 end EquivalentNorms
 
 
@@ -2290,7 +2306,7 @@ theorem t3_8_inner {𝕜 : Type*} [RCLike 𝕜] (x y : EllTwo 𝕜) :
     inner 𝕜 y x = ∑' n, x n * star (y n) := by
   rw [lp.inner_eq_tsum]
   congr 1
-  funext n
+
   simp [RCLike.inner_apply, mul_comm]
 
 theorem t3_8_dense_finite_support {𝕜 : Type*} [RCLike 𝕜] :
