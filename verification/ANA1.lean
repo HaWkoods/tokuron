@@ -5526,6 +5526,170 @@ theorem p12_5_real_sum_D (f : ℝ → ℝ) (hf : DIntegrable (-Real.pi) Real.pi 
     push_cast
     ring
 
+
+
+-- Joining partitions does not require either restriction to be integrable.
+theorem dpart_join_gap {a b c : ℝ} (f : ℝ → ℝ)
+    (P : DPartition a b) (Q : DPartition b c) :
+    ∃ R : DPartition a c, DSum true f R-DSum false f R =
+      (DSum true f P-DSum false f P)+(DSum true f Q-DSum false f Q) := by
+  let r (k : ℕ) := if k≤P.n then P.point k else Q.point (k-P.n)
+  have hrQ (k : ℕ) : r (P.n+k)=Q.point k := by
+    by_cases hk : k=0
+    · subst k
+      simp [r,P.last,Q.first]
+    · rw [show r (P.n+k)=Q.point (P.n+k-P.n) by
+        simp [r,show ¬P.n+k≤P.n by omega]]
+      simp
+  have hrP (k : ℕ) (hk : k≤P.n) : r k=P.point k := if_pos hk
+  have hmono : Monotone r := by
+    intro i j hij
+    by_cases hj : j≤P.n
+    · rw [hrP i (hij.trans hj),hrP j hj]
+      exact P.mono hij
+    · by_cases hi : i≤P.n
+      · rw [hrP i hi,show r j=Q.point (j-P.n) by simp [r,hj]]
+        calc
+          _ ≤ P.point P.n := P.mono hi
+          _ = Q.point 0 := P.last.trans Q.first.symm
+          _ ≤ _ := Q.mono (Nat.zero_le _)
+      · simp only [r,if_neg hi,if_neg hj]
+        exact Q.mono (Nat.sub_le_sub_right hij _)
+  have hstrict (k : ℕ) (hk : k<P.n+Q.n) : r k<r (k+1) := by
+    by_cases h : k<P.n
+    · rw [hrP k h.le,hrP (k+1) (by omega)]
+      exact P.strict_step k h
+    · have he : k=P.n+(k-P.n) := by omega
+      have he' : k+1=P.n+(k-P.n+1) := by omega
+      rw [he,hrQ,show P.n+(k-P.n)+1=P.n+(k-P.n+1) by omega,hrQ]
+      exact Q.strict_step _ (by omega)
+  let R : DPartition a c := ⟨P.n+Q.n,r,hmono,by rw [hrP 0 (Nat.zero_le _),P.first],
+    by rw [hrQ,Q.last],hstrict⟩
+  refine ⟨R,?_⟩
+  rw [dsum_gap_eq_osc f R,dsum_gap_eq_osc f P,dsum_gap_eq_osc f Q]
+  change (∑ k ∈ Finset.range (P.n+Q.n), DOsc f (r k) (r (k+1))*(r (k+1)-r k)) =
+    (∑ k ∈ Finset.range P.n, DOsc f (P.point k) (P.point (k+1))*DPartWidth P k) +
+    (∑ k ∈ Finset.range Q.n, DOsc f (Q.point k) (Q.point (k+1))*DPartWidth Q k)
+  rw [Finset.sum_range_add]
+  have h1 : (∑ k ∈ Finset.range P.n, DOsc f (r k) (r (k+1))*(r (k+1)-r k)) =
+      ∑ k ∈ Finset.range P.n, DOsc f (P.point k) (P.point (k+1))*DPartWidth P k := by
+    apply Finset.sum_congr rfl
+    intro k hk
+    have h := Finset.mem_range.mp hk
+    rw [hrP k h.le,hrP (k+1) (by omega)]
+    rfl
+  have h2 : (∑ k ∈ Finset.range Q.n, DOsc f (r (P.n+k)) (r (P.n+k+1))*
+      (r (P.n+k+1)-r (P.n+k))) =
+      ∑ k ∈ Finset.range Q.n, DOsc f (Q.point k) (Q.point (k+1))*DPartWidth Q k := by
+    apply Finset.sum_congr rfl
+    intro k hk
+    rw [Nat.add_assoc,hrQ,hrQ]
+    rfl
+  rw [h1,h2]
+
+theorem dpart_gap_bound {a b : ℝ} (f : ℝ → ℝ) (P : DPartition a b)
+    (M : ℝ) (hf : ∀ x ∈ Icc a b, |f x|≤M) :
+    DSum true f P-DSum false f P≤2*M*(b-a) := by
+  rw [dsum_gap_eq_osc,← dpart_sum_width P,Finset.mul_sum]
+  apply Finset.sum_le_sum
+  intro i hi
+  have h := fun x hx => hf x (dpart_interval_subset P (Finset.mem_range.mp hi) hx)
+  have h1 := abs_le.mp (dlocal_bound true f _ _ M (P.mono (by omega)) h)
+  have h2 := abs_le.mp (dlocal_bound false f _ _ M (P.mono (by omega)) h)
+  apply mul_le_mul_of_nonneg_right _ (dpart_width_nonneg P i)
+  unfold DOsc
+  linarith [h1.2,h2.1]
+
+-- Bounded functions continuous on the open interval need not have
+-- one-sided limits at its endpoints. The two short end strips suffice.
+theorem dintegrable_continuous_interior_D (a b : ℝ) (hab : a≤b)
+    (f : ℝ → ℝ) (hb : DBounded a b f)
+    (hc : ∀ x ∈ Ioo a b, ContinuousAt f x) :
+    DIntegrable a b f := by
+  obtain ⟨M,hM,hMf⟩ := hb
+  apply (dgap_criterion a b hab f hb).2
+  intro ε hε
+  by_cases he : a=b
+  · subst b
+    obtain ⟨P⟩ := dpart_nonempty hab
+    exact ⟨P,(dpart_gap_bound f P M hMf).trans_lt (by simp [hε])⟩
+  have hab' : a<b := lt_of_le_of_ne hab he
+  let d := min ((b-a)/4) (ε/(16*(M+1)))
+  have hd : 0<d := lt_min (by linarith) (div_pos hε (by positivity))
+  have hd₁ : d≤(b-a)/4 := min_le_left _ _
+  have hd₂ : d≤ε/(16*(M+1)) := min_le_right _ _
+  have hm : a+d≤b-d := by linarith
+  have hcm : ContinuousOn f (Icc (a+d) (b-d)) := by
+    intro x hx
+    exact (hc x ⟨by linarith [hx.1],by linarith [hx.2]⟩).continuousWithinAt
+  have hmid := dintegrable_continuousOn _ _ hm f hcm
+  obtain ⟨Q,hQ⟩ := (dgap_criterion _ _ hm f hmid.1).1 hmid (ε/2) (by linarith)
+  obtain ⟨P⟩ := dpart_nonempty (show a≤a+d by linarith)
+  obtain ⟨R⟩ := dpart_nonempty (show b-d≤b by linarith)
+  have hP := dpart_gap_bound f P M (fun x hx => hMf x ⟨hx.1,by linarith [hx.2]⟩)
+  have hR := dpart_gap_bound f R M (fun x hx => hMf x ⟨by linarith [hx.1],hx.2⟩)
+  obtain ⟨L,hL⟩ := dpart_join_gap f P Q
+  obtain ⟨U,hU⟩ := dpart_join_gap f L R
+  have heps : d*(16*(M+1))≤ε := (le_div_iff₀ (by positivity)).mp hd₂
+  have hsmall : 4*M*d<ε/2 := by
+    nlinarith [mul_nonneg hM hd.le]
+  refine ⟨U,?_⟩
+  rw [hU,hL]
+  nlinarith
+
+-- Induction on a finite exceptional set. If a point lies in the open
+-- interval, split there; endpoints are handled by the preceding lemma.
+theorem dintegrable_finite_discontinuities_D (f : ℝ → ℝ) (S : Finset ℝ)
+    (a b : ℝ) (hab : a≤b) (hb : DBounded a b f)
+    (hc : ∀ x ∈ Ioo a b, x∉S → ContinuousAt f x) :
+    DIntegrable a b f := by
+  classical
+  induction S using Finset.induction_on generalizing a b with
+  | empty =>
+    exact dintegrable_continuous_interior_D a b hab f hb (fun x hx => hc x hx (by simp))
+  | insert z S hz ih =>
+    by_cases h : z∈Ioo a b
+    · obtain ⟨M,hM,hMf⟩ := hb
+      have hL : DIntegrable a z f := ih a z h.1.le
+        ⟨M,hM,fun x hx => hMf x ⟨hx.1,hx.2.trans h.2.le⟩⟩
+        (by
+          intro x hx hxS
+          apply hc x ⟨hx.1,hx.2.trans h.2⟩
+          simp [hxS,ne_of_lt hx.2])
+      have hR : DIntegrable z b f := ih z b h.2.le
+        ⟨M,hM,fun x hx => hMf x ⟨h.1.le.trans hx.1,hx.2⟩⟩
+        (by
+          intro x hx hxS
+          apply hc x ⟨h.1.trans hx.1,hx.2⟩
+          simp [hxS,ne_of_gt hx.1])
+      exact dintegrable_join_D a z b h.1.le h.2.le f hL hR
+    · apply ih a b hab hb
+      intro x hx hxS
+      apply hc x hx
+      have hne : x≠z := fun he => h (he ▸ hx)
+      simp [hxS,hne]
+
+theorem p15_2_piecewise_D (f : ℝ → ℂ)
+    (hp : Function.Periodic f (2*Real.pi))
+    (hb : ∃ M : ℝ, 0≤M ∧ ∀ x, ‖f x‖≤M)
+    (hc : ∃ S : Finset ℝ, ∀ x ∈ Ioo (-Real.pi) Real.pi, x∉S → ContinuousAt f x) :
+    CDIntegrable (-Real.pi) Real.pi f ∧
+    Tendsto (fun N : ℕ => MeanSquareNormD (fun x => f x-FourierSumD f N x)) atTop (𝓝 0) ∧
+    (2*Real.pi)⁻¹*DIntegral (-Real.pi) Real.pi false (fun x => ‖f x‖^2) =
+      ∑' k : ℤ, ‖FourierCoeffD f k‖^2 := by
+  obtain ⟨M,hM,hMf⟩ := hb
+  obtain ⟨S,hS⟩ := hc
+  have hr : DIntegrable (-Real.pi) Real.pi (fun x => (f x).re) :=
+    dintegrable_finite_discontinuities_D _ S _ _ fourier_interval_nonempty.le
+      ⟨M,hM,fun x _ => (Complex.abs_re_le_norm (f x)).trans (hMf x)⟩
+      (fun x hx hxs => Complex.continuous_re.continuousAt.comp (hS x hx hxs))
+  have hi : DIntegrable (-Real.pi) Real.pi (fun x => (f x).im) :=
+    dintegrable_finite_discontinuities_D _ S _ _ fourier_interval_nonempty.le
+      ⟨M,hM,fun x _ => (Complex.abs_im_le_norm (f x)).trans (hMf x)⟩
+      (fun x hx hxs => Complex.continuous_im.continuousAt.comp (hS x hx hxs))
+  have h : CDIntegrable (-Real.pi) Real.pi f := ⟨hr,hi⟩
+  exact ⟨h,t15_1_exact_D f h⟩
+
 -- Axiom audit of every declaration in this development file.
 #print axioms d1_1
 #print axioms p1_2
@@ -5955,5 +6119,10 @@ theorem p12_5_real_sum_D (f : ℝ → ℝ) (hf : DIntegrable (-Real.pi) Real.pi 
 #print axioms realFourier_zero_B
 #print axioms realFourier_pair_D
 #print axioms p12_5_real_sum_D
+#print axioms dpart_join_gap
+#print axioms dpart_gap_bound
+#print axioms dintegrable_continuous_interior_D
+#print axioms dintegrable_finite_discontinuities_D
+#print axioms p15_2_piecewise_D
 end
 end Tokuron.ANA1
