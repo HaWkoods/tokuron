@@ -2,6 +2,9 @@
 \documentclass[a4paper,11pt,nomag,dvipdfmx]{jsarticle}
 \input{../../tex/tokuron-preamble.tex}
 \usepackage{lmodern}
+% CUR: 講義間の強制改ページを廃止し、見出しと直後の本文を確保する。
+\renewcommand{\lecture}[1]{\par\Needspace{7\baselineskip}\section{#1}}
+\raggedbottom
 \tokuronheader{曲線と曲面}
 \title{曲線と曲面\\\large 学部2年次前期・全15回（増補確認版・執筆中）}
 \author{特論}
