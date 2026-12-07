@@ -15,7 +15,7 @@ chart gluing obligations. No assertion of complete manuscript coverage.
 
 namespace Tokuron.CUR
 open Set Filter Topology
-open scoped BigOperators Topology ENNReal
+open scoped BigOperators Topology ENNReal ContDiff
 noncomputable section
 set_option maxHeartbeats 2000000
 
@@ -130,7 +130,7 @@ theorem triple_reparam (v a b : V3) (p q r : ℝ) :
 -- CUR-D-1.1: interval smoothness via local smooth extensions.
 def SmoothCurve {n : ℕ} (I : Set ℝ) (γ : ℝ → V n) : Prop :=
   Convex ℝ I ∧ (interior I).Nonempty ∧
-  ∀ t ∈ I, ∃ U : Set ℝ, IsOpen U ∧ t ∈ U ∧ ContDiffOn ℝ ⊤ γ U
+  ∀ t ∈ I, ∃ U : Set ℝ, IsOpen U ∧ t ∈ U ∧ ContDiffOn ℝ ∞ γ U
 
 def RegularCurve {n : ℕ} (I : Set ℝ) (γ : ℝ → V n) : Prop :=
   SmoothCurve I γ ∧ ∀ t ∈ I, deriv γ t ≠ 0
@@ -143,8 +143,8 @@ structure Reparametrization (I J : Set ℝ) where
   invMapsTo : MapsTo invFun I J
   leftInv : ∀ t ∈ J, invFun (toFun t) = t
   rightInv : ∀ t ∈ I, toFun (invFun t) = t
-  smooth : ∀ t ∈ J, ∃ U : Set ℝ, IsOpen U ∧ t ∈ U ∧ ContDiffOn ℝ ⊤ toFun U
-  invSmooth : ∀ t ∈ I, ∃ U : Set ℝ, IsOpen U ∧ t ∈ U ∧ ContDiffOn ℝ ⊤ invFun U
+  smooth : ∀ t ∈ J, ∃ U : Set ℝ, IsOpen U ∧ t ∈ U ∧ ContDiffOn ℝ ∞ toFun U
+  invSmooth : ∀ t ∈ I, ∃ U : Set ℝ, IsOpen U ∧ t ∈ U ∧ ContDiffOn ℝ ∞ invFun U
 
 def OrientationPreserving {I J : Set ℝ} (φ : Reparametrization I J) : Prop :=
   ∀ t ∈ J, 0 < deriv φ.toFun t
@@ -177,7 +177,7 @@ theorem p1_3_regular {n : ℕ} {v : V n} {a : ℝ} (ha : a ≠ 0) :
 
 -- CUR-D-1.10
 def PeriodicCurve {n : ℕ} (γ : ℝ → V n) : Prop :=
-  ContDiff ℝ ⊤ γ ∧ ∃ P > 0, Function.Periodic γ P
+  ContDiff ℝ ∞ γ ∧ ∃ P > 0, Function.Periodic γ P
 
 def SimpleClosedImage {n : ℕ} (S : Set (V n)) : Prop :=
   ∃ (γ : ℝ → V n) (P : ℝ), 0 < P ∧ RegularCurve univ γ ∧
@@ -347,7 +347,7 @@ structure SurfaceChart (S : Set V3) where
   leftInv : ∀ q ∈ U, inverse (X q) = q
   rightInv : ∀ p ∈ W, X (inverse p) = p
   inverseContinuous : ContinuousOn inverse W
-  smooth : ContDiffOn ℝ ⊤ X U
+  smooth : ContDiffOn ℝ ∞ X U
   rankTwo : ∀ q ∈ U, Function.Injective (fderiv ℝ X q)
 
 def RegularSurface (S : Set V3) : Prop :=
@@ -359,7 +359,7 @@ def RegularSurface (S : Set V3) : Prop :=
 def tangentVelocities (S : Set V3) (p : V3) : Set V3 :=
   {v | ∃ (γ : ℝ → V3) (ε : ℝ), 0 < ε ∧
       γ 0 = p ∧ deriv γ 0 = v ∧
-      ContDiffOn ℝ ⊤ γ (Ioo (-ε) ε) ∧ MapsTo γ (Ioo (-ε) ε) S}
+      ContDiffOn ℝ ∞ γ (Ioo (-ε) ε) ∧ MapsTo γ (Ioo (-ε) ε) S}
 
 def chartTangent (X : V2 → V3) (q : V2) : Submodule ℝ V3 :=
   (fderiv ℝ X q).toLinearMap.range
@@ -374,7 +374,7 @@ theorem unitNormal_orthogonal (u v : V3) :
 
 -- CUR-D-7.7
 def SurfaceSmooth {m : ℕ} (S : Set V3) (f : V3 → V m) : Prop :=
-  ∀ C : SurfaceChart S, ContDiffOn ℝ ⊤ (f ∘ C.X) C.U
+  ∀ C : SurfaceChart S, ContDiffOn ℝ ∞ (f ∘ C.X) C.U
 
 -- CUR-D-7.5 and CUR-D-10.1
 def GlobalNormal (S : Set V3) (n : V3 → V3) : Prop :=
@@ -1136,6 +1136,339 @@ theorem p12_7_rank_one (k a b : ℝ) (hk : k ≠ 0) :
     k*a^2+(0:ℝ)*b^2=0 ↔ a=0 := by
   simp [hk, pow_eq_zero]
 
+
+/-! Local inverses of actual smooth scalar projections. Use the C∞ index
+rather than the analytic index ω. The open domain is allowed to contain
+endpoints of the original parameter interval. -/
+
+-- CUR-P-1.4: local graph coordinates for an actual smooth curve.
+theorem p1_4_open_graph {n : ℕ} (γ : ℝ → V n) (U : Set ℝ) (t : ℝ)
+    (hU : IsOpen U) (ht : t ∈ U) (hγ : ContDiffOn ℝ ∞ γ U)
+    (hv : deriv γ t ≠ 0) :
+    ∃ (j : Fin n) (W B : Set ℝ) (h : ℝ → ℝ),
+      IsOpen W ∧ t ∈ W ∧ W ⊆ U ∧ IsOpen B ∧
+      (∀ s ∈ W, γ s j ∈ B ∧ h (γ s j) = s) ∧
+      (∀ y ∈ B, h y ∈ W ∧ γ (h y) j = y) ∧
+      ContDiffOn ℝ ∞ h B ∧ ContDiffOn ℝ ∞ (γ ∘ h) B := by
+  classical
+  have hγt : ContDiffAt ℝ ∞ γ t := hγ.contDiffAt (hU.mem_nhds ht)
+  have hγd := hγt.differentiableAt (by simp)
+  have hcoord : ∃ j : Fin n, deriv γ t j ≠ 0 := by
+    by_contra! h
+    apply hv
+    funext j
+    exact h j
+  obtain ⟨j,hj⟩ := hcoord
+  let f : ℝ → ℝ := fun s => γ s j
+  have hf : ContDiffOn ℝ ∞ f U := (contDiffOn_pi.mp hγ) j
+  have hft : ContDiffAt ℝ ∞ f t := hf.contDiffAt (hU.mem_nhds ht)
+  have hdf : HasDerivAt f (deriv γ t j) t :=
+    (hasDerivAt_pi.mp hγd.hasDerivAt) j
+  let A : ℝ ≃L[ℝ] ℝ :=
+    ContinuousLinearEquiv.unitsEquivAut ℝ (Units.mk0 (deriv γ t j) hj)
+  have hA : HasFDerivAt f (A : ℝ →L[ℝ] ℝ) t := hdf.hasFDerivAt_equiv hj
+  let e := hft.toOpenPartialHomeomorph f hA (by simp)
+  have he : (e : ℝ → ℝ) = f := rfl
+  have htE : t ∈ e.source := hft.mem_toOpenPartialHomeomorph_source hA (by simp)
+  have hdcont : ContinuousOn (deriv f) U :=
+    hf.continuousOn_deriv_of_isOpen hU (by simp)
+  let W : Set ℝ := (U ∩ (deriv f) ⁻¹' ({0} : Set ℝ)ᶜ) ∩ e.source
+  have hW : IsOpen W := (hdcont.isOpen_inter_preimage hU
+    isClosed_singleton.isOpen_compl).inter e.open_source
+  have htW : t ∈ W := ⟨⟨ht, by simpa [hdf.deriv] using hj⟩, htE⟩
+  let B : Set ℝ := e.target ∩ e.symm ⁻¹' W
+  have hB : IsOpen B := e.continuousOn_symm.isOpen_inter_preimage e.open_target hW
+  have hleft : ∀ s ∈ W, f s ∈ B ∧ e.symm (f s) = s := by
+    intro s hs
+    have hse : s ∈ e.source := hs.2
+    have hl : e.symm (f s) = s := by rw [← he]; exact e.left_inv hse
+    refine ⟨⟨?_, ?_⟩, hl⟩
+    · rw [← he]; exact e.map_source hse
+    · change e.symm (f s) ∈ W
+      rw [hl]
+      exact hs
+  have hright : ∀ y ∈ B, e.symm y ∈ W ∧ f (e.symm y) = y := by
+    intro y hy
+    refine ⟨hy.2, ?_⟩
+    rw [← he]
+    exact e.right_inv hy.1
+  have hinv : ContDiffOn ℝ ∞ e.symm B := by
+    intro y hy
+    have hys : e.symm y ∈ W := hy.2
+    have hyU : e.symm y ∈ U := hys.1.1
+    have hfy : ContDiffAt ℝ ∞ f (e.symm y) :=
+      hf.contDiffAt (hU.mem_nhds hyU)
+    have hne : deriv f (e.symm y) ≠ 0 := by
+      simpa using hys.1.2
+    have hder : HasDerivAt f (deriv f (e.symm y)) (e.symm y) :=
+      (hfy.differentiableAt (by simp)).hasDerivAt
+    have hderE : HasDerivAt e (deriv f (e.symm y)) (e.symm y) := by
+      rw [he]; exact hder
+    have hfyE : ContDiffAt ℝ ∞ e (e.symm y) := by rw [he]; exact hfy
+    exact (e.contDiffAt_symm_deriv hne hy.1 hderE hfyE).contDiffWithinAt
+  refine ⟨j,W,B,e.symm,hW,htW,fun s hs => hs.1.1,hB,
+    hleft,hright,hinv,?_⟩
+  exact hγ.comp hinv (fun y hy => (hright y hy).1.1.1)
+
+-- Restrict the open graph theorem to the manuscript's actual interval.
+-- The conclusion gives a relative-open neighborhood, continuous
+-- two-sided inverse onto the image, and a smooth graph near every image point.
+theorem p1_6_local_inverse {n : ℕ} (I : Set ℝ) (γ : ℝ → V n)
+    (hγ : RegularCurve I γ) (t : ℝ) (ht : t ∈ I) :
+    ∃ (j : Fin n) (W B : Set ℝ) (h : ℝ → ℝ),
+      IsOpen W ∧ t ∈ W ∧ IsOpen B ∧
+      ContinuousOn γ (I ∩ W) ∧ InjOn γ (I ∩ W) ∧
+      ContinuousOn (fun x : V n => h (x j)) (γ '' (I ∩ W)) ∧
+      (∀ s ∈ I ∩ W, γ s j ∈ B ∧ h (γ s j) = s) ∧
+      (∀ x ∈ γ '' (I ∩ W), γ (h (x j)) = x) ∧
+      ContDiffOn ℝ ∞ (γ ∘ h) B ∧
+      (∀ y ∈ B, γ (h y) j = y) := by
+  obtain ⟨U,hU,htU,hs⟩ := hγ.1.2.2 t ht
+  obtain ⟨j,W,B,h,hW,htW,hWU,hB,hl,hr,hsm,hgraph⟩ :=
+    p1_4_open_graph γ U t hU htU hs (hγ.2 t ht)
+  have hcont : ContinuousOn γ (I ∩ W) :=
+    hs.continuousOn.mono (fun s hs => hWU hs.2)
+  have hproj : Continuous (fun x : V n => x j) := continuous_apply j
+  have hinv : ContinuousOn (fun x : V n => h (x j)) (γ '' (I ∩ W)) :=
+    hsm.continuousOn.comp hproj.continuousOn (by
+      rintro x ⟨s,hs,rfl⟩
+      exact (hl s hs.2).1)
+  refine ⟨j,W,B,h,hW,htW,hB,hcont,?_,hinv,?_,?_,hgraph,
+    fun y hy => (hr y hy).2⟩
+  · intro a ha b hb hab
+    have he := congrArg (fun x : V n => h (x j)) hab
+    simpa [(hl a ha.2).2,(hl b hb.2).2] using he
+  · exact fun s hs => hl s hs.2
+  · rintro x ⟨s,hs,rfl⟩
+    rw [(hl s hs.2).2]
+
+/-! Arc-length integral identities. These do not assume that the polygonal
+supremum equals the integral; that theorem remains an independent obligation. -/
+
+theorem enorm_continuous {n : ℕ} : Continuous (enorm : V n → ℝ) := by
+  unfold enorm sqnorm dot
+  fun_prop
+
+theorem speedIntegral_add {n : ℕ} (γ : ℝ → V n) (a c b : ℝ)
+    (hd : Continuous (deriv γ)) :
+    speedIntegral γ a c + speedIntegral γ c b = speedIntegral γ a b := by
+  unfold speedIntegral
+  have hc := enorm_continuous.comp hd
+  exact intervalIntegral.integral_add_adjacent_intervals
+    (hc.intervalIntegrable a c) (hc.intervalIntegrable c b)
+
+def arcLengthParameter {n : ℕ} (γ : ℝ → V n) (t₀ : ℝ) (t : ℝ) : ℝ :=
+  speedIntegral γ t₀ t
+
+-- CUR-T-2.3: actual arc-length parameter derivative and strict monotonicity
+-- for a globally C¹ regular curve. Smooth inverse and interval restriction
+-- are handled separately.
+theorem t2_3_arc_parameter {n : ℕ} (γ : ℝ → V n) (t₀ : ℝ)
+    (hd : Continuous (deriv γ)) (hv : ∀ t, deriv γ t ≠ 0) :
+    (∀ t, HasDerivAt (arcLengthParameter γ t₀) (enorm (deriv γ t)) t) ∧
+      StrictMono (arcLengthParameter γ t₀) := by
+  have hs : ∀ t, HasDerivAt (arcLengthParameter γ t₀) (enorm (deriv γ t)) t := by
+    intro t
+    exact continuous_primitive_derivative
+      (fun x => enorm (deriv γ x)) (enorm_continuous.comp hd) t₀ t
+  refine ⟨hs, strictMono_of_deriv_pos ?_⟩
+  intro t
+  rw [(hs t).deriv]
+  exact enorm_pos (hv t)
+
+theorem t2_3_unit_parameter_unique (φ : ℝ → ℝ) (s₀ : ℝ)
+    (hd : Differentiable ℝ φ)
+    (hpos : ∀ s, 0 < deriv φ s) (hunit : ∀ s, |deriv φ s| = 1) :
+    ∀ s, φ s = s + (φ s₀ - s₀) := by
+  have hz : ∀ s, deriv φ s = 1 := by
+    intro s
+    simpa [abs_of_pos (hpos s)] using hunit s
+  have h : ∀ s, HasDerivAt (fun t => φ t - t) 0 s := by
+    intro s
+    simpa [hz s] using (hd s).hasDerivAt.sub (hasDerivAt_id s)
+  intro s
+  have hconst := is_const_of_deriv_eq_zero
+    (fun t => (h t).differentiableAt) (fun t => (h t).deriv) s s₀
+  linarith
+
+-- CUR-P-2.9: exact shift of the primitive of a continuous periodic speed.
+theorem periodic_primitive_shift (f : ℝ → ℝ) (hf : Continuous f)
+    (P t : ℝ) (hP : Function.Periodic f P) :
+    (∫ x in (0:ℝ)..(t+P), f x) =
+      (∫ x in (0:ℝ)..t, f x) + ∫ x in (0:ℝ)..P, f x := by
+  have hshift : (∫ x in (0:ℝ)..t, f x) = ∫ x in P..(t+P), f x := by
+    calc
+      (∫ x in (0:ℝ)..t, f x) = ∫ x in (0:ℝ)..t, f (x+P) := by
+        congr 1
+        funext x
+        exact (hP x).symm
+      _ = ∫ x in P..(t+P), f x := by
+        simpa using intervalIntegral.integral_comp_add_right f P
+  rw [hshift, add_comm]
+  exact (intervalIntegral.integral_add_adjacent_intervals
+    (hf.intervalIntegrable 0 P) (hf.intervalIntegrable P (t+P))).symm
+
+-- CUR-P-2.11: finite telescoping of the actual speed integrals.
+-- No statement about the polygonal supremum is inferred from this alone.
+theorem speedIntegral_telescoping {n : ℕ} (γ : ℝ → V n)
+    (t : ℕ → ℝ) (m : ℕ) (hc : Continuous (deriv γ)) :
+    ∑ j ∈ Finset.range m, speedIntegral γ (t j) (t (j+1)) =
+      speedIntegral γ (t 0) (t m) := by
+  induction m with
+  | zero => simp [speedIntegral]
+  | succ m ih =>
+    rw [Finset.sum_range_succ, ih]
+    exact speedIntegral_add γ (t 0) (t m) (t (m+1)) hc
+
+-- CUR-C-3.10: the closing tangent-angle condition forces the total
+-- curvature integral to be an integral multiple of 2π.
+theorem c3_10_angle (k : ℝ → ℝ) (L θ₀ : ℝ)
+    (hclose : angleVector (tangentAngle k 0 θ₀ L) = angleVector θ₀) :
+    ∃ m : ℤ, (∫ s in (0:ℝ)..L, k s) = (m : ℝ)*(2*Real.pi) := by
+  have hc := congrFun hclose (0 : Fin 2)
+  have hs := congrFun hclose (1 : Fin 2)
+  change Real.cos (tangentAngle k 0 θ₀ L) = Real.cos θ₀ at hc
+  change Real.sin (tangentAngle k 0 θ₀ L) = Real.sin θ₀ at hs
+  have hcos : Real.cos (tangentAngle k 0 θ₀ L - θ₀) = 1 := by
+    rw [Real.cos_sub,hc,hs]
+    nlinarith [Real.sin_sq_add_cos_sq θ₀]
+  obtain ⟨m,hm⟩ := (Real.cos_eq_one_iff _).mp hcos
+  refine ⟨m,?_⟩
+  unfold tangentAngle at hm
+  linarith
+
+/-! Genuine geometric definitions: extend the pointwise shape operator to
+the tangent submodule when its range is known. This bridge makes the
+ambient derivative and the manuscript's tangent operator distinct. -/
+
+-- CUR-P-10.12: conjugation of the derivative of the normal under a rigid
+-- motion, using actual differentiable ambient extensions.
+theorem p10_12_conjugate (Q : V3 ≃L[ℝ] V3) (b p : V3)
+    (n nt : V3 → V3) (hn : DifferentiableAt ℝ n p)
+    (hnt : DifferentiableAt ℝ nt (Q p+b))
+    (heq : (fun x => nt (Q x+b)) =ᶠ[𝓝 p] (fun x => Q (n x))) :
+    ∀ v : V3, fderiv ℝ nt (Q p+b) (Q v) = Q (fderiv ℝ n p v) := by
+  have hQ : HasFDerivAt (fun x => Q x+b) (Q : V3 →L[ℝ] V3) p :=
+    (Q : V3 →L[ℝ] V3).hasFDerivAt.add_const b
+  have hleft := hnt.hasFDerivAt.comp p hQ
+  have hright := (Q : V3 →L[ℝ] V3).hasFDerivAt.comp p hn.hasFDerivAt
+  have h := hleft.unique (hright.congr_of_eventuallyEq heq)
+  intro v
+  exact congrArg (fun F : V3 →L[ℝ] V3 => F v) h
+
+-- CUR-P-8.6: equality of all bilinear evaluations is equivalent to
+-- equality of their coordinate matrices, not just equality on a basis
+-- assumed in advance.
+def evalBilinear (G : Matrix (Fin 2) (Fin 2) ℝ) (a b : V2) : ℝ :=
+  ∑ i, ∑ j, a i * G i j * b j
+
+theorem bilinear_matrix_eq_iff (G H : Matrix (Fin 2) (Fin 2) ℝ) :
+    (∀ a b : V2, evalBilinear G a b = evalBilinear H a b) ↔ G = H := by
+  constructor
+  · intro h
+    ext i j
+    let e : Fin 2 → V2 := fun k l => if k=l then 1 else 0
+    have he := h (e i) (e j)
+    fin_cases i <;> fin_cases j <;>
+      simpa [evalBilinear,e,Fin.sum_univ_succ] using he
+  · rintro rfl
+    exact fun _ _ => rfl
+
+theorem bilinear_matrix_change (G P : Matrix (Fin 2) (Fin 2) ℝ) (a b : V2) :
+    evalBilinear (P.transpose * G * P) a b =
+      evalBilinear G (P.mulVec a) (P.mulVec b) := by
+  simp [evalBilinear,Matrix.mul_apply,Matrix.mulVec,Matrix.transpose_apply,
+    dotProduct,Fin.sum_univ_succ] <;> ring
+
+theorem p8_6_isometry_matrix (G H P : Matrix (Fin 2) (Fin 2) ℝ) :
+    (∀ a b : V2, evalBilinear G a b =
+      evalBilinear H (P.mulVec a) (P.mulVec b)) ↔
+      G = P.transpose * H * P := by
+  rw [← bilinear_matrix_eq_iff]
+  simp only [bilinear_matrix_change]
+
+-- CUR-P-8.12: compactness argument for continuous positive quadratic forms.
+-- The unit-sphere compactness and homogeneity are encoded by the actual
+-- norm of the finite-dimensional domain.
+theorem uniform_quadratic_bounds {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    (C : Set V2) (hC : IsCompact C) (hCn : C.Nonempty)
+    (Q : V2 → E → ℝ) (hQ : Continuous (Function.uncurry Q))
+    (hpos : ∀ x ∈ C, ∀ a, a ≠ 0 → 0 < Q x a)
+    (hhom : ∀ x a (r : ℝ), Q x (r • a) = r^2 * Q x a)
+    (hE : (Metric.sphere (0:E) 1).Nonempty) :
+    ∃ m M : ℝ, 0 < m ∧ m ≤ M ∧
+      ∀ x ∈ C, ∀ a, m*‖a‖^2 ≤ Q x a ∧ Q x a ≤ M*‖a‖^2 := by
+  let S := C ×ˢ Metric.sphere (0:E) 1
+  have hS : IsCompact S := hC.prod (isCompact_sphere _ _)
+  have hSn : S.Nonempty := hCn.prod hE
+  obtain ⟨p,hp,hmin⟩ := hS.exists_isMinOn hSn hQ.continuousOn
+  obtain ⟨q,hq,hmax⟩ := hS.exists_isMaxOn hSn hQ.continuousOn
+  have hp1 : ‖p.2‖ = 1 := by simpa [Metric.mem_sphere, dist_zero_right] using hp.2
+  have hp0 : p.2 ≠ 0 := by
+    intro hz
+    simp [hz] at hp1
+  let m := Q p.1 p.2
+  let M := Q q.1 q.2
+  have hm : 0 < m := hpos p.1 hp.1 p.2 hp0
+  have hmM : m ≤ M := hmin hq
+  refine ⟨m,M,hm,hmM,?_⟩
+  intro x hx a
+  by_cases ha : a = 0
+  · subst a
+    have hz := hhom x (0:E) 0
+    simp at hz
+    simp [hz]
+  · have hn : 0 < ‖a‖ := norm_pos_iff.mpr ha
+    let u := ‖a‖⁻¹ • a
+    have hu : ‖u‖ = 1 := by
+      simp [u,norm_smul,Real.norm_eq_abs,abs_of_pos hn,hn.ne']
+    have hxu : (x,u) ∈ S := ⟨hx,by simpa [Metric.mem_sphere,dist_zero_right] using hu⟩
+    have hlo : m ≤ Q x u := hmin hxu
+    have hhi : Q x u ≤ M := hmax hxu
+    have hscale : ‖a‖ • u = a := by
+      simp [u,smul_smul,hn.ne']
+    have hqa : Q x a = ‖a‖^2*Q x u := by
+      rw [← hhom x u ‖a‖,hscale]
+    rw [hqa]
+    exact ⟨by nlinarith [mul_le_mul_of_nonneg_left hlo (sq_nonneg ‖a‖)],
+      by nlinarith [mul_le_mul_of_nonneg_left hhi (sq_nonneg ‖a‖)]⟩
+
+/-! Intrinsic distance definition, with explicit finite path partitions.
+We do not define it using the ambient Euclidean distance. -/
+
+-- CUR-D-15.11
+structure PiecewiseSmoothPath (S : Set V3) (p q : V3) where
+  γ : ℝ → V3
+  start : γ 0 = p
+  finish : γ 1 = q
+  stays : MapsTo γ (Icc 0 1) S
+  continuous : ContinuousOn γ (Icc 0 1)
+  parts : Partition 0 1
+  smoothPieces : ∀ j : Fin parts.m, ContDiffOn ℝ 1 γ
+    (Icc (parts.t j.castSucc) (parts.t j.succ))
+
+def intrinsicDistance (S : Set V3) (p q : V3) : ℝ≥0∞ :=
+  sInf (Set.range (fun c : PiecewiseSmoothPath S p q => curveLength c.γ 0 1))
+
+-- CUR-P-15.12: the ambient chord is a lower bound for the actual
+-- extended intrinsic path infimum, even if there is no admissible path.
+theorem p15_12_intrinsic_lower (S : Set V3) (p q : V3) :
+    ENNReal.ofReal (enorm (q-p)) ≤ intrinsicDistance S p q := by
+  unfold intrinsicDistance
+  apply le_sInf
+  rintro x ⟨c,rfl⟩
+  have h := p2_7_chord c.γ (a:=0) (b:=1) (by norm_num)
+  simpa [c.start,c.finish] using h
+
+-- CUR-P-15.9: a differentiable real length functional has zero derivative
+-- at a local minimum. The geometric first-variation identity is a
+-- distinct missing proof, not a hypothesis hidden in this theorem.
+theorem p15_9_stationary_scalar (L : ℝ → ℝ) (t d : ℝ)
+    (hmin : IsLocalMin L t) (hd : HasDerivAt L d t) : d = 0 := by
+  rw [← hd.deriv]
+  exact hmin.deriv_eq_zero
+
 end
 end Tokuron.CUR
 
@@ -1297,4 +1630,24 @@ namespace Tokuron.CUR
 #print axioms p11_2_normal_change
 #print axioms p12_7_two_lines
 #print axioms p12_7_rank_one
+#print axioms p1_4_open_graph
+#print axioms p1_6_local_inverse
+#print axioms enorm_continuous
+#print axioms speedIntegral_add
+#print axioms arcLengthParameter
+#print axioms t2_3_arc_parameter
+#print axioms t2_3_unit_parameter_unique
+#print axioms periodic_primitive_shift
+#print axioms speedIntegral_telescoping
+#print axioms c3_10_angle
+#print axioms p10_12_conjugate
+#print axioms evalBilinear
+#print axioms bilinear_matrix_eq_iff
+#print axioms bilinear_matrix_change
+#print axioms p8_6_isometry_matrix
+#print axioms uniform_quadratic_bounds
+#print axioms PiecewiseSmoothPath
+#print axioms intrinsicDistance
+#print axioms p15_12_intrinsic_lower
+#print axioms p15_9_stationary_scalar
 end Tokuron.CUR

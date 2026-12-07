@@ -67,8 +67,8 @@
     }
   ],
   "target_count": 105,
-  "partial_candidate_count": 69,
-  "unformalized_count": 36,
+  "partial_candidate_count": 81,
+  "unformalized_count": 24,
   "complete_verified_count": 0,
   "execution": "not run; local Lean/lake absent and container DNS resolution to github.com failed; Mathlib source interfaces inspected through GitHub connector",
   "audit_declarations": [
@@ -228,7 +228,27 @@
     "gram_change_entries",
     "p11_2_normal_change",
     "p12_7_two_lines",
-    "p12_7_rank_one"
+    "p12_7_rank_one",
+    "p1_4_open_graph",
+    "p1_6_local_inverse",
+    "enorm_continuous",
+    "speedIntegral_add",
+    "arcLengthParameter",
+    "t2_3_arc_parameter",
+    "t2_3_unit_parameter_unique",
+    "periodic_primitive_shift",
+    "speedIntegral_telescoping",
+    "c3_10_angle",
+    "p10_12_conjugate",
+    "evalBilinear",
+    "bilinear_matrix_eq_iff",
+    "bilinear_matrix_change",
+    "p8_6_isometry_matrix",
+    "uniform_quadratic_bounds",
+    "PiecewiseSmoothPath",
+    "intrinsicDistance",
+    "p15_12_intrinsic_lower",
+    "p15_9_stationary_scalar"
   ],
   "targets": [
     {
@@ -287,8 +307,11 @@
       "id": "CUR-P-1.4",
       "title": "局所グラフ表示",
       "lecture": 1,
-      "status": "not_formalized",
-      "declarations": [],
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "p1_4_open_graph",
+        "p1_6_local_inverse"
+      ],
       "statement_tex": "正則曲線は各パラメータ値の近傍で，ある座標を独立変数とする滑らかなグラフとして表示できる．",
       "source": {
         "path": "lectures/CUR/01.tex",
@@ -301,8 +324,10 @@
       "id": "CUR-P-1.6",
       "title": "正則点の局所単射性",
       "lecture": 1,
-      "status": "not_formalized",
-      "declarations": [],
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "p1_6_local_inverse"
+      ],
       "statement_tex": "正則曲線 $\\gamma$ とパラメータ値 $t_0$ に対し，$\\gamma$ がその像への同相写像となるような $t_0$ の相対開近傍 $J$ が存在する．",
       "source": {
         "path": "lectures/CUR/01.tex",
@@ -399,8 +424,12 @@
       "id": "CUR-T-2.3",
       "title": "弧長パラメータ",
       "lecture": 2,
-      "status": "not_formalized",
-      "declarations": [],
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "arcLengthParameter",
+        "t2_3_arc_parameter",
+        "t2_3_unit_parameter_unique"
+      ],
       "statement_tex": "正則曲線には単位速度の再パラメータ化が存在し，向きを保つ単位速度パラメータは定数の加算を除いて一意である．",
       "source": {
         "path": "lectures/CUR/02.tex",
@@ -413,8 +442,10 @@
       "id": "CUR-P-2.5",
       "title": "長さの加法性",
       "lecture": 2,
-      "status": "not_formalized",
-      "declarations": [],
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "speedIntegral_add"
+      ],
       "statement_tex": "$a<c<b$ とすると $C^1$ 級曲線について $L(\\gamma|_{[a,b]})=L(\\gamma|_{[a,c]})+L(\\gamma|_{[c,b]})$ が成り立つ．また正則でなくても長さ公式は成立する．",
       "source": {
         "path": "lectures/CUR/02.tex",
@@ -443,8 +474,10 @@
       "id": "CUR-P-2.9",
       "title": "周期曲線の弧長表示",
       "lecture": 2,
-      "status": "not_formalized",
-      "declarations": [],
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "periodic_primitive_shift"
+      ],
       "statement_tex": "正則な $P$ 周期曲線 $\\gamma:\\mathbb R\\to\\mathbb R^n$ の一周期の長さを $L>0$ とすれば，弧長表示 $\\alpha$ は $\\mathbb R$ 全体で定義され，$L$ 周期である．",
       "source": {
         "path": "lectures/CUR/02.tex",
@@ -457,8 +490,10 @@
       "id": "CUR-P-2.11",
       "title": "区分的に滑らかな曲線",
       "lecture": 2,
-      "status": "not_formalized",
-      "declarations": [],
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "speedIntegral_telescoping"
+      ],
       "statement_tex": "連続な曲線 $\\gamma:[a,b]\\to\\mathbb R^n$ に対して有限分割 $a=t_0<\\cdots<t_m=b$ が存在し，各閉小区間への制限が $C^1$ 級であるとする．このとき\n\\[\n L(\\gamma)=\\sum_{j=1}^m\n                 \\int_{t_{j-1}}^{t_j}|\\gamma'(t)|\\,dt .\n\\]",
       "source": {
         "path": "lectures/CUR/02.tex",
@@ -575,8 +610,10 @@
       "id": "CUR-C-3.10",
       "title": "閉曲線の全曲率",
       "lecture": 3,
-      "status": "not_formalized",
-      "declarations": [],
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "c3_10_angle"
+      ],
       "statement_tex": "正則な $P$ 周期平面曲線を弧長表示し，一周期の長さを $L$ とすると，\n\\[\n \\int_0^L \\kappa(s)\\,ds=2\\pi m\\quad(m\\in\\mathbb Z)\n\\]\nである．",
       "source": {
         "path": "lectures/CUR/03.tex",
@@ -1107,8 +1144,13 @@
       "id": "CUR-P-8.6",
       "title": "曲面間の微分と計量行列",
       "lecture": 8,
-      "status": "not_formalized",
-      "declarations": [],
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "evalBilinear",
+        "bilinear_matrix_eq_iff",
+        "bilinear_matrix_change",
+        "p8_6_isometry_matrix"
+      ],
       "statement_tex": "曲面間の微分同相 $f$ が座標 $X,Y$ の下で $\\psi=Y^{-1}\\circ f\\circ X$ と表されるとする．$f$ が局所等長写像であるための必要十分条件は\n\\[\n G_X(q)=D\\psi(q)^tG_Y(\\psi(q))D\\psi(q)\n\\]\nである．",
       "source": {
         "path": "lectures/CUR/08.tex",
@@ -1153,8 +1195,10 @@
       "id": "CUR-P-8.12",
       "title": "計量の局所比較",
       "lecture": 8,
-      "status": "not_formalized",
-      "declarations": [],
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "uniform_quadratic_bounds"
+      ],
       "statement_tex": "座標定義域のコンパクト部分 $C$ 上である定数 $0<m\\le M<\\infty$ が存在し，\n\\[\n m|a|^2\\le a^tG(q)a\\le M|a|^2\n       \\quad(q\\in C,\\ a\\in\\mathbb R^2)\n\\]\nが成り立つ．",
       "source": {
         "path": "lectures/CUR/08.tex",
@@ -1336,8 +1380,10 @@
       "id": "CUR-P-10.12",
       "title": "剛体運動と形作用素",
       "lecture": 10,
-      "status": "not_formalized",
-      "declarations": [],
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "p10_12_conjugate"
+      ],
       "statement_tex": "曲面を $\\Phi(p)=Qp+b$（$Q$ は直交行列）で移し，法線を $\\widetilde n(\\Phi(p))=Qn(p)$ と定める．このとき\n\\[\n \\widetilde A_{\\Phi(p)}=QA_pQ^{-1}\n\\]\nが接平面上の線形写像として成り立つ．",
       "source": {
         "path": "lectures/CUR/10.tex",
@@ -1849,8 +1895,10 @@
       "id": "CUR-P-15.9",
       "title": "最短曲線の必要条件",
       "lecture": 15,
-      "status": "not_formalized",
-      "declarations": [],
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "p15_9_stationary_scalar"
+      ],
       "statement_tex": "正則な滑らかな曲線が固定端点間で長さを最小にするなら，弧長表示では測地線である．",
       "source": {
         "path": "lectures/CUR/15.tex",
@@ -1863,8 +1911,11 @@
       "id": "CUR-D-15.11",
       "title": "曲面内の距離",
       "lecture": 15,
-      "status": "not_formalized",
-      "declarations": [],
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "PiecewiseSmoothPath",
+        "intrinsicDistance"
+      ],
       "statement_tex": "道連結な正則曲面上の二点 $p,q$ に対し，$p$ と $q$ を結ぶ区分的に滑らかな経路の長さの下限を $d_S(p,q)$ とする．",
       "source": {
         "path": "lectures/CUR/15.tex",
@@ -1879,7 +1930,8 @@
       "lecture": 15,
       "status": "partial_candidate_unexecuted",
       "declarations": [
-        "p15_12_lower_bound"
+        "p15_12_lower_bound",
+        "p15_12_intrinsic_lower"
       ],
       "statement_tex": "$d_S$ は有限値の距離となり，$|p-q|\\le d_S(p,q)$ が成り立つ．また各点 $p$ の十分小さい座標近傍では，座標 $q=X(a)$，$p=X(a_0)$ に対してある $C>0$ により $d_S(p,q)\\le C|a-a_0|$ となる．",
       "source": {
@@ -1898,6 +1950,7 @@
     "Shape operator ambient linear map is only a pointwise model, not a complete intrinsic tangent-space construction.",
     "No execution request until all targets covered and checked.",
     "Analytic bridge additions prove derivative identities and local ODE existence candidates, but global intervals, regularity, uniqueness and manifold correspondence are incomplete.",
-    "Gauss–Codazzi coefficient proof now included from moving-frame mixed derivative compatibility; smooth chart-to-frame construction and proof of the exact compatibility hypotheses from the geometric definitions remain to be connected."
+    "Gauss–Codazzi coefficient proof now included from moving-frame mixed derivative compatibility; smooth chart-to-frame construction and proof of the exact compatibility hypotheses from the geometric definitions remain to be connected.",
+    "Corrected ContDiff order from ⊤ (analytic ω) to ∞ (smooth). Added actual local scalar inverse/graph candidates, arc-length primitive identities (not polygonal length equality), bilinear coordinate criterion, compactness bounds (ambient norm must be identified with Euclidean length), intrinsic path infimum and chord lower bound. Full smoothness/interval and geometric compatibility obligations remain."
   ]
 }
