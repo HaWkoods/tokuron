@@ -2274,7 +2274,8 @@ theorem d3_4_one_norm {𝕜 : Type*} [RCLike 𝕜] (a : EllOne 𝕜) :
 theorem d3_4_czero_norm {𝕜 : Type*} [RCLike 𝕜] (a : CZeroSpace 𝕜) :
     ‖a‖ = ⨆ n, ‖a n‖ := by
   change ‖a.toBCF‖ = _
-  exact?
+  rw [BoundedContinuousFunction.norm_eq_iSup_norm]
+  rfl
 
 
 -- ANA1-T-3.5 [full_candidate / supplement]
@@ -2417,6 +2418,107 @@ theorem p10_7_real_similarity (f : ℂ → ℂ) (z d : ℂ)
     rw [hL,hL,RCLike.norm_sq_eq_def]
     simp only [Complex.mul_re,Complex.mul_im,RCLike.re_to_complex,RCLike.im_to_complex]
     ring
+
+
+-- ANA1-P-6.8 [full_candidate / supplement]
+-- The bounded function space is the genuine Banach algebra lp ∞ on
+-- an arbitrary index type. No continuity assumption on the functions.
+theorem p6_8_bounded_product {D : Type*}
+    (f g : ℕ → BoundedFunctions D ℂ)
+    (hf : Summable (fun n => ‖f n‖)) (hg : Summable (fun n => ‖g n‖)) :
+    Summable (fun n => ‖∑ k ∈ Finset.range (n+1), f k*g (n-k)‖) ∧
+    TendstoUniformly
+      (fun N x => ∑ n ∈ Finset.range N,
+        ∑ k ∈ Finset.range (n+1), f k x*g (n-k) x)
+      (fun x => (∑' n, f n x)*(∑' n, g n x)) atTop := by
+  let h (n : ℕ) : BoundedFunctions D ℂ :=
+    ∑ k ∈ Finset.range (n+1), f k*g (n-k)
+  obtain ⟨hh,hs⟩ := p6_8_banach_ring f g hf hg
+  have hpoint (u : ℕ → BoundedFunctions D ℂ) (hu : Summable (fun n => ‖u n‖)) (x : D) :
+      (∑' n, u n) x = ∑' n, u n x := by
+    let ev : BoundedFunctions D ℂ →L[ℂ] ℂ :=
+      (show BoundedFunctions D ℂ →ₗ[ℂ] ℂ from
+        { toFun := fun v => v x
+          map_add' := fun _ _ => rfl
+          map_smul' := fun _ _ => rfl }).mkContinuous 1
+        (fun v => by simpa using lp.norm_apply_le_norm (p := (⊤ : ℝ≥0∞)) (by simp) v x)
+    exact (ev.hasSum hu.of_norm.hasSum).tsum_eq.symm
+  refine ⟨hh,?_⟩
+  apply Metric.tendstoUniformly_iff.mpr
+  intro ε hε
+  filter_upwards [(Metric.tendsto_nhds.mp hs.tendsto_sum_nat) ε hε] with N hN x
+  have hb := lp.norm_apply_le_norm (p := (⊤ : ℝ≥0∞)) (by simp)
+    ((∑ n ∈ Finset.range N, h n) - (∑' n, f n)*(∑' n, g n)) x
+  have hN' : ‖(∑ n ∈ Finset.range N, h n) - (∑' n, f n)*(∑' n, g n)‖ < ε := by
+    simpa [h,dist_eq_norm] using hN
+  have hb' := hb.trans_lt hN'
+  simpa [h,lp.coeFn_sum,Finset.sum_apply,lp.coeFn_sub,hpoint f hf x,hpoint g hg x,dist_eq_norm,norm_sub_rev] using hb'
+
+
+-- ANA1-C-6.3 [partial_candidate / supplement]
+-- Termwise differentiation for ordered series, with the original hypotheses:
+-- derivative partial sums converge uniformly and the values at one point
+-- converge. This uses the closed-interval theorem instead of a stronger
+-- absolute-summability assumption.
+theorem c6_3_ordered_derivative {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [CompleteSpace E]
+    (a b c : ℝ) (hab : a ≤ b) (hc : c ∈ Icc a b)
+    (f d : ℕ → ℝ → E) (g : ℝ → E) (v : E)
+    (hcont : ∀ n, ContinuousOn (f n) (Icc a b))
+    (hd : ∀ n x, x ∈ Ioo a b → HasDerivAt (f n) (d n x) x)
+    (hu : TendstoUniformlyOn (FunctionPartialSums d) g atTop (Ioo a b))
+    (hv : Tendsto (fun n => FunctionPartialSums f n c) atTop (𝓝 v)) :
+    ∃ F : ℝ → E, TendstoUniformlyOn (FunctionPartialSums f) F atTop (Icc a b) ∧
+      ∀ x ∈ Ioo a b, HasDerivAt F (g x) x := by
+  apply t5_4_closed a b c hab hc (FunctionPartialSums f) (FunctionPartialSums d) g v
+  · intro n
+    exact continuousOn_finset_sum _ (fun i hi => hcont i)
+  · intro n x hx
+    exact HasDerivAt.fun_sum (fun i hi => hd i x hx)
+  · exact hu
+  · exact hv
+-- Integral component: convergence and integrability follow for already
+-- integrable partial sums. To finish the target, the finite linearity of
+-- the Darboux integral must still identify the right-hand side.
+theorem c6_3_darboux_partial_sum_limit (a b : ℝ) (hab : a ≤ b)
+    (f : ℕ → ℝ → ℂ) (g : ℝ → ℂ)
+    (hf : ∀ N, CDIntegrable a b (FunctionPartialSums f N))
+    (hu : ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ x ∈ Icc a b,
+      ‖FunctionPartialSums f n x-g x‖ < ε) :
+    CDIntegrable a b g ∧
+      Tendsto (fun n => CDIntegral a b (FunctionPartialSums f n)) atTop (𝓝 (CDIntegral a b g)) :=
+  p5_3_complex_uniform a b hab (FunctionPartialSums f) g hf hu
+
+
+-- ANA1-C-14.7 [full_candidate / supplement]
+-- Complex coefficients obtained by approximating the two real coordinates.
+-- The polynomial is in ℂ[X] and is evaluated at real points of the interval.
+theorem c14_7_complex (f : ℝ → ℂ) (hf : ContinuousOn f (Icc (-1 : ℝ) 1))
+    (ε : ℝ) (hε : 0 < ε) :
+    ∃ p : Polynomial ℂ, ∀ x ∈ Icc (-1 : ℝ) 1, ‖p.eval (x : ℂ)-f x‖ < ε := by
+  obtain ⟨p,hp⟩ := exists_polynomial_near_of_continuousOn (-1) 1
+    (fun x => (f x).re) (Complex.continuous_re.comp_continuousOn hf) (ε/2) (by linarith)
+  obtain ⟨q,hq⟩ := exists_polynomial_near_of_continuousOn (-1) 1
+    (fun x => (f x).im) (Complex.continuous_im.comp_continuousOn hf) (ε/2) (by linarith)
+  let C : ℝ →+* ℂ := Complex.ofRealHom
+  refine ⟨p.map C + Polynomial.C Complex.I*q.map C,?_⟩
+  intro x hx
+  have hp' : (p.map C).eval (x : ℂ) = (p.eval x : ℂ) := by
+    exact (Polynomial.eval_map_apply C p x).symm
+  have hq' : (q.map C).eval (x : ℂ) = (q.eval x : ℂ) := by
+    exact (Polynomial.eval_map_apply C q x).symm
+  rw [Polynomial.eval_add,Polynomial.eval_mul,Polynomial.eval_C,hp',hq']
+  have heq : (p.eval x : ℂ) + Complex.I*(q.eval x : ℂ) - f x =
+      ((p.eval x-(f x).re : ℝ) : ℂ) +
+        Complex.I*((q.eval x-(f x).im : ℝ) : ℂ) := by
+    apply Complex.ext <;> simp [Complex.mul_re,Complex.mul_im] <;> ring
+  rw [heq]
+  calc
+    _ ≤ ‖((p.eval x-(f x).re : ℝ) : ℂ)‖ +
+        ‖Complex.I*((q.eval x-(f x).im : ℝ) : ℂ)‖ := norm_add_le _ _
+    _ = |p.eval x-(f x).re|+|q.eval x-(f x).im| := by
+      rw [norm_mul,Complex.norm_I,one_mul,Complex.norm_real,Complex.norm_real,Real.norm_eq_abs,Real.norm_eq_abs]
+    _ < ε := by linarith [hp x hx,hq x hx]
 
 -- Axiom audit of every declaration in this development file.
 #print axioms d1_1
@@ -2631,5 +2733,9 @@ theorem p10_7_real_similarity (f : ℂ → ℂ) (z d : ℂ)
 #print axioms p10_2_cr_converse
 #print axioms p10_2_cr_forward
 #print axioms p10_7_real_similarity
+#print axioms p6_8_bounded_product
+#print axioms c6_3_ordered_derivative
+#print axioms c6_3_darboux_partial_sum_limit
+#print axioms c14_7_complex
 end
 end Tokuron.ANA1
