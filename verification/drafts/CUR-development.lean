@@ -1047,9 +1047,12 @@ theorem frameCompatibility (F U V dU₂ dV₁ : Mat3)
 def frameConnection
     (Γ : Fin 2 → Fin 2 → Fin 2 → ℝ)
     (b S : Fin 2 → Fin 2 → ℝ) (i : Fin 2) : Mat3 :=
-  ![![Γ 0 i 0, Γ 0 i 1, -S 0 i],
-    ![Γ 1 i 0, Γ 1 i 1, -S 1 i],
-    ![b i 0, b i 1, 0]]
+  fun l k =>
+    if hl : l.val < 2 then
+      if hk : k.val < 2 then Γ ⟨l.val,hl⟩ i ⟨k.val,hk⟩
+      else -S ⟨l.val,hl⟩ i
+    else
+      if hk : k.val < 2 then b i ⟨k.val,hk⟩ else 0
 
 def connectionResidual
     (Γ dΓ₁ dΓ₂ : Fin 2 → Fin 2 → Fin 2 → ℝ)
@@ -1068,26 +1071,8 @@ theorem t13_2_gauss_coeff
       (∑ m : Fin 2, (Γ m 1 k * Γ l 0 m - Γ m 0 k * Γ l 1 m)) =
     b 1 k * S l 0 - b 0 k * S l 1 := by
   have hh := congrFun (congrFun h l.castSucc) k.castSucc
-  fin_cases l <;> fin_cases k
-  · change dΓ₁ 0 1 0 - dΓ₂ 0 0 0 +
-      (Γ 0 0 0 * Γ 0 1 0 + Γ 0 0 1 * Γ 1 1 0 + (-S 0 0) * b 1 0) -
-      (Γ 0 1 0 * Γ 0 0 0 + Γ 0 1 1 * Γ 1 0 0 + (-S 0 1) * b 0 0) = 0 at hh
-    simp [Fin.sum_univ_succ]
-    nlinarith only [hh]
-  · change dΓ₁ 0 1 1 - dΓ₂ 0 0 1 +
-      (Γ 0 0 0 * Γ 0 1 1 + Γ 0 0 1 * Γ 1 1 1 + (-S 0 0) * b 1 1) -
-      (Γ 0 1 0 * Γ 0 0 1 + Γ 0 1 1 * Γ 1 0 1 + (-S 0 1) * b 0 1) = 0 at hh
-    simp [Fin.sum_univ_succ]
-    nlinarith only [hh]
-  · change dΓ₁ 1 1 0 - dΓ₂ 1 0 0 +
-      (Γ 1 0 0 * Γ 0 1 0 + Γ 1 0 1 * Γ 1 1 0 + (-S 1 0) * b 1 0) -
-      (Γ 1 1 0 * Γ 0 0 0 + Γ 1 1 1 * Γ 1 0 0 + (-S 1 1) * b 0 0) = 0 at hh
-    simp [Fin.sum_univ_succ]
-    nlinarith only [hh]
-  · change dΓ₁ 1 1 1 - dΓ₂ 1 0 1 +
-      (Γ 1 0 0 * Γ 0 1 1 + Γ 1 0 1 * Γ 1 1 1 + (-S 1 0) * b 1 1) -
-      (Γ 1 1 0 * Γ 0 0 1 + Γ 1 1 1 * Γ 1 0 1 + (-S 1 1) * b 0 1) = 0 at hh
-    simp [Fin.sum_univ_succ]
+  fin_cases l <;> fin_cases k <;>
+    simp [connectionResidual, matProd, frameConnection, Fin.sum_univ_succ] at hh ⊢ <;>
     nlinarith only [hh]
 
 -- CUR-T-13.2: lower-left block gives the Codazzi equation.
@@ -1101,16 +1086,8 @@ theorem t13_2_codazzi_coeff
   have hh := congrFun (congrFun h (2 : Fin 3)) k.castSucc
   have h0 := hsym 0
   have h1 := hsym 1
-  fin_cases k
-  · change db₁ 1 0 - db₂ 0 0 +
-      (b 0 0 * Γ 0 1 0 + b 0 1 * Γ 1 1 0 + 0 * b 1 0) -
-      (b 1 0 * Γ 0 0 0 + b 1 1 * Γ 1 0 0 + 0 * b 0 0) = 0 at hh
-    simp [Fin.sum_univ_succ, h0, h1]
-    nlinarith only [hh]
-  · change db₁ 1 1 - db₂ 0 1 +
-      (b 0 0 * Γ 0 1 1 + b 0 1 * Γ 1 1 1 + 0 * b 1 1) -
-      (b 1 0 * Γ 0 0 1 + b 1 1 * Γ 1 0 1 + 0 * b 0 1) = 0 at hh
-    simp [Fin.sum_univ_succ, h0, h1]
+  fin_cases k <;>
+    simp [connectionResidual,matProd,frameConnection,Fin.sum_univ_succ,h0,h1] at hh ⊢ <;>
     nlinarith only [hh]
 
 -- CUR-P-8.2: coordinate change of the Gram bilinear form in two dimensions.
@@ -1339,10 +1316,13 @@ theorem periodic_primitive_shift (f : ℝ → ℝ) (hf : Continuous f)
         exact (hP x).symm
       _ = ∫ x in P..(t+P), f x := by
         simpa using intervalIntegral.integral_comp_add_right f P
-  rw [hshift, add_comm]
-  exact (intervalIntegral.integral_add_adjacent_intervals
-    (hf.intervalIntegrable (μ := MeasureTheory.volume) 0 P)
-    (hf.intervalIntegrable (μ := MeasureTheory.volume) P (t+P))).symm
+  rw [hshift]
+  calc
+    _ = (∫ x in (0:ℝ)..P, f x) + ∫ x in P..(t+P), f x :=
+      (intervalIntegral.integral_add_adjacent_intervals
+        (hf.intervalIntegrable (μ := MeasureTheory.volume) 0 P)
+        (hf.intervalIntegrable (μ := MeasureTheory.volume) P (t+P))).symm
+    _ = _ := add_comm _ _
 
 -- CUR-P-2.11: finite telescoping of the actual speed integrals.
 -- No statement about the polygonal supremum is inferred from this alone.
@@ -1513,7 +1493,7 @@ Frenet equations as the definition of a curve. -/
 theorem enorm_smul {n : ℕ} (a : ℝ) (v : V n) :
     enorm (a • v) = |a| * enorm v := by
   unfold enorm sqnorm
-  rw [dot_smul_left, dot_smul_right, ← mul_assoc, ← sq,
+  rw [dot_smul_left, dot_smul_right, ← mul_assoc, ← pow_two,
     Real.sqrt_mul (sq_nonneg a), Real.sqrt_sq_eq_abs]
 
 theorem hasDerivAt_enorm {n : ℕ} {x : ℝ → V n} {v : V n} {t : ℝ}

@@ -70,7 +70,7 @@
   "partial_candidate_count": 82,
   "unformalized_count": 23,
   "complete_verified_count": 0,
-  "execution": "Diagnostic run 47936732527 on prior source failed; repair candidate unverified.",
+  "execution": "Diagnostic 002 failed with 7 errors in 3 declarations; new frame differentiation and repairs pending diagnostic 003.",
   "audit_declarations": [
     "V",
     "V2",
@@ -1985,6 +1985,23 @@
       "error_count": 19,
       "audit_count": 177,
       "remarks": "Compiler-generated sorryAx dependencies on failed declarations; not proof success. This diagnostic does not establish full manuscript coverage. Fixes applied after this run."
+    },
+    {
+      "source_commit": "50ab8af4d5468b7b29dc2eec20703df849a984a6",
+      "diagnostic_commit": "3148fd1872aae45bafefda4560c698ad53d76509",
+      "run_id": 47937347253,
+      "job_id": 147041414769,
+      "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "lean": "4.36.0",
+      "outcome": "compile_failed",
+      "error_count": 7,
+      "audit_count": 177,
+      "failed_audit_declarations": [
+        "t13_2_gauss_coeff",
+        "t13_2_codazzi_coeff",
+        "periodic_primitive_shift"
+      ],
+      "remarks": "Three declarations still fail; fixes applied. New Frenet declarations added after this diagnostic; not included in its audit."
     }
   ]
 }
