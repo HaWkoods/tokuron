@@ -2639,7 +2639,9 @@ theorem dstep_integral {a b : ℝ} (upper : Bool) (f : ℝ → ℝ) (P : DPartit
   have hterm (i : ℕ) (hi : i ∈ Finset.range P.n) :
       (∫ x, g i x ∂μ) =
         DLocal upper f (P.point i) (P.point (i+1))*DPartWidth P i := by
-    rw [show g i = _ from rfl,integral_indicator measurableSet_Ioc,integral_const]
+    change (∫ x, (Ioc (P.point i) (P.point (i+1))).indicator
+      (fun _ => DLocal upper f (P.point i) (P.point (i+1))) x ∂μ) = _
+    rw [integral_indicator measurableSet_Ioc,integral_const]
     have hsub := dpart_cell_subset_Ioc P i (Finset.mem_range.mp hi)
     have hm : (μ.restrict (Ioc (P.point i) (P.point (i+1)))).real univ =
         P.point (i+1)-P.point i := by
@@ -2650,7 +2652,7 @@ theorem dstep_integral {a b : ℝ} (upper : Bool) (f : ℝ → ℝ) (P : DPartit
     simp only [DPartWidth,smul_eq_mul]
     ring
   change (∫ x, ∑ i ∈ Finset.range P.n, g i x ∂μ) = _
-  rw [integral_finset_sum _ (fun i hi => hg i)]
+  rw [integral_finsetSum _ (fun i hi => hg i)]
   unfold DSum
   exact Finset.sum_congr rfl hterm
 
@@ -2771,8 +2773,16 @@ theorem complex_darboux_interval_bridge (a b : ℝ) (hab : a ≤ b) (f : ℝ →
     exact Complex.re_add_im (f x)
   refine ⟨heq ▸ hre.add him,?_⟩
   unfold CDIntegral
-  rw [her,hei,← heq,intervalIntegral.integral_add hre him]
-  congr 1 <;> exact?
+  rw [her,hei]
+  calc
+    _ = (∫ x in a..b, ((f x).re : ℂ)) +
+        ∫ x in a..b, ((f x).im : ℂ)*Complex.I := by
+      rw [intervalIntegral.integral_mul_const,intervalIntegral.integral_ofReal,
+        intervalIntegral.integral_ofReal]
+    _ = ∫ x in a..b, (((f x).re : ℂ)+((f x).im : ℂ)*Complex.I) :=
+      (intervalIntegral.integral_add hre him).symm
+    _ = ∫ x in a..b, f x := by
+      exact congrArg (fun g : ℝ → ℂ => ∫ x in a..b, g x) heq
 
 
 
