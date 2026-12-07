@@ -5690,6 +5690,187 @@ theorem p15_2_piecewise_D (f : ℝ → ℂ)
   have h : CDIntegrable (-Real.pi) Real.pi f := ⟨hr,hi⟩
   exact ⟨h,t15_1_exact_D f h⟩
 
+
+
+-- Differentiating a periodic identity preserves the period.
+theorem periodic_derivative_D (f : ℝ → ℂ) (T : ℝ)
+    (hp : Function.Periodic f T) (hd : Differentiable ℝ f) :
+    Function.Periodic (deriv f) T := by
+  intro x
+  have h := ((hd (x+T)).hasDerivAt).comp_add_const x T
+  have he : (fun y => f (y+T))=f := funext hp
+  rw [he] at h
+  exact h.deriv.symm
+
+theorem expMode_derivative_D (k : ℤ) (x : ℝ) :
+    HasDerivAt (ExpMode k) (((k : ℂ)*Complex.I)*ExpMode k x) x := by
+  have h : HasDerivAt (fun z : ℂ => Complex.exp ((k : ℂ)*z*Complex.I))
+      (Complex.exp ((k : ℂ)*(x : ℂ)*Complex.I)*((k : ℂ)*Complex.I)) (x : ℂ) := by
+    simpa only [mul_one] using
+      (((hasDerivAt_id (x : ℂ)).const_mul (k : ℂ)).mul_const Complex.I).cexp
+  simpa only [ExpMode,mul_comm] using h.comp_ofReal
+
+theorem fourier_coeff_continuous_integral_D (f : ℝ → ℂ) (hc : Continuous f) (k : ℤ) :
+    FourierCoeffD f k=(1/(2*(Real.pi : ℂ)))*
+      (∫ x in -Real.pi..Real.pi, f x*ExpMode (-k) x) := by
+  have hi : CDIntegrable (-Real.pi) Real.pi
+      (fun x => f x*Complex.exp (-(k : ℂ)*x*Complex.I)) :=
+    cdintegrable_continuousOn _ _ fourier_interval_nonempty.le _ (by fun_prop)
+  unfold FourierCoeffD
+  rw [(complex_darboux_interval_bridge _ _ fourier_interval_nonempty.le _ hi).2]
+  simp only [ExpMode,Int.cast_neg]
+
+-- Integration by parts: the periodic boundary term vanishes.
+theorem fourier_derivative_coeff_D (f : ℝ → ℂ) (hf : ContDiff ℝ 1 f)
+    (hp : Function.Periodic f (2*Real.pi)) (k : ℤ) :
+    FourierCoeffD (deriv f) k=((k : ℂ)*Complex.I)*FourierCoeffD f k := by
+  let K := ExpMode (-k)
+  let d := (-(k : ℂ))*Complex.I
+  have hK : Continuous K := by dsimp [K,ExpMode]; fun_prop
+  have hdK : ∀ x, HasDerivAt K (d*K x) x := by
+    intro x
+    simpa only [K,d,Int.cast_neg] using expMode_derivative_D (-k) x
+  have hd : ∀ x, HasDerivAt f (deriv f x) x := fun x =>
+    ((hf.differentiable (by norm_num)) x).hasDerivAt
+  have hdf : Continuous (deriv f) := hf.continuous_deriv_one
+  have hleft : f Real.pi=f (-Real.pi) := by
+    have h := hp (-Real.pi)
+    rw [show -Real.pi+2*Real.pi=Real.pi by ring] at h
+    exact h
+  have hright : K Real.pi=K (-Real.pi) := by
+    have h := expMode_periodic (-k) (-Real.pi)
+    rwa [show -Real.pi+2*Real.pi=Real.pi by ring] at h
+  have h := intervalIntegral.integral_deriv_mul_eq_sub
+    (fun x _ => hd x) (fun x _ => hdK x)
+    hdf.continuousOn.intervalIntegrable
+    (continuous_const.mul hK).continuousOn.intervalIntegrable
+  rw [hleft,hright,sub_self] at h
+  have hi₁ : IntervalIntegrable (fun x => deriv f x*K x) volume (-Real.pi) Real.pi :=
+    (hdf.mul hK).continuousOn.intervalIntegrable
+  have hi₂ : IntervalIntegrable (fun x => f x*(d*K x)) volume (-Real.pi) Real.pi :=
+    (hf.continuous.mul (continuous_const.mul hK)).continuousOn.intervalIntegrable
+  rw [intervalIntegral.integral_add hi₁ hi₂] at h
+  have he : (fun x => f x*(d*K x))=fun x => d*(f x*K x) := by
+    funext x; ring
+  rw [he,intervalIntegral.integral_const_mul] at h
+  rw [fourier_coeff_continuous_integral_D _ hdf,fourier_coeff_continuous_integral_D _ hf.continuous]
+  change (1/(2*(Real.pi : ℂ)))*(∫ x in -Real.pi..Real.pi, deriv f x*K x)=
+    ((k : ℂ)*Complex.I)*((1/(2*(Real.pi : ℂ)))*(∫ x in -Real.pi..Real.pi, f x*K x))
+  have h' : (∫ x in -Real.pi..Real.pi, deriv f x*K x)=
+      ((k : ℂ)*Complex.I)*(∫ x in -Real.pi..Real.pi, f x*K x) := by
+    dsimp [d] at h
+    linear_combination h
+  rw [h']
+  ring
+
+theorem fourier_coeff_bound_continuous_D (f : ℝ → ℂ) (hf : Continuous f) (k : ℤ)
+    (M : ℝ) (hM : 0≤M) (hb : ∀ x ∈ Icc (-Real.pi) Real.pi, ‖f x‖≤M) :
+    ‖FourierCoeffD f k‖≤M := by
+  rw [fourier_coeff_continuous_integral_D f hf k,norm_mul]
+  have hI := intervalIntegral.norm_integral_le_of_norm_le_const
+    (a := -Real.pi) (b := Real.pi) (C := M)
+    (f := fun x => f x*ExpMode (-k) x) (by
+      intro x hx
+      rw [norm_mul,expMode_unit,mul_one]
+      rw [uIoc_of_le fourier_interval_nonempty.le] at hx
+      exact hb x ⟨hx.1.le,hx.2⟩)
+  rw [show Real.pi- -Real.pi=2*Real.pi by ring,abs_of_pos (by positivity : 0<2*Real.pi)] at hI
+  have hnorm : ‖(1/(2*(Real.pi : ℂ)))‖=(2*Real.pi)⁻¹ := by
+    rw [norm_div,norm_one,norm_mul,Complex.norm_real,Real.norm_eq_abs,abs_of_pos Real.pi_pos]
+    norm_num
+    ring
+  rw [hnorm]
+  calc
+    _ ≤ (2*Real.pi)⁻¹*(M*(2*Real.pi)) := mul_le_mul_of_nonneg_left hI (by positivity)
+    _ = M := by field_simp [Real.pi_ne_zero]
+
+theorem fourier_C2_decay_D (f : ℝ → ℂ) (hf : ContDiff ℝ 2 f)
+    (hp : Function.Periodic f (2*Real.pi)) :
+    ∃ M : ℝ, 0≤M ∧ ∀ k : ℤ, k≠0 → ‖FourierCoeffD f k‖≤M/(k : ℝ)^2 := by
+  have h1 : ContDiff ℝ 1 f := hf.of_le (by norm_num)
+  have h2 : ContDiff ℝ 1 (deriv f) := by
+    apply ContDiff.deriv'
+    simpa using hf
+  have hper := periodic_derivative_D f _ hp (h1.differentiable (by norm_num))
+  have hcont : Continuous (deriv (deriv f)) := h2.continuous_deriv_one
+  obtain ⟨B,hB⟩ := isCompact_Icc.bddAbove_image hcont.norm.continuousOn
+  let M := max B 0
+  have hM : 0≤M := le_max_right _ _
+  have hb : ∀ x ∈ Icc (-Real.pi) Real.pi, ‖deriv (deriv f) x‖≤M :=
+    fun x hx => (hB ⟨x,hx,rfl⟩).trans (le_max_left _ _)
+  refine ⟨M,hM,?_⟩
+  intro k hk
+  have h := fourier_derivative_coeff_D (deriv f) h2 hper k
+  rw [fourier_derivative_coeff_D f h1 hp k] at h
+  have hnorm := congrArg norm h
+  simp only [norm_mul,Complex.norm_I,mul_one] at hnorm
+  have hnormk : ‖(k : ℂ)‖=|(k : ℝ)| := by
+    rw [← Complex.ofReal_intCast,Complex.norm_real,Real.norm_eq_abs]
+  rw [hnormk] at hnorm
+  have hh := fourier_coeff_bound_continuous_D _ hcont k M hM hb
+  rw [hnorm] at hh
+  have hkR : (k : ℝ)≠0 := by exact_mod_cast hk
+  have hsq : 0<(k : ℝ)^2 := sq_pos_of_ne_zero hkR
+  apply (le_div_iff₀ hsq).2
+  calc
+    ‖FourierCoeffD f k‖*(k : ℝ)^2 =
+        |(k : ℝ)|*(|(k : ℝ)|*‖FourierCoeffD f k‖) := by
+      rw [← sq_abs (k : ℝ)]
+      ring
+    _ ≤ M := hh
+
+theorem fourier_C2_abs_summable_D (f : ℝ → ℂ) (hf : ContDiff ℝ 2 f)
+    (hp : Function.Periodic f (2*Real.pi)) :
+    Summable (fun k : ℤ => ‖FourierCoeffD f k‖) := by
+  obtain ⟨M,hM,hdecay⟩ := fourier_C2_decay_D f hf hp
+  let e (k : ℤ) : ℝ := if k=0 then ‖FourierCoeffD f 0‖ else 0
+  have he : Summable e := summable_of_ne_finset_zero (s := {0}) (by
+    intro k hk
+    simp [e,show k≠0 by simpa using hk])
+  have hs : Summable (fun k : ℤ => M*(1/(k : ℝ)^2)) :=
+    (Real.summable_one_div_int_pow.mpr (by norm_num : 1<(2 : ℕ))).mul_left M
+  apply Summable.of_nonneg_of_le (fun k => norm_nonneg _) _ (he.add hs)
+  intro k
+  by_cases hk : k=0
+  · subst k
+    simp [e]
+  · simpa [e,hk,div_eq_mul_inv] using hdecay k hk
+
+-- The final conclusion uses the library's uniqueness/convergence theorem
+-- on the circle, with the exact Riemann Fourier coefficient bridge.
+theorem t15_3_C2_exact_D (f : ℝ → ℂ) (hf : ContDiff ℝ 2 f)
+    (hp : Function.Periodic f (2*Real.pi)) :
+    Summable (fun k : ℤ => ‖FourierCoeffD f k‖) ∧
+      (∀ x : ℝ, HasSum (fun k : ℤ => FourierCoeffD f k*ExpMode k x) (f x)) ∧
+      TendstoUniformly (FourierSumD f) f atTop := by
+  have hs := fourier_C2_abs_summable_D f hf hp
+  letI : Fact (0 < 2*Real.pi) := ⟨by positivity⟩
+  let F := periodicLift f hf.continuous hp
+  have hcoeff (k : ℤ) : FourierCoeffD f k=AddCircle.fourierCoeff F k := by
+    have h := fourier_coeff_circle_bridge F (circle_pullback_integrable F) k
+    have he : (fun x : ℝ => F (x : AddCircle (2*Real.pi)))=f :=
+      funext (periodicLift_apply f hf.continuous hp)
+    rwa [he] at h
+  have hsum : Summable (AddCircle.fourierCoeff F) := by
+    apply Summable.of_norm
+    simpa only [← hcoeff] using hs
+  have hpoint (x : ℝ) : HasSum (fun k : ℤ => FourierCoeffD f k*ExpMode k x) (f x) := by
+    have h := AddCircle.hasSum_fourier_series_apply_of_summable hsum
+      (x : AddCircle (2*Real.pi))
+    simpa only [← hcoeff,smul_eq_mul,fourier_monomial_circle,ExpMode,F,periodicLift_apply] using h
+  refine ⟨hs,hpoint,?_⟩
+  have hu := tendstoUniformly_tsum (f := fun k x => FourierCoeffD f k*ExpMode k x) hs
+    (fun k x => by rw [norm_mul,expMode_unit,mul_one])
+  have he : (fun x => ∑' k : ℤ, FourierCoeffD f k*ExpMode k x)=f :=
+    funext (fun x => (hpoint x).tsum_eq)
+  rw [he] at hu
+  apply Metric.tendstoUniformly_iff.mpr
+  intro ε hε
+  have h := symmetric_integer_intervals_tendsto.eventually
+    ((Metric.tendstoUniformly_iff.mp hu) ε hε)
+  filter_upwards [h] with N hN x
+  simpa only [FourierSumD,ExpMode] using hN x
+
 -- Axiom audit of every declaration in this development file.
 #print axioms d1_1
 #print axioms p1_2
@@ -6124,5 +6305,13 @@ theorem p15_2_piecewise_D (f : ℝ → ℂ)
 #print axioms dintegrable_continuous_interior_D
 #print axioms dintegrable_finite_discontinuities_D
 #print axioms p15_2_piecewise_D
+#print axioms periodic_derivative_D
+#print axioms expMode_derivative_D
+#print axioms fourier_coeff_continuous_integral_D
+#print axioms fourier_derivative_coeff_D
+#print axioms fourier_coeff_bound_continuous_D
+#print axioms fourier_C2_decay_D
+#print axioms fourier_C2_abs_summable_D
+#print axioms t15_3_C2_exact_D
 end
 end Tokuron.ANA1
