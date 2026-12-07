@@ -1,0 +1,726 @@
+import Mathlib
+
+/-!
+# ANA1 — 解析学Ⅰ — verification development draft 001
+
+Fixed manuscript: verification/drafts/ANA1/*.tex, commit 6acca2d4ea5dd21af72921d049b8eab9dcc750f9.
+PDF blob: 6094d4758c764f432dc96075d20eebe3ba3db0c6.
+Ledger: b99fdfa03d5fa1622778bce0e6a91ff914056049.
+
+This is NOT a complete submission and has not been executed. The companion
+coverage record distinguishes complete-statement candidates, partial results,
+and missing targets. Mathlib alternative proofs and exact? searches are
+attempts, not evidence of successful compilation. No unproved declarations
+are introduced. Riemann integration is not silently replaced by Lebesgue
+integration: the interval/circle results are explicitly partial bridges.
+-/
+namespace Tokuron.ANA1
+open Set Filter Topology MeasureTheory
+open scoped BigOperators Topology NNReal ENNReal
+noncomputable section
+set_option maxHeartbeats 1000000
+-- ANA1-D-1.1 [full_candidate]
+section Norms
+variable {𝕜 X : Type*} [RCLike 𝕜] [NormedAddCommGroup X] [NormedSpace 𝕜 X]
+
+-- Mathlib's normed space includes the metric induced by its norm.
+theorem d1_1 (x y : X) (a : 𝕜) :
+    (‖x‖ = 0 ↔ x = 0) ∧ ‖a • x‖ = ‖a‖ * ‖x‖ ∧
+    ‖x + y‖ ≤ ‖x‖ + ‖y‖ ∧ dist x y = ‖x - y‖ := by
+  exact ⟨norm_eq_zero, norm_smul a x, norm_add_le x y, dist_eq_norm x y⟩
+
+-- ANA1-P-1.2 [full_candidate]
+theorem p1_2 (x y : X) : |‖x‖ - ‖y‖| ≤ ‖x - y‖ := by
+  exact abs_norm_sub_norm_le' x y
+
+theorem p1_2_cont : Continuous (fun x : X => ‖x‖) := continuous_norm
+
+-- ANA1-P-1.4 [full_candidate]
+theorem p1_4 (x y : ℕ → X) (a : ℕ → 𝕜) (u v : X) (c : 𝕜)
+    (hx : Tendsto x atTop (𝓝 u)) (hy : Tendsto y atTop (𝓝 v))
+    (ha : Tendsto a atTop (𝓝 c)) :
+    Tendsto (fun n => x n + y n) atTop (𝓝 (u + v)) ∧
+    Tendsto (fun n => a n • x n) atTop (𝓝 (c • u)) :=
+  ⟨hx.add hy, ha.smul hx⟩
+end Norms
+
+-- ANA1-T-1.5 [partial_candidate]
+-- Two norm structures on isomorphic finite-dimensional spaces.
+-- Bounds below express equivalence of the two norms; the topology/Cauchy corollaries
+-- still need their explicit correspondence declarations.
+theorem t1_5_bounds {𝕜 X Y : Type*} [RCLike 𝕜]
+    [NormedAddCommGroup X] [NormedSpace 𝕜 X] [FiniteDimensional 𝕜 X]
+    [NormedAddCommGroup Y] [NormedSpace 𝕜 Y] [FiniteDimensional 𝕜 Y]
+    (e : X ≃ₗ[𝕜] Y) :
+    ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∀ x : X,
+      c * ‖x‖ ≤ ‖e x‖ ∧ ‖e x‖ ≤ C * ‖x‖ := by
+  let f : X →L[𝕜] Y := e.toLinearMap.toContinuousLinearMap
+  let g : Y →L[𝕜] X := e.symm.toLinearMap.toContinuousLinearMap
+  refine ⟨1 / (‖g‖ + 1), ‖f‖ + 1, by positivity, by positivity, ?_⟩
+  intro x
+  have h1 : ‖x‖ ≤ ‖g‖ * ‖e x‖ := by
+    simpa [g] using g.le_opNorm (e x)
+  have h2 : ‖e x‖ ≤ ‖f‖ * ‖x‖ := by
+    simpa [f] using f.le_opNorm x
+  constructor
+  · have hp : 0 < ‖g‖ + 1 := by positivity
+    rw [one_div, inv_mul_eq_div]
+    apply (div_le_iff₀ hp).2
+    nlinarith [norm_nonneg (e x)]
+  · nlinarith [norm_nonneg x]
+
+-- ANA1-P-1.7 [full_candidate]
+theorem p1_7 {𝕜 X : Type*} [RCLike 𝕜] [NormedAddCommGroup X]
+    [InnerProductSpace 𝕜 X] (x y : X) :
+    ‖x + y‖ ^ 2 + ‖x - y‖ ^ 2 = 2 * ‖x‖ ^ 2 + 2 * ‖y‖ ^ 2 := by
+  exact? 
+
+-- ANA1-D-2.1 [full_candidate]
+section Series
+variable {X : Type*} [NormedAddCommGroup X]
+def PartialSums (a : ℕ → X) (N : ℕ) : X := ∑ i ∈ Finset.range N, a i
+
+def SeriesConverges (a : ℕ → X) : Prop :=
+  ∃ s : X, Tendsto (PartialSums a) atTop (𝓝 s)
+
+def AbsConverges (a : ℕ → X) : Prop := Summable (fun n => ‖a n‖)
+-- The Banach assumption is [CompleteSpace X] in the normed-space context.
+
+-- ANA1-P-2.2 [full_candidate]
+theorem p2_2_closed {𝕜 : Type*} [RCLike 𝕜] [NormedSpace 𝕜 X]
+    [CompleteSpace X] (S : Submodule 𝕜 X) (h : IsClosed (S : Set X)) :
+    CompleteSpace S := by
+  exact h.isComplete.completeSpace_coe
+
+theorem p2_2_finite {𝕜 : Type*} [RCLike 𝕜] [NormedSpace 𝕜 X]
+    [FiniteDimensional 𝕜 X] : CompleteSpace X := inferInstance
+
+theorem p2_2_finite_closed {𝕜 : Type*} [RCLike 𝕜] [NormedSpace 𝕜 X]
+    (S : Submodule 𝕜 X) [FiniteDimensional 𝕜 S] : IsClosed (S : Set X) := by
+  exact?
+
+-- ANA1-T-2.3 [full_candidate]
+theorem t2_3_cauchy [CompleteSpace X] (a : ℕ → X) :
+    SeriesConverges a ↔ CauchySeq (PartialSums a) := by
+  constructor
+  · rintro ⟨s, hs⟩
+    exact hs.cauchySeq
+  · exact cauchySeq_tendsto_of_complete
+
+theorem t2_3_tail_cauchy [CompleteSpace X] (a : ℕ → X) :
+    SeriesConverges a ↔ ∀ ε : ℝ, 0 < ε → ∃ N : ℕ,
+      ∀ m n : ℕ, N ≤ m → N ≤ n → ‖PartialSums a m - PartialSums a n‖ < ε := by
+  rw [t2_3_cauchy]
+  simpa only [dist_eq_norm] using (Metric.cauchySeq_iff (u := PartialSums a))
+
+theorem t2_3_abs [CompleteSpace X] (a : ℕ → X) (h : AbsConverges a) :
+    Summable a ∧ SeriesConverges a ∧ ‖∑' n, a n‖ ≤ ∑' n, ‖a n‖ := by
+  have ha : Summable a := h.of_norm
+  exact ⟨ha, ⟨∑' n, a n, ha.hasSum.tendsto_sum_nat⟩, by
+    exact?⟩
+
+theorem t2_3_tail [CompleteSpace X] (a : ℕ → X) (h : AbsConverges a) (N : ℕ) :
+    Summable (fun n => a (n+N)) ∧
+      ‖∑' n, a (n+N)‖ ≤ ∑' n, ‖a (n+N)‖ := by
+  have htail : Summable (fun n => ‖a (n+N)‖) := by
+    exact?
+  exact ⟨htail.of_norm, by exact?⟩
+
+-- ANA1-T-2.4 [partial_candidate]
+-- Forward implication; the converse requires construction of a summable telescoping
+-- subsequence in an initially incomplete space and is not counted as finished.
+theorem t2_4_forward [CompleteSpace X] (a : ℕ → X) (h : AbsConverges a) :
+    SeriesConverges a := (t2_3_abs a h).2.1
+
+-- ANA1-P-2.5 [full_candidate]
+theorem p2_5 [CompleteSpace X] (a : ℕ → X) (h : AbsConverges a)
+    (e : ℕ ≃ ℕ) :
+    HasSum (fun n => a (e n)) (∑' n, a n) := by
+  have ha : Summable a := h.of_norm
+  exact?
+
+-- ANA1-P-2.7 [partial_candidate]
+-- Linearity is stated in terms of the ordered partial sums, not unconditional sums.
+theorem p2_7_linear {𝕜 : Type*} [RCLike 𝕜] [NormedSpace 𝕜 X]
+    (a b : ℕ → X) (s t : X) (c d : 𝕜)
+    (ha : Tendsto (PartialSums a) atTop (𝓝 s))
+    (hb : Tendsto (PartialSums b) atTop (𝓝 t)) :
+    Tendsto (PartialSums (fun n => c • a n + d • b n)) atTop (𝓝 (c • s + d • t)) := by
+  have h := (ha.const_smul c).add (hb.const_smul d)
+  simpa [PartialSums, Finset.sum_add_distrib, Finset.smul_sum] using h
+end Series
+
+-- ANA1-D-3.1 [full_candidate]
+-- Discrete domain for all bounded functions, and arbitrary topological domain for BCF.
+abbrev BoundedFunctions (D X : Type*) [NormedAddCommGroup X] :=
+  lp (fun _ : D => X) (⊤ : ℝ≥0∞)
+
+abbrev BoundedContinuousFunctions (D X : Type*) [TopologicalSpace D]
+    [NormedAddCommGroup X] := BoundedContinuousFunction D X
+
+-- ANA1-T-3.2 [full_candidate]
+theorem t3_2_bounded (D X : Type*) [NormedAddCommGroup X] [CompleteSpace X] :
+    CompleteSpace (BoundedFunctions D X) := inferInstance
+
+theorem t3_2_continuous (D X : Type*) [TopologicalSpace D] [NormedAddCommGroup X]
+    [CompleteSpace X] : CompleteSpace (BoundedContinuousFunctions D X) := inferInstance
+
+-- ANA1-C-3.3 [full_candidate]
+theorem c3_3_bounded {K X : Type*} [TopologicalSpace K] [CompactSpace K]
+    [NormedAddCommGroup X] (f : C(K, X)) :
+    ∃ M : ℝ, ∀ x, ‖f x‖ ≤ M := ⟨‖f‖, f.norm_coe_le_norm⟩
+
+theorem c3_3_complete (K X : Type*) [TopologicalSpace K] [CompactSpace K]
+    [NormedAddCommGroup X] [CompleteSpace X] : CompleteSpace C(K, X) := inferInstance
+
+-- ANA1-D-3.4 [partial_candidate]
+abbrev EllInf (𝕜 : Type*) [RCLike 𝕜] := lp (fun _ : ℕ => 𝕜) (⊤ : ℝ≥0∞)
+abbrev EllOne (𝕜 : Type*) [RCLike 𝕜] := lp (fun _ : ℕ => 𝕜) (1 : ℝ≥0∞)
+def IsCZero {𝕜 : Type*} [RCLike 𝕜] (a : ℕ → 𝕜) : Prop :=
+  Tendsto a atTop (𝓝 0)
+
+-- c₀ represented as the normed subtype of ℓ∞; linear-subspace structure remains to be bundled.
+abbrev CZero (𝕜 : Type*) [RCLike 𝕜] :=
+  {a : EllInf 𝕜 // IsCZero (fun n => a n)}
+
+-- ANA1-T-3.5 [partial_candidate]
+theorem t3_5_inf (𝕜 : Type*) [RCLike 𝕜] : CompleteSpace (EllInf 𝕜) := inferInstance
+theorem t3_5_one (𝕜 : Type*) [RCLike 𝕜] : CompleteSpace (EllOne 𝕜) := inferInstance
+
+-- ANA1-D-3.7 [full_candidate]
+abbrev EllTwo (𝕜 : Type*) [RCLike 𝕜] := lp (fun _ : ℕ => 𝕜) (2 : ℝ≥0∞)
+
+-- ANA1-T-3.8 [partial_candidate]
+theorem t3_8_complete (𝕜 : Type*) [RCLike 𝕜] : CompleteSpace (EllTwo 𝕜) := inferInstance
+
+theorem t3_8_norm (𝕜 : Type*) [RCLike 𝕜] (a : EllTwo 𝕜) :
+    ‖a‖ ^ 2 = ∑' n, ‖a n‖ ^ 2 := by
+  have h := lp.norm_rpow_eq_tsum (p := (2 : ℝ≥0∞)) (by norm_num) a
+  simpa [Real.rpow_natCast] using h
+
+-- ANA1-D-4.1 [full_candidate]
+section Uniform
+variable {D X : Type*} [NormedAddCommGroup X]
+def Pointwise (f : ℕ → D → X) (g : D → X) : Prop :=
+  ∀ x, Tendsto (fun n => f n x) atTop (𝓝 (g x))
+
+def Uniformly (f : ℕ → D → X) (g : D → X) : Prop :=
+  ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ x, ‖f n x - g x‖ < ε
+
+theorem d4_1_iff (f : ℕ → D → X) (g : D → X) :
+    Uniformly f g ↔ TendstoUniformly f g atTop := by
+  rw [Metric.tendstoUniformly_iff]
+  simp only [Uniformly, eventually_atTop, dist_eq_norm]
+  exact?
+
+-- ANA1-T-4.2 [full_candidate]
+theorem t4_2 [CompleteSpace X] (f : ℕ → D → X) :
+    (∃ g : D → X, Uniformly f g) ↔
+      ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ m ≥ N, ∀ n ≥ N,
+        ∀ x, ‖f m x - f n x‖ < ε := by
+  constructor
+  · rintro ⟨g, hg⟩ ε hε
+    obtain ⟨N, hN⟩ := hg (ε/2) (by linarith)
+    refine ⟨N, ?_⟩
+    intro m hm n hn x
+    calc
+      ‖f m x - f n x‖ ≤ ‖f m x - g x‖ + ‖f n x - g x‖ := by
+        simpa [norm_sub_rev] using (norm_sub_le (f m x) (g x) (f n x))
+      _ < ε := by linarith [hN m hm x, hN n hn x]
+  · intro h
+    classical
+    have hc (x : D) : CauchySeq (fun n => f n x) := by
+      rw [Metric.cauchySeq_iff]
+      intro ε hε
+      obtain ⟨N, hN⟩ := h ε hε
+      exact ⟨N, fun m hm n hn => by simpa [dist_eq_norm] using hN m hm n hn x⟩
+    choose g hg using fun x => cauchySeq_tendsto_of_complete (hc x)
+    refine ⟨g, ?_⟩
+    intro ε hε
+    obtain ⟨N, hN⟩ := h (ε/2) (by linarith)
+    refine ⟨N, ?_⟩
+    intro n hn x
+    have ht : Tendsto (fun m => ‖f n x - f m x‖) atTop (𝓝 ‖f n x - g x‖) :=
+      (tendsto_const_nhds.sub (hg x)).norm
+    have he : ∀ᶠ m in atTop, ‖f n x - f m x‖ ≤ ε/2 :=
+      eventually_atTop.2 ⟨N, fun m hm => (hN n hn m hm x).le⟩
+    have hle := le_of_tendsto ht he
+    linarith
+
+-- ANA1-T-4.3 [full_candidate]
+theorem t4_3 [TopologicalSpace D] (f : ℕ → D → X) (g : D → X)
+    (hf : ∀ n, Continuous (f n)) (h : TendstoUniformly f g atTop) :
+    Continuous g := by
+  exact?
+
+-- ANA1-D-4.5 [full_candidate]
+def LocallyUniformOnCompacts [TopologicalSpace D] (f : ℕ → D → X) (g : D → X) : Prop :=
+  ∀ K : Set D, IsCompact K → TendstoUniformlyOn f g atTop K
+
+-- ANA1-P-4.6 [partial_candidate]
+-- General neighborhood hypothesis, expressed by explicit compact neighborhoods.
+theorem p4_6 [TopologicalSpace D] (f : ℕ → D → X) (g : D → X)
+    (hf : ∀ n, Continuous (f n)) (h : LocallyUniformOnCompacts f g)
+    (hK : ∀ x : D, ∃ K : Set D, IsCompact K ∧ K ∈ 𝓝 x) :
+    Continuous g := by
+  rw [continuous_iff_continuousAt]
+  intro x
+  obtain ⟨K, hkc, hkn⟩ := hK x
+  have hcont : ContinuousOn g K := by
+    exact?
+  exact hcont.continuousAt hkn
+end Uniform
+
+-- ANA1-T-4.7 [full_candidate]
+theorem t4_7 {K : Type*} [TopologicalSpace K] [CompactSpace K]
+    (f : ℕ → K → ℝ) (g : K → ℝ)
+    (hf : ∀ n, Continuous (f n)) (hg : Continuous g)
+    (hp : ∀ x, Tendsto (fun n => f n x) atTop (𝓝 (g x)))
+    (hm : (∀ x, Monotone (fun n => f n x)) ∨ (∀ x, Antitone (fun n => f n x))) :
+    TendstoUniformly f g atTop := by
+  rcases hm with hm | hm
+  · exact?
+  · exact?
+
+-- ANA1-D-4.9 [full_candidate]
+def EquicontinuousMetric {K 𝕜 : Type*} [MetricSpace K] [RCLike 𝕜]
+    (f : ℕ → K → 𝕜) : Prop :=
+  ∀ ε : ℝ, 0 < ε → ∃ δ : ℝ, 0 < δ ∧
+    ∀ x y : K, dist x y < δ → ∀ n, ‖f n x - f n y‖ < ε
+
+-- ANA1-T-4.10 [partial_candidate]
+-- Auxiliary finite-net argument. The diagonal extraction on a countable dense
+-- set remains a separate obligation for the complete Arzelà–Ascoli statement.
+theorem t4_10_finite_net {K 𝕜 : Type*} [MetricSpace K] [RCLike 𝕜]
+    (f : ℕ → K → 𝕜) (he : EquicontinuousMetric f)
+    (hnet : ∀ δ : ℝ, 0 < δ → ∃ s : Finset K, ∀ x : K, ∃ y ∈ s, dist x y < δ)
+    (hp : ∀ x, CauchySeq (fun n => f n x)) :
+    ∃ g : K → 𝕜, Uniformly f g := by
+  apply (t4_2 f).2
+  intro ε hε
+  obtain ⟨δ, hδ, hE⟩ := he (ε/3) (by linarith)
+  obtain ⟨s, hs⟩ := hnet δ hδ
+  classical
+  have hN (y : K) : ∃ N : ℕ, ∀ m ≥ N, ∀ n ≥ N, ‖f m y - f n y‖ < ε/3 := by
+    obtain ⟨N, h⟩ := (Metric.cauchySeq_iff.mp (hp y)) (ε/3) (by linarith)
+    exact ⟨N, fun m hm n hn => by simpa [dist_eq_norm] using h m hm n hn⟩
+  choose N hN using hN
+  refine ⟨s.sup N, ?_⟩
+  intro m hm n hn x
+  obtain ⟨y, hy, hxy⟩ := hs x
+  have hle : N y ≤ s.sup N := Finset.le_sup hy
+  have hmid := hN y m (hle.trans hm) n (hle.trans hn)
+  have hleft := hE x y hxy m
+  have hright := hE x y hxy n
+  calc
+    ‖f m x - f n x‖ ≤ ‖f m x - f m y‖ + ‖f m y - f n x‖ := norm_sub_le _ _ _
+    _ ≤ ‖f m x - f m y‖ + (‖f m y - f n y‖ + ‖f n y - f n x‖) :=
+      add_le_add_left (norm_sub_le _ _ _) _
+    _ < ε := by rw [norm_sub_rev (f n y) (f n x)]; linarith
+
+-- ANA1-D-5.2 [partial_candidate]
+-- The Mathlib interval integral is a Bochner/Lebesgue integral.
+-- These declarations are NOT a proof of Riemann integrability or its bridge.
+def ComplexIntervalIntegral (f : ℝ → ℂ) (a b : ℝ) : ℂ :=
+  ∫ x in a..b, f x
+
+-- ANA1-P-5.3 [partial_candidate]
+theorem p5_3_bochner_bound (f : ℝ → ℂ) (a b : ℝ) (hab : a ≤ b) :
+    ‖∫ x in a..b, f x‖ ≤ ∫ x in a..b, ‖f x‖ := by
+  exact intervalIntegral.norm_integral_le_integral_norm (f := f) hab
+
+-- ANA1-T-5.4 [partial_candidate]
+-- Derivative exchange component only. Existence of the uniform limit from
+-- convergence at one point and the full closed-interval statement are not yet included.
+theorem t5_4_deriv {𝕜 : Type*} [RCLike 𝕜]
+    (f f' : ℕ → 𝕜 → 𝕜) (g g' : 𝕜 → 𝕜) (s : Set 𝕜)
+    (hs : IsOpen s) (hd : ∀ n, ∀ x ∈ s, HasDerivAt (f n) (f' n x) x)
+    (hu : TendstoUniformlyOn f' g' atTop s)
+    (hp : ∀ x ∈ s, Tendsto (fun n => f n x) atTop (𝓝 (g x)))
+    (x : 𝕜) (hx : x ∈ s) : HasDerivAt g (g' x) x := by
+  exact hasDerivAt_of_tendstoUniformlyOn hs hu hd hp hx
+
+-- ANA1-D-6.1 [full_candidate]
+def FunctionPartialSums {D X : Type*} [NormedAddCommGroup X]
+    (f : ℕ → D → X) (N : ℕ) (x : D) : X := ∑ n ∈ Finset.range N, f n x
+
+-- ANA1-T-6.2 [full_candidate]
+theorem t6_2 {D X : Type*} [NormedAddCommGroup X] [CompleteSpace X]
+    (f : ℕ → D → X) (M : ℕ → ℝ) (hM : Summable M)
+    (h : ∀ n x, ‖f n x‖ ≤ M n) :
+    TendstoUniformly (FunctionPartialSums f) (fun x => ∑' n, f n x) atTop := by
+  unfold FunctionPartialSums
+  exact?
+
+theorem t6_2_tail {D X : Type*} [NormedAddCommGroup X] [CompleteSpace X]
+    (f : ℕ → D → X) (M : ℕ → ℝ) (hM : Summable M)
+    (h : ∀ n x, ‖f n x‖ ≤ M n) (N : ℕ) (x : D) :
+    ‖∑' n, f (n+N) x‖ ≤ ∑' n, M (n+N) := by
+  have ht : Summable (fun n => M (n+N)) := by exact?
+  exact tsum_of_norm_bounded ht.hasSum (fun n => h (n+N) x)
+
+-- ANA1-P-6.4 [partial_candidate]
+-- Zero-based version of the finite summation-by-parts identity.
+theorem p6_4 {𝕜 : Type*} [RCLike 𝕜] (a b : ℕ → 𝕜) (N : ℕ) :
+    (∑ k ∈ Finset.range (N+1), a k * b k) =
+      (∑ k ∈ Finset.range (N+1), a k) * b N +
+        ∑ k ∈ Finset.range N, (∑ j ∈ Finset.range (k+1), a j) * (b k - b (k+1)) := by
+  induction N with
+  | zero => simp
+  | succ N ih =>
+    rw [Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_succ, ih]
+    ring
+
+-- ANA1-D-7.1 [partial_candidate]
+def PowerSum (a : ℕ → ℂ) (c z : ℂ) : ℂ := ∑' n, a n * (z-c)^n
+-- Radius via norm summability; equality to the reciprocal root-limsup still required.
+def PowerRadius (a : ℕ → ℂ) : ℝ≥0∞ :=
+  sSup {r : ℝ≥0∞ | ∃ t : ℝ≥0, r = (t : ℝ≥0∞) ∧
+    Summable (fun n : ℕ => ‖a n‖ * (t : ℝ)^n)}
+
+-- ANA1-P-7.4 [partial_candidate]
+-- Radius lower-bound mechanism: convergence at a nonzero point forces
+-- absolute convergence at every strictly smaller radius.
+theorem p7_4_inside (a : ℕ → ℂ) (z w : ℂ) (hz : z ≠ 0)
+    (hw : ‖w‖ < ‖z‖) (h : Summable (fun n => a n * z^n)) :
+    Summable (fun n => ‖a n * w^n‖) := by
+  have hb : ∃ M : ℝ, ∀ n, ‖a n * z^n‖ ≤ M := by
+    have ht := h.tendsto_atTop_zero
+    exact?
+  obtain ⟨M, hM⟩ := hb
+  have hzpos : 0 < ‖z‖ := norm_pos_iff.mpr hz
+  have hr : ‖(‖w‖ / ‖z‖ : ℝ)‖ < 1 := by
+    rw [Real.norm_eq_abs, abs_of_nonneg (by positivity)]
+    exact (div_lt_iff₀ hzpos).2 (by simpa using hw)
+  have hs : Summable (fun n : ℕ => M * (‖w‖ / ‖z‖)^n) :=
+    (summable_geometric_of_norm_lt_one hr).mul_left M
+  apply Summable.of_nonneg_of_le (fun n => norm_nonneg _) _ hs
+  intro n
+  have hh := mul_le_mul_of_nonneg_right (hM n) (pow_nonneg (div_nonneg (norm_nonneg _) hzpos.le) _)
+  convert hh using 1
+  rw [norm_mul, norm_pow, norm_mul, norm_pow, div_pow]
+  field_simp [hzpos.ne']
+
+-- ANA1-P-7.7 [partial_candidate]
+theorem p7_7_comparison (a b : ℕ → ℂ) (z : ℂ) (C : ℝ) (hC : 0 < C)
+    (h : ∀ᶠ n in atTop, ‖a n‖ ≤ C * ‖b n‖)
+    (hb : Summable (fun n => ‖b n * z^n‖)) :
+    Summable (fun n => ‖a n * z^n‖) := by
+  have hs : Summable (fun n => C * ‖b n * z^n‖) := hb.mul_left C
+  apply hs.of_norm_bounded_eventually_nat
+  filter_upwards [h] with n hn
+  rw [Real.norm_eq_abs, abs_of_nonneg (norm_nonneg _), norm_mul, norm_mul]
+  exact (mul_le_mul_of_nonneg_right hn (norm_nonneg _)).trans_eq (mul_assoc _ _ _)
+
+-- ANA1-T-8.1 [partial_candidate]
+def CauchyProduct (a b : ℕ → ℂ) (n : ℕ) : ℂ :=
+  ∑ k ∈ Finset.range (n+1), a k * b (n-k)
+
+-- The antidiagonal version is the direct Mathlib Cauchy-product statement.
+-- The finite range-to-antidiagonal identity and absolute summability remain to be linked.
+theorem t8_1_antidiag (a b : ℕ → ℂ)
+    (ha : Summable (fun n => ‖a n‖)) (hb : Summable (fun n => ‖b n‖)) :
+    HasSum (fun n => ∑ p ∈ Nat.antidiagonal n, a p.1 * b p.2)
+      ((∑' n, a n) * (∑' n, b n)) := by
+  exact?
+
+-- ANA1-D-9.1 [full_candidate]
+-- The identity is the connection between the series definition and library exp.
+theorem d9_1_series (z : ℂ) :
+    HasSum (fun n : ℕ => z^n / (n.factorial : ℂ)) (Complex.exp z) := by
+  exact?
+
+-- ANA1-T-9.2 [full_candidate]
+theorem t9_2 (z w : ℂ) (x : ℝ) :
+    Complex.exp (z+w) = Complex.exp z * Complex.exp w ∧
+    Complex.exp 0 = 1 ∧ Complex.exp z ≠ 0 ∧
+    Complex.exp (x : ℂ) = (Real.exp x : ℂ) :=
+  ⟨Complex.exp_add z w, Complex.exp_zero, Complex.exp_ne_zero,
+    (Complex.ofReal_exp x).symm⟩
+
+-- ANA1-C-9.3 [full_candidate]
+theorem c9_3 (m : ℕ) :
+    Tendsto (fun t : ℝ => t^m * Real.exp (-t)) atTop (𝓝 0) := by
+  exact?
+
+-- ANA1-D-9.4 [full_candidate]
+theorem d9_4 (z : ℂ) :
+    Complex.cos z = (Complex.exp (z*Complex.I) + Complex.exp (-z*Complex.I))/2 ∧
+    Complex.sin z = (Complex.exp (z*Complex.I) - Complex.exp (-z*Complex.I))/(2*Complex.I) := by
+  constructor <;> rfl
+
+-- ANA1-P-9.5 [partial_candidate]
+theorem p9_5_euler (z : ℂ) :
+    Complex.exp (z * Complex.I) = Complex.cos z + Complex.I * Complex.sin z := by
+  exact?
+
+theorem p9_5_real (x : ℝ) :
+    Complex.cos (x : ℂ) = (Real.cos x : ℂ) ∧
+    Complex.sin (x : ℂ) = (Real.sin x : ℂ) := by
+  constructor <;> exact?
+
+-- ANA1-P-9.6 [partial_candidate]
+theorem p9_6_norm (z : ℂ) : ‖Complex.exp z‖ = Real.exp z.re := by
+  exact Complex.norm_exp z
+
+theorem p9_6_period (z w : ℂ) :
+    Complex.exp z = Complex.exp w ↔ ∃ k : ℤ,
+      z - w = (k : ℂ) * (2 * Real.pi * Complex.I) := by
+  exact?
+
+-- ANA1-P-9.8 [partial_candidate]
+def CoshExp (z : ℂ) : ℂ := (Complex.exp z + Complex.exp (-z))/2
+def SinhExp (z : ℂ) : ℂ := (Complex.exp z - Complex.exp (-z))/2
+
+theorem p9_8_identity (z : ℂ) : CoshExp z ^ 2 - SinhExp z ^ 2 = 1 := by
+  have h : Complex.exp z * Complex.exp (-z) = 1 := by
+    rw [← Complex.exp_add, add_neg_cancel, Complex.exp_zero]
+  unfold CoshExp SinhExp
+  calc
+    _ = Complex.exp z * Complex.exp (-z) := by ring
+    _ = 1 := h
+
+-- ANA1-D-10.1 [full_candidate]
+def ComplexDifferentiable (f : ℂ → ℂ) (z : ℂ) : Prop := DifferentiableAt ℂ f z
+def HolomorphicOn (f : ℂ → ℂ) (U : Set ℂ) : Prop :=
+  ∀ z ∈ U, ComplexDifferentiable f z
+
+-- ANA1-P-10.2 [partial_candidate]
+-- Complex derivative implies real Fréchet derivative; full converse and
+-- coordinate Cauchy–Riemann statement still require separate proofs.
+theorem p10_2_real (f : ℂ → ℂ) (z a : ℂ) (h : HasDerivAt f a z) :
+    HasFDerivAt f ((1 : ℂ →L[ℂ] ℂ).smulRight a |>.restrictScalars ℝ) z := by
+  exact h.hasFDerivAt.restrictScalars ℝ
+
+-- ANA1-P-10.3 [full_candidate]
+theorem p10_3 (f g : ℂ → ℂ) (z a b : ℂ)
+    (hf : HasDerivAt f a z) (hg : HasDerivAt g b z) :
+    HasDerivAt (fun w => f w + g w) (a+b) z ∧
+    HasDerivAt (fun w => f w * g w) (a*g z+f z*b) z ∧
+    (g z ≠ 0 → HasDerivAt (fun w => f w / g w)
+      ((a*g z-f z*b)/(g z)^2) z) := by
+  refine ⟨hf.add hg, hf.mul hg, ?_⟩
+  intro hz
+  exact hf.div hg hz
+
+theorem p10_3_chain (f g : ℂ → ℂ) (z a b : ℂ)
+    (hf : HasDerivAt f a z) (hg : HasDerivAt g b (f z)) :
+    HasDerivAt (g ∘ f) (b*a) z := hg.comp z hf
+
+-- ANA1-C-10.5 [full_candidate]
+theorem c10_5 (z : ℂ) :
+    HasDerivAt Complex.exp (Complex.exp z) z ∧
+    HasDerivAt Complex.sin (Complex.cos z) z ∧
+    HasDerivAt Complex.cos (-Complex.sin z) z :=
+  ⟨Complex.hasDerivAt_exp z, Complex.hasDerivAt_sin z, Complex.hasDerivAt_cos z⟩
+
+-- ANA1-P-10.7 [partial_candidate]
+theorem p10_7_scale (a v : ℂ) : ‖a*v‖ = ‖a‖ * ‖v‖ := norm_mul a v
+
+theorem p10_7_injective (a : ℂ) (ha : a ≠ 0) :
+    Function.Injective (fun v : ℂ => a*v) := by
+  intro v w h
+  exact mul_left_cancel₀ ha h
+
+-- ANA1-T-11.1 [full_candidate]
+section Operators
+variable {𝕜 X Y Z : Type*} [RCLike 𝕜]
+variable [NormedAddCommGroup X] [NormedSpace 𝕜 X]
+variable [NormedAddCommGroup Y] [NormedSpace 𝕜 Y]
+variable [NormedAddCommGroup Z] [NormedSpace 𝕜 Z]
+
+theorem t11_1 (T : X →ₗ[𝕜] Y) :
+    (Continuous T ↔ ContinuousAt T 0) ∧
+    (Continuous T ↔ ∃ C : ℝ, 0 ≤ C ∧ ∀ x, ‖T x‖ ≤ C * ‖x‖) := by
+  constructor
+  · constructor
+    · exact fun h => h.continuousAt
+    · intro h
+      exact?
+  · constructor
+    · intro h
+      let S : X →L[𝕜] Y := ⟨T, h⟩
+      exact ⟨‖S‖, norm_nonneg _, S.le_opNorm⟩
+    · rintro ⟨C, hC, h⟩
+      exact (T.mkContinuous C h).continuous
+
+-- ANA1-D-11.2 [full_candidate]
+-- X →L[𝕜] Y is the bundled bounded linear map space.
+theorem d11_2 (T : X →L[𝕜] Y) :
+    ‖T‖ = sSup {r : ℝ | ∃ x : X, ‖x‖ ≤ 1 ∧ r = ‖T x‖} := by
+  exact?
+
+-- ANA1-P-11.3 [full_candidate]
+theorem p11_3 (T : X →L[𝕜] Y) (S : Y →L[𝕜] Z) (x : X) :
+    ‖T x‖ ≤ ‖T‖ * ‖x‖ ∧ ‖S.comp T‖ ≤ ‖S‖ * ‖T‖ :=
+  ⟨T.le_opNorm x, S.opNorm_comp_le T⟩
+
+-- ANA1-T-11.4 [full_candidate]
+theorem t11_4 [CompleteSpace Y] : CompleteSpace (X →L[𝕜] Y) := inferInstance
+
+-- ANA1-T-11.5 [partial_candidate]
+-- Geometric-series part; inverse identity and norm bound still pending.
+theorem t11_5_series [CompleteSpace X] (A : X →L[𝕜] X) (h : ‖A‖ < 1) :
+    Summable (fun n : ℕ => A^n) := summable_geometric_of_norm_lt_one h
+
+-- ANA1-P-11.8 [full_candidate]
+theorem p11_8 [FiniteDimensional 𝕜 X] (T : X →ₗ[𝕜] Y) : Continuous T :=
+  T.toContinuousLinearMap.continuous
+end Operators
+
+-- ANA1-D-12.1 [partial_candidate]
+-- Fourier coefficients below use the complex Bochner interval integral.
+-- Riemann-to-Bochner equality for the printed hypotheses has not been established.
+def FourierCoeffInterval (f : ℝ → ℂ) (k : ℤ) : ℂ :=
+  (1 / (2 * (Real.pi : ℂ))) *
+    ∫ x in -Real.pi..Real.pi, f x * Complex.exp (-(k : ℂ) * x * Complex.I)
+
+def FourierSumInterval (f : ℝ → ℂ) (N : ℕ) (x : ℝ) : ℂ :=
+  ∑ k ∈ Finset.Icc (-(N : ℤ)) (N : ℤ),
+    FourierCoeffInterval f k * Complex.exp ((k : ℂ) * x * Complex.I)
+
+-- ANA1-P-12.2 [partial_candidate]
+-- Orthogonality on the normalized Haar circle. This is not yet the
+-- printed Riemann interval identity.
+theorem p12_2_circle {T : ℝ} [Fact (0 < T)] :
+    Orthonormal ℂ (fun n : ℤ =>
+      (fourierLp (T := T) 2 n : MeasureTheory.Lp ℂ 2
+        (@AddCircle.haarAddCircle T inferInstance))) :=
+  orthonormal_fourier
+
+-- ANA1-D-12.3 [partial_candidate]
+def MeanSquare (f : ℝ → ℂ) : ℝ :=
+  (1 / (2 * Real.pi)) * ∫ x in -Real.pi..Real.pi, ‖f x‖^2
+
+def IntegralInner (f g : ℝ → ℂ) : ℂ :=
+  (1 / (2 * (Real.pi : ℂ))) * ∫ x in -Real.pi..Real.pi, f x * star (g x)
+
+-- ANA1-D-13.1 [partial_candidate]
+def PeriodicConvolution (f g : ℝ → ℂ) (x : ℝ) : ℂ :=
+  (1 / (2 * (Real.pi : ℂ))) * ∫ t in -Real.pi..Real.pi, f (x-t)*g t
+
+-- ANA1-P-13.2 [partial_candidate]
+def DirichletKernel (N : ℕ) (t : ℝ) : ℂ :=
+  ∑ k ∈ Finset.Icc (-(N : ℤ)) (N : ℤ), Complex.exp ((k : ℂ)*t*Complex.I)
+
+theorem p13_2_zero (N : ℕ) :
+    DirichletKernel N 0 = (2 * N + 1 : ℂ) := by
+  simp [DirichletKernel]
+  exact?
+
+-- ANA1-D-14.1 [full_candidate]
+def FejerAverage (f : ℝ → ℂ) (N : ℕ) (x : ℝ) : ℂ :=
+  (1 / (N+1 : ℂ)) * ∑ j ∈ Finset.range (N+1), FourierSumInterval f j x
+
+def FejerKernel (N : ℕ) (t : ℝ) : ℂ :=
+  (1 / (N+1 : ℂ)) * ∑ j ∈ Finset.range (N+1), DirichletKernel j t
+
+-- ANA1-C-14.4 [partial_candidate]
+-- Mathlib uses Stone–Weierstrass on the circle, an alternative proof of density.
+-- The finite trigonometric-polynomial approximation and uniqueness consequences
+-- must still be extracted and connected to the manuscript.
+theorem c14_4_circle_dense {T : ℝ} [Fact (0 < T)] :
+    (Submodule.span ℂ (Set.range (@fourier T))).topologicalClosure = ⊤ :=
+  span_fourier_closure_eq_top
+
+-- ANA1-T-15.1 [partial_candidate]
+-- Parseval and mean-square series in Mathlib's L² quotient.
+-- The real interval/Riemann identification and convergence along symmetric
+-- finite intervals are additional obligations before full correspondence.
+theorem t15_1_parseval {T : ℝ} [Fact (0 < T)]
+    (f : MeasureTheory.Lp ℂ 2 (@AddCircle.haarAddCircle T inferInstance)) :
+    (∑' n : ℤ, ‖fourierCoeff f n‖^2) =
+      ∫ t : AddCircle T, ‖f t‖^2 ∂AddCircle.haarAddCircle :=
+  tsum_sq_fourierCoeff f
+
+theorem t15_1_sum {T : ℝ} [Fact (0 < T)]
+    (f : MeasureTheory.Lp ℂ 2 (@AddCircle.haarAddCircle T inferInstance)) :
+    HasSum (fun n : ℤ => fourierCoeff f n • fourierLp 2 n) f :=
+  hasSum_fourier_series_L2 f
+
+-- ANA1-P-15.2 [partial_candidate]
+-- General L² identity for the interval; Riemann piecewise-continuity-to-L²
+-- and symmetric partial sum convergence must be proved for the exact lecture target.
+theorem p15_2_interval_parseval {a b : ℝ} {f : ℝ → ℂ}
+    (hab : a < b) (h : MemLp f 2 (volume.restrict (Ioc a b))) :
+    (∑' n : ℤ, ‖fourierCoeffOn hab f n‖^2) =
+      (b-a)⁻¹ • ∫ x in a..b, ‖f x‖^2 :=
+  tsum_sq_fourierCoeffOn hab h
+
+-- ANA1-T-15.3 [partial_candidate]
+-- Once coefficient summability is proved, Mathlib yields convergence in C(T,ℂ).
+-- The C² derivative estimate and interval representation have not been formalized.
+theorem t15_3_summable {T : ℝ} [Fact (0 < T)]
+    (f : C(AddCircle T, ℂ)) (h : Summable (fourierCoeff f)) :
+    HasSum (fun n : ℤ => fourierCoeff f n • fourier n) f :=
+  hasSum_fourier_series_of_summable h
+
+-- Axiom audit of every theorem in this development file.
+#print axioms d1_1
+#print axioms p1_2
+#print axioms p1_2_cont
+#print axioms p1_4
+#print axioms t1_5_bounds
+#print axioms p1_7
+#print axioms p2_2_closed
+#print axioms p2_2_finite
+#print axioms p2_2_finite_closed
+#print axioms t2_3_cauchy
+#print axioms t2_3_tail_cauchy
+#print axioms t2_3_abs
+#print axioms t2_3_tail
+#print axioms t2_4_forward
+#print axioms p2_5
+#print axioms p2_7_linear
+#print axioms t3_2_bounded
+#print axioms t3_2_continuous
+#print axioms c3_3_bounded
+#print axioms c3_3_complete
+#print axioms t3_5_inf
+#print axioms t3_5_one
+#print axioms t3_8_complete
+#print axioms t3_8_norm
+#print axioms d4_1_iff
+#print axioms t4_2
+#print axioms t4_3
+#print axioms p4_6
+#print axioms t4_7
+#print axioms t4_10_finite_net
+#print axioms p5_3_bochner_bound
+#print axioms t5_4_deriv
+#print axioms t6_2
+#print axioms t6_2_tail
+#print axioms p6_4
+#print axioms p7_4_inside
+#print axioms p7_7_comparison
+#print axioms t8_1_antidiag
+#print axioms d9_1_series
+#print axioms t9_2
+#print axioms c9_3
+#print axioms d9_4
+#print axioms p9_5_euler
+#print axioms p9_5_real
+#print axioms p9_6_norm
+#print axioms p9_6_period
+#print axioms p9_8_identity
+#print axioms p10_2_real
+#print axioms p10_3
+#print axioms p10_3_chain
+#print axioms c10_5
+#print axioms p10_7_scale
+#print axioms p10_7_injective
+#print axioms t11_1
+#print axioms d11_2
+#print axioms p11_3
+#print axioms t11_4
+#print axioms t11_5_series
+#print axioms p11_8
+#print axioms p12_2_circle
+#print axioms p13_2_zero
+#print axioms c14_4_circle_dense
+#print axioms t15_1_parseval
+#print axioms t15_1_sum
+#print axioms p15_2_interval_parseval
+#print axioms t15_3_summable
+end
+end Tokuron.ANA1
