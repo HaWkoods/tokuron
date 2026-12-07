@@ -4561,6 +4561,242 @@ theorem c14_4_fourier_unique_D (f g : ℝ → ℂ) (hf : Continuous f) (hg : Con
   exact tendsto_nhds_unique h1 (h2.congr (fun N => (hsum N x).symm))
 end FejerOnCircle
 
+
+
+-- Dirichlet sine identity, including the undivided identity at zeros.
+theorem expMode_pair (k : ℤ) (t : ℝ) :
+    ExpMode k t+ExpMode (-k) t = 2*(Real.cos ((k : ℝ)*t) : ℂ) := by
+  unfold ExpMode
+  have h1 : (k : ℂ)*(t : ℂ) = (((k : ℝ)*t : ℝ) : ℂ) := by push_cast; ring
+  rw [Int.cast_neg,neg_mul,h1,Complex.exp_mul_I,Complex.exp_mul_I,
+    Complex.cos_neg,Complex.sin_neg,← Complex.ofReal_cos]
+  ring
+
+theorem dirichlet_even (N : ℕ) (t : ℝ) :
+    DirichletKernel N (-t)=DirichletKernel N t := by
+  induction N with
+  | zero => simp [dirichlet_zero_index]
+  | succ n ih =>
+    rw [dirichlet_succ,dirichlet_succ,ih]
+    have h (k : ℤ) : ExpMode k (-t)=ExpMode (-k) t := by
+      unfold ExpMode
+      push_cast
+      congr 1
+      ring
+    rw [h,h]
+    rw [show -((n : ℤ)+1)=-(n : ℤ)-1 by ring,
+      show -(-(n : ℤ)-1)=(n : ℤ)+1 by ring]
+    ring
+
+theorem dirichlet_sine_mul (N : ℕ) (t : ℝ) :
+    DirichletKernel N t*(Real.sin (t/2) : ℂ) =
+      (Real.sin (((N : ℝ)+1/2)*t) : ℂ) := by
+  induction N with
+  | zero => rw [dirichlet_zero_index,one_mul]; norm_num; congr 2; ring
+  | succ n ih =>
+    rw [dirichlet_succ,show -(n : ℤ)-1 = -((n : ℤ)+1) by ring,
+      add_assoc,expMode_pair,add_mul,ih]
+    push_cast
+    have hs : Real.sin (((n : ℝ)+1+1/2)*t) -
+        Real.sin (((n : ℝ)+1/2)*t) =
+        2*Real.cos (((n : ℝ)+1)*t)*Real.sin (t/2) := by
+      rw [show ((n : ℝ)+1+1/2)*t=((n : ℝ)+1)*t+t/2 by ring,
+        show ((n : ℝ)+1/2)*t=((n : ℝ)+1)*t-t/2 by ring,
+        Real.sin_add,Real.sin_sub]
+      ring
+    have hc := congrArg (fun x : ℝ => (x : ℂ)) hs
+    push_cast at hc
+    linear_combination -hc
+
+theorem dirichlet_sine_ratio (N : ℕ) (t : ℝ) (ht : Real.sin (t/2) ≠ 0) :
+    DirichletKernel N t =
+      (Real.sin (((N : ℝ)+1/2)*t) : ℂ)/(Real.sin (t/2) : ℂ) :=
+  (eq_div_iff (Complex.ofReal_ne_zero.mpr ht)).2 (dirichlet_sine_mul N t)
+
+theorem expMode_periodic (k : ℤ) : Function.Periodic (ExpMode k) (2*Real.pi) := by
+  intro t
+  unfold ExpMode
+  rw [← fourier_monomial_circle,← fourier_monomial_circle,AddCircle.coe_add_period]
+
+theorem dirichlet_periodic (N : ℕ) :
+    Function.Periodic (DirichletKernel N) (2*Real.pi) := by
+  intro t
+  unfold DirichletKernel
+  apply Finset.sum_congr rfl
+  intro k hk
+  exact expMode_periodic k t
+
+theorem fejer_periodic (N : ℕ) :
+    Function.Periodic (FejerKernel N) (2*Real.pi) := by
+  intro t
+  unfold FejerKernel
+  congr 1
+  apply Finset.sum_congr rfl
+  intro j hj
+  exact dirichlet_periodic j t
+
+-- A periodic Darboux integrable function is interval integrable everywhere
+-- in the library's sense. This is used only inside the alternate proof.
+theorem periodic_interval_integrable_D (f : ℝ → ℂ)
+    (hf : CDIntegrable (-Real.pi) Real.pi f)
+    (hp : Function.Periodic f (2*Real.pi)) (a b : ℝ) :
+    IntervalIntegrable f volume a b := by
+  have hi := (complex_darboux_interval_bridge _ _ fourier_interval_nonempty.le f hf).1
+  have hi' : IntervalIntegrable f volume (-Real.pi) (-Real.pi+2*Real.pi) := by
+    rwa [show -Real.pi+2*Real.pi=Real.pi by ring]
+  exact hp.intervalIntegrable (by positivity : 2*Real.pi≠0) hi' a b
+
+theorem periodic_reflected_integral (f K : ℝ → ℂ) (x : ℝ)
+    (hf : Function.Periodic f (2*Real.pi))
+    (hK : Function.Periodic K (2*Real.pi)) :
+    (∫ y in -Real.pi..Real.pi, f y*K (x-y)) =
+      ∫ t in -Real.pi..Real.pi, f (x-t)*K t := by
+  let g (t : ℝ) := f (x-t)*K t
+  have hg : Function.Periodic g (2*Real.pi) := by
+    intro t
+    change f (x-(t+2*Real.pi))*K (t+2*Real.pi)=f (x-t)*K t
+    rw [hK t,show x-(t+2*Real.pi)=x-t-2*Real.pi by ring]
+    have h := hf (x-t-2*Real.pi)
+    rw [sub_add_cancel] at h
+    rw [← h]
+  have hcomp : (fun y => f y*K (x-y)) = fun y => g (x-y) := by
+    funext y
+    dsimp [g]
+    rw [show x-(x-y)=y by ring]
+  rw [hcomp,intervalIntegral.integral_comp_sub_left]
+  have h := hg.intervalIntegral_add_eq (x-Real.pi) (-Real.pi)
+  rw [show x-Real.pi+2*Real.pi=x- -Real.pi by ring,
+    show -Real.pi+2*Real.pi=Real.pi by ring] at h
+  exact h
+
+theorem fourier_sum_reflected_integral (f : ℝ → ℂ)
+    (hf : CDIntegrable (-Real.pi) Real.pi f)
+    (hp : Function.Periodic f (2*Real.pi)) (N : ℕ) (x : ℝ) :
+    FourierSumD f N x = (1/(2*(Real.pi : ℂ)))*
+      (∫ t in -Real.pi..Real.pi, f (x-t)*DirichletKernel N t) := by
+  have hK := (dirichlet_kernel_continuous N).comp (continuous_const.sub continuous_id)
+  have hi := cdintegrable_mul _ _ fourier_interval_nonempty.le _ _ hf
+    (cdintegrable_continuousOn _ _ fourier_interval_nonempty.le _ hK.continuousOn)
+  rw [fourier_sum_kernel_D f hf N x,
+    (complex_darboux_interval_bridge _ _ fourier_interval_nonempty.le _ hi).2,
+    periodic_reflected_integral f _ x hp (dirichlet_periodic N)]
+
+theorem dirichlet_integral_normalized (N : ℕ) :
+    (1/(2*(Real.pi : ℂ)))*(∫ t in -Real.pi..Real.pi, DirichletKernel N t)=1 := by
+  have h := dirichlet_integral_shift_D N 0
+  have hi := cdintegrable_continuousOn _ _ fourier_interval_nonempty.le _
+    ((dirichlet_kernel_continuous N).comp (continuous_const.sub continuous_id)).continuousOn
+  rw [(complex_darboux_interval_bridge _ _ fourier_interval_nonempty.le _ hi).2] at h
+  simpa only [zero_sub,dirichlet_even] using h
+
+-- The oscillatory integral limit also holds on the library's interval
+-- integral. Its only use here is a proof of the original Darboux-coefficient
+-- theorem; the latter's Riemann integrability assumption is unchanged.
+open scoped FourierTransform in
+theorem osc_interval_eq_fourier (a b : ℝ) (hab : a ≤ b) (q : ℝ → ℂ) (λ : ℝ) :
+    (∫ t in a..b, q t*Complex.exp ((λ : ℂ)*t*Complex.I)) =
+      𝓕 ((Ioc a b).indicator q) (-λ/(2*Real.pi)) := by
+  rw [intervalIntegral.integral_of_le hab,Real.fourier_real_eq_integral_exp_smul,
+    ← integral_indicator measurableSet_Ioc]
+  apply integral_congr_ae
+  apply Eventually.of_forall
+  intro t
+  by_cases ht : t ∈ Ioc a b
+  · rw [Set.indicator_of_mem ht,Set.indicator_of_mem ht,smul_eq_mul,mul_comm (Complex.exp _)]
+    congr 2
+    push_cast
+    field_simp [Real.pi_ne_zero,Complex.ofReal_ne_zero.mpr Real.pi_ne_zero]
+    ring
+  · rw [Set.indicator_of_notMem ht,Set.indicator_of_notMem ht,smul_zero]
+
+theorem osc_interval_limit (a b : ℝ) (hab : a ≤ b) (q : ℝ → ℂ) :
+    Tendsto (fun λ : ℝ => ∫ t in a..b, q t*Complex.exp ((λ : ℂ)*t*Complex.I))
+      (cocompact ℝ) (𝓝 0) := by
+  have hscale : Tendsto (fun λ : ℝ => -λ/(2*Real.pi)) (cocompact ℝ) (cocompact ℝ) := by
+    rw [← cobounded_eq_cocompact,← tendsto_norm_atTop_iff_cobounded]
+    simp only [norm_div,norm_neg,Real.norm_eq_abs,abs_of_pos (show 0<2*Real.pi by positivity)]
+    have ht : Tendsto (fun λ : ℝ => |λ|) (cocompact ℝ) atTop := by
+      simpa only [Real.norm_eq_abs] using (tendsto_norm_cocompact_atTop (E := ℝ))
+    exact ht.atTop_div_const (by positivity)
+  have ht := (Real.zero_at_infty_fourier ((Ioc a b).indicator q)).comp hscale
+  exact ht.congr (fun λ => (osc_interval_eq_fourier a b hab q λ).symm)
+
+theorem sine_osc_interval_limit (a b : ℝ) (hab : a ≤ b) (q : ℝ → ℂ)
+    (hq : IntervalIntegrable q volume a b) :
+    Tendsto (fun λ : ℝ => ∫ t in a..b, q t*(Real.sin (λ*t) : ℂ))
+      atTop (𝓝 0) := by
+  let E (λ : ℝ) := ∫ t in a..b, q t*Complex.exp ((λ : ℂ)*t*Complex.I)
+  have hpos : Tendsto E atTop (𝓝 0) :=
+    (osc_interval_limit a b hab q).mono_left atTop_le_cocompact
+  have hneg : Tendsto (fun λ : ℝ => E (-λ)) atTop (𝓝 0) := by
+    apply (osc_interval_limit a b hab q).comp
+    exact tendsto_neg_atTop_atBot.mono_right atBot_le_cocompact
+  have h := (hpos.sub hneg).div_const (2*Complex.I)
+  have he (λ : ℝ) :
+      (E λ-E (-λ))/(2*Complex.I) =
+        ∫ t in a..b, q t*(Real.sin (λ*t) : ℂ) := by
+    have hi (l : ℝ) : IntervalIntegrable
+        (fun t => q t*Complex.exp ((l : ℂ)*t*Complex.I)) volume a b :=
+      hq.mul_continuousOn (by fun_prop)
+    dsimp [E]
+    rw [← intervalIntegral.integral_sub (hi λ) (hi (-λ)),div_eq_mul_inv,
+      ← intervalIntegral.integral_mul_const]
+    apply intervalIntegral.integral_congr
+    intro t ht
+    have h1 : (λ : ℂ)*(t : ℂ) = (((λ*t : ℝ)) : ℂ) := by push_cast; ring
+    rw [Complex.ofReal_neg,neg_mul,h1,Complex.exp_mul_I,Complex.exp_mul_I,
+      Complex.cos_neg,Complex.sin_neg,← Complex.ofReal_sin]
+    field_simp [Complex.I_ne_zero]
+    ring
+  simpa only [zero_sub,zero_div] using h.congr he
+
+-- The symmetric quotient is bounded on (0,pi] under precisely the local
+-- one-sided linear estimate and global boundedness of the periodic function.
+def PointFourierQuotient (f : ℝ → ℂ) (x : ℝ) (p m : ℂ) (t : ℝ) : ℂ :=
+  (f (x+t)-p+ (f (x-t)-m))/(Real.sin (t/2) : ℂ)
+
+theorem pointFourier_quotient_bound (f : ℝ → ℂ) (x : ℝ) (p m : ℂ)
+    (M C δ : ℝ) (hM : 0≤M) (hC : 0<C) (hδ : 0<δ)
+    (hb : ∀ y, ‖f y‖≤M)
+    (hl : ∀ t, 0<t → t<δ → ‖f (x+t)-p‖+‖f (x-t)-m‖≤C*t)
+    (t : ℝ) (ht : t ∈ Ioc 0 Real.pi) :
+    ‖PointFourierQuotient f x p m t‖ ≤
+      max (C*Real.pi) ((2*M+‖p‖+‖m‖)*Real.pi/δ) := by
+  have hs : 0<Real.sin (t/2) := Real.sin_pos_of_pos_of_lt_pi (by linarith [ht.1])
+    (by linarith [ht.2,Real.pi_pos])
+  have hsin := Real.mul_le_sin (show 0≤t/2 by linarith [ht.1])
+    (show t/2≤Real.pi/2 by linarith [ht.2])
+  have hden : t≤Real.pi*Real.sin (t/2) := by
+    have h' := mul_le_mul_of_nonneg_left hsin Real.pi_pos.le
+    have he : Real.pi*(2/Real.pi*(t/2))=t := by field_simp [Real.pi_ne_zero]; ring
+    rw [he] at h'
+    exact h'
+  unfold PointFourierQuotient
+  rw [norm_div,Complex.norm_real,Real.norm_eq_abs,abs_of_pos hs]
+  apply (div_le_iff₀ hs).2
+  by_cases h : t<δ
+  · calc
+      _ ≤ ‖f (x+t)-p‖+‖f (x-t)-m‖ := norm_add_le _ _
+      _ ≤ C*t := hl t ht.1 h
+      _ ≤ (C*Real.pi)*Real.sin (t/2) := by nlinarith [mul_le_mul_of_nonneg_left hden hC.le]
+      _ ≤ _ := mul_le_mul_of_nonneg_right (le_max_left _ _) hs.le
+  · let L := 2*M+‖p‖+‖m‖
+    have hL : 0≤L := by dsimp [L]; positivity
+    have hD : δ≤Real.pi*Real.sin (t/2) := (le_of_not_gt h).trans hden
+    calc
+      _ ≤ ‖f (x+t)-p‖+‖f (x-t)-m‖ := norm_add_le _ _
+      _ ≤ L := by
+        have h1 := norm_sub_le (f (x+t)) p
+        have h2 := norm_sub_le (f (x-t)) m
+        dsimp [L]
+        linarith [hb (x+t),hb (x-t)]
+      _ ≤ (L*Real.pi/δ)*Real.sin (t/2) := by
+        -- Multiply the lower bound for the sine by L/δ.
+        have hh := mul_le_mul_of_nonneg_left hD (div_nonneg hL hδ.le)
+        rw [div_mul_cancel₀ _ hδ.ne'] at hh
+        convert hh using 1 <;> ring
+      _ ≤ _ := mul_le_mul_of_nonneg_right (le_max_right _ _) hs.le
+
 -- Axiom audit of every declaration in this development file.
 #print axioms d1_1
 #print axioms p1_2
@@ -4936,5 +5172,21 @@ end FejerOnCircle
 #print axioms t14_3_fejer_D
 #print axioms c14_4_trig_approx_D
 #print axioms c14_4_fourier_unique_D
+#print axioms expMode_pair
+#print axioms dirichlet_even
+#print axioms dirichlet_sine_mul
+#print axioms dirichlet_sine_ratio
+#print axioms expMode_periodic
+#print axioms dirichlet_periodic
+#print axioms fejer_periodic
+#print axioms periodic_interval_integrable_D
+#print axioms periodic_reflected_integral
+#print axioms fourier_sum_reflected_integral
+#print axioms dirichlet_integral_normalized
+#print axioms osc_interval_eq_fourier
+#print axioms osc_interval_limit
+#print axioms sine_osc_interval_limit
+#print axioms PointFourierQuotient
+#print axioms pointFourier_quotient_bound
 end
 end Tokuron.ANA1
