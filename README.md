@@ -51,6 +51,8 @@
 
 ## 公開レジュメ
 
+- [曲線と曲面（増補確認版・A4・32頁・全15回）](docs/pdf-revised/CUR.pdf) — [原稿](lectures/CUR/main.tex) — [増補・組版確認記録](verification/drafts/CUR-expansion-review.md)。数学査読・Lean検証は未完了。正式完成版ではない。
+
 - [解析学Ⅰ（第2稿・改訂確認版・A4・32頁・全15回）](docs/pdf-revised/ANA1.pdf) — [原稿](verification/drafts/ANA1/main.tex) — [改訂・公開記録](verification/drafts/ANA1-pdf-revision-007.json)。Lean実行検証007は全493宣言成功。第2稿の独立した意味照合・数学査読は未完了。
 
 ### 第一次本文改訂・確認版（2026年12月7日）
