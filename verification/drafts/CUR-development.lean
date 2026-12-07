@@ -1960,10 +1960,10 @@ theorem chartArea_change (X : V2 → V3) (φ : V2 → V2)
 formal chart inverse assumed smooth, this extension is constructed from
 the injective derivative and Mathlib's inverse function theorem. -/
 
-theorem local_smooth_inverse_same_dim (f : V2 → V2) (U : Set V2) (q : V2)
+theorem local_smooth_inverse_same_dim {n : ℕ} (f : V n → V n) (U : Set V n) (q : V n)
     (hU : IsOpen U) (hq : q ∈ U) (hf : ContDiffOn ℝ ∞ f U)
     (hinj : Function.Injective (fderiv ℝ f q)) :
-    ∃ (W B : Set V2) (g : V2 → V2),
+    ∃ (W B : Set V n) (g : V n → V n),
       IsOpen W ∧ q ∈ W ∧ W ⊆ U ∧ IsOpen B ∧
       (∀ x ∈ W, f x ∈ B ∧ g (f x) = x) ∧
       (∀ y ∈ B, g y ∈ W ∧ f (g y) = y) ∧
@@ -1976,10 +1976,10 @@ theorem local_smooth_inverse_same_dim (f : V2 → V2) (U : Set V2) (q : V2)
     intro h
     exact ((LinearMap.det_eq_zero_iff_ker_ne_bot).mp h) hk
   let L := A.toContinuousLinearEquivOfDetNeZero hdet
-  have hL : HasFDerivAt f (L : V2 →L[ℝ] V2) q :=
+  have hL : HasFDerivAt f (L : V n →L[ℝ] V n) q :=
     (hft.differentiableAt (by simp)).hasFDerivAt
   let e := hft.toOpenPartialHomeomorph f hL (by simp)
-  have he : (e : V2 → V2) = f := rfl
+  have he : (e : V n → V n) = f := rfl
   have hqe : q ∈ e.source := hft.mem_toOpenPartialHomeomorph_source hL (by simp)
   have hd : ContinuousOn (fderiv ℝ f) U :=
     hf.continuousOn_fderiv_of_isOpen hU (by simp)
@@ -2010,7 +2010,7 @@ theorem local_smooth_inverse_same_dim (f : V2 → V2) (U : Set V2) (q : V2)
     hf.contDiffAt (hU.mem_nhds hys.1.1)
   have hn : (fderiv ℝ f (e.symm y)).det ≠ 0 := by simpa using hys.1.2
   let A' := (fderiv ℝ f (e.symm y)).toContinuousLinearEquivOfDetNeZero hn
-  have hA' : HasFDerivAt e (A' : V2 →L[ℝ] V2) (e.symm y) := by
+  have hA' : HasFDerivAt e (A' : V n →L[ℝ] V n) (e.symm y) := by
     rw [he]
     exact (hfy.differentiableAt (by simp)).hasFDerivAt
   have hfe : ContDiffAt ℝ ∞ e (e.symm y) := by rw [he]; exact hfy
@@ -2208,7 +2208,25 @@ theorem rank_two_cross_ne_zero (A : V2 →L[ℝ] V3) (hA : Function.Injective A)
     funext j
     change v j = (v i/u i)*u j
     field_simp [hi]
-    fin_cases i <;> fin_cases j <;> nlinarith only [h0,h1,h2]
+    fin_cases i <;> fin_cases j
+    · change v 0 * u 0 = v 0 * u 0
+      rfl
+    · change v 1 * u 0 = v 0 * u 1
+      nlinarith only [h0,h1,h2]
+    · change v 2 * u 0 = v 0 * u 2
+      nlinarith only [h0,h1,h2]
+    · change v 0 * u 1 = v 1 * u 0
+      nlinarith only [h0,h1,h2]
+    · change v 1 * u 1 = v 1 * u 1
+      rfl
+    · change v 2 * u 1 = v 1 * u 2
+      nlinarith only [h0,h1,h2]
+    · change v 0 * u 2 = v 2 * u 0
+      nlinarith only [h0,h1,h2]
+    · change v 1 * u 2 = v 2 * u 1
+      nlinarith only [h0,h1,h2]
+    · change v 2 * u 2 = v 2 * u 2
+      rfl
   have he : A (coordinateBasis 1) = A ((v i/u i) • coordinateBasis 0) := by
     rw [map_smul]
     exact hdep
@@ -2344,6 +2362,204 @@ theorem p6_7_local_regular_image (X : V2 → V3) (U : Set V2) (q : V2)
   obtain ⟨i,j,W,B,Y,hij,hW,hqW,hWU,hB,hY,himg,hP⟩ :=
     immersion_coordinate_graph X U q hU hq hX hRank
   exact ⟨W,hW,hqW,hWU,himg.symm ▸ graph_is_regular Y B i j hB hY hP⟩
+
+
+/-! Regular level surfaces via the ordinary inverse function theorem.
+For each nonzero coordinate of df, construct the ambient coordinate
+map (two remaining coordinates, f) and restrict its smooth inverse
+to the plane of constant third coordinate. -/
+
+def basis3 (i : Fin 3) : V3 := fun j => if j=i then 1 else 0
+
+theorem vector3_decomposition (v : V3) :
+    v = v 0 • basis3 0 + v 1 • basis3 1 + v 2 • basis3 2 := by
+  funext i
+  fin_cases i <;> simp [basis3]
+
+def levelCoordinates (f : V3 → ℝ) (i j : Fin 3) (x : V3) : V3 :=
+  ![x i,x j,f x]
+
+def levelLinear (A : V3 →L[ℝ] ℝ) (i j : Fin 3) : V3 →L[ℝ] V3 :=
+  LinearMap.toContinuousLinearMap
+    { toFun := fun x => ![x i,x j,A x]
+      map_add' := by intro x y; funext k; fin_cases k <;> simp
+      map_smul' := by intro c x; funext k; fin_cases k <;> simp }
+
+theorem levelCoordinates_smooth (f : V3 → ℝ) (i j : Fin 3) (U : Set V3)
+    (hf : ContDiffOn ℝ ∞ f U) : ContDiffOn ℝ ∞ (levelCoordinates f i j) U := by
+  apply contDiffOn_pi.mpr
+  intro k
+  fin_cases k
+  · change ContDiffOn ℝ ∞ (fun x : V3 => x i) U
+    fun_prop
+  · change ContDiffOn ℝ ∞ (fun x : V3 => x j) U
+    fun_prop
+  · exact hf
+
+theorem levelCoordinates_derivative (f : V3 → ℝ) (i j : Fin 3) (p : V3)
+    (hf : DifferentiableAt ℝ f p) :
+    HasFDerivAt (levelCoordinates f i j) (levelLinear (fderiv ℝ f p) i j) p := by
+  apply hasFDerivAt_pi.mpr
+  intro k
+  fin_cases k
+  · change HasFDerivAt (fun x : V3 => x i) _ p
+    exact (ContinuousLinearMap.proj i : V3 →L[ℝ] ℝ).hasFDerivAt
+  · change HasFDerivAt (fun x : V3 => x j) _ p
+    exact (ContinuousLinearMap.proj j : V3 →L[ℝ] ℝ).hasFDerivAt
+  · exact hf.hasFDerivAt
+
+theorem nonzero_level_minor (A : V3 →L[ℝ] ℝ) (hA : A ≠ 0) :
+    ∃ i j : Fin 3, i ≠ j ∧ Function.Injective (levelLinear A i j) := by
+  have hcoord : ∃ k : Fin 3, A (basis3 k) ≠ 0 := by
+    by_contra! h
+    apply hA
+    ext v
+    rw [vector3_decomposition v,map_add,map_add,map_smul,map_smul,map_smul,
+      h 0,h 1,h 2]
+    simp
+  obtain ⟨k,hk⟩ := hcoord
+  have inj (i j k : Fin 3) (hcover : ∀ l : Fin 3, l=i ∨ l=j ∨ l=k)
+      (hik : i≠k) (hjk : j≠k) (hk : A (basis3 k) ≠ 0) :
+      Function.Injective (levelLinear A i j) := by
+    intro x y hxy
+    have h0 := congrFun hxy (0:Fin 3)
+    have h1 := congrFun hxy (1:Fin 3)
+    have h2 := congrFun hxy (2:Fin 3)
+    change x i=y i at h0
+    change x j=y j at h1
+    change A x=A y at h2
+    have hd : x-y = (x k-y k) • basis3 k := by
+      funext l
+      change x l-y l=(x k-y k)*basis3 k l
+      rcases hcover l with rfl | rfl | rfl
+      · simp [basis3,hik,h0]
+      · simp [basis3,hjk,h1]
+      · simp [basis3]
+    have ha : A (x-y)=0 := by rw [map_sub,h2,sub_self]
+    rw [hd,map_smul] at ha
+    change (x k-y k)*A (basis3 k)=0 at ha
+    have hk' := sub_eq_zero.mp ((mul_eq_zero.mp ha).resolve_right hk)
+    rw [hk',sub_self,zero_smul] at hd
+    exact sub_eq_zero.mp hd
+  fin_cases k
+  · exact ⟨1,2,by decide,inj 1 2 0 (by intro l; fin_cases l <;> decide) (by decide) (by decide) hk⟩
+  · exact ⟨2,0,by decide,inj 2 0 1 (by intro l; fin_cases l <;> decide) (by decide) (by decide) hk⟩
+  · exact ⟨0,1,by decide,inj 0 1 2 (by intro l; fin_cases l <;> decide) (by decide) (by decide) hk⟩
+
+def liftLevel (c : ℝ) (q : V2) : V3 := ![q 0,q 1,c]
+
+theorem liftLevel_smooth (c : ℝ) : ContDiff ℝ ∞ (liftLevel c) := by
+  apply contDiff_pi.mpr
+  intro i
+  fin_cases i <;> simp [liftLevel] <;> fun_prop
+
+-- Local graph is a chart of a larger set when its image is relatively open.
+theorem graph_chart_of_relativelyOpen (S : Set V3) (Y : V2 → V3) (B : Set V2)
+    (i j : Fin 3) (hB : IsOpen B) (hY : ContDiffOn ℝ ∞ Y B)
+    (hP : ∀ q ∈ B, rowProjection i j (Y q) = q)
+    (O : Set V3) (hO : IsOpen O) (himg : Y '' B = S ∩ O) :
+    ∃ C : SurfaceChart S, C.W = S ∩ O := by
+  have hreg := graph_is_regular Y B i j hB hY hP
+  -- Use the explicit graph and projection, not a choice of unrelated charts.
+  let P := rowProjection i j
+  have hmap : MapsTo P (Y '' B) B := by
+    rintro p ⟨q,hq,rfl⟩
+    change P (Y q) ∈ B
+    rw [hP q hq]; exact hq
+  have hi : InjOn Y B := by
+    intro a ha b hb hab
+    have h := congrArg P hab
+    simpa only [P,hP a ha,hP b hb] using h
+  have hr : ∀ q ∈ B, Function.Injective (fderiv ℝ Y q) := by
+    intro q hq
+    have hYd := (hY.contDiffAt (hB.mem_nhds hq)).differentiableAt (by simp)
+    have he : (fun x => P (Y x)) =ᶠ[𝓝 q] id := by
+      filter_upwards [hB.mem_nhds hq] with x hx
+      exact hP x hx
+    have hd := (P.hasFDerivAt.comp q hYd.hasFDerivAt).unique
+      ((hasFDerivAt_id q).congr_of_eventuallyEq he)
+    intro a b hab
+    have h := congrArg P hab
+    have ha := congrArg (fun L : V2 →L[ℝ] V2 => L a) hd
+    have hb := congrArg (fun L : V2 →L[ℝ] V2 => L b) hd
+    change P (fderiv ℝ Y q a) = a at ha
+    change P (fderiv ℝ Y q b) = b at hb
+    rw [ha,hb] at h
+    exact h
+  let C : SurfaceChart S :=
+    { U := B
+      W := Y '' B
+      openU := hB
+      W_subset := by rw [himg]; exact inter_subset_left
+      relativelyOpen := ⟨O,hO,himg⟩
+      X := Y
+      mapsTo := fun q hq => ⟨q,hq,rfl⟩
+      bijective := ⟨fun q hq => ⟨q,hq,rfl⟩,hi,fun p hp => hp⟩
+      continuous := hY.continuousOn
+      inverse := P
+      inverseMapsTo := hmap
+      leftInv := hP
+      rightInv := by rintro p ⟨q,hq,rfl⟩; change Y (P (Y q))=Y q; rw [hP q hq]
+      inverseContinuous := P.continuous.continuousOn
+      smooth := hY
+      rankTwo := hr }
+  exact ⟨C,himg⟩
+
+-- CUR-C-6.3: the exact regular-level theorem, not just the derivative
+-- kernel inclusion. Nonemptiness is not necessary for the chart condition.
+theorem c6_3_regular_level (f : V3 → ℝ) (U : Set V3) (c : ℝ)
+    (hU : IsOpen U) (hf : ContDiffOn ℝ ∞ f U)
+    (hreg : ∀ p ∈ U, f p=c → fderiv ℝ f p ≠ 0) :
+    RegularSurface {p ∈ U | f p=c} := by
+  intro p hp
+  obtain ⟨i,j,hij,hinj⟩ := nonzero_level_minor (fderiv ℝ f p) (hreg p hp.1 hp.2)
+  let F := levelCoordinates f i j
+  have hF := levelCoordinates_smooth f i j U hf
+  have hd := levelCoordinates_derivative f i j p
+    ((hf.contDiffAt (hU.mem_nhds hp.1)).differentiableAt (by simp))
+  have hFi : Function.Injective (fderiv ℝ F p) := by rw [hd.fderiv]; exact hinj
+  obtain ⟨W,B,g,hW,hpW,hWU,hB,hl,hr,hg⟩ :=
+    local_smooth_inverse_same_dim F U p hU hp.1 hF hFi
+  let D := liftLevel c ⁻¹' B
+  let Y := g ∘ liftLevel c
+  have hD : IsOpen D := hB.preimage (liftLevel_smooth c).continuous
+  have hY : ContDiffOn ℝ ∞ Y D :=
+    hg.comp (liftLevel_smooth c).contDiffOn (fun _ hx => hx)
+  have hYp : ∀ q ∈ D, F (Y q)=liftLevel c q := fun q hq => (hr _ hq).2
+  have hP : ∀ q ∈ D, rowProjection i j (Y q)=q := by
+    intro q hq
+    have h0 := congrFun (hYp q hq) (0:Fin 3)
+    have h1 := congrFun (hYp q hq) (1:Fin 3)
+    change Y q i=q 0 at h0
+    change Y q j=q 1 at h1
+    funext k
+    fin_cases k
+    · exact h0
+    · exact h1
+  have himg : Y '' D = {p ∈ U | f p=c} ∩ W := by
+    ext x
+    constructor
+    · rintro ⟨q,hq,rfl⟩
+      have hxW : Y q ∈ W := (hr _ hq).1
+      have h2 := congrFun (hYp q hq) (2:Fin 3)
+      change f (Y q)=c at h2
+      exact ⟨⟨hWU hxW,h2⟩,hxW⟩
+    · intro hx
+      let q := rowProjection i j x
+      have he : liftLevel c q=F x := by
+        funext k
+        fin_cases k
+        · rfl
+        · rfl
+        · exact hx.1.2.symm
+      have hqD : q ∈ D := by
+        change liftLevel c q ∈ B
+        rw [he]; exact (hl x hx.2).1
+      refine ⟨q,hqD,?_⟩
+      change g (liftLevel c q)=x
+      rw [he,(hl x hx.2).2]
+  obtain ⟨C,hC⟩ := graph_chart_of_relativelyOpen _ Y D i j hD hY hP W hW himg
+  exact ⟨C,by rw [hC]; exact ⟨hp,hpW⟩⟩
 
 end
 end Tokuron.CUR
@@ -2577,4 +2793,15 @@ namespace Tokuron.CUR
 #print axioms immersion_coordinate_graph
 #print axioms graph_is_regular
 #print axioms p6_7_local_regular_image
+#print axioms basis3
+#print axioms vector3_decomposition
+#print axioms levelCoordinates
+#print axioms levelLinear
+#print axioms levelCoordinates_smooth
+#print axioms levelCoordinates_derivative
+#print axioms nonzero_level_minor
+#print axioms liftLevel
+#print axioms liftLevel_smooth
+#print axioms graph_chart_of_relativelyOpen
+#print axioms c6_3_regular_level
 end Tokuron.CUR
