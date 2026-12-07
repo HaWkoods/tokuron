@@ -6050,7 +6050,7 @@ theorem t8_3_iterated_D (a : ℕ → ℂ) (k : ℕ) (x : ℝ)
   | succ k ih =>
     rw [iteratedDeriv_succ]
     have hopen : IsOpen {y : ℝ | (‖(y : ℂ)‖₊ : ℝ≥0∞)<PowerRadius a} := by
-      exact isOpen_lt (continuous_coe.comp (continuous_nnnorm.comp Complex.continuous_ofReal)) continuous_const
+      exact isOpen_lt (by fun_prop) continuous_const
     have he : iteratedDeriv k (RealPowerSumD a) =ᶠ[𝓝 x]
         RealPowerSumD (HigherPowerCoeffsD a k) :=
       (hopen.mem_nhds hx).mono (fun y hy => ih y hy)
@@ -6111,8 +6111,7 @@ theorem c8_4_real_complex_unique_D (a b : ℕ → ℂ)
     | zero => exact he
     | succ k ih =>
       rw [iteratedDeriv_succ,iteratedDeriv_succ]
-      filter_upwards [ih.eventuallyEq_nhds] with x hx
-      exact hx.deriv_eq
+      exact ih.deriv
   funext k
   rw [c8_4_real_complex_coeff_D a ha k,c8_4_real_complex_coeff_D b hb k,
     (hder k).eq_of_nhds]
@@ -6133,13 +6132,92 @@ theorem t10_4_iterated_D (a : ℕ → ℂ) (k : ℕ) (z : ℂ)
   | succ k ih =>
     rw [iteratedDeriv_succ]
     have hopen : IsOpen {w : ℂ | (‖w‖₊ : ℝ≥0∞)<PowerRadius a} :=
-      isOpen_lt (continuous_coe.comp continuous_nnnorm) continuous_const
+      isOpen_lt (by fun_prop) continuous_const
     have he : iteratedDeriv k (PowerSum a 0) =ᶠ[𝓝 z]
         PowerSum (HigherPowerCoeffsD a k) 0 :=
       (hopen.mem_nhds hz).mono (fun w hw => ih w hw)
     have hd := powerSum_complex_derivative_D (HigherPowerCoeffsD a k) z
       (by rwa [higherPower_radius_D])
     exact (hd.congr_of_eventuallyEq he).deriv
+
+
+
+-- The primitive series has at least the original convergence radius.
+def PrimitivePowerCoeffsD (a : ℕ → ℂ) : ℕ → ℂ
+  | 0 => 0
+  | n+1 => a n/(n+1 : ℂ)
+
+theorem primitivePower_derivative_coeff_D (a : ℕ → ℂ) :
+    PowerDerivativeCoeffs (PrimitivePowerCoeffsD a)=a := by
+  funext n
+  simp only [PowerDerivativeCoeffs,PrimitivePowerCoeffsD]
+  have hn : (n+1 : ℂ)≠0 := by exact_mod_cast Nat.succ_ne_zero n
+  field_simp [hn]
+
+theorem primitivePower_radius_D (a : ℕ → ℂ) :
+    PowerRadius (PrimitivePowerCoeffsD a)=PowerRadius a := by
+  rw [← powerDerivative_radius_D (PrimitivePowerCoeffsD a),primitivePower_derivative_coeff_D]
+
+theorem primitivePower_value_D (a : ℕ → ℂ) (x : ℝ)
+    (hx : (‖(x : ℂ)‖₊ : ℝ≥0∞)<PowerRadius a) :
+    RealPowerSumD (PrimitivePowerCoeffsD a) x =
+      ∑' n : ℕ, (a n/(n+1 : ℂ))*(x : ℂ)^(n+1) := by
+  have hs := (t7_2_abs (PrimitivePowerCoeffsD a) 0 (x : ℂ)
+    (by simpa [primitivePower_radius_D] using hx)).of_norm
+  simp only [sub_zero] at hs
+  unfold RealPowerSumD PowerSum
+  simp only [sub_zero]
+  rw [hs.tsum_eq_zero_add]
+  simp only [PrimitivePowerCoeffsD,pow_zero,zero_mul,zero_add]
+
+theorem p8_8_termwise_integral_D (a : ℕ → ℂ) (x : ℝ)
+    (hx : (‖(x : ℂ)‖₊ : ℝ≥0∞)<PowerRadius a) :
+    CDIntegrable (min 0 x) (max 0 x) (RealPowerSumD a) ∧
+      (if 0≤x then CDIntegral 0 x (RealPowerSumD a)
+        else -CDIntegral x 0 (RealPowerSumD a)) =
+      ∑' n : ℕ, (a n/(n+1 : ℂ))*(x : ℂ)^(n+1) := by
+  have hnorm (t : ℝ) (ht : t∈Icc (min 0 x) (max 0 x)) :
+      (‖(t : ℂ)‖₊ : ℝ≥0∞)<PowerRadius a := by
+    have habs : |t|≤|x| := by
+      rcases le_total 0 x with h|h
+      · rw [min_eq_left h,max_eq_right h] at ht
+        rw [abs_of_nonneg ht.1,abs_of_nonneg h]
+        exact ht.2
+      · rw [min_eq_right h,max_eq_left h] at ht
+        rw [abs_of_nonpos ht.2,abs_of_nonpos h]
+        exact neg_le_neg ht.1
+    apply lt_of_le_of_lt _ hx
+    exact ENNReal.coe_le_coe.mpr (by exact_mod_cast (show ‖(t : ℂ)‖≤‖(x : ℂ)‖ by
+      simpa [Complex.norm_real,Real.norm_eq_abs] using habs))
+  have hc : ContinuousOn (RealPowerSumD a) (Icc (min 0 x) (max 0 x)) := by
+    intro t ht
+    exact (realPower_derivative_D a t (hnorm t ht)).continuousAt.continuousWithinAt
+  have hi := cdintegrable_continuousOn _ _ (min_le_max) _ hc
+  refine ⟨hi,?_⟩
+  have hd : ∀ t ∈ uIcc 0 x,
+      HasDerivAt (RealPowerSumD (PrimitivePowerCoeffsD a)) (RealPowerSumD a t) t := by
+    intro t ht
+    have h := realPower_derivative_D (PrimitivePowerCoeffsD a) t
+      (by rw [primitivePower_radius_D]; exact hnorm t ht)
+    rwa [primitivePower_derivative_coeff_D] at h
+  have hInt : IntervalIntegrable (RealPowerSumD a) volume 0 x :=
+    (show ContinuousOn (RealPowerSumD a) (uIcc 0 x) from hc).intervalIntegrable
+  have hFTC := intervalIntegral.integral_eq_sub_of_hasDerivAt hd hInt
+  have hzero : RealPowerSumD (PrimitivePowerCoeffsD a) 0=0 := by
+    simp [RealPowerSumD,powerSum_zero_D,PrimitivePowerCoeffsD]
+  rw [hzero,sub_zero,primitivePower_value_D a x hx] at hFTC
+  by_cases h : 0≤x
+  · rw [if_pos h]
+    have hi' : CDIntegrable 0 x (RealPowerSumD a) := by
+      simpa [min_eq_left h,max_eq_right h] using hi
+    rw [(complex_darboux_interval_bridge 0 x h _ hi').2]
+    exact hFTC
+  · rw [if_neg h]
+    have h' : x≤0 := le_of_not_ge h
+    have hi' : CDIntegrable x 0 (RealPowerSumD a) := by
+      simpa [min_eq_right h',max_eq_left h'] using hi
+    rw [(complex_darboux_interval_bridge x 0 h' _ hi').2,← intervalIntegral.integral_symm]
+    exact hFTC
 
 -- Axiom audit of every declaration in this development file.
 #print axioms d1_1
@@ -6606,5 +6684,10 @@ theorem t10_4_iterated_D (a : ℕ → ℂ) (k : ℕ) (z : ℂ)
 #print axioms c8_4_real_complex_unique_D
 #print axioms t10_4_exact_D
 #print axioms t10_4_iterated_D
+#print axioms PrimitivePowerCoeffsD
+#print axioms primitivePower_derivative_coeff_D
+#print axioms primitivePower_radius_D
+#print axioms primitivePower_value_D
+#print axioms p8_8_termwise_integral_D
 end
 end Tokuron.ANA1
