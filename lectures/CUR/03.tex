@@ -33,5 +33,34 @@
 \statement{命題}{（向きの反転）} 向きを反転する再パラメータ化は符号付き曲率の符号を反転させる．また平面の直交変換 $Q$ による曲率の変化は $\widetilde\kappa=(\det Q)\kappa$ である．
 \proofhead $\widetilde\gamma'=\gamma'\phi'$，$\widetilde\gamma''=\gamma''(\phi')^2+\gamma'\phi''$ を行列式に代入すると分子は $(\phi')^3\det(\gamma',\gamma'')$，分母は $|\phi'|^3|\gamma'|^3$ となる．直交変換では分母は不変で，行列式の積公式によって分子が $\det Q$ 倍される．\proofend
 \statement{例}{} $\kappa(s)=s$ を指定すると接線角は $\theta(s)=\theta_0+s^2/2$ である．曲率の符号が原点で変化する曲線が基本定理によって構成される．円や直線のような定曲率の場合に限らず，任意の滑らかな曲率から曲線を構成できることが基本定理の意義である．
+\statement{命題}{（接線角の持ち上げ）} 単位速度平面曲線の任意の区間 $I$ と $s_0\in I$ に対し，滑らかな実数値関数 $\theta$ が存在し
+\[
+ T(s)=(\cos\theta(s),\sin\theta(s)),\qquad
+ \theta'(s)=\kappa(s)
+\]
+となる．$\theta(s_0)$ を $T(s_0)$ に合わせて指定すれば一意である．
+\proofhead $\theta=\theta(s_0)+\int_{s_0}^s\kappa$ と定め，$U=(\cos\theta,\sin\theta)$ とおく．$U'=\kappa JU$ であり，$T'=\kappa JT$ でもある．差 $W=T-U$ に対し
+\[
+ (|W|^2)'=2\kappa\langle W,JW\rangle=0.
+\]
+初期値が零だから $W=0$ である．逆に $T=(\cos\theta,\sin\theta)$ を微分すると $T'=\theta' JT$ なので $\theta'=\kappa$ となる．初期値と積分で一意性が従う．\proofend
+\statement{系}{（閉曲線の全曲率）} 正則な $P$ 周期平面曲線を弧長表示し，一周期の長さを $L$ とすると，
+\[
+ \int_0^L \kappa(s)\,ds=2\pi m\quad(m\in\mathbb Z)
+\]
+である．
+\proofhead 周期性より $T(0)=T(L)$ なので，前命題の接線角の差は $2\pi$ の整数倍である．基本定理により角の差は積分に等しい．\proofend
+整数 $m$ は接線が一周の間に何回回転したかを符号付きで表す．この証明では曲線の単純性を仮定していない．単純閉曲線についての回転数の詳細な分類はここでは扱わない．
+\statement{例題}{（曲率半径と縮閉線）} $\kappa\ne0$ となる区間で曲率中心の軌跡 $C(s)=\alpha(s)+\kappa(s)^{-1}N(s)$ を考える．
+\solutionhead 平面のFrenet公式を用いれば
+\[
+ C'=T-\frac{\kappa'}{\kappa^2}N+\frac{1}{\kappa}(-\kappa T)
+   =-\frac{\kappa'}{\kappa^2}N .
+\]
+従って曲率が停留する点では曲率中心の軌跡は正則でなくなる．例えば $\gamma(t)=(t,t^2)$ では $\kappa=2/(1+4t^2)^{3/2}$，$N=(-2t,1)/\sqrt{1+4t^2}$ であるから
+\[
+ C(t)=(-4t^3,\tfrac12+3t^2).
+\]
+原点に対応する曲率中心で尖点を生じる．円の場合には曲率が一定なので縮閉線は一点に退化する．
 \statement{問}{} 曲率が一定の単位速度平面曲線は直線または円の一部であることを示せ．
 \statement{問}{} $a>b>0$ の楕円について，曲率中心の軌跡を求めよ．

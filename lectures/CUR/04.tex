@@ -30,5 +30,28 @@ $T'=(a/c^2)N$，$B'=-(b/c^2)N$ なので $\kappa=a/c^2,\tau=b/c^2$ である．$
 \statement{命題}{（曲率と捩率のパラメータ不変性）} 正則な再パラメータ化は曲率を保存し，捩率が定義される点では捩率も保存する．
 \proofhead $\widetilde\gamma'\times\widetilde\gamma''=(\phi')^3(\gamma'\times\gamma'')\circ\phi$ であるから曲率の分子・分母はともに $|\phi'|^3$ 倍される．三階微分は $(\gamma'''\circ\phi)(\phi')^3+3(\gamma''\circ\phi)\phi'\phi''+(\gamma'\circ\phi)\phi'''$．行列式の交代性により分子は $(\phi')^6$ 倍され，外積のノルムの二乗も同じ倍率である．よって捩率は向きを反転しても保存される．\proofend
 \statement{例}{} $\gamma(t)=(t,t^3,0)$ は正則だが原点で曲率は零となる．原点を除けば捩率は零であるものの，原点では $N,B$ を公式通りに定義できない．空間曲線の基本定理で $\kappa>0$ を課す理由の一つである．
+\statement{命題}{（外積と曲率ベクトル）} 正則曲線 $\gamma$ に対し，$v=|\gamma'|$ とし，接線の単位ベクトルを $T=\gamma'/v$ とする．弧長について微分した曲率ベクトルは
+\[
+ \frac{dT}{ds}=\frac{1}{v^2}
+       \left(\gamma''-\frac{\langle\gamma'',\gamma'\rangle}{v^2}
+                                      \gamma'\right).
+\]
+\proofhead $ds/dt=v$，$v'=\langle\gamma',\gamma''\rangle/v$ であるから商の微分公式を用いればよい．括弧は加速度を接線の直交補空間へ正射影したものに等しい．\proofend
+この公式により，曲率は速度の変化のうち速さの変化を除いた成分を測ることが分かる．例えば $\gamma(t)=(e^t,0,0)$ は加速度が零でないが，曲率ベクトルは常に零である．
+\statement{例題}{（正曲率でも捩率が消える点）} $\gamma(t)=(t,t^2,t^4)$ の原点での曲率と捩率を求める．
+\solutionhead
+\[
+ \gamma'=(1,2t,4t^3),\quad
+ \gamma''=(0,2,12t^2),\quad \gamma'''=(0,0,24t).
+\]
+外積と三重積は
+\[
+ \gamma'\times\gamma''=(16t^3,-12t^2,2),\qquad
+ \det(\gamma',\gamma'',\gamma''')=48t.
+\]
+外積は全点で非零である．従って曲率は正であり，原点では $\kappa(0)=2,\tau(0)=0$．$t\ne0$ では捩率が非零なので，曲線は原点のどの開近傍でも平面に含まれない．
+接触平面は原点で $xy$ 平面となる．高さ成分は $t^4$ であるから，三次まで平面内にあっても四次の項で平面から離れ得る．平面性の判定には区間全体での捩率の消滅が必要である．
+\statement{命題}{（相似変換と曲率）} $a>0$，$Q$ を直交行列とし $\widetilde\gamma=aQ\gamma+b$ とする．曲率は $a^{-1}\kappa$，捩率が定義される範囲では $\widetilde\tau=a^{-1}(\det Q)\tau$ となる．
+\proofhead 外積の大きさは $a^2$ 倍，速度の三乗は $a^3$ 倍である．三重積は $a^3\det Q$ 倍，外積の大きさの二乗は $a^4$ 倍になる．一般パラメータの公式に代入すればよい．\proofend
 \statement{問}{} 外積の上記ノルム公式を成分計算で証明せよ．
 \statement{問}{} $\gamma(t)=(t,t^2,t^3)$ の曲率と捩率を求めよ．

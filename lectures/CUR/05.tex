@@ -37,5 +37,27 @@ $s_0\in J$ に対し，この上限が $\varepsilon/3$ 未満となる $j$ を�
 は単位速度で，$\kappa=k,\tau=q$ を満たす．基本定理より任意の同じ曲率・捩率を持つ曲線はこれと向きを保つ剛体運動で一致する．また $q=0$ の場合は半径 $1/k$ の円である．
 \statement{命題}{（曲線の合同判定における初期条件）} 同一区間の単位速度空間曲線 $\alpha,\beta$ が正曲率を持ち，曲率と捩率が一致するならば，一つの行列 $Q$（$Q^tQ=I,\det Q=1$）と一つの定数ベクトル $a$ により $\beta=Q\alpha+a$ と書ける．
 \proofhead 共通の $s_0$ で両標構を $F_\alpha,F_\beta$ とすると $Q=F_\beta(s_0)F_\alpha(s_0)^t$ は向きを保つ直交行列である．$QF_\alpha$ と $F_\beta$ は同じ方程式と初期値を持つので一致する．第一列を比較して $\beta'=Q\alpha'$．積分すると $\beta=Q\alpha+\beta(s_0)-Q\alpha(s_0)$ である．\proofend
+\statement{命題}{（一定方向を持つ接線と一般螺旋）} 正曲率の単位速度空間曲線について，接線 $T$ がある一定単位ベクトル $e$ と一定角をなすことと，$\tau/\kappa$ が一定であることは同値である．
+\proofhead $\langle T,e\rangle=c$ が一定とする．微分して $\kappa\langle N,e\rangle=0$，従って $e=cT+dB$ と書ける．$|e|=1$ より $d^2=1-c^2$ であり，連続性から $d$ は一定．もし $d=0$ なら $T$ が一定になり $\kappa>0$ に矛盾する．Frenet--Serret公式を代入すると
+\[
+ 0=e'=(c\kappa-d\tau)N
+\]
+だから $\tau/\kappa=c/d$．逆に $\tau/\kappa=q$ が一定なら $e=(qT+B)/\sqrt{1+q^2}$ とおけば
+\[
+ e'=\frac{q\kappa-\tau}{\sqrt{1+q^2}}N=0.
+\]
+従って $\langle T,e\rangle=q/\sqrt{1+q^2}$ は一定である．\proofend
+定曲率・定捩率の円螺旋はこの命題の特別な場合である．比 $\tau/\kappa$ が一定であれば，曲率の値自体は変化してよい．
+\statement{例題}{（曲率が変化する一般螺旋）} 平面上の単位速度曲線 $\beta(s)=(x(s),y(s))$ で符号付き曲率 $k(s)>0$ とし，$0<\lambda<1$ を取る．
+\[
+ \alpha(s)=(\lambda x(s),\lambda y(s),\sqrt{1-\lambda^2}\,s)
+\]
+とおけば $|\alpha'|=1$ である．
+\solutionhead $\beta'=T_0$，$\beta''=kN_0$ とすると，$\alpha''=(\lambda kN_0,0)$ なので $\kappa=\lambda k$ となる．接線と $z$ 軸の内積は $\sqrt{1-\lambda^2}$ で一定である．前命題の証明で $e=(0,0,1)$ を用いれば $d=\langle e,B\rangle=\lambda$ となり，
+\[
+ \tau=\frac{\sqrt{1-\lambda^2}}{\lambda}\kappa
+      =\sqrt{1-\lambda^2}\, k.
+\]
+従って曲率が一定でない場合でも一定軸方向を持つ螺旋を構成できる．
 \statement{問}{} $\kappa=1,\tau=0$，初期点 $0$，初期標構 $(e_1,e_2,e_3)$ をもつ単位速度空間曲線を求めよ．
 \statement{問}{} 向きを反転するEuclid等長変換による曲率・捩率の変化を調べよ．

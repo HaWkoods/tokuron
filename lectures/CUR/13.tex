@@ -57,5 +57,25 @@ $\Gamma^1_{22}=-\sin\theta\cos\theta,\ \Gamma^2_{12}=\Gamma^2_{21}=\cot\theta$
  (\partial_i\lambda)g_{jk}=(\partial_j\lambda)g_{ik}
 \]
 を得る．$i=1,j=2$ とし $k=1,2$ を代入すると $G$ の二行の線形独立性から $\partial_1\lambda=\partial_2\lambda=0$．従って $\lambda$ は一定である．$\lambda=0$ なら平面の部分である．$\lambda\ne0$ なら $n_i=-\lambda X_i$ より $X+\lambda^{-1}n$ が一定であり，半径 $1/|\lambda|$ の球面の部分となる．
-\statement{問}{} 平面の極座標の $\Gamma^k_{ij}$ を計算し，Gauss曲率が零になることを確かめよ．
-\statement{問}{} $D_tV=0$ を満たす二つの接ベクトル場の内積が一定となることを示せ．
+\statement{定義}{（平行な接ベクトル場）} 曲線 $\gamma$ に沿う滑らかな接ベクトル場 $V$ に対して $D_tV=0$ が成り立つとき，$V$ は曲線に沿って平行であるという．
+\statement{命題}{（平行移動の存在と内積の保存）} 一つの座標近傍内に含まれる曲線に対し，任意の初期接ベクトルから始まる平行な接ベクトル場は一意に存在する．また二つの平行なベクトル場 $V,W$ の内積は一定である．
+\proofhead $V=v^kX_k$ とおく．平行性は
+\[
+ \dot v^l=-\Gamma^l_{ik}(c(t))\dot c^i v^k
+\]
+という連続係数の線形系である．第5回の線形系の存在・一意性を転置した列ベクトルの方程式に適用すればよい．内積の保存は本回の計量の微分公式において $D_tV=D_tW=0$ とおけば従う．\proofend
+平行移動は異なる点の接空間を，指定された経路に沿って内積を保存しながら同一視する操作である．周囲空間のベクトルを定数に保つ操作とは一般に異なる．
+\statement{例題}{（球面の緯線に沿う平行移動）} 球面座標 $(\theta,\varphi)$ において余緯度 $\theta=\theta_0\in(0,\pi)$ を固定し，$\varphi$ を媒介変数とする．正規直交接標構を $e_1=X_\theta/r$，$e_2=X_\varphi/(r\sin\theta_0)$ とする．
+\solutionhead 第13回の球面の係数から
+\[
+ D_\varphi e_1=\cos\theta_0\,e_2,\qquad
+ D_\varphi e_2=-\cos\theta_0\,e_1 .
+\]
+従って $V=a e_1+b e_2$ が平行である条件は
+\[
+ a'-b\cos\theta_0=0,\qquad b'+a\cos\theta_0=0.
+\]
+長さ1の初期ベクトルに対し $a=\cos\omega,b=\sin\omega$ と置けば $\omega'=-\cos\theta_0$．一周後に接標構は元に戻るが，平行なベクトルの角の変化は $-2\pi\cos\theta_0$ である．
+赤道では変化は零である．他の緯線では一般に平行移動後のベクトルが元のベクトルと一致しない．このような経路依存性と曲率の関係は後続のRiemann幾何学で体系化される．
+\statement{問}{} 平面の極座標の $\Gamma^k_{ij}$ を計算し，Gauss方程式の左辺の $R^1{}_{212}$ が零になることを確かめよ．
+\statement{問}{} 円柱の弧長型座標で平行な接ベクトル場をすべて求めよ．

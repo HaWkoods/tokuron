@@ -45,5 +45,38 @@ $R^1{}_{212}=\partial_u\Gamma^1_{22}-\partial_v\Gamma^1_{12}
 \statement{例題}{（異なる埋め込みと同じ計量）} 半径の異なる円柱の開帯は，それぞれ第8回の弧長型座標により平面の開帯と局所等長である．従って半径が異なる円柱同士も局所等長である．ただし平均曲率は外向き法線で $-1/(2r)$ であるため半径が異なれば一致しない．Gauss曲率はいずれも零であり，第一基本形式から保存される量と周囲空間の埋め込みに依存する量を区別できる．
 \statement{例題}{（円錐の展開）} $0<a<1$ とし $X=(au\cos v,au\sin v,\sqrt{1-a^2}u)$，$u>0$ とおく．計量は $G=\operatorname{diag}(1,a^2u^2)$ であり，前述の式により $K=0$．
 \solutionhead $Y(u,v)=(u\cos(av),u\sin(av),0)$ と定めれば同じ計量を持つ．角度 $v$ の幅を十分小さくすれば $X,Y$ はともに座標であるから $Y\circ X^{-1}$ は局所等長写像である．頂点を除いた円錐は内在的には平坦だが，外在的に平面に含まれない．
+\statement{命題}{（直交座標における曲率の計算公式）} $G=\operatorname{diag}(E,H)$（$E,H>0$）とすると
+\[
+ K=-\frac1{2\sqrt{EH}}\left\{
+   \partial_u\left(\frac{H_u}{\sqrt{EH}}\right)
+   +\partial_v\left(\frac{E_v}{\sqrt{EH}}\right)\right\}.
+\]
+\proofhead 第13回の係数をGauss方程式に代入し，
+\[
+ \begin{aligned}
+ R^1{}_{212}
+ &=\partial_u\Gamma^1_{22}-\partial_v\Gamma^1_{12}
+   +\Gamma^m_{22}\Gamma^1_{1m}
+   -\Gamma^m_{12}\Gamma^1_{2m}\\
+ &=-\frac{H_{uu}+E_{vv}}{2E}
+   +\frac{E_uH_u+E_v^2}{4E^2}
+   +\frac{H_u^2+E_vH_v}{4EH}
+ \end{aligned}
+\]
+を得る．$g_{1l}R^l{}_{212}/\det G=R^1{}_{212}/H$ である．右辺の括弧を微分して展開するとこの式と一致する．\proofend
+例えば $E=1,H=\rho^2$ とすれば $K=-\rho''/\rho$，$E=H=e^{2h}$ とすれば $K=-e^{-2h}(h_{uu}+h_{vv})$ が再び得られる．この公式は直交座標の一般の場合を両者に統一する．
+\statement{例題}{（回転面の内在的曲率とトーラス）} トーラスで $u$ を回転角，$v$ を母線の角とすると $E=(R+r\cos v)^2,H=r^2$．
+\solutionhead $\rho=R+r\cos v$ として前命題を適用すると
+\[
+ K=-\frac1{2r\rho}\partial_v\left(\frac{2\rho\rho_v}{r\rho}\right)
+   =-\frac{\rho_{vv}}{r^2\rho}
+   =\frac{\cos v}{r(R+r\cos v)}.
+\]
+第12回で形作用素から求めた結果と一致する．さらに第9回の曲面積分を用いれば
+\[
+ \int_{S}K\,dA
+    =\int_0^{2\pi}\int_0^{2\pi}\cos v\,du\,dv=0.
+\]
+これに対して半径 $r$ の球面では $K=r^{-2}$，面積は $4\pi r^2$ なので曲率の全積分は $4\pi$ である．この計算は曲率の全積分が曲面の大域的な構造と関係することを示唆するが，その一般定理（Gauss--Bonnetの定理）はここでは主張・証明しない．
 \statement{問}{} $G=(1+u^2+v^2)^2 I_2$ と書ける座標のGauss曲率を計算せよ．
 \statement{問}{} $G=\operatorname{diag}(1,(au+b)^2)$（$au+b>0$）の曲率を求め，$a\ne0$ の場合に平面への局所等長写像を具体的に構成せよ．

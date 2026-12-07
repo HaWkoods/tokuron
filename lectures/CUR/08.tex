@@ -34,5 +34,37 @@
 \statement{命題}{（計量からの面積密度）} 座標接ベクトルが生成する平行四辺形の面積は $\sqrt{EH-F^2}$ である．直交座標では $\sqrt{EH}$ となる．
 \proofhead 面積は $|X_u|$ と，$X_v$ の $X_u$ に垂直な成分のノルムとの積である．線形代数学 I「直交射影」により後者の二乗は $H-F^2/E$ であるから，積の二乗は $EH-F^2$．この量は座標が直交していなくても正である．\proofend
 この面積密度を積分することにより次回の面積の定義が得られる．
+\statement{例題}{（回転面の第一基本形式）} $\rho(u)>0$，$\rho'(u)^2+z'(u)^2>0$ を満たす母線から
+\[
+ X(u,v)=(\rho(u)\cos v,\rho(u)\sin v,z(u))
+\]
+を構成する．母線の局所単射性と角度の局所的な選択により，十分小さい範囲で座標表示となる．
+\solutionhead 接ベクトルを計算すると
+\[
+ X_u=(\rho'\cos v,\rho'\sin v,z'),\qquad
+ X_v=(-\rho\sin v,\rho\cos v,0).
+\]
+内積は $E=\rho'^2+z'^2$，$F=0$，$H=\rho^2$ となる．従って $EH-F^2=\rho^2(\rho'^2+z'^2)>0$ であり，階数2である．母線を弧長で表示すると
+\[
+ I=du^2+\rho(u)^2\,dv^2
+\]
+という特に簡単な形を得る．ここで $du^2$ 等の記号は接ベクトル $(a,b)$ に対する二次形式 $a^2+\rho^2b^2$ を表す．後続の面積，曲率，測地線の計算に用いる．
+\statement{命題}{（計量と勾配の座標表示）} 第7回の勾配について $f\circ X=\widetilde f$ とする．$a$ を勾配の座標成分とすると
+\[
+ a=G^{-1}
+  \begin{pmatrix}\partial_u\widetilde f\\ \partial_v\widetilde f\end{pmatrix},
+ \qquad
+ |\operatorname{grad}_S f|^2=
+ (D\widetilde f)G^{-1}(D\widetilde f)^t.
+\]
+\proofhead 任意の座標ベクトル $b$ について $a^tGb=D\widetilde f\,b$ であるから $Ga=(D\widetilde f)^t$．正定値性により $G$ は可逆である．ノルムの式は $a^tGa$ に代入して得る．\proofend
+\statement{命題}{（計量の局所比較）} 座標定義域のコンパクト部分 $C$ 上である定数 $0<m\le M<\infty$ が存在し，
+\[
+ m|a|^2\le a^tG(q)a\le M|a|^2
+       \quad(q\in C,\ a\in\mathbb R^2)
+\]
+が成り立つ．
+\proofhead $C\times\{a:|a|=1\}$ はコンパクトであり，連続な関数 $(q,a)\mapsto a^tG(q)a$ は正の最小値と有限な最大値を持つ（位相空間論のコンパクト性と連続像の結果）．一般の $a\ne0$ について $a/|a|$ を代入し $|a|^2$ を掛ける．$a=0$ も明らかである．\proofend
+これにより座標平面の経路の長さと曲面上の長さを局所的に比較できる．曲面に沿う距離が周囲空間の距離とどのように異なるかを，第15回でさらに考察する．
 \statement{問}{} グラフ $h(u,v)=uv$ の座標曲線のなす角を $(1,1)$ において求めよ．
-\statement{問}{} 回転面 $X(u,v)=(\rho(u)\cos v,\rho(u)\sin v,z(u))$（$\rho>0,\rho'^2+z'^2>0$）の第一基本形式を求めよ．
+\statement{問}{} 弧長型回転面で母線と回転方向の接ベクトルが正規直交するように規格化せよ．また半径 $r$ の球面を弧長型回転面として表せ．
