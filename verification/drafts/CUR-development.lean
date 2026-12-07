@@ -2158,6 +2158,187 @@ theorem t7_2_dimension {S : Set V3} (C : SurfaceChart S) (q : V2) (hq : q ∈ C.
   rw [← e.finrank_eq]
   simp [V2,V,Module.finrank_pi]
 
+
+/-! Coordinate minors and standard graphs. The projection in this
+construction selects actual coordinate rows rather than arbitrary linear
+functionals. -/
+
+def rowProjection (i j : Fin 3) : V3 →L[ℝ] V2 :=
+  LinearMap.toContinuousLinearMap
+    { toFun := fun x => ![x i,x j]
+      map_add' := by intro x y; funext k; fin_cases k <;> rfl
+      map_smul' := by intro c x; funext k; fin_cases k <;> rfl }
+
+theorem rowProjection_apply (i j : Fin 3) (x : V3) :
+    rowProjection i j x = ![x i,x j] := rfl
+
+theorem linearMap2_columns (A : V2 →L[ℝ] V3) (x : V2) :
+    A x = x 0 • A (coordinateBasis 0) + x 1 • A (coordinateBasis 1) := by
+  calc
+    A x = A (x 0 • coordinateBasis 0 + x 1 • coordinateBasis 1) :=
+      congrArg A (vector2_decomposition x)
+    _ = _ := by simp
+
+theorem rank_two_cross_ne_zero (A : V2 →L[ℝ] V3) (hA : Function.Injective A) :
+    cross (A (coordinateBasis 0)) (A (coordinateBasis 1)) ≠ 0 := by
+  let u := A (coordinateBasis 0)
+  let v := A (coordinateBasis 1)
+  have hu : u ≠ 0 := by
+    intro hz
+    have h := hA (show A (coordinateBasis 0) = A 0 by simpa [u] using hz)
+    have hh := congrFun h (0:Fin 2)
+    simp [coordinateBasis] at hh
+  intro hc
+  obtain ⟨i,hi⟩ : ∃ i : Fin 3, u i ≠ 0 := by
+    by_contra! h
+    exact hu (funext h)
+  have h0 := congrFun hc (0:Fin 3)
+  have h1 := congrFun hc (1:Fin 3)
+  have h2 := congrFun hc (2:Fin 3)
+  change u 1*v 2-u 2*v 1=0 at h0
+  change u 2*v 0-u 0*v 2=0 at h1
+  change u 0*v 1-u 1*v 0=0 at h2
+  have hdep : v = (v i/u i) • u := by
+    funext j
+    change v j = (v i/u i)*u j
+    field_simp [hi]
+    fin_cases i <;> fin_cases j <;> nlinarith only [h0,h1,h2]
+  have he : A (coordinateBasis 1) = A ((v i/u i) • coordinateBasis 0) := by
+    rw [map_smul]
+    exact hdep
+  have hh := congrFun (hA he) (1:Fin 2)
+  simp [coordinateBasis] at hh
+
+theorem minor_injective (A : V2 →L[ℝ] V3) (i j : Fin 3)
+    (hd : A (coordinateBasis 0) i * A (coordinateBasis 1) j -
+      A (coordinateBasis 0) j * A (coordinateBasis 1) i ≠ 0) :
+    Function.Injective ((rowProjection i j).comp A) := by
+  intro a b hab
+  let u := A (coordinateBasis 0)
+  let v := A (coordinateBasis 1)
+  have hab' : (rowProjection i j) (A a) = (rowProjection i j) (A b) := hab
+  rw [linearMap2_columns A a,linearMap2_columns A b,rowProjection_apply,rowProjection_apply] at hab'
+  have h0 := congrFun hab' (0:Fin 2)
+  have h1 := congrFun hab' (1:Fin 2)
+  change a 0*u i+a 1*v i=b 0*u i+b 1*v i at h0
+  change a 0*u j+a 1*v j=b 0*u j+b 1*v j at h1
+  have hd' : u i*v j-u j*v i ≠ 0 := hd
+  have hleft : (a 0-b 0)*(u i*v j-u j*v i)=0 := by
+    linear_combination v j * h0 - v i * h1
+  have hright : (a 1-b 1)*(u i*v j-u j*v i)=0 := by
+    linear_combination u i * h1 - u j * h0
+  have ha0 := sub_eq_zero.mp ((mul_eq_zero.mp hleft).resolve_right hd')
+  have ha1 := sub_eq_zero.mp ((mul_eq_zero.mp hright).resolve_right hd')
+  funext k
+  fin_cases k
+  · exact ha0
+  · exact ha1
+
+theorem rank_two_coordinate_minor (A : V2 →L[ℝ] V3) (hA : Function.Injective A) :
+    ∃ i j : Fin 3, i ≠ j ∧ Function.Injective ((rowProjection i j).comp A) := by
+  have hc := rank_two_cross_ne_zero A hA
+  obtain ⟨k,hk⟩ : ∃ k : Fin 3,
+      cross (A (coordinateBasis 0)) (A (coordinateBasis 1)) k ≠ 0 := by
+    by_contra! h
+    exact hc (funext h)
+  fin_cases k
+  · exact ⟨1,2,by decide,minor_injective A 1 2 hk⟩
+  · exact ⟨2,0,by decide,minor_injective A 2 0 hk⟩
+  · exact ⟨0,1,by decide,minor_injective A 0 1 hk⟩
+
+-- CUR-T-6.2 forward local representation and CUR-P-6.7:
+-- the image over W has a smooth graph parametrization over two actual
+-- coordinate rows. In particular its graph projection has a smooth inverse.
+theorem immersion_coordinate_graph (X : V2 → V3) (U : Set V2) (q : V2)
+    (hU : IsOpen U) (hq : q ∈ U) (hX : ContDiffOn ℝ ∞ X U)
+    (hRank : Function.Injective (fderiv ℝ X q)) :
+    ∃ (i j : Fin 3) (W B : Set V2) (Y : V2 → V3),
+      i ≠ j ∧ IsOpen W ∧ q ∈ W ∧ W ⊆ U ∧ IsOpen B ∧
+      ContDiffOn ℝ ∞ Y B ∧
+      X '' W = Y '' B ∧
+      (∀ y ∈ B, rowProjection i j (Y y) = y) := by
+  obtain ⟨i,j,hij,hP⟩ := rank_two_coordinate_minor (fderiv ℝ X q) hRank
+  let P := rowProjection i j
+  let f := fun x => P (X x)
+  have hf : ContDiffOn ℝ ∞ f U := hX.continuousLinearMap_comp P
+  have hfd : HasFDerivAt f (P.comp (fderiv ℝ X q)) q :=
+    P.hasFDerivAt.comp q
+      ((hX.contDiffAt (hU.mem_nhds hq)).differentiableAt (by simp)).hasFDerivAt
+  have hfi : Function.Injective (fderiv ℝ f q) := by rw [hfd.fderiv]; exact hP
+  obtain ⟨W,B,g,hW,hqW,hWU,hB,hl,hr,hg⟩ :=
+    local_smooth_inverse_same_dim f U q hU hq hf hfi
+  refine ⟨i,j,W,B,X ∘ g,hij,hW,hqW,hWU,hB,
+    hX.comp hg (fun y hy => hWU (hr y hy).1),?_,?_⟩
+  · ext p
+    constructor
+    · rintro ⟨a,ha,rfl⟩
+      exact ⟨f a,(hl a ha).1,by simp [Function.comp_def,(hl a ha).2]⟩
+    · rintro ⟨b,hb,rfl⟩
+      exact ⟨g b,(hr b hb).1,rfl⟩
+  · intro y hy
+    exact (hr y hy).2
+
+-- A smooth graph on an open domain with a coordinate projection as left
+-- inverse is itself a regular surface, including the rank condition.
+theorem graph_is_regular (Y : V2 → V3) (B : Set V2) (i j : Fin 3)
+    (hB : IsOpen B) (hY : ContDiffOn ℝ ∞ Y B)
+    (hP : ∀ q ∈ B, rowProjection i j (Y q) = q) :
+    RegularSurface (Y '' B) := by
+  let P := rowProjection i j
+  have hmap : MapsTo P (Y '' B) B := by
+    rintro p ⟨q,hq,rfl⟩
+    change P (Y q) ∈ B
+    rw [hP q hq]
+    exact hq
+  have hi : InjOn Y B := by
+    intro a ha b hb hab
+    have h := congrArg P hab
+    simpa only [P,hP a ha,hP b hb] using h
+  have hr : ∀ q ∈ B, Function.Injective (fderiv ℝ Y q) := by
+    intro q hq
+    have hYd := (hY.contDiffAt (hB.mem_nhds hq)).differentiableAt (by simp)
+    have he : (fun x => P (Y x)) =ᶠ[𝓝 q] id := by
+      filter_upwards [hB.mem_nhds hq] with x hx
+      exact hP x hx
+    have hd := (P.hasFDerivAt.comp q hYd.hasFDerivAt).unique
+      ((hasFDerivAt_id q).congr_of_eventuallyEq he)
+    intro a b hab
+    have h := congrArg P hab
+    have ha := congrArg (fun L : V2 →L[ℝ] V2 => L a) hd
+    have hb := congrArg (fun L : V2 →L[ℝ] V2 => L b) hd
+    change P (fderiv ℝ Y q a) = a at ha
+    change P (fderiv ℝ Y q b) = b at hb
+    rw [ha,hb] at h
+    exact h
+  let C : SurfaceChart (Y '' B) :=
+    { U := B
+      W := Y '' B
+      openU := hB
+      W_subset := Subset.rfl
+      relativelyOpen := ⟨univ,isOpen_univ,by simp⟩
+      X := Y
+      mapsTo := fun q hq => ⟨q,hq,rfl⟩
+      bijective := ⟨fun q hq => ⟨q,hq,rfl⟩,hi,fun p hp => hp⟩
+      continuous := hY.continuousOn
+      inverse := P
+      inverseMapsTo := hmap
+      leftInv := hP
+      rightInv := by rintro p ⟨q,hq,rfl⟩; change Y (P (Y q))=Y q; rw [hP q hq]
+      inverseContinuous := P.continuous.continuousOn
+      smooth := hY
+      rankTwo := hr }
+  exact fun p hp => ⟨C,hp⟩
+
+-- The exact local immersion conclusion: X restricted to W is a chart
+-- of its image, not a claim that the unrestricted image is regular.
+theorem p6_7_local_regular_image (X : V2 → V3) (U : Set V2) (q : V2)
+    (hU : IsOpen U) (hq : q ∈ U) (hX : ContDiffOn ℝ ∞ X U)
+    (hRank : Function.Injective (fderiv ℝ X q)) :
+    ∃ W : Set V2, IsOpen W ∧ q ∈ W ∧ W ⊆ U ∧ RegularSurface (X '' W) := by
+  obtain ⟨i,j,W,B,Y,hij,hW,hqW,hWU,hB,hY,himg,hP⟩ :=
+    immersion_coordinate_graph X U q hU hq hX hRank
+  exact ⟨W,hW,hqW,hWU,himg.symm ▸ graph_is_regular Y B i j hB hY hP⟩
+
 end
 end Tokuron.CUR
 
@@ -2381,4 +2562,13 @@ namespace Tokuron.CUR
 #print axioms p6_4_transition_smooth
 #print axioms t7_2_tangent_range
 #print axioms t7_2_dimension
+#print axioms rowProjection
+#print axioms rowProjection_apply
+#print axioms linearMap2_columns
+#print axioms rank_two_cross_ne_zero
+#print axioms minor_injective
+#print axioms rank_two_coordinate_minor
+#print axioms immersion_coordinate_graph
+#print axioms graph_is_regular
+#print axioms p6_7_local_regular_image
 end Tokuron.CUR
