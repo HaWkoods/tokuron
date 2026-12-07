@@ -1,0 +1,37 @@
+name: Build Analysis I review PDF
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'verification/drafts/ANA1/**'
+      - '.github/workflows/review-ana1.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install TeX and PDF tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-lang-japanese texlive-latex-extra texlive-fonts-recommended poppler-utils lmodern fonts-ipafont
+      - name: Build unpublished draft
+        run: |
+          set -euo pipefail
+          mkdir -p lectures/ANA1 build/review
+          cp verification/drafts/ANA1/*.tex lectures/ANA1/
+          bash scripts/build-pdf.sh ANA1
+          (cd lectures/ANA1 && dvipdfmx -f ptex-haranoaji.map -o ../../build/ANA1.pdf main.dvi)
+          if grep -Ei 'undefined references|undefined citations|Reference .* undefined|Citation .* undefined|Label\(s\) may have changed' lectures/ANA1/main.log; then exit 1; fi
+          cp build/ANA1.pdf build/review/ANA1-draft.pdf
+          cp lectures/ANA1/*.{tex,log,aux,toc} build/review/
+          pdfinfo build/review/ANA1-draft.pdf | tee build/review/info.txt
+          pdffonts build/review/ANA1-draft.pdf | tee build/review/fonts.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ANA1-review
+          path: build/review/
+          if-no-files-found: error
