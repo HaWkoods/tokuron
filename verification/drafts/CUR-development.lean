@@ -2561,6 +2561,187 @@ theorem c6_3_regular_level (f : V3 → ℝ) (U : Set V3) (c : ℝ)
   obtain ⟨C,hC⟩ := graph_chart_of_relativelyOpen _ Y D i j hD hY hP W hW himg
   exact ⟨C,by rw [hC]; exact ⟨hp,hpW⟩⟩
 
+
+/-! Local choice of normal and connectedness. -/
+
+theorem cross_zero_collinear (u v : V3) (hu : u ≠ 0) (hc : cross u v = 0) :
+    ∃ a : ℝ, v = a • u := by
+  obtain ⟨i,hi⟩ : ∃ i : Fin 3, u i ≠ 0 := by
+    by_contra! h
+    exact hu (funext h)
+  have h0 := congrFun hc (0:Fin 3)
+  have h1 := congrFun hc (1:Fin 3)
+  have h2 := congrFun hc (2:Fin 3)
+  change u 1*v 2-u 2*v 1=0 at h0
+  change u 2*v 0-u 0*v 2=0 at h1
+  change u 0*v 1-u 1*v 0=0 at h2
+  refine ⟨v i/u i,?_⟩
+  funext j
+  change v j=(v i/u i)*u j
+  field_simp [hi]
+  fin_cases i <;> fin_cases j
+  · change v 0 * u 0 = v 0 * u 0
+    rfl
+  · change v 1 * u 0 = v 0 * u 1
+    nlinarith only [h0,h1,h2]
+  · change v 2 * u 0 = v 0 * u 2
+    nlinarith only [h0,h1,h2]
+  · change v 0 * u 1 = v 1 * u 0
+    nlinarith only [h0,h1,h2]
+  · change v 1 * u 1 = v 1 * u 1
+    rfl
+  · change v 2 * u 1 = v 1 * u 2
+    nlinarith only [h0,h1,h2]
+  · change v 0 * u 2 = v 2 * u 0
+    nlinarith only [h0,h1,h2]
+  · change v 1 * u 2 = v 2 * u 1
+    nlinarith only [h0,h1,h2]
+  · change v 2 * u 2 = v 2 * u 2
+    rfl
+
+theorem sqnorm_smul {n : ℕ} (a : ℝ) (v : V n) :
+    sqnorm (a • v) = a^2*sqnorm v := by
+  unfold sqnorm
+  rw [dot_smul_left,dot_smul_right]
+  ring
+
+theorem common_unit_normals (u v n m : V3) (hcross : cross u v ≠ 0)
+    (hn : sqnorm n = 1) (hm : sqnorm m = 1)
+    (hnu : dot n u=0) (hnv : dot n v=0)
+    (hmu : dot m u=0) (hmv : dot m v=0) :
+    m=n ∨ m= -n := by
+  let w := cross u v
+  have hcn : cross w n=0 := by
+    dsimp [w]
+    rw [cross_cross_right,dot_comm u n,dot_comm v n,hnu,hnv]
+    simp
+  have hcm : cross w m=0 := by
+    dsimp [w]
+    rw [cross_cross_right,dot_comm u m,dot_comm v m,hmu,hmv]
+    simp
+  obtain ⟨a,ha⟩ := cross_zero_collinear w n hcross hcn
+  obtain ⟨b,hb⟩ := cross_zero_collinear w m hcross hcm
+  rw [ha,sqnorm_smul] at hn
+  rw [hb,sqnorm_smul] at hm
+  have hw : sqnorm w ≠ 0 := by
+    intro h; rw [h,mul_zero] at hn; norm_num at hn
+  have hab : a^2=b^2 := by
+    apply mul_right_cancel₀ hw
+    exact hn.trans hm.symm
+  have hfac : (b-a)*(b+a)=0 := by nlinarith only [hab]
+  rcases mul_eq_zero.mp hfac with h | h
+  · left
+    rw [hb,ha,sub_eq_zero.mp h]
+  · right
+    have he : b = -a := by linarith
+    rw [hb,ha,he,neg_smul]
+
+theorem dot_unit_sign (n m : V3) (hn : sqnorm n=1)
+    (h : m=n ∨ m= -n) : dot n m=1 ∨ dot n m= -1 := by
+  rcases h with rfl | hm
+  · exact Or.inl hn
+  · right
+    rw [hm,← neg_one_smul ℝ,dot_smul_right]
+    change (-1:ℝ)*sqnorm n = -1
+    rw [hn]
+    ring
+
+theorem dot_continuous {n : ℕ} : Continuous (fun x : V n × V n => dot x.1 x.2) := by
+  unfold dot
+  fun_prop
+
+-- CUR-P-7.10: on a connected parameter domain, the two smooth normal
+-- choices cannot change their relative sign. The derivative rank and
+-- unit/orthogonality hypotheses are exactly the local normal conditions.
+theorem p7_10_normal_sign (X : V2 → V3) (U : Set V2) (n m : V2 → V3)
+    (hU : IsPreconnected U) (hnc : ContinuousOn n U) (hmc : ContinuousOn m U)
+    (hRank : ∀ q ∈ U, Function.Injective (fderiv ℝ X q))
+    (hn : ∀ q ∈ U, sqnorm (n q)=1) (hm : ∀ q ∈ U, sqnorm (m q)=1)
+    (hnt : ∀ q ∈ U, ∀ a, dot (n q) (fderiv ℝ X q a)=0)
+    (hmt : ∀ q ∈ U, ∀ a, dot (m q) (fderiv ℝ X q a)=0) :
+    (∀ q ∈ U, m q=n q) ∨ (∀ q ∈ U, m q= -n q) := by
+  have hp : ∀ q ∈ U, m q=n q ∨ m q= -n q := by
+    intro q hq
+    exact common_unit_normals _ _ _ _
+      (rank_two_cross_ne_zero _ (hRank q hq)) (hn q hq) (hm q hq)
+      (hnt q hq (coordinateBasis 0)) (hnt q hq (coordinateBasis 1))
+      (hmt q hq (coordinateBasis 0)) (hmt q hq (coordinateBasis 1))
+  let f := fun q => dot (n q) (m q)
+  have hfc : ContinuousOn f U := dot_continuous.comp_continuousOn (hnc.prodMk hmc)
+  have hsign : ∀ q ∈ U, f q=1 ∨ f q= -1 :=
+    fun q hq => dot_unit_sign _ _ (hn q hq) (hp q hq)
+  have hsub : f '' U ⊆ Ioi (0:ℝ) ∪ Iio 0 := by
+    rintro y ⟨q,hq,rfl⟩
+    rcases hsign q hq with h|h
+    · left; rw [h]; norm_num
+    · right; rw [h]; norm_num
+  have hd : Disjoint (Ioi (0:ℝ)) (Iio 0) := by
+    rw [Set.disjoint_left]
+    intro x hx hy
+    exact (not_lt_of_ge (le_of_lt hx)) hy
+  rcases IsPreconnected.subset_or_subset isOpen_Ioi isOpen_Iio hd hsub
+      (hU.image f hfc) with hpos | hneg
+  · left
+    intro q hq
+    rcases hp q hq with h|h
+    · exact h
+    · have hh := hpos (show f q ∈ f '' U from ⟨q,hq,rfl⟩)
+      change 0 < dot (n q) (m q) at hh
+      rw [h,← neg_one_smul ℝ,dot_smul_right] at hh
+      change 0 < (-1:ℝ)*sqnorm (n q) at hh
+      rw [hn q hq] at hh
+      norm_num at hh
+  · right
+    intro q hq
+    rcases hp q hq with h|h
+    · have hh := hneg (show f q ∈ f '' U from ⟨q,hq,rfl⟩)
+      change dot (n q) (m q)<0 at hh
+      rw [h] at hh
+      change sqnorm (n q)<0 at hh
+      rw [hn q hq] at hh
+      norm_num at hh
+    · exact h
+
+-- CUR-P-10.7: on any connected open chart, vanishing normal derivative
+-- implies that its image lies in an actual affine plane.
+theorem p10_7_flat_chart (X n : V2 → V3) (U : Set V2)
+    (hU : IsOpen U) (hconn : IsPreconnected U) (q₀ : V2) (hq₀ : q₀ ∈ U)
+    (hX : DifferentiableOn ℝ X U) (hn : DifferentiableOn ℝ n U)
+    (hzero : ∀ q ∈ U, fderiv ℝ n q=0)
+    (hunit : ∀ q ∈ U, sqnorm (n q)=1)
+    (horth : ∀ q ∈ U, ∀ a, dot (fderiv ℝ X q a) (n q)=0) :
+    ∃ b : V3, ∃ c : ℝ, sqnorm b=1 ∧ ∀ q ∈ U, dot (X q) b=c := by
+  have hnconst : ∀ q ∈ U, n q=n q₀ := by
+    intro q hq
+    exact hU.is_const_of_fderiv_eq_zero hconn hn hzero hq hq₀
+  let b := n q₀
+  let f := fun q => dot (X q) b
+  have hfd : DifferentiableOn ℝ f U := by unfold f dot; fun_prop
+  have hfzero : ∀ q ∈ U, fderiv ℝ f q=0 := by
+    intro q hq
+    ext a
+    have hXd := (hX q hq).differentiableAt (hU.mem_nhds hq)
+    have hfdq := (hfd q hq).differentiableAt (hU.mem_nhds hq)
+    have hline : HasDerivAt (fun t : ℝ => q+t • a) a 0 :=
+      hasDerivAt_affine_line q a
+    have hXline : HasDerivAt (fun t : ℝ => X (q+t • a)) (fderiv ℝ X q a) 0 :=
+      hXd.hasFDerivAt.comp_hasDerivAt_of_eq 0 hline (by simp)
+    have hfline : HasDerivAt (fun t : ℝ => f (q+t • a)) (fderiv ℝ f q a) 0 :=
+      hfdq.hasFDerivAt.comp_hasDerivAt_of_eq 0 hline (by simp)
+    have hother := hasDerivAt_dot hXline (hasDerivAt_const (0:ℝ) b)
+    have horth' : dot (fderiv ℝ X q a) b=0 := by
+      dsimp [b]
+      rw [← hnconst q hq]
+      exact horth q hq a
+    have h0 : dot (X (q+(0:ℝ) • a)) (0:V3)=0 := by simp [dot]
+    have hh : HasDerivAt (fun t : ℝ => f (q+t • a)) 0 0 := by
+      rw [horth',h0,add_zero] at hother
+      exact hother
+    exact hfline.unique hh
+  refine ⟨b,f q₀,hunit q₀ hq₀,?_⟩
+  intro q hq
+  exact hU.is_const_of_fderiv_eq_zero hconn hfd hfzero hq hq₀
+
 end
 end Tokuron.CUR
 
@@ -2804,4 +2985,11 @@ namespace Tokuron.CUR
 #print axioms liftLevel_smooth
 #print axioms graph_chart_of_relativelyOpen
 #print axioms c6_3_regular_level
+#print axioms cross_zero_collinear
+#print axioms sqnorm_smul
+#print axioms common_unit_normals
+#print axioms dot_unit_sign
+#print axioms dot_continuous
+#print axioms p7_10_normal_sign
+#print axioms p10_7_flat_chart
 end Tokuron.CUR

@@ -67,8 +67,8 @@
     }
   ],
   "target_count": 105,
-  "partial_candidate_count": 93,
-  "unformalized_count": 12,
+  "partial_candidate_count": 95,
+  "unformalized_count": 10,
   "complete_verified_count": 0,
   "execution": "Diagnostic 008: six goals in a single rank-two proof; repaired and regular-level candidates added.",
   "audit_declarations": [
@@ -310,7 +310,14 @@
     "liftLevel",
     "liftLevel_smooth",
     "graph_chart_of_relativelyOpen",
-    "c6_3_regular_level"
+    "c6_3_regular_level",
+    "cross_zero_collinear",
+    "sqnorm_smul",
+    "common_unit_normals",
+    "dot_unit_sign",
+    "dot_continuous",
+    "p7_10_normal_sign",
+    "p10_7_flat_chart"
   ],
   "targets": [
     {
@@ -1131,8 +1138,12 @@
       "id": "CUR-P-7.10",
       "title": "正則曲面の局所的な法線の選択",
       "lecture": 7,
-      "status": "not_formalized",
-      "declarations": [],
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "cross_zero_collinear",
+        "common_unit_normals",
+        "p7_10_normal_sign"
+      ],
       "statement_tex": "同じ連結な座標近傍における任意の二つの滑らかな単位法線 $n,\\widetilde n$ は，全域で一致するか全域で符号が反対である．",
       "source": {
         "path": "lectures/CUR/07.tex",
@@ -1467,8 +1478,10 @@
       "id": "CUR-P-10.7",
       "title": "法線が一定である場合",
       "lecture": 10,
-      "status": "not_formalized",
-      "declarations": [],
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "p10_7_flat_chart"
+      ],
       "statement_tex": "連結な正則曲面 $S$ で各点の形作用素が零ならば $S$ はあるアフィン平面の相対開部分である．",
       "source": {
         "path": "lectures/CUR/10.tex",
@@ -2082,7 +2095,8 @@
     "One-patch weighted area and area change-of-variable candidates use actual Mathlib Jacobian theorem with chart Gram determinant; Riemann/Jordan equivalence and finite patch gluing remain unproved.",
     "Added smooth local inverse extension from injective immersion differential, chart transition smoothness, and tangent velocity/range equivalence with dimension. General linear projection rather than explicit two-coordinate minor is used; equivalence to coordinate graph, regular level surfaces, and complete tangent projection/Gauss diffeomorphism still need proof. New code pending diagnostic.",
     "Added explicit coordinate-minor selection, graph representation, regularity of smooth graphs and local immersion image regularity candidates. Need relative-open graph equivalence for preexisting regular surface, exact chart on W, and level-set construction; execution pending.",
-    "Regular level theorem candidate constructs actual surface charts by inverse theorem in 3D, using the chosen coordinate minor and the level plane. The local defining-function equivalence still needs reverse direction and locality assembly; new code awaiting execution."
+    "Regular level theorem candidate constructs actual surface charts by inverse theorem in 3D, using the chosen coordinate minor and the level plane. The local defining-function equivalence still needs reverse direction and locality assembly; new code awaiting execution.",
+    "Normal sign theorem on a connected coordinate domain and affine-plane containment on a flat connected chart; need global chart gluing for flat surfaces, and ambient-to-tangent derivative correspondence for shape operator."
   ],
   "diagnostic_runs": [
     {
