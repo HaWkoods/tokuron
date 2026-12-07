@@ -3513,7 +3513,7 @@ theorem interval_compact_nhds (I : Set ℝ)
     (s t : ℝ) (hs : s∈I) (ht : t∈I) :
     ∃ a b : ℝ, a∈I ∧ b∈I ∧ s∈Icc a b ∧ t∈Icc a b ∧
       Icc a b ⊆ I ∧ Icc a b ∈ 𝓝[I] t := by
-  have ha : ∃ a∈I, a≤s ∧ a≤t ∧ Ici a ∈ 𝓝[I] t := by
+  have ha : ∃ a∈I, a ≤ s ∧ a ≤ t ∧ Ici a ∈ 𝓝[I] t := by
     by_cases h : ∃ a∈I, a<t
     · obtain ⟨u,hu,hut⟩ := h
       let a := min u s
@@ -3524,12 +3524,12 @@ theorem interval_compact_nhds (I : Set ℝ)
       have hat : a<t := lt_of_le_of_lt (min_le_left _ _) hut
       exact ⟨a,haI,min_le_right _ _,hat.le,
         mem_nhdsWithin_of_mem_nhds (Ici_mem_nhds hat)⟩
-    · have hle : ∀ x∈I, t≤x := by
+    · have hle : ∀ x∈I, t ≤ x := by
         intro x hx
         exact le_of_not_gt (fun hxt => h ⟨x,hx,hxt⟩)
       exact ⟨t,ht,hle s hs,le_rfl,
         mem_of_superset self_mem_nhdsWithin (fun x hx => hle x hx)⟩
-  have hb : ∃ b∈I, s≤b ∧ t≤b ∧ Iic b ∈ 𝓝[I] t := by
+  have hb : ∃ b∈I, s ≤ b ∧ t ≤ b ∧ Iic b ∈ 𝓝[I] t := by
     by_cases h : ∃ b∈I, t<b
     · obtain ⟨u,hu,htu⟩ := h
       let b := max u s
@@ -3540,7 +3540,7 @@ theorem interval_compact_nhds (I : Set ℝ)
       have htb : t<b := lt_of_lt_of_le htu (le_max_left _ _)
       exact ⟨b,hbI,le_max_right _ _,htb.le,
         mem_nhdsWithin_of_mem_nhds (Iic_mem_nhds htb)⟩
-    · have hle : ∀ x∈I, x≤t := by
+    · have hle : ∀ x∈I, x ≤ t := by
         intro x hx
         exact le_of_not_gt (fun htx => h ⟨x,hx,htx⟩)
       exact ⟨t,ht,hle s hs,le_rfl,
@@ -3561,7 +3561,7 @@ theorem p5_2_interval_linear_exists_unique (A : ℝ → E →L[ℝ] E)
   have hsub (t : I) : Icc (min s (t:ℝ)) (max s (t:ℝ)) ⊆ I := by
     rcases min_choice s (t:ℝ) with hl|hl <;>
       rcases max_choice s (t:ℝ) with hr|hr <;>
-      rw [hl,hr] <;> apply hI <;> assumption
+      rw [hl,hr] <;> apply hI <;> first | exact hs | exact t.property
   have hsol (t : I) : ∃ y : ℝ → E, y s=x₀ ∧
       LinearSolutionOn A (Icc (min s (t:ℝ)) (max s (t:ℝ))) y :=
     p5_2_compact_linear_exists A _ _ s ⟨min_le_left _ _,le_max_left _ _⟩ x₀
