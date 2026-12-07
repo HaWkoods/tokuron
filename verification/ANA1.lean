@@ -2970,6 +2970,237 @@ theorem dgap_criterion (a b : ℝ) (hab : a ≤ b) (f : ℝ → ℝ) (hf : DBoun
       csInf_le (dintegral_range_bounded true f hf).1 ⟨P,rfl⟩
     linarith
 
+
+
+-- Oscillation estimates on closed cells. These supply the original
+-- Riemann integrability hypotheses for operations on integrable functions.
+def DOsc (f : ℝ → ℝ) (l u : ℝ) : ℝ :=
+  DLocal true f l u - DLocal false f l u
+
+theorem dlocal_diff_le_osc (f : ℝ → ℝ) (l u M : ℝ)
+    (hf : ∀ x ∈ Icc l u, |f x| ≤ M)
+    (x y : ℝ) (hx : x ∈ Icc l u) (hy : y ∈ Icc l u) :
+    |f x-f y| ≤ DOsc f l u := by
+  obtain ⟨hlo,hup⟩ := dlocal_image_bounded f l u M hf
+  have hxlo := csInf_le hlo (show f x ∈ f '' Icc l u from ⟨x,hx,rfl⟩)
+  have hxup := le_csSup hup (show f x ∈ f '' Icc l u from ⟨x,hx,rfl⟩)
+  have hylo := csInf_le hlo (show f y ∈ f '' Icc l u from ⟨y,hy,rfl⟩)
+  have hyup := le_csSup hup (show f y ∈ f '' Icc l u from ⟨y,hy,rfl⟩)
+  change |f x-f y| ≤ sSup (f '' Icc l u)-sInf (f '' Icc l u)
+  exact abs_le.mpr ⟨by linarith,by linarith⟩
+
+theorem dosc_le_of_pair_bound (f : ℝ → ℝ) (l u C M : ℝ)
+    (hlu : l ≤ u) (hf : ∀ x ∈ Icc l u, |f x| ≤ M)
+    (h : ∀ x ∈ Icc l u, ∀ y ∈ Icc l u, |f x-f y| ≤ C) :
+    DOsc f l u ≤ C := by
+  have hn : (f '' Icc l u).Nonempty := ⟨f l,⟨l,⟨le_rfl,hlu⟩,rfl⟩⟩
+  have hh : sSup (f '' Icc l u)-C ≤ sInf (f '' Icc l u) := by
+    apply le_csInf hn
+    rintro _ ⟨y,hy,rfl⟩
+    have hxy : sSup (f '' Icc l u) ≤ f y+C := by
+      apply csSup_le hn
+      rintro _ ⟨x,hx,rfl⟩
+      have hb := (abs_le.mp (h x hx y hy)).2
+      linarith
+    linarith
+  change sSup (f '' Icc l u)-sInf (f '' Icc l u) ≤ C
+  linarith
+
+theorem dsum_gap_eq_osc {a b : ℝ} (f : ℝ → ℝ) (P : DPartition a b) :
+    DSum true f P-DSum false f P =
+      ∑ i ∈ Finset.range P.n, DOsc f (P.point i) (P.point (i+1))*DPartWidth P i := by
+  unfold DSum DOsc
+  simp only [sub_mul,Finset.sum_sub_distrib]
+
+theorem dintegrable_of_pairwise_bound (a b : ℝ) (hab : a ≤ b)
+    (f g h : ℝ → ℝ) (hf : DIntegrable a b f) (hg : DIntegrable a b g)
+    (hh : DBounded a b h)
+    (hLip : ∀ x ∈ Icc a b, ∀ y ∈ Icc a b,
+      |h x-h y| ≤ |f x-f y|+|g x-g y|) :
+    DIntegrable a b h := by
+  obtain ⟨M,hM,hMf⟩ := hf.1
+  obtain ⟨N,hN,hNg⟩ := hg.1
+  obtain ⟨L,hL,hLh⟩ := hh
+  apply (dgap_criterion a b hab h hh).2
+  intro ε hε
+  obtain ⟨P,hP⟩ := (dgap_criterion a b hab f hf.1).1 hf (ε/2) (by linarith)
+  obtain ⟨Q,hQ⟩ := (dgap_criterion a b hab g hg.1).1 hg (ε/2) (by linarith)
+  obtain ⟨R,hRP,hRQ⟩ := dpart_common_refinement P Q
+  have hfR : DSum true f R-DSum false f R < ε/2 := by
+    have h := dsum_refinement f hf.1 P R hRP
+    linarith [h.1,h.2]
+  have hgR : DSum true g R-DSum false g R < ε/2 := by
+    have h := dsum_refinement g hg.1 Q R hRQ
+    linarith [h.1,h.2]
+  have hR : DSum true h R-DSum false h R ≤
+      (DSum true f R-DSum false f R)+(DSum true g R-DSum false g R) := by
+    rw [dsum_gap_eq_osc h R,dsum_gap_eq_osc f R,dsum_gap_eq_osc g R,← Finset.sum_add_distrib]
+    apply Finset.sum_le_sum
+    intro i hi
+    have hsub := dpart_interval_subset R (Finset.mem_range.mp hi)
+    rw [← add_mul]
+    apply mul_le_mul_of_nonneg_right _ (dpart_width_nonneg R i)
+    apply dosc_le_of_pair_bound h _ _ _ L (R.mono (by omega)) (fun x hx => hLh x (hsub hx))
+    intro x hx y hy
+    exact (hLip x (hsub hx) y (hsub hy)).trans
+      (add_le_add (dlocal_diff_le_osc f _ _ M (fun t ht => hMf t (hsub ht)) x y hx hy)
+        (dlocal_diff_le_osc g _ _ N (fun t ht => hNg t (hsub ht)) x y hx hy))
+  exact ⟨R,by linarith⟩
+
+theorem dintegrable_const (a b : ℝ) (hab : a ≤ b) (r : ℝ) :
+    DIntegrable a b (fun _ => r) := by
+  have hb : DBounded a b (fun _ => r) := ⟨|r|,abs_nonneg _,fun _ _ => le_rfl⟩
+  apply (dgap_criterion a b hab _ hb).2
+  intro ε hε
+  obtain ⟨P⟩ := dpart_nonempty hab
+  refine ⟨P,?_⟩
+  rw [dsum_gap_eq_osc]
+  have hzero : (∑ i ∈ Finset.range P.n,
+      DOsc (fun _ => r) (P.point i) (P.point (i+1))*DPartWidth P i) ≤ 0 := by
+    apply Finset.sum_nonpos
+    intro i hi
+    apply mul_nonpos_of_nonpos_of_nonneg _ (dpart_width_nonneg P i)
+    apply dosc_le_of_pair_bound _ _ _ 0 |r| (P.mono (by omega))
+    · intro x hx; exact le_rfl
+    · intro x hx y hy; simp
+  exact hzero.trans_lt hε
+
+theorem dintegrable_add (a b : ℝ) (hab : a ≤ b) (f g : ℝ → ℝ)
+    (hf : DIntegrable a b f) (hg : DIntegrable a b g) :
+    DIntegrable a b (fun x => f x+g x) := by
+  obtain ⟨M,hM,hfM⟩ := hf.1
+  obtain ⟨N,hN,hgN⟩ := hg.1
+  apply dintegrable_of_pairwise_bound a b hab f g (fun x => f x+g x) hf hg
+  · exact ⟨M+N,add_nonneg hM hN,fun x hx => (abs_add_le _ _).trans (add_le_add (hfM x hx) (hgN x hx))⟩
+  · intro x hx y hy
+    have h := abs_add_le (f x-f y) (g x-g y)
+    rw [show f x-f y+(g x-g y)=f x+g x-(f y+g y) by ring] at h
+    exact h
+
+theorem cdintegrable_add (a b : ℝ) (hab : a ≤ b) (f g : ℝ → ℂ)
+    (hf : CDIntegrable a b f) (hg : CDIntegrable a b g) :
+    CDIntegrable a b (fun x => f x+g x) := by
+  constructor
+  · simpa only [Complex.add_re] using dintegrable_add a b hab _ _ hf.1 hg.1
+  · simpa only [Complex.add_im] using dintegrable_add a b hab _ _ hf.2 hg.2
+
+theorem cdintegral_add (a b : ℝ) (hab : a ≤ b) (f g : ℝ → ℂ)
+    (hf : CDIntegrable a b f) (hg : CDIntegrable a b g) :
+    CDIntegral a b (fun x => f x+g x) = CDIntegral a b f+CDIntegral a b g := by
+  obtain ⟨hfi,hfe⟩ := complex_darboux_interval_bridge a b hab f hf
+  obtain ⟨hgi,hge⟩ := complex_darboux_interval_bridge a b hab g hg
+  rw [(complex_darboux_interval_bridge a b hab _ (cdintegrable_add a b hab f g hf hg)).2,
+    hfe,hge,intervalIntegral.integral_add hfi hgi]
+
+theorem cdintegrable_zero (a b : ℝ) (hab : a ≤ b) :
+    CDIntegrable a b (fun _ => (0 : ℂ)) := by
+  constructor <;> simpa using dintegrable_const a b hab 0
+
+theorem cdintegral_zero (a b : ℝ) (hab : a ≤ b) :
+    CDIntegral a b (fun _ => (0 : ℂ)) = 0 := by
+  rw [(complex_darboux_interval_bridge a b hab _ (cdintegrable_zero a b hab)).2]
+  simp
+
+-- P-5.3: modulus is Riemann integrable, not merely Lebesgue integrable.
+theorem cdintegrable_norm (a b : ℝ) (hab : a ≤ b) (f : ℝ → ℂ)
+    (hf : CDIntegrable a b f) :
+    DIntegrable a b (fun x => ‖f x‖) := by
+  obtain ⟨M,hM,hfM⟩ := hf.1.1
+  obtain ⟨N,hN,hfN⟩ := hf.2.1
+  have norm_bound (z : ℂ) : ‖z‖ ≤ |z.re|+|z.im| := by
+    calc
+      ‖z‖ = ‖(z.re : ℂ)+(z.im : ℂ)*Complex.I‖ := congrArg norm (Complex.re_add_im z).symm
+      _ ≤ ‖(z.re : ℂ)‖+‖(z.im : ℂ)*Complex.I‖ := norm_add_le _ _
+      _ = |z.re|+|z.im| := by rw [norm_mul,Complex.norm_I,mul_one,Complex.norm_real,Complex.norm_real,Real.norm_eq_abs,Real.norm_eq_abs]
+  apply dintegrable_of_pairwise_bound a b hab (fun x => (f x).re) (fun x => (f x).im)
+    (fun x => ‖f x‖) hf.1 hf.2
+  · refine ⟨M+N,add_nonneg hM hN,fun x hx => ?_⟩
+    rw [abs_of_nonneg (norm_nonneg _)]
+    exact (norm_bound (f x)).trans (add_le_add (hfM x hx) (hfN x hx))
+  · intro x hx y hy
+    calc
+      |‖f x‖-‖f y‖| ≤ ‖f x-f y‖ := abs_norm_sub_norm_le' _ _
+      _ ≤ |(f x).re-(f y).re|+|(f x).im-(f y).im| := by
+        simpa only [Complex.sub_re,Complex.sub_im] using norm_bound (f x-f y)
+
+theorem p5_3_darboux_norm (a b : ℝ) (hab : a ≤ b) (f : ℝ → ℂ)
+    (hf : CDIntegrable a b f) :
+    DIntegrable a b (fun x => ‖f x‖) ∧
+      ‖CDIntegral a b f‖ ≤ DIntegral a b false (fun x => ‖f x‖) := by
+  have hn := cdintegrable_norm a b hab f hf
+  refine ⟨hn,?_⟩
+  rw [(complex_darboux_interval_bridge a b hab f hf).2,
+    (darboux_interval_bridge a b hab _ hn).2]
+  exact intervalIntegral.norm_integral_le_integral_norm (f := f) hab
+
+-- C-6.3: ordered partial sums, with finite additivity proved above.
+theorem cdintegral_partial_sum (a b : ℝ) (hab : a ≤ b) (f : ℕ → ℝ → ℂ)
+    (hf : ∀ n, CDIntegrable a b (f n)) (N : ℕ) :
+    CDIntegrable a b (FunctionPartialSums f N) ∧
+      CDIntegral a b (FunctionPartialSums f N) = ∑ n ∈ Finset.range N, CDIntegral a b (f n) := by
+  induction N with
+  | zero =>
+    have h : FunctionPartialSums f 0 = fun _ => (0 : ℂ) := by funext x; simp [FunctionPartialSums]
+    rw [h,cdintegral_zero a b hab]
+    exact ⟨cdintegrable_zero a b hab,by simp⟩
+  | succ N ih =>
+    have h : FunctionPartialSums f (N+1) = fun x => FunctionPartialSums f N x+f N x := by
+      funext x
+      simp only [FunctionPartialSums,Finset.sum_range_succ]
+    rw [h,cdintegral_add a b hab _ _ ih.1 (hf N),ih.2,Finset.sum_range_succ]
+    exact ⟨cdintegrable_add a b hab _ _ ih.1 (hf N),rfl⟩
+
+theorem c6_3_darboux_integral (a b : ℝ) (hab : a ≤ b) (f : ℕ → ℝ → ℂ) (g : ℝ → ℂ)
+    (hf : ∀ n, CDIntegrable a b (f n))
+    (hu : ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ x ∈ Icc a b,
+      ‖FunctionPartialSums f n x-g x‖ < ε) :
+    CDIntegrable a b g ∧ Tendsto (fun N => ∑ n ∈ Finset.range N, CDIntegral a b (f n))
+      atTop (𝓝 (CDIntegral a b g)) := by
+  obtain ⟨hg,ht⟩ := c6_3_darboux_partial_sum_limit a b hab f g
+    (fun N => (cdintegral_partial_sum a b hab f hf N).1) hu
+  exact ⟨hg,ht.congr (fun N => (cdintegral_partial_sum a b hab f hf N).2)⟩
+
+-- Real-valued statement separately, using the same gap criterion.
+theorem dintegral_add (a b : ℝ) (hab : a ≤ b) (f g : ℝ → ℝ)
+    (hf : DIntegrable a b f) (hg : DIntegrable a b g) :
+    DIntegral a b false (fun x => f x+g x) =
+      DIntegral a b false f+DIntegral a b false g := by
+  obtain ⟨hfi,hfe⟩ := darboux_interval_bridge a b hab f hf
+  obtain ⟨hgi,hge⟩ := darboux_interval_bridge a b hab g hg
+  rw [(darboux_interval_bridge a b hab _ (dintegrable_add a b hab f g hf hg)).2,
+    hfe,hge,intervalIntegral.integral_add hfi hgi]
+
+theorem dintegral_real_zero (a b : ℝ) (hab : a ≤ b) :
+    DIntegral a b false (fun _ => (0 : ℝ)) = 0 := by
+  rw [(darboux_interval_bridge a b hab _ (dintegrable_const a b hab 0)).2]
+  simp
+
+theorem dintegral_partial_sum (a b : ℝ) (hab : a ≤ b) (f : ℕ → ℝ → ℝ)
+    (hf : ∀ n, DIntegrable a b (f n)) (N : ℕ) :
+    DIntegrable a b (FunctionPartialSums f N) ∧
+      DIntegral a b false (FunctionPartialSums f N) =
+        ∑ n ∈ Finset.range N, DIntegral a b false (f n) := by
+  induction N with
+  | zero =>
+    have h : FunctionPartialSums f 0 = fun _ => (0 : ℝ) := by funext x; simp [FunctionPartialSums]
+    rw [h,dintegral_real_zero a b hab]
+    exact ⟨dintegrable_const a b hab 0,by simp⟩
+  | succ N ih =>
+    have h : FunctionPartialSums f (N+1) = fun x => FunctionPartialSums f N x+f N x := by
+      funext x; simp only [FunctionPartialSums,Finset.sum_range_succ]
+    rw [h,dintegral_add a b hab _ _ ih.1 (hf N),ih.2,Finset.sum_range_succ]
+    exact ⟨dintegrable_add a b hab _ _ ih.1 (hf N),rfl⟩
+
+theorem c6_3_real_darboux_integral (a b : ℝ) (hab : a ≤ b) (f : ℕ → ℝ → ℝ) (g : ℝ → ℝ)
+    (hf : ∀ n, DIntegrable a b (f n))
+    (hu : ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ x ∈ Icc a b,
+      |FunctionPartialSums f n x-g x| < ε) :
+    DIntegrable a b g ∧ Tendsto (fun N => ∑ n ∈ Finset.range N, DIntegral a b false (f n))
+      atTop (𝓝 (DIntegral a b false g)) := by
+  obtain ⟨hg,ht⟩ := t5_1_darboux a b hab (FunctionPartialSums f) g
+    (fun N => (dintegral_partial_sum a b hab f hf N).1) hu
+  exact ⟨hg,ht.congr (fun N => (dintegral_partial_sum a b hab f hf N).2)⟩
+
 -- Axiom audit of every declaration in this development file.
 #print axioms d1_1
 #print axioms p1_2
@@ -3212,5 +3443,24 @@ theorem dgap_criterion (a b : ℝ) (hab : a ≤ b) (f : ℝ → ℝ) (hf : DBoun
 #print axioms dsum_lower_le_upper
 #print axioms dintegral_lower_le_upper
 #print axioms dgap_criterion
+#print axioms DOsc
+#print axioms dlocal_diff_le_osc
+#print axioms dosc_le_of_pair_bound
+#print axioms dsum_gap_eq_osc
+#print axioms dintegrable_of_pairwise_bound
+#print axioms dintegrable_const
+#print axioms dintegrable_add
+#print axioms cdintegrable_add
+#print axioms cdintegral_add
+#print axioms cdintegrable_zero
+#print axioms cdintegral_zero
+#print axioms cdintegrable_norm
+#print axioms p5_3_darboux_norm
+#print axioms cdintegral_partial_sum
+#print axioms c6_3_darboux_integral
+#print axioms dintegral_add
+#print axioms dintegral_real_zero
+#print axioms dintegral_partial_sum
+#print axioms c6_3_real_darboux_integral
 end
 end Tokuron.ANA1
