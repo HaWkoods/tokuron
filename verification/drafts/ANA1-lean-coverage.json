@@ -5,11 +5,11 @@
   "ledger_blob": "b99fdfa03d5fa1622778bce0e6a91ff914056049",
   "pdf_blob": "6094d4758c764f432dc96075d20eebe3ba3db0c6",
   "lean_path": "verification/ANA1.lean",
-  "lean_blob": "c871473a86691daf9bd578496e540bf372231e46",
-  "lean_commit": "e1cbcd7542574e4f7a59e6a744a2a2dfe8dc8115",
+  "lean_blob": "8c1540a60200540feab33a534dba8a37a958d75b",
+  "lean_commit": "aa405bc31ba60367ff0cd990a9ecc4cbd412d37a",
   "counts": {
-    "full_candidate": 73,
-    "partial_candidate": 16
+    "full_candidate": 76,
+    "partial_candidate": 13
   },
   "targets": [
     {
@@ -856,31 +856,37 @@
     {
       "id": "ANA1-T-13.4",
       "title": "一点におけるFourier収束",
-      "status": "partial_candidate",
+      "status": "full_candidate",
       "declarations": [
         "pointwise_fourier_oscillatory_remainder",
         "PointFourierQuotient",
         "pointFourier_quotient_bound",
         "sine_osc_interval_limit",
-        "periodic_interval_integrable_D"
+        "periodic_interval_integrable_D",
+        "pointFourier_quotient_integrable",
+        "pointFourier_remainder_D",
+        "t13_4_pointwise_D"
       ],
       "execution": "not_run"
     },
     {
       "id": "ANA1-C-13.5",
       "title": "微分可能な点での収束",
-      "status": "partial_candidate",
+      "status": "full_candidate",
       "declarations": [
-        "differentiable_local_linear_bound"
+        "differentiable_local_linear_bound",
+        "c13_5_differentiable_D"
       ],
       "execution": "not_run"
     },
     {
       "id": "ANA1-C-13.7",
       "title": "Fourier部分和の局所化原理",
-      "status": "partial_candidate",
+      "status": "full_candidate",
       "declarations": [
-        "localization_difference_bound"
+        "localization_difference_bound",
+        "fourier_sum_sub_D",
+        "c13_7_localization_D"
       ],
       "execution": "not_run"
     },
@@ -1019,7 +1025,7 @@
       "execution": "not_run"
     }
   ],
-  "theorem_audits": 324,
+  "theorem_audits": 330,
   "notes": [
     "full_candidate は全主張に対応する候補であり、型検査・意味照合未完。exact? は実行前の探索戦術。",
     "partial_candidate の補助結果は対象の完成に数えない。Riemann・Bochner積分の同一性は未証明。",
@@ -1043,9 +1049,10 @@
     "Dirichlet核の漸化式、Fejér核の絶対値二乗表示を有限和の漸化式で導く候補、正弦比・非負性・原点値・局所化評価を追加。係数の重み表示、積分1への正規化、畳み込み表示は残るため13.2/14.2の部分候補状態を維持。型検査未実施。",
     "有限和のRiemann積分、定数倍、Dirichlet/Fejér核のy変数による積分表示、平行移動した核の正規化、非負核からFejér平均の一様ノルム縮小評価を追加。畳み込みのt変数への置換、線形性と作用素ノルムの下界、全体一様収束は残る。",
     "連続周期関数のAddCircle上の連続関数への持上げ、原稿のFejér平均との一致、複素線形作用素の構成とノルム1、単項式上のCesàro収束からStone–Weierstrass稠密性を用いる別証明による一様収束、有限三角多項式近似と全係数による一意性を追加。14.3/14.4/14.6を全主張候補に更新。いずれも型検査未実施。",
-    "Dirichlet核の偶性・正弦比（分母非零条件）・周期性・反転変数変換による区間積分表示と正規化を追加。局所一次評価から対称差商の一様有界性をJordan不等式で導き、区間積分版の振動積分極限を準備。Riemann畳み込みの可積分性および対称差商の区間可積分性・主定理は続けて補う。型検査未実施。"
+    "Dirichlet核の偶性・正弦比（分母非零条件）・周期性・反転変数変換による区間積分表示と正規化を追加。局所一次評価から対称差商の一様有界性をJordan不等式で導き、区間積分版の振動積分極限を準備。Riemann畳み込みの可積分性および対称差商の区間可積分性・主定理は続けて補う。型検査未実施。",
+    "原稿の有界周期Riemann可積分関数を入力とし、対称差商の有界性とa.e.可測性から区間可積分性を導く別証明を追加。正弦比・周期反転・核正規化で厳密な剰余項表示を作り、区間振動積分の極限を適用する一点収束、微分可能点、局所化原理の全主張候補を記述した。左右極限は一次評価からも従うので主定理では一次評価を直接仮定。Darboux係数との対応は既存橋渡しを使い、補助差商のRiemann可積分性を追加仮定していない。型検査未実施。"
   ],
-  "declaration_audits": 390,
+  "declaration_audits": 396,
   "auxiliary_developments": [
     {
       "name": "Darboux_to_interval_integral",
