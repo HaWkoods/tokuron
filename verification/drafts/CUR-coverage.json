@@ -67,8 +67,8 @@
     }
   ],
   "target_count": 105,
-  "partial_candidate_count": 101,
-  "unformalized_count": 4,
+  "partial_candidate_count": 103,
+  "unformalized_count": 2,
   "complete_verified_count": 0,
   "execution": "Diagnostic 015: seven errors in global gluing (notation and membership); repaired, Frenet reconstruction pending diagnostic.",
   "audit_declarations": [
@@ -380,7 +380,19 @@
     "frameColumn_derivative",
     "frenetColumn_equations",
     "frenet_frame_exists",
-    "t5_3_curve_exists_open"
+    "t5_3_curve_exists_open",
+    "curveKappa",
+    "curveNormal",
+    "curveBinormal",
+    "curveTau",
+    "curveFrame",
+    "positive_curvature_normal_smooth",
+    "curveFrame_actual_ode",
+    "hasDerivAt_leftMatrix",
+    "p5_7_congruence_open",
+    "positive_quadratic_remainder_sign",
+    "negative_quadratic_remainder_sign",
+    "directional_height_sign"
   ],
   "targets": [
     {
@@ -953,7 +965,9 @@
         "frenet_rowGram_constant",
         "frenet_det_one",
         "oriented_columns_cross",
-        "t5_3_curve_exists_open"
+        "t5_3_curve_exists_open",
+        "curveFrame_actual_ode",
+        "p5_7_congruence_open"
       ],
       "statement_tex": "滑らかな $\\kappa>0,\\tau$ は，向きを保つ剛体運動を除いて一意に単位速度空間曲線を定める．",
       "source": {
@@ -983,8 +997,11 @@
       "id": "CUR-P-5.7",
       "title": "曲線の合同判定における初期条件",
       "lecture": 5,
-      "status": "not_formalized",
-      "declarations": [],
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "curveFrame_actual_ode",
+        "p5_7_congruence_open"
+      ],
       "statement_tex": "同一区間の単位速度空間曲線 $\\alpha,\\beta$ が正曲率を持ち，曲率と捩率が一致するならば，一つの行列 $Q$（$Q^tQ=I,\\det Q=1$）と一つの定数ベクトル $a$ により $\\beta=Q\\alpha+a$ と書ける．",
       "source": {
         "path": "lectures/CUR/05.tex",
@@ -1795,8 +1812,12 @@
       "id": "CUR-P-12.4",
       "title": "接平面との位置関係",
       "lecture": 12,
-      "status": "not_formalized",
-      "declarations": [],
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "positive_quadratic_remainder_sign",
+        "negative_quadratic_remainder_sign",
+        "directional_height_sign"
+      ],
       "statement_tex": "$K(p)>0$ なら曲面は局所的に接平面の一方の側にある．$K(p)<0$ なら任意の点近傍で接平面の両側に曲面の点がある．",
       "source": {
         "path": "lectures/CUR/12.tex",
@@ -2214,7 +2235,8 @@
     "Taylor expansions for actual globally C^3 curves and normal sections, similarity jets via determinant and orthogonality, and equality of coordinate geodesic residuals derived from metric germs. Local Taylor wrapper, full geometric Frenet/second form bridges, similarity higher derivatives and geometric geodesic equivalence remain. New code unexecuted.",
     "Linear system existence on compact intervals derived from a uniform-in-initial-value Picard bound, bisection, and gluing actual one-sided derivatives; uniqueness on compact subinterval interior. Unbounded/open interval exhaustion and full smooth Frenet reconstruction remain. New code not compiled yet.",
     "Whole-interval linear operator and Mat3 equation candidates use coherent compact solutions and relative-neighborhood gluing, including endpoint derivatives. Need verify compilation and equivalence of source smoothness/interval conventions. Smooth Frenet reconstruction is next.",
-    "Frenet frame and curve existence candidates on open intervals construct the actual linear ODE solution, prove row/column orthogonality and orientation, integrate tangent, and identify curvature/torsion via geometric definitions. Need compilation, endpoint extension and uniqueness modulo orientation-preserving rigid motion."
+    "Frenet frame and curve existence candidates on open intervals construct the actual linear ODE solution, prove row/column orthogonality and orientation, integrate tangent, and identify curvature/torsion via geometric definitions. Need compilation, endpoint extension and uniqueness modulo orientation-preserving rigid motion.",
+    "Congruence candidate derives actual Frenet frames from smooth unit curves and uses global linear-system uniqueness, not a presumed congruence. Quadratic Taylor sign estimates added; full chart Hessian/eigenvalue and saddle-point neighborhood conclusions still require work."
   ],
   "diagnostic_runs": [
     {
