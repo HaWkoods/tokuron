@@ -5,11 +5,11 @@
   "ledger_blob": "b99fdfa03d5fa1622778bce0e6a91ff914056049",
   "pdf_blob": "6094d4758c764f432dc96075d20eebe3ba3db0c6",
   "lean_path": "verification/ANA1.lean",
-  "lean_blob": "9f7c68dfc4e00a6b2f0240bde3c137dceccff9d6",
-  "lean_commit": "4637a0129fc6da25827ecfdb1e0cb13e159a90ac",
+  "lean_blob": "f98b23de255b03a80e7add72d17e407bd3ebe4fa",
+  "lean_commit": "2a263dddd37e7ae53a1f9d8c12d9092c06735fb7",
   "counts": {
-    "full_candidate": 77,
-    "partial_candidate": 12
+    "full_candidate": 79,
+    "partial_candidate": 10
   },
   "targets": [
     {
@@ -824,7 +824,7 @@
     {
       "id": "ANA1-P-13.2",
       "title": "Dirichlet核",
-      "status": "partial_candidate",
+      "status": "full_candidate",
       "declarations": [
         "DirichletKernel",
         "p13_2_zero",
@@ -840,7 +840,9 @@
         "dirichlet_integral_normalized",
         "fourier_sum_convolution_D",
         "dirichlet_value_zero_D",
-        "dirichlet_normalized_D"
+        "dirichlet_normalized_D",
+        "sin_half_ne_of_nonperiod",
+        "dirichlet_ratio_nonperiod_D"
       ],
       "execution": "not_run"
     },
@@ -910,7 +912,7 @@
     {
       "id": "ANA1-P-14.2",
       "title": "Fejér核の性質",
-      "status": "partial_candidate",
+      "status": "full_candidate",
       "declarations": [
         "FejerSquare",
         "p14_2_square_nonneg",
@@ -925,7 +927,12 @@
         "fejer_square_integral_shift",
         "fejer_average_convolution_D",
         "fejer_even_D",
-        "fejer_normalized_D"
+        "fejer_normalized_D",
+        "fejer_ratio_nonperiod_D",
+        "symmetric_mode_mem_iff",
+        "dirichlet_extend_sum",
+        "mode_occurrence_sum",
+        "fejer_weighted_sum_D"
       ],
       "execution": "not_run"
     },
@@ -1034,7 +1041,7 @@
       "execution": "not_run"
     }
   ],
-  "theorem_audits": 346,
+  "theorem_audits": 353,
   "notes": [
     "full_candidate は全主張に対応する候補であり、型検査・意味照合未完。exact? は実行前の探索戦術。",
     "partial_candidate の補助結果は対象の完成に数えない。Riemann・Bochner積分の同一性は未証明。",
@@ -1061,9 +1068,10 @@
     "Dirichlet核の偶性・正弦比（分母非零条件）・周期性・反転変数変換による区間積分表示と正規化を追加。局所一次評価から対称差商の一様有界性をJordan不等式で導き、区間積分版の振動積分極限を準備。Riemann畳み込みの可積分性および対称差商の区間可積分性・主定理は続けて補う。型検査未実施。",
     "原稿の有界周期Riemann可積分関数を入力とし、対称差商の有界性とa.e.可測性から区間可積分性を導く別証明を追加。正弦比・周期反転・核正規化で厳密な剰余項表示を作り、区間振動積分の極限を適用する一点収束、微分可能点、局所化原理の全主張候補を記述した。左右極限は一次評価からも従うので主定理では一次評価を直接仮定。Darboux係数との対応は既存橋渡しを使い、補助差商のRiemann可積分性を追加仮定していない。型検査未実施。",
     "区間制限（両端点追加・細分から部分分割の抽出）、隣接区間の結合、平行移動・反転についてDarboux可積分性を直接保つ候補を追加。型検査未実施。周期移動への適用は次段階。",
-    "床関数で周期内に始点を移し、区間制限・平行移動・結合から任意の一周期のDarboux可積分性を導く候補を追加。12.2を全主張候補へ。反転した周期関数と核の積もDarboux可積分であることを示し、13.2/14.2の元の畳み込み定義と核の原点値・正規化に接続。正弦分母非零と整数周期点の対応、Fejérの重み表示は残す。型検査未実施。"
+    "床関数で周期内に始点を移し、区間制限・平行移動・結合から任意の一周期のDarboux可積分性を導く候補を追加。12.2を全主張候補へ。反転した周期関数と核の積もDarboux可積分であることを示し、13.2/14.2の元の畳み込み定義と核の原点値・正規化に接続。正弦分母非零と整数周期点の対応、Fejérの重み表示は残す。型検査未実施。",
+    "正弦の零点を整数周期点に対応させ、原稿の非整数周期点条件をそのまま用いたDirichlet/Fejér正弦比の候補を追加。Fejérの重み表示は固定された対称区間での有限和交換と、|k|≤j≤N の個数 N+1−|k| の計算から証明。既存の畳み込み、原点値、正規化、非負性、局所化評価と合わせ13.2/14.2を全主張候補に更新。型検査未実施。"
   ],
-  "declaration_audits": 412,
+  "declaration_audits": 419,
   "auxiliary_developments": [
     {
       "name": "Darboux_to_interval_integral",
