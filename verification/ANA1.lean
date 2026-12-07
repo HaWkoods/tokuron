@@ -2520,6 +2520,260 @@ theorem c14_7_complex (f : ℝ → ℂ) (hf : ContinuousOn f (Icc (-1 : ℝ) 1))
       rw [norm_mul,Complex.norm_I,one_mul,Complex.norm_real,Complex.norm_real,Real.norm_eq_abs,Real.norm_eq_abs]
     _ < ε := by linarith [hp x hx,hq x hx]
 
+
+
+-- Bridge from the manuscript's Darboux definition to the interval integral.
+-- This is one-way: a bounded Lebesgue-integrable function need not be
+-- Riemann integrable. No converse is assumed here.
+def DStep {a b : ℝ} (upper : Bool) (f : ℝ → ℝ) (P : DPartition a b) (x : ℝ) : ℝ :=
+  ∑ i ∈ Finset.range P.n,
+    (Ioc (P.point i) (P.point (i+1))).indicator
+      (fun _ => DLocal upper f (P.point i) (P.point (i+1))) x
+
+theorem dpart_cell_exists {a b : ℝ} (P : DPartition a b) (x : ℝ)
+    (hx : x ∈ Ioc a b) :
+    ∃ i : ℕ, i < P.n ∧ x ∈ Ioc (P.point i) (P.point (i+1)) := by
+  have h (n : ℕ) : x ∈ Ioc (P.point 0) (P.point n) →
+      ∃ i : ℕ, i < n ∧ x ∈ Ioc (P.point i) (P.point (i+1)) := by
+    induction n with
+    | zero => intro h; exact False.elim (not_lt_of_ge h.2 h.1)
+    | succ n ih =>
+      intro h
+      by_cases hn : x ≤ P.point n
+      · obtain ⟨i,hi,hx⟩ := ih ⟨h.1,hn⟩
+        exact ⟨i,by omega,hx⟩
+      · exact ⟨n,by omega,⟨lt_of_not_ge hn,h.2⟩⟩
+  apply h
+  simpa only [P.first,P.last] using hx
+
+theorem dpart_cell_unique {a b : ℝ} (P : DPartition a b) (x : ℝ) (i j : ℕ)
+    (hi : x ∈ Ioc (P.point i) (P.point (i+1)))
+    (hj : x ∈ Ioc (P.point j) (P.point (j+1))) : i=j := by
+  rcases lt_trichotomy i j with h | h | h
+  · have hh := hi.2.trans (P.mono (show i+1 ≤ j by omega))
+    exact False.elim (not_lt_of_ge hh hj.1)
+  · exact h
+  · have hh := hj.2.trans (P.mono (show j+1 ≤ i by omega))
+    exact False.elim (not_lt_of_ge hh hi.1)
+
+theorem dpart_cell_subset_Ioc {a b : ℝ} (P : DPartition a b) (i : ℕ) (hi : i < P.n) :
+    Ioc (P.point i) (P.point (i+1)) ⊆ Ioc a b := by
+  intro x hx
+  constructor
+  · rw [← P.first]
+    exact (P.mono (Nat.zero_le i)).trans_lt hx.1
+  · rw [← P.last]
+    exact hx.2.trans (P.mono (by omega))
+
+theorem dstep_on_cell {a b : ℝ} (upper : Bool) (f : ℝ → ℝ) (P : DPartition a b)
+    (i : ℕ) (hi : i < P.n) (x : ℝ) (hx : x ∈ Ioc (P.point i) (P.point (i+1))) :
+    DStep upper f P x = DLocal upper f (P.point i) (P.point (i+1)) := by
+  classical
+  unfold DStep
+  rw [Finset.sum_eq_single i]
+  · exact Set.indicator_of_mem hx _
+  · intro j hj hji
+    apply Set.indicator_of_notMem
+    intro hjx
+    exact hji (dpart_cell_unique P x j i hjx hx)
+  · intro hn
+    exact False.elim (hn (Finset.mem_range.mpr hi))
+
+theorem dstep_outside {a b : ℝ} (upper : Bool) (f : ℝ → ℝ) (P : DPartition a b)
+    (x : ℝ) (hx : x ∉ Ioc a b) : DStep upper f P x = 0 := by
+  unfold DStep
+  apply Finset.sum_eq_zero
+  intro i hi
+  apply Set.indicator_of_notMem
+  intro h
+  exact hx (dpart_cell_subset_Ioc P i (Finset.mem_range.mp hi) h)
+
+theorem dstep_abs_bound {a b : ℝ} (upper : Bool) (f : ℝ → ℝ) (P : DPartition a b)
+    (M : ℝ) (hM : 0 ≤ M) (hf : ∀ x ∈ Icc a b, |f x| ≤ M) (x : ℝ) :
+    |DStep upper f P x| ≤ M := by
+  by_cases hx : x ∈ Ioc a b
+  · obtain ⟨i,hi,hxi⟩ := dpart_cell_exists P x hx
+    rw [dstep_on_cell upper f P i hi x hxi]
+    exact dlocal_bound upper f _ _ M (P.mono (by omega))
+      (fun y hy => hf y (dpart_interval_subset P hi hy))
+  · rw [dstep_outside upper f P x hx,abs_zero]
+    exact hM
+
+theorem dstep_sandwich {a b : ℝ} (f : ℝ → ℝ) (P Q : DPartition a b)
+    (hf : DBounded a b f) (x : ℝ) (hx : x ∈ Ioc a b) :
+    DStep false f P x ≤ f x ∧ f x ≤ DStep true f Q x := by
+  obtain ⟨M,hM,hfM⟩ := hf
+  obtain ⟨i,hi,hxi⟩ := dpart_cell_exists P x hx
+  obtain ⟨j,hj,hxj⟩ := dpart_cell_exists Q x hx
+  rw [dstep_on_cell false f P i hi x hxi,dstep_on_cell true f Q j hj x hxj]
+  have h1 := (dlocal_image_bounded f _ _ M
+    (fun y hy => hfM y (dpart_interval_subset P hi hy))).1
+  have h2 := (dlocal_image_bounded f _ _ M
+    (fun y hy => hfM y (dpart_interval_subset Q hj hy))).2
+  change sInf (f '' Icc (P.point i) (P.point (i+1))) ≤ f x ∧
+    f x ≤ sSup (f '' Icc (Q.point j) (Q.point (j+1)))
+  exact ⟨csInf_le h1 ⟨x,⟨hxi.1.le,hxi.2⟩,rfl⟩,
+    le_csSup h2 ⟨x,⟨hxj.1.le,hxj.2⟩,rfl⟩⟩
+
+theorem dstep_measurable {a b : ℝ} (upper : Bool) (f : ℝ → ℝ) (P : DPartition a b) :
+    Measurable (DStep upper f P) := by
+  unfold DStep
+  apply Finset.measurable_sum
+  intro i hi
+  exact measurable_const.indicator measurableSet_Ioc
+
+theorem dvolume_finite (a b : ℝ) : IsFiniteMeasure (volume.restrict (Ioc a b)) := by
+  apply isFiniteMeasure_restrict.mpr
+  simp [Real.volume_Ioc]
+
+theorem dstep_integral {a b : ℝ} (upper : Bool) (f : ℝ → ℝ) (P : DPartition a b)
+    (hf : DBounded a b f) :
+    (∫ x, DStep upper f P x ∂(volume.restrict (Ioc a b))) = DSum upper f P := by
+  let μ : Measure ℝ := volume.restrict (Ioc a b)
+  letI : IsFiniteMeasure μ := dvolume_finite a b
+  let g (i : ℕ) : ℝ → ℝ :=
+    (Ioc (P.point i) (P.point (i+1))).indicator
+      (fun _ => DLocal upper f (P.point i) (P.point (i+1)))
+  have hg (i : ℕ) : Integrable (g i) μ :=
+    (integrable_const _).indicator measurableSet_Ioc
+  have hterm (i : ℕ) (hi : i ∈ Finset.range P.n) :
+      (∫ x, g i x ∂μ) =
+        DLocal upper f (P.point i) (P.point (i+1))*DPartWidth P i := by
+    rw [show g i = _ from rfl,integral_indicator measurableSet_Ioc,integral_const]
+    have hsub := dpart_cell_subset_Ioc P i (Finset.mem_range.mp hi)
+    have hm : (μ.restrict (Ioc (P.point i) (P.point (i+1)))).real univ =
+        P.point (i+1)-P.point i := by
+      rw [Measure.real,Measure.restrict_apply_univ,μ,
+        Measure.restrict_apply (measurableSet_Ioc),Set.inter_eq_left.mpr hsub,Real.volume_Ioc,
+        ENNReal.toReal_ofReal (sub_nonneg.mpr (P.mono (by omega)))]
+    rw [hm]
+    simp only [DPartWidth,smul_eq_mul]
+    ring
+  change (∫ x, ∑ i ∈ Finset.range P.n, g i x ∂μ) = _
+  rw [integral_finset_sum _ (fun i hi => hg i)]
+  unfold DSum
+  exact Finset.sum_congr rfl hterm
+
+theorem dstep_integrable {a b : ℝ} (upper : Bool) (f : ℝ → ℝ) (P : DPartition a b)
+    (hf : DBounded a b f) : Integrable (DStep upper f P) (volume.restrict (Ioc a b)) := by
+  letI : IsFiniteMeasure (volume.restrict (Ioc a b)) := dvolume_finite a b
+  obtain ⟨M,hM,hfM⟩ := hf
+  exact (integrable_const M).mono' (dstep_measurable upper f P).aestronglyMeasurable
+    (Eventually.of_forall (fun x => by simpa [Real.norm_eq_abs] using
+      dstep_abs_bound upper f P M hM hfM x))
+
+-- The upper and lower Darboux sums approximate the integral independently;
+-- their partitions need not be the same. Their countable envelopes are
+-- measurable and coincide almost everywhere when the two integrals agree.
+theorem darboux_interval_bridge (a b : ℝ) (hab : a ≤ b) (f : ℝ → ℝ)
+    (hf : DIntegrable a b f) :
+    IntervalIntegrable f volume a b ∧
+      DIntegral a b false f = ∫ x in a..b, f x := by
+  classical
+  let μ : Measure ℝ := volume.restrict (Ioc a b)
+  letI : IsFiniteMeasure μ := dvolume_finite a b
+  haveI : Nonempty (DPartition a b) := dpart_nonempty hab
+  let J := DIntegral a b false f
+  have hlow (n : ℕ) : ∃ P : DPartition a b,
+      J-1/(n+1 : ℝ) < DSum false f P := by
+    have h : J-1/(n+1 : ℝ) < J := by
+      have hp : 0 < 1/(n+1 : ℝ) := by positivity
+      linarith
+    change J-1/(n+1 : ℝ) < sSup (Set.range (DSum (a:=a) (b:=b) false f)) at h
+    obtain ⟨v,⟨P,rfl⟩,hv⟩ := exists_lt_of_lt_csSup (Set.range_nonempty _) h
+    exact ⟨P,hv⟩
+  have hupp (n : ℕ) : ∃ P : DPartition a b,
+      DSum true f P < J+1/(n+1 : ℝ) := by
+    have h : DIntegral a b true f < J+1/(n+1 : ℝ) := by
+      rw [← hf.2]
+      have hp : 0 < 1/(n+1 : ℝ) := by positivity
+      change J < J+1/(n+1 : ℝ)
+      linarith
+    change sInf (Set.range (DSum (a:=a) (b:=b) true f)) < J+1/(n+1 : ℝ) at h
+    obtain ⟨v,⟨P,rfl⟩,hv⟩ := exists_lt_of_csInf_lt (Set.range_nonempty _) h
+    exact ⟨P,hv⟩
+  choose P hP using hlow
+  choose Q hQ using hupp
+  let l (x : ℝ) := ⨆ n : ℕ, DStep false f (P n) x
+  let u (x : ℝ) := ⨅ n : ℕ, DStep true f (Q n) x
+  obtain ⟨M,hM,hfM⟩ := hf.1
+  have hlb (x : ℝ) : BddAbove (Set.range (fun n => DStep false f (P n) x)) :=
+    ⟨M,by rintro _ ⟨n,rfl⟩; exact (abs_le.mp (dstep_abs_bound false f (P n) M hM hfM x)).2⟩
+  have hub (x : ℝ) : BddBelow (Set.range (fun n => DStep true f (Q n) x)) :=
+    ⟨-M,by rintro _ ⟨n,rfl⟩; exact (abs_le.mp (dstep_abs_bound true f (Q n) M hM hfM x)).1⟩
+  have hlM (x : ℝ) : |l x| ≤ M := by
+    apply abs_le.mpr
+    constructor
+    · exact (abs_le.mp (dstep_abs_bound false f (P 0) M hM hfM x)).1.trans (le_ciSup (hlb x) 0)
+    · exact ciSup_le (fun n => (abs_le.mp (dstep_abs_bound false f (P n) M hM hfM x)).2)
+  have huM (x : ℝ) : |u x| ≤ M := by
+    apply abs_le.mpr
+    constructor
+    · exact le_ciInf (fun n => (abs_le.mp (dstep_abs_bound true f (Q n) M hM hfM x)).1)
+    · exact (ciInf_le (hub x) 0).trans (abs_le.mp (dstep_abs_bound true f (Q 0) M hM hfM x)).2
+  have hls : Measurable l := Measurable.iSup (fun n => dstep_measurable false f (P n))
+  have hus : Measurable u := Measurable.iInf (fun n => dstep_measurable true f (Q n))
+  have hli : Integrable l μ := (integrable_const M).mono' hls.aestronglyMeasurable
+    (Eventually.of_forall (fun x => by simpa [Real.norm_eq_abs] using hlM x))
+  have hui : Integrable u μ := (integrable_const M).mono' hus.aestronglyMeasurable
+    (Eventually.of_forall (fun x => by simpa [Real.norm_eq_abs] using huM x))
+  have hsand (x : ℝ) (hx : x ∈ Ioc a b) : l x ≤ f x ∧ f x ≤ u x := by
+    exact ⟨ciSup_le (fun n => (dstep_sandwich f (P n) (Q 0) hf.1 x hx).1),
+      le_ciInf (fun n => (dstep_sandwich f (P 0) (Q n) hf.1 x hx).2)⟩
+  have hle : l ≤ᵐ[μ] u := by
+    filter_upwards [ae_restrict_mem (μ := volume) measurableSet_Ioc] with x hx
+    exact (hsand x hx).1.trans (hsand x hx).2
+  have hlower (n : ℕ) : J-1/(n+1 : ℝ) < ∫ x, l x ∂μ := by
+    have hh := integral_mono_ae (dstep_integrable false f (P n) hf.1) hli
+      (Eventually.of_forall (fun x => le_ciSup (hlb x) n))
+    rw [dstep_integral false f (P n) hf.1] at hh
+    exact (hP n).trans_le hh
+  have hupper (n : ℕ) : (∫ x, u x ∂μ) < J+1/(n+1 : ℝ) := by
+    have hh := integral_mono_ae hui (dstep_integrable true f (Q n) hf.1)
+      (Eventually.of_forall (fun x => ciInf_le (hub x) n))
+    rw [dstep_integral true f (Q n) hf.1] at hh
+    exact hh.trans_lt (hQ n)
+  have hz : Tendsto (fun n : ℕ => 1/(n+1 : ℝ)) atTop (𝓝 0) := by
+    exact?
+  have hJlower : J ≤ ∫ x, l x ∂μ := by
+    apply le_of_tendsto (by simpa using (tendsto_const_nhds (x := J)).sub hz)
+    exact Eventually.of_forall (fun n => (hlower n).le)
+  have hJupper : (∫ x, u x ∂μ) ≤ J := by
+    apply ge_of_tendsto (by simpa using (tendsto_const_nhds (x := J)).add hz)
+    exact Eventually.of_forall (fun n => (hupper n).le)
+  have hmiddle := integral_mono_ae hli hui hle
+  have hEq : (∫ x, l x ∂μ) = ∫ x, u x ∂μ :=
+    le_antisymm hmiddle (hJupper.trans hJlower)
+  have hae : l =ᵐ[μ] u := (integral_eq_iff_of_ae_le hli hui hle).mp hEq
+  have hlf : l =ᵐ[μ] f := by
+    filter_upwards [hae,ae_restrict_mem (μ := volume) measurableSet_Ioc] with x he hx
+    exact le_antisymm (hsand x hx).1 ((hsand x hx).2.trans_eq he.symm)
+  have hfi : Integrable f μ := hli.congr hlf
+  refine ⟨?_,?_⟩
+  · rw [intervalIntegrable_iff_integrableOn_Ioc_of_le hab]
+    exact hfi
+  · rw [intervalIntegral.integral_of_le hab,← integral_congr_ae hlf]
+    exact le_antisymm hJlower (hmiddle.trans hJupper)
+
+-- Real and imaginary components: the same bridge, not a new definition
+-- of Riemann integrability.
+theorem complex_darboux_interval_bridge (a b : ℝ) (hab : a ≤ b) (f : ℝ → ℂ)
+    (hf : CDIntegrable a b f) :
+    IntervalIntegrable f volume a b ∧ CDIntegral a b f = ∫ x in a..b, f x := by
+  obtain ⟨hr,her⟩ := darboux_interval_bridge a b hab (fun x => (f x).re) hf.1
+  obtain ⟨hi,hei⟩ := darboux_interval_bridge a b hab (fun x => (f x).im) hf.2
+  have hre : IntervalIntegrable (fun x => ((f x).re : ℂ)) volume a b := by
+    exact?
+  have him : IntervalIntegrable (fun x => ((f x).im : ℂ)*Complex.I) volume a b := by
+    exact?
+  have heq : (fun x => ((f x).re : ℂ)+((f x).im : ℂ)*Complex.I) = f := by
+    funext x
+    exact Complex.re_add_im (f x)
+  refine ⟨heq ▸ hre.add him,?_⟩
+  unfold CDIntegral
+  rw [her,hei,← heq,intervalIntegral.integral_add hre him]
+  congr 1 <;> exact?
+
 -- Axiom audit of every declaration in this development file.
 #print axioms d1_1
 #print axioms p1_2
@@ -2737,5 +2991,19 @@ theorem c14_7_complex (f : ℝ → ℂ) (hf : ContinuousOn f (Icc (-1 : ℝ) 1))
 #print axioms c6_3_ordered_derivative
 #print axioms c6_3_darboux_partial_sum_limit
 #print axioms c14_7_complex
+#print axioms DStep
+#print axioms dpart_cell_exists
+#print axioms dpart_cell_unique
+#print axioms dpart_cell_subset_Ioc
+#print axioms dstep_on_cell
+#print axioms dstep_outside
+#print axioms dstep_abs_bound
+#print axioms dstep_sandwich
+#print axioms dstep_measurable
+#print axioms dvolume_finite
+#print axioms dstep_integral
+#print axioms dstep_integrable
+#print axioms darboux_interval_bridge
+#print axioms complex_darboux_interval_bridge
 end
 end Tokuron.ANA1
