@@ -1,12 +1,12 @@
 {
   "course_id": "ANA1",
-  "status": "incomplete_unexecuted_development",
+  "status": "diagnostic_repair_in_progress",
   "fixed_manuscript_commit": "6acca2d4ea5dd21af72921d049b8eab9dcc750f9",
   "ledger_blob": "b99fdfa03d5fa1622778bce0e6a91ff914056049",
   "pdf_blob": "6094d4758c764f432dc96075d20eebe3ba3db0c6",
   "lean_path": "verification/ANA1.lean",
-  "lean_blob": "c41a2c3876960b7188c83d45c5e5965f8e03fdb4",
-  "lean_commit": "efe1e4a9c2f0f80bccaadc443ca5ad1e5c56d466",
+  "lean_blob": "f7186aff859d9d7c88e96fd715eefa4ab1b1cffb",
+  "lean_commit": "d35725a4dbd5a7ef4e22aea7e746c495bf076d8a",
   "counts": {
     "full_candidate": 89
   },
@@ -1151,7 +1151,8 @@
     "8.8の前半：原始関数の係数列を0とa_n/(n+1)で定義し、微分後の係数と半径一致、微積分基本定理とDarboux橋渡しにより正負のx双方の向き付きRiemann積分の式を記述。中心移動の明示的二項係数式とその絶対収束が未完のため部分候補のまま。新規コードの近傍微分等のAPIを一部修正。型検査前。",
     "10.2：実・虚軸方向の微分を実全微分の1,Iでの値と同定し、実部・虚部の四偏微分の公式、複素線形性との同値性、開集合上のC¹座標関数のCR方程式から正則性を導く候補を追加。型検査前。",
     "8.8後半：添字n=k+lによる明示的二項係数列を定義し、changeOriginSeriesの絶対可和性・有限集合の個数・多重線形写像の評価と総和の交換を用いて中心移動の公式を記述。前回の向き付きDarboux積分公式と合わせ全主張候補。型検査前。",
-    "12.7：元のDarboux積分内積の第一変数線形性・共役対称性、自己内積の非負実数性（既存inner_self_energy_D）、連続周期関数での正定値性、平均二乗ノルムの三角不等式・斉次性を記述。円周上の連続関数と一様ノルムの同定（上下評価）、平均二乗ノルムの上界とDirichlet核による逆評価の不成立を追加。原稿のテント関数と異なる反例。全89項目の候補が揃ったが型検査および独立の意味照合は未実施。"
+    "12.7：元のDarboux積分内積の第一変数線形性・共役対称性、自己内積の非負実数性（既存inner_self_energy_D）、連続周期関数での正定値性、平均二乗ノルムの三角不等式・斉次性を記述。円周上の連続関数と一様ノルムの同定（上下評価）、平均二乗ノルムの上界とDirichlet核による逆評価の不成立を追加。原稿のテント関数と異なる反例。全89項目の候補が揃ったが型検査および独立の意味照合は未実施。",
+    "検証001（Lean 4.37.0-rc2、Mathlib 0c200c9b54fe785fbaeea52be8f47c60245788bc、旧blob c41a2c3876960b7188c83d45c5e5965f8e03fdb4）は終了コード1、100件のエラー上限で2664行目にて停止。公理監査未到達。初回修正ではログ上の名前空間の衝突、加法不等式の引数順、部分和の型、収束・微分API、Boolの簡約等を修正。修正版は未実行であり、未修正エラーと未検査後半が残る。全89項目は候補であり成功済みではない。記録 verification/drafts/ANA1-verification-001.md を参照。"
   ],
   "declaration_audits": 493,
   "auxiliary_developments": [
