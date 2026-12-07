@@ -15,7 +15,7 @@ chart gluing obligations. No assertion of complete manuscript coverage.
 
 namespace Tokuron.CUR
 open Set Filter Topology
-open scoped BigOperators Topology ENNReal ContDiff
+open scoped BigOperators Topology ENNReal ContDiff NNReal
 noncomputable section
 set_option maxHeartbeats 2000000
 
@@ -3092,8 +3092,7 @@ theorem taylor_two_scalar (f : ℝ → ℝ) (s : ℝ) (hf : ContDiff ℝ 2 f) :
       f s+(x-s)*deriv f s+((x-s)^2/2)*deriv (deriv f) s := by
     rw [taylorWithinEval_succ f 1,taylorWithinEval_succ f 0,taylor_within_zero_eval]
     simp only [iteratedDerivWithin_univ,iteratedDeriv_succ,iteratedDeriv_one,smul_eq_mul]
-    norm_num [Nat.factorial]
-    <;> ring
+    norm_num [Nat.factorial] <;> ring <;> simp
   simpa only [he] using h
 
 -- CUR-P-11.12: derive the actual scalar normal Taylor expansion from
@@ -3202,7 +3201,8 @@ def similarityLinear (Q : Matrix (Fin 3) (Fin 3) ℝ) (a : ℝ) : V3 →L[ℝ] V
       map_add' := by intro u v; simp [Matrix.mulVec_add,smul_add]
       map_smul' := by
         intro c v
-        rw [Matrix.mulVec_smul,smul_smul,smul_smul,mul_comm a c] }
+        rw [Matrix.mulVec_smul,smul_smul,smul_smul,mul_comm a c]
+        rfl }
 
 theorem similarity_derivative (Q : Matrix (Fin 3) (Fin 3) ℝ) (a : ℝ)
     (b : V3) (γ : ℝ → V3) (t : ℝ) (hγ : DifferentiableAt ℝ γ t) :
@@ -3313,7 +3313,7 @@ theorem linear_glue_intervals (A : ℝ → E →L[ℝ] E) {a c b : ℝ}
     · exact if_neg h
   refine ⟨w,hwy,hwz,?_⟩
   intro t ht
-  rcases lt_trichotomy t c with hlt | rfl | hgt
+  rcases lt_trichotomy t c with hlt | heq | hgt
   · have htc : t ∈ Icc a c := ⟨ht.1,hlt.le⟩
     have hd := (hy t htc).congr_of_mem hwy htc
     rw [← hwy htc] at hd
@@ -3321,7 +3321,8 @@ theorem linear_glue_intervals (A : ℝ → E →L[ℝ] E) {a c b : ℝ}
     filter_upwards [self_mem_nhdsWithin,mem_nhdsWithin_of_mem_nhds
       (Iio_mem_nhds hlt)] with s hs hsc
     exact ⟨hs.1,hsc.le⟩
-  · have htc₁ : c ∈ Icc a c := ⟨hac,le_rfl⟩
+  · subst t
+    have htc₁ : c ∈ Icc a c := ⟨hac,le_rfl⟩
     have htc₂ : c ∈ Icc c b := ⟨le_rfl,hcb⟩
     have hd₁ := (hy c htc₁).congr_of_mem hwy htc₁
     have hd₂ := (hz c htc₂).congr_of_mem hwz htc₂
@@ -3441,7 +3442,7 @@ theorem local_smooth_system_exists {n : ℕ} (f : V n → V n) (y₀ : V n)
     ∃ y : ℝ → V n, y 0=y₀ ∧ ∃ ε>0,
       ∀ t ∈ Ioo (-ε) ε, HasDerivAt y (f (y t)) t := by
   obtain ⟨y,hy,ε,hε,h⟩ :=
-    exists_forall_mem_closedBall_exists_eq_forall_mem_Ioo_hasDerivAt₀ hf (0:ℝ)
+    hf.exists_forall_mem_closedBall_exists_eq_forall_mem_Ioo_hasDerivAt₀ (0:ℝ)
   exact ⟨y,hy,ε,hε,by simpa using h⟩
 
 
