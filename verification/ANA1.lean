@@ -3721,6 +3721,165 @@ theorem t15_1_root_convergence_D (f : ℝ → ℂ)
   have h := Real.continuous_sqrt.continuousAt.tendsto.comp (t15_1_energy_convergence_D f hf)
   simpa [Function.comp_def] using h
 
+
+
+theorem meansquare_energy_nonneg_D (f : ℝ → ℂ)
+    (hf : CDIntegrable (-Real.pi) Real.pi f) :
+    0 ≤ MeanSquareEnergyD f := by
+  unfold MeanSquareEnergyD
+  rw [(darboux_interval_bridge _ _ fourier_interval_nonempty.le _
+    (dintegrable_norm_sq _ _ fourier_interval_nonempty.le f hf)).2]
+  apply mul_nonneg (by positivity)
+  exact intervalIntegral.integral_nonneg_of_forall fourier_interval_nonempty.le (fun x => sq_nonneg _)
+
+theorem inner_self_energy_D (f : ℝ → ℂ) (hf : CDIntegrable (-Real.pi) Real.pi f) :
+    IntegralInnerD f f = (MeanSquareEnergyD f : ℂ) := by
+  have hproduct := cdintegrable_mul _ _ fourier_interval_nonempty.le f _
+    hf (cdintegrable_conj _ _ fourier_interval_nonempty.le f hf)
+  have hsq := dintegrable_norm_sq _ _ fourier_interval_nonempty.le f hf
+  have hp : (fun x => f x * star (f x)) = fun x => ((‖f x‖^2 : ℝ) : ℂ) := by
+    funext x
+    rw [Complex.star_def,Complex.mul_conj,Complex.normSq_eq_norm_sq]
+  unfold IntegralInnerD MeanSquareEnergyD
+  rw [(complex_darboux_interval_bridge _ _ fourier_interval_nonempty.le _ hproduct).2,
+    (darboux_interval_bridge _ _ fourier_interval_nonempty.le _ hsq).2,
+    hp,intervalIntegral.integral_ofReal]
+  push_cast
+  ring
+
+theorem meansquare_norm_sq_D (f : ℝ → ℂ) (hf : CDIntegrable (-Real.pi) Real.pi f) :
+    MeanSquareNormD f ^ 2 = MeanSquareEnergyD f := by
+  unfold MeanSquareNormD
+  rw [inner_self_energy_D f hf,Complex.ofReal_re,Real.sq_sqrt (meansquare_energy_nonneg_D f hf)]
+
+theorem meansquare_norm_eq_sqrt_D (f : ℝ → ℂ) (hf : CDIntegrable (-Real.pi) Real.pi f) :
+    MeanSquareNormD f = Real.sqrt (MeanSquareEnergyD f) := by
+  unfold MeanSquareNormD
+  rw [inner_self_energy_D f hf,Complex.ofReal_re]
+
+theorem fourier_sum_integrable_D (f : ℝ → ℂ) (N : ℕ) :
+    CDIntegrable (-Real.pi) Real.pi (FourierSumD f N) :=
+  fourier_poly_integrable _ _
+
+-- The two exact finite identities and uniqueness of the minimizer.
+-- The proof uses Parseval rather than the finite projection proof in the text.
+theorem p12_4_exact_D (f : ℝ → ℂ) (hf : CDIntegrable (-Real.pi) Real.pi f)
+    (N : ℕ) (c : ℤ → ℂ) :
+    let S := Finset.Icc (-(N : ℤ)) (N : ℤ)
+    MeanSquareNormD (fun x => f x-FourierPolyD S c x)^2 =
+      MeanSquareNormD (fun x => f x-FourierSumD f N x)^2 +
+        ∑ k ∈ S, ‖c k-FourierCoeffD f k‖^2 := by
+  dsimp only
+  let S := Finset.Icc (-(N : ℤ)) (N : ℤ)
+  have hp := fourier_poly_integrable S c
+  have hs := fourier_sum_integrable_D f N
+  have h1 := p12_4_energy_D f hf S c
+  have h2 := p12_4_energy_D f hf S (FourierCoeffD f)
+  rw [meansquare_norm_sq_D _ (cdintegrable_sub _ _ fourier_interval_nonempty.le _ _ hf hp),
+    meansquare_norm_sq_D _ (cdintegrable_sub _ _ fourier_interval_nonempty.le _ _ hf hs)]
+  have h2' : MeanSquareEnergyD (fun x => f x-FourierSumD f N x) =
+      MeanSquareEnergyD f-∑ k ∈ S, ‖FourierCoeffD f k‖^2 := by
+    simpa [FourierPolyD,FourierSumD,S] using h2
+  rw [h2',h1]
+  congr 1
+  apply Finset.sum_congr rfl
+  intro k hk
+  rw [norm_sub_rev]
+
+theorem p12_4_second_D (f : ℝ → ℂ) (hf : CDIntegrable (-Real.pi) Real.pi f) (N : ℕ) :
+    MeanSquareNormD (fun x => f x-FourierSumD f N x)^2 =
+      MeanSquareNormD f^2 -
+        ∑ k ∈ Finset.Icc (-(N : ℤ)) (N : ℤ), ‖FourierCoeffD f k‖^2 := by
+  rw [meansquare_norm_sq_D _ (cdintegrable_sub _ _ fourier_interval_nonempty.le _ _ hf
+    (fourier_sum_integrable_D f N)),meansquare_norm_sq_D f hf]
+  simpa [FourierPolyD,FourierSumD] using
+    p12_4_energy_D f hf (Finset.Icc (-(N : ℤ)) (N : ℤ)) (FourierCoeffD f)
+
+theorem p12_4_minimum_D (f : ℝ → ℂ) (hf : CDIntegrable (-Real.pi) Real.pi f)
+    (N : ℕ) (c : ℤ → ℂ) :
+    let S := Finset.Icc (-(N : ℤ)) (N : ℤ)
+    MeanSquareNormD (fun x => f x-FourierSumD f N x)^2 ≤
+      MeanSquareNormD (fun x => f x-FourierPolyD S c x)^2 := by
+  dsimp only
+  rw [p12_4_exact_D f hf N c]
+  exact le_add_of_nonneg_right (Finset.sum_nonneg (fun _ _ => sq_nonneg _))
+
+theorem p12_4_unique_D (f : ℝ → ℂ) (hf : CDIntegrable (-Real.pi) Real.pi f)
+    (N : ℕ) (c : ℤ → ℂ)
+    (h : MeanSquareNormD (fun x => f x-FourierPolyD (Finset.Icc (-(N : ℤ)) (N : ℤ)) c x)^2 =
+      MeanSquareNormD (fun x => f x-FourierSumD f N x)^2) :
+    FourierPolyD (Finset.Icc (-(N : ℤ)) (N : ℤ)) c = FourierSumD f N := by
+  let S := Finset.Icc (-(N : ℤ)) (N : ℤ)
+  have he := p12_4_exact_D f hf N c
+  dsimp only at he
+  rw [h] at he
+  have hz : (∑ k ∈ S, ‖c k-FourierCoeffD f k‖^2)=0 := by
+    dsimp [S]; linarith
+  have hcoef : ∀ k ∈ S, c k = FourierCoeffD f k := by
+    intro k hk
+    have h0 := (Finset.sum_eq_zero_iff_of_nonneg (fun j _ => sq_nonneg ‖c j-FourierCoeffD f j‖)).mp hz k hk
+    have h1 : ‖c k-FourierCoeffD f k‖=0 := by nlinarith [norm_nonneg (c k-FourierCoeffD f k)]
+    exact sub_eq_zero.mp (norm_eq_zero.mp h1)
+  funext x
+  unfold FourierPolyD FourierSumD
+  apply Finset.sum_congr rfl
+  intro k hk
+  rw [hcoef k hk]
+
+theorem p12_4_bessel_D (f : ℝ → ℂ) (hf : CDIntegrable (-Real.pi) Real.pi f) :
+    (∑' k : ℤ, ‖FourierCoeffD f k‖^2) ≤ MeanSquareNormD f^2 := by
+  rw [meansquare_norm_sq_D f hf]
+  exact (parseval_D_integral f hf).le
+
+theorem t15_1_exact_D (f : ℝ → ℂ) (hf : CDIntegrable (-Real.pi) Real.pi f) :
+    Tendsto (fun N : ℕ => MeanSquareNormD (fun x => f x-FourierSumD f N x))
+      atTop (𝓝 0) ∧
+    (2*Real.pi)⁻¹*DIntegral (-Real.pi) Real.pi false (fun x => ‖f x‖^2) =
+      ∑' k : ℤ, ‖FourierCoeffD f k‖^2 := by
+  refine ⟨?_,(parseval_D_integral f hf).symm⟩
+  refine (t15_1_root_convergence_D f hf).congr (fun N => ?_)
+  exact (meansquare_norm_eq_sqrt_D _ (cdintegrable_sub _ _ fourier_interval_nonempty.le _ _ hf
+    (fourier_sum_integrable_D f N))).symm
+
+theorem t15_1_continuous_periodic_D (f : ℝ → ℂ) (hf : Continuous f)
+    (_hp : Function.Periodic f (2*Real.pi)) :
+    Tendsto (fun N : ℕ => MeanSquareNormD (fun x => f x-FourierSumD f N x))
+      atTop (𝓝 0) ∧
+    (2*Real.pi)⁻¹*DIntegral (-Real.pi) Real.pi false (fun x => ‖f x‖^2) =
+      ∑' k : ℤ, ‖FourierCoeffD f k‖^2 :=
+  t15_1_exact_D f (cdintegrable_continuousOn _ _ fourier_interval_nonempty.le f hf.continuousOn)
+
+-- A map into the actual lp space, using the Riemann Fourier coefficients.
+def FourierSequenceD (f : ℝ → ℂ) (hf : CDIntegrable (-Real.pi) Real.pi f) :
+    lp (fun _ : ℤ => ℂ) (2 : ℝ≥0∞) :=
+  ⟨FourierCoeffD f, (memℓp_gen_iff (p := (2 : ℝ≥0∞)) (by norm_num)).mpr
+    (by simpa using fourier_square_summable_D f hf)⟩
+
+theorem c15_6_norm_D (f : ℝ → ℂ) (hf : CDIntegrable (-Real.pi) Real.pi f) :
+    ‖FourierSequenceD f hf‖ = MeanSquareNormD f := by
+  have h := lp.norm_rpow_eq_tsum (p := (2 : ℝ≥0∞)) (by norm_num) (FourierSequenceD f hf)
+  have hsq : ‖FourierSequenceD f hf‖^2 = MeanSquareEnergyD f := by
+    simpa [FourierSequenceD,MeanSquareEnergyD,parseval_D_integral f hf] using h
+  rw [← meansquare_norm_sq_D f hf] at hsq
+  have hnon : 0 ≤ MeanSquareNormD f := Real.sqrt_nonneg _
+  nlinarith [norm_nonneg (FourierSequenceD f hf)]
+
+theorem c15_6_add_D (f g : ℝ → ℂ) (hf : CDIntegrable (-Real.pi) Real.pi f)
+    (hg : CDIntegrable (-Real.pi) Real.pi g) :
+    FourierSequenceD (fun x => f x+g x)
+      (cdintegrable_add _ _ fourier_interval_nonempty.le f g hf hg) =
+      FourierSequenceD f hf+FourierSequenceD g hg := by
+  ext k
+  exact fourier_coeff_add_D f g hf hg k
+
+theorem c15_6_smul_D (f : ℝ → ℂ) (hf : CDIntegrable (-Real.pi) Real.pi f) (z : ℂ) :
+    FourierSequenceD (fun x => z*f x)
+      (cdintegrable_mul _ _ fourier_interval_nonempty.le _ _
+        (cdintegrable_const _ _ fourier_interval_nonempty.le z) hf) =
+      z • FourierSequenceD f hf := by
+  ext k
+  exact fourier_coeff_const_mul_D f z hf k
+
 -- Axiom audit of every declaration in this development file.
 #print axioms d1_1
 #print axioms p1_2
@@ -4022,5 +4181,21 @@ theorem t15_1_root_convergence_D (f : ℝ → ℂ)
 #print axioms p12_4_energy_D
 #print axioms t15_1_energy_convergence_D
 #print axioms t15_1_root_convergence_D
+#print axioms meansquare_energy_nonneg_D
+#print axioms inner_self_energy_D
+#print axioms meansquare_norm_sq_D
+#print axioms meansquare_norm_eq_sqrt_D
+#print axioms fourier_sum_integrable_D
+#print axioms p12_4_exact_D
+#print axioms p12_4_second_D
+#print axioms p12_4_minimum_D
+#print axioms p12_4_unique_D
+#print axioms p12_4_bessel_D
+#print axioms t15_1_exact_D
+#print axioms t15_1_continuous_periodic_D
+#print axioms FourierSequenceD
+#print axioms c15_6_norm_D
+#print axioms c15_6_add_D
+#print axioms c15_6_smul_D
 end
 end Tokuron.ANA1
