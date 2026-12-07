@@ -2914,8 +2914,8 @@ def uniformPartition (a b : ℝ) (hab : a < b) (m : ℕ) (hm : 0 < m) :
 theorem partition_point_mem {a b : ℝ} (P : Partition a b) (i : Fin (P.m+1)) :
     P.t i ∈ Icc a b := by
   constructor
-  · exact P.first ▸ P.mono.monotone (Fin.zero_le i)
-  · exact P.last ▸ P.mono.monotone (Fin.le_last i)
+  · exact P.first.ge.trans (P.mono.monotone (Fin.zero_le i))
+  · exact (P.mono.monotone (Fin.le_last i)).trans P.last.le
 
 theorem uniformPartition_mesh (a b : ℝ) (hab : a < b) (m : ℕ) (hm : 0 < m)
     (i : Fin m) :
@@ -3043,9 +3043,8 @@ theorem taylor_three_curve {n : ℕ} (α : ℝ → V n) (s : ℝ)
   have he (x : ℝ) : taylorWithinEval α 3 univ s x =
       α s + (x-s) • deriv α s + ((x-s)^2/2) • deriv (deriv α) s +
         ((x-s)^3/6) • deriv (deriv (deriv α)) s := by
-    rw [show (3:ℕ)=2+1 by rfl,taylorWithinEval_succ,
-      show (2:ℕ)=1+1 by rfl,taylorWithinEval_succ,
-      show (1:ℕ)=0+1 by rfl,taylorWithinEval_succ,taylor_within_zero_eval]
+    rw [taylorWithinEval_succ α 2,taylorWithinEval_succ α 1,
+      taylorWithinEval_succ α 0,taylor_within_zero_eval]
     simp only [iteratedDerivWithin_univ,iteratedDeriv_succ,iteratedDeriv_one]
     funext i
     norm_num [Nat.factorial]
@@ -3063,9 +3062,10 @@ theorem frenet_third_derivative (α T N B : ℝ → V3) (κ τ : ℝ → ℝ)
       (-(κ s)^2) • T s + deriv κ s • N s + (κ s*τ s) • B s := by
   rw [hT,hTN]
   have h := (hκ.hasDerivAt.smul hN).deriv
+  change deriv (fun x => κ x • N x) s = _ at h
   rw [h]
   funext i
-  change deriv κ s * N s i + κ s * (-κ s*T s i+τ s*B s i) =
+  change κ s * (-κ s*T s i+τ s*B s i) + deriv κ s * N s i =
     -(κ s)^2*T s i+deriv κ s*N s i+(κ s*τ s)*B s i
   ring
 
@@ -3080,7 +3080,8 @@ theorem p4_5_frenet_taylor (α T N B : ℝ → V3) (κ τ : ℝ → ℝ)
       =o[𝓝 s] (fun x => (x-s)^3) := by
   have h := taylor_three_curve α s hα
   have h2 : deriv (deriv α) s = κ s • N s := by rw [hT,hTN]
-  simpa only [frenet_third_derivative α T N B κ τ s hT hTN hκ hN,h2,hT] using h
+  rw [frenet_third_derivative α T N B κ τ s hT hTN hκ hN,h2,hT] at h
+  exact h
 
 open Asymptotics in
 theorem taylor_two_scalar (f : ℝ → ℝ) (s : ℝ) (hf : ContDiff ℝ 2 f) :
@@ -3089,8 +3090,7 @@ theorem taylor_two_scalar (f : ℝ → ℝ) (s : ℝ) (hf : ContDiff ℝ 2 f) :
   have h := taylor_isLittleO_univ (x₀ := s) hf
   have he (x : ℝ) : taylorWithinEval f 2 univ s x =
       f s+(x-s)*deriv f s+((x-s)^2/2)*deriv (deriv f) s := by
-    rw [show (2:ℕ)=1+1 by rfl,taylorWithinEval_succ,
-      show (1:ℕ)=0+1 by rfl,taylorWithinEval_succ,taylor_within_zero_eval]
+    rw [taylorWithinEval_succ f 1,taylorWithinEval_succ f 0,taylor_within_zero_eval]
     simp only [iteratedDerivWithin_univ,iteratedDeriv_succ,iteratedDeriv_one,smul_eq_mul]
     norm_num [Nat.factorial]
     <;> ring
@@ -3148,7 +3148,7 @@ theorem dot_mulVec_orthogonal (Q : Matrix (Fin 3) (Fin 3) ℝ)
     dot (Q.mulVec u) (Q.mulVec v)=dot u v := by
   change dotProduct (Q.mulVec u) (Q.mulVec v)=dotProduct u v
   rw [← Matrix.vecMul_transpose,Matrix.dotProduct_mulVec,Matrix.vecMul_vecMul]
-  rw [← Matrix.transpose_mul, hQ]
+  rw [hQ]
   simp
 
 theorem enorm_mulVec_orthogonal (Q : Matrix (Fin 3) (Fin 3) ℝ)
@@ -3200,7 +3200,9 @@ def similarityLinear (Q : Matrix (Fin 3) (Fin 3) ℝ) (a : ℝ) : V3 →L[ℝ] V
   LinearMap.toContinuousLinearMap
     { toFun := fun v => a • Q.mulVec v
       map_add' := by intro u v; simp [Matrix.mulVec_add,smul_add]
-      map_smul' := by intro c v; simp [Matrix.mulVec_smul,smul_comm] }
+      map_smul' := by
+        intro c v
+        rw [Matrix.mulVec_smul,smul_smul,smul_smul,mul_comm a c] }
 
 theorem similarity_derivative (Q : Matrix (Fin 3) (Fin 3) ℝ) (a : ℝ)
     (b : V3) (γ : ℝ → V3) (t : ℝ) (hγ : DifferentiableAt ℝ γ t) :
@@ -3238,6 +3240,209 @@ theorem c15_6_equal_metric_residual (X Y : V2 → V3) (q v a : V2)
     geodesicResidual (chartChristoffel X q) v a=0 ↔
       geodesicResidual (chartChristoffel Y q) v a=0 := by
   rw [chartChristoffel_eq_of_metric_germ X Y q h]
+
+
+/-! Linear systems on compact time intervals. A single Picard radius
+estimate yields a time bound independent of the initial value.
+Bisection and genuine derivative gluing then give existence on the
+whole compact interval, without an a priori bounded solution. -/
+
+section LinearODE
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+
+def LinearSolutionOn (A : ℝ → E →L[ℝ] E) (I : Set ℝ)
+    (y : ℝ → E) : Prop :=
+  ∀ t ∈ I, HasDerivWithinAt y (A t (y t)) I t
+
+theorem linear_short_interval (A : ℝ → E →L[ℝ] E) (a b t₀ : ℝ)
+    (ht₀ : t₀ ∈ Icc a b) (x₀ : E) (K : ℝ≥0)
+    (hA : ContinuousOn A (Icc a b))
+    (hK : ∀ t ∈ Icc a b, ‖A t‖ ≤ K)
+    (hshort : 2*(K:ℝ)*(b-a) ≤ 1) :
+    ∃ y : ℝ → E, y t₀=x₀ ∧ LinearSolutionOn A (Icc a b) y := by
+  let R : ℝ≥0 := ‖x₀‖₊+1
+  let L : ℝ≥0 := 2*K*R
+  let t : Icc a b := ⟨t₀,ht₀⟩
+  have hp : IsPicardLindelof (fun s x => A s x) t x₀ R 0 L K := by
+    constructor
+    · intro s hs
+      exact ((ContinuousLinearMap.opNorm_le_iff_lipschitzWith).mp (hK s hs)).lipschitzOnWith
+    · intro x hx
+      exact hA.clm_apply continuousOn_const
+    · intro s hs x hx
+      have hxr : ‖x-x₀‖ ≤ R := by simpa [Metric.mem_closedBall,dist_eq_norm] using hx
+      have hxn : ‖x‖ ≤ 2*(R:ℝ) := by
+        have hh := norm_add_le (x-x₀) x₀
+        rw [sub_add_cancel] at hh
+        have hR : (R:ℝ)=‖x₀‖+1 := by simp [R]
+        linarith
+      calc
+        ‖A s x‖ ≤ ‖A s‖*‖x‖ := (A s).le_opNorm x
+        _ ≤ (K:ℝ)*(2*(R:ℝ)) :=
+          mul_le_mul (hK s hs) hxn (norm_nonneg _) K.coe_nonneg
+        _ = (L:ℝ) := by simp [L]; ring
+    · change (L:ℝ)*max (b-t₀) (t₀-a) ≤ (R:ℝ)-0
+      have hmax : max (b-t₀) (t₀-a) ≤ b-a :=
+        max_le (by linarith [ht₀.1]) (by linarith [ht₀.2])
+      calc
+        (L:ℝ)*max (b-t₀) (t₀-a) ≤ (L:ℝ)*(b-a) :=
+          mul_le_mul_of_nonneg_left hmax L.coe_nonneg
+        _ = (R:ℝ)*(2*(K:ℝ)*(b-a)) := by simp [L]; ring
+        _ ≤ (R:ℝ)*1 := mul_le_mul_of_nonneg_left hshort R.coe_nonneg
+        _ = _ := by ring
+  exact hp.exists_eq_forall_mem_Icc_hasDerivWithinAt₀
+
+theorem linear_glue_intervals (A : ℝ → E →L[ℝ] E) {a c b : ℝ}
+    (hac : a≤c) (hcb : c≤b) (y z : ℝ → E)
+    (hy : LinearSolutionOn A (Icc a c) y)
+    (hz : LinearSolutionOn A (Icc c b) z)
+    (he : y c=z c) :
+    ∃ w : ℝ → E, EqOn w y (Icc a c) ∧ EqOn w z (Icc c b) ∧
+      LinearSolutionOn A (Icc a b) w := by
+  let w := fun t => if t≤c then y t else z t
+  have hwy : EqOn w y (Icc a c) := by
+    intro t ht
+    exact if_pos ht.2
+  have hwz : EqOn w z (Icc c b) := by
+    intro t ht
+    dsimp [w]
+    by_cases h : t≤c
+    · have ht' : t=c := le_antisymm h ht.1
+      subst t
+      rw [if_pos le_rfl,he]
+    · exact if_neg h
+  refine ⟨w,hwy,hwz,?_⟩
+  intro t ht
+  rcases lt_trichotomy t c with hlt | rfl | hgt
+  · have htc : t ∈ Icc a c := ⟨ht.1,hlt.le⟩
+    have hd := (hy t htc).congr_of_mem hwy htc
+    rw [← hwy htc] at hd
+    apply hd.mono_of_mem_nhdsWithin
+    filter_upwards [self_mem_nhdsWithin,mem_nhdsWithin_of_mem_nhds
+      (Iio_mem_nhds hlt)] with s hs hsc
+    exact ⟨hs.1,hsc.le⟩
+  · have htc₁ : c ∈ Icc a c := ⟨hac,le_rfl⟩
+    have htc₂ : c ∈ Icc c b := ⟨le_rfl,hcb⟩
+    have hd₁ := (hy c htc₁).congr_of_mem hwy htc₁
+    have hd₂ := (hz c htc₂).congr_of_mem hwz htc₂
+    rw [← hwy htc₁] at hd₁
+    rw [← hwz htc₂] at hd₂
+    have hh := hd₁.union hd₂
+    apply hh.mono
+    intro s hs
+    by_cases hsc : s≤c
+    · left; exact ⟨hs.1,hsc⟩
+    · right; exact ⟨le_of_lt (lt_of_not_ge hsc),hs.2⟩
+  · have htc : t ∈ Icc c b := ⟨hgt.le,ht.2⟩
+    have hd := (hz t htc).congr_of_mem hwz htc
+    rw [← hwz htc] at hd
+    apply hd.mono_of_mem_nhdsWithin
+    filter_upwards [self_mem_nhdsWithin,mem_nhdsWithin_of_mem_nhds
+      (Ioi_mem_nhds hgt)] with s hs hsc
+    exact ⟨hsc.le,hs.2⟩
+
+theorem linear_interval_pow_bound (A : ℝ → E →L[ℝ] E) (K : ℝ≥0)
+    (n : ℕ) (a b t₀ : ℝ) (ht₀ : t₀ ∈ Icc a b) (x₀ : E)
+    (hA : ContinuousOn A (Icc a b))
+    (hK : ∀ t ∈ Icc a b, ‖A t‖ ≤ K)
+    (hlen : 2*(K:ℝ)*(b-a) ≤ (2:ℝ)^n) :
+    ∃ y : ℝ → E, y t₀=x₀ ∧ LinearSolutionOn A (Icc a b) y := by
+  induction n generalizing a b t₀ x₀ with
+  | zero =>
+    exact linear_short_interval A a b t₀ ht₀ x₀ K hA hK (by simpa using hlen)
+  | succ n ih =>
+    let c := (a+b)/2
+    have hab : a≤b := ht₀.1.trans ht₀.2
+    have hac : a≤c := by dsimp [c]; linarith
+    have hcb : c≤b := by dsimp [c]; linarith
+    have hl : Icc a c ⊆ Icc a b := fun t ht => ⟨ht.1,ht.2.trans hcb⟩
+    have hr : Icc c b ⊆ Icc a b := fun t ht => ⟨hac.trans ht.1,ht.2⟩
+    have hll : 2*(K:ℝ)*(c-a) ≤ (2:ℝ)^n := by
+      rw [pow_succ] at hlen
+      dsimp [c]
+      nlinarith only [hlen]
+    have hrr : 2*(K:ℝ)*(b-c) ≤ (2:ℝ)^n := by
+      rw [pow_succ] at hlen
+      dsimp [c]
+      nlinarith only [hlen]
+    by_cases htc : t₀≤c
+    · have ht : t₀ ∈ Icc a c := ⟨ht₀.1,htc⟩
+      obtain ⟨y,hy₀,hy⟩ := ih a c t₀ ht x₀ (hA.mono hl)
+        (fun t ht => hK t (hl ht)) hll
+      obtain ⟨z,hz₀,hz⟩ := ih c b c ⟨le_rfl,hcb⟩ (y c) (hA.mono hr)
+        (fun t ht => hK t (hr ht)) hrr
+      obtain ⟨w,hwy,hwz,hw⟩ := linear_glue_intervals A hac hcb y z hy hz hz₀.symm
+      exact ⟨w,(hwy ht).trans hy₀,hw⟩
+    · have ht : t₀ ∈ Icc c b := ⟨le_of_lt (lt_of_not_ge htc),ht₀.2⟩
+      obtain ⟨z,hz₀,hz⟩ := ih c b t₀ ht x₀ (hA.mono hr)
+        (fun t ht => hK t (hr ht)) hrr
+      obtain ⟨y,hy₀,hy⟩ := ih a c c ⟨hac,le_rfl⟩ (z c) (hA.mono hl)
+        (fun t ht => hK t (hl ht)) hll
+      obtain ⟨w,hwy,hwz,hw⟩ := linear_glue_intervals A hac hcb y z hy hz hy₀
+      exact ⟨w,(hwz ht).trans hz₀,hw⟩
+
+-- CUR-P-5.2: existence on an arbitrary compact interval for a continuous
+-- linear operator coefficient. No restriction on the size of the interval.
+theorem p5_2_compact_linear_exists (A : ℝ → E →L[ℝ] E) (a b t₀ : ℝ)
+    (ht₀ : t₀ ∈ Icc a b) (x₀ : E) (hA : ContinuousOn A (Icc a b)) :
+    ∃ y : ℝ → E, y t₀=x₀ ∧ LinearSolutionOn A (Icc a b) y := by
+  obtain ⟨p,hp,hmax⟩ := isCompact_Icc.exists_isMaxOn
+    (show (Icc a b).Nonempty from ⟨t₀,ht₀⟩) hA.norm
+  let K := ‖A p‖₊
+  have hK : ∀ t ∈ Icc a b, ‖A t‖ ≤ K := fun t ht => hmax ht
+  obtain ⟨n,hn⟩ := pow_unbounded_of_one_lt (2*(K:ℝ)*(b-a)) (by norm_num : (1:ℝ)<2)
+  exact linear_interval_pow_bound A K n a b t₀ ht₀ x₀ hA hK hn.le
+
+-- Uniqueness in the relative interior, using the compact-interval bound
+-- on the operator norm. Endpoints follow by continuous extension.
+theorem p5_2_open_linear_unique (A : ℝ → E →L[ℝ] E) (a b t₀ : ℝ)
+    (ht₀ : t₀ ∈ Ioo a b) (hA : ContinuousOn A (Icc a b))
+    (y z : ℝ → E)
+    (hy : ∀ t ∈ Ioo a b, HasDerivAt y (A t (y t)) t)
+    (hz : ∀ t ∈ Ioo a b, HasDerivAt z (A t (z t)) t)
+    (h₀ : y t₀=z t₀) : EqOn y z (Ioo a b) := by
+  obtain ⟨p,hp,hmax⟩ := isCompact_Icc.exists_isMaxOn
+    (show (Icc a b).Nonempty from ⟨t₀,Ioo_subset_Icc_self ht₀⟩) hA.norm
+  let K := ‖A p‖₊
+  apply ODE_solution_unique_of_mem_Ioo
+    (v := fun t x => A t x) (s := fun _ => univ) (K := K) _ ht₀ _ _ h₀
+  · intro t ht
+    exact ((ContinuousLinearMap.opNorm_le_iff_lipschitzWith).mp
+      (hmax (Ioo_subset_Icc_self ht))).lipschitzOnWith
+  · exact fun t ht => ⟨hy t ht,trivial⟩
+  · exact fun t ht => ⟨hz t ht,trivial⟩
+
+-- The actual matrix differential equation is a linear system on Mat3.
+def rightMatrixOperator (A : Mat3) : Mat3 →L[ℝ] Mat3 :=
+  LinearMap.toContinuousLinearMap
+    { toFun := fun Y => matProd Y A
+      map_add' := by intro Y Z; funext i j; simp [matProd,Fin.sum_univ_succ]; ring
+      map_smul' := by intro c Y; funext i j; simp [matProd,Fin.sum_univ_succ]; ring }
+
+theorem rightMatrixOperator_continuous : Continuous rightMatrixOperator := by
+  let L : Mat3 →ₗ[ℝ] (Mat3 →L[ℝ] Mat3) :=
+    { toFun := rightMatrixOperator
+      map_add' := by intro A B; ext Y i j; exact congrFun (congrFun (matProd_add_right Y A B) i) j
+      map_smul' := by intro c A; ext Y i j; simp [rightMatrixOperator,matProd,Fin.sum_univ_succ]; ring }
+  exact L.continuous_of_finiteDimensional
+
+theorem p5_2_matrix_compact_exists (A : ℝ → Mat3) (a b t₀ : ℝ)
+    (ht₀ : t₀ ∈ Icc a b) (Y₀ : Mat3) (hA : ContinuousOn A (Icc a b)) :
+    ∃ Y : ℝ → Mat3, Y t₀=Y₀ ∧
+      ∀ t ∈ Icc a b, HasDerivWithinAt Y (matProd (Y t) (A t)) (Icc a b) t := by
+  exact p5_2_compact_linear_exists (rightMatrixOperator ∘ A) a b t₀ ht₀ Y₀
+    (rightMatrixOperator_continuous.comp_continuousOn hA)
+
+end LinearODE
+
+-- CUR-P-15.3: local existence in addition to previously proved uniqueness.
+theorem local_smooth_system_exists {n : ℕ} (f : V n → V n) (y₀ : V n)
+    (hf : ContDiffAt ℝ 1 f y₀) :
+    ∃ y : ℝ → V n, y 0=y₀ ∧ ∃ ε>0,
+      ∀ t ∈ Ioo (-ε) ε, HasDerivAt y (f (y t)) t := by
+  obtain ⟨y,hy,ε,hε,h⟩ :=
+    exists_forall_mem_closedBall_exists_eq_forall_mem_Ioo_hasDerivAt₀ hf (0:ℝ)
+  exact ⟨y,hy,ε,hε,by simpa using h⟩
 
 end
 end Tokuron.CUR
@@ -3521,4 +3726,14 @@ namespace Tokuron.CUR
 #print axioms chartChristoffel
 #print axioms chartChristoffel_eq_of_metric_germ
 #print axioms c15_6_equal_metric_residual
+#print axioms LinearSolutionOn
+#print axioms linear_short_interval
+#print axioms linear_glue_intervals
+#print axioms linear_interval_pow_bound
+#print axioms p5_2_compact_linear_exists
+#print axioms p5_2_open_linear_unique
+#print axioms rightMatrixOperator
+#print axioms rightMatrixOperator_continuous
+#print axioms p5_2_matrix_compact_exists
+#print axioms local_smooth_system_exists
 end Tokuron.CUR
