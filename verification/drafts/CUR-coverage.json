@@ -67,10 +67,10 @@
     }
   ],
   "target_count": 105,
-  "partial_candidate_count": 103,
-  "unformalized_count": 2,
+  "partial_candidate_count": 105,
+  "unformalized_count": 0,
   "complete_verified_count": 0,
-  "execution": "Diagnostic 016: global linear ODE passes audits; Frenet reconstruction errors repaired, congruence and sign estimates pending.",
+  "execution": "Diagnostic 017: Frenet/shape elaboration errors repaired; all 105 targets have partial candidate mappings, full coverage not established. First variation candidates pending diagnostic.",
   "audit_declarations": [
     "V",
     "V2",
@@ -365,6 +365,7 @@
     "interval_compact_nhds",
     "p5_2_interval_linear_exists_unique",
     "p5_2_matrix_interval",
+    "frenetCoefficients",
     "transpose3",
     "frameColumn",
     "identity3",
@@ -393,7 +394,19 @@
     "positive_quadratic_remainder_sign",
     "negative_quadratic_remainder_sign",
     "directional_height_sign",
-    "frenetCoefficients"
+    "compact_setIntegral_hasDerivAt",
+    "fundamental_variation_lemma",
+    "gradientComponents",
+    "graphAreaDensity",
+    "graphAreaVariation",
+    "gradientComponents_smooth",
+    "gradientComponents_variation",
+    "graphAreaDensity_parameter_derivative",
+    "graphArea_firstVariation_gradient",
+    "interval_dot_integrationByParts",
+    "velocityLengthVariation",
+    "length_firstVariation_velocity",
+    "asMatrix3"
   ],
   "targets": [
     {
@@ -1883,8 +1896,14 @@
       "id": "CUR-T-12.12",
       "title": "グラフの面積の第一変分",
       "lecture": 12,
-      "status": "not_formalized",
-      "declarations": [],
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "compact_setIntegral_hasDerivAt",
+        "fundamental_variation_lemma",
+        "gradientComponents",
+        "graphAreaVariation",
+        "graphArea_firstVariation_gradient"
+      ],
       "statement_tex": "コンパクト矩形 $D$ 上で滑らかなグラフ $h$ を考え，$D$ の内部に台を持つ滑らかな関数 $\\phi$ による変形 $h+\\varepsilon\\phi$ を取る．面積を $A(\\varepsilon)$ とすると\n\\[\n A'(0)=-2\\int_D M\\phi\\,du\\,dv.\n\\]\n従って任意のこのような変形について面積が停留することと，$D$ の内部で $M=0$ であることは同値である．",
       "source": {
         "path": "lectures/CUR/12.tex",
@@ -2117,8 +2136,12 @@
       "id": "CUR-T-15.4",
       "title": "長さの停留条件",
       "lecture": 15,
-      "status": "not_formalized",
-      "declarations": [],
+      "status": "partial_candidate_unexecuted",
+      "declarations": [
+        "fundamental_variation_lemma",
+        "interval_dot_integrationByParts",
+        "length_firstVariation_velocity"
+      ],
       "statement_tex": "単位速度曲線の固定端点を保つ任意の滑らかな曲面内変分について長さの第一変分が零であることと，測地線であることは同値である．",
       "source": {
         "path": "lectures/CUR/15.tex",
@@ -2237,7 +2260,8 @@
     "Linear system existence on compact intervals derived from a uniform-in-initial-value Picard bound, bisection, and gluing actual one-sided derivatives; uniqueness on compact subinterval interior. Unbounded/open interval exhaustion and full smooth Frenet reconstruction remain. New code not compiled yet.",
     "Whole-interval linear operator and Mat3 equation candidates use coherent compact solutions and relative-neighborhood gluing, including endpoint derivatives. Need verify compilation and equivalence of source smoothness/interval conventions. Smooth Frenet reconstruction is next.",
     "Frenet frame and curve existence candidates on open intervals construct the actual linear ODE solution, prove row/column orthogonality and orientation, integrate tangent, and identify curvature/torsion via geometric definitions. Need compilation, endpoint extension and uniqueness modulo orientation-preserving rigid motion.",
-    "Congruence candidate derives actual Frenet frames from smooth unit curves and uses global linear-system uniqueness, not a presumed congruence. Quadratic Taylor sign estimates added; full chart Hessian/eigenvalue and saddle-point neighborhood conclusions still require work."
+    "Congruence candidate derives actual Frenet frames from smooth unit curves and uses global linear-system uniqueness, not a presumed congruence. Quadratic Taylor sign estimates added; full chart Hessian/eigenvalue and saddle-point neighborhood conclusions still require work.",
+    "All 105 targets now have some corresponding declaration(s), not full faithful proofs. First variation candidates include compact differentiation under integral, bump-function fundamental lemma, graph area derivative before divergence integration by parts, and length first variation for an actual velocity family with unit initial speed and specified variation derivative. Full graph mean curvature identity, chart/variation construction, mixed derivative identification, and stationarity equivalences remain unproved. Do not submit or mark verified."
   ],
   "diagnostic_runs": [
     {
@@ -2477,6 +2501,18 @@
       "error_count": 13,
       "audit_count": 309,
       "remarks": "Global interval linear ODE now has clean axiom audits. New Frenet errors concern Matrix versus finite function normed space, explicit determinant/transpose, cast and component arithmetic. Fixed in current candidate; congruence and shape sign work also pending."
+    },
+    {
+      "source_commit": "e4622ff997de94fd2bde389e88f011372b8fcc21",
+      "diagnostic_commit": "e9d8ca55c6c239e0f8a703be1a086efbf97dd32c",
+      "run_id": 47946145423,
+      "job_id": 147071997777,
+      "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "lean": "4.36.0",
+      "outcome": "compile_failed",
+      "error_count": 14,
+      "audit_count": 322,
+      "remarks": "Remaining Frenet matrix elaboration, arithmetic, cross smoothness and quadratic notation repaired. First variation candidates newly added and not yet audited."
     }
   ]
 }

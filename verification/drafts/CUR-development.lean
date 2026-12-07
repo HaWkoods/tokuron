@@ -3622,6 +3622,8 @@ not additional assumptions on the chosen solution. -/
 
 def frenetCoefficients (k τ : ℝ) : Mat3 := fun i j => frenetMatrix k τ i j
 
+def asMatrix3 (F : Mat3) : Matrix (Fin 3) (Fin 3) ℝ := Matrix.of F
+
 def transpose3 (F : Mat3) : Mat3 := fun i j => F j i
 
 def frameColumn (F : Mat3) (j : Fin 3) : V3 := fun i => F i j
@@ -3695,9 +3697,9 @@ theorem frenet_rowGram_constant (F : ℝ → Mat3) (κ τ : ℝ → ℝ)
 theorem rowGram_to_columnGram (F : Mat3)
     (hF : matProd F (transpose3 F)=identity3) :
     matProd (transpose3 F) F=identity3 := by
-  change (F : Matrix (Fin 3) (Fin 3) ℝ) * Matrix.transpose (F : Matrix (Fin 3) (Fin 3) ℝ)=1 at hF
-  change Matrix.transpose (F : Matrix (Fin 3) (Fin 3) ℝ) * (F : Matrix (Fin 3) (Fin 3) ℝ)=1
-  exact Matrix.mul_eq_one_comm.mp hF
+  change asMatrix3 F * (asMatrix3 F).transpose=1 at hF
+  change (asMatrix3 F).transpose * asMatrix3 F=1
+  exact mul_eq_one_comm.mp hF
 
 theorem frameColumn_orthonormal (F : Mat3)
     (hF : matProd (transpose3 F) F=identity3) (i j : Fin 3) :
@@ -3735,14 +3737,17 @@ theorem connected_sign_constant {E : Type*} [TopologicalSpace E]
 theorem frenet_det_one (F : ℝ → Mat3) (I : Set ℝ) (hI : IsPreconnected I)
     (hf : ContinuousOn F I) (s : ℝ) (hs : s∈I) (h₀ : F s=identity3)
     (hrow : ∀ t∈I, matProd (F t) (transpose3 (F t))=identity3) :
-    ∀ t∈I, Matrix.det (F t : Matrix (Fin 3) (Fin 3) ℝ)=1 := by
-  let f := fun t => Matrix.det (F t : Matrix (Fin 3) (Fin 3) ℝ)
-  have hfc : ContinuousOn f I := by unfold f; simp_rw [Matrix.det_fin_three]; fun_prop
-  have hs' : f s=1 := by simp [f,h₀,identity3]
+    ∀ t∈I, Matrix.det (asMatrix3 (F t))=1 := by
+  let f := fun t => Matrix.det (asMatrix3 (F t))
+  have hfc : ContinuousOn f I := by unfold f; simp_rw [Matrix.det_fin_three,asMatrix3,Matrix.of_apply]; fun_prop
+  have hs' : f s=1 := by
+    change (asMatrix3 (F s)).det=1
+    rw [h₀]
+    exact Matrix.det_one
   apply connected_sign_constant I hI f hfc _ s hs hs'
   intro t ht
   have h := hrow t ht
-  change (F t : Matrix (Fin 3) (Fin 3) ℝ) * Matrix.transpose (F t : Matrix (Fin 3) (Fin 3) ℝ)=1 at h
+  change asMatrix3 (F t) * (asMatrix3 (F t)).transpose=1 at h
   have hh := congrArg Matrix.det h
   rw [Matrix.det_mul,Matrix.det_transpose,Matrix.det_one] at hh
   change f t*f t=1 at hh
@@ -3753,7 +3758,7 @@ theorem frenet_det_one (F : ℝ → Mat3) (I : Set ℝ) (hI : IsPreconnected I)
 
 theorem oriented_columns_cross (F : Mat3)
     (hF : matProd (transpose3 F) F=identity3)
-    (hdet : Matrix.det (F : Matrix (Fin 3) (Fin 3) ℝ)=1) :
+    (hdet : Matrix.det (asMatrix3 F)=1) :
     cross (frameColumn F 0) (frameColumn F 1)=frameColumn F 2 := by
   let T := frameColumn F 0
   let N := frameColumn F 1
@@ -3763,7 +3768,7 @@ theorem oriented_columns_cross (F : Mat3)
   have hB : sqnorm B=1 := by simpa [B,sqnorm,identity3] using frameColumn_orthonormal F hF 2 2
   have hTN : dot T N=0 := by simpa [T,N,identity3,Matrix.one_apply] using frameColumn_orthonormal F hF 0 1
   have hc : sqnorm (cross T N)=1 := by rw [lagrange_identity,hT,hN,hTN]; norm_num
-  have he : columns3 T N B=(F : Matrix (Fin 3) (Fin 3) ℝ) := by
+  have he : columns3 T N B=asMatrix3 F := by
     ext i j
     fin_cases j <;> rfl
   have hd : dot (cross T N) B=1 := by
@@ -3933,7 +3938,7 @@ theorem curveFrame_actual_ode (α : ℝ → V3) (I : Set ℝ)
     (hunit : ∀ t∈I, sqnorm (deriv α t)=1)
     (hpos : ∀ t∈I, 0<curveKappa α t) :
     (∀ t∈I, matProd (transpose3 (curveFrame α t)) (curveFrame α t)=identity3) ∧
-    (∀ t∈I, Matrix.det (curveFrame α t : Matrix (Fin 3) (Fin 3) ℝ)=1) ∧
+    (∀ t∈I, Matrix.det (asMatrix3 (curveFrame α t))=1) ∧
     (∀ t∈I, HasDerivAt (curveFrame α)
       (matProd (curveFrame α t) (frenetCoefficients (curveKappa α t) (curveTau α t))) t) := by
   let T := deriv α
@@ -3947,7 +3952,8 @@ theorem curveFrame_actual_ode (α : ℝ → V3) (I : Set ℝ)
     apply h.congr_deriv
     change deriv (deriv α) t = curveKappa α t • curveNormal α t
     unfold curveNormal principalNormal curveKappa
-    rw [smul_smul,mul_inv_cancel₀ (hpos t ht).ne',one_smul]
+    have hk : enorm (deriv (deriv α) t) ≠ 0 := (hpos t ht).ne'
+    rw [smul_smul,mul_inv_cancel₀ hk,one_smul]
   have hNunit : ∀ t∈I, sqnorm (N t)=1 := by
     intro t ht
     have ha : deriv (deriv α) t≠0 := by
@@ -3964,7 +3970,7 @@ theorem curveFrame_actual_ode (α : ℝ → V3) (I : Set ℝ)
       ((hasDerivAt_const t (1:ℝ)).congr_of_eventuallyEq he)
     rw [dot_smul_left,dot_comm (N t) (T t)] at hd
     have hh : 2*curveKappa α t*dot (T t) (N t)=0 := by linarith
-    exact (mul_eq_zero.mp hh).resolve_left (by positivity)
+    exact (mul_eq_zero.mp hh).resolve_left (mul_ne_zero (by norm_num) (hpos t ht).ne')
   have hBunit : ∀ t∈I, sqnorm (B t)=1 := by
     intro t ht
     change sqnorm (cross (T t) (N t))=1
@@ -4003,7 +4009,7 @@ theorem curveFrame_actual_ode (α : ℝ → V3) (I : Set ℝ)
       exact hbn
     · change dot (B t) (B t) = 1
       exact hbu
-  have hdet : ∀ t∈I, Matrix.det (curveFrame α t : Matrix (Fin 3) (Fin 3) ℝ)=1 := by
+  have hdet : ∀ t∈I, Matrix.det (asMatrix3 (curveFrame α t))=1 := by
     intro t ht
     change (columns3 (T t) (N t) (B t)).det=1
     rw [← triple_eq_det_columns]
@@ -4064,17 +4070,20 @@ theorem p5_7_congruence_open (α β : ℝ → V3) (I : Set ℝ)
       ∀ t∈I, β t=Q.mulVec (α t)+b := by
   obtain ⟨hαcol,hαdet,hαF⟩ := curveFrame_actual_ode α I hI hα hαunit hαpos
   obtain ⟨hβcol,hβdet,hβF⟩ := curveFrame_actual_ode β I hI hβ hβunit hβpos
-  let P : Matrix (Fin 3) (Fin 3) ℝ := curveFrame α s
-  let R : Matrix (Fin 3) (Fin 3) ℝ := curveFrame β s
+  let P := asMatrix3 (curveFrame α s)
+  let R := asMatrix3 (curveFrame β s)
   have hP : P.transpose*P=1 := hαcol s hs
   have hR : R.transpose*R=1 := hβcol s hs
-  have hP' : P*P.transpose=1 := Matrix.mul_eq_one_comm.mp hP
+  have hP' : P*P.transpose=1 := mul_eq_one_comm.mp hP
   let Q := R*P.transpose
   have hQ : Q.transpose*Q=1 := by
     dsimp [Q]
     rw [Matrix.transpose_mul,Matrix.transpose_transpose,
       Matrix.mul_assoc,← Matrix.mul_assoc R.transpose, hR,Matrix.one_mul,hP']
-  have hQdet : Q.det=1 := by simp [Q,Matrix.det_mul,Matrix.det_transpose,P,R,hαdet s hs,hβdet s hs]
+  have hQdet : Q.det=1 := by
+    change (R*P.transpose).det=1
+    rw [Matrix.det_mul,Matrix.det_transpose,show R.det=1 from hβdet s hs,
+      show P.det=1 from hαdet s hs,mul_one]
   have hinit : matProd Q (curveFrame α s)=curveFrame β s := by
     change Q*P=R
     dsimp [Q]
@@ -4083,7 +4092,10 @@ theorem p5_7_congruence_open (α β : ℝ → V3) (I : Set ℝ)
   have hκsm := (positive_curvature_normal_smooth α I hI hα hαpos).2
   have hTsm := hα.deriv_of_isOpen hI (m:=∞) (by simp)
   have hNsm := (positive_curvature_normal_smooth α I hI hα hαpos).1
-  have hBsm : ContDiffOn ℝ ∞ (curveBinormal α) I := by unfold curveBinormal cross; fun_prop
+  have hBsm : ContDiffOn ℝ ∞ (curveBinormal α) I := by
+    apply contDiffOn_pi.mpr
+    intro i
+    fin_cases i <;> simp [curveBinormal,cross] <;> fun_prop
   have hτsm : ContDiffOn ℝ ∞ (curveTau α) I := by
     have hd := hBsm.deriv_of_isOpen hI (m:=∞) (by simp)
     unfold curveTau torsionFromFrame dot
@@ -4093,8 +4105,7 @@ theorem p5_7_congruence_open (α β : ℝ → V3) (I : Set ℝ)
       (matProd (matProd Q (curveFrame α t)) (A t)) I t := by
     intro t ht
     have h := hasDerivAt_leftMatrix Q _ _ t (hαF t ht)
-    rw [← matProd_assoc] at h
-    exact h.hasDerivWithinAt
+    exact (h.congr_deriv (matProd_assoc (show Mat3 from Q) (curveFrame α t) (A t)).symm).hasDerivWithinAt
   have hR' : ∀ t∈I, HasDerivWithinAt (curveFrame β)
       (matProd (curveFrame β t) (A t)) I t := by
     intro t ht
@@ -4132,13 +4143,13 @@ estimate is stated separately from the chart Hessian identification. -/
 open Asymptotics in
 theorem positive_quadratic_remainder_sign {E : Type*} [NormedAddCommGroup E]
     (h Q : E → ℝ) (m : ℝ) (hm : 0<m)
-    (hQ : ∀ x, m*‖x‖^2≤Q x)
+    (hQ : ∀ x, m * ‖x‖^2 ≤ Q x)
     (hTaylor : (fun x => h x-Q x/2) =o[𝓝 (0:E)] (fun x => ‖x‖^2)) :
-    ∀ᶠ x in 𝓝 (0:E), x≠0 → 0<h x := by
+    ∀ᶠ x in 𝓝 (0:E), x ≠ 0 → 0 < h x := by
   filter_upwards [hTaylor.bound (show 0<m/4 by linarith)] with x hx
   intro hne
   have hn : 0<‖x‖ := norm_pos_iff.mpr hne
-  change ‖h x-Q x/2‖≤m/4*‖‖x‖^2‖ at hx
+  change ‖h x-Q x/2‖ ≤ m/4 * ‖‖x‖^2‖ at hx
   rw [Real.norm_eq_abs,Real.norm_eq_abs,abs_of_nonneg (sq_nonneg _)] at hx
   have hlo := (abs_le.mp hx).1
   have hmp : 0<m*‖x‖^2 := mul_pos hm (sq_pos_of_pos hn)
@@ -4147,13 +4158,13 @@ theorem positive_quadratic_remainder_sign {E : Type*} [NormedAddCommGroup E]
 open Asymptotics in
 theorem negative_quadratic_remainder_sign {E : Type*} [NormedAddCommGroup E]
     (h Q : E → ℝ) (m : ℝ) (hm : 0<m)
-    (hQ : ∀ x, Q x≤ -m*‖x‖^2)
+    (hQ : ∀ x, Q x ≤ -m * ‖x‖^2)
     (hTaylor : (fun x => h x-Q x/2) =o[𝓝 (0:E)] (fun x => ‖x‖^2)) :
-    ∀ᶠ x in 𝓝 (0:E), x≠0 → h x<0 := by
+    ∀ᶠ x in 𝓝 (0:E), x ≠ 0 → h x < 0 := by
   filter_upwards [hTaylor.bound (show 0<m/4 by linarith)] with x hx
   intro hne
   have hn : 0<‖x‖ := norm_pos_iff.mpr hne
-  change ‖h x-Q x/2‖≤m/4*‖‖x‖^2‖ at hx
+  change ‖h x-Q x/2‖ ≤ m/4 * ‖‖x‖^2‖ at hx
   rw [Real.norm_eq_abs,Real.norm_eq_abs,abs_of_nonneg (sq_nonneg _)] at hx
   have hhi := (abs_le.mp hx).2
   have hmp : 0<m*‖x‖^2 := mul_pos hm (sq_pos_of_pos hn)
@@ -4177,6 +4188,310 @@ theorem directional_height_sign (f : ℝ → ℝ) (hf : ContDiff ℝ 2 f)
       simp [Real.norm_eq_abs,sq_abs]
   exact positive_quadratic_remainder_sign f (fun t => t^2*c) c h₂
     (fun t => by simp [Real.norm_eq_abs,sq_abs]; ring_nf; rfl) hT
+
+
+/-! First variations: differentiation under a compact-domain integral,
+graph area and the length functional of a smooth two-parameter family. -/
+
+section Variations
+open MeasureTheory
+
+-- A compact-domain differentiation lemma with actual pointwise
+-- derivatives. The bound follows from compactness, not an assumed
+-- interchange of derivative and integral.
+theorem compact_setIntegral_hasDerivAt {E : Type*} [TopologicalSpace E]
+    [T2Space E] [MeasurableSpace E] [BorelSpace E]
+    [MeasureSpace E] [IsLocallyFiniteMeasure (volume : Measure E)]
+    (D : Set E) (hD : IsCompact D) (r : ℝ) (hr : 0<r)
+    (F G : ℝ → E → ℝ)
+    (hF : ContinuousOn (Function.uncurry F) (Icc (-r) r ×ˢ D))
+    (hG : ContinuousOn (Function.uncurry G) (Icc (-r) r ×ˢ D))
+    (hder : ∀ e ∈ Ioo (-r) r, ∀ q ∈ D, HasDerivAt (fun x => F x q) (G e q) e) :
+    HasDerivAt (fun e => ∫ q in D, F e q) (∫ q in D, G 0 q) 0 := by
+  have h0 : (0:ℝ) ∈ Ioo (-r) r := ⟨by linarith,hr⟩
+  let K := Icc (-r) r ×ˢ D
+  have hK : IsCompact K := isCompact_Icc.prod hD
+  have hGc : ContinuousOn (fun x : ℝ × E => ‖G x.1 x.2‖) K := hG.norm
+  obtain ⟨C,hC⟩ := hK.bddAbove_image hGc
+  have hbound : ∀ e ∈ Ioo (-r) r, ∀ q ∈ D, ‖G e q‖≤C := by
+    intro e he q hq
+    exact hC ⟨(e,q),⟨Ioo_subset_Icc_self he,hq⟩,rfl⟩
+  have hFslice (e : ℝ) (he : e ∈ Icc (-r) r) : ContinuousOn (F e) D :=
+    hF.uncurry_left e he
+  have hGslice : ContinuousOn (G 0) D := hG.uncurry_left 0 (Ioo_subset_Icc_self h0)
+  have hDm : MeasurableSet D := hD.measurableSet
+  have hfin : volume D ≠ ⊤ := hD.measure_lt_top.ne
+  have hM : ∀ᶠ e in 𝓝 (0:ℝ), AEStronglyMeasurable (F e) (volume.restrict D) := by
+    filter_upwards [isOpen_Ioo.mem_nhds h0] with e he
+    exact (hFslice e (Ioo_subset_Icc_self he)).aestronglyMeasurable hDm
+  have hFi : Integrable (F 0) (volume.restrict D) :=
+    (hFslice 0 (Ioo_subset_Icc_self h0)).integrableOn_compact hD
+  have hGi : AEStronglyMeasurable (G 0) (volume.restrict D) :=
+    hGslice.aestronglyMeasurable hDm
+  have hB : ∀ᵐ q ∂(volume.restrict D), ∀ e ∈ Ioo (-r) r, ‖G e q‖ ≤ (fun _ : E => C) q := by
+    filter_upwards [ae_restrict_mem hDm] with q hq
+    exact fun e he => hbound e he q hq
+  have hBi : Integrable (fun _ : E => C) (volume.restrict D) := integrableOn_const hfin
+  have hdiff : ∀ᵐ q ∂(volume.restrict D), ∀ e ∈ Ioo (-r) r,
+      HasDerivAt (fun x => F x q) (G e q) e := by
+    filter_upwards [ae_restrict_mem hDm] with q hq
+    exact fun e he => hder e he q hq
+  exact (hasDerivAt_integral_of_dominated_loc_of_deriv_le
+    (isOpen_Ioo.mem_nhds h0) hM hFi hGi hB hBi hdiff).2
+
+-- The normalized compactly supported bump detects any nonzero
+-- continuous function at an interior point.
+theorem fundamental_variation_lemma {E : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [MeasurableSpace E] [BorelSpace E] [MeasureSpace E]
+    [IsLocallyFiniteMeasure (volume : Measure E)]
+    [Measure.IsOpenPosMeasure (volume : Measure E)] [HasContDiffBump E]
+    (D : Set E) (hD : IsCompact D) (f : E → ℝ) (hf : ContinuousOn f D)
+    (hzero : ∀ φ : E → ℝ, ContDiff ℝ ∞ φ → tsupport φ ⊆ interior D →
+      (∫ x in D, f x*φ x)=0) :
+    ∀ x∈interior D, f x=0 := by
+  intro x hx
+  have hxD := interior_subset hx
+  by_contra hne
+  let g := if 0<f x then f else fun y => -f y
+  have hg : ContinuousOn g D := by
+    dsimp [g]
+    split
+    · exact hf
+    · exact hf.neg
+  have hgx : 0<g x := by
+    dsimp [g]
+    split
+    · assumption
+    · linarith [lt_or_gt_of_ne hne]
+  have hgp : {y | 0<g y} ∈ 𝓝 x := by
+    have hgc := hg.continuousAt (mem_of_superset (isOpen_interior.mem_nhds hx) interior_subset)
+    exact hgc (Ioi_mem_nhds hgx)
+  obtain ⟨r,hr,hball⟩ := Metric.mem_nhds_iff.mp
+    (inter_mem (isOpen_interior.mem_nhds hx) hgp)
+  let φ : ContDiffBump x :=
+    ⟨r/4,r/2,by linarith,by linarith⟩
+  have hs : tsupport (φ : E → ℝ) ⊆ interior D := by
+    rw [φ.tsupport_eq]
+    intro y hy
+    have hh : y∈Metric.ball x r := by
+      change dist y x≤r/2 at hy
+      exact Metric.mem_ball.mpr (by linarith)
+    exact (hball hh).1
+  have hsign : ∀ y∈D, 0≤g y*φ y := by
+    intro y hy
+    by_cases hφ : φ y=0
+    · simp [hφ]
+    · have hsupp : y∈Function.support (φ:E→ℝ) := hφ
+      rw [φ.support_eq] at hsupp
+      have hsmall : y∈Metric.ball x r := by
+        have hy' := Metric.mem_ball.mp hsupp
+        change dist y x<r/2 at hy'
+        exact Metric.mem_ball.mpr (by linarith)
+      exact mul_nonneg (hball hsmall).2.le (φ.nonneg' y)
+  have hInt : Integrable (fun y => g y*φ y) (volume.restrict D) :=
+    (hg.mul φ.continuous.continuousOn).integrableOn_compact hD
+  have hnonneg : 0 ≤ᵐ[volume.restrict D] fun y => g y*φ y := by
+    filter_upwards [ae_restrict_mem hD.measurableSet] with y hy
+    exact hsign y hy
+  have hbsub : Metric.ball x (r/2)⊆Function.support (fun y => g y*φ y) := by
+    intro y hy
+    have hy' := Metric.mem_ball.mp hy
+    have hsmall : y∈Metric.ball x r := Metric.mem_ball.mpr (by linarith)
+    have hφ : 0<φ y := φ.pos_of_mem_ball hy
+    exact (mul_pos (hball hsmall).2 hφ).ne'
+  have hbD : Metric.ball x (r/2)⊆D := by
+    intro y hy
+    have hsmall : y∈Metric.ball x r :=
+      Metric.mem_ball.mpr (by have hh:=Metric.mem_ball.mp hy; linarith)
+    exact interior_subset (hball hsmall).1
+  have hμ : 0 < (volume.restrict D) (Metric.ball x (r/2)) := by
+    rw [Measure.restrict_apply Metric.isOpen_ball.measurableSet,inter_eq_left.mpr hbD]
+    exact Metric.measure_ball_pos volume x (by linarith)
+  have hpos : 0 < ∫ y in D, g y*φ y :=
+    (integral_pos_iff_support_of_nonneg_ae hnonneg hInt).mpr
+      (hμ.trans_le (measure_mono hbsub))
+  have hz := hzero (φ:E→ℝ) φ.contDiff hs
+  dsimp [g] at hpos
+  split at hpos
+  · linarith
+  · simp_rw [neg_mul,integral_neg,hz,neg_zero] at hpos
+    exact (lt_irrefl 0) hpos
+
+def gradientComponents (h : V2 → ℝ) (q : V2) : V2 :=
+  fun i => coordinateDerivative h i q
+
+def graphAreaDensity (h : V2 → ℝ) (q : V2) : ℝ :=
+  Real.sqrt (1+sqnorm (gradientComponents h q))
+
+def graphAreaVariation (h φ : V2 → ℝ) (D : Set V2) (ε : ℝ) : ℝ :=
+  ∫ q in D, graphAreaDensity (fun x => h x+ε*φ x) q
+
+theorem gradientComponents_smooth (h : V2 → ℝ) (hh : ContDiff ℝ ∞ h) :
+    ContDiff ℝ ∞ (gradientComponents h) := by
+  have hd := hh.fderiv_right (m:=∞) (by simp)
+  apply contDiff_pi.mpr
+  intro i
+  exact hd.clm_apply contDiff_const
+
+theorem gradientComponents_variation (h φ : V2 → ℝ) (ε : ℝ)
+    (hh : Differentiable ℝ h) (hφ : Differentiable ℝ φ) (q : V2) :
+    gradientComponents (fun x => h x+ε*φ x) q =
+      gradientComponents h q+ε • gradientComponents φ q := by
+  funext i
+  have hd := ((hh q).hasFDerivAt.add ((hφ q).hasFDerivAt.const_mul ε)).fderiv
+  unfold gradientComponents coordinateDerivative
+  rw [hd]
+  rfl
+
+theorem graphAreaDensity_parameter_derivative (u v : V2) (ε : ℝ) :
+    HasDerivAt (fun e => Real.sqrt (1+sqnorm (u+e • v)))
+      (dot (u+ε • v) v / Real.sqrt (1+sqnorm (u+ε • v))) ε := by
+  have hd : HasDerivAt (fun e : ℝ => u+e • v) v ε := by
+    simpa using ((hasDerivAt_id ε).smul_const v).const_add u
+  have hnonzero : 1+sqnorm (u+ε • v)≠0 := by linarith [sqnorm_nonneg (u+ε • v)]
+  have hs := ((hasDerivAt_sqnorm hd).const_add 1).sqrt hnonzero
+  apply hs.congr_deriv
+  have hp : Real.sqrt (1+sqnorm (u+ε • v))≠0 :=
+    (Real.sqrt_pos.2 (by linarith [sqnorm_nonneg (u+ε • v)])).ne'
+  rw [dot_comm v (u+ε • v)]
+  field_simp [hp]
+  <;> ring
+
+-- CUR-T-12.12: actual derivative of the graph area as an integral,
+-- before integration by parts.
+theorem graphArea_firstVariation_gradient (h φ : V2 → ℝ) (D : Set V2)
+    (hD : IsCompact D) (hh : ContDiff ℝ ∞ h) (hφ : ContDiff ℝ ∞ φ) :
+    HasDerivAt (graphAreaVariation h φ D)
+      (∫ q in D, dot (gradientComponents h q) (gradientComponents φ q)/graphAreaDensity h q) 0 := by
+  let u := gradientComponents h
+  let v := gradientComponents φ
+  let F := fun (e:ℝ) q => Real.sqrt (1+sqnorm (u q+e • v q))
+  let G := fun (e:ℝ) q => dot (u q+e • v q) (v q)/F e q
+  have hu := (gradientComponents_smooth h hh).continuous
+  have hv := (gradientComponents_smooth φ hφ).continuous
+  have hFc : Continuous (Function.uncurry F) := by
+    unfold Function.uncurry F sqnorm dot
+    fun_prop
+  have hGc : Continuous (Function.uncurry G) := by
+    unfold Function.uncurry G
+    apply Continuous.div
+    · unfold dot
+      fun_prop
+    · exact hFc
+    · intro q
+      change Real.sqrt (1+sqnorm (u q.2+q.1 • v q.2))≠0
+      exact (Real.sqrt_pos.2 (by linarith [sqnorm_nonneg (u q.2+q.1 • v q.2)])).ne'
+  have hD' := compact_setIntegral_hasDerivAt D hD 1 (by norm_num) F G
+    hFc.continuousOn hGc.continuousOn
+    (fun e he q hq => graphAreaDensity_parameter_derivative (u q) (v q) e)
+  have he : graphAreaVariation h φ D = fun e => ∫ q in D, F e q := by
+    funext e
+    unfold graphAreaVariation
+    congr 1
+    funext q
+    unfold graphAreaDensity F
+    rw [gradientComponents_variation h φ e (hh.differentiable (by simp))
+      (hφ.differentiable (by simp))]
+    rfl
+  rw [he]
+  simpa [G,F,u,v,graphAreaDensity] using hD'
+
+-- Actual integration by parts for the Euclidean inner product, using
+-- the interval fundamental theorem and explicit endpoint conditions.
+theorem interval_dot_integrationByParts {n : ℕ} (T V : ℝ → V n) (a b : ℝ)
+    (hT : ContDiff ℝ 1 T) (hV : ContDiff ℝ 1 V)
+    (ha : V a=0) (hb : V b=0) :
+    (∫ t in a..b, dot (T t) (deriv V t)) =
+      -∫ t in a..b, dot (deriv T t) (V t) := by
+  have h₁ : Continuous (fun t => dot (deriv T t) (V t)) :=
+    dot_continuous.comp ((hT.continuous_deriv_one).prodMk hV.continuous)
+  have h₂ : Continuous (fun t => dot (T t) (deriv V t)) :=
+    dot_continuous.comp (hT.continuous.prodMk hV.continuous_deriv_one)
+  have h := intervalIntegral.integral_eq_sub_of_hasDerivAt
+    (f := fun t => dot (T t) (V t))
+    (f' := fun t => dot (deriv T t) (V t)+dot (T t) (deriv V t))
+    (a := a) (b := b)
+    (fun t _ => hasDerivAt_dot ((hT.differentiable (by norm_num) t).hasDerivAt)
+      ((hV.differentiable (by norm_num) t).hasDerivAt))
+    ((h₁.add h₂).intervalIntegrable a b)
+  rw [intervalIntegral.integral_add (h₁.intervalIntegrable a b) (h₂.intervalIntegrable a b),ha,hb] at h
+  have hz (v : V n) : dot v (0:V n)=0 := by simp [dot]
+  rw [hz,hz,sub_self] at h
+  linarith
+
+def velocityLengthVariation (v : ℝ → ℝ → V3) (a b : ℝ) (e : ℝ) : ℝ :=
+  ∫ t in a..b, enorm (v e t)
+
+-- Actual first derivative of the length integral for a family of
+-- velocities; at zero its velocity is unit and its parameter
+-- derivative is the time derivative of the variation vector.
+theorem length_firstVariation_velocity (v w : ℝ → ℝ → V3)
+    (T V : ℝ → V3) (a b : ℝ) (hab : a≤b)
+    (hv : Continuous (Function.uncurry v)) (hw : Continuous (Function.uncurry w))
+    (hder : ∀ e t, HasDerivAt (fun x => v x t) (w e t) e)
+    (hT : ContDiff ℝ 1 T) (hV : ContDiff ℝ 1 V)
+    (hzero : ∀ t∈Icc a b, v 0 t=T t)
+    (hvar : ∀ t∈Icc a b, w 0 t=deriv V t)
+    (hunit : ∀ t∈Icc a b, sqnorm (T t)=1)
+    (ha : V a=0) (hb : V b=0) :
+    HasDerivAt (velocityLengthVariation v a b)
+      (-∫ t in a..b, dot (deriv T t) (V t)) 0 := by
+  let O : Set (ℝ×ℝ) := {q | v q.1 q.2≠0}
+  have hO : IsOpen O := isClosed_singleton.isOpen_compl.preimage hv
+  have hsub : ({0}:Set ℝ) ×ˢ Icc a b⊆O := by
+    rintro ⟨e,t⟩ ⟨he,ht⟩
+    have he' : e=0 := he
+    subst e
+    change v 0 t≠0
+    rw [hzero t ht]
+    intro hz
+    have hh := hunit t ht
+    simp [hz,sqnorm,dot] at hh
+  obtain ⟨U,W,hU,hW,h0,hD,hUW⟩ :=
+    generalized_tube_lemma isCompact_singleton isCompact_Icc hO hsub
+  have h0U : (0:ℝ)∈U := h0 (by simp)
+  obtain ⟨r,hr,hball⟩ := Metric.mem_nhds_iff.mp (hU.mem_nhds h0U)
+  let δ := r/2
+  have hδ : 0<δ := by dsimp [δ]; linarith
+  have hne : ∀ e∈Icc (-δ) δ, ∀ t∈Icc a b, v e t≠0 := by
+    intro e he t ht
+    have heU : e∈U := hball (Metric.mem_ball.mpr (by
+      rw [Real.dist_eq,sub_zero]
+      apply abs_lt.mpr
+      dsimp [δ] at he
+      exact ⟨by linarith [he.1],by linarith [he.2]⟩))
+    exact hUW ⟨heU,hD ht⟩
+  let F := fun e t => enorm (v e t)
+  let G := fun e t => dot (w e t) (v e t)/F e t
+  have hFc : Continuous (Function.uncurry F) := enorm_continuous.comp hv
+  have hGc : ContinuousOn (Function.uncurry G) (Icc (-δ) δ ×ˢ Icc a b) := by
+    apply ContinuousOn.div
+    · exact (dot_continuous.comp (hw.prodMk hv)).continuousOn
+    · exact hFc.continuousOn
+    · rintro ⟨e,t⟩ ⟨he,ht⟩
+      exact (enorm_pos (hne e he t ht)).ne'
+  have h := compact_setIntegral_hasDerivAt (Icc a b) isCompact_Icc δ hδ F G
+    hFc.continuousOn hGc (fun e he t ht =>
+      hasDerivAt_enorm (hder e t) (hne e (Ioo_subset_Icc_self he) t ht))
+  have hI : (∫ t in Icc a b, G 0 t) = ∫ t in Icc a b, dot (T t) (deriv V t) := by
+    apply setIntegral_congr_fun measurableSet_Icc
+    intro t ht
+    dsimp [G,F]
+    rw [hzero t ht,hvar t ht,dot_comm]
+    simp [enorm,hunit t ht]
+  rw [hI] at h
+  have he : velocityLengthVariation v a b = fun e => ∫ t in Icc a b, F e t := by
+    funext e
+    unfold velocityLengthVariation F
+    rw [intervalIntegral.integral_of_le hab,integral_Ioc_eq_integral_Icc]
+  rw [he]
+  have hparts := interval_dot_integrationByParts T V a b hT hV ha hb
+  rw [intervalIntegral.integral_of_le hab,integral_Ioc_eq_integral_Icc] at hparts
+  rw [hparts] at h
+  exact h
+
+end Variations
 
 end
 end Tokuron.CUR
@@ -4476,6 +4791,7 @@ namespace Tokuron.CUR
 #print axioms p5_2_interval_linear_exists_unique
 #print axioms p5_2_matrix_interval
 #print axioms frenetCoefficients
+#print axioms asMatrix3
 #print axioms transpose3
 #print axioms frameColumn
 #print axioms identity3
@@ -4504,4 +4820,16 @@ namespace Tokuron.CUR
 #print axioms positive_quadratic_remainder_sign
 #print axioms negative_quadratic_remainder_sign
 #print axioms directional_height_sign
+#print axioms compact_setIntegral_hasDerivAt
+#print axioms fundamental_variation_lemma
+#print axioms gradientComponents
+#print axioms graphAreaDensity
+#print axioms graphAreaVariation
+#print axioms gradientComponents_smooth
+#print axioms gradientComponents_variation
+#print axioms graphAreaDensity_parameter_derivative
+#print axioms graphArea_firstVariation_gradient
+#print axioms interval_dot_integrationByParts
+#print axioms velocityLengthVariation
+#print axioms length_firstVariation_velocity
 end Tokuron.CUR
