@@ -671,6 +671,54 @@ theorem affine_add_homogeneous {A : ℝ → E →L[ℝ] E} {b : ℝ → E}
 
 end AffineSystems
 
+
+section LocalTheory
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+
+/-- A local rectangle contained in the domain, with a uniform bound and
+state-variable Lipschitz constant. On Euclidean spaces, joint continuity
+and a locally uniform state Lipschitz condition imply these data. -/
+def RectangleData (f : ℝ → E → E) (D : Set (ℝ × E)) (s : ℝ) (x : E) : Prop :=
+  ∃ δ : ℝ, ∃ R L K : ℝ≥0, 0 < δ ∧ 0 < R ∧
+    (Icc (s-δ) (s+δ) ×ˢ closedBall x R) ⊆ D ∧
+    (∀ t ∈ Icc (s-δ) (s+δ), LipschitzOnWith K (f t) (closedBall x R)) ∧
+    (∀ y ∈ closedBall x R, ContinuousOn (fun t => f t y) (Icc (s-δ) (s+δ))) ∧
+    (∀ t ∈ Icc (s-δ) (s+δ), ∀ y ∈ closedBall x R, ‖f t y‖ ≤ L)
+
+/-- Existence in an open domain, from explicit local bounds. No globally
+Lipschitz or globally bounded vector field is required. -/
+theorem rectangle_local_exists {f : ℝ → E → E} {D : Set (ℝ × E)}
+    {s : ℝ} {x : E} (hd : RectangleData f D s x) :
+    ∃ ε > (0:ℝ), ∃ y : ℝ → E,
+      InitialSolution f (Ioo (s-ε) (s+ε)) s x y ∧
+      ∀ t ∈ Ioo (s-ε) (s+ε), (t,y t) ∈ D := by
+  obtain ⟨δ,R,L,K,hδ,hR,hD,hK,hc,hL⟩ := hd
+  let ε : ℝ := min δ ((R:ℝ)/(L+1))
+  have hε : 0 < ε := lt_min hδ (by positivity)
+  have hεδ : ε ≤ δ := min_le_left _ _
+  have hsub : Icc (s-ε) (s+ε) ⊆ Icc (s-δ) (s+δ) :=
+    fun t ht => ⟨by linarith [ht.1], by linarith [ht.2]⟩
+  let t₀ : Icc (s-ε) (s+ε) := ⟨s, by constructor <;> linarith⟩
+  have hp : IsPicardLindelof f t₀ x R 0 L K := by
+    constructor
+    · exact fun t ht => hK t (hsub ht)
+    · exact fun z hz => (hc z hz).mono hsub
+    · exact fun t ht z hz => hL t (hsub ht) z hz
+    · change (L:ℝ) * max (s+ε-s) (s-(s-ε)) ≤ (R:ℝ)-0
+      have hle : ε ≤ (R:ℝ)/((L:ℝ)+1) := min_le_right _ _
+      have hprod := (le_div_iff₀ (by positivity : 0 < (L:ℝ)+1)).mp hle
+      rw [show s+ε-s=ε by ring, show s-(s-ε)=ε by ring, max_self,sub_zero]
+      nlinarith
+  obtain ⟨y,hyc,hy₀,hym,hyI,hy⟩ := picard_rectangle hp
+    (mem_closedBall_self (show (0:ℝ) ≤ (0:ℝ≥0) by simp))
+  refine ⟨ε,hε,y,⟨by constructor <;> linarith,hy₀,?_⟩,?_⟩
+  · intro t ht
+    exact (hy t (Ioo_subset_Icc_self ht)).hasDerivAt (Icc_mem_nhds ht.1 ht.2)
+  · intro t ht
+    exact hD ⟨hsub (Ioo_subset_Icc_self ht),hym (Ioo_subset_Icc_self ht)⟩
+
+end LocalTheory
+
 end Tokuron.ODE1
 
 #print axioms Tokuron.ODE1.SolvesOn
@@ -712,3 +760,6 @@ end Tokuron.ODE1
 #print axioms Tokuron.ODE1.homogeneous_smul
 #print axioms Tokuron.ODE1.affine_difference
 #print axioms Tokuron.ODE1.affine_add_homogeneous
+
+#print axioms Tokuron.ODE1.RectangleData
+#print axioms Tokuron.ODE1.rectangle_local_exists
