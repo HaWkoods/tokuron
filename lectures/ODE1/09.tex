@@ -1,0 +1,27 @@
+\lecture{局所存在と一意性}
+\noindent\textbf{前提科目}　微分積分学 II，位相空間論．
+一般の右辺に対し，初期点の近傍で解が存在し，初期値によって決まるための十分条件を与える．
+\statement{定義}{（局所一様Lipschitz条件）} 開集合 $D\subset\mathbb R\times\mathbb R^n$ 上の $f$ について，各 $(s,x)\in D$ に対し $\delta,R>0,\ L\ge0$ が存在し，
+\[
+ Q=[s-\delta,s+\delta]\times\overline B(x,R)\subset D,\qquad
+ \|f(t,z)-f(t,w)\|\le L\|z-w\|
+\]
+が $t\in[s-\delta,s+\delta],\ z,w\in\overline B(x,R)$ で成り立つとき，状態変数について局所一様Lipschitzであるという．
+\statement{命題}{（微分可能性による十分条件）} $f$ が $D$ 上で $C^1$ 級ならば上の条件を満たす．
+\proofhead $D$ の開性からコンパクト矩形 $Q$ を選ぶ．状態変数の偏微分 $D_yf$ の作用素ノルムは $Q$ 上で連続なので上界 $L$ を持つ．閉球は凸なので，微分積分学 II「線分上の平均値評価」により，$t$ を固定すれば所望の不等式が従う．\proofend
+\statement{定理}{（Picard--Lindelöfの局所存在定理）} $f:D\to\mathbb R^n$ は連続で状態変数について局所一様Lipschitzであるとする．任意の $(s,x)\in D$ に対してある $h>0$ が存在し，初期値問題の解が $(s-h,s+h)$ 上に存在する．
+\proofhead 上の定義に従い $Q$ を選ぶ．コンパクト性より $\|f\|$ は上界 $M$ を持つ．
+\[
+ h=\min\left\{\delta,\frac{R}{M+1},\frac1{2(L+1)}\right\}
+\]
+とおけば $Mh\le R,\ Lh<1$ である．第8回の閉球値関数空間 $X$ は完備で，Picard作用素 $T$ は縮小写像である．位相空間論「Banachの不動点定理」により唯一の不動点 $y\in X$ が存在する．$Ty=y$ は積分形にほかならず，第1回より内点で方程式を満たす．\proofend
+\statement{系}{（反復縮小による存在）} 第8回の仮定の下で $Mh\le R$ ならば，$Lh<1$ を要求しなくても $T$ は $X$ 上に唯一の不動点を持つ．
+\proofhead ある $m\ge1$ に対し $T^m$ が縮小写像である．その唯一の不動点を $y$ とすると $T^m(Ty)=T(T^my)=Ty$ なので $Ty=y$．$T$ の任意の不動点は $T^m$ の不動点だから唯一である．\proofend
+\statement{定理}{（共通区間上の一意性）} 上の $f$ に対して二つの解 $y:I\to\mathbb R^n,\ z:J\to\mathbb R^n$ が共通の時刻 $s$ で同じ値を持つならば $I\cap J$ 上で一致する．
+\proofhead 一致する時刻 $t_0$ について局所一様Lipschitz条件の矩形を取る．連続性より十分小さい閉区間上で両者の値はその閉球に入り，さらに $Lh<1$ とすれば両者は同じPicard作用素の不動点なので一致する．
+従って $C=\{t\in I\cap J:y(t)=z(t)\}$ は相対開集合であり，連続性から相対閉集合でもある．$s\in C$ であり，$I\cap J$ は連結である（位相空間論「実数直線の連結部分集合」）．同「連結性の判定」より $C=I\cap J$ となる．\proofend
+\statement{例題}{（局所時間の評価）} $y'=t+y^2,\ y(0)=1$ を考える．
+\solutionhead $|t|\le1,\ |y-1|\le1$ では $|f|\le5$，$|f(t,y)-f(t,z)|\le4|y-z|$．$h=1/10$ なら $Mh\le1,\ Lh<1$ であるから $(-1/10,1/10)$ 上で解の存在と一意性が保証される．これは最大存在時間そのものではない．
+\statement{例}{（Lipschitz条件の役割）} 第2回の $f(y)=2\sqrt{|y|}$ は連続だが $|f(y)-f(0)|/|y|=2/\sqrt{|y|}$ が非有界なので，零の近傍でLipschitzではない．零初期値から異なる解が存在した．
+\statement{問}{} $y'=|y|,\ y(0)=0$ は $C^1$ 級でない右辺を持つが，一意解を持つことを示せ．
+\statement{問}{} $y'=t+y^3,\ y(0)=0$ の存在を保証する具体的な時間区間を求めよ．

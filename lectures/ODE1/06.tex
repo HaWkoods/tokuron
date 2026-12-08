@@ -1,0 +1,40 @@
+\lecture{定数係数二階線形微分方程式}
+\noindent\textbf{前提科目}　微分積分学 I・II，線形代数学 I・II．
+定数係数方程式では指数関数を代入することにより，微分方程式を代数方程式に帰着できる．一般の存在・一意性定理に先立ち，二階方程式の全解を求める．
+\statement{定義}{（特性多項式）} 定数 $a,b\in\mathbb R$ に対する方程式 $u''+au'+bu=0$ の特性多項式を $p(X)=X^2+aX+b$ とする．
+\statement{命題}{（零初期値解）} 定数行列 $A\in M_n(\mathbb R)$ に対し，区間 $I$ 上の解 $y'=Ay$ が $s\in I$ で $y(s)=0$ を満たすならば $y=0$ である．
+\proofhead $K=\|A\|$ を作用素ノルムとする．初期点 $s$ を含む長さ $h$ のコンパクト区間 $J\subset I$ で $Kh<1$ とする．積分形より
+\[
+ \|y(t)\|\le K|t-s|\max_{v\in J}\|y(v)\|.
+\]
+最大値を $M$ とすれば $M\le KhM$ なので $M=0$．任意の $t\in I$ と $s$ を結ぶ区間を有限個の長さ $h$ 以下の区間に分け，順次同じ議論を適用すると $y(t)=0$ である．二つの解の初期値が一致すれば，差にこの結果を適用して一意性を得る．\proofend
+\statement{定理}{（特性根による全解）} $\Delta=a^2-4b$ とする．$u''+au'+bu=0$ の実解は次で尽くされる．
+\[
+\begin{array}{ll}
+\Delta>0: & u=c_1e^{\lambda_1 t}+c_2e^{\lambda_2 t},\
+ \lambda_{1,2}=(-a\pm\sqrt{\Delta})/2,\\
+\Delta=0: & u=(c_1+c_2t)e^{\lambda t},\quad\lambda=-a/2,\\
+\Delta<0: & u=e^{\alpha t}(c_1\cos\beta t+c_2\sin\beta t),\\
+ &\alpha=-a/2,\quad\beta=\sqrt{-\Delta}/2.
+\end{array}
+\]
+\proofhead $\Delta>0$ では $L(e^{\lambda t})=p(\lambda)e^{\lambda t}$ により二つの解を得る．$\Delta=0$ では $L=(d/dt-\lambda)^2$ だから $e^{\lambda t}$ と $te^{\lambda t}$ は解である．$\Delta<0$ では複素根 $\alpha+i\beta$ を考え，$e^{\alpha t}(\cos\beta t+i\sin\beta t)$ を微分するとその実部・虚部が解であることが分かる．各場合の二つの解を $\phi_1,\phi_2$ とすれば
+\[
+ \det\begin{pmatrix}\phi_1(s)&\phi_2(s)\\
+ \phi_1'(s)&\phi_2'(s)\end{pmatrix}
+ =\begin{cases}
+ (\lambda_2-\lambda_1)e^{(\lambda_1+\lambda_2)s},&\Delta>0,\\
+ e^{2\lambda s},&\Delta=0,\\
+ \beta e^{2\alpha s},&\Delta<0 .
+ \end{cases}
+\]
+いずれも非零なので任意の解と同じ初期値をもつ線形結合が存在する．差を一階系に直して前命題を適用すれば一致する．\proofend
+\statement{例題}{（減衰振動）} $mu''+cu'+ku=0$ ($m,k>0,\ c\ge0$) の特性根は $(-c\pm\sqrt{c^2-4mk})/(2m)$ である．
+\solutionhead $c=0$ では $\omega=\sqrt{k/m}$ として $u=A\cos\omega t+B\sin\omega t$．$0<c<2\sqrt{mk}$ なら振動しながら振幅が $e^{-ct/(2m)}$ で減衰する．$c=2\sqrt{mk}$ では $(A+Bt)e^{-ct/(2m)}$，$c>2\sqrt{mk}$ では二つの負の実根による指数関数の和となる．いずれも $c>0$ なら解とその導関数は $t\to\infty$ で零に近づく．
+\statement{命題}{（エネルギー散逸）} 上の方程式で $E=\frac m2(u')^2+\frac k2u^2$ とおくと $E'=-c(u')^2$ であり，
+\[
+               E(t)-E(s)=-c\int_s^t(u'(v))^2\,dv .
+\]
+\proofhead 方程式に $u'$ を掛けて積の微分を用い，基本定理により積分する．$t\ge s$ では $E(t)\le E(s)$ である．\proofend
+\statement{問}{} $u''-4u'+4u=0,\ u(0)=1,\ u'(0)=0$ を解け．
+\statement{問}{} $u''+2u'+5u=0$ の全解を求め，原点での初期値行列の行列式を計算せよ．

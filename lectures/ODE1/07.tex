@@ -1,0 +1,45 @@
+\lecture{非斉次方程式と強制振動}
+\noindent\textbf{前提科目}　微分積分学 I・II，線形代数学 I．
+非斉次方程式の特解を一つ求めれば残りは斉次解である．入力が簡単な場合の代数的解法と，任意の連続入力に対する積分表示を扱う．
+\statement{命題}{（指数入力と共鳴）} $L=d^2/dt^2+a\,d/dt+b$，$p(X)=X^2+aX+b$ とする．$\lambda\in\mathbb C$ に対する $Lu=e^{\lambda t}$ の特解は
+\[
+ u_p=\begin{cases}
+ e^{\lambda t}/p(\lambda),&p(\lambda)\ne0,\\
+ te^{\lambda t}/p'(\lambda),&p(\lambda)=0,\ p'(\lambda)\ne0,\\
+ t^2e^{\lambda t}/2,&p(\lambda)=p'(\lambda)=0 .
+ \end{cases}
+\]
+ここで複素指数関数は $e^{(\alpha+i\beta)t}=e^{\alpha t}(\cos\beta t+i\sin\beta t)$ とする．
+\proofhead 積の微分を二回用いると
+\[
+ L(e^{\lambda t}v)=e^{\lambda t}(v''+p'(\lambda)v'+p(\lambda)v).
+\]
+それぞれ定数，一次式，二次式を代入して括弧を $1$ にすればよい．\proofend
+\statement{系}{（多項式入力）} $Lu=e^{\lambda t}q(t)$ で $q$ が次数 $d$ 以下の多項式とする．$\lambda$ が $p$ の根として重複度 $r$ を持つとき（根でなければ $r=0$），$e^{\lambda t}t^rv(t)$ の形の特解が存在する．ここで $v$ は次数 $d$ 以下の多項式である．
+\proofhead $p(\lambda+X)=X^r\widetilde p(X)$，$\widetilde p(0)\ne0$ と書く．$d$ 次以下の多項式空間で微分作用素は冪零なので，$\widetilde p(d/dt)$ は対角成分が $\widetilde p(0)$ の三角行列で可逆である．$r$ 階微分は $t^r$ の倍数で次数 $d+r$ 以下の多項式から $d$ 次以下の多項式への同型である．二つの写像の合成を解けばよい．\proofend
+\statement{例題}{（共鳴）} $\omega>0$ とし $u''+\omega^2u=\cos\omega t$ を解く．
+\solutionhead $p(i\omega)=0,\ p'(i\omega)=2i\omega$ なので複素特解の実部を取り，
+\[
+ u(t)=C\cos\omega t+D\sin\omega t+\frac{t}{2\omega}\sin\omega t.
+\]
+入力の周波数が固有周波数と一致すると振幅が時間に比例して増大する．入力が $\cos\nu t$ ($\nu\ne\omega,\ \nu\ge0$) なら特解は $\cos\nu t/(\omega^2-\nu^2)$ である．
+\statement{定理}{（二階方程式の積分表示）} $G''+aG'+bG=0,\ G(0)=0,\ G'(0)=1$ とする．連続関数 $f:I\to\mathbb R$，$s\in I$ に対し
+\[
+                         v(t)=\int_s^tG(t-u)f(u)\,du
+\]
+は $Lv=f,\ v(s)=v'(s)=0$ を満たす唯一の解である．
+\proofhead $G$ は第6回の定理から全実数上に存在する滑らかな関数である．積分の上端の変化と被積分関数の変化を分ける．後者の差商はコンパクト区間上で一様に $G'(t-u)f(u)$ へ収束する（平均値の定理と一様連続性）．基本定理と積分の評価より
+\[
+ v'=G(0)f(t)+\int_s^tG'(t-u)f(u)\,du
+    =\int_s^tG'(t-u)f(u)\,du .
+\]
+再び同じ議論を用いて $v''=f(t)+\int_s^tG''(t-u)f(u)\,du$．従って $Lv=f$ であり，初期条件は積分区間の長さが零であることから従う．一意性は第6回の零初期値解の命題による．\proofend
+\statement{例題}{（任意の連続外力）} $u''+\omega^2u=f(t),\ u(0)=x,\ u'(0)=v$ の解を求める．
+\solutionhead $G(t)=\sin(\omega t)/\omega$ なので
+\[
+ u(t)=x\cos\omega t+\frac v\omega\sin\omega t
+    +\frac1\omega\int_0^t\sin(\omega(t-s))f(s)\,ds .
+\]
+初期値による項と外力による項が加法的に分かれる．$f=1$ なら外力による項は $(1-\cos\omega t)/\omega^2$ となる．
+\statement{問}{} $u''-2u'+u=e^t$ の零初期値解を求めよ．
+\statement{問}{} $u''+2u'+u=f(t)$ の $G$ を求め，$f=1$ の場合の零初期値解を計算せよ．

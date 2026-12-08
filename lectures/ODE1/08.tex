@@ -1,0 +1,67 @@
+\lecture{積分方程式と関数空間}
+\noindent\textbf{前提科目}　微分積分学 II，位相空間論．
+積分形は，未知関数がある写像の不動点であることを意味する．関数列の極限を用いて解を構成するため，まず関数空間の距離と完備性を調べる．
+\statement{定義}{（上限距離）} 非空コンパクト区間 $J=[a,b]$ 上の連続写像全体を $C(J,\mathbb R^n)$ と書き，
+\[
+ \|u\|_\infty=\max_{t\in J}\|u(t)\|,\qquad
+ d_\infty(u,v)=\|u-v\|_\infty
+\]
+と定める．最大値はコンパクト性によって存在し，三角不等式は各点での不等式から従う．
+\statement{定理}{（関数空間の完備性）} $(C(J,\mathbb R^n),d_\infty)$ は完備である．
+\proofhead Cauchy列 $(u_k)$ に対し，$\|u_k(t)-u_l(t)\|\le d_\infty(u_k,u_l)$ だから各点で極限 $u(t)=\lim_lu_l(t)$ が存在する（微分積分学 II「Euclid空間の完備性と部分列定理」）．$k,l\ge N$ で $d_\infty(u_k,u_l)<\varepsilon/2$ となる $N$ を取り，$l\to\infty$ とすれば
+\[
+               \|u_k(t)-u(t)\|\le\varepsilon/2
+                      \quad(t\in J,\ k\ge N).
+\]
+従って一様収束である．$k$ を固定し，
+\[
+ \|u(t)-u(t_0)\|\le
+ \|u(t)-u_k(t)\|+\|u_k(t)-u_k(t_0)\|+\|u_k(t_0)-u(t_0)\|
+\]
+と評価すれば $u$ は連続である．ゆえに $u\in C(J,\mathbb R^n)$ で上限距離で収束する．\proofend
+\statement{系}{（閉球値の関数空間）} $s\in J,\ x\in\mathbb R^n,\ R>0$ に対し
+\[
+ X=\{u\in C(J,\mathbb R^n):u(s)=x,\ \|u(t)-x\|\le R\ (t\in J)\}
+\]
+は空でない完備距離空間である．
+\proofhead 定数関数 $x$ が属し，初期値と閉球の条件は各点での極限により保たれる．従って $X$ は閉集合であり，位相空間論「完備性の基本性質」により完備である．\proofend
+\statement{命題}{（ベクトル値積分の評価）} 連続写像 $g:[a,b]\to\mathbb R^n$ に対して
+\[
+ \left\|\int_a^b g(t)\,dt\right\|\le\int_a^b\|g(t)\|\,dt
+ \le(b-a)\max_{[a,b]}\|g\|.
+\]
+\proofhead Riemann和ごとに三角不等式を適用し，分割の幅を零に近づける．ノルムの連続性から第一式，積分の順序性から第二式が従う．\proofend
+\statement{定義}{（Picard作用素）} $J=[s-h,s+h]$，$B=\overline B(x,R)$ とし，$f$ は $J\times B$ 上連続とする．$u\in X$ に対して
+\[
+                      (Tu)(t)=x+\int_s^t f(w,u(w))\,dw
+\]
+と定める．
+\statement{命題}{（自己写像と縮小評価）} $J\times B$ 上で $\|f(t,z)\|\le M$，$\|f(t,z)-f(t,w)\|\le L\|z-w\|$ とする．$Mh\le R$ なら $T:X\to X$ であり，
+\[
+                        d_\infty(Tu,Tv)\le Lh\,d_\infty(u,v).
+\]
+\proofhead $(Tu)(s)=x$ であり，$\|(Tu)(t)-x\|\le M|t-s|\le R$．差について
+\[
+ \|(Tu)(t)-(Tv)(t)\|
+ \le L\left|\int_s^t\|u(w)-v(w)\|\,dw\right|
+ \le Lh\|u-v\|_\infty .
+\]
+最大値を取ればよい．\proofend
+\statement{命題}{（階乗型反復評価）} 上の仮定で $m\ge0$ に対し
+\[
+ \|(T^mu)(t)-(T^mv)(t)\|
+ \le\frac{(L|t-s|)^m}{m!}\|u-v\|_\infty .
+\]
+特に $T^m$ のLipschitz定数は $(Lh)^m/m!$ 以下である．
+\proofhead $m=0$ は上限ノルムの定義である．帰納法の仮定を積分内に用いると
+\[
+ \|(T^{m+1}u)(t)-(T^{m+1}v)(t)\|
+ \le\frac{L^{m+1}}{m!}\|u-v\|_\infty
+ \left|\int_s^t|w-s|^m\,dw\right|
+ =\frac{(L|t-s|)^{m+1}}{(m+1)!}\|u-v\|_\infty .
+\]
+隣接する係数の比 $Lh/(m+1)$ は零に近づくため，十分大きな $m$ で係数は $1$ 未満となる．\proofend
+\statement{例題}{（Picard反復の具体例）} $y'=y,\ y(0)=1$ に対して $u_0=1,\ u_{k+1}=Tu_k$ とおく．
+\solutionhead $u_1=1+t,\ u_2=1+t+t^2/2$ であり，一般に $u_k=\sum_{j=0}^k t^j/j!$．$h=1/2,\ R=1$ では $M=2,\ L=1$ が使えるので $T$ は縮小写像である．
+\statement{問}{} $\{u\in C([0,1],\mathbb R):u(0)=0,\ \|u\|_\infty<1\}$ が完備でないことを示せ．
+\statement{問}{} $q=Lh<1$ のとき $d_\infty(u_{k+p},u_k)\le q^k d_\infty(u_1,u_0)/(1-q)$ を示せ．
