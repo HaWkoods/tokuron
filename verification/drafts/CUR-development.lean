@@ -5571,8 +5571,10 @@ theorem chartShapeMatrix_is_matrix_of_operator {S : Set V3} {C : SurfaceChart S}
   have hb : Pi.basisFun ℝ (Fin 2) i = coordinateBasis i := by
     funext j
     simp [Pi.basisFun_apply,coordinateBasis,Pi.single_apply]
-  simp only [Module.Basis.map_apply,Module.Basis.map_repr,LinearEquiv.trans_apply]
-  rw [hb,h]
+  rw [Module.Basis.map_apply,hb]
+  change (Pi.basisFun ℝ (Fin 2)).repr ((chartTangentEquiv C q hq).symm
+    (chartShapeOperator N q hq (chartTangentEquiv C q hq (coordinateBasis i)))) l = _
+  rw [h]
   simp [chartShapeMatrix]
 
 theorem chartShapeOperator_det {S : Set V3} {C : SurfaceChart S}
@@ -5589,14 +5591,14 @@ theorem t14_1_actual_curvature_identity {S : Set V3} {C : SurfaceChart S}
     Matrix.det_mul,metricGaussCurvature_eq_second_determinant N q hq]
   have hG := chartMetric_det_ne_zero C q hq
   have hI := Matrix.det_nonsing_inv_mul_det (chartMetric C.X q) (isUnit_iff_ne_zero.mpr hG)
-  rw [Matrix.det_fin_two]
-  change (chartMetric C.X q)⁻¹.det *
+  rw [Matrix.det_fin_two (chartSecondMatrix N q)]
+  change ((chartMetric C.X q)⁻¹).det *
       (chartSecondCoefficient N q 0 0 * chartSecondCoefficient N q 1 1 -
        chartSecondCoefficient N q 0 1 * chartSecondCoefficient N q 1 0) = _
   rw [chartSecondCoefficient_symm N q hq 1 0]
   apply (eq_div_iff hG).2
   calc
-    _ = ((chartMetric C.X q)⁻¹.det * (chartMetric C.X q).det) *
+    _ = (((chartMetric C.X q)⁻¹).det * (chartMetric C.X q).det) *
       (chartSecondCoefficient N q 0 0 * chartSecondCoefficient N q 1 1 -
        (chartSecondCoefficient N q 0 1)^2) := by ring
     _ = _ := by rw [hI,one_mul]
