@@ -7240,14 +7240,14 @@ theorem chartStationarity_detects_tangent {S : Set V3} (C : SurfaceChart S)
     let v : ℝ → V2 := fun s => φ s • u
     have hvs : ContDiff ℝ ∞ v := hφ.smul contDiff_const
     have hsv : tsupport v ⊆ Ioo a b := by
+      rw [← interior_Icc]
       apply Subset.trans _ hs
-      · apply closure_mono
-        intro x hx
-        change φ x ≠ 0
-        intro he
-        apply hx
-        simp [v,he]
-      · rw [interior_Icc]
+      apply closure_mono
+      intro x hx
+      change φ x ≠ 0
+      intro he
+      apply hx
+      simp [v,he]
     have hh := hz v hvs hsv
     rw [intervalIntegral.integral_of_le hab.le,← integral_Icc_eq_integral_Ioc] at hh
     have he : (fun s => dot (A s) (fderiv ℝ C.X (c s) (v s))) =
