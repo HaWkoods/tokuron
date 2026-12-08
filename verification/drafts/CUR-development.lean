@@ -5465,7 +5465,7 @@ theorem t13_2_actual_gauss {S : Set V3} {C : SurfaceChart S}
   · exact t13_2_actual_gauss_01 N q hq l k
   · have h := t13_2_actual_gauss_01 N q hq l k
     simp only [chartRiemann,Fin.sum_univ_two] at h ⊢
-    linarith only [h]
+    linear_combination -h
   · simp [chartRiemann]
 
 def chartCovariantSecond {S : Set V3} {C : SurfaceChart S}
