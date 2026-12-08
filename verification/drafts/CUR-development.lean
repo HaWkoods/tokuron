@@ -6421,10 +6421,8 @@ theorem reversePartition_involutive (P : Partition 0 1) :
       funext i
       rw [Fin.rev_rev]
       ring
-    unfold reversePartition
-    simp only
-    cases ht
-    rfl
+    simp only [reversePartition]
+    congr 1
 
 theorem curveLength_reverse {n : ℕ} (γ : ℝ → V n) :
     curveLength (fun t => γ (1-t)) 0 1 = curveLength γ 0 1 := by
@@ -6512,7 +6510,8 @@ theorem polygonLength_eq_variation_range {n : ℕ} (γ : ℝ → V n)
   rw [← partitionNatural_image P,eVariationOn.image_range_of_monotone _
     (partitionNatural_monotone P)]
   unfold polygonLength
-  rw [ENNReal.ofReal_sum_of_nonneg (fun i hi => Real.sqrt_nonneg _),← Fin.sum_univ_eq_sum_range]
+  have hn (i : Fin P.m) : 0 ≤ enorm (γ (P.t i.succ) - γ (P.t i.castSucc)) := Real.sqrt_nonneg _
+  rw [ENNReal.ofReal_sum_of_nonneg (fun i _ => hn i),← Fin.sum_univ_eq_sum_range]
   apply Finset.sum_congr rfl
   intro i hi
   have h₁ : partitionNatural P (i.val+1) = P.t i.succ := by
@@ -6570,6 +6569,7 @@ theorem curveLength_eq_variation {n : ℕ} (γ : ℝ → V n) (a b : ℝ) (hab :
   · unfold curveLength
     apply sSup_le
     rintro x ⟨P,rfl⟩
+    change ENNReal.ofReal (polygonLength γ P) ≤ _
     rw [polygonLength_eq_variation_range]
     apply eVariationOn.mono
     rintro x ⟨i,rfl⟩
@@ -6585,11 +6585,14 @@ theorem curveLength_eq_variation {n : ℕ} (γ : ℝ → V n) (a b : ℝ) (hab :
     obtain ⟨P,hP⟩ := finite_subset_partition_range hab F hF
     have hs : u '' Iic m ⊆ range P.t := by
       rintro x ⟨i,hi,rfl⟩
+      change i ≤ m at hi
       apply hP
       exact Finset.mem_image.mpr ⟨i,Finset.mem_range.mpr (by omega),rfl⟩
     have h := eVariationOn.mono (euclideanLift n ∘ γ) hs
     rw [eVariationOn.image_range_of_monotone _ hu,← polygonLength_eq_variation_range] at h
-    exact h.trans (le_sSup (Set.mem_range_self P))
+    have hL : ENNReal.ofReal (polygonLength γ P) ≤ curveLength γ a b :=
+      le_sSup (Set.mem_range_self P)
+    exact h.trans hL
 
 theorem curveLength_add {n : ℕ} (γ : ℝ → V n) (a b c : ℝ)
     (hab : a ≤ b) (hbc : b ≤ c) :
@@ -6602,12 +6605,16 @@ theorem curveLength_add {n : ℕ} (γ : ℝ → V n) (a b c : ℝ)
 theorem curveLength_congr {n : ℕ} (γ η : ℝ → V n) (a b : ℝ)
     (h : EqOn γ η (Icc a b)) :
     curveLength γ a b = curveLength η a b := by
+  have he (P : Partition a b) : polygonLength γ P = polygonLength η P := by
+    unfold polygonLength
+    apply Finset.sum_congr rfl
+    intro i hi
+    rw [h (partition_point_mem P i.succ),h (partition_point_mem P i.castSucc)]
   unfold curveLength
+  apply congrArg sSup
   congr 1
-  ext x
-  constructor <;> rintro ⟨P,rfl⟩ <;> refine ⟨P,?_⟩ <;>
-    congr 1 <;> unfold polygonLength <;> apply Finset.sum_congr rfl <;>
-    intro i hi <;> rw [h (partition_point_mem P i.succ),h (partition_point_mem P i.castSucc)]
+  funext P
+  rw [he P]
 
 end
 end Tokuron.CUR
