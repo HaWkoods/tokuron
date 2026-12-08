@@ -70,7 +70,7 @@
   "partial_candidate_count": 105,
   "unformalized_count": 0,
   "complete_verified_count": 0,
-  "execution": "Runs 25, 27–31 inspected; failed. Run 28: newly added chart-independence declarations clean. Run 30: quadratic and variation proofs no longer produce sorryAx; two errors in metric/Weingarten sums remained. Run 31: further smoothness and frame construction failures; fixes committed. Latest code not verified.",
+  "execution": "Run 36 completed with one error and one sorryAx declaration. Runs 38–41 started; latest code has untested actual covariant derivative, geodesic equation, constant speed and matched-coordinate invariance. All semantic completion counts unchanged.",
   "audit_declarations": [
     "V",
     "V2",
@@ -483,7 +483,15 @@
     "chartShapeMatrix_is_matrix_of_operator",
     "chartShapeOperator_det",
     "t14_1_actual_curvature_identity",
-    "t14_1_actual_metric_invariance"
+    "t14_1_actual_metric_invariance",
+    "chartNormalComponent",
+    "chartHessian_bilinear_decompose",
+    "p13_4_actual_covariant_derivative",
+    "chartAcceleration_decompose",
+    "p15_2_actual_geodesic_equation_at",
+    "p15_2_actual_geodesic_equation",
+    "p15_2_actual_geodesic_speed",
+    "c15_6_actual_geodesic_invariance"
   ],
   "targets": [
     {
@@ -2096,7 +2104,10 @@
       "lecture": 13,
       "status": "partial_candidate_unexecuted",
       "declarations": [
-        "covariantComponents"
+        "covariantComponents",
+        "chartNormalComponent",
+        "chartHessian_bilinear_decompose",
+        "p13_4_actual_covariant_derivative"
       ],
       "statement_tex": "曲線 $\\gamma=X(c(t))$ に沿う滑らかな接ベクトル場を $V=v^kX_k$ と書く．$V'$ の接成分 $D_tV$ は\n\\[\n D_tV=(\\dot v^l+\\Gamma^l_{ik}\\dot c^iv^k)X_l\n\\]\nである．",
       "source": {
@@ -2258,7 +2269,11 @@
       "status": "partial_candidate_unexecuted",
       "declarations": [
         "geodesicResidual",
-        "p15_2_speed_constant"
+        "p15_2_speed_constant",
+        "chartAcceleration_decompose",
+        "p15_2_actual_geodesic_equation_at",
+        "p15_2_actual_geodesic_equation",
+        "p15_2_actual_geodesic_speed"
       ],
       "statement_tex": "$\\gamma=X(c(t))$ が測地線となる必要十分条件は\n\\[\n \\ddot c^k+\\Gamma^k_{ij}(c)\\dot c^i\\dot c^j=0\\quad(k=1,2)\n\\]\nである．測地線の速さは一定である．",
       "source": {
@@ -2312,7 +2327,8 @@
       "declarations": [
         "chartChristoffel",
         "chartChristoffel_eq_of_metric_germ",
-        "c15_6_equal_metric_residual"
+        "c15_6_equal_metric_residual",
+        "c15_6_actual_geodesic_invariance"
       ],
       "statement_tex": "局所等長写像はアフィンパラメータで表示された測地線を測地線に移す．",
       "source": {
@@ -2417,7 +2433,8 @@
     "Congruence candidate derives actual Frenet frames from smooth unit curves and uses global linear-system uniqueness, not a presumed congruence. Quadratic Taylor sign estimates added; full chart Hessian/eigenvalue and saddle-point neighborhood conclusions still require work.",
     "All 105 targets now have some corresponding declaration(s), not full faithful proofs. First variation candidates include compact differentiation under integral, bump-function fundamental lemma, graph area derivative before divergence integration by parts, and length first variation for an actual velocity family with unit initial speed and specified variation derivative. Full graph mean curvature identity, chart/variation construction, mixed derivative identification, and stationarity equivalences remain unproved. Do not submit or mark verified.",
     "2026-12-08 semantic review repair: added chart tangent = normal kernel, actual ChartUnitNormal and tangent endomorphism, differentiated orthogonality proof of self-adjointness, Gauss map/curve normal acceleration bridge, planar curve uniqueness on R, level-set tangent = kernel, Euclidean tangent spectral theorem candidate and Euler formula, metric Riemann component and metric-only Gauss curvature invariant under equality on open coordinate domains. These are proof candidates, not successful execution. Chart independence of shape operator, general interval endpoints, full intrinsic/extrinsic Gauss identity, geometric Gauss–Codazzi equations, graph mean-curvature variation, geodesic stationarity equivalence, distance axioms and local comparison remain open. No target is reclassified as complete.",
-    "2026-12-08 continuation: chart-independent normal derivative and shape operator, actual chart Gauss-Weingarten identities, moving-frame smoothness and compatibility, Gauss-Codazzi equations for geometric coefficient fields, contraction and determinant identification with the genuine shape operator, coordinate metric invariance proof candidates. The last chain still needs successful compilation and semantic review; local isometry chart transfer remains to be connected. No target promoted to complete."
+    "2026-12-08 continuation: chart-independent normal derivative and shape operator, actual chart Gauss-Weingarten identities, moving-frame smoothness and compatibility, Gauss-Codazzi equations for geometric coefficient fields, contraction and determinant identification with the genuine shape operator, coordinate metric invariance proof candidates. The last chain still needs successful compilation and semantic review; local isometry chart transfer remains to be connected. No target promoted to complete.",
+    "Continuation: run 36 almost compiles (one reversed-index Gauss equation error). New proof candidates derive covariant derivative along a chart curve and the geometric geodesic equivalence, speed and matched-coordinate isometry invariance. Actual geodesic local existence, general stationary variations, full distance axioms and interval endpoints still require completion; no targets promoted."
   ],
   "diagnostic_runs": [
     {
@@ -2828,10 +2845,25 @@
       "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
       "lean": "4.36.0",
       "outcome": "compile_failed"
+    },
+    {
+      "source_commit": "e91c8fb6e4acc2f9282fa1304b6890b94d9c612e",
+      "run_id": 47954413732,
+      "workflow_run_number": 36,
+      "job_id": 147100568657,
+      "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "lean": "4.36.0",
+      "outcome": "compile_failed",
+      "error_count": 1,
+      "audit_output_count": 412,
+      "failed_audit_declarations": [
+        "t13_2_actual_gauss"
+      ],
+      "remarks": "Only reversed coordinate-index Gauss equation failed; actual Gauss 01, full Codazzi, determinant identity and matched-coordinate metric invariance audited without sorryAx. Explicitly normalized Fin 2 indices and signed polynomial equality in subsequent revisions."
     }
   ],
-  "current_code_blob": "75f015474996972b2f15fd672d1f89c1dff06f46",
-  "current_code_commit": "e91c8fb6e4acc2f9282fa1304b6890b94d9c612e",
+  "current_code_blob": "9cf2a2fe321c8a0fdf32b1b7100c7fe76dd70a48",
+  "current_code_commit": "50a9705e19d667dd0e0ce813ec3d581f4f8f0e0f",
   "pending_diagnostic_runs": [
     {
       "source_commit": "6cca41f97f0ed3d0c55c23607a16657877e09121",
@@ -2850,8 +2882,20 @@
       "run_id": 47954304268
     },
     {
-      "source_commit": "e91c8fb6e4acc2f9282fa1304b6890b94d9c612e",
-      "status": "not_checked"
+      "source_commit": "0ffd07fb5a13aa0a64188583ca186809c9877133",
+      "run_id": 47967865434
+    },
+    {
+      "source_commit": "703b971e359633056e5587479d5b292cdce59423",
+      "run_id": 47968086119
+    },
+    {
+      "source_commit": "a2294b352a12cdc47178e1432f0e55d8cc787bd9",
+      "run_id": 47968137850
+    },
+    {
+      "source_commit": "50a9705e19d667dd0e0ce813ec3d581f4f8f0e0f",
+      "run_id": 47968235664
     }
   ]
 }
