@@ -7580,7 +7580,8 @@ theorem smoothFamily_firstVariation (F : ℝ × ℝ → V3)
   have hend (t : ℝ) (h : ∀ᶠ e : ℝ in 𝓝 0, F (e,t) = F (0,t)) : V t = 0 := by
     change variationVelocity F 0 t = 0
     rw [← variationVelocity_eq_deriv F 0 t (hF.differentiable (by simp) _)]
-    exact h.deriv_eq.trans (deriv_const _ _)
+    have he : (fun e : ℝ => F (e,t)) =ᶠ[𝓝 (0:ℝ)] (fun _ : ℝ => F (0,t)) := h
+    exact he.deriv_eq.trans (deriv_const _ _)
   have h := length_firstVariation_velocity v w T V a b hab.le hv.continuous hw.continuous
     (timeVelocity_parameter_derivative F hF) hTs (hVs.of_le (by simp))
     (fun t _ => hzero t) (fun t _ => hvar t) hunit (hend a ha) (hend b hb)
@@ -7994,9 +7995,17 @@ theorem graphFlux_integrationByParts (h φ : V2 → ℝ) (a b : V2)
         (gradientComponents_smooth φ hφ).continuous)
     · exact (graphAreaDensity_smooth h hh).continuous
     · exact fun q => (graphAreaDensity_pos h q).ne'
-  have h2 := (graphFluxDivergence_continuous h hh).mul hφ.continuous
-  rw [integral_add (h1.continuousOn.integrableOn_compact isCompact_Icc)
-    (h2.continuousOn.integrableOn_compact isCompact_Icc)] at H
+  have h2 : Continuous (fun q => graphFluxDivergence h q * φ q) :=
+    (graphFluxDivergence_continuous h hh).mul hφ.continuous
+  have hi1 : IntegrableOn (fun q => dot (gradientComponents h q) (gradientComponents φ q) /
+      graphAreaDensity h q) (Icc a b) := h1.continuousOn.integrableOn_compact isCompact_Icc
+  have hi2 : IntegrableOn (fun q => graphFluxDivergence h q * φ q) (Icc a b) :=
+    h2.continuousOn.integrableOn_compact isCompact_Icc
+  have hadd := integral_add hi1 hi2
+  change (∫ q in Icc a b, dot (gradientComponents h q) (gradientComponents φ q) /
+      graphAreaDensity h q + graphFluxDivergence h q * φ q) =
+      (∫ q in Icc a b, dot (gradientComponents h q) (gradientComponents φ q) / graphAreaDensity h q) +
+      (∫ q in Icc a b, graphFluxDivergence h q * φ q) at hadd
   linarith
 
 -- This is the analytic half of CUR-T-12.12, with the divergence
@@ -8433,8 +8442,9 @@ theorem graphHessian_eq_on_open (h g : V2 → ℝ) (W : Set V2)
   have hg : coordinateDerivative h j =ᶠ[𝓝 q] coordinateDerivative g j := by
     filter_upwards [hW.mem_nhds hq] with x hx
     exact congrFun (graphGradient_eq_on_open h g W hW he x hx) j
-  unfold graphHessian coordinateDerivative
-  rw [hg.fderiv_eq]
+  change fderiv ℝ (coordinateDerivative h j) q (coordinateBasis i) =
+    fderiv ℝ (coordinateDerivative g j) q (coordinateBasis i)
+  exact congrArg (fun L : V2 →L[ℝ] ℝ => L (coordinateBasis i)) hg.fderiv_eq
 
 theorem graphMeanCurvature_eq_on_open (h g : V2 → ℝ) (W : Set V2)
     (hW : IsOpen W) (he : EqOn h g W) (q : V2) (hq : q ∈ W) :
@@ -8454,6 +8464,7 @@ theorem graphAreaVariation_eq_on_open (h g φ : V2 → ℝ) (a b : V2)
   funext e
   have he' : EqOn (fun x => h x + e * φ x) (fun x => g x + e * φ x) W := by
     intro x hx
+    change h x + e * φ x = g x + e * φ x
     rw [he hx]
   unfold graphAreaVariation
   apply setIntegral_congr_fun measurableSet_Icc
@@ -8475,6 +8486,7 @@ theorem t12_12_local_graph_firstVariation (h φ : V2 → ℝ) (a b : V2)
       ∫ q in Icc a b, graphMeanCurvature h q * φ q := by
     apply setIntegral_congr_fun measurableSet_Icc
     intro q hq
+    change graphMeanCurvature g q * φ q = graphMeanCurvature h q * φ q
     rw [graphMeanCurvature_eq_on_open g h W hW he q (hKW hq)]
   rw [ha,hm] at H
   exact H
