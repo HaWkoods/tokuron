@@ -70,7 +70,7 @@
   "partial_candidate_count": 105,
   "unformalized_count": 0,
   "complete_verified_count": 0,
-  "execution": "Run 36 completed with one error and one sorryAx declaration. Runs 38–41 started; latest code has untested actual covariant derivative, geodesic equation, constant speed and matched-coordinate invariance. All semantic completion counts unchanged.",
+  "execution": "Run 43 successful (exit 0, 420 audits, no sorryAx), fixed development source 44e559b817ebbf61173cb765cc92edc09a42adf1. New local normal, parallel transport, geodesic existence/uniqueness candidates have been added afterwards; runs 44–46 not yet checked. Semantic completion remains unapproved.",
   "audit_declarations": [
     "V",
     "V2",
@@ -491,7 +491,28 @@
     "p15_2_actual_geodesic_equation_at",
     "p15_2_actual_geodesic_equation",
     "p15_2_actual_geodesic_speed",
-    "c15_6_actual_geodesic_invariance"
+    "c15_6_actual_geodesic_invariance",
+    "chartCrossNormal",
+    "chartCrossNormal_ne_zero",
+    "chartCrossNormal_smooth",
+    "chartCanonicalNormal",
+    "ParallelMatrix",
+    "parallelMatrixOperator",
+    "parallelMatrixOperator_continuous",
+    "parallelMatrix",
+    "parallelMatrix_covariant_zero",
+    "chartParallelMatrix_smooth",
+    "parallelSolution_smooth",
+    "p13_9_actual_parallel_exists_unique",
+    "p13_5_actual_metric_derivative",
+    "p13_9_actual_parallel_preserves_inner",
+    "chartGeodesicSystem",
+    "chartGeodesicSystem_smoothAt",
+    "chartGeodesicSystem_smoothOn",
+    "chartGeodesicSolution_smooth",
+    "p15_3_actual_geodesic_local_exists",
+    "chartGeodesic_state_derivative",
+    "p15_3_actual_geodesic_local_unique"
   ],
   "targets": [
     {
@@ -1299,7 +1320,11 @@
       "declarations": [
         "unitNormal",
         "unitNormal_orthogonal",
-        "ChartUnitNormal"
+        "ChartUnitNormal",
+        "chartCrossNormal",
+        "chartCrossNormal_ne_zero",
+        "chartCrossNormal_smooth",
+        "chartCanonicalNormal"
       ],
       "statement_tex": "$n=(X_u\\times X_v)/|X_u\\times X_v|$ を局所単位法線とする．座標変換 $\\phi$ によって $Y=X\\circ\\phi$ とすれば\n\\[\n Y_1\\times Y_2=(\\det D\\phi)((X_u\\times X_v)\\circ\\phi)\n\\]\nである．従って法線は符号を除いて座標によらない．",
       "source": {
@@ -2124,7 +2149,8 @@
       "status": "partial_candidate_unexecuted",
       "declarations": [
         "p13_5_metric",
-        "p13_5_derivative"
+        "p13_5_derivative",
+        "p13_5_actual_metric_derivative"
       ],
       "statement_tex": "曲線上の接ベクトル場 $V,W$ に対し\n\\[\n \\frac d{dt}\\langle V,W\\rangle\n =\\langle D_tV,W\\rangle+\\langle V,D_tW\\rangle.\n\\]",
       "source": {
@@ -2140,7 +2166,12 @@
       "lecture": 13,
       "status": "partial_candidate_unexecuted",
       "declarations": [
-        "IsParallel"
+        "IsParallel",
+        "ParallelMatrix",
+        "parallelMatrixOperator",
+        "parallelMatrixOperator_continuous",
+        "parallelMatrix",
+        "parallelMatrix_covariant_zero"
       ],
       "statement_tex": "曲線 $\\gamma$ に沿う滑らかな接ベクトル場 $V$ に対して $D_tV=0$ が成り立つとき，$V$ は曲線に沿って平行であるという．",
       "source": {
@@ -2156,7 +2187,11 @@
       "lecture": 13,
       "status": "partial_candidate_unexecuted",
       "declarations": [
-        "p13_9_parallel_inner_constant"
+        "p13_9_parallel_inner_constant",
+        "chartParallelMatrix_smooth",
+        "parallelSolution_smooth",
+        "p13_9_actual_parallel_exists_unique",
+        "p13_9_actual_parallel_preserves_inner"
       ],
       "statement_tex": "一つの座標近傍内に含まれる曲線に対し，任意の初期接ベクトルから始まる平行な接ベクトル場は一意に存在する．また二つの平行なベクトル場 $V,W$ の内積は一定である．",
       "source": {
@@ -2291,7 +2326,14 @@
       "declarations": [
         "p15_3_local_system",
         "p15_3_local_system_unique",
-        "local_smooth_system_exists"
+        "local_smooth_system_exists",
+        "chartGeodesicSystem",
+        "chartGeodesicSystem_smoothAt",
+        "chartGeodesicSystem_smoothOn",
+        "chartGeodesicSolution_smooth",
+        "p15_3_actual_geodesic_local_exists",
+        "chartGeodesic_state_derivative",
+        "p15_3_actual_geodesic_local_unique"
       ],
       "statement_tex": "初期点と非零初期接ベクトルに対し，十分小さい時間区間に一意な測地線が存在する．",
       "source": {
@@ -2434,7 +2476,8 @@
     "All 105 targets now have some corresponding declaration(s), not full faithful proofs. First variation candidates include compact differentiation under integral, bump-function fundamental lemma, graph area derivative before divergence integration by parts, and length first variation for an actual velocity family with unit initial speed and specified variation derivative. Full graph mean curvature identity, chart/variation construction, mixed derivative identification, and stationarity equivalences remain unproved. Do not submit or mark verified.",
     "2026-12-08 semantic review repair: added chart tangent = normal kernel, actual ChartUnitNormal and tangent endomorphism, differentiated orthogonality proof of self-adjointness, Gauss map/curve normal acceleration bridge, planar curve uniqueness on R, level-set tangent = kernel, Euclidean tangent spectral theorem candidate and Euler formula, metric Riemann component and metric-only Gauss curvature invariant under equality on open coordinate domains. These are proof candidates, not successful execution. Chart independence of shape operator, general interval endpoints, full intrinsic/extrinsic Gauss identity, geometric Gauss–Codazzi equations, graph mean-curvature variation, geodesic stationarity equivalence, distance axioms and local comparison remain open. No target is reclassified as complete.",
     "2026-12-08 continuation: chart-independent normal derivative and shape operator, actual chart Gauss-Weingarten identities, moving-frame smoothness and compatibility, Gauss-Codazzi equations for geometric coefficient fields, contraction and determinant identification with the genuine shape operator, coordinate metric invariance proof candidates. The last chain still needs successful compilation and semantic review; local isometry chart transfer remains to be connected. No target promoted to complete.",
-    "Continuation: run 36 almost compiles (one reversed-index Gauss equation error). New proof candidates derive covariant derivative along a chart curve and the geometric geodesic equivalence, speed and matched-coordinate isometry invariance. Actual geodesic local existence, general stationary variations, full distance axioms and interval endpoints still require completion; no targets promoted."
+    "Continuation: run 36 almost compiles (one reversed-index Gauss equation error). New proof candidates derive covariant derivative along a chart curve and the geometric geodesic equivalence, speed and matched-coordinate isometry invariance. Actual geodesic local existence, general stationary variations, full distance axioms and interval endpoints still require completion; no targets promoted.",
+    "Continuation: actual successful run 43 (420 audit declarations, exit 0), including Gauss-Codazzi, genuine determinant/metric curvature, covariant derivative, geodesic equation and constant speed. Subsequent proof candidates construct a local smooth cross-product unit normal, parallel ODE existence and uniqueness and inner-product preservation, and local coordinate geodesic existence and uniqueness. New candidates remain unverified pending diagnostic runs. Global curve and endpoint issues, full variational stationarity and distance metric, and complete semantic coverage audit still remain."
   ],
   "diagnostic_runs": [
     {
@@ -2860,10 +2903,45 @@
         "t13_2_actual_gauss"
       ],
       "remarks": "Only reversed coordinate-index Gauss equation failed; actual Gauss 01, full Codazzi, determinant identity and matched-coordinate metric invariance audited without sorryAx. Explicitly normalized Fin 2 indices and signed polynomial equality in subsequent revisions."
+    },
+    {
+      "source_commit": "50a9705e19d667dd0e0ce813ec3d581f4f8f0e0f",
+      "run_id": 47968235664,
+      "workflow_run_number": 41,
+      "job_id": 147147356172,
+      "outcome": "compile_failed",
+      "error_count": 4,
+      "audit_output_count": 420,
+      "failed_audit_declarations": [
+        "chartHessian_bilinear_decompose",
+        "p13_4_actual_covariant_derivative",
+        "chartAcceleration_decompose",
+        "p15_2_actual_geodesic_equation_at",
+        "p15_2_actual_geodesic_equation",
+        "p15_2_actual_geodesic_speed",
+        "c15_6_actual_geodesic_invariance"
+      ],
+      "remarks": "Reversed Gauss indices corrected; failures in new Hessian scalar ordering, coercion and smoothness order.",
+      "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "lean": "4.36.0"
+    },
+    {
+      "source_commit": "44e559b817ebbf61173cb765cc92edc09a42adf1",
+      "run_id": 47968864152,
+      "workflow_run_number": 43,
+      "job_id": 147149513519,
+      "outcome": "compile_success",
+      "error_count": 0,
+      "exit_code": 0,
+      "audit_output_count": 420,
+      "failed_audit_declarations": [],
+      "remarks": "Actual successful execution; all 420 audit outputs free of sorryAx. This validates this immutable development revision, not full manuscript coverage.",
+      "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "lean": "4.36.0"
     }
   ],
-  "current_code_blob": "9cf2a2fe321c8a0fdf32b1b7100c7fe76dd70a48",
-  "current_code_commit": "50a9705e19d667dd0e0ce813ec3d581f4f8f0e0f",
+  "current_code_blob": "209f2a802639fcc6d4f88071320a1041c0c0dab8",
+  "current_code_commit": "50a0dd2386fbb2c48f848e8e6b1bd8069f4a9060",
   "pending_diagnostic_runs": [
     {
       "source_commit": "6cca41f97f0ed3d0c55c23607a16657877e09121",
@@ -2894,8 +2972,16 @@
       "run_id": 47968137850
     },
     {
-      "source_commit": "50a9705e19d667dd0e0ce813ec3d581f4f8f0e0f",
-      "run_id": 47968235664
+      "source_commit": "738107556dec087ae5335532bab1dcdf0eb6d0e5",
+      "run_id": 47969069484
+    },
+    {
+      "source_commit": "2e099d7f43b83eb215c29747fc1a2e981769dacb",
+      "run_id": 47969210975
+    },
+    {
+      "source_commit": "50a0dd2386fbb2c48f848e8e6b1bd8069f4a9060",
+      "run_id": 47969302182
     }
   ]
 }
