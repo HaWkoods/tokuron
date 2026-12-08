@@ -6845,12 +6845,12 @@ theorem intrinsicDistance_triangle (S : Set V3) (p q r : V3) :
   unfold intrinsicDistance
   simp only [sInf_range,ENNReal.iInf_add,ENNReal.add_iInf]
   apply le_iInf
-  intro c
-  apply le_iInf
   intro d
+  apply le_iInf
+  intro c
   have h := intrinsicDistance_le_path (joinSurfacePath c d)
   rw [joinSurfacePath_length] at h
-  exact h
+  simpa only [intrinsicDistance,sInf_range] using h
 
 
 -- Local finiteness of the intrinsic distance on the actual subspace
@@ -6963,7 +6963,8 @@ theorem p15_12_actual_real_distance_axioms {S : Set V3}
       (intrinsicDistance_triangle S p.val q.val r.val)
   · intro p q
     have h := ENNReal.toReal_mono (hf p q) (p15_12_intrinsic_lower S p.val q.val)
-    rw [ENNReal.toReal_ofReal (Real.sqrt_nonneg _)] at h
+    have hn : 0 ≤ enorm (q.val-p.val) := Real.sqrt_nonneg _
+    rw [ENNReal.toReal_ofReal hn] at h
     exact h
 
 theorem p15_12_actual_real_local_bound {S : Set V3}
@@ -6975,7 +6976,8 @@ theorem p15_12_actual_real_local_bound {S : Set V3}
   refine ⟨r,K,hr,hK,hU,?_⟩
   intro q hq
   have hh := ENNReal.toReal_mono ENNReal.ofReal_ne_top (h q hq)
-  rw [ENNReal.toReal_ofReal (mul_nonneg hK.le (Real.sqrt_nonneg _))] at hh
+  have hn : 0 ≤ K*enorm (q-p) := mul_nonneg hK.le (Real.sqrt_nonneg _)
+  rw [ENNReal.toReal_ofReal hn] at hh
   exact hh
 
 -- Initial data in the geometric tangent space, not merely in a chosen
