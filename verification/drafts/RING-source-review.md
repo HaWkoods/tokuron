@@ -22,3 +22,8 @@ RING-development.lean は上記の剰余環・準同型定理・CRT・PID・自�
 
 ## 診断001・追加形式化（2026-12-09）
 run 48099779535 / job 147595604513 のログ確認。12宣言中11件の公理依存は propext, Classical.choice, Quot.sound のみ。quotient_field_iff_maximal は Ideal.maximal_ideal_iff_isField_quotient が未知の定数（sorryAx発生）となり診断失敗。固定ソース Basic.lean L163–169 は namespace Ideal.Quotient 内にあるので修正。追加で Ideal/Maximal.lean 32bd6d53fb3a1693ae9130e9a34ac21c7efe743a L79–89、Polynomial/Content.lean 65f3fc05f0b45f5c01697e8d3e62441e9628c570 L42–68,212–240,318以降、GaussLemma.lean L257–280、FreeModule/PID.lean L372–373 を確認。極大イデアル、monicの原始性、商体への既約性移行、自由性の同値を開発コードに追加した。再診断結果は未確認。
+
+## 初稿の作成と再診断（2026-12-09）
+- run 48100407617 / job 147597906264 の実ログ確認。固定開発版 blob edf61f5b8c127473088bc34640750e4f11948e48、exit 0、16宣言全て propext, Classical.choice, Quot.sound のみ。初回の名前空間エラーは解消。原稿全件の形式化成功ではない。
+- Google Driveの3冊の本文を再精読。Lang Undergraduate Algebra Ch. IV §5 pp.136–138（係数還元、原始多項式の積、分母払い）、§6 pp.143–145（Bézout等式・PID→UFD）、Algebra Ch. III §7 pp.147–151（有限生成ねじれなし加群、分母払いによる自由性、分裂、素冪成分）、Atiyah–Macdonald Ch.1 pp.1–11（イデアルの対応・CRT、根基、Jacobson根基、問2の単元・冪零元・零因子・原始性）、Ch.2 pp.22–24（完全列と両側Hom）を実本文から確認。各著作の文章を転載せず本講義の順序に再構成。
+- 原稿ではAMの係数イデアル原始性とMathlib IsPrimitive（全定数因子が単元）の意味を区別。一般可換環の原始性、UFD上のGaussの補題、内容積公式を順に証明する。Euclid整域の原稿の定義は自然数値の除法関数を用いる初等的な形でありMathlibのクラスとの厳密な同値性は未照合。PID一般で最大主イデアルを選ぶBézout操作によるSmith標準形の存在と小行列式イデアルによる一意性は独自再構成。既存Mathlibの対角表示とは区別し、整除鎖の検証は未完了。構造定理の一意性は自由階数と素冪層の次元から証明。作用素の表示行列XI-Aの余核を明示的に構成する。
