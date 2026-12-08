@@ -7272,6 +7272,7 @@ open MeasureTheory
 
 -- Integration by parts only requires smoothness near the compact
 -- interval, not a globally smooth extension of the field.
+set_option maxHeartbeats 12000000 in
 theorem interval_dot_integrationByParts_local {n : ℕ} (T V : ℝ → V n)
     (a b : ℝ) (hab : a ≤ b)
     (hT : ∀ t ∈ Icc a b, ContDiffAt ℝ 1 T t)
@@ -7311,6 +7312,7 @@ theorem interval_dot_integrationByParts_local {n : ℕ} (T V : ℝ → V n)
 
 -- A genuinely local two-parameter velocity family suffices for the
 -- first variation of the speed integral on a compact interval.
+set_option maxHeartbeats 8000000 in
 theorem length_firstVariation_velocity_local (v w : ℝ → ℝ → V3)
     (T V : ℝ → V3) (a b r : ℝ) (hab : a ≤ b) (hr : 0 < r)
     (hv : ContinuousOn (Function.uncurry v) (Icc (-r) r ×ˢ Icc a b))
