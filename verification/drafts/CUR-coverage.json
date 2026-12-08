@@ -70,7 +70,7 @@
   "partial_candidate_count": 105,
   "unformalized_count": 0,
   "complete_verified_count": 0,
-  "execution": "Run 46 failed with six errors, seven sorryAx-dependent declarations out of 441 audits; repairs committed. Run 43 remains last confirmed successful immutable revision. Run 48 for fixes and 49 for local-distance additions pending. No semantic completion promotion.",
+  "execution": "Run 48 succeeded, exit 0, all 441 audits clean. Runs 49 and 51 failed with 3 and 1 errors respectively; subsequent fixes committed. New reversal and ordered-set variation bridge proof candidates await runs 52–55. No target promoted; do not send user a VS Code execution request or submission code until all manuscript claims are faithfully formalized and the immutable complete version passes compilation and audit.",
   "audit_declarations": [
     "V",
     "V2",
@@ -521,7 +521,25 @@
     "chartSegment_mem_ball",
     "chartSegmentPath",
     "pi_norm_le_enorm",
-    "p15_12_actual_local_distance_bound"
+    "p15_12_actual_local_distance_bound",
+    "reversePartition",
+    "enorm_sub_comm",
+    "reversePartition_succ",
+    "reversePartition_castSucc",
+    "polygonLength_reverse",
+    "reversePartition_involutive",
+    "curveLength_reverse",
+    "reverseSurfacePath",
+    "intrinsicDistance_comm",
+    "partitionNatural",
+    "partitionNatural_monotone",
+    "partitionNatural_image",
+    "lifted_edist_eq",
+    "polygonLength_eq_variation_range",
+    "finite_subset_partition_range",
+    "curveLength_eq_variation",
+    "curveLength_add",
+    "curveLength_congr"
   ],
   "targets": [
     {
@@ -2456,7 +2474,25 @@
         "chartSegment_mem_ball",
         "chartSegmentPath",
         "pi_norm_le_enorm",
-        "p15_12_actual_local_distance_bound"
+        "p15_12_actual_local_distance_bound",
+        "reversePartition",
+        "enorm_sub_comm",
+        "reversePartition_succ",
+        "reversePartition_castSucc",
+        "polygonLength_reverse",
+        "reversePartition_involutive",
+        "curveLength_reverse",
+        "reverseSurfacePath",
+        "intrinsicDistance_comm",
+        "partitionNatural",
+        "partitionNatural_monotone",
+        "partitionNatural_image",
+        "lifted_edist_eq",
+        "polygonLength_eq_variation_range",
+        "finite_subset_partition_range",
+        "curveLength_eq_variation",
+        "curveLength_add",
+        "curveLength_congr"
       ],
       "statement_tex": "$d_S$ は有限値の距離となり，$|p-q|\\le d_S(p,q)$ が成り立つ．また各点 $p$ の十分小さい座標近傍では，座標 $q=X(a)$，$p=X(a_0)$ に対してある $C>0$ により $d_S(p,q)\\le C|a-a_0|$ となる．",
       "source": {
@@ -2496,7 +2532,8 @@
     "2026-12-08 continuation: chart-independent normal derivative and shape operator, actual chart Gauss-Weingarten identities, moving-frame smoothness and compatibility, Gauss-Codazzi equations for geometric coefficient fields, contraction and determinant identification with the genuine shape operator, coordinate metric invariance proof candidates. The last chain still needs successful compilation and semantic review; local isometry chart transfer remains to be connected. No target promoted to complete.",
     "Continuation: run 36 almost compiles (one reversed-index Gauss equation error). New proof candidates derive covariant derivative along a chart curve and the geometric geodesic equivalence, speed and matched-coordinate isometry invariance. Actual geodesic local existence, general stationary variations, full distance axioms and interval endpoints still require completion; no targets promoted.",
     "Continuation: actual successful run 43 (420 audit declarations, exit 0), including Gauss-Codazzi, genuine determinant/metric curvature, covariant derivative, geodesic equation and constant speed. Subsequent proof candidates construct a local smooth cross-product unit normal, parallel ODE existence and uniqueness and inner-product preservation, and local coordinate geodesic existence and uniqueness. New candidates remain unverified pending diagnostic runs. Global curve and endpoint issues, full variational stationarity and distance metric, and complete semantic coverage audit still remain.",
-    "Continuation: local chart normal and parallel-coordinate ODE existence/uniqueness verified at declaration level in run 46. Fixed remaining six diagnostic errors. Added candidates for polygon length bound, constant path and distance separation, chart segment admissibility, Euclidean-coordinate local distance comparison. Full concatenation, reversal, finite global paths, stationary variations and endpoint cases remain. Latest additions unverified."
+    "Continuation: local chart normal and parallel-coordinate ODE existence/uniqueness verified at declaration level in run 46. Fixed remaining six diagnostic errors. Added candidates for polygon length bound, constant path and distance separation, chart segment admissibility, Euclidean-coordinate local distance comparison. Full concatenation, reversal, finite global paths, stationary variations and endpoint cases remain. Latest additions unverified.",
+    "Continuation: run 48 clean; run 51 had one remaining local comparison error, repaired explicitly. Added reversal and equivalence of manuscript polygonal length with Mathlib ordered-set variation, yielding candidate additivity. Path concatenation, global finiteness, variational theorem, endpoint generality and full manuscript correspondence still require completion. User expressly requests withholding VS Code execution until submission-worthy."
   ],
   "diagnostic_runs": [
     {
@@ -2978,10 +3015,56 @@
       "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
       "lean": "4.36.0",
       "remarks": "Local canonical normal and parallel-coordinate ODE existence/uniqueness audited clean. Remaining errors: repeated map_zero, renamed prodMk APIs, interval endpoint simplification and coercion. Repaired in e80c2c8e; subsequent run pending."
+    },
+    {
+      "source_commit": "e80c2c8e033cd10d50256e84877e4704919211fa",
+      "run_id": 47969832812,
+      "workflow_run_number": 48,
+      "job_id": 147152814023,
+      "outcome": "compile_success",
+      "error_count": 0,
+      "exit_code": 0,
+      "audit_output_count": 441,
+      "failed_audit_declarations": [],
+      "remarks": "Actual successful immutable revision; all 441 audited declarations free of sorryAx. Includes local geodesic existence/uniqueness in a fixed chart and parallel inner-product preservation.",
+      "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "lean": "4.36.0"
+    },
+    {
+      "source_commit": "41eeaddbddaf43518c0bb485a99a415a1648dbc7",
+      "run_id": 47970050964,
+      "workflow_run_number": 49,
+      "job_id": 147153550970,
+      "outcome": "compile_failed",
+      "error_count": 3,
+      "audit_output_count": 450,
+      "failed_audit_declarations": [
+        "intrinsicDistance_eq_zero_iff",
+        "pi_norm_le_enorm",
+        "p15_12_actual_local_distance_bound"
+      ],
+      "remarks": "Fixed separation, norm comparison and Lipschitz arguments in 946f9ce.",
+      "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "lean": "4.36.0"
+    },
+    {
+      "source_commit": "946f9ce14dd8a2143be029c4cc7db6840451fdf5",
+      "run_id": 47970766321,
+      "workflow_run_number": 51,
+      "job_id": 147155971595,
+      "outcome": "compile_failed",
+      "error_count": 1,
+      "audit_output_count": 450,
+      "failed_audit_declarations": [
+        "p15_12_actual_local_distance_bound"
+      ],
+      "remarks": "Only final nonlinear inequality in local distance bound failed; explicit nonnegative multiplication proof added in 83f73dd.",
+      "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "lean": "4.36.0"
     }
   ],
-  "current_code_blob": "c0e9799b173ed017afdca9968e99ee48dfac08cd",
-  "current_code_commit": "41eeaddbddaf43518c0bb485a99a415a1648dbc7",
+  "current_code_blob": "f8ce4a0077ffca2c57870c686f594e28e7c11910",
+  "current_code_commit": "83f73dd3aec05d0ed0676049b2f5ff04fe19202c",
   "pending_diagnostic_runs": [
     {
       "source_commit": "6cca41f97f0ed3d0c55c23607a16657877e09121",
@@ -3020,12 +3103,20 @@
       "run_id": 47969210975
     },
     {
-      "source_commit": "e80c2c8e033cd10d50256e84877e4704919211fa",
-      "run_id": 47969832812
+      "source_commit": "2f7e356c375b59afc0a44f949282b5e4e9e6cc47",
+      "run_id": 47970853753
     },
     {
-      "source_commit": "41eeaddbddaf43518c0bb485a99a415a1648dbc7",
-      "run_id": 47970050964
+      "source_commit": "98238d3bbb9524d781a80ba18a3f61939de7d263",
+      "run_id": 47970916060
+    },
+    {
+      "source_commit": "45a7936653ee0c79e20511b313cbd7871c30a9c3",
+      "run_id": 47971091897
+    },
+    {
+      "source_commit": "83f73dd3aec05d0ed0676049b2f5ff04fe19202c",
+      "run_id": 47971228665
     }
   ]
 }
