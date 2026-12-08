@@ -4493,6 +4493,168 @@ theorem length_firstVariation_velocity (v w : ℝ → ℝ → V3)
 
 end Variations
 
+/-! Semantic completion work: genuine tangent-space endomorphisms
+for a smooth local unit normal, not arbitrary ambient linear maps. -/
+
+def normalFunctional (n : V3) : V3 →ₗ[ℝ] ℝ where
+  toFun := fun v => dot v n
+  map_add' := fun u v => dot_add_left u v n
+  map_smul' := by
+    intro a v
+    exact dot_smul_left a v n
+
+theorem chartTangent_eq_normalKernel {S : Set V3} (C : SurfaceChart S)
+    (q : V2) (hq : q ∈ C.U) (n : V3) (hn : sqnorm n = 1)
+    (ho : ∀ a, dot (fderiv ℝ C.X q a) n = 0) :
+    chartTangent C.X q = (normalFunctional n).ker := by
+  have hle : chartTangent C.X q ≤ (normalFunctional n).ker := by
+    rintro v ⟨a,rfl⟩
+    exact LinearMap.mem_ker.mpr (ho a)
+  have hsurj : Function.Surjective (normalFunctional n) := by
+    intro x
+    refine ⟨x • n,?_⟩
+    change dot (x • n) n = x
+    rw [dot_smul_left,show dot n n = 1 from hn,mul_one]
+  have hr := (normalFunctional n).finrank_range_add_finrank_ker
+  rw [LinearMap.range_eq_top.mpr hsurj,Submodule.finrank_top] at hr
+  have h3 : Module.finrank ℝ V3 = 3 := by simp [V3,V,Module.finrank_pi]
+  have h1 : Module.finrank ℝ ℝ = 1 := by simp
+  rw [h3,h1] at hr
+  apply Submodule.eq_of_le_of_finrank_le hle
+  rw [t7_2_dimension C q hq]
+  omega
+
+-- Normal is a chartwise geometric normal field, with the hypotheses of
+-- the manuscript (not a hypothesis on its derivative or shape operator).
+structure ChartUnitNormal {S : Set V3} (C : SurfaceChart S) where
+  field : V2 → V3
+  smooth : ContDiffOn ℝ ∞ field C.U
+  unit : ∀ q ∈ C.U, sqnorm (field q) = 1
+  orthogonal : ∀ q ∈ C.U, ∀ a, dot (fderiv ℝ C.X q a) (field q) = 0
+
+theorem chartNormalDerivative_orthogonal {S : Set V3} {C : SurfaceChart S}
+    (N : ChartUnitNormal C) (q : V2) (hq : q ∈ C.U) (a : V2) :
+    dot (fderiv ℝ N.field q a) (N.field q) = 0 := by
+  have hnd := (N.smooth.contDiffAt (C.openU.mem_nhds hq)).differentiableAt (by simp)
+  let c : ℝ → V2 := fun t => q+t • a
+  have hc : HasDerivAt c a 0 := hasDerivAt_affine_line q a
+  have hc0 : c 0 = q := by simp [c]
+  have hn : HasDerivAt (N.field ∘ c) (fderiv ℝ N.field q a) 0 :=
+    hnd.hasFDerivAt.comp_hasDerivAt_of_eq 0 hc hc0
+  have hmem : ∀ᶠ t in 𝓝 (0:ℝ), c t ∈ C.U :=
+    hc.continuousAt (C.openU.mem_nhds (hc0.symm ▸ hq))
+  have hu : (fun t => sqnorm ((N.field ∘ c) t)) =ᶠ[𝓝 (0:ℝ)] fun _ => (1:ℝ) := by
+    filter_upwards [hmem] with t ht
+    exact N.unit _ ht
+  simpa [Function.comp_apply,hc0] using p10_2_normal_derivative hn hu
+
+theorem chartNormalDerivative_tangent {S : Set V3} {C : SurfaceChart S}
+    (N : ChartUnitNormal C) (q : V2) (hq : q ∈ C.U) (a : V2) :
+    fderiv ℝ N.field q a ∈ chartTangent C.X q := by
+  rw [chartTangent_eq_normalKernel C q hq (N.field q) (N.unit q hq) (N.orthogonal q hq)]
+  exact LinearMap.mem_ker.mpr (chartNormalDerivative_orthogonal N q hq a)
+
+def chartTangentEquiv {S : Set V3} (C : SurfaceChart S) (q : V2)
+    (hq : q ∈ C.U) : V2 ≃ₗ[ℝ] chartTangent C.X q :=
+  LinearEquiv.ofInjective (fderiv ℝ C.X q).toLinearMap (C.rankTwo q hq)
+
+-- The derivative of a chartwise normal, transported to the tangent space.
+-- Its range is proved to lie in the same tangent space.
+def chartShapeOperator {S : Set V3} {C : SurfaceChart S}
+    (N : ChartUnitNormal C) (q : V2) (hq : q ∈ C.U) :
+    chartTangent C.X q →ₗ[ℝ] chartTangent C.X q :=
+  -( (fderiv ℝ N.field q).toLinearMap.codRestrict (chartTangent C.X q)
+      (chartNormalDerivative_tangent N q hq)).comp
+      (chartTangentEquiv C q hq).symm.toLinearMap
+
+theorem chartShapeOperator_apply {S : Set V3} {C : SurfaceChart S}
+    (N : ChartUnitNormal C) (q : V2) (hq : q ∈ C.U) (a : V2) :
+    (chartShapeOperator N q hq (chartTangentEquiv C q hq a) : V3) =
+      -fderiv ℝ N.field q a := by
+  simp [chartShapeOperator]
+
+-- Differentiate orthogonality of the normal and an actual coordinate
+-- tangent vector; mixed derivatives are identified by Schwarz's theorem.
+theorem chartNormalDerivative_symmetric {S : Set V3} {C : SurfaceChart S}
+    (N : ChartUnitNormal C) (q : V2) (hq : q ∈ C.U) (a b : V2) :
+    dot (fderiv ℝ N.field q a) (fderiv ℝ C.X q b) =
+      dot (fderiv ℝ N.field q b) (fderiv ℝ C.X q a) := by
+  have hX : ContDiffAt ℝ 2 C.X q :=
+    (C.smooth.contDiffAt (C.openU.mem_nhds hq)).of_le (by simp)
+  have hn := (N.smooth.contDiffAt (C.openU.mem_nhds hq)).differentiableAt (by simp)
+  have hDX : DifferentiableAt ℝ (fderiv ℝ C.X) q :=
+    (hX.fderiv_right (m:=1) (by norm_num)).differentiableAt (by norm_num)
+  have hsym : fderiv ℝ (fderiv ℝ C.X) q a b =
+      fderiv ℝ (fderiv ℝ C.X) q b a :=
+    (hX.isSymmSndFDerivAt (by
+      rw [minSmoothness,if_pos (show IsRCLikeNormedField ℝ from inferInstance)])).eq _ _
+  have hdiff (u v : V2) :
+      dot (fderiv ℝ N.field q u) (fderiv ℝ C.X q v) =
+        -dot (N.field q) (fderiv ℝ (fderiv ℝ C.X) q u v) := by
+    let c : ℝ → V2 := fun t => q+t • u
+    have hc : HasDerivAt c u 0 := hasDerivAt_affine_line q u
+    have hc0 : c 0 = q := by simp [c]
+    have hN : HasDerivAt (N.field ∘ c) (fderiv ℝ N.field q u) 0 :=
+      hn.hasFDerivAt.comp_hasDerivAt_of_eq 0 hc hc0
+    have hD : HasDerivAt (fun t => fderiv ℝ C.X (c t) v)
+        (fderiv ℝ (fderiv ℝ C.X) q u v) 0 := by
+      exact (hDX.hasFDerivAt.comp_hasDerivAt_of_eq 0 hc hc0).clm_apply
+        (hasDerivAt_const (0:ℝ) v)
+    have hmem : ∀ᶠ t in 𝓝 (0:ℝ), c t ∈ C.U :=
+      hc.continuousAt (C.openU.mem_nhds (hc0.symm ▸ hq))
+    have hzero : (fun t => dot ((N.field ∘ c) t) (fderiv ℝ C.X (c t) v))
+        =ᶠ[𝓝 (0:ℝ)] fun _ => (0:ℝ) := by
+      filter_upwards [hmem] with t ht
+      exact (dot_comm _ _).trans (N.orthogonal (c t) ht v)
+    have h := (hasDerivAt_dot hN hD).unique
+      ((hasDerivAt_const (0:ℝ) (0:ℝ)).congr_of_eventuallyEq hzero)
+    simp only [Function.comp_apply,hc0] at h
+    linarith
+  rw [hdiff a b,hdiff b a,hsym]
+
+-- CUR-T-10.4 at every point of a chart, for the actual tangent-space
+-- operator. No symmetry premise is imposed on that operator.
+theorem t10_4_chartShape_selfAdjoint {S : Set V3} {C : SurfaceChart S}
+    (N : ChartUnitNormal C) (q : V2) (hq : q ∈ C.U)
+    (v w : chartTangent C.X q) :
+    dot (chartShapeOperator N q hq v : V3) (w : V3) =
+      dot (v : V3) (chartShapeOperator N q hq w : V3) := by
+  obtain ⟨a,rfl⟩ := (chartTangentEquiv C q hq).surjective v
+  obtain ⟨b,rfl⟩ := (chartTangentEquiv C q hq).surjective w
+  rw [chartShapeOperator_apply,chartShapeOperator_apply]
+  change dot (-fderiv ℝ N.field q a) (fderiv ℝ C.X q b) =
+    dot (fderiv ℝ C.X q a) (-fderiv ℝ N.field q b)
+  rw [← neg_one_smul ℝ,← neg_one_smul ℝ,dot_smul_left,dot_smul_right,
+    dot_comm (fderiv ℝ C.X q a) (fderiv ℝ N.field q b),
+    chartNormalDerivative_symmetric N q hq a b]
+
+def chartSecondForm {S : Set V3} {C : SurfaceChart S} (N : ChartUnitNormal C)
+    (q : V2) (hq : q ∈ C.U) (v w : chartTangent C.X q) : ℝ :=
+  dot (chartShapeOperator N q hq v : V3) (w : V3)
+
+theorem chartSecondForm_symmetric {S : Set V3} {C : SurfaceChart S}
+    (N : ChartUnitNormal C) (q : V2) (hq : q ∈ C.U)
+    (v w : chartTangent C.X q) :
+    chartSecondForm N q hq v w = chartSecondForm N q hq w v := by
+  unfold chartSecondForm
+  rw [t10_4_chartShape_selfAdjoint N q hq v w,dot_comm]
+
+/-! Full uniqueness of the globally defined planar curve, not merely
+uniqueness of its tangent. Interval-local smoothness remains separate. -/
+theorem t3_3_curve_unique_global (k : ℝ → ℝ) (α β T U : ℝ → V2) (s₀ : ℝ)
+    (hα : ∀ s, HasDerivAt α (T s) s) (hβ : ∀ s, HasDerivAt β (U s) s)
+    (hT : ∀ s, HasDerivAt T (k s • J (T s)) s)
+    (hU : ∀ s, HasDerivAt U (k s • J (U s)) s)
+    (hp : α s₀ = β s₀) (ht : T s₀ = U s₀) : α = β := by
+  have he := t3_3_tangent_unique k T U s₀ hT hU ht
+  have hz : ∀ s, HasDerivAt (fun t => α t-β t) 0 s := by
+    intro s
+    simpa [he] using (hα s).sub (hβ s)
+  funext s
+  have h := is_const_of_deriv_eq_zero
+    (fun t => (hz t).differentiableAt) (fun t => (hz t).deriv) s s₀
+  exact sub_eq_zero.mp (by simpa [hp] using h)
+
 end
 end Tokuron.CUR
 
@@ -4832,4 +4994,17 @@ namespace Tokuron.CUR
 #print axioms interval_dot_integrationByParts
 #print axioms velocityLengthVariation
 #print axioms length_firstVariation_velocity
+#print axioms normalFunctional
+#print axioms chartTangent_eq_normalKernel
+#print axioms ChartUnitNormal
+#print axioms chartNormalDerivative_orthogonal
+#print axioms chartNormalDerivative_tangent
+#print axioms chartTangentEquiv
+#print axioms chartShapeOperator
+#print axioms chartShapeOperator_apply
+#print axioms chartNormalDerivative_symmetric
+#print axioms t10_4_chartShape_selfAdjoint
+#print axioms chartSecondForm
+#print axioms chartSecondForm_symmetric
+#print axioms t3_3_curve_unique_global
 end Tokuron.CUR
