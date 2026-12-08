@@ -6268,7 +6268,7 @@ theorem intrinsicDistance_eq_zero_iff {S : Set V3} {p q : V3}
     have hh := p15_12_intrinsic_lower S p q
     rw [h] at hh
     by_contra hne
-    have hpos := enorm_pos (sub_ne_zero.mpr hne.symm)
+    have hpos := enorm_pos (sub_ne_zero.mpr (fun he => hne he.symm))
     exact (not_lt_of_ge hh) (ENNReal.ofReal_pos.mpr hpos)
   · rintro rfl
     exact intrinsicDistance_self p hp
@@ -6319,7 +6319,8 @@ theorem pi_norm_le_enorm {n : ℕ} (v : V n) : ‖v‖ ≤ enorm v := by
   have hsq := enorm_sq v
   have ha : |v i| ^ 2 = v i * v i := by rw [sq_abs,pow_two]
   have hnon : 0 ≤ enorm v := Real.sqrt_nonneg _
-  nlinarith [abs_nonneg (v i)]
+  change |v i| ≤ enorm v
+  exact (sq_le_sq₀ (abs_nonneg _) hnon).mp (by rw [ha,hsq]; exact hi)
 
 theorem p15_12_actual_local_distance_bound {S : Set V3} (C : SurfaceChart S)
     (p : V2) (hp : p ∈ C.U) :
@@ -6346,7 +6347,7 @@ theorem p15_12_actual_local_distance_bound {S : Set V3} (C : SurfaceChart S)
     let y := p+t • (q-p)
     have hx : x ∈ W := (hball (chartSegment_mem_ball p q r hr hq s hs)).2
     have hy : y ∈ W := (hball (chartSegment_mem_ball p q r hr hq t ht)).2
-    have h := hLip.dist_le_mul hy hx
+    have h := hLip.dist_le_mul y hy x hx
     rw [dist_eq_norm,dist_eq_norm] at h
     have hleft : ‖f y - f x‖ = enorm (C.X y - C.X x) := by
       change ‖euclideanLift 3 (C.X y) - euclideanLift 3 (C.X x)‖ = _
