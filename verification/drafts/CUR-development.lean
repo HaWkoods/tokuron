@@ -4655,6 +4655,128 @@ theorem t3_3_curve_unique_global (k : ℝ → ℝ) (α β T U : ℝ → V2) (s�
     (fun t => (hz t).differentiableAt) (fun t => (hz t).deriv) s s₀
   exact sub_eq_zero.mp (by simpa [hp] using h)
 
+
+/-! The metric-only curvature expression is constructed from the actual
+first fundamental form. Equality of metric germs now implies equality
+of that expression, including the differentiated Christoffel terms.
+Identification with the geometric determinant of the shape operator
+still requires the geometric Gauss equation. -/
+
+def chartRiemann (X : V2 → V3) (q : V2) (l k i j : Fin 2) : ℝ :=
+  coordinateDerivative (fun x => chartChristoffel X x l j k) i q -
+  coordinateDerivative (fun x => chartChristoffel X x l i k) j q +
+  ∑ m : Fin 2, (chartChristoffel X q m j k * chartChristoffel X q l i m -
+      chartChristoffel X q m i k * chartChristoffel X q l j m)
+
+def metricGaussCurvature (X : V2 → V3) (q : V2) : ℝ :=
+  (∑ l : Fin 2, chartMetric X q 0 l * chartRiemann X q l 1 0 1) /
+    (chartMetric X q).det
+
+theorem chartRiemann_eq_of_metric_on_open (X Y : V2 → V3)
+    (U : Set V2) (hU : IsOpen U) (q : V2) (hq : q ∈ U)
+    (h : EqOn (chartMetric X) (chartMetric Y) U) (l k i j : Fin 2) :
+    chartRiemann X q l k i j = chartRiemann Y q l k i j := by
+  have hΓ (x : V2) (hx : x ∈ U) :
+      chartChristoffel X x = chartChristoffel Y x := by
+    apply chartChristoffel_eq_of_metric_germ
+    filter_upwards [hU.mem_nhds hx] with y hy
+    exact h hy
+  have hd (a b c d : Fin 2) :
+      coordinateDerivative (fun x => chartChristoffel X x a b c) d q =
+      coordinateDerivative (fun x => chartChristoffel Y x a b c) d q := by
+    have he : (fun x => chartChristoffel X x a b c) =ᶠ[𝓝 q]
+        (fun x => chartChristoffel Y x a b c) := by
+      filter_upwards [hU.mem_nhds hq] with x hx
+      rw [hΓ x hx]
+    unfold coordinateDerivative
+    rw [he.fderiv_eq]
+  unfold chartRiemann
+  rw [hd,hd,hΓ q hq]
+
+theorem metricGaussCurvature_eq_of_metric_on_open (X Y : V2 → V3)
+    (U : Set V2) (hU : IsOpen U) (q : V2) (hq : q ∈ U)
+    (h : EqOn (chartMetric X) (chartMetric Y) U) :
+    metricGaussCurvature X q = metricGaussCurvature Y q := by
+  unfold metricGaussCurvature
+  rw [h hq]
+  congr 1
+  apply Finset.sum_congr rfl
+  intro l _
+  rw [chartRiemann_eq_of_metric_on_open X Y U hU q hq h l 1 0 1]
+
+-- If the geometric Gauss equation has been established, its contraction
+-- identifies the two curvature expressions. This is an explicit bridge,
+-- not an unconditional proof of the Gauss equation.
+theorem metricGaussCurvature_eq_shapeEntries (X : V2 → V3) (q : V2)
+    (E F H L N P : ℝ)
+    (hG : chartMetric X q = !![E,F;F,H])
+    (hdet : E*H-F^2 ≠ 0)
+    (hGauss : (∑ l : Fin 2, chartMetric X q 0 l * chartRiemann X q l 1 0 1)
+      = L*P-N^2) :
+    metricGaussCurvature X q = gaussian (shapeEntries E F H L N P) := by
+  unfold metricGaussCurvature
+  rw [hGauss,hG,Matrix.det_fin_two,p12_10_det E F H L N P hdet]
+  simp
+  <;> ring
+
+/-! Tangent space of a regular level set: the reverse inclusion follows
+from rank-nullity, not from assuming all kernel vectors are velocities. -/
+theorem chartTangent_eq_levelKernel {S : Set V3} (C : SurfaceChart S)
+    (q : V2) (hq : q ∈ C.U) (f : V3 → ℝ) (c : ℝ)
+    (hf : DifferentiableAt ℝ f (C.X q))
+    (hreg : fderiv ℝ f (C.X q) ≠ 0)
+    (hlevel : ∀ x ∈ C.U, f (C.X x) = c) :
+    chartTangent C.X q = (fderiv ℝ f (C.X q)).toLinearMap.ker := by
+  let D := (fderiv ℝ f (C.X q)).toLinearMap
+  have hle : chartTangent C.X q ≤ D.ker := by
+    rintro v ⟨a,rfl⟩
+    let γ : ℝ → V3 := fun t => C.X (q+t • a)
+    have hdX := (C.smooth.contDiffAt (C.openU.mem_nhds hq)).differentiableAt (by simp)
+    have hγ : HasDerivAt γ (fderiv ℝ C.X q a) 0 :=
+      hdX.hasFDerivAt.comp_hasDerivAt_of_eq 0 (hasDerivAt_affine_line q a) (by simp)
+    have hγ0 : γ 0 = C.X q := by simp [γ]
+    have hmem : ∀ᶠ t in 𝓝 (0:ℝ), q+t • a ∈ C.U :=
+      (hasDerivAt_affine_line q a).continuousAt (C.openU.mem_nhds (by simpa using hq))
+    have he : f ∘ γ =ᶠ[𝓝 (0:ℝ)] (fun _ => c) := by
+      filter_upwards [hmem] with t ht
+      exact hlevel _ ht
+    have hf' : DifferentiableAt ℝ f (γ 0) := by rw [hγ0]; exact hf
+    have hh := c7_3_kernel f γ (fderiv ℝ C.X q a) c 0 hγ hf' he
+    rw [hγ0] at hh
+    exact LinearMap.mem_ker.mpr hh
+  have hD : D ≠ 0 := by
+    intro h
+    apply hreg
+    ext v
+    exact congrArg (fun L : V3 →ₗ[ℝ] ℝ => L v) h
+  have hn : ∃ v : V3, D v ≠ 0 := by
+    by_contra! hz
+    apply hD
+    ext v
+    exact hz v
+  obtain ⟨v,hv⟩ := hn
+  have hsurj : Function.Surjective D := by
+    intro x
+    refine ⟨(x / D v) • v,?_⟩
+    rw [map_smul,smul_eq_mul,div_mul_cancel₀ _ hv]
+  have hr := D.finrank_range_add_finrank_ker
+  rw [LinearMap.range_eq_top.mpr hsurj,Submodule.finrank_top] at hr
+  have h3 : Module.finrank ℝ V3 = 3 := by simp [V3,V,Module.finrank_pi]
+  have h1 : Module.finrank ℝ ℝ = 1 := by simp
+  rw [h3,h1] at hr
+  apply Submodule.eq_of_le_of_finrank_le hle
+  rw [t7_2_dimension C q hq]
+  omega
+
+theorem levelTangent_eq_kernel {S : Set V3} (C : SurfaceChart S)
+    (q : V2) (hq : q ∈ C.U) (f : V3 → ℝ) (c : ℝ)
+    (hf : DifferentiableAt ℝ f (C.X q))
+    (hreg : fderiv ℝ f (C.X q) ≠ 0)
+    (hlevel : ∀ x ∈ C.U, f (C.X x) = c) :
+    tangentVelocities S (C.X q) =
+      ((fderiv ℝ f (C.X q)).toLinearMap.ker : Set V3) := by
+  rw [t7_2_tangent_range C q hq,chartTangent_eq_levelKernel C q hq f c hf hreg hlevel]
+
 end
 end Tokuron.CUR
 
@@ -5007,4 +5129,11 @@ namespace Tokuron.CUR
 #print axioms chartSecondForm
 #print axioms chartSecondForm_symmetric
 #print axioms t3_3_curve_unique_global
+#print axioms chartRiemann
+#print axioms metricGaussCurvature
+#print axioms chartRiemann_eq_of_metric_on_open
+#print axioms metricGaussCurvature_eq_of_metric_on_open
+#print axioms metricGaussCurvature_eq_shapeEntries
+#print axioms chartTangent_eq_levelKernel
+#print axioms levelTangent_eq_kernel
 end Tokuron.CUR
