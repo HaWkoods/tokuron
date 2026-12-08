@@ -678,6 +678,7 @@ theorem affine_difference {A : ℝ → E →L[ℝ] E} {b : ℝ → E} {I : Set �
   intro t ht
   have H := (hy t ht).sub (hz t ht)
   convert H using 1
+  change A t (y t - z t) = (A t (y t) + b t) - (A t (z t) + b t)
   rw [map_sub]
   abel
 
@@ -688,6 +689,7 @@ theorem affine_add_homogeneous {A : ℝ → E →L[ℝ] E} {b : ℝ → E}
   intro t ht
   have H := (hy t ht).add (hz t ht)
   convert H using 1
+  change A t (y t + z t) + b t = (A t (y t) + b t) + A t (z t)
   rw [map_add]
   abel
 
