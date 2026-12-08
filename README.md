@@ -55,6 +55,8 @@
 
 ## 公開レジュメ
 
+- [確率論Ⅰ（第2稿・改訂確認版・A4・30頁・全15回）](docs/pdf-revised/PRO1.pdf) — [原稿](lectures/PRO1/main.tex) — [改訂・公開記録](verification/drafts/PRO1-pdf-revision-002.md)。先行開発Lean17宣言の実行・公理監査は成功。第2稿全217知識項目の意味照合・全対象形式検証・先行参照照合・独立数学査読は未完了。正式完成版ではない。
+
 - [常微分方程式論Ⅰ（第2稿・改訂確認版・A4・31頁・全15回）](docs/pdf-revised/ODE1.pdf) — [原稿](lectures/ODE1/main.tex) — [改訂・公開記録](verification/drafts/ODE1-pdf-revision-002.md)。既存開発Lean69宣言の成功は旧コードの履歴であり、第2稿全体の形式検証・独立数学査読は未完了。正式完成版ではない。
 
 - [曲線と曲面（Lean検証後改訂確認版・A4・34頁・全15回）](docs/pdf-revised/CUR.pdf) — [原稿](lectures/CUR/main.tex) — [改訂・組版・公開記録](verification/drafts/CUR-pdf-revision-019.md)。開発版Lean検証019は567宣言すべて成功。原稿全105対象の意味照合・独立数学査読は未完了。正式完成版ではない。
