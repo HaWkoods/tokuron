@@ -7817,6 +7817,39 @@ theorem t15_4_actual_chart_stationary_implies_geodesic {S : Set V3}
   have hh := h.unique (hstat V)
   exact neg_eq_zero.mp hh
 
+
+-- CUR-P-15.9: actual polygonal-length minimum implies stationarity
+-- for each admissible variation, with the variation derivative proved
+-- by the smooth-family formula, not assumed.
+open MeasureTheory in
+theorem p15_9_actual_minimum_stationary {S : Set V3} {γ : ℝ → V3}
+    {a b : ℝ} (hab : a < b)
+    (hunit : ∀ t ∈ Icc a b, sqnorm (deriv γ t) = 1)
+    (V : SurfaceVariation S γ a b)
+    (hmin : IsLocalMin (fun e => realCurveLength (fun t => V.F (e,t)) a b) 0) :
+    HasDerivAt (fun e => realCurveLength (fun t => V.F (e,t)) a b) 0 0 := by
+  have he : (fun t => V.F (0,t)) = γ := funext V.initial
+  have h := smoothFamily_firstVariation_local V.F a b hab V.O V.openO V.central
+    V.smooth (by rw [he]; exact hunit) V.fixed_left V.fixed_right
+  have hz := p15_9_stationary_scalar _ _ _ hmin h
+  rw [hz] at h
+  exact h
+
+-- Local minimum yields the actual geometric orthogonality condition
+-- on a chart, rather than only a scalar derivative equation.
+-- Global localization of the converse to T-15.4 is a separate obligation.
+theorem p15_9_actual_chart_minimum {S : Set V3}
+    (C : SurfaceChart S) (c : ℝ → V2) (a b : ℝ) (hab : a < b)
+    (hc : ContDiff ℝ ∞ c) (hmap : MapsTo c (Icc a b) C.U)
+    (hunit : ∀ t ∈ Icc a b, sqnorm (deriv (C.X ∘ c) t) = 1)
+    (hmin : ∀ V : SurfaceVariation S (C.X ∘ c) a b,
+      IsLocalMin (fun e => realCurveLength (fun t => V.F (e,t)) a b) 0) :
+    ∀ t ∈ Ioo a b, ∀ w ∈ tangentVelocities S (C.X (c t)),
+      dot (deriv (deriv (C.X ∘ c)) t) w = 0 := by
+  apply t15_4_actual_chart_stationary_implies_geodesic C c a b hab hc hmap hunit
+  intro V
+  exact p15_9_actual_minimum_stationary hab hunit V (hmin V)
+
 end
 end Tokuron.CUR
 
@@ -8339,4 +8372,6 @@ namespace Tokuron.CUR
 #print axioms t15_4_actual_geodesic_stationary
 #print axioms chartVariation_surfaceVariation
 #print axioms t15_4_actual_chart_stationary_implies_geodesic
+#print axioms p15_9_actual_minimum_stationary
+#print axioms p15_9_actual_chart_minimum
 end Tokuron.CUR
