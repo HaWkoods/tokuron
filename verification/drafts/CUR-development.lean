@@ -5188,6 +5188,199 @@ theorem p13_1_actual_weingarten_formula {S : Set V3} {C : SurfaceChart S}
     ring
   rw [h,he,map_neg]
 
+
+/-! The geometric moving frame and its differentiated equations.
+Smoothness of the coefficient fields follows from the nonzero metric
+determinant; it is not an extra hypothesis on the surface. -/
+
+theorem chartCoordinateDerivative_smoothAt {S : Set V3} (C : SurfaceChart S)
+    (q : V2) (hq : q ∈ C.U) (i : Fin 2) :
+    ContDiffAt ℝ ∞ (coordinateDerivative C.X i) q := by
+  exact ((C.smooth.contDiffAt (C.openU.mem_nhds hq)).fderiv_right (m:=∞)
+    (by simp)).clm_apply contDiffAt_const
+
+theorem chartHessian_smoothAt {S : Set V3} (C : SurfaceChart S)
+    (q : V2) (hq : q ∈ C.U) (i j : Fin 2) :
+    ContDiffAt ℝ ∞ (fun x => chartHessian C.X x i j) q := by
+  have h := (C.smooth.contDiffAt (C.openU.mem_nhds hq)).fderiv_right (m:=∞) (by simp)
+  exact (((h.fderiv_right (m:=∞) (by simp)).clm_apply contDiffAt_const).clm_apply contDiffAt_const)
+
+theorem chartMetric_entry_smoothAt {S : Set V3} (C : SurfaceChart S)
+    (q : V2) (hq : q ∈ C.U) (i j : Fin 2) :
+    ContDiffAt ℝ ∞ (fun x => chartMetric C.X x i j) q := by
+  have hi := chartCoordinateDerivative_smoothAt C q hq i
+  have hj := chartCoordinateDerivative_smoothAt C q hq j
+  simp only [chartMetric_entry,dot]
+  fun_prop
+
+theorem chartMetric_inv_entry_smoothAt {S : Set V3} (C : SurfaceChart S)
+    (q : V2) (hq : q ∈ C.U) (i j : Fin 2) :
+    ContDiffAt ℝ ∞ (fun x => (chartMetric C.X x)⁻¹ i j) q := by
+  have h (a b : Fin 2) := chartMetric_entry_smoothAt C q hq a b
+  have hd : ContDiffAt ℝ ∞ (fun x => (chartMetric C.X x).det) q := by
+    simp only [Matrix.det_fin_two]
+    fun_prop
+  have hi := hd.inv (chartMetric_det_ne_zero C q hq)
+  simp only [Matrix.inv_def,Ring.inverse_eq_inv',Matrix.adjugate_fin_two,Matrix.smul_apply,smul_eq_mul]
+  fin_cases i <;> fin_cases j <;> simp <;> fun_prop
+
+theorem chartSecondCoefficient_smoothAt {S : Set V3} {C : SurfaceChart S}
+    (N : ChartUnitNormal C) (q : V2) (hq : q ∈ C.U) (i j : Fin 2) :
+    ContDiffAt ℝ ∞ (fun x => chartSecondCoefficient N x i j) q := by
+  have h := chartHessian_smoothAt C q hq i j
+  have hn := N.smooth.contDiffAt (C.openU.mem_nhds hq)
+  unfold chartSecondCoefficient dot
+  fun_prop
+
+theorem chartShapeCoefficients_smoothAt {S : Set V3} {C : SurfaceChart S}
+    (N : ChartUnitNormal C) (q : V2) (hq : q ∈ C.U) (i l : Fin 2) :
+    ContDiffAt ℝ ∞ (fun x => chartShapeCoefficients N x i l) q := by
+  have hg (a b : Fin 2) := chartMetric_inv_entry_smoothAt C q hq a b
+  have hb (a b : Fin 2) := chartSecondCoefficient_smoothAt N q hq a b
+  simp only [chartShapeCoefficients,Matrix.mulVec,dotProduct,Fin.sum_univ_succ]
+  fun_prop
+
+theorem chartChristoffel_smoothAt {S : Set V3} (C : SurfaceChart S)
+    (q : V2) (hq : q ∈ C.U) (l i j : Fin 2) :
+    ContDiffAt ℝ ∞ (fun x => chartChristoffel C.X x l i j) q := by
+  have hg (a b : Fin 2) := chartMetric_inv_entry_smoothAt C q hq a b
+  have hm (a b c : Fin 2) :
+      ContDiffAt ℝ ∞ (coordinateDerivative (fun x => chartMetric C.X x a b) c) q :=
+    ((chartMetric_entry_smoothAt C q hq a b).fderiv_right (m:=∞)
+      (by simp)).clm_apply contDiffAt_const
+  simp only [chartChristoffel,christoffel,Fin.sum_univ_succ]
+  fun_prop
+
+def chartMovingFrame {S : Set V3} {C : SurfaceChart S}
+    (N : ChartUnitNormal C) (q : V2) : Mat3 :=
+  fun l k => ![coordinateDerivative C.X 0 q l,
+    coordinateDerivative C.X 1 q l,N.field q l] k
+
+def chartMovingConnection {S : Set V3} {C : SurfaceChart S}
+    (N : ChartUnitNormal C) (i : Fin 2) (q : V2) : Mat3 :=
+  frameConnection (chartChristoffel C.X q) (chartSecondCoefficient N q)
+    (fun l k => chartShapeCoefficients N q k l) i
+
+theorem chartMovingFrame_smoothAt {S : Set V3} {C : SurfaceChart S}
+    (N : ChartUnitNormal C) (q : V2) (hq : q ∈ C.U) :
+    ContDiffAt ℝ ∞ (chartMovingFrame N) q := by
+  apply contDiffAt_pi.mpr
+  intro l
+  apply contDiffAt_pi.mpr
+  intro k
+  have h0 := chartCoordinateDerivative_smoothAt C q hq 0
+  have h1 := chartCoordinateDerivative_smoothAt C q hq 1
+  have hn := N.smooth.contDiffAt (C.openU.mem_nhds hq)
+  fin_cases k <;> simp [chartMovingFrame] <;> fun_prop
+
+theorem chartMovingConnection_smoothAt {S : Set V3} {C : SurfaceChart S}
+    (N : ChartUnitNormal C) (q : V2) (hq : q ∈ C.U) (i : Fin 2) :
+    ContDiffAt ℝ ∞ (chartMovingConnection N i) q := by
+  apply contDiffAt_pi.mpr
+  intro l
+  apply contDiffAt_pi.mpr
+  intro k
+  have hΓ (a b c : Fin 2) := chartChristoffel_smoothAt C q hq a b c
+  have hb (a b : Fin 2) := chartSecondCoefficient_smoothAt N q hq a b
+  have hS (a b : Fin 2) := chartShapeCoefficients_smoothAt N q hq a b
+  fin_cases l <;> fin_cases k <;> simp [chartMovingConnection,frameConnection] <;> fun_prop
+
+-- A coordinate basis and a unit normal form an actual basis of R^3.
+-- Prove injectivity of left multiplication using orthogonality and rank.
+theorem chartMovingFrame_left_injective {S : Set V3} {C : SurfaceChart S}
+    (N : ChartUnitNormal C) (q : V2) (hq : q ∈ C.U) :
+    Function.Injective (matProd (chartMovingFrame N q)) := by
+  intro A B hab
+  have hcol (j : Fin 3) :
+      fderiv ℝ C.X q (![A 0 j,A 1 j]:V2) + A 2 j • N.field q =
+        fderiv ℝ C.X q (![B 0 j,B 1 j]:V2) + B 2 j • N.field q := by
+    funext l
+    have hh := congrFun (congrFun hab l) j
+    rw [linearMap2_columns,linearMap2_columns]
+    simpa [matProd,chartMovingFrame,coordinateDerivative,Fin.sum_univ_succ,
+      Pi.add_apply,Pi.smul_apply,smul_eq_mul,mul_comm,add_assoc] using hh
+  have hlast (j : Fin 3) : A 2 j = B 2 j := by
+    have h := congrArg (fun x => dot x (N.field q)) (hcol j)
+    simp only [dot_add_left,dot_smul_left,N.orthogonal q hq,
+      show dot (N.field q) (N.field q) = 1 from N.unit q hq,
+      mul_one,zero_add] at h
+    exact h
+  have hab2 (j : Fin 3) : (![A 0 j,A 1 j]:V2) = ![B 0 j,B 1 j] := by
+    apply C.rankTwo q hq
+    apply add_right_cancel (a := A 2 j • N.field q)
+    rw [hlast]
+    simpa [hlast] using hcol j
+  funext i j
+  fin_cases i
+  · exact congrFun (hab2 j) 0
+  · exact congrFun (hab2 j) 1
+  · exact hlast j
+
+theorem chartMovingFrame_derivative {S : Set V3} {C : SurfaceChart S}
+    (N : ChartUnitNormal C) (q : V2) (hq : q ∈ C.U) (i : Fin 2) :
+    coordinateDerivative (chartMovingFrame N) i q =
+      matProd (chartMovingFrame N q) (chartMovingConnection N i q) := by
+  have hF := (chartMovingFrame_smoothAt N q hq).differentiableAt (by simp)
+  have hfd := hasDerivAt_direction (chartMovingFrame N) i q hF
+  have hX : ContDiffAt ℝ 2 C.X q :=
+    (C.smooth.contDiffAt (C.openU.mem_nhds hq)).of_le (by simp)
+  have hDX := (hX.fderiv_right (m:=1) (by norm_num)).differentiableAt (by norm_num)
+  have hcol (k : Fin 2) :
+      HasDerivAt (fun t : ℝ => coordinateDerivative C.X k (q+t • coordinateBasis i))
+        (chartHessian C.X q i k) 0 := by
+    simpa [chartHessian,coordinateDerivative] using
+      (hasDerivAt_direction (fderiv ℝ C.X) i q hDX).clm_apply
+        (hasDerivAt_const (0:ℝ) (coordinateBasis k))
+  have hn := hasDerivAt_direction N.field i q
+    ((N.smooth.contDiffAt (C.openU.mem_nhds hq)).differentiableAt (by simp))
+  have hG (k : Fin 2) := p13_1_actual_gauss_formula N q hq i k
+  have hW := p13_1_actual_weingarten_formula N q hq i
+  funext l k
+  have h' := (hasDerivAt_pi.mp ((hasDerivAt_pi.mp hfd) l)) k
+  fin_cases k
+  · have hv := h'.unique (by
+        simpa [chartMovingFrame] using (hasDerivAt_pi.mp (hcol 0)) l)
+    rw [hv]
+    have he := congrFun (hG 0) l
+    rw [linearMap2_columns] at he
+    simpa [chartMovingFrame,chartMovingConnection,frameConnection,matProd,
+      Fin.sum_univ_succ,coordinateDerivative,Pi.add_apply,Pi.smul_apply,
+      smul_eq_mul,mul_comm,add_assoc] using he
+  · have hv := h'.unique (by
+        simpa [chartMovingFrame] using (hasDerivAt_pi.mp (hcol 1)) l)
+    rw [hv]
+    have he := congrFun (hG 1) l
+    rw [linearMap2_columns] at he
+    simpa [chartMovingFrame,chartMovingConnection,frameConnection,matProd,
+      Fin.sum_univ_succ,coordinateDerivative,Pi.add_apply,Pi.smul_apply,
+      smul_eq_mul,mul_comm,add_assoc] using he
+  · have hv := h'.unique (by
+        simpa [chartMovingFrame] using (hasDerivAt_pi.mp hn) l)
+    rw [hv]
+    have he := congrFun hW l
+    rw [linearMap2_columns] at he
+    simp [chartMovingFrame,chartMovingConnection,frameConnection,matProd,
+      Fin.sum_univ_succ,coordinateDerivative,Pi.add_apply,Pi.smul_apply,
+      smul_eq_mul] at he ⊢
+    linarith only [he]
+
+-- Actual mixed-derivative compatibility, with no assumed Gauss identity.
+theorem chartMovingConnection_compatible {S : Set V3} {C : SurfaceChart S}
+    (N : ChartUnitNormal C) (q : V2) (hq : q ∈ C.U) :
+    coordinateDerivative (chartMovingConnection N 1) 0 q -
+      coordinateDerivative (chartMovingConnection N 0) 1 q +
+      matProd (chartMovingConnection N 0 q) (chartMovingConnection N 1 q) -
+      matProd (chartMovingConnection N 1 q) (chartMovingConnection N 0 q) = 0 := by
+  apply frameCompatibility_of_derivatives (chartMovingFrame N)
+  · exact (chartMovingFrame_smoothAt N q hq).of_le (by simp)
+  · exact (chartMovingConnection_smoothAt N q hq 0).differentiableAt (by simp)
+  · exact (chartMovingConnection_smoothAt N q hq 1).differentiableAt (by simp)
+  · exact chartMovingFrame_left_injective N q hq
+  · filter_upwards [C.openU.mem_nhds hq] with x hx
+    exact chartMovingFrame_derivative N x hx 0
+  · filter_upwards [C.openU.mem_nhds hq] with x hx
+    exact chartMovingFrame_derivative N x hx 1
+
 end
 end Tokuron.CUR
 
@@ -5570,4 +5763,18 @@ namespace Tokuron.CUR
 #print axioms chartNormalDerivative_pairing
 #print axioms chartShapeCoefficients
 #print axioms p13_1_actual_weingarten_formula
+#print axioms chartCoordinateDerivative_smoothAt
+#print axioms chartHessian_smoothAt
+#print axioms chartMetric_entry_smoothAt
+#print axioms chartMetric_inv_entry_smoothAt
+#print axioms chartSecondCoefficient_smoothAt
+#print axioms chartShapeCoefficients_smoothAt
+#print axioms chartChristoffel_smoothAt
+#print axioms chartMovingFrame
+#print axioms chartMovingConnection
+#print axioms chartMovingFrame_smoothAt
+#print axioms chartMovingConnection_smoothAt
+#print axioms chartMovingFrame_left_injective
+#print axioms chartMovingFrame_derivative
+#print axioms chartMovingConnection_compatible
 end Tokuron.CUR
