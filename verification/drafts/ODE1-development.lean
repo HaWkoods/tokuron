@@ -1074,7 +1074,7 @@ theorem picard_iterate_estimate {f : ℝ → E → E} {a b : ℝ} {t₀ : Icc a 
     (hf : IsPicardLindelof f t₀ x₀ R r L K) (hx : x ∈ closedBall x₀ r)
     (α β : ODE.FunSpace t₀ x₀ r L) (n : ℕ) :
     dist ((ODE.FunSpace.next hf hx)^[n] α) ((ODE.FunSpace.next hf hx)^[n] β) ≤
-      (K * max (b - t₀) (t₀ - a)) ^ n / n ! * dist α β :=
+      (K * max (b - t₀) (t₀ - a)) ^ n / (Nat.factorial n : ℝ) * dist α β :=
   ODE.FunSpace.dist_iterate_next_iterate_next_le hf hx α β n
 
 -- The usual first-iterate contraction estimate is the n = 1 case
