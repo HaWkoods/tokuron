@@ -7145,7 +7145,8 @@ theorem chartVariation_admissible {S : Set V3} (C : SurfaceChart S)
     simpa using hmap ht
   obtain ⟨U,W,hU,hW,h0,hD,hUW⟩ :=
     generalized_tube_lemma isCompact_singleton isCompact_Icc hO hsub
-  obtain ⟨δ,hδ,hball⟩ := Metric.mem_nhds_iff.mp (hU.mem_nhds (h0 (by simp)))
+  have h0U : (0:ℝ) ∈ U := h0 (by simp)
+  obtain ⟨δ,hδ,hball⟩ := Metric.mem_nhds_iff.mp (hU.mem_nhds h0U)
   have hdom : MapsTo F (Ioo (-δ) δ ×ˢ Icc a b) C.U := by
     rintro ⟨e,t⟩ ⟨he,ht⟩
     apply hUW
@@ -7197,7 +7198,9 @@ theorem chartVariation_velocity_derivative {S : Set V3} (C : SurfaceChart S)
       (fun e : ℝ => A (c t+e • v t) (deriv c t+e • deriv v t))
       (deriv (fun s => A (c s) (v s)) t) 0 := by
     convert hder using 1
-    rw [hvar.deriv]
+    have hvar' : deriv (fun s => A (c s) (v s)) t =
+        fderiv ℝ A (c t) (deriv c t) (v t) + A (c t) (deriv v t) := hvar.deriv
+    rw [hvar']
     simp only [zero_smul,add_zero]
     rw [hs]
   have he : (fun e => deriv (chartVariation C c v e) t) =ᶠ[𝓝 (0:ℝ)]
@@ -7215,6 +7218,8 @@ theorem chartVariation_velocity_derivative {S : Set V3} (C : SurfaceChart S)
 -- Fundamental lemma for the actual coordinate tangent test fields:
 -- a continuous acceleration orthogonal in the integral sense to
 -- all such fields is pointwise orthogonal to the tangent plane.
+set_option maxHeartbeats 8000000 in
+open MeasureTheory in
 theorem chartStationarity_detects_tangent {S : Set V3} (C : SurfaceChart S)
     (c : ℝ → V2) (A : ℝ → V3) (a b : ℝ) (hab : a < b)
     (hc : ContinuousOn c (Icc a b)) (hA : ContinuousOn A (Icc a b))
@@ -7230,7 +7235,7 @@ theorem chartStationarity_detects_tangent {S : Set V3} (C : SurfaceChart S)
   obtain ⟨u,rfl⟩ := hw
   let f : ℝ → ℝ := fun s => dot (A s) (fderiv ℝ C.X (c s) u)
   have hder : ContinuousOn (fderiv ℝ C.X) C.U :=
-    (C.smooth.fderiv_of_isOpen C.openU (m:=1) (by simp)).continuousOn
+    C.smooth.continuousOn_fderiv_of_isOpen C.openU (by simp)
   have hfu : ContinuousOn (fun s => fderiv ℝ C.X (c s) u) (Icc a b) :=
     (hder.comp hc hmap).clm_apply continuousOn_const
   have hf : ContinuousOn f (Icc a b) := dot_continuous.comp_continuousOn (hA.prodMk hfu)
@@ -7257,8 +7262,9 @@ theorem chartStationarity_detects_tangent {S : Set V3} (C : SurfaceChart S)
       rw [map_smul,dot_smul_right]
       exact mul_comm _ _
     rwa [he] at hh
-  exact fundamental_variation_lemma (Icc a b) isCompact_Icc f hf hzero t
+  have hft := fundamental_variation_lemma (Icc a b) isCompact_Icc f hf hzero t
     (by rwa [interior_Icc])
+  exact hft
 
 
 section LocalFirstVariation
