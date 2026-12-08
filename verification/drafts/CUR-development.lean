@@ -4929,6 +4929,76 @@ theorem t12_1_chart_euler {S : Set V3} {C : SurfaceChart S}
   simp only [dot_add_left,dot_add_right,dot_smul_left,dot_smul_right,hb]
   norm_num <;> ring
 
+
+/-! Independence of the shape operator from the chart for a fixed
+geometric normal field. The actual local inverse of the second chart
+lifts the same surface curve, so no equality of derivatives is assumed. -/
+
+theorem chartTangent_eq_of_same_point {S : Set V3} (C D : SurfaceChart S)
+    (q r : V2) (hq : q ∈ C.U) (hr : r ∈ D.U) (hp : C.X q = D.X r) :
+    chartTangent C.X q = chartTangent D.X r := by
+  apply SetLike.coe_injective
+  rw [← t7_2_tangent_range C q hq, hp, t7_2_tangent_range D r hr]
+
+theorem chartNormalDerivative_chart_independent {S : Set V3}
+    (C D : SurfaceChart S) (q r : V2) (hq : q ∈ C.U) (hr : r ∈ D.U)
+    (hp : C.X q = D.X r) (n : V3 → V3) (hn : GlobalNormal S n)
+    (a b : V2) (hv : fderiv ℝ C.X q a = fderiv ℝ D.X r b) :
+    fderiv ℝ (n ∘ C.X) q a = fderiv ℝ (n ∘ D.X) r b := by
+  let c : ℝ → V2 := fun t => q+t • a
+  let γ : ℝ → V3 := C.X ∘ c
+  have hc : HasDerivAt c a 0 := hasDerivAt_affine_line q a
+  have hc0 : c 0 = q := by simp [c]
+  have hγ0 : γ 0 = C.X q := by simp [γ,hc0]
+  have hC := (C.smooth.contDiffAt (C.openU.mem_nhds hq)).differentiableAt (by simp)
+  have hγ : HasDerivAt γ (fderiv ℝ C.X q a) 0 :=
+    hC.hasFDerivAt.comp_hasDerivAt_of_eq 0 hc hc0.symm
+  obtain ⟨O,g,hO,hpO,hg,he⟩ := chart_inverse_local_extension D r hr
+  have hγO : γ 0 ∈ O := by rw [hγ0,hp]; exact hpO
+  have hmem : ∀ᶠ t in 𝓝 (0:ℝ), γ t ∈ S ∩ O := by
+    filter_upwards [hc.continuousAt (C.openU.mem_nhds (hc0.symm ▸ hq)),
+      hγ.continuousAt (hO.mem_nhds hγO)] with t ht ho
+    exact ⟨C.W_subset (C.mapsTo ht),ho⟩
+  let δ : ℝ → V2 := g ∘ γ
+  have hdg := (hg.contDiffAt (hO.mem_nhds hγO)).differentiableAt (by simp)
+  have hδ := hdg.hasFDerivAt.comp_hasDerivAt 0 hγ
+  have hδ0 : δ 0 = r := by
+    change g (γ 0) = r
+    rw [hγ0,hp,(he _ ⟨D.W_subset (D.mapsTo hr),hpO⟩).2,D.leftInv r hr]
+  have hcurve : γ =ᶠ[𝓝 (0:ℝ)] D.X ∘ δ := by
+    filter_upwards [hmem] with t ht
+    have h := he (γ t) ht
+    change γ t = D.X (g (γ t))
+    rw [h.2,D.rightInv _ h.1]
+  have hD := (D.smooth.contDiffAt (D.openU.mem_nhds hr)).differentiableAt (by simp)
+  have hDγ := hD.hasFDerivAt.comp_hasDerivAt_of_eq 0 hδ hδ0.symm
+  have hvel := hγ.unique (hDγ.congr_of_eventuallyEq hcurve)
+  have hδb : fderiv ℝ g (γ 0) (fderiv ℝ C.X q a) = b := by
+    apply D.rankTwo r hr
+    exact hvel.symm.trans hv
+  have hN := ((hn.1 C).contDiffAt (C.openU.mem_nhds hq)).differentiableAt (by simp)
+  have hM := ((hn.1 D).contDiffAt (D.openU.mem_nhds hr)).differentiableAt (by simp)
+  have hleft := hN.hasFDerivAt.comp_hasDerivAt_of_eq 0 hc hc0.symm
+  have hright := hM.hasFDerivAt.comp_hasDerivAt_of_eq 0 hδ hδ0.symm
+  have hnormal : (n ∘ C.X) ∘ c =ᶠ[𝓝 (0:ℝ)] (n ∘ D.X) ∘ δ := by
+    filter_upwards [hcurve] with t ht
+    exact congrArg n ht
+  rw [hδb] at hright
+  exact hleft.unique (hright.congr_of_eventuallyEq hnormal)
+
+theorem chartShapeOperator_chart_independent {S : Set V3}
+    (C D : SurfaceChart S) (q r : V2) (hq : q ∈ C.U) (hr : r ∈ D.U)
+    (hp : C.X q = D.X r) (n : V3 → V3) (hn : GlobalNormal S n)
+    (v : chartTangent C.X q) (w : chartTangent D.X r)
+    (hvw : (v : V3) = (w : V3)) :
+    (chartShapeOperator (chartNormalOfGlobal C n hn) q hq v : V3) =
+      (chartShapeOperator (chartNormalOfGlobal D n hn) r hr w : V3) := by
+  obtain ⟨a,rfl⟩ := (chartTangentEquiv C q hq).surjective v
+  obtain ⟨b,rfl⟩ := (chartTangentEquiv D r hr).surjective w
+  rw [chartShapeOperator_apply,chartShapeOperator_apply]
+  change -fderiv ℝ (n ∘ C.X) q a = -fderiv ℝ (n ∘ D.X) r b
+  rw [chartNormalDerivative_chart_independent C D q r hq hr hp n hn a b hvw]
+
 end
 end Tokuron.CUR
 
@@ -5294,4 +5364,7 @@ namespace Tokuron.CUR
 #print axioms euclideanLift_inner
 #print axioms t12_1_chart_principal_basis
 #print axioms t12_1_chart_euler
+#print axioms chartTangent_eq_of_same_point
+#print axioms chartNormalDerivative_chart_independent
+#print axioms chartShapeOperator_chart_independent
 end Tokuron.CUR
