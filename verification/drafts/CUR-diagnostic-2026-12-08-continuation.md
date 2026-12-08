@@ -52,3 +52,10 @@
 - 修正 d5734c74f455791b88727929d8e110fb62c0e63b: 端点の局所関数等式を明示的なEventuallyEq型に変換、積分の加法性を型付きIntegrableOnと等式によって適用、Hessianの局所一致をfderiv等式の評価として証明、局所面積・平均曲率の積分の等式のβ簡約を明示。数学的主張・仮定は不変。
 - 最新blob 9876d0aebc8f88125e268740cfb512a52433460e、9096行、567公理監査。直接のsorry/admit/axiom記載なし。run 48025641530 起動（確認時点でqueued）。検証019は途中版であり、正式提出ではない。前回記載の意味照合・未形式化の課題を継続する。
 - 検証019の固定URL: https://raw.githubusercontent.com/HaWkoods/tokuron/d5734c74f455791b88727929d8e110fb62c0e63b/verification/drafts/CUR-development.lean 。CUR_v019.lean / CUR_result019.txt。
+
+
+## 検証019成功（開発版の固定基準点）
+
+- ユーザー提供 CUR_result019.txt を確認。Lean 4.37.0-rc2 / Windows / 97c12b4b3a30da846df0acb6ea9bedffa21428ea、Mathlib 0c200c9b54fe785fbaeea52be8f47c60245788bc、対象SHA256（ログ記載）B797CA3ED74090873B354B2E0752A5024CEF6BA7EB64B31BD30399C51E8D0CD7。
+- 固定コード d5734c74f455791b88727929d8e110fb62c0e63b（blob 9876d0aebc8f88125e268740cfb512a52433460e）、9096行。実行エラー0、終了コード0、公理監査567件（名前重複なし）、全件 propext / Classical.choice / Quot.sound のみ。sorryAx 0。警告は残存。
+- GitHub診断 run 48025641530 も completed / success。これは開発版の実行検証成功であり、原稿全105項目の意味照合と未形式化主張の補完を完了したことを意味しない。正式提出版は未作成。成功版を固定SHAで維持し、後続の追加を区別する。
