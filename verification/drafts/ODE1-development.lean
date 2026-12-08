@@ -581,10 +581,25 @@ theorem affineLift_continuous :
     { toFun := fun p => affineLift p.1 p.2
       map_add' := by
         intro p q
-        ext v <;> simp [affineLift, smul_add, add_assoc, add_left_comm, add_comm]
+        apply ContinuousLinearMap.ext
+        intro v
+        apply Prod.ext
+        · change (p.1 + q.1) v.1 + v.2 • (p.2 + q.2) =
+            (p.1 v.1 + v.2 • p.2) + (q.1 v.1 + v.2 • q.2)
+          rw [ContinuousLinearMap.add_apply, smul_add]
+          abel
+        · change (0 : ℝ) = 0 + 0
+          simp
       map_smul' := by
         intro c p
-        ext v <;> simp [affineLift, smul_add, smul_comm] }
+        apply ContinuousLinearMap.ext
+        intro v
+        apply Prod.ext
+        · change (c • p.1) v.1 + v.2 • (c • p.2) =
+            c • (p.1 v.1 + v.2 • p.2)
+          simp only [ContinuousLinearMap.smul_apply, smul_add, smul_comm v.2 c]
+        · change (0 : ℝ) = c • (0 : ℝ)
+          simp }
   exact L.continuous_of_finiteDimensional
 
 def AffineSolutionOn (A : ℝ → E →L[ℝ] E) (b : ℝ → E)
@@ -643,13 +658,17 @@ theorem homogeneous_add {A : ℝ → E →L[ℝ] E} {I : Set ℝ} {y z : ℝ →
     (hy : LinearSolutionOn A I y) (hz : LinearSolutionOn A I z) :
     LinearSolutionOn A I (fun t => y t + z t) := by
   intro t ht
-  simpa only [map_add] using (hy t ht).add (hz t ht)
+  change HasDerivWithinAt (y + z) (A t (y t + z t)) I t
+  rw [map_add]
+  exact (hy t ht).add (hz t ht)
 
 theorem homogeneous_smul {A : ℝ → E →L[ℝ] E} {I : Set ℝ} {y : ℝ → E}
     (hy : LinearSolutionOn A I y) (c : ℝ) :
     LinearSolutionOn A I (fun t => c • y t) := by
   intro t ht
-  simpa only [map_smul] using (hy t ht).const_smul c
+  change HasDerivWithinAt (c • y) (A t (c • y t)) I t
+  rw [map_smul]
+  exact (hy t ht).const_smul c
 
 theorem affine_difference {A : ℝ → E →L[ℝ] E} {b : ℝ → E} {I : Set ℝ} {y z : ℝ → E}
     (hy : AffineSolutionOn A b I y) (hz : AffineSolutionOn A b I z) :
