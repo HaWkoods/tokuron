@@ -29,16 +29,36 @@ theorem solvesOn_continuousOn {f : ℝ → E → E} {I : Set ℝ} {y : ℝ → E
     (h : SolvesOn f I y) : ContinuousOn y I :=
   HasDerivAt.continuousOn h
 
+-- In the earlier wrapper the field was continuous on I × univ.
+-- Only continuity on the actual graph's containing time/state domain is needed.
+theorem solution_eq_integral_on_domain {f : ℝ → E → E}
+    {I : Set ℝ} {U : Set E} {y : ℝ → E} {s t : ℝ}
+    (hy : SolvesOn f I y) (hI : uIcc s t ⊆ I)
+    (hf : ContinuousOn (Function.uncurry f) (I ×ˢ U))
+    (hm : MapsTo y I U) :
+    y t = y s + ∫ u in s..t, f u (y u) := by
+  exact (ODE.picard_eq_of_hasDerivAt
+    (hf.mono (Set.prod_mono hI (subset_refl U)))
+    (fun u hu => (hy u (hI hu)).hasDerivWithinAt)
+    (fun u hu => hm (hI hu))).symm
+
+theorem integral_solution_on_domain {f : ℝ → E → E}
+    {a b s : ℝ} {U : Set E} {x : E} {y : ℝ → E}
+    (hs : s ∈ Icc a b)
+    (hf : ContinuousOn (Function.uncurry f) (Icc a b ×ˢ U))
+    (hy : ContinuousOn y (Icc a b)) (hm : MapsTo y (Icc a b) U)
+    (he : ∀ t ∈ Icc a b, y t = x + ∫ u in s..t, f u (y u)) :
+    y s = x ∧ IsIntegralCurveOn y f (Icc a b) := by
+  refine ⟨by simpa using he s hs, fun t ht => ?_⟩
+  exact (ODE.hasDerivWithinAt_picard_Icc hs hf hy hm x ht).congr_of_mem
+    (fun u hu => he u hu) ht
+
 -- Lecture 1: integral equation, with all evaluations confined to the interval.
 theorem solution_eq_integral {f : ℝ → E → E} {I : Set ℝ} {y : ℝ → E}
     {s t : ℝ} (h : SolvesOn f I y) (hI : uIcc s t ⊆ I)
     (hc : ContinuousOn (Function.uncurry f) (I ×ˢ univ)) :
     y t = y s + ∫ u in s..t, f u (y u) := by
-  have hp := ODE.picard_eq_of_hasDerivAt
-    (hc.mono (Set.prod_mono hI (subset_refl univ)))
-    (fun u hu => (h u (hI hu)).hasDerivWithinAt)
-    (fun _ _ => trivial : MapsTo y (uIcc s t) univ)
-  exact hp.symm
+  exact solution_eq_integral_on_domain h hI hc (fun _ _ => trivial)
 
 theorem primitive_solves (g : ℝ → E) (hg : Continuous g) (s : ℝ) (x : E) :
     InitialSolution (fun t _ => g t) univ s x
@@ -52,11 +72,8 @@ theorem integral_solution_converse {f : ℝ → E → E} {a b s : ℝ}
     (hy : ContinuousOn y (Icc a b))
     (heq : ∀ t ∈ Icc a b, y t = x + ∫ u in s..t, f u (y u)) :
     y s = x ∧ SolvesOn f (Ioo a b) y := by
-  refine ⟨by simpa using heq s hs, fun t ht => ?_⟩
-  have h := ODE.hasDerivWithinAt_picard_Icc hs hf hy (fun _ _ => trivial) x
-    (Ioo_subset_Icc_self ht)
-  apply (h.congr_of_mem (fun u hu => heq u hu) (Ioo_subset_Icc_self ht)).hasDerivAt
-  exact Icc_mem_nhds ht.1 ht.2
+  obtain ⟨h₀,h⟩ := integral_solution_on_domain hs hf hy (fun _ _ => trivial) heq
+  exact ⟨h₀,fun t ht => (h t (Ioo_subset_Icc_self ht)).hasDerivAt (Icc_mem_nhds ht.1 ht.2)⟩
 
 -- Lecture 8: the integral bound (for continuous functions it is also the Riemann bound).
 theorem integral_norm_bound (g : ℝ → E) (a b C : ℝ)
@@ -412,7 +429,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E
 theorem linearSolutionOn_mono (A : ℝ → E →L[ℝ] E) {I J : Set ℝ}
     (y : ℝ → E) (h : LinearSolutionOn A I y) (hJI : J⊆I) :
     LinearSolutionOn A J y :=
-  fun t ht => (h t (hJI ht)).mono hJI
+  IsIntegralCurveOn.mono h hJI
 
 theorem linear_compact_unique (A : ℝ → E →L[ℝ] E) (a b t₀ : ℝ)
     (ht₀ : t₀ ∈ Icc a b) (hA : ContinuousOn A (Icc a b))
@@ -860,34 +877,6 @@ theorem equilibrium_solves {f : ℝ → E → E} {I : Set ℝ} {x : E}
 
 end CurveInterface
 
-section DomainIntegral
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
-
--- In the earlier wrapper the field was continuous on I × univ.
--- Only continuity on the actual graph's containing time/state domain is needed.
-theorem solution_eq_integral_on_domain {f : ℝ → E → E}
-    {I : Set ℝ} {U : Set E} {y : ℝ → E} {s t : ℝ}
-    (hy : SolvesOn f I y) (hI : uIcc s t ⊆ I)
-    (hf : ContinuousOn (Function.uncurry f) (I ×ˢ U))
-    (hm : MapsTo y I U) :
-    y t = y s + ∫ u in s..t, f u (y u) := by
-  exact (ODE.picard_eq_of_hasDerivAt
-    (hf.mono (Set.prod_mono hI (subset_refl U)))
-    (fun u hu => (hy u (hI hu)).hasDerivWithinAt)
-    (fun u hu => hm (hI hu))).symm
-
-theorem integral_solution_on_domain {f : ℝ → E → E}
-    {a b s : ℝ} {U : Set E} {x : E} {y : ℝ → E}
-    (hs : s ∈ Icc a b)
-    (hf : ContinuousOn (Function.uncurry f) (Icc a b ×ˢ U))
-    (hy : ContinuousOn y (Icc a b)) (hm : MapsTo y (Icc a b) U)
-    (he : ∀ t ∈ Icc a b, y t = x + ∫ u in s..t, f u (y u)) :
-    y s = x ∧ IsIntegralCurveOn y f (Icc a b) := by
-  refine ⟨by simpa using he s hs, fun t ht => ?_⟩
-  exact (ODE.hasDerivWithinAt_picard_Icc hs hf hy hm x ht).congr_of_mem
-    (fun u hu => he u hu) ht
-
-end DomainIntegral
 
 
 section MaximalSolution
