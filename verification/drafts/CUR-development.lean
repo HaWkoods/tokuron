@@ -4150,7 +4150,7 @@ theorem positive_quadratic_remainder_sign {E : Type*} [NormedAddCommGroup E]
   intro hne
   have hn : 0<‖x‖ := norm_pos_iff.mpr hne
   change ‖h x-Q x/2‖ ≤ m/4 * ‖‖x‖^2‖ at hx
-  rw [Real.norm_eq_abs,Real.norm_eq_abs,abs_of_nonneg (sq_nonneg _)] at hx
+  simp only [Real.norm_eq_abs,abs_of_nonneg (sq_nonneg ‖x‖)] at hx
   have hlo := (abs_le.mp hx).1
   have hmp : 0 < m * ‖x‖^2 := mul_pos hm (sq_pos_of_pos hn)
   linarith [hQ x]
@@ -4165,7 +4165,7 @@ theorem negative_quadratic_remainder_sign {E : Type*} [NormedAddCommGroup E]
   intro hne
   have hn : 0<‖x‖ := norm_pos_iff.mpr hne
   change ‖h x-Q x/2‖ ≤ m/4 * ‖‖x‖^2‖ at hx
-  rw [Real.norm_eq_abs,Real.norm_eq_abs,abs_of_nonneg (sq_nonneg _)] at hx
+  simp only [Real.norm_eq_abs,abs_of_nonneg (sq_nonneg ‖x‖)] at hx
   have hhi := (abs_le.mp hx).2
   have hmp : 0 < m * ‖x‖^2 := mul_pos hm (sq_pos_of_pos hn)
   linarith [hQ x]
