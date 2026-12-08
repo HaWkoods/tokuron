@@ -7970,7 +7970,16 @@ theorem graphFlux_integrationByParts (h φ : V2 → ℝ) (a b : V2)
     funext x
     change φ (Fin.insertNth i (a i) x) * graphFlux h (Fin.insertNth i (a i) x) i = 0
     rw [variation_zero_outside_interior φ _ hs (rectangle_face_not_interior a b i x _ (Or.inl rfl)),zero_mul]
-  simp_rw [hfront,hback,integral_zero,sub_self,Finset.sum_const_zero] at H
+  have hface (i : Fin 2) :
+      (∫ x in Icc (a ∘ i.succAbove) (b ∘ i.succAbove), f i (Fin.insertNth i (b i) x)) -
+      (∫ x in Icc (a ∘ i.succAbove) (b ∘ i.succAbove), f i (Fin.insertNth i (a i) x)) = 0 := by
+    rw [hfront i,hback i]
+    simp
+  have hboundary : (∑ i : Fin 2,
+      ((∫ x in Icc (a ∘ i.succAbove) (b ∘ i.succAbove), f i (Fin.insertNth i (b i) x)) -
+       (∫ x in Icc (a ∘ i.succAbove) (b ∘ i.succAbove), f i (Fin.insertNth i (a i) x)))) = 0 := by
+    exact Finset.sum_eq_zero (fun i _ => hface i)
+  rw [hboundary] at H
   have hdiv : (fun q => ∑ i : Fin 2, fderiv ℝ (f i) q (Pi.single i 1)) =
     fun q => dot (gradientComponents h q) (gradientComponents φ q) / graphAreaDensity h q +
       graphFluxDivergence h q * φ q := by
@@ -8403,6 +8412,101 @@ theorem t12_12_actual_graph_stationary (h : V2 → ℝ) (a b : V2)
       · have he := funext (graphAreaVariation_eq_chartArea h φ hh hφ (Icc a b))
         rw [← he]; exact H φ hφ hs]
   simpa only [graphSurface_meanCurvature] using t12_12_graph_stationary_iff_mean_zero h a b hab hh
+
+
+-- The rectangle need not lie in a globally smooth graph. Extend the
+-- graph from a neighborhood of the compact rectangle using a cutoff.
+-- All jets that enter the area and curvature formulas are local.
+theorem graphGradient_eq_on_open (h g : V2 → ℝ) (W : Set V2)
+    (hW : IsOpen W) (he : EqOn h g W) (q : V2) (hq : q ∈ W) :
+    gradientComponents h q = gradientComponents g q := by
+  have hfg : h =ᶠ[𝓝 q] g := by
+    filter_upwards [hW.mem_nhds hq] with x hx
+    exact he hx
+  funext i
+  unfold gradientComponents coordinateDerivative
+  rw [hfg.fderiv_eq]
+
+theorem graphHessian_eq_on_open (h g : V2 → ℝ) (W : Set V2)
+    (hW : IsOpen W) (he : EqOn h g W) (q : V2) (hq : q ∈ W) (i j : Fin 2) :
+    graphHessian h q i j = graphHessian g q i j := by
+  have hg : coordinateDerivative h j =ᶠ[𝓝 q] coordinateDerivative g j := by
+    filter_upwards [hW.mem_nhds hq] with x hx
+    exact congrFun (graphGradient_eq_on_open h g W hW he x hx) j
+  unfold graphHessian coordinateDerivative
+  rw [hg.fderiv_eq]
+
+theorem graphMeanCurvature_eq_on_open (h g : V2 → ℝ) (W : Set V2)
+    (hW : IsOpen W) (he : EqOn h g W) (q : V2) (hq : q ∈ W) :
+    graphMeanCurvature h q = graphMeanCurvature g q := by
+  have hgrad := graphGradient_eq_on_open h g W hW he q hq
+  have hd : graphAreaDensity h q = graphAreaDensity g q := by
+    unfold graphAreaDensity
+    rw [hgrad]
+  unfold graphMeanCurvature
+  rw [hgrad,hd,graphHessian_eq_on_open h g W hW he q hq 0 0,
+    graphHessian_eq_on_open h g W hW he q hq 0 1,
+    graphHessian_eq_on_open h g W hW he q hq 1 1]
+
+theorem graphAreaVariation_eq_on_open (h g φ : V2 → ℝ) (a b : V2)
+    (W : Set V2) (hW : IsOpen W) (hsub : Icc a b ⊆ W) (he : EqOn h g W) :
+    graphAreaVariation h φ (Icc a b) = graphAreaVariation g φ (Icc a b) := by
+  funext e
+  have he' : EqOn (fun x => h x + e * φ x) (fun x => g x + e * φ x) W := by
+    intro x hx
+    rw [he hx]
+  unfold graphAreaVariation
+  apply setIntegral_congr_fun measurableSet_Icc
+  intro q hq
+  unfold graphAreaDensity
+  rw [graphGradient_eq_on_open _ _ W hW he' q (hsub hq)]
+
+theorem t12_12_local_graph_firstVariation (h φ : V2 → ℝ) (a b : V2)
+    (hab : a ≤ b) (O : Set V2) (hO : IsOpen O) (hsub : Icc a b ⊆ O)
+    (hh : ContDiffOn ℝ ∞ h O) (hφ : ContDiff ℝ ∞ φ)
+    (hs : tsupport φ ⊆ interior (Icc a b)) :
+    HasDerivAt (graphAreaVariation h φ (Icc a b))
+      (-2 * ∫ q in Icc a b, graphMeanCurvature h q * φ q) 0 := by
+  obtain ⟨g,W,hW,hKW,hg,he⟩ :=
+    smooth_cutoff_extension h (Icc a b) O isCompact_Icc hO hsub hh
+  have H := t12_12_graph_firstVariation g φ a b hab hg hφ hs
+  have ha := graphAreaVariation_eq_on_open g h φ a b W hW hKW he
+  have hm : (∫ q in Icc a b, graphMeanCurvature g q * φ q) =
+      ∫ q in Icc a b, graphMeanCurvature h q * φ q := by
+    apply setIntegral_congr_fun measurableSet_Icc
+    intro q hq
+    rw [graphMeanCurvature_eq_on_open g h W hW he q (hKW hq)]
+  rw [ha,hm] at H
+  exact H
+
+theorem t12_12_local_graph_stationary (h : V2 → ℝ) (a b : V2)
+    (hab : a ≤ b) (O : Set V2) (hO : IsOpen O) (hsub : Icc a b ⊆ O)
+    (hh : ContDiffOn ℝ ∞ h O) :
+    (∀ φ : V2 → ℝ, ContDiff ℝ ∞ φ → tsupport φ ⊆ interior (Icc a b) →
+      HasDerivAt (graphAreaVariation h φ (Icc a b)) 0 0) ↔
+      ∀ q ∈ interior (Icc a b), graphMeanCurvature h q = 0 := by
+  obtain ⟨g,W,hW,hKW,hg,he⟩ :=
+    smooth_cutoff_extension h (Icc a b) O isCompact_Icc hO hsub hh
+  have ha (φ : V2 → ℝ) := graphAreaVariation_eq_on_open g h φ a b W hW hKW he
+  have hm (q : V2) (hq : q ∈ interior (Icc a b)) :=
+    graphMeanCurvature_eq_on_open g h W hW he q (hKW (interior_subset hq))
+  constructor
+  · intro H q hq
+    have H' : ∀ φ : V2 → ℝ, ContDiff ℝ ∞ φ → tsupport φ ⊆ interior (Icc a b) →
+        HasDerivAt (graphAreaVariation g φ (Icc a b)) 0 0 := by
+      intro φ hφ hs
+      rw [ha φ]
+      exact H φ hφ hs
+    rw [← hm q hq]
+    exact (t12_12_graph_stationary_iff_mean_zero g a b hab hg).mp H' q hq
+  · intro H φ hφ hs
+    have H' : ∀ q ∈ interior (Icc a b), graphMeanCurvature g q = 0 := by
+      intro q hq
+      rw [hm q hq]
+      exact H q hq
+    have hd := (t12_12_graph_stationary_iff_mean_zero g a b hab hg).mpr H' φ hφ hs
+    rw [ha φ] at hd
+    exact hd
 
 end GraphVariation
 
@@ -8971,4 +9075,10 @@ namespace Tokuron.CUR
 #print axioms graphAreaVariation_eq_chartArea
 #print axioms t12_12_actual_graph_firstVariation
 #print axioms t12_12_actual_graph_stationary
+#print axioms graphGradient_eq_on_open
+#print axioms graphHessian_eq_on_open
+#print axioms graphMeanCurvature_eq_on_open
+#print axioms graphAreaVariation_eq_on_open
+#print axioms t12_12_local_graph_firstVariation
+#print axioms t12_12_local_graph_stationary
 end Tokuron.CUR
