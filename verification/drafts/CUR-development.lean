@@ -4152,7 +4152,7 @@ theorem positive_quadratic_remainder_sign {E : Type*} [NormedAddCommGroup E]
   change ‖h x-Q x/2‖ ≤ m/4 * ‖‖x‖^2‖ at hx
   rw [Real.norm_eq_abs,Real.norm_eq_abs,abs_of_nonneg (sq_nonneg _)] at hx
   have hlo := (abs_le.mp hx).1
-  have hmp : 0<m*‖x‖^2 := mul_pos hm (sq_pos_of_pos hn)
+  have hmp : 0 < m * ‖x‖^2 := mul_pos hm (sq_pos_of_pos hn)
   linarith [hQ x]
 
 open Asymptotics in
@@ -4167,7 +4167,7 @@ theorem negative_quadratic_remainder_sign {E : Type*} [NormedAddCommGroup E]
   change ‖h x-Q x/2‖ ≤ m/4 * ‖‖x‖^2‖ at hx
   rw [Real.norm_eq_abs,Real.norm_eq_abs,abs_of_nonneg (sq_nonneg _)] at hx
   have hhi := (abs_le.mp hx).2
-  have hmp : 0<m*‖x‖^2 := mul_pos hm (sq_pos_of_pos hn)
+  have hmp : 0 < m * ‖x‖^2 := mul_pos hm (sq_pos_of_pos hn)
   linarith [hQ x]
 
 -- CUR-P-12.4: actual signed heights along positive and negative
@@ -4262,7 +4262,8 @@ theorem fundamental_variation_lemma {E : Type*}
     dsimp [g]
     split
     · assumption
-    · linarith [lt_or_gt_of_ne hne]
+    · rename_i hneg
+      exact neg_pos.mpr (lt_of_le_of_ne (le_of_not_gt hneg) hne)
   have hgp : {y | 0<g y} ∈ 𝓝 x := by
     have hgc := hg.continuousAt (mem_of_superset (isOpen_interior.mem_nhds hx) interior_subset)
     exact hgc (Ioi_mem_nhds hgx)
@@ -4392,7 +4393,6 @@ theorem graphArea_firstVariation_gradient (h φ : V2 → ℝ) (D : Set V2)
     unfold graphAreaDensity F
     rw [gradientComponents_variation h φ e (hh.differentiable (by simp))
       (hφ.differentiable (by simp))]
-    rfl
   rw [he]
   simpa [G,F,u,v,graphAreaDensity] using hD'
 
@@ -4483,10 +4483,10 @@ theorem length_firstVariation_velocity (v w : ℝ → ℝ → V3)
   have he : velocityLengthVariation v a b = fun e => ∫ t in Icc a b, F e t := by
     funext e
     unfold velocityLengthVariation F
-    rw [intervalIntegral.integral_of_le hab,integral_Ioc_eq_integral_Icc]
+    rw [intervalIntegral.integral_of_le hab,← integral_Icc_eq_integral_Ioc]
   rw [he]
   have hparts := interval_dot_integrationByParts T V a b hT hV ha hb
-  rw [intervalIntegral.integral_of_le hab,integral_Ioc_eq_integral_Icc] at hparts
+  rw [intervalIntegral.integral_of_le hab,← integral_Icc_eq_integral_Ioc] at hparts
   rw [hparts] at h
   exact h
 
