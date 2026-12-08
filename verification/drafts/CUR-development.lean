@@ -7111,6 +7111,155 @@ theorem p15_3_actual_geodesic_geometric_unique {S : Set V3}
   filter_upwards [h,hK.mem_nhds h0] with t ht htK
   exact (hce htK).symm.trans ((congrArg C.X ht).trans (hde htK))
 
+
+/-! Realize compactly supported coordinate test fields by actual
+surface variations. No surjectivity assumption on variation fields
+is inserted into the variational theorem. -/
+def chartVariation {S : Set V3} (C : SurfaceChart S)
+    (c v : ℝ → V2) (e t : ℝ) : V3 :=
+  C.X (c t + e • v t)
+
+theorem chartVariation_admissible {S : Set V3} (C : SurfaceChart S)
+    (c v : ℝ → V2) (a b : ℝ) (hab : a ≤ b)
+    (hc : ContDiff ℝ ∞ c) (hv : ContDiff ℝ ∞ v)
+    (hmap : MapsTo c (Icc a b) C.U)
+    (ha : v a = 0) (hb : v b = 0) :
+    ∃ δ > 0,
+      ContDiffOn ℝ ∞ (Function.uncurry (chartVariation C c v))
+        (Ioo (-δ) δ ×ˢ Icc a b) ∧
+      (∀ e ∈ Ioo (-δ) δ, MapsTo (chartVariation C c v e) (Icc a b) S) ∧
+      (∀ t, chartVariation C c v 0 t = C.X (c t)) ∧
+      (∀ e, chartVariation C c v e a = C.X (c a) ∧
+        chartVariation C c v e b = C.X (c b)) ∧
+      (∀ t ∈ Icc a b, HasDerivAt (fun e => chartVariation C c v e t)
+        (fderiv ℝ C.X (c t) (v t)) 0) := by
+  let F : ℝ × ℝ → V2 := fun q => c q.2 + q.1 • v q.2
+  have hF : ContDiff ℝ ∞ F := by dsimp [F]; fun_prop
+  let O := F ⁻¹' C.U
+  have hO : IsOpen O := C.openU.preimage hF.continuous
+  have hsub : ({0}:Set ℝ) ×ˢ Icc a b ⊆ O := by
+    rintro ⟨e,t⟩ ⟨he,ht⟩
+    have he' : e=0 := he
+    subst e
+    change c t + (0:ℝ) • v t ∈ C.U
+    simpa using hmap ht
+  obtain ⟨U,W,hU,hW,h0,hD,hUW⟩ :=
+    generalized_tube_lemma isCompact_singleton isCompact_Icc hO hsub
+  obtain ⟨δ,hδ,hball⟩ := Metric.mem_nhds_iff.mp (hU.mem_nhds (h0 (by simp)))
+  have hdom : MapsTo F (Ioo (-δ) δ ×ˢ Icc a b) C.U := by
+    rintro ⟨e,t⟩ ⟨he,ht⟩
+    apply hUW
+    refine ⟨hball (Metric.mem_ball.mpr ?_),hD ht⟩
+    rw [Real.dist_eq,sub_zero,abs_lt]
+    exact he
+  refine ⟨δ,hδ,C.smooth.comp hF.contDiffOn hdom,?_,?_,?_,?_⟩
+  · intro e he t ht
+    exact C.W_subset (C.mapsTo (hdom (show (e,t) ∈ Ioo (-δ) δ ×ˢ Icc a b from ⟨he,ht⟩)))
+  · intro t
+    simp [chartVariation]
+  · intro e
+    simp [chartVariation,ha,hb]
+  · intro t ht
+    have hX := (C.smooth.contDiffAt (C.openU.mem_nhds (hmap ht))).differentiableAt (by simp)
+    exact hX.hasFDerivAt.comp_hasDerivAt_of_eq 0
+      (hasDerivAt_affine_line (c t) (v t)) (by simp)
+
+theorem chartTestField_tangent {S : Set V3} (C : SurfaceChart S)
+    (c v : ℝ → V2) (t : ℝ) (ht : c t ∈ C.U) :
+    fderiv ℝ C.X (c t) (v t) ∈ tangentVelocities S (C.X (c t)) := by
+  rw [t7_2_tangent_range C (c t) ht]
+  exact ⟨v t,rfl⟩
+
+theorem chartVariation_velocity_derivative {S : Set V3} (C : SurfaceChart S)
+    (c v : ℝ → V2) (t : ℝ)
+    (hc : DifferentiableAt ℝ c t) (hv : DifferentiableAt ℝ v t)
+    (ht : c t ∈ C.U) :
+    HasDerivAt (fun e => deriv (chartVariation C c v e) t)
+      (deriv (fun s => fderiv ℝ C.X (c s) (v s)) t) 0 := by
+  let A := fderiv ℝ C.X
+  have hX : ContDiffAt ℝ ∞ C.X (c t) :=
+    C.smooth.contDiffAt (C.openU.mem_nhds ht)
+  have hA : DifferentiableAt ℝ A (c t) :=
+    (hX.fderiv_right (m:=1) (by simp)).differentiableAt (by simp)
+  have hline := hasDerivAt_affine_line (c t) (v t)
+  have hAe : HasDerivAt (fun e : ℝ => A (c t+e • v t))
+      (fderiv ℝ A (c t) (v t)) 0 :=
+    hA.hasFDerivAt.comp_hasDerivAt_of_eq 0 hline (by simp)
+  have hve : HasDerivAt (fun e : ℝ => deriv c t+e • deriv v t) (deriv v t) 0 :=
+    hasDerivAt_affine_line (deriv c t) (deriv v t)
+  have hder := hAe.clm_apply hve
+  have hAcomp := hA.hasFDerivAt.comp_hasDerivAt t hc.hasDerivAt
+  have hvar := hAcomp.clm_apply hv.hasDerivAt
+  have hs : fderiv ℝ A (c t) (v t) (deriv c t) =
+      fderiv ℝ A (c t) (deriv c t) (v t) := by
+    exact hX.isSymmSndFDerivAt (by simp) _ _
+  have hder' : HasDerivAt
+      (fun e : ℝ => A (c t+e • v t) (deriv c t+e • deriv v t))
+      (deriv (fun s => A (c s) (v s)) t) 0 := by
+    convert hder using 1
+    rw [hvar.deriv]
+    simp only [zero_smul,add_zero]
+    rw [hs]
+  have he : (fun e => deriv (chartVariation C c v e) t) =ᶠ[𝓝 (0:ℝ)]
+      (fun e : ℝ => A (c t+e • v t) (deriv c t+e • deriv v t)) := by
+    have hm : ∀ᶠ e : ℝ in 𝓝 0, c t+e • v t ∈ C.U :=
+      hline.continuousAt (C.openU.mem_nhds (by simpa using ht))
+    filter_upwards [hm] with e he
+    have hh : HasDerivAt (fun s => c s+e • v s)
+        (deriv c t+e • deriv v t) t :=
+      hc.hasDerivAt.add (hv.hasDerivAt.const_smul e)
+    have hXd := (C.smooth.contDiffAt (C.openU.mem_nhds he)).differentiableAt (by simp)
+    exact (hXd.hasFDerivAt.comp_hasDerivAt t hh).deriv
+  exact hder'.congr_of_eventuallyEq he
+
+-- Fundamental lemma for the actual coordinate tangent test fields:
+-- a continuous acceleration orthogonal in the integral sense to
+-- all such fields is pointwise orthogonal to the tangent plane.
+theorem chartStationarity_detects_tangent {S : Set V3} (C : SurfaceChart S)
+    (c : ℝ → V2) (A : ℝ → V3) (a b : ℝ) (hab : a < b)
+    (hc : ContinuousOn c (Icc a b)) (hA : ContinuousOn A (Icc a b))
+    (hmap : MapsTo c (Icc a b) C.U)
+    (hz : ∀ v : ℝ → V2, ContDiff ℝ ∞ v →
+      tsupport v ⊆ Ioo a b →
+      (∫ t in a..b, dot (A t) (fderiv ℝ C.X (c t) (v t)))=0) :
+    ∀ t ∈ Ioo a b, ∀ w ∈ tangentVelocities S (C.X (c t)),
+      dot (A t) w = 0 := by
+  intro t ht w hw
+  have ht' : t ∈ Icc a b := Ioo_subset_Icc_self ht
+  rw [t7_2_tangent_range C (c t) (hmap ht')] at hw
+  obtain ⟨u,rfl⟩ := hw
+  let f : ℝ → ℝ := fun s => dot (A s) (fderiv ℝ C.X (c s) u)
+  have hder : ContinuousOn (fderiv ℝ C.X) C.U :=
+    (C.smooth.fderiv_of_isOpen C.openU (m:=1) (by simp)).continuousOn
+  have hfu : ContinuousOn (fun s => fderiv ℝ C.X (c s) u) (Icc a b) :=
+    (hder.comp hc hmap).clm_apply continuousOn_const
+  have hf : ContinuousOn f (Icc a b) := dot_continuous.comp_continuousOn (hA.prodMk hfu)
+  have hzero : ∀ φ : ℝ → ℝ, ContDiff ℝ ∞ φ → tsupport φ ⊆ interior (Icc a b) →
+      (∫ s in Icc a b, f s*φ s)=0 := by
+    intro φ hφ hs
+    let v : ℝ → V2 := fun s => φ s • u
+    have hvs : ContDiff ℝ ∞ v := hφ.smul contDiff_const
+    have hsv : tsupport v ⊆ Ioo a b := by
+      apply Subset.trans _ hs
+      · apply closure_mono
+        intro x hx
+        change φ x ≠ 0
+        intro he
+        apply hx
+        simp [v,he]
+      · rw [interior_Icc]
+    have hh := hz v hvs hsv
+    rw [intervalIntegral.integral_of_le hab.le,← integral_Icc_eq_integral_Ioc] at hh
+    have he : (fun s => dot (A s) (fderiv ℝ C.X (c s) (v s))) =
+        fun s => f s*φ s := by
+      funext s
+      change dot (A s) (fderiv ℝ C.X (c s) (φ s • u)) = _
+      rw [map_smul,dot_smul_right]
+      exact mul_comm _ _
+    rwa [he] at hh
+  exact fundamental_variation_lemma (Icc a b) isCompact_Icc f hf hzero t
+    (by rwa [interior_Icc])
+
 end
 end Tokuron.CUR
 
@@ -7603,4 +7752,9 @@ namespace Tokuron.CUR
 #print axioms p15_12_actual_real_local_bound
 #print axioms p15_3_actual_geodesic_from_tangent
 #print axioms p15_3_actual_geodesic_geometric_unique
+#print axioms chartVariation
+#print axioms chartVariation_admissible
+#print axioms chartTestField_tangent
+#print axioms chartVariation_velocity_derivative
+#print axioms chartStationarity_detects_tangent
 end Tokuron.CUR
