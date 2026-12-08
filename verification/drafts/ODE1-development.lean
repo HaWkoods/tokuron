@@ -882,6 +882,88 @@ theorem integral_solution_on_domain {f : ℝ → E → E}
 
 end DomainIntegral
 
+
+section MaximalSolution
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+
+/-- A genuine solution with its open interval of definition.
+The values of the representing function outside this interval are irrelevant. -/
+structure IVPBranch (f : ℝ → E → E) (D : Set (ℝ × E)) (s : ℝ) (x : E) where
+  time : Set ℝ
+  curve : ℝ → E
+  time_open : IsOpen time
+  time_convex : Convex ℝ time
+  initial : InitialSolution f time s x curve
+  graph_mem : ∀ t ∈ time, (t,curve t) ∈ D
+
+theorem IVPBranch.agree {f : ℝ → E → E} {D : Set (ℝ × E)}
+    {s : ℝ} {x : E}
+    (hD : ∀ p ∈ D, RectangleData f D p.1 p.2)
+    (u v : IVPBranch f D s x) :
+    EqOn u.curve v.curve (u.time ∩ v.time) := by
+  apply unique_on_domain (u.time_open.inter v.time_open)
+    (u.time_convex.inter v.time_convex).isPreconnected hD
+    (s := s) ⟨u.initial.1,v.initial.1⟩
+  · exact u.initial.2.2.solvesOn_mono inter_subset_left
+  · exact v.initial.2.2.solvesOn_mono inter_subset_right
+  · exact fun t ht => u.graph_mem t ht.1
+  · exact u.initial.2.1.trans v.initial.2.1.symm
+
+/-- Union of the intervals of all solutions of this IVP. -/
+def maximalTime (f : ℝ → E → E) (D : Set (ℝ × E)) (s : ℝ) (x : E) : Set ℝ :=
+  ⋃ u : IVPBranch f D s x, u.time
+
+theorem maximalTime_open (f : ℝ → E → E) (D : Set (ℝ × E)) (s : ℝ) (x : E) :
+    IsOpen (maximalTime f D s x) :=
+  isOpen_iUnion fun u => u.time_open
+
+theorem maximalTime_preconnected (f : ℝ → E → E) (D : Set (ℝ × E)) (s : ℝ) (x : E) :
+    IsPreconnected (maximalTime f D s x) :=
+  isPreconnected_iUnion
+    ⟨s, mem_iInter.mpr fun u => u.initial.1⟩
+    (fun u => u.time_convex.isPreconnected)
+
+/-- The maximal solution, obtained by gluing all local branches of one IVP.
+Uniqueness is equality on the time domain, not equality of arbitrary extensions. -/
+theorem maximal_solution_exists {f : ℝ → E → E} {D : Set (ℝ × E)}
+    {s : ℝ} {x : E} (hs : (s,x) ∈ D)
+    (hD : ∀ p ∈ D, RectangleData f D p.1 p.2) :
+    ∃ w : IVPBranch f D s x,
+      w.time = maximalTime f D s x ∧
+      ∀ u : IVPBranch f D s x, u.time ⊆ w.time ∧ EqOn w.curve u.curve u.time := by
+  classical
+  obtain ⟨ε,hε,y,hy,hm⟩ := rectangle_local_exists (hD (s,x) hs)
+  let u₀ : IVPBranch f D s x :=
+    ⟨Ioo (s-ε) (s+ε), y, isOpen_Ioo, convex_Ioo _ _, hy, hm⟩
+  let J := maximalTime f D s x
+  have hJopen : IsOpen J := maximalTime_open f D s x
+  have hJconn : IsPreconnected J := maximalTime_preconnected f D s x
+  have hJconv : Convex ℝ J := hJconn.ordConnected.convex
+  have hsJ : s ∈ J := mem_iUnion.mpr ⟨u₀,u₀.initial.1⟩
+  have hchoose (t : ℝ) (ht : t ∈ J) : ∃ u : IVPBranch f D s x, t ∈ u.time :=
+    mem_iUnion.mp ht
+  let w : ℝ → E := fun t => if ht : t ∈ J then (Classical.choose (hchoose t ht)).curve t else 0
+  have hw (u : IVPBranch f D s x) : EqOn w u.curve u.time := by
+    intro t ht
+    have htJ : t ∈ J := mem_iUnion.mpr ⟨u,ht⟩
+    simp only [w,dif_pos htJ]
+    exact IVPBranch.agree hD (Classical.choose (hchoose t htJ)) u
+      ⟨Classical.choose_spec (hchoose t htJ),ht⟩
+  have hsol : SolvesOn f J w := by
+    intro t ht
+    obtain ⟨u,hu⟩ := hchoose t ht
+    exact solvesOn_congr u.time_open u.initial.2.2 (hw u) t hu
+  have hgraph : ∀ t ∈ J, (t,w t) ∈ D := by
+    intro t ht
+    obtain ⟨u,hu⟩ := hchoose t ht
+    rw [hw u hu]
+    exact u.graph_mem t hu
+  let v : IVPBranch f D s x :=
+    ⟨J,w,hJopen,hJconv,⟨hsJ,(hw u₀ u₀.initial.1).trans u₀.initial.2.1,hsol⟩,hgraph⟩
+  exact ⟨v,rfl,fun u => ⟨fun t ht => mem_iUnion.mpr ⟨u,ht⟩,hw u⟩⟩
+
+end MaximalSolution
+
 end Tokuron.ODE1
 
 #print axioms Tokuron.ODE1.SolvesOn
@@ -937,3 +1019,10 @@ end Tokuron.ODE1
 #print axioms Tokuron.ODE1.equilibrium_solves
 #print axioms Tokuron.ODE1.solution_eq_integral_on_domain
 #print axioms Tokuron.ODE1.integral_solution_on_domain
+
+#print axioms Tokuron.ODE1.IVPBranch
+#print axioms Tokuron.ODE1.IVPBranch.agree
+#print axioms Tokuron.ODE1.maximalTime
+#print axioms Tokuron.ODE1.maximalTime_open
+#print axioms Tokuron.ODE1.maximalTime_preconnected
+#print axioms Tokuron.ODE1.maximal_solution_exists
