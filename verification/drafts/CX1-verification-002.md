@@ -1,0 +1,2 @@
+# CX1 先行開発診断002
+固定Lean v4.36.0 / Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842。対象コミット 13d1c28ec732ed91a6f60436bd2a749ecba11ee6、Lean blob 2d047ecf6b57966caa5755de86fcc9d641b901bd。Run 48134139288 / job 147717933223 の実ログ確認、exit 0。17宣言すべて propext, Classical.choice, Quot.sound のみ。追加4宣言 cauchy_formula_closed_continuous, cauchy_derivative_closed_continuous, cauchy_kernel_derivative, continuous_extension の実行成功。全原稿の形式化・意味照合ではない。
