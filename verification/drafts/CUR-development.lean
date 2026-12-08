@@ -4515,10 +4515,10 @@ theorem chartTangent_eq_normalKernel {S : Set V3} (C : SurfaceChart S)
     change dot (x • n) n = x
     rw [dot_smul_left,show dot n n = 1 from hn,mul_one]
   have hr := (normalFunctional n).finrank_range_add_finrank_ker
-  rw [LinearMap.range_eq_top.mpr hsurj,finrank_top] at hr
+  have htop : Module.finrank ℝ (⊤ : Submodule ℝ ℝ) = 1 := by simp
+  rw [LinearMap.range_eq_top.mpr hsurj,htop] at hr
   have h3 : Module.finrank ℝ V3 = 3 := by simp [V3,V,Module.finrank_pi]
-  have h1 : Module.finrank ℝ ℝ = 1 := by simp
-  rw [h3,h1] at hr
+  rw [h3] at hr
   apply Submodule.eq_of_le_of_finrank_le hle
   rw [t7_2_dimension C q hq]
   omega
@@ -4700,12 +4700,13 @@ theorem metricGaussCurvature_eq_of_metric_on_open (X Y : V2 → V3)
     (U : Set V2) (hU : IsOpen U) (q : V2) (hq : q ∈ U)
     (h : EqOn (chartMetric X) (chartMetric Y) U) :
     metricGaussCurvature X q = metricGaussCurvature Y q := by
+  have hnum : (∑ l : Fin 2, chartMetric X q 0 l * chartRiemann X q l 1 0 1) =
+      (∑ l : Fin 2, chartMetric Y q 0 l * chartRiemann Y q l 1 0 1) := by
+    apply Finset.sum_congr rfl
+    intro l _
+    rw [h hq,chartRiemann_eq_of_metric_on_open X Y U hU q hq h l 1 0 1]
   unfold metricGaussCurvature
-  rw [h hq]
-  congr 1
-  apply Finset.sum_congr rfl
-  intro l _
-  rw [chartRiemann_eq_of_metric_on_open X Y U hU q hq h l 1 0 1]
+  rw [hnum,h hq]
 
 -- If the geometric Gauss equation has been established, its contraction
 -- identifies the two curvature expressions. This is an explicit bridge,
@@ -4755,7 +4756,8 @@ theorem chartTangent_eq_levelKernel {S : Set V3} (C : SurfaceChart S)
   have hn : ∃ v : V3, D v ≠ 0 := by
     by_contra! hz
     apply hD
-    ext v
+    apply LinearMap.ext
+    intro v
     exact hz v
   obtain ⟨v,hv⟩ := hn
   have hsurj : Function.Surjective D := by
@@ -4763,10 +4765,10 @@ theorem chartTangent_eq_levelKernel {S : Set V3} (C : SurfaceChart S)
     refine ⟨(x / D v) • v,?_⟩
     rw [map_smul,smul_eq_mul,div_mul_cancel₀ _ hv]
   have hr := D.finrank_range_add_finrank_ker
-  rw [LinearMap.range_eq_top.mpr hsurj,finrank_top] at hr
+  have htop : Module.finrank ℝ (⊤ : Submodule ℝ ℝ) = 1 := by simp
+  rw [LinearMap.range_eq_top.mpr hsurj,htop] at hr
   have h3 : Module.finrank ℝ V3 = 3 := by simp [V3,V,Module.finrank_pi]
-  have h1 : Module.finrank ℝ ℝ = 1 := by simp
-  rw [h3,h1] at hr
+  rw [h3] at hr
   apply Submodule.eq_of_le_of_finrank_le hle
   rw [t7_2_dimension C q hq]
   omega
@@ -4841,11 +4843,13 @@ theorem t11_3_chart_normal_acceleration {S : Set V3} {C : SurfaceChart S}
   have hvel : deriv (C.X ∘ c) t = fderiv ℝ C.X (c t) (deriv c t) :=
     (hX.differentiableAt (by norm_num)).hasFDerivAt.comp_hasDerivAt t hcd.hasDerivAt |>.deriv
   rw [hvel] at h
+  simp only [Function.comp_apply] at h
   change dot (deriv (deriv (C.X ∘ c)) t) (N.field (c t)) =
     dot (chartShapeOperator N (c t) ht (chartTangentEquiv C (c t) ht (deriv c t)) : V3)
       (fderiv ℝ C.X (c t) (deriv c t))
-  rw [h,← neg_one_smul ℝ,dot_smul_right,
-    dot_comm (fderiv ℝ C.X (c t) (deriv c t))]
+  rw [h,show -(chartShapeOperator N (c t) ht (chartTangentEquiv C (c t) ht (deriv c t)) : V3) =
+      (-1:ℝ) • (chartShapeOperator N (c t) ht (chartTangentEquiv C (c t) ht (deriv c t)) : V3) by simp,
+    dot_smul_right,dot_comm (fderiv ℝ C.X (c t) (deriv c t))]
   ring
 
 
