@@ -5220,9 +5220,14 @@ theorem chartMetric_inv_entry_smoothAt {S : Set V3} (C : SurfaceChart S)
   have hd : ContDiffAt ℝ ∞ (fun x => (chartMetric C.X x).det) q := by
     simp only [Matrix.det_fin_two]
     fun_prop
-  have hi := hd.inv (chartMetric_det_ne_zero C q hq)
+  have hdet := chartMetric_det_ne_zero C q hq
+  have hi : ContDiffAt ℝ ∞ (fun x => (chartMetric C.X x).det⁻¹) q := hd.inv hdet
   simp only [Matrix.inv_def,Ring.inverse_eq_inv',Matrix.adjugate_fin_two,Matrix.smul_apply,smul_eq_mul]
-  fin_cases i <;> fin_cases j <;> simp <;> fun_prop
+  fin_cases i <;> fin_cases j <;> simp
+  · exact hi.mul (h 1 1)
+  · exact (hi.mul (h 0 1)).neg
+  · exact (hi.mul (h 1 0)).neg
+  · exact hi.mul (h 0 0)
 
 theorem chartSecondCoefficient_smoothAt {S : Set V3} {C : SurfaceChart S}
     (N : ChartUnitNormal C) (q : V2) (hq : q ∈ C.U) (i j : Fin 2) :
@@ -5237,8 +5242,8 @@ theorem chartShapeCoefficients_smoothAt {S : Set V3} {C : SurfaceChart S}
     ContDiffAt ℝ ∞ (fun x => chartShapeCoefficients N x i l) q := by
   have hg (a b : Fin 2) := chartMetric_inv_entry_smoothAt C q hq a b
   have hb (a b : Fin 2) := chartSecondCoefficient_smoothAt N q hq a b
-  simp only [chartShapeCoefficients,Matrix.mulVec,dotProduct,Fin.sum_univ_succ]
-  fun_prop
+  simp only [chartShapeCoefficients,Matrix.mulVec,dotProduct,Fin.sum_univ_two]
+  exact ((hg l 0).mul (hb i 0)).add ((hg l 1).mul (hb i 1))
 
 theorem chartChristoffel_smoothAt {S : Set V3} (C : SurfaceChart S)
     (q : V2) (hq : q ∈ C.U) (l i j : Fin 2) :
@@ -5248,8 +5253,9 @@ theorem chartChristoffel_smoothAt {S : Set V3} (C : SurfaceChart S)
       ContDiffAt ℝ ∞ (coordinateDerivative (fun x => chartMetric C.X x a b) c) q :=
     ((chartMetric_entry_smoothAt C q hq a b).fderiv_right (m:=∞)
       (by simp)).clm_apply contDiffAt_const
-  simp only [chartChristoffel,christoffel,Fin.sum_univ_succ]
-  fun_prop
+  simp only [chartChristoffel,christoffel,Fin.sum_univ_two]
+  exact (((hg l 0).mul (((hm j 0 i).add (hm i 0 j)).sub (hm i j 0))).add
+    ((hg l 1).mul (((hm j 1 i).add (hm i 1 j)).sub (hm i j 1)))).div_const 2
 
 def chartMovingFrame {S : Set V3} {C : SurfaceChart S}
     (N : ChartUnitNormal C) (q : V2) : Mat3 :=
@@ -5296,7 +5302,8 @@ theorem chartMovingFrame_left_injective {S : Set V3} {C : SurfaceChart S}
         fderiv ℝ C.X q (![B 0 j,B 1 j]:V2) + B 2 j • N.field q := by
     funext l
     have hh := congrFun (congrFun hab l) j
-    rw [linearMap2_columns,linearMap2_columns]
+    rw [linearMap2_columns (fderiv ℝ C.X q) (![A 0 j,A 1 j]:V2),
+      linearMap2_columns (fderiv ℝ C.X q) (![B 0 j,B 1 j]:V2)]
     simpa [matProd,chartMovingFrame,coordinateDerivative,Fin.sum_univ_succ,
       Pi.add_apply,Pi.smul_apply,smul_eq_mul,mul_comm,add_assoc] using hh
   have hlast (j : Fin 3) : A 2 j = B 2 j := by
@@ -5307,9 +5314,9 @@ theorem chartMovingFrame_left_injective {S : Set V3} {C : SurfaceChart S}
     exact h
   have hab2 (j : Fin 3) : (![A 0 j,A 1 j]:V2) = ![B 0 j,B 1 j] := by
     apply C.rankTwo q hq
-    apply add_right_cancel (a := A 2 j • N.field q)
-    rw [hlast]
-    simpa [hlast] using hcol j
+    have hh := hcol j
+    rw [hlast j] at hh
+    exact add_right_cancel hh
   funext i j
   fin_cases i
   · exact congrFun (hab2 j) 0
