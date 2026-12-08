@@ -5829,6 +5829,214 @@ theorem c15_6_actual_geodesic_invariance {S T : Set V3}
   filter_upwards [hU.mem_nhds (hmap ht)] with x hx
   exact hmetric hx
 
+
+/-! A chart admits a smooth unit normal without an orientability
+assumption on the entire surface. -/
+def chartCrossNormal {S : Set V3} (C : SurfaceChart S) (q : V2) : V3 :=
+  cross (coordinateDerivative C.X 0 q) (coordinateDerivative C.X 1 q)
+
+theorem chartCrossNormal_ne_zero {S : Set V3} (C : SurfaceChart S)
+    (q : V2) (hq : q ∈ C.U) : chartCrossNormal C q ≠ 0 :=
+  rank_two_cross_ne_zero _ (C.rankTwo q hq)
+
+theorem chartCrossNormal_smooth {S : Set V3} (C : SurfaceChart S) :
+    ContDiffOn ℝ ∞ (chartCrossNormal C) C.U := by
+  intro q hq
+  have h0 := chartCoordinateDerivative_smoothAt C q hq 0
+  have h1 := chartCoordinateDerivative_smoothAt C q hq 1
+  apply ContDiffAt.contDiffWithinAt
+  apply contDiffAt_pi.mpr
+  intro i
+  fin_cases i <;> simp [chartCrossNormal,cross] <;> fun_prop
+
+def chartCanonicalNormal {S : Set V3} (C : SurfaceChart S) : ChartUnitNormal C where
+  field := fun q => (enorm (chartCrossNormal C q))⁻¹ • chartCrossNormal C q
+  smooth := by
+    have h := chartCrossNormal_smooth C
+    have hs : ContDiffOn ℝ ∞ (fun q => sqnorm (chartCrossNormal C q)) C.U := by
+      unfold sqnorm dot
+      fun_prop
+    have hne : ∀ q ∈ C.U, sqnorm (chartCrossNormal C q) ≠ 0 := by
+      intro q hq hz
+      exact chartCrossNormal_ne_zero C q hq ((sqnorm_eq_zero_iff _).mp hz)
+    have he : ContDiffOn ℝ ∞ (fun q => enorm (chartCrossNormal C q)) C.U :=
+      hs.sqrt hne
+    exact (he.inv (fun q hq => (enorm_pos (chartCrossNormal_ne_zero C q hq)).ne')).smul h
+  unit := by
+    intro q hq
+    have h := (enorm_pos (chartCrossNormal_ne_zero C q hq)).ne'
+    rw [sqnorm_smul,← enorm_sq]
+    field_simp
+  orthogonal := by
+    intro q hq a
+    change dot (fderiv ℝ C.X q a)
+      ((enorm (chartCrossNormal C q))⁻¹ • chartCrossNormal C q) = 0
+    rw [linearMap2_columns,dot_add_left,dot_smul_left,dot_smul_left,
+      dot_smul_right,dot_smul_right]
+    unfold chartCrossNormal coordinateDerivative
+    rw [dot_comm _ (cross _ _),cross_left_orthogonal,
+      dot_comm _ (cross _ _),cross_right_orthogonal]
+    ring
+
+/-! Parallel transport is the linear ODE with the actual Christoffel
+coefficients of the immersion. -/
+abbrev ParallelMatrix := Fin 2 → Fin 2 → ℝ
+
+def parallelMatrixOperator (A : ParallelMatrix) : V2 →L[ℝ] V2 :=
+  LinearMap.toContinuousLinearMap
+    { toFun := fun v l => ∑ k : Fin 2, A l k * v k
+      map_add' := by
+        intro v w
+        funext l
+        simp [Fin.sum_univ_two]
+        ring
+      map_smul' := by
+        intro a v
+        funext l
+        simp [Fin.sum_univ_two]
+        ring }
+
+theorem parallelMatrixOperator_continuous : Continuous parallelMatrixOperator := by
+  let L : ParallelMatrix →ₗ[ℝ] (V2 →L[ℝ] V2) :=
+    { toFun := parallelMatrixOperator
+      map_add' := by
+        intro A B
+        ext v l
+        simp [parallelMatrixOperator,Fin.sum_univ_two]
+        ring
+      map_smul' := by
+        intro a A
+        ext v l
+        simp [parallelMatrixOperator,Fin.sum_univ_two]
+        ring }
+  exact L.continuous_of_finiteDimensional
+
+def parallelMatrix (X : V2 → V3) (q a : V2) : ParallelMatrix :=
+  fun l k => -(∑ i : Fin 2, chartChristoffel X q l i k * a i)
+
+theorem parallelMatrix_covariant_zero (X : V2 → V3) (q a v d : V2) :
+    covariantComponents (chartChristoffel X q) a v d = 0 ↔
+      d = parallelMatrixOperator (parallelMatrix X q a) v := by
+  constructor
+  · intro h
+    funext l
+    have hh := congrFun h l
+    simp [covariantComponents,parallelMatrixOperator,parallelMatrix,Fin.sum_univ_two] at hh ⊢
+    linarith only [hh]
+  · intro h
+    funext l
+    rw [h]
+    simp [covariantComponents,parallelMatrixOperator,parallelMatrix,Fin.sum_univ_two]
+    ring
+
+theorem chartParallelMatrix_smooth {S : Set V3} (C : SurfaceChart S)
+    (c : ℝ → V2) (I : Set ℝ) (hI : IsOpen I)
+    (hc : ContDiffOn ℝ ∞ c I) (hmap : MapsTo c I C.U) :
+    ContDiffOn ℝ ∞ (fun t => parallelMatrix C.X (c t) (deriv c t)) I := by
+  have hv := hc.deriv_of_isOpen hI (m:=∞) (by simp)
+  apply contDiffOn_pi.mpr
+  intro l
+  apply contDiffOn_pi.mpr
+  intro k
+  have hΓ (i : Fin 2) : ContDiffOn ℝ ∞ (fun t => chartChristoffel C.X (c t) l i k) I := by
+    intro t ht
+    exact ((chartChristoffel_smoothAt C (c t) (hmap ht) l i k).comp t
+      (hc.contDiffAt (hI.mem_nhds ht))).contDiffWithinAt
+  simp only [parallelMatrix,Fin.sum_univ_two]
+  fun_prop
+
+theorem parallelSolution_smooth (A : ℝ → ParallelMatrix) (v : ℝ → V2)
+    (I : Set ℝ) (hI : IsOpen I) (hA : ContDiffOn ℝ ∞ A I)
+    (hv : ∀ t ∈ I, HasDerivAt v (parallelMatrixOperator (A t) (v t)) t) :
+    ContDiffOn ℝ ∞ v I := by
+  apply contDiffOn_infty.mpr
+  intro n
+  induction n with
+  | zero =>
+    exact contDiffOn_zero.mpr (fun t ht => (hv t ht).continuousAt.continuousWithinAt)
+  | succ n ih =>
+    have hd : DifferentiableOn ℝ v I :=
+      fun t ht => (hv t ht).differentiableAt.differentiableWithinAt
+    have hp : ContDiffOn ℝ n (fun t => parallelMatrixOperator (A t) (v t)) I := by
+      have hAn := hA.of_le (show (n:ℕ∞ω) ≤ (∞:ℕ∞ω) by simp)
+      apply contDiffOn_pi.mpr
+      intro l
+      change ContDiffOn ℝ n (fun t => ∑ k : Fin 2, A t l k * v t k) I
+      simp only [Fin.sum_univ_two]
+      fun_prop
+    rw [Nat.cast_succ]
+    apply (contDiffOn_succ_iff_deriv_of_isOpen hI).mpr
+    exact ⟨hd,by simp,hp.congr (fun t ht => (hv t ht).deriv)⟩
+
+theorem p13_9_actual_parallel_exists_unique {S : Set V3} (C : SurfaceChart S)
+    (c : ℝ → V2) (I : Set ℝ) (hI : IsOpen I)
+    (hinterval : ∀ a ∈ I, ∀ b ∈ I, Icc a b ⊆ I)
+    (hc : ContDiffOn ℝ ∞ c I) (hmap : MapsTo c I C.U)
+    (s : ℝ) (hs : s ∈ I) (v₀ : V2) :
+    ∃ v : ℝ → V2, v s = v₀ ∧ ContDiffOn ℝ ∞ v I ∧
+      IsParallel (fun t => chartChristoffel C.X (c t)) (deriv c) v I ∧
+      ∀ w : ℝ → V2, w s = v₀ → ContDiffOn ℝ ∞ w I →
+        IsParallel (fun t => chartChristoffel C.X (c t)) (deriv c) w I → EqOn w v I := by
+  let A := fun t => parallelMatrix C.X (c t) (deriv c t)
+  have hA : ContDiffOn ℝ ∞ A I := chartParallelMatrix_smooth C c I hI hc hmap
+  obtain ⟨v,hv₀,hv,hu⟩ := p5_2_interval_linear_exists_unique
+    (parallelMatrixOperator ∘ A) I hinterval s hs v₀
+    (parallelMatrixOperator_continuous.comp_continuousOn hA.continuousOn)
+  have hd : ∀ t ∈ I, HasDerivAt v (parallelMatrixOperator (A t) (v t)) t :=
+    fun t ht => (hv t ht).hasDerivAt (hI.mem_nhds ht)
+  refine ⟨v,hv₀,parallelSolution_smooth A v I hI hA hd,?_,?_⟩
+  · intro t ht
+    exact (parallelMatrix_covariant_zero C.X (c t) (deriv c t) (v t) (deriv v t)).mpr
+      (hd t ht).deriv
+  · intro w hw₀ hwsm hw
+    apply hu w hw₀
+    intro t ht
+    have he := (parallelMatrix_covariant_zero C.X (c t) (deriv c t) (w t) (deriv w t)).mp (hw t ht)
+    have h := ((hwsm.contDiffAt (hI.mem_nhds ht)).differentiableAt (by simp)).hasDerivAt
+    rw [he] at h
+    exact h.hasDerivWithinAt
+
+theorem p13_5_actual_metric_derivative {S : Set V3} {C : SurfaceChart S}
+    (N : ChartUnitNormal C) (c v w : ℝ → V2) (t : ℝ)
+    (hc : DifferentiableAt ℝ c t) (hv : DifferentiableAt ℝ v t)
+    (hw : DifferentiableAt ℝ w t) (ht : c t ∈ C.U) :
+    HasDerivAt (fun s => dot (fderiv ℝ C.X (c s) (v s)) (fderiv ℝ C.X (c s) (w s)))
+      (dot (fderiv ℝ C.X (c t)
+          (covariantComponents (chartChristoffel C.X (c t)) (deriv c t) (v t) (deriv v t)))
+          (fderiv ℝ C.X (c t) (w t)) +
+        dot (fderiv ℝ C.X (c t) (v t))
+          (fderiv ℝ C.X (c t)
+          (covariantComponents (chartChristoffel C.X (c t)) (deriv c t) (w t) (deriv w t)))) t := by
+  have h := hasDerivAt_dot (p13_4_actual_covariant_derivative N c v t hc hv ht)
+    (p13_4_actual_covariant_derivative N c w t hc hw ht)
+  rw [dot_add_left,dot_add_right,dot_smul_left,dot_smul_right,
+    dot_comm (N.field (c t)) (fderiv ℝ C.X (c t) (w t)),
+    N.orthogonal (c t) ht (w t),N.orthogonal (c t) ht (v t),mul_zero,mul_zero,
+    add_zero,add_zero] at h
+  exact h
+
+theorem p13_9_actual_parallel_preserves_inner {S : Set V3} (C : SurfaceChart S)
+    (c v w : ℝ → V2) (I : Set ℝ) (hI : IsOpen I) (hconn : IsPreconnected I)
+    (hc : ContDiffOn ℝ ∞ c I) (hv : ContDiffOn ℝ ∞ v I)
+    (hw : ContDiffOn ℝ ∞ w I) (hmap : MapsTo c I C.U)
+    (hpv : IsParallel (fun t => chartChristoffel C.X (c t)) (deriv c) v I)
+    (hpw : IsParallel (fun t => chartChristoffel C.X (c t)) (deriv c) w I)
+    {s t : ℝ} (hs : s ∈ I) (ht : t ∈ I) :
+    dot (fderiv ℝ C.X (c s) (v s)) (fderiv ℝ C.X (c s) (w s)) =
+      dot (fderiv ℝ C.X (c t) (v t)) (fderiv ℝ C.X (c t) (w t)) := by
+  let F := fun u => dot (fderiv ℝ C.X (c u) (v u)) (fderiv ℝ C.X (c u) (w u))
+  have hzero : ∀ u ∈ I, HasDerivAt F 0 u := by
+    intro u hu
+    have h := p13_5_actual_metric_derivative (chartCanonicalNormal C) c v w u
+      ((hc.contDiffAt (hI.mem_nhds hu)).differentiableAt (by simp))
+      ((hv.contDiffAt (hI.mem_nhds hu)).differentiableAt (by simp))
+      ((hw.contDiffAt (hI.mem_nhds hu)).differentiableAt (by simp)) (hmap hu)
+    rw [hpv u hu,hpw u hu,map_zero,map_zero] at h
+    simpa [F,dot] using h
+  exact hI.is_const_of_deriv_eq_zero hconn
+    (fun u hu => (hzero u hu).differentiableAt.differentiableWithinAt)
+    (fun u hu => (hzero u hu).deriv) hs ht
+
 end
 end Tokuron.CUR
 
@@ -6253,4 +6461,18 @@ namespace Tokuron.CUR
 #print axioms p15_2_actual_geodesic_equation
 #print axioms p15_2_actual_geodesic_speed
 #print axioms c15_6_actual_geodesic_invariance
+#print axioms chartCrossNormal
+#print axioms chartCrossNormal_ne_zero
+#print axioms chartCrossNormal_smooth
+#print axioms chartCanonicalNormal
+#print axioms ParallelMatrix
+#print axioms parallelMatrixOperator
+#print axioms parallelMatrixOperator_continuous
+#print axioms parallelMatrix
+#print axioms parallelMatrix_covariant_zero
+#print axioms chartParallelMatrix_smooth
+#print axioms parallelSolution_smooth
+#print axioms p13_9_actual_parallel_exists_unique
+#print axioms p13_5_actual_metric_derivative
+#print axioms p13_9_actual_parallel_preserves_inner
 end Tokuron.CUR
