@@ -4,8 +4,8 @@
   "course_title": "曲線と曲面",
   "semester": 3,
   "source_path": "lectures/CUR/main.tex",
-  "source_blob_sha": "b16364dea6cfda0705e500ab3b1b98faea775ec8",
-  "source_commit": "d64c6bcce57a490466b457f89ec46bc18a30abd0",
+  "source_blob_sha": "f57985fd7a20fa4f2a1c5d3ebf6b9fd92bc7d14d",
+  "source_commit": "9ab26c6d41d183340609732e6067f4f96ecae7e6",
   "source_files": [
     {
       "path": "lectures/CUR/01.tex",
@@ -25,7 +25,7 @@
     },
     {
       "path": "lectures/CUR/05.tex",
-      "blob_sha": "df9d50d26190beb9d5661e5df5f72ee0761ac633"
+      "blob_sha": "01936e029bc656eff767c246c3021a056d4f15f4"
     },
     {
       "path": "lectures/CUR/06.tex",
@@ -53,7 +53,7 @@
     },
     {
       "path": "lectures/CUR/12.tex",
-      "blob_sha": "ad2d9afae917237d5f44621e437b5091d8218419"
+      "blob_sha": "a7a225fb7088068cc1e32cf2784961b434b61045"
     },
     {
       "path": "lectures/CUR/13.tex",
@@ -61,15 +61,15 @@
     },
     {
       "path": "lectures/CUR/14.tex",
-      "blob_sha": "36a813a77d839f60f47e1f12f74274062fbacdbe"
+      "blob_sha": "9cf8c59de60db6ee5a03ab514aa32063b08b6c9d"
     },
     {
       "path": "lectures/CUR/15.tex",
-      "blob_sha": "e09c08fb8c61fbf75c28ea95aa23ac2a18092aa7"
+      "blob_sha": "9a3d2878f7e50ecf5bc18247d7ad80871426ac6d"
     }
   ],
   "numbering": "lecture.shared_statement_counter",
-  "production_status": "published_review_draft",
+  "production_status": "revision_candidate_pending_review",
   "prerequisites": [
     {
       "course_id": "CAL1",
@@ -220,7 +220,7 @@
       "number": 5,
       "title": "Frenet--Serretの公式と曲線の基本定理",
       "source_path": "lectures/CUR/05.tex",
-      "source_blob_sha": "df9d50d26190beb9d5661e5df5f72ee0761ac633",
+      "source_blob_sha": "01936e029bc656eff767c246c3021a056d4f15f4",
       "first_line": 1,
       "knowledge_ids": [
         "CUR-T-5.1",
@@ -422,7 +422,7 @@
       "number": 12,
       "title": "主曲率・Gauss曲率・平均曲率",
       "source_path": "lectures/CUR/12.tex",
-      "source_blob_sha": "ad2d9afae917237d5f44621e437b5091d8218419",
+      "source_blob_sha": "a7a225fb7088068cc1e32cf2784961b434b61045",
       "first_line": 1,
       "knowledge_ids": [
         "CUR-T-12.1",
@@ -475,7 +475,7 @@
       "number": 14,
       "title": "Gaussの驚異の定理",
       "source_path": "lectures/CUR/14.tex",
-      "source_blob_sha": "36a813a77d839f60f47e1f12f74274062fbacdbe",
+      "source_blob_sha": "9cf8c59de60db6ee5a03ab514aa32063b08b6c9d",
       "first_line": 1,
       "knowledge_ids": [
         "CUR-T-14.1",
@@ -498,7 +498,7 @@
       "number": 15,
       "title": "測地線と曲面の内在的幾何",
       "source_path": "lectures/CUR/15.tex",
-      "source_blob_sha": "e09c08fb8c61fbf75c28ea95aa23ac2a18092aa7",
+      "source_blob_sha": "9a3d2878f7e50ecf5bc18247d7ad80871426ac6d",
       "first_line": 1,
       "knowledge_ids": [
         "CUR-D-15.1",
@@ -2091,7 +2091,7 @@
       "has_explicit_proof_or_solution": true,
       "source": {
         "path": "lectures/CUR/05.tex",
-        "blob_sha": "df9d50d26190beb9d5661e5df5f72ee0761ac633",
+        "blob_sha": "01936e029bc656eff767c246c3021a056d4f15f4",
         "first_line": 2,
         "last_line": 6
       },
@@ -2113,12 +2113,12 @@
       "title_origin": "source",
       "status": "proof_or_solution_present",
       "statement_tex": "連続な行列関数 $A$ と初期行列 $Y_0$ に対し $Y'=YA,\\ Y(s_0)=Y_0$ は区間全体で一意に解をもつ．",
-      "proof_or_solution_tex": "コンパクトな小区間で $M=\\sup\\|A\\|$ とし，長さ $\\delta$ を $M\\delta<1$ となるように取る．連続行列関数の空間を上限ノルムで測れば完備である．実際，Cauchy列は成分ごとに一様収束し，極限の連続性は三角不等式による通常の $\\varepsilon$ 論法で従う．\n\\[\n (\\mathcal FY)(s)=Y_0+\\int_{s_0}^sY(u)A(u)\\,du\n\\]\nは連続行列関数を連続行列関数に移し，劣乗法性を満たす行列ノルムについて\n\\[\\|\\mathcal FY-\\mathcal FZ\\|_\\infty\\le M\\delta\\|Y-Z\\|_\\infty.\\]\n従って縮小写像である．位相空間論「Banachの不動点定理」により一意な不動点をもつ．微分積分学の基本定理で微分方程式を得る．任意のコンパクト部分区間では $A$ が有界なので有限回の延長で解が存在する．局所一意性により延長は一致し，区間全体の解を与える．$A$ が滑らかなら方程式を繰り返し微分して解も滑らかである．\\proofend",
-      "full_tex": "連続な行列関数 $A$ と初期行列 $Y_0$ に対し $Y'=YA,\\ Y(s_0)=Y_0$ は区間全体で一意に解をもつ．\n\\proofhead コンパクトな小区間で $M=\\sup\\|A\\|$ とし，長さ $\\delta$ を $M\\delta<1$ となるように取る．連続行列関数の空間を上限ノルムで測れば完備である．実際，Cauchy列は成分ごとに一様収束し，極限の連続性は三角不等式による通常の $\\varepsilon$ 論法で従う．\n\\[\n (\\mathcal FY)(s)=Y_0+\\int_{s_0}^sY(u)A(u)\\,du\n\\]\nは連続行列関数を連続行列関数に移し，劣乗法性を満たす行列ノルムについて\n\\[\\|\\mathcal FY-\\mathcal FZ\\|_\\infty\\le M\\delta\\|Y-Z\\|_\\infty.\\]\n従って縮小写像である．位相空間論「Banachの不動点定理」により一意な不動点をもつ．微分積分学の基本定理で微分方程式を得る．任意のコンパクト部分区間では $A$ が有界なので有限回の延長で解が存在する．局所一意性により延長は一致し，区間全体の解を与える．$A$ が滑らかなら方程式を繰り返し微分して解も滑らかである．\\proofend",
+      "proof_or_solution_tex": "初期点 $s_0$ を含むコンパクトな小区間で $M=\\sup\\|A\\|$ とし，長さ $\\delta$ を $M\\delta<1$ となるように取る．行列ノルムには Frobenius ノルムを用いる（劣乗法性は Cauchy--Schwarz の不等式による）．連続行列関数の空間を上限ノルムで測れば完備である．実際，Cauchy列は成分ごとに一様収束し，極限の連続性は三角不等式による通常の $\\varepsilon$ 論法で従う．\n\\[\n (\\mathcal FY)(s)=Y_0+\\int_{s_0}^sY(u)A(u)\\,du\n\\]\nは連続行列関数を連続行列関数に移し，劣乗法性を満たす行列ノルムについて\n\\[\\|\\mathcal FY-\\mathcal FZ\\|_\\infty\\le M\\delta\\|Y-Z\\|_\\infty.\\]\n従って縮小写像である．位相空間論「Banachの不動点定理」により一意な不動点をもつ．微分積分学の基本定理で微分方程式を得る．初期点 $s_0$ と任意の $s$ を含む閉区間では $A$ が有界である．これを $M\\delta<1$ となる小区間に分け，端点値を次の初期値として右または左へ順次延長する．継ぎ目では値が一致し，方程式より左右の導関数も一致する．二つの延長は共通の区間上で初期値から同じ手順で一意性を適用できるため一致する．従って各点への解は貼り合わさり，区間全体の一意な解を与える．$A$ が滑らかなら方程式を繰り返し微分して解も滑らかである．\\proofend",
+      "full_tex": "連続な行列関数 $A$ と初期行列 $Y_0$ に対し $Y'=YA,\\ Y(s_0)=Y_0$ は区間全体で一意に解をもつ．\n\\proofhead 初期点 $s_0$ を含むコンパクトな小区間で $M=\\sup\\|A\\|$ とし，長さ $\\delta$ を $M\\delta<1$ となるように取る．行列ノルムには Frobenius ノルムを用いる（劣乗法性は Cauchy--Schwarz の不等式による）．連続行列関数の空間を上限ノルムで測れば完備である．実際，Cauchy列は成分ごとに一様収束し，極限の連続性は三角不等式による通常の $\\varepsilon$ 論法で従う．\n\\[\n (\\mathcal FY)(s)=Y_0+\\int_{s_0}^sY(u)A(u)\\,du\n\\]\nは連続行列関数を連続行列関数に移し，劣乗法性を満たす行列ノルムについて\n\\[\\|\\mathcal FY-\\mathcal FZ\\|_\\infty\\le M\\delta\\|Y-Z\\|_\\infty.\\]\n従って縮小写像である．位相空間論「Banachの不動点定理」により一意な不動点をもつ．微分積分学の基本定理で微分方程式を得る．初期点 $s_0$ と任意の $s$ を含む閉区間では $A$ が有界である．これを $M\\delta<1$ となる小区間に分け，端点値を次の初期値として右または左へ順次延長する．継ぎ目では値が一致し，方程式より左右の導関数も一致する．二つの延長は共通の区間上で初期値から同じ手順で一意性を適用できるため一致する．従って各点への解は貼り合わさり，区間全体の一意な解を与える．$A$ が滑らかなら方程式を繰り返し微分して解も滑らかである．\\proofend",
       "has_explicit_proof_or_solution": true,
       "source": {
         "path": "lectures/CUR/05.tex",
-        "blob_sha": "df9d50d26190beb9d5661e5df5f72ee0761ac633",
+        "blob_sha": "01936e029bc656eff767c246c3021a056d4f15f4",
         "first_line": 7,
         "last_line": 14
       },
@@ -2162,7 +2162,7 @@
       "has_explicit_proof_or_solution": true,
       "source": {
         "path": "lectures/CUR/05.tex",
-        "blob_sha": "df9d50d26190beb9d5661e5df5f72ee0761ac633",
+        "blob_sha": "01936e029bc656eff767c246c3021a056d4f15f4",
         "first_line": 15,
         "last_line": 20
       },
@@ -2189,7 +2189,7 @@
       "has_explicit_proof_or_solution": false,
       "source": {
         "path": "lectures/CUR/05.tex",
-        "blob_sha": "df9d50d26190beb9d5661e5df5f72ee0761ac633",
+        "blob_sha": "01936e029bc656eff767c246c3021a056d4f15f4",
         "first_line": 21,
         "last_line": 21
       },
@@ -2216,7 +2216,7 @@
       "has_explicit_proof_or_solution": true,
       "source": {
         "path": "lectures/CUR/05.tex",
-        "blob_sha": "df9d50d26190beb9d5661e5df5f72ee0761ac633",
+        "blob_sha": "01936e029bc656eff767c246c3021a056d4f15f4",
         "first_line": 22,
         "last_line": 31
       },
@@ -2266,7 +2266,7 @@
       "has_explicit_proof_or_solution": true,
       "source": {
         "path": "lectures/CUR/05.tex",
-        "blob_sha": "df9d50d26190beb9d5661e5df5f72ee0761ac633",
+        "blob_sha": "01936e029bc656eff767c246c3021a056d4f15f4",
         "first_line": 32,
         "last_line": 37
       },
@@ -2305,7 +2305,7 @@
       "has_explicit_proof_or_solution": true,
       "source": {
         "path": "lectures/CUR/05.tex",
-        "blob_sha": "df9d50d26190beb9d5661e5df5f72ee0761ac633",
+        "blob_sha": "01936e029bc656eff767c246c3021a056d4f15f4",
         "first_line": 38,
         "last_line": 39
       },
@@ -2332,7 +2332,7 @@
       "has_explicit_proof_or_solution": true,
       "source": {
         "path": "lectures/CUR/05.tex",
-        "blob_sha": "df9d50d26190beb9d5661e5df5f72ee0761ac633",
+        "blob_sha": "01936e029bc656eff767c246c3021a056d4f15f4",
         "first_line": 40,
         "last_line": 50
       },
@@ -2359,7 +2359,7 @@
       "has_explicit_proof_or_solution": true,
       "source": {
         "path": "lectures/CUR/05.tex",
-        "blob_sha": "df9d50d26190beb9d5661e5df5f72ee0761ac633",
+        "blob_sha": "01936e029bc656eff767c246c3021a056d4f15f4",
         "first_line": 51,
         "last_line": 61
       },
@@ -2386,7 +2386,7 @@
       "has_explicit_proof_or_solution": false,
       "source": {
         "path": "lectures/CUR/05.tex",
-        "blob_sha": "df9d50d26190beb9d5661e5df5f72ee0761ac633",
+        "blob_sha": "01936e029bc656eff767c246c3021a056d4f15f4",
         "first_line": 62,
         "last_line": 62
       },
@@ -2413,7 +2413,7 @@
       "has_explicit_proof_or_solution": false,
       "source": {
         "path": "lectures/CUR/05.tex",
-        "blob_sha": "df9d50d26190beb9d5661e5df5f72ee0761ac633",
+        "blob_sha": "01936e029bc656eff767c246c3021a056d4f15f4",
         "first_line": 63,
         "last_line": 63
       },
@@ -5078,7 +5078,7 @@
       "has_explicit_proof_or_solution": true,
       "source": {
         "path": "lectures/CUR/12.tex",
-        "blob_sha": "ad2d9afae917237d5f44621e437b5091d8218419",
+        "blob_sha": "a7a225fb7088068cc1e32cf2784961b434b61045",
         "first_line": 2,
         "last_line": 6
       },
@@ -5123,7 +5123,7 @@
       "has_explicit_proof_or_solution": false,
       "source": {
         "path": "lectures/CUR/12.tex",
-        "blob_sha": "ad2d9afae917237d5f44621e437b5091d8218419",
+        "blob_sha": "a7a225fb7088068cc1e32cf2784961b434b61045",
         "first_line": 7,
         "last_line": 11
       },
@@ -5150,7 +5150,7 @@
       "has_explicit_proof_or_solution": false,
       "source": {
         "path": "lectures/CUR/12.tex",
-        "blob_sha": "ad2d9afae917237d5f44621e437b5091d8218419",
+        "blob_sha": "a7a225fb7088068cc1e32cf2784961b434b61045",
         "first_line": 12,
         "last_line": 16
       },
@@ -5177,7 +5177,7 @@
       "has_explicit_proof_or_solution": true,
       "source": {
         "path": "lectures/CUR/12.tex",
-        "blob_sha": "ad2d9afae917237d5f44621e437b5091d8218419",
+        "blob_sha": "a7a225fb7088068cc1e32cf2784961b434b61045",
         "first_line": 17,
         "last_line": 18
       },
@@ -5222,7 +5222,7 @@
       "has_explicit_proof_or_solution": true,
       "source": {
         "path": "lectures/CUR/12.tex",
-        "blob_sha": "ad2d9afae917237d5f44621e437b5091d8218419",
+        "blob_sha": "a7a225fb7088068cc1e32cf2784961b434b61045",
         "first_line": 19,
         "last_line": 30
       },
@@ -5261,7 +5261,7 @@
       "has_explicit_proof_or_solution": false,
       "source": {
         "path": "lectures/CUR/12.tex",
-        "blob_sha": "ad2d9afae917237d5f44621e437b5091d8218419",
+        "blob_sha": "a7a225fb7088068cc1e32cf2784961b434b61045",
         "first_line": 31,
         "last_line": 31
       },
@@ -5288,7 +5288,7 @@
       "has_explicit_proof_or_solution": true,
       "source": {
         "path": "lectures/CUR/12.tex",
-        "blob_sha": "ad2d9afae917237d5f44621e437b5091d8218419",
+        "blob_sha": "a7a225fb7088068cc1e32cf2784961b434b61045",
         "first_line": 32,
         "last_line": 33
       },
@@ -5315,7 +5315,7 @@
       "has_explicit_proof_or_solution": true,
       "source": {
         "path": "lectures/CUR/12.tex",
-        "blob_sha": "ad2d9afae917237d5f44621e437b5091d8218419",
+        "blob_sha": "a7a225fb7088068cc1e32cf2784961b434b61045",
         "first_line": 34,
         "last_line": 38
       },
@@ -5342,7 +5342,7 @@
       "has_explicit_proof_or_solution": false,
       "source": {
         "path": "lectures/CUR/12.tex",
-        "blob_sha": "ad2d9afae917237d5f44621e437b5091d8218419",
+        "blob_sha": "a7a225fb7088068cc1e32cf2784961b434b61045",
         "first_line": 39,
         "last_line": 39
       },
@@ -5369,7 +5369,7 @@
       "has_explicit_proof_or_solution": true,
       "source": {
         "path": "lectures/CUR/12.tex",
-        "blob_sha": "ad2d9afae917237d5f44621e437b5091d8218419",
+        "blob_sha": "a7a225fb7088068cc1e32cf2784961b434b61045",
         "first_line": 40,
         "last_line": 53
       },
@@ -5396,7 +5396,7 @@
       "has_explicit_proof_or_solution": true,
       "source": {
         "path": "lectures/CUR/12.tex",
-        "blob_sha": "ad2d9afae917237d5f44621e437b5091d8218419",
+        "blob_sha": "a7a225fb7088068cc1e32cf2784961b434b61045",
         "first_line": 54,
         "last_line": 64
       },
@@ -5439,13 +5439,13 @@
       "title": "グラフの面積の第一変分",
       "title_origin": "source",
       "status": "proof_or_solution_present",
-      "statement_tex": "コンパクト矩形 $D$ 上で滑らかなグラフ $h$ を考え，$D$ の内部に台を持つ滑らかな関数 $\\phi$ による変形 $h+\\varepsilon\\phi$ を取る．面積を $A(\\varepsilon)$ とすると\n\\[\n A'(0)=-2\\int_D M\\phi\\,du\\,dv.\n\\]\n従って任意のこのような変形について面積が停留することと，$D$ の内部で $M=0$ であることは同値である．",
-      "proof_or_solution_tex": "面積公式から\n\\[\n A(\\varepsilon)=\\int_D\\sqrt{1+|\\nabla h+\n                        \\varepsilon\\nabla\\phi|^2}\\,du\\,dv .\n\\]\n差商はコンパクト領域上で一様に微分へ収束するため積分内で微分できる．\n\\[\n A'(0)=\\int_D\\frac{\\nabla h\\cdot\\nabla\\phi}{w}\\,du\\,dv .\n\\]\n各変数で部分積分を施すと $\\phi$ は境界で零なので境界項は消える．前例題の式を代入すれば結論を得る．$M$ がある内点で非零なら，連続性によりその近傍で一定符号を持つ．その近傍の内部に台を持つ非負の滑らかな関数 $\\phi$ を取れば積分が非零となる．例えば小円板の内部で $\\exp(-1/(r^2-|q-q_0|^2))$ とし，外部で零とする．この関数は境界で全階の偏導関数が零になる．実際，$t>0$ における $e^{-1/t}$ の各導関数は $1/t$ の多項式と $e^{-1/t}$ の積であり，$t\\to0+$ で零に収束する．従って停留性から $M=0$ が従う．逆は表示式による．\\proofend\nこれは面積最小化の必要条件であり，停留する曲面が必ず大域的最小面積を与えるという主張ではない．ここではグラフの変形に限って証明したが，一般の曲面の法線方向変分でも平均曲率が現れる．",
-      "full_tex": "コンパクト矩形 $D$ 上で滑らかなグラフ $h$ を考え，$D$ の内部に台を持つ滑らかな関数 $\\phi$ による変形 $h+\\varepsilon\\phi$ を取る．面積を $A(\\varepsilon)$ とすると\n\\[\n A'(0)=-2\\int_D M\\phi\\,du\\,dv.\n\\]\n従って任意のこのような変形について面積が停留することと，$D$ の内部で $M=0$ であることは同値である．\n\\proofhead 面積公式から\n\\[\n A(\\varepsilon)=\\int_D\\sqrt{1+|\\nabla h+\n                        \\varepsilon\\nabla\\phi|^2}\\,du\\,dv .\n\\]\n差商はコンパクト領域上で一様に微分へ収束するため積分内で微分できる．\n\\[\n A'(0)=\\int_D\\frac{\\nabla h\\cdot\\nabla\\phi}{w}\\,du\\,dv .\n\\]\n各変数で部分積分を施すと $\\phi$ は境界で零なので境界項は消える．前例題の式を代入すれば結論を得る．$M$ がある内点で非零なら，連続性によりその近傍で一定符号を持つ．その近傍の内部に台を持つ非負の滑らかな関数 $\\phi$ を取れば積分が非零となる．例えば小円板の内部で $\\exp(-1/(r^2-|q-q_0|^2))$ とし，外部で零とする．この関数は境界で全階の偏導関数が零になる．実際，$t>0$ における $e^{-1/t}$ の各導関数は $1/t$ の多項式と $e^{-1/t}$ の積であり，$t\\to0+$ で零に収束する．従って停留性から $M=0$ が従う．逆は表示式による．\\proofend\nこれは面積最小化の必要条件であり，停留する曲面が必ず大域的最小面積を与えるという主張ではない．ここではグラフの変形に限って証明したが，一般の曲面の法線方向変分でも平均曲率が現れる．",
+      "statement_tex": "コンパクト矩形 $D$ の近傍で滑らかなグラフ $h$ を考え，上向き法線に関する平均曲率を $M$ とする．$D$ の内部に台を持つ滑らかな関数 $\\phi$ による変形 $h+\\varepsilon\\phi$ の面積を $A(\\varepsilon)$ とすると\n\\[\n A'(0)=-2\\int_D M\\phi\\,du\\,dv.\n\\]\n従って任意のこのような変形について面積が停留することと，$D$ の内部で $M=0$ であることは同値である．",
+      "proof_or_solution_tex": "面積公式から\n\\[\n A(\\varepsilon)=\\int_D\\sqrt{1+|\\nabla h+\n                        \\varepsilon\\nabla\\phi|^2}\\,du\\,dv .\n\\]\n被積分関数を $f(\\varepsilon,q)$ と書く．平方根の内部は常に1以上なので $\\partial_\\varepsilon f$ は $[-1,1]\\times D$ 上で連続，従って一様連続である．平均値の定理より差商と $\\partial_\\varepsilon f(0,q)$ の差は $q\\in D$ について一様に零に収束する．積分内で微分できるから\n\\[\n A'(0)=\\int_D\\frac{\\nabla h\\cdot\\nabla\\phi}{w}\\,du\\,dv .\n\\]\n各変数で部分積分を施すと $\\phi$ は境界で零なので境界項は消える．すなわち $\\nabla h/w$ の発散と $\\phi$ の積の積分に負号を付けたものを得る．前例題の発散形の式を代入すれば結論を得る．$M$ がある内点で非零なら，連続性によりその近傍で一定符号を持つ．その近傍の内部に台を持つ非負の滑らかな関数 $\\phi$ を取れば積分が非零となる．例えば小円板の内部で $\\exp(-1/(r^2-|q-q_0|^2))$ とし，外部で零とする．この関数は境界で全階の偏導関数が零になる．実際，$t>0$ における $e^{-1/t}$ の各導関数は $1/t$ の多項式と $e^{-1/t}$ の積であり，$t\\to0+$ で零に収束する．従って停留性から $M=0$ が従う．逆は表示式による．\\proofend\nこれは面積最小化の必要条件であり，停留する曲面が必ず大域的最小面積を与えるという主張ではない．ここではグラフの変形に限って証明したが，一般の曲面の法線方向変分でも平均曲率が現れる．",
+      "full_tex": "コンパクト矩形 $D$ の近傍で滑らかなグラフ $h$ を考え，上向き法線に関する平均曲率を $M$ とする．$D$ の内部に台を持つ滑らかな関数 $\\phi$ による変形 $h+\\varepsilon\\phi$ の面積を $A(\\varepsilon)$ とすると\n\\[\n A'(0)=-2\\int_D M\\phi\\,du\\,dv.\n\\]\n従って任意のこのような変形について面積が停留することと，$D$ の内部で $M=0$ であることは同値である．\n\\proofhead 面積公式から\n\\[\n A(\\varepsilon)=\\int_D\\sqrt{1+|\\nabla h+\n                        \\varepsilon\\nabla\\phi|^2}\\,du\\,dv .\n\\]\n被積分関数を $f(\\varepsilon,q)$ と書く．平方根の内部は常に1以上なので $\\partial_\\varepsilon f$ は $[-1,1]\\times D$ 上で連続，従って一様連続である．平均値の定理より差商と $\\partial_\\varepsilon f(0,q)$ の差は $q\\in D$ について一様に零に収束する．積分内で微分できるから\n\\[\n A'(0)=\\int_D\\frac{\\nabla h\\cdot\\nabla\\phi}{w}\\,du\\,dv .\n\\]\n各変数で部分積分を施すと $\\phi$ は境界で零なので境界項は消える．すなわち $\\nabla h/w$ の発散と $\\phi$ の積の積分に負号を付けたものを得る．前例題の発散形の式を代入すれば結論を得る．$M$ がある内点で非零なら，連続性によりその近傍で一定符号を持つ．その近傍の内部に台を持つ非負の滑らかな関数 $\\phi$ を取れば積分が非零となる．例えば小円板の内部で $\\exp(-1/(r^2-|q-q_0|^2))$ とし，外部で零とする．この関数は境界で全階の偏導関数が零になる．実際，$t>0$ における $e^{-1/t}$ の各導関数は $1/t$ の多項式と $e^{-1/t}$ の積であり，$t\\to0+$ で零に収束する．従って停留性から $M=0$ が従う．逆は表示式による．\\proofend\nこれは面積最小化の必要条件であり，停留する曲面が必ず大域的最小面積を与えるという主張ではない．ここではグラフの変形に限って証明したが，一般の曲面の法線方向変分でも平均曲率が現れる．",
       "has_explicit_proof_or_solution": true,
       "source": {
         "path": "lectures/CUR/12.tex",
-        "blob_sha": "ad2d9afae917237d5f44621e437b5091d8218419",
+        "blob_sha": "a7a225fb7088068cc1e32cf2784961b434b61045",
         "first_line": 65,
         "last_line": 80
       },
@@ -5472,7 +5472,7 @@
       "has_explicit_proof_or_solution": false,
       "source": {
         "path": "lectures/CUR/12.tex",
-        "blob_sha": "ad2d9afae917237d5f44621e437b5091d8218419",
+        "blob_sha": "a7a225fb7088068cc1e32cf2784961b434b61045",
         "first_line": 81,
         "last_line": 81
       },
@@ -5499,7 +5499,7 @@
       "has_explicit_proof_or_solution": false,
       "source": {
         "path": "lectures/CUR/12.tex",
-        "blob_sha": "ad2d9afae917237d5f44621e437b5091d8218419",
+        "blob_sha": "a7a225fb7088068cc1e32cf2784961b434b61045",
         "first_line": 82,
         "last_line": 82
       },
@@ -5886,7 +5886,7 @@
       "has_explicit_proof_or_solution": true,
       "source": {
         "path": "lectures/CUR/14.tex",
-        "blob_sha": "36a813a77d839f60f47e1f12f74274062fbacdbe",
+        "blob_sha": "9cf8c59de60db6ee5a03ab514aa32063b08b6c9d",
         "first_line": 6,
         "last_line": 11
       },
@@ -5935,7 +5935,7 @@
       "has_explicit_proof_or_solution": true,
       "source": {
         "path": "lectures/CUR/14.tex",
-        "blob_sha": "36a813a77d839f60f47e1f12f74274062fbacdbe",
+        "blob_sha": "9cf8c59de60db6ee5a03ab514aa32063b08b6c9d",
         "first_line": 12,
         "last_line": 13
       },
@@ -5962,7 +5962,7 @@
       "has_explicit_proof_or_solution": false,
       "source": {
         "path": "lectures/CUR/14.tex",
-        "blob_sha": "36a813a77d839f60f47e1f12f74274062fbacdbe",
+        "blob_sha": "9cf8c59de60db6ee5a03ab514aa32063b08b6c9d",
         "first_line": 14,
         "last_line": 23
       },
@@ -5984,12 +5984,12 @@
       "title_origin": "source",
       "status": "proof_or_solution_present",
       "statement_tex": "$G=e^{2h}I_2$ と書ける座標では\n\\[\n K=-e^{-2h}(h_{uu}+h_{vv})\n\\]\nである．",
-      "proof_or_solution_tex": "前回の直交座標の公式に $E=H=e^{2h}$ を代入する．\n\\[\n\\begin{array}{lll}\n \\Gamma^1_{11}=h_u,&\\Gamma^1_{12}=h_v,&\\Gamma^1_{22}=-h_u,\\\\\n \\Gamma^2_{11}=-h_v,&\\Gamma^2_{12}=h_u,&\\Gamma^2_{22}=h_v .\n\\end{array}\n\\]\n$R^1{}_{212}=\\partial_u\\Gamma^1_{22}-\\partial_v\\Gamma^1_{12}\n+\\Gamma^m_{22}\\Gamma^1_{1m}-\\Gamma^m_{12}\\Gamma^1_{2m}$ へ代入する．積の二項はいずれも $-h_u^2+h_v^2$ なので相殺し，$R^1{}_{212}=-(h_{uu}+h_{vv})$．前述の曲率公式で分子に $e^{2h}$，分母に $e^{4h}$ を掛けることにより所望の式を得る．\\proofend",
-      "full_tex": "$G=e^{2h}I_2$ と書ける座標では\n\\[\n K=-e^{-2h}(h_{uu}+h_{vv})\n\\]\nである．\n\\proofhead 前回の直交座標の公式に $E=H=e^{2h}$ を代入する．\n\\[\n\\begin{array}{lll}\n \\Gamma^1_{11}=h_u,&\\Gamma^1_{12}=h_v,&\\Gamma^1_{22}=-h_u,\\\\\n \\Gamma^2_{11}=-h_v,&\\Gamma^2_{12}=h_u,&\\Gamma^2_{22}=h_v .\n\\end{array}\n\\]\n$R^1{}_{212}=\\partial_u\\Gamma^1_{22}-\\partial_v\\Gamma^1_{12}\n+\\Gamma^m_{22}\\Gamma^1_{1m}-\\Gamma^m_{12}\\Gamma^1_{2m}$ へ代入する．積の二項はいずれも $-h_u^2+h_v^2$ なので相殺し，$R^1{}_{212}=-(h_{uu}+h_{vv})$．前述の曲率公式で分子に $e^{2h}$，分母に $e^{4h}$ を掛けることにより所望の式を得る．\\proofend",
+      "proof_or_solution_tex": "第13回のChristoffel記号の公式に $g_{ij}=e^{2h}\\delta_{ij}$，$g^{ij}=e^{-2h}\\delta_{ij}$ を代入する．\n\\[\n\\begin{array}{lll}\n \\Gamma^1_{11}=h_u,&\\Gamma^1_{12}=h_v,&\\Gamma^1_{22}=-h_u,\\\\\n \\Gamma^2_{11}=-h_v,&\\Gamma^2_{12}=h_u,&\\Gamma^2_{22}=h_v .\n\\end{array}\n\\]\n$R^1{}_{212}=\\partial_u\\Gamma^1_{22}-\\partial_v\\Gamma^1_{12}\n+\\Gamma^m_{22}\\Gamma^1_{1m}-\\Gamma^m_{12}\\Gamma^1_{2m}$ へ代入する．積の二項はいずれも $-h_u^2+h_v^2$ なので相殺し，$R^1{}_{212}=-(h_{uu}+h_{vv})$．曲率公式の分子は $g_{11}R^1{}_{212}=e^{2h}R^1{}_{212}$，分母は $\\det G=e^{4h}$ であるから所望の式を得る．\\proofend",
+      "full_tex": "$G=e^{2h}I_2$ と書ける座標では\n\\[\n K=-e^{-2h}(h_{uu}+h_{vv})\n\\]\nである．\n\\proofhead 第13回のChristoffel記号の公式に $g_{ij}=e^{2h}\\delta_{ij}$，$g^{ij}=e^{-2h}\\delta_{ij}$ を代入する．\n\\[\n\\begin{array}{lll}\n \\Gamma^1_{11}=h_u,&\\Gamma^1_{12}=h_v,&\\Gamma^1_{22}=-h_u,\\\\\n \\Gamma^2_{11}=-h_v,&\\Gamma^2_{12}=h_u,&\\Gamma^2_{22}=h_v .\n\\end{array}\n\\]\n$R^1{}_{212}=\\partial_u\\Gamma^1_{22}-\\partial_v\\Gamma^1_{12}\n+\\Gamma^m_{22}\\Gamma^1_{1m}-\\Gamma^m_{12}\\Gamma^1_{2m}$ へ代入する．積の二項はいずれも $-h_u^2+h_v^2$ なので相殺し，$R^1{}_{212}=-(h_{uu}+h_{vv})$．曲率公式の分子は $g_{11}R^1{}_{212}=e^{2h}R^1{}_{212}$，分母は $\\det G=e^{4h}$ であるから所望の式を得る．\\proofend",
       "has_explicit_proof_or_solution": true,
       "source": {
         "path": "lectures/CUR/14.tex",
-        "blob_sha": "36a813a77d839f60f47e1f12f74274062fbacdbe",
+        "blob_sha": "9cf8c59de60db6ee5a03ab514aa32063b08b6c9d",
         "first_line": 24,
         "last_line": 37
       },
@@ -6016,7 +6016,7 @@
       "has_explicit_proof_or_solution": true,
       "source": {
         "path": "lectures/CUR/14.tex",
-        "blob_sha": "36a813a77d839f60f47e1f12f74274062fbacdbe",
+        "blob_sha": "9cf8c59de60db6ee5a03ab514aa32063b08b6c9d",
         "first_line": 38,
         "last_line": 44
       },
@@ -6065,7 +6065,7 @@
       "has_explicit_proof_or_solution": false,
       "source": {
         "path": "lectures/CUR/14.tex",
-        "blob_sha": "36a813a77d839f60f47e1f12f74274062fbacdbe",
+        "blob_sha": "9cf8c59de60db6ee5a03ab514aa32063b08b6c9d",
         "first_line": 45,
         "last_line": 45
       },
@@ -6104,7 +6104,7 @@
       "has_explicit_proof_or_solution": true,
       "source": {
         "path": "lectures/CUR/14.tex",
-        "blob_sha": "36a813a77d839f60f47e1f12f74274062fbacdbe",
+        "blob_sha": "9cf8c59de60db6ee5a03ab514aa32063b08b6c9d",
         "first_line": 46,
         "last_line": 47
       },
@@ -6131,7 +6131,7 @@
       "has_explicit_proof_or_solution": true,
       "source": {
         "path": "lectures/CUR/14.tex",
-        "blob_sha": "36a813a77d839f60f47e1f12f74274062fbacdbe",
+        "blob_sha": "9cf8c59de60db6ee5a03ab514aa32063b08b6c9d",
         "first_line": 48,
         "last_line": 67
       },
@@ -6170,7 +6170,7 @@
       "has_explicit_proof_or_solution": true,
       "source": {
         "path": "lectures/CUR/14.tex",
-        "blob_sha": "36a813a77d839f60f47e1f12f74274062fbacdbe",
+        "blob_sha": "9cf8c59de60db6ee5a03ab514aa32063b08b6c9d",
         "first_line": 68,
         "last_line": 80
       },
@@ -6219,7 +6219,7 @@
       "has_explicit_proof_or_solution": false,
       "source": {
         "path": "lectures/CUR/14.tex",
-        "blob_sha": "36a813a77d839f60f47e1f12f74274062fbacdbe",
+        "blob_sha": "9cf8c59de60db6ee5a03ab514aa32063b08b6c9d",
         "first_line": 81,
         "last_line": 81
       },
@@ -6246,7 +6246,7 @@
       "has_explicit_proof_or_solution": false,
       "source": {
         "path": "lectures/CUR/14.tex",
-        "blob_sha": "36a813a77d839f60f47e1f12f74274062fbacdbe",
+        "blob_sha": "9cf8c59de60db6ee5a03ab514aa32063b08b6c9d",
         "first_line": 82,
         "last_line": 82
       },
@@ -6273,7 +6273,7 @@
       "has_explicit_proof_or_solution": false,
       "source": {
         "path": "lectures/CUR/15.tex",
-        "blob_sha": "e09c08fb8c61fbf75c28ea95aa23ac2a18092aa7",
+        "blob_sha": "9a3d2878f7e50ecf5bc18247d7ad80871426ac6d",
         "first_line": 2,
         "last_line": 2
       },
@@ -6300,7 +6300,7 @@
       "has_explicit_proof_or_solution": true,
       "source": {
         "path": "lectures/CUR/15.tex",
-        "blob_sha": "e09c08fb8c61fbf75c28ea95aa23ac2a18092aa7",
+        "blob_sha": "9a3d2878f7e50ecf5bc18247d7ad80871426ac6d",
         "first_line": 3,
         "last_line": 8
       },
@@ -6327,7 +6327,7 @@
       "has_explicit_proof_or_solution": true,
       "source": {
         "path": "lectures/CUR/15.tex",
-        "blob_sha": "e09c08fb8c61fbf75c28ea95aa23ac2a18092aa7",
+        "blob_sha": "9a3d2878f7e50ecf5bc18247d7ad80871426ac6d",
         "first_line": 9,
         "last_line": 15
       },
@@ -6381,13 +6381,13 @@
       "title": "長さの停留条件",
       "title_origin": "source",
       "status": "proof_or_solution_present",
-      "statement_tex": "単位速度曲線の固定端点を保つ任意の滑らかな曲面内変分について長さの第一変分が零であることと，測地線であることは同値である．",
-      "proof_or_solution_tex": "変分 $\\gamma_\\varepsilon$ の変分ベクトル $V=\\partial_\\varepsilon\\gamma_\\varepsilon|_0$ は接ベクトルであり端点で零である．コンパクト区間上で速度は零から離れているので微分と積分を交換できる（差商の一様収束による）．部分積分により\n\\[\n \\left.\\frac{dL}{d\\varepsilon}\\right|_0\n =\\int\\langle\\gamma',V'\\rangle\\,dt=-\\int\\langle\\gamma'',V\\rangle\\,dt.\n\\]\n測地線なら右辺は零．逆に接成分が非零となる点があれば，その近傍の座標で接成分に非負の滑らかな台付き関数を掛けた $V$ を取れる．例えば小区間 $(t_0-r,t_0+r)$ において $\\chi(t)=\\exp(-1/(r^2-(t-t_0)^2))$，その外部で $\\chi(t)=0$ とおくと，非負の滑らかな関数が得られる（端点で全導関数が零となることは指数関数の減衰から分かる）．$V=\\chi P_{T_{\\gamma(t)}S}\\gamma''$ の座標成分を $v(t)$ とし，その小区間の座標を $c(t)+\\varepsilon v(t)$ と変化させる．台が座標の定義域内のコンパクト集合に収まるので十分小さい $\\varepsilon$ に対してこれは変分を与え，外部では元の曲線と滑らかに一致する．このとき第一変分は $-\\int\\chi|P_{T_{\\gamma(t)}S}\\gamma''|^2\\,dt<0$ となり矛盾する．\\proofend",
-      "full_tex": "単位速度曲線の固定端点を保つ任意の滑らかな曲面内変分について長さの第一変分が零であることと，測地線であることは同値である．\n\\proofhead 変分 $\\gamma_\\varepsilon$ の変分ベクトル $V=\\partial_\\varepsilon\\gamma_\\varepsilon|_0$ は接ベクトルであり端点で零である．コンパクト区間上で速度は零から離れているので微分と積分を交換できる（差商の一様収束による）．部分積分により\n\\[\n \\left.\\frac{dL}{d\\varepsilon}\\right|_0\n =\\int\\langle\\gamma',V'\\rangle\\,dt=-\\int\\langle\\gamma'',V\\rangle\\,dt.\n\\]\n測地線なら右辺は零．逆に接成分が非零となる点があれば，その近傍の座標で接成分に非負の滑らかな台付き関数を掛けた $V$ を取れる．例えば小区間 $(t_0-r,t_0+r)$ において $\\chi(t)=\\exp(-1/(r^2-(t-t_0)^2))$，その外部で $\\chi(t)=0$ とおくと，非負の滑らかな関数が得られる（端点で全導関数が零となることは指数関数の減衰から分かる）．$V=\\chi P_{T_{\\gamma(t)}S}\\gamma''$ の座標成分を $v(t)$ とし，その小区間の座標を $c(t)+\\varepsilon v(t)$ と変化させる．台が座標の定義域内のコンパクト集合に収まるので十分小さい $\\varepsilon$ に対してこれは変分を与え，外部では元の曲線と滑らかに一致する．このとき第一変分は $-\\int\\chi|P_{T_{\\gamma(t)}S}\\gamma''|^2\\,dt<0$ となり矛盾する．\\proofend",
+      "statement_tex": "コンパクト区間 $[a,b]$（$a<b$）上の単位速度曲線の固定端点を保つ任意の滑らかな曲面内変分について長さの第一変分が零であることと，測地線であることは同値である．",
+      "proof_or_solution_tex": "変分 $\\gamma_\\varepsilon$ の変分ベクトル $V=\\partial_\\varepsilon\\gamma_\\varepsilon|_0$ は接ベクトルであり端点で零である．変分を $(\\varepsilon,t)$ の滑らかな写像とする．$\\varepsilon=0$ では $|\\gamma'_0|=1$ なので，コンパクト性と連続性より十分小さい $|\\varepsilon|$ では全区間で $|\\gamma'_\\varepsilon|\\ge1/2$ となる．第12回と同様に速度の長さの $\\varepsilon$ 偏微分の一様連続性から積分内で微分できる．混合偏微分の交換と部分積分により\n\\[\n \\left.\\frac{dL}{d\\varepsilon}\\right|_0\n =\\int\\langle\\gamma',V'\\rangle\\,dt=-\\int\\langle\\gamma'',V\\rangle\\,dt.\n\\]\n測地線なら右辺は零．逆に接成分が非零となる点があれば，その近傍の座標で接成分に非負の滑らかな台付き関数を掛けた $V$ を取れる．例えば小区間 $(t_0-r,t_0+r)$ において $\\chi(t)=\\exp(-1/(r^2-(t-t_0)^2))$，その外部で $\\chi(t)=0$ とおくと，非負の滑らかな関数が得られる（端点で全導関数が零となることは指数関数の減衰から分かる）．$V=\\chi P_{T_{\\gamma(t)}S}\\gamma''$ の座標成分を $v(t)$ とし，その小区間の座標を $c(t)+\\varepsilon v(t)$ と変化させる．台が座標の定義域内のコンパクト集合に収まるので十分小さい $\\varepsilon$ に対してこれは変分を与え，外部では元の曲線と滑らかに一致する．このとき第一変分は $-\\int\\chi|P_{T_{\\gamma(t)}S}\\gamma''|^2\\,dt<0$ となり矛盾する．よって区間の内点で加速度の接成分は零であり，接平面への射影の連続性から端点でも零である．\\proofend",
+      "full_tex": "コンパクト区間 $[a,b]$（$a<b$）上の単位速度曲線の固定端点を保つ任意の滑らかな曲面内変分について長さの第一変分が零であることと，測地線であることは同値である．\n\\proofhead 変分 $\\gamma_\\varepsilon$ の変分ベクトル $V=\\partial_\\varepsilon\\gamma_\\varepsilon|_0$ は接ベクトルであり端点で零である．変分を $(\\varepsilon,t)$ の滑らかな写像とする．$\\varepsilon=0$ では $|\\gamma'_0|=1$ なので，コンパクト性と連続性より十分小さい $|\\varepsilon|$ では全区間で $|\\gamma'_\\varepsilon|\\ge1/2$ となる．第12回と同様に速度の長さの $\\varepsilon$ 偏微分の一様連続性から積分内で微分できる．混合偏微分の交換と部分積分により\n\\[\n \\left.\\frac{dL}{d\\varepsilon}\\right|_0\n =\\int\\langle\\gamma',V'\\rangle\\,dt=-\\int\\langle\\gamma'',V\\rangle\\,dt.\n\\]\n測地線なら右辺は零．逆に接成分が非零となる点があれば，その近傍の座標で接成分に非負の滑らかな台付き関数を掛けた $V$ を取れる．例えば小区間 $(t_0-r,t_0+r)$ において $\\chi(t)=\\exp(-1/(r^2-(t-t_0)^2))$，その外部で $\\chi(t)=0$ とおくと，非負の滑らかな関数が得られる（端点で全導関数が零となることは指数関数の減衰から分かる）．$V=\\chi P_{T_{\\gamma(t)}S}\\gamma''$ の座標成分を $v(t)$ とし，その小区間の座標を $c(t)+\\varepsilon v(t)$ と変化させる．台が座標の定義域内のコンパクト集合に収まるので十分小さい $\\varepsilon$ に対してこれは変分を与え，外部では元の曲線と滑らかに一致する．このとき第一変分は $-\\int\\chi|P_{T_{\\gamma(t)}S}\\gamma''|^2\\,dt<0$ となり矛盾する．よって区間の内点で加速度の接成分は零であり，接平面への射影の連続性から端点でも零である．\\proofend",
       "has_explicit_proof_or_solution": true,
       "source": {
         "path": "lectures/CUR/15.tex",
-        "blob_sha": "e09c08fb8c61fbf75c28ea95aa23ac2a18092aa7",
+        "blob_sha": "9a3d2878f7e50ecf5bc18247d7ad80871426ac6d",
         "first_line": 16,
         "last_line": 22
       },
@@ -6414,7 +6414,7 @@
       "has_explicit_proof_or_solution": false,
       "source": {
         "path": "lectures/CUR/15.tex",
-        "blob_sha": "e09c08fb8c61fbf75c28ea95aa23ac2a18092aa7",
+        "blob_sha": "9a3d2878f7e50ecf5bc18247d7ad80871426ac6d",
         "first_line": 23,
         "last_line": 23
       },
@@ -6441,7 +6441,7 @@
       "has_explicit_proof_or_solution": true,
       "source": {
         "path": "lectures/CUR/15.tex",
-        "blob_sha": "e09c08fb8c61fbf75c28ea95aa23ac2a18092aa7",
+        "blob_sha": "9a3d2878f7e50ecf5bc18247d7ad80871426ac6d",
         "first_line": 24,
         "last_line": 25
       },
@@ -6468,7 +6468,7 @@
       "has_explicit_proof_or_solution": true,
       "source": {
         "path": "lectures/CUR/15.tex",
-        "blob_sha": "e09c08fb8c61fbf75c28ea95aa23ac2a18092aa7",
+        "blob_sha": "9a3d2878f7e50ecf5bc18247d7ad80871426ac6d",
         "first_line": 26,
         "last_line": 31
       },
@@ -6507,7 +6507,7 @@
       "has_explicit_proof_or_solution": true,
       "source": {
         "path": "lectures/CUR/15.tex",
-        "blob_sha": "e09c08fb8c61fbf75c28ea95aa23ac2a18092aa7",
+        "blob_sha": "9a3d2878f7e50ecf5bc18247d7ad80871426ac6d",
         "first_line": 32,
         "last_line": 38
       },
@@ -6541,12 +6541,12 @@
       "title_origin": "source",
       "status": "proof_or_solution_present",
       "statement_tex": "正則な滑らかな曲線が固定端点間で長さを最小にするなら，弧長表示では測地線である．",
-      "proof_or_solution_tex": "弧長表示の曲線に任意の固定端点変分を施す．十分小さい変分では速さが零から離れるので長さは微分可能である．最小性により $\\varepsilon=0$ で微分が零となる．長さの停留条件から結論が従う．逆は一般には成立しないことに注意する．\\proofend",
-      "full_tex": "正則な滑らかな曲線が固定端点間で長さを最小にするなら，弧長表示では測地線である．\n\\proofhead 弧長表示の曲線に任意の固定端点変分を施す．十分小さい変分では速さが零から離れるので長さは微分可能である．最小性により $\\varepsilon=0$ で微分が零となる．長さの停留条件から結論が従う．逆は一般には成立しないことに注意する．\\proofend",
+      "proof_or_solution_tex": "第2回の弧長パラメータで表示し直す．分割の対応により長さは向きを保つ再パラメータ化で不変なので最小性も保たれる．この弧長表示の曲線に任意の固定端点変分を施す．十分小さい変分では速さが零から離れるので長さは微分可能である．最小性により $\\varepsilon=0$ で微分が零となる．長さの停留条件から結論が従う．逆は一般には成立しないことに注意する．\\proofend",
+      "full_tex": "正則な滑らかな曲線が固定端点間で長さを最小にするなら，弧長表示では測地線である．\n\\proofhead 第2回の弧長パラメータで表示し直す．分割の対応により長さは向きを保つ再パラメータ化で不変なので最小性も保たれる．この弧長表示の曲線に任意の固定端点変分を施す．十分小さい変分では速さが零から離れるので長さは微分可能である．最小性により $\\varepsilon=0$ で微分が零となる．長さの停留条件から結論が従う．逆は一般には成立しないことに注意する．\\proofend",
       "has_explicit_proof_or_solution": true,
       "source": {
         "path": "lectures/CUR/15.tex",
-        "blob_sha": "e09c08fb8c61fbf75c28ea95aa23ac2a18092aa7",
+        "blob_sha": "9a3d2878f7e50ecf5bc18247d7ad80871426ac6d",
         "first_line": 39,
         "last_line": 40
       },
@@ -6573,7 +6573,7 @@
       "has_explicit_proof_or_solution": false,
       "source": {
         "path": "lectures/CUR/15.tex",
-        "blob_sha": "e09c08fb8c61fbf75c28ea95aa23ac2a18092aa7",
+        "blob_sha": "9a3d2878f7e50ecf5bc18247d7ad80871426ac6d",
         "first_line": 41,
         "last_line": 41
       },
@@ -6600,7 +6600,7 @@
       "has_explicit_proof_or_solution": false,
       "source": {
         "path": "lectures/CUR/15.tex",
-        "blob_sha": "e09c08fb8c61fbf75c28ea95aa23ac2a18092aa7",
+        "blob_sha": "9a3d2878f7e50ecf5bc18247d7ad80871426ac6d",
         "first_line": 42,
         "last_line": 42
       },
@@ -6627,7 +6627,7 @@
       "has_explicit_proof_or_solution": true,
       "source": {
         "path": "lectures/CUR/15.tex",
-        "blob_sha": "e09c08fb8c61fbf75c28ea95aa23ac2a18092aa7",
+        "blob_sha": "9a3d2878f7e50ecf5bc18247d7ad80871426ac6d",
         "first_line": 43,
         "last_line": 45
       },
@@ -6672,7 +6672,7 @@
       "has_explicit_proof_or_solution": true,
       "source": {
         "path": "lectures/CUR/15.tex",
-        "blob_sha": "e09c08fb8c61fbf75c28ea95aa23ac2a18092aa7",
+        "blob_sha": "9a3d2878f7e50ecf5bc18247d7ad80871426ac6d",
         "first_line": 46,
         "last_line": 68
       },
@@ -6699,7 +6699,7 @@
       "has_explicit_proof_or_solution": false,
       "source": {
         "path": "lectures/CUR/15.tex",
-        "blob_sha": "e09c08fb8c61fbf75c28ea95aa23ac2a18092aa7",
+        "blob_sha": "9a3d2878f7e50ecf5bc18247d7ad80871426ac6d",
         "first_line": 69,
         "last_line": 69
       },
@@ -6726,7 +6726,7 @@
       "has_explicit_proof_or_solution": false,
       "source": {
         "path": "lectures/CUR/15.tex",
-        "blob_sha": "e09c08fb8c61fbf75c28ea95aa23ac2a18092aa7",
+        "blob_sha": "9a3d2878f7e50ecf5bc18247d7ad80871426ac6d",
         "first_line": 70,
         "last_line": 71
       },
@@ -6832,7 +6832,7 @@
       "tex": "第13回のGauss方程式において $i=1,j=2,k=2$ とし，添字 $l$ を $g_{1l}$ で縮約すると\n\\[\n g_{1l}R^l{}_{212}=b_{22}b_{11}-b_{12}^2.\n\\]",
       "source": {
         "path": "lectures/CUR/14.tex",
-        "blob_sha": "36a813a77d839f60f47e1f12f74274062fbacdbe",
+        "blob_sha": "9cf8c59de60db6ee5a03ab514aa32063b08b6c9d",
         "first_line": 2,
         "last_line": 5
       }
@@ -7014,17 +7014,11 @@
   ],
   "dependency_scope": "明示された科目名・定理名/番号および回参照を収録。先行科目の原稿・台帳の版差（CAL1/LIN1/CAL2）および暗黙の依存、回内の個別参照、番号なし事項の全網羅、意味照合は独立査読で要確定。後続回への言及は説明上の予告であって前提ではない。",
   "pdf_review": {
-    "status": "published_review_draft",
-    "pdf_path": "docs/pdf-revised/CUR.pdf",
-    "pdf_blob_sha": "be091f8dddfa2f6d500a19b8bb52183308f092ad",
-    "pdf_pages": 34,
-    "paper": "A4 portrait",
-    "build_source_commit": "d64c6bcce57a490466b457f89ec46bc18a30abd0",
-    "build_run": 47927915952,
-    "artifact_id": 16108865608,
-    "visual_review": "全34頁の縮小一覧、目次、フォント、ログを確認。未解決参照、Overfull、欠落文字の警告なし。フォントサイズ代替警告のみ残る。講義間の強制改ページは廃止したまま。最終頁は自然な残余空白あり。",
-    "formal_status": "not verified",
-    "volume_status": "30–60頁の標準分量範囲内。完成判定は別途必要"
+    "status": "revision_candidate_pending_build",
+    "previous_published_pdf": "docs/pdf-revised/CUR.pdf",
+    "previous_published_blob_sha": "be091f8dddfa2f6d500a19b8bb52183308f092ad",
+    "source_commit": "9ab26c6d41d183340609732e6067f4f96ecae7e6",
+    "formal_status": "019 development code passed; full manuscript semantic correspondence pending"
   },
   "layout_revision": {
     "status": "published_review_draft",
@@ -7052,15 +7046,15 @@
   "previous_pdf_review": {
     "status": "published_review_draft",
     "pdf_path": "docs/pdf-revised/CUR.pdf",
-    "pdf_blob_sha": "c7c3691aade579def7a2c20d494314909a9fac68",
-    "pdf_pages": 23,
+    "pdf_blob_sha": "be091f8dddfa2f6d500a19b8bb52183308f092ad",
+    "pdf_pages": 34,
     "paper": "A4 portrait",
-    "build_source_commit": "c8aaf591bb3c7edafea3febdd8edd79a933ef2fa",
-    "build_run": 47925861358,
-    "artifact_id": 16108346177,
-    "visual_review": "全23頁の縮小画像、目次、フォント、ログを確認。講義間の強制改ページを廃止。本文内容・番号不変。既存のOverfull警告2件とフォント代替警告は残る。",
+    "build_source_commit": "d64c6bcce57a490466b457f89ec46bc18a30abd0",
+    "build_run": 47927915952,
+    "artifact_id": 16108865608,
+    "visual_review": "全34頁の縮小一覧、目次、フォント、ログを確認。未解決参照、Overfull、欠落文字の警告なし。フォントサイズ代替警告のみ残る。講義間の強制改ページは廃止したまま。最終頁は自然な残余空白あり。",
     "formal_status": "not verified",
-    "volume_status": "30頁未満・未完成"
+    "volume_status": "30–60頁の標準分量範囲内。完成判定は別途必要"
   },
   "revision_history": [
     {
@@ -7220,6 +7214,14 @@
           "note": "増補による演習番号移行（一部改題）"
         }
       ]
+    },
+    {
+      "previous_source_commit": "d64c6bcce57a490466b457f89ec46bc18a30abd0",
+      "new_source_commit": "9ab26c6d41d183340609732e6067f4f96ecae7e6",
+      "previous_records": 200,
+      "current_records": 200,
+      "renumbered_exercises": [],
+      "note": "検証019後の証明・仮定の明確化。全番号維持。正式な意味照合・独立査読未完了。"
     }
   ]
 }
