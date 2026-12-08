@@ -7360,6 +7360,92 @@ theorem length_firstVariation_velocity_local (v w : ℝ → ℝ → V3)
 
 end LocalFirstVariation
 
+
+/-! A compact portion of a smooth map on an open domain admits a
+global smooth extension agreeing on an open neighborhood, by a
+smooth cutoff. This removes global-domain assumptions from the
+length formula and from compactly supported variation arguments. -/
+set_option maxHeartbeats 8000000 in
+theorem smooth_cutoff_extension {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (f : E → F) (K O : Set E) (hK : IsCompact K) (hO : IsOpen O)
+    (hKO : K ⊆ O) (hf : ContDiffOn ℝ ∞ f O) :
+    ∃ (g : E → F) (W : Set E), IsOpen W ∧ K ⊆ W ∧
+      ContDiff ℝ ∞ g ∧ EqOn g f W := by
+  obtain ⟨U,hU,hKU,hUO⟩ := hK.exists_isOpen_closure_subset
+    (hO.mem_nhdsSet.mpr hKO)
+  obtain ⟨W,hW,hKW,hWU⟩ := hK.exists_isOpen_closure_subset
+    (hU.mem_nhdsSet.mpr hKU)
+  obtain ⟨φ,hφ,hφrange,hφsupp,hφone⟩ :=
+    exists_contDiff_support_eq_eq_one_iff (n:=∞) hU isClosed_closure hWU
+  let g := fun x => φ x • f x
+  have hg : ContDiff ℝ ∞ g := by
+    apply contDiff_iff_contDiffAt.mpr
+    intro x
+    by_cases hx : x ∈ O
+    · exact hφ.contDiffAt.smul (hf.contDiffAt (hO.mem_nhds hx))
+    · have hxU : x ∈ (closure U)ᶜ := fun h => hx (hUO h)
+      have he : g =ᶠ[𝓝 x] (fun _ => (0:F)) := by
+        filter_upwards [isClosed_closure.isOpen_compl.mem_nhds hxU] with y hy
+        have hyU : y ∉ U := fun h => hy (subset_closure h)
+        have hφy : φ y = 0 := by
+          by_contra hne
+          exact hyU (hφsupp ▸ (show y ∈ Function.support φ from hne))
+        simp [g,hφy]
+      exact contDiffAt_const.congr_of_eventuallyEq he
+  refine ⟨g,W,hW,hKW,hg,?_⟩
+  intro x hx
+  have h := (hφone x).mp (subset_closure hx)
+  simp [g,h]
+
+theorem t2_2_local_smooth_length {n : ℕ} (γ : ℝ → V n)
+    (a b : ℝ) (hab : a < b) (O : Set ℝ) (hO : IsOpen O)
+    (hsub : Icc a b ⊆ O) (hγ : ContDiffOn ℝ ∞ γ O) :
+    curveLength γ a b = ENNReal.ofReal (speedIntegral γ a b) := by
+  obtain ⟨g,W,hW,hIW,hg,he⟩ :=
+    smooth_cutoff_extension γ (Icc a b) O isCompact_Icc hO hsub hγ
+  have hEq : EqOn γ g (Icc a b) := fun t ht => (he (hIW ht)).symm
+  have hd : ∀ t ∈ Icc a b, deriv γ t = deriv g t := by
+    intro t ht
+    have h : γ =ᶠ[𝓝 t] g := by
+      filter_upwards [hW.mem_nhds (hIW ht)] with s hs
+      exact (he hs).symm
+    exact h.deriv_eq
+  have hI : speedIntegral γ a b = speedIntegral g a b := by
+    unfold speedIntegral
+    apply intervalIntegral.integral_congr
+    intro t ht
+    rw [uIcc_of_le hab.le] at ht
+    rw [hd t ht]
+  rw [curveLength_congr γ g a b hEq,hI]
+  exact t2_2_global_C1_length g a b hab (hg.differentiable (by simp))
+    ((hg.of_le (show (1:ℕ∞ω) ≤ ∞ by simp)).continuous_deriv_one)
+
+-- The manuscript's local definition of a smooth curve gives a
+-- smooth map on the union of its local extension neighborhoods.
+theorem smoothCurve_open_neighborhood {n : ℕ} {I : Set ℝ} {γ : ℝ → V n}
+    (h : SmoothCurve I γ) :
+    ∃ O : Set ℝ, IsOpen O ∧ I ⊆ O ∧ ContDiffOn ℝ ∞ γ O := by
+  let O : Set ℝ := ⋃ U : {U : Set ℝ // IsOpen U ∧ ContDiffOn ℝ ∞ γ U}, U.val
+  have hO : IsOpen O := isOpen_iUnion (fun U => U.property.1)
+  have hsub : I ⊆ O := by
+    intro t ht
+    obtain ⟨U,hU,htU,hs⟩ := h.2.2 t ht
+    exact mem_iUnion.mpr ⟨⟨U,hU,hs⟩,htU⟩
+  refine ⟨O,hO,hsub,?_⟩
+  intro t ht
+  obtain ⟨U,htU⟩ := mem_iUnion.mp ht
+  exact (U.property.2.contDiffAt (U.property.1.mem_nhds htU)).contDiffWithinAt
+
+theorem t2_2_actual_length {n : ℕ} (γ : ℝ → V n)
+    (I : Set ℝ) (h : SmoothCurve I γ) (a b : ℝ)
+    (hab : a < b) (ha : a ∈ I) (hb : b ∈ I) :
+    curveLength γ a b = ENNReal.ofReal (speedIntegral γ a b) := by
+  obtain ⟨O,hO,hsub,hγ⟩ := smoothCurve_open_neighborhood h
+  exact t2_2_local_smooth_length γ a b hab O hO
+    ((h.1.ordConnected.out ha hb).trans hsub) hγ
+
 end
 end Tokuron.CUR
 
@@ -7859,4 +7945,8 @@ namespace Tokuron.CUR
 #print axioms chartStationarity_detects_tangent
 #print axioms interval_dot_integrationByParts_local
 #print axioms length_firstVariation_velocity_local
+#print axioms smooth_cutoff_extension
+#print axioms t2_2_local_smooth_length
+#print axioms smoothCurve_open_neighborhood
+#print axioms t2_2_actual_length
 end Tokuron.CUR
