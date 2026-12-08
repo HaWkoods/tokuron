@@ -5463,7 +5463,10 @@ theorem t13_2_actual_gauss {S : Set V3} {C : SurfaceChart S}
   fin_cases i <;> fin_cases j
   · simp [chartRiemann]
   · exact t13_2_actual_gauss_01 N q hq l k
-  · have h := t13_2_actual_gauss_01 N q hq l k
+  · change chartRiemann C.X q l k 1 0 =
+      chartSecondCoefficient N q 0 k * chartShapeCoefficients N q 1 l -
+      chartSecondCoefficient N q 1 k * chartShapeCoefficients N q 0 l
+    have h := t13_2_actual_gauss_01 N q hq l k
     simp only [chartRiemann,Fin.sum_univ_two] at h ⊢
     linear_combination -h
   · simp [chartRiemann]
@@ -5774,6 +5777,53 @@ theorem p15_2_actual_geodesic_equation {S : Set V3} {C : SurfaceChart S}
   · intro h
     exact ⟨hreg,hS,fun t ht =>
       (p15_2_actual_geodesic_equation_at N c t (hc t ht) (hmap ht)).mpr (h t ht)⟩
+
+
+-- A genuine geodesic has constant Euclidean speed on its connected
+-- open parameter interval, without a separate orthogonality premise.
+theorem p15_2_actual_geodesic_speed {S : Set V3} {C : SurfaceChart S}
+    (c : ℝ → V2) (I : Set ℝ) (hI : IsOpen I) (hconn : IsPreconnected I)
+    (hc : ∀ t ∈ I, ContDiffAt ℝ 2 c t) (hmap : MapsTo c I C.U)
+    (hg : IsGeodesic S I (C.X ∘ c)) {s t : ℝ} (hs : s ∈ I) (ht : t ∈ I) :
+    enorm (deriv (C.X ∘ c) s) = enorm (deriv (C.X ∘ c) t) := by
+  have hdiff (x : ℝ) (hx : x ∈ I) : ContDiffAt ℝ 2 (C.X ∘ c) x :=
+    ((C.smooth.contDiffAt (C.openU.mem_nhds (hmap hx))).of_le
+      (show (2:ℕ∞ω) ≤ ∞ by simp)).comp x (hc x hx)
+  have hvel (x : ℝ) (hx : x ∈ I) :
+      deriv (C.X ∘ c) x ∈ tangentVelocities S ((C.X ∘ c) x) := by
+    change deriv (C.X ∘ c) x ∈ tangentVelocities S (C.X (c x))
+    rw [t7_2_tangent_range C (c x) (hmap hx)]
+    refine ⟨deriv c x,?_⟩
+    exact (((C.smooth.contDiffAt (C.openU.mem_nhds (hmap hx))).differentiableAt
+      (by simp)).hasFDerivAt.comp_hasDerivAt x
+      ((hc x hx).differentiableAt (by norm_num)).hasDerivAt).deriv.symm
+  have h := p15_2_speed_constant I hI hconn (C.X ∘ c)
+    (fun x hx => ((hdiff x hx).derivWithin (m:=1) (by norm_num)).differentiableAt
+      (by norm_num))
+    (fun x hx => hg.2.2 x hx _ (hvel x hx)) hs ht
+  unfold enorm
+  rw [h]
+
+-- Local-isometry preservation in matched coordinate domains. Both
+-- curves are actual regular curves on their respective surfaces.
+theorem c15_6_actual_geodesic_invariance {S T : Set V3}
+    {C : SurfaceChart S} {D : SurfaceChart T}
+    (N : ChartUnitNormal C) (M : ChartUnitNormal D)
+    (c : ℝ → V2) (I : Set ℝ) (U : Set V2)
+    (hU : IsOpen U) (hC : U ⊆ C.U) (hD : U ⊆ D.U)
+    (hc : ∀ t ∈ I, ContDiffAt ℝ 2 c t) (hmap : MapsTo c I U)
+    (hmetric : EqOn (chartMetric C.X) (chartMetric D.X) U)
+    (hregC : RegularCurve I (C.X ∘ c)) (hregD : RegularCurve I (D.X ∘ c)) :
+    IsGeodesic S I (C.X ∘ c) ↔ IsGeodesic T I (D.X ∘ c) := by
+  rw [p15_2_actual_geodesic_equation N c I hc (fun t ht => hC (hmap ht)) hregC,
+    p15_2_actual_geodesic_equation M c I hc (fun t ht => hD (hmap ht)) hregD]
+  apply forall_congr'
+  intro t
+  apply forall_congr'
+  intro ht
+  apply c15_6_equal_metric_residual
+  filter_upwards [hU.mem_nhds (hmap ht)] with x hx
+  exact hmetric hx
 
 end
 end Tokuron.CUR
@@ -6197,4 +6247,6 @@ namespace Tokuron.CUR
 #print axioms chartAcceleration_decompose
 #print axioms p15_2_actual_geodesic_equation_at
 #print axioms p15_2_actual_geodesic_equation
+#print axioms p15_2_actual_geodesic_speed
+#print axioms c15_6_actual_geodesic_invariance
 end Tokuron.CUR
