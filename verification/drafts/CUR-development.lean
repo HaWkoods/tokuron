@@ -5521,6 +5521,100 @@ theorem metricGaussCurvature_eq_second_determinant {S : Set V3} {C : SurfaceChar
   unfold metricGaussCurvature
   rw [actual_gauss_contraction N q hq]
 
+
+/-! Identify the contracted metric curvature with the determinant of the
+genuine tangent-space shape operator. This is the geometric content of
+Theorema Egregium, rather than a definition of extrinsic curvature by
+the metric expression. -/
+
+def chartSecondMatrix {S : Set V3} {C : SurfaceChart S}
+    (N : ChartUnitNormal C) (q : V2) : Matrix (Fin 2) (Fin 2) ℝ :=
+  fun i j => chartSecondCoefficient N q i j
+
+def chartShapeMatrix {S : Set V3} {C : SurfaceChart S}
+    (N : ChartUnitNormal C) (q : V2) : Matrix (Fin 2) (Fin 2) ℝ :=
+  fun l i => chartShapeCoefficients N q i l
+
+theorem chartShapeMatrix_eq_inv_metric_mul_second {S : Set V3} {C : SurfaceChart S}
+    (N : ChartUnitNormal C) (q : V2) (hq : q ∈ C.U) :
+    chartShapeMatrix N q = (chartMetric C.X q)⁻¹ * chartSecondMatrix N q := by
+  ext l i
+  unfold chartShapeMatrix chartShapeCoefficients
+  simp only [Matrix.mulVec,dotProduct,Matrix.mul_apply,chartSecondMatrix]
+  apply Finset.sum_congr rfl
+  intro j _
+  rw [chartSecondCoefficient_symm N q hq i j]
+
+theorem chartShapeOperator_coordinates {S : Set V3} {C : SurfaceChart S}
+    (N : ChartUnitNormal C) (q : V2) (hq : q ∈ C.U) (i : Fin 2) :
+    (chartTangentEquiv C q hq).symm
+      (chartShapeOperator N q hq (chartTangentEquiv C q hq (coordinateBasis i))) =
+      chartShapeCoefficients N q i := by
+  apply (chartTangentEquiv C q hq).injective
+  apply Subtype.ext
+  rw [LinearEquiv.apply_symm_apply,chartShapeOperator_apply]
+  change -fderiv ℝ N.field q (coordinateBasis i) =
+    fderiv ℝ C.X q (chartShapeCoefficients N q i)
+  have h := p13_1_actual_weingarten_formula N q hq i
+  change fderiv ℝ N.field q (coordinateBasis i) =
+    -fderiv ℝ C.X q (chartShapeCoefficients N q i) at h
+  rw [h,neg_neg]
+
+theorem chartShapeMatrix_is_matrix_of_operator {S : Set V3} {C : SurfaceChart S}
+    (N : ChartUnitNormal C) (q : V2) (hq : q ∈ C.U) :
+    let b := (Pi.basisFun ℝ (Fin 2)).map (chartTangentEquiv C q hq)
+    LinearMap.toMatrix b b (chartShapeOperator N q hq) = chartShapeMatrix N q := by
+  dsimp only
+  ext l i
+  rw [LinearMap.toMatrix_apply]
+  have h := chartShapeOperator_coordinates N q hq i
+  have hb : Pi.basisFun ℝ (Fin 2) i = coordinateBasis i := by
+    funext j
+    simp [Pi.basisFun_apply,coordinateBasis,Pi.single_apply]
+  simp only [Module.Basis.map_apply,Module.Basis.map_repr,LinearEquiv.trans_apply]
+  rw [hb,h]
+  simp [chartShapeMatrix]
+
+theorem chartShapeOperator_det {S : Set V3} {C : SurfaceChart S}
+    (N : ChartUnitNormal C) (q : V2) (hq : q ∈ C.U) :
+    LinearMap.det (chartShapeOperator N q hq) = (chartShapeMatrix N q).det := by
+  let b := (Pi.basisFun ℝ (Fin 2)).map (chartTangentEquiv C q hq)
+  rw [← LinearMap.det_toMatrix b]
+  exact congrArg Matrix.det (chartShapeMatrix_is_matrix_of_operator N q hq)
+
+theorem t14_1_actual_curvature_identity {S : Set V3} {C : SurfaceChart S}
+    (N : ChartUnitNormal C) (q : V2) (hq : q ∈ C.U) :
+    LinearMap.det (chartShapeOperator N q hq) = metricGaussCurvature C.X q := by
+  rw [chartShapeOperator_det N q hq,chartShapeMatrix_eq_inv_metric_mul_second N q hq,
+    Matrix.det_mul,metricGaussCurvature_eq_second_determinant N q hq]
+  have hG := chartMetric_det_ne_zero C q hq
+  have hI := Matrix.det_nonsing_inv_mul_det (chartMetric C.X q) (isUnit_iff_ne_zero.mpr hG)
+  rw [Matrix.det_fin_two]
+  change (chartMetric C.X q)⁻¹.det *
+      (chartSecondCoefficient N q 0 0 * chartSecondCoefficient N q 1 1 -
+       chartSecondCoefficient N q 0 1 * chartSecondCoefficient N q 1 0) = _
+  rw [chartSecondCoefficient_symm N q hq 1 0]
+  apply (eq_div_iff hG).2
+  calc
+    _ = ((chartMetric C.X q)⁻¹.det * (chartMetric C.X q).det) *
+      (chartSecondCoefficient N q 0 0 * chartSecondCoefficient N q 1 1 -
+       (chartSecondCoefficient N q 0 1)^2) := by ring
+    _ = _ := by rw [hI,one_mul]
+
+-- Two locally isometric coordinate immersions have equal extrinsic
+-- Gauss curvature because their metric fields agree on the overlap.
+theorem t14_1_actual_metric_invariance {S T : Set V3}
+    {C : SurfaceChart S} {D : SurfaceChart T}
+    (N : ChartUnitNormal C) (M : ChartUnitNormal D)
+    (U : Set V2) (hU : IsOpen U) (q : V2) (hq : q ∈ U)
+    (hC : U ⊆ C.U) (hD : U ⊆ D.U)
+    (h : EqOn (chartMetric C.X) (chartMetric D.X) U) :
+    LinearMap.det (chartShapeOperator N q (hC hq)) =
+      LinearMap.det (chartShapeOperator M q (hD hq)) := by
+  rw [t14_1_actual_curvature_identity N q (hC hq),
+    t14_1_actual_curvature_identity M q (hD hq)]
+  exact metricGaussCurvature_eq_of_metric_on_open C.X D.X U hU q hq h
+
 end
 end Tokuron.CUR
 
@@ -5929,4 +6023,12 @@ namespace Tokuron.CUR
 #print axioms chartMetric_shapeCoefficients
 #print axioms actual_gauss_contraction
 #print axioms metricGaussCurvature_eq_second_determinant
+#print axioms chartSecondMatrix
+#print axioms chartShapeMatrix
+#print axioms chartShapeMatrix_eq_inv_metric_mul_second
+#print axioms chartShapeOperator_coordinates
+#print axioms chartShapeMatrix_is_matrix_of_operator
+#print axioms chartShapeOperator_det
+#print axioms t14_1_actual_curvature_identity
+#print axioms t14_1_actual_metric_invariance
 end Tokuron.CUR
