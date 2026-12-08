@@ -7593,6 +7593,82 @@ theorem smoothFamily_firstVariation (F : ℝ × ℝ → V3)
 
 end SmoothFamilyLength
 
+
+-- Transport the global smooth-family formula to an arbitrary
+-- neighborhood of the central compact slice. The actual lengths
+-- agree for all sufficiently small parameters, not just at zero.
+open MeasureTheory in
+set_option maxHeartbeats 12000000 in
+theorem smoothFamily_firstVariation_local (F : ℝ × ℝ → V3)
+    (a b : ℝ) (hab : a < b) (O : Set (ℝ × ℝ)) (hO : IsOpen O)
+    (hsub : ({0}:Set ℝ) ×ˢ Icc a b ⊆ O)
+    (hF : ContDiffOn ℝ ∞ F O)
+    (hunit : ∀ t ∈ Icc a b, sqnorm (deriv (fun s => F (0,s)) t) = 1)
+    (ha : ∀ᶠ e : ℝ in 𝓝 0, F (e,a) = F (0,a))
+    (hb : ∀ᶠ e : ℝ in 𝓝 0, F (e,b) = F (0,b)) :
+    HasDerivAt (fun e => realCurveLength (fun t => F (e,t)) a b)
+      (-∫ t in a..b, dot (deriv (deriv (fun s => F (0,s))) t)
+        (variationVelocity F 0 t)) 0 := by
+  obtain ⟨G,W,hW,hKW,hG,he⟩ :=
+    smooth_cutoff_extension F (({0}:Set ℝ) ×ˢ Icc a b) O
+      (isCompact_singleton.prod isCompact_Icc) hO hsub hF
+  obtain ⟨U,B,hU,hB,h0,hD,hUB⟩ :=
+    generalized_tube_lemma isCompact_singleton isCompact_Icc hW hKW
+  have h0U : (0:ℝ) ∈ U := h0 (by simp)
+  have hslice : ∀ e ∈ U, EqOn (fun t => G (e,t)) (fun t => F (e,t)) (Icc a b) := by
+    intro e heU t ht
+    exact he (hUB ⟨heU,hD ht⟩)
+  have htime (t : ℝ) (ht : t ∈ B) :
+      (fun s => G (0,s)) =ᶠ[𝓝 t] (fun s => F (0,s)) := by
+    filter_upwards [hB.mem_nhds ht] with s hs
+    exact he (hUB ⟨h0U,hs⟩)
+  have hvel (t : ℝ) (ht : t ∈ B) :
+      deriv (fun s => G (0,s)) t = deriv (fun s => F (0,s)) t :=
+    (htime t ht).deriv_eq
+  have hacc (t : ℝ) (ht : t ∈ B) :
+      deriv (deriv (fun s => G (0,s))) t =
+        deriv (deriv (fun s => F (0,s))) t := by
+    have hh : deriv (fun s => G (0,s)) =ᶠ[𝓝 t] deriv (fun s => F (0,s)) := by
+      filter_upwards [hB.mem_nhds ht] with s hs
+      exact hvel s hs
+    exact hh.deriv_eq
+  have hfder (t : ℝ) (ht : t ∈ Icc a b) :
+      variationVelocity G 0 t = variationVelocity F 0 t := by
+    have hp : ((0:ℝ),t) ∈ W := hKW ⟨by simp,ht⟩
+    have hh : G =ᶠ[𝓝 ((0:ℝ),t)] F := by
+      filter_upwards [hW.mem_nhds hp] with p hp
+      exact he hp
+    unfold variationVelocity
+    rw [hh.fderiv_eq]
+  have ha' : ∀ᶠ e : ℝ in 𝓝 0, G (e,a) = G (0,a) := by
+    filter_upwards [ha,hU.mem_nhds h0U] with e hae heU
+    rw [hslice e heU (left_mem_Icc.mpr hab.le),hslice 0 h0U (left_mem_Icc.mpr hab.le)]
+    exact hae
+  have hb' : ∀ᶠ e : ℝ in 𝓝 0, G (e,b) = G (0,b) := by
+    filter_upwards [hb,hU.mem_nhds h0U] with e hbe heU
+    rw [hslice e heU (right_mem_Icc.mpr hab.le),hslice 0 h0U (right_mem_Icc.mpr hab.le)]
+    exact hbe
+  have hu : ∀ t ∈ Icc a b, sqnorm (deriv (fun s => G (0,s)) t) = 1 := by
+    intro t ht
+    rw [hvel t (hD ht)]
+    exact hunit t ht
+  have h := smoothFamily_firstVariation G a b hab hG hu ha' hb'
+  have hI : (∫ t in a..b, dot (deriv (deriv (fun s => G (0,s))) t) (variationVelocity G 0 t)) =
+      ∫ t in a..b, dot (deriv (deriv (fun s => F (0,s))) t) (variationVelocity F 0 t) := by
+    apply intervalIntegral.integral_congr
+    intro t ht
+    rw [uIcc_of_le hab.le] at ht
+    change dot (deriv (deriv (fun s => G (0,s))) t) (variationVelocity G 0 t) =
+      dot (deriv (deriv (fun s => F (0,s))) t) (variationVelocity F 0 t)
+    rw [hacc t (hD ht),hfder t ht]
+  rw [hI] at h
+  have hL : (fun e => realCurveLength (fun t => F (e,t)) a b) =ᶠ[𝓝 (0:ℝ)]
+      (fun e => realCurveLength (fun t => G (e,t)) a b) := by
+    filter_upwards [hU.mem_nhds h0U] with e heU
+    unfold realCurveLength
+    rw [curveLength_congr _ _ a b (hslice e heU).symm]
+  exact h.congr_of_eventuallyEq hL
+
 end
 end Tokuron.CUR
 
@@ -8109,4 +8185,5 @@ namespace Tokuron.CUR
 #print axioms realCurveLength
 #print axioms realCurveLength_eq_speedIntegral
 #print axioms smoothFamily_firstVariation
+#print axioms smoothFamily_firstVariation_local
 end Tokuron.CUR
