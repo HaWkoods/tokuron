@@ -6843,6 +6843,80 @@ theorem intrinsicDistance_triangle (S : Set V3) (p q r : V3) :
   rw [joinSurfacePath_length] at h
   exact h
 
+
+-- Local finiteness of the intrinsic distance on the actual subspace
+-- topology, obtained from the inverse chart and the coordinate bound.
+theorem intrinsicDistance_eventually_finite {S : Set V3}
+    (hS : RegularSurface S) (p : S) :
+    ∀ᶠ q : S in 𝓝 p, intrinsicDistance S p.val q.val < ⊤ := by
+  obtain ⟨C,hp⟩ := hS p.val p.property
+  let a := C.inverse p.val
+  have ha : a ∈ C.U := C.inverseMapsTo hp
+  obtain ⟨r,K,hr,hK,hball,hbound⟩ := p15_12_actual_local_distance_bound C a ha
+  obtain ⟨O,hO,hW⟩ := C.relativelyOpen
+  let A : Set S := (fun q : S => q.val) ⁻¹' O
+  have hA : IsOpen A := hO.preimage continuous_subtype_val
+  have hpA : p ∈ A := by
+    change p.val ∈ O
+    rw [hW] at hp
+    exact hp.2
+  have hmap : MapsTo (fun q : S => q.val) A C.W := by
+    intro q hq
+    rw [hW]
+    exact ⟨q.property,hq⟩
+  have hc : ContinuousAt (fun q : S => C.inverse q.val) p :=
+    (C.inverseContinuous.comp continuous_subtype_val.continuousOn hmap).continuousAt
+      (hA.mem_nhds hpA)
+  have he : ∀ᶠ q : S in 𝓝 p, C.inverse q.val ∈ Metric.ball a r :=
+    hc (Metric.ball_mem_nhds a hr)
+  filter_upwards [he,hA.mem_nhds hpA] with q hq hqA
+  have h := hbound (C.inverse q.val) hq
+  change intrinsicDistance S (C.X (C.inverse p.val)) (C.X (C.inverse q.val)) ≤ _ at h
+  rw [C.rightInv p.val hp,C.rightInv q.val (hmap hqA)] at h
+  exact h.trans_lt ENNReal.ofReal_lt_top
+
+-- The finite-distance class of a fixed point is open and closed in a
+-- connected regular surface; hence every pair has finite distance.
+theorem p15_12_actual_global_finiteness {S : Set V3}
+    (hS : RegularSurface S) (hconn : IsPreconnected S)
+    (p q : S) : intrinsicDistance S p.val q.val < ⊤ := by
+  letI : PreconnectedSpace S := isPreconnected_iff_preconnectedSpace.mp hconn
+  let A : Set S := {x | intrinsicDistance S p.val x.val < ⊤}
+  have hA : IsOpen A := by
+    apply isOpen_iff_mem_nhds.mpr
+    intro x hx
+    have hpx : intrinsicDistance S p.val x.val < ⊤ := hx
+    filter_upwards [intrinsicDistance_eventually_finite hS x] with y hy
+    change intrinsicDistance S p.val y.val < ⊤
+    exact (intrinsicDistance_triangle S p.val x.val y.val).trans_lt
+      (ENNReal.add_lt_top.mpr ⟨hpx,hy⟩)
+  have hAc : IsOpen Aᶜ := by
+    apply isOpen_iff_mem_nhds.mpr
+    intro x hx
+    filter_upwards [intrinsicDistance_eventually_finite hS x] with y hy
+    intro hyA
+    apply hx
+    change intrinsicDistance S p.val x.val < ⊤
+    have hpy : intrinsicDistance S p.val y.val < ⊤ := hyA
+    have hyx : intrinsicDistance S y.val x.val < ⊤ := by
+      rw [intrinsicDistance_comm S y.val x.val]
+      exact hy
+    exact (intrinsicDistance_triangle S p.val y.val x.val).trans_lt
+      (ENNReal.add_lt_top.mpr ⟨hpy,hyx⟩)
+  have hAp : p ∈ A := by
+    change intrinsicDistance S p.val p.val < ⊤
+    rw [intrinsicDistance_self p.val p.property]
+    exact ENNReal.zero_lt_top
+  have hAu : A = univ :=
+    IsClopen.eq_univ ⟨isOpen_compl_iff.mp hAc,hA⟩ ⟨p,hAp⟩
+  have hq : q ∈ A := by rw [hAu]; trivial
+  exact hq
+
+theorem p15_12_actual_pathConnected_finiteness {S : Set V3}
+    (hS : RegularSurface S) (hconn : IsPathConnected S)
+    (p q : S) : intrinsicDistance S p.val q.val < ⊤ :=
+  p15_12_actual_global_finiteness hS hconn.isConnected.2 p q
+
 end
 end Tokuron.CUR
 
@@ -7327,4 +7401,7 @@ namespace Tokuron.CUR
 #print axioms joinSurfacePath
 #print axioms joinSurfacePath_length
 #print axioms intrinsicDistance_triangle
+#print axioms intrinsicDistance_eventually_finite
+#print axioms p15_12_actual_global_finiteness
+#print axioms p15_12_actual_pathConnected_finiteness
 end Tokuron.CUR
