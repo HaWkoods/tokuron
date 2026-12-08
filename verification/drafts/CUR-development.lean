@@ -6926,6 +6926,87 @@ theorem p15_12_actual_pathConnected_finiteness {S : Set V3}
     (p q : S) : intrinsicDistance S p.val q.val < ⊤ :=
   p15_12_actual_global_finiteness hS hconn.isConnected.2 p q
 
+
+-- Real-valued distance is obtained only after finiteness, rather
+-- than silently taking toReal of an infinite infimum.
+def realIntrinsicDistance (S : Set V3) (p q : V3) : ℝ :=
+  (intrinsicDistance S p q).toReal
+
+theorem p15_12_actual_real_distance_axioms {S : Set V3}
+    (hS : RegularSurface S) (hconn : IsPathConnected S) :
+    (∀ p q : S, 0 ≤ realIntrinsicDistance S p.val q.val) ∧
+    (∀ p q : S, realIntrinsicDistance S p.val q.val = 0 ↔ p = q) ∧
+    (∀ p q : S, realIntrinsicDistance S p.val q.val =
+      realIntrinsicDistance S q.val p.val) ∧
+    (∀ p q r : S, realIntrinsicDistance S p.val r.val ≤
+      realIntrinsicDistance S p.val q.val + realIntrinsicDistance S q.val r.val) ∧
+    (∀ p q : S, enorm (q.val-p.val) ≤ realIntrinsicDistance S p.val q.val) := by
+  have hf (p q : S) : intrinsicDistance S p.val q.val ≠ ⊤ :=
+    (p15_12_actual_pathConnected_finiteness hS hconn p q).ne
+  refine ⟨fun p q => ENNReal.toReal_nonneg,?_,?_,?_,?_⟩
+  · intro p q
+    unfold realIntrinsicDistance
+    rw [ENNReal.toReal_eq_zero_iff]
+    constructor
+    · intro h
+      have hzero := h.resolve_right (hf p q)
+      exact Subtype.ext ((intrinsicDistance_eq_zero_iff p.property).mp hzero)
+    · rintro rfl
+      exact Or.inl (intrinsicDistance_self p.val p.property)
+  · intro p q
+    unfold realIntrinsicDistance
+    rw [intrinsicDistance_comm S p.val q.val]
+  · intro p q r
+    unfold realIntrinsicDistance
+    rw [← ENNReal.toReal_add (hf p q) (hf q r)]
+    exact ENNReal.toReal_mono (ENNReal.add_ne_top.mpr ⟨hf p q,hf q r⟩)
+      (intrinsicDistance_triangle S p.val q.val r.val)
+  · intro p q
+    have h := ENNReal.toReal_mono (hf p q) (p15_12_intrinsic_lower S p.val q.val)
+    rw [ENNReal.toReal_ofReal (Real.sqrt_nonneg _)] at h
+    exact h
+
+theorem p15_12_actual_real_local_bound {S : Set V3}
+    (hS : RegularSurface S) (hconn : IsPathConnected S)
+    (C : SurfaceChart S) (p : V2) (hp : p ∈ C.U) :
+    ∃ r K : ℝ, 0 < r ∧ 0 < K ∧ Metric.ball p r ⊆ C.U ∧
+      ∀ q ∈ Metric.ball p r, realIntrinsicDistance S (C.X p) (C.X q) ≤ K*enorm (q-p) := by
+  obtain ⟨r,K,hr,hK,hU,h⟩ := p15_12_actual_local_distance_bound C p hp
+  refine ⟨r,K,hr,hK,hU,?_⟩
+  intro q hq
+  have hh := ENNReal.toReal_mono ENNReal.ofReal_ne_top (h q hq)
+  rw [ENNReal.toReal_ofReal (mul_nonneg hK.le (Real.sqrt_nonneg _))] at hh
+  exact hh
+
+-- Initial data in the geometric tangent space, not merely in a chosen
+-- coordinate space. Existence does not require a globally chosen normal.
+theorem p15_3_actual_geodesic_from_tangent {S : Set V3}
+    (hS : RegularSurface S) (p v : V3) (hp : p ∈ S)
+    (hv : v ∈ tangentVelocities S p) (hne : v ≠ 0) :
+    ∃ (γ : ℝ → V3) (δ : ℝ), 0 < δ ∧ γ 0 = p ∧ deriv γ 0 = v ∧
+      IsGeodesic S (Ioo (-δ) δ) γ := by
+  obtain ⟨C,hpC⟩ := hS p hp
+  let q := C.inverse p
+  have hq : q ∈ C.U := C.inverseMapsTo hpC
+  have hx : C.X q = p := C.rightInv p hpC
+  rw [← hx,t7_2_tangent_range C q hq] at hv
+  obtain ⟨a,ha⟩ := hv
+  have hane : a ≠ 0 := by
+    intro hz
+    apply hne
+    rw [← ha,hz]
+    exact map_zero _
+  obtain ⟨c,δ,hδ,hc₀,hcv,hcs,hmap,hg⟩ :=
+    p15_3_actual_geodesic_local_exists C q a hq hane
+  refine ⟨C.X ∘ c,δ,hδ,?_,?_,hg⟩
+  · change C.X (c 0) = p
+    rw [hc₀,hx]
+  · have h0 : (0:ℝ) ∈ Ioo (-δ) δ := ⟨by linarith,hδ⟩
+    have hd := (hcs.contDiffAt (isOpen_Ioo.mem_nhds h0)).differentiableAt (by simp)
+    have hX := (C.smooth.contDiffAt (C.openU.mem_nhds (hmap h0))).differentiableAt (by simp)
+    rw [(hX.hasFDerivAt.comp_hasDerivAt 0 hd.hasDerivAt).deriv,hc₀,hcv]
+    exact ha
+
 end
 end Tokuron.CUR
 
@@ -7413,4 +7494,8 @@ namespace Tokuron.CUR
 #print axioms intrinsicDistance_eventually_finite
 #print axioms p15_12_actual_global_finiteness
 #print axioms p15_12_actual_pathConnected_finiteness
+#print axioms realIntrinsicDistance
+#print axioms p15_12_actual_real_distance_axioms
+#print axioms p15_12_actual_real_local_bound
+#print axioms p15_3_actual_geodesic_from_tangent
 end Tokuron.CUR
