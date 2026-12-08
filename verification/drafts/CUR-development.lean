@@ -6403,10 +6403,11 @@ theorem reversePartition_castSucc {m : ℕ} (i : Fin m) :
 theorem polygonLength_reverse {n : ℕ} (γ : ℝ → V n) (P : Partition 0 1) :
     polygonLength (fun t => γ (1-t)) P = polygonLength γ (reversePartition P) := by
   unfold polygonLength
-  rw [← (Fin.revPerm : Equiv.Perm (Fin P.m)).sum_comp]
-  apply Finset.sum_congr rfl
-  intro i hi
-  simp only [Fin.revPerm_apply,reversePartition,reversePartition_succ,reversePartition_castSucc]
+  apply Fintype.sum_equiv (Fin.revPerm : Equiv.Perm (Fin P.m))
+  intro i
+  change enorm (γ (1-P.t i.succ) - γ (1-P.t i.castSucc)) =
+    enorm (γ (1-P.t i.rev.succ.rev) - γ (1-P.t i.rev.castSucc.rev))
+  rw [reversePartition_succ,reversePartition_castSucc,Fin.rev_rev]
   exact enorm_sub_comm _ _
 
 theorem reversePartition_involutive (P : Partition 0 1) :
