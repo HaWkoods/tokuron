@@ -5381,6 +5381,146 @@ theorem chartMovingConnection_compatible {S : Set V3} {C : SurfaceChart S}
   · filter_upwards [C.openU.mem_nhds hq] with x hx
     exact chartMovingFrame_derivative N x hx 1
 
+
+/-! Gauss-Codazzi equations for the actual geometric coefficient fields.
+The residual is derived from mixed derivatives of the moving frame. -/
+
+theorem chartMovingConnection_partial {S : Set V3} {C : SurfaceChart S}
+    (N : ChartUnitNormal C) (q : V2) (hq : q ∈ C.U) (i j : Fin 2) :
+    coordinateDerivative (chartMovingConnection N j) i q =
+      frameConnection
+        (fun l a b => coordinateDerivative (fun x => chartChristoffel C.X x l a b) i q)
+        (fun a b => coordinateDerivative (fun x => chartSecondCoefficient N x a b) i q)
+        (fun l a => coordinateDerivative (fun x => chartShapeCoefficients N x a l) i q) j := by
+  have hF := hasDerivAt_direction (chartMovingConnection N j) i q
+    ((chartMovingConnection_smoothAt N q hq j).differentiableAt (by simp))
+  have hΓ (a b c : Fin 2) := hasDerivAt_direction
+    (fun x => chartChristoffel C.X x a b c) i q
+    ((chartChristoffel_smoothAt C q hq a b c).differentiableAt (by simp))
+  have hb (a b : Fin 2) := hasDerivAt_direction
+    (fun x => chartSecondCoefficient N x a b) i q
+    ((chartSecondCoefficient_smoothAt N q hq a b).differentiableAt (by simp))
+  have hS (a b : Fin 2) := hasDerivAt_direction
+    (fun x => chartShapeCoefficients N x a b) i q
+    ((chartShapeCoefficients_smoothAt N q hq a b).differentiableAt (by simp))
+  funext l k
+  have hh := (hasDerivAt_pi.mp ((hasDerivAt_pi.mp hF) l)) k
+  fin_cases l <;> fin_cases k <;>
+    simp [chartMovingConnection,frameConnection] at hh ⊢
+  all_goals first
+    | exact hh.unique (hΓ _ _ _)
+    | exact hh.unique (hb _ _)
+    | exact hh.unique ((hS _ _).neg)
+    | exact hh.unique (hasDerivAt_const (0:ℝ) (0:ℝ))
+
+theorem chartSecondCoefficient_symm {S : Set V3} {C : SurfaceChart S}
+    (N : ChartUnitNormal C) (q : V2) (hq : q ∈ C.U) (i j : Fin 2) :
+    chartSecondCoefficient N q i j = chartSecondCoefficient N q j i := by
+  unfold chartSecondCoefficient
+  rw [chartHessian_symm C q hq i j]
+
+theorem chartChristoffel_lower_symm {S : Set V3} (C : SurfaceChart S)
+    (q : V2) (hq : q ∈ C.U) (l i j : Fin 2) :
+    chartChristoffel C.X q l i j = chartChristoffel C.X q l j i := by
+  rw [chartChristoffel_eq_hessian_coeff C q hq l i j,
+    chartChristoffel_eq_hessian_coeff C q hq l j i,chartHessian_symm C q hq i j]
+
+theorem chartConnectionResidual_zero {S : Set V3} {C : SurfaceChart S}
+    (N : ChartUnitNormal C) (q : V2) (hq : q ∈ C.U) :
+    connectionResidual (chartChristoffel C.X q)
+      (fun l a b => coordinateDerivative (fun x => chartChristoffel C.X x l a b) 0 q)
+      (fun l a b => coordinateDerivative (fun x => chartChristoffel C.X x l a b) 1 q)
+      (chartSecondCoefficient N q)
+      (fun a b => coordinateDerivative (fun x => chartSecondCoefficient N x a b) 0 q)
+      (fun a b => coordinateDerivative (fun x => chartSecondCoefficient N x a b) 1 q)
+      (fun l a => chartShapeCoefficients N q a l)
+      (fun l a => coordinateDerivative (fun x => chartShapeCoefficients N x a l) 0 q)
+      (fun l a => coordinateDerivative (fun x => chartShapeCoefficients N x a l) 1 q) = 0 := by
+  have h := chartMovingConnection_compatible N q hq
+  rw [chartMovingConnection_partial N q hq 0 1,
+    chartMovingConnection_partial N q hq 1 0] at h
+  exact h
+
+theorem t13_2_actual_gauss_01 {S : Set V3} {C : SurfaceChart S}
+    (N : ChartUnitNormal C) (q : V2) (hq : q ∈ C.U) (l k : Fin 2) :
+    chartRiemann C.X q l k 0 1 =
+      chartSecondCoefficient N q 1 k * chartShapeCoefficients N q 0 l -
+      chartSecondCoefficient N q 0 k * chartShapeCoefficients N q 1 l := by
+  exact t13_2_gauss_coeff _ _ _ _ _ _ _ _ _ (chartConnectionResidual_zero N q hq) l k
+
+theorem t13_2_actual_gauss {S : Set V3} {C : SurfaceChart S}
+    (N : ChartUnitNormal C) (q : V2) (hq : q ∈ C.U) (l k i j : Fin 2) :
+    chartRiemann C.X q l k i j =
+      chartSecondCoefficient N q j k * chartShapeCoefficients N q i l -
+      chartSecondCoefficient N q i k * chartShapeCoefficients N q j l := by
+  fin_cases i <;> fin_cases j
+  · simp [chartRiemann]
+  · exact t13_2_actual_gauss_01 N q hq l k
+  · have h := t13_2_actual_gauss_01 N q hq l k
+    simp only [chartRiemann,Fin.sum_univ_two] at h ⊢
+    linarith only [h]
+  · simp [chartRiemann]
+
+def chartCovariantSecond {S : Set V3} {C : SurfaceChart S}
+    (N : ChartUnitNormal C) (q : V2) (i j k : Fin 2) : ℝ :=
+  coordinateDerivative (fun x => chartSecondCoefficient N x j k) i q -
+    ∑ m : Fin 2, (chartChristoffel C.X q m i j * chartSecondCoefficient N q m k +
+      chartChristoffel C.X q m i k * chartSecondCoefficient N q j m)
+
+theorem t13_2_actual_codazzi_01 {S : Set V3} {C : SurfaceChart S}
+    (N : ChartUnitNormal C) (q : V2) (hq : q ∈ C.U) (k : Fin 2) :
+    chartCovariantSecond N q 0 1 k = chartCovariantSecond N q 1 0 k := by
+  exact t13_2_codazzi_coeff _ _ _ _ _ _ _ _ _ (chartConnectionResidual_zero N q hq)
+    (fun m => chartChristoffel_lower_symm C q hq m 0 1) k
+
+theorem t13_2_actual_codazzi {S : Set V3} {C : SurfaceChart S}
+    (N : ChartUnitNormal C) (q : V2) (hq : q ∈ C.U) (i j k : Fin 2) :
+    chartCovariantSecond N q i j k = chartCovariantSecond N q j i k := by
+  fin_cases i <;> fin_cases j
+  · rfl
+  · exact t13_2_actual_codazzi_01 N q hq k
+  · exact (t13_2_actual_codazzi_01 N q hq k).symm
+  · rfl
+
+-- Contract the actual Gauss equation; the inverse metric cancels in
+-- each column. No geometric curvature relation is added as a premise.
+theorem chartMetric_shapeCoefficients {S : Set V3} {C : SurfaceChart S}
+    (N : ChartUnitNormal C) (q : V2) (hq : q ∈ C.U) (i : Fin 2) :
+    (chartMetric C.X q).mulVec (chartShapeCoefficients N q i) =
+      fun j => chartSecondCoefficient N q i j := by
+  unfold chartShapeCoefficients
+  rw [Matrix.mulVec_mulVec,
+    Matrix.mul_nonsing_inv _ (isUnit_iff_ne_zero.mpr (chartMetric_det_ne_zero C q hq)),
+    Matrix.one_mulVec]
+
+theorem actual_gauss_contraction {S : Set V3} {C : SurfaceChart S}
+    (N : ChartUnitNormal C) (q : V2) (hq : q ∈ C.U) :
+    (∑ l : Fin 2, chartMetric C.X q 0 l * chartRiemann C.X q l 1 0 1) =
+      chartSecondCoefficient N q 0 0 * chartSecondCoefficient N q 1 1 -
+      (chartSecondCoefficient N q 0 1)^2 := by
+  have h (i : Fin 2) :
+      (∑ l : Fin 2, chartMetric C.X q 0 l * chartShapeCoefficients N q i l) =
+        chartSecondCoefficient N q i 0 :=
+    congrFun (chartMetric_shapeCoefficients N q hq i) 0
+  simp only [t13_2_actual_gauss_01 N q hq]
+  calc
+    _ = chartSecondCoefficient N q 1 1 *
+        (∑ l : Fin 2, chartMetric C.X q 0 l * chartShapeCoefficients N q 0 l) -
+        chartSecondCoefficient N q 0 1 *
+        (∑ l : Fin 2, chartMetric C.X q 0 l * chartShapeCoefficients N q 1 l) := by
+          simp only [Fin.sum_univ_two]; ring
+    _ = _ := by
+      rw [h 0,h 1,chartSecondCoefficient_symm N q hq 1 0]
+      ring
+
+theorem metricGaussCurvature_eq_second_determinant {S : Set V3} {C : SurfaceChart S}
+    (N : ChartUnitNormal C) (q : V2) (hq : q ∈ C.U) :
+    metricGaussCurvature C.X q =
+      (chartSecondCoefficient N q 0 0 * chartSecondCoefficient N q 1 1 -
+        (chartSecondCoefficient N q 0 1)^2) / (chartMetric C.X q).det := by
+  unfold metricGaussCurvature
+  rw [actual_gauss_contraction N q hq]
+
 end
 end Tokuron.CUR
 
@@ -5777,4 +5917,16 @@ namespace Tokuron.CUR
 #print axioms chartMovingFrame_left_injective
 #print axioms chartMovingFrame_derivative
 #print axioms chartMovingConnection_compatible
+#print axioms chartMovingConnection_partial
+#print axioms chartSecondCoefficient_symm
+#print axioms chartChristoffel_lower_symm
+#print axioms chartConnectionResidual_zero
+#print axioms t13_2_actual_gauss_01
+#print axioms t13_2_actual_gauss
+#print axioms chartCovariantSecond
+#print axioms t13_2_actual_codazzi_01
+#print axioms t13_2_actual_codazzi
+#print axioms chartMetric_shapeCoefficients
+#print axioms actual_gauss_contraction
+#print axioms metricGaussCurvature_eq_second_determinant
 end Tokuron.CUR
