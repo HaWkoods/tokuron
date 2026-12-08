@@ -7260,6 +7260,98 @@ theorem chartStationarity_detects_tangent {S : Set V3} (C : SurfaceChart S)
   exact fundamental_variation_lemma (Icc a b) isCompact_Icc f hf hzero t
     (by rwa [interior_Icc])
 
+
+section LocalFirstVariation
+open MeasureTheory
+
+-- Integration by parts only requires smoothness near the compact
+-- interval, not a globally smooth extension of the field.
+theorem interval_dot_integrationByParts_local {n : ℕ} (T V : ℝ → V n)
+    (a b : ℝ) (hab : a ≤ b)
+    (hT : ∀ t ∈ Icc a b, ContDiffAt ℝ 1 T t)
+    (hV : ∀ t ∈ Icc a b, ContDiffAt ℝ 1 V t)
+    (ha : V a = 0) (hb : V b = 0) :
+    (∫ t in a..b, dot (T t) (deriv V t)) =
+      -∫ t in a..b, dot (deriv T t) (V t) := by
+  have hcT : ContinuousOn T (Icc a b) :=
+    fun t ht => (hT t ht).continuousAt.continuousWithinAt
+  have hcV : ContinuousOn V (Icc a b) :=
+    fun t ht => (hV t ht).continuousAt.continuousWithinAt
+  have hdT : ContinuousOn (deriv T) (Icc a b) := by
+    intro t ht
+    exact ((hT t ht).derivWithin (m:=0) (by norm_num)).continuousAt.continuousWithinAt
+  have hdV : ContinuousOn (deriv V) (Icc a b) := by
+    intro t ht
+    exact ((hV t ht).derivWithin (m:=0) (by norm_num)).continuousAt.continuousWithinAt
+  have h₁ : ContinuousOn (fun t => dot (deriv T t) (V t)) (Icc a b) :=
+    dot_continuous.comp_continuousOn (hdT.prodMk hcV)
+  have h₂ : ContinuousOn (fun t => dot (T t) (deriv V t)) (Icc a b) :=
+    dot_continuous.comp_continuousOn (hcT.prodMk hdV)
+  have hi₁ := h₁.intervalIntegrable_of_Icc hab
+  have hi₂ := h₂.intervalIntegrable_of_Icc hab
+  have h := intervalIntegral.integral_eq_sub_of_hasDerivAt
+    (f := fun t => dot (T t) (V t))
+    (f' := fun t => dot (deriv T t) (V t)+dot (T t) (deriv V t))
+    (a := a) (b := b)
+    (fun t ht => by
+      rw [uIcc_of_le hab] at ht
+      exact hasDerivAt_dot ((hT t ht).differentiableAt (by norm_num)).hasDerivAt
+        ((hV t ht).differentiableAt (by norm_num)).hasDerivAt)
+    (hi₁.add hi₂)
+  rw [intervalIntegral.integral_add hi₁ hi₂,ha,hb] at h
+  have hz (v : Tokuron.CUR.V n) : dot v (0:Tokuron.CUR.V n)=0 := by simp [dot]
+  rw [hz,hz,sub_self] at h
+  linarith
+
+-- A genuinely local two-parameter velocity family suffices for the
+-- first variation of the speed integral on a compact interval.
+theorem length_firstVariation_velocity_local (v w : ℝ → ℝ → V3)
+    (T V : ℝ → V3) (a b r : ℝ) (hab : a ≤ b) (hr : 0 < r)
+    (hv : ContinuousOn (Function.uncurry v) (Icc (-r) r ×ˢ Icc a b))
+    (hw : ContinuousOn (Function.uncurry w) (Icc (-r) r ×ˢ Icc a b))
+    (hne : ∀ e ∈ Icc (-r) r, ∀ t ∈ Icc a b, v e t ≠ 0)
+    (hder : ∀ e ∈ Ioo (-r) r, ∀ t ∈ Icc a b,
+      HasDerivAt (fun x => v x t) (w e t) e)
+    (hT : ∀ t ∈ Icc a b, ContDiffAt ℝ 1 T t)
+    (hV : ∀ t ∈ Icc a b, ContDiffAt ℝ 1 V t)
+    (hzero : ∀ t ∈ Icc a b, v 0 t = T t)
+    (hvar : ∀ t ∈ Icc a b, w 0 t = deriv V t)
+    (hunit : ∀ t ∈ Icc a b, sqnorm (T t) = 1)
+    (ha : V a = 0) (hb : V b = 0) :
+    HasDerivAt (velocityLengthVariation v a b)
+      (-∫ t in a..b, dot (deriv T t) (V t)) 0 := by
+  let F := fun e t => enorm (v e t)
+  let G := fun e t => dot (w e t) (v e t)/F e t
+  have hFc : ContinuousOn (Function.uncurry F) (Icc (-r) r ×ˢ Icc a b) :=
+    enorm_continuous.comp_continuousOn hv
+  have hGc : ContinuousOn (Function.uncurry G) (Icc (-r) r ×ˢ Icc a b) := by
+    apply ContinuousOn.div
+    · exact dot_continuous.comp_continuousOn (hw.prodMk hv)
+    · exact hFc
+    · rintro ⟨e,t⟩ ⟨he,ht⟩
+      exact (enorm_pos (hne e he t ht)).ne'
+  have h := compact_setIntegral_hasDerivAt (Icc a b) isCompact_Icc r hr F G
+    hFc hGc (fun e he t ht =>
+      hasDerivAt_enorm (hder e he t ht) (hne e (Ioo_subset_Icc_self he) t ht))
+  have hI : (∫ t in Icc a b, G 0 t) = ∫ t in Icc a b, dot (T t) (deriv V t) := by
+    apply setIntegral_congr_fun measurableSet_Icc
+    intro t ht
+    dsimp [G,F]
+    rw [hzero t ht,hvar t ht,dot_comm]
+    simp [enorm,hunit t ht]
+  rw [hI] at h
+  have he : velocityLengthVariation v a b = fun e => ∫ t in Icc a b, F e t := by
+    funext e
+    unfold velocityLengthVariation F
+    rw [intervalIntegral.integral_of_le hab,← integral_Icc_eq_integral_Ioc]
+  rw [he]
+  have hparts := interval_dot_integrationByParts_local T V a b hab hT hV ha hb
+  rw [intervalIntegral.integral_of_le hab,← integral_Icc_eq_integral_Ioc] at hparts
+  rw [hparts] at h
+  exact h
+
+end LocalFirstVariation
+
 end
 end Tokuron.CUR
 
@@ -7757,4 +7849,6 @@ namespace Tokuron.CUR
 #print axioms chartTestField_tangent
 #print axioms chartVariation_velocity_derivative
 #print axioms chartStationarity_detects_tangent
+#print axioms interval_dot_integrationByParts_local
+#print axioms length_firstVariation_velocity_local
 end Tokuron.CUR
