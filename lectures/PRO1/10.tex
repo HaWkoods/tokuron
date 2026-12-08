@@ -30,3 +30,20 @@ Poissonの加法性は指数関数の積と母関数の一意性からも導け�
 \statement{問}{（和の分布）} 独立な二つの公平な六面体さいころの和の分布を畳み込みで求めよ．
 \statement{問}{（二項分布の加法性）} $X\sim\operatorname{Bin}(m,p)$，$Y\sim\operatorname{Bin}(n,p)$ が独立なら $X+Y\sim\operatorname{Bin}(m+n,p)$ であることを母関数によって示せ．
 \statement{問}{（偶数と奇数）} $G_X(-1)=\sum_k(-1)^kp_X(k)$ とおく．この絶対収束する級数を用いて $\Pp(X\text{ は偶数})$ を表し，Poisson分布について計算せよ．
+\statement{命題}{（母関数と平均）} 非負整数値確率変数 $X$ について
+\[\lim_{s\uparrow1}\frac{1-G_X(s)}{1-s}=\E X\]
+が成立する（無限大も許す）．
+\proofhead $0\le s<1$ とすれば左の商は $\sum_{k\ge1}p_X(k)(1+s+\cdots+s^{k-1})$．各括弧は $k$ 以下で，$s\uparrow1$ に伴い $k$ へ増加する．従って商は $\E X$ 以下である．逆に任意の $K$ までの有限和を下界として極限をとれば $\sum_{k=1}^Kkp_X(k)$ 以上である．$K$ を増やして上限をとればよい．級数の項別微分を仮定する必要はない．\proofend
+\statement{例題}{（ランダムな個数の和）} まず非負整数 $N$ を質量 $p_N(n)$ で選び，$N=n$ の条件下で独立な同分布の非負整数値変数 $X_1,\ldots,X_n$ を選ぶ．その和を $T$（$n=0$ なら0）とする．
+\solutionhead 標本空間は各 $n$ に対応する可算な直積の互いに素な和であり，各列の質量を $p_N(n)\prod_{i=1}^np_X(x_i)$ とすれば全質量は1となる．条件付き期待値の和の表示を非負和の分割で正当化すると
+\[G_T(s)=\sum_{n\ge0}p_N(n)G_X(s)^n=G_N(G_X(s)).\]
+例えば $N\sim\operatorname{Poisson}(\lambda)$，$X_i\sim\operatorname{Ber}(p)$ なら $G_T(s)=\exp(\lambda p(s-1))$ となり，$T$ は平均 $\lambda p$ のPoisson分布に従う（$p=0$ なら0に集中）．
+\statement{問}{（幾何分布の母関数）} 母関数と平均の命題を用いて第9回の幾何分布の平均を再計算せよ．
+\statement{例題}{（Poisson分布の分割）} $N\sim\operatorname{Poisson}(\lambda)$ とし，各 $N=n$ の下で $n$ 個の項目をそれぞれ独立に確率 $p\in(0,1)$ で赤に，確率 $1-p$ で白に分ける．赤の個数 $R$ と白の個数 $W$ の同時分布を求める．
+\solutionhead $r,w\ge0$ のとき $R=r,W=w$ は $N=r+w$ を強制するから，二項分布と乗法公式により
+\[\begin{aligned}
+\Pp(R=r,W=w)&=e^{-\lambda}\frac{\lambda^{r+w}}{(r+w)!}\binom{r+w}r p^r(1-p)^w\\
+&=e^{-\lambda p}\frac{(\lambda p)^r}{r!}\;e^{-\lambda(1-p)}\frac{(\lambda(1-p))^w}{w!}.
+\end{aligned}\]
+右辺の各因子は正規化された質量関数である．従って $R,W$ は独立で，それぞれ平均 $\lambda p$，$\lambda(1-p)$ のPoisson分布に従う．$N=n$ で条件付けたときには $R+W=n$ であるが，無条件では独立になる点が重要である．
+

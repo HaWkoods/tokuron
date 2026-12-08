@@ -28,3 +28,8 @@ Lean leanprover/lean4:v4.36.0、Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
 - 初回診断 run 48063863576 / job 147468642171、exit 1。17監査中16件は許容公理のみ。law_apply は定理の型に Decidable (b = X a) がないため失敗し sorryAx が生じた。Mathlibの実際の map_apply と同様、open scoped Classical in を宣言の前に置いて修正した。再診断未確認。
 - 提供3文献の実PDFからShreve §§2.1–2.3、Durrett Essentials Appendix A.1–A.3、§2.1、Durrett Probability: Theory and Examples §§1.1–1.2, 2.2.1, 3.1 の関連本文を再確認した。特に有限点質量→像分布→期待値、分散による弱大数法則、正規近似を採用。第15回では参考文献のStirlingを前提とせずWallis積分と中心質量比から一様な局所近似を独自に証明する。第14回のBernstein多項式はDurrett Example 2.2.4 を有限試行モデルに再構成。連続密度の扱いは有限特異点での広義Riemann積分まで拡張し、測度空間構成を主張しない。
 - 既習事項は前回取得した台帳に基づく候補であり、現在の先行科目TeXと全参照の厳密な照合が残る。全15回の初稿は先行開発Leanおよび両資料の議論を用いたが、全160項目の形式的対応と独立査読は未完了。正式版ではない。
+
+## 診断002および第2稿（2026-12-09）
+- run 48090233393 / job 147561560577 の実ログを確認。固定開発コード blob 2e977ba573c47303a941429243b94ed102561e1e、exit 0、17宣言の公理依存は propext, Classical.choice, Quot.sound のみ。law_apply の修正を確認した。全項目の形式検証ではない。
+- Google Drive提供の3冊の本文を再参照。Durrett Probability: Theory and Examples §§1.1–1.2, 1.6, 2.2.1（pp.56–58, Theorem 2.2.1, 2.2.3, Example 2.2.4）、2.2.3（切断）、3.1、Essentials §§2.1–2.2（pp.100–101, Theorems 2.3–2.4）、Appendix A、Shreve §2.3（Definition 2.3.1）を基礎に、有限和の論証を整理し応用例を増補。書式資料Analysis1.pdfの記述密度・定義と証明の配置も再確認。
+- Mathlib固定版の実ソース再確認：Variance.lean blob f1b286e7cbc0fcac4d73e59240718fdbb6c8cea4 L226–228,263–270,398–405、Covariance.lean blob a31d1e0c9603e4ba579425f390b5e3e8b74623c2 L53–59,74–77,112–118、ConditionalProbability.lean L266–269、PMF/Constructions.lean L53–57。原稿は測度論的仮定を導入せず有限・可算和による証明を採用。新規の分散分解、切断、独自例題等の全形式化・意味照合は未完了。

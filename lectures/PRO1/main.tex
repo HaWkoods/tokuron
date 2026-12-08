@@ -2,6 +2,8 @@
 \documentclass[a4paper,11pt,nomag,dvipdfmx]{jsarticle}
 \input{../../tex/tokuron-preamble.tex}
 \usepackage{lmodern}
+\renewcommand{\lecture}[1]{\par\Needspace{8\baselineskip}\section{#1}}
+\raggedbottom
 \newcommand{\Pp}{\mathbb P}
 \newcommand{\E}{\mathbb E}
 \newcommand{\Var}{\operatorname{Var}}
@@ -10,7 +12,7 @@
 \newcommand{\N}{\mathbb N}
 \newcommand{\ind}{\mathbf 1}
 \tokuronheader{確率論 I}
-\title{確率論 I\\\large 学部2年次前期・全15回（初稿・執筆中）}
+\title{確率論 I\\\large 学部2年次前期・全15回（第2稿・改訂確認版）}
 \author{特論}
 \date{2026年12月8日}
 \begin{document}
@@ -19,7 +21,7 @@
 
 \noindent\textbf{到達目標}　有限・可算の確率空間から出発し，分布・期待値・独立性を用いて確率現象を解析する．密度による連続分布を導入し，弱大数法則と公平なBernoulli試行の正規極限を証明する．
 
-\noindent 本稿はMathlibと参考文献の数学的内容をもとに再構成した初稿である．一般測度論は仮定しない．連続分布は密度・区間確率の範囲で扱う．形式検証との全項目照合及び独立査読は未完了である．
+\noindent 本稿はMathlibと参考文献の数学的内容をもとに再構成した改訂確認版である．有限・可算モデルの相違，条件付き平均による分散分解，極限定理の応用を補った．一般測度論は仮定しない．連続分布は密度・区間確率の範囲で扱う．形式検証との全項目照合及び独立査読は未完了である．
 \begingroup\small\tableofcontents\endgroup
 \input{01.tex}
 \input{02.tex}

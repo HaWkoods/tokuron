@@ -20,7 +20,7 @@ $|x_{n,k}|\le M$ では $k\le M\sqrt{n/2}$ なので，十分大きい $n$ で�
 =-k^2/n+r_{n,k},\\
 |r_{n,k}|&\le\frac{2C}{n^2}\sum_{j=1}^k j^2\le 2Ck^3/n^2.
 \end{aligned}\]
-最後の上界は $k\le M\sqrt{n/2}$ の範囲で $O(n^{-1/2})$ となる．従って $R_{n,k}$ は $e^{-k^2/n}=e^{-x_{n,k}^2/2}$ に一様に近づく．負の $k$ については二項係数の対称性を用いる．中心質量について $c_n/h_n\to1/\sqrt{2\pi}$ であるから結論を得る．\proofend
+最後の上界は $k\le M\sqrt{n/2}$ の範囲で $2C(M/\sqrt2)^3/\sqrt n$ 以下となる．指数関数は有界閉区間上で一様連続だから， $R_{n,k}$ は $e^{-k^2/n}=e^{-x_{n,k}^2/2}$ に一様に近づく．負の $k$ については二項係数の対称性を用いる．中心質量について $c_n/h_n\to1/\sqrt{2\pi}$ であるから結論を得る．\proofend
 \statement{定理}{（de Moivre--Laplace：公平試行）} 任意の実数 $a<b$ に対し
 \[\lim_{m\to\infty}\Pp\left(a\le\frac{S_m}{\sqrt m}\le b\right)=\int_a^b\phi(x)\,dx.\]
 \proofhead まず $m=2n$ とする．$x_{n,k}\in[a,b]$ の点について前定理を用いれば，左辺の確率と $\sum_{a\le x_{n,k}\le b}h_n\phi(x_{n,k})$ の差の絶対値は
@@ -34,6 +34,16 @@ $|x_{n,k}|\le M$ では $k\le M\sqrt{n/2}$ なので，十分大きい $n$ で�
 \[\Pp\left(a\le\frac{K_m-m/2}{\sqrt m/2}\le b\right)\to\int_a^b\phi(x)\,dx.\]
 例えば $m=100$ なら，表の回数が45から55までに入る確率は $\int_{-1}^1\phi(x)\,dx$ によって近似される．有限 $m$ に対する厳密な誤差評価はこの極限定理自体からは得られない．
 \statement{問}{（中心質量）} 公平なコインを $2n$ 回投げ，表裏が同数になる確率が $1/\sqrt{\pi n}$ と漸近的に等しいことを示せ．
-\statement{問}{（片側の極限）} 有界区間の正規極限とChebyshevの不等式を用いて，任意の $b\in\R$ に対し $\Pp(S_m/\sqrt m\le b)\to\int_{-\infty}^b\phi(x)\,dx$ を示せ．
+\statement{問}{（片側の極限）} 有界区間の正規極限とChebyshevの不等式を用いて，任意の $b\in\R$ に対し $\Pp(S_m/\sqrt m>b)\to\int_b^\infty\phi(x)\,dx$ を示せ．
 \statement{問}{（尺度の相違）} $S_m/m$ は0へ確率によって集中する一方，任意の $a>0$ に対し $\Pp(|S_m|/\sqrt m\ge a)$ は0に近づかないことを示せ．
+\statement{系}{（分布関数の収束）} $\Phi(b)=\int_{-\infty}^b\phi(x)\,dx$ とすれば，任意の $b\in\R$ で $\Pp(S_m/\sqrt m\le b)\to\Phi(b)$ となる．
+\proofhead $R>|b|$ とする．$-R\le S_m/\sqrt m\le b$ の確率は定理によって $\int_{-R}^b\phi$ に収束する．残りの左尾の確率は $\Var(S_m/\sqrt m)=1$ とChebyshevにより $R^{-2}$ 以下である．従って下極限は $\int_{-R}^b\phi$ 以上，上極限は $\int_{-R}^b\phi+R^{-2}$ 以下となる．$R\to\infty$ で両者が一致する．\proofend
+\statement{例題}{（局所近似と区間近似の違い）} $S_{2n}$ の中心質量は $c_n\sim(\pi n)^{-1/2}$ であり0に近づく．一方 $|S_{2n}|\le\sqrt{2n}$ の確率は $\int_{-1}^1\phi(x)\,dx>0$ に収束する．
+\solutionhead 標準化した格子の幅は $h_n=2/\sqrt{2n}$ である．一つの格子点の質量は $h_n\phi(x_{n,k})$ に近いが，幅2の区間には概ね $2/h_n$ 個の格子点が含まれる．個々の質量は0へ向かっても，全体の和は正の積分に収束する．分布の極限と各点の確率の極限は同じ概念ではない．
+\statement{例題}{（弱大数法則との比較）} 公平な歩み $S_m$ の平均 $S_m/m$ について，任意の固定 $\varepsilon>0$ で $\Pp(|S_m/m|\ge\varepsilon)\le1/(m\varepsilon^2)$ である．しかし $\varepsilon_m=c/\sqrt m$ ($c>0$) とおけば
+\[\lim_{m\to\infty}\Pp(|S_m/m|\ge\varepsilon_m)=2\int_c^\infty\phi(t)\,dt>0.\]
+\solutionhead 前半はChebyshevである．後半は $|S_m/m|\ge c/\sqrt m$ と $|S_m/\sqrt m|\ge c$ が同じ事象であることと，分布関数の収束から得る．境界の点質量は，任意の $\delta>0$ に対する幅 $2\delta$ の区間確率で上から抑え，極限の後に $\delta\downarrow0$ とすれば0へ収束する．弱法則が示す集中の中にも，別の尺度で見た確率的な変動が残る．
+\statement{問}{（正規近似の尺度）} 公平なコイン $m$ 回の成功数 $K_m$ について，$\Pp(|K_m-m/2|\le m^\alpha)$ の極限を $\alpha>1/2$，$\alpha=1/2$，$0<\alpha<1/2$ に分けて求めよ．
+\statement{例題}{（標準化の意味と正規近似の区間）} 公平なコイン $m$ 回の表の回数 $K_m$ を考える．$a>0$ とし，$|K_m-m/2|\le a\sqrt m/2$ の確率が $2\Phi(a)-1$ に収束することは前定理により従う．
+\solutionhead $m=100$ で $a=2$ とすれば60回以下かつ40回以上の確率を $\int_{-2}^2\phi(x)\,dx$ によって近似できる．有限格子の各点を幅1の区間に対応させると，実際に40から60までの格子点が占める区間は $[39.5,60.5]$ である．これを標準化すると $[-2.1,2.1]$ になる．この補正を連続性補正という．ここでは局所近似をRiemann和として解釈したものであり，有限 $m$ で補正が必ず誤差を小さくするという主張はしない．極限定理と数値近似の精度保証は区別される．
 一般の独立同分布確率変数に対する中心極限定理，強大数法則，及び連続分布の確率空間としての厳密な構成は確率論 II で扱う．
