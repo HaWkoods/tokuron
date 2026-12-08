@@ -6031,7 +6031,8 @@ theorem p13_9_actual_parallel_preserves_inner {S : Set V3} (C : SurfaceChart S)
       ((hc.contDiffAt (hI.mem_nhds hu)).differentiableAt (by simp))
       ((hv.contDiffAt (hI.mem_nhds hu)).differentiableAt (by simp))
       ((hw.contDiffAt (hI.mem_nhds hu)).differentiableAt (by simp)) (hmap hu)
-    rw [hpv u hu,hpw u hu,map_zero,map_zero] at h
+    rw [hpv u hu,hpw u hu] at h
+    simp only [map_zero] at h
     simpa [F,dot] using h
   exact hI.is_const_of_deriv_eq_zero hconn
     (fun u hu => (hzero u hu).differentiableAt.differentiableWithinAt)
@@ -6048,7 +6049,7 @@ theorem chartGeodesicSystem_smoothAt {S : Set V3} (C : SurfaceChart S)
     (y : V2 × V2) (hy : y.1 ∈ C.U) :
     ContDiffAt ℝ ∞ (chartGeodesicSystem C.X) y := by
   unfold chartGeodesicSystem
-  apply ContDiffAt.prod
+  apply ContDiffAt.prodMk
   · fun_prop
   · apply contDiffAt_pi.mpr
     intro l
@@ -6098,11 +6099,12 @@ theorem p15_3_actual_geodesic_local_exists {S : Set V3} (C : SurfaceChart S)
   obtain ⟨y,hy₀,ε,hε,hy⟩ :=
     hf.exists_forall_mem_closedBall_exists_eq_forall_mem_Ioo_hasDerivAt₀ (0:ℝ)
   have h0 : (0:ℝ) ∈ Ioo (-ε) ε := ⟨by linarith,hε⟩
-  have hyc : ContinuousAt y 0 := (hy 0 h0).continuousAt
+  have hyc : ContinuousAt y 0 := (hy 0 (by simpa using h0)).continuousAt
   have hy1 : (y 0).1 = q := congrArg Prod.fst hy₀
   have hy2 : (y 0).2 = a := congrArg Prod.snd hy₀
+  have hq' : (y 0).1 ∈ C.U := by rw [hy1]; exact hq
   have hmem : ∀ᶠ t in 𝓝 (0:ℝ), (y t).1 ∈ C.U :=
-    hyc.fst (C.openU.mem_nhds (hy1.symm ▸ hq))
+    hyc.fst (C.openU.mem_nhds hq')
   have hne : ∀ᶠ t in 𝓝 (0:ℝ), (y t).2 ≠ 0 :=
     hyc.snd (isClosed_singleton.isOpen_compl.mem_nhds
       (show (y 0).2 ∈ ({0}:Set V2)ᶜ from by simpa [hy2] using ha))
@@ -6114,7 +6116,7 @@ theorem p15_3_actual_geodesic_local_exists {S : Set V3} (C : SurfaceChart S)
     apply hball
     rw [Metric.mem_ball,Real.dist_eq,sub_zero,abs_lt]
     exact ht
-  have hder : ∀ t ∈ I, HasDerivAt y (f (y t)) t := fun t ht => hy t (hsub t ht).1
+  have hder : ∀ t ∈ I, HasDerivAt y (f (y t)) t := fun t ht => hy t (by simpa using (hsub t ht).1)
   have hys := chartGeodesicSolution_smooth C y I isOpen_Ioo
     (fun t ht => (hsub t ht).2.1) hder
   let c := fun t => (y t).1
@@ -6181,7 +6183,7 @@ theorem chartGeodesic_state_derivative {S : Set V3} (C : SurfaceChart S)
   have he := (parallelMatrix_covariant_zero C.X (c t) (deriv c t)
     (deriv c t) (deriv (deriv c) t)).mp hr
   rw [he] at hv
-  exact hd.prod hv
+  exact hd.prodMk hv
 
 theorem p15_3_actual_geodesic_local_unique {S : Set V3} (C : SurfaceChart S)
     (c d : ℝ → V2) (I J : Set ℝ) (hI : IsOpen I) (hJ : IsOpen J)
