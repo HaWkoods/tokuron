@@ -70,7 +70,7 @@
   "partial_candidate_count": 105,
   "unformalized_count": 0,
   "complete_verified_count": 0,
-  "execution": "Actual runs 19–21 failed; repairs committed and new run 25 started. Runs 22, 23, 25 not concluded at last check. No complete verification.",
+  "execution": "Runs 25, 27–31 inspected; failed. Run 28: newly added chart-independence declarations clean. Run 30: quadratic and variation proofs no longer produce sorryAx; two errors in metric/Weingarten sums remained. Run 31: further smoothness and frame construction failures; fixes committed. Latest code not verified.",
   "audit_declarations": [
     "V",
     "V2",
@@ -432,7 +432,58 @@
     "t11_3_chart_normal_acceleration",
     "euclideanLift_inner",
     "t12_1_chart_principal_basis",
-    "t12_1_chart_euler"
+    "t12_1_chart_euler",
+    "chartTangent_eq_of_same_point",
+    "chartNormalDerivative_chart_independent",
+    "chartShapeOperator_chart_independent",
+    "chartHessian",
+    "chartHessian_symm",
+    "chartMetric_entry",
+    "chartMetric_det_ne_zero",
+    "chartMetric_mulVec",
+    "chartTangentCoefficients",
+    "chartFrame_decompose",
+    "chartMetric_derivative",
+    "chartChristoffel_eq_hessian_coeff",
+    "chartSecondCoefficient",
+    "p13_1_actual_gauss_formula",
+    "chartNormalDerivative_pairing",
+    "chartShapeCoefficients",
+    "p13_1_actual_weingarten_formula",
+    "chartCoordinateDerivative_smoothAt",
+    "chartHessian_smoothAt",
+    "chartMetric_entry_smoothAt",
+    "chartMetric_inv_entry_smoothAt",
+    "chartSecondCoefficient_smoothAt",
+    "chartShapeCoefficients_smoothAt",
+    "chartChristoffel_smoothAt",
+    "chartMovingFrame",
+    "chartMovingConnection",
+    "chartMovingFrame_smoothAt",
+    "chartMovingConnection_smoothAt",
+    "chartMovingFrame_left_injective",
+    "chartMovingFrame_derivative",
+    "chartMovingConnection_compatible",
+    "chartMovingConnection_partial",
+    "chartSecondCoefficient_symm",
+    "chartChristoffel_lower_symm",
+    "chartConnectionResidual_zero",
+    "t13_2_actual_gauss_01",
+    "t13_2_actual_gauss",
+    "chartCovariantSecond",
+    "t13_2_actual_codazzi_01",
+    "t13_2_actual_codazzi",
+    "chartMetric_shapeCoefficients",
+    "actual_gauss_contraction",
+    "metricGaussCurvature_eq_second_determinant",
+    "chartSecondMatrix",
+    "chartShapeMatrix",
+    "chartShapeMatrix_eq_inv_metric_mul_second",
+    "chartShapeOperator_coordinates",
+    "chartShapeMatrix_is_matrix_of_operator",
+    "chartShapeOperator_det",
+    "t14_1_actual_curvature_identity",
+    "t14_1_actual_metric_invariance"
   ],
   "targets": [
     {
@@ -1203,7 +1254,8 @@
       "status": "partial_candidate_unexecuted",
       "declarations": [
         "t7_2_tangent_range",
-        "t7_2_dimension"
+        "t7_2_dimension",
+        "chartTangent_eq_of_same_point"
       ],
       "statement_tex": "$p=X(u,v)$ なら $T_pS=\\operatorname{span}(X_u,X_v)$ である．特に二次元線形部分空間である．",
       "source": {
@@ -1622,7 +1674,9 @@
         "chartTangentEquiv",
         "chartShapeOperator",
         "chartShapeOperator_apply",
-        "chartShapeOperator_along_curve"
+        "chartShapeOperator_along_curve",
+        "chartNormalDerivative_chart_independent",
+        "chartShapeOperator_chart_independent"
       ],
       "statement_tex": "$A_p=-dn_p:T_pS\\to T_pS$ を形作用素という．",
       "source": {
@@ -1966,7 +2020,21 @@
       "status": "partial_candidate_unexecuted",
       "declarations": [
         "christoffel",
-        "p13_1_symm"
+        "p13_1_symm",
+        "chartHessian",
+        "chartHessian_symm",
+        "chartMetric_entry",
+        "chartMetric_det_ne_zero",
+        "chartMetric_mulVec",
+        "chartTangentCoefficients",
+        "chartFrame_decompose",
+        "chartMetric_derivative",
+        "chartChristoffel_eq_hessian_coeff",
+        "chartSecondCoefficient",
+        "p13_1_actual_gauss_formula",
+        "chartNormalDerivative_pairing",
+        "chartShapeCoefficients",
+        "p13_1_actual_weingarten_formula"
       ],
       "statement_tex": "\\[\n X_{ij}=\\Gamma^k_{ij}X_k+b_{ij}n,\\qquad\n n_i=-b_{ij}g^{jk}X_k,\n\\quad\n \\Gamma^k_{ij}=\\tfrac12g^{kl}(\\partial_i g_{jl}+\\partial_jg_{il}-\\partial_lg_{ij}).\n\\]",
       "source": {
@@ -1989,7 +2057,30 @@
         "coordinateDerivative",
         "mixed_partial_derivative",
         "partial_matProd",
-        "frameCompatibility_of_derivatives"
+        "frameCompatibility_of_derivatives",
+        "chartCoordinateDerivative_smoothAt",
+        "chartHessian_smoothAt",
+        "chartMetric_entry_smoothAt",
+        "chartMetric_inv_entry_smoothAt",
+        "chartSecondCoefficient_smoothAt",
+        "chartShapeCoefficients_smoothAt",
+        "chartChristoffel_smoothAt",
+        "chartMovingFrame",
+        "chartMovingConnection",
+        "chartMovingFrame_smoothAt",
+        "chartMovingConnection_smoothAt",
+        "chartMovingFrame_left_injective",
+        "chartMovingFrame_derivative",
+        "chartMovingConnection_compatible",
+        "chartMovingConnection_partial",
+        "chartSecondCoefficient_symm",
+        "chartChristoffel_lower_symm",
+        "chartConnectionResidual_zero",
+        "t13_2_actual_gauss_01",
+        "t13_2_actual_gauss",
+        "chartCovariantSecond",
+        "t13_2_actual_codazzi_01",
+        "t13_2_actual_codazzi"
       ],
       "statement_tex": "\\[\n R^l{}_{kij}=\\partial_i\\Gamma^l_{jk}-\\partial_j\\Gamma^l_{ik}\n +\\Gamma^m_{jk}\\Gamma^l_{im}-\\Gamma^m_{ik}\\Gamma^l_{jm}\n =b_{jk}b_{im}g^{ml}-b_{ik}b_{jm}g^{ml},\n\\]\n\\[\n \\partial_i b_{jk}-\\Gamma^m_{ij}b_{mk}-\\Gamma^m_{ik}b_{jm}\n =\\partial_j b_{ik}-\\Gamma^m_{ji}b_{mk}-\\Gamma^m_{jk}b_{im}.\n\\]",
       "source": {
@@ -2075,7 +2166,18 @@
         "metricGaussCurvature",
         "chartRiemann_eq_of_metric_on_open",
         "metricGaussCurvature_eq_of_metric_on_open",
-        "metricGaussCurvature_eq_shapeEntries"
+        "metricGaussCurvature_eq_shapeEntries",
+        "chartMetric_shapeCoefficients",
+        "actual_gauss_contraction",
+        "metricGaussCurvature_eq_second_determinant",
+        "chartSecondMatrix",
+        "chartShapeMatrix",
+        "chartShapeMatrix_eq_inv_metric_mul_second",
+        "chartShapeOperator_coordinates",
+        "chartShapeMatrix_is_matrix_of_operator",
+        "chartShapeOperator_det",
+        "t14_1_actual_curvature_identity",
+        "t14_1_actual_metric_invariance"
       ],
       "statement_tex": "Gauss曲率は第一基本形式およびその二階までの偏微分のみで決まる．特に局所等長写像で保存される．",
       "source": {
@@ -2314,7 +2416,8 @@
     "Frenet frame and curve existence candidates on open intervals construct the actual linear ODE solution, prove row/column orthogonality and orientation, integrate tangent, and identify curvature/torsion via geometric definitions. Need compilation, endpoint extension and uniqueness modulo orientation-preserving rigid motion.",
     "Congruence candidate derives actual Frenet frames from smooth unit curves and uses global linear-system uniqueness, not a presumed congruence. Quadratic Taylor sign estimates added; full chart Hessian/eigenvalue and saddle-point neighborhood conclusions still require work.",
     "All 105 targets now have some corresponding declaration(s), not full faithful proofs. First variation candidates include compact differentiation under integral, bump-function fundamental lemma, graph area derivative before divergence integration by parts, and length first variation for an actual velocity family with unit initial speed and specified variation derivative. Full graph mean curvature identity, chart/variation construction, mixed derivative identification, and stationarity equivalences remain unproved. Do not submit or mark verified.",
-    "2026-12-08 semantic review repair: added chart tangent = normal kernel, actual ChartUnitNormal and tangent endomorphism, differentiated orthogonality proof of self-adjointness, Gauss map/curve normal acceleration bridge, planar curve uniqueness on R, level-set tangent = kernel, Euclidean tangent spectral theorem candidate and Euler formula, metric Riemann component and metric-only Gauss curvature invariant under equality on open coordinate domains. These are proof candidates, not successful execution. Chart independence of shape operator, general interval endpoints, full intrinsic/extrinsic Gauss identity, geometric Gauss–Codazzi equations, graph mean-curvature variation, geodesic stationarity equivalence, distance axioms and local comparison remain open. No target is reclassified as complete."
+    "2026-12-08 semantic review repair: added chart tangent = normal kernel, actual ChartUnitNormal and tangent endomorphism, differentiated orthogonality proof of self-adjointness, Gauss map/curve normal acceleration bridge, planar curve uniqueness on R, level-set tangent = kernel, Euclidean tangent spectral theorem candidate and Euler formula, metric Riemann component and metric-only Gauss curvature invariant under equality on open coordinate domains. These are proof candidates, not successful execution. Chart independence of shape operator, general interval endpoints, full intrinsic/extrinsic Gauss identity, geometric Gauss–Codazzi equations, graph mean-curvature variation, geodesic stationarity equivalence, distance axioms and local comparison remain open. No target is reclassified as complete.",
+    "2026-12-08 continuation: chart-independent normal derivative and shape operator, actual chart Gauss-Weingarten identities, moving-frame smoothness and compatibility, Gauss-Codazzi equations for geometric coefficient fields, contraction and determinant identification with the genuine shape operator, coordinate metric invariance proof candidates. The last chain still needs successful compilation and semantic review; local isometry chart transfer remains to be connected. No target promoted to complete."
   ],
   "diagnostic_runs": [
     {
@@ -2659,22 +2762,96 @@
         "chartShapeOperator_along_curve",
         "t11_3_chart_normal_acceleration"
       ]
-    }
-  ],
-  "current_code_blob": "47f3c751cb0fc26b9cfa325c1de42bc2759071c2",
-  "current_code_commit": "76b8328a24ae45c73fe19a292e82200e8c8f7760",
-  "pending_diagnostic_runs": [
-    {
-      "run_id": 47951577927,
-      "source_commit": "2785b96a06f47cef98d2cd1a98bfc69617eb0ae2"
-    },
-    {
-      "run_id": 47951806407,
-      "source_commit": "edc215f27498b2576b3e58266eb142727bef65d7"
     },
     {
       "source_commit": "76b8328a24ae45c73fe19a292e82200e8c8f7760",
-      "run_id": 47952074067
+      "run_id": 47952074067,
+      "workflow_run_number": 25,
+      "job_id": 147092465384,
+      "error_count": 7,
+      "remarks": "Six audited declarations depended on sorryAx; earlier shape and spectral additions clean.",
+      "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "lean": "4.36.0",
+      "outcome": "compile_failed"
+    },
+    {
+      "source_commit": "b9d2ff992f84cbb9e8ffea2951a10a8663f85d43",
+      "run_id": 47952991838,
+      "workflow_run_number": 27,
+      "job_id": 147095667414,
+      "error_count": 2,
+      "remarks": "Only two quadratic sign absolute-value rewrites failed; three declarations depended on sorryAx.",
+      "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "lean": "4.36.0",
+      "outcome": "compile_failed"
+    },
+    {
+      "source_commit": "0ed4619ece1f3e9abcbca77b632fcf0715cec9e4",
+      "run_id": 47953167368,
+      "workflow_run_number": 28,
+      "job_id": 147096269960,
+      "error_count": 2,
+      "remarks": "New chart-independence declarations clean; only earlier quadratic sign failures.",
+      "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "lean": "4.36.0",
+      "outcome": "compile_failed"
+    },
+    {
+      "source_commit": "6c2715fd52405e6a24f1c1c1256294eb0071aac9",
+      "run_id": 47953371668,
+      "workflow_run_number": 29,
+      "job_id": 147096982574,
+      "error_count": 4,
+      "remarks": "Two old sign and two new finite sum errors.",
+      "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "lean": "4.36.0",
+      "outcome": "compile_failed"
+    },
+    {
+      "source_commit": "65f56ab0e9a0deaecefebce4ab1f924a7d5397e7",
+      "run_id": 47953439260,
+      "workflow_run_number": 30,
+      "job_id": 147097211920,
+      "error_count": 2,
+      "remarks": "Sign and variation proofs clean; only metric and Weingarten finite sums fail.",
+      "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "lean": "4.36.0",
+      "outcome": "compile_failed"
+    },
+    {
+      "source_commit": "68915dbf269c1cf329202d4dfb612b3710512f06",
+      "run_id": 47953696855,
+      "workflow_run_number": 31,
+      "job_id": 147098090680,
+      "error_count": 11,
+      "remarks": "Inverse-metric smoothness, timeouts and frame cancellation; repairs made in subsequent commits.",
+      "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "lean": "4.36.0",
+      "outcome": "compile_failed"
+    }
+  ],
+  "current_code_blob": "75f015474996972b2f15fd672d1f89c1dff06f46",
+  "current_code_commit": "e91c8fb6e4acc2f9282fa1304b6890b94d9c612e",
+  "pending_diagnostic_runs": [
+    {
+      "source_commit": "6cca41f97f0ed3d0c55c23607a16657877e09121",
+      "run_id": 47953799018
+    },
+    {
+      "source_commit": "342d5316bb40e024c338998fcc21a265c4659f45",
+      "run_id": 47953986307
+    },
+    {
+      "source_commit": "8f429f9a3bc7893ad43747706f58a5e7bc99462a",
+      "run_id": 47954137456
+    },
+    {
+      "source_commit": "2d95ac6af985b5c8a3ece6a45f0a21ae2dc43ba4",
+      "run_id": 47954304268
+    },
+    {
+      "source_commit": "e91c8fb6e4acc2f9282fa1304b6890b94d9c612e",
+      "status": "not_checked"
     }
   ]
 }
