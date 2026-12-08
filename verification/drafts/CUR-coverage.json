@@ -70,7 +70,7 @@
   "partial_candidate_count": 105,
   "unformalized_count": 0,
   "complete_verified_count": 0,
-  "execution": "Run 48 (441 audits) is last confirmed fully successful development revision. Run 59: one remaining error and two sorryAx-dependent declarations out of 468, in polygon length/variation bridge and its additivity consequence; fixed in 43891213. Runs 60–62 pending for actual path joining, triangle inequality, global finiteness and correction. Full manuscript semantic coverage is not yet certified. No VS Code execution request or submission code until complete faithful statements and successful fixed-revision audit.",
+  "execution": "Run 62 had seven errors, eight sorryAx-dependent declarations out of 483. Polygon length/variation equality and additivity, affine reparameterization, joined partitions audited clean. Fixed errors in 82a4c517; added real-valued distance axioms and geometric tangent initial data existence in 10f832da. Runs 64–65 pending. Last wholly successful revision run 48. Do not submit or request VS Code execution before faithful completion and successful audit.",
   "audit_declarations": [
     "V",
     "V2",
@@ -554,7 +554,11 @@
     "intrinsicDistance_triangle",
     "intrinsicDistance_eventually_finite",
     "p15_12_actual_global_finiteness",
-    "p15_12_actual_pathConnected_finiteness"
+    "p15_12_actual_pathConnected_finiteness",
+    "realIntrinsicDistance",
+    "p15_12_actual_real_distance_axioms",
+    "p15_12_actual_real_local_bound",
+    "p15_3_actual_geodesic_from_tangent"
   ],
   "targets": [
     {
@@ -2390,7 +2394,8 @@
         "chartGeodesicSolution_smooth",
         "p15_3_actual_geodesic_local_exists",
         "chartGeodesic_state_derivative",
-        "p15_3_actual_geodesic_local_unique"
+        "p15_3_actual_geodesic_local_unique",
+        "p15_3_actual_geodesic_from_tangent"
       ],
       "statement_tex": "初期点と非零初期接ベクトルに対し，十分小さい時間区間に一意な測地線が存在する．",
       "source": {
@@ -2478,7 +2483,8 @@
       "status": "partial_candidate_unexecuted",
       "declarations": [
         "PiecewiseSmoothPath",
-        "intrinsicDistance"
+        "intrinsicDistance",
+        "realIntrinsicDistance"
       ],
       "statement_tex": "道連結な正則曲面上の二点 $p,q$ に対し，$p$ と $q$ を結ぶ区分的に滑らかな経路の長さの下限を $d_S(p,q)$ とする．",
       "source": {
@@ -2537,7 +2543,10 @@
         "intrinsicDistance_triangle",
         "intrinsicDistance_eventually_finite",
         "p15_12_actual_global_finiteness",
-        "p15_12_actual_pathConnected_finiteness"
+        "p15_12_actual_pathConnected_finiteness",
+        "realIntrinsicDistance",
+        "p15_12_actual_real_distance_axioms",
+        "p15_12_actual_real_local_bound"
       ],
       "statement_tex": "$d_S$ は有限値の距離となり，$|p-q|\\le d_S(p,q)$ が成り立つ．また各点 $p$ の十分小さい座標近傍では，座標 $q=X(a)$，$p=X(a_0)$ に対してある $C>0$ により $d_S(p,q)\\le C|a-a_0|$ となる．",
       "source": {
@@ -2579,7 +2588,8 @@
     "Continuation: actual successful run 43 (420 audit declarations, exit 0), including Gauss-Codazzi, genuine determinant/metric curvature, covariant derivative, geodesic equation and constant speed. Subsequent proof candidates construct a local smooth cross-product unit normal, parallel ODE existence and uniqueness and inner-product preservation, and local coordinate geodesic existence and uniqueness. New candidates remain unverified pending diagnostic runs. Global curve and endpoint issues, full variational stationarity and distance metric, and complete semantic coverage audit still remain.",
     "Continuation: local chart normal and parallel-coordinate ODE existence/uniqueness verified at declaration level in run 46. Fixed remaining six diagnostic errors. Added candidates for polygon length bound, constant path and distance separation, chart segment admissibility, Euclidean-coordinate local distance comparison. Full concatenation, reversal, finite global paths, stationary variations and endpoint cases remain. Latest additions unverified.",
     "Continuation: run 48 clean; run 51 had one remaining local comparison error, repaired explicitly. Added reversal and equivalence of manuscript polygonal length with Mathlib ordered-set variation, yielding candidate additivity. Path concatenation, global finiteness, variational theorem, endpoint generality and full manuscript correspondence still require completion. User expressly requests withholding VS Code execution until submission-worthy.",
-    "Continuation: run 59 verified local comparison and symmetry of intrinsic distance; one remaining edist orientation error repaired. Added actual concatenation of admissible piecewise smooth paths with affine reparameterized partitions, length additivity and triangle inequality, and global finite distance via connectedness and chart-local finiteness. These later candidates are pending diagnostic and semantic review. Endpoint theory, variation theorems, full 105-item audit remain."
+    "Continuation: run 59 verified local comparison and symmetry of intrinsic distance; one remaining edist orientation error repaired. Added actual concatenation of admissible piecewise smooth paths with affine reparameterized partitions, length additivity and triangle inequality, and global finite distance via connectedness and chart-local finiteness. These later candidates are pending diagnostic and semantic review. Endpoint theory, variation theorems, full 105-item audit remain.",
+    "Continuation: run 62 certified the polygon length/variation bridge and interval additivity, affine invariance and joined partitions at declaration level. Corrected remaining errors in joining and triangle inequality; added candidate real distance axioms/local bound and geometric tangent-vector initial data existence. Latest proof candidates await execution. General local uniqueness across charts, endpoint generality, full first variation theorem, and all 105 semantic correspondences remain to be audited."
   ],
   "diagnostic_runs": [
     {
@@ -3162,10 +3172,32 @@
       "remarks": "All reversal, separation, local bound and symmetry declarations audited clean. Remaining error only orientation of edist sum; explicit symmetry correction committed in 43891213.",
       "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
       "lean": "4.36.0"
+    },
+    {
+      "source_commit": "43891213fc86ea6da3c393200a0a1d5ff72ba63c",
+      "run_id": 47973661285,
+      "workflow_run_number": 62,
+      "job_id": 147165658655,
+      "outcome": "compile_failed",
+      "error_count": 7,
+      "audit_output_count": 483,
+      "failed_audit_declarations": [
+        "joinCurve_left",
+        "joinCurve_right",
+        "curveLength_join",
+        "joinSurfacePath",
+        "joinSurfacePath_length",
+        "intrinsicDistance_triangle",
+        "p15_12_actual_global_finiteness",
+        "p15_12_actual_pathConnected_finiteness"
+      ],
+      "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "lean": "4.36.0",
+      "remarks": "Length/variation bridge, additivity, affine reparameterization and joinPartition all audited clean. Remaining errors in conditional simplification, numeric endpoint reductions, missing sInf addition API. Repaired using explicit if_pos/if_neg, endpoint normalization and pinned Mathlib ENNReal.iInf_add/add_iInf in 82a4c517."
     }
   ],
-  "current_code_blob": "488f5d029c097d73a54398a59269648025e4fb66",
-  "current_code_commit": "43891213fc86ea6da3c393200a0a1d5ff72ba63c",
+  "current_code_blob": "c62290eb570ba8c04a93f7ac7f38b55ed73833d6",
+  "current_code_commit": "10f832da2047d36dcfc3ac30c2545276987c65f5",
   "pending_diagnostic_runs": [
     {
       "source_commit": "6cca41f97f0ed3d0c55c23607a16657877e09121",
@@ -3224,8 +3256,12 @@
       "run_id": 47973593666
     },
     {
-      "source_commit": "43891213fc86ea6da3c393200a0a1d5ff72ba63c",
-      "run_id": 47973661285
+      "source_commit": "82a4c5178b6914ed65586da20345528d28f59f1e",
+      "run_id": 47978372376
+    },
+    {
+      "source_commit": "10f832da2047d36dcfc3ac30c2545276987c65f5",
+      "run_id": 47978509630
     }
   ]
 }
