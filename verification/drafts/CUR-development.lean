@@ -6161,6 +6161,60 @@ theorem p15_3_actual_geodesic_local_exists {S : Set V3} (C : SurfaceChart S)
     rw [heq t ht,heq2 t ht,(hvd t ht).deriv]
     exact (parallelMatrix_covariant_zero C.X (c t) (v t) (v t) _).mpr rfl
 
+
+-- Local uniqueness is a consequence of the actual geodesic equation
+-- for the position-velocity pair, not an assumed equality of curves.
+theorem chartGeodesic_state_derivative {S : Set V3} (C : SurfaceChart S)
+    (c : ℝ → V2) (I : Set ℝ) (hI : IsOpen I)
+    (hc : ContDiffOn ℝ ∞ c I) (hmap : MapsTo c I C.U)
+    (hg : IsGeodesic S I (C.X ∘ c)) :
+    ∀ t ∈ I, HasDerivAt (fun u => (c u,deriv c u))
+      (chartGeodesicSystem C.X (c t,deriv c t)) t := by
+  intro t ht
+  have hs := hc.contDiffAt (hI.mem_nhds ht)
+  have h₂ : ContDiffAt ℝ 2 c t := hs.of_le (by simp)
+  have hd := (h₂.differentiableAt (by norm_num)).hasDerivAt
+  have hv := ((h₂.derivWithin (m:=1) (by norm_num)).differentiableAt
+    (by norm_num)).hasDerivAt
+  have hr := (p15_2_actual_geodesic_equation_at (chartCanonicalNormal C)
+    c t h₂ (hmap ht)).mp (hg.2.2 t ht)
+  have he := (parallelMatrix_covariant_zero C.X (c t) (deriv c t)
+    (deriv c t) (deriv (deriv c) t)).mp hr
+  rw [he] at hv
+  exact hd.prod hv
+
+theorem p15_3_actual_geodesic_local_unique {S : Set V3} (C : SurfaceChart S)
+    (c d : ℝ → V2) (I J : Set ℝ) (hI : IsOpen I) (hJ : IsOpen J)
+    (h0I : (0:ℝ) ∈ I) (h0J : (0:ℝ) ∈ J)
+    (hc : ContDiffOn ℝ ∞ c I) (hd : ContDiffOn ℝ ∞ d J)
+    (hcmap : MapsTo c I C.U) (hdmap : MapsTo d J C.U)
+    (hgc : IsGeodesic S I (C.X ∘ c)) (hgd : IsGeodesic S J (C.X ∘ d))
+    (hp : c 0 = d 0) (hv : deriv c 0 = deriv d 0) :
+    c =ᶠ[𝓝 (0:ℝ)] d := by
+  let f := chartGeodesicSystem C.X
+  let g := fun t => (c t,deriv c t)
+  let h := fun t => (d t,deriv d t)
+  have hf : ContDiffAt ℝ 1 f (g 0) :=
+    (chartGeodesicSystem_smoothAt C (g 0) (hcmap h0I)).of_le (by simp)
+  have hgh : g 0 = h 0 := Prod.ext hp hv
+  have hg' : ∀ᶠ t in 𝓝 (0:ℝ), HasDerivAt g (f (g t)) t := by
+    filter_upwards [hI.mem_nhds h0I] with t ht
+    exact chartGeodesic_state_derivative C c I hI hc hcmap hgc t ht
+  have hh' : ∀ᶠ t in 𝓝 (0:ℝ), HasDerivAt h (f (h t)) t := by
+    filter_upwards [hJ.mem_nhds h0J] with t ht
+    exact chartGeodesic_state_derivative C d J hJ hd hdmap hgd t ht
+  obtain ⟨K,B,hB,hLip⟩ := hf.exists_lipschitzOnWith
+  have hgB : ∀ᶠ t in 𝓝 (0:ℝ), g t ∈ B :=
+    hg'.self_of_nhds.continuousAt hB
+  have hhB : ∀ᶠ t in 𝓝 (0:ℝ), h t ∈ B :=
+    hh'.self_of_nhds.continuousAt (hgh ▸ hB)
+  have he := ODE_solution_unique_of_eventually
+    (v := fun _ => f) (s := fun _ => B)
+    (Filter.Eventually.of_forall fun _ => hLip)
+    (hg'.and hgB) (hh'.and hhB) hgh
+  filter_upwards [he] with t ht
+  exact congrArg Prod.fst ht
+
 end
 end Tokuron.CUR
 
@@ -6604,4 +6658,6 @@ namespace Tokuron.CUR
 #print axioms chartGeodesicSystem_smoothOn
 #print axioms chartGeodesicSolution_smooth
 #print axioms p15_3_actual_geodesic_local_exists
+#print axioms chartGeodesic_state_derivative
+#print axioms p15_3_actual_geodesic_local_unique
 end Tokuron.CUR
