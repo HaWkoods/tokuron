@@ -1,0 +1,21 @@
+# RING 参考資料と形式化基礎 001（2026-12-09）
+
+## Google Drive
+取得したPDFの実本文をpdftotextで抽出し、以下を確認した。著作権のある原本・非公開共有リンクは保存しない。
+- Serge Lang, Undergraduate Algebra, 3rd ed., Springer, 2005. Ch. III §§1–4 (pp.83–104)、Ch. IV §§1–3,5–7 (pp.105–128,136–158)、Ch. V §§4–7 (pp.192–213)を基本参照範囲とする。今回実際に確認したのは目次、Ch. IV §6 pp.143–145 の命題6.1・定理6.2（gcdを生成イデアルから得る、PIDの昇鎖停止による因数分解）および Ch. V §7 pp.210–211 の定理7.1–7.2冒頭（巡回加群、消去元、素冪成分分解）。Langはprimeの語を既約性に用いる箇所がある。本稿はprime=素元、irreducible=既約元を区別する。
+- Serge Lang, Algebra, revised 3rd ed., Springer, 2002. Ch. III §7 pp.146–148、特に定理7.3（有限生成加群のねじれ部分と自由部分への分裂、ねじれなし商の自由性の証明冒頭）を確認。第13・15回の証明方針に採用。体の場合を含め基底数一意性を扱う。
+- M. F. Atiyah, I. G. Macdonald, Introduction to Commutative Algebra, Addison-Wesley, 1969. Ch.1 pp.2–4（命題1.1,1.2、定理1.3、系1.4,1.5）の本文：イデアル対応、剰余環、体の特徴づけ、極大イデアルの存在。Ch.2 pp.22–23（完全列、命題2.9の証明）を確認。第2〜4・12回の骨格に採用。可換環に限るという仮定を維持し、非可換環の両側イデアルの場合は別に論証する。未精読の節は今後該当主張の制作時に取得したPDFから照合する。
+
+## Mathlibの固定版（実ソース）
+Lean leanprover/lean4:v4.36.0, Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842。lean-toolchain blob 00f848359b1cdaf7c12cd6b7acc5b4364752e154 確認。
+|主題|Mathlib/ 以下の固定ソース・blob・行|採用方針|
+|---|---|---|
+|剰余環と素・極大イデアル|RingTheory/Ideal/Quotient/Basic.lean 75a3a6969b886703cf0d2509203cecbeb189c13e L74–99,150–169|eq_zero_iff_dvd, isDomain_iff_prime, maximal_ideal_iff_isField_quotient。剰余類代表元の積、零類の判定、逆元を用いる証明を本文では群論・AMから構成。|
+|環の準同型定理・CRT|RingTheory/Ideal/Quotient/Operations.lean 76c3e23e7677d22ea6ca1ea08cff7fe5a07a7522 L66–117,286–294,324–329|quotientKerEquivRange, quotientKerEquivOfSurjective, quotientInfEquivQuotientProd, quotientMulEquivQuotientProd。原稿のCRTはまず二つの互いに素なイデアルに対し1の分解で全射性を証明する。|
+|Euclid整域→PID→UFD|RingTheory/PrincipalIdealDomain.lean 80c5e8c2dd0b0320f1a9206f4a264a4bd4459f57 L89–101,129–141,256–264,287–302,369–371|主イデアルの生成元による整除、Euclid関係の極小元と余り、既約と素の同値。Langの昇鎖停止の証明を採用し一般Noether理論は導入しない。|
+|Gaussの補題|RingTheory/Polynomial/GaussLemma.lean 5648c320cd6b1481529910eb24ed887eda09570c L114–129,136–138,146–155,235–260,296–310|IsPrimitive.irreducible_iff_irreducible_map_fraction_map はGCD整域を含む一般定理。本文ではUFD上で内容を定義し原始多項式の積・分母払いを直接証明する。単なる名称一致でなく実際の仮定（原始性・商体）を守る。|
+|PID上の自由性|LinearAlgebra/FreeModule/PID.lean 88848449b79f40895a96a8f7d20e3cbe01f40940 L277–299,320–360,370–373|Submodule.nonempty_basis_of_pid, Module.basisOfFiniteTypeTorsionFree', Module.free_iff_isTorsionFree。有限生成の仮定とねじれなし条件を明記。|
+|対角表示|同上 L380–394,451–477,488–517|Submodule.exists_smith_normal_form_of_le と Basis.SmithNormalForm の本体は包含の対角表示を提供する。構造体のフィールドには対角要素の整除順序が含まれないため、整除鎖・不変因子一意性を別の数学的・形式的主張として扱う。|
+
+## 先行形式化
+RING-development.lean は上記の剰余環・準同型定理・CRT・PID・自由部分加群を再利用する開発コード。原稿全体の形式化・実行・公理監査は未完了。ローカルにはleanコマンドがないため、固定版を用いたGitHub Actions診断を設定する。初回の定理宣言群のみ対象。数学的な意味照合・独立査読・PDFは今後の工程。

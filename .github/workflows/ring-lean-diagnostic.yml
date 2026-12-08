@@ -1,0 +1,54 @@
+name: RING Mathlib and reference texts development diagnostic (not a submission)
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'verification/drafts/RING-development.lean'
+      - '.github/workflows/ring-lean-diagnostic.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.36.0
+        shell: bash
+        run: |
+          set -euxo pipefail
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch pinned Mathlib and cache
+        shell: bash
+        run: |
+          set -euxo pipefail
+          git clone --depth 1 --branch v4.36.0 https://github.com/leanprover-community/mathlib4.git /tmp/ring-mathlib
+          cd /tmp/ring-mathlib
+          test "$(git rev-parse HEAD)" = fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+          lake exe cache get
+      - name: Diagnostic Lean execution
+        shell: bash
+        run: |
+          set -uo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/diagnostics"
+          log="$GITHUB_WORKSPACE/diagnostics/RING-development.log"
+          cd /tmp/ring-mathlib
+          {
+            echo '=== RING MATHLIB AND REFERENCE TEXTS DEVELOPMENT DIAGNOSTIC: NOT A SUBMISSION ==='
+            git rev-parse HEAD
+            lake env lean --version
+            sha256sum "$GITHUB_WORKSPACE/verification/drafts/RING-development.lean"
+            lake env lean "$GITHUB_WORKSPACE/verification/drafts/RING-development.lean"
+            code=$?
+            echo "Exit code: $code"
+            exit "$code"
+          } 2>&1 | tee "$log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: RING-development-diagnostic
+          path: diagnostics/
+          if-no-files-found: ignore
