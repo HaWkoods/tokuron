@@ -70,7 +70,7 @@
   "partial_candidate_count": 105,
   "unformalized_count": 0,
   "complete_verified_count": 0,
-  "execution": "Diagnostic 017: Frenet/shape elaboration errors repaired; all 105 targets have partial candidate mappings, full coverage not established. First variation candidates pending diagnostic.",
+  "execution": "Run 19 failed; repairs committed. Runs 20–23 started, final run 23 in progress at last check. Semantic completion is not established.",
   "audit_declarations": [
     "V",
     "V2",
@@ -366,6 +366,7 @@
     "p5_2_interval_linear_exists_unique",
     "p5_2_matrix_interval",
     "frenetCoefficients",
+    "asMatrix3",
     "transpose3",
     "frameColumn",
     "identity3",
@@ -406,7 +407,32 @@
     "interval_dot_integrationByParts",
     "velocityLengthVariation",
     "length_firstVariation_velocity",
-    "asMatrix3"
+    "normalFunctional",
+    "chartTangent_eq_normalKernel",
+    "ChartUnitNormal",
+    "chartNormalDerivative_orthogonal",
+    "chartNormalDerivative_tangent",
+    "chartTangentEquiv",
+    "chartShapeOperator",
+    "chartShapeOperator_apply",
+    "chartNormalDerivative_symmetric",
+    "t10_4_chartShape_selfAdjoint",
+    "chartSecondForm",
+    "chartSecondForm_symmetric",
+    "t3_3_curve_unique_global",
+    "chartRiemann",
+    "metricGaussCurvature",
+    "chartRiemann_eq_of_metric_on_open",
+    "metricGaussCurvature_eq_of_metric_on_open",
+    "metricGaussCurvature_eq_shapeEntries",
+    "chartTangent_eq_levelKernel",
+    "levelTangent_eq_kernel",
+    "chartNormalOfGlobal",
+    "chartShapeOperator_along_curve",
+    "t11_3_chart_normal_acceleration",
+    "euclideanLift_inner",
+    "t12_1_chart_principal_basis",
+    "t12_1_chart_euler"
   ],
   "targets": [
     {
@@ -714,7 +740,8 @@
       "declarations": [
         "t3_3_tangent_exists",
         "t3_3_tangent_unique",
-        "t3_3_curve_exists_C1"
+        "t3_3_curve_exists_C1",
+        "t3_3_curve_unique_global"
       ],
       "statement_tex": "区間 $I$ と $s_0 \\in I$，および $I$ 上の滑らかな実数値関数 $\\kappa$ と初期点 $p$，単位初期接線 $T_0=(\\cos\\theta_0,\\sin\\theta_0)$ を与えると，それらをもつ単位速度曲線は一意に存在する．",
       "source": {
@@ -1192,7 +1219,9 @@
       "lecture": 7,
       "status": "partial_candidate_unexecuted",
       "declarations": [
-        "c7_3_kernel"
+        "c7_3_kernel",
+        "chartTangent_eq_levelKernel",
+        "levelTangent_eq_kernel"
       ],
       "statement_tex": "$S=f^{-1}(c)$ が第6回の条件を満たすなら $T_pS=\\ker Df(p)=(\\mathbb R\\nabla f(p))^\\perp$．",
       "source": {
@@ -1209,7 +1238,8 @@
       "status": "partial_candidate_unexecuted",
       "declarations": [
         "unitNormal",
-        "unitNormal_orthogonal"
+        "unitNormal_orthogonal",
+        "ChartUnitNormal"
       ],
       "statement_tex": "$n=(X_u\\times X_v)/|X_u\\times X_v|$ を局所単位法線とする．座標変換 $\\phi$ によって $Y=X\\circ\\phi$ とすれば\n\\[\n Y_1\\times Y_2=(\\det D\\phi)((X_u\\times X_v)\\circ\\phi)\n\\]\nである．従って法線は符号を除いて座標によらない．",
       "source": {
@@ -1550,7 +1580,8 @@
       "lecture": 10,
       "status": "partial_candidate_unexecuted",
       "declarations": [
-        "GlobalNormal"
+        "GlobalNormal",
+        "chartNormalOfGlobal"
       ],
       "statement_tex": "曲面の相対開集合 $W\\subset S$ 上の滑らかな単位法線 $n:W\\to S^2$ をGauss写像という．その微分 $dn_p$ は接ベクトルの方向における法線の変化を表す．",
       "source": {
@@ -1567,7 +1598,11 @@
       "status": "partial_candidate_unexecuted",
       "declarations": [
         "p10_2_tangent",
-        "p10_2_normal_derivative"
+        "p10_2_normal_derivative",
+        "normalFunctional",
+        "chartTangent_eq_normalKernel",
+        "chartNormalDerivative_orthogonal",
+        "chartNormalDerivative_tangent"
       ],
       "statement_tex": "$dn_p(T_pS)\\subset T_pS$ である．",
       "source": {
@@ -1583,7 +1618,11 @@
       "lecture": 10,
       "status": "partial_candidate_unexecuted",
       "declarations": [
-        "shapeOperator"
+        "shapeOperator",
+        "chartTangentEquiv",
+        "chartShapeOperator",
+        "chartShapeOperator_apply",
+        "chartShapeOperator_along_curve"
       ],
       "statement_tex": "$A_p=-dn_p:T_pS\\to T_pS$ を形作用素という．",
       "source": {
@@ -1599,7 +1638,9 @@
       "lecture": 10,
       "status": "partial_candidate_unexecuted",
       "declarations": [
-        "t10_4_entries"
+        "t10_4_entries",
+        "chartNormalDerivative_symmetric",
+        "t10_4_chartShape_selfAdjoint"
       ],
       "statement_tex": "$A_p$ は第一基本形式について自己随伴である．",
       "source": {
@@ -1664,7 +1705,9 @@
       "lecture": 11,
       "status": "partial_candidate_unexecuted",
       "declarations": [
-        "secondForm"
+        "secondForm",
+        "chartSecondForm",
+        "chartSecondForm_symmetric"
       ],
       "statement_tex": "$II_p(\\xi,\\eta)=\\langle A_p\\xi,\\eta\\rangle$ と定める．その座標行列を $B=(b_{ij})$ とすると\n\\[\n b_{ij}=\\langle X_{ij},n\\rangle,\\qquad [A]=G^{-1}B.\n\\]\n最後の式は $B=G[A]$（自己随伴性を用いる）から従う．",
       "source": {
@@ -1697,7 +1740,8 @@
       "status": "partial_candidate_unexecuted",
       "declarations": [
         "t11_3_normal",
-        "t11_3_derivative_normal"
+        "t11_3_derivative_normal",
+        "t11_3_chart_normal_acceleration"
       ],
       "statement_tex": "単位速度曲線 $\\gamma$ が曲面上にあり $\\gamma(0)=p,\\gamma'(0)=\\xi$ なら\n\\[\n \\langle\\gamma''(0),n(p)\\rangle=II_p(\\xi,\\xi).\n\\]\n従って曲線の加速度の法線成分は曲線の選び方ではなく単位接方向のみによる．",
       "source": {
@@ -1795,7 +1839,10 @@
       "lecture": 12,
       "status": "partial_candidate_unexecuted",
       "declarations": [
-        "t12_1_euler"
+        "t12_1_euler",
+        "euclideanLift_inner",
+        "t12_1_chart_principal_basis",
+        "t12_1_chart_euler"
       ],
       "statement_tex": "形作用素の固有値を $k_1,k_2$ とすると，正規直交固有基底 $e_1,e_2$ が存在する．単位接ベクトル $\\xi=\\cos\\theta\\,e_1+\\sin\\theta\\,e_2$ に対して\n\\[\n II(\\xi,\\xi)=k_1\\cos^2\\theta+k_2\\sin^2\\theta.\n\\]",
       "source": {
@@ -2023,7 +2070,12 @@
       "lecture": 14,
       "status": "partial_candidate_unexecuted",
       "declarations": [
-        "t14_1_contraction"
+        "t14_1_contraction",
+        "chartRiemann",
+        "metricGaussCurvature",
+        "chartRiemann_eq_of_metric_on_open",
+        "metricGaussCurvature_eq_of_metric_on_open",
+        "metricGaussCurvature_eq_shapeEntries"
       ],
       "statement_tex": "Gauss曲率は第一基本形式およびその二階までの偏微分のみで決まる．特に局所等長写像で保存される．",
       "source": {
@@ -2261,7 +2313,8 @@
     "Whole-interval linear operator and Mat3 equation candidates use coherent compact solutions and relative-neighborhood gluing, including endpoint derivatives. Need verify compilation and equivalence of source smoothness/interval conventions. Smooth Frenet reconstruction is next.",
     "Frenet frame and curve existence candidates on open intervals construct the actual linear ODE solution, prove row/column orthogonality and orientation, integrate tangent, and identify curvature/torsion via geometric definitions. Need compilation, endpoint extension and uniqueness modulo orientation-preserving rigid motion.",
     "Congruence candidate derives actual Frenet frames from smooth unit curves and uses global linear-system uniqueness, not a presumed congruence. Quadratic Taylor sign estimates added; full chart Hessian/eigenvalue and saddle-point neighborhood conclusions still require work.",
-    "All 105 targets now have some corresponding declaration(s), not full faithful proofs. First variation candidates include compact differentiation under integral, bump-function fundamental lemma, graph area derivative before divergence integration by parts, and length first variation for an actual velocity family with unit initial speed and specified variation derivative. Full graph mean curvature identity, chart/variation construction, mixed derivative identification, and stationarity equivalences remain unproved. Do not submit or mark verified."
+    "All 105 targets now have some corresponding declaration(s), not full faithful proofs. First variation candidates include compact differentiation under integral, bump-function fundamental lemma, graph area derivative before divergence integration by parts, and length first variation for an actual velocity family with unit initial speed and specified variation derivative. Full graph mean curvature identity, chart/variation construction, mixed derivative identification, and stationarity equivalences remain unproved. Do not submit or mark verified.",
+    "2026-12-08 semantic review repair: added chart tangent = normal kernel, actual ChartUnitNormal and tangent endomorphism, differentiated orthogonality proof of self-adjointness, Gauss map/curve normal acceleration bridge, planar curve uniqueness on R, level-set tangent = kernel, Euclidean tangent spectral theorem candidate and Euler formula, metric Riemann component and metric-only Gauss curvature invariant under equality on open coordinate domains. These are proof candidates, not successful execution. Chart independence of shape operator, general interval endpoints, full intrinsic/extrinsic Gauss identity, geometric Gauss–Codazzi equations, graph mean-curvature variation, geodesic stationarity equivalence, distance axioms and local comparison remain open. No target is reclassified as complete."
   ],
   "diagnostic_runs": [
     {
@@ -2513,6 +2566,55 @@
       "error_count": 14,
       "audit_count": 322,
       "remarks": "Remaining Frenet matrix elaboration, arithmetic, cross smoothness and quadratic notation repaired. First variation candidates newly added and not yet audited."
+    },
+    {
+      "source_commit": "2a16b6a68ea16f8ac36511dcf30791a4190572b8",
+      "run_id": 47950945442,
+      "workflow_run_number": 19,
+      "job_id": 147088556132,
+      "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "lean": "4.36.0",
+      "outcome": "compile_failed",
+      "error_count": 25,
+      "audit_count": 348,
+      "failed_audit_declarations": [
+        "directional_height_sign",
+        "gradientComponents_variation",
+        "graphArea_firstVariation_gradient",
+        "interval_dot_integrationByParts",
+        "length_firstVariation_velocity",
+        "chartTangent_eq_normalKernel",
+        "chartNormalDerivative_orthogonal",
+        "chartNormalDerivative_tangent",
+        "chartShapeOperator",
+        "chartShapeOperator_apply",
+        "chartNormalDerivative_symmetric",
+        "t10_4_chartShape_selfAdjoint",
+        "chartSecondForm",
+        "chartSecondForm_symmetric",
+        "t3_3_curve_unique_global"
+      ],
+      "remarks": "Actual log inspected. Frenet errors from diagnostic 017 no longer appear; errors in quadratic sign syntax, variation lemmas and new tangent-space declarations. Repair candidate 2785b96a06f47cef98d2cd1a98bfc69617eb0ae2."
+    }
+  ],
+  "current_code_blob": "568de1b9c3bcbd1074e82d2451b77911506ea98a",
+  "current_code_commit": "edc215f27498b2576b3e58266eb142727bef65d7",
+  "pending_diagnostic_runs": [
+    {
+      "run_id": 47951092414,
+      "source_commit": "657e071a4967c4ff4f91141810cdd1d6690c7579"
+    },
+    {
+      "run_id": 47951291762,
+      "source_commit": "53406f8666fd5ed7d03b8e53f659e68527379599"
+    },
+    {
+      "run_id": 47951577927,
+      "source_commit": "2785b96a06f47cef98d2cd1a98bfc69617eb0ae2"
+    },
+    {
+      "run_id": 47951806407,
+      "source_commit": "edc215f27498b2576b3e58266eb142727bef65d7"
     }
   ]
 }
