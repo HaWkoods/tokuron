@@ -70,7 +70,7 @@
   "partial_candidate_count": 105,
   "unformalized_count": 0,
   "complete_verified_count": 0,
-  "execution": "Run 19 failed; repairs committed. Runs 20–23 started, final run 23 in progress at last check. Semantic completion is not established.",
+  "execution": "Actual runs 19–21 failed; repairs committed and new run 25 started. Runs 22, 23, 25 not concluded at last check. No complete verification.",
   "audit_declarations": [
     "V",
     "V2",
@@ -2595,19 +2595,75 @@
         "t3_3_curve_unique_global"
       ],
       "remarks": "Actual log inspected. Frenet errors from diagnostic 017 no longer appear; errors in quadratic sign syntax, variation lemmas and new tangent-space declarations. Repair candidate 2785b96a06f47cef98d2cd1a98bfc69617eb0ae2."
+    },
+    {
+      "source_commit": "657e071a4967c4ff4f91141810cdd1d6690c7579",
+      "run_id": 47951092414,
+      "workflow_run_number": 20,
+      "job_id": 147089073125,
+      "audit_count": 355,
+      "remarks": "Metric curvature numerator proof timed out; level-kernel proof ext tactic picked basis index and finrank lemma namespace failed. Repaired in 76b8328.",
+      "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "lean": "4.36.0",
+      "outcome": "compile_failed",
+      "error_count": 29,
+      "failed_audit_declarations": [
+        "directional_height_sign",
+        "gradientComponents_variation",
+        "graphArea_firstVariation_gradient",
+        "interval_dot_integrationByParts",
+        "length_firstVariation_velocity",
+        "chartTangent_eq_normalKernel",
+        "chartNormalDerivative_orthogonal",
+        "chartNormalDerivative_tangent",
+        "chartShapeOperator",
+        "chartShapeOperator_apply",
+        "chartNormalDerivative_symmetric",
+        "t10_4_chartShape_selfAdjoint",
+        "chartSecondForm",
+        "chartSecondForm_symmetric",
+        "t3_3_curve_unique_global",
+        "chartTangent_eq_levelKernel",
+        "levelTangent_eq_kernel"
+      ]
+    },
+    {
+      "source_commit": "53406f8666fd5ed7d03b8e53f659e68527379599",
+      "run_id": 47951291762,
+      "workflow_run_number": 21,
+      "job_id": 147089751348,
+      "audit_count": 358,
+      "remarks": "Normal acceleration derivative API and function composition rewrite failures fixed in 2785b96 and 76b8328.",
+      "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "lean": "4.36.0",
+      "outcome": "compile_failed",
+      "error_count": 32,
+      "failed_audit_declarations": [
+        "directional_height_sign",
+        "gradientComponents_variation",
+        "graphArea_firstVariation_gradient",
+        "interval_dot_integrationByParts",
+        "length_firstVariation_velocity",
+        "chartTangent_eq_normalKernel",
+        "chartNormalDerivative_orthogonal",
+        "chartNormalDerivative_tangent",
+        "chartShapeOperator",
+        "chartShapeOperator_apply",
+        "chartNormalDerivative_symmetric",
+        "t10_4_chartShape_selfAdjoint",
+        "chartSecondForm",
+        "chartSecondForm_symmetric",
+        "t3_3_curve_unique_global",
+        "chartTangent_eq_levelKernel",
+        "levelTangent_eq_kernel",
+        "chartShapeOperator_along_curve",
+        "t11_3_chart_normal_acceleration"
+      ]
     }
   ],
-  "current_code_blob": "568de1b9c3bcbd1074e82d2451b77911506ea98a",
-  "current_code_commit": "edc215f27498b2576b3e58266eb142727bef65d7",
+  "current_code_blob": "47f3c751cb0fc26b9cfa325c1de42bc2759071c2",
+  "current_code_commit": "76b8328a24ae45c73fe19a292e82200e8c8f7760",
   "pending_diagnostic_runs": [
-    {
-      "run_id": 47951092414,
-      "source_commit": "657e071a4967c4ff4f91141810cdd1d6690c7579"
-    },
-    {
-      "run_id": 47951291762,
-      "source_commit": "53406f8666fd5ed7d03b8e53f659e68527379599"
-    },
     {
       "run_id": 47951577927,
       "source_commit": "2785b96a06f47cef98d2cd1a98bfc69617eb0ae2"
@@ -2615,6 +2671,10 @@
     {
       "run_id": 47951806407,
       "source_commit": "edc215f27498b2576b3e58266eb142727bef65d7"
+    },
+    {
+      "source_commit": "76b8328a24ae45c73fe19a292e82200e8c8f7760",
+      "run_id": 47952074067
     }
   ]
 }
