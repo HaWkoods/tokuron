@@ -6592,7 +6592,8 @@ theorem curveLength_eq_variation {n : ℕ} (γ : ℝ → V n) (a b : ℝ) (hab :
     rw [eVariationOn.image_range_of_monotone _ hu,← polygonLength_eq_variation_range] at h
     have hL : ENNReal.ofReal (polygonLength γ P) ≤ curveLength γ a b :=
       le_sSup (Set.mem_range_self P)
-    exact h.trans hL
+    change (∑ i ∈ Finset.range m, edist ((euclideanLift n ∘ γ) (u (i+1))) ((euclideanLift n ∘ γ) (u i))) ≤ curveLength γ a b
+    simpa only [edist_comm] using h.trans hL
 
 theorem curveLength_add {n : ℕ} (γ : ℝ → V n) (a b c : ℝ)
     (hab : a ≤ b) (hbc : b ≤ c) :
