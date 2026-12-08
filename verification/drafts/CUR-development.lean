@@ -6369,6 +6369,101 @@ theorem p15_12_actual_local_distance_bound {S : Set V3} (C : SurfaceChart S)
           mul_nonneg (Real.sqrt_nonneg (sqnorm (q-p))) (sub_nonneg.mpr hst)]
   simpa using curveLength_le_of_chord_bound c.γ 0 1 (((L:ℝ)+1)*enorm (q-p)) hbound
 
+
+-- Reversing the order of vertices and the parameter simultaneously
+-- preserves the polygonal length, including the zero-edge case.
+def reversePartition (P : Partition 0 1) : Partition 0 1 where
+  m := P.m
+  t := fun i => 1 - P.t i.rev
+  mono := by
+    intro i j hij
+    have hrev : j.rev < i.rev := by
+      apply Fin.rev_lt_iff.mpr
+      simpa using hij
+    exact sub_lt_sub_left (P.mono hrev) _
+  first := by simp [P.last]
+  last := by simp [P.first]
+
+theorem enorm_sub_comm {n : ℕ} (x y : V n) :
+    enorm (x-y) = enorm (y-x) := by
+  rw [← euclideanLift_norm,← euclideanLift_norm,map_sub,map_sub,norm_sub_rev]
+
+theorem reversePartition_succ {m : ℕ} (i : Fin m) :
+    i.succ.rev = i.rev.castSucc := by
+  apply Fin.ext
+  simp only [Fin.val_rev,Fin.val_succ,Fin.val_castSucc]
+  omega
+
+theorem reversePartition_castSucc {m : ℕ} (i : Fin m) :
+    i.castSucc.rev = i.rev.succ := by
+  apply Fin.ext
+  simp only [Fin.val_rev,Fin.val_succ,Fin.val_castSucc]
+  omega
+
+theorem polygonLength_reverse {n : ℕ} (γ : ℝ → V n) (P : Partition 0 1) :
+    polygonLength (fun t => γ (1-t)) P = polygonLength γ (reversePartition P) := by
+  unfold polygonLength
+  rw [← (Fin.revPerm : Equiv.Perm (Fin P.m)).sum_comp]
+  apply Finset.sum_congr rfl
+  intro i hi
+  simp only [Fin.revPerm_apply,reversePartition,reversePartition_succ,reversePartition_castSucc]
+  exact enorm_sub_comm _ _
+
+theorem reversePartition_involutive (P : Partition 0 1) :
+    reversePartition (reversePartition P) = P := by
+  cases P with
+  | mk m t mono first last =>
+    congr 1
+    funext i
+    change 1 - (1 - t i.rev.rev) = t i
+    rw [Fin.rev_rev]
+    ring
+
+theorem curveLength_reverse {n : ℕ} (γ : ℝ → V n) :
+    curveLength (fun t => γ (1-t)) 0 1 = curveLength γ 0 1 := by
+  unfold curveLength
+  apply congrArg sSup
+  ext x
+  constructor
+  · rintro ⟨P,rfl⟩
+    exact ⟨reversePartition P,congrArg ENNReal.ofReal (polygonLength_reverse γ P).symm⟩
+  · rintro ⟨P,rfl⟩
+    refine ⟨reversePartition P,?_⟩
+    rw [polygonLength_reverse,reversePartition_involutive]
+
+def reverseSurfacePath {S : Set V3} {p q : V3}
+    (c : PiecewiseSmoothPath S p q) : PiecewiseSmoothPath S q p where
+  γ := fun t => c.γ (1-t)
+  start := by simpa using c.finish
+  finish := by simpa using c.start
+  stays := by
+    intro t ht
+    apply c.stays
+    exact ⟨by linarith [ht.2],by linarith [ht.1]⟩
+  continuous := c.continuous.comp (by fun_prop) (by
+    intro t ht
+    exact ⟨by linarith [ht.2],by linarith [ht.1]⟩)
+  parts := reversePartition c.parts
+  smoothPieces := by
+    intro i
+    apply (c.smoothPieces i.rev).comp (by fun_prop)
+    intro t ht
+    change t ∈ Icc (1 - c.parts.t i.castSucc.rev) (1 - c.parts.t i.succ.rev) at ht
+    rw [reversePartition_castSucc,reversePartition_succ] at ht
+    exact ⟨by linarith [ht.2],by linarith [ht.1]⟩
+
+theorem intrinsicDistance_comm (S : Set V3) (p q : V3) :
+    intrinsicDistance S p q = intrinsicDistance S q p := by
+  have h (a b : V3) : intrinsicDistance S a b ≤ intrinsicDistance S b a := by
+    unfold intrinsicDistance
+    apply le_sInf
+    rintro x ⟨c,rfl⟩
+    have he := intrinsicDistance_le_path (reverseSurfacePath c)
+    change intrinsicDistance S a b ≤ curveLength (fun t => c.γ (1-t)) 0 1 at he
+    rw [curveLength_reverse] at he
+    exact he
+  exact le_antisymm (h p q) (h q p)
+
 end
 end Tokuron.CUR
 
@@ -6823,4 +6918,13 @@ namespace Tokuron.CUR
 #print axioms chartSegmentPath
 #print axioms pi_norm_le_enorm
 #print axioms p15_12_actual_local_distance_bound
+#print axioms reversePartition
+#print axioms enorm_sub_comm
+#print axioms reversePartition_succ
+#print axioms reversePartition_castSucc
+#print axioms polygonLength_reverse
+#print axioms reversePartition_involutive
+#print axioms curveLength_reverse
+#print axioms reverseSurfacePath
+#print axioms intrinsicDistance_comm
 end Tokuron.CUR
