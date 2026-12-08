@@ -8012,6 +8012,144 @@ theorem graphArea_stationary_iff_divergence_zero (h : V2 → ℝ) (a b : V2)
     rw [he,integral_zero,neg_zero] at H
     exact H
 
+
+-- Calculate the divergence by differentiating the actual coordinate
+-- derivatives of h. The graph's mean-curvature expression is written
+-- independently using the first and second fundamental form entries.
+def graphHessian (h : V2 → ℝ) (q : V2) (i j : Fin 2) : ℝ :=
+  coordinateDerivative (coordinateDerivative h j) i q
+
+def graphMeanCurvature (h : V2 → ℝ) (q : V2) : ℝ :=
+  meanCurvature (shapeEntries
+    (1+(gradientComponents h q 0)^2)
+    (gradientComponents h q 0 * gradientComponents h q 1)
+    (1+(gradientComponents h q 1)^2)
+    (graphHessian h q 0 0 / graphAreaDensity h q)
+    (graphHessian h q 0 1 / graphAreaDensity h q)
+    (graphHessian h q 1 1 / graphAreaDensity h q))
+
+theorem graphHessian_symm (h : V2 → ℝ) (hh : ContDiff ℝ ∞ h)
+    (q : V2) (i j : Fin 2) :
+    graphHessian h q i j = graphHessian h q j i :=
+  mixed_partial_derivative h i j q (hh.contDiffAt.of_le (by simp))
+
+theorem graphFlux_derivative (h : V2 → ℝ) (hh : ContDiff ℝ ∞ h)
+    (q : V2) (i : Fin 2) :
+    coordinateDerivative (fun x => graphFlux h x i) i q =
+      graphHessian h q i i / graphAreaDensity h q -
+      gradientComponents h q i *
+        (∑ j : Fin 2, graphHessian h q i j * gradientComponents h q j) /
+        graphAreaDensity h q ^ 3 := by
+  let g := gradientComponents h
+  let w := graphAreaDensity h
+  let d : V2 := fun j => graphHessian h q i j
+  have hg := gradientComponents_smooth h hh
+  have hgd : HasDerivAt (fun t : ℝ => g (q+t • coordinateBasis i)) d 0 := by
+    apply hasDerivAt_pi.mpr
+    intro j
+    have hj := contDiff_pi.mp hg j
+    exact hasDerivAt_direction (fun x => g x j) i q (hj.differentiable (by simp) q)
+  have hn : 1+sqnorm (g q) ≠ 0 := by linarith [sqnorm_nonneg (g q)]
+  have hw0 : w q ≠ 0 := (graphAreaDensity_pos h q).ne'
+  have hwd : HasDerivAt (fun t : ℝ => w (q+t • coordinateBasis i))
+      (dot d (g q) / w q) 0 := by
+    have hs := ((hasDerivAt_sqnorm hgd).const_add 1).sqrt (by simpa using hn)
+    apply hs.congr_deriv
+    simp only [zero_smul,add_zero]
+    change (2 * dot d (g q)) / (2 * w q) = dot d (g q) / w q
+    field_simp [hw0]
+  have hdiv := (hasDerivAt_pi.mp hgd i).div hwd (by simpa using hw0)
+  have hcoord := hasDerivAt_direction (fun x => graphFlux h x i) i q
+    ((graphFlux_smooth h hh i).differentiable (by simp) q)
+  calc
+    _ = (d i * w q - g q i * (dot d (g q) / w q)) / w q ^ 2 := by
+      have he := hcoord.unique hdiv
+      simpa [graphFlux,g,w,zero_smul,add_zero] using he
+    _ = _ := by
+      change (d i * w q - g q i * (dot d (g q) / w q)) / w q ^ 2 =
+        d i / w q - g q i * dot d (g q) / w q ^ 3
+      field_simp [hw0] <;> ring
+
+theorem graphMeanCurvature_formula (h : V2 → ℝ) (q : V2) :
+    2 * graphMeanCurvature h q =
+      ((1+(gradientComponents h q 1)^2)*graphHessian h q 0 0 -
+        2*gradientComponents h q 0*gradientComponents h q 1*graphHessian h q 0 1 +
+        (1+(gradientComponents h q 0)^2)*graphHessian h q 1 1) /
+      graphAreaDensity h q ^ 3 := by
+  let u := gradientComponents h q 0
+  let v := gradientComponents h q 1
+  let w := graphAreaDensity h q
+  have hw : 0 < w := graphAreaDensity_pos h q
+  have hsq : w^2 = 1+u^2+v^2 := by
+    unfold w graphAreaDensity
+    rw [Real.sq_sqrt (by linarith [sqnorm_nonneg (gradientComponents h q)])]
+    simp [sqnorm,dot,Fin.sum_univ_succ,u,v]
+    <;> ring
+  have hd : (1+u^2)*(1+v^2)-(u*v)^2 ≠ 0 := by
+    have he : (1+u^2)*(1+v^2)-(u*v)^2 = w^2 := by rw [hsq]; ring
+    rw [he]
+    exact pow_ne_zero _ hw.ne'
+  unfold graphMeanCurvature
+  change 2 * meanCurvature (shapeEntries (1+u^2) (u*v) (1+v^2)
+    (graphHessian h q 0 0/w) (graphHessian h q 0 1/w) (graphHessian h q 1 1/w)) = _
+  rw [p12_10_mean _ _ _ _ _ _ hd]
+  have he : (1+u^2)*(1+v^2)-(u*v)^2 = w^2 := by rw [hsq]; ring
+  rw [he]
+  change 2 * (((1+v^2)*(graphHessian h q 0 0/w) -
+    2*(u*v)*(graphHessian h q 0 1/w)+(1+u^2)*(graphHessian h q 1 1/w))/(2*w^2)) =
+    ((1+v^2)*graphHessian h q 0 0 - 2*u*v*graphHessian h q 0 1 +
+      (1+u^2)*graphHessian h q 1 1)/w^3
+  field_simp [hw.ne'] <;> ring
+
+theorem graphFluxDivergence_eq_twice_mean (h : V2 → ℝ) (hh : ContDiff ℝ ∞ h)
+    (q : V2) : graphFluxDivergence h q = 2 * graphMeanCurvature h q := by
+  let u := gradientComponents h q 0
+  let v := gradientComponents h q 1
+  let w := graphAreaDensity h q
+  have hw : 0 < w := graphAreaDensity_pos h q
+  have hsq : w^2 = 1+u^2+v^2 := by
+    unfold w graphAreaDensity
+    rw [Real.sq_sqrt (by linarith [sqnorm_nonneg (gradientComponents h q)])]
+    simp [sqnorm,dot,Fin.sum_univ_succ,u,v]
+    <;> ring
+  rw [graphMeanCurvature_formula]
+  unfold graphFluxDivergence
+  simp only [Fin.sum_univ_succ,Fin.sum_univ_zero,graphFlux_derivative h hh,
+    graphHessian_symm h hh q 1 0]
+  change graphHessian h q 0 0/w -
+      u*(graphHessian h q 0 0*u+graphHessian h q 0 1*v)/w^3 +
+    (graphHessian h q 1 1/w -
+      v*(graphHessian h q 0 1*u+graphHessian h q 1 1*v)/w^3) =
+    ((1+v^2)*graphHessian h q 0 0 - 2*u*v*graphHessian h q 0 1 +
+      (1+u^2)*graphHessian h q 1 1)/w^3
+  field_simp [hw.ne'] <;> nlinarith [hsq,congrArg (fun x => x * graphHessian h q 0 0) hsq,
+    congrArg (fun x => x * graphHessian h q 1 1) hsq]
+
+-- CUR-T-12.12 for the explicit first- and second-form graph formula.
+-- The graph chart/normal identification and localization from global
+-- smoothness to a neighborhood of the rectangle are still separate.
+theorem t12_12_graph_firstVariation (h φ : V2 → ℝ) (a b : V2)
+    (hab : a ≤ b) (hh : ContDiff ℝ ∞ h) (hφ : ContDiff ℝ ∞ φ)
+    (hs : tsupport φ ⊆ interior (Icc a b)) :
+    HasDerivAt (graphAreaVariation h φ (Icc a b))
+      (-2 * ∫ q in Icc a b, graphMeanCurvature h q * φ q) 0 := by
+  have H := graphArea_firstVariation_divergence h φ a b hab hh hφ hs
+  simp_rw [graphFluxDivergence_eq_twice_mean h hh,mul_assoc,integral_const_mul] at H
+  convert H using 1 <;> ring
+
+theorem t12_12_graph_stationary_iff_mean_zero (h : V2 → ℝ) (a b : V2)
+    (hab : a ≤ b) (hh : ContDiff ℝ ∞ h) :
+    (∀ φ : V2 → ℝ, ContDiff ℝ ∞ φ → tsupport φ ⊆ interior (Icc a b) →
+      HasDerivAt (graphAreaVariation h φ (Icc a b)) 0 0) ↔
+      ∀ q ∈ interior (Icc a b), graphMeanCurvature h q = 0 := by
+  rw [graphArea_stationary_iff_divergence_zero h a b hab hh]
+  simp_rw [graphFluxDivergence_eq_twice_mean h hh]
+  constructor
+  · intro H q hq
+    linarith [H q hq]
+  · intro H q hq
+    rw [H q hq,mul_zero]
+
 end GraphVariation
 
 end
@@ -8552,4 +8690,12 @@ namespace Tokuron.CUR
 #print axioms graphFlux_integrationByParts
 #print axioms graphArea_firstVariation_divergence
 #print axioms graphArea_stationary_iff_divergence_zero
+#print axioms graphHessian
+#print axioms graphMeanCurvature
+#print axioms graphHessian_symm
+#print axioms graphFlux_derivative
+#print axioms graphMeanCurvature_formula
+#print axioms graphFluxDivergence_eq_twice_mean
+#print axioms t12_12_graph_firstVariation
+#print axioms t12_12_graph_stationary_iff_mean_zero
 end Tokuron.CUR
