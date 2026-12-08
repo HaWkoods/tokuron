@@ -6217,6 +6217,157 @@ theorem p15_3_actual_geodesic_local_unique {S : Set V3} (C : SurfaceChart S)
   filter_upwards [he] with t ht
   exact congrArg Prod.fst ht
 
+
+/-! Intrinsic distance: local comparison using the original polygonal
+supremum, not an alternative length definition. -/
+
+theorem curveLength_le_of_chord_bound {n : ℕ} (γ : ℝ → V n)
+    (a b K : ℝ)
+    (h : ∀ s ∈ Icc a b, ∀ t ∈ Icc a b, s ≤ t →
+      enorm (γ t - γ s) ≤ K * (t - s)) :
+    curveLength γ a b ≤ ENNReal.ofReal (K * (b - a)) := by
+  unfold curveLength
+  apply sSup_le
+  rintro x ⟨P,rfl⟩
+  apply ENNReal.ofReal_le_ofReal
+  unfold polygonLength
+  calc
+    _ ≤ ∑ i : Fin P.m, K * (P.t i.succ - P.t i.castSucc) := by
+      apply Finset.sum_le_sum
+      intro i hi
+      exact h _ (partition_point_mem P i.castSucc) _
+        (partition_point_mem P i.succ) (P.mono.monotone (Fin.castSucc_lt_succ (i:=i)).le)
+    _ = _ := by
+      rw [← Finset.mul_sum,fin_telescope P.t,P.last,P.first]
+
+theorem intrinsicDistance_le_path {S : Set V3} {p q : V3}
+    (c : PiecewiseSmoothPath S p q) :
+    intrinsicDistance S p q ≤ curveLength c.γ 0 1 :=
+  sInf_le (Set.mem_range_self c)
+
+theorem intrinsicDistance_self {S : Set V3} (p : V3) (hp : p ∈ S) :
+    intrinsicDistance S p p = 0 := by
+  let c : PiecewiseSmoothPath S p p :=
+    { γ := fun _ => p
+      start := rfl
+      finish := rfl
+      stays := fun _ _ => hp
+      continuous := continuous_const.continuousOn
+      parts := uniformPartition 0 1 (by norm_num) 1 (by norm_num)
+      smoothPieces := fun _ => contDiffOn_const }
+  apply le_antisymm _ bot_le
+  have h := curveLength_le_of_chord_bound c.γ 0 1 0 (by
+    intro s hs t ht hst
+    simp [c,enorm,sqnorm,dot])
+  exact (intrinsicDistance_le_path c).trans (by simpa using h)
+
+theorem intrinsicDistance_eq_zero_iff {S : Set V3} {p q : V3}
+    (hp : p ∈ S) : intrinsicDistance S p q = 0 ↔ p = q := by
+  constructor
+  · intro h
+    have hh := p15_12_intrinsic_lower S p q
+    rw [h] at hh
+    by_contra hne
+    have hpos := enorm_pos (sub_ne_zero.mpr hne.symm)
+    exact (not_lt_of_ge hh) (ENNReal.ofReal_pos.mpr hpos)
+  · rintro rfl
+    exact intrinsicDistance_self p hp
+
+def chartSegment (X : V2 → V3) (p q : V2) (t : ℝ) : V3 :=
+  X (p + t • (q - p))
+
+theorem chartSegment_mem_ball (p q : V2) (r : ℝ)
+    (hr : 0 < r) (hq : q ∈ Metric.ball p r) (t : ℝ) (ht : t ∈ Icc 0 1) :
+    p + t • (q-p) ∈ Metric.ball p r := by
+  have hn : ‖q-p‖ < r := by simpa [Metric.mem_ball,dist_eq_norm] using hq
+  rw [Metric.mem_ball,dist_eq_norm,add_sub_cancel_left,norm_smul,Real.norm_eq_abs,
+    abs_of_nonneg ht.1]
+  exact lt_of_le_of_lt (mul_le_of_le_one_left (norm_nonneg _) ht.2) hn
+
+-- A straight coordinate segment is an actual admissible surface path.
+def chartSegmentPath {S : Set V3} (C : SurfaceChart S) (p q : V2)
+    (hline : MapsTo (fun t : ℝ => p+t • (q-p)) (Icc 0 1) C.U) :
+    PiecewiseSmoothPath S (C.X p) (C.X q) := by
+  have hcs : ContDiffOn ℝ 1 (fun t : ℝ => p+t • (q-p)) (Icc 0 1) := by fun_prop
+  have hX : ContDiffOn ℝ 1 C.X C.U := C.smooth.of_le (by simp)
+  have hs : ContDiffOn ℝ 1 (chartSegment C.X p q) (Icc 0 1) :=
+    hX.comp hcs hline
+  refine
+    { γ := chartSegment C.X p q
+      start := by simp [chartSegment]
+      finish := by simp [chartSegment]
+      stays := fun t ht => C.W_subset (C.mapsTo (hline ht))
+      continuous := hs.continuousOn
+      parts := uniformPartition 0 1 (by norm_num) 1 (by norm_num)
+      smoothPieces := ?_ }
+  intro j
+  apply hs.mono
+  intro t ht
+  exact ⟨(partition_point_mem _ j.castSucc).1.trans ht.1,
+    ht.2.trans (partition_point_mem _ j.succ).2⟩
+
+-- Euclidean (L²) lengths are estimated using a genuine Lipschitz bound
+-- on the Euclidean-lifted coordinate map. The parameter-domain Pi norm
+-- is no larger than its Euclidean norm.
+theorem pi_norm_le_enorm {n : ℕ} (v : V n) : ‖v‖ ≤ enorm v := by
+  apply (pi_norm_le_iff_of_nonneg (Real.sqrt_nonneg _)).mpr
+  intro i
+  rw [Real.norm_eq_abs]
+  have hi : v i * v i ≤ sqnorm v := by
+    unfold sqnorm dot
+    exact Finset.single_le_sum (fun j _ => mul_self_nonneg (v j)) (Finset.mem_univ i)
+  have hsq := enorm_sq v
+  have ha : |v i| ^ 2 = v i * v i := by rw [sq_abs,pow_two]
+  have hnon : 0 ≤ enorm v := Real.sqrt_nonneg _
+  nlinarith [abs_nonneg (v i)]
+
+theorem p15_12_actual_local_distance_bound {S : Set V3} (C : SurfaceChart S)
+    (p : V2) (hp : p ∈ C.U) :
+    ∃ r K : ℝ, 0 < r ∧ 0 < K ∧ Metric.ball p r ⊆ C.U ∧
+      ∀ q ∈ Metric.ball p r,
+        intrinsicDistance S (C.X p) (C.X q) ≤ ENNReal.ofReal (K * enorm (q-p)) := by
+  let f := euclideanLift 3 ∘ C.X
+  have hf : ContDiffAt ℝ 1 f p :=
+    ((euclideanLift 3).contDiff.contDiffAt).comp p
+      ((C.smooth.contDiffAt (C.openU.mem_nhds hp)).of_le (by simp))
+  obtain ⟨L,W,hW,hLip⟩ := hf.exists_lipschitzOnWith
+  obtain ⟨r,hr,hball⟩ := Metric.mem_nhds_iff.mp (inter_mem (C.openU.mem_nhds hp) hW)
+  have hU : Metric.ball p r ⊆ C.U := fun x hx => (hball hx).1
+  refine ⟨r,(L:ℝ)+1,hr,by positivity,hU,?_⟩
+  intro q hq
+  have hline : MapsTo (fun t : ℝ => p+t • (q-p)) (Icc 0 1) C.U :=
+    fun t ht => hU (chartSegment_mem_ball p q r hr hq t ht)
+  let c := chartSegmentPath C p q hline
+  apply (intrinsicDistance_le_path c).trans
+  have hbound : ∀ s ∈ Icc (0:ℝ) 1, ∀ t ∈ Icc (0:ℝ) 1, s ≤ t →
+      enorm (c.γ t - c.γ s) ≤ ((L:ℝ)+1) * enorm (q-p) * (t-s) := by
+    intro s hs t ht hst
+    let x := p+s • (q-p)
+    let y := p+t • (q-p)
+    have hx : x ∈ W := (hball (chartSegment_mem_ball p q r hr hq s hs)).2
+    have hy : y ∈ W := (hball (chartSegment_mem_ball p q r hr hq t ht)).2
+    have h := hLip.dist_le_mul hy hx
+    rw [dist_eq_norm,dist_eq_norm] at h
+    have hleft : ‖f y - f x‖ = enorm (C.X y - C.X x) := by
+      change ‖euclideanLift 3 (C.X y) - euclideanLift 3 (C.X x)‖ = _
+      rw [← map_sub,euclideanLift_norm]
+    rw [hleft] at h
+    have hsub : y-x = (t-s) • (q-p) := by
+      dsimp [x,y]
+      rw [sub_smul]
+      abel
+    rw [hsub,norm_smul,Real.norm_eq_abs,abs_of_nonneg (sub_nonneg.mpr hst)] at h
+    change enorm (C.X y - C.X x) ≤ _
+    calc
+      _ ≤ (L:ℝ) * ((t-s)*‖q-p‖) := h
+      _ ≤ (L:ℝ) * ((t-s)*enorm (q-p)) :=
+        mul_le_mul_of_nonneg_left
+          (mul_le_mul_of_nonneg_left (pi_norm_le_enorm (q-p)) (sub_nonneg.mpr hst)) (by positivity)
+      _ ≤ ((L:ℝ)+1)*enorm (q-p)*(t-s) := by
+        nlinarith [Real.sqrt_nonneg (sqnorm (q-p)),sub_nonneg.mpr hst,
+          mul_nonneg (Real.sqrt_nonneg (sqnorm (q-p))) (sub_nonneg.mpr hst)]
+  simpa using curveLength_le_of_chord_bound c.γ 0 1 (((L:ℝ)+1)*enorm (q-p)) hbound
+
 end
 end Tokuron.CUR
 
@@ -6662,4 +6813,13 @@ namespace Tokuron.CUR
 #print axioms p15_3_actual_geodesic_local_exists
 #print axioms chartGeodesic_state_derivative
 #print axioms p15_3_actual_geodesic_local_unique
+#print axioms curveLength_le_of_chord_bound
+#print axioms intrinsicDistance_le_path
+#print axioms intrinsicDistance_self
+#print axioms intrinsicDistance_eq_zero_iff
+#print axioms chartSegment
+#print axioms chartSegment_mem_ball
+#print axioms chartSegmentPath
+#print axioms pi_norm_le_enorm
+#print axioms p15_12_actual_local_distance_bound
 end Tokuron.CUR
