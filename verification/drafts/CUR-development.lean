@@ -5033,7 +5033,7 @@ theorem chartMetric_mulVec (X : V2 → V3) (q a : V2) :
       fun i => dot (coordinateDerivative X i q) (fderiv ℝ X q a) := by
   funext i
   rw [linearMap2_columns (fderiv ℝ X q) a]
-  simp only [Matrix.mulVec,dotProduct,Fin.sum_univ_succ,chartMetric_entry,
+  simp only [Matrix.mulVec,dotProduct,Fin.sum_univ_two,chartMetric_entry,
     coordinateDerivative,dot_add_right,dot_smul_right]
   ring
 
@@ -5182,7 +5182,7 @@ theorem p13_1_actual_weingarten_formula {S : Set V3} {C : SurfaceChart S}
       -chartShapeCoefficients N q i := by
     funext l
     unfold chartTangentCoefficients chartShapeCoefficients
-    simp only [Matrix.mulVec,dotProduct,Fin.sum_univ_succ,Pi.neg_apply]
+    simp only [Matrix.mulVec,dotProduct,Fin.sum_univ_two,Pi.neg_apply]
     rw [dot_comm (coordinateDerivative C.X 0 q),dot_comm (coordinateDerivative C.X 1 q),
       chartNormalDerivative_pairing N q hq i 0,chartNormalDerivative_pairing N q hq i 1]
     ring
