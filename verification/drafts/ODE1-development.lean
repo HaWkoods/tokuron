@@ -737,6 +737,82 @@ theorem rectangle_local_exists {f : ℝ → E → E} {D : Set (ℝ × E)}
   · intro t ht
     exact hD ⟨hsub (Ioo_subset_Icc_self ht),hym (Ioo_subset_Icc_self ht)⟩
 
+
+-- In finite dimension the local bound on the RHS is obtained by compactness,
+-- not an additional regularity assumption.
+theorem rectangleData_of_continuousOn {f : ℝ → E → E} {D : Set (ℝ × E)}
+    [FiniteDimensional ℝ E] {s : ℝ} {x : E} {δ : ℝ} {R K : ℝ≥0}
+    (hδ : 0 < δ) (hR : 0 < R)
+    (hD : (Icc (s-δ) (s+δ) ×ˢ closedBall x R) ⊆ D)
+    (hc : ContinuousOn (Function.uncurry f) D)
+    (hK : ∀ t ∈ Icc (s-δ) (s+δ), LipschitzOnWith K (f t) (closedBall x R)) :
+    RectangleData f D s x := by
+  let Q := Icc (s-δ) (s+δ) ×ˢ closedBall x R
+  have hQ : IsCompact Q := isCompact_Icc.prod (isCompact_closedBall _ _)
+  have hQne : Q.Nonempty :=
+    ⟨(s,x), ⟨by constructor <;> linarith,mem_closedBall_self R.coe_nonneg⟩⟩
+  have hqc : ContinuousOn (Function.uncurry f) Q := hc.mono hD
+  obtain ⟨p,hp,hmax⟩ := hQ.exists_isMaxOn hQne hqc.norm
+  refine ⟨δ,R,‖f p.1 p.2‖₊,K,hδ,hR,hD,hK,?_,?_⟩
+  · intro y hy
+    exact hqc.comp (continuous_id.prodMk continuous_const).continuousOn
+      (fun t ht => ⟨ht,hy⟩)
+  · intro t ht y hy
+    exact hmax (show (t,y) ∈ Q from ⟨ht,hy⟩)
+
+-- The coincidence set is open by local uniqueness and relatively closed
+-- by continuity. The preconnectedness theorem is from Mathlib.
+theorem coincidence_global {y z : ℝ → E} {I : Set ℝ} (hI : IsOpen I)
+    (hconn : IsPreconnected I) (hy : ContinuousOn y I) (hz : ContinuousOn z I)
+    {s : ℝ} (hs : s ∈ I) (he : y s = z s)
+    (hloc : ∀ t ∈ I, y t = z t → y =ᶠ[𝓝 t] z) :
+    EqOn y z I := by
+  let U : Set ℝ := {t | t ∈ I ∧ y t = z t}
+  have hUI : U ⊆ I := fun _ ht => ht.1
+  have hU : IsOpen U := by
+    apply isOpen_iff_mem_nhds.mpr
+    intro t ht
+    exact Filter.inter_mem (hI.mem_nhds ht.1) (hloc t ht.1 ht.2)
+  have hEq : EqOn y z U := fun _ ht => ht.2
+  have hEq' : EqOn y z (closure U ∩ I) :=
+    hEq.of_subset_closure (hy.mono inter_subset_right) (hz.mono inter_subset_right)
+      (fun _ ht => ⟨subset_closure ht,hUI ht⟩) inter_subset_left
+  have hcl : closure U ∩ I ⊆ U := fun t ht => ⟨ht.2,hEq' ht⟩
+  have hsU : s ∈ U := ⟨hs,he⟩
+  have hsub := hconn.subset_of_closure_inter_subset hU ⟨s,hs,hsU⟩ hcl
+  exact fun t ht => (hsub ht).2
+
+theorem unique_on_domain {f : ℝ → E → E} {D : Set (ℝ × E)}
+    {I : Set ℝ} (hI : IsOpen I) (hconn : IsPreconnected I)
+    (hD : ∀ p ∈ D, RectangleData f D p.1 p.2)
+    {y z : ℝ → E} {s : ℝ} (hs : s ∈ I)
+    (hy : SolvesOn f I y) (hz : SolvesOn f I z)
+    (hym : ∀ t ∈ I, (t,y t) ∈ D) (he : y s = z s) :
+    EqOn y z I := by
+  apply coincidence_global hI hconn (solvesOn_continuousOn hy) (solvesOn_continuousOn hz) hs he
+  intro t ht htEq
+  obtain ⟨δ,R,L,K,hδ,hR,hsub,hK,hc,hL⟩ := hD (t,y t) (hym t ht)
+  have hR' : 0 < (R:ℝ) := by exact_mod_cast hR
+  have hBall := closedBall_mem_nhds (y t) hR'
+  have hyc := (hy t ht).continuousAt
+  have hzc := (hz t ht).continuousAt
+  have hY : ∀ᶠ u in 𝓝 t, y u ∈ closedBall (y t) R :=
+    hyc.tendsto hBall
+  have hZ : ∀ᶠ u in 𝓝 t, z u ∈ closedBall (y t) R := by
+    have hzBall : closedBall (y t) (R:ℝ) ∈ 𝓝 (z t) := by rw [← htEq]; exact hBall
+    exact hzc.tendsto hzBall
+  have htime : Icc (t-δ) (t+δ) ∈ 𝓝 t :=
+    Icc_mem_nhds (by linarith) (by linarith)
+  have hLip : ∀ᶠ u in 𝓝 t, LipschitzOnWith K (f u) (closedBall (y t) R) :=
+    Filter.Eventually.mono htime (fun u hu => hK u hu)
+  have hY' : ∀ᶠ u in 𝓝 t, HasDerivAt y (f u (y u)) u ∧ y u ∈ closedBall (y t) R := by
+    filter_upwards [hI.mem_nhds ht,hY] with u hu hmem
+    exact ⟨hy u hu,hmem⟩
+  have hZ' : ∀ᶠ u in 𝓝 t, HasDerivAt z (f u (z u)) u ∧ z u ∈ closedBall (y t) R := by
+    filter_upwards [hI.mem_nhds ht,hZ] with u hu hmem
+    exact ⟨hz u hu,hmem⟩
+  exact unique_local (D := fun _ => closedBall (y t) R) hLip hY' hZ' htEq
+
 end LocalTheory
 
 end Tokuron.ODE1
@@ -783,3 +859,7 @@ end Tokuron.ODE1
 
 #print axioms Tokuron.ODE1.RectangleData
 #print axioms Tokuron.ODE1.rectangle_local_exists
+
+#print axioms Tokuron.ODE1.rectangleData_of_continuousOn
+#print axioms Tokuron.ODE1.coincidence_global
+#print axioms Tokuron.ODE1.unique_on_domain
