@@ -6365,8 +6365,11 @@ theorem p15_12_actual_local_distance_bound {S : Set V3} (C : SurfaceChart S)
         mul_le_mul_of_nonneg_left
           (mul_le_mul_of_nonneg_left (pi_norm_le_enorm (q-p)) (sub_nonneg.mpr hst)) (by positivity)
       _ ≤ ((L:ℝ)+1)*enorm (q-p)*(t-s) := by
-        nlinarith [Real.sqrt_nonneg (sqnorm (q-p)),sub_nonneg.mpr hst,
-          mul_nonneg (Real.sqrt_nonneg (sqnorm (q-p))) (sub_nonneg.mpr hst)]
+        calc
+          (L:ℝ) * ((t-s)*enorm (q-p)) ≤ ((L:ℝ)+1) * ((t-s)*enorm (q-p)) :=
+            mul_le_mul_of_nonneg_right (by linarith)
+              (mul_nonneg (sub_nonneg.mpr hst) (Real.sqrt_nonneg _))
+          _ = _ := by ring
   simpa using curveLength_le_of_chord_bound c.γ 0 1 (((L:ℝ)+1)*enorm (q-p)) hbound
 
 
