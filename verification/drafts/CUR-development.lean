@@ -7034,9 +7034,9 @@ theorem p15_3_actual_geodesic_geometric_unique {S : Set V3}
   have hγs := hsm γ I hγ
   have hηs := hsm η J hη
   have hγmem : ∀ᶠ t in 𝓝 (0:ℝ), t ∈ I ∧ γ t ∈ O :=
-    (hI.mem_nhds h0I).and ((hγs 0 h0I).continuousAt (hO.mem_nhds hγO))
+    Filter.Eventually.and (hI.mem_nhds h0I) ((hγs 0 h0I).continuousAt (hO.mem_nhds hγO))
   have hηmem : ∀ᶠ t in 𝓝 (0:ℝ), t ∈ J ∧ η t ∈ O :=
-    (hJ.mem_nhds h0J).and ((hηs 0 h0J).continuousAt (hO.mem_nhds hηO))
+    Filter.Eventually.and (hJ.mem_nhds h0J) ((hηs 0 h0J).continuousAt (hO.mem_nhds hηO))
   obtain ⟨δ,hδ,hball⟩ := Metric.mem_nhds_iff.mp (hγmem.and hηmem)
   let K := Ioo (-δ) δ
   have h0 : (0:ℝ) ∈ K := ⟨by linarith,hδ⟩
