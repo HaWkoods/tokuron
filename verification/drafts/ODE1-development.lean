@@ -904,8 +904,8 @@ theorem IVPBranch.agree {f : ℝ → E → E} {D : Set (ℝ × E)}
   apply unique_on_domain (u.time_open.inter v.time_open)
     (u.time_convex.inter v.time_convex).isPreconnected hD
     (s := s) ⟨u.initial.1,v.initial.1⟩
-  · exact u.initial.2.2.solvesOn_mono inter_subset_left
-  · exact v.initial.2.2.solvesOn_mono inter_subset_right
+  · exact solvesOn_mono u.initial.2.2 inter_subset_left
+  · exact solvesOn_mono v.initial.2.2 inter_subset_right
   · exact fun t ht => u.graph_mem t ht.1
   · exact u.initial.2.1.trans v.initial.2.1.symm
 
@@ -938,7 +938,7 @@ theorem maximal_solution_exists {f : ℝ → E → E} {D : Set (ℝ × E)}
   let J := maximalTime f D s x
   have hJopen : IsOpen J := maximalTime_open f D s x
   have hJconn : IsPreconnected J := maximalTime_preconnected f D s x
-  have hJconv : Convex ℝ J := hJconn.ordConnected.convex
+  have hJconv : Convex ℝ J := convex_iff_ordConnected.mpr hJconn.ordConnected
   have hsJ : s ∈ J := mem_iUnion.mpr ⟨u₀,u₀.initial.1⟩
   have hchoose (t : ℝ) (ht : t ∈ J) : ∃ u : IVPBranch f D s x, t ∈ u.time :=
     mem_iUnion.mp ht
@@ -963,6 +963,104 @@ theorem maximal_solution_exists {f : ℝ → E → E} {D : Set (ℝ × E)}
   exact ⟨v,rfl,fun u => ⟨fun t ht => mem_iUnion.mpr ⟨u,ht⟩,hw u⟩⟩
 
 end MaximalSolution
+
+
+section SolutionSpace
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+
+/-- Canonical representatives of solutions on I, zero off I.
+The off-interval condition is just a representation convention; no
+regularity or differential equation is required there. -/
+def solutionSpace (A : ℝ → E →L[ℝ] E) (I : Set ℝ) : Submodule ℝ (ℝ → E) where
+  carrier := {y | LinearSolutionOn A I y ∧ ∀ t ∉ I, y t = 0}
+  zero_mem' := by
+    refine ⟨?_,fun t ht => rfl⟩
+    intro t ht
+    simpa using hasDerivWithinAt_const t I (0:E)
+  add_mem' := by
+    intro y z hy hz
+    exact ⟨homogeneous_add hy.1 hz.1,fun t ht => by simp [hy.2 t ht,hz.2 t ht]⟩
+  smul_mem' := by
+    intro c y hy
+    exact ⟨homogeneous_smul hy.1 c,fun t ht => by simp [hy.2 t ht]⟩
+
+def evaluateSolution (A : ℝ → E →L[ℝ] E) (I : Set ℝ) (t : ℝ) :
+    solutionSpace A I →ₗ[ℝ] E where
+  toFun y := y.1 t
+  map_add' _ _ := rfl
+  map_smul' _ _ := rfl
+
+theorem evaluateSolution_bijective (A : ℝ → E →L[ℝ] E) (I : Set ℝ)
+    (hI : Convex ℝ I) (hA : ContinuousOn A I) {s : ℝ} (hs : s ∈ I) :
+    Bijective (evaluateSolution A I s) := by
+  classical
+  have hJ : ∀ a ∈ I, ∀ b ∈ I, Icc a b ⊆ I :=
+    fun a ha b hb => hI.ordConnected.out ha hb
+  constructor
+  · intro y z he
+    have hy : LinearSolutionOn A I y.1 := y.2.1
+    have hz : LinearSolutionOn A I z.1 := z.2.1
+    have he' : y.1 s = z.1 s := he
+    obtain ⟨w,hw₀,hw,huniq⟩ := interval_linear_exists_unique A I hJ s hs (y.1 s) hA
+    have hyw := huniq y.1 rfl hy
+    have hzw := huniq z.1 he'.symm hz
+    apply Subtype.ext
+    funext t
+    by_cases ht : t ∈ I
+    · exact (hyw ht).trans (hzw ht).symm
+    · exact (y.2.2 t ht).trans (z.2.2 t ht).symm
+  · intro x
+    obtain ⟨y,hy₀,hy,_⟩ := interval_linear_exists_unique A I hJ s hs x hA
+    let z : ℝ → E := I.indicator y
+    have he : EqOn z y I := fun t ht => indicator_of_mem ht _
+    have hz : LinearSolutionOn A I z := by
+      intro t ht
+      rw [he ht]
+      exact (hy t ht).congr_of_mem (fun u hu => he hu) ht
+    refine ⟨⟨z,hz,fun t ht => indicator_of_notMem ht _⟩,?_⟩
+    change z s = x
+    exact (he hs).trans hy₀
+
+/-- Initial-value evaluation is a linear isomorphism, not merely a
+bijection of individual solutions. -/
+noncomputable def evaluationEquiv (A : ℝ → E →L[ℝ] E) (I : Set ℝ)
+    (hI : Convex ℝ I) (hA : ContinuousOn A I) (s : I) :
+    solutionSpace A I ≃ₗ[ℝ] E :=
+  LinearEquiv.ofBijective (evaluateSolution A I s) (evaluateSolution_bijective A I hI hA s.2)
+
+theorem solutionSpace_finrank (A : ℝ → E →L[ℝ] E) (I : Set ℝ)
+    (hI : Convex ℝ I) (hA : ContinuousOn A I) (s : I) :
+    Module.finrank ℝ (solutionSpace A I) = Module.finrank ℝ E :=
+  (evaluationEquiv A I hI hA s).finrank_eq
+
+/-- Fundamental evolution from time s to time t, intrinsically.
+In a fixed basis its matrix is the usual transition matrix. -/
+noncomputable def evolution (A : ℝ → E →L[ℝ] E) (I : Set ℝ)
+    (hI : Convex ℝ I) (hA : ContinuousOn A I) (s t : I) : E ≃ₗ[ℝ] E :=
+  (evaluationEquiv A I hI hA s).symm.trans (evaluationEquiv A I hI hA t)
+
+theorem evolution_self (A : ℝ → E →L[ℝ] E) (I : Set ℝ)
+    (hI : Convex ℝ I) (hA : ContinuousOn A I) (s : I) (x : E) :
+    evolution A I hI hA s s x = x := by
+  simp [evolution]
+
+theorem evolution_comp (A : ℝ → E →L[ℝ] E) (I : Set ℝ)
+    (hI : Convex ℝ I) (hA : ContinuousOn A I) (s t u : I) (x : E) :
+    evolution A I hI hA t u (evolution A I hI hA s t x) =
+      evolution A I hI hA s u x := by
+  simp [evolution]
+
+theorem evolution_inverse (A : ℝ → E →L[ℝ] E) (I : Set ℝ)
+    (hI : Convex ℝ I) (hA : ContinuousOn A I) (s t : I) (x : E) :
+    evolution A I hI hA t s (evolution A I hI hA s t x) = x := by
+  rw [evolution_comp, evolution_self]
+
+theorem evolution_curve_derivative (A : ℝ → E →L[ℝ] E) (I : Set ℝ)
+    (hI : Convex ℝ I) (hA : ContinuousOn A I) (s : I) (x : E) :
+    LinearSolutionOn A I ((evaluationEquiv A I hI hA s).symm x).1 :=
+  ((evaluationEquiv A I hI hA s).symm x).2.1
+
+end SolutionSpace
 
 end Tokuron.ODE1
 
@@ -1026,3 +1124,14 @@ end Tokuron.ODE1
 #print axioms Tokuron.ODE1.maximalTime_open
 #print axioms Tokuron.ODE1.maximalTime_preconnected
 #print axioms Tokuron.ODE1.maximal_solution_exists
+
+#print axioms Tokuron.ODE1.solutionSpace
+#print axioms Tokuron.ODE1.evaluateSolution
+#print axioms Tokuron.ODE1.evaluateSolution_bijective
+#print axioms Tokuron.ODE1.evaluationEquiv
+#print axioms Tokuron.ODE1.solutionSpace_finrank
+#print axioms Tokuron.ODE1.evolution
+#print axioms Tokuron.ODE1.evolution_self
+#print axioms Tokuron.ODE1.evolution_comp
+#print axioms Tokuron.ODE1.evolution_inverse
+#print axioms Tokuron.ODE1.evolution_curve_derivative
