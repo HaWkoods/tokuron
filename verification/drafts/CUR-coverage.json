@@ -70,7 +70,7 @@
   "partial_candidate_count": 105,
   "unformalized_count": 0,
   "complete_verified_count": 0,
-  "execution": "Run 67 confirmed success (487 audit outputs, no sorryAx, exit 0) on fixed commit ad2440abdc1bb8319c85ca886a6890e3f34f9138. New geometric uniqueness and variation candidates in current revision await diagnostics. Manuscript-wide semantic completion and remaining analytic proof obligations still outstanding; no submission or user VS Code request.",
+  "execution": "Run 67 is confirmed wholly successful with 487 clean audit outputs. Runs 68/70 show new proof elaboration errors and one timeout; corrections saved in current revision and local compact-interval analytic first-variation lemmas added. Runs 73–75 pending; full stationary-length theorem, other semantic coverage gaps, and manuscript-wide audit still outstanding. No VS Code request or final submission until fully validated.",
   "audit_declarations": [
     "V",
     "V2",
@@ -564,7 +564,9 @@
     "chartVariation_admissible",
     "chartTestField_tangent",
     "chartVariation_velocity_derivative",
-    "chartStationarity_detects_tangent"
+    "chartStationarity_detects_tangent",
+    "interval_dot_integrationByParts_local",
+    "length_firstVariation_velocity_local"
   ],
   "targets": [
     {
@@ -2425,7 +2427,9 @@
         "chartVariation_admissible",
         "chartTestField_tangent",
         "chartVariation_velocity_derivative",
-        "chartStationarity_detects_tangent"
+        "chartStationarity_detects_tangent",
+        "interval_dot_integrationByParts_local",
+        "length_firstVariation_velocity_local"
       ],
       "statement_tex": "単位速度曲線の固定端点を保つ任意の滑らかな曲面内変分について長さの第一変分が零であることと，測地線であることは同値である．",
       "source": {
@@ -2602,7 +2606,8 @@
     "Continuation: run 48 clean; run 51 had one remaining local comparison error, repaired explicitly. Added reversal and equivalence of manuscript polygonal length with Mathlib ordered-set variation, yielding candidate additivity. Path concatenation, global finiteness, variational theorem, endpoint generality and full manuscript correspondence still require completion. User expressly requests withholding VS Code execution until submission-worthy.",
     "Continuation: run 59 verified local comparison and symmetry of intrinsic distance; one remaining edist orientation error repaired. Added actual concatenation of admissible piecewise smooth paths with affine reparameterized partitions, length additivity and triangle inequality, and global finite distance via connectedness and chart-local finiteness. These later candidates are pending diagnostic and semantic review. Endpoint theory, variation theorems, full 105-item audit remain.",
     "Continuation: run 62 certified the polygon length/variation bridge and interval additivity, affine invariance and joined partitions at declaration level. Corrected remaining errors in joining and triangle inequality; added candidate real distance axioms/local bound and geometric tangent-vector initial data existence. Latest proof candidates await execution. General local uniqueness across charts, endpoint generality, full first variation theorem, and all 105 semantic correspondences remain to be audited.",
-    "Run 65 verified actual joined paths/length and geometric tangent initial-data existence. Remaining distance errors corrected. New candidate arbitrary-geodesic common-chart uniqueness and compact coordinate variation realization, mixed derivative and detection of tangent acceleration do not yet prove full stationary-length theorem: local derivative-under-integral and patching/general interval issues remain. All latest candidates unverified. User explicitly requests no interim submission/VS Code instructions and no progress messages until ready."
+    "Run 65 verified actual joined paths/length and geometric tangent initial-data existence. Remaining distance errors corrected. New candidate arbitrary-geodesic common-chart uniqueness and compact coordinate variation realization, mixed derivative and detection of tangent acceleration do not yet prove full stationary-length theorem: local derivative-under-integral and patching/general interval issues remain. All latest candidates unverified. User explicitly requests no interim submission/VS Code instructions and no progress messages until ready.",
+    "Continuation: addressed geometric uniqueness and coordinate variation diagnostic errors, localized integration by parts and first variation to compact intervals/rectangles, without requiring globally smooth velocity fields. Still must connect the analytic local lemma to all actual surface variations and the original polygonal length, patch local variations along curves, and complete remaining manuscript-wide semantic gaps. Latest 495 audit requests not fully verified."
   ],
   "diagnostic_runs": [
     {
@@ -3240,10 +3245,40 @@
       "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
       "lean": "4.36.0",
       "remarks": "Confirmed successful immutable revision including actual joined paths, triangle inequality, global finiteness, real distance axioms, local bound and arbitrary tangent initial-data existence. Manuscript full coverage remains uncertified."
+    },
+    {
+      "source_commit": "7ab5cd8a174f351143a40bbb042ffa3fea5a047d",
+      "run_id": 47982887409,
+      "workflow_run_number": 68,
+      "job_id": 147196200869,
+      "outcome": "compile_failed",
+      "error_count": 2,
+      "failed_audit_declarations": [
+        "p15_3_actual_geodesic_geometric_unique"
+      ],
+      "remarks": "Neighborhood conjunction elaboration; repaired in b789d808.",
+      "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "lean": "4.36.0"
+    },
+    {
+      "source_commit": "b29612f2db53bbcd2bf61d77655f3f713c44060c",
+      "run_id": 47983059346,
+      "workflow_run_number": 70,
+      "job_id": 147196776861,
+      "outcome": "compile_failed",
+      "error_count": 5,
+      "failed_audit_declarations": [
+        "p15_3_actual_geodesic_geometric_unique",
+        "chartVariation_admissible",
+        "chartVariation_velocity_derivative"
+      ],
+      "remarks": "Also deterministic timeout of chartStationarity_detects_tangent, which did not produce a successful audit output. Repaired typed zero, derivative normalization, continuity API and increased local heartbeat budget in 5c4266e3. New local first-variation analytic lemmas added in 26ce67d4.",
+      "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "lean": "4.36.0"
     }
   ],
-  "current_code_blob": "b57c392f47998787fa30b94a09f7f13248a5fa8a",
-  "current_code_commit": "b29612f2db53bbcd2bf61d77655f3f713c44060c",
+  "current_code_blob": "ff11b8b1e9470beebb74b1b99c24e734932dead7",
+  "current_code_commit": "5c4266e3b27551557dc851cebf418816d1da38b5",
   "pending_diagnostic_runs": [
     {
       "source_commit": "6cca41f97f0ed3d0c55c23607a16657877e09121",
@@ -3306,16 +3341,20 @@
       "run_id": 47978372376
     },
     {
-      "source_commit": "7ab5cd8a174f351143a40bbb042ffa3fea5a047d",
-      "run_id": 47982887409
-    },
-    {
       "source_commit": "a385b72627a90004caf5241f8034a7aacf1af3b6",
       "run_id": 47983035448
     },
     {
-      "source_commit": "b29612f2db53bbcd2bf61d77655f3f713c44060c",
-      "run_id": 47983059346
+      "source_commit": "b789d8084090a36e4f41415b31e53c5372801852",
+      "run_id": 47983368457
+    },
+    {
+      "source_commit": "26ce67d4ad9137b4378049c3c3da26eed2cff805",
+      "run_id": 47983580827
+    },
+    {
+      "source_commit": "5c4266e3b27551557dc851cebf418816d1da38b5",
+      "run_id": 47983650762
     }
   ]
 }
