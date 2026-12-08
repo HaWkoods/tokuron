@@ -100,4 +100,81 @@ theorem rn_unique (μ : Measure α) [SigmaFinite μ] {f g : α → ℝ≥0∞}
 #print axioms radon_nikodym
 #print axioms rn_unique
 
+-- Second development batch: bridge the mathematical statements omitted in batch 001.
+theorem measure_continuous_below (μ : Measure α) {s : ℕ → Set α}
+    (h : Monotone s) : μ (⋃ n, s n) = ⨆ n, μ (s n) :=
+  h.measure_iUnion
+
+theorem stieltjes_interval (F : StieltjesFunction ℝ) (a b : ℝ) :
+    F.measure (Ioc a b) = ENNReal.ofReal (F b - F a) :=
+  F.measure_Ioc a b
+
+theorem dominated_real (μ : Measure α) {F : ℕ → α → ℝ} {f : α → ℝ}
+    (g : α → ℝ) (hm : ∀ n, Measurable (F n)) (hg : Integrable g μ)
+    (hb : ∀ n, ∀ᵐ x ∂μ, ‖F n x‖ ≤ g x)
+    (hc : ∀ᵐ x ∂μ, Tendsto (fun n => F n x) atTop (𝓝 (f x))) :
+    Tendsto (fun n => ∫ x, F n x ∂μ) atTop (𝓝 (∫ x, f x ∂μ)) :=
+  tendsto_integral_of_dominated_convergence g (fun n => (hm n).aestronglyMeasurable)
+    hg hb hc
+
+theorem egorov (μ : Measure α) [IsFiniteMeasure μ] {F : ℕ → α → ℝ} {f : α → ℝ}
+    (hm : ∀ n, Measurable (F n))
+    (hc : ∀ᵐ x ∂μ, Tendsto (fun n => F n x) atTop (𝓝 (f x)))
+    {ε : ℝ≥0∞} (hε : 0 < ε) :
+    ∃ t, MeasurableSet t ∧ μ t ≤ ε ∧ TendstoUniformlyOn F f atTop tᶜ :=
+  tendstoUniformlyOn_of_ae_tendsto' (fun n => (hm n).aestronglyMeasurable) hc hε
+
+theorem ae_to_measure (μ : Measure α) [IsFiniteMeasure μ] {F : ℕ → α → ℝ} {f : α → ℝ}
+    (hm : ∀ n, Measurable (F n))
+    (hc : ∀ᵐ x ∂μ, Tendsto (fun n => F n x) atTop (𝓝 (f x))) :
+    TendstoInMeasure μ F atTop f :=
+  tendstoInMeasure_of_tendsto_ae (fun n => (hm n).aestronglyMeasurable) hc
+
+theorem measure_to_ae_subsequence (μ : Measure α) {F : ℕ → α → ℝ} {f : α → ℝ}
+    (h : TendstoInMeasure μ F atTop f) :
+    ∃ ns : ℕ → ℕ, StrictMono ns ∧ ∀ᵐ x ∂μ,
+      Tendsto (fun i => F (ns i) x) atTop (𝓝 (f x)) :=
+  h.exists_seq_tendsto_ae
+
+theorem L1_complete (μ : Measure α) : CompleteSpace (Lp ℝ (1 : ℝ≥0∞) μ) := by
+  letI : Fact (1 ≤ (1 : ℝ≥0∞)) := ⟨le_rfl⟩
+  infer_instance
+
+theorem pushforward_apply (μ : Measure α) {T : α → β} (hT : Measurable T)
+    {s : Set β} (hs : MeasurableSet s) :
+    μ.map T s = μ (T ⁻¹' s) :=
+  Measure.map_apply hT hs
+
+theorem pushforward_integral (μ : Measure α) {T : α → β} {f : β → ℝ≥0∞}
+    (hT : Measurable T) (hf : Measurable f) :
+    (∫⁻ y, f y ∂μ.map T) = ∫⁻ x, f (T x) ∂μ :=
+  lintegral_map hf hT
+
+theorem lebesgue_decomposition (μ ν : Measure α) [SigmaFinite μ] [SigmaFinite ν] :
+    Measurable (ν.rnDeriv μ) ∧ ν.singularPart μ ⟂ₘ μ ∧
+      ν = ν.singularPart μ + μ.withDensity (ν.rnDeriv μ) :=
+  Measure.haveLebesgueDecomposition_spec ν μ
+
+theorem radon_nikodym_set_integral (μ ν : Measure α) [SigmaFinite μ] [SigmaFinite ν]
+    (h : ν ≪ μ) {s : Set α} (hs : MeasurableSet s) :
+    (∫⁻ x in s, ν.rnDeriv μ x ∂μ) = ν s :=
+  Measure.setLIntegral_rnDeriv' h hs
+
+theorem rn_finite_ae (μ ν : Measure α) [SigmaFinite ν] :
+    ∀ᵐ x ∂μ, ν.rnDeriv μ x < ∞ :=
+  Measure.rnDeriv_lt_top ν μ
+
+#print axioms measure_continuous_below
+#print axioms stieltjes_interval
+#print axioms dominated_real
+#print axioms egorov
+#print axioms ae_to_measure
+#print axioms measure_to_ae_subsequence
+#print axioms L1_complete
+#print axioms pushforward_apply
+#print axioms pushforward_integral
+#print axioms lebesgue_decomposition
+#print axioms radon_nikodym_set_integral
+#print axioms rn_finite_ae
+
 end Tokuron.ANA2

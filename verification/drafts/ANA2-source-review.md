@@ -26,3 +26,16 @@ Lean leanprover/lean4:v4.36.0、Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
 
 ## 先行形式化
 ANA2-development.lean は既存宣言の適用を中心とする先行開発版で、全15回の全対象形式化ではない。外測度・区間測度・収束定理・積分・積測度・Hahn分解・RNに関する診断を設定する。実行結果・公理監査は実ログを取得して記録する。独立数学査読および各項目の意味照合は未完了。
+
+## 第2案の追加照合（2026-12-09）
+実ファイルを再取得済みのローカルPDFから本文抽出して確認。Bogachev, Measure Theory I §1.8 Theorem 1.8.1 pp.32–33 は有限測度・左連続Fと(-∞,t)の規約。Durrett §1.1 Theorem 1.1.4 pp.3–6 は右連続Fと(a,b]、有限部分被覆による証明。第4回は後者とMathlibを採用し、前者とは連続方向を混同しない。Bogachev §2.2 Theorems 2.2.1, 2.2.5 pp.110–113 はEgorov・例外集合の総和評価。Mathlibでは測度収束から部分列への方向に有限性不要であるため本文も一般測度で証明する。Bogachev–Smolyanov §3.5 Theorem 3.5.2, Proposition 3.5.4 pp.103–104 はL¹完備性と単関数近似。本文は先行ANA1の絶対収束による完備性判定を再利用する。Analysis1.pdfの第1頁の定義・問・定理の配置を確認（書式のみ）。
+追加Mathlib実ソース：
+- Measure/Continuity.lean 877950b06aaa3dc9c696bf956bc80d8420096f4a L39–85: 単調増大族の測度。
+- Measure/Stieltjes.lean 78af495451ab25b9ed5332681724a93aac34a0e2 L449以降,528–534: Carathéodoryを経るStieltjes測度、半開区間の公式。
+- OuterMeasure/OfFunction.lean 38f3644157c7fa2bd63e41e67204354f72f36ae7 L95–135: 可算被覆の下限、単調性と劣加法性による元の集合関数との一致。
+- Function/Egorov.lean e0cf2073da733f36f33c2eb03d9ea3ec31b01624 L201–268: 可測な距離、有限測度部分、例外集合の評価。
+- Function/ConvergenceInMeasure.lean 1c1ca369cc83b918f8c0480f07ffb48bdee02ff4 L57–60,205–228,270以降: 測度収束の定義、概収束からの方向のみ有限性が必要、例外集合による部分列。
+- Function/LpSpace/Complete.lean dedd00b95e3f2ed21777fb43aa8fbb84d39953ab L272–300,370–390: 級数を用いる完備性。本文はp=1に特化する。
+- Integral/DominatedConvergence.lean 8be5fa8d3c369f2a5f6898b3290a54081a02ffc1 L57–65: Bochner優収束を実数値に特化。本文は可積分性の証明を含める。
+- Measure/Map.lean d670299cef5f4ed6beb3851276cfda8e75bb0ff1 L168–170; Integral/Lebesgue/Map.lean cf7a8da34ea7319dcdbd32ff843190410909a766 L30–36: 像測度と非負積分変換公式。
+第2案はLebesgue分解の残余の特異性を先に示しRNを帰結とする（Mathlibの Lebesgue.lean と整合）。独立査読・全項目対応は未完了。追加12宣言は既存定理の特殊化・接続であり、全講義の完全形式化ではない。
