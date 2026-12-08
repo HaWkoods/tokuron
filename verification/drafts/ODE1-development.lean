@@ -557,6 +557,120 @@ theorem interval_linear_exists_unique (A : ℝ → E →L[ℝ] E)
 
 end LinearODEGlobal
 
+
+section AffineSystems
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+  [FiniteDimensional ℝ E]
+
+-- Lecture 12: the affine system is the restriction of a homogeneous
+-- linear system on E × ℝ to the invariant hyperplane of last coordinate 1.
+def affineLift (A : E →L[ℝ] E) (b : E) : (E × ℝ) →L[ℝ] (E × ℝ) :=
+  LinearMap.toContinuousLinearMap
+    { toFun := fun p => (A p.1 + p.2 • b, 0)
+      map_add' := by
+        intro p q
+        ext <;> simp [add_smul, add_assoc, add_left_comm, add_comm]
+      map_smul' := by
+        intro c p
+        ext <;> simp [smul_add, mul_smul] }
+
+theorem affineLift_continuous :
+    Continuous (fun p : (E →L[ℝ] E) × E => affineLift p.1 p.2) := by
+  let L : ((E →L[ℝ] E) × E) →ₗ[ℝ] ((E × ℝ) →L[ℝ] (E × ℝ)) :=
+    { toFun := fun p => affineLift p.1 p.2
+      map_add' := by
+        intro p q
+        ext v <;> simp [affineLift, smul_add, add_assoc, add_left_comm, add_comm]
+      map_smul' := by
+        intro c p
+        ext v <;> simp [affineLift, smul_add, smul_comm] }
+  exact L.continuous_of_finiteDimensional
+
+def AffineSolutionOn (A : ℝ → E →L[ℝ] E) (b : ℝ → E)
+    (I : Set ℝ) (y : ℝ → E) : Prop :=
+  ∀ t ∈ I, HasDerivWithinAt y (A t (y t) + b t) I t
+
+theorem affine_solution_lift {A : ℝ → E →L[ℝ] E} {b : ℝ → E}
+    {I : Set ℝ} {y : ℝ → E} (hy : AffineSolutionOn A b I y) :
+    LinearSolutionOn (fun t => affineLift (A t) (b t)) I
+      (fun t => (y t, (1 : ℝ))) := by
+  intro t ht
+  have h := (hy t ht).prodMk (hasDerivWithinAt_const t I (1 : ℝ))
+  simpa [affineLift] using h
+
+theorem interval_affine_exists_unique (A : ℝ → E →L[ℝ] E) (b : ℝ → E)
+    (I : Set ℝ) (hI : ∀ a ∈ I, ∀ b ∈ I, Icc a b ⊆ I)
+    (s : ℝ) (hs : s ∈ I) (x : E) (hA : ContinuousOn A I)
+    (hb : ContinuousOn b I) :
+    ∃ y : ℝ → E, y s = x ∧ AffineSolutionOn A b I y ∧
+      ∀ z : ℝ → E, z s = x → AffineSolutionOn A b I z → EqOn z y I := by
+  let B : ℝ → (E × ℝ) →L[ℝ] (E × ℝ) := fun t => affineLift (A t) (b t)
+  have hB : ContinuousOn B I :=
+    affineLift_continuous.comp_continuousOn (hA.prodMk hb)
+  obtain ⟨w,hw₀,hw,huniq⟩ := interval_linear_exists_unique B I hI s hs (x, (1:ℝ)) hB
+  have hw₂ : ∀ t ∈ I, HasDerivWithinAt (fun u => (w u).2) (0:ℝ) I t := by
+    intro t ht
+    have H := (ContinuousLinearMap.snd ℝ E ℝ).hasFDerivAt.comp_hasDerivWithinAt t (hw t ht)
+    simpa [B,affineLift,Function.comp_def] using H
+  have hconst : EqOn (fun t => (w t).2) (fun _ => (1:ℝ)) I := by
+    obtain ⟨v,hv₀,hv,hvuniq⟩ := interval_linear_exists_unique
+      (fun _ => (0:ℝ →L[ℝ] ℝ)) I hI s hs 1 continuousOn_const
+    have h1 : (w s).2 = (1:ℝ) := congrArg Prod.snd hw₀
+    have hw' : LinearSolutionOn (fun _ => (0:ℝ →L[ℝ] ℝ)) I (fun t => (w t).2) := by
+      intro t ht
+      simpa using hw₂ t ht
+    have hc' : LinearSolutionOn (fun _ => (0:ℝ →L[ℝ] ℝ)) I (fun _ => (1:ℝ)) := by
+      intro t ht
+      simpa using hasDerivWithinAt_const t I (1:ℝ)
+    have he := hvuniq _ h1 hw'
+    have hc := hvuniq _ rfl hc'
+    intro t ht
+    exact (he ht).trans (hc ht).symm
+  let y := fun t => (w t).1
+  have hy₀ : y s = x := congrArg Prod.fst hw₀
+  have hy : AffineSolutionOn A b I y := by
+    intro t ht
+    have H := (ContinuousLinearMap.fst ℝ E ℝ).hasFDerivAt.comp_hasDerivWithinAt t (hw t ht)
+    simpa [y,B,affineLift,Function.comp_def,hconst ht] using H
+  refine ⟨y,hy₀,hy,fun z hz₀ hz t ht => ?_⟩
+  have hz' := affine_solution_lift hz
+  have h₀ : (z s, (1:ℝ)) = (x, (1:ℝ)) := by rw [hz₀]
+  exact congrArg Prod.fst (huniq _ h₀ hz' ht)
+
+-- Lecture 5/12: linear combinations of solutions and affine solution sets.
+theorem homogeneous_add {A : ℝ → E →L[ℝ] E} {I : Set ℝ} {y z : ℝ → E}
+    (hy : LinearSolutionOn A I y) (hz : LinearSolutionOn A I z) :
+    LinearSolutionOn A I (fun t => y t + z t) := by
+  intro t ht
+  simpa only [map_add] using (hy t ht).add (hz t ht)
+
+theorem homogeneous_smul {A : ℝ → E →L[ℝ] E} {I : Set ℝ} {y : ℝ → E}
+    (hy : LinearSolutionOn A I y) (c : ℝ) :
+    LinearSolutionOn A I (fun t => c • y t) := by
+  intro t ht
+  simpa only [map_smul] using (hy t ht).const_smul c
+
+theorem affine_difference {A : ℝ → E →L[ℝ] E} {b : ℝ → E} {I : Set ℝ} {y z : ℝ → E}
+    (hy : AffineSolutionOn A b I y) (hz : AffineSolutionOn A b I z) :
+    LinearSolutionOn A I (fun t => y t - z t) := by
+  intro t ht
+  have H := (hy t ht).sub (hz t ht)
+  convert H using 1
+  rw [map_sub]
+  abel
+
+theorem affine_add_homogeneous {A : ℝ → E →L[ℝ] E} {b : ℝ → E}
+    {I : Set ℝ} {y z : ℝ → E}
+    (hy : AffineSolutionOn A b I y) (hz : LinearSolutionOn A I z) :
+    AffineSolutionOn A b I (fun t => y t + z t) := by
+  intro t ht
+  have H := (hy t ht).add (hz t ht)
+  convert H using 1
+  rw [map_add]
+  abel
+
+end AffineSystems
+
 end Tokuron.ODE1
 
 #print axioms Tokuron.ODE1.SolvesOn
@@ -588,3 +702,13 @@ end Tokuron.ODE1
 #print axioms Tokuron.ODE1.linear_compact_unique
 #print axioms Tokuron.ODE1.interval_compact_nhds
 #print axioms Tokuron.ODE1.interval_linear_exists_unique
+
+#print axioms Tokuron.ODE1.affineLift
+#print axioms Tokuron.ODE1.affineLift_continuous
+#print axioms Tokuron.ODE1.AffineSolutionOn
+#print axioms Tokuron.ODE1.affine_solution_lift
+#print axioms Tokuron.ODE1.interval_affine_exists_unique
+#print axioms Tokuron.ODE1.homogeneous_add
+#print axioms Tokuron.ODE1.homogeneous_smul
+#print axioms Tokuron.ODE1.affine_difference
+#print axioms Tokuron.ODE1.affine_add_homogeneous
