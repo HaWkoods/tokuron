@@ -6465,6 +6465,141 @@ theorem intrinsicDistance_comm (S : Set V3) (p q : V3) :
     exact he
   exact le_antisymm (h p q) (h q p)
 
+
+/-! Bridge the manuscript's endpoint partitions to Mathlib's variation
+on ordered sets. This permits interval additivity without replacing
+the original definition of length. -/
+
+def partitionNatural {a b : ℝ} (P : Partition a b) (i : ℕ) : ℝ :=
+  P.t ⟨min i P.m,by omega⟩
+
+theorem partitionNatural_monotone {a b : ℝ} (P : Partition a b) :
+    Monotone (partitionNatural P) := by
+  intro i j hij
+  apply P.mono.monotone
+  exact min_le_min_right P.m hij
+
+theorem partitionNatural_image {a b : ℝ} (P : Partition a b) :
+    partitionNatural P '' Iic P.m = range P.t := by
+  ext x
+  constructor
+  · rintro ⟨i,hi,rfl⟩
+    exact ⟨⟨min i P.m,by omega⟩,rfl⟩
+  · rintro ⟨i,rfl⟩
+    refine ⟨i.val,by exact Nat.le_of_lt_succ i.isLt,?_⟩
+    unfold partitionNatural
+    congr 1
+    apply Fin.ext
+    exact min_eq_left (Nat.le_of_lt_succ i.isLt)
+
+theorem lifted_edist_eq {n : ℕ} (x y : V n) :
+    edist (euclideanLift n x) (euclideanLift n y) = ENNReal.ofReal (enorm (x-y)) := by
+  rw [edist_dist,dist_eq_norm,← map_sub,euclideanLift_norm]
+
+theorem polygonLength_eq_variation_range {n : ℕ} (γ : ℝ → V n)
+    {a b : ℝ} (P : Partition a b) :
+    ENNReal.ofReal (polygonLength γ P) =
+      eVariationOn (euclideanLift n ∘ γ) (range P.t) := by
+  rw [← partitionNatural_image P,eVariationOn.image_range_of_monotone _
+    (partitionNatural_monotone P)]
+  unfold polygonLength
+  rw [ENNReal.ofReal_sum_of_nonneg (fun i hi => Real.sqrt_nonneg _),← Fin.sum_univ_eq_sum_range]
+  apply Finset.sum_congr rfl
+  intro i hi
+  have h₁ : partitionNatural P (i.val+1) = P.t i.succ := by
+    unfold partitionNatural
+    congr 1
+    apply Fin.ext
+    exact min_eq_left (by omega)
+  have h₀ : partitionNatural P i.val = P.t i.castSucc := by
+    unfold partitionNatural
+    congr 1
+    apply Fin.ext
+    exact min_eq_left (by omega)
+  simp only [Function.comp_apply,h₁,h₀,lifted_edist_eq]
+  rw [enorm_sub_comm]
+
+-- Any finite set of parameter values in an interval can be augmented
+-- by the endpoints and sorted into a manuscript partition.
+theorem finite_subset_partition_range {a b : ℝ} (hab : a ≤ b)
+    (F : Finset ℝ) (hF : ∀ x ∈ F, x ∈ Icc a b) :
+    ∃ P : Partition a b, (↑F : Set ℝ) ⊆ range P.t := by
+  classical
+  let G := insert a (insert b F)
+  have ha : a ∈ G := by simp [G]
+  have hb : b ∈ G := by simp [G]
+  have hG : ∀ x ∈ G, x ∈ Icc a b := by
+    intro x hx
+    simp only [G,Finset.mem_insert] at hx
+    rcases hx with rfl|rfl|hx
+    · exact ⟨le_rfl,hab⟩
+    · exact ⟨hab,le_rfl⟩
+    · exact hF x hx
+  have hpos : 0 < G.card := Finset.card_pos.mpr ⟨a,ha⟩
+  let m := G.card-1
+  have hm : G.card=m+1 := by dsimp [m]; omega
+  let e := G.orderEmbOfFin hm
+  have he : range e = (↑G : Set ℝ) := Finset.range_orderEmbOfFin G hm
+  have hfirst : e 0 = a := by
+    have hmin := (hG (e 0) (G.orderEmbOfFin_mem hm 0)).1
+    obtain ⟨i,hi⟩ : a ∈ range e := by rw [he]; exact ha
+    exact le_antisymm (by rw [← hi]; exact e.monotone (Fin.zero_le i)) hmin
+  have hlast : e (Fin.last m) = b := by
+    have hmax := (hG (e (Fin.last m)) (G.orderEmbOfFin_mem hm _)).2
+    obtain ⟨i,hi⟩ : b ∈ range e := by rw [he]; exact hb
+    exact le_antisymm hmax (by rw [← hi]; exact e.monotone (Fin.le_last i))
+  let P : Partition a b := ⟨m,e,e.strictMono,hfirst,hlast⟩
+  refine ⟨P,?_⟩
+  intro x hx
+  change x ∈ range e
+  rw [he]
+  exact Finset.mem_insert_of_mem (Finset.mem_insert_of_mem hx)
+
+theorem curveLength_eq_variation {n : ℕ} (γ : ℝ → V n) (a b : ℝ) (hab : a ≤ b) :
+    curveLength γ a b = eVariationOn (euclideanLift n ∘ γ) (Icc a b) := by
+  apply le_antisymm
+  · unfold curveLength
+    apply sSup_le
+    rintro x ⟨P,rfl⟩
+    rw [polygonLength_eq_variation_range]
+    apply eVariationOn.mono
+    rintro x ⟨i,rfl⟩
+    exact partition_point_mem P i
+  · unfold eVariationOn
+    apply iSup_le
+    rintro ⟨m,⟨u,hu,hus⟩⟩
+    let F := (Finset.range (m+1)).image u
+    have hF : ∀ x ∈ F, x ∈ Icc a b := by
+      intro x hx
+      obtain ⟨i,hi,rfl⟩ := Finset.mem_image.mp hx
+      exact hus i
+    obtain ⟨P,hP⟩ := finite_subset_partition_range hab F hF
+    have hs : u '' Iic m ⊆ range P.t := by
+      rintro x ⟨i,hi,rfl⟩
+      apply hP
+      exact Finset.mem_image.mpr ⟨i,Finset.mem_range.mpr (by omega),rfl⟩
+    have h := eVariationOn.mono (euclideanLift n ∘ γ) hs
+    rw [eVariationOn.image_range_of_monotone _ hu,← polygonLength_eq_variation_range] at h
+    exact h.trans (le_sSup (Set.mem_range_self P))
+
+theorem curveLength_add {n : ℕ} (γ : ℝ → V n) (a b c : ℝ)
+    (hab : a ≤ b) (hbc : b ≤ c) :
+    curveLength γ a b + curveLength γ b c = curveLength γ a c := by
+  rw [curveLength_eq_variation γ a b hab,curveLength_eq_variation γ b c hbc,
+    curveLength_eq_variation γ a c (hab.trans hbc)]
+  simpa using eVariationOn.Icc_add_Icc (euclideanLift n ∘ γ)
+    (s := univ) hab hbc (by simp)
+
+theorem curveLength_congr {n : ℕ} (γ η : ℝ → V n) (a b : ℝ)
+    (h : EqOn γ η (Icc a b)) :
+    curveLength γ a b = curveLength η a b := by
+  unfold curveLength
+  congr 1
+  ext x
+  constructor <;> rintro ⟨P,rfl⟩ <;> refine ⟨P,?_⟩ <;>
+    congr 1 <;> unfold polygonLength <;> apply Finset.sum_congr rfl <;>
+    intro i hi <;> rw [h (partition_point_mem P i.succ),h (partition_point_mem P i.castSucc)]
+
 end
 end Tokuron.CUR
 
@@ -6928,4 +7063,13 @@ namespace Tokuron.CUR
 #print axioms curveLength_reverse
 #print axioms reverseSurfacePath
 #print axioms intrinsicDistance_comm
+#print axioms partitionNatural
+#print axioms partitionNatural_monotone
+#print axioms partitionNatural_image
+#print axioms lifted_edist_eq
+#print axioms polygonLength_eq_variation_range
+#print axioms finite_subset_partition_range
+#print axioms curveLength_eq_variation
+#print axioms curveLength_add
+#print axioms curveLength_congr
 end Tokuron.CUR
