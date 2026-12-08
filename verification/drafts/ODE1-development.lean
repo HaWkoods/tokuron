@@ -55,7 +55,7 @@ theorem integral_solution_converse {f : ℝ → E → E} {a b s : ℝ}
   refine ⟨by simpa using heq s hs, fun t ht => ?_⟩
   have h := ODE.hasDerivWithinAt_picard_Icc hs hf hy (fun _ _ => trivial) x
     (Ioo_subset_Icc_self ht)
-  apply (h.congr_of_mem (fun u hu => (heq u hu).symm) (Ioo_subset_Icc_self ht)).hasDerivAt
+  apply (h.congr_of_mem (fun u hu => heq u hu) (Ioo_subset_Icc_self ht)).hasDerivAt
   exact Icc_mem_nhds ht.1 ht.2
 
 -- Lecture 8: the integral bound (for continuous functions it is also the Riemann bound).
@@ -75,9 +75,10 @@ theorem separation_identity {y G F g f : ℝ → ℝ} {t : ℝ}
     (hF : HasDerivAt F (f t) t) :
     HasDerivAt (fun u => G (y u) - F u) 0 t := by
   have h := (hG.comp t hy).sub hF
-  convert h using 1
-  field_simp
-  <;> ring
+  have hv : (1 / g (y t)) * (f t * g (y t)) - f t = 0 := by
+    field_simp
+    <;> ring
+  simpa only [Function.comp_def, Pi.sub_apply, hv] using h
 
 theorem separation_converse {y G F g f : ℝ → ℝ} {t v : ℝ}
     (hy : HasDerivAt y v t) (hg : g (y t) ≠ 0)
@@ -152,7 +153,7 @@ theorem picard_rectangle {f : ℝ → E → E} {a b : ℝ} {t₀ : Icc a b}
   · rw [heq _ t₀.2, ODE.picard_apply₀]
   · exact (ODE.hasDerivWithinAt_picard_Icc t₀.2 hf.continuousOn_uncurry
       α.continuous_compProj.continuousOn hmem x ht).congr_of_mem
-      (fun t' ht' => (heq t' ht').symm) ht
+      (fun t' ht' => heq t' ht') ht
 
 theorem picard_local_autonomous {f : E → E} {x₀ : E}
     (hf : ContDiffAt ℝ 1 f x₀) (t₀ : ℝ) :
@@ -198,7 +199,7 @@ theorem gronwall_integral (u a : ℝ → ℝ) (hu : Continuous u) (ha : Continuo
   let F : ℝ → ℝ := fun x => Real.exp (-A x) * w x
   have hF (x : ℝ) : HasDerivAt F
       (Real.exp (-A x) * (a x * (u x - w x))) x := by
-    convert (hA x).neg.exp.mul (hw x) using 1 <;> ring
+    convert (hA x).neg.exp.mul (hw x) using 1 <;> simp only [Pi.neg_apply] <;> ring
   have hFc : Continuous F := continuous_iff_continuousAt.mpr fun x => (hF x).continuousAt
   have hant : AntitoneOn F (Icc s t) :=
     antitoneOn_of_hasDerivWithinAt_nonpos (convex_Icc s t) hFc.continuousOn
