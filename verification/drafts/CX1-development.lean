@@ -85,4 +85,33 @@ theorem exp_log_nonzero {z : ℂ} (hz : z ≠ 0) : Complex.exp (Complex.log z) =
 #print axioms locally_uniform_limit
 #print axioms locally_uniform_derivative
 #print axioms exp_log_nonzero
+-- Revision 002: the boundary-continuous formulation and the local kernel.
+theorem cauchy_formula_closed_continuous {f : ℂ → ℂ} {c w : ℂ} {R : ℝ}
+    (h : DiffContOnCl ℂ f (ball c R)) (hw : w ∈ ball c R) :
+    circleIntegral (fun z => (z - w)⁻¹ • f z) c R =
+      (2 * Real.pi * I : ℂ) • f w :=
+  h.circleIntegral_sub_inv_smul hw
+
+theorem cauchy_derivative_closed_continuous {f : ℂ → ℂ} {c w : ℂ} {R : ℝ}
+    (h : DiffContOnCl ℂ f (ball c R)) (n : ℕ) (hw : w ∈ ball c R) :
+    circleIntegral (fun z => (1 / (z - w) ^ (n + 1)) • f z) c R =
+      (2 * Real.pi * I / n.factorial : ℂ) • iteratedDeriv n f w :=
+  h.circleIntegral_one_div_sub_pow_smul n hw
+
+theorem cauchy_kernel_derivative {f : ℂ → ℂ} {c w : ℂ} {R : ℝ}
+    (hf : CircleIntegrable f c R) (hw : w ∉ sphere c |R|) :
+    HasDerivAt (fun w => circleIntegral (fun z => (z - w)⁻¹ • f z) c R)
+      (circleIntegral (fun z => (z - w) ^ (-2 : ℤ) • f z) c R) w :=
+  Complex.hasDerivAt_circleIntegral_sub_inv_smul hf hw
+
+theorem continuous_extension {f : ℂ → ℂ} {U : Set ℂ} {a : ℂ}
+    (ha : U ∈ 𝓝 a) (hd : DifferentiableOn ℂ f (U \ {a}))
+    (hc : ContinuousAt f a) : DifferentiableOn ℂ f U :=
+  (Complex.differentiableOn_compl_singleton_and_continuousAt_iff ha).mp ⟨hd, hc⟩
+
+#print axioms cauchy_formula_closed_continuous
+#print axioms cauchy_derivative_closed_continuous
+#print axioms cauchy_kernel_derivative
+#print axioms continuous_extension
+
 end Tokuron.CX1
