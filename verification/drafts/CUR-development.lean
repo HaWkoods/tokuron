@@ -5656,6 +5656,8 @@ theorem chartHessian_bilinear_decompose {S : Set V3} {C : SurfaceChart S}
       _ = _ := by
         simp only [map_add,map_smul,ContinuousLinearMap.add_apply,
           ContinuousLinearMap.smul_apply,smul_add,smul_smul,chartHessian,B]
+        simp only [mul_comm (v 0) (a 0),mul_comm (v 0) (a 1),
+          mul_comm (v 1) (a 0),mul_comm (v 1) (a 1)]
         abel
   change B a v = _
   rw [hB,p13_1_actual_gauss_formula N q hq 0 0,
@@ -5759,8 +5761,10 @@ theorem p15_2_actual_geodesic_equation_at {S : Set V3} {C : SurfaceChart S}
     exact (sqnorm_eq_zero_iff _).mp hz
   · intro h w hw
     obtain ⟨a,rfl⟩ := hw
-    rw [h,map_zero,zero_add,dot_smul_left,dot_comm (N.field (c t)),
-      N.orthogonal (c t) ht,mul_zero]
+    rw [h,map_zero,zero_add,dot_smul_left,dot_comm (N.field (c t))]
+    have ho := N.orthogonal (c t) ht a
+    change _ * dot (fderiv ℝ C.X (c t) a) (N.field (c t)) = 0
+    rw [ho,mul_zero]
 
 theorem p15_2_actual_geodesic_equation {S : Set V3} {C : SurfaceChart S}
     (N : ChartUnitNormal C) (c : ℝ → V2) (I : Set ℝ)
@@ -5788,7 +5792,7 @@ theorem p15_2_actual_geodesic_speed {S : Set V3} {C : SurfaceChart S}
     enorm (deriv (C.X ∘ c) s) = enorm (deriv (C.X ∘ c) t) := by
   have hdiff (x : ℝ) (hx : x ∈ I) : ContDiffAt ℝ 2 (C.X ∘ c) x :=
     ((C.smooth.contDiffAt (C.openU.mem_nhds (hmap hx))).of_le
-      (show (2:ℕ∞ω) ≤ ∞ by simp)).comp x (hc x hx)
+      (show (2:ℕ∞ω) ≤ (∞:ℕ∞ω) by simp)).comp x (hc x hx)
   have hvel (x : ℝ) (hx : x ∈ I) :
       deriv (C.X ∘ c) x ∈ tangentVelocities S ((C.X ∘ c) x) := by
     change deriv (C.X ∘ c) x ∈ tangentVelocities S (C.X (c x))
