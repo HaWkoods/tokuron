@@ -26,7 +26,7 @@
  K=-e^{-2h}(h_{uu}+h_{vv})
 \]
 である．
-\proofhead 前回の直交座標の公式に $E=H=e^{2h}$ を代入する．
+\proofhead 第13回のChristoffel記号の公式に $g_{ij}=e^{2h}\delta_{ij}$，$g^{ij}=e^{-2h}\delta_{ij}$ を代入する．
 \[
 \begin{array}{lll}
  \Gamma^1_{11}=h_u,&\Gamma^1_{12}=h_v,&\Gamma^1_{22}=-h_u,\\
@@ -34,7 +34,7 @@
 \end{array}
 \]
 $R^1{}_{212}=\partial_u\Gamma^1_{22}-\partial_v\Gamma^1_{12}
-+\Gamma^m_{22}\Gamma^1_{1m}-\Gamma^m_{12}\Gamma^1_{2m}$ へ代入する．積の二項はいずれも $-h_u^2+h_v^2$ なので相殺し，$R^1{}_{212}=-(h_{uu}+h_{vv})$．前述の曲率公式で分子に $e^{2h}$，分母に $e^{4h}$ を掛けることにより所望の式を得る．\proofend
++\Gamma^m_{22}\Gamma^1_{1m}-\Gamma^m_{12}\Gamma^1_{2m}$ へ代入する．積の二項はいずれも $-h_u^2+h_v^2$ なので相殺し，$R^1{}_{212}=-(h_{uu}+h_{vv})$．曲率公式の分子は $g_{11}R^1{}_{212}=e^{2h}R^1{}_{212}$，分母は $\det G=e^{4h}$ であるから所望の式を得る．\proofend
 \statement{例題}{（球面の内在的曲率）} 第8回の立体射影の計量は $G=4(1+u^2+v^2)^{-2}I_2$ である．
 \solutionhead $d=1+u^2+v^2$，$h=\log 2-\log d$ とおけば
 \[
