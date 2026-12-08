@@ -4848,6 +4848,83 @@ theorem t11_3_chart_normal_acceleration {S : Set V3} {C : SurfaceChart S}
     dot_comm (fderiv ℝ C.X (c t) (deriv c t))]
   ring
 
+
+/-! Principal directions via Mathlib's finite-dimensional spectral theorem.
+Transport to EuclideanSpace explicitly; the Pi sup norm is not treated
+as a Hilbert norm. -/
+
+theorem euclideanLift_inner {n : ℕ} (v w : V n) :
+    inner ℝ (euclideanLift n v) (euclideanLift n w) = dot v w := by
+  rw [PiLp.inner_apply]
+  unfold dot
+  apply Finset.sum_congr rfl
+  intro i _
+  change inner ℝ (v i) (w i) = v i * w i
+  simp [RCLike.inner_apply, mul_comm]
+
+theorem t12_1_chart_principal_basis {S : Set V3} {C : SurfaceChart S}
+    (N : ChartUnitNormal C) (q : V2) (hq : q ∈ C.U) :
+    ∃ b : Module.Basis (Fin 2) ℝ (chartTangent C.X q), ∃ k : Fin 2 → ℝ,
+      (∀ i, chartShapeOperator N q hq (b i) = k i • b i) ∧
+      (∀ i j, dot (b i : V3) (b j : V3) = if i = j then 1 else 0) := by
+  let T := chartTangent C.X q
+  let L : T →ₗ[ℝ] EuclideanSpace ℝ (Fin 3) :=
+    (euclideanLift 3).toLinearEquiv.toLinearMap.comp T.subtype
+  have hi : Function.Injective L := by
+    intro v w h
+    apply Subtype.ext
+    exact (euclideanLift 3).injective h
+  let e := LinearEquiv.ofInjective L hi
+  let A := chartShapeOperator N q hq
+  let B : L.range →ₗ[ℝ] L.range :=
+    e.toLinearMap.comp (A.comp e.symm.toLinearMap)
+  have hd : Module.finrank ℝ L.range = 2 :=
+    e.finrank_eq.symm.trans (t7_2_dimension C q hq)
+  have hinner (u v : T) : inner ℝ (e u) (e v) = dot (u : V3) (v : V3) := by
+    change inner ℝ (euclideanLift 3 (u : V3)) (euclideanLift 3 (v : V3)) = _
+    exact euclideanLift_inner _ _
+  have hB : B.IsSymmetric := by
+    intro x y
+    obtain ⟨u,rfl⟩ := e.surjective x
+    obtain ⟨v,rfl⟩ := e.surjective y
+    change inner ℝ (e (A (e.symm (e u)))) (e v) =
+      inner ℝ (e u) (e (A (e.symm (e v))))
+    rw [e.symm_apply_apply,e.symm_apply_apply,hinner,hinner]
+    exact t10_4_chartShape_selfAdjoint N q hq u v
+  let b₀ := hB.eigenvectorBasis hd
+  let b := b₀.toBasis.map e.symm
+  have hb (i : Fin 2) : e (b i) = b₀ i := by simp [b]
+  refine ⟨b,hB.eigenvalues hd,?_,?_⟩
+  · intro i
+    apply e.injective
+    have he := hB.apply_eigenvectorBasis hd i
+    change e (A (e.symm (b₀ i))) = _ at he
+    rw [← hb i,e.symm_apply_apply] at he
+    simpa [map_smul] using he
+  · intro i j
+    rw [← hinner,hb,hb]
+    exact (orthonormal_iff_ite.mp b₀.orthonormal) i j
+
+theorem t12_1_chart_euler {S : Set V3} {C : SurfaceChart S}
+    (N : ChartUnitNormal C) (q : V2) (hq : q ∈ C.U) :
+    ∃ b : Module.Basis (Fin 2) ℝ (chartTangent C.X q), ∃ k : Fin 2 → ℝ,
+      (∀ i, chartShapeOperator N q hq (b i) = k i • b i) ∧
+      (∀ i j, dot (b i : V3) (b j : V3) = if i = j then 1 else 0) ∧
+      ∀ θ : ℝ, chartSecondForm N q hq
+        (Real.cos θ • b 0 + Real.sin θ • b 1)
+        (Real.cos θ • b 0 + Real.sin θ • b 1) =
+          k 0 * (Real.cos θ)^2 + k 1 * (Real.sin θ)^2 := by
+  obtain ⟨b,k,hk,hb⟩ := t12_1_chart_principal_basis N q hq
+  refine ⟨b,k,hk,hb,?_⟩
+  intro θ
+  unfold chartSecondForm
+  rw [map_add,map_smul,map_smul,hk 0,hk 1]
+  change dot (Real.cos θ • (k 0 • (b 0 : V3)) +
+      Real.sin θ • (k 1 • (b 1 : V3)))
+    (Real.cos θ • (b 0 : V3) + Real.sin θ • (b 1 : V3)) = _
+  simp only [dot_add_left,dot_add_right,dot_smul_left,dot_smul_right,hb]
+  norm_num <;> ring
+
 end
 end Tokuron.CUR
 
@@ -5210,4 +5287,7 @@ namespace Tokuron.CUR
 #print axioms chartNormalOfGlobal
 #print axioms chartShapeOperator_along_curve
 #print axioms t11_3_chart_normal_acceleration
+#print axioms euclideanLift_inner
+#print axioms t12_1_chart_principal_basis
+#print axioms t12_1_chart_euler
 end Tokuron.CUR
