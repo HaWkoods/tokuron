@@ -7567,14 +7567,14 @@ theorem smoothFamily_firstVariation (F : ℝ × ℝ → V3)
     exact (variationVelocity_smooth F hF).comp hp
   have hzero (t : ℝ) : v 0 t = T t :=
     (timeVelocity_eq_deriv F 0 t (hF.differentiable (by simp) _)).symm
-  have hTs∞ : ContDiff ℝ ∞ (v 0) := by
+  have hTsSmooth : ContDiff ℝ ∞ (v 0) := by
     change ContDiff ℝ ∞ (Function.uncurry (timeVelocity F) ∘
       (fun t : ℝ => ((0:ℝ),t)))
     exact (timeVelocity_smooth F hF).comp hp
   have hTeq : v 0 = T := funext hzero
   have hTs : ContDiff ℝ 1 T := by
     rw [← hTeq]
-    exact hTs∞.of_le (by simp)
+    exact hTsSmooth.of_le (by simp)
   have hvar (t : ℝ) : w 0 t = deriv V t :=
     (variationVelocity_time_derivative F hF 0 t).deriv.symm
   have hend (t : ℝ) (h : ∀ᶠ e : ℝ in 𝓝 0, F (e,t) = F (0,t)) : V t = 0 := by
