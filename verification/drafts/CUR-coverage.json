@@ -70,7 +70,7 @@
   "partial_candidate_count": 105,
   "unformalized_count": 0,
   "complete_verified_count": 0,
-  "execution": "Run 48 remains confirmed successful with 441 clean audits. Run 53 verified finite-sum reversal but failed in involution, reverse-path smooth-piece endpoint elaboration and the earlier bound. Repairs committed; run 57 pending. User must not receive VS Code command or submission until full faithful semantic coverage and successful execution/audit.",
+  "execution": "Run 48 (441 audits) is last confirmed fully successful development revision. Run 59: one remaining error and two sorryAx-dependent declarations out of 468, in polygon length/variation bridge and its additivity consequence; fixed in 43891213. Runs 60–62 pending for actual path joining, triangle inequality, global finiteness and correction. Full manuscript semantic coverage is not yet certified. No VS Code execution request or submission code until complete faithful statements and successful fixed-revision audit.",
   "audit_declarations": [
     "V",
     "V2",
@@ -539,7 +539,22 @@
     "finite_subset_partition_range",
     "curveLength_eq_variation",
     "curveLength_add",
-    "curveLength_congr"
+    "curveLength_congr",
+    "curveLength_affine",
+    "joinCurve",
+    "joinCurve_left",
+    "joinCurve_right",
+    "curveLength_join",
+    "joinPartitionTime",
+    "joinPartitionTime_left",
+    "joinPartitionTime_right",
+    "joinPartition",
+    "joinSurfacePath",
+    "joinSurfacePath_length",
+    "intrinsicDistance_triangle",
+    "intrinsicDistance_eventually_finite",
+    "p15_12_actual_global_finiteness",
+    "p15_12_actual_pathConnected_finiteness"
   ],
   "targets": [
     {
@@ -755,7 +770,9 @@
         "finite_subset_partition_range",
         "curveLength_eq_variation",
         "curveLength_add",
-        "curveLength_congr"
+        "curveLength_congr",
+        "curveLength_affine",
+        "curveLength_join"
       ],
       "statement_tex": "$a<c<b$ とすると $C^1$ 級曲線について $L(\\gamma|_{[a,b]})=L(\\gamma|_{[a,c]})+L(\\gamma|_{[c,b]})$ が成り立つ．また正則でなくても長さ公式は成立する．",
       "source": {
@@ -803,7 +820,11 @@
       "lecture": 2,
       "status": "partial_candidate_unexecuted",
       "declarations": [
-        "speedIntegral_telescoping"
+        "speedIntegral_telescoping",
+        "joinPartitionTime",
+        "joinPartition",
+        "joinSurfacePath",
+        "joinSurfacePath_length"
       ],
       "statement_tex": "連続な曲線 $\\gamma:[a,b]\\to\\mathbb R^n$ に対して有限分割 $a=t_0<\\cdots<t_m=b$ が存在し，各閉小区間への制限が $C^1$ 級であるとする．このとき\n\\[\n L(\\gamma)=\\sum_{j=1}^m\n                 \\int_{t_{j-1}}^{t_j}|\\gamma'(t)|\\,dt .\n\\]",
       "source": {
@@ -2501,7 +2522,22 @@
         "finite_subset_partition_range",
         "curveLength_eq_variation",
         "curveLength_add",
-        "curveLength_congr"
+        "curveLength_congr",
+        "curveLength_affine",
+        "joinCurve",
+        "joinCurve_left",
+        "joinCurve_right",
+        "curveLength_join",
+        "joinPartitionTime",
+        "joinPartitionTime_left",
+        "joinPartitionTime_right",
+        "joinPartition",
+        "joinSurfacePath",
+        "joinSurfacePath_length",
+        "intrinsicDistance_triangle",
+        "intrinsicDistance_eventually_finite",
+        "p15_12_actual_global_finiteness",
+        "p15_12_actual_pathConnected_finiteness"
       ],
       "statement_tex": "$d_S$ は有限値の距離となり，$|p-q|\\le d_S(p,q)$ が成り立つ．また各点 $p$ の十分小さい座標近傍では，座標 $q=X(a)$，$p=X(a_0)$ に対してある $C>0$ により $d_S(p,q)\\le C|a-a_0|$ となる．",
       "source": {
@@ -2542,7 +2578,8 @@
     "Continuation: run 36 almost compiles (one reversed-index Gauss equation error). New proof candidates derive covariant derivative along a chart curve and the geometric geodesic equivalence, speed and matched-coordinate isometry invariance. Actual geodesic local existence, general stationary variations, full distance axioms and interval endpoints still require completion; no targets promoted.",
     "Continuation: actual successful run 43 (420 audit declarations, exit 0), including Gauss-Codazzi, genuine determinant/metric curvature, covariant derivative, geodesic equation and constant speed. Subsequent proof candidates construct a local smooth cross-product unit normal, parallel ODE existence and uniqueness and inner-product preservation, and local coordinate geodesic existence and uniqueness. New candidates remain unverified pending diagnostic runs. Global curve and endpoint issues, full variational stationarity and distance metric, and complete semantic coverage audit still remain.",
     "Continuation: local chart normal and parallel-coordinate ODE existence/uniqueness verified at declaration level in run 46. Fixed remaining six diagnostic errors. Added candidates for polygon length bound, constant path and distance separation, chart segment admissibility, Euclidean-coordinate local distance comparison. Full concatenation, reversal, finite global paths, stationary variations and endpoint cases remain. Latest additions unverified.",
-    "Continuation: run 48 clean; run 51 had one remaining local comparison error, repaired explicitly. Added reversal and equivalence of manuscript polygonal length with Mathlib ordered-set variation, yielding candidate additivity. Path concatenation, global finiteness, variational theorem, endpoint generality and full manuscript correspondence still require completion. User expressly requests withholding VS Code execution until submission-worthy."
+    "Continuation: run 48 clean; run 51 had one remaining local comparison error, repaired explicitly. Added reversal and equivalence of manuscript polygonal length with Mathlib ordered-set variation, yielding candidate additivity. Path concatenation, global finiteness, variational theorem, endpoint generality and full manuscript correspondence still require completion. User expressly requests withholding VS Code execution until submission-worthy.",
+    "Continuation: run 59 verified local comparison and symmetry of intrinsic distance; one remaining edist orientation error repaired. Added actual concatenation of admissible piecewise smooth paths with affine reparameterized partitions, length additivity and triangle inequality, and global finite distance via connectedness and chart-local finiteness. These later candidates are pending diagnostic and semantic review. Endpoint theory, variation theorems, full 105-item audit remain."
   ],
   "diagnostic_runs": [
     {
@@ -3088,10 +3125,47 @@
       "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
       "lean": "4.36.0",
       "remarks": "Polygon reversal finite-sum equality audited clean. Other reversal errors addressed in 17179843; local comparison fixed separately in 83f73dd."
+    },
+    {
+      "source_commit": "17179843e00089c0f995e8ab860bc0a6548be38e",
+      "run_id": 47971386051,
+      "workflow_run_number": 57,
+      "job_id": 147158054959,
+      "outcome": "compile_failed",
+      "error_count": 7,
+      "audit_output_count": 468,
+      "failed_audit_declarations": [
+        "reversePartition_involutive",
+        "curveLength_reverse",
+        "intrinsicDistance_comm",
+        "polygonLength_eq_variation_range",
+        "curveLength_eq_variation",
+        "curveLength_add",
+        "curveLength_congr"
+      ],
+      "remarks": "Local distance bound and reverse surface path audited clean. Reversal involution, finite-sum normalization, endpoint-set and range congruence errors repaired.",
+      "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "lean": "4.36.0"
+    },
+    {
+      "source_commit": "7170b621f58488cf4615e07b84b7517b2b9c2ee3",
+      "run_id": 47973191928,
+      "workflow_run_number": 59,
+      "job_id": 147164108454,
+      "outcome": "compile_failed",
+      "error_count": 1,
+      "audit_output_count": 468,
+      "failed_audit_declarations": [
+        "curveLength_eq_variation",
+        "curveLength_add"
+      ],
+      "remarks": "All reversal, separation, local bound and symmetry declarations audited clean. Remaining error only orientation of edist sum; explicit symmetry correction committed in 43891213.",
+      "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "lean": "4.36.0"
     }
   ],
-  "current_code_blob": "ec8d8fdd2298a732711389a85d78ceda455abd46",
-  "current_code_commit": "17179843e00089c0f995e8ab860bc0a6548be38e",
+  "current_code_blob": "488f5d029c097d73a54398a59269648025e4fb66",
+  "current_code_commit": "43891213fc86ea6da3c393200a0a1d5ff72ba63c",
   "pending_diagnostic_runs": [
     {
       "source_commit": "6cca41f97f0ed3d0c55c23607a16657877e09121",
@@ -3142,8 +3216,16 @@
       "run_id": 47971228665
     },
     {
-      "source_commit": "17179843e00089c0f995e8ab860bc0a6548be38e",
-      "run_id": 47971386051
+      "source_commit": "ec2c8097fd1a0c70f8f83c76468a0f4518995617",
+      "run_id": 47973426391
+    },
+    {
+      "source_commit": "89a20516b3641a05fef00df39089171f525e4946",
+      "run_id": 47973593666
+    },
+    {
+      "source_commit": "43891213fc86ea6da3c393200a0a1d5ff72ba63c",
+      "run_id": 47973661285
     }
   ]
 }
