@@ -5646,17 +5646,13 @@ theorem chartHessian_bilinear_decompose {S : Set V3} {C : SurfaceChart S}
       (a 0 * v 1) • chartHessian C.X q 0 1 +
       (a 1 * v 0) • chartHessian C.X q 1 0 +
       (a 1 * v 1) • chartHessian C.X q 1 1 := by
-    have ha := congrArg B (vector2_decomposition a)
-    have hv := vector2_decomposition v
     calc
-      B a v = (B (a 0 • coordinateBasis 0 + a 1 • coordinateBasis 1)) v :=
-        congrArg (fun f : V2 →L[ℝ] V3 => f v) ha
+      B a v = B (a 0 • coordinateBasis 0 + a 1 • coordinateBasis 1)
+          (v 0 • coordinateBasis 0 + v 1 • coordinateBasis 1) :=
+        congrArg₂ (fun x y => B x y) (vector2_decomposition a) (vector2_decomposition v)
       _ = _ := by
-        rw [map_add,map_smul,map_smul]
-        simp only [ContinuousLinearMap.add_apply,ContinuousLinearMap.smul_apply]
-        rw [hv]
-        simp only [map_add,map_smul,smul_add,smul_smul]
-        unfold chartHessian
+        simp only [map_add,map_smul,ContinuousLinearMap.add_apply,
+          ContinuousLinearMap.smul_apply,smul_add,smul_smul,chartHessian,B]
         abel
   change B a v = _
   rw [hB,p13_1_actual_gauss_formula N q hq 0 0,
@@ -5669,11 +5665,17 @@ theorem chartHessian_bilinear_decompose {S : Set V3} {C : SurfaceChart S}
       (a 1 * v 1) • A (fun l => chartChristoffel C.X q l 1 1) =
       A (fun l => ∑ i : Fin 2, ∑ j : Fin 2,
         chartChristoffel C.X q l i j * a i * v j) := by
-    rw [← map_smul,← map_smul,← map_add,← map_smul,← map_add,← map_smul,← map_add]
-    apply congrArg A
-    funext l
-    simp only [Fin.sum_univ_two,Pi.add_apply,Pi.smul_apply,smul_eq_mul]
-    ring
+    calc
+      _ = A ((a 0 * v 0) • (fun l => chartChristoffel C.X q l 0 0) +
+        (a 0 * v 1) • (fun l => chartChristoffel C.X q l 0 1) +
+        (a 1 * v 0) • (fun l => chartChristoffel C.X q l 1 0) +
+        (a 1 * v 1) • (fun l => chartChristoffel C.X q l 1 1)) := by
+          simp only [map_add,map_smul]
+      _ = _ := by
+        apply congrArg A
+        funext l
+        simp only [Fin.sum_univ_two,Pi.add_apply,Pi.smul_apply,smul_eq_mul]
+        ring
   have hN : (a 0 * v 0 * chartSecondCoefficient N q 0 0) +
       (a 0 * v 1 * chartSecondCoefficient N q 0 1) +
       (a 1 * v 0 * chartSecondCoefficient N q 1 0) +
