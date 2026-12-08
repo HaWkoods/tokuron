@@ -43,3 +43,21 @@
 初期値による項と外力による項が加法的に分かれる．$f=1$ なら外力による項は $(1-\cos\omega t)/\omega^2$ となる．
 \statement{問}{} $u''-2u'+u=e^t$ の零初期値解を求めよ．
 \statement{問}{} $u''+2u'+u=f(t)$ の $G$ を求め，$f=1$ の場合の零初期値解を計算せよ．
+\statement{例題}{（共鳴と零初期値）} $u''+\omega^2u=\cos\nu t,\ u(0)=u'(0)=0$ ($\omega,\nu>0$) において，$\nu$ を $\omega$ に近づける．
+\solutionhead $\nu\ne\omega$ では特解 $\cos\nu t/(\omega^2-\nu^2)$ に斉次解を加え，初期条件を課すことにより
+\[
+ u_\nu(t)=\frac{\cos\nu t-\cos\omega t}{\omega^2-\nu^2}
+\]
+を得る．固定した時刻 $t$ に対して微分係数を用いれば
+\[
+ \lim_{\nu\to\omega}u_\nu(t)
+ =\frac{t\sin\omega t}{2\omega}.
+\]
+特解だけを見れば係数が発散するが，零初期値を満たす斉次項も合わせると有限の極限が存在する．これは共鳴時の零初期値解である．別の見方として，第7回の積分表示から
+\[
+ |u_\nu(t)-u_\omega(t)|
+ \le\frac1\omega\int_0^t |\cos\nu v-\cos\omega v|\,dv
+ \le\frac{|\nu-\omega|t^2}{2\omega}\quad(t\ge0).
+\]
+最後の不等式は余弦の平均値評価による．よって有界な時間区間上では共鳴解に一様に近づく．一方で $\nu\ne\omega$ の解は各固定された $\nu$ に対し全時刻で有界であり，共鳴解は有界でない．有限時間上の近さと無限時間における挙動は同じではない．
+\statement{問}{} $u''+\omega^2u=\sin\omega t$ の零初期値解を求め，その非有界性を示せ．

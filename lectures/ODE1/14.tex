@@ -1,7 +1,7 @@
 \lecture{定数係数連立系とJordan標準形}
 \noindent\textbf{前提科目}　微分積分学 II，線形代数学 II．
 定数係数系 $y'=Ay$ では，線形代数学によって基底を選び直すことで方程式の成分を分離できる．ここでは一般行列の指数級数を導入せず，固有ベクトルとJordan鎖から解を有限和で構成する．
-\statement{命題}{（固有ベクトル解）} $Av=\lambda v$ を満たす $v\in\mathbb C^n$ に対し $y(t)=e^{\lambda(t-s)}v$ は複素線形系 $y'=Ay$ の解である．$A$ が実行列ならその実部・虚部は実解である．
+\statement{命題}{（固有ベクトル解）} $Av=\lambda v$ を満たす $v\in\mathbb C^n$ に対し（複素指数は第7回の定義による） $y(t)=e^{\lambda(t-s)}v$ は複素線形系 $y'=Ay$ の解である．$A$ が実行列ならその実部・虚部は実解である．
 \proofhead $y'=\lambda e^{\lambda(t-s)}v=Ay$．$A$ が実行列であれば実部・虚部の取り出しと $A$ の作用は可換である．\proofend
 \statement{系}{（対角化可能な場合）} $A=P\operatorname{diag}(\lambda_1,\ldots,\lambda_n)P^{-1}$ とする．$y(s)=x$ を満たす解は
 \[
@@ -49,3 +49,17 @@
 特に $\alpha=0$ では長さを保つ回転となる．$\alpha\ne0$ では回転と伸縮が合成される．行列式は $e^{2\alpha t}$ でありLiouvilleの公式に一致する．
 \statement{問}{} $A=\begin{pmatrix}0&1&0\\0&0&1\\0&0&0\end{pmatrix}$ の基本行列を求め，任意の初期値に対する解を書け．
 \statement{問}{} $A^2=-\omega^2 I_n$ ($\omega>0$) なら $\Phi_0(t)=I_n\cos\omega t+(A/\omega)\sin\omega t$ となることを直接微分して示せ．
+\statement{例題}{（複素固有値から実基底を構成する）} 実行列 $A$ の複素固有値 $\lambda=\alpha+i\beta$ ($\beta>0$) と固有ベクトル $v=p+iq$ ($p,q\in\mathbb R^n$) を考える．
+\solutionhead 固有値関係の実部と虚部から $Ap=\alpha p-\beta q$，$Aq=\beta p+\alpha q$ を得る．$p,q$ は実線形独立である．実際，従属ならば $v$ は非零実ベクトル $w$ の複素数倍となるから $Aw=\lambda w$，虚部を取ると $\beta w=0$ となり矛盾する．
+\[
+ \begin{aligned}
+ y_1(t)&=e^{\alpha t}(p\cos\beta t-q\sin\beta t),\\
+ y_2(t)&=e^{\alpha t}(p\sin\beta t+q\cos\beta t)
+ \end{aligned}
+\]
+は固有ベクトル解の実部・虚部であり，$t=0$ における値が $p,q$ なので線形独立である．特に $V=\operatorname{span}_{\mathbb R}(p,q)$ は $A$ によって不変であり，この二解は $V$ に値をとる．基底 $(p,q)$ に関する $A|_V$ の行列は
+\[
+ \begin{pmatrix}\alpha&\beta\\-\beta&\alpha\end{pmatrix}
+\]
+である．よって初期値がこの部分空間にある場合，運動は二次元の回転と指数的伸縮に帰着する．複素固有値の計算は，実線形系をより簡潔な実二次元系へ分解する手段となる．
+\statement{問}{} $A=\left(\begin{smallmatrix}1&-2\\2&1\end{smallmatrix}\right)$ の複素固有ベクトルを一つ求め，実部・虚部を用いて基本行列を構成せよ．

@@ -13,12 +13,12 @@
                \|u_k(t)-u(t)\|\le\varepsilon/2
                       \quad(t\in J,\ k\ge N).
 \]
-従って一様収束である．$k$ を固定し，
+従って一様収束である．任意の $t_0\in J$ と $\varepsilon>0$ に対し $\|u-u_k\|_\infty<\varepsilon/3$ となる $k$ を固定し，
 \[
  \|u(t)-u(t_0)\|\le
  \|u(t)-u_k(t)\|+\|u_k(t)-u_k(t_0)\|+\|u_k(t_0)-u(t_0)\|
 \]
-と評価すれば $u$ は連続である．ゆえに $u\in C(J,\mathbb R^n)$ で上限距離で収束する．\proofend
+と評価する．$u_k$ の連続性から十分小さい $|t-t_0|$ に対して中央の項が $\varepsilon/3$ 未満になるので，$u$ は連続である．ゆえに $u\in C(J,\mathbb R^n)$ で上限距離で収束する．\proofend
 \statement{系}{（閉球値の関数空間）} $s\in J,\ x\in\mathbb R^n,\ R>0$ に対し
 \[
  X=\{u\in C(J,\mathbb R^n):u(s)=x,\ \|u(t)-x\|\le R\ (t\in J)\}
@@ -65,3 +65,23 @@
 \solutionhead $u_1=1+t,\ u_2=1+t+t^2/2$ であり，一般に $u_k=\sum_{j=0}^k t^j/j!$．$h=1/2,\ R=1$ では $M=2,\ L=1$ が使えるので $T$ は縮小写像である．
 \statement{問}{} $\{u\in C([0,1],\mathbb R):u(0)=0,\ \|u\|_\infty<1\}$ が完備でないことを示せ．
 \statement{問}{} $q=Lh<1$ のとき $d_\infty(u_{k+p},u_k)\le q^k d_\infty(u_1,u_0)/(1-q)$ を示せ．
+\statement{例題}{（Picard反復の誤差を実際に評価する）} $y'=1+y^2,\ y(0)=0$ を $J=[-1/4,1/4]$ 上で考える．閉球の半径を $R=1$ とし，$u_0=0$，$u_{k+1}=Tu_k$ とおく．
+\solutionhead $|y|\le1$ で $|1+y^2|\le2$，$|(1+y^2)-(1+z^2)|\le2|y-z|$ である．従って $M=2,L=2,h=1/4$ とすれば $Mh\le R$，縮小定数は $q=1/2$ 以下である．最初の三つの反復は
+\[
+ \begin{aligned}
+ u_1(t)&=t,\\
+ u_2(t)&=t+t^3/3,\\
+ u_3(t)&=t+t^3/3+2t^5/15+t^7/63.
+ \end{aligned}
+\]
+第8回の完備性と位相空間論のBanachの不動点定理から反復は唯一の不動点 $y$ に収束する．三角不等式と縮小評価を用いて，$p\ge1$ に対し
+\[
+ \begin{aligned}
+ \|u_{k+p}-u_k\|_\infty
+ &\le\sum_{j=k}^{k+p-1}\|u_{j+1}-u_j\|_\infty\\
+ &\le\|u_1-u_0\|_\infty\sum_{j=k}^{k+p-1}q^j
+ \le\frac{q^k}{1-q}\|u_1-u_0\|_\infty .
+ \end{aligned}
+\]
+$p\to\infty$ として $\|y-u_k\|_\infty\le 2^{-k-1}$ を得る．ここでは真の解が何であるかを知らなくても近似誤差を保証できる．実際には変数分離によって $y(t)=\tan t$ であることが分かる．反復式を一回ずつ計算する方法は，明示解のない方程式にも適用できる．
+\statement{問}{} 上の $u_2$ に対し $\|Tu_2-u_2\|_\infty$ を計算し，$\|y-u_2\|_\infty\le\|Tu_2-u_2\|_\infty/(1-q)$ を導け．

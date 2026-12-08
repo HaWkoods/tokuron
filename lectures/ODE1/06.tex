@@ -3,7 +3,7 @@
 定数係数方程式では指数関数を代入することにより，微分方程式を代数方程式に帰着できる．一般の存在・一意性定理に先立ち，二階方程式の全解を求める．
 \statement{定義}{（特性多項式）} 定数 $a,b\in\mathbb R$ に対する方程式 $u''+au'+bu=0$ の特性多項式を $p(X)=X^2+aX+b$ とする．
 \statement{命題}{（零初期値解）} 定数行列 $A\in M_n(\mathbb R)$ に対し，区間 $I$ 上の解 $y'=Ay$ が $s\in I$ で $y(s)=0$ を満たすならば $y=0$ である．
-\proofhead $K=\|A\|$ を作用素ノルムとする．初期点 $s$ を含む長さ $h$ のコンパクト区間 $J\subset I$ で $Kh<1$ とする．積分形より
+\proofhead $K=\|A\|$ を作用素ノルム $\max_{\|v\|=1}\|Av\|$ とする．単位球面のコンパクト性より最大値が存在し，スカラー倍によって $\|Av\|\le K\|v\|$ となる．初期点 $s$ を含む長さ $h$ のコンパクト区間 $J\subset I$ で $Kh<1$ とする．積分形より
 \[
  \|y(t)\|\le K|t-s|\max_{v\in J}\|y(v)\|.
 \]
@@ -38,3 +38,16 @@
 \proofhead 方程式に $u'$ を掛けて積の微分を用い，基本定理により積分する．$t\ge s$ では $E(t)\le E(s)$ である．\proofend
 \statement{問}{} $u''-4u'+4u=0,\ u(0)=1,\ u'(0)=0$ を解け．
 \statement{問}{} $u''+2u'+5u=0$ の全解を求め，原点での初期値行列の行列式を計算せよ．
+\statement{例題}{（初期値を固定したときの重根への極限）} $u''+2au'+(a^2-\varepsilon^2)u=0$ ($\varepsilon>0$) に対し $u(0)=0,\ u'(0)=1$ の解を求め，$\varepsilon\to0+$ の極限を考える．
+\solutionhead 二つの特性根は $-a\pm\varepsilon$ なので初期条件から
+\[
+ u_\varepsilon(t)=e^{-at}\frac{e^{\varepsilon t}-e^{-\varepsilon t}}{2\varepsilon}
+\]
+を得る．指数関数の微分係数の定義より，固定した $t$ に対し括弧内の商は $t$ に収束する．従って $u_\varepsilon(t)\to te^{-at}$ であり，重根の場合の解に一致する．さらに $|t|\le R$ で平均値の定理を適用すると，商は $te^{\theta\varepsilon t}$（$|\theta|\le1$）の形に書けるから
+\[
+ \left|\frac{e^{\varepsilon t}-e^{-\varepsilon t}}{2\varepsilon}-t\right|
+ \le R(e^{\varepsilon R}-1).
+\]
+したがって任意の有界閉区間上で一様に収束する．重根の解に現れる因子 $t$ は，二つの指数関数が合流するときに差を特性根の差で割った極限としても解釈できる．
+同様に $u''+2au'+(a^2+\varepsilon^2)u=0$ の同じ初期条件を満たす解は $e^{-at}\sin(\varepsilon t)/\varepsilon$ であり，$\varepsilon\to0+$ で同じ $te^{-at}$ に近づく．
+\statement{問}{} $u''+2au'+(a^2-\varepsilon^2)u=0$ の初期条件 $u(0)=1,\ u'(0)=0$ を満たす解を求め，$\varepsilon\to0+$ の極限が重根の初期値解と一致することを示せ．
