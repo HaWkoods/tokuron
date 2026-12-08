@@ -1,0 +1,50 @@
+\lecture{曲線と曲線積分}
+複素積分は曲線に沿って行う．解析学 I（ANA1-D-5.2, P-5.3）で定義した複素数値の実変数 Riemann 積分を用いる．
+\st{定義}{区分的滑らかな道} $\gamma:[a,b]\to U$ を連続写像とする．有限分割 $a=t_0<\cdots<t_m=b$ が存在し，各閉部分区間上で $\gamma$ が $C^1$ 級（端点では片側微分）であるとき，区分的 $C^1$ 級の道という．$\gamma(a),\gamma(b)$ を始点・終点，$\gamma([a,b])$ を像とする．始点と終点が等しいとき閉曲線という．像が同じでも通る向きと回数によって積分は異なる．
+\st{定義}{曲線積分}\label{pathint} $f$ が曲線 $\gamma$ の像上で連続であるとき
+\[
+\int_\gamma f(z)\dd z=\sum_{j=1}^m\int_{t_{j-1}}^{t_j}f(\gamma(t))\gamma'(t)\dd t
+\]
+と定める．共通細分と実積分の区間加法性により，値は分割の選択に依存しない．閉曲線では $\oint_\gamma$ とも書く．
+\st{命題}{実部・虚部による表示} $f=u+\ii v$，$\gamma(t)=x(t)+\ii y(t)$ のとき
+\[
+\int_\gamma f\dd z=\int_a^b(u(\gamma)x'-v(\gamma)y')\dd t
+ +\ii\int_a^b(v(\gamma)x'+u(\gamma)y')\dd t .
+\]
+各積分は区分的にとる．
+\proofhead $f(\gamma)\gamma'=(u+\ii v)(x'+\ii y')$ の積を展開し，複素数値 Riemann 積分の定義を適用する．\proofend
+\st{定義}{逆向きと連結} 道は向きを保つ線形変換で $[0,1]$ 上に規格化できる．逆向きの道を $\gamma^{-}(t)=\gamma(1-t)$ とする．$\gamma(1)=\eta(0)$ のとき，$\gamma*\eta$ を前半で $\gamma(2t)$，後半で $\eta(2t-1)$ と定める．
+\st{命題}{曲線積分の基本演算} $\alpha,\beta\in\C$ について
+\begin{align*}
+ \int_\gamma(\alpha f+\beta g)\dd z&=\alpha\int_\gamma f\dd z+\beta\int_\gamma g\dd z,\\
+ \int_{\gamma^{-}}f\dd z&=-\int_\gamma f\dd z,\\
+ \int_{\gamma*\eta}f\dd z&=\int_\gamma f\dd z+\int_\eta f\dd z .
+\end{align*}
+\proofhead 第一式は実積分の線形性，第二・第三式は実変数の置換積分から従う．例えば逆向きでは $\gamma^{-\prime}(t)=-\gamma'(1-t)$ なので変数 $s=1-t$ によって符号が反転する．\proofend
+\st{命題}{再パラメータ化} $\phi:[c,d]\to[a,b]$ が向きを保つ区分的 $C^1$ 級の狭義単調な全単射であれば $\int_{\gamma\circ\phi}f\dd z=\int_\gamma f\dd z$ である．
+\proofhead $\phi$ の分割点および $\gamma$ の分割点の逆像で区間を細分し，各区間で連鎖律を適用すると $(\gamma\circ\phi)'=(\gamma'\circ\phi)\phi'$．実積分の置換公式を用い，各区間について和をとる．$\phi'$ が零になる点があっても連続被積分関数の原始関数に対する連鎖律によって置換公式は成立する．\proofend
+\st{定義}{長さ} 道 $\gamma$ の長さを $L(\gamma)=\int_a^b|\gamma'(t)|\dd t$ と定める．線分 $[p,q]$ は $t\mapsto p+t(q-p)$ ($0\le t\le1$)，正向き円周 $C(c,r)$ は $t\mapsto c+r\ee^{\ii t}$ ($0\le t\le2\pi$，$r>0$) とする．長さはそれぞれ $|q-p|$，$2\pi r$ である．
+\st{命題}{長さと端点間距離} $|\gamma(b)-\gamma(a)|\le L(\gamma)$．また再パラメータ化で長さは不変であり，連結した道の長さは和となる．
+\proofhead 区分的積分の基本定理から $\gamma(b)-\gamma(a)=\int_a^b\gamma'(t)\dd t$．ANA1-P-5.3 の評価を適用する．他は置換積分と加法性による．\proofend
+\st{例題}{線分上の積分} $\int_{[p,q]}z\dd z$ を求めよ．
+\solutionhead $\gamma(t)=p+t(q-p)$ とすると
+\[
+ \int_0^1(p+t(q-p))(q-p)\dd t
+ =p(q-p)+\tfrac12(q-p)^2=\tfrac12(q^2-p^2).
+\]
+これは端点だけで定まる．第4回でこの現象を原始関数によって説明する．\proofend
+\st{例題}{共役の積分の経路依存性} $0$ から $1+\ii$ までの線分と，$0,1,1+\ii$ を順に結ぶ折線に沿って $\bar z$ を積分せよ．
+\solutionhead 線分では $\gamma(t)=(1+\ii)t$ なので積は $2t$，積分は1である．折線では第一辺で $\int_0^1 t\dd t=1/2$，第二辺で $\gamma(t)=1+\ii t$，$\bar\gamma\gamma'=t+\ii$ より $1/2+\ii$．和は $1+\ii$ である．従って経路によって値が異なる．\proofend
+\st{例題}{面積を与える積分} $C(c,r)$ 上で $\bar z$ を積分すると
+\[
+ \oint_{C(c,r)}\bar z\dd z=\int_0^{2\pi}(\bar c+r\ee^{-\ii t})\ii r\ee^{\ii t}\dd t=2\pi\ii r^2 .
+\]
+中心 $c$ の項は $\int_0^{2\pi}\ee^{\ii t}\dd t=0$ で消える．円板の面積の $2\ii$ 倍となる．長方形でも四辺の実積分を計算すると同じ面積公式が得られる．
+\st{例題}{円周と複数周回} $\gamma(t)=c+r\ee^{k\ii t}$ ($0\le t\le2\pi$，$k\in\Z$) について
+\[
+\int_\gamma\frac{\dd z}{z-c}=\int_0^{2\pi}k\ii\dd t=2\pi\ii k.
+\]
+像だけでは積分は定まらない．$k=0$ の場合には道は定数で積分は0である．
+\st{問}{三角形の積分} 頂点 $0,1,\ii$ をこの順に巡る閉曲線上で $z$ と $\bar z$ の積分を求めよ．
+\st{問}{二つのパラメータ} $\gamma(t)=\ee^{\ii t}$ ($0\le t\le2\pi$) と $\eta(s)=\ee^{2\pi\ii s^2}$ ($0\le s\le1$) の曲線積分が一致することを示せ．
+\st{問}{長さの最小性} 任意の区分的 $C^1$ 道について，端点間の線分の長さが元の道の長さ以下であることを示し，等号が成立する具体例を挙げよ．

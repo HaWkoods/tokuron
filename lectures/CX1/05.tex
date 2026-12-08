@@ -1,0 +1,60 @@
+\lecture{Cauchy--Goursat の定理}
+閉三角形の境界積分を考える．正則性の定義だけから積分が0となることを証明する．Green の定理を直ちに適用する方法では通常導関数の連続性を必要とするため，ここでは微分可能性の一次近似を直接用いる．
+\st{定義}{三角形の境界} 3点 $a,b,c$ の凸包を閉三角形 $T$ とし，反時計回りに並ぶ頂点を $a,b,c$ とすれば $\partial T=[a,b]*[b,c]*[c,a]$ とする．退化三角形では境界積分を同じ折線の積分として扱い，線分の反転と加法性から0である．
+\st{補題}{三角形の細分}\label{subtri} $T$ の3辺の中点を結ぶと相似な4つの閉三角形 $T_j$ が得られる．各境界を正向きにとると
+\[
+ \int_{\partial T}f\dd z=\sum_{j=1}^4\int_{\partial T_j}f\dd z,
+ \qquad L(\partial T_j)=\tfrac12L(\partial T),\quad\diam T_j=\tfrac12\diam T .
+\]
+\proofhead 内部の3辺は二つの境界に互いに逆向きで現れるので積分が相殺される．外側の辺の部分積分を足し合わせれば元の境界積分となる．長さと直径は相似比から従う．\proofend
+\begin{center}
+\setlength{\unitlength}{0.8mm}
+\begin{picture}(76,34)
+\put(3,3){\line(1,0){48}}
+\put(3,3){\line(1,1){24}}
+\put(51,3){\line(-1,1){24}}
+\put(15,15){\line(1,0){24}}
+\put(15,15){\line(1,-1){12}}
+\put(39,15){\line(-1,-1){12}}
+\put(0,0){$a$}\put(52,0){$b$}\put(26,28){$c$}
+\put(61,17){\makebox(0,0)[l]{$T_j$}}
+\end{picture}\par
+{\small 辺の中点による4分割．内部の辺は相殺される．}
+\end{center}
+\st{定理}{Goursat の三角形定理}\label{goursat} 開集合 $U$ 上で $f$ が正則であり，閉三角形 $T\subset U$ なら
+\[
+ \int_{\partial T}f(z)\dd z=0 .
+\]
+\proofhead $I(T)=\int_{\partial T}f\dd z$ と書く．補題\ref{subtri}と三角不等式から4個の小三角形の少なくとも一つ $T_1$ は $|I(T_1)|\ge |I(T)|/4$ を満たす．この選択を繰り返し，$T=T_0\supset T_1\supset T_2\supset\cdots$ を得る．$d=\diam T$，$L=L(\partial T)$ とおけば
+\[
+ |I(T)|\le4^n|I(T_n)|,\quad \diam T_n=2^{-n}d,\quad L(\partial T_n)=2^{-n}L .
+\]
+$T_n$ は非空コンパクト集合で入れ子である．位相空間論のコンパクト性の有限交叉性による判定（TOP-T-11.2）から共通部分に点 $a$ が存在する．直径が0に収束するので共通点は一意である．$f$ は $a$ で微分可能であるから，任意の $\varepsilon>0$ に対しある $\delta>0$ が存在し，$|z-a|<\delta$ のとき
+\[
+ |f(z)-f(a)-f'(a)(z-a)|\le\varepsilon|z-a|.
+\]
+十分大きな $n$ では $T_n\subset D(a,\delta)$．定数項と一次項はそれぞれ原始関数をもつので定理\ref{primitivefund}により境界積分が消える．定理\ref{ML}から
+\begin{align*}
+ |I(T_n)|&\le L(\partial T_n)\,\varepsilon\diam T_n\\
+ &\le \varepsilon Ld\,4^{-n}.
+\end{align*}
+従って $|I(T)|\le\varepsilon Ld$．$\varepsilon$ は任意だから $I(T)=0$ である．導関数の連続性を用いていないことに注意する．\proofend
+\st{系}{凸領域での Cauchy の定理}\label{convexcauchy} 凸開集合 $V$ 上の正則関数は原始関数をもつ．特に任意の区分的 $C^1$ 閉曲線 $\gamma$ について $\oint_\gamma f\dd z=0$ である．
+\proofhead 定理\ref{goursat}から補題\ref{triangleprimitive}の仮定が満たされる．定理\ref{primitivefund}を適用する．\proofend
+\st{命題}{一点を除く正則性}\label{exceptiontri} $f:U\to\C$ が連続で，$a\in U$ を除く各点で正則とする．任意の閉三角形 $T\subset U$ について $\int_{\partial T}f\dd z=0$ である．
+\proofhead $a\notin T$ の場合は定理\ref{goursat}による．$a\in T$ なら $a$ と各頂点を結び，$a$ を頂点とする有限個の三角形に分ける（$a$ が辺上なら2個，頂点ならそのまま，退化部分は無視する）．内部辺の積分は相殺される．従って $T=[a,b,c]$ の場合で十分である．$0<t<1$ に対し $b_t=a+t(b-a)$，$c_t=a+t(c-a)$ とおく．小三角形 $S_t=[a,b_t,c_t]$ を取り除いた四辺形を対角線で二つの三角形に分割する．これらは $a$ を含まないので定理\ref{goursat}により境界積分は0．内部辺の相殺から $I(T)=I(S_t)$ となる．$f$ は $T$ 上連続なので $M=\max_T|f|<\infty$．定理\ref{ML}により
+\[
+ |I(T)|\le M L(\partial S_t)=tML(\partial T)\to0\quad(t\downarrow0).
+\]
+従って $I(T)=0$．\proofend
+\st{系}{一点例外をもつ連続関数の局所原始関数} 命題\ref{exceptiontri}の仮定のもとで $U$ 内の任意の開円板上に $f$ の原始関数が存在する．特に凸開集合上では大域原始関数が存在する．
+\proofhead 補題\ref{triangleprimitive}を各凸開集合に適用する．この段階では $f$ が例外点でも正則であることはまだ証明していない．\proofend
+\st{例題}{長方形での積分} 長方形 $R\subset U$ を対角線で二つの三角形に分ければ，定理\ref{goursat}から $\oint_{\partial R} f\dd z=0$．$f$ が長方形の近傍で正則なら導関数の連続性を仮定する必要はない．同じ方法で有限個の三角形に分割された多角形領域の外周・内周の向き付き積分の和が0となる．
+\st{例題}{差商の連続延長} 正則関数 $f$ と $a\in U$ に対し
+\[
+ g(z)=\begin{cases}(f(z)-f(a))/(z-a)&z\ne a,\\f'(a)&z=a\end{cases}
+\]
+とおく．$g$ は $a$ で連続であり，他点では商の微分公式により正則である．従って命題\ref{exceptiontri}の仮定を満たす．第8回でこの事実を Cauchy の積分公式に用いる．
+\st{問}{Goursat の証明における縮小率} 三角形の分割で直径と周長がそれぞれ半分となることが，$4^n$ という積分値の評価を相殺する理由を説明せよ．
+\st{問}{有限例外点} $f$ が連続で有限個の点を除き正則であるときも命題\ref{exceptiontri}が成立することを示せ．（例外点が複数ある場合は例外点が各小三角形に高々1個となるよう有限回細分する．）
+\st{問}{円板上の原始関数の明示式} 円板 $D(a,r)$ 上の正則関数 $f$ に対し $F(z)=(z-a)\int_0^1f(a+t(z-a))\dd t$ が原始関数であることを，導関数の連続性を仮定せず示せ．

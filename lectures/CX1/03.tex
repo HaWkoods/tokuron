@@ -1,0 +1,55 @@
+\lecture{積分評価と極限操作}
+複素積分の値を直接計算できないとき，曲線上の関数の絶対値と長さによる評価が役立つ．これは Goursat の定理や Cauchy 評価の基本となる．
+\st{定理}{ML 評価}\label{ML} $\gamma$ の像上で $f$ が連続なら
+\[
+\left|\int_\gamma f(z)\dd z\right|\le\int_a^b|f(\gamma(t))||\gamma'(t)|\dd t
+ \le L(\gamma)\max_{z\in\gamma([a,b])}|f(z)|.
+\]
+\proofhead 各部分区間で ANA1-P-5.3 の複素積分評価を用い，三角不等式を適用する．道の像はコンパクトである（位相空間論 TOP-T-11.3）から $|f|$ は最大値 $M$ をとる．実積分の単調性を適用して第二の評価を得る．\proofend
+\st{系}{曲線積分の連続性} $\gamma$ の像 $K$ 上の連続関数全体に一様ノルム $\|f\|_K=\max_K|f|$ を入れると，$I_\gamma(f)=\int_\gamma f\dd z$ は有界線形写像であり，$\|I_\gamma\|\le L(\gamma)$ である．
+\proofhead 線形性と定理\ref{ML}による（有界線形写像について解析学 I 第11回）．閉曲線では定数関数の積分が0なので，一般に定数関数でノルムの上界が達成されるとは限らない．\proofend
+\st{定理}{一様極限と積分}\label{uniformint} 連続関数列 $(f_n)$ が $K$ 上で $f$ に一様収束するなら
+\[
+\lim_{n\to\infty}\int_\gamma f_n\dd z=\int_\gamma f\dd z .
+\]
+\proofhead 一様極限の連続性（解析学 I 第4回）から右辺は定義される．線形性と定理\ref{ML}から差の絶対値は $L(\gamma)\|f_n-f\|_K\to0$．\proofend
+\st{系}{級数の項別積分} $\sum_{n\ge0}f_n$ が道の像上で一様収束するなら，積分と和は交換できる．特に収束円板内に像が含まれる冪級数は項別積分できる．
+\proofhead 部分和列に定理\ref{uniformint}を適用する．冪級数については $K$ のコンパクト性から中心からの距離の最大値が収束半径未満なので，解析学 I 第7回の閉円板上の一様収束を適用できる．\proofend
+\st{命題}{円周上の整数冪の積分}\label{circlepower} $n\in\Z$，$r>0$ とすると
+\[
+ \oint_{C(a,r)}(z-a)^n\dd z=\begin{cases}2\pi\ii&n=-1,\\0&n\ne-1.\end{cases}
+\]
+\proofhead $z=a+r\ee^{\ii t}$ とすると被積分関数と微分の積は $\ii r^{n+1}\ee^{(n+1)\ii t}\dd t$．$n=-1$ なら定数 $\ii$ の積分であり，他の場合は指数関数の実変数積分を計算すれば0となる．\proofend
+\st{例題}{Cauchy 核の円周積分} $|w-a|<r$ の場合
+\[
+\frac1{z-w}=\sum_{n=0}^\infty\frac{(w-a)^n}{(z-a)^{n+1}}\qquad (|z-a|=r).
+\]
+これは公比の絶対値が $|w-a|/r<1$ の等比級数であり，円周上で一様収束する．項別積分と命題\ref{circlepower}から積分は $2\pi\ii$ となる．$|w-a|>r$ なら
+\[
+ \frac1{z-w}=-\sum_{n=0}^\infty\frac{(z-a)^n}{(w-a)^{n+1}}
+\]
+が円周上で一様収束するので積分は0である．境界上では核が定義されない．
+\st{例題}{係数抽出} $f(z)=\sum_{k\ge0}a_k(z-c)^k$ の収束半径を $R>0$ とし $0<r<R$ とする．$n\ge0$ に対し
+\[
+ \frac1{2\pi\ii}\oint_{C(c,r)}\frac{f(z)}{(z-c)^{n+1}}\dd z=a_n.
+\]
+実際，円周上の分母の絶対値は $r^{n+1}$ で一定であるから商の級数も一様収束し，整数冪の積分を項別に計算すると $k=n$ の項のみ残る．後に任意の正則関数の係数をこの式で表すことができることを示す．
+\st{命題}{核の連続性と一様評価}\label{kernelbound} $K$ を非空コンパクト集合，$w\notin K$ とし，$d=\min_{z\in K}|z-w|>0$ とする．$|h|<d/2$ なら任意の $z\in K$ について
+\[
+\left|\frac1{z-w-h}-\frac1{z-w}\right|\le\frac{2|h|}{d^2}.
+\]
+さらに $h\ne0$ なら差商と $(z-w)^{-2}$ との差は $2|h|/d^3$ 以下である．
+\proofhead $|z-w-h|\ge |z-w|-|h|>d/2$．通分した第一の差は $h/((z-w-h)(z-w))$．それを $h$ で割って $(z-w)^{-2}$ を引けば $h/((z-w-h)(z-w)^2)$ となり，評価が従う．\proofend
+\st{例題}{曲線積分による正則関数の構成} $f$ が道 $\gamma$ の像 $K$ 上で連続とする．$w\notin K$ に対して $F(w)=\int_\gamma f(z)/(z-w)\dd z$ と定める．命題\ref{kernelbound}と定理\ref{ML}から
+\[
+ F'(w)=\int_\gamma\frac{f(z)}{(z-w)^2}\dd z
+\]
+である．実際，差商と右辺との差の絶対値は $2L(\gamma)\|f\|_K|h|/d^3$ 以下となる．したがって $f$ の正則性を仮定しなくても $F$ は $\C\setminus K$ 上で正則となる．
+\st{例題}{無限遠での評価} 閉曲線 $\gamma$ の像が $\overline D(0,R)$ に含まれ，$|w|>R$ とする．
+\[
+\left|\int_\gamma \frac{f(z)}{z-w}\dd z\right|\le\frac{L(\gamma)\|f\|_K}{|w|-R}\longrightarrow0\quad(|w|\to\infty).
+\]
+さらに $1/(z-w)$ を幾何級数で展開すると $F(w)=-\sum_{n\ge0}w^{-n-1}\int_\gamma z^nf(z)\dd z$ を得る．この式は円の外部における級数表示の初歩的な例である．
+\st{問}{積分評価} $r>2$ として $\left|\oint_{C(0,r)}(z^2-1)^{-1}\dd z\right|\le2\pi r/(r^2-1)$ を示せ．実際の積分値も幾何級数で計算せよ．
+\st{問}{係数の上界} 係数抽出式から $|a_n|r^n\le\max_{|z-c|=r}|f(z)|$ を導け．
+\st{問}{高階の核の微分} 整数 $m\ge1$ に対し $w\mapsto\int_\gamma f(z)/(z-w)^m\dd z$ の導関数が $m\int_\gamma f(z)/(z-w)^{m+1}\dd z$ であることを，一様な差商の評価から証明せよ．

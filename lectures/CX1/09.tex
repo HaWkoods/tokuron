@@ -1,0 +1,59 @@
+\lecture{正則性と解析性の同値}
+Cauchy の積分公式の核を幾何級数に展開することにより，正則関数が局所的に冪級数で表されることを証明する．解析学 I の冪級数論との接点である．
+\st{定理}{Taylor 展開}\label{taylor} $f$ が $\overline D(a,r)$ 上連続で $D(a,r)$ 上正則とする．$|w-a|<r$ に対し
+\[
+ f(w)=\sum_{n=0}^\infty c_n(w-a)^n,\qquad
+ c_n=\frac1{2\pi\ii}\oint_{C(a,r)}\frac{f(z)}{(z-a)^{n+1}}\dd z.
+\]
+収束は任意の閉小円板 $\overline D(a,\rho)$ ($\rho<r$) 上で絶対一様である．
+\proofhead 第8回の積分公式に対し
+\[
+ \frac1{z-w}=\frac1{z-a}\frac1{1-(w-a)/(z-a)}
+ =\sum_{n=0}^\infty\frac{(w-a)^n}{(z-a)^{n+1}}.
+\]
+$|z-a|=r$，$|w-a|\le\rho<r$ において第 $n$ 項の絶対値は $\rho^n/r^{n+1}$ 以下である．右辺は公比 $\rho/r<1$ の等比級数なので $(z,w)$ について一様絶対収束する．$M=\max_{|z-a|=r}|f(z)|$ とすれば積をとっても各項は $M\rho^n/r^{n+1}$ 以下．定理\ref{uniformint}によって円周積分と級数の和を交換できる．
+\begin{align*}
+ f(w)&=\frac1{2\pi\ii}\oint_{C(a,r)}\sum_{n=0}^\infty
+ \frac{f(z)(w-a)^n}{(z-a)^{n+1}}\dd z\\
+ &=\sum_{n=0}^\infty\left(\frac1{2\pi\ii}\oint_{C(a,r)}\frac{f(z)}{(z-a)^{n+1}}\dd z\right)(w-a)^n.
+\end{align*}
+さらに ML 評価から $|c_n|\le M/r^n$．従って $\sum |c_n(w-a)^n|\le M\sum(\rho/r)^n$ となり，収束の主張も得られる．\proofend
+\st{定理}{正則性と解析性}\label{analyticiff} 開集合 $U$ 上の関数 $f$ が正則であることと，$U$ 上解析的であることは同値である．
+\proofhead $f$ が正則なら各 $a\in U$ について $\overline D(a,r)\subset U$ となる $r>0$ を選び定理\ref{taylor}を適用する．逆は解析学 I（ANA1-T-10.4）の冪級数の項別複素微分による．\proofend
+\st{系}{高階微分可能性}\label{allhigher} 正則関数は無限回複素微分可能であり，すべての高階導関数も正則である．Taylor 係数は
+\[
+ c_n=\frac{f^{(n)}(a)}{n!}
+\]
+に等しい．特に正則関数は実 $C^1$ 級である．
+\proofhead 定理\ref{analyticiff}と ANA1-T-10.4 より局所的にすべての階で項別微分できる．原点への平行移動によって係数の公式を得る．$f'$ は正則だから連続であり，ANA1-P-10.2 により実全微分 $Df(z)$ は $h\mapsto f'(z)h$ で与えられる．その作用素ノルムでの連続性と微分積分学 II の $C^1$ 級判定から結論が従う．\proofend
+\st{系}{展開半径の下界} $f\in\Hol(U)$，$a\in U$ とする．$R=\dist(a,\C\setminus U)$ とおき $U=\C$ のときは $R=\infty$ とする．Taylor 展開は $|z-a|<R$ で成立し，収束半径は少なくとも $R$ である．
+\proofhead $0<r<R$ について定理\ref{taylor}を適用する．係数は系\ref{allhigher}により $r$ に依存しない．任意の $z$ で $|z-a|<R$ なら $|z-a|<r<R$ なる $r$ を選べばよい．$R=\infty$ の場合も任意の有限の $r$ をとれる．\proofend
+\st{例題}{正則な冪級数展開の一意性} $f(z)=(1-z)^{-1}$ の $a\ne1$ における展開は
+\[
+ f(z)=\sum_{n=0}^\infty\frac{(z-a)^n}{(1-a)^{n+1}}\quad(|z-a|<|1-a|).
+\]
+実際，幾何級数から得られ，収束半径は $|1-a|$ である．$f$ の定義域を小さい円板に制限しても冪級数の収束半径は変わらない．従って前系の半径の下界が必ず等号になるわけではない．
+\st{例題}{三角関数の Taylor 展開} $f(z)=\sin z$ は整関数である．解析学 I の導関数の公式により
+\[
+ \sin(a+h)=\sin a\sum_{k\ge0}\frac{(-1)^kh^{2k}}{(2k)!}
+ +\cos a\sum_{k\ge0}\frac{(-1)^kh^{2k+1}}{(2k+1)!}.
+\]
+全複素平面で成立し，加法公式を Taylor 展開の一意性によって再確認できる．
+\st{例題}{実変数の滑らかさとの相違} 解析学 I 第8回の実関数 $u(x)=\ee^{-1/x^2}$ ($x\ne0$)，$u(0)=0$ は $C^\infty$ 級で全導関数が0において零となる．仮に原点近傍で正則な $f$ が実軸上 $u$ に一致すれば，系\ref{allhigher}の Taylor 展開を実軸に制限したとき全係数が0となる．実際 $f$ の高階複素導関数は実軸に沿った微分と一致する．従って $f$ は原点近傍で0となり，$u(x)>0$ ($x\ne0$) と矛盾する．
+\st{命題}{Taylor 展開の打切り誤差}\label{tail} 定理\ref{taylor}の仮定で $|w-a|\le\rho<r$ なら
+\[
+ \left|f(w)-\sum_{n=0}^Nc_n(w-a)^n\right|
+ \le M\frac{(\rho/r)^{N+1}}{1-\rho/r},\qquad M=\max_{|z-a|=r}|f(z)| .
+\]
+\proofhead $|c_n|\le M/r^n$ を尾部に適用し等比級数を評価する．\proofend
+\st{例題}{近似次数の選択} $|z|\le1$ で $f(z)=\ee^z$ の Taylor 近似を行う．$r=2$ とすれば $M=\ee^2$ なので誤差は $\ee^2 2^{-N}$ 以下．例えば誤差を $10^{-3}$ 未満とするには $N=13$ で十分である（これは最小次数を主張するものではない）．具体的な係数が未知でも境界上の評価から打切り誤差を制御できる．
+\st{命題}{境界値と Fourier 係数} $f$ が $\overline D(a,r)$ 上連続，内部で正則とする．$n\in\Z$ に対して
+\[
+ b_n=\frac1{2\pi}\int_0^{2\pi} f(a+r\ee^{\ii t})\ee^{-n\ii t}\dd t
+\]
+とおく．$n\ge0$ なら $b_n=r^nf^{(n)}(a)/n!$，$n<0$ なら $b_n=0$．
+\proofhead $n\ge0$ では定理\ref{taylor}の係数積分を円周パラメータで書き直す．$n=-m$ ($m\ge1$) なら，$\rho<r$ に対して Taylor 級数は半径 $\rho$ の円周上で一様収束し，$\ee^{m\ii t}$ を掛けて項別積分すると各項の周波数は $k+m>0$ なので全て0となる．$\rho\uparrow r$ で連続性とコンパクト性による一様収束を用いれば $b_{-m}=0$．\proofend
+\st{例題}{境界値からの微分の復元} 解析学 I 第12回の Fourier 係数と前命題を比較する．閉単位円板で連続かつ内部正則な関数について，境界関数 $h(t)=f(\ee^{\ii t})$ の負の周波数係数は消え，非負の周波数係数が Taylor 係数そのものである．例えば $h(t)=2+3\ee^{\ii t}+\ee^{3\ii t}$ なら $f'(0)=3$，$f''(0)=0$，$f'''(0)=6$．また $h$ が実数値であるなら $b_{-n}=\overline{b_n}$ であるため $n\ne0$ の係数はすべて0．Taylor 展開によって $f$ は定数となる．この結論には Fourier 級数の点ごとの収束定理を必要としない．
+\st{問}{複素微分と正則性} $f$ が領域上で正則なら $\Ree f,\Imm f$ は実 $C^\infty$ 級であることを示せ．
+\st{問}{Taylor 係数と円周半径} 半径 $r_1,r_2$ の閉円板がともに $U$ に含まれるとき，係数積分が一致することを Taylor 係数の一意性とホモトピー不変性の二通りで証明せよ．
+\st{問}{指数型の近似} $f$ が $|z|\le3$ の近傍で正則，$|f(z)|\le2$ ($|z|=3$) とする．$|z|\le1$ における Taylor 多項式の打切り誤差を評価せよ．

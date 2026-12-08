@@ -1,0 +1,51 @@
+\lecture{Cauchy の高階微分公式と評価}
+\st{定理}{高階微分の積分表示}\label{higherformula} $\overline D(a,r)\subset U$，$f\in\Hol(U)$，$|w-a|<r$ とする．$n\ge0$ に対して
+\[
+ f^{(n)}(w)=\frac{n!}{2\pi\ii}\oint_{C(a,r)}\frac{f(z)}{(z-w)^{n+1}}\dd z .
+\]
+\proofhead $w=a$ の場合は定理\ref{taylor}と系\ref{allhigher}による．一般の $w$ について $d=r-|w-a|>0$ とし $|h|<d/2$ とする．$\zeta\in C(a,r)$ なら $|\zeta-w|\ge d$ なので
+\[
+ \frac1{\zeta-w-h}=\sum_{n=0}^\infty\frac{h^n}{(\zeta-w)^{n+1}}
+\]
+は円周上で一様絶対収束する．$w+h$ に積分公式を適用して項別積分すれば，$w$ を中心とする Taylor 展開の係数が $\frac1{2\pi\ii}\oint f(z)/(z-w)^{n+1}\dd z$ となる．系\ref{allhigher}の係数公式から結論を得る．\proofend
+\st{定理}{Cauchy の評価}\label{cauchyestimate} $f$ が $\overline D(a,r)$ の近傍で正則で $|f(z)|\le M$ ($|z-a|=r$) なら
+\[
+ |f^{(n)}(a)|\le\frac{n! M}{r^n}\qquad(n\ge0).
+\]
+\proofhead 定理\ref{higherformula}の $w=a$ に定理\ref{ML}を適用する．円周の長さは $2\pi r$，核の絶対値は $r^{-n-1}$ なので積分の絶対値は $2\pi rMr^{-n-1}$ 以下である．\proofend
+\st{系}{開円板上の有界性からの評価} $f\in\Hol(D(a,R))$，$|f(z)|\le M$ ($|z-a|<R<\infty$) とする．任意の $n\ge0$ で $|f^{(n)}(a)|\le n!M/R^n$．
+\proofhead 任意の $0<r<R$ について定理\ref{cauchyestimate}を適用し $r\uparrow R$ とする．境界までの連続延長は必要ない．\proofend
+\st{補題}{コンパクト集合の一様近傍}\label{compactthick} 非空コンパクト集合 $K\subset U$（$U$ は開集合）に対し，ある $r>0$ が存在して
+\[
+ K_r=\{z\in\C:\dist(z,K)\le r\}\subset U
+\]
+となる．さらに $K_r$ はコンパクトである．
+\proofhead 各 $x\in K$ に対して $D(x,2r_x)\subset U$ となる $r_x>0$ を選ぶ．$D(x,r_x)$ の有限部分被覆をとり $r=\frac12\min_j r_{x_j}$ とする．距離の最小値は $K$ のコンパクト性によって達成される．$z\in K_r$ なら $|z-x|\le r$ なる $x\in K$ をとれ，ある $j$ で $|x-x_j|<r_{x_j}$．従って $|z-x_j|<2r_{x_j}$ である．距離関数は三角不等式から1-Lipschitzであるので $K_r$ は閉，$K$ の有界性から有界である．Heine--Borel の定理（位相空間論 第13回）でコンパクト性を得る．\proofend
+\st{系}{コンパクト集合上の導関数評価}\label{compactestimate} $K,K_r$ を補題\ref{compactthick}のように選ぶと任意の $f\in\Hol(U)$ と $n\ge0$ に対し
+\[
+ \max_{z\in K}|f^{(n)}(z)|\le \frac{n!}{r^n}\max_{w\in K_r}|f(w)|.
+\]
+\proofhead 任意の $z\in K$ の周りの半径 $r$ の閉円板が $K_r\subset U$ に含まれるので，定理\ref{cauchyestimate}を適用する．\proofend
+\st{例題}{高階微分公式による積分計算} $\oint_{C(0,2)}\ee^z/(z-1)^4\dd z$ を求めよ．
+\solutionhead $n=3$，$w=1$ として定理\ref{higherformula}を適用する．$\ee^z$ の第3導関数は $\ee^z$ なので積分は $2\pi\ii\ee/3!=\pi\ii\ee/3$ である．\proofend
+\st{例題}{正弦の積分} $\oint_{C(0,r)}\sin z/z^4\dd z$ ($r>0$) は $\sin^{(3)}(0)=-1$ により $-\pi\ii/3$．一方 $\oint\sin z/z^3\dd z=0$ である．このように局所的な導関数の値が円周積分を決定する．
+\st{例題}{微分作用素の有界性} $0<\rho<R$ に対し $f\in\Hol(D(0,R))$ とする．$r=(R+\rho)/2$ とおけば
+\[
+ \max_{|z|\le\rho}|f'(z)|\le\frac{2}{R-\rho}\max_{|w|\le r}|f(w)|.
+\]
+各 $z$ の周りに半径 $r-\rho$ の円をとって Cauchy 評価を適用した．解析学 I で扱った一般の連続微分可能関数空間では微分作用素は一様ノルムについて有界でないが，正則関数では領域を縮めることで一様な評価が得られる．
+\st{例題}{高階導関数の消失} $f\in\Hol(D(a,R))$，$f^{(m)}(z)=0$ が全点で成立するとする．$a$ での Taylor 係数は $n\ge m$ で0となる（零関数をさらに微分する）．従って $f$ はその円板上で次数 $m-1$ 以下の多項式である．
+\st{命題}{Cauchy 評価による Taylor 多項式の安定性} $f,g$ が $\overline D(a,r)$ の近傍で正則で，$\max_{|z-a|=r}|f(z)-g(z)|\le\varepsilon$ とする．Taylor 多項式を $P_N(f),P_N(g)$ とすると，$0\le\rho<r$ に対し
+\[
+ \max_{|z-a|\le\rho}|P_N(f)(z)-P_N(g)(z)|
+ \le\varepsilon\frac{1-(\rho/r)^{N+1}}{1-\rho/r}.
+\]
+\proofhead 差の Taylor 係数について $|f^{(n)}(a)-g^{(n)}(a)|/n!\le\varepsilon/r^n$ を定理\ref{cauchyestimate}から得る．有限和の三角不等式と等比和の公式を使う．特に $N$ によらない上界 $\varepsilon/(1-\rho/r)$ を得る．\proofend
+\st{例題}{導関数と関数値の誤差の関係} $f,g$ が $D(0,2)$ で正則で，$\sup_{|z|<2}|f(z)-g(z)|\le10^{-6}$ とする．$|a|\le1$ では半径 $r<1$ の閉円板が $D(0,2)$ に含まれるから
+\[
+ |f^{(k)}(a)-g^{(k)}(a)|\le k!10^{-6}/r^k.
+\]
+$r\uparrow1$ として $k!10^{-6}$ を得る．関数値の近似精度だけで導関数の近似精度を保証できる一方，高階になると階乗が現れる．半径を縮めることが不可欠であり，例えば単位円板で $f_n(z)=z^n/n$ は一様に0へ収束するが $f_n'(z)=z^{n-1}$ の円板全体の上限は1である．
+\st{問}{係数と境界値} $f$ が単位円板の近傍で正則で，$|f(z)|\le1$ ($|z|=1$) とする．$|f^{(n)}(0)|\le n!$ を示し，各 $n$ で等号を実現する関数を挙げよ．
+\st{問}{積分表示} $\oint_{C(0,2)}\cos z/(z-1)^3\dd z$ を求めよ．
+\st{問}{小円板への評価} $f\in\Hol(D(0,2))$，$\sup_{|z|<2}|f(z)|\le1$ とする．$|z|\le1$ における $|f^{(n)}(z)|$ の上界を求めよ（半径を1に近づけてよい）．

@@ -1,0 +1,39 @@
+\lecture{整関数と Liouville の定理}
+複素平面全体で正則な関数については，任意に大きな円板に Cauchy の評価を適用できる．この自由度が関数の大域的な増大と局所的な微分を結びつける．
+\st{定理}{Liouville の定理}\label{liouville} 有界な整関数は定数である．
+\proofhead $|f(z)|\le M$ ($z\in\C$) とする．任意の $a\in\C$ と $r>0$ について定理\ref{cauchyestimate}を適用すると $|f'(a)|\le M/r$．$r\to\infty$ とすれば $f'(a)=0$．$\C$ は連結なので命題\ref{derivzero}により $f$ は定数である．\proofend
+\st{定理}{多項式増大の特徴づけ}\label{polygrowth} 整関数 $f$ と整数 $m\ge0$ に対し，ある $C,R>0$ が存在し $|z|\ge R$ で $|f(z)|\le C|z|^m$ となるなら，$f$ は次数 $m$ 以下の多項式である．逆も成立する．
+\proofhead 任意の $n>m$ と $r\ge R$ について
+\[
+ |f^{(n)}(0)|\le n!Cr^{m-n}\longrightarrow0\quad(r\to\infty).
+\]
+従って $f$ の Taylor 展開で $n>m$ の係数は0である．整関数の Taylor 展開は全平面で成立する（第9回）ので $f$ は多項式である．逆に $f(z)=\sum_{k=0}^m a_kz^k$ なら $|z|\ge1$ において $|f(z)|\le(\sum |a_k|)|z|^m$ である．\proofend
+\st{系}{無限遠での極限} 整関数 $f$ が $|z|\to\infty$ で有限の極限 $L$ をもつなら $f\equiv L$ である．
+\proofhead ある $R>0$ に対し $|z|\ge R$ で $|f(z)|\le |L|+1$．閉円板 $|z|\le R$ 上でも連続性とコンパクト性により有界であるから，定理\ref{liouville}によって定数である．\proofend
+\st{定理}{代数学の基本定理}\label{fta} 任意の非定数複素係数多項式 $p(z)=\sum_{k=0}^n a_kz^k$ ($a_n\ne0,n\ge1$) は複素数の零点をもつ．
+\proofhead $z\ne0$ のとき
+\[
+ \frac{p(z)}{z^n}=a_n+\sum_{k=0}^{n-1}\frac{a_k}{z^{n-k}}\longrightarrow a_n\quad(|z|\to\infty).
+\]
+従ってある $R>0$ が存在し $|z|\ge R$ なら $|p(z)|\ge |a_n||z|^n/2$ である．仮に $p$ が零点をもたなければ $1/p$ は整関数であり，外部では上の評価により $|1/p(z)|\le 2/(|a_n||z|^n)\to0$．閉円板 $|z|\le R$ 上でも $|p|$ は正の最小値をとるので $1/p$ は有界である．Liouville の定理により $1/p$ は定数，その無限遠極限から0でなければならないが，逆数が0になることはない．矛盾である．\proofend
+\st{系}{多項式の一次式への分解} $p$ が次数 $n\ge1$ なら複素数 $\alpha_1,\ldots,\alpha_n$ が存在して $p(z)=a_n\prod_{j=1}^n(z-\alpha_j)$ となる．
+\proofhead 定理\ref{fta}により零点 $\alpha_1$ を選ぶ．$z^k-\alpha_1^k=(z-\alpha_1)\sum_{j=0}^{k-1}z^{k-1-j}\alpha_1^j$ なので，$p(\alpha_1)=0$ を使えば $p(z)=(z-\alpha_1)q(z)$，$q$ は次数 $n-1$ で最高次係数 $a_n$ の多項式である．次数について帰納法を適用する．環論の一般的な多項式論を仮定しない．\proofend
+\st{例題}{三角関数の複素平面上での増大} 実軸上で $|\sin x|\le1$ であるが，複素平面全体では $\sin z$ は有界でない．Liouville の定理だけでも従う．具体的に $z=\ii y$ なら $\sin(\ii y)=\ii\sinh y$ であり $|\sinh y|\to\infty$ ($y\to\infty$)．任意の有限次数の多項式増大条件も満たさない．実際，$\sin z$ の Taylor 展開には無限個の非零係数が存在するから定理\ref{polygrowth}の対偶を適用できる．
+\st{例題}{実部が有界な整関数} 整関数 $f$ の実部が上に有界なら $f$ は定数であることを示せ．
+\solutionhead $\Ree f\le M$ とすると $g=\exp f$ は整関数で $|g|\le\ee^M$．定理\ref{liouville}により $g$ は定数．$g'=f'\exp f=0$ で指数関数は零にならないから $f'=0$．命題\ref{derivzero}による．虚部が片側に有界な場合も $\pm\ii f$ を考えればよい．\proofend
+\st{例題}{値を避ける整関数} 整関数 $f$ の値域がある非空開円板 $D(a,r)$ と交わらないなら，$g(z)=1/(f(z)-a)$ は整関数かつ $|g|\le1/r$．Liouville の定理から $g$ は定数である．従って非定数整関数の値域は $\C$ で稠密である．この結果は値域が必ず全平面になるという主張ではない（$\exp z$ は0をとらない）．
+\st{命題}{多項式の根の有界性} $p(z)=z^n+a_{n-1}z^{n-1}+\cdots+a_0$ ($n\ge1$) の任意の零点 $\alpha$ は
+\[
+ |\alpha|\le1+\max_{0\le k<n}|a_k|
+\]
+を満たす．
+\proofhead $M=\max|a_k|$ とする．$|\alpha|>1+M$ と仮定すると $|\alpha|>1$ であり，$p(\alpha)=0$ から
+\[
+ |\alpha|^n\le M\sum_{k=0}^{n-1}|\alpha|^k
+ =M\frac{|\alpha|^n-1}{|\alpha|-1}<|\alpha|^n
+\]
+となって矛盾する．代数学の基本定理が零点の存在を保証するのに対して，この評価は零点が存在し得る領域を与える．\proofend
+\st{例題}{多項式の実数係数の場合} 零でない実係数多項式 $p$ に対し $p(\bar z)=\overline{p(z)}$ である．従って非実零点 $\alpha$ が存在すると $\bar\alpha$ も零点である．両者は異なるので一次因子を順に取り除くことにより，$p$ は $(z-\alpha)(z-\bar\alpha)=z^2-2\Ree(\alpha)z+|\alpha|^2$ で割り切れる．商は実係数である（係数の比較，または共役をとって商の一意性を用いる）．実零点では実一次因子を取り除くことができる．従って実係数多項式は実一次式と判別式が負の実二次式の積に分解できる（非零定数倍を許す）．
+\st{問}{有界な導関数} $f$ が整関数で $f'$ が有界なら，$f(z)=az+b$ と書けることを示せ．
+\st{問}{増大度が整数でない場合} $f$ が整関数で $|z|\ge R$ において $|f(z)|\le C|z|^{5/2}$ とする．$f$ が次数2以下の多項式であることを示せ．
+\st{問}{実部と虚部の評価} 整関数 $f$ について $\Ree f(z)\ge -M$ が全点で成立するとき定数であることを示せ．

@@ -1,0 +1,42 @@
+\lecture{対数と根の分枝}
+複素指数関数は $\C\setminus\{0\}$ への全射であるが単射ではない．各点で逆像を一つ選ぶだけでなく，正則な関数として選べる条件を調べる．
+\st{定義}{正則対数と分枝} 開集合 $U$ 上の零点をもたない正則関数 $f$ に対して $L\in\Hol(U)$ が $\ee^{L(z)}=f(z)$ を満たすとき，$L$ を $f$ の正則対数という．特に $f(z)=z$ のとき複素対数の分枝という．
+\st{定理}{正則対数の存在条件}\label{logcriterion} 領域 $U$ 上の零点をもたない正則関数 $f$ について次は同値である．
+\begin{enumerate}
+\item $f$ が正則対数をもつ．
+\item $f'/f$ が $U$ 上の原始関数をもつ．
+\item $U$ 内の任意の区分的 $C^1$ 閉曲線 $\gamma$ に対し $\oint_\gamma f'(z)/f(z)\dd z=0$．
+\end{enumerate}
+\proofhead (i)$\Rightarrow$(ii)：$\ee^L=f$ を微分して $L'\ee^L=f'$，従って $L'=f'/f$．(ii)$\Rightarrow$(i)：$G'=f'/f$ なる原始関数 $G$ をとる．積の微分により
+\[
+ (f\ee^{-G})'=\ee^{-G}(f'-fG')=0 .
+\]
+領域の連結性から $f\ee^{-G}=c$ は非零定数である．複素指数関数の全射性（極表示 $c=|c|\ee^{\ii\theta}$ から $c=\ee^{\log|c|+\ii\theta}$）により $\ee^d=c$ となる $d\in\C$ を選び $L=G+d$ とおけば $\ee^L=f$ である．(ii)$\Leftrightarrow$(iii) は定理\ref{pathindependent}．\proofend
+\st{系}{単連結領域上の対数} 単連結領域上の零点をもたない正則関数は正則対数をもつ．
+\proofhead 系\ref{allhigher}により $f'$ は正則であるから $f'/f$ は正則．定理\ref{simplycauchy}により原始関数が存在し，定理\ref{logcriterion}を適用する．\proofend
+\st{命題}{対数の分枝の差} 領域 $U$ 上で $L_1,L_2$ がともに $f$ の正則対数なら $L_1-L_2=2\pi\ii k$ ($k\in\Z$) が全点で成立する．逆に正則対数に $2\pi\ii k$ を加えれば正則対数である．
+\proofhead 指数関数の周期性から各点で $L_1-L_2\in2\pi\ii\Z$．連結集合の連続像は連結なので値は一定である．逆も周期性による．\proofend
+\st{例題}{切断平面の主値対数} $U=\C\setminus(-\infty,0]$ は $1$ に関して星形である．実際 $z\in U$ で虚部が非零なら $[1,z]$ の $1$ 以外の点の虚部は同符号であり，$z>0$ なら線分は正実軸上にある．従って正則対数 $L$ が存在し，$L(1)=0$ と規格化できる．$\Ree L(z)=\log|z|$ であり $\Imm L(z)$ は連続偏角である．$\Imm L(z)$ が $\pi$ または $-\pi$ になる点では $z$ は負実数となって矛盾する．連結性と $L(1)=0$ により $-\pi<\Imm L(z)<\pi$ である．よって
+\[
+ \operatorname{Log}z=\log|z|+\ii\operatorname{Arg}z,\qquad -\pi<\operatorname{Arg}z<\pi,
+ \qquad (\operatorname{Log}z)'=1/z .
+\]
+\st{例題}{対数の大域的な不存在} $\C\setminus\{0\}$ に正則対数が存在すれば $1/z$ の原始関数となるが，単位円周積分が $2\pi\ii$ なので矛盾する．一方 $D(a,r)$ ($r<|a|$) 上では原始関数の存在により任意の局所対数が得られる．
+\st{命題}{対数の冪級数}\label{logseries} $|z|<1$ で $L(z)=\sum_{n\ge1}(-1)^{n-1}z^n/n$ とおくと $\ee^{L(z)}=1+z$ であり，$L(0)=0$．
+\proofhead 冪級数の項別微分で $L'(z)=\sum_{n\ge0}(-z)^n=(1+z)^{-1}$．よって $(1+z)\ee^{-L(z)}$ の導関数は0．原点で値1であるので恒等的に1となる．\proofend
+\st{定理}{正則な根の分枝} $f$ が領域 $U$ 上で正則対数 $L$ をもつなら，任意の整数 $m\ge1$ について $g=\ee^{L/m}$ は $g^m=f$ を満たす正則関数である．連結領域上では任意の二つの正則な $m$ 乗根の比は一定の $m$ 乗根の1である．
+\proofhead 指数関数の加法公式によって $(\ee^{L/m})^m=\ee^L$．$g_1^m=g_2^m=f\ne0$ なら比 $g_1/g_2$ は連続で $m$ 乗して1となる．値域は有限集合だから連結性により定数である．\proofend
+\st{命題}{根の存在の必要十分条件}\label{rootcriterion} 零点をもたない正則関数 $f$ が領域 $U$ 上で正則な $m$ 乗根をもつことと，任意の区分的 $C^1$ 閉曲線 $\gamma$ について
+\[
+ \frac1{2\pi\ii}\oint_\gamma\frac{f'}f\dd z\in m\Z
+\]
+であることは同値である．
+\proofhead 根 $g$ が存在すれば $f'/f=mg'/g$．$g\circ\gamma$ は0を通らない区分的 $C^1$ 閉曲線なので，第7回の整数性を適用する．逆に一点 $a\in U$ と $b^m=f(a)$ なる $b$ を固定し
+\[
+ g(z)=b\exp\left(\frac1m\int_{\gamma_{a,z}}\frac{f'(w)}{f(w)}\dd w\right)
+\]
+と定める．二つの道の積分差は仮定から $2\pi\ii m$ の整数倍であり，指数の周期性により $g$ は一価である．各小円板では局所原始関数を用いて指数関数として表示できるから正則で $g'/g=f'/(mf)$．従って $(g^m/f)'=0$ となり，$a$ での値1から $g^m=f$．\proofend
+\st{例題}{対数をもたず根をもつ関数} $U=\C\setminus\{0\}$ で $f(z)=z^m$ は正則な $m$ 乗根 $z$ をもつが，正則対数をもたない．単位円上で $\oint f'/f\dd z=2\pi\ii m\ne0$ だからである．根の存在と対数の存在は同値でない．
+\st{問}{平方根の不存在} $\C\setminus\{0\}$ 上で $g(z)^2=z$ を満たす正則関数が存在しないことを命題\ref{rootcriterion}から示せ．
+\st{問}{対数の和} $|z|<1/2$ において $\operatorname{Log}(1+z)+\operatorname{Log}(1-z)=\operatorname{Log}(1-z^2)$ を示せ．
+\st{問}{根の分枝の個数} 単連結領域上で零点をもたない正則関数がちょうど $m$ 個の相異なる正則な $m$ 乗根をもつことを示せ．

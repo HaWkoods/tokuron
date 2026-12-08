@@ -1,0 +1,53 @@
+\lecture{巻き数}
+Cauchy の定理によれば閉曲線積分は適切な変形に対して不変である．$1/(z-a)$ の積分を用いて，閉曲線が点 $a$ の周りを何回巡るかを数として表す．
+\st{定義}{巻き数}\label{indexdef} 区分的 $C^1$ 閉曲線 $\gamma:[0,1]\to\C$ とその像 $K$ に属さない点 $a$ に対し
+\[
+ \Ind(\gamma,a)=\frac1{2\pi\ii}\oint_\gamma\frac{\dd z}{z-a}
+\]
+を $\gamma$ の $a$ に関する巻き数（指数）という．
+\st{定理}{巻き数の整数性}\label{indexinteger} $\Ind(\gamma,a)\in\Z$ である．
+\proofhead $J(t)=\int_0^t\gamma'(s)/(\gamma(s)-a)\dd s$ とおく．$J$ は連続で，各滑らかな部分では $J'=\gamma'/(\gamma-a)$．従って $G(t)=\ee^{-J(t)}(\gamma(t)-a)$ は各部分で
+\[
+ G'(t)=\ee^{-J(t)}\bigl(\gamma'(t)-J'(t)(\gamma(t)-a)\bigr)=0
+\]
+を満たす．実部・虚部の平均値の定理と分割点での連続性から $G$ は定数である．$J(0)=0$ だから $\gamma(t)-a=(\gamma(0)-a)\ee^{J(t)}$．閉曲線条件 $\gamma(1)=\gamma(0)$ と $\gamma(0)\ne a$ により $\ee^{J(1)}=1$．ANA1-P-9.6 の指数の周期性から $J(1)\in2\pi\ii\Z$ となる．\proofend
+\st{命題}{巻き数と連続偏角} 上の $J$ を用い，$\gamma(0)-a=|\gamma(0)-a|\ee^{\ii\theta_0}$ とすれば $\theta(t)=\theta_0+\Imm J(t)$ は連続な実関数で
+\[
+ \gamma(t)-a=|\gamma(t)-a|\ee^{\ii\theta(t)},\qquad
+ \theta(1)-\theta(0)=2\pi\Ind(\gamma,a).
+\]
+他の連続偏角との差は一定の $2\pi$ の整数倍である．
+\proofhead 定理\ref{indexinteger}の指数表示の絶対値をとると $|\gamma(t)-a|=|\gamma(0)-a|\ee^{\Ree J(t)}$．その商をとれば第一式．終点での差は $\Imm J(1)$．二つの偏角の差は連続で $2\pi\Z$ に値をとるので，区間の連結性から定数となる．\proofend
+\st{命題}{巻き数の局所定数性}\label{indexlocal} $a\mapsto\Ind(\gamma,a)$ は $\C\setminus K$ の各連結成分上で定数である．
+\proofhead $a\notin K$ に対し $d=\dist(a,K)>0$．$|h|<d/2$ なら命題\ref{kernelbound}と定理\ref{ML}から
+\[
+ |\Ind(\gamma,a+h)-\Ind(\gamma,a)|\le\frac{L(\gamma)|h|}{\pi d^2}.
+\]
+従って連続である．値は整数であるから連結集合の連続像は一点となる（位相空間論 TOP-T-14.3）．特に各点の十分小さい円板で一定となる．\proofend
+\st{命題}{無限遠成分での巻き数} $K\subset\overline D(0,R)$ なら，$|a|>R$ に対して
+\[
+ |\Ind(\gamma,a)|\le\frac{L(\gamma)}{2\pi(|a|-R)}.
+\]
+$\C\setminus K$ の非有界連結成分はただ一つであり，その上の巻き数は0である．
+\proofhead 評価は定理\ref{ML}と逆三角不等式による．十分大きな $|a|$ では右辺が1未満であるから整数性によって0となる．$\{|a|>R\}$ は任意の二点を円弧と動径方向の線分で結べるので連結である．非有界成分はこの集合と交わるから，これを含む一つの成分に限られる．命題\ref{indexlocal}より巻き数はその成分で0である．\proofend
+\st{命題}{巻き数の演算と変形} 同一の基点をもつ閉曲線 $\gamma,\eta$ が $a$ を通らないなら
+\[
+ \Ind(\gamma*\eta,a)=\Ind(\gamma,a)+\Ind(\eta,a),\quad
+ \Ind(\gamma^-,a)=-\Ind(\gamma,a).
+\]
+また $\gamma,\eta$ が $\C\setminus\{a\}$ でホモトピックなら巻き数は等しい．
+\proofhead 第一・第二式は曲線積分の加法性・反転．$1/(z-a)$ は $\C\setminus\{a\}$ 上で正則なので定理\ref{homotopy}を適用できる．\proofend
+\st{例題}{円周の巻き数} $r>0$ に対し
+\[
+ \Ind(C(c,r),a)=\begin{cases}1&|a-c|<r,\\0&|a-c|>r.\end{cases}
+\]
+内部は連結円板であり，中心 $a=c$ における値は命題\ref{circlepower}によって1．外部は非有界連結成分なので0．$k$ 周する円周では内部で $k$，外部で0となる．
+\st{例題}{二つの穴と巻き数} 互いに素な二つの閉円板の外周を正向きに一周する道を，両者を結ぶ道とその逆向きの道で連結する．結合部分の積分は相殺されるため，二つの円板内部の各点の巻き数は1，両円板外部で曲線像にない点の巻き数は0となる．片方の円周を逆向きに巡ればその内部の値は $-1$ となる．従って巻き数は単に閉曲線の内部・外部を判定するだけの数ではない．
+\st{例題}{一周と逆向きの一周} $\gamma(t)=\ee^{2\pi\ii t}$ とし，$\gamma*\gamma^-$ を考える．巻き数はすべての曲線外の点で0である．この道は $H(s,t)=\gamma((1-t)\min(2s,2-2s))$ によって定数道に変形できる．ただし一般の領域では巻き数がすべて0であることから零ホモトピー性が直ちに従うわけではない．本講義はこの同値性を仮定しない．
+\st{命題}{連続変形の定量的な十分条件} 二つの区分的 $C^1$ 閉曲線 $\gamma,\eta$ と点 $a$ について，$d=\min_t|\gamma(t)-a|>0$，$\max_t|\eta(t)-\gamma(t)|<d$ なら $\Ind(\gamma,a)=\Ind(\eta,a)$ である．
+\proofhead $H(s,t)=\gamma(s)+t(\eta(s)-\gamma(s))$ と定める．逆三角不等式により $|H(s,t)-a|\ge d-t|\eta(s)-\gamma(s)|>0$．従って $H$ は $\C\setminus\{a\}$ 内の閉曲線のホモトピーである．第6回の定理を $1/(z-a)$ に適用する．\proofend
+\st{例題}{摂動された円周} $0<\varepsilon<1$ として $\gamma(t)=\ee^{2\pi\ii t}+\varepsilon\ee^{-4\pi\ii t}$ を考える．$\gamma$ の0に関する巻き数は1である．実際，単位円と比較した差の絶対値は $\varepsilon<1$．また $|a|<1-\varepsilon$ の全点で巻き数は1である（$\gamma$ の像は $|z|\ge1-\varepsilon$ に含まれるため）．$|a|>1+\varepsilon$ では0である．曲線の自己交叉の有無や具体的な形を調べなくても，巻き数を決定できる場合がある．
+\st{例題}{多角形による近似} $\gamma$ が $a$ を通らない区分的 $C^1$ 閉曲線とする．$t_j=j/N$ における $\gamma(t_j)$ を順に線分で結んだ閉折線 $P_N$ を，同じ時間区間 $[t_j,t_{j+1}]$ に線形にパラメータ表示する．$\gamma$ の一様連続性により，任意の $\varepsilon>0$ について十分大きな $N$ で，同一区間内の任意の二点の像の距離は $\varepsilon$ 未満になる．従って $P_N(t)$ は区間の両端の像の凸結合なので $|P_N(t)-\gamma(t)|<\varepsilon$．$\varepsilon<\min_t|\gamma(t)-a|$ とすれば上の命題から $\Ind(P_N,a)=\Ind(\gamma,a)$．これは積分値の連続性を導関数の近似からでなく，ホモトピーから得る例である．
+\st{問}{楕円の巻き数} $p,q>0$ として $\gamma(t)=p\cos(2\pi t)+\ii q\sin(2\pi t)$ の0に関する巻き数を求めよ．（円周への線形ホモトピーを考えよ．）
+\st{問}{指数関数の像の閉曲線} 区分的 $C^1$ 閉曲線 $\gamma$ に対し $\eta=\exp\circ\gamma$ の0に関する巻き数を求めよ．
+\st{問}{積の巻き数} 0を通らない二つの閉曲線 $\gamma,\eta$ に対し，点ごとの積 $t\mapsto\gamma(t)\eta(t)$ の0に関する巻き数が和になることを示せ．
