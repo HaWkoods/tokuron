@@ -7294,8 +7294,8 @@ theorem interval_dot_integrationByParts_local {n : ℕ} (T V : ℝ → V n)
     dot_continuous.comp_continuousOn (hdT.prodMk hcV)
   have h₂ : ContinuousOn (fun t => dot (T t) (deriv V t)) (Icc a b) :=
     dot_continuous.comp_continuousOn (hcT.prodMk hdV)
-  have hi₁ := h₁.intervalIntegrable_of_Icc hab
-  have hi₂ := h₂.intervalIntegrable_of_Icc hab
+  have hi₁ : IntervalIntegrable (fun t => dot (deriv T t) (V t)) volume a b := h₁.intervalIntegrable_of_Icc hab
+  have hi₂ : IntervalIntegrable (fun t => dot (T t) (deriv V t)) volume a b := h₂.intervalIntegrable_of_Icc hab
   have h := intervalIntegral.integral_eq_sub_of_hasDerivAt
     (f := fun t => dot (T t) (V t))
     (f' := fun t => dot (deriv T t) (V t)+dot (T t) (deriv V t))
@@ -7378,7 +7378,7 @@ theorem smooth_cutoff_extension {E F : Type*}
   obtain ⟨W,hW,hKW,hWU⟩ := hK.exists_isOpen_closure_subset
     (hU.mem_nhdsSet.mpr hKU)
   obtain ⟨φ,hφ,hφrange,hφsupp,hφone⟩ :=
-    exists_contDiff_support_eq_eq_one_iff (n:=∞) hU isClosed_closure hWU
+    exists_contDiff_support_eq_eq_one_iff (n:=⊤) hU isClosed_closure hWU
   let g := fun x => φ x • f x
   have hg : ContDiff ℝ ∞ g := by
     apply contDiff_iff_contDiffAt.mpr
@@ -7417,10 +7417,11 @@ theorem t2_2_local_smooth_length {n : ℕ} (γ : ℝ → V n)
     apply intervalIntegral.integral_congr
     intro t ht
     rw [uIcc_of_le hab.le] at ht
+    change enorm (deriv γ t) = enorm (deriv g t)
     rw [hd t ht]
   rw [curveLength_congr γ g a b hEq,hI]
   exact t2_2_global_C1_length g a b hab (hg.differentiable (by simp))
-    ((hg.of_le (show (1:ℕ∞ω) ≤ ∞ by simp)).continuous_deriv_one)
+    ((hg.of_le (m:=1) (by simp)).continuous_deriv_one)
 
 -- The manuscript's local definition of a smooth curve gives a
 -- smooth map on the union of its local extension neighborhoods.
@@ -7500,8 +7501,8 @@ theorem timeVelocity_parameter_derivative (F : ℝ × ℝ → V3)
     (hasDerivAt_id e).prodMk (hasDerivAt_const e t)
   have hD : DifferentiableAt ℝ (fderiv ℝ F) (e,t) :=
     (hF.contDiffAt.fderiv_right (m:=1) (by simp)).differentiableAt (by simp)
-  exact (hD.hasFDerivAt.comp_hasDerivAt e h).clm_apply
-    (hasDerivAt_const e ((0,1):ℝ×ℝ))
+  simpa only [timeVelocity,mixedVelocity,Function.comp_apply,map_zero,add_zero] using
+    (hD.hasFDerivAt.comp_hasDerivAt e h).clm_apply (hasDerivAt_const e ((0,1):ℝ×ℝ))
 
 theorem variationVelocity_time_derivative (F : ℝ × ℝ → V3)
     (hF : ContDiff ℝ ∞ F) (e t : ℝ) :
@@ -7519,7 +7520,7 @@ theorem variationVelocity_time_derivative (F : ℝ × ℝ → V3)
     (hasDerivAt_const t ((1,0):ℝ×ℝ))
   have hh' : HasDerivAt (variationVelocity F e)
       (fderiv ℝ (fderiv ℝ F) (e,t) (0,1) (1,0)) t := by
-    simpa only [zero_add,map_zero] using hh
+    simpa only [variationVelocity,Function.comp_apply,map_zero,add_zero] using hh
   rw [he] at hh'
   exact hh'
 
@@ -7531,7 +7532,7 @@ theorem realCurveLength_eq_speedIntegral {n : ℕ} (γ : ℝ → V n)
     realCurveLength γ a b = speedIntegral γ a b := by
   unfold realCurveLength
   rw [t2_2_global_C1_length γ a b hab (hγ.differentiable (by simp))
-    ((hγ.of_le (show (1:ℕ∞ω) ≤ ∞ by simp)).continuous_deriv_one)]
+    ((hγ.of_le (m:=1) (by simp)).continuous_deriv_one)]
   have hn : 0 ≤ speedIntegral γ a b := by
     unfold speedIntegral
     apply intervalIntegral.integral_nonneg hab.le
@@ -7558,8 +7559,10 @@ theorem smoothFamily_firstVariation (F : ℝ × ℝ → V3)
   have hv := timeVelocity_smooth F hF
   have hw := mixedVelocity_smooth F hF
   have hVs : ContDiff ℝ ∞ V := by
-    exact (variationVelocity_smooth F hF).comp (by fun_prop)
-  have hT0 : ContDiff ℝ ∞ (fun s => F (0,s)) := hF.comp (by fun_prop)
+    have hp : ContDiff ℝ ∞ (fun t : ℝ => ((0:ℝ),t)) := by fun_prop
+    exact (variationVelocity_smooth F hF).comp hp
+  have hp : ContDiff ℝ ∞ (fun t : ℝ => ((0:ℝ),t)) := by fun_prop
+  have hT0 : ContDiff ℝ ∞ (fun s => F (0,s)) := hF.comp hp
   have hTs : ContDiff ℝ 1 T := by
     apply contDiff_iff_contDiffAt.mpr
     intro t
@@ -7577,11 +7580,13 @@ theorem smoothFamily_firstVariation (F : ℝ × ℝ → V3)
   have heq : velocityLengthVariation v a b =
       (fun e => realCurveLength (fun t => F (e,t)) a b) := by
     funext e
-    have hs : ContDiff ℝ ∞ (fun t => F (e,t)) := hF.comp (by fun_prop)
+    have hp' : ContDiff ℝ ∞ (fun t : ℝ => (e,t)) := by fun_prop
+    have hs : ContDiff ℝ ∞ (fun t => F (e,t)) := hF.comp hp'
     rw [realCurveLength_eq_speedIntegral _ a b hab hs]
     unfold velocityLengthVariation speedIntegral
     apply intervalIntegral.integral_congr
     intro t ht
+    change enorm (timeVelocity F e t) = enorm (deriv (fun s => F (e,s)) t)
     rw [timeVelocity_eq_deriv F e t (hF.differentiable (by simp) _)]
   rw [heq] at h
   exact h
