@@ -4777,6 +4777,72 @@ theorem levelTangent_eq_kernel {S : Set V3} (C : SurfaceChart S)
       ((fderiv ℝ f (C.X q)).toLinearMap.ker : Set V3) := by
   rw [t7_2_tangent_range C q hq,chartTangent_eq_levelKernel C q hq f c hf hreg hlevel]
 
+
+/-! Connect the tangent-space construction to a genuine Gauss map on
+the surface. The input normal is the smooth unit normal of the notes. -/
+
+def chartNormalOfGlobal {S : Set V3} (C : SurfaceChart S)
+    (n : V3 → V3) (hn : GlobalNormal S n) : ChartUnitNormal C where
+  field := n ∘ C.X
+  smooth := hn.1 C
+  unit := fun q hq => (hn.2 _ (C.W_subset (C.mapsTo hq))).1
+  orthogonal := by
+    intro q hq a
+    have ht : fderiv ℝ C.X q a ∈ tangentVelocities S (C.X q) := by
+      rw [t7_2_tangent_range C q hq]
+      exact ⟨a,rfl⟩
+    exact (dot_comm _ _).trans
+      ((hn.2 _ (C.W_subset (C.mapsTo hq))).2 _ ht)
+
+-- The derivative of the Gauss map along an actual coordinate curve
+-- is minus the shape operator applied to the velocity.
+theorem chartShapeOperator_along_curve {S : Set V3} {C : SurfaceChart S}
+    (N : ChartUnitNormal C) (c : ℝ → V2) (t : ℝ)
+    (hc : DifferentiableAt ℝ c t) (ht : c t ∈ C.U) :
+    HasDerivAt (N.field ∘ c)
+      (-(chartShapeOperator N (c t) ht
+        (chartTangentEquiv C (c t) ht (deriv c t)) : V3)) t := by
+  rw [chartShapeOperator_apply,neg_neg]
+  exact ((N.smooth.contDiffAt (C.openU.mem_nhds ht)).differentiableAt
+    (by simp)).hasFDerivAt.comp_hasDerivAt t hc.hasDerivAt
+
+-- Normal curvature identity for an actual twice-differentiable
+-- chart curve, with the second form of the genuine shape operator.
+theorem t11_3_chart_normal_acceleration {S : Set V3} {C : SurfaceChart S}
+    (N : ChartUnitNormal C) (c : ℝ → V2) (t : ℝ)
+    (hc : ContDiffAt ℝ 2 c t) (ht : c t ∈ C.U) :
+    dot (deriv (deriv (C.X ∘ c)) t) (N.field (c t)) =
+      chartSecondForm N (c t) ht
+        (chartTangentEquiv C (c t) ht (deriv c t))
+        (chartTangentEquiv C (c t) ht (deriv c t)) := by
+  have hcd := hc.differentiableAt (by norm_num)
+  have hX : ContDiffAt ℝ 2 C.X (c t) :=
+    (C.smooth.contDiffAt (C.openU.mem_nhds ht)).of_le (by simp)
+  have hγ := hX.comp t hc
+  have hT : HasDerivAt (deriv (C.X ∘ c)) (deriv (deriv (C.X ∘ c)) t) t :=
+    (hγ.deriv_right (m:=1) (by norm_num)).differentiableAt (by norm_num) |>.hasDerivAt
+  have hn := chartShapeOperator_along_curve N c t hcd ht
+  have hmem : ∀ᶠ s in 𝓝 t, c s ∈ C.U :=
+    hcd.continuousAt (C.openU.mem_nhds ht)
+  have hdiff : ∀ᶠ s in 𝓝 t, DifferentiableAt ℝ c s :=
+    (hc.of_le (show (1:ℕ∞ω) ≤ 2 by norm_num)).eventually_differentiableAt_one
+  have ho : (fun s => dot (deriv (C.X ∘ c) s) ((N.field ∘ c) s)) =ᶠ[𝓝 t]
+      fun _ => (0:ℝ) := by
+    filter_upwards [hmem,hdiff] with s hs hds
+    have hXs := (C.smooth.contDiffAt (C.openU.mem_nhds hs)).differentiableAt (by simp)
+    rw [(hXs.hasFDerivAt.comp_hasDerivAt s hds.hasDerivAt).deriv]
+    exact N.orthogonal _ hs _
+  have h := t11_3_derivative_normal hT hn ho
+  have hvel : deriv (C.X ∘ c) t = fderiv ℝ C.X (c t) (deriv c t) :=
+    (hX.differentiableAt (by norm_num)).hasFDerivAt.comp_hasDerivAt t hcd.hasDerivAt |>.deriv
+  rw [hvel] at h
+  change dot (deriv (deriv (C.X ∘ c)) t) (N.field (c t)) =
+    dot (chartShapeOperator N (c t) ht (chartTangentEquiv C (c t) ht (deriv c t)) : V3)
+      (fderiv ℝ C.X (c t) (deriv c t))
+  rw [h,← neg_one_smul ℝ,dot_smul_right,
+    dot_comm (fderiv ℝ C.X (c t) (deriv c t))]
+  ring
+
 end
 end Tokuron.CUR
 
@@ -5136,4 +5202,7 @@ namespace Tokuron.CUR
 #print axioms metricGaussCurvature_eq_shapeEntries
 #print axioms chartTangent_eq_levelKernel
 #print axioms levelTangent_eq_kernel
+#print axioms chartNormalOfGlobal
+#print axioms chartShapeOperator_along_curve
+#print axioms t11_3_chart_normal_acceleration
 end Tokuron.CUR
