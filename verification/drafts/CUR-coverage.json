@@ -70,7 +70,7 @@
   "partial_candidate_count": 105,
   "unformalized_count": 0,
   "complete_verified_count": 0,
-  "execution": "Run 62 had seven errors, eight sorryAx-dependent declarations out of 483. Polygon length/variation equality and additivity, affine reparameterization, joined partitions audited clean. Fixed errors in 82a4c517; added real-valued distance axioms and geometric tangent initial data existence in 10f832da. Runs 64–65 pending. Last wholly successful revision run 48. Do not submit or request VS Code execution before faithful completion and successful audit.",
+  "execution": "Run 65: 4 errors and 5 sorryAx-dependent declarations out of 487. Fixed triangle inequality binder order and real-distance conversion. Added common-chart geometric uniqueness and actual compact coordinate variations, mixed velocity derivative and fundamental-lemma test-field candidates. Runs 67–70 pending. Last wholly successful fixed revision run 48. No user submission or VS Code execution request before complete faithful semantic coverage and successful audit.",
   "audit_declarations": [
     "V",
     "V2",
@@ -558,7 +558,13 @@
     "realIntrinsicDistance",
     "p15_12_actual_real_distance_axioms",
     "p15_12_actual_real_local_bound",
-    "p15_3_actual_geodesic_from_tangent"
+    "p15_3_actual_geodesic_from_tangent",
+    "p15_3_actual_geodesic_geometric_unique",
+    "chartVariation",
+    "chartVariation_admissible",
+    "chartTestField_tangent",
+    "chartVariation_velocity_derivative",
+    "chartStationarity_detects_tangent"
   ],
   "targets": [
     {
@@ -2395,7 +2401,8 @@
         "p15_3_actual_geodesic_local_exists",
         "chartGeodesic_state_derivative",
         "p15_3_actual_geodesic_local_unique",
-        "p15_3_actual_geodesic_from_tangent"
+        "p15_3_actual_geodesic_from_tangent",
+        "p15_3_actual_geodesic_geometric_unique"
       ],
       "statement_tex": "初期点と非零初期接ベクトルに対し，十分小さい時間区間に一意な測地線が存在する．",
       "source": {
@@ -2413,7 +2420,12 @@
       "declarations": [
         "fundamental_variation_lemma",
         "interval_dot_integrationByParts",
-        "length_firstVariation_velocity"
+        "length_firstVariation_velocity",
+        "chartVariation",
+        "chartVariation_admissible",
+        "chartTestField_tangent",
+        "chartVariation_velocity_derivative",
+        "chartStationarity_detects_tangent"
       ],
       "statement_tex": "単位速度曲線の固定端点を保つ任意の滑らかな曲面内変分について長さの第一変分が零であることと，測地線であることは同値である．",
       "source": {
@@ -2589,7 +2601,8 @@
     "Continuation: local chart normal and parallel-coordinate ODE existence/uniqueness verified at declaration level in run 46. Fixed remaining six diagnostic errors. Added candidates for polygon length bound, constant path and distance separation, chart segment admissibility, Euclidean-coordinate local distance comparison. Full concatenation, reversal, finite global paths, stationary variations and endpoint cases remain. Latest additions unverified.",
     "Continuation: run 48 clean; run 51 had one remaining local comparison error, repaired explicitly. Added reversal and equivalence of manuscript polygonal length with Mathlib ordered-set variation, yielding candidate additivity. Path concatenation, global finiteness, variational theorem, endpoint generality and full manuscript correspondence still require completion. User expressly requests withholding VS Code execution until submission-worthy.",
     "Continuation: run 59 verified local comparison and symmetry of intrinsic distance; one remaining edist orientation error repaired. Added actual concatenation of admissible piecewise smooth paths with affine reparameterized partitions, length additivity and triangle inequality, and global finite distance via connectedness and chart-local finiteness. These later candidates are pending diagnostic and semantic review. Endpoint theory, variation theorems, full 105-item audit remain.",
-    "Continuation: run 62 certified the polygon length/variation bridge and interval additivity, affine invariance and joined partitions at declaration level. Corrected remaining errors in joining and triangle inequality; added candidate real distance axioms/local bound and geometric tangent-vector initial data existence. Latest proof candidates await execution. General local uniqueness across charts, endpoint generality, full first variation theorem, and all 105 semantic correspondences remain to be audited."
+    "Continuation: run 62 certified the polygon length/variation bridge and interval additivity, affine invariance and joined partitions at declaration level. Corrected remaining errors in joining and triangle inequality; added candidate real distance axioms/local bound and geometric tangent-vector initial data existence. Latest proof candidates await execution. General local uniqueness across charts, endpoint generality, full first variation theorem, and all 105 semantic correspondences remain to be audited.",
+    "Run 65 verified actual joined paths/length and geometric tangent initial-data existence. Remaining distance errors corrected. New candidate arbitrary-geodesic common-chart uniqueness and compact coordinate variation realization, mixed derivative and detection of tangent acceleration do not yet prove full stationary-length theorem: local derivative-under-integral and patching/general interval issues remain. All latest candidates unverified. User explicitly requests no interim submission/VS Code instructions and no progress messages until ready."
   ],
   "diagnostic_runs": [
     {
@@ -3194,10 +3207,29 @@
       "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
       "lean": "4.36.0",
       "remarks": "Length/variation bridge, additivity, affine reparameterization and joinPartition all audited clean. Remaining errors in conditional simplification, numeric endpoint reductions, missing sInf addition API. Repaired using explicit if_pos/if_neg, endpoint normalization and pinned Mathlib ENNReal.iInf_add/add_iInf in 82a4c517."
+    },
+    {
+      "source_commit": "10f832da2047d36dcfc3ac30c2545276987c65f5",
+      "run_id": 47978509630,
+      "workflow_run_number": 65,
+      "job_id": 147181800400,
+      "outcome": "compile_failed",
+      "error_count": 4,
+      "audit_output_count": 487,
+      "failed_audit_declarations": [
+        "intrinsicDistance_triangle",
+        "p15_12_actual_global_finiteness",
+        "p15_12_actual_pathConnected_finiteness",
+        "p15_12_actual_real_distance_axioms",
+        "p15_12_actual_real_local_bound"
+      ],
+      "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "lean": "4.36.0",
+      "remarks": "Joined surface paths, length and existence from arbitrary nonzero tangent initial data audited clean. Corrected indexed infimum binder order and explicit nonnegativity in ad2440ab."
     }
   ],
-  "current_code_blob": "c62290eb570ba8c04a93f7ac7f38b55ed73833d6",
-  "current_code_commit": "10f832da2047d36dcfc3ac30c2545276987c65f5",
+  "current_code_blob": "b57c392f47998787fa30b94a09f7f13248a5fa8a",
+  "current_code_commit": "b29612f2db53bbcd2bf61d77655f3f713c44060c",
   "pending_diagnostic_runs": [
     {
       "source_commit": "6cca41f97f0ed3d0c55c23607a16657877e09121",
@@ -3260,8 +3292,20 @@
       "run_id": 47978372376
     },
     {
-      "source_commit": "10f832da2047d36dcfc3ac30c2545276987c65f5",
-      "run_id": 47978509630
+      "source_commit": "ad2440abdc1bb8319c85ca886a6890e3f34f9138",
+      "run_id": 47982800076
+    },
+    {
+      "source_commit": "7ab5cd8a174f351143a40bbb042ffa3fea5a047d",
+      "run_id": 47982887409
+    },
+    {
+      "source_commit": "a385b72627a90004caf5241f8034a7aacf1af3b6",
+      "run_id": 47983035448
+    },
+    {
+      "source_commit": "b29612f2db53bbcd2bf61d77655f3f713c44060c",
+      "run_id": 47983059346
     }
   ]
 }
