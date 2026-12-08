@@ -70,7 +70,7 @@
   "partial_candidate_count": 105,
   "unformalized_count": 0,
   "complete_verified_count": 0,
-  "execution": "Run 48 succeeded, exit 0, all 441 audits clean. Runs 49 and 51 failed with 3 and 1 errors respectively; subsequent fixes committed. New reversal and ordered-set variation bridge proof candidates await runs 52–55. No target promoted; do not send user a VS Code execution request or submission code until all manuscript claims are faithfully formalized and the immutable complete version passes compilation and audit.",
+  "execution": "Run 48 remains confirmed successful with 441 clean audits. Run 53 verified finite-sum reversal but failed in involution, reverse-path smooth-piece endpoint elaboration and the earlier bound. Repairs committed; run 57 pending. User must not receive VS Code command or submission until full faithful semantic coverage and successful execution/audit.",
   "audit_declarations": [
     "V",
     "V2",
@@ -746,7 +746,16 @@
       "lecture": 2,
       "status": "partial_candidate_unexecuted",
       "declarations": [
-        "speedIntegral_add"
+        "speedIntegral_add",
+        "partitionNatural",
+        "partitionNatural_monotone",
+        "partitionNatural_image",
+        "lifted_edist_eq",
+        "polygonLength_eq_variation_range",
+        "finite_subset_partition_range",
+        "curveLength_eq_variation",
+        "curveLength_add",
+        "curveLength_congr"
       ],
       "statement_tex": "$a<c<b$ とすると $C^1$ 級曲線について $L(\\gamma|_{[a,b]})=L(\\gamma|_{[a,c]})+L(\\gamma|_{[c,b]})$ が成り立つ．また正則でなくても長さ公式は成立する．",
       "source": {
@@ -3061,10 +3070,28 @@
       "remarks": "Only final nonlinear inequality in local distance bound failed; explicit nonnegative multiplication proof added in 83f73dd.",
       "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
       "lean": "4.36.0"
+    },
+    {
+      "source_commit": "98238d3bbb9524d781a80ba18a3f61939de7d263",
+      "run_id": 47970916060,
+      "workflow_run_number": 53,
+      "job_id": 147156477622,
+      "outcome": "compile_failed",
+      "error_count": 5,
+      "failed_audit_declarations": [
+        "p15_12_actual_local_distance_bound",
+        "reversePartition_involutive",
+        "curveLength_reverse",
+        "reverseSurfacePath",
+        "intrinsicDistance_comm"
+      ],
+      "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "lean": "4.36.0",
+      "remarks": "Polygon reversal finite-sum equality audited clean. Other reversal errors addressed in 17179843; local comparison fixed separately in 83f73dd."
     }
   ],
-  "current_code_blob": "f8ce4a0077ffca2c57870c686f594e28e7c11910",
-  "current_code_commit": "83f73dd3aec05d0ed0676049b2f5ff04fe19202c",
+  "current_code_blob": "ec8d8fdd2298a732711389a85d78ceda455abd46",
+  "current_code_commit": "17179843e00089c0f995e8ab860bc0a6548be38e",
   "pending_diagnostic_runs": [
     {
       "source_commit": "6cca41f97f0ed3d0c55c23607a16657877e09121",
@@ -3107,16 +3134,16 @@
       "run_id": 47970853753
     },
     {
-      "source_commit": "98238d3bbb9524d781a80ba18a3f61939de7d263",
-      "run_id": 47970916060
-    },
-    {
       "source_commit": "45a7936653ee0c79e20511b313cbd7871c30a9c3",
       "run_id": 47971091897
     },
     {
       "source_commit": "83f73dd3aec05d0ed0676049b2f5ff04fe19202c",
       "run_id": 47971228665
+    },
+    {
+      "source_commit": "17179843e00089c0f995e8ab860bc0a6548be38e",
+      "run_id": 47971386051
     }
   ]
 }
