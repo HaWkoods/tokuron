@@ -556,15 +556,36 @@
         "例": 1
       },
       "total": 230,
-      "production_status": "first_draft_unpublished_pending_full_audits",
+      "production_status": "first_draft_preview_published_pending_full_audits",
       "unresolved_explicit_refs": [],
       "prior_reference_audit": "pending",
       "pdf_review": {
-        "status": "first_draft_local_visual_review_unpublished",
+        "status": "first_draft_rebuilt_reviewed_preview_published",
         "pages": 30,
         "paper": "A4",
         "local_pdf_blob_sha": "c12723b57ee0c9d9a891e022ba028a6ab0cea14d",
-        "notes": "共通体裁A4 11pt、pLaTeX二回とdvipdfmx Harano Aji map成功。全頁縮小目視後、末尾に作用素の表示行列を増補し最終ページを再確認。Overfull・未解決参照・欠落文字警告なし。フォントサイズ代替警告あり。全件意味照合・独立数学査読・先行参照監査未完了。"
+        "notes": "共通体裁A4 11pt、pLaTeX二回とdvipdfmx Harano Aji map成功。全頁縮小目視後、末尾に作用素の表示行列を増補し最終ページを再確認。Overfull・未解決参照・欠落文字警告なし。フォントサイズ代替警告あり。全件意味照合・独立数学査読・先行参照監査未完了。",
+        "published_path": "docs/pdf-revised/RING.pdf",
+        "published_pdf_blob_sha": "a407f7674fbebbffafcf157ff88c94dc083f9867",
+        "published_as": "初稿確認版・執筆中",
+        "publication_rebuild": {
+          "source_files_match": true,
+          "common_preamble_sha": "862e56b39be02b6168faec09688a232c9bd5b9fe",
+          "common_layout_sha": "b21c84b7a3940f22c1c9ff56be678cc26b07c7de",
+          "prior_attachment_blob_sha": "67c606904d8d564a55ac7fb11d9f0905879eb830",
+          "prior_recorded_blob_sha": "c12723b57ee0c9d9a891e022ba028a6ab0cea14d",
+          "extracted_text_equal": true,
+          "all_pages_visual_review": "縮小画像による全30頁の確認",
+          "fonts_embedded": true,
+          "bytes": 360542
+        }
+      },
+      "pdf_preview": {
+        "path": "docs/pdf-revised/RING.pdf",
+        "blob_sha": "a407f7674fbebbffafcf157ff88c94dc083f9867",
+        "pages": 30,
+        "paper": "A4",
+        "status": "first_draft_preview_published"
       }
     }
   ],
