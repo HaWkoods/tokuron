@@ -7669,6 +7669,146 @@ theorem smoothFamily_firstVariation_local (F : ℝ × ℝ → V3)
     rw [curveLength_congr _ _ a b (hslice e heU).symm]
   exact h.congr_of_eventuallyEq hL
 
+
+-- Actual geometric admissibility on a compact interval. Smoothness
+-- is required only on an open neighborhood of the central slice.
+structure SurfaceVariation (S : Set V3) (γ : ℝ → V3)
+    (a b : ℝ) where
+  F : ℝ × ℝ → V3
+  O : Set (ℝ × ℝ)
+  openO : IsOpen O
+  central : ({0}:Set ℝ) ×ˢ Icc a b ⊆ O
+  smooth : ContDiffOn ℝ ∞ F O
+  initial : ∀ t, F (0,t) = γ t
+  radius : ℝ
+  radius_pos : 0 < radius
+  stays : ∀ e ∈ Ioo (-radius) radius, ∀ t ∈ Icc a b, F (e,t) ∈ S
+  fixed_left : ∀ᶠ e : ℝ in 𝓝 0, F (e,a) = F (0,a)
+  fixed_right : ∀ᶠ e : ℝ in 𝓝 0, F (e,b) = F (0,b)
+
+theorem surfaceVariation_tangent {S : Set V3} {γ : ℝ → V3} {a b : ℝ}
+    (V : SurfaceVariation S γ a b) (t : ℝ) (ht : t ∈ Icc a b) :
+    variationVelocity V.F 0 t ∈ tangentVelocities S (γ t) := by
+  let l : ℝ → ℝ×ℝ := fun e => (e,t)
+  have hl : ContDiff ℝ ∞ l := by dsimp [l]; fun_prop
+  have hO : IsOpen (l ⁻¹' V.O) := V.openO.preimage hl.continuous
+  have h0 : (0:ℝ) ∈ l ⁻¹' V.O := V.central ⟨by simp,ht⟩
+  have h0r : (0:ℝ) ∈ Ioo (-V.radius) V.radius := ⟨by linarith [V.radius_pos],V.radius_pos⟩
+  obtain ⟨δ,hδ,hball⟩ := Metric.mem_nhds_iff.mp
+    ((hO.inter isOpen_Ioo).mem_nhds (show (0:ℝ) ∈ (l ⁻¹' V.O) ∩ Ioo (-V.radius) V.radius from ⟨h0,h0r⟩))
+  have hmem : Ioo (-δ) δ ⊆ (l ⁻¹' V.O) ∩ Ioo (-V.radius) V.radius := by
+    intro e he
+    apply hball
+    rw [Metric.mem_ball,Real.dist_eq,sub_zero,abs_lt]
+    exact he
+  refine ⟨V.F ∘ l,δ,hδ,V.initial t,?_,?_,?_⟩
+  · have hF := (V.smooth.contDiffAt (V.openO.mem_nhds h0)).differentiableAt (by simp)
+    exact variationVelocity_eq_deriv V.F 0 t hF
+  · exact V.smooth.comp hl.contDiffOn (fun e he => (hmem he).1)
+  · intro e he
+    exact V.stays e (hmem he).2 t ht
+
+-- Forward implication of the fixed-endpoint stationarity theorem
+-- for the polygonal length, with arbitrary smooth surface variations.
+open MeasureTheory in
+theorem t15_4_actual_geodesic_stationary {S : Set V3} {γ : ℝ → V3}
+    {a b : ℝ} (hab : a < b) (hg : IsGeodesic S (Icc a b) γ)
+    (hunit : ∀ t ∈ Icc a b, sqnorm (deriv γ t) = 1)
+    (V : SurfaceVariation S γ a b) :
+    HasDerivAt (fun e => realCurveLength (fun t => V.F (e,t)) a b) 0 0 := by
+  have he : (fun t => V.F (0,t)) = γ := funext V.initial
+  have h := smoothFamily_firstVariation_local V.F a b hab V.O V.openO V.central
+    V.smooth (by rw [he]; exact hunit) V.fixed_left V.fixed_right
+  rw [he] at h
+  have hI : (∫ t in a..b, dot (deriv (deriv γ) t) (variationVelocity V.F 0 t)) = 0 := by
+    calc
+      _ = ∫ t in a..b, (0:ℝ) := by
+        apply intervalIntegral.integral_congr
+        intro t ht
+        rw [uIcc_of_le hab.le] at ht
+        exact hg.2.2 t ht _ (surfaceVariation_tangent V t ht)
+      _ = 0 := by simp
+  rw [hI,neg_zero] at h
+  exact h
+
+-- Actual coordinate test variations, smooth on the full open
+-- preimage of the chart domain (not just on the closed rectangle).
+theorem chartVariation_surfaceVariation {S : Set V3}
+    (C : SurfaceChart S) (c v : ℝ → V2) (a b : ℝ) (hab : a ≤ b)
+    (hc : ContDiff ℝ ∞ c) (hv : ContDiff ℝ ∞ v)
+    (hmap : MapsTo c (Icc a b) C.U) (ha : v a = 0) (hb : v b = 0) :
+    ∃ V : SurfaceVariation S (C.X ∘ c) a b,
+      V.F = Function.uncurry (chartVariation C c v) ∧
+      ∀ t ∈ Icc a b, variationVelocity V.F 0 t = fderiv ℝ C.X (c t) (v t) := by
+  let F : ℝ × ℝ → V2 := fun p => c p.2 + p.1 • v p.2
+  have hF : ContDiff ℝ ∞ F := by dsimp [F]; fun_prop
+  let O := F ⁻¹' C.U
+  have hO : IsOpen O := C.openU.preimage hF.continuous
+  have hsub : ({0}:Set ℝ) ×ˢ Icc a b ⊆ O := by
+    rintro ⟨e,t⟩ ⟨he,ht⟩
+    have hzero : e=0 := he
+    subst e
+    change c t+(0:ℝ) • v t ∈ C.U
+    simpa using hmap ht
+  obtain ⟨δ,hδ,hs,hm,hi,hend,hder⟩ := chartVariation_admissible C c v a b hab hc hv hmap ha hb
+  let V : SurfaceVariation S (C.X ∘ c) a b :=
+    { F := C.X ∘ F
+      O := O
+      openO := hO
+      central := hsub
+      smooth := C.smooth.comp hF.contDiffOn (fun _ h => h)
+      initial := hi
+      radius := δ
+      radius_pos := hδ
+      stays := hm
+      fixed_left := Filter.Eventually.of_forall (fun e => (hend e).1.trans (hi a).symm)
+      fixed_right := Filter.Eventually.of_forall (fun e => (hend e).2.trans (hi b).symm) }
+  refine ⟨V,rfl,?_⟩
+  intro t ht
+  have h0 : ((0:ℝ),t) ∈ O := hsub ⟨by simp,ht⟩
+  have hFd := (V.smooth.contDiffAt (hO.mem_nhds h0)).differentiableAt (by simp)
+  rw [← variationVelocity_eq_deriv V.F 0 t hFd]
+  exact (hder t ht).deriv
+
+-- Converse on a single chart, with no assumption that all tangent
+-- variation fields can be realized. Their realization is proved above.
+open MeasureTheory in
+set_option maxHeartbeats 12000000 in
+theorem t15_4_actual_chart_stationary_implies_geodesic {S : Set V3}
+    (C : SurfaceChart S) (c : ℝ → V2) (a b : ℝ) (hab : a < b)
+    (hc : ContDiff ℝ ∞ c) (hmap : MapsTo c (Icc a b) C.U)
+    (hunit : ∀ t ∈ Icc a b, sqnorm (deriv (C.X ∘ c) t) = 1)
+    (hstat : ∀ V : SurfaceVariation S (C.X ∘ c) a b,
+      HasDerivAt (fun e => realCurveLength (fun t => V.F (e,t)) a b) 0 0) :
+    ∀ t ∈ Ioo a b, ∀ w ∈ tangentVelocities S (C.X (c t)),
+      dot (deriv (deriv (C.X ∘ c)) t) w = 0 := by
+  have hγ (t : ℝ) (ht : t ∈ Icc a b) : ContDiffAt ℝ ∞ (C.X ∘ c) t :=
+    (C.smooth.contDiffAt (C.openU.mem_nhds (hmap ht))).comp t hc.contDiffAt
+  have hA : ContinuousOn (deriv (deriv (C.X ∘ c))) (Icc a b) := by
+    intro t ht
+    exact (((hγ t ht).derivWithin (m:=∞) (by simp)).derivWithin (m:=0) (by simp)).continuousAt.continuousWithinAt
+  apply chartStationarity_detects_tangent C c (deriv (deriv (C.X ∘ c))) a b hab
+    hc.continuous.continuousOn hA hmap
+  intro v hv hs
+  have hz (t : ℝ) (ht : t ∉ Ioo a b) : v t = 0 := by
+    by_contra hn
+    exact ht (hs (subset_closure (show t ∈ Function.support v from hn)))
+  obtain ⟨V,hV,hfield⟩ := chartVariation_surfaceVariation C c v a b hab.le hc hv hmap
+    (hz a (by simp)) (hz b (by simp))
+  have h := smoothFamily_firstVariation_local V.F a b hab V.O V.openO V.central
+    V.smooth (by rw [funext V.initial]; exact hunit) V.fixed_left V.fixed_right
+  rw [funext V.initial] at h
+  have hI : (∫ t in a..b, dot (deriv (deriv (C.X ∘ c)) t) (variationVelocity V.F 0 t)) =
+      ∫ t in a..b, dot (deriv (deriv (C.X ∘ c)) t) (fderiv ℝ C.X (c t) (v t)) := by
+    apply intervalIntegral.integral_congr
+    intro t ht
+    rw [uIcc_of_le hab.le] at ht
+    change dot (deriv (deriv (C.X ∘ c)) t) (variationVelocity V.F 0 t) = _
+    rw [hfield t ht]
+  rw [hI] at h
+  have hh := h.unique (hstat V)
+  exact neg_eq_zero.mp hh
+
 end
 end Tokuron.CUR
 
@@ -8186,4 +8326,9 @@ namespace Tokuron.CUR
 #print axioms realCurveLength_eq_speedIntegral
 #print axioms smoothFamily_firstVariation
 #print axioms smoothFamily_firstVariation_local
+#print axioms SurfaceVariation
+#print axioms surfaceVariation_tangent
+#print axioms t15_4_actual_geodesic_stationary
+#print axioms chartVariation_surfaceVariation
+#print axioms t15_4_actual_chart_stationary_implies_geodesic
 end Tokuron.CUR
