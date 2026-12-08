@@ -7009,6 +7009,108 @@ theorem p15_3_actual_geodesic_from_tangent {S : Set V3}
     rw [(hX.hasFDerivAt.comp_hasDerivAt 0 hd.hasDerivAt).deriv,hc₀,hcv]
     exact ha
 
+
+-- Arbitrary ambient geodesics with the same initial data can both be
+-- lifted to one coordinate chart near the initial point. This removes
+-- the previous restriction that both curves were already chart lifts.
+theorem p15_3_actual_geodesic_geometric_unique {S : Set V3}
+    (hS : RegularSurface S) (γ η : ℝ → V3) (I J : Set ℝ)
+    (hI : IsOpen I) (hJ : IsOpen J) (h0I : (0:ℝ) ∈ I) (h0J : (0:ℝ) ∈ J)
+    (hγ : IsGeodesic S I γ) (hη : IsGeodesic S J η)
+    (hp : γ 0 = η 0) (hv : deriv γ 0 = deriv η 0) :
+    γ =ᶠ[𝓝 (0:ℝ)] η := by
+  obtain ⟨C,hpC⟩ := hS (γ 0) (hγ.2.1 h0I)
+  let q := C.inverse (γ 0)
+  have hq : q ∈ C.U := C.inverseMapsTo hpC
+  have hx : C.X q = γ 0 := C.rightInv _ hpC
+  obtain ⟨O,g,hO,hXO,hg,he⟩ := chart_inverse_local_extension C q hq
+  have hsm (β : ℝ → V3) (K : Set ℝ) (hb : IsGeodesic S K β) :
+      ∀ t ∈ K, ContDiffAt ℝ ∞ β t := by
+    intro t ht
+    obtain ⟨U,hU,htU,hs⟩ := hb.1.1.2.2 t ht
+    exact hs.contDiffAt (hU.mem_nhds htU)
+  have hγO : γ 0 ∈ O := hx ▸ hXO
+  have hηO : η 0 ∈ O := hp ▸ hγO
+  have hγs := hsm γ I hγ
+  have hηs := hsm η J hη
+  have hγmem : ∀ᶠ t in 𝓝 (0:ℝ), t ∈ I ∧ γ t ∈ O :=
+    (hI.mem_nhds h0I).and ((hγs 0 h0I).continuousAt (hO.mem_nhds hγO))
+  have hηmem : ∀ᶠ t in 𝓝 (0:ℝ), t ∈ J ∧ η t ∈ O :=
+    (hJ.mem_nhds h0J).and ((hηs 0 h0J).continuousAt (hO.mem_nhds hηO))
+  obtain ⟨δ,hδ,hball⟩ := Metric.mem_nhds_iff.mp (hγmem.and hηmem)
+  let K := Ioo (-δ) δ
+  have h0 : (0:ℝ) ∈ K := ⟨by linarith,hδ⟩
+  have hK : IsOpen K := isOpen_Ioo
+  have hmem : ∀ t ∈ K, (t ∈ I ∧ γ t ∈ O) ∧ (t ∈ J ∧ η t ∈ O) := by
+    intro t ht
+    apply hball
+    rw [Metric.mem_ball,Real.dist_eq,sub_zero,abs_lt]
+    exact ht
+  have hlift (β : ℝ → V3) (L : Set ℝ) (hb : IsGeodesic S L β)
+      (hsub : K ⊆ L) (hOmap : MapsTo β K O) :
+      ContDiffOn ℝ ∞ (g ∘ β) K ∧ MapsTo (g ∘ β) K C.U ∧
+      IsGeodesic S K (C.X ∘ (g ∘ β)) ∧ EqOn (C.X ∘ (g ∘ β)) β K := by
+    have hsβ : ContDiffOn ℝ ∞ β K :=
+      fun t ht => (hsm β L hb t (hsub ht)).contDiffWithinAt
+    have hcs := hg.comp hsβ hOmap
+    have hmap : MapsTo (g ∘ β) K C.U := by
+      intro t ht
+      have hh := he (β t) ⟨hb.2.1 (hsub ht),hOmap ht⟩
+      change g (β t) ∈ C.U
+      rw [hh.2]
+      exact C.inverseMapsTo hh.1
+    have hEq : EqOn (C.X ∘ (g ∘ β)) β K := by
+      intro t ht
+      have hh := he (β t) ⟨hb.2.1 (hsub ht),hOmap ht⟩
+      change C.X (g (β t)) = β t
+      rw [hh.2,C.rightInv _ hh.1]
+    have hEv (t : ℝ) (ht : t ∈ K) :
+        (C.X ∘ (g ∘ β)) =ᶠ[𝓝 t] β := by
+      filter_upwards [hK.mem_nhds ht] with u hu
+      exact hEq hu
+    have hVel (t : ℝ) (ht : t ∈ K) :
+        deriv (C.X ∘ (g ∘ β)) t = deriv β t := (hEv t ht).deriv_eq
+    have hAcc (t : ℝ) (ht : t ∈ K) :
+        deriv (deriv (C.X ∘ (g ∘ β))) t = deriv (deriv β) t := by
+      have h : deriv (C.X ∘ (g ∘ β)) =ᶠ[𝓝 t] deriv β := by
+        filter_upwards [hK.mem_nhds ht] with u hu
+        exact hVel u hu
+      exact h.deriv_eq
+    have hsm' := C.smooth.comp hcs hmap
+    have hreg : RegularCurve K (C.X ∘ (g ∘ β)) := by
+      refine ⟨⟨convex_Ioo _ _,?_,?_⟩,?_⟩
+      · rw [hK.interior_eq]
+        exact ⟨0,h0⟩
+      · intro t ht
+        exact ⟨K,hK,ht,hsm'⟩
+      · intro t ht
+        rw [hVel t ht]
+        exact hb.1.2 t (hsub ht)
+    refine ⟨hcs,hmap,⟨hreg,?_,?_⟩,hEq⟩
+    · intro t ht
+      rw [hEq ht]
+      exact hb.2.1 (hsub ht)
+    · intro t ht
+      rw [hAcc t ht,hEq ht]
+      exact hb.2.2 t (hsub ht)
+  obtain ⟨hc,hcmap,hgc,hce⟩ := hlift γ I hγ
+    (fun t ht => (hmem t ht).1.1) (fun t ht => (hmem t ht).1.2)
+  obtain ⟨hd,hdmap,hgd,hde⟩ := hlift η J hη
+    (fun t ht => (hmem t ht).2.1) (fun t ht => (hmem t ht).2.2)
+  have hc₀ : (g ∘ γ) 0 = (g ∘ η) 0 := congrArg g hp
+  have hgdγ := (hg.contDiffAt (hO.mem_nhds hγO)).differentiableAt (by simp)
+  have hgdη := (hg.contDiffAt (hO.mem_nhds hηO)).differentiableAt (by simp)
+  have hcvel := (hgdγ.hasFDerivAt.comp_hasDerivAt 0
+    ((hγs 0 h0I).differentiableAt (by simp)).hasDerivAt).deriv
+  have hdvel := (hgdη.hasFDerivAt.comp_hasDerivAt 0
+    ((hηs 0 h0J).differentiableAt (by simp)).hasDerivAt).deriv
+  have hvel : deriv (g ∘ γ) 0 = deriv (g ∘ η) 0 := by
+    rw [hcvel,hdvel,hp,hv]
+  have h := p15_3_actual_geodesic_local_unique C (g ∘ γ) (g ∘ η) K K
+    hK hK h0 h0 hc hd hcmap hdmap hgc hgd hc₀ hvel
+  filter_upwards [h,hK.mem_nhds h0] with t ht htK
+  exact (hce htK).symm.trans ((congrArg C.X ht).trans (hde htK))
+
 end
 end Tokuron.CUR
 
@@ -7500,4 +7602,5 @@ namespace Tokuron.CUR
 #print axioms p15_12_actual_real_distance_axioms
 #print axioms p15_12_actual_real_local_bound
 #print axioms p15_3_actual_geodesic_from_tangent
+#print axioms p15_3_actual_geodesic_geometric_unique
 end Tokuron.CUR
