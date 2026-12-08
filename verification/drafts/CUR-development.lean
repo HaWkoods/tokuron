@@ -4999,6 +4999,195 @@ theorem chartShapeOperator_chart_independent {S : Set V3}
   change -fderiv ℝ (n ∘ C.X) q a = -fderiv ℝ (n ∘ D.X) r b
   rw [chartNormalDerivative_chart_independent C D q r hq hr hp n hn a b hvw]
 
+
+/-! Gauss and Weingarten equations: decompose actual ambient derivatives
+using the nondegenerate metric and the unit normal, then identify the
+tangential coefficients with Christoffel's metric formula. -/
+
+def chartHessian (X : V2 → V3) (q : V2) (i j : Fin 2) : V3 :=
+  fderiv ℝ (fderiv ℝ X) q (coordinateBasis i) (coordinateBasis j)
+
+theorem chartHessian_symm {S : Set V3} (C : SurfaceChart S)
+    (q : V2) (hq : q ∈ C.U) (i j : Fin 2) :
+    chartHessian C.X q i j = chartHessian C.X q j i := by
+  have hX : ContDiffAt ℝ 2 C.X q :=
+    (C.smooth.contDiffAt (C.openU.mem_nhds hq)).of_le (by simp)
+  exact (hX.isSymmSndFDerivAt (by
+    rw [minSmoothness,if_pos (show IsRCLikeNormedField ℝ from inferInstance)])).eq _ _
+
+theorem chartMetric_entry (X : V2 → V3) (q : V2) (i j : Fin 2) :
+    chartMetric X q i j =
+      dot (coordinateDerivative X i q) (coordinateDerivative X j q) := by
+  fin_cases i <;> fin_cases j <;> rfl
+
+theorem chartMetric_det_ne_zero {S : Set V3} (C : SurfaceChart S)
+    (q : V2) (hq : q ∈ C.U) : (chartMetric C.X q).det ≠ 0 := by
+  unfold chartMetric
+  rw [p8_2_det]
+  intro h
+  exact rank_two_cross_ne_zero _ (C.rankTwo q hq) ((sqnorm_eq_zero_iff _).mp h)
+
+-- Metric pairing with the coordinate columns is matrix multiplication.
+theorem chartMetric_mulVec (X : V2 → V3) (q a : V2) :
+    (chartMetric X q).mulVec a =
+      fun i => dot (coordinateDerivative X i q) (fderiv ℝ X q a) := by
+  funext i
+  rw [linearMap2_columns (fderiv ℝ X q) a]
+  simp only [Matrix.mulVec,dotProduct,Fin.sum_univ_succ,chartMetric_entry,
+    coordinateDerivative,dot_add_right,dot_smul_right]
+  ring
+
+def chartTangentCoefficients (X : V2 → V3) (q : V2) (v : V3) : V2 :=
+  (chartMetric X q)⁻¹ |>.mulVec (fun i => dot (coordinateDerivative X i q) v)
+
+theorem chartFrame_decompose {S : Set V3} {C : SurfaceChart S}
+    (N : ChartUnitNormal C) (q : V2) (hq : q ∈ C.U) (v : V3) :
+    v = fderiv ℝ C.X q (chartTangentCoefficients C.X q v) +
+      dot v (N.field q) • N.field q := by
+  let z := v - dot v (N.field q) • N.field q
+  have hz : z ∈ chartTangent C.X q := by
+    rw [chartTangent_eq_normalKernel C q hq (N.field q) (N.unit q hq) (N.orthogonal q hq)]
+    apply LinearMap.mem_ker.mpr
+    change dot z (N.field q) = 0
+    dsimp [z]
+    rw [dot_sub_left,dot_smul_left,show dot (N.field q) (N.field q) = 1 from N.unit q hq]
+    ring
+  obtain ⟨a,ha⟩ := hz
+  change fderiv ℝ C.X q a = z at ha
+  have hpair : (chartMetric C.X q).mulVec a =
+      fun i => dot (coordinateDerivative C.X i q) v := by
+    rw [chartMetric_mulVec,ha]
+    funext i
+    dsimp [z]
+    have hs : dot (coordinateDerivative C.X i q) (N.field q) = 0 :=
+      N.orthogonal q hq (coordinateBasis i)
+    have he : dot (coordinateDerivative C.X i q) (v - dot v (N.field q) • N.field q) =
+        dot (coordinateDerivative C.X i q) v := by
+      rw [dot_comm (coordinateDerivative C.X i q),dot_sub_left,dot_smul_left,
+        dot_comm (N.field q),hs,mul_zero,sub_zero,dot_comm]
+    exact he
+  have ha' : chartTangentCoefficients C.X q v = a := by
+    unfold chartTangentCoefficients
+    rw [← hpair,Matrix.mulVec_mulVec,
+      Matrix.nonsing_inv_mul _ (isUnit_iff_ne_zero.mpr (chartMetric_det_ne_zero C q hq)),
+      Matrix.one_mulVec]
+  rw [ha',ha]
+  exact (sub_add_cancel v _).symm
+
+-- The derivative of each metric entry is the product rule for the
+-- actual coordinate vector fields of the immersion.
+theorem chartMetric_derivative {S : Set V3} (C : SurfaceChart S)
+    (q : V2) (hq : q ∈ C.U) (i j k : Fin 2) :
+    coordinateDerivative (fun x => chartMetric C.X x j k) i q =
+      dot (chartHessian C.X q i j) (coordinateDerivative C.X k q) +
+      dot (coordinateDerivative C.X j q) (chartHessian C.X q i k) := by
+  have hX : ContDiffAt ℝ 2 C.X q :=
+    (C.smooth.contDiffAt (C.openU.mem_nhds hq)).of_le (by simp)
+  have hDX : ContDiffAt ℝ 1 (fderiv ℝ C.X) q :=
+    hX.fderiv_right (m:=1) (by norm_num)
+  have hD (j : Fin 2) : HasDerivAt
+      (fun t : ℝ => coordinateDerivative C.X j (q+t • coordinateBasis i))
+      (chartHessian C.X q i j) 0 := by
+    have hd := (hasDerivAt_direction (fderiv ℝ C.X) i q
+      (hDX.differentiableAt (by norm_num))).clm_apply
+      (hasDerivAt_const (0:ℝ) (coordinateBasis j))
+    simpa [coordinateDerivative,chartHessian] using hd
+  have hmetric : DifferentiableAt ℝ (fun x => chartMetric C.X x j k) q := by
+    simp only [chartMetric_entry,coordinateDerivative,dot]
+    fun_prop
+  have hh := hasDerivAt_direction _ i q hmetric
+  have hd := hasDerivAt_dot (hD j) (hD k)
+  rw [show (fun t : ℝ => chartMetric C.X (q+t • coordinateBasis i) j k) =
+      (fun t : ℝ => dot (coordinateDerivative C.X j (q+t • coordinateBasis i))
+        (coordinateDerivative C.X k (q+t • coordinateBasis i))) by
+        funext t; exact chartMetric_entry _ _ _ _] at hh
+  simpa using hh.unique hd
+
+theorem chartChristoffel_eq_hessian_coeff {S : Set V3} (C : SurfaceChart S)
+    (q : V2) (hq : q ∈ C.U) (l i j : Fin 2) :
+    chartChristoffel C.X q l i j =
+      chartTangentCoefficients C.X q (chartHessian C.X q i j) l := by
+  have h (k : Fin 2) :
+      coordinateDerivative (fun x => chartMetric C.X x j k) i q +
+      coordinateDerivative (fun x => chartMetric C.X x i k) j q -
+      coordinateDerivative (fun x => chartMetric C.X x i j) k q =
+        2 * dot (coordinateDerivative C.X k q) (chartHessian C.X q i j) := by
+    rw [chartMetric_derivative C q hq i j k,chartMetric_derivative C q hq j i k,
+      chartMetric_derivative C q hq k i j,chartHessian_symm C q hq j i,
+      chartHessian_symm C q hq k i,chartHessian_symm C q hq k j,
+      dot_comm (chartHessian C.X q i j) (coordinateDerivative C.X k q),
+      dot_comm (chartHessian C.X q i k) (coordinateDerivative C.X j q)]
+    ring
+  unfold chartChristoffel christoffel chartTangentCoefficients Matrix.mulVec dotProduct
+  simp only [h,Fin.sum_univ_succ]
+  ring
+
+def chartSecondCoefficient {S : Set V3} {C : SurfaceChart S}
+    (N : ChartUnitNormal C) (q : V2) (i j : Fin 2) : ℝ :=
+  dot (chartHessian C.X q i j) (N.field q)
+
+theorem p13_1_actual_gauss_formula {S : Set V3} {C : SurfaceChart S}
+    (N : ChartUnitNormal C) (q : V2) (hq : q ∈ C.U) (i j : Fin 2) :
+    chartHessian C.X q i j =
+      fderiv ℝ C.X q (fun l => chartChristoffel C.X q l i j) +
+        chartSecondCoefficient N q i j • N.field q := by
+  have he : (fun l => chartChristoffel C.X q l i j) =
+      chartTangentCoefficients C.X q (chartHessian C.X q i j) := by
+    funext l
+    exact chartChristoffel_eq_hessian_coeff C q hq l i j
+  rw [he]
+  exact chartFrame_decompose N q hq (chartHessian C.X q i j)
+
+theorem chartNormalDerivative_pairing {S : Set V3} {C : SurfaceChart S}
+    (N : ChartUnitNormal C) (q : V2) (hq : q ∈ C.U) (i j : Fin 2) :
+    dot (coordinateDerivative N.field i q) (coordinateDerivative C.X j q) =
+      -chartSecondCoefficient N q i j := by
+  have hX : ContDiffAt ℝ 2 C.X q :=
+    (C.smooth.contDiffAt (C.openU.mem_nhds hq)).of_le (by simp)
+  have hDX := (hX.fderiv_right (m:=1) (by norm_num)).differentiableAt (by norm_num)
+  have hn := (N.smooth.contDiffAt (C.openU.mem_nhds hq)).differentiableAt (by simp)
+  have hN := hasDerivAt_direction N.field i q hn
+  have hD : HasDerivAt (fun t : ℝ =>
+      coordinateDerivative C.X j (q+t • coordinateBasis i))
+      (chartHessian C.X q i j) 0 := by
+    simpa [coordinateDerivative,chartHessian] using
+      (hasDerivAt_direction (fderiv ℝ C.X) i q hDX).clm_apply
+        (hasDerivAt_const (0:ℝ) (coordinateBasis j))
+  have hc := hasDerivAt_affine_line q (coordinateBasis i)
+  have ho : (fun t : ℝ => dot (N.field (q+t • coordinateBasis i))
+      (coordinateDerivative C.X j (q+t • coordinateBasis i))) =ᶠ[𝓝 (0:ℝ)]
+      fun _ => (0:ℝ) := by
+    filter_upwards [hc.continuousAt (C.openU.mem_nhds (by simpa using hq))] with t ht
+    exact (dot_comm _ _).trans (N.orthogonal _ ht _)
+  have hh := (hasDerivAt_dot hN hD).unique
+    ((hasDerivAt_const (0:ℝ) (0:ℝ)).congr_of_eventuallyEq ho)
+  simp only [zero_smul,add_zero] at hh
+  unfold chartSecondCoefficient
+  rw [dot_comm (chartHessian C.X q i j) (N.field q)]
+  linarith
+
+def chartShapeCoefficients {S : Set V3} {C : SurfaceChart S}
+    (N : ChartUnitNormal C) (q : V2) (i : Fin 2) : V2 :=
+  (chartMetric C.X q)⁻¹ |>.mulVec (fun j => chartSecondCoefficient N q i j)
+
+theorem p13_1_actual_weingarten_formula {S : Set V3} {C : SurfaceChart S}
+    (N : ChartUnitNormal C) (q : V2) (hq : q ∈ C.U) (i : Fin 2) :
+    coordinateDerivative N.field i q =
+      -fderiv ℝ C.X q (chartShapeCoefficients N q i) := by
+  have h := chartFrame_decompose N q hq (coordinateDerivative N.field i q)
+  have hzero : dot (coordinateDerivative N.field i q) (N.field q) = 0 :=
+    chartNormalDerivative_orthogonal N q hq (coordinateBasis i)
+  rw [hzero,zero_smul,add_zero] at h
+  have he : chartTangentCoefficients C.X q (coordinateDerivative N.field i q) =
+      -chartShapeCoefficients N q i := by
+    funext l
+    unfold chartTangentCoefficients chartShapeCoefficients
+    simp only [Matrix.mulVec,dotProduct,Fin.sum_univ_succ,Pi.neg_apply]
+    rw [dot_comm (coordinateDerivative C.X 0 q),dot_comm (coordinateDerivative C.X 1 q),
+      chartNormalDerivative_pairing N q hq i 0,chartNormalDerivative_pairing N q hq i 1]
+    ring
+  rw [h,he,map_neg]
+
 end
 end Tokuron.CUR
 
@@ -5367,4 +5556,18 @@ namespace Tokuron.CUR
 #print axioms chartTangent_eq_of_same_point
 #print axioms chartNormalDerivative_chart_independent
 #print axioms chartShapeOperator_chart_independent
+#print axioms chartHessian
+#print axioms chartHessian_symm
+#print axioms chartMetric_entry
+#print axioms chartMetric_det_ne_zero
+#print axioms chartMetric_mulVec
+#print axioms chartTangentCoefficients
+#print axioms chartFrame_decompose
+#print axioms chartMetric_derivative
+#print axioms chartChristoffel_eq_hessian_coeff
+#print axioms chartSecondCoefficient
+#print axioms p13_1_actual_gauss_formula
+#print axioms chartNormalDerivative_pairing
+#print axioms chartShapeCoefficients
+#print axioms p13_1_actual_weingarten_formula
 end Tokuron.CUR
