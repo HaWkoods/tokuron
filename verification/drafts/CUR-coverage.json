@@ -70,7 +70,7 @@
   "partial_candidate_count": 105,
   "unformalized_count": 0,
   "complete_verified_count": 0,
-  "execution": "Run 43 successful (exit 0, 420 audits, no sorryAx), fixed development source 44e559b817ebbf61173cb765cc92edc09a42adf1. New local normal, parallel transport, geodesic existence/uniqueness candidates have been added afterwards; runs 44–46 not yet checked. Semantic completion remains unapproved.",
+  "execution": "Run 46 failed with six errors, seven sorryAx-dependent declarations out of 441 audits; repairs committed. Run 43 remains last confirmed successful immutable revision. Run 48 for fixes and 49 for local-distance additions pending. No semantic completion promotion.",
   "audit_declarations": [
     "V",
     "V2",
@@ -512,7 +512,16 @@
     "chartGeodesicSolution_smooth",
     "p15_3_actual_geodesic_local_exists",
     "chartGeodesic_state_derivative",
-    "p15_3_actual_geodesic_local_unique"
+    "p15_3_actual_geodesic_local_unique",
+    "curveLength_le_of_chord_bound",
+    "intrinsicDistance_le_path",
+    "intrinsicDistance_self",
+    "intrinsicDistance_eq_zero_iff",
+    "chartSegment",
+    "chartSegment_mem_ball",
+    "chartSegmentPath",
+    "pi_norm_le_enorm",
+    "p15_12_actual_local_distance_bound"
   ],
   "targets": [
     {
@@ -2438,7 +2447,16 @@
       "status": "partial_candidate_unexecuted",
       "declarations": [
         "p15_12_lower_bound",
-        "p15_12_intrinsic_lower"
+        "p15_12_intrinsic_lower",
+        "curveLength_le_of_chord_bound",
+        "intrinsicDistance_le_path",
+        "intrinsicDistance_self",
+        "intrinsicDistance_eq_zero_iff",
+        "chartSegment",
+        "chartSegment_mem_ball",
+        "chartSegmentPath",
+        "pi_norm_le_enorm",
+        "p15_12_actual_local_distance_bound"
       ],
       "statement_tex": "$d_S$ は有限値の距離となり，$|p-q|\\le d_S(p,q)$ が成り立つ．また各点 $p$ の十分小さい座標近傍では，座標 $q=X(a)$，$p=X(a_0)$ に対してある $C>0$ により $d_S(p,q)\\le C|a-a_0|$ となる．",
       "source": {
@@ -2477,7 +2495,8 @@
     "2026-12-08 semantic review repair: added chart tangent = normal kernel, actual ChartUnitNormal and tangent endomorphism, differentiated orthogonality proof of self-adjointness, Gauss map/curve normal acceleration bridge, planar curve uniqueness on R, level-set tangent = kernel, Euclidean tangent spectral theorem candidate and Euler formula, metric Riemann component and metric-only Gauss curvature invariant under equality on open coordinate domains. These are proof candidates, not successful execution. Chart independence of shape operator, general interval endpoints, full intrinsic/extrinsic Gauss identity, geometric Gauss–Codazzi equations, graph mean-curvature variation, geodesic stationarity equivalence, distance axioms and local comparison remain open. No target is reclassified as complete.",
     "2026-12-08 continuation: chart-independent normal derivative and shape operator, actual chart Gauss-Weingarten identities, moving-frame smoothness and compatibility, Gauss-Codazzi equations for geometric coefficient fields, contraction and determinant identification with the genuine shape operator, coordinate metric invariance proof candidates. The last chain still needs successful compilation and semantic review; local isometry chart transfer remains to be connected. No target promoted to complete.",
     "Continuation: run 36 almost compiles (one reversed-index Gauss equation error). New proof candidates derive covariant derivative along a chart curve and the geometric geodesic equivalence, speed and matched-coordinate isometry invariance. Actual geodesic local existence, general stationary variations, full distance axioms and interval endpoints still require completion; no targets promoted.",
-    "Continuation: actual successful run 43 (420 audit declarations, exit 0), including Gauss-Codazzi, genuine determinant/metric curvature, covariant derivative, geodesic equation and constant speed. Subsequent proof candidates construct a local smooth cross-product unit normal, parallel ODE existence and uniqueness and inner-product preservation, and local coordinate geodesic existence and uniqueness. New candidates remain unverified pending diagnostic runs. Global curve and endpoint issues, full variational stationarity and distance metric, and complete semantic coverage audit still remain."
+    "Continuation: actual successful run 43 (420 audit declarations, exit 0), including Gauss-Codazzi, genuine determinant/metric curvature, covariant derivative, geodesic equation and constant speed. Subsequent proof candidates construct a local smooth cross-product unit normal, parallel ODE existence and uniqueness and inner-product preservation, and local coordinate geodesic existence and uniqueness. New candidates remain unverified pending diagnostic runs. Global curve and endpoint issues, full variational stationarity and distance metric, and complete semantic coverage audit still remain.",
+    "Continuation: local chart normal and parallel-coordinate ODE existence/uniqueness verified at declaration level in run 46. Fixed remaining six diagnostic errors. Added candidates for polygon length bound, constant path and distance separation, chart segment admissibility, Euclidean-coordinate local distance comparison. Full concatenation, reversal, finite global paths, stationary variations and endpoint cases remain. Latest additions unverified."
   ],
   "diagnostic_runs": [
     {
@@ -2938,10 +2957,31 @@
       "remarks": "Actual successful execution; all 420 audit outputs free of sorryAx. This validates this immutable development revision, not full manuscript coverage.",
       "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
       "lean": "4.36.0"
+    },
+    {
+      "source_commit": "50a0dd2386fbb2c48f848e8e6b1bd8069f4a9060",
+      "run_id": 47969302182,
+      "workflow_run_number": 46,
+      "job_id": 147151006182,
+      "outcome": "compile_failed",
+      "error_count": 6,
+      "audit_output_count": 441,
+      "failed_audit_declarations": [
+        "p13_9_actual_parallel_preserves_inner",
+        "chartGeodesicSystem_smoothAt",
+        "chartGeodesicSystem_smoothOn",
+        "chartGeodesicSolution_smooth",
+        "p15_3_actual_geodesic_local_exists",
+        "chartGeodesic_state_derivative",
+        "p15_3_actual_geodesic_local_unique"
+      ],
+      "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "lean": "4.36.0",
+      "remarks": "Local canonical normal and parallel-coordinate ODE existence/uniqueness audited clean. Remaining errors: repeated map_zero, renamed prodMk APIs, interval endpoint simplification and coercion. Repaired in e80c2c8e; subsequent run pending."
     }
   ],
-  "current_code_blob": "209f2a802639fcc6d4f88071320a1041c0c0dab8",
-  "current_code_commit": "50a0dd2386fbb2c48f848e8e6b1bd8069f4a9060",
+  "current_code_blob": "c0e9799b173ed017afdca9968e99ee48dfac08cd",
+  "current_code_commit": "41eeaddbddaf43518c0bb485a99a415a1648dbc7",
   "pending_diagnostic_runs": [
     {
       "source_commit": "6cca41f97f0ed3d0c55c23607a16657877e09121",
@@ -2980,8 +3020,12 @@
       "run_id": 47969210975
     },
     {
-      "source_commit": "50a0dd2386fbb2c48f848e8e6b1bd8069f4a9060",
-      "run_id": 47969302182
+      "source_commit": "e80c2c8e033cd10d50256e84877e4704919211fa",
+      "run_id": 47969832812
+    },
+    {
+      "source_commit": "41eeaddbddaf43518c0bb485a99a415a1648dbc7",
+      "run_id": 47970050964
     }
   ]
 }
