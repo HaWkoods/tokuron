@@ -1,0 +1,51 @@
+\lecture{定数係数連立系とJordan標準形}
+\noindent\textbf{前提科目}　微分積分学 II，線形代数学 II．
+定数係数系 $y'=Ay$ では，線形代数学によって基底を選び直すことで方程式の成分を分離できる．ここでは一般行列の指数級数を導入せず，固有ベクトルとJordan鎖から解を有限和で構成する．
+\statement{命題}{（固有ベクトル解）} $Av=\lambda v$ を満たす $v\in\mathbb C^n$ に対し $y(t)=e^{\lambda(t-s)}v$ は複素線形系 $y'=Ay$ の解である．$A$ が実行列ならその実部・虚部は実解である．
+\proofhead $y'=\lambda e^{\lambda(t-s)}v=Ay$．$A$ が実行列であれば実部・虚部の取り出しと $A$ の作用は可換である．\proofend
+\statement{系}{（対角化可能な場合）} $A=P\operatorname{diag}(\lambda_1,\ldots,\lambda_n)P^{-1}$ とする．$y(s)=x$ を満たす解は
+\[
+          y(t)=P\operatorname{diag}(e^{\lambda_1(t-s)},\ldots,
+                       e^{\lambda_n(t-s)})P^{-1}x
+\]
+である．
+\proofhead $z=P^{-1}y$ とおけば $z'=\operatorname{diag}(\lambda_i)z$ となる．第3回の斉次一階方程式の公式を成分ごとに適用する．複素の場合も実部と虚部に分ければ実二次元線形系なので一意性が成立する．\proofend
+\statement{定理}{（Jordan鎖に沿う解）} $Av_0=\lambda v_0$，$(A-\lambda I_n)v_j=v_{j-1}$ ($1\le j<m$) とする．$\tau=t-s$ とおけば
+\[
+             y_j(t)=e^{\lambda\tau}
+                         \sum_{k=0}^j\frac{\tau^k}{k!}v_{j-k}
+                         \quad(0\le j<m)
+\]
+は初期値 $v_j$ を持つ解である．
+\proofhead $w_j(\tau)=\sum_{k=0}^j\tau^kv_{j-k}/k!$ とおく．
+\[
+ w_j'(\tau)=\sum_{k=0}^{j-1}\frac{\tau^k}{k!}v_{j-1-k}
+           =(A-\lambda I_n)w_j(\tau).
+\]
+最後の等式では $(A-\lambda I_n)v_0=0$ を用いた．従って $(e^{\lambda\tau}w_j)'=Ae^{\lambda\tau}w_j$，$\tau=0$ で $y_j=v_j$ となる．\proofend
+\statement{系}{（Jordanブロックの基本変換）} $J_m(\lambda)=\lambda I_m+N$ ($N^m=0$) に対する規格化基本行列は
+\[
+             \Phi_s(t)=e^{\lambda\tau}
+                    \left(I_m+\tau N+\cdots+
+                              \frac{\tau^{m-1}}{(m-1)!}N^{m-1}\right).
+\]
+一般の複素行列について，線形代数学 II「Jordan標準形」の相似変換を用い，ブロックごとの基本行列を対角に並べて元の基底に戻せばよい．
+\proofhead 上の式はJordan鎖に対する各解を列に並べたものに等しい．各列の初期値が標準基底であるから第13回の基本行列の命題により規格化基本行列となる．相似変換 $A=PJP^{-1}$ で $z=P^{-1}y$ とおけば $z'=Jz$ となり，ブロックごとに独立な方程式を得る．\proofend
+\statement{命題}{（実行列に対する実解の構成）} 実行列 $A$ の複素線形系の任意の解 $z$ に対し，$\operatorname{Re}z,\operatorname{Im}z$ は実解である．実初期値 $x$ に対してJordan標準形による複素解を構成したとき，その解は実数値である．
+\proofhead 第一の主張は微分および実行列の作用が実部・虚部と可換であることによる．第二の主張では虚部が零初期値の実斉次解となるので一意性によって恒等的に零となる．従って複素数上での相似変換を使っても，実解を求めることができる．\proofend
+\statement{例題}{（実固有値のJordanブロック）} $A=\begin{pmatrix}2&1\\0&2\end{pmatrix}$ とする．
+\solutionhead $N=A-2I$ は $N^2=0$ なので
+\[
+                 \Phi_0(t)=e^{2t}\begin{pmatrix}1&t\\0&1\end{pmatrix}.
+\]
+従って $y(0)=(a,b)^{\mathsf T}$ に対して $y_1=e^{2t}(a+bt)$，$y_2=e^{2t}b$ である．重根の場合に多項式因子 $t$ が現れることは，第6回の重根解法の一般化である．
+\statement{例題}{（回転と指数増殖）} $A=\begin{pmatrix}\alpha&-\beta\\\beta&\alpha\end{pmatrix}$ ($\beta>0$) とする．
+\solutionhead $z=y_1+iy_2$ とおけば $z'=(\alpha+i\beta)z$ である．従って
+\[
+            \Phi_0(t)=e^{\alpha t}
+               \begin{pmatrix}\cos\beta t&-\sin\beta t\\
+                               \sin\beta t&\cos\beta t\end{pmatrix}.
+\]
+特に $\alpha=0$ では長さを保つ回転となる．$\alpha\ne0$ では回転と伸縮が合成される．行列式は $e^{2\alpha t}$ でありLiouvilleの公式に一致する．
+\statement{問}{} $A=\begin{pmatrix}0&1&0\\0&0&1\\0&0&0\end{pmatrix}$ の基本行列を求め，任意の初期値に対する解を書け．
+\statement{問}{} $A^2=-\omega^2 I_n$ ($\omega>0$) なら $\Phi_0(t)=I_n\cos\omega t+(A/\omega)\sin\omega t$ となることを直接微分して示せ．

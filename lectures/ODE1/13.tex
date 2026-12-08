@@ -1,0 +1,62 @@
+\lecture{基本行列とWronskian}
+\noindent\textbf{前提科目}　微分積分学 II，線形代数学 I・II．
+初期値評価の同型を用いると，任意の時刻から別の時刻へ初期値を移す写像を定義できる．これを行列表示したものが基本行列である．
+\statement{定義}{（基本変換）} 第12回の解空間 $S=S_A(I)$ に対し
+\[
+                  U(t,s)=\operatorname{ev}_t\circ\operatorname{ev}_s^{-1}
+                  :\mathbb R^n\to\mathbb R^n
+\]
+を基本変換と呼ぶ．
+\statement{命題}{（基本変換の合成法則）} 任意の $s,r,t\in I$ で
+\[
+ U(s,s)=I_n,\qquad U(t,r)U(r,s)=U(t,s),\qquad
+ U(t,s)^{-1}=U(s,t)
+\]
+が成り立つ．ここで線形写像とその標準基底に関する行列表示を同じ記号で表す．
+\proofhead 評価同型を合成し，中間の $\operatorname{ev}_r^{-1}\operatorname{ev}_r$ を消去すれば合成法則を得る．$r=s$ または $r=t$ とした場合と恒等写像の定義から残りも従う．\proofend
+\statement{定義}{（基本行列）} $s\in I$ を固定し $\Phi_s(t)=U(t,s)$ とおく．一般に，斉次解空間の基底 $y_1,\ldots,y_n$ を列に持つ行列 $\Phi(t)=(y_1(t),\ldots,y_n(t))$ を基本行列という．
+\statement{命題}{（基本行列の微分方程式）} $\Phi_s'(t)=A(t)\Phi_s(t)$，$\Phi_s(s)=I_n$ であり，$\Phi_s$ は唯一のこの初期値を持つ行列値解である．任意の基本行列 $\Phi$ はすべての時刻で可逆であり，
+\[
+                      U(t,r)=\Phi(t)\Phi(r)^{-1}
+\]
+が成り立つ．
+\proofhead $\Phi_s$ の各列は $s$ で標準基底を初期値とする解であるから微分方程式を満たす．行列値解の一意性は列ごとの一意性である．任意の基本行列について，列が全時刻で基底であることは第12回の基底判定から従う．$\Phi(r)c=x$ を解けば時刻 $r$ で $x$ を持つ解は $\Phi(t)c$ であり，公式を得る．\proofend
+\statement{定義}{（Wronskian）} 斉次系の $n$ 個の解の列行列を $Y(t)$ としたとき $W(t)=\det Y(t)$ をWronskianという．高階方程式の解 $u_1,\ldots,u_m$ では
+\[
+                 W(t)=\det\bigl(u_j^{(i-1)}(t)\bigr)_{1\le i,j\le m}
+\]
+である．
+\statement{命題}{（行列式の微分）} $Y:I\to M_n(\mathbb R)$ が $C^1$ 級で，第 $i$ 行を $R_i(t)$ と書くと，
+\[
+ \frac d{dt}\det Y(t)=\sum_{i=1}^n
+       \det(R_1(t),\ldots,R_i'(t),\ldots,R_n(t)).
+\]
+\proofhead 行列式は行について多重線形である（線形代数学 I「行列式の存在と一意性」「転置と行列式」）．$R_i(t+h)=R_i(t)+hR_i'(t)+o(h)$ を全行に代入し，多重線形性により展開する．一行だけが増分である項の和が $h$ の一次項で，二行以上が増分である項は $o(h)$ である．行列式は成分の多項式で連続だから，差商の極限として上式を得る．可逆性の仮定は不要である．\proofend
+\statement{定理}{（Liouvilleの公式）} $Y'=AY$ を満たす任意の行列値解について
+\[
+     \det Y(t)=\det Y(s)\exp\left(\int_s^t\operatorname{tr}A(v)\,dv\right)
+                     \quad(s,t\in I)
+\]
+が成り立つ．
+\proofhead $R_i'=\sum_k a_{ik}R_k$ である．行列式の微分公式の第 $i$ 項を線形性で展開すると，$k\ne i$ の項は同じ行を二つ含むので零となる．$k=i$ の項だけが $a_{ii}\det Y$ として残る．従って
+\[
+                  W'=\left(\sum_i a_{ii}\right)W=(\operatorname{tr}A)W .
+\]
+第3回の斉次一階方程式の公式を適用すればよい．\proofend
+\statement{系}{（Abelの公式）} $u^{(m)}+\sum_{j=0}^{m-1}a_j(t)u^{(j)}=0$ のWronskianは
+\[
+ W(t)=W(s)\exp\left(-\int_s^t a_{m-1}(v)\,dv\right)
+\]
+を満たす．特に一時刻で非零なら全時刻で非零である．
+\proofhead コンパニオン行列の対角成分の和が $-a_{m-1}$ である．Liouvilleの公式を適用する．\proofend
+\statement{例題}{（三角系の基本行列）} 第12回の三角系の $s=0$ で規格化した基本行列は
+\[
+ \Phi_0(t)=\begin{pmatrix}
+ e^{t^2/2}&e^{t^2/2}\int_0^t e^{-v^2}\,dv\\
+ 0&e^{-t^2/2}
+ \end{pmatrix}.
+\]
+\solutionhead 行列式は常に $1$ である．係数行列のトレースは $t-t=0$ であるから，Liouvilleの公式とも一致する．一般の行列に対しても $\operatorname{tr}A=0$ なら基本行列の行列式は $1$ である．
+\statement{例}{（Wronskianの適用範囲）} 一般の $C^1$ 級関数ではWronskianが恒等的に零でも線形従属とは限らない．$u(t)=t^2,\ v(t)=t|t|$ では $uv'-u'v=0$ が全時刻で成立するが，正負の半直線上で $v/u$ の符号が異なるので線形独立である．同一の線形方程式の解に対する判定には，解の一意性が本質的である．
+\statement{問}{} $u''+2tu'+u=0$ の二解のWronskianが $W(0)=2$ を満たすとき $W(t)$ を求めよ．
+\statement{問}{} $\Phi,\Psi$ が同じ線形系の基本行列なら，ある定数可逆行列 $C$ に対し $\Psi(t)=\Phi(t)C$ であることを示せ．

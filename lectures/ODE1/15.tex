@@ -1,0 +1,79 @@
+\lecture{定数変化法と応用}
+\noindent\textbf{前提科目}　微分積分学 II，線形代数学 I・II．
+斉次系の解は基本行列によって記述できる．非斉次系では，斉次解の線形結合の係数を時刻によって変化させることで，入力による効果を積分として取り出せる．
+\statement{命題}{（逆行列の微分）} $C^1$ 級行列値関数 $\Phi:I\to M_n(\mathbb R)$ がすべての時刻で可逆ならば，$\Phi^{-1}$ も $C^1$ 級で
+\[
+                (\Phi^{-1})'=-\Phi^{-1}\Phi'\Phi^{-1}
+\]
+である．
+\proofhead 逆行列は余因子行列を行列式で割ったものであるから，成分は $C^1$ 級である（線形代数学 I の逆行列の公式）．$\Phi^{-1}\Phi=I_n$ を微分して右から $\Phi^{-1}$ を掛けると公式を得る．\proofend
+\statement{定理}{（定数変化法）} 連続な $A:I\to M_n(\mathbb R)$，$b:I\to\mathbb R^n$ に対して $\Phi$ を斉次系の基本行列とする．非斉次系 $y'=Ay+b,\ y(s)=x$ の唯一の解は
+\[
+                  y(t)=\Phi(t)\left(\Phi(s)^{-1}x+
+                              \int_s^t\Phi(u)^{-1}b(u)\,du\right)
+\]
+である．
+\proofhead $y=\Phi c$ とおく．$\Phi'=A\Phi$ なので積の微分により
+\[
+                 y'=A\Phi c+\Phi c',\qquad
+                 y'-Ay=\Phi c'.
+\]
+$\Phi$ は全時刻で可逆なので，元の方程式は $c'=\Phi^{-1}b$ と同値である．逆行列の連続性から被積分関数は連続であり，第1回の積分形より
+\[
+ c(t)=\Phi(s)^{-1}x+\int_s^t\Phi(u)^{-1}b(u)\,du
+\]
+が唯一の解となる．$\Phi c$ に戻せば結論を得る．\proofend
+\statement{系}{（基本変換による表示）} 第13回の基本変換 $U$ を用いると
+\[
+                y(t)=U(t,s)x+\int_s^t U(t,u)b(u)\,du
+\]
+と表せる．特に $A$ が定数行列なら $U(t,u)=U(t-u,0)$（定数係数系は全実数上で考える）である．
+\proofhead $U(t,u)=\Phi(t)\Phi(u)^{-1}$ を定理の式に代入する．定数係数の場合，$t\mapsto U(t-u,0)x$ は時刻 $u$ で値 $x$ を持つ解である．一意性より $U(t,u)x$ に等しい．任意の $x$ について成立するため線形写像として等しい．\proofend
+\statement{系}{（二階の積分表示との関係）} 第7回の定数係数二階方程式 $u''+au'+bu=f$ の零初期値解は，コンパニオン系に定数変化法を適用したものに一致する．
+\proofhead コンパニオン行列 $A=\begin{pmatrix}0&1\\-b&-a\end{pmatrix}$ の基本行列の第二列は $(G,G')^{\mathsf T}$ である．これは初期値 $(0,1)$ を持つ斉次解だからである．非斉次項は $(0,f(t))^{\mathsf T}$ なので，基本変換による表示の第一成分は
+\[
+                      u(t)=\int_s^t G(t-v)f(v)\,dv .
+\]
+第7回と一致する．\proofend
+\statement{例題}{（時間依存係数系への入力）} $y_1'=ty_1+y_2,\ y_2'=-ty_2+g(t)$ を考える．
+\solutionhead 第13回の基本行列で $H(t)=\int_0^t e^{-v^2}\,dv$ と書くと
+\[
+ \Phi_0(t)=\begin{pmatrix}e^{t^2/2}&e^{t^2/2}H(t)\\0&e^{-t^2/2}\end{pmatrix},
+ \qquad
+ \Phi_0(t)^{-1}=\begin{pmatrix}e^{-t^2/2}&-e^{t^2/2}H(t)\\0&e^{t^2/2}\end{pmatrix}.
+\]
+初期値 $(x_1,x_2)$ を持つ解は
+\[
+ \begin{aligned}
+ y_2(t)&=e^{-t^2/2}\left(x_2+\int_0^t e^{v^2/2}g(v)\,dv\right),\\
+ y_1(t)&=e^{t^2/2}\left(x_1+H(t)x_2+
+                \int_0^t (H(t)-H(v))e^{v^2/2}g(v)\,dv\right).
+ \end{aligned}
+\]
+この表示では斉次系の情報 $H,\Phi_0$ と入力 $g$ の情報が分離されている．
+\statement{例題}{（連成振動）} 同じ質量 $m$ を持つ二つの質点の変位を $q_1,q_2$ とし，外力 $f_1,f_2$ が働く系
+\[
+ \begin{aligned}
+ m q_1''&=-kq_1-\ell(q_1-q_2)+f_1(t),\\
+ m q_2''&=-kq_2-\ell(q_2-q_1)+f_2(t)
+ \end{aligned}
+ \qquad(m,k,\ell>0)
+\]
+を考える．
+\solutionhead $u=q_1+q_2,\ v=q_1-q_2$ とおくと
+\[
+ \begin{aligned}
+ u''+\omega_1^2u&=(f_1+f_2)/m,\quad\omega_1^2=k/m,\\
+ v''+\omega_2^2v&=(f_1-f_2)/m,\quad\omega_2^2=(k+2\ell)/m .
+ \end{aligned}
+\]
+各方程式には第7回の積分表示が適用できる．例えば零初期値なら
+\[
+ \begin{aligned}
+ u(t)&=\frac1{m\omega_1}\int_0^t\sin(\omega_1(t-s))(f_1(s)+f_2(s))\,ds,\\
+ v(t)&=\frac1{m\omega_2}\int_0^t\sin(\omega_2(t-s))(f_1(s)-f_2(s))\,ds .
+ \end{aligned}
+\]
+最後に $q_1=(u+v)/2,\ q_2=(u-v)/2$ と戻す．線形代数学の固有モードの分解と，微分方程式の入力応答の積分表示とを組み合わせた解法である．
+\statement{問}{} $y'=\begin{pmatrix}1&1\\0&1\end{pmatrix}y+\begin{pmatrix}0\\1\end{pmatrix}$，$y(0)=0$ を定数変化法によって解け．
+\statement{問}{} $A(t)$ が連続で $P$ 周期，$b(t)$ も $P$ 周期であるとする．$I_n-U(P,0)$ が可逆なら，非斉次系は唯一の $P$ 周期解を持つことを示せ．

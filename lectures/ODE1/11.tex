@@ -1,0 +1,52 @@
+\lecture{Grönwallの不等式}
+\noindent\textbf{前提科目}　微分積分学 I・II，線形代数学 I．
+方程式を明示的に解けない場合にも，解のノルムや二つの解の差を評価することはできる．そのために，解が満たす積分不等式を指数関数による評価に変換する．
+\statement{定理}{（Grönwallの積分不等式）} $s<b$ とし，$u,a:[s,b]\to\mathbb R$ を連続関数，$a\ge0$，$c\ge0$ とする．すべての $t\in[s,b]$ で
+\[
+                     u(t)\le c+\int_s^t a(v)u(v)\,dv
+\]
+ならば
+\[
+                     u(t)\le c\exp\left(\int_s^t a(v)\,dv\right)
+                     \quad(t\in[s,b]).
+\]
+\proofhead $A(t)=\int_s^t a(v)\,dv$，$w(t)=c+\int_s^t a(v)u(v)\,dv$ とおく．仮定より $u\le w$，基本定理から $w'=au$ である．第3回の積分因子と同じ計算により
+\[
+ (e^{-A}w)'=e^{-A}(w'-aw)=e^{-A}a(u-w)\le0.
+\]
+平均値の定理から $e^{-A}w$ は単調減少であり，$A(s)=0,\ w(s)=c$ なので $w(t)\le ce^{A(t)}$．$u\le w$ と合わせて結論を得る．なお証明には $u$ の非負性そのものは不要である．\proofend
+\statement{系}{（定数係数評価）} 連続関数 $u$ が $u(t)\le c+L\int_s^t u(v)\,dv$ ($L,c\ge0$) を満たすなら $u(t)\le ce^{L(t-s)}$ である．特に $c=0$ かつ $u\ge0$ なら $u=0$ である．
+\proofhead 定理で $a=L$ とする．\proofend
+\statement{命題}{（微分不等式）} $w:[s,b]\to\mathbb R$ が $C^1$ 級で，$w'\le aw$ を満たし，$a$ は連続とする．このとき $w(t)\le w(s)e^{A(t)}$ である．
+\proofhead $(e^{-A}w)'=e^{-A}(w'-aw)\le0$ なので平均値の定理から従う．$a$ の符号はこの形では制限しない．\proofend
+\statement{命題}{（解の差の評価）} $f$ が状態変数について，区間 $[s,b]$ 上で共通のLipschitz定数 $L$ を持つ集合 $B$ に対し，二つの解 $y,z$ が $[s,b]$ で $B$ に値を持つとする．このとき
+\[
+                  \|y(t)-z(t)\|\le e^{L(t-s)}\|y(s)-z(s)\|.
+\]
+\proofhead 積分形から
+\[
+ \|y(t)-z(t)\|\le\|y(s)-z(s)\|
+          +L\int_s^t\|y(v)-z(v)\|\,dv
+\]
+を得る．上の定数係数評価を $u=\|y-z\|$ に適用する．ノルムの微分可能性は不要である．初期値が一致するときは一意性を与える．ここでの評価は共通区間で既に存在する二解の比較であり，初期値に関する一般の連続依存性定理は次の科目で扱う．\proofend
+\statement{命題}{（線形成長の評価）} $y:[s,b]\to\mathbb R^n$ が解であり，軌道上で $\|f(t,y(t))\|\le M+L\|y(t)\|$ ($M,L\ge0$) を満たすとする．$L>0$ なら
+\[
+            \|y(t)\|\le
+            \left(\|y(s)\|+\frac ML\right)e^{L(t-s)}-\frac ML .
+\]
+$L=0$ なら $\|y(t)\|\le\|y(s)\|+M(t-s)$ である．
+\proofhead 積分形より $u(t)=\|y(t)\|$ は
+\[
+                      u(t)\le u(s)+M(t-s)+L\int_s^t u(v)\,dv
+\]
+を満たす．$L>0$ では $v=u+M/L$ とおくと $v(t)\le v(s)+L\int_s^t v$ となるので定数係数評価を適用する．$L=0$ の場合は直接従う．この評価によって第10回の大域存在の証明に用いた有界性を，有限回の区間分割に代えて一つの式で表せる．\proofend
+\statement{例題}{（線形系の増大率）} $y'=A(t)y$ とし $\|A(t)\|\le L$ とする．
+\solutionhead 前命題で $M=0$ とおけば $\|y(t)\|\le e^{L(t-s)}\|y(s)\|$．時間の向きを反転して同じ評価を適用すれば $\|y(s)\|\le e^{L(t-s)}\|y(t)\|$．従って
+\[
+ e^{-L(t-s)}\|y(s)\|\le\|y(t)\|\le e^{L(t-s)}\|y(s)\|\quad(t\ge s).
+\]
+非零初期値を持つ解は有限時間内に原点に達することがない．
+\statement{例題}{（不等式と等号の場合）} $u(t)=c+\int_s^t a(v)u(v)\,dv$ であれば $u'=au$，$u(s)=c$ であるから $u=ce^{A}$ となる．
+\solutionhead Grönwallの評価はこの場合等号を達成する．従って係数 $a$ に関する情報だけから一律にこれより小さい上界を得ることはできない．
+\statement{問}{} $u:[0,2]\to[0,\infty)$ が $u(t)\le3+\int_0^t2v u(v)\,dv$ を満たすとき，$u(2)$ の上界を求めよ．
+\statement{問}{} $y'=A(t)y+b(t)$ で $\|A(t)\|\le L$，$\|b(t)\|\le M$ とする．初期値 $y(s)=0$ の解のノルムを評価せよ．
