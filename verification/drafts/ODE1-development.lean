@@ -655,6 +655,11 @@ theorem interval_affine_exists_unique (A : ℝ → E →L[ℝ] E) (b : ℝ → E
   have h₀ : (z s, (1:ℝ)) = (x, (1:ℝ)) := by rw [hz₀]
   exact congrArg Prod.fst (huniq _ h₀ hz' ht)
 
+end AffineSystems
+
+section Superposition
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+
 -- Lecture 5/12: linear combinations of solutions and affine solution sets.
 theorem homogeneous_add {A : ℝ → E →L[ℝ] E} {I : Set ℝ} {y z : ℝ → E}
     (hy : LinearSolutionOn A I y) (hz : LinearSolutionOn A I z) :
@@ -693,7 +698,7 @@ theorem affine_add_homogeneous {A : ℝ → E →L[ℝ] E} {b : ℝ → E}
   rw [map_add]
   abel
 
-end AffineSystems
+end Superposition
 
 
 section LocalTheory
@@ -978,7 +983,9 @@ def solutionSpace (A : ℝ → E →L[ℝ] E) (I : Set ℝ) : Submodule ℝ (ℝ
   zero_mem' := by
     refine ⟨?_,fun t ht => rfl⟩
     intro t ht
-    simpa using hasDerivWithinAt_const t I (0:E)
+    change HasDerivWithinAt (fun _ : ℝ => (0:E)) (A t 0) I t
+    rw [map_zero]
+    exact hasDerivWithinAt_const t I (0:E)
   add_mem' := by
     intro y z hy hz
     exact ⟨homogeneous_add hy.1 hz.1,fun t ht => by simp [hy.2 t ht,hz.2 t ht]⟩
