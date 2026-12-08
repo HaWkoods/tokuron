@@ -19,3 +19,6 @@ Lean leanprover/lean4:v4.36.0, Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842�
 
 ## 先行形式化
 RING-development.lean は上記の剰余環・準同型定理・CRT・PID・自由部分加群を再利用する開発コード。原稿全体の形式化・実行・公理監査は未完了。ローカルにはleanコマンドがないため、固定版を用いたGitHub Actions診断を設定する。初回の定理宣言群のみ対象。数学的な意味照合・独立査読・PDFは今後の工程。
+
+## 診断001・追加形式化（2026-12-09）
+run 48099779535 / job 147595604513 のログ確認。12宣言中11件の公理依存は propext, Classical.choice, Quot.sound のみ。quotient_field_iff_maximal は Ideal.maximal_ideal_iff_isField_quotient が未知の定数（sorryAx発生）となり診断失敗。固定ソース Basic.lean L163–169 は namespace Ideal.Quotient 内にあるので修正。追加で Ideal/Maximal.lean 32bd6d53fb3a1693ae9130e9a34ac21c7efe743a L79–89、Polynomial/Content.lean 65f3fc05f0b45f5c01697e8d3e62441e9628c570 L42–68,212–240,318以降、GaussLemma.lean L257–280、FreeModule/PID.lean L372–373 を確認。極大イデアル、monicの原始性、商体への既約性移行、自由性の同値を開発コードに追加した。再診断結果は未確認。

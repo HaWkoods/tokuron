@@ -17,7 +17,7 @@ theorem quotient_domain_iff_prime {R : Type*} [CommRing R] (I : Ideal R) :
 
 theorem quotient_field_iff_maximal {R : Type*} [CommRing R] (I : Ideal R) :
     IsField (R ⧸ I) ↔ I.IsMaximal :=
-  (Ideal.maximal_ideal_iff_isField_quotient I).symm
+  (Ideal.Quotient.maximal_ideal_iff_isField_quotient I).symm
 
 noncomputable def first_iso {R S : Type*} [CommRing R] [CommRing S]
     (f : R →+* S) : R ⧸ RingHom.ker f ≃+* f.range :=
@@ -60,6 +60,30 @@ noncomputable def pid_diagonal_basis {R M ι : Type*} [CommRing R] [IsDomain R]
     Σ n : ℕ, Basis.SmithNormalForm N ι n :=
   N.smithNormalForm b
 
+-- Additional wrappers after checking the pinned source.
+theorem maximal_over_proper {R : Type*} [CommRing R] (I : Ideal R)
+    (h : I ≠ ⊤) : ∃ M : Ideal R, M.IsMaximal ∧ I ≤ M :=
+  Ideal.exists_le_maximal I h
+
+theorem monic_primitive {R : Type*} [CommRing R] {p : Polynomial R}
+    (hp : p.Monic) : p.IsPrimitive :=
+  hp.isPrimitive
+
+theorem gauss_fraction {R K : Type*} [CommRing R] [IsDomain R]
+    [UniqueFactorizationMonoid R] [Field K] [Algebra R K] [IsFractionRing R K]
+    {p : Polynomial R} (hp : p.IsPrimitive) :
+    Irreducible p ↔ Irreducible (p.map (algebraMap R K)) :=
+  hp.irreducible_iff_irreducible_map_fraction_map
+
+theorem pid_free_iff_torsion_free {R M : Type*} [CommRing R] [IsDomain R]
+    [IsPrincipalIdealRing R] [AddCommGroup M] [Module R M] [Module.Finite R M] :
+    Module.Free R M ↔ IsTorsionFree R M :=
+  Module.free_iff_isTorsionFree
+
+#print axioms maximal_over_proper
+#print axioms monic_primitive
+#print axioms gauss_fraction
+#print axioms pid_free_iff_torsion_free
 #print axioms quotient_zero_iff_dvd
 #print axioms quotient_domain_iff_prime
 #print axioms quotient_field_iff_maximal
