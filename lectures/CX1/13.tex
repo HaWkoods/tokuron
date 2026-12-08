@@ -4,7 +4,7 @@
 \proofhead 任意の $a\in U$ の小円板 $D(a,r)\subset U$ に補題\ref{triangleprimitive}を適用して原始関数 $F$ を得る．$F$ は正則であるから系\ref{allhigher}により $F'$ も正則である．$F'=f$ なので $f$ は $a$ の近傍で正則，$a$ は任意だから $U$ 上で正則である．\proofend
 \st{系}{連続延長の正則性} $f$ が $U$ 上連続で一点 $a\in U$ を除き正則なら $f$ は $U$ 上正則である．
 \proofhead 命題\ref{exceptiontri}で三角形の境界積分が0になることを証明済みである．Morera の定理を適用する．特に第5回で考えた差商の連続延長は正則となる．\proofend
-\st{定義}{広義一様収束} 解析学 I（ANA1-D-4.5）に従い，開集合 $U$ 上の関数列 $(f_n)$ が $f$ に広義一様収束するとは，任意の非空コンパクト集合 $K\subset U$ について $\max_K|f_n-f|\to0$ となることをいう（連続でない場合は上限を用いる）．
+\st{定義}{広義一様収束} 解析学 I（ANA1-D-4.5）に従い，開集合 $U$ 上の関数列 $(f_n)$ が $f$ に広義一様収束するとは，任意の非空コンパクト集合 $K\subset U$ について $\sup_K|f_n-f|\to0$ となることをいう．連続関数に対してはこの上限は最大値である．
 \st{定理}{Weierstrass の収束定理}\label{weierstrass} $f_n\in\Hol(U)$ が $f$ に広義一様収束するなら $f\in\Hol(U)$．さらに任意の整数 $k\ge1$ に対し $f_n^{(k)}$ は $f^{(k)}$ に広義一様収束する．
 \proofhead 各点の閉小円板上で一様収束するので $f$ は連続である．任意の閉三角形 $T\subset U$ についてその境界像はコンパクトであるから，定理\ref{uniformint}と定理\ref{goursat}により
 \[
@@ -47,6 +47,19 @@ Morera の定理から $f$ は正則である．次に非空コンパクト集�
  \le R\ee^R\sum_{j=n+1}^m a_j.
 \]
 右辺は $n\to\infty$ で一様に0へ収束する．よって前命題により $P_N$ は整関数 $P$ に広義一様収束する．$P(0)=1$ なので恒等的には0でなく，$P(-2^k)=0$ ($k\ge1$) である．零点列は無限遠へ向かい，有限点に集積しない．この例は冪級数だけでなく無限積でも整関数を構成できることを示す．
+\st{命題}{有限区間から無限区間へのパラメータ積分} $F:[0,\infty)\times U\to\C$ は連続で，各 $t$ に対し $F(t,\cdot)$ が正則とする．任意の非空コンパクト集合 $K\subset U$ に対し非負連続関数 $b_K:[0,\infty)\to\R$ が存在し，$|F(t,z)|\le b_K(t)$ ($z\in K$)，$\int_0^\infty b_K(t)\dd t<\infty$ とする（広義 Riemann 積分）．このとき $G(z)=\int_0^\infty F(t,z)\dd t$ は正則であり，すべての $k\ge1$ で $G^{(k)}(z)=\int_0^\infty\partial_z^kF(t,z)\dd t$ が成立する．
+\proofhead 有限区間の積分 $G_N$ は命題\ref{paramint}により正則である．尾部の一様評価 $\sup_K|G-G_N|\le\int_N^\infty b_K(t)\dd t\to0$ と定理\ref{weierstrass}から極限は正則であり，全導関数も広義一様収束する．さらに補題\ref{compactthick}の $K_r$ に対して Cauchy 評価を各 $t$ の関数に適用すると
+\[
+ \sup_{z\in K}|\partial_z^kF(t,z)|\le k!r^{-k}b_{K_r}(t).
+\]
+従って導関数の広義積分は絶対収束し，$G_N^{(k)}$ の極限と一致する．\proofend
+\st{例題}{Laplace 型積分} 右半平面 $U=\{z:\Ree z>0\}$ で $G(z)=\int_0^\infty\ee^{-zt}\dd t$ とする．コンパクト集合 $K\subset U$ に対し $\delta=\min_K\Ree z>0$ なので $b_K(t)=\ee^{-\delta t}$ をとれる．従って $G$ は正則である．有限区間で積分して極限をとると $G(z)=1/z$．前命題から
+\[
+ \int_0^\infty t^k\ee^{-zt}\dd t=\frac{k!}{z^{k+1}}
+ \qquad(\Ree z>0,\ k\ge0)
+\]
+となる．実変数で得られる積分公式が複素半平面上の正則関数として成立する具体例である．
 \st{問}{幾何級数の高階微分} $\sum_{n\ge0}(n+1)(n+2)z^n=2/(1-z)^3$ ($|z|<1$) を導け．
 \st{問}{無限級数による正則関数} $\sum_{n\ge1}(n^2+z)^{-1}$ が $\C\setminus\{-n^2:n\ge1\}$ で広義一様収束し正則であることを示せ．
 \st{問}{パラメータ積分} $G(z)=\int_0^1(1-tz)^{-1}\dd t$ が $D(0,1)$ で正則であることを示し，原点での Taylor 展開を求めよ．
+\st{問}{積分による特殊関数} $\Ree z>0$ で $F(z)=\int_0^\infty t^{z-1}\ee^{-t}\dd t$ とおく．$t>0$ で $t^{z-1}=\exp((z-1)\log t)$ と定める．切断積分 $\int_{1/N}^N$ を用い，各コンパクト集合上で $t\in(0,1]$ と $t\ge1$ に分け絶対収束と広義一様収束を示して $F$ の正則性を導き，$F(z+1)=zF(z)$ を部分積分で導け．

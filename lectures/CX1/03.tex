@@ -50,6 +50,15 @@
 \left|\int_\gamma \frac{f(z)}{z-w}\dd z\right|\le\frac{L(\gamma)\|f\|_K}{|w|-R}\longrightarrow0\quad(|w|\to\infty).
 \]
 さらに $1/(z-w)$ を幾何級数で展開すると $F(w)=-\sum_{n\ge0}w^{-n-1}\int_\gamma z^nf(z)\dd z$ を得る．この式は円の外部における級数表示の初歩的な例である．
+\st{命題}{Cauchy 変換の局所展開}\label{kernelseries} 区分的 $C^1$ 道 $\gamma$ の像を $K$，$f$ を $K$ 上の連続関数とする．$F(w)=\int_\gamma f(z)/(z-w)\dd z$ ($w\notin K$) とおく．$w_0\notin K$，$d=\dist(w_0,K)>0$ のとき
+\[
+ F(w_0+h)=\sum_{n=0}^\infty A_n h^n,
+ \qquad A_n=\int_\gamma\frac{f(z)}{(z-w_0)^{n+1}}\dd z
+ \quad (|h|<d).
+\]
+\proofhead $|h|\le\rho<d$ とする．幾何級数による核の展開では，$f$ を掛けた第 $n$ 項は $\|f\|_K\rho^n/d^{n+1}$ 以下である．一様収束と定理\ref{uniformint}から積分と和を交換する．さらに $|A_n|\le L(\gamma)\|f\|_K/d^{n+1}$ であるから，得られた級数は閉小円板上で絶対一様収束する．解析学 I（ANA1-T-10.4）の項別微分により $F^{(n)}(w_0)=n!A_n$ である．一般の正則関数の Taylor 展開はまだ証明していないが，この特別な積分表示は直接冪級数を与える．\proofend
+\st{例題}{Cauchy 変換と境界の情報} $f(z)=z^m$ ($m\ge0$) と $C(0,r)$ に対する $F$ を考える．$|w|<r$ では幾何級数の項別積分から $F(w)=2\pi\ii w^m$．一方 $|w|>r$ では $z^m/(z-w)=-\sum_{n\ge0}z^{m+n}/w^{n+1}$ となり $F(w)=0$．同一の積分式で定義された関数でも，定義域の異なる連結成分では異なる解析関数が得られる．
 \st{問}{積分評価} $r>2$ として $\left|\oint_{C(0,r)}(z^2-1)^{-1}\dd z\right|\le2\pi r/(r^2-1)$ を示せ．実際の積分値も幾何級数で計算せよ．
 \st{問}{係数の上界} 係数抽出式から $|a_n|r^n\le\max_{|z-c|=r}|f(z)|$ を導け．
 \st{問}{高階の核の微分} 整数 $m\ge1$ に対し $w\mapsto\int_\gamma f(z)/(z-w)^m\dd z$ の導関数が $m\int_\gamma f(z)/(z-w)^{m+1}\dd z$ であることを，一様な差商の評価から証明せよ．
+\st{問}{Cauchy 変換の Taylor 係数} 命題\ref{kernelseries}の設定で $|w-w_0|\le\rho<d$ とするとき，次数 $N$ の Taylor 多項式の誤差を $L(\gamma),\|f\|_K,d,\rho,N$ で評価せよ．

@@ -1,5 +1,5 @@
 \lecture{曲線と曲線積分}
-複素積分は曲線に沿って行う．解析学 I（ANA1-D-5.2, P-5.3）で定義した複素数値の実変数 Riemann 積分を用いる．
+複素積分は曲線に沿って行う．解析学 I（ANA1-D-5.2, ANA1-P-5.3）で定義した複素数値の実変数 Riemann 積分を用いる．
 \st{定義}{区分的滑らかな道} $\gamma:[a,b]\to U$ を連続写像とする．有限分割 $a=t_0<\cdots<t_m=b$ が存在し，各閉部分区間上で $\gamma$ が $C^1$ 級（端点では片側微分）であるとき，区分的 $C^1$ 級の道という．$\gamma(a),\gamma(b)$ を始点・終点，$\gamma([a,b])$ を像とする．始点と終点が等しいとき閉曲線という．像が同じでも通る向きと回数によって積分は異なる．
 \st{定義}{曲線積分}\label{pathint} $f$ が曲線 $\gamma$ の像上で連続であるとき
 \[
@@ -45,6 +45,23 @@
 \int_\gamma\frac{\dd z}{z-c}=\int_0^{2\pi}k\ii\dd t=2\pi\ii k.
 \]
 像だけでは積分は定まらない．$k=0$ の場合には道は定数で積分は0である．
+\st{命題}{折線と任意の細分} 道 $\gamma:[a,b]\to U$ の区分的 $C^1$ 性を保つ細分 $a=s_0<\cdots<s_N=b$ をとる．$K$ を像とし，$f:K\to\C$ を連続とする．各区間内の任意の $\xi_j$ に対して
+\[
+ \int_\gamma f\dd z=\lim_{\max(s_j-s_{j-1})\to0}
+ \sum_{j=1}^N f(\gamma(\xi_j))(\gamma(s_j)-\gamma(s_{j-1})).
+\]
+\proofhead 区間ごとの積分と和との差は
+\[
+ \sum_j\int_{s_{j-1}}^{s_j}
+ (f(\gamma(t))-f(\gamma(\xi_j)))\gamma'(t)\dd t.
+\]
+$\omega(\delta)=\sup\{|f(\gamma(t))-f(\gamma(s))|:|t-s|\le\delta\}$ とおくと，絶対値は $\omega(\max_j(s_j-s_{j-1}))L(\gamma)$ 以下である．コンパクト区間上の一様連続性によって $\omega(\delta)\to0$ となる．従って曲線積分は曲線上の関数値と変位の積の和の極限としても理解できる．\proofend
+\st{例題}{積分の符号と回転} $f(z)=\bar z$ とし，$\gamma$ を閉曲線，$\eta(t)=a+\ee^{\ii\theta}\gamma(t)$ とする．
+\[
+ \int_\eta \bar z\dd z=\bar a\ee^{\ii\theta}\int_\gamma\dd z+\int_\gamma\bar z\dd z
+ =\int_\gamma\bar z\dd z.
+\]
+ここで $\int_\gamma\dd z=\gamma(b)-\gamma(a)=0$ を用いた．一方共役写像で反転した道 $\bar\gamma$ では $\int_{\bar\gamma}\bar z\dd z=\overline{\int_\gamma\bar z\dd z}$．閉曲線において $\Ree(\bar\gamma\gamma')=\frac12(|\gamma|^2)'$ なのでこの積分は純虚数であり，反転で符号が変わる．円周上の面積公式と整合する．
 \st{問}{三角形の積分} 頂点 $0,1,\ii$ をこの順に巡る閉曲線上で $z$ と $\bar z$ の積分を求めよ．
 \st{問}{二つのパラメータ} $\gamma(t)=\ee^{\ii t}$ ($0\le t\le2\pi$) と $\eta(s)=\ee^{2\pi\ii s^2}$ ($0\le s\le1$) の曲線積分が一致することを示せ．
 \st{問}{長さの最小性} 任意の区分的 $C^1$ 道について，端点間の線分の長さが元の道の長さ以下であることを示し，等号が成立する具体例を挙げよ．
