@@ -1,0 +1,23 @@
+\lecture{期待値と条件付き平均}
+\noindent\textbf{前提科目}　集合と論理，微分積分学 I．
+\statement{定義}{（期待値）} 有限確率空間上の実数値確率変数 $X$ に対して
+\[\E X=\sum_{\omega\in\Omega}X(\omega)p(\omega)\]
+と定める．これは標本点ごとの値の加重平均であって，最も確率の大きい値とは異なる．
+\statement{命題}{（期待値の線形性と順序）} $\E(aX+bY)=a\E X+b\E Y$，$\E c=c$．$X\le Y$（各標本点で）ならば $\E X\le\E Y$．
+\proofhead 線形性は有限和の分配律，定数の式は質量の総和1，順序は $p\ge0$ による．特に $\min X\le\E X\le\max X$ である．\proofend
+\statement{命題}{（分布による表示）} 任意の実数値関数 $g$ について $\E g(X)=\sum_{x\in X(\Omega)}g(x)p_X(x)$．
+\proofhead 標本空間を $X$ の値ごとに分割すると，繊維上で $g(X)$ は定数 $g(x)$ である．従って各繊維上の和は $g(x)p_X(x)$ に等しい．\proofend
+\statement{定義}{（指示関数）} 事象 $A$ に対し $\ind_A(\omega)=1$ ($\omega\in A$)，$0$ ($\omega\notin A$) と定める．$\E\ind_A=\Pp(A)$．また $\ind_{A\cap B}=\ind_A\ind_B$ である．
+\statement{命題}{（個数の期待値）} $N=\sum_{i=1}^n\ind_{A_i}$ とすれば $\E N=\sum_i\Pp(A_i)$．独立性は仮定しない．
+\proofhead 線形性と指示関数の期待値を用いる．\proofend
+\statement{定義}{（条件付き期待値）} $\Pp(A)>0$ のとき $\E[X\mid A]=\E(X\ind_A)/\Pp(A)$ と定める．これは条件付き確率空間上の期待値である．
+\statement{定理}{（全期待値の公式）} $A_i$ が有限分割なら，正確率の部分について
+\[\E X=\sum_{i:\Pp(A_i)>0}\Pp(A_i)\E[X\mid A_i].\]
+\proofhead $X=\sum_i X\ind_{A_i}$ である．線形性を用い，零確率の部分ではすべての点の質量が0なので寄与がない．\proofend
+\statement{例題}{（固定点の平均）} $n$ 元集合の順列を一様に選び，固定点の個数を $N$ とする．$\E N$ を求める．
+\solutionhead $A_i$ を第 $i$ 元が固定される事象とすると $\Pp(A_i)=(n-1)!/n!=1/n$．従って $\E N=n\cdot1/n=1$．固定点の個数の分布全体は不要である．
+\statement{例題}{（情報の関数としての期待値）} 有限分割 $A_1,\ldots,A_n$ に対し，$Y(\omega)=\E[X\mid A_i]$ ($\omega\in A_i,\Pp(A_i)>0$)，零確率の部分では0とする．このとき各分割片 $A_i$ で $\E(Y\ind_{A_i})=\E(X\ind_{A_i})$ であり，$\E Y=\E X$ である．
+\solutionhead 左辺は $Y$ が $A_i$ 上で一定だから，正確率なら $\E[X\mid A_i]\Pp(A_i)$，零確率なら0．分割片全体を足すと第二式が出る．これが後の条件付き期待値の基礎となる．
+\statement{問}{（異なる期待値）} $X$ が1,2,5をそれぞれ確率 $1/2,1/4,1/4$ でとるとき $\E X$，$\E X^2$，$(\E X)^2$ を求めよ．
+\statement{問}{（抽出の平均）} $N$ 個中 $M$ 個に印のある球から $n$ 個を非復元抽出する．指示関数を用いて印の個数の期待値が $nM/N$ であることを示せ．
+\statement{問}{（零平均）} $X\ge0$ かつ $\E X=0$ ならば $\Pp(X=0)=1$ であることを示せ．$X=0$ がすべての標本点で成り立つとは限らない例も挙げよ．

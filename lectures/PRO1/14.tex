@@ -1,0 +1,30 @@
+\lecture{弱大数法則とPoisson極限}
+\noindent\textbf{前提科目}　微分積分学 I（数列の極限，Taylor公式），微分積分学 II（指数・対数）．
+無限個の試行を一つの確率空間上に構成するためには，一般測度論が必要になる．ここでは各 $n$ ごとに $n$ 個の試行を含む有限確率空間を用意し，その確率の数列の極限を考える．
+\statement{定義}{（確率による集中）} 各 $n$ ごとに確率空間上の $Z_n$ が与えられるとき，すべての $\varepsilon>0$ で $\Pp_n(|Z_n-c|\ge\varepsilon)\to0$ となることを定数 $c$ への確率による集中と呼ぶ．共通の確率空間上の場合の確率収束に対応する．
+\statement{定理}{（弱大数法則：二次モーメント型）} 各 $n$ に対し有限確率空間上の $X_{n,1},\ldots,X_{n,n}$ が対ごとに無相関で，$\E X_{n,i}=\mu$，$\Var X_{n,i}\le C$（$C$ は $n,i$ によらない）とする．$\bar X_n=n^{-1}\sum_i X_{n,i}$ とすれば
+\[\E[(\bar X_n-\mu)^2]\le C/n,\qquad
+\Pp_n(|\bar X_n-\mu|\ge\varepsilon)\le C/(n\varepsilon^2).\]
+特に $\bar X_n$ は $\mu$ に確率によって集中する．
+\proofhead 期待値の線形性により $\E\bar X_n=\mu$．和の分散公式と無相関性により \[\Var\bar X_n=n^{-2}\sum_i\Var X_{n,i}\le C/n.\]Chebyshevの不等式を適用し，右辺を $n\to\infty$ とする．\proofend
+\statement{系}{（Bernoulli試行の頻度）} 成功確率 $p$ の独立な $n$ 回の試行で成功数を $S_n$ とすれば
+\[\Pp_n(|S_n/n-p|\ge\varepsilon)\le\frac{p(1-p)}{n\varepsilon^2}.\]
+\proofhead 第9回の二項分布の平均・分散を代入する．\proofend
+\statement{例題}{（必要な試行数）} 成功確率 $p$ を相対頻度で推定し，絶対誤差 $0.05$ 以上の確率を $0.05$ 以下にしたい．
+\solutionhead $p(1-p)\le1/4$ だから，$1/(4n\cdot0.05^2)\le0.05$ を満たす $n\ge2000$ で十分である．これは分布によらない上界を用いた保証であり，必要最小の試行数とは限らない．
+\statement{補題}{（指数型極限）} $u_n\to0$，$n u_n\to\ell\in\R$ なら $(1+u_n)^n\to e^\ell$．
+\proofhead 十分大きい $n$ で $1+u_n>0$．微分積分学 II の対数関数の微分公式から $\log(1+u)=u+o(u)$ ($u\to0$) である．従って $n\log(1+u_n)\to\ell$，指数関数の連続性から結論を得る．\proofend
+\statement{定理}{（二項分布のPoisson極限）} $p_n\in[0,1]$，$np_n\to\lambda>0$ とする．$S_n\sim\operatorname{Bin}(n,p_n)$ なら任意の固定した $k\in\N_0$ に対し
+\[\Pp(S_n=k)\longrightarrow e^{-\lambda}\frac{\lambda^k}{k!}.\]
+\proofhead $n\ge k$ で
+\[\binom nk p_n^k=\frac{(np_n)^k}{k!}\prod_{j=0}^{k-1}(1-j/n)\longrightarrow\lambda^k/k! .\]
+また $p_n\to0$ と前補題から $(1-p_n)^n\to e^{-\lambda}$，$(1-p_n)^{-k}\to1$ である．これらを掛ければよい．\proofend
+\statement{系}{（全変動型の収束）} 上の質量関数を $p^{(n)}_k$，極限のPoisson質量を $q_k$ とすると $\sum_{k\ge0}|p^{(n)}_k-q_k|\to0$．
+\proofhead $K$ を $\sum_{k>K}q_k<\varepsilon$ となるようにとる．有限和の点ごとの収束から，十分大きい $n$ で $\sum_{k\le K}|p^{(n)}_k-q_k|<\varepsilon$．従って $\sum_{k>K}p^{(n)}_k=1-\sum_{k\le K}p^{(n)}_k<2\varepsilon$ であり，全体の絶対差は $4\varepsilon$ 未満となる．\proofend
+\statement{例題}{（Bernstein多項式）} $f:[0,1]\to\R$ を連続とし $B_nf(x)=\sum_{k=0}^n f(k/n)\binom nk x^k(1-x)^{n-k}$ とおく．
+\solutionhead $S_n\sim\operatorname{Bin}(n,x)$ とすれば $B_nf(x)=\E f(S_n/n)$．$M=\max|f|$ とする．一様連続性から $|u-x|<\delta$ なら $|f(u)-f(x)|<\varepsilon$ となる $\delta$ を選べる．事象を距離 $\delta$ 未満と以上に分け，頻度の評価を用いると
+\[|B_nf(x)-f(x)|\le\varepsilon+2M\Pp(|S_n/n-x|\ge\delta)\le\varepsilon+\frac{M}{2n\delta^2}.\]
+右辺は $x$ によらない．従って任意の連続関数は多項式で一様近似できる．
+\statement{問}{（独立性の必要性）} $X_{n,i}=Y_n$ と全成分が同じ公平な0--1変数であるモデルを作り，頻度が $1/2$ に集中しないことを示せ．
+\statement{問}{（Poisson近似）} 各試行の成功確率が $2/n$ のとき，成功が少なくとも一回ある確率の極限を求めよ．
+\statement{問}{（異なる平均）} 弱大数法則の仮定で平均を $\mu_{n,i}$ とし $n^{-1}\sum_i\mu_{n,i}\to\mu$ と仮定する．同じ集中結論を示せ．

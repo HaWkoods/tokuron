@@ -1,0 +1,57 @@
+name: Build PRO1 draft PDF
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/build-pro1-draft.yml'
+      - 'lectures/PRO1/**'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  draft:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install TeX
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-lang-japanese texlive-latex-extra texlive-fonts-recommended poppler-utils lmodern fonts-ipafont
+      - name: Compile PRO1 without publishing
+        run: |
+          set -euo pipefail
+          bash scripts/build-pdf.sh PRO1
+          (cd lectures/PRO1 && platex -kanji=utf8 -interaction=nonstopmode -halt-on-error main.tex)
+          if kpsewhich ptex-haranoaji.map && kpsewhich HaranoAjiMincho-Regular.otf; then
+            (cd lectures/PRO1 && dvipdfmx -f ptex-haranoaji.map -o ../../build/PRO1.pdf main.dvi)
+          elif kpsewhich ptex-ipa.map && kpsewhich ipam.ttf; then
+            (cd lectures/PRO1 && dvipdfmx -f ptex-ipa.map -o ../../build/PRO1.pdf main.dvi)
+          fi
+          mkdir -p verification/pdf-candidates build/PRO1-review
+          cp build/PRO1.pdf verification/pdf-candidates/PRO1.pdf
+          pdfinfo build/PRO1.pdf | tee build/PRO1-review/pdfinfo.txt
+          pdffonts build/PRO1.pdf | tee build/PRO1-review/fonts.txt
+          cp lectures/PRO1/main.log lectures/PRO1/main.toc build/PRO1-review/
+          pdftotext -layout build/PRO1.pdf build/PRO1-review/text.txt
+          pdftoppm -r 90 -png build/PRO1.pdf build/PRO1-review/page
+          if grep -Ei 'undefined references|undefined citations|Reference .* undefined|Citation .* undefined' lectures/PRO1/main.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PRO1-draft-review
+          path: |
+            build/PRO1.pdf
+            build/PRO1-review/
+            lectures/PRO1/*.tex
+            tex/tokuron-*.tex
+            scripts/build-pdf.sh
+      - name: Save unpublished candidate
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add verification/pdf-candidates/PRO1.pdf
+          git diff --cached --quiet && exit 0
+          git commit -m 'Build PRO1 review candidate PDF (not published)'
+          git fetch origin main
+          git diff --quiet "$GITHUB_SHA" origin/main -- lectures/PRO1 tex scripts/build-pdf.sh
+          git rebase origin/main
+          git push origin HEAD:main

@@ -1,0 +1,25 @@
+\lecture{指数分布と正規分布}
+\noindent\textbf{前提科目}　微分積分学 II（置換積分と部分積分，Gauss積分）．
+\statement{定義}{（指数分布）} $\lambda>0$ に対し $x\ge0$ で $f(x)=\lambda e^{-\lambda x}$，$x<0$ で0である密度を指数分布という．全積分は $[-e^{-\lambda x}]_0^\infty=1$ である．
+\statement{命題}{（指数分布の平均と分散）} 指数分布をもつ $T$ について
+\[\E T=1/\lambda,\qquad \Var T=1/\lambda^2.\]
+\proofhead 任意の $R>0$ について部分積分から
+\[\int_0^R x\lambda e^{-\lambda x}\,dx=-Re^{-\lambda R}+\int_0^R e^{-\lambda x}\,dx.\]
+$R\to\infty$ で第一項は0となる．同じ計算を $x^2$ に適用すると $\E T^2=2\int_0^\infty xe^{-\lambda x}\,dx=2/\lambda^2$ を得る．境界項は指数関数の増大が多項式より速いことから0となる（Taylorの定理で $e^u\ge u^3/6$ などを用いてもよい）．\proofend
+\statement{命題}{（無記憶性）} $s,t\ge0$ なら $\Pp(T>s+t)/\Pp(T>s)=\Pp(T>t)$．
+\proofhead 分布関数から $\Pp(T>t)=e^{-\lambda t}$．指数関数の加法公式を用いる．この比は尾区間に限った条件付き確率を表す．\proofend
+\statement{定義}{（標準正規分布）} $\phi(x)=(2\pi)^{-1/2}e^{-x^2/2}$ を密度とする分布を標準正規分布という．微分積分学 II「Gauss積分」に $x=\sqrt2u$ の置換を適用すれば全質量は1である．
+\statement{命題}{（標準正規分布のモーメント）} 標準正規分布 $Z$ について $\E Z=0$，$\Var Z=1$．
+\proofhead $|x|\phi(x)$ は両半直線上で積分可能である（$\phi'(x)=-x\phi(x)$）．奇関数 $x\phi(x)$ の全積分は0．部分積分により
+\[\int_{-R}^R x^2\phi(x)\,dx=-[x\phi(x)]_{-R}^R+\int_{-R}^R\phi(x)\,dx\to1.\]
+非負の積分なので二次モーメントの収束も得られる．\proofend
+\statement{定義}{（正規分布）} $\mu\in\R,\sigma>0$ に対し $\frac1\sigma\phi((x-\mu)/\sigma)$ を密度とする分布を $N(\mu,\sigma^2)$ と書く．前回の変換公式によって $\mu+\sigma Z$ の分布に一致し，期待値は $\mu$，分散は $\sigma^2$ である．
+\statement{命題}{（正規分布の尾の評価）} $a>0$ なら
+\[\left(\frac1a-\frac1{a^3}\right)\phi(a)\le\int_a^\infty\phi(x)\,dx\le\frac{\phi(a)}a.\]
+\proofhead $x\ge a$ において $\phi(x)\le x\phi(x)/a=-\phi'(x)/a$ を積分して上界を得る．さらに部分積分から $\int_a^\infty\phi(x)\,dx=\phi(a)/a-\int_a^\infty\phi(x)/x^2\,dx$．残項を $a^{-2}\int_a^\infty\phi(x)\,dx\le\phi(a)/a^3$ で抑える．\proofend
+\statement{例題}{（待ち時間の分位点）} 平均5の指数分布の待ち時間について，半数がそれ以下になる時刻 $m$ を求めよ．
+\solutionhead $\lambda=1/5$，$1-e^{-m/5}=1/2$ だから $m=5\log2$．平均値5とは異なる．この違いは分布の非対称性を表す．
+\statement{例題}{（標準化による計算）} $X\sim N(10,4)$ のとき $\Pp(8<X<14)=\int_{-1}^{2}\phi(t)\,dt$．平均と分散の異なる正規分布の区間確率は，一つの標準正規分布の積分値に帰着できる．
+\statement{問}{（指数分布の高次モーメント）} 非負整数 $k$ について $\E T^k=k!/\lambda^k$ を部分積分と帰納法で示せ．
+\statement{問}{（正規分布の四次モーメント）} 標準正規分布について $\E Z^4=3$ を示せ．
+\statement{問}{（正規分布の対称性）} 標準正規分布の分布関数 $\Phi$ に対して $\Phi(-x)=1-\Phi(x)$ を示せ．また上の尾評価を用いて $\Pp(|Z|>3)$ の上界を求めよ．

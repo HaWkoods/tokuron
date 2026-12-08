@@ -1,0 +1,45 @@
+% !TeX program = pLaTeX
+\documentclass[a4paper,11pt,nomag,dvipdfmx]{jsarticle}
+\input{../../tex/tokuron-preamble.tex}
+\usepackage{lmodern}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ind}{\mathbf 1}
+\tokuronheader{確率論 I}
+\title{確率論 I\\\large 学部2年次前期・全15回（初稿・執筆中）}
+\author{特論}
+\date{2026年12月8日}
+\begin{document}
+\maketitle
+\noindent\textbf{前提科目}　集合と論理，微分積分学 I・II．
+
+\noindent\textbf{到達目標}　有限・可算の確率空間から出発し，分布・期待値・独立性を用いて確率現象を解析する．密度による連続分布を導入し，弱大数法則と公平なBernoulli試行の正規極限を証明する．
+
+\noindent 本稿はMathlibと参考文献の数学的内容をもとに再構成した初稿である．一般測度論は仮定しない．連続分布は密度・区間確率の範囲で扱う．形式検証との全項目照合及び独立査読は未完了である．
+\begingroup\small\tableofcontents\endgroup
+\input{01.tex}
+\input{02.tex}
+\input{03.tex}
+\input{04.tex}
+\input{05.tex}
+\input{06.tex}
+\input{07.tex}
+\input{08.tex}
+\input{09.tex}
+\input{10.tex}
+\input{11.tex}
+\input{12.tex}
+\input{13.tex}
+\input{14.tex}
+\input{15.tex}
+\begin{thebibliography}{9}
+\bibitem{shreve} S. E. Shreve, \textit{Stochastic Calculus for Finance I: The Binomial Asset Pricing Model}, Springer, 2004, §§2.1--2.3.
+\bibitem{ess} R. Durrett, \textit{Essentials of Stochastic Processes}, 3rd ed., Springer, 2016, §§2.1--2.2, Appendix A.
+\bibitem{durrett} R. Durrett, \textit{Probability: Theory and Examples}, Version 5, January 11, 2019, §§1.1--1.2, 1.6, 2.1--2.2, 3.1.
+\bibitem{mathlib} The mathlib Community, \textit{Mathlib4}, v4.36.0, \href{https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Probability}{Mathlib/Probability}（固定版 v4.36.0）．
+\end{thebibliography}
+\end{document}

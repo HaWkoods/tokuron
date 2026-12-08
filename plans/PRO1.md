@@ -31,4 +31,4 @@
 目標合計48頁（表紙・目次を含む調整後も30–60頁を目標）。第15回の一般のpへの拡張は証明の充足度を確認して決め、一般独立同分布CLTはPRO2とする。
 
 ## 参考資料の選択
-Google Driveより実ファイル3冊を取得し、本文を読んだ。詳細とMathlib固定版の対応は verification/drafts/PRO1-source-review.md に記録する。PDFは未作成。開発Leanは検証完了まで正式提出しない。
+Google Driveより実ファイル3冊を取得し、本文を読んだ。詳細とMathlib固定版の対応は verification/drafts/PRO1-source-review.md に記録する。全15回の初稿PDFをローカル生成（A4・31頁、45問）。第15回は公平Bernoulli試行をWallis積分と中心質量の比で証明。内容の増補、余白の多いページの改善、厳密な先行参照・意味照合・独立査読・形式検証を継続課題とする。開発Leanは検証完了まで正式提出しない。

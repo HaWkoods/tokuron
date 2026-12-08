@@ -1,0 +1,26 @@
+\lecture{有限確率空間}
+\noindent\textbf{前提科目}　集合と論理．
+確率論の基本的な対象は，一つの実験に対応する結果の集合と，各結果に割り当てられた重みである．確率は必ずしも結果の個数の比ではない．
+\statement{定義}{（有限確率空間）} 空でない有限集合 $\Omega$ と写像 $p:\Omega\to[0,1]$ で
+\[\sum_{\omega\in\Omega}p(\omega)=1\]
+を満たすものの組 $(\Omega,p)$ を有限確率空間という．$\Omega$ を標本空間，その元を標本点，部分集合 $A\subset\Omega$ を事象という．事象の確率を
+\[\Pp(A)=\sum_{\omega\in A}p(\omega)\]
+と定義する．空和は0とする．$A^c=\Omega\setminus A$ を余事象という．
+\statement{命題}{（確率の基本性質）} $\Pp(\varnothing)=0,\Pp(\Omega)=1$ であり，互いに素な事象 $A_1,\ldots,A_n$ に対して
+\[\Pp\Bigl(\bigcup_{i=1}^n A_i\Bigr)=\sum_{i=1}^n\Pp(A_i).\]
+さらに $A\subset B$ ならば $\Pp(A)\le\Pp(B)$ であり，$\Pp(A^c)=1-\Pp(A)$ である．
+\proofhead 最初の二式は定義である．互いに素な和集合上の和を各集合上の和に分ければ加法性を得る．$B=A\sqcup(B\setminus A)$ から単調性が，$\Omega=A\sqcup A^c$ から余事象の公式が従う．特に確率は $[0,1]$ に値をとる．\proofend
+\statement{定理}{（有限確率の特徴づけ）} 写像 $P:\mathcal P(\Omega)\to[0,1]$ が $P(\Omega)=1$ 及び互いに素な二事象に対する加法性を満たすならば，ある一意な質量関数 $p$ に対し $P(A)=\sum_{\omega\in A}p(\omega)$ である．
+\proofhead $P(\Omega)=P(\Omega)+P(\varnothing)$ だから $P(\varnothing)=0$．$p(\omega)=P(\{\omega\})$ とおけば有限加法性の帰納的適用により表示を得る．$A=\Omega$ から正規化を得る．一点集合を代入すれば一意性も従う．\proofend
+\statement{定理}{（包除原理）} 任意の事象 $A_1,\dots,A_n$ に対し
+\[\Pp(\cup_i A_i)=\sum_{\varnothing\ne J\subset\{1,\dots,n\}}(-1)^{|J|+1}\Pp(\cap_{j\in J} A_j).\]
+\proofhead 標本点 $\omega$ がちょうど $m$ 個の事象に属するとする．右辺を標本点ごとの寄与に直すと，$m>0$ なら係数は $\sum_{k=1}^m(-1)^{k+1}\binom mk=1$ である．ここで $\binom mk$ は $m$ 元集合の $k$ 元部分集合の個数を表す（第2回で公式を求める）．この等式は $m$ 個の添字の部分集合を，固定した一つの添字を含むか否かで対にして符号を打ち消せば分かる．$m=0$ なら係数は0である．従って左辺に一致する．\proofend
+\statement{系}{（和事象の上界）} $\Pp(\cup_i A_i)\le\sum_i\Pp(A_i)$．
+\proofhead $B_i=A_i\setminus\bigcup_{j<i}A_j$ とおくと $B_i$ は互いに素であり，和集合はもとの和集合に等しい．各 $B_i\subset A_i$ だから加法性と単調性を用いる．\proofend
+\statement{例題}{（重みの異なる結果）} $\Omega=\{1,2,3,4\}$ 上の質量を $p(i)=i/10$ とする．$A=\{2,4\}$，$B=\{3,4\}$ の和と共通部分の確率を求める．
+\solutionhead $\Pp(A)=6/10,\Pp(B)=7/10,\Pp(A\cap B)=4/10$ であるから $\Pp(A\cup B)=9/10$．標本点の個数は各二個でも両事象の確率は異なる．
+\statement{例題}{（零確率の標本点）} $\Omega=\{a,b,c\}$，$p(a)=p(b)=1/2,\ p(c)=0$ とする．確率1の事象と確率0の事象をすべて求める．
+\solutionhead 確率0の事象は $\varnothing,\{c\}$，確率1の事象は $\{a,b\},\Omega$ である．一般にも有限空間で確率0の事象は正質量の点を含まない事象である．確率1であることと集合として全体に等しいことは区別する必要がある．
+\statement{問}{（確率の上下界）} $\Pp(A)=2/3,\Pp(B)=3/4$ のとき $\Pp(A\cap B)$ の可能な範囲を求め，両端を実現する有限確率空間を構成せよ．
+\statement{問}{（三事象）} 三つの事象 $A,B,C$ のうちちょうど一つが生じる確率を，それらの共通部分の確率を用いて表せ．
+\statement{問}{（確率の比較）} 任意の事象 $A,B$ について $|\Pp(A)-\Pp(B)|\le\Pp((A\setminus B)\cup(B\setminus A))$ を示せ．

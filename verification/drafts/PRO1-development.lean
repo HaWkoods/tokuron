@@ -24,6 +24,7 @@ theorem finiteMass_apply {α : Type*} [Fintype α]
 noncomputable def law {α β : Type*} (p : PMF α) (X : α → β) : PMF β :=
   p.map X
 
+open scoped Classical in
 theorem law_apply {α β : Type*} (p : PMF α) (X : α → β) (b : β) :
     law p X b = ∑' a, if b = X a then p a else 0 := by
   classical

@@ -1,0 +1,22 @@
+\lecture{可算離散確率空間}
+\noindent\textbf{前提科目}　集合と論理（高々可算集合），微分積分学 II（正項級数と比較判定）．
+\statement{定義}{（非負族の和）} 高々可算集合 $S$ 上の非負実数族 $(a_s)$ に対し
+\[\sum_{s\in S}a_s=\sup\left\{\sum_{s\in F}a_s:F\subset S,\ F\text{ は有限}\right\}\in[0,+\infty]\]
+と定める．$S$ が可算無限なら任意の全単射による列挙の部分和の極限と一致する．実際，任意の有限部分集合はある初期部分集合に含まれ，初期部分和自身も上限を定める集合に属する．
+\statement{定理}{（非負和の分割）} $S=\bigsqcup_{j\in J}S_j$ が高々可算な分割ならば
+\[\sum_{s\in S}a_s=\sum_{j\in J}\sum_{s\in S_j}a_s.\]
+\proofhead 左辺を $T$ とする．有限個の $j$ と各 $S_j$ の有限部分集合を選んだ和は $T$ 以下である．各有限部分集合について上限をとり，次に有限個の $j$ について上限をとれば右辺は $T$ 以下となる（無限大の場合も有限部分和を任意に大きくできる）．逆に任意の有限 $F\subset S$ は有限個の $S_j$ にしか交わらないので，その和は右辺以下である．上限をとる．\proofend
+\statement{系}{（二重和の交換）} 高々可算な $I,J$ と $a_{ij}\ge0$ について $\sum_i\sum_j a_{ij}=\sum_j\sum_i a_{ij}$．
+\proofhead $I\times J$ は高々可算（集合と論理「自然数の直積の可算性」）であり，行ごとの分割と列ごとの分割の双方に前定理を適用する．\proofend
+\statement{定義}{（可算離散確率空間）} 空でない高々可算集合 $\Omega$ と $p:\Omega\to[0,1]$，$\sum_{\omega\in\Omega}p(\omega)=1$ を与える．全ての部分集合 $A$ に対して $\Pp(A)=\sum_{\omega\in A}p(\omega)$ と定める．
+\statement{定理}{（可算加法性と連続性）} 互いに素な事象列 $(A_i)$ について $\Pp(\cup_i A_i)=\sum_i\Pp(A_i)$．$B_n\uparrow B$（増加列の和集合）なら $\Pp(B_n)\uparrow\Pp(B)$，$B_n\downarrow B$（減少列の共通部分）なら $\Pp(B_n)\downarrow\Pp(B)$．
+\proofhead 可算加法性は非負和の分割による．増加列について $A_1=B_1,A_n=B_n\setminus B_{n-1}$ ($n\ge2$) とすれば $\Pp(B_n)=\sum_{i\le n}\Pp(A_i)$ となり，極限は $\Pp(B)$ である．減少列は余事象に移して増加列に帰着する．\proofend
+\statement{定義}{（可積分性）} $X:\Omega\to\R$ について $\sum |X(\omega)|p(\omega)<\infty$ のとき可積分という．このとき $\E X=\sum X(\omega)p(\omega)$．非負 $X$ については $+\infty$ を許す．正部分・負部分の和の差で定めると，列挙によらない．
+\statement{命題}{（絶対収束と分布）} 可積分な $X,Y$ の線形結合は可積分で期待値は線形である．$\E X=\sum_x xp_X(x)$ である．
+\proofhead 三角不等式で可積分性が従う．任意の列挙による有限部分和の線形性を極限に移せばよい．分布表示は正部分・負部分それぞれに非負和の分割を用いる．\proofend
+\statement{定理}{（尾和公式）} $X$ が非負整数値なら $\E X=\sum_{k=1}^\infty\Pp(X\ge k)$（無限大も許す）．
+\proofhead $X(\omega)=\sum_{k\ge1}\ind_{\{X\ge k\}}(\omega)$ である．非負の二重和を交換すると結論を得る．\proofend
+\statement{例題}{（期待値の発散）} $\Omega=\{1,2,\dots\}$，$p(n)=1/(n(n+1))$ とする．部分和は $1-1/(N+1)$ だから全質量は1．しかし $X(n)=n$ の期待値は $\sum_{n\ge1}1/(n+1)=+\infty$ である．有限確率空間と異なり，すべての確率変数が可積分とは限らない．
+\statement{問}{（可算確率の特徴づけ）} 高々可算な $\Omega$ 上の可算加法的で全質量1の非負集合関数は一点集合の値から一意に定まることを示せ．
+\statement{問}{（分布関数）} 可算離散確率変数の分布関数が右連続であり両端極限が0,1であることを事象列の連続性から示せ．
+\statement{問}{（条件収束の危険）} $p(n)=1/(n(n+1))$，$X(n)=(-1)^n(n+1)$ とする．自然な順序での期待値の級数は収束するが，可積分ではないことを示せ．

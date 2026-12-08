@@ -1,0 +1,21 @@
+\lecture{代表的な離散分布}
+\noindent\textbf{前提科目}　微分積分学 I・II（指数関数，級数）．
+\statement{定義}{（Bernoulli分布）} $0\le p\le1$ に対し $\Pp(X=1)=p,\Pp(X=0)=1-p$ を満たす分布を $\operatorname{Ber}(p)$ という．$\E X=p$，$\Var X=p(1-p)$ である．実際 $X^2=X$ である．
+\statement{定理}{（二項分布）} 独立な $n$ 個の $\operatorname{Ber}(p)$ 変数の和 $S_n$ の分布は
+\[\Pp(S_n=k)=\binom nk p^k(1-p)^{n-k}\quad(0\le k\le n)\]
+であり，$\E S_n=np$，$\Var S_n=np(1-p)$ である．この分布を $\operatorname{Bin}(n,p)$ と書く．
+\proofhead $k$ 個の成功座標を選ぶ方法は $\binom nk$ 通りで，各列の質量は独立性から $p^k(1-p)^{n-k}$．互いに素な列を足せば分布を得る．平均は期待値の線形性，分散は独立性による共分散の消滅から従う．$p=0,1$ でも $0^0=1$ と約束すれば式は成立する．\proofend
+\statement{定義}{（幾何分布）} $0<p\le1$，$q=1-p$ とする．$\N_0=\{0,1,\dots\}$ 上の $p_G(k)=pq^k$ を幾何分布という．全質量は等比級数より $p/(1-q)=1$ である．$G$ は最初の成功までの失敗回数を表す．
+\statement{命題}{（幾何分布の性質）} $\Pp(G\ge m)=q^m$，$\E G=q/p$，$\Var G=q/p^2$ である．$0<p<1$ なら $\Pp(G\ge m+n\mid G\ge m)=\Pp(G\ge n)$．
+\proofhead 尾確率は等比級数から従う．第8回の尾和公式より $\E G=\sum_{m\ge1}q^m=q/p$．$G^2=\sum_{m=1}^{G}(2m-1)$ だから $\E G^2=2\sum_{m\ge1}mq^m-q/p$．二重和を交換すると $\sum_{m\ge1}mq^m=\sum_{j\ge1}\sum_{m\ge j}q^m=q/p^2$．従って $\Var G=(2q/p^2-q/p)-(q/p)^2=q/p^2$．無記憶性は尾確率の比 $q^{m+n}/q^m$ から従う．$p=1$ では $G=0$ が確率1である．\proofend
+\statement{定義}{（Poisson分布）} $\lambda>0$ に対し $p_\lambda(k)=e^{-\lambda}\lambda^k/k!$ ($k\in\N_0$) と定める．指数関数のTaylor展開から全質量1である．展開の剰余は固定した $\lambda$ について $e^\lambda\lambda^{n+1}/(n+1)!\to0$ だから，微分積分学 I のTaylorの定理で正当化できる．
+\statement{命題}{（Poisson分布の階乗モーメント）} $X$ がPoisson分布なら，$r\ge1$ について
+\[\E[X(X-1)\cdots(X-r+1)]=\lambda^r.\]
+特に $\E X=\Var X=\lambda$．
+\proofhead $k<r$ で積は0．$k\ge r$ なら $k!/(k-r)!$ となるので，非負和の添字を $j=k-r$ に移すと $e^{-\lambda}\lambda^r\sum_{j\ge0}\lambda^j/j!=\lambda^r$ となる．$r=1,2$ から $\E X^2=\lambda^2+\lambda$ を得る．\proofend
+\statement{例題}{（稀な事象の個数）} $X\sim\operatorname{Bin}(100,1/100)$ と $Y\sim\operatorname{Poisson}(1)$ の確率0及び1を比較せよ．
+\solutionhead $\Pp(X=0)=(99/100)^{100}$，$\Pp(X=1)=(99/100)^{99}$．これに対して $\Pp(Y=0)=\Pp(Y=1)=e^{-1}$．第14回で，試行回数を増やすとこの近似が厳密な極限になることを示す．
+\statement{例}{（超幾何分布）} 第2回の非復元抽出で得た分布を超幾何分布という．第6,7回により平均は $np$，分散は $np(1-p)(N-n)/(N-1)$ ($N\ge2,p=M/N$) である．二項分布との相違は共分散に現れる．
+\statement{問}{（幾何分布の別の規約）} 成功までの試行回数 $T=G+1$ の質量関数，平均及び分散を求めよ．
+\statement{問}{（最大値）} 独立な幾何分布 $G_1,G_2$ の最大値の分布関数と最小値の尾確率を求めよ．
+\statement{問}{（二項分布の最頻値）} $0<p<1$ とする．$\Pp(S_n=k+1)/\Pp(S_n=k)$ を計算し，最大質量を与える $k$ を求めよ．

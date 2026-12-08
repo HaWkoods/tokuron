@@ -1,0 +1,39 @@
+\lecture{de Moivre--Laplaceの定理}
+\noindent\textbf{前提科目}　微分積分学 I・II（Taylorの定理，Riemann積分，部分積分）．
+弱大数法則は頻度の極限を与えるが，平均からのずれを $\sqrt n$ の尺度で観察すると，消滅しない分布が現れる．ここでは公平なコインの和についてその分布を厳密に求める．Stirlingの公式を前提にせず，中心二項係数の漸近と隣接質量の比から証明する．
+\statement{補題}{（Wallis積分）} $I_m=\int_0^{\pi/2}\sin^m x\,dx$ ($m\ge0$) とすると $I_0=\pi/2,I_1=1$，$I_m=(m-1)I_{m-2}/m$ ($m\ge2$)．
+\proofhead $\sin^{m-1}x\sin x$ を部分積分すると境界項は0，残りは $(m-1)\int_0^{\pi/2}\sin^{m-2}x\cos^2x\,dx=(m-1)(I_{m-2}-I_m)$．整理すればよい．\proofend
+\statement{補題}{（中心二項係数の漸近）} $c_n=4^{-n}\binom{2n}{n}$ とすれば $\sqrt{\pi n}\,c_n\to1$．
+\proofhead 漸化式から
+\[I_{2n}=\frac\pi2\frac{1\cdot3\cdots(2n-1)}{2\cdot4\cdots2n}=\frac\pi2 c_n,\qquad
+ I_{2n+1}=\frac{2\cdot4\cdots2n}{3\cdot5\cdots(2n+1)}=\frac1{(2n+1)c_n}.\]
+また $I_{2n+1}\le I_{2n}\le I_{2n-1}$（$0\le\sin x\le1$）であり，$I_{2n-1}/I_{2n+1}=(2n+1)/(2n)\to1$ である．従って $I_{2n}/I_{2n+1}=(\pi/2)(2n+1)c_n^2\to1$．$c_n>0$ より結論を得る．\proofend
+\statement{定義}{（公平な歩み）} $n$ 個の独立な確率変数 $\xi_i$ が $+1,-1$ をそれぞれ確率 $1/2$ でとるとし，$S_n=\sum_i\xi_i$ とおく．このとき $\E S_n=0,\Var S_n=n$ である．各 $n$ のモデルは第4回の有限積空間によって構成する．
+\statement{定理}{（局所正規近似）} $M>0$ を固定する．$x_{n,k}=2k/\sqrt{2n}$，$h_n=2/\sqrt{2n}$ とおくと
+\[\sup_{k\in\mathbb Z,\ |x_{n,k}|\le M}\left|\frac{\Pp(S_{2n}=2k)}{h_n}-\phi(x_{n,k})\right|\longrightarrow0.\]
+\proofhead 二項分布から $\Pp(S_{2n}=2k)=4^{-n}\binom{2n}{n+k}$ である．$k\ge0$ なら中心質量との比は
+\[R_{n,k}=\prod_{j=1}^k\frac{n-j+1}{n+j}.\]
+$|x_{n,k}|\le M$ では $k\le M\sqrt{n/2}$ なので，十分大きい $n$ で全ての $j/n$ は $1/2$ 以下である．Taylorの定理により $|\log(1+u)-u|\le C u^2$ ($|u|\le1/2$) となる定数 $C$ が存在する．従って
+\[\begin{aligned}
+\log R_{n,k}&=\sum_{j=1}^k\{\log(1-(j-1)/n)-\log(1+j/n)\}\\
+&=-\frac1n\sum_{j=1}^k(2j-1)+r_{n,k}
+=-k^2/n+r_{n,k},\\
+|r_{n,k}|&\le\frac{2C}{n^2}\sum_{j=1}^k j^2\le 2Ck^3/n^2.
+\end{aligned}\]
+最後の上界は $k\le M\sqrt{n/2}$ の範囲で $O(n^{-1/2})$ となる．従って $R_{n,k}$ は $e^{-k^2/n}=e^{-x_{n,k}^2/2}$ に一様に近づく．負の $k$ については二項係数の対称性を用いる．中心質量について $c_n/h_n\to1/\sqrt{2\pi}$ であるから結論を得る．\proofend
+\statement{定理}{（de Moivre--Laplace：公平試行）} 任意の実数 $a<b$ に対し
+\[\lim_{m\to\infty}\Pp\left(a\le\frac{S_m}{\sqrt m}\le b\right)=\int_a^b\phi(x)\,dx.\]
+\proofhead まず $m=2n$ とする．$x_{n,k}\in[a,b]$ の点について前定理を用いれば，左辺の確率と $\sum_{a\le x_{n,k}\le b}h_n\phi(x_{n,k})$ の差の絶対値は
+\[(b-a+2h_n)\sup_{|x_{n,k}|\le M}|\Pp(S_{2n}=2k)/h_n-\phi(x_{n,k})|\to0\]
+となる．ここで $M>\max(|a|,|b|)$ とした．和は格子幅 $h_n$ のRiemann和であり，両端で長さ高々 $h_n$ の部分の寄与は0に近づくので積分に収束する．
+奇数 $m=2n+1$ の場合，$2n+1$ 回の積空間で最初の $2n$ 回の和を $S_{2n}$ とする．$S_{2n+1}=S_{2n}+\xi_{2n+1}$，$|S_{2n}|\le2n$ より
+\[\left|\frac{S_{2n+1}}{\sqrt{2n+1}}-\frac{S_{2n}}{\sqrt{2n}}\right|
+\le\frac1{\sqrt{2n+1}}+2n\left(\frac1{\sqrt{2n}}-\frac1{\sqrt{2n+1}}\right)\to0.\]
+任意の $0<\delta<(b-a)/2$ で十分大きい $n$ に対し，奇数の確率は偶数の区間 $[a+\delta,b-\delta]$ の確率以上，$[a-\delta,b+\delta]$ の確率以下となる．偶数の場合の極限を用い，最後に $\delta\downarrow0$ とすれば積分の連続性により両極限は一致する．\proofend
+\statement{例題}{（二項分布の正規近似）} 公平なコイン $m$ 回の表の回数 $K_m$ は $S_m=2K_m-m$ を満たす．従って
+\[\Pp\left(a\le\frac{K_m-m/2}{\sqrt m/2}\le b\right)\to\int_a^b\phi(x)\,dx.\]
+例えば $m=100$ なら，表の回数が45から55までに入る確率は $\int_{-1}^1\phi(x)\,dx$ によって近似される．有限 $m$ に対する厳密な誤差評価はこの極限定理自体からは得られない．
+\statement{問}{（中心質量）} 公平なコインを $2n$ 回投げ，表裏が同数になる確率が $1/\sqrt{\pi n}$ と漸近的に等しいことを示せ．
+\statement{問}{（片側の極限）} 有界区間の正規極限とChebyshevの不等式を用いて，任意の $b\in\R$ に対し $\Pp(S_m/\sqrt m\le b)\to\int_{-\infty}^b\phi(x)\,dx$ を示せ．
+\statement{問}{（尺度の相違）} $S_m/m$ は0へ確率によって集中する一方，任意の $a>0$ に対し $\Pp(|S_m|/\sqrt m\ge a)$ は0に近づかないことを示せ．
+一般の独立同分布確率変数に対する中心極限定理，強大数法則，及び連続分布の確率空間としての厳密な構成は確率論 II で扱う．

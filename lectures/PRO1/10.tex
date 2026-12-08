@@ -1,0 +1,32 @@
+\lecture{独立和と確率母関数}
+\noindent\textbf{前提科目}　微分積分学 II（級数）．
+\statement{定義}{（可算確率変数の独立性）} 可算離散確率空間上の $X,Y$ が独立であるとは，全ての値 $x,y$ について $p_{X,Y}(x,y)=p_X(x)p_Y(y)$ が成立することをいう．非負和の分割により，第5回の事象による独立性と同値である．二つの可算空間の積質量は非負二重和の交換によって正規化される．
+\statement{定理}{（畳み込み）} 独立な非負整数値確率変数 $X,Y$ の和の分布は
+\[p_{X+Y}(k)=\sum_{j=0}^{k}p_X(j)p_Y(k-j).\]
+\proofhead $\{X+Y=k\}$ は $\{X=j,Y=k-j\}$ ($0\le j\le k$) の互いに素な和である．加法性と独立性を用いる．\proofend
+\statement{定理}{（Poisson分布の加法性）} 独立に $X\sim\operatorname{Poisson}(\lambda)$，$Y\sim\operatorname{Poisson}(\mu)$ なら $X+Y\sim\operatorname{Poisson}(\lambda+\mu)$．
+\proofhead 畳み込みと二項定理から
+\[\begin{aligned}
+\Pp(X+Y=k)&=e^{-(\lambda+\mu)}\sum_{j=0}^k\frac{\lambda^j\mu^{k-j}}{j!(k-j)!}\\
+&=e^{-(\lambda+\mu)}\frac{(\lambda+\mu)^k}{k!}.
+\end{aligned}\]
+\proofend
+\statement{定義}{（確率母関数）} 非負整数値確率変数 $X$ に対して
+\[G_X(s)=\E(s^X)=\sum_{k=0}^\infty p_X(k)s^k\quad(0\le s\le1)\]
+を確率母関数という．$s=0$ では $0^0=1$ とする．各項は $p_X(k)$ 以下であり収束する．
+\statement{命題}{（母関数の積）} 独立な $X,Y$ について $G_{X+Y}=G_XG_Y$．
+\proofhead 畳み込みの式を代入し，$(j,k-j)$ を新しい添字とする非負二重和に並べ替える．すると $\sum_{j,l\ge0}p_X(j)s^jp_Y(l)s^l$ となり，二つの級数の積を得る．\proofend
+\statement{定理}{（母関数の一意性）} $G_X(s)=G_Y(s)$ が $0\le s<1$ で成立するならば $X,Y$ の分布は一致する．
+\proofhead $s=0$ で定数項が一致する．第 $m-1$ 項まで一致したと仮定し，等式から既知の項を引き $s^m$ で割る ($s>0$)．すると
+\[p_X(m)-p_Y(m)=-\sum_{k>m}(p_X(k)-p_Y(k))s^{k-m}.\]
+右辺の絶対値は $s\sum_{k>m}(p_X(k)+p_Y(k))\le2s$ である．$s\downarrow0$ とすると第 $m$ 項も一致し，帰納法で全項が一致する．\proofend
+\statement{例題}{（三つの母関数）} 二項，幾何，Poisson分布の母関数を求める．
+\solutionhead 二項定理，等比級数，指数関数の展開をそれぞれ用いると
+\[G_{\rm Bin}(s)=(1-p+ps)^n,\quad G_G(s)=\frac{p}{1-(1-p)s},\quad G_{\rm Poi}(s)=e^{\lambda(s-1)}.\]
+Poissonの加法性は指数関数の積と母関数の一意性からも導ける．同じ成功確率の二項変数の独立和は再び二項分布となる．
+\statement{例題}{（成功までの合計失敗数）} 独立な同一幾何分布 $G_1,G_2$ に対し
+\[\Pp(G_1+G_2=k)=\sum_{j=0}^k p^2q^k=(k+1)p^2q^k.\]
+この計算は任意の正整数 $r$ 個の和に拡張できる．$k$ を $r$ 個の非負整数の和として表す順序付き分解は，$k$ 個の印と $r-1$ 個の区切りを並べることと同値であるから $\binom{k+r-1}{r-1}$ 通りある．従って質量は $\binom{k+r-1}{r-1}p^rq^k$ となる．
+\statement{問}{（和の分布）} 独立な二つの公平な六面体さいころの和の分布を畳み込みで求めよ．
+\statement{問}{（二項分布の加法性）} $X\sim\operatorname{Bin}(m,p)$，$Y\sim\operatorname{Bin}(n,p)$ が独立なら $X+Y\sim\operatorname{Bin}(m+n,p)$ であることを母関数によって示せ．
+\statement{問}{（偶数と奇数）} $G_X(-1)=\sum_k(-1)^kp_X(k)$ とおく．この絶対収束する級数を用いて $\Pp(X\text{ は偶数})$ を表し，Poisson分布について計算せよ．
