@@ -1,0 +1,38 @@
+% !TeX program = pLaTeX
+\documentclass[a4paper,11pt,nomag,dvipdfmx]{jsarticle}
+\input{../../tex/tokuron-preamble.tex}
+\usepackage{lmodern}
+\renewcommand{\lecture}[1]{\par\Needspace{7\baselineskip}\section{#1}}
+\raggedbottom
+\tokuronheader{常微分方程式論 I}
+\title{常微分方程式論 I\\\large 学部2年次前期・全15回（初稿・執筆中）}
+\author{特論}
+\date{2026年12月8日}
+\begin{document}
+\maketitle
+\noindent\textbf{前提科目}\quad 微分積分学 I・II，線形代数学 I・II，集合と論理，位相空間論．
+
+\noindent\textbf{到達目標}\quad 代表的な明示解法を習得し，局所存在・一意性，最大解，線形解空間，基本行列，定数変化法を一つの理論として理解する．
+
+\noindent 本稿は先行して制作した形式検証コードの数学的議論を基礎とする初稿である．講義計画に従った補足（未形式化の主張を含む）を収録する．全項目の対応確認・独立査読は未完了であり，正式完成版ではない．
+\begingroup\small\tableofcontents\endgroup
+\input{01.tex}
+\input{02.tex}
+\input{03.tex}
+\input{04.tex}
+\input{05.tex}
+\input{06.tex}
+\input{07.tex}
+\input{08.tex}
+\input{09.tex}
+\input{10.tex}
+\input{11.tex}
+\input{12.tex}
+\input{13.tex}
+\input{14.tex}
+\input{15.tex}
+\begin{thebibliography}{9}
+\bibitem{lee} J. M. Lee, \textit{Introduction to Smooth Manifolds}, 2nd ed., Springer, 2013, Appendix D.
+\bibitem{shurman} J. Shurman, \textit{Calculus and Analysis in Euclidean Space}, Springer, 2016, Section 3.2.
+\end{thebibliography}
+\end{document}
