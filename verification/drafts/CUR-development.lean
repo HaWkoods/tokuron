@@ -5624,6 +5624,155 @@ theorem t14_1_actual_metric_invariance {S T : Set V3}
     t14_1_actual_curvature_identity M q (hD hq)]
   exact metricGaussCurvature_eq_of_metric_on_open C.X D.X U hU q hq h
 
+
+/-! Covariant differentiation and the geometric geodesic equation.
+The tangential and normal parts are computed from the actual derivative
+of a vector field along a chart curve. -/
+
+def chartNormalComponent {S : Set V3} {C : SurfaceChart S}
+    (N : ChartUnitNormal C) (q a v : V2) : ℝ :=
+  ∑ i : Fin 2, ∑ j : Fin 2, a i * v j * chartSecondCoefficient N q i j
+
+theorem chartHessian_bilinear_decompose {S : Set V3} {C : SurfaceChart S}
+    (N : ChartUnitNormal C) (q : V2) (hq : q ∈ C.U) (a v : V2) :
+    fderiv ℝ (fderiv ℝ C.X) q a v =
+      fderiv ℝ C.X q (fun l => ∑ i : Fin 2, ∑ j : Fin 2,
+        chartChristoffel C.X q l i j * a i * v j) +
+      chartNormalComponent N q a v • N.field q := by
+  let B := fderiv ℝ (fderiv ℝ C.X) q
+  let A := fderiv ℝ C.X q
+  have hB : B a v =
+      (a 0 * v 0) • chartHessian C.X q 0 0 +
+      (a 0 * v 1) • chartHessian C.X q 0 1 +
+      (a 1 * v 0) • chartHessian C.X q 1 0 +
+      (a 1 * v 1) • chartHessian C.X q 1 1 := by
+    have ha := congrArg B (vector2_decomposition a)
+    have hv := vector2_decomposition v
+    calc
+      B a v = (B (a 0 • coordinateBasis 0 + a 1 • coordinateBasis 1)) v :=
+        congrArg (fun f : V2 →L[ℝ] V3 => f v) ha
+      _ = _ := by
+        rw [map_add,map_smul,map_smul]
+        simp only [ContinuousLinearMap.add_apply,ContinuousLinearMap.smul_apply]
+        rw [hv]
+        simp only [map_add,map_smul,smul_add,smul_smul]
+        unfold chartHessian
+        abel
+  change B a v = _
+  rw [hB,p13_1_actual_gauss_formula N q hq 0 0,
+    p13_1_actual_gauss_formula N q hq 0 1,
+    p13_1_actual_gauss_formula N q hq 1 0,
+    p13_1_actual_gauss_formula N q hq 1 1]
+  have hA : (a 0 * v 0) • A (fun l => chartChristoffel C.X q l 0 0) +
+      (a 0 * v 1) • A (fun l => chartChristoffel C.X q l 0 1) +
+      (a 1 * v 0) • A (fun l => chartChristoffel C.X q l 1 0) +
+      (a 1 * v 1) • A (fun l => chartChristoffel C.X q l 1 1) =
+      A (fun l => ∑ i : Fin 2, ∑ j : Fin 2,
+        chartChristoffel C.X q l i j * a i * v j) := by
+    rw [← map_smul,← map_smul,← map_add,← map_smul,← map_add,← map_smul,← map_add]
+    apply congrArg A
+    funext l
+    simp only [Fin.sum_univ_two,Pi.add_apply,Pi.smul_apply,smul_eq_mul]
+    ring
+  have hN : (a 0 * v 0 * chartSecondCoefficient N q 0 0) +
+      (a 0 * v 1 * chartSecondCoefficient N q 0 1) +
+      (a 1 * v 0 * chartSecondCoefficient N q 1 0) +
+      (a 1 * v 1 * chartSecondCoefficient N q 1 1) =
+      chartNormalComponent N q a v := by
+    simp only [chartNormalComponent,Fin.sum_univ_two]
+    ring
+  change _ = A _ + _
+  simp only [smul_add,smul_smul]
+  calc
+    _ = ((a 0 * v 0) • A (fun l => chartChristoffel C.X q l 0 0) +
+      (a 0 * v 1) • A (fun l => chartChristoffel C.X q l 0 1) +
+      (a 1 * v 0) • A (fun l => chartChristoffel C.X q l 1 0) +
+      (a 1 * v 1) • A (fun l => chartChristoffel C.X q l 1 1)) +
+      ((a 0 * v 0 * chartSecondCoefficient N q 0 0) +
+      (a 0 * v 1 * chartSecondCoefficient N q 0 1) +
+      (a 1 * v 0 * chartSecondCoefficient N q 1 0) +
+      (a 1 * v 1 * chartSecondCoefficient N q 1 1)) • N.field q := by
+        simp only [add_smul]; abel
+    _ = _ := by rw [hA,hN]
+
+theorem p13_4_actual_covariant_derivative {S : Set V3} {C : SurfaceChart S}
+    (N : ChartUnitNormal C) (c v : ℝ → V2) (t : ℝ)
+    (hc : DifferentiableAt ℝ c t) (hv : DifferentiableAt ℝ v t)
+    (ht : c t ∈ C.U) :
+    HasDerivAt (fun s => fderiv ℝ C.X (c s) (v s))
+      (fderiv ℝ C.X (c t)
+        (covariantComponents (chartChristoffel C.X (c t)) (deriv c t) (v t) (deriv v t)) +
+        chartNormalComponent N (c t) (deriv c t) (v t) • N.field (c t)) t := by
+  have hX : ContDiffAt ℝ 2 C.X (c t) :=
+    (C.smooth.contDiffAt (C.openU.mem_nhds ht)).of_le (by simp)
+  have hDX := (hX.fderiv_right (m:=1) (by norm_num)).differentiableAt (by norm_num)
+  have h := (hDX.hasFDerivAt.comp_hasDerivAt t hc.hasDerivAt).clm_apply hv.hasDerivAt
+  change HasDerivAt (fun s => fderiv ℝ C.X (c s) (v s))
+    (fderiv ℝ (fderiv ℝ C.X) (c t) (deriv c t) (v t) +
+      fderiv ℝ C.X (c t) (deriv v t)) t at h
+  rw [chartHessian_bilinear_decompose N (c t) ht,add_right_comm,← map_add] at h
+  convert h using 1
+  congr 1
+  apply congrArg (fderiv ℝ C.X (c t))
+  funext l
+  simp [covariantComponents,add_comm]
+
+theorem chartAcceleration_decompose {S : Set V3} {C : SurfaceChart S}
+    (N : ChartUnitNormal C) (c : ℝ → V2) (t : ℝ)
+    (hc : ContDiffAt ℝ 2 c t) (ht : c t ∈ C.U) :
+    deriv (deriv (C.X ∘ c)) t =
+      fderiv ℝ C.X (c t)
+        (geodesicResidual (chartChristoffel C.X (c t)) (deriv c t) (deriv (deriv c) t)) +
+      chartNormalComponent N (c t) (deriv c t) (deriv c t) • N.field (c t) := by
+  have hcd := hc.differentiableAt (by norm_num)
+  have hv := (hc.derivWithin (m:=1) (by norm_num)).differentiableAt (by norm_num)
+  have h := p13_4_actual_covariant_derivative N c (deriv c) t hcd hv ht
+  have he : deriv (C.X ∘ c) =ᶠ[𝓝 t] (fun s => fderiv ℝ C.X (c s) (deriv c s)) := by
+    have hmem := hcd.continuousAt (C.openU.mem_nhds ht)
+    have hdiff := (hc.of_le (show (1:ℕ∞ω) ≤ 2 by norm_num)).eventually (by norm_num)
+    filter_upwards [hmem,hdiff] with s hs hds
+    exact (((C.smooth.contDiffAt (C.openU.mem_nhds hs)).differentiableAt
+      (by simp)).hasFDerivAt.comp_hasDerivAt s (hds.differentiableAt (by norm_num)).hasDerivAt).deriv
+  exact (h.congr_of_eventuallyEq he).deriv
+
+theorem p15_2_actual_geodesic_equation_at {S : Set V3} {C : SurfaceChart S}
+    (N : ChartUnitNormal C) (c : ℝ → V2) (t : ℝ)
+    (hc : ContDiffAt ℝ 2 c t) (ht : c t ∈ C.U) :
+    (∀ w ∈ tangentVelocities S (C.X (c t)),
+      dot (deriv (deriv (C.X ∘ c)) t) w = 0) ↔
+    geodesicResidual (chartChristoffel C.X (c t)) (deriv c t) (deriv (deriv c) t) = 0 := by
+  let R := geodesicResidual (chartChristoffel C.X (c t)) (deriv c t) (deriv (deriv c) t)
+  rw [chartAcceleration_decompose N c t hc ht,t7_2_tangent_range C (c t) ht]
+  constructor
+  · intro h
+    have hw : fderiv ℝ C.X (c t) R ∈ chartTangent C.X (c t) := ⟨R,rfl⟩
+    have hz := h _ hw
+    rw [dot_add_left,dot_smul_left,dot_comm (N.field (c t)),N.orthogonal (c t) ht,
+      mul_zero,add_zero] at hz
+    apply C.rankTwo (c t) ht
+    rw [map_zero]
+    exact (sqnorm_eq_zero_iff _).mp hz
+  · intro h w hw
+    obtain ⟨a,rfl⟩ := hw
+    rw [h,map_zero,zero_add,dot_smul_left,dot_comm (N.field (c t)),
+      N.orthogonal (c t) ht,mul_zero]
+
+theorem p15_2_actual_geodesic_equation {S : Set V3} {C : SurfaceChart S}
+    (N : ChartUnitNormal C) (c : ℝ → V2) (I : Set ℝ)
+    (hc : ∀ t ∈ I, ContDiffAt ℝ 2 c t) (hmap : MapsTo c I C.U)
+    (hreg : RegularCurve I (C.X ∘ c)) :
+    IsGeodesic S I (C.X ∘ c) ↔
+    ∀ t ∈ I, geodesicResidual (chartChristoffel C.X (c t))
+      (deriv c t) (deriv (deriv c) t) = 0 := by
+  have hS : MapsTo (C.X ∘ c) I S :=
+    fun t ht => C.W_subset (C.mapsTo (hmap ht))
+  constructor
+  · intro h t ht
+    exact (p15_2_actual_geodesic_equation_at N c t (hc t ht) (hmap ht)).mp (h.2.2 t ht)
+  · intro h
+    exact ⟨hreg,hS,fun t ht =>
+      (p15_2_actual_geodesic_equation_at N c t (hc t ht) (hmap ht)).mpr (h t ht)⟩
+
 end
 end Tokuron.CUR
 
@@ -6040,4 +6189,10 @@ namespace Tokuron.CUR
 #print axioms chartShapeOperator_det
 #print axioms t14_1_actual_curvature_identity
 #print axioms t14_1_actual_metric_invariance
+#print axioms chartNormalComponent
+#print axioms chartHessian_bilinear_decompose
+#print axioms p13_4_actual_covariant_derivative
+#print axioms chartAcceleration_decompose
+#print axioms p15_2_actual_geodesic_equation_at
+#print axioms p15_2_actual_geodesic_equation
 end Tokuron.CUR
