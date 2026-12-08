@@ -1064,6 +1064,68 @@ theorem evolution_curve_derivative (A : ℝ → E →L[ℝ] E) (I : Set ℝ)
 
 end SolutionSpace
 
+
+section PicardMechanism
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+
+-- Lecture 8. Supremum metric completeness is provided by Mathlib, not
+-- reimplemented with pointwise convergence in the verification code.
+theorem compact_curve_space_complete (a b : ℝ) :
+    CompleteSpace C(Icc a b, E) := inferInstance
+
+theorem picard_iterate_estimate {f : ℝ → E → E} {a b : ℝ} {t₀ : Icc a b}
+    {x₀ x : E} {R r L K : ℝ≥0}
+    (hf : IsPicardLindelof f t₀ x₀ R r L K) (hx : x ∈ closedBall x₀ r)
+    (α β : ODE.FunSpace t₀ x₀ r L) (n : ℕ) :
+    dist ((ODE.FunSpace.next hf hx)^[n] α) ((ODE.FunSpace.next hf hx)^[n] β) ≤
+      (K * max (b - t₀) (t₀ - a)) ^ n / n ! * dist α β :=
+  ODE.FunSpace.dist_iterate_next_iterate_next_le hf hx α β n
+
+-- The usual first-iterate contraction estimate is the n = 1 case
+-- of the more general factorial estimate in the library.
+theorem picard_first_estimate {f : ℝ → E → E} {a b : ℝ} {t₀ : Icc a b}
+    {x₀ x : E} {R r L K : ℝ≥0}
+    (hf : IsPicardLindelof f t₀ x₀ R r L K) (hx : x ∈ closedBall x₀ r)
+    (α β : ODE.FunSpace t₀ x₀ r L) :
+    dist (ODE.FunSpace.next hf hx α) (ODE.FunSpace.next hf hx β) ≤
+      K * max (b - t₀) (t₀ - a) * dist α β := by
+  simpa using picard_iterate_estimate hf hx α β 1
+
+end PicardMechanism
+
+section VariationOfConstants
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+
+/-- Product rule behind variation of constants, independent of coordinates.
+This is the computation used after constructing the fundamental operator. -/
+theorem variation_product {A P : ℝ → E →L[ℝ] E} {b c : ℝ → E}
+    {t : ℝ} (hP : HasDerivAt P ((A t).comp (P t)) t)
+    (hc : HasDerivAt c (b t) t) :
+    HasDerivAt (fun u => P u (c u))
+      (A t (P t (c t)) + P t (b t)) t := by
+  exact hP.clm_apply hc
+
+/-- Variation of constants for a differentiable fundamental operator P
+with a continuous inverse Q. Establishing these properties for the
+canonical evolution operator is a separate finite-dimensional bridge. -/
+theorem variation_formula {A P Q : ℝ → E →L[ℝ] E} {b : ℝ → E}
+    (hP : ∀ t, HasDerivAt P ((A t).comp (P t)) t)
+    (hQ : Continuous Q) (hb : Continuous b)
+    (hPQ : ∀ t x, P t (Q t x) = x)
+    (s : ℝ) (x : E) :
+    InitialSolution (fun t y => A t y + b t) univ s x
+      (fun t => P t (Q s x + ∫ u in s..t, Q u (b u))) := by
+  let g : ℝ → E := fun t => Q t (b t)
+  have hg : Continuous g := hQ.clm_apply hb
+  let c : ℝ → E := fun t => Q s x + ∫ u in s..t, g u
+  have hc (t : ℝ) : HasDerivAt c (g t) t :=
+    (hg.integral_hasStrictDerivAt s t).hasDerivAt.const_add (Q s x)
+  refine ⟨trivial,by simp [hPQ],fun t _ => ?_⟩
+  have h := variation_product (hP t) (hc t)
+  simpa [g,c,hPQ] using h
+
+end VariationOfConstants
+
 end Tokuron.ODE1
 
 #print axioms Tokuron.ODE1.SolvesOn
@@ -1137,3 +1199,9 @@ end Tokuron.ODE1
 #print axioms Tokuron.ODE1.evolution_comp
 #print axioms Tokuron.ODE1.evolution_inverse
 #print axioms Tokuron.ODE1.evolution_curve_derivative
+
+#print axioms Tokuron.ODE1.compact_curve_space_complete
+#print axioms Tokuron.ODE1.picard_iterate_estimate
+#print axioms Tokuron.ODE1.picard_first_estimate
+#print axioms Tokuron.ODE1.variation_product
+#print axioms Tokuron.ODE1.variation_formula
