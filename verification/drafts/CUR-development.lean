@@ -6652,7 +6652,9 @@ def joinCurve {n : ℕ} (γ η : ℝ → V n) (t : ℝ) : V n :=
   if t ≤ 1/2 then γ (2*t) else η (2*t-1)
 
 theorem joinCurve_left {n : ℕ} (γ η : ℝ → V n) (t : ℝ) (ht : t ≤ 1/2) :
-    joinCurve γ η t = γ (2*t) := by simp [joinCurve,ht]
+    joinCurve γ η t = γ (2*t) := by
+  unfold joinCurve
+  exact if_pos ht
 
 theorem joinCurve_right {n : ℕ} (γ η : ℝ → V n)
     (h : γ 1 = η 0) (t : ℝ) (ht : 1/2 ≤ t) :
@@ -6660,7 +6662,8 @@ theorem joinCurve_right {n : ℕ} (γ η : ℝ → V n)
   rcases eq_or_lt_of_le ht with he|he
   · subst t
     norm_num [joinCurve,h]
-  · simp [joinCurve,not_le_of_gt he]
+  · unfold joinCurve
+    exact if_neg (not_le_of_gt he)
 
 theorem curveLength_join {n : ℕ} (γ η : ℝ → V n) (h : γ 1 = η 0) :
     curveLength (joinCurve γ η) 0 1 =
@@ -6668,12 +6671,15 @@ theorem curveLength_join {n : ℕ} (γ η : ℝ → V n) (h : γ 1 = η 0) :
   rw [← curveLength_add (joinCurve γ η) 0 (1/2) 1 (by norm_num) (by norm_num)]
   have hleft : curveLength (joinCurve γ η) 0 (1/2) = curveLength γ 0 1 := by
     rw [curveLength_congr (joinCurve γ η) (fun t => γ (2*t+0)) 0 (1/2)
-      (fun t ht => by rw [joinCurve_left γ η t ht.2,add_zero])]
+      (fun t ht => by
+        change joinCurve γ η t = γ (2*t+0)
+        rw [joinCurve_left γ η t ht.2,add_zero])]
     simpa using curveLength_affine γ 0 (1/2) 2 0 (by norm_num) (by norm_num)
   have hright : curveLength (joinCurve γ η) (1/2) 1 = curveLength η 0 1 := by
     rw [curveLength_congr (joinCurve γ η) (fun t => η (2*t+(-1))) (1/2) 1
       (fun t ht => by rw [joinCurve_right γ η h t ht.1,sub_eq_add_neg])]
-    simpa using curveLength_affine η (1/2) 1 2 (-1) (by norm_num) (by norm_num)
+    have ha := curveLength_affine η (1/2) 1 2 (-1) (by norm_num) (by norm_num)
+    convert ha using 1 <;> norm_num
   rw [hleft,hright]
 
 def joinPartitionTime (P Q : Partition 0 1) (i : Fin (P.m+Q.m+1)) : ℝ :=
@@ -6752,7 +6758,9 @@ def joinSurfacePath {S : Set V3} {p q r : V3}
   refine
     { γ := joinCurve c.γ d.γ
       start := by simpa [joinCurve] using c.start
-      finish := by simpa [joinCurve] using d.finish
+      finish := by
+        rw [joinCurve_right _ _ he 1 (by norm_num)]
+        convert d.finish using 2 <;> norm_num
       stays := ?_
       continuous := ?_
       parts := joinPartition c.parts d.parts
@@ -6835,11 +6843,11 @@ theorem joinSurfacePath_length {S : Set V3} {p q r : V3}
 theorem intrinsicDistance_triangle (S : Set V3) (p q r : V3) :
     intrinsicDistance S p r ≤ intrinsicDistance S p q + intrinsicDistance S q r := by
   unfold intrinsicDistance
-  rw [ENNReal.sInf_add_sInf]
-  apply le_sInf
-  rintro x ⟨u,hu,v,hv,rfl⟩
-  obtain ⟨c,rfl⟩ := hu
-  obtain ⟨d,rfl⟩ := hv
+  simp only [sInf_range,ENNReal.iInf_add,ENNReal.add_iInf]
+  apply le_iInf
+  intro c
+  apply le_iInf
+  intro d
   have h := intrinsicDistance_le_path (joinSurfacePath c d)
   rw [joinSurfacePath_length] at h
   exact h
