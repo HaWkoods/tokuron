@@ -66,10 +66,10 @@
     },
     {
       "path": "lectures/CX1/main.tex",
-      "blob_sha": "7165fe169fd50d3c63b53cc19fdcbaaac3f28983"
+      "blob_sha": "1eaff6c323f7d658b2f4c9cccb23ad77b3a84436"
     }
   ],
-  "source_blob_sha": "7165fe169fd50d3c63b53cc19fdcbaaac3f28983",
+  "source_blob_sha": "1eaff6c323f7d658b2f4c9cccb23ad77b3a84436",
   "source_commit": "770b057342b8c139e2329228f134933ac6f535d7",
   "lectures": [
     {
@@ -6353,17 +6353,28 @@
     "status": "revision_2_reviewed_preview_published",
     "pages": 37,
     "paper": "A4",
-    "candidate_path": "verification/pdf-candidates/CX1-revised.pdf",
-    "pdf_blob_sha": "cf16d2e5c4b2576372ba40892ac81a3ceae19170",
-    "bytes": 411100,
+    "candidate_path": "verification/pdf-candidates/CX1-typography.pdf",
+    "pdf_blob_sha": "bb195413debb9a5521be58593f9bba5d786f75cd",
+    "bytes": 410858,
     "common_preamble_sha": "862e56b39be02b6168faec09688a232c9bd5b9fe",
     "common_layout_sha": "b21c84b7a3940f22c1c9ff56be678cc26b07c7de",
-    "notes": "pLaTeX複数回とdvipdfmx HaranoAji map、A4・37頁、全21フォント埋込、全頁85dpi縮小目視。目次を1頁に整理。Overfull・未解決参照・欠落文字なし、既存のフォントサイズ代替警告あり。生成元PDFとチャット添付PDFのバイト列は異なるが抽出テキスト一致。登録するのは組版時の原本blob。",
+    "notes": "字体修正のみ。pLaTeX3回・dvipdfmx HaranoAji mapで再生成。A4・37頁、21フォント全埋込、全頁85dpi縮小目視。Overfull・未解決参照・欠落文字なし。既存フォントサイズ代替警告あり。",
     "published_path": "docs/pdf-revised/CX1.pdf",
-    "published_pdf_blob_sha": "cf16d2e5c4b2576372ba40892ac81a3ceae19170",
+    "published_pdf_blob_sha": "bb195413debb9a5521be58593f9bba5d786f75cd",
     "published_as": "第2稿・改訂確認版・執筆中",
-    "publication_source_commit": "67525c0e39d24ed8d275f3ac5770e6ff141b6217",
-    "publication_source_files_match": true
+    "publication_source_commit": "1f00c77f0cfb1689cdbf4497809ff0e20564df88",
+    "publication_source_files_match": true,
+    "typography_revision": {
+      "previous_source_commit": "770b057342b8c139e2329228f134933ac6f535d7",
+      "previous_main_blob": "7165fe169fd50d3c63b53cc19fdcbaaac3f28983",
+      "previous_pdf_blob": "cf16d2e5c4b2576372ba40892ac81a3ceae19170",
+      "changed_macros": [
+        "\\ii: \\mathrm i -> i",
+        "\\ee: \\mathrm e -> e"
+      ],
+      "mathematical_content_unchanged": true,
+      "knowledge_ids_unchanged": true
+    }
   },
   "development_diagnostic": {
     "run_id": 48134139288,
