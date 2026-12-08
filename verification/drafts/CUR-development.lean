@@ -6616,6 +6616,233 @@ theorem curveLength_congr {n : ℕ} (γ η : ℝ → V n) (a b : ℝ)
   funext P
   rw [he P]
 
+
+/-! Affine reparametrization and joining of two paths. The length
+identity is about the original polygonal supremum. -/
+theorem curveLength_affine {n : ℕ} (γ : ℝ → V n)
+    (a b k d : ℝ) (hab : a ≤ b) (hk : 0 < k) :
+    curveLength (fun t => γ (k*t+d)) a b =
+      curveLength γ (k*a+d) (k*b+d) := by
+  have hends : k*a+d ≤ k*b+d := by gcongr
+  rw [curveLength_eq_variation _ a b hab,curveLength_eq_variation _ _ _ hends]
+  have hm : MonotoneOn (fun t : ℝ => k*t+d) (Icc a b) := by
+    intro s hs t ht hst
+    dsimp
+    gcongr
+  change eVariationOn ((euclideanLift n ∘ γ) ∘ (fun t : ℝ => k*t+d)) (Icc a b) = _
+  rw [eVariationOn.comp_eq_of_monotoneOn _ _ hm]
+  have himage : (fun t : ℝ => k*t+d) '' Icc a b = Icc (k*a+d) (k*b+d) := by
+    ext x
+    constructor
+    · rintro ⟨t,ht,rfl⟩
+      exact ⟨by dsimp; gcongr; exact ht.1,by dsimp; gcongr; exact ht.2⟩
+    · intro hx
+      refine ⟨(x-d)/k,⟨?_,?_⟩,?_⟩
+      · apply (le_div_iff₀ hk).mpr
+        linarith [hx.1]
+      · apply (div_le_iff₀ hk).mpr
+        linarith [hx.2]
+      · dsimp
+        field_simp [hk.ne']
+        <;> ring
+  rw [himage]
+
+def joinCurve {n : ℕ} (γ η : ℝ → V n) (t : ℝ) : V n :=
+  if t ≤ 1/2 then γ (2*t) else η (2*t-1)
+
+theorem joinCurve_left {n : ℕ} (γ η : ℝ → V n) (t : ℝ) (ht : t ≤ 1/2) :
+    joinCurve γ η t = γ (2*t) := by simp [joinCurve,ht]
+
+theorem joinCurve_right {n : ℕ} (γ η : ℝ → V n)
+    (h : γ 1 = η 0) (t : ℝ) (ht : 1/2 ≤ t) :
+    joinCurve γ η t = η (2*t-1) := by
+  rcases eq_or_lt_of_le ht with he|he
+  · subst t
+    norm_num [joinCurve,h]
+  · simp [joinCurve,not_le_of_gt he]
+
+theorem curveLength_join {n : ℕ} (γ η : ℝ → V n) (h : γ 1 = η 0) :
+    curveLength (joinCurve γ η) 0 1 =
+      curveLength γ 0 1 + curveLength η 0 1 := by
+  rw [← curveLength_add (joinCurve γ η) 0 (1/2) 1 (by norm_num) (by norm_num)]
+  have hleft : curveLength (joinCurve γ η) 0 (1/2) = curveLength γ 0 1 := by
+    rw [curveLength_congr (joinCurve γ η) (fun t => γ (2*t+0)) 0 (1/2)
+      (fun t ht => by rw [joinCurve_left γ η t ht.2,add_zero])]
+    simpa using curveLength_affine γ 0 (1/2) 2 0 (by norm_num) (by norm_num)
+  have hright : curveLength (joinCurve γ η) (1/2) 1 = curveLength η 0 1 := by
+    rw [curveLength_congr (joinCurve γ η) (fun t => η (2*t+(-1))) (1/2) 1
+      (fun t ht => by rw [joinCurve_right γ η h t ht.1,sub_eq_add_neg])]
+    simpa using curveLength_affine η (1/2) 1 2 (-1) (by norm_num) (by norm_num)
+  rw [hleft,hright]
+
+def joinPartitionTime (P Q : Partition 0 1) (i : Fin (P.m+Q.m+1)) : ℝ :=
+  if hi : i.val ≤ P.m then P.t ⟨i.val,by omega⟩/2
+  else (Q.t ⟨i.val-P.m,by omega⟩+1)/2
+
+theorem joinPartitionTime_left (P Q : Partition 0 1)
+    (i : Fin (P.m+Q.m+1)) (hi : i.val ≤ P.m) :
+    joinPartitionTime P Q i = P.t ⟨i.val,by omega⟩/2 := by
+  simp [joinPartitionTime,hi]
+
+theorem joinPartitionTime_right (P Q : Partition 0 1)
+    (i : Fin (P.m+Q.m+1)) (hi : P.m ≤ i.val) :
+    joinPartitionTime P Q i = (Q.t ⟨i.val-P.m,by omega⟩+1)/2 := by
+  by_cases he : i.val = P.m
+  · have hl : i.val ≤ P.m := by omega
+    rw [joinPartitionTime_left P Q i hl]
+    have hP : (⟨i.val,by omega⟩ : Fin (P.m+1)) = Fin.last P.m := Fin.ext he
+    have hQ : (⟨i.val-P.m,by omega⟩ : Fin (Q.m+1)) = 0 := by
+      apply Fin.ext
+      simp [he]
+    rw [hP,hQ,P.last,Q.first]
+    norm_num
+  · have hn : ¬ i.val ≤ P.m := by omega
+    simp [joinPartitionTime,hn]
+
+def joinPartition (P Q : Partition 0 1) : Partition 0 1 where
+  m := P.m+Q.m
+  t := joinPartitionTime P Q
+  mono := by
+    intro i j hij
+    have hij' : i.val < j.val := hij
+    by_cases hj : j.val ≤ P.m
+    · have hi : i.val ≤ P.m := by omega
+      rw [joinPartitionTime_left P Q i hi,joinPartitionTime_left P Q j hj]
+      have h := P.mono (show (⟨i.val,by omega⟩ : Fin (P.m+1)) <
+        ⟨j.val,by omega⟩ from hij')
+      linarith
+    · by_cases hi : P.m ≤ i.val
+      · have hj' : P.m ≤ j.val := by omega
+        rw [joinPartitionTime_right P Q i hi,joinPartitionTime_right P Q j hj']
+        have h := Q.mono (show (⟨i.val-P.m,by omega⟩ : Fin (Q.m+1)) <
+          ⟨j.val-P.m,by omega⟩ from by change i.val-P.m < j.val-P.m; omega)
+        linarith
+      · have hi' : i.val ≤ P.m := by omega
+        have hj' : P.m ≤ j.val := by omega
+        rw [joinPartitionTime_left P Q i hi',joinPartitionTime_right P Q j hj']
+        have h1 := (partition_point_mem P ⟨i.val,by omega⟩).2
+        have h2 := Q.mono (show (0 : Fin (Q.m+1)) < ⟨j.val-P.m,by omega⟩ from by
+          change 0 < j.val-P.m
+          omega)
+        rw [Q.first] at h2
+        linarith
+  first := by
+    rw [joinPartitionTime_left P Q 0 (by simp)]
+    simpa using congrArg (fun x : ℝ => x/2) P.first
+  last := by
+    rw [joinPartitionTime_right P Q (Fin.last _) (by simp)]
+    have he : (⟨(Fin.last (P.m+Q.m)).val-P.m,by omega⟩ : Fin (Q.m+1)) =
+        Fin.last Q.m := by
+      apply Fin.ext
+      simp
+    rw [he,Q.last]
+    norm_num
+
+def joinSurfacePath {S : Set V3} {p q r : V3}
+    (c : PiecewiseSmoothPath S p q) (d : PiecewiseSmoothPath S q r) :
+    PiecewiseSmoothPath S p r := by
+  have he : c.γ 1 = d.γ 0 := c.finish.trans d.start.symm
+  have hl : ∀ t ∈ Icc (0:ℝ) (1/2), 2*t ∈ Icc (0:ℝ) 1 := by
+    intro t ht
+    exact ⟨by linarith [ht.1],by linarith [ht.2]⟩
+  have hr : ∀ t ∈ Icc (1/2:ℝ) 1, 2*t-1 ∈ Icc (0:ℝ) 1 := by
+    intro t ht
+    exact ⟨by linarith [ht.1],by linarith [ht.2]⟩
+  refine
+    { γ := joinCurve c.γ d.γ
+      start := by simpa [joinCurve] using c.start
+      finish := by simpa [joinCurve] using d.finish
+      stays := ?_
+      continuous := ?_
+      parts := joinPartition c.parts d.parts
+      smoothPieces := ?_ }
+  · intro t ht
+    by_cases h : t ≤ 1/2
+    · rw [joinCurve_left _ _ _ h]
+      exact c.stays (hl t ⟨ht.1,h⟩)
+    · rw [joinCurve_right _ _ he _ (le_of_not_ge h)]
+      exact d.stays (hr t ⟨le_of_not_ge h,ht.2⟩)
+  · have hcl : ContinuousOn (joinCurve c.γ d.γ) (Icc 0 (1/2)) :=
+      (c.continuous.comp (by fun_prop) hl).congr (fun t ht => joinCurve_left _ _ _ ht.2)
+    have hcr : ContinuousOn (joinCurve c.γ d.γ) (Icc (1/2) 1) :=
+      (d.continuous.comp (by fun_prop) hr).congr (fun t ht => joinCurve_right _ _ he _ ht.1)
+    have hu : Icc (0:ℝ) (1/2) ∪ Icc (1/2:ℝ) 1 = Icc 0 1 := by
+      ext t
+      constructor
+      · rintro (h|h)
+        · exact ⟨h.1,by linarith [h.2]⟩
+        · exact ⟨by linarith [h.1],h.2⟩
+      · intro h
+        by_cases hh : t ≤ 1/2
+        · exact Or.inl ⟨h.1,hh⟩
+        · exact Or.inr ⟨le_of_not_ge hh,h.2⟩
+    rw [← hu]
+    exact hcl.union_of_isClosed hcr isClosed_Icc isClosed_Icc
+  · intro i
+    let P := c.parts
+    let Q := d.parts
+    change ContDiffOn ℝ 1 (joinCurve c.γ d.γ)
+      (Icc (joinPartitionTime P Q i.castSucc) (joinPartitionTime P Q i.succ))
+    by_cases hi : i.val < P.m
+    · let j : Fin P.m := ⟨i.val,hi⟩
+      rw [joinPartitionTime_left P Q i.castSucc (by change i.val ≤ P.m; omega),
+        joinPartitionTime_left P Q i.succ (by change i.val+1 ≤ P.m; omega)]
+      change ContDiffOn ℝ 1 (joinCurve c.γ d.γ)
+        (Icc (P.t j.castSucc/2) (P.t j.succ/2))
+      have hm : MapsTo (fun t : ℝ => 2*t)
+          (Icc (P.t j.castSucc/2) (P.t j.succ/2))
+          (Icc (P.t j.castSucc) (P.t j.succ)) := by
+        intro t ht
+        exact ⟨by linarith [ht.1],by linarith [ht.2]⟩
+      apply ((c.smoothPieces j).comp (by fun_prop) hm).congr
+      intro t ht
+      apply joinCurve_left
+      linarith [ht.2,(partition_point_mem P j.succ).2]
+    · let j : Fin Q.m := ⟨i.val-P.m,by
+        have hh : i.val < P.m+Q.m := i.isLt
+        omega⟩
+      rw [joinPartitionTime_right P Q i.castSucc (by change P.m ≤ i.val; omega),
+        joinPartitionTime_right P Q i.succ (by change P.m ≤ i.val+1; omega)]
+      have h1 : (⟨i.castSucc.val-P.m,by
+          have hh : i.val < P.m+Q.m := i.isLt
+          simp; omega⟩ : Fin (Q.m+1)) = j.castSucc := by
+        apply Fin.ext
+        rfl
+      have h2 : (⟨i.succ.val-P.m,by
+          have hh : i.val < P.m+Q.m := i.isLt
+          simp; omega⟩ : Fin (Q.m+1)) = j.succ := by
+        apply Fin.ext
+        change i.val+1-P.m = i.val-P.m+1
+        omega
+      rw [h1,h2]
+      have hm : MapsTo (fun t : ℝ => 2*t-1)
+          (Icc ((Q.t j.castSucc+1)/2) ((Q.t j.succ+1)/2))
+          (Icc (Q.t j.castSucc) (Q.t j.succ)) := by
+        intro t ht
+        exact ⟨by linarith [ht.1],by linarith [ht.2]⟩
+      apply ((d.smoothPieces j).comp (by fun_prop) hm).congr
+      intro t ht
+      apply joinCurve_right _ _ he
+      linarith [ht.1,(partition_point_mem Q j.castSucc).1]
+
+theorem joinSurfacePath_length {S : Set V3} {p q r : V3}
+    (c : PiecewiseSmoothPath S p q) (d : PiecewiseSmoothPath S q r) :
+    curveLength (joinSurfacePath c d).γ 0 1 =
+      curveLength c.γ 0 1 + curveLength d.γ 0 1 :=
+  curveLength_join c.γ d.γ (c.finish.trans d.start.symm)
+
+theorem intrinsicDistance_triangle (S : Set V3) (p q r : V3) :
+    intrinsicDistance S p r ≤ intrinsicDistance S p q + intrinsicDistance S q r := by
+  unfold intrinsicDistance
+  rw [ENNReal.sInf_add_sInf]
+  apply le_sInf
+  rintro x ⟨u,hu,v,hv,rfl⟩
+  obtain ⟨c,rfl⟩ := hu
+  obtain ⟨d,rfl⟩ := hv
+  have h := intrinsicDistance_le_path (joinSurfacePath c d)
+  rw [joinSurfacePath_length] at h
+  exact h
+
 end
 end Tokuron.CUR
 
@@ -7088,4 +7315,16 @@ namespace Tokuron.CUR
 #print axioms curveLength_eq_variation
 #print axioms curveLength_add
 #print axioms curveLength_congr
+#print axioms curveLength_affine
+#print axioms joinCurve
+#print axioms joinCurve_left
+#print axioms joinCurve_right
+#print axioms curveLength_join
+#print axioms joinPartitionTime
+#print axioms joinPartitionTime_left
+#print axioms joinPartitionTime_right
+#print axioms joinPartition
+#print axioms joinSurfacePath
+#print axioms joinSurfacePath_length
+#print axioms intrinsicDistance_triangle
 end Tokuron.CUR
