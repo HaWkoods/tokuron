@@ -43,3 +43,12 @@
 - 1da019e1e60979cb9d73ed3e50b4748c4b96f130: 境界積分の消滅を明示し、カットオフ延長を用いてコンパクト矩形の近傍で滑らかなグラフへの第一変分・停留性を局所化。固定コード blob c2134b9aa50a84ca57a1f89407b26dbf487e9641、9084行、567宣言・567監査、直接の sorry/admit/axiom 記載なし。run 48019556962 は確認時点で実行中。
 - ユーザーの明示的依頼に従い、完成版ではなく途中版検証018のPowerShellコマンドを提示する。対象URLは https://raw.githubusercontent.com/HaWkoods/tokuron/1da019e1e60979cb9d73ed3e50b4748c4b96f130/verification/drafts/CUR-development.lean 。ファイル名 CUR_v018.lean、ログ CUR_result018.txt。Lean 4.36.0 / Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842 を診断環境とする。
 - 残存: 最新実行結果、全105項目の意味照合、局所グラフの平均曲率と形作用素の明示対応の局所化、測地線の停留性の大域化、最短性、直交・共形座標の曲率公式等。原稿・台帳・PDFは変更せず、正式 verification/CUR.lean は未作成。途中版の実行結果は完成・公開判定に代えない。
+
+
+## 検証018の受領・検証019への修正
+
+- ユーザー受領ログ CUR_result018.txt: Lean 4.37.0-rc2 (Windows, 97c12b4b3a30da846df0acb6ea9bedffa21428ea)、Mathlib 0c200c9b54fe785fbaeea52be8f47c60245788bc、対象SHA256 D05949D3F4325AF0AE31B1E0A99F3E3F50C7F455E413B3C28100BC03A83A33DF（ログ記載値）。終了コード1、エラー5件（7583, 7998, 8437, 8457, 8478行）、公理監査567件中18件にsorryAx、残り549件には許容公理のみ。
+- 同一コードのGitHub診断 run 48019556962 / job 147316959249（Lean 4.36.0 / Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842）でも同じ5件のエラー、567監査中18件にsorryAxを確認。環境差が今回のエラーの原因とは認められない。
+- 修正 d5734c74f455791b88727929d8e110fb62c0e63b: 端点の局所関数等式を明示的なEventuallyEq型に変換、積分の加法性を型付きIntegrableOnと等式によって適用、Hessianの局所一致をfderiv等式の評価として証明、局所面積・平均曲率の積分の等式のβ簡約を明示。数学的主張・仮定は不変。
+- 最新blob 9876d0aebc8f88125e268740cfb512a52433460e、9096行、567公理監査。直接のsorry/admit/axiom記載なし。run 48025641530 起動（確認時点でqueued）。検証019は途中版であり、正式提出ではない。前回記載の意味照合・未形式化の課題を継続する。
+- 検証019の固定URL: https://raw.githubusercontent.com/HaWkoods/tokuron/d5734c74f455791b88727929d8e110fb62c0e63b/verification/drafts/CUR-development.lean 。CUR_v019.lean / CUR_result019.txt。
