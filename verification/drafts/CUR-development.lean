@@ -7850,6 +7850,170 @@ theorem p15_9_actual_chart_minimum {S : Set V3}
   intro V
   exact p15_9_actual_minimum_stationary hab hunit V (hmin V)
 
+
+/-! Graph-area first variation: actual integration by parts on a rectangle.
+The boundary contribution is zero because the variation has support
+inside the rectangle. -/
+section GraphVariation
+open MeasureTheory
+
+def graphFlux (h : V2 → ℝ) (q : V2) (i : Fin 2) : ℝ :=
+  gradientComponents h q i / graphAreaDensity h q
+
+def graphFluxDivergence (h : V2 → ℝ) (q : V2) : ℝ :=
+  ∑ i : Fin 2, coordinateDerivative (fun x => graphFlux h x i) i q
+
+theorem graphAreaDensity_pos (h : V2 → ℝ) (q : V2) :
+    0 < graphAreaDensity h q := by
+  unfold graphAreaDensity
+  apply Real.sqrt_pos.2
+  linarith [sqnorm_nonneg (gradientComponents h q)]
+
+theorem graphAreaDensity_smooth (h : V2 → ℝ) (hh : ContDiff ℝ ∞ h) :
+    ContDiff ℝ ∞ (graphAreaDensity h) := by
+  have hg := gradientComponents_smooth h hh
+  unfold graphAreaDensity
+  apply ContDiff.sqrt
+  · unfold sqnorm dot
+    fun_prop
+  · intro q
+    linarith [sqnorm_nonneg (gradientComponents h q)]
+
+theorem graphFlux_smooth (h : V2 → ℝ) (hh : ContDiff ℝ ∞ h) (i : Fin 2) :
+    ContDiff ℝ ∞ (fun q => graphFlux h q i) := by
+  unfold graphFlux
+  exact (contDiff_pi.mp (gradientComponents_smooth h hh) i).div
+    (graphAreaDensity_smooth h hh) (fun q => (graphAreaDensity_pos h q).ne')
+
+theorem coordinateDerivative_continuous {f : V2 → ℝ} (hf : ContDiff ℝ ∞ f)
+    (i : Fin 2) : Continuous (coordinateDerivative f i) :=
+  ((hf.fderiv_right (m:=∞) (by simp)).clm_apply contDiff_const).continuous
+
+theorem graphFluxDivergence_continuous (h : V2 → ℝ) (hh : ContDiff ℝ ∞ h) :
+    Continuous (graphFluxDivergence h) := by
+  unfold graphFluxDivergence
+  exact continuous_finset_sum _ (fun i _ => coordinateDerivative_continuous (graphFlux_smooth h hh i) i)
+
+theorem variation_zero_outside_interior (φ : V2 → ℝ) (D : Set V2)
+    (hs : tsupport φ ⊆ interior D) {x : V2} (hx : x ∉ interior D) :
+    φ x = 0 := by
+  by_contra hn
+  exact hx (hs (subset_closure (show x ∈ Function.support φ from hn)))
+
+theorem rectangle_face_not_interior (a b : V2) (i : Fin 2) (x : Fin 1 → ℝ)
+    (r : ℝ) (hr : r = a i ∨ r = b i) :
+    Fin.insertNth i r x ∉ interior (Icc a b) := by
+  intro hx
+  rw [← pi_univ_Icc,interior_pi_set (@finite_univ (Fin 2) _)] at hx
+  have hi := (mem_pi.mp hx) i (mem_univ i)
+  rw [interior_Icc,Fin.insertNth_apply_same] at hi
+  rcases hr with hr | hr
+  · exact (lt_irrefl _) (hr ▸ hi.1)
+  · exact (lt_irrefl _) (hr ▸ hi.2)
+
+theorem graphFlux_product_rule (h φ : V2 → ℝ) (hh : ContDiff ℝ ∞ h)
+    (hφ : ContDiff ℝ ∞ φ) (i : Fin 2) (q : V2) :
+    coordinateDerivative (fun x => φ x * graphFlux h x i) i q =
+      coordinateDerivative φ i q * graphFlux h q i +
+        φ q * coordinateDerivative (fun x => graphFlux h x i) i q := by
+  have hf := graphFlux_smooth h hh i
+  have h1 := hasDerivAt_direction φ i q (hφ.differentiable (by simp) q)
+  have h2 := hasDerivAt_direction (fun x => graphFlux h x i) i q (hf.differentiable (by simp) q)
+  have h3 := hasDerivAt_direction (fun x => φ x * graphFlux h x i) i q
+    ((hφ.mul hf).differentiable (by simp) q)
+  have he := h3.unique (h1.mul h2)
+  simpa using he
+
+theorem graphFlux_product_divergence (h φ : V2 → ℝ) (hh : ContDiff ℝ ∞ h)
+    (hφ : ContDiff ℝ ∞ φ) (q : V2) :
+    (∑ i : Fin 2, coordinateDerivative (fun x => φ x * graphFlux h x i) i q) =
+      dot (gradientComponents h q) (gradientComponents φ q) / graphAreaDensity h q +
+        graphFluxDivergence h q * φ q := by
+  simp only [graphFlux_product_rule h φ hh hφ,Fin.sum_univ_succ,Fin.sum_univ_zero,
+    graphFluxDivergence,graphFlux,dot,gradientComponents]
+  ring
+
+theorem graphFlux_integrationByParts (h φ : V2 → ℝ) (a b : V2)
+    (hab : a ≤ b) (hh : ContDiff ℝ ∞ h) (hφ : ContDiff ℝ ∞ φ)
+    (hs : tsupport φ ⊆ interior (Icc a b)) :
+    (∫ q in Icc a b, dot (gradientComponents h q) (gradientComponents φ q) /
+      graphAreaDensity h q) =
+    -∫ q in Icc a b, graphFluxDivergence h q * φ q := by
+  let f : Fin 2 → V2 → ℝ := fun i q => φ q * graphFlux h q i
+  have hf (i : Fin 2) : ContDiff ℝ ∞ (f i) := hφ.mul (graphFlux_smooth h hh i)
+  have hd : Continuous (fun q => ∑ i : Fin 2, fderiv ℝ (f i) q (Pi.single i 1)) := by
+    simp_rw [← coordinateBasis_single,← coordinateDerivative]
+    exact continuous_finset_sum _ (fun i _ => coordinateDerivative_continuous (hf i) i)
+  have hi := hd.continuousOn.integrableOn_compact (isCompact_Icc (α:=V2) (a:=a) (b:=b))
+  have H := integral_divergence_of_hasFDerivAt_off_countable' a b hab f
+    (fun i q => fderiv ℝ (f i) q) ∅ Set.countable_empty
+    (fun i => (hf i).continuous.continuousOn)
+    (fun q _ i => ((hf i).differentiable (by simp) q).hasFDerivAt) hi
+  have hfront (i : Fin 2) : (fun x : Fin 1 → ℝ => f i (Fin.insertNth i (b i) x)) = 0 := by
+    funext x
+    change φ (Fin.insertNth i (b i) x) * graphFlux h (Fin.insertNth i (b i) x) i = 0
+    rw [variation_zero_outside_interior φ _ hs (rectangle_face_not_interior a b i x _ (Or.inr rfl)),zero_mul]
+  have hback (i : Fin 2) : (fun x : Fin 1 → ℝ => f i (Fin.insertNth i (a i) x)) = 0 := by
+    funext x
+    change φ (Fin.insertNth i (a i) x) * graphFlux h (Fin.insertNth i (a i) x) i = 0
+    rw [variation_zero_outside_interior φ _ hs (rectangle_face_not_interior a b i x _ (Or.inl rfl)),zero_mul]
+  simp_rw [hfront,hback,integral_zero,sub_self,Finset.sum_const_zero] at H
+  have hdiv : (fun q => ∑ i : Fin 2, fderiv ℝ (f i) q (Pi.single i 1)) =
+    fun q => dot (gradientComponents h q) (gradientComponents φ q) / graphAreaDensity h q +
+      graphFluxDivergence h q * φ q := by
+    funext q
+    simp_rw [← coordinateBasis_single,← coordinateDerivative]
+    exact graphFlux_product_divergence h φ hh hφ q
+  rw [hdiv] at H
+  have h1 : Continuous (fun q => dot (gradientComponents h q) (gradientComponents φ q) /
+      graphAreaDensity h q) := by
+    apply Continuous.div
+    · exact dot_continuous.comp ((gradientComponents_smooth h hh).continuous.prodMk
+        (gradientComponents_smooth φ hφ).continuous)
+    · exact (graphAreaDensity_smooth h hh).continuous
+    · exact fun q => (graphAreaDensity_pos h q).ne'
+  have h2 := (graphFluxDivergence_continuous h hh).mul hφ.continuous
+  rw [integral_add (h1.continuousOn.integrableOn_compact isCompact_Icc)
+    (h2.continuousOn.integrableOn_compact isCompact_Icc)] at H
+  linarith
+
+-- This is the analytic half of CUR-T-12.12, with the divergence
+-- obtained from the actual graph gradient. The curvature identification
+-- with the trace of the shape operator is a separate proof obligation.
+theorem graphArea_firstVariation_divergence (h φ : V2 → ℝ) (a b : V2)
+    (hab : a ≤ b) (hh : ContDiff ℝ ∞ h) (hφ : ContDiff ℝ ∞ φ)
+    (hs : tsupport φ ⊆ interior (Icc a b)) :
+    HasDerivAt (graphAreaVariation h φ (Icc a b))
+      (-∫ q in Icc a b, graphFluxDivergence h q * φ q) 0 := by
+  have H := graphArea_firstVariation_gradient h φ (Icc a b) isCompact_Icc hh hφ
+  rw [graphFlux_integrationByParts h φ a b hab hh hφ hs] at H
+  exact H
+
+theorem graphArea_stationary_iff_divergence_zero (h : V2 → ℝ) (a b : V2)
+    (hab : a ≤ b) (hh : ContDiff ℝ ∞ h) :
+    (∀ φ : V2 → ℝ, ContDiff ℝ ∞ φ → tsupport φ ⊆ interior (Icc a b) →
+      HasDerivAt (graphAreaVariation h φ (Icc a b)) 0 0) ↔
+      ∀ q ∈ interior (Icc a b), graphFluxDivergence h q = 0 := by
+  constructor
+  · intro hs
+    apply fundamental_variation_lemma (Icc a b) isCompact_Icc (graphFluxDivergence h)
+      (graphFluxDivergence_continuous h hh).continuousOn
+    intro φ hφ hsupport
+    have he := (graphArea_firstVariation_divergence h φ a b hab hh hφ hsupport).unique
+      (hs φ hφ hsupport)
+    exact neg_eq_zero.mp he
+  · intro hz φ hφ hsupport
+    have he : (fun q => graphFluxDivergence h q * φ q) = 0 := by
+      funext q
+      by_cases hq : q ∈ interior (Icc a b)
+      · simp [hz q hq]
+      · simp [variation_zero_outside_interior φ _ hsupport hq]
+    have H := graphArea_firstVariation_divergence h φ a b hab hh hφ hsupport
+    rw [he,integral_zero,neg_zero] at H
+    exact H
+
+end GraphVariation
+
 end
 end Tokuron.CUR
 
@@ -8374,4 +8538,18 @@ namespace Tokuron.CUR
 #print axioms t15_4_actual_chart_stationary_implies_geodesic
 #print axioms p15_9_actual_minimum_stationary
 #print axioms p15_9_actual_chart_minimum
+#print axioms graphFlux
+#print axioms graphFluxDivergence
+#print axioms graphAreaDensity_pos
+#print axioms graphAreaDensity_smooth
+#print axioms graphFlux_smooth
+#print axioms coordinateDerivative_continuous
+#print axioms graphFluxDivergence_continuous
+#print axioms variation_zero_outside_interior
+#print axioms rectangle_face_not_interior
+#print axioms graphFlux_product_rule
+#print axioms graphFlux_product_divergence
+#print axioms graphFlux_integrationByParts
+#print axioms graphArea_firstVariation_divergence
+#print axioms graphArea_stationary_iff_divergence_zero
 end Tokuron.CUR
