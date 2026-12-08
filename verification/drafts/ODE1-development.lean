@@ -240,9 +240,10 @@ no differential geometry or same-semester knowledge is imported. -/
 section LinearODE
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
 
+/-- Specialization of Mathlib's integral-curve predicate to a homogeneous system. -/
 def LinearSolutionOn (A : ℝ → E →L[ℝ] E) (I : Set ℝ)
     (y : ℝ → E) : Prop :=
-  ∀ t ∈ I, HasDerivWithinAt y (A t (y t)) I t
+  IsIntegralCurveOn y (fun t x => A t x) I
 
 theorem linear_short_interval (A : ℝ → E →L[ℝ] E) (a b t₀ : ℝ)
     (ht₀ : t₀ ∈ Icc a b) (x₀ : E) (K : ℝ≥0)
@@ -602,9 +603,10 @@ theorem affineLift_continuous :
           simp }
   exact L.continuous_of_finiteDimensional
 
+/-- Specialization of the same predicate to an inhomogeneous system. -/
 def AffineSolutionOn (A : ℝ → E →L[ℝ] E) (b : ℝ → E)
     (I : Set ℝ) (y : ℝ → E) : Prop :=
-  ∀ t ∈ I, HasDerivWithinAt y (A t (y t) + b t) I t
+  IsIntegralCurveOn y (fun t x => A t x + b t) I
 
 theorem affine_solution_lift {A : ℝ → E →L[ℝ] E} {b : ℝ → E}
     {I : Set ℝ} {y : ℝ → E} (hy : AffineSolutionOn A b I y) :
@@ -815,6 +817,71 @@ theorem unique_on_domain {f : ℝ → E → E} {D : Set (ℝ × E)}
 
 end LocalTheory
 
+
+/-! Common interface: the mathematical notion of solution is the same as
+Mathlib's integral curve on an open time domain. The closed-interval
+predicate uses within-derivatives, so no artificial endpoint data are needed. -/
+section CurveInterface
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+theorem solvesOn_iff_integralCurveOn {f : ℝ → E → E} {I : Set ℝ}
+    {y : ℝ → E} (hI : IsOpen I) :
+    SolvesOn f I y ↔ IsIntegralCurveOn y f I := by
+  constructor
+  · exact fun h t ht => (h t ht).hasDerivWithinAt
+  · exact fun h t ht => (h t ht).hasDerivAt (hI.mem_nhds ht)
+
+theorem solvesOn_mono {f : ℝ → E → E} {I J : Set ℝ}
+    {y : ℝ → E} (h : SolvesOn f I y) (hJI : J ⊆ I) :
+    SolvesOn f J y :=
+  fun t ht => h t (hJI ht)
+
+theorem solvesOn_congr {f : ℝ → E → E} {I : Set ℝ} {y z : ℝ → E}
+    (hI : IsOpen I) (hy : SolvesOn f I y) (he : EqOn z y I) :
+    SolvesOn f I z := by
+  intro t ht
+  have hEq : z =ᶠ[𝓝 t] y := he.eventuallyEq_of_mem (hI.mem_nhds ht)
+  rw [he ht]
+  exact (hy t ht).congr_of_eventuallyEq hEq
+
+theorem equilibrium_solves {f : ℝ → E → E} {I : Set ℝ} {x : E}
+    (h : ∀ t ∈ I, f t x = 0) :
+    SolvesOn f I (fun _ => x) := by
+  intro t ht
+  rw [h t ht]
+  exact hasDerivAt_const t x
+
+end CurveInterface
+
+section DomainIntegral
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+
+-- In the earlier wrapper the field was continuous on I × univ.
+-- Only continuity on the actual graph's containing time/state domain is needed.
+theorem solution_eq_integral_on_domain {f : ℝ → E → E}
+    {I : Set ℝ} {U : Set E} {y : ℝ → E} {s t : ℝ}
+    (hy : SolvesOn f I y) (hI : uIcc s t ⊆ I)
+    (hf : ContinuousOn (Function.uncurry f) (I ×ˢ U))
+    (hm : MapsTo y I U) :
+    y t = y s + ∫ u in s..t, f u (y u) := by
+  exact (ODE.picard_eq_of_hasDerivAt
+    (hf.mono (Set.prod_mono hI (subset_refl U)))
+    (fun u hu => (hy u (hI hu)).hasDerivWithinAt)
+    (fun u hu => hm (hI hu))).symm
+
+theorem integral_solution_on_domain {f : ℝ → E → E}
+    {a b s : ℝ} {U : Set E} {x : E} {y : ℝ → E}
+    (hs : s ∈ Icc a b)
+    (hf : ContinuousOn (Function.uncurry f) (Icc a b ×ˢ U))
+    (hy : ContinuousOn y (Icc a b)) (hm : MapsTo y (Icc a b) U)
+    (he : ∀ t ∈ Icc a b, y t = x + ∫ u in s..t, f u (y u)) :
+    y s = x ∧ IsIntegralCurveOn y f (Icc a b) := by
+  refine ⟨by simpa using he s hs, fun t ht => ?_⟩
+  exact (ODE.hasDerivWithinAt_picard_Icc hs hf hy hm x ht).congr_of_mem
+    (fun u hu => he u hu) ht
+
+end DomainIntegral
+
 end Tokuron.ODE1
 
 #print axioms Tokuron.ODE1.SolvesOn
@@ -863,3 +930,10 @@ end Tokuron.ODE1
 #print axioms Tokuron.ODE1.rectangleData_of_continuousOn
 #print axioms Tokuron.ODE1.coincidence_global
 #print axioms Tokuron.ODE1.unique_on_domain
+
+#print axioms Tokuron.ODE1.solvesOn_iff_integralCurveOn
+#print axioms Tokuron.ODE1.solvesOn_mono
+#print axioms Tokuron.ODE1.solvesOn_congr
+#print axioms Tokuron.ODE1.equilibrium_solves
+#print axioms Tokuron.ODE1.solution_eq_integral_on_domain
+#print axioms Tokuron.ODE1.integral_solution_on_domain
