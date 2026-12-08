@@ -1,0 +1,60 @@
+\lecture{非負Lebesgue積分と単調収束}
+以下 $(X,\A,\mu)$ は測度空間とする．$\sigma$ 有限性は必要なときにのみ仮定する．積分の定義は可測関数に対して行う．
+\st{定義}{単関数の積分} 非負単関数 $s=\sum_{j=1}^m a_j\ind_{A_j}$（$A_j$ は互いに素）について
+\[
+ I(s)=\sum_{j=1}^m a_j\mu(A_j)
+\]
+と定める．係数0の項は測度が無限でも0とする．
+\st{命題}{単関数積分の性質} $I(s)$ は表示によらず，$I(s+t)=I(s)+I(t)$，$I(cs)=cI(s)$ ($c\ge0$)，$s\le t\Rightarrow I(s)\le I(t)$ を満たす．
+\proofhead 値集合の有限分割を共通細分する．具体的に $X=\bigsqcup A_i=\bigsqcup B_j$ とし，$s=a_i$ on $A_i$，$t=b_j$ on $B_j$ とする．$A_i\cap B_j$ 上の値はそれぞれ $a_i,b_j$ であり，有限加法性によって $I(s)=\sum_{i,j}a_i\mu(A_i\cap B_j)$．表示独立性，和，順序の各主張はこの式から従う．\proofend
+\st{定義}{非負積分} 非負可測関数 $f:X\to[0,\infty]$ に対し
+\[
+ \int_X f\dd\mu=\sup\{I(s):0\le s\le f,\ s\text{ は単関数}\}
+\]
+と定める．可測集合 $A$ 上の積分は $f\ind_A$ の積分とする（$A^c$ 上では0）．実直線上で $\int_a^b f\dd\lambda$ と書くときは $[a,b]$ 上の積分を指す（端点の測度は0）．
+\st{命題}{整合性・単調性} $f$ が非負単関数なら定義は $I(f)$ と一致する．$f\le g$ なら $\int f\dd\mu\le\int g\dd\mu$．$N$ が可測零集合なら $\int_N f\dd\mu=0$．したがって $f=g\ae$ なら両者の積分は等しい．
+\proofhead 最初の二つは上限の定義から従う．$f\ind_N$ 以下の単関数は正値集合が $N$ に含まれるため積分が0である．任意の単関数 $s\le f$ を $N^c$ に制限したものは $g$ 以下であり，その積分は $I(s)$ と等しい．対称的な評価をして等式を得る．\proofend
+\st{定理}{単調収束定理} $0\le f_n\uparrow f$ が各点で成立するならば
+\[
+ \int f\dd\mu=\lim_{n\to\infty}\int f_n\dd\mu.
+\]
+\proofhead 単調性により右辺は存在し左辺以下．逆に有限値非負単関数 $s\le f$ と $0<c<1$ を任意に取る．$E_n=\{f_n\ge cs\}$ は増大し，$s(x)=0$ の点も含めて全体を覆う．実際 $s(x)>0$ なら $f_n(x)\to f(x)\ge s(x)>cs(x)$ である．$s=\sum a_j\ind_{A_j}$ と書けば，第2回の下からの連続性により
+\[
+ \int f_n\dd\mu\ge cI(s\ind_{E_n})
+ =c\sum_j a_j\mu(A_j\cap E_n)\longrightarrow cI(s).
+\]
+$c\uparrow1$ として右辺の極限は $I(s)$ 以上である．$I(s)=\infty$ の場合も $cI(s)=\infty$ なので同じ結論．全ての $s$ に関して上限を取る．a.e. に単調収束する場合は共通の可測零集合上で全関数を0に変えればよい．\proofend
+\st{系}{単関数による計算} 第6回の二進近似 $s_n$ について $\int f\dd\mu=\lim I(s_n)$．したがって上限を直接求めず近似の極限で積分を計算できる．
+\st{定理}{非負積分の加法性} 非負可測 $f,g$ と $a,b\ge0$ に対し
+\[
+ \int(af+bg)\dd\mu=a\int f\dd\mu+b\int g\dd\mu.
+\]
+\proofhead $s_n\uparrow f$，$t_n\uparrow g$ を取ると $as_n+bt_n\uparrow af+bg$．単関数積分の線形性と単調収束を各辺に適用する．\proofend
+\st{系}{正項級数の積分} 非負可測関数列について $\int\sum_n f_n\dd\mu=\sum_n\int f_n\dd\mu$．特に $A\mapsto\int_A f\dd\mu$ は測度である．
+\proofhead 有限部分和の積分を加法性で分け，単調収束を用いる．互いに素な $A_n$ に対して $f\ind_{\cup A_n}=\sum_n f\ind_{A_n}$ なので後半が従う．\proofend
+\st{命題}{Markov型評価と零積分} $t>0$ に対して
+\[
+ t\mu(\{f\ge t\})\le\int f\dd\mu.
+\]
+特に $\int f\dd\mu=0\Leftrightarrow f=0\ae$．また $\int f\dd\mu<\infty$ なら $f<\infty\ae$．
+\proofhead $t\ind_{\{f\ge t\}}\le f$ を積分する．零積分なら $\{f>0\}=\bigcup_n\{f\ge1/n\}$ は零集合となる．逆向きは零集合上の積分である．$\{f=\infty\}$ の測度は任意の $n$ に対して $n^{-1}\int f\dd\mu$ 以下なので0．\proofend
+\st{定理}{Fatouの補題} 非負可測関数列 $f_n$ に対し
+\[
+ \int\liminf_n f_n\dd\mu\le\liminf_n\int f_n\dd\mu.
+\]
+\proofhead $g_n=\inf_{k\ge n}f_k$ とおくと $g_n\uparrow\liminf f_n$．$\int g_n\dd\mu\le\inf_{k\ge n}\int f_k\dd\mu$ である．単調収束を適用して $n\to\infty$ とする．\proofend
+\st{例題}{数え上げ測度} $\N$ 上の $c$ に対して $\int f\dd c=\sum_{n\ge1}f(n)$．有限部分和 $s_N=\sum_{n\le N}f(n)\ind_{\{n\}}$（有限値なら単関数）に単調収束を適用する．点の値が無限の場合は積分も無限となることが Markov 型評価から分かる．
+\st{例題}{Fatouの不等号} $[0,1]$ 上の $f_n=n\ind_{(0,1/n)}$ は各点で0へ収束するが $\int f_n\dd\lambda=1$．Fatouの不等号は真に狭くなる．同じ現象は質量が無限遠に逃げる $\ind_{[n,n+1]}$ にも起こる．
+\st{例題}{無限値を許す理由} $f(x)=1/x$ ($0<x\le1$) に対し $I_k=(2^{-k-1},2^{-k}]$ ($k\ge0$) では $f\ge2^k$．従って $\int f\dd\lambda\ge\sum_k2^k\lambda(I_k)=\sum_k1/2=\infty$．有限値関数であっても積分値は無限になり得る．
+\st{例題}{Dirac測度と重み付き和} $\mu=\sum_{j\ge1}a_j\delta_{x_j}$ ($a_j\ge0$) とする．各非負単関数 $s$ について $\int s\dd\mu=\sum_j a_js(x_j)$ は定義と非負級数の交換から従う．一般の非負可測 $f$ について $s_n\uparrow f$ を取ると，$\sum_j a_js_n(x_j)\uparrow\sum_j a_jf(x_j)$（有限部分和に対して極限を取り，上限を取る）．ゆえに
+\[
+ \int f\dd\mu=\sum_{j\ge1}a_jf(x_j).
+\]
+特に $\delta_x$ に関する積分は $f(x)$ に等しい．
+\st{命題}{減少収束} 非負可測関数 $f_n\downarrow f$ かつ $\int f_1\dd\mu<\infty$ なら $\int f_n\dd\mu\downarrow\int f\dd\mu$．
+\proofhead $f_1$ が有限でない零集合上は全て0に置き換える．すると $f_1-f_n\uparrow f_1-f$ なので単調収束を適用できる．非負積分の加法性により $\int(f_1-f_n)=\int f_1-\int f_n$．有限数 $\int f_1$ から引けば結論となる．$\int f_1=\infty$ の場合には数え上げ測度の $\ind_{\{n,n+1,\ldots\}}$ が反例である．\proofend
+\st{命題}{測度の和に関する積分} 測度列 $\mu_n$ に対して $\mu=\sum_n\mu_n$ とすると非負可測関数 $f$ は $\int f\dd\mu=\sum_n\int f\dd\mu_n$ を満たす．
+\proofhead 指示関数から非負単関数へは定義と有限和の交換により従う．単調近似 $s_k\uparrow f$ に対し $\sum_n\int s_k\dd\mu_n$ は増大する．任意の有限部分和を取って $k\to\infty$ とすると極限は $\sum_{n\le N}\int f\dd\mu_n$ 以上であり，$N$ を任意にできる．逆向きは各 $s_k\le f$ による．\proofend
+\st{問}{単調収束の逆} 非負関数列の積分が増大し極限関数の積分に一致していても関数列が単調とは限らない．具体例を与えよ．
+\st{問}{局所化} $A_n\uparrow X$ のとき $\int_{A_n}f\dd\mu\uparrow\int_X f\dd\mu$ を示せ．
+\st{問}{積分の比較} 非負可測関数 $f,g$ が $\int_A f\dd\mu\le\int_Ag\dd\mu$ を全ての可測集合 $A$ について満たし，$\int g\dd\mu<\infty$ とする．$f\le g\ae$ を示せ．

@@ -1,0 +1,52 @@
+\lecture{\texorpdfstring{$L^1$}{L1} 空間と積分の近似}
+\st{定義}{$L^1$ 空間} 可積分関数の集合を $\mathcal L^1(\mu)$ とする．$f\sim g\Leftrightarrow f=g\ae$ で同値類を作った線形空間を $L^1(\mu)$ と書く．$[f]$ に対して $\|[f]\|_1=\int|f|\dd\mu$ と定める．
+\st{命題}{ノルム} $\|\cdot\|_1$ は $L^1(\mu)$ 上のノルムである．
+\proofhead 積分は零集合上の修正で変わらず，和・スカラー倍も同値類の代表によらない．$\|f\|_1=0$ は第7回の零積分の判定によって $[f]=[0]$ と同値．斉次性と三角不等式は第7・8回の積分の性質から従う．\proofend
+\st{定理}{完備性} $L^1(\mu)$ は Banach 空間である．
+\proofhead 解析学 I の絶対収束による完備性判定を用いる．$\sum_n\|[u_n]\|_1<\infty$ とし，可積分な代表 $u_n$ を取る．非負関数 $g=\sum_n|u_n|$ は
+\[
+ \int g\dd\mu=\sum_n\|[u_n]\|_1<\infty
+\]
+なので a.e. 有限である．$N=\{g=\infty\}$ は可測零集合であり，$X\setminus N$ で $u=\sum_nu_n$，$N$ で $u=0$ とする．可測性は第6回の極限の命題，$|u|\le g\ae$ から可積分性が従う．さらに
+\[
+ \left\|[u]-\sum_{n=1}^N[u_n]\right\|_1
+ \le\int\sum_{n>N}|u_n|\dd\mu=\sum_{n>N}\|[u_n]\|_1\longrightarrow0.
+\]
+よって絶対収束級数はすべて収束する．\proofend
+\st{命題}{単関数の稠密性} 任意の $[f]\in L^1(\mu)$ に対し可積分単関数列 $s_n$ が $\|[s_n]-[f]\|_1\to0$ を満たす．
+\proofhead $f\ge0$ の場合は $0\le s_n\uparrow f$ を二進近似で取る．$\int(f-s_n)=\int f-\int s_n\to0$．実数値の場合は正負部分の近似の差，複素数値の場合は実虚部分の近似を組み合わせる．各 $s_n$ の非零値集合は可積分性により有限測度である．\proofend
+\st{命題}{積分の絶対連続性} $f\in\mathcal L^1(\mu)$ なら任意の $\eps>0$ に対し $\delta>0$ が存在して $\mu(A)<\delta\Rightarrow\int_A|f|\dd\mu<\eps$．
+\proofhead $M>0$ を $\int_{\{|f|>M\}}|f|<\eps/2$ となるように選ぶ（優収束）．$\int_A|f|\le M\mu(A)+\eps/2$ なので $\delta=\eps/(2M)$ と取る．有限測度空間であることは仮定していない．\proofend
+\st{命題}{$L^1$ 収束} $\|f_n-f\|_1\to0$ なら測度収束する．従って概収束する部分列を持つ．
+\proofhead 第7回の評価から $\eps\mu(\{|f_n-f|>\eps\})\le\|f_n-f\|_1$．第9回の部分列抽出を適用する．\proofend
+\st{定理}{Riemann積分との一致} 有限閉区間 $[a,b]$ 上の有界実数値関数 $f$ が Riemann 可積分なら $\lambda$ に関して可測・可積分であり，Lebesgue積分は Riemann積分に一致する．
+\proofhead 微分積分学 II の Darboux 判定により，上和と下和の差が $2^{-n}$ 未満となる分割を選ぶ．これらの分割から上下の階段関数 $l_n\le f\le u_n$ を作る（分割点では全体の下限・上限を用いればよい．点は零集合である）．$L_n=\max_{k\le n}l_k$，$U_n=\min_{k\le n}u_k$ とおけば $L_n\uparrow L$，$U_n\downarrow U$，$L\le f\le U$．$L,U$ は Borel可測で，
+\[
+ 0\le\int(U-L)\dd\lambda\le\int(u_n-l_n)\dd\lambda<2^{-n}.
+\]
+従って $U=L\ae$．完備性から $f$ は可測であり，有限区間で有界なので可積分．$\int l_n\le\int f\le\int u_n$ で両端は Riemann積分の下和・上和に等しい．極限から一致を得る．\proofend
+\st{系}{非負広義積分} $f:[a,\infty)\to[0,\infty)$ が各有界閉区間で Riemann可積分なら
+\[
+ \int_{[a,\infty)} f\dd\lambda=\lim_{b\to\infty}\int_a^b f(x)\,dx.
+\]
+\proofhead 有界区間上の一致と単調収束による．符号を変える関数については $|f|$ の広義積分が有限なら正負部分に適用できる．\proofend
+\st{例題}{条件収束と絶対可積分性} $[1,\infty)$ 上の $f(x)=(-1)^n/n$ ($n\le x<n+1$) を考える．広義 Riemann積分は交代級数として収束するが $\int|f|\dd\lambda=\sum_n1/n=\infty$．従って広義積分の収束は Lebesgue 可積分性を保証しない．
+\st{例題}{Riemann積分の極限} $\Q\cap[0,1]=\{q_n:n\in\N\}$ とし $f_n=\ind_{\{q_1,\dots,q_n\}}$．各 $f_n$ の Riemann積分は0であるが，極限 $\ind_{\Q\cap[0,1]}$ の上下 Darboux 和はそれぞれ1と0である．一方 Lebesgue積分は単調収束により0である．
+\st{定理}{連続関数による稠密性} $\R$ 上の Lebesgue 測度について，コンパクトな台を持つ連続関数全体は $L^1(\lambda)$ において稠密である．
+\proofhead 単関数の稠密性から有限測度可測集合 $A$ の指示関数を近似すれば十分である．正則性により $K\subset A$ コンパクト，$\lambda(A\setminus K)<\eps$ を選ぶ．$K$ を含む有界開集合 $U$ を $\lambda(U\setminus K)<\eps$ となるように取る．$K$ が空なら0で近似できる．そうでなければ
+\[
+ u(x)=\frac{d(x,U^c)}{d(x,K)+d(x,U^c)}
+\]
+とおく（距離は実直線の通常の距離）．分母は0にならず，距離関数は連続である（位相空間論）．$0\le u\le1$，$u=1$ on $K$，$u=0$ on $U^c$．従って台はコンパクトな $\overline U$ に含まれ，$\|u-\ind_A\|_1\le\lambda(A\setminus K)+\lambda(U\setminus K)<2\eps$．有限個の指示関数の線形結合に適用して結論を得る．\proofend
+\st{定理}{Riemann可積分性の判定} 有限閉区間 $I=[a,b]$ 上の有界実数値関数 $f$ は，不連続点全体が Lebesgue 零集合であるとき，かつそのときに限り Riemann 可積分である．
+\proofhead 各 $x\in I$ に対し局所振動
+\[
+ \omega_f(x)=\inf_{r>0}\left(\sup_{y\in I,\ |y-x|<r}f(y)-\inf_{y\in I,\ |y-x|<r}f(y)\right)
+\]
+を考える．$\omega_f(x)=0$ と連続性は同値．$D_t=\{x\in I:\omega_f(x)\ge t\}$ ($t>0$) は閉集合である．実際 $\omega_f(x)<t$ ならある近傍で振動が $t$ 未満であり，近くの点にも同じ評価が成立する．不連続点は $D=\bigcup_kD_{1/k}$ である．
+Riemann 可積分なら Darboux 上下和の差を任意に小さくできる．分割点を除いて $D_t$ に属する点は振動が $t$ 以上の小区間にしか属さないので，その測度は上下和の差を $t$ で割った値以下である．従って $\lambda(D_t)=0$，$\lambda(D)=0$．
+逆に $D$ が零集合とする．$|f|\le M$ とし，$t>0$ を固定する．$D_t$ を測度 $\eps$ 未満の開集合 $U$ で覆う．$I\setminus U$ の各点は振動 $t$ 未満の相対開近傍を持つ．これらと $U$ は $I$ を覆い，コンパクト性から有限部分被覆を取れる．さらに十分細かい等分割の各小区間はこの被覆のいずれかに含まれる．実際，もしどんな細分でも含まれない小区間があれば長さが0に近づくものから点列を選び，コンパクト性による収束部分列の極限を含む開近傍に結局区間全体が入るため矛盾する．$U$ に含まれる小区間の総長は $\lambda(U)<\eps$，他の小区間の振動は $t$ 未満である．よって上下和の差は $2M\eps+t(b-a)$ 以下である．$\eps,t$ を任意に小さくして Darboux 判定を適用する．\proofend
+\st{例題}{Riemann積分と零集合} 第5回の内部が空で正測度を持つコンパクト集合 $K\subset[0,1]$ の指示関数は Lebesgue 可積分であるが Riemann 可積分ではない．各 $x\in K$ は補集合の点で近似されるので不連続点集合はちょうど $K$ であり，前定理を適用できる．一方 Cantor集合の指示関数は不連続点集合が零なので Riemann 可積分である．
+\st{問}{可算稠密集合} 有理端点を持つ有界区間の指示関数の有理係数有限和が実数値 $L^1(\lambda)$ において稠密であることを示せ．
+\st{問}{完備化と $L^1$} 測度空間を完備化しても $L^1$ は自然な等長同型を除いて変わらないことを第6回の可測代表を用いて示せ．
+\st{問}{逆の不成立} 概収束と測度収束の両方が成立しても $L^1$ 収束しない例を挙げよ．

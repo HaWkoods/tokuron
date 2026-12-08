@@ -1,0 +1,51 @@
+% !TeX program = pLaTeX
+\documentclass[a4paper,11pt,nomag,dvipdfmx]{jsarticle}
+\input{../../tex/tokuron-preamble.tex}
+\usepackage{lmodern}
+\renewcommand{\lecture}[1]{\par\Needspace{8\baselineskip}\section{#1}}
+\raggedbottom
+\newcommand{\st}[2]{\statement{#1}{（#2）}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\ind}{\mathbf 1}
+\renewcommand{\ae}{\text{ a.e.}}
+\newcommand{\dd}{\,d}
+\newcommand{\eps}{\varepsilon}
+\tokuronheader{解析学 II}
+\title{解析学 II\\\large 学部2年次後期・全15回（初稿確認版・執筆中）}
+\author{特論}
+\date{2026年12月9日}
+\begin{document}
+\maketitle
+\noindent\textbf{前提科目}\quad 集合と論理，微分積分学 I・II，位相空間論，解析学 I．
+
+\noindent\textbf{到達目標}\quad 集合の大きさを測る操作を公理化し，関数の積分を構成する．積分と極限の交換，積測度の構成を経て，測度そのものを別の測度に関する密度として表示する．本稿はMathlib固定版と参考文献に基づく初稿である．全項目の形式検証との照合・独立数学査読は未完了であり，正式完成版ではない．
+\begingroup\small\tableofcontents\endgroup
+\input{01.tex}
+\input{02.tex}
+\input{03.tex}
+\input{04.tex}
+\input{05.tex}
+\input{06.tex}
+\input{07.tex}
+\input{08.tex}
+\input{09.tex}
+\input{10.tex}
+\input{11.tex}
+\input{12.tex}
+\input{13.tex}
+\input{14.tex}
+\input{15.tex}
+\begin{thebibliography}{9}
+\bibitem{bog} V. I. Bogachev, \textit{Measure Theory}, Vol. I, Springer, 2007, Chs. 1--3.
+\bibitem{bs} V. I. Bogachev and O. G. Smolyanov, \textit{Real and Functional Analysis}, Springer, 2020, Chs. 2--3.
+\bibitem{dur} R. Durrett, \textit{Probability: Theory and Examples}, Version 5, 2019, Ch. 1, Appendix A.
+\bibitem{mathlib} The mathlib Community, \textit{Mathlib4}, \href{https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib}{固定版 v4.36.0}．
+\end{thebibliography}
+\end{document}

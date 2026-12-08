@@ -1,0 +1,58 @@
+\lecture{Lebesgue分解とRadon--Nikodymの定理}
+測度 $\nu$ が $\mu$ と比較できる場合，$\nu$ を密度付き測度として表示できるか．第11回では密度から測度を構成した．ここでは逆問題を解決する．
+\st{補題}{最大密度の存在} $\mu,\nu$ が有限正測度のとき
+\[
+ \mathcal F=\{f:X\to[0,\infty]\text{ 可測}: f\mu\le\nu\}
+\]
+に属する関数の積分の上限 $M=\sup_{f\in\mathcal F}\int f\dd\mu$ を実現する $f\in\mathcal F$ が存在する．
+\proofhead $0\in\mathcal F$，$M\le\nu(X)<\infty$．$f,g\in\mathcal F$ なら $h=\max(f,g)\in\mathcal F$ である．実際，$B=\{f\ge g\}$ とおけば任意の可測 $A$ に対して
+\[
+ \int_Ah\dd\mu=\int_{A\cap B}f\dd\mu+\int_{A\setminus B}g\dd\mu
+ \le\nu(A\cap B)+\nu(A\setminus B)=\nu(A).
+\]
+$\int f_n>M-1/n$ となる $f_n\in\mathcal F$ を選び，$g_n=\max(f_1,\ldots,f_n)$ とおく．$g_n\uparrow f$ であり単調収束により $\int_A f=\lim_n\int_A g_n\le\nu(A)$．従って $f\in\mathcal F$ かつ $\int f=M$．$f$ は a.e. 有限であり，必要なら無限値を取る零集合上で0に置き換える．\proofend
+\st{定理}{有限測度のLebesgue分解} 有限正測度 $\mu,\nu$ に対し有限正測度 $\rho$ と非負可積分関数 $f$ が存在して
+\[
+ \nu=f\mu+\rho,\qquad \rho\perp\mu
+\]
+となる．
+\proofhead 前補題で最大密度 $f$ を取り $\rho=\nu-f\mu$ とおく．差を取る両測度は有限で $f\mu\le\nu$ なので $\rho$ は有限正測度である．各 $n\in\N$ について符号付き測度 $\eta_n=\rho-n^{-1}\mu$ の Hahn分解 $X=P_n\sqcup N_n$ を取る．任意の可測 $A$ に対して
+\[
+ \rho(A\cap P_n)\ge n^{-1}\mu(A\cap P_n).
+\]
+従って $h_n=f+n^{-1}\ind_{P_n}$ は $\mathcal F$ に属する．もし $\mu(P_n)>0$ なら $\int h_n=M+n^{-1}\mu(P_n)>M$ で最大性に反する．ゆえに $\mu(P_n)=0$．$P=\bigcup_nP_n$ とおくと $\mu(P)=0$ であり，$X\setminus P\subset N_n$ だから
+\[
+ 0\le\rho(X\setminus P)\le n^{-1}\mu(X\setminus P)\le n^{-1}\mu(X).
+\]
+$n\to\infty$ とすれば $\rho(X\setminus P)=0$．すなわち $\rho\perp\mu$．\proofend
+\st{定理}{Lebesgue分解定理} $\mu,\nu$ が $\sigma$ 有限正測度なら $\nu=f\mu+\rho$，$\rho\perp\mu$ となる非負可測 $f$ と $\sigma$ 有限正測度 $\rho$ が存在する．$f$ は $\mu$-a.e. 有限であり，$\rho$ は一意，$f$ は a.e. の同値を除いて一意である．
+\proofhead 両測度が有限となる可測集合 $E_k$ に $X$ を互いに素に分割し（第2回），各制限に有限測度の定理を適用する．$E_k$ 上の密度 $f_k$ を貼り合わせ $f$ とし，各特異部分 $\rho_k$ を $X$ に0で延長して $\rho=\sum_k\rho_k$ とおく．任意の可測 $A$ に対し
+\[
+ \nu(A)=\sum_k\nu(A\cap E_k)=\sum_k\int_{A\cap E_k} f_k\dd\mu+\rho(A)
+ =\int_A f\dd\mu+\rho(A).
+\]
+各 $\rho_k$ は $E_k$ 内の $\mu$ 零集合 $P_k$ に集中するので $P=\bigcup_kP_k$ も零集合で $\rho(X\setminus P)=0$．$\rho\le\nu$ なので $\sigma$ 有限であり，$f_k$ が各部分で a.e. 有限なので $f$ も同様．
+一意性を示すため $\nu=f\mu+\rho=g\mu+\tau$ とし，両特異測度が集中する零集合の和を $P$ とおく．任意の $A$ で $\nu(A\cap P)=\rho(A\cap P)=\tau(A\cap P)$ だから $\rho=\tau$．$P^c$ では $f\mu=g\mu$ となり $P$ は零集合なので全体でも等しい．共通有限分割 $E_k$ 上で両密度の積分は有限である．無限値を取る零集合上で0に修正して有限値の代表を選べる．$B=E_k\cap\{f>g\}$ なら $\int_B f=\int_Bg<\infty$ から $\int_B(f-g)=0$．零積分の判定により $\mu(B)=0$．逆の不等号も同様に排除し，可算和を取る．\proofend
+\st{定理}{Radon--Nikodym} $\mu,\nu$ は $\sigma$ 有限正測度とする．$\nu\ll\mu$ であることと，非負可測関数 $f$ が存在して
+\[
+ \nu(A)=\int_A f\dd\mu\quad(A\in\A)
+\]
+となることは同値である．$f$ は $\mu$-a.e. の同値を除いて一意であり，$d\nu/d\mu$ と書く．
+\proofhead Lebesgue分解の $\rho$ は $\rho\le\nu$ だから $\nu\ll\mu$ なら $\rho\ll\mu$．同時に特異なので $\rho=0$．逆は密度付き測度の絶対連続性による．一意性は分解定理から従う．\proofend
+\st{系}{有限符号付き測度の場合} $\mu$ が $\sigma$ 有限，$\eta$ が有限符号付き測度で $|\eta|\ll\mu$ なら $\eta(A)=\int_A h\dd\mu$ となる実数値 $h\in L^1(\mu)$ が存在し a.e. 一意である．
+\proofhead Jordan分解の各部分は $|\eta|$ 以下なので RN定理を適用し，密度 $f^+,f^-$ の差を取る．両者の積分は有限であり $h$ は可積分．二つの表示の差を比較集合に制限すれば一意性を得る．\proofend
+\st{例題}{混合測度} $\mu=\lambda_B$，$\nu=\frac12\delta_0+\frac12 e^{-x}\ind_{(0,\infty)}\lambda_B$ とする．$\nu$ の絶対連続部分の密度は $\frac12e^{-x}\ind_{(0,\infty)}$，特異部分は $\frac12\delta_0$ である．分解の一意性により，これ以外の分解はない．
+\st{系}{連鎖律} $\rho\ll\nu\ll\mu$ が $\sigma$ 有限正測度なら
+\[
+ \frac{d\rho}{d\mu}=\frac{d\rho}{d\nu}\frac{d\nu}{d\mu}\quad\mu\text{-a.e.}
+\]
+\proofhead 第11回の密度合成公式から積は $\rho$ の $\mu$ に関する密度である．$d\rho/d\nu$ の代表を $\nu$ 零集合上で変更しても積は $\mu$-a.e. 変わらない．実際その零集合上で $d\nu/d\mu=0$ が $\mu$-a.e. 成立する．\proofend
+\st{例題}{$\sigma$ 有限性を欠くRN} $[0,1]$ の Borel 集合上の数え上げ測度 $c$ を考える．$c$ の零集合は空集合のみなので $\lambda_B\ll c$．もし $\lambda_B=f c$ なら一点集合の値から全ての $x$ で $f(x)=0$ となり，$\lambda_B([0,1])=1$ に反する．
+\st{命題}{有限測度に対する一様な絶対連続性} $\mu,\nu$ が有限正測度のとき，$\nu\ll\mu$ と次の条件は同値である：任意の $\eps>0$ に対して $\delta>0$ が存在し，$\mu(A)<\delta$ なら $\nu(A)<\eps$．
+\proofhead $\nu\ll\mu$ なら RN定理により $\nu=f\mu$，$\int f=\nu(X)<\infty$．第10回の積分の絶対連続性を適用する．逆に $\mu(A)=0$ なら任意の $\eps>0$ について $\nu(A)<\eps$ となる．従って $\nu(A)=0$．\proofend
+\st{例題}{密度を介した測度の比較} $\mu=\lambda_B$，$\nu=e^{-x}\ind_{(0,\infty)}\mu$，$\rho=e^{-2x}\ind_{(0,\infty)}\mu$ とする．$\rho\ll\nu$ であり $d\rho/d\nu=e^{-x}$ ($x>0$) と取れる．$x\le0$ における値は $\nu$ に関して零集合上の変更なので一意に定まらない．$d\nu/d\mu$ はその部分で0であり，連鎖律により $d\rho/d\mu=e^{-2x}\ind_{(0,\infty)}$ となる．$\nu$ と $\mu$ は相互絶対連続ではないが，$\rho$ と $\nu$ は相互絶対連続である．
+\st{系}{有限正測度の共通支配測度} 有限正測度 $\mu,\nu$ に対し $\xi=\mu+\nu$ とおくと $\mu,\nu\ll\xi$．$p=d\mu/d\xi$，$q=d\nu/d\xi$ とすれば $p+q=1\ae$（$\xi$ に関して），$0\le p,q\le1\ae$．
+\proofhead $\xi(A)=0$ なら両測度とも0．RN定理と密度の加法性から $(p+q)\xi=\mu+\nu=1\xi$，一意性によって等式が従う．非負性から範囲の評価を得る．この操作は別々の測度を単一の測度に対する関数として比較する方法を与える．\proofend
+\st{問}{相互絶対連続} $\nu\ll\mu$ の下で $\mu\ll\nu$ が成立することと $d\nu/d\mu>0\ae$ が同値であることを示せ．
+\st{問}{密度の大小と測度の大小} $\mu,\nu,\rho$ が $\sigma$ 有限，$\nu,\rho\ll\mu$ とする．$\nu\le\rho$ と $d\nu/d\mu\le d\rho/d\mu$ が $\mu$-a.e. 成立することの同値性を示せ．
+\st{問}{確率測度への接続} 有限測度 $\mu$ と非負可積分関数 $f$ ($\int f>0$) に対して $\nu(A)=\int_A f/\int f$ は確率測度である．$\nu$ に関する積分を $\mu$ に関する積分へ変換せよ．
