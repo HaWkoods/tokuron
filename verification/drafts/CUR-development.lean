@@ -8150,6 +8150,246 @@ theorem t12_12_graph_stationary_iff_mean_zero (h : V2 → ℝ) (a b : V2)
   · intro H q hq
     rw [H q hq,mul_zero]
 
+
+-- Link the explicit graph formula to an actual chart and its upward
+-- normal, rather than treating the mean curvature as the divergence.
+def graphEmbedding (h : V2 → ℝ) (q : V2) : V3 := ![q 0,q 1,h q]
+
+def graphUpwardNormal (h : V2 → ℝ) (q : V2) : V3 :=
+  (graphAreaDensity h q)⁻¹ • ![-gradientComponents h q 0,-gradientComponents h q 1,1]
+
+theorem graphEmbedding_smooth (h : V2 → ℝ) (hh : ContDiff ℝ ∞ h) :
+    ContDiff ℝ ∞ (graphEmbedding h) := by
+  apply contDiff_pi.mpr
+  intro i
+  fin_cases i <;> simp [graphEmbedding]
+  · fun_prop
+  · fun_prop
+  · exact hh
+
+theorem graphEmbedding_coordinateDerivative (h : V2 → ℝ) (hh : ContDiff ℝ ∞ h)
+    (q : V2) (i : Fin 2) :
+    coordinateDerivative (graphEmbedding h) i q =
+      ![coordinateBasis i 0,coordinateBasis i 1,gradientComponents h q i] := by
+  have hd := hasDerivAt_direction (graphEmbedding h) i q
+    ((graphEmbedding_smooth h hh).differentiable (by simp) q)
+  have hx := hasDerivAt_pi.mp (hasDerivAt_affine_line q (coordinateBasis i))
+  have h3 := hasDerivAt_direction h i q (hh.differentiable (by simp) q)
+  have hd' : HasDerivAt (fun t : ℝ => graphEmbedding h (q+t • coordinateBasis i))
+      ![coordinateBasis i 0,coordinateBasis i 1,gradientComponents h q i] 0 := by
+    apply hasDerivAt_pi.mpr
+    intro j
+    fin_cases j
+    · simpa [graphEmbedding] using hx 0
+    · simpa [graphEmbedding] using hx 1
+    · exact h3
+  exact hd.unique hd'
+
+theorem graphEmbedding_hessian (h : V2 → ℝ) (hh : ContDiff ℝ ∞ h)
+    (q : V2) (i j : Fin 2) :
+    chartHessian (graphEmbedding h) q i j = ![0,0,graphHessian h q i j] := by
+  have hX := graphEmbedding_smooth h hh
+  have hD := (hX.contDiffAt (x:=q)).fderiv_right (m:=1) (by simp)
+  have hd : HasDerivAt (fun t : ℝ =>
+      coordinateDerivative (graphEmbedding h) j (q+t • coordinateBasis i))
+      (chartHessian (graphEmbedding h) q i j) 0 := by
+    simpa [coordinateDerivative,chartHessian] using
+      (hasDerivAt_direction (fderiv ℝ (graphEmbedding h)) i q
+        (hD.differentiableAt (by norm_num))).clm_apply
+        (hasDerivAt_const (0:ℝ) (coordinateBasis j))
+  simp_rw [graphEmbedding_coordinateDerivative h hh] at hd
+  have hg := hasDerivAt_direction (fun x => gradientComponents h x j) i q
+    ((contDiff_pi.mp (gradientComponents_smooth h hh) j).differentiable (by simp) q)
+  have hd' : HasDerivAt (fun t : ℝ => ![coordinateBasis j 0,coordinateBasis j 1,
+      gradientComponents h (q+t • coordinateBasis i) j])
+      ![0,0,graphHessian h q i j] 0 := by
+    apply hasDerivAt_pi.mpr
+    intro k
+    fin_cases k
+    · exact hasDerivAt_const _ _
+    · exact hasDerivAt_const _ _
+    · exact hg
+  exact hd.unique hd'
+
+theorem graphEmbedding_metric (h : V2 → ℝ) (hh : ContDiff ℝ ∞ h) (q : V2) :
+    chartMetric (graphEmbedding h) q =
+      !![1+(gradientComponents h q 0)^2,gradientComponents h q 0*gradientComponents h q 1;
+        gradientComponents h q 0*gradientComponents h q 1,1+(gradientComponents h q 1)^2] := by
+  ext i j
+  rw [chartMetric_entry,graphEmbedding_coordinateDerivative h hh,
+    graphEmbedding_coordinateDerivative h hh]
+  fin_cases i <;> fin_cases j <;>
+    simp [dot3,coordinateBasis] <;> ring
+
+theorem graphEmbedding_density (h : V2 → ℝ) (hh : ContDiff ℝ ∞ h) (q : V2) :
+    chartDensity (graphEmbedding h) q = graphAreaDensity h q := by
+  unfold chartDensity graphAreaDensity
+  rw [graphEmbedding_metric h hh,Matrix.det_fin_two]
+  congr 1
+  simp [sqnorm,dot,Fin.sum_univ_succ]
+  <;> ring
+
+theorem graphUpwardNormal_smooth (h : V2 → ℝ) (hh : ContDiff ℝ ∞ h) :
+    ContDiff ℝ ∞ (graphUpwardNormal h) := by
+  have hg := gradientComponents_smooth h hh
+  have hw := (graphAreaDensity_smooth h hh).inv (fun q => (graphAreaDensity_pos h q).ne')
+  unfold graphUpwardNormal
+  apply hw.smul
+  apply contDiff_pi.mpr
+  intro i
+  fin_cases i
+  · exact (contDiff_pi.mp hg 0).neg
+  · exact (contDiff_pi.mp hg 1).neg
+  · exact contDiff_const
+
+theorem graphUpwardNormal_unit (h : V2 → ℝ) (q : V2) :
+    sqnorm (graphUpwardNormal h q) = 1 := by
+  let w := graphAreaDensity h q
+  have hw : 0 < w := graphAreaDensity_pos h q
+  have hsq : w^2 = 1+(gradientComponents h q 0)^2+(gradientComponents h q 1)^2 := by
+    unfold w graphAreaDensity
+    rw [Real.sq_sqrt (by linarith [sqnorm_nonneg (gradientComponents h q)])]
+    simp [sqnorm,dot,Fin.sum_univ_succ]
+    <;> ring
+  unfold graphUpwardNormal sqnorm
+  rw [dot_smul_left,dot_smul_right,dot3]
+  simp only [Matrix.cons_val_zero,Matrix.cons_val_one,Matrix.head_cons,Matrix.empty_val',Matrix.cons_val_two]
+  change w⁻¹ * (w⁻¹ * ((-gradientComponents h q 0)*(-gradientComponents h q 0)+
+    (-gradientComponents h q 1)*(-gradientComponents h q 1)+1*1)) = 1
+  field_simp [hw.ne'] <;> nlinarith [hsq]
+
+theorem graphUpwardNormal_orthogonal (h : V2 → ℝ) (hh : ContDiff ℝ ∞ h)
+    (q a : V2) : dot (fderiv ℝ (graphEmbedding h) q a) (graphUpwardNormal h q) = 0 := by
+  rw [linearMap2_columns,dot_add_left,dot_smul_left,dot_smul_left]
+  change a 0 * dot (coordinateDerivative (graphEmbedding h) 0 q) (graphUpwardNormal h q) +
+    a 1 * dot (coordinateDerivative (graphEmbedding h) 1 q) (graphUpwardNormal h q) = 0
+  rw [graphEmbedding_coordinateDerivative h hh,graphEmbedding_coordinateDerivative h hh]
+  unfold graphUpwardNormal
+  rw [dot_smul_right,dot_smul_right,dot3,dot3]
+  simp [coordinateBasis]
+  <;> ring
+
+theorem graphEmbedding_projection (h : V2 → ℝ) (q : V2) :
+    rowProjection 0 1 (graphEmbedding h q) = q := by
+  funext i
+  fin_cases i <;> rfl
+
+theorem graphEmbedding_rank (h : V2 → ℝ) (hh : ContDiff ℝ ∞ h) (q : V2) :
+    Function.Injective (fderiv ℝ (graphEmbedding h) q) := by
+  let P := rowProjection 0 1
+  have he : (fun x => P (graphEmbedding h x)) = id :=
+    funext (graphEmbedding_projection h)
+  have hd := (P.hasFDerivAt.comp q ((graphEmbedding_smooth h hh).differentiable
+    (by simp) q).hasFDerivAt).unique
+    (he.symm ▸ hasFDerivAt_id q)
+  intro a b hab
+  have ha := congrArg (fun L : V2 →L[ℝ] V2 => L a) hd
+  have hb := congrArg (fun L : V2 →L[ℝ] V2 => L b) hd
+  change P (fderiv ℝ (graphEmbedding h) q a) = a at ha
+  change P (fderiv ℝ (graphEmbedding h) q b) = b at hb
+  exact ha.symm.trans ((congrArg P hab).trans hb)
+
+def graphSurfaceChart (h : V2 → ℝ) (hh : ContDiff ℝ ∞ h) :
+    SurfaceChart (range (graphEmbedding h)) where
+  U := univ
+  W := range (graphEmbedding h)
+  openU := isOpen_univ
+  W_subset := Subset.rfl
+  relativelyOpen := ⟨univ,isOpen_univ,by simp⟩
+  X := graphEmbedding h
+  mapsTo := fun q _ => ⟨q,rfl⟩
+  bijective := by
+    refine ⟨fun q _ => ⟨q,rfl⟩,?_,?_⟩
+    · intro a _ b _ hab
+      have he := congrArg (rowProjection 0 1) hab
+      simpa only [graphEmbedding_projection] using he
+    · rintro p ⟨q,rfl⟩
+      exact ⟨q,mem_univ _,rfl⟩
+  continuous := (graphEmbedding_smooth h hh).continuous.continuousOn
+  inverse := rowProjection 0 1
+  inverseMapsTo := fun _ _ => mem_univ _
+  leftInv := fun q _ => graphEmbedding_projection h q
+  rightInv := by rintro p ⟨q,rfl⟩; rw [graphEmbedding_projection]
+  inverseContinuous := (rowProjection 0 1).continuous.continuousOn
+  smooth := (graphEmbedding_smooth h hh).contDiffOn
+  rankTwo := fun q _ => graphEmbedding_rank h hh q
+
+def graphSurfaceNormal (h : V2 → ℝ) (hh : ContDiff ℝ ∞ h) :
+    ChartUnitNormal (graphSurfaceChart h hh) where
+  field := graphUpwardNormal h
+  smooth := (graphUpwardNormal_smooth h hh).contDiffOn
+  unit := fun q _ => graphUpwardNormal_unit h q
+  orthogonal := fun q _ a => graphUpwardNormal_orthogonal h hh q a
+
+theorem graphSurface_secondCoefficient (h : V2 → ℝ) (hh : ContDiff ℝ ∞ h)
+    (q : V2) (i j : Fin 2) :
+    chartSecondCoefficient (graphSurfaceNormal h hh) q i j =
+      graphHessian h q i j / graphAreaDensity h q := by
+  change dot (chartHessian (graphEmbedding h) q i j) (graphUpwardNormal h q) = _
+  rw [graphEmbedding_hessian h hh]
+  unfold graphUpwardNormal
+  rw [dot_smul_right,dot3]
+  simp
+  ring
+
+theorem graphSurface_meanCurvature (h : V2 → ℝ) (hh : ContDiff ℝ ∞ h) (q : V2) :
+    meanCurvature (chartShapeMatrix (graphSurfaceNormal h hh) q) = graphMeanCurvature h q := by
+  have hq : q ∈ (graphSurfaceChart h hh).U := mem_univ _
+  rw [chartShapeMatrix_eq_inv_metric_mul_second _ q hq]
+  change meanCurvature ((chartMetric (graphEmbedding h) q)⁻¹ *
+    chartSecondMatrix (graphSurfaceNormal h hh) q) = _
+  rw [graphEmbedding_metric h hh]
+  have hB : chartSecondMatrix (graphSurfaceNormal h hh) q =
+      !![graphHessian h q 0 0 / graphAreaDensity h q,graphHessian h q 0 1 / graphAreaDensity h q;
+         graphHessian h q 0 1 / graphAreaDensity h q,graphHessian h q 1 1 / graphAreaDensity h q] := by
+    ext i j
+    change chartSecondCoefficient (graphSurfaceNormal h hh) q i j = _
+    rw [graphSurface_secondCoefficient]
+    fin_cases i <;> fin_cases j <;> simp [graphHessian_symm h hh q 1 0]
+  rw [hB]
+  unfold graphMeanCurvature
+  congr 1
+  ext i j
+  simp only [Matrix.inv_def,Ring.inverse_eq_inv',Matrix.adjugate_fin_two,Matrix.smul_apply,
+    smul_eq_mul,Matrix.mul_apply,Fin.sum_univ_succ,Matrix.det_fin_two,shapeEntries]
+  fin_cases i <;> fin_cases j <;> simp <;> ring
+
+theorem graphAreaVariation_eq_chartArea (h φ : V2 → ℝ) (hh : ContDiff ℝ ∞ h)
+    (hφ : ContDiff ℝ ∞ φ) (D : Set V2) (e : ℝ) :
+    graphAreaVariation h φ D = chartArea (graphEmbedding (fun x => h x+e*φ x)) D := by
+  have hs : ContDiff ℝ ∞ (fun x => h x+e*φ x) := hh.add (contDiff_const.mul hφ)
+  unfold graphAreaVariation chartArea chartIntegral
+  simp_rw [one_mul,graphEmbedding_density _ hs]
+
+-- CUR-T-12.12 in terms of the actual graph shape matrix.
+theorem t12_12_actual_graph_firstVariation (h φ : V2 → ℝ) (a b : V2)
+    (hab : a ≤ b) (hh : ContDiff ℝ ∞ h) (hφ : ContDiff ℝ ∞ φ)
+    (hs : tsupport φ ⊆ interior (Icc a b)) :
+    HasDerivAt (fun e => chartArea (graphEmbedding (fun x => h x+e*φ x)) (Icc a b))
+      (-2 * ∫ q in Icc a b, meanCurvature (chartShapeMatrix (graphSurfaceNormal h hh) q) * φ q) 0 := by
+  have H := t12_12_graph_firstVariation h φ a b hab hh hφ hs
+  have he : graphAreaVariation h φ (Icc a b) = fun e =>
+      chartArea (graphEmbedding (fun x => h x+e*φ x)) (Icc a b) :=
+    funext (graphAreaVariation_eq_chartArea h φ hh hφ (Icc a b))
+  rw [he] at H
+  simpa only [graphSurface_meanCurvature] using H
+
+theorem t12_12_actual_graph_stationary (h : V2 → ℝ) (a b : V2)
+    (hab : a ≤ b) (hh : ContDiff ℝ ∞ h) :
+    (∀ φ : V2 → ℝ, ContDiff ℝ ∞ φ → tsupport φ ⊆ interior (Icc a b) →
+      HasDerivAt (fun e => chartArea (graphEmbedding (fun x => h x+e*φ x)) (Icc a b)) 0 0) ↔
+      ∀ q ∈ interior (Icc a b), meanCurvature (chartShapeMatrix (graphSurfaceNormal h hh) q) = 0 := by
+  rw [show (∀ φ : V2 → ℝ, ContDiff ℝ ∞ φ → tsupport φ ⊆ interior (Icc a b) →
+      HasDerivAt (fun e => chartArea (graphEmbedding (fun x => h x+e*φ x)) (Icc a b)) 0 0) ↔
+      (∀ φ : V2 → ℝ, ContDiff ℝ ∞ φ → tsupport φ ⊆ interior (Icc a b) →
+        HasDerivAt (graphAreaVariation h φ (Icc a b)) 0 0) from by
+      constructor <;> intro H φ hφ hs
+      · have he := funext (graphAreaVariation_eq_chartArea h φ hh hφ (Icc a b))
+        rw [he]; exact H φ hφ hs
+      · have he := funext (graphAreaVariation_eq_chartArea h φ hh hφ (Icc a b))
+        rw [← he]; exact H φ hφ hs]
+  simpa only [graphSurface_meanCurvature] using t12_12_graph_stationary_iff_mean_zero h a b hab hh
+
 end GraphVariation
 
 end
@@ -8698,4 +8938,23 @@ namespace Tokuron.CUR
 #print axioms graphFluxDivergence_eq_twice_mean
 #print axioms t12_12_graph_firstVariation
 #print axioms t12_12_graph_stationary_iff_mean_zero
+#print axioms graphEmbedding
+#print axioms graphUpwardNormal
+#print axioms graphEmbedding_smooth
+#print axioms graphEmbedding_coordinateDerivative
+#print axioms graphEmbedding_hessian
+#print axioms graphEmbedding_metric
+#print axioms graphEmbedding_density
+#print axioms graphUpwardNormal_smooth
+#print axioms graphUpwardNormal_unit
+#print axioms graphUpwardNormal_orthogonal
+#print axioms graphEmbedding_projection
+#print axioms graphEmbedding_rank
+#print axioms graphSurfaceChart
+#print axioms graphSurfaceNormal
+#print axioms graphSurface_secondCoefficient
+#print axioms graphSurface_meanCurvature
+#print axioms graphAreaVariation_eq_chartArea
+#print axioms t12_12_actual_graph_firstVariation
+#print axioms t12_12_actual_graph_stationary
 end Tokuron.CUR
