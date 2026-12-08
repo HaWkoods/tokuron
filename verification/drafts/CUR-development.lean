@@ -6417,11 +6417,14 @@ theorem reversePartition_involutive (P : Partition 0 1) :
     reversePartition (reversePartition P) = P := by
   cases P with
   | mk m t mono first last =>
-    congr 1
-    funext i
-    change 1 - (1 - t i.rev.rev) = t i
-    rw [Fin.rev_rev]
-    ring
+    have ht : (fun i : Fin (m+1) => 1-(1-t i.rev.rev)) = t := by
+      funext i
+      rw [Fin.rev_rev]
+      ring
+    unfold reversePartition
+    simp only
+    cases ht
+    rfl
 
 theorem curveLength_reverse {n : ℕ} (γ : ℝ → V n) :
     curveLength (fun t => γ (1-t)) 0 1 = curveLength γ 0 1 := by
@@ -6433,6 +6436,8 @@ theorem curveLength_reverse {n : ℕ} (γ : ℝ → V n) :
     exact ⟨reversePartition P,congrArg ENNReal.ofReal (polygonLength_reverse γ P).symm⟩
   · rintro ⟨P,rfl⟩
     refine ⟨reversePartition P,?_⟩
+    change ENNReal.ofReal (polygonLength (fun t => γ (1-t)) (reversePartition P)) =
+      ENNReal.ofReal (polygonLength γ P)
     rw [polygonLength_reverse,reversePartition_involutive]
 
 def reverseSurfacePath {S : Set V3} {p q : V3}
@@ -6454,6 +6459,7 @@ def reverseSurfacePath {S : Set V3} {p q : V3}
     intro t ht
     change t ∈ Icc (1 - c.parts.t i.castSucc.rev) (1 - c.parts.t i.succ.rev) at ht
     rw [reversePartition_castSucc,reversePartition_succ] at ht
+    change c.parts.t i.rev.castSucc ≤ 1-t ∧ 1-t ≤ c.parts.t i.rev.succ
     exact ⟨by linarith [ht.2],by linarith [ht.1]⟩
 
 theorem intrinsicDistance_comm (S : Set V3) (p q : V3) :
