@@ -78,7 +78,7 @@ theorem separation_identity {y G F g f : ℝ → ℝ} {t : ℝ}
   have hv : (1 / g (y t)) * (f t * g (y t)) - f t = 0 := by
     field_simp
     <;> ring
-  simpa only [Function.comp_def, Pi.sub_apply, hv] using h
+  convert h using 1 <;> first | rfl | exact hv.symm | exact hv | (funext u; rfl) | simp only [Function.comp_def, Pi.sub_apply, hv]
 
 theorem separation_converse {y G F g f : ℝ → ℝ} {t v : ℝ}
     (hy : HasDerivAt y v t) (hg : g (y t) ≠ 0)
