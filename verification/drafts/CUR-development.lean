@@ -7520,7 +7520,9 @@ theorem variationVelocity_time_derivative (F : ℝ × ℝ → V3)
     (hasDerivAt_const t ((1,0):ℝ×ℝ))
   have hh' : HasDerivAt (variationVelocity F e)
       (fderiv ℝ (fderiv ℝ F) (e,t) (0,1) (1,0)) t := by
-    simpa only [variationVelocity,Function.comp_apply,map_zero,add_zero] using hh
+    change HasDerivAt (fun y : ℝ => fderiv ℝ F (e,y) (1,0))
+      (fderiv ℝ (fderiv ℝ F) (e,t) (0,1) (1,0)) t
+    simpa only [Function.comp_apply,map_zero,add_zero] using hh
   rw [he] at hh'
   exact hh'
 
@@ -7543,7 +7545,7 @@ theorem realCurveLength_eq_speedIntegral {n : ℕ} (γ : ℝ → V n)
 -- Analytic first variation for a globally smooth family of curves.
 -- The family need not be globally surface-valued; only its compact
 -- parameter rectangle is relevant.
-set_option maxHeartbeats 12000000 in
+set_option maxHeartbeats 24000000 in
 theorem smoothFamily_firstVariation (F : ℝ × ℝ → V3)
     (a b : ℝ) (hab : a < b) (hF : ContDiff ℝ ∞ F)
     (hunit : ∀ t ∈ Icc a b, sqnorm (deriv (fun s => F (0,s)) t) = 1)
@@ -7558,17 +7560,21 @@ theorem smoothFamily_firstVariation (F : ℝ × ℝ → V3)
   let V := variationVelocity F 0
   have hv := timeVelocity_smooth F hF
   have hw := mixedVelocity_smooth F hF
-  have hVs : ContDiff ℝ ∞ V := by
-    have hp : ContDiff ℝ ∞ (fun t : ℝ => ((0:ℝ),t)) := by fun_prop
-    exact (variationVelocity_smooth F hF).comp hp
   have hp : ContDiff ℝ ∞ (fun t : ℝ => ((0:ℝ),t)) := by fun_prop
-  have hT0 : ContDiff ℝ ∞ (fun s => F (0,s)) := hF.comp hp
-  have hTs : ContDiff ℝ 1 T := by
-    apply contDiff_iff_contDiffAt.mpr
-    intro t
-    exact (hT0.contDiffAt.derivWithin (m:=1) (by simp))
+  have hVs : ContDiff ℝ ∞ V := by
+    change ContDiff ℝ ∞ (Function.uncurry (variationVelocity F) ∘
+      (fun t : ℝ => ((0:ℝ),t)))
+    exact (variationVelocity_smooth F hF).comp hp
   have hzero (t : ℝ) : v 0 t = T t :=
     (timeVelocity_eq_deriv F 0 t (hF.differentiable (by simp) _)).symm
+  have hTs∞ : ContDiff ℝ ∞ (v 0) := by
+    change ContDiff ℝ ∞ (Function.uncurry (timeVelocity F) ∘
+      (fun t : ℝ => ((0:ℝ),t)))
+    exact (timeVelocity_smooth F hF).comp hp
+  have hTeq : v 0 = T := funext hzero
+  have hTs : ContDiff ℝ 1 T := by
+    rw [← hTeq]
+    exact hTs∞.of_le (by simp)
   have hvar (t : ℝ) : w 0 t = deriv V t :=
     (variationVelocity_time_derivative F hF 0 t).deriv.symm
   have hend (t : ℝ) (h : ∀ᶠ e : ℝ in 𝓝 0, F (e,t) = F (0,t)) : V t = 0 := by
@@ -7642,12 +7648,12 @@ theorem smoothFamily_firstVariation_local (F : ℝ × ℝ → V3)
     rw [hh.fderiv_eq]
   have ha' : ∀ᶠ e : ℝ in 𝓝 0, G (e,a) = G (0,a) := by
     filter_upwards [ha,hU.mem_nhds h0U] with e hae heU
-    rw [hslice e heU (left_mem_Icc.mpr hab.le),hslice 0 h0U (left_mem_Icc.mpr hab.le)]
-    exact hae
+    exact (hslice e heU (left_mem_Icc.mpr hab.le)).trans
+      (hae.trans (hslice 0 h0U (left_mem_Icc.mpr hab.le)).symm)
   have hb' : ∀ᶠ e : ℝ in 𝓝 0, G (e,b) = G (0,b) := by
     filter_upwards [hb,hU.mem_nhds h0U] with e hbe heU
-    rw [hslice e heU (right_mem_Icc.mpr hab.le),hslice 0 h0U (right_mem_Icc.mpr hab.le)]
-    exact hbe
+    exact (hslice e heU (right_mem_Icc.mpr hab.le)).trans
+      (hbe.trans (hslice 0 h0U (right_mem_Icc.mpr hab.le)).symm)
   have hu : ∀ t ∈ Icc a b, sqnorm (deriv (fun s => G (0,s)) t) = 1 := by
     intro t ht
     rw [hvel t (hD ht)]
@@ -7692,7 +7698,9 @@ theorem surfaceVariation_tangent {S : Set V3} {γ : ℝ → V3} {a b : ℝ}
   let l : ℝ → ℝ×ℝ := fun e => (e,t)
   have hl : ContDiff ℝ ∞ l := by dsimp [l]; fun_prop
   have hO : IsOpen (l ⁻¹' V.O) := V.openO.preimage hl.continuous
-  have h0 : (0:ℝ) ∈ l ⁻¹' V.O := V.central ⟨by simp,ht⟩
+  have h0 : (0:ℝ) ∈ l ⁻¹' V.O := by
+    change ((0:ℝ),t) ∈ V.O
+    exact V.central ⟨by simp,ht⟩
   have h0r : (0:ℝ) ∈ Ioo (-V.radius) V.radius := ⟨by linarith [V.radius_pos],V.radius_pos⟩
   obtain ⟨δ,hδ,hball⟩ := Metric.mem_nhds_iff.mp
     ((hO.inter isOpen_Ioo).mem_nhds (show (0:ℝ) ∈ (l ⁻¹' V.O) ∩ Ioo (-V.radius) V.radius from ⟨h0,h0r⟩))
