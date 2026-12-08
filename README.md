@@ -55,6 +55,8 @@
 
 ## 公開レジュメ
 
+- [解析学Ⅱ（初稿確認版・A4・30頁・全15回）](docs/pdf-revised/ANA2.pdf) — [原稿](lectures/ANA2/main.tex) — [制作・公開記録](verification/drafts/ANA2-pdf-draft-review.md)。先行開発Lean27宣言の実行・公理監査は成功。全225知識項目の意味照合・全対象形式検証・先行参照照合・独立数学査読は未完了。正式完成版ではない。
+
 - [環論（初稿確認版・A4・30頁・全15回）](docs/pdf-revised/RING.pdf) — [原稿](lectures/RING/main.tex) — [制作・公開記録](verification/drafts/RING-pdf-draft-review.md)。先行開発Lean16宣言の実行・公理監査は成功。全230知識項目の意味照合・全対象形式検証・先行参照照合・独立数学査読は未完了。正式完成版ではない。
 
 - [確率論Ⅰ（第2稿・改訂確認版・A4・30頁・全15回）](docs/pdf-revised/PRO1.pdf) — [原稿](lectures/PRO1/main.tex) — [改訂・公開記録](verification/drafts/PRO1-pdf-revision-002.md)。先行開発Lean17宣言の実行・公理監査は成功。第2稿全217知識項目の意味照合・全対象形式検証・先行参照照合・独立数学査読は未完了。正式完成版ではない。

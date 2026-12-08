@@ -39,3 +39,6 @@ ANA2-development.lean は既存宣言の適用を中心とする先行開発版�
 - Integral/DominatedConvergence.lean 8be5fa8d3c369f2a5f6898b3290a54081a02ffc1 L57–65: Bochner優収束を実数値に特化。本文は可積分性の証明を含める。
 - Measure/Map.lean d670299cef5f4ed6beb3851276cfda8e75bb0ff1 L168–170; Integral/Lebesgue/Map.lean cf7a8da34ea7319dcdbd32ff843190410909a766 L30–36: 像測度と非負積分変換公式。
 第2案はLebesgue分解の残余の特異性を先に示しRNを帰結とする（Mathlibの Lebesgue.lean と整合）。独立査読・全項目対応は未完了。追加12宣言は既存定理の特殊化・接続であり、全講義の完全形式化ではない。
+
+## 初稿化・対応記録（2026-12-09）
+第2案のMathlib固定版・Google Drive実本文に基づき人間向け証明を執筆。今回、Bogachev Measure Theory I §2.2 pp.110–113 のEgorov・例外集合、§3.2 pp.177–179 の最大密度と残余、Bogachev–Smolyanov Real and Functional Analysis §3.9 pp.110–112 のRNおよび§3.11 pp.116–117 の切断・積分の記述を再確認した。有限測度の上限法をLebesgue分解の存在へ拡張し、Hahn分解は有限符号付き測度の値の有界性と上限を使って証明した。診断002はexit 0、27宣言全て標準公理のみ。21項目について関連Lean宣言と部分対応の範囲を台帳に記録。全件形式化・意味照合・出典個別照合・独立査読は未完了。非負積分の∞の規約、実・複素積分の可積分性、Borel/完備測度の区別、積測度およびRNのσ有限性を本文に明記。
