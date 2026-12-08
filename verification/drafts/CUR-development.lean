@@ -4142,11 +4142,11 @@ estimate is stated separately from the chart Hessian identification. -/
 
 open Asymptotics in
 theorem positive_quadratic_remainder_sign {E : Type*} [NormedAddCommGroup E]
-    (h Q : E → ℝ) (m : ℝ) (hm : 0<m)
+    (h Q : E → ℝ) (m : ℝ) (hm : 0 < m)
     (hQ : ∀ x, m * ‖x‖^2 ≤ Q x)
     (hTaylor : (fun x => h x-Q x/2) =o[𝓝 (0:E)] (fun x => ‖x‖^2)) :
     ∀ᶠ x in 𝓝 (0:E), x ≠ 0 → 0 < h x := by
-  filter_upwards [hTaylor.bound (show 0<m/4 by linarith)] with x hx
+  filter_upwards [hTaylor.bound (show 0 < m/4 from by linarith)] with x hx
   intro hne
   have hn : 0<‖x‖ := norm_pos_iff.mpr hne
   change ‖h x-Q x/2‖ ≤ m/4 * ‖‖x‖^2‖ at hx
@@ -4157,11 +4157,11 @@ theorem positive_quadratic_remainder_sign {E : Type*} [NormedAddCommGroup E]
 
 open Asymptotics in
 theorem negative_quadratic_remainder_sign {E : Type*} [NormedAddCommGroup E]
-    (h Q : E → ℝ) (m : ℝ) (hm : 0<m)
+    (h Q : E → ℝ) (m : ℝ) (hm : 0 < m)
     (hQ : ∀ x, Q x ≤ -m * ‖x‖^2)
     (hTaylor : (fun x => h x-Q x/2) =o[𝓝 (0:E)] (fun x => ‖x‖^2)) :
     ∀ᶠ x in 𝓝 (0:E), x ≠ 0 → h x < 0 := by
-  filter_upwards [hTaylor.bound (show 0<m/4 by linarith)] with x hx
+  filter_upwards [hTaylor.bound (show 0 < m/4 from by linarith)] with x hx
   intro hne
   have hn : 0<‖x‖ := norm_pos_iff.mpr hne
   change ‖h x-Q x/2‖ ≤ m/4 * ‖‖x‖^2‖ at hx
@@ -4200,8 +4200,7 @@ open MeasureTheory
 -- derivatives. The bound follows from compactness, not an assumed
 -- interchange of derivative and integral.
 theorem compact_setIntegral_hasDerivAt {E : Type*} [TopologicalSpace E]
-    [T2Space E] [MeasurableSpace E] [BorelSpace E]
-    [MeasureSpace E] [IsLocallyFiniteMeasure (volume : Measure E)]
+    [T2Space E] [MeasureSpace E] [BorelSpace E] [IsLocallyFiniteMeasure (volume : Measure E)]
     (D : Set E) (hD : IsCompact D) (r : ℝ) (hr : 0<r)
     (F G : ℝ → E → ℝ)
     (hF : ContinuousOn (Function.uncurry F) (Icc (-r) r ×ˢ D))
@@ -4243,7 +4242,7 @@ theorem compact_setIntegral_hasDerivAt {E : Type*} [TopologicalSpace E]
 -- continuous function at an interior point.
 theorem fundamental_variation_lemma {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    [MeasurableSpace E] [BorelSpace E] [MeasureSpace E]
+    [MeasureSpace E] [BorelSpace E]
     [IsLocallyFiniteMeasure (volume : Measure E)]
     [Measure.IsOpenPosMeasure (volume : Measure E)] [HasContDiffBump E]
     (D : Set E) (hD : IsCompact D) (f : E → ℝ) (hf : ContinuousOn f D)
@@ -4341,6 +4340,7 @@ theorem gradientComponents_variation (h φ : V2 → ℝ) (ε : ℝ)
   funext i
   have hd := ((hh q).hasFDerivAt.add ((hφ q).hasFDerivAt.const_mul ε)).fderiv
   unfold gradientComponents coordinateDerivative
+  change (fderiv ℝ (h + fun y => ε * φ y) q) (coordinateBasis i) = _
   rw [hd]
   rfl
 
@@ -4376,8 +4376,7 @@ theorem graphArea_firstVariation_gradient (h φ : V2 → ℝ) (D : Set V2)
   have hGc : Continuous (Function.uncurry G) := by
     unfold Function.uncurry G
     apply Continuous.div
-    · unfold dot
-      fun_prop
+    · exact dot_continuous.comp (show Continuous (fun a : ℝ × V2 => (u a.2+a.1 • v a.2,v a.2)) by fun_prop)
     · exact hFc
     · intro q
       change Real.sqrt (1+sqnorm (u q.2+q.1 • v q.2))≠0
@@ -4416,7 +4415,7 @@ theorem interval_dot_integrationByParts {n : ℕ} (T V : ℝ → V n) (a b : ℝ
       ((hV.differentiable (by norm_num) t).hasDerivAt))
     ((h₁.add h₂).intervalIntegrable a b)
   rw [intervalIntegral.integral_add (h₁.intervalIntegrable a b) (h₂.intervalIntegrable a b),ha,hb] at h
-  have hz (v : V n) : dot v (0:V n)=0 := by simp [dot]
+  have hz (v : Tokuron.CUR.V n) : dot v (0:Tokuron.CUR.V n)=0 := by simp [dot]
   rw [hz,hz,sub_self] at h
   linarith
 
@@ -4461,7 +4460,7 @@ theorem length_firstVariation_velocity (v w : ℝ → ℝ → V3)
       apply abs_lt.mpr
       dsimp [δ] at he
       exact ⟨by linarith [he.1],by linarith [he.2]⟩))
-    exact hUW ⟨heU,hD ht⟩
+    exact hUW (show (e,t) ∈ U ×ˢ W from ⟨heU,hD ht⟩)
   let F := fun e t => enorm (v e t)
   let G := fun e t => dot (w e t) (v e t)/F e t
   have hFc : Continuous (Function.uncurry F) := enorm_continuous.comp hv
@@ -4516,7 +4515,7 @@ theorem chartTangent_eq_normalKernel {S : Set V3} (C : SurfaceChart S)
     change dot (x • n) n = x
     rw [dot_smul_left,show dot n n = 1 from hn,mul_one]
   have hr := (normalFunctional n).finrank_range_add_finrank_ker
-  rw [LinearMap.range_eq_top.mpr hsurj,Submodule.finrank_top] at hr
+  rw [LinearMap.range_eq_top.mpr hsurj,finrank_top] at hr
   have h3 : Module.finrank ℝ V3 = 3 := by simp [V3,V,Module.finrank_pi]
   have h1 : Module.finrank ℝ ℝ = 1 := by simp
   rw [h3,h1] at hr
@@ -4540,7 +4539,7 @@ theorem chartNormalDerivative_orthogonal {S : Set V3} {C : SurfaceChart S}
   have hc : HasDerivAt c a 0 := hasDerivAt_affine_line q a
   have hc0 : c 0 = q := by simp [c]
   have hn : HasDerivAt (N.field ∘ c) (fderiv ℝ N.field q a) 0 :=
-    hnd.hasFDerivAt.comp_hasDerivAt_of_eq 0 hc hc0
+    hnd.hasFDerivAt.comp_hasDerivAt_of_eq 0 hc hc0.symm
   have hmem : ∀ᶠ t in 𝓝 (0:ℝ), c t ∈ C.U :=
     hc.continuousAt (C.openU.mem_nhds (hc0.symm ▸ hq))
   have hu : (fun t => sqnorm ((N.field ∘ c) t)) =ᶠ[𝓝 (0:ℝ)] fun _ => (1:ℝ) := by
@@ -4595,10 +4594,10 @@ theorem chartNormalDerivative_symmetric {S : Set V3} {C : SurfaceChart S}
     have hc : HasDerivAt c u 0 := hasDerivAt_affine_line q u
     have hc0 : c 0 = q := by simp [c]
     have hN : HasDerivAt (N.field ∘ c) (fderiv ℝ N.field q u) 0 :=
-      hn.hasFDerivAt.comp_hasDerivAt_of_eq 0 hc hc0
+      hn.hasFDerivAt.comp_hasDerivAt_of_eq 0 hc hc0.symm
     have hD : HasDerivAt (fun t => fderiv ℝ C.X (c t) v)
         (fderiv ℝ (fderiv ℝ C.X) q u v) 0 := by
-      exact (hDX.hasFDerivAt.comp_hasDerivAt_of_eq 0 hc hc0).clm_apply
+      simpa using (hDX.hasFDerivAt.comp_hasDerivAt_of_eq 0 hc hc0.symm).clm_apply
         (hasDerivAt_const (0:ℝ) v)
     have hmem : ∀ᶠ t in 𝓝 (0:ℝ), c t ∈ C.U :=
       hc.continuousAt (C.openU.mem_nhds (hc0.symm ▸ hq))
@@ -4624,8 +4623,10 @@ theorem t10_4_chartShape_selfAdjoint {S : Set V3} {C : SurfaceChart S}
   rw [chartShapeOperator_apply,chartShapeOperator_apply]
   change dot (-fderiv ℝ N.field q a) (fderiv ℝ C.X q b) =
     dot (fderiv ℝ C.X q a) (-fderiv ℝ N.field q b)
-  rw [← neg_one_smul ℝ,← neg_one_smul ℝ,dot_smul_left,dot_smul_right,
-    dot_comm (fderiv ℝ C.X q a) (fderiv ℝ N.field q b),
+  simp only [show -fderiv ℝ N.field q a = (-1:ℝ) • fderiv ℝ N.field q a by simp,
+    show -fderiv ℝ N.field q b = (-1:ℝ) • fderiv ℝ N.field q b by simp,
+    dot_smul_left,dot_smul_right]
+  rw [dot_comm (fderiv ℝ C.X q a) (fderiv ℝ N.field q b),
     chartNormalDerivative_symmetric N q hq a b]
 
 def chartSecondForm {S : Set V3} {C : SurfaceChart S} (N : ChartUnitNormal C)
@@ -4649,7 +4650,9 @@ theorem t3_3_curve_unique_global (k : ℝ → ℝ) (α β T U : ℝ → V2) (s�
   have he := t3_3_tangent_unique k T U s₀ hT hU ht
   have hz : ∀ s, HasDerivAt (fun t => α t-β t) 0 s := by
     intro s
-    simpa [he] using (hα s).sub (hβ s)
+    have h := (hα s).sub (hβ s)
+    rw [he,sub_self] at h
+    convert h using 1
   funext s
   have h := is_const_of_deriv_eq_zero
     (fun t => (hz t).differentiableAt) (fun t => (hz t).deriv) s s₀
@@ -4760,7 +4763,7 @@ theorem chartTangent_eq_levelKernel {S : Set V3} (C : SurfaceChart S)
     refine ⟨(x / D v) • v,?_⟩
     rw [map_smul,smul_eq_mul,div_mul_cancel₀ _ hv]
   have hr := D.finrank_range_add_finrank_ker
-  rw [LinearMap.range_eq_top.mpr hsurj,Submodule.finrank_top] at hr
+  rw [LinearMap.range_eq_top.mpr hsurj,finrank_top] at hr
   have h3 : Module.finrank ℝ V3 = 3 := by simp [V3,V,Module.finrank_pi]
   have h1 : Module.finrank ℝ ℝ = 1 := by simp
   rw [h3,h1] at hr
@@ -4820,12 +4823,14 @@ theorem t11_3_chart_normal_acceleration {S : Set V3} {C : SurfaceChart S}
     (C.smooth.contDiffAt (C.openU.mem_nhds ht)).of_le (by simp)
   have hγ := hX.comp t hc
   have hT : HasDerivAt (deriv (C.X ∘ c)) (deriv (deriv (C.X ∘ c)) t) t :=
-    (hγ.deriv_right (m:=1) (by norm_num)).differentiableAt (by norm_num) |>.hasDerivAt
+    (hγ.derivWithin (m:=1) (by norm_num)).differentiableAt (by norm_num) |>.hasDerivAt
   have hn := chartShapeOperator_along_curve N c t hcd ht
   have hmem : ∀ᶠ s in 𝓝 t, c s ∈ C.U :=
     hcd.continuousAt (C.openU.mem_nhds ht)
   have hdiff : ∀ᶠ s in 𝓝 t, DifferentiableAt ℝ c s :=
-    (hc.of_le (show (1:ℕ∞ω) ≤ 2 by norm_num)).eventually_differentiableAt_one
+    by
+      filter_upwards [(hc.of_le (show (1:ℕ∞ω) ≤ 2 by norm_num)).eventually (by norm_num)] with s hs
+      exact hs.differentiableAt (by norm_num)
   have ho : (fun s => dot (deriv (C.X ∘ c) s) ((N.field ∘ c) s)) =ᶠ[𝓝 t]
       fun _ => (0:ℝ) := by
     filter_upwards [hmem,hdiff] with s hs hds
