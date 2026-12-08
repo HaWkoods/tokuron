@@ -7446,6 +7446,148 @@ theorem t2_2_actual_length {n : ℕ} (γ : ℝ → V n)
   exact t2_2_local_smooth_length γ a b hab O hO
     ((h.1.ordConnected.out ha hb).trans hsub) hγ
 
+
+section SmoothFamilyLength
+open MeasureTheory
+
+def timeVelocity (F : ℝ × ℝ → V3) (e t : ℝ) : V3 :=
+  fderiv ℝ F (e,t) (0,1)
+
+def variationVelocity (F : ℝ × ℝ → V3) (e t : ℝ) : V3 :=
+  fderiv ℝ F (e,t) (1,0)
+
+def mixedVelocity (F : ℝ × ℝ → V3) (e t : ℝ) : V3 :=
+  fderiv ℝ (fderiv ℝ F) (e,t) (1,0) (0,1)
+
+theorem timeVelocity_eq_deriv (F : ℝ × ℝ → V3) (e t : ℝ)
+    (hF : DifferentiableAt ℝ F (e,t)) :
+    deriv (fun s => F (e,s)) t = timeVelocity F e t := by
+  have h : HasDerivAt (fun s : ℝ => (e,s)) (0,1) t :=
+    (hasDerivAt_const t e).prodMk (hasDerivAt_id t)
+  exact (hF.hasFDerivAt.comp_hasDerivAt t h).deriv
+
+theorem variationVelocity_eq_deriv (F : ℝ × ℝ → V3) (e t : ℝ)
+    (hF : DifferentiableAt ℝ F (e,t)) :
+    deriv (fun s => F (s,t)) e = variationVelocity F e t := by
+  have h : HasDerivAt (fun s : ℝ => (s,t)) (1,0) e :=
+    (hasDerivAt_id e).prodMk (hasDerivAt_const e t)
+  exact (hF.hasFDerivAt.comp_hasDerivAt e h).deriv
+
+theorem timeVelocity_smooth (F : ℝ × ℝ → V3) (hF : ContDiff ℝ ∞ F) :
+    ContDiff ℝ ∞ (Function.uncurry (timeVelocity F)) := by
+  apply contDiff_iff_contDiffAt.mpr
+  intro p
+  exact ((hF.contDiffAt.fderiv_right (m:=∞) (by simp)).clm_apply contDiffAt_const)
+
+theorem variationVelocity_smooth (F : ℝ × ℝ → V3) (hF : ContDiff ℝ ∞ F) :
+    ContDiff ℝ ∞ (Function.uncurry (variationVelocity F)) := by
+  apply contDiff_iff_contDiffAt.mpr
+  intro p
+  exact ((hF.contDiffAt.fderiv_right (m:=∞) (by simp)).clm_apply contDiffAt_const)
+
+theorem mixedVelocity_smooth (F : ℝ × ℝ → V3) (hF : ContDiff ℝ ∞ F) :
+    ContDiff ℝ ∞ (Function.uncurry (mixedVelocity F)) := by
+  apply contDiff_iff_contDiffAt.mpr
+  intro p
+  have h := hF.contDiffAt (x:=p)
+  exact (((h.fderiv_right (m:=∞) (by simp)).fderiv_right (m:=∞)
+    (by simp)).clm_apply contDiffAt_const).clm_apply contDiffAt_const
+
+theorem timeVelocity_parameter_derivative (F : ℝ × ℝ → V3)
+    (hF : ContDiff ℝ ∞ F) (e t : ℝ) :
+    HasDerivAt (fun s => timeVelocity F s t) (mixedVelocity F e t) e := by
+  have h : HasDerivAt (fun s : ℝ => (s,t)) (1,0) e :=
+    (hasDerivAt_id e).prodMk (hasDerivAt_const e t)
+  have hD : DifferentiableAt ℝ (fderiv ℝ F) (e,t) :=
+    (hF.contDiffAt.fderiv_right (m:=1) (by simp)).differentiableAt (by simp)
+  exact (hD.hasFDerivAt.comp_hasDerivAt e h).clm_apply
+    (hasDerivAt_const e ((0,1):ℝ×ℝ))
+
+theorem variationVelocity_time_derivative (F : ℝ × ℝ → V3)
+    (hF : ContDiff ℝ ∞ F) (e t : ℝ) :
+    HasDerivAt (variationVelocity F e) (mixedVelocity F e t) t := by
+  have h : HasDerivAt (fun s : ℝ => (e,s)) (0,1) t :=
+    (hasDerivAt_const t e).prodMk (hasDerivAt_id t)
+  have hD : DifferentiableAt ℝ (fderiv ℝ F) (e,t) :=
+    (hF.contDiffAt.fderiv_right (m:=1) (by simp)).differentiableAt (by simp)
+  have hs : ContDiffAt ℝ 2 F (e,t) := hF.contDiffAt.of_le (by simp)
+  have he : fderiv ℝ (fderiv ℝ F) (e,t) (0,1) (1,0) =
+      fderiv ℝ (fderiv ℝ F) (e,t) (1,0) (0,1) :=
+    (hs.isSymmSndFDerivAt (by
+      rw [minSmoothness,if_pos (show IsRCLikeNormedField ℝ from inferInstance)])).eq _ _
+  have hh := (hD.hasFDerivAt.comp_hasDerivAt t h).clm_apply
+    (hasDerivAt_const t ((1,0):ℝ×ℝ))
+  have hh' : HasDerivAt (variationVelocity F e)
+      (fderiv ℝ (fderiv ℝ F) (e,t) (0,1) (1,0)) t := by
+    simpa only [zero_add,map_zero] using hh
+  rw [he] at hh'
+  exact hh'
+
+def realCurveLength {n : ℕ} (γ : ℝ → V n) (a b : ℝ) : ℝ :=
+  (curveLength γ a b).toReal
+
+theorem realCurveLength_eq_speedIntegral {n : ℕ} (γ : ℝ → V n)
+    (a b : ℝ) (hab : a < b) (hγ : ContDiff ℝ ∞ γ) :
+    realCurveLength γ a b = speedIntegral γ a b := by
+  unfold realCurveLength
+  rw [t2_2_global_C1_length γ a b hab (hγ.differentiable (by simp))
+    ((hγ.of_le (show (1:ℕ∞ω) ≤ ∞ by simp)).continuous_deriv_one)]
+  have hn : 0 ≤ speedIntegral γ a b := by
+    unfold speedIntegral
+    apply intervalIntegral.integral_nonneg hab.le
+    intro t ht
+    exact Real.sqrt_nonneg _
+  exact ENNReal.toReal_ofReal hn
+
+-- Analytic first variation for a globally smooth family of curves.
+-- The family need not be globally surface-valued; only its compact
+-- parameter rectangle is relevant.
+set_option maxHeartbeats 12000000 in
+theorem smoothFamily_firstVariation (F : ℝ × ℝ → V3)
+    (a b : ℝ) (hab : a < b) (hF : ContDiff ℝ ∞ F)
+    (hunit : ∀ t ∈ Icc a b, sqnorm (deriv (fun s => F (0,s)) t) = 1)
+    (ha : ∀ᶠ e : ℝ in 𝓝 0, F (e,a) = F (0,a))
+    (hb : ∀ᶠ e : ℝ in 𝓝 0, F (e,b) = F (0,b)) :
+    HasDerivAt (fun e => realCurveLength (fun t => F (e,t)) a b)
+      (-∫ t in a..b, dot (deriv (deriv (fun s => F (0,s))) t)
+        (variationVelocity F 0 t)) 0 := by
+  let v := timeVelocity F
+  let w := mixedVelocity F
+  let T := deriv (fun s => F (0,s))
+  let V := variationVelocity F 0
+  have hv := timeVelocity_smooth F hF
+  have hw := mixedVelocity_smooth F hF
+  have hVs : ContDiff ℝ ∞ V := by
+    exact (variationVelocity_smooth F hF).comp (by fun_prop)
+  have hT0 : ContDiff ℝ ∞ (fun s => F (0,s)) := hF.comp (by fun_prop)
+  have hTs : ContDiff ℝ 1 T := by
+    apply contDiff_iff_contDiffAt.mpr
+    intro t
+    exact (hT0.contDiffAt.derivWithin (m:=1) (by simp))
+  have hzero (t : ℝ) : v 0 t = T t :=
+    (timeVelocity_eq_deriv F 0 t (hF.differentiable (by simp) _)).symm
+  have hvar (t : ℝ) : w 0 t = deriv V t :=
+    (variationVelocity_time_derivative F hF 0 t).deriv.symm
+  have hend (t : ℝ) (h : ∀ᶠ e : ℝ in 𝓝 0, F (e,t) = F (0,t)) : V t = 0 := by
+    rw [← variationVelocity_eq_deriv F 0 t (hF.differentiable (by simp) _)]
+    exact h.deriv_eq.trans (deriv_const _ _)
+  have h := length_firstVariation_velocity v w T V a b hab.le hv.continuous hw.continuous
+    (timeVelocity_parameter_derivative F hF) hTs (hVs.of_le (by simp))
+    (fun t _ => hzero t) (fun t _ => hvar t) hunit (hend a ha) (hend b hb)
+  have heq : velocityLengthVariation v a b =
+      (fun e => realCurveLength (fun t => F (e,t)) a b) := by
+    funext e
+    have hs : ContDiff ℝ ∞ (fun t => F (e,t)) := hF.comp (by fun_prop)
+    rw [realCurveLength_eq_speedIntegral _ a b hab hs]
+    unfold velocityLengthVariation speedIntegral
+    apply intervalIntegral.integral_congr
+    intro t ht
+    rw [timeVelocity_eq_deriv F e t (hF.differentiable (by simp) _)]
+  rw [heq] at h
+  exact h
+
+end SmoothFamilyLength
+
 end
 end Tokuron.CUR
 
@@ -7949,4 +8091,17 @@ namespace Tokuron.CUR
 #print axioms t2_2_local_smooth_length
 #print axioms smoothCurve_open_neighborhood
 #print axioms t2_2_actual_length
+#print axioms timeVelocity
+#print axioms variationVelocity
+#print axioms mixedVelocity
+#print axioms timeVelocity_eq_deriv
+#print axioms variationVelocity_eq_deriv
+#print axioms timeVelocity_smooth
+#print axioms variationVelocity_smooth
+#print axioms mixedVelocity_smooth
+#print axioms timeVelocity_parameter_derivative
+#print axioms variationVelocity_time_derivative
+#print axioms realCurveLength
+#print axioms realCurveLength_eq_speedIntegral
+#print axioms smoothFamily_firstVariation
 end Tokuron.CUR
