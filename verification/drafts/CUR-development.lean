@@ -6037,6 +6037,130 @@ theorem p13_9_actual_parallel_preserves_inner {S : Set V3} (C : SurfaceChart S)
     (fun u hu => (hzero u hu).differentiableAt.differentiableWithinAt)
     (fun u hu => (hzero u hu).deriv) hs ht
 
+
+/-! Local geodesics: solve the actual autonomous system on the tangent
+coordinate variables, then establish regularity and the geometric
+equation. The system is smooth because the metric is nondegenerate. -/
+def chartGeodesicSystem (X : V2 → V3) (y : V2 × V2) : V2 × V2 :=
+  (y.2, parallelMatrixOperator (parallelMatrix X y.1 y.2) y.2)
+
+theorem chartGeodesicSystem_smoothAt {S : Set V3} (C : SurfaceChart S)
+    (y : V2 × V2) (hy : y.1 ∈ C.U) :
+    ContDiffAt ℝ ∞ (chartGeodesicSystem C.X) y := by
+  unfold chartGeodesicSystem
+  apply ContDiffAt.prod
+  · fun_prop
+  · apply contDiffAt_pi.mpr
+    intro l
+    have hg (i k : Fin 2) : ContDiffAt ℝ ∞
+        (fun z : V2 × V2 => chartChristoffel C.X z.1 l i k) y :=
+      (chartChristoffel_smoothAt C y.1 hy l i k).comp y contDiffAt_fst
+    change ContDiffAt ℝ ∞
+      (fun z : V2 × V2 => ∑ k : Fin 2,
+        -(∑ i : Fin 2, chartChristoffel C.X z.1 l i k * z.2 i) * z.2 k) y
+    simp only [Fin.sum_univ_two]
+    fun_prop
+
+theorem chartGeodesicSystem_smoothOn {S : Set V3} (C : SurfaceChart S) :
+    ContDiffOn ℝ ∞ (chartGeodesicSystem C.X)
+      (Prod.fst ⁻¹' C.U : Set (V2 × V2)) := by
+  intro y hy
+  exact (chartGeodesicSystem_smoothAt C y hy).contDiffWithinAt
+
+theorem chartGeodesicSolution_smooth {S : Set V3} (C : SurfaceChart S)
+    (y : ℝ → V2 × V2) (I : Set ℝ) (hI : IsOpen I)
+    (hmap : ∀ t ∈ I, (y t).1 ∈ C.U)
+    (hy : ∀ t ∈ I, HasDerivAt y (chartGeodesicSystem C.X (y t)) t) :
+    ContDiffOn ℝ ∞ y I := by
+  apply contDiffOn_infty.mpr
+  intro n
+  induction n with
+  | zero =>
+    exact contDiffOn_zero.mpr (fun t ht => (hy t ht).continuousAt.continuousWithinAt)
+  | succ n ih =>
+    have hd : DifferentiableOn ℝ y I :=
+      fun t ht => (hy t ht).differentiableAt.differentiableWithinAt
+    have hp : ContDiffOn ℝ n (chartGeodesicSystem C.X ∘ y) I :=
+      ((chartGeodesicSystem_smoothOn C).of_le
+        (show (n:ℕ∞ω) ≤ (∞:ℕ∞ω) by simp)).comp ih hmap
+    rw [Nat.cast_succ]
+    apply (contDiffOn_succ_iff_deriv_of_isOpen hI).mpr
+    exact ⟨hd,by simp,hp.congr (fun t ht => (hy t ht).deriv)⟩
+
+theorem p15_3_actual_geodesic_local_exists {S : Set V3} (C : SurfaceChart S)
+    (q a : V2) (hq : q ∈ C.U) (ha : a ≠ 0) :
+    ∃ (c : ℝ → V2) (δ : ℝ), 0 < δ ∧ c 0 = q ∧ deriv c 0 = a ∧
+      ContDiffOn ℝ ∞ c (Ioo (-δ) δ) ∧ MapsTo c (Ioo (-δ) δ) C.U ∧
+      IsGeodesic S (Ioo (-δ) δ) (C.X ∘ c) := by
+  let f := chartGeodesicSystem C.X
+  have hf : ContDiffAt ℝ 1 f (q,a) :=
+    (chartGeodesicSystem_smoothAt C (q,a) hq).of_le (by simp)
+  obtain ⟨y,hy₀,ε,hε,hy⟩ :=
+    hf.exists_forall_mem_closedBall_exists_eq_forall_mem_Ioo_hasDerivAt₀ (0:ℝ)
+  have h0 : (0:ℝ) ∈ Ioo (-ε) ε := ⟨by linarith,hε⟩
+  have hyc : ContinuousAt y 0 := (hy 0 h0).continuousAt
+  have hy1 : (y 0).1 = q := congrArg Prod.fst hy₀
+  have hy2 : (y 0).2 = a := congrArg Prod.snd hy₀
+  have hmem : ∀ᶠ t in 𝓝 (0:ℝ), (y t).1 ∈ C.U :=
+    hyc.fst (C.openU.mem_nhds (hy1.symm ▸ hq))
+  have hne : ∀ᶠ t in 𝓝 (0:ℝ), (y t).2 ≠ 0 :=
+    hyc.snd (isClosed_singleton.isOpen_compl.mem_nhds
+      (show (y 0).2 ∈ ({0}:Set V2)ᶜ from by simpa [hy2] using ha))
+  obtain ⟨δ,hδ,hball⟩ := Metric.mem_nhds_iff.mp
+    (inter_mem (isOpen_Ioo.mem_nhds h0) (inter_mem hmem hne))
+  let I := Ioo (-δ) δ
+  have hsub : ∀ t ∈ I, t ∈ Ioo (-ε) ε ∧ (y t).1 ∈ C.U ∧ (y t).2 ≠ 0 := by
+    intro t ht
+    apply hball
+    rw [Metric.mem_ball,Real.dist_eq,sub_zero,abs_lt]
+    exact ht
+  have hder : ∀ t ∈ I, HasDerivAt y (f (y t)) t := fun t ht => hy t (hsub t ht).1
+  have hys := chartGeodesicSolution_smooth C y I isOpen_Ioo
+    (fun t ht => (hsub t ht).2.1) hder
+  let c := fun t => (y t).1
+  let v := fun t => (y t).2
+  have hcs : ContDiffOn ℝ ∞ c I := hys.fst
+  have hvs : ContDiffOn ℝ ∞ v I := hys.snd
+  have hcv : ∀ t ∈ I, HasDerivAt c (v t) t := by
+    intro t ht
+    exact (hder t ht).fst
+  have hvd : ∀ t ∈ I, HasDerivAt v
+      (parallelMatrixOperator (parallelMatrix C.X (c t) (v t)) (v t)) t := by
+    intro t ht
+    exact (hder t ht).snd
+  have hmap : MapsTo c I C.U := fun t ht => (hsub t ht).2.1
+  have hzero : (0:ℝ) ∈ I := ⟨by linarith,hδ⟩
+  have heq : ∀ t ∈ I, deriv c t = v t := fun t ht => (hcv t ht).deriv
+  have heq2 : ∀ t ∈ I, deriv (deriv c) t = deriv v t := by
+    intro t ht
+    have h : deriv c =ᶠ[𝓝 t] v := by
+      filter_upwards [isOpen_Ioo.mem_nhds ht] with u hu
+      exact heq u hu
+    exact h.deriv_eq
+  have hγ : ContDiffOn ℝ ∞ (C.X ∘ c) I := C.smooth.comp hcs hmap
+  have hreg : RegularCurve I (C.X ∘ c) := by
+    refine ⟨⟨convex_Ioo _ _,?_,?_⟩,?_⟩
+    · rw [isOpen_Ioo.interior_eq]
+      exact ⟨0,hzero⟩
+    · intro t ht
+      exact ⟨I,isOpen_Ioo,ht,hγ⟩
+    · intro t ht hz
+      have hX := (C.smooth.contDiffAt (C.openU.mem_nhds (hmap ht))).differentiableAt (by simp)
+      have h := (hX.hasFDerivAt.comp_hasDerivAt t (hcv t ht)).deriv
+      rw [hz] at h
+      have hvzero : v t = 0 := C.rankTwo (c t) (hmap ht)
+        (by rw [map_zero]; exact h.symm)
+      exact (hsub t ht).2.2 hvzero
+  refine ⟨c,δ,hδ,hy1,?_,hcs,hmap,?_⟩
+  · rw [heq 0 hzero]
+    exact hy2
+  · apply (p15_2_actual_geodesic_equation (chartCanonicalNormal C) c I
+      (fun t ht => (hcs.contDiffAt (isOpen_Ioo.mem_nhds ht)).of_le (by simp))
+      hmap hreg).mpr
+    intro t ht
+    rw [heq t ht,heq2 t ht,(hvd t ht).deriv]
+    exact (parallelMatrix_covariant_zero C.X (c t) (v t) (v t) _).mpr rfl
+
 end
 end Tokuron.CUR
 
@@ -6475,4 +6599,9 @@ namespace Tokuron.CUR
 #print axioms p13_9_actual_parallel_exists_unique
 #print axioms p13_5_actual_metric_derivative
 #print axioms p13_9_actual_parallel_preserves_inner
+#print axioms chartGeodesicSystem
+#print axioms chartGeodesicSystem_smoothAt
+#print axioms chartGeodesicSystem_smoothOn
+#print axioms chartGeodesicSolution_smooth
+#print axioms p15_3_actual_geodesic_local_exists
 end Tokuron.CUR
