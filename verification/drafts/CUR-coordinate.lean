@@ -498,8 +498,7 @@ theorem orthonormal_frame_resolution (u v w : V3)
       (smul (dot w (cross u v)) (cross u v)) := by
   have h := frame_resolution_identity u v w
   rw [hu, hv, huv] at h
-  simp only [mul_one, one_mul, zero_pow (by decide : 2 ≠ 0),
-    sub_zero, zero_mul] at h
+  norm_num at h
   have hs : smul 1 w = w := by
     apply v3_ext <;> simp [smul]
   rwa [hs] at h
@@ -544,8 +543,8 @@ theorem frenet_serret_global_part
     norm_num
   have hdNt := dot_derivative_zero_of_const hT hN htn
   rw [dot_smul_left, dot_symm (T t) dN] at hdNt
-  change dot (N t) (N t) = 1 at hn
-  rw [hn t, mul_one] at hdNt
+  have hNtunit : dot (N t) (N t) = 1 := hn t
+  rw [hNtunit, mul_one] at hdNt
   have hNT : dot dN (T t) = -κ := by linarith
   have hNN : dot dN (N t) = 0 := unit_normal_derivative_aux hN hn
   have hBN := dot_derivative_zero_of_const hB hN hBn
