@@ -70,7 +70,7 @@
   "partial_candidate_count": 105,
   "unformalized_count": 0,
   "complete_verified_count": 0,
-  "execution": "Run 75: 2 errors (heartbeat timeout and downstream kernel unknown constant), zero reported sorryAx dependencies, 495 audit outputs, NOT successful. Geometric uniqueness and coordinate variations audited clean. Raised local heartbeat budget; added compact smooth cutoff extension, interval-local polygonal length, and actual smooth family polygonal length first-variation proof candidates. Runs 77–79 pending. Last completely successful immutable revision run 67. No submission until all 105 items have faithful complete formalizations and final compilation and audit.",
+  "execution": "Run 79 failed with 11 errors including timeout. Repaired typed measure, smooth cutoff index, derivative and composition elaboration. Added local polygonal first variation and fixed-endpoint geometric stationarity candidates. Runs 81–83 pending. Last wholly successful fixed revision run 67 (487 audits, exit 0). Full faithful manuscript coverage and final successful audit remain required; do not submit to user or request VS Code execution.",
   "audit_declarations": [
     "V",
     "V2",
@@ -583,7 +583,13 @@
     "variationVelocity_time_derivative",
     "realCurveLength",
     "realCurveLength_eq_speedIntegral",
-    "smoothFamily_firstVariation"
+    "smoothFamily_firstVariation",
+    "smoothFamily_firstVariation_local",
+    "SurfaceVariation",
+    "surfaceVariation_tangent",
+    "t15_4_actual_geodesic_stationary",
+    "chartVariation_surfaceVariation",
+    "t15_4_actual_chart_stationary_implies_geodesic"
   ],
   "targets": [
     {
@@ -2465,7 +2471,13 @@
         "variationVelocity_time_derivative",
         "realCurveLength",
         "realCurveLength_eq_speedIntegral",
-        "smoothFamily_firstVariation"
+        "smoothFamily_firstVariation",
+        "smoothFamily_firstVariation_local",
+        "SurfaceVariation",
+        "surfaceVariation_tangent",
+        "t15_4_actual_geodesic_stationary",
+        "chartVariation_surfaceVariation",
+        "t15_4_actual_chart_stationary_implies_geodesic"
       ],
       "statement_tex": "単位速度曲線の固定端点を保つ任意の滑らかな曲面内変分について長さの第一変分が零であることと，測地線であることは同値である．",
       "source": {
@@ -2644,7 +2656,8 @@
     "Continuation: run 62 certified the polygon length/variation bridge and interval additivity, affine invariance and joined partitions at declaration level. Corrected remaining errors in joining and triangle inequality; added candidate real distance axioms/local bound and geometric tangent-vector initial data existence. Latest proof candidates await execution. General local uniqueness across charts, endpoint generality, full first variation theorem, and all 105 semantic correspondences remain to be audited.",
     "Run 65 verified actual joined paths/length and geometric tangent initial-data existence. Remaining distance errors corrected. New candidate arbitrary-geodesic common-chart uniqueness and compact coordinate variation realization, mixed derivative and detection of tangent acceleration do not yet prove full stationary-length theorem: local derivative-under-integral and patching/general interval issues remain. All latest candidates unverified. User explicitly requests no interim submission/VS Code instructions and no progress messages until ready.",
     "Continuation: addressed geometric uniqueness and coordinate variation diagnostic errors, localized integration by parts and first variation to compact intervals/rectangles, without requiring globally smooth velocity fields. Still must connect the analytic local lemma to all actual surface variations and the original polygonal length, patch local variations along curves, and complete remaining manuscript-wide semantic gaps. Latest 495 audit requests not fully verified.",
-    "Continuation: run 75 confirms geometric uniqueness and local chart variations at declaration level. The compact-interval integration-by-parts lemma timed out, so latest whole-file verification still incomplete. Added cutoff-based local length formula and actual polygonal length first variation for globally smooth two-parameter families; these remain unverified. Need to transport to locally smooth surface variations, patch localized variations on arbitrary curves, prove stationary equivalence and remaining manuscript-wide obligations. No weakening of original statements."
+    "Continuation: run 75 confirms geometric uniqueness and local chart variations at declaration level. The compact-interval integration-by-parts lemma timed out, so latest whole-file verification still incomplete. Added cutoff-based local length formula and actual polygonal length first variation for globally smooth two-parameter families; these remain unverified. Need to transport to locally smooth surface variations, patch localized variations on arbitrary curves, prove stationary equivalence and remaining manuscript-wide obligations. No weakening of original statements.",
+    "Continuation: run 79 had 11 errors, 8 sorryAx-dependent declarations and a first-variation timeout. Fixed diagnosed issues in 20b2e0fb; local first variation and actual surface variation forward implication and single-chart converse candidates added. These are not yet compiled successfully. The current SurfaceVariation uses central equality of total ambient extensions (local patching/general interval endpoints and arbitrary multi-chart converse still to be completed). Full stationary equivalence, arc-length inverse, area first variation, and manuscript-wide semantic audit remain. No manuscript changes or theorem weakening accepted as completion."
   ],
   "diagnostic_runs": [
     {
@@ -3325,10 +3338,32 @@
       "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
       "lean": "4.36.0",
       "remarks": "No sorryAx audit output, but deterministic whnf timeout of interval_dot_integrationByParts_local and downstream unknown-constant kernel error; not a successful revision. Geometric uniqueness and chart variation/test-field declarations audited clean. Raised local heartbeat budget in 9017039f; new cutoff extension and global smooth family first variation are candidates."
+    },
+    {
+      "source_commit": "69dc5f8e6be8bd3019bbd0201205886e4ccce6cf",
+      "run_id": 47993042743,
+      "workflow_run_number": 79,
+      "job_id": 147229627664,
+      "outcome": "compile_failed",
+      "error_count": 11,
+      "audit_output_count": 512,
+      "failed_audit_declarations": [
+        "interval_dot_integrationByParts_local",
+        "length_firstVariation_velocity_local",
+        "smooth_cutoff_extension",
+        "t2_2_local_smooth_length",
+        "t2_2_actual_length",
+        "timeVelocity_parameter_derivative",
+        "variationVelocity_time_derivative",
+        "realCurveLength_eq_speedIntegral"
+      ],
+      "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "lean": "4.36.0",
+      "remarks": "Also timeout for smoothFamily_firstVariation, not audited successfully. Explicit volume, pinned ENat smoothness index, derivative normalization and typed product composition repairs in 20b2e0fb. Added local first variation via cutoff, actual fixed-endpoint surface variation structure and stationarity implications in efa1d4c7 and 888a9430."
     }
   ],
-  "current_code_blob": "ded12dce969cadc1aa5225c97500a6c20329e22a",
-  "current_code_commit": "69dc5f8e6be8bd3019bbd0201205886e4ccce6cf",
+  "current_code_blob": "0acb52e0eb1fa1e8ec2e4b05a67a159a76810278",
+  "current_code_commit": "888a94304881e00274452ed17a3b0444e6ecdb35",
   "pending_diagnostic_runs": [
     {
       "source_commit": "6cca41f97f0ed3d0c55c23607a16657877e09121",
@@ -3411,8 +3446,16 @@
       "run_id": 47992878703
     },
     {
-      "source_commit": "69dc5f8e6be8bd3019bbd0201205886e4ccce6cf",
-      "run_id": 47993042743
+      "source_commit": "20b2e0fb84439c6976729d323ec2f81145cdff7c",
+      "run_id": 48010677651
+    },
+    {
+      "source_commit": "efa1d4c7166d2a48340265ab3ed338373ac09",
+      "run_id": 48010832074
+    },
+    {
+      "source_commit": "888a94304881e00274452ed17a3b0444e6ecdb35",
+      "run_id": 48010980397
     }
   ]
 }
