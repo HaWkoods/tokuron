@@ -1,0 +1,32 @@
+\lecture{Studentのt分布とF分布}
+母分散が未知ならば平均の標準化に未知量が含まれてしまう．正規標本の独立性を用い，分散の推定量で割ったときの分布を求める．
+\statement{定義}{（t分布）} 独立な $Z\sim\N(0,1)$ と $V\sim\chi^2_k$ に対して $T=Z/\sqrt{V/k}$ の分布を自由度 $k$ のStudentのt分布といい $t_k$ と書く．
+\statement{定理}{（t分布の密度）} $t_k$ の密度は
+\[h_k(t)=\frac{\Gamma((k+1)/2)}{\sqrt{k\pi}\,\Gamma(k/2)}(1+t^2/k)^{-(k+1)/2}\quad(t\in\R).\]
+\proofhead $z=t\sqrt{v/k}$，$v=v$ の変数変換の絶対Jacobianは $\sqrt{v/k}$ である．従って周辺密度は
+\[\frac{1}{\sqrt{2\pi k}\,2^{k/2}\Gamma(k/2)}\int_0^\infty v^{(k+1)/2-1}e^{-(1+t^2/k)v/2}\dd v.\]
+Gamma積分の尺度変換により表示式を得る．積密度は規格化されており，変数変換で全積分1が保たれる．\proofend
+\statement{命題}{（t分布のモーメント）} $k>1$ なら平均は0，$k>2$ なら分散は $k/(k-2)$ である．$k\le1$ では平均は絶対収束せず，$k\le2$ では二次モーメントは無限大である．
+\proofhead 密度の尾部は $|t|^{-k-1}$ の正定数倍に漸近するので，$r$ 次絶対モーメントは $r<k$ で有限となる（$r\ge0$）．平均は対称性による．$k>2$ では独立性とGamma分布の逆モーメントから
+\[\E T^2=k\E Z^2\E V^{-1}=k/(k-2).\]
+$t_1$ は $1/(\pi(1+t^2))$ の密度をもつCauchy分布である．標準正規に比べ尾が重いことは，分母が小さくなる可能性による．\proofend
+\statement{系}{（正規平均のStudent化）} 第5回の正規標本に対し
+\[\frac{\sqrt n(\bar X-\mu)}{S}\sim t_{n-1}.\]
+\proofhead 分子を $\sigma$ で割ると標準正規，$(n-1)S^2/\sigma^2$ は独立なカイ二乗変数である．定義に代入する．分母が0となる領域は確率0なのでそこでの値を任意に定めてよい．\proofend
+\statement{定義}{（F分布）} 独立な $U\sim\chi^2_a,V\sim\chi^2_b$ に対し $F=(U/a)/(V/b)$ の分布を $F_{a,b}$ と書く．
+\statement{定理}{（F分布の密度）} $F_{a,b}$ の密度は $x>0$ で
+\[\frac{(a/b)^{a/2}}{B(a/2,b/2)}\frac{x^{a/2-1}}{(1+ax/b)^{(a+b)/2}}.\]
+\proofhead 第4回によって $W=U/(U+V)$ は $(0,1)$ 上のBeta密度をもつ．$F=(b/a)W/(1-W)$ なので $W=ax/(b+ax)$，$\dd W/\dd x=ab/(b+ax)^2$ である．確率論 I の単調変換を適用して整理する．\proofend
+\statement{系}{（分布間の関係）} $T\sim t_k$ なら $T^2\sim F_{1,k}$ であり，$F\sim F_{a,b}$ なら $1/F\sim F_{b,a}$ である．
+\proofhead $Z^2\sim\chi^2_1$ と独立性から第一式を得る．第二式は分子と分母を交換するだけである．\proofend
+\statement{例題}{（二標本の分散比）} 独立正規標本について母分散を $\sigma_1^2,\sigma_2^2$ とすれば
+\[\frac{S_1^2/S_2^2}{\sigma_1^2/\sigma_2^2}\sim F_{m-1,n-1}.\]
+これは母平均に依存しない．従って分散比の推定・検定に使えるが，正規性を仮定しない場合には第5回の定理が利用できない．
+\statement{命題}{（t分布の正規近似）} $k\to\infty$ ($k$ は正整数) のとき $t_k$ の分布関数は標準正規分布関数 $\Phi$ に各点で収束する．
+\proofhead $V\sim\chi_k^2$ について $\E(V/k)=1$，$\Var(V/k)=2/k$ である．任意の $0<\delta<1$ に対して $|V/k-1|>\delta$ の確率は $2/(k\delta^2)$ 以下．$V/k$ がこの範囲内にある場合，$Z/\sqrt{V/k}\le t$ は $Z\le t\sqrt{V/k}$ と同値である．この閾値は $t\sqrt{1-\delta}$ と $t\sqrt{1+\delta}$ の小さい方以上，大きい方以下である．従って分布関数はこれらの $\Phi$ の値に例外確率を加減したものに挟まれる．まず $k\to\infty$，次いで $\delta\downarrow0$ とすればよい．\proofend
+\statement{命題}{（F分布の分位点の反転）} $F_{a,b}$ の分布関数の値が $p$ ($0<p<1$) になる点（$p$ 分位点）を $f_{a,b;p}$ とすると
+\[f_{a,b;p}=\frac1{f_{b,a;1-p}}.\]
+\proofhead 第6回の系から $X\sim F_{a,b}$ なら $1/X\sim F_{b,a}$ である．$X>0$ で連続密度をもつので $\Pp(1/X\le1/q)=1-\Pp(X\le q)$．$q=f_{a,b;p}$ を代入し，分位点の一意性を用いる．\proofend
+\statement{例題}{（二つの分散の比較と自由度）} $X_i\iid\N(0,\sigma^2)$，$Y_i\iid\N(0,\sigma^2)$ の二標本を独立に取る．母平均0が既知なら $\sum X_i^2/m$ と $\sum Y_i^2/n$ の比は $F_{m,n}$ に従う．一方，各母平均を未知として推定した場合，偏差平方和を自由度で割った量の比は $F_{m-1,n-1}$ となる．未知量の推定によって自由度が変わるので，観測数のみから分布を選択してはならない．
+\statement{問}{（F分布の平均）} $F_{a,b}$ の平均が有限である条件を求め，値を計算せよ．
+\statement{問}{（二標本のStudent化）} 母平均 $\mu_1,\mu_2$，共通母分散 $\sigma^2$ の独立正規標本に対し $(\bar X-\bar Y-\mu_1+\mu_2)/(S_p\sqrt{1/m+1/n})$ の分布を求めよ．

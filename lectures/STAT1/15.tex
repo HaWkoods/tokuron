@@ -1,0 +1,42 @@
+\lecture{線形回帰と統計模型の幾何}
+最後に，線形代数学 II の直交射影と本講の正規標本の理論を組み合わせる．単なる平均の推定を，複数の説明変数をもつ線形模型へ一般化する．
+\statement{定義}{（固定計画の線形模型）} 既知の実 $n\times d$ 行列 $A$（列階数 $d<n$）に対し観測ベクトル $Y=A\beta+\varepsilon$ を考える．未知係数 $\beta\in\R^d$，誤差 $\varepsilon$ の各座標は独立で平均0，共通分散 $\sigma^2>0$ とする．正規線形模型ではさらに誤差が正規分布に従うと仮定する．説明変数を固定して扱うため，説明変数の分布を仮定しない．
+\statement{定理}{（最小二乗推定量）} 残差平方和 $\|Y-Ab\|^2$ を最小化する一意な $b$ は
+\[\widehat\beta=(A^{\mathsf T}A)^{-1}A^{\mathsf T}Y.\]
+また $P=A(A^{\mathsf T}A)^{-1}A^{\mathsf T}$ は $\operatorname{Im}A$ への直交射影で，残差は $(I-P)Y$ である．
+\proofhead 列階数が $d$ なので $v\ne0$ なら $v^{\mathsf T}A^{\mathsf T}Av=\|Av\|^2>0$ であり，逆行列が存在する．正規方程式 $A^{\mathsf T}(Y-Ab)=0$ の解が上式である．任意の $b$ に対し
+\[\|Y-Ab\|^2=\|Y-A\widehat\beta\|^2+\|A(b-\widehat\beta)\|^2\]
+となるのは二つのベクトルが直交するためである．第二項は $b=\widehat\beta$ のときのみ0．$P=P^{\mathsf T}=P^2$ かつ像が $\operatorname{Im}A$ であることは行列積から従う．\proofend
+\statement{命題}{（不偏性と共分散行列）} $\E\widehat\beta=\beta$，$\Cov(\widehat\beta)=\sigma^2(A^{\mathsf T}A)^{-1}$ である．ここでベクトルの共分散行列は中心化したベクトルとその転置の積の期待値である．
+\proofhead $B=(A^{\mathsf T}A)^{-1}A^{\mathsf T}$ とおけば $BA=I_d$，$\widehat\beta=\beta+B\varepsilon$ である．$\E\varepsilon=0$，$\E(\varepsilon\varepsilon^{\mathsf T})=\sigma^2I$ を代入すると $\sigma^2BB^{\mathsf T}=\sigma^2(A^{\mathsf T}A)^{-1}$ を得る．\proofend
+\statement{定理}{（線形不偏推定量の最小分散）} 任意の線形不偏推定量 $CY$（全ての $\beta$ で不偏）と任意の $u\in\R^d$ について
+\[\Var(u^{\mathsf T}CY)\ge\Var(u^{\mathsf T}\widehat\beta).\]
+\proofhead 不偏性は $CA=I_d$ と同値である．$D=C-B$ と置くと $DA=0$ である．従って $DB^{\mathsf T}=DA(A^{\mathsf T}A)^{-1}=0$，転置も0であるから
+\[CC^{\mathsf T}=BB^{\mathsf T}+DD^{\mathsf T}.\]
+両側から $u^{\mathsf T},u$ を掛ければ分散の差は $\sigma^2\|D^{\mathsf T}u\|^2\ge0$ である．全ての方向で等号となるのは $D=0$ のときに限る．これはGauss--Markovの定理の固定計画・等分散の場合であり，正規性は不要である．\proofend
+\statement{定理}{（正規線形模型の標本分布）} 誤差が独立正規であるとする．$\widehat\sigma^2=\|(I-P)Y\|^2/(n-d)$ とすれば，$\widehat\beta$ と $\widehat\sigma^2$ は独立で，$(n-d)\widehat\sigma^2/\sigma^2\sim\chi^2_{n-d}$ である．また $u\ne0$ について
+\[\frac{u^{\mathsf T}(\widehat\beta-\beta)}{\widehat\sigma\sqrt{u^{\mathsf T}(A^{\mathsf T}A)^{-1}u}}\sim t_{n-d}.\]
+\proofhead $\operatorname{Im}A$ とその直交補空間に沿う正規直交座標を選ぶ．$\widehat\beta$ は第一の空間への射影 $PY$ のみから定まる（$B(I-P)=0$）．残差は第二の空間の座標だけから定まる．第5回の回転不変性と平方和により独立性とカイ二乗分布が従う．分子は誤差の非零線形結合であり第5回から正規分布，分散は前命題の二次形式である．第6回の定義を適用する．\proofend
+\statement{例題}{（切片と傾き）} $A$ の第一列が1，第二列が既知の $x_i$ とする（$x_i$ は一定でない）．正規方程式の第一式より $\widehat a=\bar Y-\widehat b\bar x$，第二式にこれを代入して
+\[\widehat b=\frac{\sum_i(x_i-\bar x)(Y_i-\bar Y)}{\sum_i(x_i-\bar x)^2}.\]
+傾きの分散は $\sigma^2/\sum_i(x_i-\bar x)^2$ である．同じ観測数でも説明変数が狭い範囲に集中すれば傾きの推定精度は低下する．
+\statement{例題}{（平均推定への特殊化）} $d=1,A=(1,\ldots,1)^{\mathsf T}$ の場合，$\widehat\beta=\bar Y$，$\widehat\sigma^2=S^2$ となり第5回・第6回の結果を再現する．平均と分散の自由度は直交射影の階数の差にほかならない．
+\statement{定理}{（入れ子の線形模型のF検定）} 正規線形模型で $A$ の列空間を $V$，その部分空間を $V_0$ とし，次元はそれぞれ $d,d_0$ ($d_0<d<n$) とする．対応する直交射影を $P,P_0$ とし，$Q=\|(I-P)Y\|^2$，$Q_0=\|(I-P_0)Y\|^2$ と置く．帰無仮説 $H_0:\E Y\in V_0$ の下で
+\[\frac{(Q_0-Q)/(d-d_0)}{Q/(n-d)}\sim F_{d-d_0,n-d}.\]
+\proofhead $V_0\subset V$ であるから $PP_0=P_0P=P_0$ が成立し，$P-P_0$ は $V\cap V_0^\perp$ への直交射影となる．また $I-P$ の像と直交するので
+\[Q_0=Q+\|(P-P_0)Y\|^2.\]
+帰無仮説では $Y$ の平均は $V_0$ に属するから二つの平方和には平均の寄与がない．第5回の直交変換により，それぞれを $\sigma^2$ で割れば独立なカイ二乗分布となり，自由度は $d-d_0,n-d$ である．第6回のF分布の定義から表示式を得る．従って上側 $1-\alpha$ 分位点を越えたときに棄却すれば水準 $\alpha$ である．\proofend
+\statement{例題}{（単回帰と平均模型の比較）} 第15回の単回帰模型で $V_0$ を定数ベクトルの空間とすれば，$d=2,d_0=1$ である．傾きの帰無仮説 $b=0$ の下で，追加の平方和は $\widehat b^2\sum_i(x_i-\bar x)^2$ である．これは $V\cap V_0^\perp$ がベクトル $(x_i-\bar x)_i$ の張る一次元空間であることから従う．従ってF統計量は傾きのt統計量の二乗に一致する．第6回の $t_k^2\sim F_{1,k}$ が，二通りの検定の一致を説明する．\proofend
+\statement{命題}{（正規回帰の予測区間）} 第15回の正規線形模型で，既知ベクトル $a\in\R^d$ に対し独立な将来観測 $Y_*=a^{\mathsf T}\beta+\varepsilon_*$ を考える．$\varepsilon_*\sim\N(0,\sigma^2)$ は既存標本と独立とする．このとき
+\[a^{\mathsf T}\widehat\beta\ \pm\ t_{n-d,1-\alpha/2}\widehat\sigma\sqrt{1+a^{\mathsf T}(A^{\mathsf T}A)^{-1}a}\]
+は $Y_*$ を確率 $1-\alpha$ で含む区間である．
+\proofhead $Y_*-a^{\mathsf T}\widehat\beta=\varepsilon_*-a^{\mathsf T}B\varepsilon$ は平均0の正規変数で，分散は $\sigma^2(1+a^{\mathsf T}(A^{\mathsf T}A)^{-1}a)$ である．既存の誤差の線形結合は残差平方和と独立であり，将来誤差も既存標本全体と独立である．従ってこの変数と残差平方和は独立であり，自由度 $n-d$ のt分布を構成できる．分位点の不等式を反転すれば表示式を得る．平均応答 $a^{\mathsf T}\beta$ の信頼区間では平方根の中の1がない．新たな観測自体の誤差を含むか否かが両者の相違である．\proofend
+\statement{例題}{（回帰による補間と外挿）} 切片と傾きを含む単回帰模型で，既知の説明変数を $x_1,\ldots,x_n$ とし，$D=\sum_i(x_i-\bar x)^2>0$ とする．新しい説明変数 $x_*$ における平均応答は $a+bx_*$ である．
+\solutionhead $\widehat a+\widehat b x_*=\bar Y+(x_*-\bar x)\widehat b$ と書く．$\bar Y$ と $\widehat b$ の共分散は0である．実際，誤差に対する係数がそれぞれ $(1/n)_i$ と $((x_i-\bar x)/D)_i$ であり，これらの内積が0となる．従って
+\[\Var(\widehat a+\widehat b x_*)=\sigma^2\left\{\frac1n+\frac{(x_*-\bar x)^2}{D}\right\}.\]
+正規模型なら，推定した平均応答の信頼区間と新しい観測値の予測区間の半長はそれぞれ
+\[\begin{aligned}h_{\rm mean}&=t_{n-2,1-\alpha/2}\widehat\sigma\sqrt{1/n+(x_*-\bar x)^2/D},\\h_{\rm pred}&=t_{n-2,1-\alpha/2}\widehat\sigma\sqrt{1+1/n+(x_*-\bar x)^2/D}.\end{aligned}\]
+例えば説明変数が $-2,-1,0,1,2$ の5個であれば $D=10$ であり，$x_*=0$ の平均応答の分散は $\sigma^2/5$，$x_*=5$ のそれは $2.7\sigma^2$ となる．説明変数の平均から離れるほど推定誤差が増える．これらの区間の被覆率は線形模型が新しい説明変数においても成立するという仮定の下での値である．外挿先で模型が成立するか否かを区間の公式だけで保証することはできない．\proofend
+\statement{問}{（傾きの検定）} 正規単回帰模型で傾き $b=0$ の両側検定を構成せよ．
+\statement{問}{（重み付き最小二乗）} 誤差が独立で既知の異なる分散 $v_i>0$ をもつとき，$W=\operatorname{diag}(v_i^{-1})$ を用いて $\widehat\beta_W=(A^{\mathsf T}WA)^{-1}A^{\mathsf T}WY$ の線形不偏性と最小分散性を示せ．第7回の重み付き平均が特殊例になることを確かめよ．
+本講では有限個の観測に対し正確な標本分布と誤り評価を得ることを主とした．一般の十分性，推定量の最適性の一般理論，漸近分布などは確率論 II を経て数理統計学 II で扱う．

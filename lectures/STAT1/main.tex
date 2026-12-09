@@ -1,0 +1,45 @@
+% !TeX program = pLaTeX
+\documentclass[a4paper,11pt,nomag,dvipdfmx]{jsarticle}
+\input{../../tex/tokuron-preamble.tex}
+\usepackage{lmodern}
+\renewcommand{\lecture}[1]{\par\Needspace{7\baselineskip}\section{#1}}
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\N}{\mathcal N}
+\newcommand{\iid}{\mathop{\sim}\limits^{\mathrm{iid}}}
+\tokuronheader{数理統計学 I}
+\title{数理統計学 I\\\large 学部2年次後期・全15回（初稿確認版・執筆中）}
+\author{特論}
+\date{2026年12月9日}
+\begin{document}
+\maketitle
+\noindent\textbf{前提科目}\quad 確率論 I，微分積分学 II，線形代数学 II およびそれらの先行科目．
+
+\noindent\textbf{到達目標}\quad 分布の未知母数を有限個の観測から推定・検定する問題を定式化する．標本平均と標本分散，正規標本に付随する基本分布を導出し，推定量の誤差・尤度・信頼区間・検定の誤りを評価する．測度論を仮定せず，離散モデルと通常の広義積分で扱える密度モデルを対象とする．一般の十分性・漸近統計は数理統計学 II に委ねる．
+
+\noindent 本稿は初稿確認版であり，形式検証の実行・全知識項目の意味照合・独立数学査読は未完了である．
+\begingroup\small\tableofcontents\endgroup
+\input{01.tex}
+\input{02.tex}
+\input{03.tex}
+\input{04.tex}
+\input{05.tex}
+\input{06.tex}
+\input{07.tex}
+\input{08.tex}
+\input{09.tex}
+\input{10.tex}
+\input{11.tex}
+\input{12.tex}
+\input{13.tex}
+\input{14.tex}
+\input{15.tex}
+\begin{thebibliography}{9}
+\bibitem{durrett} R. Durrett, \textit{Probability: Theory and Examples}, 5th ed., 2019, §§1.2, 1.6, 2.2 (分布・期待値の評価・弱大数法則)．
+\end{thebibliography}
+\end{document}

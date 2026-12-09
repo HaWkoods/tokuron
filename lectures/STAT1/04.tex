@@ -1,0 +1,40 @@
+\lecture{Gamma分布とカイ二乗分布}
+正規分布の二乗は正規分布には従わない．標本分散の分布を計算するため，正の変数の加法に閉じた分布族を構成する．
+\statement{定義}{（Gamma関数）} $a>0$ に対し
+\[\Gamma(a)=\int_0^\infty t^{a-1}e^{-t}\dd t\]
+と定める．原点近傍では $t^{a-1}$ が積分可能であり，無限遠では任意の冪を指数減衰が支配するので収束する．
+\statement{命題}{（Gamma関数の漸化式）} $\Gamma(a+1)=a\Gamma(a)$，$\Gamma(1)=1$，$\Gamma(1/2)=\sqrt\pi$．
+\proofhead 有限区間で部分積分し，端点の $t^ae^{-t}$ が0に収束することを用いる．$a=1/2$ については $t=u^2$ と置換し，微分積分学 II「Gauss積分」を適用する．従って $\Gamma(m+1)=m!$ となる．\proofend
+\statement{定義}{（Gamma分布）} 形状母数 $a>0$，率母数 $\lambda>0$ に対して
+\[g_{a,\lambda}(x)=\frac{\lambda^a}{\Gamma(a)}x^{a-1}e^{-\lambda x}\quad(x>0)\]
+を密度とする分布を $\operatorname{Gamma}(a,\lambda)$ と書く．$x\le0$ では密度を0とする．変数変換 $t=\lambda x$ により全積分は1である．$a=1$ は指数分布である．
+\statement{命題}{（モーメントと尺度変換）} $Y\sim\operatorname{Gamma}(a,\lambda)$ なら $r>-a$ で
+\[\E Y^r=\frac{\Gamma(a+r)}{\lambda^r\Gamma(a)},\qquad\E Y=\frac a\lambda,\qquad\Var Y=\frac a{\lambda^2}.\]
+また $c>0$ なら $cY\sim\operatorname{Gamma}(a,\lambda/c)$ である．
+\proofhead モーメントの積分で $t=\lambda x$ とおき，漸化式を用いる．尺度変換は確率論 I「単調変換」の適用である．\proofend
+\statement{定理}{（Beta積分）} $a,b>0$ に対し
+\[\int_0^1u^{a-1}(1-u)^{b-1}\dd u=\frac{\Gamma(a)\Gamma(b)}{\Gamma(a+b)}.\]
+\proofhead $x,y>0$ の領域で $x^{a-1}y^{b-1}e^{-x-y}$ を積分する．積の形から $\Gamma(a)\Gamma(b)$ である．$s=x+y$，$u=x/(x+y)$ とすると逆変換は $(x,y)=(su,s(1-u))$，絶対Jacobianは $s$ である．積分は
+\[\int_0^\infty s^{a+b-1}e^{-s}\dd s\int_0^1u^{a-1}(1-u)^{b-1}\dd u\]
+に分かれる．変数変換の適用は正象限のコンパクトな部分領域で行い，非負性により両座標での増大する切断の極限を取る．どちらの切断も開領域内の各コンパクト集合を最終的に含むので，積分の上限は一致する．\proofend
+\statement{定理}{（同率Gamma分布の加法性）} 独立な $Y\sim\operatorname{Gamma}(a,\lambda)$，$Z\sim\operatorname{Gamma}(b,\lambda)$ に対し $S=Y+Z$ と $U=Y/(Y+Z)$ は独立である．$S\sim\operatorname{Gamma}(a+b,\lambda)$，$U$ は $(0,1)$ 上の密度 $u^{a-1}(1-u)^{b-1}/B(a,b)$ をもつ．ここで $B(a,b)=\Gamma(a)\Gamma(b)/\Gamma(a+b)$ とする．
+\proofhead 前定理と同じ変数変換を積密度に適用すると
+\[\frac{\lambda^{a+b}s^{a+b-1}e^{-\lambda s}}{\Gamma(a+b)}\frac{u^{a-1}(1-u)^{b-1}}{B(a,b)}\]
+となる．各因子が全積分1をもつので周辺密度であり，積に分かれたことから独立性を得る．率が異なる場合には指数因子に $u$ が残るため，この分解は一般には成立しない．\proofend
+\statement{定義}{（カイ二乗分布）} $k>0$ に対し $\operatorname{Gamma}(k/2,1/2)$ を自由度 $k$ のカイ二乗分布といい，$\chi^2_k$ と書く．平均は $k$，分散は $2k$ である．
+\statement{定理}{（正規変数の平方和）} 独立な標準正規変数 $Z_1,\ldots,Z_k$ ($k$ は正整数) に対して $\sum_iZ_i^2\sim\chi^2_k$．
+\proofhead $Z_1^2$ の分布関数は $x>0$ で $\Phi(\sqrt x)-\Phi(-\sqrt x)$ である．微分すると密度は $(2\pi x)^{-1/2}e^{-x/2}$ であり，$\Gamma(1/2)=\sqrt\pi$ から $\chi^2_1$ に一致する．平方は各座標のみの関数なので独立性を保つ．同率Gamma分布の加法性を反復適用する．\proofend
+\statement{例題}{（指数標本の和）} $X_i\iid\operatorname{Exp}(\lambda)$ なら $2\lambda\sum_iX_i\sim\chi^2_{2n}$．未知率を含むが，その分布は率によらない．この関係は第10回で区間推定に利用する．
+\statement{命題}{（整数形状のGamma分布の尾）} 正整数 $m$ に対し $Y\sim\operatorname{Gamma}(m,\lambda)$ なら $t\ge0$ で
+\[\Pp(Y>t)=e^{-\lambda t}\sum_{j=0}^{m-1}\frac{(\lambda t)^j}{j!}.\]
+\proofhead $m=1$ は指数分布の尾の公式である．$m>1$ のとき $\Gamma(m)=(m-1)!$ と部分積分から
+\[\int_t^\infty\frac{\lambda^m}{(m-1)!}x^{m-1}e^{-\lambda x}\dd x=\frac{(\lambda t)^{m-1}}{(m-1)!}e^{-\lambda t}+\int_t^\infty\frac{\lambda^{m-1}}{(m-2)!}x^{m-2}e^{-\lambda x}\dd x.\]
+帰納法で得る．右辺は確率論 I のPoisson分布 $\operatorname{Poisson}(\lambda t)$ が $m-1$ 以下となる確率でもある．この恒等式は分布の計算として成立し，確率過程を仮定しない．\proofend
+\statement{例題}{（指数標本の比）} 率 $\lambda$ の指数分布の独立二標本 $X,Y$ に対して $X/(X+Y)$ は一様分布に従い，和 $X+Y$ から独立である．これは $a=b=1$ の加法性から従う．例えば $c>0$ に対して $\Pp(X>cY)=1/(1+c)$ である．同じ率をもつことが，この確率から未知率が消える理由である．
+\statement{命題}{（複数のGamma変数の比）} $m\ge2$ とし，$X_1,\ldots,X_m$ が独立な同率Gamma分布 $\operatorname{Gamma}(a_i,\lambda)$ に従うとする．$S=\sum_iX_i$ と $U_i=X_i/S$ ($i=1,\ldots,m-1$) は独立である．$S\sim\operatorname{Gamma}(\sum_i a_i,\lambda)$ であり，$U$ の密度は $u_i>0$，$\sum_{i<m}u_i<1$ の上で
+\[\frac{\Gamma(\sum_i a_i)}{\prod_i\Gamma(a_i)}\prod_{i=1}^m u_i^{a_i-1},\qquad u_m=1-\sum_{i<m}u_i.\]
+\proofhead 逆変換は $x_i=su_i$ ($i<m$)，$x_m=s(1-\sum_{i<m}u_i)$ である．Jacobianの $u_i$ に関する列は $s(e_i-e_m)$ であり，$s$ に関する列は $u$ である．各 $u_i$ 列から $s$ をくくり，全ての行を最後の行に加える操作により行列式の絶対値が $s^{m-1}$ となる．従って積密度は
+\[\frac{\lambda^{\sum a_i}}{\prod\Gamma(a_i)}s^{\sum a_i-1}e^{-\lambda s}\prod u_i^{a_i-1}.\]
+$s$ に関する積分はGamma積分で与えられ，$U$ の密度の規格化は全積分1から従う．二因子がそれぞれ規格化されていることから独立性も従う．これは二変数のBeta積分の拡張である．\proofend
+\statement{問}{（Beta分布）} $U$ の上の密度から $\E U=a/(a+b)$，$\Var U=ab/((a+b)^2(a+b+1))$ を導け．
+\statement{問}{（逆モーメント）} $Y\sim\chi^2_k$ に対し $\E Y^{-1}$ が有限である条件と値を求めよ．
