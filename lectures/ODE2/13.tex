@@ -31,6 +31,14 @@
 \[c_1\norm x^2\le V(t,x)\le c_2\norm x^2,\qquad \partial_t V+D_xVf\le-c_3\norm x^2\quad(\norm x\le R)\]
 が全時刻で成立するとする．$f(t,0)=0$ と仮定すれば，原点は初期時刻によらず局所指数安定である．
 \proofhead 解に沿って連鎖律を適用すると $V'\le-(c_3/c_2)V$ である．積分因子によって $V(t,x(t))\le\e^{-c_3(t-s)/c_2}V(s,x(s))$ を得る．$\norm{x(s)}<R\sqrt{c_1/c_2}/2$ と選べば解は球から出ず，有限時間のコンパクトな管で延長できる．従って第13回の二次評価と同じ指数率を初期時刻によらず得る．\proofend
-\statement{例題}{（勾配系）} $W:\R^n\to\R$ を $C^2$ 級とし，$x'=-\nabla W(x)$ を考える．$p$ が $W$ の厳密な局所最小点なら $V(x)=W(x)-W(p)$ は近傍で正定値である．$\dot V=-\norm{\nabla W(x)}^2\le0$ なので $p$ は安定である．さらに $p$ が近傍における唯一の臨界点なら $\dot V<0$ が $x\ne p$ で成立し，漸近安定である．Hessianが正定値ならTaylorの定理により二次の上下界と勾配の線形下界を得られ，指数安定である．\proofend
+\statement{例題}{（勾配系）} $W:\R^n\to\R$ を $C^2$ 級とし，$x'=-\nabla W(x)$ を考える．$p$ が $W$ の厳密な局所最小点なら $V(x)=W(x)-W(p)$ は近傍で正定値である．$\dot V=-\norm{\nabla W(x)}^2\le0$ なので $p$ は安定である．さらに $p$ が近傍における唯一の臨界点なら $\dot V<0$ が $x\ne p$ で成立し，漸近安定である．$D^2W(p)$ が正定値なら，連続性により小球内で $m I\le D^2W\le M I$ となる正定数 $m,M$ を取れる．線分積分で $m\norm{x-p}^2/2\le V(x)\le M\norm{x-p}^2/2$，また $\langle \nabla W(x),x-p\rangle\ge m\norm{x-p}^2$ を得る．Cauchy--Schwarzの不等式から $\norm{\nabla W(x)}\ge m\norm{x-p}$ であり，二次の評価を用いて指数安定性が従う．\proofend
+\statement{定理}{（非自律線形系の二次Lyapunov関数の構成）} $A(t)$ が連続かつ有界で，$x'=A(t)x$ が一様指数安定とする．
+\[P(t)=\int_t^\infty U(v,t)^t U(v,t)\dd v\]
+と置けば，$P$ は $C^1$ 級の対称行列関数であり，時刻によらない $m,M>0$ について $mI\le P(t)\le MI$ が成立し，
+\[P'(t)+A(t)^tP(t)+P(t)A(t)=-I\]
+を満たす．逆にこの条件を満たす $P$ があれば系は一様指数安定である．ここで行列の上付き $t$ は転置を表す．
+\proofhead 一様指数評価から積分は絶対収束し，$x^tP(t)x\le C^2\norm x^2/(2\alpha)$ となる．$L=\sup\norm A$ として逆向き基本変換を評価すると，$v\in[t,t+1]$ で $\norm{U(v,t)x}\ge\e^{-L}\norm x$ だから $x^tP(t)x\ge\e^{-2L}\norm x^2$ である．正則性は無限積分を直接微分せずに示す．固定時刻 $s$ について $X(t)=U(t,s)$ とおくと，合成則から
+\[X(t)^tP(t)X(t)=\int_t^\infty X(v)^tX(v)\dd v.\]
+右辺は基本定理から $C^1$ 級で，微分は $-X(t)^tX(t)$ である．$X$ が可逆な $C^1$ 級行列なので $P$ も $C^1$ 級である．左辺を微分し $X'=AX$ を代入すると行列方程式が得られる．逆方向は $V(t,x)=x^tP(t)x$ と置けば，$m\norm x^2\le V\le M\norm x^2$，解に沿う微分が $-\norm x^2$ である．本回の時間依存Lyapunov評価により一様指数安定である．\proofend
 \statement{問}{（行列方程式の計算）} $A=\begin{pmatrix}-2&1\\0&-3\end{pmatrix}$ に対して $Q=I$ のLyapunov行列方程式を解き，正定値性を確かめよ．
 \statement{問}{（非線形安定性）} $x'=-x+y$，$y'=-x-y^3$ の原点について $V=(x^2+y^2)/2$ を用いて安定性・漸近安定性を調べよ．

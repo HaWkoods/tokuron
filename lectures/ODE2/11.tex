@@ -29,5 +29,11 @@ $B$ のJordan標準形から $\sigma(\exp(PB))=\{\e^{P\lambda}:\lambda\in\sigma(
 \[x_*(t)=\int_{-\infty}^t U(t,v)b(v)\dd v\]
 で表される．
 \proofhead 指数評価から積分は絶対収束し，$\sup_t\norm{x_*(t)}\le CB/\alpha$ である．基本変換の合成則から任意の $s<t$ について $x_*(t)=U(t,s)x_*(s)+\int_s^t U(t,v)b(v)\dd v$ が成立する．定数変化法により解である．二つの有界解の差 $w$ は斉次解で，任意の $s<t$ に対し $\norm{w(t)}\le C\e^{-\alpha(t-s)}\sup_v\norm{w(v)}$．$s\to-\infty$ とすれば零である．係数・入力が周期的なら時間平行移動した解も有界なので一意性から周期性が従う．\proofend
+\statement{定理}{（積分評価による一様指数安定性）} $\sup_t\norm{A(t)}\le L$ とする．ある $K>0$ が存在して任意の $s\in\R$ と $v\in\R^n$ について
+\[\int_s^\infty\norm{U(t,s)v}^2\dd t\le K\norm v^2\]
+が成立することと，一様指数安定性は同値である．
+\proofhead 一様指数安定なら積分は $C^2/(2\alpha)$ 倍以下である．逆に $x(t)=U(t,s)v$ とし $E(t)=\int_t^\infty\norm{x(r)}^2\dd r$ と置く．合成則により仮定を初期時刻 $t$ に適用すると $E(t)\le K\norm{x(t)}^2$ である．広義積分の収束と基本定理から $E'(t)=-\norm{x(t)}^2\le-E(t)/K$．従って $E(t)\le K\norm v^2\e^{-(t-s)/K}$ となる．一方，逆向き基本変換のノルム評価から $r\ge t$ に対し $\norm{x(r)}\ge\e^{-L(r-t)}\norm{x(t)}$ である．特に
+\[E(t)\ge\int_t^{t+1}\norm{x(r)}^2\dd r\ge\e^{-2L}\norm{x(t)}^2.\]
+両評価を合わせれば $\norm{U(t,s)}\le\e^L\sqrt{K}\e^{-(t-s)/(2K)}$ である．初期時刻に依存しない積分の上界が，初期時刻に依存しない減衰率を与える．\proofend
 \statement{問}{（周期系の境界）} $\sup_{t\ge s}\norm{U(t,s)}<\infty$ が $s$ によらない定数で成立する条件を $M$ のJordan標準形で述べよ．
 \statement{問}{（摂動の影響）} 定数行列 $A$ が $s(A)<0$ を満たすとき，十分小さい行列ノルムの摂動に対し安定性が保存されることを示せ．

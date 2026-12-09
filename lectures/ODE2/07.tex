@@ -30,5 +30,11 @@
 \solutionhead $A=p$，$B=x(t)$，$Dz=0$，$\lambda(T)=a\e^{pT}-d$ である．従って $\lambda(t)=\e^{p(T-t)}(a\e^{pT}-d)$ となり
 \[J'(p)=\int_0^T\e^{p(T-t)}(a\e^{pT}-d)a\e^{pt}\dd t=T a\e^{pT}(a\e^{pT}-d).\]
 明示解を微分しても同じ結果を得る．非線形系では明示解が得られない場合にもこの方法が適用できる．\proofend
+\statement{命題}{（積分型観測量と随伴）} $J(p)=g(x(T,p),p)+\int_s^T L(t,x(t,p),p)\dd t$ とする．$L,D_xL,D_pL$ は連続，$g$ は $C^1$ 級であるとする．随伴方程式を
+\[\lambda'=-A^t\lambda-(D_xL)^t,\qquad \lambda(T)=(D_xg)^t\]
+とすれば，
+\[D_pJ=D_pg+\lambda(s)^tDz(p)+\int_s^T\{D_pL+\lambda^tB\}\dd t.\]
+ここで $g$ の微分は終端点，$L$ の微分は基準軌道上で評価する．
+\proofhead パラメータの変分方程式とコンパクト区間上での連続微分から，積分記号下の微分ができる．従って $D_pJ=D_pg+\lambda(T)^t Z(T)+\int_s^T(D_xL\,Z+D_pL)\dd t$ である．積の微分は $(\lambda^tZ)'=\lambda^tB-D_xL\,Z$ であるから，これを積分して $D_xL\,Z$ の項を消去する．\proofend
 \statement{問}{（感度）} $x'=p-x^2$，$x(0)=z$ の $p$ 微分が満たす方程式と積分表示を求めよ．
 \statement{問}{（二階変分の対称性）} 二階変分方程式の右辺を用いて $W[h,k]=W[k,h]$ を直接確認せよ．

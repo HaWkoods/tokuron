@@ -30,5 +30,9 @@
 \solutionhead Cayley--Hamiltonの定理（線形代数学 II）より $B^2=dI$ である．従って偶奇の項に分ければ
 \[\exp(tA)=\e^{t\operatorname{tr}(A)/2}\{c_d(t)I+s_d(t)B\},\]
 ただし $d>0$ なら $c_d(t)=\cosh(\sqrt d\,t),\ s_d(t)=\sinh(\sqrt d\,t)/\sqrt d$，$d=0$ なら $c_d=1,s_d=t$，$d<0$ なら $c_d=\cos(\sqrt{-d}\,t),s_d=\sin(\sqrt{-d}\,t)/\sqrt{-d}$ である．固有値が重なる場合にも同じ式の極限が成立する．例えば減衰振動のコンパニオン行列 $A=\begin{pmatrix}0&1\\-\omega^2&-2c\end{pmatrix}$ では $d=c^2-\omega^2$ となり，過減衰・臨界減衰・不足減衰の三区分が得られる．\proofend
+\statement{例題}{（固有値を用いない指数の計算）} $A^2-3A+2I=0$ を満たす行列の指数を計算せよ．
+\solutionhead $P=2I-A$，$Q=A-I$ とおけば $P+Q=I$，$P^2=P$，$Q^2=Q$，$PQ=QP=0$ であり，$A=P+2Q$ である．従って $A^k=P+2^kQ$（$k\ge0$）となるから
+\[\exp(tA)=\e^t(2I-A)+\e^{2t}(A-I).\]
+行列の成分や固有ベクトルを計算する必要はない．一般に $m_A$ が相異なる一次因子の積である場合も，Lagrange補間によって各固有値に対応する射影を多項式として構成できる．\proofend
 \statement{問}{（余剰項）} $\norm{A}\le R$ なら $\norm{\exp A-\sum_{k=0}^N A^k/k!}\le \e^R R^{N+1}/(N+1)!$ を示せ．
 \statement{問}{（直交性）} 実行列 $A$ が $A^t=-A$ を満たすなら $\exp(tA)$ が直交行列になることを示せ．

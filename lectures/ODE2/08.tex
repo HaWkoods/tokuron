@@ -22,5 +22,7 @@
 \proofhead $X(t+P)=X(t)M$ に固有ベクトルを代入する．第二式は $w(t+P)=\e^{-\lambda(t+P)}\mu x(t)=w(t)$ から従う．\proofend
 \statement{例題}{（実対数が存在しないモノドロミー）} $2\times2$ 実行列 $M=\operatorname{diag}(-2,-1/2)$ は実行列の指数として表せない．
 \solutionhead もし $M=\exp B$ なら $B$ は自身の指数と可換である．$M$ の二つの固有値が異なるため，$B$ は各一次元実固有空間を保ち，この基底で実対角行列になる．その指数の対角成分は正だから矛盾する．この行列は実周期係数系のモノドロミーとして実現可能である．実際 $J=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$，$D=\operatorname{diag}(\log 2,-\log 2)$ とし，$X(t)=\exp(\pi tJ)\exp(tD)$ と置く．$X(0)=I,X(1)=M$ であり，$A(t)=X'(t)X(t)^{-1}=\pi J+\exp(\pi tJ)D\exp(-\pi tJ)$ は $1$ 周期である（$\exp(\pi J)=-I$）．従って複素化の必要性は単なる技術上の問題ではない．\proofend
+\statement{命題}{（実係数系の二周期分解）} $A(t)$ が実行列値ならば，実行列 $B$ と可逆な実 $2P$ 周期行列関数 $Q$ によって $X(t)=Q(t)\exp(tB)$ と表せる．
+\proofhead $M^2$ の実対数を構成する．実Jordan分解の実固有値ブロック $J=\mu(I+N)$（$\mu\in\R\setminus\{0\}$，$N$ 冪零）では $C=2\log|\mu| I+2\sum_{j=1}^{r-1}(-1)^{j+1}N^j/j$ と置けば $\exp C=J^2$ である．非実固有値のブロックは共役な組で現れる．一方のブロックの対数 $C_J$ を第8回の構成で選び，他方にはその複素共役を選ぶ．組の上の作用素 $2C_J\oplus2\overline{C_J}$ は複素共役と可換だから実部分空間を保ち，その指数は対応する $M^2$ の制限である．全ブロックを合わせて実行列 $C$ で $\exp C=M^2$ を得る．$B=C/(2P)$ と置けば $Q(t)=X(t)\exp(-tB)$ は $X(t+2P)=X(t)M^2$ によって $2P$ 周期となる．実係数の問題で複素化を避けたい場合には周期を倍にすることができる．\proofend
 \statement{問}{（行列式）} $\det M=\exp(\int_0^P\operatorname{tr}A(t)\dd t)>0$ を示せ．
 \statement{問}{（共鳴）} $x''+x=\cos t$ に $2\pi$ 周期解が存在しないことを基本変換から示せ．

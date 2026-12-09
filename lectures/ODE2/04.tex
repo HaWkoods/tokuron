@@ -3,7 +3,7 @@
 \statement{命題}{（指数の差の積分表示）} $A,B$ を同じ大きさの行列，$t\ge0$ とすると
 \[\exp(tB)-\exp(tA)=\int_0^t\exp((t-s)A)(B-A)\exp(sB)\dd s.\]
 \proofhead $H(s)=\exp((t-s)A)\exp(sB)$ を微分する．$A$ は第一因子と，$B$ は第二因子と可換である．従って $H'(s)=\exp((t-s)A)(B-A)\exp(sB)$ となり，積分して結論を得る．\proofend
-\statement{系}{（指数の連続性）} $\norm A,\norm B\le M$ のとき $\norm{\exp(tA)-\exp(tB)}\le t\e^{tM}\norm{A-B}$ である．
+\statement{系}{（指数の連続性）} $\norm A,\norm B\le M$，$t\ge0$ のとき $\norm{\exp(tA)-\exp(tB)}\le t\e^{tM}\norm{A-B}$ である．
 \proofhead 積分表示の各因子を作用素ノルムで評価する．\proofend
 \statement{定理}{（行列指数の全微分）} $A\mapsto\exp A$ の点 $A$ における微分は
 \[D\exp_A(H)=\int_0^1\exp((1-s)A)H\exp(sA)\dd s\]
@@ -18,7 +18,7 @@
 \proofhead $M=\sup\norm A$ とおく．帰納的に $\norm{P_k(t)}\le M^k(t-s)^k/k!$ であり，級数は一様に絶対収束する．一様収束による項別積分から，和 $U$ は $U(t)=I+\int_s^t A(v)U(v)\dd v$ を満たす．微分積分学の基本定理で $U'=AU$ を得るから，常微分方程式論 I の基本行列の一意性により結論を得る．\proofend
 \statement{系}{（可換な時間依存係数）} $A(t)A(v)=A(v)A(t)$ がすべての時刻で成立するなら $U(t,s)=\exp(\int_s^t A(v)\dd v)$ である．
 \proofhead $C(t)=\int_s^t A(v)\dd v$ と置くと $C(t)$ と $C'(t)=A(t)$ は可換である．行列指数の微分公式で $U'=A(t)U$，$U(s)=I$ が従う．\proofend
-\statement{例題}{（三角系の時間順序）} $A(t)=\begin{pmatrix}0&1\\t&0\end{pmatrix}$ のPeano--Baker級数の第二項までを $s=0$ で求めよ．
+\statement{例題}{（非可換系の時間順序）} $A(t)=\begin{pmatrix}0&1\\t&0\end{pmatrix}$ のPeano--Baker級数の第二項までを $s=0$ で求めよ．
 \solutionhead $P_1(t)=\begin{pmatrix}0&t\\t^2/2&0\end{pmatrix}$，$A(v)P_1(v)=\operatorname{diag}(v^2/2,v^2)$ から $P_2(t)=\operatorname{diag}(t^3/6,t^3/3)$．一方 $(\int_0^t A)^2/2=\operatorname{diag}(t^3/4,t^3/4)$ となる．時間順序が異なる行列積を生じるため，一般の時間依存係数を単に積分して指数を取ることはできない．\proofend
 \statement{命題}{（短時間の基本変換と時間順序）} $A$ が連続であるとき，$U(s+h,s)=I+hA(s)+o(h)$ である．さらに $A$ が $C^1$ 級なら
 \[U(s+h,s)=I+hA(s)+\frac{h^2}{2}\{A'(s)+A(s)^2\}+o(h^2).\]
