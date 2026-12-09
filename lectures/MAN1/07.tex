@@ -1,0 +1,30 @@
+\lecture{接空間：曲線による構成}
+多様体の点を引いたり足したりする演算は一般には定義されない．そこで点を通る曲線の一次の変化を座標により測り，その座標独立性を確かめる．
+\defn{接ベクトル}{点 $p\in M$ を通る滑らかな曲線 $c:(-\epsilon,\epsilon)\to M$，$c(0)=p$ を考える．定義区間は曲線ごとに異なってよく，必要に応じて原点の近傍に縮める．二曲線 $c,d$ を，ある座標 $\varphi$ で $(\varphi c)'(0)=(\varphi d)'(0)$ が成り立つとき同値とする．同値類全体を $T_pM$ と書く．}
+\prop{同値関係の内在性}{この条件は座標に依存せず，同値関係となる．}
+\proofhead 別の座標 $\psi$ に移ると速度は $D(\psi\varphi^{-1})_{\varphi(p)}$ によって変換される．この線形写像は可逆であるから，速度の一致は同値である．同値関係の三性質は一つの座標での等号から従う．\proofend
+\thm{接空間の線形構造}{$T_pM$ は自然な $n$ 次元実線形空間である．座標による写像
+\[v_\varphi:T_pM\to\R^n,\qquad [c]\mapsto(\varphi c)'(0)\]
+は線形同型である．}
+\proofhead 定義により単射である．任意の $a\in\R^n$ に対して曲線 $c(t)=\varphi^{-1}(\varphi(p)+ta)$ が十分小さい $t$ で定義され，その像は $a$ である．この全単射により $\xi+\zeta=v_\varphi^{-1}(v_\varphi(\xi)+v_\varphi(\zeta))$，$\lambda\xi=v_\varphi^{-1}(\lambda v_\varphi(\xi))$ と定める（ここで $v_\varphi$ は座標による写像の名称である）．別座標 $\psi$ では $v_\psi=L\circ v_\varphi$，$L=D(\psi\varphi^{-1})_{\varphi(p)}$ である．$L$ の線形性により，例えば $v_\psi(\xi+\zeta)=v_\psi(\xi)+v_\psi(\zeta)$ となるから，線形演算は座標に依存しない．\proofend
+\defn{座標基底}{$v_\varphi$ による標準基底 $e_i$ の逆像を $\partial/\partial x^i|_p$ と書く．}
+\prop{基底の変換則}{座標 $x,y$ について
+\[\left.\frac{\partial}{\partial x^i}\right|_p=\sum_j\frac{\partial y^j}{\partial x^i}(p)\left.\frac{\partial}{\partial y^j}\right|_p.\]}
+\proofhead 左辺を $y$ 座標で表すと座標変換の微分の第 $i$ 列になる．\proofend
+\prob{極座標}{$\R^2\setminus\{0\}$ の局所極座標 $(r,\theta)$ に対し接基底をCartesian座標で求めよ．}
+\solutionhead $x=r\cos\theta,y=r\sin\theta$ を微分して
+\[\partial_r=\cos\theta\,\partial_x+\sin\theta\,\partial_y,\qquad
+\partial_\theta=-r\sin\theta\,\partial_x+r\cos\theta\,\partial_y.\]
+係数行列の行列式は $r$ で非零である．\proofend
+\prob{積の接空間}{$T_{(p,q)}(M\times N)\simeq T_pM\oplus T_qN$ を示せ．}
+\solutionhead 曲線の二成分を取る写像 $[c]\mapsto([c_1],[c_2])$ は積座標で速度を二成分に分割する写像に一致する．従って線形同型である．\proofend
+\prop{開部分の接空間}{開部分多様体 $U\subset M$ と $p\in U$ に対して $T_pU$ は $T_pM$ と自然に同一視される．}
+\proofhead $p$ を通る曲線は連続であるから，十分小さい定義区間に制限すれば $U$ に含まれる．座標の制限では速度が変わらないため，両接空間の同値類は一対一に対応する．座標における線形構造も一致する．\proofend
+\prob{球面の立体射影の速度}{北極を除いた球面の逆立体射影を $X(y)$ とする．$y$ での速度 $a$ に対する周囲空間の速度を求めよ．}
+\solutionhead $s=1+|y|^2$ と書くと $X(y)=(2y/s,1-2/s)$ である．線分 $y+ta$ に沿って微分すると
+\[DX_y(a)=\left(\frac{2a}{s}-\frac{4y\langle y,a\rangle}{s^2},\frac{4\langle y,a\rangle}{s^2}\right).\]
+恒等式 $|X(y)|^2=1$ を微分すると $\langle X(y),DX_y(a)\rangle=0$ である．また $\varphi_N X=\id$ だからこの微分は単射である（$\varphi_N$ は周囲の分母非零の開集合に拡張できる）．従ってこの速度の像は $X(y)$ の直交補空間全体と一致する．これは抽象接空間を従来の曲面の接平面と比較する具体例である．\proofend
+\prop{速度を指定した曲線の存在}{任意の $v\in T_pM$ は $\R$ 全体で定義された滑らかな曲線の原点での速度としても表せる．}
+\proofhead 中心化座標の像に $\overline{B_r(0)}$ を含め，$a=v_\varphi(v)$ とする．$a\ne0$ なら $\delta|a|<r$ となる $\delta>0$ を選び，$t\mapsto\varphi^{-1}(\delta\tanh(t/\delta)a)$ と置く．像は座標内にあり，原点での微分は $a$ である．$a=0$ なら定数曲線でよい．\proofend
+\ques{速度の再パラメータ化}{$c(\alpha(t))$ の速度を $[c]$ と $\alpha'(0)$ で表せ．ただし $\alpha(0)=0$ とする．}
+\ques{座標変換}{立体射影間の変換 $y\mapsto y/|y|^2$ の微分を計算せよ．}

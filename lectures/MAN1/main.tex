@@ -1,0 +1,41 @@
+% !TeX program = pLaTeX
+\documentclass[a4paper,11pt,nomag,dvipdfmx]{jsarticle}
+\input{../../tex/tokuron-preamble.tex}
+\usepackage{lmodern}
+\renewcommand{\lecture}[1]{\par\Needspace{7\baselineskip}\section{#1}}
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\defn}[2]{\statement{定義}{（#1）}#2}
+\newcommand{\prop}[2]{\statement{命題}{（#1）}#2}
+\newcommand{\thm}[2]{\statement{定理}{（#1）}#2}
+\newcommand{\cor}[2]{\statement{系}{（#1）}#2}
+\newcommand{\ex}[2]{\statement{例}{（#1）}#2}
+\newcommand{\prob}[2]{\statement{例題}{（#1）}#2}
+\newcommand{\ques}[2]{\statement{問}{（#1）}#2}
+\tokuronheader{多様体論 I}
+\title{多様体論 I\\\large 学部2年次後期・全15回（第2稿・改訂確認版・執筆中）}
+\author{特論}
+\date{2026年12月9日}
+\begin{document}
+\maketitle
+\noindent\textbf{前提科目}\quad 微分積分学 II，線形代数学 II，位相空間論，曲線と曲面およびそれらの先行科目．
+
+\noindent\textbf{到達目標}\quad 局所座標から滑らかな構造を構成し，接空間と写像の微分を内在的に定義する．逆写像定理，定階数定理，正則値定理を通じて，多様体の局所構造を明らかにし，具体的な幾何学的対象の次元と接空間を計算する．本講では境界のない有限次元実多様体のみを扱う．接束・微分形式・積分は多様体論 II に譲る．
+
+\noindent 本稿は第2稿であり，形式検証の実行・全項目の意味照合・独立査読は未完了である．
+\begingroup\small\tableofcontents\endgroup
+\input{01.tex}\input{02.tex}\input{03.tex}\input{04.tex}\input{05.tex}\input{06.tex}\input{07.tex}\input{08.tex}\input{09.tex}\input{10.tex}\input{11.tex}\input{12.tex}\input{13.tex}\input{14.tex}\input{15.tex}
+\begin{thebibliography}{9}
+\bibitem{lee} J. M. Lee, \textit{Introduction to Smooth Manifolds}, 2nd ed., Springer, 2013, Chapters 1--5.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,46 @@
+\lecture{写像の微分}
+接空間の構成により，各点に線形空間が対応した．次は滑らかな写像に対して，これらの線形空間の間にどのような写像が誘導されるかを調べる．
+\defn{接写像}{滑らかな写像 $F:M\to N$ に対して
+\[\dd F_p:T_pM\to T_{F(p)}N,\qquad [c]\mapsto[F\circ c]\]
+と定める．}
+\thm{微分の座標表示}{接写像は代表元の選択に依存しない線形写像であり，座標基底に関する行列は $D(\psi F\varphi^{-1})_{\varphi(p)}$ である．}
+\proofhead 曲線の速度を座標で計算すれば
+\[(\psi Fc)'(0)=D(\psi F\varphi^{-1})_{\varphi(p)}(\varphi c)'(0).\]
+右辺は曲線の同値類だけに依存し，速度に関して線形である．従って接写像は代表曲線の選び方によらず，両座標で線形である．\proofend
+\prop{導分による表示}{$v\in T_pM$ を導分と同一視すると $(\dd F_pv)(g)=v(g\circ F)$ である．}
+\proofhead 曲線の代表 $c$ を取ると両辺は $(gFc)'(0)$ である．\proofend
+\thm{連鎖律}{滑らかな写像 $F:M\to N,G:N\to P$ に対し
+\[\dd(G\circ F)_p=\dd G_{F(p)}\circ\dd F_p,\qquad \dd(\id_M)_p=\id_{T_pM}.\]}
+\proofhead 任意の曲線の同値類に両辺を作用させれば一致する．\proofend
+\cor{微分同相の微分}{微分同相 $F$ の微分は線形同型であり，逆は $\dd(F^{-1})_{F(p)}$ である．特に非空な微分同相多様体の次元は等しい．}
+\proofhead 二つの合成が恒等写像であることに連鎖律を適用する．\proofend
+\prob{行列積の微分}{行列積 $m(A,B)=AB$ の微分を求めよ．}
+\solutionhead Euclid空間の接空間を同じ線形空間と同一視する．
+\[(A+tH)(B+tK)=AB+t(HB+AK)+t^2HK\]
+より $\dd m_{(A,B)}(H,K)=HB+AK$ である．\proofend
+\prob{逆行列の微分}{逆行列写像 $i:\GL_n(\R)\to\GL_n(\R)$ の微分を求めよ．}
+\solutionhead 恒等式 $Ai(A)=I$ を微分すると $Hi(A)+A\dd i_A(H)=0$ である．よって $\dd i_A(H)=-A^{-1}HA^{-1}$．\proofend
+\prop{座標の変更と微分行列}{始域・終域の座標をそれぞれ $x,y$ から $\widetilde x,\widetilde y$ へ変えると，微分行列 $A$ は
+\[\widetilde A=D(\widetilde y y^{-1})\,A\,D(x\widetilde x^{-1})\]
+へ変換される．各微分は対応する点で評価する．}
+\proofhead 第4回の座標表示の変換公式をEuclid空間の連鎖律で微分する．左右の行列は可逆だから，階数・単射性・全射性は保存される．\proofend
+\prob{実射影空間への写像の核}{自然な写像 $q$ の微分を求めよ．}
+\solutionhead $x_i\ne0$ なる $i$ を選ぶと，射影座標において第 $j$ 成分（$j\ne i$）は $x_j/x_i$ である．従って $v$ の像の各成分は
+\[\frac{x_i v_j-x_jv_i}{x_i^2}.\]
+これらがすべて零であることと $v_j=(v_i/x_i)x_j$ が全成分で成立することは同値である．よって核は $\R x$，階数は $n$ である．スカラー倍の方向は射影点を変えないという事実を線形化した結果である．\proofend
+\prop{積写像の微分}{$F:M\to N,G:M\to P$ に対し $H=(F,G)$ とおけば，積の接空間の同一視の下で $\dd H_p(v)=(\dd F_p(v),\dd G_p(v))$ となる．}
+\proofhead 代表曲線を $H$ に合成して各成分を取ればそれぞれ $Fc,Gc$ となる．\proofend
+\prop{芽の引き戻しと接写像}{$F:M\to N$ が滑らかで $q=F(p)$ ならば，合成は線形写像
+\[\overline{F^*}:\mathfrak m_q/\mathfrak m_q^2\longrightarrow\mathfrak m_p/\mathfrak m_p^2,\qquad [g]\longmapsto[g\circ F]\]
+を定める．第8回の同型の下で接写像 $\dd F_p$ はこの写像の双対写像に一致する．}
+\proofhead 芽の代表が $q$ の近傍で一致すれば，連続性によりその合成は $p$ の近傍で一致する．$g(q)=0$ ならば $(gF)(p)=0$ であり，積と有限和は合成により保存されるので $\mathfrak m_q^2$ は $\mathfrak m_p^2$ に移る．したがって商写像は定義できる．$v\in T_pM$ に対して，対応する汎関数 $\ell_v$ は $[f]\mapsto v(f)$ であった．任意の $g\in\mathfrak m_q$ について
+\[(\overline{F^*}^{\, *}\ell_v)([g])=\ell_v([g\circ F])=v(g\circ F)=(\dd F_pv)(g)\]
+となる．最後の等式は導分による接写像の表示である．したがって二つの線形写像は一致する．微分を写像の一次情報として理解する別の方法が得られた．\proofend
+\prob{Grassmann座標における射影の微分}{第3回のグラフ座標で $E$ に対応する点 $A=0$ において，写像 $L\mapsto P_L$ の微分を求めよ．}
+\solutionhead $A=tH$ として第3回の表示を用いると
+\[P(t)=\begin{pmatrix}I\\tH\end{pmatrix}(I+t^2H^tH)^{-1}\begin{pmatrix}I&tH^t\end{pmatrix}.\]
+中央の因子の微分は原点で零である．従って
+\[P'(0)=\begin{pmatrix}0&H^t\\H&0\end{pmatrix}.\]
+この表示は $H$ に関して単射である．すなわち $T_EG_k(\R^n)$ の速度を行列に移すと，$E$ と $E^\perp$ を結ぶ非対角ブロックのみが自由になる．第15回ではこのような行列の速度を制約式の微分からも求める．\proofend
+\ques{座標変換と階数}{座標表示のJacobi行列の階数が座標によらないことを示せ．}
+\ques{二次形式の微分}{$B$ を対称行列とする．第4回の射影関数 $f_B$ を商写像と合成した関数の微分を計算し，$x$ 方向で零になることを確かめよ．}

@@ -66,6 +66,9 @@
 
 ## 公開レジュメ
 
+- [多様体論Ⅰ（第2稿・改訂確認版・A4・32頁・全15回）](docs/pdf-revised/MAN1.pdf) — [原稿](lectures/MAN1/main.tex) — [改訂・公開記録](verification/drafts/MAN1-pdf-revision-002.md)。全211知識項目の意味照合・全対象形式検証・先行参照の意味監査・独立数学査読は未完了。正式完成版ではない。
+
+
 - [複素解析学Ⅰ（第2稿・改訂確認版・A4・37頁・全15回）](docs/pdf-revised/CX1.pdf) — [原稿](lectures/CX1/main.tex) — [改訂・公開記録](verification/drafts/CX1-pdf-revision-002.md)。先行開発Lean17宣言の実行・公理監査は成功。全242知識項目の意味照合・全対象形式検証・先行参照の意味監査・独立数学査読は未完了。正式完成版ではない。
 
 - [解析学Ⅱ（初稿確認版・A4・30頁・全15回）](docs/pdf-revised/ANA2.pdf) — [原稿](lectures/ANA2/main.tex) — [制作・公開記録](verification/drafts/ANA2-pdf-draft-review.md)。先行開発Lean27宣言の実行・公理監査は成功。全225知識項目の意味照合・全対象形式検証・先行参照照合・独立数学査読は未完了。正式完成版ではない。

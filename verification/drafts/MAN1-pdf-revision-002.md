@@ -9,3 +9,6 @@
 - 初稿で本文・実ソースを参照した Lee, Introduction to Smooth Manifolds, 2nd ed., Chapters 1–5 および Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842 の関連論証を継承。新規増補は独自の数学的論証。新規項目別の資料照合・先行形式化・Lean実行と公理監査・独立数学査読は未完了。
 - PDF blob 9138c88308bbf3c0098c5d3f2c5cedd2aa65e4e9、main.tex blob 5367b56fb058b3f67d2ceda90e605952ddb3ed69。
 - チャット成果物 MAN1-revised.pdf と MAN1-revised-source.zip（全16 TeX、共通依存、暫定知識台帳、改訂記録）。ローカルから git ls-remote を試行したが Could not resolve host: github.com。GitHub上の原稿・PDF本体の保存は未完了。公開指示なし。正式完成版ではない。
+
+## 第2稿の先行公開（2026-12-09）
+ユーザーの公開指示により、検査済み32頁PDFと同一のblob 9138c88308bbf3c0098c5d3f2c5cedd2aa65e4e9 を docs/pdf-revised/MAN1.pdf に反映する。ローカルの直接Git接続はDNS解決不能だったため、非公開の一時Driveファイルを中継しGitHub連携により元ファイルを転送。原稿16ファイル、暫定台帳211件の原文・行範囲・blobを確認。共通preamble/layoutの内容も現行版と一致。原稿・PDFの数学的内容は改変しない。台帳・README・閲覧サイトを同期し、確認版・執筆中として公開。正式版 docs/pdf/MAN1.pdf は作成しない。全形式検証、意味照合、独立査読は未完了。GitHub Pagesの実配信確認は別途行う。
