@@ -1,0 +1,26 @@
+\lecture{周期係数線形系とFloquet理論}
+定数係数の場合には指数行列の固有値が長時間の挙動を決める．時間依存係数が周期的な場合には，一周期の基本変換に情報を集約できる．以下 $A(t)$ は全実数上で連続な $P$ 周期行列関数（$P>0$）とする．
+\statement{命題}{（基本変換の周期性）} $U(t+P,s+P)=U(t,s)$ が成立する．$X(t)=U(t,0)$，$M=X(P)$ とおくと
+\[X(t+P)=X(t)M,\qquad X(t+kP)=X(t)M^k\quad(k\in\mathbb Z).\]
+\proofhead 時刻を $P$ 移動した基本変換は元の方程式と同じ初期条件を満たすから，一意性により第一式が成立する．基本変換の合成則から $X(t+P)=U(t+P,P)U(P,0)=X(t)M$．$M$ は可逆なので正負の整数について反復できる．\proofend
+\statement{定義}{（モノドロミー行列と乗数）} $M=U(P,0)$ をモノドロミー行列，その複素固有値をFloquet乗数という．
+\statement{命題}{（時間原点への非依存性）} 任意の $s\in\R$ に対して $U(s+P,s)=X(s)MX(s)^{-1}$ である．従って乗数は時間原点に依存しない．
+\proofhead $U(s+P,s)=X(s+P)X(s)^{-1}$ と前命題を用いる．\proofend
+\statement{命題}{（複素可逆行列の対数）} 任意の複素可逆行列 $M$ に対し $\exp C=M$ を満たす複素行列 $C$ が存在する．
+\proofhead 線形代数学 II のJordan標準形を用いる．各ブロック $J=\mu(I+N)$（$\mu\ne0$，$N^r=0$）について複素数 $c$ を $\e^c=\mu$ となるように選び，
+\[C_J=cI+\sum_{j=1}^{r-1}(-1)^{j+1}\frac{N^j}{j}\]
+とする．スカラーの冪級数 $\exp(\log(1+z))=1+z$ の次数 $r-1$ 以下の係数は一致する．これは原点近傍の実変数について $\log(1+z)$ の級数を幾何級数の項別積分で得て指数級数に代入しても確認できる．冪零行列に代入すれば $N^r$ 以上は消えるので，有限式の指数は $I+N$ となる．$cI$ と可換であるから $\exp C_J=J$．各ブロックを合わせ相似変換で戻せばよい．\proofend
+\statement{定理}{（Floquetの分解）} 複素行列 $B$ と可逆な $P$ 周期 $C^1$ 級行列関数 $Q(t)$ が存在して
+\[X(t)=Q(t)\exp(tB),\qquad Q(0)=I\]
+となる．変数変換 $x=Q(t)y$ は複素化された元の斉次系を $y'=By$ へ移す．
+\proofhead $\exp(PB)=M$ を満たす $B$ を前補題で選び，$Q(t)=X(t)\exp(-tB)$ と定める．$M$ と $\exp(-tB)$ は可換なので $Q(t+P)=Q(t)$．微分すれば $Q'=AQ-QB$ となり，$x=Qy$ を代入して $Qy'=QBy$ を得る．実係数でも $B,Q$ を実行列に選べるとは限らないので，ここでは複素化の上で述べている．\proofend
+\statement{例題}{（周期的なスカラー係数）} $x'=(a+b\sin t)x$ の $2\pi$ 周期のモノドロミー行列を求めよ．
+\solutionhead $X(t)=\exp(at+b(1-\cos t))$ より $M=\exp(2\pi a)$，$B=a$，$Q(t)=\exp(b(1-\cos t))$ とできる．周期的変動は有界な係数 $Q(t)$ に吸収され，増大・減衰の指数率は平均係数 $a$ によって決まる．\proofend
+\statement{例題}{（非斉次周期系の周期解）} $x'=A(t)x+b(t)$ で $A,b$ が $P$ 周期であるとする．
+\solutionhead 常微分方程式論 I の定数変化法から $x(P)=Mx(0)+d$，$d=\int_0^P U(P,v)b(v)\dd v$．$x(P)=x(0)$ は一意性によって周期性と同値なので，周期解の存在条件は $d\in\operatorname{Im}(I-M)$ である．存在すればその初期値の全体は $z_0+\ker(I-M)$ となる．$1$ が乗数でなければ唯一の周期解が存在する（常微分方程式論 I の第15回の問題の一般化）．\proofend
+\statement{命題}{（Floquet解の形）} $M$ の固有値 $\mu\ne0$ と固有ベクトル $v$ に対して $x(t)=X(t)v$ と置けば $x(t+P)=\mu x(t)$ となる．また $\e^{P\lambda}=\mu$ となる $\lambda\in\C$ を選べば $w(t)=\e^{-\lambda t}x(t)$ は $P$ 周期である．
+\proofhead $X(t+P)=X(t)M$ に固有ベクトルを代入する．第二式は $w(t+P)=\e^{-\lambda(t+P)}\mu x(t)=w(t)$ から従う．\proofend
+\statement{例題}{（実対数が存在しないモノドロミー）} $2\times2$ 実行列 $M=\operatorname{diag}(-2,-1/2)$ は実行列の指数として表せない．
+\solutionhead もし $M=\exp B$ なら $B$ は自身の指数と可換である．$M$ の二つの固有値が異なるため，$B$ は各一次元実固有空間を保ち，この基底で実対角行列になる．その指数の対角成分は正だから矛盾する．この行列は実周期係数系のモノドロミーとして実現可能である．実際 $J=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$，$D=\operatorname{diag}(\log 2,-\log 2)$ とし，$X(t)=\exp(\pi tJ)\exp(tD)$ と置く．$X(0)=I,X(1)=M$ であり，$A(t)=X'(t)X(t)^{-1}=\pi J+\exp(\pi tJ)D\exp(-\pi tJ)$ は $1$ 周期である（$\exp(\pi J)=-I$）．従って複素化の必要性は単なる技術上の問題ではない．\proofend
+\statement{問}{（行列式）} $\det M=\exp(\int_0^P\operatorname{tr}A(t)\dd t)>0$ を示せ．
+\statement{問}{（共鳴）} $x''+x=\cos t$ に $2\pi$ 周期解が存在しないことを基本変換から示せ．

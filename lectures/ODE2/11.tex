@@ -1,0 +1,33 @@
+\lecture{非自律線形系の一様安定性}
+非自律系では初期時刻 $s$ の選択により安定性の評価が変わり得る．係数 $A:\R\to M_n(\R)$ は連続とする．
+\statement{定義}{（一様指数安定）} $x'=A(t)x$ が一様指数安定であるとは，定数 $C,\alpha>0$ が存在し，
+\[\norm{U(t,s)}\le C\e^{-\alpha(t-s)}\qquad(s\le t)\]
+が成立することをいう．ここで $C,\alpha$ は初期時刻に依存しない．
+\statement{定理}{（有界な入力の評価）} 上の系が一様指数安定であり，連続入力 $b$ が $\norm{b(t)}\le B$ を満たすなら
+\[\norm{x(t)}\le C\e^{-\alpha(t-s)}\norm{x(s)}+\frac{CB}{\alpha}(1-\e^{-\alpha(t-s)}).\]
+さらに $b(t)\to0$ なら $x(t)\to0$ である．
+\proofhead 常微分方程式論 I「基本変換による表示」に上の指数評価を代入する．$b(t)\to0$ の場合，任意の $\epsilon>0$ に対し $T\ge s$ を $t\ge T$ で $\norm b<\epsilon$ となるよう選ぶ．$[s,T]$ の積分は指数減衰し，$[T,t]$ の積分は $C\epsilon/\alpha$ 以下である．$\epsilon$ の任意性から結論を得る．\proofend
+\statement{定理}{（一様指数安定性の小摂動）} 上の系が一様指数安定であり，$B(t)$ が連続で $\sup_t\norm{B(t)}\le\eta<\alpha/C$ なら $x'=(A(t)+B(t))x$ も一様指数安定である．
+\proofhead $U_{A+B}(t,s)=U_A(t,s)+\int_s^t U_A(t,v)B(v)U_{A+B}(v,s)\dd v$ は第4回の基本変換の摂動公式である．これは定数変化法を各列に適用しても得られる．$w(t)=\e^{\alpha(t-s)}\norm{U_{A+B}(t,s)}$ とおくと $w(t)\le C+C\eta\int_s^t w(v)\dd v$ となる．Grönwallの不等式より $w(t)\le C\e^{C\eta(t-s)}$ である．従って減衰率 $\alpha-C\eta>0$ を得る．\proofend
+\statement{定理}{（周期系の安定性）} $A$ が $P$ 周期ならば，$x'=A(t)x$ が一様指数安定である必要十分条件はモノドロミー行列 $M$ のすべての固有値が絶対値 $1$ 未満であることである．
+\proofhead 第8回のFloquet分解を用いる．$Q,Q^{-1}$ は周期的かつ連続なので全実数上有界であり，
+\[U(t,s)=Q(t)\exp((t-s)B)Q(s)^{-1}.\]
+$B$ のJordan標準形から $\sigma(\exp(PB))=\{\e^{P\lambda}:\lambda\in\sigma(B)\}$ である（各ブロックは上三角で対角成分が $\e^{P\lambda}$）．従って $M=\exp(PB)$ の固有値の絶対値がすべて $1$ 未満であることは $s(B)<0$ と同値である．第10回の評価から十分性を得る．必要性は $U(kP,0)=M^k$ に指数評価を適用し，固有ベクトルに作用させても得られる．\proofend
+\statement{例題}{（点ごとの固有値だけでは不十分）} 時刻を $t\ge0$ に制限したスカラー系 $x'=a(t)x$ の一様指数安定性は
+\[\int_s^t a(v)\dd v\le\log C-\alpha(t-s)\]
+と同値である．特に $a(t)\le-\alpha$ なら十分であるが，各時刻で $a(t)<0$ だけでは不十分である．実際 $a(t)=-1/(1+t)$ の基本変換は $(1+s)/(1+t)$ で，$s=0$ でも指数評価を満たさない．\proofend
+\statement{例題}{（有界な周期入力）} 一様指数安定な $P$ 周期系に $P$ 周期入力があるとする．唯一の周期解が存在し，他の解はそれに指数的に近づく．
+\solutionhead 第8回の存在条件と $1\notin\sigma(M)$ から周期解を得る．二解の差は斉次系の解であるから一様指数評価に従う．\proofend
+\statement{命題}{（時間依存の対称部分）} $A(t)$ の対称部分 $S(t)$ に対し，連続関数 $a(t)$ が $x^tS(t)x\le a(t)\norm x^2$ を全ての $x$ について満たすなら
+\[\norm{U(t,s)}\le\exp\left(\int_s^t a(v)\dd v\right)\quad(t\ge s).\]
+\proofhead 前回の対称部分の議論を時間依存係数に適用する．$w=\norm x^2$ に対し $w'\le2a(t)w$ であるから常微分方程式論 I の微分不等式の評価で結論を得る．特に $\int_s^t a\le C_0-\alpha(t-s)$ を満たすなら一様指数安定である．\proofend
+\statement{例題}{（時刻ごとの負の固有値は十分でない）} 連続かつ滑らかな周期係数行列で，各時刻の固有値が全て $-1$ であるにもかかわらず不安定な例を構成する．
+\solutionhead $R(t)=\exp(tJ)$（$J$ は回転行列），$B=\begin{pmatrix}-1&-4\\0&-1\end{pmatrix}$ とし $A(t)=R(t)BR(t)^{-1}$ とする．各時刻の $A(t)$ は $B$ と相似で固有値は $-1$ である．しかし $x=R(t)y$ と置けば $y'=(B-J)y$ であり，
+\[B-J=\begin{pmatrix}-1&-3\\-1&-1\end{pmatrix}\]
+の固有値は $-1\pm\sqrt3$ である．一つが正だから発散する解が存在する．$R(t)$ は直交行列なので $x$ のノルムも同様に発散する．時刻ごとに固有値を計算するだけでは，変化する固有方向の影響を捉えられない．\proofend
+\statement{命題}{（有界な全時間解）} 一様指数安定な全実数上の線形系と有界連続入力 $b$ に対し，ただ一つの有界な全時間解が存在し
+\[x_*(t)=\int_{-\infty}^t U(t,v)b(v)\dd v\]
+で表される．
+\proofhead 指数評価から積分は絶対収束し，$\sup_t\norm{x_*(t)}\le CB/\alpha$ である．基本変換の合成則から任意の $s<t$ について $x_*(t)=U(t,s)x_*(s)+\int_s^t U(t,v)b(v)\dd v$ が成立する．定数変化法により解である．二つの有界解の差 $w$ は斉次解で，任意の $s<t$ に対し $\norm{w(t)}\le C\e^{-\alpha(t-s)}\sup_v\norm{w(v)}$．$s\to-\infty$ とすれば零である．係数・入力が周期的なら時間平行移動した解も有界なので一意性から周期性が従う．\proofend
+\statement{問}{（周期系の境界）} $\sup_{t\ge s}\norm{U(t,s)}<\infty$ が $s$ によらない定数で成立する条件を $M$ のJordan標準形で述べよ．
+\statement{問}{（摂動の影響）} 定数行列 $A$ が $s(A)<0$ を満たすとき，十分小さい行列ノルムの摂動に対し安定性が保存されることを示せ．

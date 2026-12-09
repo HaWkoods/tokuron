@@ -1,0 +1,34 @@
+\lecture{パラメータ微分と二階変分}
+実験の観測量が係数に依存するとき，パラメータに対する一次変化を求めるには線形非斉次系を解けばよい．
+\statement{定理}{（パラメータの変分方程式）} $x'=F(t,x,p)$，$x(s)=z(p)$ とし，$F,D_xF,D_pF$ が連続，$z$ が $C^1$ 級とする．基準解のコンパクト時間区間上で $p\mapsto x(t,p)$ は $C^1$ 級であり，$Z=D_p x$ は
+\[Z'=D_xF(t,x,p)Z+D_pF(t,x,p),\qquad Z(s)=Dz(p)\]
+を満たす．
+\proofhead 拡大した状態 $(x,p)$ に対して $(x,p)'=(F(t,x,p),0)$ を考える．第6回の初期値微分の定理が適用できる．拡大変分方程式の係数行列は
+\[\begin{pmatrix}D_xF&D_pF\\0&0\end{pmatrix}.\]
+初期値 $(z(p),p)$ の微分の下段は恒等写像で，時間発展により変わらない．上段だけを取り出せば所要の方程式を得る．\proofend
+\statement{系}{（感度の積分表示）} $A(t)=D_xF(t,x(t),p)$，$B(t)=D_pF(t,x(t),p)$ とし，$U_A$ を基本変換とすると
+\[Z(t)=U_A(t,s)Dz(p)+\int_s^t U_A(t,v)B(v)\dd v.\]
+\proofhead 定数変化法を各列に適用する．\proofend
+\statement{例題}{（成長率への感度）} $x'=p x(1-x)$，$x(0)=a\in(0,1)$ の $p$ 微分を求めよ．
+\solutionhead $x(t)=a\e^{pt}/(1+a(\e^{pt}-1))$ より $\partial_p x=t x(1-x)$ である．変分方程式は $Z'=p(1-2x)Z+x(1-x)$，$Z(0)=0$ となる．得られた候補を微分して代入すれば両式を満たし，一意性から一致する．$p>0$ の場合，長時間における感度は $t\e^{-pt}$ の程度で零に近づく．\proofend
+\statement{定理}{（二階変分）} $f$ の状態に関する二階までの微分が連続とする．初期値に関して解は $C^2$ 級であり，$W(t)=D_z^2x(t;s,z)[h,k]$ は
+\[W'=A(t)W+D_x^2f(t,x(t))[Y(t)h,Y(t)k],\qquad W(s)=0\]
+を満たす．
+\proofhead $x'=f(t,x)$ と $Y'=D_xf(t,x)Y$ を一つの連立系とみなす．その右辺は状態 $(x,Y)$ について $C^1$ 級で，初期値は $(z,I)$ である．第6回の定理により $Y$ の $z$ に関する全微分が連続に存在する．$D_z x=Y$ だから $x$ は $C^2$ 級である．拡大系の一次変分を $k$ 方向に取り，上段は $Yk$，下段を $h$ に作用させれば表示された式を得る．混合項の対称性は微分積分学 II の二階微分の対称性から従う．\proofend
+\statement{命題}{（高階微分の存在）} $f$ の状態変数に関する $r$ 階までの連続微分が存在すれば，解は初期値について $C^r$ 級である．
+\proofhead $r=1$ は既証である．$r\ge2$ とし，拡大系 $(x,Y)'=(f,D_xf\cdot Y)$ の右辺は状態について $C^{r-1}$ 級である．帰納法をこの系に適用すれば $Y$ は初期値について $C^{r-1}$ 級であり，$D_zx=Y$ から結論を得る．\proofend
+\statement{例題}{（二次近似の計算）} $x'=x^2$ の平衡解 $x=0$ について $D_z^2\varphi_t(0)$ を求めよ．
+\solutionhead $A=0$，$Y=1$，$f''=2$ より $W'=2hk$，$W(0)=0$．よって $W(t)=2thk$ である．実際 $\varphi_t(z)=z/(1-tz)=z+tz^2+O(z^3)$ は固定 $t$ における二次近似を与える．線形化だけでは消える非線形項を二階変分が検出する．\proofend
+\statement{命題}{（終端値の感度と随伴方程式）} $J(p)=g(x(T,p),p)$ とする．$g$ は $C^1$ 級の実数値関数で，$A,B,Z$ は本回の感度方程式の記号とする．列ベクトル $\lambda$ を
+\[\lambda'=-A(t)^t\lambda,\quad \lambda(T)=\nabla_xg(x(T,p),p)\]
+の解とすると
+\[D_pJ=D_pg+\lambda(s)^tDz(p)+\int_s^T\lambda(t)^tB(t)\dd t.\]
+\proofhead 連鎖律より $D_pJ=D_pg+\lambda(T)^tZ(T)$ である．積を微分すると
+\[(\lambda^t Z)'=(-A^t\lambda)^t Z+\lambda^t(AZ+B)=\lambda^tB.\]
+これを積分し $Z(s)=Dz(p)$ を代入すればよい．パラメータが多数ある場合でも，終端値が一つであれば随伴方程式は $n$ 次元の線形系を一度解くだけでよい．\proofend
+\statement{例題}{（随伴方程式による評価）} $x'=px$，$x(0)=a$，$J(p)=\tfrac12(x(T,p)-d)^2$ の微分を計算せよ．
+\solutionhead $A=p$，$B=x(t)$，$Dz=0$，$\lambda(T)=a\e^{pT}-d$ である．従って $\lambda(t)=\e^{p(T-t)}(a\e^{pT}-d)$ となり
+\[J'(p)=\int_0^T\e^{p(T-t)}(a\e^{pT}-d)a\e^{pt}\dd t=T a\e^{pT}(a\e^{pT}-d).\]
+明示解を微分しても同じ結果を得る．非線形系では明示解が得られない場合にもこの方法が適用できる．\proofend
+\statement{問}{（感度）} $x'=p-x^2$，$x(0)=z$ の $p$ 微分が満たす方程式と積分表示を求めよ．
+\statement{問}{（二階変分の対称性）} 二階変分方程式の右辺を用いて $W[h,k]=W[k,h]$ を直接確認せよ．

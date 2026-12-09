@@ -1,0 +1,32 @@
+\lecture{行列指数の摂動と時間依存係数}
+行列指数の微分はスカラーの指数関数の微分と同じ形になるとは限らない．これは係数行列が可換でないことによる．
+\statement{命題}{（指数の差の積分表示）} $A,B$ を同じ大きさの行列，$t\ge0$ とすると
+\[\exp(tB)-\exp(tA)=\int_0^t\exp((t-s)A)(B-A)\exp(sB)\dd s.\]
+\proofhead $H(s)=\exp((t-s)A)\exp(sB)$ を微分する．$A$ は第一因子と，$B$ は第二因子と可換である．従って $H'(s)=\exp((t-s)A)(B-A)\exp(sB)$ となり，積分して結論を得る．\proofend
+\statement{系}{（指数の連続性）} $\norm A,\norm B\le M$ のとき $\norm{\exp(tA)-\exp(tB)}\le t\e^{tM}\norm{A-B}$ である．
+\proofhead 積分表示の各因子を作用素ノルムで評価する．\proofend
+\statement{定理}{（行列指数の全微分）} $A\mapsto\exp A$ の点 $A$ における微分は
+\[D\exp_A(H)=\int_0^1\exp((1-s)A)H\exp(sA)\dd s\]
+である．
+\proofhead 前命題で $B=A+H,t=1$ とすると差の積分表示が得られる．右辺の最後の因子を $\exp(sA)$ に置換した差を $R(H)$ とすると，$\norm H\le1$ の下で前系から
+\[\norm{R(H)}\le\int_0^1\e^{(1-s)\norm A}\norm H\,s\e^{s(\norm A+1)}\norm H\dd s\le\tfrac12\e^{\norm A+1}\norm H^2.\]
+表示された線形写像が全微分となる．\proofend
+\statement{例題}{（非可換方向の微分）} $A=\operatorname{diag}(a,b)$，$H=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ とする．
+\solutionhead $D\exp_A(H)=cH$，$c=\int_0^1\e^{(1-s)a+sb}\dd s$ だから，$a\ne b$ なら $c=(\e^b-\e^a)/(b-a)$，$a=b$ なら $c=\e^a$ である．一般には $D\exp_A(H)=\exp(A)H$ ではない．\proofend
+\statement{定理}{（Peano--Baker級数）} 連続な $A:[s,T]\to M_n(\R)$ に対し，$P_0(t)=I$，$P_{k+1}(t)=\int_s^t A(v)P_k(v)\dd v$ と定める．基本変換は
+\[U(t,s)=\sum_{k=0}^{\infty}P_k(t).\]
+\proofhead $M=\sup\norm A$ とおく．帰納的に $\norm{P_k(t)}\le M^k(t-s)^k/k!$ であり，級数は一様に絶対収束する．一様収束による項別積分から，和 $U$ は $U(t)=I+\int_s^t A(v)U(v)\dd v$ を満たす．微分積分学の基本定理で $U'=AU$ を得るから，常微分方程式論 I の基本行列の一意性により結論を得る．\proofend
+\statement{系}{（可換な時間依存係数）} $A(t)A(v)=A(v)A(t)$ がすべての時刻で成立するなら $U(t,s)=\exp(\int_s^t A(v)\dd v)$ である．
+\proofhead $C(t)=\int_s^t A(v)\dd v$ と置くと $C(t)$ と $C'(t)=A(t)$ は可換である．行列指数の微分公式で $U'=A(t)U$，$U(s)=I$ が従う．\proofend
+\statement{例題}{（三角系の時間順序）} $A(t)=\begin{pmatrix}0&1\\t&0\end{pmatrix}$ のPeano--Baker級数の第二項までを $s=0$ で求めよ．
+\solutionhead $P_1(t)=\begin{pmatrix}0&t\\t^2/2&0\end{pmatrix}$，$A(v)P_1(v)=\operatorname{diag}(v^2/2,v^2)$ から $P_2(t)=\operatorname{diag}(t^3/6,t^3/3)$．一方 $(\int_0^t A)^2/2=\operatorname{diag}(t^3/4,t^3/4)$ となる．時間順序が異なる行列積を生じるため，一般の時間依存係数を単に積分して指数を取ることはできない．\proofend
+\statement{命題}{（短時間の基本変換と時間順序）} $A$ が連続であるとき，$U(s+h,s)=I+hA(s)+o(h)$ である．さらに $A$ が $C^1$ 級なら
+\[U(s+h,s)=I+hA(s)+\frac{h^2}{2}\{A'(s)+A(s)^2\}+o(h^2).\]
+\proofhead 基本変換は $\partial_t U=A(t)U$ を満たす．$t=s$ で $U=I$，導関数は $A(s)$ である．$A$ が $C^1$ 級なら $U$ は $C^2$ 級で $\partial_t^2 U=A'U+A^2U$．成分ごとのTaylorの定理を用いればよい．一方，$\exp(\int_s^{s+h}A)$ の二次までの展開も同じになる．非可換性による差が現れるにはさらに高次の項が必要となることが分かる．\proofend
+\statement{例題}{（時間依存係数の非可換性の定量化）} 前の例の $A(t)=\begin{pmatrix}0&1\\t&0\end{pmatrix}$ に対し，$t\downarrow0$ で $U(t,0)-\exp(\int_0^t A)$ の対角成分の最初の非零項を求めよ．
+\solutionhead Peano--Baker級数の奇数次の項は非対角行列，偶数次の項は対角行列である．二次項の差は前の例から $\operatorname{diag}(-t^3/12,t^3/12)$ である．四次以上の項は一般の階乗評価により $O(t^4)$ である．指数級数側も奇数項は非対角で，四次以上は $O(t^4)$．従って対角成分の差の三次項は上の値となる．非可換な時間発展の補正は，積分の順序に由来する．\proofend
+\statement{例題}{（非可換な行列積と逆順序）} $X(t)$ が基本行列で $X(s)=I$ のとき，$V(t)=X(t)^{-1}$ は $V'=-VA(t)$ を満たす．
+\solutionhead $VX=I$ を微分して $V'=-VX'V=-VA$ を得る．右から係数が掛かることに注意する．$A(t)$ が時刻間で可換な場合は $V(t)=\exp(-\int_s^t A)$ でよいが，一般には左から $-A(t)$ を掛ける方程式の基本行列とは異なる．\proofend
+\statement{命題}{（基本変換の摂動公式）} $A,B$ が連続な行列関数なら，\[U_B(t,s)-U_A(t,s)=\int_s^t U_A(t,v)(B(v)-A(v))U_B(v,s)\dd v.\]\proofhead $U_B$ の各列を $A$ の斉次方程式に強制項 $(B-A)U_B$ を加えた系の解とみなし，定数変化法を適用する．\proofend
+\statement{問}{（階乗評価）} Peano--Baker級数の $N$ 次打切り誤差を指数級数の尾部で評価せよ．
+\statement{問}{（基本変換の差の評価）} $\norm A,\norm B\le M$ のとき前命題から $\norm{U_B(t,s)-U_A(t,s)}\le (t-s)\e^{M(t-s)}\sup_v\norm{B(v)-A(v)}$ を示せ（$t\ge s$）．

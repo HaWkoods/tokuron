@@ -1,0 +1,28 @@
+\lecture{自律系と流れ}
+自律系 $x'=f(x)$ の右辺は時刻に依存しない．このことから，初期値を動かして得られる解写像には特別な合成則が生じる．ここでは $U\subset\R^n$ を開集合，$f:U\to\R^n$ を局所Lipschitzな連続写像とする．
+\statement{定義}{（最大流）} $p\in U$ に対する初期値 $x(0)=p$ の最大解の定義区間を $I_p$ とし，
+\[\mathcal D=\{(t,p)\in\R\times U:t\in I_p\},\qquad \varphi(t,p)=x(t;0,p)\]
+とおく．これを $f$ の最大流と呼ぶ．$U_t=\{p:t\in I_p\}$，$\varphi_t(p)=\varphi(t,p)$ とも書く．
+\statement{定理}{（流れの合成則）} $s\in I_p$ なら $I_{\varphi_s(p)}=I_p-s$ であり，$t\in I_p-s$ に対し
+\[\varphi_{t+s}(p)=\varphi_t(\varphi_s(p)),\qquad \varphi_0(p)=p.\]
+\proofhead 曲線 $u\mapsto\varphi(u+s,p)$ は $I_p-s$ 上で定義され，自律性により同じ微分方程式を満たす．時刻 $0$ における値は $q=\varphi_s(p)$ だから最大解の一意性により $I_p-s\subset I_q$ であり，両者の曲線は一致する．逆に $I_q$ 上の最大解を逆向きに時間移動すると，$I_q+s$ 上で $p$ を時刻 $0$ に通る解が得られる．最大性から $I_q+s\subset I_p$ となり等号が従う．\proofend
+\statement{系}{（流れの可逆性）} $\mathcal D$ と $U_t$ は開集合で，$\varphi_t:U_t\to U_{-t}$ は同相写像である．逆写像は $\varphi_{-t}$ である．
+\proofhead 第2回の連続依存性によって定義域の開性と連続性を得る．合成則で $s=t$，後続時間を $-t$ とすると $\varphi_{-t}\varphi_t(p)=p$ である．逆向きの合成も同様である．\proofend
+\statement{定義}{（完全な流れ）} 全ての $p\in U$ で $I_p=\R$ のとき流れは完全であるという．この場合 $(\varphi_t)_{t\in\R}$ は $U$ の同相写像の一径数族であり，合成は実数の加法に対応する．
+\statement{命題}{（軌道の不交叉性）} 二つの最大解の像が交わるなら，それらの像は一致し，時間原点の移動で互いに得られる．特に異なる軌道は交わらない．
+\proofhead $\varphi_s(p)=\varphi_t(q)$ とする．共通の点を時間原点とする二つの最大解は合成則と一意性から一致する．定義区間も対応する平行移動で一致するので，像は等しい．\proofend
+\statement{例題}{（不完全な流れ）} $x'=x^2$ の最大流の定義域を求めよ．
+\solutionhead 解は $\varphi_t(p)=p/(1-tp)$ であり，原点を含む最大時間区間は $1-tp>0$ の連結区間である．従って $\mathcal D=\{(t,p):1-tp>0\}$ である．$t>0$ のとき $U_t=(-\infty,1/t)$，$U_{-t}=(-1/t,\infty)$ となり，両者は $\varphi_t$ によって同相である．$1-tp\ne0$ だけでは，初期時刻と同じ連結区間にいるという条件を失う．\proofend
+\statement{命題}{（有界な速度と完全性）} $f:\R^n\to\R^n$ が局所Lipschitzで $\norm{f(x)}\le a+b\norm x$（$a,b\ge0$）なら流れは完全である．
+\proofhead 常微分方程式論 I「線形成長の評価」により有限時間では解のノルムが有限の定数で抑えられる．有限の最大端点があれば軌道はコンパクトな閉球に留まるので，延長基準に矛盾する．負時間では $-f$ に同じ議論を適用する．\proofend
+\statement{例題}{（変数の保存）} $f(x,y)=(-y,x)$ の流れを求めよ．
+\solutionhead 第3回の回転行列の指数から $\varphi_t(x,y)=(x\cos t-y\sin t,x\sin t+y\cos t)$ である．すべての非零点の軌道は原点中心の円周であり，原点は一点の軌道である．流れは全時間で定義され，円周を保つ．\proofend
+\statement{命題}{（第一積分）} $H:U\to\R$ を $C^1$ 級関数とする．$DH(x)f(x)=0$ が全域で成立することと，各最大解に沿って $H$ が一定となることは同値である．このとき $H$ を第一積分という．
+\proofhead 連鎖律により $\frac{\dd}{\dd t}H(\varphi_t(z))=DH(\varphi_t(z))f(\varphi_t(z))$ である．これが零なら定義区間は連結なので一定となる．逆に任意の初期値 $z$ について $t=0$ で微分すれば条件が得られる．\proofend
+\statement{系}{（保存量と大域存在）} $U=\R^n$ で第一積分 $H$ が $\norm x\to\infty$ のとき $H(x)\to\infty$ を満たすなら，流れは完全である．
+\proofhead 各軌道は閉かつ有界な水準集合 $\{x:H(x)=H(z)\}$ に含まれるので，有限端点は延長基準に反する．\proofend
+\statement{例題}{（力学系の保存エネルギー）} $q'=v,\ v'=-\nabla W(q)$（$W$ は $C^2$ 級）を考える．
+\solutionhead $H(q,v)=\norm v^2/2+W(q)$ とおけば $\dot H=\langle v,-\nabla W(q)\rangle+\langle\nabla W(q),v\rangle=0$．$W(q)\to\infty$（$\norm q\to\infty$）なら $W$ は下に有界であり，$H$ の水準集合は $q,v$ の双方を有界にする．よって全解は全時間に存在する．例えば $W(q)=q^4/4-q^2/2$ でも成立する．保存量があるということは解の具体式が得られることを意味しないが，有限時刻での発散を排除することができる．\proofend
+\statement{例題}{（非自律系の二時刻写像）} $\Psi(t,s)z=x(t;s,z)$ と書くと，一意性から $\Psi(t,r)\Psi(r,s)z=\Psi(t,s)z$ が両辺の定義される範囲で成立し，$\Psi(s,t)$ が逆となる．ただし一般に $\Psi(t,s)=\Psi(t-s,0)$ とはならない．$x'=t$ で実際にこの差を計算できる．自律系における一径数群の性質は時間並進不変性によるものである．\proofend
+\statement{問}{（軌道の同値関係）} $p\sim q$ を $q=\varphi_t(p)$ となる $t\in I_p$ が存在することと定義する．これが同値関係となることを示せ．
+\statement{問}{（完全性の反例）} 有界な $f$ が開集合 $U\ne\R^n$ 上で定義される場合に流れが完全とは限らない例を与えよ．

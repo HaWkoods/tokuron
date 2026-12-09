@@ -1,0 +1,25 @@
+\lecture{線形系のスペクトルと安定性}
+\statement{定義}{（スペクトルとスペクトル横座標）} 実行列 $A$ の複素固有値全体を $\sigma(A)$，$s(A)=\max_{\lambda\in\sigma(A)}\operatorname{Re}\lambda$ と書く．
+\statement{定理}{（指数行列の長時間評価）} 任意の $\epsilon>0$ に対しある $C_\epsilon>0$ が存在し，
+\[\norm{\exp(tA)}\le C_\epsilon\e^{(s(A)+\epsilon)t}\qquad(t\ge0)\]
+が成立する．また $\norm{\exp(tA)}\ge \e^{s(A)t}$（Euclid作用素ノルム）である．
+\proofhead 複素Jordan標準形において各ブロック $J=\lambda I+N$，$N^r=0$ の指数は $\e^{\lambda t}\sum_{k=0}^{r-1}t^kN^k/k!$ である．解析学 I「実指数関数の増大」より $t^k\e^{-\epsilon t}$ は $[0,\infty)$ 上有界である．有限個のブロックの評価を合わせ，相似変換の両側のノルムを乗じれば上界を得る．下界は実部最大の固有値 $\lambda$ の単位複素固有ベクトル $v$ に指数行列を作用させることで得られる．実行列の複素化のEuclid作用素ノルムは実ノルムに等しい．実際 $v=x+iy$ に対し $\norm{Av}^2=\norm{Ax}^2+\norm{Ay}^2$ である．\proofend
+\statement{定理}{（線形系の安定性判定）} $x'=Ax$ の原点について次が成立する．
+\begin{itemize}
+\item 安定である必要十分条件は $\operatorname{Re}\lambda\le0$ が全固有値で成立し，実部零の固有値に属するJordanブロックがすべて大きさ $1$ であること．
+\item 漸近安定である必要十分条件は $s(A)<0$ であること．この場合は指数安定である．
+\end{itemize}
+\proofhead 線形性によって安定性は $\sup_{t\ge0}\norm{\exp(tA)}<\infty$ と同値である．十分性はJordanブロックの式に従う．必要性について，実部正の固有値があれば固有ベクトルの像のノルムが発散する．実部零で大きさ $r>1$ のブロックがあれば，鎖の最後のベクトルに対する像の最初の成分が $t^{r-1}\e^{\lambda t}/(r-1)!$ となって非有界である．複素化で非有界なら実作用素ノルムも非有界である．漸近安定なら線形性により全初期値の像が零に収束し，有限次元ゆえ標準基底の像から作用素ノルムが零に収束する．下界により $s(A)<0$．逆は前定理で $\epsilon<-s(A)$ と選べばよい．\proofend
+\statement{例題}{（二次元の判定）} 実 $2\times2$ 行列 $A$ に対して $\tau=\operatorname{tr}A,\ d=\det A$ とすると，原点が漸近安定である条件は $\tau<0,d>0$ である．
+\solutionhead 特性多項式は $\lambda^2-\tau\lambda+d$．実根なら積が正で和が負であることは両根が負であることと同値である．共役非実根なら実部は $\tau/2$，積は絶対値の二乗なので正である．従って条件は固有値の実部が共に負であることと同値である．\proofend
+\statement{例題}{（過渡増幅）} $A=\begin{pmatrix}-1&K\\0&-1\end{pmatrix}$，$K>0$ の系を考える．
+\solutionhead $\exp(tA)=\e^{-t}\begin{pmatrix}1&Kt\\0&1\end{pmatrix}$ なので指数安定であるが，初期値 $(0,1)$ の解は $t=1$ で第一成分が $K/\e$ となる．$K$ が大きいとき一時的に大きく増幅される．固有値だけではすべての有限時間の増幅を見積もれない．\proofend
+\statement{命題}{（対称部分によるノルム評価）} 実行列 $A$ の対称部分 $S=(A+A^t)/2$ の最小・最大固有値を $m,M$ とする．$x'=Ax$ の任意の解は
+\[\e^{mt}\norm{x(0)}\le\norm{x(t)}\le\e^{Mt}\norm{x(0)}\qquad(t\ge0)\]
+を満たす．
+\proofhead $w(t)=\norm{x(t)}^2$ と置くと $w'=2x^t S x$ である．対称行列の直交対角化より $2mw\le w'\le2Mw$ となる．積分因子を用いて不等式を積分し平方根を取る．従って $S$ が負定値ならば $C=1$ の指数安定評価を得る．これは全ての初期値に対してノルムが単調減少する十分条件である．\proofend
+\statement{例題}{（対称部分と過渡増幅）} 前の過渡増幅の行列では $S=\begin{pmatrix}-1&K/2\\K/2&-1\end{pmatrix}$ の固有値は $-1\pm K/2$ である．$K>2$ なら $S$ は正の固有値をもち，対応する実固有ベクトルを初期値に取れば $\frac{\dd}{\dd t}\norm{x(t)}^2|_{t=0}>0$ である．一方 $s(A)=-1$ だから長時間では指数減衰する．短時間の最大増幅率と長時間の最大指数率は別の量である．\proofend
+\statement{例題}{（鞍点の線形軌道）} $x'=\lambda x,y'=-\mu y$（$\lambda,\mu>0$）を考える．
+\solutionhead $x=x_0\e^{\lambda t},y=y_0\e^{-\mu t}$ である．$x,y$ が非零の各象限では $|x|^\mu|y|^\lambda$ が一定であり，軌道は $y$ 軸から $x$ 軸へ向かう曲線になる．未来に原点へ収束する初期値は $y$ 軸上に限られ，過去に収束する初期値は $x$ 軸上に限られる．一般の対角化可能な実二次元鞍点も線形座標変換でこの形になる．\proofend
+\statement{問}{（境界の場合）} 実二次元で $\tau=0,d>0$，および $\tau=d=0$ の線形系の安定性を判定せよ．
+\statement{問}{（減衰率の限界）} $s(A)<0$ とする．$\norm{\exp(tA)}\le C\e^{s(A)t}$ が成立する条件をJordanブロックによって述べよ．

@@ -1,0 +1,34 @@
+\lecture{行列指数}
+定数係数線形系は常微分方程式論 I でJordan標準形を用いて解いた．ここでは冪級数を通じて基底によらない基本変換を構成する．$M_n(\R)$ または $M_n(\C)$ に作用素ノルムを入れる．$\norm{AB}\le\norm A\norm B$ は定義から従い，有限次元ゆえ完備である．
+\statement{定義}{（行列指数）} $A\in M_n(\R)$（または複素行列）に対し
+\[\exp A=\sum_{k=0}^{\infty}\frac{A^k}{k!}\]
+と定める．$\norm{A^k/k!}\le\norm{A}^k/k!$ であるから，解析学 I「絶対収束と級数のCauchy判定」により収束する．
+\statement{命題}{（評価と微分）} $E_A(t)=\exp(tA)$ とおくと $\norm{E_A(t)}\le\e^{|t|\norm A}$ であり，
+\[ E_A'(t)=AE_A(t)=E_A(t)A,\qquad E_A(0)=I.\]
+\proofhead 任意の $|t|\le T$ 上で指数級数は $\sum(T\norm A)^k/k!$ によって優収束する．各項の導関数のノルムも $\norm A(T\norm A)^{k-1}/(k-1)!$ で抑えられる．解析学 I「項別積分と項別微分」を成分ごとに適用する．指数級数の各項は $A$ と可換だから極限も可換である．\proofend
+\statement{定理}{（可換な行列の加法公式）} $AB=BA$ なら $\exp(A+B)=\exp A\exp B$ である．従って $E_A(t+s)=E_A(t)E_A(s)$，$E_A(t)^{-1}=E_A(-t)$ である．
+\proofhead $AB=BA$ なら二項展開が成立する．二重級数 $\sum_{j,k}A^jB^k/(j!k!)$ はノルムの総和が $\e^{\norm A+\norm B}$ 以下なので，有限矩形部分和と次数 $j+k$ ごとの部分和の差は絶対収束級数の尾部で抑えられ，どちらも同じ極限に収束する．次数ごとにまとめると
+\[\sum_{j+k=l}\frac{A^jB^k}{j!k!}=\frac{(A+B)^l}{l!}.\]
+後半は $tA,sA$ が可換であることと $E_A(0)=I$ から得られる．\proofend
+\statement{定理}{（定数係数系の基本変換）} $x'=Ax+b(t)$ の解は
+\[x(t)=\exp((t-s)A)z+\int_s^t\exp((t-v)A)b(v)\dd v\]
+である．
+\proofhead 行列指数の微分と初期値から，$E_A(t-s)$ は常微分方程式論 I「基本行列の微分方程式」の一意な解である．同「定数変化法」を適用する．\proofend
+\statement{命題}{（相似変換と行列式）} $S$ が可逆なら $\exp(SAS^{-1})=S(\exp A)S^{-1}$，また $\det\exp(tA)=\e^{t\operatorname{tr} A}$ である．
+\proofhead 第一式は各冪について成り立つ式を足し合わせる．第二式は常微分方程式論 I「Liouvilleの公式」に基本行列 $E_A(t)$ を代入する．\proofend
+\statement{例題}{（回転とJordanブロック）} $J=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ の指数と，$N^3=0$ のときの $\exp(t(\lambda I+N))$ を求めよ．
+\solutionhead $J^2=-I$ だから偶数項と奇数項に分けて $\exp(tJ)=I\cos t+J\sin t$．$\lambda I$ と $N$ は可換であるから，後者は $\e^{\lambda t}(I+tN+t^2N^2/2)$ である．一般のJordanブロックも同じ議論で有限多項式と指数の積になる．\proofend
+\statement{例題}{（非可換性）} $A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$，$B=\begin{pmatrix}0&0\\1&0\end{pmatrix}$ とする．
+\solutionhead $A^2=B^2=0$ より $\exp A\exp B=\begin{pmatrix}2&1\\1&1\end{pmatrix}$．一方 $(A+B)^2=I$ より $\exp(A+B)=I\cosh1+(A+B)\sinh1$ であり，両対角成分が等しい．従って加法公式は一般には成立しない．\proofend
+\statement{命題}{（行列指数の近似）} 任意の固定行列 $A$ に対し
+\[\exp A=\lim_{m\to\infty}(I+A/m)^m\]
+が作用素ノルムで成立する．収束は $\norm A\le R$ 上で一様である．
+\proofhead 二項展開すると $(I+A/m)^m=\sum_{k=0}^m c_{m,k}A^k/k!$，ただし $c_{m,k}=\prod_{j=0}^{k-1}(1-j/m)$ である．$k>m$ では $c_{m,k}=0$ とおく．全ての $k$ について $0\le c_{m,k}\le1$，固定 $k$ に対し $c_{m,k}\to1$．任意の整数 $N$ までの有限和は一様に収束し，残りの差のノルムは $\sum_{k>N}R^k/k!$ 以下となる．まず $N$ を大きくし次いで $m$ を大きくすればよい．この公式は定数係数線形系にEuler型の微小時間更新を繰り返した極限でもある．\proofend
+\statement{命題}{（行列関数と最小多項式）} $m_A$ を $A$ の最小多項式とする．$\exp(tA)$ は常に $I,A,\ldots,A^{d-1}$（$d=\deg m_A$）の線形結合である．
+\proofhead $m_A(A)=0$ より全ての冪 $A^k$ はこれらの線形結合である．この有限次元部分空間は閉であるから，冪級数の部分和の極限もその内部に属する．従って固有値・Jordan標準形を具体的に求めなくても，最小多項式から指数行列の係数を求められる．\proofend
+\statement{例題}{（Cayley--Hamiltonによる二次元公式）} $2\times2$ 行列 $A$ に対し $B=A-\tfrac12\operatorname{tr}(A)I$，$d=(\operatorname{tr}A)^2/4-\det A$ とおく．
+\solutionhead Cayley--Hamiltonの定理（線形代数学 II）より $B^2=dI$ である．従って偶奇の項に分ければ
+\[\exp(tA)=\e^{t\operatorname{tr}(A)/2}\{c_d(t)I+s_d(t)B\},\]
+ただし $d>0$ なら $c_d(t)=\cosh(\sqrt d\,t),\ s_d(t)=\sinh(\sqrt d\,t)/\sqrt d$，$d=0$ なら $c_d=1,s_d=t$，$d<0$ なら $c_d=\cos(\sqrt{-d}\,t),s_d=\sin(\sqrt{-d}\,t)/\sqrt{-d}$ である．固有値が重なる場合にも同じ式の極限が成立する．例えば減衰振動のコンパニオン行列 $A=\begin{pmatrix}0&1\\-\omega^2&-2c\end{pmatrix}$ では $d=c^2-\omega^2$ となり，過減衰・臨界減衰・不足減衰の三区分が得られる．\proofend
+\statement{問}{（余剰項）} $\norm{A}\le R$ なら $\norm{\exp A-\sum_{k=0}^N A^k/k!}\le \e^R R^{N+1}/(N+1)!$ を示せ．
+\statement{問}{（直交性）} 実行列 $A$ が $A^t=-A$ を満たすなら $\exp(tA)$ が直交行列になることを示せ．

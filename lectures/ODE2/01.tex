@@ -1,0 +1,43 @@
+\lecture{初期値への連続依存性}
+常微分方程式論 I では初期値問題の解がただ一つ存在することを示した．しかし，初期値を少し変えたとき，解がどの程度変わるかは別の問題である．まず有限時間における評価を確立する．以後，特に断らない限り $D\subset\R\times\R^n$ は開集合，$f:D\to\R^n$ は連続かつ状態変数について局所一様Lipschitzとする（常微分方程式論 I「局所一様Lipschitz条件」）．
+\statement{定義}{（解の摂動）} $x'=f(t,x)$ と $y'=g(t,y)$ の解が同じ時間区間に存在するとき，$\norm{x(t)-y(t)}$ を解の誤差と呼ぶ．$f-g$ は方程式自体の摂動であり，初期値の摂動とは区別する．
+\statement{命題}{（誤差の積分評価）} $[s,T]\times B\subset D$ 上で $f$ が状態変数について共通のLipschitz定数 $L\ge0$ をもち，$x,y:[s,T]\to B$ がそれぞれ $f,g$ の解とする．$\norm{f(t,y(t))-g(t,y(t))}\le \eta(t)$，$\eta\ge0$ は連続とする．$\delta=\norm{x(s)-y(s)}$ とおくと
+\[
+\norm{x(t)-y(t)}\le \delta\e^{L(t-s)}+\int_s^t\e^{L(t-v)}\eta(v)\dd v.
+\]
+\proofhead 積分方程式を引き，三角不等式とLipschitz条件から $u=\norm{x-y}$ に対し $u(t)\le\delta+\int_s^t(Lu+\eta)$ を得る．常微分方程式論 I「強制項を伴う比較評価」を適用する．特に $\eta\le\epsilon$ なら第二項は $L>0$ のとき $\epsilon(\e^{L(t-s)}-1)/L$，$L=0$ のとき $\epsilon(t-s)$ である．後退時間は $t$ を反転することで同様に扱う．\proofend
+\statement{定理}{（共通時間区間上の局所存在と依存性）} $x:[s,T]\to\R^n$ が $f$ の解であるとする．ある $\delta_0>0$ が存在して，$\norm{z-x(s)}<\delta_0$ なら初期値 $y(s)=z$ の解は $[s,T]$ に存在し，初期値から解への写像は上限ノルムについて連続である．
+\proofhead $x$ のグラフは $D$ のコンパクト部分集合である．各点でLipschitz条件の成立する開矩形を選び，その半径を縮めた矩形でグラフを覆い有限部分被覆を取る．したがって十分小さい $r>0$ に対して閉じた管
+\[
+K=\{(t,w):s\le t\le T,\ \norm{w-x(t)}\le r\}
+\]
+は $D$ に含まれ，各時刻の管の断面は有限個の矩形のうち少なくとも一つの状態球に含まれる．そのLipschitz定数の最大値を $L$ とする．$\delta_0\e^{L(T-s)}<r/2$ と選ぶ．局所存在定理で得られる最大解 $y$ は，管を出る最初の時刻までは前命題から $\norm{y(t)-x(t)}<r/2$ である．連続性から半径 $r$ に到達することはない．もし最大解の右端が $T$ 以下なら，軌道はコンパクト集合 $K$ に留まるから常微分方程式論 I「有限端点での延長基準」に矛盾する．したがって $[s,T]$ に存在し，評価が全区間で成り立つ．\proofend
+\statement{系}{（有限時間のLipschitz依存性）} 上の初期値近傍をさらに縮めれば，二つの近傍解 $y_z,y_w$ について
+\[\sup_{s\le t\le T}\norm{y_z(t)-y_w(t)}\le \e^{L(T-s)}\norm{z-w}\]
+が成立する．
+\proofhead 二つの解は同じ管の断面にあるので前の誤差評価を適用できる．\proofend
+\statement{例題}{（最大存在時間と有限時間依存性）} $x'=x^2$，$x(0)=a$ を考える．
+\solutionhead $x_a(t)=a/(1-at)$ であり，$a>0$ なら未来の最大存在時間は $1/a$，$a\le0$ なら未来全体に存在する．$T<1/a$ のとき $b$ を $a$ に十分近づければ $1-bt$ は $[0,T]$ で零にならず，
+\[x_b(t)-x_a(t)=\frac{b-a}{(1-at)(1-bt)}\]
+から一様な連続依存性を直接確認できる．ただし $T\uparrow 1/a$ に従い誤差定数は発散する．有限時間での依存性を無限時間の一様安定性と混同してはならない．\proofend
+\statement{例題}{（近似曲線の誤差）} $z$ が $C^1$ 級で $\norm{z'-f(t,z)}\le\epsilon$，$z(s)=x(s)$ とする．
+\solutionhead $z$ を右辺 $f(t,w)+z'(t)-f(t,z(t))$ の解とみなす．共通のLipschitz領域に留まる限り，$\norm{z(t)-x(t)}\le \epsilon\int_s^t\e^{L(t-v)}\dd v$ である．数値近似の誤差や，後に扱うモデルの摂動の評価に使える．\proofend
+\statement{命題}{（解の順序と比較原理）} 一次元の方程式 $x'=f(t,x)$ を考える．$[s,T]\times I\subset D$，$I$ は区間で，$f$ は状態変数について共通のLipschitz定数 $L$ をもつとする．$a,b:[s,T]\to I$ が $C^1$ 級で
+\[a'\le f(t,a),\quad b'\ge f(t,b),\qquad a(s)\le b(s)\]
+なら $a(t)\le b(t)$ が全区間で成立する．
+\proofhead $w=a-b$ とおく．もし $w(t)>0$ となる時刻があれば，$\{v:w(v)>0\}$ のその時刻を含む連結成分の左端 $r$ で $w(r)=0$ である（$r=s$ の場合も初期条件と連続性より零）．その成分上で $w'\le f(t,a)-f(t,b)\le Lw$ だから $\e^{-L(t-r)}w(t)$ は非増加である．左端で零であることに矛盾する．特に初期値が異なる二つの解は一意性により共通の時刻で交わらない．\proofend
+\statement{例題}{（解を挟む評価）} $x'=\sin x+g(t)$，$|g(t)|\le \eta$，$x(0)=0$ とする．
+\solutionhead $b(t)=\eta(\e^t-1)$，$a(t)=-b(t)$ は $b'=b+\eta\ge\sin b+g$，$a'=a-\eta\le\sin a+g$ を満たす（$a\le0\le b$ かつ $|\sin x|\le|x|$ による）．比較原理により $|x(t)|\le\eta(\e^t-1)$ となる．より大きな時間では $|x'|\le1+\eta$ から $(1+\eta)t$ という別の上界が得られる．二つの上界は時間範囲により精度が異なる．\proofend
+\statement{例題}{（誤差評価の鋭さ）} $x'=Lx$ と $y'=Ly+\eta$，$y(0)-x(0)=\delta\ge0$ を考える．
+\solutionhead $y-x$ は $w'=Lw+\eta$ を満たすので，$w(t)=\delta\e^{Lt}+\eta(\e^{Lt}-1)/L$（$L>0$）である．第1回の誤差評価はこの例で等号になる．従ってLipschitz定数のみを知っている状況では一般に指数率を小さくできない．一方，$x'=-Lx$ なら同じLipschitz定数でも誤差は減衰する．第9回以降の安定性の議論では符号や行列の構造を利用する．\proofend
+\statement{命題}{（片側Lipschitz条件と収縮）} 二つの解 $x,y$ が $[s,T]$ 上で共通の領域 $B$ に値を持ち，$f$ がその領域で
+\[\langle u-v,f(t,u)-f(t,v)\rangle\le a(t)\norm{u-v}^2\qquad(u,v\in B)\]
+を満たすとする．ただし $a$ は連続な実数値関数とし，負値も許す．このとき
+\[\norm{x(t)-y(t)}\le\exp\left(\int_s^t a(v)\dd v\right)\norm{x(s)-y(s)}.\]
+\proofhead $w(t)=\norm{x(t)-y(t)}^2$ と置く．$w$ は $C^1$ 級で，積の微分から $w'=2\langle x-y,f(t,x)-f(t,y)\rangle\le2a(t)w$ となる．常微分方程式論 I「微分不等式」により $w(t)\le w(s)\exp(2\int_s^t a)$．平方根を取ればよい．特に $a(t)\le-\alpha<0$ なら，解の差は指数的に縮小する．通常のLipschitz定数は非負であるため，通常の誤差評価だけではこの減衰を示せない．\proofend
+\statement{例題}{（単調な力の差）} $f(t,x)=-x-x^3+g(t)$ に対して同じ外力を受ける任意の二つの解の差を評価せよ．
+\solutionhead 任意の実数 $u,v$ について
+\[(u-v)(f(t,u)-f(t,v))=-(u-v)^2(1+u^2+uv+v^2)\le-(u-v)^2\]
+である．従って両解の存在する間，$|x(t)-y(t)|\le\e^{-(t-s)}|x(s)-y(s)|$ である．さらに任意の有限時間区間で $g$ が有界なら，十分大きい正負の定数を上解・下解として選べる．実際 $R+R^3>\sup|g|$ となる $R$ を取れば $f(t,R)<0<f(t,-R)$ であり，比較原理と延長基準から全未来に解が存在する．この系は大域Lipschitzではないが，全ての解の差が指数的に減衰する．\proofend
+\statement{問}{（反例）} $x'=x$ の初期値 $a$ の解について，有限時間での連続依存性が $[0,\infty)$ 上の上限ノルムの連続依存性を意味しないことを示せ．
+\statement{問}{（二方向の評価）} 二つの解が $[s,T]$ に存在し共通Lipschitz条件を満たすとき，$\norm{x(s)-y(s)}\le\e^{L(T-s)}\norm{x(T)-y(T)}$ を示せ．
