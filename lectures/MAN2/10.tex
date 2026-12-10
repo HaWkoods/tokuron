@@ -1,11 +1,12 @@
 \lecture{内部積とCartan公式}
+ベクトル場を微分形式の引数に入れる内部積と，流れによるLie微分を導入する．Cartan公式は両者と外微分を結び，局所的な条件から保存則を導く．
 \statement{定義}{（内部積）}$X\in\vf(M)$ に対して $\iota_X:\Omega^k(M)\to\Omega^{k-1}(M)$ を
 \[(\iota_X\omega)(v_1,\dots,v_{k-1})=\omega(X,v_1,\dots,v_{k-1})\]
 と定める．零次には零写像とする．滑らかさは座標表示から従う．
 \statement{命題}{（内部積の次数付き導分則）}$\iota_X^2=0$，$\iota_X\iota_Y=-\iota_Y\iota_X$ であり，
 \[\iota_X(\alpha\wedge\beta)=\iota_X\alpha\wedge\beta+(-1)^k\alpha\wedge\iota_X\beta\quad(\deg\alpha=k).\]
 \proofhead 最初の二式は交代性による．外積のshuffle和において第一引数 $X$ が第一ブロックに入る項と第二ブロックに入る項に分ける．後者では $X$ を第一ブロックの $k$ 個の引数の後に移すため符号 $(-1)^k$ が付く．それぞれ残りの和は表示された二項となる．\proofend
-\statement{定義}{（形式のLie微分）}局所流 $\Phi_t$ により $\Lie_X\omega=\left.\frac{\dd}{\dd t}\right|_{0}\Phi_t^*\omega$ と定める．零形式では $\Lie_X f=Xf$ である．これは滑らかな $k$ 形式である．
+\statement{定義}{（形式のLie微分）}局所流 $\Phi_t$ により $\Lie_X\omega=\left.\frac{\dd}{\dd t}\right|_{0}\Phi_t^*\omega$ と定める．零形式では $\Lie_X f=Xf$ である．これは固定した点の外積空間での微分であり，流れの滑らかさと局所座標表示から滑らかな $k$ 形式となる．
 \statement{命題}{（Lie微分の積の公式）}$\Lie_X$ は次数0の導分であり，$\Lie_X\dd=\dd\Lie_X$ を満たす．
 \proofhead 引き戻しが外積を保存する式を $t$ で微分すれば積の公式となる．引き戻しと外微分の可換性を微分すれば第二式を得る．座標で係数の $t$ 微分と $x$ 微分を交換できるのは流れが滑らかであるためである．\proofend
 \statement{定理}{（Cartanの公式）}任意の微分形式について
@@ -20,7 +21,7 @@
 \statement{例題}{（非座標枠の微分）}$\R^2$ の枠 $X=\pd_x,Y=e^x\pd_y$ の双対を $\theta^1=\dd x,\theta^2=e^{-x}\dd y$ とする．$[X,Y]=Y$ なので $\dd\theta^2(X,Y)=-1$．従って $\dd\theta^2=-\theta^1\wedge\theta^2$ となる．座標枠の双対では外微分が零となるが，一般の枠では括弧がその障害を測る．
 \statement{命題}{（Lie微分と内部積の交換子）}$\Lie_X\iota_Y-\iota_Y\Lie_X=\iota_{[X,Y]}$．
 \proofhead 引数に対するLie微分の公式をそれぞれ展開すれば，$Y$ に作用する括弧の項だけが残る．同様に $[\Lie_X,\Lie_Y]=\Lie_{[X,Y]}$ である．後式は双方が次数0の導分で $\dd$ と可換であり，関数上で一致することからも従う．\proofend
-\statement{例題}{（不変な形式）}$\omega$ が閉形式で $\iota_X\omega=\dd h$（ここでは $\omega$ は二形式）なら $\Lie_X\omega=0$ である．さらに $\frac{\dd}{\dd t}\Phi_t^*\omega=\Phi_t^*\Lie_X\omega$ は流れの合成則から得られるので，$\Phi_t^*\omega=\omega$ となる．閉形式の保存がベクトル場の局所的な条件から従う．
+\statement{例題}{（不変な形式）}$\omega$ が閉形式で $\iota_X\omega=\dd h$（ここでは $\omega$ は二形式）なら $\Lie_X\omega=0$ である．さらに $\frac{\dd}{\dd t}\Phi_t^*\omega=\Phi_t^*\Lie_X\omega$ は流れの合成則から得られるので，$\Phi_t^*\omega=\omega|_{M_t}$ となる（局所流の定義域 $M_t$ 上）．閉形式の保存がベクトル場の局所的な条件から従う．
 \statement{定理}{（任意次数の外微分の内在的表示）}$\omega\in\Omega^k(M)$ と $X_0,\ldots,X_k\in\vf(M)$ に対して
 \begin{align*}
 \dd\omega(X_0,\ldots,X_k)&=\sum_{i=0}^k(-1)^i X_i\bigl(\omega(X_0,\ldots,\widehat X_i,\ldots,X_k)\bigr)\\
