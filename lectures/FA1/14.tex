@@ -1,0 +1,35 @@
+\lecture{双対作用素とHilbert空間の随伴}
+線形作用素を汎関数へ引き戻すことにより，像と核の関係が得られる．Hilbert空間ではRiesz表現によって引き戻しを再び空間のベクトルに対する作用素として表せる．
+\statement{定理}{（双対作用素のノルム）} ノルム空間間の $T\in\mathcal B(X,Y)$ に対し $\norm{T'}=\norm T$ である．
+\proofhead 第11回で $\norm{T'}\le\norm T$ を得た．第13回のノルムの双対表示により $\norm{Tx}=\sup_{\norm f\le1}|(T'f)(x)|\le\norm{T'}\norm x$ である．単位球上の上限を取って逆不等式を得る．\proofend
+\statement{定義}{（随伴作用素）} Hilbert空間 $H,K$ 間の $T\in\mathcal B(H,K)$ に対し
+\[\ip{y}{Tx}_K=\ip{T^*y}{x}_H\quad(x\in H,y\in K)
+\]
+を満たす $T^*:K\to H$ を随伴作用素という．双対作用素 $T'$ と区別する．
+\statement{定理}{（随伴の存在と基本性質）} 随伴作用素はただ一つ存在し，有界線形で $\norm{T^*}=\norm T$，$(T^*)^*=T$ である．また
+\[(ST)^*=T^*S^*,\qquad (aT+bS)^*=\overline a T^*+\overline b S^*\]
+である（各式において合成または和が定義されるものとする）．
+\proofhead 固定した $y$ に対して $x\mapsto\ip{y}{Tx}$ はノルム $\norm y\norm T$ 以下の連続線形汎関数なのでRiesz表現から一意に $T^*y$ が得られる．$x\mapsto\ip{ay+bz}{Tx}=\overline a\ip y{Tx}+\overline b\ip z{Tx}=\ip{aT^*y+bT^*z}{x}$ より表現元の一意性から $T^*$ は線形であり，表現定理のノルム等式から $\norm{T^*}\le\norm T$．共役対称性から $\ip{x}{T^*y}=\ip{Tx}{y}$ であるので二重随伴は $T$ となり逆不等式も得る．合成と和の式は定義式を展開し表現元の一意性を用いる．\proofend
+\statement{系}{（像と核の直交関係）} $\ker T^*=(\ran T)^\perp$，$\ker T=(\ran T^*)^\perp$ であり，従って
+\[\overline{\ran T}=(\ker T^*)^\perp,\qquad\overline{\ran T^*}=(\ker T)^\perp.\]
+\proofhead $T^*y=0$ であることと $\ip{y}{Tx}=0$ が全 $x$ について成立することは同値である．第二式は $T^*$ に適用し，閉包の式は二重直交補の系から従う．\proofend
+\statement{定義}{（自己随伴・正作用素）} $T\in\mathcal B(H,H)$ が $T^*=T$ を満たすとき自己随伴という．自己随伴かつ $\ip{x}{Tx}\ge0$ を全 $x$ で満たす（自己随伴性によりこの内積は実数）とき正作用素という．\par
+\statement{命題}{（$T^*T$ のノルム）} $T^*T$ は正作用素であり $\norm{T^*T}=\norm T^2$ である．
+\proofhead 随伴の合成則から自己随伴であり，$\ip{x}{T^*Tx}=\norm{Tx}^2\ge0$ となる．$\norm{Tx}^2\le\norm x\norm{T^*Tx}\le\norm{T^*T}\norm x^2$ から $\norm T^2\le\norm{T^*T}$ である．逆は合成のノルム評価と $\norm{T^*}=\norm T$ から従う．\proofend
+\statement{例題}{（シフト作用素）} $\ell^2$ 上で $S(x_1,x_2,\ldots)=(0,x_1,x_2,\ldots)$ とすれば $\norm S=1$ であり，内積の級数表示から $S^*(y_1,y_2,\ldots)=(y_2,y_3,\ldots)$ となる．$S^*S=I$ だが $SS^*x=x-x_1e_1$ である．等長作用素は全射とは限らず，片側逆が存在しても両側逆とは限らない．
+\statement{例題}{（積分作用素の随伴）} $K\in L^2([0,1]^2)$ とし $(Tf)(s)=\int K(s,t)f(t)\dd t$ とする．積可測な代表を取る（Lebesgue測度の完備化ならBorel代表に取り直す）．Tonelliにより $K(s,\cdot)\in L^2$ a.e. であるから，Hölderによってほとんど全ての $s$ で積分が定義される．例外集合で零と置けば可測であり，\[|Tf(s)|^2\le\norm f_2^2\int_0^1|K(s,t)|^2\dd t\] を積分して $\norm{Tf}_2\le\norm K_2\norm f_2$ を得る．$f,g\in L^2$ について $\overline{g(s)}K(s,t)f(t)$ は積空間上で可積分である．実際Cauchy--SchwarzとTonelliにより絶対積分は $\norm K_2\norm g_2\norm f_2$ 以下である．従ってFubiniから
+\[(T^*g)(t)=\int_0^1\overline{K(s,t)}g(s)\dd s\]
+を得る．$K(s,t)=\overline{K(t,s)}$ a.e. なら $T$ は自己随伴である．
+\statement{命題}{（直交射影の作用素的特徴づけ）} $P\in\mathcal B(H,H)$ が閉部分空間への直交射影であることと $P^2=P,P^*=P$ であることは同値である．
+\proofhead 直交分解から $P^2=P$ と $\ip{Px}{y}=\ip{x}{Py}$ を得る．逆に冪等性より $\ran P=\ker(I-P)$ は閉であり，$x=Px+(I-P)x$ と分解できる．自己随伴性から $\ip{Px}{(I-P)y}=\ip{x}{P(I-P)y}=0$ なので直交分解である．\proofend
+\statement{命題}{（自己随伴作用素のノルム表示）} 自己随伴作用素 $T$ に対し
+\[\norm T=\sup_{\norm x\le1}|\ip x{Tx}|\]
+が成り立つ．
+\proofhead 右辺を $m$ とすれば $m\le\norm T$ はCauchy--Schwarzによる．逆に $\norm x=\norm y=1$ とし，必要なら $y$ に絶対値1のスカラーを掛けて $\ip y{Tx}$ を非負の実数にする．自己随伴性より
+\[4\operatorname{Re}\ip y{Tx}=\ip{x+y}{T(x+y)}-\ip{x-y}{T(x-y)}.\]
+右辺の絶対値は $m(\norm{x+y}^2+\norm{x-y}^2)=4m$ 以下である．従って全ての単位 $x,y$ について $|\ip y{Tx}|\le m$ であり，$Tx\ne0$ なら $y=Tx/\norm{Tx}$ を用いると $\norm{Tx}\le m$ となる．零空間の場合は自明である．\proofend
+\statement{例題}{（階数一の作用素）} $u\in H,v\in K$ に対し $Tx=\ip u x v$ と置くと，$\norm T=\norm u\norm v$ である．Cauchy--Schwarzから上界を得，$u\ne0$ なら $x=u/\norm u$ を代入する．随伴は $T^*y=\ip v y u$ であり，$T^*Tx=\norm v^2\ip u x u$ となる．従って $u,v$ が非零の場合 $T^*T$ は $\K u$ への直交射影の正定数倍である．有限階数作用素の最も基本的な例となる．
+\statement{命題}{（等長写像の随伴）} $U:H\to K$ が線形等長写像なら $U^*U=I_H$ であり $UU^*$ は $\ran U$ への直交射影である．
+\proofhead 偏極化から $\ip{Ux}{Uy}=\ip{x}{y}$ であるため $U^*U=I$ が従う．$UU^*$ は自己随伴かつ冪等であり，その像は $\ran U$ に含まれる．$UU^*Ux=Ux$ から逆包含も得られる．直交射影の特徴づけを適用する．特に $U$ が全射なら $U^{-1}=U^*$ である．\proofend
+\statement{問}{（乗算作用素の随伴）} $a\in L^\infty(\mu)$ に対して $M_af=af$ ($f\in L^2$) の随伴を求め，$a$ が実数値なら自己随伴であることを示せ．
+\statement{問}{（正規性と核）} $T^*T=TT^*$ を満たす作用素について $\ker T=\ker T^*$ および $\overline{\ran T}=\overline{\ran T^*}$ を示せ．

@@ -1,0 +1,29 @@
+\lecture{Hilbert空間の射影定理}
+有限次元の最小二乗法は直交射影によって説明される．無限次元でも閉性と完備性があれば最良近似が存在する．
+\statement{定義}{（凸集合と直交補空間）} $C\subset H$ が凸であるとは $x,y\in C$，$0\le t\le1$ に対し $(1-t)x+ty\in C$ となることをいう．部分集合 $M\subset H$ に対して $M^\perp=\{z:\ip z m=0\ (m\in M)\}$ とする．$M^\perp$ は閉部分空間である（内積の連続性と線形性による）．
+\statement{定理}{（閉凸集合への射影）} $H$ をHilbert空間，$C\subset H$ を空でない閉凸集合とする．任意の $x\in H$ について $\norm{x-y}=\dist(x,C)$ となる $y\in C$ がただ一つ存在する．これを $P_Cx$ と書く．
+\proofhead $d=\dist(x,C)$ とし $\norm{x-y_n}\to d$ となる列 $y_n\in C$ を取る．平行四辺形法則を $x-y_n,x-y_m$ に適用して
+\[\norm{y_n-y_m}^2=2\norm{x-y_n}^2+2\norm{x-y_m}^2-4\norm{x-(y_n+y_m)/2}^2\]
+を得る．中点は $C$ に属するから最後のノルムは $d$ 以上である．従って $0\le\norm{y_n-y_m}^2\le 2\norm{x-y_n}^2+2\norm{x-y_m}^2-4d^2\to0$ であり，$(y_n)$ はCauchy列である．完備性と閉性により $y_n\to y\in C$，ノルムの連続性から $\norm{x-y}=d$．二つの最小点に同じ等式を適用すると差のノルム平方は0以下となるので一意である．\proofend
+\statement{命題}{（最小点の特徴づけ）} $y=P_Cx$ である必要十分条件は $y\in C$ かつ任意の $z\in C$ に対し $\operatorname{Re}\ip{x-y}{z-y}\le0$ となることである．
+\proofhead $y+t(z-y)\in C$ ($0<t\le1$) なので最小性から
+\[0\le -2t\operatorname{Re}\ip{x-y}{z-y}+t^2\norm{z-y}^2.\]
+$t$ で割って $t\downarrow0$ とする．逆に $\operatorname{Re}\ip{x-y}{z-y}\le0$ なら，平方ノルムの展開において $t=1$ として $\norm{x-z}^2-\norm{x-y}^2\ge\norm{z-y}^2\ge0$ を得る．なおこの特徴づけの証明そのものには完備性は不要である．\proofend
+\statement{系}{（射影の非拡大性）} $\norm{P_Cx-P_Cw}\le\norm{x-w}$ である．
+\proofhead $y=P_Cx,v=P_Cw$ とし特徴づけでそれぞれ $z=v,y$ を選ぶ．二式を足して $\norm{y-v}^2\le\operatorname{Re}\ip{x-w}{y-v}$ を得る．Cauchy--Schwarzにより結論を得る．\proofend
+\statement{定理}{（直交分解）} 閉部分空間 $M\subset H$ に対して $H=M\oplus M^\perp$ であり，$P_M$ は線形で $P_M^2=P_M$，$\ker P_M=M^\perp$，$\norm{P_Mx}\le\norm x$ である．$P_Mx=y$ は $y\in M$ かつ $x-y\in M^\perp$ によって特徴づけられる．
+\proofhead $M$ は閉凸集合である．最小点の条件で $z=y+tm$ ($m\in M,t\in\K$) とすれば，$t=\pm1$ および複素の場合 $t=\pm i$ を用いることにより $\ip{x-y}{m}=0$ を得る．逆は最小点の特徴づけによる．$M\cap M^\perp=\{0\}$ なので分解は一意である．二つの直交分解を加え，スカラー倍を取ってもそれぞれの部分空間に属するから射影は線形である．$P_M$ は $M$ 上恒等なので冪等であり，零となるのは $x\in M^\perp$ のときに限る．ノルム評価は直交分解のPythagorasの等式（または非拡大性）による．\proofend
+\statement{系}{（二重直交補空間）} 任意の部分空間 $M$ について $(M^\perp)^\perp=\overline M$ である．
+\proofhead 連続性から $M^\perp=\overline M^\perp$ となる．$x\in(M^\perp)^\perp$ を $x=y+z$ ($y\in\overline M,z\in M^\perp$) と分解すれば $\ip{x}{z}=\norm z^2=0$ なので $x=y$ となる．逆包含は定義から従う．\proofend
+\statement{例題}{（最良定数近似）} $L^2([0,1])$ の定数関数空間に対する射影は $P f=(\int_0^1 f)1$ である．実際 $\int(f-Pf)=0$ が直交条件となる．$f(t)=t$ の最良定数は $1/2$，誤差ノルム平方は $\int_0^1(t-1/2)^2\dd t=1/12$ となる．
+\statement{例題}{（閉凸集合は部分空間とは限らない）} 実 $L^2$ の非負関数の集合 $C$ は閉凸であり $P_Cf=f_+=\max(f,0)$ である．閉性はノルム収束部分列の概収束から従い，最小性は各点で $|f-f_+|\le|f-g|$ ($g\ge0$) となることから従う．射影は線形ではない．
+\statement{命題}{（商の等長表示）} 閉部分空間 $M$ に対して $H/M\to M^\perp$, $x+M\mapsto x-P_Mx$ は線形等長同型である．
+\proofhead 直交分解により良定義かつ全単射であり，$\norm{x+M}=\dist(x,M)=\norm{x-P_Mx}$ である．\proofend
+\statement{例題}{（球への射影）} $C=\{x:\norm x\le R\}$ ($R>0$) に対して $P_Cx=x$ ($\norm x\le R$)，$P_Cx=Rx/\norm x$ ($\norm x>R$) である．後者の場合 $\norm{x-y}\ge\norm x-\norm y\ge\norm x-R$ であり指定した点で等号となる．この写像は閉凸集合の射影なので非拡大である．
+\statement{命題}{（アフィン部分空間の射影）} $M$ が閉部分空間，$a\in H$ なら $a+M$ への射影は $P_{a+M}x=a+P_M(x-a)$ である．特に $v\ne0$ に対して $C=\{y:\ip v y=b\}$ ($b\in\K$) の射影は
+\[P_Cx=x+\frac{b-\ip v x}{\norm v^2}v.\]
+\proofhead 平行移動により最小化を $M$ 上の最小化に帰着する．後半では右辺が制約を満たし，$x$ との差は $v$ のスカラー倍であるから $M=\{z:\ip v z=0\}$ に直交する．直交条件から最小性と一意性を得る．\proofend
+\statement{例題}{（最小ノルムの補間）} 実Hilbert空間で独立な $v_1,\ldots,v_n$ と指定値 $b_i$ に対し $\ip{v_i}{x}=b_i$ となる $x$ のうちノルム最小のものは $V=\spanlin(v_i)$ に属する．実際 $x=P_Vx+(x-P_Vx)$ と分解すれば後者は制約に影響せず，ノルム平方だけを増加させる．Gram行列が正定値であることから $V$ 内の解は一意に存在する（線形代数学 II の内積の性質）．例えば $H=L^2([0,1])$，$\int f=1,\int tf=0$ という制約では $f=a+bt$ に代入して $a+b/2=1,a/2+b/3=0$．従って $f=4-6t$ が唯一の最小ノルム解であり，そのノルム平方は4である．
+\statement{例題}{（不完備な内積空間での射影の失敗）} 有限台列全体 $E=c_{00}$ に $\ell^2$ の内積を入れ，$h=(1/n)_{n\ge1}\in\ell^2$，$M=\{x\in E:\ip h x=0\}$ と置く．汎関数の連続性により $M$ は $E$ 内で閉であり，$e_1\notin M$ である．しかし $M$ への $e_1$ の最良近似は存在しない．実際存在すれば最良近似を $m_0\in M$ とすれば，第8回の最小点の特徴づけの必要性（完備性は不要）を $M$ の任意の直線に適用して $z=e_1-m_0\in E$ が $M$ に直交する．任意の $n\ge2$ について $e_n-e_1/n\in M$ なので $\overline{z_n}-\overline{z_1}/n=0$ となり，$z$ が有限台であることから $z_1=0$，従って $z=0$ である．これは $e_1\notin M$ に矛盾する．ここでは部分空間が相対的に閉であっても周囲の完備性が不可欠であることが分かる．
+\statement{問}{（閉性の必要性）} $\ell^2$ の有限台列の空間への最良近似が存在しない元を一つ与えよ．
+\statement{問}{（直交補空間）} $L^2([0,1])$ の平均値が零である関数全体を $M$ とする．$M$ が閉部分空間であることを示し，$M^\perp$ と $P_M$ を求めよ．
