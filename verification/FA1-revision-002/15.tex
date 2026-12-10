@@ -1,0 +1,45 @@
+\lecture{逆作用素と方程式の解法}
+有界作用素による線形方程式を考える．逆の存在とその連続性は無限次元では別の問題である．本回では具体的にノルムを評価できる場合の逆作用素の構成を扱う．一般の有界逆写像定理は関数解析学 II の主題である．
+\statement{定義}{（有界可逆作用素）} $T\in\mathcal B(X,Y)$ が有界可逆であるとは，$S\in\mathcal B(Y,X)$ で $ST=I_X,TS=I_Y$ となるものが存在することをいう．そのような $S$ は一意である（$S_1=S_1TS_2=S_2$）ので $T^{-1}$ と書く．
+\statement{定理}{（下からの評価と閉像）} $X$ をBanach空間，$T\in\mathcal B(X,Y)$ とする．ある $c>0$ で $\norm{Tx}\ge c\norm x$ が全 $x$ に対して成り立つなら $T$ は単射，像は閉であり，像への逆写像のノルムは $1/c$ 以下である．
+\proofhead 単射性は下からの評価による．$Tx_n\to y$ なら $\norm{x_n-x_m}\le c^{-1}\norm{Tx_n-Tx_m}$ なので $(x_n)$ はCauchy列となり $x\in X$ に収束する．連続性から $Tx=y$ であり像は閉である．同じ評価を逆写像に読み替えるとノルムの評価となる．特に $T$ が全射なら有界可逆である．\proofend
+\statement{定理}{（Neumann級数）} Banach空間 $X$ 上の $A\in\mathcal B(X,X)$ が $\norm A<1$ を満たすなら $I-A$ は有界可逆であり
+\[(I-A)^{-1}=\sum_{n=0}^\infty A^n,\qquad\norm{(I-A)^{-1}}\le\frac1{1-\norm A}.
+\]
+\proofhead $A^0=I$ とする．第3回の作用素空間の完備性と合成の評価から級数は絶対収束する．部分和 $S_N$ について $(I-A)S_N=S_N(I-A)=I-A^{N+1}$ であり $\norm{A^{N+1}}\le\norm A^{N+1}\to0$ である．合成の連続性から極限が両側逆となる．ノルム評価は等比級数から従う．\proofend
+\statement{系}{（逆作用素の摂動）} $T:X\to Y$ が有界可逆で $X,Y$ がBanach空間であるとする．$E\in\mathcal B(X,Y)$，$\norm{T^{-1}}\norm E<1$ なら $T+E$ は有界可逆で
+\[(T+E)^{-1}=(I+T^{-1}E)^{-1}T^{-1},\]
+\[\norm{(T+E)^{-1}-T^{-1}}\le
+ \frac{\norm{T^{-1}}^2\norm E}{1-\norm{T^{-1}}\norm E}.
+\]
+\proofhead $T+E=T(I+T^{-1}E)$ にNeumann級数を適用する．差の公式 $(T+E)^{-1}-T^{-1}=-(T+E)^{-1}ET^{-1}$ と級数のノルム評価を用いる．これにより有界可逆作用素の集合は作用素ノルム位相で開であり，逆を取る操作は連続であることが分かる．\proofend
+\statement{例題}{（積分方程式）} $C([0,1])$ 上で $Af(s)=\lambda\int_0^1st f(t)\dd t$ とすると $\norm A=|\lambda|/2$ である．$|\lambda|<2$ の場合，$f=g+Af$ は任意の連続な $g$ について唯一の解を持つ．具体的には $h=\int_0^1tf(t)\dd t$ と置くと $h=\int_0^1tg(t)\dd t+\lambda h/3$ なので
+\[f(s)=g(s)+\frac{\lambda s}{1-\lambda/3}\int_0^1tg(t)\dd t.\]
+この式は $\lambda\ne3$ でも成立する．$\norm A<1$ は逆の存在の十分条件であって必要条件ではない．$\lambda=3$ では同次方程式の解は $f(s)=cs$ ($c\in\K$) であり，$\int_0^1tg(t)\dd t=0$ が非同次方程式の可解性の必要十分条件である．条件を満たすとき全ての解は $g(s)+cs$ である．
+\statement{定理}{（逐次近似と誤差評価）} Banach空間 $X$ 上の $A\in\mathcal B(X,X)$ が $\norm A=r<1$ を満たすとする．$x_0,b\in X$ に対し $x_{n+1}=Ax_n+b$ と定めると，唯一の解 $x=(I-A)^{-1}b$ に対して
+\[\norm{x_n-x}\le r^n\norm{x_0-x},\qquad
+ \norm{x_n-x}\le\frac{r^n}{1-r}\norm{x_1-x_0}
+\]
+が成り立つ．
+\proofhead $x_{n+1}-x=A(x_n-x)$ より第一式を得る．さらに $x_{j+1}-x_j=A^j(x_1-x_0)$ を望遠鏡和し，$j\ge n$ のノルムの等比級数を評価して第二式を得る．\proofend
+\statement{定理}{（強圧的な自己随伴作用素）} Hilbert空間 $H$ 上の自己随伴作用素 $T$ がある $c>0$ に対して $\ip{x}{Tx}\ge c\norm x^2$ を満たすなら有界可逆であり，$\norm{T^{-1}}\le1/c$ である．
+\proofhead Cauchy--Schwarzより $\norm{Tx}\ge c\norm x$ である．従って像は閉，核は零である．第14回の像と核の関係および自己随伴性より $(\ran T)^\perp=\ker T=\{0\}$．二重直交補空間の定理から像は稠密であり，閉性と合わせて全射を得る．逆のノルムは前の評価による．\proofend
+\statement{系}{（有界強圧的形式の方程式）} Hilbert空間 $H$ 上の $a:H\times H\to\K$ が第一変数に共役線形，第二変数に線形で $a(y,x)=\overline{a(x,y)}$，$|a(y,x)|\le C\norm y\norm x$，$a(x,x)\ge c\norm x^2$ ($c>0$) とする．任意の連続な共役線形汎関数 $\ell$ に対し $a(y,u)=\ell(y)$ ($y\in H$) となる $u\in H$ が一意に存在し $\norm u\le\norm\ell/c$ である．
+\proofhead 各 $x$ を固定して $y\mapsto\overline{a(y,x)}$ にRiesz表現を適用すると，一意な $Tx$ により $a(y,x)=\ip{y}{Tx}$ と書ける．一意性から $T$ は線形，ノルム評価から有界，対称性から自己随伴である．同じ表現を $\overline\ell$ に適用して $\ell(y)=\ip{y}{b}$ と書く．方程式は $Tu=b$ と同値であり前定理で解ける．これは対称な場合の変分方程式の基本例である．さらに実数値汎関数 $E(v)=\tfrac12 a(v,v)-\operatorname{Re}\ell(v)$ に対し，方程式から\[E(v)-E(u)=\tfrac12 a(v-u,v-u)\ge\tfrac c2\norm{v-u}^2\] が成り立つ．従って $u$ は $E$ の唯一の最小点でもある．\proofend
+\statement{例題}{（逆問題の安定化）} $H=K=\ell^2$，$(Tx)_n=x_n/n$ とする．$T$ は単射で像は稠密だが全射でなく，$Te_n=e_n/n$ から下からの正の評価も存在しない．そこで $\alpha>0$ に対し $(T^*T+\alpha I)x=T^*y$ を解く．左辺の作用素は自己随伴で $\ip{x}{(T^*T+\alpha I)x}\ge\alpha\norm x^2$ だから有界可逆である．具体的な解は
+\[x_n^{(\alpha)}=\frac{n}{1+\alpha n^2}y_n.\]
+不等式 $1+\alpha n^2\ge2\sqrt\alpha n$ より係数の絶対値は $1/(2\sqrt\alpha)$ 以下であり，任意の $y\in\ell^2$ から解を連続に得られる．もし $y=Tx$ なら $x_n^{(\alpha)}=x_n/(1+\alpha n^2)$ であり，数え上げ測度に関する優収束定理から $x^{(\alpha)}\to x$ in $\ell^2$ ($\alpha\downarrow0$) となる．正則化によって不安定な逆を有界作用素の族で近似している．誤差を含むデータ $y^\delta$ が $\norm{y^\delta-y}\le\delta$ を満たすなら，正則化解の差は $\delta/(2\sqrt\alpha)$ 以下である．従って $y=Tx$ の場合，$\alpha\downarrow0$ かつ $\delta/\sqrt\alpha\to0$ となるように選べば正則化解は $x$ に収束する．
+\statement{命題}{（Galerkin近似の誤差評価）} 第15回の対称な強圧的形式 $a$（有界性定数 $C$，強圧性定数 $c$）と方程式の解 $u$ を考える．$V\subset H$ を有限次元部分空間とし，$a(v,u_V)=\ell(v)$ ($v\in V$) を満たす $u_V\in V$ を取る．これは一意に存在し，
+\[\norm{u-u_V}\le (C/c)\inf_{v\in V}\norm{u-v}\]
+を満たす．
+\proofhead $a$ の制限も同じ有界性・強圧性・対称性を満たし，$V$ は有限次元で完備であるから前の系により $u_V$ が一意に存在する．$e=u-u_V$ とすれば $a(v,e)=0$ ($v\in V$) である．任意の $w\in V$ について
+\[c\norm e^2\le a(e,e)=a(u-w,e)+a(w-u_V,e)=a(u-w,e)\le C\norm{u-w}\norm e.
+\]
+ここでは等式の右辺が非負の実数であることを用い，最後は絶対値による評価である．$e\ne0$ なら除算し，下限を取る．$e=0$ では自明である．従って増大する部分空間の和が稠密なら有限次元近似解は真の解に収束する．\proofend
+\statement{定理}{（非対称な強圧的形式）} Hilbert空間 $H$ 上の $a:H\times H\to\K$ が第一変数に共役線形，第二変数に線形，$|a(y,x)|\le C\norm y\norm x$，$\operatorname{Re}a(x,x)\ge c\norm x^2$ ($c>0$) を満たすとする．対称性を仮定しなくても任意の連続な共役線形汎関数 $\ell$ に対して $a(y,u)=\ell(y)$ ($y\in H$) となる $u$ は一意に存在し，$\norm u\le\norm\ell/c$ である．
+\proofhead Riesz表現により前と同様 $a(y,x)=\ip y{Tx}$，$\ell(y)=\ip y b$ と書く．表現元の一意性より $T$ は線形で $\norm T\le C$ である．$x\ne0$ について強圧性とCauchy--Schwarzから $c\norm x^2\le\operatorname{Re}\ip{x}{Tx}\le\norm x\norm{Tx}$ であり，$x=0$ も含めて $c\norm x\le\norm{Tx}$ を得る．従って $T$ は単射で像は閉である．一方 $\operatorname{Re}\ip{x}{T^*x}=\operatorname{Re}\ip{x}{Tx}\ge c\norm x^2$ だから $T^*$ も単射である．従って像の直交補空間は零であり，閉像は全空間である．$u=T^{-1}b$ が唯一の解であり逆作用素の評価によって結論を得る．これはLax--Milgramの定理である．対称性を使わずとも，有限次元部分空間 $V$ への制限に本定理を適用して近似解 $u_V$ が存在する．前命題の誤差評価では $c\norm e^2\le\operatorname{Re}a(e,e)=\operatorname{Re}a(u-w,e)\le C\norm{u-w}\norm e$ とすればよい．本稿ではSobolev空間を導入しないので，偏微分方程式への本格的な応用は後続科目で扱う．\proofend
+\statement{例題}{（弱形式の有限次元モデル）} $C^1([0,1])$ の部分空間 $V=\spanlin(t,t^2)$ に $\ip f g=\int_0^1\overline{f'}g'$ を入れる．零ノルムなら定数であり，$V$ の全元は $0$ で零となるので分離性を満たす．有限次元なのでHilbert空間である．$a(v,u)=\int\overline{v'}u'+\int\overline vu$，$\ell(v)=\int\overline v$ と置くと強圧性は $c=1$ で成立する．$\norm v_2\le\norm{v'}_2$ は $v(t)=\int_0^t v'(s)\dd s$ とCauchy--Schwarzから従うので有界性も成立する．$u=bt+dt^2$ の係数は
+\[\begin{pmatrix}4/3&5/4\\5/4&23/15\end{pmatrix}\begin{pmatrix}b\\d\end{pmatrix}=\begin{pmatrix}1/2\\1/3\end{pmatrix}\]
+を解くことによって得られる．行列は正定値であり，行列式は $347/720$ である．実際に解くと $b=252/347$，$d=-130/347$ となる．これは無限次元での変分方程式を有限次元部分空間に制限する方法の具体例である．
+\statement{問}{（Volterra型作用素）} $Af(s)=\int_0^s f(t)\dd t$ を $C([0,1])$ 上で考える．帰納的に $\norm{A^n}\le1/n!$ を示し，任意の $\lambda\in\K$ で $I-\lambda A$ が有界可逆であることを示せ．
+\statement{問}{（正則化）} $T\in\mathcal B(H,K)$，$\alpha>0$ とする．$T^*T+\alpha I$ が有界可逆であることを示し，$\norm{Tx-y}^2+\alpha\norm x^2$ の最小点を求めよ．

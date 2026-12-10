@@ -1,0 +1,37 @@
+\lecture{正規直交系と有限次元近似}
+直交射影を具体的に計算するには，部分空間の生成元を正規直交化すればよい．無限個の生成元に対しては有限部分和の極限を考える．
+\statement{定義}{（正規直交系）} 内積空間 $H$ の族 $(e_j)_{j\in J}$ が正規直交系であるとは $\ip{e_i}{e_j}=\delta_{ij}$ を満たすことをいう．有限な $F\subset J$ に対して $M_F=\spanlin\{e_j:j\in F\}$ とする．
+\statement{命題}{（有限直交射影の公式）} Hilbert空間において
+\[P_{M_F}x=\sum_{j\in F}\ip{e_j}{x}e_j,\qquad
+ \norm{x-P_{M_F}x}^2=\norm x^2-\sum_{j\in F}|\ip{e_j}{x}|^2.\]
+\proofhead 右辺第一式を $y$ とすれば各 $e_i$ について $\ip{e_i}{x-y}=0$ となるから直交分解の定理により射影である．$x=y+(x-y)$ の直交性と $\norm y^2=\sum|\ip{e_j}{x}|^2$ から誤差の式が従う．\proofend
+\statement{系}{（Besselの不等式）} 任意の有限集合 $F\subset J$ に対し $\sum_{j\in F}|\ip{e_j}{x}|^2\le\norm x^2$ である．従って $\ip{e_j}{x}\ne0$ となる $j$ は高々可算個である．
+\proofhead 誤差ノルム平方の非負性を用いる．各 $n\ge1$ で $|\ip{e_j}{x}|\ge1/n$ となる添字は高々 $n^2\norm x^2$ 個であり，非零の添字はこれらの可算和である．\proofend
+\statement{定理}{（直交級数の収束）} $H$ をHilbert空間，$(u_j)_{j\ge1}$ を互いに直交するベクトル列とする．$\sum u_j$ が収束することと $\sum\norm{u_j}^2<\infty$ は同値である．収束時には $\norm{\sum u_j}^2=\sum\norm{u_j}^2$ となる．
+\proofhead 有限和にPythagorasの等式を反復すると $\norm{\sum_{j=n}^m u_j}^2=\sum_{j=n}^m\norm{u_j}^2$．従って部分和がCauchy列となる条件は右の級数が収束することであり，完備性を用いる．最後の式は部分和の極限による．\proofend
+\statement{命題}{（閉線形包への射影）} $H$ をHilbert空間，$(e_j)_{j\ge1}$ を正規直交列とし $M=\overline{\spanlin\{e_j:j\ge1\}}$ とする．このとき
+\[P_Mx=\sum_{j=1}^\infty\ip{e_j}{x}e_j.\]
+\proofhead Besselの不等式で係数の平方和が有限となるから直交級数は収束する．和 $y$ は $M$ に属する．有限部分和について固定した各 $e_j$ と残差の内積は十分大きな段階で零であり，連続性から $\ip{e_j}{x-y}=0$ となる．従って $x-y$ は線形包の閉包にも直交するので結論を得る．\proofend
+\statement{例題}{（最小二乗近似の連立方程式）} 独立な $v_1,\ldots,v_n$ の張る部分空間への射影を $y=\sum c_jv_j$ と書くと，直交条件は
+\[\sum_j\ip{v_i}{v_j}c_j=\ip{v_i}{x}\quad (1\le i\le n)\]
+となる．Gram行列 $G=(\ip{v_i}{v_j})$ は任意の非零列 $c$ に対し $c^*Gc=\norm{\sum c_jv_j}^2>0$ だから可逆である．例えば実 $L^2([0,1])$ で $x(t)=t^2,v_1=1,v_2=t$ とすれば
+\[G=\begin{pmatrix}1&1/2\\1/2&1/3\end{pmatrix},\qquad b=\begin{pmatrix}1/3\\1/4\end{pmatrix},\qquad G^{-1}b=\begin{pmatrix}-1/6\\1\end{pmatrix}.
+\]
+最良一次近似は $t-1/6$ で，残差の平方積分は $1/180$ となる．
+\statement{命題}{（増大する部分空間への近似）} Hilbert空間 $H$ の閉部分空間 $M_1\subset M_2\subset\cdots$ に対し $M=\overline{\bigcup_nM_n}$ とすれば $P_{M_n}x\to P_Mx$ である．
+\proofhead $x-P_Mx$ はすべての $M_n$ に直交するので $P_{M_n}x=P_{M_n}P_Mx$ である．任意の $\varepsilon>0$ に対し $\norm{P_Mx-z}<\varepsilon$ となる $z\in M_N$ を取れば，$n\ge N$ で最良近似性から $\norm{P_Mx-P_{M_n}x}\le\norm{P_Mx-z}<\varepsilon$ である．\proofend
+\statement{命題}{（射影誤差の差分）} $M\subset N\subset H$ を閉部分空間とすると $P_MP_N=P_M=P_NP_M$ であり，
+\[\norm{x-P_Mx}^2=\norm{x-P_Nx}^2+\norm{P_Nx-P_Mx}^2.\]
+\proofhead $P_Mx\in N$ なので $P_NP_Mx=P_Mx$ である．また $x-P_Nx\in N^\perp\subset M^\perp$ なので $P_MP_Nx=P_Mx$ である．$P_Nx-P_Mx\in N$ であり，$x-P_Nx$ と直交するからPythagorasの等式を適用する．\proofend
+\statement{例題}{（直交多項式による近似）} $L^2([-1,1],\dd t)$ で $p_0=1,p_1=t,p_2=t^2-1/3$ は相互に直交する．ノルム平方は順に $2,2/3,8/45$ である．例えば $f(t)=t^4$ の二次以下の最良近似は偶奇性により $p_1$ の係数が零となり，
+\[P f=\frac{\int_{-1}^1 t^4\dd t}{2}p_0+
+ \frac{\int_{-1}^1(t^2-1/3)t^4\dd t}{8/45}p_2
+ =\frac15+\frac67(t^2-1/3).
+\]
+非直交基底のGram行列を毎回逆にする必要がなく，近似の次数を増しても既に求めた直交係数は変化しない．
+\statement{命題}{（有限個の線形条件の誤差評価）} Hilbert空間の正規直交系 $e_1,\ldots,e_n$ と任意の $a_1,\ldots,a_n\in\K$ に対し
+\[\norm{x-\sum_{j=1}^na_je_j}^2=\norm{x-P_Mx}^2+\sum_{j=1}^n|a_j-\ip{e_j}{x}|^2\]
+である．ここで $M$ はこれらのベクトルが張る部分空間である．
+\proofhead $x-P_Mx$ は $M$ に直交し，他方 $P_Mx-\sum a_je_j\in M$ であるからPythagorasの等式により二項に分かれる．第二項のノルム平方を正規直交性によって展開する．この式は最良近似の係数に誤差がある場合の近似精度を定量化する．\proofend
+\statement{問}{（直交級数と絶対収束）} $\ell^2$ で $\sum e_n/n$ は収束するがノルムの級数は発散することを示せ．
+\statement{問}{（直交多項式）} $L^2([-1,1])$ の $1,t,t^2$ をGram--Schmidt法で正規直交化し，$t^3$ のそれらによる最良近似を求めよ．

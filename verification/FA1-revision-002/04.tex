@@ -1,0 +1,26 @@
+\lecture{閉部分空間と商空間}
+線形方程式の解は核を加える自由度を持つ．その自由度を消去して解の大きさを測るのが商ノルムである．
+\statement{定義}{（商ノルム）} $M$ をノルム空間 $X$ の部分空間とし，商線形空間 $X/M$ 上で
+\[\norm{x+M}_{X/M}=\inf_{m\in M}\norm{x-m}=\dist(x,M)\]
+と置く．代表元を変更しても $m$ の集合は平行移動で同じになるため良定義である．
+\statement{定理}{（商ノルムの成立）} 上式は半ノルムであり，ノルムとなる必要十分条件は $M$ が閉であることである．商写像 $q:X\to X/M$ は $\norm{qx}\le\norm x$ を満たす．
+\proofhead 斉次性は非零スカラーによる $M$ の全単射と零の場合から従う．任意の $m,n\in M$ で $\norm{x+y-(m+n)}\le\norm{x-m}+\norm{y-n}$ として下限を取る．零ノルムとなるのは $x\in\overline M$ の場合に限るから，分離性は $M$ の閉性と同値である．最後の評価は $m=0$ による．\proofend
+\statement{命題}{（商写像の開性）} $M$ が閉なら $q(B_X(0,r))=B_{X/M}(0,r)$ ($r>0$) である．従って $q$ は開写像であり，商ノルム位相は商位相に一致する．
+\proofhead 一方向は $\norm{qx}\le\norm x$ から従う．逆に $\norm{x+M}<r$ なら下限の定義から $\norm{x-m}<r$ となる $m$ を選べる．$q(x-m)=qx$ である．平行移動により任意の開球の像が開球であり，開集合の像も開である．連続性と開性から商位相との一致が従う．\proofend
+\statement{定理}{（商空間の完備性）} $X$ がBanach空間で $M$ が閉部分空間ならば $X/M$ はBanach空間である．
+\proofhead 第2回の級数判定を適用する．$\sum\norm{z_n}_{X/M}<\infty$ とする．下限の定義から $qx_n=z_n,\norm{x_n}\le\norm{z_n}+2^{-n}$ を満たす代表を選ぶ．$\sum x_n$ は $X$ で絶対収束するので和 $x$ を持つ．商写像の連続性により $\sum z_n=qx$ となる．\proofend
+\statement{命題}{（商を通る作用素）} $T\in\mathcal B(X,Y)$，$M\subset\ker T$ を閉部分空間とすると，一意な有界線形写像 $\overline T:X/M\to Y$ が $T=\overline T q$ を満たし，$\norm{\overline T}=\norm T$ である．
+\proofhead $\overline T(qx)=Tx$ は良定義であり $\norm{Tx}=\norm{T(x-m)}\le\norm T\norm{x-m}$ から下限を取る．逆不等式は $T=\overline Tq$ から従う．$q$ の全射性により一意である．特に $M=\ker T$ なら $\overline T$ は単射である．\proofend
+\statement{例題}{（定数関数による商）} 実連続関数の空間 $C([0,1],\R)$ の一様ノルムに関して定数関数の空間 $M$ を法とする商を考える．$a=\min f,b=\max f$ とすれば
+\[\norm{f+M}=\inf_{c\in\R}\max(|b-c|,|a-c|)=(b-a)/2.\]
+下界は $b-a\le|b-c|+|c-a|$，上界は $c=(a+b)/2$ で得られる．この例では最小値が達成されるが，一般のノルム空間ではそうとは限らない．
+\statement{補題}{（Rieszの補題）} $M$ を $X$ の真の閉部分空間とし，$0<\theta<1$ とする．$\norm x=1$ かつ $\dist(x,M)>\theta$ となる $x$ が存在する．
+\proofhead $y\notin M$ を取り $d=\dist(y,M)>0$ とする．$\norm{y-m_0}<d/\theta$ となる $m_0\in M$ を選び $x=(y-m_0)/\norm{y-m_0}$ と置く．$m_0+\norm{y-m_0}m\in M$ だから任意の $m\in M$ に対し $\norm{x-m}\ge d/\norm{y-m_0}>\theta$ であり，下限についても同じ厳密な下界を得る．\proofend
+\statement{定理}{（閉単位球のコンパクト性）} ノルム空間 $X$ が有限次元であることと閉単位球がコンパクトであることは同値である．
+\proofhead 有限次元ではノルムの同値性と有限次元Euclid空間のコンパクト性判定を用いる．無限次元なら $x_1$ を単位ベクトルとし，$M_n=\spanlin(x_1,\ldots,x_n)$ は有限次元の真閉部分空間であるから，Rieszの補題を $\theta=1/2$ で反復し $\norm{x_{n+1}}=1,\dist(x_{n+1},M_n)>1/2$ とできる．異なる二項の距離は $1/2$ より大きいのでCauchy部分列が存在しない．位相空間論のコンパクト距離空間の点列判定に反する．\proofend
+\statement{例題}{（最小代表元が存在しない商）} $X=c_0$ とし $f(x)=\sum_{n=1}^\infty 2^{-n}x_n$ とする．絶対収束から $\norm f\le1$ であり，最初の $N$ 成分を1，残りを0とした列によって $\norm f=1$ である．しかし $\norm x_\infty\le1$ で $f(x)=1$ となる $x$ は存在しない．実際等号が成り立つためには $\operatorname{Re}x_n=1$ が全 $n$ で成立し，$x_n\to0$ に反する．$M=\ker f$ は閉であり，$f(x)=1$ となる剰余類の商ノルムは1である．下界は $|f(x)|\le\norm x$，上界は上の有限台列を $f$ の値で割ったもののノルムが1に近づくことから従う．この商の元には最小ノルムの代表元が存在しない．
+\statement{命題}{（連続射影による直和）} $P\in\mathcal B(X,X)$ が $P^2=P$ を満たすなら，$X=\ran P\oplus\ker P$ であり両空間は閉である．また $x+\ker P\mapsto Px$ は $X/\ker P$ から $\ran P$ への有界線形同型で，逆も有界である．
+\proofhead $x=Px+(I-P)x$ と分解し，$P(I-P)=0$ と $P|_{\ran P}=I$ から直和性を得る．像は $\ker(I-P)$ であるので閉であり，核も閉である．誘導写像の有界性は商を通る作用素の命題から，逆の有界性は $y\mapsto qy$ がノルムを増加させないことから従う．\proofend
+\statement{例題}{（一次元部分空間の補空間）} $X$ において連続汎関数 $f$ と $f(u)=1$ となる $u$ が与えられたとき，$Px=f(x)u$ は有界な冪等作用素であり，$X=\K u\oplus\ker f$ となる．一般の有限次元部分空間も連続な座標汎関数を延長すれば同様に補空間を持つことになるが，その延長可能性は第12--13回で証明する．
+\statement{問}{（商と直和）} $X=M\oplus N$ が代数的直和であり $M,N$ が閉とする．$N\to X/M$ は連続全単射であることを示せ．ここでは逆の連続性を結論しなくてよい．
+\statement{問}{（閉包による商）} 閉でない部分空間 $M$ に対して $X/M$ の半ノルムの核が $\overline M/M$ であることを示せ．
