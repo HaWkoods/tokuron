@@ -7,7 +7,7 @@
 \proofhead $M_{a+b}=M_a+M_b$，$M_{ca}=cM_a$，$M_{ab}=M_aM_b$，$M_c=cI$ である．$a\ne0$ なら $M_{a^{-1}}$ が逆写像である．跡と行列式の基本性質を適用する．\proofend
 \statement{定理}{（乗法作用素の特性多項式）} $a\in L$ の最小多項式を $m_{a,K}$，$r=[L:K(a)]$ とすると
 \[\det(XI-M_a)=m_{a,K}(X)^r.\]
-\proofhead $K(a)$ 上の基底 $v_1,\ldots,v_r$ を取ると $L=\bigoplus_j K(a)v_j$ は $M_a$ の不変部分空間の直和である．各部分空間での作用素は $K(a)$ 上の乗法作用素と $K$ 線形に同型．その作用素は第2回の例題から最小多項式が $m_{a,K}$ であり，線形代数学 II の Cayley--Hamilton 定理から最小多項式は特性多項式を割る．両者はモニックで次数 $[K(a):K]$ が等しいので一致する．直和の特性多項式は積となるので結論を得る．\proofend
+\proofhead $K(a)$ 上の基底 $v_1,\ldots,v_r$ を取ると $L=\bigoplus_j K(a)v_j$ は $M_a$ の不変部分空間の直和である．各部分空間での作用素は，$K(a)$ を $K$ 線形空間として見たときの $x\mapsto ax$ と，$x\mapsto xv_j$ によって共役である．その作用素は第2回の例題から最小多項式が $m_{a,K}$ であり，線形代数学 II の Cayley--Hamilton 定理から最小多項式は特性多項式を割る．両者はモニックで次数 $[K(a):K]$ が等しいので一致する．直和の特性多項式は積となるので結論を得る．\proofend
 \statement{系}{（係数による計算）} $m_{a,K}=X^d+c_{d-1}X^{d-1}+\cdots+c_0$ なら
 \[\Tr_{L/K}(a)=-rc_{d-1},\qquad \Nm_{L/K}(a)=((-1)^dc_0)^r.\]
 \statement{定理}{（分離拡大の共役表示）} $L/K$ が有限分離拡大なら
@@ -16,7 +16,7 @@
 \proofhead 各 $K(a)/K$ 埋め込みは $L$ にちょうど $r$ 通り延長される（第6回）．従って右辺には最小多項式の相異なる根が $r$ 回ずつ現れる．根と係数の関係を前の系に代入すればよい．非分離拡大では埋め込みを重複なく数えるこの式は一般には成立しない．\proofend
 \statement{命題}{（塔における推移性）} 有限分離拡大の塔 $K\subset E\subset L$ について
 \[\Tr_{L/K}=\Tr_{E/K}\circ\Tr_{L/E},\qquad \Nm_{L/K}=\Nm_{E/K}\circ\Nm_{L/E}.\]
-\proofhead $E/K$ の各埋め込み $\sigma$ に対し，延長を一つ $\widetilde\sigma$ として選ぶ．$L/E$ の各埋め込みを含む分解体にさらに $\widetilde\sigma$ を延長しておけば，$\sigma$ の全延長はそれとの合成で得られる．具体的には代数閉包の $K$ 自己同型へ延長でき，その逆写像と合成することで全延長が得られる．従って $\sigma$ の延長全体にわたる和は $\sigma(\Tr_{L/E}a)$，積は $\sigma(\Nm_{L/E}a)$ である．$\sigma$ についてさらに和・積を取ればよい．\proofend
+\proofhead $E/K$ の各埋め込み $\sigma:E\to\Omega$ に対し，第4回により $\Omega$ の $K$ 自己同型 $\widetilde\sigma$ に延長する．$\tau:L\to\Omega$ が $E$ 埋め込みなら $\widetilde\sigma\circ\tau$ は $\sigma$ を延長する．逆に $\sigma$ を延長する埋め込みに $\widetilde\sigma^{-1}$ を左から合成すれば $E$ 埋め込みとなる．従ってこれが全延長との一対一対応である．従って $\sigma$ の延長全体にわたる和は $\sigma(\Tr_{L/E}a)$，積は $\sigma(\Nm_{L/E}a)$ である．$\sigma$ についてさらに和・積を取ればよい．\proofend
 \statement{例題}{（二次体のノルム）} $L=\Q(\sqrt d)$ ($d$ は有理数の平方でない整数) について
 \[M_{a+b\sqrt d}=\begin{pmatrix}a&bd\\b&a\end{pmatrix},\quad \Tr(a+b\sqrt d)=2a,\quad \Nm(a+b\sqrt d)=a^2-db^2.\]
 従って $a+b\sqrt d\ne0$ の逆元は $(a-b\sqrt d)/(a^2-db^2)$ である．例えば $d=2$ でノルム $\pm1$ の整数係数の元は $\Z[\sqrt2]$ の単元となる．
@@ -26,7 +26,7 @@
 \statement{命題}{（有限体のノルム）} $L=\F_{q^n},K=\F_q$ について
 \[\Tr(a)=\sum_{j=0}^{n-1}a^{q^j},\qquad \Nm(a)=a^{(q^n-1)/(q-1)}.\]
 非零元のノルム写像 $L^\times\to K^\times$ は全射，トレース $L\to K$ も全射である．
-\proofhead Frobenius 群による共役表示から二式が従う．$L^\times$ の生成元を $g$ とすると，$g^{(q^n-1)/(q-1)}$ の位数は $q-1$ であり，$K^\times$ を生成する．トレースは非零の $K$ 線形写像で終域は一次元なので全射．\proofend
+\proofhead Frobenius 群による共役表示から二式が従う．$L^\times$ の生成元を $g$ とすると，$g^{(q^n-1)/(q-1)}$ の位数は $q-1$ であり，$K^\times$ を生成する．トレースは直前のトレース形式の非退化性の証明によって非零の $K$ 線形写像であり，終域は一次元なので全射．\proofend
 \statement{命題}{（基底と判別式）} 有限分離拡大 $L/K$ の基底 $u_1,\ldots,u_n$ に対し $D(u)=\det(\Tr(u_i u_j))_{ij}$ とおく．$D(u)\ne0$ であり，基底変換行列 $A$ によって $v_j=\sum_i u_i A_{ij}$ と置くと $D(v)=(\det A)^2 D(u)$ である．
 \proofhead トレース形式が非退化なのでその行列 $B$ は可逆．基底変換後の行列は $A^TBA$ となる．行列式の積公式から結論を得る．従って $K^\times/(K^\times)^2$ における判別式の類は基底に依存しない．\proofend
 \statement{命題}{（冪基底の判別式）} 有限分離単拡大 $L=K(a)$ の最小多項式の相異なる根を $a_1,\ldots,a_n$ とすると，冪基底 $1,a,\ldots,a^{n-1}$ に関して

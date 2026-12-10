@@ -1,4 +1,5 @@
 \lecture{Galois理論の基本定理}
+体を大きくすると固定すべき元が増え，自己同型の自由度は減る．前回の固定体定理は，この包含反転が有限Galois拡大では完全な対応になることを保証する．
 \statement{定理}{（Galois対応）} $L/K$ を有限Galois拡大，$G=\Gal(L/K)$ とする．中間体と $G$ の部分群の間の写像
 \[E\longmapsto G_E=\Gal(L/E),\qquad H\longmapsto L^H\]
 は互いに逆な包含反転全単射であり，
@@ -12,7 +13,20 @@
 \[G_{E_1E_2}=H_1\cap H_2,\qquad G_{E_1\cap E_2}=\langle H_1,H_2\rangle.\]
 \proofhead 合成体を固定することは両体を固定することと同値である．また $H_1,H_2$ の両方で固定される元はそれらが生成する群で固定されるので $L^{\langle H_1,H_2\rangle}=L^{H_1}\cap L^{H_2}$．対応を用いれば結論となる．\proofend
 \statement{例題}{（二重二次拡大の全中間体）} $L=\Q(\sqrt2,\sqrt3)$ は $G\simeq C_2\times C_2$ をもつ．符号変更を $s,t$ とすると位数2の部分群は $\langle s\rangle,\langle t\rangle,\langle st\rangle$ の3個．対応する体はそれぞれ $\Q(\sqrt3),\Q(\sqrt2),\Q(\sqrt6)$ である．全ての部分群が正規なので全中間体は $\Q$ 上Galoisである．全体と基礎体を除けばこれらしかない．
-\statement{例題}{（三次方程式の中間体）} $L=\Q(a,\omega)$ ($a^3=2$) の $S_3$ には位数3の部分群 $A_3$ と三つの位数2部分群がある．$A_3$ は $\omega$ を固定するので固定体は $\Q(\omega)$．複素共役の固定体は $\Q(a)$ であり，他の二つは $\Q(\omega a),\Q(\omega^2a)$ となる．次数2の体は正規，次数3の体は正規でない．
+\statement{例題}{（三次方程式の中間体）} $L=\Q(a,\omega)$ ($a^3=2$) の $S_3$ には位数3の部分群 $A_3$ と三つの位数2部分群がある．$A_3$ は $\omega$ を固定するので固定体は $\Q(\omega)$．複素共役の固定体は $\Q(a)$ であり，他の二つは $\Q(\omega a),\Q(\omega^2a)$ となる．次数2の体は正規，次数3の体は正規でない．対応を表にまとめると次のようになる．
+\[
+\begin{array}{c|c|c}
+\text{中間体 }E & \Gal(L/E) & [E:\Q] \\ \hline
+L & \{1\} & 6\\
+\Q(\omega) & A_3=\langle r\rangle & 2\\
+\Q(a) & \langle s\rangle & 3\\
+\Q(\omega a) & \langle rsr^{-1}\rangle & 3\\
+\Q(\omega^2 a) & \langle r^2sr^{-2}\rangle & 3\\
+\Q & S_3 & 1
+\end{array}
+\]
+真の中間体どうしには包含関係がなく，いずれも $L$ と $\Q$ の間にある．群の側では包含関係が逆転する．
+ここで $r(a)=\omega a,\ r(\omega)=\omega$，$s$ は複素共役である．$r^jsr^{-j}$ は $\omega^ja$ を固定するので，列ごとの対応も確認できる．
 \statement{命題}{（中間体の埋め込みと剰余類）} $E=L^H$ の $K$ 埋め込み $E\to\Omega$ は $G$ の左剰余類 $\sigma H$ と一対一に対応する．
 \proofhead どの埋め込みも $G$ の元の制限である．二元 $\sigma,\tau$ の制限が等しい条件は $\tau^{-1}\sigma\in H$ である．よって左剰余類に対応し，個数は $[G:H]$ である．中間体が正規でないとき，この剰余類集合は商群ではない．\proofend
 \statement{系}{（正規閉包と核）} $E/K$ の正規閉包は $L$ 内で $L^N$ に一致する．ここで $N=\bigcap_{\sigma\in G}\sigma H\sigma^{-1}$ は $H$ に含まれる最大の正規部分群である．
