@@ -66,6 +66,9 @@
 
 ## 公開レジュメ
 
+- [体論・Galois理論（初稿確認版・A4・30頁・全15回）](docs/pdf-revised/GAL.pdf) — [原稿](lectures/GAL/main.tex) — [制作・公開記録](verification/drafts/GAL-pdf-draft-review.md)。全211知識項目の意味照合・全対象形式検証・先行参照の意味監査・独立数学査読は未完了。正式完成版ではない。
+
+
 - [数理統計学Ⅰ（初稿確認版・A4・30頁・全15回）](docs/pdf-revised/STAT1.pdf) — [原稿](lectures/STAT1/main.tex) — [制作・公開記録](verification/drafts/STAT1-pdf-draft-review.md)。全185知識項目の意味照合・全対象形式検証・先行参照の意味監査・独立数学査読は未完了。正式完成版ではない。
 
 
