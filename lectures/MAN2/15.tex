@@ -1,0 +1,57 @@
+\lecture{Stokesの定理とその帰結}
+\statement{補題}{（半空間上の積分公式）}$\omega\in\Omega_c^{n-1}(H^n)$ とする．$H^n$ を標準向き，境界を外向き法線先頭の向きとすると $\int_{H^n}\dd\omega=\int_{\pd H^n}i^*\omega$ である．
+\proofhead $\omega=\sum_{j=1}^n(-1)^{j-1}a_j\dd x^1\wedge\cdots\wedge\widehat{\dd x^j}\wedge\cdots\wedge\dd x^n$ と書く（帽子は省略）．外微分を取ると
+\[\dd\omega=\left(\sum_{j=1}^n\pd_ja_j\right)\dd x^1\wedge\cdots\wedge\dd x^n.\]
+台を含む長方形 $[-R,R]^{n-1}\times[0,R]$ 上で積分する．反復積分の順を $x^j$ が最内側になるよう選べば，$j<n$ の項は両端で $a_j=0$ なので微分積分学の基本定理から零である．$j=n$ の項だけが
+\[-\int_{\R^{n-1}}a_n(x^1,\dots,x^{n-1},0)\dd x^1\cdots\dd x^{n-1}\]
+となる．一方境界に制限すると $\dd x^n$ を含む項は零で，$i^*\omega=(-1)^{n-1}a_n(x',0)\dd x^1\wedge\cdots\wedge\dd x^{n-1}$ である．境界の誘導向きは $(-1)^n$ 倍の標準向きであるから積分の符号は $(-1)^{n-1}(-1)^n=-1$ となり一致する．$n=1$ では境界点の負の符号により同じ計算になる．全空間 $\R^n$ では全ての項が零となり境界は空である．\proofend
+\statement{定理}{（Stokesの定理）}$M$ を向き付けられた $n$ 次元境界付き多様体，$i:\pd M\to M$ を包含，$\omega\in\Omega_c^{n-1}(M)$ とする．境界には誘導向きを入れる．このとき
+\[\int_M\dd\omega=\int_{\pd M}i^*\omega.\]
+\proofhead 座標被覆に従属する1の分割 $\rho_j$ を取り，$\omega_j=\rho_j\omega$ とする．非零項は有限個であり，各台は対応する座標近傍の中にコンパクトに含まれる．座標表示を $\R^n$ 又は $H^n$ に零延長して前補題を適用できる．零延長は台が座標像の内部（半空間の相対位相）にあるため滑らかである．向きに反する座標なら両辺の符号が同時に反転する．$\dd\omega=\sum_j\dd\omega_j$ および $i^*\omega=\sum_j i^*\omega_j$ より，積分の線形性によって局所等式を加えれば結論となる．境界上の台もコンパクトである（$\pd M$ は閉である）．\proofend
+\statement{系}{（境界のない多様体）}境界のない向き付けられた $M$ 上でコンパクト台の $(n-1)$ 形式の外微分の積分は零である．特に非空のコンパクトな向き付けられた $n$ 次元多様体（$n>0$）の正の最高次形式は完全でない．
+\proofhead 境界積分は空集合上なので零である．コンパクトなら全ての滑らかな形式がコンパクト台を持つ．正の形式の積分は前回の命題により正なので外微分とはなり得ない．\proofend
+\statement{例題}{（微分積分学の基本定理）}$M=[a,b]$ を増加方向に向き付けると，境界の符号は $a$ が負，$b$ が正である．$f$ を零形式としたStokesの定理は $\int_a^b f'(t)\dd t=f(b)-f(a)$ そのものである．
+\statement{例題}{（Greenの定理）}$D\subset\R^2$ をコンパクトな滑らかな境界をもつ領域とし，$\alpha=P\dd x+Q\dd y$ とする．Stokesの定理により
+\[\int_{\pd D}(P\dd x+Q\dd y)=\int_D(Q_x-P_y)\dd x\dd y.\]
+$P=-y/2,Q=x/2$ なら右辺は $D$ の面積であり，境界の線積分から面積を求められる．半径 $R$ の円なら境界上の引き戻しは $R^2\dd\theta/2$ なので $\pi R^2$ となる．
+\statement{例題}{（古典的Stokesの定理）}$S\subset\R^3$ をコンパクトな向き付けられた曲面で滑らかな境界をもつものとし，$\alpha=P\dd x+Q\dd y+R\dd z$ とする．包含 $j:S\to\R^3$ について $\dd j^*\alpha=j^*\dd\alpha$ だから $\int_{\pd S}j^*\alpha=\int_S j^*\dd\alpha$ となる．第9回の表示を用いれば右辺はベクトル場 $(P,Q,R)$ の回転の法線成分の曲面積分である．曲面の向きと境界の向きが整合していることが必要である．
+\statement{例題}{（発散定理）}$D\subset\R^n$ をコンパクトな滑らかな領域，$X=\sum_jX^j\pd_j$，$\mu=\dd x^1\wedge\cdots\wedge\dd x^n$ とする．$\dd\iota_X\mu=(\sum_j\pd_jX^j)\mu$ である．境界の外向き単位法線を $\nu$ とすれば，接する $n-1$ 個のベクトルに対し $\mu(X,v_1,\dots,v_{n-1})=(X\cdot\nu)\mu(\nu,v_1,\dots,v_{n-1})$ である（$X$ の接成分は交代性で消える）．従って $\int_D\operatorname{div}X\dd x=\int_{\pd D} X\cdot\nu\,\dd S$ を得る．
+\statement{命題}{（体積形式に関する発散）}向きに正な最高次形式 $\mu$ に対し $\Lie_X\mu=(\operatorname{div}_\mu X)\mu$ と定める．$\mu=f\dd x^1\wedge\cdots\wedge\dd x^n$ の座標では $\operatorname{div}_\mu X=f^{-1}\sum_j\pd_j(fX^j)$ である．
+\proofhead $\dd\mu=0$（次数が $n+1$）であるからCartan公式により $\Lie_X\mu=\dd\iota_X\mu$ である．半空間の補題と同じ座標計算を行えば表示を得る．従って $X$ がコンパクト台なら境界のない $M$ で $\int_M(\operatorname{div}_\mu X)\mu=0$ である．また $\operatorname{div}_\mu X=0$ とその流れが $\mu$ を保存することは同値である．\proofend
+\statement{命題}{（閉形式の境界積分）}$F:W\to M$ が滑らかで $W$ はコンパクトな向き付けられた $(k+1)$ 次元境界付き多様体とする．閉 $k$ 形式 $\alpha$ に対し $\int_{\pd W}(F|_{\pd W})^*\alpha=0$ である．
+\proofhead $\dd F^*\alpha=F^*\dd\alpha=0$ なのでStokesの定理による．特に角度形式の円周積分が非零であることから，その円周写像を原点を避けて円板全体に滑らかに延長することは不可能である．\proofend
+\statement{例題}{（球面の縮約の障害）}$S^n$ の正の最高次形式 $\mu$ は閉形式で完全でない．もし恒等写像が定値写像に滑らかに変形できるなら，第11回のホモトピー公式により $\mu$ は完全となってしまう．従ってそのような滑らかな変形は存在しない．この議論は微分形式の積分が大域的な位相の障害を捉えることを示す．
+\statement{系}{（積分の部分積分公式）}境界のない向き付けられた $n$ 次元多様体上で $\alpha\in\Omega^k(M)$ と $\beta\in\Omega^{n-k-1}(M)$ の一方がコンパクト台を持つなら
+\[\int_M\dd\alpha\wedge\beta=(-1)^{k+1}\int_M\alpha\wedge\dd\beta.\]
+\proofhead $\alpha\wedge\beta$ はコンパクト台の $(n-1)$ 形式なので外微分の積分は零である．外微分の積の公式を展開して移項すればよい．境界がある場合には右辺に境界積分を加えた形になる．\proofend
+\statement{例題}{（点を除いた三次元空間の閉二形式）}$U=\R^3\setminus\{0\}$，$r=|x|$ とする．
+\[\omega=\frac{x\dd y\wedge\dd z+y\dd z\wedge\dd x+z\dd x\wedge\dd y}{r^3}\]
+は閉形式である．第9回の外微分公式において発散は $3r^{-3}-3r^{-5}(x^2+y^2+z^2)=0$ である．球面 $S^2$ の包含による引き戻しは第13回の正の面積形式であり，積分は $4\pi$ となる．仮に $\omega=\dd\eta$ なら球面への制限も完全でありStokesの定理に反する．従ってこれは閉じているが完全ではない二形式である．一次形式の角度形式と同じ障害が異なる次数で現れている．
+\statement{例題}{（流れが体積を保つ条件）}$X=P\pd_x+Q\pd_y$ が平面上で滑らかであり，$P_x+Q_y=0$ を満たすとする．標準面積形式 $\mu$ に対して $\Lie_X\mu=0$ であるからその流れは面積形式を保存する．したがって流れが定義されるコンパクト領域 $D$ に対し $\int_{\Phi_t(D)}\mu=\int_D\mu$ である．特に $P=H_y,Q=-H_x$ という形なら混合偏微分の対称性から条件が成立する．これはHamilton型の方程式の面積保存性を直接示す例である．
+\statement{例題}{（トーラス上の一次形式の分類）}$T^2=\R^2/(2\pi\mathbb Z)^2$ を円周の積と同一視する．角度座標の微分は周期的な局所座標変換で一致するから大域一次形式 $\dd x,\dd y$ を定める．任意の一次形式は $P(x,y)\dd x+Q(x,y)\dd y$ と書ける（係数は両変数で $2\pi$ 周期）．閉性は $Q_x=P_y$ である．二つの周期
+\[a=\frac{1}{2\pi}\int_0^{2\pi}P(x,0)\dd x,\qquad b=\frac{1}{2\pi}\int_0^{2\pi}Q(0,y)\dd y\]
+を取る．実は $P$ の $x$ 方向積分は $y$ に依らない．$y$ で微分すると $\int P_y\dd x=\int Q_x\dd x=0$ だからである．同様に $Q$ の $y$ 方向積分は $x$ に依らない．$\widetilde P=P-a,\widetilde Q=Q-b$ と置き，
+\[f(x,y)=\int_0^x\widetilde P(s,0)\dd s+\int_0^y\widetilde Q(x,t)\dd t\]
+と定める．微分すると $f_y=\widetilde Q$ であり，閉性を用いて
+\[f_x=\widetilde P(x,0)+\int_0^y\pd_t\widetilde P(x,t)\dd t=\widetilde P(x,y).\]
+両方向の周期は零であるため $f(x+2\pi,y)=f(x,y)$，$f(x,y+2\pi)=f(x,y)$ であり，トーラス上の関数となる．従って $\omega=a\dd x+b\dd y+\dd f$ である．完全形式の各周期は零であるから $a,b$ は一意である．よって $H^1_{\mathrm{dR}}(T^2)\simeq\R^2$ である．円周の二方向の周期を通じて閉形式の完全性が判定された．
+\statement{例題}{（トーラス上の最高次形式の分類）}同じトーラスで $\omega=h(x,y)\dd x\wedge\dd y$ を考える．これは常に閉じている．全積分が零であると仮定し
+\[m(y)=\frac1{2\pi}\int_0^{2\pi}h(s,y)\dd s,\quad A(x,y)=\int_0^x(h(s,y)-m(y))\dd s,\quad B(y)=\int_0^y m(t)\dd t\]
+と置く．$A$ は両方向に周期的であり，$\int_0^{2\pi}m(t)\dd t=0$ により $B$ も周期的である．従って $\eta=A\dd y-B\dd x$ は大域一次形式で，
+\[\dd\eta=(A_x+B_y)\dd x\wedge\dd y=h\dd x\wedge\dd y=\omega.\]
+逆に完全ならStokesの定理により全積分が零である．$\dd x\wedge\dd y$ の積分は $4\pi^2$ なので積分は $H^2_{\mathrm{dR}}(T^2)\simeq\R$ を与える．この例では閉形式の商を積分という具体的な線形汎関数によって完全に記述できる．外積を考えれば $[\dd x]\wedge[\dd y]$ は最高次の非零類である．
+\statement{補題}{（Euclid空間におけるコンパクト台の原始形式）}$\omega=f\dd x^1\wedge\cdots\wedge\dd x^n\in\Omega_c^n(\R^n)$ が $\int_{\R^n}\omega=0$ を満たすなら，$\omega=\dd\eta$ となる $\eta\in\Omega_c^{n-1}(\R^n)$ が存在する．
+\proofhead $n=1$ では $\eta(x)=\int_{-\infty}^x f(t)\dd t$ とおけば，全積分が零なので十分小さい $x$ でも十分大きい $x$ でも零となる．$n\ge2$ のとき $x=(x',t)$ と書き，$g(x')=\int_{\R}f(x',t)\dd t$ とおく．これはコンパクト台の滑らかな関数で積分は零である．$\int\chi(t)\dd t=1$ を満たすコンパクト台の滑らかな関数 $\chi$ を選び，
+\[A(x',t)=\int_{-\infty}^t(f(x',s)-g(x')\chi(s))\dd s\]
+とおく．被積分関数の $t$ 方向の全積分は零なので $A$ はコンパクト台を持つ．$\eta_1=(-1)^{n-1}A\dd x^1\wedge\cdots\wedge\dd x^{n-1}$ とすれば
+\[\dd\eta_1=(f-g\chi)\dd x^1\wedge\cdots\wedge\dd x^n.\]
+帰納法によって $\dd\eta_0=g\dd x^1\wedge\cdots\wedge\dd x^{n-1}$ となるコンパクト台の $(n-2)$ 形式 $\eta_0$ が存在する．$\eta_2=\eta_0\wedge\chi(t)\dd t$ とおけば $\dd\eta_2=g\chi\dd x^1\wedge\cdots\wedge\dd x^n$ である．従って $\eta=\eta_1+\eta_2$ が求める形式である．この補題はPoincar\'eの補題とは異なり，原始形式の台についても主張している．\proofend
+\statement{定理}{（コンパクトな連結多様体の最高次de Rham空間）}$M$ を境界のないコンパクト連結向き付き $n$ 次元多様体（$n>0$）とする．積分は線形同型
+\[H^n_{\mathrm{dR}}(M)\longrightarrow\R,\qquad [\omega]\longmapsto\int_M\omega\]
+を定める．
+\proofhead 完全形式の積分は零であり，正の最高次形式を定数倍すれば任意の実数を積分値として実現できる．従って核が零であることだけを示せばよい．有限個の座標球 $U_i$ で $M$ を覆い，1の分割で $\omega=\sum_i\omega_i$ とする．各 $U_i$ は $\R^n$ と微分同相であり，$\omega_i$ は $U_i$ 内にコンパクトな台を持つ．$U_i$ に台をもつ積分1の最高次形式 $\theta_i$ を選ぶ．$c_i=\int_M\omega_i$ とすれば $\omega_i-c_i\theta_i$ は積分が零であるから前補題により $U_i$ 上でコンパクト台の外微分である．原始形式を零延長して $M$ 上でも完全と分かる．
+
+二つの座標球 $U_i,U_j$ が交わるとき，交わりの中に台をもつ積分1の形式 $\theta_{ij}$ を選ぶ．$\theta_i-\theta_{ij}$ は $U_i$ 内，$\theta_j-\theta_{ij}$ は $U_j$ 内でコンパクト台の外微分であり，零延長により $[\theta_i]=[\theta_{ij}]=[\theta_j]$ となる．被覆の交わりのグラフは連結である．もし二成分以上あればそれぞれに属する開集合の和が互いに素な非空開集合となり $M$ の連結性に反する．従って全ての $[\theta_i]$ は同じ類 $[\theta_1]$ に等しい．ゆえに $[\omega]=\sum_i c_i[\theta_i]=(\int_M\omega)[\theta_1]$．積分が零なら完全である．\proofend
+\statement{例題}{（球面の全de Rham空間）}$n\ge1$ に対して $S^n$ は連結・コンパクト・向き付きであるから $H^0_{\mathrm{dR}}(S^n)=\R$，$H^n_{\mathrm{dR}}(S^n)=\R$ である．第11回で示した中間次数の消滅と合わせ，それ以外の次数では零である．この計算では一般のホモロジー論を用いていない．
+\statement{問}{（発散）}$\mu=e^{x^2+y^2}\dd x\wedge\dd y$，$X=-y\pd_x+x\pd_y$ に対して $\operatorname{div}_\mu X$ を計算せよ．
+\statement{問}{（積分と完全性）}コンパクトな境界のない向き付けられた $n$ 次元多様体上で閉 $k$ 形式 $\alpha$ と閉 $(n-k)$ 形式 $\beta$ の一方が完全なら $\int_M\alpha\wedge\beta=0$ となることを示せ．

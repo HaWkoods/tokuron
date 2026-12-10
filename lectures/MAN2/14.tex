@@ -1,0 +1,24 @@
+\lecture{多様体上の積分}
+\statement{定義}{（台とコンパクト台）}微分形式 $\omega$ が零でない点の集合の閉包を $\supp\omega$ と呼ぶ．これがコンパクトならコンパクト台を持つという．その空間を $\Omega_c^k(M)$ と書く．外微分と内部積は台を拡大しない．実際，形式が近傍で零ならその微分も内部積も零である．
+\statement{定義}{（座標内の積分）}向きの合う座標 $(U,x)$ の中に台がコンパクトに含まれる最高次形式 $\omega=f\dd x^1\wedge\cdots\wedge\dd x^n$ に対して $\int_M\omega=\int_{x(U)}f(a)\dd a$ とする．$f$ は座標像の外に零として延長し，十分大きい長方形上で積分する．境界座標の場合は半空間上の積分とする．負の向きの座標を使う場合は符号を反転する．零次元の向き付けられた多様体上ではコンパクト台の関数の符号付き総和とする（コンパクトな離散集合は有限）．
+\statement{命題}{（座標の独立性）}台が二つの座標近傍にコンパクトに含まれる最高次形式の座標積分は一致する．
+\proofhead $y=g(x)$ とし，$\omega=f(y)\dd y^1\wedge\cdots\wedge\dd y^n$ とする．$x$ 座標での係数は $(f\circ g)\det Dg$ である．向きの一致する座標間では $\det Dg>0$ なので，多変数積分の変数変換公式（微分積分学 II）により積分は一致する．向きが逆の座標については $\det Dg<0$ となり，定義に入れた符号が補う．境界は座標内で超平面に含まれ積分に寄与しないから，内点での変数変換を適用できる．例えば半空間上のコンパクト台の連続係数は境界以外では零延長も連続であり，有界長方形中の境界層の体積を任意に小さくできる．従って境界を除いて計算した積分と一致する．\proofend
+\statement{定理}{（大域的な積分の構成）}向き付けられた多様体 $M$ 上のコンパクト台の最高次形式に対して，座標内積分と両立する一意な線形汎関数 $\int_M$ が存在する．
+\proofhead 座標被覆に従属する1の分割 $\{\rho_i\}$ を選び，$\int_M\omega=\sum_i\int_M\rho_i\omega$ と定める．局所有限性から $\supp\omega$ と交わる台は有限個であり，各 $\rho_i\omega$ の台は座標近傍の中のコンパクト集合である．別の分割 $\{\sigma_j\}$ に対して $\rho_i\omega=\sum_j\rho_i\sigma_j\omega$ であり，各項の台は両座標内のコンパクト集合である．前命題により
+\[\sum_i\int\rho_i\omega=\sum_{i,j}\int\rho_i\sigma_j\omega=\sum_j\int\sigma_j\omega.\]
+ゆえに分割の選択に依らない．線形性は同じ分割を用いて得られ，一意性は $\omega=\sum_i\rho_i\omega$ という有限和による．\proofend
+\statement{命題}{（微分同相による変数変換）}向きを保つ微分同相 $F:M\to N$ と $\omega\in\Omega_c^n(N)$ に対し $\int_M F^*\omega=\int_N\omega$ である．向きを反転するなら負号を付ける．
+\proofhead $N$ の座標と1の分割を $F$ により引き戻せば $M$ の座標と分割となる．各局所項は座標内の変数変換公式で一致する．微分同相の逆は連続なので引き戻しの台もコンパクトである．\proofend
+\statement{例題}{（一次形式の曲線積分）}滑らかな曲線 $\gamma:[a,b]\to M$ と $\alpha\in\Omega^1(M)$ に対して $\int_\gamma\alpha=\int_a^b\alpha_{\gamma(t)}(\dot\gamma(t))\dd t$ とする．これは $\int_{[a,b]}\gamma^*\alpha$ であり，向きを保つパラメータ変換で不変である．$\alpha=\dd f$ なら連鎖律と微分積分学の基本定理により $\int_\gamma\alpha=f(\gamma(b))-f(\gamma(a))$ となる．
+\statement{例題}{（閉じているが完全でない一次形式）}$\R^2\setminus\{0\}$ 上の角度形式 $\alpha=(-y\dd x+x\dd y)/(x^2+y^2)$ を単位円 $\gamma(t)=(\cos t,\sin t)$，$0\le t\le2\pi$ に沿って積分すると $\gamma^*\alpha=\dd t$ なので $2\pi$ となる．完全なら閉曲線に沿う積分は零となるから，これは完全ではない．Poincar\'eの補題の局所性は除去できない．
+\statement{例題}{（球面の面積形式の積分）}$S^2$ の前回の形式 $\mu$ に対して \[F(\theta,\varphi)=(\sin\theta\cos\varphi,\sin\theta\sin\varphi,\cos\theta)\]と置く．$F^*\mu=\sin\theta\dd\theta\wedge\dd\varphi$ である．極点と一つの子午線を除いた座標で積分すると $\int_0^{2\pi}\int_0^\pi\sin\theta\dd\theta\dd\varphi=4\pi$ となる．除外した集合は局所座標で滑らかな曲線と点の有限和であり，面積零である（コンパクトな曲線片を小区間に分け，有界な微分で像を小正方形に覆えば面積上界は分割幅とともに零となる）．従って大域積分と一致する．
+\statement{命題}{（正の最高次形式）}向きに正な最高次形式 $\mu$ をもつ非空コンパクト多様体では $\int_M\mu>0$ である．
+\proofhead 分割による局所係数は非負である．ある点で正な分割関数があり，その近傍で正の連続係数の積分は正である．従って有限和は正となる．\proofend
+\statement{命題}{（コンパクト台の形式の積分の評価）}向きに正な最高次形式 $\mu$ に対しコンパクト台の関数 $f$ について $|\int_M f\mu|\le\int_M |f|\mu$ である．ここで連続な係数の積分も同じ局所構成で定義する．
+\proofhead 正の1の分割を用いれば局所表示の $\mu$ の係数は向きに合う座標で正である．局所積分で絶対値の不等式を使い有限和を取ればよい．連続係数でも座標変換・分割の独立性の証明はそのまま成立する．\proofend
+\statement{例題}{（積分と面積要素）}$F:U\subset\R^2\to\R^3$ がはめ込みで向きに合う局所パラメータとする．$F_u,F_v$ の外積は非零であり，$\nu=(F_u\times F_v)/|F_u\times F_v|$ とおく．$\omega=\iota_\nu(\dd x\wedge\dd y\wedge\dd z)$ を曲面上で考えれば
+\[F^*\omega=|F_u\times F_v|\dd u\wedge\dd v.\]
+実際 $\det(\nu,F_u,F_v)=|F_u\times F_v|$ である．これは曲線と曲面で得た面積要素に一致する．特にグラフ $F(u,v)=(u,v,h(u,v))$ の面積は $\sqrt{1+h_u^2+h_v^2}$ を積分して得られる．一般の最高次形式の積分の定義は計量を必要としないが，この面積形式の選択にはEuclid内積が使われている．
+\statement{例題}{（円周のde Rham空間）}$\gamma(t)=(\cos t,\sin t)$ を $\R\to S^1$ とする．任意の一次形式 $\omega$ は $\gamma^*\omega=g(t)\dd t$ と表され，$g$ は滑らかな $2\pi$ 周期関数である．$\int_{S^1}\omega=\int_0^{2\pi}g(t)\dd t$ である．もし積分が零なら $G(t)=\int_0^t g(s)\dd s$ は周期的であるから $G=f\circ\gamma$ となる滑らかな関数 $f:S^1\to\R$ が定まる．$\gamma$ は局所微分同相なので $\dd f=\omega$ となる．逆に完全形式の積分は零である．角度形式の積分は $2\pi$ であり，任意の実数はその定数倍で実現される．従って $\int_{S^1}$ は $H^1_{\mathrm{dR}}(S^1)\simeq\R$ を与える．
+\statement{問}{（向きの変更）}向きを反転すると積分が符号を変えることを示せ．
+\statement{問}{（曲線積分）}角度形式を曲線 $\gamma(t)=(a\cos kt,a\sin kt)$（$a>0,k\in\mathbb Z,0\le t\le2\pi$）に沿って積分せよ．

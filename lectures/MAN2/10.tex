@@ -1,0 +1,34 @@
+\lecture{内部積とCartan公式}
+\statement{定義}{（内部積）}$X\in\vf(M)$ に対して $\iota_X:\Omega^k(M)\to\Omega^{k-1}(M)$ を
+\[(\iota_X\omega)(v_1,\dots,v_{k-1})=\omega(X,v_1,\dots,v_{k-1})\]
+と定める．零次には零写像とする．滑らかさは座標表示から従う．
+\statement{命題}{（内部積の次数付き導分則）}$\iota_X^2=0$，$\iota_X\iota_Y=-\iota_Y\iota_X$ であり，
+\[\iota_X(\alpha\wedge\beta)=\iota_X\alpha\wedge\beta+(-1)^k\alpha\wedge\iota_X\beta\quad(\deg\alpha=k).\]
+\proofhead 最初の二式は交代性による．外積のshuffle和において第一引数 $X$ が第一ブロックに入る項と第二ブロックに入る項に分ける．後者では $X$ を第一ブロックの $k$ 個の引数の後に移すため符号 $(-1)^k$ が付く．それぞれ残りの和は表示された二項となる．\proofend
+\statement{定義}{（形式のLie微分）}局所流 $\Phi_t$ により $\Lie_X\omega=\left.\frac{\dd}{\dd t}\right|_{0}\Phi_t^*\omega$ と定める．零形式では $\Lie_X f=Xf$ である．これは滑らかな $k$ 形式である．
+\statement{命題}{（Lie微分の積の公式）}$\Lie_X$ は次数0の導分であり，$\Lie_X\dd=\dd\Lie_X$ を満たす．
+\proofhead 引き戻しが外積を保存する式を $t$ で微分すれば積の公式となる．引き戻しと外微分の可換性を微分すれば第二式を得る．座標で係数の $t$ 微分と $x$ 微分を交換できるのは流れが滑らかであるためである．\proofend
+\statement{定理}{（Cartanの公式）}任意の微分形式について
+\[\Lie_X\omega=\dd\iota_X\omega+\iota_X\dd\omega.\]
+\proofhead $D=\dd\iota_X+\iota_X\dd$ とする．外微分と内部積の積の公式を順に展開すると交差項の係数は $(-1)^k+(-1)^{k-1}=0$ となり，$D$ は次数0の導分である．また $D\dd=\dd\iota_X\dd=\dd D$ である．零形式では $Df=\iota_X\dd f=Xf=\Lie_X f$．従って $D\dd f=\dd Xf=\Lie_X\dd f$．両作用素は局所的である（流れは微小時間で近傍内に留まる）．各座標単項 $f\dd x^{i_1}\wedge\cdots\wedge\dd x^{i_k}$ に対して積の公式を適用すれば一致する．\proofend
+\statement{命題}{（引数に対するLie微分の公式）}任意の $Y_1,\dots,Y_k\in\vf(M)$ について
+\[(\Lie_X\omega)(Y_1,\dots,Y_k)=X(\omega(Y_1,\dots,Y_k))-\sum_j\omega(Y_1,\dots,[X,Y_j],\dots,Y_k).\]
+\proofhead 流れによる引き戻しは $\Phi_t^*(\omega(Y_1,\dots,Y_k))=(\Phi_t^*\omega)(\Phi_t^*Y_1,\dots,\Phi_t^*Y_k)$ を満たす．これを微分し，第6回のベクトル場のLie微分と括弧の等式を用いる．\proofend
+\statement{系}{（外微分の内在的公式）}一次形式 $\alpha$ について
+\[\dd\alpha(X,Y)=X(\alpha(Y))-Y(\alpha(X))-\alpha([X,Y]).\]
+\proofhead Cartan公式を $Y$ に作用させると $(\Lie_X\alpha)(Y)=Y(\alpha(X))+\dd\alpha(X,Y)$ となる．前命題と比較する．\proofend
+\statement{例題}{（非座標枠の微分）}$\R^2$ の枠 $X=\pd_x,Y=e^x\pd_y$ の双対を $\theta^1=\dd x,\theta^2=e^{-x}\dd y$ とする．$[X,Y]=Y$ なので $\dd\theta^2(X,Y)=-1$．従って $\dd\theta^2=-\theta^1\wedge\theta^2$ となる．座標枠の双対では外微分が零となるが，一般の枠では括弧がその障害を測る．
+\statement{命題}{（Lie微分と内部積の交換子）}$\Lie_X\iota_Y-\iota_Y\Lie_X=\iota_{[X,Y]}$．
+\proofhead 引数に対するLie微分の公式をそれぞれ展開すれば，$Y$ に作用する括弧の項だけが残る．同様に $[\Lie_X,\Lie_Y]=\Lie_{[X,Y]}$ である．後式は双方が次数0の導分で $\dd$ と可換であり，関数上で一致することからも従う．\proofend
+\statement{例題}{（不変な形式）}$\omega$ が閉形式で $\iota_X\omega=\dd h$（ここでは $\omega$ は二形式）なら $\Lie_X\omega=0$ である．さらに $\frac{\dd}{\dd t}\Phi_t^*\omega=\Phi_t^*\Lie_X\omega$ は流れの合成則から得られるので，$\Phi_t^*\omega=\omega$ となる．閉形式の保存がベクトル場の局所的な条件から従う．
+\statement{定理}{（任意次数の外微分の内在的表示）}$\omega\in\Omega^k(M)$ と $X_0,\ldots,X_k\in\vf(M)$ に対して
+\begin{align*}
+\dd\omega(X_0,\ldots,X_k)&=\sum_{i=0}^k(-1)^i X_i\bigl(\omega(X_0,\ldots,\widehat X_i,\ldots,X_k)\bigr)\\
+&\quad+\sum_{i<j}(-1)^{i+j}\omega([X_i,X_j],X_0,\ldots,\widehat X_i,\ldots,\widehat X_j,\ldots,X_k).
+\end{align*}
+\proofhead $k=0$ は通常の微分である．$k\ge1$ ではCartan公式を $X_0$ について書き直すと $\iota_{X_0}\dd\omega=\Lie_{X_0}\omega-\dd\iota_{X_0}\omega$ となる．右辺を $X_1,\ldots,X_k$ に代入し，Lie微分の引数公式と $(k-1)$ 次形式に対する帰納法の仮定を使う．第一項は $i=0$ の微分項と $i=0$ の括弧項を生む．括弧 $[X_0,X_j]$ を最初に移すには $j-1$ 回の交換が必要であるから符号は $-(-1)^{j-1}=(-1)^j$ となる．第二項は $i\ge1$ の微分項を与え，括弧項では最初に入っている $X_0$ と括弧の位置を交換する負号が前の負号を打ち消す．よって $1\le i<j$ の項の符号は $(-1)^{(i-1)+(j-1)}=(-1)^{i+j}$ となる．全ての項が表示式と一致する．\proofend
+\statement{系}{（分布の対合性の形式による判定）}局所的に独立な一次形式 $\alpha^1,\ldots,\alpha^s$ の共通核 $D$ が対合的である必要十分条件は，$v,w\in D_p$ に対して全ての $a$ で $\dd\alpha^a_p(v,w)=0$ となることである．
+\proofhead $D$ の局所切断 $X,Y$ について $\alpha^a(X)=\alpha^a(Y)=0$ なので $\dd\alpha^a(X,Y)=-\alpha^a([X,Y])$．点ごとのベクトルは局所枠で切断に延長できるため，両条件は同値である．第6回のFrobeniusの局所定理によりこれは局所的な積分可能性の判定となる．\proofend
+\statement{例題}{（接触形式の基本例）}$\R^3$ 上の $\alpha=\dd z-y\dd x$ の核は $X=\pd_x+y\pd_z,Y=\pd_y$ で張られる．$\dd\alpha=\dd x\wedge\dd y$ なので $\dd\alpha(X,Y)=1$ となり積分不可能である．また $\alpha\wedge\dd\alpha=\dd x\wedge\dd y\wedge\dd z\ne0$．一般の非零一次形式について三次元で $\alpha\wedge\dd\alpha\ne0$ となる点ではその核は積分不可能である．実際，$\alpha(v)=1$ なる $v$ と核の基底 $w_1,w_2$ に代入した値は $\dd\alpha(w_1,w_2)$ に等しい．
+\statement{問}{（内部積）}$X=x\pd_x+y\pd_y$ と $\omega=\dd x\wedge\dd y$ について $\Lie_X\omega$ をCartan公式と流れの両方から求めよ．
+\statement{問}{（関数倍のLie微分）}$\Lie_{fX}\omega=f\Lie_X\omega+\dd f\wedge\iota_X\omega$ を示せ．

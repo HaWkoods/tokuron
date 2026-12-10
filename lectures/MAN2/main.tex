@@ -1,0 +1,46 @@
+% !TeX program = pLaTeX
+\documentclass[a4paper,11pt,nomag,dvipdfmx]{jsarticle}
+\input{../../tex/tokuron-preamble.tex}
+\usepackage{lmodern}
+\renewcommand{\lecture}[1]{\par\Needspace{7\baselineskip}\section{#1}}
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\pd}{\partial}
+\newcommand{\vf}{\mathfrak X}
+\newcommand{\Lie}{\mathcal L}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\id}{id}
+\tokuronheader{多様体論 II}
+\title{多様体論 II\\\large 学部3年次前期・全15回（初稿確認版・執筆中）}
+\author{特論}
+\date{2026年12月10日}
+\begin{document}
+\maketitle
+\noindent\textbf{前提科目}\quad 多様体論 I，線形代数学 I・ II，微分積分学 I・ II，常微分方程式論 I・ II，位相空間論．
+
+\noindent\textbf{到達目標}\quad 接空間を束として組織し，ベクトル場と微分形式を座標によらず扱う．外微分，引き戻し，内部積，Lie微分の関係を導き，境界付き多様体上の積分を構成してStokesの定理を証明する．
+
+\noindent 本稿は初稿確認版であり，Lean実行検証・全知識項目の意味照合・独立数学査読は未完了である．特に断らない限り多様体は有限次元実滑らか多様体とする．
+\begingroup\small\tableofcontents\endgroup
+\input{01.tex}
+\input{02.tex}
+\input{03.tex}
+\input{04.tex}
+\input{05.tex}
+\input{06.tex}
+\input{07.tex}
+\input{08.tex}
+\input{09.tex}
+\input{10.tex}
+\input{11.tex}
+\input{12.tex}
+\input{13.tex}
+\input{14.tex}
+\input{15.tex}
+\begin{thebibliography}{9}
+\bibitem{Lee} J. M. Lee, \textit{Introduction to Smooth Manifolds}, 2nd ed., Springer, 2013, Chs. 8--9, 11--12, 14--17（ベクトル場，流れ，微分形式，向き，積分）．
+\end{thebibliography}
+\end{document}
