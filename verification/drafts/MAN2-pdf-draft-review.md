@@ -7,3 +7,6 @@
 - pLaTeX二回、dvipdfmx Harano Aji mapで生成。30頁 A4 595.28×841.89 pt、447764 bytes、PDF blob 8db10dc5cc7df1da55897ad45b854424efbc7ccf、main.tex blob 00e6370da112e3c9139f8590923a4aaad624c08c。全30頁75dpi縮小画像を目視確認。最終頁は余白あり。日本語を含む全フォント埋込、Overfull・未解決参照・欠落文字警告なし。フォントサイズ代替警告あり。共通体裁はGitHubと同一blob。サイト・README公開一覧は公開指示まで変更しない。正式完成版ではない。
 
 - 非公開の一時Drive中継経由で候補PDFと原稿・台帳をGitHubへ転送し、元ファイルのblob一致を確認する。公開は行わない。
+
+## 初稿確認版の先行公開（2026-12-10）
+ユーザーの公開指示に基づき、検査済みの30頁候補PDF（447764 bytes、blob 8db10dc5cc7df1da55897ad45b854424efbc7ccf）を再組版・改変せず docs/pdf-revised/MAN2.pdf に配置する。初稿原稿16ファイル、共通組版2ファイル、候補PDF、機械照合済み台帳のblobを照合し、219知識IDの重複がないことを確認した。README・閲覧サイト・台帳の公開状態を同期する。候補PDFは保持し、正式版 docs/pdf/MAN2.pdf は作成しない。全対象の形式検証・意味照合・独立数学査読は未完了。Pagesの実配信は別途確認する。
