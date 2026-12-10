@@ -1,0 +1,47 @@
+\lecture{Galois理論の基本定理}
+体を大きくすると固定すべき元が増え，自己同型の自由度は減る．前回の固定体定理は，この包含反転が有限Galois拡大では完全な対応になることを保証する．
+\statement{定理}{（Galois対応）} $L/K$ を有限Galois拡大，$G=\Gal(L/K)$ とする．中間体と $G$ の部分群の間の写像
+\[E\longmapsto G_E=\Gal(L/E),\qquad H\longmapsto L^H\]
+は互いに逆な包含反転全単射であり，
+\[[L:L^H]=|H|,\qquad [L^H:K]=[G:H].\]
+\proofhead 任意の中間体 $E$ に対し $L/E$ は分離的である（最小多項式が $K$ 上のものを割る）．また $L/E$ の埋め込みは $K$ 埋め込みでもあるから正規でありGaloisである．前回の系により $L^{G_E}=E$．一方 Artin の固定体定理から $\Gal(L/L^H)=H$．包含 $E_1\subset E_2$ なら $G_{E_2}\subset G_{E_1}$，包含 $H_1\subset H_2$ なら $L^{H_2}\subset L^{H_1}$ は定義から従う．次数公式は固定体定理と次数の乗法性による．\proofend
+\statement{定理}{（正規部分群と商群）} $E=L^H$ とすると $E/K$ がGaloisであることと $H\trianglelefteq G$ は同値である．このとき制限写像によって
+\[G/H\simeq \Gal(E/K)\]
+が成り立つ．
+\proofhead $\sigma\in G$ に対し $\sigma(L^H)=L^{\sigma H\sigma^{-1}}$ である．実際 $x$ を $H$ の元が全て固定することと，$\sigma x$ を $\sigma H\sigma^{-1}$ が固定することは同値である．任意の $E/K$ の埋め込みは $L$ の $K$ 埋め込みに延長され，$L/K$ の正規性によりその像は $L$ である．従って $E/K$ の正規性は全ての $\sigma\in G$ に対する $\sigma(E)=E$ と同値である．対応の単射性を用いればこれは $H$ の正規性と同値である．$E/K$ は既に分離的である．正規の場合，制限写像 $G\to\Gal(E/K)$ は群準同型で，延長定理から全射，核は $H$ である．群論の準同型定理により結論を得る．\proofend
+\statement{命題}{（交わりと合成）} 中間体 $E_1,E_2$ に対応する部分群を $H_1,H_2$ とすると
+\[G_{E_1E_2}=H_1\cap H_2,\qquad G_{E_1\cap E_2}=\langle H_1,H_2\rangle.\]
+\proofhead 合成体を固定することは両体を固定することと同値である．また $H_1,H_2$ の両方で固定される元はそれらが生成する群で固定されるので $L^{\langle H_1,H_2\rangle}=L^{H_1}\cap L^{H_2}$．対応を用いれば結論となる．\proofend
+\statement{例題}{（二重二次拡大の全中間体）} $L=\Q(\sqrt2,\sqrt3)$ は $G\simeq C_2\times C_2$ をもつ．符号変更を $s,t$ とすると位数2の部分群は $\langle s\rangle,\langle t\rangle,\langle st\rangle$ の3個．対応する体はそれぞれ $\Q(\sqrt3),\Q(\sqrt2),\Q(\sqrt6)$ である．全ての部分群が正規なので全中間体は $\Q$ 上Galoisである．全体と基礎体を除けばこれらしかない．
+\statement{例題}{（三次方程式の中間体）} $L=\Q(a,\omega)$ ($a^3=2$) の $S_3$ には位数3の部分群 $A_3$ と三つの位数2部分群がある．$A_3$ は $\omega$ を固定するので固定体は $\Q(\omega)$．複素共役の固定体は $\Q(a)$ であり，他の二つは $\Q(\omega a),\Q(\omega^2a)$ となる．次数2の体は正規，次数3の体は正規でない．対応を表にまとめると次のようになる．
+\[
+\begin{array}{c|c|c}
+\text{中間体 }E & \Gal(L/E) & [E:\Q] \\ \hline
+L & \{1\} & 6\\
+\Q(\omega) & A_3=\langle r\rangle & 2\\
+\Q(a) & \langle s\rangle & 3\\
+\Q(\omega a) & \langle rsr^{-1}\rangle & 3\\
+\Q(\omega^2 a) & \langle r^2sr^{-2}\rangle & 3\\
+\Q & S_3 & 1
+\end{array}
+\]
+真の中間体どうしには包含関係がなく，いずれも $L$ と $\Q$ の間にある．群の側では包含関係が逆転する．
+ここで $r(a)=\omega a,\ r(\omega)=\omega$，$s$ は複素共役である．$r^jsr^{-j}$ は $\omega^ja$ を固定するので，列ごとの対応も確認できる．
+\statement{命題}{（中間体の埋め込みと剰余類）} $E=L^H$ の $K$ 埋め込み $E\to\Omega$ は $G$ の左剰余類 $\sigma H$ と一対一に対応する．
+\proofhead どの埋め込みも $G$ の元の制限である．二元 $\sigma,\tau$ の制限が等しい条件は $\tau^{-1}\sigma\in H$ である．よって左剰余類に対応し，個数は $[G:H]$ である．中間体が正規でないとき，この剰余類集合は商群ではない．\proofend
+\statement{系}{（正規閉包と核）} $E/K$ の正規閉包は $L$ 内で $L^N$ に一致する．ここで $N=\bigcap_{\sigma\in G}\sigma H\sigma^{-1}$ は $H$ に含まれる最大の正規部分群である．
+\proofhead 正規な中間体で $E$ を含むものは，$H$ に含まれる正規部分群と対応する．そのうち最小の体は最大の正規部分群に対応し，上の共通部分がそれである．また共役体 $\sigma(E)$ の合成体は全ての共役根を含むため $\Omega$ 内の正規閉包でもある．\proofend
+\statement{定理}{（Galois拡大と合成体の次数）} 同じ代数閉包内で $L/K$ を有限Galois拡大，$M/K$ を有限拡大とする．$D=L\cap M$ とすると制限によって
+\[\Gal(LM/M)\simeq\Gal(L/D),\qquad [LM:M]=[L:D]\]
+が成立する．
+\proofhead 第7回により $LM/M$ はGaloisであり，制限は $G=\Gal(L/K)$ への単射準同型である．像を $H$ とする．$L$ の元 $x$ が $H$ の全ての元で固定されることと $LM/M$ の全自己同型で固定されることは同値である．$LM/M$ の固定体は $M$ だから $L^H=L\cap M=D$ となる．Galois対応から $H=\Gal(L/D)$．両群の位数はそれぞれ拡大次数に一致するので次数公式も従う．\proofend
+\statement{系}{（Galois拡大の基底の独立性）} 上の条件で $L\cap M=K$ なら $[LM:K]=[L:K][M:K]$ であり，$L/K$ の任意の基底は $LM/M$ の基底でもある．これは前定理と第1回の基底の独立性の判定による．
+\statement{命題}{（Galois拡大の合成と直積）} $L/K,M/K$ が有限Galoisで $L\cap M=K$ なら $\Gal(LM/K)\simeq \Gal(L/K)\times\Gal(M/K)$ である．
+\proofhead $LM/K$ は分離多項式の分解体となるためGaloisである．制限の組は直積への群準同型であり，両体を固定すれば合成体を固定するので単射である．前定理から両辺の位数は $[L:K][M:K]$ に一致する．従って全射でもある．\proofend
+\statement{例題}{（二つの円分体の一例）} $\Q(i)$ と $\Q(\sqrt2)$ は異なる二次Galois拡大で，共通部分は $\Q$ である．前命題から合成体の群は $C_2\times C_2$ となる．これに対し第1回の二つの非正規三次体の合成の場合には同様の次数の積の公式は成り立たなかった．Galois性は共通部分の情報を合成体の次数に結び付けるための十分条件である．
+\statement{命題}{（中間体の自己同型群）} $E=L^H$ とすると，$E/K$ が正規でなくても
+\[\Aut_K(E)\simeq N_G(H)/H\]
+である．ここで $N_G(H)$ は $H$ の正規化群である．
+\proofhead 任意の $E$ の $K$ 自己同型は $L$ に延長される．延長 $\sigma$ が $E$ を保存する条件は $\sigma H\sigma^{-1}=H$ であるから，そのような延長は $N_G(H)$ の元である．逆にその元は $E$ の自己同型を誘導し，制限の核は $H$．群論の準同型定理による．\proofend
+\statement{問}{（中間体と指数）} $G\simeq C_6$ の場合に全中間体の包含関係を記述せよ．
+\statement{問}{（正規閉包）} $S_3$ の位数2部分群の共役の共通部分を求め，三次中間体の正規閉包を説明せよ．

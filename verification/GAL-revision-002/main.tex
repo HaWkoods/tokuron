@@ -1,0 +1,49 @@
+% !TeX program = pLaTeX
+\documentclass[a4paper,11pt,nomag,dvipdfmx]{jsarticle}
+\input{../../tex/tokuron-preamble.tex}
+\usepackage{lmodern}
+\renewcommand{\lecture}[1]{\par\Needspace{10\baselineskip}\section{#1}}
+\raggedbottom
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Nm}{N}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\charac}{char}
+\tokuronheader{体論・Galois理論}
+\title{体論・Galois理論\\\large 学部3年次前期・全15回（第2稿・改訂確認版）}
+\author{特論}
+\date{2026年12月10日}
+\begin{document}
+\maketitle
+\noindent\textbf{前提科目}\quad 環論，群論，線形代数学 I・II，集合と論理．
+
+\noindent\textbf{到達目標}\quad 体拡大を線形空間と多項式環の双方から調べ，分離性・正規性を通じて中間体と自己同型群の部分群を対応させる．有限体，円分体，低次方程式，冪根による可解性をこの対応から導く．一般の可換環論・圏論は仮定しない．
+
+\noindent 本稿は改訂確認版であり，Lean実行検証・全知識項目の意味照合・独立数学査読は未完了である．
+\begingroup\small\tableofcontents\endgroup
+\input{01.tex}
+\input{02.tex}
+\input{03.tex}
+\input{04.tex}
+\input{05.tex}
+\input{06.tex}
+\input{07.tex}
+\input{08.tex}
+\input{09.tex}
+\input{10.tex}
+\input{11.tex}
+\input{12.tex}
+\input{13.tex}
+\input{14.tex}
+\input{15.tex}
+\begin{thebibliography}{9}
+\bibitem{lang} S. Lang, \textit{Undergraduate Algebra}, 3rd ed., Springer, 2005, Ch. VII, §§1--6, Ch. VIII (体拡大・埋め込み・Galois理論・冪根・有限体)．
+\end{thebibliography}
+\end{document}

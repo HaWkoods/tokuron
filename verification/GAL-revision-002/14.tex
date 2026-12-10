@@ -1,0 +1,32 @@
+\lecture{巡回拡大と冪根の添加}
+この回と次回では，特に断らない限り標数0を仮定する．冪根を一つ添加した体がいつ正規拡大になるかを調べる．
+\statement{定理}{（冪根による巡回拡大）} $K$ が原始 $n$ 乗根 $\zeta$ を含み，$a\in K^\times$ とする．$b^n=a$ なら $K(b)/K$ はGaloisで，その群は $C_n$ の部分群と同型である．
+\proofhead $X^n-a$ の全根は $\zeta^jb$ であり相異なるから $K(b)$ は分離多項式の分解体である．$\sigma\mapsto\sigma(b)/b\in\mu_n$ と定める．$\sigma$ は $\mu_n$ を固定するので $\sigma\tau(b)/b=(\sigma(b)/b)(\tau(b)/b)$ となり群準同型である．核は $b$ を固定する自己同型のみだから自明である．\proofend
+\statement{命題}{（巡回拡大の固有元）} $L/K$ が位数 $n$ の巡回Galois拡大で $K$ が原始 $n$ 乗根 $\zeta$ を含むとする．生成元を $\sigma$ とすれば $\sigma(b)=\zeta b$ を満たす非零元 $b\in L$ が存在する．
+\proofhead $K$ 線形作用素
+\[T=\sum_{j=0}^{n-1}\zeta^{-j}\sigma^j:L\longrightarrow L\]
+は第8回の体埋め込みの一次独立性から零写像でない．添字をずらすと $\sigma T=\zeta T$ が成り立つ．従って $T(x)\ne0$ となる $x$ を取り $b=T(x)$ と置けばよい．これは線形代数学の固有空間を用いた構成である．\proofend
+\statement{定理}{（巡回拡大の冪根表示）} 上と同じ条件の下で $L=K(b)$，$b^n\in K$ と書ける．
+\proofhead $\sigma(b^n)=\zeta^nb^n=b^n$ なので $b^n\in L^{\langle\sigma\rangle}=K$．一方 $\sigma^j(b)=\zeta^jb$ は $0\le j<n$ で相異なる．軌道多項式の次数は $n$ となるため $[K(b):K]=n=[L:K]$ であり，$K(b)=L$．従って必要な冪根を含む体上では巡回拡大と一つの冪根の添加が対応する．\proofend
+\statement{例題}{（二次拡大の線形代数的再証明）} $L/K$ の次数が2なら $\zeta=-1$ を取れる．非自明な自己同型 $\sigma$ に対して $T=1-\sigma$ であり，$\sigma(x)\ne x$ となる $x$ から $b=x-\sigma(x)$ を作ると $b^2\in K$ かつ $b\notin K$ となる．第13回の二次式の平方完成に対応する．
+\statement{命題}{（巡回拡大の全ての固有空間）} 上の $L/K$ において $L_j=\{x:\sigma(x)=\zeta^jx\}$ とすると
+\[L=\bigoplus_{j=0}^{n-1} L_j,\qquad L_j=Kb^j.\]
+\proofhead $b\ne0$ なら各 $b^j$ は固有値 $\zeta^j$ の固有ベクトルである．異なる固有値に属するベクトルは線形独立であり，$n$ 個あるので基底となる．任意の元をこの基底で展開し固有値の条件を比較すると各固有空間が一次元であることが分かる．また $\Tr(b^j)=0$ ($1\le j<n$) である（共役の和は等比級数となる）．\proofend
+\statement{例題}{（冪根を含むことの必要性）} $\Q(\sqrt[3]2)/\Q$ は非正規である．$\Q(\omega)$ に基礎体を拡大すると $\Q(\omega,a)/\Q(\omega)$ は巡回拡大となる．実際，拡大次数3であり，$\omega$ を含むので上の定理から群は $C_3$ である．同じ分解体 $\Q(\omega,a)$ の $\Q$ 上の群 $S_3$ と $\Q(\omega)$ 上の群 $C_3$ の違いは，根の位数3の回転と複素共役が同時に作用するか否かにある．
+\statement{命題}{（素数次数の冪根の既約性）} $K$ が原始 $\ell$ 乗根を含み，$\ell$ が素数，$a\in K^\times$ とする．$X^\ell-a$ は $a\notin(K^\times)^\ell$ であるとき，かつそのときに限り既約である．
+\proofhead $b^\ell=a$ とすると $[K(b):K]$ は $\ell$ の約数である．$a$ が $\ell$ 乗なら $b$ は $K$ に属し，逆も明らか．そうでなければ次数は $\ell$ であり，最小多項式は $X^\ell-a$ に一致する．\proofend
+\statement{例題}{（素数冪根の添加と独立性）} $K$ が原始 $\ell$ 乗根を含み，$a\in K^\times$ が非 $\ell$ 乗，$b^\ell=a$ とする．$c\in K^\times$ が $K(b)$ における $\ell$ 乗となる条件を求める．
+\solutionhead $d^\ell=c$ ($d\in K(b)$) なら $\sigma(d)/d$ は $\ell$ 乗根であり，$d$ は $\sigma$ の固有ベクトルである．固有空間の命題から $d=eb^j$ ($e\in K$) と書ける．従って $c=e^\ell a^j$．逆も明らかである．よって $a,c$ の類が $K^\times/(K^\times)^\ell$ で独立なら $[K(b,c^{1/\ell}):K]=\ell^2$．この群は二つの冪根への作用から $C_\ell\times C_\ell$ と同型である．\proofend
+\statement{定理}{（Hilbertの定理90：乗法型）} $L/K$ を位数 $n$ の巡回Galois拡大，$\sigma$ をその生成元とする．$a\in L^\times$ が $\Nm_{L/K}(a)=1$ を満たす必要十分条件は，ある $b\in L^\times$ により $a=b/\sigma(b)$ と書けることである．この定理には $K$ が1の冪根を含むという仮定は不要であり，標数を問わない．
+\proofhead その形なら共役の積が望ましく相殺されてノルムは1である．逆に $c_0=1$，$c_j=a\sigma(a)\cdots\sigma^{j-1}(a)$ ($1\le j\le n$) とおく．仮定から $c_n=1$ であり，$a\sigma(c_j)=c_{j+1}$．写像 $T=\sum_{j=0}^{n-1}c_j\sigma^j$ は埋め込みの一次独立性によって零写像ではない．$b=T(x)\ne0$ となる $x$ を選ぶと
+\[a\sigma(b)=\sum_{j=0}^{n-1}c_{j+1}\sigma^{j+1}(x)=b\]
+となる（末項は $c_n\sigma^n(x)=x$）．従って所要の表示を得る．\proofend
+\statement{例題}{（二次体のノルム1の元）} $L=K(\sqrt d)$ ($\charac K\ne2$，$d\in K^\times\setminus(K^\times)^2$) の元 $a=x+y\sqrt d$ が $x^2-dy^2=1$ を満たすとする．$a\ne-1$ の場合 $b=1+a$ と取れば $\sigma(a)=a^{-1}$ より $b/\sigma(b)=a$．$a=-1$ なら $b=\sqrt d$ でよい．$b=r+s\sqrt d$ ($r,s\in K$，$b\ne0$) と表示すれば
+\[x=\frac{r^2+ds^2}{r^2-ds^2},\qquad y=\frac{2rs}{r^2-ds^2}\]
+を得る．逆にこの表示はノルム1を満たす．これは二次方程式 $x^2-dy^2=1$ の体 $K$ 上の解のパラメータ表示である（整数解の分類とは区別する）．
+\statement{定理}{（Hilbertの定理90：加法型）} 任意の標数の有限巡回Galois拡大 $L/K$ と生成元 $\sigma$ に対して $\Tr(a)=0$ と $a=\sigma(b)-b$ となる $b\in L$ が存在することは同値である．
+\proofhead トレースは共役の和なので $\Tr\circ(\sigma-1)=0$．$\ker(\sigma-1)=K$ は一次元であり，$\sigma-1$ の像の次元は $[L:K]-1$．トレースは第12回の非退化性の証明から非零写像であり，その核の次元も $[L:K]-1$ である．包含と次元の一致により二つの部分空間は等しい．\proofend
+\statement{命題}{（Artin--Schreier拡大）} 本命題では標数 $p>0$ とする．$a\in K$ について $X^p-X-a$ が $K$ に根をもたなければ既約であり，その分解体は位数 $p$ の巡回Galois拡大である．逆に位数 $p$ の巡回Galois拡大はこの形の多項式の分解体となる．
+\proofhead 一根 $b$ の全共役候補は $b+j$ ($j\in\F_p$) であり，微分は $-1$ だから $K(b)$ は分解体である．自己同型を $\sigma\mapsto\sigma(b)-b$ によって $\F_p$ の加法群に単射できる．群の位数は1又は $p$ であり，根が $K$ にないときは $p$．逆に位数 $p$ の巡回拡大では $\Tr(1)=p=0$ なので加法型定理90から $\sigma(b)-b=1$ となる $b$ がある．$\sigma(b^p-b)=b^p-b$ だから $a=b^p-b\in K$．$b$ は $K$ に属さないので次数は $p$，従って $L=K(b)$ となる．\proofend
+\statement{問}{（固有空間）} 上の巡回拡大で $L_jL_k\subset L_{j+k\bmod n}$ を示し，$b^j$ のノルムを求めよ．
+\statement{問}{（冪根の合成）} $\Q(\omega)$ 上で $X^3-2$ が既約であることを確認し，$3$ が $\Q(\omega,\sqrt[3]2)$ で三乗にならないことを示せ．（第12回のノルムを $\Q(\omega)/\Q$ に対して用いてもよい．）
