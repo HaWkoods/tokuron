@@ -1,0 +1,26 @@
+\lecture{円分体と円分多項式}
+\statement{定義}{（1の冪根）} $n$ を正整数とし $K$ の標数が $n$ を割らないとする．代数閉包における $X^n-1$ の根の集合を $\mu_n$ とする．これは位数 $n$ の乗法群であり，第10回の巡回性から位数 $n$ の元 $\zeta_n$ が存在する．そのような元を原始 $n$ 乗根と呼ぶ．
+\statement{定理}{（円分拡大の群）} $K(\zeta_n)/K$ はGaloisであり，$\Gal(K(\zeta_n)/K)$ は $(\Z/n\Z)^\times$ の部分群と同型である．
+\proofhead $X^n-1$ の微分は $nX^{n-1}$ であり重根をもたない．全根は $\zeta_n$ の冪なので分解体は $K(\zeta_n)$ となる．自己同型は位数を保存するから $\zeta_n\mapsto\zeta_n^a$ ($\gcd(a,n)=1$) の形である．合成に対応する指数は積 $ab$ modulo $n$ であり，生成元の像が写像を決定するので単射準同型となる．特に円分拡大はAbel拡大である．\proofend
+\statement{定義}{（円分多項式）} $\C$ 内の原始 $n$ 乗根 $\zeta_n=e^{2\pi i/n}$ に対し
+\[\Phi_n(X)=\prod_{1\le a\le n,\ (a,n)=1}(X-\zeta_n^a)\]
+と定める．次数は $\varphi(n)=|(\Z/n\Z)^\times|$ である．根をその位数によって分類すると $X^n-1=\prod_{d\mid n}\Phi_d(X)$ を得る．
+\statement{命題}{（円分多項式の整数性）} $\Phi_n\in\Z[X]$ である．
+\proofhead $\Phi_1=X-1$ から帰納する．真の約数に対応する $\Phi_d$ の積はモニック整数係数多項式である．それで $X^n-1$ を除すると，除法の各段階は整数係数を保つ．複素係数での分解により剰余は零であり，商は $\Phi_n$ である．\proofend
+\statement{定理}{（円分多項式の既約性）} $\Phi_n$ は $\Q$ 上既約であり，$\Gal(\Q(\zeta_n)/\Q)\simeq(\Z/n\Z)^\times$ である．
+\proofhead $f$ を $\zeta_n$ の $\Q$ 上の最小多項式とする．$f\mid\Phi_n$ であり，環論「Gaussの補題」により $\Phi_n=fg$ とモニック整数係数多項式の積に書ける．$p\nmid n$ なる素数 $p$ に対し $\zeta_n^p$ が $f$ の根でないと仮定すると，$g(\zeta_n^p)=0$ である．従って $f\mid g(X^p)$ であり，モニック除法によって整数係数での整除が成り立つ．係数を $p$ で還元すると
+\[\overline f\mid\overline g(X^p)=\overline g(X)^p.\]
+$\overline f$ は正次数モニック多項式だからある既約因子 $h$ をもち，$h\mid\overline g$ でもある．すると $h^2\mid\overline\Phi_n\mid X^n-1$ となるが，$p\nmid n$ のため $X^n-1$ は $\F_p$ 上分離的であり矛盾する．従って $\zeta_n^p$ も $f$ の根である．この議論は $f$ の任意の原始 $n$ 乗根について成立する．任意の $a$ ($1\le a\le n,(a,n)=1$) は $n$ と互いに素な素数の積なので，反復により $\zeta_n^a$ は全て $f$ の根である．よって $f=\Phi_n$．拡大次数が $\varphi(n)$ に等しくなったため前定理の単射準同型は全射である．\proofend
+\statement{例題}{（素数冪の場合）} $p$ が素数で $r\ge1$ なら
+\[\Phi_{p^r}(X)=1+X^{p^{r-1}}+\cdots+X^{(p-1)p^{r-1}}.\]
+これは $X^{p^r}-1$ を $X^{p^{r-1}}-1$ で割った商である．例えば $\Phi_9=X^6+X^3+1$，次数6の円分体の群は $(\Z/9\Z)^\times$ であり，$2$ の冪を調べると巡回群である．
+\statement{例題}{（第八円分体）} $\Q(\zeta_8)=\Q(i,\sqrt2)$ の次数は4であり，群は $\{1,3,5,7\}$ の積 modulo 8 で与えられる．各非恒等元の平方は1であり，$C_2\times C_2$ と同型である．第9回と同じ部分群構造によって三つの二次中間体 $\Q(i),\Q(\sqrt2),\Q(\sqrt{-2})$ が得られる．
+\statement{命題}{（実円分体）} $n>2$ のとき $\Q(\zeta_n)\cap\R=\Q(\zeta_n+\zeta_n^{-1})$ であり，その $\Q$ 上の次数は $\varphi(n)/2$ である．
+\proofhead 複素共役は指数 $-1$ に対応する位数2の自己同型なので固定体は実部分体で次数 $\varphi(n)/2$ である．$u=\zeta_n+\zeta_n^{-1}$ は実数で，$\zeta_n$ は $X^2-uX+1$ を満たす．非実数 $\zeta_n$ は $\Q(u)$ に属さないので $[\Q(\zeta_n):\Q(u)]=2$．よって固定体と一致する．\proofend
+\statement{命題}{（円分体の合成）} $m,n\ge1$ とし，$l=\mathrm{lcm}(m,n)$ とする．$\Q(\zeta_m,\zeta_n)=\Q(\zeta_l)$ である．
+\proofhead $\zeta_m=\zeta_l^{l/m},\zeta_n=\zeta_l^{l/n}$ と取る．$l/m,l/n$ は互いに素なので $u(l/m)+v(l/n)=1$ を満たす整数 $u,v$ が存在する．従って $\zeta_l=\zeta_m^u\zeta_n^v$．逆包含は明らかである．原始根の選択を変えても生成される体は同じである．\proofend
+\statement{系}{（互いに素な円分体）} $(m,n)=1$ のとき $\Q(\zeta_m)\cap\Q(\zeta_n)=\Q$ であり，合成体の群は $(\Z/m\Z)^\times\times(\Z/n\Z)^\times$ と同型である．
+\proofhead 環論の中国剰余定理により $\varphi(mn)=\varphi(m)\varphi(n)$ である．前命題と円分多項式の既約性から合成体の次数は積である．第9回のGalois拡大と合成体の次数公式により共通部分は次数1であり，直積の命題を適用できる．\proofend
+\statement{例題}{（正五角形の実部分体）} $\zeta=\zeta_5$，$u=\zeta+\zeta^{-1}$ とする．$1+\zeta+\zeta^2+\zeta^3+\zeta^4=0$ より $1+u+(u^2-2)=0$，従って $u^2+u-1=0$ である．実円分体の次数は2なのでこれが最小多項式である．$\zeta=e^{2\pi i/5}$ なら $u=(\sqrt5-1)/2$．$\Q(\zeta)$ の群は位数4の巡回群であり，唯一の真の中間体は $\Q(\sqrt5)$ である．
+\statement{問}{（円分多項式の計算）} $\Phi_{12},\Phi_{15}$ を求めよ．
+\statement{問}{（円分体の中間体）} $\Q(\zeta_5)$ の全中間体を記述せよ．実部分体の生成元 $\zeta_5+\zeta_5^{-1}$ の最小多項式を求めよ．
