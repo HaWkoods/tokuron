@@ -1,0 +1,27 @@
+\lecture{内積空間とHilbert空間}
+線形代数学 II の内積を無限次元へ拡張する．ノルムだけでは直交性を定義できないが，内積は近似の誤差を直交分解する手段を与える．
+\statement{定義}{（内積とHilbert空間）} $\K$ 線形空間 $H$ 上の内積 $\ip{x}{y}$ は第二変数について線形，$\ip{y}{x}=\overline{\ip{x}{y}}$，$\ip{x}{x}\ge0$ かつ $\ip{x}{x}=0\Leftrightarrow x=0$ を満たすものとする．内積から定まるノルムについて完備なものをHilbert空間という．第一変数については共役線形である．線形代数学 II では第一変数を線形とする規約であったが，本講ではその共役を取ったものを用いる．
+\statement{命題}{（Cauchy--Schwarzと内積ノルム）} $|\ip{x}{y}|\le\norm x\norm y$ ($\norm x=\sqrt{\ip{x}{x}}$) であり，$\norm\cdot$ はノルムである．
+\proofhead 線形代数学 II のCauchy--Schwarzの論証は有限次元性を用いない．$x\ne0$ のとき $y-x\ip{x}{y}/\norm x^2$ の内積平方を展開すると $\norm y^2-|\ip{x}{y}|^2/\norm x^2\ge0$ である．等号は二元が一次従属の場合に限る．$\norm{x+y}^2=\norm x^2+2\operatorname{Re}\ip{x}{y}+\norm y^2\le(\norm x+\norm y)^2$ より三角不等式を得る．\proofend
+\statement{例題}{（基本的なHilbert空間）} $L^2(\mu)$ 上で $\ip f g=\int\overline f g\dd\mu$ と置けばHölderの不等式から内積が定義でき，ノルムは $L^2$ ノルムに一致する．第6回の定理から完備である．特に $\ell^2$ では $\ip{x}{y}=\sum\overline{x_j}y_j$ となる．一方有限台列だけの空間はこのノルムについて完備でない．
+\statement{命題}{（平行四辺形法則）} 内積ノルムは
+\[\norm{x+y}^2+\norm{x-y}^2=2\norm x^2+2\norm y^2\]
+を満たす．また $\ip{x}{y}=0$ なら $\norm{x+y}^2=\norm x^2+\norm y^2$ である．
+\proofhead 内積を展開して交差項を相殺する．後式は交差項が零の場合である．複素空間では後式だけから直交性は従わない（実部が零であることしか分からない）．\proofend
+\statement{定理}{（偏極化）} 実内積は $\ip{x}{y}=(\norm{x+y}^2-\norm{x-y}^2)/4$，複素内積は
+\[\ip{x}{y}=\frac{\norm{x+y}^2-\norm{x-y}^2}{4}-\frac{i}{4}(\norm{x+iy}^2-\norm{x-iy}^2)\]
+によってノルムから復元される．
+\proofhead 展開すれば第一の差は $4\operatorname{Re}\ip{x}{y}$，第二の差は $4\operatorname{Re}(i\ip{x}{y})=-4\operatorname{Im}\ip{x}{y}$ である．従って与えられたノルムから生じる内積は高々一つである．\proofend
+\statement{定理}{（平行四辺形法則の逆）} ノルム空間 $X$ のノルムが平行四辺形法則を満たすなら，そのノルムを誘導する内積が存在する．
+\proofhead まず実空間として $B(x,y)=(\norm{x+y}^2-\norm{x-y}^2)/4$ と置く．対称性と $B(-x,y)=-B(x,y)$ は明らかで，平行四辺形法則を二度使うと
+\[B(x+z,y)+B(x-z,y)=2B(x,y).\]
+$z=x$ で $B(2x,y)=2B(x,y)$ を得る．$x=(u+v)/2,z=(u-v)/2$ を代入して加法性を得る．整数・有理数倍の斉次性，ノルムの連続性から実数倍の斉次性が従う．$B(x,x)=\norm x^2$ だから実内積となる．複素空間では $B(ix,iy)=B(x,y)$，従って $B(ix,y)=-B(x,iy)$ である．$\ip{x}{y}=B(x,y)-iB(x,iy)$ と置くと第二変数について複素線形で共役対称となり，$B(x,ix)=0$ から $\ip{x}{x}=\norm x^2$ を得る．\proofend
+\statement{例題}{（$\ell^p$ の幾何）} $e_1,e_2$ を最初の二つの座標ベクトルとすると $\norm{e_1\pm e_2}_p^2=2^{2/p}$ ($p<\infty$) である．平行四辺形法則は $2\cdot2^{2/p}=4$ を要求するから $p=2$ に限る．$p=\infty$ では左辺が2，右辺が4である．従って $\ell^p$ の通常のノルムは $p=2$ の場合にのみ内積から生じる．
+\statement{命題}{（内積の連続性）} $x_n\to x,y_n\to y$ なら $\ip{x_n}{y_n}\to\ip{x}{y}$ である．
+\proofhead 差を $\ip{x_n-x}{y_n}+\ip{x}{y_n-y}$ と分け，Cauchy--Schwarzと $\norm{y_n}$ の有界性を用いる．従って内積空間のノルム完備化上に内積を極限で一意に延長できる．代表元に依らないことも同じ評価から従う．\proofend
+\statement{例題}{（内積による重み付き関数空間）} 正の可測関数 $w$ に対して $H=L^2(w\dd\mu)$ を考える．$w$ が有限正 a.e. なら写像 $Uf=\sqrt w f$ は $L^2(\mu)$ への線形等長全単射であり，逆は $g\mapsto g/\sqrt w$ である（例外の零集合では値を0とする）．従って重みはHilbert空間の抽象的な構造を変えないが，どの関数が二乗可積分かを変える．$w(t)=e^{-t}$ on $(0,\infty)$ では定数関数が $H$ に属する一方，通常の $L^2$ には属さない．
+\statement{命題}{（直交する部分空間の和）} 内積空間の部分空間 $M,N$ が互いに直交するなら $M\cap N=\{0\}$ であり，$\norm{m+n}^2=\norm m^2+\norm n^2$ である．さらに $M,N$ が完備ならば $M+N$ は完備である．
+\proofhead 共通元は自身に直交するため零となる．Pythagorasの等式により $M+N$ のCauchy列の二成分はそれぞれCauchy列である．完備性から両方の極限が存在し，それらの和が極限となる．\proofend
+\statement{例題}{（閉部分空間の和の閉性の限界）} $H=\ell^2\oplus\ell^2$ に積内積を入れ，$M=\ell^2\oplus\{0\}$，$N=\{(x,Dx):x\in\ell^2\}$，$(Dx)_n=x_n/n$ とする．$D$ は有界であるから $N$ は閉である（グラフの収束を成分ごとに考える）．$M+N=\ell^2\oplus\ran D$ であり，$\ran D$ は有限台列を含むが $(1/n)_n$ を含まない．従って二つの閉部分空間の和は必ずしも閉でない．直交性を仮定した前命題との対比である．
+\statement{問}{（内積の決定）} $\R^2$ のノルム $\norm{(x,y)}=(ax^2+2bxy+cy^2)^{1/2}$ ($a>0,ac>b^2$) を誘導する内積を求めよ．
+\statement{問}{（内積を保つ写像）} 線形写像が内積を保つこととノルムを保つことが同値であることを示せ．

@@ -1,0 +1,13 @@
+# 関数解析学 I 初稿確認記録（2026-12-10）
+
+## 制作状態
+- 制作規約 README 759b7a82daefc871929288a69403fce35eaff319、AGENTS e4ade2bc44262010ccd97cb5b0c4a456ce3c7611、CURRICULUM 27c3c8de6d422bb9d9f1b8ae41cd066d274a0439 を取得。整数論I第2稿の公開コミット dc45f080cd72a1d5f076f4465105d09779f6983c のPagesデプロイ成功を確認。関数解析学Iは未公開候補として保持。
+- 計画・先行形式化の開発コード: 50a9a32dd9b7e15aadcf96e68aa5ea16136b21b4、verification/drafts/FA1-plan.md、FA1-development.lean。Lean v4.36.0 / Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842。PATHでplatexとdvipdfmxを確認し、lean/lakeは発見できず、~/.elan/binも見つからない。開発コードは2定理のみ、実行・公理監査・全対象形式化未完了。Actionsの既設PDFワークフローは正式公開PDFを対象とするため、今回ローカルで確認用原稿を組版。
+- 全15回、196知識項目（{"定義":17,"命題":47,"例題":51,"定理":35,"系":14,"問":30,"補題":2}）、問30件。各回例題あり。先行科目のANA2・TOP・LIN2・SETの台帳を調査、ANA2-T-7.5,8.4,10.11,13.1,13.2,ANA2-P-7.9、LIN2-D-10.1,LIN2-T-10.6、TOP-T-13.4,TOP-D-13.1、SET-T-14.5の実際の定式化を確認。ANA2の連続関数稠密性は実直線の場合に限定されるため本稿も実直線上に修正。LIN2の第一変数線形規約と異なり本稿は第二変数線形とすることを明記。ANA1の標準台帳は未整備であり、他の参照候補も含め全項目の意味・先行参照監査未完了。後続科目の一様有界性・開写像・閉グラフ・弱位相・スペクトルの一般理論は前提にしない。
+
+## 両資料の照合
+- Google Drive の H. Brezis, Functional Analysis, Sobolev Spaces and Partial Differential Equations (Springer, 2011) §1.1 pp.1–3 の劣線形支配・一次元延長・Zorn、§4.2 pp.92–94 の Hölder・Minkowski・Riesz–Fischer、§§5.1–5.2 pp.131–136 の内積・閉凸集合射影・直交射影・Riesz表現の定理と証明を実際に確認。実Hahn–Banachの支配による延長、正規化したYoungの不等式、射影の最小化列、核の直交補によるRiesz表現を採用。Lpの完備性はBrezisのCauchy部分列の差の級数を第2回の絶対収束級数判定と結合して再構成。反射性を仮定する別証明は採用しない。
+- Mathlib/Analysis/Normed/Module/HahnBanach.lean (a984d8b68712efc970211bf35fe6479ba8beba85) L43–50,66–79、Mathlib/Analysis/InnerProductSpace/Projection/Basic.lean (00d8f397ea27fa3ca0f47769dec5fda1ce80524e) L53–59、Projection/Minimal.lean (bfa26dae2d6abbd7f4219b771fe71f78bbf53cb0) L40以降,145以降,237–250、Mathlib/MeasureTheory/Function/LpSpace/Complete.lean (dedd00b95e3f2ed21777fb43aa8fbb84d39953ab) L159以降,272–293,370以降、Mathlib/Analysis/InnerProductSpace/Dual.lean (4780e6644f44ee35e46b4160623dd7c0142a0571) L67–90,136以降,175–180 の実際のソースを確認。Hahn–Banachのノルム等号・一点のノルムを実現する汎関数，完備な凸集合・部分空間への最小距離，内積の直交性，Lpの可算級数と完備性，Rieszの共役線形等長同型を比較した。一般の型クラス・eLpNorm・半ノルムの形式化の詳細は本文へ持ち込まない。その他の各回の結果（商、Fourier系の完全性、作用素、Lax–Milgram、正則化など）は既習範囲での直接の数学的論証を用いた。全項目の両資料対応表・意味監査未完了。参考資料原本は公開しない。
+- 初回22頁で不足していたため、共通体裁を変えずに半ノルムの商、重み付き空間、作用素ノルム、最小代表元がない商、Lpの積・補間と平行移動、閉部分空間の和、非完備空間の射影反例、任意の正規直交基底、数列双対、凸分離、双対の標準埋め込み、随伴、正則化・Galerkin近似・Lax–Milgramを追加し30頁に到達。
+## PDF・台帳
+- pLaTeXを複数回実行し、dvipdfmx Harano Aji mapで組版。A4、30頁、442068 bytes、PDF blob 56821174b8eae8ff633c01c052730c782d1372f8。全30頁を85dpiで描画し5枚のコンタクトシートを目視検査。各講義開始頁 2, 3, 5, 7, 9, 11, 12, 14, 16, 18, 20, 22, 24, 25, 27 は目次と一致。全フォント埋込。最終ログにはOverfull/Underfull、未解決参照、欠字の警告なし。フォントサイズ代替警告あり。いくつかの証明はページをまたぎ、最終頁には余白がある。台帳の番号196件をPDFの抽出テキストと照合、ID重複なし、問30件。原稿16ファイル・候補台帳・PDFを保存。形式検証、独立数学査読、全項目の意味・参照監査は未完了であり正式完成版ではない。ユーザーの公開指示まで公開サイトは変更しない。

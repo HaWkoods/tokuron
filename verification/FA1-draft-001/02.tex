@@ -1,0 +1,26 @@
+\lecture{Banach空間と級数}
+完備性は近似解を構成した後にその極限が同じ空間に属することを保証する．この性質を級数によって特徴づける．
+\statement{定義}{（Banach空間）} ノルムから定まる距離について完備なノルム空間をBanach空間という．Cauchy列と完備性の定義は位相空間論に従う．
+\statement{定理}{（絶対収束と完備性）} ノルム空間 $X$ がBanach空間であることと，$\sum_{n=1}^\infty\norm{x_n}<\infty$ を満たす任意の級数 $\sum x_n$ が $X$ で収束することは同値である．
+\proofhead $X$ が完備なら部分和 $s_n$ について $\norm{s_m-s_n}\le\sum_{j=n+1}^m\norm{x_j}$ だからCauchy列となる．逆にCauchy列 $(y_n)$ から $n_1<n_2<\cdots$ を選び，$\norm{y_{n_{j+1}}-y_{n_j}}\le2^{-j}$ とできる．差の級数は仮定から収束し，部分和の望遠鏡和によって部分列 $(y_{n_j})$ は収束する．Cauchy列に収束部分列があれば列全体が同じ極限に収束する．\proofend
+\statement{系}{（級数の剰余評価）} Banach空間で絶対収束する級数について
+\[\norm{\sum_{j=n+1}^{\infty}x_j}\le\sum_{j=n+1}^{\infty}\norm{x_j}\]
+である．有限和の三角不等式からノルムの連続性を用いて極限を取る．絶対収束級数の和は項の並べ替えで変わらない．実際有限個の初項をすべて含む部分和との差は残りのノルムの和以下であり，この上界は初項の個数を増せば零に近づく．
+\statement{定理}{（有界連続関数空間）} 位相空間 $S$ とBanach空間 $Y$ に対し，有界連続写像 $S\to Y$ の空間 $C_b(S,Y)$ は一様ノルムでBanach空間である．
+\proofhead Cauchy列 $(f_n)$ は点ごとに $Y$ のCauchy列なので $f(s)=\lim_n f_n(s)$ が存在する．任意の $\varepsilon>0$ に対して十分大きな $n,m$ で $\norm{f_n(s)-f_m(s)}\le\varepsilon$ が全 $s$ で成立し，$m\to\infty$ により $\norm{f_n(s)-f(s)}\le\varepsilon$ となる．従って一様収束し，$f$ は有界である．任意の点の近傍で $f_n$ の連続性を用い，両端の誤差を $\varepsilon/3$ 以下にすれば $f$ の連続性も従う．\proofend
+\statement{例題}{（完備でない関数空間）} $C([0,1])$ に積分ノルムを入れる．$f_n$ を $[0,1/2]$ で0，$[1/2+1/n,1]$ で1，その間で一次関数とする（$n\ge2$）．$f_n$ は階段関数 $g=1_{(1/2,1]}$ に積分ノルムで収束する．もし連続関数 $f$ に収束するなら $\int|f-g|=0$ である．連続性により左半区間で0，右半区間で1となり矛盾する．従って完備でない．
+\statement{命題}{（閉部分空間の完備性）} Banach空間 $X$ の部分空間 $M$ が完備であることと閉であることは同値である．
+\proofhead 閉集合に含まれるCauchy列は $X$ で収束し極限も閉集合に属する．逆は第1回の系と同じ論証である．\proofend
+\statement{定理}{（ノルム空間の完備化）} 任意のノルム空間 $X$ はBanach空間 $\widehat X$ の稠密な部分空間に線形等長に埋め込まれる．このような完備化は $X$ 上恒等である線形等長同型を除いて一意である．
+\proofhead $X$ のCauchy列を集め，$\norm{x_n-y_n}\to0$ で同値とする．項ごとの線形演算は同値関係と整合する．$\norm{[x_n]}=\lim_n\norm{x_n}$ と置くと逆三角不等式により極限が存在し，代表元に依らずノルムの公理を満たす．定値列で $X$ を埋め込むと等長であり，$[x_n]$ は定値列 $x_N$ で近似される．
+
+$\widehat X$ のCauchy列 $z_j$ について $u_j\in X$ を $\norm{z_j-u_j}<2^{-j}$ となるように選ぶ．$(u_j)$ は $X$ のCauchy列なので $u=[u_j]\in\widehat X$ が存在し，$\norm{u_j-u}\to0$，従って $z_j\to u$ である．別の完備化 $Y$ への等長埋め込み $i$ があれば $[x_n]\mapsto\lim i(x_n)$ が良定義な等長線形写像を与える．像は完備で閉，かつ $i(X)$ を含むので全射となる．稠密性により一意である．\proofend
+\statement{例題}{（$c_0$ と有限台列）} $c_0=\{(x_j):x_j\to0\}$ は有界数列全体 $\ell^\infty$ の閉部分空間である．実際一様極限 $x$ の末尾を評価すると $\limsup|x_j|\le\norm{x-x^{(n)}}_\infty$ であり右辺を零にできる．有限台列は切断によって $c_0$ で稠密である．よってその一様ノルム完備化は $c_0$ であり $\ell^\infty$ 全体ではない．
+\statement{例題}{（重み付き数列空間の完備性）} 正数列 $w_n>0$ に対して $X=\{x:\sum w_n|x_n|<\infty\}$ に $\norm x=\sum w_n|x_n|$ を入れる．絶対収束級数の判定を使えば直接完備性が示せる．実際 $\sum_j\norm{x^{(j)}}<\infty$ なら各 $n$ で $\sum_j|x_n^{(j)}|\le w_n^{-1}\sum_j\norm{x^{(j)}}$ となるから和 $x_n$ が存在する．非負級数の順序交換により
+\[\sum_n w_n|x_n|\le\sum_n\sum_jw_n|x_n^{(j)}|=\sum_j\norm{x^{(j)}}<\infty.\]
+同様に剰余のノルムは $\sum_{j>N}\norm{x^{(j)}}$ 以下となる．有限台列は切断で稠密である．
+\statement{命題}{（積空間の完備性）} 有限個のノルム空間 $X_j$ の直積に $\norm{(x_j)}=\max_j\norm{x_j}$ を入れると，これがBanach空間となることと全ての $X_j$ がBanach空間であることは同値である．
+\proofhead 直積のCauchy条件は各成分のCauchy条件と同値である（有限個であるため各成分の条件を同時に満たす添字を取れる）．極限についても同じである．逆は一つの成分のみが非零の列を考えればよい．\proofend
+\statement{例題}{（微分と完備性）} $C^1([0,1])$ に $\norm f=|f(0)|+\norm{f'}_\infty$ を入れるとBanach空間となる．実際写像 $f\mapsto(f(0),f')$ は $\K\times C([0,1])$ への線形等長全単射であり，逆は $(a,g)\mapsto[a+\int_0^t g(s)\dd s]$ である（微積分の基本定理）．さらに $\norm f_\infty\le|f(0)|+\norm{f'}_\infty$ なので $\norm f_\infty+\norm{f'}_\infty$ と同値である．微分の連続性と完備性を同時に確保するノルムの選択の例である．
+\statement{問}{（級数の収束）} Banach空間で $\norm{x_{n+1}}\le r\norm{x_n}$ ($0<r<1$) なら $\sum x_n$ は収束することを示し剰余を評価せよ．
+\statement{問}{（微分可能関数）} $C^1([0,1])$ 上で $\norm f_\infty+\norm{f'}_1$ と $\norm f_\infty+\norm{f'}_\infty$ が同値でないことを示せ．

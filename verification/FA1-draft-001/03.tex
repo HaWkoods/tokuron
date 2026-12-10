@@ -1,0 +1,28 @@
+\lecture{有界線形作用素}
+線形写像が極限と交換できる条件を調べる．無限次元では線形性だけから連続性は従わない．
+\statement{定義}{（有界線形作用素）} ノルム空間 $X,Y$ 間の線形写像 $T$ が有界であるとは，ある $C\ge0$ に対し $\norm{Tx}\le C\norm{x}$ が全ての $x\in X$ で成立することをいう．有界線形作用素全体を $\mathcal B(X,Y)$ と書く．
+\statement{定理}{（有界性と連続性）} 線形写像 $T:X\to Y$ について次の条件は同値である．有界であること，連続であること，原点で連続であること．
+\proofhead 有界なら $\norm{Tx-Ty}\le C\norm{x-y}$ なので連続である．原点で連続なら $\norm{x}<\delta$ のとき $\norm{Tx}<1$ となる $\delta>0$ が存在する．$x\ne0$ に対して $\delta x/(2\norm{x})$ を代入すると $\norm{Tx}\le(2/\delta)\norm{x}$ を得る．\proofend
+\statement{定義}{（作用素ノルム）} $T\in\mathcal B(X,Y)$ に対して
+\[\norm T=\sup_{\norm x\le1}\norm{Tx}=\inf\{C\ge0:\norm{Tx}\le C\norm x\ (x\in X)\}\]
+と定める．$X\ne\{0\}$ なら単位球面上の上限にも等しい．これは非零ベクトルをそのノルムで割ることから従う．
+\statement{命題}{（作用素ノルムの性質）} $\mathcal B(X,Y)$ は作用素ノルムについてノルム空間であり，$S\in\mathcal B(Y,Z)$ について $\norm{ST}\le\norm S\norm T$ である．
+\proofhead 各 $x$ において $\norm{(T_1+T_2)x}$ を評価し単位球上の上限を取れば三角不等式となる（ここで和の二作用素は同一の始域・終域を持つ）．斉次性は明らかであり，零ノルムの作用素は全ベクトルで零となる．合成について $\norm{S(Tx)}\le\norm S\norm T\norm x$ である．\proofend
+\statement{定理}{（作用素空間の完備性）} $Y$ がBanach空間ならば，$X$ の完備性に依らず $\mathcal B(X,Y)$ はBanach空間である．
+\proofhead Cauchy列 $(T_n)$ に対して $\norm{T_nx-T_mx}\le\norm{T_n-T_m}\norm x$ であるから，各 $x$ について $Tx=\lim T_nx$ が存在する．加法とスカラー倍の連続性から $T$ は線形である．$(\norm{T_n})$ は有界なので $\norm{Tx}\le (\sup_n\norm{T_n})\norm x$ となる．さらに $n,m\ge N$ のとき $\norm{T_n-T_m}\le\varepsilon$ なら $m\to\infty$ として $\norm{(T_n-T)x}\le\varepsilon\norm x$．上限を取れば $T_n\to T$ である．\proofend
+\statement{例題}{（積分作用素）} $K\in C([0,1]^2)$ とし $(Tf)(s)=\int_0^1K(s,t)f(t)\dd t$ とする．$T:C([0,1])\to C([0,1])$ は有界であり，
+\[\norm T=\max_{s\in[0,1]}\int_0^1|K(s,t)|\dd t\]
+である．上界は積分の三角不等式から従う．右辺を最大にする $s_0$ を取り，\[f_\varepsilon(t)=\frac{\overline{K(s_0,t)}}{|K(s_0,t)|+\varepsilon}\] と置けば $\norm{f_\varepsilon}_\infty\le1$ であり，$(Tf_\varepsilon)(s_0)\to\int|K(s_0,t)|$ となる（差は $\varepsilon$ 以下）．従って等号である．連続性は $K$ の一様連続性による．
+\statement{例題}{（微分作用素）} $C^1([0,1])\to C([0,1]), f\mapsto f'$ は始域の一様ノルムに関して有界でない．$f_n(t)=t^n/n$ なら $\norm{f_n}_\infty=1/n$ だが $\norm{f_n'}_\infty=1$ である．始域に $\norm f_\infty+\norm{f'}_\infty$ を入れると有界になる．
+\statement{命題}{（有限次元の始域）} $X$ が有限次元ならば任意の線形写像 $T:X\to Y$ は有界である．
+\proofhead 基底に関する表示 $x=\sum a_je_j$ を用いると $\norm{Tx}\le(\max\norm{Te_j})\sum|a_j|$ である．第1回のノルムの同値性を用いる．\proofend
+\statement{定理}{（稠密部分空間からの連続延長）} $M$ が $X$ の稠密部分空間，$Y$ がBanach空間なら $T\in\mathcal B(M,Y)$ は一意に $\widetilde T\in\mathcal B(X,Y)$ に延長され，$\norm{\widetilde T}=\norm T$ である．
+\proofhead $x\in X$ に収束する $x_n\in M$ を選び $\widetilde T x=\lim Tx_n$ とする．有界性によって極限は存在し，別の近似列との差の像が零に収束するので良定義である．極限によって線形性と $\norm{\widetilde T x}\le\norm T\norm x$ を得る．制限から逆不等式，一意性は稠密性と連続性から従う．\proofend
+\statement{例題}{（対角作用素）} 有界列 $a=(a_n)$ について $D_ax=(a_nx_n)$ は $c_0$ および $\ell^\infty$ 上で有界であり $\norm{D_a}=\sup_n|a_n|$ である．上界は成分ごとの評価，下界は第 $n$ 座標のみ1である列 $e_n$ を代入して従う．さらに $D_a$ が有界可逆であるためには $\inf_n|a_n|>0$ が必要十分である．十分性は $D_{1/a}$ を構成できること，必要性は $1=\norm{e_n}\le\norm{D_a^{-1}}|a_n|$ による．各 $a_n$ が非零であっても逆作用素の有界性は保証されない．
+\statement{命題}{（作用素列の合成の極限）} $T_n\to T$ in $\mathcal B(X,Y)$，$S_n\to S$ in $\mathcal B(Y,Z)$ なら $S_nT_n\to ST$ in $\mathcal B(X,Z)$ である．
+\proofhead $S_nT_n-ST=S_n(T_n-T)+(S_n-S)T$ と分けると
+\[\norm{S_nT_n-ST}\le\norm{S_n}\norm{T_n-T}+\norm{S_n-S}\norm T.\]
+収束列 $(S_n)$ のノルムは有界であるから結論を得る．点ごとの収束のみからこの結論を直ちに導くことはできない．\proofend
+\statement{例題}{（行列の作用素ノルム）} $A=(a_{ij})\in M_{m,n}(\K)$ を有限次元空間間の作用素とし，始域・終域に一様ノルムを入れると $\norm A=\max_i\sum_j|a_{ij}|$ である．上界は行ごとの三角不等式による．最大を取る行 $i_0$ について $x_j=\overline{a_{i_0j}}/|a_{i_0j}|$（零成分では0）とすればその行で等号を得る．両空間に1ノルムを入れた場合は $\norm A=\max_j\sum_i|a_{ij}|$ となる．上界は列ごとの三角不等式，下界は最大を与える列の座標ベクトルによる．従って作用素ノルムの計算には始域と終域のノルムを指定する必要がある．
+\statement{問}{（乗算作用素）} $a\in C([0,1])$ に対する $M_af=af$ の一様ノルムでの作用素ノルムを求めよ．
+\statement{問}{（収束の相違）} $c_0$ 上で $P_n(x)=(x_1,\ldots,x_n,0,\ldots)$ とする．各 $x$ で $P_nx\to x$ だが $\norm{P_n-I}$ は零に収束しないことを示せ．

@@ -1,0 +1,23 @@
+\lecture{$L^p$ の完備性と近似}
+点ごとの収束がなくてもノルムCauchy列は極限を持つ．その証明では差の絶対値の級数から一つの支配関数を構成する．
+\statement{定理}{（Riesz--Fischerの定理）} 任意の測度空間について $L^p(\mu)$ ($1\le p\le\infty$) はBanach空間である．
+\proofhead まず $p<\infty$ とする．第2回の絶対収束級数による判定を用い，$f_n\in L^p$，$\sum\norm{f_n}_p<\infty$ とする．可測な代表元を選び $g_N=\sum_{n=1}^N|f_n|$ と置けばMinkowskiの不等式により $\norm{g_N}_p\le A=\sum\norm{f_n}_p$ である．$g_N$ は単調に増加するから解析学 II「単調収束定理」により $g=\lim g_N$ は $\int g^p\le A^p$ を満たし，有限a.e. である．その集合上で $f=\sum f_n$ と定義し，例外の可測零集合上で零とする．$|f|\le g$ a.e. なので $f\in L^p$．また
+\[\left|f-\sum_{n=1}^Nf_n\right|^p\le g^p\quad\text{a.e.}\]
+であり左辺は零に収束するので優収束定理によりノルム収束する．$p=\infty$ の場合，各 $n$ の零集合を除けば $|f_n|\le\norm{f_n}_\infty$ であり，可算和を除いた集合上で級数は一様絶対収束する．その和は可測かつ本質的に有界で，剰余ノルムは $\sum_{n>N}\norm{f_n}_\infty$ 以下である．従っていずれも完備性の判定を満たす．\proofend
+\statement{系}{（ノルム収束と概収束）} $f_n\to f$ in $L^p$ なら，$f$ に概収束する部分列が存在する．さらにその部分列はある $h\in L^p$ により絶対値が支配される．
+\proofhead $\norm{f_{n_j}-f}_p\le2^{-j}$ となるように選び，第6回の証明で構成した $g=\sum_j|f_{n_j}-f|\in L^p$ を用いる．$g$ は有限a.e. なので各項は零に収束し，$h=|f|+g$ が所要の支配関数となる．\proofend
+\statement{例題}{（概収束とノルム収束の相違）} $(0,1)$ で $f_n=n^{1/p}1_{(0,1/n)}$ ($p<\infty$) は概収束で零に近づくが $\norm{f_n}_p=1$ である．逆に $[0,1)$ を各 $m$ について $2^m$ 等分し，各小区間の指示関数を順番に並べた列は $L^p$ で零に収束するが全ての点で0と1を無限回取る．従って部分列への移行は一般には必要である．
+\statement{定理}{（単関数による近似）} $1\le p<\infty$ なら，有限測度の台を持つ単関数は $L^p$ で稠密である．
+\proofhead $f\in L^p$ に対し $A_n=\{1/n\le|f|\le n\}$ と置く．Markov型評価より $\mu(A_n)\le n^p\norm f_p^p<\infty$ である．$f1_{A_n}\to f$ a.e. かつ $|f-f1_{A_n}|^p\le|f|^p$ なので優収束定理からノルム収束する．固定した $n$ について有界な値域を有限の小区画に分割し，各区画で代表値を取れば，$A_n$ 上で一様誤差 $\delta$ 以下の単関数が得られ，$L^p$ 誤差は $\delta\mu(A_n)^{1/p}$ 以下である．これを任意に小さくできる．\proofend
+\statement{命題}{（連続関数による近似）} Lebesgue測度を備えた $\R$ では $C_c(\R)$ は $L^p$ ($1\le p<\infty$) で稠密である．
+\proofhead 有限測度集合 $A$ の指示関数を近似すれば前定理と線形性で十分である．解析学 II の $L^1$ における連続関数の稠密性により $u\in C_c$ を $\norm{u-1_A}_1<\varepsilon$ と取れる．実部を取り $[0,1]$ に切り詰めた関数 $v$ も連続でコンパクトな台を持ち，点ごとの誤差は増えない．$|v-1_A|\le1$ だから $\norm{v-1_A}_p^p\le\norm{v-1_A}_1<\varepsilon$ となる．\proofend
+\statement{例題}{（数列空間）} 自然数集合に数え上げ測度を入れた $L^p$ が $\ell^p$ である．$p<\infty$ なら $x\in\ell^p$ の有限台切断は $\norm{x-P_Nx}_p^p=\sum_{j>N}|x_j|^p\to0$ を満たす．有理数（複素の場合は有理数実部と虚部）を成分とする有限台列は可算かつ稠密である．一方 $\ell^\infty$ では $\{0,1\}$ 値の全数列が互いに距離1を持つ非可算集合をなす．距離 $1/3$ の球は互いに素であるから可算稠密集合が存在しない．
+\statement{命題}{（平行移動の連続性）} $f\in L^p(\R)$ ($1\le p<\infty$) とし $\tau_h f(t)=f(t-h)$ とすると $\norm{\tau_h f-f}_p\to0$ ($h\to0$) である．
+\proofhead Lebesgue測度の平行移動不変性から $\norm{\tau_h f}_p=\norm f_p$ である．まず $u\in C_c(\R)$ なら一様連続であり，$|h|\le1$ のとき差の台は一つの有界区間に含まれるから一様収束から $L^p$ 収束が従う．一般の $f$ に対し $\norm{f-u}_p<\varepsilon$ と取れば
+\[\norm{\tau_h f-f}_p\le2\varepsilon+\norm{\tau_h u-u}_p.\]
+$h\to0$ の後 $\varepsilon\downarrow0$ とする．$p=\infty$ では一般に成立しない．例えば半直線の指示関数は任意の非零の平行移動との距離が1である．\proofend
+\statement{例題}{（平均作用素による連続近似）} $k_h(t)=\frac1{2h}1_{[-h,h]}(t)$ ($h>0$)，$f\in L^p(\R)$ ($p<\infty$) とし $A_h f(t)=\int k_h(s)f(t-s)\dd s$ とする．局所可積分性によりこの積分は定義できる．$p>1$ のとき区間上のHölder（$p=1$ では積分の三角不等式）から
+\[|A_h f(t)-f(t)|^p\le\int k_h(s)|f(t-s)-f(t)|^p\dd s.\]
+Tonelliにより積分して $\norm{A_h f-f}_p^p\le\sup_{|s|\le h}\norm{\tau_s f-f}_p^p$ を得る．平行移動の連続性から右辺は零に収束する．$A_hf$ は連続である．実際区間の端点を少し動かしたときの積分の差は，解析学 II「積分の絶対連続性」を局所可積分関数に適用して零に近づく．この平均作用素は点ごとの値に依らない近似を与える．
+\statement{問}{（$L^p$ と確率的な収束）} $p<\infty$ とする．$\mu(\{|f_n-f|>\varepsilon\})\le\varepsilon^{-p}\norm{f_n-f}_p^p$ を示し，ノルム収束から測度収束が従うことを説明せよ．
+\statement{問}{（近似の限界）} $L^\infty([0,1])$ において $1_{[0,1/2]}$ と任意の連続関数との距離が $1/2$ 以上となることを示せ．

@@ -1,0 +1,30 @@
+\lecture{複素Hahn--Banachと分離}
+ノルム保存の延長から，空間の元を汎関数で完全に識別できることが従う．部分空間の閉包や双対作用素の性質をこの原理で記述する．
+\statement{定理}{（複素Hahn--Banachの定理）} 複素ノルム空間 $X$ の部分空間 $M$ 上の $f\in M^*$ は，ノルムを保存する複素線形汎関数 $F\in X^*$ に延長できる．
+\proofhead 実線形空間とみなし $u=\operatorname{Re}f$ を考える．$u$ の実汎関数ノルムは $\norm f$ に等しい．実際 $|u(x)|\le|f(x)|$ であり，$f(x)\ne0$ なら $\lambda=\overline{f(x)}/|f(x)|$ に対して $u(\lambda x)=|f(x)|$，$\norm{\lambda x}=\norm x$ である．実版により $u$ を実線形汎関数 $U$ に同じノルムで延長する．
+\[F(x)=U(x)-iU(ix)\]
+と定義すると実線形で $F(ix)=iF(x)$ だから複素線形である．$x\in M$ では $\operatorname{Re}f(ix)=-\operatorname{Im}f(x)$ なので $F|_M=f$ である．$\operatorname{Re}F=U$ であり，先と同じ単位複素数による回転を用いれば $\norm F=\norm U=\norm f$ を得る．\proofend
+\statement{定理}{（ノルムを与える汎関数）} $x\ne0$ に対して $f\in X^*$ で $\norm f=1$，$f(x)=\norm x$ となるものが存在する．従って全ての $x\in X$ について
+\[\norm x=\sup_{\norm f\le1}|f(x)|\]
+である．
+\proofhead $\K x$ 上に $f_0(\lambda x)=\lambda\norm x$ と定めるとノルムは1である．実版または複素版のHahn--Banachを適用する．上限の逆向きの評価は作用素ノルムの定義から従い，$x=0$ の場合は自明である．\proofend
+\statement{系}{（閉部分空間と点の分離）} $M\subset X$ を閉部分空間，$x\notin M$ とする．$f|_M=0$，$\norm f=1$，$f(x)=\dist(x,M)>0$ を満たす $f\in X^*$ が存在する．
+\proofhead 商空間 $X/M$ で $qx\ne0$ に前定理を適用する．得られた汎関数 $g$ と商写像の合成 $f=gq$ は第4回のノルム等式から $\norm f=1$ を満たす．\proofend
+\statement{定義}{（消去空間）} 部分空間 $M\subset X$ に対して $M^\circ=\{f\in X^*:f|_M=0\}$ と置く．これは $X^*$ の閉部分空間である（各 $x\in M$ に対する連続な評価の核の共通部分）．
+\statement{命題}{（閉包の双対的特徴づけ）} 任意の部分空間 $M\subset X$ に対し
+\[\overline M=\{x\in X:f(x)=0\ (f\in M^\circ)\}.
+\]
+特に $M$ が稠密であることと $M^\circ=\{0\}$ は同値である．
+\proofhead 連続性から $M^\circ=(\overline M)^\circ$ である．$x\notin\overline M$ なら分離の系により $f(x)\ne0$ となる汎関数が存在するので逆包含を得る．\proofend
+\statement{命題}{（商の双対）} $M$ が閉なら $(X/M)^*\to M^\circ,g\mapsto gq$ は線形等長同型である．
+\proofhead 第4回の商を通る作用素の命題を $Y=\K$ に適用する．像が $M^\circ$ に一致し，ノルムが保存される．\proofend
+\statement{命題}{（制限と商）} $M$ が閉部分空間なら制限写像 $r:X^*\to M^*$ は全射であり，$X^*/M^\circ\simeq M^*$ が線形等長同型として成立する．
+\proofhead 制限によるノルムの減少と $\ker r=M^\circ$ から，誘導写像は単射でノルムを増加させない．任意の $h\in M^*$ はノルム保存の延長 $f$ を持つので全射である．その延長の商ノルムは $\norm h$ 以下であり，先の評価から逆向きの不等式も成り立つ．\proofend
+\statement{例題}{（稠密性の判定）} $T\in\mathcal B(X,Y)$ について $\overline{\ran T}=Y$ と $T'$ が単射であることは同値である．実際 $\ker T'=(\ran T)^\circ$ であり閉包の特徴づけを適用する．像そのものが閉とは限らない．例えば $T:\ell^2\to\ell^2$，$(Tx)_n=x_n/n$ は有限台列を像に含むので像は稠密だが，$(1/n)_n$ は像に属さない．
+\statement{命題}{（標準埋め込み）} $X^{**}=(X^*)^*$ に対し $J_X:X\to X^{**}$ を $(J_Xx)(f)=f(x)$ と置く．これは線形等長埋め込みである．
+\proofhead 固定した $x$ に対し評価は線形であり $|f(x)|\le\norm f\norm x$ なので連続である．$x$ に関する線形性も評価から従う．第13回のノルムの双対表示によって $\norm{J_Xx}=\norm x$ であり，特に単射である．一般のBanach空間でこれが全射とは限らない．\proofend
+\statement{例題}{（有限次元と無限次元の補空間）} $X$ の有限次元部分空間 $M$ に基底 $e_1,\ldots,e_n$ を選ぶ．$M$ の座標汎関数は第3回の有限次元始域の命題によって有界なので，Hahn--Banachで $F_1,\ldots,F_n\in X^*$ に延長できる．$Px=\sum_jF_j(x)e_j$ は有界で $P|_M=I_M$ かつ $\ran P=M$ だから冪等である．第4回より $X=M\oplus\ker P$ は閉部分空間の直和である．従って任意の有限次元部分空間は連続射影の像として実現する．一般の閉部分空間に対してはこの有限和の構成は使えない．
+\statement{命題}{（評価と双対作用素の整合性）} $T:X\to Y$ が有界線形なら $T''=(T')':X^{**}\to Y^{**}$ について $J_YT=T''J_X$ が成立する．
+\proofhead 任意の $x\in X,f\in Y^*$ に対し $(T''J_Xx)(f)=(J_Xx)(T'f)=(T'f)(x)=f(Tx)=(J_YTx)(f)$ である．従って両者は汎関数として等しい．この恒等式は元と評価による二重双対への移行が作用素と整合することを意味する．\proofend
+\statement{問}{（距離の表現）} $M$ を部分空間とするとき $\dist(x,M)=\sup\{|f(x)|:f\in M^\circ,\norm f\le1\}$ を示せ．
+\statement{問}{（分離の応用）} Banach空間 $X$ の二つの閉部分空間 $M,N$ が $M^\circ=N^\circ$ を満たすなら $M=N$ を示せ．

@@ -1,0 +1,27 @@
+\lecture{双対空間とRieszの表現定理}
+ベクトルをスカラーに移す連続線形汎関数を考える．有限次元では代数的双対と連続双対は一致するが，無限次元では連続性が本質的である．
+\statement{定義}{（連続双対空間）} ノルム空間 $X$ に対して $X^*=\mathcal B(X,\K)$ を連続双対空間という．そのノルムは $\norm f=\sup_{\norm x\le1}|f(x)|$ である．第3回の作用素空間の完備性により，$X$ が完備でなくても $X^*$ はBanach空間である．
+\statement{命題}{（汎関数の核）} 非零線形汎関数 $f:X\to\K$ が連続であることと $\ker f$ が閉であることは同値である．
+\proofhead 必要性は連続性による．逆に $f(x_0)=1$ となる $x_0$ を取る．$M=\ker f$ は閉で $x_0\notin M$ だから $d=\dist(x_0,M)>0$ である．任意の $x$ について $x-f(x)x_0\in M$ だから商ノルムで $\norm{x+M}=|f(x)|d$．従って $|f(x)|\le\norm x/d$ となる．\proofend
+\statement{例題}{（評価汎関数と積分汎関数）} $C([0,1])$ の一様ノルムに関して $f\mapsto f(t_0)$ のノルムは1である．定数1によって上界が達成される．同じ写像は積分ノルムに関しては有界でない．実際 $t_0$ を頂点とする高さ1，台の長さが $2/n$ 以下の連続な三角形関数を取ると評価は1だが積分ノルムは零に近づく．また $g\in L^q$ に対し $F_g(f)=\int\overline g f$ は $L^p$ 上の有界線形汎関数であり，Hölderより $\norm{F_g}\le\norm g_q$ である．
+\statement{定理}{（Riesz--Fréchetの表現定理）} Hilbert空間 $H$ の任意の $f\in H^*$ について一意な $y\in H$ が存在して
+\[f(x)=\ip{y}{x}\quad(x\in H),\qquad \norm f=\norm y\]
+となる．従って $J:H\to H^*,y\mapsto\ip{y}{\cdot}$ は実空間では線形，複素空間では共役線形な等長同型である．
+\proofhead $f=0$ なら $y=0$ とする．$f\ne0$ のとき $M=\ker f$ は真の閉部分空間である．直交分解によって $M^\perp$ 内に単位ベクトル $u$ を取れる．$f(u)\ne0$ である．各 $x$ について $x-f(x)u/f(u)\in M$ なので，$u$ との内積を取れば
+\[\ip{u}{x}=f(x)/f(u),\qquad f(x)=\ip{\overline{f(u)}u}{x}.
+\]
+これで存在を得た．二つの表現元の差 $v$ が全ての $x$ に直交するなら $x=v$ から零となる．Cauchy--Schwarzにより $\norm f\le\norm y$ であり，$y\ne0$ のとき $x=y/\norm y$ を代入して等号を得る．線形性または共役線形性は内積の規約による．\proofend
+\statement{例題}{（$\ell^2$ の双対）} 例えば $f(x)=\sum_{n\ge1}x_n/n$ は $\ell^2$ 上の有界線形汎関数であり，表現元は $y_n=1/n$ である．第10回の平方逆数和より $\norm f=\pi/\sqrt6$ となる．一般に $f\in(\ell^2)^*$ の表現元は $y_n=\overline{f(e_n)}$ である．
+\statement{命題}{（双対の具体例）} $(\ell^1)^*$ は $\ell^\infty$ と，$c_0^*$ は $\ell^1$ と線形等長同型である（対応は $a\mapsto [x\mapsto\sum a_nx_n]$ とする）．
+\proofhead まず $f\in(\ell^1)^*$ なら $a_n=f(e_n)$ は $|a_n|\le\norm f$ を満たす．有限台列上では $f(x)=\sum a_nx_n$ であり，切断の稠密性により全空間で成立する．逆に有界列は絶対収束と $|\sum a_nx_n|\le\norm a_\infty\norm x_1$ により汎関数を定め，$e_n$ への代入で等長性が従う．
+
+$c_0$ の場合 $a_n=f(e_n)$ とし，$n\le N$ で $x_n=\overline{a_n}/|a_n|$ ($a_n=0$ なら0)，それ以外で0とする．$\norm x_\infty\le1$ だから $\sum_{n\le N}|a_n|=f(x)\le\norm f$ である．よって $a\in\ell^1$．有限台列の稠密性から同様に表示を得る．逆の評価は絶対収束による．\proofend
+\statement{命題}{（双対作用素の定義）} $T\in\mathcal B(X,Y)$ に対して $T':Y^*\to X^*,T'f=f\circ T$ は有界線形で $\norm{T'}\le\norm T$ を満たす．また $(ST)'=T'S'$，$I'=I$ である．
+\proofhead $|(T'f)(x)|\le\norm f\norm T\norm x$ から評価を得る．合成則は写像の合成の結合性による．等号が常に成立することはHahn--Banachの定理の後に示す．\proofend
+\statement{定理}{（$\ell^p$ の双対）} $1<p<\infty$，$1/p+1/q=1$ とする．$(\ell^p)^*\simeq\ell^q$ が線形等長同型として成立し，対応は $a\mapsto[x\mapsto\sum a_nx_n]$ である．
+\proofhead Hölderの不等式により右辺は有界でノルムは $\norm a_q$ 以下である．逆に $f\in(\ell^p)^*$ とし $a_n=f(e_n)$ と置く．$N$ を固定し，$n\le N$ で $x_n=|a_n|^{q-1}\overline{a_n}/|a_n|$（$a_n=0$ のとき0），それ以外で0とする．$(q-1)p=q$ なので
+\[S_N=\sum_{n=1}^N|a_n|^q=f(x)\le\norm f\,S_N^{1/p}.\]
+$S_N>0$ なら $S_N^{1/q}\le\norm f$，零の場合も同じ評価である．従って $a\in\ell^q$ で $\norm a_q\le\norm f$ である．有限台列上での一致を稠密性と連続性により全空間へ延長する．これで全射性と等長性を得る．一般の測度空間上の $L^p$ 双対の同定には別の議論が必要なので本講では扱わない．\proofend
+\statement{例題}{（$L^p$ 上の積分汎関数のノルム）} $1<p<\infty$ とし $g\in L^q(\mu)$ による $F_g(f)=\int\overline g f$ を考える．$g\ne0$ なら $f=|g|^{q-2}g$（$g=0$ では0）を取ると $\norm f_p^p=\norm g_q^q$，$F_g(f)=\norm g_q^q$ となる．従って $\norm{F_g}=\norm g_q$ であり，Hölderの等号条件の一つの実現となる．この結果は対応 $g\mapsto F_g$ が共役線形等長埋め込みであることを示すが，この段階では全射性を主張しない．
+\statement{問}{（表現元）} $L^2([0,1])$ 上の $f\mapsto\int_0^1(t+i)f(t)\dd t$ の表現元とノルムを求めよ（複素空間）．
+\statement{問}{（$\ell^1$ の双対）} $f\in(\ell^1)^*$ がそのノルムを単位球上で達成する必要十分条件を，対応する $a\in\ell^\infty$ の成分から記述せよ．

@@ -1,0 +1,30 @@
+\lecture{$L^p$ 空間と積分不等式}
+関数を平均的な大きさで測るには，点ごとの値ではなく零集合を無視した同値類を用いる．解析学 II の測度・Lebesgue積分を前提とする．測度空間を $(S,\mathcal A,\mu)$ とし，関数は $\K$ 値可測関数とする．
+\statement{定義}{（$L^p$ 空間）} $1\le p<\infty$ に対し $\int_S|f|^p\dd\mu<\infty$ を満たす可測関数を概至る所の等しさで同一視したものを $L^p(\mu)$ と書き，
+\[\norm f_p=\left(\int_S|f|^p\dd\mu\right)^{1/p}\]
+とする．$L^\infty(\mu)$ は本質的に有界な可測関数の同値類の空間であり，$\norm f_\infty=\inf\{C\ge0:|f|\le C\text{ a.e.}\}$ とする．可算個の零集合の和集合が零集合であることから $|f|\le\norm f_\infty$ a.e. が成り立つ．
+\statement{命題}{（共役指数とYoungの不等式）} $1<p<\infty$，$q=p/(p-1)$ とする．$a,b\ge0$ に対し $ab\le a^p/p+b^q/q$ であり，等号条件は $a^p=b^q$ である．
+\proofhead $a>0,b>0$ について $\log$ の凹性（第二導関数が負）を重み $1/p,1/q$ で適用し，指数を取る．厳密な凹性から等号条件を得る．どちらかが零の場合は直接確認する．\proofend
+\statement{定理}{（Hölderの不等式）} $1\le p,q\le\infty$，$1/p+1/q=1$ とする（$1/\infty=0$）．$f\in L^p,g\in L^q$ なら $fg\in L^1$ であり，
+\[\int|fg|\dd\mu\le\norm f_p\norm g_q.\]
+\proofhead $p=1,q=\infty$ またはその逆では本質的上界を用いる．他の場合，いずれかのノルムが零なら自明である．$a=|f|/\norm f_p,b=|g|/\norm g_q$ にYoungの不等式を適用し積分すると右辺は $1/p+1/q=1$ である．積の可積分性と評価が同時に従う．\proofend
+\statement{定理}{（Minkowskiの不等式）} $1\le p\le\infty$ なら $f,g\in L^p$ に対して $f+g\in L^p$ かつ $\norm{f+g}_p\le\norm f_p+\norm g_p$ である．従って $L^p$ はノルム空間となる．
+\proofhead 両端の指数は三角不等式から直ちに従う．$1<p<\infty$ では $|f+g|^p\le 2^{p-1}(|f|^p+|g|^p)$（$t^p$ の凸性）からまず $f+g\in L^p$ を得る．$h=|f+g|^{p-1}$ は $L^q$ に属し $\norm h_q=\norm{f+g}_p^{p-1}$ である．Hölderの不等式より
+\[\norm{f+g}_p^p\le\int h(|f|+|g|)\dd\mu\le\norm{f+g}_p^{p-1}(\norm f_p+\norm g_p).\]
+左辺が零でなければ除算する．斉次性は積分から，分離性は非負積分が零となる条件（解析学 II）から従う．\proofend
+\statement{系}{（有限測度上の包含）} $0<\mu(S)<\infty$ かつ $1\le p<q\le\infty$ なら $L^q\subset L^p$ であり
+\[\norm f_p\le \mu(S)^{1/p-1/q}\norm f_q.\]
+\proofhead $q<\infty$ では $|f|^p$ と定数1に共役指数 $q/p,q/(q-p)$ でHölderを適用する．$q=\infty$ の場合は点ごとの上界を積分する．\proofend
+\statement{例題}{（包含の限界）} $(0,1)$ のLebesgue測度において $t^{-a}$ ($a>0$) は $ap<1$ のとき，かつそのときに限って $L^p$ に属し，$L^\infty$ には属さない．従って有限測度上の包含は一般に真の包含である．$(1,\infty)$ では逆に $ap>1$ が必要十分であり，無限測度上で同じ包含は成り立たない．
+\statement{命題}{（補間不等式）} $1\le p<r<q\le\infty$ とし $1/r=\theta/p+(1-\theta)/q$ ($0<\theta<1$) なら
+\[\norm f_r\le\norm f_p^\theta\norm f_q^{1-\theta}\quad(f\in L^p\cap L^q).\]
+\proofhead $q<\infty$ なら $|f|^r=|f|^{r\theta}|f|^{r(1-\theta)}$ に指数 $p/(r\theta),q/(r(1-\theta))$ のHölderを適用する．$q=\infty$ なら $r\theta=p$ なので残りの因子を本質的上界で評価する．\proofend
+\statement{命題}{（積の一般化）} $1\le r,p,q\le\infty$，$1/r=1/p+1/q$ とする．$f\in L^p,g\in L^q$ なら $fg\in L^r$，$\norm{fg}_r\le\norm f_p\norm g_q$ である．
+\proofhead $r<\infty$ のとき $|fg|^r=|f|^r|g|^r$ に共役指数 $p/r,q/r$ のHölderを適用する．いずれかが無限大の場合はその因子の本質的上界を用いる．$r=\infty$ なら $p=q=\infty$ であり本質的上界を直接掛け合わせる．\proofend
+\statement{例題}{（指数による収束の違い）} $f_n=n^a1_{(0,n^{-b})}$ ($b>0,a\in\R$) とすれば $\norm{f_n}_p=n^{a-b/p}$ ($p<\infty$)，$\norm{f_n}_\infty=n^a$ となる．従って $a>0$ のとき $p<b/a$ でのみ零にノルム収束し，$p=b/a$ でノルムは1，$p>b/a$ で発散する．概収束はすべての場合に成立する．この例は値が大きい部分の測度と大きさの間の釣合いを定量化している．
+\statement{命題}{（乗算作用素のノルム）} $a\in L^\infty(\mu)$ に対し $M_a:L^p\to L^p$, $M_af=af$ は有界で $\norm{M_a}\le\norm a_\infty$ である．測度が $\sigma$ 有限なら等号が成り立つ．
+\proofhead 上界は積の不等式による．$0<c<\norm a_\infty$ のとき $A=\{|a|>c\}$ は正測度である．$\sigma$ 有限性から有限正測度の部分集合 $B\subset A$ が取れる．$1_B$ は全指数で非零の $L^p$ 元であり，$\norm{a1_B}_p\ge c\norm{1_B}_p$ である．$c$ を上限へ近づければ等号となる．$\norm a_\infty=0$ の場合は自明である．\proofend
+\statement{例題}{（共役指数と有限測度の極限）} $0<\mu(S)<\infty$ とし $f\in L^\infty(\mu)$ とする．$M=\norm f_\infty$ と置くと $\norm f_p\le M\mu(S)^{1/p}$ である．一方 $0<c<M$ に対して $A_c=\{|f|>c\}$ は正測度であり，$\norm f_p\ge c\mu(A_c)^{1/p}$ である．従って $p\to\infty$ で $\norm f_p\to M$ となる．$M=0$ は自明である．特に $\mu(S)=1$ では第5回の有限測度上の包含の系より $\norm f_p$ は $p$ について単調増加する．この性質は確率変数のモーメントから本質的上界を回復する方法を与える．
+\statement{例題}{（$p<1$ で失われる三角不等式）} $0<p<1$ とし二点集合に数え上げ測度を入れると，$N(x)=(|x_1|^p+|x_2|^p)^{1/p}$ は分離性と斉次性を満たすが，$N(e_1+e_2)=2^{1/p}>2=N(e_1)+N(e_2)$ となる．一般に $N$ はノルムではない．ただし $d(x,y)=\sum_j|x_j-y_j|^p$ は距離になる．実際 $a,b\ge0$ で $(a+b)^p\le a^p+b^p$ は $a>0$ の場合 $t=b/a$ とおいて $(1+t)^p-1-t^p$ の導関数が非正であることから従う（$a=0$ は自明）．このようにノルム構造と距離構造を区別する必要がある．
+\statement{問}{（Hölderの等号条件）} $1<p<\infty$，$f,g$ のノルムがともに正とする．Hölderの等号が成り立つ必要十分条件をYoungの等号条件から導け．
+\statement{問}{（$p$ に依存する可積分性）} $\R$ 上の $f(t)=(1+|t|)^{-a}$ ($a>0$) が $L^p$ に属する条件を求めよ．

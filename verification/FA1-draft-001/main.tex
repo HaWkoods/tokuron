@@ -1,0 +1,49 @@
+% !TeX program = pLaTeX
+\documentclass[a4paper,11pt,nomag,dvipdfmx]{jsarticle}
+\input{../../tex/tokuron-preamble.tex}
+\usepackage{lmodern}
+\renewcommand{\lecture}[1]{\par\Needspace{7\baselineskip}\section{#1}}
+\raggedbottom
+\newcommand{\K}{\mathbb K}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dd}{\mathrm d}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\esssup}{ess\,sup}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\spanlin}{span}
+\DeclareMathOperator{\id}{id}
+\tokuronheader{関数解析学 I}
+\title{関数解析学 I\\\large 学部3年次前期・全15回（初稿確認版・執筆中）}
+\author{特論}
+\date{2026年12月10日}
+\begin{document}
+\maketitle
+\noindent\textbf{前提科目}\quad 解析学 I・II，線形代数学 I・II，位相空間論，集合と論理．
+
+\noindent\textbf{到達目標}\quad 関数をベクトルとみなし，ノルムと完備性のもとで無限次元の線形解析を展開する．$L^p$ 空間の完備性，Hilbert空間の射影・表現定理，Hahn--Banachの定理を証明し，有界作用素による方程式の解法へ結びつける．
+
+\noindent 本稿は初稿確認版であり，形式検証・全知識項目の意味照合・独立数学査読は未完了である．スカラー体 $\K$ は $\R$ または $\C$ とする．内積は第二変数について線形とする．
+\begingroup\small\tableofcontents\endgroup
+\input{01.tex}
+\input{02.tex}
+\input{03.tex}
+\input{04.tex}
+\input{05.tex}
+\input{06.tex}
+\input{07.tex}
+\input{08.tex}
+\input{09.tex}
+\input{10.tex}
+\input{11.tex}
+\input{12.tex}
+\input{13.tex}
+\input{14.tex}
+\input{15.tex}
+\begin{thebibliography}{9}
+\bibitem{Brezis} H. Brezis, \textit{Functional Analysis, Sobolev Spaces and Partial Differential Equations}, Springer, 2011, \S 1.1, \S 4.2, \S\S 5.1--5.2．
+\end{thebibliography}
+\end{document}
