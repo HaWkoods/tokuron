@@ -1,0 +1,34 @@
+\lecture{ホモトピー公式とPoincar\'eの補題}
+閉形式の局所的な完全性を，時間方向に積分する作用素で証明する．この作用素はさらに滑らかな変形に対して不変な線形空間を与える．
+\statement{定義}{（時間依存形式の積分作用素）}$[0,1]\times M$ 上の滑らかな形式 $\omega$ は，端点を含む時間の近傍に局所的に滑らかに延長できるものとする．$j_t(p)=(t,p)$ とし，$k\ge1$ に対し
+\[K\omega=\int_0^1 j_t^*(\iota_{\pd_t}\omega)\,\dd t\]
+と定める．積分は座標の係数ごとに行う．$k=0$ では $K=0$ とする．
+\statement{定理}{（積分ホモトピー公式）}$\dd K\omega+K\dd\omega=j_1^*\omega-j_0^*\omega$．
+\proofhead 積座標で $\omega=\dd t\wedge\alpha_t+\beta_t$ と一意に書く．ここで $\alpha_t,\beta_t$ は時間方向の一次形式を含まない．$K\omega=\int_0^1\alpha_t\dd t$，$j_t^*\omega=\beta_t$ である．外微分の公式により
+\[\dd\omega=\dd t\wedge(\pd_t\beta_t-\dd_M\alpha_t)+\dd_M\beta_t.\]
+従って $K\dd\omega=\int_0^1(\pd_t\beta_t-\dd_M\alpha_t)\dd t$．コンパクトな時間区間で滑らかな係数の微分は積分と交換できる．実際，点の近傍を相対コンパクトな座標球に縮めれば，係数の空間微分は時間区間と閉球の積上で一様連続であり，差商は局所一様に微分へ収束する．高階微分にも同じ議論を適用できる．これにより $\dd K\omega$ を加えれば微分積分学の基本定理によって $\beta_1-\beta_0$ を得る．零次の場合も同じ計算で $\alpha=0$ として成立する．座標変換は時間に依存しないので係数積分は座標独立である．\proofend
+\statement{系}{（滑らかな変形と引き戻し）}滑らかな写像 $H:[0,1]\times M\to N$ と $H_t=H(t,\cdot)$ に対して $P_H=K\circ H^*$ とおくと
+\[H_1^*-H_0^*=\dd P_H+P_H\dd.\]
+特に閉形式の二つの引き戻しの差は完全である．
+\proofhead 外微分と引き戻しの可換性を前定理に用いる．\proofend
+\statement{定理}{（Poincar\'eの補題）}$U\subset\R^n$ が原点に関して星状な開集合なら，正次数の閉形式は完全である．一般の多様体でも各点の近傍で閉形式は完全である（正次数の場合）．
+\proofhead $H(t,x)=tx$ とする．$H_1=\id,H_0$ は定値写像である．正次数の形式の定値写像による引き戻しは零なので，$\dd\omega=0$ なら $\omega=\dd P_H\omega$ となる．一般には座標球を取ってこの結果を引き戻せばよい．\proofend
+\statement{命題}{（星状領域上の原始形式の明示式）}$k\ge1$ に対し上の $P_H$ は
+\[(P_H\omega)_x(v_1,\dots,v_{k-1})=\int_0^1 t^{k-1}\omega_{tx}(x,v_1,\dots,v_{k-1})\,\dd t\]
+である．
+\proofhead $\dd H_{(t,x)}(\pd_t)=x$，$\dd H_{(t,x)}(v_i)=tv_i$ であり，多重線形性から式が従う．特に一次形式 $\omega=\sum_i f_i\dd x^i$ では原始関数は $\int_0^1\sum_i x^if_i(tx)\dd t$ である．\proofend
+\statement{例題}{（二形式の原始形式）}$\omega=\dd x\wedge\dd y$ に対して $P_H\omega=\frac12(x\dd y-y\dd x)$ である．実際これを外微分すれば $\omega$ となる．$\omega=x\dd x\wedge\dd y$ に対しては $\frac{x}{3}(x\dd y-y\dd x)$ を得る．単に係数を一変数で積分するのではなく，多変数の形を保つ原始形式が構成される．
+\statement{定義}{（de Rham空間）}$Z^k(M)=\ker(\dd:\Omega^k\to\Omega^{k+1})$，$B^k(M)=\operatorname{im}(\dd:\Omega^{k-1}\to\Omega^k)$ とし，$H^k_{\mathrm{dR}}(M)=Z^k(M)/B^k(M)$ と定める．$B^0=0$ とする．$\dd^2=0$ によって $B^k\subset Z^k$ である．この商をde Rhamコホモロジー空間とも呼ぶが，ここでは線形空間の商のみを用いる．零次では閉形式は局所定数関数なので，連結な非空多様体について $H^0_{\mathrm{dR}}(M)=\R$ である．
+\statement{命題}{（滑らかな変形不変性）}二つの写像が滑らかな変形 $H$ で結ばれるなら $H^k_{\mathrm{dR}}$ 上の引き戻しは一致する．星状開集合では $k>0$ の空間は零である．
+\proofhead 外微分との可換性により引き戻しは閉形式と完全形式を保つので商上の写像が定まる．ホモトピー公式が差を完全形式とする．第二の主張はPoincar\'eの補題による．\proofend
+\statement{例題}{（積の縮約）}$M\times\R^m$ の $\R^m$ 座標を $tv$ と縮める写像を考える．射影 $\pi$ と零切断 $s$ は $\pi s=\id_M$，$s\pi$ と恒等写像は滑らかな変形で結ばれる．従って両者の引き戻しはde Rham空間の互いに逆な同型を与える．一般の位相的ホモトピーとの関係は後続科目で扱う．
+\statement{命題}{（ベクトル束のde Rham空間）}任意の実ベクトル束 $\pi:E\to M$ と零切断 $z$ について $\pi^*,z^*$ はde Rham空間の互いに逆な同型である．
+\proofhead $\pi z=\id_M$ である．また $H(t,v)=tv$ と定めると局所自明化で $(t,p,v)\mapsto(p,tv)$ となり滑らかである．$H_0=z\pi,H_1=\id_E$ なのでホモトピー公式を適用できる．従って閉形式の同値類では両引き戻しの合成は恒等写像である．\proofend
+\statement{例題}{（穿孔Euclid空間）}$\R^{n+1}\setminus\{0\}$ から $S^n$ への写像 $r(x)=x/|x|$ と包含 $i$ は $ri=\id$ を満たす．$H(t,x)=((1-t)+t/|x|)x$ は係数が正であるため原点を通らず，恒等写像から $ir$ への滑らかな変形となる．従って両空間のde Rham空間は同型である．球面上の閉形式の問題は原点を除いたEuclid空間に移すことができる．
+\statement{命題}{（球面上の閉一次形式：高次元の場合）}$n\ge2$ なら $H^1_{\mathrm{dR}}(S^n)=0$ である．
+\proofhead 北極と南極をそれぞれ除いた二つの開集合 $U,V$ は立体射影により $\R^n$ と微分同相である（多様体論 I の球面座標）．閉一次形式 $\omega$ はそれぞれ $\dd f,\dd g$ と表せる．重なり $S^n\setminus\{N,S\}$ は $S^{n-1}\times(-1,1)$ と微分同相で連結である．そこで $\dd(f-g)=0$ だから $f-g=c$ は定数である．$g$ に定数を加えて両者を一致させれば大域滑らかな関数に貼り合わされ，$\omega$ はその微分となる．$n=1$ では重なりが二成分に分かれるため同じ議論は成立しない．\proofend
+\statement{命題}{（二つの開集合上の貼り合わせと完全性）}$M=U\cup V$ を開被覆とし $\omega$ を閉 $k$ 形式 ($k\ge1$) とする．$\omega|_U=\dd\alpha$，$\omega|_V=\dd\beta$ と書けるとき，$\alpha-\beta$ は重なりで閉じている．この差が重なり上で完全であれば $\omega$ は $M$ 上で完全である（$k=1$ では差が零の場合）．ただし原始形式の選び方に依存する条件なので，与えられた差が完全でないことだけから $\omega$ の非完全性を結論してはならない．
+\proofhead $k\ge2$ とし，$W=U\cap V$ で $\alpha-\beta=\dd\gamma$ と書く．二つの開集合に従属する1の分割 $\rho_U+\rho_V=1$ を選ぶ．$U$ 上では $\gamma_U=\rho_V\gamma$，$V$ 上では $\gamma_V=-\rho_U\gamma$ を $W$ の外で零として延長できる．実際，各分割関数の台は対応する開集合に含まれるから外側の各点の近傍では零である．重なりで $\gamma_U-\gamma_V=\gamma$ である．従って $\alpha'=\alpha-\dd\gamma_U$，$\beta'=\beta-\dd\gamma_V$ は重なりで一致し，大域 $(k-1)$ 形式 $\eta$ に貼り合わされる．外微分の二乗が零なので $\dd\eta=\omega$ である．$k=1$ で差が零なら原始関数をそのまま貼り合わせればよい．\proofend
+\statement{例題}{（球面の中間次数）}$S^n$ について $0<k<n$ なら $H^k_{\mathrm{dR}}(S^n)=0$ である．実際 $k=1$ は前述の通りである．$2\le k<n$ として，次元 $n-1$ の球面で中間次数が零となることを帰納法の仮定とする．二つの立体射影の座標近傍 $U,V$ 上ではPoincar\'eの補題により $\omega=\dd\alpha,\dd\beta$ と書ける．重なりは $S^{n-1}\times(-1,1)$ と微分同相であり，区間因子を零に縮める滑らかな変形がある．ホモトピー公式と帰納法により $H^{k-1}_{\mathrm{dR}}(U\cap V)=0$ である（$0<k-1<n-1$）．従って前命題を適用でき，$\omega$ は完全となる．最高次についてはこの論証は成立せず，後に積分が障害を与えることを示す．
+\statement{問}{（原始形式）}$\R^3$ 上の閉二形式 $x\dd y\wedge\dd z+y\dd x\wedge\dd z$ にホモトピー公式を適用せよ．
+\statement{問}{（積）}外積が $H^k_{\mathrm{dR}}(M)\times H^\ell_{\mathrm{dR}}(M)\to H^{k+\ell}_{\mathrm{dR}}(M)$ 上で良定義であることを示せ．

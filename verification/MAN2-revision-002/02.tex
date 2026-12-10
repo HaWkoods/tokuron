@@ -1,0 +1,35 @@
+\lecture{余接束と切断}
+接束の遷移は微分によって決まった．その双対を考えると，接ベクトルを測る余接ベクトルと，点に依存して滑らかに変わる切断が得られる．
+\statement{定義}{（余接束）}$T^*M=\coprod_{p\in M}(T_pM)^*$ を余接束と呼ぶ．座標基底 $\pd_i=\pd/\pd x^i$ の双対基底を $\dd x^i$ と書く．$\alpha=\sum_i a_i\dd x^i|_p$ に対し $(x(p),(a_i))$ を余接束座標とする．
+\statement{命題}{（余接束の変換則）}$y=g(x)$ とすると，係数を列ベクトルで表した場合の余接束の変換は
+\[(x,a)\longmapsto(g(x),Dg(x)^{-T}a)\]
+となる．従って $T^*M$ は階数 $n$ の滑らかなベクトル束である．
+\proofhead 接ベクトルの成分を $v,w$ とすると $w=Dg(x)v$ である．同じ余接ベクトルを表す係数 $a,b$ は $a^Tv=b^Tw$ を任意の $v$ に対して満たすため $a=Dg(x)^Tb$ となる．逆行列の成分は行列式と余因子で表示されるので滑らかである．前回の貼り合わせを適用する．\proofend
+\statement{定義}{（切断・局所枠）}束 $E\overset\pi\to M$ の滑らかな切断とは $\pi\circ s=\id_M$ を満たす滑らかな写像 $s:M\to E$ をいう．その集合を $\Gamma(E)$ と書く．$U$ 上の切断 $e_1,\dots,e_r$ が各点で基底をなすとき局所枠と呼ぶ．
+\statement{命題}{（切断の局所判定）}局所枠で $s=\sum_i f^ie_i$ と表示すれば，$s$ の滑らかさは各 $f^i$ の滑らかさと同値である．$\Gamma(E)$ は $C^\infty(M)$ 上の加群をなす．
+\proofhead まず局所自明化の標準枠では切断は $p\mapsto(p,(f^i(p)))$ と表される．任意の滑らかな局所枠への変換行列は滑らかで可逆であり，その逆も滑らかなので判定は枠に依らない．加法と関数による乗法は係数について行うことができるので滑らかさを保つ．\proofend
+\statement{定理}{（切断の局所から大域への延長）}$p\in U$ とし，$s\in\Gamma(E|_U)$ とする．$p$ の近傍で $s$ に一致し，台が $U$ に含まれる大域切断が存在する．特に任意の $v\in E_p$ を値とする大域切断が存在する．
+\proofhead 多様体論 I「1の分割の存在」の証明に用いた隆起関数を選び，$p$ の近傍で $1$，台が $U$ に含まれる $\rho$ を取る．$U$ 上で $\rho s$，外で零とすれば滑らかである．実際 $\supp\rho$ の外では零の近傍表示をもつ．最後は局所枠の定数係数の切断から構成できる．\proofend
+\statement{命題}{（束の引き戻し）}滑らかな $F:M\to N$ と $N$ 上の階数 $r$ の束 $E$ に対し
+\[F^*E=\{(p,e)\in M\times E:F(p)=\pi(e)\}\]
+は $M$ 上の階数 $r$ の束となる．
+\proofhead $E|_U\simeq U\times\R^r$ に対して $F^*E|_{F^{-1}(U)}\simeq F^{-1}(U)\times\R^r$ とすれば，遷移行列は $A_{ji}\circ F$ であり滑らかである．$s$ が $E$ の切断なら $p\mapsto(p,s(F(p)))$ は引き戻し束の切断である．\proofend
+\statement{命題}{（双対束と評価）}束 $E$ の各ファイバーの双対を取った $E^*$ はベクトル束である．遷移行列は $A_{ji}^{-T}$ であり，評価 $(\lambda,v)\mapsto\lambda(v)$ は同じ基点上で滑らかである．
+\proofhead 余接束の変換の論証を一般の局所枠について適用する．評価の座標表示は $a^Tv$ である．\proofend
+\statement{例題}{（微分は余接束の切断）}$f\in C^\infty(M)$ に対し $\dd f_p:T_pM\to\R$ は $T_p^*M$ の元である．局所表示は $\dd f=\sum_i\pd_i f\,\dd x^i$ となるから滑らかな切断である．$\dd(fg)=f\dd g+g\dd f$ が成り立つ．
+\statement{例題}{（極座標における余接ベクトル）}$x=r\cos\theta,y=r\sin\theta$ とする．$r>0$ で
+\[\dd r=\frac{x\dd x+y\dd y}{r},\qquad \dd\theta=\frac{-y\dd x+x\dd y}{r^2}.\]
+角度 $\theta$ は平面の原点を除いた全体では一価関数として定義できないが，右辺は全体で定義できる．この違いは後の閉形式と完全形式の区別に現れる．
+\statement{命題}{（束の局所枠の存在と大域枠）}階数 $r$ の束が自明である必要十分条件は，$r$ 個の大域切断が各点で基底をなすことである．
+\proofhead 自明化から標準基底を引き戻せば大域枠を得る．逆に $(p,(t_i))\mapsto\sum_i t_ie_i(p)$ は滑らかで各ファイバー上線形同型である．局所枠で表した逆写像は滑らかな可逆行列の逆を用いて表示できる．\proofend
+\statement{例題}{（法線による部分束）}$S^n$ 上の自明束 $S^n\times\R^{n+1}$ は $TS^n$ と法線直線束の直和である．$w=(w-(w\cdot p)p)+(w\cdot p)p$ が滑らかな分解を与える．従って $TS^n\oplus(S^n\times\R)$ は自明である．この事実は $TS^n$ 自体の自明性を意味しない．
+\statement{定義}{（余接束上の標準一次形式）}$\pi:T^*M\to M$ とする．$\alpha\in T_p^*M$ と $W\in T_\alpha(T^*M)$ に対して $\lambda_\alpha(W)=\alpha(\dd\pi_\alpha W)$ とおく．これは多様体 $T^*M$ 上の一次形式，すなわち $T^*(T^*M)$ の滑らかな切断である．本回では一次形式を余接束の切断の意味で用い，$F^*\alpha=\alpha\circ\dd F$ を一次形式の引き戻しと呼ぶ（一般次数は第8回）．
+\proofhead 座標 $(x,a)$ において $\dd\pi$ は $(u,b)\mapsto u$ であり，$\lambda_\alpha(W)=\sum_i a_i u^i$ である．従って $\lambda=\sum_i a_i\dd x^i$ という局所表示を持ち滑らかである．定義自体は座標を含まないので，任意の余接束上に自然な一次形式が定まる．\proofend
+\statement{命題}{（切断による標準形式の引き戻し）}滑らかな余接束切断 $s:M\to T^*M$ に対して $s^*\lambda=s$（右辺は一次形式として見る）である．
+\proofhead $v\in T_pM$ に対し $(s^*\lambda)_p(v)=s(p)(\dd\pi_{s(p)}\dd s_pv)$ である．$\pi\circ s=\id$ なので連鎖律により括弧内は $v$ に等しい．特に零切断の引き戻しは零であり，$s=\dd f$ なら $s^*\lambda=\dd f$ である．\proofend
+\statement{例題}{（微分同相の余接束への持ち上げ）}$F:M\to N$ が微分同相なら $\widehat F(\alpha_p)=\alpha_p\circ\dd(F^{-1})_{F(p)}$ と定めると $T^*M\to T^*N$ の微分同相である．$\pi_N\widehat F=F\pi_M$ なので
+\[\lambda_{\widehat F(\alpha)}(\dd\widehat F W)=\alpha(\dd F^{-1}\dd F\dd\pi_M W)=\lambda_\alpha(W).\]
+従って $\widehat F^*\lambda_N=\lambda_M$ である．一般の滑らかな $F$ では各点における双対写像 $(\dd F_p)^*:T^*_{F(p)}N\to T_p^*M$ が自然に定まり，束写像としては $F^*T^*N\to T^*M$ となる．$TN$ への接写像と同じ向きの余接束写像が定まるわけではない．
+\statement{例題}{（沈め込みの垂直束）}沈め込み $F:M\to N$ の微分は $TM\to F^*TN$ の束準同型である．その階数は $\dim N$ なので $\ker \dd F$ は $\dim M-\dim N$ 次元の部分束である．各点ではファイバー $F^{-1}(q)$ の接空間に一致する．一方 $F(x)=x^2$ の微分の核は $x\ne0$ で零，$x=0$ で一次元であるため，これらを一つの一定階数のベクトル束にはできない．
+\statement{問}{（双対枠）}局所枠の変換が $e'_j=\sum_i e_i A_{ij}$ で与えられるとき，双対枠の変換を求めよ．
+\statement{問}{（引き戻し）}$F$ が定値写像なら $F^*E$ は自明であることを示せ．

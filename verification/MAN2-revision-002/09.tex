@@ -1,0 +1,28 @@
+\lecture{外微分}
+関数の微分を任意次数の形式に拡張する．座標に依らないことと二度微分すると零になることが，局所的な原始形式と大域的な障害を分ける鍵となる．
+\statement{定理}{（外微分の存在と一意性）}線形写像 $\dd:\Omega^k(M)\to\Omega^{k+1}(M)$ で，零形式では通常の微分に一致し，$\dd^2=0$ と
+\[\dd(\alpha\wedge\beta)=\dd\alpha\wedge\beta+(-1)^k\alpha\wedge\dd\beta\quad(\alpha\in\Omega^k(M))\]
+を満たすものが一意に存在する．座標では $\dd(\sum_I f_I\dd x^I)=\sum_I\dd f_I\wedge\dd x^I$ である．ただし $\dd x^I=\dd x^{i_1}\wedge\cdots\wedge\dd x^{i_k}$ と略記した．
+\proofhead まず各座標上でこの公式を定義とする．二階微分は
+\[\dd^2\omega=\sum_{I,i,j}\pd_j\pd_i f_I\,\dd x^j\wedge\dd x^i\wedge\dd x^I=0\]
+である．$i=j$ は零，$i\ne j$ の対は混合偏微分の対称性と外積の反対称性から相殺される．積の公式は $\dd(fg)=f\dd g+g\dd f$ を各単項に適用し，$\dd g$ を $k$ 個の一次形式の前から後へ移す際の符号を計算すれば得られる．
+
+滑らかな座標間の写像 $F$ について $F^*(f\dd y^I)=(f\circ F)\dd F^{i_1}\wedge\cdots\wedge\dd F^{i_k}$ である．これを外微分すると，$\dd^2F^{i_j}=0$ によって $\dd(f\circ F)\wedge\dd F^{i_1}\wedge\cdots$ だけが残る．これは $F^*\dd(f\dd y^I)$ である．従って座標変換で外微分は一致し，大域的に定義できる．
+
+一意性について，条件を満たす作用素 $D$ は局所的である．$\omega$ が $p$ の近傍で零なら，その近傍に台をもち $p$ の近傍で1の隆起関数 $\rho$ を取ると $\rho\omega=0$．従って $D(\rho\omega)=\dd\rho\wedge\omega+\rho D\omega=0$ より $D\omega(p)=0$ である．局所座標関数・係数を隆起関数で大域化して $p$ の近傍で一致させると，積の公式と $D^2=0$ から強制的に上の公式となる．\proofend
+\statement{系}{（外微分の自然性）}任意の滑らかな写像 $F:M\to N$ について $\dd F^*\omega=F^*\dd\omega$ が成り立つ．
+\proofhead 存在証明で示した計算は座標間の微分同相に限らず，任意の滑らかな座標表示に成立する．\proofend
+\statement{例題}{（平面の外微分）}$\omega=P\dd x+Q\dd y$ に対して $\dd\omega=(Q_x-P_y)\dd x\wedge\dd y$ である．$P=x^2y,Q=xy^2$ なら $\dd\omega=(y^2-x^2)\dd x\wedge\dd y$ となる．
+\statement{例題}{（三次元での回転と発散）}$\alpha=P\dd x+Q\dd y+R\dd z$ に対し
+\[\dd\alpha=(R_y-Q_z)\dd y\wedge\dd z+(P_z-R_x)\dd z\wedge\dd x+(Q_x-P_y)\dd x\wedge\dd y.\]
+また $\beta=A\dd y\wedge\dd z+B\dd z\wedge\dd x+C\dd x\wedge\dd y$ に対し $\dd\beta=(A_x+B_y+C_z)\dd x\wedge\dd y\wedge\dd z$ である．$\dd^2=0$ は勾配の回転が零，回転の発散が零という恒等式を同時に説明する．これらのベクトル表示にはEuclid座標を用いているが，外微分自体は内積を必要としない．
+\statement{定義}{（閉形式と完全形式）}$\dd\omega=0$ のとき $\omega$ は閉形式，$\omega=\dd\eta$ と書けるとき完全形式という．零次では完全形式を零と定める．$\dd^2=0$ により完全形式は閉形式である．
+\statement{例題}{（角度形式）}$\R^2\setminus\{0\}$ 上の $\alpha=(-y\dd x+x\dd y)/(x^2+y^2)$ は閉じている．局所的な角度関数 $\theta$ に対して $\alpha=\dd\theta$ なので局所的には完全である．大域的に完全でないことを後に線積分で証明する．
+\statement{命題}{（積と閉性）}$\alpha,\beta$ が閉じていれば $\alpha\wedge\beta$ も閉じている．さらに $\alpha=\dd\gamma$ が完全なら $\alpha\wedge\beta=\dd(\gamma\wedge\beta)$ である．
+\proofhead いずれも外微分の積の公式を適用すればよい．従って閉形式を完全形式の差で同一視することは外積と両立する．\proofend
+\statement{例題}{（余接束上の標準二形式）}第2回の $\lambda=\sum_i a_i\dd x^i$ に対し，外微分を用いれば $-\dd\lambda=\sum_i\dd x^i\wedge\dd a_i$ となる．この表示は非退化な交代二形式の標準形である．従って余接束には基底多様体の内積を選ばなくても自然な非退化二形式が存在することになる．その性質は後続のシンプレクティック幾何学への出発点となる．
+\statement{命題}{（最高次形式の閉性）}$n$ 次元多様体上の $n$ 形式は全て閉じているが，$k<n$ の閉形式には係数の微分に関する条件がある．例えば $\R^3$ の二形式 $A\dd y\wedge\dd z+B\dd z\wedge\dd x+C\dd x\wedge\dd y$ が閉じていることは $A_x+B_y+C_z=0$ と同値である．
+\proofhead 外微分の値は $\Omega^{n+1}(M)=0$ に属する．二形式については前述の計算式を適用すればよい．最高次形式の閉性は自動的であるが，完全性は別問題である．第11回では局所的には完全であること，第15回ではコンパクトな向き付き多様体上で積分が完全性の障害になることを示す．\proofend
+\statement{例題}{（余接束の標準形式の保存）}微分同相 $F$ の余接束への持ち上げ $\widehat F$ は $\lambda$ を保存する（第2回）．外微分の自然性から $\widehat F^*(-\dd\lambda_N)=-\dd\lambda_M$ となる．従って基底の座標変換による余接束の変換はこの二形式を保存する．
+\statement{問}{（外微分）}$\R^3$ 上で $\alpha=x\dd y+y\dd z+z\dd x$ に対して $\dd\alpha$ と $\alpha\wedge\dd\alpha$ を計算せよ．
+\statement{問}{（零次の閉形式）}連結多様体上で $\dd f=0$ なら $f$ は定数であることを示せ．

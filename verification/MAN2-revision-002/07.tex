@@ -1,0 +1,22 @@
+\lecture{交代形式と外積}
+接空間の上で長さではなく向き付きの体積を測る多重線形形式を構成する．外積の符号と基底は，後の微分・積分の符号を支える．
+\statement{定義}{（交代形式）}有限次元実線形空間 $V$ に対して $V^k\to\R$ の多重線形写像で，二つの変数を交換すると符号が変わるものを交代 $k$ 形式と呼ぶ．その空間を $\bigwedge^kV^*$ と書き，$k=0$ では $\R$ とする．二つの引数が等しければ値は零である．逆にこの零条件から交代性が従う（同じ位置に $v+w$ を入れて展開する）．
+\statement{定義}{（外積）}$\alpha\in\bigwedge^kV^*,\beta\in\bigwedge^\ell V^*$ に対して
+\[(\alpha\wedge\beta)(v_1,\dots,v_{k+\ell})=\sum_{\sigma}\operatorname{sgn}(\sigma)\alpha(v_{\sigma(1)},\dots,v_{\sigma(k)})\beta(v_{\sigma(k+1)},\dots,v_{\sigma(k+\ell)})\]
+と定める．和は各ブロック内で添字が昇順となる置換（shuffle）について取る．零次の場合は通常のスカラー倍である．
+\statement{命題}{（外積の性質）}外積は双線形・結合的であり，$\alpha\wedge\beta=(-1)^{k\ell}\beta\wedge\alpha$ を満たす．特に一次形式 $\lambda$ について $\lambda\wedge\lambda=0$ である．
+\proofhead shuffle の和は全置換の符号付き和を $k!\ell!$ で割ったものに等しい（ブロック内の置換の符号は交代性で相殺される）．従って結果は交代形式である．三形式の積を展開すると，いずれの括り方も三ブロックの内部で昇順となる全置換の和であり，各置換は一意に二段のshuffleに分解される．これで結合性を得る．二ブロックを交換する置換は $k\ell$ 個の互換の積なので符号の式が従う．\proofend
+\statement{定理}{（外積の基底）}$\dim V=n$ とし，基底の双対を $e^1,\dots,e^n$ とする．$i_1<\cdots<i_k$ に対する $e^{i_1}\wedge\cdots\wedge e^{i_k}$ は $\bigwedge^k V^*$ の基底であり，次元は $\binom nk$（$k>n$ なら零）である．
+\proofhead 一次形式の外積の値は行列式 $\det(e^{i_a}(v_b))$ に等しい．従って昇順の基底ベクトル組に代入すると，添字集合が一致するとき $1$，そうでなければ零となる．交代多重線形形式は昇順の基底組での値だけで一意に決まる（多重線形性で展開し，重複添字を消す）．従って任意の形式はこれらの値を係数として外積基底に展開でき，独立性も同じ代入から従う．\proofend
+\statement{例題}{（行列式と最高次形式）}$n$ 次形式は一次元である．線形写像 $A:V\to V$ によって引き戻した $n$ 次形式は元の形式の $\det A$ 倍となる．特に $V=\R^n$ で $\dd x^1\wedge\cdots\wedge\dd x^n$ は向き付き体積を測る．通常の体積と異なり符号を持つことが重要である．
+\statement{定義}{（線形写像の引き戻し）}$A:V\to W$ に対し $A^*\omega(v_1,\dots,v_k)=\omega(Av_1,\dots,Av_k)$ と定める．
+\statement{命題}{（外積と引き戻し）}$A^*(\alpha\wedge\beta)=A^*\alpha\wedge A^*\beta$，$(BA)^*=A^*B^*$ である．
+\proofhead shuffle の各項に $Av_i$ を代入すれば第一式が従う．第二式は合成の定義による．特に $A$ の階数が $k$ より小さければ $A^*$ は $k$ 次形式上零である．\proofend
+\statement{例題}{（二次形式の外積計算）}$\R^4$ で $\omega=\dd x^1\wedge\dd x^2+\dd x^3\wedge\dd x^4$ とすると $\omega\wedge\omega=2\dd x^1\wedge\dd x^2\wedge\dd x^3\wedge\dd x^4$ である．偶数次形式は自分自身との外積が零とは限らない．この例は後にシンプレクティック形式の基本例となる．
+\statement{命題}{（非退化な交代二形式）}交代二形式 $\omega$ が非退化（$\omega(v,w)=0$ が全ての $w$ について成り立つなら $v=0$）であるなら $\dim V=2m$ は偶数で，ある基底の双対に関して $\omega=\sum_{j=1}^m e^{2j-1}\wedge e^{2j}$ と表せる．このとき $\omega^m\ne0$ である．
+\proofhead $v\ne0$ を選び $\omega(v,w)=1$ となる $w$ を取る．$P=\langle v,w\rangle$ とし $P^\perp=\{u:\omega(u,v)=\omega(u,w)=0\}$ とおく．$u-\omega(u,w)v+\omega(u,v)w$ は $P^\perp$ に属する．$P\cap P^\perp=0$ なので直和分解を得る．$P^\perp$ への制限も非退化である（$P^\perp$ と $P$ の双方に直交する元は零）．帰納法で標準形を得る．外積の結合性・交換則により $\omega^m=m!e^1\wedge\cdots\wedge e^{2m}$ である．逆に $2m$ 次元で $\omega^m\ne0$ なら，核に非零の $v$ が存在すると $v$ を基底の第一元に選べば $\omega$ は残り $2m-1$ 個の双対基底だけからなり，$\omega^m=0$ となるため矛盾する．よって非退化性は最高次の外積によっても判定できる．\proofend
+\statement{命題}{（外積の消滅と一次独立性）}$\lambda_1,\ldots,\lambda_k\in V^*$ に対して $\lambda_1\wedge\cdots\wedge\lambda_k\ne0$ と $\lambda_1,\ldots,\lambda_k$ が一次独立であることは同値である．
+\proofhead 従属なら一つを他の線形結合に置き換えて展開し，各項に重複する一次形式が現れることから零である．独立ならこれらを双対空間の基底に拡張し，その双対基底を $V$ に取る．最初の $k$ 個を代入した値は1である．従って外積は零でない．\proofend
+\statement{例題}{（二形式が分解可能である条件）}$\R^4$ 上の非零交代二形式 $\omega$ について $\omega\wedge\omega=0$ なら $\omega=\alpha\wedge\beta$ と分解できる．実際，$\omega(v,w)=1$ となる対を選び前述の直交分解を行うと，残りの二次元部分への制限は $c e^3\wedge e^4$ の形であり，$\omega=e^1\wedge e^2+c e^3\wedge e^4$ となる．平方は $2c$ 倍の最高次形式だから $c=0$ である．逆は一次形式の重複により明らかである．一般の偶数次元では同じ分解を反復すると階数が偶数であることも分かる．
+\statement{問}{（外積の基底）}$n=4,k=2$ の基底を列挙し，$\alpha\wedge\beta$ を計算する一般式を求めよ．
+\statement{問}{（交代二形式）}奇数次元で交代二形式が退化することを，反対称行列の行列式からも証明せよ．
