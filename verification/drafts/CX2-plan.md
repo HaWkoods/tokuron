@@ -1,0 +1,4 @@
+# 複素解析学 II 制作計画（2026-12-11）
+前提: CX1, ANA1, TOP, CAL2（先行学期）。CX1の二境界公式、巻き数、零点分解、開写像、局所逆、分枝、広義一様収束を活用。FA1・AT1など同学期科目は仮定しない。
+1 Laurent展開 2 孤立特異点 3 有理型関数と無限遠点 4 留数定理 5 実積分 6 振動積分と分枝積分 7 偏角原理・Rouché 8 最大値原理・Schwarz 9 円板自己同型とSchwarz–Pick 10 正規族・Hurwitz 11 Riemann写像 12 解析接続とモノドロミー 13 Schwarz反射 14 調和関数と共役調和関数 15 Poisson積分とDirichlet問題。
+Conway, Functions of One Complex Variable I, 2nd ed., Ch V §1 pp107–108, §2 pp112–113, §3 pp125–126, VI §§1–2 pp128–132, VII §§2,4 pp153,160 を本文確認。Mathlib固定版 fc4f59e577feb1a4956671bc04ac18aaaf8cd842 の RemovableSingularity.lean L36–50,70以降, AbsMax.lean L111以降, Schwarz.lean L215–234,246–265, RiemannMapping.lean L50以降,119以降, Poisson.lean L57–77,276以降, LocallyUniformLimit.lean L46以降を確認。RiemannMapping.lean は最終定理未収録の部分的実装と明記されるため教科書に基づき独自に完全証明を構成する。Schwarz開発2宣言を先行保存。platex/dvipdfmxあり、lean/lakeなし、未実行・全対象未形式化。確認用人間向け原稿を続行する。
