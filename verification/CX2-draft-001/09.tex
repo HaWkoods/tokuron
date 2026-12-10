@@ -1,0 +1,23 @@
+\lecture{円板の自己同型とSchwarz--Pickの定理}
+Schwarzの補題を任意の内点で用いるためには，円板内の任意の点を原点へ移す双正則写像が必要となる．ここから円板上の距離の構造が現れる．
+\statement{定義}{（一次分数変換）} $ad-bc\ne0$ を満たす複素数 $a,b,c,d$ に対し $T(z)=(az+b)/(cz+d)$ を一次分数変換という．極で値 $\infty$ とし無限遠の値も極限によって定めれば $\widehat\C$ の全単射である．逆は $T^{-1}(w)=(dw-b)/(-cw+a)$ である．
+\statement{命題}{（円板の標準自己同型）} $a\in\D$ に対し $\phi_a(z)=(z-a)/(1-\bar a z)$ は $\D$ から $\D$ への双正則写像であり $\phi_a(a)=0$，$\phi_a^{-1}=\phi_{-a}$ である．
+\proofhead 分母は円板上で零にならない．直接展開して
+\[1-|\phi_a(z)|^2=\frac{(1-|a|^2)(1-|z|^2)}{|1-\bar a z|^2}>0\]
+を得る．従って円板を円板へ写す．逆の公式は分数式を解けば得られ，逆も円板を円板に写すから全単射である．\proofend
+\statement{定理}{（円板の自己同型の分類）} $f:\D\to\D$ が双正則であるための必要十分条件は，ある $a\in\D$，$|\lambda|=1$ について $f=\lambda\phi_a$ となることである．
+\proofhead $a=f^{-1}(0)$ と置くと $g=f\circ\phi_a^{-1}$ は0を固定する双正則写像である．$g,g^{-1}$ の両方にSchwarzの補題を適用して $|g(z)|\le|z|=|g^{-1}(g(z))|\le|g(z)|$ を得る．等号条件から $g(z)=\lambda z$．逆は前命題と回転の合成であることによる．\proofend
+\statement{定理}{（Schwarz--Pickの定理）} 正則写像 $f:\D\to\D$ について任意の $z,w\in\D$ に対し
+\[\left|\frac{f(z)-f(w)}{1-\overline{f(w)}f(z)}\right|\le\left|\frac{z-w}{1-\bar w z}\right|,\qquad
+ \frac{|f'(w)|}{1-|f(w)|^2}\le\frac1{1-|w|^2}.\]
+第一式で $z\ne w$ の等号，または第二式で等号が成立するなら $f$ は双正則自己同型である．
+\proofhead $F=\phi_{f(w)}\circ f\circ\phi_w^{-1}$ は原点を固定する正則自己写像である．Schwarzの補題で $|F(\phi_w(z))|\le|\phi_w(z)|$ を得る．さらに $\phi'_a(a)=1/(1-|a|^2)$ と逆関数の微分公式から $|F'(0)|=|f'(w)|(1-|w|^2)/(1-|f(w)|^2)\le1$ である．等号の場合は $F$ が回転なので $f$ も双正則となる．\proofend
+\statement{例題}{（指定点での微分の制約）} $f:\D\to\D$，$f(0)=b$ なら $|f'(0)|\le1-|b|^2$ である．この上界は $f(z)=\phi_{-b}(\lambda z)$ ($|\lambda|=1$) で達成される．例えば $f(0)=1/2$ なら $|f'(0)|\le3/4$ である．単なるCauchy評価 $|f'(0)|\le1$ より強い．
+\statement{命題}{（擬双曲距離の三角評価）} $\delta(z,w)=|\phi_w(z)|$ とおく．任意の $x,y,z\in\D$ について
+\[\delta(x,z)\le\frac{\delta(x,y)+\delta(y,z)}{1+\delta(x,y)\delta(y,z)}.\]
+\proofhead 自己同型とその逆にSchwarz--Pickを適用すると $\delta$ は自己同型で不変である．$y$ を0へ移すと，$|u|=r,|v|=s$ として $\delta(u,v)=|u-v|/|1-\bar v u|$ を評価すればよい．平方は $(r^2+s^2-2rs\cos\theta)/(1+r^2s^2-2rs\cos\theta)$ であり，$\cos\theta$ に関する減少関数である（$r,s<1$）．最大は $\cos\theta=-1$ で得られ $(r+s)^2/(1+rs)^2$ となる．$r$ または $s$ が零の場合も同じ式である．\proofend
+\statement{系}{（双曲距離）} $d(z,w)=2\operatorname{artanh}\delta(z,w)=\log\frac{1+\delta(z,w)}{1-\delta(z,w)}$ は距離となる．正則自己写像はこの距離を増大させず，双正則自己同型は等長である．
+\proofhead 対称性・分離性は $\delta$ の式による．$\operatorname{artanh}((r+s)/(1+rs))=\operatorname{artanh}r+\operatorname{artanh}s$ を用いて三角不等式を得る．他の主張はSchwarz--Pickと逆写像への適用から従う．\proofend
+\statement{例題}{（半平面と円板）} 上半平面 $H=\{z:\operatorname{Im}z>0\}$ に対して $T(z)=(z-i)/(z+i)$ は円板への双正則写像である．$|z+i|^2-|z-i|^2=4\operatorname{Im}z>0$，逆 $i(1+w)/(1-w)$ の虚部は $(1-|w|^2)/|1-w|^2>0$ である．従って $H$ の正則自己写像 $F$ について $|F'(z)|/\operatorname{Im}F(z)\le1/\operatorname{Im}z$ が従う．実際 $T\circ F\circ T^{-1}$ に微分版Schwarz--Pickを適用し $|T'(z)|/(1-|T(z)|^2)=1/(2\operatorname{Im}z)$ を使う．
+\statement{問}{（自己同型の決定）} $f:\D\to\D$ が双正則で $f(1/2)=0,f'(1/2)>0$ とする．$f$ を求めよ．
+\statement{問}{（固定点）} 円板の正則自己写像が異なる二つの内点を固定するなら恒等写像であることを示せ．

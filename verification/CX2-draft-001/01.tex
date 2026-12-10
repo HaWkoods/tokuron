@@ -1,0 +1,35 @@
+\lecture{Laurent展開}
+冪級数では表現できない関数を，負の冪を許すことによって展開する．円板におけるCauchyの積分公式を，複素解析学 I で得た環状領域の二境界公式（CX1-P-8.10）に置き換えるのが出発点である．
+\statement{定義}{（環状領域とLaurent級数）} $0\le r<R\le\infty$ とし $A(a;r,R)=\{z:r<|z-a|<R\}$ と置く．両側級数 $\sum_{n\in\Z}c_n(z-a)^n$ は，非負冪の級数と負冪の級数の和を意味する．負冪の部分を主要部という．
+\statement{命題}{（収束と正則性）} 両側級数の正冪部の収束半径を $R$，$\sum_{n\ge1}c_{-n}w^n$ の収束半径を $S$ とする．$1/S<|z-a|<R$ では両者が絶対収束し，任意の閉小環状領域で一様収束する．従ってその和は正則であり項別微分できる．ただし $1/\infty=0,1/0=\infty$ とする．
+\proofhead 負冪部には $w=1/(z-a)$ を代入する．閉環状領域 $s\le|z-a|\le t$ 上の二つの冪級数の引数はそれぞれ $t<R$，$1/s<S$ で抑えられる．冪級数の絶対一様収束とWeierstrassの収束定理（CX1-T-13.4）を適用する．\proofend
+\statement{定理}{（Laurent展開定理）} $f\in\Hol(A(a;r,R))$ なら，この環状領域上で
+\[
+ f(z)=\sum_{n\in\Z}c_n(z-a)^n,\qquad
+ c_n=\frac1{2\pi i}\oint_{C(a,\rho)}\frac{f(\zeta)}{(\zeta-a)^{n+1}}\dd\zeta
+ \quad(r<\rho<R)
+\]
+と一意に表される．収束は任意の閉小環状領域上で絶対一様である．
+\proofhead 係数の積分は半径に依らない．実際 $f(\zeta)(\zeta-a)^{-n-1}$ は環状領域で正則であり，同心円はこの領域内でホモトピックである．複素解析学 I の局所原始関数による積分の不変性を適用する．$r<\alpha<|z-a|<\beta<R$ を選び，二境界公式において外円と内円でそれぞれ
+\begin{align*}
+ \frac1{\zeta-z}&=\sum_{k\ge0}\frac{(z-a)^k}{(\zeta-a)^{k+1}} &&(|\zeta-a|=\beta),\\
+ -\frac1{\zeta-z}&=\sum_{k\ge0}\frac{(\zeta-a)^k}{(z-a)^{k+1}} &&(|\zeta-a|=\alpha)
+\end{align*}
+を代入する．任意の $\alpha<s\le|z-a|\le t<\beta$ に対し，等比級数の比は $t/\beta$ および $\alpha/s$ 以下であるから，曲線積分と級数の交換ができる．各係数は上の積分である．逆に任意の展開を円周上で項別積分し，$\oint (\zeta-a)^k\dd\zeta$ が $k=-1$ の場合のみ $2\pi i$ となることから係数が回復される．\proofend
+\statement{系}{（係数評価）} $M(\rho)=\max_{|z-a|=\rho}|f(z)|$ とすると任意の整数 $n$ について $|c_n|\le M(\rho)\rho^{-n}$ である．
+\proofhead 曲線積分の絶対値評価により $|c_n|\le (2\pi)^{-1}(2\pi\rho)M(\rho)\rho^{-n-1}$ となる．特に $n=-k<0$ では $|c_{-k}|\le M(\rho)\rho^k$ となり，内側の境界での増大の程度が主要部を支配する．\proofend
+\statement{例題}{（同じ関数の異なる展開）} $f(z)=1/((z-1)(z-2))=-1/(z-1)+1/(z-2)$ とする．$|z|<1$ では
+\[ f(z)=\sum_{n\ge0}(1-2^{-n-1})z^n,\]
+$1<|z|<2$ では
+\[ f(z)=-\sum_{n\ge1}z^{-n}-\sum_{n\ge0}2^{-n-1}z^n,\]
+$2<|z|$ では $f(z)=\sum_{n\ge1}(2^{n-1}-1)z^{-n}$ となる．中心を固定しても環状領域が異なるとLaurent係数は異なる．各式は分母の二項のうち大きい方でくくって等比級数を適用すれば得られる．
+\statement{例題}{（指数関数の主要部）} $\exp(1/z)=\sum_{k\ge0}z^{-k}/k!$ は $0<|z|<\infty$ で収束する．主要部は無限個の項を持つ．一方 $\sin z/z^3=z^{-2}-1/6+z^2/120-\cdots$ の主要部は一項のみである．負冪の有無だけでは特異点の性質を十分に区別できない．
+\statement{命題}{（円周平均とLaurent係数）} $r<\rho<R$ のとき
+\[c_n\rho^n=\frac1{2\pi}\int_0^{2\pi} f(a+\rho e^{it})e^{-int}\dd t,\qquad
+ \frac1{2\pi}\int_0^{2\pi}|f(a+\rho e^{it})|^2\dd t=\sum_{n\in\Z}|c_n|^2\rho^{2n}.\]
+\proofhead 第一式は係数積分の変数変換である．第二式は有限両側和の絶対値平方を積分し，$\int_0^{2\pi}e^{i(n-m)t}\dd t=2\pi\delta_{nm}$ を用いる．有限和は円周上で一様収束するため平方も一様収束し，極限を取れる．解析学 I のFourier係数の具体的な実現でもある．\proofend
+\statement{例題}{（環の両側からの打切り誤差）} $\alpha<s\le|z-a|\le t<\beta$ とする．$P_N=\sum_{n=-N}^Nc_n(z-a)^n$ と置けば係数評価より
+\[ |f-P_N|\le M(\beta)\frac{(t/\beta)^{N+1}}{1-t/\beta}+M(\alpha)\frac{(\alpha/s)^{N+1}}{1-\alpha/s}.\]
+環状領域の両境界から離れるほど収束が速くなる．Taylor級数の場合の誤差評価を負冪部にも適用したものである．
+\statement{問}{（展開領域の区別）} $1/(z(z-1))$ を中心0，$0<|z|<1$ と $1<|z|$ のそれぞれでLaurent展開せよ．
+\statement{問}{（係数の消失）} $f\in\Hol(\C\setminus\{0\})$ が全域で有界ならLaurent係数の評価によって定数となることを示せ．

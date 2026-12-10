@@ -1,0 +1,33 @@
+\lecture{Poisson積分とDirichlet問題}
+円板上では連続な境界データに対する調和関数が明示的に得られる．正則関数の平均値公式を核の形に書き換え，その核が境界値を再現することを証明する．
+\statement{定義}{（Poisson核）} $0\le r<1$，$\theta\in\R$ に対し
+\[P_r(\theta)=\frac{1-r^2}{1-2r\cos\theta+r^2}
+ =\operatorname{Re}\frac{1+re^{i\theta}}{1-re^{i\theta}}
+ =1+2\sum_{n\ge1}r^n\cos(n\theta)\]
+と定める．第一の等式は分母を共役で有理化し，第二は等比級数の実部を取れば得られる．固定した $r<1$ で級数は絶対一様収束する．
+\statement{命題}{（Poisson核の基本性質）} $P_r(\theta)>0$，$\frac1{2\pi}\int_{-\pi}^\pi P_r(\theta)\dd\theta=1$ である．さらに任意の $0<\delta<\pi$ に対して
+\[\sup_{\delta\le|\theta|\le\pi}P_r(\theta)\longrightarrow0\quad(r\uparrow1).\]
+\proofhead 正値性は分子・分母の符号から従う．平均値は級数の項別積分で余弦項が消えることによる（第5回の周期積分からも分かる）．分母は $(1-r)^2+2r(1-\cos\theta)$ であり，指定された範囲では $2r(1-\cos\delta)$ 以上である．分子は零へ近づく．\proofend
+\statement{定理}{（円板のDirichlet問題）} 単位円周上の実連続関数 $g$ に対し，単位円板内で調和，閉円板で連続，境界値が $g$ である関数 $u$ は一意に存在する．内部では
+\[u(re^{i\theta})=\frac1{2\pi}\int_{-\pi}^\pi P_r(\theta-t)g(e^{it})\dd t\]
+で与えられる．
+\proofhead $z=re^{i\theta}$ とし
+\[F(z)=\frac1{2\pi}\int_{-\pi}^\pi\frac{e^{it}+z}{e^{it}-z}g(e^{it})\dd t\]
+とおく．被積分関数は $z$ について正則であり，$\overline D(0,\rho)$ ($\rho<1$) 上で等比級数が一様収束する．項別積分で $F$ が正則となることが従う（CX1-C-13.5）．その実部が $u$ であり，従って調和である．境界値について，核の平均が1であることから
+\[u(re^{i\theta})-g(e^{i\theta})=\frac1{2\pi}\int_{-\pi}^\pi P_r(s)(g(e^{i(\theta-s)})-g(e^{i\theta}))\dd s.\]
+$g$ は円周上で一様連続なので任意の $\varepsilon>0$ に対し $|s|<\delta$ では括弧の絶対値が $\varepsilon$ 以下となる．積分のこの部分は $\varepsilon$ 以下であり，残りは $2\max|g|\sup_{\delta\le|s|\le\pi}P_r(s)$ 以下で零へ収束する．従って $\theta$ について一様に $u(re^{i\theta})\to g(e^{i\theta})$ となり，$g$ の連続性と合わせて任意の方向からの境界極限が得られる．一意性は前回のDirichlet問題の一意性による．\proofend
+\statement{系}{（Poisson積分公式）} $u$ が閉円板 $\overline D(a,R)$ 上連続，内部で調和なら，$|w-a|<R$ に対し
+\[u(w)=\frac1{2\pi}\int_{-\pi}^\pi \frac{R^2-|w-a|^2}{|a+Re^{it}-w|^2}u(a+Re^{it})\dd t.\]
+\proofhead 平行移動と拡大縮小で単位円板へ帰着し，前定理により境界値を持つ調和関数が一意であることを用いる．$w=a$ の場合は円周平均値公式となる．\proofend
+\statement{定理}{（Harnackの不等式）} $u$ を $D(a,R)$ 上の非負調和関数とする．$|z-a|=r<R$ なら
+\[\frac{R-r}{R+r}u(a)\le u(z)\le\frac{R+r}{R-r}u(a).\]
+\proofhead $r<s<R$ として半径 $s$ の円板のPoisson公式を使う．$s-r\le|a+se^{it}-z|\le s+r$ より核は $(s-r)/(s+r)$ と $(s+r)/(s-r)$ の間にある．境界上の $u$ が非負なのでこれらの定数倍の円周平均値で $u(z)$ を挟める．円周平均値は $u(a)$ であり $s\uparrow R$ として結論を得る．\proofend
+\statement{例題}{（Fourier係数による調和拡張）} $g(e^{it})=a_0+\sum_{n=1}^N(a_n\cos nt+b_n\sin nt)$ なら，Poisson積分により
+\[u(re^{i\theta})=a_0+\sum_{n=1}^Nr^n(a_n\cos n\theta+b_n\sin n\theta)\]
+となる．余弦と正弦の直交性を用いて計算できる．特に $g(e^{it})=\cos2t+3\sin t$ に対する解は $x^2-y^2+3y$ である．一般の連続境界値でも固定した $r<1$ で核の級数は絶対一様収束するので同じ係数表示を無限和として得る．
+\statement{命題}{（平均値性による調和性の特徴づけ）} $u:U\to\R$ が連続で，各閉円板 $\overline D(a,r)\subset U$ で円周平均値性を満たすなら調和である．
+\proofhead 任意の閉小円板上で境界値を $u$ とするPoisson積分 $v$ を構成する．$w=u-v$ は連続で内部で平均値性を満たし，境界で零である．もし正の最大値を内部で取るなら，十分小さい全ての円周上で平均がその最大値に等しいことから，連続性により各円周上で最大値を取る．従って最大点の集合は内部で開かつ閉であり，連結性から内部全体で定数となる．境界零に矛盾する．$-w$ も同様なので $u=v$ が成立する．任意の小円板で調和となるから全域で調和である．\proofend
+\statement{例題}{（境界の不連続点の影響）} $u(z)=\operatorname{Re}((1+z)/(1-z))=P_{|z|}(\arg z)$ は円板上で正の調和関数である．$z\to\zeta$ ($|\zeta|=1,\zeta\ne1$) では $u\to0$ だが，$z=r\uparrow1$ では $(1+r)/(1-r)\to\infty$ となる．従って一つの境界点を除いた零境界値だけから解が恒等零であるとは結論できない．連続境界条件が重要である．
+\statement{系}{（非負調和関数のLiouville型定理）} $\C$ 全体で非負調和な関数は定数である．\proofhead 任意の $z$ に対し，原点を中心とする半径 $R>|z|$ の円板でHarnackの不等式を適用する．$R\to\infty$ とすると両端が $u(0)$ に収束するので $u(z)=u(0)$ である．上または下に有界な整平面上の調和関数も定数を引くか符号を変えれば非負の場合に帰着する．\proofend
+\statement{問}{（円板の境界値問題）} 半径2の円板で境界値 $u(2e^{it})=2\cos t+4\sin2t$ を満たす調和関数を求めよ．
+\statement{問}{（Harnack評価）} 単位円板上の正の調和関数が $u(0)=1$ を満たすとき，$|z|=1/2$ での上下界を求め，前例の関数と回転によって等号が達成されることを示せ．

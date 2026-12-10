@@ -1,0 +1,29 @@
+\lecture{振動積分と分枝を用いる積分}
+指数因子 $e^{itz}$ の絶対値は $e^{-t\operatorname{Im}z}$ である．従って振動積分では符号に応じて半平面を選ぶ．また，分枝を持つ関数では積分路の両岸で値が異なることを利用する．
+\statement{補題}{（Jordan型の半円評価）} $t>0$ とする．上半円 $\Gamma_R$ 上で $\sup|g(z)|\le M_R$ なら
+\[\left|\int_{\Gamma_R} e^{itz}g(z)\dd z\right|\le \frac{\pi M_R}{t}.\]
+従って $M_R\to0$ なら半円積分は零に収束する．
+\proofhead $z=Re^{i\theta}$ と置くと上界は $RM_R\int_0^\pi e^{-tR\sin\theta}\dd\theta$ である．$0\le\theta\le\pi/2$ では $\sin\theta\ge2\theta/\pi$ だから，対称性を用いて積分は $2\int_0^{\pi/2}e^{-2tR\theta/\pi}\dd\theta\le\pi/(tR)$ となる．\proofend
+\statement{定理}{（振動する有理関数の積分）} $g=P/Q$ は実軸上に極を持たず $\deg Q\ge\deg P+1$ とする．$t>0$ なら
+\[\int_{-\infty}^\infty e^{itx}g(x)\dd x=2\pi i\sum_{\operatorname{Im}a>0}\Res(e^{itz}g(z),a).\]
+$t<0$ なら下半平面の留数和の $-2\pi i$ 倍である．
+\proofhead $t>0$ の場合，半円上で $M_R=O(R^{-1})$ なので前補題を適用する．実軸上の両側の広義積分は部分積分により独立に収束する．実際 $g(x)=O(1/|x|)$，$g'(x)=O(1/x^2)$ であり，$\int_A^B e^{itx}g(x)\dd x=[e^{itx}g(x)/(it)]_A^B-\int_A^B e^{itx}g'(x)/(it)\dd x$ の後半は絶対収束する．留数定理から結論を得る．$t<0$ は下半円で同様である．\proofend
+\statement{例題}{（Cauchy核の振動積分）} $a>0$ とする．$t>0$ では $e^{itz}/(z^2+a^2)$ の上半平面の極 $ia$ での留数は $e^{-at}/(2ia)$ である．下半平面の計算と $t=0$ の前回の計算を合わせて
+\[\int_\R\frac{e^{itx}}{x^2+a^2}\dd x=\frac\pi a e^{-a|t|}.\]
+実部は余弦積分を与え，虚部は奇関数の積分なので零である．これは後続のFourier解析学で基本的な変換対となる．
+\statement{例題}{（Dirichlet積分）} $t>0$ とし $e^{itz}/z$ を実軸上で0を上側へ避ける半円で積分する．内部に特異点はなく，大半円の寄与はJordan型の評価から零へ，小半円の寄与は $-i\pi$ へ収束する．従って
+\[\mathrm{PV}\int_\R\frac{e^{itx}}x\dd x=i\pi,\qquad \int_0^\infty\frac{\sin(tx)}x\dd x=\frac\pi2.\]
+虚部は0の近傍で連続に延長でき，無限遠での収束は部分積分から分かる．実部の奇関数部分は対称主値としてのみ扱う．
+\statement{定理}{（鍵穴型積分）} $0<\alpha<1$ なら
+\[\int_0^\infty\frac{x^{\alpha-1}}{1+x}\dd x=\frac\pi{\sin(\pi\alpha)}.\]
+\proofhead $\C\setminus[0,\infty)$ 上で $0<\arg z<2\pi$ の分枝を選び $F(z)=e^{(\alpha-1)\log z}/(1+z)$ とする．$\varepsilon<|z|<R$ を正の実軸に沿って切った領域の境界を，実際には偏角 $\delta,2\pi-\delta$ の二本の半直線と二つの円弧で構成する．$\delta\downarrow0$ で上岸は $\int_\varepsilon^R x^{\alpha-1}/(1+x)\dd x$，下岸はその $-e^{2\pi i\alpha}$ 倍となる．有限の $\varepsilon,R$ でこの極限は一様収束から正当化される．内円の寄与は $O(\varepsilon^\alpha)$，外円は $O(R^{\alpha-1})$ で消える．内部の極 $-1$ の留数は $e^{i\pi(\alpha-1)}$ であるから
+\[(1-e^{2\pi i\alpha})I=2\pi i e^{i\pi(\alpha-1)}.\]
+$1-e^{2\pi i\alpha}=-2ie^{i\pi\alpha}\sin(\pi\alpha)$ を代入する．実積分の両端での収束も $0<\alpha<1$ から従う．\proofend
+\statement{系}{（一般の冪の積分）} $0<p<q$ なら
+\[\int_0^\infty\frac{x^{p-1}}{1+x^q}\dd x=\frac\pi{q\sin(\pi p/q)}.\]
+\proofhead $u=x^q$ と置いて $x^{p-1}\dd x=q^{-1}u^{p/q-1}\dd u$ を用いる．第5回の四次分母の例は $p=1,q=4$ に対応する．\proofend
+\statement{例題}{（対数を含む積分）} $I(\alpha)=\int_0^\infty x^{\alpha-1}/(1+x)\dd x$ とおく．$\alpha$ の任意の閉小区間 $[a,b]\subset(0,1)$ では微分後の被積分関数は $0<x<1$ で $x^{a-1}|\log x|$，$x\ge1$ で $x^{b-2}\log x$ によって抑えられ，いずれも可積分である．従って有限区間で微分して両端の誤差の一様評価を用いれば
+\[\int_0^\infty\frac{x^{\alpha-1}\log x}{1+x}\dd x=-\pi^2\frac{\cos(\pi\alpha)}{\sin^2(\pi\alpha)}.\]
+$\alpha=1/2$ で零となることは $x\mapsto1/x$ による変数変換からも確認できる．
+\statement{問}{（振動積分）} $a>0,t>0$ に対し $\int_\R e^{itx}/(x^2+a^2)^2\dd x$ を二位の極の留数から求めよ．
+\statement{問}{（冪の積分）} $\int_0^\infty\dd x/(1+x^3)$ と $\int_0^\infty x\dd x/(1+x^3)$ が等しいことを変数変換で確認し，値を求めよ．
