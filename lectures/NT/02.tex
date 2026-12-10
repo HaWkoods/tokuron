@@ -1,11 +1,12 @@
 \lecture{一次合同式と中国剰余定理}
-\statement{定義}{（合同式と剰余環）} $a\equiv b\pmod m$ とは $m\mid a-b$ をいう．剰余環 $\Z/m\Z$ の等号と同じである（環論「整数の剰余環」）．以下 $m\ge2$ とする．法1は全ての整数が合同となる退化した場合である．
+整数の等式を有限個の剰余類の上の等式に移す．法が互いに素な場合に独立な計算を合成できることが，後の素数冪への還元の基礎となる．
+\statement{定義}{（合同式と剰余環）} $a\equiv b\pmod m$ とは $m\mid a-b$ をいう．剰余環 $\Z/m\Z$ の等号と同じである（環論「整数の剰余環」）．以下 特に断らない限り $m\ge2$ とする．法1は全ての整数が合同となる退化した場合である．
 \statement{命題}{（消去と法の変更）} $a x\equiv a y\pmod m$ と $x\equiv y\pmod{m/\gcd(a,m)}$ は同値である．また $[a]$ が単元であることは $\gcd(a,m)=1$ と同値である．
 \proofhead $d=\gcd(a,m)$ とし $a=da',m=dm'$ とすれば $m\mid a(x-y)$ は $m'\mid a'(x-y)$ に等しい．$a',m'$ は互いに素なので Bézout 等式から $m'\mid x-y$ が従う．単元の判定は $au+mv=1$ と逆元の存在との同値性による．\proofend
 \statement{定理}{（一次合同式）} $ax\equiv b\pmod m$ が可解である必要十分条件は $d=\gcd(a,m)$ が $b$ を割ることである．可解なら $m$ を法としてちょうど $d$ 個の解がある．
 \proofhead 解があれば $ax-b=km$ から $d\mid b$．逆に割り切れるとき $a'x\equiv b'\pmod{m'}$ は $a'$ の逆元を用いて一意に解ける．$m'=1$ の場合は全整数が解となる．任意の代表元を $x_0$ とすれば $x=x_0+tm'$ ($t=0,\ldots,d-1$) が法 $m$ の異なる全解である．\proofend
 \statement{例題}{（逆元の計算）} $37x\equiv 1\pmod{101}$ を解く．$101=2\cdot37+27$，$37=27+10$，$27=2\cdot10+7$，$10=7+3$，$7=2\cdot3+1$ から逆代入して $1=11\cdot101-30\cdot37$ を得る．従って $x\equiv71$ である．一方 $14x\equiv 8\pmod{30}$ は $7x\equiv4\pmod{15}$ と同値だから $x\equiv7\pmod{15}$，法30では $7,22$ となる．
-\statement{定理}{（中国剰余定理の計算形）} $m_1,\ldots,m_r$ が対ごとに互いに素で，$M=\prod m_i$ とする．任意の $a_i$ に対して同時合同式 $x\equiv a_i\pmod{m_i}$ は法 $M$ で一意に解ける．$M_i=M/m_i$，$M_i u_i\equiv1\pmod{m_i}$ とすれば解は
+\statement{定理}{（中国剰余定理の計算形）} $m_1,\ldots,m_r\ge2$ が対ごとに互いに素で，$M=\prod m_i$ とする．任意の $a_i$ に対して同時合同式 $x\equiv a_i\pmod{m_i}$ は法 $M$ で一意に解ける．$M_i=M/m_i$，$M_i u_i\equiv1\pmod{m_i}$ とすれば解は
 \[
  x\equiv\sum_{i=1}^r a_iM_i u_i\pmod M
 \]

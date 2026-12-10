@@ -1,5 +1,6 @@
 \lecture{数論的関数とM\"obius反転}
-\statement{定義}{（数論的関数）} $\N\to\mathbb C$ の写像を数論的関数と呼ぶ．$f(1)=1$ で $\gcd(m,n)=1$ なら $f(mn)=f(m)f(n)$ となるものを乗法的と呼ぶ．条件を全 $m,n$ に広げたものを完全乗法的と呼ぶ．
+約数にわたる和を一つの演算として捉えると，和を取る操作の逆を構成できる．この操作によって整数の個数や互いに素な格子点を数える．
+\statement{定義}{（数論的関数）} $\N\to\mathbb C$ の写像を数論的関数と呼ぶ．$f(1)=1$ で $\gcd(m,n)=1$ なら $f(mn)=f(m)f(n)$ となるものを乗法的と呼ぶ．条件を全 $m,n$ に広げたものを完全乗法的と呼ぶ（正規化 $f(1)=1$ は維持する）．
 \statement{命題}{（約数和）} $\sigma_k(n)=\sum_{d\mid n}d^k$ ($k\ge0$) は乗法的で，
 \[
  \sigma_k(n)=\prod_{p^e\parallel n}(1+p^k+\cdots+p^{ek}).
@@ -28,13 +29,13 @@
  F(n)=\sum_{d\mid n} f(d)\quad\Longleftrightarrow\quad
  f(n)=\sum_{d\mid n}\mu(d)F(n/d).
 \]
-\proofhead $\mu*\mathbf1$ は乗法的で，素数冪 $p^e$ ($e>0$) では $1-1=0$．よって $\varepsilon$ に等しい．$F=\mathbf1*f$ に $\mu$ を掛ければ右辺，逆に $\mathbf1$ を掛ければ左辺が従う．\proofend
+\proofhead $\mu*\mathbf1$ は乗法的で，素数冪 $p^e$ ($e>0$) では $1-1=0$．また1での値は1である．素因数分解と乗法性から $\varepsilon$ に等しい．$F=\mathbf1*f$ に $\mu$ を掛ければ右辺，逆に $\mathbf1$ を掛ければ左辺が従う．\proofend
 \statement{例題}{（Euler関数の反転）} $\sum_{d\mid n}\varphi(d)=n$．実際 $1\le a\le n$ を $\gcd(a,n)=n/d$ で分類すると各組は $\varphi(d)$ 個である．反転により
 \[
  \varphi(n)=\sum_{d\mid n}\mu(d)\frac nd.
 \]
 この式を素因数分解で展開すれば第3回の積公式を再び得る．
-\statement{例題}{（互いに素な整数の計数）} $1\le k\le X$ で $\gcd(k,n)=1$ の個数は
+\statement{例題}{（互いに素な整数の計数）} 実数 $X\ge0$ に対し $1\le k\le X$ で $\gcd(k,n)=1$ の個数は
 \[
  \sum_{d\mid n}\mu(d)\left\lfloor\frac Xd\right\rfloor
 \]

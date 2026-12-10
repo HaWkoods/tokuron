@@ -1,5 +1,6 @@
 \lecture{合同方程式の持ち上げ}
-\statement{定理}{（単純根のHensel持ち上げ）} $f\in\Z[X]$，素数 $p$，$e\ge1$ とする．$f(a)\equiv0\pmod{p^e}$ かつ $f'(a)\not\equiv0\pmod p$ なら，$a$ を法 $p^e$ で変えずに法 $p^{e+1}$ の根へ持ち上げる方法は一意である．
+素数を法とする根から素数冪を法とする根を構成する．微分係数が法 $p$ で消えるかどうかが，持ち上げの個数を決める．
+\statement{定理}{（単純根のHensel持ち上げ）} $f\in\Z[X]$，素数 $p$，$e\ge1$ とする．$f(a)\equiv0\pmod{p^e}$ かつ $f'(a)\not\equiv0\pmod p$ なら，$a$ を法 $p^e$ で変えずに法 $p^{e+1}$ の根へ持ち上げる方法は法 $p^{e+1}$ の剰余類として一意である．
 \proofhead 候補は $a+p^et$ ($0\le t<p$) である．多項式を二項展開すると
 \[
  f(a+p^et)\equiv f(a)+p^et f'(a)\pmod{p^{e+1}}
@@ -13,8 +14,8 @@
 \statement{定理}{（2の冪の奇数平方）} 奇数 $a$ が法 $2^e$ で平方となる条件は，$e=1$ では常に，$e=2$ では $a\equiv1\pmod4$，$e\ge3$ では $a\equiv1\pmod8$ である．根の個数は順に1,2,4である．
 \proofhead 第5回の単元群の構造で $e\ge3$ の場合を考える．平方は $5^{2k}$ の形となり，$5^2\equiv1\pmod8$ なので全て $1\pmod8$ である．平方写像の核は位数2の因子全体と巡回因子の2乗核で4個，従って像は $2^{e-3}$ 個である．$1\pmod8$ の類も $2^{e-3}$ 個あるため一致する．小さい $e$ は直接計算する．\proofend
 \statement{例題}{（非単元の平方根）} $x^2\equiv36\pmod{3^5}$ では $r=1$ で $y=x/3$ が $y^2\equiv4\pmod{27}$ を満たす．$y\equiv\pm2\pmod{27}$ だから $x\equiv\pm6\pmod{81}$，法243で6個の解を持つ．
-\statement{系}{（一般の法の平方根）} $m=\prod p^e$ について $x^2\equiv a\pmod m$ は全ての素数冪で可解のときに限り可解であり，解の個数は各素数冪での解の個数の積である．$p=2$ で $a$ が偶数の場合も付値による除去を前定理と同様に行える．
-\statement{命題}{（多変数の持ち上げ）} $f\in\Z[X_1,\ldots,X_r]$，$f(a)\equiv0\pmod{p^e}$ とする．$\partial f/\partial X_j(a)$ の少なくとも一つが法 $p$ で非零なら，$a$ の法 $p^{e+1}$ への根の持ち上げは $p^{r-1}$ 個である．
+\statement{系}{（一般の法の平方根）} $m=\prod p^e$ について $x^2\equiv a\pmod m$ は全ての素数冪で可解のときに限り可解であり，解の個数は各素数冪での解の個数の積である．$p=2$ で $a$ が偶数の場合，$s=v_2(a)\ge e$ なら $2^{\lfloor e/2\rfloor}$ 個，$s<e$ が奇数なら0個である．$s=2r<e$ なら $a/2^{2r}$ の法 $2^{e-2r}$ の奇数平方根の個数に $2^r$ を掛ければよい（奇素数冪の場合と同じ付値の除去による）．
+\statement{命題}{（多変数の持ち上げ）} $f\in\Z[X_1,\ldots,X_r]$，$a\in\Z^r$，$e\ge1$，$f(a)\equiv0\pmod{p^e}$ とする．$\partial f/\partial X_j(a)$ の少なくとも一つが法 $p$ で非零なら，$a$ の法 $p^{e+1}$ への根の持ち上げは $p^{r-1}$ 個である．
 \proofhead 候補は $a+p^e u$ ($u\in\Fp^r$) と表され，展開から条件は
 \[
  f(a)/p^e+\sum_{j=1}^r u_j\frac{\partial f}{\partial X_j}(a)\equiv0\pmod p
@@ -26,7 +27,7 @@
  =p^{e-1}(p-\leg{-1}p)
 \]
 である．例えば法49で $x^2+y^2\equiv2$ は $7\cdot8=56$ 個の解を持つ．これは二変数では単純根の持ち上げが一意にならないことを示す．
-\statement{命題}{（Newton型持ち上げ）} $f(a)\equiv0\pmod{p^e}$ かつ $p\nmid f'(a)$ なら，$b\equiv a-f(a)f'(a)^{-1}\pmod{p^{2e}}$ は $f(b)\equiv0\pmod{p^{2e}}$ を満たす．ここで逆元は法 $p^{2e}$ で取る．
+\statement{命題}{（Newton型持ち上げ）} $f\in\Z[X]$，素数 $p$，$e\ge1$ とし，$f(a)\equiv0\pmod{p^e}$ かつ $p\nmid f'(a)$ なら，$b\equiv a-f(a)f'(a)^{-1}\pmod{p^{2e}}$ は $f(b)\equiv0\pmod{p^{2e}}$ を満たす．ここで逆元は法 $p^{2e}$ で取る．
 \proofhead $h=b-a$ は $p^e$ の倍数であり，$f(a+h)\equiv f(a)+hf'(a)\pmod{p^{2e}}$．右辺は $b$ の選び方により0となる．導関数の非零性は法 $p$ で保たれるので反復できる．一回で法の指数を二倍にする点が一段ずつの持ち上げと異なる．\proofend
 \statement{例題}{（精度を二倍にする平方根）} $x^2\equiv2\pmod{7^2}$ の根10から法 $7^4=2401$ の根を構成する．$f(10)=98$，$f'(10)=20$ である．$b=10+49t$ として $98+980t\equiv0\pmod{2401}$，すなわち $2+20t\equiv0\pmod{49}$．$20^{-1}\equiv27$ なので $t\equiv44$．従って $b=2166$ となる．実際 $2166\equiv10\pmod{49}$ であり $2166^2-2$ は2401の倍数である．
 \statement{問}{（持ち上げ）} $x^3-2\equiv0\pmod{5^3}$ の全ての根を求めよ．

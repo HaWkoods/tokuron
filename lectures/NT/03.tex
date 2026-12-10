@@ -1,4 +1,5 @@
 \lecture{単元群とEulerの定理}
+合同式のうち逆元を持つ剰余類に着目すると有限群が得られる．群の位数と元の位数は，冪の計算と素数判定の双方に役立つ．
 \statement{定義}{（Euler関数）} $\varphi(n)=|(\Z/n\Z)^\times|$ とする．これは $1\le a\le n$ で $\gcd(a,n)=1$ となるものの個数であり，$\varphi(1)=1$ とする．
 \statement{命題}{（Euler関数の計算）} $n=\prod p^{e_p}$ に対して
 \[
@@ -8,15 +9,15 @@
 \statement{定理}{（Eulerの定理とFermatの小定理）} $\gcd(a,n)=1$ なら $a^{\varphi(n)}\equiv1\pmod n$．素数 $p$ と任意の整数 $a$ について $a^p\equiv a\pmod p$．
 \proofhead 群論「Lagrangeの定理」を有限群 $(\Z/n\Z)^\times$ に適用する．$n=p$ なら $\varphi(p)=p-1$ であり $p\nmid a$ の場合は $a$ を掛ける．$p\mid a$ なら両辺は0である．\proofend
 \statement{例題}{（巨大な冪の剰余）} $7^{222}$ を法100で求める．$\varphi(100)=40$ より指数を22に減らせる．$7^2=49$，$7^4\equiv1\pmod{100}$ なので $7^{222}\equiv49\pmod{100}$ である．群の位数よりも実際の元の位数の方が小さくなることがある．
-\statement{定義}{（乗法位数と指数）} $\gcd(a,n)=1$ のとき $\ord_n(a)=\min\{d\ge1:a^d\equiv1\pmod n\}$ とする．単元群全体の指数 $\lambda(n)$ は各元の位数の最小公倍数である．
-\statement{命題}{（指数と冪）} $a^k\equiv1\pmod n$ と $\ord_n(a)\mid k$ は同値であり，$\ord_n(a^k)=d/\gcd(d,k)$ ($d=\ord_n(a)$) である．また $\lambda(mn)=\lcm(\lambda(m),\lambda(n))$ ($\gcd(m,n)=1$) である．
+\statement{定義}{（乗法位数と指数）} $n\ge2,\ \gcd(a,n)=1$ のとき $\ord_n(a)=\min\{d\ge1:a^d\equiv1\pmod n\}$ とする．単元群全体の指数 $\lambda(n)$ は各元の位数の最小公倍数である．
+\statement{命題}{（指数と冪）} 単元 $a$ と整数 $k\ge0$ に対し $a^k\equiv1\pmod n$ と $\ord_n(a)\mid k$ は同値であり，$\ord_n(a^k)=d/\gcd(d,k)$ ($d=\ord_n(a)$) である．また $\lambda(mn)=\lcm(\lambda(m),\lambda(n))$ ($\gcd(m,n)=1$) である．
 \proofhead 群論「冪の位数」を用いる．直積の元の位数は各成分の位数の最小公倍数なので，中国剰余定理を適用すれば指数の式が得られる．\proofend
 \statement{例題}{（指数による改善）} 法8の単元は $1,3,5,7$ で全ての平方は1である．よって $\lambda(8)=2<\varphi(8)=4$．法5の元2は位数4なので $\lambda(40)=\lcm(2,4)=4$ である．従って $a^{4}\equiv1\pmod{40}$ は全ての40と互いに素な $a$ について成立する．
 \statement{定理}{（Wilsonの定理）} $n>1$ が素数である必要十分条件は $(n-1)!\equiv-1\pmod n$ である．
 \proofhead $p$ が素数なら $\Fp=\Z/p\Z$ は体であり，単元を逆元と対にして積を取る．自己逆元は $x^2=1$ の解なので $\pm1$ のみである（$p=2$ では一致する）．よって全積は $-1$ となる．逆に $n$ が合成数なら真の約数 $d$ ($1<d<n$) が $(n-1)!$ を割る．仮に合同式が成立すれば $d$ が1を割り矛盾する．\proofend
 \statement{命題}{（Fermat型判定の限界）} $2^{340}\equiv1\pmod{341}$ であるが341は合成数である．さらに561について全ての整数 $a$ で $a^{561}\equiv a\pmod{561}$ が成り立つ．
 \proofhead $341=11\cdot31$ で $2^{10}=1024\equiv1\pmod{341}$ だから前半を得る．$561=3\cdot11\cdot17$ に対して各 $p-1$ は560を割る．$a\not\equiv0\pmod p$ なら Fermatの小定理，零なら自明に $a^{561}\equiv a\pmod p$．中国剰余定理で合成する．\proofend
-\statement{定理}{（Fermat擬素数の十分条件）} 合成数 $n$ が平方因子を持たず，各素因数 $p$ について $p-1\mid n-1$ なら，全 $a\in\Z$ で $a^n\equiv a\pmod n$ となる．逆にこの合同式が全 $a$ で成立するなら $n$ は平方因子を持たない．
+\statement{定理}{（Fermat擬素数の十分条件）} 合成数 $n$ が素数の平方で割れず，各素因数 $p$ について $p-1\mid n-1$ なら，全 $a\in\Z$ で $a^n\equiv a\pmod n$ となる．逆にこの合同式が全 $a$ で成立するなら $n$ は平方因子を持たない．
 \proofhead 十分性は561の場合と同じである．必要性のうち $p^2\mid n$ と仮定して $a=p$ とおけば $p^n-p=p(p^{n-1}-1)$ の付値は1なので矛盾する．各素因数の $p-1$ に関する必要性は次回に示す．\proofend
 \statement{例題}{（互いに素でない底）} $12^{100}\pmod{125}$ にはEulerの定理が使えるので1となる．法8では $v_2(12^{100})=200$ だから0である．法1000の解は $x=1+125t$，$1+5t\equiv0\pmod8$，$t\equiv3\pmod8$ より376である．単元でない底の冪を扱うには素数冪への分解が有効である．
 \statement{命題}{（繰返し二乗法）} $k=\sum_{j=0}^r b_j2^j$ ($b_j=0,1$) とする．法 $n$ における $a^k$ は $u_0=a\pmod n,u_{j+1}=u_j^2\pmod n$ を順に計算し，$b_j=1$ の $u_j$ を掛け合わせることによって求まる．必要な剰余環の乗法の回数は $2r+1$ 以下である．

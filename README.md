@@ -66,7 +66,7 @@
 
 ## 公開レジュメ
 
-- [整数論Ⅰ（初稿確認版・A4・30頁・全15回）](docs/pdf-revised/NT.pdf) — [原稿](lectures/NT/main.tex) — [制作・公開記録](verification/drafts/NT-pdf-draft-review.md)。全221知識項目の意味照合・全対象形式検証・先行参照の意味監査・独立数学査読は未完了。正式完成版ではない。
+- [整数論Ⅰ（第2稿・改訂確認版・A4・31頁・全15回）](docs/pdf-revised/NT.pdf) — [原稿](lectures/NT/main.tex) — [改訂・公開記録](verification/drafts/NT-pdf-revision-002.md)。全221知識項目の意味照合・全対象形式検証・先行参照の意味監査・独立数学査読は未完了。正式完成版ではない。
 
 
 - [多様体論Ⅱ（第2稿・改訂確認版・A4・31頁・全15回）](docs/pdf-revised/MAN2.pdf) — [原稿](lectures/MAN2/main.tex) — [改訂・公開記録](verification/drafts/MAN2-pdf-revision-002.md)。全219知識項目の意味照合・全対象形式検証・先行参照の意味監査・独立数学査読は未完了。正式完成版ではない。
