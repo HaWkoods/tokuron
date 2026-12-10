@@ -1,0 +1,33 @@
+\lecture{一次合同式と中国剰余定理}
+\statement{定義}{（合同式と剰余環）} $a\equiv b\pmod m$ とは $m\mid a-b$ をいう．剰余環 $\Z/m\Z$ の等号と同じである（環論「整数の剰余環」）．以下 $m\ge2$ とする．法1は全ての整数が合同となる退化した場合である．
+\statement{命題}{（消去と法の変更）} $a x\equiv a y\pmod m$ と $x\equiv y\pmod{m/\gcd(a,m)}$ は同値である．また $[a]$ が単元であることは $\gcd(a,m)=1$ と同値である．
+\proofhead $d=\gcd(a,m)$ とし $a=da',m=dm'$ とすれば $m\mid a(x-y)$ は $m'\mid a'(x-y)$ に等しい．$a',m'$ は互いに素なので Bézout 等式から $m'\mid x-y$ が従う．単元の判定は $au+mv=1$ と逆元の存在との同値性による．\proofend
+\statement{定理}{（一次合同式）} $ax\equiv b\pmod m$ が可解である必要十分条件は $d=\gcd(a,m)$ が $b$ を割ることである．可解なら $m$ を法としてちょうど $d$ 個の解がある．
+\proofhead 解があれば $ax-b=km$ から $d\mid b$．逆に割り切れるとき $a'x\equiv b'\pmod{m'}$ は $a'$ の逆元を用いて一意に解ける．$m'=1$ の場合は全整数が解となる．任意の代表元を $x_0$ とすれば $x=x_0+tm'$ ($t=0,\ldots,d-1$) が法 $m$ の異なる全解である．\proofend
+\statement{例題}{（逆元の計算）} $37x\equiv 1\pmod{101}$ を解く．$101=2\cdot37+27$，$37=27+10$，$27=2\cdot10+7$，$10=7+3$，$7=2\cdot3+1$ から逆代入して $1=11\cdot101-30\cdot37$ を得る．従って $x\equiv71$ である．一方 $14x\equiv 8\pmod{30}$ は $7x\equiv4\pmod{15}$ と同値だから $x\equiv7\pmod{15}$，法30では $7,22$ となる．
+\statement{定理}{（中国剰余定理の計算形）} $m_1,\ldots,m_r$ が対ごとに互いに素で，$M=\prod m_i$ とする．任意の $a_i$ に対して同時合同式 $x\equiv a_i\pmod{m_i}$ は法 $M$ で一意に解ける．$M_i=M/m_i$，$M_i u_i\equiv1\pmod{m_i}$ とすれば解は
+\[
+ x\equiv\sum_{i=1}^r a_iM_i u_i\pmod M
+\]
+である．
+\proofhead 環論「中国剰余定理」による．計算式は $M_i u_i$ が第 $i$ 成分で1，その他で0となることから従う．一意性は差が全 $m_i$ の倍数なら $M$ の倍数であることによる．\proofend
+\statement{例題}{（同時合同式）} $x\equiv2\pmod3$，$x\equiv3\pmod5$，$x\equiv2\pmod7$ では $M=105$ で $M_i u_i=70,21,15$．従って $x\equiv233\equiv23\pmod{105}$．この構成は各成分に指定した値を持つ剰余類を直接合成する．
+\statement{定理}{（互いに素でない法）} $x\equiv a\pmod m$，$x\equiv b\pmod n$ は $a\equiv b\pmod{\gcd(m,n)}$ のとき，かつそのときに限って可解であり，解は法 $\lcm(m,n)$ で一意である．
+\proofhead $x=a+mt$ を代入すれば $mt\equiv b-a\pmod n$ となり一次合同式の定理が使える．二解の差は $m,n$ の公倍数であり，最小公倍数の倍数である．逆にそれを加えても全合同式が保たれる．\proofend
+\statement{系}{（一般の同時合同式）} 有限個の合同式が可解である条件は各対について $a_i\equiv a_j\pmod{\gcd(m_i,m_j)}$ であり，解は法 $\lcm(m_1,\ldots,m_r)$ で一意である．
+\proofhead 必要性は前定理．各素数 $p$ について $v_p(m_i)$ が最大の添字 $i(p)$ を選び，$p^{v_p(m_{i(p)})}$ を法とする条件を一つだけ残す．対の整合条件により他の $p$ 冪の条件はその帰結である．異なる素数冪は互いに素なので中国剰余定理を適用する．\proofend
+\statement{命題}{（剰余環の冪等元）} $m=\prod_{i=1}^r p_i^{e_i}$ とすると $x^2\equiv x\pmod m$ の解は $2^r$ 個ある．
+\proofhead 各素数冪に対し $p^e\mid x(x-1)$ であり $x$ と $x-1$ は互いに素なので $x\equiv0$ または $1\pmod{p^e}$．中国剰余定理で任意の選択が一意に合成される．これは環の直積分解と冪等元の関係を具体化する．\proofend
+\statement{例題}{（非互いに素な法の合成）} $x\equiv5\pmod{12}$ と $x\equiv11\pmod{18}$ は法6で整合する．$x=5+12t$ を代入して $2t\equiv1\pmod3$，$t\equiv2$ を得るから $x\equiv29\pmod{36}$ である．
+\statement{命題}{（剰余類間の加法準同型）} $m,n\ge1$ とする．$\Z/m\Z\to\Z/n\Z$ の加法準同型は $[1]_m$ の像 $a$ が $ma=0$ を満たすことによって一意に指定される．従ってその個数は $\gcd(m,n)$ であり，準同型全体は加法群として $\Z/\gcd(m,n)\Z$ と同型である．
+\proofhead 群論の巡回群の性質により像は生成元の像から決まる．$f([k]_m)=ka$ は $ma=0$ の場合に限って良定義である．一次合同式の定理で $ma\equiv0\pmod n$ の解は $a=(n/d)t$ ($d=\gcd(m,n)$) と表せ，$t$ の法 $d$ の剰余類から加法同型を得る．\proofend
+\statement{定理}{（整数行列による合同系）} $A\in M_{r,s}(\Z)$，$b\in\Z^r$ とする．環論のSmith標準形によって $UAV=S$ とし，$U,V$ は可逆整数行列，$S$ の非零対角成分を $d_1,\ldots,d_t$ とする．$Ax\equiv b\pmod m$ が可解となる必要十分条件は
+\[
+ \gcd(d_i,m)\mid (Ub)_i\ (1\le i\le t),\qquad
+ (Ub)_i\equiv0\pmod m\ (t<i\le r)
+\]
+である．可解なら法 $m$ のベクトル解の個数は $m^{s-t}\prod_{i=1}^t\gcd(d_i,m)$ である．
+\proofhead $x=Vy$ と置けば $Sy\equiv Ub\pmod m$ となる．$U,V$ は逆も整数行列なので剰余環上で可逆であり，解集合の全単射を得る．最初の $t$ 本は独立な一次合同式であり，残る行は左辺が零，残る $s-t$ 個の変数は自由である．従って第2回の一次合同式の定理から条件と個数が得られる．\proofend
+\statement{例題}{（二変数の合同系）} 法12で $2x+4y\equiv2,6x+10y\equiv8$ を考える．第二式から第一式の3倍を引くと $-2y\equiv2$，ゆえに $y\equiv5\pmod6$．第一式は $2x\equiv2-4y\equiv6\pmod{12}$ となる（$y=5,11$ のいずれも右辺は6）．従って $x\equiv3\pmod6$，解は $(x,y)\in\{3,9\}\times\{5,11\}$ の4個である．同じ係数行列の整数解では行列式が $-4$ なので整数解の存在条件はまた異なる．
+\statement{問}{（合同式の整合性）} $x\equiv5\pmod{12},x\equiv11\pmod{18},x\equiv9\pmod{20}$ を解け．
+\statement{問}{（剰余環の分解）} $m=60$ における全冪等元を計算せよ．

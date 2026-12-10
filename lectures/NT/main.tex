@@ -1,0 +1,48 @@
+% !TeX program = pLaTeX
+\documentclass[a4paper,11pt,nomag,dvipdfmx]{jsarticle}
+\input{../../tex/tokuron-preamble.tex}
+\usepackage{lmodern}
+\renewcommand{\lecture}[1]{\par\Needspace{7\baselineskip}\section{#1}}
+\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\rad}{rad}
+\tokuronheader{整数論 I}
+\title{整数論 I\\\large 学部3年次前期・全15回（初稿確認版・執筆中）}
+\author{特論}
+\date{2026年12月10日}
+\begin{document}
+\maketitle
+\noindent\textbf{前提科目}\quad 環論，群論，微分積分学 I・II．体論・Galois理論および可換環論は仮定しない．
+
+\noindent\textbf{到達目標}\quad 整数の素因数分解と剰余環から合同方程式を研究し，単元群の構造，平方剰余の相互法則を導く．局所的な可解性の判定を二平方和，連分数，Pell方程式などの整数解の構成に結びつける．
+
+\noindent 本稿は初稿確認版であり，Lean実行検証・全項目の意味照合・独立数学査読は未完了である．特に断らない限り素数は正の素数，法は正整数とする．
+\begingroup\small\tableofcontents\endgroup
+\input{01.tex}
+\input{02.tex}
+\input{03.tex}
+\input{04.tex}
+\input{05.tex}
+\input{06.tex}
+\input{07.tex}
+\input{08.tex}
+\input{09.tex}
+\input{10.tex}
+\input{11.tex}
+\input{12.tex}
+\input{13.tex}
+\input{14.tex}
+\input{15.tex}
+\begin{thebibliography}{9}
+\bibitem{Lang} S. Lang, \textit{Undergraduate Algebra}, 3rd ed., Springer, 2005, Ch. I, VIII（整数・合同式・有限乗法群）．
+\bibitem{Osa} 大佐，『解析的整数論に関するノート』，2019年9月17日，第2節（数論的関数）．
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,58 @@
+\lecture{数論的関数とM\"obius反転}
+\statement{定義}{（数論的関数）} $\N\to\mathbb C$ の写像を数論的関数と呼ぶ．$f(1)=1$ で $\gcd(m,n)=1$ なら $f(mn)=f(m)f(n)$ となるものを乗法的と呼ぶ．条件を全 $m,n$ に広げたものを完全乗法的と呼ぶ．
+\statement{命題}{（約数和）} $\sigma_k(n)=\sum_{d\mid n}d^k$ ($k\ge0$) は乗法的で，
+\[
+ \sigma_k(n)=\prod_{p^e\parallel n}(1+p^k+\cdots+p^{ek}).
+\]
+ここで $p^e\parallel n$ は $v_p(n)=e>0$ を表す．特に $\tau(n)=\sigma_0(n)=\prod(e+1)$ である．
+\proofhead 互いに素な $m,n$ の任意の約数 $d\mid mn$ は $d_1\mid m,d_2\mid n$ の積に一意に分解されるので和が積になる．素数冪の場合は約数が $1,p,\ldots,p^e$ である．\proofend
+\statement{例題}{（完全数）} $2^r-1$ が素数なら $n=2^{r-1}(2^r-1)$ は $\sigma_1(n)=2n$ を満たす．実際 $\sigma_1(2^{r-1})=2^r-1$，$\sigma_1(2^r-1)=2^r$．例えば $6,28,496$ である．
+\statement{定理}{（偶数完全数の分類）} 偶数 $n$ が $\sigma_1(n)=2n$ を満たすなら $n=2^{r-1}(2^r-1)$，$2^r-1$ は素数である．
+\proofhead $n=2^{r-1}m$ ($m$ 奇数，$r\ge2$) と書くと $(2^r-1)\sigma_1(m)=2^r m$ である．従って $2^r-1\mid m$．$m=(2^r-1)k$ とすれば $\sigma_1(m)=2^rk=m+k$．$m$ と $k$ は異なる約数である．他に約数がないので1が $k$ となり，$m$ は素数である．\proofend
+\statement{定義}{（Dirichlet積）} 数論的関数の積を
+\[
+ (f*g)(n)=\sum_{d\mid n}f(d)g(n/d)
+\]
+と定める．$\varepsilon(1)=1$，$\varepsilon(n)=0$ ($n>1$) とし，$\mathbf1(n)=1$ とする．
+\statement{命題}{（Dirichlet積の環）} 通常の加法と $*$ によって数論的関数全体は可換環をなし，単位元は $\varepsilon$ である．乗法的関数の積は乗法的である．
+\proofhead 可換性は約数 $d$ と $n/d$ の交換による．結合性は両方の括り方を $abc=n$ なる正整数三つ組についての $\sum f(a)g(b)h(c)$ に展開すればよい．単位元の性質は定義から従う．乗法性は互いに素な $m,n$ の約数の一意な積分解を用いて和を二つに分離する．\proofend
+\statement{命題}{（逆元の判定）} $f$ がDirichlet積に関する単元であることは $f(1)\ne0$ と同値である．
+\proofhead $f*g=\varepsilon$ なら $f(1)g(1)=1$．逆に $g(1)=1/f(1)$ とし，$n>1$ について
+\[
+ g(n)=-\frac1{f(1)}\sum_{\substack{d\mid n\\d>1}} f(d)g(n/d)
+\]
+と順次定める．右辺には $n$ より小さい引数しか現れないので一意に構成でき，定義から $f*g=\varepsilon$ である．\proofend
+\statement{定義}{（M\"obius関数）} $\mu(1)=1$，平方因子を持つ $n$ では0，異なる $r$ 個の素数の積では $(-1)^r$ とする．明らかに乗法的である．
+\statement{定理}{（M\"obius反転）} $\mu*\mathbf1=\varepsilon$ である．従って
+\[
+ F(n)=\sum_{d\mid n} f(d)\quad\Longleftrightarrow\quad
+ f(n)=\sum_{d\mid n}\mu(d)F(n/d).
+\]
+\proofhead $\mu*\mathbf1$ は乗法的で，素数冪 $p^e$ ($e>0$) では $1-1=0$．よって $\varepsilon$ に等しい．$F=\mathbf1*f$ に $\mu$ を掛ければ右辺，逆に $\mathbf1$ を掛ければ左辺が従う．\proofend
+\statement{例題}{（Euler関数の反転）} $\sum_{d\mid n}\varphi(d)=n$．実際 $1\le a\le n$ を $\gcd(a,n)=n/d$ で分類すると各組は $\varphi(d)$ 個である．反転により
+\[
+ \varphi(n)=\sum_{d\mid n}\mu(d)\frac nd.
+\]
+この式を素因数分解で展開すれば第3回の積公式を再び得る．
+\statement{例題}{（互いに素な整数の計数）} $1\le k\le X$ で $\gcd(k,n)=1$ の個数は
+\[
+ \sum_{d\mid n}\mu(d)\left\lfloor\frac Xd\right\rfloor
+\]
+である．$\sum_{d\mid\gcd(k,n)}\mu(d)$ は互いに素なとき1，それ以外は0となるので全 $k$ について和を取る．主項は $X\varphi(n)/n$，誤差の絶対値は $2^{\#\{p:p\mid n\}}$ 以下である（各床関数の誤差は1未満）．
+\statement{命題}{（乗法的関数の逆元）} 乗法的な $f$ のDirichlet逆元 $g$ は乗法的である．
+\proofhead 各素数 $p$ について $g(p^e)$ を逆元の漸化式で定め，$h(n)=\prod_{p^e\parallel n}g(p^e)$ とおく．$h$ は乗法的である．$f*h$ も乗法的で，素数冪では漸化式により $f*h=\varepsilon$ となる．従って全ての $n$ で成り立ち，逆元の一意性から $g=h$ である．\proofend
+\statement{例題}{（完全乗法的関数の逆元）} $f$ が完全乗法的なら $f*(\mu f)=\varepsilon$ である（$\mu f$ は通常の点ごとの積）．実際 $(f*(\mu f))(n)=f(n)\sum_{d\mid n}\mu(d)$ であり，$n=1$ で1，それ以外は0．例えば $f(n)=n^k$ の逆元は $\mu(n)n^k$ である．
+\statement{定理}{（Jordanの関数）} $k\ge1$ とし，$J_k(n)$ を法 $n$ の $k$ 個の剰余類の組で $\gcd(a_1,\ldots,a_k,n)=1$ を満たすものの個数とする．
+\[
+ J_k(n)=\sum_{d\mid n}\mu(d)(n/d)^k
+ =n^k\prod_{p\mid n}(1-p^{-k}),\quad
+ \sum_{d\mid n}J_k(d)=n^k.
+\]
+\proofhead 全ての組を共通最大公約数 $n/d$ により分類する．$a_i=(n/d)b_i$ と書くと $b_i$ は法 $d$ の剰余類で，共通最大公約数が1となる．よって第三式を得る．M\"obius反転により第一式，乗法性または素因数の部分集合による展開で第二式が従う．$k=1$ ではEuler関数に戻る．\proofend
+\statement{例題}{（格子点の互いに素性）} $1\le a,b\le N$ で $\gcd(a,b)=1$ となる組の個数 $C(N)$ は
+\[
+ C(N)=\sum_{d=1}^N\mu(d)\lfloor N/d\rfloor^2
+\]
+である．各組の指示関数を $\sum_{d\mid a,b}\mu(d)$ と表し，有限和の順を交換する．さらに $C(N)/N^2$ は $\sum_{d\ge1}\mu(d)/d^2$ に収束する．実際 $d\le M$ の有限個の項は各々収束し，$d>M$ の項は絶対値が $\sum_{d>M}d^{-2}$ 以下である．$M\to\infty$ とすればよい．この極限は素数の情報を含んでおり，後続の解析的整数論の出発点となる．
+\statement{問}{（反転）} $\sum_{d\mid n}\mu(d)^2=2^{\#\{p:p\mid n\}}$ を示せ．
+\statement{問}{（約数関数）} $\tau*\mu=\mathbf1$ を示せ．
