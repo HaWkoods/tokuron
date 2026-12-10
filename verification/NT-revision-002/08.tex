@@ -1,0 +1,36 @@
+\lecture{平方剰余の相互法則}
+前回のGaussの補題は平方剰余を剰余の配置によって判定した．本回ではその配置を格子点の個数に直し，二つの奇素数の役割を交換する公式を導く．
+\statement{定理}{（第二補充法則）} 奇素数 $p$ に対して
+\[
+ \leg2p=(-1)^{(p^2-1)/8}.
+\]
+\proofhead Gaussの補題を $a=2$ に適用する．$1\le j\le h=(p-1)/2$ では $2j<p$ なので，$2j>p/2$ となるものは $j>p/4$ である．その個数は $h-\lfloor p/4\rfloor$．$p=8m+r$ ($r=1,3,5,7$) に分けるとこの数の偶奇は順に $0,1,1,0$ となり，$(p^2-1)/8$ の偶奇と一致する．\proofend
+\statement{補題}{（Eisensteinの床関数表示）} $a$ が正の奇数で $p\nmid a$ なら
+\[
+ \leg ap=(-1)^{\sum_{j=1}^{(p-1)/2}\lfloor aj/p\rfloor}.
+\]
+\proofhead $aj=pq_j+r_j$ ($1\le r_j<p$) と書く．Gaussの補題における符号付き代表を $\epsilon_j s_j$ とすれば $r_j=\epsilon_js_j+p\delta_j$，ここで $\delta_j=1$ は $\epsilon_j=-1$ のとき，それ以外は0である．従って法2で $aj\equiv q_j+s_j+\delta_j$ となる．$a$ は奇数，$s_j$ は $j$ の置換なので全 $j$ について足すと $\sum q_j\equiv\sum\delta_j\pmod2$ を得る．Gaussの補題を適用する．\proofend
+\statement{定理}{（平方剰余の相互法則）} 相異なる奇素数 $p,q$ に対して
+\[
+ \leg qp\leg pq=(-1)^{\frac{p-1}{2}\frac{q-1}{2}}.
+\]
+\proofhead $h=(p-1)/2,k=(q-1)/2$ とし，格子点 $(i,j)$ ($1\le i\le h,1\le j\le k$) を数える．$qi=pj$ となる点はない．実際 $p\mid i$ となって矛盾する．$pj<qi$ となる点の個数は $\sum_{i=1}^h\lfloor qi/p\rfloor$ である．$qi/p$ は整数でなく，かつ $qi/p<q/2=k+1/2$ なので床関数が数える正整数 $j$ はすべて $j\le k$ を満たす．反対の不等式 $qi<pj$ となる点の個数は $\sum_{j=1}^k\lfloor pj/q\rfloor$ である．従って二つの和の合計は $hk$．前補題を二回用いると所要の積の式が従う．\proofend
+\statement{例題}{（大きな素数に対する剰余判定）} $\leg{37}{101}$ を計算する．両素数は $1\pmod4$ なので
+\[
+ \leg{37}{101}=\leg{101}{37}=\leg{27}{37}
+ =\leg3{37}=\leg{37}3=1.
+\]
+従って $x^2\equiv37\pmod{101}$ は解をもつ．相互法則は分母の素数を小さくする点でEuclidの算法に似ている．
+\statement{命題}{（3と5の剰余判定）} $p>3$ の素数なら $\leg3p=1$ は $p\equiv\pm1\pmod{12}$ と同値である．$p>5$ なら $\leg5p=1$ は $p\equiv\pm1\pmod5$ と同値である．
+\proofhead $\leg3p=(-1)^{(p-1)/2}\leg p3$ であり，$p$ の法12での類 $1,5,7,11$ を調べると結論を得る．5の場合は符号が常に正なので $\leg p5$ と等しく，法5の非零平方は $1,4$ である．\proofend
+\statement{例題}{（合同類による可解性）} $x^2\equiv-3\pmod p$ ($p>3$) は $\leg{-3}p=\leg p3$ なので $p\equiv1\pmod3$ のとき可解である．さらに $x^2+x+1\equiv0\pmod p$ と同じ判定である．後者は $x^3=1,x\ne1$ と同値なので単元群の位数からも説明できる．
+\statement{命題}{（特定合同類の素数の無限性）} $1\pmod4$ および $3\pmod4$ の素数はそれぞれ無限に存在する．
+\proofhead $1\pmod4$ の素数が有限個 $p_1,\ldots,p_r$ と仮定し $A=2\prod p_i$，$N=A^2+1$ とする．$N$ は奇数であり，その各素因数 $q$ は $A^2\equiv-1\pmod q$ を満たすから第一補充法則により $q\equiv1\pmod4$．しかし $q\nmid A$ で既存の素数とは異なる．$3\pmod4$ の場合は $N=4\prod p_i-1$ とすれば $N\equiv3\pmod4$ なので少なくとも一つの素因数が $3\pmod4$ であり，それは既存のどの $p_i$ とも異なる．\proofend
+\statement{命題}{（平方剰余による二次形式の合同条件）} $d$ が正の平方因子を持たない整数（平方因子とは1より大きい平方数）であり，奇素数 $p\nmid d$ とする．$p$ が $x^2-dy^2$ を割り $p\nmid y$ なら $\leg dp=1$ である．逆に $\leg dp=1$ なら $p\mid x^2-dy^2$ かつ $p\nmid xy$ となる組が存在する．
+\proofhead $y$ の逆元を法 $p$ で取ると $(xy^{-1})^2\equiv d$ である．逆には $d$ の平方根 $x$ を取り $y=1$ とすればよい．特に $\leg dp=-1$ なら $p\mid x^2-dy^2$ から $p\mid x,y$ が従い，ノルムの素因数分解に制約を課す．\proofend
+\statement{例題}{（$x^2+5y^2$ の素因数）} $p\ne2,5$ に対し，$p\mid x^2+5y^2$ で $\gcd(x,y)=1$ なら $\leg{-5}p=1$ が必要である．相互法則から $\leg{-5}p=(-1)^{(p-1)/2}\leg p5$．法20の単元を調べると $p\equiv1,3,7,9\pmod{20}$ が必要となる．例えば3は合同条件を満たすが $x^2+5y^2=3$ の整数解は存在しない．合同条件は一般の二次形式の表示問題の十分条件にはならないことに注意する．
+\statement{命題}{（$1$ 型の合同類の素数）} 任意の素数 $\ell$ に対して $p\equiv1\pmod\ell$ となる素数 $p$ は無限に存在する．
+\proofhead 有限個 $p_1,\ldots,p_r$ しかないと仮定し $A=\ell\prod_i p_i$，$N=1+A+\cdots+A^{\ell-1}$ とする．$N>1$ で $N\equiv1\pmod{\ell}$ および $N\equiv1\pmod{p_i}$ である．その素因数 $q$ は $A$ を割らない．$(A-1)N=A^\ell-1$ により法 $q$ の $A$ の位数は $\ell$ の約数である．$A\equiv1\pmod q$ なら $N\equiv\ell\pmod q$ なので $q=\ell$ となるが，$q\nmid A$ と矛盾する．よって位数は $\ell$ であり $\ell\mid q-1$．しかも $q$ は既存の $p_i$ とは異なる．\proofend
+\statement{例題}{（相互法則による非剰余）} $p\equiv3\pmod8$ のとき $\leg{-2}p=\leg{-1}p\leg2p=1$ である．$p\equiv5\pmod8$ のとき $-2$ は非剰余となる．例えば $x^2+2y^2$ の原始的な表示に現れる奇素因数は $1,3\pmod8$ に限られる．
+\statement{問}{（相互法則）} $\leg{29}{113}$ と $\leg{-14}{71}$ を求めよ．
+\statement{問}{（無限性）} $1\pmod3$ の素数が無限にあることを $N=A^2+A+1$ の素因数を用いて示せ．

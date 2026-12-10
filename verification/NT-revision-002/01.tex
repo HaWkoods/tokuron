@@ -1,0 +1,52 @@
+\lecture{整除性と整数の付値}
+環論で得た一般論を整数に特殊化する．本講では $\N=\{1,2,\ldots\}$ とし，最大公約数は非負のものを取る．第1--6回で整除性・合同式・単元群と数論的関数，第7--10回で平方剰余と素数冪への持ち上げ，第11--15回で整数解の構成および局所条件の限界を調べる．
+\statement{命題}{（整数の素因数分解）} 任意の整数 $n>1$ は素数の積に順序を除いて一意に分解される．
+\proofhead 環論「Euclid整域はPID」「PIDはUFD」を適用する．実際，$\Z$ では $b\ne0$ に対して $a=qb+r$, $0\le r<|b|$ とできるので Euclid 整域である．単元は $\pm1$ であるから正の既約元は素数に一致する．\proofend
+\statement{定義}{（素数付値）} 素数 $p$ と零でない整数 $a$ に対して $v_p(a)=\max\{k\ge0:p^k\mid a\}$ とおく．$v_p(0)=+\infty$ とする（有限値との和・大小比較は拡張整数の意味で行う）．零でない有理数には $v_p(a/b)=v_p(a)-v_p(b)$ と拡張する．
+\statement{命題}{（付値の性質）} $v_p(xy)=v_p(x)+v_p(y)$，$v_p(x+y)\ge\min(v_p(x),v_p(y))$ であり，後式は二つの付値が異なるなら等号となる．ここで $x,y\in\Q$ とする．
+\proofhead 素因数分解の一意性が積の式を与え，$ab'=a'b$ から有理数への拡張も良定義である．整数について $x=p^ru,y=p^sv$ ($p\nmid uv$)，$r\le s$ と書く．和は $p^r(u+p^{s-r}v)$ であり，$r<s$ なら括弧内は $p$ で割れない．有理数の場合は共通分母を掛ければ同じ論証が適用できる．\proofend
+\statement{系}{（整除性と付値）} 正整数 $a,b$ に対し $a\mid b$ と全素数で $v_p(a)\le v_p(b)$ は同値である．また
+\[
+ v_p(\gcd(a,b))=\min(v_p(a),v_p(b)),\quad
+ v_p(\lcm(a,b))=\max(v_p(a),v_p(b)).
+\]
+従って $\gcd(a,b)\lcm(a,b)=ab$ である．
+\statement{例題}{（有理数の平方）} 正有理数 $r$ が有理数の平方である必要十分条件は全ての $v_p(r)$ が偶数となることである．
+\solutionhead 必要性は積の公式から明らかである．十分性は $r=\prod p^{2e_p}=(\prod p^{e_p})^2$ による．例えば $\sqrt{6}$ は有理数でない．さらに整数 $D>0$ が平方数でなければ $\sqrt D$ は無理数である．
+\statement{定理}{（Legendreの階乗公式）} $n\ge1$ に対し
+\[
+ v_p(n!)=\sum_{j\ge1}\left\lfloor\frac{n}{p^j}\right\rfloor.
+\]
+\proofhead $v_p(n!)=\sum_{m=1}^n v_p(m)$ である．$v_p(m)$ は $p,p^2,\ldots$ のうち $m$ を割るものの個数である．和の順を交換すると $p^j$ の倍数は $\lfloor n/p^j\rfloor$ 個ある．$p^j>n$ では零なので有限和である．\proofend
+\statement{例題}{（階乗の末尾）} $100!$ の十進表示末尾の零の数は $\min(v_2(100!),v_5(100!))=20+4=24$ である．$v_2\ge50$ だから小さい方は $v_5$ となる．同じ計算により任意の底 $b=\prod p^{e_p}$ について末尾の零の数は $\min_{p\mid b}\lfloor v_p(n!)/e_p\rfloor$ である．
+\statement{命題}{（桁和と二項係数）} $0\le k\le n$ を整数とし，$s_p(n)$ を非負整数 $n$ の $p$ 進表示の桁の和とする．
+\[
+ v_p(n!)=\frac{n-s_p(n)}{p-1},\quad
+ v_p\binom nk=\frac{s_p(k)+s_p(n-k)-s_p(n)}{p-1}.
+\]
+\proofhead $n=\sum_{i=0}^r a_ip^i$ ($0\le a_i<p$) と書くと $\lfloor n/p^j\rfloor=\sum_{i\ge j}a_ip^{i-j}$ である．これを階乗公式に入れて $\sum_{j=1}^i p^{i-j}=(p^i-1)/(p-1)$ を用いる．第二式は三つの階乗の差である．\proofend
+\statement{系}{（繰り上がりと整除性）} $v_p\binom nk$ は $k+(n-k)$ を $p$ 進法で加える際の繰り上がりの回数に等しい．
+\proofhead 各桁で $a_i+b_i+c_{i-1}=d_i+pc_i$ と書く．$c_i\in\{0,1\}$，両端の繰り上がりは零である．全桁で足すと $\sum(a_i+b_i-d_i)=(p-1)\sum c_i$ となる．\proofend
+\statement{例題}{（中心二項係数）} $\binom{2n}{n}$ は $n\ge1$ なら偶数である．実際 $s_2(2n)=s_2(n)$ なので付値は $s_2(n)\ge1$ である．特に $n$ が2の冪なら付値は1である．
+\statement{命題}{（Euclidの素数無限性の強化）} 任意の有限な素数集合 $S$ に対し，$S$ に属さない素因数を持つ正整数 $N>1$ であって全 $p\in S$ に対し $N\equiv1\pmod p$ となるものが存在する．
+\proofhead $N=1+\prod_{p\in S}p$ とすればよい．$N$ の素因数が $S$ の元なら $N-(N-1)=1$ を割ることになり矛盾する．この議論は後に特定の合同類に属する素数の無限性に変形できる．\proofend
+\statement{定理}{（Lucasの定理）} $0\le k\le n$ とし，$n=\sum_i n_ip^i,k=\sum_i k_ip^i$ を $p$ 進表示とする．このとき
+\[
+ \binom nk\equiv\prod_i\binom{n_i}{k_i}\pmod p
+\]
+である（$k_i>n_i$ のとき右辺のその因子は0とする）．
+\proofhead 素数 $p$ について $0<j<p$ なら $p\mid\binom pj$ である．従って剰余体上の多項式として $(1+X)^p=1+X^p$ となり，これを反復して $(1+X)^{p^i}=1+X^{p^i}$ である．よって
+\[
+ (1+X)^n=\prod_i(1+X^{p^i})^{n_i}
+\]
+が剰余体上で成立する．右辺の各項の指数は $\sum_i b_ip^i$ ($0\le b_i\le n_i<p$) である．$p$ 進表示の一意性から指数 $k$ を持つ項は $b_i=k_i$ の場合に限る．係数を比較すればよい．\proofend
+\statement{例題}{（Pascal三角形の非零成分）} $0\le k\le n$ に対し $\binom nk$ が $p$ で割れないものは $\prod_i(n_i+1)$ 個である．実際，各 $k_i$ が $0,\ldots,n_i$ のいずれかであれば各桁の二項係数は $p$ と互いに素であり，それ以外ではLucasの定理から零となる．例えば $n=100=1100100_2$ では奇数となる成分は $2^3=8$ 個である．さらに $0\le n<p^r$ の全ての行を合わせると，非零成分の数は
+\[
+ \left(\sum_{j=0}^{p-1}(j+1)\right)^r
+ =\left(\frac{p(p+1)}2\right)^r
+\]
+となる．各桁について $n_i$ と $k_i$ の選択が独立であることによる．
+\statement{命題}{（二項係数による素数の特徴）} $n>1$ について，$n$ が素数であることは $n$ が全ての $\binom nk$ ($1\le k<n$) を割ることと同値である．
+\proofhead 素数の場合は階乗公式から明らかである．$n$ が合成数なら素因数 $p<n$ を選ぶ．$\binom np=(n/p)\binom{n-1}{p-1}$ であり，後者の二項係数の分子は $n-1,\ldots,n-(p-1)$，分母は $(p-1)!$ だからいずれにも $p$ の因子がない．従って $v_p(\binom np)=v_p(n)-1$ となり $n$ は割らない．\proofend
+\statement{問}{（階乗付値）} $\binom{100}{50}$ の2および5に関する付値を求めよ．
+\statement{問}{（付値と有理数）} $r\in\Q^\times$ が整数である必要十分条件が全ての $v_p(r)\ge0$ であることを示せ．
