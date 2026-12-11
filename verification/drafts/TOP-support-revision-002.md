@@ -1,0 +1,7 @@
+# 位相空間論：台・コンパクト台の増補（改訂確認候補02、2026-12-11）
+
+- 旧正式版原稿 `38f0c7cc76d241fbee5b8c5a2c0846529b08d070` と旧正式PDF・台帳を維持。23頁改訂確認版の固定原稿 `6f5b5a945690580be203a5380b08bc5fcd781e64` を基に `verification/drafts/TOP/main.tex` に保存（blob `850c8e80d9a9277402fbaf20810511242ff303fc`）。
+- 第4回末尾に定義4.11（台）、命題4.12（台と局所的な零性）、例4.13（零点と台の区別）、第11回末尾に定義11.11（コンパクト台・C_c）、命題11.12（Hausdorff空間での判定）、例11.13（コンパクト台の例）を増補。旧139 ID・全15回・30問を維持し、新規6件を追加。番号移動なし。候補台帳 `verification/drafts/TOP/knowledge.json` は新原稿の145件について番号・名称・本文・証明・行範囲・blob・明示的内部参照を同期。先行科目の版差・全体の意味監査は未完。
+- Google Drive 提供 Bott–Tu, Differential Forms in Algebraic Topology, Springer 1982, Chapter I §1, p.18, “Compact Supports” の実本文で位相空間上の連続関数の台の定義を確認。Mathlib固定版 fc4f59e577feb1a4956671bc04ac18aaaf8cd842（Lean 4.36.0）の Mathlib/Topology/Algebra/Support.lean（blob d44b0bffaebeb07ddf32a77a91d6a453bfde2279、L45–54, L185以降, L215以降）および Mathlib/Topology/ContinuousMap/CompactlySupported.lean（blob c7f746347bca21e26d1ecf8ce539b9470cf3b5b4、L30–55）を確認。tsupport は非零集合の閉包で連続性不要、HasCompactSupport は台のコンパクト性、C_c は連続性を課す。連続性不要の定義を採用し、局所零性は既習の閉包判定、Hausdorff空間でのコンパクト台判定は既習のコンパクト集合の閉性と閉部分空間のコンパクト性から独自に説明した。
+- 先行開発コード `verification/drafts/TOP-support-development.lean` を保存。現在の環境は platex/dvipdfmx を利用できるが lean/lake は PATH にない。コード実行・公理監査および全増補対象の形式化・独立査読は未完。旧版の検証を新規項目に流用しない。
+- ローカル git ls-remote は DNS 解決失敗。既設の Build lecture PDFs は正式PDFを再生成するため、候補専用ビルド経路を使用し旧正式PDFを保護する。ビルド成功・全頁目視検査・実測頁数・公開版とのblob照合は別途記録。正式完成版ではない。
