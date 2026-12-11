@@ -1,0 +1,26 @@
+\lecture{準素分解}
+整域でない環のイデアルを素イデアルそのものの積に分解できるとは限らない．代わりに，素イデアルの冪に似た性質をもつ準素イデアルを使う．
+\statement{定義}{（準素イデアル）} 真イデアル $Q$ が準素であるとは，$xy\in Q,\ x\notin Q$ ならばある $n\ge1$ に対して $y^n\in Q$ となることである．
+\statement{命題}{（準素イデアルの根基）} $Q$ が準素なら $\mathfrak p=\sqrt Q$ は素イデアルである．このとき $Q$ を $\mathfrak p$ 準素という．
+\proofhead $xy\in\sqrt Q,\ x\notin\sqrt Q$ とする．ある $r$ について $x^ry^r\in Q$ であり $x^r\notin Q$ だから，ある $s$ に対して $y^{rs}\in Q$ である．従って $y\in\sqrt Q$．\proofend
+\statement{例題}{（素イデアルの冪）} $\Z$ では $(p^n)$ は $(p)$ 準素である．しかし素イデアルの冪が常に準素とは限らない．
+\solutionhead $A=k[X,Y]/(XY)$ で $P=(\bar X)$ は素イデアルである．$\bar X\bar Y=0\in P^2$ かつ $\bar X\notin P^2$ だが $\bar Y$ のどの正冪も $P^2$ に属さない．従って $P^2$ は準素でない．
+\statement{定義}{（既約イデアル）} 真イデアル $I$ が，$I$ を真に含む二つのイデアルの交わりとして表せないとき，既約イデアルという．
+\statement{補題}{（Noether環の既約分解）} Noether環の任意の真イデアルは有限個の既約イデアルの交わりに表せる．
+\proofhead 表せない真イデアルがあれば，Noether性によりそれらの中の極大元 $I$ を取れる．$I$ は既約ではないので $I=J\cap K$，$I\subsetneq J,K$ と書ける．極大性により $J,K$ は有限個の既約イデアルの交わりであり，その全ての交わりが $I$ を表す．矛盾である．\proofend
+\statement{補題}{（既約イデアルは準素）} Noether環の既約イデアルは準素である．
+\proofhead 商を取って $I=0$ の場合に帰着する．$xy=0$，$x\ne0$ とし，$y$ は冪零でないと仮定する．$\Ann(y)\subset\Ann(y^2)\subset\cdots$ は停止するので $\Ann(y^n)=\Ann(y^{n+1})$ なる $n$ を取る．$z\in(x)\cap(y^n)$ なら $z=ax=by^n$ と書ける．$yz=0$ なので $by^{n+1}=0$，従って $by^n=0$ となる．よって $(x)\cap(y^n)=0$ だが両イデアルは非零である．既約性に反する．\proofend
+\statement{定理}{（準素分解の存在）} Noether環の任意の真イデアルは有限個の準素イデアルの交わりである．
+\proofhead 直前の二補題を合成する．\proofend
+\statement{命題}{（同じ根基をもつ成分の合併）} 有限個の $\mathfrak p$ 準素イデアルの交わりは $\mathfrak p$ 準素である．
+\proofhead 根基は有限交わりと両立する．$xy$ が全成分に属し $x$ が少なくとも一つの成分に属さなければ，その成分の準素性から $y\in\mathfrak p$．各成分に対して適当な $y$ の冪が属し，指数の最大を取れば交わりに属する．\proofend
+\statement{定義}{（最小準素分解）} 準素分解 $I=\bigcap_{i=1}^r Q_i$ が最小であるとは，根基 $\mathfrak p_i=\sqrt{Q_i}$ が互いに異なり，どの成分も省けないことである．前命題と冗長成分の除去により最小分解を選べる．
+\statement{定理}{（根基の一意性）} 最小準素分解の根基 $\mathfrak p_i$ の集合は分解の選択によらない．
+\proofhead $(I:x)=\{a:ax\in I\}$ とおく．$x\in Q_i$ なら $(Q_i:x)=A$，そうでなければ $\sqrt{(Q_i:x)}=\mathfrak p_i$ である．後者は $a^n x\in Q_i,\ x\notin Q_i$ なら $a\in\mathfrak p_i$ となることと，逆包含から従う．従って $\sqrt{(I:x)}$ は $x\notin Q_i$ なる $i$ の $\mathfrak p_i$ の交わりである．この交わりが素なら，積 $\prod_i\mathfrak p_i$ が交わりに含まれるので，その素イデアルはある一つの $\mathfrak p_i$ と一致する．逆に成分 $Q_i$ の非冗長性により $x\in\bigcap_{j\ne i}Q_j\setminus Q_i$ を選べ，$\sqrt{(I:x)}=\mathfrak p_i$ となる．よって根基全体は $I$ のみから決まる．\proofend
+\statement{例題}{（埋め込まれた素イデアル）} $k[X,Y]$ において
+\[
+ (X^2,XY)=(X)\cap(X^2,Y).
+\]
+\solutionhead 右辺に属する多項式は $X$ の倍数であり，$Y=0$ と置くと $X^2$ の倍数になるので左辺に属する．逆包含は明らか．第二成分の商は $k[X]/(X^2)$ で，非単元はすべて冪零だから準素である．根基は $(X,Y)$ で，最小素イデアル $(X)$ を真に含む．根基 $\sqrt I=(X)$ だけからはこの成分の存在は見えない．
+\statement{問}{（準素イデアルの局所化）} $Q$ が $\mathfrak p$ 準素で $S\cap\mathfrak p=\varnothing$ なら $S^{-1}Q$ が $S^{-1}\mathfrak p$ 準素であることを示せ．
+\statement{問}{（冪と準素性）} $k[X,Y]$ で $(X,Y)^n$ が $(X,Y)$ 準素であることを示せ．

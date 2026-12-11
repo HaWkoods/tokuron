@@ -1,0 +1,37 @@
+\medskip\noindent\textbf{イデアル進完備化}
+\statement{定義}{（イデアル進完備化）} $A$ 加群 $M$ とイデアル $I$ に対し
+\[
+ \widehat M=\{(x_n)_{n\ge1}\in\prod_{n\ge1}M/I^nM:
+             x_{n+1}\equiv x_n\pmod {I^nM}\}
+\]
+を $I$ 進完備化という．ここで合同の意味は自然な商写像によって $x_{n+1}$ が $x_n$ に移ることである．演算は成分ごとに定める．$M=A$ では環 $\widehat A$ が得られ，$\widehat M$ は成分ごとの積による $\widehat A$ 加群である．
+\statement{命題}{（完備化への自然写像）} $\eta_M:M\to\widehat M$，$m\mapsto(m+I^nM)_n$ は $A$ 線形で，核は $\bigcap_{n\ge1} I^nM$ である．$A$ がNoether，$M$ が有限生成，$I\subset J(A)$ なら単射となる．
+\proofhead 核の等式は各成分の零判定である．後半は本回のKrull intersection theoremによる．\proofend
+\statement{定理}{（完備化の完全性）} Noether環 $A$ とイデアル $I$ に対し，有限生成加群の短完全列 $0\to L\to M\to N\to0$ を $I$ 進完備化して得られる列
+\[
+ 0\to\widehat L\to\widehat M\to\widehat N\to0
+\]
+も短完全列である．
+\proofhead $L\subset M$ とみなし $N=M/L$ とする．$F_n=L\cap I^nM$ とおけば各 $n$ で
+\[
+ 0\to L/F_n\to M/I^nM\to N/I^nN\to0
+\]
+が完全である．整合的な列の集合を取ったとき，左の単射性と中央の完全性は各成分の完全性から従う（中央の核の各成分は左の一意な成分に持ち上がり，その一意性により整合する）．右の全射性を示すには，$N/I^nN$ の整合列 $(y_n)$ に対し順次 $M/I^nM$ の整合的な持ち上げ $(x_n)$ を選ぶ．$x_n$ の代表元 $m$ を選び，$y_{n+1}$ の代表元 $v\in N$ との差 $v-\bar m$ は $I^nN$ に属する．$I^nM\to I^nN$ は全射だから，その差を $z\in I^nM$ に持ち上げて $x_{n+1}=m+z+I^{n+1}M$ とすればよい．
+残る問題は $L/F_n$ の整合列が $\widehat L$ と同型であることである．$I^nL\subset F_n$ であり，Artin--Reesの補題よりある $c$ について $F_{n+c}=I^nF_c\subset I^nL$ となる．従って $\widehat L$ の第 $n$ 成分を $L/F_n$ に写す対応と，$L/F_n$ の整合列の第 $n+c$ 成分を $L/I^nL$ に写す対応が定まり，整合性により互いに逆である．以上から短完全性を得る．\proofend
+\statement{定理}{（完備化とテンソル積）} $A$ がNoether環で $M$ が有限生成なら自然写像
+\[
+ \widehat A\otimes_A M\longrightarrow\widehat M,
+ \quad (a_n)_n\otimes m\longmapsto(a_n(m+I^nM))_n
+\]
+は同型である．
+\proofhead 有限表示 $A^b\xrightarrow f A^a\to M\to0$ を取る（第6回）．$A^b\to\im f$ と $0\to\im f\to A^a\to M\to0$ を完備化すると，前定理によって $\widehat{A^b}\to\widehat{A^a}\to\widehat M\to0$ が完全である．有限直和の完備化は成分ごとの定義により完備化の有限直和に等しい．従って $\widehat{A^b}=\widehat A^b$，$\widehat{A^a}=\widehat A^a$ と同一視できる．一方テンソル積の右完全性によって $\widehat A\otimes A^b\to\widehat A\otimes A^a\to\widehat A\otimes M\to0$ も完全であり，最初の二つは同じ係数行列による $\widehat A^b\to\widehat A^a$ である．従って余核が同型であり，生成元上での確認によりその同型は表示の自然写像に一致する．\proofend
+\statement{例題}{（形式的冪級数環）} $k[T]$ の $(T)$ 進完備化は $k[[T]]$ に同型である．
+\solutionhead 第 $n$ 成分 $k[T]/(T^n)$ の元は次数 $n$ 未満の多項式で一意に表される．整合性は各次数の係数が以後一定であることを意味するから，整合列を係数列に移す写像は一対一対応である．演算は係数ごとの和とCauchy積に一致する．
+\statement{例題}{（$p$ 進整数環）} 素数 $p$ に対し $\Z_p=\widehat\Z$（$(p)$ 進完備化）とおく．各元は一意に整合列
+\[
+ \left(\sum_{j=0}^{n-1}a_jp^j+p^n\Z\right)_{n\ge1},
+ \qquad 0\le a_j<p
+\]
+で表される．
+\solutionhead $\Z/p^n\Z$ の標準代表元の $p$ 進展開を考える．整合性は最初の $n$ 個の桁が一致することに等しい．通常の整数はその剰余類の整合列によって $\Z_p$ に埋め込まれる（$\bigcap_n p^n\Z=0$）．ここでは環としての構成までとし，付値・位相体としての発展は代数的整数論で扱う．
+\statement{問}{（完備化と商）} Noether環 $A$，有限生成加群 $M$，部分加群 $L\subset M$ に対し $\widehat{M/L}\simeq\widehat M/\widehat L$ を示せ．右辺では自然な単射で $\widehat L$ を $\widehat M$ に含めている．

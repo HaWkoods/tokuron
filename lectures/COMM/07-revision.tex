@@ -1,0 +1,19 @@
+\medskip\noindent\textbf{有限平坦加群と忠実平坦性}
+\statement{補題}{（有限表示と関係加群）} 有限表示加群 $M$ に対する任意の有限自由加群からの全射 $f:F\to M$ の核は有限生成である．
+\proofhead 有限表示を与える全射 $g:G\to M$（$G$ は有限自由，$L=\ker g$ は有限生成）を取る．自由基底の像を選ぶことにより $u:F\to G,v:G\to F$ で $gu=f,fv=g$ を満たすものが存在する．$x\in\ker f$ なら $u(x)\in L$，また $f(1-vu)=0$ であり
+\[
+ x=v(u(x))+(1-vu)(x).
+\]
+従って $\ker f=v(L)+(1-vu)(F)$ である．右辺は有限生成である．\proofend
+\statement{定理}{（局所環上の有限表示平坦加群）} 局所環 $(A,\mathfrak m)$ 上の有限表示平坦加群 $M$ は有限自由である．特にNoether局所環上の有限生成平坦加群は自由である．
+\proofhead 剰余体 $k=A/\mathfrak m$ 上の $M/\mathfrak mM$ の基底を持ち上げ，第7回の最小生成元数の定理によって全射 $F=A^r\to M$ を得る．$K$ を核とすれば前補題より有限生成であり，$F/\mathfrak mF\to M/\mathfrak mM$ は同型なので $K\subset\mathfrak m F$．
+平坦性より $\mathfrak m\otimes M\to A\otimes M=M$ は単射である．$x\in K\cap\mathfrak m F$ を $\mathfrak m\otimes F$ の元 $y$ の像として表す．$y$ の $\mathfrak m\otimes M$ における像は $M$ への写像で零となるので，単射性により零である．テンソル積の右完全性から $y$ は $\mathfrak m\otimes K$ の像であり，従って $x\in\mathfrak m K$ となる．逆包含は明らかだから $K\cap\mathfrak m F=\mathfrak m K$．$K\subset\mathfrak m F$ より $K=\mathfrak m K$ であり，中山の補題から $K=0$．よって $M\simeq A^r$．Noether環では有限生成加群は有限表示であるから後半も従う．\proofend
+\statement{系}{（有限表示平坦加群の局所自由性）} 可換環上の有限表示加群 $M$ が平坦であることと，$\Spec A$ の各点の基本開近傍で有限自由になることは同値である．このとき階数は局所定数である．
+\proofhead 平坦なら第5回の局所判定と前定理で各 $M_{\mathfrak p}$ が自由になる．有限表示を局所化しても有限表示なので，第5回の局所自由性の開性により基本開近傍で同じ階数の自由加群になる．逆にそのような近傍があれば各点で局所化した加群は自由ゆえ平坦であり，平坦性の局所判定を適用する．階数は基本開近傍の各点の剰余体でテンソル積を取った次元に等しいので局所定数である．\proofend
+\statement{定義}{（忠実平坦加群）} 平坦 $A$ 加群 $P$ で，任意の $A$ 加群 $N$ について $N\otimes_A P=0$ なら $N=0$ となるものを忠実平坦という．
+\statement{命題}{（忠実平坦性の判定）} 平坦加群 $P$ が忠実平坦であることと，任意の極大イデアル $\mathfrak m$ に対して $P/\mathfrak mP\ne0$ であることは同値である．
+\proofhead 必要性は $N=A/\mathfrak m$ を取ればよい．逆に $N\ne0$ とし $0\ne x\in N$ を選ぶ．$I=\Ann(x)$ は真イデアルであり $A/I\simeq Ax\subset N$ である．$I$ を含む極大イデアル $\mathfrak m$ に対し $P/IP$ は $P/\mathfrak mP$ に全射するので非零である．平坦性によって $(A/I)\otimes P$ は $N\otimes P$ に単射するから $N\otimes P\ne0$．\proofend
+\statement{系}{（完全性の検出）} 忠実平坦加群 $P$ に対し，$L\xrightarrow f M\xrightarrow g N$ が複体（$gf=0$）であるとき，中央での完全性は $P$ とのテンソル積を取った列の完全性と同値である．
+\proofhead 平坦性により核・像・商がテンソル積と両立するため，テンソル積後の $\ker/\im$ は $(\ker g/\im f)\otimes P$ である．忠実性によりこれが零となることは $\ker g/\im f=0$ と同値である．\proofend
+\statement{例題}{（局所化と忠実平坦性）} $\Z\to\Q$ は平坦だが忠実平坦でない．一方 $A\to A[T]$ は忠実平坦である．
+\solutionhead $\Q$ は局所化であり，$(\Z/p\Z)\otimes\Q=0$ となる．$A[T]$ は基底 $1,T,T^2,\ldots$ をもつ自由加群であり，$N\otimes A[T]\simeq N^{(\mathbb N)}$ は $N$ を直和因子として含む．

@@ -1,0 +1,19 @@
+\medskip\noindent\textbf{代数の表示とスカラーの変更}
+\statement{命題}{（表示の基底変換）} $B$ を可換 $A$ 代数，$C=A[X_1,\ldots,X_n]/I$ とする．このとき
+\[
+ B\otimes_A C\simeq B[X_1,\ldots,X_n]/I B[X_1,\ldots,X_n]
+\]
+である．右辺のイデアルは $I$ の各係数を構造準同型で $B$ に移した多項式によって生成される．
+\proofhead $A$ 代数の準同型 $C\to D$ は，$I$ の関係式を満たす $n$ 個の元を選ぶことと同値である（RING-T-8.22, RING-T-9.21）．$D$ が $B$ 代数であれば，この条件は $B$ 係数の同じ関係式を満たすことに等しい．従って右辺は $C$ と $B$ からの両準同型をもつ可換代数の普遍性を満たし，テンソル積の普遍性によって一意な同型を得る．具体的には $b\otimes\bar f\mapsto b\overline{f_B}$ であり，逆は係数 $b$ を $b\otimes1$，変数 $X_i$ を $1\otimes\bar X_i$ に送って定める．\proofend
+\statement{例題}{（係数を変えると分解が変わる）} $C=\Z[X]/(X^2+1)$ とする．
+\solutionhead $\Q\otimes_\Z C$ は $\Q[X]/(X^2+1)$ で体となる．一方 $\mathbb F_5\otimes_\Z C\simeq\mathbb F_5\times\mathbb F_5$ であり，$\mathbb F_2\otimes_\Z C\simeq\mathbb F_2[X]/((X+1)^2)$ は非零冪零元 $\bar X+1$ をもつ．同じ方程式でも係数環を変えると素イデアルの数や冪零性が変化する．
+\statement{命題}{（スカラー拡大の反復）} 環準同型 $A\to B\to C$ と $A$ 加群 $M$ に対し
+\[
+ C\otimes_B(B\otimes_A M)\simeq C\otimes_A M .
+\]
+\proofhead $c\otimes(b\otimes m)\mapsto cb\otimes m$ は関係式を保つから良定義である．逆写像は $c\otimes m\mapsto c\otimes(1\otimes m)$ である．$b$ の作用を $C$ 側へ移すテンソル積の関係式により両者は逆である．\proofend
+\statement{命題}{（直和因子の平坦性）} $P\oplus Q$ が平坦なら $P,Q$ も平坦である．
+\proofhead 任意の単射をテンソル積で移した写像は，直和の同型により二つの写像の直和となる．直和写像が単射なら各成分も単射である．\proofend
+\statement{例題}{（平坦でも自由とは限らない）} $A=k\times k$ の加群 $P=k\times0$ を考える．
+\solutionhead $A=P\oplus(0\times k)$ は自由加群なので $P$ は平坦である．しかし二つの極大イデアルに対する剰余体でスカラー拡大すると，一方では次元1，他方では次元0になる．自由加群なら任意の剰余体へのスカラー拡大は同じ基底濃度をもつから，$P$ は自由でない．
+\statement{問}{（商環の平坦性の必要条件）} $A/I$ が平坦なら $I/I^2=0$ であることを $I\hookrightarrow A$ にテンソル積を適用して示せ．

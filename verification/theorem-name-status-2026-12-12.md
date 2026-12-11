@@ -20,3 +20,7 @@
 ## 公開反映
 
 既刊5科目について上記検査済み候補PDFと対応原稿・台帳を同一コミットで main の docs/pdf-revised/ に反映。既存正式版は保持。COMMは再組版・検査待ち。
+
+## COMM 定理名修正版の公開反映
+
+Actions run 48865905875 再実行成功。検査済み39頁PDF f920f6623c60c29227ad2afe6ee4229d7dbfd7ec を docs/pdf-revised/COMM.pdf に掲載。原稿・台帳・旧稿保持。詳細は drafts/COMM-pdf-revision-003.md。

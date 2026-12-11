@@ -1,0 +1,23 @@
+\medskip\noindent\textbf{一般の有限生成加群の随伴素イデアル}
+\statement{定義}{（随伴素イデアル集合）} $A$ 加群 $M$ について $\operatorname{Ass}_A M=\{\mathfrak p\in\Spec A:\mathfrak p=\Ann(x)\text{ for some }0\ne x\in M\}$ とおく．$M=A/I$ の場合は本回の定義に一致する．
+\statement{補題}{（極大消去イデアル）} $A$ がNoetherで $M\ne0$ なら $\operatorname{Ass}_A M\ne\varnothing$ である．
+\proofhead 非零元の消去イデアルの中で極大なもの $\mathfrak p=\Ann(x)$ を取る．$abx=0$，$bx\ne0$ なら $\Ann(bx)$ は $\mathfrak p$ を含み，極大性によって等しい．従って $a\in\mathfrak p$ であり，$\mathfrak p$ は素イデアルである．\proofend
+\statement{命題}{（短完全列と随伴素イデアル）} 短完全列 $0\to L\to M\to N\to0$ に対し
+\[
+ \operatorname{Ass}L\subset\operatorname{Ass}M
+ \subset\operatorname{Ass}L\cup\operatorname{Ass}N.
+\]
+\proofhead $L$ を部分加群とみなせば第一の包含は明らか．$\mathfrak p=\Ann(x)$ が素であるとき $Ax\simeq A/\mathfrak p$ である．$Ax\cap L=0$ なら $Ax$ は $N$ に埋め込まれ，$\mathfrak p\in\operatorname{Ass}N$．そうでなければ $Ax\cap L$ の非零元 $ax$ を取ると $a\notin\mathfrak p$ なので素性から $\Ann(ax)=\mathfrak p$．従って $\mathfrak p\in\operatorname{Ass}L$．\proofend
+\statement{定理}{（素因子フィルトレーションと有限性）} Noether環上の有限生成加群 $M$ は有限列 $0=M_0\subsetneq\cdots\subsetneq M_r=M$ で $M_i/M_{i-1}\simeq A/\mathfrak p_i$（$\mathfrak p_i$ は素）となるものをもち，$\operatorname{Ass}M$ は有限集合である．
+\proofhead $M/M_i\ne0$ なら極大消去イデアルの補題により素イデアルを消去イデアルとする非零元がある．その生成する巡回部分加群を $M_{i+1}$ として逆像で持ち上げる．$M$ はNoetherなので真の昇鎖は有限段階で停止し，その段階で $M_i=M$ である．$A/\mathfrak p$ の非零元の消去イデアルは全て $\mathfrak p$ だから，前命題を反復して $\operatorname{Ass}M\subset\{\mathfrak p_1,\ldots,\mathfrak p_r\}$ となる．\proofend
+\statement{系}{（零因子と随伴素イデアル）} Noether環 $A$ 上の加群 $M$ について，$M$ 上の乗法が非単射となる元 $a\in A$ 全体は $\bigcup_{\mathfrak p\in\operatorname{Ass} M}\mathfrak p$ に一致する．
+\proofhead $a$ が非零元を消すなら $\ker(a:M\to M)$ は非零加群であり，極大消去イデアルの補題によりその随伴素イデアルが存在する．それは $a$ を含み，$M$ の随伴素イデアルでもある．逆は定義による．\proofend
+\statement{定理}{（随伴素イデアルの局所化）} $A$ がNoether環なら
+\[
+ \operatorname{Ass}_{S^{-1}A}(S^{-1}M)
+ =\{S^{-1}\mathfrak p:\mathfrak p\in\operatorname{Ass}_A M,\
+                      S\cap\mathfrak p=\varnothing\}.
+\]
+\proofhead $\Ann(x)=\mathfrak p$ が $S$ と交わらないなら $x/1\ne0$ であり，分数の零判定から $\Ann(x/1)=S^{-1}\mathfrak p$．逆に $\mathfrak q=\Ann(x/s)$ が素であればその縮小 $\mathfrak p$ は素で $S$ と交わらない．$s$ は単元なので $\mathfrak q=\Ann(x/1)$ でもある．$\mathfrak p=(a_1,\ldots,a_r)$ とし，各 $a_i(x/1)=0$ を消す $t_i\in S$ を取って $t=\prod_i t_i$ と置く．$\mathfrak p\subset\Ann(tx)$ となる．$btx=0$ なら局所化して $b(x/1)=0$ となるので逆包含も成立する．$tx\ne0$（局所化が非零）だから $\mathfrak p\in\operatorname{Ass}M$．\proofend
+\statement{系}{（台の極小点）} Noether環上の有限生成加群 $M$ に対し，$\Supp M$ の包含に関する極小素イデアルは $\operatorname{Ass}M$ に属する．
+\proofhead $\mathfrak p$ をそのような極小元とする．$M_{\mathfrak p}\ne0$ なので随伴素イデアルが存在し，局所化定理により $\mathfrak q\in\operatorname{Ass}_A M$，$\mathfrak q\subset\mathfrak p$ に対応する．$\mathfrak q=\Ann(x)$ なら $x/1\ne0$ in $M_{\mathfrak q}$ であるから $\mathfrak q\in\Supp M$．極小性より $\mathfrak q=\mathfrak p$．\proofend

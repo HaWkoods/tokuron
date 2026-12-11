@@ -1,0 +1,29 @@
+\lecture{加群の局所化と局所判定}
+環の局所化を加群にも適用する．局所化の本質は，局所化後の等式がある分母を掛けたもとの等式に帰着することにある．
+\statement{定義}{（加群の局所化）} $(m,s)\sim(n,t)$ を $\exists u\in S,\ u(tm-sn)=0$ によって定める．第4回と同様の交差積の計算により同値関係となり，同値類 $m/s$ は
+\[
+ m/s+n/t=(tm+sn)/(st),\qquad (a/s)(m/t)=am/(st)
+\]
+で $S^{-1}A$ 加群をなす．これを $S^{-1}M$ と書く．
+\statement{命題}{（写像の局所化）} $f:M\to N$ に対し $S^{-1}f(m/s)=f(m)/s$ が良定義な準同型である．また $m/s=0$ と，ある $u\in S$ に対して $um=0$ となることは同値である．
+\proofhead 同値関係の等式に $f$ を施すと線形性により同じ証人が使える．零の判定は定義による．\proofend
+\statement{定理}{（局所化の完全性）} $L\xrightarrow f M\xrightarrow g N$ が $M$ で完全ならば，局所化した列も完全である．単射・全射も保たれる．
+\proofhead $gf=0$ なので像は核に含まれる．$g(m)/s=0$ なら $ug(m)=0$ となる $u\in S$ がある．従って $um=f(l)$ となる $l$ があり，$m/s=f(l)/(us)$ は像に属する．単射の場合は $f(m)/s=0$ から $f(um)=0$，従って $um=0$ を得る．全射なら分子を持ち上げればよい．\proofend
+\statement{系}{（局所化は商と両立する）} $S^{-1}(M/L)\simeq S^{-1}M/S^{-1}L$．また有限個の部分加群の和・交わりは局所化と両立する．
+\proofhead 短完全列を局所化すれば商の等式を得る．和は分母をそろえて示す．交わりは $M\to M/L\oplus M/N$ の核が $L\cap N$ であることと完全性から従う．\proofend
+\statement{定理}{（局所化とテンソル積）} $S^{-1}A\otimes_A M\simeq S^{-1}M$ であり，$(a/s)\otimes m\mapsto am/s$ を満たす．従って $S^{-1}A$ は平坦である．
+\proofhead 右辺は双線形なので線形写像を誘導する．全射は $m/s$ の表示から従う．分母をそろえることでテンソル積の任意の元は $(1/s)\otimes m$ と書ける．その像が零なら $um=0$ となる $u\in S$ があり，
+\[
+ (1/s)\otimes m=(1/(su))\otimes um=0
+\]
+となる．従って単射でもある．平坦性は局所化の完全性による．\proofend
+\statement{定理}{（消滅の局所判定）} $M=0$ と，すべての極大イデアル $\mathfrak m$ に対し $M_{\mathfrak m}=0$ となることは同値である．
+\proofhead $m\ne0$ が存在すれば消去イデアル $\Ann(m)=\{a:am=0\}$ は真である．これを含む極大イデアル $\mathfrak m$ を取れば，$m/1=0$ は $\Ann(m)$ に属する $s\notin\mathfrak m$ の存在を意味し矛盾する．\proofend
+\statement{系}{（写像の局所判定）} 加群準同型 $f$ が単射，全射，同型であるかどうかは，すべての極大イデアルで局所化した写像によって判定できる．
+\proofhead 核と余核が局所化と両立し，それぞれの消滅を上の定理で判定できる．\proofend
+\statement{定義}{（加群の台）} $\Supp M=\{\mathfrak p\in\Spec A:M_{\mathfrak p}\ne0\}$ とする．
+\statement{命題}{（有限生成加群の台）} $M$ が有限生成なら $\Supp M=V(\Ann M)$ である．
+\proofhead $\Ann M\not\subset\mathfrak p$ なら $\Ann M$ の元で局所化後に可逆になるものがあり，$M_{\mathfrak p}=0$．逆に $M_{\mathfrak p}=0$ とし，生成元 $m_1,\ldots,m_r$ の各々を消す $s_i\notin\mathfrak p$ を選ぶ．積 $s_1\cdots s_r$ は全加群を消し，$\mathfrak p$ に属さない．\proofend
+\statement{例題}{（有限生成性が必要な理由）} $M=\bigoplus_{p\ {\rm prime}}\Z/p\Z$ では $\Ann M=0$ であるが $M_{(0)}=0$．各元は有限個の成分しかもたないから非零整数で消される．従って $(0)$ は $V(\Ann M)$ に属するが台に属さない．
+\statement{問}{（整数加群の台）} $\Z/60\Z$ の台を求めよ．
+\statement{問}{（局所的なイデアルの一致）} 任意の極大イデアル $\mathfrak m$ で $I_{\mathfrak m}=J_{\mathfrak m}$ なら $I=J$ であることを $(I+J)/I$ と $(I+J)/J$ に適用して示せ．

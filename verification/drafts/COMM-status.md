@@ -29,3 +29,7 @@
 ## 定理名の表記改訂（2026-12-12）
 
 新規規約に基づく名称修正を原稿 commit 0b0d441fbc27da3b587122e54e6fddf1ad2d79ec と台帳 commit 0d5c44a1c89adc02ad6b7ec158aae65782f06cef に保存。5定理等と問1件、参照を改訂。281知識IDと数学的主張を保持。[横断点検記録](../theorem-name-status-2026-12-12.md)。[候補組版 run 48865905875](https://github.com/HaWkoods/tokuron/actions/runs/48865905875) は最新確認時実行中、改訂後PDF検査未完。第2稿のPDFは引き続き保持する。
+
+## 定理名修正版の公開
+
+Actions再実行成功、A4 39頁・281項目、PDF blob f920f6623c60c29227ad2afe6ee4229d7dbfd7ec。docs/pdf-revised/COMM.pdf に改訂確認版として掲載。詳細は COMM-pdf-revision-003.md。正式完成条件未充足。

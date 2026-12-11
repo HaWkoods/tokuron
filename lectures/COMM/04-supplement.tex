@@ -1,0 +1,18 @@
+\medskip\noindent\textbf{局所化の反復と開集合}
+\statement{命題}{（飽和）} 乗法的集合 $S$ に対し
+\[
+ S^{\rm sat}=\{a\in A:\exists b\in A,\ ab\in S\}
+\]
+とおく．これは乗法的集合であり，$a\in S^{\rm sat}$ と $a/1$ が $S^{-1}A$ の単元であることは同値である．
+\proofhead $ab\in S$ なら $a/1$ の逆元は $b/(ab)$ である．逆に $a/1$ に逆元 $b/t$ があれば，ある $u\in S$ で $u(ab-t)=0$ となり，$a(ub)=ut\in S$ である．積の性質も定義から明らかである．従って局所化は可逆にする元を $S^{\rm sat}$ へ拡大しても変わらない（普遍性による）．\proofend
+\statement{命題}{（局所化の反復）} $S,T$ を $A$ の乗法的集合とする．$ST=\{st:s\in S,t\in T\}$ とおくと
+\[
+ T^{-1}(S^{-1}A)\simeq (ST)^{-1}A
+\]
+となる．左辺で $T$ は $S^{-1}A$ における像を意味する．
+\proofhead どちらの環も $S,T$ の元をすべて可逆にする．$st$ が単元なら可換性から $s,t$ も単元であり，逆も成り立つ．従って両辺が満たす普遍性は同一である．特に $(A_f)_g\simeq A_{fg}$ となる．\proofend
+\statement{定理}{（基本開集合のスペクトル）} 標準準同型 $A\to A_f$ は $\Spec A_f$ と $D(f)\subset\Spec A$ との同相を誘導する．
+\proofhead 素イデアル対応によって縮小は $D(f)$ への全単射である．連続性は第1回の準同型のスペクトル写像から得られる．逆写像の連続性を示すため $A_f$ のイデアル $J$ を取る．$J=I A_f$（$I=J\cap A$）だから $V(J)$ の像は $V(I)\cap D(f)$ に一致し，相対閉集合である．よって同相となる．特に $D(f)$ も準コンパクトである．\proofend
+\statement{例題}{（交わらない二つの成分）} $A=k[X,Y]/(XY)$ とする．
+\solutionhead $A_{\bar X}$ では $\bar X$ が単元となるので $\bar Y=0$．従って $A_{\bar X}\simeq k[X,X^{-1}]$ である．同様に $A_{\bar Y}\simeq k[Y,Y^{-1}]$ である．$D(\bar X)\cap D(\bar Y)=D(0)=\varnothing$ であるが，両者の和集合は全体でなく，原点 $(\bar X,\bar Y)$ が残る．局所化は成分を分離する一方，交点の情報を失うことがある．
+\statement{問}{（局所化と冪零元）} $A_f=0$ となることと $f$ が冪零であることの同値性を示せ．

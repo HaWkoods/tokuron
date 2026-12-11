@@ -1,0 +1,29 @@
+\lecture{離散付値環}
+整数環を素数 $p$ で局所化すると，非零元は $p$ の冪と単元の積に一意に分解される．この性質を一般の整域で捉える．
+\statement{定義}{（離散付値）} 体 $K$ の乗法群 $K^\times$ から $\Z$ への全射 $v$ で
+\[
+ v(xy)=v(x)+v(y),\qquad
+ v(x+y)\ge\min\{v(x),v(y)\}\quad(x+y\ne0)
+\]
+を満たすものを離散付値という．$v(0)=\infty$ と約束する．
+\statement{定義}{（離散付値環）} 離散付値 $v$ に対して $A=\{x\in K:v(x)\ge0\}$ を離散付値環といい，$v(\pi)=1$ なる元 $\pi$ を素元または一様化元という．
+\statement{命題}{（離散付値環の構造）} 離散付値環 $A$ は局所整域で，唯一の極大イデアルは $\mathfrak m=(\pi)$ である．任意の非零イデアルは一意に $(\pi^n)$（$n\ge0$）と表される．
+\proofhead 付値の公理から $A$ は部分環である．非零元 $a\in A$ が単元であることと $v(a)=0$ は同値であり，非単元全体は $(\pi)$ に一致する．非零イデアル $I$ に対して $v(a)$（$a\in I\setminus0$）の最小値 $n$ を取る．$v(a)=n$ なら $a=\pi^nu$（$u$ は単元）なので $\pi^n\in I$．また全ての $b\in I$ は $v(b)\ge n$ であり $\pi^n$ で割れる．よって $I=(\pi^n)$．\proofend
+\statement{系}{（Noether性と整閉性）} 離散付値環は1次元の整閉Noether局所整域である．
+\proofhead 非零イデアルが単項生成なのでPIDであり，第6回，第9回，第11回からNoether性，整閉性，次元1が従う．商体は $K$ である（$x\notin A$ なら $x^{-1}\in A$）．\proofend
+\statement{定理}{（離散付値環の特徴付け）} 1次元Noether局所整域 $(A,\mathfrak m)$ について，次は同値である．
+\begin{enumerate}
+ \item $A$ は離散付値環である．
+ \item $A$ は整閉である．
+ \item $\mathfrak m$ は単項イデアルである．
+ \item $\dim_{A/\mathfrak m}\mathfrak m/\mathfrak m^2=1$．
+\end{enumerate}
+\proofhead (1)から(2)は前系．(2)から(3)を示す．$0\ne a\in\mathfrak m$ を取る．$(a)$ を含む素イデアルは $\mathfrak m$ のみなので $\sqrt{(a)}=\mathfrak m$．第8回から $\mathfrak m^n\subset(a)$ となる最小の正整数 $n$ がある．$b\in\mathfrak m^{n-1}\setminus(a)$ を選ぶと $z=b/a$ は $A$ に属さないが $z\mathfrak m\subset A$ である．もし $z\mathfrak m\subset\mathfrak m$ なら，有限生成加群 $\mathfrak m$ 上の乗法 $z$ に第7回の行列式技巧を適用して $p(z)\mathfrak m=0$ となるモニック多項式を得る．$\mathfrak m$ に非零元があり商体は体なので $p(z)=0$．整閉性に反する．よって $z\mathfrak m$ は $A$ の真でないイデアル，すなわち $A$ である．従って $\mathfrak m=(z^{-1})$ である．
+(3)から(1)：$\mathfrak m=(\pi)$ とする．任意の非零非単元 $x$ に対して $\mathfrak m^r\subset(x)$ となる $r$ がある．もし $x\in(\pi^{r+1})$ なら $\pi^r=cx=c\pi^{r+1}d$ となり，消去して $1=c\pi d$ となるので矛盾．従って $x$ が属する $(\pi^j)$ の最大指数 $j$ があり，$x=\pi^ju$ で $u$ は単元となる．単元には $j=0$ を割り当てる．商体の非零元に $v(x/y)=j(x)-j(y)$ と定めると，積と分解指数の一意性から良定義であり，和の不等式は共通の小さい指数の冪を括り出せば得られる．$v(\pi)=1$ なので全射で，$A=\{v\ge0\}$ である．
+(3)と(4)の同値は第7回の最小生成元数の定理による．$\mathfrak m\ne0$ なのでその次元は0ではない．\proofend
+\statement{例題}{（整数の $p$ 進付値）} $\Z_{(p)}$ は離散付値環である．
+\solutionhead $q\in\Q^\times$ を $p^n a/b$（$p\nmid ab$）と表し $v_p(q)=n$ とする．積の公式と和の不等式は指数を括り出せば明らかであり，$v_p(p)=1$．非負付値の元はちょうど分母が $p$ で割れない有理数である．
+\statement{例題}{（尖点の局所環）} $k[t^2,t^3]_{(t^2,t^3)}$ は1次元Noether局所整域だが離散付値環ではない．
+\solutionhead $k[t^2]\subset k[t^2,t^3]$ は整拡大なので次元1．$t$ は整だが局所化後も含まれない．実際，$t=a(t)/s(t)$ なら $ts(t)=a(t)$ だが $s$ は定数項非零であり，左辺の次数1の係数は非零，右辺では0となる．
+\statement{問}{（形式的冪級数）} $k[[t]]$ が離散付値環であることを最低次の指数から示せ．
+\statement{問}{（分数イデアル）} 離散付値環 $A$ の商体 $K$ の非零有限生成 $A$ 部分加群が $\pi^n A$（$n\in\Z$）の形になることを示せ．

@@ -1,0 +1,32 @@
+\lecture{加群のテンソル積}
+線形代数学 II では有限次元ベクトル空間のテンソル積と普遍性（LIN2-D-2.18, LIN2-T-2.19）を考えた．可換環上では基底をもたない加群にも適用できる構成が必要になる．環論の自由加群と商加群の普遍性（RING-T-11.4, RING-T-10.6）を用いる．
+\statement{定義}{（双線形写像）} $A$ 加群 $M,N,P$ に対し，写像 $b:M\times N\to P$ が各変数について $A$ 線形であるとき双線形という．
+\statement{定理}{（テンソル積の構成と普遍性）} $A$ 加群 $M,N$ に対し，双線形写像 $\tau:M\times N\to T$ で次を満たすものが存在し，そのような組 $(T,\tau)$ は一意な同型を除いて一意である．任意の $A$ 加群 $P$ と双線形写像 $b:M\times N\to P$ に対して $b=\widetilde b\circ\tau$ なる線形写像 $\widetilde b:T\to P$ が一意に存在する．
+\proofhead $F=A^{(M\times N)}$ とし，標準基底を $[m,n]$ と記す．次の元を生成元とする部分加群 $L$ を取る．
+\[
+\begin{aligned}
+ &[m+m',n]-[m,n]-[m',n],\\
+ &[m,n+n']-[m,n]-[m,n'],\\
+ &[am,n]-a[m,n],\quad [m,an]-a[m,n].
+\end{aligned}
+\]
+$T=F/L$，$\tau(m,n)=[m,n]+L$ とすれば双線形である．$b$ を自由加群の線形写像に延長すると $L$ を零に送るため商に降りる．一意性は $\tau(m,n)$ が $T$ を生成することによる．二つの組が普遍性をもてば，互いの双線形写像から両方向の線形写像が得られ，その合成は生成元上恒等なので互いに逆である．\proofend
+\statement{定義}{（純テンソル）} 上の $T$ を $M\otimes_A N$，$\tau(m,n)$ を $m\otimes n$ と記す．全要素は純テンソルの有限和である．ただし一つの純テンソルで表せるとは限らない．
+\statement{命題}{（準同型のテンソル積）} $f:M\to M'$，$g:N\to N'$ に対し $(f\otimes g)(m\otimes n)=f(m)\otimes g(n)$ を満たす線形写像が一意に存在する．合成および恒等写像と両立する．
+\proofhead 右辺は $(m,n)$ について双線形である．合成の等式は純テンソル上の値の一致から従う．\proofend
+\statement{命題}{（基本同型）} 自然な線形同型
+\[
+ M\otimes_A N\simeq N\otimes_A M,\quad
+ A\otimes_A M\simeq M,\quad
+ (M\oplus N)\otimes_A P\simeq(M\otimes_A P)\oplus(N\otimes_A P)
+\]
+が存在する．
+\proofhead 最初は $m\otimes n\mapsto n\otimes m$ とその逆を普遍性で定める．第二は $a\otimes m\mapsto am$ と $m\mapsto1\otimes m$ である．第三は $(m,n)\otimes p\mapsto(m\otimes p,n\otimes p)$ とし，逆向きは各成分の包含写像から得た写像の和とする．いずれも生成元上で逆であることが確かめられる．\proofend
+\statement{命題}{（結合則）} $(M\otimes_A N)\otimes_A P\simeq M\otimes_A(N\otimes_A P)$ であり，$(m\otimes n)\otimes p\mapsto m\otimes(n\otimes p)$ を満たす．
+\proofhead $p$ を固定すれば $(m,n)\mapsto m\otimes(n\otimes p)$ は双線形なので $M\otimes N$ 上の線形写像を与える．その写像の値が $p$ について線形であることは純テンソル上で確認できる．従って二度目の普遍性から所要の写像を得る．逆も同様に三つの変数の順序を保って構成し，生成元上で合成を確かめる．\proofend
+\statement{例題}{（純テンソルの和）} $k^2\otimes_k k^2\simeq k^4$ において $e_1\otimes e_1+e_2\otimes e_2$ は純テンソルではない．
+\solutionhead $u\otimes v$ を行列 $uv^{\mathsf T}$ に移す双線形写像から線形同型が得られる（双線形展開により四つの $e_i\otimes e_j$ が生成し，像の四つの行列単位は一次独立である）．純テンソルの像の階数は高々1だが，与えられた和の像は単位行列である．
+\statement{例題}{（自由加群のテンソル積）} $A^r\otimes_A A^s\simeq A^{rs}$ である．
+\solutionhead 直和と $A\otimes M\simeq M$ の同型を有限回適用する．基底は $e_i\otimes e_j$ である．
+\statement{問}{（零テンソル）} $\Z/2\Z\otimes_\Z\Z/3\Z=0$ を示せ．
+\statement{問}{（双線形写像の計算）} 行列の積が誘導する線形写像 $M_n(k)\otimes_k M_n(k)\to M_n(k)$ は全射であることと，$n>1$ なら単射でないことを示せ．

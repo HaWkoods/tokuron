@@ -1,0 +1,10 @@
+\medskip\noindent\textbf{中山の補題の応用}
+\statement{命題}{（剰余体での全射判定）} $(A,\mathfrak m)$ を局所環，$N$ を有限生成加群，$f:M\to N$ を線形写像とする．誘導写像 $M/\mathfrak mM\to N/\mathfrak mN$ が全射なら $f$ も全射である．
+\proofhead 剰余体での全射性は $N=f(M)+\mathfrak mN$ と同値である．部分加群版中山の補題を適用すれば $N=f(M)$ である．この結論は $M$ が有限生成であることを要しない．\proofend
+\statement{命題}{（有限生成加群の全射自己準同型）} 可換環上の有限生成加群の全射自己準同型は同型である．この結論にNoether性は不要である．
+\proofhead $M$ の生成元 $m_1,\ldots,m_n$ を選ぶ．全射性により $m_i=f(\sum_j b_{ij}m_j)$ と書けるので $(E-fB)m=0$ となる．行列式技巧と同様に余因子行列を掛けると，定数項1の多項式 $q(T)=\det(E-TB)=1+Tg(T)$ について $q(f)=0$ である．よって $f(-g(f))=(-g(f))f=1_M$ となり，$f$ は可逆である．\proofend
+\statement{例題}{（有限階数自由加群の単射と全射）} $\Z\xrightarrow{2}\Z$ は同じ階数の自由加群間の単射だが，全射ではない．
+\solutionhead 一方，任意の非零可換環 $A$ 上で $A^n\to A^n$ が全射なら可逆である．これは上の命題からも従う．行列で見ると，各標準基底の原像を列に並べることで右逆行列 $B$ を得る．$AB=E$ から $\det A\det B=1$ となり，余因子公式により逆行列が存在する．単射だけでは行列式が単元になるとは限らない．
+\statement{命題}{（局所的な生成元の選択）} $M$ を有限生成加群，$\mathfrak p$ を素イデアルとする．$M_{\mathfrak p}$ が $r$ 元で生成されるなら，ある $s\notin\mathfrak p$ に対し $M_s$ も $r$ 元で生成される．
+\proofhead $M_{\mathfrak p}$ の生成元の分母を取り除いて $M$ の元 $x_1,\ldots,x_r$ を選べる（分母は単元である）．$N=\sum A x_i$ とすると $(M/N)_{\mathfrak p}=0$．有限生成加群の台の定理の証明より，ある $s\notin\mathfrak p$ で $s(M/N)=0$ となる．よって $(M/N)_s=0$，すなわち $M_s=N_s$．\proofend
+\statement{問}{（局所最小生成元数）} $M$ を有限生成加群とする．各 $\mathfrak p$ に対する $M_{\mathfrak p}$ の最小生成元数 $\mu(\mathfrak p)$ について，集合 $\{\mathfrak p:\mu(\mathfrak p)\le r\}$ が開集合となることを示せ．

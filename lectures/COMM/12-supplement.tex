@@ -1,0 +1,12 @@
+\medskip\noindent\textbf{準素成分の抽出と零因子}
+\statement{定理}{（準素分解の局所化）} $I=\bigcap_iQ_i$ を最小準素分解とし $\mathfrak p_i=\sqrt{Q_i}$ とする．$S\cap\mathfrak p_i\ne\varnothing$ なら $S^{-1}Q_i=S^{-1}A$，そうでなければ $S^{-1}Q_i$ は $S^{-1}\mathfrak p_i$ 準素で縮小は $Q_i$ に等しい．従って $S^{-1}I$ は $S$ と交わらない根基をもつ成分の拡大の交わりである．
+\proofhead $s\in S\cap\mathfrak p_i$ ならある $n$ に対し $s^n\in Q_i$ なので拡大は単位イデアルである．交わらない場合，$sa\in Q_i$（$s\in S$）なら $a\in Q_i$ でなければ $s\in\sqrt{Q_i}$ となり矛盾する．従って縮小は $Q_i$ である．さらに $(a/s)(b/t)\in S^{-1}Q_i$，$a/s\notin S^{-1}Q_i$ なら分母を払って $uab\in Q_i$（$u\in S$）を得る．$uab\in Q_i$ から $ab\in Q_i$，$a\notin Q_i$ から $b^n\in Q_i$ が従い，準素性を得る．根基の等式も分母を払うことで得られる．最後は局所化が有限交わりを保つことによる．\proofend
+\statement{系}{（孤立成分の一意性）} 最小準素分解に現れる $\mathfrak p_i$ が $I$ の上の極小素イデアルなら，成分 $Q_i$ は $IA_{\mathfrak p_i}$ の $A$ への縮小に等しい．
+\proofhead $\mathfrak p_i$ で局所化すると，残るのは $\mathfrak p_j\subset\mathfrak p_i$ の成分だけである．極小性と根基の相異性により $j=i$ に限る．前定理の縮小公式を適用する．\proofend
+\statement{定義}{（随伴素イデアル）} $A/I$ の非零元 $x+I$ の消去イデアル $(I:x)$ が素イデアルとなるとき，これを $A/I$ の随伴素イデアルという．
+\statement{定理}{（随伴素イデアルと準素分解）} Noether環における最小準素分解 $I=\bigcap_iQ_i$ の根基 $\mathfrak p_i$ はちょうど $A/I$ の随伴素イデアルである．また $A/I$ の零因子全体（零元を含む）は $\bigcup_i(\mathfrak p_i/I)$ である．同値に，$A/I$ 上の乗法が非単射となる $a\in A$ 全体は $\bigcup_i\mathfrak p_i$ である．
+\proofhead 随伴素イデアルがある根基に一致することは，根基の一意性の定理による．逆に，非冗長性から $x\notin Q_i$ かつ $x\in Q_j$（$j\ne i$）を取る．$J=(I:x)=(Q_i:x)$ は $\mathfrak p_i$ 準素である（$abx\in Q_i$ かつ $ax\notin Q_i$ なら $b\in\mathfrak p_i$）．$\sqrt J=\mathfrak p_i$ なので $\mathfrak p_i^n\subset J$ となる最小の $n\ge1$ を取れる．$y\in\mathfrak p_i^{n-1}\setminus J$ に対し $\mathfrak p_i\subset(J:y)$．逆に $ay\in J,\ y\notin J$ なら準素性から $a\in\mathfrak p_i$．従って $(I:xy)=(J:y)=\mathfrak p_i$ である．
+$a\notin\bigcup_i\mathfrak p_i$ なら $ax\in I$ から各 $Q_i$ の準素性によって $x\in I$ となる．逆に $a\in\mathfrak p_i=(I:z)$ なら $z\notin I$ かつ $az\in I$ である．これにより零因子の集合も得られる（零元を含めて考える）．\proofend
+\statement{例題}{（埋め込み成分の非一意性）} $k[X,Y]$ の $I=(X^2,XY)$ は任意の整数 $n\ge1$ に対し $I=(X)\cap(X^2,XY,Y^n)$ と分解できる．
+\solutionhead $(X^2,XY,Y^n)$ の根基は $(X,Y)$ である．商は局所環で極大イデアルは冪零なので準素性を得る．交わりに属する多項式は $X$ の倍数であり，$Y^n$ の項を含む部分も $X$ で割れるなら $XY$ に属するから，交わりは $I$ に等しい．孤立成分 $(X)$ は固定されるが埋め込まれた成分は変化する．
+\statement{問}{（零因子とprime avoidance lemma）} Noether環で零因子でない元を一つも含まないイデアルは，ある随伴素イデアルに含まれることを示せ．

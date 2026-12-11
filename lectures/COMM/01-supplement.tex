@@ -1,0 +1,20 @@
+\medskip\noindent\textbf{スペクトルの点と閉集合}
+\statement{命題}{（点の閉包）} $\mathfrak p\in\Spec A$ の閉包は $V(\mathfrak p)$ である．特に閉点は極大イデアルに一致する．
+\proofhead $\mathfrak p\in V(I)$ であることは $I\subset\mathfrak p$ と同値で，この条件から $V(\mathfrak p)\subset V(I)$ が従う．従って $\mathfrak p$ を含む最小の閉集合が $V(\mathfrak p)$ である．これが一点集合であることと，$\mathfrak p$ を真に含む素イデアルがないことは同値である．極大イデアルの存在定理を適用すれば閉点の特徴付けを得る．\proofend
+\statement{命題}{（準同型とスペクトル）} 環準同型 $f:A\to B$ は連続写像
+\[
+ f^*:\Spec B\to\Spec A,\qquad
+ \mathfrak q\longmapsto f^{-1}(\mathfrak q)
+\]
+を誘導する．$f$ が全射ならば $f^*$ は $V(\ker f)$ への同相写像である．
+\proofhead 素イデアルの逆像は素である．$I$ を $A$ のイデアルとすると $(f^*)^{-1}(V(I))=V(f(I)B)$ なので連続である．全射の場合，環論の剰余環のイデアル対応によって像は $V(\ker f)$ で一対一である．$B$ のイデアル $J$ に対して $f^*(V(J))=V(f^{-1}(J))$ が成り立つから，逆写像も連続である．\proofend
+\statement{定義}{（既約な閉集合）} 空でない位相空間 $X$ が二つの真閉集合の和集合にならないとき既約という．閉部分集合の既約性はその相対位相について考える．既約空間では任意の二つの空でない開集合が交わる．これは補集合を取れば定義と同値である．
+\statement{定理}{（既約閉集合と素イデアル）} $\Spec A$ の空でない閉集合 $V(I)$ が既約であることと $\sqrt I$ が素イデアルであることは同値である．
+\proofhead $\mathfrak p=\sqrt I$ が素なら $V(I)=V(\mathfrak p)$ である．二つの閉集合で覆われるなら，点 $\mathfrak p$ はそのいずれかに属し，その閉集合は $\mathfrak p$ の閉包全体を含む．従って真閉集合二つで覆えない．逆に $\sqrt I$ が素でないなら，$fg\in\sqrt I$ だが $f,g\notin\sqrt I$ となる元を取る．このとき
+\[
+ V(I)=V(I+(f))\cup V(I+(g))
+\]
+である．双方とも真部分集合である．例えば $f\notin\sqrt I$ なので，$I$ を含むが $f$ を含まない素イデアルが存在する．従って既約でない．\proofend
+\statement{例題}{（直積環のスペクトル）} $A=B\times C$ とする．
+\solutionhead $(1,0)(0,1)=0$ より，任意の素イデアルはどちらかの冪等元を含むが両方を含まない．従って素イデアルは $\mathfrak p\times C$ または $B\times\mathfrak q$ であり，$\Spec A$ は $\Spec B$ と $\Spec C$ の位相的直和である．二つの部分は $D((1,0))$ と $D((0,1))$ で，開かつ閉である．
+\statement{問}{（既約性と連結性）} 既約空間は連結であることを示し，連結で既約でないスペクトルの例を探せ．

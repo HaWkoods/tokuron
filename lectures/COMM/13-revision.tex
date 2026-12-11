@@ -1,0 +1,23 @@
+\medskip\noindent\textbf{次元論の完成：Krullの高さ定理}
+第11回の次元論に戻り，本回までに確立したArtin環と中山の補題を用いて高さを生成元数で評価する．
+\statement{定理}{（Krullの主イデアル定理）} Noether環 $A$ の主イデアル $(x)$ の上にある極小素イデアル $\mathfrak p$ に対して $\operatorname{ht}\mathfrak p\le1$ が成立する．
+\proofhead $\mathfrak p$ で局所化することで $(A,\mathfrak m)$ がNoether局所環で $\sqrt{(x)}=\mathfrak m$ の場合に帰着する（第4回，第11回）．このとき $A/(x)$ は零次元Noether環だからArtin環である．任意の素イデアル $\mathfrak q\subsetneq\mathfrak m$ を取り，$x\notin\mathfrak q$ に注意する．$Q_n=(\mathfrak q^n A_{\mathfrak q})\cap A$ と置くと $Q_n$ の $A/(x)$ における像の降鎖が停止する．従ってある $n\ge1$ について
+\[
+ Q_n+(x)=Q_{n+1}+(x)
+\]
+である．$a\in Q_n$ を $a=b+xc$（$b\in Q_{n+1}$）と書くと $xc\in Q_n$．$x$ は $A_{\mathfrak q}$ の単元だから $c\in Q_n$ である．よって $Q_n=Q_{n+1}+xQ_n$．Noether性から $Q_n/Q_{n+1}$ は有限生成であり，$x\in\mathfrak m$ なので中山の補題によって $Q_n=Q_{n+1}$ となる．$\mathfrak q$ で局所化すれば $\mathfrak q^nA_{\mathfrak q}=\mathfrak q^{n+1}A_{\mathfrak q}$，再び中山の補題から $\mathfrak q^nA_{\mathfrak q}=0$ を得る．従って $A_{\mathfrak q}$ の全素イデアルはその極大イデアルに一致し，$\operatorname{ht}\mathfrak q=0$ である．$\mathfrak m$ より真に小さい素イデアルは全て高さ0であるから $\operatorname{ht}\mathfrak m\le1$ となる．\proofend
+\statement{定理}{（Krullの高さ定理）} Noether環 $A$ の $r$ 元生成イデアル $I=(a_1,\ldots,a_r)$ の上にある極小素イデアル $\mathfrak p$ は $\operatorname{ht}\mathfrak p\le r$ を満たす．
+\proofhead $r=0$ は極小素イデアルの定義，$r=1$ は主イデアル定理である．$r-1$ 元以下の場合を仮定する．局所化により $\mathfrak p=\mathfrak m$，$\sqrt I=\mathfrak m$ としてよい．$\mathfrak m$ の真下の任意の素イデアルを取り，Noether性によって $\mathfrak m$ より真に小さい極大の素イデアル $\mathfrak q$ まで拡張する．$I\not\subset\mathfrak q$ だから番号を入れ替えて $a_r\notin\mathfrak q$ とする．$\mathfrak q+(a_r)$ を含む素イデアルは $\mathfrak m$ だけである．従って各 $i<r$ に対してある $n_i\ge1$ が存在して $a_i^{n_i}=b_i+c_i a_r$（$b_i\in\mathfrak q$）と書ける．$J=(b_1,\ldots,b_{r-1})$ と置けば $\sqrt{J+(a_r)}=\mathfrak m$ である．実際，$J+(a_r)$ を含む素イデアルは $a_i^{n_i}$ と $a_r$ を含むため $I$ を含む．
+$A/J$ において $\mathfrak m/J$ は主イデアル $(a_r+J)$ の上の極小素イデアルなので高さは高々1である．$\mathfrak q/J\subsetneq\mathfrak m/J$ から $\mathfrak q/J$ は高さ0，すなわち $\mathfrak q$ は $J$ の上の極小素イデアルである．帰納法から $\operatorname{ht}\mathfrak q\le r-1$．任意の真に小さい素イデアルがこのような $\mathfrak q$ に含まれるから，全ての $\mathfrak m$ で終わる有限鎖の長さは高々 $r$ である．\proofend
+\statement{系}{（次元と埋め込み次元）} Noether局所環 $(A,\mathfrak m)$，$k=A/\mathfrak m$ に対し
+\[
+ \dim A\le\dim_k(\mathfrak m/\mathfrak m^2)<\infty
+\]
+である．特にNoether局所環のKrull次元は有限である．
+\proofhead $\mathfrak m$ は有限生成であり，第7回の中山の補題によりその最小生成元数は $r=\dim_k(\mathfrak m/\mathfrak m^2)$ である．高さ定理を $I=\mathfrak m$，$\mathfrak p=\mathfrak m$ に適用し，第11回の局所次元公式を用いる．一般のNoether環の次元が有限であることはここからは従わない．\proofend
+\statement{定義}{（正則局所環）} Noether局所環 $(A,\mathfrak m)$ が正則であるとは $\dim A=\dim_{A/\mathfrak m}(\mathfrak m/\mathfrak m^2)$ が成り立つことをいう．
+\statement{例題}{（多項式環の原点）} $A=k[X_1,\ldots,X_r]_{(X_1,\ldots,X_r)}$ は正則局所環である．
+\solutionhead 極大イデアルの生成元は $X_1,\ldots,X_r$ なので高さ定理により次元は高々 $r$．鎖 $(0)\subsetneq(X_1)\subsetneq\cdots\subsetneq(X_1,\ldots,X_r)$ は局所化後も真の素イデアル鎖なので次元は $r$．第8回の随伴次数付き環の例（次数1）によって余接空間の次元も $r$ である．
+\statement{例題}{（非正則な局所環）} $k[X,Y]_{(X,Y)}/(XY)$ は正則でない．
+\solutionhead 第11回の計算から次元は1，埋め込み次元は2であり，両者が異なる．代数幾何学ではこの違いを局所的な特異性の判定に用いる．
+\statement{問}{（主イデアル定理の応用）} Noether整域 $A$ の非零非単元 $x$ に対し，$(x)$ の上の極小素イデアルの高さはちょうど1であることを示せ．

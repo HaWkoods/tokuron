@@ -1,0 +1,13 @@
+\medskip\noindent\textbf{有限表示と局所自由性}
+\statement{命題}{（Homの局所化）} $M$ が有限表示 $A^a\to A^b\to M\to0$ をもつとき，任意の $A$ 加群 $N$ に対し
+\[
+ S^{-1}\Hom_A(M,N)\simeq
+ \Hom_{S^{-1}A}(S^{-1}M,S^{-1}N)
+\]
+である．
+\proofhead 有限表示（RING-P-11.5）の写像を $A^a\xrightarrow{f}A^b\xrightarrow{g}M\to0$ とする．$h:A^b\to N$ が $hf=0$ を満たすことは $\im f=\ker g$ 上で零となること，従って商の普遍性により一意に $g$ を経由することと同値である（環論の反変Homの完全性 RING-P-12.7）．よって $\Hom_A(M,N)$ は $N^b\to N^a$ の核である．局所化の完全性と有限直和との両立から，その局所化は $(S^{-1}N)^b\to(S^{-1}N)^a$ の核である．一方，もとの有限表示を局所化してHomの左完全性を適用すると，右辺も同じ核になる．対応する写像は $h/s$ を $m/t\mapsto h(m)/(st)$ に送るものである．\proofend
+\statement{定理}{（局所自由性の開性）} 各点での局所化が自由となる加群を局所自由という．有限表示加群 $M$ と素イデアル $\mathfrak p$ に対し $M_{\mathfrak p}\simeq A_{\mathfrak p}^r$ なら，ある $s\notin\mathfrak p$ について $M_s\simeq A_s^r$ である．
+\proofhead 同型とその逆をそれぞれ $\Hom$ の局所化の元として表せる．分母の積を $s_0\notin\mathfrak p$ として $A_{s_0}$ 上の写像 $u:A_{s_0}^r\to M_{s_0}$ と $v:M_{s_0}\to A_{s_0}^r$ を得る．これらの $\mathfrak p$ での局所化は互いに逆である．従って $vu-1$ および $uv-1$ の $\mathfrak p$ での局所化は零である．両写像の定義域は有限生成なので，各生成元の像を消す分母を有限個選び，各分母は $A_{s_0}$ の元 $a/s_0^j$（$a\notin\mathfrak p$）と表せる．既に $s_0$ は単元なので分子 $a$ だけで消える．その分子の有限積を $s_1\notin\mathfrak p$ とすれば $(vu-1)_{s_1}=(uv-1)_{s_1}=0$ となる．$s=s_0s_1$ で局所化した写像は互いに逆である．\proofend
+\statement{例題}{（局所自由でない加群）} $A=k[X,Y]$，$M=(X,Y)$ を考える．
+\solutionhead $D(X)$ および $D(Y)$ では $M$ は環自身に等しく自由階数1である．一方 $\mathfrak m=(X,Y)$ での局所化では，$\mathfrak m A_{\mathfrak m}/\mathfrak m^2A_{\mathfrak m}$ における $X,Y$ の像は独立である（定数項非零の分母を払って次数1の係数を比較すればよい）．よって $\mathfrak m A_{\mathfrak m}$ は1元で生成できない．商体へさらに局所化すると階数1となるため，自由加群であるとすれば階数1でなければならず矛盾する．
+\statement{問}{（局所判定の応用）} 有限生成加群 $M$ について $\Supp M=\varnothing$ と $M=0$ の同値性を確認せよ．また $A/I$ の台が $V(I)$ であることを示せ．

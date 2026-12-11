@@ -1,0 +1,71 @@
+% !TeX program = pLaTeX
+\documentclass[a4paper,11pt,nomag,dvipdfmx]{jsarticle}
+\input{../../tex/tokuron-preamble.tex}
+\usepackage{lmodern}
+\renewcommand{\lecture}[1]{\par\Needspace{8\baselineskip}\section{#1}}
+\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Supp}{\operatorname{Supp}}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\tokuronheader{可換環論}
+\title{可換環論\\\large 学部3年次前期・全15回（第2稿・改訂確認用・執筆中）}
+\author{特論}
+\date{2026年12月12日}
+\begin{document}
+\maketitle
+\noindent\textbf{前提科目}　環論，集合と論理，線形代数学 II，位相空間論（一般位相の基礎）．
+
+\noindent\textbf{到達目標}　テンソル積と局所化を使い，有限生成性・整従属性と素イデアルの構造を調べる．Noether環，Artin環，Krull次元を通じ，代数幾何学および代数的整数論の基礎を得る．
+
+\noindent 本稿は改訂確認用であり，形式検証・先行知識の意味照合・独立査読は未完了である．
+\begingroup\small\tableofcontents\endgroup
+\input{01.tex}
+\input{01-supplement.tex}
+\input{02.tex}
+\input{02-supplement.tex}
+\input{03.tex}
+\input{03-supplement.tex}
+\input{04.tex}
+\input{04-supplement.tex}
+\input{05.tex}
+\input{05-supplement.tex}
+\input{05-revision.tex}
+
+\input{06.tex}
+\input{06-supplement.tex}
+\input{07.tex}
+\input{07-supplement.tex}
+\input{07-revision.tex}
+\input{08.tex}
+\input{08-supplement.tex}
+\input{08-revision.tex}
+\input{09.tex}
+\input{09-supplement.tex}
+\input{10.tex}
+\input{10-supplement.tex}
+\input{11.tex}
+\input{11-supplement.tex}
+\input{12.tex}
+\input{12-supplement.tex}
+\input{12-revision.tex}
+\input{13.tex}
+\input{13-supplement.tex}
+\input{13-revision.tex}
+\input{14.tex}
+\input{14-supplement.tex}
+\input{14-revision.tex}
+\input{15.tex}
+\input{15-supplement.tex}
+\begin{thebibliography}{9}
+\bibitem{am} M. F. Atiyah and I. G. Macdonald, \textit{Introduction to Commutative Algebra}, Addison-Wesley, 1969, Chs.~1--11.
+\bibitem{eis} D. Eisenbud, \textit{Commutative Algebra with a View Toward Algebraic Geometry}, Springer, 1995.
+\bibitem{mathlib} The mathlib Community, \textit{Mathlib4}, fixed commit\\
+\texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}.
+\end{thebibliography}
+\end{document}

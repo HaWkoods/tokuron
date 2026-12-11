@@ -1,0 +1,18 @@
+\lecture{整拡大と素イデアル}
+整拡大は環の素イデアルの関係を強く制約する．以下では $A\subset B$ を整拡大とする．
+\statement{補題}{（整拡大における体の判定）} $A\subset B$ が整域の整拡大なら，$A$ が体であることと $B$ が体であることは同値である．
+\proofhead $A$ が体とし，$b\in B\setminus\{0\}$ の次数最小のモニック方程式を取る．定数項が零なら $B$ が整域であることを使って $b$ を消去し，次数を下げられる．従って定数項 $a_n$ は非零であり，方程式から $b^{-1}=-a_n^{-1}(b^{n-1}+\cdots+a_{n-1})\in B$ を得る．逆に $B$ が体なら $a\in A\setminus\{0\}$ の逆元 $a^{-1}$ が $A$ 上整である．方程式に $a^{n-1}$ を掛ければ $a^{-1}\in A$ が従う．\proofend
+\statement{命題}{（極大イデアルの判定）} $\mathfrak q\in\Spec B$，$\mathfrak p=\mathfrak q\cap A$ とする．$\mathfrak q$ が極大であることと $\mathfrak p$ が極大であることは同値である．
+\proofhead $A/\mathfrak p\subset B/\mathfrak q$ は整域の整拡大である．補題と環論の剰余環による判定（RING-T-4.2）を適用する．\proofend
+\statement{定理}{（lying-over theorem）} 任意の $\mathfrak p\in\Spec A$ に対して $\mathfrak q\in\Spec B$ で $\mathfrak q\cap A=\mathfrak p$ を満たすものが存在する．
+\proofhead $S=A\setminus\mathfrak p$ とする．$S^{-1}A\subset S^{-1}B$ は整拡大であり，左辺は非零局所環であるから右辺も非零である．右辺の極大イデアル $\mathfrak n$ を取り，前命題を適用すればその縮小は左辺の唯一の極大イデアル $\mathfrak p S^{-1}A$ である．$B$ への縮小 $\mathfrak q$ を取ると局所化の素イデアル対応から $\mathfrak q\cap A=\mathfrak p$ となる．\proofend
+\statement{定理}{（going-up theorem）} $\mathfrak p\subset\mathfrak p'$ が $A$ の素イデアルで，$\mathfrak q\in\Spec B$ が $\mathfrak p$ の上にあるとする．このとき $\mathfrak q\subset\mathfrak q'$ かつ $\mathfrak q'\cap A=\mathfrak p'$ となる素イデアル $\mathfrak q'$ が存在する．
+\proofhead $A/\mathfrak p\subset B/\mathfrak q$ は整拡大である．$\mathfrak p'/\mathfrak p$ にlying-over theoremを適用し，得られた素イデアルを $B$ に引き戻す．\proofend
+\statement{定理}{（incomparability theorem）} $\mathfrak q_1\subset\mathfrak q_2$ が $B$ の素イデアルで $\mathfrak q_1\cap A=\mathfrak q_2\cap A=\mathfrak p$ なら $\mathfrak q_1=\mathfrak q_2$．
+\proofhead $S=A\setminus\mathfrak p$ で局所化する．双方の素イデアルの縮小は $A_{\mathfrak p}$ の極大イデアルだから，双方とも $S^{-1}B$ の極大イデアルとなる．包含関係にある極大イデアルは等しく，局所化の素イデアル対応によって元の素イデアルも等しい．\proofend
+\statement{例題}{（整数環の整拡大）} $\Z\subset\Z[i]\simeq\Z[T]/(T^2+1)$ は整拡大である．
+\solutionhead $\Z[i]$ は有限生成 $\Z$ 加群だから整拡大．$(5)$ の上の素イデアルは $\Z[i]/5\Z[i]\simeq\mathbb F_5[T]/((T-2)(T+2))\simeq\mathbb F_5\times\mathbb F_5$ の素イデアルに対応し，二つある．これに対して $(3)$ の上では $T^2+1$ が $\mathbb F_3$ 上既約なので一つだけである．
+\statement{例題}{（整拡大でない場合）} $\Z\subset\Q$ では $(p)$ の上に素イデアルが存在しない．
+\solutionhead $\Q$ の素イデアルは $(0)$ のみであり，$1/p$ は $\Z$ 上整でない．従って整従属性はlying-over theoremの実質的な仮定である．
+\statement{問}{（有限鎖の持ち上げ）} going-up theoremを反復して，$A$ の有限素イデアル鎖を $B$ の鎖に持ち上げられることを示せ．
+\statement{問}{（素イデアルの繊維）} $k[X^2]\subset k[X]$ の整拡大で $k=\R$ とし，$(X^2-1)$ および $(X^2+1)$ の上にある素イデアルを求めよ．

@@ -1,0 +1,24 @@
+\lecture{中山の補題}
+局所環では加群を剰余体上のベクトル空間へ落とすことによって，生成元の問題を線形代数に帰着できる．
+\statement{定理}{（行列式技巧）} $M$ を $A$ 上の有限生成加群，$I$ をイデアル，$u:M\to M$ を線形写像とし，$u(M)\subset IM$ とする．このとき $a_i\in I$ を係数とするモニックな多項式
+\[
+ p(T)=T^n+a_1T^{n-1}+\cdots+a_n
+\]
+で $p(u)=0$ となるものが存在する．
+\proofhead 生成元 $m_1,\ldots,m_n$ を選び，$u(m_i)=\sum_j b_{ij}m_j$，$b_{ij}\in I$ と表す．$M^n$ 上で $u$ を各成分に作用させれば $(uE-B)m=0$ である．$u$ とスカラー倍は可換なので，余因子行列を掛けて $\det(uE-B)m=0$ を得る．$p(T)=\det(TE-B)$ とすれば，最高次以外の係数は $B$ の元を含む積の和なので $I$ に属する．生成元を消すから $p(u)=0$．$M=0$ の場合は $p(T)=T$ としてよい．\proofend
+\statement{系}{（有限生成加群の消去元）} $IM=M$ ならば，ある $a\in I$ に対して $(1-a)M=0$ となる．
+\proofhead 行列式技巧を $u=1_M$ に適用すれば $p(1)=1+a_1+\cdots+a_n$ が $M$ を消す．\proofend
+\statement{定理}{（中山の補題）} $M$ を有限生成加群，$I\subset J(A)$ をイデアルとする．$IM=M$ なら $M=0$ である．
+\proofhead 前系より $(1-a)M=0$ となる $a\in I$ がある．$1-a$ は第1回の単元判定により単元なので $M=0$．\proofend
+\statement{系}{（部分加群版）} $M$ が有限生成で $I\subset J(A)$ なら，$M=N+IM$ から $M=N$ が従う．
+\proofhead 有限生成商加群 $M/N$ に中山の補題を適用する．\proofend
+\statement{定理}{（局所環上の最小生成元数）} $(A,\mathfrak m)$ を局所環，$k=A/\mathfrak m$，$M$ を有限生成加群とする．$M/\mathfrak mM$ の $k$ 基底を持ち上げた元は $M$ を生成し，最小生成元数は $\dim_k(M/\mathfrak mM)$ に等しい．
+\proofhead 持ち上げた元の生成する部分加群 $N$ は $M=N+\mathfrak mM$ を満たす．部分加群版により $N=M$．逆に $M$ の任意の生成系の像は剰余ベクトル空間を生成するので，基底の元数以上の元が必要である．\proofend
+\statement{命題}{（全射自己準同型）} Noether加群 $M$ の全射自己準同型 $f$ は同型である．
+\proofhead $\ker f^n$ の昇鎖は停止する．$\ker f^n=\ker f^{n+1}$ とし，$x\in\ker f$ に対して全射性から $f^n(y)=x$ となる $y$ を選べば $y\in\ker f^{n+1}=\ker f^n$．よって $x=0$．\proofend
+\statement{例題}{（局所環上の二つの生成元）} $A=k[X,Y]_{(X,Y)}$，$\mathfrak m=(X,Y)A$ とすると $\mathfrak m$ は2元で生成されるが1元では生成されない．
+\solutionhead $\mathfrak m/\mathfrak m^2$ は $X,Y$ の像で生成される．$aX+bY$（$a,b\in k$）が $\mathfrak m^2$ に入ると，ある定数項非零の多項式 $s$ に対し $s(aX+bY)\in(X,Y)^2$ となる．次数1の係数を比較すれば $a=b=0$．従って次元は2である．
+\statement{例題}{（有限生成性の必要性）} $A=\Z_{(p)}$，$M=\Q$ とすれば $pM=M$ だが $M\ne0$ である．
+\solutionhead $p$ は $A$ の極大イデアルに属する．任意の有限個の有理数の $p$ 分母の指数には共通上界があるため，これらから全ての $p^{-n}$ を生成できない．
+\statement{問}{（局所環での行列の可逆性）} $A$ が局所環なら $A^n$ の自己準同型が可逆であることと剰余体における行列が可逆であることが同値であると示せ．
+\statement{問}{（生成元の除去）} 有限生成加群 $M$ の生成系が局所環の剰余体上で一次従属なら，生成元を一つ除けることを示せ．

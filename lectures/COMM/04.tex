@@ -1,0 +1,37 @@
+\lecture{環の局所化}
+商体は整域のすべての非零元を可逆にする．ここでは零因子の存在を許し，指定された元のみを可逆にする．
+\statement{定義}{（乗法的集合）} $1\in S\subset A$ かつ $s,t\in S$ なら $st\in S$ であるとき，$S$ を乗法的集合という．$0\in S$ も許す．
+\statement{定理}{（局所化の構成）} $A\times S$ 上の関係
+\[
+ (a,s)\sim(b,t)\quad\Longleftrightarrow\quad
+ \exists u\in S,\quad u(at-bs)=0
+\]
+は同値関係であり，同値類 $a/s$ に
+\[
+ \frac as+\frac bt=\frac{at+bs}{st},\qquad
+ \frac as\frac bt=\frac{ab}{st}
+\]
+を入れると環 $S^{-1}A$ が得られる．
+\proofhead 反射・対称性は明らかである．$u(at-bs)=0$，$v(br-ct)=0$ なら
+\[
+ uv\,t(ar-cs)=uv\{r(at-bs)+s(br-ct)\}=0
+\]
+なので推移性が成り立つ．$(a,s)\sim(a',s')$，$(b,t)\sim(b',t')$ の証人を $u,v$ とする．和の交差積の差は $tt'(as'-a's)+ss'(bt'-b't)$，積の差は $bt'(as'-a's)+a's(bt'-b't)$ であり，ともに $uv$ を掛ければ零である．よって演算は良定義で，環の公理は分母をそろえて確認できる．零元・単位元は $0/1,1/1$ である．\proofend
+\statement{定理}{（局所化の普遍性）} $\iota:A\to S^{-1}A$，$a\mapsto a/1$ とする．$f:A\to B$ が $S$ の全元を単元に送るならば，$f$ を延長する環準同型 $S^{-1}A\to B$ が一意に存在する．
+\proofhead $a/s\mapsto f(a)f(s)^{-1}$ と定める．同値関係の証人 $u$ の像は単元だから交差積の等式を消去でき，良定義である．演算を保ち，分数の表示から一意である．\proofend
+\statement{命題}{（局所化で消える元）} $a/1=0$ と，ある $s\in S$ に対して $sa=0$ となることは同値である．従って $\iota$ が単射であることと $S$ の各元が非零因子であることは同値である（零環の場合も積による写像の単射性を意味する）．
+\proofhead 同値関係を $(a,1),(0,1)$ に適用する．\proofend
+\statement{例題}{（零因子を可逆にする）} $A=k\times k$，$S=\{1,(1,0)\}$ とすれば $S^{-1}A\simeq k$ であり，標準写像は第一射影に対応する．第二成分は $(1,0)$ との積で零になるため局所化で消える．第一射影は $S$ を単元に送り，逆写像は $x\mapsto(x,0)/1$ である．
+\statement{定義}{（二つの局所化）} $S=\{1,f,f^2,\ldots\}$ のとき $A_f=S^{-1}A$ と書く．$\mathfrak p$ が素イデアルのとき $S=A\setminus\mathfrak p$ に対する局所化を $A_{\mathfrak p}$ と書く．
+\statement{命題}{（イデアルの拡大と縮小）} $I\subset A$ の拡大は $S^{-1}I=\{a/s:a\in I,\ s\in S\}$ である．その縮小は
+\[
+ \{a\in A:\exists s\in S,\ sa\in I\}
+\]
+に等しい．$S^{-1}A$ の任意のイデアルはその縮小の拡大に一致する．
+\proofhead 分母をそろえれば拡大の式が得られる．$a/1=b/t$（$b\in I$）なら $u(ta-b)=0$ より $uta\in I$．逆に $sa\in I$ なら $a/1=sa/s$．最後は $a/s$ がイデアルに属するとき $a/1$ も属することによる．\proofend
+\statement{定理}{（素イデアル対応）} $S^{-1}A$ の素イデアルと $S$ に交わらない $A$ の素イデアルは，拡大・縮小で順序を保つ一対一対応をなす．
+\proofhead 縮小は素で，単元となる $S$ と交わらない．$\mathfrak p\cap S=\varnothing$ のとき，$sa\in\mathfrak p$ なら $a\in\mathfrak p$ なので拡大の縮小は $\mathfrak p$ である．また $ab/(st)\in S^{-1}\mathfrak p$ ならある $u\in S$ について $uab\in\mathfrak p$ となり，$a$ または $b$ が $\mathfrak p$ に属する．従って拡大は素である．\proofend
+\statement{系}{（素イデアルでの局所環）} $A_{\mathfrak p}$ は極大イデアル $\mathfrak p A_{\mathfrak p}$ をもつ局所環である．剰余体は整域 $A/\mathfrak p$ の商体に同型である．
+\proofhead 対応する素イデアルは $\mathfrak p$ に含まれるもの全体であり，最大元が存在する．分数 $a/s$ を $(a+\mathfrak p)/(s+\mathfrak p)$ に送る写像は全射で，核は $\mathfrak p A_{\mathfrak p}$ である．\proofend
+\statement{問}{（一元の逆元）} $A_f\simeq A[T]/(fT-1)$ を普遍性で示せ．
+\statement{問}{（整数の局所化）} $\Z_{(p)}$ の単元・極大イデアル・剰余体を求めよ．
