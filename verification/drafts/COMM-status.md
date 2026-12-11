@@ -25,3 +25,7 @@
 - [組版成功記録](https://github.com/HaWkoods/tokuron/actions/runs/48861298756)
 
 初稿PDF・台帳を保存。A11全暗黙依存・形式検証・独立査読は未完。Going-downと超越次数は後続科目に委ねる。正式完成・公開状態は未変更。
+
+## 定理名の表記改訂（2026-12-12）
+
+新規規約に基づく名称修正を原稿 commit 0b0d441fbc27da3b587122e54e6fddf1ad2d79ec と台帳 commit 0d5c44a1c89adc02ad6b7ec158aae65782f06cef に保存。5定理等と問1件、参照を改訂。281知識IDと数学的主張を保持。[横断点検記録](../theorem-name-status-2026-12-12.md)。[候補組版 run 48865905875](https://github.com/HaWkoods/tokuron/actions/runs/48865905875) は最新確認時実行中、改訂後PDF検査未完。第2稿のPDFは引き続き保持する。
