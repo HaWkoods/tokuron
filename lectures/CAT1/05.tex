@@ -1,0 +1,40 @@
+\lecture{自然変換}
+\statement{定義}{}関手 $F,G:\mathcal C\to\mathcal D$ に対し，自然変換 $\eta:F\Rightarrow G$ は対象ごとの射 $\eta_X:F(X)\to G(X)$ であって，任意の $f:X\to Y$ について
+\[
+ G(f)\eta_X=\eta_YF(f)
+\]
+を満たすものをいう．この条件を自然性という．
+\statement{例題}{}群から可換化への商写像 $q_G:G\to G/[G,G]$ は恒等関手から（可換群の包含と合成した）可換化関手への自然変換を与える．
+\solutionhead 前回構成した $\bar f$ の定義から $\bar f q_G=q_H f$ である．各商写像を独立に選んだというより，商群の構成が準同型と両立していることが自然性の内容である．\proofend
+\statement{例題}{}ベクトル空間の評価写像 $J_V:V\to V^{**}$ は自然変換である．
+\solutionhead $J_V(v)(\varphi)=\varphi(v)$ と定める．$f:V\to W$，$\psi\in W^*$ に対して
+\[
+ (f^{**}J_V(v))(\psi)=J_V(v)(f^*\psi)=\psi(f(v))
+ =J_W(f(v))(\psi)
+\]
+となる．従って $f^{**}J_V=J_W f$ である．有限次元なら各 $J_V$ は同型であるが，一般にはその全射性は仮定しない．\proofend
+\statement{命題}{}自然変換 $\eta:F\Rightarrow G,\theta:G\Rightarrow H$ は $\theta\eta:F\Rightarrow H$ を定める．成分は $(\theta\eta)_X=\theta_X\eta_X$ である．
+\proofhead
+\[
+ H(f)\theta_X\eta_X
+ =\theta_YG(f)\eta_X=\theta_Y\eta_YF(f)
+\]
+なので自然性が成り立つ．各成分を恒等射にすれば恒等自然変換となる．合成の結合律と単位律は各成分の射の公理から従う．\proofend
+\statement{命題}{}自然変換 $\eta:F\Rightarrow G$ のすべての成分が同型射なら，$\eta_X^{-1}$ は自然変換 $G\Rightarrow F$ の成分となる．
+\proofhead $G(f)\eta_X=\eta_YF(f)$ の左に $\eta_Y^{-1}$，右に $\eta_X^{-1}$ を合成すれば
+\[
+ \eta_Y^{-1}G(f)=F(f)\eta_X^{-1}
+\]
+を得る．成分ごとに両側逆となるため，この自然変換は $\eta$ の逆である．逆自然変換が存在すれば各成分は同型であることも明らかである．\proofend
+\statement{例題}{}集合の恒等関手 $1_{\mathbf{Set}}$ から自身への自然変換は恒等自然変換のみである．
+\solutionhead 任意の集合 $X$ と $x\in X$ に対して一点集合からの写像 $i_x:*\to X$ を考える．$\eta_*=1_*$ なので $\eta_X i_x=i_x\eta_*=i_x$，すなわち $\eta_X(x)=x$．空集合上の写像も一意である．\proofend
+\statement{例題}{}群の恒等関手の自然変換も恒等に限られるか．
+\solutionhead $\eta_{\mathbb Z}(1)=n$ とすれば，任意の $g\in G$ に対する準同型 $\mathbb Z\to G$ の自然性から $\eta_G(g)=g^n$．$n=0,1$ は確かに自然変換である．他の $n$ は全群で準同型にならない．例えば二生成元自由群の代わりに，整数上三角行列
+\[
+ A=\begin{pmatrix}1&1&0\\0&1&0\\0&0&1\end{pmatrix},
+ B=\begin{pmatrix}1&0&0\\0&1&1\\0&0&1\end{pmatrix}
+\]
+を含む群を取ると，$(AB)^n$ と $A^nB^n$ の右上成分はそれぞれ $n(n+1)/2$ と $n^2$ であり，一致の必要条件は $n(n-1)=0$ である．従ってちょうど二つである．\proofend
+\statement{問}{}$\mathbf{Ab}$ の恒等関手の自然変換が整数倍写像と一対一に対応することを示せ．
+\statement{問}{}自然変換 $F\Rightarrow G$ が存在しても各成分が同型とは限らない例を挙げよ．
+\statement{問}{}集合の定値関手 $\Delta A,\Delta B$ 間の自然変換を，始域圏が連結な場合について分類せよ（連結とは対象間を向きを問わない有限の射列で結べることとする）．

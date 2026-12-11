@@ -1,0 +1,25 @@
+\lecture{関手}
+\statement{定義}{}関手 $F:\mathcal C\to\mathcal D$ は対象 $X$ に対象 $F(X)$，射 $f:X\to Y$ に射 $F(f):F(X)\to F(Y)$ を対応させ，
+\[
+ F(1_X)=1_{F(X)},\qquad F(gf)=F(g)F(f)
+\]
+を満たすものをいう．
+\statement{命題}{}関手の合成は関手であり，恒等関手が存在する．
+\proofhead $(GF)(gf)=G(F(g)F(f))=G(F(g))G(F(f))$ であり，恒等射の保存も同様である．恒等関手は対象と射をそのまま対応させる．合成は対象・射の両方で結合律と単位律を満たす．\proofend
+\statement{例題}{}忘却関手 $U:\mathbf{Grp}\to\mathbf{Set}$ は群をその台集合，準同型をその写像に送る．同様に $\mathbf{Top}\to\mathbf{Set}$ および $\mathbf{Ring}\to\mathbf{Grp}$（加法群）がある．
+\solutionhead 対象から構造の一部を忘れても，射の写像としての合成と恒等写像は変わらない．忘却関手は後に扱う極限の具体計算で重要になる．\proofend
+\statement{例題}{}群の可換化 $G\mapsto G/[G,G]$ は $\mathbf{Grp}$ から可換群の圏 $\mathbf{Ab}$ への関手である．
+\solutionhead 準同型 $f:G\to H$ は交換子 $xyx^{-1}y^{-1}$ を交換子へ送る．従って $f([G,G])\subset[H,H]$ なので，群論の商群の普遍性（GRP-T-6.3）により $\bar f:G/[G,G]\to H/[H,H]$ が存在する．$\bar f([g])=[f(g)]$ から恒等・合成の保存が従う．\proofend
+\statement{定義}{}反変関手 $\mathcal C\to\mathcal D$ とは $\mathcal C^{\mathrm{op}}\to\mathcal D$ の関手をいう．射 $f:X\to Y$ は $F(f):F(Y)\to F(X)$ に写り，$F(gf)=F(f)F(g)$ となる．
+\statement{例題}{}体 $k$ 上のベクトル空間の双対 $V\mapsto V^*=\operatorname{Hom}_k(V,k)$ は反変関手である．
+\solutionhead 線形写像 $f:V\to W$ に $f^*:W^*\to V^*, \varphi\mapsto\varphi f$ を対応させる．線形性は点ごとの演算から従い，$(gf)^*(\psi)=\psi gf=f^*(g^*(\psi))$ および $(1_V)^*=1_{V^*}$ が成り立つ．\proofend
+\statement{命題}{}関手は同型射を同型射に送り，$F(f^{-1})=F(f)^{-1}$ となる．分裂モノ射と分裂エピ射も保存する．
+\proofhead $F(f^{-1})F(f)=F(f^{-1}f)=1$ であり他方の積も恒等となる．分裂射の証明は一方の等式のみを用いればよい．\proofend
+\statement{例題}{}一般の関手はモノ射を保存しない．
+\solutionhead 順序集合 $0<1$ の圏から $\mathbf{Set}$ へ，$0$ を二点集合，$1$ を一点集合，非恒等射を定値写像に送る関手を作る．順序集合の圏では全射がモノ射だが，この定値写像は単射でないのでモノ射ではない．\proofend
+\statement{定義}{}対象 $D\in\mathcal D$ に対し，すべての対象を $D$ に，すべての射を $1_D$ に送る関手を定値関手 $\Delta D$ という．
+\statement{例題}{}前順序集合間の関手と単調写像は一対一に対応する．
+\solutionhead $x\le y$ なら射 $x\to y$ があるため，関手は $F(x)\le F(y)$ を満たす．逆に単調写像は存在する射を一意な射に送るしかなく，合成と恒等を自動的に保存する．\proofend
+\statement{問}{}関手 $F:\mathcal C\to\mathcal D$ が与えられたとき，双対圏の間の関手 $F^{\mathrm{op}}:\mathcal C^{\mathrm{op}}\to\mathcal D^{\mathrm{op}}$ を構成せよ．
+\statement{問}{}群準同型と一対象亜群間の関手が一対一に対応することを示せ．
+\statement{問}{}二重双対が共変関手であることを確認せよ．
