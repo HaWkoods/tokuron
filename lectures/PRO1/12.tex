@@ -31,3 +31,62 @@ $R\to\infty$ で第一項は0となる．同じ計算を $x^2$ に適用する�
 \statement{例題}{（待ち時間を変数変換する）} $U$ を $(0,1)$ の一様分布の値とする．$\lambda>0$ に対して $T=-\lambda^{-1}\log U$ の分布を求める．
 \solutionhead $t\ge0$ では $T>t$ は $U<e^{-\lambda t}$ と同値であり，その区間確率は $e^{-\lambda t}$ である．従って $T$ は指数分布に従う．一様な値を非線形に変換すると，一様でない密度を実現できる．逆に指数分布の $T$ を $e^{-\lambda T}$ で変換すれば，$(0,1)$ の一様分布が得られる．いずれの計算にも一般の確率測度の構成は必要でない．
 
+\medskip
+\noindent\textbf{独立な待ち時間の和と正規分布の再生性}　前回の畳み込み公式により，単独の密度から和の密度を計算できる．同じ種類の分布の和が再びその種類の分布になる場合は特に重要である．
+\statement{定理}{（独立指数分布の和）} $n\ge1$，$\lambda>0$ とする．独立な率 $\lambda$ の指数分布の値 $T_1,\ldots,T_n$ の和 $S_n$ は
+\[
+ f_{S_n}(s)=\frac{\lambda^n s^{n-1}}{(n-1)!}e^{-\lambda s}\quad(s>0)
+\]
+を密度にもつ（$s\le0$ では0）．ここでは独立な値の有限個の組を，積密度とその有限領域での積分の極限で扱う．
+\proofhead $n=1$ は指数分布の定義である．$S_n$ の密度が上式ならば，積密度のモデルで $S_n$ と $T_{n+1}$ の同時区間確率は積になる（有限個の累次積分で $T_{n+1}$ の因子を取り出し，切断極限をとる）．$f_{S_n}$ は有界かつ有限個の点を除いて連続である．前回の畳み込み公式から $s>0$ に対して
+\[
+\begin{aligned}
+ f_{S_{n+1}}(s)
+ &=\int_0^s\frac{\lambda^n t^{n-1}}{(n-1)!}
+ e^{-\lambda t}\lambda e^{-\lambda(s-t)}\,dt\\
+ &=\frac{\lambda^{n+1}e^{-\lambda s}}{(n-1)!}
+ \frac{s^n}{n}
+ =\frac{\lambda^{n+1}s^n}{n!}e^{-\lambda s}.
+\end{aligned}
+\]
+$s\le0$ では密度は0であり，帰納法により結論を得る．\proofend
+\statement{例題}{（二回の待ち時間）} 独立な平均 $1/\lambda$ の指数分布の値 $T_1,T_2$ について $\Pp(T_1+T_2>t)$ を求める．
+\solutionhead $t\ge0$ とする．上の定理を用いると
+\[
+ \Pp(T_1+T_2>t)=\int_t^\infty\lambda^2 s e^{-\lambda s}\,ds
+ =(1+\lambda t)e^{-\lambda t}.
+\]
+従って，待ち時間の和は同じ率の指数分布にはならない．
+\statement{定理}{（正規分布の再生性）} $X,Y$ が独立で $X\sim N(\mu,a)$，$Y\sim N(\nu,b)$，$a,b>0$ とする．このとき $X+Y\sim N(\mu+\nu,a+b)$ である．
+\proofhead 平行移動により $\mu=\nu=0$ の場合を示せばよい．前回の畳み込み公式から和の密度は
+\[
+ h(s)=\frac1{2\pi\sqrt{ab}}
+ \int_{\R}\exp\left(-\frac{x^2}{2a}-\frac{(s-x)^2}{2b}\right)\,dx.
+\]
+平方完成により
+\[
+ \frac{x^2}{a}+\frac{(s-x)^2}{b}
+ =\frac{a+b}{ab}\left(x-\frac{as}{a+b}\right)^2
+   +\frac{s^2}{a+b}.
+\]
+従って $u=\sqrt{(a+b)/(ab)}(x-as/(a+b))$ と置換し，標準正規密度の全積分1を使うと
+\[
+ h(s)=\frac{e^{-s^2/(2(a+b))}}{2\pi\sqrt{ab}}
+ \sqrt{\frac{ab}{a+b}}\int_{\R}e^{-u^2/2}\,du
+ =\frac{e^{-s^2/(2(a+b))}}{\sqrt{2\pi(a+b)}}.
+\]
+平行移動を戻せば結論を得る．\proofend
+\statement{系}{（独立な正規標本の平均）} 独立な $X_1,\ldots,X_n$ が全て $N(\mu,\sigma^2)$ に従うならば，$\overline X_n=(X_1+\cdots+X_n)/n$ は $N(\mu,\sigma^2/n)$ に従う．
+\proofhead 有限積モデルにおいて，前定理を帰納的に適用すると和は $N(n\mu,n\sigma^2)$ に従う．第11回の単調変換公式を $x\mapsto x/n$ に適用する．これは正規標本の場合には有限の $n$ で成立する厳密な等式であり，第15回の極限定理と区別する．\proofend
+\statement{例題}{（独立な値の最小値・最大値）} 独立な $n$ 個の $[0,1]$ 上の一様分布の値 $U_1,\ldots,U_n$ に対して，$M=\max_i U_i$，$L=\min_i U_i$ とする．
+\solutionhead $0\le t\le1$ で
+\[
+ \Pp(M\le t)=t^n,\qquad \Pp(L>t)=(1-t)^n
+\]
+となる．従って $(0,1)$ 上の密度はそれぞれ $nt^{n-1},n(1-t)^{n-1}$ であり，$\E M=n/(n+1)$，$\E L=1/(n+1)$ である．同じ周辺分布でも独立性がなければこの公式は成立しない．例えば全ての値が同じ $U$ なら $M=L=U$ である．
+\statement{問}{（順序統計量）} 上の $U_i$ を小さい順に並べ，第 $k$ 番目の値を $U_{(k)}$ とする．$U_{(k)}\le t$ と $U_i\le t$ なる添字が少なくとも $k$ 個存在することが同値であることを用い，$0<t<1$ における分布関数を求めよ．さらにその密度が
+\[
+ \frac{n!}{(k-1)!(n-k)!}t^{k-1}(1-t)^{n-k}
+\]
+となることを示せ．
+\statement{問}{（二つの正規分布の比較）} $X\sim N(3,4)$，$Y\sim N(1,5)$ が独立であるとき，$\Pp(X>Y)$ を標準正規分布の分布関数 $\Phi$ で表せ．

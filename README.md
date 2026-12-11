@@ -66,6 +66,8 @@
 
 ## 公開レジュメ
 
+- [複素解析学Ⅱ（初稿確認版・A4・31頁・全15回）](docs/pdf-revised/CX2.pdf) — [原稿](verification/CX2-draft-001/main.tex) — [制作・公開記録](verification/drafts/CX2-pdf-draft-review.md)。全158知識項目。全対象形式検証・独立数学査読・全意味照合は未完了。正式完成版ではない。
+
 - [関数解析学Ⅰ（第2稿・改訂確認版・A4・32頁・全15回）](docs/pdf-revised/FA1.pdf) — [原稿](lectures/FA1/main.tex) — [改訂・公開記録](verification/drafts/FA1-pdf-revision-002.md)。全196知識項目の意味照合・全対象形式検証・先行参照の意味監査・独立数学査読は未完了。正式完成版ではない。
 
 - [整数論Ⅰ（第2稿・改訂確認版・A4・31頁・全15回）](docs/pdf-revised/NT.pdf) — [原稿](lectures/NT/main.tex) — [改訂・公開記録](verification/drafts/NT-pdf-revision-002.md)。全221知識項目の意味照合・全対象形式検証・先行参照の意味監査・独立数学査読は未完了。正式完成版ではない。
@@ -92,7 +94,7 @@
 
 - [環論（初稿確認版・A4・30頁・全15回）](docs/pdf-revised/RING.pdf) — [原稿](lectures/RING/main.tex) — [制作・公開記録](verification/drafts/RING-pdf-draft-review.md)。先行開発Lean16宣言の実行・公理監査は成功。全230知識項目の意味照合・全対象形式検証・先行参照照合・独立数学査読は未完了。正式完成版ではない。
 
-- [確率論Ⅰ（第2稿・改訂確認版・A4・30頁・全15回）](docs/pdf-revised/PRO1.pdf) — [原稿](lectures/PRO1/main.tex) — [改訂・公開記録](verification/drafts/PRO1-pdf-revision-002.md)。先行開発Lean17宣言の実行・公理監査は成功。第2稿全217知識項目の意味照合・全対象形式検証・先行参照照合・独立数学査読は未完了。正式完成版ではない。
+- [確率論Ⅰ（第3稿・増補確認版・A4・35頁・全15回）](docs/pdf-revised/PRO1.pdf) — [原稿](lectures/PRO1/main.tex) — [増補・公開記録](verification/drafts/PRO1-enrichment-003.md)。全236知識項目。全対象形式検証・意味照合・独立数学査読は未完了。
 
 - [常微分方程式論Ⅰ（第2稿・改訂確認版・A4・31頁・全15回）](docs/pdf-revised/ODE1.pdf) — [原稿](lectures/ODE1/main.tex) — [改訂・公開記録](verification/drafts/ODE1-pdf-revision-002.md)。既存開発Lean69宣言の成功は旧コードの履歴であり、第2稿全体の形式検証・独立数学査読は未完了。正式完成版ではない。
 
@@ -109,7 +111,7 @@
 - [集合と論理（A4・24頁、改訂確認版）](docs/pdf-revised/SET.pdf) — [改訂記録](verification/drafts/SET-exposition-review.md)
 - [微分積分学Ⅱ（A4・28頁、改訂確認版）](docs/pdf-revised/CAL2.pdf) — [改訂記録](verification/drafts/CAL2-exposition-review.md)
 - [線形代数学Ⅱ（A4・27頁、改訂確認版）](docs/pdf-revised/LIN2.pdf) — [改訂記録](verification/drafts/LIN2-exposition-review.md)
-- [位相空間論（第2稿・台／コンパクト台増補・A4・23頁、改訂確認版）](docs/pdf-revised/TOP.pdf) — [増補原稿](verification/drafts/TOP/main.tex) — [増補・公開記録](verification/drafts/TOP-support-revision-002.md) — [第1稿改訂記録](verification/drafts/TOP-exposition-review.md)。旧正式版は保持。形式検証・独立数学査読・標準分量の充足は未完了。
+- [位相空間論（第3稿・増補確認版・A4・35頁・全15回）](docs/pdf-revised/TOP.pdf) — [増補原稿](verification/drafts/TOP-next/main.tex) — [増補・公開記録](verification/drafts/TOP-next/review.md)。全226知識項目。全対象形式検証・独立数学査読は未完了。旧正式版は保持。
 - [群論（A4・21頁、改訂確認版）](docs/pdf-revised/GRP.pdf) — [改訂記録](verification/drafts/GRP-exposition-review.md)
 
 [全7科目の公開確認記録](verification/exposition-preview-publication-2026-12-07.md)
@@ -174,3 +176,6 @@ $code
 
 explorer "$HOME\MathAI"
 ```
+
+
+[2026-12-11 最新確認版の一括公開記録](verification/publication-2026-12-11.md)
