@@ -1,0 +1,47 @@
+name: Build CAL2 expansion candidate
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'verification/drafts/CAL2-next/main.tex'
+      - '.github/workflows/build-cal2-next.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install pLaTeX
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-lang-japanese texlive-latex-extra texlive-fonts-recommended poppler-utils lmodern fonts-ipafont
+      - name: Build and inspect
+        run: |
+          set -euo pipefail
+          cd verification/drafts/CAL2-next
+          for n in 1 2 3; do
+            platex -kanji=utf8 -interaction=nonstopmode -halt-on-error main.tex > "platex-$n.txt" || { tail -80 "platex-$n.txt"; exit 1; }
+          done
+          dvipdfmx -f ptex-haranoaji.map -o CAL2.pdf main.dvi
+          if grep -Ei 'undefined references|undefined citations|Reference .* undefined|Citation .* undefined|Missing character' main.log; then exit 1; fi
+          pdfinfo CAL2.pdf
+          pdffonts CAL2.pdf
+          pdftotext -layout CAL2.pdf CAL2.txt
+          grep -q '7.15' CAL2.txt
+          grep -q '8.11' CAL2.txt
+          grep -q '9.10' CAL2.txt
+          sha256sum CAL2.pdf
+          mkdir -p rendered
+          pdftoppm -r 85 -png CAL2.pdf rendered/page
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CAL2-expansion-review
+          path: |
+            verification/drafts/CAL2-next/CAL2.pdf
+            verification/drafts/CAL2-next/CAL2.txt
+            verification/drafts/CAL2-next/main.log
+            verification/drafts/CAL2-next/rendered/*.png
+          if-no-files-found: error
