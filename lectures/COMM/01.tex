@@ -8,7 +8,7 @@
 \proofhead 同値性と極大イデアルの特徴付けは環論（RING-W-4.13）で証明済みである．唯一の極大イデアルの共通部分はそれ自身なので $J(A)=\mathfrak m$ である．\proofend
 \statement{例題}{（冪零根基とJacobson根基の違い）} $k$ を体とし，$A=k[[t]]$ を形式的冪級数環（係数ごとの和とCauchy積）とする．
 \solutionhead 定数項が非零の級数は，逆元の係数を次数の小さい順に一意に決定できる．従って非単元は $(t)$ であり局所環である．非零級数の最低次係数の積は非零だから整域であり，$\sqrt{(0)}=0$ だが $J(A)=(t)$ となる．
-\statement{定理}{（素イデアル回避）} 真イデアル $\mathfrak p_1,\ldots,\mathfrak p_n$ が素で，イデアル $I$ がどの $\mathfrak p_i$ にも含まれないならば $I\not\subset\bigcup_i\mathfrak p_i$ である．
+\statement{定理}{（prime avoidance lemma）} 真イデアル $\mathfrak p_1,\ldots,\mathfrak p_n$ が素で，イデアル $I$ がどの $\mathfrak p_i$ にも含まれないならば $I\not\subset\bigcup_i\mathfrak p_i$ である．
 \proofhead 他の素イデアルに含まれるものを除いてよい．各 $i$ について $a_i\in I\setminus\mathfrak p_i$ と，$j\ne i$ について $b_{ij}\in\mathfrak p_j\setminus\mathfrak p_i$ を取る．$c_i=a_i\prod_{j\ne i}b_{ij}$ は $I$ に属し，$\mathfrak p_i$ に属さないがそれ以外の $\mathfrak p_j$ に属する．$c=\sum_i c_i$ はいずれの $\mathfrak p_i$ にも属さない．\proofend
 \statement{定義}{（素スペクトル）} $\Spec A$ を $A$ の素イデアル全体とする．イデアル $I$ に対し $V(I)=\{\mathfrak p:I\subset\mathfrak p\}$，元 $f$ に対し $D(f)=\{\mathfrak p:f\notin\mathfrak p\}$ とおく．
 \statement{定理}{（Zariski位相）} $V(I)$ を閉集合とする位相が定まり，$D(f)$ は開基となる．さらに $V(I)=V(J)$ と $\sqrt I=\sqrt J$ は同値である．

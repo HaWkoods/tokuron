@@ -39,7 +39,7 @@ jobs:
           if grep -Ei 'undefined references|undefined citations|Reference .* undefined|Citation .* undefined|Missing character' lectures/COMM/main.log; then exit 1; fi
       - uses: actions/upload-artifact@v4
         with:
-          name: COMM-revision-002-review
+          name: COMM-revision-003-names-review
           path: |
             build/COMM.pdf
             build/COMM-review/
@@ -49,10 +49,10 @@ jobs:
       - name: Save unpublished candidate
         run: |
           mkdir -p verification/pdf-candidates
-          cp build/COMM.pdf verification/pdf-candidates/COMM-revision-002.pdf
+          cp build/COMM.pdf verification/pdf-candidates/COMM-revision-003-names.pdf
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add verification/pdf-candidates/COMM-revision-002.pdf
+          git add verification/pdf-candidates/COMM-revision-003-names.pdf
           git diff --cached --quiet && exit 0
           git commit -m 'Save unpublished COMM candidate PDF'
           git fetch origin draft/comm-001
