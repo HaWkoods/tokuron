@@ -1,0 +1,33 @@
+name: Stage enrichment PDFs
+on:
+  push:
+    branches: [draft/pro1-enrichment-003]
+    paths: ['.github/workflows/stage-enrichment-pdfs.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  stage:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: PRO1-enrichment-003
+          run-id: 48788704048
+          github-token: ${{ github.token }}
+          path: /tmp/pro1
+      - name: Preserve exact PDF blob
+        run: |
+          test "$(git hash-object /tmp/pro1/build/PRO1.pdf)" = 8eff16ea7e4c7d0a5e4453a78f86b3c2fc6da6e5
+          test "$(git hash-object verification/pdf-candidates/TOP-expansion-003.pdf)" = 352270ccdf0f10b045e51c52aef6fec69737dda3
+          cp /tmp/pro1/build/PRO1.pdf verification/pdf-candidates/PRO1-enrichment-003.pdf
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add verification/pdf-candidates/PRO1-enrichment-003.pdf
+          git commit -m 'Stage exact PRO1 candidate from successful build'
+          git push origin HEAD:draft/pro1-enrichment-003
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TOP-expansion-003-review
+          path: verification/pdf-candidates/TOP-expansion-003.pdf
