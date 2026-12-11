@@ -1,0 +1,31 @@
+\lecture{可測空間と生成族}
+区間の長さを任意の集合に拡張したい．しかし，後に示すように平行移動不変性と可算加法性を保ったまま全ての部分集合に長さを与えることはできない．そこでまず測定の対象となる集合族を指定する．以下 $\N=\{1,2,\dots\}$ とし，$\Pp(X)$ は $X$ の冪集合，補集合は全体集合 $X$ に関するものとする．
+\st{定義}{集合代数と可測空間} $\A\subset\Pp(X)$ が $X$ を含み，補集合および有限和集合について閉じているとき集合代数という．さらに可算和集合について閉じているとき $\sigma$ 代数といい，$(X,\A)$ を可測空間という．$A\in\A$ を可測集合という．
+\st{命題}{集合演算} $\sigma$ 代数は可算共通部分，差集合，対称差について閉じている．
+\proofhead $\bigcap A_n=(\bigcup A_n^c)^c$，$A\setminus B=A\cap B^c$，$A\triangle B=(A\setminus B)\cup(B\setminus A)$ による．\proofend
+\st{例題}{有限・余有限代数} 無限集合 $X$ 上の有限集合とその補集合全体は集合代数である．$X=\N$ では $\bigcup_n\{2n\}$ は有限でも余有限でもないから $\sigma$ 代数ではない．一方，可算集合または余可算集合全体は $\sigma$ 代数をなす．実際，可算集合の可算和は可算であり，和集合に余可算集合が一つでも含まれればその補集合は可算である．
+\st{定義}{生成} $\mathcal E\subset\Pp(X)$ を含む最小の $\sigma$ 代数を $\sigma(\mathcal E)$ と書く．
+\st{命題}{生成代数の存在と比較} $\sigma(\mathcal E)$ は $\mathcal E$ を含む全ての $\sigma$ 代数の共通部分である．特に $\mathcal E\subset\sigma(\mathcal F)$ ならば $\sigma(\mathcal E)\subset\sigma(\mathcal F)$．
+\proofhead $\Pp(X)$ は候補であり，任意個の $\sigma$ 代数の共通部分は各閉性を継承する．最小性から比較が従う．\proofend
+\st{定義}{Borel集合} 位相空間 $X$ の開集合族 $\mathcal O_X$ により生成される $\B(X)=\sigma(\mathcal O_X)$ を Borel $\sigma$ 代数という．
+\st{命題}{実直線の生成族} 次の集合族はいずれも $\B(\R)$ を生成する：開区間，半開区間 $(a,b]$，半直線 $(-\infty,a]$，有理数を端点とする開区間．
+\proofhead 実直線は有理端点の開区間からなる可算基底を持つ（位相空間論・第二可算性）．開集合はその基底の元の可算和である．また $(a,b]=(-\infty,b]\setminus(-\infty,a]$，$(-\infty,a]=\bigcup_{n\ge1}(-n,a]$（左端が右端以上なら空区間とする），$(a,b)=\bigcup_{n\ge1}(a,b-1/n]$ である．半開区間は開集合と閉集合の共通部分であるから逆の包含も成立する．\proofend
+\st{定義}{Dynkin系と $\pi$ 系} $X\in\D$，$A\in\D\Rightarrow A^c\in\D$，互いに素な $A_n\in\D$ の可算和が $\D$ に属するという3条件を満たす集合族を Dynkin 系という．有限交叉（2集合の共通部分）に閉じた集合族を $\pi$ 系という．
+\st{補題}{差集合と単調和} Dynkin 系 $\D$ において $A\subset B$，$A,B\in\D$ なら $B\setminus A\in\D$．また増大列の和集合は $\D$ に属する．Dynkin 系が $\pi$ 系でもあれば $\sigma$ 代数となる．
+\proofhead $B\setminus A=(B^c\cup A)^c$ で右辺の和は互いに素である．増大列は $A_1,A_2\setminus A_1,\dots$ に分割する．有限交叉閉性を仮定すると任意の列 $A_n$ を $B_n=A_n\setminus\bigcup_{k<n}A_k$ によって互いに素な列にできる．各 $B_n\in\D$ なので和も属する．\proofend
+\st{定理}{$\pi$--$\lambda$ 定理} $\mathcal E$ を $\pi$ 系とする．$\mathcal E$ を含む任意の Dynkin 系は $\sigma(\mathcal E)$ を含む．
+\proofhead $\mathcal E$ を含む最小 Dynkin 系 $\D_0$ を共通部分で構成する．$A\in\D_0$ に対し
+\[
+\D_A=\{B\in\D_0:A\cap B\in\D_0\}
+\]
+とおく．$X\in\D_A$，$A\cap B^c=A\setminus(A\cap B)$，互いに素な $B_n$ に対して $A\cap\bigcup B_n=\bigcup(A\cap B_n)$ であるから $\D_A$ は Dynkin 系である．$A\in\mathcal E$ の場合は $\mathcal E\subset\D_A$ なので最小性により $\D_A=\D_0$．従って任意の $B\in\D_0$ について $A\in\mathcal E\Rightarrow B\cap A\in\D_0$．これを今度は $\D_B$ に適用すると $\mathcal E\subset\D_B$，従って $\D_B=\D_0$ である．こうして $\D_0$ は有限交叉閉性を持ち，前補題により $\sigma$ 代数である．\proofend
+\st{例題}{交叉閉性の必要性} $X=\{1,2,3,4\}$ 上で $\D=\{\varnothing,X,\{1,2\},\{3,4\},\{1,3\},\{2,4\}\}$ は Dynkin 系であるが $\{1,2\}\cap\{1,3\}=\{1\}\notin\D$ である．従って $\pi$ 系という仮定を外してはならない．
+\st{例題}{生成族の選択と可算性} $X=\R^2$ における $\{(-\infty,a]\times(-\infty,b]:a,b\in\Q\}$ は Borel $\sigma$ 代数を生成する．実際，$(-\infty,a]\times\R$ は $b\to\infty$ の可算和で得られ，水平半平面も同様である．これらの差・共通部分から有理端点の開矩形が得られる．可算基底の議論により任意の開集合を生成する．ただし一般の位相空間で開集合を生成する基底の元の任意の和が可算とは限らないことに注意する．
+\st{命題}{生成族の引き戻し} 写像 $T:X\to Y$ と集合族 $\mathcal E\subset\Pp(Y)$ に対して
+\[
+ \sigma(\{T^{-1}(E):E\in\mathcal E\})=\{T^{-1}(B):B\in\sigma(\mathcal E)\}.
+\]
+\proofhead 右辺は逆像が補集合と可算和を保つことから $\sigma$ 代数であり左辺を含む．逆向きに，左辺を $\mathcal A_0$ と書くと $\{B\subset Y:T^{-1}(B)\in\mathcal A_0\}$ は $\mathcal E$ を含む $\sigma$ 代数である．従って $\sigma(\mathcal E)$ を含み，所望の包含を得る．この事実は第6回の可測写像の判定を与える．\proofend
+\st{問}{生成族} $X$ の有限分割 $X=A_1\sqcup\cdots\sqcup A_n$（各 $A_i\ne\varnothing$）から生成される $\sigma$ 代数の元の個数を求めよ．
+\st{問}{制限} $Y\subset X$ に対して $\A|_Y=\{A\cap Y:A\in\A\}$ が $Y$ 上の $\sigma$ 代数となることを示せ．$\sigma(\mathcal E)|_Y=\sigma(\{E\cap Y:E\in\mathcal E\})$ も示せ．
+\st{問}{Borel集合} $\R$ の可算集合およびその補集合は Borel 集合であることを示せ．開集合の可算共通部分が必ずしも開でない例を与えよ．

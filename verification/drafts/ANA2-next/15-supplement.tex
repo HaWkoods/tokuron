@@ -1,0 +1,29 @@
+
+\par\medskip\noindent\textbf{発展事項：複素測度}\par
+\st{定義}{複素測度} 可測空間 $(X,\A)$ 上の複素数値の可算加法的集合関数 $\zeta:\A\to\C$ で $\zeta(\varnothing)=0$ となるものを複素測度という．実部・虚部は有限符号付き測度であり，逆にそのような二測度から複素測度が得られる．
+\st{定理}{複素測度の全変動} 複素測度 $\zeta$ について
+\[
+ |\zeta|(A)=\sup\left\{\sum_{j=1}^m|\zeta(A_j)|:
+ A=\bigsqcup_{j=1}^m A_j,\ A_j\in\A\right\}
+\]
+とおくと $|\zeta|$ は有限正測度である．有限または $\sigma$ 有限正測度 $\mu$ と $h\in L^1(\mu)$ に対し $\zeta(A)=\int_Ah\dd\mu$ なら $|\zeta|(A)=\int_A|h|\dd\mu$ である．
+\proofhead まず $\zeta=h\mu$ の場合を示す．任意の分割で三角不等式から $\sum_j|\int_{A_j}h|\le\int_A|h|$ である．可積分単関数 $s$ を $\int_A|h-s|<\eps$ となるよう取る．$A$ を $s$ の値で有限分割すると $\sum_j|\int_{A_j}s|=\int_A|s|$ なので
+\[
+ \sum_j\left|\int_{A_j}h\right|\ge\int_A|s|-\int_A|h-s|
+ \ge\int_A|h|-2\eps.
+\]
+従って上限は $\int_A|h|$ に等しい．一般の $\zeta$ に対し $\eta=\operatorname{Re}\zeta,\theta=\operatorname{Im}\zeta$ とおき $\nu=|\eta|+|\theta|$ とする．$\nu$ は有限正測度で，$\eta,\theta$ は $\nu$ に絶対連続である．符号付き測度のRadon--Nikodym定理から $\eta=u\nu,\theta=v\nu$ ($u,v\in L^1(\nu)$) であり，$\zeta=(u+iv)\nu$ と表される．既に示した場合から $|\zeta|=|u+iv|\nu$ は有限正測度となる．\proofend
+\st{定理}{複素測度のRadon--Nikodym表示と極分解} $\mu$ を $\sigma$ 有限正測度とする．複素測度 $\zeta$ が $\mu$ の零集合の全ての可測部分集合で零となること（絶対連続性）と，ある $h\in L^1(\mu)$ が存在して $\zeta(A)=\int_Ah\dd\mu$ となることは同値である．$h$ は概一致を除いて一意である．特にある $w$ について
+\[
+ \zeta=w|\zeta|,\qquad |w|=1\quad |\zeta|\text{-a.e.}
+\]
+と表される．
+\proofhead 絶対連続なら実部と虚部の全変動も $\mu$ に絶対連続である（零集合の有限分割による全変動の表示）．符号付き測度版のRadon--Nikodym定理を実部・虚部に適用し，得られた可積分密度を $u,v$ として $h=u+iv$ とおく．一意性も実部・虚部から従う．逆は零集合上の積分が0であることによる．特に $\zeta\ll|\zeta|$ なので密度 $w$ が存在する．全変動の定理により $|\zeta|=|w||\zeta|$ であるから，正測度の密度の一意性により $|w|=1$ が概至る所成立する．\proofend
+\st{定義}{複素測度に関する積分} 極分解 $\zeta=w|\zeta|$ に対し $f$ が $|\zeta|$ 可積分なら $\int f\dd\zeta=\int fw\dd|\zeta|$ と定める．
+\st{命題}{複素測度積分の評価} 複素測度に関する積分は線形であり，
+\[
+ \left|\int f\dd\zeta\right|\le\int|f|\dd|\zeta|.
+\]
+$\zeta=h\mu$ なら $\int f\dd\zeta=\int fh\dd\mu$ である．$|\zeta|$ に関する優収束の仮定の下で積分と極限を交換できる．
+\proofhead 極分解と実・複素Lebesgue積分の性質から線形性と評価を得る．$\zeta=h\mu$ なら $|\zeta|=|h|\mu$ であり，密度の一意性から $w|h|=h$ が $\mu$-a.e. 成立する（零集合 $\{h=0\}$ でも成立する）．密度付き測度の積分公式を用いる．優収束は $f_nw$ に適用する．\proofend
+\st{問}{複素測度の全変動の例} $[0,2\pi]$ 上で $\zeta(A)=\int_A e^{it}\,dt$ とする．$\zeta([0,2\pi])=0$ であるが $|\zeta|([0,2\pi])=2\pi$ となることを確かめよ．

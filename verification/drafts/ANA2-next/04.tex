@@ -1,0 +1,43 @@
+\lecture{測度の拡張とStieltjes測度}
+\st{定義}{前測度} 集合代数 $\mathcal E$ 上の非負集合関数 $w$ が $w(\varnothing)=0$ を満たし，互いに素な $E_n\in\mathcal E$ の和 $E=\bigcup E_n$ が $\mathcal E$ に属するとき $w(E)=\sum_nw(E_n)$ となるなら前測度という．
+\st{定理}{拡張定理} 前測度 $w$ は $\sigma(\mathcal E)$ 上の測度に拡張できる．$X=\bigcup_n E_n$，$E_n\in\mathcal E$，$w(E_n)<\infty$ なら拡張は一意である．
+\proofhead 第3回の被覆による外測度 $w^*$ を作る．$E\in\mathcal E$ の任意の被覆 $E\subset\bigcup_n E_n'$ に対し $B_n=(E\cap E_n')\setminus\bigcup_{k<n}E_k'$ は互いに素で和が $E$，各 $B_n\in\mathcal E$ である．よって
+\[
+ w(E)=\sum_n w(B_n)\le\sum_n w(E_n'),\qquad w(E)\le w^*(E).
+\]
+逆向きは外測度の構成から明らか．次に任意の $T\subset X$ の被覆 $T\subset\bigcup_n E_n'$ を $E$ により分割すると
+\[
+ w^*(T\cap E)+w^*(T\setminus E)
+ \le\sum_n\{w(E_n'\cap E)+w(E_n'\setminus E)\}=\sum_n w(E_n').
+\]
+下限を取って $E$ の Carathéodory 可測性を得る．従って $\sigma(\mathcal E)$ は可測集合族に含まれる．一意性は $E_n$ を有限和で増大列に変え，第2回の一意性の系を使う．\proofend
+\st{補題}{半開区間の有限加法性} 非減少関数 $F:\R\to\R$ に対し $w((a,b])=F(b)-F(a)$ ($a\le b$) とする．有限個の互いに素な有界半開区間の和に対し各値の和を割り当てると，表現によらない有限加法的集合関数となる．
+\proofhead 二つの有限表示に現れる全端点を順に並べる．各半開区間を隣接端点間の区間に分割したとき，$F$ の差の和は望遠和によって元の値に一致する．従って同じ集合は同じ値を持つ．互いに素な集合の和についてもこの細分による．\proofend
+\st{補題}{可算被覆の評価} さらに $F$ が右連続とする．有界半開区間 $(a,b]\subset\bigcup_n(a_n,b_n]$ に対し
+\[
+ F(b)-F(a)\le\sum_n\{F(b_n)-F(a_n)\}.
+\]
+\proofhead $a<b$ としてよい．任意の $\eps>0$ に対し $a+\delta<b$，$F(a+\delta)-F(a)<\eps$ となる $\delta>0$ を選ぶ．各 $n$ に対し $F(b_n+\eta_n)-F(b_n)<2^{-n}\eps$ となる $\eta_n>0$ を取る．開区間 $(a_n,b_n+\eta_n)$ は閉区間 $[a+\delta,b]$ を覆う．位相空間論のコンパクト性によって有限部分被覆がある．前補題の有限劣加法性を用いれば
+\[
+ F(b)-F(a+\delta)\le\sum_{n\in J}[F(b_n+\eta_n)-F(a_n)]
+ \le\sum_n[F(b_n)-F(a_n)]+\eps.
+\]
+左辺に $F(a+\delta)-F(a)$ を加え $\eps\downarrow0$ とする．\proofend
+\st{定理}{Lebesgue--Stieltjes測度} $F:\R\to\R$ が非減少かつ右連続ならば，$\R$ の Borel 集合上に
+\[
+ \mu_F((a,b])=F(b)-F(a)\quad(a<b)
+\]
+を満たす測度がただ一つ存在する．
+\proofhead $X_j=(j,j+1]$ ($j\in\mathbb Z$) 上の有限半開区間の和の代数を考える．有限加法性は前補題による．有限和の集合 $E$ がこの代数の集合列 $E_n$ で覆われるとする．$E$ の各互いに素な区間成分を $E_n$ の区間成分との共通部分で覆い，前補題の被覆評価を適用する．各 $E_n$ について共通部分の長さの和は有限加法性と単調性により $w(E_n)$ 以下である．従って $w(E)\le\sum_nw(E_n)$．$E=\bigsqcup_n E_n$ の場合は有限部分和の単調性により逆向きも成立し，前測度である．拡張定理により $X_j$ 上の Borel 測度 $\mu_j$ を得る．$\mu_F(A)=\sum_j\mu_j(A\cap X_j)$ と定めると第2回の級数の交換によって測度である．有界半開区間は有限個の $X_j$ と交わり，有限分割の望遠和によって所定の値を取る．一意性は $(-n,n]$ による有限被覆と半開区間の $\pi$ 系に対する第2回の一意性から従う．\proofend
+\st{例題}{点質量} $F(t)=0$ ($t<c$)，$F(t)=1$ ($t\ge c$) に対して $\mu_F=\delta_c$．半開区間上の値が一致するためである．
+\st{命題}{原子の大きさ} $\mu_F(\{a\})=F(a)-F(a-)$．ただし $F(a-)=\sup_{t<a}F(t)$．
+\proofhead $(a-1/n,a]\downarrow\{a\}$ は有限測度の減少列なので測度の上からの連続性を適用する．\proofend
+\st{例題}{右連続性の必要性} $F(t)=\ind_{(0,\infty)}(t)$ とする．$(0,1/n]\downarrow\varnothing$ なのに $F(1/n)-F(0)=1$．従ってこの $F$ に対する測度は存在しない．
+\st{命題}{分布関数と有限測度} 有限 Borel 測度 $\nu$ に対し $G(t)=\nu(( -\infty,t])$ は非減少・右連続であり，$G(-\infty)=0$，$G(+\infty)=\nu(\R)$．逆に非減少右連続 $G:\R\to\R$ がこのような有限極限を持ち，$G(-\infty)=0$ なら $\mu_G$ の全質量は $G(+\infty)$ であり，$\mu_G(( -\infty,t])=G(t)$．
+\proofhead 測度の連続性から順に従う．逆向きに $(-n,t]\uparrow(-\infty,t]$ なので $\mu_G(( -\infty,t])=\lim_n(G(t)-G(-n))=G(t)$．$t\to\infty$ の極限で全質量の式を得る．また $\nu((a,b])=G(b)-G(a)$ であるから $\nu=\mu_G$．従って有限 Borel 測度は分布関数だけで復元できる．\proofend
+\st{例題}{連続部分と跳躍部分} $G(t)=\frac12\min(1,\max(t,0))+\frac12\ind_{[2,\infty)}(t)$ は非減少右連続で極限0と1を持つ．その Stieltjes 測度は $[0,1]$ の長さに比例して質量 $1/2$ を与える部分と $2$ に質量 $1/2$ を集中させる部分の和である．区間上での差を直接確認すれば分かる．この構成は第15回の Lebesgue 分解の具体例となる．
+\st{命題}{左極限と連続性} 有限 Borel 測度 $\nu$ の分布関数 $G$ の不連続点は $\nu(\{t\})>0$ となる点に等しく，高々可算個である．
+\proofhead 非減少関数の左極限と右連続性から不連続点は跳躍点である．第4回の原子の公式から跳躍の大きさは $\nu(\{t\})$．各 $k\in\N$ について $\nu(\{t\})\ge1/k$ となる点は有限個である（任意の有限集合の測度は $\nu(\R)$ 以下）．それらの可算和で結論が従う．\proofend
+\st{問}{有限測度の全質量} $\mu_F(\R)=\lim_{t\to\infty}F(t)-\lim_{t\to-\infty}F(t)$ を示せ（右辺は拡張非負実数）．
+\st{問}{加法性} $F,G$ を非減少右連続関数，$a,b\ge0$ とする．$\mu_{aF+bG}=a\mu_F+b\mu_G$ を示せ．
+\st{問}{拡張の非一意性} $X=\R$，$\mathcal E$ を有限個の半開区間（無限端点も許す）の和の代数とする．$w(\varnothing)=0$，それ以外では $w(E)=\infty$ とする．Borel集合上の数え上げ測度と，非空集合を全て $\infty$ とする測度は共に $w$ の拡張となることを示せ．

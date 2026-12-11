@@ -1,0 +1,29 @@
+\lecture{Lebesgue測度と正則性}
+\st{定義}{Lebesgue測度} $F(t)=t$ に対する Stieltjes 測度を $\lambda_B$ とする．その完備化を $\lambda$ といい，定義域を Lebesgue 可測集合族 $\mathcal L$ と書く．
+\st{命題}{区間と平行移動} $\lambda_B$ は有界区間の端点の開閉によらず長さ $b-a$ を与える．任意の $t\in\R$ について $A\in\mathcal L\Rightarrow A+t\in\mathcal L$，$\lambda(A+t)=\lambda(A)$．
+\proofhead 点集合の測度は前回の原子の公式から0．Borel集合について $A\mapsto\lambda_B(A+t)$ は測度であり半開区間上で $\lambda_B$ と一致する．一意性によって全 Borel 集合上で一致する．完備化の表示 $A\triangle B\subset N$ を平行移動すると $N+t$ も Borel 零集合なので結論が従う．\proofend
+\st{命題}{区間被覆による外測度} 任意の $E\subset\R$ について
+\[
+ \lambda^*(E)=\inf\left\{\sum_n(b_n-a_n):E\subset\bigcup_n(a_n,b_n)\right\}
+\]
+は $\lambda_B$ から第3回の方法で作る外測度と一致する．
+\proofhead 右辺の外測度を $m^*$ とする．可測被覆の定義と劣加法性により $\lambda_B^*\le m^*$．一方半開区間の被覆で定義した外測度は第4回の $F(t)=t$ の拡張に等しい．具体的には各 $X_j$ で前測度の被覆下限が $\lambda_B$ に一致し，任意の有限測度 Borel 集合 $B$ を $X_j$ に分割すれば，半開区間の可算被覆で総長 $\lambda_B(B)+\eps$ 以下のものを得られる．各区間の右端を $\eps 2^{-n}$ だけ広げて開区間に置き換える．従って $m^*(B)\le\lambda_B(B)$．任意の $E$ の Borel 被覆について下限を取れば逆向きを得る．\proofend
+\st{定理}{正則性} $A\in\mathcal L$ に対して
+\[
+ \lambda(A)=\inf_{U\supset A,\ U\text{ 開}}\lambda(U).
+\]
+$\lambda(A)<\infty$ なら $\lambda(A)=\sup_{K\subset A,\ K\text{ コンパクト}}\lambda(K)$．
+\proofhead 外測度を近似する開区間被覆の和を $U$ とすれば $\lambda(U)\le\lambda(A)+\eps$．有限測度の場合，まず $A_n=A\cap[-n,n]$ に対して $\lambda(A\setminus A_n)<\eps$ となる $n$ を選ぶ．$[-n,n]\setminus A$ を開集合 $V$ で覆い $\lambda(V)\le\lambda([-n,n]\setminus A)+\eps$ とする．$K=[-n,n]\setminus V$ は閉有界でコンパクト（位相空間論・閉矩形のコンパクト性），$K\subset A$，かつ $\lambda(A_n\setminus K)\le\eps$．従って $\lambda(A)-\lambda(K)\le2\eps$．\proofend
+\st{例題}{Cantor集合} $[0,1]$ から各段階で残った区間の中央三分の一を除く．第 $n$ 段の閉集合 $C_n$ は $2^n$ 個の長さ $3^{-n}$ の区間の和なので $\lambda(C_n)=(2/3)^n$．従って $C=\bigcap C_n$ はコンパクトで $\lambda(C)=0$．各 $0,2$ の無限列に対応する三進展開 $\sum_{k\ge1}a_k3^{-k}$ は $C$ に属し，最初の相違位置の寄与が後続の最大寄与より大きいので単射である．ゆえに $C$ は非可算である．
+\st{定理}{Vitali集合} 選択公理の下で Lebesgue 非可測集合が存在する．
+\proofhead $[0,1]$ 上の同値関係 $x\sim y\Leftrightarrow x-y\in\Q$ の各類から一点を選んだ集合を $V$ とする．$q\in\Q\cap[-1,1]$ について $V+q$ は互いに素であり，その和は $[0,1]$ を含み $[-1,2]$ に含まれる．もし $V$ が可測なら全ての平行移動の測度は同じ $c$ であり，その可算和は $c=0$ なら0，$c>0$ なら無限大である．しかし和の測度は1以上3以下で矛盾する．\proofend
+\st{命題}{Borel集合と完備化} Borel集合でない Lebesgue 可測集合が存在する．
+\proofhead Cantor集合 $C$ の濃度は連続体濃度であり，$\Pp(C)$ は全て Lebesgue 可測である．一方，Borel 集合族の濃度は連続体濃度以下であることを示す．有理端点の開区間・空集合を葉，補集合演算を一つの子を持つ節点，可算和演算を高々可算個の子を持つ節点として，無限の下降路を持たない木で集合演算を記述する．節点には有限自然数列による番号を付けることができる．木の形と各節点のラベルは可算集合上の情報であるから，その記述全体の濃度は連続体濃度以下である．一つの木から二つの異なる集合が得られることはない．もし根で異なるなら，補集合・和集合の性質により少なくとも一つの子でも異なり，これを繰り返せば葉に至らない下降路が生じる．集合を実際に表す木の族で根の集合全体を考えると，有理端点の開区間を含み，根に補集合・可算和を付け加えることによって $\sigma$ 代数をなす．よって全 Borel 集合を含む．Cantorの定理から $|\Pp(C)|>|\R|$ なので，Borel でない部分集合が存在する．\proofend
+\st{命題}{開集合の区間分解} 実直線の開集合 $U$ は互いに素な開区間（無限区間も許す）の高々可算和である．従ってその測度は各区間の長さの和である．
+\proofhead $x,y\in U$ について $[\min(x,y),\max(x,y)]\subset U$ を同値関係とする．各同値類は区間であり，開集合 $U$ の開性から各類は開区間となる．互いに素な非空開区間はそれぞれ有理数を含むので高々可算個である．可算加法性から最後の主張を得る．\proofend
+\st{例題}{稠密な小測度開集合} $[0,1]$ の有理数を列挙して各 $q_n$ の周囲に長さ $\eps 2^{-n}$ の開区間を取る．その和 $U$ は $[0,1]$ において稠密で，$\lambda(U)\le\eps$．$K=[0,1]\setminus U$ はコンパクトで内部が空であるが，$0<\eps<1$ なら $\lambda(K)\ge1-\eps>0$．従って内部が空であることと零測度であることは異なる．
+\st{系}{対称差による有限区間近似} $\lambda(A)<\infty$ なら任意の $\eps>0$ に対して有限個の有界開区間の和 $G$ で $\lambda(A\triangle G)<\eps$ となるものが存在する．
+\proofhead 正則性により $K\subset A\subset U$，$\lambda(U\setminus K)<\eps$ となるコンパクト集合 $K$ と開集合 $U$ を取る．各 $x\in K$ を $U$ に含まれる有界開区間で覆い，コンパクト性により有限部分被覆 $G$ を取る．$A\triangle G\subset U\setminus K$ である．\proofend
+\st{問}{稠密零集合} $\Q\cap[0,1]$ を測度が任意に小さい開集合で覆えることを示せ．
+\st{問}{伸縮} $a\ne0$，$b\in\R$ に対し $\lambda(aA+b)=|a|\lambda(A)$ を示せ．まず Borel 集合上で一意性を利用せよ．
+\st{問}{境界} 閉集合の境界が正測度となる例を与えよ．開集合の境界が可算とは限らないことも示せ．

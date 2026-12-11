@@ -1,0 +1,50 @@
+\lecture{Fubini--Tonelliの定理}
+\st{定理}{Tonelli} $\mu,\nu$ は $\sigma$ 有限測度とする．非負の積可測関数 $f:X\times Y\to[0,\infty]$ について，各切断は可測であり，反復積分の内側の積分も可測関数を定める．さらに
+\begin{align*}
+ \int_{X\times Y}f\dd(\mu\times\nu)
+ &=\int_X\left(\int_Y f(x,y)\dd\nu(y)\right)\dd\mu(x)\\
+ &=\int_Y\left(\int_X f(x,y)\dd\mu(x)\right)\dd\nu(y).
+\end{align*}
+\proofhead 固定した $x$ について可測性は $f^{-1}(B)$ の切断の可測性による．指示関数 $f=\ind_E$ に対しては第12回の積測度の構成そのものである．非負単関数の場合は有限和で成立し，一般の $f$ に対しては単関数 $s_n\uparrow f$ を選ぶ．各切断で単調収束定理を適用すると $\int_Y s_n(x,y)\dd\nu(y)\uparrow\int_Y f(x,y)\dd\nu(y)$ なので内側の積分は可測．さらに外側の積分と積空間上の積分で単調収束を使えば第一の等号を得る．第二の等号も同様である．積分値は無限でもよい．\proofend
+\st{定理}{Fubini} $\mu,\nu$ を $\sigma$ 有限測度とする．実・複素積可測関数 $f$ が $\mu\times\nu$ に関して可積分であるとする．このとき $\mu$-a.e. $x$ について $f(x,\cdot)$ は $\nu$ 可積分，$\nu$-a.e. $y$ について $f(\cdot,y)$ は $\mu$ 可積分であり，内側の積分を例外集合上で0と定めれば両反復積分は可積分で Tonelli と同じ等式が成立する．
+\proofhead $|f|$ に Tonelli を適用すると，内側の絶対値積分の積分は有限である．第7回の判定により内側の絶対値積分は a.e. 有限である．その例外集合は可測零集合．実数値の場合は $f^+,f^-$ に Tonelli を適用し，それぞれの積分が有限なので両等式を引き算できる．内側の符号付き積分は二つの非負可測関数の差を例外集合上で0にしたものであり，可測かつ積分の絶対値評価により可積分である．複素数値の場合は実虚成分に適用する．\proofend
+\st{系}{可積分性の判定} $\mu,\nu$ が $\sigma$ 有限のとき，積可測関数 $f$ について一方の反復絶対値積分が有限なら $f$ は積測度に関して可積分であり，積分順序を交換できる．完備化上の可測関数については第6回の可測代表を用いる．代表の差が生じる集合は積可測な零集合に含まれ，Tonelli により a.e. の切断では対応する測度の完備化に関して零となる．
+\st{例題}{二重級数の順序依存} $\N^2$ 上で $a_{ij}=1$ ($i=j$)，$a_{ij}=-1$ ($i=j+1$)，その他0とする．各行を先に足すと第1行だけが1で他は0であるが，各列の和は全て0である．従って
+\[
+ \sum_i\sum_j a_{ij}=1,\qquad \sum_j\sum_i a_{ij}=0.
+\]
+絶対値の二重和は無限であり，Fubini の仮定を満たさない．
+\st{例題}{切断による面積} $h:[a,b]\to[0,\infty)$ が Borel 可測なら $E=\{(x,y):a\le x\le b,\ 0<y<h(x)\}$ は Borel 集合である．縦切断の長さは $h(x)$ だから $\lambda_2(E)=\int_a^b h(x)\dd\lambda_B(x)$．$h(x)=x^2$，$[a,b]=[0,1]$ なら $1/3$ となる（第10回の Riemann 積分との一致）．
+\st{定理}{層別積分公式} 非負可測関数 $h$ に対して $\mu$ が $\sigma$ 有限なら
+\[
+ \int_X h\dd\mu=\int_0^\infty\mu(\{x:h(x)>t\})\dd\lambda_B(t).
+\]
+\proofhead $E=\{(x,t):0<t<h(x)\}$ は積可測である．例えば $t<h(x)$ は $t<r<h(x)$ となる有理数 $r$ が存在することと同値なので可算和で表される．$\ind_E$ に Tonelli を適用する．$x$ 固定の切断の長さは $h(x)$，$t$ 固定の切断の測度は右辺の被積分関数となる．\proofend
+\st{例題}{分布による積分} $h(x)=x^{-p}$ ($0<x\le1$，$p>0$) とする．$t\le1$ なら $\lambda(\{h>t\})=1$，$t>1$ なら $t^{-1/p}$ である（端点は無視できる）．従って層別積分公式と広義積分の計算により $\int_0^1x^{-p}=1/(1-p)$ ($p<1$)，$p\ge1$ なら $\infty$．
+\st{命題}{畳み込みの基本評価} $f,g\in L^1(\R,\lambda_B)$ とする．a.e. $x$ に対して
+\[
+ (f*g)(x)=\int_\R f(x-y)g(y)\dd\lambda_B(y)
+\]
+が定義され，$f*g\in L^1$ かつ $\|f*g\|_1\le\|f\|_1\|g\|_1$．
+\proofhead 可測代表を選ぶと $(x,y)\mapsto f(x-y)g(y)$ は Borel 可測．Tonelli と平行移動不変性，像測度に関する積分変換により
+\[
+ \int_\R\int_\R|f(x-y)g(y)|\dd\lambda_B(x)\dd\lambda_B(y)
+ =\int_\R |g(y)|\|f\|_1\dd\lambda_B(y)<\infty.
+\]
+Fubini と積分の絶対値評価から結論が従う．代表を変えても同じ評価を差に適用すれば $L^1$ の元は変わらない．\proofend
+\st{例題}{積分の交換による特殊積分} $a>0$ とし $\int_0^\infty e^{-ax}\dd\lambda_B(x)=1/a$ を第10回の広義積分との一致から用いる．$x,t>0$ について $\int_0^1 e^{-tx}\dd t=(1-e^{-x})/x$ である．よって Tonelli により
+\begin{align*}
+ \int_0^\infty \frac{e^{-ax}-e^{-(a+1)x}}{x}\dd x
+ &=\int_0^\infty\int_0^1 e^{-(a+t)x}\dd t\dd x\\
+ &=\int_0^1\frac{1}{a+t}\dd t=\log\frac{a+1}{a}.
+\end{align*}
+被積分関数が非負であるため，積分の有限性を先に調べずに交換できる．符号を変える場合は Fubini の絶対可積分性を確認する必要がある．
+\st{命題}{畳み込みの交換法則} $f,g\in L^1(\lambda_B)$ について $f*g=g*f$ が $L^1$ の元として成立する．
+\proofhead 両方の畳み込みが定義できる $x$ の集合は全測度を持つ．第11回の $y\mapsto x-y$ による積分変換を用いれば，そのような $x$ について
+\[
+ \int f(x-y)g(y)\dd y=\int f(z)g(x-z)\dd z.
+\]
+従って a.e. 等しく，$L^1$ の元として一致する．\proofend
+\st{問}{層別公式の一般化} $p>0$ に対し $\int h^p\dd\mu=p\int_0^\infty t^{p-1}\mu(\{h>t\})\dd t$ を示せ．非負関数 $p t^{p-1}\ind_{\{t<h(x)\}}$ に Tonelli を適用せよ．
+\st{問}{積の積分} $f,g$ がそれぞれ可積分なら $(x,y)\mapsto f(x)g(y)$ は可積分であり積分は $\int f\int g$ となることを示せ．
+\st{問}{畳み込みの例} $f=g=\ind_{[0,1]}$ のとき $f*g$ を計算し，$\|f*g\|_1=\|f\|_1\|g\|_1$ を確認せよ．

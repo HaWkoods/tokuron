@@ -1,0 +1,32 @@
+
+\par\medskip\noindent\textbf{発展事項：変数変換と平行移動}\par
+\st{定理}{完備化された積測度とFubiniの定理} $\sigma$ 有限なBorel Lebesgue測度の有限個の積を完備化した空間上で，非負可測関数 $f$ にTonelliの公式が，絶対可積分関数 $f$ にFubiniの公式が成立する．ただし切断の可測性と（後者での）可積分性はほとんど全ての外側変数について主張する．例外集合上の内側積分は任意の値（例えば0）で定めてよい．
+\proofhead 二因子の場合を示す．完備化で可測な関数にはBorel可測代表 $g$ があり，あるBorel零集合 $N$ の外で $f=g$ となる（第6回）．Tonelliの定理を $\ind_N$ に適用すればほとんど全ての外側変数 $x$ で $N_x$ は零集合である．一次元または低次元Lebesgue測度は完備だからそのような $x$ について切断は可測であり，内側積分は $g$ の切断積分と等しい．$g$ に既出の定理を適用する．有限個の積は二因子に分けて繰り返す．\proofend
+\st{定理}{Lebesgue積分の変数変換公式} 開集合 $U,V\subset\R^n$ の間の $C^1$ 級微分同相 $T:U\to V$ に対して $J(x)=|\det DT(x)|$ とおく．Lebesgue可測集合 $A\subset U$ の像は可測で，
+\[
+ \lambda_n(T(A))=\int_A J(x)\dd\lambda_n(x)
+\]
+が成立する．非負Lebesgue可測関数 $g:V\to[0,\infty]$ について
+\[
+ \int_V g(y)\dd\lambda_n(y)=\int_U g(T(x))J(x)\dd\lambda_n(x).
+\]
+実・複素可測関数についても両辺の絶対可積分性が同値であり，その場合に公式が成立する．
+\proofhead まずBorel集合 $A\subset U$ を考える．微分同相は同相写像だから像はBorelであり，$\nu(A)=\lambda_n(T(A))$ はBorel測度である．$\rho(A)=\int_A J\dd\lambda_n$ も測度である．閉矩形 $Q\subset U$ に対して微分積分学 II の定理14.1（微分同相による体積公式）が使える．$T(Q)$ はJordan可測であり，第12回のRiemann積分との一致から
+\[
+ \nu(Q)=\operatorname{vol}(T(Q))
+       =\int_Q J(x)\,dx=\rho(Q).
+\]
+$U$ に含まれる閉矩形（退化矩形と空集合を含む）の族は有限交叉に閉じ，$U$ のBorel集合を生成する．内部が $U$ を覆う有理端点閉矩形を可算個取れ，それらは両測度で有限である．退化矩形については零集合の像の命題により両辺0である．従って測度の一意性により $\nu=\rho$．
+Lebesgue可測集合 $A$ はBorel集合とBorel零集合の部分集合の修正で表される．$T$ と $T^{-1}$ はともに $C^1$ 級なので第12回の零集合保存から両方向に可測性を保つ．零集合で $\rho$ も零となるため集合公式は完備化にも延長される．これは $T_*(J\lambda_n|_U)=\lambda_n|_V$ を意味する．像測度・密度付き測度の積分公式（定理11.3および第11回）から非負版を得る．$|g|$ に適用して可積分性の同値性を得た後，正負部分と実虚部分へ適用する．\proofend
+\st{系}{アフィン変換} 可逆実行列 $B$ とベクトル $b$ に対して $\lambda_n(BA+b)=|\det B|\lambda_n(A)$ がLebesgue可測集合 $A$ で成立する．特に直交変換では測度が保存される．
+\proofhead $T(x)=Bx+b$ は全空間の微分同相で $J(x)=|\det B|$ は定数である．前定理に適用する．直交行列では $\det B=\pm1$．\proofend
+\st{例題}{二次元Gauss積分} $I=\int_\R e^{-t^2}\,dt$ とすると $I^2=\pi$，従って $I=\sqrt\pi$ である．
+\solutionhead Tonelliの定理により $I^2=\int_{\R^2}e^{-x^2-y^2}\,d(x,y)$．極座標写像 $(r,\theta)\mapsto(r\cos\theta,r\sin\theta)$ は $(0,\infty)\times(0,2\pi)$ から非負の $x$ 軸を除いた平面への微分同相でJacobianの絶対値は $r$ である．除外した半直線は零集合だから変数変換とTonelliにより
+\[
+ I^2=\int_0^{2\pi}\int_0^\infty e^{-r^2}r\,dr\,d\theta
+     =2\pi\cdot\tfrac12=\pi .
+\]
+最後は非負広義積分とRiemann積分の一致による．
+\st{定理}{$L^1$ における平行移動の連続性} $f\in L^1(\lambda_n)$ に対し $\tau_h f(x)=f(x-h)$ とすると $\|\tau_h f-f\|_1\to0$ ($h\to0$)．
+\proofhead 平行移動不変性より $\tau_h$ は等長写像である．Radon測度に関する稠密性から $u\in C_c(\R^n)$ を $\|f-u\|_1<\eps$ となるよう取る．$|h|\le1$ で $u$ と $\tau_hu$ の台は共通の有界閉球に含まれる．連続関数 $u$ はその閉球を少し広げたものの上で一様連続なので $\|\tau_hu-u\|_1\to0$．三角不等式から $\|\tau_hf-f\|_1\le2\eps+\|\tau_hu-u\|_1$．$\eps$ は任意である．\proofend
+\st{問}{局所可積分関数の積分による近似} $f\in L^1_{\mathrm{loc}}(\lambda_n)$，コンパクト集合 $K$ に対し $\int_K|f(x-h)-f(x)|\,dx\to0$ を，$K$ の1近傍を含む閉球への制限と前定理を用いて示せ．

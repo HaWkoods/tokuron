@@ -1,0 +1,34 @@
+\lecture{測度と零集合}
+\st{定義}{拡張非負実数} $[0,\infty]$ に通常の順序を拡張し，$a+\infty=\infty$，$a\infty=\infty$ ($a>0$)，$0\cdot\infty=0$ とする．非負数列の和を $\sum_{n\ge1}a_n=\sup_N\sum_{n=1}^N a_n$ と定める．差 $\infty-\infty$ は用いない．
+\st{命題}{非負級数の交換} $a_{ij}\in[0,\infty]$ に対し
+\[
+\sum_i\sum_j a_{ij}=\sup_{F\subset\N^2,\ F\text{ 有限}}\sum_{(i,j)\in F}a_{ij}=\sum_j\sum_i a_{ij}.
+\]
+\proofhead 任意の有限 $F$ の和は反復和で上から抑えられる．逆に有限個の行に限った行和は，各行の有限部分和の和の上限である．行の個数の上限を取ると左辺が中央以下であることが分かる．列についても同様．\proofend
+\st{定義}{測度} 可測空間 $(X,\A)$ に対して $\mu:\A\to[0,\infty]$ が $\mu(\varnothing)=0$ および互いに素な可測集合列 $A_n$ について
+\[
+\mu\left(\bigsqcup_{n=1}^\infty A_n\right)=\sum_{n=1}^\infty\mu(A_n)
+\]
+を満たすとき測度という．$(X,\A,\mu)$ を測度空間という．$\mu(X)<\infty$ なら有限測度，$\mu(X)=1$ なら確率測度という．有限測度の可測集合の可算和で $X$ が覆われるとき $\sigma$ 有限という．
+\st{例題}{点質量と数え上げ} $x\in X$ に対し $\delta_x(A)=\ind_A(x)$ は測度である．互いに素な集合列のうち高々一つだけが $x$ を含むためである．任意の集合 $X$ に対し $c(A)=|A|$（無限の場合 $\infty$）も $\Pp(X)$ 上の測度である．これは $X$ が可算の場合に限り $\sigma$ 有限である．
+\st{命題}{基本性質} $A\subset B$ なら $\mu(A)\le\mu(B)$．また可測集合列に対し $\mu(\bigcup A_n)\le\sum\mu(A_n)$．
+\proofhead $B=A\sqcup(B\setminus A)$ と分解する．次に $B_n=A_n\setminus\bigcup_{k<n}A_k$ とおけば $\bigcup A_n=\bigsqcup B_n$，$B_n\subset A_n$ であるから可算加法性と単調性を使う．\proofend
+\st{定理}{測度の連続性} $A_n\uparrow A$ なら $\mu(A_n)\uparrow\mu(A)$．$A_n\downarrow A$ かつ $\mu(A_1)<\infty$ なら $\mu(A_n)\downarrow\mu(A)$．
+\proofhead 増大列に対し $B_1=A_1$，$B_n=A_n\setminus A_{n-1}$ とおくと $\mu(A_n)=\sum_{k\le n}\mu(B_k)$ であり，極限は $\mu(A)$．減少列では $A_1\setminus A_n\uparrow A_1\setminus A$ であるから，有限の $\mu(A_1)$ から各測度を引けばよい．\proofend
+\st{例題}{有限性がない減少列} $\N$ 上の数え上げ測度において $A_n=\{n,n+1,\dots\}$ は空集合へ減少するが $c(A_n)=\infty$ である．従って上からの連続性では有限性を落とせない．
+\st{命題}{有限測度の一意性} $\mathcal E$ は $X$ を含む $\pi$ 系で $\A=\sigma(\mathcal E)$ とする．有限測度 $\mu,\nu$ が $\mathcal E$ 上で一致するなら $\mu=\nu$．
+\proofhead $\D=\{A\in\A:\mu(A)=\nu(A)\}$ は Dynkin 系である．補集合の測度は有限な全体の測度から引ける．互いに素な和について可算加法性を用いる．第1回の $\pi$--$\lambda$ 定理により $\D=\A$．\proofend
+\st{系}{$\sigma$ 有限な一意性} $\mathcal E$ が $\pi$ 系で $E_n\in\mathcal E$，$E_n\uparrow X$，$\mu(E_n)=\nu(E_n)<\infty$ とする．$\mu,\nu$ が $\mathcal E$ 上で一致すれば $\sigma(\mathcal E)$ 上で一致する．
+\proofhead $A\mapsto\mu(A\cap E_n)$，$A\mapsto\nu(A\cap E_n)$ は有限測度であり $X$ および $\mathcal E$ 上で一致する．前命題を $\mathcal E\cup\{X\}$ に適用し，最後に下からの連続性を使う．\proofend
+\st{定義}{零集合と完備性} $N\in\A$，$\mu(N)=0$ のとき可測零集合という．その任意の部分集合が可測であるとき測度空間は完備であるという．ある性質が可測零集合の外で成立するとき，$\mu$ に関してほとんど至る所（a.e.）成立するという．
+\st{定理}{完備化} $\overline{\A}=\{B\subset X:\exists A,N\in\A,\ \mu(N)=0,\ B\triangle A\subset N\}$ は $\sigma$ 代数であり，$\overline\mu(B)=\mu(A)$ により完備測度が定まる．これは $\mu$ の拡張である．
+\proofhead $B\triangle A\subset N$ は $A\setminus N\subset B\subset A\cup N$ と同値である．二つの可測代表 $A,A'$ の対称差は二つの零集合の和に含まれるから測度は等しい．補集合・可算和については対応する代表を取り，例外集合の和が零であることを使う．互いに素な $B_n$ の代表 $A_n$ から全例外集合 $N=\bigcup N_n$ を除くと $A_n\setminus N$ は互いに素であり，その和は $\bigcup B_n$ の代表となる．可算加法性が従う．$\overline\mu(B)=0$ なら $B\subset A\cup N$ は可測零集合に含まれるのでその全ての部分集合が $\overline\A$ に属する．\proofend
+\st{例題}{完備化の一意性} 任意の完備な拡張測度は $\overline\A$ を含み，$\overline\A$ 上では $\overline\mu$ と一致する．実際 $A\setminus N\subset B\subset A\cup N$ の両端の測度は同じである．
+\st{命題}{測度の有限集合への局所化} $\sigma$ 有限測度 $\mu$ について，互いに素な可測集合 $E_n$ で $X=\bigsqcup_nE_n$，$\mu(E_n)<\infty$ とできる．また $\mu(A)=\sum_n\mu(A\cap E_n)$．
+\proofhead 有限測度の被覆 $F_n$ を取り $E_n=F_n\setminus\bigcup_{k<n}F_k$ とする．各 $E_n$ の測度は有限であり，最後の式は可算加法性そのものである．二つの $\sigma$ 有限測度に対しては有限被覆の共通部分を二重に列挙してから同じ操作を行う．\proofend
+\st{例題}{可算余可算測度} $X$ を非可算集合とし，第1回の可算・余可算 $\sigma$ 代数上で $\mu(A)=0$ （$A$ が可算），$\mu(A)=1$ （$A^c$ が可算）と定める．互いに素な列のうち余可算集合は高々一つである．一つもなければ和も可算で両辺0，一つあれば和は余可算で両辺1となる．従って確率測度である．全ての点集合の測度が0でも，全体の測度は0とは限らない．可算加法性を非可算和に拡張してはならない．
+\st{命題}{有限測度の対称差評価} $\mu$ が有限測度なら $d(A,B)=\mu(A\triangle B)$ は擬距離（異なる集合間でも距離0を許す距離）を定める．
+\proofhead $A\triangle C\subset(A\triangle B)\cup(B\triangle C)$ から三角不等式．対称性と $d(A,A)=0$ は明らか．$A\sim B\Leftrightarrow d(A,B)=0$ として商集合に移れば，三角不等式により代表によらない距離となる．可測集合の差を測る場合も零集合を同一視する必要があり，第10回の関数空間と同じ構造が現れる．\proofend
+\st{問}{共通有限分割} 二つの $\sigma$ 有限測度について，両方の測度が有限な互いに素な可測集合列で $X$ を分割できることを示せ．
+\st{問}{測度の和} 測度列 $\mu_n$ に対し $\nu(A)=\sum_n\mu_n(A)$ が測度であることを示せ．各 $\mu_n$ が有限測度でも $\nu$ が $\sigma$ 有限とは限らない例を与えよ．
+\st{問}{非完備性} $X$ を3点集合，$\A=\{\varnothing,\{a\},X\setminus\{a\},X\}$，$\mu=\delta_a$ とする．完備化を求めよ．

@@ -1,0 +1,38 @@
+\lecture{有限符号付き測度とHahn--Jordan分解}
+\st{定義}{符号付き測度} $\eta:\A\to\R$ が $\eta(\varnothing)=0$ であり互いに素な可測集合列に対して可算加法的であるとき有限符号付き測度という．本講義では $\pm\infty$ を値に取る符号付き測度を扱わない．可算加法性の級数は任意の順序で同じ和を持つため絶対収束する．有限正測度の差は有限符号付き測度である．
+\st{補題}{有界性} 有限符号付き測度 $\eta$ に対して $\sup_{A\in\A}|\eta(A)|<\infty$．
+\proofhead 仮にある可測集合 $E$ に含まれる可測集合の $|\eta|$ の値（ここでは実数の絶対値）が非有界とする．$B\subset E$ を $|\eta(B)|>1+|\eta(E)|$ となるように選ぶと $|\eta(E\setminus B)|\ge |\eta(B)|-|\eta(E)|>1$．もし $B,E\setminus B$ の双方の部分集合上で有界なら，任意の $A\subset E$ を二つに分けることにより $E$ 上でも有界になり矛盾する．従って一方は非有界である．その方を次の $E$ とし，他方を $C$ として除く．$E=X$ から繰り返すと互いに素な $C_n$ で $|\eta(C_n)|>1$ を得る．これは可算加法性による級数の収束に反する．\proofend
+\st{命題}{連続性} 符号付き測度は増大列および減少列について連続である．
+\proofhead 増大列は差集合による互いに素な分割に還元し，可算加法性を使う．減少列は補集合を取る．$\eta(X)$ は有限実数なので差を取る操作は常に可能である．\proofend
+\st{定義}{正集合と負集合} 可測集合 $P$ の任意の可測部分集合 $A$ に対し $\eta(A)\ge0$ なら $P$ は正集合，$\eta(A)\le0$ なら負集合という．正集合の可算和は正集合である．実際，任意の可測部分集合を互いに素な部分集合に分割すると各項の値が非負になる．負集合についても同様．
+\st{定理}{Hahn分解} 有限符号付き測度 $\eta$ に対し $X=P\sqcup N$ となる可測な正集合 $P$ と負集合 $N$ が存在する．
+\proofhead $M=\sup_{A\in\A}\eta(A)<\infty$ とおく．$\eta(A_n)>M-2^{-n}$ となる $A_n$ を選ぶ．有限和の測度を見積もるため
+\[
+ \eta(A\cup B)=\eta(A)+\eta(B)-\eta(A\cap B)\ge\eta(A)+\eta(B)-M
+\]
+を用いる．これを帰納的に使えば $\eta(\bigcup_{n=m}^k A_n)> M-\sum_{n=m}^k2^{-n}$ となる（非狭義でも十分）．符号付き測度の下からの連続性により $U_m=\bigcup_{n\ge m}A_n$ に対し $M\ge\eta(U_m)\ge M-2^{1-m}$．$U_m$ は減少するので上からの連続性により $P=\bigcap_m U_m$ は $\eta(P)=M$ を満たす．$A\subset P$ で $\eta(A)<0$ なら $\eta(P\setminus A)>M$，$B\subset X\setminus P$ で $\eta(B)>0$ なら $\eta(P\cup B)>M$ となりいずれも矛盾する．従って $P$ は正集合，$N=X\setminus P$ は負集合である．\proofend
+\st{定理}{Jordan分解} 有限符号付き測度は $\eta=\eta^+-\eta^-$ と互いに特異な有限正測度の差に一意に分解される．
+\proofhead Hahn分解を取って $\eta^+(A)=\eta(A\cap P)$，$\eta^-(A)=-\eta(A\cap N)$ とおく．正負集合の定義により非負であり，可算加法性も継承する．互いに特異であり差は $\eta$ に等しい．一意性のため $B\subset A$ について $\eta(B)\le\eta(B\cap P)\le\eta(A\cap P)$ を観察する．$B=A\cap P$ で等号が成立するから
+\[
+ \eta^+(A)=\sup_{B\subset A,\ B\in\A}\eta(B),\qquad
+ \eta^-(A)=-\inf_{B\subset A,\ B\in\A}\eta(B).
+\]
+任意の互いに特異な有限正測度の差表示はその集中する集合によって Hahn分解を与えるので上の式で決定される．\proofend
+\st{定義}{全変動} $|\eta|=\eta^++\eta^-$ を全変動測度という．
+\st{命題}{全変動の特徴づけ} 任意の可測集合 $A$ に対し
+\[
+ |\eta|(A)=\sup\left\{\sum_{j=1}^m|\eta(A_j)|:A=\bigsqcup_{j=1}^m A_j,\ A_j\in\A\right\}.
+\]
+\proofhead 各分割について $|\eta(A_j)|\le\eta^+(A_j)+\eta^-(A_j)$ なので右辺は左辺以下．$A\cap P,A\cap N$ という分割で等号になる．\proofend
+\st{例題}{符号付き密度} $f\in L^1(\mu)$ が実数値なら $\eta(A)=\int_Af\dd\mu$ は有限符号付き測度である．互いに素な集合の指示関数の部分和を使い優収束を適用する．$P=\{f\ge0\}$，$N=\{f<0\}$ は Hahn分解であり，$\eta^+=f^+\mu$，$\eta^-=f^-\mu$，$|\eta|=|f|\mu$．
+\st{命題}{正負部分の最小性} $\eta=\rho-\sigma$ を有限正測度の差とする．このとき $\eta^+\le\rho$，$\eta^-\le\sigma$（全可測集合上の不等号）．\proofhead $B\subset A$ なら $\eta(B)\le\rho(B)\le\rho(A)$ であり Jordan分解の上限式を使う．負部分も同様．\proofend
+\st{系}{全変動の有限性と積分} 任意の有限符号付き測度 $\eta$ について $|\eta|(X)<\infty$，$|\eta(A)|\le|\eta|(A)$ である．$|\eta|$ 可積分な実・複素可測関数 $f$ に対して
+\[
+ \int f\dd\eta=\int f\dd\eta^+-\int f\dd\eta^-
+\]
+と定めると $|\int f\dd\eta|\le\int|f|\dd|\eta|$ である．
+\proofhead Jordan 分解の有限性と正測度性から最初の二つの主張が従う．$\eta^+,\eta^-\le|\eta|$ より両積分は絶対可積分であり，第8回の積分の絶対値評価と測度の和に関する積分の公式から最後の不等号を得る．\proofend
+\st{例題}{正負部分の打ち消し} $\eta=\delta_0+\delta_1-2\delta_2$ とする．Hahn分解の正集合は例えば $\{0,1\}$，負集合はその補集合である．$\eta(\R)=0$ だが $|\eta|(\R)=4$ である．他の表示 $\eta=(3\delta_0+\delta_1)-(2\delta_0+2\delta_2)$ も有限正測度の差であるが，二つの正測度は互いに特異ではない．Jordan分解は両辺で重複する質量を取り除いた最小表示である．
+\st{問}{非一意なHahn分解} 二つのHahn分解の正集合を $P,P'$ とする．$P\triangle P'$ の任意の可測部分集合は $\eta$ の値0を持つことを示せ．
+\st{問}{差測度} 有限正測度 $\mu\le\nu$ なら $\nu-\mu$ は有限正測度であることを示せ．無限測度の場合に差が定義できない理由を述べよ．
+\st{問}{全変動の三角不等式} $|\eta+\xi|\le|\eta|+|\xi|$ を示せ．
