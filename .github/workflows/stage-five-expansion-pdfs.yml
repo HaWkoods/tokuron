@@ -1,0 +1,60 @@
+name: Stage five exact expansion PDFs
+on:
+  push:
+    branches: [draft/pro1-enrichment-003]
+    paths: ['.github/workflows/stage-five-expansion-pdfs.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  stage:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: ANA2-expansion-review
+          run-id: 48785188217
+          github-token: ${{ github.token }}
+          path: /tmp/ANA2
+      - uses: actions/download-artifact@v4
+        with:
+          name: GRP-expansion-review
+          run-id: 48782656847
+          github-token: ${{ github.token }}
+          path: /tmp/GRP
+      - uses: actions/download-artifact@v4
+        with:
+          name: RING-expansion-review
+          run-id: 48782656790
+          github-token: ${{ github.token }}
+          path: /tmp/RING
+      - uses: actions/download-artifact@v4
+        with:
+          name: LIN2-expansion-review
+          run-id: 48760984901
+          github-token: ${{ github.token }}
+          path: /tmp/LIN2
+      - uses: actions/download-artifact@v4
+        with:
+          name: CAL2-expansion-review
+          run-id: 48759680527
+          github-token: ${{ github.token }}
+          path: /tmp/CAL2
+      - name: Preserve exact candidate PDFs
+        run: |
+          test "$(git hash-object /tmp/ANA2/ANA2.pdf)" = 8850192ad72c6f4b4682720c600265810fe56bcb
+          cp /tmp/ANA2/ANA2.pdf verification/pdf-candidates/ANA2-expansion-latest.pdf
+          test "$(git hash-object /tmp/GRP/GRP.pdf)" = 1180c9f306390f4c95b28dc1b5d48f3d8272d1e5
+          cp /tmp/GRP/GRP.pdf verification/pdf-candidates/GRP-expansion-latest.pdf
+          test "$(git hash-object /tmp/RING/RING.pdf)" = 2c140719f5286b2db1f423d070880bb973980bfa
+          cp /tmp/RING/RING.pdf verification/pdf-candidates/RING-expansion-latest.pdf
+          test "$(git hash-object /tmp/LIN2/LIN2.pdf)" = ccc88ce32ac1db4daf49aaa1025bf23c84a1a00b
+          cp /tmp/LIN2/LIN2.pdf verification/pdf-candidates/LIN2-expansion-latest.pdf
+          test "$(git hash-object /tmp/CAL2/CAL2.pdf)" = fc89df8c69f553b8aa106866e7543458685cdfeb
+          cp /tmp/CAL2/CAL2.pdf verification/pdf-candidates/CAL2-expansion-latest.pdf
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add verification/pdf-candidates/*-expansion-latest.pdf
+          git commit -m 'Stage exact five expansion candidate PDFs'
+          git push origin HEAD:draft/pro1-enrichment-003
