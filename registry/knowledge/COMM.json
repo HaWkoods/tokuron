@@ -5,8 +5,8 @@
   "semester": 5,
   "production_status": "first_draft_candidate_pending_full_audits",
   "source_path": "lectures/COMM/main.tex",
-  "source_commit": "280fdf75d938b2395ed6fa92c67b4b93568e823b",
-  "source_blob_sha": "f0f0ef3b7b264f377896d466c823a610c1475d86",
+  "source_commit": "35eada2fe3e5057c5ba4b07f267cc6fd7627733f",
+  "source_blob_sha": "eeab43f11ec8093b643a16e69e5ae160ccec4034",
   "source_files": [
     {
       "path": "lectures/COMM/01.tex",
@@ -70,7 +70,7 @@
     },
     {
       "path": "lectures/COMM/main.tex",
-      "blob_sha": "f0f0ef3b7b264f377896d466c823a610c1475d86"
+      "blob_sha": "eeab43f11ec8093b643a16e69e5ae160ccec4034"
     },
     {
       "path": "lectures/COMM/01-supplement.tex",
@@ -130,7 +130,7 @@
     },
     {
       "path": "lectures/COMM/15-supplement.tex",
-      "blob_sha": "5774bad02a327fcef45cb07eaecb8072e0d25780"
+      "blob_sha": "f7586820761e9947e59928a6ae9a5f7067f604f2"
     }
   ],
   "lectures": [
@@ -5526,7 +5526,7 @@
       "proof_or_solution_tex": "根基イデアル $J$ について $I(Z(J))=J$ は零点定理である．共通零点集合 $X=Z(J)$ について $Z(I(X))=Z(\\sqrt J)=Z(J)=X$ となる．包含の反転は定義から従う．",
       "source": {
         "path": "lectures/COMM/15-supplement.tex",
-        "blob_sha": "5774bad02a327fcef45cb07eaecb8072e0d25780",
+        "blob_sha": "f7586820761e9947e59928a6ae9a5f7067f604f2",
         "first_line": 2,
         "last_line": 3
       },
@@ -5548,7 +5548,7 @@
       "proof_or_solution_tex": "$I(X)$ が素でないなら $fg\\in I(X)$ かつ $f,g\\notin I(X)$ となる元を取る．各点で $f$ または $g$ が零なので $X=(X\\cap Z(f))\\cup(X\\cap Z(g))$ となり，双方とも真閉集合である．逆に $X=X_1\\cup X_2$ が真閉集合二つへの分解なら，$X_i$ 上で零になるが $X$ 全体では零にならない多項式 $f_i$ が存在する（$X_i$ は相対共通零点集合である）．$f_1f_2$ は $X$ 上で零となるため $I(X)$ は素でない．環論の剰余環の判定を適用する．",
       "source": {
         "path": "lectures/COMM/15-supplement.tex",
-        "blob_sha": "5774bad02a327fcef45cb07eaecb8072e0d25780",
+        "blob_sha": "f7586820761e9947e59928a6ae9a5f7067f604f2",
         "first_line": 4,
         "last_line": 5
       },
@@ -5565,12 +5565,12 @@
       "title": "尖点の正規化写像",
       "environment": "statement",
       "status": "draft_pending_semantic_review",
-      "full_tex": "\\statement{例題}{（尖点の正規化写像）} $X=Z(Y^2-X^3)\\subset k^2$ とし，$k$ は代数閉体とする．\n\\solutionhead 座標環は $k[t^2,t^3]$ に同型であり，整閉包は $k[t]$ である．写像 $t\\mapsto(t^2,t^3)$ は多項式写像である．$x\\ne0$ の点 $(x,y)$ について $t=y/x$ とおけば $t^2=x,t^3=y$ であり，原点は $t=0$ に対応する．従って点集合上は全単射だが，逆写像が多項式で与えられるとは限らない．実際，逆写像が多項式なら $t$ は $t^2,t^3$ の多項式となるはずだが，次数1の係数を比較すると不可能である．点集合の全単射と座標環の同型は区別すべきである．",
+      "full_tex": "\\statement{例題}{（尖点の正規化写像）} $X=Z(Y^2-X^3)\\subset k^2$ とし，$k$ は代数閉体とする．\n\\solutionhead 準同型 $k[X,Y]\\to k[t]$, $X\\mapsto t^2$, $Y\\mapsto t^3$ の像は $k[t^2,t^3]$ である．$Y^2-X^3$ で割った余り $a(X)+Yb(X)$ の像は $a(t^2)+t^3b(t^2)$ であり，偶数次と奇数次の項が相殺しないので，これが零なら $a=b=0$ となる．従って核は $(Y^2-X^3)$ であり，素イデアルである．零点定理により座標環は $k[t^2,t^3]$ に同型である．その商体は $k(t)$ であり，$t$ は $T^2-t^2$ の根だから整である．$k[t]$ は整閉なので，整閉包は $k[t]$ である．写像 $t\\mapsto(t^2,t^3)$ は多項式写像である．$x\\ne0$ の点 $(x,y)$ について $t=y/x$ とおけば $t^2=x,t^3=y$ であり，原点は $t=0$ に対応する．従って点集合上は全単射だが，逆写像は多項式で与えられない．実際，逆写像が多項式なら $t$ は $t^2,t^3$ の多項式となるはずだが，次数1の係数を比較すると不可能である．点集合の全単射と座標環の同型は区別すべきである．",
       "statement_tex": "$X=Z(Y^2-X^3)\\subset k^2$ とし，$k$ は代数閉体とする．",
-      "proof_or_solution_tex": "座標環は $k[t^2,t^3]$ に同型であり，整閉包は $k[t]$ である．写像 $t\\mapsto(t^2,t^3)$ は多項式写像である．$x\\ne0$ の点 $(x,y)$ について $t=y/x$ とおけば $t^2=x,t^3=y$ であり，原点は $t=0$ に対応する．従って点集合上は全単射だが，逆写像が多項式で与えられるとは限らない．実際，逆写像が多項式なら $t$ は $t^2,t^3$ の多項式となるはずだが，次数1の係数を比較すると不可能である．点集合の全単射と座標環の同型は区別すべきである．",
+      "proof_or_solution_tex": "準同型 $k[X,Y]\\to k[t]$, $X\\mapsto t^2$, $Y\\mapsto t^3$ の像は $k[t^2,t^3]$ である．$Y^2-X^3$ で割った余り $a(X)+Yb(X)$ の像は $a(t^2)+t^3b(t^2)$ であり，偶数次と奇数次の項が相殺しないので，これが零なら $a=b=0$ となる．従って核は $(Y^2-X^3)$ であり，素イデアルである．零点定理により座標環は $k[t^2,t^3]$ に同型である．その商体は $k(t)$ であり，$t$ は $T^2-t^2$ の根だから整である．$k[t]$ は整閉なので，整閉包は $k[t]$ である．写像 $t\\mapsto(t^2,t^3)$ は多項式写像である．$x\\ne0$ の点 $(x,y)$ について $t=y/x$ とおけば $t^2=x,t^3=y$ であり，原点は $t=0$ に対応する．従って点集合上は全単射だが，逆写像は多項式で与えられない．実際，逆写像が多項式なら $t$ は $t^2,t^3$ の多項式となるはずだが，次数1の係数を比較すると不可能である．点集合の全単射と座標環の同型は区別すべきである．",
       "source": {
         "path": "lectures/COMM/15-supplement.tex",
-        "blob_sha": "5774bad02a327fcef45cb07eaecb8072e0d25780",
+        "blob_sha": "f7586820761e9947e59928a6ae9a5f7067f604f2",
         "first_line": 6,
         "last_line": 7
       },
@@ -5592,7 +5592,7 @@
       "proof_or_solution_tex": "第6回の既約分解によれば極小素イデアルは $(X)$ と $(Y,Z)$ の像である．それぞれの商は $k[Y,Z]$ と $k[X]$ であるから，次元は2と1である．第11回の極小素イデアルによる次元公式により $\\dim A=2$．すべての既約成分が同じ次元とは限らない．",
       "source": {
         "path": "lectures/COMM/15-supplement.tex",
-        "blob_sha": "5774bad02a327fcef45cb07eaecb8072e0d25780",
+        "blob_sha": "f7586820761e9947e59928a6ae9a5f7067f604f2",
         "first_line": 8,
         "last_line": 9
       },
@@ -5614,7 +5614,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/COMM/15-supplement.tex",
-        "blob_sha": "5774bad02a327fcef45cb07eaecb8072e0d25780",
+        "blob_sha": "f7586820761e9947e59928a6ae9a5f7067f604f2",
         "first_line": 10,
         "last_line": 10
       },
@@ -5641,8 +5641,12 @@
   "prior_reference_audit": "explicit RING references ledger and source blobs checked; implicit references and semantic audit pending",
   "development_diagnostic": "not_run",
   "pdf_review": {
-    "status": "expanded_candidate_build_pending",
-    "previous_unexpanded_pages": 20
+    "status": "local_build_and_visual_overview_passed",
+    "pages": 32,
+    "paper": "A4",
+    "source_commit": "35eada2fe3e5057c5ba4b07f267cc6fd7627733f",
+    "local_pdf_sha256": "6dbca28230f10603ea29e62b9cebeb8080805d2b552a74eb29964ccaffa9e084",
+    "notes": "pLaTeX 2 passes, dvipdfmx Harano Aji; all pages rendered and contact sheets visually reviewed; no overfull/underfull, missing character or undefined reference in final log. Font size substitution warnings remain. Remote corrected candidate build pending confirmation. Mathematical/Lean audits not complete."
   },
   "revision": {
     "status": "expanded_first_draft_candidate_pending_build_and_audits",
