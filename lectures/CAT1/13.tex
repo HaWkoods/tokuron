@@ -1,0 +1,25 @@
+\lecture{錐と極限・余極限}
+\statement{定義}{}圏 $\mathcal J$ から $\mathcal C$ への関手 $F:\mathcal J\to\mathcal C$ を図式という．$\mathcal J$ は図式の形を表す．本稿では極限を扱う図式の添字圏 $\mathcal J$ は小圏とする．
+\statement{定義}{}図式 $F$ 上の錐とは，頂点 $L$ と射族 $\lambda_j:L\to F(j)$ であって，任意の射 $u:i\to j$ について
+\[
+ F(u)\lambda_i=\lambda_j
+\]
+を満たすものをいう．定値関手 $\Delta L$ から $F$ への自然変換と同じである．
+\statement{定義}{}錐 $(L,\lambda_j)$ が極限錐であるとは，任意の錐 $(X,x_j)$ に対して $\lambda_j h=x_j$ を全 $j$ で満たす射 $h:X\to L$ が一意に存在することをいう．頂点 $L$ を極限といい $\lim F$ と書く．
+\statement{命題}{}極限錐は存在すれば一意な錐同型を除いて一意である．また $a,b:X\to L$ について $\lambda_ja=\lambda_jb$ が全 $j$ で成り立つなら $a=b$ である．
+\proofhead 第二の主張は任意の錐に対する射の一意性である．二つの極限錐を $(L,\lambda_j),(M,\mu_j)$ とすると一意な射 $a:L\to M,b:M\to L$ が $\mu_ja=\lambda_j,\lambda_jb=\mu_j$ を満たす．$\lambda_jba=\lambda_j$ から $ba=1_L$，同様に $ab=1_M$．\proofend
+\statement{定義}{}錐の射 $(X,x_j)\to(Y,y_j)$ は $y_jh=x_j$ となる $h:X\to Y$ とする．錐とこの射でできる圏を錐の圏という．
+\statement{命題}{}極限錐であることは錐の圏の終対象であることと同値である．
+\proofhead 錐の射の合成は元の圏の合成で，$z_jkh=y_jh=x_j$ が成り立つ．恒等射も錐の射である．錐の圏における終対象の条件は，極限錐への射の存在と一意性そのものである．\proofend
+\statement{定義}{}図式 $F$ の余錐は射族 $\iota_j:F(j)\to Q$ で $\iota_jF(u)=\iota_i$ を満たすものである．任意の余錐 $(Y,y_j)$ に対して $h\iota_j=y_j$ なる $h:Q\to Y$ が一意に存在するとき余極限錐といい，$Q=\operatorname{colim}F$ と書く．
+\statement{例題}{}空の圏からの図式の極限は終対象，余極限は始対象である．離散圏からの図式の極限は積，余極限は余積である．
+\solutionhead 空図式には錐の成分が存在しないので射の適合条件は空虚となる．離散図式では恒等射に対する適合条件しかないので，任意の射族が錐となる．従ってそれぞれの普遍性と一致する．\proofend
+\statement{例題}{}二つの平行射 $i\rightrightarrows j$ を持つ形の図式の極限は等化子，余極限は余等化子である．$i\to k\leftarrow j$ の図式の極限は引き戻しである．
+\solutionhead 平行射 $f,g:F(i)\to F(j)$ に対する錐は，$x_i:X\to F(i)$ が $fx_i=gx_i$ を満たすことによって $x_j$ が一意に決まる．等化子の普遍性はこの条件と一致する．引き戻しについても $x_k=fx_i=gx_j$ であるから，錐のデータは二射の適合する組と同じである．\proofend
+\statement{命題}{}添字圏 $\mathcal J$ に始対象 $i_0$ がある場合，任意の図式 $F$ の極限は $F(i_0)$ である．双対的に終対象 $j_0$ がある場合，余極限は $F(j_0)$ である．
+\proofhead $i_0$ から各 $j$ への一意な射を $u_j$ とする．任意の $v:j\to k$ に対し $vu_j=u_k$ だから $\lambda_j=F(u_j)$ は錐をなす．任意の錐 $(X,x_j)$ について $F(u_j)x_{i_0}=x_j$ であり，$u_{i_0}=1_{i_0}$ なので分解射は $x_{i_0}$ に限られる．余極限は双対である．\proofend
+\statement{命題}{}自然同型 $\alpha:F\cong G$ があれば，$F$ に極限が存在することと $G$ に極限が存在することは同値であり，極限の頂点は同型である．
+\proofhead $F$ 上の錐 $(X,x_j)$ に $(X,\alpha_jx_j)$ を対応させる．自然性によって $G$ 上の錐になり，逆自然変換によって逆の操作を得る．錐の射はそのまま保たれるから終対象が移される．\proofend
+\statement{問}{}順序集合を圏と見たとき，図式の極限と余極限を順序の言葉で述べよ．
+\statement{問}{}一つの射 $f:X\to Y$ からなる図式の極限と余極限を求めよ．
+\statement{問}{}余極限が余錐の圏の始対象となることを示せ．
