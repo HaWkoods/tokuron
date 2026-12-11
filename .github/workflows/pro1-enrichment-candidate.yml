@@ -1,0 +1,38 @@
+name: PRO1 enrichment candidate
+on:
+  push:
+    branches: [draft/pro1-enrichment-003]
+    paths:
+      - 'lectures/PRO1/**'
+      - '.github/workflows/pro1-enrichment-candidate.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate:
+    if: github.ref == 'refs/heads/draft/pro1-enrichment-003'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install TeX
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends texlive-lang-japanese texlive-latex-extra texlive-fonts-recommended poppler-utils lmodern fonts-ipafont
+      - name: Build candidate without publication
+        run: |
+          bash scripts/build-pdf.sh PRO1
+          cd lectures/PRO1
+          if kpsewhich ptex-haranoaji.map >/dev/null && kpsewhich HaranoAjiMincho-Regular.otf >/dev/null; then
+            dvipdfmx -f ptex-haranoaji.map -o ../../build/PRO1.pdf main.dvi
+          else
+            dvipdfmx -f ptex-ipa.map -o ../../build/PRO1.pdf main.dvi
+          fi
+          pdfinfo ../../build/PRO1.pdf
+          pdffonts ../../build/PRO1.pdf
+          if grep -Ei 'undefined references|undefined citations|Reference .* undefined|Citation .* undefined|Missing character' main.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PRO1-enrichment-003
+          path: |
+            build/PRO1.pdf
+            lectures/PRO1/main.log
+          if-no-files-found: error
