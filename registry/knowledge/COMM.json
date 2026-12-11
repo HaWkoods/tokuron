@@ -3,7 +3,7 @@
   "course_id": "COMM",
   "title": "可換環論",
   "semester": 5,
-  "production_status": "revision_002_ledger_sync_in_progress",
+  "production_status": "revision_002_pending_full_audits",
   "source_path": "lectures/COMM/main.tex",
   "source_commit": "35c86dc914673655bbdf3b283e46cc536a47e3b8",
   "source_blob_sha": "bcaf1aa51006bd005e57a2b4bd0a2b345c9e2948",
@@ -131,6 +131,30 @@
     {
       "path": "lectures/COMM/15-supplement.tex",
       "blob_sha": "586936d6e00c45b96d5d931e4d21aeb5fddbfafa"
+    },
+    {
+      "path": "lectures/COMM/05-revision.tex",
+      "blob_sha": "1e8d9ce9b3937bba894cd687ab1fed904aa633bf"
+    },
+    {
+      "path": "lectures/COMM/07-revision.tex",
+      "blob_sha": "42e21e2f783420a22c2e4170bedc8ebf2e49bb55"
+    },
+    {
+      "path": "lectures/COMM/08-revision.tex",
+      "blob_sha": "a997eccc4b20dae10983b7339137149b144650c6"
+    },
+    {
+      "path": "lectures/COMM/12-revision.tex",
+      "blob_sha": "3ad5734f2b8be70799ff8066b38948299a90a250"
+    },
+    {
+      "path": "lectures/COMM/13-revision.tex",
+      "blob_sha": "2b43f28332e41bdd71aba718cb372e347f9e4c04"
+    },
+    {
+      "path": "lectures/COMM/14-revision.tex",
+      "blob_sha": "4d2141c5dde387f7e654c3685681784195763874"
     }
   ],
   "lectures": [
@@ -185,10 +209,11 @@
       "lecture": 5,
       "title": "加群の局所化と局所判定",
       "path": "lectures/COMM/05.tex",
-      "record_count": 16,
+      "record_count": 21,
       "introduction_tex": "環の局所化を加群にも適用する．局所化の本質は，局所化後の等式がある分母を掛けたもとの等式に帰着することにある．",
       "explicit_prior_knowledge_ids": [],
-      "supplement_path": "lectures/COMM/05-supplement.tex"
+      "supplement_path": "lectures/COMM/05-supplement.tex",
+      "revision_path": "lectures/COMM/05-revision.tex"
     },
     {
       "lecture": 6,
@@ -203,21 +228,23 @@
       "lecture": 7,
       "title": "中山の補題",
       "path": "lectures/COMM/07.tex",
-      "record_count": 15,
+      "record_count": 22,
       "introduction_tex": "局所環では加群を剰余体上のベクトル空間へ落とすことによって，生成元の問題を線形代数に帰着できる．",
       "explicit_prior_knowledge_ids": [],
-      "supplement_path": "lectures/COMM/07-supplement.tex"
+      "supplement_path": "lectures/COMM/07-supplement.tex",
+      "revision_path": "lectures/COMM/07-revision.tex"
     },
     {
       "lecture": 8,
       "title": "Hilbert基底定理",
       "path": "lectures/COMM/08.tex",
-      "record_count": 14,
+      "record_count": 21,
       "introduction_tex": "有限個の変数をもつ多項式環は，有限生成代数の表示（RING-T-9.21）を通じて多くの可換環の基礎になる．",
       "explicit_prior_knowledge_ids": [
         "RING-T-9.21"
       ],
-      "supplement_path": "lectures/COMM/08-supplement.tex"
+      "supplement_path": "lectures/COMM/08-supplement.tex",
+      "revision_path": "lectures/COMM/08-revision.tex"
     },
     {
       "lecture": 9,
@@ -250,28 +277,31 @@
       "lecture": 12,
       "title": "準素分解",
       "path": "lectures/COMM/12.tex",
-      "record_count": 19,
+      "record_count": 26,
       "introduction_tex": "整域でない環のイデアルを素イデアルそのものの積に分解できるとは限らない．代わりに，素イデアルの冪に似た性質をもつ準素イデアルを使う．",
       "explicit_prior_knowledge_ids": [],
-      "supplement_path": "lectures/COMM/12-supplement.tex"
+      "supplement_path": "lectures/COMM/12-supplement.tex",
+      "revision_path": "lectures/COMM/12-revision.tex"
     },
     {
       "lecture": 13,
       "title": "Artin環と零次元の環",
       "path": "lectures/COMM/13.tex",
-      "record_count": 18,
+      "record_count": 25,
       "introduction_tex": "Noether性は上向きの鎖を制限する．下向きの鎖も制限すると，環は有限個の局所環に分解できる．",
       "explicit_prior_knowledge_ids": [],
-      "supplement_path": "lectures/COMM/13-supplement.tex"
+      "supplement_path": "lectures/COMM/13-supplement.tex",
+      "revision_path": "lectures/COMM/13-revision.tex"
     },
     {
       "lecture": 14,
       "title": "離散付値環",
       "path": "lectures/COMM/14.tex",
-      "record_count": 16,
+      "record_count": 22,
       "introduction_tex": "整数環を素数 $p$ で局所化すると，非零元は $p$ の冪と単元の積に一意に分解される．この性質を一般の整域で捉える．",
       "explicit_prior_knowledge_ids": [],
-      "supplement_path": "lectures/COMM/14-supplement.tex"
+      "supplement_path": "lectures/COMM/14-supplement.tex",
+      "revision_path": "lectures/COMM/14-revision.tex"
     },
     {
       "lecture": 15,
@@ -284,15 +314,15 @@
     }
   ],
   "counts": {
-    "定義": 32,
-    "命題": 47,
-    "例題": 45,
-    "定理": 45,
-    "問": 45,
-    "系": 21,
-    "補題": 7
+    "定義": 37,
+    "命題": 53,
+    "例題": 51,
+    "定理": 55,
+    "問": 49,
+    "系": 27,
+    "補題": 9
   },
-  "total": 242,
+  "total": 281,
   "records": [
     {
       "id": "COMM-D-1.1",
@@ -2143,6 +2173,116 @@
       "formal_status": "not_individually_reconciled"
     },
     {
+      "id": "COMM-P-5.17",
+      "course_id": "COMM",
+      "semester": 5,
+      "lecture": 5,
+      "number": "5.17",
+      "kind": "命題",
+      "title": "局所化とテンソル積の交換",
+      "environment": "statement",
+      "status": "draft_pending_semantic_review",
+      "full_tex": "\\statement{命題}{（局所化とテンソル積の交換）} $A$ 加群 $M,N$ と乗法的集合 $S$ に対し，自然な $S^{-1}A$ 線形同型\n\\[\n S^{-1}(M\\otimes_A N)\\simeq\n S^{-1}M\\otimes_{S^{-1}A}S^{-1}N\n\\]\nがあり，$(m\\otimes n)/s\\mapsto(m/s)\\otimes(n/1)$ を満たす．\n\\proofhead $m\\otimes n\\mapsto(m/1)\\otimes(n/1)$ は普遍性によって線形写像を定める．標的で $S$ の元が可逆なので分母 $s$ に対して $1/s$ を作用させることで局所化へ延長できる．逆は $(m/s,n/t)\\mapsto(m\\otimes n)/(st)$ から得られる．分数の代表元を変えたとき，交差積の差を消す $S$ の元を分子に掛ければテンソル積でも差は零となるため良定義である．この写像は $S^{-1}A$ 双線形であり，普遍性から逆向きの写像を与える．純テンソルと分数上で双方の合成は恒等である．\\proofend",
+      "statement_tex": "$A$ 加群 $M,N$ と乗法的集合 $S$ に対し，自然な $S^{-1}A$ 線形同型\n\\[\n S^{-1}(M\\otimes_A N)\\simeq\n S^{-1}M\\otimes_{S^{-1}A}S^{-1}N\n\\]\nがあり，$(m\\otimes n)/s\\mapsto(m/s)\\otimes(n/1)$ を満たす．",
+      "proof_or_solution_tex": "$m\\otimes n\\mapsto(m/1)\\otimes(n/1)$ は普遍性によって線形写像を定める．標的で $S$ の元が可逆なので分母 $s$ に対して $1/s$ を作用させることで局所化へ延長できる．逆は $(m/s,n/t)\\mapsto(m\\otimes n)/(st)$ から得られる．分数の代表元を変えたとき，交差積の差を消す $S$ の元を分子に掛ければテンソル積でも差は零となるため良定義である．この写像は $S^{-1}A$ 双線形であり，普遍性から逆向きの写像を与える．純テンソルと分数上で双方の合成は恒等である．",
+      "source": {
+        "path": "lectures/COMM/05-revision.tex",
+        "blob_sha": "1e8d9ce9b3937bba894cd687ab1fed904aa633bf",
+        "first_line": 2,
+        "last_line": 8
+      },
+      "prior_knowledge_ids": [],
+      "formal_status": "not_individually_reconciled"
+    },
+    {
+      "id": "COMM-T-5.18",
+      "course_id": "COMM",
+      "semester": 5,
+      "lecture": 5,
+      "number": "5.18",
+      "kind": "定理",
+      "title": "平坦性の局所判定",
+      "environment": "statement",
+      "status": "draft_pending_semantic_review",
+      "full_tex": "\\statement{定理}{（平坦性の局所判定）} $M$ が $A$ 上平坦であること，すべての素イデアル $\\mathfrak p$ で $M_{\\mathfrak p}$ が $A_{\\mathfrak p}$ 上平坦であること，すべての極大イデアルについて同じ条件が成立することは同値である．\n\\proofhead $M$ が平坦であれば，任意の $S^{-1}A$ 加群の単射 $U\\to V$ を $A$ 加群の単射としてテンソル積を取る．$U\\otimes_A M\\simeq U\\otimes_{S^{-1}A}S^{-1}M$（第3回のスカラー拡大の反復と結合則）であり，$V$ も同様であるから局所化した加群は平坦である．素イデアルの場合から極大の場合は明らか．逆に任意の単射 $U\\to V$ に対し $U\\otimes M\\to V\\otimes M$ を考える．前命題と局所化の完全性により，すべての極大イデアルでこの写像は単射となる．写像の局所判定によってもとの写像も単射である．\\proofend",
+      "statement_tex": "$M$ が $A$ 上平坦であること，すべての素イデアル $\\mathfrak p$ で $M_{\\mathfrak p}$ が $A_{\\mathfrak p}$ 上平坦であること，すべての極大イデアルについて同じ条件が成立することは同値である．",
+      "proof_or_solution_tex": "$M$ が平坦であれば，任意の $S^{-1}A$ 加群の単射 $U\\to V$ を $A$ 加群の単射としてテンソル積を取る．$U\\otimes_A M\\simeq U\\otimes_{S^{-1}A}S^{-1}M$（第3回のスカラー拡大の反復と結合則）であり，$V$ も同様であるから局所化した加群は平坦である．素イデアルの場合から極大の場合は明らか．逆に任意の単射 $U\\to V$ に対し $U\\otimes M\\to V\\otimes M$ を考える．前命題と局所化の完全性により，すべての極大イデアルでこの写像は単射となる．写像の局所判定によってもとの写像も単射である．",
+      "source": {
+        "path": "lectures/COMM/05-revision.tex",
+        "blob_sha": "1e8d9ce9b3937bba894cd687ab1fed904aa633bf",
+        "first_line": 9,
+        "last_line": 10
+      },
+      "prior_knowledge_ids": [],
+      "formal_status": "not_individually_reconciled"
+    },
+    {
+      "id": "COMM-T-5.19",
+      "course_id": "COMM",
+      "semester": 5,
+      "lecture": 5,
+      "number": "5.19",
+      "kind": "定理",
+      "title": "基本開被覆上の貼り合わせ",
+      "environment": "statement",
+      "status": "draft_pending_semantic_review",
+      "full_tex": "\\statement{定理}{（基本開被覆上の貼り合わせ）} $f_1,\\ldots,f_r$ が単位イデアルを生成するとする．任意の $A$ 加群 $M$ に対し\n\\[\n 0\\longrightarrow M\\longrightarrow\\prod_i M_{f_i}\n \\xrightarrow{\\delta}\\prod_{i,j}M_{f_if_j}\n\\]\nは完全である．第1の写像は各局所化への自然写像，$\\delta((x_i))_{ij}=x_j|_{f_if_j}-x_i|_{f_if_j}$ である．末尾の全射性は主張しない．\n\\proofhead $m/1=0$ が全ての $M_{f_i}$ で成立すれば，ある $n$ について全ての $f_i^nm=0$ となる．$(f_1^n,\\ldots,f_r^n)=A$ である（真イデアルならそれを含む極大イデアルは全ての $f_i$ を含む）．従って $m=0$．次に $(x_i)$ が $\\ker\\delta$ に属するとする．共通の指数 $n$ を選び，$f_i^nx_i$ を $M$ の元 $y_i$ の像で表す．各 $j$ について $M_{f_j}$ の元 $y_i/1-f_i^n x_j$ はさらに $f_i$ を可逆にすると零である．有限個の組 $(i,j)$ があるから，ある共通の $e$ について\n\\[\n f_i^e(y_i/1-f_i^n x_j)=0\\quad\\text{in }M_{f_j}.\n\\]\n$z_i=f_i^ey_i$，$N=n+e$ と置けば $z_i/1=f_i^N x_j$ が全ての $i,j$ で成立する．$1=\\sum_i a_i f_i^N$ と表し $m=\\sum_i a_i z_i$ とすれば $m/1=x_j$ となる．単射性により $m$ は一意である．\\proofend",
+      "statement_tex": "$f_1,\\ldots,f_r$ が単位イデアルを生成するとする．任意の $A$ 加群 $M$ に対し\n\\[\n 0\\longrightarrow M\\longrightarrow\\prod_i M_{f_i}\n \\xrightarrow{\\delta}\\prod_{i,j}M_{f_if_j}\n\\]\nは完全である．第1の写像は各局所化への自然写像，$\\delta((x_i))_{ij}=x_j|_{f_if_j}-x_i|_{f_if_j}$ である．末尾の全射性は主張しない．",
+      "proof_or_solution_tex": "$m/1=0$ が全ての $M_{f_i}$ で成立すれば，ある $n$ について全ての $f_i^nm=0$ となる．$(f_1^n,\\ldots,f_r^n)=A$ である（真イデアルならそれを含む極大イデアルは全ての $f_i$ を含む）．従って $m=0$．次に $(x_i)$ が $\\ker\\delta$ に属するとする．共通の指数 $n$ を選び，$f_i^nx_i$ を $M$ の元 $y_i$ の像で表す．各 $j$ について $M_{f_j}$ の元 $y_i/1-f_i^n x_j$ はさらに $f_i$ を可逆にすると零である．有限個の組 $(i,j)$ があるから，ある共通の $e$ について\n\\[\n f_i^e(y_i/1-f_i^n x_j)=0\\quad\\text{in }M_{f_j}.\n\\]\n$z_i=f_i^ey_i$，$N=n+e$ と置けば $z_i/1=f_i^N x_j$ が全ての $i,j$ で成立する．$1=\\sum_i a_i f_i^N$ と表し $m=\\sum_i a_i z_i$ とすれば $m/1=x_j$ となる．単射性により $m$ は一意である．",
+      "source": {
+        "path": "lectures/COMM/05-revision.tex",
+        "blob_sha": "1e8d9ce9b3937bba894cd687ab1fed904aa633bf",
+        "first_line": 11,
+        "last_line": 21
+      },
+      "prior_knowledge_ids": [],
+      "formal_status": "not_individually_reconciled"
+    },
+    {
+      "id": "COMM-C-5.20",
+      "course_id": "COMM",
+      "semester": 5,
+      "lecture": 5,
+      "number": "5.20",
+      "kind": "系",
+      "title": "環の元の貼り合わせ",
+      "environment": "statement",
+      "status": "draft_pending_semantic_review",
+      "full_tex": "\\statement{系}{（環の元の貼り合わせ）} 基本開集合 $D(f_i)$ が $\\Spec A$ を有限被覆するとき，$A_{f_i}$ の元で重なり $D(f_if_j)$ 上の制限が一致するものは，一意な $A$ の元から得られる．\n\\proofhead 被覆条件は $(f_i)=A$ と同値である．前定理を $M=A$ として適用する．加法・乗法は各局所化で保たれるので，この対応は環の演算と両立する．\\proofend",
+      "statement_tex": "基本開集合 $D(f_i)$ が $\\Spec A$ を有限被覆するとき，$A_{f_i}$ の元で重なり $D(f_if_j)$ 上の制限が一致するものは，一意な $A$ の元から得られる．",
+      "proof_or_solution_tex": "被覆条件は $(f_i)=A$ と同値である．前定理を $M=A$ として適用する．加法・乗法は各局所化で保たれるので，この対応は環の演算と両立する．",
+      "source": {
+        "path": "lectures/COMM/05-revision.tex",
+        "blob_sha": "1e8d9ce9b3937bba894cd687ab1fed904aa633bf",
+        "first_line": 22,
+        "last_line": 23
+      },
+      "prior_knowledge_ids": [],
+      "formal_status": "not_individually_reconciled"
+    },
+    {
+      "id": "COMM-Q-5.21",
+      "course_id": "COMM",
+      "semester": 5,
+      "lecture": 5,
+      "number": "5.21",
+      "kind": "問",
+      "title": "被覆の必要性",
+      "environment": "statement",
+      "status": "draft_pending_semantic_review",
+      "full_tex": "\\statement{問}{（被覆の必要性）} $A=\\Z$，$f_1=2,f_2=4$ の場合に，局所化の元で重なり上では一致するが整数から来ないものを与えよ．",
+      "statement_tex": "$A=\\Z$，$f_1=2,f_2=4$ の場合に，局所化の元で重なり上では一致するが整数から来ないものを与えよ．",
+      "proof_or_solution_tex": null,
+      "source": {
+        "path": "lectures/COMM/05-revision.tex",
+        "blob_sha": "1e8d9ce9b3937bba894cd687ab1fed904aa633bf",
+        "first_line": 24,
+        "last_line": 24
+      },
+      "prior_knowledge_ids": [],
+      "formal_status": "not_individually_reconciled"
+    },
+    {
       "id": "COMM-D-6.1",
       "course_id": "COMM",
       "semester": 5,
@@ -2825,6 +2965,160 @@
       "formal_status": "not_individually_reconciled"
     },
     {
+      "id": "COMM-L-7.16",
+      "course_id": "COMM",
+      "semester": 5,
+      "lecture": 7,
+      "number": "7.16",
+      "kind": "補題",
+      "title": "有限表示と関係加群",
+      "environment": "statement",
+      "status": "draft_pending_semantic_review",
+      "full_tex": "\\statement{補題}{（有限表示と関係加群）} 有限表示加群 $M$ に対する任意の有限自由加群からの全射 $f:F\\to M$ の核は有限生成である．\n\\proofhead 有限表示を与える全射 $g:G\\to M$（$G$ は有限自由，$L=\\ker g$ は有限生成）を取る．自由基底の像を選ぶことにより $u:F\\to G,v:G\\to F$ で $gu=f,fv=g$ を満たすものが存在する．$x\\in\\ker f$ なら $u(x)\\in L$，また $f(1-vu)=0$ であり\n\\[\n x=v(u(x))+(1-vu)(x).\n\\]\n従って $\\ker f=v(L)+(1-vu)(F)$ である．右辺は有限生成である．\\proofend",
+      "statement_tex": "有限表示加群 $M$ に対する任意の有限自由加群からの全射 $f:F\\to M$ の核は有限生成である．",
+      "proof_or_solution_tex": "有限表示を与える全射 $g:G\\to M$（$G$ は有限自由，$L=\\ker g$ は有限生成）を取る．自由基底の像を選ぶことにより $u:F\\to G,v:G\\to F$ で $gu=f,fv=g$ を満たすものが存在する．$x\\in\\ker f$ なら $u(x)\\in L$，また $f(1-vu)=0$ であり\n\\[\n x=v(u(x))+(1-vu)(x).\n\\]\n従って $\\ker f=v(L)+(1-vu)(F)$ である．右辺は有限生成である．",
+      "source": {
+        "path": "lectures/COMM/07-revision.tex",
+        "blob_sha": "42e21e2f783420a22c2e4170bedc8ebf2e49bb55",
+        "first_line": 2,
+        "last_line": 7
+      },
+      "prior_knowledge_ids": [],
+      "formal_status": "not_individually_reconciled"
+    },
+    {
+      "id": "COMM-T-7.17",
+      "course_id": "COMM",
+      "semester": 5,
+      "lecture": 7,
+      "number": "7.17",
+      "kind": "定理",
+      "title": "局所環上の有限表示平坦加群",
+      "environment": "statement",
+      "status": "draft_pending_semantic_review",
+      "full_tex": "\\statement{定理}{（局所環上の有限表示平坦加群）} 局所環 $(A,\\mathfrak m)$ 上の有限表示平坦加群 $M$ は有限自由である．特にNoether局所環上の有限生成平坦加群は自由である．\n\\proofhead 剰余体 $k=A/\\mathfrak m$ 上の $M/\\mathfrak mM$ の基底を持ち上げ，第7回の最小生成元数の定理によって全射 $F=A^r\\to M$ を得る．$K$ を核とすれば前補題より有限生成であり，$F/\\mathfrak mF\\to M/\\mathfrak mM$ は同型なので $K\\subset\\mathfrak m F$．\n平坦性より $\\mathfrak m\\otimes M\\to A\\otimes M=M$ は単射である．$x\\in K\\cap\\mathfrak m F$ を $\\mathfrak m\\otimes F$ の元 $y$ の像として表す．$y$ の $\\mathfrak m\\otimes M$ における像は $M$ への写像で零となるので，単射性により零である．テンソル積の右完全性から $y$ は $\\mathfrak m\\otimes K$ の像であり，従って $x\\in\\mathfrak m K$ となる．逆包含は明らかだから $K\\cap\\mathfrak m F=\\mathfrak m K$．$K\\subset\\mathfrak m F$ より $K=\\mathfrak m K$ であり，中山の補題から $K=0$．よって $M\\simeq A^r$．Noether環では有限生成加群は有限表示であるから後半も従う．\\proofend",
+      "statement_tex": "局所環 $(A,\\mathfrak m)$ 上の有限表示平坦加群 $M$ は有限自由である．特にNoether局所環上の有限生成平坦加群は自由である．",
+      "proof_or_solution_tex": "剰余体 $k=A/\\mathfrak m$ 上の $M/\\mathfrak mM$ の基底を持ち上げ，第7回の最小生成元数の定理によって全射 $F=A^r\\to M$ を得る．$K$ を核とすれば前補題より有限生成であり，$F/\\mathfrak mF\\to M/\\mathfrak mM$ は同型なので $K\\subset\\mathfrak m F$．\n平坦性より $\\mathfrak m\\otimes M\\to A\\otimes M=M$ は単射である．$x\\in K\\cap\\mathfrak m F$ を $\\mathfrak m\\otimes F$ の元 $y$ の像として表す．$y$ の $\\mathfrak m\\otimes M$ における像は $M$ への写像で零となるので，単射性により零である．テンソル積の右完全性から $y$ は $\\mathfrak m\\otimes K$ の像であり，従って $x\\in\\mathfrak m K$ となる．逆包含は明らかだから $K\\cap\\mathfrak m F=\\mathfrak m K$．$K\\subset\\mathfrak m F$ より $K=\\mathfrak m K$ であり，中山の補題から $K=0$．よって $M\\simeq A^r$．Noether環では有限生成加群は有限表示であるから後半も従う．",
+      "source": {
+        "path": "lectures/COMM/07-revision.tex",
+        "blob_sha": "42e21e2f783420a22c2e4170bedc8ebf2e49bb55",
+        "first_line": 8,
+        "last_line": 10
+      },
+      "prior_knowledge_ids": [],
+      "formal_status": "not_individually_reconciled"
+    },
+    {
+      "id": "COMM-C-7.18",
+      "course_id": "COMM",
+      "semester": 5,
+      "lecture": 7,
+      "number": "7.18",
+      "kind": "系",
+      "title": "有限表示平坦加群の局所自由性",
+      "environment": "statement",
+      "status": "draft_pending_semantic_review",
+      "full_tex": "\\statement{系}{（有限表示平坦加群の局所自由性）} 可換環上の有限表示加群 $M$ が平坦であることと，$\\Spec A$ の各点の基本開近傍で有限自由になることは同値である．このとき階数は局所定数である．\n\\proofhead 平坦なら第5回の局所判定と前定理で各 $M_{\\mathfrak p}$ が自由になる．有限表示を局所化しても有限表示なので，第5回の局所自由性の開性により基本開近傍で同じ階数の自由加群になる．逆にそのような近傍があれば各点で局所化した加群は自由ゆえ平坦であり，平坦性の局所判定を適用する．階数は基本開近傍の各点の剰余体でテンソル積を取った次元に等しいので局所定数である．\\proofend",
+      "statement_tex": "可換環上の有限表示加群 $M$ が平坦であることと，$\\Spec A$ の各点の基本開近傍で有限自由になることは同値である．このとき階数は局所定数である．",
+      "proof_or_solution_tex": "平坦なら第5回の局所判定と前定理で各 $M_{\\mathfrak p}$ が自由になる．有限表示を局所化しても有限表示なので，第5回の局所自由性の開性により基本開近傍で同じ階数の自由加群になる．逆にそのような近傍があれば各点で局所化した加群は自由ゆえ平坦であり，平坦性の局所判定を適用する．階数は基本開近傍の各点の剰余体でテンソル積を取った次元に等しいので局所定数である．",
+      "source": {
+        "path": "lectures/COMM/07-revision.tex",
+        "blob_sha": "42e21e2f783420a22c2e4170bedc8ebf2e49bb55",
+        "first_line": 11,
+        "last_line": 12
+      },
+      "prior_knowledge_ids": [],
+      "formal_status": "not_individually_reconciled"
+    },
+    {
+      "id": "COMM-D-7.19",
+      "course_id": "COMM",
+      "semester": 5,
+      "lecture": 7,
+      "number": "7.19",
+      "kind": "定義",
+      "title": "忠実平坦加群",
+      "environment": "statement",
+      "status": "draft_pending_semantic_review",
+      "full_tex": "\\statement{定義}{（忠実平坦加群）} 平坦 $A$ 加群 $P$ で，任意の $A$ 加群 $N$ について $N\\otimes_A P=0$ なら $N=0$ となるものを忠実平坦という．",
+      "statement_tex": "平坦 $A$ 加群 $P$ で，任意の $A$ 加群 $N$ について $N\\otimes_A P=0$ なら $N=0$ となるものを忠実平坦という．",
+      "proof_or_solution_tex": null,
+      "source": {
+        "path": "lectures/COMM/07-revision.tex",
+        "blob_sha": "42e21e2f783420a22c2e4170bedc8ebf2e49bb55",
+        "first_line": 13,
+        "last_line": 13
+      },
+      "prior_knowledge_ids": [],
+      "formal_status": "not_individually_reconciled"
+    },
+    {
+      "id": "COMM-P-7.20",
+      "course_id": "COMM",
+      "semester": 5,
+      "lecture": 7,
+      "number": "7.20",
+      "kind": "命題",
+      "title": "忠実平坦性の判定",
+      "environment": "statement",
+      "status": "draft_pending_semantic_review",
+      "full_tex": "\\statement{命題}{（忠実平坦性の判定）} 平坦加群 $P$ が忠実平坦であることと，任意の極大イデアル $\\mathfrak m$ に対して $P/\\mathfrak mP\\ne0$ であることは同値である．\n\\proofhead 必要性は $N=A/\\mathfrak m$ を取ればよい．逆に $N\\ne0$ とし $0\\ne x\\in N$ を選ぶ．$I=\\Ann(x)$ は真イデアルであり $A/I\\simeq Ax\\subset N$ である．$I$ を含む極大イデアル $\\mathfrak m$ に対し $P/IP$ は $P/\\mathfrak mP$ に全射するので非零である．平坦性によって $(A/I)\\otimes P$ は $N\\otimes P$ に単射するから $N\\otimes P\\ne0$．\\proofend",
+      "statement_tex": "平坦加群 $P$ が忠実平坦であることと，任意の極大イデアル $\\mathfrak m$ に対して $P/\\mathfrak mP\\ne0$ であることは同値である．",
+      "proof_or_solution_tex": "必要性は $N=A/\\mathfrak m$ を取ればよい．逆に $N\\ne0$ とし $0\\ne x\\in N$ を選ぶ．$I=\\Ann(x)$ は真イデアルであり $A/I\\simeq Ax\\subset N$ である．$I$ を含む極大イデアル $\\mathfrak m$ に対し $P/IP$ は $P/\\mathfrak mP$ に全射するので非零である．平坦性によって $(A/I)\\otimes P$ は $N\\otimes P$ に単射するから $N\\otimes P\\ne0$．",
+      "source": {
+        "path": "lectures/COMM/07-revision.tex",
+        "blob_sha": "42e21e2f783420a22c2e4170bedc8ebf2e49bb55",
+        "first_line": 14,
+        "last_line": 15
+      },
+      "prior_knowledge_ids": [],
+      "formal_status": "not_individually_reconciled"
+    },
+    {
+      "id": "COMM-C-7.21",
+      "course_id": "COMM",
+      "semester": 5,
+      "lecture": 7,
+      "number": "7.21",
+      "kind": "系",
+      "title": "完全性の検出",
+      "environment": "statement",
+      "status": "draft_pending_semantic_review",
+      "full_tex": "\\statement{系}{（完全性の検出）} 忠実平坦加群 $P$ に対し，$L\\xrightarrow f M\\xrightarrow g N$ が複体（$gf=0$）であるとき，中央での完全性は $P$ とのテンソル積を取った列の完全性と同値である．\n\\proofhead 平坦性により核・像・商がテンソル積と両立するため，テンソル積後の $\\ker/\\im$ は $(\\ker g/\\im f)\\otimes P$ である．忠実性によりこれが零となることは $\\ker g/\\im f=0$ と同値である．\\proofend",
+      "statement_tex": "忠実平坦加群 $P$ に対し，$L\\xrightarrow f M\\xrightarrow g N$ が複体（$gf=0$）であるとき，中央での完全性は $P$ とのテンソル積を取った列の完全性と同値である．",
+      "proof_or_solution_tex": "平坦性により核・像・商がテンソル積と両立するため，テンソル積後の $\\ker/\\im$ は $(\\ker g/\\im f)\\otimes P$ である．忠実性によりこれが零となることは $\\ker g/\\im f=0$ と同値である．",
+      "source": {
+        "path": "lectures/COMM/07-revision.tex",
+        "blob_sha": "42e21e2f783420a22c2e4170bedc8ebf2e49bb55",
+        "first_line": 16,
+        "last_line": 17
+      },
+      "prior_knowledge_ids": [],
+      "formal_status": "not_individually_reconciled"
+    },
+    {
+      "id": "COMM-W-7.22",
+      "course_id": "COMM",
+      "semester": 5,
+      "lecture": 7,
+      "number": "7.22",
+      "kind": "例題",
+      "title": "局所化と忠実平坦性",
+      "environment": "statement",
+      "status": "draft_pending_semantic_review",
+      "full_tex": "\\statement{例題}{（局所化と忠実平坦性）} $\\Z\\to\\Q$ は平坦だが忠実平坦でない．一方 $A\\to A[T]$ は忠実平坦である．\n\\solutionhead $\\Q$ は局所化であり，$(\\Z/p\\Z)\\otimes\\Q=0$ となる．$A[T]$ は基底 $1,T,T^2,\\ldots$ をもつ自由加群であり，$N\\otimes A[T]\\simeq N^{(\\mathbb N)}$ は $N$ を直和因子として含む．",
+      "statement_tex": "$\\Z\\to\\Q$ は平坦だが忠実平坦でない．一方 $A\\to A[T]$ は忠実平坦である．",
+      "proof_or_solution_tex": "$\\Q$ は局所化であり，$(\\Z/p\\Z)\\otimes\\Q=0$ となる．$A[T]$ は基底 $1,T,T^2,\\ldots$ をもつ自由加群であり，$N\\otimes A[T]\\simeq N^{(\\mathbb N)}$ は $N$ を直和因子として含む．",
+      "source": {
+        "path": "lectures/COMM/07-revision.tex",
+        "blob_sha": "42e21e2f783420a22c2e4170bedc8ebf2e49bb55",
+        "first_line": 18,
+        "last_line": 19
+      },
+      "prior_knowledge_ids": [],
+      "formal_status": "not_individually_reconciled"
+    },
+    {
       "id": "COMM-T-8.1",
       "course_id": "COMM",
       "semester": 5,
@@ -3128,6 +3422,160 @@
         "blob_sha": "9b7909397cff56c7d369f6bf3ad53c2306b939aa",
         "first_line": 31,
         "last_line": 31
+      },
+      "prior_knowledge_ids": [],
+      "formal_status": "not_individually_reconciled"
+    },
+    {
+      "id": "COMM-D-8.15",
+      "course_id": "COMM",
+      "semester": 5,
+      "lecture": 8,
+      "number": "8.15",
+      "kind": "定義",
+      "title": "イデアル進完備化",
+      "environment": "statement",
+      "status": "draft_pending_semantic_review",
+      "full_tex": "\\statement{定義}{（イデアル進完備化）} $A$ 加群 $M$ とイデアル $I$ に対し\n\\[\n \\widehat M=\\{(x_n)_{n\\ge1}\\in\\prod_{n\\ge1}M/I^nM:\n             x_{n+1}\\equiv x_n\\pmod {I^nM}\\}\n\\]\nを $I$ 進完備化という．ここで合同の意味は自然な商写像によって $x_{n+1}$ が $x_n$ に移ることである．演算は成分ごとに定める．$M=A$ では環 $\\widehat A$ が得られ，$\\widehat M$ は成分ごとの積による $\\widehat A$ 加群である．",
+      "statement_tex": "$A$ 加群 $M$ とイデアル $I$ に対し\n\\[\n \\widehat M=\\{(x_n)_{n\\ge1}\\in\\prod_{n\\ge1}M/I^nM:\n             x_{n+1}\\equiv x_n\\pmod {I^nM}\\}\n\\]\nを $I$ 進完備化という．ここで合同の意味は自然な商写像によって $x_{n+1}$ が $x_n$ に移ることである．演算は成分ごとに定める．$M=A$ では環 $\\widehat A$ が得られ，$\\widehat M$ は成分ごとの積による $\\widehat A$ 加群である．",
+      "proof_or_solution_tex": null,
+      "source": {
+        "path": "lectures/COMM/08-revision.tex",
+        "blob_sha": "a997eccc4b20dae10983b7339137149b144650c6",
+        "first_line": 2,
+        "last_line": 7
+      },
+      "prior_knowledge_ids": [],
+      "formal_status": "not_individually_reconciled"
+    },
+    {
+      "id": "COMM-P-8.16",
+      "course_id": "COMM",
+      "semester": 5,
+      "lecture": 8,
+      "number": "8.16",
+      "kind": "命題",
+      "title": "完備化への自然写像",
+      "environment": "statement",
+      "status": "draft_pending_semantic_review",
+      "full_tex": "\\statement{命題}{（完備化への自然写像）} $\\eta_M:M\\to\\widehat M$，$m\\mapsto(m+I^nM)_n$ は $A$ 線形で，核は $\\bigcap_{n\\ge1} I^nM$ である．$A$ がNoether，$M$ が有限生成，$I\\subset J(A)$ なら単射となる．\n\\proofhead 核の等式は各成分の零判定である．後半は本回のKrullの共通部分定理による．\\proofend",
+      "statement_tex": "$\\eta_M:M\\to\\widehat M$，$m\\mapsto(m+I^nM)_n$ は $A$ 線形で，核は $\\bigcap_{n\\ge1} I^nM$ である．$A$ がNoether，$M$ が有限生成，$I\\subset J(A)$ なら単射となる．",
+      "proof_or_solution_tex": "核の等式は各成分の零判定である．後半は本回のKrullの共通部分定理による．",
+      "source": {
+        "path": "lectures/COMM/08-revision.tex",
+        "blob_sha": "a997eccc4b20dae10983b7339137149b144650c6",
+        "first_line": 8,
+        "last_line": 9
+      },
+      "prior_knowledge_ids": [],
+      "formal_status": "not_individually_reconciled"
+    },
+    {
+      "id": "COMM-T-8.17",
+      "course_id": "COMM",
+      "semester": 5,
+      "lecture": 8,
+      "number": "8.17",
+      "kind": "定理",
+      "title": "完備化の完全性",
+      "environment": "statement",
+      "status": "draft_pending_semantic_review",
+      "full_tex": "\\statement{定理}{（完備化の完全性）} Noether環 $A$ とイデアル $I$ に対し，有限生成加群の短完全列 $0\\to L\\to M\\to N\\to0$ を $I$ 進完備化して得られる列\n\\[\n 0\\to\\widehat L\\to\\widehat M\\to\\widehat N\\to0\n\\]\nも短完全列である．\n\\proofhead $L\\subset M$ とみなし $N=M/L$ とする．$F_n=L\\cap I^nM$ とおけば各 $n$ で\n\\[\n 0\\to L/F_n\\to M/I^nM\\to N/I^nN\\to0\n\\]\nが完全である．整合的な列の集合を取ったとき，左の単射性と中央の完全性は各成分の完全性から従う（中央の核の各成分は左の一意な成分に持ち上がり，その一意性により整合する）．右の全射性を示すには，$N/I^nN$ の整合列 $(y_n)$ に対し順次 $M/I^nM$ の整合的な持ち上げ $(x_n)$ を選ぶ．$x_n$ の代表元 $m$ を選び，$y_{n+1}$ の代表元 $v\\in N$ との差 $v-\\bar m$ は $I^nN$ に属する．$I^nM\\to I^nN$ は全射だから，その差を $z\\in I^nM$ に持ち上げて $x_{n+1}=m+z+I^{n+1}M$ とすればよい．\n残る問題は $L/F_n$ の整合列が $\\widehat L$ と同型であることである．$I^nL\\subset F_n$ であり，Artin--Reesの補題よりある $c$ について $F_{n+c}=I^nF_c\\subset I^nL$ となる．従って $\\widehat L$ の第 $n$ 成分を $L/F_n$ に写す対応と，$L/F_n$ の整合列の第 $n+c$ 成分を $L/I^nL$ に写す対応が定まり，整合性により互いに逆である．以上から短完全性を得る．\\proofend",
+      "statement_tex": "Noether環 $A$ とイデアル $I$ に対し，有限生成加群の短完全列 $0\\to L\\to M\\to N\\to0$ を $I$ 進完備化して得られる列\n\\[\n 0\\to\\widehat L\\to\\widehat M\\to\\widehat N\\to0\n\\]\nも短完全列である．",
+      "proof_or_solution_tex": "$L\\subset M$ とみなし $N=M/L$ とする．$F_n=L\\cap I^nM$ とおけば各 $n$ で\n\\[\n 0\\to L/F_n\\to M/I^nM\\to N/I^nN\\to0\n\\]\nが完全である．整合的な列の集合を取ったとき，左の単射性と中央の完全性は各成分の完全性から従う（中央の核の各成分は左の一意な成分に持ち上がり，その一意性により整合する）．右の全射性を示すには，$N/I^nN$ の整合列 $(y_n)$ に対し順次 $M/I^nM$ の整合的な持ち上げ $(x_n)$ を選ぶ．$x_n$ の代表元 $m$ を選び，$y_{n+1}$ の代表元 $v\\in N$ との差 $v-\\bar m$ は $I^nN$ に属する．$I^nM\\to I^nN$ は全射だから，その差を $z\\in I^nM$ に持ち上げて $x_{n+1}=m+z+I^{n+1}M$ とすればよい．\n残る問題は $L/F_n$ の整合列が $\\widehat L$ と同型であることである．$I^nL\\subset F_n$ であり，Artin--Reesの補題よりある $c$ について $F_{n+c}=I^nF_c\\subset I^nL$ となる．従って $\\widehat L$ の第 $n$ 成分を $L/F_n$ に写す対応と，$L/F_n$ の整合列の第 $n+c$ 成分を $L/I^nL$ に写す対応が定まり，整合性により互いに逆である．以上から短完全性を得る．",
+      "source": {
+        "path": "lectures/COMM/08-revision.tex",
+        "blob_sha": "a997eccc4b20dae10983b7339137149b144650c6",
+        "first_line": 10,
+        "last_line": 20
+      },
+      "prior_knowledge_ids": [],
+      "formal_status": "not_individually_reconciled"
+    },
+    {
+      "id": "COMM-T-8.18",
+      "course_id": "COMM",
+      "semester": 5,
+      "lecture": 8,
+      "number": "8.18",
+      "kind": "定理",
+      "title": "完備化とテンソル積",
+      "environment": "statement",
+      "status": "draft_pending_semantic_review",
+      "full_tex": "\\statement{定理}{（完備化とテンソル積）} $A$ がNoether環で $M$ が有限生成なら自然写像\n\\[\n \\widehat A\\otimes_A M\\longrightarrow\\widehat M,\n \\quad (a_n)_n\\otimes m\\longmapsto(a_n(m+I^nM))_n\n\\]\nは同型である．\n\\proofhead 有限表示 $A^b\\xrightarrow f A^a\\to M\\to0$ を取る（第6回）．$A^b\\to\\im f$ と $0\\to\\im f\\to A^a\\to M\\to0$ を完備化すると，前定理によって $\\widehat{A^b}\\to\\widehat{A^a}\\to\\widehat M\\to0$ が完全である．有限直和の完備化は成分ごとの定義により完備化の有限直和に等しい．従って $\\widehat{A^b}=\\widehat A^b$，$\\widehat{A^a}=\\widehat A^a$ と同一視できる．一方テンソル積の右完全性によって $\\widehat A\\otimes A^b\\to\\widehat A\\otimes A^a\\to\\widehat A\\otimes M\\to0$ も完全であり，最初の二つは同じ係数行列による $\\widehat A^b\\to\\widehat A^a$ である．従って余核が同型であり，生成元上での確認によりその同型は表示の自然写像に一致する．\\proofend",
+      "statement_tex": "$A$ がNoether環で $M$ が有限生成なら自然写像\n\\[\n \\widehat A\\otimes_A M\\longrightarrow\\widehat M,\n \\quad (a_n)_n\\otimes m\\longmapsto(a_n(m+I^nM))_n\n\\]\nは同型である．",
+      "proof_or_solution_tex": "有限表示 $A^b\\xrightarrow f A^a\\to M\\to0$ を取る（第6回）．$A^b\\to\\im f$ と $0\\to\\im f\\to A^a\\to M\\to0$ を完備化すると，前定理によって $\\widehat{A^b}\\to\\widehat{A^a}\\to\\widehat M\\to0$ が完全である．有限直和の完備化は成分ごとの定義により完備化の有限直和に等しい．従って $\\widehat{A^b}=\\widehat A^b$，$\\widehat{A^a}=\\widehat A^a$ と同一視できる．一方テンソル積の右完全性によって $\\widehat A\\otimes A^b\\to\\widehat A\\otimes A^a\\to\\widehat A\\otimes M\\to0$ も完全であり，最初の二つは同じ係数行列による $\\widehat A^b\\to\\widehat A^a$ である．従って余核が同型であり，生成元上での確認によりその同型は表示の自然写像に一致する．",
+      "source": {
+        "path": "lectures/COMM/08-revision.tex",
+        "blob_sha": "a997eccc4b20dae10983b7339137149b144650c6",
+        "first_line": 21,
+        "last_line": 27
+      },
+      "prior_knowledge_ids": [],
+      "formal_status": "not_individually_reconciled"
+    },
+    {
+      "id": "COMM-W-8.19",
+      "course_id": "COMM",
+      "semester": 5,
+      "lecture": 8,
+      "number": "8.19",
+      "kind": "例題",
+      "title": "形式的冪級数環",
+      "environment": "statement",
+      "status": "draft_pending_semantic_review",
+      "full_tex": "\\statement{例題}{（形式的冪級数環）} $k[T]$ の $(T)$ 進完備化は $k[[T]]$ に同型である．\n\\solutionhead 第 $n$ 成分 $k[T]/(T^n)$ の元は次数 $n$ 未満の多項式で一意に表される．整合性は各次数の係数が以後一定であることを意味するから，整合列を係数列に移す写像は一対一対応である．演算は係数ごとの和とCauchy積に一致する．",
+      "statement_tex": "$k[T]$ の $(T)$ 進完備化は $k[[T]]$ に同型である．",
+      "proof_or_solution_tex": "第 $n$ 成分 $k[T]/(T^n)$ の元は次数 $n$ 未満の多項式で一意に表される．整合性は各次数の係数が以後一定であることを意味するから，整合列を係数列に移す写像は一対一対応である．演算は係数ごとの和とCauchy積に一致する．",
+      "source": {
+        "path": "lectures/COMM/08-revision.tex",
+        "blob_sha": "a997eccc4b20dae10983b7339137149b144650c6",
+        "first_line": 28,
+        "last_line": 29
+      },
+      "prior_knowledge_ids": [],
+      "formal_status": "not_individually_reconciled"
+    },
+    {
+      "id": "COMM-W-8.20",
+      "course_id": "COMM",
+      "semester": 5,
+      "lecture": 8,
+      "number": "8.20",
+      "kind": "例題",
+      "title": "$p$ 進整数環",
+      "environment": "statement",
+      "status": "draft_pending_semantic_review",
+      "full_tex": "\\statement{例題}{（$p$ 進整数環）} 素数 $p$ に対し $\\Z_p=\\widehat\\Z$（$(p)$ 進完備化）とおく．各元は一意に整合列\n\\[\n \\left(\\sum_{j=0}^{n-1}a_jp^j+p^n\\Z\\right)_{n\\ge1},\n \\qquad 0\\le a_j<p\n\\]\nで表される．\n\\solutionhead $\\Z/p^n\\Z$ の標準代表元の $p$ 進展開を考える．整合性は最初の $n$ 個の桁が一致することに等しい．通常の整数はその剰余類の整合列によって $\\Z_p$ に埋め込まれる（$\\bigcap_n p^n\\Z=0$）．ここでは環としての構成までとし，付値・位相体としての発展は代数的整数論で扱う．",
+      "statement_tex": "素数 $p$ に対し $\\Z_p=\\widehat\\Z$（$(p)$ 進完備化）とおく．各元は一意に整合列\n\\[\n \\left(\\sum_{j=0}^{n-1}a_jp^j+p^n\\Z\\right)_{n\\ge1},\n \\qquad 0\\le a_j<p\n\\]\nで表される．",
+      "proof_or_solution_tex": "$\\Z/p^n\\Z$ の標準代表元の $p$ 進展開を考える．整合性は最初の $n$ 個の桁が一致することに等しい．通常の整数はその剰余類の整合列によって $\\Z_p$ に埋め込まれる（$\\bigcap_n p^n\\Z=0$）．ここでは環としての構成までとし，付値・位相体としての発展は代数的整数論で扱う．",
+      "source": {
+        "path": "lectures/COMM/08-revision.tex",
+        "blob_sha": "a997eccc4b20dae10983b7339137149b144650c6",
+        "first_line": 30,
+        "last_line": 36
+      },
+      "prior_knowledge_ids": [],
+      "formal_status": "not_individually_reconciled"
+    },
+    {
+      "id": "COMM-Q-8.21",
+      "course_id": "COMM",
+      "semester": 5,
+      "lecture": 8,
+      "number": "8.21",
+      "kind": "問",
+      "title": "完備化と商",
+      "environment": "statement",
+      "status": "draft_pending_semantic_review",
+      "full_tex": "\\statement{問}{（完備化と商）} Noether環 $A$，有限生成加群 $M$，部分加群 $L\\subset M$ に対し $\\widehat{M/L}\\simeq\\widehat M/\\widehat L$ を示せ．右辺では自然な単射で $\\widehat L$ を $\\widehat M$ に含めている．",
+      "statement_tex": "Noether環 $A$，有限生成加群 $M$，部分加群 $L\\subset M$ に対し $\\widehat{M/L}\\simeq\\widehat M/\\widehat L$ を示せ．右辺では自然な単射で $\\widehat L$ を $\\widehat M$ に含めている．",
+      "proof_or_solution_tex": null,
+      "source": {
+        "path": "lectures/COMM/08-revision.tex",
+        "blob_sha": "a997eccc4b20dae10983b7339137149b144650c6",
+        "first_line": 37,
+        "last_line": 37
       },
       "prior_knowledge_ids": [],
       "formal_status": "not_individually_reconciled"
@@ -4565,6 +5013,160 @@
       "formal_status": "not_individually_reconciled"
     },
     {
+      "id": "COMM-D-12.20",
+      "course_id": "COMM",
+      "semester": 5,
+      "lecture": 12,
+      "number": "12.20",
+      "kind": "定義",
+      "title": "随伴素イデアル集合",
+      "environment": "statement",
+      "status": "draft_pending_semantic_review",
+      "full_tex": "\\statement{定義}{（随伴素イデアル集合）} $A$ 加群 $M$ について $\\operatorname{Ass}_A M=\\{\\mathfrak p\\in\\Spec A:\\mathfrak p=\\Ann(x)\\text{ for some }0\\ne x\\in M\\}$ とおく．$M=A/I$ の場合は本回の定義に一致する．",
+      "statement_tex": "$A$ 加群 $M$ について $\\operatorname{Ass}_A M=\\{\\mathfrak p\\in\\Spec A:\\mathfrak p=\\Ann(x)\\text{ for some }0\\ne x\\in M\\}$ とおく．$M=A/I$ の場合は本回の定義に一致する．",
+      "proof_or_solution_tex": null,
+      "source": {
+        "path": "lectures/COMM/12-revision.tex",
+        "blob_sha": "3ad5734f2b8be70799ff8066b38948299a90a250",
+        "first_line": 2,
+        "last_line": 2
+      },
+      "prior_knowledge_ids": [],
+      "formal_status": "not_individually_reconciled"
+    },
+    {
+      "id": "COMM-L-12.21",
+      "course_id": "COMM",
+      "semester": 5,
+      "lecture": 12,
+      "number": "12.21",
+      "kind": "補題",
+      "title": "極大消去イデアル",
+      "environment": "statement",
+      "status": "draft_pending_semantic_review",
+      "full_tex": "\\statement{補題}{（極大消去イデアル）} $A$ がNoetherで $M\\ne0$ なら $\\operatorname{Ass}_A M\\ne\\varnothing$ である．\n\\proofhead 非零元の消去イデアルの中で極大なもの $\\mathfrak p=\\Ann(x)$ を取る．$abx=0$，$bx\\ne0$ なら $\\Ann(bx)$ は $\\mathfrak p$ を含み，極大性によって等しい．従って $a\\in\\mathfrak p$ であり，$\\mathfrak p$ は素イデアルである．\\proofend",
+      "statement_tex": "$A$ がNoetherで $M\\ne0$ なら $\\operatorname{Ass}_A M\\ne\\varnothing$ である．",
+      "proof_or_solution_tex": "非零元の消去イデアルの中で極大なもの $\\mathfrak p=\\Ann(x)$ を取る．$abx=0$，$bx\\ne0$ なら $\\Ann(bx)$ は $\\mathfrak p$ を含み，極大性によって等しい．従って $a\\in\\mathfrak p$ であり，$\\mathfrak p$ は素イデアルである．",
+      "source": {
+        "path": "lectures/COMM/12-revision.tex",
+        "blob_sha": "3ad5734f2b8be70799ff8066b38948299a90a250",
+        "first_line": 3,
+        "last_line": 4
+      },
+      "prior_knowledge_ids": [],
+      "formal_status": "not_individually_reconciled"
+    },
+    {
+      "id": "COMM-P-12.22",
+      "course_id": "COMM",
+      "semester": 5,
+      "lecture": 12,
+      "number": "12.22",
+      "kind": "命題",
+      "title": "短完全列と随伴素イデアル",
+      "environment": "statement",
+      "status": "draft_pending_semantic_review",
+      "full_tex": "\\statement{命題}{（短完全列と随伴素イデアル）} 短完全列 $0\\to L\\to M\\to N\\to0$ に対し\n\\[\n \\operatorname{Ass}L\\subset\\operatorname{Ass}M\n \\subset\\operatorname{Ass}L\\cup\\operatorname{Ass}N.\n\\]\n\\proofhead $L$ を部分加群とみなせば第一の包含は明らか．$\\mathfrak p=\\Ann(x)$ が素であるとき $Ax\\simeq A/\\mathfrak p$ である．$Ax\\cap L=0$ なら $Ax$ は $N$ に埋め込まれ，$\\mathfrak p\\in\\operatorname{Ass}N$．そうでなければ $Ax\\cap L$ の非零元 $ax$ を取ると $a\\notin\\mathfrak p$ なので素性から $\\Ann(ax)=\\mathfrak p$．従って $\\mathfrak p\\in\\operatorname{Ass}L$．\\proofend",
+      "statement_tex": "短完全列 $0\\to L\\to M\\to N\\to0$ に対し\n\\[\n \\operatorname{Ass}L\\subset\\operatorname{Ass}M\n \\subset\\operatorname{Ass}L\\cup\\operatorname{Ass}N.\n\\]",
+      "proof_or_solution_tex": "$L$ を部分加群とみなせば第一の包含は明らか．$\\mathfrak p=\\Ann(x)$ が素であるとき $Ax\\simeq A/\\mathfrak p$ である．$Ax\\cap L=0$ なら $Ax$ は $N$ に埋め込まれ，$\\mathfrak p\\in\\operatorname{Ass}N$．そうでなければ $Ax\\cap L$ の非零元 $ax$ を取ると $a\\notin\\mathfrak p$ なので素性から $\\Ann(ax)=\\mathfrak p$．従って $\\mathfrak p\\in\\operatorname{Ass}L$．",
+      "source": {
+        "path": "lectures/COMM/12-revision.tex",
+        "blob_sha": "3ad5734f2b8be70799ff8066b38948299a90a250",
+        "first_line": 5,
+        "last_line": 10
+      },
+      "prior_knowledge_ids": [],
+      "formal_status": "not_individually_reconciled"
+    },
+    {
+      "id": "COMM-T-12.23",
+      "course_id": "COMM",
+      "semester": 5,
+      "lecture": 12,
+      "number": "12.23",
+      "kind": "定理",
+      "title": "素因子フィルトレーションと有限性",
+      "environment": "statement",
+      "status": "draft_pending_semantic_review",
+      "full_tex": "\\statement{定理}{（素因子フィルトレーションと有限性）} Noether環上の有限生成加群 $M$ は有限列 $0=M_0\\subsetneq\\cdots\\subsetneq M_r=M$ で $M_i/M_{i-1}\\simeq A/\\mathfrak p_i$（$\\mathfrak p_i$ は素）となるものをもち，$\\operatorname{Ass}M$ は有限集合である．\n\\proofhead $M/M_i\\ne0$ なら極大消去イデアルの補題により素イデアルを消去イデアルとする非零元がある．その生成する巡回部分加群を $M_{i+1}$ として逆像で持ち上げる．$M$ はNoetherなので真の昇鎖は有限段階で停止し，その段階で $M_i=M$ である．$A/\\mathfrak p$ の非零元の消去イデアルは全て $\\mathfrak p$ だから，前命題を反復して $\\operatorname{Ass}M\\subset\\{\\mathfrak p_1,\\ldots,\\mathfrak p_r\\}$ となる．\\proofend",
+      "statement_tex": "Noether環上の有限生成加群 $M$ は有限列 $0=M_0\\subsetneq\\cdots\\subsetneq M_r=M$ で $M_i/M_{i-1}\\simeq A/\\mathfrak p_i$（$\\mathfrak p_i$ は素）となるものをもち，$\\operatorname{Ass}M$ は有限集合である．",
+      "proof_or_solution_tex": "$M/M_i\\ne0$ なら極大消去イデアルの補題により素イデアルを消去イデアルとする非零元がある．その生成する巡回部分加群を $M_{i+1}$ として逆像で持ち上げる．$M$ はNoetherなので真の昇鎖は有限段階で停止し，その段階で $M_i=M$ である．$A/\\mathfrak p$ の非零元の消去イデアルは全て $\\mathfrak p$ だから，前命題を反復して $\\operatorname{Ass}M\\subset\\{\\mathfrak p_1,\\ldots,\\mathfrak p_r\\}$ となる．",
+      "source": {
+        "path": "lectures/COMM/12-revision.tex",
+        "blob_sha": "3ad5734f2b8be70799ff8066b38948299a90a250",
+        "first_line": 11,
+        "last_line": 12
+      },
+      "prior_knowledge_ids": [],
+      "formal_status": "not_individually_reconciled"
+    },
+    {
+      "id": "COMM-C-12.24",
+      "course_id": "COMM",
+      "semester": 5,
+      "lecture": 12,
+      "number": "12.24",
+      "kind": "系",
+      "title": "零因子と随伴素イデアル",
+      "environment": "statement",
+      "status": "draft_pending_semantic_review",
+      "full_tex": "\\statement{系}{（零因子と随伴素イデアル）} Noether環 $A$ 上の加群 $M$ について，$M$ 上の乗法が非単射となる元 $a\\in A$ 全体は $\\bigcup_{\\mathfrak p\\in\\operatorname{Ass} M}\\mathfrak p$ に一致する．\n\\proofhead $a$ が非零元を消すなら $\\ker(a:M\\to M)$ は非零加群であり，極大消去イデアルの補題によりその随伴素イデアルが存在する．それは $a$ を含み，$M$ の随伴素イデアルでもある．逆は定義による．\\proofend",
+      "statement_tex": "Noether環 $A$ 上の加群 $M$ について，$M$ 上の乗法が非単射となる元 $a\\in A$ 全体は $\\bigcup_{\\mathfrak p\\in\\operatorname{Ass} M}\\mathfrak p$ に一致する．",
+      "proof_or_solution_tex": "$a$ が非零元を消すなら $\\ker(a:M\\to M)$ は非零加群であり，極大消去イデアルの補題によりその随伴素イデアルが存在する．それは $a$ を含み，$M$ の随伴素イデアルでもある．逆は定義による．",
+      "source": {
+        "path": "lectures/COMM/12-revision.tex",
+        "blob_sha": "3ad5734f2b8be70799ff8066b38948299a90a250",
+        "first_line": 13,
+        "last_line": 14
+      },
+      "prior_knowledge_ids": [],
+      "formal_status": "not_individually_reconciled"
+    },
+    {
+      "id": "COMM-T-12.25",
+      "course_id": "COMM",
+      "semester": 5,
+      "lecture": 12,
+      "number": "12.25",
+      "kind": "定理",
+      "title": "随伴素イデアルの局所化",
+      "environment": "statement",
+      "status": "draft_pending_semantic_review",
+      "full_tex": "\\statement{定理}{（随伴素イデアルの局所化）} $A$ がNoether環なら\n\\[\n \\operatorname{Ass}_{S^{-1}A}(S^{-1}M)\n =\\{S^{-1}\\mathfrak p:\\mathfrak p\\in\\operatorname{Ass}_A M,\\\n                      S\\cap\\mathfrak p=\\varnothing\\}.\n\\]\n\\proofhead $\\Ann(x)=\\mathfrak p$ が $S$ と交わらないなら $x/1\\ne0$ であり，分数の零判定から $\\Ann(x/1)=S^{-1}\\mathfrak p$．逆に $\\mathfrak q=\\Ann(x/s)$ が素であればその縮小 $\\mathfrak p$ は素で $S$ と交わらない．$s$ は単元なので $\\mathfrak q=\\Ann(x/1)$ でもある．$\\mathfrak p=(a_1,\\ldots,a_r)$ とし，各 $a_i(x/1)=0$ を消す $t_i\\in S$ を取って $t=\\prod_i t_i$ と置く．$\\mathfrak p\\subset\\Ann(tx)$ となる．$btx=0$ なら局所化して $b(x/1)=0$ となるので逆包含も成立する．$tx\\ne0$（局所化が非零）だから $\\mathfrak p\\in\\operatorname{Ass}M$．\\proofend",
+      "statement_tex": "$A$ がNoether環なら\n\\[\n \\operatorname{Ass}_{S^{-1}A}(S^{-1}M)\n =\\{S^{-1}\\mathfrak p:\\mathfrak p\\in\\operatorname{Ass}_A M,\\\n                      S\\cap\\mathfrak p=\\varnothing\\}.\n\\]",
+      "proof_or_solution_tex": "$\\Ann(x)=\\mathfrak p$ が $S$ と交わらないなら $x/1\\ne0$ であり，分数の零判定から $\\Ann(x/1)=S^{-1}\\mathfrak p$．逆に $\\mathfrak q=\\Ann(x/s)$ が素であればその縮小 $\\mathfrak p$ は素で $S$ と交わらない．$s$ は単元なので $\\mathfrak q=\\Ann(x/1)$ でもある．$\\mathfrak p=(a_1,\\ldots,a_r)$ とし，各 $a_i(x/1)=0$ を消す $t_i\\in S$ を取って $t=\\prod_i t_i$ と置く．$\\mathfrak p\\subset\\Ann(tx)$ となる．$btx=0$ なら局所化して $b(x/1)=0$ となるので逆包含も成立する．$tx\\ne0$（局所化が非零）だから $\\mathfrak p\\in\\operatorname{Ass}M$．",
+      "source": {
+        "path": "lectures/COMM/12-revision.tex",
+        "blob_sha": "3ad5734f2b8be70799ff8066b38948299a90a250",
+        "first_line": 15,
+        "last_line": 21
+      },
+      "prior_knowledge_ids": [],
+      "formal_status": "not_individually_reconciled"
+    },
+    {
+      "id": "COMM-C-12.26",
+      "course_id": "COMM",
+      "semester": 5,
+      "lecture": 12,
+      "number": "12.26",
+      "kind": "系",
+      "title": "台の極小点",
+      "environment": "statement",
+      "status": "draft_pending_semantic_review",
+      "full_tex": "\\statement{系}{（台の極小点）} Noether環上の有限生成加群 $M$ に対し，$\\Supp M$ の包含に関する極小素イデアルは $\\operatorname{Ass}M$ に属する．\n\\proofhead $\\mathfrak p$ をそのような極小元とする．$M_{\\mathfrak p}\\ne0$ なので随伴素イデアルが存在し，局所化定理により $\\mathfrak q\\in\\operatorname{Ass}_A M$，$\\mathfrak q\\subset\\mathfrak p$ に対応する．$\\mathfrak q=\\Ann(x)$ なら $x/1\\ne0$ in $M_{\\mathfrak q}$ であるから $\\mathfrak q\\in\\Supp M$．極小性より $\\mathfrak q=\\mathfrak p$．\\proofend",
+      "statement_tex": "Noether環上の有限生成加群 $M$ に対し，$\\Supp M$ の包含に関する極小素イデアルは $\\operatorname{Ass}M$ に属する．",
+      "proof_or_solution_tex": "$\\mathfrak p$ をそのような極小元とする．$M_{\\mathfrak p}\\ne0$ なので随伴素イデアルが存在し，局所化定理により $\\mathfrak q\\in\\operatorname{Ass}_A M$，$\\mathfrak q\\subset\\mathfrak p$ に対応する．$\\mathfrak q=\\Ann(x)$ なら $x/1\\ne0$ in $M_{\\mathfrak q}$ であるから $\\mathfrak q\\in\\Supp M$．極小性より $\\mathfrak q=\\mathfrak p$．",
+      "source": {
+        "path": "lectures/COMM/12-revision.tex",
+        "blob_sha": "3ad5734f2b8be70799ff8066b38948299a90a250",
+        "first_line": 22,
+        "last_line": 23
+      },
+      "prior_knowledge_ids": [],
+      "formal_status": "not_individually_reconciled"
+    },
+    {
       "id": "COMM-D-13.1",
       "course_id": "COMM",
       "semester": 5,
@@ -4961,6 +5563,160 @@
       "formal_status": "not_individually_reconciled"
     },
     {
+      "id": "COMM-T-13.19",
+      "course_id": "COMM",
+      "semester": 5,
+      "lecture": 13,
+      "number": "13.19",
+      "kind": "定理",
+      "title": "Krullの主イデアル定理",
+      "environment": "statement",
+      "status": "draft_pending_semantic_review",
+      "full_tex": "\\statement{定理}{（Krullの主イデアル定理）} Noether環 $A$ の主イデアル $(x)$ の上にある極小素イデアル $\\mathfrak p$ に対して $\\operatorname{ht}\\mathfrak p\\le1$ が成立する．\n\\proofhead $\\mathfrak p$ で局所化することで $(A,\\mathfrak m)$ がNoether局所環で $\\sqrt{(x)}=\\mathfrak m$ の場合に帰着する（第4回，第11回）．このとき $A/(x)$ は零次元Noether環だからArtin環である．任意の素イデアル $\\mathfrak q\\subsetneq\\mathfrak m$ を取り，$x\\notin\\mathfrak q$ に注意する．$Q_n=(\\mathfrak q^n A_{\\mathfrak q})\\cap A$ と置くと $Q_n$ の $A/(x)$ における像の降鎖が停止する．従ってある $n\\ge1$ について\n\\[\n Q_n+(x)=Q_{n+1}+(x)\n\\]\nである．$a\\in Q_n$ を $a=b+xc$（$b\\in Q_{n+1}$）と書くと $xc\\in Q_n$．$x$ は $A_{\\mathfrak q}$ の単元だから $c\\in Q_n$ である．よって $Q_n=Q_{n+1}+xQ_n$．Noether性から $Q_n/Q_{n+1}$ は有限生成であり，$x\\in\\mathfrak m$ なので中山の補題によって $Q_n=Q_{n+1}$ となる．$\\mathfrak q$ で局所化すれば $\\mathfrak q^nA_{\\mathfrak q}=\\mathfrak q^{n+1}A_{\\mathfrak q}$，再び中山の補題から $\\mathfrak q^nA_{\\mathfrak q}=0$ を得る．従って $A_{\\mathfrak q}$ の全素イデアルはその極大イデアルに一致し，$\\operatorname{ht}\\mathfrak q=0$ である．$\\mathfrak m$ より真に小さい素イデアルは全て高さ0であるから $\\operatorname{ht}\\mathfrak m\\le1$ となる．\\proofend",
+      "statement_tex": "Noether環 $A$ の主イデアル $(x)$ の上にある極小素イデアル $\\mathfrak p$ に対して $\\operatorname{ht}\\mathfrak p\\le1$ が成立する．",
+      "proof_or_solution_tex": "$\\mathfrak p$ で局所化することで $(A,\\mathfrak m)$ がNoether局所環で $\\sqrt{(x)}=\\mathfrak m$ の場合に帰着する（第4回，第11回）．このとき $A/(x)$ は零次元Noether環だからArtin環である．任意の素イデアル $\\mathfrak q\\subsetneq\\mathfrak m$ を取り，$x\\notin\\mathfrak q$ に注意する．$Q_n=(\\mathfrak q^n A_{\\mathfrak q})\\cap A$ と置くと $Q_n$ の $A/(x)$ における像の降鎖が停止する．従ってある $n\\ge1$ について\n\\[\n Q_n+(x)=Q_{n+1}+(x)\n\\]\nである．$a\\in Q_n$ を $a=b+xc$（$b\\in Q_{n+1}$）と書くと $xc\\in Q_n$．$x$ は $A_{\\mathfrak q}$ の単元だから $c\\in Q_n$ である．よって $Q_n=Q_{n+1}+xQ_n$．Noether性から $Q_n/Q_{n+1}$ は有限生成であり，$x\\in\\mathfrak m$ なので中山の補題によって $Q_n=Q_{n+1}$ となる．$\\mathfrak q$ で局所化すれば $\\mathfrak q^nA_{\\mathfrak q}=\\mathfrak q^{n+1}A_{\\mathfrak q}$，再び中山の補題から $\\mathfrak q^nA_{\\mathfrak q}=0$ を得る．従って $A_{\\mathfrak q}$ の全素イデアルはその極大イデアルに一致し，$\\operatorname{ht}\\mathfrak q=0$ である．$\\mathfrak m$ より真に小さい素イデアルは全て高さ0であるから $\\operatorname{ht}\\mathfrak m\\le1$ となる．",
+      "source": {
+        "path": "lectures/COMM/13-revision.tex",
+        "blob_sha": "2b43f28332e41bdd71aba718cb372e347f9e4c04",
+        "first_line": 3,
+        "last_line": 8
+      },
+      "prior_knowledge_ids": [],
+      "formal_status": "not_individually_reconciled"
+    },
+    {
+      "id": "COMM-T-13.20",
+      "course_id": "COMM",
+      "semester": 5,
+      "lecture": 13,
+      "number": "13.20",
+      "kind": "定理",
+      "title": "Krullの高さ定理",
+      "environment": "statement",
+      "status": "draft_pending_semantic_review",
+      "full_tex": "\\statement{定理}{（Krullの高さ定理）} Noether環 $A$ の $r$ 元生成イデアル $I=(a_1,\\ldots,a_r)$ の上にある極小素イデアル $\\mathfrak p$ は $\\operatorname{ht}\\mathfrak p\\le r$ を満たす．\n\\proofhead $r=0$ は極小素イデアルの定義，$r=1$ は主イデアル定理である．$r-1$ 元以下の場合を仮定する．局所化により $\\mathfrak p=\\mathfrak m$，$\\sqrt I=\\mathfrak m$ としてよい．$\\mathfrak m$ の真下の任意の素イデアルを取り，Noether性によって $\\mathfrak m$ より真に小さい極大の素イデアル $\\mathfrak q$ まで拡張する．$I\\not\\subset\\mathfrak q$ だから番号を入れ替えて $a_r\\notin\\mathfrak q$ とする．$\\mathfrak q+(a_r)$ を含む素イデアルは $\\mathfrak m$ だけである．従って各 $i<r$ に対してある $n_i\\ge1$ が存在して $a_i^{n_i}=b_i+c_i a_r$（$b_i\\in\\mathfrak q$）と書ける．$J=(b_1,\\ldots,b_{r-1})$ と置けば $\\sqrt{J+(a_r)}=\\mathfrak m$ である．実際，$J+(a_r)$ を含む素イデアルは $a_i^{n_i}$ と $a_r$ を含むため $I$ を含む．\n$A/J$ において $\\mathfrak m/J$ は主イデアル $(a_r+J)$ の上の極小素イデアルなので高さは高々1である．$\\mathfrak q/J\\subsetneq\\mathfrak m/J$ から $\\mathfrak q/J$ は高さ0，すなわち $\\mathfrak q$ は $J$ の上の極小素イデアルである．帰納法から $\\operatorname{ht}\\mathfrak q\\le r-1$．任意の真に小さい素イデアルがこのような $\\mathfrak q$ に含まれるから，全ての $\\mathfrak m$ で終わる有限鎖の長さは高々 $r$ である．\\proofend",
+      "statement_tex": "Noether環 $A$ の $r$ 元生成イデアル $I=(a_1,\\ldots,a_r)$ の上にある極小素イデアル $\\mathfrak p$ は $\\operatorname{ht}\\mathfrak p\\le r$ を満たす．",
+      "proof_or_solution_tex": "$r=0$ は極小素イデアルの定義，$r=1$ は主イデアル定理である．$r-1$ 元以下の場合を仮定する．局所化により $\\mathfrak p=\\mathfrak m$，$\\sqrt I=\\mathfrak m$ としてよい．$\\mathfrak m$ の真下の任意の素イデアルを取り，Noether性によって $\\mathfrak m$ より真に小さい極大の素イデアル $\\mathfrak q$ まで拡張する．$I\\not\\subset\\mathfrak q$ だから番号を入れ替えて $a_r\\notin\\mathfrak q$ とする．$\\mathfrak q+(a_r)$ を含む素イデアルは $\\mathfrak m$ だけである．従って各 $i<r$ に対してある $n_i\\ge1$ が存在して $a_i^{n_i}=b_i+c_i a_r$（$b_i\\in\\mathfrak q$）と書ける．$J=(b_1,\\ldots,b_{r-1})$ と置けば $\\sqrt{J+(a_r)}=\\mathfrak m$ である．実際，$J+(a_r)$ を含む素イデアルは $a_i^{n_i}$ と $a_r$ を含むため $I$ を含む．\n$A/J$ において $\\mathfrak m/J$ は主イデアル $(a_r+J)$ の上の極小素イデアルなので高さは高々1である．$\\mathfrak q/J\\subsetneq\\mathfrak m/J$ から $\\mathfrak q/J$ は高さ0，すなわち $\\mathfrak q$ は $J$ の上の極小素イデアルである．帰納法から $\\operatorname{ht}\\mathfrak q\\le r-1$．任意の真に小さい素イデアルがこのような $\\mathfrak q$ に含まれるから，全ての $\\mathfrak m$ で終わる有限鎖の長さは高々 $r$ である．",
+      "source": {
+        "path": "lectures/COMM/13-revision.tex",
+        "blob_sha": "2b43f28332e41bdd71aba718cb372e347f9e4c04",
+        "first_line": 9,
+        "last_line": 11
+      },
+      "prior_knowledge_ids": [],
+      "formal_status": "not_individually_reconciled"
+    },
+    {
+      "id": "COMM-C-13.21",
+      "course_id": "COMM",
+      "semester": 5,
+      "lecture": 13,
+      "number": "13.21",
+      "kind": "系",
+      "title": "次元と埋め込み次元",
+      "environment": "statement",
+      "status": "draft_pending_semantic_review",
+      "full_tex": "\\statement{系}{（次元と埋め込み次元）} Noether局所環 $(A,\\mathfrak m)$，$k=A/\\mathfrak m$ に対し\n\\[\n \\dim A\\le\\dim_k(\\mathfrak m/\\mathfrak m^2)<\\infty\n\\]\nである．特にNoether局所環のKrull次元は有限である．\n\\proofhead $\\mathfrak m$ は有限生成であり，第7回の中山の補題によりその最小生成元数は $r=\\dim_k(\\mathfrak m/\\mathfrak m^2)$ である．高さ定理を $I=\\mathfrak m$，$\\mathfrak p=\\mathfrak m$ に適用し，第11回の局所次元公式を用いる．一般のNoether環の次元が有限であることはここからは従わない．\\proofend",
+      "statement_tex": "Noether局所環 $(A,\\mathfrak m)$，$k=A/\\mathfrak m$ に対し\n\\[\n \\dim A\\le\\dim_k(\\mathfrak m/\\mathfrak m^2)<\\infty\n\\]\nである．特にNoether局所環のKrull次元は有限である．",
+      "proof_or_solution_tex": "$\\mathfrak m$ は有限生成であり，第7回の中山の補題によりその最小生成元数は $r=\\dim_k(\\mathfrak m/\\mathfrak m^2)$ である．高さ定理を $I=\\mathfrak m$，$\\mathfrak p=\\mathfrak m$ に適用し，第11回の局所次元公式を用いる．一般のNoether環の次元が有限であることはここからは従わない．",
+      "source": {
+        "path": "lectures/COMM/13-revision.tex",
+        "blob_sha": "2b43f28332e41bdd71aba718cb372e347f9e4c04",
+        "first_line": 12,
+        "last_line": 17
+      },
+      "prior_knowledge_ids": [],
+      "formal_status": "not_individually_reconciled"
+    },
+    {
+      "id": "COMM-D-13.22",
+      "course_id": "COMM",
+      "semester": 5,
+      "lecture": 13,
+      "number": "13.22",
+      "kind": "定義",
+      "title": "正則局所環",
+      "environment": "statement",
+      "status": "draft_pending_semantic_review",
+      "full_tex": "\\statement{定義}{（正則局所環）} Noether局所環 $(A,\\mathfrak m)$ が正則であるとは $\\dim A=\\dim_{A/\\mathfrak m}(\\mathfrak m/\\mathfrak m^2)$ が成り立つことをいう．",
+      "statement_tex": "Noether局所環 $(A,\\mathfrak m)$ が正則であるとは $\\dim A=\\dim_{A/\\mathfrak m}(\\mathfrak m/\\mathfrak m^2)$ が成り立つことをいう．",
+      "proof_or_solution_tex": null,
+      "source": {
+        "path": "lectures/COMM/13-revision.tex",
+        "blob_sha": "2b43f28332e41bdd71aba718cb372e347f9e4c04",
+        "first_line": 18,
+        "last_line": 18
+      },
+      "prior_knowledge_ids": [],
+      "formal_status": "not_individually_reconciled"
+    },
+    {
+      "id": "COMM-W-13.23",
+      "course_id": "COMM",
+      "semester": 5,
+      "lecture": 13,
+      "number": "13.23",
+      "kind": "例題",
+      "title": "多項式環の原点",
+      "environment": "statement",
+      "status": "draft_pending_semantic_review",
+      "full_tex": "\\statement{例題}{（多項式環の原点）} $A=k[X_1,\\ldots,X_r]_{(X_1,\\ldots,X_r)}$ は正則局所環である．\n\\solutionhead 極大イデアルの生成元は $X_1,\\ldots,X_r$ なので高さ定理により次元は高々 $r$．鎖 $(0)\\subsetneq(X_1)\\subsetneq\\cdots\\subsetneq(X_1,\\ldots,X_r)$ は局所化後も真の素イデアル鎖なので次元は $r$．第8回の随伴次数付き環の例（次数1）によって余接空間の次元も $r$ である．",
+      "statement_tex": "$A=k[X_1,\\ldots,X_r]_{(X_1,\\ldots,X_r)}$ は正則局所環である．",
+      "proof_or_solution_tex": "極大イデアルの生成元は $X_1,\\ldots,X_r$ なので高さ定理により次元は高々 $r$．鎖 $(0)\\subsetneq(X_1)\\subsetneq\\cdots\\subsetneq(X_1,\\ldots,X_r)$ は局所化後も真の素イデアル鎖なので次元は $r$．第8回の随伴次数付き環の例（次数1）によって余接空間の次元も $r$ である．",
+      "source": {
+        "path": "lectures/COMM/13-revision.tex",
+        "blob_sha": "2b43f28332e41bdd71aba718cb372e347f9e4c04",
+        "first_line": 19,
+        "last_line": 20
+      },
+      "prior_knowledge_ids": [],
+      "formal_status": "not_individually_reconciled"
+    },
+    {
+      "id": "COMM-W-13.24",
+      "course_id": "COMM",
+      "semester": 5,
+      "lecture": 13,
+      "number": "13.24",
+      "kind": "例題",
+      "title": "非正則な局所環",
+      "environment": "statement",
+      "status": "draft_pending_semantic_review",
+      "full_tex": "\\statement{例題}{（非正則な局所環）} $k[X,Y]_{(X,Y)}/(XY)$ は正則でない．\n\\solutionhead 第11回の計算から次元は1，埋め込み次元は2であり，両者が異なる．代数幾何学ではこの違いを局所的な特異性の判定に用いる．",
+      "statement_tex": "$k[X,Y]_{(X,Y)}/(XY)$ は正則でない．",
+      "proof_or_solution_tex": "第11回の計算から次元は1，埋め込み次元は2であり，両者が異なる．代数幾何学ではこの違いを局所的な特異性の判定に用いる．",
+      "source": {
+        "path": "lectures/COMM/13-revision.tex",
+        "blob_sha": "2b43f28332e41bdd71aba718cb372e347f9e4c04",
+        "first_line": 21,
+        "last_line": 22
+      },
+      "prior_knowledge_ids": [],
+      "formal_status": "not_individually_reconciled"
+    },
+    {
+      "id": "COMM-Q-13.25",
+      "course_id": "COMM",
+      "semester": 5,
+      "lecture": 13,
+      "number": "13.25",
+      "kind": "問",
+      "title": "主イデアル定理の応用",
+      "environment": "statement",
+      "status": "draft_pending_semantic_review",
+      "full_tex": "\\statement{問}{（主イデアル定理の応用）} Noether整域 $A$ の非零非単元 $x$ に対し，$(x)$ の上の極小素イデアルの高さはちょうど1であることを示せ．",
+      "statement_tex": "Noether整域 $A$ の非零非単元 $x$ に対し，$(x)$ の上の極小素イデアルの高さはちょうど1であることを示せ．",
+      "proof_or_solution_tex": null,
+      "source": {
+        "path": "lectures/COMM/13-revision.tex",
+        "blob_sha": "2b43f28332e41bdd71aba718cb372e347f9e4c04",
+        "first_line": 23,
+        "last_line": 23
+      },
+      "prior_knowledge_ids": [],
+      "formal_status": "not_individually_reconciled"
+    },
+    {
       "id": "COMM-D-14.1",
       "course_id": "COMM",
       "semester": 5,
@@ -5308,6 +6064,138 @@
         "blob_sha": "7354e0ba5e375dda633fd411e6645627be08c210",
         "first_line": 25,
         "last_line": 25
+      },
+      "prior_knowledge_ids": [],
+      "formal_status": "not_individually_reconciled"
+    },
+    {
+      "id": "COMM-T-14.17",
+      "course_id": "COMM",
+      "semester": 5,
+      "lecture": 14,
+      "number": "14.17",
+      "kind": "定理",
+      "title": "分数イデアルの整数指数分解",
+      "environment": "statement",
+      "status": "draft_pending_semantic_review",
+      "full_tex": "\\statement{定理}{（分数イデアルの整数指数分解）} Dedekind整域 $A$ の任意の分数イデアル $I$ は一意に\n\\[\n I=\\prod_{\\mathfrak p\\ne0}\\mathfrak p^{v_{\\mathfrak p}(I)},\n \\qquad v_{\\mathfrak p}(I)\\in\\Z\n\\]\nと表される．ただし有限個を除き指数は0であり，負の冪は逆分数イデアルを用いる．\n\\proofhead $0\\ne d\\in A$ を取り $dI\\subset A$ とする．$dI$ と $dA$ は非零イデアルだから本回の素因子分解を適用する．分数イデアル群の演算により $I=(dA)^{-1}(dI)$ であり，両者の指数の差が整数指数の分解を与える．一意性は局所化による．各非零素イデアル $\\mathfrak p$ に対して $I_{\\mathfrak p}=\\pi_{\\mathfrak p}^{n}A_{\\mathfrak p}$ と書けば，他の素イデアルとその逆の局所化は $A_{\\mathfrak p}$ であるから $n=v_{\\mathfrak p}(I)$ となる．DVRでこの指数は一意である．\\proofend",
+      "statement_tex": "Dedekind整域 $A$ の任意の分数イデアル $I$ は一意に\n\\[\n I=\\prod_{\\mathfrak p\\ne0}\\mathfrak p^{v_{\\mathfrak p}(I)},\n \\qquad v_{\\mathfrak p}(I)\\in\\Z\n\\]\nと表される．ただし有限個を除き指数は0であり，負の冪は逆分数イデアルを用いる．",
+      "proof_or_solution_tex": "$0\\ne d\\in A$ を取り $dI\\subset A$ とする．$dI$ と $dA$ は非零イデアルだから本回の素因子分解を適用する．分数イデアル群の演算により $I=(dA)^{-1}(dI)$ であり，両者の指数の差が整数指数の分解を与える．一意性は局所化による．各非零素イデアル $\\mathfrak p$ に対して $I_{\\mathfrak p}=\\pi_{\\mathfrak p}^{n}A_{\\mathfrak p}$ と書けば，他の素イデアルとその逆の局所化は $A_{\\mathfrak p}$ であるから $n=v_{\\mathfrak p}(I)$ となる．DVRでこの指数は一意である．",
+      "source": {
+        "path": "lectures/COMM/14-revision.tex",
+        "blob_sha": "4d2141c5dde387f7e654c3685681784195763874",
+        "first_line": 2,
+        "last_line": 8
+      },
+      "prior_knowledge_ids": [],
+      "formal_status": "not_individually_reconciled"
+    },
+    {
+      "id": "COMM-P-14.18",
+      "course_id": "COMM",
+      "semester": 5,
+      "lecture": 14,
+      "number": "14.18",
+      "kind": "命題",
+      "title": "イデアルの演算と付値",
+      "environment": "statement",
+      "status": "draft_pending_semantic_review",
+      "full_tex": "\\statement{命題}{（イデアルの演算と付値）} 分数イデアル $I,J$ に対して\n\\[\n\\begin{aligned}\n v_{\\mathfrak p}(IJ)&=v_{\\mathfrak p}(I)+v_{\\mathfrak p}(J),\\\\\n v_{\\mathfrak p}(I+J)&=\\min(v_{\\mathfrak p}(I),v_{\\mathfrak p}(J)),\\\\\n v_{\\mathfrak p}(I\\cap J)&=\\max(v_{\\mathfrak p}(I),v_{\\mathfrak p}(J)).\n\\end{aligned}\n\\]\nまた $I\\subset J$ と全ての $\\mathfrak p$ について $v_{\\mathfrak p}(I)\\ge v_{\\mathfrak p}(J)$ となることは同値である．\n\\proofhead 局所化は積，有限和，有限交わりを保つ．DVRでは $\\pi^a A_{\\mathfrak p}\\subset\\pi^b A_{\\mathfrak p}$ と $a\\ge b$ が同値であり，積は指数を加える．従って三つの公式が従う．包含の逆向きは $(I+J)/J$ の消滅の局所判定による．共通部分は非零である（$I,J$ に共通分母を掛ければ非零整イデアルの積を含む）ため分数イデアルである．\\proofend",
+      "statement_tex": "分数イデアル $I,J$ に対して\n\\[\n\\begin{aligned}\n v_{\\mathfrak p}(IJ)&=v_{\\mathfrak p}(I)+v_{\\mathfrak p}(J),\\\\\n v_{\\mathfrak p}(I+J)&=\\min(v_{\\mathfrak p}(I),v_{\\mathfrak p}(J)),\\\\\n v_{\\mathfrak p}(I\\cap J)&=\\max(v_{\\mathfrak p}(I),v_{\\mathfrak p}(J)).\n\\end{aligned}\n\\]\nまた $I\\subset J$ と全ての $\\mathfrak p$ について $v_{\\mathfrak p}(I)\\ge v_{\\mathfrak p}(J)$ となることは同値である．",
+      "proof_or_solution_tex": "局所化は積，有限和，有限交わりを保つ．DVRでは $\\pi^a A_{\\mathfrak p}\\subset\\pi^b A_{\\mathfrak p}$ と $a\\ge b$ が同値であり，積は指数を加える．従って三つの公式が従う．包含の逆向きは $(I+J)/J$ の消滅の局所判定による．共通部分は非零である（$I,J$ に共通分母を掛ければ非零整イデアルの積を含む）ため分数イデアルである．",
+      "source": {
+        "path": "lectures/COMM/14-revision.tex",
+        "blob_sha": "4d2141c5dde387f7e654c3685681784195763874",
+        "first_line": 9,
+        "last_line": 18
+      },
+      "prior_knowledge_ids": [],
+      "formal_status": "not_individually_reconciled"
+    },
+    {
+      "id": "COMM-D-14.19",
+      "course_id": "COMM",
+      "semester": 5,
+      "lecture": 14,
+      "number": "14.19",
+      "kind": "定義",
+      "title": "イデアル類群",
+      "environment": "statement",
+      "status": "draft_pending_semantic_review",
+      "full_tex": "\\statement{定義}{（イデアル類群）} Dedekind整域 $A$ の分数イデアル群を $\\mathcal I(A)$，商体を $K$ とする．主分数イデアル全体 $\\mathcal P(A)=\\{xA:x\\in K^\\times\\}$ は積について部分群である．商群 $\\operatorname{Cl}(A)=\\mathcal I(A)/\\mathcal P(A)$ をイデアル類群という．",
+      "statement_tex": "Dedekind整域 $A$ の分数イデアル群を $\\mathcal I(A)$，商体を $K$ とする．主分数イデアル全体 $\\mathcal P(A)=\\{xA:x\\in K^\\times\\}$ は積について部分群である．商群 $\\operatorname{Cl}(A)=\\mathcal I(A)/\\mathcal P(A)$ をイデアル類群という．",
+      "proof_or_solution_tex": null,
+      "source": {
+        "path": "lectures/COMM/14-revision.tex",
+        "blob_sha": "4d2141c5dde387f7e654c3685681784195763874",
+        "first_line": 19,
+        "last_line": 19
+      },
+      "prior_knowledge_ids": [],
+      "formal_status": "not_individually_reconciled"
+    },
+    {
+      "id": "COMM-P-14.20",
+      "course_id": "COMM",
+      "semester": 5,
+      "lecture": 14,
+      "number": "14.20",
+      "kind": "命題",
+      "title": "主イデアル性の判定",
+      "environment": "statement",
+      "status": "draft_pending_semantic_review",
+      "full_tex": "\\statement{命題}{（主イデアル性の判定）} Dedekind整域 $A$ について $\\operatorname{Cl}(A)=0$ と $A$ がPIDであることは同値である．\n\\proofhead 類群が自明なら全ての非零整イデアルは $xA$ の形で，$x=x\\cdot1\\in A$ なので主イデアルである．零イデアルも主である．逆にPIDなら任意の分数イデアル $I$ はある $0\\ne d\\in A$ に対して $dI=(a)$ と書けるので $I=(a/d)A$ となり，類群は自明である．\\proofend",
+      "statement_tex": "Dedekind整域 $A$ について $\\operatorname{Cl}(A)=0$ と $A$ がPIDであることは同値である．",
+      "proof_or_solution_tex": "類群が自明なら全ての非零整イデアルは $xA$ の形で，$x=x\\cdot1\\in A$ なので主イデアルである．零イデアルも主である．逆にPIDなら任意の分数イデアル $I$ はある $0\\ne d\\in A$ に対して $dI=(a)$ と書けるので $I=(a/d)A$ となり，類群は自明である．",
+      "source": {
+        "path": "lectures/COMM/14-revision.tex",
+        "blob_sha": "4d2141c5dde387f7e654c3685681784195763874",
+        "first_line": 20,
+        "last_line": 21
+      },
+      "prior_knowledge_ids": [],
+      "formal_status": "not_individually_reconciled"
+    },
+    {
+      "id": "COMM-W-14.21",
+      "course_id": "COMM",
+      "semester": 5,
+      "lecture": 14,
+      "number": "14.21",
+      "kind": "例題",
+      "title": "整数環のイデアル付値",
+      "environment": "statement",
+      "status": "draft_pending_semantic_review",
+      "full_tex": "\\statement{例題}{（整数環のイデアル付値）} $I=(12)$，$J=(18)$ を $\\Z$ のイデアルとすれば $(I+J)=(6)$，$I\\cap J=(36)$，$IJ=(216)$ である．\n\\solutionhead $(12)=(2)^2(3)$，$(18)=(2)(3)^2$ であり，指数の最小・最大・和を取る．さらに $I J^{-1}=(2/3)\\Z$ の指数は $2$ において1，$3$ において $-1$ である．",
+      "statement_tex": "$I=(12)$，$J=(18)$ を $\\Z$ のイデアルとすれば $(I+J)=(6)$，$I\\cap J=(36)$，$IJ=(216)$ である．",
+      "proof_or_solution_tex": "$(12)=(2)^2(3)$，$(18)=(2)(3)^2$ であり，指数の最小・最大・和を取る．さらに $I J^{-1}=(2/3)\\Z$ の指数は $2$ において1，$3$ において $-1$ である．",
+      "source": {
+        "path": "lectures/COMM/14-revision.tex",
+        "blob_sha": "4d2141c5dde387f7e654c3685681784195763874",
+        "first_line": 22,
+        "last_line": 23
+      },
+      "prior_knowledge_ids": [],
+      "formal_status": "not_individually_reconciled"
+    },
+    {
+      "id": "COMM-Q-14.22",
+      "course_id": "COMM",
+      "semester": 5,
+      "lecture": 14,
+      "number": "14.22",
+      "kind": "問",
+      "title": "類群の生成元",
+      "environment": "statement",
+      "status": "draft_pending_semantic_review",
+      "full_tex": "\\statement{問}{（類群の生成元）} $\\operatorname{Cl}(A)$ は非零素イデアルの類によって生成されることを示せ．",
+      "statement_tex": "$\\operatorname{Cl}(A)$ は非零素イデアルの類によって生成されることを示せ．",
+      "proof_or_solution_tex": null,
+      "source": {
+        "path": "lectures/COMM/14-revision.tex",
+        "blob_sha": "4d2141c5dde387f7e654c3685681784195763874",
+        "first_line": 24,
+        "last_line": 24
       },
       "prior_knowledge_ids": [],
       "formal_status": "not_individually_reconciled"
@@ -5666,7 +6554,7 @@
     "RING-P-11.5",
     "RING-P-12.7"
   ],
-  "prior_reference_audit": "explicit RING references ledger and source blobs checked; implicit references and semantic audit pending",
+  "prior_reference_audit": "audited corrections and explicit RING/LIN2 refs expanded; remaining implicit dependencies and itemwise semantic/formal alignment pending",
   "development_diagnostic": "not_run",
   "pdf_review": {
     "status": "revision_002_build_in_progress",
@@ -5692,6 +6580,47 @@
     "renumbered_ids": [],
     "previous_source_commit": "35eada2fe3e5057c5ba4b07f267cc6fd7627733f",
     "previous_ledger_blob": "46a6f641d40623929e613180b5df9c1cd35d175a",
-    "previous_pdf_blob": "ba7623c3c56762985e1b209d627d91ffe68e407c"
+    "previous_pdf_blob": "ba7623c3c56762985e1b209d627d91ffe68e407c",
+    "added_ids": [
+      "COMM-P-5.17",
+      "COMM-T-5.18",
+      "COMM-T-5.19",
+      "COMM-C-5.20",
+      "COMM-Q-5.21",
+      "COMM-L-7.16",
+      "COMM-T-7.17",
+      "COMM-C-7.18",
+      "COMM-D-7.19",
+      "COMM-P-7.20",
+      "COMM-C-7.21",
+      "COMM-W-7.22",
+      "COMM-D-8.15",
+      "COMM-P-8.16",
+      "COMM-T-8.17",
+      "COMM-T-8.18",
+      "COMM-W-8.19",
+      "COMM-W-8.20",
+      "COMM-Q-8.21",
+      "COMM-D-12.20",
+      "COMM-L-12.21",
+      "COMM-P-12.22",
+      "COMM-T-12.23",
+      "COMM-C-12.24",
+      "COMM-T-12.25",
+      "COMM-C-12.26",
+      "COMM-T-13.19",
+      "COMM-T-13.20",
+      "COMM-C-13.21",
+      "COMM-D-13.22",
+      "COMM-W-13.23",
+      "COMM-W-13.24",
+      "COMM-Q-13.25",
+      "COMM-T-14.17",
+      "COMM-P-14.18",
+      "COMM-D-14.19",
+      "COMM-P-14.20",
+      "COMM-W-14.21",
+      "COMM-Q-14.22"
+    ]
   }
 }
