@@ -159,10 +159,10 @@ $v\ne0$ なら $v$ を含む基底をとり，その基底における $v$ の�
 \begin{df}[双線形形式と非退化性]\label{bilform} 双線形形式 $b:V\times W\to\F$ に対し左核を $\{v:b(v,w)=0\ (\forall w)\}$，右核を $\{w:b(v,w)=0\ (\forall v)\}$ と定める．両核が零であるとき非退化という．$V=W$ の場合，$b(x,y)=b(y,x)$ を対称性，$b(x,x)=0$ を交代性という．\end{df}
 \begin{pr}[双線形形式の行列と双対]\label{bilmat} 基底 $(e_i),(f_j)$ に関する行列 $A=(b(e_i,f_j))$ を用いれば $b(x,y)=x^{\mathsf t}Ay$（$x,y$ は座標列）である．基底変換行列 $P,Q$ により行列は $P^{\mathsf t}AQ$ に変わる．有限次元では非退化性は $\dim V=\dim W$ かつ $A$ が可逆であることと同値である．\end{pr}
 \begin{proof} 定理\ref{multicoords}の $k=2$ の場合が第一式である．座標の変換 $x=Px',y=Qy'$ を代入すれば変換式を得る．左核は $A^{\mathsf t}$ の核，右核は $A$ の核に対応する．両者が零なら行階数と列階数の一致から $\rank A=\dim V=\dim W$ であり，逆も従う．また $v\mapsto b(v,\cdot)$ は $V\to W^*$ の線形写像となり，この写像が同型であることと非退化性は同値である．\end{proof}
-\begin{pr}[対称形式と交代形式]\label{bilpolar} 交代双線形形式は $b(x,y)=-b(y,x)$ を満たす．体の標数が2でないとき逆も成立し，任意の双線形形式は対称形式と交代形式の和に一意に分解できる．対称形式は $q(x)=b(x,x)$ から
+\begin{pr}[対称形式と交代形式]\label{bilpolar} 交代双線形形式は $b(x,y)=-b(y,x)$ を満たす．$1+1\ne0$ の体（標数が2でない体）では逆も成立し，任意の双線形形式は対称形式と交代形式の和に一意に分解できる．対称形式は $q(x)=b(x,x)$ から
 \[b(x,y)=\frac{q(x+y)-q(x)-q(y)}{2}\]
 により復元できる．\end{pr}
-\begin{proof} $b(x+y,x+y)=0$ を展開すれば交代性から符号反転を得る．逆は $2b(x,x)=0$ と標数の仮定による．分解は $(b(x,y)+b(y,x))/2$ と $(b(x,y)-b(y,x))/2$ であり，両性質をもつ形式は零であるから一意である．偏極の式は対称性による展開で得られる．\end{proof}
+\begin{proof} $b(x+y,x+y)=0$ を展開すれば交代性から符号反転を得る．逆は $2b(x,x)=0$ と $2\ne0$ の仮定による．分解は $(b(x,y)+b(y,x))/2$ と $(b(x,y)-b(y,x))/2$ であり，両性質をもつ形式は零であるから一意である．偏極の式は対称性による展開で得られる．\end{proof}
 \begin{thm}[非退化交代形式の標準形]\label{symplecticlin} 有限次元線形空間の非退化交代双線形形式 $b$ に対し，ある基底 $e_1,f_1,\ldots,e_r,f_r$ で $b(e_i,f_j)=\delta_{ij}$，$b(e_i,e_j)=b(f_i,f_j)=0$ となる．特に次元は偶数である．\end{thm}
 \begin{proof} 零空間の場合は空基底でよい．非零の $e$ を選ぶと非退化性により $b(e,f)\ne0$ なる $f$ がある．スカラー倍で $b(e,f)=1$ とする．$P=\Span(e,f)$ とし $Q=\{x:b(e,x)=b(f,x)=0\}$ とおく．任意の $x$ に対し
 \[x=-b(f,x)e+b(e,x)f+q,\quad q\in Q\]
@@ -181,6 +181,12 @@ $v\ne0$ なら $v$ を含む基底をとり，その基底における $v$ の�
 \begin{worked}[単純テンソルと階数] $\F^2\otimes\F^2$ の元 $e_1\otimes e_1+e_2\otimes e_2$ は単純テンソルか．\end{worked}
 \begin{sol} 各因子の基底に関する係数行列は単位行列で階数2である．単純テンソル $v\otimes w$ の係数行列は $vw^{\mathsf t}$ で階数が高々1だから，この元は単純テンソルではない．\end{sol}
 \begin{problem}[テンソル積と双対] $(V\otimes W)^*$ と $V^*\otimes W^*$ の自然な同型を基底または普遍性により構成せよ．\end{problem}
+
+\begin{pr}[テンソル積の交換と結合]\label{tensorassoc} 有限次元線形空間 $U,V,W$ に対して $u\otimes v\mapsto v\otimes u$ および $(u\otimes v)\otimes w\mapsto u\otimes(v\otimes w)$ による自然な線形同型
+\[U\otimes V\simeq V\otimes U,\qquad (U\otimes V)\otimes W\simeq U\otimes(V\otimes W)\]
+が存在する．\end{pr}
+\begin{proof} 前者は定理\ref{tensoruniv}で定まり，同じ構成を逆向きに行えば互いに逆となる．後者についてはまず固定した $w$ に対し $(u,v)\mapsto u\otimes(v\otimes w)$ の双線形性から $U\otimes V$ 上の線形写像を得る．この写像の値は単純テンソル上で $w$ に関して線形であり，単純テンソルが生成するので全体でも線形である．従って再度普遍性を適用して左辺から右辺への線形写像を得る．逆向きにも同様に構成でき，合成は三つの因子の基底からなる単純テンソル上で恒等である．\end{proof}
+
 \begin{df}[交代多重線形形式と外積]\label{altforms} 多重線形形式 $\omega:V^k\to\F$ で二つの引数が等しいとき零となるものを交代 $k$ 形式といい，その全体を $\bigwedge^k V^*$ と書く．$k=0$ では $\F$ とする．$\alpha\in\bigwedge^kV^*,\beta\in\bigwedge^\ell V^*$ に対して
 \[
 (\alpha\wedge\beta)(v_1,\ldots,v_{k+\ell})
@@ -190,12 +196,12 @@ $v\ne0$ なら $v$ を含む基底をとり，その基底における $v$ の�
 \]
 と定める．$\mathrm{Sh}(k,\ell)$ は前後のブロック内の添字をそれぞれ昇順に保つ置換全体である．零次の場合は通常のスカラー倍である．\end{df}
 \begin{pr}[外積の基本性質]\label{wedgeprops} 外積は交代形式を与え，双線形・結合的であり $\alpha\wedge\beta=(-1)^{k\ell}\beta\wedge\alpha$ が成立する．一次形式 $\lambda$ について $\lambda\wedge\lambda=0$ である．\end{pr}
-\begin{proof} 各引数の線形性は有限和から明らかである．交代性は二つの等しい引数が同じブロックに属する項は零，異なるブロックに属する項はその二添字を交換し各ブロック内を再整列した項と符号反対で打ち消し合うことによる．ここで再整列の符号は各交代形式の符号変化と相殺される．標数2でも各対の和は零である．双線形性は和の線形性による．三つの外積の展開はどちらの括弧付けでも，三ブロックの内部で昇順となる置換の各々を一度ずつ，置換の符号の積とともに数えるから結合的である．二ブロックを交換する置換の符号は $(-1)^{k\ell}$ であり交換則を得る．$\lambda\wedge\lambda$ は二項が直接打ち消し合う．\end{proof}
+\begin{proof} 各引数の線形性は有限和から明らかである．交代性は二つの等しい引数が同じブロックに属する項は零，異なるブロックに属する項はその二添字を交換し各ブロック内を再整列した項と符号反対で打ち消し合うことによる．ここで再整列の符号は各交代形式の符号変化と相殺される．$2=0$ の場合も各対の和は零である．双線形性は和の線形性による．三つの外積の展開はどちらの括弧付けでも，三ブロックの内部で昇順となる置換の各々を一度ずつ，置換の符号の積とともに数えるから結合的である．二ブロックを交換する置換の符号は $(-1)^{k\ell}$ であり交換則を得る．$\lambda\wedge\lambda$ は二項が直接打ち消し合う．\end{proof}
 \begin{thm}[交代形式の基底と次元]\label{wedgebasis} $\dim V=n$，$(e_i)$ を基底，$(e^i)$ を双対基底とすると
 \[
 e^{i_1}\wedge\cdots\wedge e^{i_k}\quad(1\le i_1<\cdots<i_k\le n)
 \]
-は $\bigwedge^kV^*$ の基底である．従って $\dim\bigwedge^kV^*=\binom nk$（$k>n$ なら零）である．\end{thm}
+は $\bigwedge^kV^*$ の基底である．従って $\dim\bigwedge^kV^*=\binom nk$（$n$ 個の元からなる集合の $k$ 元部分集合の個数，$k>n$ なら零）である．\end{thm}
 \begin{proof} 外積の定義を繰り返し展開すると一次形式の外積は行列式
 \[(\lambda_1\wedge\cdots\wedge\lambda_k)(v_1,\ldots,v_k)=\det(\lambda_i(v_j))\]
 に等しい．従って昇順に並べた基底元の組 $(e_{j_1},\ldots,e_{j_k})$ での値は添字集合が一致すれば1，そうでなければ0である．このことから外積の族は線形独立である．任意の交代形式は重複添字で零であり，二引数交換で符号が変わる（同じ位置に $u+v$ を入れて展開）．従って昇順の基底元の組における値で決まり，上記の外積の線形結合に等しい．\end{proof}
@@ -282,13 +288,13 @@ $p_j(\lambda_j)=\prod_{i\ne j}(\lambda_j-\lambda_i)\ne0$ なので $v_j=0$．任
 \begin{proof} 両者はそれぞれ $\sum_{i,j}a_{ij}b_{ji}$ と $\sum_{j,i}b_{ji}a_{ij}$ である．相似変換 $P^{-1}AP$ には $P^{-1}A$ と $P$ の積についてこの性質を適用する．\end{proof}
 \begin{pr}[特性多項式の係数とトレース] $n\ge1$ の正方行列 $A$ について $\det(tI-A)$ の $t^{n-1}$ の係数は $-\tr A$ である．\end{pr}
 \begin{proof} 行列式の置換展開で次数 $n-1$ の項を得るには $n-1$ 個の対角成分から $t$ を選ぶ必要がある．その置換は恒等置換に限るから，残る一成分から $-a_{ii}$ を選んだものを和すればよい．\end{proof}
-\begin{pr}[ブロック行列と階数]\label{schurblock} ブロック行列 $M=\begin{pmatrix}A&B\\C&D\end{pmatrix}$ の正方ブロック $A$ が可逆なら，
+\begin{pr}[ブロック行列と階数]\label{schurblock} ブロック行列 $M=\begin{pmatrix}A&B\\C&D\end{pmatrix}$ の $r$ 次正方ブロック $A$ が可逆なら，
 \[
 \begin{pmatrix}I&0\\-CA^{-1}&I\end{pmatrix}
 M\begin{pmatrix}I&-A^{-1}B\\0&I\end{pmatrix}
 =\begin{pmatrix}A&0\\0&D-CA^{-1}B\end{pmatrix}.
 \]
-従って $\rank M=\dim A+\rank(D-CA^{-1}B)$ であり，$M$ が正方行列なら $\det M=\det A\det(D-CA^{-1}B)$ である．\end{pr}
+従って $\rank M=r+\rank(D-CA^{-1}B)$ であり，$M$ が正方行列なら $\det M=\det A\det(D-CA^{-1}B)$ である．\end{pr}
 \begin{proof} 積を計算すれば表示式を得る．左右のブロック三角行列は逆行列をもち，正方の場合の行列式は1である．ブロック対角行列の階数は各像の直和の次元であり，行列式は置換展開から各ブロックの行列式の積となる．\end{proof}
 \begin{problem}[ブロック行列の逆] 命題\ref{schurblock}のもとで $M$ が可逆であるための条件を述べ，逆行列をブロック表示せよ．\end{problem}
 
@@ -355,6 +361,11 @@ B_{j-1}-AB_j=c_jI\qquad(0\le j\le n).
 \begin{sol} $\chi_A=X^2-5X-2$ なので $A(A-5I)=2I$．従って $A^{-1}=(A-5I)/2$．\end{sol}
 \begin{problem} $n\ge1$ とし，$A$ が $n$ 次可逆行列なら $A^{-1}$ が $A$ の次数 $n-1$ 以下の多項式で表されることを示せ．\end{problem}
 \begin{problem} 上三角行列の積が上三角となることを不変旗の観点から説明せよ．\end{problem}
+
+
+
+\begin{cor}[トレースと固有値] 特性多項式が一次式の積に分解するとき，トレースは重複度を含めた全固有値の和である．\end{cor}
+\begin{proof} 特性多項式 $\prod_{i=1}^n(t-\lambda_i)$ の $t^{n-1}$ の係数は $-\sum_i\lambda_i$ であり，第4回のトレースの係数表示と比較する．零次元では空和として成立する．\end{proof}
 
 \lec{対角化}\label{l7}
 対角化は作用素の合成を固有値の計算に変換する．ここでは対角化の可否を最小多項式で判定し，固有空間への成分射影まで作用素の多項式として構成する．
