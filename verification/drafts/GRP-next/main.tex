@@ -1,6 +1,21 @@
 % !TeX program = pLaTeX
 \documentclass[a4paper,11pt,nomag,dvipdfmx]{jsarticle}
-\input{../../../tex/tokuron-preamble.tex}
+% !TeX program = pLaTeX
+% 全科目で共通の体裁。main.tex から読み込む。
+\input{../../../tex/tokuron-layout.tex}
+\usepackage{amsmath,amssymb,amsthm,bm}
+\usepackage[dvipdfmx]{graphicx}
+\usepackage[dvipdfmx,bookmarksnumbered=true,hidelinks]{hyperref}
+\usepackage{pxjahyper}
+\renewcommand{\thesection}{\arabic{section}}
+\newcommand{\lecture}[1]{\clearpage\section{#1}}
+\newcounter{statement}[section]
+\renewcommand{\thestatement}{\arabic{section}.\arabic{statement}}
+\newcommand{\statement}[2]{\par\medskip\noindent\refstepcounter{statement}\textbf{#1~\thestatement#2}\quad\ignorespaces}
+\newcommand{\proofhead}{\par\smallskip\noindent\textbf{証明}\quad\ignorespaces}
+\newcommand{\solutionhead}{\par\smallskip\noindent\textbf{解}\quad\ignorespaces}
+\newcommand{\proofend}{\unskip\nobreak\hfill\(\square\)\par}
+
 \usepackage{needspace}
 \newcommand{\lec}[1]{\Needspace{9\baselineskip}\section{#1}}
 \newtheoremstyle{note}{7pt}{7pt}{\normalfont}{}{\bfseries}{}{1zw}{}
@@ -157,7 +172,7 @@ xy=a^ma^nzw=a^{m+n}zw=a^{n+m}wz=yx.
 \medskip
 \noindent\textbf{発展事項}\par
 
-\begin{df}[特性部分群と正規閉包]\label{characteristic} $H\subset G$ がすべての自己同型 $\alpha$ に対して $\alpha(H)=H$ を満たすとき特性部分群という．部分集合 $S\subset G$ を含む最小の正規部分群を $S$ の正規閉包という．\end{df}
+\begin{df}[特性部分群と正規閉包]\label{characteristic} 部分群 $H\subset G$ がすべての自己同型 $\alpha$ に対して $\alpha(H)=H$ を満たすとき特性部分群という．部分集合 $S\subset G$ を含む最小の正規部分群を $S$ の正規閉包という．\end{df}
 \begin{pr}[特性部分群の性質]\label{charprop} 特性部分群は正規である．$H$ が $G$ の正規部分群で $K$ が $H$ の特性部分群なら $K$ は $G$ で正規である．特性部分群の特性部分群は特性部分群である．\end{pr}
 \begin{proof} 内部自己同型に対する不変性から第一の主張を得る．$G$ の共役写像は正規部分群 $H$ の自己同型に制限されるので $K$ を保つ．$H$ が特性である場合にはすべての自己同型が $H$ の自己同型に制限されるから最後の主張も従う．\end{proof}
 \begin{pr}[正規閉包の表示]\label{normalclosure} $S$ の正規閉包は $\langle gsg^{-1}:g\in G,s\in S\rangle$ である．\end{pr}
@@ -560,7 +575,7 @@ $n\ge5$ なら最初の五点に $A_5$ を作用させ，残りの点を固定�
 \begin{thm}[自由群の構成と普遍性]\label{freeuniv} 上の積は良定義で $F(S)$ は群である．任意の写像 $f:S\to G$ は一意な準同型 $F(S)\to G$ に延長される．\end{thm}
 \begin{proof} 挿入・削除の操作は語の前後に任意の語を連結しても成立するから，同値関係は連結と両立する．結合律は連結の結合律，単位元は空語，逆元は順序を逆にして各記号を反転した語の類である．語を $f(s)^{\pm1}$ の積に移す写像は挿入・削除で値が変わらないので準同型を定める．語は生成元とその逆元の積であるから一意である．\end{proof}
 \begin{pr}[自由群の既約語標準形]\label{reducedwords} 隣接する互いに逆の記号を含まない語を既約語という．各同値類にはただ一つの既約語が存在する．特に $S\to F(S)$ は単射である．\end{pr}
-\begin{proof} 左から順に記号を読み，既約な列の末尾が次の記号の逆なら末尾を削除し，そうでなければ次の記号を末尾に追加する操作を行う．各段階の列は読んだ部分の語と同値である．任意の既約列に記号 $a,a^{-1}$ を続けて読むと，末尾が $a^{-1}$ の場合は削除後に再追加し，そうでなければ追加後に削除するので元の列に戻る．従って算法の最終結果は挿入・削除で変化しない．既約語に対して算法はその語自身を返すので，同値な既約語は一致する．\end{proof}
+\begin{proof} 左から順に記号を読み，既約な列の末尾が次の記号の逆なら末尾を削除し，そうでなければ次の記号を末尾に追加する操作を行う．各段階の列は読んだ部分の語と同値である．任意の既約列に記号 $a,a^{-1}$ を続けて読むと，末尾が $a^{-1}$ の場合は削除後の末尾は $a$ ではない（もとの列が既約）ので再追加し，そうでなければ追加後に削除するので元の列に戻る．従って算法の最終結果は挿入・削除で変化しない．既約語に対して算法はその語自身を返すので，同値な既約語は一致する．\end{proof}
 \begin{df}[生成元と関係式による表示]\label{presentation} 自由群 $F(S)$ の部分集合 $R$ の正規閉包を $N$ とするとき $F(S)/N$ を $\langle S\mid R\rangle$ と書く．各 $r\in R$ を関係式 $r=1$ と解釈する．\end{df}
 \begin{thm}[群の表示の普遍性]\label{presentationuniv} 写像 $f:S\to H$ がすべての関係語 $r\in R$ を $1$ に移すなら，一意な準同型 $\langle S\mid R\rangle\to H$ を誘導する．すべての群はこの形の表示をもつ．\end{thm}
 \begin{proof} 定理\ref{freeuniv}の準同型の核は正規で $R$ を含むので正規閉包を含む．商群の普遍性を適用する．任意の群 $G$ に対し $S$ をその生成集合（例えば全体）とし，$F(S)\to G$ の核を $R$ とすれば第一準同型定理から表示を得る．\end{proof}
