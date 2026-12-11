@@ -1,0 +1,90 @@
+
+% 第1回末尾
+\begin{df}[等長写像・Lipschitz写像]\label{lipmetric} 距離空間間の写像 $f:X\to Y$ がすべての $x,y$ に対して $d_Y(f(x),f(y))=d_X(x,y)$ を満たすとき等長写像という．ある $L\ge0$ に対して $d_Y(f(x),f(y))\le Ld_X(x,y)$ を満たすとき Lipschitz 連続という．\end{df}
+\begin{df}[一様連続写像]\label{uniformmetric} 任意の $\varepsilon>0$ に対しある $\delta>0$ が存在し，$d_X(x,y)<\delta$ なら $d_Y(f(x),f(y))<\varepsilon$ となるとき，一様連続という．\end{df}
+\begin{pr}[距離と一様連続性]\label{lipuniform} Lipschitz 写像は一様連続であり，等長写像は像への同相写像である．一様連続写像は Cauchy 列を Cauchy 列へ移す（Cauchy 列については第13回で扱う）．\end{pr}
+\begin{proof} $\delta=\varepsilon/(L+1)$ とすれば第一の主張を得る．等長写像は単射であり，逆写像も等長である．Cauchy 列に対し一様連続性の $\delta$ を選べば，十分後の二項の像の距離は $\varepsilon$ 未満となる．\end{proof}
+\begin{pr}[集合までの距離]\label{distset} 非空集合 $A\subset X$ に対し $d(x,A)=\inf_{a\in A}d(x,a)$ は $1$-Lipschitz である．二つの非空集合の距離を $d(A,B)=\inf_{a\in A,b\in B}d(a,b)$ と定める．\end{pr}
+\begin{proof} 任意の $a\in A$ に対し $d(x,a)\le d(x,y)+d(y,a)$ である．下限を取って $d(x,A)\le d(x,y)+d(y,A)$ を得る．$x,y$ を交換して結論を得る．\end{proof}
+
+% 第4回末尾
+\begin{df}[集積点・孤立点・導集合]\label{derivedset} $A\subset X$ とする．$x$ の任意の開近傍が $A\setminus\{x\}$ と交わるとき $x$ を $A$ の集積点といい，その全体を導集合 $A'$ と書く．$x\in A$ が集積点でないとき $A$ の孤立点という．すべての点が孤立点である部分集合を離散部分集合という．\end{df}
+\begin{pr}[導集合と閉包]\label{closurederived} $\cl A=A\cup A'$ である．$T_1$ 空間では $A'$ は閉である．\end{pr}
+\begin{proof} $x\notin A$ なら $A\setminus\{x\}=A$ であるから，定理\ref{closure}により $x\in\cl A$ と $x\in A'$ は同値である．$A\subset\cl A$ かつ $A'\subset\cl A$ なので第一式を得る．第二の主張については $T_1$ 性（一点集合が閉であること，第10回）を仮定する．$x\notin A'$ ならある開近傍 $U$ は $A\setminus\{x\}$ と交わらない．$y\in U\setminus\{x\}$ に対し $U\setminus\{x\}$ は $A$ と交わらない開近傍なので $y\notin A'$．従って $U\subset X\setminus A'$ である．\end{proof}
+\begin{pr}[台の演算法則]\label{supportops} 実数値または複素数値関数 $f,g$ に対し
+\[
+\operatorname{supp}(f+g)\subset\operatorname{supp}f\cup\operatorname{supp}g,\qquad
+\operatorname{supp}(fg)\subset\operatorname{supp}f\cap\operatorname{supp}g
+\]
+である．\end{pr}
+\begin{proof} 非零集合について同じ包含が成立する．右辺はいずれも閉集合であるから閉包を取っても包含が保たれる．\end{proof}
+\begin{ex}[離散集合と閉包] $\{1/n:n\in\N\}$ は $\R$ の離散部分集合であり，導集合は $\{0\}$ である．離散部分集合が全体空間で閉とは限らない．\end{ex}
+\begin{problem}[導集合] $A=\Q$ および $A=\Z$ の通常位相の $\R$ における導集合を求めよ．\end{problem}
+
+% 第5回末尾
+\begin{thm}[連続写像の貼り合わせ]\label{pasting} $X=\bigcup_i A_i$ が開被覆または有限閉被覆であるとする．各 $f_i:A_i\to Y$ が連続で重なり上で一致するとき，一意な連続写像 $f:X\to Y$ で $f|_{A_i}=f_i$ となるものが存在する．\end{thm}
+\begin{proof} 重なり上の一致から $f(x)=f_i(x)$ ($x\in A_i$) は矛盾なく定まり，一意である．開被覆の場合，開集合 $V\subset Y$ に対し $f^{-1}(V)=\bigcup_i f_i^{-1}(V)$ は開集合の和である．有限閉被覆の場合，閉集合 $F\subset Y$ の逆像は有限個の閉集合 $f_i^{-1}(F)$ の和である．定理\ref{cont}により連続性を得る．\end{proof}
+\begin{df}[局所同相写像]\label{localhomeo} 各 $x\in X$ が開近傍 $U$ をもち，$f(U)$ が $Y$ で開で $f|_U:U\to f(U)$ が同相となる写像 $f:X\to Y$ を局所同相写像という．\end{df}
+\begin{pr}[局所同相写像の性質] 局所同相写像は連続な開写像であり，全単射な局所同相写像は同相写像である．\end{pr}
+\begin{proof} 局所同相を与える開近傍での連続性を貼り合わせれば $f$ は連続である．$G$ を開集合とすると $f(G)=\bigcup_U f(G\cap U)$ は開集合の和である．全単射なら開写像性から逆写像も連続である．\end{proof}
+\begin{pr}[零延長]\label{zeroextension} $U\subset X$ を開集合とし，連続関数 $f:U\to\F$ の非零集合が $X$ の閉集合 $K\subset U$ に含まれるとする．$U$ の外で $0$ と定めた延長は $X$ 上連続であり，その台は $K$ に含まれる．\end{pr}
+\begin{proof} $U$ と $X\setminus K$ は開被覆をなし，両者の重なりでは $f=0$ である．定理\ref{pasting}により零延長は連続である．台の最小性（命題\ref{supportlocalzero}）から後半を得る．\end{proof}
+\begin{problem}[無限閉被覆での貼り合わせ] $\R=\bigcup_{x\in\R}\{x\}$ を考え，閉被覆に関する貼り合わせに有限性が必要なことを示せ．\end{problem}
+
+% 第7回末尾
+\begin{df}[初期位相]\label{initialtop} 集合 $X$ から位相空間 $Y_i$ への写像族 $f_i:X\to Y_i$ が与えられたとき，集合族 $\{f_i^{-1}(V):i\in I,\ V\subset Y_i\text{ は開}\}$ が生成する位相を初期位相という．\end{df}
+\begin{thm}[初期位相の普遍性]\label{initialuniversal} 初期位相は各 $f_i$ を連続とする最弱の位相である．任意の位相空間 $Z$ に対し $g:Z\to X$ が連続であることと，すべての $f_i\circ g$ が連続であることは同値である．\end{thm}
+\begin{proof} 生成位相の定義によって各 $f_i$ は連続であり，他のそのような位相は準開基を含む．$g$ の連続性は準開基の元の逆像が開であることと同値であり，その逆像は $(f_i\circ g)^{-1}(V)$ である．\end{proof}
+相対位相は包含写像一つについて，積位相は射影族についての初期位相である．
+\begin{thm}[可算積の距離化]\label{countprodmetric} 距離空間 $(X_n,d_n)$ ($n\in\N$) の可算積には積位相を与える距離
+\[
+D(x,y)=\sum_{n=1}^{\infty}2^{-n}\min\{1,d_n(x_n,y_n)\}
+\]
+が存在する．\end{thm}
+\begin{proof} 各項は $2^{-n}$ 以下であるから級数は収束する．三角不等式は $\min(1,a+b)\le\min(1,a)+\min(1,b)$ から従い，$D(x,y)=0$ は全成分の一致と同値である．積の基本開近傍に含まれる $D$-球を取るには，制限された有限個の成分 $n$ の半径を $r_n>0$ とし，$D$ の半径を各 $2^{-n}\min(1,r_n)$ より小さくすればよい．逆に $\varepsilon>0$ に対し $\sum_{n>N}2^{-n}<\varepsilon/2$ とし，最初の $N$ 成分の距離をすべて $\varepsilon/2$ 未満とすれば $D<\varepsilon$ となる．両位相は一致する．\end{proof}
+\begin{problem}[可算積の完備性] 各 $X_n$ が完備なら，距離 $D$ に関する積空間も完備であることを示せ（第13回の完備性の定義を用いる）．\end{problem}
+
+% 第8回末尾
+\begin{df}[終位相]\label{finaltop} 位相空間 $X_i$ から集合 $Y$ への写像族 $g_i:X_i\to Y$ が与えられたとき，すべての $g_i^{-1}(V)$ が開となる $V\subset Y$ 全体を終位相という．\end{df}
+\begin{thm}[終位相の普遍性] 終位相は各 $g_i$ を連続とする最強の位相である．終位相を入れた $Y$ から位相空間 $Z$ への写像 $h$ が連続であることと，各 $h\circ g_i$ が連続であることは同値である．\end{thm}
+\begin{proof} 逆像が任意和・有限共通部分と可換であることから位相の公理が従う．各 $g_i$ は連続であり，他のそのような位相の開集合は定義から終位相に属する．開集合 $W\subset Z$ に対し $g_i^{-1}(h^{-1}(W))=(h\circ g_i)^{-1}(W)$ であることから普遍性を得る．\end{proof}
+\begin{df}[位相的直和] 集合としての直和 $\bigsqcup_i X_i$ に各包含写像からの終位相を入れた空間を位相的直和という．各成分は開かつ閉であり，直和からの写像は各成分への制限が連続であるとき，かつそのときに限り連続である．\end{df}
+\begin{proof} 各成分の逆像は全体または空集合であるから開閉である．最後の主張は終位相の普遍性である．\end{proof}
+\begin{pr}[開商写像とHausdorff性]\label{quotienthaus} 開商写像 $q:X\to Y$ について，$Y$ がHausdorffであるための必要十分条件は $R=\{(x,x'):q(x)=q(x')\}$ が $X\times X$ で閉であることである．\end{pr}
+\begin{proof} Hausdorffなら対角集合が閉であるから $R=(q\times q)^{-1}(\Delta_Y)$ は閉である（対角集合による判定は第10回で証明する）．逆に異なる $y,y'$ の代表元 $x,x'$ を取ると $(x,x')\notin R$ である．$U\times V$ を $R$ と交わらない基本開近傍とすれば，$q(U),q(V)$ は交わらない開近傍である．\end{proof}
+
+% 第9回末尾
+\begin{df}[Lindel\"of空間]\label{lindelof} 任意の開被覆が高々可算な部分被覆をもつ位相空間を Lindel\"of 空間という．命題9.5により第二可算空間は Lindel\"of である．\end{df}
+\begin{pr}[集積点の点列判定]\label{derivedseq} 第一可算空間で $x\in A'$ であることと，$A\setminus\{x\}$ 内の点列が $x$ に収束することは同値である．さらに $T_1$ 性を仮定すれば各項が相異なるように選べる．\end{pr}
+\begin{proof} 定理\ref{firstcount}を $A\setminus\{x\}$ に適用する．$T_1$ 性の下では減少する可算局所基 $U_n$ を取り，既に選んだ有限個の点を $U_n$ から除いても $x$ の開近傍である．従って集積点の定義から新しい点を選べる．\end{proof}
+
+% 第10回末尾
+\begin{pr}[一致点集合と稠密性]\label{denseagree} $Y$ がHausdorff空間で $f,g:X\to Y$ が連続なら $\{x:f(x)=g(x)\}$ は閉である．特に稠密集合上で一致すれば $f=g$ である．\end{pr}
+\begin{proof} 写像 $x\mapsto(f(x),g(x))$ は連続であり，一致点集合は閉対角集合の逆像である．稠密集合を含む閉集合は全体空間に等しい．\end{proof}
+\begin{thm}[正則Lindel\"of空間の正規性]\label{regularlindelof} 正則かつ Lindel\"of な空間は正規である．\end{thm}
+\begin{proof} 交わらない閉集合 $A,B$ を取る．閉部分空間は Lindel\"of である（開被覆に補集合を加えればよい）．正則性により $A$ の可算開被覆 $(U_n)$ で $\cl{U_n}\cap B=\varnothing$，$B$ の可算開被覆 $(V_n)$ で $\cl{V_n}\cap A=\varnothing$ となるものを得る（有限の場合は空集合を補う）．
+\[
+U=\bigcup_n(U_n\setminus\bigcup_{j\le n}\cl{V_j}),\qquad
+V=\bigcup_n(V_n\setminus\bigcup_{j\le n}\cl{U_j})
+\]
+は開で $A\subset U,B\subset V$ である．もし両者に属する点があれば対応する添字 $n,m$ について $n\le m$ または $m\le n$ のいずれの場合も矛盾する．\end{proof}
+\begin{thm}[Urysohnの補題]\label{urysohn} 正規空間 $X$ の互いに素な閉集合 $A,B$ に対し，$A$ 上で $0$，$B$ 上で $1$ となる連続写像 $u:X\to[0,1]$ が存在する．\end{thm}
+\begin{proof} $U_1=X\setminus B$ とし，正規性の閉包判定（命題\ref{regular}）によって $A\subset U_0\subset\cl{U_0}\subset U_1$ となる開集合 $U_0$ を取る．$[0,1]$ 内の二進有理数全体を $D$ とする．隣り合う既定の $r<s$ の中点 $t$ ごとに，正規性で $\cl{U_r}\subset U_t\subset\cl{U_t}\subset U_s$ となる開集合を選ぶ．これを繰り返せば $r<s$ なら $\cl{U_r}\subset U_s$ となる族を得る．
+\[
+u(x)=\inf\bigl(\{r\in D:x\in U_r\}\cup\{1\}\bigr)
+\]
+とおく．$A$ 上では $0$，$B$ 上では $1$ である．$0<a\le1$ に対して $\{u<a\}=\bigcup_{r\in D,\ r<a}U_r$ である．$0\le a<1$ に対して
+\[
+\{u>a\}=\bigcup_{r\in D,\ a<r<1}(X\setminus\cl{U_r}).
+\]
+実際，$u(x)>a$ なら $a<r<s<u(x)$ となる二進有理数を選べば $x\notin U_s$ より $x\notin\cl{U_r}$．逆に $x\notin\cl{U_r}$ なら $x$ は $r$ 以下の添字の集合に属さないので $u(x)\ge r>a$ である．したがって両種の逆像は開であり，準開基による連続性の判定から結論を得る．\end{proof}
+\begin{df}[完全正則空間] $T_1$ 空間 $X$ が完全正則であるとは，任意の閉集合 $F$ と $x\notin F$ に対し，$u(x)=0,\ u|_F=1$ となる連続写像 $u:X\to[0,1]$ が存在することをいう．\end{df}
+\begin{cor}[完全正則性と分離] 正規空間は完全正則であり，完全正則空間は正則である．\end{cor}
+\begin{proof} 一点集合は閉なので Urysohn の補題を適用できる．逆方向の含意は $u^{-1}([0,1/3))$ と $u^{-1}((2/3,1])$ による分離から従う．\end{proof}
+\begin{thm}[Tietzeの拡張定理]\label{tietze} 正規空間 $X$ の閉集合 $A$ 上の連続実数値関数 $f$ は $X$ 上の連続関数に延長できる．$|f|\le M$ なら $|F|\le M$ となる延長 $F$ が取れる．\end{thm}
+\begin{proof} まず $M=1$ とする．$|h|\le c$ を満たす $A$ 上の連続関数に対し，閉集合 $h^{-1}([-c,-c/3])$ と $h^{-1}([c/3,c])$ は $X$ で閉かつ互いに素である．Urysohn の補題を用いて $-c/3$ と $c/3$ をそれぞれの集合上で取る $g:X\to[-c/3,c/3]$ を作る．$A$ 上で $|h-g|\le2c/3$ が成立する．
+$h_0=f,\ c_n=(2/3)^n$ とし，この構成を $h_n$ に適用して $g_n$ を作り，$h_{n+1}=h_n-g_n|_A$ とする．$\sum_n c_n/3=1$ なので $\sum_n g_n$ は一様収束し，和 $F$ は連続で $|F|\le1$．実際，点の近傍で有限部分和の連続性を使い，残りの和の一様評価を加えれば連続性が従う．$A$ 上では $|f-\sum_{j=0}^n g_j|\le c_{n+1}\to0$ なので $F|_A=f$．一般の有限 $M>0$ は $f/M$ に適用し，$M=0$ は零延長でよい．
+非有界の場合，$\phi(t)=t/(1+|t|)$ は $\R$ から $(-1,1)$ への同相写像である．$\phi\circ f$ を $G:X\to[-1,1]$ に延長する．$E=G^{-1}(\{-1,1\})$ は $A$ と交わらない閉集合なので，Urysohn の補題で $v|_A=1,\ v|_E=0,\ 0\le v\le1$ を取る．$vG$ は全点で絶対値が $1$ 未満であり，$\phi^{-1}\circ(vG)$ が所望の延長である．\end{proof}
+\begin{thm}[Urysohnの距離化定理]\label{urysohnmetr} 第二可算な正則空間は距離化可能である．\end{thm}
+\begin{proof} 可算開基 $(B_n)$ を取る．命題\ref{regularlindelof}により正規である．$\cl{B_i}\subset B_j$ となる添字対ごとに，Urysohn の補題で $\cl{B_i}$ 上 $1$，$X\setminus B_j$ 上 $0$ となる連続関数 $u_{ij}$ を取る．任意の $x$ の開近傍 $G$ について $x\in B_j\subset G$ を選び，正則性で $x\in V\subset\cl V\subset B_j$，さらに $x\in B_i\subset V$ とすれば，$x\in\{u_{ij}>1/2\}\subset G$ を得る．従ってこれらの関数の初期位相は元の位相に等しい．また $T_1$ 性から任意の異なる二点をこの族は分離する．従って評価写像 $x\mapsto (u_{ij}(x))_{(i,j)}$ は可算積 $[0,1]^{I}$ への埋め込みである．定理\ref{countprodmetric}の距離を像から引き戻せばよい．空空間・一点空間は自明である．\end{proof}
+\begin{problem}[連続関数による分離] 距離空間における互いに素な非空閉集合 $A,B$ について $u(x)=d(x,A)/(d(x,A)+d(x,B))$ が Urysohn の補題の結論を与えることを示せ．\end{problem}
