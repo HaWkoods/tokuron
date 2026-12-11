@@ -180,3 +180,7 @@ explorer "$HOME\MathAI"
 
 
 [2026-12-11 最新確認版の一括公開記録](verification/publication-2026-12-11.md)
+
+### 定理名表記の改訂（2026年12月12日）
+
+曲線と曲面・多様体論Ⅱ・常微分方程式論Ⅱ・解析学Ⅱ・整数論Ⅰの名称修正済み確認版を公開。頁数・数学的主張・知識IDは維持。詳細は[検査記録](verification/drafts/theorem-name-review-2026-12-12.md)。正式完成判定は従前どおり未完。

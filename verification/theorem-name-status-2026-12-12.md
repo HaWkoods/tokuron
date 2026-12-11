@@ -16,3 +16,7 @@
 - 1.6 prime avoidance lemma、8.11 Krull intersection theorem、10.3 lying-over theorem、10.4 going-up theorem、10.5 incomparability theorem。問12.19および本文内参照も改訂。
 - [組版run 48865905875](https://github.com/HaWkoods/tokuron/actions/runs/48865905875) は最新確認時 in_progress（Install TeX）。名称改訂後のPDFの生成成功・検査は未確認。旧第2稿PDFを保持。
 - 既存の独立査読・形式検証・数学的意味照合は未完。名称修正のみで検証完了とは扱わない。
+
+## 公開反映
+
+既刊5科目について上記検査済み候補PDFと対応原稿・台帳を同一コミットで main の docs/pdf-revised/ に反映。既存正式版は保持。COMMは再組版・検査待ち。

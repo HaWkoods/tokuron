@@ -15,12 +15,12 @@
 \]
 絶対値の二重和は無限であり，Fubini の仮定を満たさない．
 \st{例題}{切断による面積} $h:[a,b]\to[0,\infty)$ が Borel 可測なら $E=\{(x,y):a\le x\le b,\ 0<y<h(x)\}$ は Borel 集合である．縦切断の長さは $h(x)$ だから $\lambda_2(E)=\int_a^b h(x)\dd\lambda_B(x)$．$h(x)=x^2$，$[a,b]=[0,1]$ なら $1/3$ となる（第10回の Riemann 積分との一致）．
-\st{定理}{層別積分公式} 非負可測関数 $h$ に対して $\mu$ が $\sigma$ 有限なら
+\st{定理}{layer-cake representation} 非負可測関数 $h$ に対して $\mu$ が $\sigma$ 有限なら
 \[
  \int_X h\dd\mu=\int_0^\infty\mu(\{x:h(x)>t\})\dd\lambda_B(t).
 \]
 \proofhead $E=\{(x,t):0<t<h(x)\}$ は積可測である．例えば $t<h(x)$ は $t<r<h(x)$ となる有理数 $r$ が存在することと同値なので可算和で表される．$\ind_E$ に Tonelli を適用する．$x$ 固定の切断の長さは $h(x)$，$t$ 固定の切断の測度は右辺の被積分関数となる．\proofend
-\st{例題}{分布による積分} $h(x)=x^{-p}$ ($0<x\le1$，$p>0$) とする．$t\le1$ なら $\lambda(\{h>t\})=1$，$t>1$ なら $t^{-1/p}$ である（端点は無視できる）．従って層別積分公式と広義積分の計算により $\int_0^1x^{-p}=1/(1-p)$ ($p<1$)，$p\ge1$ なら $\infty$．
+\st{例題}{分布による積分} $h(x)=x^{-p}$ ($0<x\le1$，$p>0$) とする．$t\le1$ なら $\lambda(\{h>t\})=1$，$t>1$ なら $t^{-1/p}$ である（端点は無視できる）．従ってlayer-cake representationと広義積分の計算により $\int_0^1x^{-p}=1/(1-p)$ ($p<1$)，$p\ge1$ なら $\infty$．
 \st{命題}{畳み込みの基本評価} $f,g\in L^1(\R,\lambda_B)$ とする．a.e. $x$ に対して
 \[
  (f*g)(x)=\int_\R f(x-y)g(y)\dd\lambda_B(y)
