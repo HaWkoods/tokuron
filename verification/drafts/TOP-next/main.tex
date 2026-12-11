@@ -71,7 +71,7 @@
 \medskip
 \noindent\textbf{発展事項}\par
 \begin{df}[等長写像・Lipschitz写像]\label{lipmetric} 距離空間間の写像 $f:X\to Y$ がすべての $x,y$ に対して $d_Y(f(x),f(y))=d_X(x,y)$ を満たすとき等長写像という．ある $L\ge0$ に対して $d_Y(f(x),f(y))\le Ld_X(x,y)$ を満たすとき Lipschitz 連続という．\end{df}
-\begin{df}[一様連続写像]\label{uniformmetric} 任意の $\varepsilon>0$ に対しある $\delta>0$ が存在し，$d_X(x,y)<\delta$ なら $d_Y(f(x),f(y))<\varepsilon$ となるとき，一様連続という．\end{df}
+\begin{df}[一様連続写像]\label{uniformmetric} 任意の $\varepsilon>0$ に対しある $\delta>0$ が存在し，$d_X(x,y)<\delta$ なら $d_Y(f(x),f(y))<\varepsilon$ となるとき，一様連続という（微分積分学 I 定義10.1の一般化）．\end{df}
 
 \begin{pr}[集合までの距離]\label{distset} 非空集合 $A\subset X$ に対し $d(x,A)=\inf_{a\in A}d(x,a)$ は $1$-Lipschitz である．二つの非空集合の距離を $d(A,B)=\inf_{a\in A,b\in B}d(a,b)$ と定める．\end{pr}
 \begin{proof} 任意の $a\in A$ に対し $d(x,a)\le d(x,y)+d(y,a)$ である．下限を取って $d(x,A)\le d(x,y)+d(y,A)$ を得る．$x,y$ を交換して結論を得る．\end{proof}
@@ -152,7 +152,7 @@ $F$ が $A$ を含む閉集合であることと $X\setminus F$ が $X\setminus 
 
 \medskip
 \noindent\textbf{発展事項}\par
-\begin{df}[集積点・孤立点・導集合]\label{derivedset} $A\subset X$ とする．$x$ の任意の開近傍が $A\setminus\{x\}$ と交わるとき $x$ を $A$ の集積点といい，その全体を導集合 $A'$ と書く．$x\in A$ が集積点でないとき $A$ の孤立点という．すべての点が孤立点である部分集合を離散部分集合という．\end{df}
+\begin{df}[集積点・孤立点・導集合]\label{derivedset} $A\subset X$ とする．$x$ の任意の開近傍が $A\setminus\{x\}$ と交わるとき $x$ を $A$ の集積点といい，その全体を導集合 $A'$ と書く．これは微分積分学 I 定義7.1の一般化である．$x\in A$ が集積点でないとき $A$ の孤立点という．すべての点が孤立点である部分集合を離散部分集合という．\end{df}
 \begin{pr}[導集合と閉包]\label{closurederived} $\cl A=A\cup A'$ である．\end{pr}
 \begin{proof} $x\notin A$ なら $A\setminus\{x\}=A$ であるから，定理\ref{closure}により $x\in\cl A$ と $x\in A'$ は同値である．$A\subset\cl A$ かつ $A'\subset\cl A$ なので結論を得る．\end{proof}
 \begin{pr}[台の演算法則]\label{supportops} 実数値または複素数値関数 $f,g$ に対し
@@ -263,7 +263,7 @@ f^{-1}(\pi_i^{-1}(U))=(\pi_i f)^{-1}(U)
 D(x,y)=\sum_{n=1}^{\infty}2^{-n}\min\{1,d_n(x_n,y_n)\}
 \]
 が存在する．\end{thm}
-\begin{proof} 右辺の無限和は部分和の極限を表す．部分和は非減少かつ $1$ 以下なので微分積分学 I の単調収束定理により極限が存在する．三角不等式は $\min(1,a+b)\le\min(1,a)+\min(1,b)$ から従い，$D(x,y)=0$ は全成分の一致と同値である．積の基本開近傍に含まれる $D$-球を取るには，制限された有限個の成分 $n$ の半径を $r_n>0$ とし，$D$ の半径を各 $2^{-n}\min(1,r_n)$ より小さくすればよい．逆に $\varepsilon>0$ に対し $\sum_{n>N}2^{-n}<\varepsilon/2$ とし，最初の $N$ 成分の距離をすべて $\varepsilon/2$ 未満とすれば $D<\varepsilon$ となる．両位相は一致する．\end{proof}
+\begin{proof} 右辺の無限和は部分和の極限を表す．部分和は非減少かつ $1$ 以下なので微分積分学 I 定理4.2（単調収束定理）により極限が存在する．三角不等式は $\min(1,a+b)\le\min(1,a)+\min(1,b)$ から従い，$D(x,y)=0$ は全成分の一致と同値である．積の基本開近傍に含まれる $D$-球を取るには，制限された有限個の成分 $n$ の半径を $r_n>0$ とし，$D$ の半径を各 $2^{-n}\min(1,r_n)$ より小さくすればよい．逆に $\varepsilon>0$ に対し $\sum_{n>N}2^{-n}<\varepsilon/2$ とし，最初の $N$ 成分の距離をすべて $\varepsilon/2$ 未満とすれば $D<\varepsilon$ となる．両位相は一致する．\end{proof}
 
 
 \lec{商位相}\label{l8}
@@ -405,7 +405,7 @@ u(x)=\inf\bigl(\{r\in D:x\in U_r\}\cup\{1\}\bigr)
 \begin{proof} 一点集合は閉なので Urysohn の補題を適用できる．後者の含意は $u^{-1}([0,1/3))$ と $u^{-1}((2/3,1])$ による分離から従う．\end{proof}
 \begin{thm}[Tietzeの拡張定理]\label{tietze} 正規空間 $X$ の閉集合 $A$ 上の連続実数値関数 $f$ は $X$ 上の連続関数に延長できる．$|f|\le M$ なら $|F|\le M$ となる延長 $F$ が取れる．\end{thm}
 \begin{proof} まず $M=1$ とする．$|h|\le c$ を満たす $A$ 上の連続関数に対し，閉集合 $h^{-1}([-c,-c/3])$ と $h^{-1}([c/3,c])$ は $X$ で閉かつ互いに素である．Urysohn の補題を用いて $-c/3$ と $c/3$ をそれぞれの集合上で取る $g:X\to[-c/3,c/3]$ を作る．$A$ 上で $|h-g|\le2c/3$ が成立する．
-$h_0=f,\ c_n=(2/3)^n$ とし，この構成を $h_n$ に適用して $g_n$ を作り，$h_{n+1}=h_n-g_n|_A$ とする．$\sum_{n=0}^N c_n/3=1-(2/3)^{N+1}$ なので，部分和の尾部の絶対値は一様に $(2/3)^{N+1}$ 以下である．実数の完備性から各点で和 $F$ が存在し $|F|\le1$ である．$x$ とその近傍の点 $y$ について $|F(x)-F(y)|$ を第 $N$ 部分和の値の差と二つの尾部の絶対値の和で評価する．先に $N$ を十分大きくし，次いで有限部分和の連続性を用いれば $F$ の連続性を得る．$A$ 上では $|f-\sum_{j=0}^n g_j|\le c_{n+1}\to0$ なので $F|_A=f$．一般の有限 $M>0$ は $f/M$ に適用し，$M=0$ の場合は恒等的に零の関数でよい．
+$h_0=f,\ c_n=(2/3)^n$ とし，この構成を $h_n$ に適用して $g_n$ を作り，$h_{n+1}=h_n-g_n|_A$ とする．$\sum_{n=0}^N c_n/3=1-(2/3)^{N+1}$ なので，部分和の尾部の絶対値は一様に $(2/3)^{N+1}$ 以下である．微分積分学 I 定理6.2（Cauchyの収束判定法）から各点で和 $F$ が存在し $|F|\le1$ である．$x$ とその近傍の点 $y$ について $|F(x)-F(y)|$ を第 $N$ 部分和の値の差と二つの尾部の絶対値の和で評価する．先に $N$ を十分大きくし，次いで有限部分和の連続性を用いれば $F$ の連続性を得る．$A$ 上では $|f-\sum_{j=0}^n g_j|\le c_{n+1}\to0$ なので $F|_A=f$．一般の有限 $M>0$ は $f/M$ に適用し，$M=0$ の場合は恒等的に零の関数でよい．
 非有界の場合，$\phi(t)=t/(1+|t|)$ は $\R$ から $(-1,1)$ への同相写像である．$\phi\circ f$ を $G:X\to[-1,1]$ に延長する．$E=G^{-1}(\{-1,1\})$ は $A$ と交わらない閉集合なので，Urysohn の補題で $v|_A=1,\ v|_E=0,\ 0\le v\le1$ を取る．$vG$ は全点で絶対値が $1$ 未満であり，$\phi^{-1}\circ(vG)$ が所望の延長である．\end{proof}
 \begin{thm}[Urysohnの距離化定理]\label{urysohnmetr} 第二可算な正則空間は距離化可能である（すなわちその位相を与える距離が存在する）．\end{thm}
 \begin{proof} 可算開基 $(B_n)$ を取る．定理\ref{regularlindelof}により正規である．$\cl{B_i}\subset B_j$ となる添字対ごとに，Urysohn の補題で $\cl{B_i}$ 上 $1$，$X\setminus B_j$ 上 $0$ となる連続関数 $u_{ij}$ を取る．任意の $x$ の開近傍 $G$ について $x\in B_j\subset G$ を選び，正則性で $x\in V\subset\cl V\subset B_j$，さらに $x\in B_i\subset V$ とすれば，$x\in\{u_{ij}>1/2\}\subset G$ を得る．従ってこれらの関数の初期位相は元の位相に等しい．また $T_1$ 性から任意の異なる二点をこの族は分離する．従って評価写像 $x\mapsto (u_{ij}(x))_{(i,j)}$ は可算積 $[0,1]^{I}$ への埋め込みである．定理\ref{countprodmetric}の距離を像から引き戻せばよい．空空間・一点空間は自明である．\end{proof}
@@ -605,7 +605,7 @@ $\varepsilon>0$ に対し $d(a,b)<\delta$ なら $d_Y(f(a),f(b))<\varepsilon/2$ 
 \[
 \widehat d([(x_n)],[(y_n)])=\lim_n d(x_n,y_n)
 \]
-と定める．$|d(x_n,y_n)-d(x_m,y_m)|\le d(x_n,x_m)+d(y_n,y_m)$ により右辺は実数の Cauchy 列で極限をもつ．代表元の交換による変化も対応する距離の和以下で零に収束するので良定義である．非負性・対称性・三角不等式は極限から従い，距離が零であることは同値関係の定義そのものである．定数列による $j:X\to\widehat X$ は等長である．任意の Cauchy 列 $(x_n)$ について $\widehat d(j(x_n),[(x_k)])\to0$ である（Cauchy 性を固定した $n$ と $k\to\infty$ に用いる）から $j(X)$ は稠密である．
+と定める．$|d(x_n,y_n)-d(x_m,y_m)|\le d(x_n,x_m)+d(y_n,y_m)$ により右辺は実数の Cauchy 列で極限をもつ（微分積分学 I 定理6.2）．代表元の交換による変化も対応する距離の和以下で零に収束するので良定義である．非負性・対称性・三角不等式は極限から従い，距離が零であることは同値関係の定義そのものである．定数列による $j:X\to\widehat X$ は等長である．任意の Cauchy 列 $(x_n)$ について $\widehat d(j(x_n),[(x_k)])\to0$ である（Cauchy 性を固定した $n$ と $k\to\infty$ に用いる）から $j(X)$ は稠密である．
 $\widehat X$ の Cauchy 列 $(p_n)$ に対し $\widehat d(p_n,j(a_n))<1/n$ となる $a_n\in X$ を選ぶ．三角不等式から $(a_n)$ は Cauchy 列である．$p=[(a_n)]$ とすれば $j(a_n)\to p$ なので $p_n\to p$ となり完備性を得る．
 二つの完備化に対し稠密な埋め込み像の間の等長写像を定理\ref{uniformextension}で延長すると等長写像を得る．逆向きにも延長し，合成は稠密集合上で恒等であるから命題\ref{denseagree}により全体で恒等である．従って全射で一意である．\end{proof}
 \begin{df}[完全距離化可能性] 位相空間にその位相を与える完備距離が存在するとき，完全距離化可能であるという．完備性は指定した距離の性質であり，完全距離化可能性は位相の性質である．\end{df}
