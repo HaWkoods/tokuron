@@ -1,0 +1,83 @@
+
+% 第11回末尾
+\begin{df}[局所コンパクト性・相対コンパクト性]\label{localcompact} 各点がコンパクトな近傍をもつ空間を局所コンパクト空間という．部分集合 $A\subset X$ の閉包がコンパクトであるとき $A$ は相対コンパクトという．\end{df}
+\begin{thm}[局所コンパクトHausdorff空間の近傍]\label{localcompactbasis} 局所コンパクトHausdorff空間 $X$ において，任意の $x\in U$（$U$ は開）に対し，$x\in V\subset\cl V\subset U$ かつ $\cl V$ がコンパクトとなる開集合 $V$ が存在する．従って $X$ は正則である．\end{thm}
+\begin{proof} $x$ のコンパクトな近傍 $K$ を取る．$K$ は閉であり $x\in\Int K$．$K$ はコンパクトHausdorffなので正規である（定理11.6）．$K$ 内で $x$ と $K\setminus(U\cap\Int K)$ を分離し，$x\in V\subset\operatorname{cl}_K V\subset U\cap\Int K$ となる相対開集合 $V$ を得る．$V\subset\Int K$ なので $V$ は $X$ でも開，$K$ が閉なので $\cl V=\operatorname{cl}_K V$ であり，$K$ の閉部分集合としてコンパクトである．正則性の閉包判定を適用すればよい．\end{proof}
+\begin{cor}[局所コンパクト性の遺伝] 局所コンパクトHausdorff空間の開部分空間および閉部分空間は局所コンパクトである．\end{cor}
+\begin{proof} 開部分空間では定理\ref{localcompactbasis}によりその内部にコンパクトな近傍を取る．閉部分空間ではコンパクト近傍と閉部分空間との共通部分がコンパクトな相対近傍となる．\end{proof}
+\begin{df}[$\sigma$コンパクト空間]\label{sigmacompact} 高々可算個のコンパクト部分集合の和として表せる空間を $\sigma$ コンパクト空間という．\end{df}
+\begin{pr}[可算性と局所コンパクト性]\label{localcompactcount} $\sigma$ コンパクト空間は Lindel\"of である．局所コンパクトな Lindel\"of 空間は $\sigma$ コンパクトである．特に局所コンパクト第二可算空間は $\sigma$ コンパクトである．\end{pr}
+\begin{proof} コンパクト集合ごとに開被覆から有限部分被覆を選び，それらを合わせれば可算部分被覆となる．逆に各点のコンパクト近傍の内部全体からなる開被覆の可算部分被覆を取り，各元を元のコンパクト近傍に置き換えればよい．\end{proof}
+\begin{thm}[コンパクト尽大列]\label{compactexhaustion} 局所コンパクトかつ $\sigma$ コンパクトな空間にはコンパクト部分集合列 $(K_n)$ で
+\[
+K_n\subset\Int K_{n+1},\qquad X=\bigcup_n\Int K_n
+\]
+となるものが存在する．任意のコンパクト集合 $C\subset X$ はある $\Int K_n$ に含まれる．\end{thm}
+\begin{proof} $X=\bigcup_n C_n$（$C_n$ はコンパクト）とする．コンパクト集合 $C$ は各点のコンパクト近傍の内部による被覆から有限部分被覆を選べるため，あるコンパクト集合の内部に含まれる．これを $C_1$ に適用して $K_1$ を作り，次いで $K_n\cup C_{n+1}$ に適用して $K_{n+1}$ を作る．最後の主張は増大する開被覆 $(\Int K_n)$ の有限部分被覆を取れば従う．\end{proof}
+\begin{thm}[コンパクト台をもつ連続関数の存在]\label{compactbump} 局所コンパクトHausdorff空間 $X$ のコンパクト集合 $K$ と開集合 $U$ が $K\subset U$ を満たすとする．$0\le f\le1$，$f|_K=1$，$\operatorname{supp}f\subset U$ を満たす $f\in C_c(X,\R)$ が存在する．\end{thm}
+\begin{proof} 定理\ref{localcompactbasis}の近傍を有限個選んで和を取れば，$K\subset V\subset\cl V\subset U$ かつ $H=\cl V$ がコンパクトとなる開集合 $V$ を得る．さらに $K\subset W\subset\cl W\subset V$ となる開集合 $W$ を同様に取る．コンパクトHausdorff空間 $H$ は正規なので Urysohn の補題により $K$ 上 $1$，$H\setminus W$ 上 $0$ となる連続写像 $g:H\to[0,1]$ が存在する．$g|_V$ の非零集合は $X$ の閉集合 $\cl W\subset V$ に含まれる．命題\ref{zeroextension}により零延長すればよく，台はコンパクト集合 $\cl W$ の閉部分集合である．\end{proof}
+\begin{thm}[一点コンパクト化]\label{onepoint} 局所コンパクトHausdorff空間 $X$ に一点 $\infty$ を加え，$X$ の開集合と $\{\infty\}\cup(X\setminus K)$（$K\subset X$ はコンパクト）を開集合とする．この空間 $X^*$ はコンパクトHausdorff空間であり，$X$ はその開部分空間である．$X$ が非コンパクトなら $X$ は $X^*$ で稠密である．\end{thm}
+\begin{proof} コンパクト集合は閉である．$\infty$ を含む開集合の有限共通部分はコンパクト集合の有限和の補集合に対応し，$\infty$ を含む任意和の補集合は一つのコンパクト集合の閉部分集合となる．$X$ の開集合との共通部分も開なので位相の公理が成り立つ．開被覆から $\infty$ を含む元を一つ取れば，残りはコンパクト集合に含まれ，有限個を加えて全体を覆える．$x\in X$ に対し $x\in V\subset\cl V$ がコンパクトとなる開近傍 $V$ を取り，$V$ と $X^*\setminus\cl V$ で $x,\infty$ を分離する．$X$ 内の二点の分離は元の位相による．$X$ が非コンパクトなら $\infty$ の任意の近傍は $X$ と交わるので稠密である．\end{proof}
+\begin{pr}[一点コンパクト化の一意性] 非コンパクトな局所コンパクトHausdorff空間 $X$ を稠密な開部分空間として含むコンパクトHausdorff空間で，補集合が一点であるものは $X$ 上の恒等写像を延長する同相写像を除いて一意である．\end{pr}
+\begin{proof} 補集合の一点の開近傍の補集合は閉部分集合としてコンパクトで $X$ 内にある．逆に $X$ 内のコンパクト集合は全体空間でもコンパクトで閉である．従ってその一点の近傍は定理\ref{onepoint}のものと一致する．\end{proof}
+\begin{df}[真写像] 位相空間間の連続写像 $f:X\to Y$ が，任意のコンパクト集合 $K\subset Y$ に対し $f^{-1}(K)$ がコンパクトであるとき真写像という．\end{df}
+\begin{pr}[真写像と閉写像] 閉写像で各ファイバーがコンパクトな連続写像は真写像である．逆に終域が局所コンパクトHausdorffなら真写像は閉写像で，各ファイバーはコンパクトである．\end{pr}
+\begin{proof} $f^{-1}(K)$ の相対開被覆を全体空間の開集合族で表す．各 $y\in K$ のファイバーは有限個の元の和 $W_y$ に含まれる．$Y\setminus f(X\setminus W_y)$ は $y$ の開近傍であり，その逆像は $W_y$ に含まれる．空ファイバーには空の和を用いてよい．$K$ のコンパクト性から有限個の $y$ を選べば逆像全体の有限部分被覆となる．逆に $F\subset X$ を閉，$y\notin f(F)$ とする．$y$ のコンパクト近傍 $K$ に対し $F\cap f^{-1}(K)$ はコンパクトで，その像はHausdorff空間で閉である．$\Int K\setminus f(F\cap f^{-1}(K))$ は $y$ を含み $f(F)$ と交わらない開集合である．従って $f(F)$ は閉．一点集合はコンパクトなのでファイバーもコンパクトである．\end{proof}
+\begin{pr}[コンパクト空間の集積点]\label{compactaccum} コンパクト空間の任意の無限部分集合は集積点をもつ．\end{pr}
+\begin{proof} 集積点がないと仮定すれば，各点 $x$ に対して $A\setminus\{x\}$ と交わらない開近傍が存在する．これらの有限部分被覆を選ぶと，$A$ は有限個の点に含まれることになり矛盾する．\end{proof}
+\begin{problem}[相対コンパクト性] $\R^n$ の開集合 $U$ において，相対コンパクトな部分集合 $A$ が $\R^n$ で有界であることを示せ．逆が成立しない例を与えよ．\end{problem}
+
+% 第12回末尾
+\begin{df}[局所有限族と細分]\label{locfinite} 部分集合族 $(A_i)_{i\in I}$ が局所有限であるとは，各点が有限個の $A_i$ としか交わらない開近傍をもつことをいう．被覆 $(V_j)$ が被覆 $(U_i)$ の細分であるとは，各 $V_j$ がある $U_i$ に含まれることをいう．\end{df}
+\begin{pr}[局所有限族と閉包]\label{locfiniteclosure} $(A_i)$ が局所有限なら $(\cl{A_i})$ も局所有限であり，
+\[
+\cl{\bigcup_i A_i}=\bigcup_i\cl{A_i}
+\]
+である．特に局所有限な閉集合族の和は閉である．\end{pr}
+\begin{proof} 開集合が $\cl{A_i}$ と交われば $A_i$ と交わるので，閉包の族も局所有限である．右辺の外の点 $x$ の近傍 $U$ で有限個の閉包しか交わらないものを取る．これら有限個の閉包を $U$ から除けば $x$ の開近傍で和集合と交わらないものが得られる．逆包含は閉包の単調性による．\end{proof}
+\begin{pr}[局所有限族の有限性]\label{locfinitecompact} コンパクト集合と交わる局所有限族の元は有限個である．また，局所有限族の各元を有限個の部分集合に置き換えた族も局所有限である．\end{pr}
+\begin{proof} コンパクト集合を局所有限性を与える開近傍で覆い，有限部分被覆を取る．各近傍と交わる添字は有限個なので，コンパクト集合と交わる添字も有限個である．第二の主張は各点の近傍と交わる元が有限個で，各元の置換が有限個であることによる．\end{proof}
+\begin{pr}[局所有限な連続関数和]\label{locfinitesum} 実数値または複素数値連続関数族 $(f_i)$ の台の族が局所有限なら，各点での和 $f(x)=\sum_i f_i(x)$ は有限和として定まり，$f$ は連続である．\end{pr}
+\begin{proof} 各点の開近傍 $V$ で台と交わる添字は有限個である．他の関数は $V$ 上恒等的に零であるから，$f|_V$ は有限個の連続関数の和に等しい．貼り合わせの補題から連続性が従う．\end{proof}
+\begin{df}[パラコンパクト空間]\label{paracompact} 任意の開被覆が局所有限な開細分をもつ空間をパラコンパクト空間という．本書では定義にHausdorff性を含めず，必要な定理では別に仮定する．\end{df}
+\begin{thm}[局所コンパクト空間のパラコンパクト性]\label{paracompactexhaustion} 局所コンパクトかつ $\sigma$ コンパクトなHausdorff空間の任意の開被覆は，閉包まで局所有限な相対コンパクト開集合からなる可算細分をもつ．従ってその空間はパラコンパクトである．\end{thm}
+\begin{proof} 定理\ref{compactexhaustion}の尽大列を取り $K_{-1}=K_0=\varnothing$ とする．
+\[
+L_n=K_n\setminus\Int K_{n-1},\qquad
+W_n=\Int K_{n+1}\setminus K_{n-2}\quad(n\ge1)
+\]
+とおく．$L_n$ はコンパクトで $W_n$ は開，$L_n\subset W_n$ である．各点 $x\in L_n$ について元の被覆の $x$ を含む元 $U_x$ を選び，定理\ref{localcompactbasis}で $x\in V_x\subset\cl{V_x}\subset W_n\cap U_x$ かつ閉包がコンパクトとなるようにする．有限個の $V_x$ で $L_n$ を覆う．すべての $n$ について選んだ集合は $X$ を覆い，元の被覆の細分である．各点はある $\Int K_m$ に属し，この開集合は $n\ge m+2$ の $W_n$ と交わらない．残る $n$ は有限個で各層の集合も有限個であるから，閉包の族まで局所有限である．\end{proof}
+\begin{df}[連続な1の分割]\label{partitionunity} 非負実数値連続関数族 $(\rho_i)$ の台が局所有限で，任意の点において $\sum_i\rho_i=1$ であるとき，これを1の分割という．各台が開被覆のある元に含まれるとき，その被覆に従属するという．\end{df}
+\begin{thm}[連続な1の分割の存在]\label{partitionunityexist} 局所コンパクトかつ $\sigma$ コンパクトなHausdorff空間の任意の開被覆に従属する連続な1の分割が存在する．\end{thm}
+\begin{proof} 定理\ref{paracompactexhaustion}の証明で各 $x\in L_n$ に対し二つの開集合 $V_x,O_x$ を $x\in V_x\subset\cl{V_x}\subset O_x\subset\cl{O_x}\subset W_n\cap U_x$ と取り，両閉包をコンパクトにする．小さい方で $L_n$ を覆う有限個を選ぶ．得られた可算族を $(V_i,O_i)$ と書く．$(V_i)$ は被覆で，$(\cl{O_i})$ は局所有限である．定理\ref{compactbump}で $\cl{V_i}$ 上1，台が $O_i$ に含まれる非負連続関数 $b_i$ を取る．局所有限和 $s=\sum_i b_i$ は命題\ref{locfinitesum}により連続であり，$V_i$ が被覆なので $s\ge1$．$\rho_i=b_i/s$ とおけば連続で台は $b_i$ の台に等しく，和は1となる．\end{proof}
+\begin{problem}[局所有限性の必要性] $\R$ 上で閉集合の族が各点有限であるが局所有限でなく，その和も閉でない例を構成せよ．\end{problem}
+
+% 第13回末尾
+\begin{thm}[Lebesgue数の補題]\label{lebesguenumber} コンパクト距離空間 $K$ の任意の開被覆に対して，ある $\delta>0$ が存在し，直径が $\delta$ 未満の任意の部分集合は被覆のある元に含まれる．\end{thm}
+\begin{proof} 空空間の場合は任意の正数でよい（非空部分集合のみを考える）．各 $x\in K$ に対し $B(x,2r_x)$ がある被覆の元に含まれるよう $r_x>0$ を取る．$B(x,r_x)$ の有限部分被覆を選び，対応する半径の最小値を $\delta$ とする．直径 $\delta$ 未満の非空集合 $A$ から $a$ を取り，$a\in B(x_j,r_j)$ を選べば任意の $b\in A$ に対し $d(x_j,b)<r_j+\delta\le2r_j$ となる．\end{proof}
+\begin{pr}[コンパクト集合の一様近傍]\label{compactthickening} 距離空間の非空コンパクト集合 $K$ と開集合 $U$ が $K\subset U$ を満たすなら，ある $r>0$ に対して $\{x:d(x,K)\le r\}\subset U$ となる．特に $X=\R^n$ ならこの閉近傍はコンパクトである．\end{pr}
+\begin{proof} 各 $a\in K$ に対し $B(a,3r_a)\subset U$ となる $r_a>0$ を取り，$B(a,r_a)$ の有限部分被覆を選ぶ．その半径の最小値の半分を $r$ とする．$d(x,K)\le r$ ならある $a\in K$ に対し $d(x,a)<2r$ となるので，$a\in B(a_j,r_j)$ を選べば $x\in B(a_j,3r_j)\subset U$ である．距離関数の連続性から閉集合であり，Euclid空間では $K$ の有界性から有界であるので Heine--Borel の定理を適用できる．\end{proof}
+\begin{thm}[稠密部分空間からの一様連続延長]\label{uniformextension} 距離空間 $X$ の稠密部分集合 $A$ から完備距離空間 $Y$ への一様連続写像 $f:A\to Y$ は，一意な一様連続写像 $F:X\to Y$ に延長できる．$f$ が等長なら $F$ も等長である．\end{thm}
+\begin{proof} $x\in X$ に対し $a_n\in A$ を $d(a_n,x)<1/n$ となるように選ぶ．$(a_n)$ は Cauchy 列なので $(f(a_n))$ も Cauchy 列であり，$Y$ の完備性から $F(x)=\lim_n f(a_n)$ が存在する．別の列 $b_n\to x$ に対して $d(a_n,b_n)\to0$，一様連続性から $d_Y(f(a_n),f(b_n))\to0$ なので定義は列の選び方によらない．$x\in A$ では定数列も使えるから $F|_A=f$．
+$\varepsilon>0$ に対し $d(a,b)<\delta$ なら $d_Y(f(a),f(b))<\varepsilon/2$ となる $\delta>0$ を取る．$d(x,y)<\delta/3$ のとき $a_n\to x,b_n\to y$ を選ぶと十分大きい $n$ で $d(a_n,b_n)<\delta$ であり，極限に移れば $d_Y(F(x),F(y))\le\varepsilon/2<\varepsilon$ である．一意性は命題\ref{denseagree}による．等長性は距離の連続性から極限に移せばよい．\end{proof}
+\begin{thm}[距離空間の完備化]\label{metriccompletion} 任意の距離空間 $X$ は完備距離空間 $\widehat X$ の稠密部分空間に等長に埋め込める．このような完備化は $X$ の埋め込みと両立する一意な全射等長写像を除いて一意である．\end{thm}
+\begin{proof} 空空間の完備化は空空間とする．$X$ の Cauchy 列全体の集合に $(x_n)\sim(y_n)$ を $d(x_n,y_n)\to0$ により定める．三角不等式から同値関係である．商集合 $\widehat X$ 上に
+\[
+\widehat d([(x_n)],[(y_n)])=\lim_n d(x_n,y_n)
+\]
+と定める．$|d(x_n,y_n)-d(x_m,y_m)|\le d(x_n,x_m)+d(y_n,y_m)$ により右辺は実数の Cauchy 列で極限をもつ．代表元の交換による変化も対応する距離の和以下で零に収束するので良定義である．非負性・対称性・三角不等式は極限から従い，距離が零であることは同値関係の定義そのものである．定数列による $j:X\to\widehat X$ は等長である．任意の Cauchy 列 $(x_n)$ について $\widehat d(j(x_n),[(x_k)])\to0$ である（Cauchy 性を固定した $n$ と $k\to\infty$ に用いる）から $j(X)$ は稠密である．
+$\widehat X$ の Cauchy 列 $(p_n)$ に対し $\widehat d(p_n,j(a_n))<1/n$ となる $a_n\in X$ を選ぶ．三角不等式から $(a_n)$ は Cauchy 列である．$p=[(a_n)]$ とすれば $j(a_n)\to p$ なので $p_n\to p$ となり完備性を得る．
+二つの完備化に対し稠密な埋め込み像の間の等長写像を定理\ref{uniformextension}で延長すると等長写像を得る．逆向きにも延長し，合成は稠密集合上で恒等であるから命題\ref{denseagree}により全体で恒等である．従って全射で一意である．\end{proof}
+\begin{df}[完全距離化可能性] 位相空間にその位相を与える完備距離が存在するとき，完全距離化可能であるという．完備性は指定した距離の性質であり，完全距離化可能性は位相の性質である．\end{df}
+\begin{ex}[距離による完備性の違い] 開区間 $(0,1)$ は通常距離では完備でないが，$h(x)=\log(x/(1-x))$ による距離 $d'(x,y)=|h(x)-h(y)|$ では $\R$ と等長で完備である．$h$ は同相なので両距離は同じ位相を与える．\end{ex}
+\begin{problem}[完備化の具体例] 有理数体 $\Q$ の通常距離に関する完備化が $\R$ と等長同型であることを示せ．\end{problem}
+
+% 第14回末尾
+\begin{df}[道連結成分と局所連結性]\label{locconnected} 点 $x$ と道で結ばれる点全体を $x$ の道連結成分という．各点が連結な開近傍の局所基をもつ空間を局所連結空間，道連結な開近傍の局所基をもつ空間を局所道連結空間という．\end{df}
+\begin{pr}[道連結成分] 道で結ばれることは同値関係であり，道連結成分は極大な道連結部分集合である．道連結成分は連結成分に含まれるが，一般には閉とは限らない．\end{pr}
+\begin{proof} 定数道，逆向きの道，二つの道の連結によって同値関係となる．同じ成分の二点を結ぶ道の像は成分に含まれるので道連結であり，極大性は定義による．道連結集合は連結であるから連結成分に含まれる．例えば第14回の連結だが道連結でない正弦曲線の閉包では振動曲線部分の道連結成分は閉でない．\end{proof}
+\begin{thm}[局所連結性と成分]\label{localcomponents} 局所連結空間の連結成分は開かつ閉である．局所道連結空間では道連結成分は開かつ閉であり，連結成分に一致する．\end{thm}
+\begin{proof} 連結成分の点 $x$ を含む任意の連結開近傍は，成分との和が連結となるので成分に含まれる．従って連結成分は開であり，既に閉であることを示した．同様に道連結開近傍は道連結成分に含まれるので，各道連結成分は開である．補集合は他の成分の和なので開であり，道連結成分は閉でもある．連結成分は互いに素な二つの相対開集合に分かれ得ないため，一つの道連結成分に含まれる．\end{proof}
+\begin{cor}[Euclid空間の連結開集合]\label{euclidpath} $\R^n$ の連結な開集合は道連結であり，任意の二点はその開集合内の有限本の線分からなる折線で結べる．\end{cor}
+\begin{proof} 開集合の各点の十分小さい開球は凸で道連結なので局所道連結である．さらに一点から有限本の線分で到達できる点の集合は，どの点の周りでも小球を含むことから開であり，その補集合も同じ理由で開である．連結性により全体に等しい．\end{proof}
+\begin{problem}[局所道連結性] 局所道連結空間の開部分空間が局所道連結であることを示し，連結開部分空間は道連結であることを導け．\end{problem}
