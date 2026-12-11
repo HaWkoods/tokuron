@@ -1,0 +1,47 @@
+name: Build LIN2 expansion candidate
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'verification/drafts/LIN2-next/main.tex'
+      - '.github/workflows/build-lin2-next.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install pLaTeX
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-lang-japanese texlive-latex-extra texlive-fonts-recommended poppler-utils lmodern fonts-ipafont
+      - name: Build and inspect
+        run: |
+          set -euo pipefail
+          cd verification/drafts/LIN2-next
+          for n in 1 2 3; do
+            platex -kanji=utf8 -interaction=nonstopmode -halt-on-error main.tex > "platex-$n.txt" || { tail -80 "platex-$n.txt"; exit 1; }
+          done
+          dvipdfmx -f ptex-haranoaji.map -o LIN2.pdf main.dvi
+          if grep -Ei 'undefined references|undefined citations|Reference .* undefined|Citation .* undefined|Missing character' main.log; then exit 1; fi
+          pdfinfo LIN2.pdf
+          pdffonts LIN2.pdf
+          pdftotext -layout LIN2.pdf LIN2.txt
+          grep -q '2.19' LIN2.txt
+          grep -q '2.28' LIN2.txt
+          grep -q '9.11' LIN2.txt
+          sha256sum LIN2.pdf
+          mkdir -p rendered
+          pdftoppm -r 85 -png LIN2.pdf rendered/page
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LIN2-expansion-review
+          path: |
+            verification/drafts/LIN2-next/LIN2.pdf
+            verification/drafts/LIN2-next/LIN2.txt
+            verification/drafts/LIN2-next/main.log
+            verification/drafts/LIN2-next/rendered/*.png
+          if-no-files-found: error
