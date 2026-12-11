@@ -37,3 +37,8 @@ NT: 有限群の指数・体の有限乗法群・形式微分をGRP/RINGに移�
 - CAL2: [増補原稿](drafts/CAL2-next/main.tex)、[候補台帳](drafts/CAL2-next/knowledge.json)、[制作記録](drafts/CAL2-next/review.md)。141→175件、既存番号保持。Mathlib・Drive照合、証明、台帳の内部参照128件検査、PDF候補A4 34頁を生成し縮小目視。旧公開版を保持。形式検証等は未完。
 - LIN2: [増補原稿](drafts/LIN2-next/main.tex)、[候補台帳](drafts/LIN2-next/knowledge.json)、[制作記録](drafts/LIN2-next/review.md)。139→179件、既存番号・本文保持。内部参照85件。PDF候補ビルド [48760984901](https://github.com/HaWkoods/tokuron/actions/runs/48760984901) を起動し、確認時点で実行中。旧公開版を保持。
 - GRP、RING、ANA2、PRO1およびその他の増補候補は未着手。この記録は完了扱いを意味しない。先行科目の増補版が確定した後、後続科目の重複証明と参照の調整を別工程で行う。
+
+## E. 群論・環論の増補（2026-12-11）
+- GRP: 96→135件、39件追加。[原稿](drafts/GRP-next/main.tex)・[台帳](drafts/GRP-next/knowledge.json)・[制作記録](drafts/GRP-next/review.md)。
+- RING: 230→263件、33件追加。[原稿](drafts/RING-next/main.tex)・[台帳](drafts/RING-next/knowledge.json)・[制作記録](drafts/RING-next/review.md)。
+- 両候補は旧公開版を保護し、Lean未実行・全項目の形式化・独立査読未完。候補PDF専用の組版経路を追加。次の未着手科目はANA2、PRO1。

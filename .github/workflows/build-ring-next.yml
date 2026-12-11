@@ -1,0 +1,45 @@
+name: Build RING expansion candidate
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'verification/drafts/RING-next/*.tex'
+      - '.github/workflows/build-ring-next.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install pLaTeX
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-lang-japanese texlive-latex-extra texlive-fonts-recommended poppler-utils lmodern fonts-ipafont
+      - name: Build and inspect
+        run: |
+          set -euo pipefail
+          cd verification/drafts/RING-next
+          for n in 1 2 3; do
+            platex -kanji=utf8 -interaction=nonstopmode -halt-on-error main.tex > "platex-$n.txt" || { tail -80 "platex-$n.txt"; exit 1; }
+          done
+          dvipdfmx -f ptex-haranoaji.map -o RING.pdf main.dvi
+          if grep -Ei 'undefined references|undefined citations|Reference .* undefined|Citation .* undefined|Missing character' main.log; then exit 1; fi
+          pdfinfo RING.pdf
+          pdffonts RING.pdf
+          pdftotext -layout RING.pdf RING.txt
+          grep -q '12.16' RING.txt
+          sha256sum RING.pdf
+          mkdir -p rendered
+          pdftoppm -r 85 -png RING.pdf rendered/page
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RING-expansion-review
+          path: |
+            verification/drafts/RING-next/RING.pdf
+            verification/drafts/RING-next/RING.txt
+            verification/drafts/RING-next/main.log
+            verification/drafts/RING-next/rendered/*.png
+          if-no-files-found: error

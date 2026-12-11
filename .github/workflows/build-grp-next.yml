@@ -1,0 +1,45 @@
+name: Build GRP expansion candidate
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'verification/drafts/GRP-next/*.tex'
+      - '.github/workflows/build-grp-next.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install pLaTeX
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-lang-japanese texlive-latex-extra texlive-fonts-recommended poppler-utils lmodern fonts-ipafont
+      - name: Build and inspect
+        run: |
+          set -euo pipefail
+          cd verification/drafts/GRP-next
+          for n in 1 2 3; do
+            platex -kanji=utf8 -interaction=nonstopmode -halt-on-error main.tex > "platex-$n.txt" || { tail -80 "platex-$n.txt"; exit 1; }
+          done
+          dvipdfmx -f ptex-haranoaji.map -o GRP.pdf main.dvi
+          if grep -Ei 'undefined references|undefined citations|Reference .* undefined|Citation .* undefined|Missing character' main.log; then exit 1; fi
+          pdfinfo GRP.pdf
+          pdffonts GRP.pdf
+          pdftotext -layout GRP.pdf GRP.txt
+          grep -q '15.18' GRP.txt
+          sha256sum GRP.pdf
+          mkdir -p rendered
+          pdftoppm -r 85 -png GRP.pdf rendered/page
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GRP-expansion-review
+          path: |
+            verification/drafts/GRP-next/GRP.pdf
+            verification/drafts/GRP-next/GRP.txt
+            verification/drafts/GRP-next/main.log
+            verification/drafts/GRP-next/rendered/*.png
+          if-no-files-found: error
