@@ -1,0 +1,28 @@
+
+\par\medskip\noindent\textbf{発展事項：完全列の比較}\par
+\st{定理}{短五項補題} 二つの短完全列
+\[
+\begin{array}{ccccccccc}
+0&\to&A&\xrightarrow{i}&B&\xrightarrow{p}&C&\to&0\\
+ &&\downarrow a&&\downarrow b&&\downarrow c\\
+0&\to&A'&\xrightarrow{i'}&B'&\xrightarrow{p'}&C'&\to&0
+\end{array}
+\]
+が可換とする．$a,c$ が単射なら $b$ は単射，$a,c$ が全射なら $b$ は全射である．従って両端が同型なら中央も同型である．
+\proofhead $b(x)=0$ なら $c(p(x))=p'b(x)=0$ なので $c$ の単射性から $p(x)=0$．$x=i(y)$ と書けば $i'a(y)=0$，従って $a(y)=0,y=0,x=0$．全射性について $x'\in B'$ を取る．$c$ の全射性から $c(z)=p'(x')$ なる $z\in C$ を選び，$p(x)=z$ とする．$p'(x'-b(x))=0$ だから $x'-b(x)=i'(y')$．$a(y)=y'$ と選べば $b(x+i(y))=x'$ となる．\proofend
+\st{定理}{蛇の補題（短完全列の場合）} 上の可換図式に対し，核と余核の誘導写像を用いて完全列
+\[
+0\to\ker a\to\ker b\to\ker c
+\xrightarrow{\delta}\coker a\to\coker b\to\coker c\to0
+\]
+が得られる．
+\proofhead $\delta$ を構成する．$z\in\ker c$ に対して $p(x)=z$ となる $x\in B$ を取ると $p'b(x)=c(z)=0$．従って $b(x)=i'(y')$ と一意に書ける．$\delta(z)=y'+\im a$ と定める．別の持ち上げ $x+i(y)$ を用いると $y'$ は $a(y)$ だけ変化するから良定義である．和とスカラー倍に対して持ち上げの和とスカラー倍を用いれば準同型性が従う．
+
+完全性を順に示す．$\ker a\to\ker b$ は $i$ の制限なので単射である．$x\in\ker b$ で $p(x)=0$ なら $x=i(y)$，$i'a(y)=0$ から $y\in\ker a$．逆の包含も明らかである．$z\in\ker c$ が $\delta(z)=0$ なら上の $y'$ は $a(y)$ と書け，$x-i(y)\in\ker b$ は $z$ を持ち上げる．逆に $\ker b$ の元で持ち上げられれば $\delta(z)=0$．
+
+$y'+\im a$ が $\coker b$ で零に移ることは $i'(y')=b(x)$ となる $x$ があることを意味する．このとき $p(x)\in\ker c$ で $\delta(p(x))=y'+\im a$．逆は構成から従う．次に $x'+\im b$ が $\coker c$ で零に移るとき $p'(x')=c(z)$ なので $p(x)=z$ を満たす $x$ を取れば $p'(x'-b(x))=0$．従って $x'-b(x)=i'(y')$ であり $\coker a$ から来る．逆の包含は $p'i'=0$ から従う．最後の余核写像は $p'$ の全射性から全射である．\proofend
+\st{系}{短完全列における核と余核の比較} 上の図式で $b$ が同型なら $\ker a=0,\ \coker c=0$ であり，$\ker c\simeq\coker a$ となる．
+\proofhead 蛇の補題の列で $\ker b=\coker b=0$ とすればよい．\proofend
+\st{例題}{乗法写像と蛇の補題} 短完全列 $0\to n\Z\to\Z\to\Z/n\Z\to0$ ($n\ge2$) の各項に $n$ 倍写像を作用させた可換図式を考える．連結写像を求めよ．
+\solutionhead 前二項の核は零であり，第三項の核は $\Z/n\Z$ である．$z$ の代表 $x\in\Z$ に $n$ を掛けると $nx\in n\Z$ なので $\delta(z)=nx+n^2\Z$ である．これは $\Z/n\Z\simeq n\Z/n^2\Z$ を与える．代表を $x+ny$ に替えても $n^2y$ だけ変わるので良定義である．
+\st{問}{完全列と比較} 短五項補題の両端の条件について，一方の単射性または全射性だけでは中央の同じ性質が従わない例を，分裂短完全列で構成せよ．

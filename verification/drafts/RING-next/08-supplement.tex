@@ -1,0 +1,43 @@
+
+\par\medskip\noindent\textbf{発展事項：多変数多項式と形式微分}\par
+\st{定義}{多変数多項式環} 可換環 $R$ と正整数 $n$ に対し，非負整数の組 $\alpha=(\alpha_1,\ldots,\alpha_n)$ を添字とする有限台の係数族 $(a_\alpha)$ 全体を $R[X_1,\ldots,X_n]$ と書く．$X^\alpha=\prod_i X_i^{\alpha_i}$ とし，元を $\sum_\alpha a_\alpha X^\alpha$ と表す．加法は係数ごとに，積は
+\[(fg)_\gamma=\sum_{\alpha+\beta=\gamma}a_\alpha b_\beta\]
+により定める．非零多項式の全次数を $\max_{a_\alpha\ne0}\sum_i\alpha_i$ とする．
+\st{命題}{多項式環の反復構成} $R[X_1,\ldots,X_n]$ は可換環であり，$R[X_1,\ldots,X_{n-1}][X_n]$ と自然に同型である（$n=1$ では係数環を $R$ とする）．変数の並べ替えは同型を誘導する．特に $R$ が整域なら多変数多項式環も整域である．
+\proofhead 有限台なので積の係数も有限台であり，結合律・分配律は有限和の並べ替えから従う．各多項式を $X_n$ の指数ごとにまとめれば反復構成の元となる．逆にその係数を展開すれば元の有限台の族を得るので一対一である．積の係数の式から対応は環同型である．変数を置換しても指数の加法を保つので同型である．整域性は一変数の場合（命題8.2）を帰納的に適用する．\proofend
+\st{定理}{多変数多項式環の普遍性} 可換環準同型 $\varphi:R\to S$ と $s_1,\ldots,s_n\in S$ に対し，$\varphi$ を延長して $X_i\mapsto s_i$ とする環準同型 $R[X_1,\ldots,X_n]\to S$ は一意に存在する．
+\proofhead $\sum_\alpha a_\alpha X^\alpha\mapsto\sum_\alpha\varphi(a_\alpha)\prod_i s_i^{\alpha_i}$ とおく．積の係数の式と $S$ の可換性により乗法を保つ．加法と単位元も保つ．各多項式は定数と変数の演算で得られるので一意である．\proofend
+\st{定義}{多項式関数の環} 可換環 $R$，部分集合 $Y\subset R^n$ に対し $Y$ 上の多項式関数全体を
+\[R[Y]=\{f|_Y:f\in R[X_1,\ldots,X_n]\}\subset R^Y\]
+と書く（$f|_Y$ は評価によって定まる関数）．消滅イデアル $I(Y)=\{f:f(y)=0\ (\forall y\in Y)\}$ を定める．
+\st{命題}{多項式関数と剰余環} $I(Y)$ はイデアルであり，$R[Y]\simeq R[X_1,\ldots,X_n]/I(Y)$ である．整域 $R$ が無限なら $I(R^n)=0$ である．
+\proofhead 評価準同型の核は $I(Y)$，像は $R[Y]$ なので第一準同型定理による．無限整域の場合，$n=1$ は系8.6（根の個数）による．$n>1$ では $X_n$ に関する係数多項式を $R^{n-1}$ の任意の点で評価する．各点で得られた一変数多項式が恒等的に零なら全係数が零となり，帰納法により各係数多項式が零である．\proofend
+\st{定義}{形式微分と形式偏微分} 可換環上で
+\[f'=\sum_{j\ge1}j a_jX^{j-1},\qquad
+\partial_i f=\sum_{\alpha_i>0}\alpha_i a_\alpha X^{\alpha-e_i}\]
+と定める．$e_i$ は第 $i$ 成分のみ1の指数の組であり，整数倍は環の加法による．解析的な極限は用いない．
+\st{命題}{形式微分の演算法則} 形式偏微分は $R$ 線形であり，$\partial_i(fg)=(\partial_i f)g+f\partial_i g$ である．$\partial_i\partial_j f=\partial_j\partial_i f$ が成立する．一変数では $(f\circ g)'=(f'\circ g)g'$ である．
+\proofhead 線形性は係数の式から従う．単項式の積では指数の $i$ 成分が $\alpha_i+\beta_i$ となるので積則が成立し，有限和により一般の場合に拡張できる．偏微分の交換も単項式で確認すればよい．一変数の連鎖律は積則による $(g^m)'=mg^{m-1}g'$ ($m\ge1$) と線形性から従う．\proofend
+\st{定理}{多変数の形式的連鎖律} $f\in R[X_1,\ldots,X_n]$，$g_i\in R[Y_1,\ldots,Y_m]$ とすると
+\[\partial_{Y_j} f(g_1,\ldots,g_n)=\sum_i(\partial_{X_i}f)(g_1,\ldots,g_n)\partial_{Y_j}g_i.\]
+\proofhead 普遍性により代入は準同型である．単項式 $\prod_i X_i^{\alpha_i}$ を代入したものに積則を繰り返し適用すれば右辺を得る．係数の線形性により有限和にも成立する．\proofend
+\st{命題}{根の重複度と形式微分} 体 $k$ 上の非零多項式 $f$ と $a\in k$ に対し，$(X-a)^2\mid f$ と $f(a)=f'(a)=0$ は同値である．$f$ が $k$ 上で一次式の積に分解するなら，重根をもたないことと $\gcd(f,f')=1$（単元を除いて）は同値である．
+\proofhead $f(a)=0$ なら $f=(X-a)g$ と書け，積則から $f'(a)=g(a)$ である．因数定理を $g$ に適用する．一次式への分解があるなら非定数の共通因子は少なくとも一つの一次因子をもつ．従って最初の同値性と体上の多項式環の一意分解性から後半を得る．\proofend
+\st{命題}{標数と微分の核} 標数0の整域では $f'=0$ なら $f$ は定数である．標数 $p>0$ の体 $k$ では $f'=0$ と $f\in k[X^p]$ は同値である．
+\proofhead $f'=0$ と全係数 $ja_j=0$ ($j>0$) は同値である．標数0の整域では $j1\ne0$ と消去律から $a_j=0$．標数 $p$ の体では $j1=0$ と $p\mid j$ が同値なので，$p$ の倍数でない指数の係数だけが零になる．\proofend
+\st{定理}{形式的Taylor展開} $f\in R[X_1,\ldots,X_n]$ と $a,h\in R^n$ に対し
+\[f(a+h)=\sum_\beta f_{[\beta]}(a)h^\beta,\qquad
+f_{[\beta]}(X)=\sum_{\alpha\ge\beta}a_\alpha
+\left(\prod_i\binom{\alpha_i}{\beta_i}\right)X^{\alpha-\beta}.\]
+ここで $f=\sum_\alpha a_\alpha X^\alpha$，$\alpha\ge\beta$ は各成分の不等式である．特に $f_{[0]}=f,\ f_{[e_i]}=\partial_i f$ である．
+\proofhead 各 $(a_i+h_i)^{\alpha_i}$ を二項展開し積を取る．$h^\beta$ の係数を集めれば表示式を得る．整数の二項係数を使うので階乗による除法は不要であり，任意の標数で成立する．\proofend
+\st{系}{一次の合同式} 可換環 $R$ のイデアル $J$ と $h_i\in J$ に対し
+\[f(a+h)\equiv f(a)+\sum_i\partial_i f(a)h_i\pmod{J^2}.\]
+特に整数係数多項式で $h_i=p^e t_i$ ($e\ge1$) なら右辺との合同は法 $p^{e+1}$ で成立する．
+\proofhead 全次数が2以上の $h$ の単項式は $J^2$ に属する．$J=(p^e)$ とすれば $2e\ge e+1$ である．\proofend
+\st{定理}{整域の有限乗法部分群の巡回性} 整域 $R$ の単元群 $R^\times$ の有限部分群 $G$ は巡回群である．特に有限体 $k$ の $k^\times$ は巡回群である．
+\proofhead $G$ は有限Abel群なので，群論 定理13.5 によって有限巡回群の直積に分解できる．各因子の位数の最小公倍数を $d$ とする（自明群では $d=1$）．各因子の生成元からなる組は位数 $d$ をもち，全元の $d$ 乗は1である．従って $d\le |G|$．一方全元は非零多項式 $X^d-1$ の根であり，系8.6によって $|G|\le d$．よって $d=|G|$ となりその位数 $d$ の元が $G$ を生成する．\proofend
+\st{例題}{有限体上の多項式関数} $q$ 元の有限体 $k$ について $I(k^n)=(X_1^q-X_1,\ldots,X_n^q-X_n)$ であり，各変数の次数が $q$ 未満の多項式による表示が一意に存在することを示せ．
+\solutionhead $k^\times$ の位数は $q-1$ なので全元について $a^q=a$ である．各変数でモニックな $X_i^q-X_i$ による除法を順に行うと，元の多項式はこのイデアルを法として各変数の次数が $q$ 未満の多項式 $r$ に合同となる．既に制限した変数の次数は後の除法で増えない（割る式がその変数を含まないため）．$r$ が全点で零なら，一変数の根の個数と，$X_n$ の係数を $k^{n-1}$ の点で評価する帰納法によって $r=0$ となる．よって核の等式と表示の一意性を得る．さらに任意の関数は補間によって表せる．各 $a\in k$ に対して $\ell_a(X)=\prod_{b\ne a}(X-b)/(a-b)$ とすると，$\sum_{u\in k^n}F(u)\prod_i\ell_{u_i}(X_i)$ は $F$ を表す．
+\st{問}{形式微分と標数} $\mathbb F_p[X]$ で $X^p-a$ の導関数を求め，任意の $a\in\mathbb F_p$ について一次式の $p$ 乗となることを示せ．
+\st{問}{根の持ち上げ} 素数 $p$，$e\ge1$，$f\in\mathbb Z[X_1,\ldots,X_n]$，$f(a)\equiv0\pmod{p^e}$ とする．ある $\partial_i f(a)$ が法 $p$ で非零なら，$a+p^e t$ ($t\in\{0,\ldots,p-1\}^n$) のうち法 $p^{e+1}$ の根となるものの個数が $p^{n-1}$ であることを示せ．

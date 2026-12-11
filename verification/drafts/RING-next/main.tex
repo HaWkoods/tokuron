@@ -1,0 +1,72 @@
+% !TeX program = pLaTeX
+\documentclass[a4paper,11pt,nomag,dvipdfmx]{jsarticle}
+% !TeX program = pLaTeX
+% 全科目で共通の体裁。main.tex から読み込む。
+\input{../../../tex/tokuron-layout.tex}
+\usepackage{amsmath,amssymb,amsthm,bm}
+\usepackage[dvipdfmx]{graphicx}
+\usepackage[dvipdfmx,bookmarksnumbered=true,hidelinks]{hyperref}
+\usepackage{pxjahyper}
+\renewcommand{\thesection}{\arabic{section}}
+\newcommand{\lecture}[1]{\clearpage\section{#1}}
+\newcounter{statement}[section]
+\renewcommand{\thestatement}{\arabic{section}.\arabic{statement}}
+\newcommand{\statement}[2]{\par\medskip\noindent\refstepcounter{statement}\textbf{#1~\thestatement#2}\quad\ignorespaces}
+\newcommand{\proofhead}{\par\smallskip\noindent\textbf{証明}\quad\ignorespaces}
+\newcommand{\solutionhead}{\par\smallskip\noindent\textbf{解}\quad\ignorespaces}
+\newcommand{\proofend}{\unskip\nobreak\hfill\(\square\)\par}
+
+\usepackage{lmodern}
+\renewcommand{\lecture}[1]{\par\Needspace{8\baselineskip}\section{#1}}
+\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\K}{\mathbb K}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Frac}{\operatorname{Frac}}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\tor}{\operatorname{Tor}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\st}[2]{\statement{#1}{（#2）}}
+\tokuronheader{環論}
+\title{環論\\\large 学部2年次後期・全15回（基礎事項増補確認候補・執筆中）}
+\author{特論}
+\date{2026年12月11日}
+\begin{document}
+\maketitle
+\noindent\textbf{前提科目}\quad 群論，線形代数学 I・II，集合と論理．
+
+\noindent\textbf{到達目標}\quad 整数環と多項式環を統一的に扱い，イデアルによる剰余構成から有限生成加群の構造定理までを論証する．特に，環の整除と加群の表示行列の関係を明らかにする．本稿はMathlib固定版と参考文献を基礎とする初稿であり，形式検証との全項目照合・独立査読は未完了である．
+\begingroup\small\tableofcontents\endgroup
+\input{01.tex}
+\input{02.tex}
+\input{03.tex}
+\input{04.tex}
+\input{05.tex}
+\input{06.tex}
+\input{07.tex}
+\input{08.tex}
+\input{08-supplement.tex}
+\input{09.tex}
+\input{09-supplement.tex}
+\input{10.tex}
+\input{10-supplement.tex}
+\input{11.tex}
+\input{12.tex}
+\input{12-supplement.tex}
+\input{13.tex}
+\input{14.tex}
+\input{15.tex}
+\begin{thebibliography}{9}
+\bibitem{langug} S. Lang, \textit{Undergraduate Algebra}, 3rd ed., Springer, 2005, Chs. III--V.
+\bibitem{lang} S. Lang, \textit{Algebra}, revised 3rd ed., Springer, 2002, Chs. II--IV.
+\bibitem{am} M. F. Atiyah and I. G. Macdonald, \textit{Introduction to Commutative Algebra}, Addison-Wesley, 1969, Chs. 1--2.
+\bibitem{mathlib} The mathlib Community, \textit{Mathlib4}, \href{https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib}{固定版 v4.36.0}．
+\end{thebibliography}
+\end{document}

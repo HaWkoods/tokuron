@@ -1,0 +1,34 @@
+\lecture{完全列と分裂}
+\st{定義}{完全列} 加群準同型の列 $L\xrightarrow{f}M\xrightarrow{g}N$ が $M$ で完全とは $\im f=\ker g$ のことである．列 $0\to L\xrightarrow{f}M\xrightarrow{g}N\to0$ が各位置で完全なとき短完全列という．すなわち $f$ は単射，$g$ は全射，$\im f=\ker g$ である．
+\st{命題}{標準短完全列} 任意の部分加群 $L\subset M$ に対して $0\to L\to M\to M/L\to0$ は短完全列である．任意の短完全列はこの形の列と同型である．
+\proofhead 包含と商写像を取る．逆に $f$ により $L$ を像と同一視すれば $M/f(L)\simeq N$ は第一準同型定理から従う．\proofend
+\st{定理}{分裂の同値条件} 短完全列 $0\to L\xrightarrow{f}M\xrightarrow{g}N\to0$ において次は同値である．
+\begin{enumerate}
+\item $gs=\id_N$ を満たす準同型 $s:N\to M$ が存在する．
+\item $rf=\id_L$ を満たす準同型 $r:M\to L$ が存在する．
+\item $M\simeq L\oplus N$ なる同型で $f$ が第1成分への包含，$g$ が第2成分への射影に対応するものが存在する．
+\end{enumerate}
+\proofhead (1) なら任意の $m$ は $m-sg(m)\in\ker g=\im f$ により $m=f(l)+s(n)$ と書ける．$f(l)+s(n)=0$ に $g$ を作用させれば $n=0$，さらに $l=0$ だから一意である．従って $(l,n)\mapsto f(l)+s(n)$ は所望の同型．(3) なら射影が (2) を与える．(2) なら $m=f(r(m))+(m-f(r(m)))$ で第2項は $\ker r$ に属す．$\ker r\cap\im f=0$．$g|_{\ker r}$ は単射で，上の分解により全射である．逆写像を包含と合成すれば (1)．\proofend
+\st{系}{自由加群への全射} 短完全列で $N$ が自由なら分裂する．
+\proofhead $N$ の基底の各元 $e_i$ に対し逆像 $m_i\in M$ を取る．自由加群の普遍性で $s(e_i)=m_i$ なる準同型 $s$ を作れば，$gs$ と恒等写像は基底上で一致する．\proofend
+\st{命題}{Homの左完全性} 短完全列 $0\to L\xrightarrow f M\xrightarrow g N\to0$ と加群 $P$ に対し
+\[0\longrightarrow\Hom_R(P,L)\xrightarrow{f\circ-}\Hom_R(P,M)\xrightarrow{g\circ-}\Hom_R(P,N)\]
+はAbel群の完全列である．$P$ が自由なら末尾の写像も全射となる．
+\proofhead $f$ の単射性から合成写像は単射．$gh=0$ なら $h(P)\subset\im f$ であり，各 $h(x)$ の $f$ による逆像を一意に取れば準同型 $P\to L$ となる．逆の包含は $gf=0$ による．$P$ が自由なら任意の $P\to N$ に対し基底の像を $M$ に持ち上げて延長する．\proofend
+\st{例題}{分裂しない短完全列} $0\to\Z\xrightarrow{\times n}\Z\to\Z/n\Z\to0$ ($n\ge2$) は分裂しない．
+\solutionhead もし切断 $s$ があれば $n s(\bar1)=s(n\bar1)=0$．$\Z$ はねじれを持たないので $s(\bar1)=0$ となり，商写像との合成が恒等写像であることに反する．
+\st{命題}{反変Homの完全性} 短完全列 $0\to L\xrightarrow f M\xrightarrow g N\to0$ と加群 $P$ に対し
+\[0\longrightarrow\Hom_R(N,P)\xrightarrow{-\circ g}\Hom_R(M,P)\xrightarrow{-\circ f}\Hom_R(L,P)\]
+は完全である．列が分裂するときは末尾も全射である．
+\proofhead $g$ の全射性から $g$ との合成は単射．$hf=0$ なる $h:M\to P$ は $\im f$ 上で零なので，商加群の普遍性と $M/\im f\simeq N$ により一意に $g$ を経由する．逆包含は $gf=0$ による．分裂するとき $rf=1$ を満たす $r$ があり，任意の $u:L\to P$ は $u r$ の $f$ による制限である．\proofend
+\st{例題}{反変Homの全射性の失敗} $0\to\Z\xrightarrow{\times n}\Z\to\Z/n\Z\to0$ に $\Hom_{\Z}(-,\Z)$ を適用すると，$0\to0\to\Z\xrightarrow{\times n}\Z$ が得られる．
+\solutionhead $\Hom_{\Z}(\Z/n\Z,\Z)=0$ であり，$\Hom_{\Z}(\Z,\Z)$ は $1$ の像によって $\Z$ と同一視できる．$h\circ(\times n)$ は $1$ を $nh(1)$ に移すから最後の写像は $n$ 倍である．$n\ge2$ では全射でない．
+\st{命題}{有限生成性の拡大} 短完全列の両端 $L,N$ が有限生成なら $M$ は有限生成である．
+\proofhead $L$ の生成系 $l_i$ と $N$ の生成系 $n_j$ を選ぶ．$g(m_j)=n_j$ となる $m_j$ を選ぶ．任意の $m$ について $g(m)=\sum b_j n_j$ なら $m-\sum b_j m_j\in\ker g=\im f$ なので $f(l_i)$ の線形結合である．従って有限個の $f(l_i),m_j$ が $M$ を生成する．分裂は必要ない．\proofend
+\st{命題}{完全列の貼り合わせ} $L\xrightarrow f M\xrightarrow g N$ が $M$ で完全なら，$0\to\ker f\to L\to\im f\to0$ と $0\to\im f\to M\to\im g\to0$ は短完全列である．
+\proofhead それぞれ核への包含と像への制限を用いる．二番目の列が中央で完全であることはもとの列の仮定そのものである．従って長い完全列も短完全列の連続として考えることができる．\proofend
+\st{例題}{次元の加法性と交代和} 有限次元線形空間の完全列 $0\to V_0\to V_1\to\cdots\to V_n\to0$ に対して $\sum_{i=0}^n(-1)^i\dim V_i=0$ である．
+\solutionhead $W_i=\im(V_{i-1}\to V_i)$ と置き，端では $W_0=W_{n+1}=0$ とする．完全性より $0\to W_i\to V_i\to W_{i+1}\to0$ は短完全列である．線形空間は自由加群なのでこの列は分裂し $\dim V_i=\dim W_i+\dim W_{i+1}$．交代和を取れば内部の次元は相殺され端の項は零．同じ論法は有限Abel群の位数の対数にも適用できる．
+\st{問}{同型と分裂} 短完全列で $M$ が有限生成なら $N$ が有限生成であることを示せ．$L$ も有限生成とは限らないことを第11回の無限変数環の例で示せ．
+\st{問}{Homの全射性の失敗} 上の非分裂列に $\Hom_{\Z}(\Z/n\Z,-)$ を適用し，末尾の写像が全射でないことを確かめよ．
+\st{問}{分裂と自由性} $R$ を非零可換環とする．$R^n\to R^m$ が全射なら切断を持つことを示せ．さらに極大イデアルによる剰余を用いて $m\le n$ を示せ．

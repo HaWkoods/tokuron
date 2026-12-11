@@ -1,0 +1,10 @@
+
+\par\medskip\noindent\textbf{発展事項：代数の積と余核}\par
+\st{命題}{代数と双線形な積} $R$ 代数は自然に $R$ 加群となり，積は両変数について $R$ 線形である．逆に $R$ 加群に結合的な $R$ 双線形積および単位元があれば，$r\mapsto r1$ によって $R$ 代数となる．
+\proofhead 前半は環準同型の性質と中心性から，$(ra)b=r(ab)=a(rb)$ などを直接確認する．逆に $(r1)(s1)=rs1$，$(r1)a=ra=a(r1)$ であり，$1_R1_A=1_A$ である．分配律は双線形性から従い，$r\mapsto r1$ は中心に値を取る準同型となる．\proofend
+\st{定義}{余核と余像} 加群準同型 $f:M\to N$ に対し $\coker f=N/\im f$ を余核，$\operatorname{coim}f=M/\ker f$ を余像という．
+\st{定理}{核・余核の普遍性} $h:L\to M$ が $fh=0$ を満たすことと，$h$ が包含 $\ker f\to M$ を通じて一意に分解することは同値である．$g:N\to P$ が $gf=0$ を満たすことと，$g$ が商写像 $N\to\coker f$ を通じて一意に分解することは同値である．また余像から像への自然な写像は同型である．
+\proofhead $fh=0$ と $h(L)\subset\ker f$ は同値であり，値域を制限すれば前半が従う．$gf=0$ と $\im f\subset\ker g$ は同値なので商加群の普遍性から後半を得る．余像と像の同型は第10回の第一準同型定理である．\proofend
+\st{命題}{可換図式からの核・余核の誘導} 加群準同型 $f:M\to N$，$f':M'\to N'$ と $u:M\to M',v:N\to N'$ が $vf=f'u$ を満たすなら，$u$ は $\ker f\to\ker f'$ を，$v$ は $\coker f\to\coker f'$ を誘導する．
+\proofhead $x\in\ker f$ なら $f'u(x)=vf(x)=0$ である．また $v(f(x))=f'(u(x))\in\im f'$ なので，$v$ の後に余核への射影を合成すると $\im f$ を零に移す．余核の普遍性によって誘導写像を得る．\proofend
+\st{問}{余核の例} $\Z$ 加群準同型 $\Z^2\to\Z^2$，$(x,y)\mapsto(2x,0)$ の核・像・余像・余核を求めよ．
