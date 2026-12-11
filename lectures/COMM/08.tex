@@ -1,0 +1,26 @@
+\lecture{Hilbert基底定理}
+有限個の変数をもつ多項式環は，有限生成代数の表示（RING-T-9.21）を通じて多くの可換環の基礎になる．
+\statement{定理}{（Hilbert基底定理）} $A$ がNoetherなら $A[X]$ もNoetherである．
+\proofhead $I\subset A[X]$ をイデアルとする．$I$ の非零多項式の最高次係数全体に0を加えた集合 $L$ はイデアルとなる．和については次数を $X$ の冪でそろえ，最高次係数の和が0でない場合は和の多項式を取る．スカラー倍についても最高次係数が零になる場合を除けば同様である．$L=0$ なら $I=0$．それ以外の場合，$L=(a_1,\ldots,a_r)$ とし，最高次係数 $a_i$ の多項式 $f_i\in I$ を選ぶ．$d=\max_i\deg f_i$ とおく．
+$f\in I$，$\deg f=m\ge d$ のとき，最高次係数を $\sum_i c_i a_i$ と表せば
+\[
+ f-\sum_i c_iX^{m-\deg f_i}f_i
+\]
+は $I$ に属し，零であるか次数が $m$ より小さい．この操作を繰り返し，$f$ を $(f_1,\ldots,f_r)$ の元と次数 $d$ 未満の $I$ の元との和にできる．
+次数 $d$ 未満の多項式全体は自由加群 $A^d$ に同型である．その $I$ との交わりは第6回によって有限生成 $A$ 加群だから，生成元を $g_1,\ldots,g_s$ とする．これらと $f_i$ を合わせれば $I$ の有限生成系となる．\proofend
+\statement{系}{（有限生成可換代数）} Noether環 $A$ 上の有限生成可換代数 $B$ はNoether環である．さらに有限表示
+\[
+ B\simeq A[X_1,\ldots,X_n]/(f_1,\ldots,f_r)
+\]
+をもつ．
+\proofhead Hilbert基底定理の反復により多変数多項式環はNoetherであり，評価全射の核も有限生成である．商環はNoether性を保つ．\proofend
+\statement{例題}{（有限生成代数と有限生成加群）} $A[X]$ は $A$ 代数として1元生成だが，$A\ne0$ なら $A$ 加群として有限生成でない．
+\solutionhead 有限個の多項式の $A$ 線形結合の次数はそれらの最大次数以下なので，より高次の単項式を生成できない．一方 $A[X]/(f)$ は $f$ が次数 $d$ のモニック多項式なら $1,X,\ldots,X^{d-1}$ によって $A$ 加群として生成される．
+\statement{命題}{（冪零イデアル）} Noether環において，すべての元が冪零であるイデアル $I$ は冪零である．
+\proofhead $I=(a_1,\ldots,a_r)$，$a_i^{n_i}=0$ とする．$N=1+\sum_i(n_i-1)$ とおけば $I^N$ の各生成単項式はある $a_i^{n_i}$ を因子として含む．従って $I^N=0$．\proofend
+\statement{系}{（根基の冪）} Noether環 $A$ のイデアル $I$ に対し，ある $n$ について $(\sqrt I)^n\subset I$．
+\proofhead $A/I$ の冪零根基に前命題を適用し，商写像で引き戻す．\proofend
+\statement{例題}{（非Noether環の冪零根基）} $A=k[X_1,X_2,\ldots]/(X_1^2,X_2^2,\ldots)$ とする．
+\solutionhead 各変数の像は冪零であり，それらで生成されるイデアル $\mathfrak n$ の各元は有限個の変数しか含まないから冪零である．商 $A/\mathfrak n=k$ は体なので $\mathfrak n$ は冪零根基に一致する．一方 $X_1\cdots X_r$ の像は0でないため $\mathfrak n^r\ne0$ がすべての $r$ で成立する．
+\statement{問}{（Laurent多項式）} $A$ がNoetherなら $A[X,X^{-1}]$ はNoetherであることを示せ．
+\statement{問}{（有限表示の核）} $k[X,Y]\to k[t]$，$X\mapsto t^2,\ Y\mapsto t^3$ の像と核を求めよ（$Y^2-X^3$ で割った余りを考えよ）．

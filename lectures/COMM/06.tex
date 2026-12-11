@@ -1,0 +1,24 @@
+\lecture{Noether加群とNoether環}
+有限生成加群の部分加群は一般には有限生成でない．この問題を解消するための条件がNoether性である．
+\statement{定義}{（Noether加群）} $A$ 加群 $M$ の部分加群の任意の昇鎖 $M_1\subset M_2\subset\cdots$ がある段階以後一定になるとき，$M$ をNoether加群という．$A$ 自身が $A$ 加群としてNoetherなら $A$ をNoether環という．
+\statement{定理}{（Noether性の同値条件）} 次は同値である．
+\begin{enumerate}
+ \item $M$ はNoether加群である．
+ \item 部分加群の任意の空でない族に包含関係についての極大元がある．
+ \item $M$ のすべての部分加群が有限生成である．
+\end{enumerate}
+\proofhead (1)から(2)：極大元がなければ族の中から真に大きい元を逐次選択して停止しない昇鎖を作れる．(2)から(3)：部分加群 $N$ の有限生成部分加群の族は $0$ を含む．その極大元 $L$ が $N$ に一致しなければ $x\in N\setminus L$ を選んで $L+Ax$ と拡張できる．(3)から(1)：昇鎖の和集合 $N=\bigcup_i M_i$ は部分加群であり，有限個の生成元はある一つの $M_j$ に全て含まれるため $N=M_j$ となる．\proofend
+\statement{定理}{（短完全列とNoether性）} 短完全列 $0\to L\to M\to N\to0$ に対し，$M$ がNoetherであることと $L,N$ がともにNoetherであることは同値である．
+\proofhead $L$ を $M$ の部分加群とみなし，$N=M/L$ としてよい．$M$ の部分加群の昇鎖条件から $L$ の昇鎖条件を得る．$N$ の昇鎖を逆像に持ち上げれば $N$ の場合も従う．逆に $M_1\subset M_2\subset\cdots$ とし，$M_i\cap L$ と $M_i$ の $N$ における像はそれぞれ停止するので，両方が停止した段階 $j$ を選ぶ．$x\in M_{j+1}$ の像はある $y\in M_j$ の像に等しく，$x-y\in M_{j+1}\cap L=M_j\cap L$ である．よって $x\in M_j$．それ以後も同じ議論が成り立つ．\proofend
+\statement{系}{（Noether環上の有限生成加群）} Noether環 $A$ 上の有限生成加群はNoetherである．特にその部分加群も有限生成である．
+\proofhead 短完全列 $0\to A^{n-1}\to A^n\to A\to0$ により $A^n$ は帰納的にNoether．任意の有限生成加群はその商である．\proofend
+\statement{系}{（有限表示）} Noether環上の任意の有限生成加群 $M$ は有限表示をもつ．
+\proofhead 全射 $A^n\to M$ の核は有限生成だから，ある写像 $A^m\to A^n$ の像となる．\proofend
+\statement{命題}{（商環と局所化）} $A$ がNoetherなら $A/I$ および $S^{-1}A$ もNoetherである．
+\proofhead 商環のイデアルは $I$ を含むイデアルに対応する．局所化の任意のイデアルは縮小の拡大であり，縮小の有限個の生成元の像で生成される．\proofend
+\statement{例題}{（非Noether環）} $k[X_1,X_2,\ldots]$ はNoetherではない．
+\solutionhead $(X_1)\subsetneq(X_1,X_2)\subsetneq\cdots$ は停止しない．$X_{n+1}$ を除く変数を0に送る評価準同型により各包含が真であることが従う．特に $I=(X_1,X_2,\ldots)$ は1元で生成される加群 $A$ の部分加群であるが有限生成でない．
+\statement{例題}{（部分環への遺伝の失敗）} Noether環の部分環がNoetherとは限らない．
+\solutionhead $k[X_1,X_2,\ldots]$ は整域であるから商体に埋め込まれる．商体は体なのでNoetherだが，もとの環は上の例からNoetherではない．
+\statement{問}{（PID）} 単項イデアル整域はNoetherであることを示せ．
+\statement{問}{（有限生成性と直積）} 有限個の環の直積がNoetherであることと各因子がNoetherであることが同値であることを示せ．
