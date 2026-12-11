@@ -1,0 +1,64 @@
+name: Build theorem-name revision candidates
+on:
+  push:
+    branches: [draft/theorem-names-2026-12-12]
+    paths: ['lectures/**','verification/drafts/ANA2-next/**','.github/workflows/build-theorem-name-candidates.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install TeX
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-lang-japanese texlive-latex-extra texlive-fonts-recommended poppler-utils lmodern fonts-ipafont
+      - name: Build candidates
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/build/names"
+          for id in CUR MAN2 ODE2 ANA2 NT; do
+            dir="lectures/$id"
+            if [ "$id" = ANA2 ]; then dir=verification/drafts/ANA2-next; fi
+            out="$GITHUB_WORKSPACE/build/names/$id"
+            mkdir -p "$out"
+            (
+              cd "$dir"
+              for pass in 1 2 3; do
+                TEXINPUTS="$GITHUB_WORKSPACE/tex//:" platex -kanji=utf8 -interaction=nonstopmode -halt-on-error main.tex > "$out/pass-$pass.log"
+              done
+              if kpsewhich ptex-haranoaji.map >/dev/null && kpsewhich HaranoAjiMincho-Regular.otf >/dev/null; then
+                dvipdfmx -f ptex-haranoaji.map -o "$out/$id.pdf" main.dvi
+              else
+                dvipdfmx -f ptex-ipa.map -o "$out/$id.pdf" main.dvi
+              fi
+              cp main.log main.toc "$out/"
+              pdfinfo "$out/$id.pdf" > "$out/pdfinfo.txt"
+              pdffonts "$out/$id.pdf" > "$out/fonts.txt"
+              pdftotext -layout "$out/$id.pdf" "$out/text.txt"
+              git hash-object "$out/$id.pdf" > "$out/pdf-blob.txt"
+              git ls-files '*.tex' | while read -r f; do git hash-object "$f" | tr '\n' ' '; echo "$f"; done > "$out/source-blobs.txt"
+              if grep -Ei 'undefined references|undefined citations|Reference .* undefined|Citation .* undefined|Missing character' main.log; then exit 1; fi
+            )
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: theorem-name-revision-review
+          path: build/names/
+          if-no-files-found: error
+      - name: Save unpublished candidate PDFs
+        run: |
+          mkdir -p verification/pdf-candidates/theorem-names-2026-12-12
+          for id in CUR MAN2 ODE2 ANA2 NT; do cp "build/names/$id/$id.pdf" "verification/pdf-candidates/theorem-names-2026-12-12/$id.pdf"; done
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add verification/pdf-candidates/theorem-names-2026-12-12
+          git diff --cached --quiet && exit 0
+          git commit -m 'Save unpublished theorem name revision PDFs'
+          git fetch origin draft/theorem-names-2026-12-12
+          git diff --quiet "$GITHUB_SHA" origin/draft/theorem-names-2026-12-12 -- lectures verification/drafts/ANA2-next tex
+          git rebase origin/draft/theorem-names-2026-12-12
+          git push origin HEAD:draft/theorem-names-2026-12-12
