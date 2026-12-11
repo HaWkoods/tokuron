@@ -26,3 +26,13 @@ CategoryTheory/Limits/Types/Limits.lean 02c5d0ef050e685abb6a1754be7563346d83cb48
 CategoryTheory/Limits/Types/Colimits.lean 3db1f04343a8ee22a2a02ca1527059b2981bd5eb colimitCoconeIsColimit,colimitEquivColimitType
 規約差：Mathlib は f ≫ g（左から右）、本文は g∘f とする。対象・射の宇宙は別々。本文では集合のサイズを固定し、上位の型を使う。Equivalence の三角恒等式の補正はCAT2。小圏の全極限と任意の大きな図式を混同しない。
 環境調査：platex/dvipdfmxあり、lean/lakeはPATHに存在しない。先行Leanは未実行。全形式化・全証明依存照合・独立査読未完。
+## 追加の実ソース照合
+Mac Lane V.2 Theorems 1–2（対象添字積・射添字積・等化子）および Corollary 1（有限極限）を実本文で確認。IV.4 の圏同値・骨格の議論も実本文で確認。追加の固定版ソース7ファイル：
+- Functor/Hom.lean e3734e0f84f81dfd8ef8d94bb568bf6c06210309: Functor.hom。第8回の二変数Hom関手。
+- Whiskering.lean a542c17691979033640610c32c01cef5d758cce4: whiskerLeft, whiskerRight, whiskerLeft_comp, whiskerRight_comp, NatTrans.hcomp_eq_whiskerLeft_comp_whiskerRight。第6回の前・後合成と横合成。
+- Category/Preorder.lean 8003e330888e3990fe5a52babdf0f32ed4b23573: Preorder.smallCategory, subsingleton_hom, Monotone.functor, Functor.monotone。第1・4回の順序圏。
+- Limits/Preserves/Basic.lean 8aaed8ae3f80b9539e67516c7e95a65387553758: PreservesLimit, PreservesColimit, isLimitOfPreserves, comp_preservesLimit。第15回の保存。
+- EssentialImage.lean f00e504e9e74b097b9140c1f4a881b60f9a19053: Functor.EssSurj, objPreimage, objObjPreimageIso。第7回の本質的全射の型と選択。
+- ConcreteCategory/Basic.lean 1ee156e90bfa9199226d0a9daee3d75055466141: ConcreteCategory.hom_ext, coe_comp, NatTrans.naturality_apply。具体圏の成分計算。
+- Types/Basic.lean 04edadba19982c3f0e72f59ddd76788c974d9be8: CategoryTheory.types, TypeCat.homEquiv, types_comp。集合値関手をTypeと写像に対応させる。
+実ソース合計27ファイル。全181項目の個別対応・証明依存監査と実行検証は未完了。初稿の全回原稿および台帳を保存済み。ビルド run 48901406363 起動確認（成功未確認）。
