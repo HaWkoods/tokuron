@@ -1,0 +1,20 @@
+\lecture{根基・局所環・素スペクトル}
+本講義では環は可換で単位元をもち，環準同型は単位元を保つものとする．零環も許すが，素イデアルは真イデアルとする．環論の剰余環・素イデアル・根基の諸定理（RING-T-4.2, RING-T-4.4, RING-T-4.11）を用いる．環の各点における代数的性質を，素イデアルを通じて調べることが目標である．
+\statement{定義}{（Jacobson根基）} 環 $A$ のすべての極大イデアルの共通部分を $J(A)$ と書く．また $\sqrt{(0)}$ を冪零根基という．$\sqrt{(0)}\subset J(A)$ であるが，逆は一般に成立しない．
+\statement{命題}{（Jacobson根基の単元判定）} $x\in J(A)$ と，任意の $a\in A$ に対して $1-ax$ が単元であることは同値である．
+\proofhead 前者を仮定する．$1-ax$ が単元でなければある極大イデアル $\mathfrak m$ に属し，$ax\in\mathfrak m$ でもあるから $1\in\mathfrak m$ となる．逆に $x\notin\mathfrak m$ なる極大イデアルを取る．体 $A/\mathfrak m$ で $x$ の像の逆元を $a$ の像で表せば $1-ax\in\mathfrak m$ となる．\proofend
+\statement{定義}{（局所環）} 極大イデアルがただ一つの環 $(A,\mathfrak m)$ を局所環といい，体 $A/\mathfrak m$ を剰余体という．
+\statement{命題}{（局所環の単元）} 非零環 $A$ が局所環であることと，非単元全体がイデアルをなすことは同値である．このときそのイデアルが唯一の極大イデアルであり $J(A)=\mathfrak m$ である．
+\proofhead 非単元はある極大イデアルに含まれる．極大イデアルが一つならその全体はその極大イデアルに一致する．逆に非単元の集合がイデアルなら真イデアルであり，すべての極大イデアルを含むため唯一の極大イデアルである．\proofend
+\statement{例題}{（冪零根基とJacobson根基の違い）} $k$ を体とし，$A=k[[t]]$ を形式的冪級数環（係数ごとの和とCauchy積）とする．
+\solutionhead 定数項が非零の級数は，逆元の係数を次数の小さい順に一意に決定できる．従って非単元は $(t)$ であり局所環である．非零級数の最低次係数の積は非零だから整域であり，$\sqrt{(0)}=0$ だが $J(A)=(t)$ となる．
+\statement{定理}{（素イデアル回避）} 真イデアル $\mathfrak p_1,\ldots,\mathfrak p_n$ が素で，イデアル $I$ がどの $\mathfrak p_i$ にも含まれないならば $I\not\subset\bigcup_i\mathfrak p_i$ である．
+\proofhead 他の素イデアルに含まれるものを除いてよい．各 $i$ について $a_i\in I\setminus\mathfrak p_i$ と，$j\ne i$ について $b_{ij}\in\mathfrak p_j\setminus\mathfrak p_i$ を取る．$c_i=a_i\prod_{j\ne i}b_{ij}$ は $I$ に属し，$\mathfrak p_i$ に属さないがそれ以外の $\mathfrak p_j$ に属する．$c=\sum_i c_i$ はいずれの $\mathfrak p_i$ にも属さない．\proofend
+\statement{定義}{（素スペクトル）} $\Spec A$ を $A$ の素イデアル全体とする．イデアル $I$ に対し $V(I)=\{\mathfrak p:I\subset\mathfrak p\}$，元 $f$ に対し $D(f)=\{\mathfrak p:f\notin\mathfrak p\}$ とおく．
+\statement{定理}{（Zariski位相）} $V(I)$ を閉集合とする位相が定まり，$D(f)$ は開基となる．さらに $V(I)=V(J)$ と $\sqrt I=\sqrt J$ は同値である．
+\proofhead $V(0)=\Spec A$，$V(A)=\varnothing$，$V(\sum I_\lambda)=\bigcap V(I_\lambda)$，$V(IJ)=V(I)\cup V(J)$ である．最後の式では $IJ\subset\mathfrak p$ かつ $I\not\subset\mathfrak p$ なら $a\in I\setminus\mathfrak p$ に対し $aJ\subset\mathfrak p$ より $J\subset\mathfrak p$ を用いた．$V(I)^c=\bigcup_{f\in I}D(f)$，$D(f)\cap D(g)=D(fg)$ から開基性を得る．根基の等式は環論の根基と素イデアルの定理による．\proofend
+\statement{命題}{（スペクトルの準コンパクト性）} $\Spec A$ の任意の開被覆は有限部分被覆をもつ．
+\proofhead 開基によって $\Spec A=\bigcup_{\lambda}D(f_\lambda)$ の場合に帰着する．イデアル $(f_\lambda:\lambda)$ が真ならある極大イデアルに含まれ，その点はどの $D(f_\lambda)$ にも属さない．従って $1=\sum_{i=1}^r a_i f_{\lambda_i}$ と表せる．この有限個の $D(f_{\lambda_i})$ が全体を覆う．\proofend
+\statement{例題}{（整数環のスペクトル）} $\Spec\Z$ の点は $(0)$ と $(p)$（$p$ は素数）である．$n\ne0$ に対して $V((n))$ は $n$ を割る素数に対応する有限集合であり，$(0)$ の閉包は全体である．従ってこの位相はHausdorffではない．
+\statement{問}{（積と交わり）} $V(I\cap J)=V(IJ)$ を示せ．
+\statement{問}{（局所環の冪等元）} 局所環の冪等元は $0,1$ だけであることを示せ．

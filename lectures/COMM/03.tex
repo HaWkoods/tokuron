@@ -1,0 +1,34 @@
+\lecture{スカラー拡大とテンソル積の完全性}
+テンソル積は加群のスカラー環を取り替えるための道具となる．環論の完全列（RING-D-12.1）を使用する．
+\statement{定義}{（スカラー拡大）} 環準同型 $A\to B$ により $B$ を $A$ 加群とみなす．$B\otimes_A M$ に $b'(b\otimes m)=b'b\otimes m$ と作用させると $B$ 加群となる．これを $M$ の $B$ へのスカラー拡大と呼ぶ．
+\statement{命題}{（スカラー拡大の普遍性）} $B$ 加群 $P$ に対し，$A$ 線形写像 $M\to P$ と $B$ 線形写像 $B\otimes_A M\to P$ は一対一に対応する．
+\proofhead $f:M\to P$ から $b\otimes m\mapsto bf(m)$ を双線形性により定める．逆には $m\mapsto g(1\otimes m)$ を取る．$B$ 線形性と生成元上の計算から相互に逆である．\proofend
+\statement{定理}{（右完全性）} $L\xrightarrow{f}M\xrightarrow{g}N\to0$ が完全ならば
+\[
+ L\otimes_A P\longrightarrow M\otimes_A P
+ \longrightarrow N\otimes_A P\longrightarrow0
+\]
+も完全である．
+\proofhead $K=\im(f\otimes1)$ とし，$Q=(M\otimes P)/K$ とおく．$N=M/\im f$ との同型により，$(g(m),p)\mapsto m\otimes p+K$ を定める．$g(m)=g(m')$ なら $m-m'=f(l)$ だから差は $K$ に属し，写像は代表元によらない．双線形性から $N\otimes P\to Q$ を得る．逆向きは $m\otimes p\mapsto g(m)\otimes p$ を商に降ろした写像である．両者の合成は生成元上恒等であり，結論を得る．\proofend
+\statement{系}{（商によるスカラー拡大）} イデアル $I$ と加群 $M$ に対し
+\[
+ (A/I)\otimes_A M\simeq M/IM,
+ \qquad (a+I)\otimes m\longmapsto am+IM .
+\]
+\proofhead $I\to A\to A/I\to0$ に右完全性を適用する．$I\otimes M\to A\otimes M\simeq M$ の像は $IM$ である．\proofend
+\statement{例題}{（巡回加群）} $(A/I)\otimes_A(A/J)\simeq A/(I+J)$ である．特に $\Z/m\Z\otimes_\Z\Z/n\Z\simeq\Z/d\Z$（$d=\gcd(m,n)>0$）となる．
+\solutionhead 前系の $M$ に $A/J$ を代入する．$I(A/J)=(I+J)/J$ だから商の同型を得る．
+\statement{定義}{（平坦加群）} 任意の単射 $L\to M$ に対し $L\otimes_A P\to M\otimes_A P$ が単射であるとき $P$ を平坦と呼ぶ．右完全性により，これはテンソル積が短完全列を保つことと同値である．
+\statement{例題}{（左完全性の失敗）} $\Z\xrightarrow{2}\Z$ は単射だが，$\Z/2\Z$ とのテンソル積を取ると零写像になる．従って $\Z/2\Z$ は平坦でない．
+\statement{命題}{（自由加群は平坦）} 自由加群 $A^{(I)}$ は平坦である．
+\proofhead $M\otimes_A A^{(I)}\simeq M^{(I)}$ が成り立つ．具体的に $m\otimes(a_i)\mapsto(a_im)_i$，逆写像は $(m_i)\mapsto\sum_i m_i\otimes e_i$ である．単射を各成分に適用しても単射である．\proofend
+\statement{定理}{（可換代数のテンソル積）} 可換 $A$ 代数 $B,C$ に対し $B\otimes_A C$ は積
+\[
+ (b\otimes c)(b'\otimes c')=bb'\otimes cc'
+\]
+と単位元 $1\otimes1$ をもつ可換 $A$ 代数となる．任意の可換 $A$ 代数 $D$ と $A$ 代数準同型 $u:B\to D,\ v:C\to D$ に対し，$b\otimes c\mapsto u(b)v(c)$ なる代数準同型が一意に存在する．
+\proofhead 固定した純テンソル $b'\otimes c'$ による乗法を双線形性で線形写像に延長する．この写像は $(b',c')$ について双線形なので再び普遍性から積を定める．結合性・可換性・単位元の性質は純テンソル上で確認すればよい．最後の主張は双線形写像 $u(b)v(c)$ を延長し，積を保つことを純テンソル上で示せば得られる．\proofend
+\statement{例題}{（複素化と分裂）} $\C\otimes_\R\C\simeq \C[T]/(T^2+1)\simeq\C\times\C$．
+\solutionhead $\C\simeq\R[T]/(T^2+1)$ を用い，スカラー拡大の普遍性と多項式環の普遍性から第一の同型を得る．第二は中国剰余定理である．写像は $z\otimes w\mapsto(zw,z\overline w)$ となる．体のテンソル積は必ずしも体ではない．
+\statement{問}{（有限表示とテンソル積）} $A^m\to A^n\to M\to0$ が完全であるとき，$B\otimes_A M$ の表示をもとの行列を用いて書け．
+\statement{問}{（二つの剰余代数）} $(A/I)\otimes_A(A/J)$ の同型が $A$ 代数としても成立することを示せ．
