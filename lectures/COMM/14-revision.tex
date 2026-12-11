@@ -1,0 +1,24 @@
+\medskip\noindent\textbf{分数イデアルの付値と類群}
+\statement{定理}{（分数イデアルの整数指数分解）} Dedekind整域 $A$ の任意の分数イデアル $I$ は一意に
+\[
+ I=\prod_{\mathfrak p\ne0}\mathfrak p^{v_{\mathfrak p}(I)},
+ \qquad v_{\mathfrak p}(I)\in\Z
+\]
+と表される．ただし有限個を除き指数は0であり，負の冪は逆分数イデアルを用いる．
+\proofhead $0\ne d\in A$ を取り $dI\subset A$ とする．$dI$ と $dA$ は非零イデアルだから本回の素因子分解を適用する．分数イデアル群の演算により $I=(dA)^{-1}(dI)$ であり，両者の指数の差が整数指数の分解を与える．一意性は局所化による．各非零素イデアル $\mathfrak p$ に対して $I_{\mathfrak p}=\pi_{\mathfrak p}^{n}A_{\mathfrak p}$ と書けば，他の素イデアルとその逆の局所化は $A_{\mathfrak p}$ であるから $n=v_{\mathfrak p}(I)$ となる．DVRでこの指数は一意である．\proofend
+\statement{命題}{（イデアルの演算と付値）} 分数イデアル $I,J$ に対して
+\[
+\begin{aligned}
+ v_{\mathfrak p}(IJ)&=v_{\mathfrak p}(I)+v_{\mathfrak p}(J),\\
+ v_{\mathfrak p}(I+J)&=\min(v_{\mathfrak p}(I),v_{\mathfrak p}(J)),\\
+ v_{\mathfrak p}(I\cap J)&=\max(v_{\mathfrak p}(I),v_{\mathfrak p}(J)).
+\end{aligned}
+\]
+また $I\subset J$ と全ての $\mathfrak p$ について $v_{\mathfrak p}(I)\ge v_{\mathfrak p}(J)$ となることは同値である．
+\proofhead 局所化は積，有限和，有限交わりを保つ．DVRでは $\pi^a A_{\mathfrak p}\subset\pi^b A_{\mathfrak p}$ と $a\ge b$ が同値であり，積は指数を加える．従って三つの公式が従う．包含の逆向きは $(I+J)/J$ の消滅の局所判定による．共通部分は非零である（$I,J$ に共通分母を掛ければ非零整イデアルの積を含む）ため分数イデアルである．\proofend
+\statement{定義}{（イデアル類群）} Dedekind整域 $A$ の分数イデアル群を $\mathcal I(A)$，商体を $K$ とする．主分数イデアル全体 $\mathcal P(A)=\{xA:x\in K^\times\}$ は積について部分群である．商群 $\operatorname{Cl}(A)=\mathcal I(A)/\mathcal P(A)$ をイデアル類群という．
+\statement{命題}{（主イデアル性の判定）} Dedekind整域 $A$ について $\operatorname{Cl}(A)=0$ と $A$ がPIDであることは同値である．
+\proofhead 類群が自明なら全ての非零整イデアルは $xA$ の形で，$x=x\cdot1\in A$ なので主イデアルである．零イデアルも主である．逆にPIDなら任意の分数イデアル $I$ はある $0\ne d\in A$ に対して $dI=(a)$ と書けるので $I=(a/d)A$ となり，類群は自明である．\proofend
+\statement{例題}{（整数環のイデアル付値）} $I=(12)$，$J=(18)$ を $\Z$ のイデアルとすれば $(I+J)=(6)$，$I\cap J=(36)$，$IJ=(216)$ である．
+\solutionhead $(12)=(2)^2(3)$，$(18)=(2)(3)^2$ であり，指数の最小・最大・和を取る．さらに $I J^{-1}=(2/3)\Z$ の指数は $2$ において1，$3$ において $-1$ である．
+\statement{問}{（類群の生成元）} $\operatorname{Cl}(A)$ は非零素イデアルの類によって生成されることを示せ．
