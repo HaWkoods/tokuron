@@ -67,6 +67,8 @@
 
 ## 公開レジュメ
 
+- [代数的位相幾何学Ⅰ（第2稿・増補確認版・A4・36頁・全15回）](docs/pdf-revised/AT1.pdf) — [原稿](lectures/AT1/main.tex) — [精査・改訂記録](verification/drafts/AT1-audit-2026-12-12.md)。全260知識項目（初稿116件から144件増補）。全対象形式検証・独立数学査読・全意味照合は未完了。正式完成版ではない。
+
 - [複素解析学Ⅱ（初稿確認版・A4・31頁・全15回）](docs/pdf-revised/CX2.pdf) — [原稿](verification/CX2-draft-001/main.tex) — [制作・公開記録](verification/drafts/CX2-pdf-draft-review.md)。全158知識項目。全対象形式検証・独立数学査読・全意味照合は未完了。正式完成版ではない。
 
 - [関数解析学Ⅰ（第2稿・改訂確認版・A4・32頁・全15回）](docs/pdf-revised/FA1.pdf) — [原稿](lectures/FA1/main.tex) — [改訂・公開記録](verification/drafts/FA1-pdf-revision-002.md)。全196知識項目の意味照合・全対象形式検証・先行参照の意味監査・独立数学査読は未完了。正式完成版ではない。

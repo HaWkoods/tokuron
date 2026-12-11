@@ -1,0 +1,20 @@
+\lecture{被覆写像}
+\statement{定義}{}全射連続写像 $p:E\to X$ が被覆写像であるとは，各 $x\in X$ に対し開近傍 $U$ と開集合の非空な族 $\{V_\alpha\}$ が存在し，
+\[
+p^{-1}(U)=\coprod_\alpha V_\alpha,\qquad p|_{V_\alpha}:V_\alpha\overset{\cong}{\longrightarrow}U
+\]
+が成り立つことをいう．$U$ を均等被覆近傍，$V_\alpha$ をシート，$p^{-1}(x)$ をファイバーという．
+\statement{命題}{}被覆写像は開写像であり局所同相写像である．ファイバーは離散空間である．
+\proofhead 任意の点はシートに含まれる．各開集合の像はそのシートとの共通部分の像の和であり開である．各シートはファイバーと一点で交わるから離散性も従う．\proofend
+\statement{命題}{}弧状連結な底空間の被覆についてファイバーの濃度は一定である．
+\proofhead 均等被覆近傍上でファイバーの濃度はシートの個数と一致する．従って道に沿った濃度は局所定数であり，$I$ の連結性により一定である．\proofend
+\statement{例題}{}$p:\mathbb R\to S^1,\ t\mapsto e^{2\pi it}$ は被覆写像である．
+\solutionhead $x=e^{2\pi ia}$ とする．$0<\delta<1/2$ を選び $U=p((a-\delta,a+\delta))$ とすれば逆像は区間 $(a-\delta+k,a+\delta+k)$ の互いに素な和である．各制限は角度の連続な逆写像を持つ．\proofend
+\statement{例題}{}$p_m:S^1\to S^1,\ z\mapsto z^m$ は $m\geq1$ に対して $m$ 枚被覆である．
+\solutionhead 角度区間を $m$ で割って得られる $m$ 個の弧がシートとなる．ファイバーは $m$ 個の $m$ 乗根である．\proofend
+\statement{命題}{}二つの被覆写像の積は被覆写像である．
+\proofhead 均等被覆近傍 $U,U'$ の積の逆像はシートの積の互いに素な和であり，各積制限は同相である．\proofend
+\statement{例題}{}全射局所同相写像が被覆とは限らない．
+\solutionhead $(0,2)\to S^1,\ t\mapsto e^{2\pi it}$ を考える．$1$ のファイバーは一点，$-1$ のファイバーは二点である．前の命題に反するので被覆ではない．\proofend
+\statement{問}{}被覆写像 $p$ と部分空間 $A\subset X$ について制限 $p^{-1}(A)\to A$ が被覆であることを示せ．
+\statement{問}{}$\mathbb R^n\to (S^1)^n$ のファイバーを求めよ．

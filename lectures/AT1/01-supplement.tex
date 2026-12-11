@@ -1,0 +1,25 @@
+\subsection*{ホモトピー同値の基本的な性質}
+\statement{命題}{}ホモトピー同値は同値関係である．また $X\simeq X',Y\simeq Y'$ ならば $X\times Y\simeq X'\times Y'$ である．
+\proofhead 恒等写像は自身をホモトピー逆とし，対称性は逆写像の役割を交換すればよい．$f:X\to Y,g:Y\to X$ と $u:Y\to Z,v:Z\to Y$ がホモトピー逆の組なら
+\[
+(gv)(uf)=g(vu)f\simeq gf\simeq1_X,\qquad
+(uf)(gv)=u(fg)v\simeq uv\simeq1_Z
+\]
+である．積の場合は二つのホモトピーを同じ時間変数で成分ごとに組み合わせる．\proofend
+\statement{例題}{}円柱 $S^1\times I$ と円周 $S^1$ はホモトピー同値であるが同相ではない．
+\solutionhead 射影と $z\mapsto(z,0)$ を用い，$H((z,s),t)=(z,(1-t)s)$ とすれば変形収縮である．円柱から任意の二点を除いても弧状連結であることは，水平・垂直方向の道を有限個つなぎ，除去点を小さい長方形内で避けることにより分かる．円周から異なる二点を除くと二つの弧に分かれる．点の除去後の連結性は同相不変量なので両者は同相でない．\proofend
+\statement{定義}{（ホモトピー類）}連続写像 $X\to Y$ のホモトピー類全体を $[X,Y]$ とする．ここでの角括弧は写像の同値類の集合を表す．
+\statement{命題}{}ホモトピー同値 $u:X'\to X$ および $v:Y\to Y'$ は
+\[
+[X,Y]\longrightarrow [X',Y'],\qquad [f]\longmapsto[vfu]
+\]
+なる全単射を誘導する．
+\proofhead 合成とホモトピーの両立から良定義である．$u',v'$ をそれぞれホモトピー逆とすると，逆候補は $[h]\mapsto[v'hu']$ であり，両合成は $u'u\simeq1_{X'},uu'\simeq1_X$ および $v'v\simeq1_Y,vv'\simeq1_{Y'}$ によって恒等写像になる．これは空間のホモトピー型によって写像の連続変形の分類も保存されることを意味する．\proofend
+\statement{例題}{}連続写像 $f:X\to Y$ の写像円柱
+\[
+M_f=(X\times I\amalg Y)/((x,1)\sim f(x))
+\]
+は $Y$ に変形収縮する．
+\solutionhead $r([x,s])=f(x),r(y)=y$ と置く．$H([x,s],t)=[x,s+(1-s)t]$ と $H(y,t)=y$ は同一視と両立する．積写像 $q\times1_I$ が商写像であることから連続性が従う．ここで一般に商写像 $q:A\to B$ と局所コンパクトHausdorff空間 $I$ の積は商写像である．実際，逆像が開な集合 $W\subset B\times I$ と $(b,t)\in W$ を考える．$a\in q^{-1}(b)$ について $\{a\}\times I$ 上の開性から $t$ のコンパクト近傍 $K$ を選び $\{b\}\times K\subset W$ とする．$\{b':\{b'\}\times K\subset W\}$ の $q$ による逆像はコンパクト性と積位相から開であるため，この集合自体が開である．従って $W$ は開である．この補足は後の胞体の貼り合わせにおいても用いる．\proofend
+\statement{問}{}空でない可縮空間 $X,Y$ は互いにホモトピー同値であることを示せ．
+\statement{問}{}空間 $X$ の収縮先 $A$ は，$X$ が可縮なら可縮であることを示せ．変形収縮を仮定する必要があるか．

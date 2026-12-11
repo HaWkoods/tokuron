@@ -1,0 +1,21 @@
+\lecture{誘導準同型と基点変更}
+\statement{定理}{}連続写像 $f:X\to Y$ は $f_*:\pi_1(X,x)\to\pi_1(Y,f(x)),[p]\mapsto[f\circ p]$ を誘導する．$(gf)_*=g_*f_*$，$(1_X)_*=1$ である．
+\proofhead ホモトピーに $f$ を合成すれば良定義であり，$f\circ(p*q)=(f\circ p)*(f\circ q)$ から準同型性を得る．合成則は代表道の写像の合成から従う．\proofend
+\statement{定理}{（基点変更）}$u:x\to y$ に対し $B_u:\pi_1(X,x)\to\pi_1(X,y)$ を $B_u([p])=[\bar u*p*u]$ と定めると群同型である．
+\proofhead $u*\bar u\sim c_x$ により積を保存する．逆は $B_{\bar u}$ である．従って弧状連結空間の基本群の同型型は基点によらない．\proofend
+\statement{命題}{}$H:f\simeq g$ とし $u(t)=H(x,t)$ とおけば $B_u\circ f_*=g_*$ である．
+\proofhead 写像 $(s,t)\mapsto H(p(s),t)$ の正方形境界を考える．下辺と右辺の積 $f(p)*u$ と左辺と上辺の積 $u*g(p)$ は，正方形内の同端点の道の直線ホモトピーを合成して同値となる．左から $\bar u$ を合成する．\proofend
+\statement{定理}{}ホモトピー同値は基本群の同型を誘導する．
+\proofhead $y=f(x),x'=g(y)$ とおく．$1_X\simeq gf$ の基点の軌跡を $u:x\to x'$ とすれば $g_{*,y}f_{*,x}=B_u$ であるから $f_{*,x}$ は単射である．同様に $1_Y\simeq fg$ によって $f_{*,x'}g_{*,y}$ は同型であり，$f_{*,x'}$ は全射である．代表道に直接写像を合成すると
+\[
+ B_{f\circ u} f_{*,x}([p])
+=[\overline{f\circ u}*(f\circ p)*(f\circ u)]
+=f_{*,x'}B_u([p])
+\]
+となる．両基点変更は同型なので，$f_{*,x'}$ の全射性から $f_{*,x}$ も全射となる．\proofend
+\statement{定理}{}$\pi_1(X\times Y,(x,y))\cong\pi_1(X,x)\times\pi_1(Y,y)$．
+\proofhead 射影で得られる準同型の逆は $([p],[q])\mapsto[(p,q)]$ である．二つの端点固定ホモトピーを成分ごとに組み合わせられるので良定義である．\proofend
+\statement{例題}{}収縮 $r:X\to A$ が存在すると包含の誘導写像 $i_*$ は単射である．
+\solutionhead $r_*i_*=1$ より従う．変形収縮なら全射でもある．\proofend
+\statement{問}{}可縮空間の基本群が自明であることを示せ．
+\statement{問}{}基本群が非可換である場合，基点変更が道の選択に依存する仕組みを式で説明せよ．

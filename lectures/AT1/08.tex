@@ -1,0 +1,20 @@
+\lecture{基本群による存在定理}
+\statement{定理}{}閉円板 $D^2$ から境界 $S^1$ への収縮は存在しない．
+\proofhead もし $r$ が収縮なら包含 $i$ に対して $r_*i_*=1_{\mathbb Z}$ である．しかし $\pi_1(D^2)=0$ なので左辺は零写像である．矛盾する．\proofend
+\statement{定理}{（2次元Brouwer不動点定理）}連続写像 $f:D^2\to D^2$ は不動点を持つ．
+\proofhead 不動点がないと仮定する．$f(x)$ から $x$ に向かう半直線と，$x$ より先の境界との交点を $r(x)$ とする．$v=x-f(x)\ne0$ とおけば $r(x)=x+t(x)v$ で，
+\[
+t(x)=\frac{-x\cdot v+\sqrt{(x\cdot v)^2+(1-\|x\|^2)\|v\|^2}}{\|v\|^2}.
+\]
+これは連続で非負，$\|r(x)\|=1$ である．$\|x\|=1$ なら $x\cdot v=1-x\cdot f(x)>0$（等号なら $f(x)=x$）ゆえ $t(x)=0$．従って収縮となり矛盾する．\proofend
+\statement{定理}{（代数学の基本定理）}非定数複素多項式 $P$ は複素根を持つ．
+\proofhead $P(z)=a_nz^n+\cdots+a_0$ とする．十分大きい $R$ で $\sum_{k<n}|a_k|R^k<|a_n|R^n$．根がなければ $F(z)=P(Rz)/|P(Rz)|$ は閉円板から円周への連続写像であるから境界での次数は0である．一方，
+\[
+H(z,s)=\frac{a_nR^nz^n+(1-s)\sum_{k<n}a_kR^kz^k}
+{|a_nR^nz^n+(1-s)\sum_{k<n}a_kR^kz^k|},\quad |z|=1
+\]
+は分母が非零であり，境界写像を定数倍した $z^n$ に変形する．従って次数は $n\ne0$ となり矛盾する．\proofend
+\statement{例題}{}連続写像 $f:S^1\to S^1$ が $f(-z)=-f(z)$ を満たすならその次数は奇数である．
+\solutionhead $f(e^{2\pi it})=e^{2\pi ia(t)}$ となる連続実数値の持ち上げを取る．$0\leq t\leq1/2$ で $a(t+1/2)-a(t)\in\mathbb Z+1/2$ は連続だから一定である．よって $a(1)-a(0)$ は奇整数である．\proofend
+\statement{問}{}$\mathbb R^2$ と $\mathbb R^2\setminus\{0\}$ がホモトピー同値でないことを示せ．
+\statement{問}{}次数が0の円周写像が円板へ延長できることを，持ち上げを利用して示せ．
