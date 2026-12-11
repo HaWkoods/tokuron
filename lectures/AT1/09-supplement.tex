@@ -1,0 +1,30 @@
+\subsection*{群の表示の計算と普遍性}
+\statement{命題}{}任意の群 $G$ と集合 $S$ の写像 $u:S\to G$ が与えられ，表示 $\langle S\mid R\rangle$ のすべての関係語 $r\in R$ を単位元へ送るとする．このとき一意な準同型 $\langle S\mid R\rangle\to G$ が存在して各生成元を $u(s)$ へ送る．
+\proofhead 自由群の性質から $\tilde u:F(S)\to G$ が一意に存在する．核は正規部分群で $R$ を含むので $\langle\!\langle R\rangle\!\rangle\subset\ker\tilde u$．従って商群の準同型を誘導する．逆にそのような準同型が存在すれば関係語は単位元に写る．\proofend
+\statement{定義}{}準同型 $\alpha:A\to G,\beta:A\to H$ に対し
+\[
+G*_A H=(G*H)/\langle\!\langle\alpha(a)\beta(a)^{-1}:a\in A\rangle\!\rangle
+\]
+を融合積という．$\alpha,\beta$ の単射性は仮定しない．
+\statement{命題}{}二つの準同型 $u:G\to K,v:H\to K$ が $u\alpha=v\beta$ を満たすなら，融合積から $K$ への準同型で $u,v$ を延長するものが一意に存在する．
+\proofhead 自由積からの延長を取る．合意条件により関係語は核に入るので商を通じて降りる．自由積の生成性によって一意である．この特徴付けによって，融合積は群と準同型の組として同型を除き一意である．実際，この特徴付けを持つ二つの群の間に両方向の準同型を作ると，合成の一意性からそれぞれ恒等写像となる．\proofend
+\statement{命題}{}$\alpha:A\to G$ が全射ならば
+\[
+G*_A H\cong H/\langle\!\langle\beta(\ker\alpha)\rangle\!\rangle
+\]
+である．
+\proofhead 右辺を $K$ とし，$v:H\to K$ を商写像とする．$g\in G$ に対し $\alpha(a)=g$ となる $a$ を選び $u(g)=v\beta(a)$ と定める．別の $a'$ を選んでも $a'^{-1}a\in\ker\alpha$ なので値は等しい．積の持ち上げを取れば $u$ は準同型である．$u\alpha=v\beta$ より融合積から $K$ への準同型が得られる．逆に融合積では $\beta(\ker\alpha)$ が単位元に写るので $H$ の写像が $K$ からの準同型を誘導する．これらが逆になることは $H$ の像が融合積を生成することから従う．\proofend
+\statement{定義}{}群 $G$ の交換子部分群 $[G,G]$ はすべての交換子 $ghg^{-1}h^{-1}$ で生成される部分群である．共役を取ると交換子になるので正規部分群である．商群 $G_{\mathrm{ab}}=G/[G,G]$ を可換化という．
+\statement{定理}{}有限表示 $G=\langle s_1,\ldots,s_m\mid r_1,\ldots,r_n\rangle$ に対して
+\[
+ G_{\mathrm{ab}}\cong\mathbb Z^m/\langle v_1,\ldots,v_n\rangle
+\]
+である．$v_i$ は関係語 $r_i$ の各生成元の指数和を成分に持つ整数ベクトルである．
+\proofhead 可換群において各語の値は各生成元の指数和のみで決まる．したがって生成元を標準基底へ送る準同型 $F(S)\to\mathbb Z^m$ は交換子部分群を潰し，関係語の指数和が生成する部分群で商を取れば $G_{\mathrm{ab}}$ からの準同型を与える．逆に可換化された各生成元を $\mathbb Z^m$ の基底の像と定めると，すべての $v_i$ は単位元に写る．両合成は生成元上で恒等である．\proofend
+\statement{例題}{}$G=\langle a,b\mid a^2b^{-3},aba^{-1}b^{-1}\rangle$ を計算する．
+\solutionhead 第二の関係式により $G$ 自身が可換なので $G\cong\mathbb Z^2/\langle(2,-3)\rangle$ である．準同型 $(u,v)\mapsto3u+2v$ は全射で，核は $(2,-3)$ の整数倍である．従って $G\cong\mathbb Z$ である．
+同じ指数和を持つ第一の関係式だけを課した群が同型になるとは限らない．可換化は非可換な関係を失うためである．\proofend
+\statement{例題}{}$G=\langle a,b\mid a^2,b^2\rangle$ は位数2の二群の自由積である．$(ab)^k$ は $k\geq1$ に対して長さ $2k$ の簡約語であり単位元にならない．一方可換化は $\mathbb Z/2\mathbb Z\times\mathbb Z/2\mathbb Z$ である．
+\solutionhead 第一の主張は自由積の普遍性から従う．後者は指数和のベクトルが $(2,0),(0,2)$ であることによる．\proofend
+\statement{問}{}$\langle a,b\mid a^3,b^4,aba^{-1}b^{-1}\rangle$ を求めよ．
+\statement{問}{}$G*H$ の可換化が $G_{\mathrm{ab}}\times H_{\mathrm{ab}}$ と同型であることを示せ．

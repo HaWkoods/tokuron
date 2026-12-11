@@ -1,0 +1,38 @@
+\subsection*{次数による円周写像の分類}
+\statement{定理}{}任意の連続写像 $f:S^1\to S^1$ について，ある $a:I\to\mathbb R$ が
+\[
+f(e^{2\pi it})=e^{2\pi ia(t)},\qquad a(1)-a(0)=\deg f
+\]
+を満たす．また $f$ は $z\mapsto z^{\deg f}$ とホモトピックである．
+\proofhead 道の持ち上げにより連続な $a$ を取る．端点の像は等しいので $a(1)-a(0)$ は整数である．$a(t)-a(0)$ は $f(e^{2\pi it})/f(1)$ の $0$ からの持ち上げなので，この整数は定義した次数に等しい．$n=\deg f$ とし
+\[
+K(t,s)=\exp\bigl(2\pi i((1-s)a(t)+snt)\bigr)
+\]
+とおく．各 $s$ に対して指数部の $t=1$ と $t=0$ の差は $n$ であるから，$K(0,s)=K(1,s)$ である．従って $K$ は円周上のホモトピーを与える（$I\times I\to S^1\times I$ はコンパクト空間からHausdorff空間への連続全射である）．$s=0,1$ で所要の写像になる．\proofend
+\statement{系}{}$[S^1,S^1]\to\mathbb Z,\ [f]\mapsto\deg f$ は全単射である．同じ次数の写像は自由ホモトピックであり，基点を保つ写像の場合は基点を固定してホモトピックである．
+\proofhead 前の定理と次数のホモトピー不変性から自由ホモトピーの分類を得る．基点を保つ場合は $a(0)=0$ を選べば上のホモトピーは $1$ を固定する．\proofend
+\statement{命題}{}点ごとの積で定めた円周写像 $fg$ は
+\[
+\deg(fg)=\deg f+\deg g,\qquad \deg(f^{-1})=-\deg f
+\]
+を満たす．ここで $f^{-1}(z)=1/f(z)$ であり，逆写像とは限らない．
+\proofhead $a,b:I\to\mathbb R$ を $f(e^{2\pi it}),g(e^{2\pi it})$ の持ち上げとすれば，$a+b,-a$ はそれぞれ積と逆数の持ち上げである．終点と始点の差を計算する．\proofend
+\statement{定義}{（巻き数）}$a\in\mathbb C$ と $a$ を通らない閉道 $\gamma:I\to\mathbb C\setminus\{a\}$ に対して
+\[
+\operatorname{wind}(\gamma,a)=
+\deg\left(z=e^{2\pi it}\longmapsto
+ \frac{\gamma(t)-a}{|\gamma(t)-a|}\right)
+\]
+と定義する．基点は任意である．
+\statement{命題}{}巻き数は $\mathbb C\setminus\{a\}$ 内での自由ホモトピーで不変である．また $a$ を $\mathbb C\setminus\gamma(I)$ の同じ道成分内で動かしても値は変わらない．
+\proofhead 前半は $\gamma$ の変形に正規化写像 $w\mapsto(w-a)/|w-a|$ を合成すればよい．後半では二点 $a,b$ を結ぶ補集合内の道 $\alpha$ を選び，
+\[
+(t,s)\longmapsto\frac{\gamma(t)-\alpha(s)}{|\gamma(t)-\alpha(s)|}
+\]
+を考える．分母は非零であるから円周写像のホモトピーを与える．\proofend
+\statement{例題}{}$\gamma(t)=c+Re^{2\pi it}$ ($R>0$) とする．$|a-c|<R$ なら巻き数は $1$，$|a-c|>R$ なら $0$ である．
+\solutionhead $|a-c|<R$ なら $a$ を $c$ に直線的に動かしても円周に当たらず，中心の巻き数は $1$ である．$|a-c|>R$ なら $\gamma_s(t)=c+(1-s)Re^{2\pi it}$ は $a$ を通らずに定値道へのホモトピーを与える．\proofend
+\statement{系}{}連続写像 $f:S^1\to S^1$ は $\deg f\ne0$ なら全射である．
+\proofhead 像がある一点を避けるなら $f$ は $S^1$ からその点を除いた空間（$\mathbb R$ と同相）を経由する．この空間は可縮だから $f$ は零ホモトピックであり，次数は $0$ となる．\proofend
+\statement{問}{}$f:S^1\to S^1$ が実数値連続写像 $a:S^1\to\mathbb R$ によって $f(z)=e^{2\pi ia(z)}$ と書けるための必要十分条件を求めよ．
+\statement{問}{}$\gamma$ が二つの閉道の積であるとき，巻き数がそれらの巻き数の和になることを示せ．
