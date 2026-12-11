@@ -1,0 +1,26 @@
+\lecture{Artin環と零次元の環}
+Noether性は上向きの鎖を制限する．下向きの鎖も制限すると，環は有限個の局所環に分解できる．
+\statement{定義}{（Artin加群とArtin環）} 部分加群の任意の降鎖が停止する加群をArtin加群といい，自己上の加群としてArtinである環をArtin環という．
+\statement{命題}{（短完全列とArtin性）} 短完全列 $0\to L\to M\to N\to0$ に対して $M$ がArtinであることと $L,N$ がArtinであることは同値である．
+\proofhead 第6回の短完全列の証明を降鎖に適用する．具体的に交わりと像が停止した段階で，$x\in M_j$ の像を $y\in M_{j+1}$ で表し，差 $x-y\in M_j\cap L=M_{j+1}\cap L$ を使えば $x\in M_{j+1}$ となる．\proofend
+\statement{補題}{（Artin整域）} 非零Artin整域は体である．
+\proofhead $a\ne0$ とする．$(a)\supset(a^2)\supset\cdots$ は停止するので $a^n=a^{n+1}b$ となる $b$ が存在する．整域で消去すると $ab=1$．\proofend
+\statement{系}{（Artin環の素イデアル）} 非零Artin環のすべての素イデアルは極大であり，次元は0である．
+\proofhead 素イデアルによる商はArtin整域なので体である．\proofend
+\statement{補題}{（極大イデアルの有限性）} Artin環の極大イデアルは有限個である．
+\proofhead 無限個の相異なる極大イデアル $\mathfrak m_i$ を選べば $\bigcap_{i=1}^n\mathfrak m_i$ は真の降鎖をなす．実際 $\mathfrak m_i\not\subset\mathfrak m_{n+1}$ なので各 $i$ から $\mathfrak m_{n+1}$ に属さない元を選び，積を取ると前の交わりに属するが $\mathfrak m_{n+1}$ には属さない．\proofend
+\statement{補題}{（Artin環の根基の冪零性）} Artin環 $A$ の $J=J(A)$ は冪零である．
+\proofhead $J^n$ が停止するので $K=J^n=JK$ とおく．$K\ne0$ と仮定し，$KL\ne0$ なるイデアル $L$ の中で包含関係に関する極小元を取る（降鎖条件）．ある $x\in L$ に対して $Kx\ne0$ なので極小性から $L=(x)$．$JKx=Kx\ne0$ により $j\in J$ で $Kjx\ne0$ となるものがあり，$(jx)\subset L$ に極小性を適用すれば $L=(jx)$．従って $x=ajx$ となる $a$ が存在する．しかし $1-aj$ は単元だから $x=0$ となり矛盾する．\proofend
+\statement{定理}{（零次元Noether環の特徴付け）} 非零環 $A$ がArtinであることと，Noetherかつ零次元であることは同値である．
+\proofhead Artinの場合，既に零次元を示した．極大イデアルが有限個で，互いに素なので中国剰余定理から $A/J$ は有限個の体の直積となる．$J^n=0$ であるから有限列
+\[
+ A\supset J\supset J^2\supset\cdots\supset J^n=0
+\]
+を考える．各商 $J^i/J^{i+1}$ は $J$ によって消されるArtin加群である．体の有限直積上の加群は成分の冪等元により各体上のベクトル空間の直和に分解する．Artin性により各空間は有限次元（無限基底なら基底の元を順に除いた真の降鎖が存在）だからNoetherでもある．短完全列によって $A$ はNoetherとなる．
+逆にNoetherかつ零次元とする．$(0)$ の有限準素分解の根基は極大イデアルである．任意の素イデアルはそのうち一つを含む（有限積を使う）ため，極大イデアルは有限個であり $J=\sqrt{(0)}$．第8回により $J^n=0$ となる．上と同じ有限列の各商は $A/J$ 上の有限生成加群で，従って有限次元の体成分に分解されArtinである．短完全列により $A$ はArtinとなる．\proofend
+\statement{定理}{（Artin環の局所分解）} 非零Artin環 $A$ は有限個のArtin局所環の直積である．
+\proofhead 極大イデアルを $\mathfrak m_1,\ldots,\mathfrak m_r$ とする．互いに素なイデアルの積と交わりは等しく，$J^n=0$ なので $\prod_i\mathfrak m_i^n=0$．また $\mathfrak m_i+\mathfrak m_j=A$ なら二項展開によって $\mathfrak m_i^n+\mathfrak m_j^n=A$ となる．中国剰余定理から $A\simeq\prod_i A/\mathfrak m_i^n$．各商の素イデアルは $\mathfrak m_i$ の像一つだけである．\proofend
+\statement{例題}{（整数の剰余環）} $\Z/72\Z\simeq\Z/8\Z\times\Z/9\Z$ はArtin局所分解である．
+\solutionhead 前者の極大イデアルは $(2),(3)$ の像であり，それぞれの局所因子の極大イデアルは冪零指数3，2をもつ．
+\statement{問}{（局所Artin環）} 局所Artin環の元は単元または冪零元のいずれかであることを示せ．
+\statement{問}{（有限次元代数）} 体上有限次元の可換代数はArtin環であることを示し，$k[T]/(T^n)$ の降鎖をすべて求めよ．

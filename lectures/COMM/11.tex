@@ -1,0 +1,21 @@
+\lecture{Krull次元}
+素イデアルが何段階にわたって真に増大しうるかを測ることで，環に次元を導入する．整拡大の定理によって次元が保たれることは重要である．
+\statement{定義}{（Krull次元と高さ）} 環 $A$ のKrull次元 $\dim A$ は素イデアルの真の包含鎖
+\[
+ \mathfrak p_0\subsetneq\mathfrak p_1\subsetneq\cdots\subsetneq\mathfrak p_n
+\]
+の長さ $n$ の上限である．鎖の長さが有界でなければ $\infty$ とする．素イデアルがない場合（零環）は $-1$ と約束する．$\mathfrak p$ で終わる鎖の長さの上限を $\operatorname{ht}\mathfrak p$ といい，高さと呼ぶ．
+\statement{命題}{（商と局所化の次元）} $\dim(A/I)\le\dim A$，$\dim(S^{-1}A)\le\dim A$ であり，$\dim A_{\mathfrak p}=\operatorname{ht}\mathfrak p$ である．
+\proofhead 商環の素イデアルは $I$ を含む素イデアルに，局所化の素イデアルは $S$ と交わらない素イデアルに対応し，いずれも包含関係を保つ．$S=A\setminus\mathfrak p$ の場合は $\mathfrak p$ 以下のすべての素イデアルが対応するので，鎖の最大長は高さに等しい．\proofend
+\statement{命題}{（局所次元）} 非零環 $A$ について $\dim A=\sup_{\mathfrak m}\dim A_{\mathfrak m}$（$\mathfrak m$ は極大イデアル）である．
+\proofhead 有限鎖の末端を含む極大イデアルが存在し，鎖全体はそこで局所化しても真の包含鎖である．逆の不等式は前命題による．\proofend
+\statement{定理}{（整拡大と次元）} 整拡大 $A\subset B$ に対し $\dim A=\dim B$ である．
+\proofhead $B$ の素イデアルの真の包含鎖を縮小すると，比較不能性によって真の包含が保たれる．従って $\dim B\le\dim A$．逆に $A$ の任意の有限鎖の最初の素イデアルをlying-overで持ち上げ，以後going-upを反復する．縮小の異なる素イデアルは等しくないから，持ち上げた鎖の長さは元と同じである．従って逆の不等式も成立する．\proofend
+\statement{命題}{（零次元環）} 非零環 $A$ が零次元であることと，すべての素イデアルが極大であることは同値である．
+\proofhead 任意の素イデアルは極大イデアルに含まれるため，極大でない素イデアルがあれば長さ1の鎖をもつ．逆は定義から直ちに従う．\proofend
+\statement{例題}{（PIDの次元）} 体でない単項イデアル整域 $A$ は1次元である．
+\solutionhead $(0)$ は素イデアルで，非零素イデアル $(p)$ の生成元 $p$ は素元である．$(p)$ を真に含む単項イデアル $(d)$ では $d\mid p$ なので $d$ は単元となる．従って非零素イデアルは極大であり，体でないから少なくとも一つ存在する．
+\statement{例題}{（零因子をもつ曲線）} $A=k[X,Y]/(XY)$ とする．
+\solutionhead $A$ の素イデアルの逆像は $X$ または $Y$ を含む．鎖の最初の素イデアルが一方を含めば以後のすべても含むため，その鎖は $k[Y]$ または $k[X]$ の素イデアル鎖に対応する．従って長さは高々1．$(X)/(XY)\subsetneq (X,Y)/(XY)$ から $\dim A=1$．
+\statement{問}{（零次元の例）} $\Z/n\Z$（$n>1$）が零次元であることを示せ．
+\statement{問}{（直積環の次元）} 非零環 $A,B$ に対し $\dim(A\times B)=\max(\dim A,\dim B)$ を示せ．
