@@ -17,3 +17,6 @@
   - Mathlib/Analysis/Calculus/InverseFunctionTheorem/ContDiff.lean 9b12bd441e2b21f47e2ffe8d562221d726e9ccff L59–70（ContDiffAt.to_localInverse）。9.8,10.8は既存の逆微分公式から帰納的に導く。
   - 行列の微分専用の FDeriv/Matrix.lean は取得404。7.13–7.14は行列式の多重線形性と逆行列の余因子公式から独自に証明。9.10は局所逆関数を使った標準形構成であり、対応するMathlib専用宣言・参考書の詳細照合は未完。
 - development.lean は2件の補助的なMathlib再利用宣言を保存した未実行の先行開発コード。全新規主張の形式化・公理監査は未完。今回の環境でLean/lakeがPATHに存在しないことを確認。証明照合・独立査読・先行参照の完全照合・PDF全ページ検査も未完。正式完成版としない。
+
+## PDF候補の実測
+- [Actions run 48759680527](https://github.com/HaWkoods/tokuron/actions/runs/48759680527) 成功、job 149896062266、artifact 16510940759 を取得。pLaTeX 3回、dvipdfmx。A4縦34頁、445366 bytes、git blob 11b3b52db9d1f0d2e089620d2242ee9a513f208b、SHA256 766fb88eb65c3f98a7992a8baa62cc980d3b1196c7599088df0f41f092b892fe。全34頁を85dpi縮小コンタクトシートで目視確認。フォント全埋込、Overfull/Underfull/欠字/未解決参照なし。サイズ代替警告あり。最終頁は参考文献のみで余白が大きい。標準30–60頁には達したが、厳密な全頁拡大確認・数学査読とLean実行は未完。公開PDFと正式台帳は置換していない。候補PDFは上記Actions成果物として保存（保持期間90日）。
