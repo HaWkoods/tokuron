@@ -40,9 +40,29 @@ theorem compact_bump [T2Space X] [LocallyCompactSpace X]
       tsupport f ⊆ U ∧ ∀ x, f x ∈ Icc 0 1 :=
   exists_continuousMap_one_of_isCompact_subset_isOpen hK hU h
 
+theorem tietze [NormalSpace X] {A : Set X} (hA : IsClosed A)
+    (f : C(A, ℝ)) : ∃ g : C(X, ℝ), g.restrict A = f :=
+  f.exists_restrict_eq hA
+
+theorem paracompact_sigma [WeaklyLocallyCompactSpace X] [SigmaCompactSpace X]
+    [T2Space X] : ParacompactSpace X := inferInstance
+
+theorem paracompact_normal [T2Space X] [ParacompactSpace X] :
+    NormalSpace X := inferInstance
+
+theorem partition_unity [T2Space X] [ParacompactSpace X] {ι : Type*}
+    (U : ι → Set X) (ho : ∀ i, IsOpen (U i)) (hU : (⋃ i, U i) = univ) :
+    ∃ p : PartitionOfUnity ι X univ, p.IsSubordinate U :=
+  PartitionOfUnity.exists_isSubordinate isClosed_univ U ho (by rw [hU])
+
 end Tokuron.TOP.Expansion
 #print axioms Tokuron.TOP.Expansion.locallyFinite_closure
 #print axioms Tokuron.TOP.Expansion.locallyFinite_closed_union
 #print axioms Tokuron.TOP.Expansion.urysohn
 #print axioms Tokuron.TOP.Expansion.sigmaCompact_secondCountable
 #print axioms Tokuron.TOP.Expansion.compact_bump
+
+#print axioms Tokuron.TOP.Expansion.tietze
+#print axioms Tokuron.TOP.Expansion.paracompact_sigma
+#print axioms Tokuron.TOP.Expansion.paracompact_normal
+#print axioms Tokuron.TOP.Expansion.partition_unity
