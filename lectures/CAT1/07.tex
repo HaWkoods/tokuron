@@ -1,0 +1,33 @@
+\lecture{充満・忠実な関手と圏同値}
+\statement{定義}{}関手 $F:\mathcal C\to\mathcal D$ が充満であるとは各射集合の写像
+\[
+ F_{X,Y}:\mathcal C(X,Y)\longrightarrow\mathcal D(FX,FY)
+\]
+が全射であること，忠実であるとは単射であることをいう．充満かつ忠実な関手を充満忠実と呼ぶ．$\mathcal D$ の各対象がある $F(X)$ と同型である場合，本質的全射という．
+\statement{命題}{}忠実な関手はモノ射性・エピ射性を反映する．充満忠実な関手は同型射を反映し，$FX\cong FY$ なら $X\cong Y$ である．
+\proofhead $F(f)$ がモノ射で $fa=fb$ なら $F(f)F(a)=F(f)F(b)$ より $F(a)=F(b)$，忠実性から $a=b$．エピ射も同様．同型 $u:FX\to FY$ と逆射を充満性によって $f:X\to Y,g:Y\to X$ に持ち上げると，忠実性から $gf=1_X,fg=1_Y$ を得る．特に $u=F(f)$ の場合も同じ議論による．\proofend
+\statement{例題}{}忘却関手 $\mathbf{Grp}\to\mathbf{Set}$ は忠実だが充満でない．有限群の圏から $\mathbf{Grp}$ への包含は充満忠実だが本質的全射でない．
+\solutionhead 忘却関手は異なる準同型を区別するが，単位元を非単位元に送る集合写像を像に持たない．有限群の包含は射集合を変えず，無限群は有限群と同型にならない．\proofend
+\statement{定義}{}関手 $F:\mathcal C\to\mathcal D$ が圏同値を与えるとは，関手 $G:\mathcal D\to\mathcal C$ と自然同型 $1_\mathcal C\cong GF,\ FG\cong1_\mathcal D$ が存在することをいう．このとき $\mathcal C\simeq\mathcal D$ と書く．
+\statement{定理}{}関手 $F$ が圏同値を与えるための必要十分条件は，充満忠実かつ本質的全射であることである（対象ごとの代表と同型を選択できるサイズで考える）．
+\proofhead まず同値であるとし $\eta:1_\mathcal C\cong GF,\epsilon:FG\cong1_\mathcal D$ とする．$\eta$ の自然性より $GF(f)=\eta_Y f\eta_X^{-1}$ であり，$GF$ は充満忠実である．同様に $FG$ も充満忠実．従って $F,G$ は忠実である．任意の $u:FX\to FY$ について，$GF$ の充満性から $GF(f)=G(u)$ となる $f:X\to Y$ が存在し，$G$ の忠実性から $F(f)=u$．本質的全射性は $\epsilon$ から従う．
+逆に充満忠実かつ本質的全射とする．各 $Y$ に対し $GY$ および同型 $\epsilon_Y:F(GY)\to Y$ を選ぶ．射 $u:Y\to Y'$ に対し
+\[
+ F(G(u))=\epsilon_{Y'}^{-1}u\epsilon_Y
+\]
+を満たす射 $G(u)$ が一意に存在する．右辺の計算と忠実性により $G(1_Y)=1_{GY},G(vu)=G(v)G(u)$．よって $G$ は関手であり，定義式は $\epsilon$ の自然性である．さらに $F(\eta_X)=\epsilon_{FX}^{-1}$ となる $\eta_X:X\to GFX$ を取る．充満忠実性からこれは同型である．射 $f:X\to X'$ について
+\[
+ F(GF(f)\eta_X)=\epsilon_{FX'}^{-1}F(f)
+ =F(\eta_{X'}f)
+\]
+だから $\eta$ は自然同型である．従って圏同値を得る．\proofend
+\statement{定義}{}各同型類からちょうど一つの対象を含む充満部分圏を骨格という．
+\statement{系}{}骨格の包含は圏同値を与える．
+\proofhead 充満部分圏なので充満忠実であり，骨格の定義から本質的全射である．\proofend
+\statement{例題}{}体 $k$ を固定する．第1回の行列の圏は有限次元 $k$ 線形空間の圏と同値である．
+\solutionhead 対象 $n$ を $k^n$，行列を対応する線形写像に送る．標準基底に関する行列表示の一意性から射集合ごとに全単射を得る．有限次元線形空間はある $k^n$ と線形同型なので本質的全射である．これは基底を選ばなくても圏として比較できることを意味する．\proofend
+\statement{命題}{}圏同値を与える関手はモノ射・エピ射を保存する．
+\proofhead $f:X\to Y$ がモノ射とする．$a,b:Z\to FX$ が $F(f)a=F(f)b$ を満たすとき，同型 $v:FW\to Z$ を選ぶ．充満性により $av=F(a'),bv=F(b')$ と書ける．忠実性とモノ射性から $a'=b'$，従って $av=bv$ となり $a=b$．エピ射は双対である．\proofend
+\statement{問}{}対象が二つ，任意の対象対の間の射がちょうど一つの圏が一対象一射の圏と同値だが同型でないことを示せ．
+\statement{問}{}半順序集合の圏同士が同値なら順序同型であることを示せ．
+\statement{問}{}充満忠実な関手の合成も充満忠実であることを示せ．

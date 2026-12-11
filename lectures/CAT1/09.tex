@@ -1,0 +1,51 @@
+\lecture{Yonedaの補題}
+\statement{定義}{}局所小圏 $\mathcal C$ 上の前層とは反変集合値関手 $P:\mathcal C^{\mathrm{op}}\to\mathbf{Set}$ のことである．サイズは，以下の自然変換の集まりが集合として扱える世界を用いる．$h_A=\mathcal C(-,A)$ と略記する．
+\statement{定理}{（Yonedaの補題）}任意の前層 $P$ と対象 $A$ に対して全単射
+\[
+ \operatorname{Nat}(h_A,P)\longrightarrow P(A),
+ \qquad \eta\longmapsto \eta_A(1_A)
+\]
+が存在する．
+\proofhead $x\in P(A)$ を取る．各対象 $X$ について
+\[
+ (\theta^x)_X:\mathcal C(X,A)\to P(X),
+ \qquad f\longmapsto P(f)(x)
+\]
+と定める．$g:Y\to X$ に対して
+\[
+ P(g)((\theta^x)_X(f))
+ =P(g)P(f)(x)=P(fg)(x)
+ =(\theta^x)_Y(fg)
+\]
+だから $\theta^x$ は自然変換である．評価すれば $(\theta^x)_A(1_A)=P(1_A)(x)=x$．逆に自然変換 $\eta$ を取り $x=\eta_A(1_A)$ とおくと，$f:X\to A$ に関する自然性から
+\[
+ \eta_X(f)=\eta_X(h_A(f)(1_A))
+ =P(f)(\eta_A(1_A))=P(f)(x)
+\]
+である．従って $\eta=\theta^x$ であり，二つの写像は互いに逆となる．\proofend
+\statement{命題}{}Yonedaの全単射は $A$ および $P$ に関して自然である．具体的に $g:B\to A$，自然変換 $\beta:P\Rightarrow Q$，$\eta:h_A\Rightarrow P$ に対して
+\[
+ \begin{aligned}
+ (\eta\circ h_g)_B(1_B)&=P(g)(\eta_A(1_A)),\\
+ (\beta\eta)_A(1_A)&=\beta_A(\eta_A(1_A)),
+ \end{aligned}
+\]
+ただし $(h_g)_X(f)=gf$ とする．
+\proofhead 第一式の左辺は $\eta_B(g)$ であるから $\eta$ の自然性を $g$ に適用すればよい．第二式は自然変換の縦合成の定義による．\proofend
+\statement{系}{}自然変換 $\mathcal C(-,A)\Rightarrow\mathcal C(-,B)$ は射 $A\to B$ と一対一に対応し，対応する自然変換は $f\mapsto uf$ である．
+\proofhead $P=h_B$ として補題を適用する．$h_B(A)=\mathcal C(A,B)$ である．この対応は合成と恒等射を保存する．\proofend
+\statement{系}{}対象 $A,B$ が同型であることと，$h_A,h_B$ が自然同型であることは同値である．
+\proofhead 同型 $u:A\to B$ は後合成によって自然同型を与える．逆に自然同型およびその逆に対応する射を $u,v$ とすると，合成との両立および全単射性から $vu=1_A,uv=1_B$ である．従って対象は，それへ向かうすべての射と合成構造によって同型を除いて決まる．\proofend
+\statement{定理}{（双対Yoneda補題）}共変関手 $Q:\mathcal C\to\mathbf{Set}$ について
+\[
+ \operatorname{Nat}(\mathcal C(A,-),Q)\cong Q(A)
+\]
+であり，全単射は恒等射での評価による．
+\proofhead 双対圏にYonedaの補題を適用する．直接には $x\in Q(A)$ に $f:A\to X\mapsto Q(f)(x)$ を対応させる．関手性と自然性により両逆であることは上と同じである．\proofend
+\statement{例題}{}任意の群 $G$ に対し台集合関手 $U:\mathbf{Grp}\to\mathbf{Set}$ は $\mathbf{Grp}(\mathbb Z,-)$ と自然同型である．従って $U\Rightarrow U$ の自然変換は整数 $n$ による $g\mapsto g^n$ に尽きる．
+\solutionhead $f:\mathbb Z\to G\mapsto f(1)$ は全単射であり，群準同型による後合成と両立する．双対Yoneda補題を用いると自然変換は $U(\mathbb Z)=\mathbb Z$ の元に対応する．対応式は準同型 $f$ に $f(n)$ を与える．ここでは各成分が群準同型とは要求していないので，第5回の恒等関手の自然変換と異なり，すべての整数が許される．\proofend
+\statement{例題}{}集合 $A,B$ に対し，任意の集合 $X$ 上の写像集合 $\mathbf{Set}(X,A)$ と $\mathbf{Set}(X,B)$ の間の自然な全単射が存在すれば $A\cong B$ である．
+\solutionhead $X$ による変化と前合成に関する自然性が必要である．前の系により自然全単射は一つの全単射 $A\to B$ から生じる．単なる集合ごとの全単射族では自然性を結論できない．\proofend
+\statement{問}{}$\mathcal C(A,-)\Rightarrow\mathcal C(B,-)$ に対応する射の向きを求めよ．
+\statement{問}{}自然変換 $h_A\Rightarrow P$ が $\eta_A(1_A)$ のみによって決定されることから，その成分が空写像になる場合を考察せよ．
+\statement{問}{}忘却関手 $U:R\text{-}\mathbf{Mod}\to\mathbf{Set}$ の自然変換 $U\Rightarrow U$ を分類せよ．

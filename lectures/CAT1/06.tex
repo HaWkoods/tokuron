@@ -1,0 +1,28 @@
+\lecture{関手圏と自然同型}
+\statement{定義}{}圏 $\mathcal C,\mathcal D$ に対し，関手 $F:\mathcal C\to\mathcal D$ を対象，自然変換を射とする圏を関手圏 $\operatorname{Fun}(\mathcal C,\mathcal D)$ と呼ぶ．サイズは第1回の約束に従う．特に $\mathcal C$ が小圏で $\mathcal D$ が局所小圏なら，関手圏は局所小圏である．
+\proofhead 射の合成と恒等射は第5回の命題によって定める．自然変換は各対象での射の直積の部分集合なので，対象集合が小さければ射の集まりは集合となる．\proofend
+\statement{定義}{}関手圏における同型を自然同型という．第5回の命題より自然変換が自然同型であることと，各成分が同型であることは同値である．
+\statement{命題}{}関手 $K:\mathcal B\to\mathcal C$ と自然変換 $\eta:F\Rightarrow G$ に対し，$(\eta K)_X=\eta_{K(X)}$ は自然変換 $FK\Rightarrow GK$ である．関手 $L:\mathcal D\to\mathcal E$ に対し，$(L\eta)_X=L(\eta_X)$ は自然変換 $LF\Rightarrow LG$ である．
+\proofhead 前者は $K(f)$ に対する自然性である．後者は $\eta$ の自然性の等式に $L$ を適用し，合成の保存を使えばよい．いずれの操作も自然変換の縦合成と恒等自然変換を保存する．\proofend
+\statement{命題}{（自然変換の横合成）}$F,G:\mathcal C\to\mathcal D$，$H,K:\mathcal D\to\mathcal E$ とし，$\alpha:F\Rightarrow G,\beta:H\Rightarrow K$ とする．
+\[
+ (\beta*\alpha)_X=\beta_{G(X)}H(\alpha_X)
+                 =K(\alpha_X)\beta_{F(X)}
+\]
+と定めると $HF\Rightarrow KG$ の自然変換になる．
+\proofhead 二式の一致は $\alpha_X$ に関する $\beta$ の自然性である．$H\alpha:HF\Rightarrow HG$ と $\beta G:HG\Rightarrow KG$ は前の命題により自然変換であり，その縦合成が所要のものとなる．\proofend
+\statement{命題}{（交換律）}$\alpha:F\Rightarrow G,\alpha':G\Rightarrow J$ および $\beta:H\Rightarrow K,\beta':K\Rightarrow L$ に対して
+\[
+ (\beta'\beta)*(\alpha'\alpha)
+   =(\beta'*\alpha')(\beta*\alpha)
+\]
+である．
+\proofhead 右辺の $X$ 成分は
+$\beta'_{JX}K(\alpha'_X)\beta_{GX}H(\alpha_X)$ である．$\beta$ の自然性から $K(\alpha'_X)\beta_{GX}=\beta_{JX}H(\alpha'_X)$．従って右辺は $\beta'_{JX}\beta_{JX}H(\alpha'_X\alpha_X)$ となり，左辺と一致する．\proofend
+\statement{例題}{}有限次元線形空間の圏において恒等関手と二重双対関手は自然同型である．
+\solutionhead 第5回の $J_V$ の自然性を用いる．有限次元では基底を取り，双対基底の評価により $J_V$ が単射である．$V,V^{**}$ は等しい有限次元を持つので全射でもある．自然同型は成分の逆を取って得られる．基底の選択は単射性の証明には使ったが，$J_V$ 自身の定義には使っていない．\proofend
+\statement{例題}{}各有限次元線形空間 $V$ は $V^*$ と同型であるが，これだけでは自然同型の主張にはならない．
+\solutionhead 双対は反変関手であるため，そもそも恒等関手と同じ向きの関手ではない．同型 $V\cong V^*$ を基底ごとに作っても，自然変換の型が一致しない．共変な二重双対に対しては上の自然同型が存在する．\proofend
+\statement{問}{}横合成の結合律を成分ごとの計算で示せ．
+\statement{問}{}自然変換の合成が各成分で同型でも，二つの自然変換がそれぞれ自然同型とは限らない例を定値関手で与えよ．
+\statement{問}{}関手 $K$ による前合成が関手圏間の関手を定めることを確認せよ．
