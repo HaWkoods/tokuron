@@ -3,7 +3,7 @@
   "course_id": "NT",
   "course_title": "整数論Ⅰ",
   "semester": 5,
-  "production_status": "revision_002_preview_published_pending_full_audits",
+  "production_status": "naming_revision_candidate_pending_pdf_inspection",
   "source_path": "lectures/NT/main.tex",
   "source_blob_sha": "dc9d0d58ceee0d6e4a9ae39d9a353909b4f72859",
   "source_files": [
@@ -25,7 +25,7 @@
     },
     {
       "path": "lectures/NT/05.tex",
-      "blob_sha": "bc66782e003cb1547147ee7b970e84fc0a22d758"
+      "blob_sha": "ae242706fe3a6a81de3133c39281d43e7b5b6c33"
     },
     {
       "path": "lectures/NT/06.tex",
@@ -1703,16 +1703,17 @@
       "lecture": 5,
       "number": "5.1",
       "kind": "補題",
-      "title": "奇素数における冪の付値",
-      "full_tex": "\\statement{補題}{（奇素数における冪の付値）} $p$ を奇素数，$v_p(u-1)=s\\ge1$ とする（$u\\ne1$）．正整数 $k$ に対して\n\\[\n v_p(u^k-1)=s+v_p(k).\n\\]\n\\proofhead $u=1+p^s b$ ($p\\nmid b$) と書く．$k$ が $p$ と互いに素なら二項展開の一次項 $kp^sb$ の付値が $s$ で，他の項は $2s$ 以上である．$k=p$ なら一次項の付値は $s+1$ である．中間項は二項係数が $p$ の倍数なので $2s+1$ 以上，最後の項は $ps\\ge s+2$ である．従って $p$ 乗ごとに付値は1増す．$k=p^r m$ ($p\\nmid m$) と分けて結論を得る．\\proofend",
-      "statement_tex": "\\statement{補題}{（奇素数における冪の付値）} $p$ を奇素数，$v_p(u-1)=s\\ge1$ とする（$u\\ne1$）．正整数 $k$ に対して\n\\[\n v_p(u^k-1)=s+v_p(k).\n\\]",
+      "title": "lifting-the-exponent lemma（奇素数の場合）",
+      "full_tex": "\\statement{補題}{（lifting-the-exponent lemma（奇素数の場合））} $p$ を奇素数，$v_p(u-1)=s\\ge1$ とする（$u\\ne1$）．正整数 $k$ に対して\n\\[\n v_p(u^k-1)=s+v_p(k).\n\\]\n\\proofhead $u=1+p^s b$ ($p\\nmid b$) と書く．$k$ が $p$ と互いに素なら二項展開の一次項 $kp^sb$ の付値が $s$ で，他の項は $2s$ 以上である．$k=p$ なら一次項の付値は $s+1$ である．中間項は二項係数が $p$ の倍数なので $2s+1$ 以上，最後の項は $ps\\ge s+2$ である．従って $p$ 乗ごとに付値は1増す．$k=p^r m$ ($p\\nmid m$) と分けて結論を得る．\\proofend",
+      "statement_tex": "\\statement{補題}{（lifting-the-exponent lemma（奇素数の場合））} $p$ を奇素数，$v_p(u-1)=s\\ge1$ とする（$u\\ne1$）．正整数 $k$ に対して\n\\[\n v_p(u^k-1)=s+v_p(k).\n\\]",
       "proof_or_solution_present": true,
       "source_path": "lectures/NT/05.tex",
       "start_line": 3,
       "end_line": 7,
-      "source_blob_sha": "bc66782e003cb1547147ee7b970e84fc0a22d758",
+      "source_blob_sha": "ae242706fe3a6a81de3133c39281d43e7b5b6c33",
       "semantic_review": "pending",
-      "prior_reference_audit": "pending"
+      "prior_reference_audit": "pending",
+      "previous_title": "奇素数における冪の付値"
     },
     {
       "id": "NT-T-5.2",
@@ -1728,7 +1729,7 @@
       "source_path": "lectures/NT/05.tex",
       "start_line": 8,
       "end_line": 13,
-      "source_blob_sha": "bc66782e003cb1547147ee7b970e84fc0a22d758",
+      "source_blob_sha": "ae242706fe3a6a81de3133c39281d43e7b5b6c33",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -1746,7 +1747,7 @@
       "source_path": "lectures/NT/05.tex",
       "start_line": 14,
       "end_line": 14,
-      "source_blob_sha": "bc66782e003cb1547147ee7b970e84fc0a22d758",
+      "source_blob_sha": "ae242706fe3a6a81de3133c39281d43e7b5b6c33",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -1764,7 +1765,7 @@
       "source_path": "lectures/NT/05.tex",
       "start_line": 15,
       "end_line": 16,
-      "source_blob_sha": "bc66782e003cb1547147ee7b970e84fc0a22d758",
+      "source_blob_sha": "ae242706fe3a6a81de3133c39281d43e7b5b6c33",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -1782,7 +1783,7 @@
       "source_path": "lectures/NT/05.tex",
       "start_line": 17,
       "end_line": 22,
-      "source_blob_sha": "bc66782e003cb1547147ee7b970e84fc0a22d758",
+      "source_blob_sha": "ae242706fe3a6a81de3133c39281d43e7b5b6c33",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -1800,7 +1801,7 @@
       "source_path": "lectures/NT/05.tex",
       "start_line": 23,
       "end_line": 23,
-      "source_blob_sha": "bc66782e003cb1547147ee7b970e84fc0a22d758",
+      "source_blob_sha": "ae242706fe3a6a81de3133c39281d43e7b5b6c33",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -1818,7 +1819,7 @@
       "source_path": "lectures/NT/05.tex",
       "start_line": 24,
       "end_line": 25,
-      "source_blob_sha": "bc66782e003cb1547147ee7b970e84fc0a22d758",
+      "source_blob_sha": "ae242706fe3a6a81de3133c39281d43e7b5b6c33",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -1836,7 +1837,7 @@
       "source_path": "lectures/NT/05.tex",
       "start_line": 26,
       "end_line": 26,
-      "source_blob_sha": "bc66782e003cb1547147ee7b970e84fc0a22d758",
+      "source_blob_sha": "ae242706fe3a6a81de3133c39281d43e7b5b6c33",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -1854,7 +1855,7 @@
       "source_path": "lectures/NT/05.tex",
       "start_line": 27,
       "end_line": 27,
-      "source_blob_sha": "bc66782e003cb1547147ee7b970e84fc0a22d758",
+      "source_blob_sha": "ae242706fe3a6a81de3133c39281d43e7b5b6c33",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -1872,7 +1873,7 @@
       "source_path": "lectures/NT/05.tex",
       "start_line": 28,
       "end_line": 29,
-      "source_blob_sha": "bc66782e003cb1547147ee7b970e84fc0a22d758",
+      "source_blob_sha": "ae242706fe3a6a81de3133c39281d43e7b5b6c33",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -1890,7 +1891,7 @@
       "source_path": "lectures/NT/05.tex",
       "start_line": 30,
       "end_line": 30,
-      "source_blob_sha": "bc66782e003cb1547147ee7b970e84fc0a22d758",
+      "source_blob_sha": "ae242706fe3a6a81de3133c39281d43e7b5b6c33",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -1901,16 +1902,17 @@
       "lecture": 5,
       "number": "5.12",
       "kind": "命題",
-      "title": "2進付値の差の冪公式",
-      "full_tex": "\\statement{命題}{（2進付値の差の冪公式）} 奇数 $u,v$ で $u\\ne\\pm v$ とする．正整数 $k$ が奇数なら $v_2(u^k-v^k)=v_2(u-v)$，偶数なら\n\\[\n v_2(u^k-v^k)=v_2(u-v)+v_2(u+v)+v_2(k)-1.\n\\]\n\\proofhead 奇数 $k$ について $(u^k-v^k)/(u-v)$ は奇数個の奇数の和なので奇数である．偶数 $k=2^rm$ ($m$ 奇数) では奇数冪の部分を除去できる．差の平方分解を反復すると最初に $u-v,u+v$ が現れ，以後 $u^{2^j}+v^{2^j}$ ($1\\le j<r$) は法8で2に等しいので2進付値は1となる．全因子の付値を足せば公式を得る．\\proofend",
-      "statement_tex": "\\statement{命題}{（2進付値の差の冪公式）} 奇数 $u,v$ で $u\\ne\\pm v$ とする．正整数 $k$ が奇数なら $v_2(u^k-v^k)=v_2(u-v)$，偶数なら\n\\[\n v_2(u^k-v^k)=v_2(u-v)+v_2(u+v)+v_2(k)-1.\n\\]",
+      "title": "lifting-the-exponent lemma（2進付値の場合）",
+      "full_tex": "\\statement{命題}{（lifting-the-exponent lemma（2進付値の場合））} 奇数 $u,v$ で $u\\ne\\pm v$ とする．正整数 $k$ が奇数なら $v_2(u^k-v^k)=v_2(u-v)$，偶数なら\n\\[\n v_2(u^k-v^k)=v_2(u-v)+v_2(u+v)+v_2(k)-1.\n\\]\n\\proofhead 奇数 $k$ について $(u^k-v^k)/(u-v)$ は奇数個の奇数の和なので奇数である．偶数 $k=2^rm$ ($m$ 奇数) では奇数冪の部分を除去できる．差の平方分解を反復すると最初に $u-v,u+v$ が現れ，以後 $u^{2^j}+v^{2^j}$ ($1\\le j<r$) は法8で2に等しいので2進付値は1となる．全因子の付値を足せば公式を得る．\\proofend",
+      "statement_tex": "\\statement{命題}{（lifting-the-exponent lemma（2進付値の場合））} 奇数 $u,v$ で $u\\ne\\pm v$ とする．正整数 $k$ が奇数なら $v_2(u^k-v^k)=v_2(u-v)$，偶数なら\n\\[\n v_2(u^k-v^k)=v_2(u-v)+v_2(u+v)+v_2(k)-1.\n\\]",
       "proof_or_solution_present": true,
       "source_path": "lectures/NT/05.tex",
       "start_line": 31,
       "end_line": 35,
-      "source_blob_sha": "bc66782e003cb1547147ee7b970e84fc0a22d758",
+      "source_blob_sha": "ae242706fe3a6a81de3133c39281d43e7b5b6c33",
       "semantic_review": "pending",
-      "prior_reference_audit": "pending"
+      "prior_reference_audit": "pending",
+      "previous_title": "2進付値の差の冪公式"
     },
     {
       "id": "NT-W-5.13",
@@ -1926,7 +1928,7 @@
       "source_path": "lectures/NT/05.tex",
       "start_line": 36,
       "end_line": 36,
-      "source_blob_sha": "bc66782e003cb1547147ee7b970e84fc0a22d758",
+      "source_blob_sha": "ae242706fe3a6a81de3133c39281d43e7b5b6c33",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -1944,7 +1946,7 @@
       "source_path": "lectures/NT/05.tex",
       "start_line": 37,
       "end_line": 37,
-      "source_blob_sha": "bc66782e003cb1547147ee7b970e84fc0a22d758",
+      "source_blob_sha": "ae242706fe3a6a81de3133c39281d43e7b5b6c33",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -1962,7 +1964,7 @@
       "source_path": "lectures/NT/05.tex",
       "start_line": 38,
       "end_line": 38,
-      "source_blob_sha": "bc66782e003cb1547147ee7b970e84fc0a22d758",
+      "source_blob_sha": "ae242706fe3a6a81de3133c39281d43e7b5b6c33",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -4576,5 +4578,39 @@
     "published_pdf_blob_sha": "325f5d3e6db4c0dcd912c235e50b27a0ddcd1e6b",
     "local_pdf_blob_sha": "325f5d3e6db4c0dcd912c235e50b27a0ddcd1e6b",
     "published_as": "初稿確認版・執筆中"
+  },
+  "naming_revision": {
+    "status": "candidate_pending_pdf_inspection",
+    "source_commit": "69a5275179d7fbf0cdb4db8105876656c424b642",
+    "changes": [
+      [
+        "NT-L-5.1",
+        "奇素数における冪の付値",
+        "lifting-the-exponent lemma（奇素数の場合）"
+      ],
+      [
+        "NT-P-5.12",
+        "2進付値の差の冪公式",
+        "lifting-the-exponent lemma（2進付値の場合）"
+      ]
+    ],
+    "mathematical_content_unchanged": true,
+    "knowledge_ids_unchanged": true,
+    "previous_ledger_blob": "b9aa452263efd71c6aa9216bc2f35583ca08398a",
+    "previous_pdf_review": {
+      "status": "revision_002_reviewed_preview_published",
+      "pages": 31,
+      "paper": "A4",
+      "path": "verification/pdf-candidates/NT-revision-002.pdf",
+      "blob_sha": "77999494bdc678a969bb6c3f63320a605e8acbaf",
+      "bytes": 376012,
+      "common_preamble_sha": "862e56b39be02b6168faec09688a232c9bd5b9fe",
+      "common_layout_sha": "b21c84b7a3940f22c1c9ff56be678cc26b07c7de",
+      "notes": "pLaTeX four passes, dvipdfmx Harano Aji map; 31 pages rendered and visually reviewed; final TOC page re-inspected, pages 2–31 pixel-identical to inspected renders; fonts embedded; font size substitution warnings; no Lean execution or independent mathematical review.",
+      "published_path": "docs/pdf-revised/NT.pdf",
+      "published_pdf_blob_sha": "77999494bdc678a969bb6c3f63320a605e8acbaf",
+      "local_pdf_blob_sha": "77999494bdc678a969bb6c3f63320a605e8acbaf",
+      "published_as": "第2稿・改訂確認版・執筆中"
+    }
   }
 }

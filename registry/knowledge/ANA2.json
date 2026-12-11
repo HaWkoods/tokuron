@@ -2,7 +2,7 @@
   "course_id": "ANA2",
   "title": "解析学Ⅱ",
   "semester": 4,
-  "production_status": "expansion_preview_published_pending_full_audits",
+  "production_status": "naming_revision_candidate_pending_pdf_inspection",
   "source_files": [
     {
       "path": "verification/drafts/ANA2-next/01.tex",
@@ -54,7 +54,7 @@
     },
     {
       "path": "verification/drafts/ANA2-next/13.tex",
-      "blob_sha": "354cea8f61c1e2db4fba58594b3768e2bb25f5e1"
+      "blob_sha": "75dd03ad0413c4c7787530982795b30cb7fd46fe"
     },
     {
       "path": "verification/drafts/ANA2-next/14.tex",
@@ -86,7 +86,7 @@
     }
   ],
   "source_blob_sha": "9b8a543215a8e9ff062a7e5dfa2155d4170dbbba",
-  "source_commit": "a7eae9b62ccc5fe822852a74ab41ec50fcb00278",
+  "source_commit": "69a5275179d7fbf0cdb4db8105876656c424b642",
   "lectures": [
     {
       "lecture": 1,
@@ -5017,7 +5017,7 @@
       "proof_or_solution_tex": "固定した $x$ について可測性は $f^{-1}(B)$ の切断の可測性による．指示関数 $f=\\ind_E$ に対しては第12回の積測度の構成そのものである．非負単関数の場合は有限和で成立し，一般の $f$ に対しては単関数 $s_n\\uparrow f$ を選ぶ．各切断で単調収束定理を適用すると $\\int_Y s_n(x,y)\\dd\\nu(y)\\uparrow\\int_Y f(x,y)\\dd\\nu(y)$ なので内側の積分は可測．さらに外側の積分と積空間上の積分で単調収束を使えば第一の等号を得る．第二の等号も同様である．積分値は無限でもよい．\\proofend",
       "source": {
         "path": "verification/drafts/ANA2-next/13.tex",
-        "blob_sha": "354cea8f61c1e2db4fba58594b3768e2bb25f5e1",
+        "blob_sha": "75dd03ad0413c4c7787530982795b30cb7fd46fe",
         "first_line": 2,
         "last_line": 8
       },
@@ -5048,7 +5048,7 @@
       "proof_or_solution_tex": "$|f|$ に Tonelli を適用すると，内側の絶対値積分の積分は有限である．第7回の判定により内側の絶対値積分は a.e. 有限である．その例外集合は可測零集合．実数値の場合は $f^+,f^-$ に Tonelli を適用し，それぞれの積分が有限なので両等式を引き算できる．内側の符号付き積分は二つの非負可測関数の差を例外集合上で0にしたものであり，可測かつ積分の絶対値評価により可積分である．複素数値の場合は実虚成分に適用する．\\proofend",
       "source": {
         "path": "verification/drafts/ANA2-next/13.tex",
-        "blob_sha": "354cea8f61c1e2db4fba58594b3768e2bb25f5e1",
+        "blob_sha": "75dd03ad0413c4c7787530982795b30cb7fd46fe",
         "first_line": 9,
         "last_line": 10
       },
@@ -5079,7 +5079,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "verification/drafts/ANA2-next/13.tex",
-        "blob_sha": "354cea8f61c1e2db4fba58594b3768e2bb25f5e1",
+        "blob_sha": "75dd03ad0413c4c7787530982795b30cb7fd46fe",
         "first_line": 11,
         "last_line": 11
       },
@@ -5101,7 +5101,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "verification/drafts/ANA2-next/13.tex",
-        "blob_sha": "354cea8f61c1e2db4fba58594b3768e2bb25f5e1",
+        "blob_sha": "75dd03ad0413c4c7787530982795b30cb7fd46fe",
         "first_line": 12,
         "last_line": 16
       },
@@ -5123,7 +5123,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "verification/drafts/ANA2-next/13.tex",
-        "blob_sha": "354cea8f61c1e2db4fba58594b3768e2bb25f5e1",
+        "blob_sha": "75dd03ad0413c4c7787530982795b30cb7fd46fe",
         "first_line": 17,
         "last_line": 17
       },
@@ -5139,19 +5139,20 @@
       "number": "13.6",
       "kind": "定理",
       "environment": "st",
-      "title": "層別積分公式",
+      "title": "layer-cake representation",
       "status": "draft_pending_independent_semantic_review",
       "statement_tex": "非負可測関数 $h$ に対して $\\mu$ が $\\sigma$ 有限なら\n\\[\n \\int_X h\\dd\\mu=\\int_0^\\infty\\mu(\\{x:h(x)>t\\})\\dd\\lambda_B(t).\n\\]\n",
       "proof_or_solution_tex": "$E=\\{(x,t):0<t<h(x)\\}$ は積可測である．例えば $t<h(x)$ は $t<r<h(x)$ となる有理数 $r$ が存在することと同値なので可算和で表される．$\\ind_E$ に Tonelli を適用する．$x$ 固定の切断の長さは $h(x)$，$t$ 固定の切断の測度は右辺の被積分関数となる．\\proofend",
       "source": {
         "path": "verification/drafts/ANA2-next/13.tex",
-        "blob_sha": "354cea8f61c1e2db4fba58594b3768e2bb25f5e1",
+        "blob_sha": "75dd03ad0413c4c7787530982795b30cb7fd46fe",
         "first_line": 18,
         "last_line": 22
       },
       "prior_knowledge_ids": [],
       "explicit_refs": [],
-      "formal_status": "not_individually_reconciled"
+      "formal_status": "not_individually_reconciled",
+      "previous_title": "層別積分公式"
     },
     {
       "id": "ANA2-W-13.7",
@@ -5163,11 +5164,11 @@
       "environment": "st",
       "title": "分布による積分",
       "status": "draft_pending_independent_semantic_review",
-      "statement_tex": "$h(x)=x^{-p}$ ($0<x\\le1$，$p>0$) とする．$t\\le1$ なら $\\lambda(\\{h>t\\})=1$，$t>1$ なら $t^{-1/p}$ である（端点は無視できる）．従って層別積分公式と広義積分の計算により $\\int_0^1x^{-p}=1/(1-p)$ ($p<1$)，$p\\ge1$ なら $\\infty$．",
+      "statement_tex": "$h(x)=x^{-p}$ ($0<x\\le1$，$p>0$) とする．$t\\le1$ なら $\\lambda(\\{h>t\\})=1$，$t>1$ なら $t^{-1/p}$ である（端点は無視できる）．従ってlayer-cake representationと広義積分の計算により $\\int_0^1x^{-p}=1/(1-p)$ ($p<1$)，$p\\ge1$ なら $\\infty$．",
       "proof_or_solution_tex": null,
       "source": {
         "path": "verification/drafts/ANA2-next/13.tex",
-        "blob_sha": "354cea8f61c1e2db4fba58594b3768e2bb25f5e1",
+        "blob_sha": "75dd03ad0413c4c7787530982795b30cb7fd46fe",
         "first_line": 23,
         "last_line": 23
       },
@@ -5189,7 +5190,7 @@
       "proof_or_solution_tex": "可測代表を選ぶと $(x,y)\\mapsto f(x-y)g(y)$ は Borel 可測．Tonelli と平行移動不変性，像測度に関する積分変換により\n\\[\n \\int_\\R\\int_\\R|f(x-y)g(y)|\\dd\\lambda_B(x)\\dd\\lambda_B(y)\n =\\int_\\R |g(y)|\\|f\\|_1\\dd\\lambda_B(y)<\\infty.\n\\]\nFubini と積分の絶対値評価から結論が従う．代表を変えても同じ評価を差に適用すれば $L^1$ の元は変わらない．\\proofend",
       "source": {
         "path": "verification/drafts/ANA2-next/13.tex",
-        "blob_sha": "354cea8f61c1e2db4fba58594b3768e2bb25f5e1",
+        "blob_sha": "75dd03ad0413c4c7787530982795b30cb7fd46fe",
         "first_line": 24,
         "last_line": 34
       },
@@ -5211,7 +5212,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "verification/drafts/ANA2-next/13.tex",
-        "blob_sha": "354cea8f61c1e2db4fba58594b3768e2bb25f5e1",
+        "blob_sha": "75dd03ad0413c4c7787530982795b30cb7fd46fe",
         "first_line": 35,
         "last_line": 41
       },
@@ -5233,7 +5234,7 @@
       "proof_or_solution_tex": "両方の畳み込みが定義できる $x$ の集合は全測度を持つ．第11回の $y\\mapsto x-y$ による積分変換を用いれば，そのような $x$ について\n\\[\n \\int f(x-y)g(y)\\dd y=\\int f(z)g(x-z)\\dd z.\n\\]\n従って a.e. 等しく，$L^1$ の元として一致する．\\proofend",
       "source": {
         "path": "verification/drafts/ANA2-next/13.tex",
-        "blob_sha": "354cea8f61c1e2db4fba58594b3768e2bb25f5e1",
+        "blob_sha": "75dd03ad0413c4c7787530982795b30cb7fd46fe",
         "first_line": 42,
         "last_line": 47
       },
@@ -5255,7 +5256,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "verification/drafts/ANA2-next/13.tex",
-        "blob_sha": "354cea8f61c1e2db4fba58594b3768e2bb25f5e1",
+        "blob_sha": "75dd03ad0413c4c7787530982795b30cb7fd46fe",
         "first_line": 48,
         "last_line": 48
       },
@@ -5277,7 +5278,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "verification/drafts/ANA2-next/13.tex",
-        "blob_sha": "354cea8f61c1e2db4fba58594b3768e2bb25f5e1",
+        "blob_sha": "75dd03ad0413c4c7787530982795b30cb7fd46fe",
         "first_line": 49,
         "last_line": 49
       },
@@ -5299,7 +5300,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "verification/drafts/ANA2-next/13.tex",
-        "blob_sha": "354cea8f61c1e2db4fba58594b3768e2bb25f5e1",
+        "blob_sha": "75dd03ad0413c4c7787530982795b30cb7fd46fe",
         "first_line": 50,
         "last_line": 50
       },
@@ -6339,5 +6340,33 @@
     "run_id": 48785188217,
     "artifact_id": 16522404594,
     "notes": "取得したPDFの実測・全頁縮小目視・フォント全埋込・付属ログの未解決参照・欠字・Overfull/Underfullなしを確認。独立数学査読・Lean全対象検証・先行参照意味照合は未完了。"
+  },
+  "naming_revision": {
+    "status": "candidate_pending_pdf_inspection",
+    "source_commit": "69a5275179d7fbf0cdb4db8105876656c424b642",
+    "changes": [
+      [
+        "ANA2-T-13.6",
+        "層別積分公式",
+        "layer-cake representation"
+      ]
+    ],
+    "mathematical_content_unchanged": true,
+    "knowledge_ids_unchanged": true,
+    "previous_ledger_blob": "232a36ec124ba730fc5b1bf075380275180ed9f8",
+    "previous_pdf_review": {
+      "status": "expansion_preview_published_pending_full_audits",
+      "pages": 37,
+      "paper": "A4",
+      "bytes": 423120,
+      "path": "verification/pdf-candidates/ANA2-expansion-latest.pdf",
+      "blob_sha": "8850192ad72c6f4b4682720c600265810fe56bcb",
+      "published_path": "docs/pdf-revised/ANA2.pdf",
+      "published_pdf_blob_sha": "8850192ad72c6f4b4682720c600265810fe56bcb",
+      "published_as": "基礎事項増補確認版・執筆中",
+      "run_id": 48785188217,
+      "artifact_id": 16522404594,
+      "notes": "取得したPDFの実測・全頁縮小目視・フォント全埋込・付属ログの未解決参照・欠字・Overfull/Underfullなしを確認。独立数学査読・Lean全対象検証・先行参照意味照合は未完了。"
+    }
   }
 }

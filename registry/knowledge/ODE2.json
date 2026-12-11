@@ -3,7 +3,7 @@
   "course_id": "ODE2",
   "course_title": "常微分方程式論Ⅱ",
   "semester": 4,
-  "production_status": "revision_002_preview_published_pending_full_audits",
+  "production_status": "naming_revision_candidate_pending_pdf_inspection",
   "source_path": "lectures/ODE2/main.tex",
   "source_blob_sha": "2c22a880f01576a7266fe807aab9ec523255c3a1",
   "source_files": [
@@ -65,7 +65,7 @@
     },
     {
       "path": "lectures/ODE2/15.tex",
-      "blob_sha": "6b14c67a3c82277d23ecaf37bfba0a043ebbd04f"
+      "blob_sha": "3895b27db9a8a2f1d35a54c64be03de2e96e0af5"
     }
   ],
   "numbering": "lecture.shared_statement_counter",
@@ -3610,7 +3610,7 @@
       "source_path": "lectures/ODE2/15.tex",
       "start_line": 3,
       "end_line": 3,
-      "source_blob_sha": "6b14c67a3c82277d23ecaf37bfba0a043ebbd04f",
+      "source_blob_sha": "3895b27db9a8a2f1d35a54c64be03de2e96e0af5",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -3628,7 +3628,7 @@
       "source_path": "lectures/ODE2/15.tex",
       "start_line": 4,
       "end_line": 5,
-      "source_blob_sha": "6b14c67a3c82277d23ecaf37bfba0a043ebbd04f",
+      "source_blob_sha": "3895b27db9a8a2f1d35a54c64be03de2e96e0af5",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -3639,16 +3639,17 @@
       "lecture": 15,
       "number": "15.3",
       "kind": "定理",
-      "title": "正則点での流れの局所直線化",
-      "full_tex": "\\statement{定理}{（正則点での流れの局所直線化）} $f$ は $C^1$ 級で $f(p)\\ne0$ とする．$f(p)$ を補う $n-1$ 本のベクトルを列にもつ行列を $B$ とし，$H(t,u)=\\varphi_t(p+Bu)$ とおく．原点の十分小さい近傍で $H$ は $C^1$ 級微分同相であり，この座標では微分方程式は $t'=1,u'=0$ となる．\n\\proofhead 第6回の初期値微分と時間微分は連続なので $H$ は $C^1$ 級である．原点で $DH(0,0)=(f(p)\\mid B)$ は可逆であり，微分積分学 II「逆関数定理」を適用する．流れの合成則により $\\varphi_s(H(t,u))=H(t+s,u)$ が両辺の定義される十分小さい範囲で成立する．$s=0$ で微分すれば $DH(t,u)(1,0)=f(H(t,u))$ が得られる．逆座標での表示が従う．\\proofend",
-      "statement_tex": "\\statement{定理}{（正則点での流れの局所直線化）} $f$ は $C^1$ 級で $f(p)\\ne0$ とする．$f(p)$ を補う $n-1$ 本のベクトルを列にもつ行列を $B$ とし，$H(t,u)=\\varphi_t(p+Bu)$ とおく．原点の十分小さい近傍で $H$ は $C^1$ 級微分同相であり，この座標では微分方程式は $t'=1,u'=0$ となる．",
+      "title": "flow-box theorem（Euclid空間）",
+      "full_tex": "\\statement{定理}{（flow-box theorem（Euclid空間））} $f$ は $C^1$ 級で $f(p)\\ne0$ とする．$f(p)$ を補う $n-1$ 本のベクトルを列にもつ行列を $B$ とし，$H(t,u)=\\varphi_t(p+Bu)$ とおく．原点の十分小さい近傍で $H$ は $C^1$ 級微分同相であり，この座標では微分方程式は $t'=1,u'=0$ となる．\n\\proofhead 第6回の初期値微分と時間微分は連続なので $H$ は $C^1$ 級である．原点で $DH(0,0)=(f(p)\\mid B)$ は可逆であり，微分積分学 II「逆関数定理」を適用する．流れの合成則により $\\varphi_s(H(t,u))=H(t+s,u)$ が両辺の定義される十分小さい範囲で成立する．$s=0$ で微分すれば $DH(t,u)(1,0)=f(H(t,u))$ が得られる．逆座標での表示が従う．\\proofend",
+      "statement_tex": "\\statement{定理}{（flow-box theorem（Euclid空間））} $f$ は $C^1$ 級で $f(p)\\ne0$ とする．$f(p)$ を補う $n-1$ 本のベクトルを列にもつ行列を $B$ とし，$H(t,u)=\\varphi_t(p+Bu)$ とおく．原点の十分小さい近傍で $H$ は $C^1$ 級微分同相であり，この座標では微分方程式は $t'=1,u'=0$ となる．",
       "proof_or_solution_present": true,
       "source_path": "lectures/ODE2/15.tex",
       "start_line": 6,
       "end_line": 7,
-      "source_blob_sha": "6b14c67a3c82277d23ecaf37bfba0a043ebbd04f",
+      "source_blob_sha": "3895b27db9a8a2f1d35a54c64be03de2e96e0af5",
       "semantic_review": "pending",
-      "prior_reference_audit": "pending"
+      "prior_reference_audit": "pending",
+      "previous_title": "正則点での流れの局所直線化"
     },
     {
       "id": "ODE2-T-15.4",
@@ -3664,7 +3665,7 @@
       "source_path": "lectures/ODE2/15.tex",
       "start_line": 8,
       "end_line": 11,
-      "source_blob_sha": "6b14c67a3c82277d23ecaf37bfba0a043ebbd04f",
+      "source_blob_sha": "3895b27db9a8a2f1d35a54c64be03de2e96e0af5",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -3682,7 +3683,7 @@
       "source_path": "lectures/ODE2/15.tex",
       "start_line": 12,
       "end_line": 16,
-      "source_blob_sha": "6b14c67a3c82277d23ecaf37bfba0a043ebbd04f",
+      "source_blob_sha": "3895b27db9a8a2f1d35a54c64be03de2e96e0af5",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -3700,7 +3701,7 @@
       "source_path": "lectures/ODE2/15.tex",
       "start_line": 17,
       "end_line": 18,
-      "source_blob_sha": "6b14c67a3c82277d23ecaf37bfba0a043ebbd04f",
+      "source_blob_sha": "3895b27db9a8a2f1d35a54c64be03de2e96e0af5",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -3718,7 +3719,7 @@
       "source_path": "lectures/ODE2/15.tex",
       "start_line": 19,
       "end_line": 22,
-      "source_blob_sha": "6b14c67a3c82277d23ecaf37bfba0a043ebbd04f",
+      "source_blob_sha": "3895b27db9a8a2f1d35a54c64be03de2e96e0af5",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -3736,7 +3737,7 @@
       "source_path": "lectures/ODE2/15.tex",
       "start_line": 23,
       "end_line": 25,
-      "source_blob_sha": "6b14c67a3c82277d23ecaf37bfba0a043ebbd04f",
+      "source_blob_sha": "3895b27db9a8a2f1d35a54c64be03de2e96e0af5",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -3754,7 +3755,7 @@
       "source_path": "lectures/ODE2/15.tex",
       "start_line": 26,
       "end_line": 27,
-      "source_blob_sha": "6b14c67a3c82277d23ecaf37bfba0a043ebbd04f",
+      "source_blob_sha": "3895b27db9a8a2f1d35a54c64be03de2e96e0af5",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -3772,7 +3773,7 @@
       "source_path": "lectures/ODE2/15.tex",
       "start_line": 28,
       "end_line": 28,
-      "source_blob_sha": "6b14c67a3c82277d23ecaf37bfba0a043ebbd04f",
+      "source_blob_sha": "3895b27db9a8a2f1d35a54c64be03de2e96e0af5",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -3790,7 +3791,7 @@
       "source_path": "lectures/ODE2/15.tex",
       "start_line": 29,
       "end_line": 32,
-      "source_blob_sha": "6b14c67a3c82277d23ecaf37bfba0a043ebbd04f",
+      "source_blob_sha": "3895b27db9a8a2f1d35a54c64be03de2e96e0af5",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -3808,7 +3809,7 @@
       "source_path": "lectures/ODE2/15.tex",
       "start_line": 33,
       "end_line": 35,
-      "source_blob_sha": "6b14c67a3c82277d23ecaf37bfba0a043ebbd04f",
+      "source_blob_sha": "3895b27db9a8a2f1d35a54c64be03de2e96e0af5",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -3826,7 +3827,7 @@
       "source_path": "lectures/ODE2/15.tex",
       "start_line": 36,
       "end_line": 36,
-      "source_blob_sha": "6b14c67a3c82277d23ecaf37bfba0a043ebbd04f",
+      "source_blob_sha": "3895b27db9a8a2f1d35a54c64be03de2e96e0af5",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -3844,7 +3845,7 @@
       "source_path": "lectures/ODE2/15.tex",
       "start_line": 37,
       "end_line": 42,
-      "source_blob_sha": "6b14c67a3c82277d23ecaf37bfba0a043ebbd04f",
+      "source_blob_sha": "3895b27db9a8a2f1d35a54c64be03de2e96e0af5",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -3862,7 +3863,7 @@
       "source_path": "lectures/ODE2/15.tex",
       "start_line": 43,
       "end_line": 43,
-      "source_blob_sha": "6b14c67a3c82277d23ecaf37bfba0a043ebbd04f",
+      "source_blob_sha": "3895b27db9a8a2f1d35a54c64be03de2e96e0af5",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -3880,7 +3881,7 @@
       "source_path": "lectures/ODE2/15.tex",
       "start_line": 44,
       "end_line": 44,
-      "source_blob_sha": "6b14c67a3c82277d23ecaf37bfba0a043ebbd04f",
+      "source_blob_sha": "3895b27db9a8a2f1d35a54c64be03de2e96e0af5",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -3898,7 +3899,7 @@
       "source_path": "lectures/ODE2/15.tex",
       "start_line": 45,
       "end_line": 45,
-      "source_blob_sha": "6b14c67a3c82277d23ecaf37bfba0a043ebbd04f",
+      "source_blob_sha": "3895b27db9a8a2f1d35a54c64be03de2e96e0af5",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     }
@@ -4295,5 +4296,34 @@
     "pages": 34,
     "paper": "A4",
     "status": "revision_002_preview_published"
+  },
+  "naming_revision": {
+    "status": "candidate_pending_pdf_inspection",
+    "source_commit": "69a5275179d7fbf0cdb4db8105876656c424b642",
+    "changes": [
+      [
+        "ODE2-T-15.3",
+        "正則点での流れの局所直線化",
+        "flow-box theorem（Euclid空間）"
+      ]
+    ],
+    "mathematical_content_unchanged": true,
+    "knowledge_ids_unchanged": true,
+    "previous_ledger_blob": "262df1fee826e59752ba3c50c73a5e5b6379b037",
+    "previous_pdf_review": {
+      "status": "revision_002_reviewed_preview_published",
+      "pages": 34,
+      "paper": "A4",
+      "path": "verification/pdf-candidates/ODE2-revision-002.pdf",
+      "blob_sha": "23ba77e6fdcf4186218f8690941aa1feee6d0edb",
+      "bytes": 479173,
+      "notes": "pLaTeX twice, dvipdfmx Harano Aji map, 34 pages rendered at 85 dpi and thumbnail review, fonts embedded; final page has white space; full semantic audit pending",
+      "common_preamble_sha": "862e56b39be02b6168faec09688a232c9bd5b9fe",
+      "common_layout_sha": "b21c84b7a3940f22c1c9ff56be678cc26b07c7de",
+      "published_path": "docs/pdf-revised/ODE2.pdf",
+      "published_pdf_blob_sha": "23ba77e6fdcf4186218f8690941aa1feee6d0edb",
+      "local_pdf_blob_sha": "23ba77e6fdcf4186218f8690941aa1feee6d0edb",
+      "published_as": "第2稿・改訂確認版・執筆中"
+    }
   }
 }
