@@ -476,6 +476,11 @@ K_n\subset\Int K_{n+1},\qquad X=\bigcup_n\Int K_n
 \begin{proof} 集積点がないと仮定すれば，各点 $x$ に対して $A\setminus\{x\}$ と交わらない開近傍が存在する．これらの有限部分被覆を選ぶと，$A$ は有限個の点に含まれることになり矛盾する．\end{proof}
 \begin{problem}[相対コンパクト性] $\R^n$ の開集合 $U$ において，相対コンパクトな部分集合 $A$ が $\R^n$ で有界であることを示せ．逆が成立しない例を与えよ．\end{problem}
 
+
+
+\begin{pr}[コンパクト台の関数の演算] $C_c(X,\F)$ は加法，スカラー倍および積について閉じている．\end{pr}
+\begin{proof} 台の演算法則（命題\ref{supportops}）により，和の台は二つのコンパクトな台の和に含まれ，積の台もその和に含まれる．台は閉集合であるからコンパクト集合の閉部分集合としてコンパクトである．スカラー倍についても台は元の台に含まれる．連続性は連続関数の演算から従う．\end{proof}
+
 \lec{積のコンパクト性}\label{l12}
 有限積のコンパクト性だけでは無限積の場合を扱えない．閉集合族の有限交叉性を超フィルターの収束と結びつけ，積位相の有限成分条件を利用する．
 
@@ -539,6 +544,11 @@ W_n=\Int K_{n+1}\setminus K_{n-2}\quad(n\ge1)
 \begin{thm}[一般の連続な1の分割の存在]\label{parapartition} パラコンパクトHausdorff空間 $X$ の任意の開被覆 $(U_a)$ に従属する連続な1の分割が存在する．\end{thm}
 \begin{proof} 正則性により各点 $x$ に開近傍 $G_x$ を $\cl{G_x}\subset U_{a(x)}$ となるように選ぶ．その局所有限開細分 $(V_i)$ を取れば $\cl{V_i}\subset U_{a(i)}$ であり，閉包の族も局所有限である．もう一度正則性とパラコンパクト性を用いて開被覆 $(W_j)$ を局所有限で $\cl{W_j}\subset V_{i(j)}$ となるように取る．各 $i$ について $A_i=\bigcup_{j:i(j)=i}\cl{W_j}$ とする．局所有限性から $A_i$ は閉，$A_i\subset V_i$，かつ $(A_i)$ は被覆である．正規性と Urysohn の補題により $A_i$ 上1，$X\setminus V_i$ 上0となる連続写像 $b_i:X\to[0,1]$ が存在する．台は $\cl{V_i}\subset U_{a(i)}$ に含まれるので局所有限である．連続な和 $s=\sum_i b_i$ は全点で1以上であり，$\rho_i=b_i/s$ は所望の1の分割である．\end{proof}
 
+
+
+\begin{pr}[閉グラフとコンパクト因子]\label{closedgraph} $Y$ がHausdorff空間なら連続写像 $f:X\to Y$ のグラフ $\Gamma_f=\{(x,f(x)):x\in X\}$ は閉集合である．逆に $Y$ がコンパクトなら，グラフが閉である写像 $f:X\to Y$ は連続である．\end{pr}
+\begin{proof} $(x,y)\mapsto(f(x),y)$ は連続で，グラフは $Y$ の対角集合の逆像である．逆の主張のため，コンパクト空間 $K$ に対し射影 $\pi_X:X\times K\to X$ が閉写像であることを示す．閉集合 $F\subset X\times K$ に対し $x\notin\pi_X(F)$ なら $\{x\}\times K\subset (X\times K)\setminus F$ であり，管状近傍の結果（例題\ref{rectangle}）から $x$ の開近傍 $V$ で $V\times K$ が $F$ と交わらないものが得られる．従って射影像は閉である．閉集合 $B\subset Y$ に対し $f^{-1}(B)=\pi_X(\Gamma_f\cap(X\times B))$ は閉となるので $f$ は連続である．\end{proof}
+
 \lec{距離空間の完備性とコンパクト性}\label{l13}
 距離空間ではコンパクト性を点列の収束や距離による有限被覆に言い換えられる．完備性と全有界性の役割を区別して，これらの条件の同値性を示す．
 
@@ -583,7 +593,7 @@ d(y_{n_j},x)\le d(y_{n_j},x_{n_j})+d(x_{n_j},x)\to0
 \noindent\textbf{発展事項}\par
 \begin{pr}[一様連続写像によるCauchy列の保存]\label{lipuniform} 一様連続写像は Cauchy 列を Cauchy 列に移す．\end{pr}
 \begin{proof} 一様連続性の $\delta$ を選ぶと，十分後の二項の距離は $\delta$ 未満であり，従って像の距離は $\varepsilon$ 未満となる．\end{proof}
-\begin{thm}[Lebesgue数の補題]\label{lebesguenumber} コンパクト距離空間 $K$ の任意の開被覆に対して，ある $\delta>0$ が存在し，直径が $\delta$ 未満の任意の非空部分集合は被覆のある元に含まれる．\end{thm}
+\begin{thm}[Lebesgue数の補題]\label{lebesguenumber} コンパクト距離空間 $K$ の任意の開被覆に対して，ある $\delta>0$ が存在し，直径が $\delta$ 未満の任意の非空部分集合は被覆のある元に含まれる．ここで非空集合 $A$ の直径は $\sup\{d(x,y):x,y\in A\}$ である．\end{thm}
 \begin{proof} 空空間の場合は任意の正数でよい．各 $x\in K$ に対し $B(x,2r_x)$ がある被覆の元に含まれるよう $r_x>0$ を取る．$B(x,r_x)$ の有限部分被覆を選び，対応する半径の最小値を $\delta$ とする．直径 $\delta$ 未満の非空集合 $A$ から $a$ を取り，$a\in B(x_j,r_j)$ を選べば任意の $b\in A$ に対し $d(x_j,b)<r_j+\delta\le2r_j$ となる．\end{proof}
 \begin{pr}[コンパクト集合の一様近傍]\label{compactthickening} 距離空間の非空コンパクト集合 $K$ と開集合 $U$ が $K\subset U$ を満たすなら，ある $r>0$ に対して $\{x:d(x,K)\le r\}\subset U$ となる．特に $X=\R^n$ ならこの閉近傍はコンパクトである．\end{pr}
 \begin{proof} 各 $a\in K$ に対し $B(a,3r_a)\subset U$ となる $r_a>0$ を取り，$B(a,r_a)$ の有限部分被覆を選ぶ．その半径の最小値の半分を $r$ とする．$d(x,K)\le r$ ならある $a\in K$ に対し $d(x,a)<2r$ となるので，$a\in B(a_j,r_j)$ を選べば $x\in B(a_j,3r_j)\subset U$ である．距離関数の連続性から閉集合であり，Euclid空間では $K$ の有界性から有界であるので Heine--Borel の定理を適用できる．\end{proof}
@@ -607,6 +617,11 @@ $\widehat X$ の Cauchy 列 $(p_n)$ に対し $\widehat d(p_n,j(a_n))<1/n$ と�
 
 \begin{pr}[コンパクト集合と閉集合の距離] 距離空間の互いに素な非空コンパクト集合 $K$ と非空閉集合 $F$ に対し $d(K,F)>0$ である．\end{pr}
 \begin{proof} 命題\ref{compactthickening}を $U=X\setminus F$ に適用する．得られる $r>0$ に対して $F$ の任意の点は $K$ からの距離が $r$ より大きい．従って $d(K,F)\ge r>0$．\end{proof}
+
+
+
+\begin{cor}[Euclid空間の局所コンパクト性] $\R^n$ の任意の開集合は局所コンパクトかつ $\sigma$ コンパクトである．従ってコンパクト尽大列をもつ．\end{cor}
+\begin{proof} 各点の十分小さな閉球は Heine--Borel の定理によりコンパクトで，その点の近傍である．第二可算性から定理\ref{compactexhaustion}および命題\ref{localcompactcount}が適用できる．\end{proof}
 
 \lec{連結性}\label{l14}
 空間を互いに交わらない二つの開集合に分けられるかどうかを調べる．連結性はこの分離が不可能であることを表し，道連結性は二点を連続な道によって結べるという別の条件である．
@@ -649,6 +664,11 @@ $X$ の非空な基本開集合はある有限個の成分だけを制限する�
 \begin{cor}[Euclid空間の連結開集合]\label{euclidpath} $\R^n$ の連結な開集合は道連結であり，任意の二点はその開集合内の有限本の線分からなる折線で結べる．\end{cor}
 \begin{proof} 開集合の各点の十分小さい開球は凸で道連結なので局所道連結である．さらに一点から有限本の線分で到達できる点の集合は，どの点の周りでも小球を含むことから開であり，その補集合も同じ理由で開である．連結性により全体に等しい．\end{proof}
 \begin{problem}[局所道連結性] 局所道連結空間の開部分空間が局所道連結であることを示し，連結開部分空間は道連結であることを導け．\end{problem}
+
+
+
+\begin{pr}[局所定数写像の大域性]\label{locconstant} 連結な空間上の局所定数写像は定数である．\end{pr}
+\begin{proof} 各ファイバーは局所定数性により開であり，その補集合も他のファイバーの和なので開である．空でないファイバーは連結性により全体空間に等しい．空空間の場合も任意の二点で値が一致するという意味で成立する．\end{proof}
 
 \lec{完備距離空間の応用}\label{l15}
 完備性によって Cauchy 列の極限が空間内に存在する．反復法や減少する閉球列の構成から，存在定理を得る二つの代表例を扱う．
