@@ -1,0 +1,477 @@
+% !TeX program = pLaTeX
+% UTF-8; platex -kanji=utf8 LIN2.tex (twice), dvipdfmx LIN2.dvi
+\documentclass[a4paper,11pt,nomag,dvipdfmx]{jsarticle}
+\input{../../../tex/tokuron-layout.tex}
+\usepackage{amsmath,amssymb,amsthm,bm,lmodern}
+\usepackage[dvipdfmx]{graphicx}
+\usepackage{tikz}
+\usepackage[dvipdfmx,hidelinks,bookmarksnumbered]{hyperref}
+\usepackage{pxjahyper}
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{0em}{2.5em}}
+\makeatother
+\newcommand{\R}{\mathbb R}\newcommand{\Q}{\mathbb Q}\newcommand{\N}{\mathbb N}\newcommand{\Z}{\mathbb Z}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\lec}[1]{\Needspace{9\baselineskip}\section{#1}}
+\newtheoremstyle{note}{7pt}{7pt}{\normalfont}{}{\bfseries}{}{1zw}{}
+\theoremstyle{note}
+\newtheorem{df}{定義}[section]
+\newtheorem{thm}[df]{定理}\newtheorem{pr}[df]{命題}\newtheorem{cor}[df]{系}\newtheorem{ax}[df]{公理}\newtheorem{ex}[df]{例}\newtheorem{problem}[df]{問}\newtheorem{worked}[df]{例題}
+\renewcommand{\proofname}{証明}
+\newenvironment{sol}{\begin{proof}[解]}{\end{proof}}
+\newcommand{\reflec}[1]{第\ref{#1}回}
+\newcommand{\F}{\mathbb K}\newcommand{\C}{\mathbb C}\newcommand{\mat}{\mathrm M}\newcommand{\rank}{\operatorname{rank}}\newcommand{\Span}{\operatorname{span}}\newcommand{\im}{\operatorname{Im}}\newcommand{\diag}{\operatorname{diag}}\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\End}{\operatorname{End}}\newcommand{\Hom}{\operatorname{Hom}}\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\prior}[2]{（#1 #2）}
+\newcommand{\cl}[1]{\overline{#1}}\newcommand{\Int}{\operatorname{Int}}\newcommand{\bd}{\partial}\newcommand{\calT}{\mathcal T}\newcommand{\calB}{\mathcal B}\newcommand{\calU}{\mathcal U}
+\tokuronheader{位相空間論}
+\begin{document}
+\begin{center}
+{\large 特論}\par\vspace{9mm}
+{\LARGE\bfseries 位相空間論}\par\vspace{4mm}
+{\large 連続性・コンパクト性・連結性・完備性}\par\vspace{3mm}
+学部1年次後期\qquad 全15回\par\vspace{2mm}
+改訂確認版（2026年12月11日）\par\vspace{4mm}
+\end{center}
+\noindent\textbf{前提知識}\quad 集合と論理，微分積分学 I，線形代数学 I．本論はこれらのみを前提とする．「同時開講科目の応用例」と明記した箇所では，微分積分学 II・線形代数学 II の結果を使用する．これらの例は後続の一般理論の証明には用いない．
+
+\noindent\textbf{到達目標}\quad 距離による近さを開集合の体系へ抽象化し，連続性を統一的に理解する．積・商の構成を確立し，コンパクト性と連結性を調べる．最後に完備距離空間における二つの基本定理を証明する．
+
+\noindent\textbf{記号}\quad $\N=\{1,2,\ldots\}$，包含 $\subset$ は等号を許す．空積は一点集合，空共通部分は全体集合とする．既習事項は科目名と番号で参照する．
+\hypersetup{pdftitle={位相空間論},pdfauthor={特論}}
+\begingroup\small\tableofcontents\endgroup\clearpage
+\lec{距離空間}\label{l1}
+距離空間では二点の距離から開球を作り，開球を用いて近さを記述する．以下では距離の数値そのものよりも，ある点の周囲の集合の構造が重要となる．
+
+\begin{df}[距離空間] 集合 $X$ 上の写像 $d:X\times X\to[0,\infty)$ が任意の $x,y,z\in X$ に対し
+\[d(x,y)=0\iff x=y,\quad d(x,y)=d(y,x),\quad d(x,z)\le d(x,y)+d(y,z)\]
+を満たすとき距離といい，組 $(X,d)$ を距離空間という．\end{df}
+\begin{ex}[Euclid距離と離散距離] $\R^n$ 上の $d(x,y)=\norm{x-y}$ は線形代数学 I 定義12.1，系12.4によって距離である．任意の集合上で $x=y$ のとき0，それ以外で1と定めたものも距離である（離散距離）．三角不等式は左辺が1なら右辺の少なくとも一項が1であることから従う．\end{ex}
+\begin{pr}[距離の変動の評価]\label{distineq} $|d(x,z)-d(y,z)|\le d(x,y)$，さらに $|d(x,y)-d(u,v)|\le d(x,u)+d(y,v)$．\end{pr}
+\begin{proof} 三角不等式を $d(x,z)\le d(x,y)+d(y,z)$ と書き，$x,y$ を交換した不等式と合わせれば $|d(x,z)-d(y,z)|\le d(x,y)$ となる．次に距離の二つの引数を一度に変えるのではなく，まず第一引数を $x$ から $u$ へ，次に第二引数を $y$ から $v$ へ変える．第一式と距離の対称性により
+\[
+|d(x,y)-d(u,v)|\le |d(x,y)-d(u,y)|+|d(u,y)-d(u,v)|
+\le d(x,u)+d(y,v).
+\]
+従って一方または両方の点を少し動かしたときの距離の変化を，それぞれの点の移動距離で評価できる．\end{proof}
+\begin{df}[開球と開集合] $B_d(x,r)=\{y:d(x,y)<r\}$ ($r>0$) を開球と呼ぶ．任意の $x\in U$ に対し $B_d(x,r)\subset U$ となる $r>0$ が存在するとき $U\subset X$ は開集合という．\end{df}
+\begin{pr}[開球の開性]\label{ballopen} 開球は開集合である．\end{pr}
+\begin{proof} $y\in B_d(x,r)$ なら $s=r-d(x,y)>0$ とおく．$d(y,z)<s$ に対して $d(x,z)<r$ である．\end{proof}
+\begin{center}\begin{tikzpicture}[scale=.85]
+\draw (0,0) circle (1.55);\draw (.65,.2) circle (.65);\fill (0,0) circle (1.6pt) node[below]{$x$};\fill (.65,.2) circle (1.6pt) node[above]{$y$};\draw[->] (0,0)--(-1.55,0) node[midway,above]{$r$};\node at (2.95,.6){$B_d(y,s)\subset B_d(x,r)$};
+\end{tikzpicture}\end{center}
+\begin{worked}[関数の距離] $C([0,1])$ を実数値連続関数全体とする．$d_\infty(f,g)=\max_{[0,1]}|f-g|$ が距離となることを示せ．\end{worked}
+\begin{sol} 微分積分学 I 定理9.1で最大値が存在する．非負性・対称性・分離性は各点での絶対値の性質による．$|f(t)-h(t)|\le |f(t)-g(t)|+|g(t)-h(t)|$ の最大値をとれば三角不等式を得る．\end{sol}
+\begin{ex}[同時開講科目の応用例：作用素の距離] 有限次元実または複素内積空間の間の線形写像全体に $d(S,T)=\norm{S-T}_F$ とおく．線形代数学 II 定義15.6，命題15.7のFrobeniusノルムの性質から距離となる．\end{ex}
+\begin{problem}[距離の変換] $\min(d,1)$ が距離であることを示せ．\end{problem}
+\begin{problem}[積の距離] 二つの距離空間の直積に $d((x,y),(x',y'))=\max(d_X(x,x'),d_Y(y,y'))$ とおくと距離となることを示せ．\end{problem}
+
+\lec{位相空間}\label{l2}
+距離の定義を直接用いなくても開集合の族を指定すれば連続性を考えられる．距離空間の開集合が満たす閉性を抽出して位相を定義する．
+
+\begin{df}[位相] $X$ の部分集合族 $\calT$ が $\varnothing,X\in\calT$，任意和について閉じていること，有限共通部分について閉じていることを満たすとき，$\calT$ を位相という．$(X,\calT)$ を位相空間，$\calT$ の元を開集合，補集合が開集合である集合を閉集合という．\end{df}
+\begin{pr}[閉集合系の公理]\label{closedaxiom} 閉集合系は空集合と全体集合を含み，任意共通部分と有限和について閉じている．逆にこの条件を満たす集合族の補集合全体は位相となる．\end{pr}
+\begin{proof} 集合と論理 命題8.3のDe Morganの法則による．\end{proof}
+\begin{thm}[距離位相]\label{metricop} 距離空間の開集合全体は位相をなす．\end{thm}
+\begin{proof} 空集合は条件を空虚に満たし，全体集合は任意の開球を含む．開集合族 $(U_i)$ の和の点 $x$ をとると，ある $U_i$ に属するので $x\in B_d(x,r)\subset U_i\subset\bigcup_iU_i$ となる $r>0$ が存在する．従って任意和は開である．
+有限個の開集合 $U_1,\ldots,U_m$ の共通部分の点 $x$ をとる．各 $i$ について $B_d(x,r_i)\subset U_i$ となる $r_i>0$ を選び，$r=\min_i r_i$ とすれば $r>0$ かつ $B_d(x,r)\subset\bigcap_iU_i$．空の共通部分は全体集合である．よって位相の三公理が成立する．ここで有限個という条件が必要なのは，無限個の正の半径の下限は零になり得るためである．\end{proof}
+\begin{ex}[離散位相・密着位相・補有限位相] 冪集合 $\mathcal P(X)$ は離散位相，$\{\varnothing,X\}$ は密着位相である．$\varnothing$ と補集合が有限な集合全体も位相である（補有限位相）．任意の非空な開集合の和の補集合はある有限集合の部分集合，有限共通部分の補集合は有限集合の有限和である．\end{ex}
+\begin{df}[位相の比較] $\calT_1\subset\calT_2$ のとき $\calT_2$ は $\calT_1$ より強い（細かい），$\calT_1$ は弱い（粗い）という．\end{df}
+\begin{pr}[位相の共通部分]\label{topmeet} 同じ集合上の位相族の共通部分は位相である．任意の部分集合族 $\mathcal S$ を含む最弱の位相が存在する．\end{pr}
+\begin{proof} 公理を各位相に適用すれば共通部分について成立する．$\mathcal S$ を含む位相は少なくとも離散位相があるので，それらすべての共通部分をとる．\end{proof}
+\begin{worked}[有限集合の位相] $X=\{a,b,c\}$ 上の $\{\varnothing,\{a\},\{a,b\},X\}$ の閉集合を求めよ．\end{worked}
+\begin{sol} 開集合が包含順序で鎖をなすため和・有限共通部分に閉じている．補集合をとり，閉集合は $\varnothing,\{c\},\{b,c\},X$ である．\end{sol}
+\begin{problem}[位相の和] 二つの位相の和が位相になるとは限らないことを三点集合で示せ．\end{problem}
+\begin{problem}[有限集合の距離位相] 有限距離空間の位相は離散位相であることを示せ．\end{problem}
+
+\lec{開基と準開基}\label{l3}
+位相の全ての開集合を列挙する必要はない．基本となる開集合の族を指定し，その任意和によって位相を記述する．準開基はさらに有限共通部分を許すことで，より少ないデータから位相を生成する．
+
+\begin{df}[開基] 位相 $\calT$ の部分族 $\calB$ で，任意の開集合が $\calB$ の元の和で表されるものを開基という．\end{df}
+\begin{thm}[開基の判定と生成]\label{basis} 集合 $X$ の部分集合族 $\calB$ がある位相の開基であるための必要十分条件は，$\bigcup\calB=X$ かつ $x\in B_1\cap B_2$ ($B_1,B_2\in\calB$) なら $x\in B_3\subset B_1\cap B_2$ となる $B_3\in\calB$ が存在することである．位相は一意に定まる．\end{thm}
+\begin{proof} まず $\calB$ が位相 $\calT$ の開基なら，$X$ は開なので $\calB$ の元の和として表される．また $B_1\cap B_2$ も開であるから，その各点 $x$ は共通部分に含まれる基本開集合 $B_3$ に属する．従って二条件は必要である．
+逆に二条件を満たすとし，$\calT$ を $\calB$ の元の任意和（空の和を含む）全体とする．$\varnothing,X\in\calT$ であり，任意和について閉じることは定義から従う．$U,V\in\calT$ と $x\in U\cap V$ に対し，$x\in B_1\subset U$，$x\in B_2\subset V$ となる基本集合を選べる．第二条件により
+\[
+x\in B_3\subset B_1\cap B_2\subset U\cap V.
+\]
+従って $U\cap V$ はその中に含まれる基本集合の和であり，$\calT$ に属する．帰納的に有限共通部分について閉じる．こうして $\calT$ は位相となり，定義により $\calB$ はその開基である．
+一意性は，$\calB$ を開基とする位相の開集合はちょうど $\calB$ の元の任意和でなければならないことによる．\end{proof}
+\begin{cor}[距離位相の開基]\label{metricbasis} 距離空間の開球全体は開基である．半径を正の有理数に限定してもよい．\end{cor}
+\begin{proof} 命題\ref{ballopen}と開集合の定義による．後半は微分積分学 I 系2.6（有理数の稠密性）による．\end{proof}
+\begin{df}[準開基] 有限共通部分（空共通部分 $X$ を含む）の全体が位相の開基となる集合族を準開基という．\end{df}
+\begin{thm}[準開基による生成]\label{subbasis} 任意の部分集合族 $\mathcal S$ は，それを含む最弱位相の準開基である．\end{thm}
+\begin{proof} 有限共通部分の全体は $X$ を含み，共通部分に閉じているので定理\ref{basis}を適用できる．$\mathcal S$ を含む任意の位相はこれらの有限共通部分とその任意和を含む．\end{proof}
+\begin{worked}[実数直線の準開基] $\{(-\infty,a),(a,\infty):a\in\R\}$ が通常位相の準開基であることを示せ．\end{worked}
+\begin{sol} 各半直線は通常位相で開であり，開区間 $(a,b)$ は二つの半直線の共通部分である．開区間が開基であるから結論を得る．\end{sol}
+\begin{pr}[開基による位相比較]\label{basiscomp} 位相 $\calT_1,\calT_2$ の開基を $\calB_1,\calB_2$ とすると，$\calT_1\subset\calT_2$ は各 $x\in B\in\calB_1$ に対し $x\in C\subset B$ となる $C\in\calB_2$ が存在することと同値である．\end{pr}
+\begin{proof} 必要性は $B\in\calT_2$ より従う．逆に各 $B$ はそのような $C$ の和なので $\calT_2$ に属する．\end{proof}
+\begin{problem}[Sorgenfrey直線] 半開区間 $[a,b)$ ($a<b$) 全体が開基をなし，通常位相より真に強いことを示せ．\end{problem}
+\begin{problem}[同じ位相を与える距離] $c d$ ($c>0$) と $d$ が同じ位相を与えることを示せ．\end{problem}
+
+\lec{近傍・閉包・内部}\label{l4}
+開集合の体系から点の近傍を考え，集合がある点にどのように近づくかを閉包として記述する．閉包と内部は閉集合・開集合の極値として特徴づけられる．
+
+\begin{df}[近傍と局所基] 点 $x$ を含む開集合を含む集合を $x$ の近傍という．$x$ の開近傍の族で任意の近傍に含まれる一員をもつものを $x$ の局所基という．\end{df}
+\begin{pr}[近傍による開性]\label{nbhdopen} 集合 $U$ が開であることと，すべての $x\in U$ の近傍であることは同値である．開基のうち $x$ を含む元全体は局所基となる．\end{pr}
+\begin{proof} 逆向きでは各点を含む $U$ 内の開集合の和をとる．後半は開基の定義による．\end{proof}
+\begin{df}[内部・閉包・境界] $A\subset X$ に含まれる開集合の和を内部 $\Int A$，$A$ を含む閉集合の共通部分を閉包 $\cl A$ とする．$\bd A=\cl A\cap\cl{X\setminus A}$ を境界という．\end{df}
+\begin{thm}[閉包と近傍]\label{closure} $x\in\cl A$ と任意の $x$ の近傍が $A$ と交わることは同値である．また $x\in\Int A$ と $A$ が $x$ の近傍であることは同値である．\end{thm}
+\begin{proof} $x\notin\cl A$ なら $X\setminus\cl A$ は $A$ と交わらない開近傍である．逆にそのような開近傍 $U$ があれば $X\setminus U$ は $A$ を含む閉集合で $x$ を含まない．内部については定義そのものである．\end{proof}
+\begin{pr}[閉包・内部の演算法則]\label{closurecalc} $\cl{\cl A}=\cl A$，$\Int(\Int A)=\Int A$，$\cl{A\cup B}=\cl A\cup\cl B$，$\Int(A\cap B)=\Int A\cap\Int B$，$X\setminus\cl A=\Int(X\setminus A)$．また $\bd A=\cl A\setminus\Int A$．\end{pr}
+\begin{proof} $\cl A$ は $A$ を含む最小の閉集合，$\Int A$ は $A$ に含まれる最大の開集合である．従って $A\subset B$ なら $\cl A\subset\cl B$，$\Int A\subset\Int B$ である．また $\cl A$ は既に閉であり $\Int A$ は既に開であるから冪等性の二式が従う．
+$\cl A\cup\cl B$ は $A\cup B$ を含む閉集合なので $\cl{A\cup B}\subset\cl A\cup\cl B$．逆に単調性から $\cl A,\cl B\subset\cl{A\cup B}$ であり等号となる．内部の式は同様に，$\Int A\cap\Int B$ が $A\cap B$ に含まれる開集合であることと単調性による．
+$F$ が $A$ を含む閉集合であることと $X\setminus F$ が $X\setminus A$ に含まれる開集合であることは同値である．補集合は包含を逆転させるので，最小の閉集合の補集合が最大の開集合となり $X\setminus\cl A=\Int(X\setminus A)$ を得る．$A$ を補集合に置き換えれば $\cl{X\setminus A}=X\setminus\Int A$ となるので，境界の定義に代入して最後の式を得る．\end{proof}
+\begin{df}[稠密集合] $\cl A=X$ のとき $A$ は $X$ において稠密という．\end{df}
+\begin{cor}[稠密性の判定]\label{dense} $A$ が稠密であることと，空でない任意の開集合（または基本開集合）が $A$ と交わることは同値である．\end{cor}
+\begin{proof} 定理\ref{closure}と開基の定義による．\end{proof}
+\begin{worked}[距離による閉包] 距離空間の非空集合 $A$ に対し $d(x,A)=\inf_{a\in A}d(x,a)$ とおく．$\cl A=\{x:d(x,A)=0\}$ を示せ．\end{worked}
+\begin{sol} 定理\ref{closure}より，任意の $r>0$ に対して $d(x,a)<r$ となる $a\in A$ が存在することと同値である．これは下限が0という条件にほかならない．\end{sol}
+\begin{problem}[境界] $\bd A=\bd(X\setminus A)$ と $\bd(A\cup B)\subset\bd A\cup\bd B$ を示せ．\end{problem}
+\begin{problem}[閉包と無限和] $\cl{\bigcup_n A_n}=\bigcup_n\cl{A_n}$ が成り立たない例を与えよ．\end{problem}
+
+
+\begin{df}[関数の台]\label{functionsupport} 位相空間 $X$ 上の実数値または複素数値関数 $f:X\to\F$ ($\F=\R$ または $\C$) に対し，
+\[\operatorname{supp}f=\cl{\{x\in X:f(x)\ne0\}}\]
+を $f$ の台という．ここで閉包は $X$ においてとる．連続性は仮定しない．\end{df}
+\begin{pr}[台と局所的な零性]\label{supportlocalzero} $f$ の台は閉集合であり，$x\notin\operatorname{supp}f$ であることと，$x$ のある開近傍 $U$ 上で $f$ が恒等的に零であることは同値である．特に台は，その外で $f$ が零となる最小の閉集合である．\end{pr}
+\begin{proof} 台の閉性は閉包の定義による．定理\ref{closure}によれば $x$ が台に属さないことは，$x$ のある開近傍 $U$ が $\{y:f(y)\ne0\}$ と交わらないことと同値であり，これは $U$ 上で $f=0$ となることにほかならない．閉集合 $F$ の外で $f=0$ なら $\{y:f(y)\ne0\}\subset F$ であるから，その閉包も $F$ に含まれる．\end{proof}
+\begin{ex}[零点と台の区別] 通常位相の $\R$ 上で $f(x)=\max(1-|x|,0)$ とおくと，$f(x)\ne0$ となる点の集合は $(-1,1)$ である．従って $\operatorname{supp}f=[-1,1]$ となる．特に $f(1)=0$ であっても $1$ は台に属する．\end{ex}
+
+\lec{連続写像と同相写像}\label{l5}
+位相を与えた空間の間では，連続性が開集合の逆像によって定義される．距離空間での局所的な連続性と対応することを示し，位相的構造が一致する場合を同相として扱う．
+
+\begin{df}[連続写像] 位相空間の間の写像 $f:X\to Y$ が連続であるとは，任意の $Y$ の開集合 $V$ に対し $f^{-1}(V)$ が $X$ で開であることをいう．点 $x$ で連続とは，$f(x)$ の任意の近傍 $V$ に対し $f(U)\subset V$ となる $x$ の近傍 $U$ が存在することをいう．\end{df}
+\begin{thm}[連続性の特徴づけ]\label{cont} 次の条件は同値である．(i) $f$ は連続．(ii) すべての点で連続．(iii) 閉集合の逆像は閉．(iv) $f(\cl A)\subset\cl{f(A)}$ ($A\subset X$)．また (i) では終域の準開基の元の逆像だけを調べれば十分である．\end{thm}
+\begin{proof} (i) $\Rightarrow$ (ii)：$f(x)$ の近傍 $V$ は $f(x)$ を含む開集合 $W$ を含む．連続性により $f^{-1}(W)$ は $x$ の開近傍であり，$f^{-1}(W)\subset f^{-1}(V)$ だから点 $x$ での連続性を得る．
+(ii) $\Rightarrow$ (i)：$W\subset Y$ を開集合とし，$x\in f^{-1}(W)$ をとる．$W$ は $f(x)$ の近傍なので，点 $x$ での連続性から $f^{-1}(W)$ は $x$ の近傍である．全てのそのような $x$ について成り立つので命題\ref{nbhdopen}により逆像は開である．
+(i) と (iii) の同値性は $f^{-1}(Y\setminus F)=X\setminus f^{-1}(F)$ による．(iii) を仮定すると $f^{-1}(\cl{f(A)})$ は $A$ を含む閉集合である．閉包の最小性により $\cl A\subset f^{-1}(\cl{f(A)})$，従って (iv) を得る．逆に (iv) を仮定し，閉集合 $F\subset Y$ に対し $A=f^{-1}(F)$ とおく．$f(A)\subset F$ なので $\cl{f(A)}\subset F$，従って $f(\cl A)\subset F$．よって $\cl A\subset f^{-1}(F)=A$ となり $A$ は閉である．
+終域の準開基の逆像がすべて開なら，その有限共通部分の逆像も開であり，さらにこれらの任意和の逆像も開である（集合と論理 命題8.4）．定理\ref{subbasis}より全ての開集合はこの形で表されるから連続性を得る．\end{proof}
+\begin{cor}[距離空間の連続性]\label{metriccont} 距離空間の間の写像が $x$ で連続であることは，任意の $\varepsilon>0$ に対しある $\delta>0$ が存在して $d_X(x,y)<\delta$ なら $d_Y(f(x),f(y))<\varepsilon$ となることと同値である．\end{cor}
+\begin{proof} 開球が局所基であることから従う．\end{proof}
+\begin{pr}[合成と恒等写像]\label{compose} 恒等写像と連続写像の合成は連続である．\end{pr}
+\begin{proof} $(gf)^{-1}(V)=f^{-1}(g^{-1}(V))$ を用いる．\end{proof}
+\begin{df}[開写像・閉写像・同相写像] 開集合の像が開である写像を開写像，閉集合の像が閉である写像を閉写像という．連続な全単射で逆写像も連続なものを同相写像という．\end{df}
+\begin{pr}[同相写像の判定]\label{homeo} 連続な全単射について，開写像であること，閉写像であること，同相写像であることは同値である．\end{pr}
+\begin{proof} 全単射の像は補集合と可換であり，逆写像の逆像は元の写像の像である．\end{proof}
+\begin{worked}[同相と連続全単射の区別] $(-1,1)$ と $\R$ が同相であることを示せ．また離散位相の $\R$ から通常位相の $\R$ への恒等写像を調べよ．\end{worked}
+\begin{sol} $x\mapsto x/(1-|x|)$ と $y\mapsto y/(1+|y|)$ は逆写像であり連続である（微分積分学 I 定理8.3）．後者の恒等写像は連続な全単射だが，一点集合の像が開でないため同相でない．\end{sol}
+\begin{ex}[同時開講科目の応用例：局所同相] 微分積分学 II 定理9.3によれば，開集合 $U\subset\R^n$ 上の $C^1$ 級写像で全微分が可逆な点の近傍には，同相写像となる制限が存在する．微分同相は同相の特別な場合である．\end{ex}
+\begin{problem}[同値距離] 二つの距離 $d_1,d_2$ が $c d_1\le d_2\le C d_1$ ($0<c\le C$) を満たすとき，両位相が一致することを示せ．\end{problem}
+\begin{problem}[閉包の像] 連続写像 $f:X\to Y$ について $f(\cl A)=\cl{f(A)}$ が成立しない例を与えよ．\end{problem}
+
+\lec{相対位相}\label{l6}
+全体空間の中の部分集合を独立した位相空間として扱うには，全体の開集合を部分集合に制限する．閉包や開性を調べるとき，考える空間を取り違えないことが重要である．
+
+\begin{df}[相対位相] $A\subset X$ に対し $\calT_A=\{A\cap U:U\in\calT_X\}$ を相対位相という．$A$ にこれを入れた空間を部分空間という．\end{df}
+\begin{pr}[部分空間の構造]\label{subspace} 相対位相は位相であり，その閉集合は $A\cap F$ ($F$ は $X$ の閉集合) の形である．$B\subset A$ の $A$ における閉包は $A\cap\cl B$ である．$X$ の開基の各元と $A$ との共通部分は $A$ の開基となる．\end{pr}
+\begin{proof} 相対位相の開集合を $A\cap U$ ($U$ は $X$ で開) と書く．空集合と $A$ はこの形であり，
+\[
+\bigcup_i(A\cap U_i)=A\cap\bigcup_i U_i,\qquad
+(A\cap U)\cap(A\cap V)=A\cap(U\cap V)
+\]
+により位相の公理を満たす．$A$ における補集合は $A\setminus(A\cap U)=A\cap(X\setminus U)$ なので相対閉集合はちょうど $A\cap F$ の形である．
+$B\subset A$ に対し，$A\cap F$ が $B$ を含むことと $F$ が $B$ を含むことは同値である．従って $A$ での閉包を $\operatorname{cl}_A B$ と書くと
+\[
+\operatorname{cl}_A B=\bigcap_{F\text{ closed in }X,\ B\subset F}(A\cap F)
+=A\cap\cl B.
+\]
+$X$ の開基を $\calB$ とすると，$U=\bigcup_i B_i$ ($B_i\in\calB$) より $A\cap U=\bigcup_i(A\cap B_i)$ である．これにより相対位相の開基の表示も従う．
+相対開・相対閉という語は，どの空間の中で開閉を考えているかを指定するためのものである．$A$ が $X$ で開であるとは限らないことに注意する．\end{proof}
+\begin{thm}[相対位相の普遍性]\label{subuniv} 包含写像 $i:A\to X$ は連続であり，任意の写像 $g:Z\to A$ は $ig:Z\to X$ が連続であるとき，かつそのときに限り連続である．\end{thm}
+\begin{proof} $i^{-1}(U)=A\cap U$ である．$g^{-1}(A\cap U)=(ig)^{-1}(U)$ から同値性が従う．\end{proof}
+\begin{df}[埋め込み] 写像 $f:X\to Y$ が単射であり，像 $f(X)$ に相対位相を入れると $X\to f(X)$ が同相となるとき埋め込みという．\end{df}
+\begin{pr}[制限と距離の相対位相]\label{restriction} 連続写像の部分空間への制限は連続である．また距離空間の部分集合に距離を制限して得る位相は相対位相と一致する．\end{pr}
+\begin{proof} 制限は包含写像との合成である．制限距離の開球は $A\cap B_d(a,r)$ であり，これらが双方の開基となる．\end{proof}
+\begin{worked}[相対開集合と相対閉集合] $A=[0,1]$ を通常位相の実数直線の部分空間とする．$[0,1/2)$ は $A$ で開，$(0,1]$ も $A$ で開である．閉包をそれぞれ求めよ．\end{worked}
+\begin{sol} 前者は $A\cap(-1,1/2)$，後者は $A\cap(0,2)$ である．命題\ref{subspace}により閉包は $[0,1/2]$ と $[0,1]$ である．\end{sol}
+\begin{problem}[開部分空間] $A$ が $X$ で開なら $A$ の開集合は $X$ でも開であることを示せ．\end{problem}
+\begin{problem}[相対位相の推移性] $A\subset B\subset X$ に相対位相を順に入れても $X$ から直接入れても同じ位相となることを示せ．\end{problem}
+
+\lec{積位相}\label{l7}
+複数の空間の積に位相を入れる際には，射影によって各成分の位相を回復できるようにする．無限積では有限個の成分だけを制限する基本開集合が重要となる．
+
+\begin{df}[積位相] 位相空間族 $(X_i)_{i\in I}$ の直積 $X=\prod_i X_i$ 上で，射影 $\pi_i:X\to X_i$ による開集合の逆像全体を準開基とする位相を積位相という．\end{df}
+\begin{pr}[積の開基]\label{prodbasis} 積位相の開基は $\prod_i U_i$（各 $U_i$ は開で，有限個を除いて $U_i=X_i$）である．\end{pr}
+\begin{proof} 有限個の射影による逆像の共通部分をとるとこの形になり，逆も成り立つ．定理\ref{subbasis}による．\end{proof}
+\begin{thm}[積位相の普遍性]\label{produniv} 写像 $f:Z\to\prod_i X_i$ が連続であることと，すべての $\pi_i f$ が連続であることは同値である．積位相はすべての射影を連続にする最弱の位相である．\end{thm}
+\begin{proof} 積位相の準開基は射影 $\pi_i$ による開集合の逆像 $\pi_i^{-1}(U)$ であるから，各射影は連続である．従って $f$ が連続なら合成 $\pi_i f$ も連続である（命題\ref{compose}）．
+逆に各 $\pi_i f$ が連続とする．積位相の準開基の任意の元について
+\[
+f^{-1}(\pi_i^{-1}(U))=(\pi_i f)^{-1}(U)
+\]
+は開集合である．従って定理\ref{cont}の準開基による判定から $f$ は連続である．
+最弱性について，積集合上の任意の位相 $\calT$ が各射影を連続にするなら，$\calT$ は全ての $\pi_i^{-1}(U)$ を含む．それゆえこれらの準開基が生成する位相（定理\ref{subbasis}）を含む．これが積位相であるから主張を得る．\end{proof}
+\begin{cor}[成分写像の積]\label{prodmap} 連続写像 $f_i:X_i\to Y_i$ に対し $(x_i)\mapsto(f_i(x_i))$ は連続である．各 $f_i$ が同相なら積写像も同相である．\end{cor}
+\begin{proof} 各成分は連続写像の合成であり，定理\ref{produniv}を用いる．同相については逆写像にも適用する．\end{proof}
+\begin{worked}[有限積の距離] 有限個の距離空間の積に $d(x,y)=\max_i d_i(x_i,y_i)$ を入れると積位相が得られることを示せ．\end{worked}
+\begin{sol} 三角不等式は各成分の三角不等式を最大値で評価すればよい．開球は各成分の同じ半径の開球の積である．基本開集合の点では有限個の成分半径の最小をとれば開球が含まれる．命題\ref{basiscomp}による．\end{sol}
+\begin{ex}[箱型位相との違い] $\R^{\N}$ 上で全成分を任意の開集合に制限した積全体も開基となる（定理\ref{basis}）．これを箱型位相という．$\prod_n(-1,1)$ は箱型位相で開だが，原点のどの積位相の基本近傍も制限されない成分をもつため，積位相では開でない．\end{ex}
+\begin{problem}[部分空間の積] 部分空間の積の位相は積空間からの相対位相と一致することを示せ．\end{problem}
+\begin{problem}[対角埋め込み] 対角写像 $x\mapsto(x,x)$ が $X\times X$ への埋め込みであることを示せ．\end{problem}
+
+\lec{商位相}\label{l8}
+同値関係によって点を同一視すると，集合としての商が得られる．元の空間からの商写像が連続となる範囲で最も強い位相を入れることにより，商空間への連続写像の判定が可能となる．
+
+\begin{df}[商位相と商写像] 全射 $q:X\to Y$ に対し $\{V\subset Y:q^{-1}(V)\text{ は }X\text{ で開}\}$ を商位相という．特に同値関係の商集合（集合と論理 定義9.3）に標準全射で入れる位相を商位相という．終域にこの位相が入った全射を商写像という．\end{df}
+\begin{pr}[商位相の性質]\label{quotprop} 商位相は位相であり，$q$ を連続にする最強の位相である．連続な全射が開写像または閉写像なら商写像である．\end{pr}
+\begin{proof} $q^{-1}(\varnothing)=\varnothing$，$q^{-1}(Y)=X$ であり，逆像は任意和および有限共通部分と可換なので，逆像が開である集合全体は位相となる．定義により $q$ はこの位相への連続写像である．一方，$q$ を連続にする任意の位相の開集合 $V$ は $q^{-1}(V)$ が開であるから，商位相に属する．従って商位相はその条件を満たす最強の位相である．
+既に位相が与えられた空間 $Y$ への連続開全射 $q$ を考える．$q^{-1}(V)$ が開なら，開写像であることと全射性により $V=q(q^{-1}(V))$ は開である．逆は連続性であるから $Y$ の開集合は商位相の開集合と一致する．閉全射の場合には $q^{-1}(Y\setminus V)=X\setminus q^{-1}(V)$ が閉であることから $Y\setminus V=q(q^{-1}(Y\setminus V))$ が閉となり，同じ結論を得る．\end{proof}
+\begin{thm}[商位相の普遍性]\label{quotuniv} 商写像 $q:X\to Y$ に対し，写像 $g:Y\to Z$ が連続であることと $gq$ が連続であることは同値である．従って $q$ の各ファイバー上で一定な連続写像 $f:X\to Z$ は一意の連続写像 $\bar f:Y\to Z$ を誘導する．\end{thm}
+\begin{proof} 商写像 $q:X\to Y$ は連続なので，$g$ が連続なら $gq$ も連続である．逆に $gq$ が連続なら $Z$ の任意の開集合 $W$ について
+\[
+q^{-1}(g^{-1}(W))=(gq)^{-1}(W)
+\]
+が開である．商位相の定義により $g^{-1}(W)$ は開であり，$g$ は連続となる．
+次に $f$ が各ファイバー上で一定なら $\bar f(q(x))=f(x)$ により写像 $\bar f:Y\to Z$ が定まる（集合と論理 定理9.6）．全射性によって値は全ての $y\in Y$ について指定されており，一意である．$f=\bar f q$ は連続だから，先の同値性により $\bar f$ は連続である．
+積位相の普遍性と比較すると，積では成分への射影を通した写像を調べるのに対し，商では商を作る前の空間からの合成を調べればよい．\end{proof}
+\begin{center}\begin{tikzpicture}[>=stealth]
+\node (x) at (0,1.3){$X$};\node (y) at (0,-.1){$Y$};\node (z) at (3,1.3){$Z$};\draw[->] (x)--(y) node[midway,left]{$q$};\draw[->] (x)--(z) node[midway,above]{$f$};\draw[->,dashed] (y)--(z) node[midway,below right]{$\bar f$};
+\end{tikzpicture}\end{center}
+\begin{worked}[実数直線から円周への商] $q(t)=(\cos 2\pi t,\sin 2\pi t)$ により $\R$ の同値関係 $s\sim t\iff s-t\in\Z$ による商が単位円周 $S^1\subset\R^2$ と同相になることを示せ．\end{worked}
+\begin{sol} $q$ は連続全射である．各点 $t$ の十分短い開区間の像は円周の開弧である．実際 $0<\delta<1/2$ なら $q((t-\delta,t+\delta))=\{u\in S^1:u\cdot q(t)>\cos(2\pi\delta)\}$ となる（三角関数の加法公式）．よって開写像で商写像である．ファイバーが同値類に一致するので，定理\ref{quotuniv}を両方の商写像に適用すると誘導全単射とその逆が連続となる．\end{sol}
+\begin{ex}[同時開講科目の応用例：線形空間の商] 有限次元実線形空間 $V$ に基底による座標距離を入れ，部分空間 $U$ を考える．線形代数学 II 定義1.1，系1.4の商空間 $V/U$ に商位相を入れると，補空間 $W$ と同相になる．$V=U\oplus W$ の座標射影 $p:V\to W$ は連続であり（線形代数学 I 系12.5），商の普遍性から $[x]\mapsto p(x)$ は連続である．逆写像は $W$ の包含と商写像の合成で連続である．\end{ex}
+\begin{problem}[商写像の合成] 商写像の合成が商写像であることを示せ．\end{problem}
+\begin{problem}[一点への縮約] 非空部分集合 $A$ を一点に潰す商 $X/A$ の開集合を逆像で記述せよ．\end{problem}
+
+\lec{点列と可算公理}\label{l9}
+距離空間では点列を通じて閉包や連続性を判定できるが，一般の位相空間ではそのための条件が必要である．可算な局所基と開基の存在が何を可能にするかを明らかにする．
+
+\begin{df}[点列の収束] 点列 $(x_n)$ が $x$ に収束するとは，$x$ の任意の近傍 $U$ に対し十分大きい $n$ で $x_n\in U$ となることをいう．$x_n\to x$ と書く．\end{df}
+\begin{pr}[距離空間の収束と連続写像]\label{seqcont} 距離空間では $x_n\to x$ と $d(x_n,x)\to0$ は同値である．連続写像 $f$ は収束を保存する．\end{pr}
+\begin{proof} 第一の主張は開球が局所基であることによる．第二の主張は $f(x)$ の開近傍の逆像に収束の定義を適用する．\end{proof}
+\begin{df}[可算公理と可分性] 各点が高々可算な局所基をもつ空間を第一可算，空間全体が高々可算な開基をもつ空間を第二可算という．高々可算な稠密集合をもつ空間を可分という．\end{df}
+\begin{thm}[第一可算空間の点列判定]\label{firstcount} 第一可算空間 $X$ では $x\in\cl A$ と $A$ 内の点列で $x$ に収束するものが存在することは同値である．また写像 $f:X\to Y$ の連続性は収束点列を保存することと同値である．\end{thm}
+\begin{proof} $x$ の可算局所基を $(U_n)$ とし（有限の場合は繰り返す），$V_n=\bigcap_{j=1}^nU_j$ とおく．$V_{n+1}\subset V_n$ であり，任意の $x$ の近傍 $W$ に対してある $U_j\subset W$ が存在するから $V_j\subset W$．従って $(V_n)$ も局所基である．
+$x\in\cl A$ なら定理\ref{closure}により各 $V_n$ は $A$ と交わる．各 $A\cap V_n$ から $x_n$ を選ぶ（集合と論理 公理13.2）．任意の近傍 $W$ に対して $V_j\subset W$ となる $j$ があり，$n\ge j$ では $x_n\in V_n\subset V_j\subset W$ なので $x_n\to x$ である．逆に $A$ 内の点列が $x$ に収束するなら任意の近傍は列の十分後の項を含み，従って $A$ と交わる．定理\ref{closure}より $x\in\cl A$．
+連続写像が収束を保存することは既に示した．逆に全ての収束点列を保存する $f$ を考える．任意の $A\subset X$ と $x\in\cl A$ に対して先の議論で $A$ 内の点列 $x_n\to x$ をとれば $f(x_n)\to f(x)$ である．従って $f(x)\in\cl{f(A)}$．定理\ref{cont}の閉包による条件が成立するため $f$ は連続である．\end{proof}
+\begin{pr}[第二可算性の帰結]\label{secondcount} 第二可算空間は第一可算かつ可分である．さらに任意の開被覆は高々可算な部分被覆をもつ．\end{pr}
+\begin{proof} 高々可算な開基 $\calB$ を固定する．各点 $x$ について $x$ を含む基本開集合全体は局所基であり，$\calB$ の部分族だから高々可算である．従って第一可算である．
+空でない各 $B\in\calB$ から一点 $x_B$ を選ぶ．$D=\{x_B:B\in\calB,\ B\ne\varnothing\}$ は高々可算であり，任意の空でない開集合 $U$ は空でない基本開集合 $B\subset U$ を含むので $x_B\in D\cap U$ となる．定理\ref{dense}から $D$ は稠密である．
+任意の開被覆 $\mathcal U$ を考える．少なくとも一つの被覆の元に含まれる基本開集合 $B$ ごとに，$B\subset U_B$ となる $U_B\in\mathcal U$ を一つ選ぶ．任意の点 $x$ はある $U\in\mathcal U$ に属し，開基の性質で $x\in B\subset U$ となる $B$ が存在する．この $B$ について選んだ $U_B$ が $x$ を含む．従って高々可算な族 $(U_B)$ が部分被覆になる．これらの選択には集合と論理 公理13.2を用いた．\end{proof}
+\begin{thm}[距離空間の可算性]\label{metriccount} 距離空間は第一可算であり，第二可算性と可分性は同値である．\end{thm}
+\begin{proof} 各点の半径 $1/n$ の開球は局所基となる．可分なら高々可算な稠密集合 $D$ を中心とし正の有理数を半径とする開球の族を考える．$x\in B(x,r)$ に対し $a\in D$ を $d(a,x)<r/4$ となるように選び，$d(a,x)<s<r-d(a,x)$ なる有理数 $s$ を選べば $x\in B(a,s)\subset B(x,r)$．集合と論理 定理12.3，系12.4により族は高々可算．逆は命題\ref{secondcount}による．\end{proof}
+\begin{ex}[点列だけでは不十分な位相] 非可算集合 $X$ に空集合と補集合が高々可算な集合全体を開集合とする位相を入れる．公理は補有限位相と同様に確かめられる．収束列はその極限に最終的に一致する．実際，列の値のうち極限以外の点すべてを除いた開近傍を考えればよい．一方，$X\setminus\{x\}$ は稠密であり，そこから $x$ に収束する列はない．従ってこの空間は第一可算でない．\end{ex}
+\begin{problem}[第二可算性の遺伝] 第二可算空間の部分空間は第二可算であることを示せ．\end{problem}
+\begin{problem}[Euclid空間の可算性] $\R^n$ の通常位相は第二可算であることを示せ．\end{problem}
+
+\lec{分離公理}\label{l10}
+位相によって異なる点や閉集合を区別できる程度は空間ごとに異なる．その程度を分離公理として整理する．公理が強いことと，ある構成の下で保存されることは別の問題である．
+
+\begin{df}[分離公理] 異なる二点の少なくとも一方を含み他方を含まない開集合が存在する空間を $T_0$ 空間，異なる任意の二点 $x,y$ に対し $x$ を含み $y$ を含まない開集合が存在する空間を $T_1$ 空間という．異なる二点が互いに交わらない開近傍をもつときHausdorff（$T_2$）空間という．\end{df}
+\begin{pr}[分離公理の関係]\label{sep} $T_2\Rightarrow T_1\Rightarrow T_0$．$T_1$ であることは一点集合がすべて閉であることと同値である．距離空間はHausdorffである．\end{pr}
+\begin{proof} 最初の含意は定義による．$T_1$ なら $X\setminus\{y\}$ の各点がその中に開近傍をもつ．逆はこの補集合を使う．距離空間では異なる $x,y$ に半径 $d(x,y)/3$ の開球をとれば三角不等式により交わらない．\end{proof}
+\begin{thm}[Hausdorff性の特徴づけ]\label{hausdiag} $X$ がHausdorffであることと対角集合 $\Delta=\{(x,x):x\in X\}$ が $X\times X$ で閉であることは同値である．Hausdorff空間では点列の極限は一意である．\end{thm}
+\begin{proof} $(x,y)\notin\Delta$ の基本開近傍 $U\times V$ が対角集合を避けることは $U\cap V=\varnothing$ と同値である．極限が二つあれば互いに交わらない二近傍に列が最終的に入ることとなり矛盾する．\end{proof}
+\begin{df}[正則性・正規性] $T_1$ 空間で，点とそれを含まない閉集合が互いに交わらない開近傍をもつものを正則空間とする．$T_1$ 空間で，互いに交わらない二閉集合が互いに交わらない開近傍をもつものを正規空間とする．\end{df}
+\begin{pr}[閉包による分離の判定]\label{regular} $T_1$ 空間が正則であることと，各 $x\in U$（$U$ は開）に対し $x\in V\subset\cl V\subset U$ となる開集合 $V$ が存在することは同値である．正規性では点 $x$ を閉集合 $F\subset U$ に置き換えればよい．\end{pr}
+\begin{proof} $x$（または $F$）と $X\setminus U$ を分離する開集合 $V,W$ をとると $\cl V\subset X\setminus W\subset U$．逆に $V$ と $X\setminus\cl V$ が分離を与える．\end{proof}
+\begin{thm}[距離空間の正規性]\label{metricnormal} 距離空間は正規であり，従って正則である．\end{thm}
+\begin{proof} 空でない互いに交わらない閉集合 $A,B$ をとる．非空集合 $A$ について距離の三角不等式から，任意の $a\in A$ に対し $d(x,a)\le d(x,y)+d(y,a)$ である．右辺について $a$ の下限をとると $d(x,A)\le d(x,y)+d(y,A)$ を得る．$x,y$ を交換して
+\[
+|d(x,A)-d(y,A)|\le d(x,y)
+\]
+となるので，距離関数 $x\mapsto d(x,A)$ は連続である．同じことが $B$ についても成立する．閉包の距離による特徴づけから，閉集合 $A$ では $d(x,A)=0$ と $x\in A$ が同値である．
+従って
+\[
+U=\{x:d(x,A)<d(x,B)\},\qquad
+V=\{x:d(x,B)<d(x,A)\}
+\]
+は互いに交わらず，それぞれ $A,B$ を含む．不等式は連続関数の値の狭義不等式であり，例えば差 $d(x,B)-d(x,A)>0$ の点で二関数の変動をこの差より十分小さくすれば不等式が保たれる．よって $U,V$ は開である．一方が空の場合には空集合と全体集合が分離を与える．距離空間は $T_1$（命題\ref{sep}）なので正規であり，一点集合も閉であるから点と閉集合の分離，すなわち正則性が従う．\end{proof}
+\begin{pr}[分離公理の保存]\label{seppreserve} $T_0,T_1,T_2$ および正則性は部分空間と任意積に保存される．正規性は閉部分空間に保存される．\end{pr}
+\begin{proof} 部分空間では異なる二点を分離する開集合を部分空間に制限すれば $T_0,T_1,T_2$ が保存される．正則性について，$x\in A\cap U$ ($U$ は全体空間で開) とする．全体空間で正則性の判定（命題\ref{regular}）を適用して $x\in V\subset\cl V\subset U$ とすれば，閉包の相対公式（命題\ref{subspace}）から
+\[
+\operatorname{cl}_A(A\cap V)=A\cap\cl{A\cap V}\subset A\cap\cl V\subset A\cap U.
+\]
+再び正則性の判定を適用する．
+積空間の異なる二点には異なる成分が存在する．その成分で分離する開集合を選び，射影による逆像をとれば $T_0,T_1,T_2$ の各条件が成立する．正則性では基本開近傍 $U=\bigcap_{i\in F}\pi_i^{-1}(U_i)$ ($F$ は有限集合) をとる．各制限成分について $x_i\in V_i\subset\cl{V_i}\subset U_i$ となる開集合を選び $V=\bigcap_{i\in F}\pi_i^{-1}(V_i)$ とする．射影の連続性により各 $\pi_i^{-1}(\cl{V_i})$ は $V$ を含む閉集合であるから，
+\[
+\cl V\subset\bigcap_{i\in F}\pi_i^{-1}(\cl{V_i})\subset U.
+\]
+よって積も正則である．最後に，閉部分空間の閉集合は全体空間でも閉なので，全体空間で正規性による分離を行ってから部分空間に制限すればよい．\end{proof}
+\begin{ex}[逆の含意が成立しない例] 二点集合 $\{0,1\}$ の位相 $\{\varnothing,\{1\},X\}$ は $T_0$ だが $T_1$ でない．無限集合の補有限位相は $T_1$ だが空でない開集合は必ず交わるのでHausdorffでない．\end{ex}
+\begin{problem}[正則性とHausdorff性] 正則空間がHausdorffであることを示せ．\end{problem}
+\begin{problem}[一致点集合の閉性] Hausdorff空間 $Y$ への連続写像 $f,g:X\to Y$ が一致する点の集合は閉であることを示せ．\end{problem}
+
+\lec{コンパクト空間}\label{l11}
+コンパクト性は任意の開被覆から有限個を選べるという性質である．有限性への帰着によって，連続像やHausdorff空間における閉性などの結果が得られる．
+
+\begin{df}[コンパクト性] $X$ の開集合族で和が $X$ となるものを開被覆という．任意の開被覆が有限部分被覆をもつとき $X$ はコンパクトという．部分集合が相対位相でコンパクトなときコンパクト部分集合という．Hausdorff性は定義に含めない．\end{df}
+\begin{thm}[有限交叉性による判定]\label{fipcompact} コンパクト性は，有限交叉性をもつ閉集合族の全共通部分が空でないことと同値である．ここで有限交叉性とは，空族を含む任意の有限部分族の共通部分が空でないことをいう．\end{thm}
+\begin{proof} 開被覆の有限部分被覆が存在しないことと，その補集合族が有限交叉性をもち全共通部分が空であることはDe Morganの法則（集合と論理 命題8.3）により同値である．空族の和を空集合，共通部分を $X$ とするので，$X=\varnothing$ の場合にもこの同値性は成立する．\end{proof}
+\begin{thm}[コンパクト性の保存]\label{compactpres} コンパクト空間の閉部分空間および連続像はコンパクトである．コンパクト部分集合の有限和もコンパクトである．\end{thm}
+\begin{proof} コンパクト空間 $X$ の閉部分空間 $A$ の任意の相対開被覆を $(A\cap U_i)$ と書く（$U_i$ は $X$ で開）．これに $X\setminus A$ を加えた族 $\{U_i\}\cup\{X\setminus A\}$ は $X$ の開被覆である．コンパクト性で有限部分被覆をとり $A$ に制限すれば，$X\setminus A$ は消えて元の相対開被覆の有限部分被覆となる．
+連続写像 $f:X\to Y$ の像 $f(X)$ の開被覆を考える．相対開集合を $f(X)\cap V_i$ ($V_i$ は $Y$ で開) と書けば，$(f^{-1}(V_i))$ は $X$ の開被覆である．有限部分被覆を得て $f$ で写せば，対応する有限個の $V_i$ が像を覆う．
+最後に有限個のコンパクト部分集合 $K_1,\ldots,K_m$ の和の開被覆を各 $K_j$ に制限する．各々について選んだ有限部分被覆を合わせると，有限個の開集合で和全体が覆われる．従って和もコンパクトである．\end{proof}
+\begin{thm}[Hausdorff空間のコンパクト部分集合]\label{compactclosed} Hausdorff空間 $X$ のコンパクト部分集合 $K$ は閉である．より強く，$x\notin K$ と $K$ は交わらない開近傍で分離できる．\end{thm}
+\begin{proof} $K=\varnothing$ なら $X,\varnothing$ で分離できる．そうでなければ各 $y\in K$ に対し $x\in U_y,\ y\in V_y$ となる交わらない開近傍をとる．$V_{y_1},\ldots,V_{y_m}$ で $K$ を覆い，$U=\bigcap_{j=1}^m U_{y_j}$，$V=\bigcup_{j=1}^m V_{y_j}$ とおく．$x\in U,\ K\subset V$ であり $U\cap V=\varnothing$ だから所望の分離を得る．よって $X\setminus K$ は開である．\end{proof}
+\begin{cor}[連続全単射の同相判定]\label{comphomeo} コンパクト空間からHausdorff空間への連続全単射は同相写像である．\end{cor}
+\begin{proof} 連続全単射を $f:X\to Y$ とする．$X$ の閉集合 $F$ は定理\ref{compactpres}でコンパクトであり，$f(F)$ もコンパクトである．$Y$ はHausdorffなので定理\ref{compactclosed}により $f(F)$ は閉である．従って $f$ は閉写像であり，命題\ref{homeo}によって同相写像である．\end{proof}
+\begin{thm}[コンパクトHausdorff空間の正規性]\label{compactnormal} コンパクトHausdorff空間は正規である．\end{thm}
+\begin{proof} 交わらない閉集合 $A,B$ をとる．定理\ref{compactpres}により両者はコンパクトである．$A$ が空なら空集合と全体集合で分離できる．$A$ が空でなければ各 $a\in A$ は $B$ に属さないから，定理\ref{compactclosed}により $a\in U_a$，$B\subset V_a$，$U_a\cap V_a=\varnothing$ となる開集合を選べる．$(U_a)_{a\in A}$ は $A$ の開被覆なので，有限個 $U_{a_1},\ldots,U_{a_m}$ で $A$ を覆える．
+\[
+U=\bigcup_{j=1}^m U_{a_j},\qquad V=\bigcap_{j=1}^m V_{a_j}
+\]
+とおくと $A\subset U$，$B\subset V$ であり，ともに開である．もし $x\in U\cap V$ なら，ある $j$ で $x\in U_{a_j}$ かつ $x\in V_{a_j}$ となり矛盾する．従って交わらない閉集合の分離が得られる．Hausdorff空間は $T_1$ であるから正規である．\end{proof}
+\begin{worked}[閉区間のコンパクト性]\label{intervalcompact} $[a,b]\subset\R$ がコンパクトであることを示せ．\end{worked}
+\begin{sol} 有限部分被覆のない開被覆 $\mathcal U$ があると仮定する．$a=b$ なら一点を含む被覆の元で覆えるので $a<b$ とする．$I_0=[a,b]$ とおき，$I_n$ を二等分する．両方の半区間が有限個の被覆の元で覆えるなら，それらを合わせれば $I_n$ も有限個で覆える．従って少なくとも一方は有限個では覆えず，それを $I_{n+1}$ とする．
+この操作で $I_0\supset I_1\supset\cdots$，長さ $|I_n|=(b-a)2^{-n}$ の閉区間列を得る．微分積分学 I 定理4.4（区間縮小法）より共通点 $x$ が存在する．$x$ を含む被覆の元は相対開なので，ある $r>0$ に対して $(x-r,x+r)\cap[a,b]$ を含む．$x\in I_n$ かつ長さが零に近づくので，十分大きい $n$ では $I_n$ 全体がこの一つの被覆の元に含まれる．$I_n$ の選び方に矛盾する．\end{sol}
+\begin{ex}[円周の貼り合わせ] 第8回の円周への写像を $[0,1]$ に制限する．両端だけを同一視した商から $S^1$ への連続全単射を誘導する．商は例題\ref{intervalcompact}と定理\ref{compactpres}によりコンパクト，円周はHausdorffなので系\ref{comphomeo}により同相である．\end{ex}
+\begin{problem}[無限離散空間] 無限離散空間がコンパクトでないことを示せ．\end{problem}
+\begin{problem}[補有限位相のコンパクト性] 無限集合の補有限位相がコンパクトであることを示せ．\end{problem}
+
+
+\begin{df}[コンパクト台]\label{compactsupport} 位相空間 $X$ 上の関数 $f:X\to\F$ の台（定義\ref{functionsupport}）がコンパクトなとき，$f$ はコンパクト台をもつという．コンパクト台をもつ $\F$ 値連続関数全体を
+\[C_c(X,\F)=\{f:X\to\F:f\text{ は連続},\ \operatorname{supp}f\text{ はコンパクト}\}\]
+と書く．値域が明らかな場合は $C_c(X)$ と略記する．\end{df}
+\begin{pr}[コンパクト台の判定]\label{compactsupportcriterion} $X$ がHausdorff空間なら，$f:X\to\F$ がコンパクト台をもつことと，あるコンパクト集合 $K\subset X$ の外で $f$ が恒等的に零であることは同値である．\end{pr}
+\begin{proof} 必要性は $K=\operatorname{supp}f$ とおけば命題\ref{supportlocalzero}から従う．逆に $K$ の外で $f=0$ とする．Hausdorff空間のコンパクト部分集合 $K$ は閉である（定理\ref{compactclosed}）から，命題\ref{supportlocalzero}により $\operatorname{supp}f\subset K$ である．台は閉集合なので $K$ の閉部分空間であり，定理\ref{compactpres}によりコンパクトである．\end{proof}
+\begin{ex}[コンパクト台をもつ関数] 第4回の $f(x)=\max(1-|x|,0)$ は連続で，台 $[-1,1]$ はコンパクトであるから $f\in C_c(\R,\R)$ である．これに対し定数関数 $1$ の台は $\R$ 全体であり，$\{(-n,n):n\in\N\}$ は有限部分被覆をもたない開被覆であるから，この関数は $C_c(\R,\R)$ に属さない．\end{ex}
+
+\lec{積のコンパクト性}\label{l12}
+有限積のコンパクト性だけでは無限積の場合を扱えない．閉集合族の有限交叉性を超フィルターの収束と結びつけ，積位相の有限成分条件を利用する．
+
+集合と論理 定義15.7，定理15.8，定理15.9，定理15.10のフィルターの理論を用いる．特にフィルターは空集合を含まず，有限共通部分と上方包含について閉じているものとする．
+\begin{df}[フィルターの収束] $X$ 上のフィルター $\mathcal F$ が $x$ に収束するとは，$x$ の任意の近傍が $\mathcal F$ に属することをいう．\end{df}
+\begin{thm}[超フィルターによるコンパクト性]\label{ultracompact} $X$ がコンパクトであることと，$X$ 上の任意の超フィルターが少なくとも一つの点に収束することは同値である．\end{thm}
+\begin{proof} $X$ がコンパクトとし，$X$ 上の超フィルター $\mathcal F$ をとる．任意の有限個 $F_1,\ldots,F_m\in\mathcal F$ について $\bigcap_jF_j$ はフィルターの元であり空でない．従って閉包族 $(\cl F)_{F\in\mathcal F}$ は有限交叉性をもつ．定理\ref{fipcompact}により全共通部分から $x$ を選ぶ．
+$x$ の開近傍 $U$ が $\mathcal F$ に属さないとすれば，超フィルターの特徴づけにより $X\setminus U\in\mathcal F$ である．これは閉集合なので自身が閉包であるが，$x\notin X\setminus U$ となり全共通部分の選び方に反する．従って全ての開近傍は $\mathcal F$ に属し，上に閉じていることから任意の近傍も属する．ゆえに $\mathcal F\to x$ である．
+逆に任意の超フィルターが収束すると仮定する．有限交叉性をもつ閉集合族を $\mathcal C$ とする．その有限共通部分を含む集合全体は空集合を含まず，有限共通部分と上方への包含に関して閉じているのでフィルターをなす．集合と論理 定理15.9，定理15.8によりこれを含む超フィルター $\mathcal F$ をとれる．$\mathcal F$ の極限を $x$ とすると，任意の $C\in\mathcal C$ は $\mathcal F$ に属する．もし $x\notin C$ なら $X\setminus C$ も開近傍なので $\mathcal F$ に属してしまい，空の共通部分がフィルターに属するという矛盾を得る．従って $x\in\bigcap_{C\in\mathcal C}C$ である．定理\ref{fipcompact}より $X$ はコンパクトである．\end{proof}
+\begin{pr}[超フィルターの像]\label{ultraimage} 写像 $f:X\to Y$ に対し $X$ 上の超フィルター $\mathcal F$ の像を $f_*\mathcal F=\{B\subset Y:f^{-1}(B)\in\mathcal F\}$ とおくと，$Y$ 上の超フィルターとなる．$f$ が連続で $\mathcal F\to x$ なら $f_*\mathcal F\to f(x)$．\end{pr}
+\begin{proof} 逆像の演算法則によりフィルターの条件が従う．任意の集合またはその補集合の一方が属するという超フィルターの特徴づけも逆像により保存される．連続性は開近傍の逆像を考えればよい．\end{proof}
+\begin{thm}[Tychonoffの定理]\label{tychonoff} 任意のコンパクト空間族 $(X_i)_{i\in I}$ の積空間はコンパクトである．\end{thm}
+\begin{proof} 積を $X=\prod_{i\in I}X_i$ とおく．$X$ が空ならコンパクトである．そうでなければ $X$ 上の任意の超フィルター $\mathcal F$ をとる．射影 $\pi_i:X\to X_i$ による像 $\pi_{i*}\mathcal F$ は命題\ref{ultraimage}により超フィルターである．各 $X_i$ はコンパクトなので定理\ref{ultracompact}より $\pi_{i*}\mathcal F$ は少なくとも一つの極限をもつ．集合と論理 公理13.2により各成分の極限 $x_i$ を選び，$x=(x_i)\in X$ とする．
+$x$ の基本開近傍は有限集合 $J\subset I$ と各 $x_i$ の開近傍 $U_i$ ($i\in J$) を用いて
+\[
+B=\bigcap_{i\in J}\pi_i^{-1}(U_i)
+\]
+と表される（命題\ref{prodbasis}）．$\pi_{i*}\mathcal F\to x_i$ だから $U_i\in\pi_{i*}\mathcal F$，すなわち $\pi_i^{-1}(U_i)\in\mathcal F$ である．$J$ が有限であるため $B\in\mathcal F$ を得る．任意の $x$ の近傍はこのような基本開近傍を含むので，フィルターの上方閉性から $\mathcal F$ に属する．従って $\mathcal F\to x$ である．任意の超フィルターについて示したので定理\ref{ultracompact}から結論が従う．
+この証明では無限個の近傍の共通部分がフィルターに属するとは主張していない．積位相の基本開集合が有限個の成分だけを制限することが本質的である．\end{proof}
+\begin{cor}[閉矩形とCantor空間]\label{rectangle} $\prod_{i=1}^n[a_i,b_i]$ はEuclid位相でコンパクトである．また離散二点集合の可算積 $\{0,1\}^{\N}$ はコンパクトである．\end{cor}
+\begin{proof} 閉区間は例題\ref{intervalcompact}でコンパクト．有限二点空間も定義によりコンパクトである．定理\ref{tychonoff}を適用する．有限積の最大値距離とEuclid距離は $\max_i|x_i|\le\norm{x}\le\sqrt n\max_i|x_i|$ により同じ位相を与える．実際，$n\ge1$ ではこの評価により一方の開球の中に他方の十分小さい開球が含まれるので，命題\ref{basiscomp}を適用できる．$n=0$ の空積は一点集合である．\end{proof}
+\begin{worked}[有限積における管状近傍] $K$ がコンパクトで，$X\times K$ の開集合 $O$ が $\{x\}\times K$ を含むとする．$x$ の開近傍 $U$ で $U\times K\subset O$ となるものの存在を示せ．\end{worked}
+\begin{sol} 各 $y\in K$ に対して $(x,y)\in U_y\times V_y\subset O$ をとる．$V_y$ から有限部分被覆を選び，対応する $U_y$ の共通部分を $U$ とすればよい．$K=\varnothing$ の場合も自明．\end{sol}
+\begin{problem}[超フィルターの極限の一意性] Hausdorff空間では超フィルターの極限は一意であることを示せ．\end{problem}
+\begin{problem}[積の因子のコンパクト性] 非空な積空間がコンパクトなら各因子もコンパクトであることを示せ．\end{problem}
+
+\lec{距離空間の完備性とコンパクト性}\label{l13}
+距離空間ではコンパクト性を点列の収束や距離による有限被覆に言い換えられる．完備性と全有界性の役割を区別して，これらの条件の同値性を示す．
+
+\begin{df}[Cauchy列と完備性] 距離空間の点列 $(x_n)$ が任意の $\varepsilon>0$ に対し十分大きい $n,m$ で $d(x_n,x_m)<\varepsilon$ となるときCauchy列という．任意のCauchy列が空間内の点に収束するとき完備という．\end{df}
+\begin{pr}[完備性の基本性質]\label{completeclosed} 収束列はCauchy列である．Cauchy列が収束部分列をもてば元の列も同じ点に収束する．完備距離空間の閉部分集合は完備であり，距離空間の完備な部分集合は閉である．\end{pr}
+\begin{proof} $x_n\to x$ なら $d(x_m,x_n)\le d(x_m,x)+d(x,x_n)$ であり，両項を十分小さくできるので Cauchy 列である．逆に Cauchy 列 $(x_n)$ が収束部分列 $x_{n_j}\to x$ をもつとする．任意の $\varepsilon>0$ に対し $m,n\ge N$ なら $d(x_m,x_n)<\varepsilon/2$ となる $N$ をとり，$n_j\ge N$ かつ $d(x_{n_j},x)<\varepsilon/2$ となる $j$ を固定する．$n\ge N$ なら $d(x_n,x)\le d(x_n,x_{n_j})+d(x_{n_j},x)<\varepsilon$ だから元の列も $x$ に収束する．
+完備距離空間の閉部分集合 $A$ 内の Cauchy 列は全体空間で収束する．極限は閉集合の点列判定（定理\ref{firstcount}）により $A$ に属するので $A$ は完備である．逆に距離空間の完備部分集合 $A$ をとる．$x\in\cl A$ なら同定理から $A$ 内の点列 $x_n\to x$ を得る．この列は Cauchy 列なので $A$ 内である点 $y$ に収束する．相対距離の収束は全体距離の収束でもあるから極限の一意性により $x=y\in A$．従って $A$ は閉である．\end{proof}
+\begin{df}[全有界性と点列コンパクト性] 任意の $\varepsilon>0$ について有限個の半径 $\varepsilon$ の開球で覆える距離空間を全有界という．任意の点列が空間内で収束する部分列をもつ空間を点列コンパクトという．\end{df}
+\begin{thm}[距離空間のコンパクト性の同値条件]\label{metriccompact} 距離空間 $X$ について次は同値である．(i) コンパクト．(ii) 点列コンパクト．(iii) 完備かつ全有界．\end{thm}
+\begin{proof} 空空間の場合は三条件とも成立する．以下 $X\ne\varnothing$ とする．
+\par\noindent (i) $\Rightarrow$ (ii)：任意の点列 $(x_n)$ に対し $F_n=\cl{\{x_k:k\ge n\}}$ とおく．$F_n$ は非空閉集合で $F_{n+1}\subset F_n$．有限個の共通部分は添字が最大の一つの $F_n$ に等しく空でないので有限交叉性をもつ．定理\ref{fipcompact}により $x\in\bigcap_n F_n$ をとる．$n_{j-1}$ まで選んだとき，$x\in F_{n_{j-1}+1}$ なので定理\ref{closure}により $B_d(x,1/j)$ とその尾部が交わる．従って $n_j>n_{j-1}$ で $d(x_{n_j},x)<1/j$ となる添字を順に選べる．こうして収束部分列を得る．
+
+\par\noindent (ii) $\Rightarrow$ (iii)：任意の Cauchy 列は仮定によって収束部分列をもち，命題\ref{completeclosed}より元の列も収束する．従って完備である．全有界でないと仮定すると，ある $\varepsilon>0$ について有限個の半径 $\varepsilon$ の開球で覆えない．$x_1$ を一つ選び，$x_1,\ldots,x_n$ が定まったとき $\bigcup_{i=1}^n B_d(x_i,\varepsilon)$ の外から $x_{n+1}$ を選ぶ．これにより $i\ne j$ で $d(x_i,x_j)\ge\varepsilon$ となる列が得られる．そのいかなる部分列も Cauchy 列ではないため収束できず，点列コンパクト性に反する．
+
+\par\noindent (iii) $\Rightarrow$ (ii)：点列 $(x_n)$ をとる．全有界性により $X$ を有限個の半径 $2^{-1}$ の開球で覆うと，少なくとも一つは無限個の添字に対応する項を含む．その無限添字集合を $I_1$ とする．帰納的に $X$ を半径 $2^{-j}$ の有限個の開球で覆い，前段階の無限添字集合 $I_{j-1}$ に対応する項のうち無限個を含む球を選び，その添字集合を $I_j\subset I_{j-1}$ とする．$n_j\in I_j$ を狭義増加に選ぶと，$k,l\ge j$ のとき $n_k,n_l\in I_j$ なので
+\[
+d(x_{n_k},x_{n_l})<2\cdot2^{-j}.
+\]
+従って $(x_{n_j})$ は Cauchy 列であり，完備性によって収束する．
+
+\par\noindent (ii) $\Rightarrow$ (i)：任意の開被覆 $\mathcal U$ をとる．ある $\delta>0$ が存在して，各 $x\in X$ について $B_d(x,\delta)$ が $\mathcal U$ の一員に含まれることを示す．もし存在しないなら，各正整数 $n$ について $B_d(x_n,1/n)$ がどの被覆の元にも含まれないような点 $x_n$ を選べる．点列コンパクト性で収束部分列 $x_{n_j}\to x$ をとる．ある $U\in\mathcal U$ と $r>0$ について $B_d(x,r)\subset U$ となる．十分大きい $j$ では $d(x_{n_j},x)<r/2$ かつ $1/n_j<r/2$ なので三角不等式より
+\[
+B_d(x_{n_j},1/n_j)\subset B_d(x,r)\subset U.
+\]
+これは $x_{n_j}$ の選び方に反する．従って所望の $\delta$ が存在する．既に (ii) から全有界性を示したので，有限個の半径 $\delta$ の開球で $X$ を覆うことができる．それぞれの球を含む被覆の元を選べば有限部分被覆を得る．以上の選択には集合と論理 公理13.2を用いた．\end{proof}
+\begin{cor}[Heine--Borelの定理]\label{heineborel} $\R^n$ の部分集合がコンパクトであることと閉かつ有界であることは同値である．\end{cor}
+\begin{proof} 閉有界集合はコンパクトな閉矩形（系\ref{rectangle}）の閉部分空間である．逆にコンパクト集合は定理\ref{compactclosed}で閉であり，原点中心の半径 $m$ ($m\in\N$) の球による開被覆の有限部分被覆から有界である．\end{proof}
+\begin{thm}[コンパクト距離空間上の一様連続性]\label{uniform} コンパクト距離空間から距離空間への連続写像は一様連続である．すなわち任意の $\varepsilon>0$ に対し $\delta>0$ が存在し，$d(x,y)<\delta$ なら $d(f(x),f(y))<\varepsilon$ である．\end{thm}
+\begin{proof} 一様連続性を否定すると，ある $\varepsilon>0$ が存在し，任意の $\delta>0$ に対して距離が $\delta$ 未満であるにもかかわらず像の距離が $\varepsilon$ 以上となる二点が存在する．$\delta=1/n$ として $d(x_n,y_n)<1/n$，$d(f(x_n),f(y_n))\ge\varepsilon$ となる点列をとる．
+定理\ref{metriccompact}より $x_{n_j}\to x$ となる部分列がある．三角不等式から
+\[
+d(y_{n_j},x)\le d(y_{n_j},x_{n_j})+d(x_{n_j},x)\to0
+\]
+なので $y_{n_j}$ も同じ $x$ に収束する．連続性により両方の像が $f(x)$ に収束するため $d(f(x_{n_j}),f(y_{n_j}))\to0$ となり，その距離が常に $\varepsilon$ 以上であることに矛盾する．\end{proof}
+\begin{ex}[完備と有界だけでは足りない] 無限集合に離散距離を入れるとCauchy列は最終的に一定なので完備であり，直径は1である．しかし半径 $1/2$ の球による有限被覆は存在しない．\end{ex}
+\begin{ex}[同時開講科目の応用例：行列の集合] $n$ 次実直交行列の集合 $O(n)=\{A:A^{\mathsf t}A=I\}$ はコンパクトである．各成分 $(A^{\mathsf t}A)_{ij}=\sum_k a_{ki}a_{kj}$ は連続なので，$O(n)$ は恒等行列の逆像として閉である（定理\ref{cont}，命題\ref{sep}）．さらに各列について $\sum_k a_{kj}^2=1$ だから $|a_{ij}|\le1$ である．従って $O(n)$ は閉矩形 $[-1,1]^{n^2}$ の閉部分空間であり，系\ref{rectangle}，定理\ref{compactpres}よりコンパクトである．別に $\norm{A}_F=\sqrt n$（線形代数学 II 定義15.6）から系\ref{heineborel}を適用してもよい．\end{ex}
+\begin{problem}[Euclid空間の完備性] $\R^n$ のEuclid距離に関する完備性を微分積分学 I 定理6.2から導け．\end{problem}
+\begin{problem}[閉集合の減少列] コンパクト距離空間の空でない閉集合の減少列は共通点をもつことを示せ．\end{problem}
+
+\lec{連結性}\label{l14}
+空間を互いに交わらない二つの開集合に分けられるかどうかを調べる．連結性はこの分離が不可能であることを表し，道連結性は二点を連続な道によって結べるという別の条件である．
+
+\begin{df}[連結性] 位相空間 $X$ が互いに交わらない二つの非空開集合の和として表されないとき，連結という．従って空空間と一点空間も連結である．部分集合の連結性は相対位相に関するものとする．\end{df}
+\begin{pr}[連結性の判定]\label{connectedclopen} $X$ が連結であることと，開かつ閉な集合が $\varnothing,X$ のみであることは同値である．また二点離散空間への連続全射が存在しないこととも同値である．\end{pr}
+\begin{proof} 分離を与える二開集合は互いの補集合である．二点離散空間への全射の二つのファイバーがこの分離を与え，逆に分離からそのような写像が定まる．\end{proof}
+\begin{thm}[連続像と閉包の連結性]\label{connectedpres} 連結空間の連続像は連結である．連結集合 $A$ に対し $A\subset B\subset\cl A$ なら $B$ も連結である．共通点をもつ連結集合族の和は連結である．\end{thm}
+\begin{proof} 連結空間 $X$ の連続像 $f(X)$ が相対開な互いに交わらない非空集合 $U,V$ の和に分かれるとすれば，逆像 $f^{-1}(U),f^{-1}(V)$ はともに非空開で互いに交わらず，その和は $X$ である．これは連結性に反する．
+次に $A\subset B\subset\cl A$ で $A$ が連結とする．$B=U\sqcup V$ という分離があれば，$A=(A\cap U)\sqcup(A\cap V)$ で両項は $A$ の相対開集合である．$A$ の連結性により，例えば $A\subset U$ となる．しかし $B$ の任意の点は $\cl A$ に属するので相対閉包公式（命題\ref{subspace}）より $\operatorname{cl}_B A=B$ である．非空な相対開集合 $V$ は $A$ と交わらなければならず矛盾する．従って $B$ は連結である．
+最後に，共通点 $a$ をもつ連結集合族 $(A_i)$ の和に分離があると仮定する．$a$ を含む側を $U$ とすると，各 $A_i$ は連結であるため反対側と交われず $A_i\subset U$ となる．従って和全体が $U$ に含まれてしまい，分離の他方が非空であることに反する．\end{proof}
+\begin{thm}[実数直線の連結部分集合]\label{intervalconn} $\R$ の部分集合が連結であることと区間であることは同値である（空集合・一点集合を含む）．\end{thm}
+\begin{proof} 区間でないなら $a<c<b$ で $a,b$ が集合に属し $c$ が属さないものがあり，二つの半直線で分離される．逆に区間が分離されていれば $a<b$ を異なる側から選び，$[a,b]$ 上で片側の指示関数を考える．両側が相対開なのでこの関数は連続だが，0と1をとり中間の値をとらない．微分積分学 I 定理9.2に矛盾する．\end{proof}
+\begin{df}[道連結性と弧] 任意の二点 $x,y$ に対して連続写像 $c:[0,1]\to X$ で $c(0)=x,c(1)=y$ を満たすものが存在するとき道連結（文献によって弧状連結ともいう）という．この写像を $x$ から $y$ への道という．空空間もこの定義では道連結である．ここでは単射な道で像への同相写像となるものを弧と区別する．\end{df}
+\begin{thm}[道連結性と連結性]\label{pathconn} 道連結空間は連結である．任意の非空な凸集合 $A\subset\R^n$（任意の二点を結ぶ線分を含む集合） は道連結である．連続像および非空な道連結空間の任意積は道連結である．\end{thm}
+\begin{proof} 空でない道連結空間で一点 $x$ を固定すると，$x$ と各点を結ぶ道の像の和で空間が得られる．定理\ref{intervalconn}，\ref{connectedpres}による．空空間は連結である．凸集合では $c(t)=(1-t)x+ty$ とすればよい．連続像では写像を合成する．積では任意の二点をとり，各成分で対応する二点を結ぶ道を選ぶ（選択公理）．これらを成分とする道は定理\ref{produniv}により連続である．\end{proof}
+\begin{df}[連結成分] $x$ を含む連結部分集合すべての和を $x$ の連結成分という．\end{df}
+\begin{pr}[連結成分の性質]\label{components} 連結成分は極大な連結部分集合であり，閉集合である．異なる成分は交わらず，成分全体は空間の分割となる．\end{pr}
+\begin{proof} 定理\ref{connectedpres}で $x$ を含む連結部分集合の和が連結となる．それより大きい連結集合は再び $x$ を含むから，この和の定義により存在しない．その閉包も連結だから極大性により閉である．二成分が交わればその和が連結なので極大性により一致する．各点は自身の成分に属するから，成分全体は分割をなす．\end{proof}
+\begin{thm}[連結空間の積]\label{connprod} 非空な連結空間の任意積は連結である．\end{thm}
+\begin{proof} まず二因子を考える．$x_0\in X$ を固定する．任意の $y\in Y$ に対して $\{x_0\}\times Y$ と $X\times\{y\}$ はそれぞれ $Y,X$ と同相であり，$(x_0,y)$ を共通点としてもつ．従って定理\ref{connectedpres}からその和 $C_y$ は連結である．全ての $C_y$ は $\{x_0\}\times Y$ を含み，この集合は非空であるから，もう一度同定理を適用して $X\times Y=\bigcup_{y\in Y}C_y$ は連結となる．有限積はこれを繰り返せばよい（空積は一点）．
+次に任意積 $X=\prod_{i\in I}X_i$ を考える．選択公理により一点 $a=(a_i)$ をとる．有限部分集合 $F\subset I$ に対し
+\[
+X_F=\{x\in X:x_i=a_i\ (i\notin F)\}
+\]
+とおく．$X_F$ は有限積 $\prod_{i\in F}X_i$ と同相である．実際，射影を $F$ の成分に制限した写像と，残りの成分に定数 $a_i$ を補う写像が互いに逆であり，積位相の普遍性（定理\ref{produniv}）によってともに連続である．従って $X_F$ は連結であり，すべての $X_F$ が $a$ を含むので $D=\bigcup_{F\text{ finite}}X_F$ は連結である．
+$X$ の非空な基本開集合はある有限個の成分だけを制限する．その成分に開集合内の点を選び，残りに $a_i$ を入れた元は $D$ とその基本開集合の両方に属する．従って $D$ は稠密（定理\ref{dense}）である．定理\ref{connectedpres}により $X=\cl D$ も連結となる．\end{proof}
+\begin{ex}[連結だが道連結でない集合] $A=\{(x,\sin(1/x)):0<x\le1\}$ と $X=A\cup(\{0\}\times[-1,1])$ を考える．$A$ は区間の連続像なので連結である．各 $y\in[-1,1]$ に対し $\sin\theta=y$ となる $\theta$ を選ぶと，十分大きい整数 $k$ に対し $x_k=1/(\theta+2\pi k)$ は $0<x_k\le1$ を満たし，$(x_k,y)\to(0,y)$ となる．従って $A\subset X\subset\cl A$ であり，定理\ref{connectedpres}より $X$ は連結である．一方，$c(t)=(u(t),v(t))$ が $(0,0)$ と $(1,\sin 1)$ を結ぶ $X$ 内の道であると仮定する．$u$ の零点集合 $Z$ は $[0,1]$ の非空閉部分集合である．微分積分学 I 公理2.2により $t_0=\sup Z$ が存在し，命題2.3により任意の $t_0$ の近傍は $Z$ と交わるので，定理\ref{closure}より $t_0\in Z$ である．$u(1)=1$ だから $t_0<1$ となり，$t_0$ は最後の零点である．$v$ の連続性により $t_0<t_1\le1$ を $t\in[t_0,t_1]$ なら $|v(t)-v(t_0)|<1$ となるようにとる．$u(t_1)>0$ であるから中間値の定理により $u([t_0,t_1])$ は $[0,u(t_1)]$ を含む．この範囲に $\sin(1/x)=1$ および $\sin(1/x)=-1$ となる正の $x$ が存在するので，ある $s,t\in[t_0,t_1]$ で $v(s)=1,\ v(t)=-1$ となる．すると $2=|v(s)-v(t)|<2$ となり矛盾する．\end{ex}
+\begin{problem}[次元の区別] $\R$ と $\R^2$ は同相でないことを，一点を除いた空間の連結性で示せ．\end{problem}
+\begin{problem}[局所定数写像] 連結空間 $X$ 上の局所定数写像 $f$ は定数であることを示せ．ここで局所定数とは各点の近傍で一定であることをいい，定数とは任意の $x,y\in X$ に対し $f(x)=f(y)$ となることをいう（空空間も含む）．\end{problem}
+
+\lec{完備距離空間の応用}\label{l15}
+完備性によって Cauchy 列の極限が空間内に存在する．反復法や減少する閉球列の構成から，存在定理を得る二つの代表例を扱う．
+
+\begin{df}[縮小写像] 距離空間の自己写像 $T:X\to X$ がある $0\le q<1$ に対し $d(Tx,Ty)\le qd(x,y)$ を満たすとき縮小写像という．\end{df}
+\begin{thm}[Banachの不動点定理]\label{banach} 空でない完備距離空間の縮小写像 $T$ は唯一の不動点 $p$ をもつ．任意の $x_0\in X$ から $x_{n+1}=Tx_n$ と定めれば $x_n\to p$ であり，
+\[d(x_n,p)\le\frac{q^n}{1-q}d(x_1,x_0)\]
+が成立する（$q^0=1$ とする）．\end{thm}
+\begin{proof} 縮小率を $0\le q<1$ とする．反復の定義と縮小性から $d(x_{n+1},x_n)\le qd(x_n,x_{n-1})$ となり，帰納的に $d(x_{n+1},x_n)\le q^n d(x_1,x_0)$ を得る．$m>n$ について
+\[
+\begin{aligned}
+d(x_m,x_n)&\le\sum_{k=n}^{m-1}d(x_{k+1},x_k)\\
+&\le\left(\sum_{k=n}^{m-1}q^k\right)d(x_1,x_0)
+\le\frac{q^n}{1-q}d(x_1,x_0).
+\end{aligned}
+\]
+右辺は $m$ に依存せず $n\to\infty$ で零に近づくので，$(x_n)$ は Cauchy 列である．完備性により $p\in X$ に収束する．縮小性から $d(Tx_n,Tp)\le qd(x_n,p)\to0$ なので $Tx_n\to Tp$．一方 $Tx_n=x_{n+1}\to p$ でもあるから，極限の一意性により $Tp=p$ となる．
+二つの不動点 $p,p'$ があれば $d(p,p')=d(Tp,Tp')\le qd(p,p')$，従って $(1-q)d(p,p')\le0$．$1-q>0$ より距離は零であり $p=p'$．先の評価で $m\to\infty$ とすれば命題\ref{distineq}により $d(x_m,x_n)\to d(p,x_n)$ だから，所望の評価式を得る．
+完備性は反復列の極限を空間内に得るために用い，縮小性はその列の Cauchy 性と不動点の一意性の両方に用いている．\end{proof}
+\begin{worked}[方程式の反復解法] $x=\cos x$ の $[0,1]$ 内での解の存在と一意性を示せ．\end{worked}
+\begin{sol} $T(x)=\cos x$ は閉区間を自身に移し，微分積分学 I 系12.7により $|T(x)-T(y)|\le(\sin 1)|x-y|$ である．$\sin 1<1$ であり，$\R$ は微分積分学 I 定理6.2により完備なので命題\ref{completeclosed}，定理\ref{banach}を適用する．\end{sol}
+\begin{df}[疎集合と第一類集合] $\Int\cl A=\varnothing$ となる集合 $A$ を疎集合（nowhere dense）という．可算個の疎集合の和となる集合を第一類集合という．\end{df}
+\begin{thm}[Baireのカテゴリー定理]\label{baire} 完備距離空間において可算個の稠密開集合の共通部分は稠密である．同値な形として，第一類集合の内部は空である．\end{thm}
+\begin{proof} 稠密開集合 $G_1,G_2,\ldots$ をとる．共通部分が稠密であることを示すには，定理\ref{dense}により任意の空でない開集合 $U$ と交わることを示せばよい．$U\cap G_1$ は空でない開集合なので，中心 $a_1$，半径 $0<r_1<1/2$ の閉球 $K_1=\{x:d(x,a_1)\le r_1\}$ をその中にとれる．実際，開集合内の開球の半径を十分小さくするとその閉球が元の開球に含まれる．
+同じように $B_d(a_n,r_n)\cap G_{n+1}$ は空でない開集合なので，その中に閉球 $K_{n+1}$ を半径 $0<r_{n+1}<2^{-n-1}$ でとる．従って
+\[
+K_{n+1}\subset K_n,\qquad K_n\subset U\cap G_1\cap\cdots\cap G_n.
+\]
+$m\ge n$ なら中心 $a_m\in K_m\subset K_n$ であるから $d(a_m,a_n)\le r_n<2^{-n}$．従って中心列は Cauchy 列であり，完備性によって $a\in X$ に収束する．各 $K_n$ は閉であり，列の十分後の項は $K_n$ に属するので $a\in K_n$．よって $a\in U\cap\bigcap_nG_n$ である．任意の $U$ について得られたので共通部分は稠密である．
+疎集合 $E$ の閉包は内部が空であるから $X\setminus\cl E$ は稠密開集合である．第一類集合 $\bigcup_n E_n$ に対し上の結果をこれらの補集合に適用すれば $\bigcap_n(X\setminus\cl E_n)$ が稠密となる．これは $\bigcup_n E_n$ と交わらないので，その内部は空である．逆に稠密開集合の補集合は閉疎集合だから，第一類集合の内部が空であるという形の主張から稠密開集合の可算共通部分の稠密性が従う．\end{proof}
+\begin{cor}[可算閉被覆の性質]\label{bairecover} 空でない完備距離空間が可算個の閉集合の和であれば，そのうち少なくとも一つは内部をもつ（内部が空でない）．\end{cor}
+\begin{proof} すべて内部が空なら空間全体が第一類となり定理\ref{baire}に反する．\end{proof}
+\begin{worked}[非可算性の別証明] 空でない孤立点のない完備距離空間は非可算であることを示せ．\end{worked}
+\begin{sol} 一点集合は閉で内部が空である．可算であれば一点集合の可算和となって系\ref{bairecover}に反する．特に $\R$ に適用できる．\end{sol}
+\begin{ex}[同時開講科目の応用例：逆関数定理] 微分積分学 II 定理9.3の証明では，$C^1$ 級写像を $F(0)=0,\ DF(0)=I$ と規格化する．$0\le q<1$ を選び（例えば $q=1/2$），$\norm{I-DF(x)}_{\rm op}\le q$ が全点で成立するよう，定義域内の十分小さい閉球 $K=\{x:\norm{x}\le r\}$（$r>0$）をとる．$G(x)=x-F(x)$ とおけば，微分積分学 II 定理7.5の平均値評価から $x,z\in K$ に対し $\norm{G(x)-G(z)}\le q\norm{x-z}$ である．特に $G(0)=0$ より $\norm{G(x)}\le q\norm x$．$\norm y<(1-q)r$ に対し $T_y(x)=G(x)+y$ とおくと，\[\norm{T_y(x)}\le q\norm x+\norm y< qr+(1-q)r=r,\qquad \norm{T_y(x)-T_y(z)}\le q\norm{x-z}.\]従って $T_y:K\to K$ は縮小写像である．$K$ は非空完備（微分積分学 II 定理5.2，命題\ref{completeclosed}）なので定理\ref{banach}によって唯一の不動点 $p$ が存在する．$T_y(p)=p$ と $F(p)=y$ は同値であるから，方程式 $F(x)=y$ は $K$ 内で唯一の解をもち，その解は実際 $\norm p<r$ を満たす．これは一般定理が具体的な解析学の証明を統一する例である．\end{ex}
+\begin{problem}[完備性の必要性] 完備性を除くと定理\ref{banach}が成立しない例を与えよ．\end{problem}
+\begin{problem}[Baireの定理の適用] 非空な完備距離空間を閉集合 $F_n$ の増加列の和で表すとき，ある $F_n$ は開球を含むことを示せ．\end{problem}
+
+\Needspace{8\baselineskip}\section*{後続講義への接続}\addcontentsline{toc}{section}{後続講義への接続}
+\noindent\textbf{解析学 I・関数解析学}\quad 距離と完備性をノルム空間へ引き継ぐ．縮小写像原理は微分方程式の解の存在，Baireの定理は一様有界性原理などの出発点となる．\par\medskip
+\noindent\textbf{多様体論・代数的位相幾何学}\quad Hausdorff性，第二可算性，部分空間・積空間・商空間を局所座標や貼り合わせに用いる．道連結性は基本群の基礎となる．\par\medskip
+\noindent\textbf{代数学・圏論}\quad 相対位相，積位相，商位相の普遍性は写像による構造の特徴づけを示す具体例となる．\par\medskip
+\noindent\textbf{測度論}\quad 開集合・閉集合から生成される集合族を考え，一般の測度と位相との関係を調べる．
+\Needspace{6\baselineskip}
+\section*{参考文献}\addcontentsline{toc}{section}{参考文献}
+\begin{enumerate}
+\item Rafael L\'opez, \textit{Point-Set Topology}, Springer, 2024. \url{https://doi.org/10.1007/978-3-031-58513-5}．第2--10章（位相，距離，連続性，積，連結性，コンパクト性，商）．
+\item Stephen Abbott, \textit{Understanding Analysis}, 2nd ed., Springer, 2015. \url{https://doi.org/10.1007/978-1-4939-2712-8}．第8章第2節（距離空間とBaireのカテゴリー定理）．
+\item Paul R. Halmos, \textit{Naive Set Theory}, Springer.\par \url{https://doi.org/10.1007/978-1-4757-1645-0}．集合族，選択公理の背景．
+\item Raoul Bott and Loring W. Tu, \textit{Differential Forms in Algebraic Topology}, Springer, 1982. 第I章第1節，p.~18（関数の台）．
+\end{enumerate}
+本文は前期3科目の既習事項を利用する独自の構成である．特に積のコンパクト性は集合と論理の超フィルターの理論から導いた．同時開講科目に依存する箇所は応用例に限った．
+\end{document}
