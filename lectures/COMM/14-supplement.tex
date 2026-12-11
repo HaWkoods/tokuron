@@ -15,11 +15,11 @@ $J=\prod_{\mathfrak p}\mathfrak p^{n_{\mathfrak p}}$ とおく．極大イデア
 \[
  I^{-1}=\{x\in K:xI\subset A\},\qquad II^{-1}=A
 \]
-となる．従って分数イデアルは積についてAbel群をなす．
+となる．従って分数イデアルは積についてAbel群をなす（分母を掛ければ積も分数イデアルであり，有限和の展開から結合性・可換性，単位元 $A$ が従う）．
 \proofhead $0\ne a\in I$ を取ると $I^{-1}\subset a^{-1}A$ であり，また $dI\subset A$ なる $d\ne0$ は $I^{-1}$ に属する．従って $I^{-1}$ は分数イデアルである．$dI$ はNoether環のイデアルなので $I$ は有限生成である．各極大イデアル $\mathfrak p$ について
 \[
  (I^{-1})_{\mathfrak p}=\{x\in K:xI_{\mathfrak p}\subset A_{\mathfrak p}\}
 \]
-が成り立つ．右辺の元 $x$ について $I$ の有限個の生成元 $a_i$ に対して $xa_i\in A_{\mathfrak p}$ なので，分母の積 $s\notin\mathfrak p$ を取れば $sxa_i\in A$ となり，$sx\in I^{-1}$．逆包含は明らかである．$I_{\mathfrak p}$ は離散付値環の分数イデアルで $\pi^n A_{\mathfrak p}$（$n\in\Z$）の形だから，逆元の局所化は $\pi^{-n} A_{\mathfrak p}$．従って $(II^{-1})_{\mathfrak p}=A_{\mathfrak p}$ となる．$II^{-1}\subset A$ なので局所判定により $II^{-1}=A$．\proofend
+が成り立つ．右辺の元 $x$ について $I$ の有限個の生成元 $a_i$ に対して $xa_i\in A_{\mathfrak p}$ なので，分母の積 $s\notin\mathfrak p$ を取れば $sxa_i\in A$ となり，$sx\in I^{-1}$．逆包含は明らかである．$I_{\mathfrak p}$ は離散付値環 $A_{\mathfrak p}$ の分数イデアルである．一般に離散付値環 $D$ の分数イデアル $J$ は $0\ne d\in D$ で $dJ\subset D$ とすれば $dJ=(\pi^r)$，$d=\pi^s u$（$u$ は単元）より $J=\pi^{r-s}D$ と書ける（本回の非零イデアルの構造）．従って $I_{\mathfrak p}=\pi^n A_{\mathfrak p}$（$n\in\Z$）と書け，逆元の局所化は $\pi^{-n} A_{\mathfrak p}$．従って $(II^{-1})_{\mathfrak p}=A_{\mathfrak p}$ となる．$II^{-1}\subset A$ なので局所判定により $II^{-1}=A$．\proofend
 \statement{例題}{（整数の分数イデアル）} $\Z$ の分数イデアルは $q\Z$（$q\in\Q^\times$）であり，$q\Z$ の逆元は $q^{-1}\Z$ である．一般のDedekind整域ではイデアルが単項であるとは限らないが，分数イデアルの可逆性は保たれる．この差が代数的整数論におけるイデアル類群の出発点である．
 \statement{問}{（イデアル積と交わり）} Dedekind整域の非零イデアル $I,J$ の素因子分解の指数をそれぞれ $a_{\mathfrak p},b_{\mathfrak p}$ とする．$I+J,I\cap J,IJ$ の指数を求めよ．
