@@ -997,7 +997,10 @@
       "concurrent_example_only": false,
       "proof_or_solution_tex": "命題\\ref{ballopen}と開集合の定義による．後半は微分積分学 I 系2.6（有理数の稠密性）による．",
       "explicit_refs": [
-        "TOP-P-1.5"
+        {
+          "label": "ballopen",
+          "target": "TOP-P-1.5"
+        }
       ]
     },
     {
@@ -1055,7 +1058,10 @@
       "concurrent_example_only": false,
       "proof_or_solution_tex": "有限共通部分の全体は $X$ を含み，共通部分に閉じているので定理\\ref{basis}を適用できる．$\\mathcal S$ を含む任意の位相はこれらの有限共通部分とその任意和を含む．",
       "explicit_refs": [
-        "TOP-T-3.2"
+        {
+          "label": "basis",
+          "target": "TOP-T-3.2"
+        }
       ]
     },
     {
@@ -1356,7 +1362,10 @@
       "concurrent_example_only": false,
       "proof_or_solution_tex": "定理\\ref{closure}と開基の定義による．",
       "explicit_refs": [
-        "TOP-T-4.4"
+        {
+          "label": "closure",
+          "target": "TOP-T-4.4"
+        }
       ]
     },
     {
@@ -1387,7 +1396,10 @@
       "concurrent_example_only": false,
       "proof_or_solution_tex": "定理\\ref{closure}より，任意の $r>0$ に対して $d(x,a)<r$ となる $a\\in A$ が存在することと同値である．これは下限が0という条件にほかならない．",
       "explicit_refs": [
-        "TOP-T-4.4"
+        {
+          "label": "closure",
+          "target": "TOP-T-4.4"
+        }
       ]
     },
     {
@@ -1497,7 +1509,10 @@
         "closure"
       ],
       "explicit_refs": [
-        "TOP-T-4.4"
+        {
+          "label": "closure",
+          "target": "TOP-T-4.4"
+        }
       ]
     },
     {
@@ -1583,8 +1598,14 @@
       "concurrent_example_only": false,
       "proof_or_solution_tex": "(i) $\\Rightarrow$ (ii)：$f(x)$ の近傍 $V$ は $f(x)$ を含む開集合 $W$ を含む．連続性により $f^{-1}(W)$ は $x$ の開近傍であり，$f^{-1}(W)\\subset f^{-1}(V)$ だから点 $x$ での連続性を得る．\n(ii) $\\Rightarrow$ (i)：$W\\subset Y$ を開集合とし，$x\\in f^{-1}(W)$ をとる．$W$ は $f(x)$ の近傍なので，点 $x$ での連続性から $f^{-1}(W)$ は $x$ の近傍である．全てのそのような $x$ について成り立つので命題\\ref{nbhdopen}により逆像は開である．\n(i) と (iii) の同値性は $f^{-1}(Y\\setminus F)=X\\setminus f^{-1}(F)$ による．(iii) を仮定すると $f^{-1}(\\cl{f(A)})$ は $A$ を含む閉集合である．閉包の最小性により $\\cl A\\subset f^{-1}(\\cl{f(A)})$，従って (iv) を得る．逆に (iv) を仮定し，閉集合 $F\\subset Y$ に対し $A=f^{-1}(F)$ とおく．$f(A)\\subset F$ なので $\\cl{f(A)}\\subset F$，従って $f(\\cl A)\\subset F$．よって $\\cl A\\subset f^{-1}(F)=A$ となり $A$ は閉である．\n終域の準開基の逆像がすべて開なら，その有限共通部分の逆像も開であり，さらにこれらの任意和の逆像も開である（集合と論理 命題8.4）．定理\\ref{subbasis}より全ての開集合はこの形で表されるから連続性を得る．",
       "explicit_refs": [
-        "TOP-P-4.2",
-        "TOP-T-3.5"
+        {
+          "label": "nbhdopen",
+          "target": "TOP-P-4.2"
+        },
+        {
+          "label": "subbasis",
+          "target": "TOP-T-3.5"
+        }
       ]
     },
     {
@@ -1970,7 +1991,10 @@
       "concurrent_example_only": false,
       "proof_or_solution_tex": "前者は $A\\cap(-1,1/2)$，後者は $A\\cap(0,2)$ である．命題\\ref{subspace}により閉包は $[0,1/2]$ と $[0,1]$ である．",
       "explicit_refs": [
-        "TOP-P-6.2"
+        {
+          "label": "subspace",
+          "target": "TOP-P-6.2"
+        }
       ]
     },
     {
@@ -2078,7 +2102,10 @@
       "concurrent_example_only": false,
       "proof_or_solution_tex": "有限個の射影による逆像の共通部分をとるとこの形になり，逆も成り立つ．定理\\ref{subbasis}による．",
       "explicit_refs": [
-        "TOP-T-3.5"
+        {
+          "label": "subbasis",
+          "target": "TOP-T-3.5"
+        }
       ]
     },
     {
@@ -2113,9 +2140,18 @@
       "concurrent_example_only": false,
       "proof_or_solution_tex": "積位相の準開基は射影 $\\pi_i$ による開集合の逆像 $\\pi_i^{-1}(U)$ であるから，各射影は連続である．従って $f$ が連続なら合成 $\\pi_i f$ も連続である（命題\\ref{compose}）．\n逆に各 $\\pi_i f$ が連続とする．積位相の準開基の任意の元について\n\\[\nf^{-1}(\\pi_i^{-1}(U))=(\\pi_i f)^{-1}(U)\n\\]\nは開集合である．従って定理\\ref{cont}の準開基による判定から $f$ は連続である．\n最弱性について，積集合上の任意の位相 $\\calT$ が各射影を連続にするなら，$\\calT$ は全ての $\\pi_i^{-1}(U)$ を含む．それゆえこれらの準開基が生成する位相（定理\\ref{subbasis}）を含む．これが積位相であるから主張を得る．",
       "explicit_refs": [
-        "TOP-P-5.4",
-        "TOP-T-5.2",
-        "TOP-T-3.5"
+        {
+          "label": "compose",
+          "target": "TOP-P-5.4"
+        },
+        {
+          "label": "cont",
+          "target": "TOP-T-5.2"
+        },
+        {
+          "label": "subbasis",
+          "target": "TOP-T-3.5"
+        }
       ]
     },
     {
@@ -2148,7 +2184,10 @@
       "concurrent_example_only": false,
       "proof_or_solution_tex": "各成分は連続写像の合成であり，定理\\ref{produniv}を用いる．同相については逆写像にも適用する．",
       "explicit_refs": [
-        "TOP-T-7.3"
+        {
+          "label": "produniv",
+          "target": "TOP-T-7.3"
+        }
       ]
     },
     {
@@ -2179,7 +2218,10 @@
       "concurrent_example_only": false,
       "proof_or_solution_tex": "三角不等式は各成分の三角不等式を最大値で評価すればよい．開球は各成分の同じ半径の開球の積である．基本開集合の点では有限個の成分半径の最小をとれば開球が含まれる．命題\\ref{basiscomp}による．",
       "explicit_refs": [
-        "TOP-P-3.7"
+        {
+          "label": "basiscomp",
+          "target": "TOP-P-3.7"
+        }
       ]
     },
     {
@@ -2208,7 +2250,10 @@
       "concurrent_example_only_ids": [],
       "concurrent_example_only": false,
       "explicit_refs": [
-        "TOP-T-3.2"
+        {
+          "label": "basis",
+          "target": "TOP-T-3.2"
+        }
       ]
     },
     {
@@ -2376,7 +2421,10 @@
       "concurrent_example_only": false,
       "proof_or_solution_tex": "$q$ は連続全射である．各点 $t$ の十分短い開区間の像は円周の開弧である．実際 $0<\\delta<1/2$ なら $q((t-\\delta,t+\\delta))=\\{u\\in S^1:u\\cdot q(t)>\\cos(2\\pi\\delta)\\}$ となる（三角関数の加法公式）．よって開写像で商写像である．ファイバーが同値類に一致するので，定理\\ref{quotuniv}を両方の商写像に適用すると誘導全単射とその逆が連続となる．",
       "explicit_refs": [
-        "TOP-T-8.3"
+        {
+          "label": "quotuniv",
+          "target": "TOP-T-8.3"
+        }
       ]
     },
     {
@@ -2571,8 +2619,14 @@
       "concurrent_example_only": false,
       "proof_or_solution_tex": "$x$ の可算局所基を $(U_n)$ とし（有限の場合は繰り返す），$V_n=\\bigcap_{j=1}^nU_j$ とおく．$V_{n+1}\\subset V_n$ であり，任意の $x$ の近傍 $W$ に対してある $U_j\\subset W$ が存在するから $V_j\\subset W$．従って $(V_n)$ も局所基である．\n$x\\in\\cl A$ なら定理\\ref{closure}により各 $V_n$ は $A$ と交わる．各 $A\\cap V_n$ から $x_n$ を選ぶ（集合と論理 公理13.2）．任意の近傍 $W$ に対して $V_j\\subset W$ となる $j$ があり，$n\\ge j$ では $x_n\\in V_n\\subset V_j\\subset W$ なので $x_n\\to x$ である．逆に $A$ 内の点列が $x$ に収束するなら任意の近傍は列の十分後の項を含み，従って $A$ と交わる．定理\\ref{closure}より $x\\in\\cl A$．\n連続写像が収束を保存することは既に示した．逆に全ての収束点列を保存する $f$ を考える．任意の $A\\subset X$ と $x\\in\\cl A$ に対して先の議論で $A$ 内の点列 $x_n\\to x$ をとれば $f(x_n)\\to f(x)$ である．従って $f(x)\\in\\cl{f(A)}$．定理\\ref{cont}の閉包による条件が成立するため $f$ は連続である．",
       "explicit_refs": [
-        "TOP-T-4.4",
-        "TOP-T-5.2"
+        {
+          "label": "closure",
+          "target": "TOP-T-4.4"
+        },
+        {
+          "label": "cont",
+          "target": "TOP-T-5.2"
+        }
       ]
     },
     {
@@ -2607,7 +2661,10 @@
       "concurrent_example_only": false,
       "proof_or_solution_tex": "高々可算な開基 $\\calB$ を固定する．各点 $x$ について $x$ を含む基本開集合全体は局所基であり，$\\calB$ の部分族だから高々可算である．従って第一可算である．\n空でない各 $B\\in\\calB$ から一点 $x_B$ を選ぶ．$D=\\{x_B:B\\in\\calB,\\ B\\ne\\varnothing\\}$ は高々可算であり，任意の空でない開集合 $U$ は空でない基本開集合 $B\\subset U$ を含むので $x_B\\in D\\cap U$ となる．定理\\ref{dense}から $D$ は稠密である．\n任意の開被覆 $\\mathcal U$ を考える．少なくとも一つの被覆の元に含まれる基本開集合 $B$ ごとに，$B\\subset U_B$ となる $U_B\\in\\mathcal U$ を一つ選ぶ．任意の点 $x$ はある $U\\in\\mathcal U$ に属し，開基の性質で $x\\in B\\subset U$ となる $B$ が存在する．この $B$ について選んだ $U_B$ が $x$ を含む．従って高々可算な族 $(U_B)$ が部分被覆になる．これらの選択には集合と論理 公理13.2を用いた．",
       "explicit_refs": [
-        "TOP-C-4.7"
+        {
+          "label": "dense",
+          "target": "TOP-C-4.7"
+        }
       ]
     },
     {
@@ -2643,7 +2700,10 @@
       "concurrent_example_only": false,
       "proof_or_solution_tex": "各点の半径 $1/n$ の開球は局所基となる．可分なら高々可算な稠密集合 $D$ を中心とし正の有理数を半径とする開球の族を考える．$x\\in B(x,r)$ に対し $a\\in D$ を $d(a,x)<r/4$ となるように選び，$d(a,x)<s<r-d(a,x)$ なる有理数 $s$ を選べば $x\\in B(a,s)\\subset B(x,r)$．集合と論理 定理12.3，系12.4により族は高々可算．逆は命題\\ref{secondcount}による．",
       "explicit_refs": [
-        "TOP-P-9.5"
+        {
+          "label": "secondcount",
+          "target": "TOP-P-9.5"
+        }
       ]
     },
     {
@@ -2888,7 +2948,10 @@
       "concurrent_example_only": false,
       "proof_or_solution_tex": "空でない互いに交わらない閉集合 $A,B$ をとる．非空集合 $A$ について距離の三角不等式から，任意の $a\\in A$ に対し $d(x,a)\\le d(x,y)+d(y,a)$ である．右辺について $a$ の下限をとると $d(x,A)\\le d(x,y)+d(y,A)$ を得る．$x,y$ を交換して\n\\[\n|d(x,A)-d(y,A)|\\le d(x,y)\n\\]\nとなるので，距離関数 $x\\mapsto d(x,A)$ は連続である．同じことが $B$ についても成立する．閉包の距離による特徴づけから，閉集合 $A$ では $d(x,A)=0$ と $x\\in A$ が同値である．\n従って\n\\[\nU=\\{x:d(x,A)<d(x,B)\\},\\qquad\nV=\\{x:d(x,B)<d(x,A)\\}\n\\]\nは互いに交わらず，それぞれ $A,B$ を含む．不等式は連続関数の値の狭義不等式であり，例えば差 $d(x,B)-d(x,A)>0$ の点で二関数の変動をこの差より十分小さくすれば不等式が保たれる．よって $U,V$ は開である．一方が空の場合には空集合と全体集合が分離を与える．距離空間は $T_1$（命題\\ref{sep}）なので正規であり，一点集合も閉であるから点と閉集合の分離，すなわち正則性が従う．",
       "explicit_refs": [
-        "TOP-P-10.2"
+        {
+          "label": "sep",
+          "target": "TOP-P-10.2"
+        }
       ]
     },
     {
@@ -2922,8 +2985,14 @@
       "concurrent_example_only": false,
       "proof_or_solution_tex": "部分空間では異なる二点を分離する開集合を部分空間に制限すれば $T_0,T_1,T_2$ が保存される．正則性について，$x\\in A\\cap U$ ($U$ は全体空間で開) とする．全体空間で正則性の判定（命題\\ref{regular}）を適用して $x\\in V\\subset\\cl V\\subset U$ とすれば，閉包の相対公式（命題\\ref{subspace}）から\n\\[\n\\operatorname{cl}_A(A\\cap V)=A\\cap\\cl{A\\cap V}\\subset A\\cap\\cl V\\subset A\\cap U.\n\\]\n再び正則性の判定を適用する．\n積空間の異なる二点には異なる成分が存在する．その成分で分離する開集合を選び，射影による逆像をとれば $T_0,T_1,T_2$ の各条件が成立する．正則性では基本開近傍 $U=\\bigcap_{i\\in F}\\pi_i^{-1}(U_i)$ ($F$ は有限集合) をとる．各制限成分について $x_i\\in V_i\\subset\\cl{V_i}\\subset U_i$ となる開集合を選び $V=\\bigcap_{i\\in F}\\pi_i^{-1}(V_i)$ とする．射影の連続性により各 $\\pi_i^{-1}(\\cl{V_i})$ は $V$ を含む閉集合であるから，\n\\[\n\\cl V\\subset\\bigcap_{i\\in F}\\pi_i^{-1}(\\cl{V_i})\\subset U.\n\\]\nよって積も正則である．最後に，閉部分空間の閉集合は全体空間でも閉なので，全体空間で正規性による分離を行ってから部分空間に制限すればよい．",
       "explicit_refs": [
-        "TOP-P-10.5",
-        "TOP-P-6.2"
+        {
+          "label": "regular",
+          "target": "TOP-P-10.5"
+        },
+        {
+          "label": "subspace",
+          "target": "TOP-P-6.2"
+        }
       ]
     },
     {
@@ -3147,9 +3216,18 @@
       "concurrent_example_only": false,
       "proof_or_solution_tex": "連続全単射を $f:X\\to Y$ とする．$X$ の閉集合 $F$ は定理\\ref{compactpres}でコンパクトであり，$f(F)$ もコンパクトである．$Y$ はHausdorffなので定理\\ref{compactclosed}により $f(F)$ は閉である．従って $f$ は閉写像であり，命題\\ref{homeo}によって同相写像である．",
       "explicit_refs": [
-        "TOP-T-11.3",
-        "TOP-T-11.4",
-        "TOP-P-5.6"
+        {
+          "label": "compactpres",
+          "target": "TOP-T-11.3"
+        },
+        {
+          "label": "compactclosed",
+          "target": "TOP-T-11.4"
+        },
+        {
+          "label": "homeo",
+          "target": "TOP-P-5.6"
+        }
       ]
     },
     {
@@ -3183,8 +3261,14 @@
       "concurrent_example_only": false,
       "proof_or_solution_tex": "交わらない閉集合 $A,B$ をとる．定理\\ref{compactpres}により両者はコンパクトである．$A$ が空なら空集合と全体集合で分離できる．$A$ が空でなければ各 $a\\in A$ は $B$ に属さないから，定理\\ref{compactclosed}により $a\\in U_a$，$B\\subset V_a$，$U_a\\cap V_a=\\varnothing$ となる開集合を選べる．$(U_a)_{a\\in A}$ は $A$ の開被覆なので，有限個 $U_{a_1},\\ldots,U_{a_m}$ で $A$ を覆える．\n\\[\nU=\\bigcup_{j=1}^m U_{a_j},\\qquad V=\\bigcap_{j=1}^m V_{a_j}\n\\]\nとおくと $A\\subset U$，$B\\subset V$ であり，ともに開である．もし $x\\in U\\cap V$ なら，ある $j$ で $x\\in U_{a_j}$ かつ $x\\in V_{a_j}$ となり矛盾する．従って交わらない閉集合の分離が得られる．Hausdorff空間は $T_1$ であるから正規である．",
       "explicit_refs": [
-        "TOP-T-11.3",
-        "TOP-T-11.4"
+        {
+          "label": "compactpres",
+          "target": "TOP-T-11.3"
+        },
+        {
+          "label": "compactclosed",
+          "target": "TOP-T-11.4"
+        }
       ]
     },
     {
@@ -3246,9 +3330,18 @@
       "concurrent_example_only_ids": [],
       "concurrent_example_only": false,
       "explicit_refs": [
-        "TOP-W-11.7",
-        "TOP-T-11.3",
-        "TOP-C-11.5"
+        {
+          "label": "intervalcompact",
+          "target": "TOP-W-11.7"
+        },
+        {
+          "label": "compactpres",
+          "target": "TOP-T-11.3"
+        },
+        {
+          "label": "comphomeo",
+          "target": "TOP-C-11.5"
+        }
       ]
     },
     {
@@ -3329,7 +3422,10 @@
         "functionsupport"
       ],
       "explicit_refs": [
-        "TOP-D-4.11"
+        {
+          "label": "functionsupport",
+          "target": "TOP-D-4.11"
+        }
       ]
     },
     {
@@ -3364,9 +3460,18 @@
         "compactpres"
       ],
       "explicit_refs": [
-        "TOP-P-4.12",
-        "TOP-T-11.4",
-        "TOP-T-11.3"
+        {
+          "label": "supportlocalzero",
+          "target": "TOP-P-4.12"
+        },
+        {
+          "label": "compactclosed",
+          "target": "TOP-T-11.4"
+        },
+        {
+          "label": "compactpres",
+          "target": "TOP-T-11.3"
+        }
       ]
     },
     {
@@ -3452,7 +3557,10 @@
       "concurrent_example_only": false,
       "proof_or_solution_tex": "$X$ がコンパクトとし，$X$ 上の超フィルター $\\mathcal F$ をとる．任意の有限個 $F_1,\\ldots,F_m\\in\\mathcal F$ について $\\bigcap_jF_j$ はフィルターの元であり空でない．従って閉包族 $(\\cl F)_{F\\in\\mathcal F}$ は有限交叉性をもつ．定理\\ref{fipcompact}により全共通部分から $x$ を選ぶ．\n$x$ の開近傍 $U$ が $\\mathcal F$ に属さないとすれば，超フィルターの特徴づけにより $X\\setminus U\\in\\mathcal F$ である．これは閉集合なので自身が閉包であるが，$x\\notin X\\setminus U$ となり全共通部分の選び方に反する．従って全ての開近傍は $\\mathcal F$ に属し，上に閉じていることから任意の近傍も属する．ゆえに $\\mathcal F\\to x$ である．\n逆に任意の超フィルターが収束すると仮定する．有限交叉性をもつ閉集合族を $\\mathcal C$ とする．その有限共通部分を含む集合全体は空集合を含まず，有限共通部分と上方への包含に関して閉じているのでフィルターをなす．集合と論理 定理15.9，定理15.8によりこれを含む超フィルター $\\mathcal F$ をとれる．$\\mathcal F$ の極限を $x$ とすると，任意の $C\\in\\mathcal C$ は $\\mathcal F$ に属する．もし $x\\notin C$ なら $X\\setminus C$ も開近傍なので $\\mathcal F$ に属してしまい，空の共通部分がフィルターに属するという矛盾を得る．従って $x\\in\\bigcap_{C\\in\\mathcal C}C$ である．定理\\ref{fipcompact}より $X$ はコンパクトである．",
       "explicit_refs": [
-        "TOP-T-11.2"
+        {
+          "label": "fipcompact",
+          "target": "TOP-T-11.2"
+        }
       ]
     },
     {
@@ -3518,9 +3626,18 @@
       "concurrent_example_only": false,
       "proof_or_solution_tex": "積を $X=\\prod_{i\\in I}X_i$ とおく．$X$ が空ならコンパクトである．そうでなければ $X$ 上の任意の超フィルター $\\mathcal F$ をとる．射影 $\\pi_i:X\\to X_i$ による像 $\\pi_{i*}\\mathcal F$ は命題\\ref{ultraimage}により超フィルターである．各 $X_i$ はコンパクトなので定理\\ref{ultracompact}より $\\pi_{i*}\\mathcal F$ は少なくとも一つの極限をもつ．集合と論理 公理13.2により各成分の極限 $x_i$ を選び，$x=(x_i)\\in X$ とする．\n$x$ の基本開近傍は有限集合 $J\\subset I$ と各 $x_i$ の開近傍 $U_i$ ($i\\in J$) を用いて\n\\[\nB=\\bigcap_{i\\in J}\\pi_i^{-1}(U_i)\n\\]\nと表される（命題\\ref{prodbasis}）．$\\pi_{i*}\\mathcal F\\to x_i$ だから $U_i\\in\\pi_{i*}\\mathcal F$，すなわち $\\pi_i^{-1}(U_i)\\in\\mathcal F$ である．$J$ が有限であるため $B\\in\\mathcal F$ を得る．任意の $x$ の近傍はこのような基本開近傍を含むので，フィルターの上方閉性から $\\mathcal F$ に属する．従って $\\mathcal F\\to x$ である．任意の超フィルターについて示したので定理\\ref{ultracompact}から結論が従う．\nこの証明では無限個の近傍の共通部分がフィルターに属するとは主張していない．積位相の基本開集合が有限個の成分だけを制限することが本質的である．",
       "explicit_refs": [
-        "TOP-P-12.3",
-        "TOP-T-12.2",
-        "TOP-P-7.2"
+        {
+          "label": "ultraimage",
+          "target": "TOP-P-12.3"
+        },
+        {
+          "label": "ultracompact",
+          "target": "TOP-T-12.2"
+        },
+        {
+          "label": "prodbasis",
+          "target": "TOP-P-7.2"
+        }
       ]
     },
     {
@@ -3555,9 +3672,18 @@
       "concurrent_example_only": false,
       "proof_or_solution_tex": "閉区間は例題\\ref{intervalcompact}でコンパクト．有限二点空間も定義によりコンパクトである．定理\\ref{tychonoff}を適用する．有限積の最大値距離とEuclid距離は $\\max_i|x_i|\\le\\norm{x}\\le\\sqrt n\\max_i|x_i|$ により同じ位相を与える．実際，$n\\ge1$ ではこの評価により一方の開球の中に他方の十分小さい開球が含まれるので，命題\\ref{basiscomp}を適用できる．$n=0$ の空積は一点集合である．",
       "explicit_refs": [
-        "TOP-W-11.7",
-        "TOP-T-12.4",
-        "TOP-P-3.7"
+        {
+          "label": "intervalcompact",
+          "target": "TOP-W-11.7"
+        },
+        {
+          "label": "tychonoff",
+          "target": "TOP-T-12.4"
+        },
+        {
+          "label": "basiscomp",
+          "target": "TOP-P-3.7"
+        }
       ]
     },
     {
@@ -3692,7 +3818,10 @@
       "concurrent_example_only": false,
       "proof_or_solution_tex": "$x_n\\to x$ なら $d(x_m,x_n)\\le d(x_m,x)+d(x,x_n)$ であり，両項を十分小さくできるので Cauchy 列である．逆に Cauchy 列 $(x_n)$ が収束部分列 $x_{n_j}\\to x$ をもつとする．任意の $\\varepsilon>0$ に対し $m,n\\ge N$ なら $d(x_m,x_n)<\\varepsilon/2$ となる $N$ をとり，$n_j\\ge N$ かつ $d(x_{n_j},x)<\\varepsilon/2$ となる $j$ を固定する．$n\\ge N$ なら $d(x_n,x)\\le d(x_n,x_{n_j})+d(x_{n_j},x)<\\varepsilon$ だから元の列も $x$ に収束する．\n完備距離空間の閉部分集合 $A$ 内の Cauchy 列は全体空間で収束する．極限は閉集合の点列判定（定理\\ref{firstcount}）により $A$ に属するので $A$ は完備である．逆に距離空間の完備部分集合 $A$ をとる．$x\\in\\cl A$ なら同定理から $A$ 内の点列 $x_n\\to x$ を得る．この列は Cauchy 列なので $A$ 内である点 $y$ に収束する．相対距離の収束は全体距離の収束でもあるから極限の一意性により $x=y\\in A$．従って $A$ は閉である．",
       "explicit_refs": [
-        "TOP-T-9.4"
+        {
+          "label": "firstcount",
+          "target": "TOP-T-9.4"
+        }
       ]
     },
     {
@@ -3754,9 +3883,18 @@
       "concurrent_example_only": false,
       "proof_or_solution_tex": "空空間の場合は三条件とも成立する．以下 $X\\ne\\varnothing$ とする．\n\\par\\noindent (i) $\\Rightarrow$ (ii)：任意の点列 $(x_n)$ に対し $F_n=\\cl{\\{x_k:k\\ge n\\}}$ とおく．$F_n$ は非空閉集合で $F_{n+1}\\subset F_n$．有限個の共通部分は添字が最大の一つの $F_n$ に等しく空でないので有限交叉性をもつ．定理\\ref{fipcompact}により $x\\in\\bigcap_n F_n$ をとる．$n_{j-1}$ まで選んだとき，$x\\in F_{n_{j-1}+1}$ なので定理\\ref{closure}により $B_d(x,1/j)$ とその尾部が交わる．従って $n_j>n_{j-1}$ で $d(x_{n_j},x)<1/j$ となる添字を順に選べる．こうして収束部分列を得る．\n\n\\par\\noindent (ii) $\\Rightarrow$ (iii)：任意の Cauchy 列は仮定によって収束部分列をもち，命題\\ref{completeclosed}より元の列も収束する．従って完備である．全有界でないと仮定すると，ある $\\varepsilon>0$ について有限個の半径 $\\varepsilon$ の開球で覆えない．$x_1$ を一つ選び，$x_1,\\ldots,x_n$ が定まったとき $\\bigcup_{i=1}^n B_d(x_i,\\varepsilon)$ の外から $x_{n+1}$ を選ぶ．これにより $i\\ne j$ で $d(x_i,x_j)\\ge\\varepsilon$ となる列が得られる．そのいかなる部分列も Cauchy 列ではないため収束できず，点列コンパクト性に反する．\n\n\\par\\noindent (iii) $\\Rightarrow$ (ii)：点列 $(x_n)$ をとる．全有界性により $X$ を有限個の半径 $2^{-1}$ の開球で覆うと，少なくとも一つは無限個の添字に対応する項を含む．その無限添字集合を $I_1$ とする．帰納的に $X$ を半径 $2^{-j}$ の有限個の開球で覆い，前段階の無限添字集合 $I_{j-1}$ に対応する項のうち無限個を含む球を選び，その添字集合を $I_j\\subset I_{j-1}$ とする．$n_j\\in I_j$ を狭義増加に選ぶと，$k,l\\ge j$ のとき $n_k,n_l\\in I_j$ なので\n\\[\nd(x_{n_k},x_{n_l})<2\\cdot2^{-j}.\n\\]\n従って $(x_{n_j})$ は Cauchy 列であり，完備性によって収束する．\n\n\\par\\noindent (ii) $\\Rightarrow$ (i)：任意の開被覆 $\\mathcal U$ をとる．ある $\\delta>0$ が存在して，各 $x\\in X$ について $B_d(x,\\delta)$ が $\\mathcal U$ の一員に含まれることを示す．もし存在しないなら，各正整数 $n$ について $B_d(x_n,1/n)$ がどの被覆の元にも含まれないような点 $x_n$ を選べる．点列コンパクト性で収束部分列 $x_{n_j}\\to x$ をとる．ある $U\\in\\mathcal U$ と $r>0$ について $B_d(x,r)\\subset U$ となる．十分大きい $j$ では $d(x_{n_j},x)<r/2$ かつ $1/n_j<r/2$ なので三角不等式より\n\\[\nB_d(x_{n_j},1/n_j)\\subset B_d(x,r)\\subset U.\n\\]\nこれは $x_{n_j}$ の選び方に反する．従って所望の $\\delta$ が存在する．既に (ii) から全有界性を示したので，有限個の半径 $\\delta$ の開球で $X$ を覆うことができる．それぞれの球を含む被覆の元を選べば有限部分被覆を得る．以上の選択には集合と論理 公理13.2を用いた．",
       "explicit_refs": [
-        "TOP-T-11.2",
-        "TOP-T-4.4",
-        "TOP-P-13.2"
+        {
+          "label": "fipcompact",
+          "target": "TOP-T-11.2"
+        },
+        {
+          "label": "closure",
+          "target": "TOP-T-4.4"
+        },
+        {
+          "label": "completeclosed",
+          "target": "TOP-P-13.2"
+        }
       ]
     },
     {
@@ -3790,8 +3928,14 @@
       "concurrent_example_only": false,
       "proof_or_solution_tex": "閉有界集合はコンパクトな閉矩形（系\\ref{rectangle}）の閉部分空間である．逆にコンパクト集合は定理\\ref{compactclosed}で閉であり，原点中心の半径 $m$ ($m\\in\\N$) の球による開被覆の有限部分被覆から有界である．",
       "explicit_refs": [
-        "TOP-C-12.5",
-        "TOP-T-11.4"
+        {
+          "label": "rectangle",
+          "target": "TOP-C-12.5"
+        },
+        {
+          "label": "compactclosed",
+          "target": "TOP-T-11.4"
+        }
       ]
     },
     {
@@ -3824,7 +3968,10 @@
       "concurrent_example_only": false,
       "proof_or_solution_tex": "一様連続性を否定すると，ある $\\varepsilon>0$ が存在し，任意の $\\delta>0$ に対して距離が $\\delta$ 未満であるにもかかわらず像の距離が $\\varepsilon$ 以上となる二点が存在する．$\\delta=1/n$ として $d(x_n,y_n)<1/n$，$d(f(x_n),f(y_n))\\ge\\varepsilon$ となる点列をとる．\n定理\\ref{metriccompact}より $x_{n_j}\\to x$ となる部分列がある．三角不等式から\n\\[\nd(y_{n_j},x)\\le d(y_{n_j},x_{n_j})+d(x_{n_j},x)\\to0\n\\]\nなので $y_{n_j}$ も同じ $x$ に収束する．連続性により両方の像が $f(x)$ に収束するため $d(f(x_{n_j}),f(y_{n_j}))\\to0$ となり，その距離が常に $\\varepsilon$ 以上であることに矛盾する．",
       "explicit_refs": [
-        "TOP-T-13.4"
+        {
+          "label": "metriccompact",
+          "target": "TOP-T-13.4"
+        }
       ]
     },
     {
@@ -3884,11 +4031,26 @@
       ],
       "concurrent_example_only": true,
       "explicit_refs": [
-        "TOP-T-5.2",
-        "TOP-P-10.2",
-        "TOP-C-12.5",
-        "TOP-T-11.3",
-        "TOP-C-13.5"
+        {
+          "label": "cont",
+          "target": "TOP-T-5.2"
+        },
+        {
+          "label": "sep",
+          "target": "TOP-P-10.2"
+        },
+        {
+          "label": "rectangle",
+          "target": "TOP-C-12.5"
+        },
+        {
+          "label": "compactpres",
+          "target": "TOP-T-11.3"
+        },
+        {
+          "label": "heineborel",
+          "target": "TOP-C-13.5"
+        }
       ]
     },
     {
@@ -4027,7 +4189,10 @@
       "concurrent_example_only": false,
       "proof_or_solution_tex": "連結空間 $X$ の連続像 $f(X)$ が相対開な互いに交わらない非空集合 $U,V$ の和に分かれるとすれば，逆像 $f^{-1}(U),f^{-1}(V)$ はともに非空開で互いに交わらず，その和は $X$ である．これは連結性に反する．\n次に $A\\subset B\\subset\\cl A$ で $A$ が連結とする．$B=U\\sqcup V$ という分離があれば，$A=(A\\cap U)\\sqcup(A\\cap V)$ で両項は $A$ の相対開集合である．$A$ の連結性により，例えば $A\\subset U$ となる．しかし $B$ の任意の点は $\\cl A$ に属するので相対閉包公式（命題\\ref{subspace}）より $\\operatorname{cl}_B A=B$ である．非空な相対開集合 $V$ は $A$ と交わらなければならず矛盾する．従って $B$ は連結である．\n最後に，共通点 $a$ をもつ連結集合族 $(A_i)$ の和に分離があると仮定する．$a$ を含む側を $U$ とすると，各 $A_i$ は連結であるため反対側と交われず $A_i\\subset U$ となる．従って和全体が $U$ に含まれてしまい，分離の他方が非空であることに反する．",
       "explicit_refs": [
-        "TOP-P-6.2"
+        {
+          "label": "subspace",
+          "target": "TOP-P-6.2"
+        }
       ]
     },
     {
@@ -4118,9 +4283,18 @@
       "concurrent_example_only": false,
       "proof_or_solution_tex": "空でない道連結空間で一点 $x$ を固定すると，$x$ と各点を結ぶ道の像の和で空間が得られる．定理\\ref{intervalconn}，\\ref{connectedpres}による．空空間は連結である．凸集合では $c(t)=(1-t)x+ty$ とすればよい．連続像では写像を合成する．積では任意の二点をとり，各成分で対応する二点を結ぶ道を選ぶ（選択公理）．これらを成分とする道は定理\\ref{produniv}により連続である．",
       "explicit_refs": [
-        "TOP-T-14.4",
-        "TOP-T-14.3",
-        "TOP-T-7.3"
+        {
+          "label": "intervalconn",
+          "target": "TOP-T-14.4"
+        },
+        {
+          "label": "connectedpres",
+          "target": "TOP-T-14.3"
+        },
+        {
+          "label": "produniv",
+          "target": "TOP-T-7.3"
+        }
       ]
     },
     {
@@ -4178,7 +4352,10 @@
       "concurrent_example_only": false,
       "proof_or_solution_tex": "定理\\ref{connectedpres}で $x$ を含む連結部分集合の和が連結となる．それより大きい連結集合は再び $x$ を含むから，この和の定義により存在しない．その閉包も連結だから極大性により閉である．二成分が交わればその和が連結なので極大性により一致する．各点は自身の成分に属するから，成分全体は分割をなす．",
       "explicit_refs": [
-        "TOP-T-14.3"
+        {
+          "label": "connectedpres",
+          "target": "TOP-T-14.3"
+        }
       ]
     },
     {
@@ -4213,9 +4390,18 @@
       "concurrent_example_only": false,
       "proof_or_solution_tex": "まず二因子を考える．$x_0\\in X$ を固定する．任意の $y\\in Y$ に対して $\\{x_0\\}\\times Y$ と $X\\times\\{y\\}$ はそれぞれ $Y,X$ と同相であり，$(x_0,y)$ を共通点としてもつ．従って定理\\ref{connectedpres}からその和 $C_y$ は連結である．全ての $C_y$ は $\\{x_0\\}\\times Y$ を含み，この集合は非空であるから，もう一度同定理を適用して $X\\times Y=\\bigcup_{y\\in Y}C_y$ は連結となる．有限積はこれを繰り返せばよい（空積は一点）．\n次に任意積 $X=\\prod_{i\\in I}X_i$ を考える．選択公理により一点 $a=(a_i)$ をとる．有限部分集合 $F\\subset I$ に対し\n\\[\nX_F=\\{x\\in X:x_i=a_i\\ (i\\notin F)\\}\n\\]\nとおく．$X_F$ は有限積 $\\prod_{i\\in F}X_i$ と同相である．実際，射影を $F$ の成分に制限した写像と，残りの成分に定数 $a_i$ を補う写像が互いに逆であり，積位相の普遍性（定理\\ref{produniv}）によってともに連続である．従って $X_F$ は連結であり，すべての $X_F$ が $a$ を含むので $D=\\bigcup_{F\\text{ finite}}X_F$ は連結である．\n$X$ の非空な基本開集合はある有限個の成分だけを制限する．その成分に開集合内の点を選び，残りに $a_i$ を入れた元は $D$ とその基本開集合の両方に属する．従って $D$ は稠密（定理\\ref{dense}）である．定理\\ref{connectedpres}により $X=\\cl D$ も連結となる．",
       "explicit_refs": [
-        "TOP-T-14.3",
-        "TOP-T-7.3",
-        "TOP-C-4.7"
+        {
+          "label": "connectedpres",
+          "target": "TOP-T-14.3"
+        },
+        {
+          "label": "produniv",
+          "target": "TOP-T-7.3"
+        },
+        {
+          "label": "dense",
+          "target": "TOP-C-4.7"
+        }
       ]
     },
     {
@@ -4249,8 +4435,14 @@
       "concurrent_example_only_ids": [],
       "concurrent_example_only": false,
       "explicit_refs": [
-        "TOP-T-14.3",
-        "TOP-T-4.4"
+        {
+          "label": "connectedpres",
+          "target": "TOP-T-14.3"
+        },
+        {
+          "label": "closure",
+          "target": "TOP-T-4.4"
+        }
       ]
     },
     {
@@ -4358,7 +4550,10 @@
       "concurrent_example_only": false,
       "proof_or_solution_tex": "縮小率を $0\\le q<1$ とする．反復の定義と縮小性から $d(x_{n+1},x_n)\\le qd(x_n,x_{n-1})$ となり，帰納的に $d(x_{n+1},x_n)\\le q^n d(x_1,x_0)$ を得る．$m>n$ について\n\\[\n\\begin{aligned}\nd(x_m,x_n)&\\le\\sum_{k=n}^{m-1}d(x_{k+1},x_k)\\\\\n&\\le\\left(\\sum_{k=n}^{m-1}q^k\\right)d(x_1,x_0)\n\\le\\frac{q^n}{1-q}d(x_1,x_0).\n\\end{aligned}\n\\]\n右辺は $m$ に依存せず $n\\to\\infty$ で零に近づくので，$(x_n)$ は Cauchy 列である．完備性により $p\\in X$ に収束する．縮小性から $d(Tx_n,Tp)\\le qd(x_n,p)\\to0$ なので $Tx_n\\to Tp$．一方 $Tx_n=x_{n+1}\\to p$ でもあるから，極限の一意性により $Tp=p$ となる．\n二つの不動点 $p,p'$ があれば $d(p,p')=d(Tp,Tp')\\le qd(p,p')$，従って $(1-q)d(p,p')\\le0$．$1-q>0$ より距離は零であり $p=p'$．先の評価で $m\\to\\infty$ とすれば命題\\ref{distineq}により $d(x_m,x_n)\\to d(p,x_n)$ だから，所望の評価式を得る．\n完備性は反復列の極限を空間内に得るために用い，縮小性はその列の Cauchy 性と不動点の一意性の両方に用いている．",
       "explicit_refs": [
-        "TOP-P-1.3"
+        {
+          "label": "distineq",
+          "target": "TOP-P-1.3"
+        }
       ]
     },
     {
@@ -4393,8 +4588,14 @@
       "concurrent_example_only": false,
       "proof_or_solution_tex": "$T(x)=\\cos x$ は閉区間を自身に移し，微分積分学 I 系12.7により $|T(x)-T(y)|\\le(\\sin 1)|x-y|$ である．$\\sin 1<1$ であり，$\\R$ は微分積分学 I 定理6.2により完備なので命題\\ref{completeclosed}，定理\\ref{banach}を適用する．",
       "explicit_refs": [
-        "TOP-P-13.2",
-        "TOP-T-15.2"
+        {
+          "label": "completeclosed",
+          "target": "TOP-P-13.2"
+        },
+        {
+          "label": "banach",
+          "target": "TOP-T-15.2"
+        }
       ]
     },
     {
@@ -4452,7 +4653,10 @@
       "concurrent_example_only": false,
       "proof_or_solution_tex": "稠密開集合 $G_1,G_2,\\ldots$ をとる．共通部分が稠密であることを示すには，定理\\ref{dense}により任意の空でない開集合 $U$ と交わることを示せばよい．$U\\cap G_1$ は空でない開集合なので，中心 $a_1$，半径 $0<r_1<1/2$ の閉球 $K_1=\\{x:d(x,a_1)\\le r_1\\}$ をその中にとれる．実際，開集合内の開球の半径を十分小さくするとその閉球が元の開球に含まれる．\n同じように $B_d(a_n,r_n)\\cap G_{n+1}$ は空でない開集合なので，その中に閉球 $K_{n+1}$ を半径 $0<r_{n+1}<2^{-n-1}$ でとる．従って\n\\[\nK_{n+1}\\subset K_n,\\qquad K_n\\subset U\\cap G_1\\cap\\cdots\\cap G_n.\n\\]\n$m\\ge n$ なら中心 $a_m\\in K_m\\subset K_n$ であるから $d(a_m,a_n)\\le r_n<2^{-n}$．従って中心列は Cauchy 列であり，完備性によって $a\\in X$ に収束する．各 $K_n$ は閉であり，列の十分後の項は $K_n$ に属するので $a\\in K_n$．よって $a\\in U\\cap\\bigcap_nG_n$ である．任意の $U$ について得られたので共通部分は稠密である．\n疎集合 $E$ の閉包は内部が空であるから $X\\setminus\\cl E$ は稠密開集合である．第一類集合 $\\bigcup_n E_n$ に対し上の結果をこれらの補集合に適用すれば $\\bigcap_n(X\\setminus\\cl E_n)$ が稠密となる．これは $\\bigcup_n E_n$ と交わらないので，その内部は空である．逆に稠密開集合の補集合は閉疎集合だから，第一類集合の内部が空であるという形の主張から稠密開集合の可算共通部分の稠密性が従う．",
       "explicit_refs": [
-        "TOP-C-4.7"
+        {
+          "label": "dense",
+          "target": "TOP-C-4.7"
+        }
       ]
     },
     {
@@ -4485,7 +4689,10 @@
       "concurrent_example_only": false,
       "proof_or_solution_tex": "すべて内部が空なら空間全体が第一類となり定理\\ref{baire}に反する．",
       "explicit_refs": [
-        "TOP-T-15.5"
+        {
+          "label": "baire",
+          "target": "TOP-T-15.5"
+        }
       ]
     },
     {
@@ -4516,7 +4723,10 @@
       "concurrent_example_only": false,
       "proof_or_solution_tex": "一点集合は閉で内部が空である．可算であれば一点集合の可算和となって系\\ref{bairecover}に反する．特に $\\R$ に適用できる．",
       "explicit_refs": [
-        "TOP-C-15.6"
+        {
+          "label": "bairecover",
+          "target": "TOP-C-15.6"
+        }
       ]
     },
     {
@@ -4550,8 +4760,14 @@
       ],
       "concurrent_example_only": true,
       "explicit_refs": [
-        "TOP-P-13.2",
-        "TOP-T-15.2"
+        {
+          "label": "completeclosed",
+          "target": "TOP-P-13.2"
+        },
+        {
+          "label": "banach",
+          "target": "TOP-T-15.2"
+        }
       ]
     },
     {
@@ -4580,7 +4796,10 @@
       "concurrent_example_only_ids": [],
       "concurrent_example_only": false,
       "explicit_refs": [
-        "TOP-T-15.2"
+        {
+          "label": "banach",
+          "target": "TOP-T-15.2"
+        }
       ]
     },
     {
@@ -4644,7 +4863,7 @@
   ],
   "dependency_scope": "explicit references; unnumbered and implicit dependencies not exhaustive",
   "revision": {
-    "status": "draft_unverified",
+    "status": "published_review_candidate_unverified",
     "previous_official_source_blob_sha": "38f0c7cc76d241fbee5b8c5a2c0846529b08d070",
     "previous_preview_source_blob_sha": "6f5b5a945690580be203a5380b08bc5fcd781e64",
     "added_ids": [
@@ -4657,6 +4876,11 @@
     ],
     "renumbered_ids": [],
     "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
-    "lean_execution": "not_run"
+    "lean_execution": "not_run",
+    "pdf_path": "docs/pdf-revised/TOP.pdf",
+    "pdf_blob_sha": "ea905ca4b1b8a51974ccd692d578eb16bda59b03",
+    "pdf_pages": 23,
+    "official_ledger_archive": "verification/archives/TOP-knowledge-2026-12-07.json",
+    "review_record": "verification/drafts/TOP-support-revision-002.md"
   }
 }

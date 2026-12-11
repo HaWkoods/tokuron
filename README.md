@@ -109,7 +109,7 @@
 - [集合と論理（A4・24頁、改訂確認版）](docs/pdf-revised/SET.pdf) — [改訂記録](verification/drafts/SET-exposition-review.md)
 - [微分積分学Ⅱ（A4・28頁、改訂確認版）](docs/pdf-revised/CAL2.pdf) — [改訂記録](verification/drafts/CAL2-exposition-review.md)
 - [線形代数学Ⅱ（A4・27頁、改訂確認版）](docs/pdf-revised/LIN2.pdf) — [改訂記録](verification/drafts/LIN2-exposition-review.md)
-- [位相空間論（A4・23頁、改訂確認版）](docs/pdf-revised/TOP.pdf) — [改訂記録](verification/drafts/TOP-exposition-review.md)
+- [位相空間論（第2稿・台／コンパクト台増補・A4・23頁、改訂確認版）](docs/pdf-revised/TOP.pdf) — [増補原稿](verification/drafts/TOP/main.tex) — [増補・公開記録](verification/drafts/TOP-support-revision-002.md) — [第1稿改訂記録](verification/drafts/TOP-exposition-review.md)。旧正式版は保持。形式検証・独立数学査読・標準分量の充足は未完了。
 - [群論（A4・21頁、改訂確認版）](docs/pdf-revised/GRP.pdf) — [改訂記録](verification/drafts/GRP-exposition-review.md)
 
 [全7科目の公開確認記録](verification/exposition-preview-publication-2026-12-07.md)
