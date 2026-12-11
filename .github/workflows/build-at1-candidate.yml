@@ -1,0 +1,52 @@
+name: Build AT1 draft candidate
+on:
+  push:
+    branches: [draft/at1-001]
+    paths: ['.github/workflows/build-at1-candidate.yml','lectures/AT1/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    if: github.ref == 'refs/heads/draft/at1-001'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install TeX
+        run: |
+          sudo apt-get update -o Dir::Etc::sourcelist="sources.list.d/ubuntu.sources" -o Dir::Etc::sourceparts="-"
+          sudo apt-get install -y --no-install-recommends texlive-lang-japanese texlive-latex-extra texlive-fonts-recommended poppler-utils lmodern fonts-ipafont
+      - name: Build and inspect
+        run: |
+          set -euo pipefail
+          bash scripts/build-pdf.sh AT1
+          mkdir -p build/AT1-review
+          pdfinfo build/AT1.pdf | tee build/AT1-review/pdfinfo.txt
+          pdffonts build/AT1.pdf | tee build/AT1-review/fonts.txt
+          cp lectures/AT1/main.log build/AT1-review/
+          pdftotext -layout build/AT1.pdf build/AT1-review/text.txt
+          git hash-object build/AT1.pdf | tee build/AT1-review/pdf-blob.txt
+          if grep -Ei 'undefined references|undefined citations|Reference .* undefined|Citation .* undefined|Missing character' lectures/AT1/main.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AT1-draft-001-review
+          path: |
+            build/AT1.pdf
+            build/AT1-review/
+            lectures/AT1/*.tex
+            tex/tokuron-*.tex
+          if-no-files-found: error
+      - name: Save unpublished candidate
+        run: |
+          mkdir -p verification/pdf-candidates
+          cp build/AT1.pdf verification/pdf-candidates/AT1-draft-001.pdf
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add verification/pdf-candidates/AT1-draft-001.pdf
+          git diff --cached --quiet && exit 0
+          git commit -m 'Save unpublished AT1 draft PDF'
+          git fetch origin draft/at1-001
+          git diff --quiet "$GITHUB_SHA" origin/draft/at1-001 -- lectures/AT1 tex scripts/build-pdf.sh
+          git rebase origin/draft/at1-001
+          git push origin HEAD:draft/at1-001

@@ -1,0 +1,23 @@
+\lecture{ホモトピーと変形収縮}
+位相空間の同相型を分類することは一般に難しい．そこで連続変形の下で保存される量を構成する．以下 $I=[0,1]$ とし，積空間には積位相を入れる．
+\statement{定義}{（ホモトピー）}連続写像 $f,g:X\to Y$ に対し，連続写像 $H:X\times I\to Y$ で $H(x,0)=f(x), H(x,1)=g(x)$ を満たすものをホモトピーという．このとき $f\simeq g$ と書く．部分集合 $A\subset X$ 上で $H(a,t)=f(a)$ が成り立つとき，$A$ を固定するホモトピーという．
+\statement{命題}{}ホモトピーは連続写像全体の同値関係であり，合成と両立する．
+\proofhead 恒等的な変形 $H(x,t)=f(x)$，逆向きの変形 $H(x,1-t)$ を用いる．$H:f\simeq g,\ K:g\simeq h$ の推移性は
+\[
+L(x,t)=\begin{cases}H(x,2t)&t\leq1/2,\\K(x,2t-1)&t\geq1/2\end{cases}
+\]
+から従う．境界で値が一致するから有限閉集合の貼り合わせ補題により連続である．$u:W\to X,v:Y\to Z$ が連続なら $v(H(u(w),t))$ が所要の変形を与える．\proofend
+\statement{定義}{（ホモトピー同値）}$f:X\to Y,g:Y\to X$ が $gf\simeq1_X,fg\simeq1_Y$ を満たすとき $X,Y$ はホモトピー同値である．一点とホモトピー同値な空間を可縮という．
+\statement{定義}{（変形収縮）}包含 $i:A\hookrightarrow X$ に対し $ri=1_A$ となる連続写像 $r:X\to A$ を収縮という．$ir\simeq1_X$ が $A$ を固定して成り立つとき $A$ は変形収縮先である．
+\statement{例題}{}$\mathbb R^n\setminus\{0\}$ は $S^{n-1}$ に変形収縮する．
+\solutionhead $r(x)=x/\|x\|$ とおく．
+\[
+H(x,t)=\bigl(1-t+t/\|x\|\bigr)x
+\]
+の係数は常に正であり，単位球面の各点を固定する．したがって原点を通らずに半径だけを変えられる．\proofend
+\statement{例題}{}凸集合 $C$ は空でなければ可縮である．
+\solutionhead $a\in C$ を固定し $H(x,t)=(1-t)x+ta$ とすればよい．一方，円周は凸でなく，後に可縮でないことを示す．\proofend
+\statement{命題}{}可縮空間への任意の二つの連続写像はホモトピックである．
+\proofhead 可縮性より恒等写像はある定値写像 $c$ にホモトピックである．合成との両立により任意の $f,g$ は $c\circ f=c\circ g$ にホモトピックである．\proofend
+\statement{問}{}環状領域 $\{x:1\leq\|x\|\leq2\}$ の変形収縮先を与えよ．
+\statement{問}{}ホモトピー同値が空間の同値関係であることを示せ．収縮先が必ず変形収縮先とは限らない理由を考えよ．

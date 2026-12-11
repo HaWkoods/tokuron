@@ -1,0 +1,23 @@
+\lecture{道と端点固定ホモトピー}
+\statement{定義}{（道）}道とは連続写像 $p:I\to X$ である．$p(0)=a,p(1)=b$ のとき $a$ から $b$ への道という．$a=b$ なら閉道という．定値道を $c_a$ とする．
+\statement{定義}{}$p:a\to b,q:b\to c$ に対し
+\[
+(p*q)(t)=\begin{cases}p(2t)&0\leq t\leq1/2,\\q(2t-1)&1/2\leq t\leq1,\end{cases}
+\qquad \bar p(t)=p(1-t).
+\]
+積は左から右へたどる順に記す．
+\statement{定義}{}同じ端点を持つ道 $p,q$ に対し，$H:I^2\to X$ が $H(t,0)=p(t),H(t,1)=q(t),H(0,s)=a,H(1,s)=b$ を満たすとき端点固定ホモトピーという．$p\sim q$ と書く．
+\statement{命題}{}$\sim$ は同値関係であり，$p\sim p',q\sim q'$ なら $p*q\sim p'*q'$ である．また $\bar p\sim\bar p'$ である．
+\proofhead 第1回の貼り合わせを時間変数に適用すれば同値関係となる．積は $t=1/2$ で二つの変形を接着する．接着部分は常に共通の端点なので連続である．逆道の変形は $H(1-t,s)$ である．\proofend
+\statement{補題}{（再パラメータ化）}連続写像 $\lambda:I\to I$ が $\lambda(0)=0,\lambda(1)=1$ を満たすなら $p\circ\lambda\sim p$ である．単調性は不要である．
+\proofhead $H(t,s)=p((1-s)t+s\lambda(t))$ とすれば端点を固定する．\proofend
+\statement{命題}{}道の積はホモトピー類の上で結合的であり，$c_a*p\sim p,\ p*c_b\sim p,\ p*\bar p\sim c_a$ が成り立つ．
+\proofhead 三つの道を各 $1/3$ の長さでたどる道を作る．$(p*q)*r$ と $p*(q*r)$ はそれぞれ分割点 $1/4,1/2$ と $1/2,3/4$ を持つ再パラメータ化である．定値道を含む場合も停止区間をもつ再パラメータ化を使う．最後に
+\[
+H(t,s)=p((1-s)\min(2t,2-2t))
+\]
+が $p*\bar p$ を $c_a$ に変形する．\proofend
+\statement{例題}{}凸集合内の同じ端点を持つ二つの道はホモトピックである．
+\solutionhead $H(t,s)=(1-s)p(t)+sq(t)$ は凸性により集合内にあり，端点を固定する．\proofend
+\statement{問}{}$\overline{p*q}=\bar q*\bar p$ を示せ．
+\statement{問}{}道の積が道そのものの上では結合的でない例を $X=\mathbb R$ で与えよ．

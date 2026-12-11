@@ -1,0 +1,14 @@
+\lecture{自由群・自由積・群の表示}
+\statement{定義}{}集合 $S$ 上の自由群 $F(S)$ は文字 $s,s^{-1}$ の有限語を隣接する逆文字の消去で同一視して得る群である．空語が単位元，積は連結，逆は語の順序と各文字を反転して得る．
+\statement{命題}{}各語は一意の簡約語を持つ．任意の写像 $S\to G$ は一意に準同型 $F(S)\to G$ に延長する．
+\proofhead 左から文字を読み，末尾が次の文字の逆なら消去，そうでなければ付加する．隣接逆文字の挿入・消去は最終的な列を変えない（任意の途中列に逆文字二つを続けて作用させると元に戻る）．従って簡約結果は一意．各文字の像を順に掛ければ挿入消去で値が変わらず延長を与える．一意性は生成性から従う．\proofend
+\statement{定義}{}群 $G,H$ の自由積 $G*H$ は交互に両因子の非単位元を並べた簡約語の群である．積は連結後，同じ因子の隣接文字を積に置き換え，単位元を除く．
+\statement{定理}{}準同型 $\phi:G\to K,\psi:H\to K$ に対し，これらを制限として持つ準同型 $G*H\to K$ が一意に存在する．
+\proofhead 語の各文字に $\phi$ または $\psi$ を施した積を取る．簡約操作は積の値を変えない．自由積の群構造については，任意の語に対する末尾からの簡約手続が同じ因子内の隣接積への置換で不変であることを，末尾が同因子か否かで分けて確かめる．よって簡約は一意で，連結の結合性が降りる．\proofend
+\statement{定義}{}$R\subset F(S)$ の正規閉包 $\langle\!\langle R\rangle\!\rangle$ は $R$ を含む最小正規部分群であり，表示 $\langle S\mid R\rangle$ は商群 $F(S)/\langle\!\langle R\rangle\!\rangle$ を意味する．
+\statement{例題}{}$\langle a,b\mid aba^{-1}b^{-1}\rangle\cong\mathbb Z^2$．
+\solutionhead 関係式により任意の元は $a^mb^n$ と書ける．$a\mapsto(1,0),b\mapsto(0,1)$ は関係式を満たすので商への準同型を与え，$a^mb^n$ の像は $(m,n)$ である．従って表示は一意である．\proofend
+\statement{例題}{}$\langle a\mid a^m\rangle\cong\mathbb Z/m\mathbb Z$．
+\solutionhead 一文字の自由群は指数和で $\mathbb Z$ と同型である．$a^m$ の正規閉包は $m\mathbb Z$ に対応する．\proofend
+\statement{問}{}$\mathbb Z*\mathbb Z$ が非可換であることを簡約語で示せ．
+\statement{問}{}$\langle a,b\mid a^2,b^2\rangle$ において $ab$ の位数を求めよ．

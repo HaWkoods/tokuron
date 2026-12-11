@@ -1,0 +1,16 @@
+\lecture{円周の基本群と回転数}
+$p(t)=e^{2\pi it}$ を用いる．基点は $1$ とする．
+\statement{定義}{}閉道 $\gamma$ の $0$ からの持ち上げを $\tilde\gamma$ とし，$w(\gamma)=\tilde\gamma(1)\in\mathbb Z$ を回転数という．
+\statement{定理}{}$w$ はホモトピー類に依存する群準同型 $\pi_1(S^1,1)\to\mathbb Z$ を与え，これは同型である．
+\proofhead 端点固定ホモトピーの持ち上げは端点を固定するから良定義である．$\alpha,\beta$ の $0$ からの持ち上げを $a,b$ とすると $\alpha*\beta$ の持ち上げは $a$ と $a(1)+b$ の積である．従って $w(\alpha*\beta)=w(\alpha)+w(\beta)$．閉道 $\gamma_n(t)=e^{2\pi int}$ は $w=n$ なので全射．$w(\gamma)=0$ なら $\tilde\gamma$ は $\mathbb R$ の閉道となり，直線ホモトピーで定値道に変形できる．これを $p$ によって射影すれば $\gamma$ も自明である．\proofend
+\statement{系}{}二つの閉道が同じ回転数を持つことと端点固定ホモトピックであることは同値である．
+\proofhead 同型性から従う．\proofend
+\statement{定義}{}連続写像 $f:S^1\to S^1$ の次数 $\deg f$ を閉道 $t\mapsto f(e^{2\pi it})/f(1)$ の回転数と定める．
+\statement{命題}{}$\deg(gf)=\deg g\deg f$，$\deg(1)=1$．ホモトピックな写像の次数は等しい．
+\proofhead 基点を変更する回転写像によって誘導準同型を $\mathbb Z$ の準同型と同一視すると，それは $n\mapsto n\deg f$ である．回転写像同士は道を通じてホモトピックであり，$\mathbb Z$ は可換だから基点変更の共役は自明である．第4回の合成則とホモトピー不変性を適用する．\proofend
+\statement{例題}{}$z\mapsto z^m$ の次数は $m\in\mathbb Z$ である．
+\solutionhead 持ち上げは $t\mapsto mt$ である．負の整数は反対向きの回転を表す．\proofend
+\statement{系}{}$\pi_1(T^n)\cong\mathbb Z^n$．
+\proofhead $T^n=(S^1)^n$ に積空間の定理を繰り返し適用する．\proofend
+\statement{問}{}$f,g:S^1\to S^1$ の点ごとの積の次数が和になることを示せ．
+\statement{問}{}円周の同相写像の次数は $\pm1$ に限られることを示せ．

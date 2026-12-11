@@ -1,0 +1,18 @@
+\lecture{正規被覆・被覆変換群と応用}
+\statement{定義}{}被覆 $p:E\to X$ の被覆変換とは $pD=p$ を満たす同相写像 $D:E\to E$ である．その群を $\operatorname{Deck}(p)$ とする．以下，底空間は前回の仮定を満たし $E$ は弧状連結とする．
+\statement{定理}{}$H=p_*\pi_1(E,e)\leq G=\pi_1(X,x)$ とすると
+\[
+\operatorname{Deck}(p)\cong N_G(H)/H.
+\]
+ここで $N_G(H)=\{g:gHg^{-1}=H\}$ は正規化群である．
+\proofhead 被覆変換はファイバーの右 $G$ 作用と可換であり，$e$ の像で一意に決まる．$e\cdot g$ の固定部分群は $g^{-1}Hg$ である．持ち上げ判定より $e\mapsto e\cdot g$ を満たす被覆上の同相写像が存在する条件は $g^{-1}Hg=H$ である．実際，等号なら相互の持ち上げを作り一意性から逆写像となる．ファイバーを $H\backslash G$ と同一視すれば変換は $Hk\mapsto Hgk$ である．合成は $g$ の積に対応し，核は $H$ である．\proofend
+\statement{系}{}被覆変換群がファイバーに推移的に作用することと $H\trianglelefteq G$ は同値である．この場合を正規被覆という．普遍被覆の被覆変換群は $G$ と同型である．
+\proofhead 前の定理により $e$ の軌道は $H\backslash N_G(H)$ に対応する．全ファイバーに等しいための条件は $N_G(H)=G$．普遍被覆は $H=1$ の場合である．\proofend
+\statement{命題}{}Hausdorff空間 $E$ に有限群 $K$ が自由に同相写像として作用すると，商写像 $E\to E/K$ は被覆である．
+\proofhead $e$ の軌道点は互いに異なり，有限個なので互いに素な開近傍 $O_k$ を取れる．$W=\bigcap_{k\in K}k^{-1}O_k$ は $e$ の開近傍で，$kW$ は互いに素である．商写像は開写像（開集合の飽和集合は開）であり，$p^{-1}(p(W))=\coprod kW$．各制限は開連続全単射なので同相となる．\proofend
+\statement{例題}{}$n\geq2$ について $\pi_1(\mathbb RP^n)\cong\mathbb Z/2\mathbb Z$．
+\solutionhead $S^n$ 上の対蹠作用は自由であり，商は実射影空間である．$S^n$ は単連結だからこの被覆の誘導部分群は自明である．モノドロミーによりファイバーの二点と基本群が全単射なので基本群は位数2の群である．\proofend
+\statement{例題}{}$p\geq2,\gcd(p,q)=1$ とし，$\zeta=e^{2\pi i/p}$ とする．$S^3\subset\mathbb C^2$ 上の作用 $(z_1,z_2)\mapsto(\zeta z_1,\zeta^qz_2)$ による商 $L(p,q)$ はレンズ空間であり $\pi_1(L(p,q))\cong\mathbb Z/p\mathbb Z$．
+\solutionhead 作用の非自明な冪が点を固定したとする．非零成分が第1成分なら $\zeta^k=1$，第2成分なら $\zeta^{qk}=1$．いずれも $p\mid k$ となり矛盾．従って自由作用であり商写像は被覆．$S^3$ は単連結である．各作用元は被覆変換を与え，ファイバー上に自由かつ推移的に作用する．被覆変換は一点の像で決まるからこれが全被覆変換群である．従って基本群は巡回群と同型となる．\proofend
+\statement{問}{}トーラスの有限枚連結被覆がすべて正規であることを示せ．
+\statement{問}{}基本群だけでは $L(p,q)$ の $q$ の違いを区別できない理由を述べよ．
