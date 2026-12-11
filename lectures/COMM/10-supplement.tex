@@ -1,0 +1,15 @@
+\medskip\noindent\textbf{スペクトル写像の繊維}
+\statement{定理}{（整拡大の閉写像）} 整拡大 $A\subset B$ が誘導する $\Spec B\to\Spec A$ は全射かつ閉写像である．さらに $J\subset B$ に対し $V_B(J)$ の像は $V_A(J\cap A)$ である．
+\proofhead 全射性はlying-overである．$J$ を含む素イデアルの縮小は $J\cap A$ を含むので，一方の包含が従う．逆に $\mathfrak p\supset J\cap A$ なら $A/(J\cap A)\subset B/J$ にlying-overを適用し，$\mathfrak p/(J\cap A)$ の上の素イデアルを取る．これを $B$ に引き戻せば $J$ を含み，縮小は $\mathfrak p$ となる．よって像の公式を得る．\proofend
+\statement{定義}{（剰余体と繊維代数）} 素イデアル $\mathfrak p$ での剰余体を $\kappa(\mathfrak p)=A_{\mathfrak p}/\mathfrak pA_{\mathfrak p}$ と書く．$A$ 代数 $B$ の $\mathfrak p$ における繊維代数を $B\otimes_A\kappa(\mathfrak p)$ とする．
+\statement{命題}{（繊維の素イデアル）} 任意の可換 $A$ 代数 $B$ について，$B\otimes_A\kappa(\mathfrak p)$ の素イデアルは，$B$ の素イデアルで縮小が $\mathfrak p$ であるものと一対一に対応する．
+\proofhead $S=A\setminus\mathfrak p$ とすると，第3・5回のテンソル積の同型より
+\[
+ B\otimes_A\kappa(\mathfrak p)\simeq S^{-1}B/\mathfrak p S^{-1}B .
+\]
+右辺の素イデアルは $B$ の素イデアル $\mathfrak q$ で $S$ の像と交わらず，$\mathfrak pB\subset\mathfrak q$ を満たすものに対応する．第一の条件は縮小が $\mathfrak p$ に含まれること，第二は $\mathfrak p$ を含むことに等しい．従ってちょうど縮小が $\mathfrak p$ となる．\proofend
+\statement{系}{（有限な繊維）} $B$ が有限生成 $A$ 加群なら，各繊維に含まれる素イデアルは有限個であり，その剰余体は $\kappa(\mathfrak p)$ 上有限次元である．
+\proofhead 繊維代数は有限次元 $\kappa(\mathfrak p)$ ベクトル空間なので降鎖条件を満たす．その素イデアルによる商は有限次元整域であり，非零元による乗法は単射ゆえ全射であるから体である．極大イデアルが無限個なら，互いに素な極大イデアルの有限交わりは真の降鎖をなすため矛盾する．\proofend
+\statement{例題}{（二重根と繊維）} $k=\C$，$A=k[U]$，$B=k[T]$ とし $U\mapsto T^2$ とする．
+\solutionhead $U=a$ の繊維代数は $k[T]/(T^2-a)$ である．$a\ne0$ なら二つの相異なる根があるので $k\times k$，$a=0$ なら $k[T]/(T^2)$ である．点の数は二つから一つへ変化するが，ベクトル空間の次元はどちらも2である．冪零元はこの違いを記録する．
+\statement{問}{（閉写像でない例）} $\Spec\Z[1/p]\to\Spec\Z$ の像が閉集合でないことを示せ．

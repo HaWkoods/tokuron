@@ -1,0 +1,31 @@
+\medskip\noindent\textbf{イデアルの冪とArtin--Reesの補題}
+\statement{定義}{（Rees環）} イデアル $I$ に対し $I^0=A$ とし
+\[
+ \mathcal R_I(A)=\bigoplus_{n\ge0}I^nT^n\subset A[T]
+\]
+とおく．ここで直和は有限個の項の和を意味する．$I^nI^m=I^{n+m}$ によって部分環となる．$I=(a_1,\ldots,a_r)$ なら $\mathcal R_I(A)=A[a_1T,\ldots,a_rT]$ である．従って $A$ がNoetherなら $\mathcal R_I(A)$ もNoetherである．
+\statement{定理}{（Artin--Reesの補題）} $A$ をNoether環，$M$ を有限生成 $A$ 加群，$N\subset M$ を部分加群，$I$ をイデアルとする．ある整数 $c\ge0$ が存在して，任意の $n\ge c$ に対し
+\[
+ I^nM\cap N=I^{n-c}(I^cM\cap N)
+\]
+となる．
+\proofhead $\mathcal R_I(M)=\bigoplus_{n\ge0}I^nMT^n$ を $\mathcal R_I(A)$ 加群とみなす．$M$ の有限個の生成元を次数0の元とみなせば，これらは $\mathcal R_I(M)$ を生成する．従ってこれはNoether加群である．その部分加群
+\[
+ L=\bigoplus_{n\ge0}(I^nM\cap N)T^n
+\]
+は有限生成である．$L$ は各次数成分を含むので，有限個の生成元をその次数成分に分けて置き換えることができる．それらの次数の最大を $c$ とする．次数 $n\ge c$ の元は，次数 $d\le c$ の生成元に $I^{n-d}$ を掛けた和である．そのような項は
+\[
+ I^{n-d}(I^dM\cap N)
+ \subset I^{n-c}(I^cM\cap N)
+\]
+に属する．逆包含は $I^{n-c}I^cM=I^nM$ および $N$ の部分加群性から従う．\proofend
+\statement{系}{（Krullの共通部分定理）} Noether環 $A$，有限生成加群 $M$，イデアル $I\subset J(A)$ に対し
+\[
+ \bigcap_{n\ge0} I^nM=0
+\]
+である．
+\proofhead $N=\bigcap_n I^nM$ とおく．$N$ は有限生成であり，Artin--Reesの補題の $n=c+1$ において左辺は $N$，右辺は $IN$ になる．よって $N=IN$ であり，中山の補題によって $N=0$ となる．\proofend
+\statement{定義}{（随伴次数付き環）} $\operatorname{gr}_I A=\bigoplus_{n\ge0}I^n/I^{n+1}$ に積 $(a+I^{n+1})(b+I^{m+1})=ab+I^{n+m+1}$ を入れる．代表元の変更による差は $I^{n+m+1}$ に属するので良定義である．この環は $A/I$ 代数であり，$I=(a_1,\ldots,a_r)$ なら次数1の元 $a_i+I^2$ で生成される．
+\statement{例題}{（多項式環の次数付き環）} $A=k[X_1,\ldots,X_r]_{(X_1,\ldots,X_r)}$，$\mathfrak m=(X_1,\ldots,X_r)A$ とする．
+\solutionhead $\mathfrak m^n/\mathfrak m^{n+1}$ の元は次数 $n$ の斉次多項式の像で表される．分母の定数項が非零なので，分母をその定数項で置き換えてもこの商で値が変わらない．独立性は分母を払った後に次数 $n$ の係数を比較すればよい．従って $\operatorname{gr}_{\mathfrak m} A\simeq k[X_1,\ldots,X_r]$（通常の次数）である．
+\statement{問}{（分離性）} Noether局所環 $(A,\mathfrak m)$ において $x,y$ が全ての $A/\mathfrak m^n$ で同じ像をもつなら $x=y$ であることを示せ．

@@ -1,0 +1,25 @@
+\medskip\noindent\textbf{Dedekind整域とイデアルの素因子分解}
+\statement{定義}{（Dedekind整域）} 1次元の整閉Noether整域をDedekind整域という．ここでは体を除く定義を採用する．
+\statement{定理}{（Dedekind整域の局所的特徴）} 1次元Noether整域 $A$ がDedekind整域であることと，全ての非零素イデアル $\mathfrak p$ について $A_{\mathfrak p}$ が離散付値環であることは同値である．
+\proofhead 非零素イデアルは全て極大である．$A_{\mathfrak p}$ はNoether局所整域で次元1であり，第9回の整閉性の局所判定と本回の離散付値環の特徴付けを適用すればよい．\proofend
+\statement{定理}{（非零イデアルの素因子分解）} Dedekind整域の任意の非零イデアル $I$ は一意に有限積
+\[
+ I=\prod_{\mathfrak p\ne0}\mathfrak p^{n_{\mathfrak p}},
+ \qquad n_{\mathfrak p}\ge0
+\]
+と表される．$I=A$ なら空積である．
+\proofhead $I\ne A$ とする．$A/I$ はNoetherで，その素イデアルは全て極大である．従って零次元Noether環の定理からArtin環となり，極大イデアルは有限個である．従って $I$ を含む非零素イデアルは有限個である．各 $\mathfrak p$ で $I_{\mathfrak p}=(\pi_{\mathfrak p}^{n_{\mathfrak p}})$ と書ける．$\mathfrak p$ が $I$ を含まなければ指数0である．
+$J=\prod_{\mathfrak p}\mathfrak p^{n_{\mathfrak p}}$ とおく．極大イデアル $\mathfrak q$ で局所化したとき，$\mathfrak p\ne\mathfrak q$ なら $\mathfrak p$ に属し $\mathfrak q$ に属さない元が可逆になるため $\mathfrak p A_{\mathfrak q}=A_{\mathfrak q}$．よって $J_{\mathfrak q}=I_{\mathfrak q}$ である．イデアルの一致の局所判定から $I=J$．指数の一意性は各離散付値環で局所化して従う．\proofend
+\statement{定義}{（分数イデアル）} 商体 $K$ をもつ整域 $A$ に対し，非零 $A$ 部分加群 $I\subset K$ で，ある $0\ne d\in A$ に対して $dI\subset A$ となるものを分数イデアルという．二つの分数イデアルの積は有限和 $\sum_i x_i y_i$ 全体によって定める．
+\statement{定理}{（分数イデアルの可逆性）} Dedekind整域における任意の分数イデアル $I$ に対し
+\[
+ I^{-1}=\{x\in K:xI\subset A\},\qquad II^{-1}=A
+\]
+となる．従って分数イデアルは積についてAbel群をなす．
+\proofhead $0\ne a\in I$ を取ると $I^{-1}\subset a^{-1}A$ であり，また $dI\subset A$ なる $d\ne0$ は $I^{-1}$ に属する．従って $I^{-1}$ は分数イデアルである．$dI$ はNoether環のイデアルなので $I$ は有限生成である．各極大イデアル $\mathfrak p$ について
+\[
+ (I^{-1})_{\mathfrak p}=\{x\in K:xI_{\mathfrak p}\subset A_{\mathfrak p}\}
+\]
+が成り立つ．右辺の元 $x$ について $I$ の有限個の生成元 $a_i$ に対して $xa_i\in A_{\mathfrak p}$ なので，分母の積 $s\notin\mathfrak p$ を取れば $sxa_i\in A$ となり，$sx\in I^{-1}$．逆包含は明らかである．$I_{\mathfrak p}$ は離散付値環の分数イデアルで $\pi^n A_{\mathfrak p}$（$n\in\Z$）の形だから，逆元の局所化は $\pi^{-n} A_{\mathfrak p}$．従って $(II^{-1})_{\mathfrak p}=A_{\mathfrak p}$ となる．$II^{-1}\subset A$ なので局所判定により $II^{-1}=A$．\proofend
+\statement{例題}{（整数の分数イデアル）} $\Z$ の分数イデアルは $q\Z$（$q\in\Q^\times$）であり，$q\Z$ の逆元は $q^{-1}\Z$ である．一般のDedekind整域ではイデアルが単項であるとは限らないが，分数イデアルの可逆性は保たれる．この差が代数的整数論におけるイデアル類群の出発点である．
+\statement{問}{（イデアル積と交わり）} Dedekind整域の非零イデアル $I,J$ の素因子分解の指数をそれぞれ $a_{\mathfrak p},b_{\mathfrak p}$ とする．$I+J,I\cap J,IJ$ の指数を求めよ．

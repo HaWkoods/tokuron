@@ -4,6 +4,9 @@ on:
     branches: [draft/comm-001]
     paths: ['.github/workflows/build-comm-candidate.yml','lectures/COMM/**']
   workflow_dispatch:
+concurrency:
+  group: comm-draft-001
+  cancel-in-progress: true
 permissions:
   contents: write
 jobs:

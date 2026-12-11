@@ -1,0 +1,22 @@
+\medskip\noindent\textbf{有限長加群}
+\statement{定義}{（単純加群・組成列）} 非零加群で部分加群が $0$ と自身のみのものを単純加群とする．列 $0=M_0\subsetneq M_1\subsetneq\cdots\subsetneq M_\ell=M$ で各 $M_i/M_{i-1}$ が単純なものを組成列という．
+\statement{命題}{（単純加群の形）} 可換環 $A$ 上の単純加群は $A/\mathfrak m$（$\mathfrak m$ は極大イデアル）の形である．
+\proofhead 単純加群 $M$ の非零元 $x$ を取れば $Ax=M$ であり，$A\to M,\ a\mapsto ax$ は全射である．核 $\Ann(x)$ を $I$ とすると $M\simeq A/I$ である．この加群の部分加群は $I$ を含むイデアルに対応し，単純性によって $I$ は極大である．\proofend
+\statement{定理}{（有限長と加法性）} 組成列をもつ加群の組成列の長さは一意であり，これを $\ell_A(M)$ と書く．短完全列 $0\to L\to M\to N\to0$ において $L,N$ が有限長なら $M$ も有限長で
+\[
+ \ell_A(M)=\ell_A(L)+\ell_A(N)
+\]
+である．
+\proofhead まず組成列をもつ加群 $M$ の任意の真の包含鎖の長さが組成列の長さ以下であることを帰納法で示す．$M$ の組成列の最後の真部分加群を $K$ とする．任意の鎖に対し $K$ との交わりの鎖と $M/K$ への像の鎖を取る．各真の包含では少なくとも一方が真である（第6回の短完全列の証明）．交わりの鎖の長さは帰納法により高々 $\ell-1$，単純商の鎖の長さは高々1である．従って元の鎖の長さは高々 $\ell$．二つの組成列にこの上界を相互に適用して長さの一意性を得る．$L,N$ が有限長のとき，$L$ の組成列の後に $N$ の組成列を逆像で持ち上げた列をつなげると $M$ の組成列となる．長さを数えれば加法性を得る．\proofend
+\statement{命題}{（NoetherかつArtinの加群）} $M$ が有限長であることと，$M$ がNoetherかつArtin加群であることは同値である．
+\proofhead 有限長なら前定理で示した鎖の上界によって昇鎖も降鎖も停止する．逆に $M\ne0$ ならNoether性により真部分加群の中に極大元 $M_1$ がある．$M_1\ne0$ なら同様にその極大真部分加群を取る．Artin性によりこの降鎖は有限段階で0に達する．逆順に並べれば組成列である．\proofend
+\statement{系}{（Artin局所環の長さ）} $(A,\mathfrak m)$ をArtin局所環，$k=A/\mathfrak m$ とする．有限生成加群 $M$ について，$\mathfrak m^n=0$ なら
+\[
+ \ell_A(M)=\sum_{i=0}^{n-1}
+       \dim_k(\mathfrak m^iM/\mathfrak m^{i+1}M)
+\]
+である．
+\proofhead 各商は有限次元 $k$ ベクトル空間であり，その $A$ 加群としての長さは次元に等しい．短完全列と長さの加法性を反復する．\proofend
+\statement{例題}{（長さの計算）} $A=k[X,Y]/(X^2,XY,Y^3)$ は局所Artin環で，$1,X,Y,Y^2$ の像を基底にもつ．
+\solutionhead $\mathfrak m/\mathfrak m^2$ は次元2，$\mathfrak m^2/\mathfrak m^3$ は次元1，$\mathfrak m^3=0$ である．従って長さは $1+2+1=4$ である．
+\statement{問}{（長さとイデアル）} $A=k[T]/(T^n)$ に対しイデアル $(T^r)$ と商 $A/(T^r)$ の長さを求め，加法性を確認せよ．

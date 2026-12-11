@@ -1,0 +1,22 @@
+\medskip\noindent\textbf{テンソル積の計算原理}
+\statement{定理}{（Homとテンソル積）} $A$ 加群 $M,N,P$ に対し
+\[
+ \Hom_A(M\otimes_A N,P)
+ \simeq \Hom_A(M,\Hom_A(N,P))
+\]
+が $A$ 加群として成立する．ここで準同型全体には値ごとの和とスカラー倍を入れる．
+\proofhead $h:M\otimes N\to P$ に対し $\Phi(h)(m)(n)=h(m\otimes n)$ と定める．各変数の線形性から右辺の準同型が得られる．逆に $g:M\to\Hom_A(N,P)$ から $(m,n)\mapsto g(m)(n)$ を定めると双線形であるため，テンソル積の普遍性によって $h$ が一意に定まる．双方の構成は純テンソル上の値の一致によって互いに逆であり，値ごとの演算と両立する．\proofend
+\statement{命題}{（生成系）} $M$ が $m_1,\ldots,m_r$ で，$N$ が $n_1,\ldots,n_s$ で生成されるとき，$M\otimes_A N$ は $m_i\otimes n_j$ で生成される．
+\proofhead 任意の純テンソルについて $m=\sum_i a_im_i,\ n=\sum_j b_jn_j$ と書けば $m\otimes n=\sum_{i,j}a_ib_j(m_i\otimes n_j)$ となる．全体は純テンソルの和で生成される．なお生成元間の関係がテンソル積にも反映されるため，最小生成元数が $rs$ になるとは限らない．\proofend
+\statement{例題}{（双対とテンソル積）} $V$ を有限次元 $k$ ベクトル空間，$W$ を任意の $k$ ベクトル空間とすると
+\[
+ V^*\otimes_k W\simeq\Hom_k(V,W),
+ \quad \lambda\otimes w\longmapsto(v\mapsto\lambda(v)w).
+\]
+\solutionhead $V$ の基底 $v_1,\ldots,v_n$ と双対基底 $\lambda_1,\ldots,\lambda_n$ を取る．逆写像は $f\mapsto\sum_i\lambda_i\otimes f(v_i)$ である．実際，$v=\sum_i\lambda_i(v)v_i$ から一方の合成が恒等となる．また $\lambda=\sum_i\lambda(v_i)\lambda_i$ を使えば他方の合成も純テンソル上恒等である．この構成は基底を選ばない最初の写像の逆なので，基底の取り方に依存しない．一般の無限次元 $V$ については右辺の全線形写像が有限階数とは限らず，同じ主張は成立しない．
+\statement{例題}{（テンソル積による関係式の移送）} $A$ 加群 $M$ が $m_1,m_2$ で生成され，$am_1+bm_2=0$ という関係をもつとする．任意の $n\in N$ について
+\[
+ m_1\otimes an+m_2\otimes bn=0
+\]
+である．係数をもう一方の因子に移せるため，テンソル積は線形代数の係数行列を異なる加群へ作用させる方法として働く．次回では関係式全体をどのように保存するかを扱う．
+\statement{問}{（Homの計算）} $A$ 加群 $P$ とイデアル $I$ に対し $\Hom_A(A/I,P)\simeq\{p\in P:Ip=0\}$ を示し，Homとテンソル積の同型を用いて $A/I,A/J$ のテンソル積の普遍性を説明せよ．
