@@ -3,8 +3,8 @@
   "course_id": "CAL2",
   "course_title": "微分積分学Ⅱ",
   "semester": 2,
-  "source_path": "lectures/CAL2/main.tex",
-  "source_blob_sha": "9bfafbad0d2d2a8cfc733a5d8adcfc2237df99da",
+  "source_path": "verification/drafts/CAL2-next/main.tex",
+  "source_blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
   "numbering": "lecture.shared_statement_counter",
   "prerequisites": [
     {
@@ -27,7 +27,7 @@
     {
       "number": 1,
       "title": "Riemann積分の定義",
-      "first_line": 51,
+      "first_line": 47,
       "knowledge_ids": [
         "CAL2-D-1.1",
         "CAL2-P-1.2",
@@ -54,7 +54,7 @@
     {
       "number": 2,
       "title": "積分の性質",
-      "first_line": 80,
+      "first_line": 98,
       "knowledge_ids": [
         "CAL2-T-2.1",
         "CAL2-T-2.2",
@@ -63,24 +63,29 @@
         "CAL2-T-2.5",
         "CAL2-T-2.6",
         "CAL2-C-2.7",
-        "CAL2-W-2.8"
+        "CAL2-W-2.8",
+        "CAL2-D-2.11",
+        "CAL2-P-2.12",
+        "CAL2-T-2.13"
       ],
       "exercise_ids": [
         "CAL2-Q-2.9",
-        "CAL2-Q-2.10"
+        "CAL2-Q-2.10",
+        "CAL2-Q-2.14"
       ],
       "prior_knowledge_ids": [
         "CAL1-T-3.5",
         "CAL1-T-12.4",
         "CAL1-T-9.1",
         "CAL1-T-9.2",
-        "CAL1-T-11.6"
+        "CAL1-T-11.6",
+        "LIN1-D-12.1"
       ]
     },
     {
       "number": 3,
       "title": "積分法と広義積分",
-      "first_line": 107,
+      "first_line": 158,
       "knowledge_ids": [
         "CAL2-T-3.1",
         "CAL2-D-3.2",
@@ -110,7 +115,7 @@
     {
       "number": 4,
       "title": "実数・複素数の級数",
-      "first_line": 128,
+      "first_line": 192,
       "knowledge_ids": [
         "CAL2-D-4.1",
         "CAL2-P-4.2",
@@ -140,7 +145,7 @@
     {
       "number": 5,
       "title": "Euclid空間の極限",
-      "first_line": 155,
+      "first_line": 244,
       "knowledge_ids": [
         "CAL2-D-5.1",
         "CAL2-T-5.2",
@@ -159,8 +164,6 @@
         "CAL2-Q-5.13"
       ],
       "prior_knowledge_ids": [
-        "LIN1-D-12.1",
-        "LIN1-C-12.4",
         "CAL1-T-6.2",
         "CAL1-T-5.4",
         "SET-A-13.2",
@@ -173,7 +176,7 @@
     {
       "number": 6,
       "title": "多変数関数の微分",
-      "first_line": 180,
+      "first_line": 281,
       "knowledge_ids": [
         "CAL2-D-6.1",
         "CAL2-P-6.2",
@@ -199,7 +202,7 @@
     {
       "number": 7,
       "title": "微分の演算法則",
-      "first_line": 203,
+      "first_line": 314,
       "knowledge_ids": [
         "CAL2-T-7.1",
         "CAL2-T-7.2",
@@ -207,22 +210,34 @@
         "CAL2-P-7.4",
         "CAL2-T-7.5",
         "CAL2-C-7.6",
-        "CAL2-W-7.7"
+        "CAL2-W-7.7",
+        "CAL2-P-7.10",
+        "CAL2-D-7.11",
+        "CAL2-P-7.12",
+        "CAL2-T-7.13",
+        "CAL2-T-7.14",
+        "CAL2-T-7.15",
+        "CAL2-C-7.16",
+        "CAL2-W-7.17"
       ],
       "exercise_ids": [
         "CAL2-Q-7.8",
-        "CAL2-Q-7.9"
+        "CAL2-Q-7.9",
+        "CAL2-Q-7.18"
       ],
       "prior_knowledge_ids": [
         "LIN1-T-11.4",
         "LIN1-T-12.3",
-        "CAL1-C-12.7"
+        "CAL1-C-12.7",
+        "LIN1-D-13.1",
+        "LIN1-T-14.1",
+        "LIN1-T-14.7"
       ]
     },
     {
       "number": 8,
       "title": "高階微分と極値",
-      "first_line": 226,
+      "first_line": 386,
       "knowledge_ids": [
         "CAL2-D-8.1",
         "CAL2-T-8.2",
@@ -230,11 +245,22 @@
         "CAL2-D-8.4",
         "CAL2-T-8.5",
         "CAL2-W-8.6",
-        "CAL2-P-8.7"
+        "CAL2-P-8.7",
+        "CAL2-D-8.10",
+        "CAL2-T-8.11",
+        "CAL2-P-8.12",
+        "CAL2-P-8.13",
+        "CAL2-C-8.14",
+        "CAL2-D-8.15",
+        "CAL2-T-8.16",
+        "CAL2-C-8.17",
+        "CAL2-P-8.18"
       ],
       "exercise_ids": [
         "CAL2-Q-8.8",
-        "CAL2-Q-8.9"
+        "CAL2-Q-8.9",
+        "CAL2-Q-8.19",
+        "CAL2-Q-8.20"
       ],
       "prior_knowledge_ids": [
         "CAL1-T-12.4",
@@ -245,33 +271,42 @@
     {
       "number": 9,
       "title": "逆関数定理",
-      "first_line": 248,
+      "first_line": 466,
       "knowledge_ids": [
         "CAL2-D-9.1",
         "CAL2-P-9.2",
         "CAL2-T-9.3",
         "CAL2-C-9.4",
-        "CAL2-W-9.5"
+        "CAL2-W-9.5",
+        "CAL2-T-9.8",
+        "CAL2-P-9.9",
+        "CAL2-T-9.10",
+        "CAL2-C-9.11"
       ],
       "exercise_ids": [
         "CAL2-Q-9.6",
-        "CAL2-Q-9.7"
+        "CAL2-Q-9.7",
+        "CAL2-Q-9.12"
       ],
       "prior_knowledge_ids": [
         "LIN1-C-10.3",
-        "LIN1-T-14.7"
+        "LIN1-T-14.7",
+        "LIN1-T-15.4"
       ]
     },
     {
       "number": 10,
       "title": "陰関数定理",
-      "first_line": 269,
+      "first_line": 517,
       "knowledge_ids": [
         "CAL2-T-10.1",
         "CAL2-D-10.2",
         "CAL2-P-10.3",
         "CAL2-T-10.4",
-        "CAL2-W-10.5"
+        "CAL2-W-10.5",
+        "CAL2-C-10.8",
+        "CAL2-P-10.9",
+        "CAL2-W-10.10"
       ],
       "exercise_ids": [
         "CAL2-Q-10.6",
@@ -287,7 +322,7 @@
     {
       "number": 11,
       "title": "多変数Riemann積分",
-      "first_line": 291,
+      "first_line": 563,
       "knowledge_ids": [
         "CAL2-D-11.1",
         "CAL2-D-11.2",
@@ -310,24 +345,26 @@
     {
       "number": 12,
       "title": "累次積分",
-      "first_line": 312,
+      "first_line": 600,
       "knowledge_ids": [
         "CAL2-T-12.1",
         "CAL2-C-12.2",
         "CAL2-P-12.3",
         "CAL2-W-12.4",
-        "CAL2-W-12.5"
+        "CAL2-W-12.5",
+        "CAL2-P-12.8"
       ],
       "exercise_ids": [
         "CAL2-Q-12.6",
-        "CAL2-Q-12.7"
+        "CAL2-Q-12.7",
+        "CAL2-Q-12.9"
       ],
       "prior_knowledge_ids": []
     },
     {
       "number": 13,
       "title": "変数変換公式 I",
-      "first_line": 343,
+      "first_line": 652,
       "knowledge_ids": [
         "CAL2-D-13.1",
         "CAL2-P-13.2",
@@ -348,7 +385,7 @@
     {
       "number": 14,
       "title": "変数変換公式 II",
-      "first_line": 372,
+      "first_line": 693,
       "knowledge_ids": [
         "CAL2-T-14.1",
         "CAL2-T-14.2",
@@ -367,7 +404,7 @@
     {
       "number": 15,
       "title": "多変数積分の応用",
-      "first_line": 404,
+      "first_line": 730,
       "knowledge_ids": [
         "CAL2-P-15.1",
         "CAL2-C-15.2",
@@ -385,13 +422,13 @@
     }
   ],
   "counts": {
-    "定義": 25,
-    "命題": 16,
-    "定理": 40,
-    "例題": 18,
+    "定義": 29,
+    "命題": 25,
+    "定理": 48,
+    "例題": 20,
     "例": 4,
-    "問": 30,
-    "系": 8
+    "問": 36,
+    "系": 13
   },
   "records": [
     {
@@ -405,12 +442,13 @@
       "title": "分割と上和・下和",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "$a<b$ とし，$f:[a,b]\\to\\R$ を有界関数とする．有限列 $P=(a=x_0<x_1<\\cdots<x_N=b)$ を分割といい，$I_i=[x_{i-1},x_i]$，$\\Delta x_i=x_i-x_{i-1}$，$\\|P\\|=\\max_i\\Delta x_i$ とおく．\n\\[M_i=\\sup_{I_i}f,\\quad m_i=\\inf_{I_i}f,\\quad U(f,P)=\\sum_i M_i\\Delta x_i,\\quad L(f,P)=\\sum_i m_i\\Delta x_i.\\]\nこれらを上和，下和という．上限・下限の存在は微分積分学 I 公理2.2による．",
+      "statement_tex": "$a<b$ とし，$f:[a,b]\\to\\R$ を有界関数とする．有限列 $P=(a=x_0<x_1<\\cdots<x_N=b)$ を分割といい，$I_i=[x_{i-1},x_i]$，$\\Delta x_i=x_i-x_{i-1}$，$\\|P\\|=\\max_i\\Delta x_i$ とおく．\n\\[\\begin{aligned}\nM_i&=\\sup_{I_i}f,\\quad m_i=\\inf_{I_i}f,\\\\\nU(f,P)&=\\sum_i M_i\\Delta x_i,\\\\\nL(f,P)&=\\sum_i m_i\\Delta x_i.\n\\end{aligned}\\]\nこれらを上和，下和という．上限・下限の存在は微分積分学 I 公理2.2による．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 53,
-        "last_line": 56
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 51,
+        "last_line": 58
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [
@@ -429,19 +467,20 @@
       "title": "細分による単調性",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$P\\subset Q$ なら $L(f,P)\\le L(f,Q)\\le U(f,Q)\\le U(f,P)$ である．また任意の分割 $P,Q$ について $L(f,P)\\le U(f,Q)$ が成り立つ．",
+      "statement_tex": "分割を分割点の集合とみなし，$P\\subset Q$ のとき $Q$ を $P$ の細分という．このとき $L(f,P)\\le L(f,Q)\\le U(f,Q)\\le U(f,P)$ である．また任意の分割 $P,Q$ について $L(f,P)\\le U(f,Q)$ が成り立つ．",
       "tex_labels": [
         "refine"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 62,
-        "last_line": 62,
-        "evidence_last_line": 63
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 64,
+        "last_line": 64,
+        "evidence_last_line": 65
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "区間を二分すると各小区間の上限はもとの上限以下，下限はもとの下限以上となる．長さの加法性により最初の不等式を得る．後半は共通細分 $P\\cup Q$ に適用する．",
+      "proof_or_solution_tex": "区間を二分すると各小区間の上限はもとの上限以下，下限はもとの下限以上となる．長さの加法性により最初の不等式を得る．二分割の分割点の和集合を昇順に並べれば共通細分 $P\\cup Q$ が得られる．これに最初の不等式を適用すれば $L(f,P)\\le U(f,Q)$ となる．また $|f|\\le M$ なら全ての上和・下和は $-M(b-a)$ と $M(b-a)$ の間にある．分割 $(a,b)$ が存在するので，下積分・上積分はともに実数として存在し，下積分は上積分以下である．",
       "explicit_refs": []
     },
     {
@@ -458,9 +497,10 @@
       "statement_tex": "下積分 $\\sup_P L(f,P)$ と上積分 $\\inf_P U(f,P)$ が一致するとき，$f$ はRiemann可積分という．共通値を $\\int_a^b f(x)\\dd x$ と書く．$a=b$ の積分は0と定める．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 64,
-        "last_line": 64
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 66,
+        "last_line": 66
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -482,16 +522,17 @@
         "darb"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 65,
-        "last_line": 65,
-        "evidence_last_line": 66
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 67,
+        "last_line": 67,
+        "evidence_last_line": 76
       },
       "explicit_ref_labels": [
         "refine"
       ],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "可積分なら上和と下和を共通値の $\\varepsilon/2$ 以内に近づけ，共通細分をとる（命題\\ref{refine}）．逆に下積分と上積分の差は各 $U(f,P)-L(f,P)$ 以下なので零である．",
+      "proof_or_solution_tex": "可積分なら上和と下和を共通値の $\\varepsilon/2$ 以内に近づけ，共通細分をとる（命題\\ref{refine}）．逆に下積分と上積分の差は各 $U(f,P)-L(f,P)$ 以下なので零である．\n\nここで $I$ を共通の積分値とし，$L(f,P)>I-\\varepsilon/2$，$U(f,Q)<I+\\varepsilon/2$ と選んだときの評価を明記すると\n\\[\n0\\le U(f,P\\cup Q)-L(f,P\\cup Q)\n \\le U(f,Q)-L(f,P)<\\varepsilon\n\\]\nである．分割を一つに揃えることによって，異なる分割での上限・下限の近似が同時に実現される．",
       "explicit_refs": [
         {
           "label": "refine",
@@ -515,10 +556,11 @@
         "basicint"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 67,
-        "last_line": 67,
-        "evidence_last_line": 68
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 77,
+        "last_line": 77,
+        "evidence_last_line": 78
       },
       "explicit_ref_labels": [
         "darb"
@@ -549,9 +591,10 @@
       "statement_tex": "各 $I_i$ に $\\xi_i\\in I_i$ をとったとき $S(f,P,\\xi)=\\sum_i f(\\xi_i)\\Delta x_i$ をRiemann和という．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 69,
-        "last_line": 69
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 79,
+        "last_line": 79
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -573,16 +616,17 @@
         "rsum"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 70,
-        "last_line": 70,
-        "evidence_last_line": 73
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 80,
+        "last_line": 80,
+        "evidence_last_line": 91
       },
       "explicit_ref_labels": [
         "darb"
       ],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "$|f|\\le M$ とし $U(f,Q)-L(f,Q)<\\varepsilon/2$ となる $Q$ を固定する．$P$ の小区間で $Q$ の内点を内部に含むものは高々 $Q$ の内点の個数 $k$ 個で，それらの長さの和は $k\\|P\\|$ 以下である．その他の区間は $Q$ の一区間に含まれる．従って細分 $P\\cup Q$ との比較から\n\\[U(f,P)-L(f,P)\\le U(f,Q)-L(f,Q)+2Mk\\|P\\|.\\]\n$S$ と $I$ はともに $L(f,P)$ と $U(f,P)$ の間にあるから十分小さい $\\|P\\|$ で主張が従う．逆に十分細かい固定分割で，各区間の上限・下限に任意に近い値を標本点でとれる（有限個の選択）．仮定から $U(f,P)-L(f,P)\\le2\\varepsilon$ であり定理\\ref{darb}により可積分．前半と極限の一意性により積分値は $I$ である．",
+      "proof_or_solution_tex": "$|f|\\le M$ とし $U(f,Q)-L(f,Q)<\\varepsilon/2$ となる $Q$ を固定する．$P$ の小区間で $Q$ の内点を内部に含むものは高々 $Q$ の内点の個数 $k$ 個で，それらの長さの和は $k\\|P\\|$ 以下である．その他の区間は $Q$ の一区間に含まれる．従って細分 $P\\cup Q$ との比較から\n\\[U(f,P)-L(f,P)\\le U(f,Q)-L(f,Q)+2Mk\\|P\\|.\\]\n$S$ と $I$ はともに $L(f,P)$ と $U(f,P)$ の間にあるから十分小さい $\\|P\\|$ で主張が従う．逆に十分細かい固定分割で，各区間の上限・下限に任意に近い値を標本点でとれる（有限個の選択）．仮定から $U(f,P)-L(f,P)\\le2\\varepsilon$ であり定理\\ref{darb}により可積分．前半と極限の一意性により積分値は $I$ である．\n\n逆向きの最後の点を詳しく述べる．仮定を $\\varepsilon/4$ に適用して分割 $P$ を固定し，各区間で上限および下限に近い標本点 $\\xi_i,\\zeta_i$ を選ぶ．任意の $\\eta>0$ に対して\n\\[\n U(f,P)<S(f,P,\\xi)+\\eta,\\qquad\n L(f,P)>S(f,P,\\zeta)-\\eta\n\\]\nとできる．従って $U(f,P)-L(f,P)<\\varepsilon/2+2\\eta$ となるので，例えば $\\eta=\\varepsilon/8$ で判定条件が従う．積分値の同定には，同じ十分細かい分割の和を二つの極限値に近づけて三角不等式を用いればよい．",
       "explicit_refs": [
         {
           "label": "darb",
@@ -604,10 +648,11 @@
       "statement_tex": "$\\int_0^1 x^2\\dd x$ を定義から求めよ．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 74,
-        "last_line": 74,
-        "evidence_last_line": 75
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 92,
+        "last_line": 92,
+        "evidence_last_line": 93
       },
       "explicit_ref_labels": [
         "basicint",
@@ -640,9 +685,10 @@
       "statement_tex": "$[0,1]$ 上で有理数のとき1，無理数のとき0とする関数は，どの分割でも $U=1,L=0$ である．微分積分学 I 系2.6，例題8.8より両方が各非退化区間に存在する．従って可積分でない．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 76,
-        "last_line": 76
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 94,
+        "last_line": 94
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [
@@ -665,9 +711,10 @@
       "statement_tex": "有界関数が有限個の点を除いて連続であれば可積分であることを示せ．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 77,
-        "last_line": 77
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 95,
+        "last_line": 95
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -687,9 +734,10 @@
       "statement_tex": "$\\int_0^1 x\\dd x$ を上和・下和から求めよ．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 78,
-        "last_line": 78
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 96,
+        "last_line": 96
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -711,10 +759,11 @@
         "linearint"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 81,
-        "last_line": 81,
-        "evidence_last_line": 82
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 101,
+        "last_line": 101,
+        "evidence_last_line": 110
       },
       "explicit_ref_labels": [
         "rsum"
@@ -722,7 +771,7 @@
       "prior_knowledge_ids": [
         "CAL1-T-3.5"
       ],
-      "proof_or_solution_tex": "Riemann和は線形であるから定理\\ref{rsum}による．順序については共通の分割・標本点において和の不等式が成り立ち，微分積分学 I 定理3.5により極限でも成立する．",
+      "proof_or_solution_tex": "Riemann和は線形であるから定理\\ref{rsum}による．順序については共通の分割・標本点において和の不等式が成り立ち，微分積分学 I 定理3.5により極限でも成立する．\n\n実際，$I_f,I_g$ を各積分値とし，同じ分割と標本点を用いると\n\\[\n |S(\\alpha f+\\beta g,P,\\xi)-\\alpha I_f-\\beta I_g|\n \\le |\\alpha||S(f,P,\\xi)-I_f|+|\\beta||S(g,P,\\xi)-I_g|.\n\\]\n二つの誤差の評価が同時に成立するように分割の細かさを選ぶ．定理\\ref{rsum}は可積分性だけでなく積分値まで決定する．",
       "explicit_refs": [
         {
           "label": "rsum",
@@ -746,17 +795,18 @@
         "prodint"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 83,
-        "last_line": 83,
-        "evidence_last_line": 86
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 111,
+        "last_line": 111,
+        "evidence_last_line": 117
       },
       "explicit_ref_labels": [
         "darb",
         "linearint"
       ],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "$|f|,|g|\\le M$ とする．任意の小区間 $J$ において\n\\[\\osc_J(fg)\\le M(\\osc_J f+\\osc_J g),\\quad \\osc_J|f|\\le\\osc_J f,\\]\nただし $\\osc_J h=\\sup_J h-\\inf_J h$ とする．実際 $|f(x)g(x)-f(y)g(y)|\\le M(|f(x)-f(y)|+|g(x)-g(y)|)$ である．共通細分で定理\\ref{darb}を適用する．最後は $-|f|\\le f\\le|f|$ と定理\\ref{linearint}による．",
+      "proof_or_solution_tex": "$|f|,|g|\\le M$ とする．任意の小区間 $J$ において\n\\[\\begin{aligned}\n\\osc_J(fg)&\\le M(\\osc_J f+\\osc_J g),\\\\\n\\osc_J|f|&\\le\\osc_J f,\n\\end{aligned}\\]\nただし $\\osc_J h=\\sup_J h-\\inf_J h$ とする．実際 $|f(x)g(x)-f(y)g(y)|\\le M(|f(x)-f(y)|+|g(x)-g(y)|)$ である．共通細分で定理\\ref{darb}を適用する．最後は $-|f|\\le f\\le|f|$ と定理\\ref{linearint}による．",
       "explicit_refs": [
         {
           "label": "darb",
@@ -784,10 +834,11 @@
         "intervaladd"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 87,
-        "last_line": 89,
-        "evidence_last_line": 90
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 118,
+        "last_line": 120,
+        "evidence_last_line": 121
       },
       "explicit_ref_labels": [
         "darb"
@@ -817,10 +868,11 @@
         "intbound"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 92,
-        "last_line": 92,
-        "evidence_last_line": 93
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 125,
+        "last_line": 125,
+        "evidence_last_line": 126
       },
       "explicit_ref_labels": [
         "linearint"
@@ -845,15 +897,16 @@
       "title": "微分積分学の基本定理 I",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "有界可積分な $f:[a,b]\\to\\R$ に対し $F(x)=\\int_a^x f(t)\\dd t$ とおく．$F$ はLipschitz連続であり，$f$ が連続な内点 $x$ では $F'(x)=f(x)$ である．端点では対応する片側微分が成り立つ．",
+      "statement_tex": "有界可積分な $f:[a,b]\\to\\R$ に対し $F(x)=\\int_a^x f(t)\\dd t$ とおく．$F$ はLipschitz連続であり，$f$ が連続な内点 $x$ では $F'(x)=f(x)$ である．端点 $a$ で $f$ が右連続なら $F'_+(a)=f(a)$，端点 $b$ で左連続なら $F'_-(b)=f(b)$ である．",
       "tex_labels": [
         "ftc1"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 94,
-        "last_line": 94,
-        "evidence_last_line": 97
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 127,
+        "last_line": 127,
+        "evidence_last_line": 130
       },
       "explicit_ref_labels": [
         "intervaladd",
@@ -888,10 +941,11 @@
         "ftc2"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 98,
-        "last_line": 98,
-        "evidence_last_line": 99
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 131,
+        "last_line": 131,
+        "evidence_last_line": 132
       },
       "explicit_ref_labels": [
         "rsum"
@@ -921,10 +975,11 @@
       "statement_tex": "$f$ が $[a,b]$ で連続，$a<b$ なら $\\int_a^b f=f(c)(b-a)$ となる $c\\in[a,b]$ が存在する．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 100,
-        "last_line": 100,
-        "evidence_last_line": 101
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 133,
+        "last_line": 133,
+        "evidence_last_line": 134
       },
       "explicit_ref_labels": [
         "intbound"
@@ -955,10 +1010,11 @@
       "statement_tex": "$F(x)=\\int_{x^2}^{x+1}\\cos(t^2)\\dd t$ の導関数を求めよ．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 102,
-        "last_line": 102,
-        "evidence_last_line": 103
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 135,
+        "last_line": 135,
+        "evidence_last_line": 136
       },
       "explicit_ref_labels": [
         "ftc1"
@@ -988,9 +1044,10 @@
       "statement_tex": "$f\\ge0$ が連続で $\\int_a^b f=0$ なら $f=0$ であることを示せ（$a<b$）．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 104,
-        "last_line": 104
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 137,
+        "last_line": 137
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -1010,12 +1067,146 @@
       "statement_tex": "連続な $f,g$ について $(\\int_a^b fg)^2\\le(\\int_a^b f^2)(\\int_a^b g^2)$ を $\\int_a^b(f-tg)^2\\ge0$ から導け．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 105,
-        "last_line": 105
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 138,
+        "last_line": 138
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "CAL2-D-2.11",
+      "course_id": "CAL2",
+      "semester": 2,
+      "lecture": 2,
+      "number": "2.11",
+      "kind": "定義",
+      "environment": "df",
+      "title": "ベクトル値Riemann積分",
+      "title_origin": "source",
+      "status": "defined",
+      "statement_tex": "写像 $f=(f_1,\\ldots,f_m):[a,b]\\to\\R^m$ の各成分がRiemann可積分なとき，$f$ をRiemann可積分といい，\n\\[\\int_a^b f(t)\\dd t=\\left(\\int_a^b f_1(t)\\dd t,\\ldots,\\int_a^b f_m(t)\\dd t\\right)\\]\nと定める．行列値関数も各成分で同様に定義する．積分区間の向きを反転すると符号を反転し，長さ零の区間での積分は零とする．",
+      "tex_labels": [
+        "vecint"
+      ],
+      "source": {
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 144,
+        "last_line": 146
+      },
+      "prior_knowledge_ids": [
+        "LIN1-D-12.1"
+      ],
+      "explicit_ref_labels": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "CAL2-P-2.12",
+      "course_id": "CAL2",
+      "semester": 2,
+      "lecture": 2,
+      "number": "2.12",
+      "kind": "命題",
+      "environment": "pr",
+      "title": "ベクトル値積分の演算",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "可積分なベクトル値関数の積分は線形であり，区間加法性をもつ．線形写像 $A:\\R^m\\to\\R^p$ に対し\n\\[\\int_a^b Af(t)\\dd t=A\\int_a^b f(t)\\dd t\\]\nが成立する．また $a\\le b$ で，$\\norm f$ も可積分なら\n\\[\\left\\|\\int_a^b f(t)\\dd t\\right\\|\\le\\int_a^b\\norm{f(t)}\\dd t.\\]",
+      "tex_labels": [
+        "vecintops"
+      ],
+      "source": {
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 147,
+        "last_line": 151,
+        "evidence_last_line": 152
+      },
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "前半は各成分に定理\\ref{linearint}および命題\\ref{intervaladd}を適用すれば従う．後半はRiemann和の三角不等式を用い，定理\\ref{rsum}を各成分とノルムに適用して極限に移す．特に連続関数なら右辺は $(b-a)\\max\\norm f$ 以下である．",
+      "explicit_ref_labels": [
+        "linearint",
+        "intervaladd",
+        "rsum"
+      ],
+      "explicit_refs": [
+        {
+          "label": "linearint",
+          "target": "CAL2-T-2.1"
+        },
+        {
+          "label": "intervaladd",
+          "target": "CAL2-T-2.3"
+        },
+        {
+          "label": "rsum",
+          "target": "CAL2-T-1.7"
+        }
+      ]
+    },
+    {
+      "id": "CAL2-T-2.13",
+      "course_id": "CAL2",
+      "semester": 2,
+      "lecture": 2,
+      "number": "2.13",
+      "kind": "定理",
+      "environment": "thm",
+      "title": "ベクトル値関数の微分積分学の基本定理",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "$f:[a,b]\\to\\R^m$ が連続なら $F(x)=\\int_a^x f(t)\\dd t$ は内部で微分可能で $F'=f$ である．$g:[a,b]\\to\\R^m$ が $C^1$ 級なら $\\int_a^b g'(t)\\dd t=g(b)-g(a)$．",
+      "tex_labels": [
+        "vecftc"
+      ],
+      "source": {
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 153,
+        "last_line": 153,
+        "evidence_last_line": 154
+      },
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "各成分に定理\\ref{ftc1}，\\ref{ftc2}を適用する．ベクトルの微分の存在は差商の各成分の収束と同値である（有限個の成分の二乗和によるノルムの定義）．",
+      "explicit_ref_labels": [
+        "ftc1",
+        "ftc2"
+      ],
+      "explicit_refs": [
+        {
+          "label": "ftc1",
+          "target": "CAL2-T-2.5"
+        },
+        {
+          "label": "ftc2",
+          "target": "CAL2-T-2.6"
+        }
+      ]
+    },
+    {
+      "id": "CAL2-Q-2.14",
+      "course_id": "CAL2",
+      "semester": 2,
+      "lecture": 2,
+      "number": "2.14",
+      "kind": "問",
+      "environment": "problem",
+      "title": "積分と行列積",
+      "title_origin": "source",
+      "status": "exercise_unsolved",
+      "statement_tex": "連続行列値関数 $A(t)$ と定数行列 $B,C$ に対して $\\int BA(t)C\\dd t=B(\\int A(t)\\dd t)C$ が成立することを示せ．",
+      "tex_labels": [],
+      "source": {
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 155,
+        "last_line": 155
+      },
+      "prior_knowledge_ids": [],
+      "explicit_ref_labels": [],
       "explicit_refs": []
     },
     {
@@ -1034,10 +1225,11 @@
         "subparts"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 108,
-        "last_line": 110,
-        "evidence_last_line": 111
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 161,
+        "last_line": 163,
+        "evidence_last_line": 172
       },
       "explicit_ref_labels": [
         "ftc1"
@@ -1046,7 +1238,7 @@
         "CAL1-T-11.5",
         "CAL1-T-11.6"
       ],
-      "proof_or_solution_tex": "$f$ の原始関数を定理\\ref{ftc1}で構成し，合成の導関数に基本定理 II を用いる．後半は積の微分公式を積分する．微分積分学 I 定理11.5，定理11.6を用いた．",
+      "proof_or_solution_tex": "$f$ の原始関数を定理\\ref{ftc1}で構成し，合成の導関数に基本定理 II を用いる．後半は積の微分公式を積分する．微分積分学 I 定理11.5，定理11.6を用いた．\n\n原始関数を $H$ とすれば $H'=f$ だから，\n\\[\n (H\\circ\\phi)'(t)=f(\\phi(t))\\phi'(t),\\qquad\n \\int_a^b (H\\circ\\phi)'=H(\\phi(b))-H(\\phi(a)).\n\\]\n右辺は向き付き積分 $\\int_{\\phi(a)}^{\\phi(b)}f$ に等しい．$\\phi$ の単調性や単射性は仮定していない点に注意する．部分積分については $(uv)'=u'v+uv'$ の積分から一項を移項する．",
       "explicit_refs": [
         {
           "label": "ftc1",
@@ -1068,9 +1260,10 @@
       "statement_tex": "$x>0$ に対し $\\log x=\\int_1^x dt/t$ と定める．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 112,
-        "last_line": 112
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 173,
+        "last_line": 173
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -1092,10 +1285,11 @@
         "exp"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 113,
-        "last_line": 113,
-        "evidence_last_line": 114
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 174,
+        "last_line": 174,
+        "evidence_last_line": 175
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [
@@ -1120,10 +1314,11 @@
       "statement_tex": "$\\int_1^b\\log x\\dd x$ を求めよ．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 115,
-        "last_line": 115,
-        "evidence_last_line": 116
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 176,
+        "last_line": 176,
+        "evidence_last_line": 177
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -1141,12 +1336,13 @@
       "title": "広義積分",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "$f$ が $[a,\\infty)$ の各有限閉区間で可積分とする．$\\lim_{b\\to\\infty}\\int_a^b f$ が有限に存在するとき $\\int_a^\\infty f$ は収束するという．有限端点 $b$ で非有界となり得る場合も $\\lim_{c\\uparrow b}\\int_a^c f$ で定める．両端が問題となる場合は内部の一点で分け，両方の収束を要求する．無限遠での極限は $\\forall\\varepsilon>0\\ \\exists B\\ \\forall b>B$ によって定義する．",
+      "statement_tex": "$f$ が $[a,\\infty)$ の各有限閉区間で可積分とする．$\\lim_{b\\to\\infty}\\int_a^b f$ が有限に存在するとき $\\int_a^\\infty f$ は収束するという．有限端点 $b$ で非有界となり得る場合も $\\lim_{c\\uparrow b}\\int_a^c f$ で定める．両端が問題となる場合は内部の一点で分け，両方の収束を要求する．無限遠での極限が $L$ であるとは，任意の $\\varepsilon>0$ に対しある $B\\ge a$ が存在し，$b>B$ なら $|\\int_a^b f-L|<\\varepsilon$ となることである．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 117,
-        "last_line": 117
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 178,
+        "last_line": 178
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -1168,10 +1364,11 @@
         "impcauchy"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 118,
-        "last_line": 118,
-        "evidence_last_line": 119
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 179,
+        "last_line": 179,
+        "evidence_last_line": 180
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [
@@ -1196,10 +1393,11 @@
         "impcomp"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 120,
-        "last_line": 120,
-        "evidence_last_line": 121
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 181,
+        "last_line": 181,
+        "evidence_last_line": 185
       },
       "explicit_ref_labels": [
         "prodint",
@@ -1208,7 +1406,7 @@
       "prior_knowledge_ids": [
         "CAL1-P-2.3"
       ],
-      "proof_or_solution_tex": "順序保存と定理\\ref{prodint}により $|\\int_u^v f|\\le\\int_u^v|f|$．定理\\ref{impcauchy}を適用すればよい．非負関数の広義積分の収束は有限区間積分が上に有界であることとも同値である（上限の特徴づけ，微分積分学 I 命題2.3）．",
+      "proof_or_solution_tex": "順序保存と定理\\ref{prodint}により $|\\int_u^v f|\\le\\int_u^v|f|$．定理\\ref{impcauchy}を適用すればよい．非負関数の広義積分の収束は有限区間積分が上に有界であることとも同値である（上限の特徴づけ，微分積分学 I 命題2.3）．\n\n比較判定では $B<u<v$ に対し $0\\le\\int_u^v f\\le\\int_u^v g$ であり，後者は $g$ の収束から任意に小さくなる．絶対収束の場合も同じ議論で $\\int_u^v|f|$ を上界に用いる．非負の場合の有界性判定では $F(b)=\\int_a^b f$ が非減少であるから，その上限 $L$ が有限なら $F(B)>L-\\varepsilon$ とでき，$b\\ge B$ で $L-\\varepsilon<F(b)\\le L$ を得る．",
       "explicit_refs": [
         {
           "label": "prodint",
@@ -1234,10 +1432,11 @@
       "statement_tex": "実数 $p$ について $\\int_1^\\infty x^{-p}\\dd x$ と $\\int_0^1 x^{-p}\\dd x$ の収束条件を求めよ．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 122,
-        "last_line": 122,
-        "evidence_last_line": 123
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 186,
+        "last_line": 186,
+        "evidence_last_line": 187
       },
       "explicit_ref_labels": [
         "exp"
@@ -1265,9 +1464,10 @@
       "statement_tex": "$\\int_1^\\infty (\\sin x)/x\\dd x$ は部分積分によって $[-\\cos x/x]_1^b-\\int_1^b\\cos x/x^2\\dd x$ となり収束する．一方 $[k\\pi+\\pi/6,k\\pi+5\\pi/6]$ 上では $|\\sin x|\\ge1/2$ であり，絶対値の積分は定数倍の調和和で下から評価され発散する（微分積分学 I 例題6.8）．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 124,
-        "last_line": 124
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 188,
+        "last_line": 188
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [
@@ -1289,9 +1489,10 @@
       "statement_tex": "$\\int_0^\\infty(1+x^2)^{-1}\\dd x$ を置換 $x=\\tan t$ により求めよ．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 125,
-        "last_line": 125
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 189,
+        "last_line": 189
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -1311,9 +1512,10 @@
       "statement_tex": "$p>0$ に対し $\\log x/x^p\\to0$ を示せ．ただし $x\\ge1$ で $t^{-1}\\le t^{p/2-1}$ を積分してよい．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 126,
-        "last_line": 126
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 190,
+        "last_line": 190
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -1333,9 +1535,10 @@
       "statement_tex": "数列 $(a_n)$ に対し $s_N=\\sum_{n=1}^N a_n$ を部分和とする．$(s_N)$ が収束するとき級数 $\\sum_{n=1}^\\infty a_n$ は収束するといい，その極限を級数の和とする．複素数列の収束は絶対値を用いて定義する．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 129,
-        "last_line": 129
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 195,
+        "last_line": 195
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -1357,10 +1560,11 @@
         "complexcomplete"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 130,
-        "last_line": 130,
-        "evidence_last_line": 131
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 196,
+        "last_line": 196,
+        "evidence_last_line": 197
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [
@@ -1385,10 +1589,11 @@
         "seriesc"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 132,
-        "last_line": 132,
-        "evidence_last_line": 133
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 198,
+        "last_line": 198,
+        "evidence_last_line": 199
       },
       "explicit_ref_labels": [
         "complexcomplete"
@@ -1418,9 +1623,10 @@
       "statement_tex": "$|z|<1$ なら $\\sum_{n=0}^\\infty z^n=1/(1-z)$ である．有限等比和の公式と微分積分学 I 例題3.6を $|z|$ に適用して従う．$|z|\\ge1$ なら一般項が0に収束しない．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 134,
-        "last_line": 134
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 200,
+        "last_line": 200
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [
@@ -1444,10 +1650,11 @@
         "seriescomp"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 135,
-        "last_line": 135,
-        "evidence_last_line": 136
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 201,
+        "last_line": 201,
+        "evidence_last_line": 202
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [
@@ -1470,9 +1677,10 @@
       "statement_tex": "$\\sum |a_n|$ が収束するとき $\\sum a_n$ は絶対収束するという．収束するが絶対収束しないとき条件収束という．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 137,
-        "last_line": 137
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 203,
+        "last_line": 203
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -1494,16 +1702,17 @@
         "absseries"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 138,
-        "last_line": 138,
-        "evidence_last_line": 139
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 204,
+        "last_line": 204,
+        "evidence_last_line": 213
       },
       "explicit_ref_labels": [
         "seriesc"
       ],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "三角不等式と定理\\ref{seriesc}により収束する．$\\sum_{n>N}|a_n|<\\varepsilon$ となる $N$ を選ぶ．十分大きい $m$ で $\\{1,\\dots,N\\}\\subset\\{\\sigma(1),\\dots,\\sigma(m)\\}$．並べ替えた部分和と元の和との差は，残っている添字がすべて $N$ より大きいから，有限和の三角不等式を極限に移して $\\varepsilon$ 以下である．",
+      "proof_or_solution_tex": "三角不等式と定理\\ref{seriesc}により収束する．$\\sum_{n>N}|a_n|<\\varepsilon$ となる $N$ を選ぶ．十分大きい $m$ で $\\{1,\\dots,N\\}\\subset\\{\\sigma(1),\\dots,\\sigma(m)\\}$．並べ替えた部分和と元の和との差は，残っている添字がすべて $N$ より大きいから，有限和の三角不等式を極限に移して $\\varepsilon$ 以下である．\n\n有限和から無限和への移行は次のように行う．$m$ を固定し，$l\\ge\\max_{1\\le j\\le m}\\sigma(j)$ かつ $l\\ge N$ とすると\n\\[\n \\left|\\sum_{k=1}^l a_k-\\sum_{j=1}^m a_{\\sigma(j)}\\right|\n \\le \\sum_{k>N}|a_k|.\n\\]\nここで $\\{1,\\ldots,N\\}$ が並べ替えた最初の $m$ 項に含まれることを使った．$l\\to\\infty$ とした後に $m$ を大きくすれば，任意の並べ替えが元の和を保つことが分かる．",
       "explicit_refs": [
         {
           "label": "seriesc",
@@ -1522,22 +1731,23 @@
       "title": "比判定法と根判定法",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$a_n$ を複素数または実数とする．$\\limsup |a_n|^{1/n}<1$ なら絶対収束し，$\\limsup |a_n|^{1/n}>1$ なら発散する（上極限は非有界の場合 $+\\infty$ も許す）．$a_n\\ne0$ が十分大きい $n$ で成り立つとき，$\\limsup |a_{n+1}/a_n|<1$ なら絶対収束し，$\\liminf |a_{n+1}/a_n|>1$ なら発散する．",
+      "statement_tex": "$a_n$ を複素数または実数とする．根判定法では\n\\[\\begin{aligned}\n\\limsup |a_n|^{1/n}<1&\\implies\\text{絶対収束},\\\\\n\\limsup |a_n|^{1/n}>1&\\implies\\text{発散}\n\\end{aligned}\\]\nとなる（上極限には $+\\infty$ も許す）．十分大きい $n$ で $a_n\\ne0$ なら，比判定法では\n\\[\\begin{aligned}\n\\limsup |a_{n+1}/a_n|<1&\\implies\\text{絶対収束},\\\\\n\\liminf |a_{n+1}/a_n|>1&\\implies\\text{発散}\n\\end{aligned}\\]\nとなる．",
       "tex_labels": [
         "ratiotest"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 140,
-        "last_line": 140,
-        "evidence_last_line": 141
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 214,
+        "last_line": 224,
+        "evidence_last_line": 228
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [
         "CAL1-D-6.4",
         "CAL1-T-6.5"
       ],
-      "proof_or_solution_tex": "根判定の収束側はある $r<1$ について十分大きい $n$ で $|a_n|\\le r^n$ となることから比較判定．発散側は無限個の $n$ で $|a_n|>1$ となる．比判定の収束側は十分大きい $n$ に対する $|a_{n+1}|\\le r|a_n|$ を反復する．発散側は同様に $r>1$ で下から評価すれば一般項が0に近づかない．上極限・下極限の性質は微分積分学 I 定義6.4，定理6.5による（非有界の場合は尾部の上限・下限を拡張実数で考える）．",
+      "proof_or_solution_tex": "根判定の収束側はある $r<1$ について十分大きい $n$ で $|a_n|\\le r^n$ となることから比較判定．発散側は無限個の $n$ で $|a_n|>1$ となる．比判定の収束側は十分大きい $n$ に対する $|a_{n+1}|\\le r|a_n|$ を反復する．発散側は同様に $r>1$ で下から評価すれば一般項が0に近づかない．上極限・下極限の性質は微分積分学 I 定義6.4，定理6.5による（非有界の場合は尾部の上限・下限を拡張実数で考える）．\n\n例えば比判定の収束側では $0<r<1$ と $N$ を選んで $|a_{n+1}|\\le r|a_n|$ ($n\\ge N$) とできるから，帰納的に $|a_{N+k}|\\le |a_N|r^k$ である．従って絶対値の尾部は等比級数の和 $|a_N|/(1-r)$ 以下となる．発散側で $r>1$ とすれば $|a_{N+k}|\\ge r^k|a_N|$ となり，一般項の必要条件に反する．判定値が $1$ の場合にはこれらの評価は結論を与えない．",
       "explicit_refs": []
     },
     {
@@ -1556,10 +1766,11 @@
         "integraltest"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 142,
-        "last_line": 142,
-        "evidence_last_line": 145
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 229,
+        "last_line": 229,
+        "evidence_last_line": 232
       },
       "explicit_ref_labels": [
         "seriescomp"
@@ -1587,10 +1798,11 @@
       "statement_tex": "$\\sum_{n=1}^\\infty n^{-p}$ は $p>1$ のときに限り収束する．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 146,
-        "last_line": 146,
-        "evidence_last_line": 147
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 233,
+        "last_line": 233,
+        "evidence_last_line": 234
       },
       "explicit_ref_labels": [
         "integraltest"
@@ -1620,10 +1832,11 @@
         "alternating"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 148,
-        "last_line": 148,
-        "evidence_last_line": 149
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 235,
+        "last_line": 235,
+        "evidence_last_line": 236
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -1644,10 +1857,11 @@
       "statement_tex": "$\\sum n!/n^n$ と $\\sum(-1)^{n-1}/n$ を判定せよ．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 150,
-        "last_line": 150,
-        "evidence_last_line": 151
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 237,
+        "last_line": 237,
+        "evidence_last_line": 238
       },
       "explicit_ref_labels": [
         "alternating"
@@ -1675,9 +1889,10 @@
       "statement_tex": "判定の境界値が1の収束級数と発散級数をそれぞれ挙げよ．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 152,
-        "last_line": 152
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 239,
+        "last_line": 239
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -1694,12 +1909,13 @@
       "title": "級数の積の準備",
       "title_origin": "source",
       "status": "exercise_unsolved",
-      "statement_tex": "絶対収束級数 $\\sum a_n,\\sum b_n$ に対し $\\sum_{k=2}^\\infty\\sum_{i+j=k}|a_i b_j|$ が収束することを示せ．",
+      "statement_tex": "絶対収束級数 $\\sum a_n,\\sum b_n$ に対し\n\\[\\sum_{k=2}^\\infty\\sum_{i+j=k}|a_i b_j|\\]\nが収束することを示せ．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 153,
-        "last_line": 153
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 240,
+        "last_line": 242
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -1719,9 +1935,10 @@
       "statement_tex": "$x_k\\in\\R^n$ が $x$ に収束するとは $\\norm{x_k-x}\\to0$ をいう．任意の $\\varepsilon>0$ に対し十分大きい $k,l$ で $\\norm{x_k-x_l}<\\varepsilon$ となるときCauchy列という．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 159,
-        "last_line": 159
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 250,
+        "last_line": 250
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -1743,17 +1960,18 @@
         "euclidcomplete"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 160,
-        "last_line": 160,
-        "evidence_last_line": 161
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 251,
+        "last_line": 251,
+        "evidence_last_line": 255
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [
         "CAL1-T-6.2",
         "CAL1-T-5.4"
       ],
-      "proof_or_solution_tex": "上のノルム評価により成分ごとの条件と同値である．完備性は微分積分学 I 定理6.2を各成分に適用する．有界列については第一成分に微分積分学 I 定理5.4を適用して部分列を選び，そこから第二成分が収束する部分列を選ぶ．有限回繰り返せば全成分が収束する．",
+      "proof_or_solution_tex": "上のノルム評価により成分ごとの条件と同値である．完備性は微分積分学 I 定理6.2を各成分に適用する．有界列については第一成分に微分積分学 I 定理5.4を適用して部分列を選び，そこから第二成分が収束する部分列を選ぶ．有限回繰り返せば全成分が収束する．\n\n各成分のCauchy性から全体のCauchy性を導くには，成分ごとに $\\varepsilon/\\sqrt n$ を与え，得られた有限個の添字の最大を取る．また部分列を成分ごとに選ぶ過程では，既に収束している成分の部分列は引き続き収束する．この有限回の選択によって全成分の収束が同時に得られる．",
       "explicit_refs": []
     },
     {
@@ -1767,12 +1985,13 @@
       "title": "開集合・閉集合・境界",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "$B(a,r)=\\{x:\\norm{x-a}<r\\}$ を開球という．集合 $U\\subset\\R^n$ が開であるとは各 $a\\in U$ に対しある $r>0$ で $B(a,r)\\subset U$ となることをいう．補集合が開である集合を閉集合という．$A$ とその補集合の双方にどの開球も交わる点全体を境界 $\\partial A$ といい，$A\\cup\\partial A$ を閉包 $\\overline A$ とする．",
+      "statement_tex": "$r>0$ とし，$B(a,r)=\\{x:\\norm{x-a}<r\\}$ を開球，$\\{x:\\norm{x-a}\\le r\\}$ を閉球という．集合 $U\\subset\\R^n$ が開であるとは各 $a\\in U$ に対しある $r>0$ で $B(a,r)\\subset U$ となることをいう．補集合が開である集合を閉集合という．$A$ とその補集合の双方にどの開球も交わる点全体を境界 $\\partial A$ といい，$A\\cup\\partial A$ を閉包 $\\overline A$ とする．$B(a,r)\\subset A$ となる $r>0$ が存在する点 $a$ 全体を内部 $A^\\circ$ という．集合 $D$ の相対開集合とは，ある開集合 $O\\subset\\R^n$ との共通部分 $D\\cap O$ である集合をいう．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 162,
-        "last_line": 162
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 256,
+        "last_line": 256
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -1794,10 +2013,11 @@
         "closedseq"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 163,
-        "last_line": 163,
-        "evidence_last_line": 164
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 257,
+        "last_line": 257,
+        "evidence_last_line": 258
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [
@@ -1820,9 +2040,10 @@
       "statement_tex": "$K$ 内の任意の点列が $K$ 内の点に収束する部分列をもつとき，$K$ は点列コンパクトという．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 165,
-        "last_line": 165
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 259,
+        "last_line": 259
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -1844,10 +2065,11 @@
         "compact"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 166,
-        "last_line": 166,
-        "evidence_last_line": 167
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 260,
+        "last_line": 260,
+        "evidence_last_line": 261
       },
       "explicit_ref_labels": [
         "euclidcomplete",
@@ -1882,16 +2104,17 @@
         "cover"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 168,
-        "last_line": 168,
-        "evidence_last_line": 169
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 262,
+        "last_line": 262,
+        "evidence_last_line": 263
       },
       "explicit_ref_labels": [
         "compact"
       ],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "まず任意の $r>0$ について $K$ は有限個の半径 $r$ の開球で覆われる．実際，$K$ を含む立方体を直径 $r$ 未満の小立方体に分ければよい．次に，ある $\\delta>0$ が存在して各 $x\\in K$ について $B(x,\\delta)$ が被覆の一員に含まれることを示す．否定すると各 $k$ についてどの一員にも含まれない $B(x_k,1/k)$ を選べる．定理\\ref{compact}により部分列が $x\\in K$ に収束する．$x$ を含む被覆の一員は開球 $B(x,r)$ を含むので，十分大きい部分列の添字では $B(x_k,1/k)\\subset B(x,r)$ となり矛盾．$K$ を半径 $\\delta/2$ 未満の，中心が $K$ にある有限個の球で覆えば有限被覆を得る．",
+      "proof_or_solution_tex": "まず任意の $r>0$ について $K$ は有限個の半径 $r$ の開球で覆われる．実際，$K$ を含む立方体を直径 $r$ 未満の小立方体に分ければよい．次に，ある $\\delta>0$ が存在して各 $x\\in K$ について $B(x,\\delta)$ が被覆の一員に含まれることを示す．否定すると各 $k$ についてどの一員にも含まれない $B(x_k,1/k)$ を選べる．定理\\ref{compact}により部分列が $x\\in K$ に収束する．$x$ を含む被覆の一員は開球 $B(x,r)$ を含むので，十分大きい部分列の添字では $B(x_k,1/k)\\subset B(x,r)$ となり矛盾．$K$ と交わる直径 $\\delta/2$ 未満の格子小立方体を有限個選び，各々から $K$ の点を一つ選ぶ．これらを中心とする半径 $\\delta$ の球は $K$ を覆い，各球は被覆の一員に含まれる．従って有限被覆を得る．",
       "explicit_refs": [
         {
           "label": "compact",
@@ -1913,9 +2136,10 @@
       "statement_tex": "$f:D\\subset\\R^n\\to\\R^m$ が $a\\in D$ で連続であるとは $\\forall\\varepsilon>0\\ \\exists\\delta>0\\ \\forall x\\in D\\ (\\norm{x-a}<\\delta\\Rightarrow\\norm{f(x)-f(a)}<\\varepsilon)$ をいう．一様連続性では $\\delta$ が点によらず $\\norm{x-y}<\\delta$ に対して同じ評価が成り立つことを要求する．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 170,
-        "last_line": 170
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 264,
+        "last_line": 264
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -1937,10 +2161,11 @@
         "contvec"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 171,
-        "last_line": 171,
-        "evidence_last_line": 172
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 265,
+        "last_line": 265,
+        "evidence_last_line": 266
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [
@@ -1967,10 +2192,11 @@
         "compactcont"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 173,
-        "last_line": 173,
-        "evidence_last_line": 174
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 267,
+        "last_line": 267,
+        "evidence_last_line": 275
       },
       "explicit_ref_labels": [
         "compact",
@@ -1979,7 +2205,7 @@
       "prior_knowledge_ids": [
         "CAL1-P-2.3"
       ],
-      "proof_or_solution_tex": "像の点列の原像を選び，定理\\ref{compact}と連続性を適用すると像は点列コンパクトである．一様連続でないなら $\\norm{x_k-y_k}<1/k$ かつ $\\norm{f(x_k)-f(y_k)}\\ge\\varepsilon_0>0$ となる点列をとる．$x_k$ の収束部分列に沿って $y_k$ も同じ極限をもつので矛盾する．実数の閉有界な非空集合は上限・下限を含む（微分積分学 I 命題2.3と命題\\ref{closedseq}）．",
+      "proof_or_solution_tex": "像の点列の原像を選び，定理\\ref{compact}と連続性を適用すると像は点列コンパクトである．一様連続でないなら $\\norm{x_k-y_k}<1/k$ かつ $\\norm{f(x_k)-f(y_k)}\\ge\\varepsilon_0>0$ となる点列をとる．$x_k$ の収束部分列に沿って $y_k$ も同じ極限をもつので矛盾する．実数の閉有界な非空集合は上限・下限を含む（微分積分学 I 命題2.3と命題\\ref{closedseq}）．\n\n像の点列 $z_k=f(x_k)$ に対し $x_k\\in K$ を選び，$x_{k_j}\\to x\\in K$ とすると $z_{k_j}\\to f(x)$ である．一様連続性の議論では同じ添字列に沿って\n\\[\n \\norm{y_{k_j}-x}\\le\\norm{y_{k_j}-x_{k_j}}+\\norm{x_{k_j}-x}\\to0\n\\]\nだから連続性により両方の像は $f(x)$ に収束する．ここで閉有界性を点列コンパクト性に移したことが本質である．",
       "explicit_refs": [
         {
           "label": "compact",
@@ -2005,10 +2231,11 @@
       "statement_tex": "可逆な実 $n$ 次行列 $A$ に対し $\\norm{Ax}\\ge c\\norm{x}$ となる $c>0$ の存在を示せ．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 175,
-        "last_line": 175,
-        "evidence_last_line": 176
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 276,
+        "last_line": 276,
+        "evidence_last_line": 277
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -2029,9 +2256,10 @@
       "statement_tex": "非空閉集合 $A$ と $x\\notin A$ に対し $\\inf_{a\\in A}\\norm{x-a}>0$ を示せ．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 177,
-        "last_line": 177
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 278,
+        "last_line": 278
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -2051,9 +2279,10 @@
       "statement_tex": "$K,L$ が閉有界なら $K+L=\\{x+y:x\\in K,y\\in L\\}$ も閉有界であることを示せ．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 178,
-        "last_line": 178
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 279,
+        "last_line": 279
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -2073,9 +2302,10 @@
       "statement_tex": "線形写像 $A:\\R^n\\to\\R^m$ に対し $\\opnorm A=\\sup_{\\norm{x}=1}\\norm{Ax}$ と定める．$n\\ge1$ とする．線形代数学 I 系12.5により有限である．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 181,
-        "last_line": 181
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 284,
+        "last_line": 284
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [
@@ -2099,10 +2329,11 @@
         "opest"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 182,
-        "last_line": 182,
-        "evidence_last_line": 183
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 285,
+        "last_line": 285,
+        "evidence_last_line": 286
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -2125,9 +2356,10 @@
         "derivdef"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 184,
-        "last_line": 186
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 287,
+        "last_line": 289
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -2149,10 +2381,11 @@
         "derivunique"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 187,
-        "last_line": 187,
-        "evidence_last_line": 188
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 290,
+        "last_line": 290,
+        "evidence_last_line": 291
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -2173,9 +2406,10 @@
       "statement_tex": "$e_j$ を標準基底とする．極限 $\\partial_j f(a)=\\lim_{t\\to0}(f(a+te_j)-f(a))/t$ が存在するとき第 $j$ 偏導関数という．$f=(f_1,\\ldots,f_m)$ の偏導関数が存在する場合，$J_f=(\\partial_j f_i)_{i,j}$ をJacobi行列という．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 189,
-        "last_line": 189
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 292,
+        "last_line": 292
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -2197,10 +2431,11 @@
         "jacobian"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 190,
-        "last_line": 190,
-        "evidence_last_line": 191
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 293,
+        "last_line": 293,
+        "evidence_last_line": 294
       },
       "explicit_ref_labels": [
         "derivdef"
@@ -2230,9 +2465,10 @@
       "statement_tex": "$f(x,y)=xy/(x^2+y^2)$（原点以外），$f(0,0)=0$ とする．両偏微分は原点で0であるが，$f(t,t)=1/2$ ($t\\ne0$) なので連続でなく微分可能でない（命題\\ref{derivunique}）．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 192,
-        "last_line": 192
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 295,
+        "last_line": 295
       },
       "explicit_ref_labels": [
         "derivunique"
@@ -2259,9 +2495,10 @@
       "statement_tex": "開集合上で全ての一階偏導関数が存在し連続である写像を $C^1$ 級という．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 193,
-        "last_line": 193
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 296,
+        "last_line": 296
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -2283,10 +2520,11 @@
         "c1"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 194,
-        "last_line": 194,
-        "evidence_last_line": 197
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 297,
+        "last_line": 297,
+        "evidence_last_line": 308
       },
       "explicit_ref_labels": [
         "opest",
@@ -2295,7 +2533,7 @@
       "prior_knowledge_ids": [
         "CAL1-T-12.4"
       ],
-      "proof_or_solution_tex": "成分ごとに示せばよいので実数値の場合を考える．$a^{(j)}=a+\\sum_{i=1}^jh_ie_i$ とおくと，十分小さい $h$ に対し各線分は $U$ 内にある．微分積分学 I 定理12.4を各座標方向に適用すれば\n\\[ f(a+h)-f(a)=\\sum_{j=1}^n\\partial_j f(c_j)h_j,\\]\nただし $c_j$ は $a^{(j-1)},a^{(j)}$ の間の点（$h_j=0$ の項は0）である．$c_j\\to a$ なので $\\sum_j(\\partial_j f(c_j)-\\partial_j f(a))h_j=o(\\norm h)$．従って全微分が存在する．連続性と逆は命題\\ref{opest}，\\ref{jacobian}から従う．",
+      "proof_or_solution_tex": "成分ごとに示せばよいので実数値の場合を考える．$a^{(j)}=a+\\sum_{i=1}^jh_ie_i$ とおくと，十分小さい $h$ に対し各線分は $U$ 内にある．微分積分学 I 定理12.4を各座標方向に適用すれば\n\\[ f(a+h)-f(a)=\\sum_{j=1}^n\\partial_j f(c_j)h_j,\\]\nただし $c_j$ は $a^{(j-1)},a^{(j)}$ の間の点（$h_j=0$ の項は0）である．$c_j\\to a$ なので $\\sum_j(\\partial_j f(c_j)-\\partial_j f(a))h_j=o(\\norm h)$．従って全微分が存在する．連続性と逆は命題\\ref{opest}，\\ref{jacobian}から従う．\n\n剰余の評価を明示すると，$h\\ne0$ に対して\n\\[\n \\frac{\\left|\\sum_j(\\partial_j f(c_j)-\\partial_j f(a))h_j\\right|}{\\norm h}\n \\le \\sum_{j=1}^n|\\partial_j f(c_j)-\\partial_j f(a)|\\to0.\n\\]\n各 $|h_j|\\le\\norm h$ であり，和は有限である．ベクトル値の場合は各成分にこの評価を適用し，第5回のノルム比較からベクトルの剰余も $o(\\norm h)$ と分かる．",
       "explicit_refs": [
         {
           "label": "opest",
@@ -2321,10 +2559,11 @@
       "statement_tex": "$f(x,y)=(x^2y,\\sin(x+y))$ の全微分を求めよ．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 198,
-        "last_line": 198,
-        "evidence_last_line": 199
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 309,
+        "last_line": 309,
+        "evidence_last_line": 310
       },
       "explicit_ref_labels": [
         "c1"
@@ -2352,9 +2591,10 @@
       "statement_tex": "$f(x,y)=x^2y/(x^2+y^2)$（原点以外），$f(0,0)=0$ は原点で微分可能か．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 200,
-        "last_line": 200
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 311,
+        "last_line": 311
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -2374,9 +2614,10 @@
       "statement_tex": "$A$ を実正方行列とする．$f(x)=x^tAx$ の全微分を定義から求めよ．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 201,
-        "last_line": 201
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 312,
+        "last_line": 312
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -2393,15 +2634,16 @@
       "title": "全微分の線形性と積の微分",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$f,g$ が $a$ で微分可能なら $D(\\alpha f+\\beta g)(a)=\\alpha Df(a)+\\beta Dg(a)$．実数値の場合は\n\\[D(fg)(a)h=f(a)Dg(a)h+g(a)Df(a)h.\\]\n$g(a)\\ne0$ のとき商についても $D(f/g)(a)h=(g(a)Df(a)h-f(a)Dg(a)h)/g(a)^2$ が成り立つ．",
+      "statement_tex": "$f,g$ が $a$ で微分可能なら $D(\\alpha f+\\beta g)(a)=\\alpha Df(a)+\\beta Dg(a)$．実数値の場合は\n\\[D(fg)(a)h=f(a)Dg(a)h+g(a)Df(a)h.\\]\n$g(a)\\ne0$ のとき商についても\n\\[D(f/g)(a)h=\\frac{g(a)Df(a)h-f(a)Dg(a)h}{g(a)^2}\\]\nが成り立つ．",
       "tex_labels": [
         "diffrules"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 204,
-        "last_line": 206,
-        "evidence_last_line": 207
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 317,
+        "last_line": 321,
+        "evidence_last_line": 322
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -2424,10 +2666,11 @@
         "chain"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 208,
-        "last_line": 210,
-        "evidence_last_line": 211
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 323,
+        "last_line": 325,
+        "evidence_last_line": 335
       },
       "explicit_ref_labels": [
         "opest"
@@ -2435,7 +2678,7 @@
       "prior_knowledge_ids": [
         "LIN1-T-11.4"
       ],
-      "proof_or_solution_tex": "$A=Df(a),B=Dg(b)$ とし $k=f(a+h)-b=Ah+r(h)$ とおく．命題\\ref{opest}から $\\norm k\\le C\\norm h$（十分小さい $h$）である．$g(b+k)-g(b)=Bk+s(k)$，$s(k)=o(\\norm k)$（$s(0)=0$）だから $Br(h)+s(k)=o(\\norm h)$．従って全微分は $BA$ である．行列表示の合成は線形代数学 I 定理11.4による．",
+      "proof_or_solution_tex": "$A=Df(a),B=Dg(b)$ とし $k=f(a+h)-b=Ah+r(h)$ とおく．命題\\ref{opest}から $\\norm k\\le C\\norm h$（十分小さい $h$）である．$g(b+k)-g(b)=Bk+s(k)$，$s(k)=o(\\norm k)$（$s(0)=0$）だから $Br(h)+s(k)=o(\\norm h)$．従って全微分は $BA$ である．行列表示の合成は線形代数学 I 定理11.4による．\n\n特に $k=0$ の場合を除けば\n\\[\n \\frac{\\norm{s(k)}}{\\norm h}\n =\\frac{\\norm{s(k)}}{\\norm k}\\frac{\\norm k}{\\norm h}\n \\le C\\frac{\\norm{s(k)}}{\\norm k}.\n\\]\n$h\\to0$ で $k\\to0$ だから右辺は0に収束し，$k=0$ では左辺も0である．また $\\norm{Br(h)}\\le\\opnorm B\\norm{r(h)}$ なので，二つの剰余がともに一次の項より小さいことが確認できる．",
       "explicit_refs": [
         {
           "label": "opest",
@@ -2457,9 +2700,10 @@
       "statement_tex": "$v\\in\\R^n$ に沿う方向微分を $D_v f(a)=\\lim_{t\\to0}(f(a+tv)-f(a))/t$ とする（存在する場合）．実数値微分可能関数の勾配は $\\nabla f(a)=(\\partial_1f(a),\\ldots,\\partial_nf(a))^t$ である．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 212,
-        "last_line": 212
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 336,
+        "last_line": 336
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -2481,10 +2725,11 @@
         "grad"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 213,
-        "last_line": 213,
-        "evidence_last_line": 214
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 337,
+        "last_line": 337,
+        "evidence_last_line": 338
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [
@@ -2509,10 +2754,11 @@
         "mvvec"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 215,
-        "last_line": 217,
-        "evidence_last_line": 218
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 339,
+        "last_line": 341,
+        "evidence_last_line": 342
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [
@@ -2537,10 +2783,11 @@
         "lipschitz"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 219,
-        "last_line": 219,
-        "evidence_last_line": 220
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 343,
+        "last_line": 343,
+        "evidence_last_line": 344
       },
       "explicit_ref_labels": [
         "mvvec"
@@ -2568,10 +2815,11 @@
       "statement_tex": "$x=r\\cos\\theta,y=r\\sin\\theta$ とし，$u(r,\\theta)=f(x,y)$ とする．$f$ が $C^1$ 級のとき $\\partial_r u,\\partial_\\theta u$ を求めよ．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 221,
-        "last_line": 221,
-        "evidence_last_line": 222
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 345,
+        "last_line": 345,
+        "evidence_last_line": 346
       },
       "explicit_ref_labels": [
         "chain"
@@ -2599,9 +2847,10 @@
       "statement_tex": "$f(x,y)=x^3/(x^2+y^2)$（原点以外），$f(0,0)=0$ の原点でのすべての方向微分を求め，微分可能性を判定せよ．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 223,
-        "last_line": 223
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 347,
+        "last_line": 347
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -2621,12 +2870,294 @@
       "statement_tex": "開凸集合上で $Df=0$ なら $f$ は定数写像であることを示せ．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 224,
-        "last_line": 224
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 348,
+        "last_line": 348
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "CAL2-P-7.10",
+      "course_id": "CAL2",
+      "semester": 2,
+      "lecture": 7,
+      "number": "7.10",
+      "kind": "命題",
+      "environment": "pr",
+      "title": "双線形写像の微分",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "有限次元実線形空間間の双線形写像 $B:\\R^p\\times\\R^q\\to\\R^r$ と微分可能な写像 $f,g$ に対し\n\\[D(B(f,g))(x)h=B(Df(x)h,g(x))+B(f(x),Dg(x)h).\\]",
+      "tex_labels": [
+        "bilinearderiv"
+      ],
+      "source": {
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 354,
+        "last_line": 356,
+        "evidence_last_line": 357
+      },
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "基底表示と有限和の三角不等式からある $C\\ge0$ について $\\norm{B(u,v)}\\le C\\norm u\\norm v$ となる．$f(x+h)=f(x)+Df(x)h+r_f(h)$，$g$ も同様に展開する．増分同士の積は $O(\\norm h^2)$，剰余項と定数の積は $o(\\norm h)$ であるから，全微分の定義を満たす．",
+      "explicit_ref_labels": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "CAL2-D-7.11",
+      "course_id": "CAL2",
+      "semester": 2,
+      "lecture": 7,
+      "number": "7.11",
+      "kind": "定義",
+      "environment": "df",
+      "title": "行列のトレース",
+      "title_origin": "source",
+      "status": "defined",
+      "statement_tex": "正方行列 $A=(a_{ij})$ の対角和 $\\operatorname{tr}A=\\sum_i a_{ii}$ をトレースという．",
+      "tex_labels": [
+        "matrixtrace"
+      ],
+      "source": {
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 358,
+        "last_line": 358
+      },
+      "prior_knowledge_ids": [],
+      "explicit_ref_labels": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "CAL2-P-7.12",
+      "course_id": "CAL2",
+      "semester": 2,
+      "lecture": 7,
+      "number": "7.12",
+      "kind": "命題",
+      "environment": "pr",
+      "title": "行列積とトレース",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "積 $AB,BA$ がともに正方行列となる長方形行列に対し $\\operatorname{tr}(AB)=\\operatorname{tr}(BA)$．特に正方行列のトレースは相似変換で不変である．",
+      "tex_labels": [],
+      "source": {
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 359,
+        "last_line": 359,
+        "evidence_last_line": 360
+      },
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "$\\sum_i\\sum_j a_{ij}b_{ji}=\\sum_j\\sum_i b_{ji}a_{ij}$ である．$B$ に可逆な基底変換を組み合わせて適用すれば相似不変性が従う．",
+      "explicit_ref_labels": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "CAL2-T-7.13",
+      "course_id": "CAL2",
+      "semester": 2,
+      "lecture": 7,
+      "number": "7.13",
+      "kind": "定理",
+      "environment": "thm",
+      "title": "行列式の全微分",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "$n$ 次正方行列 $A$ の列を $a_i$，増分 $H$ の列を $h_i$ とすると\n\\[D(\\det)_A(H)=\\sum_{i=1}^n\\det(a_1,\\ldots,a_{i-1},h_i,a_{i+1},\\ldots,a_n).\\]\n特に可逆な $A$ に対して $D(\\det)_A(H)=\\det A\\,\\operatorname{tr}(A^{-1}H)$ である．",
+      "tex_labels": [
+        "detderiv"
+      ],
+      "source": {
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 361,
+        "last_line": 363,
+        "evidence_last_line": 364
+      },
+      "prior_knowledge_ids": [
+        "LIN1-D-13.1",
+        "LIN1-T-14.1"
+      ],
+      "proof_or_solution_tex": "行列式の列についての多重線形性により $\\det(A+H)$ を展開する．$H$ の列が零個の項は $\\det A$，一個の項は表示した線形写像であり，二個以上含む残余項は固定した $A$ に対して $O(\\norm H^2)$ となる．これは行列式の有限和表示から従う．可逆なら $\\det(A+H)=\\det A\\det(I+A^{-1}H)$ である．単位行列での微分は置き換えた列の対角成分の和だから結論を得る．",
+      "explicit_ref_labels": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "CAL2-T-7.14",
+      "course_id": "CAL2",
+      "semester": 2,
+      "lecture": 7,
+      "number": "7.14",
+      "kind": "定理",
+      "environment": "thm",
+      "title": "逆行列の全微分",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "可逆行列全体は行列空間の開集合であり，逆演算 $\\iota(A)=A^{-1}$ は滑らかで\n\\[D\\iota_A(H)=-A^{-1}HA^{-1}\\]\nを満たす．",
+      "tex_labels": [
+        "invderiv"
+      ],
+      "source": {
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 365,
+        "last_line": 367,
+        "evidence_last_line": 368
+      },
+      "prior_knowledge_ids": [
+        "LIN1-T-14.7"
+      ],
+      "proof_or_solution_tex": "行列式は成分の多項式なので連続であり，可逆性は $\\det A\\ne0$ と同値である．余因子行列の公式（線形代数学 I 定理14.7）より逆演算の各成分は分母が非零の有理式で，任意の階の連続偏導関数をもつ．行列の積は双線形であるから命題\\ref{bilinearderiv}を $A\\iota(A)=I$ に適用し $HA^{-1}+AD\\iota_A(H)=0$ を得る．",
+      "explicit_ref_labels": [
+        "bilinearderiv"
+      ],
+      "explicit_refs": [
+        {
+          "label": "bilinearderiv",
+          "target": "CAL2-P-7.10"
+        }
+      ]
+    },
+    {
+      "id": "CAL2-T-7.15",
+      "course_id": "CAL2",
+      "semester": 2,
+      "lecture": 7,
+      "number": "7.15",
+      "kind": "定理",
+      "environment": "thm",
+      "title": "パラメータ積分の連続性と全微分",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "$U\\subset\\R^n$ は開集合，$g:U\\times[a,b]\\to\\R^m$ は連続とし $G(x)=\\int_a^b g(x,t)\\dd t$ とする．$G$ は連続である．さらに各 $t$ で $x$ に関する全微分 $D_xg$ が存在し，$(x,t)$ に関して連続なら $G$ は $C^1$ 級で\n\\[DG(x)h=\\int_a^b D_xg(x,t)h\\dd t.\\]",
+      "tex_labels": [
+        "paramint"
+      ],
+      "source": {
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 369,
+        "last_line": 371,
+        "evidence_last_line": 374
+      },
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "$x_0\\in U$ のまわりに $U$ に含まれる閉球を取る．その閉球と $[a,b]$ の積は閉有界であり，定理\\ref{compactcont}から $g$ はそこで一様連続である．従って $\\sup_t\\norm{g(x,t)-g(x_0,t)}\\to0$ であり，命題\\ref{vecintops}から連続性を得る．微分については同じ閉球上の $D_xg$ の一様連続性を用いる．線分上の平均値評価（定理\\ref{mvvec}）を $y\\mapsto g(y,t)-D_xg(x_0,t)(y-x_0)$ に適用すると\n\\[\\norm{g(x_0+h,t)-g(x_0,t)-D_xg(x_0,t)h}\\le \\omega(\\norm h)\\norm h\\]\nとなる．ここで $\\omega(s)=\\sup_{\\norm{y-x_0}\\le s,\\ t\\in[a,b]}\\opnorm{D_xg(y,t)-D_xg(x_0,t)}\\to0$ である．積分して剰余を $(b-a)\\omega(\\norm h)\\norm h$ で評価すれば全微分の公式を得る．$DG$ の連続性は行列値関数 $D_xg$ に連続性の部分を適用して従う．",
+      "explicit_ref_labels": [
+        "compactcont",
+        "vecintops",
+        "mvvec"
+      ],
+      "explicit_refs": [
+        {
+          "label": "compactcont",
+          "target": "CAL2-T-5.10"
+        },
+        {
+          "label": "vecintops",
+          "target": "CAL2-P-2.12"
+        },
+        {
+          "label": "mvvec",
+          "target": "CAL2-T-7.5"
+        }
+      ]
+    },
+    {
+      "id": "CAL2-C-7.16",
+      "course_id": "CAL2",
+      "semester": 2,
+      "lecture": 7,
+      "number": "7.16",
+      "kind": "系",
+      "environment": "cor",
+      "title": "変動端点をもつ積分の微分",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "$g:U\\times J\\to\\R^m$ と $D_xg$ が連続で，$J$ は開区間，$\\alpha,\\beta:U\\to J$ は $C^1$ 級とする．\n\\[D\\left(\\int_{\\alpha(x)}^{\\beta(x)}g(x,t)\\dd t\\right)h\n=\\int_{\\alpha(x)}^{\\beta(x)}D_xg(x,t)h\\dd t\n +g(x,\\beta(x))D\\beta(x)h-g(x,\\alpha(x))D\\alpha(x)h.\\]",
+      "tex_labels": [
+        "movingint"
+      ],
+      "source": {
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 375,
+        "last_line": 379,
+        "evidence_last_line": 380
+      },
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "$c\\in J$ を固定して $H(x,s)=\\int_c^s g(x,t)\\dd t$ とおく．定理\\ref{paramint}と定理\\ref{vecftc}から各変数の偏微分は存在し，連続性は局所的な共通閉区間上での一様評価と端点の変化の評価から従う．従って $H$ は $C^1$ 級である．$H(x,\\beta(x))-H(x,\\alpha(x))$ に連鎖律を適用する．",
+      "explicit_ref_labels": [
+        "paramint",
+        "vecftc"
+      ],
+      "explicit_refs": [
+        {
+          "label": "paramint",
+          "target": "CAL2-T-7.15"
+        },
+        {
+          "label": "vecftc",
+          "target": "CAL2-T-2.13"
+        }
+      ]
+    },
+    {
+      "id": "CAL2-W-7.17",
+      "course_id": "CAL2",
+      "semester": 2,
+      "lecture": 7,
+      "number": "7.17",
+      "kind": "例題",
+      "environment": "worked",
+      "title": "積分で定まる関数の微分",
+      "title_origin": "source",
+      "status": "solution_in_text",
+      "statement_tex": "$F(x)=\\int_0^x e^{xt}\\dd t$ の導関数を求めよ．",
+      "tex_labels": [],
+      "source": {
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 381,
+        "last_line": 381,
+        "evidence_last_line": 382
+      },
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "系\\ref{movingint}より $F'(x)=e^{x^2}+\\int_0^x t e^{xt}\\dd t$ である．この式は $x=0$ でも成り立ち $F'(0)=1$ となる．",
+      "explicit_ref_labels": [
+        "movingint"
+      ],
+      "explicit_refs": [
+        {
+          "label": "movingint",
+          "target": "CAL2-C-7.16"
+        }
+      ]
+    },
+    {
+      "id": "CAL2-Q-7.18",
+      "course_id": "CAL2",
+      "semester": 2,
+      "lecture": 7,
+      "number": "7.18",
+      "kind": "問",
+      "environment": "problem",
+      "title": "行列値関数の微分",
+      "title_origin": "source",
+      "status": "exercise_unsolved",
+      "statement_tex": "$A(t)$ が $C^1$ 級の可逆行列値関数なら $(\\det A)'=\\det A\\,\\operatorname{tr}(A^{-1}A')$ および $(A^{-1})'=-A^{-1}A'A^{-1}$ を示せ．",
+      "tex_labels": [],
+      "source": {
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 383,
+        "last_line": 383
+      },
+      "prior_knowledge_ids": [],
+      "explicit_ref_labels": [],
       "explicit_refs": []
     },
     {
@@ -2643,9 +3174,10 @@
       "statement_tex": "$k$ 階までの全偏導関数が存在し連続である写像を $C^k$ 級という．実数値 $C^2$ 級関数の行列 $H_f(a)=(\\partial_i\\partial_j f(a))_{i,j}$ をHessianという．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 227,
-        "last_line": 227
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 389,
+        "last_line": 389
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -2667,10 +3199,11 @@
         "schwarz"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 228,
-        "last_line": 228,
-        "evidence_last_line": 231
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 390,
+        "last_line": 390,
+        "evidence_last_line": 393
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [
@@ -2690,15 +3223,16 @@
       "title": "多変数Taylor公式",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$f:U\\to\\R$ が $C^{k+1}$ 級で線分 $[a,a+h]\\subset U$ とする．$T_j(h)=\\sum_{i_1,\\ldots,i_j=1}^n (\\partial_{i_1}\\cdots\\partial_{i_j}f)(a)h_{i_1}\\cdots h_{i_j}$，$T_0=f(a)$ とすると，ある $\\theta\\in(0,1)$ に対し\n\\[f(a+h)=\\sum_{j=0}^k\\frac{T_j(h)}{j!}+\\frac1{(k+1)!}\\sum_{i_1,\\ldots,i_{k+1}}(\\partial_{i_1}\\cdots\\partial_{i_{k+1}} f)(a+\\theta h)h_{i_1}\\cdots h_{i_{k+1}}.\\]\n特に $C^2$ 級の場合，$h\\to0$ で\n\\[ f(a+h)=f(a)+\\langle\\nabla f(a),h\\rangle+\\tfrac12 h^tH_f(a)h+o(\\norm h^2).\\]",
+      "statement_tex": "$f:U\\to\\R$ が $C^{k+1}$ 級で線分 $[a,a+h]\\subset U$ とする．$T_0(x;h)=f(x)$ とし，$j\\ge1$ に対し\n\\[T_j(x;h)=\\sum_{i_1,\\ldots,i_j=1}^n\n(\\partial_{i_1}\\cdots\\partial_{i_j}f)(x)\nh_{i_1}\\cdots h_{i_j}\\]\nとおく．ある $\\theta\\in(0,1)$ に対し\n\\[\\begin{aligned}\nf(a+h)&=\\sum_{j=0}^k\\frac{T_j(a;h)}{j!}\\\\\n&\\quad+\\frac{T_{k+1}(a+\\theta h;h)}{(k+1)!}.\n\\end{aligned}\\]\n特に $C^2$ 級の場合，$h\\to0$ で\n\\[ f(a+h)=f(a)+\\langle\\nabla f(a),h\\rangle+\\tfrac12 h^tH_f(a)h+o(\\norm h^2).\\]",
       "tex_labels": [
         "taylormulti"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 232,
-        "last_line": 236,
-        "evidence_last_line": 237
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 394,
+        "last_line": 405,
+        "evidence_last_line": 406
       },
       "explicit_ref_labels": [
         "opest"
@@ -2706,7 +3240,7 @@
       "prior_knowledge_ids": [
         "CAL1-T-14.2"
       ],
-      "proof_or_solution_tex": "$\\phi(t)=f(a+th)$ に連鎖律を繰り返すと $\\phi^{(j)}(t)$ は $T_j$ の偏導関数を $a+th$ で評価したものとなる．微分積分学 I 定理14.2を $t=0,1$ に適用する．$C^2$ 級の場合は $k=1$ として $H_f(a+\\theta h)$ を $H_f(a)$ に置き換える誤差が $o(\\norm h^2)$ であることを命題\\ref{opest}から得る．",
+      "proof_or_solution_tex": "$\\phi(t)=f(a+th)$ とおく．連鎖律より $\\phi'(t)=\\sum_i\\partial_i f(a+th)h_i$ である．各項をさらに微分すると定数 $h_{i_1}\\cdots h_{i_j}$ に新たな因子 $h_i$ が掛かり，偏導関数に $\\partial_i$ が作用する．従って帰納法により $\\phi^{(j)}(t)=T_j(a+th;h)$ ($0\\le j\\le k+1$) である．微分積分学 I 定理14.2を $t=0,1$ に適用する．$C^2$ 級の場合は $k=1$ として $H_f(a+\\theta h)$ を $H_f(a)$ に置き換える誤差が $o(\\norm h^2)$ であることを命題\\ref{opest}から得る．",
       "explicit_refs": [
         {
           "label": "opest",
@@ -2728,9 +3262,10 @@
       "statement_tex": "$\\nabla f(a)=0$ となる点を停留点という．実対称行列 $H$ に対し $q(h)=h^tHh$ を二次形式といい，全ての $h\\ne0$ で $q(h)>0$ なら正定値，$q(h)<0$ なら負定値，正負両方の値をとるなら不定値という．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 238,
-        "last_line": 238
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 407,
+        "last_line": 407
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -2752,10 +3287,11 @@
         "extremum"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 239,
-        "last_line": 239,
-        "evidence_last_line": 240
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 408,
+        "last_line": 408,
+        "evidence_last_line": 412
       },
       "explicit_ref_labels": [
         "compactcont",
@@ -2764,7 +3300,7 @@
       "prior_knowledge_ids": [
         "CAL1-P-12.2"
       ],
-      "proof_or_solution_tex": "座標方向の一変数関数に微分積分学 I 命題12.2を適用する．正定値の場合，単位球面上の二次形式の最小値は定理\\ref{compactcont}により $c>0$ だから $h^tH_f(a)h\\ge c\\norm h^2$．定理\\ref{taylormulti}の誤差は十分小さい $h$ で $c\\norm h^2/4$ 以下なので狭義極小となる．負定値の場合は $-f$ を考える．任意の $v$ に沿って $f(a+tv)-f(a)=t^2 q(v)/2+o(t^2)$ であり，$q(v)<0$ なら極小ではない．同様に正値があれば極大ではない．",
+      "proof_or_solution_tex": "座標方向の一変数関数に微分積分学 I 命題12.2を適用する．正定値の場合，単位球面上の二次形式の最小値は定理\\ref{compactcont}により $c>0$ だから $h^tH_f(a)h\\ge c\\norm h^2$．定理\\ref{taylormulti}の誤差は十分小さい $h$ で $c\\norm h^2/4$ 以下なので狭義極小となる．負定値の場合は $-f$ を考える．任意の $v$ に沿って $f(a+tv)-f(a)=t^2 q(v)/2+o(t^2)$ であり，$q(v)<0$ なら極小ではない．同様に正値があれば極大ではない．\n\n正定値の場合に必要なのは各方向での正値性だけでなく，方向によらない下界である．単位球面上で二次形式の最小値 $c$ を取れば，コンパクト性と正定値性により $c>0$ となる．任意の非零 $h$ は $h/\\norm h$ に規格化できるから，二次形式は $c\\norm h^2$ 以上である．この一様な下界が剰余の符号に依存しない判定を可能にする．",
       "explicit_refs": [
         {
           "label": "compactcont",
@@ -2790,10 +3326,11 @@
       "statement_tex": "$f(x,y)=x^2+2xy+3y^2+x^3$ の原点での極値を判定せよ．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 241,
-        "last_line": 241,
-        "evidence_last_line": 242
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 413,
+        "last_line": 413,
+        "evidence_last_line": 414
       },
       "explicit_ref_labels": [
         "extremum"
@@ -2821,10 +3358,11 @@
       "statement_tex": "対称行列 $H=\\begin{pmatrix}a&b\\\\b&c\\end{pmatrix}$ が正定値であることと $a>0,ac-b^2>0$ は同値である．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 243,
-        "last_line": 243,
-        "evidence_last_line": 244
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 415,
+        "last_line": 415,
+        "evidence_last_line": 416
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -2845,9 +3383,10 @@
       "statement_tex": "$x^4+y^4$，$x^4-y^4$ の原点におけるHessianを求め，極値を判定せよ．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 245,
-        "last_line": 245
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 417,
+        "last_line": 417
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -2867,12 +3406,348 @@
       "statement_tex": "$f(x,y)=\\exp(x+y)$ の原点まわりの二次Taylor多項式と近傍での剰余評価を求めよ．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 246,
-        "last_line": 246
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 418,
+        "last_line": 418
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "CAL2-D-8.10",
+      "course_id": "CAL2",
+      "semester": 2,
+      "lecture": 8,
+      "number": "8.10",
+      "kind": "定義",
+      "environment": "df",
+      "title": "高階全微分",
+      "title_origin": "source",
+      "status": "defined",
+      "statement_tex": "$D^1f=Df$ とする．$D^kf(x)$ を $k$ 変数の多重線形写像とみなし，その有限個の座標係数を $x$ の関数として微分することにより\n\\[D^{k+1}f(x)(h_1,\\ldots,h_{k+1})\n=D\\bigl[y\\mapsto D^kf(y)(h_1,\\ldots,h_k)\\bigr](x)h_{k+1}\\]\nと定める．ここで多重線形とは各引数に関して他を固定すると線形であることをいう．",
+      "tex_labels": [
+        "higherderiv"
+      ],
+      "source": {
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 424,
+        "last_line": 427
+      },
+      "prior_knowledge_ids": [],
+      "explicit_ref_labels": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "CAL2-T-8.11",
+      "course_id": "CAL2",
+      "semester": 2,
+      "lecture": 8,
+      "number": "8.11",
+      "kind": "定理",
+      "environment": "thm",
+      "title": "高階全微分の座標表示と対称性",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "$f:U\\subset\\R^n\\to\\R^m$ が $C^k$ 級なら $D^jf$ は $1\\le j\\le k$ で存在し連続であり，\n\\[D^jf(x)(h_1,\\ldots,h_j)=\\sum_{i_1,\\ldots,i_j=1}^n\n\\partial_{i_j}\\cdots\\partial_{i_1}f(x)(h_1)_{i_1}\\cdots(h_j)_{i_j}.\\]\nこの写像は引数の任意の置換で不変である．逆に逐次全微分が $k$ 階まで存在して連続なら $f$ は $C^k$ 級である．",
+      "tex_labels": [
+        "highercoords"
+      ],
+      "source": {
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 428,
+        "last_line": 431,
+        "evidence_last_line": 432
+      },
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "$j=1$ は命題\\ref{jacobian}である．係数は $C^{k-j}$ 級なので，各係数に第6回の $C^1$ 級写像の微分可能性を適用し，線形性によって帰納的に表示式を得る．係数の連続性と有限和から写像の連続性が従う．隣接する偏微分の交換には定理\\ref{schwarz}を各成分のより低階の偏導関数に適用する．隣接交換で任意の置換が得られるので対称性が成立する．逆は標準基底ベクトルを代入して各偏導関数を得ることによる．",
+      "explicit_ref_labels": [
+        "jacobian",
+        "schwarz"
+      ],
+      "explicit_refs": [
+        {
+          "label": "jacobian",
+          "target": "CAL2-P-6.6"
+        },
+        {
+          "label": "schwarz",
+          "target": "CAL2-T-8.2"
+        }
+      ]
+    },
+    {
+      "id": "CAL2-P-8.12",
+      "course_id": "CAL2",
+      "semester": 2,
+      "lecture": 8,
+      "number": "8.12",
+      "kind": "命題",
+      "environment": "pr",
+      "title": "二階連鎖律",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "$f:U\\to V,\\ g:V\\to\\R^p$ が $C^2$ 級なら\n\\[\\begin{split}\nD^2(g\\circ f)(x)(h,k)\n={}&D^2g(f(x))(Df(x)h,Df(x)k)\\\\\n &+Dg(f(x))D^2f(x)(h,k).\n\\end{split}\\]",
+      "tex_labels": [
+        "secondchain"
+      ],
+      "source": {
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 433,
+        "last_line": 439,
+        "evidence_last_line": 440
+      },
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "一階連鎖律の右辺 $Dg(f(x))Df(x)h$ を固定した $h$ について微分する．評価写像 $(A,v)\\mapsto Av$ は双線形なので命題\\ref{bilinearderiv}を適用し，第一項にさらに一階連鎖律を用いる．",
+      "explicit_ref_labels": [
+        "bilinearderiv"
+      ],
+      "explicit_refs": [
+        {
+          "label": "bilinearderiv",
+          "target": "CAL2-P-7.10"
+        }
+      ]
+    },
+    {
+      "id": "CAL2-P-8.13",
+      "course_id": "CAL2",
+      "semester": 2,
+      "lecture": 8,
+      "number": "8.13",
+      "kind": "命題",
+      "environment": "pr",
+      "title": "$C^k$ 級写像の合成と微分",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "$k\\ge1$ とする．$f$ が $C^k$ 級であることと，$f$ が微分可能で $Df$ が $C^{k-1}$ 級であることは同値である（$C^0$ は連続）．$C^k$ 級写像の合成，有限和および双線形演算は $C^k$ 級である．",
+      "tex_labels": [
+        "ckcomp"
+      ],
+      "source": {
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 441,
+        "last_line": 441,
+        "evidence_last_line": 442
+      },
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "第一の主張は定理\\ref{highercoords}の座標表示から従う．残りは $k=0$ の連続性と，連鎖律・双線形微分公式を用いた帰納法で従う．",
+      "explicit_ref_labels": [
+        "highercoords"
+      ],
+      "explicit_refs": [
+        {
+          "label": "highercoords",
+          "target": "CAL2-T-8.11"
+        }
+      ]
+    },
+    {
+      "id": "CAL2-C-8.14",
+      "course_id": "CAL2",
+      "semester": 2,
+      "lecture": 8,
+      "number": "8.14",
+      "kind": "系",
+      "environment": "cor",
+      "title": "高階全微分によるTaylor公式",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "定理\\ref{taylormulti}の $T_j(a;h)$ は $D^jf(a)(h,\\ldots,h)$ に等しい．",
+      "tex_labels": [],
+      "source": {
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 443,
+        "last_line": 443,
+        "evidence_last_line": 444
+      },
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "$t\\mapsto f(a+th)$ を繰り返し微分し，定理\\ref{highercoords}を用いれば各階の導関数が一致する．",
+      "explicit_ref_labels": [
+        "taylormulti",
+        "highercoords"
+      ],
+      "explicit_refs": [
+        {
+          "label": "taylormulti",
+          "target": "CAL2-T-8.3"
+        },
+        {
+          "label": "highercoords",
+          "target": "CAL2-T-8.11"
+        }
+      ]
+    },
+    {
+      "id": "CAL2-D-8.15",
+      "course_id": "CAL2",
+      "semester": 2,
+      "lecture": 8,
+      "number": "8.15",
+      "kind": "定義",
+      "environment": "df",
+      "title": "凸集合と凸関数",
+      "title_origin": "source",
+      "status": "defined",
+      "statement_tex": "$C\\subset\\R^n$ が凸とは任意の $x,y\\in C$ と $0\\le t\\le1$ について $(1-t)x+ty\\in C$ となることをいう．$f:C\\to\\R$ が凸とは\n\\[f((1-t)x+ty)\\le(1-t)f(x)+tf(y)\\]\nが成立することをいう．$x\\ne y,\\ 0<t<1$ の場合に不等号が厳密なら狭義凸という．",
+      "tex_labels": [
+        "convexcal"
+      ],
+      "source": {
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 445,
+        "last_line": 447
+      },
+      "prior_knowledge_ids": [],
+      "explicit_ref_labels": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "CAL2-T-8.16",
+      "course_id": "CAL2",
+      "semester": 2,
+      "lecture": 8,
+      "number": "8.16",
+      "kind": "定理",
+      "environment": "thm",
+      "title": "微分による凸性の特徴づけ",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "開凸集合 $U$ 上で微分可能な実数値関数 $f$ について，次は同値である．\n\\begin{enumerate}\n\\item $f$ は凸である．\n\\item $f(y)\\ge f(x)+Df(x)(y-x)$ が任意の $x,y\\in U$ について成立する．\n\\item $(Df(y)-Df(x))(y-x)\\ge0$ が任意の $x,y\\in U$ について成立する．\n\\end{enumerate}",
+      "tex_labels": [
+        "convexfirst"
+      ],
+      "source": {
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 448,
+        "last_line": 454,
+        "evidence_last_line": 457
+      },
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "(1)から(2)は凸性の不等式を $t>0$ で割って $t\\downarrow0$ とすればよい．(2)を $x,y$ の両方向で加えると(3)を得る．(3)からは線分に沿う $\\phi(t)=f(x+t(y-x))$ の導関数が非減少である．平均値の定理により $0<t<1$ で\n\\[(\\phi(t)-\\phi(0))/t\\le(\\phi(1)-\\phi(t))/(1-t)\\]\nとなるので凸性が成立する．",
+      "explicit_ref_labels": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "CAL2-C-8.17",
+      "course_id": "CAL2",
+      "semester": 2,
+      "lecture": 8,
+      "number": "8.17",
+      "kind": "系",
+      "environment": "cor",
+      "title": "Hessianによる凸性判定",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "開凸集合上の $C^2$ 級実数値関数が凸であることは，全点 $x$ で $h^{\\mathsf t}H_f(x)h\\ge0$ が任意の $h$ について成立することと同値である．全点で正定値なら狭義凸である．",
+      "tex_labels": [
+        "convexhess"
+      ],
+      "source": {
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 458,
+        "last_line": 458,
+        "evidence_last_line": 459
+      },
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "Hessianが半正定値なら任意の線分に沿う二階導関数が非負であるため，一階導関数は非減少であり定理\\ref{convexfirst}の証明を適用できる．逆に凸なら各短い線分上で一階導関数が非減少なので二階導関数は非負である．正定値の場合は異なる二点を結ぶ線分上で二階導関数が正であり，平均値の定理による割線の不等号は厳密になる．",
+      "explicit_ref_labels": [
+        "convexfirst"
+      ],
+      "explicit_refs": [
+        {
+          "label": "convexfirst",
+          "target": "CAL2-T-8.16"
+        }
+      ]
+    },
+    {
+      "id": "CAL2-P-8.18",
+      "course_id": "CAL2",
+      "semester": 2,
+      "lecture": 8,
+      "number": "8.18",
+      "kind": "命題",
+      "environment": "pr",
+      "title": "凸関数の大域的最小点",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "微分可能な凸関数が開凸集合内の点 $a$ で $Df(a)=0$ を満たせば $a$ は大域的最小点である．狭義凸関数では最小点は高々一つである．",
+      "tex_labels": [
+        "convexminimum"
+      ],
+      "source": {
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 460,
+        "last_line": 460,
+        "evidence_last_line": 461
+      },
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "前半は定理\\ref{convexfirst}の(2)から従う．相異なる二つの最小点があれば中点で狭義凸性によりさらに小さい値を取るので矛盾する．",
+      "explicit_ref_labels": [
+        "convexfirst"
+      ],
+      "explicit_refs": [
+        {
+          "label": "convexfirst",
+          "target": "CAL2-T-8.16"
+        }
+      ]
+    },
+    {
+      "id": "CAL2-Q-8.19",
+      "course_id": "CAL2",
+      "semester": 2,
+      "lecture": 8,
+      "number": "8.19",
+      "kind": "問",
+      "environment": "problem",
+      "title": "二階連鎖律とHessian",
+      "title_origin": "source",
+      "status": "exercise_unsolved",
+      "statement_tex": "$g:\\R^m\\to\\R$，$f:\\R^n\\to\\R^m$ が $C^2$ 級のとき $H_{g\\circ f}=J_f^{\\mathsf t}H_g(f)J_f+\\sum_i(\\partial_i g)(f)H_{f_i}$ を示せ．",
+      "tex_labels": [],
+      "source": {
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 462,
+        "last_line": 462
+      },
+      "prior_knowledge_ids": [],
+      "explicit_ref_labels": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "CAL2-Q-8.20",
+      "course_id": "CAL2",
+      "semester": 2,
+      "lecture": 8,
+      "number": "8.20",
+      "kind": "問",
+      "environment": "problem",
+      "title": "最小二乗問題",
+      "title_origin": "source",
+      "status": "exercise_unsolved",
+      "statement_tex": "任意の実行列 $A$ と実ベクトル $b$ について $f(x)=\\norm{Ax-b}^2$ が凸であることを示せ．停留点の条件を求め，$A$ が単射なら最小点の一意性を示せ．",
+      "tex_labels": [],
+      "source": {
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 463,
+        "last_line": 463
+      },
+      "prior_knowledge_ids": [],
+      "explicit_ref_labels": [],
       "explicit_refs": []
     },
     {
@@ -2889,9 +3764,10 @@
       "statement_tex": "$f:U\\subset\\R^n\\to\\R^n$ に対し $a\\in U$ を含む開集合 $V\\subset U$ と $f(a)$ を含む開集合 $W$ があり，$f|_V:V\\to W$ が全単射であるとき，その逆写像を $a$ の近傍における局所逆写像という．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 249,
-        "last_line": 249
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 469,
+        "last_line": 469
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -2908,21 +3784,22 @@
       "title": "反復による不動点",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "閉球 $K=\\{x:\\norm{x-a}\\le r\\}$ を自身に移す写像 $T$ が，ある $0\\le q<1$ について $\\norm{T(x)-T(y)}\\le q\\norm{x-y}$ を満たすなら，$T$ は $K$ にただ一つ不動点をもつ．",
+      "statement_tex": "$r\\ge0$ とし，閉球 $K=\\{x:\\norm{x-a}\\le r\\}$ を自身に移す写像 $T$ が，ある $0\\le q<1$ について $\\norm{T(x)-T(y)}\\le q\\norm{x-y}$ を満たすなら，$T$ は $K$ にただ一つ不動点をもつ．",
       "tex_labels": [
         "localfixed"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 250,
-        "last_line": 250,
-        "evidence_last_line": 253
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 470,
+        "last_line": 470,
+        "evidence_last_line": 473
       },
       "explicit_ref_labels": [
         "euclidcomplete"
       ],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "任意の $x_0\\in K$ から $x_{k+1}=T(x_k)$ とおけば，$\\norm{x_{k+1}-x_k}\\le q^k\\norm{x_1-x_0}$．三角不等式と等比和から $l>k$ に対し\n\\[\\norm{x_l-x_k}\\le \\frac{q^k}{1-q}\\norm{x_1-x_0}.\\]\n定理\\ref{euclidcomplete}と閉球の閉性により $x_k\\to x\\in K$．$T$ は連続だから $T(x)=x$．二つの不動点の距離 $d$ は $d\\le qd$ を満たし，従って0である．",
+      "proof_or_solution_tex": "$a\\in K$ なので $K$ は非空である．任意の $x_0\\in K$ から $x_{k+1}=T(x_k)$ とおけば，$\\norm{x_{k+1}-x_k}\\le q^k\\norm{x_1-x_0}$．三角不等式と等比和から $l>k$ に対し\n\\[\\norm{x_l-x_k}\\le \\frac{q^k}{1-q}\\norm{x_1-x_0}.\\]\n定理\\ref{euclidcomplete}と閉球の閉性により $x_k\\to x\\in K$．$T$ は連続だから $T(x)=x$．二つの不動点の距離 $d$ は $d\\le qd$ を満たし，従って0である．",
       "explicit_refs": [
         {
           "label": "euclidcomplete",
@@ -2946,10 +3823,11 @@
         "inverse"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 254,
-        "last_line": 256,
-        "evidence_last_line": 261
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 474,
+        "last_line": 476,
+        "evidence_last_line": 490
       },
       "explicit_ref_labels": [
         "mvvec",
@@ -2960,7 +3838,7 @@
         "LIN1-C-10.3",
         "LIN1-T-14.7"
       ],
-      "proof_or_solution_tex": "$A=Df(a)$ とし，$F(x)=A^{-1}(f(a+x)-f(a))$ に帰着する．$F(0)=0,DF(0)=I$．$DF$ の連続性により $K=\\{x:\\norm x\\le r\\}$ が定義域内にあり，その上で $\\opnorm{I-DF(x)}\\le q<1$ となる $r>0$ を選べる．\n$T_y(x)=x-F(x)+y$ とおく．定理\\ref{mvvec}により $T_y$ は $K$ 上でLipschitz定数 $q$ をもつ．$\\norm y<(1-q)r$ なら $\\norm{T_y(x)}\\le qr+\\norm y<r$ である．命題\\ref{localfixed}より $F(x)=y$ となる $x\\in K$ がただ一つ存在し，その点は開球内にある．また $x,z\\in K$ に対し\n\\[(1-q)\\norm{x-z}\\le\\norm{F(x)-F(z)}\\le(1+q)\\norm{x-z}.\\]\n$W=B(0,(1-q)r)$，$V=B(0,r)\\cap F^{-1}(W)$ とおけば命題\\ref{contvec}により開集合であり，$F|_V$ は全単射で，逆写像 $g$ はLipschitz連続である．\n次に $x=g(y)$，$h=g(y+k)-x$ とすると $\\norm h\\le\\norm k/(1-q)$ であり，$k=DF(x)h+o(\\norm h)$．$\\opnorm{I-DF(x)}\\le q$ だから $\\norm{DF(x)v}\\ge(1-q)\\norm v$．線形代数学 I 系10.3より $DF(x)$ は可逆で，$h=DF(x)^{-1}k+o(\\norm k)$ が従う．ゆえに逆写像は微分可能である．逆行列の成分は行列式と余因子の商で連続（線形代数学 I 定理14.7）なので $Dg$ は連続である．最初の座標変換を戻せば所望の公式を得る．",
+      "proof_or_solution_tex": "$A=Df(a)$ とし，$F(x)=A^{-1}(f(a+x)-f(a))$ に帰着する．$F(0)=0,DF(0)=I$．$DF$ の連続性により $K=\\{x:\\norm x\\le r\\}$ が定義域内にあり，その上で $\\opnorm{I-DF(x)}\\le q<1$ となる $r>0$ を選べる．\n$T_y(x)=x-F(x)+y$ とおく．定理\\ref{mvvec}により $T_y$ は $K$ 上でLipschitz定数 $q$ をもつ．$\\norm y<(1-q)r$ なら $\\norm{T_y(x)}\\le qr+\\norm y<r$ である．命題\\ref{localfixed}より $F(x)=y$ となる $x\\in K$ がただ一つ存在し，その点は開球内にある．また $x,z\\in K$ に対し\n\\[(1-q)\\norm{x-z}\\le\\norm{F(x)-F(z)}\\le(1+q)\\norm{x-z}.\\]\n$W=B(0,(1-q)r)$，$V=B(0,r)\\cap F^{-1}(W)$ とおけば命題\\ref{contvec}により開集合であり，$F|_V$ は全単射で，逆写像 $g$ はLipschitz連続である．\n次に $x=g(y)$，$h=g(y+k)-x$ とすると $\\norm h\\le\\norm k/(1-q)$ であり，$k=DF(x)h+o(\\norm h)$．$\\opnorm{I-DF(x)}\\le q$ だから $\\norm{DF(x)v}\\ge(1-q)\\norm v$．線形代数学 I 系10.3より $DF(x)$ は可逆で，$h=DF(x)^{-1}k+o(\\norm k)$ が従う．ゆえに逆写像は微分可能である．逆行列の成分は行列式と余因子の商で連続（線形代数学 I 定理14.7）なので $Dg$ は連続である．最初の座標変換を戻せば所望の公式を得る．\n\n逆写像の微分可能性の段階では，正規化した $F$ について $k=DF(x)h+r(h)$ と書く．$h=0$ でないとき\n\\[\n \\frac{\\norm{h-DF(x)^{-1}k}}{\\norm k}\n \\le \\frac{\\opnorm{DF(x)^{-1}}}{1-q}\n       \\frac{\\norm{r(h)}}{\\norm h}\\to0.\n\\]\n$k\\to0$ なら逆写像のLipschitz性によって $h\\to0$ となるためである．これで微分可能性を逆写像の存在から独立に確認できた．正規化を戻すと，もとの写像の局所逆は $y\\mapsto a+g(A^{-1}(y-f(a)))$ と表され，連鎖律により所望の微分公式となる．",
       "explicit_refs": [
         {
           "label": "mvvec",
@@ -2992,10 +3870,11 @@
         "localopen"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 262,
-        "last_line": 262,
-        "evidence_last_line": 263
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 491,
+        "last_line": 491,
+        "evidence_last_line": 492
       },
       "explicit_ref_labels": [
         "inverse"
@@ -3023,10 +3902,11 @@
       "statement_tex": "$f(x,y)=(x^2-y^2,2xy)$ の $(1,0)$ 近傍での局所逆写像の $(1,0)$ における微分を求めよ．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 264,
-        "last_line": 264,
-        "evidence_last_line": 265
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 493,
+        "last_line": 493,
+        "evidence_last_line": 494
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -3047,9 +3927,10 @@
       "statement_tex": "$x\\mapsto x^3$ は原点でも逆写像をもつが，その逆写像は原点で微分可能でないことを示せ．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 266,
-        "last_line": 266
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 495,
+        "last_line": 495
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -3069,12 +3950,187 @@
       "statement_tex": "$f:\\R^n\\to\\R^n$ が $C^1$ 級で $\\opnorm{Df(x)-I}\\le q<1$ を満たすなら全単射であることを示せ．（任意の $y$ について $x-f(x)+y$ を十分大きい閉球に制限せよ．）",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 267,
-        "last_line": 267
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 496,
+        "last_line": 496
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "CAL2-T-9.8",
+      "course_id": "CAL2",
+      "semester": 2,
+      "lecture": 9,
+      "number": "9.8",
+      "kind": "定理",
+      "environment": "thm",
+      "title": "高階の逆関数定理",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "定理\\ref{inverse}の $f$ が $C^k$ 級（$1\\le k<\\infty$）なら局所逆写像 $g$ も $C^k$ 級である．$f$ が滑らか，すなわちすべての有限 $k$ で $C^k$ 級なら $g$ も滑らかである．",
+      "tex_labels": [
+        "smoothinverse"
+      ],
+      "source": {
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 502,
+        "last_line": 502,
+        "evidence_last_line": 503
+      },
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "定理\\ref{inverse}から $g$ は $C^1$ 級で $Dg=(Df\\circ g)^{-1}$ である．$j<k$ で $g$ が $C^j$ 級であると仮定すると，命題\\ref{ckcomp}および定理\\ref{invderiv}により右辺は $C^j$ 級である．従って $g$ は $C^{j+1}$ 級となる．帰納法による．滑らかな場合はすべての $k$ について同一の局所逆写像に適用できる．",
+      "explicit_ref_labels": [
+        "inverse",
+        "ckcomp",
+        "invderiv"
+      ],
+      "explicit_refs": [
+        {
+          "label": "inverse",
+          "target": "CAL2-T-9.3"
+        },
+        {
+          "label": "ckcomp",
+          "target": "CAL2-P-8.13"
+        },
+        {
+          "label": "invderiv",
+          "target": "CAL2-T-7.14"
+        }
+      ]
+    },
+    {
+      "id": "CAL2-P-9.9",
+      "course_id": "CAL2",
+      "semester": 2,
+      "lecture": 9,
+      "number": "9.9",
+      "kind": "命題",
+      "environment": "pr",
+      "title": "階数の下半連続性",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "$C^1$ 級写像 $f$ について $\\{x:\\rank Df(x)\\ge r\\}$ は開集合である．",
+      "tex_labels": [
+        "ranklower"
+      ],
+      "source": {
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 504,
+        "last_line": 504,
+        "evidence_last_line": 505
+      },
+      "prior_knowledge_ids": [
+        "LIN1-T-15.4"
+      ],
+      "proof_or_solution_tex": "階数が $r$ 以上であることは $r$ 次小行列式の少なくとも一つが非零であることと同値である（線形代数学 I 定理15.4）．各小行列式は連続なので非零条件は開条件となる．$r=0$ では全体空間である．",
+      "explicit_ref_labels": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "CAL2-T-9.10",
+      "course_id": "CAL2",
+      "semester": 2,
+      "lecture": 9,
+      "number": "9.10",
+      "kind": "定理",
+      "environment": "thm",
+      "title": "定階数定理",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "開集合上の $C^k$ 級写像 $f:U\\subset\\R^n\\to\\R^m$ ($k\\ge1$) の階数が点 $a$ の近傍で一定値 $r$ であるとする．$a$ と $f(a)$ を原点とする適当な $C^k$ 級局所座標において $f$ は\n\\[(u_1,\\ldots,u_n)\\longmapsto(u_1,\\ldots,u_r,0,\\ldots,0)\\]\nとなる．滑らかな場合には座標も滑らかに取れる．",
+      "tex_labels": [
+        "constantrank"
+      ],
+      "source": {
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 506,
+        "last_line": 508,
+        "evidence_last_line": 511
+      },
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "平行移動で $a=f(a)=0$ とする．$r=0$ なら凸な小球上で $Df=0$ なので定理\\ref{mvvec}により $f=0$ である．$r>0$ なら座標を並べ替えて左上 $r$ 次小行列式を可逆にする．$x=(u,v)$，$f=(P,Q)$ と書き $H(u,v)=(P(u,v),v)$ とおくと $DH(0)$ は可逆である．定理\\ref{smoothinverse}により $H$ は局所 $C^k$ 級座標を与える．この座標で $\\widetilde f(s,v)=(s,R(s,v))$ であり，\n\\[D\\widetilde f=\\begin{pmatrix}I_r&0\\\\D_sR&D_vR\\end{pmatrix}.\\]\n階数が $r$ であることから $D_vR=0$ である（第一の $r$ 列は独立であり，残りの列は上部が零だから）．直積の小近傍に制限すれば平均値評価により $R(s,v)=R(s,0)$．終域の座標変換 $(s,z)\\mapsto(s,z-R(s,0))$ は逆写像 $(s,w)\\mapsto(s,w+R(s,0))$ をもつ $C^k$ 級写像である．これで標準形を得る．零次元の因子は一点として同じ式を解釈する．",
+      "explicit_ref_labels": [
+        "mvvec",
+        "smoothinverse"
+      ],
+      "explicit_refs": [
+        {
+          "label": "mvvec",
+          "target": "CAL2-T-7.5"
+        },
+        {
+          "label": "smoothinverse",
+          "target": "CAL2-T-9.8"
+        }
+      ]
+    },
+    {
+      "id": "CAL2-C-9.11",
+      "course_id": "CAL2",
+      "semester": 2,
+      "lecture": 9,
+      "number": "9.11",
+      "kind": "系",
+      "environment": "cor",
+      "title": "最大階数写像の局所標準形",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "$Df(a)$ が単射なら $f$ は局所的に座標平面への包含と同値であり，局所単射で像への同相写像となる．$Df(a)$ が全射なら $f$ は局所的に座標射影と同値であり，局所的に開写像となる．",
+      "tex_labels": [
+        "maxrank"
+      ],
+      "source": {
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 512,
+        "last_line": 512,
+        "evidence_last_line": 513
+      },
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "命題\\ref{ranklower}から最大階数は近傍で一定なので定理\\ref{constantrank}を適用する．包含と射影の主張は座標表示から直ちに従う．",
+      "explicit_ref_labels": [
+        "ranklower",
+        "constantrank"
+      ],
+      "explicit_refs": [
+        {
+          "label": "ranklower",
+          "target": "CAL2-P-9.9"
+        },
+        {
+          "label": "constantrank",
+          "target": "CAL2-T-9.10"
+        }
+      ]
+    },
+    {
+      "id": "CAL2-Q-9.12",
+      "course_id": "CAL2",
+      "semester": 2,
+      "lecture": 9,
+      "number": "9.12",
+      "kind": "問",
+      "environment": "problem",
+      "title": "局所標準形",
+      "title_origin": "source",
+      "status": "exercise_unsolved",
+      "statement_tex": "$F(x,y,z)=(x+y^2,z+x^2)$ の原点での階数を求め，定階数定理の標準形を与える具体的な座標変換を求めよ．",
+      "tex_labels": [],
+      "source": {
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 514,
+        "last_line": 514
+      },
+      "prior_knowledge_ids": [],
+      "explicit_ref_labels": [],
       "explicit_refs": []
     },
     {
@@ -3093,16 +4149,17 @@
         "implicit"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 270,
-        "last_line": 272,
-        "evidence_last_line": 273
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 520,
+        "last_line": 522,
+        "evidence_last_line": 530
       },
       "explicit_ref_labels": [
         "inverse"
       ],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "$G(x,y)=(x,F(x,y))$ とおく．$DG(a,b)$ の行列は $\\begin{pmatrix}I&0\\\\D_xF&D_yF\\end{pmatrix}$ であり，下段の方程式を解くことで可逆性が従う．定理\\ref{inverse}より局所逆写像 $H$ が存在し，第一成分を保存するので $H(x,z)=(x,\\psi(x,z))$ と書ける．$z=0$ として $\\phi(x)=\\psi(x,0)$ を得る．逆写像の定義域は $(a,0)$ の開近傍なので $x$ の近傍で定義される．もとの局所単射領域内に $V_0\\times W$ をとり，$\\phi(a)=b$ と連続性により $V\\subset V_0$ を縮めて $\\phi(V)\\subset W$ とすれば，局所単射性から所望の同値が成り立つ．$D_yF$ は行列式の連続性により近傍を縮めて可逆とできる．$F(x,\\phi(x))=0$ を連鎖律で微分すれば微分公式を得る．",
+      "proof_or_solution_tex": "$G(x,y)=(x,F(x,y))$ とおく．$DG(a,b)$ の行列は $\\begin{pmatrix}I&0\\\\D_xF&D_yF\\end{pmatrix}$ であり，下段の方程式を解くことで可逆性が従う．定理\\ref{inverse}より局所逆写像 $H$ が存在し，第一成分を保存するので $H(x,z)=(x,\\psi(x,z))$ と書ける．$z=0$ として $\\phi(x)=\\psi(x,0)$ を得る．逆写像の定義域は $(a,0)$ の開近傍なので $x$ の近傍で定義される．もとの局所単射領域内に $V_0\\times W$ をとり，$\\phi(a)=b$ と連続性により $V\\subset V_0$ を縮めて $\\phi(V)\\subset W$ とすれば，局所単射性から所望の同値が成り立つ．$D_yF$ は行列式の連続性により近傍を縮めて可逆とできる．$F(x,\\phi(x))=0$ を連鎖律で微分すれば微分公式を得る．\n\n局所逆写像の微分公式を用いる必要はなく，恒等式 $F(x,\\phi(x))=0$ に直接連鎖律を適用して\n\\[\n D_xF(x,\\phi(x))+D_yF(x,\\phi(x))D\\phi(x)=0\n\\]\nと書けばよい．第二項の係数が可逆であることが，従属変数の変化を自由変数の変化から一意に定められる理由である．",
       "explicit_refs": [
         {
           "label": "inverse",
@@ -3124,9 +4181,10 @@
       "statement_tex": "$F:U\\subset\\R^N\\to\\R^m$ が $C^1$ 級，$F(p)=0$，$DF(p)$ が全射であるとき，$p$ を制約集合 $F^{-1}(0)$ の正則点と呼ぶ．その接方向とは，$p$ を通る制約集合内の $C^1$ 級曲線 $c$ の速度 $c'(0)$ として実現されるベクトルである．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 279,
-        "last_line": 279
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 536,
+        "last_line": 536
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -3148,10 +4206,11 @@
         "tangent"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 280,
-        "last_line": 280,
-        "evidence_last_line": 281
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 537,
+        "last_line": 537,
+        "evidence_last_line": 538
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [
@@ -3176,10 +4235,11 @@
         "lagrange"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 282,
-        "last_line": 284,
-        "evidence_last_line": 285
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 539,
+        "last_line": 541,
+        "evidence_last_line": 545
       },
       "explicit_ref_labels": [
         "tangent"
@@ -3188,7 +4248,7 @@
         "CAL1-P-12.2",
         "SET-T-9.6"
       ],
-      "proof_or_solution_tex": "命題\\ref{tangent}の曲線に微分積分学 I 命題12.2を適用すると，$Df(p)$ は $\\ker DF(p)$ 上で零である．$DF(p)$ は全射なので，$\\ell(z)=Df(p)v$ ($DF(p)v=z$) と定めれば原像の選択に依存しない線形汎関数 $\\ell:\\R^m\\to\\R$ となる（集合と論理 定理9.6の考え方）．標準基底での値を $\\lambda_j$ とすれば $\\ell(z)=\\lambda^t z$ である．",
+      "proof_or_solution_tex": "命題\\ref{tangent}の曲線に微分積分学 I 命題12.2を適用すると，$Df(p)$ は $\\ker DF(p)$ 上で零である．$DF(p)$ は全射なので，$\\ell(z)=Df(p)v$ ($DF(p)v=z$) と定めれば原像の選択に依存しない線形汎関数 $\\ell:\\R^m\\to\\R$ となる（集合と論理 定理9.6の考え方）．標準基底での値を $\\lambda_j$ とすれば $\\ell(z)=\\lambda^t z$ である．\n\n原像 $v,v'$ が同じ $z$ に対応すれば $DF(p)(v-v')=0$ だから $Df(p)v=Df(p)v'$ である．また $v_1,v_2$ がそれぞれ $z_1,z_2$ の原像なら，$\\alpha v_1+\\beta v_2$ は $\\alpha z_1+\\beta z_2$ の原像である．従って $\\ell$ の線形性が確認され，$Df(p)=\\ell\\circ DF(p)$ となる．この議論は乗数の存在が核の包含から従うことを示している．",
       "explicit_refs": [
         {
           "label": "tangent",
@@ -3210,10 +4270,11 @@
       "statement_tex": "$u\\ne0$ に対し $\\norm x=1$ のもとで $f(x)=u^tx$ の最大・最小値を求めよ．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 286,
-        "last_line": 286,
-        "evidence_last_line": 287
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 546,
+        "last_line": 546,
+        "evidence_last_line": 547
       },
       "explicit_ref_labels": [
         "compactcont"
@@ -3243,9 +4304,10 @@
       "statement_tex": "$x^2+y^2=1$ を $(0,1)$ の近傍で $y=\\phi(x)$ と表し，$\\phi'(0),\\phi''(0)$ を求めよ．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 288,
-        "last_line": 288
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 548,
+        "last_line": 548
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -3265,12 +4327,111 @@
       "statement_tex": "$x^2+2y^2=1$ のもとで $x+y$ の最大・最小値を求めよ．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 289,
-        "last_line": 289
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 549,
+        "last_line": 549
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "CAL2-C-10.8",
+      "course_id": "CAL2",
+      "semester": 2,
+      "lecture": 10,
+      "number": "10.8",
+      "kind": "系",
+      "environment": "cor",
+      "title": "高階の陰関数定理",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "定理\\ref{implicit}の $F$ が $C^k$ 級なら陰関数 $\\phi$ も $C^k$ 級であり，$F$ が滑らかなら $\\phi$ も滑らかである．",
+      "tex_labels": [
+        "smoothimplicit"
+      ],
+      "source": {
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 555,
+        "last_line": 555,
+        "evidence_last_line": 556
+      },
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "写像 $(x,y)\\mapsto(x,F(x,y))$ の全微分は $(a,b)$ で可逆である．定理\\ref{smoothinverse}によりその局所逆写像は $C^k$ 級であり，第二成分を $(x,0)$ に制限すれば $\\phi$ を得る．",
+      "explicit_ref_labels": [
+        "implicit",
+        "smoothinverse"
+      ],
+      "explicit_refs": [
+        {
+          "label": "implicit",
+          "target": "CAL2-T-10.1"
+        },
+        {
+          "label": "smoothinverse",
+          "target": "CAL2-T-9.8"
+        }
+      ]
+    },
+    {
+      "id": "CAL2-P-10.9",
+      "course_id": "CAL2",
+      "semester": 2,
+      "lecture": 10,
+      "number": "10.9",
+      "kind": "命題",
+      "environment": "pr",
+      "title": "正則水準集合の局所座標",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "$C^k$ 級写像 $F:U\\subset\\R^n\\to\\R^m$ と $c\\in\\R^m$ について $F(a)=c$ かつ $DF(a)$ が全射なら，$a$ の近傍で水準集合 $F^{-1}(c)$ は $n-m$ 個の自由変数で $C^k$ 級に表示できる．その点における水準集合内の $C^1$ 級曲線の速度全体は $\\ker DF(a)$ に等しい．",
+      "tex_labels": [
+        "levelcoords"
+      ],
+      "source": {
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 557,
+        "last_line": 557,
+        "evidence_last_line": 558
+      },
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "系\\ref{maxrank}の座標で $F$ は射影となり，水準集合は射影座標を固定した座標平面である．水準集合内の曲線を微分すれば速度は核に属する．逆にその核のベクトルを始域座標の微分で移すと射影の核のベクトルとなる．座標平面内の直線を逆座標で戻せば所望の曲線を得る．",
+      "explicit_ref_labels": [
+        "maxrank"
+      ],
+      "explicit_refs": [
+        {
+          "label": "maxrank",
+          "target": "CAL2-C-9.11"
+        }
+      ]
+    },
+    {
+      "id": "CAL2-W-10.10",
+      "course_id": "CAL2",
+      "semester": 2,
+      "lecture": 10,
+      "number": "10.10",
+      "kind": "例題",
+      "environment": "worked",
+      "title": "球面の局所座標",
+      "title_origin": "source",
+      "status": "solution_in_text",
+      "statement_tex": "$S=\\{x\\in\\R^n:\\sum_i x_i^2=1\\}$ ($n\\ge2$) の各点で局所座標を与え，速度全体を求めよ．",
+      "tex_labels": [],
+      "source": {
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 559,
+        "last_line": 559,
+        "evidence_last_line": 560
+      },
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "$F(x)=\\sum_i x_i^2$ とすると $DF(x)h=2\\sum_i x_i h_i$ であり $S$ 上で非零である．$a_j\\ne0$ となる添字を選べば近傍で $x_j=\\operatorname{sgn}(a_j)\\sqrt{1-\\sum_{i\\ne j}x_i^2}$ と表される．速度全体は $\\{h:\\sum_i a_i h_i=0\\}$ である．",
+      "explicit_ref_labels": [],
       "explicit_refs": []
     },
     {
@@ -3287,9 +4448,10 @@
       "statement_tex": "$Q=\\prod_{j=1}^n[a_j,b_j]$ ($a_j<b_j$) を閉矩形といい，$|Q|=\\prod_j(b_j-a_j)$ をその体積とする．各座標区間の分割によって得られる小矩形全体を矩形分割 $P$ という．$\\|P\\|$ は小矩形の直径の最大値とする．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 292,
-        "last_line": 292
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 566,
+        "last_line": 566
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -3306,12 +4468,13 @@
       "title": "多変数Riemann積分",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "有界関数 $f:Q\\to\\R$ について\n\\[U(f,P)=\\sum_{J\\in P}(\\sup_J f)|J|,\\qquad L(f,P)=\\sum_{J\\in P}(\\inf_J f)|J|.\\]\n$\\inf_P U(f,P)=\\sup_P L(f,P)$ のとき可積分といい，共通値を $\\int_Q f(x)\\dd x$ とする．",
+      "statement_tex": "有界関数 $f:Q\\to\\R$ について\n\\[\\begin{aligned}\nU(f,P)&=\\sum_{J\\in P}(\\sup_J f)|J|,\\\\\nL(f,P)&=\\sum_{J\\in P}(\\inf_J f)|J|.\n\\end{aligned}\\]\n$\\inf_P U(f,P)=\\sup_P L(f,P)$ のとき可積分といい，共通値を $\\int_Q f(x)\\dd x$ とする．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 293,
-        "last_line": 295
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 567,
+        "last_line": 572
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -3333,10 +4496,11 @@
         "boxint"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 296,
-        "last_line": 296,
-        "evidence_last_line": 297
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 573,
+        "last_line": 573,
+        "evidence_last_line": 574
       },
       "explicit_ref_labels": [
         "darb",
@@ -3379,9 +4543,10 @@
       "statement_tex": "有界集合 $E\\subset\\R^n$ が任意の $\\varepsilon>0$ に対して体積の総和が $\\varepsilon$ 未満である有限個の閉矩形で覆われるとき，$E$ をJordan零集合という．閉矩形はわずかに拡大できるので，開矩形での有限被覆を要求しても同値である．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 298,
-        "last_line": 298
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 575,
+        "last_line": 575
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -3403,10 +4568,11 @@
         "nullproperties"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 299,
-        "last_line": 299,
-        "evidence_last_line": 300
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 576,
+        "last_line": 576,
+        "evidence_last_line": 577
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -3424,12 +4590,13 @@
       "title": "Jordan可測集合",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "有界集合 $E\\subset\\R^n$ を含む矩形 $Q$ 上で指示関数 $\\chi_E$ が可積分であるとき $E$ はJordan可測という．$\\vol(E)=\\int_Q\\chi_E$ をJordan体積と呼ぶ．$f:E\\to\\R$ が有界なら $Q\\setminus E$ で0と延長して可積分な場合に $\\int_E f$ を定義する．定理\\ref{boxint}の分割加法性から十分大きい $Q$ の選択に依存しない．",
+      "statement_tex": "有界集合 $E\\subset\\R^n$ を含む矩形 $Q$ 上で指示関数（$E$ 上で1，それ以外で0をとる関数）$\\chi_E$ が可積分であるとき $E$ はJordan可測という．$\\vol(E)=\\int_Q\\chi_E$ をJordan体積と呼ぶ．$f:E\\to\\R$ が有界なら $Q\\setminus E$ で0と延長して可積分な場合に $\\int_E f$ を定義する．定理\\ref{boxint}の分割加法性から十分大きい $Q$ の選択に依存しない．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 301,
-        "last_line": 301
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 578,
+        "last_line": 578
       },
       "explicit_ref_labels": [
         "boxint"
@@ -3458,10 +4625,11 @@
         "jordan"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 302,
-        "last_line": 302,
-        "evidence_last_line": 304
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 579,
+        "last_line": 579,
+        "evidence_last_line": 589
       },
       "explicit_ref_labels": [
         "compact",
@@ -3470,7 +4638,7 @@
       "prior_knowledge_ids": [
         "CAL1-T-9.2"
       ],
-      "proof_or_solution_tex": "$E$ を内部に含む大きい矩形をとる．Darboux条件を満たす分割では $\\chi_E$ の振幅が1である小矩形の体積の総和が任意に小さい．境界点は少なくとも一つのこのような小矩形に属する．実際，点を含む全小矩形の指示関数がそれぞれ一定なら，共通の点での値は一致し，点の近傍で一定となるからである．従って境界は零集合である．逆に境界を総体積 $\\varepsilon$ 未満の開矩形の有限和 $O$ で覆う．境界は閉有界なので，十分細かい格子で境界と交わる小矩形はすべて $O$ に含まれる（定理\\ref{compact}による距離の議論）．$\\chi_E$ の振幅が1の小矩形は境界に交わる．これは矩形が線分で結ばれた集合であり，境界を避ければ指示関数が局所的に一定，線分上で一定となるからである（微分積分学 I 定理9.2）．よって総体積は $\\varepsilon$ 以下（矩形の端点で共通細分して比較する）．Darboux条件が成立する．\n閉包・内部との差は境界に含まれる．零集合の指示関数の積分は0である（分割を有限被覆に合わせ，上和を任意に小さくする．被覆矩形の境界に接する小矩形はさらに薄い帯で処理できる）．有限集合演算は指示関数の和・積・差に帰着し，定理\\ref{boxint}によって可測性と有限加法性を得る．",
+      "proof_or_solution_tex": "$E$ を内部に含む大きい矩形をとる．Darboux条件を満たす分割では $\\chi_E$ の振幅が1である小矩形の体積の総和が任意に小さい．境界点は少なくとも一つのこのような小矩形に属する．実際，点を含む全小矩形の指示関数がそれぞれ一定なら，共通の点での値は一致し，点の近傍で一定となるからである．従って境界は零集合である．逆に境界を総体積 $\\varepsilon$ 未満の開矩形の有限和 $O$ で覆う．境界は閉有界なので，十分細かい格子で境界と交わる小矩形はすべて $O$ に含まれる（定理\\ref{compact}による距離の議論）．$\\chi_E$ の振幅が1の小矩形は境界に交わる．これは矩形が線分で結ばれた集合であり，境界を避ければ指示関数が局所的に一定，線分上で一定となるからである（微分積分学 I 定理9.2）．よって総体積は $\\varepsilon$ 以下（矩形の端点で共通細分して比較する）．Darboux条件が成立する．\nJordan零集合 $N$ の閉包も零集合であり，$\\partial N\\subset\\overline N$ なので境界判定から $N$ は可測である．$\\overline N$ を総体積 $\\varepsilon$ 未満の開矩形の有限和 $O$ で覆う．閉有界性により十分細かい分割のうち $N$ と交わる小矩形は全て $O$ 内に含まれる．従って $\\chi_N$ の上和は $\\varepsilon$ 以下となり，$\\vol(N)=0$ である．\n\n可測集合 $A,B$ に対し\n\\[\\begin{aligned}\n\\chi_{A\\cap B}&=\\chi_A\\chi_B,\\\\\n\\chi_{A\\cup B}&=\\chi_A+\\chi_B-\\chi_A\\chi_B,\\\\\n\\chi_{A\\setminus B}&=\\chi_A-\\chi_A\\chi_B.\n\\end{aligned}\\]\n定理\\ref{boxint}よりこれらの集合も可測であり，互いに素なら体積は加法的である．有限個の場合は帰納法による．また $\\overline E\\setminus E$ と $E\\setminus E^\\circ$ は境界に含まれる零集合なので，可測性と体積の一致が従う．",
       "explicit_refs": [
         {
           "label": "compact",
@@ -3498,14 +4666,15 @@
         "jordancont"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 305,
-        "last_line": 305,
-        "evidence_last_line": 306
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 590,
+        "last_line": 590,
+        "evidence_last_line": 594
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "境界の開矩形有限被覆 $O$ の総体積を任意に小さくする．$K=\\overline E\\setminus O$ は閉有界で $E$ に含まれるから $f|_K$ は一様連続．境界を覆う開矩形の少し小さい有限被覆を用意し，十分細かい格子において小さい被覆と交わる小矩形を $O$ 内に収める．それらの総体積は小さく，振幅は $2\\sup_E|f|$ 以下．他の小矩形は境界を避けるため全体が $E$ の内側または外側にあり，内側のものは小さい被覆の外の閉有界部分における一様連続性を使って振幅を小さくできる．Darboux条件より結論を得る．",
+      "proof_or_solution_tex": "境界の開矩形有限被覆 $O$ の総体積を任意に小さくする．境界の閉有界性と有限被覆性により，境界を含み閉包が $O$ 内にある開矩形の有限和 $O'$ を選べる．$K=\\overline E\\setminus O'$ は閉有界で $E$ に含まれるから $f|_K$ は一様連続である．格子を十分細かくして $O'$ と交わる小矩形を全て $O$ 内に収める．それらの総体積は小さく，零延長の振幅は $2\\sup_E|f|$ 以下である．他の小矩形は境界を避けるため全体が $E$ の内側または外側にあり，内側のものは $K$ に含まれるので一様連続性を用いて振幅を小さくできる．Darboux条件より結論を得る．\n\n誤差の大きさを定量的に書く．$|f|\\le M$，全体を含む閉矩形を $Q$ とし，$O$ の体積の総和を $\\delta$ 未満にする．$O'$ と交わる小矩形の寄与は $2M\\delta$ 以下である．それ以外では $K$ 上の一様連続性から振幅を任意の $\\eta>0$ 以下にできるので，零延長の上下和の差は $2M\\delta+\\eta|Q|$ 以下となる．先に $\\delta$，次に $\\eta$ を選べば判定条件が成立する．",
       "explicit_refs": []
     },
     {
@@ -3522,10 +4691,11 @@
       "statement_tex": "閉矩形 $Q\\subset\\R^{n-1}$ 上の連続関数 $g$ のグラフは $\\R^n$ のJordan零集合であることを示せ．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 307,
-        "last_line": 307,
-        "evidence_last_line": 308
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 595,
+        "last_line": 595,
+        "evidence_last_line": 596
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -3546,9 +4716,10 @@
       "statement_tex": "有界な集合 $A,B$ について $\\partial(A\\cup B)\\subset\\partial A\\cup\\partial B$ を示せ．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 309,
-        "last_line": 309
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 597,
+        "last_line": 597
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -3568,9 +4739,10 @@
       "statement_tex": "$[0,1]^n\\cap\\Q^n$ がJordan可測でないことを示せ．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 310,
-        "last_line": 310
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 598,
+        "last_line": 598
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -3592,16 +4764,17 @@
         "fubini"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 313,
-        "last_line": 315,
-        "evidence_last_line": 318
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 603,
+        "last_line": 605,
+        "evidence_last_line": 611
       },
       "explicit_ref_labels": [
         "boxint"
       ],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "$Q,R$ の分割を $P,S$ とする．小矩形 $I\\in P,J\\in S$ での上限・下限を $M_{IJ},m_{IJ}$ とおく．任意の $x\\in I$ に対して\n\\[\\sum_{J\\in S}m_{IJ}|J|\\le g(x)\\le\\sum_{J\\in S}M_{IJ}|J|.\\]\n従って $L(f,P\\times S)\\le L(g,P)\\le U(g,P)\\le U(f,P\\times S)$．$f$ の可積分性から外側の差を任意に小さくできるので $g$ は可積分であり，積分値も一致する．連続な場合の各切片の可積分性は定理\\ref{boxint}による．",
+      "proof_or_solution_tex": "$Q,R$ の分割を $P,S$ とする．小矩形 $I\\in P,J\\in S$ での上限・下限を $M_{IJ},m_{IJ}$ とおく．任意の $x\\in I$ に対して\n\\[\\sum_{J\\in S}m_{IJ}|J|\\le g(x)\\le\\sum_{J\\in S}M_{IJ}|J|.\\]\n従って $L(f,P\\times S)\\le L(g,P)\\le U(g,P)\\le U(f,P\\times S)$．$f$ の可積分性から外側の差を任意に小さくできるので $g$ は可積分であり，積分値も一致する．連続な場合の各切片の可積分性は定理\\ref{boxint}による．\n\n上の連鎖不等式により $U(g,P)-L(g,P)\\le U(f,P\\times S)-L(f,P\\times S)$ である．また $f$ と $g$ の積分はともに $[L(f,P\\times S),U(f,P\\times S)]$ に入る．任意に短いこの区間が存在するので両積分は一致する．切片がすべて可積分という仮定は $g$ を全ての $x$ で定義するために用いている．",
       "explicit_refs": [
         {
           "label": "boxint",
@@ -3625,10 +4798,11 @@
         "fubinijordan"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 319,
-        "last_line": 321,
-        "evidence_last_line": 322
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 612,
+        "last_line": 614,
+        "evidence_last_line": 615
       },
       "explicit_ref_labels": [
         "jordancont",
@@ -3663,10 +4837,11 @@
         "between"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 323,
-        "last_line": 325,
-        "evidence_last_line": 326
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 616,
+        "last_line": 618,
+        "evidence_last_line": 619
       },
       "explicit_ref_labels": [
         "nullproperties",
@@ -3699,16 +4874,17 @@
       "statement_tex": "$E=\\{(x,y):0\\le y\\le x\\le1\\}$ に対し $\\int_E xy\\dd(x,y)$ を二通りの累次積分で求めよ．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 333,
-        "last_line": 333,
-        "evidence_last_line": 337
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 626,
+        "last_line": 626,
+        "evidence_last_line": 634
       },
       "explicit_ref_labels": [
         "between"
       ],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "命題\\ref{between}によって\n\\[\\int_0^1\\int_0^x xy\\dd y\\dd x=\\int_0^1\\frac{x^3}2\\dd x=\\frac18,\\qquad\n\\int_0^1\\int_y^1 xy\\dd x\\dd y=\\int_0^1\\frac{y(1-y^2)}2\\dd y=\\frac18.\\]",
+      "proof_or_solution_tex": "命題\\ref{between}によって\n\\[\\begin{aligned}\n\\int_0^1\\int_0^x xy\\dd y\\dd x\n&=\\int_0^1\\frac{x^3}2\\dd x=\\frac18,\\\\\n\\int_0^1\\int_y^1 xy\\dd x\\dd y\n&=\\int_0^1\\frac{y(1-y^2)}2\\dd y=\\frac18.\n\\end{aligned}\\]",
       "explicit_refs": [
         {
           "label": "between",
@@ -3730,10 +4906,11 @@
       "statement_tex": "$E=\\{(x,y,z):0\\le z\\le1,\\ 0\\le x,y\\le1-z\\}$ の体積を求めよ．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 338,
-        "last_line": 338,
-        "evidence_last_line": 339
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 635,
+        "last_line": 635,
+        "evidence_last_line": 636
       },
       "explicit_ref_labels": [
         "fubinijordan"
@@ -3761,9 +4938,10 @@
       "statement_tex": "$\\int_0^1\\int_{x^2}^1 f(x,y)\\dd y\\dd x$ を逆順で表せ（$f$ は連続）．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 340,
-        "last_line": 340
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 637,
+        "last_line": 637
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -3780,15 +4958,71 @@
       "title": "積の積分",
       "title_origin": "source",
       "status": "exercise_unsolved",
-      "statement_tex": "連続関数 $f:Q\\to\\R,g:R\\to\\R$ に対し $\\int_{Q\\times R}f(x)g(y)\\dd(x,y)=(\\int_Qf)(\\int_Rg)$ を示せ．",
+      "statement_tex": "連続関数 $f:Q\\to\\R,g:R\\to\\R$ に対し\n\\[\\int_{Q\\times R}f(x)g(y)\\dd(x,y)\n=\\left(\\int_Qf\\right)\\left(\\int_Rg\\right)\\]\nを示せ．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 341,
-        "last_line": 341
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 638,
+        "last_line": 641
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "CAL2-P-12.8",
+      "course_id": "CAL2",
+      "semester": 2,
+      "lecture": 12,
+      "number": "12.8",
+      "kind": "命題",
+      "environment": "pr",
+      "title": "矩形上のベクトル値積分",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "矩形上で各成分がRiemann可積分なベクトル値関数の積分を成分ごとに定義する．積分は線形であり，ノルムが可積分なら $\\norm{\\int_E f}\\le\\int_E\\norm f$ が成立する．累次積分の定理もその仮定の下で各成分に成立する．",
+      "tex_labels": [],
+      "source": {
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 647,
+        "last_line": 647,
+        "evidence_last_line": 648
+      },
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "各成分に矩形積分の性質と定理\\ref{fubini}を適用する．ノルム評価は矩形分割のRiemann和の三角不等式と極限から従う．Jordan可測集合 $E$ 上の場合は矩形への零延長を用いる．",
+      "explicit_ref_labels": [
+        "fubini"
+      ],
+      "explicit_refs": [
+        {
+          "label": "fubini",
+          "target": "CAL2-T-12.1"
+        }
+      ]
+    },
+    {
+      "id": "CAL2-Q-12.9",
+      "course_id": "CAL2",
+      "semester": 2,
+      "lecture": 12,
+      "number": "12.9",
+      "kind": "問",
+      "environment": "problem",
+      "title": "パラメータ積分と高階微分",
+      "title_origin": "source",
+      "status": "exercise_unsolved",
+      "statement_tex": "開集合 $U\\subset\\R^n$ 上で $g(x,t)$ の $x$ に関する $k$ 階までの偏導関数が $U\\times[a,b]$ 上連続なら，$\\int_a^b g(x,t)\\dd t$ が $C^k$ 級で，各偏導関数を積分記号内で計算できることを示せ．",
+      "tex_labels": [],
+      "source": {
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 649,
+        "last_line": 649
+      },
+      "prior_knowledge_ids": [],
+      "explicit_ref_labels": [],
       "explicit_refs": []
     },
     {
@@ -3805,9 +5039,10 @@
       "statement_tex": "$f:U\\subset\\R^n\\to\\R^n$ が微分可能なとき $J_f^{\\det}(x)=\\det Df(x)$ をJacobi行列式と呼ぶ．開集合 $U,V$ の間の全単射で，自身と逆写像がともに $C^1$ 級であるものを $C^1$ 級微分同相という．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 345,
-        "last_line": 345
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 656,
+        "last_line": 656
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -3829,10 +5064,11 @@
         "nullimage"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 346,
-        "last_line": 346,
-        "evidence_last_line": 347
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 657,
+        "last_line": 657,
+        "evidence_last_line": 658
       },
       "explicit_ref_labels": [
         "nullproperties",
@@ -3872,10 +5108,11 @@
         "jordanimage"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 348,
-        "last_line": 348,
-        "evidence_last_line": 349
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 659,
+        "last_line": 659,
+        "evidence_last_line": 660
       },
       "explicit_ref_labels": [
         "compactcont",
@@ -3915,10 +5152,11 @@
         "linearvolume"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 350,
-        "last_line": 352,
-        "evidence_last_line": 357
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 661,
+        "last_line": 663,
+        "evidence_last_line": 670
       },
       "explicit_ref_labels": [
         "fubinijordan",
@@ -3930,7 +5168,7 @@
         "LIN1-T-4.5",
         "LIN1-T-14.1"
       ],
-      "proof_or_solution_tex": "まず閉矩形 $Q$ の像について示す．Gauss消去法（線形代数学 I 定理4.5）により $A$ は行の交換，非零倍，他の行の倍の加算に対応する基本行列の積である．これらが平行体に作用すると再び平行体である．平行体は有限個の一次不等式で定義され，境界は有限個の超平面に含まれるからJordan可測である．各超平面は非零係数のある座標について解いて有界部分をグラフで覆えば零集合となる（第11回の例題）．\n座標の交換は矩形分割を交換するので体積を保存する．一座標の $c$ 倍は，その座標に平行な切片の長さを $|c|$ 倍する．一座標に他の座標の $c$ 倍を加える操作は，残りの座標を固定した切片を平行移動するので長さを保存する．平行体の各切片は閉区間または空集合である．系\\ref{fubinijordan}を指示関数に適用すれば，体積の倍率は順に $1,|c|,1$ である．これらは基本行列の行列式の絶対値に等しい（線形代数学 I 第14回）．積公式（線形代数学 I 定理14.1）により矩形の主張が従う．\n一般の $E$ について，Darboux条件により内側・外側の有限個の格子小矩形の和 $E_-\\subset E\\subset E_+$ を選び $\\vol(E_+)-\\vol(E_-)<\\varepsilon$ とできる．内側は全体が $E$ に含まれる小矩形，外側は $E$ と交わる小矩形の和である．各矩形の像の重複は境界の像に限られ，命題\\ref{nullimage}により零集合である．系\\ref{jordanimage}で各像は可測であり，有限加法性を使うと\n\\[|\\det A|\\vol(E_-)\\le\\vol(AE)\\le|\\det A|\\vol(E_+).\\]\n$\\varepsilon$ を任意に小さくして結論を得る．",
+      "proof_or_solution_tex": "まず閉矩形 $Q$ の像について示す．Gauss消去法（線形代数学 I 定理4.5）により $A$ は行の交換，非零倍，他の行の倍の加算に対応する基本行列の積である．これらが平行体に作用すると再び平行体である．平行体は有限個の一次不等式で定義され，境界は有限個の超平面に含まれるからJordan可測である．各超平面は非零係数のある座標について解いて有界部分をグラフで覆えば零集合となる（第11回の例題）．\n座標の交換は矩形分割を交換するので体積を保存する．一座標の $c$ 倍は，その座標に平行な切片の長さを $|c|$ 倍する．一座標に他の座標の $c$ 倍を加える操作は，残りの座標を固定した切片を平行移動するので長さを保存する．平行体の各切片は閉区間または空集合である．系\\ref{fubinijordan}を指示関数に適用すれば，体積の倍率は順に $1,|c|,1$ である．これらは基本行列の行列式の絶対値に等しい（線形代数学 I 第14回）．積公式（線形代数学 I 定理14.1）により矩形の主張が従う．\n一般の $E$ について，Darboux条件により内側・外側の有限個の格子小矩形の和 $E_-\\subset E\\subset E_+$ を選び $\\vol(E_+)-\\vol(E_-)<\\varepsilon$ とできる．内側は全体が $E$ に含まれる小矩形，外側は $E$ と交わる小矩形の和である．各矩形の像の重複は境界の像に限られ，命題\\ref{nullimage}により零集合である．系\\ref{jordanimage}で各像は可測であり，有限加法性を使うと\n\\[|\\det A|\\vol(E_-)\\le\\vol(AE)\\le|\\det A|\\vol(E_+).\\]\n$\\varepsilon$ を任意に小さくして結論を得る．\n\n最後に辺 $v_1,\\ldots,v_n$ を列とする行列を $A$ とすれば平行体は $A[0,1]^n$ である．$A$ が可逆なら公式からJordan体積は $|\\det A|$ である．特異なら像は真の線形部分空間に含まれ，その部分空間を含む超平面の有界部分は連続な一次関数のグラフに含まれるのでJordan零集合である．この場合も体積は $0=|\\det A|$ となる．線形代数学 I の平行体の体積公式により幾何学的体積と一致する．",
       "explicit_refs": [
         {
           "label": "fubinijordan",
@@ -3962,10 +5200,11 @@
         "localvol"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 358,
-        "last_line": 360,
-        "evidence_last_line": 361
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 671,
+        "last_line": 673,
+        "evidence_last_line": 682
       },
       "explicit_ref_labels": [
         "mvvec",
@@ -3973,7 +5212,7 @@
         "linearvolume"
       ],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "$g(x)=A^{-1}(f(x)-f(a))$ とおけば $g(a)=0$ であり，定理\\ref{mvvec}を $g(x)-(x-a)$ に適用すると $\\norm{g(x)-(x-a)}\\le\\eta\\norm{x-a}\\le\\eta\\sqrt n s/2$．従って $g(Q)$ は中心0，一辺 $(1+\\sqrt n\\eta)s$ の立方体に含まれる．系\\ref{jordanimage}および定理\\ref{linearvolume}から主張を得る．平行移動が体積を保存することは分割を平行移動すれば従う．",
+      "proof_or_solution_tex": "$g(x)=A^{-1}(f(x)-f(a))$ とおけば $g(a)=0$ であり，定理\\ref{mvvec}を $g(x)-(x-a)$ に適用すると $\\norm{g(x)-(x-a)}\\le\\eta\\norm{x-a}\\le\\eta\\sqrt n s/2$．従って $g(Q)$ は中心0，一辺 $(1+\\sqrt n\\eta)s$ の立方体に含まれる．系\\ref{jordanimage}および定理\\ref{linearvolume}から主張を得る．平行移動が体積を保存することは分割を平行移動すれば従う．\n\nこの評価で必要な正規化は像の各座標の誤差を一様に制御するためのものである．各 $x\\in Q$ に対して\n\\[\n |g_j(x)|\\le |x_j-a_j|+\\norm{g(x)-(x-a)}\n \\le \\frac{s}{2}(1+\\sqrt n\\eta).\n\\]\n従って $g(Q)$ を含む立方体の体積が $(1+\\sqrt n\\eta)^n s^n$ 以下となり，最後に $A$ による体積の倍率 $|\\det A|$ を掛ける．",
       "explicit_refs": [
         {
           "label": "mvvec",
@@ -4003,9 +5242,10 @@
       "statement_tex": "$\\det A=0$ なら任意の有界集合 $E$ の像 $AE$ はJordan零集合であることを示せ．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 369,
-        "last_line": 369
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 690,
+        "last_line": 690
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -4025,9 +5265,10 @@
       "statement_tex": "可算集合であってもJordan零集合とは限らないことを示せ．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 370,
-        "last_line": 370
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 691,
+        "last_line": 691
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -4049,10 +5290,11 @@
         "volumeformula"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 373,
-        "last_line": 375,
-        "evidence_last_line": 385
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 696,
+        "last_line": 698,
+        "evidence_last_line": 711
       },
       "explicit_ref_labels": [
         "compact",
@@ -4063,7 +5305,7 @@
       "prior_knowledge_ids": [
         "LIN1-T-14.1"
       ],
-      "proof_or_solution_tex": "まず上からの不等式を示す．$\\overline E$ を含み $U$ 内に収まる近傍上で，十分小さい格子立方体 $Q$ のうち $E$ と交わるものを考える．厳密には $\\overline E$ を覆う有限個の閉球を $U$ 内にとり，少し小さい開球で覆えるように選ぶ．その有限和を $K$ とする．十分細かい格子の $Q$ は $K$ 内に含まれる（定理\\ref{compact}）．$Df$ と $(Df)^{-1}$ は $K$ 上連続なので一様連続・有界である．任意の $\\eta>0$ に対し格子を十分細かくすれば，$a_Q$ を $Q$ の中心として\n\\[\\sup_{x\\in Q}\\opnorm{Df(a_Q)^{-1}(Df(x)-Df(a_Q))}\\le\\eta.\\]\n命題\\ref{localvol}と有限劣加法性により\n\\[\\vol(f(E))\\le (1+\\sqrt n\\eta)^n\\sum_{Q\\cap E\\ne\\varnothing}|\\det Df(a_Q)|\\,|Q|.\\]\n右辺の和は格子を細かくすると $\\int_E |\\det Df|$ に収束する．実際 $E$ の内側の立方体では連続な行列式のRiemann和であり，境界と交わる立方体の総体積は定理\\ref{jordan}の証明により0に近づき，行列式は有界である．従って $\\eta\\downarrow0$ により上からの不等式を得る．\n下からの不等式には逆写像を使う．$E$ の内側に含まれる格子立方体 $Q$ に対して上の不等式を $g=f^{-1}$ と $f(Q)$ に適用する．系\\ref{jordanimage}によりこの像はJordan可測で，閉包は $V$ に含まれる．連鎖律から $|\\det Dg(f(x))|=1/|\\det Df(x)|$ である（線形代数学 I 定理14.1）．従って\n\\[|Q|\\le\\int_{f(Q)}|\\det Dg|\\le\\frac{\\vol(f(Q))}{\\inf_Q |\\det Df|}.\\]\n分母は正である．異なる $Q$ の像の重複は境界の像に限られ零体積だから，有限加法性により\n\\[\\vol(f(E))\\ge\\sum_{Q\\subset E}(\\inf_Q |\\det Df|)|Q|.\\]\n右辺は同じRiemann和の議論で $\\int_E |\\det Df|$ に収束する．上下の評価を合わせる．",
+      "proof_or_solution_tex": "まず上からの不等式を示す．$\\overline E$ を含み $U$ 内に収まる近傍上で，十分小さい格子立方体 $Q$ のうち $E$ と交わるものを考える．厳密には $\\overline E$ を覆う有限個の閉球を $U$ 内にとり，少し小さい開球で覆えるように選ぶ．その有限和を $K$ とする．十分細かい格子の $Q$ は $K$ 内に含まれる（定理\\ref{compact}）．$Df$ と $(Df)^{-1}$ は $K$ 上連続なので一様連続・有界である．任意の $\\eta>0$ に対し格子を十分細かくすれば，$a_Q$ を $Q$ の中心として\n\\[\\sup_{x\\in Q}\\opnorm{Df(a_Q)^{-1}(Df(x)-Df(a_Q))}\\le\\eta.\\]\n命題\\ref{localvol}と有限劣加法性により\n\\[\\vol(f(E))\\le (1+\\sqrt n\\eta)^n\\sum_{Q\\cap E\\ne\\varnothing}|\\det Df(a_Q)|\\,|Q|.\\]\n右辺の和は格子を細かくすると $\\int_E |\\det Df|$ に収束する．実際 $E$ の内側の立方体では連続な行列式のRiemann和であり，境界と交わる立方体の総体積は定理\\ref{jordan}の証明により0に近づき，行列式は有界である．従って $\\eta\\downarrow0$ により上からの不等式を得る．\n下からの不等式には逆写像を使う．$E$ の内側に含まれる格子立方体 $Q$ に対して上の不等式を $g=f^{-1}$ と $f(Q)$ に適用する．系\\ref{jordanimage}によりこの像はJordan可測で，閉包は $V$ に含まれる．連鎖律から $|\\det Dg(f(x))|=1/|\\det Df(x)|$ である（線形代数学 I 定理14.1）．従って\n\\[|Q|\\le\\int_{f(Q)}|\\det Dg|\\le\\frac{\\vol(f(Q))}{\\inf_Q |\\det Df|}.\\]\n分母は正である．異なる $Q$ の像の重複は境界の像に限られ零体積だから，有限加法性により\n\\[\\vol(f(E))\\ge\\sum_{Q\\subset E}(\\inf_Q |\\det Df|)|Q|.\\]\n右辺は同じRiemann和の議論で $\\int_E |\\det Df|$ に収束する．上下の評価を合わせる．\n\n上からの評価の極限において，境界に交わる立方体の総体積を $b_s$ と書くと $b_s\\to0$ である．$|\\det Df|$ の上界を $M$ とし，内側の立方体上の最大振幅を $\\omega_s$ とすれば一様連続性により $\\omega_s\\to0$ である．従って内側の和と積分との差は $\\omega_s$ と全体の有界な体積の積以下であり，境界に由来する差は高々 $2Mb_s$ である．下からの評価に現れる下限の和にも同じ評価を適用できる．",
       "explicit_refs": [
         {
           "label": "compact",
@@ -4099,10 +5341,11 @@
         "change"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 386,
-        "last_line": 388,
-        "evidence_last_line": 392
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 712,
+        "last_line": 714,
+        "evidence_last_line": 718
       },
       "explicit_ref_labels": [
         "volumeformula",
@@ -4147,10 +5390,11 @@
         "polar"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 393,
-        "last_line": 397,
-        "evidence_last_line": 398
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 719,
+        "last_line": 723,
+        "evidence_last_line": 724
       },
       "explicit_ref_labels": [
         "localopen",
@@ -4188,10 +5432,11 @@
       "statement_tex": "$x=r\\sin\\phi\\cos\\theta,y=r\\sin\\phi\\sin\\theta,z=r\\cos\\phi$ ($r>0,0<\\phi<\\pi,0<\\theta<2\\pi$) のJacobi行列式の絶対値を求めよ．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 399,
-        "last_line": 399,
-        "evidence_last_line": 400
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 725,
+        "last_line": 725,
+        "evidence_last_line": 726
       },
       "explicit_ref_labels": [
         "localopen"
@@ -4221,9 +5466,10 @@
       "statement_tex": "楕円領域 $x^2/a^2+y^2/b^2\\le1$ ($a,b>0$) の面積を単位円板の面積を用いて表せ．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 401,
-        "last_line": 401
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 727,
+        "last_line": 727
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -4243,9 +5489,10 @@
       "statement_tex": "$E=-E$ で $h(-x)=-h(x)$ なら $\\int_Eh=0$ であることを変数変換公式から示せ．ただし $E$ は有界Jordan可測，$h$ は有界連続とする．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 402,
-        "last_line": 402
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 728,
+        "last_line": 728
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -4267,10 +5514,11 @@
         "diskpolar"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 405,
-        "last_line": 407,
-        "evidence_last_line": 408
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 733,
+        "last_line": 735,
+        "evidence_last_line": 736
       },
       "explicit_ref_labels": [
         "boxint",
@@ -4305,10 +5553,11 @@
         "radial"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 409,
-        "last_line": 411,
-        "evidence_last_line": 412
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 737,
+        "last_line": 739,
+        "evidence_last_line": 740
       },
       "explicit_ref_labels": [
         "diskpolar"
@@ -4338,10 +5587,11 @@
         "gaussian"
       ],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 413,
-        "last_line": 413,
-        "evidence_last_line": 418
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 741,
+        "last_line": 741,
+        "evidence_last_line": 749
       },
       "explicit_ref_labels": [
         "fubini",
@@ -4350,7 +5600,7 @@
       "prior_knowledge_ids": [
         "CAL1-T-3.5"
       ],
-      "proof_or_solution_tex": "$x\\ge1$ では $e^{-x^2}\\le e^{-x}$ である．第3回の比較判定と指数関数の微分公式により両端の広義積分が収束する．$I_R=\\int_{-R}^R e^{-x^2}\\dd x$ とおくと定理\\ref{fubini}より\n\\[I_R^2=\\int_{[-R,R]^2}e^{-x^2-y^2}\\dd(x,y).\\]\n$D_R\\subset[-R,R]^2\\subset D_{\\sqrt2 R}$ であり，非負関数の積分は順序を保存する．系\\ref{radial}と基本定理 II から\n\\[\\int_{D_R}e^{-x^2-y^2}\\dd(x,y)=2\\pi\\int_0^R e^{-r^2}r\\dd r=\\pi(1-e^{-R^2}).\\]\nゆえに $\\pi(1-e^{-R^2})\\le I_R^2\\le\\pi(1-e^{-2R^2})$．$R\\to\\infty$ で挟撃の原理（微分積分学 I 定理3.5）により $I_R^2\\to\\pi$．$I_R>0$ なので極限は $\\sqrt\\pi$ となる．無限領域の変数変換やLebesgue積分を仮定していない．",
+      "proof_or_solution_tex": "$x\\ge1$ では $e^{-x^2}\\le e^{-x}$ である．第3回の比較判定と指数関数の微分公式により両端の広義積分が収束する．$I_R=\\int_{-R}^R e^{-x^2}\\dd x$ とおくと定理\\ref{fubini}より\n\\[I_R^2=\\int_{[-R,R]^2}e^{-x^2-y^2}\\dd(x,y).\\]\n$D_R\\subset[-R,R]^2\\subset D_{\\sqrt2 R}$ であり，非負関数の積分は順序を保存する．系\\ref{radial}と基本定理 II から\n\\[\\int_{D_R}e^{-x^2-y^2}\\dd(x,y)=2\\pi\\int_0^R e^{-r^2}r\\dd r=\\pi(1-e^{-R^2}).\\]\nゆえに $\\pi(1-e^{-R^2})\\le I_R^2\\le\\pi(1-e^{-2R^2})$．$R\\to\\infty$ で挟撃の原理（微分積分学 I 定理3.5）により $I_R^2\\to\\pi$．$I_R>0$ なので極限は $\\sqrt\\pi$ となる．無限領域の変数変換やLebesgue積分を仮定していない．\n\n非負性は円板と正方形の包含関係から積分の不等式を得るために必要である．また $I_R$ 自身は既に広義積分の収束により極限 $I$ をもつ．したがって $I^2=\\pi$ となり，$I\\ge0$ と合わせて符号が確定する．この計算では二つの無限積分を直接交換していない．",
       "explicit_refs": [
         {
           "label": "fubini",
@@ -4376,17 +5626,18 @@
       "statement_tex": "半径 $R$ の三次元球の体積を求めよ．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 424,
-        "last_line": 424,
-        "evidence_last_line": 427
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 755,
+        "last_line": 755,
+        "evidence_last_line": 760
       },
       "explicit_ref_labels": [
         "fubinijordan",
         "radial"
       ],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "球面は上下二つの連続グラフであり，これらは閉矩形上に $\\pm\\sqrt{\\max(0,R^2-x^2-y^2)}$ と連続延長できるためJordan零集合である．高さ $z$ の切片は半径 $\\sqrt{R^2-z^2}$ の円板であるから系\\ref{fubinijordan}と系\\ref{radial}により\n\\[\\vol(B_R)=\\int_{-R}^R\\pi(R^2-z^2)\\dd z=\\frac{4\\pi}3R^3.\\]",
+      "proof_or_solution_tex": "球面は上下二つの連続グラフであり，これらは閉矩形上の連続関数\n\\[\\pm\\sqrt{\\max(0,R^2-x^2-y^2)}\\]\nのグラフに含まれるためJordan零集合である．高さ $z$ の切片は半径 $\\sqrt{R^2-z^2}$ の円板であるから系\\ref{fubinijordan}と系\\ref{radial}により\n\\[\\vol(B_R)=\\int_{-R}^R\\pi(R^2-z^2)\\dd z=\\frac{4\\pi}3R^3.\\]",
       "explicit_refs": [
         {
           "label": "fubinijordan",
@@ -4412,10 +5663,11 @@
       "statement_tex": "$a>0,ac-b^2>0$ とし $q(x,y)=ax^2+2bxy+cy^2$ とする．$[-R,R]^2$ 上の $e^{-q}$ の積分の $R\\to\\infty$ における極限を求めよ．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 428,
-        "last_line": 428,
-        "evidence_last_line": 429
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 761,
+        "last_line": 761,
+        "evidence_last_line": 762
       },
       "explicit_ref_labels": [
         "opest",
@@ -4453,9 +5705,10 @@
       "statement_tex": "$x^2/a^2+y^2/b^2+z^2/c^2\\le1$ ($a,b,c>0$) の体積を求めよ．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 430,
-        "last_line": 430
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 763,
+        "last_line": 763
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -4475,16 +5728,59 @@
       "statement_tex": "$\\alpha>0$ に対し $\\int_\\R e^{-\\alpha x^2}\\dd x$ を求めよ．また部分積分を用い $\\int_\\R x^2e^{-\\alpha x^2}\\dd x$ を求めよ．",
       "tex_labels": [],
       "source": {
-        "path": "lectures/CAL2/main.tex",
-        "first_line": 431,
-        "last_line": 431
+        "path": "verification/drafts/CAL2-next/main.tex",
+        "blob_sha": "a7172273b61fee3046a5b49f2e181575a3c300a6",
+        "first_line": 764,
+        "last_line": 764
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
       "explicit_refs": []
     }
   ],
-  "unnumbered_selected": [
+  "explicit_prior_knowledge_ids": [
+    "CAL1-A-2.2",
+    "CAL1-T-9.1",
+    "CAL1-T-10.5",
+    "CAL1-C-2.6",
+    "CAL1-W-8.8",
+    "CAL1-T-3.5",
+    "CAL1-T-12.4",
+    "CAL1-T-9.2",
+    "CAL1-T-11.6",
+    "LIN1-D-12.1",
+    "CAL1-T-11.5",
+    "CAL1-C-12.6",
+    "CAL1-T-11.7",
+    "CAL1-T-6.2",
+    "CAL1-P-2.3",
+    "CAL1-W-6.8",
+    "CAL1-W-3.6",
+    "CAL1-T-4.2",
+    "CAL1-D-6.4",
+    "CAL1-T-6.5",
+    "CAL1-T-5.4",
+    "SET-A-13.2",
+    "CAL1-P-8.2",
+    "CAL1-T-8.4",
+    "LIN1-C-12.5",
+    "LIN1-D-11.3",
+    "LIN1-T-11.4",
+    "LIN1-T-12.3",
+    "CAL1-C-12.7",
+    "LIN1-D-13.1",
+    "LIN1-T-14.1",
+    "LIN1-T-14.7",
+    "CAL1-T-14.2",
+    "CAL1-P-12.2",
+    "LIN1-C-10.3",
+    "LIN1-T-15.4",
+    "SET-T-9.6",
+    "LIN1-T-15.6",
+    "LIN1-T-4.5"
+  ],
+  "dependency_scope": "explicit TeX refs and explicitly numbered prior-course references; implicit mathematical dependencies not exhaustive",
+  "unnumbered_selected_previous_version": [
     {
       "id": "CAL2-N-2.1",
       "lecture": 2,
@@ -4526,46 +5822,73 @@
       }
     }
   ],
-  "explicit_prior_knowledge_ids": [
-    "CAL1-A-2.2",
-    "CAL1-T-9.1",
-    "CAL1-T-10.5",
-    "CAL1-C-2.6",
-    "CAL1-W-8.8",
-    "CAL1-T-3.5",
-    "CAL1-T-12.4",
-    "CAL1-T-9.2",
-    "CAL1-T-11.6",
-    "CAL1-T-11.5",
-    "CAL1-C-12.6",
-    "CAL1-T-11.7",
-    "CAL1-T-6.2",
-    "CAL1-P-2.3",
-    "CAL1-W-6.8",
-    "CAL1-W-3.6",
-    "CAL1-T-4.2",
-    "CAL1-D-6.4",
-    "CAL1-T-6.5",
-    "LIN1-D-12.1",
-    "LIN1-C-12.4",
-    "CAL1-T-5.4",
-    "SET-A-13.2",
-    "CAL1-P-8.2",
-    "CAL1-T-8.4",
-    "LIN1-C-12.5",
-    "LIN1-D-11.3",
-    "LIN1-T-11.4",
-    "LIN1-T-12.3",
-    "CAL1-C-12.7",
-    "CAL1-T-14.2",
-    "CAL1-P-12.2",
-    "LIN1-C-10.3",
-    "LIN1-T-14.7",
-    "LIN1-T-15.4",
-    "SET-T-9.6",
-    "LIN1-T-15.6",
-    "LIN1-T-4.5",
-    "LIN1-T-14.1"
-  ],
-  "dependency_scope": "explicit TeX refs and explicitly numbered prior-course references; implicit mathematical dependencies not exhaustive"
+  "revision": {
+    "status": "expansion_preview_published_pending_full_audits",
+    "previous_review_source_blob_sha": "b724b45ad9e27102ae036b74463c4b4f7a006012",
+    "previous_official_ledger_blob_sha": "313fab39c97affe810d594034351e7158f756ab6",
+    "added_ids": [
+      "CAL2-D-2.11",
+      "CAL2-P-2.12",
+      "CAL2-T-2.13",
+      "CAL2-Q-2.14",
+      "CAL2-P-7.10",
+      "CAL2-D-7.11",
+      "CAL2-P-7.12",
+      "CAL2-T-7.13",
+      "CAL2-T-7.14",
+      "CAL2-T-7.15",
+      "CAL2-C-7.16",
+      "CAL2-W-7.17",
+      "CAL2-Q-7.18",
+      "CAL2-D-8.10",
+      "CAL2-T-8.11",
+      "CAL2-P-8.12",
+      "CAL2-P-8.13",
+      "CAL2-C-8.14",
+      "CAL2-D-8.15",
+      "CAL2-T-8.16",
+      "CAL2-C-8.17",
+      "CAL2-P-8.18",
+      "CAL2-Q-8.19",
+      "CAL2-Q-8.20",
+      "CAL2-T-9.8",
+      "CAL2-P-9.9",
+      "CAL2-T-9.10",
+      "CAL2-C-9.11",
+      "CAL2-Q-9.12",
+      "CAL2-C-10.8",
+      "CAL2-P-10.9",
+      "CAL2-W-10.10",
+      "CAL2-P-12.8",
+      "CAL2-Q-12.9"
+    ],
+    "renumbered_ids": [],
+    "old_ledger_reconciliation_pending": true,
+    "unnumbered_items_pending": true,
+    "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "lean_execution": "not_run"
+  },
+  "production_status": "expansion_preview_published_pending_full_audits",
+  "pdf_preview": {
+    "path": "docs/pdf-revised/CAL2.pdf",
+    "blob_sha": "fc89df8c69f553b8aa106866e7543458685cdfeb",
+    "pages": 34,
+    "paper": "A4",
+    "status": "expansion_preview_published_pending_full_audits"
+  },
+  "pdf_review": {
+    "status": "expansion_preview_published_pending_full_audits",
+    "pages": 34,
+    "paper": "A4",
+    "bytes": 359818,
+    "path": "verification/pdf-candidates/CAL2-expansion-latest.pdf",
+    "blob_sha": "fc89df8c69f553b8aa106866e7543458685cdfeb",
+    "published_path": "docs/pdf-revised/CAL2.pdf",
+    "published_pdf_blob_sha": "fc89df8c69f553b8aa106866e7543458685cdfeb",
+    "published_as": "基礎事項増補確認版・執筆中",
+    "run_id": 48759680527,
+    "artifact_id": 16510940759,
+    "notes": "取得したPDFの実測・全頁縮小目視・フォント全埋込・付属ログの未解決参照・欠字・Overfull/Underfullなしを確認。独立数学査読・Lean全対象検証・先行参照意味照合は未完了。旧記録と取得PDFのバイト数・blobに差異あり、今回の取得・検査・ステージした実PDFを採用。旧台帳との13件の差異も未解消。"
+  },
+  "total": 175
 }

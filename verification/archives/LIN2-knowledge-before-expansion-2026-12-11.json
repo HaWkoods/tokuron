@@ -1,0 +1,4191 @@
+{
+  "schema_version": 1,
+  "course_id": "LIN2",
+  "course_title": "線形代数学Ⅱ",
+  "semester": 2,
+  "source_path": "lectures/LIN2/main.tex",
+  "source_blob_sha": "233861b850a7f9e33fb2918302aaf287e0a45261",
+  "numbering": "lecture.shared_statement_counter",
+  "prerequisites": [
+    {
+      "course_id": "CAL1",
+      "semester": 1,
+      "source_blob_sha": "e07598cd39056f2b1cba6652856bc9efa9d54cc2"
+    },
+    {
+      "course_id": "LIN1",
+      "semester": 1,
+      "source_blob_sha": "90735d030c4bfde2056b601942712826f9323e51"
+    },
+    {
+      "course_id": "SET",
+      "semester": 1,
+      "source_blob_sha": "d9411e31d0cc64357e39ad2e9dd3becc1125f79c"
+    }
+  ],
+  "lectures": [
+    {
+      "number": 1,
+      "title": "線形空間の商と双対",
+      "first_line": 42,
+      "knowledge_ids": [
+        "LIN2-D-1.1",
+        "LIN2-P-1.2",
+        "LIN2-T-1.3",
+        "LIN2-C-1.4",
+        "LIN2-W-1.5",
+        "LIN2-D-1.6",
+        "LIN2-T-1.7",
+        "LIN2-W-1.8"
+      ],
+      "exercise_ids": [
+        "LIN2-Q-1.9",
+        "LIN2-Q-1.10"
+      ],
+      "prior_knowledge_ids": [
+        "SET-D-9.3",
+        "LIN1-T-10.1",
+        "SET-T-9.6",
+        "LIN1-T-9.9"
+      ]
+    },
+    {
+      "number": 2,
+      "title": "双対写像",
+      "first_line": 62,
+      "knowledge_ids": [
+        "LIN2-D-2.1",
+        "LIN2-P-2.2",
+        "LIN2-T-2.3",
+        "LIN2-D-2.4",
+        "LIN2-T-2.5",
+        "LIN2-T-2.6",
+        "LIN2-C-2.7",
+        "LIN2-T-2.8",
+        "LIN2-W-2.9"
+      ],
+      "exercise_ids": [
+        "LIN2-Q-2.10",
+        "LIN2-Q-2.11"
+      ],
+      "prior_knowledge_ids": [
+        "LIN1-T-7.3",
+        "LIN1-T-10.1",
+        "LIN1-C-10.3"
+      ]
+    },
+    {
+      "number": 3,
+      "title": "多項式と線形作用素",
+      "first_line": 82,
+      "knowledge_ids": [
+        "LIN2-D-3.1",
+        "LIN2-P-3.2",
+        "LIN2-T-3.3",
+        "LIN2-C-3.4",
+        "LIN2-D-3.5",
+        "LIN2-P-3.6",
+        "LIN2-D-3.7",
+        "LIN2-P-3.8",
+        "LIN2-T-3.9",
+        "LIN2-W-3.10"
+      ],
+      "exercise_ids": [
+        "LIN2-Q-3.11",
+        "LIN2-Q-3.12"
+      ],
+      "prior_knowledge_ids": [
+        "LIN1-C-11.5"
+      ]
+    },
+    {
+      "number": 4,
+      "title": "固有値と固有空間",
+      "first_line": 103,
+      "knowledge_ids": [
+        "LIN2-D-4.1",
+        "LIN2-D-4.2",
+        "LIN2-P-4.3",
+        "LIN2-P-4.4",
+        "LIN2-T-4.5",
+        "LIN2-C-4.6",
+        "LIN2-W-4.7",
+        "LIN2-E-4.8"
+      ],
+      "exercise_ids": [
+        "LIN2-Q-4.9",
+        "LIN2-Q-4.10"
+      ],
+      "prior_knowledge_ids": [
+        "LIN1-T-11.7",
+        "LIN1-T-14.1",
+        "LIN1-T-14.3"
+      ]
+    },
+    {
+      "number": 5,
+      "title": "複素多項式の根",
+      "first_line": 120,
+      "knowledge_ids": [
+        "LIN2-P-5.1",
+        "LIN2-P-5.2",
+        "LIN2-T-5.3",
+        "LIN2-C-5.4",
+        "LIN2-W-5.5"
+      ],
+      "exercise_ids": [
+        "LIN2-Q-5.6",
+        "LIN2-Q-5.7"
+      ],
+      "prior_knowledge_ids": [
+        "CAL1-C-2.9",
+        "CAL1-P-2.3",
+        "SET-A-13.2",
+        "CAL1-T-5.4",
+        "CAL1-T-3.4",
+        "CAL1-W-8.6"
+      ]
+    },
+    {
+      "number": 6,
+      "title": "三角化とCayley--Hamilton",
+      "first_line": 140,
+      "knowledge_ids": [
+        "LIN2-D-6.1",
+        "LIN2-P-6.2",
+        "LIN2-T-6.3",
+        "LIN2-T-6.4",
+        "LIN2-C-6.5",
+        "LIN2-W-6.6"
+      ],
+      "exercise_ids": [
+        "LIN2-Q-6.7",
+        "LIN2-Q-6.8"
+      ],
+      "prior_knowledge_ids": [
+        "LIN1-T-14.6",
+        "LIN1-T-11.4"
+      ]
+    },
+    {
+      "number": 7,
+      "title": "対角化",
+      "first_line": 155,
+      "knowledge_ids": [
+        "LIN2-D-7.1",
+        "LIN2-T-7.2",
+        "LIN2-C-7.3",
+        "LIN2-W-7.4",
+        "LIN2-W-7.5"
+      ],
+      "exercise_ids": [
+        "LIN2-Q-7.6",
+        "LIN2-Q-7.7"
+      ],
+      "prior_knowledge_ids": []
+    },
+    {
+      "number": 8,
+      "title": "一般固有空間",
+      "first_line": 172,
+      "knowledge_ids": [
+        "LIN2-D-8.1",
+        "LIN2-T-8.2",
+        "LIN2-T-8.3",
+        "LIN2-D-8.4",
+        "LIN2-T-8.5",
+        "LIN2-C-8.6",
+        "LIN2-W-8.7"
+      ],
+      "exercise_ids": [
+        "LIN2-Q-8.8",
+        "LIN2-Q-8.9"
+      ],
+      "prior_knowledge_ids": []
+    },
+    {
+      "number": 9,
+      "title": "Jordan標準形",
+      "first_line": 188,
+      "knowledge_ids": [
+        "LIN2-D-9.1",
+        "LIN2-T-9.2",
+        "LIN2-T-9.3",
+        "LIN2-C-9.4",
+        "LIN2-W-9.5",
+        "LIN2-W-9.6"
+      ],
+      "exercise_ids": [
+        "LIN2-Q-9.7",
+        "LIN2-Q-9.8"
+      ],
+      "prior_knowledge_ids": []
+    },
+    {
+      "number": 10,
+      "title": "内積空間",
+      "first_line": 210,
+      "knowledge_ids": [
+        "LIN2-D-10.1",
+        "LIN2-E-10.2",
+        "LIN2-T-10.3",
+        "LIN2-C-10.4",
+        "LIN2-D-10.5",
+        "LIN2-T-10.6",
+        "LIN2-C-10.7",
+        "LIN2-W-10.8"
+      ],
+      "exercise_ids": [
+        "LIN2-Q-10.9",
+        "LIN2-Q-10.10"
+      ],
+      "prior_knowledge_ids": [
+        "LIN1-T-12.8"
+      ]
+    },
+    {
+      "number": 11,
+      "title": "直交射影",
+      "first_line": 228,
+      "knowledge_ids": [
+        "LIN2-D-11.1",
+        "LIN2-T-11.2",
+        "LIN2-D-11.3",
+        "LIN2-P-11.4",
+        "LIN2-T-11.5",
+        "LIN2-T-11.6",
+        "LIN2-W-11.7"
+      ],
+      "exercise_ids": [
+        "LIN2-Q-11.8",
+        "LIN2-Q-11.9"
+      ],
+      "prior_knowledge_ids": [
+        "LIN1-T-8.5"
+      ]
+    },
+    {
+      "number": 12,
+      "title": "随伴作用素",
+      "first_line": 251,
+      "knowledge_ids": [
+        "LIN2-D-12.1",
+        "LIN2-T-12.2",
+        "LIN2-P-12.3",
+        "LIN2-T-12.4",
+        "LIN2-D-12.5",
+        "LIN2-P-12.6",
+        "LIN2-P-12.7",
+        "LIN2-W-12.8",
+        "LIN2-P-12.9"
+      ],
+      "exercise_ids": [
+        "LIN2-Q-12.10",
+        "LIN2-Q-12.11"
+      ],
+      "prior_knowledge_ids": [
+        "LIN1-C-10.3"
+      ]
+    },
+    {
+      "number": 13,
+      "title": "スペクトル定理",
+      "first_line": 271,
+      "knowledge_ids": [
+        "LIN2-T-13.1",
+        "LIN2-T-13.2",
+        "LIN2-C-13.3",
+        "LIN2-D-13.4",
+        "LIN2-P-13.5",
+        "LIN2-W-13.6"
+      ],
+      "exercise_ids": [
+        "LIN2-Q-13.7",
+        "LIN2-Q-13.8"
+      ],
+      "prior_knowledge_ids": []
+    },
+    {
+      "number": 14,
+      "title": "特異値分解",
+      "first_line": 286,
+      "knowledge_ids": [
+        "LIN2-T-14.1",
+        "LIN2-D-14.2",
+        "LIN2-T-14.3",
+        "LIN2-C-14.4",
+        "LIN2-T-14.5",
+        "LIN2-W-14.6",
+        "LIN2-W-14.7"
+      ],
+      "exercise_ids": [
+        "LIN2-Q-14.8",
+        "LIN2-Q-14.9"
+      ],
+      "prior_knowledge_ids": []
+    },
+    {
+      "number": 15,
+      "title": "線形代数学の応用",
+      "first_line": 305,
+      "knowledge_ids": [
+        "LIN2-D-15.1",
+        "LIN2-T-15.2",
+        "LIN2-W-15.3",
+        "LIN2-T-15.4",
+        "LIN2-W-15.5",
+        "LIN2-D-15.6",
+        "LIN2-P-15.7",
+        "LIN2-T-15.8"
+      ],
+      "exercise_ids": [
+        "LIN2-Q-15.9",
+        "LIN2-Q-15.10"
+      ],
+      "prior_knowledge_ids": []
+    }
+  ],
+  "counts": {
+    "定義": 24,
+    "命題": 17,
+    "定理": 33,
+    "系": 13,
+    "例題": 20,
+    "問": 30,
+    "例": 2
+  },
+  "records": [
+    {
+      "id": "LIN2-D-1.1",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 1,
+      "number": "1.1",
+      "kind": "定義",
+      "environment": "df",
+      "title": "商空間",
+      "title_origin": "source",
+      "status": "defined",
+      "statement_tex": "$V$ の部分空間 $U$ に対し $x\\sim y\\Leftrightarrow x-y\\in U$ とおく．商集合 $V/U$ （集合と論理 定義9.3）の元を $x+U$ と書き，和とスカラー倍を\n\\[(x+U)+(y+U)=(x+y)+U,\\qquad a(x+U)=ax+U\\]\nで定める．$q:V\\to V/U$, $q(x)=x+U$ を商写像という．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 43,
+        "last_line": 45
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [
+        "SET-D-9.3"
+      ],
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-P-1.2",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 1,
+      "number": "1.2",
+      "kind": "命題",
+      "environment": "pr",
+      "title": "商空間の線形性",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "上の演算は代表元によらず定まり，$V/U$ は線形空間となる．$q$ は全射線形写像で $\\ker q=U$，$\\dim V/U=\\dim V-\\dim U$ である．",
+      "tex_labels": [
+        "quot"
+      ],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 46,
+        "last_line": 46,
+        "evidence_last_line": 47
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [
+        "LIN1-T-10.1"
+      ],
+      "proof_or_solution_tex": "差が $U$ に属する関係は同値関係である．$x-x',y-y'\\in U$ なら $(x+y)-(x'+y')\\in U$，$ax-ax'\\in U$．従って演算が定まり，線形空間の公理は $V$ のそれから従う．零元は $U$，逆元は $-x+U$ である．$q$ の核と全射性は定義から明らかで，$V$ の基底の像が商空間を生成するので有限次元である．次元定理（線形代数学 I 定理10.1）を適用する．",
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-T-1.3",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 1,
+      "number": "1.3",
+      "kind": "定理",
+      "environment": "thm",
+      "title": "商写像の普遍性",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "線形写像 $T:V\\to W$ に対し $U\\subset\\ker T$ であることと，$T=\\bar Tq$ を満たす線形写像 $\\bar T:V/U\\to W$ が存在することは同値である．存在すれば一意である．",
+      "tex_labels": [
+        "quniv"
+      ],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 48,
+        "last_line": 48,
+        "evidence_last_line": 49
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [
+        "SET-T-9.6"
+      ],
+      "proof_or_solution_tex": "$T=\\bar Tq$ なら $u\\in U$ に対し $T(u)=\\bar T(0)=0$．逆に $U\\subset\\ker T$ なら $x-y\\in U$ から $T(x)=T(y)$ が従うので，集合と論理 定理9.6 により $\\bar T(x+U)=T(x)$ が一意に定まる．商の演算から線形性も従う．",
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-C-1.4",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 1,
+      "number": "1.4",
+      "kind": "系",
+      "environment": "cor",
+      "title": "線形写像の準同型定理",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "$V/\\ker T\\simeq\\im T$ である．",
+      "tex_labels": [
+        "firstiso"
+      ],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 50,
+        "last_line": 50,
+        "evidence_last_line": 51
+      },
+      "explicit_ref_labels": [
+        "quniv"
+      ],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "定理\\ref{quniv}の誘導写像の終域を $\\im T$ にとる．その核は零であり全射である．",
+      "explicit_refs": [
+        {
+          "label": "quniv",
+          "target": "LIN2-T-1.3"
+        }
+      ]
+    },
+    {
+      "id": "LIN2-W-1.5",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 1,
+      "number": "1.5",
+      "kind": "例題",
+      "environment": "worked",
+      "title": "商空間の座標",
+      "title_origin": "source",
+      "status": "worked_solution",
+      "statement_tex": "$\\R^3/U$，$U=\\Span\\{(1,1,0)\\}$ を座標空間と同一視せよ．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 52,
+        "last_line": 52,
+        "evidence_last_line": 53
+      },
+      "explicit_ref_labels": [
+        "firstiso"
+      ],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "$T(x,y,z)=(x-y,z)$ は全射で核が $U$ なので，系\\ref{firstiso}より $[(x,y,z)]\\mapsto(x-y,z)$ が同型を与える．",
+      "explicit_refs": [
+        {
+          "label": "firstiso",
+          "target": "LIN2-C-1.4"
+        }
+      ]
+    },
+    {
+      "id": "LIN2-D-1.6",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 1,
+      "number": "1.6",
+      "kind": "定義",
+      "environment": "df",
+      "title": "双対空間",
+      "title_origin": "source",
+      "status": "defined",
+      "statement_tex": "$V^*=\\Hom(V,\\F)$ を双対空間といい，その元を線形汎関数という．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 54,
+        "last_line": 54
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-T-1.7",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 1,
+      "number": "1.7",
+      "kind": "定理",
+      "environment": "thm",
+      "title": "双対基底",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "基底 $(v_1,\\ldots,v_n)$ に対して $v_i^*(v_j)=\\delta_{ij}$ を満たす線形汎関数が一意に定まり，$(v_1^*,\\ldots,v_n^*)$ は $V^*$ の基底である．従って $\\dim V^*=\\dim V$．",
+      "tex_labels": [
+        "dualbasis"
+      ],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 55,
+        "last_line": 55,
+        "evidence_last_line": 56
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [
+        "LIN1-T-9.9"
+      ],
+      "proof_or_solution_tex": "線形代数学 I 定理9.9により存在と一意性が従う．$f=\\sum_i f(v_i)v_i^*$ は両辺の基底上での値を比較すればよい．零の線形結合も各 $v_j$ で評価すれば係数が零となる．",
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-W-1.8",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 1,
+      "number": "1.8",
+      "kind": "例題",
+      "environment": "worked",
+      "title": "多項式の双対基底",
+      "title_origin": "source",
+      "status": "worked_solution",
+      "statement_tex": "形式的な式 $a+bX+cX^2$ ($a,b,c\\in\\F$) 全体を係数ごとの演算で線形空間とする．基底 $(1,X,X^2)$ に対する双対基底を求めよ．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 57,
+        "last_line": 57,
+        "evidence_last_line": 58
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "$p=a+bX+cX^2$ に対して $a,b,c$ をそれぞれ取り出す写像である．例えば評価 $p\\mapsto p(1)$ は三つの双対基底の和である．",
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-Q-1.9",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 1,
+      "number": "1.9",
+      "kind": "問",
+      "environment": "problem",
+      "title": "商と補空間",
+      "title_origin": "source",
+      "status": "exercise_unsolved",
+      "statement_tex": "$V=U\\oplus W$ なら $q|_W$ が同型であることを示せ．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 59,
+        "last_line": 59
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-Q-1.10",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 1,
+      "number": "1.10",
+      "kind": "問",
+      "environment": "problem",
+      "title": "双対基底の計算",
+      "title_origin": "source",
+      "status": "exercise_unsolved",
+      "statement_tex": "$\\R^2$ の基底 $((1,1),(1,2))$ の双対基底を求めよ．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 60,
+        "last_line": 60
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-D-2.1",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 2,
+      "number": "2.1",
+      "kind": "定義",
+      "environment": "df",
+      "title": "双対写像",
+      "title_origin": "source",
+      "status": "defined",
+      "statement_tex": "$T:V\\to W$ の双対写像 $T^*:W^*\\to V^*$ を $T^*f=f\\circ T$ で定める．ここでの星印は代数的双対を表す．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 63,
+        "last_line": 63
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-P-2.2",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 2,
+      "number": "2.2",
+      "kind": "命題",
+      "environment": "pr",
+      "title": "双対の演算法則",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "線形写像 $T,R:V\\to W$，$S:W\\to Z$ および $a,b\\in\\F$ に対し，双対写像は線形であり，$(ST)^*=T^*S^*$，$I^*=I$，$(aT+bR)^*=aT^*+bR^*$ である．",
+      "tex_labels": [
+        "dualcalc"
+      ],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 64,
+        "last_line": 64,
+        "evidence_last_line": 65
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "各汎関数を任意のベクトルで評価し，線形性および合成の結合律を用いる．",
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-T-2.3",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 2,
+      "number": "2.3",
+      "kind": "定理",
+      "environment": "thm",
+      "title": "双対写像の行列",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "$T$ の基底に関する行列が $A=(a_{ij})$ なら，対応する双対基底に関する $T^*$ の行列は $A^{\\mathsf t}$ である．",
+      "tex_labels": [
+        "dualmat"
+      ],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 66,
+        "last_line": 66,
+        "evidence_last_line": 67
+      },
+      "explicit_ref_labels": [
+        "dualbasis"
+      ],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "$T v_j=\\sum_i a_{ij}w_i$ と書けば $(T^*w_i^*)(v_j)=a_{ij}$．定理\\ref{dualbasis}により $T^*w_i^*=\\sum_j a_{ij}v_j^*$．",
+      "explicit_refs": [
+        {
+          "label": "dualbasis",
+          "target": "LIN2-T-1.7"
+        }
+      ]
+    },
+    {
+      "id": "LIN2-D-2.4",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 2,
+      "number": "2.4",
+      "kind": "定義",
+      "environment": "df",
+      "title": "零化空間",
+      "title_origin": "source",
+      "status": "defined",
+      "statement_tex": "$U\\subset V$ が部分空間のとき $U^0=\\{f\\in V^*: f(U)=0\\}$ を零化空間という．同様に $M\\subset V^*$ に対し ${}^0M=\\{v\\in V: f(v)=0\\ (f\\in M)\\}$ とおく．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 68,
+        "last_line": 68
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-T-2.5",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 2,
+      "number": "2.5",
+      "kind": "定理",
+      "environment": "thm",
+      "title": "零化空間と次元",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "$U^0$ は部分空間であり $(V/U)^*\\simeq U^0$，$\\dim U^0=\\dim V-\\dim U$，${}^0(U^0)=U$ である．",
+      "tex_labels": [
+        "ann"
+      ],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 69,
+        "last_line": 69,
+        "evidence_last_line": 70
+      },
+      "explicit_ref_labels": [
+        "quniv",
+        "quot",
+        "dualbasis"
+      ],
+      "prior_knowledge_ids": [
+        "LIN1-T-7.3"
+      ],
+      "proof_or_solution_tex": "$U^0$ は線形結合について閉じるので部分空間である．$q^*f=0$ なら全射 $q$ の各像で $f$ は零であるから $f=0$．従って $q^*$ は単射である．定理\\ref{quniv}により $U$ 上零となる汎関数はちょうど $q^*$ の像である．命題\\ref{quot}と定理\\ref{dualbasis}で次元公式を得る．$x\\notin U$ なら $q(x)\\ne0$ なので $q(x)$ を含む基底を選び，そこで1となる汎関数を構成できる（線形代数学 I 定理7.3）．その $q^*$ による像は $U^0$ に属し $x$ で非零である．一方 $u\\in U$ なら全ての $f\\in U^0$ について $f(u)=0$ であるから逆包含も成立する．",
+      "explicit_refs": [
+        {
+          "label": "quniv",
+          "target": "LIN2-T-1.3"
+        },
+        {
+          "label": "quot",
+          "target": "LIN2-P-1.2"
+        },
+        {
+          "label": "dualbasis",
+          "target": "LIN2-T-1.7"
+        }
+      ]
+    },
+    {
+      "id": "LIN2-T-2.6",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 2,
+      "number": "2.6",
+      "kind": "定理",
+      "environment": "thm",
+      "title": "核・像の双対関係",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "$\\ker T^*=(\\im T)^0$，$\\im T^*=(\\ker T)^0$，$\\rank T^*=\\rank T$ である．",
+      "tex_labels": [
+        "dualkernel"
+      ],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 71,
+        "last_line": 71,
+        "evidence_last_line": 72
+      },
+      "explicit_ref_labels": [
+        "ann"
+      ],
+      "prior_knowledge_ids": [
+        "LIN1-T-10.1"
+      ],
+      "proof_or_solution_tex": "最初の等式は定義による．$T^*f$ は $\\ker T$ 上零である．次元定理（線形代数学 I 定理10.1）と定理\\ref{ann}で $\\dim\\im T^*=\\dim W^*-\\dim(\\im T)^0=\\dim\\im T$ を得る．定理\\ref{ann}と次元定理により $\\dim(\\ker T)^0=\\dim V-\\dim\\ker T=\\dim\\im T$ である．従って先の包含の両辺の次元が等しく，第二式も成り立つ．",
+      "explicit_refs": [
+        {
+          "label": "ann",
+          "target": "LIN2-T-2.5"
+        }
+      ]
+    },
+    {
+      "id": "LIN2-C-2.7",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 2,
+      "number": "2.7",
+      "kind": "系",
+      "environment": "cor",
+      "title": "双対による単射・全射の交換",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "$T$ が単射であることと $T^*$ が全射であることは同値であり，$T$ が全射であることと $T^*$ が単射であることも同値である．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 73,
+        "last_line": 73,
+        "evidence_last_line": 74
+      },
+      "explicit_ref_labels": [
+        "dualkernel"
+      ],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "定理\\ref{dualkernel}の階数公式と次元定理による．",
+      "explicit_refs": [
+        {
+          "label": "dualkernel",
+          "target": "LIN2-T-2.6"
+        }
+      ]
+    },
+    {
+      "id": "LIN2-T-2.8",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 2,
+      "number": "2.8",
+      "kind": "定理",
+      "environment": "thm",
+      "title": "二重双対",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "$j_V:V\\to V^{**}$，$j_V(v)(f)=f(v)$ は同型であり，$j_W T=T^{**}j_V$ が成り立つ．",
+      "tex_labels": [
+        "bidual"
+      ],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 75,
+        "last_line": 75,
+        "evidence_last_line": 76
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [
+        "LIN1-C-10.3"
+      ],
+      "proof_or_solution_tex": "$j_V$ は線形である．$v\\ne0$ なら基底拡張により $f(v)=1$ となる汎関数が存在するので単射．両空間は等次元なので同型である（線形代数学 I 系10.3）．最後の式は任意の $f\\in W^*$ で評価すれば両辺とも $f(Tv)$ となる．",
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-W-2.9",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 2,
+      "number": "2.9",
+      "kind": "例題",
+      "environment": "worked",
+      "title": "零化空間の計算",
+      "title_origin": "source",
+      "status": "worked_solution",
+      "statement_tex": "$U=\\{(x,y,z):x+y+z=0\\}$ の零化空間を求めよ．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 77,
+        "last_line": 77,
+        "evidence_last_line": 78
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "汎関数 $f(x,y,z)=x+y+z$ は $U$ 上零であり，$U^0$ は一次元である．従って $U^0=\\F f$．",
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-Q-2.10",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 2,
+      "number": "2.10",
+      "kind": "問",
+      "environment": "problem",
+      "title": "問 2.10",
+      "title_origin": "number",
+      "status": "exercise_unsolved",
+      "statement_tex": "$(U+W)^0=U^0\\cap W^0$ と $(U\\cap W)^0=U^0+W^0$ を示せ．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 79,
+        "last_line": 79
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-Q-2.11",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 2,
+      "number": "2.11",
+      "kind": "問",
+      "environment": "problem",
+      "title": "問 2.11",
+      "title_origin": "number",
+      "status": "exercise_unsolved",
+      "statement_tex": "双対基底が基底変換によってどのように変換されるかを行列で表せ．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 80,
+        "last_line": 80
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-D-3.1",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 3,
+      "number": "3.1",
+      "kind": "定義",
+      "environment": "df",
+      "title": "多項式と次数",
+      "title_origin": "source",
+      "status": "defined",
+      "statement_tex": "$\\F[X]$ を有限個を除き零となる係数列 $(a_0,a_1,\\ldots)$ の集合とし，$p=\\sum_i a_i X^i$ と書く．和は係数ごと，積は $(pq)_k=\\sum_{i+j=k}a_i b_j$ で定める．非零多項式の次数は非零係数の最大添字である．零多項式には有限の次数を定めない．非零多項式の最高次係数が1ならモニックという．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 83,
+        "last_line": 83
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-P-3.2",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 3,
+      "number": "3.2",
+      "kind": "命題",
+      "environment": "pr",
+      "title": "多項式の基本演算",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "多項式の和と積は結合・可換・分配律を満たす．$p,q\\ne0$ なら $\\deg(pq)=\\deg p+\\deg q$．",
+      "tex_labels": [
+        "polycalc"
+      ],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 84,
+        "last_line": 84,
+        "evidence_last_line": 85
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "係数を比較すれば和の性質と分配律が従う．三因子の積の第 $k$ 係数は $\\sum_{i+j+l=k}a_i b_j c_l$ である．交換は添字の交換による．最高次係数は非零の二数の積なので非零である．",
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-T-3.3",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 3,
+      "number": "3.3",
+      "kind": "定理",
+      "environment": "thm",
+      "title": "多項式の除法",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "$g\\ne0$ に対し任意の $f$ は一意に $f=qg+r$，$r=0$ または $\\deg r<\\deg g$ と書ける．",
+      "tex_labels": [
+        "division"
+      ],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 86,
+        "last_line": 86,
+        "evidence_last_line": 87
+      },
+      "explicit_ref_labels": [
+        "polycalc"
+      ],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "$f=0$ または $\\deg f<\\deg g$ なら $q=0,r=f$ でよい．それ以外では最高次係数の比を $c$ とし，$cX^{\\deg f-\\deg g}g$ を引くと零になるか次数が減る．これを繰り返して商と余りを得る．二つの表示の差 $(q-q')g=r'-r$ で，右辺は零または次数が $\\deg g$ 未満である．$q-q'\\ne0$ なら左辺は非零で次数が $\\deg g$ 以上となり矛盾する（命題\\ref{polycalc}）．従って $q=q'$，さらに $r=r'$．",
+      "explicit_refs": [
+        {
+          "label": "polycalc",
+          "target": "LIN2-P-3.2"
+        }
+      ]
+    },
+    {
+      "id": "LIN2-C-3.4",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 3,
+      "number": "3.4",
+      "kind": "系",
+      "environment": "cor",
+      "title": "因数定理",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "$f(a)=0$ と $X-a$ が $f$ を割り切ることは同値である．非零の $n$ 次多項式の相異なる根は高々 $n$ 個である．",
+      "tex_labels": [
+        "factor"
+      ],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 88,
+        "last_line": 88,
+        "evidence_last_line": 89
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "$X-a$ による除法の余りは定数で，$a$ での値に等しい．相異なる根 $a_1,\\ldots,a_l$ があれば，$X-a_1$ で割った商は $a_2,\\ldots,a_l$ を根にもつ（各 $a_j-a_1\\ne0$）．繰り返し除けば次数が少なくとも $l$ 減るから $l\\le n$．",
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-D-3.5",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 3,
+      "number": "3.5",
+      "kind": "定義",
+      "environment": "df",
+      "title": "線形作用素と多項式の代入",
+      "title_origin": "source",
+      "status": "defined",
+      "statement_tex": "$V\\to V$ の線形写像を線形作用素といい，$\\End(V)$ でその全体を表す．$T^0=I$，$T^{k+1}=TT^k$ として $p(T)=\\sum_i a_i T^i$ と定める．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 90,
+        "last_line": 90
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-P-3.6",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 3,
+      "number": "3.6",
+      "kind": "命題",
+      "environment": "pr",
+      "title": "代入の演算法則",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "$(p+q)(T)=p(T)+q(T)$，$(pq)(T)=p(T)q(T)$，$1(T)=I$．特に $p(T),q(T)$ は可換である．",
+      "tex_labels": [
+        "eval"
+      ],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 91,
+        "last_line": 91,
+        "evidence_last_line": 92
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "有限和を展開し $T^iT^j=T^{i+j}$ を用いる．",
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-D-3.7",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 3,
+      "number": "3.7",
+      "kind": "定義",
+      "environment": "df",
+      "title": "不変部分空間",
+      "title_origin": "source",
+      "status": "defined",
+      "statement_tex": "部分空間 $U$ が $T(U)\\subset U$ を満たすとき $T$-不変という．このとき制限 $T|_U:U\\to U$ および誘導作用素 $\\bar T:V/U\\to V/U$，$\\bar T(x+U)=Tx+U$ が定まる．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 93,
+        "last_line": 93
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-P-3.8",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 3,
+      "number": "3.8",
+      "kind": "命題",
+      "environment": "pr",
+      "title": "多項式による不変部分空間",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "$\\ker p(T)$ と $\\im p(T)$ は $T$-不変であり，$T$-不変部分空間 $U$ は任意の $p(T)$ について不変である．",
+      "tex_labels": [
+        "invker"
+      ],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 94,
+        "last_line": 94,
+        "evidence_last_line": 95
+      },
+      "explicit_ref_labels": [
+        "quniv"
+      ],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "$Tp(T)=p(T)T$ を用いると核と像の不変性が従う．後半は各冪に関して不変であることと線形性による．誘導作用素の存在は定理\\ref{quniv}を $qT$ に適用しても得られる．",
+      "explicit_refs": [
+        {
+          "label": "quniv",
+          "target": "LIN2-T-1.3"
+        }
+      ]
+    },
+    {
+      "id": "LIN2-T-3.9",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 3,
+      "number": "3.9",
+      "kind": "定理",
+      "environment": "thm",
+      "title": "最小多項式",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "線形作用素 $T:V\\to V$ に対し $m(T)=0$ となるモニック多項式のうち次数最小のもの $m_T$ が一意に存在し，$p(T)=0\\Leftrightarrow m_T\\mid p$ が成立する．",
+      "tex_labels": [
+        "minimal"
+      ],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 96,
+        "last_line": 96,
+        "evidence_last_line": 97
+      },
+      "explicit_ref_labels": [
+        "eval"
+      ],
+      "prior_knowledge_ids": [
+        "LIN1-C-11.5"
+      ],
+      "proof_or_solution_tex": "$n=\\dim V$ とする．$\\dim\\End(V)=n^2$（線形代数学 I 系11.5）なので $I,T,\\ldots,T^{n^2}$ は従属である．非零の関係を最高次係数で割れば候補が存在する．$p(T)=0$ とする．最小次数の $m$ で $p=qm+r$ と割ると命題\\ref{eval}により $r(T)=0$．$r\\ne0$ なら最高次係数で割って次数の小さいモニックな候補を得るので矛盾する．従って $r=0$．逆は命題\\ref{eval}による．同じ最小次数のモニック多項式は互いに割り切るため等しい．$V=0$ では $m_T=1$．",
+      "explicit_refs": [
+        {
+          "label": "eval",
+          "target": "LIN2-P-3.6"
+        }
+      ]
+    },
+    {
+      "id": "LIN2-W-3.10",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 3,
+      "number": "3.10",
+      "kind": "例題",
+      "environment": "worked",
+      "title": "最小多項式の計算",
+      "title_origin": "source",
+      "status": "worked_solution",
+      "statement_tex": "$T=\\begin{pmatrix}2&1\\\\0&2\\end{pmatrix}$ の最小多項式を求めよ．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 98,
+        "last_line": 98,
+        "evidence_last_line": 99
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "$(T-2I)^2=0$ で $T-2I\\ne0$．$T$ はスカラー行列でないため一次式では消えない．従って $m_T=(X-2)^2$．",
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-Q-3.11",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 3,
+      "number": "3.11",
+      "kind": "問",
+      "environment": "problem",
+      "title": "問 3.11",
+      "title_origin": "number",
+      "status": "exercise_unsolved",
+      "statement_tex": "$T^2=T$ のとき $m_T$ の可能性をすべて求めよ．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 100,
+        "last_line": 100
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-Q-3.12",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 3,
+      "number": "3.12",
+      "kind": "問",
+      "environment": "problem",
+      "title": "問 3.12",
+      "title_origin": "number",
+      "status": "exercise_unsolved",
+      "statement_tex": "$U$ が $T$-不変なら $m_{T|_U}$ と $m_{\\bar T}$ が $m_T$ を割り切ることを示せ．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 101,
+        "last_line": 101
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-D-4.1",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 4,
+      "number": "4.1",
+      "kind": "定義",
+      "environment": "df",
+      "title": "固有値と固有空間",
+      "title_origin": "source",
+      "status": "defined",
+      "statement_tex": "$Tv=\\lambda v$ を満たす $v\\ne0$ が存在するとき $\\lambda\\in\\F$ を $T$ の固有値，$v$ を固有ベクトルという．$E_\\lambda=\\ker(T-\\lambda I)$ を固有空間という．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 104,
+        "last_line": 104
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-D-4.2",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 4,
+      "number": "4.2",
+      "kind": "定義",
+      "environment": "df",
+      "title": "特性多項式",
+      "title_origin": "source",
+      "status": "defined",
+      "statement_tex": "$T$ の行列表示を $A$ とするとき $\\chi_T(X)=\\det(XI-A)$ と定める．行列式の置換公式を多項式の演算で計算する．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 105,
+        "last_line": 105
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-P-4.3",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 4,
+      "number": "4.3",
+      "kind": "命題",
+      "environment": "pr",
+      "title": "特性多項式の基本性質",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "$\\chi_T$ は $n=\\dim V$ 次モニックであり，基底によらない．$\\lambda$ が固有値であることと $\\chi_T(\\lambda)=0$ は同値である．",
+      "tex_labels": [
+        "char"
+      ],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 106,
+        "last_line": 106,
+        "evidence_last_line": 107
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [
+        "LIN1-T-11.7",
+        "LIN1-T-14.1",
+        "LIN1-T-14.3"
+      ],
+      "proof_or_solution_tex": "置換公式で最高次 $X^n$ を生じるのは対角項の積のみである．基底変換（線形代数学 I 定理11.7）で $A'=P^{-1}AP$ となる．行列式の積公式（線形代数学 I 定理14.1）の証明は多項式係数にも適用できる（交代多重線形の展開は有限和のみを用いる）ので不変性が従う．固有値の条件は $\\lambda I-A$ が可逆でないこと，すなわち行列式が零であること（線形代数学 I 定理14.3）に等しい．",
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-P-4.4",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 4,
+      "number": "4.4",
+      "kind": "命題",
+      "environment": "pr",
+      "title": "多項式と固有ベクトル",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "$Tv=\\lambda v$ なら $p(T)v=p(\\lambda)v$ である．従って固有値は $m_T$ の根である．",
+      "tex_labels": [
+        "evaleig"
+      ],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 108,
+        "last_line": 108,
+        "evidence_last_line": 109
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "$T^kv=\\lambda^kv$ を帰納法で示して代入する．$p=m_T$ とすると $v\\ne0$ だから $m_T(\\lambda)=0$．",
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-T-4.5",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 4,
+      "number": "4.5",
+      "kind": "定理",
+      "environment": "thm",
+      "title": "異なる固有空間の直和",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "相異なる $\\lambda_1,\\ldots,\\lambda_r$ に対して $\\sum_i E_{\\lambda_i}$ は直和である．",
+      "tex_labels": [
+        "eigsum"
+      ],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 110,
+        "last_line": 110,
+        "evidence_last_line": 111
+      },
+      "explicit_ref_labels": [
+        "evaleig"
+      ],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "$\\sum_i v_i=0$，$v_i\\in E_{\\lambda_i}$ とする．$p_j(X)=\\prod_{i\\ne j}(X-\\lambda_i)$ を代入した作用素を作用させると命題\\ref{evaleig}から $p_j(\\lambda_j)v_j=0$．係数は非零なので $v_j=0$．すべての $j$ について成立する．",
+      "explicit_refs": [
+        {
+          "label": "evaleig",
+          "target": "LIN2-P-4.4"
+        }
+      ]
+    },
+    {
+      "id": "LIN2-C-4.6",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 4,
+      "number": "4.6",
+      "kind": "系",
+      "environment": "cor",
+      "title": "幾何重複度の評価",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "固有値 $\\lambda$ の固有空間の次元は $\\chi_T$ における根の重複度以下である．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 112,
+        "last_line": 112,
+        "evidence_last_line": 113
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "$d=\\dim E_\\lambda$ とおく．$E_\\lambda$ の基底を $V$ の基底に拡張すると行列は左上が $\\lambda I_d$，左下が零のブロック三角行列となる．置換公式から $\\chi_T=(X-\\lambda)^d\\det(XI-B)$ である．",
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-W-4.7",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 4,
+      "number": "4.7",
+      "kind": "例題",
+      "environment": "worked",
+      "title": "固有空間の計算",
+      "title_origin": "source",
+      "status": "worked_solution",
+      "statement_tex": "実数体または複素数体上で $A=\\begin{pmatrix}2&1\\\\1&2\\end{pmatrix}$ の固有値・固有空間を求めよ．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 114,
+        "last_line": 114,
+        "evidence_last_line": 115
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "$\\chi_A=(X-2)^2-1=(X-1)(X-3)$．$E_1=\\F(1,-1)^{\\mathsf t}$，$E_3=\\F(1,1)^{\\mathsf t}$ である（ここでは $\\F=\\R$ または $\\C$）．",
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-E-4.8",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 4,
+      "number": "4.8",
+      "kind": "例",
+      "environment": "ex",
+      "title": "実固有値のない作用素",
+      "title_origin": "source",
+      "status": "example",
+      "statement_tex": "$\\R^2$ 上の $A=\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}$ は $\\chi_A=X^2+1$ なので実固有値をもたない．複素数体では $\\pm i$ が固有値である．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 116,
+        "last_line": 116
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-Q-4.9",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 4,
+      "number": "4.9",
+      "kind": "問",
+      "environment": "problem",
+      "title": "問 4.9",
+      "title_origin": "number",
+      "status": "exercise_unsolved",
+      "statement_tex": "三角行列の固有値が対角成分であることを示せ．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 117,
+        "last_line": 117
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-Q-4.10",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 4,
+      "number": "4.10",
+      "kind": "問",
+      "environment": "problem",
+      "title": "問 4.10",
+      "title_origin": "number",
+      "status": "exercise_unsolved",
+      "statement_tex": "$T$ が可逆なら $T^{-1}$ の固有値と固有空間を $T$ のそれで記述せよ．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 118,
+        "last_line": 118
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-P-5.1",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 5,
+      "number": "5.1",
+      "kind": "命題",
+      "environment": "pr",
+      "title": "複素数の冪根",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "$z\\in\\C$，整数 $k\\ge1$ に対し $w^k=z$ となる $w\\in\\C$ が存在する．",
+      "tex_labels": [
+        "root"
+      ],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 121,
+        "last_line": 121,
+        "evidence_last_line": 122
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [
+        "CAL1-C-2.9"
+      ],
+      "proof_or_solution_tex": "$z=0$ は明らか．$z\\ne0$ なら高校数学の極形式 $z=r(\\cos\\theta+i\\sin\\theta)$ と加法公式を用いる．微分積分学 I 系2.9で正の $k$ 乗根 $r^{1/k}$ が存在し，$w=r^{1/k}(\\cos(\\theta/k)+i\\sin(\\theta/k))$ とすればよい．",
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-P-5.2",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 5,
+      "number": "5.2",
+      "kind": "命題",
+      "environment": "pr",
+      "title": "多項式の絶対値の最小点",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "非定数複素多項式 $p$ に対し $|p(z)|$ は $\\C$ 上で最小値をとる．",
+      "tex_labels": [
+        "minmod"
+      ],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 123,
+        "last_line": 123,
+        "evidence_last_line": 126
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [
+        "CAL1-A-2.2",
+        "CAL1-P-2.3",
+        "SET-A-13.2",
+        "CAL1-T-5.4",
+        "CAL1-T-3.4",
+        "CAL1-W-8.6"
+      ],
+      "proof_or_solution_tex": "$p(z)=a_nz^n+\\cdots+a_0$，$a_n\\ne0$ とする．$|z|\\ge1$ なら\n\\[|p(z)|\\ge |a_n||z|^n-\\left(\\sum_{j<n}|a_j|\\right)|z|^{n-1}.\\]\n従って $|z|$ が十分大きければ $|p(z)|>|p(0)|+1$ である．値の集合は非空で下に有界なので，その負の集合に上限公理（微分積分学 I 公理2.2）を適用すれば下限 $d=\\inf_{z\\in\\C}|p(z)|$ が存在する．各 $j\\ge1$ に対し $d\\le|p(z_j)|<d+1/j$ となる $z_j$ を選ぶ（微分積分学 I 命題2.3，集合と論理 公理13.2）．$d\\le|p(0)|$ と上の評価から $(z_j)$ は有界である．実部に微分積分学 I 定理5.4を適用し，得られた部分列の虚部に再度適用すれば $z_{j_l}\\to z_0$ となる部分列がある．ここで複素数の収束とは実部と虚部の収束である．複素数の和・積を実部と虚部で展開し，微分積分学 I 定理3.4を適用すれば $p(z_{j_l})\\to p(z_0)$ である．さらに $|z|=\\sqrt{(\\Re z)^2+(\\Im z)^2}$ と平方根の連続性（微分積分学 I 例題8.6）により $|p(z_0)|=d$．",
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-T-5.3",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 5,
+      "number": "5.3",
+      "kind": "定理",
+      "environment": "thm",
+      "title": "代数学の基本定理",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "非定数複素多項式は複素数の根をもつ．従って $n$ 次モニック複素多項式は $n$ 個の一次因子の積に分解できる．",
+      "tex_labels": [
+        "fta"
+      ],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 127,
+        "last_line": 127,
+        "evidence_last_line": 132
+      },
+      "explicit_ref_labels": [
+        "minmod",
+        "root",
+        "factor"
+      ],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "命題\\ref{minmod}の最小点を $z_0$ とする．$p(z_0)\\ne0$ と仮定し，二項展開により\n\\[p(z_0+h)/p(z_0)=1+c_k h^k+\\sum_{j>k}c_jh^j,\\quad c_k\\ne0,\\ k\\ge1\\]\nと書く．命題\\ref{root}で $c_kw^k=-1$ となる $w$ を選ぶ．$h=tw$，$0<t<1$ とすると後続項の絶対値は $Ct^{k+1}$ 以下（$C=\\sum_{j>k}|c_jw^j|$）．従って\n\\[|p(z_0+tw)/p(z_0)|\\le1-t^k+Ct^{k+1}<1\\]\nとなるように $t$ を選べる．実際 $C=0$ なら任意の $0<t<1$ でよく，$C>0$ なら $0<t<\\min(1,1/C)$ を選べばよい．最小性に矛盾する．よって $p(z_0)=0$．系\\ref{factor}で一次因子を除き次数について帰納法を適用する．",
+      "explicit_refs": [
+        {
+          "label": "minmod",
+          "target": "LIN2-P-5.2"
+        },
+        {
+          "label": "root",
+          "target": "LIN2-P-5.1"
+        },
+        {
+          "label": "factor",
+          "target": "LIN2-C-3.4"
+        }
+      ]
+    },
+    {
+      "id": "LIN2-C-5.4",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 5,
+      "number": "5.4",
+      "kind": "系",
+      "environment": "cor",
+      "title": "複素作用素の固有値存在",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "正の有限次元複素線形空間上の作用素は固有値をもつ．",
+      "tex_labels": [
+        "ceig"
+      ],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 133,
+        "last_line": 133,
+        "evidence_last_line": 134
+      },
+      "explicit_ref_labels": [
+        "fta",
+        "char"
+      ],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "特性多項式の次数は正であるから定理\\ref{fta}と命題\\ref{char}を適用する．",
+      "explicit_refs": [
+        {
+          "label": "fta",
+          "target": "LIN2-T-5.3"
+        },
+        {
+          "label": "char",
+          "target": "LIN2-P-4.3"
+        }
+      ]
+    },
+    {
+      "id": "LIN2-W-5.5",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 5,
+      "number": "5.5",
+      "kind": "例題",
+      "environment": "worked",
+      "title": "実係数多項式の分解",
+      "title_origin": "source",
+      "status": "worked_solution",
+      "statement_tex": "非零実係数多項式が非零定数と実一次式・実二次式の積に分解されることを示せ（定数多項式では空積）．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 135,
+        "last_line": 135,
+        "evidence_last_line": 136
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "$p(\\bar z)=\\overline{p(z)}$ なので非実根とその共役根は同じ重複度で現れる（因数を共役にすればよい）．対にして $(X-z)(X-\\bar z)=X^2-2\\Re(z)X+|z|^2$ を得る．最高次係数を別に取り出せば結論となる．",
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-Q-5.6",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 5,
+      "number": "5.6",
+      "kind": "問",
+      "environment": "problem",
+      "title": "問 5.6",
+      "title_origin": "number",
+      "status": "exercise_unsolved",
+      "statement_tex": "奇数次の実係数多項式は実根をもつことを示せ．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 137,
+        "last_line": 137
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-Q-5.7",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 5,
+      "number": "5.7",
+      "kind": "問",
+      "environment": "problem",
+      "title": "問 5.7",
+      "title_origin": "number",
+      "status": "exercise_unsolved",
+      "statement_tex": "$X^4+4$ を実二次式の積に分解せよ．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 138,
+        "last_line": 138
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-D-6.1",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 6,
+      "number": "6.1",
+      "kind": "定義",
+      "environment": "df",
+      "title": "不変旗と三角化",
+      "title_origin": "source",
+      "status": "defined",
+      "statement_tex": "$0=V_0\\subset V_1\\subset\\cdots\\subset V_n=V$，$\\dim V_j=j$ で各 $V_j$ が $T$-不変であるとき不変旗という．ある基底で $T$ の行列が上三角となるとき三角化可能という．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 141,
+        "last_line": 141
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-P-6.2",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 6,
+      "number": "6.2",
+      "kind": "命題",
+      "environment": "pr",
+      "title": "不変旗の特徴づけ",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "三角化可能性と不変旗の存在は同値である．",
+      "tex_labels": [
+        "flag"
+      ],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 142,
+        "last_line": 142,
+        "evidence_last_line": 143
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "上三角行列なら基底の最初の $j$ 元の生成部分空間は不変である．逆に基底拡張を繰り返して $V_j$ の基底を最初の $j$ 元とする基底をとれば $Tv_j\\in V_j$ である．",
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-T-6.3",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 6,
+      "number": "6.3",
+      "kind": "定理",
+      "environment": "thm",
+      "title": "複素作用素の三角化",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "複素線形空間上の作用素は三角化可能である．",
+      "tex_labels": [
+        "tri"
+      ],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 144,
+        "last_line": 144,
+        "evidence_last_line": 145
+      },
+      "explicit_ref_labels": [
+        "ceig",
+        "flag"
+      ],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "次元について帰納法を用いる．次元零は自明．系\\ref{ceig}で固有ベクトル $v$ をとり $U=\\C v$ とする．商空間上の誘導作用素は帰納法で不変旗をもつ．商写像を $q$ とし，商空間の不変旗を $0=\\bar V_0\\subset\\cdots\\subset\\bar V_{n-1}=V/U$ とする．$V_{j+1}=q^{-1}(\\bar V_j)$ とおけば $qT=\\bar Tq$ により不変である．$q|_{V_{j+1}}$ は $\\bar V_j$ への全射で核は $U$ だから，次元定理より $\\dim V_{j+1}=1+j$．最初に $V_0=0$ を加えれば不変旗を得る．命題\\ref{flag}を適用する．",
+      "explicit_refs": [
+        {
+          "label": "ceig",
+          "target": "LIN2-C-5.4"
+        },
+        {
+          "label": "flag",
+          "target": "LIN2-P-6.2"
+        }
+      ]
+    },
+    {
+      "id": "LIN2-T-6.4",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 6,
+      "number": "6.4",
+      "kind": "定理",
+      "environment": "thm",
+      "title": "Cayley–Hamiltonの定理",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "任意の体上の有限次元作用素について $\\chi_T(T)=0$ が成り立つ．",
+      "tex_labels": [
+        "ch"
+      ],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 146,
+        "last_line": 146,
+        "evidence_last_line": 147
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [
+        "LIN1-T-14.6",
+        "LIN1-T-11.4"
+      ],
+      "proof_or_solution_tex": "$n=0$ では $\\chi_T=1$ かつ $I=0$ なので成立する．$n>0$ とし，行列 $A$ と多項式行列 $B(X)=\\operatorname{adj}(XI-A)=\\sum_{j=0}^{n-1}B_j X^j$ をとる（$\\operatorname{adj}$ は余因子行列の転置）．余因子展開（線形代数学 I 定理14.6）の証明を多項式係数で用いると $(XI-A)B(X)=\\chi_T(X)I$．$\\chi_T(X)=\\sum_{j=0}^n c_jX^j$ とし $B_{-1}=B_n=0$ とおけば，係数比較から $B_{j-1}-AB_j=c_jI$ ($0\\le j\\le n$)．左から $A^j$ を掛け総和をとると左辺は望遠鏡和で零となり，右辺は $\\chi_T(A)$ である．行列表示の基本公式（線形代数学 I 定理11.4）から結論を得る．",
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-C-6.5",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 6,
+      "number": "6.5",
+      "kind": "系",
+      "environment": "cor",
+      "title": "最小多項式と特性多項式",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "$m_T\\mid\\chi_T$，特に $\\deg m_T\\le\\dim V$．",
+      "tex_labels": [
+        "mindiv"
+      ],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 148,
+        "last_line": 148,
+        "evidence_last_line": 149
+      },
+      "explicit_ref_labels": [
+        "ch",
+        "minimal"
+      ],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "定理\\ref{ch}と定理\\ref{minimal}による．",
+      "explicit_refs": [
+        {
+          "label": "ch",
+          "target": "LIN2-T-6.4"
+        },
+        {
+          "label": "minimal",
+          "target": "LIN2-T-3.9"
+        }
+      ]
+    },
+    {
+      "id": "LIN2-W-6.6",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 6,
+      "number": "6.6",
+      "kind": "例題",
+      "environment": "worked",
+      "title": "逆行列の多項式表示",
+      "title_origin": "source",
+      "status": "worked_solution",
+      "statement_tex": "$\\F=\\R$ とし，$A=\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}$ の逆行列をCayley--Hamiltonの定理から求めよ．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 150,
+        "last_line": 150,
+        "evidence_last_line": 151
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "$\\chi_A=X^2-5X-2$ なので $A(A-5I)=2I$．従って $A^{-1}=(A-5I)/2$．",
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-Q-6.7",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 6,
+      "number": "6.7",
+      "kind": "問",
+      "environment": "problem",
+      "title": "問 6.7",
+      "title_origin": "number",
+      "status": "exercise_unsolved",
+      "statement_tex": "$n\\ge1$ とし，$A$ が $n$ 次可逆行列なら $A^{-1}$ が $A$ の次数 $n-1$ 以下の多項式で表されることを示せ．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 152,
+        "last_line": 152
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-Q-6.8",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 6,
+      "number": "6.8",
+      "kind": "問",
+      "environment": "problem",
+      "title": "問 6.8",
+      "title_origin": "number",
+      "status": "exercise_unsolved",
+      "statement_tex": "上三角行列の積が上三角となることを不変旗の観点から説明せよ．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 153,
+        "last_line": 153
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-D-7.1",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 7,
+      "number": "7.1",
+      "kind": "定義",
+      "environment": "df",
+      "title": "対角化",
+      "title_origin": "source",
+      "status": "defined",
+      "statement_tex": "ある基底に関する行列が対角となる作用素を対角化可能という．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 156,
+        "last_line": 156
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-T-7.2",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 7,
+      "number": "7.2",
+      "kind": "定理",
+      "environment": "thm",
+      "title": "対角化の判定",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "$T$ が対角化可能であることと $V=\\bigoplus_\\lambda E_\\lambda$ は同値である．さらに $m_T$ が相異なる一次式の積であることとも同値である（零空間では空積）．",
+      "tex_labels": [
+        "diagtest"
+      ],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 157,
+        "last_line": 157,
+        "evidence_last_line": 160
+      },
+      "explicit_ref_labels": [
+        "evaleig",
+        "factor",
+        "eigsum"
+      ],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "対角行列の基底は固有ベクトルからなる．逆に各固有空間の基底を合わせれば対角表示となる．零空間では $I=0$，$m_T=1$ であり，空基底について主張が成立する．以下 $V\\ne0$ とする．対角化可能なら相異なる固有値 $\\lambda_1,\\ldots,\\lambda_r$ の積 $p=\\prod_i(X-\\lambda_i)$ は全固有基底上で零となるので $p(T)=0$，従って $m_T\\mid p$ である．一方，命題\\ref{evaleig}から $m_T(\\lambda_i)=0$．因数定理で $X-\\lambda_1$ を除くと，残りの各 $\\lambda_i$ では除いた因子の値が非零なので商も零となる．これを繰り返せば $p\\mid m_T$．両者はモニックだから等しい．逆に $m_T=\\prod_i(X-\\lambda_i)$ とする．$r=0$ なら $m_T(T)=I=0$ となり $V=0$ であるから，以下 $r\\ge1$ としてよい．\n\\[e_i(X)=\\prod_{j\\ne i}\\frac{X-\\lambda_j}{\\lambda_i-\\lambda_j}.\\]\n$\\sum_i e_i=1$ は両辺の差が次数 $r-1$ 以下で $r$ 個の根をもつため成立する（系\\ref{factor}）．また $(X-\\lambda_i)e_i$ は $m_T$ の倍数である．従って $v=\\sum_i e_i(T)v$ は固有空間の元の和である．定理\\ref{eigsum}で直和となる．",
+      "explicit_refs": [
+        {
+          "label": "evaleig",
+          "target": "LIN2-P-4.4"
+        },
+        {
+          "label": "factor",
+          "target": "LIN2-C-3.4"
+        },
+        {
+          "label": "eigsum",
+          "target": "LIN2-T-4.5"
+        }
+      ]
+    },
+    {
+      "id": "LIN2-C-7.3",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 7,
+      "number": "7.3",
+      "kind": "系",
+      "environment": "cor",
+      "title": "スペクトル射影の多項式表示",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "対角化可能な $T$ に対し $P_i=e_i(T)$ は $E_{\\lambda_i}$ への射影であり，$P_iP_j=\\delta_{ij}P_i$，$\\sum_i P_i=I$，$T=\\sum_i\\lambda_iP_i$ である．任意の多項式 $p$ について $p(T)=\\sum_i p(\\lambda_i)P_i$．",
+      "tex_labels": [
+        "specproj"
+      ],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 161,
+        "last_line": 161,
+        "evidence_last_line": 162
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "各固有空間上で $e_i(T)$ は $e_i(\\lambda_j)I=\\delta_{ij}I$ として作用する．直和分解上で両辺の作用を比較すればよい．",
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-W-7.4",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 7,
+      "number": "7.4",
+      "kind": "例題",
+      "environment": "worked",
+      "title": "漸化式への応用",
+      "title_origin": "source",
+      "status": "worked_solution",
+      "statement_tex": "実数列 $a_0=0,a_1=1,a_{k+2}=a_{k+1}+a_k$ の一般項を求めよ．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 163,
+        "last_line": 163,
+        "evidence_last_line": 166
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "$u_k=(a_{k+1},a_k)^{\\mathsf t}$ とすると $u_{k+1}=Au_k$，$A=\\begin{pmatrix}1&1\\\\1&0\\end{pmatrix}$．固有値 $r_\\pm=(1\\pm\\sqrt5)/2$ の固有ベクトルは $(r_\\pm,1)^{\\mathsf t}$ である．$u_0=(1,0)^{\\mathsf t}$ を両者の差の $1/\\sqrt5$ 倍と表せるので\n\\[a_k=(r_+^k-r_-^k)/\\sqrt5.\\]",
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-W-7.5",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 7,
+      "number": "7.5",
+      "kind": "例題",
+      "environment": "worked",
+      "title": "射影の直接計算",
+      "title_origin": "source",
+      "status": "worked_solution",
+      "statement_tex": "$\\F=\\R$ とし，$A=\\begin{pmatrix}2&1\\\\1&2\\end{pmatrix}$ の $A^k$ ($k\\ge0$ は整数) を求めよ．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 167,
+        "last_line": 167,
+        "evidence_last_line": 168
+      },
+      "explicit_ref_labels": [
+        "specproj"
+      ],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "固有値は1,3なので $P_1=(3I-A)/2$，$P_3=(A-I)/2$ である．系\\ref{specproj}より $A^k=P_1+3^kP_3$．",
+      "explicit_refs": [
+        {
+          "label": "specproj",
+          "target": "LIN2-C-7.3"
+        }
+      ]
+    },
+    {
+      "id": "LIN2-Q-7.6",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 7,
+      "number": "7.6",
+      "kind": "問",
+      "environment": "problem",
+      "title": "問 7.6",
+      "title_origin": "number",
+      "status": "exercise_unsolved",
+      "statement_tex": "$T^2=I$ なら $1+1\\ne0$ である体上で対角化可能であることを示せ．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 169,
+        "last_line": 169
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-Q-7.7",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 7,
+      "number": "7.7",
+      "kind": "問",
+      "environment": "problem",
+      "title": "問 7.7",
+      "title_origin": "number",
+      "status": "exercise_unsolved",
+      "statement_tex": "互いに可換な二つの対角化可能作用素が同時対角化可能であることを，各固有空間への制限を考えて示せ．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 170,
+        "last_line": 170
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-D-8.1",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 8,
+      "number": "8.1",
+      "kind": "定義",
+      "environment": "df",
+      "title": "最大公約多項式",
+      "title_origin": "source",
+      "status": "defined",
+      "statement_tex": "$p,q$ の少なくとも一方が非零とする．両方を割り切り，任意の共通約数で割り切れるモニック多項式を最大公約多項式という．これが1なら互いに素という．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 173,
+        "last_line": 173
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-T-8.2",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 8,
+      "number": "8.2",
+      "kind": "定理",
+      "environment": "thm",
+      "title": "Bézout恒等式",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "最大公約多項式 $d$ は一意に存在し，ある $a,b\\in\\F[X]$ により $d=ap+bq$ と書ける．",
+      "tex_labels": [
+        "bezout"
+      ],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 174,
+        "last_line": 174,
+        "evidence_last_line": 175
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "非零の形 $ap+bq$ のうち次数が最小のものをモニックに規格化して $d$ とする．$p$ を $d$ で割った余りは再び同じ形だから零である．$q$ も同様．共通約数は $d$ を割る．二つのモニック最大公約多項式は互いに割り切るので等しい．",
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-T-8.3",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 8,
+      "number": "8.3",
+      "kind": "定理",
+      "environment": "thm",
+      "title": "互いに素な因子による核の分解",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "$p,q$ が互いに素なら $\\ker(pq)(T)=\\ker p(T)\\oplus\\ker q(T)$ である．",
+      "tex_labels": [
+        "primarytwo"
+      ],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 176,
+        "last_line": 176,
+        "evidence_last_line": 177
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "$ap+bq=1$ とする．$(pq)(T)v=0$ なら $v=b(T)q(T)v+a(T)p(T)v$．第一項は $\\ker p(T)$，第二項は $\\ker q(T)$ に属する．逆包含は可換性で従い，共通部分の元はBézout恒等式により零となる．",
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-D-8.4",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 8,
+      "number": "8.4",
+      "kind": "定義",
+      "environment": "df",
+      "title": "一般固有空間と冪零作用素",
+      "title_origin": "source",
+      "status": "defined",
+      "statement_tex": "$m_T=\\prod_{i=1}^r(X-\\lambda_i)^{s_i}$ と一次分解できるとする．ただし $\\lambda_i$ は相異なり，$s_i$ は正の整数とする（零空間では空積）．$G_i=\\ker((T-\\lambda_i I)^{s_i})$ を $\\lambda_i$ に属する一般固有空間という．ある整数 $k\\ge1$ で $N^k=0$ となる作用素 $N$ を冪零という．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 178,
+        "last_line": 178
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-T-8.5",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 8,
+      "number": "8.5",
+      "kind": "定理",
+      "environment": "thm",
+      "title": "一次分解",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "上の仮定のもと $V=\\bigoplus_iG_i$ であり，各 $G_i$ は不変で $T|_{G_i}=\\lambda_i I+N_i$，$N_i$ は冪零である．",
+      "tex_labels": [
+        "primary"
+      ],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 179,
+        "last_line": 179,
+        "evidence_last_line": 180
+      },
+      "explicit_ref_labels": [
+        "primarytwo",
+        "invker"
+      ],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "$r=0$ なら $m_T=1$ より $V=0$ である．異なる一次式は差が非零定数なので互いに素である．$ap+bq=1$ なら $(ap+bq)^{s+t-1}=1$ の各項は $p^s$ または $q^t$ で割り切れるので，$p^s,q^t$ も互いに素である．また $ap+bq=cp+dh=1$ なら積を展開して $p,qh$ のBézout恒等式を得る．従って一つの一次因子の冪と残りの冪の積は互いに素である．定理\\ref{primarytwo}を繰り返し $m_T(T)=0$ を用いる．不変性は命題\\ref{invker}，冪零性は定義から従う．",
+      "explicit_refs": [
+        {
+          "label": "primarytwo",
+          "target": "LIN2-T-8.3"
+        },
+        {
+          "label": "invker",
+          "target": "LIN2-P-3.8"
+        }
+      ]
+    },
+    {
+      "id": "LIN2-C-8.6",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 8,
+      "number": "8.6",
+      "kind": "系",
+      "environment": "cor",
+      "title": "一般固有空間の安定化",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "$n=\\dim V$ とすれば $G_i=\\ker(T-\\lambda_i I)^n$ である．",
+      "tex_labels": [
+        "genstable"
+      ],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 181,
+        "last_line": 181,
+        "evidence_last_line": 182
+      },
+      "explicit_ref_labels": [
+        "mindiv"
+      ],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "系\\ref{mindiv}より $s_i\\le\\deg m_T\\le n$ なので $G_i$ 上で $(T-\\lambda_i I)^n=0$．一方，$G_j$ ($j\\ne i$) 上で $T-\\lambda_i I=(\\lambda_j-\\lambda_i)I+N_j$ は可逆である．逆は有限等比和 $c^{-1}\\sum_{k=0}^{s_j-1}(-N_j/c)^k$ ($c=\\lambda_j-\\lambda_i$) で与えられる．一次分解上で核を計算する．",
+      "explicit_refs": [
+        {
+          "label": "mindiv",
+          "target": "LIN2-C-6.5"
+        }
+      ]
+    },
+    {
+      "id": "LIN2-W-8.7",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 8,
+      "number": "8.7",
+      "kind": "例題",
+      "environment": "worked",
+      "title": "一般固有空間の計算",
+      "title_origin": "source",
+      "status": "worked_solution",
+      "statement_tex": "$A=\\begin{pmatrix}2&1&0\\\\0&2&0\\\\0&0&3\\end{pmatrix}$ の一次分解を求めよ．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 183,
+        "last_line": 183,
+        "evidence_last_line": 184
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "$m_A=(X-2)^2(X-3)$．$G_2=\\Span(e_1,e_2)$，$G_3=\\F e_3$ であり，前者では $A-2I$ は $e_2\\mapsto e_1\\mapsto0$ と作用する．",
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-Q-8.8",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 8,
+      "number": "8.8",
+      "kind": "問",
+      "environment": "problem",
+      "title": "問 8.8",
+      "title_origin": "number",
+      "status": "exercise_unsolved",
+      "statement_tex": "$\\ker N^k=\\ker N^{k+1}$ ならすべての $l\\ge k$ で $\\ker N^l=\\ker N^k$ となることを示せ．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 185,
+        "last_line": 185
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-Q-8.9",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 8,
+      "number": "8.9",
+      "kind": "問",
+      "environment": "problem",
+      "title": "問 8.9",
+      "title_origin": "number",
+      "status": "exercise_unsolved",
+      "statement_tex": "$T$ の最小多項式が $(X-1)^2(X+1)$ の場合の一般固有空間への射影をBézout恒等式から求めよ（ $1+1\\ne0$ とする）．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 186,
+        "last_line": 186
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-D-9.1",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 9,
+      "number": "9.1",
+      "kind": "定義",
+      "environment": "df",
+      "title": "冪零鎖",
+      "title_origin": "source",
+      "status": "defined",
+      "statement_tex": "冪零作用素 $N$ と整数 $s\\ge1$ に対し $N^sv=0$，$N^{s-1}v\\ne0$ となるとき $(N^{s-1}v,\\ldots,Nv,v)$ を長さ $s$ の鎖という．この列は独立である．実際 $\\sum_{j=0}^{s-1}a_jN^jv=0$ に非零係数があれば，最小の添字 $l$ に対し $N^{s-1-l}$ を作用させると $a_lN^{s-1}v=0$ となり矛盾する．この鎖の生成する不変部分空間における基底順序に対応する行列を $J_s(0)$ と書く（対角の一つ上が1，他は0）．$J_s(\\lambda)=\\lambda I+J_s(0)$ とする．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 189,
+        "last_line": 189
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-T-9.2",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 9,
+      "number": "9.2",
+      "kind": "定理",
+      "environment": "thm",
+      "title": "冪零作用素の鎖基底",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "冪零作用素をもつ有限次元空間には，冪零鎖を合わせた基底が存在する．",
+      "tex_labels": [
+        "chainbasis"
+      ],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 190,
+        "last_line": 190,
+        "evidence_last_line": 191
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "次元について帰納法を用いる．$N=0$ なら任意の基底を長さ1の鎖とすればよい．$W=\\im N$ は $N$-不変である．もし $W=V\\ne0$ なら $N$ は全射で全ての冪も全射となり，冪零性に矛盾する．従って $W$ は真部分空間であり，帰納法で $W$ の鎖基底をとる．各鎖の最上端を $w_i$，長さを $s_i$ とし，$Nv_i=w_i$ となる $v_i\\in V$ をとる．$NW=N(W)$ は各鎖の最上端 $w_i$ を除く鎖ベクトルで生成されるので，$w_i$ の剰余類は $W/NW$ の基底である．従って $\\sum_i a_iv_i+w=0$ ($w\\in W$) に $N$ を作用させると $\\sum_i a_iw_i+Nw=0$，よって $a_i=0,w=0$ となる．ゆえに $W$ の基底に $v_i$ を加えた列は独立で，それらは延長された鎖をなす．その生成部分空間を $L$ とすると $N(L)=W$ なので任意の $x\\in V$ に対し $Nx=Nl$ となる $l\\in L$ が存在する．従って $V=L+\\ker N$．$L\\cap\\ker N$ の基底を $\\ker N$ の基底に拡張し，追加されたベクトルの生成空間を $K$ とすれば $\\ker N=(L\\cap\\ker N)\\oplus K$ であり，$V=L\\oplus K$ となる．従ってそれらを長さ1の鎖として加えれば $V$ の基底を得る．",
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-T-9.3",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 9,
+      "number": "9.3",
+      "kind": "定理",
+      "environment": "thm",
+      "title": "Jordan標準形",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "複素有限次元線形空間の作用素は，ある基底で $J_{s_1}(\\lambda_1),\\ldots,J_{s_r}(\\lambda_r)$ を対角に並べた行列となる．ブロックは順序を除いて一意である．",
+      "tex_labels": [
+        "jordan"
+      ],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 192,
+        "last_line": 192,
+        "evidence_last_line": 195
+      },
+      "explicit_ref_labels": [
+        "fta",
+        "primary",
+        "chainbasis"
+      ],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "定理\\ref{fta}と定理\\ref{primary}で一般固有空間に分け，定理\\ref{chainbasis}を各冪零部分に適用する．一意性については固有値 $\\lambda$ を固定し $d_k=\\dim\\ker(T-\\lambda I)^k$，$d_0=0$ とおく．固有値 $\\mu\\ne\\lambda$ のブロックでは $T-\\lambda I=(\\mu-\\lambda)I+N$ が有限等比和により可逆なので核に寄与しない．長さ $s$ の $\\lambda$-ブロックの鎖基底を $b_1,\\ldots,b_s$ とすれば $Nb_1=0$，$Nb_j=b_{j-1}$ ($j>1$) である．従って $N^kb_j=0$ ($j\\le k$)，$N^kb_j=b_{j-k}$ ($j>k$)．後者の像は独立だから $\\ker N^k=\\Span(b_1,\\ldots,b_{\\min(k,s)})$ となり，その次元は $\\min(k,s)$ である．ブロックごとの核の直和から\n\\[d_k-d_{k-1}=\\#\\{\\lambda\\text{ のブロックで長さ }\\ge k\\} .\\]\n従って長さ $k$ の個数は $2d_k-d_{k-1}-d_{k+1}$ であり，作用素そのものから決まる．",
+      "explicit_refs": [
+        {
+          "label": "fta",
+          "target": "LIN2-T-5.3"
+        },
+        {
+          "label": "primary",
+          "target": "LIN2-T-8.5"
+        },
+        {
+          "label": "chainbasis",
+          "target": "LIN2-T-9.2"
+        }
+      ]
+    },
+    {
+      "id": "LIN2-C-9.4",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 9,
+      "number": "9.4",
+      "kind": "系",
+      "environment": "cor",
+      "title": "標準形と二つの多項式",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "各固有値のブロック長の総和が特性多項式の根の重複度，最大のブロック長が最小多項式の根の重複度である．",
+      "tex_labels": [
+        "jpoly"
+      ],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 196,
+        "last_line": 196,
+        "evidence_last_line": 197
+      },
+      "explicit_ref_labels": [
+        "minimal"
+      ],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "前者は三角行列の行列式から従う．後者について $p(X)=(X-\\lambda)^a q(X)$，$q(\\lambda)\\ne0$ と書くと $q(\\lambda I+N)=q(\\lambda)I+M$ で $M=N h(N)$ と書けるので $M^s=N^sh(N)^s=0$ である．有限等比和で $q(\\lambda I+N)$ は可逆となる．従って $p(\\lambda I+N)=N^a q(\\lambda I+N)=0$ と $N^a=0$ は同値であり，鎖の長さが $s$ なのでこれは $a\\ge s$ と同値である．全ブロックを消すために必要十分な各指数は最大のブロック長である．定理\\ref{minimal}を適用する．",
+      "explicit_refs": [
+        {
+          "label": "minimal",
+          "target": "LIN2-T-3.9"
+        }
+      ]
+    },
+    {
+      "id": "LIN2-W-9.5",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 9,
+      "number": "9.5",
+      "kind": "例題",
+      "environment": "worked",
+      "title": "Jordanブロックの決定",
+      "title_origin": "source",
+      "status": "worked_solution",
+      "statement_tex": "ある冪零作用素の核の次元列が $d_0=0,d_1=3,d_2=5,d_3=6,d_4=6$ とする．標準形を求めよ．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 198,
+        "last_line": 198,
+        "evidence_last_line": 199
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "差は $3,2,1,0$ なので長さ1,2,3のブロックが一つずつ存在する．従って $J_3(0)\\oplus J_2(0)\\oplus J_1(0)$．",
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-W-9.6",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 9,
+      "number": "9.6",
+      "kind": "例題",
+      "environment": "worked",
+      "title": "鎖基底の具体的構成",
+      "title_origin": "source",
+      "status": "worked_solution",
+      "statement_tex": "$N=\\begin{pmatrix}0&1&1\\\\0&0&1\\\\0&0&0\\end{pmatrix}$ のJordan基底を求めよ．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 205,
+        "last_line": 205,
+        "evidence_last_line": 206
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "$Ne_3=e_1+e_2$，$N^2e_3=e_1$，$N^3e_3=0$ である．従って $e_1,e_1+e_2,e_3$ は長さ3の鎖をなし，基底である．これを列に並べた行列 $P$ に対し $P^{-1}NP=J_3(0)$．",
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-Q-9.7",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 9,
+      "number": "9.7",
+      "kind": "問",
+      "environment": "problem",
+      "title": "問 9.7",
+      "title_origin": "number",
+      "status": "exercise_unsolved",
+      "statement_tex": "$J_s(\\lambda)^k$ を二項公式で表示せよ．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 207,
+        "last_line": 207
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-Q-9.8",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 9,
+      "number": "9.8",
+      "kind": "問",
+      "environment": "problem",
+      "title": "問 9.8",
+      "title_origin": "number",
+      "status": "exercise_unsolved",
+      "statement_tex": "$N^2=0$ のとき長さ2のブロック数と $\\rank N$ の関係を求めよ．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 208,
+        "last_line": 208
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-D-10.1",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 10,
+      "number": "10.1",
+      "kind": "定義",
+      "environment": "df",
+      "title": "内積空間",
+      "title_origin": "source",
+      "status": "defined",
+      "statement_tex": "写像 $\\ip{\\cdot}{\\cdot}:V\\times V\\to\\F$ が第一変数の線形性，$\\ip{x}{y}=\\overline{\\ip{y}{x}}$，$\\ip{x}{x}$ が非負実数であり， $\\ip{x}{x}=0\\Leftrightarrow x=0$ を満たすとき内積という．共役対称性から第二変数について共役線形となる．実の場合は共役を恒等写像とする．内積から $\\norm{x}=\\sqrt{\\ip{x}{x}}$ を定める．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 212,
+        "last_line": 212
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-E-10.2",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 10,
+      "number": "10.2",
+      "kind": "例",
+      "environment": "ex",
+      "title": "内積の例",
+      "title_origin": "source",
+      "status": "example",
+      "statement_tex": "$\\F^n$ では $\\ip{x}{y}=\\sum_i x_i\\overline{y_i}$ が内積である．多項式の次数 $n$ 以下の空間では相異なる $n+1$ 個の実数 $t_j$ をとり $\\ip{p}{q}=\\sum_{j=0}^n p(t_j)\\overline{q(t_j)}$ としてもよい．正定値性は系\\ref{factor}による．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 213,
+        "last_line": 213
+      },
+      "explicit_ref_labels": [
+        "factor"
+      ],
+      "prior_knowledge_ids": [],
+      "explicit_refs": [
+        {
+          "label": "factor",
+          "target": "LIN2-C-3.4"
+        }
+      ]
+    },
+    {
+      "id": "LIN2-T-10.3",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 10,
+      "number": "10.3",
+      "kind": "定理",
+      "environment": "thm",
+      "title": "Cauchy–Schwarzの不等式",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "$|\\ip{x}{y}|\\le\\norm{x}\\norm{y}$ であり，等号成立は $x,y$ が線形従属であることと同値である．",
+      "tex_labels": [
+        "cs"
+      ],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 214,
+        "last_line": 214,
+        "evidence_last_line": 215
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "$y=0$ の場合は両辺が0で $(x,y)$ は従属である．以下 $y\\ne0$ とする．$c=\\ip{x}{y}/\\norm{y}^2$ とおけば $\\ip{x-cy}{y}=0$ なので $0\\le\\norm{x-cy}^2=\\norm{x}^2-|\\ip{x}{y}|^2/\\norm{y}^2$．等号成立は $x=cy$ と同値である．$y\\ne0$ のときこれは $(x,y)$ の線形従属性と同値である．",
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-C-10.4",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 10,
+      "number": "10.4",
+      "kind": "系",
+      "environment": "cor",
+      "title": "ノルムと三角不等式",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "$\\norm{ax}=|a|\\norm{x}$，$\\norm{x+y}\\le\\norm{x}+\\norm{y}$ が成り立つ．また $\\ip{x}{y}=0$ なら $\\norm{x+y}^2=\\norm{x}^2+\\norm{y}^2$．",
+      "tex_labels": [
+        "norm"
+      ],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 216,
+        "last_line": 216,
+        "evidence_last_line": 217
+      },
+      "explicit_ref_labels": [
+        "cs"
+      ],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "第一式は内積の性質による．二乗を展開して交差項 $2\\Re\\ip{x}{y}$ を定理\\ref{cs}で評価する．直交時には交差項が零となる．",
+      "explicit_refs": [
+        {
+          "label": "cs",
+          "target": "LIN2-T-10.3"
+        }
+      ]
+    },
+    {
+      "id": "LIN2-D-10.5",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 10,
+      "number": "10.5",
+      "kind": "定義",
+      "environment": "df",
+      "title": "直交と正規直交基底",
+      "title_origin": "source",
+      "status": "defined",
+      "statement_tex": "$\\ip{x}{y}=0$ のとき直交するという．$\\ip{e_i}{e_j}=\\delta_{ij}$ を満たす列を正規直交列といい，基底でもある場合は正規直交基底という．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 218,
+        "last_line": 218
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-T-10.6",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 10,
+      "number": "10.6",
+      "kind": "定理",
+      "environment": "thm",
+      "title": "Gram–Schmidtの直交化",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "独立列 $(v_1,\\ldots,v_m)$ に対し，各初めの $j$ 元の生成部分空間を保存する正規直交列が存在する．特に有限次元内積空間は正規直交基底をもつ．",
+      "tex_labels": [
+        "gs"
+      ],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 219,
+        "last_line": 219,
+        "evidence_last_line": 220
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [
+        "LIN1-T-12.8"
+      ],
+      "proof_or_solution_tex": "$u_j=v_j-\\sum_{i<j}\\ip{v_j}{e_i}e_i$，$e_j=u_j/\\norm{u_j}$ と順に定める．帰納的に $e_1,\\ldots,e_{j-1}$ は正規直交であり，$u_j$ は各 $e_i$ ($i<j$) と直交する．$u_j=0$ なら $v_j$ が先行する $v_i$ の生成空間に属し独立性に矛盾する．$e_j$ の規格化により正規直交性が保たれ，構成式を $v_j$ について解けば両生成空間が一致する．線形代数学 I 定理12.8の構成と同じである．",
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-C-10.7",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 10,
+      "number": "10.7",
+      "kind": "系",
+      "environment": "cor",
+      "title": "正規直交座標",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "正規直交基底 $(e_i)$ に対して $x=\\sum_i\\ip{x}{e_i}e_i$，$\\norm{x}^2=\\sum_i|\\ip{x}{e_i}|^2$．",
+      "tex_labels": [
+        "oncoord"
+      ],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 221,
+        "last_line": 221,
+        "evidence_last_line": 222
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "基底表示を各 $e_i$ との内積で評価し，その表示の内積を展開する．",
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-W-10.8",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 10,
+      "number": "10.8",
+      "kind": "例題",
+      "environment": "worked",
+      "title": "複素空間の直交化",
+      "title_origin": "source",
+      "status": "worked_solution",
+      "statement_tex": "$\\C^2$ の標準内積で $(1,i),(1,0)$ を直交化せよ．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 223,
+        "last_line": 223,
+        "evidence_last_line": 224
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "$e_1=(1,i)/\\sqrt2$，$u_2=(1,-i)/2$ なので $e_2=(1,-i)/\\sqrt2$ である．",
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-Q-10.9",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 10,
+      "number": "10.9",
+      "kind": "問",
+      "environment": "problem",
+      "title": "問 10.9",
+      "title_origin": "number",
+      "status": "exercise_unsolved",
+      "statement_tex": "$\\norm{x+y}^2+\\norm{x-y}^2=2\\norm{x}^2+2\\norm{y}^2$ を示せ．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 225,
+        "last_line": 225
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-Q-10.10",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 10,
+      "number": "10.10",
+      "kind": "問",
+      "environment": "problem",
+      "title": "問 10.10",
+      "title_origin": "number",
+      "status": "exercise_unsolved",
+      "statement_tex": "正規直交列の線形独立性を示せ．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 226,
+        "last_line": 226
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-D-11.1",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 11,
+      "number": "11.1",
+      "kind": "定義",
+      "environment": "df",
+      "title": "直交補空間",
+      "title_origin": "source",
+      "status": "defined",
+      "statement_tex": "部分空間 $U\\subset V$ に対し $U^\\perp=\\{x:\\ip{x}{u}=0\\ (u\\in U)\\}$ と定める．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 229,
+        "last_line": 229
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-T-11.2",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 11,
+      "number": "11.2",
+      "kind": "定理",
+      "environment": "thm",
+      "title": "直交分解",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "部分空間 $U$ に対して $V=U\\oplus U^\\perp$ である．$U$ の正規直交基底 $(e_i)$ を用い $P_Ux=\\sum_i\\ip{x}{e_i}e_i$ とおけば $x-P_Ux\\in U^\\perp$ である．",
+      "tex_labels": [
+        "orthdec"
+      ],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 230,
+        "last_line": 230,
+        "evidence_last_line": 231
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [
+        "LIN1-T-8.5"
+      ],
+      "proof_or_solution_tex": "$U^\\perp$ は線形性より部分空間である．$x\\in U\\cap U^\\perp$ なら $\\ip{x}{x}=0$ なので $x=0$，従って $U\\cap U^\\perp=\\{0\\}$．上の式では $x-P_Ux$ と各 $e_i$ の内積が零である．従ってすべての $x$ が所望の分解をもつ．直和分解の一意性は線形代数学 I 定理8.5による．特に $P_Ux$ は基底の選び方によらない．",
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-D-11.3",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 11,
+      "number": "11.3",
+      "kind": "定義",
+      "environment": "df",
+      "title": "直交射影",
+      "title_origin": "source",
+      "status": "defined",
+      "statement_tex": "定理\\ref{orthdec}の $P_U$ を $U$ への直交射影という．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 232,
+        "last_line": 232
+      },
+      "explicit_ref_labels": [
+        "orthdec"
+      ],
+      "prior_knowledge_ids": [],
+      "explicit_refs": [
+        {
+          "label": "orthdec",
+          "target": "LIN2-T-11.2"
+        }
+      ]
+    },
+    {
+      "id": "LIN2-P-11.4",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 11,
+      "number": "11.4",
+      "kind": "命題",
+      "environment": "pr",
+      "title": "直交射影の基本性質",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "$P_U$ は線形で $P_U^2=P_U$，$\\im P_U=U$，$\\ker P_U=U^\\perp$．さらに $\\norm{P_Ux}\\le\\norm{x}$ である．",
+      "tex_labels": [
+        "projprop"
+      ],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 233,
+        "last_line": 233,
+        "evidence_last_line": 234
+      },
+      "explicit_ref_labels": [
+        "norm"
+      ],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "座標公式から線形性，直和分解から核と像および冪等性が従う．最後は系\\ref{norm}による．",
+      "explicit_refs": [
+        {
+          "label": "norm",
+          "target": "LIN2-C-10.4"
+        }
+      ]
+    },
+    {
+      "id": "LIN2-T-11.5",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 11,
+      "number": "11.5",
+      "kind": "定理",
+      "environment": "thm",
+      "title": "最良近似",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "任意の $x\\in V$ に対し $\\norm{x-u}$ を $u\\in U$ で最小にする点はただ一つ存在し，$u=P_Ux$ である．",
+      "tex_labels": [
+        "best"
+      ],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 235,
+        "last_line": 235,
+        "evidence_last_line": 238
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "$x-u=(x-P_Ux)+(P_Ux-u)$ は直交分解なので\n\\[\\norm{x-u}^2=\\norm{x-P_Ux}^2+\\norm{P_Ux-u}^2 .\\]\n第二項が零のときに限り最小となる．",
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-T-11.6",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 11,
+      "number": "11.6",
+      "kind": "定理",
+      "environment": "thm",
+      "title": "有限次元Riesz表現",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "任意の $f\\in V^*$ に対し $f(x)=\\ip{x}{y}$ を満たす $y\\in V$ がただ一つ存在する．$y\\mapsto\\ip{\\cdot}{y}$ は全単射であり，実の場合は線形，複素の場合は共役線形である．",
+      "tex_labels": [
+        "riesz"
+      ],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 244,
+        "last_line": 244,
+        "evidence_last_line": 245
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "正規直交基底 $(e_i)$ で $y=\\sum_i\\overline{f(e_i)}e_i$ とおく．両辺が基底上で一致する．一意性は差 $z$ に対し $\\ip{x}{z}=0$ が全 $x$ で成立するとき $x=z$ とすればよい．全射性は存在，単射性は一意性から従う．線形性（複素の場合は共役線形性）は内積の第二変数の性質による．",
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-W-11.7",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 11,
+      "number": "11.7",
+      "kind": "例題",
+      "environment": "worked",
+      "title": "平面への射影",
+      "title_origin": "source",
+      "status": "worked_solution",
+      "statement_tex": "$U=\\{x\\in\\R^3:x_1+x_2+x_3=0\\}$ に $x=(1,2,3)$ を射影せよ．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 246,
+        "last_line": 246,
+        "evidence_last_line": 247
+      },
+      "explicit_ref_labels": [
+        "orthdec"
+      ],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "$n=(1,1,1)$ は $U$ と直交する．$x-2n=(-1,0,1)$ は $U$ に属するから定理\\ref{orthdec}よりこれが射影である．距離は $2\\sqrt3$．",
+      "explicit_refs": [
+        {
+          "label": "orthdec",
+          "target": "LIN2-T-11.2"
+        }
+      ]
+    },
+    {
+      "id": "LIN2-Q-11.8",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 11,
+      "number": "11.8",
+      "kind": "問",
+      "environment": "problem",
+      "title": "問 11.8",
+      "title_origin": "number",
+      "status": "exercise_unsolved",
+      "statement_tex": "$(U^\\perp)^\\perp=U$ を示せ．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 248,
+        "last_line": 248
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-Q-11.9",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 11,
+      "number": "11.9",
+      "kind": "問",
+      "environment": "problem",
+      "title": "問 11.9",
+      "title_origin": "number",
+      "status": "exercise_unsolved",
+      "statement_tex": "$U\\subset W$ なら $P_UP_W=P_WP_U=P_U$ であることを示せ．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 249,
+        "last_line": 249
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-D-12.1",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 12,
+      "number": "12.1",
+      "kind": "定義",
+      "environment": "df",
+      "title": "随伴写像",
+      "title_origin": "source",
+      "status": "defined",
+      "statement_tex": "内積空間の間の線形写像 $T:V\\to W$ に対し，$\\ip{Tx}{y}_W=\\ip{x}{T^\\dagger y}_V$ を満たす写像 $T^\\dagger:W\\to V$ を随伴写像という．代数的双対 $T^*$ と区別する．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 252,
+        "last_line": 252
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-T-12.2",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 12,
+      "number": "12.2",
+      "kind": "定理",
+      "environment": "thm",
+      "title": "随伴の存在・行列表示",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "随伴は一意に存在し線形である．正規直交基底に関する $T$ の行列が $A$ なら随伴の行列は $A^\\dagger=\\overline A^{\\mathsf t}$ である．",
+      "tex_labels": [
+        "adj"
+      ],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 253,
+        "last_line": 253,
+        "evidence_last_line": 254
+      },
+      "explicit_ref_labels": [
+        "riesz"
+      ],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "各 $y$ に対し $x\\mapsto\\ip{Tx}{y}$ は線形汎関数なので定理\\ref{riesz}で一意の $T^\\dagger y$ が定まる．$x\\in V$，$y,z\\in W$，$a,b\\in\\F$ に対し $\\ip{Tx}{ay+bz}=\\bar a\\ip{x}{T^\\dagger y}+\\bar b\\ip{x}{T^\\dagger z}=\\ip{x}{aT^\\dagger y+bT^\\dagger z}$ である．一意性により $T^\\dagger(ay+bz)=aT^\\dagger y+bT^\\dagger z$ となる．正規直交基底 $e_j,f_i$ で $\\ip{Te_j}{f_i}=a_{ij}=\\ip{e_j}{T^\\dagger f_i}$ を比較すると随伴の第 $j,i$ 成分は $\\bar a_{ij}$ である．",
+      "explicit_refs": [
+        {
+          "label": "riesz",
+          "target": "LIN2-T-11.6"
+        }
+      ]
+    },
+    {
+      "id": "LIN2-P-12.3",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 12,
+      "number": "12.3",
+      "kind": "命題",
+      "environment": "pr",
+      "title": "随伴の演算法則",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "$(ST)^\\dagger=T^\\dagger S^\\dagger$，$(T^\\dagger)^\\dagger=T$，$(aT+bR)^\\dagger=\\bar a T^\\dagger+\\bar b R^\\dagger$．",
+      "tex_labels": [
+        "adjcalc"
+      ],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 255,
+        "last_line": 255,
+        "evidence_last_line": 256
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "内積の定義式で両辺を比較し随伴の一意性を用いる．",
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-T-12.4",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 12,
+      "number": "12.4",
+      "kind": "定理",
+      "environment": "thm",
+      "title": "随伴の核と像",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "$\\ker T^\\dagger=(\\im T)^\\perp$，$\\im T^\\dagger=(\\ker T)^\\perp$．また $\\ker(T^\\dagger T)=\\ker T$．",
+      "tex_labels": [
+        "adjker"
+      ],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 257,
+        "last_line": 257,
+        "evidence_last_line": 258
+      },
+      "explicit_ref_labels": [
+        "adjcalc",
+        "orthdec"
+      ],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "$T^\\dagger y=0$ はすべての $x$ で $\\ip{Tx}{y}=0$ と同値である．第一式を $T^\\dagger$ に適用し命題\\ref{adjcalc}を用いると $\\ker T=(\\im T^\\dagger)^\\perp$ である．定理\\ref{orthdec}の直交分解から $(U^\\perp)^\\perp=U$ が従う（直交分解した元の $U^\\perp$ 成分は自己内積が0となる）ので第二式を得る．$T^\\dagger Tx=0$ なら $\\norm{Tx}^2=\\ip{T^\\dagger Tx}{x}=0$ より $Tx=0$，逆包含は明らかである．",
+      "explicit_refs": [
+        {
+          "label": "adjcalc",
+          "target": "LIN2-P-12.3"
+        },
+        {
+          "label": "orthdec",
+          "target": "LIN2-T-11.2"
+        }
+      ]
+    },
+    {
+      "id": "LIN2-D-12.5",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 12,
+      "number": "12.5",
+      "kind": "定義",
+      "environment": "df",
+      "title": "自己随伴・正規・ユニタリ",
+      "title_origin": "source",
+      "status": "defined",
+      "statement_tex": "作用素 $T$ について $T=T^\\dagger$ のとき自己随伴，$TT^\\dagger=T^\\dagger T$ のとき正規，$T^\\dagger T=TT^\\dagger=I$ のときユニタリという．実内積空間では最後のものを直交作用素ともいう．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 259,
+        "last_line": 259
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-P-12.6",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 12,
+      "number": "12.6",
+      "kind": "命題",
+      "environment": "pr",
+      "title": "ユニタリ作用素の特徴づけ",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "ユニタリ性は内積を保存することと同値であり，正規直交基底を正規直交基底に移すこととも同値である．",
+      "tex_labels": [
+        "unitary"
+      ],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 260,
+        "last_line": 260,
+        "evidence_last_line": 261
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [
+        "LIN1-C-10.3"
+      ],
+      "proof_or_solution_tex": "内積保存と $T^\\dagger T=I$ は随伴の定義式から同値．このとき単射であり等次元なので可逆（線形代数学 I 系10.3），従って $TT^\\dagger=I$．基底については内積を展開して確認できる．",
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-P-12.7",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 12,
+      "number": "12.7",
+      "kind": "命題",
+      "environment": "pr",
+      "title": "正規作用素のノルム等式",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "$T$ が正規なら $\\norm{Tx}=\\norm{T^\\dagger x}$．$\\lambda\\in\\F$ について $T-\\lambda I$ も正規であり，$\\ker(T-\\lambda I)=\\ker(T^\\dagger-\\bar\\lambda I)$．",
+      "tex_labels": [
+        "normalnorm"
+      ],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 262,
+        "last_line": 262,
+        "evidence_last_line": 263
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "$\\norm{Tx}^2=\\ip{T^\\dagger Tx}{x}$，$\\norm{T^\\dagger x}^2=\\ip{TT^\\dagger x}{x}$ を比較する．平行移動した作用素の積を展開すれば正規性は保存される．そのノルム等式から核が一致する．",
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-W-12.8",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 12,
+      "number": "12.8",
+      "kind": "例題",
+      "environment": "worked",
+      "title": "正規だが自己随伴でない行列",
+      "title_origin": "source",
+      "status": "worked_solution",
+      "statement_tex": "$A=\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}$ は直交行列で正規であるが自己随伴ではない．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 264,
+        "last_line": 264,
+        "evidence_last_line": 265
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "$A^{\\mathsf t}A=AA^{\\mathsf t}=I$，$A^{\\mathsf t}=-A\\ne A$ である．",
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-P-12.9",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 12,
+      "number": "12.9",
+      "kind": "命題",
+      "environment": "pr",
+      "title": "一般の基底における随伴",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "$V,W$ の任意の基底に関して内積が $\\ip{x}{y}_V=y^\\dagger G_Vx$，$\\ip{x}{y}_W=y^\\dagger G_Wx$ と表されるとき，$T$ の行列 $A$ に対する随伴の行列は $G_V^{-1}A^\\dagger G_W$ である．ただし $G_V,G_W$ は各内積のGram行列（成分は $G_{ij}=\\ip{e_j}{e_i}$）である．",
+      "tex_labels": [
+        "gramadj"
+      ],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 266,
+        "last_line": 266,
+        "evidence_last_line": 267
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "内積の展開からGram行列の表示が従う．$G_Vx=0$ なら $x^\\dagger G_Vx=0$ なので正定値性から $x=0$，従って $G_V$ は可逆である．随伴の行列を $B$ とすれば $y^\\dagger G_WAx=y^\\dagger B^\\dagger G_Vx$ が全 $x,y$ で成立する．標準座標ベクトルで評価すると $G_WA=B^\\dagger G_V$ である．Gram行列は共役対称性より $G_V^\\dagger=G_V$，$G_W^\\dagger=G_W$ だから，共役転置をとると $G_VB=A^\\dagger G_W$ となる．左から $G_V^{-1}$ を掛けて結論を得る．",
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-Q-12.10",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 12,
+      "number": "12.10",
+      "kind": "問",
+      "environment": "problem",
+      "title": "問 12.10",
+      "title_origin": "number",
+      "status": "exercise_unsolved",
+      "statement_tex": "直交射影が自己随伴であることを示せ．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 268,
+        "last_line": 268
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-Q-12.11",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 12,
+      "number": "12.11",
+      "kind": "問",
+      "environment": "problem",
+      "title": "問 12.11",
+      "title_origin": "number",
+      "status": "exercise_unsolved",
+      "statement_tex": "自己随伴な冪等作用素はその像への直交射影であることを示せ．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 269,
+        "last_line": 269
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-T-13.1",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 13,
+      "number": "13.1",
+      "kind": "定理",
+      "environment": "thm",
+      "title": "複素正規作用素のスペクトル定理",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "複素有限次元内積空間上の作用素 $T$ が正規であることと，正規直交基底によって対角化できることは同値である．",
+      "tex_labels": [
+        "spectral"
+      ],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 272,
+        "last_line": 272,
+        "evidence_last_line": 273
+      },
+      "explicit_ref_labels": [
+        "ceig",
+        "normalnorm"
+      ],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "正規直交基底で対角なら随伴は共役対角行列なので可換である．逆に正規とする．零次元では空基底が所望の基底である．正の次元では系\\ref{ceig}から単位固有ベクトル $e$ が存在し $Te=\\lambda e$．命題\\ref{normalnorm}より $T^\\dagger e=\\bar\\lambda e$ である．$x\\perp e$ なら $\\ip{Tx}{e}=\\ip{x}{T^\\dagger e}=0$，同様に $\\ip{T^\\dagger x}{e}=0$．従って $M=e^\\perp$ は両作用素について不変である．$x,y\\in M$ で $\\ip{(T|_M)x}{y}=\\ip{x}{(T^\\dagger|_M)y}$ だから随伴の一意性より $(T|_M)^\\dagger=T^\\dagger|_M$．積も制限と可換なので $T|_M$ は正規である．$\\dim M=\\dim V-1$ であるから次元について帰納法を適用し $e^\\perp$ の正規直交固有基底を $e$ に合わせる．",
+      "explicit_refs": [
+        {
+          "label": "ceig",
+          "target": "LIN2-C-5.4"
+        },
+        {
+          "label": "normalnorm",
+          "target": "LIN2-P-12.7"
+        }
+      ]
+    },
+    {
+      "id": "LIN2-T-13.2",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 13,
+      "number": "13.2",
+      "kind": "定理",
+      "environment": "thm",
+      "title": "実自己随伴作用素のスペクトル定理",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "実有限次元内積空間上の自己随伴作用素は正規直交基底によって実対角化できる．逆も成り立つ．",
+      "tex_labels": [
+        "realspectral"
+      ],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 274,
+        "last_line": 274,
+        "evidence_last_line": 275
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "零次元では空基底でよい．正の次元とし，正規直交基底での実対称行列 $A$ を複素座標空間上の行列とみなすと自己随伴である．複素固有ベクトル $v\\ne0$ に対し $\\lambda\\norm v^2=\\ip{Av}{v}$ は実数なので $\\lambda$ は実数．$v=u+iw$ と書けば $Au=\\lambda u,Aw=\\lambda w$ であり，少なくとも一方は非零の実固有ベクトルとなる．規格化し，その直交補空間への制限が自己随伴であることを前の証明と同様に示して帰納法を適用する．逆は随伴の行列表示による．",
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-C-13.3",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 13,
+      "number": "13.3",
+      "kind": "系",
+      "environment": "cor",
+      "title": "直交スペクトル分解",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "複素正規または実自己随伴な $T$ に対し，相異なる固有値の固有空間は互いに直交し，$T=\\sum_i\\lambda_i P_i$ と表せる．$P_i$ は固有空間への直交射影で，系\\ref{specproj}の多項式で表される．",
+      "tex_labels": [
+        "orthspec"
+      ],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 276,
+        "last_line": 276,
+        "evidence_last_line": 277
+      },
+      "explicit_ref_labels": [
+        "specproj",
+        "orthdec"
+      ],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "正規直交固有基底を固有値ごとに分けると，各固有空間の基底が得られる．他の固有空間を消す射影は定理\\ref{orthdec}の直交射影であり，系\\ref{specproj}を適用する．",
+      "explicit_refs": [
+        {
+          "label": "specproj",
+          "target": "LIN2-C-7.3"
+        },
+        {
+          "label": "orthdec",
+          "target": "LIN2-T-11.2"
+        }
+      ]
+    },
+    {
+      "id": "LIN2-D-13.4",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 13,
+      "number": "13.4",
+      "kind": "定義",
+      "environment": "df",
+      "title": "正作用素",
+      "title_origin": "source",
+      "status": "defined",
+      "statement_tex": "自己随伴作用素 $B$ について $\\ip{Bx}{x}$ は随伴性と共役対称性から実数である．これが全ての $x$ に対し非負であるとき正（半正定値）という．非零の $x$ で常に厳密な不等式なら正定値という．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 278,
+        "last_line": 278
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-P-13.5",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 13,
+      "number": "13.5",
+      "kind": "命題",
+      "environment": "pr",
+      "title": "正作用素の固有値判定",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "自己随伴作用素が正であることと全固有値が非負であることは同値であり，正定値性は全固有値が正であることと同値である．特に $T^\\dagger T$ は正である．",
+      "tex_labels": [
+        "positive"
+      ],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 279,
+        "last_line": 279,
+        "evidence_last_line": 280
+      },
+      "explicit_ref_labels": [
+        "realspectral",
+        "adjcalc"
+      ],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "自己随伴作用素の固有値は実数（定理\\ref{realspectral}の証明の内積の計算）．正規直交固有基底で $\\ip{Bx}{x}=\\sum_i\\lambda_i|x_i|^2$ となる．必要性は各基底ベクトルで評価すればよい．逆に全固有値が非負なら各項が非負であり，全固有値が正なら非零の $x$ では少なくとも一項が正となる．最後は命題\\ref{adjcalc}および $\\ip{T^\\dagger Tx}{x}=\\norm{Tx}^2$ による．",
+      "explicit_refs": [
+        {
+          "label": "realspectral",
+          "target": "LIN2-T-13.2"
+        },
+        {
+          "label": "adjcalc",
+          "target": "LIN2-P-12.3"
+        }
+      ]
+    },
+    {
+      "id": "LIN2-W-13.6",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 13,
+      "number": "13.6",
+      "kind": "例題",
+      "environment": "worked",
+      "title": "対称行列の直交対角化",
+      "title_origin": "source",
+      "status": "worked_solution",
+      "statement_tex": "$A=\\begin{pmatrix}2&1\\\\1&2\\end{pmatrix}$ を直交対角化せよ．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 281,
+        "last_line": 281,
+        "evidence_last_line": 282
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "$e_1=(1,-1)/\\sqrt2$，$e_2=(1,1)/\\sqrt2$ は正規直交固有基底である．これらを列に並べた直交行列 $Q$ に対し $Q^{\\mathsf t}AQ=\\diag(1,3)$．",
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-Q-13.7",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 13,
+      "number": "13.7",
+      "kind": "問",
+      "environment": "problem",
+      "title": "問 13.7",
+      "title_origin": "number",
+      "status": "exercise_unsolved",
+      "statement_tex": "複素ユニタリ作用素の固有値の絶対値は1であることを示せ．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 283,
+        "last_line": 283
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-Q-13.8",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 13,
+      "number": "13.8",
+      "kind": "問",
+      "environment": "problem",
+      "title": "問 13.8",
+      "title_origin": "number",
+      "status": "exercise_unsolved",
+      "statement_tex": "互いに可換な二つの自己随伴作用素は同一の正規直交基底で対角化できることを示せ．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 284,
+        "last_line": 284
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-T-14.1",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 14,
+      "number": "14.1",
+      "kind": "定理",
+      "environment": "thm",
+      "title": "正作用素の平方根",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "正作用素 $B$ に対し正作用素 $S$ で $S^2=B$ を満たすものがただ一つ存在する．これを $B^{1/2}$ と書く．",
+      "tex_labels": [
+        "sqrt"
+      ],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 287,
+        "last_line": 287,
+        "evidence_last_line": 288
+      },
+      "explicit_ref_labels": [
+        "orthspec",
+        "positive"
+      ],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "系\\ref{orthspec}と命題\\ref{positive}より $B=\\sum_i\\lambda_iP_i$，$\\lambda_i\\ge0$ である．$S=\\sum_i\\sqrt{\\lambda_i}P_i$ とおく．各固有空間上では非負実数 $\\sqrt{\\lambda_i}$ 倍として作用するので $S$ は自己随伴かつ正であり，$P_iP_j=\\delta_{ij}P_i$ より $S^2=B$ である．別の正作用素 $R$ が $R^2=B$ を満たすなら $RB=BR$ なので $R$ は $B$ の各固有空間を保存する．その制限は自己随伴で正であり，固有値 $\\mu$ は $\\mu^2=\\lambda_i$，$\\mu\\ge0$ を満たす．スペクトル定理より制限は $\\sqrt{\\lambda_i}I$ である．",
+      "explicit_refs": [
+        {
+          "label": "orthspec",
+          "target": "LIN2-C-13.3"
+        },
+        {
+          "label": "positive",
+          "target": "LIN2-P-13.5"
+        }
+      ]
+    },
+    {
+      "id": "LIN2-D-14.2",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 14,
+      "number": "14.2",
+      "kind": "定義",
+      "environment": "df",
+      "title": "特異値",
+      "title_origin": "source",
+      "status": "defined",
+      "statement_tex": "$T:V\\to W$ に対し $T^\\dagger T$ の固有値（重複を含む）の非負平方根を特異値という．以下では正のものを $\\sigma_1\\ge\\cdots\\ge\\sigma_r>0$ と並べ，必要に応じて零を補う．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 289,
+        "last_line": 289
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-T-14.3",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 14,
+      "number": "14.3",
+      "kind": "定理",
+      "environment": "thm",
+      "title": "特異値分解",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "$\\rank T=r$ とする．$V,W$ に正規直交基底 $(v_j),(u_i)$ が存在し，$Tv_j=\\sigma_j u_j$ ($1\\le j\\le r$)，$Tv_j=0$ ($j>r$) となる．従って，任意に固定した $V,W$ の正規直交基底に関する $T$ の行列 $A$ は $A=U\\Sigma V_0^\\dagger$ と分解できる．ここで $U,V_0$ はそれぞれ出力側・入力側のユニタリ行列，$\\Sigma$ は長方形対角行列で，第 $j,j$ 成分が $\\sigma_j$ ($j\\le r$)，他の成分は零である．",
+      "tex_labels": [
+        "svd"
+      ],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 290,
+        "last_line": 290,
+        "evidence_last_line": 293
+      },
+      "explicit_ref_labels": [
+        "adjker",
+        "gs"
+      ],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "正作用素 $T^\\dagger T$ の正規直交固有基底 $(v_j)$ を固有値の非増加順にとり，$\\sigma_j^2$ を対応する固有値とする（零を含む）．定理\\ref{adjker}と次元定理により零固有値の重複度は $\\dim\\ker T$ であり，正固有値の個数は $r$．$u_i=Tv_i/\\sigma_i$ とおくと\n\\[\\ip{u_i}{u_j}=\\frac{\\ip{v_i}{T^\\dagger Tv_j}}{\\sigma_i\\sigma_j}=\\delta_{ij}.\\]\nこの正規直交列を $W$ の正規直交基底に拡張する（基底拡張と定理\\ref{gs}）．零固有値の $v_j$ は $\\ker T$ に属する．これで特異基底間の行列は $\\Sigma$ となる．固定した正規直交基底に関する $u_i,v_j$ の座標を列に並べた行列をそれぞれ $U,V_0$ とする．列の正規直交性から $U^\\dagger U=I$，$V_0^\\dagger V_0=I$ であり，正方行列なので逆行列は各共役転置である．$Tv_j$ の固定基底に関する座標関係を列ごとに書けば $AV_0=U\\Sigma$ となる．よって $A=U\\Sigma V_0^\\dagger$．",
+      "explicit_refs": [
+        {
+          "label": "adjker",
+          "target": "LIN2-T-12.4"
+        },
+        {
+          "label": "gs",
+          "target": "LIN2-T-10.6"
+        }
+      ]
+    },
+    {
+      "id": "LIN2-C-14.4",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 14,
+      "number": "14.4",
+      "kind": "系",
+      "environment": "cor",
+      "title": "作用素ノルム",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "$\\|T\\|_{\\mathrm{op}}=\\sup_{\\norm x=1}\\norm{Tx}$ と定める（$V=0$ では0）．$T\\ne0$ なら $\\|T\\|_{\\mathrm{op}}=\\sigma_1$ であり，$T=0$ なら $\\|T\\|_{\\mathrm{op}}=0$ である．$V\\ne0$ の場合には上限は常に達成される．",
+      "tex_labels": [
+        "opnorm"
+      ],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 294,
+        "last_line": 294,
+        "evidence_last_line": 295
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "$T\\ne0$ の場合は $r\\ge1$ である．$x=\\sum_j x_jv_j$ とすれば $\\norm{Tx}^2=\\sum_{j\\le r}\\sigma_j^2|x_j|^2\\le\\sigma_1^2\\norm{x}^2$ であり，$x=v_1$ で等号が成立する．$T=0$ の場合，$V\\ne0$ なら単位球面は空でなく全ての値が0なので上限は0である．$V=0$ では定義の約束により0である．従って $V\\ne0$ の場合には上限は常に達成される．",
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-T-14.5",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 14,
+      "number": "14.5",
+      "kind": "定理",
+      "environment": "thm",
+      "title": "極分解",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "$S=(T^\\dagger T)^{1/2}$ とすると $T=QS$ と書ける．$Q$ は $(\\ker T)^\\perp$ から $\\im T$ への等長同型で，$\\ker T$ 上で零となる線形写像として一意に定まる．特に $T:V\\to V$ が可逆なら $Q$ はユニタリである．",
+      "tex_labels": [
+        "polar"
+      ],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 296,
+        "last_line": 296,
+        "evidence_last_line": 297
+      },
+      "explicit_ref_labels": [
+        "unitary"
+      ],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "特異値分解の基底で $Qv_j=u_j$ ($j\\le r$)，$Qv_j=0$ ($j>r$) と定める．平方根 $S$ は $v_j$ に対して $\\sigma_j$ 倍（$j>r$ では0）なので $QS=T$．また $(\\ker T)^\\perp$ の基底 $(v_1,\\ldots,v_r)$ を $\\im T$ の正規直交基底 $(u_1,\\ldots,u_r)$ に移すため，$Q$ は両部分空間の間の等長同型である．$S$ は $(\\ker T)^\\perp$ 上可逆であるからその部分で $Q$ は一意に定まる．残りは零と指定されている．可逆の場合は正規直交基底を正規直交基底へ移すので命題\\ref{unitary}を適用する．",
+      "explicit_refs": [
+        {
+          "label": "unitary",
+          "target": "LIN2-P-12.6"
+        }
+      ]
+    },
+    {
+      "id": "LIN2-W-14.6",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 14,
+      "number": "14.6",
+      "kind": "例題",
+      "environment": "worked",
+      "title": "階数1の特異値分解",
+      "title_origin": "source",
+      "status": "worked_solution",
+      "statement_tex": "$A=\\begin{pmatrix}1&2\\\\2&4\\end{pmatrix}$ の特異値と極分解を求めよ．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 298,
+        "last_line": 298,
+        "evidence_last_line": 299
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "$v_1=(1,2)/\\sqrt5$，$v_2=(-2,1)/\\sqrt5$ とすると $Av_1=5v_1$，$Av_2=0$．従って特異値は5,0．$S=A$，$Q=v_1v_1^{\\mathsf t}=A/5$ である．",
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-W-14.7",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 14,
+      "number": "14.7",
+      "kind": "例題",
+      "environment": "worked",
+      "title": "長方形行列の特異値分解",
+      "title_origin": "source",
+      "status": "worked_solution",
+      "statement_tex": "$A=\\begin{pmatrix}1&1&0\\\\0&0&2\\end{pmatrix}$ の特異値分解を求めよ．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 300,
+        "last_line": 300,
+        "evidence_last_line": 301
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "$v_1=e_3$，$v_2=(e_1+e_2)/\\sqrt2$，$v_3=(e_1-e_2)/\\sqrt2$ を入力側の基底とする．$Av_1=2e_2$，$Av_2=\\sqrt2e_1$，$Av_3=0$ だから出力側の基底は $(e_2,e_1)$ とすればよい．特異値は $2,\\sqrt2,0$ （零は入力側の核に対応する）．",
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-Q-14.8",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 14,
+      "number": "14.8",
+      "kind": "問",
+      "environment": "problem",
+      "title": "問 14.8",
+      "title_origin": "number",
+      "status": "exercise_unsolved",
+      "statement_tex": "$T$ と $T^\\dagger$ の正の特異値が重複度を含め一致することを示せ．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 302,
+        "last_line": 302
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-Q-14.9",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 14,
+      "number": "14.9",
+      "kind": "問",
+      "environment": "problem",
+      "title": "問 14.9",
+      "title_origin": "number",
+      "status": "exercise_unsolved",
+      "statement_tex": "可逆な正方行列 $A$ の特異値の積が $|\\det A|$ に等しいことを示せ．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 303,
+        "last_line": 303
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-D-15.1",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 15,
+      "number": "15.1",
+      "kind": "定義",
+      "environment": "df",
+      "title": "二次形式",
+      "title_origin": "source",
+      "status": "defined",
+      "statement_tex": "実線形空間上の対称双線形形式 $b$（各変数に線形で $b(x,y)=b(y,x)$ となる実数値写像）から定まる $q(x)=b(x,x)$ を二次形式という．座標により $q(x)=x^{\\mathsf t}Ax$，$A$ は実対称行列である．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 306,
+        "last_line": 306
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-T-15.2",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 15,
+      "number": "15.2",
+      "kind": "定理",
+      "environment": "thm",
+      "title": "主軸変換",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "実対称行列 $A$ の二次形式は直交座標変換 $x=Qy$ によって $q(x)=\\sum_i\\lambda_i y_i^2$ となる．正定値性は全固有値が正であることと同値である．",
+      "tex_labels": [
+        "principal"
+      ],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 307,
+        "last_line": 307,
+        "evidence_last_line": 308
+      },
+      "explicit_ref_labels": [
+        "realspectral",
+        "positive"
+      ],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "定理\\ref{realspectral}で $Q^{\\mathsf t}AQ=\\diag(\\lambda_i)$ を得る．命題\\ref{positive}により後半が従う．",
+      "explicit_refs": [
+        {
+          "label": "realspectral",
+          "target": "LIN2-T-13.2"
+        },
+        {
+          "label": "positive",
+          "target": "LIN2-P-13.5"
+        }
+      ]
+    },
+    {
+      "id": "LIN2-W-15.3",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 15,
+      "number": "15.3",
+      "kind": "例題",
+      "environment": "worked",
+      "title": "楕円の主軸",
+      "title_origin": "source",
+      "status": "worked_solution",
+      "statement_tex": "$3x^2+2xy+3y^2=1$ の主軸と半軸長を求めよ．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 309,
+        "last_line": 309,
+        "evidence_last_line": 310
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "対称行列の固有値は4,2，対応する単位固有ベクトルは $(1,1)/\\sqrt2,(1,-1)/\\sqrt2$．新座標で $4u^2+2v^2=1$ なので半軸長は $1/2,1/\\sqrt2$．",
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-T-15.4",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 15,
+      "number": "15.4",
+      "kind": "定理",
+      "environment": "thm",
+      "title": "最小二乗法",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "$T:V\\to W$，$b\\in W$ とする．$\\norm{Tx-b}$ を最小にする $x$ は存在し，その全体は正規方程式 $T^\\dagger Tx=T^\\dagger b$ の解集合に一致する．そのうちノルム最小の解は一意で，特異値分解により\n\\[x_0=\\sum_{j=1}^r\\frac{\\ip{b}{u_j}}{\\sigma_j}v_j\\]\nと与えられる．",
+      "tex_labels": [
+        "ls"
+      ],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 311,
+        "last_line": 313,
+        "evidence_last_line": 314
+      },
+      "explicit_ref_labels": [
+        "best",
+        "adjker",
+        "norm"
+      ],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "定理\\ref{best}により最良の像は $P_{\\im T}b$ である．これをとる $x$ は存在する．$Tx-b\\in(\\im T)^\\perp$ という条件は定理\\ref{adjker}によって正規方程式に等しい．特異値分解の基底により $Tx_0=\\sum_{j=1}^r\\ip{b}{u_j}u_j=P_{\\im T}b$ となる．$\\ker T=\\Span(v_{r+1},\\ldots,v_{\\dim V})$ より $x_0\\perp\\ker T$ である．解全体は $x_0+\\ker T$ であり，$z\\in\\ker T$ に対して $\\norm{x_0+z}^2=\\norm{x_0}^2+\\norm z^2$（系\\ref{norm}）だから $z=0$ のときに限りノルム最小となる．",
+      "explicit_refs": [
+        {
+          "label": "best",
+          "target": "LIN2-T-11.5"
+        },
+        {
+          "label": "adjker",
+          "target": "LIN2-T-12.4"
+        },
+        {
+          "label": "norm",
+          "target": "LIN2-C-10.4"
+        }
+      ]
+    },
+    {
+      "id": "LIN2-W-15.5",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 15,
+      "number": "15.5",
+      "kind": "例題",
+      "environment": "worked",
+      "title": "直線による近似",
+      "title_origin": "source",
+      "status": "worked_solution",
+      "statement_tex": "三点 $(0,1),(1,2),(2,2)$ に直線 $y=a+bx$ を最小二乗法であてはめよ．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 315,
+        "last_line": 315,
+        "evidence_last_line": 316
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "$T=\\begin{pmatrix}1&0\\\\1&1\\\\1&2\\end{pmatrix}$，$c=(1,2,2)^{\\mathsf t}$ とおく．正規方程式は $3a+3b=5$，$3a+5b=6$．従って $b=1/2$，$a=7/6$ である．",
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-D-15.6",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 15,
+      "number": "15.6",
+      "kind": "定義",
+      "environment": "df",
+      "title": "Frobeniusノルム",
+      "title_origin": "source",
+      "status": "defined",
+      "statement_tex": "$T:V\\to W$ に対し，$V$ の正規直交基底 $(e_j)$ を用いて $\\norm{T}_{\\mathrm F}=(\\sum_j\\norm{Te_j}^2)^{1/2}$ と定める．$V,W$ の正規直交基底に関する行列 $A=(a_{ij})$ では $\\norm{T}_{\\mathrm F}^2=\\sum_{i,j}|a_{ij}|^2$ である．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 317,
+        "last_line": 317
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-P-15.7",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 15,
+      "number": "15.7",
+      "kind": "命題",
+      "environment": "pr",
+      "title": "Frobeniusノルムの不変性",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "$\\norm{T}_{\\mathrm F}$ は正規直交基底によらず，$\\norm{T}_{\\mathrm F}^2=\\sum_{j=1}^r\\sigma_j^2$ である．また $\\norm{T}_{\\mathrm F}\\ge0$，$\\norm{T}_{\\mathrm F}=0\\Leftrightarrow T=0$，$\\norm{aT}_{\\mathrm F}=|a|\\norm{T}_{\\mathrm F}$，$\\norm{T+R}_{\\mathrm F}\\le\\norm{T}_{\\mathrm F}+\\norm{R}_{\\mathrm F}$ が成り立つ．",
+      "tex_labels": [
+        "frobenius"
+      ],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 318,
+        "last_line": 318,
+        "evidence_last_line": 319
+      },
+      "explicit_ref_labels": [
+        "oncoord",
+        "norm"
+      ],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "特異値分解から $\\norm{Te_i}^2=\\sum_{j=1}^r\\sigma_j^2|\\ip{e_i}{v_j}|^2$．$i$ について和をとり系\\ref{oncoord}を $v_j$ に適用する．$V,W$ の正規直交基底を固定すれば，定義の平方根は行列成分を一列に並べたベクトルの標準内積によるノルムであるため，系\\ref{norm}から残りの性質が従う．",
+      "explicit_refs": [
+        {
+          "label": "oncoord",
+          "target": "LIN2-C-10.7"
+        },
+        {
+          "label": "norm",
+          "target": "LIN2-C-10.4"
+        }
+      ]
+    },
+    {
+      "id": "LIN2-T-15.8",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 15,
+      "number": "15.8",
+      "kind": "定理",
+      "environment": "thm",
+      "title": "最良低階数近似",
+      "title_origin": "source",
+      "status": "proof_in_text",
+      "statement_tex": "整数 $k\\ge0$ に対し，$T_kx=\\sum_{j=1}^{\\min(k,r)}\\sigma_j\\ip{x}{v_j}u_j$ とおく．$\\rank T_k\\le k$ である．$k<r$ のとき，階数 $k$ 以下の全ての線形写像 $B:V\\to W$ に対して\n\\[\\norm{T-B}_{\\mathrm{op}}\\ge\\sigma_{k+1},\\qquad \\norm{T-B}_{\\mathrm F}^2\\ge\\sum_{j>k}\\sigma_j^2 .\\]\n両不等式で $B=T_k$ のとき等号が成り立つ．$k\\ge r$ のときは $T_k=T$ であり，両誤差は0となる．",
+      "tex_labels": [
+        "ey"
+      ],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 320,
+        "last_line": 322,
+        "evidence_last_line": 325
+      },
+      "explicit_ref_labels": [
+        "projprop",
+        "oncoord",
+        "opnorm",
+        "frobenius"
+      ],
+      "prior_knowledge_ids": [],
+      "proof_or_solution_tex": "$\\im T_k\\subset\\Span(u_1,\\ldots,u_{\\min(k,r)})$ より $\\rank T_k\\le k$．$k\\ge r$ なら特異値分解の全ての非零項を含むので $T_k=T$ である．以下 $k<r$ とする．$\\Span(v_1,\\ldots,v_{k+1})$ 上の $B$ の制限は階数が高々 $k$ なので，次元定理でその核に単位ベクトル $x$ がある．すると $\\norm{(T-B)x}=\\norm{Tx}\\ge\\sigma_{k+1}$．Frobeniusノルムについては $P$ を $\\im B$ への直交射影とし，$\\norm{(T-B)v_j}^2\\ge\\norm{(I-P)Tv_j}^2$ を和にする．$a_j=\\norm{Pu_j}^2$ とすれば命題\\ref{projprop}から $0\\le a_j\\le1$．$\\im B$ の正規直交基底を $(f_l)_{l=1}^{\\rank B}$ とすると，射影公式と系\\ref{oncoord}から $\\sum_{j=1}^r a_j=\\sum_l\\sum_{j=1}^r|\\ip{u_j}{f_l}|^2\\le\\sum_l\\norm{f_l}^2=\\rank B\\le k$．よって\n\\[\\norm{T-B}_{\\mathrm F}^2\\ge\\sum_{j=1}^r\\sigma_j^2(1-a_j)\\ge\\sum_{j=k+1}^r\\sigma_j^2.\\]\n最後の不等式は $\\sum_{j\\le k}\\sigma_j^2(1-a_j)\\ge\\sigma_{k+1}^2\\sum_{j\\le k}(1-a_j)\\ge\\sigma_{k+1}^2\\sum_{j>k}a_j$ による．$T-T_k$ は $j\\le k$ の基底ベクトルを零に移し，$j>k$ では $T$ と同じ作用をする．従って正の特異値は $\\sigma_{k+1},\\ldots,\\sigma_r$ であり，系\\ref{opnorm}と命題\\ref{frobenius}で等号となる．",
+      "explicit_refs": [
+        {
+          "label": "projprop",
+          "target": "LIN2-P-11.4"
+        },
+        {
+          "label": "oncoord",
+          "target": "LIN2-C-10.7"
+        },
+        {
+          "label": "opnorm",
+          "target": "LIN2-C-14.4"
+        },
+        {
+          "label": "frobenius",
+          "target": "LIN2-P-15.7"
+        }
+      ]
+    },
+    {
+      "id": "LIN2-Q-15.9",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 15,
+      "number": "15.9",
+      "kind": "問",
+      "environment": "problem",
+      "title": "問 15.9",
+      "title_origin": "number",
+      "status": "exercise_unsolved",
+      "statement_tex": "$A=\\diag(4,2,1)$ の階数1の最良近似の誤差を二つのノルムで求めよ．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 326,
+        "last_line": 326
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "LIN2-Q-15.10",
+      "course_id": "LIN2",
+      "semester": 2,
+      "lecture": 15,
+      "number": "15.10",
+      "kind": "問",
+      "environment": "problem",
+      "title": "問 15.10",
+      "title_origin": "number",
+      "status": "exercise_unsolved",
+      "statement_tex": "$T$ が単射のとき，最小二乗解を $(T^\\dagger T)^{-1}T^\\dagger b$ と書けることを示せ．",
+      "tex_labels": [],
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 327,
+        "last_line": 327
+      },
+      "explicit_ref_labels": [],
+      "prior_knowledge_ids": [],
+      "explicit_refs": []
+    }
+  ],
+  "unnumbered_selected": [
+    {
+      "id": "LIN2-N-1.1",
+      "lecture": 1,
+      "topic": "Homの記号・Kroneckerのデルタ",
+      "status": "introduced_or_derived_in_prose",
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 39
+      }
+    },
+    {
+      "id": "LIN2-N-5.2",
+      "lecture": 5,
+      "topic": "複素数列の収束の定義",
+      "status": "introduced_or_derived_in_prose",
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 126
+      }
+    },
+    {
+      "id": "LIN2-N-10.3",
+      "lecture": 10,
+      "topic": "内積の第一変数線形の約束",
+      "status": "introduced_or_derived_in_prose",
+      "source": {
+        "path": "lectures/LIN2/main.tex",
+        "first_line": 211
+      }
+    }
+  ],
+  "explicit_prior_knowledge_ids": [
+    "LIN1-P-9.6",
+    "SET-D-9.3",
+    "LIN1-T-10.1",
+    "SET-T-9.6",
+    "LIN1-T-9.9",
+    "LIN1-T-7.3",
+    "LIN1-C-10.3",
+    "LIN1-C-11.5",
+    "LIN1-T-11.7",
+    "LIN1-T-14.1",
+    "LIN1-T-14.3",
+    "CAL1-C-2.9",
+    "CAL1-P-2.3",
+    "SET-A-13.2",
+    "CAL1-T-5.4",
+    "CAL1-T-3.4",
+    "CAL1-W-8.6",
+    "LIN1-T-14.6",
+    "LIN1-T-11.4",
+    "LIN1-T-12.8",
+    "LIN1-T-8.5",
+    "CAL1-A-2.2"
+  ],
+  "dependency_scope": "explicit TeX refs and explicitly numbered prior-course references; implicit mathematical dependencies not exhaustive",
+  "layout_revision": {
+    "previous_source_blob_sha": "2cea71294a008d57f1d7e39ef1eef204f417c9d9",
+    "previous_ledger_blob_sha": "7e79305ac5b6c1ecc47805d9cedafbff87d36936",
+    "body_unchanged": true,
+    "line_offset": -6,
+    "review_record": "verification/a4-layout-review-2026-12-07.md"
+  }
+}
