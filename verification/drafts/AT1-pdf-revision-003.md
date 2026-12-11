@@ -1,0 +1,3 @@
+# AT1 第3稿・Mathlib照合中確認版 組版・公開記録
+
+原稿固定 c84cc3481705fcbd4ba2418ea43cde20db1cb217、第3稿台帳（公開前） 889e397880981289f56ce16232988042325319ad。全36原稿ファイルと共有TeX 2ファイルのローカル・GitHub・Actions成果物の一致を確認。全260 ID重複なし、9項目修正。Actions run 48894344343 / artifact 16578113865 成功。PDF blob 0ba7f4f3f989e8fcd54ade73fc3a7db882871eee、374704 bytes、A4 36頁。pLaTeX 3回、Harano Aji埋め込み、全フォント埋め込み。最終ログにOverfull/Underfull・欠字・未定義参照なし。全36頁の縮小外観を確認。ローカル版とActions版は全頁の縮小レンダリング・抽出テキストが一致。目次の全15回開始頁は 2,4,5,7,9,10,12,14,16,18,20,23,26,29,32。ローカル版のPDFバイナリは生成日時等の違いで別blob。公開は検査済みActions版を採用。第2稿PDF 159ae67b22dade1a5dce92f7e830814958a75208 は verification/pdf-candidates/AT1-revision-002.pdf に保持。全項目一次調査と全依存監査・Lean形式検証の完了は区別する。正式完成条件は未充足。ユーザーの公開指示により確認版として掲載。

@@ -6,3 +6,7 @@ GitHub Actions run 48875032591 で組版起動を確認。公開前に実PDF頁�
 ## 第2稿・増補確認版
 
 全15回、A4 36頁、260項目（+144）。原稿固定 40bebde4eee29bf4e1660d647035cafc861dd20d、PDF blob 159ae67b22dade1a5dce92f7e830814958a75208。初稿116 ID維持。公開・検査記録は AT1-audit-2026-12-12.md。正式完成条件は未充足。
+
+## 第3稿・Mathlib照合中確認版
+
+全15回、36頁、260知識ID維持、9項目修正。原稿 c84cc3481705fcbd4ba2418ea43cde20db1cb217、PDF 0ba7f4f3f989e8fcd54ade73fc3a7db882871eee。詳細は AT1-pdf-revision-003.md。正式完成条件未充足。
