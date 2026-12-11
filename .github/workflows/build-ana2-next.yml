@@ -1,0 +1,47 @@
+name: Build ANA2 expansion candidate
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'verification/drafts/ANA2-next/*.tex'
+      - '.github/workflows/build-ana2-next.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install pLaTeX
+        run: |
+          sudo apt-get -o Dir::Etc::sourcelist=sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- -o Acquire::Retries=3 update
+          sudo apt-get -o Dir::Etc::sourcelist=sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- -o Acquire::Retries=3 install -y --no-install-recommends texlive-lang-japanese texlive-latex-extra texlive-fonts-recommended poppler-utils lmodern fonts-ipafont
+      - name: Build and inspect
+        run: |
+          set -euo pipefail
+          cd verification/drafts/ANA2-next
+          for n in 1 2 3; do
+            platex -kanji=utf8 -interaction=nonstopmode -halt-on-error main.tex > "platex-$n.txt" || { tail -80 "platex-$n.txt"; exit 1; }
+          done
+          dvipdfmx -f ptex-haranoaji.map -o ANA2.pdf main.dvi
+          if grep -Ei 'undefined references|undefined citations|Reference .* undefined|Citation .* undefined|Missing character' main.log; then exit 1; fi
+          pdfinfo ANA2.pdf
+          pdffonts ANA2.pdf
+          pdftotext -layout ANA2.pdf ANA2.txt
+          grep -q '10.20' ANA2.txt
+          grep -q '13.15' ANA2.txt
+          grep -q '15.17' ANA2.txt
+          sha256sum ANA2.pdf
+          mkdir -p rendered
+          pdftoppm -r 85 -png ANA2.pdf rendered/page
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ANA2-expansion-review
+          path: |
+            verification/drafts/ANA2-next/ANA2.pdf
+            verification/drafts/ANA2-next/ANA2.txt
+            verification/drafts/ANA2-next/main.log
+            verification/drafts/ANA2-next/rendered/*.png
+          if-no-files-found: error

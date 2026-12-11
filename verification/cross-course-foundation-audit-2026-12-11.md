@@ -42,3 +42,6 @@ NT: 有限群の指数・体の有限乗法群・形式微分をGRP/RINGに移�
 - GRP: 96→135件、39件追加。[原稿](drafts/GRP-next/main.tex)・[台帳](drafts/GRP-next/knowledge.json)・[制作記録](drafts/GRP-next/review.md)。
 - RING: 230→263件、33件追加。[原稿](drafts/RING-next/main.tex)・[台帳](drafts/RING-next/knowledge.json)・[制作記録](drafts/RING-next/review.md)。
 - 両候補は旧公開版を保護し、Lean未実行・全項目の形式化・独立査読未完。候補PDF専用の組版経路を追加。次の未着手科目はANA2、PRO1。
+
+## F. 解析学 II の増補（2026-12-11）
+- ANA2: 225→263件、38件追加。旧15章を同一blobで保持し、4回分に増補。[原稿](drafts/ANA2-next/main.tex)、[候補台帳](drafts/ANA2-next/knowledge.json)、[制作記録](drafts/ANA2-next/review.md)。MathlibとDriveの実本文照合、先行科目CAL2の体積公式参照。Lean未実行・独立査読等未完、旧公開版保持。候補専用PDF組版経路を追加。次の増補対象PRO1は未着手。
