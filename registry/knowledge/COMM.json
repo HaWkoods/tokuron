@@ -3,14 +3,14 @@
   "course_id": "COMM",
   "title": "可換環論",
   "semester": 5,
-  "production_status": "revision_002_pending_full_audits",
+  "production_status": "naming_revision_candidate_pending_pdf_inspection",
   "source_path": "lectures/COMM/main.tex",
-  "source_commit": "35c86dc914673655bbdf3b283e46cc536a47e3b8",
+  "source_commit": "0b0d441fbc27da3b587122e54e6fddf1ad2d79ec",
   "source_blob_sha": "bcaf1aa51006bd005e57a2b4bd0a2b345c9e2948",
   "source_files": [
     {
       "path": "lectures/COMM/01.tex",
-      "blob_sha": "785857f499bb5ee85b3ef9442a289f3ac7635ffc"
+      "blob_sha": "87ced543587496492e70514c058334b7cc340186"
     },
     {
       "path": "lectures/COMM/02.tex",
@@ -46,11 +46,11 @@
     },
     {
       "path": "lectures/COMM/10.tex",
-      "blob_sha": "7760ad416471cd17a5c14c41d7e16d4aa6633f85"
+      "blob_sha": "ca120e1131aed2dc36353a463e0a931ff04e7dde"
     },
     {
       "path": "lectures/COMM/11.tex",
-      "blob_sha": "e871bf6136accf10fa906e33fd84b8e409b5f44d"
+      "blob_sha": "05682f8d78fae5a64734467eceed732f3c6a2154"
     },
     {
       "path": "lectures/COMM/12.tex",
@@ -102,7 +102,7 @@
     },
     {
       "path": "lectures/COMM/08-supplement.tex",
-      "blob_sha": "9b7909397cff56c7d369f6bf3ad53c2306b939aa"
+      "blob_sha": "8fb4545e1b2e95142215da44517ce87271671c51"
     },
     {
       "path": "lectures/COMM/09-supplement.tex",
@@ -110,7 +110,7 @@
     },
     {
       "path": "lectures/COMM/10-supplement.tex",
-      "blob_sha": "c0a27edad8771165989ad8418d177bc2db246e5d"
+      "blob_sha": "6f459a170558ead9157d3dfffab53c21f3b431f7"
     },
     {
       "path": "lectures/COMM/11-supplement.tex",
@@ -118,7 +118,7 @@
     },
     {
       "path": "lectures/COMM/12-supplement.tex",
-      "blob_sha": "4ca9934ad0ad94947cf98c20326747b790948d37"
+      "blob_sha": "9152223f7553cc7ea0b9c39dbf09d59c2283b9cc"
     },
     {
       "path": "lectures/COMM/13-supplement.tex",
@@ -142,7 +142,7 @@
     },
     {
       "path": "lectures/COMM/08-revision.tex",
-      "blob_sha": "a997eccc4b20dae10983b7339137149b144650c6"
+      "blob_sha": "fca8b7d2a757e57d0a3840cbd846fc4c90610f2d"
     },
     {
       "path": "lectures/COMM/12-revision.tex",
@@ -339,7 +339,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/COMM/01.tex",
-        "blob_sha": "785857f499bb5ee85b3ef9442a289f3ac7635ffc",
+        "blob_sha": "87ced543587496492e70514c058334b7cc340186",
         "first_line": 3,
         "last_line": 3
       },
@@ -365,7 +365,7 @@
       "proof_or_solution_tex": "環論のJacobson根基の単元判定（RING-P-4.15）そのものである．以後は既習の結果として用いる．",
       "source": {
         "path": "lectures/COMM/01.tex",
-        "blob_sha": "785857f499bb5ee85b3ef9442a289f3ac7635ffc",
+        "blob_sha": "87ced543587496492e70514c058334b7cc340186",
         "first_line": 4,
         "last_line": 5
       },
@@ -391,7 +391,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/COMM/01.tex",
-        "blob_sha": "785857f499bb5ee85b3ef9442a289f3ac7635ffc",
+        "blob_sha": "87ced543587496492e70514c058334b7cc340186",
         "first_line": 6,
         "last_line": 6
       },
@@ -417,7 +417,7 @@
       "proof_or_solution_tex": "同値性と極大イデアルの特徴付けは環論（RING-W-4.13）で証明済みである．唯一の極大イデアルの共通部分はそれ自身なので $J(A)=\\mathfrak m$ である．",
       "source": {
         "path": "lectures/COMM/01.tex",
-        "blob_sha": "785857f499bb5ee85b3ef9442a289f3ac7635ffc",
+        "blob_sha": "87ced543587496492e70514c058334b7cc340186",
         "first_line": 7,
         "last_line": 8
       },
@@ -443,7 +443,7 @@
       "proof_or_solution_tex": "定数項が非零の級数は，逆元の係数を次数の小さい順に一意に決定できる．従って非単元は $(t)$ であり局所環である．非零級数の最低次係数の積は非零だから整域であり，$\\sqrt{(0)}=0$ だが $J(A)=(t)$ となる．",
       "source": {
         "path": "lectures/COMM/01.tex",
-        "blob_sha": "785857f499bb5ee85b3ef9442a289f3ac7635ffc",
+        "blob_sha": "87ced543587496492e70514c058334b7cc340186",
         "first_line": 9,
         "last_line": 10
       },
@@ -457,20 +457,21 @@
       "lecture": 1,
       "number": "1.6",
       "kind": "定理",
-      "title": "素イデアル回避",
+      "title": "prime avoidance lemma",
       "environment": "statement",
       "status": "draft_pending_semantic_review",
-      "full_tex": "\\statement{定理}{（素イデアル回避）} 真イデアル $\\mathfrak p_1,\\ldots,\\mathfrak p_n$ が素で，イデアル $I$ がどの $\\mathfrak p_i$ にも含まれないならば $I\\not\\subset\\bigcup_i\\mathfrak p_i$ である．\n\\proofhead 他の素イデアルに含まれるものを除いてよい．各 $i$ について $a_i\\in I\\setminus\\mathfrak p_i$ と，$j\\ne i$ について $b_{ij}\\in\\mathfrak p_j\\setminus\\mathfrak p_i$ を取る．$c_i=a_i\\prod_{j\\ne i}b_{ij}$ は $I$ に属し，$\\mathfrak p_i$ に属さないがそれ以外の $\\mathfrak p_j$ に属する．$c=\\sum_i c_i$ はいずれの $\\mathfrak p_i$ にも属さない．\\proofend",
+      "full_tex": "\\statement{定理}{（prime avoidance lemma）} 真イデアル $\\mathfrak p_1,\\ldots,\\mathfrak p_n$ が素で，イデアル $I$ がどの $\\mathfrak p_i$ にも含まれないならば $I\\not\\subset\\bigcup_i\\mathfrak p_i$ である．\n\\proofhead 他の素イデアルに含まれるものを除いてよい．各 $i$ について $a_i\\in I\\setminus\\mathfrak p_i$ と，$j\\ne i$ について $b_{ij}\\in\\mathfrak p_j\\setminus\\mathfrak p_i$ を取る．$c_i=a_i\\prod_{j\\ne i}b_{ij}$ は $I$ に属し，$\\mathfrak p_i$ に属さないがそれ以外の $\\mathfrak p_j$ に属する．$c=\\sum_i c_i$ はいずれの $\\mathfrak p_i$ にも属さない．\\proofend",
       "statement_tex": "真イデアル $\\mathfrak p_1,\\ldots,\\mathfrak p_n$ が素で，イデアル $I$ がどの $\\mathfrak p_i$ にも含まれないならば $I\\not\\subset\\bigcup_i\\mathfrak p_i$ である．",
       "proof_or_solution_tex": "他の素イデアルに含まれるものを除いてよい．各 $i$ について $a_i\\in I\\setminus\\mathfrak p_i$ と，$j\\ne i$ について $b_{ij}\\in\\mathfrak p_j\\setminus\\mathfrak p_i$ を取る．$c_i=a_i\\prod_{j\\ne i}b_{ij}$ は $I$ に属し，$\\mathfrak p_i$ に属さないがそれ以外の $\\mathfrak p_j$ に属する．$c=\\sum_i c_i$ はいずれの $\\mathfrak p_i$ にも属さない．",
       "source": {
         "path": "lectures/COMM/01.tex",
-        "blob_sha": "785857f499bb5ee85b3ef9442a289f3ac7635ffc",
+        "blob_sha": "87ced543587496492e70514c058334b7cc340186",
         "first_line": 11,
         "last_line": 12
       },
       "prior_knowledge_ids": [],
-      "formal_status": "not_individually_reconciled"
+      "formal_status": "not_individually_reconciled",
+      "previous_title": "素イデアル回避"
     },
     {
       "id": "COMM-D-1.7",
@@ -487,7 +488,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/COMM/01.tex",
-        "blob_sha": "785857f499bb5ee85b3ef9442a289f3ac7635ffc",
+        "blob_sha": "87ced543587496492e70514c058334b7cc340186",
         "first_line": 13,
         "last_line": 13
       },
@@ -509,7 +510,7 @@
       "proof_or_solution_tex": "$V(0)=\\Spec A$，$V(A)=\\varnothing$，$V(\\sum I_\\lambda)=\\bigcap V(I_\\lambda)$，$V(IJ)=V(I)\\cup V(J)$ である．最後の式では $IJ\\subset\\mathfrak p$ かつ $I\\not\\subset\\mathfrak p$ なら $a\\in I\\setminus\\mathfrak p$ に対し $aJ\\subset\\mathfrak p$ より $J\\subset\\mathfrak p$ を用いた．$V(I)^c=\\bigcup_{f\\in I}D(f)$，$D(f)\\cap D(g)=D(fg)$ から開基性を得る．根基の等式は環論の根基と素イデアルの定理による．",
       "source": {
         "path": "lectures/COMM/01.tex",
-        "blob_sha": "785857f499bb5ee85b3ef9442a289f3ac7635ffc",
+        "blob_sha": "87ced543587496492e70514c058334b7cc340186",
         "first_line": 14,
         "last_line": 15
       },
@@ -531,7 +532,7 @@
       "proof_or_solution_tex": "開基によって $\\Spec A=\\bigcup_{\\lambda}D(f_\\lambda)$ の場合に帰着する．イデアル $(f_\\lambda:\\lambda)$ が真ならある極大イデアルに含まれ，その点はどの $D(f_\\lambda)$ にも属さない．従って $1=\\sum_{i=1}^r a_i f_{\\lambda_i}$ と表せる．この有限個の $D(f_{\\lambda_i})$ が全体を覆う．",
       "source": {
         "path": "lectures/COMM/01.tex",
-        "blob_sha": "785857f499bb5ee85b3ef9442a289f3ac7635ffc",
+        "blob_sha": "87ced543587496492e70514c058334b7cc340186",
         "first_line": 16,
         "last_line": 17
       },
@@ -553,7 +554,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/COMM/01.tex",
-        "blob_sha": "785857f499bb5ee85b3ef9442a289f3ac7635ffc",
+        "blob_sha": "87ced543587496492e70514c058334b7cc340186",
         "first_line": 18,
         "last_line": 18
       },
@@ -575,7 +576,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/COMM/01.tex",
-        "blob_sha": "785857f499bb5ee85b3ef9442a289f3ac7635ffc",
+        "blob_sha": "87ced543587496492e70514c058334b7cc340186",
         "first_line": 19,
         "last_line": 19
       },
@@ -597,7 +598,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/COMM/01.tex",
-        "blob_sha": "785857f499bb5ee85b3ef9442a289f3ac7635ffc",
+        "blob_sha": "87ced543587496492e70514c058334b7cc340186",
         "first_line": 20,
         "last_line": 20
       },
@@ -3309,7 +3310,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/COMM/08-supplement.tex",
-        "blob_sha": "9b7909397cff56c7d369f6bf3ad53c2306b939aa",
+        "blob_sha": "8fb4545e1b2e95142215da44517ce87271671c51",
         "first_line": 2,
         "last_line": 6
       },
@@ -3331,7 +3332,7 @@
       "proof_or_solution_tex": "$\\mathcal R_I(M)=\\bigoplus_{n\\ge0}I^nMT^n$ を $\\mathcal R_I(A)$ 加群とみなす．$M$ の有限個の生成元を次数0の元とみなせば，これらは $\\mathcal R_I(M)$ を生成する．従ってこれはNoether加群である．その部分加群\n\\[\n L=\\bigoplus_{n\\ge0}(I^nM\\cap N)T^n\n\\]\nは有限生成である．$L$ は各次数成分を含むので，有限個の生成元をその次数成分に分けて置き換えることができる．それらの次数と $0$ の最大を $c$ とする（$L=0$ のとき $c=0$）．次数 $n\\ge c$ の元は，次数 $d\\le c$ の生成元に $I^{n-d}$ を掛けた和である．そのような項は $I^{c-d}(I^dM\\cap N)\\subset I^cM\\cap N$ であるから\n\\[\n I^{n-d}(I^dM\\cap N)\n \\subset I^{n-c}(I^cM\\cap N)\n\\]\nに属する．逆包含は $I^{n-c}I^cM=I^nM$ および $N$ の部分加群性から従う．",
       "source": {
         "path": "lectures/COMM/08-supplement.tex",
-        "blob_sha": "9b7909397cff56c7d369f6bf3ad53c2306b939aa",
+        "blob_sha": "8fb4545e1b2e95142215da44517ce87271671c51",
         "first_line": 7,
         "last_line": 21
       },
@@ -3345,20 +3346,21 @@
       "lecture": 8,
       "number": "8.11",
       "kind": "系",
-      "title": "Krullの共通部分定理",
+      "title": "Krull intersection theorem",
       "environment": "statement",
       "status": "draft_pending_semantic_review",
-      "full_tex": "\\statement{系}{（Krullの共通部分定理）} Noether環 $A$，有限生成加群 $M$，イデアル $I\\subset J(A)$ に対し\n\\[\n \\bigcap_{n\\ge0} I^nM=0\n\\]\nである．\n\\proofhead $N=\\bigcap_n I^nM$ とおく．$N$ は有限生成であり，Artin--Reesの補題の $n=c+1$ において左辺は $N$，右辺は $IN$ になる．よって $N=IN$ であり，中山の補題によって $N=0$ となる．\\proofend",
+      "full_tex": "\\statement{系}{（Krull intersection theorem）} Noether環 $A$，有限生成加群 $M$，イデアル $I\\subset J(A)$ に対し\n\\[\n \\bigcap_{n\\ge0} I^nM=0\n\\]\nである．\n\\proofhead $N=\\bigcap_n I^nM$ とおく．$N$ は有限生成であり，Artin--Reesの補題の $n=c+1$ において左辺は $N$，右辺は $IN$ になる．よって $N=IN$ であり，中山の補題によって $N=0$ となる．\\proofend",
       "statement_tex": "Noether環 $A$，有限生成加群 $M$，イデアル $I\\subset J(A)$ に対し\n\\[\n \\bigcap_{n\\ge0} I^nM=0\n\\]\nである．",
       "proof_or_solution_tex": "$N=\\bigcap_n I^nM$ とおく．$N$ は有限生成であり，Artin--Reesの補題の $n=c+1$ において左辺は $N$，右辺は $IN$ になる．よって $N=IN$ であり，中山の補題によって $N=0$ となる．",
       "source": {
         "path": "lectures/COMM/08-supplement.tex",
-        "blob_sha": "9b7909397cff56c7d369f6bf3ad53c2306b939aa",
+        "blob_sha": "8fb4545e1b2e95142215da44517ce87271671c51",
         "first_line": 22,
         "last_line": 27
       },
       "prior_knowledge_ids": [],
-      "formal_status": "not_individually_reconciled"
+      "formal_status": "not_individually_reconciled",
+      "previous_title": "Krullの共通部分定理"
     },
     {
       "id": "COMM-D-8.12",
@@ -3375,7 +3377,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/COMM/08-supplement.tex",
-        "blob_sha": "9b7909397cff56c7d369f6bf3ad53c2306b939aa",
+        "blob_sha": "8fb4545e1b2e95142215da44517ce87271671c51",
         "first_line": 28,
         "last_line": 28
       },
@@ -3397,7 +3399,7 @@
       "proof_or_solution_tex": "$\\mathfrak m^n/\\mathfrak m^{n+1}$ の元は次数 $n$ の斉次多項式の像で表される．分母の定数項が非零なので，分母をその定数項で置き換えてもこの商で値が変わらない．独立性は分母を払った後に次数 $n$ の係数を比較すればよい．従って $\\operatorname{gr}_{\\mathfrak m} A\\simeq k[X_1,\\ldots,X_r]$（通常の次数）である．",
       "source": {
         "path": "lectures/COMM/08-supplement.tex",
-        "blob_sha": "9b7909397cff56c7d369f6bf3ad53c2306b939aa",
+        "blob_sha": "8fb4545e1b2e95142215da44517ce87271671c51",
         "first_line": 29,
         "last_line": 30
       },
@@ -3419,7 +3421,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/COMM/08-supplement.tex",
-        "blob_sha": "9b7909397cff56c7d369f6bf3ad53c2306b939aa",
+        "blob_sha": "8fb4545e1b2e95142215da44517ce87271671c51",
         "first_line": 31,
         "last_line": 31
       },
@@ -3441,7 +3443,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/COMM/08-revision.tex",
-        "blob_sha": "a997eccc4b20dae10983b7339137149b144650c6",
+        "blob_sha": "fca8b7d2a757e57d0a3840cbd846fc4c90610f2d",
         "first_line": 2,
         "last_line": 7
       },
@@ -3458,12 +3460,12 @@
       "title": "完備化への自然写像",
       "environment": "statement",
       "status": "draft_pending_semantic_review",
-      "full_tex": "\\statement{命題}{（完備化への自然写像）} $\\eta_M:M\\to\\widehat M$，$m\\mapsto(m+I^nM)_n$ は $A$ 線形で，核は $\\bigcap_{n\\ge1} I^nM$ である．$A$ がNoether，$M$ が有限生成，$I\\subset J(A)$ なら単射となる．\n\\proofhead 核の等式は各成分の零判定である．後半は本回のKrullの共通部分定理による．\\proofend",
+      "full_tex": "\\statement{命題}{（完備化への自然写像）} $\\eta_M:M\\to\\widehat M$，$m\\mapsto(m+I^nM)_n$ は $A$ 線形で，核は $\\bigcap_{n\\ge1} I^nM$ である．$A$ がNoether，$M$ が有限生成，$I\\subset J(A)$ なら単射となる．\n\\proofhead 核の等式は各成分の零判定である．後半は本回のKrull intersection theoremによる．\\proofend",
       "statement_tex": "$\\eta_M:M\\to\\widehat M$，$m\\mapsto(m+I^nM)_n$ は $A$ 線形で，核は $\\bigcap_{n\\ge1} I^nM$ である．$A$ がNoether，$M$ が有限生成，$I\\subset J(A)$ なら単射となる．",
-      "proof_or_solution_tex": "核の等式は各成分の零判定である．後半は本回のKrullの共通部分定理による．",
+      "proof_or_solution_tex": "核の等式は各成分の零判定である．後半は本回のKrull intersection theoremによる．",
       "source": {
         "path": "lectures/COMM/08-revision.tex",
-        "blob_sha": "a997eccc4b20dae10983b7339137149b144650c6",
+        "blob_sha": "fca8b7d2a757e57d0a3840cbd846fc4c90610f2d",
         "first_line": 8,
         "last_line": 9
       },
@@ -3485,7 +3487,7 @@
       "proof_or_solution_tex": "$L\\subset M$ とみなし $N=M/L$ とする．$F_n=L\\cap I^nM$ とおけば各 $n$ で\n\\[\n 0\\to L/F_n\\to M/I^nM\\to N/I^nN\\to0\n\\]\nが完全である．整合的な列の集合を取ったとき，左の単射性と中央の完全性は各成分の完全性から従う（中央の核の各成分は左の一意な成分に持ち上がり，その一意性により整合する）．右の全射性を示すには，$N/I^nN$ の整合列 $(y_n)$ に対し順次 $M/I^nM$ の整合的な持ち上げ $(x_n)$ を選ぶ．$x_n$ の代表元 $m$ を選び，$y_{n+1}$ の代表元 $v\\in N$ との差 $v-\\bar m$ は $I^nN$ に属する．$I^nM\\to I^nN$ は全射だから，その差を $z\\in I^nM$ に持ち上げて $x_{n+1}=m+z+I^{n+1}M$ とすればよい．\n残る問題は $L/F_n$ の整合列が $\\widehat L$ と同型であることである．$I^nL\\subset F_n$ であり，Artin--Reesの補題よりある $c$ について $F_{n+c}=I^nF_c\\subset I^nL$ となる．従って $\\widehat L$ の第 $n$ 成分を $L/F_n$ に写す対応と，$L/F_n$ の整合列の第 $n+c$ 成分を $L/I^nL$ に写す対応が定まり，整合性により互いに逆である．以上から短完全性を得る．",
       "source": {
         "path": "lectures/COMM/08-revision.tex",
-        "blob_sha": "a997eccc4b20dae10983b7339137149b144650c6",
+        "blob_sha": "fca8b7d2a757e57d0a3840cbd846fc4c90610f2d",
         "first_line": 10,
         "last_line": 20
       },
@@ -3507,7 +3509,7 @@
       "proof_or_solution_tex": "有限表示 $A^b\\xrightarrow f A^a\\to M\\to0$ を取る（第6回）．$A^b\\to\\im f$ と $0\\to\\im f\\to A^a\\to M\\to0$ を完備化すると，前定理によって $\\widehat{A^b}\\to\\widehat{A^a}\\to\\widehat M\\to0$ が完全である．有限直和の完備化は成分ごとの定義により完備化の有限直和に等しい．従って $\\widehat{A^b}=\\widehat A^b$，$\\widehat{A^a}=\\widehat A^a$ と同一視できる．一方テンソル積の右完全性によって $\\widehat A\\otimes A^b\\to\\widehat A\\otimes A^a\\to\\widehat A\\otimes M\\to0$ も完全であり，最初の二つは同じ係数行列による $\\widehat A^b\\to\\widehat A^a$ である．従って余核が同型であり，生成元上での確認によりその同型は表示の自然写像に一致する．",
       "source": {
         "path": "lectures/COMM/08-revision.tex",
-        "blob_sha": "a997eccc4b20dae10983b7339137149b144650c6",
+        "blob_sha": "fca8b7d2a757e57d0a3840cbd846fc4c90610f2d",
         "first_line": 21,
         "last_line": 27
       },
@@ -3529,7 +3531,7 @@
       "proof_or_solution_tex": "第 $n$ 成分 $k[T]/(T^n)$ の元は次数 $n$ 未満の多項式で一意に表される．整合性は各次数の係数が以後一定であることを意味するから，整合列を係数列に移す写像は一対一対応である．演算は係数ごとの和とCauchy積に一致する．",
       "source": {
         "path": "lectures/COMM/08-revision.tex",
-        "blob_sha": "a997eccc4b20dae10983b7339137149b144650c6",
+        "blob_sha": "fca8b7d2a757e57d0a3840cbd846fc4c90610f2d",
         "first_line": 28,
         "last_line": 29
       },
@@ -3551,7 +3553,7 @@
       "proof_or_solution_tex": "$\\Z/p^n\\Z$ の標準代表元の $p$ 進展開を考える．整合性は最初の $n$ 個の桁が一致することに等しい．通常の整数はその剰余類の整合列によって $\\Z_p$ に埋め込まれる（$\\bigcap_n p^n\\Z=0$）．ここでは環としての構成までとし，付値・位相体としての発展は代数的整数論で扱う．",
       "source": {
         "path": "lectures/COMM/08-revision.tex",
-        "blob_sha": "a997eccc4b20dae10983b7339137149b144650c6",
+        "blob_sha": "fca8b7d2a757e57d0a3840cbd846fc4c90610f2d",
         "first_line": 30,
         "last_line": 36
       },
@@ -3573,7 +3575,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/COMM/08-revision.tex",
-        "blob_sha": "a997eccc4b20dae10983b7339137149b144650c6",
+        "blob_sha": "fca8b7d2a757e57d0a3840cbd846fc4c90610f2d",
         "first_line": 37,
         "last_line": 37
       },
@@ -3947,7 +3949,7 @@
       "proof_or_solution_tex": "$A$ が体とし，$b\\in B\\setminus\\{0\\}$ の次数最小のモニック方程式を取る．定数項が零なら $B$ が整域であることを使って $b$ を消去し，次数を下げられる．従って定数項 $a_n$ は非零であり，方程式から $b^{-1}=-a_n^{-1}(b^{n-1}+\\cdots+a_{n-1})\\in B$ を得る．逆に $B$ が体なら $a\\in A\\setminus\\{0\\}$ の逆元 $a^{-1}$ が $A$ 上整である．方程式に $a^{n-1}$ を掛ければ $a^{-1}\\in A$ が従う．",
       "source": {
         "path": "lectures/COMM/10.tex",
-        "blob_sha": "7760ad416471cd17a5c14c41d7e16d4aa6633f85",
+        "blob_sha": "ca120e1131aed2dc36353a463e0a931ff04e7dde",
         "first_line": 3,
         "last_line": 4
       },
@@ -3969,7 +3971,7 @@
       "proof_or_solution_tex": "$A/\\mathfrak p\\subset B/\\mathfrak q$ は整域の整拡大である．補題と環論の剰余環による判定（RING-T-4.2）を適用する．",
       "source": {
         "path": "lectures/COMM/10.tex",
-        "blob_sha": "7760ad416471cd17a5c14c41d7e16d4aa6633f85",
+        "blob_sha": "ca120e1131aed2dc36353a463e0a931ff04e7dde",
         "first_line": 5,
         "last_line": 6
       },
@@ -3985,20 +3987,21 @@
       "lecture": 10,
       "number": "10.3",
       "kind": "定理",
-      "title": "lying-over",
+      "title": "lying-over theorem",
       "environment": "statement",
       "status": "draft_pending_semantic_review",
-      "full_tex": "\\statement{定理}{（lying-over）} 任意の $\\mathfrak p\\in\\Spec A$ に対して $\\mathfrak q\\in\\Spec B$ で $\\mathfrak q\\cap A=\\mathfrak p$ を満たすものが存在する．\n\\proofhead $S=A\\setminus\\mathfrak p$ とする．$S^{-1}A\\subset S^{-1}B$ は整拡大であり，左辺は非零局所環であるから右辺も非零である．右辺の極大イデアル $\\mathfrak n$ を取り，前命題を適用すればその縮小は左辺の唯一の極大イデアル $\\mathfrak p S^{-1}A$ である．$B$ への縮小 $\\mathfrak q$ を取ると局所化の素イデアル対応から $\\mathfrak q\\cap A=\\mathfrak p$ となる．\\proofend",
+      "full_tex": "\\statement{定理}{（lying-over theorem）} 任意の $\\mathfrak p\\in\\Spec A$ に対して $\\mathfrak q\\in\\Spec B$ で $\\mathfrak q\\cap A=\\mathfrak p$ を満たすものが存在する．\n\\proofhead $S=A\\setminus\\mathfrak p$ とする．$S^{-1}A\\subset S^{-1}B$ は整拡大であり，左辺は非零局所環であるから右辺も非零である．右辺の極大イデアル $\\mathfrak n$ を取り，前命題を適用すればその縮小は左辺の唯一の極大イデアル $\\mathfrak p S^{-1}A$ である．$B$ への縮小 $\\mathfrak q$ を取ると局所化の素イデアル対応から $\\mathfrak q\\cap A=\\mathfrak p$ となる．\\proofend",
       "statement_tex": "任意の $\\mathfrak p\\in\\Spec A$ に対して $\\mathfrak q\\in\\Spec B$ で $\\mathfrak q\\cap A=\\mathfrak p$ を満たすものが存在する．",
       "proof_or_solution_tex": "$S=A\\setminus\\mathfrak p$ とする．$S^{-1}A\\subset S^{-1}B$ は整拡大であり，左辺は非零局所環であるから右辺も非零である．右辺の極大イデアル $\\mathfrak n$ を取り，前命題を適用すればその縮小は左辺の唯一の極大イデアル $\\mathfrak p S^{-1}A$ である．$B$ への縮小 $\\mathfrak q$ を取ると局所化の素イデアル対応から $\\mathfrak q\\cap A=\\mathfrak p$ となる．",
       "source": {
         "path": "lectures/COMM/10.tex",
-        "blob_sha": "7760ad416471cd17a5c14c41d7e16d4aa6633f85",
+        "blob_sha": "ca120e1131aed2dc36353a463e0a931ff04e7dde",
         "first_line": 7,
         "last_line": 8
       },
       "prior_knowledge_ids": [],
-      "formal_status": "not_individually_reconciled"
+      "formal_status": "not_individually_reconciled",
+      "previous_title": "lying-over"
     },
     {
       "id": "COMM-T-10.4",
@@ -4007,20 +4010,21 @@
       "lecture": 10,
       "number": "10.4",
       "kind": "定理",
-      "title": "going-up",
+      "title": "going-up theorem",
       "environment": "statement",
       "status": "draft_pending_semantic_review",
-      "full_tex": "\\statement{定理}{（going-up）} $\\mathfrak p\\subset\\mathfrak p'$ が $A$ の素イデアルで，$\\mathfrak q\\in\\Spec B$ が $\\mathfrak p$ の上にあるとする．このとき $\\mathfrak q\\subset\\mathfrak q'$ かつ $\\mathfrak q'\\cap A=\\mathfrak p'$ となる素イデアル $\\mathfrak q'$ が存在する．\n\\proofhead $A/\\mathfrak p\\subset B/\\mathfrak q$ は整拡大である．$\\mathfrak p'/\\mathfrak p$ にlying-overを適用し，得られた素イデアルを $B$ に引き戻す．\\proofend",
+      "full_tex": "\\statement{定理}{（going-up theorem）} $\\mathfrak p\\subset\\mathfrak p'$ が $A$ の素イデアルで，$\\mathfrak q\\in\\Spec B$ が $\\mathfrak p$ の上にあるとする．このとき $\\mathfrak q\\subset\\mathfrak q'$ かつ $\\mathfrak q'\\cap A=\\mathfrak p'$ となる素イデアル $\\mathfrak q'$ が存在する．\n\\proofhead $A/\\mathfrak p\\subset B/\\mathfrak q$ は整拡大である．$\\mathfrak p'/\\mathfrak p$ にlying-over theoremを適用し，得られた素イデアルを $B$ に引き戻す．\\proofend",
       "statement_tex": "$\\mathfrak p\\subset\\mathfrak p'$ が $A$ の素イデアルで，$\\mathfrak q\\in\\Spec B$ が $\\mathfrak p$ の上にあるとする．このとき $\\mathfrak q\\subset\\mathfrak q'$ かつ $\\mathfrak q'\\cap A=\\mathfrak p'$ となる素イデアル $\\mathfrak q'$ が存在する．",
-      "proof_or_solution_tex": "$A/\\mathfrak p\\subset B/\\mathfrak q$ は整拡大である．$\\mathfrak p'/\\mathfrak p$ にlying-overを適用し，得られた素イデアルを $B$ に引き戻す．",
+      "proof_or_solution_tex": "$A/\\mathfrak p\\subset B/\\mathfrak q$ は整拡大である．$\\mathfrak p'/\\mathfrak p$ にlying-over theoremを適用し，得られた素イデアルを $B$ に引き戻す．",
       "source": {
         "path": "lectures/COMM/10.tex",
-        "blob_sha": "7760ad416471cd17a5c14c41d7e16d4aa6633f85",
+        "blob_sha": "ca120e1131aed2dc36353a463e0a931ff04e7dde",
         "first_line": 9,
         "last_line": 10
       },
       "prior_knowledge_ids": [],
-      "formal_status": "not_individually_reconciled"
+      "formal_status": "not_individually_reconciled",
+      "previous_title": "going-up"
     },
     {
       "id": "COMM-T-10.5",
@@ -4029,20 +4033,21 @@
       "lecture": 10,
       "number": "10.5",
       "kind": "定理",
-      "title": "比較不能性",
+      "title": "incomparability theorem",
       "environment": "statement",
       "status": "draft_pending_semantic_review",
-      "full_tex": "\\statement{定理}{（比較不能性）} $\\mathfrak q_1\\subset\\mathfrak q_2$ が $B$ の素イデアルで $\\mathfrak q_1\\cap A=\\mathfrak q_2\\cap A=\\mathfrak p$ なら $\\mathfrak q_1=\\mathfrak q_2$．\n\\proofhead $S=A\\setminus\\mathfrak p$ で局所化する．双方の素イデアルの縮小は $A_{\\mathfrak p}$ の極大イデアルだから，双方とも $S^{-1}B$ の極大イデアルとなる．包含関係にある極大イデアルは等しく，局所化の素イデアル対応によって元の素イデアルも等しい．\\proofend",
+      "full_tex": "\\statement{定理}{（incomparability theorem）} $\\mathfrak q_1\\subset\\mathfrak q_2$ が $B$ の素イデアルで $\\mathfrak q_1\\cap A=\\mathfrak q_2\\cap A=\\mathfrak p$ なら $\\mathfrak q_1=\\mathfrak q_2$．\n\\proofhead $S=A\\setminus\\mathfrak p$ で局所化する．双方の素イデアルの縮小は $A_{\\mathfrak p}$ の極大イデアルだから，双方とも $S^{-1}B$ の極大イデアルとなる．包含関係にある極大イデアルは等しく，局所化の素イデアル対応によって元の素イデアルも等しい．\\proofend",
       "statement_tex": "$\\mathfrak q_1\\subset\\mathfrak q_2$ が $B$ の素イデアルで $\\mathfrak q_1\\cap A=\\mathfrak q_2\\cap A=\\mathfrak p$ なら $\\mathfrak q_1=\\mathfrak q_2$．",
       "proof_or_solution_tex": "$S=A\\setminus\\mathfrak p$ で局所化する．双方の素イデアルの縮小は $A_{\\mathfrak p}$ の極大イデアルだから，双方とも $S^{-1}B$ の極大イデアルとなる．包含関係にある極大イデアルは等しく，局所化の素イデアル対応によって元の素イデアルも等しい．",
       "source": {
         "path": "lectures/COMM/10.tex",
-        "blob_sha": "7760ad416471cd17a5c14c41d7e16d4aa6633f85",
+        "blob_sha": "ca120e1131aed2dc36353a463e0a931ff04e7dde",
         "first_line": 11,
         "last_line": 12
       },
       "prior_knowledge_ids": [],
-      "formal_status": "not_individually_reconciled"
+      "formal_status": "not_individually_reconciled",
+      "previous_title": "比較不能性"
     },
     {
       "id": "COMM-W-10.6",
@@ -4059,7 +4064,7 @@
       "proof_or_solution_tex": "$\\Z[i]$ は有限生成 $\\Z$ 加群だから整拡大．$(5)$ の上の素イデアルは $\\Z[i]/5\\Z[i]\\simeq\\mathbb F_5[T]/((T-2)(T+2))\\simeq\\mathbb F_5\\times\\mathbb F_5$ の素イデアルに対応し，二つある．これに対して $(3)$ の上では $T^2+1$ が $\\mathbb F_3$ 上既約なので一つだけである．",
       "source": {
         "path": "lectures/COMM/10.tex",
-        "blob_sha": "7760ad416471cd17a5c14c41d7e16d4aa6633f85",
+        "blob_sha": "ca120e1131aed2dc36353a463e0a931ff04e7dde",
         "first_line": 13,
         "last_line": 14
       },
@@ -4076,12 +4081,12 @@
       "title": "整拡大でない場合",
       "environment": "statement",
       "status": "draft_pending_semantic_review",
-      "full_tex": "\\statement{例題}{（整拡大でない場合）} $\\Z\\subset\\Q$ では $(p)$ の上に素イデアルが存在しない．\n\\solutionhead $\\Q$ の素イデアルは $(0)$ のみであり，$1/p$ は $\\Z$ 上整でない．従って整従属性はlying-overの実質的な仮定である．",
+      "full_tex": "\\statement{例題}{（整拡大でない場合）} $\\Z\\subset\\Q$ では $(p)$ の上に素イデアルが存在しない．\n\\solutionhead $\\Q$ の素イデアルは $(0)$ のみであり，$1/p$ は $\\Z$ 上整でない．従って整従属性はlying-over theoremの実質的な仮定である．",
       "statement_tex": "$\\Z\\subset\\Q$ では $(p)$ の上に素イデアルが存在しない．",
-      "proof_or_solution_tex": "$\\Q$ の素イデアルは $(0)$ のみであり，$1/p$ は $\\Z$ 上整でない．従って整従属性はlying-overの実質的な仮定である．",
+      "proof_or_solution_tex": "$\\Q$ の素イデアルは $(0)$ のみであり，$1/p$ は $\\Z$ 上整でない．従って整従属性はlying-over theoremの実質的な仮定である．",
       "source": {
         "path": "lectures/COMM/10.tex",
-        "blob_sha": "7760ad416471cd17a5c14c41d7e16d4aa6633f85",
+        "blob_sha": "ca120e1131aed2dc36353a463e0a931ff04e7dde",
         "first_line": 15,
         "last_line": 16
       },
@@ -4098,12 +4103,12 @@
       "title": "有限鎖の持ち上げ",
       "environment": "statement",
       "status": "draft_pending_semantic_review",
-      "full_tex": "\\statement{問}{（有限鎖の持ち上げ）} going-upを反復して，$A$ の有限素イデアル鎖を $B$ の鎖に持ち上げられることを示せ．",
-      "statement_tex": "going-upを反復して，$A$ の有限素イデアル鎖を $B$ の鎖に持ち上げられることを示せ．",
+      "full_tex": "\\statement{問}{（有限鎖の持ち上げ）} going-up theoremを反復して，$A$ の有限素イデアル鎖を $B$ の鎖に持ち上げられることを示せ．",
+      "statement_tex": "going-up theoremを反復して，$A$ の有限素イデアル鎖を $B$ の鎖に持ち上げられることを示せ．",
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/COMM/10.tex",
-        "blob_sha": "7760ad416471cd17a5c14c41d7e16d4aa6633f85",
+        "blob_sha": "ca120e1131aed2dc36353a463e0a931ff04e7dde",
         "first_line": 17,
         "last_line": 17
       },
@@ -4125,7 +4130,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/COMM/10.tex",
-        "blob_sha": "7760ad416471cd17a5c14c41d7e16d4aa6633f85",
+        "blob_sha": "ca120e1131aed2dc36353a463e0a931ff04e7dde",
         "first_line": 18,
         "last_line": 18
       },
@@ -4142,12 +4147,12 @@
       "title": "整拡大の閉写像",
       "environment": "statement",
       "status": "draft_pending_semantic_review",
-      "full_tex": "\\statement{定理}{（整拡大の閉写像）} 整拡大 $A\\subset B$ が誘導する $\\Spec B\\to\\Spec A$ は全射かつ閉写像である．さらに $J\\subset B$ に対し $V_B(J)$ の像は $V_A(J\\cap A)$ である．\n\\proofhead 全射性はlying-overである．$J$ を含む素イデアルの縮小は $J\\cap A$ を含むので，一方の包含が従う．逆に $\\mathfrak p\\supset J\\cap A$ なら $A/(J\\cap A)\\subset B/J$ にlying-overを適用し，$\\mathfrak p/(J\\cap A)$ の上の素イデアルを取る．これを $B$ に引き戻せば $J$ を含み，縮小は $\\mathfrak p$ となる．よって像の公式を得る．\\proofend",
+      "full_tex": "\\statement{定理}{（整拡大の閉写像）} 整拡大 $A\\subset B$ が誘導する $\\Spec B\\to\\Spec A$ は全射かつ閉写像である．さらに $J\\subset B$ に対し $V_B(J)$ の像は $V_A(J\\cap A)$ である．\n\\proofhead 全射性はlying-over theoremである．$J$ を含む素イデアルの縮小は $J\\cap A$ を含むので，一方の包含が従う．逆に $\\mathfrak p\\supset J\\cap A$ なら $A/(J\\cap A)\\subset B/J$ にlying-over theoremを適用し，$\\mathfrak p/(J\\cap A)$ の上の素イデアルを取る．これを $B$ に引き戻せば $J$ を含み，縮小は $\\mathfrak p$ となる．よって像の公式を得る．\\proofend",
       "statement_tex": "整拡大 $A\\subset B$ が誘導する $\\Spec B\\to\\Spec A$ は全射かつ閉写像である．さらに $J\\subset B$ に対し $V_B(J)$ の像は $V_A(J\\cap A)$ である．",
-      "proof_or_solution_tex": "全射性はlying-overである．$J$ を含む素イデアルの縮小は $J\\cap A$ を含むので，一方の包含が従う．逆に $\\mathfrak p\\supset J\\cap A$ なら $A/(J\\cap A)\\subset B/J$ にlying-overを適用し，$\\mathfrak p/(J\\cap A)$ の上の素イデアルを取る．これを $B$ に引き戻せば $J$ を含み，縮小は $\\mathfrak p$ となる．よって像の公式を得る．",
+      "proof_or_solution_tex": "全射性はlying-over theoremである．$J$ を含む素イデアルの縮小は $J\\cap A$ を含むので，一方の包含が従う．逆に $\\mathfrak p\\supset J\\cap A$ なら $A/(J\\cap A)\\subset B/J$ にlying-over theoremを適用し，$\\mathfrak p/(J\\cap A)$ の上の素イデアルを取る．これを $B$ に引き戻せば $J$ を含み，縮小は $\\mathfrak p$ となる．よって像の公式を得る．",
       "source": {
         "path": "lectures/COMM/10-supplement.tex",
-        "blob_sha": "c0a27edad8771165989ad8418d177bc2db246e5d",
+        "blob_sha": "6f459a170558ead9157d3dfffab53c21f3b431f7",
         "first_line": 2,
         "last_line": 3
       },
@@ -4169,7 +4174,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/COMM/10-supplement.tex",
-        "blob_sha": "c0a27edad8771165989ad8418d177bc2db246e5d",
+        "blob_sha": "6f459a170558ead9157d3dfffab53c21f3b431f7",
         "first_line": 4,
         "last_line": 4
       },
@@ -4191,7 +4196,7 @@
       "proof_or_solution_tex": "$S=A\\setminus\\mathfrak p$ とすると，第3・5回のテンソル積の同型より\n\\[\n B\\otimes_A\\kappa(\\mathfrak p)\\simeq S^{-1}B/\\mathfrak p S^{-1}B .\n\\]\n右辺の素イデアルは $B$ の素イデアル $\\mathfrak q$ で $S$ の像と交わらず，$\\mathfrak pB\\subset\\mathfrak q$ を満たすものに対応する．第一の条件は縮小が $\\mathfrak p$ に含まれること，第二は $\\mathfrak p$ を含むことに等しい．従ってちょうど縮小が $\\mathfrak p$ となる．",
       "source": {
         "path": "lectures/COMM/10-supplement.tex",
-        "blob_sha": "c0a27edad8771165989ad8418d177bc2db246e5d",
+        "blob_sha": "6f459a170558ead9157d3dfffab53c21f3b431f7",
         "first_line": 5,
         "last_line": 10
       },
@@ -4213,7 +4218,7 @@
       "proof_or_solution_tex": "繊維代数は有限次元 $\\kappa(\\mathfrak p)$ ベクトル空間なので降鎖条件を満たす．その素イデアルによる商は有限次元整域であり，非零元による乗法は単射ゆえ全射であるから体である．極大イデアルが無限個なら，互いに素な極大イデアルの有限交わりは真の降鎖をなすため矛盾する．",
       "source": {
         "path": "lectures/COMM/10-supplement.tex",
-        "blob_sha": "c0a27edad8771165989ad8418d177bc2db246e5d",
+        "blob_sha": "6f459a170558ead9157d3dfffab53c21f3b431f7",
         "first_line": 11,
         "last_line": 12
       },
@@ -4235,7 +4240,7 @@
       "proof_or_solution_tex": "$U=a$ の繊維代数は $k[T]/(T^2-a)$ である．$a\\ne0$ なら二つの相異なる根があるので $k\\times k$，$a=0$ なら $k[T]/(T^2)$ である．点の数は二つから一つへ変化するが，ベクトル空間の次元はどちらも2である．冪零元はこの違いを記録する．",
       "source": {
         "path": "lectures/COMM/10-supplement.tex",
-        "blob_sha": "c0a27edad8771165989ad8418d177bc2db246e5d",
+        "blob_sha": "6f459a170558ead9157d3dfffab53c21f3b431f7",
         "first_line": 13,
         "last_line": 14
       },
@@ -4257,7 +4262,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/COMM/10-supplement.tex",
-        "blob_sha": "c0a27edad8771165989ad8418d177bc2db246e5d",
+        "blob_sha": "6f459a170558ead9157d3dfffab53c21f3b431f7",
         "first_line": 15,
         "last_line": 15
       },
@@ -4279,7 +4284,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/COMM/11.tex",
-        "blob_sha": "e871bf6136accf10fa906e33fd84b8e409b5f44d",
+        "blob_sha": "05682f8d78fae5a64734467eceed732f3c6a2154",
         "first_line": 3,
         "last_line": 7
       },
@@ -4301,7 +4306,7 @@
       "proof_or_solution_tex": "商環の素イデアルは $I$ を含む素イデアルに，局所化の素イデアルは $S$ と交わらない素イデアルに対応し，いずれも包含関係を保つ．$S=A\\setminus\\mathfrak p$ の場合は $\\mathfrak p$ 以下のすべての素イデアルが対応するので，有限鎖の長さの上限は高さに等しい．",
       "source": {
         "path": "lectures/COMM/11.tex",
-        "blob_sha": "e871bf6136accf10fa906e33fd84b8e409b5f44d",
+        "blob_sha": "05682f8d78fae5a64734467eceed732f3c6a2154",
         "first_line": 8,
         "last_line": 9
       },
@@ -4323,7 +4328,7 @@
       "proof_or_solution_tex": "有限鎖の末端を含む極大イデアルが存在し，鎖全体はそこで局所化しても真の包含鎖である．逆の不等式は前命題による．",
       "source": {
         "path": "lectures/COMM/11.tex",
-        "blob_sha": "e871bf6136accf10fa906e33fd84b8e409b5f44d",
+        "blob_sha": "05682f8d78fae5a64734467eceed732f3c6a2154",
         "first_line": 10,
         "last_line": 11
       },
@@ -4340,12 +4345,12 @@
       "title": "整拡大と次元",
       "environment": "statement",
       "status": "draft_pending_semantic_review",
-      "full_tex": "\\statement{定理}{（整拡大と次元）} 整拡大 $A\\subset B$ に対し $\\dim A=\\dim B$ である．\n\\proofhead $B$ の素イデアルの真の包含鎖を縮小すると，比較不能性によって真の包含が保たれる．従って $\\dim B\\le\\dim A$．逆に $A$ の任意の有限鎖の最初の素イデアルをlying-overで持ち上げ，以後going-upを反復する．縮小の異なる素イデアルは等しくないから，持ち上げた鎖の長さは元と同じである．従って逆の不等式も成立する．\\proofend",
+      "full_tex": "\\statement{定理}{（整拡大と次元）} 整拡大 $A\\subset B$ に対し $\\dim A=\\dim B$ である．\n\\proofhead $B$ の素イデアルの真の包含鎖を縮小すると，incomparability theoremによって真の包含が保たれる．従って $\\dim B\\le\\dim A$．逆に $A$ の任意の有限鎖の最初の素イデアルをlying-over theoremで持ち上げ，以後going-up theoremを反復する．縮小の異なる素イデアルは等しくないから，持ち上げた鎖の長さは元と同じである．従って逆の不等式も成立する．\\proofend",
       "statement_tex": "整拡大 $A\\subset B$ に対し $\\dim A=\\dim B$ である．",
-      "proof_or_solution_tex": "$B$ の素イデアルの真の包含鎖を縮小すると，比較不能性によって真の包含が保たれる．従って $\\dim B\\le\\dim A$．逆に $A$ の任意の有限鎖の最初の素イデアルをlying-overで持ち上げ，以後going-upを反復する．縮小の異なる素イデアルは等しくないから，持ち上げた鎖の長さは元と同じである．従って逆の不等式も成立する．",
+      "proof_or_solution_tex": "$B$ の素イデアルの真の包含鎖を縮小すると，incomparability theoremによって真の包含が保たれる．従って $\\dim B\\le\\dim A$．逆に $A$ の任意の有限鎖の最初の素イデアルをlying-over theoremで持ち上げ，以後going-up theoremを反復する．縮小の異なる素イデアルは等しくないから，持ち上げた鎖の長さは元と同じである．従って逆の不等式も成立する．",
       "source": {
         "path": "lectures/COMM/11.tex",
-        "blob_sha": "e871bf6136accf10fa906e33fd84b8e409b5f44d",
+        "blob_sha": "05682f8d78fae5a64734467eceed732f3c6a2154",
         "first_line": 12,
         "last_line": 13
       },
@@ -4367,7 +4372,7 @@
       "proof_or_solution_tex": "任意の素イデアルは極大イデアルに含まれるため，極大でない素イデアルがあれば長さ1の鎖をもつ．逆は定義から直ちに従う．",
       "source": {
         "path": "lectures/COMM/11.tex",
-        "blob_sha": "e871bf6136accf10fa906e33fd84b8e409b5f44d",
+        "blob_sha": "05682f8d78fae5a64734467eceed732f3c6a2154",
         "first_line": 14,
         "last_line": 15
       },
@@ -4389,7 +4394,7 @@
       "proof_or_solution_tex": "$(0)$ は素イデアルで，非零素イデアル $(p)$ の生成元 $p$ は素元である．$(p)$ を真に含む単項イデアル $(d)$ では $d\\mid p$ なので $d$ は単元となる．従って非零素イデアルは極大であり，体でないから少なくとも一つ存在する．",
       "source": {
         "path": "lectures/COMM/11.tex",
-        "blob_sha": "e871bf6136accf10fa906e33fd84b8e409b5f44d",
+        "blob_sha": "05682f8d78fae5a64734467eceed732f3c6a2154",
         "first_line": 16,
         "last_line": 17
       },
@@ -4411,7 +4416,7 @@
       "proof_or_solution_tex": "$A$ の素イデアルの逆像は $X$ または $Y$ を含む．鎖の最初の素イデアルが一方を含めば以後のすべても含むため，その鎖は $k[Y]$ または $k[X]$ の素イデアル鎖に対応する．従って長さは高々1．$(X)/(XY)\\subsetneq (X,Y)/(XY)$ から $\\dim A=1$．",
       "source": {
         "path": "lectures/COMM/11.tex",
-        "blob_sha": "e871bf6136accf10fa906e33fd84b8e409b5f44d",
+        "blob_sha": "05682f8d78fae5a64734467eceed732f3c6a2154",
         "first_line": 18,
         "last_line": 19
       },
@@ -4433,7 +4438,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/COMM/11.tex",
-        "blob_sha": "e871bf6136accf10fa906e33fd84b8e409b5f44d",
+        "blob_sha": "05682f8d78fae5a64734467eceed732f3c6a2154",
         "first_line": 20,
         "last_line": 20
       },
@@ -4455,7 +4460,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/COMM/11.tex",
-        "blob_sha": "e871bf6136accf10fa906e33fd84b8e409b5f44d",
+        "blob_sha": "05682f8d78fae5a64734467eceed732f3c6a2154",
         "first_line": 21,
         "last_line": 21
       },
@@ -4895,7 +4900,7 @@
       "proof_or_solution_tex": "$s\\in S\\cap\\mathfrak p_i$ ならある $n$ に対し $s^n\\in Q_i$ なので拡大は単位イデアルである．交わらない場合，$sa\\in Q_i$（$s\\in S$）なら $a\\in Q_i$ でなければ $s\\in\\sqrt{Q_i}$ となり矛盾する．従って縮小は $Q_i$ である．さらに $(a/s)(b/t)\\in S^{-1}Q_i$，$a/s\\notin S^{-1}Q_i$ なら分母を払って $uab\\in Q_i$（$u\\in S$）を得る．$uab\\in Q_i$ から $ab\\in Q_i$，$a\\notin Q_i$ から $b^n\\in Q_i$ が従い，準素性を得る．根基の等式も分母を払うことで得られる．最後は局所化が有限交わりを保つことによる．",
       "source": {
         "path": "lectures/COMM/12-supplement.tex",
-        "blob_sha": "4ca9934ad0ad94947cf98c20326747b790948d37",
+        "blob_sha": "9152223f7553cc7ea0b9c39dbf09d59c2283b9cc",
         "first_line": 2,
         "last_line": 3
       },
@@ -4917,7 +4922,7 @@
       "proof_or_solution_tex": "$\\mathfrak p_i$ で局所化すると，残るのは $\\mathfrak p_j\\subset\\mathfrak p_i$ の成分だけである．極小性と根基の相異性により $j=i$ に限る．前定理の縮小公式を適用する．",
       "source": {
         "path": "lectures/COMM/12-supplement.tex",
-        "blob_sha": "4ca9934ad0ad94947cf98c20326747b790948d37",
+        "blob_sha": "9152223f7553cc7ea0b9c39dbf09d59c2283b9cc",
         "first_line": 4,
         "last_line": 5
       },
@@ -4939,7 +4944,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/COMM/12-supplement.tex",
-        "blob_sha": "4ca9934ad0ad94947cf98c20326747b790948d37",
+        "blob_sha": "9152223f7553cc7ea0b9c39dbf09d59c2283b9cc",
         "first_line": 6,
         "last_line": 6
       },
@@ -4961,7 +4966,7 @@
       "proof_or_solution_tex": "随伴素イデアルがある根基に一致することは，根基の一意性の定理による．逆に，非冗長性から $x\\notin Q_i$ かつ $x\\in Q_j$（$j\\ne i$）を取る．$J=(I:x)=(Q_i:x)$ は $\\mathfrak p_i$ 準素である（$abx\\in Q_i$ かつ $ax\\notin Q_i$ なら $b\\in\\mathfrak p_i$）．$\\sqrt J=\\mathfrak p_i$ なので $\\mathfrak p_i^n\\subset J$ となる最小の $n\\ge1$ を取れる．$y\\in\\mathfrak p_i^{n-1}\\setminus J$ に対し $\\mathfrak p_i\\subset(J:y)$．逆に $ay\\in J,\\ y\\notin J$ なら準素性から $a\\in\\mathfrak p_i$．従って $(I:xy)=(J:y)=\\mathfrak p_i$ である．\n$a\\notin\\bigcup_i\\mathfrak p_i$ なら $ax\\in I$ から各 $Q_i$ の準素性によって $x\\in I$ となる．逆に $a\\in\\mathfrak p_i=(I:z)$ なら $z\\notin I$ かつ $az\\in I$ である．これにより零因子の集合も得られる（零元を含めて考える）．",
       "source": {
         "path": "lectures/COMM/12-supplement.tex",
-        "blob_sha": "4ca9934ad0ad94947cf98c20326747b790948d37",
+        "blob_sha": "9152223f7553cc7ea0b9c39dbf09d59c2283b9cc",
         "first_line": 7,
         "last_line": 9
       },
@@ -4983,7 +4988,7 @@
       "proof_or_solution_tex": "$(X^2,XY,Y^n)$ の根基は $(X,Y)$ である．商は局所環で極大イデアルは冪零なので準素性を得る．交わりに属する多項式は $X$ の倍数であり，$Y^n$ の項を含む部分も $X$ で割れるなら $XY$ に属するから，交わりは $I$ に等しい．孤立成分 $(X)$ は固定されるが埋め込まれた成分は変化する．",
       "source": {
         "path": "lectures/COMM/12-supplement.tex",
-        "blob_sha": "4ca9934ad0ad94947cf98c20326747b790948d37",
+        "blob_sha": "9152223f7553cc7ea0b9c39dbf09d59c2283b9cc",
         "first_line": 10,
         "last_line": 11
       },
@@ -4997,20 +5002,21 @@
       "lecture": 12,
       "number": "12.19",
       "kind": "問",
-      "title": "零因子と素イデアル回避",
+      "title": "零因子とprime avoidance lemma",
       "environment": "statement",
       "status": "draft_pending_semantic_review",
-      "full_tex": "\\statement{問}{（零因子と素イデアル回避）} Noether環で零因子でない元を一つも含まないイデアルは，ある随伴素イデアルに含まれることを示せ．",
+      "full_tex": "\\statement{問}{（零因子とprime avoidance lemma）} Noether環で零因子でない元を一つも含まないイデアルは，ある随伴素イデアルに含まれることを示せ．",
       "statement_tex": "Noether環で零因子でない元を一つも含まないイデアルは，ある随伴素イデアルに含まれることを示せ．",
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/COMM/12-supplement.tex",
-        "blob_sha": "4ca9934ad0ad94947cf98c20326747b790948d37",
+        "blob_sha": "9152223f7553cc7ea0b9c39dbf09d59c2283b9cc",
         "first_line": 12,
         "last_line": 12
       },
       "prior_knowledge_ids": [],
-      "formal_status": "not_individually_reconciled"
+      "formal_status": "not_individually_reconciled",
+      "previous_title": "零因子と素イデアル回避"
     },
     {
       "id": "COMM-D-12.20",
@@ -6557,16 +6563,8 @@
   "prior_reference_audit": "audited corrections and explicit RING/LIN2 refs expanded; remaining implicit dependencies and itemwise semantic/formal alignment pending",
   "development_diagnostic": "not_run",
   "pdf_review": {
-    "status": "revision_002_built_visual_overview_passed_pending_full_audits",
-    "source_commit": "35c86dc914673655bbdf3b283e46cc536a47e3b8",
-    "run_id": 48861298756,
-    "artifact_id": 16563040728,
-    "remote_conclusion": "success",
-    "pages": 39,
-    "paper": "A4",
-    "pdf_blob_sha": "549563e8c4a59cd3dd311af46c48edd26c8b00ee",
-    "sha256": "cb2d3cf23335aa83a888c470883934c1745b9d66ac6f3a4a666448c7cac6b41f",
-    "notes": "All 37 TeX source blobs in actual downloaded artifact equal ledger and branch tree; all 39 rendered pages visually inspected as contact sheets; all fonts embedded; no overfull/underfull, missing-character, undefined reference in log; font-size substitution warnings remain. Full mathematical and Lean audit pending."
+    "status": "naming_revision_candidate_pending_pdf_inspection",
+    "previous_pdf": "verification/pdf-candidates/COMM-revision-002.pdf"
   },
   "revision": {
     "previous_total": 242,
@@ -6630,5 +6628,55 @@
       "COMM-W-14.21",
       "COMM-Q-14.22"
     ]
+  },
+  "naming_revision": {
+    "source_commit": "0b0d441fbc27da3b587122e54e6fddf1ad2d79ec",
+    "changes": [
+      [
+        "COMM-T-1.6",
+        "素イデアル回避",
+        "prime avoidance lemma"
+      ],
+      [
+        "COMM-C-8.11",
+        "Krullの共通部分定理",
+        "Krull intersection theorem"
+      ],
+      [
+        "COMM-T-10.3",
+        "lying-over",
+        "lying-over theorem"
+      ],
+      [
+        "COMM-T-10.4",
+        "going-up",
+        "going-up theorem"
+      ],
+      [
+        "COMM-T-10.5",
+        "比較不能性",
+        "incomparability theorem"
+      ],
+      [
+        "COMM-Q-12.19",
+        "零因子と素イデアル回避",
+        "零因子とprime avoidance lemma"
+      ]
+    ],
+    "previous_ledger_blob": "7e4c7dcbc31f06803892e928d4a6ce5c3e49287d",
+    "previous_pdf_review": {
+      "status": "revision_002_built_visual_overview_passed_pending_full_audits",
+      "source_commit": "35c86dc914673655bbdf3b283e46cc536a47e3b8",
+      "run_id": 48861298756,
+      "artifact_id": 16563040728,
+      "remote_conclusion": "success",
+      "pages": 39,
+      "paper": "A4",
+      "pdf_blob_sha": "549563e8c4a59cd3dd311af46c48edd26c8b00ee",
+      "sha256": "cb2d3cf23335aa83a888c470883934c1745b9d66ac6f3a4a666448c7cac6b41f",
+      "notes": "All 37 TeX source blobs in actual downloaded artifact equal ledger and branch tree; all 39 rendered pages visually inspected as contact sheets; all fonts embedded; no overfull/underfull, missing-character, undefined reference in log; font-size substitution warnings remain. Full mathematical and Lean audit pending."
+    },
+    "mathematical_content_unchanged": true,
+    "knowledge_ids_unchanged": true
   }
 }
