@@ -66,6 +66,12 @@
    - **成果物を取得する具体的な経路（実証済み）：** GitHub連携でリポジトリの Actions runs を event=push で絞り、`Build lecture PDFs` の成功run IDを取得する。そのrunのジョブ・ログおよび `lecture-pdfs` artifact IDを取得し、GitHub連携の `download_workflow_artifact` でZIPをダウンロードする。ZIPは実行環境の `/mnt/data/` に配置される場合があるので、実在確認して対象PDFを展開する。`git hash-object` と公開PDFのblob SHAを比較し、`pdfinfo`、`pdffonts`、`pdftotext`、`pdftoppm` で検査する。この経路は2026年12月5日のLIN2制作で成功しており、公開URLへの直接接続が失敗した場合も必ず試す。
 6. **失敗報告の条件。** 作業不能と報告するときは、試した経路、実際のエラーまたは権限制約、完了した工程、未完了の工程、残された具体的な実行方法を記載する。一つの手段の失敗だけで作業を中止しない。確認していない環境・コマンドの成功や公開完了を断定しない。
 
+## 特別講義
+
+通常の学期別カリキュラムとは独立した講義レジュメ。通常科目の科目数・講義数・先修関係には算入しない。確認版は正式完成版と区別する。
+
+- [非線型積分汎関数の表現論（SPECIAL-001・改訂確認版・A4・21頁・全15回）](docs/pdf-special/Nonlinear_integral_functionals.pdf) — [掲載記録](verification/drafts/SPECIAL-001-publication.md)。形式検証・独立査読・知識台帳同期は未完。
+
 ## 公開レジュメ
 
 - [数値解析学（第2稿・精査増補確認版・A4・37頁・全15回）](docs/pdf-revised/NUM.pdf) — [原稿](lectures/NUM/main.tex) — [Mathematica実習15本](lectures/NUM/labs) — [精査記録](verification/drafts/NUM-review-003.md)。175知識項目、20計算実験。Wolfram・Lean実行検証および独立査読未完、正式完成版ではない。
