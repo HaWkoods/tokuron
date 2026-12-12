@@ -1,0 +1,58 @@
+\lecture{総合応用：境界値問題と差分法}
+最後に，誤差解析，線形系，数値微分を組み合わせて物理モデルを解く．長さ1の細い棒の定常温度（端点温度を基準として0とする）を考える．熱伝導係数を1とし，内部の発熱を $f(x)$ とすると，一次元の定常モデルは
+\[
+ -u''(x)=f(x),\quad 0<x<1,\qquad u(0)=u(1)=0
+\]
+である．ここではこの境界値問題自体を数学的なモデルとして扱い，偏微分方程式論の知識は前提にしない．
+\statement{定義}{（有限差分法）}$h=1/n,\ x_i=ih$ とし，$U_i\approx u(x_i)$ に対して
+\[
+ \frac{-U_{i-1}+2U_i-U_{i+1}}{h^2}=f(x_i)
+ \quad(i=1,\ldots,n-1),\qquad U_0=U_n=0
+\]
+を解く．$n\ge2$ とする．第11回の中心二階差分を用いた．
+\statement{命題}{}上の係数行列 $A=h^{-2}\operatorname{tridiag}(-1,2,-1)$ は正定値である．
+\proofhead 任意の内部ベクトル $v=(v_1,\ldots,v_{n-1})$ に $v_0=v_n=0$ を追加すると
+\[
+ v^tAv=h^{-2}\sum_{i=1}^{n}(v_i-v_{i-1})^2.
+\]
+右辺は $v=0$ のときに限り零である．よって行列は正則で，差分方程式は一意な解を持つ．疎行列として記憶すれば非零成分数は $O(n)$ である．\proofend
+\statement{補題}{（離散最大値原理）}$w_0,w_n\ge0$ とし，内部で $-w_{i-1}+2w_i-w_{i+1}\ge0$ を満たすなら $w_i\ge0$ である．
+\proofhead 負の最小値を内部の $i$ で取ったとする．両隣は $w_i$ 以上なので差分の左辺は0以下である．仮定と合わせると両隣も同じ最小値となる．この議論を隣へ繰り返せば端点も負になり矛盾する．\proofend
+\statement{定理}{（境界値問題の差分誤差）}真の解 $u\in C^4([0,1])$ が存在すると仮定し，$M_4=\max|u^{(4)}|$ とする．厳密演算で得られる差分解について
+\[
+ \max_i|U_i-u(x_i)|\le \frac{M_4h^2}{96}
+\]
+が成り立つ．
+\proofhead 第11回より真値列に差分作用素を適用した結果と $f(x_i)$ の差は $M_4h^2/12$ 以下である．誤差列 $e_i=U_i-u(x_i)$ は端点で0，内部で $|(Ae)_i|\le\eta=M_4h^2/12$ を満たす．$\phi_i=x_i(1-x_i)/2$ とおけば $\phi_0=\phi_n=0$ かつ $A\phi=1$．従って $\eta\phi\pm e$ は離散最大値原理の仮定を満たす．よって $|e_i|\le\eta\phi_i\le\eta/8$ となり結論を得る．\proofend
+\statement{例題}{（一定発熱）}$f(x)=2$ とすると厳密解は $u(x)=x(1-x)$ である．四階導関数が零なので差分解は厳密演算では節点上で真値と一致する．
+\statement{例題}{（位置により異なる発熱）}$f(x)=\pi^2\sin(\pi x)$ とすると $u(x)=\sin(\pi x)$ である．
+\solutionhead $M_4=\pi^4$ であるから $h=1/20$ なら誤差上界は $\pi^4/(96\cdot400)$．数値解の曲線と真値を比較するとともに，分割数を2倍にしたとき最大誤差が概ね1/4になることを確認する．行列の残差だけでなく，離散化前の問題に対する誤差を評価する．\proofend
+
+\statement{例題}{（Mathematica実習）}以下を実行し，理論と比較せよ．
+\begin{verbatim}
+ClearAll[heat,grid,mat,rhs,v,rows,pts,sol,x,u];
+heat[n_Integer] := Module[{h=1/n,grid,mat,rhs,v},
+ grid=N[Range[n-1] h,40];
+ mat=SparseArray[{Band[{1,1}]->2,
+  Band[{1,2}]->-1,Band[{2,1}]->-1},{n-1,n-1}]/h^2;
+ rhs=N[Pi^2 Sin[Pi grid],40];
+ v=LinearSolve[N[mat,40],rhs];
+ {Transpose[{N[Range[0,n] h,40],Join[{0},v,{0}]}],
+  Norm[mat.v-rhs,Infinity]}];
+rows=Table[Module[{ans=heat[n],p,err},
+ p=ans[[1]];
+ err=Max[Abs[p[[All,2]]-Sin[Pi p[[All,1]]]]];
+ {n,err,N[Pi^4/(96 n^2)],ans[[2]]}],
+ {n,{10,20,40,80,160}}];
+Print[TableForm[rows]];
+pts=heat[20][[1]];
+Print[Show[Plot[Sin[Pi x],{x,0,1}],
+ ListLinePlot[pts,PlotStyle->Red]]];
+sol=NDSolveValue[{-u''[x]==Pi^2 Sin[Pi x],
+ u[0]==0,u[1]==0},u,{x,0,1}];
+Print[{sol[1/2],1}];
+\end{verbatim}
+\solutionhead \verb|SparseArray| は零成分を明示せずに行列を表現する．\verb|Band[{1,2}]| は第1行第2列から始まる上側の対角線，\verb|Band[{2,1}]| は下側の対角線を指定する．\verb|LinearSolve| で差分方程式を解く．表の列は分割数，節点最大誤差，理論上界，線形系残差である．小さい残差と小さい離散化誤差は別の性質であり，両方を確かめる必要がある．\verb|NDSolveValue| は境界条件を含めた参照計算として用いる．\proofend
+\statement{問}{（総合実習）}発熱分布 $f(x)=1+10\exp(-100(x-1/3)^2)$ の場合を計算せよ．$n=20,40,80,160$ で近似解を比較し，温度が最大となる位置と温度を推定せよ．細分後の解との比較だけで厳密誤差が保証されるわけではないことにも言及せよ．
+\statement{問}{}非零境界条件 $u(0)=a,u(1)=b$ の場合を扱う．差分方程式の右辺をどう変更するか導き，既知の一次関数を差し引いて誤差定理が適用できることを示せ．
+\statement{問}{（レポート）}この科目で扱った算法から一つを選び，具体的な応用問題を定式化せよ．自作算法と組込み関数を比較し，精度，計算量，条件数または安定性のうち関連する二つ以上を評価すること．使用したコード・入力・精度・刻み幅・参照値を記録し，結果を再現できるようにせよ．

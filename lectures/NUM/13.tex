@@ -1,0 +1,48 @@
+\lecture{Euler法と常微分方程式の数値解}
+自然科学や経済のモデルは時間発展 $y'=f(t,y)$ として与えられることが多い．解を陽に求められない場合にも，微分方程式を有限個の差分関係に置き換えて時間を進める．
+\statement{定義}{（初期値問題の離散化）}$y'=f(t,y),y(a)=y_0$ の解 $y(t)$ が $[a,b]$ に存在するとする．$t_k=a+kh,\ h=(b-a)/n$ とし，各 $t_k$ での近似値を $Y_k$ と書く．真値 $y(t_k)$ と近似値 $Y_k$ は区別する．
+\statement{定義}{（陽的Euler法）}
+\[
+ Y_{k+1}=Y_k+h f(t_k,Y_k),\qquad Y_0=y_0
+\]
+を計算する．前進差分 $D_h^+ y(t_k)\approx y'(t_k)$ によって微分方程式を置き換えたものと解釈できる．
+\statement{定義}{（局所誤差と大域誤差）}局所誤差を $\tau_k=y(t_{k+1})-y(t_k)-h f(t_k,y(t_k))$ と定める．大域誤差を $e_k=y(t_k)-Y_k$ とする．局所誤差を $h$ で割った量を定義とする流儀もあるが，本稿では一歩の誤差そのものを用いる．
+\statement{定理}{（Euler法の大域誤差）}$f$ が真値と計算点を含む範囲で第2変数について一様にLipschitz定数 $L$ を持ち，$\sup_t\|y''(t)\|\le M$ とする．$Y_0=y_0$ なら $L>0$ の場合
+\[
+ \|e_k\|\le \frac{Mh}{2L}(e^{L(t_k-a)}-1),
+\]
+$L=0$ の場合 $\|e_k\|\le Mh(t_k-a)/2$ である．
+\proofhead Taylorの積分余項（成分ごとの微分積分学の公式）から $\|\tau_k\|\le Mh^2/2$．差分式と真値の式を引くと
+\[
+ \|e_{k+1}\|\le(1+hL)\|e_k\|+Mh^2/2.
+\]
+初期誤差は零なので幾何級数を足し，$L>0$ では
+$\|e_k\|\le Mh((1+hL)^k-1)/(2L)$．$1+s\le e^s$ を使えば結論を得る．$L=0$ の場合は $kMh^2/2$ を得る．従って固定時間区間では $O(h)$ の収束である．ODE2-C-1.4 の連続依存性の離散的類似とみなせる．\proofend
+\statement{例題}{（冷却モデル）}室温 $20$ 度に置いた初期温度 $80$ 度の物体が $T'=-0.1(T-20)$ に従うとする（時間は分）．
+\solutionhead 真値は $T(t)=20+60e^{-t/10}$．Euler法で $h=1$ とすれば $T_k=20+60(0.9)^k$．20分後は $20+60(0.9)^{20}$ となる．真値と比較し，$h$ を半分にした場合に誤差がどう変化するか調べる．このモデルは熱の交換が温度差に比例するという仮定のもとでの計算であり，実測値との一致は別に検証する必要がある．\proofend
+\statement{例題}{}$y'=-2y,y(0)=1$ にEuler法を適用すると $Y_k=(1-2h)^k$．
+\solutionhead 真値は減衰するが $h>1$ では近似値の絶対値が増加する．$h=1$ では符号が交互に変わり減衰しない．従って真の微分方程式の安定性だけでは数値解の安定性を保証できない．第14回でこの条件を一般化する．\proofend
+
+\statement{例題}{（Mathematica実習）}以下を実行し，理論と比較せよ．
+\begin{verbatim}
+ClearAll[euler,f,exact,pts,rows,sol,t,temp];
+euler[f_,{a_,b_},y0_,n_Integer] :=
+ Module[{h=(b-a)/n,y=N[y0],j,ans},
+ ans=ConstantArray[0,n+1]; ans[[1]]=y;
+ Do[y=y+h f[a+j h,y]; ans[[j+2]]=y,{j,0,n-1}];
+ Transpose[{Table[a+j h,{j,0,n}],ans}]];
+f[t_,y_] := -(y-20)/10;
+exact[t_] := 20+60 Exp[-t/10];
+pts=euler[f,{0,20},80,20];
+Print[Show[Plot[exact[t],{t,0,20}],
+ ListLinePlot[pts,PlotStyle->Red]]];
+rows=Table[{20/n,Abs[Last[euler[f,{0,20},80,n]][[2]]
+ -N[exact[20]]]}, {n,{10,20,40,80,160}}];
+Print[TableForm[rows]];
+sol=NDSolveValue[{temp'[t]==-(temp[t]-20)/10,
+ temp[0]==80},temp,{t,0,20}];
+Print[{sol[20],N[exact[20]]}];
+\end{verbatim}
+\solutionhead \verb|euler| は時刻と近似値を組にしたリストを返す．関数 $f$ は時刻と状態の二引数を持つ．\verb|NDSolveValue| は微分方程式と初期条件から数値解を関数として返す．\verb|temp'[t]| は導関数，\verb|==| は方程式，\verb|temp[0]==80| は初期条件である．出力を \verb|sol[20]| のように評価できる．この組込み算法は自作Euler法と同じ内部処理を行うと仮定してはならない．\proofend
+\statement{問}{}冷却例で温度が $30$ 度を下回る最初の時刻をEuler法の表から推定し，厳密解から求めた時刻と比較せよ．
+\statement{問}{}$y'=y(1-y/100),\ y(0)=10$ のロジスティックモデルを数値的に解け．刻み幅を大きくした場合に負値や100を超える値が発生するか検討せよ．

@@ -1,0 +1,43 @@
+% !TeX program = pLaTeX
+\documentclass[a4paper,11pt,nomag,dvipdfmx]{jsarticle}
+\input{../../tex/tokuron-preamble.tex}
+\usepackage{lmodern}
+\renewcommand{\lecture}[1]{\par\Needspace{7\baselineskip}\section{#1}}
+\raggedbottom
+\tokuronheader{数値解析学}
+\title{数値解析学\\\large 学部3年次前期・全15回（応用・Mathematica実習重視の初稿確認版）}
+\author{特論}
+\date{2026年12月12日}
+\begin{document}
+\maketitle
+\noindent\textbf{前提科目}\quad 微分積分学II，線形代数学II，常微分方程式論II，解析学I（カリキュラム上の前提．本稿では解析学I固有の未確立な知識を仮定しない）．
+
+\noindent\textbf{到達目標}\quad 誤差・条件数・収束・安定性の数学的意味を理解し，方程式・線形系・補間・微分積分・常微分方程式の数値解法を応用問題に適用できるようにする．
+
+\noindent\textbf{実習の方法}\quad Mathematicaの新規ノートブックを用い，第1回の入力方法から順に進む．各回のコードは対応する \texttt{labs/NN.wl} にも保存する．自作算法と組込み関数を比較し，入力，計算精度，停止条件，誤差，計算量を記録する．高精度の数値を厳密値と混同しない．
+
+\noindent 本稿は初稿確認版である．現環境にWolframカーネルおよびLean実行環境がないため，Mathematicaコードの実行検査，全項目の形式検証・独立数学査読は未完了である．
+\begingroup\footnotesize\tableofcontents\endgroup
+\clearpage
+\input{01.tex}
+\input{02.tex}
+\input{03.tex}
+\input{04.tex}
+\input{05.tex}
+\input{06.tex}
+\input{07.tex}
+\input{08.tex}
+\input{09.tex}
+\input{10.tex}
+\input{11.tex}
+\input{12.tex}
+\input{13.tex}
+\input{14.tex}
+\input{15.tex}
+\begin{thebibliography}{9}
+\bibitem{FNC} T. A. Driscoll and R. J. Braun, \textit{Fundamentals of Numerical Computation}, \url{https://fncbook.com/}.
+\bibitem{NW} J. Nocedal and S. J. Wright, \textit{Numerical Optimization}, Springer, 1999, \S2.2, \S10.1.
+\bibitem{WL} Wolfram Research, Wolfram Language Documentation, \url{https://reference.wolfram.com/language/}（Notebooks, Numerical Calculations, WorkingPrecision, FindRoot, LinearSolve, LeastSquares, QRDecomposition, Interpolation, NIntegrate, NDSolveValue）．
+\bibitem{Mathlib} Mathlib4, 固定版のソースと対応宣言は制作記録に記載．
+\end{thebibliography}
+\end{document}
