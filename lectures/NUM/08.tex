@@ -1,0 +1,58 @@
+\lecture{固有値の数値計算}
+振動の固有周波数，反復系の長期挙動，データの主成分は固有値・固有ベクトルによって記述できる．大きな行列に対して特性多項式を直接求めることは，計算量・条件の点で不利な場合がある．
+\statement{定義}{（べき乗法）}非零ベクトル $v_0$ を選び，
+\[
+ v_{k+1}=\frac{Av_k}{\|Av_k\|_2}
+\]
+を計算する．各段階で $Av_k\ne0$ と仮定する．
+\statement{定理}{}実対称行列 $A$ の固有値を $|\lambda_1|>|\lambda_2|\ge\cdots\ge|\lambda_n|$ とし，単位固有ベクトル $q_i$ を取る．$v_0$ の $q_1$ 成分が非零なら，べき乗法の方向は $q_1$ の張る直線に収束する．
+\proofhead $v_0=\sum_i c_iq_i$ と書けば
+\[
+ \frac{A^kv_0}{c_1\lambda_1^k}
+ =q_1+\sum_{i=2}^n\frac{c_i}{c_1}
+             (\lambda_i/\lambda_1)^kq_i.
+\]
+右辺の第2項のノルムは $C(|\lambda_2/\lambda_1|)^k$ 以下．よって正規化した方向は支配固有ベクトルの方向に近づく．$\lambda_1<0$ なら符号が反転し得るので，ベクトルそのものの収束とは区別する．\proofend
+\statement{定義}{（Rayleigh商）}実対称行列に対し非零 $v$ のRayleigh商を
+\[
+ R_A(v)=\frac{v^tAv}{v^tv}
+\]
+とする．固有ベクトルではその固有値に等しい．
+\statement{命題}{}上の定理の仮定で，$R_A(v_k)$ は $\lambda_1$ に収束する．その誤差は $O((|\lambda_2/\lambda_1|)^{2k})$ である（$\lambda_2=0$ なら一反復以降は正確）．
+\proofhead 単位ベクトル $v=\sum_i d_iq_i$ なら $R_A(v)=\sum_i\lambda_i d_i^2$．$\sum_i d_i^2=1$ より
+\[
+ R_A(v)-\lambda_1=\sum_{i>1}(\lambda_i-\lambda_1)d_i^2.
+\]
+定理の展開によって $d_i=O((|\lambda_2/\lambda_1|)^k)$（$i>1$）であるから評価を得る．\proofend
+\statement{命題}{（固有値残差の評価）}実対称行列 $A$ と単位ベクトル $v$，実数 $\mu$ に対し，ある固有値 $\lambda_i$ が
+\[
+ |\mu-\lambda_i|\le\|Av-\mu v\|_2
+\]
+を満たす．
+\proofhead 正規直交固有基底で $v=\sum_i d_iq_i$ とおけば残差ノルムの二乗は $\sum_i(\lambda_i-\mu)^2d_i^2$．これは $\min_i|\lambda_i-\mu|^2$ 以上である．この評価はどの固有値に近いかまでは保証しない．\proofend
+\statement{例題}{（2つの質点の振動）}同じ質量1の2質点の変位が $x''=-Ax$，$A=\left(\begin{smallmatrix}2&-1\\-1&2\end{smallmatrix}\right)$ を満たすとする．
+\solutionhead 固有値は $1,3$，固有方向は $(1,1)^t,(1,-1)^t$ である．振動モード $x(t)=q\cos(\omega t)$ を代入すると $Aq=\omega^2q$，固有角周波数は $1,\sqrt3$．べき乗法では絶対値最大の固有値 $3$ に近づく．初期値が $(1,1)^t$ だけならこの方向は得られない．\proofend
+\statement{命題}{（逆反復法）}$A-\sigma I$ が正則で，$\sigma$ からの距離が最小の固有値が単純かつ他より厳密に近いとする．$(A-\sigma I)^{-1}$ のべき乗法によってその固有方向を求められる（初期値の該当固有成分は非零とする）．
+\proofhead 固有ベクトルは変わらず，固有値は $(\lambda_i-\sigma)^{-1}$ となる．前の定理を適用する．各反復では逆行列を作らず $(A-\sigma I)w=v$ を解く．\proofend
+
+\statement{例題}{（Mathematica実習）}次のコードを実行し，数値結果と理論を比較せよ．
+\begin{verbatim}
+ClearAll[mat,step,ray,seq,rows,invstep,vec];
+mat={{2.,-1.},{-1.,2.}};
+step[v_] := Normalize[mat.v];
+ray[v_] := (v.mat.v)/(v.v);
+seq=NestList[step,Normalize[{2.,1.}],14];
+rows=Table[{k,ray[seq[[k+1]]],
+ Norm[mat.seq[[k+1]]-ray[seq[[k+1]]] seq[[k+1]]]},
+ {k,0,14}];
+Print[TableForm[rows]];
+Print[Eigenvalues[mat]];
+Print[ListLogPlot[rows[[All,{1,3}]],Joined->True]];
+invstep[v_] := Normalize[
+ LinearSolve[mat-0.8 IdentityMatrix[2],v]];
+vec=Last[NestList[invstep,Normalize[{2.,1.}],10]];
+Print[{vec,ray[vec]}];
+\end{verbatim}
+\solutionhead \verb|Normalize| は非零ベクトルを単位ノルムにする．\verb|Eigenvalues| の出力順序は数学的な大小順を意味するとは限らないので数値と残差で比較する．\verb|IdentityMatrix| は単位行列．逆反復は $\sigma=0.8$ に最も近い固有値 $1$ を求める実験である．初期値に該当固有成分があることを確認せよ．\proofend
+\statement{問}{}行列を $\operatorname{diag}(1,0.99)$ と $\operatorname{diag}(1,0.1)$ に変え，同じ初期値で収束の速さを比較せよ．
+\statement{問}{}行列 $A=\operatorname{diag}(1,-1)$ のべき乗法で方向が収束しない例を示せ．支配固有値の厳密な絶対値の差が必要な理由を説明せよ．
