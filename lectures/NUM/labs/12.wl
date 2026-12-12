@@ -28,7 +28,7 @@ adapt[f_,a_,b_,tol_,depth_Integer] := Module[
  right=adapt[f,m,b,tol/2,depth-1];
  If[left===$Failed||right===$Failed,$Failed,left+right]];
 f[x_] := Exp[-400 (x-3/10)^2];
-ans=adapt[f,0.,1.,10^-8,20];
+ans=adapt[f,N[0,40],N[1,40],10^-8,20];
 ref=NIntegrate[f[x],{x,0,1},WorkingPrecision->40];
 Print[{ans,ref}];
 If[ans=!=$Failed,Print[Abs[ans-ref]]];

@@ -40,6 +40,8 @@ qrsol=LinearSolve[rn,qn.N[rhs]];
 Print[{beta,qrsol,LinearSolve[Transpose[mat].mat,
  Transpose[mat].rhs]}];
 Print[Transpose[mat].(rhs-mat.beta)];
+Print[{Dimensions[qn],Dimensions[rn],
+ Norm[ConjugateTranspose[qn].rn-N[mat]]}];
 pred[t_] := beta[[1]]+beta[[2]] t;
 Print[Show[ListPlot[data,PlotStyle->Red],
  Plot[pred[t],{t,0,3}],PlotRange->All]];

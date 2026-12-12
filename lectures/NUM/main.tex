@@ -2,10 +2,13 @@
 \documentclass[a4paper,11pt,nomag,dvipdfmx]{jsarticle}
 \input{../../tex/tokuron-preamble.tex}
 \usepackage{lmodern}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\newcommand{\labfigure}[2]{\par\Needspace{13\baselineskip}\begin{center}#1\par\small #2\end{center}}
 \renewcommand{\lecture}[1]{\par\Needspace{7\baselineskip}\section{#1}}
 \raggedbottom
 \tokuronheader{数値解析学}
-\title{数値解析学\\\large 学部3年次前期・全15回（応用・Mathematica実習重視の初稿確認版）}
+\title{数値解析学\\\large 学部3年次前期・全15回（応用・Mathematica実習重視の第2稿・精査増補確認版）}
 \author{特論}
 \date{2026年12月12日}
 \begin{document}
@@ -16,7 +19,7 @@
 
 \noindent\textbf{実習の方法}\quad Mathematicaの新規ノートブックを用い，第1回の入力方法から順に進む．各回のコードは対応する \texttt{labs/NN.wl} にも保存する．自作算法と組込み関数を比較し，入力，計算精度，停止条件，誤差，計算量を記録する．高精度の数値を厳密値と混同しない．
 
-\noindent 本稿は初稿確認版である．現環境にWolframカーネルおよびLean実行環境がないため，Mathematicaコードの実行検査，全項目の形式検証・独立数学査読は未完了である．
+\noindent 本稿は第2稿・精査増補確認版である．現環境にWolframカーネルおよびLean実行環境がないため，Mathematicaコードの実行検査，全項目の形式検証・独立数学査読は未完了である．
 \begingroup\footnotesize\tableofcontents\endgroup
 \clearpage
 \input{01.tex}
