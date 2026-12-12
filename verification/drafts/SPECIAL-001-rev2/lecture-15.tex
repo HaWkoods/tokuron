@@ -1,0 +1,41 @@
+\lecture{古典から近年の研究へ}
+\noindent\textbf{1. 古典理論の位置付け}\quad Daniellの線型積分論 \cite{daniell} は正値線型汎関数を測度と結び付ける。Mazurの空間間の対応 \cite{mazur} は冪写像によって指数を変更する。Rockafellar \cite{rock68,rock71} は凸共役と積分汎関数を結び付け，共役・劣微分を点ごとの凸解析に還元する。これらは別の役割を担うが，第2，3，5，9回の表示によって接続される。
+\par\medskip
+\noindent\textbf{2. 近年のBanach関数空間論}\quad Lorist--Nieraeth (2024) \cite{lorist24} は，Banach関数空間の定義において伝統的な局所積分条件より柔軟なsaturation条件を用い，associate spaceやFatou性との関係を整理している。第13回の証明は局所積分条件を課した標準形であり，その論文の全一般性を証明したものではない。同著者の2024年の別論文 \cite{extrap} は，重み付きLebesgue空間での有界性と非重み付き空間でのコンパクト性を出発点に，より一般のBanach関数空間上のコンパクト性を導く外挿理論を研究する。ノルムの重み表示だけでは作用素に関する結論が自動的に従わず，重みの種類や凸性・凹性の条件が重要である。
+\par\medskip
+\noindent\textbf{3. 積分と最適化の交換則}\quad Bùi--Combettes \cite{bui} の論文（2023年preprint，2024年公開の雑誌版）は，normal integrandとcompliant spaceの条件の下で，積分と下限の交換を体系化する。第9回の証明で行った可算個の候補から可測に選ぶ操作は，この理論の初等的な場合である。論文のTheorem 5.1は，所定の仮定の下で
+\[
+ \inf_{u\in\mathcal U}\int_X \varphi(x,u(x))\dd\mu
+ =\int_X\inf_{v\in V}\varphi(x,v)\dd\mu
+\]
+を与える。ここで $V$ は適切な位相線型空間，$\mathcal U$ は十分な可測な局所的選択を含む関数空間である。この式には可測性と基準となる有限正部分の積分等の仮定があるため，任意の $\mathcal U$ に適用できるわけではない。この論文ではさらに凸共役，劣微分，Moreau包絡，近接作用素への応用を扱う。例えばHilbert空間 $L^2$ 上で第9回の有限凸非負被積分関数については，点ごとの厳密凸最小化
+\[
+ \operatorname{prox}_{\lambda I_\phi}(f)(x)
+ =\arg\min_{t\in\R}\left\{\phi(x,t)+\frac{|t-f(x)|^2}{2\lambda}\right\}
+\]
+が成立する。実際，有理数候補から最小値に近づく可測選択を作り，厳密凸性の二次評価により最小点へ点ごとに収束させる。偶性と凸性から最小点は $|t|\le |f(x)|$ を満たし，$L^2$ に属する。積分を取れば全体の最小化問題の解となる。
+\par\medskip
+\noindent\textbf{4. 非凸・非滑らかな積分汎関数}\quad Evgenievの2026年12月7日付preprint \cite{evgeniev} は，Lebesgue空間上のnormal integrandに対するClarke--Rockafellar劣微分を，点ごとの劣微分の可測な選択による積分表示と関連付ける。有限指数の積空間や一定の追加条件を課した $L^\infty\times L^1$ を扱い，局所Lipschitz型仮定などの下で厳密な交換則を与える。これは第10回の凸劣微分の公式を非凸・非滑らかな状況で考える方向である。一般の非凸汎関数を凸共役の二重適用で回復することはできず，非凸理論には別の微分概念が必要となる。ここでは論文の主張の位置付けのみを述べ，その一般定理の証明は扱わない。査読状況は未確認である。
+\par\medskip
+\noindent\textbf{5. まとめ}\quad 元の問題には三つの異なる解答がある。
+\begin{align*}
+ \norm f_p&=\sup_{w\ge0,\,\norm w_q\le1}\norm f_{L^1(w\mu)},\\
+ \frac1p\norm f_p^p&=\sup_{g\in L^q}\left(\int fg\dd\mu-\frac1q\norm g_q^q\right),\\
+ \norm f_p^p&=\norm{M_{p,1}(f)}_1.
+\end{align*}
+第一式は線型空間とノルムの構成，第二式は非線型汎関数とその微分・最適化，第三式は位相・完備性の移送に適している。第一式はLorentz--Luxemburgの定理，第二式はRockafellarの凸積分汎関数論へ一般化される。研究上はこれらを混同せず，保存される構造を明確にすることが重要である。
+\st{問}{研究への入口} ノルム表示に使う重みの族を縮小してもノルムを回復できるための条件を考えよ。例えば $L^q$ が可分の場合に可算稠密な重み族が使えることを示せ。
+\st{問}{非凸性} $F(u)=\min\{(u-1)^2,(u+1)^2\}$ on $\R$ の二重共役が $F$ と異なることを示せ。凸共役による表現の限界を説明せよ。
+\needspace{6\baselineskip}\subsection*{統一的な到達点と今後の課題}
+\st{命題}{ノルムを回復する最小の情報} $F:L^0_+\to[0,\infty]$ が定理\ref{th:positivefenchel}の条件を満たし，さらに正斉次であるとする。すると罰則 $c_F(w)$ は0または $+\infty$ であり，
+\[
+ F(f)=\sup_{w\in K_F}\int fw\dd\mu,
+ \quad K_F=\{w\in\mathcal W:\int uw\dd\mu\le F(u)\ (u\in L^0_+)\}.
+\]
+\pf $w\in K_F$ なら $c_F(w)=0$。逆に $F(u)<\infty$ かつ $\int uw>F(u)$ なら切断 $u_n$ を用いて有限積分を持つ候補の不等式を厳密にできる。正斉次性により $cu_n$（$c\to\infty$）を代入すると $c_F(w)=\infty$。定理\ref{th:positivefenchel}から結論を得る。\qe
+\st{例}{凸性と単調連続性がともに必要な理由} $F(f)=\min(1,\int f\dd\mu)$ は単調で下から連続だが凸でないので，アフィン積分の上限にはならない。逆に $\ell^\infty_+$ 上の $F(f)=\limsup_n f(n)$ は凸かつ単調だが，有限台の指示関数列が1に増加するとき $F$ は0のままである。従って可算加法的測度による非負アフィン積分の上限としては表現できない。これらは Daniell--Stone の線型の場合の条件に対応する障害である。
+\st{問}{非局所的正斉次汎関数} $F(f)=\sup_n \int f w_n\dd\mu$ について $K_F$ が元の重み族より大きい場合の例を作れ。特に凸結合を追加しても上限が変わらないことを示せ。
+
+\medskip
+\noindent\textbf{学習の到達点}\quad 第2回のノルム表示は第6回の完備性と第13回の一般関数ノルムへつながる。第3回の罰則付き表現は第8回で抽象的な単調凸汎関数の特徴付けとなり，第9回の局所的被積分関数の共役計算を与える。第5回の Mazur写像は第13回の凸化にも拡張できる。第10回の定量的評価は，これらの表現が単なる記号の変換に留まらず，空間の幾何学と変分問題の誤差評価にも有効であることを示す。なお一般の非凸汎関数，作用素の外挿および非可換積分は本講義の証明範囲外とする。
+

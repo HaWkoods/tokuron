@@ -70,7 +70,7 @@
 
 通常の学期別カリキュラムとは独立した講義レジュメ。通常科目の科目数・講義数・先修関係には算入しない。確認版は正式完成版と区別する。
 
-- [非線型積分汎関数の表現論（SPECIAL-001・改訂確認版・A4・21頁・全15回）](docs/pdf-special/Nonlinear_integral_functionals.pdf) — [掲載記録](verification/drafts/SPECIAL-001-publication.md)。形式検証・独立査読・知識台帳同期は未完。
+- [非線型積分汎関数の表現論（SPECIAL-001・第2稿精査増補確認版・A4・34頁・全15回）](docs/pdf-special/Nonlinear_integral_functionals-rev2.pdf) — [旧版](docs/pdf-special/Nonlinear_integral_functionals.pdf) — [原稿](verification/drafts/SPECIAL-001-rev2/main.tex) — [精査記録](verification/drafts/SPECIAL-001-rev2/review.md) — [知識台帳](registry/knowledge/SPECIAL-001.json)。旧98項目の番号を維持し、63項目増補（全161項目・演習35問）。全項目の形式検証・独立査読・意味依存監査は未完。正式完成版ではない。
 
 ## 公開レジュメ
 

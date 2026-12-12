@@ -1,0 +1,52 @@
+\lecture{凸汎関数の一般的表現}
+\st{定義}{共役汎関数} 実Banach空間 $E$ の proper 汎関数 $F:E\to(-\infty,\infty]$ に対し
+\[
+ F^*(\ell)=\sup_{u\in E}\{\ell(u)-F(u)\},\qquad \ell\in E^*
+\]
+と定める。$F^*$ は凸かつ弱*下半連続である（連続アフィン関数の上限として）。
+\st{定理}{Fenchel--Moreauの定理} $F$ が proper な下半連続凸汎関数ならば
+\[
+ F(u)=\sup_{\ell\in E^*}\{\ell(u)-F^*(\ell)\}.
+\]
+\pf 上界は共役の定義から得られる。逆に $a<F(u)$ とする。閉凸集合 $\operatorname{epi}F$ と点 $(u,a)$ をHahn--Banachの分離定理で強分離し，ある $(\ell,-b)\in E^*\times\R$ を得る：
+\[
+ \ell(u)-ba>\sup_{v\in E,\ t\ge F(v)}(\ell(v)-bt).
+\]
+上方向に無限に延びるため $b\ge0$ である。$b>0$ の場合は $b$ で割れば $a<(\ell/b)(u)-F^*(\ell/b)$ を得る。$b=0$ の場合，まず $F(v_0)<\infty$ なる $v_0$ と $a_0<F(v_0)$ に対して同じ分離を適用する。今回は $(v_0,F(v_0))\in\operatorname{epi}F$ なので分離の係数 $b_0$ は正であり，$F$ の連続アフィン下界が一つ得られる。この分離汎関数を $(\ell_0,-b_0)$ とし，$M_0=\sup_{(v,t)\in\operatorname{epi}F}(\ell_0(v)-b_0t)<\infty$ とおく。元の分離の正の間隔を $\delta$ とすれば，$(\ell+\epsilon\ell_0,-\epsilon b_0)$ の間隔は少なくとも $\delta+\epsilon(\ell_0(u)-b_0a-M_0)$ であり，十分小さい $\epsilon>0$ で正となる。以上より任意の $a<F(u)$ に対して逆向きの不等式が成立する。\qe
+\st{系}{積分による凸汎関数の表現} $E=L^p$ のとき
+\[
+ F(f)=\sup_{g\in L^q}\left\{\int fg\dd\mu-F^*(g)\right\}.
+\]
+これは第7回の双対性と前定理を合成したものであり，$F$ が積分型であることを仮定しない。ただし $F^*$ の具体的な形は一般には未知である。
+\st{命題}{支持関数と正斉次性} $F$ が下半連続かつ sublinear（劣加法的かつ正斉次）で $F(0)=0$ なら，$F^*$ は $K=\{\ell:\ell(u)\le F(u)\ (u\in E)\}$ の指示汎関数 $\delta_K$（$K$ 上0，外部で $+\infty$）である。
+\pf $K$ 上では共役の値は0である。$\ell\notin K$ ならある $u$ で $\ell(u)>F(u)$ となり，$tu$（$t\to\infty$）を用いれば共役は $+\infty$ となる。\qe
+\st{例}{ノルムと制約} $F(u)=\norm u$ なら $K$ は双対単位球である。逆に閉凸集合 $C$ の指示汎関数の共役は支持関数 $\sup_{u\in C}\ell(u)$ である。冪型汎関数の罰則表示とノルムの上限表示は，同じ共役理論の二つの例である。
+\st{問}{距離} $F(u)=\norm{u-a}$ の共役を求めよ。
+\st{問}{非積分型汎関数} $L^p$ 上の $F(f)=|\int fg_0\dd\mu|$（$g_0\in L^q\setminus\{0\}$）の共役を求めよ。
+\needspace{6\baselineskip}\subsection*{単調凸汎関数に対する正測度による表現定理}
+\st{定理}{測度族と罰則による単調凸汎関数の特徴付け}\label{th:positivefenchel} $F:L^0_+\to[0,\infty]$ は凸，単調，$F(0)=0$ であり，$0\le f_n\uparrow f$ に対し $F(f_n)\uparrow F(f)$ を満たすとする。$\mathcal W$ を有限測度集合に台を持つ非負有界可測関数全体とする。各 $w\in\mathcal W$ に対し
+\[
+ c_F(w)=\sup_{u\in L^0_+,\ F(u)<\infty,\ \int uw<\infty}
+ \left(\int uw\dd\mu-F(u)\right)
+\]
+と定める。このとき
+\[
+ F(f)=\sup_{w\in\mathcal W,\ c_F(w)<\infty}
+       \left(\int fw\dd\mu-c_F(w)\right)\qquad(f\in L^0_+).
+\]
+ここで積分は拡張値を許す。従ってこの四条件を満たす汎関数は有限正測度の族から回復できる。
+\pf まず $F(f)<\infty$ とする。$f_n=(f\wedge n)\one_{X_n}$（$X_n$ は有限測度集合で $X_n\uparrow X$）とおく。$F(f_n)\le F(f)$ であり $\int f_nw<\infty$ だから $\int f_nw-F(f)\le c_F(w)$。単調収束によって上からの評価が得られる。$F(f)=\infty$ ならこの評価は自明である。
+
+逆向きの評価を示す。$a<F(f)$ を任意に取り，$F(f_n)>a$ となる $n$ を選ぶ。$A=X_n$ とし，$L^1(A)$ 上に $H(v)=F(|v|\one_A)$ と定める。単調性と凸性から $H$ は凸であり，$H(0)=0$ なので proper である。さらに $v_j\to v$ in $L^1(A)$ なら，$\liminf H(v_j)$ を実現する部分列から a.e. 収束部分列を取ることができる。その部分列を改めて $v_j$ と書くと，$h_k=\inf_{j\ge k}|v_j|\uparrow|v|$ a.e. である。単調性と仮定から
+\[
+ H(v)=\lim_kF(h_k\one_A)\le\liminf_jH(v_j)
+\]
+である。従って $H$ は下半連続である。Fenchel--Moreauの定理と定理7.7（$L^1$ の双対性）を適用して
+\[
+ H(f_n|_A)=\sup_{z\in L^\infty(A)}\left(\int_A f_n z\dd\mu-H^*(z)\right)
+\]
+を得る。$H$ は絶対値のみに依存するので $H^*(z)=H^*(|z|)$ であり，$f_n\ge0$ から $z$ を非負に限ってよい。$w$ をその $z$ の零延長とすると $H^*(z)=c_F(w)$ である。実際，$v\in L^1(A)$ かつ $H(v)<\infty$ なら $|v|\one_A$ は $c_F$ の候補となるので $H^*(z)\le c_F(w)$。逆に $c_F$ の任意の候補 $u$ について $u_k=(u\wedge k)\one_A$ は $L^1(A)$ に属し，$F(u_k)\le F(u)$。$\int u_kw\uparrow\int uw$ から $\int uw-F(u)\le H^*(z)$ となる。
+
+よって $a<\int f_nw\dd\mu-c_F(w)\le\int fw\dd\mu-c_F(w)$ となる $w$ を選べる。任意の $a<F(f)$ に対して成立するから結論を得る。\qe
+\st{系}{非線型版の意味} 上の条件は，非負密度に関するアフィン積分の上限表示（$c\ge0$，$F(0)=0$）によって特徴付けられる。条件から表示が従うのは定理8.8であり，表示から条件が従うのは命題3.7と $F(0)=0$ の仮定による。この表現は $F$ が点ごとの被積分関数から定義されることを仮定しない。
+\st{例}{局所的でない汎関数} $F(f)=\max\{\int_A f\dd\mu,\int_B f\dd\mu\}$（$A,B$ は互いに素な有限正測度集合）は条件を満たす。一方で $f=\one_A/\mu(A)$，$h=\one_B/\mu(B)$ なら $F(f+h)=1$，$F(f)+F(h)=2$ であるから，$F(f)=\int\phi(x,f(x))\dd\mu$，$\phi(x,0)=0$ という局所的積分表示は不可能である。測度の族による表現はそれより真に広い。

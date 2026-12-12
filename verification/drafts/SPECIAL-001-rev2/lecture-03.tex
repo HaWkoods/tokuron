@@ -1,0 +1,48 @@
+\lecture{Fenchel共役とアフィン積分表現}
+\st{定義}{共役関数} $\phi:\R\to(-\infty,\infty]$ に対し $\phi^*(s)=\sup_{t\in\R}(st-\phi(t))$ と定める。$\phi$ が proper（恒等的に $+\infty$ でなく，$-\infty$ を取らない）な下半連続凸関数のとき，Fenchel--Moreauの定理により $\phi^{**}=\phi$ となる。
+\st{命題}{Fenchel--Young不等式} $st\le\phi(t)+\phi^*(s)$ であり，両辺が有限のとき等号成立は $s\in\partial\phi(t)$ と同値である。ただし
+\[
+ \partial\phi(t)=\{s\in\R:\phi(u)\ge\phi(t)+s(u-t)\ (u\in\R)\}.
+\]
+\pf 共役の定義を変形すればよい。\qe
+\st{例}{冪関数} $\phi(t)=|t|^p/p$ ならば $\phi^*(s)=|s|^q/q$，$\partial\phi(t)=\{\sgn(t)|t|^{p-1}\}$ である。特に $t^2/2=\sup_s(ts-s^2/2)$ は平方完成から得られる。
+\st{定理}{冪型汎関数のアフィン表現}\label{th:fenp} $F_p(f)=P_p(f)/p$，$f\in L^p$ とする。このとき
+\begin{align*}
+ F_p(f)&=\max_{g\in L^q}\left\{\int_X fg\dd\mu-\frac1q\int_X |g|^q\dd\mu\right\},\\
+ F_p^*(g)&=\sup_{f\in L^p}\{\ip{f}{g}-F_p(f)\}=\frac1q\int_X|g|^q\dd\mu.
+\end{align*}
+\pf Fenchel--Young不等式を点ごとに適用して積分する。$g=\sgn(f)|f|^{p-1}$ は $|g|^q=|f|^p$ を満たすので $L^q$ に属し，等号を実現する。第二式は $p,q$ を交換して得られる。\qe
+非負関数 $f$ に対しては $g\ge0$ に制限してよく，$\nu=g\mu$ と書くと
+\[
+ \boxed{\ F_p(f)=\sup_{\nu=g\mu,\ g\in L^q_+}\left(\int_X f\dd\nu-\frac1q\int_X g^q\dd\mu\right).\ }
+\]
+第2回のノルムの表示と異なり，ここでは重みに対する制約の代わりに罰則項を導入した。これは斉次性の異なる非線型汎関数をアフィン汎関数の上限として回復する一般的手法である。罰則なしの線型汎関数の上限は正斉次であるから，冪汎関数の表示には定数項が不可欠となる。
+\begin{center}
+\begin{tikzpicture}[x=.85cm,y=.43cm,>=Latex]
+\draw[->](-2.3,0)--(2.4,0)node[right]{$t$};\draw[->](0,-1.7)--(0,2.8)node[above]{$y$};
+\draw[thick,domain=-2.1:2.1,samples=65]plot(\x,{\x*\x/2});
+\foreach \s in {-1.5,-.75,0,.75,1.5}{\draw[gray,domain=-2.1:2.1]plot(\x,{\s*\x-\s*\s/2});}
+\node[anchor=west] at (2.15,2.2){$t^2/2$};\node[anchor=west] at (2.2,-1.2){\small 接線の上限};
+\end{tikzpicture}
+\end{center}
+\st{問}{異なる正則化} $\phi(t)=|t|$ の共役を計算し，罰則項が重みへの制約に変わることを確かめよ。
+\st{問}{重みの最適化} $F_p(f)=\sup_{a\ge0}\{a\norm{f}_p-a^q/q\}$ を導き，第2回の重み表示と定理\ref{th:fenp}との関係を説明せよ。
+\needspace{6\baselineskip}\subsection*{支持関数と罰則の違い}
+\st{命題}{測度族と罰則による一般的構成} $W$ を非負有限値可測密度の族，$c:W\to[0,\infty]$ とする。非負 $f$ に対して
+\[
+ F(f)=\sup_{w\in W,\ c(w)<\infty}\left(\int fw\dd\mu-c(w)\right)
+\]
+と定める。ただし $c(w)<\infty$ なる重みが存在するとする。このとき $F$ は凸かつ単調であり，$0\le f_n\uparrow f$ なら $F(f_n)\uparrow F(f)$ である。
+\pf 各重みについて積分の線型性（非負の拡張値）により凸性が成立し，上限は凸性を保つ。単調性も同様である。単調収束定理と $\sup_n\sup_w=\sup_w\sup_n$ を使えば最後の主張が従う。\qe
+\st{例}{罰則のない表示の限界} $F(f)=\sup_w\int fw\dd\mu$ は正斉次である。一方，$F(f)=\int|f|^p\dd\mu/p$ は $p$ 次斉次である。$p\ne1$ のとき罰則なしの表現が不可能なのはこのためである。定理\ref{th:fenp}は罰則 $\int |g|^q\dd\mu/q$ によってこの障害を解消したものと解釈できる。
+\st{命題}{罰則の最小性} 非負関数の集合 $D$ 上で $F(f)\ge\int fw\dd\mu-c(w)$ が全ての $f\in D$ に対して成立するなら（ここでは $F(f)$ と積分が有限であるとする），
+\[
+ c(w)\ge \sup_{f\in D}\left(\int fw\dd\mu-F(f)\right).
+\]
+逆に右辺が有限ならそれを罰則として用いることができる。従って共役は各重みについて許される最小の罰則である。
+\pf 不等式を整理して上限を取る。逆向きは上限の定義から従う。\qe
+\st{例}{測度の質量にのみ依存する汎関数} 確率空間上で $F(f)=(\int|f|\dd\mu)^p/p$ とすれば，第2回のスカラー Young の等号条件により
+\[
+ F(f)=\sup_{a\ge0}\left(a\int|f|\dd\mu-a^q/q\right).
+\]
+これは測度族が定数倍 $a\mu$ だけで十分な非局所的汎関数である。$\int|f|^p\dd\mu/p$ とは異なる。

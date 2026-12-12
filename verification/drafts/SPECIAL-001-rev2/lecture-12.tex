@@ -1,0 +1,30 @@
+\lecture{Orliczノルムの重み表示と完備性}
+\st{定義}{相補関数} $\Psi(s)=\sup_{t\ge0}(st-\Phi(t))$ ($s\ge0$) とする。$N$ 関数の相補関数は再び $N$ 関数となる。以下では $\Psi$ を偶拡張し，第9回の共役積分表示を用いる。$\Psi$ の有限性は $\Phi(t)/t\to\infty$ から，正値性は $\Phi(t)/t\to0$ から従う。
+\st{定義}{Orliczノルム} $W_\Psi=\{w\ge0:\rho_\Psi(w)\le1\}$ とし，
+\[
+ \norm f_{\Phi,O}=\sup_{w\in W_\Psi}\int|f|w\dd\mu
+\]
+と定める。Luxemburgノルムとは一般に異なるが，これは文字通り重み付き $L^1$ ノルムの上限である。
+\st{定理}{ノルムの比較}\label{th:orlicz} 任意の $f\in L^0$ に対し
+\[
+ \norm f_{\Phi,L}\le\norm f_{\Phi,O}\le2\norm f_{\Phi,L}
+\]
+が成立する。特に両者が有限となる関数空間は一致する。
+\pf $a>\norm f_{\Phi,L}$ なら $\rho_\Phi(f/a)\le1$ である。Fenchel--Young不等式により任意の $w\in W_\Psi$ に対し $\int |f|w/a\dd\mu\le\rho_\Phi(f/a)+\rho_\Psi(w)\le2$ なので上界が成立する。下界を示すには $a>\norm f_{\Phi,O}$ とし $u=|f|/a$ とおけば $\norm u_{\Phi,O}\le1$ となる。$w\ge0$，$b=\rho_\Psi(w)<\infty$ とすると $b\le1$ なら $\int uw\dd\mu\le1$，$b>1$ なら凸性から $\rho_\Psi(w/b)\le1$ なので $\int uw\dd\mu\le b$ である。従って $\int uw\dd\mu-\rho_\Psi(w)\le1$。第9回の表示定理で非負単関数を用いると $\rho_\Phi(u)\le1$ が従う。$a$ を下げて下界を得る。\qe
+\st{定理}{Orlicz空間の完備性} $L^\Phi$ はLuxemburgノルムとOrliczノルムの双方についてBanach空間である。
+\pf $X$ を有限測度の集合 $A_n$ に分割し，正の数 $c_n$ を $\mu(A_n)\Psi(c_n)\le2^{-n}$ となるよう選べば $w_0=\sum_n c_n\one_{A_n}\in W_\Psi$ かつ $w_0>0$ a.e. である。定理\ref{th:intersection}よりOrliczノルムについて完備であり，定理\ref{th:orlicz}よりLuxemburgノルムについても完備である。\qe
+\st{系}{一般化Hölder不等式} $\int |fg|\dd\mu\le\norm f_{\Phi,O}\norm g_{\Psi,L}\le 2\norm f_{\Phi,L}\norm g_{\Psi,L}$ である。$g$ をLuxemburgノルムで正規化し，Orliczノルムの定義を用いればよい。
+\st{例}{指数型と対数型} $\Phi(t)=e^t-t-1$ の相補関数は $\Psi(s)=(1+s)\log(1+s)-s$ である。微分して最大化点 $t=\log(1+s)$ を求めればよい。これにより指数型積分を制御する空間と対数型積分を制御する空間が双対的に対応する。
+\st{問}{厳密なノルム比} $\Phi(t)=t^p/p$ の相補関数から $\norm{\cdot}_{\Phi,O}$ を計算せよ。
+\st{問}{重みの族の拡張} $\Phi$ を第9回の $x$ 依存関数に置き換えた場合，完備性の証明に必要な正の重みが存在するための十分条件を考えよ。
+\needspace{6\baselineskip}\subsection*{相補関数と可測重みの一般化}
+\st{補題}{相補関数の端点挙動} 第11回の $N$ 関数 $\Phi$ に対し，相補関数 $\Psi$ は $\Psi(s)/s\to0$（$s\downarrow0$），$\Psi(s)/s\to\infty$（$s\to\infty$）を満たす。
+\pf 任意の $\epsilon>0$ に対し $s<\Phi(\epsilon)/\epsilon$ なら，$t\ge\epsilon$ で $st-\Phi(t)\le0$ となる（$\Phi(t)/t$ は非減少）。$0\le t<\epsilon$ で $st-\Phi(t)\le s\epsilon$ なので $0\le\Psi(s)/s\le\epsilon$ を得る。逆に任意の $T>0$ について $\Psi(s)/s\ge T-\Phi(T)/s$ である。$s\to\infty$ の後 $T\to\infty$ とすればよい。凸性，有限性，正値性および $\Psi(0)=0$ と合わせて $\Psi$ が $N$ 関数であることが示された。\qe
+\st{命題}{場所に依存する Orlicz 型ノルム} 第9回の $\phi$ に加え，各 $x$ について $\phi(x,\cdot)$ が偶拡張された $N$ 関数であると仮定する。$\rho(f)=I_\phi(f)$，$\rho^*(w)=I_{\phi^*}(w)$ と定める。$\rho$ から第11回と同様に Luxemburgノルム $N_L$ を作り，$N_O(f)=\sup_{w\ge0,\rho^*(w)\le1}\int|f|w\dd\mu$ とおけば
+\[
+ N_L(f)\le N_O(f)\le2N_L(f).
+\]
+さらに $\{N_L<\infty\}$ は双方のノルムについて完備である。
+\pf 凸性によるノルム性，Young の不等式と定理\ref{th:interchange}による比較は定理\ref{th:orlicz}と同じ論証で成立する。完備性には正の重みの存在を確認する必要がある。有限測度分割 $(A_n)$ を取り $b_n=2^{-n}/(1+\mu(A_n))$ とする。各 $x\in A_n$ について $\phi^*(x,1/k)\to0$ だから $\phi^*(x,1/k)\le b_n$ となる最小の正整数 $k(x)$ が存在する。$k(x)$ は可測である。$w(x)=1/k(x)$ と置くと $w>0$ a.e. であり，$\rho^*(w)\le\sum_n\mu(A_n)b_n\le1$。定理\ref{th:intersection}を適用する。\qe
+\st{例}{変動指数空間} $1<p(x)<\infty$ が可測なら $\phi(x,t)=|t|^{p(x)}/p(x)$ は上の条件を満たす。従って指数が場所ごとに変化しても，重み付き $L^1$ の上限によって Luxemburg 型ノルムと同値なノルムを構成し，完備性を導ける。指数の一様な上界・下界を仮定しないこの結論は，双対性や一様凸性まで主張するものではない。
+\st{問}{変動指数の正の重み} 上の証明で可測な最小整数を選んだ操作を，$X=(0,1)$，$p(x)=1+x$ の場合について具体的に書け。

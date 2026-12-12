@@ -1,0 +1,32 @@
+\lecture{双対写像と微分としての測度}
+\st{定義}{双対写像} $J_p(f)=\sgn(f)|f|^{p-1}$ とおく。$p<2$ では $|f|^{p-2}f$ は $f=0$ で0と定義する。
+\st{命題}{双対写像の基本性質} $J_p:L^p\to L^q$ は全単射で，$J_q\circ J_p=\mathrm{id}$，$\norm{J_p(f)}_q=\norm{f}_p^{p-1}$，$\ip{f}{J_p(f)}=P_p(f)$ を満たす。
+\pf $(p-1)(q-1)=1$ と $(p-1)q=p$ を用いて各点で計算すればよい。\qe
+\st{補題}{冪写像の連続性} $H_r(t)=\sgn(t)|t|^r$ とする。$0<r\le1$ ならば $|H_r(a)-H_r(b)|\le2^{1-r}|a-b|^r$，$r\ge1$ ならば $|H_r(a)-H_r(b)|\le r(|a|+|b|)^{r-1}|a-b|$ である。
+\pf 前者は同符号の場合に $(s+t)^r\le s^r+t^r$ を用い，異符号の場合には凹性から $s^r+t^r\le2^{1-r}(s+t)^r$ を用いる。後者は平均値の定理による。\qe
+\st{定理}{双対写像の連続性} $1<p\le2$ ならば
+\[\norm{J_p(f)-J_p(h)}_q\le2^{2-p}\norm{f-h}_p^{p-1}.\]
+$p>2$ ならば
+\[\norm{J_p(f)-J_p(h)}_q\le(p-1)(\norm f_p+\norm h_p)^{p-2}\norm{f-h}_p.\]
+\pf 前者は補題を $q$ 乗して積分する。後者は補題とHölderの積ノルム版（$1/q=(p-2)/p+1/p$）から従う。この積ノルム版は両辺を $q$ 乗して通常のHölderを適用すれば得られる。\qe
+\st{定理}{Fréchet微分}\label{th:deriv} $F_p:L^p\to\R$ はFréchet微分可能であり，$DF_p(f)[h]=\ip{h}{J_p(f)}$ である。
+\pf 実数上の微積分学の基本定理とFubiniの定理により
+\[
+ F_p(f+h)-F_p(f)-\ip{h}{J_p(f)}
+ =\int_0^1\ip{h}{J_p(f+th)-J_p(f)}\dd t.
+\]
+Fubiniの適用は $|h|(|f|+|h|)^{p-1}\in L^1$ によって正当化される。Hölderの不等式で絶対値を $\norm h_p\sup_{0\le t\le1}\norm{J_p(f+th)-J_p(f)}_q$ で抑える。前定理から最後の上限は $\norm h_p\to0$ のとき0に収束する。\qe
+$f\ge0$ ならば $DF_p(f)[h]=\int h\dd\nu_f$，$d\nu_f=f^{p-1}d\mu$ である。一般の $f$ では正負の密度 $J_p(f)^\pm$ を考え，$\ip{h}{J_p(f)}$ を積分の差とする。符号付き密度が両側とも全空間で非可積分ならば，その差を全可測集合上の符号付き測度と無条件に呼んではならない。
+\st{例}{Hilbert空間との対応} $p=2$ では $DF_2(f)[h]=\int fh\dd\mu$ であり，$J_2$ は恒等写像である。一般の $p$ では $J_p$ が線型なRiesz対応の非線型版に相当する。
+\st{問}{ノルムの微分} $f\ne0$ において $D\norm{\cdot}_p(f)[h]=\ip{h}{J_p(f)}/\norm{f}_p^{p-1}$ を示せ。
+\st{問}{単調性} $\ip{f-h}{J_p(f)-J_p(h)}\ge0$ を示し，等号成立条件を調べよ。
+\needspace{6\baselineskip}\subsection*{線型近似の誤差とノルムを与える測度}
+\st{系}{一様な剰余評価} $R_p(f,h)=F_p(f+h)-F_p(f)-\ip{h}{J_p(f)}$ と置く。$1<p\le2$ なら $0\le R_p(f,h)\le 2^{2-p}\norm h_p^p/p$，$p>2$ なら
+\[
+ 0\le R_p(f,h)\le\frac{p-1}{2}(2\norm f_p+\norm h_p)^{p-2}\norm h_p^2.
+\]
+\pf 非負性は点ごとの凸性による。定理\ref{th:deriv}の積分表示に定理4.4を適用する。前者では $\norm{J_p(f+th)-J_p(f)}_q\le 2^{2-p}t^{p-1}\norm h_p^{p-1}$，後者では $\le(p-1)t(2\norm f_p+\norm h_p)^{p-2}\norm h_p$ である。$t$ について積分すると結論を得る。\qe
+\st{命題}{双対写像による測度の極値性} $f\ne0$ とする。$g_f=J_p(f)/\norm f_p^{p-1}$ は $\norm{g_f}_q=1$，$\int fg_f\dd\mu=\norm f_p$ を満たす唯一の $g\in L^q$ である。ただし一意性は $\norm g_q\le1$ の範囲で考える。
+\pf 第2回の等号条件により $|g|=|g_f|$ a.e. が必要である。さらに $\int fg=\int|fg|$ だから $fg\ge0$ a.e. であり，$g$ の符号は $f$ の符号と一致する。逆は直接計算による。\qe
+\st{例}{絶対連続だが有限でない微分測度} Lebesgue測度の $(1,\infty)$ 上で $f(x)=x^{-1/(p-1)}$ とすると $\int f^p\dd\mu<\infty$ だが $\int f^{p-1}\dd\mu=\infty$ となる。従って微分を与える正測度 $f^{p-1}\mu$ は有限測度ではない。それでも任意の $h\in L^p$ に対して $\int |h|\dd\nu_f<\infty$ であり，有界線型汎関数として問題なく作用する。
+\st{問}{微分測度の等価性} $f\ge0$ のとき $\nu_f\ll\mu$ に加えて $\mu\ll\nu_f$ となる必要十分条件を求めよ。さらにその場合の $L^1(\nu_f)$ と $L^1(\mu)$ の同型を記述せよ。

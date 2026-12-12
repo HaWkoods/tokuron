@@ -1,0 +1,34 @@
+\lecture{Orlicz空間と一般の凸モジュラー}
+冪関数を一般の凸関数に置き換えたとき，線型空間とノルムはどのように構成されるか。第9回の積分汎関数の特殊例として考える。
+\st{定義}{Young関数とOrlicz空間} $\Phi:[0,\infty)\to[0,\infty)$ は有限凸関数で，$\Phi(0)=0$，$\Phi(t)>0$（$t>0$），$\Phi(t)/t\to0$（$t\downarrow0$），$\Phi(t)/t\to\infty$（$t\to\infty$）を満たすとする。このような関数をここではYoung関数（特に $N$ 関数）と呼ぶ。偶拡張を同じ記号で表し，
+\[
+ \rho_\Phi(f)=\int\Phi(|f|)\dd\mu,\quad
+ L^\Phi=\{f\in L^0:\rho_\Phi(f/\lambda)<\infty\ \text{となる }\lambda>0\text{ が存在}\}
+\]
+と定める。Luxemburgノルムは
+\[
+ \norm{f}_{\Phi,L}=\inf\{\lambda>0:\rho_\Phi(f/\lambda)\le1\}
+\]
+である。$\rho_\Phi$ 自体は一般にノルムでない。このような凸積分汎関数をモジュラーと呼ぶ。
+\st{命題}{線型性とノルム} $L^\Phi$ は線型空間であり，$\norm{\cdot}_{\Phi,L}$ はノルムである。
+\pf 凸性と $\Phi(0)=0$ より $\Phi(ct)\le c\Phi(t)$ ($0\le c\le1$) である。従って $f\in L^\Phi$ なら十分大きい $\lambda$ に対し $\rho_\Phi(f/\lambda)\le1$ である。$\rho_\Phi(f/a)\le1$，$\rho_\Phi(g/b)\le1$ ならば
+\[
+ \rho_\Phi((f+g)/(a+b))\le\frac{a}{a+b}\rho_\Phi(f/a)+\frac{b}{a+b}\rho_\Phi(g/b)\le1.
+\]
+これより加法閉性と三角不等式が従う。斉次性は定義から明らかであり，$\norm f_{\Phi,L}=0$ なら $\rho_\Phi(nf)\le1$ （任意の $n$ について） となるため，単調収束定理と $\Phi(t)\to\infty$ から $f=0$ a.e. である。\qe
+\st{命題}{単位球とFatou性} $\norm f_{\Phi,L}\le1$ と $\rho_\Phi(f)\le1$ は同値である。また $0\le f_n\uparrow f$ ならば $\norm{f_n}_{\Phi,L}\uparrow\norm f_{\Phi,L}$ である（拡張値を許す）。
+\pf 第一の主張は $\rho_\Phi(f/(1+1/n))\le1$ に単調収束を適用することで得られる。第二の主張について $a>\sup_n\norm{f_n}_{\Phi,L}$ と取ると $\rho_\Phi(f_n/a)\le1$ であり，単調収束より $\rho_\Phi(f/a)\le1$ である。$a$ を下げればよい。\qe
+\st{例}{冪と非冪} $\Phi(t)=t^p$ なら $\norm f_{\Phi,L}=\norm f_p$ となる。$\Phi(t)=e^t-t-1$ は多項式より強い大きさの制御を与える。$\Phi(t)=t^2+t^4$ では $L^\Phi=L^2\cap L^4$ であり，$\max(\norm f_2,\norm f_4)\le\norm f_{\Phi,L}\le\sqrt2\max(\norm f_2,\norm f_4)$ が成り立つ。最後の上界は $\rho_\Phi(f/(\sqrt2\max(\norm f_2,\norm f_4)))\le1/2+1/4$ から従う。
+\st{問}{モジュラーと空間の差} $\Phi(t)=e^t-t-1$，$X=(0,1)$，$f(x)=-\log x$ とする。$\rho_\Phi(f)=\infty$ だが $f\in L^\Phi$ であることを示せ。
+\st{問}{比較} $\Phi(t)=t^p/p$ のLuxemburgノルムを通常の $L^p$ ノルムで表せ。
+\needspace{6\baselineskip}\subsection*{Orlicz心とモジュラー収束}
+\st{定義}{Orlicz心と大域的 $\Delta_2$ 条件} $H^\Phi=\{f\in L^0:\rho_\Phi(cf)<\infty\ (c>0)\}$ とする。ある $K<\infty$ が存在して $\Phi(2t)\le K\Phi(t)$（$t\ge0$）となるとき，$\Phi$ は大域的 $\Delta_2$ 条件を満たすという。
+\st{命題}{$\Delta_2$ 条件による空間の一致} 大域的 $\Delta_2$ 条件の下では $H^\Phi=L^\Phi$ であり，さらに $L^\Phi=\{f:\rho_\Phi(f)<\infty\}$ となる。
+\pf $\rho_\Phi(f/\lambda)<\infty$ とする。任意の $c>0$ に対し $c\lambda\le2^k$ となる整数 $k\ge0$ を取る。単調性と条件の反復により $\Phi(c|f|)\le K^k\Phi(|f|/\lambda)$ である。積分すれば $f\in H^\Phi$ となる。残りの包含関係は定義から従う。\qe
+\st{例}{指数型の場合の不一致} $X=(0,1)$，$\Phi(t)=e^t-t-1$，$f(x)=-\log x$ なら $\int_0^1 e^{c f(x)}\dd x<\infty$ となるのは $c<1$ のときに限る。従って $f\in L^\Phi\setminus H^\Phi$ である。
+\st{命題}{心の切断近似} $f\in H^\Phi$ とし $f_n=\sgn(f)(|f|\wedge n)\one_{X_n}$ と置く。このとき $\norm{f-f_n}_{\Phi,L}\to0$ である。
+\pf 任意の $\epsilon>0$ について $\Phi(|f-f_n|/\epsilon)\le\Phi(|f|/\epsilon)$ は可積分であり，点ごとに0へ収束する。支配収束定理により十分大きい $n$ では $\rho_\Phi((f-f_n)/\epsilon)\le1$，よってノルムが $\epsilon$ 以下となる。\qe
+\st{命題}{心の閉性} $H^\Phi$ は $L^\Phi$ の閉線型部分空間である。
+\pf 線型性は $\Phi(c|f+h|)\le(\Phi(2c|f|)+\Phi(2c|h|))/2$ から従う。$f_n\in H^\Phi$，$\norm{f-f_n}_{\Phi,L}\to0$ とする。$c>0$ を固定し，$\norm{f-f_n}_{\Phi,L}<1/(2c)$ となる $n$ を選べば $\rho_\Phi(2c(f-f_n))\le1$。凸性から $\rho_\Phi(cf)\le(\rho_\Phi(2cf_n)+1)/2<\infty$。任意の $c$ で成立する。\qe
+\st{系}{有界有限台関数の閉包} 有界で有限測度集合に台を持つ単関数の $L^\Phi$ における閉包は $H^\Phi$ と一致する。
+\pf これらの単関数は $H^\Phi$ に属する。逆に心の切断近似を用い，各切断を一様に単関数で近似する。誤差の台の測度を $m$ とすれば $\rho_\Phi(\text{誤差}/\epsilon)\le m\Phi(\norm{\text{誤差}}_\infty/\epsilon)$ が0へ収束する。\qe

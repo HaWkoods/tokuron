@@ -1,0 +1,45 @@
+\documentclass[a4paper,11pt,nomag,dvipdfmx]{jsarticle}
+\usepackage[a4paper,top=25mm,bottom=25mm,left=25mm,right=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,bm,mathtools}
+\usepackage{fancyhdr,needspace}
+\usepackage[dvipdfmx,bookmarksnumbered=true,hidelinks]{hyperref}
+\usepackage{pxjahyper}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 特論・特別講義 SPECIAL-001\quad 非線型積分汎関数}\fancyhead[R]{\small\thepage}\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1zw}\setlength{\parskip}{0pt}\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setcounter{tocdepth}{1}
+\newcommand{\lecture}[1]{\clearpage\section{#1}}
+\newcounter{statement}[section]\renewcommand{\thestatement}{\arabic{section}.\arabic{statement}}
+\newcommand{\st}[2]{\par\medskip\needspace{3\baselineskip}\noindent\refstepcounter{statement}\textbf{#1~\thestatement\ （#2）}\quad\ignorespaces}
+\newcommand{\pf}{\par\smallskip\noindent\textbf{証明}\quad\ignorespaces}
+\newcommand{\qe}{\unskip\nobreak\hfill$\square$\par}
+\newcommand{\R}{\mathbb R}\newcommand{\N}{\mathbb N}\newcommand{\one}{\mathbf 1}\newcommand{\dd}{\,d}\newcommand{\norm}[1]{\left\|#1\right\|}\newcommand{\abs}[1]{\left|#1\right|}\newcommand{\ip}[2]{\langle #1,#2\rangle}\newcommand{\sgn}{\operatorname{sgn}}\newcommand{\supp}{\operatorname{supp}}\newcommand{\esssup}{\operatorname*{ess\,sup}}\newcommand{\Lone}{L^1}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries 非線型積分汎関数の表現論}\par\medskip
+{\large 重み付き $L^1$，双対写像，凸積分汎関数}\par\medskip
+{\small 全15回・第2稿（精査増補確認版） \quad 2026年12月13日}
+\end{center}
+\noindent\textbf{目的}\quad $f\mapsto\int|f|^p\dd\mu$ の非線型性を，測度の族による上限・アフィン積分・双対写像として扱う。$L^p$ のノルム，完備性，双対性を構成し，Orlicz空間，Banach関数空間，凸積分汎関数と変分問題へ一般化する。単一の測度による表現と，構造を保存する別の表現を区別する。
+\par\smallskip
+\noindent\textbf{前提・約束}\quad Lebesgue積分，Radon--Nikodymの定理，基本的なBanach空間論（Hahn--Banachの定理を含む）。特に断らなければ $(X,\mathcal M,\mu)$ は非零の $\sigma$-有限測度空間，$L^0$ は a.e. 有限な実可測関数の同値類の空間，$p>1$，$q=p/(p-1)$ とする。非負積分には $+\infty$ を許す。可積分でない符号付き密度は全空間上の有限符号付き測度と同一視しない。
+\tableofcontents
+\input{lecture-01.tex}
+\input{lecture-02.tex}
+\input{lecture-03.tex}
+\input{lecture-04.tex}
+\input{lecture-05.tex}
+\input{lecture-06.tex}
+\input{lecture-07.tex}
+\input{lecture-08.tex}
+\input{lecture-09.tex}
+\input{lecture-10.tex}
+\input{lecture-11.tex}
+\input{lecture-12.tex}
+\input{lecture-13.tex}
+\input{lecture-14.tex}
+\input{lecture-15.tex}
+\input{references.tex}
+\end{document}

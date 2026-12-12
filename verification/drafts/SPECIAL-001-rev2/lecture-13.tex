@@ -1,0 +1,38 @@
+\lecture{Banach関数空間とKöthe双対}
+冪やOrlicz関数を指定せず，ノルムそのものから重みの族を回復する。これは本講義の中心問題の抽象的な解答である。標準的なBanach関数空間の定義を用いる（より一般的な定義については\cite{lorist24}）。
+\st{定義}{Banach関数ノルム} $L^0$ 上の拡張ノルム $N$ が絶対値にのみ依存し，$0\le f\le g$ なら $N(f)\le N(g)$，$0\le f_n\uparrow f$ なら $N(f_n)\uparrow N(f)$（Fatou性），さらに有限測度集合 $A$ に対して $N(\one_A)<\infty$ およびある $C_A<\infty$ で $\int_A |f|\dd\mu\le C_A N(f)$ を満たすとする。$E=\{N<\infty\}$ をBanach関数空間とする。ノルム性を仮定する。完備性は系13.4で導く。
+\st{定義}{Köthe双対（associate space）} $E'$ は $N'(g)=\sup_{N(f)\le1}\int |fg|\dd\mu<\infty$ を満たす可測関数の空間である。一般に $E'$ と連続双対 $E^*$ は区別する。
+\st{定理}{Lorentz--Luxemburgの定理（標準形）}\label{th:ll} 上の仮定の下，拡張ノルムの意味で $E''=E$，$N''=N$ である。特に
+\[
+ \boxed{\ N(f)=\sup_{g\ge0,\ N'(g)\le1}\int|f|g\dd\mu.\ }
+\]
+\pf $N''\le N$ は定義から従う。逆を示すため $f\ge0$，$a<N(f)$，$a>0$ とする。有限測度集合 $X_n\uparrow X$ について $f_n=(f\wedge n)\one_{X_n}\uparrow f$ であり，Fatou性からある $n$ で $N(f_n)>a$ となる。$L^1(X_n)$ の集合 $C=\{u:N(u\one_{X_n})\le a\}$ を考える。ここでは $u$ を $X_n$ 外で0と延長する。$C$ は凸であり，$L^1$ 収束列から a.e. 収束部分列を抽出し，その絶対値の尾部下限にFatou性を適用すれば閉である。$f_n\notin C$ なのでHahn--Banachの分離定理と $(L^1)^*=L^\infty$ により，$g_0\in L^\infty(X_n)$ で
+\[
+ \int f_ng_0\dd\mu>\sup_{u\in C}\int ug_0\dd\mu=a N'(g_0)
+\]
+を得る。最後の等号は $g_0$ を0で延長し，$E$ の理想性 $N(u\one_{X_n})\le N(u)$ と符号を選べることを使った。局所積分の評価により $N'(g_0)<\infty$ であり，$g_0\ne0$ と指示関数の条件から $N'(g_0)>0$ である。$g=|g_0|/N'(g_0)$ とすると $N'(g)=1$，$\int fg\dd\mu\ge\int f_ng\dd\mu>a$ となる。任意の $a<N(f)$ について成立するので逆向きの不等式が従う。\qe
+\st{系}{一般の重み表示と完備性} 定理\ref{th:ll}により，冪に限らずBanach関数ノルムは重み付き $L^1$ ノルムの上限である。また $E'$ にも正の重みが存在する。実際，有限測度分割 $A_n$ の各 $\one_{A_n}$ は $E'$ に属し，$\sum_n c_n N'(\one_{A_n})\le1$ となる $c_n>0$ を選べば，積分と級数の交換から $w_0=\sum_n c_n\one_{A_n}$ の $N'$ は1以下である。従って定理\ref{th:intersection}で $E$ の完備性が従う。従って定義13.1に完備性を別途仮定する必要はない。
+\st{命題}{順序連続性と連続双対} 上記に加え，$0\le f_n\downarrow0$，$f_1\in E$ なら $N(f_n)\to0$ と仮定する。このとき $E^*=E'$ が積分による等長同型として成立する。
+\pf 第7回と同じく有限測度集合上で $\lambda(A)=\ell(\one_A)$ とおけば順序連続性から可算加法性，有限分割の符号選択から有限変動性が従う。密度 $g$ をRadon--Nikodymで局所的に構成する。有界有限台の関数で等式が成立することは $N(u)\le\norm u_\infty N(\one_A)$ を用いた単関数近似から分かる。$|f|\wedge n$ と $X_n$ の指示関数を用いた切断を $\sgn(g)$ と掛け，単調収束を適用すれば $\int|fg|\le\norm\ell N(f)$ が従う。最後に $f$ 自身を切断近似し，誤差の絶対値が単調減少することから順序連続性を適用する。従って $\ell(f)=\int fg$ となる。等長性は $N'$ の定義による。\qe
+\st{問}{端点とFatou性} $E=L^\infty$ について $E'=L^1$ を示せ。$E^*$ がこれより大きくなり得ることを第7回の例で説明せよ。
+\st{問}{有限空間} 二点空間上の任意の絶対単調ノルムに対して，その単位球の極集合を用い定理\ref{th:ll}を図示せよ。
+\needspace{6\baselineskip}\subsection*{重み表示の必要性と $p$ 凸化}
+\st{例}{Fatou性の欠如} 数え上げ測度の $\N$ 上で $N(f)=\norm f_\infty$（$f\in c_0$），$N(f)=\infty$（その他）とする。この拡張ノルムの有限部分は Banach空間であり単調であるが，$f_n=\one_{\{1,\ldots,n\}}\uparrow1$ に対して $N(f_n)=1$，$N(1)=\infty$ なので Fatou性は成立しない。Köthe双対は $\ell^1$ であり，二重双対は $\ell^\infty$ である。実際，$N'(g)$ は有限部分和の上限 $\sum_k|g_k|$ に等しく，二度目の双対を取れば上限ノルムを得る。従って Fatou性なしには重み表示で元の空間を回復できない。
+\st{定理}{Banach関数ノルムの $p$ 凸化}\label{th:convexification} 定義13.1の $N$ と $1<p<\infty$ に対して $N_{(p)}(f)=N(|f|^p)^{1/p}$ と置く。このとき有限部分は Banach空間をなし，
+\[
+ N_{(p)}(f)=\sup_{\substack{w\ge0\\N'(w)\le1}}\norm f_{L^p(w\mu)}
+ =\sup_{\substack{w\ge0,\ N'(w)\le1\\v\ge0,\ \int v^q w\dd\mu\le1}}
+ \int |f|vw\dd\mu.
+\]
+従って $p$ 凸化した空間も重み付き $L^1$ ノルムの上限として構成できる。
+\pf 最初の等式は定理\ref{th:ll}を $|f|^p$ に適用すればよい。$w\mu$ は $\sigma$-有限である（$w$ は有限値 a.e. で，$X_n\cap\{w\le n\}$ を用いる）。次の等式は定理\ref{th:weight}を各非零測度 $w\mu$ に適用して得られる。$w\mu=0$ の場合は両辺0である。系13.4の正の $w_0$ に対し，第2回と同様に $L^q(w_0\mu)$ の単位球に a.e. 正の $v_0$ が存在する。従って重み族 $\{vw\}$ に $v_0w_0>0$ が含まれ，定理\ref{th:intersection}から完備性が従う。\qe
+\st{例}{交叉空間の凸化} $N(f)=\max(\norm f_1,\norm f_2)$ とすれば $N_{(p)}(f)=\max(\norm f_p,\norm f_{2p})$ である。$N=\norm{\cdot}_1$ の場合は通常の $L^p$，$N=\norm{\cdot}_\infty$ の場合は $L^\infty$ が回復される。
+\st{命題}{凸化を移す Mazur 型写像} $N$ が定義13.1の条件を満たすとする。$T(f)=\sgn(f)|f|^p$ は $N_{(p)}$ の有限部分から $N$ の有限部分への全単射であり，逆写像は $g\mapsto\sgn(g)|g|^{1/p}$ である。さらに
+\[
+ N(Tf-Th)\le p(N_{(p)}(f)+N_{(p)}(h))^{p-1}N_{(p)}(f-h),
+\]
+\[
+ N_{(p)}(T^{-1}g-T^{-1}k)\le 2^{1-1/p}N(g-k)^{1/p}.
+\]
+\pf 各 $w\ge0$，$N'(w)\le1$ に対して定理5.3を測度 $w\mu$ に適用し，上限を取る。第一式では各 $L^p(w\mu)$ ノルムを $N_{(p)}$ で抑える。第二式では各 $L^1(w\mu)$ ノルムを $N$ で抑える。全単射性は点ごとの計算による。\qe
+これは通常の Mazur写像を Banach関数空間の凸化へ拡張したものである。すなわち $L^p$ と $L^1$ の対応は孤立した現象ではない。

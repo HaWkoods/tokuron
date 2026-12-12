@@ -1,0 +1,26 @@
+\lecture{双対空間を測度によって回復する}
+\st{定理}{$L^p$ の双対性}\label{th:dual} $1<p<\infty$ のとき，$L^q\to(L^p)^*$，$g\mapsto\ell_g$，$\ell_g(f)=\int fg\dd\mu$ は線型等長同型である。
+\pf Hölderの不等式から有界性が分かり，第2回の最大化重みを符号付きにすれば $\norm{\ell_g}=\norm g_q$ が従う。全射性を示す。$\ell\in(L^p)^*$ を取り，$X_n\uparrow X$，$\mu(X_n)<\infty$ とする。$A\subset X_n$ に対し $\lambda_n(A)=\ell(\one_A)$ とおく。互いに素な集合の和について指示関数の有限和が $L^p$ 収束するので可算加法的である。また有限分割 $(A_i)$ について
+\[
+ \sum_i|\lambda_n(A_i)|=\ell\left(\sum_i\sgn(\lambda_n(A_i))\one_{A_i}\right)
+ \le\norm\ell\mu(X_n)^{1/p}.
+\]
+従って $\lambda_n$ は有限符号付き測度であり，$\lambda_n\ll\mu$ である。Radon--Nikodymの定理から密度 $g_n$ を得る。一意性により $g_{n+1}=g_n$ a.e. $X_n$ 上で なので，これらを貼り合わせた可測関数 $g$ を得る。$h$ が有界で $X_n$ に台を持つなら単関数近似によって $\ell(h)=\int hg\dd\mu$ である。
+$B_n=X_n\cap\{|g|\le n\}$ とし，$h_n=\sgn(g)|g|^{q-1}\one_{B_n}$ とおく。$a_n=\int_{B_n}|g|^q\dd\mu$ とすれば
+\[
+ a_n=\ell(h_n)\le\norm\ell\, a_n^{1/p},\qquad a_n^{1/q}\le\norm\ell.
+\]
+単調収束定理により $g\in L^q$ となる。任意の $f\in L^p$ は有限測度集合に台を持つ有界関数で $L^p$ 近似できるから，Hölderと $\ell$ の連続性により $\ell(f)=\int fg\dd\mu$ が従う。\qe
+\st{系}{反射性} $1<p<\infty$ なら $L^p$ は反射的である。
+\pf 双対性を $p,q$ の双方に適用する。得られた同型 $L^p\cong(L^q)^*\cong(L^p)^{**}$ は各 $g\in L^q$ に対して $f\mapsto\int fg\dd\mu$ と作用するので，標準埋め込みそのものである。\qe
+\st{注意}{端点} $p=1$ では同様の議論により $(L^1)^*=L^\infty$ を得るが，$(L^\infty)^*=L^1$ は一般には成り立たない。数え上げ測度上の $\ell^\infty$ において収束数列の極限汎関数をHahn--Banachで拡張すれば，各指示関数 $\one_{\{n\}}$ では0，$\one_{\N}$ では1となる有界線型汎関数が得られる。しかもノルム1であり，$0\le f\le1$ なら $\ell(f)=1-\ell(1-f)\ge0$ だから正値である。可算加法的な測度では表せない。
+\st{問}{ノルムを与える汎関数} $f\ne0$ に対し $\ell(f)=\norm f_p$，$\norm\ell=1$ を満たす唯一の汎関数を求めよ。
+\st{問}{$p=1$ の証明} 上の証明を修正して $g\in L^\infty$ であることを示せ。特に集合 $\{|g|>\norm\ell+\epsilon\}$ に注目せよ。
+\needspace{6\baselineskip}\subsection*{測度を回復する際の端点と稠密性}
+\st{命題}{切断近似と局所密度} $1\le p<\infty$，$f\in L^p$ とする。有限測度集合 $X_n\uparrow X$ について $f_n=\sgn(f)(|f|\wedge n)\one_{X_n}$ とおけば $\norm{f-f_n}_p\to0$ である。
+\pf $|f-f_n|^p\to0$ a.e. かつ $|f-f_n|^p\le |f|^p$ なので支配収束定理を適用する。各 $f_n$ は有限測度集合に台を持つ有界単関数で一様近似でき，その誤差の $L^p$ ノルムは一様誤差と $\mu(X_n)^{1/p}$ の積以下である。\qe
+\st{定理}{$L^1$ の連続双対} $L^\infty\to(L^1)^*$，$g\mapsto\ell_g$ は線型等長同型である。
+\pf $\int|fg|\le\norm f_1\norm g_\infty$。逆向きのノルム評価は $0<a<\norm g_\infty$ に対し $\{|g|>a\}$ の有限正測度部分集合 $A$ を選び，$f=\sgn(g)\one_A/\mu(A)$ とすれば得られる。全射性は定理\ref{th:dual}の局所測度構成を $p=1$ で用いる。$A\subset X_n\cap\{|g|>\norm\ell+\epsilon\}$ について $\int_A |g|\dd\mu\le\norm\ell\,\mu(A)$（$\sgn(g)\one_A$ に適用）だからこの集合は零測度である。$n\to\infty$，$\epsilon\downarrow0$ により $\norm g_\infty\le\norm\ell$ が従う。切断近似により全 $L^1$ 上で表示が成立する。\qe
+\st{命題}{順序連続な汎関数の特徴} $L^\infty$ 上の正値有界線型汎関数 $\ell$ が $g\in L^1_+$ によって $\ell(f)=\int fg\dd\mu$ と表されるための必要十分条件は，$0\le f_n\downarrow0$ a.e. なら $\ell(f_n)\to0$ となることである。
+\pf 必要性は支配収束定理による。逆に $\lambda(A)=\ell(\one_A)$ とおくと有限加法性と上からの連続性により有限正測度となる。零集合の指示関数は $L^\infty$ で0だから $\lambda\ll\mu$。Radon--Nikodym の定理で $g\ge0$，$\int g=\ell(1)<\infty$ を得る。単関数近似とノルム連続性で全ての $f$ に拡張する。\qe
+\st{例}{可算加法性を失う場合} 注意7.3の収束列の極限汎関数の拡張 $\ell$ について，$f_n=\one_{\{n,n+1,\ldots\}}$ は $0\le f_n\downarrow0$ であるが $\ell(f_n)=1$ である。従ってノルム連続性と順序連続性は異なる。

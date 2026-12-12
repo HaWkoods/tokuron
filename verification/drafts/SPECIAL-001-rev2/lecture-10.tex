@@ -1,0 +1,59 @@
+\lecture{劣微分とBregman距離}
+\st{定義}{劣微分} proper な凸汎関数 $F:E\to(-\infty,\infty]$ と $F(f)<\infty$ なる $f$ に対して
+\[
+ \partial F(f)=\{\ell\in E^*:F(h)\ge F(f)+\ell(h-f)\ (h\in E)\}
+\]
+とおく。$F$ がFréchet微分可能ならば $\partial F(f)=\{DF(f)\}$ である（凸性による接線不等式と方向微分から従う）。
+\st{定理}{凸積分汎関数の劣微分} 第9回の仮定の下，$I_\phi(f)<\infty$ なる $f\in L^p$ と $g\in L^q$ に対し
+\[
+ g\in\partial I_\phi(f)\quad\Longleftrightarrow\quad g(x)\in\partial_t\phi(x,f(x))\quad\text{a.e.}
+\]
+\pf 共役の定義により $g\in\partial I_\phi(f)$ と $I_\phi(f)+I_\phi^*(g)=\int fg\dd\mu$ は同値である。前回の共役表示から，これは非負関数 $\phi(x,f)+\phi^*(x,g)-fg$ の積分が0であることと同値である。従って点ごとにFenchel--Youngの等号が a.e. に成立することと同値である。\qe
+\st{定義}{Bregman距離} $g\in\partial F(f)$ に対して
+\[
+ D_F(h,f;g)=F(h)-F(f)-\ip{h-f}{g}\ge0
+\]
+と定める。通常の距離と異なり対称性・三角不等式は一般に成立しない。$F$ が微分可能なら $g=DF(f)$ とし，$D_F(h,f)$ と書く。
+\st{命題}{冪汎関数のBregman距離} $F_p(f)=P_p(f)/p$ について
+\[
+ D_{F_p}(h,f)=\frac1p\int |h|^p\dd\mu+\frac1q\int|f|^p\dd\mu-\int hJ_p(f)\dd\mu.
+\]
+また $D_{F_p}(h,f)=0$ と $f=h$ a.e. は同値である。
+\pf 第4回の微分を用いて整理する。Fenchel--Youngの等号条件から第二の主張が従う。\qe
+\st{例}{二次の場合} $D_{F_2}(h,f)=\norm{h-f}_2^2/2$ となる。$p\ne2$ では一般に非対称である。例えば $X$ が一点，$f=1,h=0$ なら $D_{F_p}(0,1)=1/q$，$D_{F_p}(1,0)=1/p$ となる。
+\st{命題}{単調性と支持超平面} $g\in\partial F(f)$，$k\in\partial F(h)$ なら $\ip{f-h}{g-k}\ge0$ である。実際，二つの劣微分不等式を加えればよい。$F_p$ では $J_p$ がこの単調性を担う。
+\st{問}{三点恒等式} $D_F(u,v)-D_F(u,w)-D_F(w,v)=\ip{u-w}{DF(w)-DF(v)}$ を示せ（$F$ は微分可能とする）。
+\st{問}{非微分可能な積分} $I(f)=\int |f|\dd\mu$ を $L^1$ 上で考え，劣微分を $L^\infty$ の関数として記述せよ。
+\needspace{6\baselineskip}\subsection*{定量的凸性と双対写像}
+\st{命題}{冪の狭義単調性} $a,b\in\R$，$p\ge2$ なら
+\[
+ (H_{p-1}(a)-H_{p-1}(b))(a-b)\ge 2^{2-p}|a-b|^p.
+\]
+\pf $a>b$ としてよい。$a,b$ が同符号なら $(u+v)^{p-1}\ge u^{p-1}+v^{p-1}$（$u,v\ge0$）を用いる。異符号なら凸性から $|a|^{p-1}+|b|^{p-1}\ge2^{2-p}(|a|+|b|)^{p-1}$ である。$a-b$ を掛ければよい。\qe
+\st{系}{Bregman距離の下界} $p\ge2$ なら
+\[
+ D_{F_p}(h,f)\ge\frac{2^{2-p}}p\norm{h-f}_p^p.
+\]
+\pf $d=h-f$ と置き，定理\ref{th:deriv}の剰余表示を用いる。前命題を $a=f(x)+td(x)$，$b=f(x)$ に適用して $t>0$ で割ると $\ip{d}{J_p(f+td)-J_p(f)}\ge2^{2-p}t^{p-1}\norm d_p^p$ となる。$t$ について積分すればよい。\qe
+\st{定理}{$p\ge2$ における一様凸性} $p\ge2$，$\norm f_p,\norm h_p\le1$，$\norm{f-h}_p\ge\epsilon>0$ なら
+\[
+ \norm{\frac{f+h}{2}}_p^p\le1-2^{2-2p}\epsilon^p.
+\]
+\pf $m=(f+h)/2$ とすると，$D_{F_p}(f,m)+D_{F_p}(h,m)=F_p(f)+F_p(h)-2F_p(m)$ である。前系の下界を各項に適用し，$\norm{f-m}_p=\norm{h-m}_p=\norm{f-h}_p/2$ を使えば $F_p(m)\le (F_p(f)+F_p(h))/2-(2^{2-2p}/p)\norm{f-h}_p^p$ を得る。\qe
+\st{命題}{$1<p<2$ における定量的単調性} $1<p<2$ とする。$f,h\in L^p$，$\norm f_p+\norm h_p>0$ なら
+\[
+ \ip{f-h}{J_p(f)-J_p(h)}
+ \ge (p-1)\frac{\norm{f-h}_p^2}{(\norm f_p+\norm h_p)^{2-p}}.
+\]
+\pf 実数 $a,b$ について $H_{p-1}$ は局所絶対連続で，導関数は0以外で $(p-1)|t|^{p-2}$ である。従って $(H_{p-1}(a)-H_{p-1}(b))(a-b)\ge(p-1)|a-b|^2/(|a|+|b|)^{2-p}$（$a=b=0$ では右辺を0とする）。$u=|f-h|$，$v=|f|+|h|$ として積分する。Hölder を指数 $2/p$，$2/(2-p)$ で使うと
+\[
+ \int u^p\le\left(\int u^2/v^{2-p}\right)^{p/2}
+                 \left(\int v^p\right)^{(2-p)/2}.
+\]
+これを整理し Minkowski を用いれば主張を得る。\qe
+\st{系}{$1<p<2$ における一様凸性} $\norm f_p,\norm h_p\le1$，$\norm{f-h}_p\ge\epsilon>0$ なら
+\[
+ \norm{(f+h)/2}_p^p\le1-p(p-1)2^{p-5}\epsilon^2.
+\]
+\pf 単位球内の $u,v$ について線分も単位球に属するから，前命題と剰余の積分表示から $D_{F_p}(u,v)\ge(p-1)2^{p-3}\norm{u-v}_p^2$ となる（分母を $2^{2-p}$ で抑え，$t$ を積分）。上の中点の恒等式に代入し，$\norm{f-m}_p=\norm{f-h}_p/2$ を用いる。\qe
+以上により全ての $1<p<\infty$ に対して $L^p$ の一様凸性が導かれた。ここでは反射性は第7回で直接示しており，一様凸性から反射性を導く一般定理を必要としない。

@@ -1,0 +1,45 @@
+\lecture{変分問題への応用と別の線型化}
+\st{例}{線型制約付き最小化} $a\in L^q\setminus\{0\}$，$b\in\R$ とする。$\int af\dd\mu=b$ の下で $F_p(f)=\norm f_p^p/p$ を最小化する。Hölderから $F_p(f)\ge |b|^p/(p\norm a_q^p)$ であり，
+\[
+ f_*=\frac{b}{\norm a_q^q}J_q(a)
+\]
+は制約を満たし等号を実現する。$F_p$ の狭義凸性により最小解は一意である。双対側では
+\[
+ \max_{\lambda\in\R}\left\{\lambda b-\frac{|
+ \lambda|^q}{q}\norm a_q^q\right\}
+\]
+となる。Youngの不等式から弱双対性が成立し，$\lambda_*=\sgn(b)|b|^{p-1}/\norm a_q^p$ で一致する。従って無限次元の問題を一変数の最大化問題に帰着できる。
+\st{命題}{複数の制約と双対変数} $a_i\in L^q$ ($i=1,\ldots,m$) が線型独立で，$Tf=(\int a_i f\dd\mu)_i$ とする。$Tf=b$ の下での $\inf F_p(f)$ は
+\[
+ \max_{\lambda\in\R^m}\left\{\lambda\cdot b-\frac1q\int\Big|\sum_i\lambda_i a_i\Big|^q\dd\mu\right\}
+\]
+に等しい。
+\pf $T^*\lambda=\sum_i\lambda_i a_i$ は単射であるから，有限次元性により $\norm{T^*\lambda}_q\ge c|\lambda|$ となる $c>0$ がある。双対目的関数は $|\lambda|\to\infty$ で $-\infty$ に向かい，連続なので最大点 $\lambda_*$ がある。第4回の微分公式を $q$ に適用すれば停留条件は $TJ_q(T^*\lambda_*)=b$ である。従って $f_*=J_q(T^*\lambda_*)$ が主問題で許容され，Fenchel--Youngの等号により主双対の値が一致する。\qe
+\st{命題}{層状積分による固定測度表現} 非負可測関数 $f$ と $p>0$ に対し，積測度 $\eta=\mu\otimes(p t^{p-1}\dd t)$ on $X\times(0,\infty)$ を取ると
+\[
+ \int_X f^p\dd\mu=\eta\big(\{(x,t):0<t<f(x)\}\big)
+ =\int_{X\times(0,\infty)}\one_{\{t<f(x)\}}\dd\eta.
+\]
+\pf $f(x)^p=\int_0^{f(x)}p t^{p-1}\dd t$ にTonelliの定理を適用する。\qe
+これは固定測度を用いる代わりに，被積分関数を指示関数へ非線型に持ち上げる方法である。$\int_X f^p\dd\mu=p\int_0^\infty t^{p-1}\mu(f>t)\dd t$ という分布関数表示も得られる。一方，元の $X$ 上の固定測度について $\int_0^\infty\nu(f>t)\dd t$ と重みなしに積分すると一次斉次となる。冪を表現するには高さ方向の重みが本質的である。容量に関するChoquet積分も固定容量に対して正斉次なので，そのまま $P_p$ の表現にはならない。
+\st{問}{最小化と双対写像} $m=1$ の問題で $p=2$ として，直交射影との対応を説明せよ。
+\st{問}{分布関数} $f(x)=x^{-a}$ on $(0,1)$ に対し層状積分から $L^p$ に属する条件を求めよ。
+\needspace{6\baselineskip}\subsection*{非線型汎関数の線型表示を使った変分法}
+\st{命題}{双対問題からの誤差評価} 例14.1の制約を満たす $f$ と最小解 $f_*$ に対して
+\[
+ F_p(f)-F_p(f_*)=D_{F_p}(f,f_*).
+\]
+特に $p\ge2$ では $F_p(f)-F_p(f_*)\ge 2^{2-p}\norm{f-f_*}_p^p/p$ となる。
+\pf $J_p(f_*)=\lambda_* a$ であり $\int a(f-f_*)\dd\mu=0$ だから Bregman距離の線型項は0である。下界は第10回から従う。\qe
+\st{例}{二つの制約} 数え上げ測度の三点空間で $p=2$，$a_1=(1,1,0)$，$a_2=(0,1,1)$，$b=(1,2)$ とする。双対目的関数は $\lambda_1+2\lambda_2-(2\lambda_1^2+2\lambda_1\lambda_2+2\lambda_2^2)/2$ である。停留条件 $2\lambda_1+\lambda_2=1$，$\lambda_1+2\lambda_2=2$ から $\lambda_*=(0,1)$，$f_*=(0,1,1)$ を得る。任意の許容点との差は制約の核に属し，$f_*$ と直交する。
+\st{定理}{層状積分から分布によるノルム表示} $f\in L^0$ に対し $d_f(t)=\mu(\{|f|>t\})$（$t>0$）と置く。任意の $p>0$ について
+\[
+ \norm f_p^p=p\int_0^\infty t^{p-1}d_f(t)\dd t.
+\]
+また $f,h$ が同じ分布関数を持つなら全ての有限指数の拡張 $L^p$ ノルムは一致する。
+\pf 命題14.3を $|f|$ に適用して積分順序を交換する。後半は式から直ちに従う。\qe
+\st{例}{Lorentz型量への導入} $0<p,r<\infty$ に対し
+\[
+ N_{p,r}(f)=\left(p\int_0^\infty t^{r-1}d_f(t)^{r/p}\dd t\right)^{1/r}
+\]
+とおくと $r=p$ の場合は $\norm f_p$ となる。一般の $r$ では Lorentz空間の（規約に応じた）準ノルムとして用いられる量である。ただし上式が全ての指数でノルムになるとは主張しない。分布を使うと，点ごとの冪だけでは表現しにくい関数空間へも理論を拡張できる。

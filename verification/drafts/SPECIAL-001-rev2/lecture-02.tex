@@ -1,0 +1,36 @@
+\lecture{重み付き積分の上限とノルムの構成}
+本回ではHölderの不等式を前提とせず，実数上の凸性と非負積分から $L^p$ の三角不等式を導く。重みの族をあらかじめ固定することが重要である。
+\st{補題}{Youngの不等式} $a,b\ge0$ ならば $ab\le a^p/p+b^q/q$ である。等号成立は $b=a^{p-1}$ と同値である。
+\pf $t\mapsto tb-t^p/p$ の $t\ge0$ における最大値を計算すると，$t=b^{q-1}$ で $b^q/q$ を得る。\qe
+\st{定義}{重みの族} $W_q=\{w\ge0:\int w^q\dd\mu\le1\}$ とし，$\nu_w=w\mu$ と書く。任意の可測関数 $f$ に対し，
+\[
+ N(f)=\sup_{w\in W_q}\int |f|w\dd\mu
+      =\sup_{w\in W_q}\norm{f}_{L^1(\nu_w)}.
+\]
+\st{定理}{重み付き $L^1$ による $L^p$ ノルムの表現}\label{th:weight} 拡張実数として $N(f)=P_p(f)^{1/p}$ である。$0<P_p(f)<\infty$ ならば上限を実現する重みは $w_f=|f|^{p-1}/\norm{f}_p^{p-1}$ である。
+\pf $0<P_p(f)<\infty$ とする。$a=|f|/P_p(f)^{1/p}$，$b=w$ としてYoungの不等式を積分すれば $\int aw\dd\mu\le1$ となり，$N(f)\le P_p(f)^{1/p}$ を得る。$w_f^q=|f|^p/P_p(f)$ であり，$\int w_f^q\dd\mu=1$ なので逆向きの不等式も得られる。$P_p(f)=0$ の場合は明らかである。$P_p(f)=\infty$ の場合，$X_n\uparrow X$，$\mu(X_n)<\infty$ となる列を選び，$f_n=(|f|\wedge n)\one_{X_n}$ とおく。$N(f)\ge N(f_n)=P_p(f_n)^{1/p}\to\infty$ が単調収束定理より従う。\qe
+\st{系}{HölderとMinkowski} $\int |fg|\dd\mu\le\norm{f}_p\norm{g}_q$ であり，$\norm{f+g}_p\le\norm{f}_p+\norm{g}_p$ である。
+\pf $g\ne0$ ならば $|g|/\norm{g}_q\in W_q$ であり，第一の不等式は定理から直ちに従う。第二については各 $w\in W_q$ に対して
+\[
+ \int |f+g|w\dd\mu\le\int|f|w\dd\mu+\int|g|w\dd\mu\le N(f)+N(g).
+\]
+上限を取ればよい。従って $N(f)<\infty$ の集合は線型空間であり，$N$ はノルムを定める。\qe
+\st{命題}{単位球の交叉表示} $B_p=\bigcap_{w\in W_q}\{f:\int |f|w\dd\mu\le1\}$ である。$f_n\to f$ a.e. ならば $\norm{f}_p\le\liminf_n\norm{f_n}_p$ が成立する。
+\pf 前半は定理\ref{th:weight}そのものである。後半は各重みにFatouの補題を適用し，上限を取ることで得られる。\qe
+\st{例}{二点空間} $p=q=2$ のとき $W_2$ は第一象限の閉単位円板であり，$N(a,b)=\sup_{u^2+v^2\le1,\ u,v\ge0}(|a|u+|b|v)$ となる。各 $u,v$ が定める菱形（一方の重みが0なら帯，両方が0なら全平面）の交叉が円板を与える。
+\st{問}{最大化の一意性} $0<\norm f_p<\infty$ のとき $w_f$ が a.e. の意味で唯一の最大化重みであることをYoungの等号成立条件から示せ。
+\st{問}{有限測度} $1\le r<p$，$0<\mu(X)<\infty$ とする。$\norm{f}_r\le\mu(X)^{1/r-1/p}\norm{f}_p$ を重み表示から示せ。
+\needspace{6\baselineskip}\subsection*{等号条件と重みの選択}
+\st{命題}{Hölderの等号成立条件} $f\in L^p$，$g\in L^q$ がともに非零とする。$\int|fg|\dd\mu=\norm f_p\norm g_q$ の必要十分条件は
+\[
+ \frac{|f|^p}{\norm f_p^p}=\frac{|g|^q}{\norm g_q^q}\quad\text{a.e.}
+\]
+である。さらに $|\int fg\dd\mu|=\norm f_p\norm g_q$ のためには，前の条件に加え $fg$ が a.e. 一定符号であることが必要十分である。
+\pf 正規化した Young の不等式の差は非負可積分関数であり，その積分が0となることと a.e. で差が0となることは同値である。符号付きの式ではさらに $|\int fg|\le\int|fg|$ の等号を調べればよい。\qe
+\st{系}{最適重みの一意性} $0<\norm f_p<\infty$ なら $\int|f|w\dd\mu=\norm f_p$ となる $w\in W_q$ は定理\ref{th:weight}の $w_f$ に限る。
+\pf 等号が成立するなら $\norm w_q=1$ であり，上の命題から $w^q=|f|^p/\norm f_p^p$ となる。\qe
+\st{命題}{正の重みへの制限} $W_q$ の上限表示は $w>0$ a.e. を満たす重みだけを用いても成立する。
+\pf 有限測度分割 $A_n$ を取り，$v=\sum_{n\ge1}2^{-n}(1+\mu(A_n))^{-1/q}\one_{A_n}$ とすれば $v>0$ a.e. かつ $\int v^q\dd\mu\le1$ である。$w\in W_q$ に対して $w_\epsilon=(1-\epsilon)w+\epsilon v$ と置く。$t^q$ の凸性から $w_\epsilon\in W_q$ であり，$w_\epsilon>0$ a.e. である。$\int|f|w_\epsilon\dd\mu\ge(1-\epsilon)\int|f|w\dd\mu$ と $\epsilon\downarrow0$ を用いる。\qe
+\st{例}{正の最適重みが存在しない場合} $f=\one_A$，$0<\mu(A)<\infty$，$\mu(X\setminus A)>0$ なら $w_f=\mu(A)^{-1/q}\one_A$ である。従って正の重みだけでもノルムを回復するが，上限は実現されない。等号実現と上限値の回復は区別する必要がある。
+\st{命題}{分離する重みの役割} $N(f)=\sup_{w\in W}\int |f|w\dd\mu$ とする。この拡張ノルムは絶対値にのみ依存し，単調である。$N(f)=0$ が $f=0$ a.e. を含意することと，すべての正測度集合 $A$ に対してある $w\in W$ が $\int_Aw\dd\mu>0$ を満たすことは同値である。
+\pf 必要性は $f=\one_A$ による。逆に  $f$ が零同値類でないならある $k\ge1$ で $A=\{|f|>1/k\}$ が正測度を持つ。$N(f)\ge k^{-1}\int_Aw\dd\mu>0$ となる。\qe
