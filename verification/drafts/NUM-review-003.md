@@ -1,0 +1,8 @@
+# NUM 精査増補 第2稿
+対象初稿は GitHub blob d4db5f95ec1cc09baf7764287cdd70aa23c46f55 / run 48989835007 / artifact 16622967336。添付PDFと抽出テキスト一致。全32頁の縮小外観とソース・コードを確認。元の158 IDを維持。実対称行列・実シフトの逆反復法、非空・停止条件、誘導ノルム、後退誤差、凸領域、有限精度残差の解釈を補正。TableとTotalによる具体的な添字評価、QR分解の形状・残差、Rationalizeによる参照誤差評価を改善。残差による根の事後誤差と区間維持Newton法、Kepler方程式、重心形式、鋭いSimpson誤差定数、熱伝導差分残差評価、参照グラフ3個を追加。追加実ソース照合：Mathlib固定版 fc4f59e577feb1a4956671bc04ac18aaaf8cd842 の Analysis/Calculus/Deriv/MeanValue.lean（exists_deriv_eq_slope 実証明）、Topology/MetricSpace/Contracting.lean（apriori_edist_iterate_efixedPoint_le', edist_efixedPoint_le'）、LinearAlgebra/Lagrange.lean（eval_interpolate_at_node, eq_interpolate_of_eval_eq の実証明）、Analysis/Calculus/Taylor.lean（taylor_mean_remainder_bound の係数は n! であり鋭い剰余評価と同一視しない）。Google Drive Nocedal-Wright Numerical Optimization 1999 §2.2, §10.1 pp.256–257 の本文（条件数二乗・QR）を再取得。Wolfram公式 QRDecomposition, Norm と FNC barycentric, adaptive integration を確認。重心形式・鋭いSimpson・離散最大値原理の追加証明は独自の実数論証であり、直接Mathlib対応は未確定。Lean/Wolfram実行環境なし。全項目の個別依存監査・独立査読は未完。公開指示なしのため候補版として保存。
+
+## 組版と検査（第2稿）
+固定原稿 f3a72fdfb7476e8342a975199408a067da4d0dd9。Actions run 48995423873 成功、artifact 16626105902、PDF blob 910dc51f1a0095dfcd16e338bf57a005d01819a9（415578 bytes）。A4 37頁、全175項目、初稿158 IDを維持し17項目増補、20実験・15実習ファイル、参照グラフ3個。全24 TeX原稿の取得成果物のgit hashが台帳と一致。全37頁の縮小外観を点検。全フォント埋込、非致命的なフォントサイズ代替警告あり。Overfull/Underfull、欠字、未定義参照なし。PDF原稿の20 verbatimブロックと15 .wl ファイルの内容一致（空白とコメントを除く）、括弧の対応を確認。初稿の二分法、積分、冷却、熱伝導の参照値を独立再計算し一致を確認。Simpson誤差核を記号計算で展開・積分し1/90を確認。Mathematicaカーネル未実行、Lean実行・全項目対応・独立数学査読未完。公開サイトは変更しない。
+
+## ユーザー指示による公開
+第2稿確認版、A4 37頁、PDF blob 910dc51f1a0095dfcd16e338bf57a005d01819a9、原稿 f3a72fdfb7476e8342a975199408a067da4d0dd9、175 ID、20実験、15 .wl。検査結果は上記に従う。形式検証・Wolfram実行・独立査読は未完。正式完成版ではない。

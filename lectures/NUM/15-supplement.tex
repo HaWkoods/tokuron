@@ -1,0 +1,41 @@
+\par\medskip\noindent\textbf{補足：疎構造を利用した三重対角系の解法}
+\statement{命題}{（三重対角行列のThomas法）}下側対角を $a_i$（$i=2,\ldots,m$），主対角を $b_i$，上側対角を $c_i$（$i=1,\ldots,m-1$）とする三重対角線形系を考える．消去の際にピボットが零にならなければ，
+\[
+ \begin{aligned}
+  \tilde b_1&=b_1,\quad \tilde d_1=d_1,\\
+  q_i&=a_i/\tilde b_{i-1},\\
+  \tilde b_i&=b_i-q_i c_{i-1},\quad
+  \tilde d_i=d_i-q_i\tilde d_{i-1}
+ \end{aligned}
+\]
+を計算し，$x_m=\tilde d_m/\tilde b_m$，
+$x_i=(\tilde d_i-c_i x_{i+1})/\tilde b_i$ とすれば解が得られる．必要演算回数・記憶量はいずれも $O(m)$ である．
+\proofhead 第5回のGauss消去を，零でない三本の対角成分だけに対して実行したものである．第 $i-1$ 行を用いて第 $i$ 行の下側対角成分を消去しても，それより右側の遠い成分は生じない．各行で定数回の演算しか要さず，後退代入も同様．\proofend
+\statement{系}{}本回の熱伝導問題では $h^2A$ の主対角 $2$，上下対角 $-1$ に対して消去ピボットは $\tilde b_i=(i+1)/i$ となる．従って零ピボットは発生しない．
+\proofhead $\tilde b_1=2$．$\tilde b_i=2-1/\tilde b_{i-1}=2-(i-1)/i=(i+1)/i$ を帰納的に得る．\proofend
+\statement{例題}{（高速解法の比較）}差分問題で行列を作る代わりに三本の対角成分だけを用いる．右辺は $h^2 f(x_i)$ として計算する．
+\solutionhead 次のコードで自作のThomas法と疎行列の組込み解法を比較する．
+\begin{verbatim}
+ClearAll[thomas,n,h,rhs,mat,x1,x2,grid,t1,t2];
+thomas[a_,b_,c_,d_] := Catch[Module[
+ {p=b,r=d,x,m=Length[b],i,q},
+ Do[If[p[[i-1]]==0,Throw[$Failed]];
+  q=a[[i-1]]/p[[i-1]];
+  p[[i]]=p[[i]]-q c[[i-1]];
+  r[[i]]=r[[i]]-q r[[i-1]],{i,2,m}];
+ If[p[[m]]==0,Throw[$Failed]];
+ x=ConstantArray[0,m]; x[[m]]=r[[m]]/p[[m]];
+ Do[x[[i]]=(r[[i]]-c[[i]] x[[i+1]])/p[[i]],
+ {i,m-1,1,-1}];x]];
+n=1000; h=1./n; grid=Range[n-1] h;
+rhs=h^2 Pi^2 Sin[Pi grid];
+mat=SparseArray[{Band[{1,1}]->2.,
+ Band[{1,2}]->-1.,Band[{2,1}]->-1.},{n-1,n-1}];
+{t1,x1}=AbsoluteTiming[thomas[ConstantArray[-1.,n-2],
+ ConstantArray[2.,n-1],ConstantArray[-1.,n-2],rhs]];
+{t2,x2}=AbsoluteTiming[LinearSolve[mat,rhs]];
+Print[{t1,t2,Norm[x1-x2,Infinity]}];
+Print[{Norm[mat.x1-rhs,Infinity],
+ Norm[x1-Sin[Pi grid],Infinity]}];
+\end{verbatim}
+理論上の $O(n)$ という演算量は，処理系が高度に最適化した疎行列の求解より自作コードが必ず速いことを意味しない．実際の測定時間とノルムを確認し，実装と算法を区別する．ここでは内部点が多くなるため，疎行列を利用する意味が特に明確になる．\proofend

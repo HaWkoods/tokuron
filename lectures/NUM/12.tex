@@ -1,0 +1,65 @@
+\lecture{数値積分と誤差制御}
+複雑な関数の積分は初等関数で表されるとは限らない．例えば測定した流量の時間積分は累積量を，速度の積分は移動距離を与える．有限個の評価値を利用して積分を近似する．
+\statement{定義}{（求積公式）}区間 $[a,b]$ 上の積分 $I(f)=\int_a^b f(x)\,dx$ を，節点 $x_i$ と重み $w_i$ による和 $Q(f)=\sum_i w_i f(x_i)$ で近似する．次数 $d$ 以下の多項式すべてに対し $Q(p)=I(p)$ なら少なくとも代数的精度 $d$ を持つという．
+\statement{定義}{（複合台形則）}等間隔分割 $x_i=a+ih$，$h=(b-a)/n$ に対し
+\[
+ T_n=h\left(\tfrac12 f(a)+\sum_{i=1}^{n-1}f(x_i)
+                   +\tfrac12f(b)\right).
+\]
+各小区間での線形補間の積分である．
+\statement{定理}{（台形則の誤差）}$f\in C^2([a,b])$ とする．
+\[
+ |I(f)-T_n|\le (b-a)h^2\|f''\|_\infty/12.
+\]
+\proofhead 第9回の補間誤差から小区間 $[x_i,x_{i+1}]$ 上の誤差は $\frac12 M_2(x-x_i)(x_{i+1}-x)$ 以下である．積分すると $M_2h^3/12$．$n$ 区間について加えれば所要の評価になる．Riemann積分の単調性と加法性（CAL2）を用いた．\proofend
+\statement{定義}{（Simpson則）}等間隔の3点 $m-h,m,m+h$ で二次補間した多項式を積分すると
+\[
+ S=\frac h3\{f(m-h)+4f(m)+f(m+h)\}
+\]
+となる．
+\proofhead $t=x-m$ とし，補間多項式を $A+Bt+Ct^2$ と書く．$A=f(m)$，$C=(f(m-h)+f(m+h)-2f(m))/(2h^2)$ だから積分 $2hA+\frac23h^3C$ は表示式に一致する．奇数次の単項式 $t,t^3$ は積分・求積値がともに零なので，三次以下の多項式で正確である．\proofend
+\statement{定理}{（複合Simpson則の誤差）}$n$ を偶数，$f\in C^4([a,b])$，$h=(b-a)/n$ とする．
+\[
+ S_n=\frac h3\left[f(a)+f(b)+4\sum_{i\text{ odd}}f(x_i)
+                 +2\sum_{\substack{0<i<n\\i\text{ even}}}f(x_i)\right]
+\]
+と定める（奇数和も $0<i<n$）．このとき
+\[
+ |I(f)-S_n|\le (b-a)h^4\|f^{(4)}\|_\infty/45.
+\]
+\proofhead 二小区間の中点 $m$ で三次Taylor多項式 $p$ を取る．余項 $r=f-p$ は $|r(m+t)|\le M_4 |t|^4/24$．Simpson則は $p$ に対して正確だから，局所誤差は
+\[
+ |I(r)|+|S(r)|\le M_4 h^5/60+M_4 h^5/36
+ =2M_4h^5/45
+\]
+である．$n/2$ 個を加えて示せる．この上界は単純なTaylor評価で得たものであり，鋭い係数 $1/180$ は本回末尾の補足で証明する．\proofend
+\statement{命題}{（Richardsonによる誤差推定）}$Q_h=I+ch^p+o(h^p)$，$p>0$ が成立するなら，
+\[
+ Q_{h/2}-I=\frac{Q_h-Q_{h/2}}{2^p-1}+o(h^p).
+\]
+\proofhead $Q_h-Q_{h/2}=ch^p(1-2^{-p})+o(h^p)$ であり，両辺を $2^p-1$ で割れば $ch^p2^{-p}+o(h^p)$ となる．主要誤差項が仮定どおりでない場合は使えない．この推定値は厳密な誤差保証とは限らない．\proofend
+\statement{例題}{}$f(x)=e^{-x^2}$ の $[0,1]$ 上の積分を台形則・Simpson則で比較する．$f''=(4x^2-2)e^{-x^2}$ なので $M_2\le2$ と取れる．
+\solutionhead $n=100$ なら台形則の厳密演算での絶対誤差は $1/(6\cdot10^4)$ 以下．Simpson則では四階導関数の上界を同様に求めることができる．比較参照値として高精度の組込み積分を用いるが，それ自体を厳密値と称してはいけない．この例は $\sqrt\pi\,\operatorname{erf}(1)/2$ という厳密な特殊関数表示も持つ．\proofend
+
+\statement{例題}{（Mathematica実習）}以下を実行し，理論と比較せよ．
+\begin{verbatim}
+ClearAll[f,trap,simp,ref,rows,ns];
+f[x_] := Exp[-x^2];
+trap[n_] := Module[{h=1/n},
+ N[h (f[0]/2+Sum[f[i h],{i,1,n-1}]+f[1]/2),40]];
+simp[n_] := Module[{h=1/n},
+ N[h/3 (f[0]+f[1]+4 Sum[f[(2 i-1) h],{i,1,n/2}]
+ +2 Sum[f[2 i h],{i,1,n/2-1}]),40]];
+ref=N[Sqrt[Pi] Erf[1]/2,50];
+ns={4,8,16,32,64};
+rows=Table[{1/n,Abs[trap[n]-ref],Abs[simp[n]-ref]},
+ {n,ns}];
+Print[TableForm[rows]];
+Print[ListLogLogPlot[{rows[[All,{1,2}]],
+ rows[[All,{1,3}]]},Joined->True,
+ PlotLegends->{"trapezoid","Simpson"}]];
+Print[NIntegrate[f[x],{x,0,1},WorkingPrecision->50]];
+\end{verbatim}
+\solutionhead \verb|NIntegrate| は数値積分の組込み関数であり，内部で刻みや求積法を調整する．ここでは自作の固定刻み幅の算法と比較する．\verb|Erf| は誤差関数，\verb|Sqrt[Pi] Erf[1]/2| は厳密な式である．\verb|WorkingPrecision->50| は内部演算精度の指定であり，誤差が必ず $10^{-50}$ 以下という意味ではない．刻み幅を半分にすると誤差が概ね1/4または1/16になる範囲を観察する．\proofend
+\statement{問}{}$f(x)=x^4$ を区間 $[0,1]$ で積分し，台形則・Simpson則の実誤差と理論上界を比較せよ．
+\statement{問}{}$\int_0^1\sqrt{x}\,dx=2/3$ に同じ実習を適用せよ．$f$ が端点で滑らかでないため前の収束次数の証明を適用できないことを説明せよ．

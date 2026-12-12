@@ -1,0 +1,44 @@
+\lecture{区分補間とChebyshev節点}
+高次数の多項式で全データを一度に補間する方法は，必ずしも正確ではない．節点の選び方と局所的な近似を用いる方法を比較する．
+\statement{定義}{（区分線形補間）}分割 $a=x_0<\cdots<x_n=b$ に対し，各区間 $[x_i,x_{i+1}]$ 上で端点の値を結ぶ一次式を用いる．全区間で連続であるが，一般には節点で微分可能でない．
+\statement{定理}{}$f\in C^2([a,b])$，最大刻み幅 $h=\max_i(x_{i+1}-x_i)$ に対し，区分線形補間 $I_hf$ は
+\[
+ \|f-I_hf\|_\infty\le\frac{h^2}{8}\|f''\|_\infty
+\]
+を満たす．
+\proofhead 各区間に第9回の線形補間の誤差評価を適用する．最大値を取れば所要の評価を得る．さらに節点値に誤差 $\delta_i$ がある場合，その補間値の誤差は各区間で $\delta_i,\delta_{i+1}$ の凸結合となるので最大の節点誤差以下である．\proofend
+\statement{定義}{（Lebesgue関数）}多項式補間の節点族に対し $\Lambda(x)=\sum_i|\ell_i(x)|$，$\Lambda=\max_{x\in[a,b]}\Lambda(x)$ をLebesgue定数という．
+\statement{命題}{}節点値を $y_i+\delta_i$ に変更すると，補間多項式の変化は $\|\delta p\|_\infty\le\Lambda\max_i|\delta_i|$ となる．
+\proofhead $\delta p(x)=\sum_i\delta_i\ell_i(x)$ なので三角不等式を用いる．$\Lambda$ が大きいとき，入力データの誤差が増幅され得る．\proofend
+\statement{定義}{（Chebyshev多項式）}$T_n(\cos\theta)=\cos(n\theta)$ とおく．$T_0=1,T_1=x$，$T_{n+1}=2xT_n-T_{n-1}$ である．
+\proofhead 余弦の加法公式から漸化式を得る．帰納法で $n\ge1$ のとき次数 $n$，最高次係数 $2^{n-1}$ となる．$[-1,1]$ 上の最大絶対値は1である．\proofend
+\statement{定理}{}$[-1,1]$ 上で最高次係数1の $n+1$ 次多項式の最大絶対値は少なくとも $2^{-n}$ であり，$2^{-n}T_{n+1}$ はこの値を達成する．
+\proofhead もし最高次係数1の $q$ が最大絶対値 $2^{-n}$ 未満なら，$2^{-n}T_{n+1}-q$ は次数 $n$ 以下である．点 $\cos(k\pi/(n+1))$（$k=0,\ldots,n+1$）においてこの差の符号は交互になる．従って中間値定理により $n+1$ 個以上の根を持ち矛盾する．\proofend
+\statement{系}{}節点 $x_j=\cos((2j+1)\pi/(2n+2))$（$j=0,\ldots,n$）を選ぶと
+\[
+ \max_{[-1,1]}\left|\prod_j(x-x_j)\right|=2^{-n}.
+\]
+\proofhead これらは $T_{n+1}$ の $n+1$ 個の根であり，最高次係数の比較から積は $2^{-n}T_{n+1}$ となる．第9回の誤差上界の節点依存部分を最小にする選択である．ただし任意の関数に対して実際の補間誤差を最小化するという意味ではない．\proofend
+\statement{例題}{（Runge現象の観察）}$f(x)=1/(1+25x^2)$ を $[-1,1]$ 上で次数10の多項式に補間する．等間隔節点とChebyshev節点を比較する．端点近くの振動と，区分線形補間の挙動の違いを調べる．
+
+\statement{例題}{（Mathematica実習）}次のコードを実行し，数値結果と理論を比較せよ．
+\begin{verbatim}
+ClearAll[f,n,equi,cheb,pe,pc,ip,x,grid,errs];
+f[x_] := 1/(1+25 x^2);
+n=10;
+equi=N[Table[-1+2 j/n,{j,0,n}],40];
+cheb=N[Table[Cos[(2 j+1) Pi/(2 n+2)],{j,0,n}],40];
+pe=InterpolatingPolynomial[Transpose[{equi,f/@equi}],x];
+pc=InterpolatingPolynomial[Transpose[{cheb,f/@cheb}],x];
+ip=Interpolation[Transpose[{equi,f/@equi}],
+ InterpolationOrder->1];
+Print[Plot[{f[x],pe,pc,ip[x]},{x,-1,1},
+ PlotRange->All,PlotLegends->{"f","equal","Cheb","linear"}]];
+grid=N[Table[-1+2 j/1000,{j,0,1000}],30];
+errs=Table[Max[Abs[(f[#]-(p/.x->#))]& /@ grid],
+ {p,{pe,pc}}];
+Print[errs];
+\end{verbatim}
+\solutionhead \verb|Interpolation| は \verb|InterpolatingFunction| を返す．\verb|InterpolationOrder->1| は線形補間を指定する．\verb|InterpolatingPolynomial| と違い区分関数である．Chebyshev節点は端点近くに密集している．実際の誤差を評価する場合は節点以外も含む細かい格子で比較し，必要なら格子をさらに細かくする．\verb|->| は規則やオプションの指定に用いる．\proofend
+\statement{問}{}次数を $5,10,20$ と変え，二種類の節点について最大誤差の格子近似を求めよ．等間隔節点を増やしても誤差が必ず小さくなるとは限らないことを確かめよ．
+\statement{問}{}区分線形補間について刻み幅を半分にしたとき，誤差上界が何倍になるか求め，実験と比較せよ．

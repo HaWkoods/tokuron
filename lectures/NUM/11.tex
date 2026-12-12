@@ -1,0 +1,54 @@
+\lecture{数値微分と最適刻み幅}
+温度の時系列から変化率を求めたり，位置の測定値から速度を推定したりするとき，導関数の式がわからない場合がある．刻み幅を小さくすると打切り誤差が減少する一方で，測定誤差や丸め誤差が増幅される．
+\statement{定義}{（差分商）}刻み幅 $h>0$ に対して，前進差分と中心差分を
+\[
+ D_h^+f(x)=\frac{f(x+h)-f(x)}h,\qquad
+ D_h^0f(x)=\frac{f(x+h)-f(x-h)}{2h}
+\]
+と定める．評価点は定義域内にあるものとする．
+\statement{定理}{（差分の打切り誤差）}$f\in C^2$ なら $|D_h^+f(x)-f'(x)|\le hM_2/2$，$f\in C^3$ なら $|D_h^0f(x)-f'(x)|\le h^2 M_3/6$ である．ここで $M_j$ は対象区間における $|f^{(j)}|$ の上界とする．
+\proofhead Taylor公式から
+\[
+ f(x+h)=f(x)+hf'(x)+\tfrac12h^2 f''(\xi)
+\]
+であり，前進差分の評価を得る．中心差分については左右に二次まで展開し，
+\[
+ f(x\pm h)=f(x)\pm hf'(x)+\tfrac12 h^2f''(x)
+ \pm\tfrac16 h^3 f'''(\xi_\pm)
+\]
+を引く．二次項が相殺され，残りを $2h$ で割れば第二の評価になる．\proofend
+\statement{命題}{}中心二階差分
+\[
+ D_h^2 f(x)=\frac{f(x+h)-2f(x)+f(x-h)}{h^2}
+\]
+は $f\in C^4$ のとき $|D_h^2 f(x)-f''(x)|\le M_4 h^2/12$ を満たす．
+\proofhead 左右を三次までTaylor展開すると奇数次項が消え，二次項は $h^2 f''(x)$ となる．二つの余項の絶対値の和は $2M_4 h^4/24$ 以下．$h^2$ で割って得る．\proofend
+\statement{定理}{（評価値の誤差を含む差分）}各関数評価値の絶対誤差が $\eta$ 以下であり，差分自体の演算を厳密とする．このとき中心差分の全誤差は
+\[
+ |D_h^0\hat f(x)-f'(x)|\le \frac{M_3}{6}h^2+\frac{\eta}{h}.
+\]
+$M_3,\eta>0$ なら右辺を最小にする刻み幅は $h_*=(3\eta/M_3)^{1/3}$ である．
+\proofhead 評価値の誤差を $\delta_\pm$ とすると，差分に現れる追加誤差は $(\delta_+-\delta_-)/(2h)$ である．その絶対値は $\eta/h$ 以下．上界を $h$ で微分すると $M_3h/3-\eta/h^2$ となり，唯一の零点が最小点を与える．実際の丸め誤差の分析では，差分自体の演算や $x\pm h$ の丸めも別途考慮する必要がある．\proofend
+\statement{例題}{}$f(x)=\sin x$ の $x=1$ での微分を考える．$|f'''|\le1$，関数評価の誤差を $10^{-16}$ 程度と仮定すれば $h_*$ は約 $6.7\times10^{-6}$ である．
+\solutionhead 実際の誤差は丸めの仕方に依存する．刻み幅を $10^{-1}$ から $10^{-16}$ へ減らしていくと，初めは減少しても後半で増加したり，差分が零になったりする．実習でその様子を観察する．\proofend
+
+\statement{例題}{（Mathematica実習）}以下を実行し，理論と比較せよ．
+\begin{verbatim}
+ClearAll[hs,forward,central,ref,rows,good,err];
+hs=Table[10.^(-k),{k,1,16}];
+forward[h_] := (Sin[1.+h]-Sin[1.])/h;
+central[h_] := (Sin[1.+h]-Sin[1.-h])/(2 h);
+ref=N[Cos[1],50];
+err[v_] := N[Abs[Rationalize[v,0]-ref],20];
+rows=Table[{h,err[forward[h]],
+ err[central[h]]},{h,hs}];
+Print[TableForm[rows]];
+good=Table[Select[rows[[All,{1,i}]],Last[#]>0&],
+ {i,{2,3}}];
+Print[ListLogLogPlot[good,Joined->True,
+ PlotLegends->{"forward","central"},
+ AxesLabel->{"h","absolute error"}]];
+\end{verbatim}
+\solutionhead \verb|ListLogLogPlot| は両軸を対数目盛にする．打切り誤差が支配的な範囲では前進差分の傾きが約1，中心差分が約2となる．小さい $h$ では丸め誤差が優勢になり，この傾きが崩れる．\verb|Rationalize[v,0]| は保存された近似値を正確な有理数に変換する（元の真値を復元する操作ではない）．高精度参照値との比較を機械精度の減算で潰さないようにしている．対数表示のため零の誤差は \verb|Select| で除いている．高精度で再計算する場合は \verb|1.| を \verb|N[1,50]|，$h$ も正確な有理数からの高精度近似に変更する．\proofend
+\statement{問}{}前進差分にも各評価値の絶対誤差 $\eta$ があるとき，上界 $M_2h/2+2\eta/h$ を導き，最適刻み幅を求めよ．
+\statement{問}{}位置 $s(t)=t^3+2t^2$ のデータに最大 $10^{-5}$ の測定誤差を加え，中心二階差分で加速度を推定せよ．刻み幅と誤差の関係を調べよ．乱数を用いる場合は \verb|SeedRandom[123]| で再現可能にせよ．

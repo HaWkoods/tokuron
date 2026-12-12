@@ -1,0 +1,51 @@
+\lecture{最小二乗法とデータ近似}
+観測値が雑音を含むとき，すべてのデータを通る曲線は必ずしも望ましくない．例えばセンサーの出力と実際の物理量の関係を一次式で近似し，校正に利用することを考える．
+\statement{定義}{（線形最小二乗問題）}実 $m\times n$ 行列 $A$ と $b\in\mathbb R^m$ に対し，
+\[
+ \min_{x\in\mathbb R^n}\|Ax-b\|_2^2
+\]
+を求める問題をいう．$m\ge n$，列が一次独立である場合を主に扱う．
+\statement{定理}{（正規方程式）}$x_*$ が最小二乗解であるための必要十分条件は $A^tAx_*=A^tb$ である．列が一次独立なら解は一意である．
+\proofhead $r=b-Ax_*$ とおく．任意の $v$ に対して
+\[
+ \|A(x_*+tv)-b\|_2^2
+ =\|r\|_2^2-2t\langle Av,r\rangle+t^2\|Av\|_2^2.
+\]
+$t=0$ が最小なら一次係数は零だから $A^tr=0$．逆にこの条件なら任意の $v$ に対して交差項が消え，値は増加する．列独立なら $v\ne0$ で $\|Av\|^2>0$，$A^tA$ は正定値かつ正則なので解は存在し一意．列従属の場合も像への直交射影によって解が存在する（LIN2-T-10.6，LIN2-C-10.7）．\proofend
+\statement{定義}{（薄いQR分解）}列独立な実 $m\times n$ 行列を $A=QR$ と分解する．$Q$ は $m\times n$ で $Q^tQ=I$，$R$ は対角成分が正の $n\times n$ 上三角行列とする．
+\statement{命題}{}Gram--Schmidtの直交化（LIN2-T-10.6）によってQR分解が存在する．最小二乗解は $Rx=Q^tb$ を解けば得られる．
+\proofhead 第 $j$ 列 $a_j$ をそれ以前の正規直交列に射影した部分を引き，残り $u_j$ を正規化して $q_j$ を得る．$a_j=\sum_{i\le j}r_{ij}q_i$，$r_{jj}=\|u_j\|>0$．従って $A=QR$．また
+\[
+ Ax-b=Q(Rx-Q^tb)-(I-QQ^t)b
+\]
+の二項は直交する．$Q$ はノルムを保存するから $\|Ax-b\|^2=\|Rx-Q^tb\|^2+\|(I-QQ^t)b\|^2$．$R$ は正則なので第一項を零にできる．\proofend
+\statement{命題}{}2ノルムで $\kappa_2(A^tA)=\kappa_2(A)^2$ である．ここで列独立な長方形行列の条件数は $\max_{\|x\|=1}\|Ax\|/\min_{\|x\|=1}\|Ax\|$ と定める．
+\proofhead $\|Ax\|^2=x^tA^tAx$ である．実対称行列 $A^tA$ を正規直交基底で対角化すれば，単位ベクトル上の二次形式の最大・最小は最大・最小固有値 $\lambda_{\max},\lambda_{\min}>0$ となる．従って $\kappa_2(A)=\sqrt{\lambda_{\max}/\lambda_{\min}}$．$A^tA$ の条件数は固有値比そのものなので主張を得る．正規方程式を形成すると条件数が二乗されることは，QR法を用いる理由の一つである．\proofend
+\statement{例題}{（センサーの校正）}測定データ $(t,y)=(0,1),(1,2),(2,2),(3,4)$ に対し $y\approx a+bt$ を求める．
+\solutionhead $A$ の第1列は全て1，第2列は $(0,1,2,3)^t$．正規方程式は
+\[
+ \begin{pmatrix}4&6\\6&14\end{pmatrix}
+ \binom{a}{b}=\binom9{18}.
+\]
+解は $(a,b)=(9/10,9/10)$ である．例えば $t=2$ の予測値は $2.7$．測定値と予測値の差を残差として調べる．最小二乗解が測定誤差の確率分布を仮定せずに定義されていることにも注意する．\proofend
+
+\statement{例題}{（Mathematica実習）}次のコードを実行し，数値結果と理論を比較せよ．
+\begin{verbatim}
+ClearAll[data,mat,rhs,beta,qn,rn,qrsol,t,pred];
+data={{0,1},{1,2},{2,2},{3,4}};
+mat=({1,#[[1]]}& /@ data); rhs=data[[All,2]];
+beta=LeastSquares[N[mat],N[rhs]];
+{qn,rn}=QRDecomposition[N[mat]];
+qrsol=LinearSolve[rn,qn.N[rhs]];
+Print[{beta,qrsol,LinearSolve[Transpose[mat].mat,
+ Transpose[mat].rhs]}];
+Print[Transpose[mat].(rhs-mat.beta)];
+Print[{Dimensions[qn],Dimensions[rn],
+ Norm[ConjugateTranspose[qn].rn-N[mat]]}];
+pred[t_] := beta[[1]]+beta[[2]] t;
+Print[Show[ListPlot[data,PlotStyle->Red],
+ Plot[pred[t],{t,0,3}],PlotRange->All]];
+\end{verbatim}
+\solutionhead \verb|/@| は \verb|Map| の略記．\verb|[[All,2]]| で第2列を抜き出す．\verb|LeastSquares| は最小二乗解を求める．Mathematicaの \verb|QRDecomposition| は本稿の $Q$ の転置に対応する行直交な因子を返すので，実行時は \verb|Dimensions| と \verb|Norm[ConjugateTranspose[qn].rn-N[mat]]| で分解を確認する．この例では実行列なので \verb|qn.rhs| が $Q^tb$ に相当する．\verb|Show| はグラフを重ねる．\proofend
+\statement{問}{}同じデータを二次式で近似し，$A$ の列を $1,t,t^2$ に増やす．残差二乗和を一次式の場合と比較し，観測点以外の予測も比較せよ．
+\statement{問}{}$t_j=1+j/10^5$（$j=0,\ldots,9$）とし，列 $1,t_j,t_j^2$ を持つ行列を作る．真の係数を $(1,2,3)^t$ として右辺を正確に生成し，正規方程式と \verb|LeastSquares| の機械精度解を比較せよ．

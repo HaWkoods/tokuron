@@ -1,0 +1,23 @@
+\par\Needspace{5\baselineskip}\medskip
+\noindent\textbf{補足：離散化された熱伝導問題の誤差を分離する}
+\statement{命題}{（差分方程式の残差評価）}第15回の行列 $A$ と厳密な差分解 $U$ に対し，任意の計算値 $\widehat U$ の残差 $r=f-A\widehat U$ は
+\[
+ \|U-\widehat U\|_\infty\le \|r\|_\infty/8
+\]
+を満たす．
+\proofhead $e=U-\widehat U$ と置くと $Ae=r$．端点を0とし，$\phi_i=x_i(1-x_i)/2$ に対し $A\phi=1$ である．$\|r\|_\infty\phi\pm e$ に離散最大値原理を適用し，$\max\phi_i\le1/8$ を使う．\proofend
+\statement{系}{}連続問題の解 $u\in C^4$ について，計算値の全誤差は
+\[
+ \max_i|\widehat U_i-u(x_i)|\le
+ \frac{h^2\max|u^{(4)}|}{96}+\frac{\|r\|_\infty}{8}.
+\]
+\proofhead 離散化誤差と線形系の求解誤差を三角不等式で分離する．残差を有限精度で計算しただけでは厳密な上界として利用できない点に注意する．\proofend
+\statement{例題}{（熱伝導実習の参照グラフ）}正弦型発熱では真の解が $\sin(\pi x)$ である．差分作用素は節点列 $s_i=\sin(\pi i/n)$ に対して $As=\lambda_h s$，$\lambda_h=4h^{-2}\sin^2(\pi h/2)$ となる．
+\solutionhead 加法公式からこの固有値を得る．よって差分解は $U=(\pi^2/\lambda_h)s$ である．
+\labfigure{\begin{tikzpicture}\begin{axis}[width=.84\linewidth,height=5.1cm,grid=major,legend style={font=\small,at={(0.5,1.04)},anchor=south,legend columns=2},xmode=log,ymode=log,xlabel={$n$},ylabel={maximum error},xmin=8,xmax=200]
+\addplot+[blue!75!black,mark=*] coordinates {(10,0.00826541697) (20,0.00205870676) (40,0.000514200478) (80,0.000128520384) (160,0.0000321282378)};
+\addlegendentry{discrete error}
+\addplot+[black,dashed,no marks] coordinates {(10,0.0101467803) (20,0.00253669508) (40,0.000634173770) (80,0.000158543442) (160,0.0000396358606)};
+\addlegendentry{bound}
+\end{axis}\end{tikzpicture}}{偶数 $n$ では中点が節点なので最大誤差は $|pi^2/lambda_h-1|$ となる．}この参照値は線形系を数値的に解かず公式から計算したものである．Mathematicaの疎行列による計算値との差は求解誤差の確認にも使える．\proofend
+\statement{問}{}一定発熱の場合に離散化誤差が零であることを利用し，機械精度の残差と高精度で再計算した残差を比較せよ．

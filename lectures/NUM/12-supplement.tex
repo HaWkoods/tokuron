@@ -1,0 +1,25 @@
+\par\medskip\noindent\textbf{補足：適応的な数値積分}
+\statement{定義}{（適応Simpson法）}区間 $[a,b]$ の一枚のSimpson値を $S_0$，中点で二分した二枚の和を $S_1$ とする．十分滑らかで局所的な主要誤差が刻み幅の四次に対応するなら第12回のRichardson評価を局所的に用いて $|S_1-S_0|/15$ を推定誤差とする．推定値が割り当てた許容誤差以下なら受理し，そうでなければ左右の小区間をそれぞれ再帰的に計算する．許容誤差は左右に半分ずつ配分する．
+\statement{命題}{}もし各受理区間の真の絶対誤差が割り当てた許容誤差以下であれば，全体の絶対誤差は最初の許容誤差以下である．
+\proofhead 一回の分割で左右の許容誤差の和は親区間の許容誤差に等しい．有限回の分割後も受理区間の許容誤差の総和は初期値に等しく，積分の加法性と三角不等式から主張が従う．ただしRichardsonの推定誤差は一般には真の誤差上界でないので，この条件は自動的に満たされるわけではない．\proofend
+\statement{例題}{（局所的なピークを積分する）} $f(x)=\exp(-400(x-3/10)^2)$ を $[0,1]$ で積分する．固定刻み幅ではピークの付近以外にも同数の評価点を割り当てるが，適応法では変化の大きな部分を細分することが期待できる．
+\solutionhead 以下は教材用再帰実装である．最大深さに達しても受理条件を満たさないときは失敗を明示し，数値を返して成功したように見せない．
+\begin{verbatim}
+ClearAll[sim1,adapt,f,ans,ref];
+sim1[f_,a_,b_] := (b-a)/6 (f[a]+4 f[(a+b)/2]+f[b]);
+adapt[f_,a_,b_,tol_,depth_Integer] := Module[
+ {m=(a+b)/2,s0,s1,left,right},
+ s0=sim1[f,a,b]; s1=sim1[f,a,m]+sim1[f,m,b];
+ If[Abs[s1-s0]/15<=tol,Return[s1+(s1-s0)/15]];
+ If[depth<=0,Return[$Failed]];
+ left=adapt[f,a,m,tol/2,depth-1];
+ right=adapt[f,m,b,tol/2,depth-1];
+ If[left===$Failed||right===$Failed,$Failed,left+right]];
+f[x_] := Exp[-400 (x-3/10)^2];
+ans=adapt[f,N[0,40],N[1,40],10^-8,20];
+ref=NIntegrate[f[x],{x,0,1},WorkingPrecision->40];
+Print[{ans,ref}];
+If[ans=!=$Failed,Print[Abs[ans-ref]]];
+\end{verbatim}
+補正項 $(S_1-S_0)/15$ は主要誤差を相殺するRichardson外挿である．このコードは評価値の再利用を行わない簡易版である．また，極端に狭いピークが評価点間に隠れる場合には分割が開始されない可能性がある．適応法が常にピークを検出できるとは限らない．\proofend
+\statement{問}{}ピークの位置と幅を変え，固定刻みの方法，適応法，組込み積分で得られる値を比較せよ．誤差の推定が過小になる例を探せ．

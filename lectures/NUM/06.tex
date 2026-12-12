@@ -1,0 +1,56 @@
+\lecture{線形系の反復法}
+大規模な線形系では，行列の零成分が多いことを利用して反復法で解を近似する方が有利な場合がある．特に格子上の各点が隣接点との関係だけで決まる場合，行列は疎となる．
+\statement{定義}{（定常反復）}$A=M-N$ と分解し $M$ を正則とする．
+\[
+ x^{(k+1)}=M^{-1}Nx^{(k)}+M^{-1}b
+\]
+とする反復を定常反復という．実際には $M$ に関する線形系を解く．$B=M^{-1}N$ を反復行列とする．
+\statement{定理}{}$A$ 正則，$\|B\|=q<1$（誘導ノルム） のとき，任意の初期値から解 $x_*$ に収束する．
+\proofhead $Ax_*=b$ は $x_*=Bx_*+M^{-1}b$ と同値である．誤差 $e^{(k)}=x^{(k)}-x_*$ は $e^{(k+1)}=Be^{(k)}$ なので
+\[
+ \|e^{(k)}\|\le q^k\|e^{(0)}\|.
+\]
+第3回と同じ評価で $\|e^{(k)}\|\le q\|x^{(k)}-x^{(k-1)}\|/(1-q)$ も得る．\proofend
+\statement{定義}{（Jacobi法）}$A=D+L+U$（$D$ は対角，$L,U$ は狭義下・上三角部分）とし，$D$ が正則とする．
+\[
+ x_i^{(k+1)}=\frac{b_i-\sum_{j\ne i}a_{ij}x_j^{(k)}}{a_{ii}}
+\]
+と更新する．反復行列は $-D^{-1}(L+U)$．
+\statement{定理}{（狭義行対角優位性）}全ての $i$ で $|a_{ii}|>\sum_{j\ne i}|a_{ij}|$ ならJacobi法は収束する．
+\proofhead $q=\max_i\sum_{j\ne i}|a_{ij}/a_{ii}|<1$ は反復行列の最大行和ノルム．$Ax=0$ なら最大絶対値の成分 $x_i$ に対し $|a_{ii}||x_i|\le\sum_{j\ne i}|a_{ij}||x_i|$ となり $x=0$．従って $A$ は正則で，前の定理を適用できる．\proofend
+\statement{定義}{（Gauss--Seidel法）}更新済み成分を直ちに利用する．
+\[
+ x_i^{(k+1)}=\frac{b_i-\sum_{j<i}a_{ij}x_j^{(k+1)}
+                         -\sum_{j>i}a_{ij}x_j^{(k)}}{a_{ii}}.
+\]
+反復行列は $-(D+L)^{-1}U$ である．
+\statement{命題}{}狭義行対角優位な行列ではGauss--Seidel法も収束する．
+\proofhead $e_i^{(k+1)}$ の式で左辺の絶対値が最大になる $i$ を選ぶと
+\[
+ (|a_{ii}|-\sum_{j<i}|a_{ij}|)\|e^{(k+1)}\|_\infty
+ \le\sum_{j>i}|a_{ij}|\|e^{(k)}\|_\infty .
+\]
+各行の分母は正で右辺の係数より大きい．行ごとの比の最大値は1未満だから収束する．\proofend
+\statement{例題}{}3点の温度に対し $4x_1-x_2=3,\ -x_1+4x_2-x_3=2,\ -x_2+4x_3=3$ を解く．
+\solutionhead $x_*=(1,1,1)^t$ が真値であり，行列は狭義行対角優位である．Jacobi法では $q=1/2$ が使える．$x^{(0)}=0$ のとき $k=20$ で誤差上界は $2^{-20}$ となる．Gauss--Seidel法では既に得られた値を利用するが，一般にいつでもJacobi法より高速だと断定してはいけない．\proofend
+
+\statement{例題}{（Mathematica実習）}次のコードを実行し，数値結果と理論を比較せよ．
+\begin{verbatim}
+ClearAll[mat,rhs,jac,gs,js,ss,errors,xtrue];
+mat={{4.,-1.,0.},{-1.,4.,-1.},{0.,-1.,4.}};
+rhs={3.,2.,3.}; xtrue=LinearSolve[mat,rhs];
+jac[x_] := x+(rhs-mat.x)/Diagonal[mat];
+gs[x_] := Module[{z=x,i},
+ Do[z[[i]]=z[[i]]+(rhs[[i]]-mat[[i]].z)/mat[[i,i]],
+ {i,Length[x]}];z];
+js=NestList[jac,{0.,0.,0.},20];
+ss=NestList[gs,{0.,0.,0.},20];
+errors[seq_] := Map[Norm[#-xtrue,Infinity]&,seq];
+Print[{Last[js],Last[ss],xtrue}];
+Print[ListLogPlot[{errors[js],errors[ss]},
+ Joined->True,PlotLegends->{"Jacobi","GS"},
+ AxesLabel->{"iteration","error"}]];
+\end{verbatim}
+\solutionhead \verb|Diagonal| は対角成分のリストを返す．同じ長さのリスト同士の除算は成分ごとに行われる．\verb|#| は純関数の引数，\verb|&| はその終端，\verb|Map| はリストの各要素に関数を適用する．\verb|ListLogPlot| の縦軸は対数目盛なので幾何級数的に減少する誤差はほぼ直線に見える．零の誤差は対数表示できない．\proofend
+\statement{問}{}$A=\left(\begin{smallmatrix}1&2\\2&1\end{smallmatrix}\right)$ にJacobi法を適用し，発散する初期値を見つけよ．
+\statement{問}{}$n=20,100,500$ の三重対角行列 $a_{ii}=4,a_{i,i+1}=a_{i+1,i}=-1$ を \verb|SparseArray| で作り，真値が全て1となる右辺を与えよ．反復回数と残差を比較せよ．
