@@ -30,11 +30,11 @@ X\arrow[r,"f"] & Y\arrow[r,"g"] & Z\arrow[r,"h"] & W
 x\arrow[r]\arrow[rr,bend right=20] & y\arrow[r] & z
 \end{tikzcd}
 \]
-$x\leq y\leq z$ のとき，推移律が斜めの合成に相当する射 $x\to z$ を与える．射の一意性からこの図式は可換である．
+$x\leq y\leq z$ のとき，推移律が下側の合成に相当する射 $x\to z$ を与える．射の一意性からこの図式は可換である．
 \solutionhead 対象を $P$ の元とし，$x\leq y$ のとき射 $x\to y$ を一つ，そうでないとき射を持たないと定める．反射律が恒等射，推移律が合成の存在を与える．同じ始域・終域の射は高々一つなので結合律と単位律が成立する．逆にこの条件を満たす小圏の対象集合には射の存在によって前順序が入る．\proofend
 \statement{例題}{}モノイド $M$ は一対象圏となる．
 \solutionhead 対象を $*$ のみとし $\mathcal C(*,*)=M$，$g\circ f=gf$，恒等射を単位元とする．圏の公理はモノイドの公理に一致する．群であればすべての射が逆射を持つ．\proofend
-\statement{定義}{}図式が可換であるとは，同じ始点と終点を持つ比較対象の有向経路の合成が等しいことをいう．例えば正方形 $f:X\to Y,g:X\to Z,h:Y\to W,k:Z\to W$ は $hf=kg$ のとき可換である．
+\statement{定義}{}図式が可換であるとは，図中で比較する二つの有向経路が同じ頂点から同じ頂点へ向かうとき，その合成が等しいことをいう．図中の異なる頂点に同じ対象が置かれていても，それだけで追加の等式を要求するわけではない．例えば正方形 $f:X\to Y,g:X\to Z,h:Y\to W,k:Z\to W$ は $hf=kg$ のとき可換である．
 \[
 \begin{tikzcd}
 X\arrow[r,"f"]\arrow[d,"g"'] & Y\arrow[d,"h"]\\ Z\arrow[r,"k"'] & W

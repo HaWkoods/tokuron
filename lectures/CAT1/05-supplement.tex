@@ -1,0 +1,12 @@
+\par\medskip\noindent\textbf{補足：自然性を具体的に計算する}
+\statement{命題}{}第4回の左 $G$ 作用に対応する二関手 $F,H:\mathcal BG\to\mathbf{Set}$ の間の自然変換は $G$ 同変写像に一致する．
+\proofhead 唯一の対象での成分 $t:X\to Y$ が任意の $g\in G$ に対して次の正方形を可換にすることが必要十分である．
+\[
+\begin{tikzcd}
+X\arrow[r,"F(g)"]\arrow[d,"t"']&X\arrow[d,"t"]\\
+Y\arrow[r,"H(g)"']&Y
+\end{tikzcd}
+\]
+すなわち $t(g\cdot x)=g\cdot t(x)$ である．特に $\mathbb Z$ 作用の場合は生成元 $1$ に対する可換性だけを確認すれば，逆元・積に対しても自然性が従う．\proofend
+\statement{例題}{}左正則作用を入れた $G$ から自身への同変写像を分類する．
+\solutionhead $t(g)=t(g\cdot1)=g t(1)$ なので，すべて右乗法 $t_a:g\mapsto ga$ である．逆に任意の $a\in G$ はこのような同変全単射を与える．$t_a t_b(g)=gba$ であるから，自然変換の合成に対応する積は元の群の積の逆順となる．\proofend

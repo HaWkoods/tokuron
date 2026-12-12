@@ -1,0 +1,17 @@
+\par\medskip\noindent\textbf{補足：積と余積を比較する}
+\statement{命題}{}零対象を持つ圏で二項積 $P=X\times Y$ と余積 $Q=X\amalg Y$ が存在するとする．零対象を経由する射を $0$ と書くと，標準的な比較射 $c:Q\to P$ が
+\[
+ p_Xc\iota_X=1_X,\quad p_Yc\iota_X=0,\quad
+ p_Xc\iota_Y=0,\quad p_Yc\iota_Y=1_Y
+\]
+によって一意に定まる．
+\proofhead 積の普遍性により $a=\langle1_X,0\rangle:X\to P,b=\langle0,1_Y\rangle:Y\to P$ を得る．余積の普遍性から次の図式の破線 $c$ を得る．
+\[
+\begin{tikzcd}
+X\arrow[r,"\iota_X"]\arrow[dr,"a"']&Q\arrow[d,dashed,"c"]&Y\arrow[l,"\iota_Y"']\arrow[dl,"b"]\\
+&P&
+\end{tikzcd}
+\]
+逆に四等式を満たす射は，積の一意性から $\iota_X,\iota_Y$ との合成が $a,b$ となり，余積の一意性により $c$ と等しい．\proofend
+\statement{例題}{}加群の圏では上の比較射は同型である．
+\solutionhead 二項直和の元は $(x,y)$ であり，直積への比較射は $(x,y)\mapsto(x,y)$ である．有限台という直和の条件は有限個の成分では自動的に満たされる．無限個の非零加群では一般にこの結論は成立しない．例えば $\mathbb Z$ の可算直和から可算直積への包含は全成分が $1$ の元を像に持たない．\proofend
