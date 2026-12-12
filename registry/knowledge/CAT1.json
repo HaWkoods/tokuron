@@ -3,46 +3,46 @@
   "schema_version": 1,
   "title": "圏論Ⅰ",
   "semester": 5,
-  "production_status": "initial_draft_built_needs_enrichment_and_audits",
+  "production_status": "diagram_revision_ledger_synchronization_in_progress",
   "source_path": "lectures/CAT1/main.tex",
   "source_commit": "5d2d77664e4b8dca3caff032c2a18dfb87536729",
-  "source_blob_sha": "e6546b1d938fb123aca5d4f65945d3994d72377d",
+  "source_blob_sha": "b8622760c75000922f3918d2347f0723b68f8488",
   "source_files": [
     {
       "path": "lectures/CAT1/main.tex",
-      "blob_sha": "e6546b1d938fb123aca5d4f65945d3994d72377d"
+      "blob_sha": "b8622760c75000922f3918d2347f0723b68f8488"
     },
     {
       "path": "lectures/CAT1/01.tex",
-      "blob_sha": "22c4e2545f80f7fa22b5ec8238c4ee1b3b1a5eeb"
+      "blob_sha": "95814b8d20b079137c1043f18565f3496f0eafff"
     },
     {
       "path": "lectures/CAT1/02.tex",
-      "blob_sha": "2b37d620f691668acdcbddacfac6077e4f6c6fd3"
+      "blob_sha": "7eec1b3c7fbbf3a6e4a91869a42ee20eea1efc3d"
     },
     {
       "path": "lectures/CAT1/03.tex",
-      "blob_sha": "6be5372ea8d4ae42edf1cfff8cc070b4dcda0bb2"
+      "blob_sha": "badcf8118c64a91e2f38d74ba169ee4553bbf05c"
     },
     {
       "path": "lectures/CAT1/04.tex",
-      "blob_sha": "79d2691c7851598c429c9a1d255a9df90223f74b"
+      "blob_sha": "4ee3f21465a88d04f381676a5c2fe0c42a899bef"
     },
     {
       "path": "lectures/CAT1/05.tex",
-      "blob_sha": "a2973166e8c2df20645a82c48e5a2327f4c389b8"
+      "blob_sha": "6e914da946a3290fa929503994f708159fd545a3"
     },
     {
       "path": "lectures/CAT1/06.tex",
-      "blob_sha": "7322a24ab51f3b1fb96a41c41fa5ca06a89a7b4a"
+      "blob_sha": "340a38c43f98218bd62d1c884704b63e53a178f2"
     },
     {
       "path": "lectures/CAT1/07.tex",
-      "blob_sha": "e1f21d441341720f5321af62488addb93fe954b8"
+      "blob_sha": "0d222a9f41ed00162272ce1bf5bce53240f505f9"
     },
     {
       "path": "lectures/CAT1/08.tex",
-      "blob_sha": "36ae3a77964020a31bb0bf71eb3b093a81e9e133"
+      "blob_sha": "758ef058d0d75f8b2a13dee1a85ae5344533240f"
     },
     {
       "path": "lectures/CAT1/09.tex",
@@ -91,16 +91,17 @@
       "number": "1.1",
       "kind": "定義",
       "name": "圏",
-      "statement_tex": "圏 $\\mathcal C$ は対象の集まり，対象 $X,Y$ ごとの射の集まり $\\mathcal C(X,Y)$，恒等射 $1_X\\in\\mathcal C(X,X)$，合成\n\\[\n \\mathcal C(Y,Z)\\times\\mathcal C(X,Y)\\longrightarrow\\mathcal C(X,Z),\n \\quad(g,f)\\longmapsto g\\circ f\n\\]\nからなり，$(h\\circ g)\\circ f=h\\circ(g\\circ f)$ および $1_Y\\circ f=f=f\\circ1_X$ を満たす．射 $f\\in\\mathcal C(X,Y)$ を $f:X\\to Y$ と書く．以下合成の記号 $\\circ$ を省くことがある．",
+      "statement_tex": "圏 $\\mathcal C$ は対象の集まり，対象 $X,Y$ ごとの射の集まり $\\mathcal C(X,Y)$，恒等射 $1_X\\in\\mathcal C(X,X)$，合成\n\\[\n \\mathcal C(Y,Z)\\times\\mathcal C(X,Y)\\longrightarrow\\mathcal C(X,Z),\n \\quad(g,f)\\longmapsto g\\circ f\n\\]\nからなり，$(h\\circ g)\\circ f=h\\circ(g\\circ f)$ および $1_Y\\circ f=f=f\\circ1_X$ を満たす．射 $f\\in\\mathcal C(X,Y)$ を $f:X\\to Y$ と書く．以下合成の記号 $\\circ$ を省くことがある．\n\\[\n\\begin{tikzcd}\nX\\arrow[r,\"f\"]\\arrow[rr,bend right=22,\"gf\"'] & Y\\arrow[r,\"g\"] & Z\n\\end{tikzcd}\n\\]\n上の二本の射を順にたどる経路と，下の一本の射は同じ合成を表す．以下，射の向きは始域から終域へ，合成 $gf$ は右側の $f$ を先に適用するものとする．\n\n\\[\n\\begin{tikzcd}\nX\\arrow[r,\"f\"] & Y\\arrow[r,\"g\"] & Z\\arrow[r,\"h\"] & W\n\\end{tikzcd}\n\\]\n三本の射を合成する際，最初の二本をまとめても最後の二本をまとめても $hgf$ は同じである．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/01.tex",
-      "source_blob_sha": "22c4e2545f80f7fa22b5ec8238c4ee1b3b1a5eeb",
+      "source_blob_sha": "95814b8d20b079137c1043f18565f3496f0eafff",
       "line_start": 3,
-      "line_end": 8,
+      "line_end": 21,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 2
     },
     {
       "id": "CAT1-D-1.2",
@@ -113,13 +114,14 @@
       "statement_tex": "対象と射の集まりがともに集合である圏を小圏，各 $\\mathcal C(X,Y)$ が集合である圏を局所小圏という．本稿では必要な集合のサイズをあらかじめ固定し，それら全体の圏を扱うときは一段大きい集合の世界で考える．$\\mathbf{Set}$ は固定したサイズの集合の圏とし，小さい添字集合に対する直積・直和・商集合は同じ世界に属すると約束する．無制限な「すべての集合の集合」は用いない．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/01.tex",
-      "source_blob_sha": "22c4e2545f80f7fa22b5ec8238c4ee1b3b1a5eeb",
-      "line_start": 9,
-      "line_end": 9,
+      "source_blob_sha": "95814b8d20b079137c1043f18565f3496f0eafff",
+      "line_start": 23,
+      "line_end": 23,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-W-1.3",
@@ -132,13 +134,14 @@
       "statement_tex": "集合と写像，群と準同型，環と単位元を保つ準同型，位相空間と連続写像はそれぞれ圏をなす．これらを $\\mathbf{Set},\\mathbf{Grp},\\mathbf{Ring},\\mathbf{Top}$ と記す．",
       "proof_tex": "\\solutionhead 各恒等写像は構造を保つ．群の準同型 $f,g$ について $(gf)(xy)=g(f(x)f(y))=(gf)(x)(gf)(y)$ であり，合成も準同型となる．他の構造についても同様である．結合律と単位律は写像の合成におけるものから従う．\\proofend",
       "source_path": "lectures/CAT1/01.tex",
-      "source_blob_sha": "22c4e2545f80f7fa22b5ec8238c4ee1b3b1a5eeb",
-      "line_start": 10,
-      "line_end": 11,
+      "source_blob_sha": "95814b8d20b079137c1043f18565f3496f0eafff",
+      "line_start": 24,
+      "line_end": 25,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-W-1.4",
@@ -148,16 +151,17 @@
       "number": "1.4",
       "kind": "例題",
       "name": "前順序集合 $(P,\\leq)$ から圏が得られる",
-      "statement_tex": "前順序集合 $(P,\\leq)$ から圏が得られる．",
+      "statement_tex": "前順序集合 $(P,\\leq)$ から圏が得られる．\n\n\\[\n\\begin{tikzcd}\nx\\arrow[r]\\arrow[rr,bend right=20] & y\\arrow[r] & z\n\\end{tikzcd}\n\\]\n$x\\leq y\\leq z$ のとき，推移律が斜めの合成に相当する射 $x\\to z$ を与える．射の一意性からこの図式は可換である．",
       "proof_tex": "\\solutionhead 対象を $P$ の元とし，$x\\leq y$ のとき射 $x\\to y$ を一つ，そうでないとき射を持たないと定める．反射律が恒等射，推移律が合成の存在を与える．同じ始域・終域の射は高々一つなので結合律と単位律が成立する．逆にこの条件を満たす小圏の対象集合には射の存在によって前順序が入る．\\proofend",
       "source_path": "lectures/CAT1/01.tex",
-      "source_blob_sha": "22c4e2545f80f7fa22b5ec8238c4ee1b3b1a5eeb",
-      "line_start": 12,
-      "line_end": 13,
+      "source_blob_sha": "95814b8d20b079137c1043f18565f3496f0eafff",
+      "line_start": 26,
+      "line_end": 34,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 1
     },
     {
       "id": "CAT1-W-1.5",
@@ -170,13 +174,14 @@
       "statement_tex": "モノイド $M$ は一対象圏となる．",
       "proof_tex": "\\solutionhead 対象を $*$ のみとし $\\mathcal C(*,*)=M$，$g\\circ f=gf$，恒等射を単位元とする．圏の公理はモノイドの公理に一致する．群であればすべての射が逆射を持つ．\\proofend",
       "source_path": "lectures/CAT1/01.tex",
-      "source_blob_sha": "22c4e2545f80f7fa22b5ec8238c4ee1b3b1a5eeb",
-      "line_start": 14,
-      "line_end": 15,
+      "source_blob_sha": "95814b8d20b079137c1043f18565f3496f0eafff",
+      "line_start": 35,
+      "line_end": 36,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-D-1.6",
@@ -186,16 +191,17 @@
       "number": "1.6",
       "kind": "定義",
       "name": "図式が可換であるとは，同じ始点と終点を持つ比較対象の有向経路の合成が等しいことをいう",
-      "statement_tex": "図式が可換であるとは，同じ始点と終点を持つ比較対象の有向経路の合成が等しいことをいう．例えば正方形 $f:X\\to Y,g:X\\to Z,h:Y\\to W,k:Z\\to W$ は $hf=kg$ のとき可換である．",
+      "statement_tex": "図式が可換であるとは，同じ始点と終点を持つ比較対象の有向経路の合成が等しいことをいう．例えば正方形 $f:X\\to Y,g:X\\to Z,h:Y\\to W,k:Z\\to W$ は $hf=kg$ のとき可換である．\n\\[\n\\begin{tikzcd}\nX\\arrow[r,\"f\"]\\arrow[d,\"g\"'] & Y\\arrow[d,\"h\"]\\\\ Z\\arrow[r,\"k\"'] & W\n\\end{tikzcd}\n\\]\n左上から右下への二経路を比較する．可換性は $h\\circ f=k\\circ g$ であり，四本の射が存在することだけからは従わない．例えば $X=Y=Z=W=\\mathbb Z$ とし $f=g=k=1$（恒等写像），$h$ を整数倍2の写像にすれば可換ではない．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/01.tex",
-      "source_blob_sha": "22c4e2545f80f7fa22b5ec8238c4ee1b3b1a5eeb",
-      "line_start": 16,
-      "line_end": 16,
+      "source_blob_sha": "95814b8d20b079137c1043f18565f3496f0eafff",
+      "line_start": 37,
+      "line_end": 43,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 1
     },
     {
       "id": "CAT1-P-1.7",
@@ -208,13 +214,14 @@
       "statement_tex": "任意の射 $f:X\\to Y$ に対して $f1_X=1_Yf=f$ である．各対象の恒等射は一意である．",
       "proof_tex": "\\proofhead $e:X\\to X$ が左右の単位元として作用するなら $e=e1_X=1_X$ である．結合律により有限列の合成は括弧によらない．これは射の個数に関する帰納法で確認できる．\\proofend",
       "source_path": "lectures/CAT1/01.tex",
-      "source_blob_sha": "22c4e2545f80f7fa22b5ec8238c4ee1b3b1a5eeb",
-      "line_start": 17,
-      "line_end": 18,
+      "source_blob_sha": "95814b8d20b079137c1043f18565f3496f0eafff",
+      "line_start": 45,
+      "line_end": 46,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-D-1.8",
@@ -227,13 +234,14 @@
       "statement_tex": "対象集合 $S$ 上で恒等射以外の射を持たない圏を離散圏という．二対象 $0,1$ と一つの非恒等射 $0\\to1$ を持つ圏は順序集合 $0\\leq1$ に対応する．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/01.tex",
-      "source_blob_sha": "22c4e2545f80f7fa22b5ec8238c4ee1b3b1a5eeb",
-      "line_start": 19,
-      "line_end": 19,
+      "source_blob_sha": "95814b8d20b079137c1043f18565f3496f0eafff",
+      "line_start": 47,
+      "line_end": 47,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-W-1.9",
@@ -243,16 +251,17 @@
       "number": "1.9",
       "kind": "例題",
       "name": "整数 $n\\geq0$ を対象，$m\\to n$ の射を $n\\times m$ 行列とし，合成を行列積とする圏を考える",
-      "statement_tex": "整数 $n\\geq0$ を対象，$m\\to n$ の射を $n\\times m$ 行列とし，合成を行列積とする圏を考える．",
+      "statement_tex": "整数 $n\\geq0$ を対象，$m\\to n$ の射を $n\\times m$ 行列とし，合成を行列積とする圏を考える．\n\n\\[\n\\begin{tikzcd}\nk^m\\arrow[r,\"A\"]\\arrow[rr,bend right=22,\"BA\"'] & k^n\\arrow[r,\"B\"] & k^\\ell\n\\end{tikzcd}\n\\]\n行列の大きさは $A:n\\times m$，$B:\\ell\\times n$ であり，合成 $BA$ は $\\ell\\times m$ 行列になる．合成可能性を図式から読み取れる．",
       "proof_tex": "\\solutionhead 行列積の結合性と単位行列が公理を与える．体 $k$ を固定すると，この圏の射は標準基底付きの $k^m\\to k^n$ の線形写像である．対象を一般の有限次元線形空間に拡張した圏とは第7回で比較する．\\proofend",
       "source_path": "lectures/CAT1/01.tex",
-      "source_blob_sha": "22c4e2545f80f7fa22b5ec8238c4ee1b3b1a5eeb",
-      "line_start": 20,
-      "line_end": 21,
+      "source_blob_sha": "95814b8d20b079137c1043f18565f3496f0eafff",
+      "line_start": 48,
+      "line_end": 56,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 1
     },
     {
       "id": "CAT1-Q-1.10",
@@ -265,13 +274,14 @@
       "statement_tex": "空の対象集合を持つ圏が存在することを確認せよ．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/01.tex",
-      "source_blob_sha": "22c4e2545f80f7fa22b5ec8238c4ee1b3b1a5eeb",
-      "line_start": 22,
-      "line_end": 22,
+      "source_blob_sha": "95814b8d20b079137c1043f18565f3496f0eafff",
+      "line_start": 57,
+      "line_end": 57,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-Q-1.11",
@@ -284,13 +294,14 @@
       "statement_tex": "一対象圏において恒等射以外の射が一つだけ存在するようなモノイドの積をすべて求めよ．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/01.tex",
-      "source_blob_sha": "22c4e2545f80f7fa22b5ec8238c4ee1b3b1a5eeb",
-      "line_start": 23,
-      "line_end": 23,
+      "source_blob_sha": "95814b8d20b079137c1043f18565f3496f0eafff",
+      "line_start": 58,
+      "line_end": 58,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-Q-1.12",
@@ -303,13 +314,14 @@
       "statement_tex": "半順序集合に対応する圏で，互いに両方向の射を持つ対象が等しいことを示せ．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/01.tex",
-      "source_blob_sha": "22c4e2545f80f7fa22b5ec8238c4ee1b3b1a5eeb",
-      "line_start": 24,
-      "line_end": 24,
+      "source_blob_sha": "95814b8d20b079137c1043f18565f3496f0eafff",
+      "line_start": 59,
+      "line_end": 59,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-D-2.1",
@@ -319,16 +331,17 @@
       "number": "2.1",
       "kind": "定義",
       "name": "射 $f:X\\to Y$ が同型射であるとは，$g:Y\\to X$ が存在して $gf=1_X,fg=1_Y$ となることをいう",
-      "statement_tex": "射 $f:X\\to Y$ が同型射であるとは，$g:Y\\to X$ が存在して $gf=1_X,fg=1_Y$ となることをいう．$X\\cong Y$ と書く．",
+      "statement_tex": "射 $f:X\\to Y$ が同型射であるとは，$g:Y\\to X$ が存在して $gf=1_X,fg=1_Y$ となることをいう．$X\\cong Y$ と書く．\n\\[\n\\begin{tikzcd}\nX\\arrow[r,\"f\",shift left]\\arrow[loop left,\"1_X\"] & Y\\arrow[l,\"g\",shift left]\\arrow[loop right,\"1_Y\"]\n\\end{tikzcd}\n\\]\n二つの往復経路がそれぞれ出発点の恒等射となるとき $f$ と $g$ は逆射である．片方の往復だけが恒等射である条件とは区別する．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/02.tex",
-      "source_blob_sha": "2b37d620f691668acdcbddacfac6077e4f6c6fd3",
+      "source_blob_sha": "7eec1b3c7fbbf3a6e4a91869a42ee20eea1efc3d",
       "line_start": 2,
-      "line_end": 2,
+      "line_end": 8,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 1
     },
     {
       "id": "CAT1-P-2.2",
@@ -341,13 +354,14 @@
       "statement_tex": "同型射の逆射は一意であり，同型は対象の同値関係である．",
       "proof_tex": "\\proofhead $g,h$ が逆射なら $g=g1_Y=g(fh)=(gf)h=h$．恒等射は同型で，逆射も同型である．同型 $f:X\\to Y,g:Y\\to Z$ の合成の逆射は $f^{-1}g^{-1}$ だから推移律も従う．\\proofend",
       "source_path": "lectures/CAT1/02.tex",
-      "source_blob_sha": "2b37d620f691668acdcbddacfac6077e4f6c6fd3",
-      "line_start": 3,
-      "line_end": 4,
+      "source_blob_sha": "7eec1b3c7fbbf3a6e4a91869a42ee20eea1efc3d",
+      "line_start": 10,
+      "line_end": 11,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-D-2.3",
@@ -357,16 +371,17 @@
       "number": "2.3",
       "kind": "定義",
       "name": "射 $f:X\\to Y$ がモノ射であるとは，任意の対象 $Z$ と $a,b:Z\\to X$ について $fa=fb$ なら $a=b$ が成り立つことをいう",
-      "statement_tex": "射 $f:X\\to Y$ がモノ射であるとは，任意の対象 $Z$ と $a,b:Z\\to X$ について $fa=fb$ なら $a=b$ が成り立つことをいう．任意の $a,b:Y\\to Z$ について $af=bf$ なら $a=b$ が成り立つときエピ射という．",
+      "statement_tex": "射 $f:X\\to Y$ がモノ射であるとは，任意の対象 $Z$ と $a,b:Z\\to X$ について $fa=fb$ なら $a=b$ が成り立つことをいう．任意の $a,b:Y\\to Z$ について $af=bf$ なら $a=b$ が成り立つときエピ射という．\n\\[\n\\begin{tikzcd}\nZ\\arrow[r,shift left,\"a\"]\\arrow[r,shift right,\"b\"'] & X\\arrow[r,\"f\",tail] & Y\n\\end{tikzcd}\n\\]\nモノ射の条件は右側に同じ $f$ を合成して区別できなくなった二射が，実はもとから等しいということである．\n\n\\[\n\\begin{tikzcd}\nX\\arrow[r,\"f\",two heads] & Y\\arrow[r,shift left,\"a\"]\\arrow[r,shift right,\"b\"'] & Z\n\\end{tikzcd}\n\\]\nエピ射では左側に $f$ を合成して二射を比較する．矢印の尾・二重矢頭はそれぞれモノ射・エピ射を表す記号であり，一般の圏で元の単射性・全射性を意味するわけではない．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/02.tex",
-      "source_blob_sha": "2b37d620f691668acdcbddacfac6077e4f6c6fd3",
-      "line_start": 5,
-      "line_end": 5,
+      "source_blob_sha": "7eec1b3c7fbbf3a6e4a91869a42ee20eea1efc3d",
+      "line_start": 12,
+      "line_end": 25,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 2
     },
     {
       "id": "CAT1-P-2.4",
@@ -379,13 +394,14 @@
       "statement_tex": "モノ射の合成はモノ射であり，エピ射の合成はエピ射である．$gf$ がモノ射なら $f$ はモノ射，$gf$ がエピ射なら $g$ はエピ射である．",
       "proof_tex": "\\proofhead $gfa=gfb$ なら $g$ がモノ射であることから $fa=fb$，次に $f$ のモノ射性から $a=b$ となる．また $fa=fb$ に左から $g$ を合成し $gf$ のモノ射性を使えば後半を得る．エピ射については左右を逆にした議論による．\\proofend",
       "source_path": "lectures/CAT1/02.tex",
-      "source_blob_sha": "2b37d620f691668acdcbddacfac6077e4f6c6fd3",
-      "line_start": 6,
-      "line_end": 7,
+      "source_blob_sha": "7eec1b3c7fbbf3a6e4a91869a42ee20eea1efc3d",
+      "line_start": 27,
+      "line_end": 28,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-D-2.5",
@@ -395,16 +411,17 @@
       "number": "2.5",
       "kind": "定義",
       "name": "$rf=1_X$ を満たす $r:Y\\to X$ が存在するとき $f$ を分裂モノ射という",
-      "statement_tex": "$rf=1_X$ を満たす $r:Y\\to X$ が存在するとき $f$ を分裂モノ射という．$fs=1_Y$ を満たす $s:Y\\to X$ が存在するとき $f$ を分裂エピ射という．",
+      "statement_tex": "$rf=1_X$ を満たす $r:Y\\to X$ が存在するとき $f$ を分裂モノ射という．$fs=1_Y$ を満たす $s:Y\\to X$ が存在するとき $f$ を分裂エピ射という．\n\\[\n\\begin{tikzcd}\nX\\arrow[r,\"f\"]\\arrow[rr,bend right=22,\"1_X\"'] & Y\\arrow[r,\"r\"] & X\n\\end{tikzcd}\n\\]\n分裂モノ射の条件である．この図式は $rf=1_X$ を表すが，逆方向の合成 $fr=1_Y$ を要求しない．\n\n\\[\n\\begin{tikzcd}\nY\\arrow[r,\"s\"]\\arrow[rr,bend right=22,\"1_Y\"'] & X\\arrow[r,\"f\"] & Y\n\\end{tikzcd}\n\\]\n分裂エピ射では $fs=1_Y$ を要求する．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/02.tex",
-      "source_blob_sha": "2b37d620f691668acdcbddacfac6077e4f6c6fd3",
-      "line_start": 8,
-      "line_end": 8,
+      "source_blob_sha": "7eec1b3c7fbbf3a6e4a91869a42ee20eea1efc3d",
+      "line_start": 29,
+      "line_end": 42,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 2
     },
     {
       "id": "CAT1-P-2.6",
@@ -417,13 +434,14 @@
       "statement_tex": "分裂モノ射はモノ射，分裂エピ射はエピ射である．モノ射かつ分裂エピ射，またはエピ射かつ分裂モノ射は同型射である．",
       "proof_tex": "\\proofhead $fa=fb$ に左から左逆を合成すれば $a=b$．右逆の場合も同様．$fs=1_Y$ かつ $f$ がモノ射なら $f(sf)=f=f1_X$ から $sf=1_X$．双対の場合も同じ計算を逆順で行う．特に同型射はモノ射かつエピ射である．\\proofend",
       "source_path": "lectures/CAT1/02.tex",
-      "source_blob_sha": "2b37d620f691668acdcbddacfac6077e4f6c6fd3",
-      "line_start": 9,
-      "line_end": 10,
+      "source_blob_sha": "7eec1b3c7fbbf3a6e4a91869a42ee20eea1efc3d",
+      "line_start": 44,
+      "line_end": 45,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-T-2.7",
@@ -433,16 +451,17 @@
       "number": "2.7",
       "kind": "定理",
       "name": "$\\mathbf{Set}$ におけるモノ射は単射，エピ射は全射と一致する",
-      "statement_tex": "$\\mathbf{Set}$ におけるモノ射は単射，エピ射は全射と一致する．",
+      "statement_tex": "$\\mathbf{Set}$ におけるモノ射は単射，エピ射は全射と一致する．\n\n\\[\n\\begin{tikzcd}\n*\\arrow[r,shift left,\"i_x\"]\\arrow[r,shift right,\"i_{x'}\"'] & X\\arrow[r,\"f\"] & Y\n\\end{tikzcd}\n\\]\n一点集合からの射 $i_x$ が元 $x$ を表すため，モノ射の消去条件を元の単射性に翻訳できる．",
       "proof_tex": "\\proofhead 単射なら左消去律が成立する．単射でないとき $x\\ne x'$ かつ $f(x)=f(x')$ を取り，一点集合から $X$ への二つの写像によってモノ射性を否定する．全射なら右消去律が成立する．全射でないとき $y_0\\notin f(X)$ を取り，$Y\\to\\{0,1\\}$ の定値0写像と $\\{y_0\\}$ の特性関数を比較すればエピ射でない．\\proofend",
       "source_path": "lectures/CAT1/02.tex",
-      "source_blob_sha": "2b37d620f691668acdcbddacfac6077e4f6c6fd3",
-      "line_start": 11,
-      "line_end": 12,
+      "source_blob_sha": "7eec1b3c7fbbf3a6e4a91869a42ee20eea1efc3d",
+      "line_start": 46,
+      "line_end": 54,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 1
     },
     {
       "id": "CAT1-W-2.8",
@@ -455,13 +474,14 @@
       "statement_tex": "$\\mathbf{Top}$ のモノ射・エピ射はそれぞれ単射・全射であるが，両者を満たしても同型とは限らない．",
       "proof_tex": "\\solutionhead 単射の判定には一点空間を用いる．全射でないとき上の二つの写像の値域を二点の密着位相空間にすれば連続になるのでエピ射でない．無限集合に離散位相と密着位相を入れた恒等写像は連続な全単射だが逆写像は連続でない．\\proofend",
       "source_path": "lectures/CAT1/02.tex",
-      "source_blob_sha": "2b37d620f691668acdcbddacfac6077e4f6c6fd3",
-      "line_start": 13,
-      "line_end": 14,
+      "source_blob_sha": "7eec1b3c7fbbf3a6e4a91869a42ee20eea1efc3d",
+      "line_start": 55,
+      "line_end": 56,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-W-2.9",
@@ -471,16 +491,17 @@
       "number": "2.9",
       "kind": "例題",
       "name": "$\\mathbf{Ring}$ の包含 $\\mathbb Z\\hookrightarrow\\mathbb Q$ はエピ射であるが全射でない",
-      "statement_tex": "$\\mathbf{Ring}$ の包含 $\\mathbb Z\\hookrightarrow\\mathbb Q$ はエピ射であるが全射でない．",
+      "statement_tex": "$\\mathbf{Ring}$ の包含 $\\mathbb Z\\hookrightarrow\\mathbb Q$ はエピ射であるが全射でない．\n\n\\[\n\\begin{tikzcd}\n\\mathbb Z\\arrow[r,hook]\\arrow[dr] & \\mathbb Q\\arrow[d,shift left,\"a\"]\\arrow[d,shift right,\"b\"']\\\\ & R\n\\end{tikzcd}\n\\]\n下への斜めの射は $a,b$ の整数環への制限が一致する場合の共通の射である．これだけから $a=b$ を導くのがエピ射性であり，$\\mathbb Q$ の元を整数で尽くす必要はない．",
       "proof_tex": "\\solutionhead 任意の単位元を保つ環準同型 $a,b:\\mathbb Q\\to R$ が存在するなら，整数上の値は一致する．$n\\ne0$ について $a(n^{-1})$ は $n1_R$ の逆元であり，逆元の一意性から $a(n^{-1})=b(n^{-1})$．従って有理数 $m/n$ 上で一致する．この包含は単射でもあるが同型ではない．\\proofend",
       "source_path": "lectures/CAT1/02.tex",
-      "source_blob_sha": "2b37d620f691668acdcbddacfac6077e4f6c6fd3",
-      "line_start": 15,
-      "line_end": 16,
+      "source_blob_sha": "7eec1b3c7fbbf3a6e4a91869a42ee20eea1efc3d",
+      "line_start": 57,
+      "line_end": 65,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 1
     },
     {
       "id": "CAT1-D-2.10",
@@ -493,13 +514,14 @@
       "statement_tex": "対象 $X$ の自己射集合 $\\operatorname{End}(X)=\\mathcal C(X,X)$ は合成に関してモノイドとなる．自己同型の部分集合 $\\operatorname{Aut}(X)$ は群となる．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/02.tex",
-      "source_blob_sha": "2b37d620f691668acdcbddacfac6077e4f6c6fd3",
-      "line_start": 17,
-      "line_end": 17,
+      "source_blob_sha": "7eec1b3c7fbbf3a6e4a91869a42ee20eea1efc3d",
+      "line_start": 66,
+      "line_end": 66,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-P-2.11",
@@ -509,16 +531,17 @@
       "number": "2.11",
       "kind": "命題",
       "name": "同型 $u:X\\to Y$ は群同型 $\\operatorname{Aut}(X)\\to\\operatorname{Aut}(Y), f\\mapsto ufu^{-1}$ を誘導する",
-      "statement_tex": "同型 $u:X\\to Y$ は群同型 $\\operatorname{Aut}(X)\\to\\operatorname{Aut}(Y), f\\mapsto ufu^{-1}$ を誘導する．",
+      "statement_tex": "同型 $u:X\\to Y$ は群同型 $\\operatorname{Aut}(X)\\to\\operatorname{Aut}(Y), f\\mapsto ufu^{-1}$ を誘導する．\n\n\\[\n\\begin{tikzcd}\nX\\arrow[r,\"f\"]\\arrow[d,\"u\"',\"\\sim\"] & X\\arrow[d,\"u\",\"\\sim\"']\\\\ Y\\arrow[r,\"ufu^{-1}\"'] & Y\n\\end{tikzcd}\n\\]\n共役による自己同型の移送は，この正方形を可換にする下段の射を取る操作である．$u$ が同型なので下段の射は一意である．",
       "proof_tex": "\\proofhead 積を保存し，逆は $g\\mapsto u^{-1}gu$ である．\\proofend",
       "source_path": "lectures/CAT1/02.tex",
-      "source_blob_sha": "2b37d620f691668acdcbddacfac6077e4f6c6fd3",
-      "line_start": 18,
-      "line_end": 19,
+      "source_blob_sha": "7eec1b3c7fbbf3a6e4a91869a42ee20eea1efc3d",
+      "line_start": 67,
+      "line_end": 75,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 1
     },
     {
       "id": "CAT1-Q-2.12",
@@ -531,13 +554,14 @@
       "statement_tex": "半順序集合の圏ではすべての射がモノ射かつエピ射となることを示せ．同型射を決定せよ．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/02.tex",
-      "source_blob_sha": "2b37d620f691668acdcbddacfac6077e4f6c6fd3",
-      "line_start": 20,
-      "line_end": 20,
+      "source_blob_sha": "7eec1b3c7fbbf3a6e4a91869a42ee20eea1efc3d",
+      "line_start": 76,
+      "line_end": 76,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-Q-2.13",
@@ -550,13 +574,14 @@
       "statement_tex": "射 $f$ が左逆と右逆をともに持つなら，両者は等しいことを示せ．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/02.tex",
-      "source_blob_sha": "2b37d620f691668acdcbddacfac6077e4f6c6fd3",
-      "line_start": 21,
-      "line_end": 21,
+      "source_blob_sha": "7eec1b3c7fbbf3a6e4a91869a42ee20eea1efc3d",
+      "line_start": 77,
+      "line_end": 77,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-Q-2.14",
@@ -569,13 +594,14 @@
       "statement_tex": "$\\mathbf{Grp}$ のモノ射が単射であることを，$\\mathbb Z$ からの準同型を用いて示せ．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/02.tex",
-      "source_blob_sha": "2b37d620f691668acdcbddacfac6077e4f6c6fd3",
-      "line_start": 22,
-      "line_end": 22,
+      "source_blob_sha": "7eec1b3c7fbbf3a6e4a91869a42ee20eea1efc3d",
+      "line_start": 78,
+      "line_end": 78,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-D-3.1",
@@ -585,16 +611,17 @@
       "number": "3.1",
       "kind": "定義",
       "name": "圏 $\\mathcal C$ の双対圏（反対圏）$\\mathcal C^{\\mathrm{op}}$ は同じ対象を持ち，",
-      "statement_tex": "圏 $\\mathcal C$ の双対圏（反対圏）$\\mathcal C^{\\mathrm{op}}$ は同じ対象を持ち，\n\\[\n \\mathcal C^{\\mathrm{op}}(X,Y)=\\mathcal C(Y,X)\n\\]\nとし，合成の順序を反転して定めた圏である．$\\mathcal C$ の射 $f:X\\to Y$ に対応する双対圏の射を $f^{\\mathrm{op}}:Y\\to X$ と書く．",
+      "statement_tex": "圏 $\\mathcal C$ の双対圏（反対圏）$\\mathcal C^{\\mathrm{op}}$ は同じ対象を持ち，\n\\[\n \\mathcal C^{\\mathrm{op}}(X,Y)=\\mathcal C(Y,X)\n\\]\nとし，合成の順序を反転して定めた圏である．$\\mathcal C$ の射 $f:X\\to Y$ に対応する双対圏の射を $f^{\\mathrm{op}}:Y\\to X$ と書く．\n\\[\n\\begin{tikzcd}\nX\\arrow[r,\"f\"] & Y\\arrow[r,\"g\"] & Z\n\\end{tikzcd}\n\\]\nもとの圏の合成を双対圏では次のように読む．\n\n\\[\n\\begin{tikzcd}\nX & Y\\arrow[l,\"f^{\\mathrm{op}}\"'] & Z\\arrow[l,\"g^{\\mathrm{op}}\"']\n\\end{tikzcd}\n\\]\n双対では $Z$ から $X$ へ向かう合成 $f^{\\mathrm{op}}g^{\\mathrm{op}}$ が定義される．射の向きだけでなく，始域・終域および合成の順序も反転する．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/03.tex",
-      "source_blob_sha": "6be5372ea8d4ae42edf1cfff8cc070b4dcda0bb2",
+      "source_blob_sha": "badcf8118c64a91e2f38d74ba169ee4553bbf05c",
       "line_start": 2,
-      "line_end": 6,
+      "line_end": 19,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 2
     },
     {
       "id": "CAT1-P-3.2",
@@ -607,13 +634,14 @@
       "statement_tex": "双対圏は圏をなす．$(gf)^{\\mathrm{op}}=f^{\\mathrm{op}}g^{\\mathrm{op}}$，$(1_X)^{\\mathrm{op}}=1_X$ であり，二重の双対を取ればもとの圏と同一視できる．",
       "proof_tex": "\\proofhead 双対での合成の結合律はもとの合成の結合律を逆順に読んだものになる．恒等射の左単位律と右単位律が交換する．二重に反転すると始域・終域および合成順序が元に戻る．\\proofend",
       "source_path": "lectures/CAT1/03.tex",
-      "source_blob_sha": "6be5372ea8d4ae42edf1cfff8cc070b4dcda0bb2",
-      "line_start": 7,
-      "line_end": 8,
+      "source_blob_sha": "badcf8118c64a91e2f38d74ba169ee4553bbf05c",
+      "line_start": 21,
+      "line_end": 22,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-T-3.3",
@@ -626,13 +654,14 @@
       "statement_tex": "圏の公理のみから導いた一般的な主張は，すべての射の向きと合成の順序を逆にした主張も成り立つ．",
       "proof_tex": "\\proofhead 与えられた圏 $\\mathcal C$ に対し，その双対圏に元の主張を適用する．得られる式を $\\mathcal C$ の言葉に戻せば双対主張となる．ただし対象と射に特定の性質を仮定した場合は，その仮定も同時に双対化しなければならない．\\proofend",
       "source_path": "lectures/CAT1/03.tex",
-      "source_blob_sha": "6be5372ea8d4ae42edf1cfff8cc070b4dcda0bb2",
-      "line_start": 9,
-      "line_end": 10,
+      "source_blob_sha": "badcf8118c64a91e2f38d74ba169ee4553bbf05c",
+      "line_start": 23,
+      "line_end": 24,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-C-3.4",
@@ -645,13 +674,14 @@
       "statement_tex": "$f$ がモノ射であることと $f^{\\mathrm{op}}$ がエピ射であることは同値である．同型性は双対化で保存される．",
       "proof_tex": "\\proofhead 左消去律を逆順に読めば右消去律になる．逆射の二つの条件は順序を反転してもともに成立する．\\proofend",
       "source_path": "lectures/CAT1/03.tex",
-      "source_blob_sha": "6be5372ea8d4ae42edf1cfff8cc070b4dcda0bb2",
-      "line_start": 11,
-      "line_end": 12,
+      "source_blob_sha": "badcf8118c64a91e2f38d74ba169ee4553bbf05c",
+      "line_start": 25,
+      "line_end": 26,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-D-3.5",
@@ -661,16 +691,17 @@
       "number": "3.5",
       "kind": "定義",
       "name": "部分圏 $\\mathcal A\\subset\\mathcal C$ は対象と射の部分集まりで，恒等射と合成について閉じているものをいう",
-      "statement_tex": "部分圏 $\\mathcal A\\subset\\mathcal C$ は対象と射の部分集まりで，恒等射と合成について閉じているものをいう．任意の $X,Y\\in\\mathcal A$ について $\\mathcal A(X,Y)=\\mathcal C(X,Y)$ なら充満部分圏という．",
+      "statement_tex": "部分圏 $\\mathcal A\\subset\\mathcal C$ は対象と射の部分集まりで，恒等射と合成について閉じているものをいう．任意の $X,Y\\in\\mathcal A$ について $\\mathcal A(X,Y)=\\mathcal C(X,Y)$ なら充満部分圏という．\n\\[\n\\begin{tikzcd}\n\\mathcal A(X,Y)\\arrow[r,hook] & \\mathcal C(X,Y)\n\\end{tikzcd}\n\\]\n部分圏では左の射集合は右の部分集合である．充満性は，選んだ対象間の射を一つも取り除かないという条件である．対象の選択と射の選択を区別する．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/03.tex",
-      "source_blob_sha": "6be5372ea8d4ae42edf1cfff8cc070b4dcda0bb2",
-      "line_start": 13,
-      "line_end": 13,
+      "source_blob_sha": "badcf8118c64a91e2f38d74ba169ee4553bbf05c",
+      "line_start": 27,
+      "line_end": 33,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 1
     },
     {
       "id": "CAT1-W-3.6",
@@ -683,13 +714,14 @@
       "statement_tex": "有限群の圏は $\\mathbf{Grp}$ の充満部分圏である．群を対象，同型射だけを射とする圏は部分圏だが充満とは限らない．",
       "proof_tex": "\\solutionhead 有限群同士の準同型をすべて含むので前者は充満である．後者は同型の合成と恒等射で閉じているが，自明準同型などの非同型射を除いている．\\proofend",
       "source_path": "lectures/CAT1/03.tex",
-      "source_blob_sha": "6be5372ea8d4ae42edf1cfff8cc070b4dcda0bb2",
-      "line_start": 14,
-      "line_end": 15,
+      "source_blob_sha": "badcf8118c64a91e2f38d74ba169ee4553bbf05c",
+      "line_start": 35,
+      "line_end": 36,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-D-3.7",
@@ -702,13 +734,14 @@
       "statement_tex": "すべての射が同型である圏を亜群という．圏 $\\mathcal C$ の対象をすべて取り，同型射だけを残した部分圏を $\\mathcal C$ の core と呼ぶ．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/03.tex",
-      "source_blob_sha": "6be5372ea8d4ae42edf1cfff8cc070b4dcda0bb2",
-      "line_start": 16,
-      "line_end": 16,
+      "source_blob_sha": "badcf8118c64a91e2f38d74ba169ee4553bbf05c",
+      "line_start": 37,
+      "line_end": 37,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-P-3.8",
@@ -721,13 +754,14 @@
       "statement_tex": "亜群では任意の射がモノ射かつエピ射である．一対象の亜群は群と同一視できる．",
       "proof_tex": "\\proofhead 同型射の消去律を用いる．一対象では合成が群の積，恒等射が単位元，逆射が逆元を与える．\\proofend",
       "source_path": "lectures/CAT1/03.tex",
-      "source_blob_sha": "6be5372ea8d4ae42edf1cfff8cc070b4dcda0bb2",
-      "line_start": 17,
-      "line_end": 18,
+      "source_blob_sha": "badcf8118c64a91e2f38d74ba169ee4553bbf05c",
+      "line_start": 38,
+      "line_end": 39,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-D-3.9",
@@ -737,16 +771,17 @@
       "number": "3.9",
       "kind": "定義",
       "name": "圏 $\\mathcal C,\\mathcal D$ の積圏は対象を組 $(X,Y)$ とし，射を組 $(f,g):(X,Y)\\to(X',Y')$ とする",
-      "statement_tex": "圏 $\\mathcal C,\\mathcal D$ の積圏は対象を組 $(X,Y)$ とし，射を組 $(f,g):(X,Y)\\to(X',Y')$ とする．合成と恒等射を成分ごとに定める．",
+      "statement_tex": "圏 $\\mathcal C,\\mathcal D$ の積圏は対象を組 $(X,Y)$ とし，射を組 $(f,g):(X,Y)\\to(X',Y')$ とする．合成と恒等射を成分ごとに定める．\n\\[\n\\begin{tikzcd}\n(X,Y)\\arrow[r,\"(f,g)\"] & (X',Y')\\arrow[r,\"(f',g')\"] & (X'',Y'')\n\\end{tikzcd}\n\\]\n合成は $(f'f,g'g)$ であり，第一成分の圏と第二成分の圏で独立に計算する．これは圏の積であって，圏内の対象の積（第10回）とは異なる．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/03.tex",
-      "source_blob_sha": "6be5372ea8d4ae42edf1cfff8cc070b4dcda0bb2",
-      "line_start": 19,
-      "line_end": 19,
+      "source_blob_sha": "badcf8118c64a91e2f38d74ba169ee4553bbf05c",
+      "line_start": 40,
+      "line_end": 46,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 1
     },
     {
       "id": "CAT1-P-3.10",
@@ -759,13 +794,14 @@
       "statement_tex": "積圏における同型射は各成分が同型射である射である．",
       "proof_tex": "\\proofhead $(f,g)$ の逆射が $(a,b)$ なら $af=1,fa=1,bg=1,gb=1$．逆に各成分の逆射を組にすればよい．\\proofend",
       "source_path": "lectures/CAT1/03.tex",
-      "source_blob_sha": "6be5372ea8d4ae42edf1cfff8cc070b4dcda0bb2",
-      "line_start": 20,
-      "line_end": 21,
+      "source_blob_sha": "badcf8118c64a91e2f38d74ba169ee4553bbf05c",
+      "line_start": 48,
+      "line_end": 49,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-Q-3.11",
@@ -778,13 +814,14 @@
       "statement_tex": "半順序集合の双対圏が逆順序の圏に一致することを示せ．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/03.tex",
-      "source_blob_sha": "6be5372ea8d4ae42edf1cfff8cc070b4dcda0bb2",
-      "line_start": 22,
-      "line_end": 22,
+      "source_blob_sha": "badcf8118c64a91e2f38d74ba169ee4553bbf05c",
+      "line_start": 50,
+      "line_end": 50,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-Q-3.12",
@@ -797,13 +834,14 @@
       "statement_tex": "一対象圏が可換モノイドから生じる場合，自身と双対圏が同一視できることを示せ．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/03.tex",
-      "source_blob_sha": "6be5372ea8d4ae42edf1cfff8cc070b4dcda0bb2",
-      "line_start": 23,
-      "line_end": 23,
+      "source_blob_sha": "badcf8118c64a91e2f38d74ba169ee4553bbf05c",
+      "line_start": 51,
+      "line_end": 51,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-Q-3.13",
@@ -816,13 +854,14 @@
       "statement_tex": "任意の二つの充満部分圏の共通部分が充満部分圏となることを示せ．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/03.tex",
-      "source_blob_sha": "6be5372ea8d4ae42edf1cfff8cc070b4dcda0bb2",
-      "line_start": 24,
-      "line_end": 24,
+      "source_blob_sha": "badcf8118c64a91e2f38d74ba169ee4553bbf05c",
+      "line_start": 52,
+      "line_end": 52,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-D-4.1",
@@ -832,16 +871,17 @@
       "number": "4.1",
       "kind": "定義",
       "name": "関手 $F:\\mathcal C\\to\\mathcal D$ は対象 $X$ に対象 $F(X)$，射 $f:X\\to Y$ に射 $F(f):F(X)\\to F(Y)$ を対応させ，",
-      "statement_tex": "関手 $F:\\mathcal C\\to\\mathcal D$ は対象 $X$ に対象 $F(X)$，射 $f:X\\to Y$ に射 $F(f):F(X)\\to F(Y)$ を対応させ，\n\\[\n F(1_X)=1_{F(X)},\\qquad F(gf)=F(g)F(f)\n\\]\nを満たすものをいう．",
+      "statement_tex": "関手 $F:\\mathcal C\\to\\mathcal D$ は対象 $X$ に対象 $F(X)$，射 $f:X\\to Y$ に射 $F(f):F(X)\\to F(Y)$ を対応させ，\n\\[\n F(1_X)=1_{F(X)},\\qquad F(gf)=F(g)F(f)\n\\]\nを満たすものをいう．\n\\[\n\\begin{tikzcd}\nFX\\arrow[r,\"F(f)\"]\\arrow[rr,bend right=22,\"F(gf)\"'] & FY\\arrow[r,\"F(g)\"] & FZ\n\\end{tikzcd}\n\\]\nもとの圏での合成を先に取ってから $F$ を適用する経路と，各射に $F$ を適用してから合成する経路が一致する．これは単なる対象間の対応では保証されない．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/04.tex",
-      "source_blob_sha": "79d2691c7851598c429c9a1d255a9df90223f74b",
+      "source_blob_sha": "4ee3f21465a88d04f381676a5c2fe0c42a899bef",
       "line_start": 2,
-      "line_end": 6,
+      "line_end": 12,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 1
     },
     {
       "id": "CAT1-P-4.2",
@@ -851,16 +891,17 @@
       "number": "4.2",
       "kind": "命題",
       "name": "関手の合成は関手であり，恒等関手が存在する",
-      "statement_tex": "関手の合成は関手であり，恒等関手が存在する．",
+      "statement_tex": "関手の合成は関手であり，恒等関手が存在する．\n\n\\[\n\\begin{tikzcd}\n\\mathcal C\\arrow[r,\"F\"]\\arrow[rr,bend right=20,\"GF\"'] & \\mathcal D\\arrow[r,\"G\"] & \\mathcal E\n\\end{tikzcd}\n\\]\n合成関手は対象・射それぞれに二つの関手を順に適用する．この図は圏の間の関手を矢印として描いたものである．",
       "proof_tex": "\\proofhead $(GF)(gf)=G(F(g)F(f))=G(F(g))G(F(f))$ であり，恒等射の保存も同様である．恒等関手は対象と射をそのまま対応させる．合成は対象・射の両方で結合律と単位律を満たす．\\proofend",
       "source_path": "lectures/CAT1/04.tex",
-      "source_blob_sha": "79d2691c7851598c429c9a1d255a9df90223f74b",
-      "line_start": 7,
-      "line_end": 8,
+      "source_blob_sha": "4ee3f21465a88d04f381676a5c2fe0c42a899bef",
+      "line_start": 14,
+      "line_end": 22,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 1
     },
     {
       "id": "CAT1-W-4.3",
@@ -873,13 +914,14 @@
       "statement_tex": "忘却関手 $U:\\mathbf{Grp}\\to\\mathbf{Set}$ は群をその台集合，準同型をその写像に送る．同様に $\\mathbf{Top}\\to\\mathbf{Set}$ および $\\mathbf{Ring}\\to\\mathbf{Grp}$（加法群）がある．",
       "proof_tex": "\\solutionhead 対象から構造の一部を忘れても，射の写像としての合成と恒等写像は変わらない．忘却関手は後に扱う極限の具体計算で重要になる．\\proofend",
       "source_path": "lectures/CAT1/04.tex",
-      "source_blob_sha": "79d2691c7851598c429c9a1d255a9df90223f74b",
-      "line_start": 9,
-      "line_end": 10,
+      "source_blob_sha": "4ee3f21465a88d04f381676a5c2fe0c42a899bef",
+      "line_start": 23,
+      "line_end": 24,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-W-4.4",
@@ -889,18 +931,19 @@
       "number": "4.4",
       "kind": "例題",
       "name": "群の可換化 $G\\mapsto G/[G,G]$ は $\\mathbf{Grp}$ から可換群の圏 $\\mathbf{Ab}$ への関手である",
-      "statement_tex": "群の可換化 $G\\mapsto G/[G,G]$ は $\\mathbf{Grp}$ から可換群の圏 $\\mathbf{Ab}$ への関手である．",
+      "statement_tex": "群の可換化 $G\\mapsto G/[G,G]$ は $\\mathbf{Grp}$ から可換群の圏 $\\mathbf{Ab}$ への関手である．\n\n\\[\n\\begin{tikzcd}\nG\\arrow[r,\"f\"]\\arrow[d,\"q_G\"'] & H\\arrow[d,\"q_H\"]\\\\ G/[G,G]\\arrow[r,\"\\bar f\"'] & H/[H,H]\n\\end{tikzcd}\n\\]\n下段の射は商準同型によって一意に誘導される．この図式が可換となることは，次回の自然変換の具体例にもなる．",
       "proof_tex": "\\solutionhead 準同型 $f:G\\to H$ は交換子 $xyx^{-1}y^{-1}$ を交換子へ送る．従って $f([G,G])\\subset[H,H]$ なので，群論の商群の普遍性（GRP-T-6.3）により $\\bar f:G/[G,G]\\to H/[H,H]$ が存在する．$\\bar f([g])=[f(g)]$ から恒等・合成の保存が従う．\\proofend",
       "source_path": "lectures/CAT1/04.tex",
-      "source_blob_sha": "79d2691c7851598c429c9a1d255a9df90223f74b",
-      "line_start": 11,
-      "line_end": 12,
+      "source_blob_sha": "4ee3f21465a88d04f381676a5c2fe0c42a899bef",
+      "line_start": 25,
+      "line_end": 33,
       "explicit_prior_knowledge_ids": [
         "GRP-T-6.3"
       ],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 1
     },
     {
       "id": "CAT1-D-4.5",
@@ -910,16 +953,17 @@
       "number": "4.5",
       "kind": "定義",
       "name": "反変関手 $\\mathcal C\\to\\mathcal D$ とは $\\mathcal C^{\\mathrm{op}}\\to\\mathcal D$ の関手をいう",
-      "statement_tex": "反変関手 $\\mathcal C\\to\\mathcal D$ とは $\\mathcal C^{\\mathrm{op}}\\to\\mathcal D$ の関手をいう．射 $f:X\\to Y$ は $F(f):F(Y)\\to F(X)$ に写り，$F(gf)=F(f)F(g)$ となる．",
+      "statement_tex": "反変関手 $\\mathcal C\\to\\mathcal D$ とは $\\mathcal C^{\\mathrm{op}}\\to\\mathcal D$ の関手をいう．射 $f:X\\to Y$ は $F(f):F(Y)\\to F(X)$ に写り，$F(gf)=F(f)F(g)$ となる．\n\\[\n\\begin{tikzcd}\nFZ\\arrow[r,\"F(g)\"]\\arrow[rr,bend right=22,\"F(gf)\"'] & FY\\arrow[r,\"F(f)\"] & FX\n\\end{tikzcd}\n\\]\nもとの射 $X\\xrightarrow{f}Y\\xrightarrow{g}Z$ に対して，反変関手の値域では矢印の順が逆になる．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/04.tex",
-      "source_blob_sha": "79d2691c7851598c429c9a1d255a9df90223f74b",
-      "line_start": 13,
-      "line_end": 13,
+      "source_blob_sha": "4ee3f21465a88d04f381676a5c2fe0c42a899bef",
+      "line_start": 34,
+      "line_end": 40,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 1
     },
     {
       "id": "CAT1-W-4.6",
@@ -932,13 +976,14 @@
       "statement_tex": "体 $k$ 上のベクトル空間の双対 $V\\mapsto V^*=\\operatorname{Hom}_k(V,k)$ は反変関手である．",
       "proof_tex": "\\solutionhead 線形写像 $f:V\\to W$ に $f^*:W^*\\to V^*, \\varphi\\mapsto\\varphi f$ を対応させる．線形性は点ごとの演算から従い，$(gf)^*(\\psi)=\\psi gf=f^*(g^*(\\psi))$ および $(1_V)^*=1_{V^*}$ が成り立つ．\\proofend",
       "source_path": "lectures/CAT1/04.tex",
-      "source_blob_sha": "79d2691c7851598c429c9a1d255a9df90223f74b",
-      "line_start": 14,
-      "line_end": 15,
+      "source_blob_sha": "4ee3f21465a88d04f381676a5c2fe0c42a899bef",
+      "line_start": 42,
+      "line_end": 43,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-P-4.7",
@@ -951,13 +996,14 @@
       "statement_tex": "関手は同型射を同型射に送り，$F(f^{-1})=F(f)^{-1}$ となる．分裂モノ射と分裂エピ射も保存する．",
       "proof_tex": "\\proofhead $F(f^{-1})F(f)=F(f^{-1}f)=1$ であり他方の積も恒等となる．分裂射の証明は一方の等式のみを用いればよい．\\proofend",
       "source_path": "lectures/CAT1/04.tex",
-      "source_blob_sha": "79d2691c7851598c429c9a1d255a9df90223f74b",
-      "line_start": 16,
-      "line_end": 17,
+      "source_blob_sha": "4ee3f21465a88d04f381676a5c2fe0c42a899bef",
+      "line_start": 44,
+      "line_end": 45,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-W-4.8",
@@ -967,16 +1013,17 @@
       "number": "4.8",
       "kind": "例題",
       "name": "一般の関手はモノ射を保存しない",
-      "statement_tex": "一般の関手はモノ射を保存しない．",
+      "statement_tex": "一般の関手はモノ射を保存しない．\n\n\\[\n\\begin{tikzcd}\n\\{0,1\\}\\arrow[r,\"F(0\\to1)\"] & \\{*\\}\n\\end{tikzcd}\n\\]\n始域の順序圏における非恒等射はモノ射であるが，この像は二点を同一点へ送る．従って一般の関手はモノ射性を保存するとは限らない．",
       "proof_tex": "\\solutionhead 順序集合 $0<1$ の圏から $\\mathbf{Set}$ へ，$0$ を二点集合，$1$ を一点集合，非恒等射を定値写像に送る関手を作る．順序集合の圏ではすべての射がモノ射だが，この定値写像は単射でないのでモノ射ではない．\\proofend",
       "source_path": "lectures/CAT1/04.tex",
-      "source_blob_sha": "79d2691c7851598c429c9a1d255a9df90223f74b",
-      "line_start": 18,
-      "line_end": 19,
+      "source_blob_sha": "4ee3f21465a88d04f381676a5c2fe0c42a899bef",
+      "line_start": 46,
+      "line_end": 54,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 1
     },
     {
       "id": "CAT1-D-4.9",
@@ -989,13 +1036,14 @@
       "statement_tex": "対象 $D\\in\\mathcal D$ に対し，すべての対象を $D$ に，すべての射を $1_D$ に送る関手を定値関手 $\\Delta D$ という．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/04.tex",
-      "source_blob_sha": "79d2691c7851598c429c9a1d255a9df90223f74b",
-      "line_start": 20,
-      "line_end": 20,
+      "source_blob_sha": "4ee3f21465a88d04f381676a5c2fe0c42a899bef",
+      "line_start": 55,
+      "line_end": 55,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-W-4.10",
@@ -1008,13 +1056,14 @@
       "statement_tex": "前順序集合間の関手と単調写像は一対一に対応する．",
       "proof_tex": "\\solutionhead $x\\le y$ なら射 $x\\to y$ があるため，関手は $F(x)\\le F(y)$ を満たす．逆に単調写像は存在する射を一意な射に送るしかなく，合成と恒等を自動的に保存する．\\proofend",
       "source_path": "lectures/CAT1/04.tex",
-      "source_blob_sha": "79d2691c7851598c429c9a1d255a9df90223f74b",
-      "line_start": 21,
-      "line_end": 22,
+      "source_blob_sha": "4ee3f21465a88d04f381676a5c2fe0c42a899bef",
+      "line_start": 56,
+      "line_end": 57,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-Q-4.11",
@@ -1027,13 +1076,14 @@
       "statement_tex": "関手 $F:\\mathcal C\\to\\mathcal D$ が与えられたとき，双対圏の間の関手 $F^{\\mathrm{op}}:\\mathcal C^{\\mathrm{op}}\\to\\mathcal D^{\\mathrm{op}}$ を構成せよ．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/04.tex",
-      "source_blob_sha": "79d2691c7851598c429c9a1d255a9df90223f74b",
-      "line_start": 23,
-      "line_end": 23,
+      "source_blob_sha": "4ee3f21465a88d04f381676a5c2fe0c42a899bef",
+      "line_start": 58,
+      "line_end": 58,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-Q-4.12",
@@ -1046,13 +1096,14 @@
       "statement_tex": "群準同型と一対象亜群間の関手が一対一に対応することを示せ．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/04.tex",
-      "source_blob_sha": "79d2691c7851598c429c9a1d255a9df90223f74b",
-      "line_start": 24,
-      "line_end": 24,
+      "source_blob_sha": "4ee3f21465a88d04f381676a5c2fe0c42a899bef",
+      "line_start": 59,
+      "line_end": 59,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-Q-4.13",
@@ -1065,13 +1116,14 @@
       "statement_tex": "二重双対が共変関手であることを確認せよ．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/04.tex",
-      "source_blob_sha": "79d2691c7851598c429c9a1d255a9df90223f74b",
-      "line_start": 25,
-      "line_end": 25,
+      "source_blob_sha": "4ee3f21465a88d04f381676a5c2fe0c42a899bef",
+      "line_start": 60,
+      "line_end": 60,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-D-5.1",
@@ -1081,16 +1133,17 @@
       "number": "5.1",
       "kind": "定義",
       "name": "関手 $F,G:\\mathcal C\\to\\mathcal D$ に対し，自然変換 $\\eta:F\\Rightarrow G$ は対象ごとの射 $\\eta_X:F(X)\\to G(X)$ であって，任意の $f:X\\to",
-      "statement_tex": "関手 $F,G:\\mathcal C\\to\\mathcal D$ に対し，自然変換 $\\eta:F\\Rightarrow G$ は対象ごとの射 $\\eta_X:F(X)\\to G(X)$ であって，任意の $f:X\\to Y$ について\n\\[\n G(f)\\eta_X=\\eta_YF(f)\n\\]\nを満たすものをいう．この条件を自然性という．",
+      "statement_tex": "関手 $F,G:\\mathcal C\\to\\mathcal D$ に対し，自然変換 $\\eta:F\\Rightarrow G$ は対象ごとの射 $\\eta_X:F(X)\\to G(X)$ であって，任意の $f:X\\to Y$ について\n\\[\n G(f)\\eta_X=\\eta_YF(f)\n\\]\nを満たすものをいう．この条件を自然性という．\n\\[\n\\begin{tikzcd}\nFX\\arrow[r,\"F(f)\"]\\arrow[d,\"\\eta_X\"'] & FY\\arrow[d,\"\\eta_Y\"]\\\\ GX\\arrow[r,\"G(f)\"'] & GY\n\\end{tikzcd}\n\\]\n上段・下段はそれぞれ関手の射への作用，縦の二射は自然変換の成分である．自然性は任意の $f$ についてこの正方形が可換であることを要求する．一つの対象での写像だけでは自然変換にならない．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/05.tex",
-      "source_blob_sha": "a2973166e8c2df20645a82c48e5a2327f4c389b8",
+      "source_blob_sha": "6e914da946a3290fa929503994f708159fd545a3",
       "line_start": 2,
-      "line_end": 6,
+      "line_end": 12,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 1
     },
     {
       "id": "CAT1-W-5.2",
@@ -1103,13 +1156,14 @@
       "statement_tex": "群から可換化への商写像 $q_G:G\\to G/[G,G]$ は恒等関手から（可換群の包含と合成した）可換化関手への自然変換を与える．",
       "proof_tex": "\\solutionhead 前回構成した $\\bar f$ の定義から $\\bar f q_G=q_H f$ である．各商写像を独立に選んだというより，商群の構成が準同型と両立していることが自然性の内容である．\\proofend",
       "source_path": "lectures/CAT1/05.tex",
-      "source_blob_sha": "a2973166e8c2df20645a82c48e5a2327f4c389b8",
-      "line_start": 7,
-      "line_end": 8,
+      "source_blob_sha": "6e914da946a3290fa929503994f708159fd545a3",
+      "line_start": 14,
+      "line_end": 15,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-W-5.3",
@@ -1119,16 +1173,17 @@
       "number": "5.3",
       "kind": "例題",
       "name": "ベクトル空間の評価写像 $J_V:V\\to V^{**}$ は自然変換である",
-      "statement_tex": "ベクトル空間の評価写像 $J_V:V\\to V^{**}$ は自然変換である．",
+      "statement_tex": "ベクトル空間の評価写像 $J_V:V\\to V^{**}$ は自然変換である．\n\n\\[\n\\begin{tikzcd}\nV\\arrow[r,\"f\"]\\arrow[d,\"J_V\"'] & W\\arrow[d,\"J_W\"]\\\\ V^{**}\\arrow[r,\"f^{**}\"'] & W^{**}\n\\end{tikzcd}\n\\]\n二つの経路を $\\psi\\in W^*$ で評価すると同じ値 $\\psi(f(v))$ になる．基底を選ぶ必要がない点に注意する．",
       "proof_tex": "\\solutionhead $J_V(v)(\\varphi)=\\varphi(v)$ と定める．$f:V\\to W$，$\\psi\\in W^*$ に対して\n\\[\n (f^{**}J_V(v))(\\psi)=J_V(v)(f^*\\psi)=\\psi(f(v))\n =J_W(f(v))(\\psi)\n\\]\nとなる．従って $f^{**}J_V=J_W f$ である．有限次元なら各 $J_V$ は同型であるが，一般にはその全射性は仮定しない．\\proofend",
       "source_path": "lectures/CAT1/05.tex",
-      "source_blob_sha": "a2973166e8c2df20645a82c48e5a2327f4c389b8",
-      "line_start": 9,
-      "line_end": 15,
+      "source_blob_sha": "6e914da946a3290fa929503994f708159fd545a3",
+      "line_start": 16,
+      "line_end": 29,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 1
     },
     {
       "id": "CAT1-P-5.4",
@@ -1138,16 +1193,17 @@
       "number": "5.4",
       "kind": "命題",
       "name": "自然変換 $\\eta:F\\Rightarrow G,\\theta:G\\Rightarrow H$ は $\\theta\\eta:F\\Rightarrow H$ を定める",
-      "statement_tex": "自然変換 $\\eta:F\\Rightarrow G,\\theta:G\\Rightarrow H$ は $\\theta\\eta:F\\Rightarrow H$ を定める．成分は $(\\theta\\eta)_X=\\theta_X\\eta_X$ である．",
+      "statement_tex": "自然変換 $\\eta:F\\Rightarrow G,\\theta:G\\Rightarrow H$ は $\\theta\\eta:F\\Rightarrow H$ を定める．成分は $(\\theta\\eta)_X=\\theta_X\\eta_X$ である．\n\n\\[\n\\begin{tikzcd}\nFX\\arrow[r,\"F(f)\"]\\arrow[d,\"\\eta_X\"'] & FY\\arrow[d,\"\\eta_Y\"]\\\\ GX\\arrow[r,\"G(f)\"]\\arrow[d,\"\\theta_X\"'] & GY\\arrow[d,\"\\theta_Y\"]\\\\ HX\\arrow[r,\"H(f)\"'] & HY\n\\end{tikzcd}\n\\]\n上と下の正方形が可換なら外側の長方形も可換である．外側の縦射が縦合成の成分となる．",
       "proof_tex": "\\proofhead\n\\[\n H(f)\\theta_X\\eta_X\n =\\theta_YG(f)\\eta_X=\\theta_Y\\eta_YF(f)\n\\]\nなので自然性が成り立つ．各成分を恒等射にすれば恒等自然変換となる．合成の結合律と単位律は各成分の射の公理から従う．\\proofend",
       "source_path": "lectures/CAT1/05.tex",
-      "source_blob_sha": "a2973166e8c2df20645a82c48e5a2327f4c389b8",
-      "line_start": 16,
-      "line_end": 22,
+      "source_blob_sha": "6e914da946a3290fa929503994f708159fd545a3",
+      "line_start": 30,
+      "line_end": 43,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 1
     },
     {
       "id": "CAT1-P-5.5",
@@ -1157,16 +1213,17 @@
       "number": "5.5",
       "kind": "命題",
       "name": "自然変換 $\\eta:F\\Rightarrow G$ のすべての成分が同型射なら，$\\eta_X^{-1}$ は自然変換 $G\\Rightarrow F$ の成分となる",
-      "statement_tex": "自然変換 $\\eta:F\\Rightarrow G$ のすべての成分が同型射なら，$\\eta_X^{-1}$ は自然変換 $G\\Rightarrow F$ の成分となる．",
+      "statement_tex": "自然変換 $\\eta:F\\Rightarrow G$ のすべての成分が同型射なら，$\\eta_X^{-1}$ は自然変換 $G\\Rightarrow F$ の成分となる．\n\n\\[\n\\begin{tikzcd}\nGX\\arrow[r,\"G(f)\"]\\arrow[d,\"\\eta_X^{-1}\"'] & GY\\arrow[d,\"\\eta_Y^{-1}\"]\\\\ FX\\arrow[r,\"F(f)\"'] & FY\n\\end{tikzcd}\n\\]\n成分の逆射を取ると上下が入れ替わる．元の正方形の等式に両側から逆射を合成すれば，この図式の可換性が導かれる．",
       "proof_tex": "\\proofhead $G(f)\\eta_X=\\eta_YF(f)$ の左に $\\eta_Y^{-1}$，右に $\\eta_X^{-1}$ を合成すれば\n\\[\n \\eta_Y^{-1}G(f)=F(f)\\eta_X^{-1}\n\\]\nを得る．成分ごとに両側逆となるため，この自然変換は $\\eta$ の逆である．逆自然変換が存在すれば各成分は同型であることも明らかである．\\proofend",
       "source_path": "lectures/CAT1/05.tex",
-      "source_blob_sha": "a2973166e8c2df20645a82c48e5a2327f4c389b8",
-      "line_start": 23,
-      "line_end": 28,
+      "source_blob_sha": "6e914da946a3290fa929503994f708159fd545a3",
+      "line_start": 44,
+      "line_end": 56,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 1
     },
     {
       "id": "CAT1-W-5.6",
@@ -1176,16 +1233,17 @@
       "number": "5.6",
       "kind": "例題",
       "name": "集合の恒等関手 $1_{\\mathbf{Set}}$ から自身への自然変換は恒等自然変換のみである",
-      "statement_tex": "集合の恒等関手 $1_{\\mathbf{Set}}$ から自身への自然変換は恒等自然変換のみである．",
+      "statement_tex": "集合の恒等関手 $1_{\\mathbf{Set}}$ から自身への自然変換は恒等自然変換のみである．\n\n\\[\n\\begin{tikzcd}\n*\\arrow[r,\"i_x\"]\\arrow[d,\"1_*\"'] & X\\arrow[d,\"\\eta_X\"]\\\\ *\\arrow[r,\"i_x\"'] & X\n\\end{tikzcd}\n\\]\n自然性をすべての $i_x$ に適用すると各元が固定される．従って一点集合での成分が他のすべての成分を決める．",
       "proof_tex": "\\solutionhead 任意の集合 $X$ と $x\\in X$ に対して一点集合からの写像 $i_x:*\\to X$ を考える．$\\eta_*=1_*$ なので $\\eta_X i_x=i_x\\eta_*=i_x$，すなわち $\\eta_X(x)=x$．空集合上の写像も一意である．\\proofend",
       "source_path": "lectures/CAT1/05.tex",
-      "source_blob_sha": "a2973166e8c2df20645a82c48e5a2327f4c389b8",
-      "line_start": 29,
-      "line_end": 30,
+      "source_blob_sha": "6e914da946a3290fa929503994f708159fd545a3",
+      "line_start": 57,
+      "line_end": 65,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 1
     },
     {
       "id": "CAT1-W-5.7",
@@ -1198,13 +1256,14 @@
       "statement_tex": "群の恒等関手の自然変換も恒等に限られるか．",
       "proof_tex": "\\solutionhead $\\eta_{\\mathbb Z}(1)=n$ とすれば，任意の $g\\in G$ に対する準同型 $\\mathbb Z\\to G$ の自然性から $\\eta_G(g)=g^n$．$n=0,1$ は確かに自然変換である．他の $n$ は全群で準同型にならない．例えば二生成元自由群の代わりに，整数上三角行列\n\\[\n A=\\begin{pmatrix}1&1&0\\\\0&1&0\\\\0&0&1\\end{pmatrix},\n B=\\begin{pmatrix}1&0&0\\\\0&1&1\\\\0&0&1\\end{pmatrix}\n\\]\nを含む群を取ると，$(AB)^n$ と $A^nB^n$ の右上成分はそれぞれ $n(n+1)/2$ と $n^2$ であり，一致の必要条件は $n(n-1)=0$ である．従ってちょうど二つである．\\proofend",
       "source_path": "lectures/CAT1/05.tex",
-      "source_blob_sha": "a2973166e8c2df20645a82c48e5a2327f4c389b8",
-      "line_start": 31,
-      "line_end": 37,
+      "source_blob_sha": "6e914da946a3290fa929503994f708159fd545a3",
+      "line_start": 66,
+      "line_end": 72,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-Q-5.8",
@@ -1217,13 +1276,14 @@
       "statement_tex": "$\\mathbf{Ab}$ の恒等関手の自然変換が整数倍写像と一対一に対応することを示せ．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/05.tex",
-      "source_blob_sha": "a2973166e8c2df20645a82c48e5a2327f4c389b8",
-      "line_start": 38,
-      "line_end": 38,
+      "source_blob_sha": "6e914da946a3290fa929503994f708159fd545a3",
+      "line_start": 73,
+      "line_end": 73,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-Q-5.9",
@@ -1236,13 +1296,14 @@
       "statement_tex": "自然変換 $F\\Rightarrow G$ が存在しても各成分が同型とは限らない例を挙げよ．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/05.tex",
-      "source_blob_sha": "a2973166e8c2df20645a82c48e5a2327f4c389b8",
-      "line_start": 39,
-      "line_end": 39,
+      "source_blob_sha": "6e914da946a3290fa929503994f708159fd545a3",
+      "line_start": 74,
+      "line_end": 74,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-Q-5.10",
@@ -1255,13 +1316,14 @@
       "statement_tex": "集合の定値関手 $\\Delta A,\\Delta B$ 間の自然変換を，始域圏が連結な場合について分類せよ（連結とは対象間を向きを問わない有限の射列で結べることとする）．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/05.tex",
-      "source_blob_sha": "a2973166e8c2df20645a82c48e5a2327f4c389b8",
-      "line_start": 40,
-      "line_end": 40,
+      "source_blob_sha": "6e914da946a3290fa929503994f708159fd545a3",
+      "line_start": 75,
+      "line_end": 75,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-D-6.1",
@@ -1274,13 +1336,14 @@
       "statement_tex": "圏 $\\mathcal C,\\mathcal D$ に対し，関手 $F:\\mathcal C\\to\\mathcal D$ を対象，自然変換を射とする圏を関手圏 $\\operatorname{Fun}(\\mathcal C,\\mathcal D)$ と呼ぶ．サイズは第1回の約束に従う．特に $\\mathcal C$ が小圏で $\\mathcal D$ が局所小圏なら，関手圏は局所小圏である．",
       "proof_tex": "\\proofhead 射の合成と恒等射は第5回の命題によって定める．自然変換は各対象での射の直積の部分集合なので，対象集合が小さければ射の集まりは集合となる．\\proofend",
       "source_path": "lectures/CAT1/06.tex",
-      "source_blob_sha": "7322a24ab51f3b1fb96a41c41fa5ca06a89a7b4a",
+      "source_blob_sha": "340a38c43f98218bd62d1c884704b63e53a178f2",
       "line_start": 2,
       "line_end": 3,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-D-6.2",
@@ -1293,13 +1356,14 @@
       "statement_tex": "関手圏における同型を自然同型という．第5回の命題より自然変換が自然同型であることと，各成分が同型であることは同値である．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/06.tex",
-      "source_blob_sha": "7322a24ab51f3b1fb96a41c41fa5ca06a89a7b4a",
+      "source_blob_sha": "340a38c43f98218bd62d1c884704b63e53a178f2",
       "line_start": 4,
       "line_end": 4,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-P-6.3",
@@ -1309,16 +1373,17 @@
       "number": "6.3",
       "kind": "命題",
       "name": "関手 $K:\\mathcal B\\to\\mathcal C$ と自然変換 $\\eta:F\\Rightarrow G$ に対し，$(\\eta K)_X=\\eta_{K(X)}$ は自然変換 $FK\\Rightarrow G",
-      "statement_tex": "関手 $K:\\mathcal B\\to\\mathcal C$ と自然変換 $\\eta:F\\Rightarrow G$ に対し，$(\\eta K)_X=\\eta_{K(X)}$ は自然変換 $FK\\Rightarrow GK$ である．関手 $L:\\mathcal D\\to\\mathcal E$ に対し，$(L\\eta)_X=L(\\eta_X)$ は自然変換 $LF\\Rightarrow LG$ である．",
+      "statement_tex": "関手 $K:\\mathcal B\\to\\mathcal C$ と自然変換 $\\eta:F\\Rightarrow G$ に対し，$(\\eta K)_X=\\eta_{K(X)}$ は自然変換 $FK\\Rightarrow GK$ である．関手 $L:\\mathcal D\\to\\mathcal E$ に対し，$(L\\eta)_X=L(\\eta_X)$ は自然変換 $LF\\Rightarrow LG$ である．\n\n\\[\n\\begin{tikzcd}\nF(KX)\\arrow[r,\"F(Kf)\"]\\arrow[d,\"\\eta_{KX}\"'] & F(KY)\\arrow[d,\"\\eta_{KY}\"]\\\\ G(KX)\\arrow[r,\"G(Kf)\"'] & G(KY)\n\\end{tikzcd}\n\\]\n前合成は自然性の正方形を $K$ の像の射に限定する操作である．後合成では正方形の全対象・全射に $L$ を適用する．",
       "proof_tex": "\\proofhead 前者は $K(f)$ に対する自然性である．後者は $\\eta$ の自然性の等式に $L$ を適用し，合成の保存を使えばよい．いずれの操作も自然変換の縦合成と恒等自然変換を保存する．\\proofend",
       "source_path": "lectures/CAT1/06.tex",
-      "source_blob_sha": "7322a24ab51f3b1fb96a41c41fa5ca06a89a7b4a",
+      "source_blob_sha": "340a38c43f98218bd62d1c884704b63e53a178f2",
       "line_start": 5,
-      "line_end": 6,
+      "line_end": 13,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 1
     },
     {
       "id": "CAT1-P-6.4",
@@ -1328,16 +1393,17 @@
       "number": "6.4",
       "kind": "命題",
       "name": "自然変換の横合成",
-      "statement_tex": "$F,G:\\mathcal C\\to\\mathcal D$，$H,K:\\mathcal D\\to\\mathcal E$ とし，$\\alpha:F\\Rightarrow G,\\beta:H\\Rightarrow K$ とする．\n\\[\n (\\beta*\\alpha)_X=\\beta_{G(X)}H(\\alpha_X)\n                 =K(\\alpha_X)\\beta_{F(X)}\n\\]\nと定めると $HF\\Rightarrow KG$ の自然変換になる．",
+      "statement_tex": "$F,G:\\mathcal C\\to\\mathcal D$，$H,K:\\mathcal D\\to\\mathcal E$ とし，$\\alpha:F\\Rightarrow G,\\beta:H\\Rightarrow K$ とする．\n\\[\n (\\beta*\\alpha)_X=\\beta_{G(X)}H(\\alpha_X)\n                 =K(\\alpha_X)\\beta_{F(X)}\n\\]\nと定めると $HF\\Rightarrow KG$ の自然変換になる．\n\n\\[\n\\begin{tikzcd}\nHFX\\arrow[r,\"H(\\alpha_X)\"]\\arrow[d,\"\\beta_{FX}\"'] & HGX\\arrow[d,\"\\beta_{GX}\"]\\\\ KFX\\arrow[r,\"K(\\alpha_X)\"'] & KGX\n\\end{tikzcd}\n\\]\n横合成の成分は左上から右下への合成である．自然性によって二経路が一致するため，二通りの定義が同じ射になる．",
       "proof_tex": "\\proofhead 二式の一致は $\\alpha_X$ に関する $\\beta$ の自然性である．$H\\alpha:HF\\Rightarrow HG$ と $\\beta G:HG\\Rightarrow KG$ は前の命題により自然変換であり，その縦合成が所要のものとなる．\\proofend",
       "source_path": "lectures/CAT1/06.tex",
-      "source_blob_sha": "7322a24ab51f3b1fb96a41c41fa5ca06a89a7b4a",
-      "line_start": 7,
-      "line_end": 13,
+      "source_blob_sha": "340a38c43f98218bd62d1c884704b63e53a178f2",
+      "line_start": 14,
+      "line_end": 27,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 1
     },
     {
       "id": "CAT1-P-6.5",
@@ -1347,16 +1413,17 @@
       "number": "6.5",
       "kind": "命題",
       "name": "交換律",
-      "statement_tex": "$\\alpha:F\\Rightarrow G,\\alpha':G\\Rightarrow J$ および $\\beta:H\\Rightarrow K,\\beta':K\\Rightarrow L$ に対して\n\\[\n (\\beta'\\beta)*(\\alpha'\\alpha)\n   =(\\beta'*\\alpha')(\\beta*\\alpha)\n\\]\nである．",
+      "statement_tex": "$\\alpha:F\\Rightarrow G,\\alpha':G\\Rightarrow J$ および $\\beta:H\\Rightarrow K,\\beta':K\\Rightarrow L$ に対して\n\\[\n (\\beta'\\beta)*(\\alpha'\\alpha)\n   =(\\beta'*\\alpha')(\\beta*\\alpha)\n\\]\nである．\n\n\\[\n\\begin{tikzcd}[column sep=large,row sep=large]\nHFX\\arrow[r,\"H\\alpha_X\"]\\arrow[d,\"\\beta_{FX}\"'] & HGX\\arrow[r,\"H\\alpha'_X\"]\\arrow[d,\"\\beta_{GX}\"'] & HJX\\arrow[d,\"\\beta_{JX}\"]\\\\ KFX\\arrow[r,\"K\\alpha_X\"]\\arrow[d,\"\\beta'_{FX}\"'] & KGX\\arrow[r,\"K\\alpha'_X\"]\\arrow[d,\"\\beta'_{GX}\"'] & KJX\\arrow[d,\"\\beta'_{JX}\"]\\\\ LFX\\arrow[r,\"L\\alpha_X\"'] & LGX\\arrow[r,\"L\\alpha'_X\"'] & LJX\n\\end{tikzcd}\n\\]\n四つの小正方形はすべて自然性によって可換である．外側をたどる方法と，対角に沿って二つの横合成を行う方法が同じ射になることが交換律の意味である．",
       "proof_tex": "\\proofhead 右辺の $X$ 成分は\n$\\beta'_{JX}K(\\alpha'_X)\\beta_{GX}H(\\alpha_X)$ である．$\\beta$ の自然性から $K(\\alpha'_X)\\beta_{GX}=\\beta_{JX}H(\\alpha'_X)$．従って右辺は $\\beta'_{JX}\\beta_{JX}H(\\alpha'_X\\alpha_X)$ となり，左辺と一致する．\\proofend",
       "source_path": "lectures/CAT1/06.tex",
-      "source_blob_sha": "7322a24ab51f3b1fb96a41c41fa5ca06a89a7b4a",
-      "line_start": 14,
-      "line_end": 21,
+      "source_blob_sha": "340a38c43f98218bd62d1c884704b63e53a178f2",
+      "line_start": 28,
+      "line_end": 42,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 1
     },
     {
       "id": "CAT1-W-6.6",
@@ -1369,13 +1436,14 @@
       "statement_tex": "有限次元線形空間の圏において恒等関手と二重双対関手は自然同型である．",
       "proof_tex": "\\solutionhead 第5回の $J_V$ の自然性を用いる．有限次元では基底を取り，双対基底の評価により $J_V$ が単射である．$V,V^{**}$ は等しい有限次元を持つので全射でもある．自然同型は成分の逆を取って得られる．基底の選択は単射性の証明には使ったが，$J_V$ 自身の定義には使っていない．\\proofend",
       "source_path": "lectures/CAT1/06.tex",
-      "source_blob_sha": "7322a24ab51f3b1fb96a41c41fa5ca06a89a7b4a",
-      "line_start": 22,
-      "line_end": 23,
+      "source_blob_sha": "340a38c43f98218bd62d1c884704b63e53a178f2",
+      "line_start": 43,
+      "line_end": 44,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-W-6.7",
@@ -1388,13 +1456,14 @@
       "statement_tex": "各有限次元線形空間 $V$ は $V^*$ と同型であるが，これだけでは自然同型の主張にはならない．",
       "proof_tex": "\\solutionhead 双対は反変関手であるため，そもそも恒等関手と同じ向きの関手ではない．同型 $V\\cong V^*$ を基底ごとに作っても，自然変換の型が一致しない．共変な二重双対に対しては上の自然同型が存在する．\\proofend",
       "source_path": "lectures/CAT1/06.tex",
-      "source_blob_sha": "7322a24ab51f3b1fb96a41c41fa5ca06a89a7b4a",
-      "line_start": 24,
-      "line_end": 25,
+      "source_blob_sha": "340a38c43f98218bd62d1c884704b63e53a178f2",
+      "line_start": 45,
+      "line_end": 46,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-Q-6.8",
@@ -1407,13 +1476,14 @@
       "statement_tex": "横合成の結合律を成分ごとの計算で示せ．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/06.tex",
-      "source_blob_sha": "7322a24ab51f3b1fb96a41c41fa5ca06a89a7b4a",
-      "line_start": 26,
-      "line_end": 26,
+      "source_blob_sha": "340a38c43f98218bd62d1c884704b63e53a178f2",
+      "line_start": 47,
+      "line_end": 47,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-Q-6.9",
@@ -1426,13 +1496,14 @@
       "statement_tex": "自然変換の合成が各成分で同型でも，二つの自然変換がそれぞれ自然同型とは限らない例を定値関手で与えよ．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/06.tex",
-      "source_blob_sha": "7322a24ab51f3b1fb96a41c41fa5ca06a89a7b4a",
-      "line_start": 27,
-      "line_end": 27,
+      "source_blob_sha": "340a38c43f98218bd62d1c884704b63e53a178f2",
+      "line_start": 48,
+      "line_end": 48,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-Q-6.10",
@@ -1445,13 +1516,14 @@
       "statement_tex": "関手 $K$ による前合成が関手圏間の関手を定めることを確認せよ．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/06.tex",
-      "source_blob_sha": "7322a24ab51f3b1fb96a41c41fa5ca06a89a7b4a",
-      "line_start": 28,
-      "line_end": 28,
+      "source_blob_sha": "340a38c43f98218bd62d1c884704b63e53a178f2",
+      "line_start": 49,
+      "line_end": 49,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-D-7.1",
@@ -1461,16 +1533,17 @@
       "number": "7.1",
       "kind": "定義",
       "name": "関手 $F:\\mathcal C\\to\\mathcal D$ が充満であるとは各射集合の写像",
-      "statement_tex": "関手 $F:\\mathcal C\\to\\mathcal D$ が充満であるとは各射集合の写像\n\\[\n F_{X,Y}:\\mathcal C(X,Y)\\longrightarrow\\mathcal D(FX,FY)\n\\]\nが全射であること，忠実であるとは単射であることをいう．充満かつ忠実な関手を充満忠実と呼ぶ．$\\mathcal D$ の各対象がある $F(X)$ と同型である場合，本質的全射という．",
+      "statement_tex": "関手 $F:\\mathcal C\\to\\mathcal D$ が充満であるとは各射集合の写像\n\\[\n F_{X,Y}:\\mathcal C(X,Y)\\longrightarrow\\mathcal D(FX,FY)\n\\]\nが全射であること，忠実であるとは単射であることをいう．充満かつ忠実な関手を充満忠実と呼ぶ．$\\mathcal D$ の各対象がある $F(X)$ と同型である場合，本質的全射という．\n\\[\n\\begin{tikzcd}\n\\mathcal C(X,Y)\\arrow[r,\"F_{X,Y}\"] & \\mathcal D(FX,FY)\n\\end{tikzcd}\n\\]\nこの射集合の写像が単射なら忠実，全射なら充満である．本質的全射はこれとは別に，値域圏の対象が像の対象と同型になることを要求する．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/07.tex",
-      "source_blob_sha": "e1f21d441341720f5321af62488addb93fe954b8",
+      "source_blob_sha": "0d222a9f41ed00162272ce1bf5bce53240f505f9",
       "line_start": 2,
-      "line_end": 6,
+      "line_end": 12,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 1
     },
     {
       "id": "CAT1-P-7.2",
@@ -1483,13 +1556,14 @@
       "statement_tex": "忠実な関手はモノ射性・エピ射性を反映する．充満忠実な関手は同型射を反映し，$FX\\cong FY$ なら $X\\cong Y$ である．",
       "proof_tex": "\\proofhead $F(f)$ がモノ射で $fa=fb$ なら $F(f)F(a)=F(f)F(b)$ より $F(a)=F(b)$，忠実性から $a=b$．エピ射も同様．同型 $u:FX\\to FY$ と逆射を充満性によって $f:X\\to Y,g:Y\\to X$ に持ち上げると，忠実性から $gf=1_X,fg=1_Y$ を得る．特に $u=F(f)$ の場合も同じ議論による．\\proofend",
       "source_path": "lectures/CAT1/07.tex",
-      "source_blob_sha": "e1f21d441341720f5321af62488addb93fe954b8",
-      "line_start": 7,
-      "line_end": 8,
+      "source_blob_sha": "0d222a9f41ed00162272ce1bf5bce53240f505f9",
+      "line_start": 14,
+      "line_end": 15,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-W-7.3",
@@ -1502,13 +1576,14 @@
       "statement_tex": "忘却関手 $\\mathbf{Grp}\\to\\mathbf{Set}$ は忠実だが充満でない．有限群の圏から $\\mathbf{Grp}$ への包含は充満忠実だが本質的全射でない．",
       "proof_tex": "\\solutionhead 忘却関手は異なる準同型を区別するが，単位元を非単位元に送る集合写像を像に持たない．有限群の包含は射集合を変えず，無限群は有限群と同型にならない．\\proofend",
       "source_path": "lectures/CAT1/07.tex",
-      "source_blob_sha": "e1f21d441341720f5321af62488addb93fe954b8",
-      "line_start": 9,
-      "line_end": 10,
+      "source_blob_sha": "0d222a9f41ed00162272ce1bf5bce53240f505f9",
+      "line_start": 16,
+      "line_end": 17,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-D-7.4",
@@ -1518,16 +1593,17 @@
       "number": "7.4",
       "kind": "定義",
       "name": "関手 $F:\\mathcal C\\to\\mathcal D$ が圏同値を与えるとは，関手 $G:\\mathcal D\\to\\mathcal C$ と自然同型 $1_\\mathcal C\\cong GF,\\ FG\\cong",
-      "statement_tex": "関手 $F:\\mathcal C\\to\\mathcal D$ が圏同値を与えるとは，関手 $G:\\mathcal D\\to\\mathcal C$ と自然同型 $1_\\mathcal C\\cong GF,\\ FG\\cong1_\\mathcal D$ が存在することをいう．このとき $\\mathcal C\\simeq\\mathcal D$ と書く．",
+      "statement_tex": "関手 $F:\\mathcal C\\to\\mathcal D$ が圏同値を与えるとは，関手 $G:\\mathcal D\\to\\mathcal C$ と自然同型 $1_\\mathcal C\\cong GF,\\ FG\\cong1_\\mathcal D$ が存在することをいう．このとき $\\mathcal C\\simeq\\mathcal D$ と書く．\n\\[\n\\begin{tikzcd}\n\\mathcal C\\arrow[r,bend left=17,\"F\"] & \\mathcal D\\arrow[l,bend left=17,\"G\"]\n\\end{tikzcd}\n\\]\n一般に $GF$ や $FG$ は恒等関手と等しくなくてよい．自然同型が存在することが圏同値の条件である．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/07.tex",
-      "source_blob_sha": "e1f21d441341720f5321af62488addb93fe954b8",
-      "line_start": 11,
-      "line_end": 11,
+      "source_blob_sha": "0d222a9f41ed00162272ce1bf5bce53240f505f9",
+      "line_start": 18,
+      "line_end": 24,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 1
     },
     {
       "id": "CAT1-T-7.5",
@@ -1537,16 +1613,17 @@
       "number": "7.5",
       "kind": "定理",
       "name": "関手 $F$ が圏同値を与えるための必要十分条件は，充満忠実かつ本質的全射であることである（対象ごとの代表と同型を選択できるサイズで考える）",
-      "statement_tex": "関手 $F$ が圏同値を与えるための必要十分条件は，充満忠実かつ本質的全射であることである（対象ごとの代表と同型を選択できるサイズで考える）．",
+      "statement_tex": "関手 $F$ が圏同値を与えるための必要十分条件は，充満忠実かつ本質的全射であることである（対象ごとの代表と同型を選択できるサイズで考える）．\n\n\\[\n\\begin{tikzcd}\nF(GY)\\arrow[r,\"F(G(u))\"]\\arrow[d,\"\\epsilon_Y\"',\"\\sim\"] & F(GY')\\arrow[d,\"\\epsilon_{Y'}\",\"\\sim\"']\\\\ Y\\arrow[r,\"u\"'] & Y'\n\\end{tikzcd}\n\\]\n逆向きの関手を作る際，まず縦の同型を選び，下段の射を与える．充満性で上段を $F$ の像として持ち上げ，忠実性によって持ち上げが一意になる．この正方形の可換性そのものが $\\epsilon$ の自然性である．\n\n\\[\n\\begin{tikzcd}\nX\\arrow[r,\"f\"]\\arrow[d,\"\\eta_X\"'] & X'\\arrow[d,\"\\eta_{X'}\"]\\\\ GFX\\arrow[r,\"GF(f)\"'] & GFX'\n\\end{tikzcd}\n\\]\nもう一方の自然同型は充満忠実性で構成される．$F$ をこの正方形に適用して可換性を調べ，忠実性により元の圏に戻す．",
       "proof_tex": "\\proofhead まず同値であるとし $\\eta:1_\\mathcal C\\cong GF,\\epsilon:FG\\cong1_\\mathcal D$ とする．$\\eta$ の自然性より $GF(f)=\\eta_Y f\\eta_X^{-1}$ であり，$GF$ は充満忠実である．同様に $FG$ も充満忠実．従って $F,G$ は忠実である．任意の $u:FX\\to FY$ について，$GF$ の充満性から $GF(f)=G(u)$ となる $f:X\\to Y$ が存在し，$G$ の忠実性から $F(f)=u$．本質的全射性は $\\epsilon$ から従う．\n逆に充満忠実かつ本質的全射とする．各 $Y$ に対し $GY$ および同型 $\\epsilon_Y:F(GY)\\to Y$ を選ぶ．射 $u:Y\\to Y'$ に対し\n\\[\n F(G(u))=\\epsilon_{Y'}^{-1}u\\epsilon_Y\n\\]\nを満たす射 $G(u)$ が一意に存在する．右辺の計算と忠実性により $G(1_Y)=1_{GY},G(vu)=G(v)G(u)$．よって $G$ は関手であり，定義式は $\\epsilon$ の自然性である．さらに $F(\\eta_X)=\\epsilon_{FX}^{-1}$ となる $\\eta_X:X\\to GFX$ を取る．充満忠実性からこれは同型である．射 $f:X\\to X'$ について\n\\[\n F(GF(f)\\eta_X)=\\epsilon_{FX'}^{-1}F(f)\n =F(\\eta_{X'}f)\n\\]\nだから $\\eta$ は自然同型である．従って圏同値を得る．\\proofend",
       "source_path": "lectures/CAT1/07.tex",
-      "source_blob_sha": "e1f21d441341720f5321af62488addb93fe954b8",
-      "line_start": 12,
-      "line_end": 23,
+      "source_blob_sha": "0d222a9f41ed00162272ce1bf5bce53240f505f9",
+      "line_start": 26,
+      "line_end": 51,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 2
     },
     {
       "id": "CAT1-D-7.6",
@@ -1559,13 +1636,14 @@
       "statement_tex": "各同型類からちょうど一つの対象を含む充満部分圏を骨格という．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/07.tex",
-      "source_blob_sha": "e1f21d441341720f5321af62488addb93fe954b8",
-      "line_start": 24,
-      "line_end": 24,
+      "source_blob_sha": "0d222a9f41ed00162272ce1bf5bce53240f505f9",
+      "line_start": 52,
+      "line_end": 52,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-C-7.7",
@@ -1578,13 +1656,14 @@
       "statement_tex": "骨格の包含は圏同値を与える．",
       "proof_tex": "\\proofhead 充満部分圏なので充満忠実であり，骨格の定義から本質的全射である．\\proofend",
       "source_path": "lectures/CAT1/07.tex",
-      "source_blob_sha": "e1f21d441341720f5321af62488addb93fe954b8",
-      "line_start": 25,
-      "line_end": 26,
+      "source_blob_sha": "0d222a9f41ed00162272ce1bf5bce53240f505f9",
+      "line_start": 53,
+      "line_end": 54,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-W-7.8",
@@ -1597,13 +1676,14 @@
       "statement_tex": "体 $k$ を固定する．第1回の行列の圏は有限次元 $k$ 線形空間の圏と同値である．",
       "proof_tex": "\\solutionhead 対象 $n$ を $k^n$，行列を対応する線形写像に送る．標準基底に関する行列表示の一意性から射集合ごとに全単射を得る．有限次元線形空間はある $k^n$ と線形同型なので本質的全射である．これは基底を選ばなくても圏として比較できることを意味する．\\proofend",
       "source_path": "lectures/CAT1/07.tex",
-      "source_blob_sha": "e1f21d441341720f5321af62488addb93fe954b8",
-      "line_start": 27,
-      "line_end": 28,
+      "source_blob_sha": "0d222a9f41ed00162272ce1bf5bce53240f505f9",
+      "line_start": 55,
+      "line_end": 56,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-P-7.9",
@@ -1616,13 +1696,14 @@
       "statement_tex": "圏同値を与える関手はモノ射・エピ射を保存する．",
       "proof_tex": "\\proofhead $f:X\\to Y$ がモノ射とする．$a,b:Z\\to FX$ が $F(f)a=F(f)b$ を満たすとき，同型 $v:FW\\to Z$ を選ぶ．充満性により $av=F(a'),bv=F(b')$ と書ける．忠実性とモノ射性から $a'=b'$，従って $av=bv$ となり $a=b$．エピ射は双対である．\\proofend",
       "source_path": "lectures/CAT1/07.tex",
-      "source_blob_sha": "e1f21d441341720f5321af62488addb93fe954b8",
-      "line_start": 29,
-      "line_end": 30,
+      "source_blob_sha": "0d222a9f41ed00162272ce1bf5bce53240f505f9",
+      "line_start": 57,
+      "line_end": 58,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-Q-7.10",
@@ -1635,13 +1716,14 @@
       "statement_tex": "対象が二つ，任意の対象対の間の射がちょうど一つの圏が一対象一射の圏と同値だが同型でないことを示せ．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/07.tex",
-      "source_blob_sha": "e1f21d441341720f5321af62488addb93fe954b8",
-      "line_start": 31,
-      "line_end": 31,
+      "source_blob_sha": "0d222a9f41ed00162272ce1bf5bce53240f505f9",
+      "line_start": 59,
+      "line_end": 59,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-Q-7.11",
@@ -1654,13 +1736,14 @@
       "statement_tex": "半順序集合の圏同士が同値なら順序同型であることを示せ．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/07.tex",
-      "source_blob_sha": "e1f21d441341720f5321af62488addb93fe954b8",
-      "line_start": 32,
-      "line_end": 32,
+      "source_blob_sha": "0d222a9f41ed00162272ce1bf5bce53240f505f9",
+      "line_start": 60,
+      "line_end": 60,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-Q-7.12",
@@ -1673,13 +1756,14 @@
       "statement_tex": "充満忠実な関手の合成も充満忠実であることを示せ．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/07.tex",
-      "source_blob_sha": "e1f21d441341720f5321af62488addb93fe954b8",
-      "line_start": 33,
-      "line_end": 33,
+      "source_blob_sha": "0d222a9f41ed00162272ce1bf5bce53240f505f9",
+      "line_start": 61,
+      "line_end": 61,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-D-8.1",
@@ -1689,16 +1773,17 @@
       "number": "8.1",
       "kind": "定義",
       "name": "局所小圏 $\\mathcal C$ の対象 $A$ に対し，二種類の集合値関手を定義する",
-      "statement_tex": "局所小圏 $\\mathcal C$ の対象 $A$ に対し，二種類の集合値関手を定義する．共変Hom関手 $\\mathcal C(A,-):\\mathcal C\\to\\mathbf{Set}$ は $X\\mapsto\\mathcal C(A,X)$，$f:X\\to Y$ に $u\\mapsto fu$ を対応させる．反変Hom関手 $\\mathcal C(-,A):\\mathcal C^{\\mathrm{op}}\\to\\mathbf{Set}$ は $X\\mapsto\\mathcal C(X,A)$，$f:X\\to Y$ に $v\\mapsto vf$ を対応させる．",
+      "statement_tex": "局所小圏 $\\mathcal C$ の対象 $A$ に対し，二種類の集合値関手を定義する．共変Hom関手 $\\mathcal C(A,-):\\mathcal C\\to\\mathbf{Set}$ は $X\\mapsto\\mathcal C(A,X)$，$f:X\\to Y$ に $u\\mapsto fu$ を対応させる．反変Hom関手 $\\mathcal C(-,A):\\mathcal C^{\\mathrm{op}}\\to\\mathbf{Set}$ は $X\\mapsto\\mathcal C(X,A)$，$f:X\\to Y$ に $v\\mapsto vf$ を対応させる．\n\\[\n\\begin{tikzcd}\nA\\arrow[r,\"u\"]\\arrow[rr,bend right=18,\"fu\"'] & X\\arrow[r,\"f\"] & Y\n\\end{tikzcd}\n\\]\n共変Hom関手はこの三角形の上の経路を合成する．\n\n\\[\n\\begin{tikzcd}\nX\\arrow[r,\"f\"]\\arrow[rr,bend right=18,\"vf\"'] & Y\\arrow[r,\"v\"] & A\n\\end{tikzcd}\n\\]\n反変Hom関手では後ろの射 $v$ を固定し，前に $f$ を合成する．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/08.tex",
-      "source_blob_sha": "36ae3a77964020a31bb0bf71eb3b093a81e9e133",
+      "source_blob_sha": "758ef058d0d75f8b2a13dee1a85ae5344533240f",
       "line_start": 2,
-      "line_end": 2,
+      "line_end": 15,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 2
     },
     {
       "id": "CAT1-P-8.2",
@@ -1708,16 +1793,17 @@
       "number": "8.2",
       "kind": "命題",
       "name": "これらは関手である",
-      "statement_tex": "これらは関手である．より一般に\n\\[\n \\mathcal C(-,-):\\mathcal C^{\\mathrm{op}}\\times\\mathcal C\\to\\mathbf{Set}\n\\]\nは $(f:A'\\to A,g:B\\to B')$ に $u\\mapsto guf$ を対応させる関手である．",
+      "statement_tex": "これらは関手である．より一般に\n\\[\n \\mathcal C(-,-):\\mathcal C^{\\mathrm{op}}\\times\\mathcal C\\to\\mathbf{Set}\n\\]\nは $(f:A'\\to A,g:B\\to B')$ に $u\\mapsto guf$ を対応させる関手である．\n\n\\[\n\\begin{tikzcd}\nA'\\arrow[r,\"f\"]\\arrow[rrr,bend right=22,\"guf\"'] & A\\arrow[r,\"u\"] & B\\arrow[r,\"g\"] & B'\n\\end{tikzcd}\n\\]\n二変数Hom関手は中間の射 $u$ を左右から合成して移す．第一変数の反変性と第二変数の共変性が同時に現れる．",
       "proof_tex": "\\proofhead 恒等射の場合は $1_Bu1_A=u$．さらに $f':A''\\to A',g':B'\\to B''$ との合成は $g'(guf)f'=(g'g)u(ff')$ であり，反変側の順序が逆であることに注意すれば関手性を得る．\\proofend",
       "source_path": "lectures/CAT1/08.tex",
-      "source_blob_sha": "36ae3a77964020a31bb0bf71eb3b093a81e9e133",
-      "line_start": 3,
-      "line_end": 8,
+      "source_blob_sha": "758ef058d0d75f8b2a13dee1a85ae5344533240f",
+      "line_start": 17,
+      "line_end": 29,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 1
     },
     {
       "id": "CAT1-P-8.3",
@@ -1730,13 +1816,14 @@
       "statement_tex": "射 $f:X\\to Y$ がモノ射であることと，すべての $A$ に対し $\\mathcal C(A,X)\\to\\mathcal C(A,Y)$ が単射となることは同値である．双対的にエピ射はすべての $A$ について $\\mathcal C(Y,A)\\to\\mathcal C(X,A)$ が単射となる射である．",
       "proof_tex": "\\proofhead 二つの写像はそれぞれ $u\\mapsto fu,v\\mapsto vf$ であり，単射性は消去律そのものである．\\proofend",
       "source_path": "lectures/CAT1/08.tex",
-      "source_blob_sha": "36ae3a77964020a31bb0bf71eb3b093a81e9e133",
-      "line_start": 9,
-      "line_end": 10,
+      "source_blob_sha": "758ef058d0d75f8b2a13dee1a85ae5344533240f",
+      "line_start": 30,
+      "line_end": 31,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-P-8.4",
@@ -1749,13 +1836,14 @@
       "statement_tex": "射 $f:X\\to Y$ が同型であることと，すべての $A$ に対して $\\mathcal C(A,f)$ が全単射であることは同値である．",
       "proof_tex": "\\proofhead 同型なら逆射による写像が逆写像を与える．逆に $A=Y$ として全射性から $g:Y\\to X$ で $fg=1_Y$ となるものを取る．$A=X$ での単射性により $f(gf)=f1_X$ から $gf=1_X$ である．\\proofend",
       "source_path": "lectures/CAT1/08.tex",
-      "source_blob_sha": "36ae3a77964020a31bb0bf71eb3b093a81e9e133",
-      "line_start": 11,
-      "line_end": 12,
+      "source_blob_sha": "758ef058d0d75f8b2a13dee1a85ae5344533240f",
+      "line_start": 32,
+      "line_end": 33,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-D-8.5",
@@ -1765,16 +1853,17 @@
       "number": "8.5",
       "kind": "定義",
       "name": "関手 $U:\\mathcal D\\to\\mathcal C$ と対象 $A\\in\\mathcal C$ に対して，対象 $B\\in\\mathcal D$ と射 $\\eta:A\\to U(B)$ が普遍射をなすとは，任意の",
-      "statement_tex": "関手 $U:\\mathcal D\\to\\mathcal C$ と対象 $A\\in\\mathcal C$ に対して，対象 $B\\in\\mathcal D$ と射 $\\eta:A\\to U(B)$ が普遍射をなすとは，任意の $D\\in\\mathcal D$ と $f:A\\to U(D)$ に対し，$U(h)\\eta=f$ を満たす $h:B\\to D$ が一意に存在することをいう．",
+      "statement_tex": "関手 $U:\\mathcal D\\to\\mathcal C$ と対象 $A\\in\\mathcal C$ に対して，対象 $B\\in\\mathcal D$ と射 $\\eta:A\\to U(B)$ が普遍射をなすとは，任意の $D\\in\\mathcal D$ と $f:A\\to U(D)$ に対し，$U(h)\\eta=f$ を満たす $h:B\\to D$ が一意に存在することをいう．\n\\[\n\\begin{tikzcd}\nA\\arrow[r,\"\\eta\"]\\arrow[dr,\"f\"'] & U(B)\\arrow[d,dashed,\"U(h)\"]\\\\ & U(D)\n\\end{tikzcd}\n\\]\n実線は与えられたデータであり，破線は普遍性により存在が保証される射の像である．一意なのは $\\mathcal D$ における射 $h$ であって，$U(B)\\to U(D)$ の任意の射ではない．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/08.tex",
-      "source_blob_sha": "36ae3a77964020a31bb0bf71eb3b093a81e9e133",
-      "line_start": 13,
-      "line_end": 13,
+      "source_blob_sha": "758ef058d0d75f8b2a13dee1a85ae5344533240f",
+      "line_start": 34,
+      "line_end": 40,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 1
     },
     {
       "id": "CAT1-P-8.6",
@@ -1784,16 +1873,17 @@
       "number": "8.6",
       "kind": "命題",
       "name": "同じ $A,U$ に対する二つの普遍射 $(B,\\eta),(B',\\eta')$ は $\\eta,\\eta'$ と両立する一意な同型によって結ばれる",
-      "statement_tex": "同じ $A,U$ に対する二つの普遍射 $(B,\\eta),(B',\\eta')$ は $\\eta,\\eta'$ と両立する一意な同型によって結ばれる．",
+      "statement_tex": "同じ $A,U$ に対する二つの普遍射 $(B,\\eta),(B',\\eta')$ は $\\eta,\\eta'$ と両立する一意な同型によって結ばれる．\n\n\\[\n\\begin{tikzcd}\n& A\\arrow[dl,\"\\eta\"']\\arrow[dr,\"\\eta'\"] &\\\\ U(B)\\arrow[rr,\"U(h)\"'] && U(B')\n\\end{tikzcd}\n\\]\n二つの普遍射を比較するときは，$f=\\eta'$ として普遍性を適用する．逆向きの比較射についても同じ操作をし，合成が恒等射であることを一意性によって示す．",
       "proof_tex": "\\proofhead 普遍性によって $h:B\\to B',k:B'\\to B$ を $U(h)\\eta=\\eta',U(k)\\eta'=\\eta$ となるように取る．$U(kh)\\eta=\\eta=U(1_B)\\eta$ だから一意性により $kh=1_B$．同様に $hk=1_{B'}$．\\proofend",
       "source_path": "lectures/CAT1/08.tex",
-      "source_blob_sha": "36ae3a77964020a31bb0bf71eb3b093a81e9e133",
-      "line_start": 14,
-      "line_end": 15,
+      "source_blob_sha": "758ef058d0d75f8b2a13dee1a85ae5344533240f",
+      "line_start": 42,
+      "line_end": 50,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 1
     },
     {
       "id": "CAT1-W-8.7",
@@ -1806,15 +1896,16 @@
       "statement_tex": "群 $G$ の可換化は，包含 $U:\\mathbf{Ab}\\to\\mathbf{Grp}$ に対する普遍射である．",
       "proof_tex": "\\solutionhead 任意の可換群 $A$ への準同型 $f:G\\to A$ は交換子を単位元に送る．よって交換子部分群は核に含まれ，群論の商群の普遍性（GRP-T-6.3）から一意に $G/[G,G]\\to A$ に分解される．この普遍性のみで可換化を同型を除いて決定できる．\\proofend",
       "source_path": "lectures/CAT1/08.tex",
-      "source_blob_sha": "36ae3a77964020a31bb0bf71eb3b093a81e9e133",
-      "line_start": 16,
-      "line_end": 17,
+      "source_blob_sha": "758ef058d0d75f8b2a13dee1a85ae5344533240f",
+      "line_start": 51,
+      "line_end": 52,
       "explicit_prior_knowledge_ids": [
         "GRP-T-6.3"
       ],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-W-8.8",
@@ -1824,16 +1915,17 @@
       "number": "8.8",
       "kind": "例題",
       "name": "自由 $R$ 加群 $R^{(S)}$ と標準基底への写像 $S\\to U(R^{(S)})$ は，台集合への忘却関手 $U:R\\text{-}\\mathbf{Mod}\\to\\mathbf{Set}$ に対する普遍射であ",
-      "statement_tex": "自由 $R$ 加群 $R^{(S)}$ と標準基底への写像 $S\\to U(R^{(S)})$ は，台集合への忘却関手 $U:R\\text{-}\\mathbf{Mod}\\to\\mathbf{Set}$ に対する普遍射である．",
+      "statement_tex": "自由 $R$ 加群 $R^{(S)}$ と標準基底への写像 $S\\to U(R^{(S)})$ は，台集合への忘却関手 $U:R\\text{-}\\mathbf{Mod}\\to\\mathbf{Set}$ に対する普遍射である．\n\n\\[\n\\begin{tikzcd}\nS\\arrow[r,\"s\\mapsto e_s\"]\\arrow[dr,\"f\"'] & U(R^{(S)})\\arrow[d,dashed,\"U(h)\"]\\\\ & U(M)\n\\end{tikzcd}\n\\]\n上段は生成元の指定，斜めの射は任意の集合写像である．破線を得るには，$e_s$ の像を $f(s)$ に決め，線形結合へ拡張する．",
       "proof_tex": "\\solutionhead $S\\to U(M)$ が与えられると，有限和 $\\sum_{s\\in S}r_se_s$ を $\\sum_{s\\in S}r_sf(s)$ に送る加群準同型が定まる．標準基底が加群を生成するのでこの拡張は一意である．\\proofend",
       "source_path": "lectures/CAT1/08.tex",
-      "source_blob_sha": "36ae3a77964020a31bb0bf71eb3b093a81e9e133",
-      "line_start": 18,
-      "line_end": 19,
+      "source_blob_sha": "758ef058d0d75f8b2a13dee1a85ae5344533240f",
+      "line_start": 53,
+      "line_end": 61,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 1
     },
     {
       "id": "CAT1-Q-8.9",
@@ -1846,13 +1938,14 @@
       "statement_tex": "群準同型 $\\mathbb Z\\to G$ が整数 $1$ の像によって一意に定まることをHom関手の言葉で述べよ．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/08.tex",
-      "source_blob_sha": "36ae3a77964020a31bb0bf71eb3b093a81e9e133",
-      "line_start": 20,
-      "line_end": 20,
+      "source_blob_sha": "758ef058d0d75f8b2a13dee1a85ae5344533240f",
+      "line_start": 62,
+      "line_end": 62,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-Q-8.10",
@@ -1865,13 +1958,14 @@
       "statement_tex": "普遍射の双対概念を定義し，その一意性を示せ．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/08.tex",
-      "source_blob_sha": "36ae3a77964020a31bb0bf71eb3b093a81e9e133",
-      "line_start": 21,
-      "line_end": 21,
+      "source_blob_sha": "758ef058d0d75f8b2a13dee1a85ae5344533240f",
+      "line_start": 63,
+      "line_end": 63,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-Q-8.11",
@@ -1884,13 +1978,14 @@
       "statement_tex": "$f:X\\to Y$ が同型であることを $\\mathcal C(f,A)$ の全単射性によって特徴付けよ．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/08.tex",
-      "source_blob_sha": "36ae3a77964020a31bb0bf71eb3b093a81e9e133",
-      "line_start": 22,
-      "line_end": 22,
+      "source_blob_sha": "758ef058d0d75f8b2a13dee1a85ae5344533240f",
+      "line_start": 64,
+      "line_end": 64,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-D-9.1",
