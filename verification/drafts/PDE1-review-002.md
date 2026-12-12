@@ -1,0 +1,2 @@
+# PDE1 第2稿・部分増補記録
+初稿 dbf98a4ec4bbb85308e3457d9f29692d1c210e34（20頁）を基準とする。第8回連続初期値・適切性、第9回後退熱方程式、第12回全直線非斉次波動、第14回Harnack・Liouvilleを追加。旧番号を維持。第9回の長いインライン式を独立行に変更。Drive Stein–Shakarchi Fourier Analysis Ch.5 §3.2 pp.156–157の本文を再取得。Fourier変換を避け、Fejér近似と最大値原理から熱方程式の存在を直接証明。固定Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842 の UniformLimitsDeriv.lean hasFDerivAt_of_tendstoLocallyUniformlyOn のソースを再確認。個別PDE主定理の直接対応未確認。ローカル platex,dvipdfmx はPATHに存在、lean,lake はPATH上に見つからず。台帳同期、全形式化、独立査読、追加頁数、組版検査は未完。正式公開不可。旧PDFは固定コミットで維持。既設候補ビルドで新版を生成する。

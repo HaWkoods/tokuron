@@ -28,3 +28,24 @@
 \solutionhead $w(x)=\int_0^x w'$ とCauchy--Schwarzを用いた．従って $E'\le-4\kappa E/L^2$，積分因子より $E(t)\le E(s)e^{-4\kappa(t-s)/L^2}$ ($0<s\le t$)．鋭いPoincaré定数を使わなくても指数減衰を示せる．\proofend
 \statement{問}{}初期データを最大ノルムで $\varepsilon$ だけ変え，発熱項を $\delta$ だけ変えたとき，解の差の上界を求めよ．
 \statement{問}{}最大値原理を使い，$u_t-\kappa u_{xx}+\gamma u=0$ ($\gamma>0$) の一意性を $v=e^{\gamma t}u$ によって示せ．
+\statement{定理}{（連続初期値に対する熱方程式）}$f\in C([0,L])$，$f(0)=f(L)=0$ とする．第7回の級数は正の時刻で古典解を与え，初期時刻まで連続に延長される．
+\proofhead 奇周期延長にFejér平均を適用し，正弦多項式 $p_j$ を $\|p_j-f\|_\infty\to0$ となるよう取る．有限モード解を $v_j$ とすれば最大値原理により
+\[
+ \|v_j-v_l\|_{C([0,L]\times[0,T])}\le\|p_j-p_l\|_\infty.
+\]
+従って一様極限 $v$ は連続で，初期境界条件を満たす．一方，正弦係数について $|b_n(p_j)-b_n(f)|\le2\|p_j-f\|_\infty$ である．任意の $\delta>0$ に対して $t\ge\delta$ では
+\[
+ \left|v_j-\sum_{n\ge1}b_n(f)e^{-\kappa k_n^2t}\sin(k_nx)\right|
+ \le 2\|p_j-f\|_\infty\sum_{n\ge1}e^{-\kappa k_n^2\delta}.
+\]
+従って極限は第7回の級数に一致する．任意の偏微分の級数も正の時刻で局所一様収束するため，項別微分によって方程式が成立する．一意性は最大値原理から従う．\proofend
+\statement{系}{（適切性）}端点値零の連続初期値の空間に最大ノルムを入れると，零Dirichlet熱方程式は適切である．
+\proofhead 前定理は存在を，最大値原理は一意性と連続依存性を与える．\proofend
+\statement{例題}{}$f(x)=\min(x,L-x)$ の正弦係数を求めよ．
+\solutionhead $a=L/2$ とおく．$[0,a]$ と $[a,L]$ で別々に部分積分すると中間点の境界項は相殺され，
+\[
+ b_n=\frac{2}{Lk_n}\left(\int_0^a\cos(k_nx)dx-\int_a^L\cos(k_nx)dx\right)
+ =\frac{4\sin(n\pi/2)}{Lk_n^2}.
+\]
+初期値は中央で微分可能でないが，正の時刻には滑らかになる．\proofend
+\statement{問}{}解の最大ノルムが時間に関して非増加であることを示せ．

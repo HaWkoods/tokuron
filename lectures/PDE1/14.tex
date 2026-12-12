@@ -40,3 +40,15 @@ $r=0$ では定数項を1とする．
 \proofhead 核が非負で正規化積分が1なので積分表示から従う．あるいは最大値原理でも得られる．\proofend
 \statement{問}{}境界値 $f(\theta)=\cos\theta+\cos(4\theta)$ の解をCartesian座標で表せ．
 \statement{問}{}境界値が定数でない場合に円板の内部で境界の最大値に達しないことをPoisson核の正値性から直接示せ．
+\statement{定理}{（Harnackの不等式）}閉円板 $\overline B(a,R)$ の近傍で非負な調和関数 $u$ に対して，$|x-a|=r<R$ なら
+\[
+ \frac{R-r}{R+r}u(a)\le u(x)\le\frac{R+r}{R-r}u(a).
+\]
+\proofhead $\rho=r/R$ とおき，単位円板に帰着する．Poisson核の分母は $(1-\rho)^2$ 以上，$(1+\rho)^2$ 以下だから
+\[
+ \frac{1-\rho}{1+\rho}\le P_\rho(\theta)\le\frac{1+\rho}{1-\rho}.
+\]
+境界値が非負であるためこれを境界値に掛けて積分できる．中心でのPoisson積分が境界値の平均であることから結論を得る．\proofend
+\statement{系}{（非負調和関数のLiouvilleの定理）}全平面上の非負な調和関数は定数である．
+\proofhead 任意の二点 $a,x$ を固定し，任意に大きな $R>|x-a|$ で上の不等式を適用する．$R\to\infty$ とすれば両係数が1へ収束し，$u(x)=u(a)$ となる．\proofend
+\statement{問}{}単位円板の非負調和関数に対して $|x|,|y|\le1/2$ なら $u(x)\le9u(y)$ を示せ．半径 $R<1$ で適用して $R\uparrow1$ とせよ．

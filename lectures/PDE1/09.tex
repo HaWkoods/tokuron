@@ -6,7 +6,10 @@
 は周期熱方程式の古典解であり，初期値 $f$ を持つ．
 \proofhead 周期性により二度の部分積分の境界項が消え，$|\widehat f(n)|\le\|f''\|_\infty/n^2$ ($n\ne0$)．第5回と第7回の収束・項別微分の議論を適用する．周期解の一意性は最大値原理の証明と同じで，空間変数を周期延長すれば端点も内部点として扱える．\proofend
 \statement{系}{}周期熱方程式の空間平均 $\widehat f(0)$ は時間によらず，解は長時間で平均値へ一様収束する．
-\proofhead 定数項は不変，その他は $e^{-\kappa n^2t}$ で減衰する．総和可能性から $\|u-\widehat f(0)\|_\infty\le e^{-\kappa t}\sum_{n\ne0}|\widehat f(n)|$．\proofend
+\proofhead 定数項は不変，その他は $e^{-\kappa n^2t}$ で減衰する．総和可能性から
+\[
+ \|u-\widehat f(0)\|_\infty\le e^{-\kappa t}\sum_{n\ne0}|\widehat f(n)|.
+\]\proofend
 \statement{定理}{（Neumann熱方程式）}$f\in C^2([0,L])$ とし，$a_n$ を余弦係数とする．
 \[
  u(x,t)=a_0/2+\sum_{n\ge1}a_ne^{-\kappa k_n^2t}\cos(k_nx)
@@ -31,3 +34,6 @@
 \solutionhead 長時間では $-\kappa v''=F$ を満たす定常解へ収束する．時間依存問題と楕円型境界値問題の関係が現れている．\proofend
 \statement{問}{}周期初期値 $f=2+\cos x+\sin(2x)$ の解を求め，平均値を計算せよ．
 \statement{問}{}初期値零，発熱 $F=e^{-\kappa k_1^2t}\sin(k_1x)$ の解を求めよ．
+\statement{定理}{（後退熱方程式の非適切性）}任意の $T>0$ に対して，零Dirichlet熱方程式の時刻 $T$ の値から初期値を復元する写像は，最大ノルムに関して零で連続でない．
+\proofhead 初期値 $f_n(x)=\sin(k_nx)$ の解は $u_n=e^{-\kappa k_n^2t}f_n$ である．$\|f_n\|_\infty=1$ であるが $\|u_n(\cdot,T)\|_\infty=e^{-\kappa k_n^2T}\to0$ となる．連続性に矛盾する．なお終端値の正弦係数は $e^{-\kappa k_n^2T}b_n(f)$ であるから，係数の一意性により復元可能な初期値は一意である．一意性と安定性は異なる性質である．\proofend
+\statement{問}{}終端データの第1から第 $N$ までの各正弦係数の誤差が $\varepsilon$ 以下なら，打切り復元の最大ノルム誤差を評価せよ．
