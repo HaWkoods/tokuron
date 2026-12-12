@@ -1,0 +1,38 @@
+\lecture{熱方程式と変数分離}
+長さ $L$ の棒の断面積を1，単位体積あたりの熱容量を $C>0$，熱伝導率を $K>0$ とする．温度分布を $u(x,t)$ とする．
+\statement{命題}{（熱方程式の導出）}熱流束 $q=-Ku_x$ と熱の保存則 $C\frac{d}{dt}\int_a^b u\,dx=q(a,t)-q(b,t)$ を仮定すると，$u_t,u_{xx}$ が連続である限り
+\[
+ u_t=\kappa u_{xx},\qquad\kappa=K/C
+\]
+を得る．
+\proofhead 積分の時間微分を交換し，右辺を $K\int_a^b u_{xx}\,dx$ と書く．任意の小区間で $Cu_t-Ku_{xx}$ の積分が零なので連続性により各点で零である．Fourierの熱伝導則はここでは物理的仮定である．\proofend
+\statement{定義}{（変数分離）}$u(x,t)=X(x)T(t)$ の形の解を求める方法をいう．熱方程式では $X''=-\lambda X,T'=-\kappa\lambda T$ を解くことで積の解を得る．非零の積の解については，$X,T$ が非零の点を一つずつ固定することで定数 $\lambda$ の存在が従う．
+\statement{命題}{（Dirichlet固有値問題）}$X''+\lambda X=0,\ X(0)=X(L)=0$ に非零解が存在する実数 $\lambda$ は $\lambda=k_n^2$ ($n\ge1$) に限り，固有関数は $\sin(k_nx)$ の定数倍である．
+\proofhead 方程式に $X$ を掛けて部分積分すれば $\int(X')^2=\lambda\int X^2$．非零解では左辺は正なので $\lambda>0$．一般解 $A\cos(\sqrt\lambda x)+B\sin(\sqrt\lambda x)$ に端点条件を課して結論を得る．\proofend
+\statement{定理}{（Dirichlet熱方程式の級数解）}$f\in C^2([0,L]), f(0)=f(L)=0$ とする．
+\[
+ u(x,t)=\sum_{n=1}^\infty b_n e^{-\kappa k_n^2t}\sin(k_nx)
+\]
+は $t\ge0$ で連続，$t>0$ で滑らかであり，熱方程式と零Dirichlet条件，初期条件 $u(x,0)=f(x)$ を満たす．
+\proofhead 第6回より $\sum |b_n|<\infty$ なので $t\ge0$ で一様収束する．任意の $\delta>0$ に対し $t\ge\delta$ で各偏微分の項は定数倍の $n^m e^{-an^2}$ ($a>0$) で評価できる．これは総和可能である（例えば十分大きな $n$ で $n^m e^{-an^2}\le e^{-an}$）．項別微分により $u_t-\kappa u_{xx}=0$．各項の端点値は零で，$t=0$ の級数は第6回によって $f$ となる．\proofend
+\statement{例題}{}$f(x)=3\sin(\pi x/L)-2\sin(3\pi x/L)$ に対し
+\[
+ u=3e^{-\kappa(\pi/L)^2t}\sin(\pi x/L)
+ -2e^{-9\kappa(\pi/L)^2t}\sin(3\pi x/L).
+\]
+高周波の方が9倍の指数減衰率を持つ．
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=.78\linewidth,height=4.5cm,domain=0:1,samples=100,xlabel={$x$},ylabel={$u$},legend pos=north east,grid=major]
+\addplot[black,thick] {sin(deg(pi*x))+.4*sin(deg(3*pi*x))};\addlegendentry{$t=0$}
+\addplot[blue,thick] {exp(-pi^2*.02)*sin(deg(pi*x))+.4*exp(-9*pi^2*.02)*sin(deg(3*pi*x))};\addlegendentry{$t=.02$}
+\addplot[red!75!black,dashed,thick] {exp(-pi^2*.1)*sin(deg(pi*x))+.4*exp(-9*pi^2*.1)*sin(deg(3*pi*x))};\addlegendentry{$t=.1$}
+\end{axis}
+\end{tikzpicture}
+
+\small $L=\kappa=1$，初期値 $\sin\pi x+0.4\sin3\pi x$ の時間発展．
+\end{center}
+\statement{例題}{}$f=x(L-x)$ の場合，第6回の係数を代入すれば奇数次のみからなる級数解を得る．長時間では第一項が支配的となる．
+\solutionhead $b_1=8L^2/\pi^3$．第一項以外を $e^{-\kappa k_1^2t}$ で割った残りは $t\to\infty$ で一様に零へ向かう（総和可能な $|b_n|$ を用い有限和と尾部を分ける）．\proofend
+\statement{問}{}両端の温度を定数 $A,B$ に固定する場合，定常解 $\ell(x)=A+(B-A)x/L$ を差し引いて零境界条件へ帰着せよ．
+\statement{問}{}熱方程式の級数解を第 $N$ 項で打ち切った際，$t\ge\delta>0$ の誤差上界を係数の評価から求めよ．

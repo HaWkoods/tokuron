@@ -1,0 +1,33 @@
+\lecture{周期熱方程式・Neumann条件・発熱項}
+\statement{定理}{（周期熱方程式）}$f$ を $2\pi$ 周期の $C^2$ 級関数とする．
+\[
+ u(x,t)=\sum_{n\in\mathbb Z}\widehat f(n)e^{-\kappa n^2t}e^{inx}
+\]
+は周期熱方程式の古典解であり，初期値 $f$ を持つ．
+\proofhead 周期性により二度の部分積分の境界項が消え，$|\widehat f(n)|\le\|f''\|_\infty/n^2$ ($n\ne0$)．第5回と第7回の収束・項別微分の議論を適用する．周期解の一意性は最大値原理の証明と同じで，空間変数を周期延長すれば端点も内部点として扱える．\proofend
+\statement{系}{}周期熱方程式の空間平均 $\widehat f(0)$ は時間によらず，解は長時間で平均値へ一様収束する．
+\proofhead 定数項は不変，その他は $e^{-\kappa n^2t}$ で減衰する．総和可能性から $\|u-\widehat f(0)\|_\infty\le e^{-\kappa t}\sum_{n\ne0}|\widehat f(n)|$．\proofend
+\statement{定理}{（Neumann熱方程式）}$f\in C^2([0,L])$ とし，$a_n$ を余弦係数とする．
+\[
+ u(x,t)=a_0/2+\sum_{n\ge1}a_ne^{-\kappa k_n^2t}\cos(k_nx)
+\]
+は $t\ge0$ で連続，$t>0$ で滑らかで，$u_x(0,t)=u_x(L,t)=0$ を満たす．
+\proofhead 第6回より係数が総和可能．項別微分と余弦の導関数の端点値から所要条件が従う．$t=0$ まで $u_x$ が連続であることを要求するなら $f'(0)=f'(L)=0$ が必要である．\proofend
+\statement{命題}{}Neumann解の空間平均は保存される．また，$t>0$ で空間端点まで必要な導関数が連続な解は初期値により一意に決まる．
+\proofhead $\frac d{dt}\int u=\kappa[u_x]_0^L=0$．解の差 $w$ について $E'(t)=-\kappa\int w_x^2$（境界項は $w_x=0$ により消える）．$E$ は $t>0$ で非増加で，初期までの連続性と同一初期値から $E(s)\to0$ ($s\downarrow0$)．従って $E(t)=0$ となる．\proofend
+\statement{例題}{}断熱された棒の初期温度が $20+10\cos(\pi x/L)$ なら，$u=20+10e^{-\kappa k_1^2t}\cos(k_1x)$ である．
+\solutionhead 全熱量は初期と同じで，温度は20へ近づく．固定温度のDirichlet条件と違い定数モードが保存される．\proofend
+\statement{命題}{（熱方程式の非斉次モード）}零Dirichlet条件で $F(x,t)=\sum_{n=1}^N F_n(t)\sin(k_nx)$，初期値 $f=\sum_{n=1}^N b_n\sin(k_nx)$ とする．$F_n$ が連続なら
+\[
+ u=\sum_{n=1}^N \left(e^{-\kappa k_n^2t}b_n+
+ \int_0^t e^{-\kappa k_n^2(t-s)}F_n(s)ds\right)\sin(k_nx)
+\]
+は $u_t-\kappa u_{xx}=F$ の一意な解である．
+\proofhead 各係数は $U_n'+\kappa k_n^2U_n=F_n$ を満たす．積分因子で解けば表示式になる．有限和なので項別微分に問題はない．一意性は比較原理による．無限級数の場合には追加の収束条件が必要となる．\proofend
+\statement{例題}{}発熱 $F=\sin(\pi x/L)$，初期値零に対する解は
+\[
+ u=\frac{1-e^{-\kappa k_1^2t}}{\kappa k_1^2}\sin(k_1x).
+\]
+\solutionhead 長時間では $-\kappa v''=F$ を満たす定常解へ収束する．時間依存問題と楕円型境界値問題の関係が現れている．\proofend
+\statement{問}{}周期初期値 $f=2+\cos x+\sin(2x)$ の解を求め，平均値を計算せよ．
+\statement{問}{}初期値零，発熱 $F=e^{-\kappa k_1^2t}\sin(k_1x)$ の解を求めよ．

@@ -1,0 +1,30 @@
+\lecture{熱方程式の最大値原理}
+解の存在を級数で示しても，それが唯一の解であるかは別の問題である．最大値原理は初期条件・境界条件から解全体を直接評価する．
+\statement{定義}{（放物型境界）}$Q_T=(0,L)\times(0,T]$ とする．閉長方形の初期辺 $[0,L]\times\{0\}$ および左右の辺 $\{0,L\}\times[0,T]$ の和を放物型境界 $\partial_pQ_T$ と呼ぶ．上端の開辺は含めない．
+\statement{定理}{（弱最大値原理）}$u$ は閉長方形上連続，$Q_T$ の内部の空間点で必要な偏導関数 $u_t,u_{xx}$ が存在して連続とする（$t=T$ では左微分でよい）．$u_t-\kappa u_{xx}\le0$ なら
+\[
+ \max_{\overline Q_T}u\le\max_{\partial_pQ_T}u.
+\]
+\proofhead $\varepsilon>0$ とし $v=u-\varepsilon t$ とおく．$v_t-\kappa v_{xx}<0$．もし最大点が放物型境界にないなら，空間方向の二階微分 $v_{xx}\le0$，時間方向は $v_t=0$（$t<T$）または $v_t\ge0$（$t=T$ の左微分）である．従って $v_t-\kappa v_{xx}\ge0$ となり矛盾．よって $\max v\le\max_{\partial_pQ_T}u$．$u=v+\varepsilon t$ により $\max u\le\max_{\partial_pQ_T}u+\varepsilon T$，$\varepsilon\downarrow0$ とする．\proofend
+\statement{系}{（比較原理）}$u_t-\kappa u_{xx}\le v_t-\kappa v_{xx}$ かつ $u\le v$ on $\partial_pQ_T$ なら $u\le v$ on $\overline Q_T$．
+\proofhead 差 $u-v$ に最大値原理を適用する．\proofend
+\statement{系}{（一意性と連続依存性）}二つの熱方程式の解 $u,v$ に対して
+\[
+ \max_{\overline Q_T}|u-v|\le\max_{\partial_pQ_T}|u-v|.
+\]
+特に初期・境界データが等しければ解は一意である．
+\proofhead $u-v,v-u$ にそれぞれ最大値原理を適用する．\proofend
+\statement{例題}{}零境界条件の下で初期温度が $0\le f\le M$ なら $0\le u\le M$ である．
+\solutionhead 定数関数 $0,M$ は熱方程式の解であり，境界上で比較条件を満たす．初期温度が非負でも級数の各係数や各部分和が非負とは限らないが，解全体は非負となる．\proofend
+\statement{命題}{（発熱項の評価）}$u_t-\kappa u_{xx}=F$，$|F|\le M$ とする．放物型境界で $|u|\le B$ なら $|u(x,t)|\le B+Mt$．
+\proofhead $B+Mt$ は $v_t-\kappa v_{xx}=M$ を満たし，$-B-Mt$ は $-M$ を満たす．比較原理を両方に適用する．同様に二つの非斉次問題の解の差もデータ差と発熱差で評価できる．\proofend
+\statement{命題}{（エネルギーの減少）}零Dirichlet条件の滑らかな熱方程式の解について
+\[
+ E(t)=\tfrac12\int_0^L u(x,t)^2dx,\quad
+ E'(t)=-\kappa\int_0^L u_x^2dx\le0.
+\]
+\proofhead 微分積分の交換と $u_t=\kappa u_{xx}$，部分積分を用いる．境界項 $[uu_x]_0^L$ は零．初期時刻まで $u,u_x$ が連続なら同じ積分評価を初期時刻から行える．\proofend
+\statement{例題}{}端点値零の $C^1$ 関数 $w$ について $|w(x)|^2\le x\int_0^L |w'|^2$ だから $\int_0^L|w|^2\le (L^2/2)\int_0^L|w'|^2$．
+\solutionhead $w(x)=\int_0^x w'$ とCauchy--Schwarzを用いた．従って $E'\le-4\kappa E/L^2$，積分因子より $E(t)\le E(s)e^{-4\kappa(t-s)/L^2}$ ($0<s\le t$)．鋭いPoincaré定数を使わなくても指数減衰を示せる．\proofend
+\statement{問}{}初期データを最大ノルムで $\varepsilon$ だけ変え，発熱項を $\delta$ だけ変えたとき，解の差の上界を求めよ．
+\statement{問}{}最大値原理を使い，$u_t-\kappa u_{xx}+\gamma u=0$ ($\gamma>0$) の一意性を $v=e^{\gamma t}u$ によって示せ．

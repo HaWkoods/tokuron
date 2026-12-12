@@ -1,0 +1,36 @@
+\lecture{全直線の波動方程式}
+張力 $\mathcal T>0$ と線密度 $\rho>0$ を持つ弦の微小な横変位 $u(x,t)$ を考える．小さい傾きの近似の下で，区間の両端に働く横方向の力の差は $\mathcal T(u_x(b,t)-u_x(a,t))$ と表される．
+\statement{命題}{（波動方程式の導出）}Newtonの運動方程式 $\rho\int_a^b u_{tt}dx=\mathcal T[u_x]_a^b$ から $u_{tt}=c^2u_{xx}$，$c=\sqrt{\mathcal T/\rho}$ を得る．
+\proofhead 右辺を二階導関数の積分で表し，任意の区間での積分が零であることを用いる．このモデルは小さい横変位・一定張力を仮定した近似である．\proofend
+\statement{定理}{（d'Alembertの公式）}$f\in C^2(\mathbb R),g\in C^1(\mathbb R)$ に対して初期値 $u(x,0)=f(x),u_t(x,0)=g(x)$ を持つ全直線上の波動方程式の一意な古典解は
+\[
+ u(x,t)=\frac{f(x-ct)+f(x+ct)}{2}
+       +\frac1{2c}\int_{x-ct}^{x+ct}g(s)ds.
+\]
+\proofhead 第3回より解は $F(x-ct)+G(x+ct)$ の形である（$t\ge0$ の領域でも特性座標で半平面となり，固定した各変数の断面が連結なので混合偏微分零の議論が成り立つ）．初期条件から $F+G=f$，$c(G'-F')=g$．従って $F'=(f'-g/c)/2,G'=(f'+g/c)/2$．積分定数の和を $f$ に合わせて整理する．逆に公式を直接微分し，必要な連続性と初期条件を確認できる．\proofend
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+\draw[->] (-.3,0)--(6.1,0) node[right]{$x$};
+\draw[->] (0,-.2)--(0,3.1) node[above]{$t$};
+\fill[blue!8] (1,0)--(3.3,2.6)--(5.6,0)--cycle;
+\draw[thick,blue!70!black] (1,0)--(3.3,2.6)--(5.6,0);
+\fill (3.3,2.6) circle(2pt) node[above]{$(x,t)$};
+\draw[very thick,red!70!black] (1,0)--(5.6,0);
+\node[below] at (1,0){$x-ct$};\node[below] at (5.6,0){$x+ct$};
+\node at (3.3,.65){依存領域};
+\end{tikzpicture}
+\end{center}
+\statement{系}{（有限伝播速度）}点 $(x,t)$ における解は初期データの区間 $[x-ct,x+ct]$ 上の値だけで決まる．初期変位と速度が $[-R,R]$ の外で零なら $|x|>R+ct$ で解は零である．
+\proofhead 公式の各評価点と積分区間に注目する．熱方程式とは異なり，初期の局所的な変化の影響は有限速度でしか到達しない．\proofend
+\statement{系}{}有界初期データの差について
+\[
+ \|u(\cdot,t)-v(\cdot,t)\|_\infty
+ \le\|f-\tilde f\|_\infty+t\|g-\tilde g\|_\infty .
+\]
+\proofhead 積分区間の長さは $2ct$ である．三角不等式から従う．\proofend
+\statement{例題}{}$g=0,f(x)=e^{-x^2}$ のとき $u=(e^{-(x-ct)^2}+e^{-(x+ct)^2})/2$ となる．
+\solutionhead 初期の山は半分の振幅を持つ左右の進行波に分かれる．一方 $g=-cf'$ と指定すれば $u=f(x-ct)$ という一方向だけの進行波になる．\proofend
+\statement{例題}{}$f=0,g(x)=1$ なら $u=t$ となる．
+\solutionhead 積分値は $2ct$ である．波動方程式には初期速度に由来する増加があるので，熱方程式と同じ最大値原理は成立しない．\proofend
+\statement{問}{}$f(x)=\sin x,g=0,c=1$ の解が $\sin x\cos t$ となることを示せ．
+\statement{問}{}$f=0,g(x)=e^{-x^2}$ として，$x=0$ での $u(0,t)$ が単調増加であることを示せ．
