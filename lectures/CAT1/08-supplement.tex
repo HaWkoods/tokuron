@@ -1,0 +1,19 @@
+\par\medskip\noindent\textbf{補足：コンマ圏による普遍射の記述}
+\statement{定義}{（コンマ圏）}関手 $L:\mathcal A\to\mathcal C,R:\mathcal B\to\mathcal C$ に対して，コンマ圏 $(L\downarrow R)$ の対象は三つ組 $(A,B,f:L(A)\to R(B))$，射は $a:A\to A',b:B\to B'$ で次の正方形が可換となるものとする．
+\[
+\begin{tikzcd}
+LA\arrow[r,"f"]\arrow[d,"L(a)"']&RB\arrow[d,"R(b)"]\\
+LA'\arrow[r,"f'"']&RB'
+\end{tikzcd}
+\]
+\proofhead $R(b)f=f'L(a)$ かつ $R(b')f'=f''L(a')$ なら $R(b'b)f=f''L(a'a)$ である．合成を $(a'a,b'b)$ と定め，恒等射を成分ごとに取れば圏の公理を満たす．\proofend
+\statement{命題}{}対象 $A\in\mathcal C$ を一対象一射の圏からの定値関手とみなすと，$A$ から $U:\mathcal D\to\mathcal C$ への普遍射は $(A\downarrow U)$ の始対象である．
+\proofhead $(B,\eta:A\to U(B))$ から $(D,f:A\to U(D))$ への射は $U(h)\eta=f$ を満たす $h:B\to D$ である．その存在・一意性が普遍射の定義であり，始対象（任意の対象への射が一意に存在する対象）の条件そのものである．
+\[
+\begin{tikzcd}
+A\arrow[r,"\eta"]\arrow[d,"1_A"']&U(B)\arrow[d,dashed,"U(h)"]\\
+A\arrow[r,"f"']&U(D)
+\end{tikzcd}
+\]
+第10回の始対象の一意性は普遍射の一意性を一般化したものになる．\proofend
+\statement{問}{}第3回のスライス圏と双対のスライス圏を，コンマ圏の特殊な場合として記述せよ．

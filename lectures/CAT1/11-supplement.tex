@@ -1,0 +1,15 @@
+\par\medskip\noindent\textbf{補足：正則モノ射}
+\statement{定義}{}ある二射の等化子となるモノ射を正則モノ射という．双対的に，ある二射の余等化子となるエピ射を正則エピ射という．
+\statement{命題}{}分裂モノ射は正則モノ射である．
+\proofhead $r m=1_X$ なる $m:X\to Y$ を取る．$m$ は $1_Y,mr:Y\to Y$ を等化する．さらに $h:Z\to Y$ が $h=mrh$ を満たせば，$k=rh$ が $mk=h$ を満たす．$m$ はモノ射なので $k$ は一意である．
+\[
+\begin{tikzcd}
+&Z\arrow[d,"h"]\arrow[dl,dashed,"rh"']&\\
+X\arrow[r,"m",tail]&Y\arrow[r,shift left,"1_Y"]\arrow[r,shift right,"mr"']&Y
+\end{tikzcd}
+\]
+従って $m$ は等化子である．\proofend
+\statement{命題}{}正則モノ射であるエピ射は同型射である．
+\proofhead $m$ を $f,g$ の等化子とすれば $fm=gm$ であり，エピ射性から $f=g$．恒等射 $1_Y$ もこの二射を等化するので $mr=1_Y$ となる $r:Y\to X$ が存在する．モノ射かつ分裂エピ射なので同型である．\proofend
+\statement{例題}{}集合の圏ではすべてのモノ射が正則モノ射であるが，環の圏ではそうとは限らない．
+\solutionhead 単射 $m:X\to Y$ は像 $m(X)$ の包含と同型を除いて同じであり，定値 $0$ 写像と $Y\setminus m(X)$ の特性関数の等化子である．一方 $\mathbb Z\hookrightarrow\mathbb Q$ は第2回で示したようにモノ射かつエピ射だが同型でないので正則モノ射ではない．\proofend

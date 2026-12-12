@@ -1,0 +1,11 @@
+\par\medskip\noindent\textbf{補足：極限を関手として扱う}
+\statement{命題}{}固定した小圏 $\mathcal J$ に対する各図式 $F:\mathcal J\to\mathcal C$ の極限錐を選べるとする．このとき極限は関手 $\lim:\operatorname{Fun}(\mathcal J,\mathcal C)\to\mathcal C$ を定める．
+\proofhead 自然変換 $\alpha:F\Rightarrow G$ に対し，極限錐 $(L_F,\lambda_j),(L_G,\mu_j)$ を取る．$\alpha_j\lambda_j$ は $G$ 上の錐をなすので，次の三角形をすべての $j$ で可換にする射 $l_\alpha$ が一意に定まる．
+\[
+\begin{tikzcd}
+L_F\arrow[r,dashed,"l_\alpha"]\arrow[d,"\lambda_j"']&L_G\arrow[d,"\mu_j"]\\
+F(j)\arrow[r,"\alpha_j"']&G(j)
+\end{tikzcd}
+\]
+$\beta:G\Rightarrow H$ に対し $\nu_j l_\beta l_\alpha=\beta_j\mu_jl_\alpha=\beta_j\alpha_j\lambda_j$ だから $l_{\beta\alpha}=l_\beta l_\alpha$．恒等自然変換に対しても一意性から恒等射を得る．余極限については双対的に同様の関手が得られる．\proofend
+\statement{問}{}添字圏が二対象離散圏のとき，上の関手が第10回の二項積関手に一致することを確認せよ．

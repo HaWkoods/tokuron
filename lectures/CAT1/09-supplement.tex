@@ -1,0 +1,13 @@
+\par\medskip\noindent\textbf{補足：Yonedaの補題を用いる}
+\statement{命題}{}前層 $P$ と対象 $A$，元 $x\in P(A)$ に対し，任意の対象 $X$ と元 $y\in P(X)$ について $P(f)(x)=y$ なる $f:X\to A$ が一意に存在するなら $h_A\cong P$ である．逆も成り立つ（ある $x$ について）．
+\proofhead Yonedaの補題で $x$ に対応する自然変換の $X$ 成分は $f\mapsto P(f)(x)$ である．仮定は各成分が全単射であることなので自然同型となる．逆に自然同型 $\eta:h_A\cong P$ に対し $x=\eta_A(1_A)$ とすれば，各成分の全単射性が要求される条件を与える．\proofend
+\statement{例題}{}集合値の前層 $P(X)=\{0,1\}^{X}$（写像の集合）は $h_{\{0,1\}}$ そのものである．部分集合の前層 $X\mapsto\mathcal P(X)$ と同型である．
+\solutionhead 写像 $f:X\to\{0,1\}$ に $f^{-1}(\{1\})$ を対応させ，逆を特性関数とする．任意の $g:Y\to X$ に対して次の図式が可換となる．
+\[
+\begin{tikzcd}
+\mathbf{Set}(X,\{0,1\})\arrow[r,"\sim"]\arrow[d,"-\circ g"']&\mathcal P(X)\arrow[d,"g^{-1}"]\\
+\mathbf{Set}(Y,\{0,1\})\arrow[r,"\sim"']&\mathcal P(Y)
+\end{tikzcd}
+\]
+これは $(fg)^{-1}(\{1\})=g^{-1}(f^{-1}(\{1\}))$ による．従って $\mathcal P\Rightarrow\mathcal P$ の自然変換は $\{0,1\}$ の自己写像四つに対応する．具体的には恒等，補集合，空集合への定値写像，全体集合への定値写像である．\proofend
+\statement{問}{}前の例題の四つの自然変換のうち自然同型となるものを求めよ．

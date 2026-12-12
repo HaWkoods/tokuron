@@ -1,0 +1,12 @@
+\par\medskip\noindent\textbf{補足：引き戻しによる部分対象の逆像}
+\statement{命題}{}零対象を持つ圏で $f:X\to Y$ が与えられたとき，$f$ と $0\to Y$ の引き戻しが存在すれば，その $X$ への射影は $f$ の核である．
+\[
+\begin{tikzcd}
+K\arrow[r,"k"]\arrow[d]&X\arrow[d,"f"]\\
+0\arrow[r]&Y
+\end{tikzcd}
+\]
+\proofhead 正方形の可換性から $fk=0$．任意の $a:W\to X$ が $fa=0$ を満たすとき，$W\to0$ は一意であり，この組は引き戻しの適合条件を満たす．引き戻しへの一意な射は $k$ による分解射そのものである．双対的に余核は $X\to0$ と $f$ の押し出しとして得られる．\proofend
+\statement{例題}{}連続写像 $f:X\to Y$ と部分空間 $A\subset Y$ の包含の引き戻しは，部分空間位相を入れた $f^{-1}(A)\subset X$ である．
+\solutionhead 集合の引き戻しは組 $(x,a)$ で $f(x)=a$ となるものだから，射影によって $f^{-1}(A)$ と全単射になる．逆写像 $x\mapsto(x,f(x))$ は積位相・部分空間位相に関する連続性によって連続である．従って同相であり，包含を引き戻す操作が通常の逆像を一般化している．\proofend
+\statement{問}{}加群準同型 $f:M\to N$ と部分加群 $A\subset N$ について同様の主張を示せ．

@@ -1,0 +1,12 @@
+\par\medskip\noindent\textbf{補足：群作用の関手表示}
+\statement{命題}{}群 $G$ を一対象圏 $\mathcal BG$ とみなすと，関手 $\mathcal BG\to\mathbf{Set}$ と集合上の左 $G$ 作用は一対一に対応する．
+\proofhead 唯一の対象の像を $X$ とすると，$g\in G$ に対し写像 $F(g):X\to X$ を得る．$g\cdot x=F(g)(x)$ とおけば，$F(1)=1_X$ と $F(gh)=F(g)F(h)$ が作用の公理である．逆に作用の公理から関手が定まる．
+\[
+\begin{tikzcd}
+X\arrow[r,"F(h)"]\arrow[rr,bend right=18,"F(gh)"']&X\arrow[r,"F(g)"]&X
+\end{tikzcd}
+\]
+各 $F(g)$ は逆射 $F(g^{-1})$ を持つ．\proofend
+\statement{例題}{}$G=\mathbb Z$ の場合，作用は集合 $X$ と一つの全単射 $T:X\to X$ を指定すれば決まる．
+\solutionhead $T=F(1)$ とすると，任意の整数 $n$ に $F(n)=T^n$ が対応する．例えば $X=\mathbb Z/m\mathbb Z$ 上の $T([a])=[a+1]$ は巡回置換を与える．\proofend
+\statement{問}{}一対象圏 $\mathcal B\mathbb Z$ から $\mathbf{Grp}$ への関手のデータを記述せよ．

@@ -1,0 +1,38 @@
+\par\medskip\noindent\textbf{補足：Hom関手と関手圏の極限}
+\statement{定理}{}任意の対象 $A$ に対して共変Hom関手 $\mathcal C(A,-)$ は存在するすべての小極限を保存する．反変Hom関手 $\mathcal C(-,A)$ は余極限を集合の極限へ送る．
+\proofhead 極限錐 $(L,\lambda_j)$ に対し，写像
+\[
+ \mathcal C(A,L)\longrightarrow
+ \{(a_j):a_j:A\to F(j),\ F(u)a_i=a_j\},
+ \quad h\longmapsto(\lambda_jh)
+\]
+を考える．右辺の元はちょうど頂点 $A$ の錐であり，極限の普遍性から対応は全単射である．これは第14回の集合の極限の具体形に一致する．
+\[
+\begin{tikzcd}
+&A\arrow[dl,"a_i"']\arrow[d,dashed,"\exists!h"]\arrow[dr,"a_j"]&\\
+F(i)&L\arrow[l,"\lambda_i"]\arrow[r,"\lambda_j"']&F(j)
+\end{tikzcd}
+\]
+反変の場合は双対圏に適用する．特に余極限 $Q$ から $A$ への射は，適合する $F(j)\to A$ の族に対応する．\proofend
+\statement{定理}{（関手圏の極限の点ごとの構成）}小図式 $F:\mathcal J\to\operatorname{Fun}(\mathcal K,\mathcal C)$ に対して，各 $k\in\mathcal K$ で図式 $j\mapsto F(j)(k)$ の極限錐 $(L(k),\lambda_{j,k})$ が選べるとする．このとき $F$ は極限を持ち，その極限は各 $k$ で $L(k)$ となる関手である．
+\proofhead 射 $v:k\to k'$ に対し $F(j)(v)\lambda_{j,k}$ は $k'$ における図式の錐をなす．実際，$u:i\to j$ に対する自然性から
+\[
+ F(u)_{k'}F(i)(v)\lambda_{i,k}
+ =F(j)(v)F(u)_k\lambda_{i,k}
+ =F(j)(v)\lambda_{j,k}
+\]
+である．よって普遍性により次の可換正方形を与える $L(v)$ が一意に定まる．
+\[
+\begin{tikzcd}
+L(k)\arrow[r,dashed,"L(v)"]\arrow[d,"\lambda_{j,k}"']&L(k')\arrow[d,"\lambda_{j,k'}"]\\
+F(j)(k)\arrow[r,"F(j)(v)"']&F(j)(k')
+\end{tikzcd}
+\]
+射影との合成を比較すれば $L(1)=1,L(wv)=L(w)L(v)$ が従う．各 $\lambda_j$ はこの正方形により自然変換であり，図式 $F$ 上の錐をなす．別の錐 $(M,m_j)$ を取ると各 $k$ で一意な $h_k:M(k)\to L(k)$ が存在する．$L(v)h_k$ と $h_{k'}M(v)$ は各 $\lambda_{j,k'}$ との合成が等しいので一致する．従って $h$ は自然変換であり，成分の一意性から錐の分解射として一意である．\proofend
+\statement{系}{}余極限も点ごとに構成される．従って集合値前層の圏はすべての小極限・小余極限を持つ．
+\proofhead 前の定理を双対化する．集合の圏が小極限・小余極限を持つことは第14回で示した．\proofend
+\statement{命題}{}充満忠実な関手は極限・余極限を反映する．すなわち錐の像が極限錐なら元の錐も極限錐である．
+\proofhead $G$ を充満忠実とし，錐 $(L,\lambda_j)$ の像が極限とする．任意の錐 $(X,x_j)$ の像から $G(X)\to G(L)$ が一意に存在する．充満性で $h:X\to L$ に持ち上げ，忠実性で $\lambda_jh=x_j$ を得る．同様に忠実性と像での一意性から $h$ の一意性が従う．余極限は双対である．圏同値と異なり，充満忠実性だけでは極限の保存を保証しない．\proofend
+\statement{例題}{}二点集合だけを対象とする $\mathbf{Set}$ の充満部分圏への包含では，終対象が存在しない．一方，一つの二点集合 $X$ と恒等射だけの圏から $\mathbf{Set}$ への関手は終対象を保存しないが，充満ではない．充満忠実な反例として，順序圏 $\{0\}\hookrightarrow\{0<1\}$ の包含を取ると，始域の終対象 $0$ は値域では終対象でない．
+\solutionhead 最後の包含は唯一の射集合上で全単射であるが，$1\to0$ が存在しないため終対象を保存しない．反映と保存には違いがある．\proofend
+\statement{問}{}集合値前層の圏において，$h_A$ からの自然変換の集合を取る関手 $\operatorname{Nat}(h_A,-)$ が小余極限も保存することを，Yonedaの補題と点ごとの構成から示せ．
