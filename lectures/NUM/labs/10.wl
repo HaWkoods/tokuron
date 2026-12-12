@@ -11,6 +11,6 @@ ip=Interpolation[Transpose[{equi,f/@equi}],
 Print[Plot[{f[x],pe,pc,ip[x]},{x,-1,1},
  PlotRange->All,PlotLegends->{"f","equal","Cheb","linear"}]];
 grid=N[Table[-1+2 j/1000,{j,0,1000}],30];
-errs=Table[Max[Abs[(f[#]-(p/.x->#))]& /@ grid]],
+errs=Table[Max[Abs[(f[#]-(p/.x->#))]& /@ grid],
  {p,{pe,pc}}];
 Print[errs];
