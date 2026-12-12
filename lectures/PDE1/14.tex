@@ -1,0 +1,42 @@
+\lecture{円板のDirichlet問題とPoisson核}
+\statement{命題}{（円板での変数分離）}単位円板の調和関数を $u(r,\theta)=R(r)\Theta(\theta)$ と分離する．非零の角度方向の周期解について $\Theta''+n^2\Theta=0$ ($n\ge0$)，半径方向は $r^2R''+rR'-n^2R=0$ となる．
+\proofhead 極座標公式に代入して分離する．角度方向の $2\pi$ 周期性から固有値は $n^2$ となる（負の固有値なら指数関数，零なら定数，正なら三角関数）．$s=\log r$ と変数変換すると半径方向は定係数ODEとなり，$n>0$ で $R=Ar^n+Br^{-n}$，$n=0$ で $A+B\log r$．原点で有界な解では負べき・対数の項を除く．\proofend
+\statement{定義}{（Poisson核）}$0\le r<1$ に対し
+\[
+ P_r(\theta)=\sum_{n\in\mathbb Z}r^{|n|}e^{in\theta}
+ =\frac{1-r^2}{1-2r\cos\theta+r^2}.
+\]
+$r=0$ では定数項を1とする．
+\proofhead 正負の指数を分けて二つの等比級数を足せば右辺を得る．$r<1$ で絶対一様収束し，分母は $|1-re^{i\theta}|^2>0$，従って $P_r>0$．項別積分から正規化積分は1である．\proofend
+\statement{定理}{（円板のDirichlet問題）}連続な $2\pi$ 周期境界値 $f$ に対し
+\[
+ u(r,\theta)=\frac1{2\pi}\int_{-\pi}^{\pi}
+ P_r(\theta-\phi)f(\phi)d\phi
+\]
+は単位円板内で調和，閉円板で連続となり，円周上で $u=f$ を満たす唯一の関数である．
+\proofhead 核の級数を項別積分すると $u=\sum_{n\in\mathbb Z}r^{|n|}\widehat f(n)e^{in\theta}$．$\widehat f(n)$ は $\|f\|_\infty$ 以下．$n\ge0$ の項は $z^n=(x+iy)^n$，負の項は $\bar z^{|n|}$ の定数倍であり，それぞれ調和である（直接微分すれば $\partial_x^2+\partial_y^2=0$）．任意の $0<\rho<1$ 上で二階までの導関数は定数倍の $n^2\rho^{n-2}$ で評価される（低次項は個別に扱う）．従って原点を含む内部で項別微分ができ調和となる．
+境界への収束には核の正値性を使う．任意の $0<\delta<\pi$ で $\delta\le|\theta|\le\pi$ なら
+\[
+ P_r(\theta)\le\frac{1-r^2}{(1-r)^2+2r(1-\cos\delta)}\longrightarrow0
+ \quad(r\uparrow1).
+\]
+第5回と同様に近傍と補集合へ積分を分けると $u(r,\theta)\to f(\theta)$ が一様に成立する．従って円周への連続延長を得る．一意性は最大値原理から従う．\proofend
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=.78\linewidth,height=4.5cm,domain=-3.14:3.14,samples=151,xlabel={$\theta$},ylabel={$P_r(\theta)$},grid=major,legend pos=north east]
+\addplot[blue,thick] {(1-.5^2)/(1-2*.5*cos(deg(x))+.5^2)};\addlegendentry{$r=.5$}
+\addplot[red!75!black,dashed,thick] {(1-.85^2)/(1-2*.85*cos(deg(x))+.85^2)};\addlegendentry{$r=.85$}
+\end{axis}
+\end{tikzpicture}
+
+\small 境界に近づくとPoisson核の質量は角度0に集中する．
+\end{center}
+\statement{例題}{}境界値 $f(\theta)=3+2\cos2\theta-\sin3\theta$ の解は
+\[
+ u(r,\theta)=3+2r^2\cos2\theta-r^3\sin3\theta.
+\]
+\solutionhead 各モードに $r^{|n|}$ を掛ける．中心の値は3，すなわち境界値の平均である．Cartesian座標では $3+2(x^2-y^2)-(3x^2y-y^3)$ であり直接調和性を確認できる．\proofend
+\statement{系}{}境界値の差の最大ノルムが $\varepsilon$ 以下なら，円板内での解の差も $\varepsilon$ 以下である．
+\proofhead 核が非負で正規化積分が1なので積分表示から従う．あるいは最大値原理でも得られる．\proofend
+\statement{問}{}境界値 $f(\theta)=\cos\theta+\cos(4\theta)$ の解をCartesian座標で表せ．
+\statement{問}{}境界値が定数でない場合に円板の内部で境界の最大値に達しないことをPoisson核の正値性から直接示せ．

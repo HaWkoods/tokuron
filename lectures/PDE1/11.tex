@@ -1,0 +1,32 @@
+\lecture{有限区間の波動方程式}
+両端固定の弦では，進行波が端点で反射する．一方，変数分離で得られる定在波の重ね合わせとしても同じ解を表現できる．
+\statement{定理}{（奇周期延長による反射）}$f\in C^2([0,L])$，$g\in C^1([0,L])$ が $f=f''=g=0$ を両端で満たすとする．それぞれの奇 $2L$ 周期延長を $\tilde f,\tilde g$ とする．d'Alembertの公式にこれらを代入した解は零Dirichlet境界条件を満たす．
+\proofhead 奇延長の左右の導関数を比較すると，$f,f''$ の端点値が零なので $\tilde f$ は $C^2$ 級，$g$ の端点値が零なので $\tilde g$ は $C^1$ 級になる．従って第10回の公式が古典解を与える．$x=0$ では $\tilde f(-ct)+\tilde f(ct)=0$ かつ対称区間での $\tilde g$ の積分が0．$x=L$ についても周期性と奇性から $\tilde f(L+s)=-\tilde f(L-s)$，$\tilde g(L+s)=-\tilde g(L-s)$ を用いる．\proofend
+\statement{定義}{（定在波）}変数分離により $X''+k_n^2X=0,T''+c^2k_n^2T=0$ を解くと
+\[
+ u_n(x,t)=(A_n\cos(ck_nt)+B_n\sin(ck_nt))\sin(k_nx)
+\]
+を得る．$k_n=n\pi/L$．各モードの角振動数 $\omega_n=ck_n$ は整数倍となる．
+\statement{定理}{（固定端波動方程式の級数解）}$f\in C^4([0,L]),g\in C^2([0,L])$，$f=f''=g=0$ を両端で仮定する．$b_n,d_n$ をそれぞれの正弦係数とすれば
+\[
+ u(x,t)=\sum_{n\ge1}
+ \left(b_n\cos(ck_nt)+\frac{d_n}{ck_n}\sin(ck_nt)\right)\sin(k_nx)
+\]
+は古典解である．
+\proofhead 第6回の部分積分を二度ずつ繰り返すと $b_n=O(n^{-4})$，$d_n=O(n^{-2})$．ただし後者の速度項の二階微分の絶対収束には $d_n=O(n^{-2})$ だけでは足りないので，まず $g\in C^3$ かつ両端で $g=0$ の場合を考える．三回目の部分積分から $d_n=O(n^{-3})$ となり，二階までの級数は一様絶対収束する．一般の $C^2$ 級 $g$ については，第4回のBesselの不等式を $g''$ の奇延長（端点で不連続でもRiemann積分でき，有限和の直交性の証明は有効）に適用する．$k_n^2d_n$ は $-g''$ の正弦係数なので $\sum_n k_n^4|d_n|^2<\infty$．Cauchy--Schwarzより $\sum_n k_n|d_n|\le(\sum_n k_n^4|d_n|^2)^{1/2}(\sum_n k_n^{-2})^{1/2}<\infty$．従って必要な二階までの級数が一様絶対収束する．項別微分で方程式を確認し，第6回で初期値と速度の一致を得る．\proofend
+\statement{例題}{}$f(x)=\sin(\pi x/L)+\tfrac12\sin(2\pi x/L),g=0$ の場合，基本振動と第二倍音の重ね合わせとなる．
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=.78\linewidth,height=4.5cm,domain=0:1,samples=100,xlabel={$x/L$},ylabel={$u$},grid=major,legend pos=north east]
+\addplot[blue,thick] {sin(deg(pi*x))+.5*sin(deg(2*pi*x))};\addlegendentry{$t=0$}
+\addplot[red!75!black,dashed,thick] {cos(deg(pi/4))*sin(deg(pi*x))};\addlegendentry{$ct/L=1/4$}
+\addplot[black,dotted,thick] {-.5*sin(deg(2*pi*x))};\addlegendentry{$ct/L=1/2$}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\statement{命題}{}この級数解は $2L/c$ 周期である．
+\proofhead 各 $\omega_n(2L/c)=2n\pi$ なので各項が同じ周期を持つ．一様収束した和もその周期を持つ．初期データによっては最小周期がさらに短いことがある．\proofend
+\statement{例題}{}初期変位零，$g(x)=V\sin(k_1x)$ のとき $u=(V/(ck_1))\sin(ck_1t)\sin(k_1x)$．
+\solutionhead 初期運動は弦の変位を生じる．$t=L/(2c)$ では速度が零になり，変位振幅が最大になる．熱方程式のような指数減衰は生じない．\proofend
+\statement{問}{}第二モードだけを含む固定端の波動の最小正周期を求めよ．
+\statement{問}{}両端で $u_x=0$ とする場合に余弦展開を用い，定数モードが $A+Bt$ になることを示せ．
