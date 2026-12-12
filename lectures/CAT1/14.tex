@@ -1,0 +1,69 @@
+\lecture{積と等化子による極限の構成}
+\statement{定理}{}小圏 $\mathcal J$ と図式 $F:\mathcal J\to\mathcal C$ に対し，
+\[
+ P=\prod_{i\in\operatorname{Ob}\mathcal J}F(i),\qquad
+ Q=\prod_{u:i\to j\ \text{in }\mathcal J}F(j)
+\]
+が存在し，後述する二射 $s,t:P\to Q$ の等化子が存在するなら，$F$ は極限を持つ．
+
+\[
+\begin{tikzcd}[column sep=large]
+P\arrow[r,shift left,"s"]\arrow[r,shift right,"t"']\arrow[d,"p_i"']\arrow[dr,"p_j" description] & Q\arrow[d,"q_u"]\\ F(i)\arrow[r,"F(u)"'] & F(j)
+\end{tikzcd}
+\]
+各射 $u:i\to j$ について $q_us=F(u)p_i$ と $q_ut=p_j$ である．ここでは正方形全体が最初から可換であるとは限らない．$s,t$ の等化子を取ることで，すべての $u$ に関する錐条件を同時に課す．
+
+\[
+\begin{tikzcd}
+& X\arrow[d,"h"]\arrow[dl,dashed,"\exists! k"'] &\\ L\arrow[r,"e",tail] & P\arrow[r,shift left,"s"]\arrow[r,shift right,"t"'] & Q
+\end{tikzcd}
+\]
+任意の錐から積への射 $h$ を作ると $sh=th$ が成立する．従って等化子の普遍性により $k$ が得られる．$p_i e k=x_i$ が要求される極限の分解条件である．
+\proofhead $P$ の射影を $p_i$，$Q$ の射影を $q_u$ とする．積の普遍性によって
+\[
+ q_us=F(u)p_i,\qquad q_ut=p_j\quad (u:i\to j)
+\]
+を満たす $s,t$ が存在する．その等化子 $e:L\to P$ を取る．$\lambda_i=p_ie$ とすれば
+\[
+ F(u)\lambda_i=q_use=q_ute=\lambda_j
+\]
+なので $(L,\lambda_i)$ は錐である．任意の錐 $(X,x_i)$ から積の普遍性で $h:X\to P,\ p_ih=x_i$ を得る．各 $u:i\to j$ について $q_ush=F(u)x_i=x_j=q_uth$ であるから，積への射の一意性により $sh=th$．等化子の普遍性から $ek=h$ となる $k:X\to L$ が一意に存在し，$\lambda_ik=x_i$ を満たす．逆に $\lambda_ik'=x_i$ なら $p_iek'=x_i=p_ih$ なので $ek'=h$，従って $k'=k$．これが極限の普遍性である．\proofend
+\statement{系}{}任意の小さい添字集合に対する積とすべての等化子が存在する圏は，すべての小図式の極限を持つ．双対的に任意の小余積と余等化子が存在すればすべての小余極限が存在する．
+\proofhead 前の定理と双対原理による．小圏という仮定は対象と射による二つの添字が集合であるために必要である．\proofend
+\statement{定義}{}全ての対象・射の集まりが有限である圏を有限圏と呼ぶ．有限圏を添字とする図式の極限を有限極限という．
+\statement{系}{}終対象，二項積および等化子が存在すれば有限極限が存在する．逆も成り立つ．
+\proofhead 空積は終対象であり，二項積を帰納的に組み合わせるとすべての有限積を構成できる．有限図式に対して前の定理の二つの積は有限積なので極限が存在する．逆は終対象，二項積，等化子をそれぞれ有限形の図式の極限として実現すればよい．\proofend
+\statement{命題}{}終対象と引き戻しが存在する圏は有限極限を持つ．
+
+\[
+\begin{tikzcd}
+E\arrow[r,"e"]\arrow[d,"h"'] & X\arrow[d,"{\langle f,g\rangle}"]\\ Y\arrow[r,"\Delta"'] & Y\times Y
+\end{tikzcd}
+\]
+対角射 $\Delta$ の二成分は恒等射である．この正方形が引き戻しなら二射影との合成を比較して $fe=h=ge$ が従う．従って引き戻しによって等化子を構成できる．
+\proofhead 終対象への二射の引き戻しは積なので二項積が存在する．$f,g:X\to Y$ に対し $\langle f,g\rangle:X\to Y\times Y$ と対角射 $\Delta:Y\to Y\times Y$ の引き戻しを取る．射影 $e:E\to X,h:E\to Y$ は $\langle f,g\rangle e=\Delta h$ より $fe=ge=h$ を満たす．任意の $a:W\to X$ が $fa=ga$ を満たせば組 $(a,fa)$ が適合し，引き戻しに一意に分解される．従って $e$ は等化子である．前の系を適用する．\proofend
+\statement{定理}{}双対的に図式 $F$ の余極限は
+\[
+ \coprod_{u:i\to j} F(i)
+ \ \rightrightarrows\
+ \coprod_{i\in\operatorname{Ob}\mathcal J}F(i)
+\]
+の二射の余等化子として構成できる（これらの余積・余等化子が存在すると仮定する）．
+
+\[
+\begin{tikzcd}[column sep=large]
+\coprod_{u:i\to j}F(i)\arrow[r,shift left,"s"]\arrow[r,shift right,"t"'] & \coprod_iF(i)\arrow[r,"q",two heads] & Q
+\end{tikzcd}
+\]
+二つの射は各成分でそれぞれ $\iota_i$ と $\iota_jF(u)$ である．余等化子 $q$ がすべての添字圏の射に対する適合条件を一度に課し，余極限を与える．
+\proofhead 二射を，$u:i\to j$ に対応する成分上でそれぞれ $\iota_i$ と $\iota_jF(u)$ と定める．余等化子 $q$ を取れば $q\iota_i=q\iota_jF(u)$ によって余錐となる．任意の余錐から余積の普遍性で射を作ると，適合条件により二射を余等化する．余等化子の普遍性で一意に分解される．\proofend
+\statement{例題}{}集合値の図式 $F:\mathcal J\to\mathbf{Set}$ の極限は適合する元の族全体
+\[
+ \left\{(x_i)\in\prod_i F(i):F(u)(x_i)=x_j
+     \text{ for all }u:i\to j\right\}
+\]
+である．余極限は非交和 $\coprod_iF(i)$ において $(i,x)\sim(j,F(u)(x))$ で生成される同値関係による商である．
+\solutionhead 等化子・余等化子の集合における記述を前の二定理に適用する．射影と商写像から普遍性が得られるので，集合の圏は全小極限・全小余極限を持つ．\proofend
+\statement{問}{}有限個の元からなる対象集合を持っても射の集合が無限となる圏の例を挙げよ．
+\statement{問}{}引き戻しと終対象による有限極限の構成を双対化せよ．
+\statement{問}{}任意の環 $R$ の加群の圏が小極限と小余極限を持つことを，積・等化子と余積・余等化子から証明せよ．

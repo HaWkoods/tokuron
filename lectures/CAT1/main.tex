@@ -1,0 +1,43 @@
+% !TeX program = pLaTeX
+\documentclass[a4paper,11pt,nomag,dvipdfmx]{jsarticle}
+\input{../../tex/tokuron-preamble.tex}
+\usepackage{lmodern}
+\usepackage{tikz-cd}
+\tikzcdset{row sep=normal,column sep=large}
+\renewcommand{\lecture}[1]{\par\Needspace{7\baselineskip}\section{#1}}
+\raggedbottom
+\tokuronheader{圏論 I}
+\title{圏論 I\\\large 学部3年次前期・全15回（第2稿・図式増補確認版）}
+\author{特論}
+\date{2026年12月12日}
+\begin{document}
+\maketitle
+\noindent\textbf{前提科目}\quad 集合と論理，群論，環論，位相空間論．
+
+\noindent\textbf{到達目標}\quad 圏・関手・自然変換を用いて普遍性を記述し，Yonedaの補題および極限・余極限の構成を証明する．随伴・モナドの一般論は圏論IIで扱う．
+
+\noindent 本稿は第2稿・図式増補確認版であり，全項目の形式検証・意味照合・独立数学査読は未完了である．
+\noindent\textbf{図式の読み方}\quad 実線は与えられた射，破線は存在を示す射を表す．$\exists!$ は一意な存在を示す．同じ始域・終域を持つ経路の合成を比較し，可換性と普遍性を区別する．以下では Mathlib の $f\gg g$ に相当する合成を $gf$ と書く．
+
+\begingroup\footnotesize\tableofcontents\endgroup
+\clearpage
+\input{01.tex}
+\input{02.tex}
+\input{03.tex}
+\input{04.tex}
+\input{05.tex}
+\input{06.tex}
+\input{07.tex}
+\input{08.tex}
+\input{09.tex}
+\input{10.tex}
+\input{11.tex}
+\input{12.tex}
+\input{13.tex}
+\input{14.tex}
+\input{15.tex}
+\begin{thebibliography}{9}
+\bibitem{MacLane} S. Mac Lane, \textit{Categories for the Working Mathematician}, 2nd ed., Springer, 1998, Chs. I--III, IV.4, V.2.
+\bibitem{Mathlib} Mathlib4, \texttt{CategoryTheory/} 以下の圏・関手・自然変換・Yoneda・極限のソース（固定版・対応宣言は制作記録）．
+\end{thebibliography}
+\end{document}

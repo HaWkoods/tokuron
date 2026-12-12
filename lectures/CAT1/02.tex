@@ -1,0 +1,78 @@
+\lecture{同型・モノ射・エピ射}
+\statement{定義}{}射 $f:X\to Y$ が同型射であるとは，$g:Y\to X$ が存在して $gf=1_X,fg=1_Y$ となることをいう．$X\cong Y$ と書く．
+\[
+\begin{tikzcd}
+X\arrow[r,"f",shift left]\arrow[loop left,"1_X"] & Y\arrow[l,"g",shift left]\arrow[loop right,"1_Y"]
+\end{tikzcd}
+\]
+二つの往復経路がそれぞれ出発点の恒等射となるとき $f$ と $g$ は逆射である．片方の往復だけが恒等射である条件とは区別する．
+
+\statement{命題}{}同型射の逆射は一意であり，同型は対象の同値関係である．
+\proofhead $g,h$ が逆射なら $g=g1_Y=g(fh)=(gf)h=h$．恒等射は同型で，逆射も同型である．同型 $f:X\to Y,g:Y\to Z$ の合成の逆射は $f^{-1}g^{-1}$ だから推移律も従う．\proofend
+\statement{定義}{}射 $f:X\to Y$ がモノ射であるとは，任意の対象 $Z$ と $a,b:Z\to X$ について $fa=fb$ なら $a=b$ が成り立つことをいう．任意の $a,b:Y\to Z$ について $af=bf$ なら $a=b$ が成り立つときエピ射という．
+\[
+\begin{tikzcd}
+Z\arrow[r,shift left,"a"]\arrow[r,shift right,"b"'] & X\arrow[r,"f",tail] & Y
+\end{tikzcd}
+\]
+モノ射の条件は右側に同じ $f$ を合成して区別できなくなった二射が，実はもとから等しいということである．
+
+\[
+\begin{tikzcd}
+X\arrow[r,"f",two heads] & Y\arrow[r,shift left,"a"]\arrow[r,shift right,"b"'] & Z
+\end{tikzcd}
+\]
+エピ射では左側に $f$ を合成して二射を比較する．矢印の尾・二重矢頭はそれぞれモノ射・エピ射を表す記号であり，一般の圏で元の単射性・全射性を意味するわけではない．
+
+\statement{命題}{}モノ射の合成はモノ射であり，エピ射の合成はエピ射である．$gf$ がモノ射なら $f$ はモノ射，$gf$ がエピ射なら $g$ はエピ射である．
+\proofhead $gfa=gfb$ なら $g$ がモノ射であることから $fa=fb$，次に $f$ のモノ射性から $a=b$ となる．また $fa=fb$ に左から $g$ を合成し $gf$ のモノ射性を使えば後半を得る．エピ射については左右を逆にした議論による．\proofend
+\statement{定義}{}$rf=1_X$ を満たす $r:Y\to X$ が存在するとき $f$ を分裂モノ射という．$fs=1_Y$ を満たす $s:Y\to X$ が存在するとき $f$ を分裂エピ射という．
+\[
+\begin{tikzcd}
+X\arrow[r,"f"]\arrow[rr,bend right=22,"1_X"'] & Y\arrow[r,"r"] & X
+\end{tikzcd}
+\]
+分裂モノ射の条件である．この図式は $rf=1_X$ を表すが，逆方向の合成 $fr=1_Y$ を要求しない．
+
+\[
+\begin{tikzcd}
+Y\arrow[r,"s"]\arrow[rr,bend right=22,"1_Y"'] & X\arrow[r,"f"] & Y
+\end{tikzcd}
+\]
+分裂エピ射では $fs=1_Y$ を要求する．
+
+\statement{命題}{}分裂モノ射はモノ射，分裂エピ射はエピ射である．モノ射かつ分裂エピ射，またはエピ射かつ分裂モノ射は同型射である．
+\proofhead $fa=fb$ に左から左逆を合成すれば $a=b$．右逆の場合も同様．$fs=1_Y$ かつ $f$ がモノ射なら $f(sf)=f=f1_X$ から $sf=1_X$．双対の場合も同じ計算を逆順で行う．特に同型射はモノ射かつエピ射である．\proofend
+\statement{定理}{}$\mathbf{Set}$ におけるモノ射は単射，エピ射は全射と一致する．
+
+\[
+\begin{tikzcd}
+*\arrow[r,shift left,"i_x"]\arrow[r,shift right,"i_{x'}"'] & X\arrow[r,"f"] & Y
+\end{tikzcd}
+\]
+一点集合からの射 $i_x$ が元 $x$ を表すため，モノ射の消去条件を元の単射性に翻訳できる．
+\proofhead 単射なら左消去律が成立する．単射でないとき $x\ne x'$ かつ $f(x)=f(x')$ を取り，一点集合から $X$ への二つの写像によってモノ射性を否定する．全射なら右消去律が成立する．全射でないとき $y_0\notin f(X)$ を取り，$Y\to\{0,1\}$ の定値0写像と $\{y_0\}$ の特性関数を比較すればエピ射でない．\proofend
+\statement{例題}{}$\mathbf{Top}$ のモノ射・エピ射はそれぞれ単射・全射であるが，両者を満たしても同型とは限らない．
+\solutionhead 単射の判定には一点空間を用いる．全射でないとき上の二つの写像の値域を二点の密着位相空間にすれば連続になるのでエピ射でない．無限集合に離散位相と密着位相を入れた恒等写像は連続な全単射だが逆写像は連続でない．\proofend
+\statement{例題}{}$\mathbf{Ring}$ の包含 $\mathbb Z\hookrightarrow\mathbb Q$ はエピ射であるが全射でない．
+
+\[
+\begin{tikzcd}
+\mathbb Z\arrow[r,hook]\arrow[dr] & \mathbb Q\arrow[d,shift left,"a"]\arrow[d,shift right,"b"']\\ & R
+\end{tikzcd}
+\]
+下への斜めの射は $a,b$ の整数環への制限が一致する場合の共通の射である．これだけから $a=b$ を導くのがエピ射性であり，$\mathbb Q$ の元を整数で尽くす必要はない．
+\solutionhead 任意の単位元を保つ環準同型 $a,b:\mathbb Q\to R$ が存在するなら，整数上の値は一致する．$n\ne0$ について $a(n^{-1})$ は $n1_R$ の逆元であり，逆元の一意性から $a(n^{-1})=b(n^{-1})$．従って有理数 $m/n$ 上で一致する．この包含は単射でもあるが同型ではない．\proofend
+\statement{定義}{}対象 $X$ の自己射集合 $\operatorname{End}(X)=\mathcal C(X,X)$ は合成に関してモノイドとなる．自己同型の部分集合 $\operatorname{Aut}(X)$ は群となる．
+\statement{命題}{}同型 $u:X\to Y$ は群同型 $\operatorname{Aut}(X)\to\operatorname{Aut}(Y), f\mapsto ufu^{-1}$ を誘導する．
+
+\[
+\begin{tikzcd}
+X\arrow[r,"f"]\arrow[d,"u"',"\sim"] & X\arrow[d,"u","\sim"']\\ Y\arrow[r,"ufu^{-1}"'] & Y
+\end{tikzcd}
+\]
+共役による自己同型の移送は，この正方形を可換にする下段の射を取る操作である．$u$ が同型なので下段の射は一意である．
+\proofhead 積を保存し，逆は $g\mapsto u^{-1}gu$ である．\proofend
+\statement{問}{}半順序集合の圏ではすべての射がモノ射かつエピ射となることを示せ．同型射を決定せよ．
+\statement{問}{}射 $f$ が左逆と右逆をともに持つなら，両者は等しいことを示せ．
+\statement{問}{}$\mathbf{Grp}$ のモノ射が単射であることを，$\mathbb Z$ からの準同型を用いて示せ．

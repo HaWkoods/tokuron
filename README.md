@@ -68,6 +68,8 @@
 
 ## 公開レジュメ
 
+- [圏論Ⅰ（第2稿・図式増補確認版・A4・31頁・全15回）](docs/pdf-revised/CAT1.pdf) — [原稿](lectures/CAT1/main.tex) — [図式増補記録](verification/drafts/CAT1-diagram-revision.md) — [組版・公開記録](verification/drafts/CAT1-pdf-revision-002.md)。全181知識項目を維持し63項目に72図式を追加。全対象形式検証・依存監査・独立数学査読は未完。正式完成版ではない。
+
 - [可換環論（第2稿・定理名修正版・A4・39頁・全15回）](docs/pdf-revised/COMM.pdf) — [原稿](lectures/COMM/main.tex) — [改訂記録](verification/drafts/COMM-revision-002.md) — [組版・公開記録](verification/drafts/COMM-pdf-revision-003.md)。全281知識項目、定理55・例題51・問49。全対象形式検証・暗黙依存監査・独立数学査読は未完了。正式完成版ではない。
 
 - [代数的位相幾何学Ⅰ（第3稿・Mathlib照合中確認版・A4・36頁・全15回）](docs/pdf-revised/AT1.pdf) — [原稿](lectures/AT1/main.tex) — [Mathlib照合・改訂記録](verification/drafts/AT1-mathlib-item-audit.md) — [組版検査・公開記録](verification/drafts/AT1-pdf-revision-003.md)。全260知識ID維持、9項目修正。全項目の一次対応調査は完了、全対象形式検証・独立数学査読・全意味照合は未完。正式完成版ではない。

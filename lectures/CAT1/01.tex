@@ -1,0 +1,59 @@
+\lecture{圏の公理と数学的構造}
+数学的対象をその内部構造だけでなく，対象間の写像によって調べる．例えば群の直積は集合としての構成よりも，任意の群から直積への準同型が二つの成分によって一意に定まることによって特徴付けられる．このような特徴付けを異なる理論に共通して扱うのが圏論である．
+\statement{定義}{（圏）}圏 $\mathcal C$ は対象の集まり，対象 $X,Y$ ごとの射の集まり $\mathcal C(X,Y)$，恒等射 $1_X\in\mathcal C(X,X)$，合成
+\[
+ \mathcal C(Y,Z)\times\mathcal C(X,Y)\longrightarrow\mathcal C(X,Z),
+ \quad(g,f)\longmapsto g\circ f
+\]
+からなり，$(h\circ g)\circ f=h\circ(g\circ f)$ および $1_Y\circ f=f=f\circ1_X$ を満たす．射 $f\in\mathcal C(X,Y)$ を $f:X\to Y$ と書く．以下合成の記号 $\circ$ を省くことがある．
+\[
+\begin{tikzcd}
+X\arrow[r,"f"]\arrow[rr,bend right=22,"gf"'] & Y\arrow[r,"g"] & Z
+\end{tikzcd}
+\]
+上の二本の射を順にたどる経路と，下の一本の射は同じ合成を表す．以下，射の向きは始域から終域へ，合成 $gf$ は右側の $f$ を先に適用するものとする．
+
+\[
+\begin{tikzcd}
+X\arrow[r,"f"] & Y\arrow[r,"g"] & Z\arrow[r,"h"] & W
+\end{tikzcd}
+\]
+三本の射を合成する際，最初の二本をまとめても最後の二本をまとめても $hgf$ は同じである．
+
+\statement{定義}{（サイズ）}対象と射の集まりがともに集合である圏を小圏，各 $\mathcal C(X,Y)$ が集合である圏を局所小圏という．本稿では必要な集合のサイズをあらかじめ固定し，それら全体の圏を扱うときは一段大きい集合の世界で考える．$\mathbf{Set}$ は固定したサイズの集合の圏とし，小さい添字集合に対する直積・直和・商集合は同じ世界に属すると約束する．無制限な「すべての集合の集合」は用いない．
+\statement{例題}{}集合と写像，群と準同型，環と単位元を保つ準同型，位相空間と連続写像はそれぞれ圏をなす．これらを $\mathbf{Set},\mathbf{Grp},\mathbf{Ring},\mathbf{Top}$ と記す．
+\solutionhead 各恒等写像は構造を保つ．群の準同型 $f,g$ について $(gf)(xy)=g(f(x)f(y))=(gf)(x)(gf)(y)$ であり，合成も準同型となる．他の構造についても同様である．結合律と単位律は写像の合成におけるものから従う．\proofend
+\statement{例題}{}前順序集合 $(P,\leq)$ から圏が得られる．
+
+\[
+\begin{tikzcd}
+x\arrow[r]\arrow[rr,bend right=20] & y\arrow[r] & z
+\end{tikzcd}
+\]
+$x\leq y\leq z$ のとき，推移律が斜めの合成に相当する射 $x\to z$ を与える．射の一意性からこの図式は可換である．
+\solutionhead 対象を $P$ の元とし，$x\leq y$ のとき射 $x\to y$ を一つ，そうでないとき射を持たないと定める．反射律が恒等射，推移律が合成の存在を与える．同じ始域・終域の射は高々一つなので結合律と単位律が成立する．逆にこの条件を満たす小圏の対象集合には射の存在によって前順序が入る．\proofend
+\statement{例題}{}モノイド $M$ は一対象圏となる．
+\solutionhead 対象を $*$ のみとし $\mathcal C(*,*)=M$，$g\circ f=gf$，恒等射を単位元とする．圏の公理はモノイドの公理に一致する．群であればすべての射が逆射を持つ．\proofend
+\statement{定義}{}図式が可換であるとは，同じ始点と終点を持つ比較対象の有向経路の合成が等しいことをいう．例えば正方形 $f:X\to Y,g:X\to Z,h:Y\to W,k:Z\to W$ は $hf=kg$ のとき可換である．
+\[
+\begin{tikzcd}
+X\arrow[r,"f"]\arrow[d,"g"'] & Y\arrow[d,"h"]\\ Z\arrow[r,"k"'] & W
+\end{tikzcd}
+\]
+左上から右下への二経路を比較する．可換性は $h\circ f=k\circ g$ であり，四本の射が存在することだけからは従わない．例えば $X=Y=Z=W=\mathbb Z$ とし $f=g=k=1$（恒等写像），$h$ を整数倍2の写像にすれば可換ではない．
+
+\statement{命題}{}任意の射 $f:X\to Y$ に対して $f1_X=1_Yf=f$ である．各対象の恒等射は一意である．
+\proofhead $e:X\to X$ が左右の単位元として作用するなら $e=e1_X=1_X$ である．結合律により有限列の合成は括弧によらない．これは射の個数に関する帰納法で確認できる．\proofend
+\statement{定義}{}対象集合 $S$ 上で恒等射以外の射を持たない圏を離散圏という．二対象 $0,1$ と一つの非恒等射 $0\to1$ を持つ圏は順序集合 $0\leq1$ に対応する．
+\statement{例題}{}整数 $n\geq0$ を対象，$m\to n$ の射を $n\times m$ 行列とし，合成を行列積とする圏を考える．
+
+\[
+\begin{tikzcd}
+k^m\arrow[r,"A"]\arrow[rr,bend right=22,"BA"'] & k^n\arrow[r,"B"] & k^\ell
+\end{tikzcd}
+\]
+行列の大きさは $A:n\times m$，$B:\ell\times n$ であり，合成 $BA$ は $\ell\times m$ 行列になる．合成可能性を図式から読み取れる．
+\solutionhead 行列積の結合性と単位行列が公理を与える．体 $k$ を固定すると，この圏の射は標準基底付きの $k^m\to k^n$ の線形写像である．対象を一般の有限次元線形空間に拡張した圏とは第7回で比較する．\proofend
+\statement{問}{}空の対象集合を持つ圏が存在することを確認せよ．
+\statement{問}{}一対象圏において恒等射以外の射が一つだけ存在するようなモノイドの積をすべて求めよ．
+\statement{問}{}半順序集合に対応する圏で，互いに両方向の射を持つ対象が等しいことを示せ．
