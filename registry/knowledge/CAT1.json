@@ -3,9 +3,9 @@
   "schema_version": 1,
   "title": "圏論Ⅰ",
   "semester": 5,
-  "production_status": "diagram_revision_ledger_synchronization_in_progress",
+  "production_status": "diagram_revision_candidate_pending_review",
   "source_path": "lectures/CAT1/main.tex",
-  "source_commit": "5d2d77664e4b8dca3caff032c2a18dfb87536729",
+  "source_commit": "4bad7c1295fb8e64ceb4c0d4efbc4de88b229ed3",
   "source_blob_sha": "b8622760c75000922f3918d2347f0723b68f8488",
   "source_files": [
     {
@@ -46,31 +46,31 @@
     },
     {
       "path": "lectures/CAT1/09.tex",
-      "blob_sha": "05375980eabaa830801e475ceedb868e671abfdc"
+      "blob_sha": "275e9c6b8955fff1502c974334aa84e0dea6d298"
     },
     {
       "path": "lectures/CAT1/10.tex",
-      "blob_sha": "76f5da1ef1f71b566c4f07f3de83bb7e9554b63e"
+      "blob_sha": "5b79b59e7f65c18b6de4b8e6f43eb7c745a0155c"
     },
     {
       "path": "lectures/CAT1/11.tex",
-      "blob_sha": "5677bd757d0d88329f93ed1751912692a7a11afb"
+      "blob_sha": "a8411796daa72e271a0c43845556106371044a3f"
     },
     {
       "path": "lectures/CAT1/12.tex",
-      "blob_sha": "886274a0a5f7efeb420e81477e772bb05320e536"
+      "blob_sha": "732dc7f3428550c3f502228772fbfb8df5cc301f"
     },
     {
       "path": "lectures/CAT1/13.tex",
-      "blob_sha": "9a7abfb997061d44eefb698992ab986f7d19a953"
+      "blob_sha": "102f1a258fd3c62ac4d4ebe8b1553bffac8def1e"
     },
     {
       "path": "lectures/CAT1/14.tex",
-      "blob_sha": "b75358ae30d055036269434a5ab052706486c65e"
+      "blob_sha": "6914cb16dec24cd0a8a3883b1aa198396274f4d8"
     },
     {
       "path": "lectures/CAT1/15.tex",
-      "blob_sha": "a93e9d179078b052a5adb8f9eaffe91db5c1e8a5"
+      "blob_sha": "3e7cdabe05ecfab307cf74c2a190b8d695bf9a47"
     }
   ],
   "counts": {
@@ -1998,13 +1998,14 @@
       "statement_tex": "局所小圏 $\\mathcal C$ 上の前層とは反変集合値関手 $P:\\mathcal C^{\\mathrm{op}}\\to\\mathbf{Set}$ のことである．サイズは，以下の自然変換の集まりが集合として扱える世界を用いる．$h_A=\\mathcal C(-,A)$ と略記する．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/09.tex",
-      "source_blob_sha": "05375980eabaa830801e475ceedb868e671abfdc",
+      "source_blob_sha": "275e9c6b8955fff1502c974334aa84e0dea6d298",
       "line_start": 2,
       "line_end": 2,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-T-9.2",
@@ -2014,16 +2015,17 @@
       "number": "9.2",
       "kind": "定理",
       "name": "Yonedaの補題",
-      "statement_tex": "任意の前層 $P$ と対象 $A$ に対して全単射\n\\[\n \\operatorname{Nat}(h_A,P)\\longrightarrow P(A),\n \\qquad \\eta\\longmapsto \\eta_A(1_A)\n\\]\nが存在する．",
+      "statement_tex": "任意の前層 $P$ と対象 $A$ に対して全単射\n\\[\n \\operatorname{Nat}(h_A,P)\\longrightarrow P(A),\n \\qquad \\eta\\longmapsto \\eta_A(1_A)\n\\]\nが存在する．\n\n\\[\n\\begin{tikzcd}[column sep=huge]\n\\mathcal C(A,A)\\arrow[r,\"\\eta_A\"]\\arrow[d,\"-\\circ f\"'] & P(A)\\arrow[d,\"P(f)\"]\\\\ \\mathcal C(X,A)\\arrow[r,\"\\eta_X\"'] & P(X)\n\\end{tikzcd}\n\\]\n任意の $f:X\\to A$ に対する自然性の正方形である．左上の $1_A$ を二経路で移すと，$\\eta_X(f)=P(f)(\\eta_A(1_A))$ が得られる．全成分を決める情報が一点の評価に集約されるのが補題の核心である．\n\n\\[\n\\begin{tikzcd}\n1_A\\arrow[r,mapsto]\\arrow[d,mapsto] & x\\arrow[d,mapsto]\\\\ f\\arrow[r,mapsto] & P(f)(x)\n\\end{tikzcd}\n\\]\n上の正方形の元ごとの計算を図示した．ここで $x=\\eta_A(1_A)$ と置く．",
       "proof_tex": "\\proofhead $x\\in P(A)$ を取る．各対象 $X$ について\n\\[\n (\\theta^x)_X:\\mathcal C(X,A)\\to P(X),\n \\qquad f\\longmapsto P(f)(x)\n\\]\nと定める．$g:Y\\to X$ に対して\n\\[\n P(g)((\\theta^x)_X(f))\n =P(g)P(f)(x)=P(fg)(x)\n =(\\theta^x)_Y(fg)\n\\]\nだから $\\theta^x$ は自然変換である．評価すれば $(\\theta^x)_A(1_A)=P(1_A)(x)=x$．逆に自然変換 $\\eta$ を取り $x=\\eta_A(1_A)$ とおくと，$f:X\\to A$ に関する自然性から\n\\[\n \\eta_X(f)=\\eta_X(h_A(f)(1_A))\n =P(f)(\\eta_A(1_A))=P(f)(x)\n\\]\nである．従って $\\eta=\\theta^x$ であり，二つの写像は互いに逆となる．\\proofend",
       "source_path": "lectures/CAT1/09.tex",
-      "source_blob_sha": "05375980eabaa830801e475ceedb868e671abfdc",
+      "source_blob_sha": "275e9c6b8955fff1502c974334aa84e0dea6d298",
       "line_start": 3,
-      "line_end": 25,
+      "line_end": 39,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 2
     },
     {
       "id": "CAT1-P-9.3",
@@ -2033,16 +2035,17 @@
       "number": "9.3",
       "kind": "命題",
       "name": "Yonedaの全単射は $A$ および $P$ に関して自然である",
-      "statement_tex": "Yonedaの全単射は $A$ および $P$ に関して自然である．具体的に $g:B\\to A$，自然変換 $\\beta:P\\Rightarrow Q$，$\\eta:h_A\\Rightarrow P$ に対して\n\\[\n \\begin{aligned}\n (\\eta\\circ h_g)_B(1_B)&=P(g)(\\eta_A(1_A)),\\\\\n (\\beta\\eta)_A(1_A)&=\\beta_A(\\eta_A(1_A)),\n \\end{aligned}\n\\]\nただし $(h_g)_X(f)=gf$ とする．",
+      "statement_tex": "Yonedaの全単射は $A$ および $P$ に関して自然である．具体的に $g:B\\to A$，自然変換 $\\beta:P\\Rightarrow Q$，$\\eta:h_A\\Rightarrow P$ に対して\n\\[\n \\begin{aligned}\n (\\eta\\circ h_g)_B(1_B)&=P(g)(\\eta_A(1_A)),\\\\\n (\\beta\\eta)_A(1_A)&=\\beta_A(\\eta_A(1_A)),\n \\end{aligned}\n\\]\nただし $(h_g)_X(f)=gf$ とする．\n\n\\[\n\\begin{tikzcd}[column sep=large]\n\\operatorname{Nat}(h_A,P)\\arrow[r,\"\\Phi_{A,P}\",\"\\sim\"']\\arrow[d,\"-\\circ h_g\"'] & P(A)\\arrow[d,\"P(g)\"]\\\\ \\operatorname{Nat}(h_B,P)\\arrow[r,\"\\Phi_{B,P}\"',\"\\sim\"] & P(B)\n\\end{tikzcd}\n\\]\n対象 $A$ を $B$ へ反変的に動かす場合の自然性である．\n\n\\[\n\\begin{tikzcd}[column sep=large]\n\\operatorname{Nat}(h_A,P)\\arrow[r,\"\\Phi_{A,P}\",\"\\sim\"']\\arrow[d,\"\\beta\\circ -\"'] & P(A)\\arrow[d,\"\\beta_A\"]\\\\ \\operatorname{Nat}(h_A,Q)\\arrow[r,\"\\Phi_{A,Q}\"',\"\\sim\"] & Q(A)\n\\end{tikzcd}\n\\]\n前層を自然変換 $\\beta$ に沿って変化させる場合の自然性である．二つの正方形は独立に確認できる．",
       "proof_tex": "\\proofhead 第一式の左辺は $\\eta_B(g)$ であるから $\\eta$ の自然性を $g$ に適用すればよい．第二式は自然変換の縦合成の定義による．\\proofend",
       "source_path": "lectures/CAT1/09.tex",
-      "source_blob_sha": "05375980eabaa830801e475ceedb868e671abfdc",
-      "line_start": 26,
-      "line_end": 34,
+      "source_blob_sha": "275e9c6b8955fff1502c974334aa84e0dea6d298",
+      "line_start": 40,
+      "line_end": 62,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 2
     },
     {
       "id": "CAT1-C-9.4",
@@ -2052,16 +2055,17 @@
       "number": "9.4",
       "kind": "系",
       "name": "自然変換 $\\mathcal C(-,A)\\Rightarrow\\mathcal C(-,B)$ は射 $A\\to B$ と一対一に対応し，対応する自然変換は $f\\mapsto uf$ である",
-      "statement_tex": "自然変換 $\\mathcal C(-,A)\\Rightarrow\\mathcal C(-,B)$ は射 $A\\to B$ と一対一に対応し，対応する自然変換は $f\\mapsto uf$ である．",
+      "statement_tex": "自然変換 $\\mathcal C(-,A)\\Rightarrow\\mathcal C(-,B)$ は射 $A\\to B$ と一対一に対応し，対応する自然変換は $f\\mapsto uf$ である．\n\n\\[\n\\begin{tikzcd}\n\\mathcal C(A,B)\\arrow[r,\"\\sim\"] & \\operatorname{Nat}(h_A,h_B)\n\\end{tikzcd}\n\\]\nこの全単射は $u$ を後合成 $u\\circ-$ に送る．従って対象を $h_A$ へ送るYoneda関手は充満忠実であり，射の情報を失わない．",
       "proof_tex": "\\proofhead $P=h_B$ として補題を適用する．$h_B(A)=\\mathcal C(A,B)$ である．この対応は合成と恒等射を保存する．\\proofend",
       "source_path": "lectures/CAT1/09.tex",
-      "source_blob_sha": "05375980eabaa830801e475ceedb868e671abfdc",
-      "line_start": 35,
-      "line_end": 36,
+      "source_blob_sha": "275e9c6b8955fff1502c974334aa84e0dea6d298",
+      "line_start": 63,
+      "line_end": 71,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 1
     },
     {
       "id": "CAT1-C-9.5",
@@ -2074,13 +2078,14 @@
       "statement_tex": "対象 $A,B$ が同型であることと，$h_A,h_B$ が自然同型であることは同値である．",
       "proof_tex": "\\proofhead 同型 $u:A\\to B$ は後合成によって自然同型を与える．逆に自然同型およびその逆に対応する射を $u,v$ とすると，合成との両立および全単射性から $vu=1_A,uv=1_B$ である．従って対象は，それへ向かうすべての射と合成構造によって同型を除いて決まる．\\proofend",
       "source_path": "lectures/CAT1/09.tex",
-      "source_blob_sha": "05375980eabaa830801e475ceedb868e671abfdc",
-      "line_start": 37,
-      "line_end": 38,
+      "source_blob_sha": "275e9c6b8955fff1502c974334aa84e0dea6d298",
+      "line_start": 72,
+      "line_end": 73,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-T-9.6",
@@ -2090,16 +2095,17 @@
       "number": "9.6",
       "kind": "定理",
       "name": "双対Yoneda補題",
-      "statement_tex": "共変関手 $Q:\\mathcal C\\to\\mathbf{Set}$ について\n\\[\n \\operatorname{Nat}(\\mathcal C(A,-),Q)\\cong Q(A)\n\\]\nであり，全単射は恒等射での評価による．",
+      "statement_tex": "共変関手 $Q:\\mathcal C\\to\\mathbf{Set}$ について\n\\[\n \\operatorname{Nat}(\\mathcal C(A,-),Q)\\cong Q(A)\n\\]\nであり，全単射は恒等射での評価による．\n\n\\[\n\\begin{tikzcd}\n\\mathcal C(A,A)\\arrow[r,\"\\eta_A\"]\\arrow[d,\"f\\circ -\"'] & Q(A)\\arrow[d,\"Q(f)\"]\\\\ \\mathcal C(A,X)\\arrow[r,\"\\eta_X\"'] & Q(X)\n\\end{tikzcd}\n\\]\n共変の場合には $f:A\\to X$ を取り，左側の縦射を後合成とする．同じ恒等射の評価によって全成分が決まる．",
       "proof_tex": "\\proofhead 双対圏にYonedaの補題を適用する．直接には $x\\in Q(A)$ に $f:A\\to X\\mapsto Q(f)(x)$ を対応させる．関手性と自然性により両逆であることは上と同じである．\\proofend",
       "source_path": "lectures/CAT1/09.tex",
-      "source_blob_sha": "05375980eabaa830801e475ceedb868e671abfdc",
-      "line_start": 39,
-      "line_end": 44,
+      "source_blob_sha": "275e9c6b8955fff1502c974334aa84e0dea6d298",
+      "line_start": 74,
+      "line_end": 86,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 1
     },
     {
       "id": "CAT1-W-9.7",
@@ -2112,13 +2118,14 @@
       "statement_tex": "任意の群 $G$ に対し台集合関手 $U:\\mathbf{Grp}\\to\\mathbf{Set}$ は $\\mathbf{Grp}(\\mathbb Z,-)$ と自然同型である．従って $U\\Rightarrow U$ の自然変換は整数 $n$ による $g\\mapsto g^n$ に尽きる．",
       "proof_tex": "\\solutionhead $f:\\mathbb Z\\to G\\mapsto f(1)$ は全単射であり，群準同型による後合成と両立する．双対Yoneda補題を用いると自然変換は $U(\\mathbb Z)=\\mathbb Z$ の元に対応する．対応式は準同型 $f$ に $f(n)$ を与える．ここでは各成分が群準同型とは要求していないので，第5回の恒等関手の自然変換と異なり，すべての整数が許される．\\proofend",
       "source_path": "lectures/CAT1/09.tex",
-      "source_blob_sha": "05375980eabaa830801e475ceedb868e671abfdc",
-      "line_start": 45,
-      "line_end": 46,
+      "source_blob_sha": "275e9c6b8955fff1502c974334aa84e0dea6d298",
+      "line_start": 87,
+      "line_end": 88,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-W-9.8",
@@ -2131,13 +2138,14 @@
       "statement_tex": "集合 $A,B$ に対し，任意の集合 $X$ 上の写像集合 $\\mathbf{Set}(X,A)$ と $\\mathbf{Set}(X,B)$ の間の自然な全単射が存在すれば $A\\cong B$ である．",
       "proof_tex": "\\solutionhead $X$ による変化と前合成に関する自然性が必要である．前の系により自然全単射は一つの全単射 $A\\to B$ から生じる．単なる集合ごとの全単射族では自然性を結論できない．\\proofend",
       "source_path": "lectures/CAT1/09.tex",
-      "source_blob_sha": "05375980eabaa830801e475ceedb868e671abfdc",
-      "line_start": 47,
-      "line_end": 48,
+      "source_blob_sha": "275e9c6b8955fff1502c974334aa84e0dea6d298",
+      "line_start": 89,
+      "line_end": 90,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-Q-9.9",
@@ -2150,13 +2158,14 @@
       "statement_tex": "$\\mathcal C(A,-)\\Rightarrow\\mathcal C(B,-)$ に対応する射の向きを求めよ．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/09.tex",
-      "source_blob_sha": "05375980eabaa830801e475ceedb868e671abfdc",
-      "line_start": 49,
-      "line_end": 49,
+      "source_blob_sha": "275e9c6b8955fff1502c974334aa84e0dea6d298",
+      "line_start": 91,
+      "line_end": 91,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-Q-9.10",
@@ -2169,13 +2178,14 @@
       "statement_tex": "自然変換 $h_A\\Rightarrow P$ が $\\eta_A(1_A)$ のみによって決定されることから，その成分が空写像になる場合を考察せよ．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/09.tex",
-      "source_blob_sha": "05375980eabaa830801e475ceedb868e671abfdc",
-      "line_start": 50,
-      "line_end": 50,
+      "source_blob_sha": "275e9c6b8955fff1502c974334aa84e0dea6d298",
+      "line_start": 92,
+      "line_end": 92,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-Q-9.11",
@@ -2188,13 +2198,14 @@
       "statement_tex": "忘却関手 $U:R\\text{-}\\mathbf{Mod}\\to\\mathbf{Set}$ の自然変換 $U\\Rightarrow U$ を分類せよ．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/09.tex",
-      "source_blob_sha": "05375980eabaa830801e475ceedb868e671abfdc",
-      "line_start": 51,
-      "line_end": 51,
+      "source_blob_sha": "275e9c6b8955fff1502c974334aa84e0dea6d298",
+      "line_start": 93,
+      "line_end": 93,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-D-10.1",
@@ -2207,13 +2218,14 @@
       "statement_tex": "すべての対象 $X$ から一意な射 $X\\to T$ が存在するとき $T$ を終対象という．すべての $X$ へ一意な射 $I\\to X$ が存在するとき $I$ を始対象という．両者を兼ねる対象を零対象という．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/10.tex",
-      "source_blob_sha": "76f5da1ef1f71b566c4f07f3de83bb7e9554b63e",
+      "source_blob_sha": "5b79b59e7f65c18b6de4b8e6f43eb7c745a0155c",
       "line_start": 2,
       "line_end": 2,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-P-10.2",
@@ -2223,16 +2235,17 @@
       "number": "10.2",
       "kind": "命題",
       "name": "終対象（始対象）は存在すれば一意な同型を除いて一意である",
-      "statement_tex": "終対象（始対象）は存在すれば一意な同型を除いて一意である．",
+      "statement_tex": "終対象（始対象）は存在すれば一意な同型を除いて一意である．\n\n\\[\n\\begin{tikzcd}\nT\\arrow[r,\"f\",shift left]\\arrow[loop left,\"1_T\"] & T'\\arrow[l,\"g\",shift left]\\arrow[loop right,\"1_{T'}\"]\n\\end{tikzcd}\n\\]\n終対象間の射は一意なので二つの往復の射は恒等射に一致する．始対象については同じ図式の矢印を逆向きに読む．",
       "proof_tex": "\\proofhead 二つの終対象 $T,T'$ に一意な射 $f:T\\to T',g:T'\\to T$ が存在する．$gf$ は $T\\to T$ の射なので恒等射と等しい．同様に $fg=1_{T'}$．始対象については双対原理を使う．\\proofend",
       "source_path": "lectures/CAT1/10.tex",
-      "source_blob_sha": "76f5da1ef1f71b566c4f07f3de83bb7e9554b63e",
+      "source_blob_sha": "5b79b59e7f65c18b6de4b8e6f43eb7c745a0155c",
       "line_start": 3,
-      "line_end": 4,
+      "line_end": 11,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 1
     },
     {
       "id": "CAT1-W-10.3",
@@ -2245,13 +2258,14 @@
       "statement_tex": "$\\mathbf{Set}$ の始対象は空集合，終対象は一点集合．$\\mathbf{Grp}$ と $R$ 加群の圏では自明群と零加群が零対象である．$\\mathbf{Ring}$ では整数環が始対象であり，零環を許す場合には零環が終対象である．",
       "proof_tex": "\\solutionhead 空集合からの写像は一意で，一点集合への写像も一意である．群・加群の単位元・零元による射は一意である．単位元を保つ環準同型 $\\mathbb Z\\to R$ は $n\\mapsto n1_R$ に限られ，零環への写像も一意である．\\proofend",
       "source_path": "lectures/CAT1/10.tex",
-      "source_blob_sha": "76f5da1ef1f71b566c4f07f3de83bb7e9554b63e",
-      "line_start": 5,
-      "line_end": 6,
+      "source_blob_sha": "5b79b59e7f65c18b6de4b8e6f43eb7c745a0155c",
+      "line_start": 12,
+      "line_end": 13,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-D-10.4",
@@ -2261,16 +2275,17 @@
       "number": "10.4",
       "kind": "定義",
       "name": "対象族 $(X_i)_{i\\in I}$ の積は対象 $P$ と射 $p_i:P\\to X_i$ であって，任意の対象 $Z$ と射族 $f_i:Z\\to X_i$ に対し $p_i f=f_i$ を全 $i$ で満たす",
-      "statement_tex": "対象族 $(X_i)_{i\\in I}$ の積は対象 $P$ と射 $p_i:P\\to X_i$ であって，任意の対象 $Z$ と射族 $f_i:Z\\to X_i$ に対し $p_i f=f_i$ を全 $i$ で満たす $f:Z\\to P$ が一意に存在するものをいう．$P=\\prod_i X_i$，$f=\\langle f_i\\rangle$ と書く．",
+      "statement_tex": "対象族 $(X_i)_{i\\in I}$ の積は対象 $P$ と射 $p_i:P\\to X_i$ であって，任意の対象 $Z$ と射族 $f_i:Z\\to X_i$ に対し $p_i f=f_i$ を全 $i$ で満たす $f:Z\\to P$ が一意に存在するものをいう．$P=\\prod_i X_i$，$f=\\langle f_i\\rangle$ と書く．\n\\[\n\\begin{tikzcd}\n& Z\\arrow[dl,\"f_1\"']\\arrow[d,dashed,\"\\exists! f\"]\\arrow[dr,\"f_2\"] &\\\\ X_1 & P\\arrow[l,\"p_1\"]\\arrow[r,\"p_2\"'] & X_2\n\\end{tikzcd}\n\\]\n二項積の場合を描いた．任意の頂点 $Z$ からの二射を与えたとき，両三角形を可換にする破線が一意に存在する．一般の添字族ではこの条件をすべての $i$ に要求する．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/10.tex",
-      "source_blob_sha": "76f5da1ef1f71b566c4f07f3de83bb7e9554b63e",
-      "line_start": 7,
-      "line_end": 7,
+      "source_blob_sha": "5b79b59e7f65c18b6de4b8e6f43eb7c745a0155c",
+      "line_start": 14,
+      "line_end": 20,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 1
     },
     {
       "id": "CAT1-P-10.5",
@@ -2280,16 +2295,17 @@
       "number": "10.5",
       "kind": "命題",
       "name": "積への射は各射影との合成で一意に定まる",
-      "statement_tex": "積への射は各射影との合成で一意に定まる．二つの積 $(P,p_i),(Q,q_i)$ は一意な射影保存同型によって結ばれる．",
+      "statement_tex": "積への射は各射影との合成で一意に定まる．二つの積 $(P,p_i),(Q,q_i)$ は一意な射影保存同型によって結ばれる．\n\n\\[\n\\begin{tikzcd}\n& P\\arrow[dl,\"p_1\"']\\arrow[d,dashed,\"u\"]\\arrow[dr,\"p_2\"] &\\\\ X_1 & Q\\arrow[l,\"q_1\"]\\arrow[r,\"q_2\"'] & X_2\n\\end{tikzcd}\n\\]\n比較射 $u$ は $Q$ の積の普遍性によって決まる．逆向きに同じ構成を行えば，二つの射影と可換な比較同型を得る．",
       "proof_tex": "\\proofhead 第一の主張は普遍性の一意性部分である．第二について $q_i u=p_i,p_i v=q_i$ となる $u:P\\to Q,v:Q\\to P$ を取る．$p_i vu=p_i$ なので $vu=1_P$．同様に $uv=1_Q$．\\proofend",
       "source_path": "lectures/CAT1/10.tex",
-      "source_blob_sha": "76f5da1ef1f71b566c4f07f3de83bb7e9554b63e",
-      "line_start": 8,
-      "line_end": 9,
+      "source_blob_sha": "5b79b59e7f65c18b6de4b8e6f43eb7c745a0155c",
+      "line_start": 22,
+      "line_end": 30,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 1
     },
     {
       "id": "CAT1-W-10.6",
@@ -2302,16 +2318,17 @@
       "statement_tex": "$\\mathbf{Set}$ では集合の直積が圏論的積である（SET-T-8.6）．$\\mathbf{Grp}$ では成分ごとに積を入れた直積群，$\\mathbf{Top}$ では積位相を入れた直積が積である（TOP-T-7.3）．",
       "proof_tex": "\\solutionhead 群の場合，準同型の族 $f_i:G\\to G_i$ から $g\\mapsto(f_i(g))_i$ を作ると成分ごとの計算により準同型である．位相空間の場合，積位相の普遍性により各成分が連続なら組の写像は連続である．いずれも集合の写像として一意性が従う．\\proofend",
       "source_path": "lectures/CAT1/10.tex",
-      "source_blob_sha": "76f5da1ef1f71b566c4f07f3de83bb7e9554b63e",
-      "line_start": 10,
-      "line_end": 11,
+      "source_blob_sha": "5b79b59e7f65c18b6de4b8e6f43eb7c745a0155c",
+      "line_start": 31,
+      "line_end": 32,
       "explicit_prior_knowledge_ids": [
         "SET-T-8.6",
         "TOP-T-7.3"
       ],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-D-10.7",
@@ -2321,16 +2338,17 @@
       "number": "10.7",
       "kind": "定義",
       "name": "余積は積の双対である",
-      "statement_tex": "余積は積の双対である．対象 $Q$ と射 $\\iota_i:X_i\\to Q$ が，任意の $g_i:X_i\\to Z$ に対し $g\\iota_i=g_i$ となる $g:Q\\to Z$ を一意に定める．$Q=\\coprod_i X_i$ と書く．",
+      "statement_tex": "余積は積の双対である．対象 $Q$ と射 $\\iota_i:X_i\\to Q$ が，任意の $g_i:X_i\\to Z$ に対し $g\\iota_i=g_i$ となる $g:Q\\to Z$ を一意に定める．$Q=\\coprod_i X_i$ と書く．\n\\[\n\\begin{tikzcd}\nX_1\\arrow[r,\"\\iota_1\"]\\arrow[dr,\"g_1\"'] & Q\\arrow[d,dashed,\"\\exists!g\"] & X_2\\arrow[l,\"\\iota_2\"']\\arrow[dl,\"g_2\"]\\\\ & Z &\n\\end{tikzcd}\n\\]\n余積では射が積の場合とすべて逆向きである．任意の行き先 $Z$ への射族が与えられたとき，$Q$ からの一意な射が決まる．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/10.tex",
-      "source_blob_sha": "76f5da1ef1f71b566c4f07f3de83bb7e9554b63e",
-      "line_start": 12,
-      "line_end": 12,
+      "source_blob_sha": "5b79b59e7f65c18b6de4b8e6f43eb7c745a0155c",
+      "line_start": 33,
+      "line_end": 39,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 1
     },
     {
       "id": "CAT1-W-10.8",
@@ -2343,15 +2361,16 @@
       "statement_tex": "集合の余積は添字付き非交和，$R$ 加群の余積は直和（RING-D-11.1），位相空間の余積は位相的直和である．",
       "proof_tex": "\\solutionhead 非交和では $g(i,x)=g_i(x)$ と定めればよい．加群の場合は有限台の組 $(x_i)$ を $\\sum_i g_i(x_i)$ へ送る．位相的直和では各成分への制限が連続であることが写像の連続性の条件となる．よって各場合に普遍性を満たす．\\proofend",
       "source_path": "lectures/CAT1/10.tex",
-      "source_blob_sha": "76f5da1ef1f71b566c4f07f3de83bb7e9554b63e",
-      "line_start": 13,
-      "line_end": 14,
+      "source_blob_sha": "5b79b59e7f65c18b6de4b8e6f43eb7c745a0155c",
+      "line_start": 41,
+      "line_end": 42,
       "explicit_prior_knowledge_ids": [
         "RING-D-11.1"
       ],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-P-10.9",
@@ -2364,13 +2383,14 @@
       "statement_tex": "有限個の積が存在すれば二項積は結合律・交換律を標準同型の意味で満たす．空積は終対象，空余積は始対象に一致する．",
       "proof_tex": "\\proofhead $(X\\times Y)\\times Z$ からの三射影を考える．任意の三つの射をまず最初の二つ，次に最後の一つと組にすれば，一意にこの対象へ写る．従って $X\\times(Y\\times Z)$ と同じ普遍性を満たす．交換律も添字の交換から得られる．空族に対する射の条件は空虚なので空積は任意の対象から一意な射を受け取る．\\proofend",
       "source_path": "lectures/CAT1/10.tex",
-      "source_blob_sha": "76f5da1ef1f71b566c4f07f3de83bb7e9554b63e",
-      "line_start": 15,
-      "line_end": 16,
+      "source_blob_sha": "5b79b59e7f65c18b6de4b8e6f43eb7c745a0155c",
+      "line_start": 43,
+      "line_end": 44,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-P-10.10",
@@ -2380,16 +2400,17 @@
       "number": "10.10",
       "kind": "命題",
       "name": "積を各対象族に対して選べば，$X_i\\to Y_i$ の族から射 $\\prod_iX_i\\to\\prod_iY_i$ が一意に誘導され，積は関手となる",
-      "statement_tex": "積を各対象族に対して選べば，$X_i\\to Y_i$ の族から射 $\\prod_iX_i\\to\\prod_iY_i$ が一意に誘導され，積は関手となる．",
+      "statement_tex": "積を各対象族に対して選べば，$X_i\\to Y_i$ の族から射 $\\prod_iX_i\\to\\prod_iY_i$ が一意に誘導され，積は関手となる．\n\n\\[\n\\begin{tikzcd}\n\\prod_iX_i\\arrow[r,dashed,\"\\prod_i f_i\"]\\arrow[d,\"p_i\"'] & \\prod_iY_i\\arrow[d,\"q_i\"]\\\\ X_i\\arrow[r,\"f_i\"'] & Y_i\n\\end{tikzcd}\n\\]\n各 $i$ に対する正方形の可換性が積の射を特徴付ける．合成の保存は二つの正方形をつないだ長方形の可換性から従う．",
       "proof_tex": "\\proofhead 各射影 $p_i$ と与えられた射 $f_i$ の合成 $f_ip_i$ を積の普遍性に適用する．合成の保存は各射影との合成を比較して一意性を使う．恒等射も同じ理由で保存される．\\proofend",
       "source_path": "lectures/CAT1/10.tex",
-      "source_blob_sha": "76f5da1ef1f71b566c4f07f3de83bb7e9554b63e",
-      "line_start": 17,
-      "line_end": 18,
+      "source_blob_sha": "5b79b59e7f65c18b6de4b8e6f43eb7c745a0155c",
+      "line_start": 45,
+      "line_end": 53,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 1
     },
     {
       "id": "CAT1-Q-10.11",
@@ -2402,13 +2423,14 @@
       "statement_tex": "半順序集合の圏の始・終対象と積・余積を順序論の言葉で記述せよ．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/10.tex",
-      "source_blob_sha": "76f5da1ef1f71b566c4f07f3de83bb7e9554b63e",
-      "line_start": 19,
-      "line_end": 19,
+      "source_blob_sha": "5b79b59e7f65c18b6de4b8e6f43eb7c745a0155c",
+      "line_start": 54,
+      "line_end": 54,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-Q-10.12",
@@ -2421,13 +2443,14 @@
       "statement_tex": "有限個の加群の直積と直和が同型であることを示せ．無限族について反例を挙げよ．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/10.tex",
-      "source_blob_sha": "76f5da1ef1f71b566c4f07f3de83bb7e9554b63e",
-      "line_start": 20,
-      "line_end": 20,
+      "source_blob_sha": "5b79b59e7f65c18b6de4b8e6f43eb7c745a0155c",
+      "line_start": 55,
+      "line_end": 55,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-Q-10.13",
@@ -2440,13 +2463,14 @@
       "statement_tex": "終対象 $T$ がある圏で $X\\times T$ が存在すれば $X\\times T\\cong X$ であることを証明せよ．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/10.tex",
-      "source_blob_sha": "76f5da1ef1f71b566c4f07f3de83bb7e9554b63e",
-      "line_start": 21,
-      "line_end": 21,
+      "source_blob_sha": "5b79b59e7f65c18b6de4b8e6f43eb7c745a0155c",
+      "line_start": 56,
+      "line_end": 56,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-D-11.1",
@@ -2456,16 +2480,17 @@
       "number": "11.1",
       "kind": "定義",
       "name": "二つの射 $f,g:X\\to Y$ の等化子とは，射 $e:E\\to X$ で $fe=ge$ を満たし，$fh=gh$ となる任意の $h:Z\\to X$ に対し，$ek=h$ となる射 $k:Z\\to E$ が一意に",
-      "statement_tex": "二つの射 $f,g:X\\to Y$ の等化子とは，射 $e:E\\to X$ で $fe=ge$ を満たし，$fh=gh$ となる任意の $h:Z\\to X$ に対し，$ek=h$ となる射 $k:Z\\to E$ が一意に存在するものをいう．",
+      "statement_tex": "二つの射 $f,g:X\\to Y$ の等化子とは，射 $e:E\\to X$ で $fe=ge$ を満たし，$fh=gh$ となる任意の $h:Z\\to X$ に対し，$ek=h$ となる射 $k:Z\\to E$ が一意に存在するものをいう．\n\\[\n\\begin{tikzcd}\n& Z\\arrow[d,\"h\"]\\arrow[dl,dashed,\"\\exists! k\"'] &\\\\ E\\arrow[r,\"e\",tail] & X\\arrow[r,shift left,\"f\"]\\arrow[r,shift right,\"g\"'] & Y\n\\end{tikzcd}\n\\]\n条件 $fh=gh$ を満たす $h$ のみが対象となる．破線 $k$ は左側の三角形を可換にする唯一の射である．右側の二射は $fe=ge$ を満たす．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/11.tex",
-      "source_blob_sha": "5677bd757d0d88329f93ed1751912692a7a11afb",
+      "source_blob_sha": "a8411796daa72e271a0c43845556106371044a3f",
       "line_start": 2,
-      "line_end": 2,
+      "line_end": 8,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 1
     },
     {
       "id": "CAT1-P-11.2",
@@ -2478,13 +2503,14 @@
       "statement_tex": "等化子はモノ射であり，等化子の対象と射は一意な同型を除いて一意である．",
       "proof_tex": "\\proofhead $ea=eb$ とすると $a,b$ は同じ射 $ea$ の等化子を通じた分解なので $a=b$．二つの等化子 $e,e'$ に互いの普遍性を適用して比較射を作れば，その両合成は一意性によって恒等射となる．\\proofend",
       "source_path": "lectures/CAT1/11.tex",
-      "source_blob_sha": "5677bd757d0d88329f93ed1751912692a7a11afb",
-      "line_start": 3,
-      "line_end": 4,
+      "source_blob_sha": "a8411796daa72e271a0c43845556106371044a3f",
+      "line_start": 10,
+      "line_end": 11,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-D-11.3",
@@ -2494,16 +2520,17 @@
       "number": "11.3",
       "kind": "定義",
       "name": "二射 $f,g:X\\to Y$ の余等化子とは，射 $q:Y\\to Q$ で $qf=qg$ を満たし，$hf=hg$ となる任意の $h:Y\\to Z$ に対し $kq=h$ となる $k:Q\\to Z$ が一意に存在",
-      "statement_tex": "二射 $f,g:X\\to Y$ の余等化子とは，射 $q:Y\\to Q$ で $qf=qg$ を満たし，$hf=hg$ となる任意の $h:Y\\to Z$ に対し $kq=h$ となる $k:Q\\to Z$ が一意に存在するものをいう．双対原理によって余等化子はエピ射である．",
+      "statement_tex": "二射 $f,g:X\\to Y$ の余等化子とは，射 $q:Y\\to Q$ で $qf=qg$ を満たし，$hf=hg$ となる任意の $h:Y\\to Z$ に対し $kq=h$ となる $k:Q\\to Z$ が一意に存在するものをいう．双対原理によって余等化子はエピ射である．\n\\[\n\\begin{tikzcd}\nX\\arrow[r,shift left,\"f\"]\\arrow[r,shift right,\"g\"'] & Y\\arrow[r,\"q\",two heads]\\arrow[d,\"h\"'] & Q\\arrow[dl,dashed,\"\\exists! k\"]\\\\ & Z &\n\\end{tikzcd}\n\\]\n条件 $hf=hg$ を満たす射 $h$ は余等化子 $q$ を一意に通る．等化子の図式を反転した形である．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/11.tex",
-      "source_blob_sha": "5677bd757d0d88329f93ed1751912692a7a11afb",
-      "line_start": 5,
-      "line_end": 5,
+      "source_blob_sha": "a8411796daa72e271a0c43845556106371044a3f",
+      "line_start": 12,
+      "line_end": 18,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 1
     },
     {
       "id": "CAT1-W-11.4",
@@ -2516,16 +2543,17 @@
       "statement_tex": "$\\mathbf{Set}$ における等化子は $E=\\{x\\in X:f(x)=g(x)\\}$ の包含である．余等化子は $f(x)\\sim g(x)$ をすべて満たす最小同値関係による商集合である．",
       "proof_tex": "\\solutionhead $h$ の像が $E$ に含まれることと $fh=gh$ は同値である．余等化子の場合，$hf=hg$ なら $h$ の値が等しいという同値関係が生成関係を含む．従って $h$ は各同値類上一定であり，商集合の写像へ一意に降りる（SET-D-9.1，SET-D-9.3）．\\proofend",
       "source_path": "lectures/CAT1/11.tex",
-      "source_blob_sha": "5677bd757d0d88329f93ed1751912692a7a11afb",
-      "line_start": 6,
-      "line_end": 7,
+      "source_blob_sha": "a8411796daa72e271a0c43845556106371044a3f",
+      "line_start": 20,
+      "line_end": 21,
       "explicit_prior_knowledge_ids": [
         "SET-D-9.1",
         "SET-D-9.3"
       ],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-W-11.5",
@@ -2538,15 +2566,16 @@
       "statement_tex": "群準同型 $f,g:G\\to H$ の等化子は部分群 $\\{x:f(x)=g(x)\\}$，余等化子は\n\\[\n H/\\langle\\!\\langle f(x)g(x)^{-1}:x\\in G\\rangle\\!\\rangle\n\\]\nへの商準同型である．ここで二重山括弧は正規閉包を表す．",
       "proof_tex": "\\solutionhead $f,g$ の一致集合は積・逆元について閉じている．余等化子では，準同型 $h:H\\to K$ に対し $hf=hg$ であることとすべての $f(x)g(x)^{-1}$ が $\\ker h$ に含まれることが同値である．核は正規部分群なので正規閉包も含む．商群の普遍性（GRP-T-6.3）を適用する．\\proofend",
       "source_path": "lectures/CAT1/11.tex",
-      "source_blob_sha": "5677bd757d0d88329f93ed1751912692a7a11afb",
-      "line_start": 8,
-      "line_end": 13,
+      "source_blob_sha": "a8411796daa72e271a0c43845556106371044a3f",
+      "line_start": 22,
+      "line_end": 27,
       "explicit_prior_knowledge_ids": [
         "GRP-T-6.3"
       ],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-W-11.6",
@@ -2559,15 +2588,16 @@
       "statement_tex": "$\\mathbf{Top}$ の等化子は一致集合に部分空間位相を入れたもの，余等化子は集合の余等化子に商位相を入れたものである．",
       "proof_tex": "\\solutionhead 部分空間への値域制限の連続性と商位相の普遍性（TOP-T-8.3）によって，集合の普遍性で得た射が連続となる．\\proofend",
       "source_path": "lectures/CAT1/11.tex",
-      "source_blob_sha": "5677bd757d0d88329f93ed1751912692a7a11afb",
-      "line_start": 14,
-      "line_end": 15,
+      "source_blob_sha": "a8411796daa72e271a0c43845556106371044a3f",
+      "line_start": 28,
+      "line_end": 29,
       "explicit_prior_knowledge_ids": [
         "TOP-T-8.3"
       ],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-P-11.7",
@@ -2580,13 +2610,14 @@
       "statement_tex": "零対象 $0$ を持つ圏では，任意の $X,Y$ の間に $X\\to0\\to Y$ なる零射 $0_{X,Y}$ が存在し，任意の射との合成も零射となる．",
       "proof_tex": "\\proofhead $0$ を経由する二つの射は各々一意である．零射に前合成すれば零対象への一意な射が得られ，後合成すれば零対象からの一意な射が得られる．\\proofend",
       "source_path": "lectures/CAT1/11.tex",
-      "source_blob_sha": "5677bd757d0d88329f93ed1751912692a7a11afb",
-      "line_start": 16,
-      "line_end": 17,
+      "source_blob_sha": "a8411796daa72e271a0c43845556106371044a3f",
+      "line_start": 30,
+      "line_end": 31,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-D-11.8",
@@ -2596,16 +2627,17 @@
       "number": "11.8",
       "kind": "定義",
       "name": "零射を持つ圏において射 $f:X\\to Y$ と零射 $0_{X,Y}$ の等化子を $f$ の核，余等化子を余核という",
-      "statement_tex": "零射を持つ圏において射 $f:X\\to Y$ と零射 $0_{X,Y}$ の等化子を $f$ の核，余等化子を余核という．",
+      "statement_tex": "零射を持つ圏において射 $f:X\\to Y$ と零射 $0_{X,Y}$ の等化子を $f$ の核，余等化子を余核という．\n\\[\n\\begin{tikzcd}\nK\\arrow[r,\"k\",tail] & X\\arrow[r,shift left,\"f\"]\\arrow[r,shift right,\"0\"'] & Y\\arrow[r,\"q\",two heads] & Q\n\\end{tikzcd}\n\\]\n左側の $k$ は核，右側の $q$ は余核である．核は $fk=0$ を満たす射に対する普遍性，余核は $qf=0$ を満たす射に対する普遍性を持つ．両方が存在することは一般の零射を持つ圏では保証されない．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/11.tex",
-      "source_blob_sha": "5677bd757d0d88329f93ed1751912692a7a11afb",
-      "line_start": 18,
-      "line_end": 18,
+      "source_blob_sha": "a8411796daa72e271a0c43845556106371044a3f",
+      "line_start": 32,
+      "line_end": 38,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 1
     },
     {
       "id": "CAT1-W-11.9",
@@ -2618,13 +2650,14 @@
       "statement_tex": "$R$ 加群の圏において核と余核は通常の $\\ker f\\hookrightarrow X$ と $Y\\twoheadrightarrow Y/\\operatorname{im}f$ である．",
       "proof_tex": "\\solutionhead 核は $f$ が零となる元からなる部分加群であり，射 $h$ に対して $fh=0$ は像が核に含まれることを意味する．余核は $hf=0$ と $\\operatorname{im}f\\subset\\ker h$ の同値性と剰余加群の普遍性による．\\proofend",
       "source_path": "lectures/CAT1/11.tex",
-      "source_blob_sha": "5677bd757d0d88329f93ed1751912692a7a11afb",
-      "line_start": 19,
-      "line_end": 20,
+      "source_blob_sha": "a8411796daa72e271a0c43845556106371044a3f",
+      "line_start": 40,
+      "line_end": 41,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-P-11.10",
@@ -2634,16 +2667,17 @@
       "number": "11.10",
       "kind": "命題",
       "name": "射 $f:X\\to Y$ の余等化子 $q:Y\\to Q$ をとる議論において，$f,g$ が等しい場合，余等化子は恒等射 $1_Y$ でよい",
-      "statement_tex": "射 $f:X\\to Y$ の余等化子 $q:Y\\to Q$ をとる議論において，$f,g$ が等しい場合，余等化子は恒等射 $1_Y$ でよい．同様に等化子は $1_X$ でよい．",
+      "statement_tex": "二射 $f,g:X\\to Y$ が等しい場合，余等化子は恒等射 $1_Y$ でよい．同様に等化子は $1_X$ でよい．",
       "proof_tex": "\\proofhead $hf=hg$ は任意の $h$ で成立するから，$h$ の恒等射による分解が一意である．\\proofend",
       "source_path": "lectures/CAT1/11.tex",
-      "source_blob_sha": "5677bd757d0d88329f93ed1751912692a7a11afb",
-      "line_start": 21,
-      "line_end": 22,
+      "source_blob_sha": "a8411796daa72e271a0c43845556106371044a3f",
+      "line_start": 42,
+      "line_end": 43,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-Q-11.11",
@@ -2656,13 +2690,14 @@
       "statement_tex": "加群準同型 $f,g$ の等化子と余等化子を $f-g$ の核と余核で表せ．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/11.tex",
-      "source_blob_sha": "5677bd757d0d88329f93ed1751912692a7a11afb",
-      "line_start": 23,
-      "line_end": 23,
+      "source_blob_sha": "a8411796daa72e271a0c43845556106371044a3f",
+      "line_start": 44,
+      "line_end": 44,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-Q-11.12",
@@ -2675,13 +2710,14 @@
       "statement_tex": "等化子が同型であることと $f=g$ が同値であることを示せ．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/11.tex",
-      "source_blob_sha": "5677bd757d0d88329f93ed1751912692a7a11afb",
-      "line_start": 24,
-      "line_end": 24,
+      "source_blob_sha": "a8411796daa72e271a0c43845556106371044a3f",
+      "line_start": 45,
+      "line_end": 45,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-Q-11.13",
@@ -2694,13 +2730,14 @@
       "statement_tex": "包含 $\\mathbb Z\\hookrightarrow\\mathbb Q$ が $\\mathbf{Ring}$ で等化子となり得ない理由を示せ．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/11.tex",
-      "source_blob_sha": "5677bd757d0d88329f93ed1751912692a7a11afb",
-      "line_start": 25,
-      "line_end": 25,
+      "source_blob_sha": "a8411796daa72e271a0c43845556106371044a3f",
+      "line_start": 46,
+      "line_end": 46,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-D-12.1",
@@ -2710,16 +2747,17 @@
       "number": "12.1",
       "kind": "定義",
       "name": "二射 $f:X\\to Z,g:Y\\to Z$ の引き戻しとは，対象 $P$ と射 $p:P\\to X,q:P\\to Y$ で $fp=gq$ を満たし，任意の $a:W\\to X,b:W\\to Y$ で $fa=gb$ ",
-      "statement_tex": "二射 $f:X\\to Z,g:Y\\to Z$ の引き戻しとは，対象 $P$ と射 $p:P\\to X,q:P\\to Y$ で $fp=gq$ を満たし，任意の $a:W\\to X,b:W\\to Y$ で $fa=gb$ となる組に対し，$pu=a,qu=b$ を満たす $u:W\\to P$ が一意に存在するものをいう．$P=X\\times_ZY$ と記す．",
+      "statement_tex": "二射 $f:X\\to Z,g:Y\\to Z$ の引き戻しとは，対象 $P$ と射 $p:P\\to X,q:P\\to Y$ で $fp=gq$ を満たし，任意の $a:W\\to X,b:W\\to Y$ で $fa=gb$ となる組に対し，$pu=a,qu=b$ を満たす $u:W\\to P$ が一意に存在するものをいう．$P=X\\times_ZY$ と記す．\n\\[\n\\begin{tikzcd}[column sep=large,row sep=large]\nW\\arrow[drr,bend left=12,\"a\"]\\arrow[ddr,bend right=12,\"b\"']\\arrow[dr,dashed,\"\\exists!u\" description] &&\\\\ & P\\arrow[r,\"p\"]\\arrow[d,\"q\"'] & X\\arrow[d,\"f\"]\\\\ & Y\\arrow[r,\"g\"'] & Z\n\\end{tikzcd}\n\\]\n右下の正方形が可換で，かつ左上の任意の適合する組 $a,b$ に対し破線 $u$ が一意に存在するとき，引き戻しである．正方形の可換性だけでは引き戻しを特徴付けられない．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/12.tex",
-      "source_blob_sha": "886274a0a5f7efeb420e81477e772bb05320e536",
+      "source_blob_sha": "732dc7f3428550c3f502228772fbfb8df5cc301f",
       "line_start": 2,
-      "line_end": 2,
+      "line_end": 8,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 1
     },
     {
       "id": "CAT1-P-12.2",
@@ -2732,13 +2770,14 @@
       "statement_tex": "引き戻しは存在すれば一意な両射影保存同型を除いて一意である．",
       "proof_tex": "\\proofhead 二つの引き戻しの射影をそれぞれ他方の普遍性に適用する．得られる二つの比較射の両合成は射影との合成が恒等射のものと等しいから，一意性より恒等射となる．\\proofend",
       "source_path": "lectures/CAT1/12.tex",
-      "source_blob_sha": "886274a0a5f7efeb420e81477e772bb05320e536",
-      "line_start": 3,
-      "line_end": 4,
+      "source_blob_sha": "732dc7f3428550c3f502228772fbfb8df5cc301f",
+      "line_start": 10,
+      "line_end": 11,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-W-12.3",
@@ -2751,13 +2790,14 @@
       "statement_tex": "集合の引き戻しは\n\\[\n X\\times_ZY=\\{(x,y)\\in X\\times Y:f(x)=g(y)\\}\n\\]\nである．",
       "proof_tex": "\\solutionhead 条件 $fa=gb$ は $w\\mapsto(a(w),b(w))$ の値が上の部分集合に入ることを意味する．その二成分は $a,b$ なので，集合の積の一意性よりこの写像は一意である．同じ構成は群・加群・位相空間にも適用でき，それぞれ部分群・部分加群・部分空間として構成される．\\proofend",
       "source_path": "lectures/CAT1/12.tex",
-      "source_blob_sha": "886274a0a5f7efeb420e81477e772bb05320e536",
-      "line_start": 5,
-      "line_end": 10,
+      "source_blob_sha": "732dc7f3428550c3f502228772fbfb8df5cc301f",
+      "line_start": 12,
+      "line_end": 17,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-P-12.4",
@@ -2767,16 +2807,17 @@
       "number": "12.4",
       "kind": "命題",
       "name": "$g$ がモノ射なら引き戻し射影 $p$ もモノ射である",
-      "statement_tex": "$g$ がモノ射なら引き戻し射影 $p$ もモノ射である．$g$ が同型射なら $p$ も同型射である．",
+      "statement_tex": "$g$ がモノ射なら引き戻し射影 $p$ もモノ射である．$g$ が同型射なら $p$ も同型射である．\n\n\\[\n\\begin{tikzcd}\nP\\arrow[r,\"p\",tail]\\arrow[d,\"q\"'] & X\\arrow[d,\"f\"]\\\\ Y\\arrow[r,\"g\"',tail] & Z\n\\end{tikzcd}\n\\]\n下段の $g$ がモノ射なら上段の $p$ もモノ射になる．証明では $p$ との合成が一致する二射を取り，下段の消去律で $q$ との合成も一致させる．",
       "proof_tex": "\\proofhead $pa=pb$ とすると $gqa=fpa=fpb=gqb$ である．$g$ がモノ射なので $qa=qb$，引き戻しの一意性から $a=b$．$g$ が同型なら $(1_X,g^{-1}f)$ に対する普遍射 $u:X\\to P$ が存在する．$pu=1_X$，$p$ はモノ射なので $up=1_P$ も従う．\\proofend",
       "source_path": "lectures/CAT1/12.tex",
-      "source_blob_sha": "886274a0a5f7efeb420e81477e772bb05320e536",
-      "line_start": 11,
-      "line_end": 12,
+      "source_blob_sha": "732dc7f3428550c3f502228772fbfb8df5cc301f",
+      "line_start": 18,
+      "line_end": 26,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 1
     },
     {
       "id": "CAT1-P-12.5",
@@ -2786,16 +2827,17 @@
       "number": "12.5",
       "kind": "命題",
       "name": "射 $f:X\\to Z$ がモノ射であることと，$(X,1_X,1_X)$ が $f,f$ の引き戻しであることは同値である",
-      "statement_tex": "射 $f:X\\to Z$ がモノ射であることと，$(X,1_X,1_X)$ が $f,f$ の引き戻しであることは同値である．",
+      "statement_tex": "射 $f:X\\to Z$ がモノ射であることと，$(X,1_X,1_X)$ が $f,f$ の引き戻しであることは同値である．\n\n\\[\n\\begin{tikzcd}\nX\\arrow[r,\"1_X\"]\\arrow[d,\"1_X\"'] & X\\arrow[d,\"f\"]\\\\ X\\arrow[r,\"f\"'] & Z\n\\end{tikzcd}\n\\]\nこの図式は任意の $f$ で可換だが，引き戻しになるのは $f$ がモノ射の場合に限る．従って引き戻し性は可換性より強い条件である．",
       "proof_tex": "\\proofhead $fa=fb$ のとき $a=b$ となるなら，$u=a=b$ が一意な分解である．逆に分解 $u$ の存在は $a=u=b$ を意味する．\\proofend",
       "source_path": "lectures/CAT1/12.tex",
-      "source_blob_sha": "886274a0a5f7efeb420e81477e772bb05320e536",
-      "line_start": 13,
-      "line_end": 14,
+      "source_blob_sha": "732dc7f3428550c3f502228772fbfb8df5cc301f",
+      "line_start": 27,
+      "line_end": 35,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 1
     },
     {
       "id": "CAT1-P-12.6",
@@ -2805,16 +2847,17 @@
       "number": "12.6",
       "kind": "命題",
       "name": "二つの隣接する可換正方形のうち右側が引き戻しであるとする",
-      "statement_tex": "二つの隣接する可換正方形のうち右側が引き戻しであるとする．このとき左側が引き戻しであることと外側の長方形が引き戻しであることは同値である．",
+      "statement_tex": "二つの隣接する可換正方形のうち右側が引き戻しであるとする．このとき左側が引き戻しであることと外側の長方形が引き戻しであることは同値である．\n\n\\[\n\\begin{tikzcd}\nA\\arrow[r]\\arrow[d] & B\\arrow[r]\\arrow[d] & C\\arrow[d]\\\\ D\\arrow[r] & E\\arrow[r] & F\n\\end{tikzcd}\n\\]\n二正方形を横につないだ図式である．右側が引き戻しという仮定の下では，左側の引き戻し性を外側の長方形の引き戻し性に置き換えられる．",
       "proof_tex": "\\proofhead 上段 $A\\to B\\to C$，下段 $D\\to E\\to F$ の図式を考える．右側と左側が引き戻しなら，$W\\to C,W\\to D$ の適合する組をまず $W\\to C,W\\to E$ として右側へ分解し，次に $W\\to B,W\\to D$ として左側へ分解する．各段階の一意性から外側の普遍性を得る．逆に右側と外側が引き戻しなら，適合する $W\\to B,W\\to D$ の組は外側に対する組を与えるので $W\\to A$ を一意に得る．その $B$ への合成は，右側の引き戻しの一意性により初めに与えた $W\\to B$ と等しい．\\proofend",
       "source_path": "lectures/CAT1/12.tex",
-      "source_blob_sha": "886274a0a5f7efeb420e81477e772bb05320e536",
-      "line_start": 15,
-      "line_end": 16,
+      "source_blob_sha": "732dc7f3428550c3f502228772fbfb8df5cc301f",
+      "line_start": 36,
+      "line_end": 44,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 1
     },
     {
       "id": "CAT1-D-12.7",
@@ -2824,16 +2867,17 @@
       "number": "12.7",
       "kind": "定義",
       "name": "射 $f:Z\\to X,g:Z\\to Y$ の押し出しとは引き戻しの双対である",
-      "statement_tex": "射 $f:Z\\to X,g:Z\\to Y$ の押し出しとは引き戻しの双対である．対象 $Q$ と射 $i:X\\to Q,j:Y\\to Q$ で $if=jg$ かつ，$af=bg$ となる任意の $a:X\\to W,b:Y\\to W$ に対して $ui=a,uj=b$ となる $u:Q\\to W$ が一意に存在するものをいう．",
+      "statement_tex": "射 $f:Z\\to X,g:Z\\to Y$ の押し出しとは引き戻しの双対である．対象 $Q$ と射 $i:X\\to Q,j:Y\\to Q$ で $if=jg$ かつ，$af=bg$ となる任意の $a:X\\to W,b:Y\\to W$ に対して $ui=a,uj=b$ となる $u:Q\\to W$ が一意に存在するものをいう．\n\\[\n\\begin{tikzcd}[column sep=large,row sep=large]\nZ\\arrow[r,\"f\"]\\arrow[d,\"g\"'] & X\\arrow[d,\"i\"]\\arrow[ddr,bend left=12,\"a\"] &\\\\ Y\\arrow[r,\"j\"']\\arrow[drr,bend right=12,\"b\"'] & Q\\arrow[dr,dashed,\"\\exists!u\" description] &\\\\ && W\n\\end{tikzcd}\n\\]\n押し出しは引き戻しの双対である．適合条件は $af=bg$ であり，破線は $ui=a,uj=b$ を満たすよう一意に決まる．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/12.tex",
-      "source_blob_sha": "886274a0a5f7efeb420e81477e772bb05320e536",
-      "line_start": 17,
-      "line_end": 17,
+      "source_blob_sha": "732dc7f3428550c3f502228772fbfb8df5cc301f",
+      "line_start": 45,
+      "line_end": 51,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 1
     },
     {
       "id": "CAT1-W-12.8",
@@ -2846,13 +2890,14 @@
       "statement_tex": "集合の押し出しは非交和 $X\\amalg Y$ を，$f(z)$ と $g(z)$ を同一視する生成同値関係で割った商集合である．",
       "proof_tex": "\\solutionhead $a,b$ は余積の普遍性から非交和の写像を定める．適合条件は生成同値関係上で値が等しくなる条件である．従って商を通じて一意に分解される．位相空間ではこの商に商位相を入れれば同じ普遍性を得る．\\proofend",
       "source_path": "lectures/CAT1/12.tex",
-      "source_blob_sha": "886274a0a5f7efeb420e81477e772bb05320e536",
-      "line_start": 18,
-      "line_end": 19,
+      "source_blob_sha": "732dc7f3428550c3f502228772fbfb8df5cc301f",
+      "line_start": 53,
+      "line_end": 54,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-P-12.9",
@@ -2862,16 +2907,17 @@
       "number": "12.9",
       "kind": "命題",
       "name": "二項積と等化子を持つ圏では任意の引き戻しが存在する",
-      "statement_tex": "二項積と等化子を持つ圏では任意の引き戻しが存在する．",
+      "statement_tex": "二項積と等化子を持つ圏では任意の引き戻しが存在する．\n\n\\[\n\\begin{tikzcd}\nP\\arrow[r,\"e\",tail]\\arrow[dr,bend right=14,\"p_Ye\"']\\arrow[rr,bend left=15,\"p_Xe\"] & X\\times Y\\arrow[r,\"p_X\"]\\arrow[d,\"p_Y\"'] & X\\arrow[d,\"f\"]\\\\ & Y\\arrow[r,\"g\"'] & Z\n\\end{tikzcd}\n\\]\n等化子 $e$ の条件 $fp_Xe=gp_Ye$ が引き戻しの可換性を与える．任意の適合する組はまず積にまとめられ，次に等化子へ分解される．",
       "proof_tex": "\\proofhead $p_X,p_Y$ を $X\\times Y$ の射影とする．$fp_X,gp_Y:X\\times Y\\to Z$ の等化子 $e:P\\to X\\times Y$ を取る．$p_Xe,p_Ye$ は適合する．適合する任意の $(a,b)$ は積への射 $\\langle a,b\\rangle$ を与え，これは二射を等化するので一意に $e$ を通じて分解する．\\proofend",
       "source_path": "lectures/CAT1/12.tex",
-      "source_blob_sha": "886274a0a5f7efeb420e81477e772bb05320e536",
-      "line_start": 20,
-      "line_end": 21,
+      "source_blob_sha": "732dc7f3428550c3f502228772fbfb8df5cc301f",
+      "line_start": 55,
+      "line_end": 63,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 1
     },
     {
       "id": "CAT1-C-12.10",
@@ -2884,13 +2930,14 @@
       "statement_tex": "二項余積と余等化子を持つ圏では押し出しが存在する．終対象 $T$ が存在する場合 $X\\to T\\leftarrow Y$ の引き戻しは積である．",
       "proof_tex": "\\proofhead 第一は双対原理による．第二は $W\\to T$ が一意なので任意の二射が引き戻しの適合条件を満たすことによる．\\proofend",
       "source_path": "lectures/CAT1/12.tex",
-      "source_blob_sha": "886274a0a5f7efeb420e81477e772bb05320e536",
-      "line_start": 22,
-      "line_end": 23,
+      "source_blob_sha": "732dc7f3428550c3f502228772fbfb8df5cc301f",
+      "line_start": 64,
+      "line_end": 65,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-Q-12.11",
@@ -2903,13 +2950,14 @@
       "statement_tex": "二つの部分集合の包含 $A\\hookrightarrow X,B\\hookrightarrow X$ の引き戻しを求めよ．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/12.tex",
-      "source_blob_sha": "886274a0a5f7efeb420e81477e772bb05320e536",
-      "line_start": 24,
-      "line_end": 24,
+      "source_blob_sha": "732dc7f3428550c3f502228772fbfb8df5cc301f",
+      "line_start": 66,
+      "line_end": 66,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-Q-12.12",
@@ -2922,13 +2970,14 @@
       "statement_tex": "押し出しによって二つの閉区間の端点を貼り合わせ，円周を構成せよ．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/12.tex",
-      "source_blob_sha": "886274a0a5f7efeb420e81477e772bb05320e536",
-      "line_start": 25,
-      "line_end": 25,
+      "source_blob_sha": "732dc7f3428550c3f502228772fbfb8df5cc301f",
+      "line_start": 67,
+      "line_end": 67,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-Q-12.13",
@@ -2941,13 +2990,14 @@
       "statement_tex": "加群の押し出しを直和の剰余加群として明示せよ．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/12.tex",
-      "source_blob_sha": "886274a0a5f7efeb420e81477e772bb05320e536",
-      "line_start": 26,
-      "line_end": 26,
+      "source_blob_sha": "732dc7f3428550c3f502228772fbfb8df5cc301f",
+      "line_start": 68,
+      "line_end": 68,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-D-13.1",
@@ -2960,13 +3010,14 @@
       "statement_tex": "圏 $\\mathcal J$ から $\\mathcal C$ への関手 $F:\\mathcal J\\to\\mathcal C$ を図式という．$\\mathcal J$ は図式の形を表す．本稿では極限を扱う図式の添字圏 $\\mathcal J$ は小圏とする．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/13.tex",
-      "source_blob_sha": "9a7abfb997061d44eefb698992ab986f7d19a953",
+      "source_blob_sha": "102f1a258fd3c62ac4d4ebe8b1553bffac8def1e",
       "line_start": 2,
       "line_end": 2,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-D-13.2",
@@ -2976,16 +3027,17 @@
       "number": "13.2",
       "kind": "定義",
       "name": "図式 $F$ 上の錐とは，頂点 $L$ と射族 $\\lambda_j:L\\to F(j)$ であって，任意の射 $u:i\\to j$ について",
-      "statement_tex": "図式 $F$ 上の錐とは，頂点 $L$ と射族 $\\lambda_j:L\\to F(j)$ であって，任意の射 $u:i\\to j$ について\n\\[\n F(u)\\lambda_i=\\lambda_j\n\\]\nを満たすものをいう．定値関手 $\\Delta L$ から $F$ への自然変換と同じである．",
+      "statement_tex": "図式 $F$ 上の錐とは，頂点 $L$ と射族 $\\lambda_j:L\\to F(j)$ であって，任意の射 $u:i\\to j$ について\n\\[\n F(u)\\lambda_i=\\lambda_j\n\\]\nを満たすものをいう．定値関手 $\\Delta L$ から $F$ への自然変換と同じである．\n\\[\n\\begin{tikzcd}\n& L\\arrow[dl,\"\\lambda_i\"']\\arrow[dr,\"\\lambda_j\"] &\\\\ F(i)\\arrow[rr,\"F(u)\"'] && F(j)\n\\end{tikzcd}\n\\]\n錐の条件は任意の添字圏の射 $u:i\\to j$ についてこの三角形が可換であることである．頂点 $L$ から図式の全対象へ射が出ている．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/13.tex",
-      "source_blob_sha": "9a7abfb997061d44eefb698992ab986f7d19a953",
+      "source_blob_sha": "102f1a258fd3c62ac4d4ebe8b1553bffac8def1e",
       "line_start": 3,
-      "line_end": 7,
+      "line_end": 13,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 1
     },
     {
       "id": "CAT1-D-13.3",
@@ -2995,16 +3047,17 @@
       "number": "13.3",
       "kind": "定義",
       "name": "錐 $(L,\\lambda_j)$ が極限錐であるとは，任意の錐 $(X,x_j)$ に対して $\\lambda_j h=x_j$ を全 $j$ で満たす射 $h:X\\to L$ が一意に存在することをいう",
-      "statement_tex": "錐 $(L,\\lambda_j)$ が極限錐であるとは，任意の錐 $(X,x_j)$ に対して $\\lambda_j h=x_j$ を全 $j$ で満たす射 $h:X\\to L$ が一意に存在することをいう．頂点 $L$ を極限といい $\\lim F$ と書く．",
+      "statement_tex": "錐 $(L,\\lambda_j)$ が極限錐であるとは，任意の錐 $(X,x_j)$ に対して $\\lambda_j h=x_j$ を全 $j$ で満たす射 $h:X\\to L$ が一意に存在することをいう．頂点 $L$ を極限といい $\\lim F$ と書く．\n\\[\n\\begin{tikzcd}[row sep=large,column sep=large]\n& X\\arrow[d,dashed,\"\\exists!h\"]\\arrow[ddl,bend right=15,\"x_i\"']\\arrow[ddr,bend left=15,\"x_j\"] &\\\\ & L\\arrow[dl,\"\\lambda_i\"]\\arrow[dr,\"\\lambda_j\"'] &\\\\ F(i)\\arrow[rr,\"F(u)\"'] && F(j)\n\\end{tikzcd}\n\\]\n二つの錐の頂点を上下に置いた．任意の錐から極限錐へ，すべての三角形を可換にする射が一意に存在する．極限は個別の対象ではなく，射族を伴う普遍的な錐として考える．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/13.tex",
-      "source_blob_sha": "9a7abfb997061d44eefb698992ab986f7d19a953",
-      "line_start": 8,
-      "line_end": 8,
+      "source_blob_sha": "102f1a258fd3c62ac4d4ebe8b1553bffac8def1e",
+      "line_start": 15,
+      "line_end": 21,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 1
     },
     {
       "id": "CAT1-P-13.4",
@@ -3017,13 +3070,14 @@
       "statement_tex": "極限錐は存在すれば一意な錐同型を除いて一意である．また $a,b:X\\to L$ について $\\lambda_ja=\\lambda_jb$ が全 $j$ で成り立つなら $a=b$ である．",
       "proof_tex": "\\proofhead 第二の主張は任意の錐に対する射の一意性である．二つの極限錐を $(L,\\lambda_j),(M,\\mu_j)$ とすると一意な射 $a:L\\to M,b:M\\to L$ が $\\mu_ja=\\lambda_j,\\lambda_jb=\\mu_j$ を満たす．$\\lambda_jba=\\lambda_j$ から $ba=1_L$，同様に $ab=1_M$．\\proofend",
       "source_path": "lectures/CAT1/13.tex",
-      "source_blob_sha": "9a7abfb997061d44eefb698992ab986f7d19a953",
-      "line_start": 9,
-      "line_end": 10,
+      "source_blob_sha": "102f1a258fd3c62ac4d4ebe8b1553bffac8def1e",
+      "line_start": 23,
+      "line_end": 24,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-D-13.5",
@@ -3036,13 +3090,14 @@
       "statement_tex": "錐の射 $(X,x_j)\\to(Y,y_j)$ は $y_jh=x_j$ となる $h:X\\to Y$ とする．錐とこの射でできる圏を錐の圏という．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/13.tex",
-      "source_blob_sha": "9a7abfb997061d44eefb698992ab986f7d19a953",
-      "line_start": 11,
-      "line_end": 11,
+      "source_blob_sha": "102f1a258fd3c62ac4d4ebe8b1553bffac8def1e",
+      "line_start": 25,
+      "line_end": 25,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-P-13.6",
@@ -3055,13 +3110,14 @@
       "statement_tex": "極限錐であることは錐の圏の終対象であることと同値である．",
       "proof_tex": "\\proofhead 錐の射の合成は元の圏の合成で，$z_jkh=y_jh=x_j$ が成り立つ．恒等射も錐の射である．錐の圏における終対象の条件は，極限錐への射の存在と一意性そのものである．\\proofend",
       "source_path": "lectures/CAT1/13.tex",
-      "source_blob_sha": "9a7abfb997061d44eefb698992ab986f7d19a953",
-      "line_start": 12,
-      "line_end": 13,
+      "source_blob_sha": "102f1a258fd3c62ac4d4ebe8b1553bffac8def1e",
+      "line_start": 26,
+      "line_end": 27,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-D-13.7",
@@ -3071,16 +3127,17 @@
       "number": "13.7",
       "kind": "定義",
       "name": "図式 $F$ の余錐は射族 $\\iota_j:F(j)\\to Q$ で $\\iota_jF(u)=\\iota_i$ を満たすものである",
-      "statement_tex": "図式 $F$ の余錐は射族 $\\iota_j:F(j)\\to Q$ で $\\iota_jF(u)=\\iota_i$ を満たすものである．任意の余錐 $(Y,y_j)$ に対して $h\\iota_j=y_j$ なる $h:Q\\to Y$ が一意に存在するとき余極限錐といい，$Q=\\operatorname{colim}F$ と書く．",
+      "statement_tex": "図式 $F$ の余錐は射族 $\\iota_j:F(j)\\to Q$ で $\\iota_jF(u)=\\iota_i$ を満たすものである．任意の余錐 $(Y,y_j)$ に対して $h\\iota_j=y_j$ なる $h:Q\\to Y$ が一意に存在するとき余極限錐といい，$Q=\\operatorname{colim}F$ と書く．\n\\[\n\\begin{tikzcd}\nF(i)\\arrow[rr,\"F(u)\"]\\arrow[dr,\"\\iota_i\"]\\arrow[ddr,bend right=15,\"y_i\"'] && F(j)\\arrow[dl,\"\\iota_j\"']\\arrow[ddl,bend left=15,\"y_j\"]\\\\ & Q\\arrow[d,dashed,\"\\exists!h\"] &\\\\ & Y &\n\\end{tikzcd}\n\\]\n余錐では射が図式から頂点へ集まる．余極限では任意の余錐の頂点 $Y$ への射が一意に決まり，$h\\iota_i=y_i$ をすべての $i$ について要求する．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/13.tex",
-      "source_blob_sha": "9a7abfb997061d44eefb698992ab986f7d19a953",
-      "line_start": 14,
-      "line_end": 14,
+      "source_blob_sha": "102f1a258fd3c62ac4d4ebe8b1553bffac8def1e",
+      "line_start": 28,
+      "line_end": 34,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 1
     },
     {
       "id": "CAT1-W-13.8",
@@ -3093,13 +3150,14 @@
       "statement_tex": "空の圏からの図式の極限は終対象，余極限は始対象である．離散圏からの図式の極限は積，余極限は余積である．",
       "proof_tex": "\\solutionhead 空図式には錐の成分が存在しないので射の適合条件は空虚となる．離散図式では恒等射に対する適合条件しかないので，任意の射族が錐となる．従ってそれぞれの普遍性と一致する．\\proofend",
       "source_path": "lectures/CAT1/13.tex",
-      "source_blob_sha": "9a7abfb997061d44eefb698992ab986f7d19a953",
-      "line_start": 15,
-      "line_end": 16,
+      "source_blob_sha": "102f1a258fd3c62ac4d4ebe8b1553bffac8def1e",
+      "line_start": 36,
+      "line_end": 37,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-W-13.9",
@@ -3112,13 +3170,14 @@
       "statement_tex": "二つの平行射 $i\\rightrightarrows j$ を持つ形の図式の極限は等化子，余極限は余等化子である．$i\\to k\\leftarrow j$ の図式の極限は引き戻しである．",
       "proof_tex": "\\solutionhead 平行射 $f,g:F(i)\\to F(j)$ に対する錐は，$x_i:X\\to F(i)$ が $fx_i=gx_i$ を満たすことによって $x_j$ が一意に決まる．等化子の普遍性はこの条件と一致する．引き戻しについても $x_k=fx_i=gx_j$ であるから，錐のデータは二射の適合する組と同じである．\\proofend",
       "source_path": "lectures/CAT1/13.tex",
-      "source_blob_sha": "9a7abfb997061d44eefb698992ab986f7d19a953",
-      "line_start": 17,
-      "line_end": 18,
+      "source_blob_sha": "102f1a258fd3c62ac4d4ebe8b1553bffac8def1e",
+      "line_start": 38,
+      "line_end": 39,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-P-13.10",
@@ -3128,16 +3187,17 @@
       "number": "13.10",
       "kind": "命題",
       "name": "添字圏 $\\mathcal J$ に始対象 $i_0$ がある場合，任意の図式 $F$ の極限は $F(i_0)$ である",
-      "statement_tex": "添字圏 $\\mathcal J$ に始対象 $i_0$ がある場合，任意の図式 $F$ の極限は $F(i_0)$ である．双対的に終対象 $j_0$ がある場合，余極限は $F(j_0)$ である．",
+      "statement_tex": "添字圏 $\\mathcal J$ に始対象 $i_0$ がある場合，任意の図式 $F$ の極限は $F(i_0)$ である．双対的に終対象 $j_0$ がある場合，余極限は $F(j_0)$ である．\n\n\\[\n\\begin{tikzcd}\n& F(i_0)\\arrow[dl,\"F(u_j)\"']\\arrow[dr,\"F(u_k)\"] &\\\\ F(j)\\arrow[rr,\"F(v)\"'] && F(k)\n\\end{tikzcd}\n\\]\n始対象からの射の一意性 $vu_j=u_k$ によって三角形が可換となる．任意の錐の $i_0$ 成分だけから残りの成分が決まる．",
       "proof_tex": "\\proofhead $i_0$ から各 $j$ への一意な射を $u_j$ とする．任意の $v:j\\to k$ に対し $vu_j=u_k$ だから $\\lambda_j=F(u_j)$ は錐をなす．任意の錐 $(X,x_j)$ について $F(u_j)x_{i_0}=x_j$ であり，$u_{i_0}=1_{i_0}$ なので分解射は $x_{i_0}$ に限られる．余極限は双対である．\\proofend",
       "source_path": "lectures/CAT1/13.tex",
-      "source_blob_sha": "9a7abfb997061d44eefb698992ab986f7d19a953",
-      "line_start": 19,
-      "line_end": 20,
+      "source_blob_sha": "102f1a258fd3c62ac4d4ebe8b1553bffac8def1e",
+      "line_start": 40,
+      "line_end": 48,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 1
     },
     {
       "id": "CAT1-P-13.11",
@@ -3150,13 +3210,14 @@
       "statement_tex": "自然同型 $\\alpha:F\\cong G$ があれば，$F$ に極限が存在することと $G$ に極限が存在することは同値であり，極限の頂点は同型である．",
       "proof_tex": "\\proofhead $F$ 上の錐 $(X,x_j)$ に $(X,\\alpha_jx_j)$ を対応させる．自然性によって $G$ 上の錐になり，逆自然変換によって逆の操作を得る．錐の射はそのまま保たれるから終対象が移される．\\proofend",
       "source_path": "lectures/CAT1/13.tex",
-      "source_blob_sha": "9a7abfb997061d44eefb698992ab986f7d19a953",
-      "line_start": 21,
-      "line_end": 22,
+      "source_blob_sha": "102f1a258fd3c62ac4d4ebe8b1553bffac8def1e",
+      "line_start": 49,
+      "line_end": 50,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-Q-13.12",
@@ -3169,13 +3230,14 @@
       "statement_tex": "順序集合を圏と見たとき，図式の極限と余極限を順序の言葉で述べよ．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/13.tex",
-      "source_blob_sha": "9a7abfb997061d44eefb698992ab986f7d19a953",
-      "line_start": 23,
-      "line_end": 23,
+      "source_blob_sha": "102f1a258fd3c62ac4d4ebe8b1553bffac8def1e",
+      "line_start": 51,
+      "line_end": 51,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-Q-13.13",
@@ -3188,13 +3250,14 @@
       "statement_tex": "一つの射 $f:X\\to Y$ からなる図式の極限と余極限を求めよ．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/13.tex",
-      "source_blob_sha": "9a7abfb997061d44eefb698992ab986f7d19a953",
-      "line_start": 24,
-      "line_end": 24,
+      "source_blob_sha": "102f1a258fd3c62ac4d4ebe8b1553bffac8def1e",
+      "line_start": 52,
+      "line_end": 52,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-Q-13.14",
@@ -3207,13 +3270,14 @@
       "statement_tex": "余極限が余錐の圏の始対象となることを示せ．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/13.tex",
-      "source_blob_sha": "9a7abfb997061d44eefb698992ab986f7d19a953",
-      "line_start": 25,
-      "line_end": 25,
+      "source_blob_sha": "102f1a258fd3c62ac4d4ebe8b1553bffac8def1e",
+      "line_start": 53,
+      "line_end": 53,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-T-14.1",
@@ -3223,16 +3287,17 @@
       "number": "14.1",
       "kind": "定理",
       "name": "小圏 $\\mathcal J$ と図式 $F:\\mathcal J\\to\\mathcal C$ に対し，",
-      "statement_tex": "小圏 $\\mathcal J$ と図式 $F:\\mathcal J\\to\\mathcal C$ に対し，\n\\[\n P=\\prod_{i\\in\\operatorname{Ob}\\mathcal J}F(i),\\qquad\n Q=\\prod_{u:i\\to j\\ \\text{in }\\mathcal J}F(j)\n\\]\nが存在し，後述する二射 $s,t:P\\to Q$ の等化子が存在するなら，$F$ は極限を持つ．",
+      "statement_tex": "小圏 $\\mathcal J$ と図式 $F:\\mathcal J\\to\\mathcal C$ に対し，\n\\[\n P=\\prod_{i\\in\\operatorname{Ob}\\mathcal J}F(i),\\qquad\n Q=\\prod_{u:i\\to j\\ \\text{in }\\mathcal J}F(j)\n\\]\nが存在し，後述する二射 $s,t:P\\to Q$ の等化子が存在するなら，$F$ は極限を持つ．\n\n\\[\n\\begin{tikzcd}[column sep=large]\nP\\arrow[r,shift left,\"s\"]\\arrow[r,shift right,\"t\"']\\arrow[d,\"p_i\"']\\arrow[dr,\"p_j\" description] & Q\\arrow[d,\"q_u\"]\\\\ F(i)\\arrow[r,\"F(u)\"'] & F(j)\n\\end{tikzcd}\n\\]\n各射 $u:i\\to j$ について $q_us=F(u)p_i$ と $q_ut=p_j$ である．ここでは正方形全体が最初から可換であるとは限らない．$s,t$ の等化子を取ることで，すべての $u$ に関する錐条件を同時に課す．\n\n\\[\n\\begin{tikzcd}\n& X\\arrow[d,\"h\"]\\arrow[dl,dashed,\"\\exists! k\"'] &\\\\ L\\arrow[r,\"e\",tail] & P\\arrow[r,shift left,\"s\"]\\arrow[r,shift right,\"t\"'] & Q\n\\end{tikzcd}\n\\]\n任意の錐から積への射 $h$ を作ると $sh=th$ が成立する．従って等化子の普遍性により $k$ が得られる．$p_i e k=x_i$ が要求される極限の分解条件である．",
       "proof_tex": "\\proofhead $P$ の射影を $p_i$，$Q$ の射影を $q_u$ とする．積の普遍性によって\n\\[\n q_us=F(u)p_i,\\qquad q_ut=p_j\\quad (u:i\\to j)\n\\]\nを満たす $s,t$ が存在する．その等化子 $e:L\\to P$ を取る．$\\lambda_i=p_ie$ とすれば\n\\[\n F(u)\\lambda_i=q_use=q_ute=\\lambda_j\n\\]\nなので $(L,\\lambda_i)$ は錐である．任意の錐 $(X,x_i)$ から積の普遍性で $h:X\\to P,\\ p_ih=x_i$ を得る．各 $u:i\\to j$ について $q_ush=F(u)x_i=x_j=q_uth$ であるから，積への射の一意性により $sh=th$．等化子の普遍性から $ek=h$ となる $k:X\\to L$ が一意に存在し，$\\lambda_ik=x_i$ を満たす．逆に $\\lambda_ik'=x_i$ なら $p_iek'=x_i=p_ih$ なので $ek'=h$，従って $k'=k$．これが極限の普遍性である．\\proofend",
       "source_path": "lectures/CAT1/14.tex",
-      "source_blob_sha": "b75358ae30d055036269434a5ab052706486c65e",
+      "source_blob_sha": "6914cb16dec24cd0a8a3883b1aa198396274f4d8",
       "line_start": 2,
-      "line_end": 16,
+      "line_end": 30,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 2
     },
     {
       "id": "CAT1-C-14.2",
@@ -3245,13 +3310,14 @@
       "statement_tex": "任意の小さい添字集合に対する積とすべての等化子が存在する圏は，すべての小図式の極限を持つ．双対的に任意の小余積と余等化子が存在すればすべての小余極限が存在する．",
       "proof_tex": "\\proofhead 前の定理と双対原理による．小圏という仮定は対象と射による二つの添字が集合であるために必要である．\\proofend",
       "source_path": "lectures/CAT1/14.tex",
-      "source_blob_sha": "b75358ae30d055036269434a5ab052706486c65e",
-      "line_start": 17,
-      "line_end": 18,
+      "source_blob_sha": "6914cb16dec24cd0a8a3883b1aa198396274f4d8",
+      "line_start": 31,
+      "line_end": 32,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-D-14.3",
@@ -3264,13 +3330,14 @@
       "statement_tex": "全ての対象・射の集まりが有限である圏を有限圏と呼ぶ．有限圏を添字とする図式の極限を有限極限という．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/14.tex",
-      "source_blob_sha": "b75358ae30d055036269434a5ab052706486c65e",
-      "line_start": 19,
-      "line_end": 19,
+      "source_blob_sha": "6914cb16dec24cd0a8a3883b1aa198396274f4d8",
+      "line_start": 33,
+      "line_end": 33,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-C-14.4",
@@ -3283,13 +3350,14 @@
       "statement_tex": "終対象，二項積および等化子が存在すれば有限極限が存在する．逆も成り立つ．",
       "proof_tex": "\\proofhead 空積は終対象であり，二項積を帰納的に組み合わせるとすべての有限積を構成できる．有限図式に対して前の定理の二つの積は有限積なので極限が存在する．逆は終対象，二項積，等化子をそれぞれ有限形の図式の極限として実現すればよい．\\proofend",
       "source_path": "lectures/CAT1/14.tex",
-      "source_blob_sha": "b75358ae30d055036269434a5ab052706486c65e",
-      "line_start": 20,
-      "line_end": 21,
+      "source_blob_sha": "6914cb16dec24cd0a8a3883b1aa198396274f4d8",
+      "line_start": 34,
+      "line_end": 35,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-P-14.5",
@@ -3299,16 +3367,17 @@
       "number": "14.5",
       "kind": "命題",
       "name": "終対象と引き戻しが存在する圏は有限極限を持つ",
-      "statement_tex": "終対象と引き戻しが存在する圏は有限極限を持つ．",
+      "statement_tex": "終対象と引き戻しが存在する圏は有限極限を持つ．\n\n\\[\n\\begin{tikzcd}\nE\\arrow[r,\"e\"]\\arrow[d,\"h\"'] & X\\arrow[d,\"\\langle f,g\\rangle\"]\\\\ Y\\arrow[r,\"\\Delta\"'] & Y\\times Y\n\\end{tikzcd}\n\\]\n対角射 $\\Delta$ の二成分は恒等射である．この正方形が引き戻しなら二射影との合成を比較して $fe=h=ge$ が従う．従って引き戻しによって等化子を構成できる．",
       "proof_tex": "\\proofhead 終対象への二射の引き戻しは積なので二項積が存在する．$f,g:X\\to Y$ に対し $\\langle f,g\\rangle:X\\to Y\\times Y$ と対角射 $\\Delta:Y\\to Y\\times Y$ の引き戻しを取る．射影 $e:E\\to X,h:E\\to Y$ は $\\langle f,g\\rangle e=\\Delta h$ より $fe=ge=h$ を満たす．任意の $a:W\\to X$ が $fa=ga$ を満たせば組 $(a,fa)$ が適合し，引き戻しに一意に分解される．従って $e$ は等化子である．前の系を適用する．\\proofend",
       "source_path": "lectures/CAT1/14.tex",
-      "source_blob_sha": "b75358ae30d055036269434a5ab052706486c65e",
-      "line_start": 22,
-      "line_end": 23,
+      "source_blob_sha": "6914cb16dec24cd0a8a3883b1aa198396274f4d8",
+      "line_start": 36,
+      "line_end": 44,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 1
     },
     {
       "id": "CAT1-T-14.6",
@@ -3318,16 +3387,17 @@
       "number": "14.6",
       "kind": "定理",
       "name": "双対的に図式 $F$ の余極限は",
-      "statement_tex": "双対的に図式 $F$ の余極限は\n\\[\n \\coprod_{u:i\\to j} F(i)\n \\ \\rightrightarrows\\\n \\coprod_{i\\in\\operatorname{Ob}\\mathcal J}F(i)\n\\]\nの二射の余等化子として構成できる（これらの余積・余等化子が存在すると仮定する）．",
+      "statement_tex": "双対的に図式 $F$ の余極限は\n\\[\n \\coprod_{u:i\\to j} F(i)\n \\ \\rightrightarrows\\\n \\coprod_{i\\in\\operatorname{Ob}\\mathcal J}F(i)\n\\]\nの二射の余等化子として構成できる（これらの余積・余等化子が存在すると仮定する）．\n\n\\[\n\\begin{tikzcd}[column sep=large]\n\\coprod_{u:i\\to j}F(i)\\arrow[r,shift left,\"s\"]\\arrow[r,shift right,\"t\"'] & \\coprod_iF(i)\\arrow[r,\"q\",two heads] & Q\n\\end{tikzcd}\n\\]\n二つの射は各成分でそれぞれ $\\iota_i$ と $\\iota_jF(u)$ である．余等化子 $q$ がすべての添字圏の射に対する適合条件を一度に課し，余極限を与える．",
       "proof_tex": "\\proofhead 二射を，$u:i\\to j$ に対応する成分上でそれぞれ $\\iota_i$ と $\\iota_jF(u)$ と定める．余等化子 $q$ を取れば $q\\iota_i=q\\iota_jF(u)$ によって余錐となる．任意の余錐から余積の普遍性で射を作ると，適合条件により二射を余等化する．余等化子の普遍性で一意に分解される．\\proofend",
       "source_path": "lectures/CAT1/14.tex",
-      "source_blob_sha": "b75358ae30d055036269434a5ab052706486c65e",
-      "line_start": 24,
-      "line_end": 31,
+      "source_blob_sha": "6914cb16dec24cd0a8a3883b1aa198396274f4d8",
+      "line_start": 45,
+      "line_end": 59,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 1
     },
     {
       "id": "CAT1-W-14.7",
@@ -3340,13 +3410,14 @@
       "statement_tex": "集合値の図式 $F:\\mathcal J\\to\\mathbf{Set}$ の極限は適合する元の族全体\n\\[\n \\left\\{(x_i)\\in\\prod_i F(i):F(u)(x_i)=x_j\n     \\text{ for all }u:i\\to j\\right\\}\n\\]\nである．余極限は非交和 $\\coprod_iF(i)$ において $(i,x)\\sim(j,F(u)(x))$ で生成される同値関係による商である．",
       "proof_tex": "\\solutionhead 等化子・余等化子の集合における記述を前の二定理に適用する．射影と商写像から普遍性が得られるので，集合の圏は全小極限・全小余極限を持つ．\\proofend",
       "source_path": "lectures/CAT1/14.tex",
-      "source_blob_sha": "b75358ae30d055036269434a5ab052706486c65e",
-      "line_start": 32,
-      "line_end": 38,
+      "source_blob_sha": "6914cb16dec24cd0a8a3883b1aa198396274f4d8",
+      "line_start": 60,
+      "line_end": 66,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-Q-14.8",
@@ -3359,13 +3430,14 @@
       "statement_tex": "有限個の元からなる対象集合を持っても射の集合が無限となる圏の例を挙げよ．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/14.tex",
-      "source_blob_sha": "b75358ae30d055036269434a5ab052706486c65e",
-      "line_start": 39,
-      "line_end": 39,
+      "source_blob_sha": "6914cb16dec24cd0a8a3883b1aa198396274f4d8",
+      "line_start": 67,
+      "line_end": 67,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-Q-14.9",
@@ -3378,13 +3450,14 @@
       "statement_tex": "引き戻しと終対象による有限極限の構成を双対化せよ．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/14.tex",
-      "source_blob_sha": "b75358ae30d055036269434a5ab052706486c65e",
-      "line_start": 40,
-      "line_end": 40,
+      "source_blob_sha": "6914cb16dec24cd0a8a3883b1aa198396274f4d8",
+      "line_start": 68,
+      "line_end": 68,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-Q-14.10",
@@ -3397,13 +3470,14 @@
       "statement_tex": "任意の環 $R$ の加群の圏が小極限と小余極限を持つことを，積・等化子と余積・余等化子から証明せよ．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/14.tex",
-      "source_blob_sha": "b75358ae30d055036269434a5ab052706486c65e",
-      "line_start": 41,
-      "line_end": 41,
+      "source_blob_sha": "6914cb16dec24cd0a8a3883b1aa198396274f4d8",
+      "line_start": 69,
+      "line_end": 69,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-D-15.1",
@@ -3416,13 +3490,14 @@
       "statement_tex": "関手 $G:\\mathcal C\\to\\mathcal D$ が図式 $F$ の極限を保存するとは，任意の極限錐 $(L,\\lambda_j)$ に対して $(G(L),G(\\lambda_j))$ が図式 $GF$ の極限錐となることをいう．余極限の保存も双対的に定義する．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/15.tex",
-      "source_blob_sha": "a93e9d179078b052a5adb8f9eaffe91db5c1e8a5",
+      "source_blob_sha": "3e7cdabe05ecfab307cf74c2a190b8d695bf9a47",
       "line_start": 2,
       "line_end": 2,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-P-15.2",
@@ -3432,16 +3507,17 @@
       "number": "15.2",
       "kind": "命題",
       "name": "$F$ と $GF$ の極限が存在するとき，一意な比較射",
-      "statement_tex": "$F$ と $GF$ の極限が存在するとき，一意な比較射\n\\[\n G(\\lim F)\\longrightarrow \\lim(GF)\n\\]\nが存在する．この射が同型であることと $G$ が $F$ の極限を保存することは同値である．",
+      "statement_tex": "$F$ と $GF$ の極限が存在するとき，一意な比較射\n\\[\n G(\\lim F)\\longrightarrow \\lim(GF)\n\\]\nが存在する．この射が同型であることと $G$ が $F$ の極限を保存することは同値である．\n\n\\[\n\\begin{tikzcd}\nG(L)\\arrow[rr,dashed,\"c\"]\\arrow[dr,\"G(\\lambda_j)\"'] && M\\arrow[dl,\"\\mu_j\"]\\\\ & GF(j) &\n\\end{tikzcd}\n\\]\n$L$ は $F$ の極限，$M$ は $GF$ の極限とする．像の錐が存在するだけで比較射 $c$ は一意に決まる．$c$ が同型かどうかが極限保存の判定となる．",
       "proof_tex": "\\proofhead $G$ は合成を保つので極限錐の像は錐である．$GF$ の極限の普遍性により比較射を得る．像が極限なら両方が同じ図式の極限であるから比較射は同型．逆に比較射が同型ならその逆に極限への分解射を合成すれば像の錐の普遍性を得る．\\proofend",
       "source_path": "lectures/CAT1/15.tex",
-      "source_blob_sha": "a93e9d179078b052a5adb8f9eaffe91db5c1e8a5",
+      "source_blob_sha": "3e7cdabe05ecfab307cf74c2a190b8d695bf9a47",
       "line_start": 3,
-      "line_end": 8,
+      "line_end": 15,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 1
     },
     {
       "id": "CAT1-P-15.3",
@@ -3451,16 +3527,17 @@
       "number": "15.3",
       "kind": "命題",
       "name": "圏同値を与える関手は存在する極限と余極限を保存する",
-      "statement_tex": "圏同値を与える関手は存在する極限と余極限を保存する．",
+      "statement_tex": "圏同値を与える関手は存在する極限と余極限を保存する．\n\n\\[\n\\begin{tikzcd}\nGX\\arrow[r,\"G(x_j)\"]\\arrow[d,\"v\"',\"\\sim\"] & GF(j)\\\\ Y\\arrow[ur,\"y_j\"'] &\n\\end{tikzcd}\n\\]\n値域圏の任意の錐を，本質的全射性で像の対象 $GX$ に移し，充満忠実性で各成分 $x_j$ をもとの圏に戻す．この操作により元の極限の普遍性を適用できる．",
       "proof_tex": "\\proofhead $G:\\mathcal C\\to\\mathcal D$ が圏同値で $(L,\\lambda_j)$ が $F$ の極限錐とする．任意の $GF$ 上の錐 $(Y,y_j)$ を取り，本質的全射性から同型 $v:G(X)\\to Y$ を選ぶ．充満忠実性から $y_jv=G(x_j)$ となる $x_j:X\\to F(j)$ が一意に存在する．各 $u:i\\to j$ について $G(F(u)x_i)=G(x_j)$ なので $x_j$ は錐の条件を満たす．普遍性から $h:X\\to L$ を取り $G(h)v^{-1}:Y\\to G(L)$ が要求される射となる．他の分解射があれば $v$ で前合成して充満忠実性で戻せば同じ $h$ になる．余極限については双対原理を用いる．\\proofend",
       "source_path": "lectures/CAT1/15.tex",
-      "source_blob_sha": "a93e9d179078b052a5adb8f9eaffe91db5c1e8a5",
-      "line_start": 9,
-      "line_end": 10,
+      "source_blob_sha": "3e7cdabe05ecfab307cf74c2a190b8d695bf9a47",
+      "line_start": 16,
+      "line_end": 24,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 1
     },
     {
       "id": "CAT1-P-15.4",
@@ -3473,13 +3550,14 @@
       "statement_tex": "群の台集合関手 $U:\\mathbf{Grp}\\to\\mathbf{Set}$ はすべての小極限を保存する．加群の台集合関手も同様である．",
       "proof_tex": "\\proofhead 群の図式の適合する元の族は直積群の部分群である．実際，$F(u)(x_i)=x_j,F(u)(y_i)=y_j$ なら準同型性により $F(u)(x_iy_i^{-1})=x_jy_j^{-1}$．射影は準同型であり，適合する準同型の族は積への準同型を与えて部分群へ値域制限できる．従ってこの部分群が極限である．その台集合は前回の集合極限と一致する．加群については和とスカラー倍に対して同じ計算を行う．\\proofend",
       "source_path": "lectures/CAT1/15.tex",
-      "source_blob_sha": "a93e9d179078b052a5adb8f9eaffe91db5c1e8a5",
-      "line_start": 11,
-      "line_end": 12,
+      "source_blob_sha": "3e7cdabe05ecfab307cf74c2a190b8d695bf9a47",
+      "line_start": 25,
+      "line_end": 26,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-P-15.5",
@@ -3492,15 +3570,16 @@
       "statement_tex": "位相空間の台集合関手は小極限と小余極限を保存する．",
       "proof_tex": "\\proofhead 小極限は集合極限に積空間からの部分空間位相を入れて得る．適合する連続写像の族から積への連続写像が得られ，像が部分空間に含まれるため値域制限も連続となる．小余極限は集合余極限に位相的直和からの商位相を入れて得る．余錐からの連続写像の存在は直和位相と商位相の普遍性（TOP-T-8.3）による．\\proofend",
       "source_path": "lectures/CAT1/15.tex",
-      "source_blob_sha": "a93e9d179078b052a5adb8f9eaffe91db5c1e8a5",
-      "line_start": 13,
-      "line_end": 14,
+      "source_blob_sha": "3e7cdabe05ecfab307cf74c2a190b8d695bf9a47",
+      "line_start": 27,
+      "line_end": 28,
       "explicit_prior_knowledge_ids": [
         "TOP-T-8.3"
       ],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-W-15.6",
@@ -3513,13 +3592,14 @@
       "statement_tex": "可換群の台集合関手は二項余積を保存しない．",
       "proof_tex": "\\solutionhead 二つの自明群の余積は自明群であり，台集合は一点集合である．一方，二つの一点集合の余積は二点集合である．従って比較射は同型でない．極限保存と余極限保存を区別する必要がある．\\proofend",
       "source_path": "lectures/CAT1/15.tex",
-      "source_blob_sha": "a93e9d179078b052a5adb8f9eaffe91db5c1e8a5",
-      "line_start": 15,
-      "line_end": 16,
+      "source_blob_sha": "3e7cdabe05ecfab307cf74c2a190b8d695bf9a47",
+      "line_start": 29,
+      "line_end": 30,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-P-15.7",
@@ -3532,13 +3612,14 @@
       "statement_tex": "関手 $G$ が対象・射で添字付けられた二つの積および等化子を保存するならば，第14回の構成による図式の極限を保存する．",
       "proof_tex": "\\proofhead $G(P),G(Q)$ はそれぞれ $GF$ の対象および射で添字付けられた積となる．$G(s),G(t)$ は射影に対し第14回の特徴付けを満たす．$G(e)$ が等化子であることを仮定すれば，第14回の定理により $G(L)$ と $G(p_i e)$ が $GF$ の極限錐を与える．\\proofend",
       "source_path": "lectures/CAT1/15.tex",
-      "source_blob_sha": "a93e9d179078b052a5adb8f9eaffe91db5c1e8a5",
-      "line_start": 17,
-      "line_end": 18,
+      "source_blob_sha": "3e7cdabe05ecfab307cf74c2a190b8d695bf9a47",
+      "line_start": 31,
+      "line_end": 32,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-W-15.8",
@@ -3548,16 +3629,17 @@
       "number": "15.8",
       "kind": "例題",
       "name": "射の列 $X_0\\to X_1\\to X_2\\to\\cdots$ が図式を定めるとき，集合の場合の余極限は各 $x\\in X_n$ とその後続の像を同一視した集合である",
-      "statement_tex": "射の列 $X_0\\to X_1\\to X_2\\to\\cdots$ が図式を定めるとき，集合の場合の余極限は各 $x\\in X_n$ とその後続の像を同一視した集合である．すべてが包含写像なら通常の合併である．",
+      "statement_tex": "射の列 $X_0\\to X_1\\to X_2\\to\\cdots$ が図式を定めるとき，集合の場合の余極限は各 $x\\in X_n$ とその後続の像を同一視した集合である．すべてが包含写像なら通常の合併である．\n\n\\[\n\\begin{tikzcd}\nX_0\\arrow[r]\\arrow[dr,\"\\iota_0\"'] & X_1\\arrow[r]\\arrow[d,\"\\iota_1\"] & X_2\\arrow[dl,\"\\iota_2\"]\\arrow[r] & \\cdots\\\\ & Q &&\n\\end{tikzcd}\n\\]\n順方向の列に対する余極限では各段階の元を一つの対象へ送る．射を一段たどった像と元は同じ余極限の元として扱う．",
       "proof_tex": "\\solutionhead 第14回の商構成を用いる．包含の列の場合，異なる段階の元が同じ元となることは，十分後の集合の中で同じ元となることと同値である．従って余極限の類を合併の元に送る写像は全単射となる．\\proofend",
       "source_path": "lectures/CAT1/15.tex",
-      "source_blob_sha": "a93e9d179078b052a5adb8f9eaffe91db5c1e8a5",
-      "line_start": 19,
-      "line_end": 20,
+      "source_blob_sha": "3e7cdabe05ecfab307cf74c2a190b8d695bf9a47",
+      "line_start": 33,
+      "line_end": 41,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 1
     },
     {
       "id": "CAT1-W-15.9",
@@ -3567,16 +3649,17 @@
       "number": "15.9",
       "kind": "例題",
       "name": "剰余準同型 $\\mathbb Z/p^{n+1}\\mathbb Z\\to\\mathbb Z/p^n\\mathbb Z$ ($n\\ge1$) の逆向き列の極限は，適合する剰余類列の加群（環）である",
-      "statement_tex": "剰余準同型 $\\mathbb Z/p^{n+1}\\mathbb Z\\to\\mathbb Z/p^n\\mathbb Z$ ($n\\ge1$) の逆向き列の極限は，適合する剰余類列の加群（環）である．",
+      "statement_tex": "剰余準同型 $\\mathbb Z/p^{n+1}\\mathbb Z\\to\\mathbb Z/p^n\\mathbb Z$ ($n\\ge1$) の逆向き列の極限は，適合する剰余類列の加群（環）である．\n\n\\[\n\\begin{tikzcd}[column sep=large]\n& L\\arrow[dl,\"p_1\"']\\arrow[d,\"p_2\"]\\arrow[dr,\"p_3\"] &\\\\ \\mathbb Z/p\\mathbb Z & \\mathbb Z/p^2\\mathbb Z\\arrow[l] & \\mathbb Z/p^3\\mathbb Z\\arrow[l]\n\\end{tikzcd}\n\\]\n逆方向の列では上の錐条件が $p_n$ による剰余類の整合性を意味する．列の元を有限段階に切り取る写像が射影になる．",
       "proof_tex": "\\solutionhead 元を $(a_n)_{n\\ge1}$ で $a_{n+1}\\equiv a_n\\pmod{p^n}$ となるものとする．和と積は成分ごとに定義できる．各射影は環準同型で，適合する射の族は成分ごとの写像に一意にまとめられる．これは $p$ 進整数環の構成である．ここではその完備性などを仮定しない．\\proofend",
       "source_path": "lectures/CAT1/15.tex",
-      "source_blob_sha": "a93e9d179078b052a5adb8f9eaffe91db5c1e8a5",
-      "line_start": 21,
-      "line_end": 22,
+      "source_blob_sha": "3e7cdabe05ecfab307cf74c2a190b8d695bf9a47",
+      "line_start": 42,
+      "line_end": 50,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 1
     },
     {
       "id": "CAT1-Q-15.10",
@@ -3589,13 +3672,14 @@
       "statement_tex": "極限を保存する関手の合成も極限を保存することを示せ．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/15.tex",
-      "source_blob_sha": "a93e9d179078b052a5adb8f9eaffe91db5c1e8a5",
-      "line_start": 23,
-      "line_end": 23,
+      "source_blob_sha": "3e7cdabe05ecfab307cf74c2a190b8d695bf9a47",
+      "line_start": 51,
+      "line_end": 51,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-Q-15.11",
@@ -3608,13 +3692,14 @@
       "statement_tex": "関手 $G$ が終対象・二項積・等化子を保存すれば有限極限を保存することを示せ．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/15.tex",
-      "source_blob_sha": "a93e9d179078b052a5adb8f9eaffe91db5c1e8a5",
-      "line_start": 24,
-      "line_end": 24,
+      "source_blob_sha": "3e7cdabe05ecfab307cf74c2a190b8d695bf9a47",
+      "line_start": 52,
+      "line_end": 52,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     },
     {
       "id": "CAT1-Q-15.12",
@@ -3627,13 +3712,14 @@
       "statement_tex": "集合の反変冪集合関手が非交和を積に送ることを示せ．",
       "proof_tex": null,
       "source_path": "lectures/CAT1/15.tex",
-      "source_blob_sha": "a93e9d179078b052a5adb8f9eaffe91db5c1e8a5",
-      "line_start": 25,
-      "line_end": 25,
+      "source_blob_sha": "3e7cdabe05ecfab307cf74c2a190b8d695bf9a47",
+      "line_start": 53,
+      "line_end": 53,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
-      "formal_status": "not_run"
+      "formal_status": "not_run",
+      "diagram_count": 0
     }
   ],
   "prerequisites": [
@@ -3727,8 +3813,8 @@
       "CategoryTheory.Limits.preservesLimit_of_preservesEqualizers_and_product"
     ]
   },
-  "notes": "回別の実ソース候補。全項目の個別対応と意味・再帰的依存監査は未完。Leanコード先行5宣言は未実行。",
-  "pdf_review": {
+  "notes": "第2稿・図式増補確認版。全181 ID維持、全15回63項目72図式。主要論証は初稿のMac Lane実本文および固定版Mathlib 27実ソースの比較を基礎に図式化。全項目の独立意味・証明依存照合・Lean実行は未完。",
+  "previous_pdf_review": {
     "status": "initial_pdf_built_below_standard_length",
     "source_commit": "5d2d77664e4b8dca3caff032c2a18dfb87536729",
     "run_id": 48901406363,
@@ -3739,5 +3825,7 @@
     "paper": "A4",
     "bytes": 248196,
     "notes": "Three pLaTeX passes, Harano Aji Japanese fonts embedded. All font rows emb yes. No Overfull/Underfull, missing character or undefined reference matches in final log. All 20 pages viewed in contact sheets. Downloaded artifact PDF and 16 source blob hashes match repository and ledger. Below required 30–60 pages; not a completed course. Individual semantic and dependency audit, Lean execution, independent review pending."
-  }
+  },
+  "diagram_count": 72,
+  "diagram_item_count": 63
 }
