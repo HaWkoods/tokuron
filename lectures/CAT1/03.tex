@@ -6,14 +6,14 @@
 とし，合成の順序を反転して定めた圏である．$\mathcal C$ の射 $f:X\to Y$ に対応する双対圏の射を $f^{\mathrm{op}}:Y\to X$ と書く．
 \[
 \begin{tikzcd}
-X\arrow[r,"f"] & Y\arrow[r,"g"] & Z
+X\arrow[r,"f"{] & Y\arrow[r,}"g"] & Z
 \end{tikzcd}
 \]
 もとの圏の合成を双対圏では次のように読む．
 
 \[
 \begin{tikzcd}
-X & Y\arrow[l,"f^{\mathrm{op}}"'] & Z\arrow[l,"g^{\mathrm{op}}"']
+X & Y\arrow[l,"f^{\mathrm{op}}"{'] & Z\arrow[l,}"g^{\mathrm{op}}"']
 \end{tikzcd}
 \]
 双対では $Z$ から $X$ へ向かう合成 $f^{\mathrm{op}}g^{\mathrm{op}}$ が定義される．射の向きだけでなく，始域・終域および合成の順序も反転する．
@@ -40,7 +40,7 @@ X & Y\arrow[l,"f^{\mathrm{op}}"'] & Z\arrow[l,"g^{\mathrm{op}}"']
 \statement{定義}{}圏 $\mathcal C,\mathcal D$ の積圏は対象を組 $(X,Y)$ とし，射を組 $(f,g):(X,Y)\to(X',Y')$ とする．合成と恒等射を成分ごとに定める．
 \[
 \begin{tikzcd}
-(X,Y)\arrow[r,"(f,g)"] & (X',Y')\arrow[r,"(f',g')"] & (X'',Y'')
+(X,Y)\arrow[r,"{(f,g)}"] & (X',Y')\arrow[r,"{(f',g')}"] & (X'',Y'')
 \end{tikzcd}
 \]
 合成は $(f'f,g'g)$ であり，第一成分の圏と第二成分の圏で独立に計算する．これは圏の積であって，圏内の対象の積（第10回）とは異なる．

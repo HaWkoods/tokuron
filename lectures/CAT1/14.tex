@@ -8,14 +8,14 @@
 
 \[
 \begin{tikzcd}[column sep=large]
-P\arrow[r,shift left,"s"]\arrow[r,shift right,"t"']\arrow[d,"p_i"']\arrow[dr,"p_j" description] & Q\arrow[d,"q_u"]\\ F(i)\arrow[r,"F(u)"'] & F(j)
+P\arrow[r,shift left,"s"{]\arrow[r,shift right,}"t"{']\arrow[d,}"p_i"{']\arrow[dr,}"p_j"{ description] & Q\arrow[d,}"q_u"{]\\ F(i)\arrow[r,}"F(u)"'] & F(j)
 \end{tikzcd}
 \]
 各射 $u:i\to j$ について $q_us=F(u)p_i$ と $q_ut=p_j$ である．ここでは正方形全体が最初から可換であるとは限らない．$s,t$ の等化子を取ることで，すべての $u$ に関する錐条件を同時に課す．
 
 \[
 \begin{tikzcd}
-& X\arrow[d,"h"]\arrow[dl,dashed,"\exists! k"'] &\\ L\arrow[r,"e",tail] & P\arrow[r,shift left,"s"]\arrow[r,shift right,"t"'] & Q
+& X\arrow[d,"h"{]\arrow[dl,dashed,}"\exists! k"{'] &\\ L\arrow[r,}"e"{,tail] & P\arrow[r,shift left,}"s"{]\arrow[r,shift right,}"t"'] & Q
 \end{tikzcd}
 \]
 任意の錐から積への射 $h$ を作ると $sh=th$ が成立する．従って等化子の普遍性により $k$ が得られる．$p_i e k=x_i$ が要求される極限の分解条件である．
@@ -37,7 +37,7 @@ P\arrow[r,shift left,"s"]\arrow[r,shift right,"t"']\arrow[d,"p_i"']\arrow[dr,"p_
 
 \[
 \begin{tikzcd}
-E\arrow[r,"e"]\arrow[d,"h"'] & X\arrow[d,"\langle f,g\rangle"]\\ Y\arrow[r,"\Delta"'] & Y\times Y
+E\arrow[r,"e"{]\arrow[d,}"h"{'] & X\arrow[d,}"\langle f,g\rangle"{]\\ Y\arrow[r,}"\Delta"'] & Y\times Y
 \end{tikzcd}
 \]
 対角射 $\Delta$ の二成分は恒等射である．この正方形が引き戻しなら二射影との合成を比較して $fe=h=ge$ が従う．従って引き戻しによって等化子を構成できる．
@@ -52,7 +52,7 @@ E\arrow[r,"e"]\arrow[d,"h"'] & X\arrow[d,"\langle f,g\rangle"]\\ Y\arrow[r,"\Del
 
 \[
 \begin{tikzcd}[column sep=large]
-\coprod_{u:i\to j}F(i)\arrow[r,shift left,"s"]\arrow[r,shift right,"t"'] & \coprod_iF(i)\arrow[r,"q",two heads] & Q
+\coprod_{u:i\to j}F(i)\arrow[r,shift left,"s"{]\arrow[r,shift right,}"t"{'] & \coprod_iF(i)\arrow[r,}"q",two heads] & Q
 \end{tikzcd}
 \]
 二つの射は各成分でそれぞれ $\iota_i$ と $\iota_jF(u)$ である．余等化子 $q$ がすべての添字圏の射に対する適合条件を一度に課し，余極限を与える．
