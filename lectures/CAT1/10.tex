@@ -1,20 +1,55 @@
 \lecture{始対象・終対象・積と余積}
 \statement{定義}{}すべての対象 $X$ から一意な射 $X\to T$ が存在するとき $T$ を終対象という．すべての $X$ へ一意な射 $I\to X$ が存在するとき $I$ を始対象という．両者を兼ねる対象を零対象という．
 \statement{命題}{}終対象（始対象）は存在すれば一意な同型を除いて一意である．
+
+\[
+\begin{tikzcd}
+T\arrow[r,"f",shift left]\arrow[loop left,"1_T"] & T'\arrow[l,"g",shift left]\arrow[loop right,"1_{T'}"]
+\end{tikzcd}
+\]
+終対象間の射は一意なので二つの往復の射は恒等射に一致する．始対象については同じ図式の矢印を逆向きに読む．
 \proofhead 二つの終対象 $T,T'$ に一意な射 $f:T\to T',g:T'\to T$ が存在する．$gf$ は $T\to T$ の射なので恒等射と等しい．同様に $fg=1_{T'}$．始対象については双対原理を使う．\proofend
 \statement{例題}{}$\mathbf{Set}$ の始対象は空集合，終対象は一点集合．$\mathbf{Grp}$ と $R$ 加群の圏では自明群と零加群が零対象である．$\mathbf{Ring}$ では整数環が始対象であり，零環を許す場合には零環が終対象である．
 \solutionhead 空集合からの写像は一意で，一点集合への写像も一意である．群・加群の単位元・零元による射は一意である．単位元を保つ環準同型 $\mathbb Z\to R$ は $n\mapsto n1_R$ に限られ，零環への写像も一意である．\proofend
 \statement{定義}{}対象族 $(X_i)_{i\in I}$ の積は対象 $P$ と射 $p_i:P\to X_i$ であって，任意の対象 $Z$ と射族 $f_i:Z\to X_i$ に対し $p_i f=f_i$ を全 $i$ で満たす $f:Z\to P$ が一意に存在するものをいう．$P=\prod_i X_i$，$f=\langle f_i\rangle$ と書く．
+\[
+\begin{tikzcd}
+& Z\arrow[dl,"f_1"']\arrow[d,dashed,"\exists! f"]\arrow[dr,"f_2"] &\\ X_1 & P\arrow[l,"p_1"]\arrow[r,"p_2"'] & X_2
+\end{tikzcd}
+\]
+二項積の場合を描いた．任意の頂点 $Z$ からの二射を与えたとき，両三角形を可換にする破線が一意に存在する．一般の添字族ではこの条件をすべての $i$ に要求する．
+
 \statement{命題}{}積への射は各射影との合成で一意に定まる．二つの積 $(P,p_i),(Q,q_i)$ は一意な射影保存同型によって結ばれる．
+
+\[
+\begin{tikzcd}
+& P\arrow[dl,"p_1"']\arrow[d,dashed,"u"]\arrow[dr,"p_2"] &\\ X_1 & Q\arrow[l,"q_1"]\arrow[r,"q_2"'] & X_2
+\end{tikzcd}
+\]
+比較射 $u$ は $Q$ の積の普遍性によって決まる．逆向きに同じ構成を行えば，二つの射影と可換な比較同型を得る．
 \proofhead 第一の主張は普遍性の一意性部分である．第二について $q_i u=p_i,p_i v=q_i$ となる $u:P\to Q,v:Q\to P$ を取る．$p_i vu=p_i$ なので $vu=1_P$．同様に $uv=1_Q$．\proofend
 \statement{例題}{}$\mathbf{Set}$ では集合の直積が圏論的積である（SET-T-8.6）．$\mathbf{Grp}$ では成分ごとに積を入れた直積群，$\mathbf{Top}$ では積位相を入れた直積が積である（TOP-T-7.3）．
 \solutionhead 群の場合，準同型の族 $f_i:G\to G_i$ から $g\mapsto(f_i(g))_i$ を作ると成分ごとの計算により準同型である．位相空間の場合，積位相の普遍性により各成分が連続なら組の写像は連続である．いずれも集合の写像として一意性が従う．\proofend
 \statement{定義}{}余積は積の双対である．対象 $Q$ と射 $\iota_i:X_i\to Q$ が，任意の $g_i:X_i\to Z$ に対し $g\iota_i=g_i$ となる $g:Q\to Z$ を一意に定める．$Q=\coprod_i X_i$ と書く．
+\[
+\begin{tikzcd}
+X_1\arrow[r,"\iota_1"]\arrow[dr,"g_1"'] & Q\arrow[d,dashed,"\exists!g"] & X_2\arrow[l,"\iota_2"']\arrow[dl,"g_2"]\\ & Z &
+\end{tikzcd}
+\]
+余積では射が積の場合とすべて逆向きである．任意の行き先 $Z$ への射族が与えられたとき，$Q$ からの一意な射が決まる．
+
 \statement{例題}{}集合の余積は添字付き非交和，$R$ 加群の余積は直和（RING-D-11.1），位相空間の余積は位相的直和である．
 \solutionhead 非交和では $g(i,x)=g_i(x)$ と定めればよい．加群の場合は有限台の組 $(x_i)$ を $\sum_i g_i(x_i)$ へ送る．位相的直和では各成分への制限が連続であることが写像の連続性の条件となる．よって各場合に普遍性を満たす．\proofend
 \statement{命題}{}有限個の積が存在すれば二項積は結合律・交換律を標準同型の意味で満たす．空積は終対象，空余積は始対象に一致する．
 \proofhead $(X\times Y)\times Z$ からの三射影を考える．任意の三つの射をまず最初の二つ，次に最後の一つと組にすれば，一意にこの対象へ写る．従って $X\times(Y\times Z)$ と同じ普遍性を満たす．交換律も添字の交換から得られる．空族に対する射の条件は空虚なので空積は任意の対象から一意な射を受け取る．\proofend
 \statement{命題}{}積を各対象族に対して選べば，$X_i\to Y_i$ の族から射 $\prod_iX_i\to\prod_iY_i$ が一意に誘導され，積は関手となる．
+
+\[
+\begin{tikzcd}
+\prod_iX_i\arrow[r,dashed,"\prod_i f_i"]\arrow[d,"p_i"'] & \prod_iY_i\arrow[d,"q_i"]\\ X_i\arrow[r,"f_i"'] & Y_i
+\end{tikzcd}
+\]
+各 $i$ に対する正方形の可換性が積の射を特徴付ける．合成の保存は二つの正方形をつないだ長方形の可換性から従う．
 \proofhead 各射影 $p_i$ と与えられた射 $f_i$ の合成 $f_ip_i$ を積の普遍性に適用する．合成の保存は各射影との合成を比較して一意性を使う．恒等射も同じ理由で保存される．\proofend
 \statement{問}{}半順序集合の圏の始・終対象と積・余積を順序論の言葉で記述せよ．
 \statement{問}{}有限個の加群の直積と直和が同型であることを示せ．無限族について反例を挙げよ．

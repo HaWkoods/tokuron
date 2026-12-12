@@ -5,6 +5,20 @@
  Q=\prod_{u:i\to j\ \text{in }\mathcal J}F(j)
 \]
 が存在し，後述する二射 $s,t:P\to Q$ の等化子が存在するなら，$F$ は極限を持つ．
+
+\[
+\begin{tikzcd}[column sep=large]
+P\arrow[r,shift left,"s"]\arrow[r,shift right,"t"']\arrow[d,"p_i"']\arrow[dr,"p_j" description] & Q\arrow[d,"q_u"]\\ F(i)\arrow[r,"F(u)"'] & F(j)
+\end{tikzcd}
+\]
+各射 $u:i\to j$ について $q_us=F(u)p_i$ と $q_ut=p_j$ である．ここでは正方形全体が最初から可換であるとは限らない．$s,t$ の等化子を取ることで，すべての $u$ に関する錐条件を同時に課す．
+
+\[
+\begin{tikzcd}
+& X\arrow[d,"h"]\arrow[dl,dashed,"\exists! k"'] &\\ L\arrow[r,"e",tail] & P\arrow[r,shift left,"s"]\arrow[r,shift right,"t"'] & Q
+\end{tikzcd}
+\]
+任意の錐から積への射 $h$ を作ると $sh=th$ が成立する．従って等化子の普遍性により $k$ が得られる．$p_i e k=x_i$ が要求される極限の分解条件である．
 \proofhead $P$ の射影を $p_i$，$Q$ の射影を $q_u$ とする．積の普遍性によって
 \[
  q_us=F(u)p_i,\qquad q_ut=p_j\quad (u:i\to j)
@@ -20,6 +34,13 @@
 \statement{系}{}終対象，二項積および等化子が存在すれば有限極限が存在する．逆も成り立つ．
 \proofhead 空積は終対象であり，二項積を帰納的に組み合わせるとすべての有限積を構成できる．有限図式に対して前の定理の二つの積は有限積なので極限が存在する．逆は終対象，二項積，等化子をそれぞれ有限形の図式の極限として実現すればよい．\proofend
 \statement{命題}{}終対象と引き戻しが存在する圏は有限極限を持つ．
+
+\[
+\begin{tikzcd}
+E\arrow[r,"e"]\arrow[d,"h"'] & X\arrow[d,"\langle f,g\rangle"]\\ Y\arrow[r,"\Delta"'] & Y\times Y
+\end{tikzcd}
+\]
+対角射 $\Delta$ の二成分は恒等射である．この正方形が引き戻しなら二射影との合成を比較して $fe=h=ge$ が従う．従って引き戻しによって等化子を構成できる．
 \proofhead 終対象への二射の引き戻しは積なので二項積が存在する．$f,g:X\to Y$ に対し $\langle f,g\rangle:X\to Y\times Y$ と対角射 $\Delta:Y\to Y\times Y$ の引き戻しを取る．射影 $e:E\to X,h:E\to Y$ は $\langle f,g\rangle e=\Delta h$ より $fe=ge=h$ を満たす．任意の $a:W\to X$ が $fa=ga$ を満たせば組 $(a,fa)$ が適合し，引き戻しに一意に分解される．従って $e$ は等化子である．前の系を適用する．\proofend
 \statement{定理}{}双対的に図式 $F$ の余極限は
 \[
@@ -28,6 +49,13 @@
  \coprod_{i\in\operatorname{Ob}\mathcal J}F(i)
 \]
 の二射の余等化子として構成できる（これらの余積・余等化子が存在すると仮定する）．
+
+\[
+\begin{tikzcd}[column sep=large]
+\coprod_{u:i\to j}F(i)\arrow[r,shift left,"s"]\arrow[r,shift right,"t"'] & \coprod_iF(i)\arrow[r,"q",two heads] & Q
+\end{tikzcd}
+\]
+二つの射は各成分でそれぞれ $\iota_i$ と $\iota_jF(u)$ である．余等化子 $q$ がすべての添字圏の射に対する適合条件を一度に課し，余極限を与える．
 \proofhead 二射を，$u:i\to j$ に対応する成分上でそれぞれ $\iota_i$ と $\iota_jF(u)$ と定める．余等化子 $q$ を取れば $q\iota_i=q\iota_jF(u)$ によって余錐となる．任意の余錐から余積の普遍性で射を作ると，適合条件により二射を余等化する．余等化子の普遍性で一意に分解される．\proofend
 \statement{例題}{}集合値の図式 $F:\mathcal J\to\mathbf{Set}$ の極限は適合する元の族全体
 \[

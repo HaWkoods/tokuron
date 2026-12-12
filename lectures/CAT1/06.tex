@@ -3,6 +3,13 @@
 \proofhead 射の合成と恒等射は第5回の命題によって定める．自然変換は各対象での射の直積の部分集合なので，対象集合が小さければ射の集まりは集合となる．\proofend
 \statement{定義}{}関手圏における同型を自然同型という．第5回の命題より自然変換が自然同型であることと，各成分が同型であることは同値である．
 \statement{命題}{}関手 $K:\mathcal B\to\mathcal C$ と自然変換 $\eta:F\Rightarrow G$ に対し，$(\eta K)_X=\eta_{K(X)}$ は自然変換 $FK\Rightarrow GK$ である．関手 $L:\mathcal D\to\mathcal E$ に対し，$(L\eta)_X=L(\eta_X)$ は自然変換 $LF\Rightarrow LG$ である．
+
+\[
+\begin{tikzcd}
+F(KX)\arrow[r,"F(Kf)"]\arrow[d,"\eta_{KX}"'] & F(KY)\arrow[d,"\eta_{KY}"]\\ G(KX)\arrow[r,"G(Kf)"'] & G(KY)
+\end{tikzcd}
+\]
+前合成は自然性の正方形を $K$ の像の射に限定する操作である．後合成では正方形の全対象・全射に $L$ を適用する．
 \proofhead 前者は $K(f)$ に対する自然性である．後者は $\eta$ の自然性の等式に $L$ を適用し，合成の保存を使えばよい．いずれの操作も自然変換の縦合成と恒等自然変換を保存する．\proofend
 \statement{命題}{（自然変換の横合成）}$F,G:\mathcal C\to\mathcal D$，$H,K:\mathcal D\to\mathcal E$ とし，$\alpha:F\Rightarrow G,\beta:H\Rightarrow K$ とする．
 \[
@@ -10,6 +17,13 @@
                  =K(\alpha_X)\beta_{F(X)}
 \]
 と定めると $HF\Rightarrow KG$ の自然変換になる．
+
+\[
+\begin{tikzcd}
+HFX\arrow[r,"H(\alpha_X)"]\arrow[d,"\beta_{FX}"'] & HGX\arrow[d,"\beta_{GX}"]\\ KFX\arrow[r,"K(\alpha_X)"'] & KGX
+\end{tikzcd}
+\]
+横合成の成分は左上から右下への合成である．自然性によって二経路が一致するため，二通りの定義が同じ射になる．
 \proofhead 二式の一致は $\alpha_X$ に関する $\beta$ の自然性である．$H\alpha:HF\Rightarrow HG$ と $\beta G:HG\Rightarrow KG$ は前の命題により自然変換であり，その縦合成が所要のものとなる．\proofend
 \statement{命題}{（交換律）}$\alpha:F\Rightarrow G,\alpha':G\Rightarrow J$ および $\beta:H\Rightarrow K,\beta':K\Rightarrow L$ に対して
 \[
@@ -17,6 +31,13 @@
    =(\beta'*\alpha')(\beta*\alpha)
 \]
 である．
+
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+HFX\arrow[r,"H\alpha_X"]\arrow[d,"\beta_{FX}"'] & HGX\arrow[r,"H\alpha'_X"]\arrow[d,"\beta_{GX}"'] & HJX\arrow[d,"\beta_{JX}"]\\ KFX\arrow[r,"K\alpha_X"]\arrow[d,"\beta'_{FX}"'] & KGX\arrow[r,"K\alpha'_X"]\arrow[d,"\beta'_{GX}"'] & KJX\arrow[d,"\beta'_{JX}"]\\ LFX\arrow[r,"L\alpha_X"'] & LGX\arrow[r,"L\alpha'_X"'] & LJX
+\end{tikzcd}
+\]
+四つの小正方形はすべて自然性によって可換である．外側をたどる方法と，対角に沿って二つの横合成を行う方法が同じ射になることが交換律の意味である．
 \proofhead 右辺の $X$ 成分は
 $\beta'_{JX}K(\alpha'_X)\beta_{GX}H(\alpha_X)$ である．$\beta$ の自然性から $K(\alpha'_X)\beta_{GX}=\beta_{JX}H(\alpha'_X)$．従って右辺は $\beta'_{JX}\beta_{JX}H(\alpha'_X\alpha_X)$ となり，左辺と一致する．\proofend
 \statement{例題}{}有限次元線形空間の圏において恒等関手と二重双対関手は自然同型である．

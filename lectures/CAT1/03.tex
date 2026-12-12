@@ -4,6 +4,20 @@
  \mathcal C^{\mathrm{op}}(X,Y)=\mathcal C(Y,X)
 \]
 とし，合成の順序を反転して定めた圏である．$\mathcal C$ の射 $f:X\to Y$ に対応する双対圏の射を $f^{\mathrm{op}}:Y\to X$ と書く．
+\[
+\begin{tikzcd}
+X\arrow[r,"f"] & Y\arrow[r,"g"] & Z
+\end{tikzcd}
+\]
+もとの圏の合成を双対圏では次のように読む．
+
+\[
+\begin{tikzcd}
+X & Y\arrow[l,"f^{\mathrm{op}}"'] & Z\arrow[l,"g^{\mathrm{op}}"']
+\end{tikzcd}
+\]
+双対では $Z$ から $X$ へ向かう合成 $f^{\mathrm{op}}g^{\mathrm{op}}$ が定義される．射の向きだけでなく，始域・終域および合成の順序も反転する．
+
 \statement{命題}{}双対圏は圏をなす．$(gf)^{\mathrm{op}}=f^{\mathrm{op}}g^{\mathrm{op}}$，$(1_X)^{\mathrm{op}}=1_X$ であり，二重の双対を取ればもとの圏と同一視できる．
 \proofhead 双対での合成の結合律はもとの合成の結合律を逆順に読んだものになる．恒等射の左単位律と右単位律が交換する．二重に反転すると始域・終域および合成順序が元に戻る．\proofend
 \statement{定理}{（双対原理）}圏の公理のみから導いた一般的な主張は，すべての射の向きと合成の順序を逆にした主張も成り立つ．
@@ -11,12 +25,26 @@
 \statement{系}{}$f$ がモノ射であることと $f^{\mathrm{op}}$ がエピ射であることは同値である．同型性は双対化で保存される．
 \proofhead 左消去律を逆順に読めば右消去律になる．逆射の二つの条件は順序を反転してもともに成立する．\proofend
 \statement{定義}{}部分圏 $\mathcal A\subset\mathcal C$ は対象と射の部分集まりで，恒等射と合成について閉じているものをいう．任意の $X,Y\in\mathcal A$ について $\mathcal A(X,Y)=\mathcal C(X,Y)$ なら充満部分圏という．
+\[
+\begin{tikzcd}
+\mathcal A(X,Y)\arrow[r,hook] & \mathcal C(X,Y)
+\end{tikzcd}
+\]
+部分圏では左の射集合は右の部分集合である．充満性は，選んだ対象間の射を一つも取り除かないという条件である．対象の選択と射の選択を区別する．
+
 \statement{例題}{}有限群の圏は $\mathbf{Grp}$ の充満部分圏である．群を対象，同型射だけを射とする圏は部分圏だが充満とは限らない．
 \solutionhead 有限群同士の準同型をすべて含むので前者は充満である．後者は同型の合成と恒等射で閉じているが，自明準同型などの非同型射を除いている．\proofend
 \statement{定義}{}すべての射が同型である圏を亜群という．圏 $\mathcal C$ の対象をすべて取り，同型射だけを残した部分圏を $\mathcal C$ の core と呼ぶ．
 \statement{命題}{}亜群では任意の射がモノ射かつエピ射である．一対象の亜群は群と同一視できる．
 \proofhead 同型射の消去律を用いる．一対象では合成が群の積，恒等射が単位元，逆射が逆元を与える．\proofend
 \statement{定義}{}圏 $\mathcal C,\mathcal D$ の積圏は対象を組 $(X,Y)$ とし，射を組 $(f,g):(X,Y)\to(X',Y')$ とする．合成と恒等射を成分ごとに定める．
+\[
+\begin{tikzcd}
+(X,Y)\arrow[r,"(f,g)"] & (X',Y')\arrow[r,"(f',g')"] & (X'',Y'')
+\end{tikzcd}
+\]
+合成は $(f'f,g'g)$ であり，第一成分の圏と第二成分の圏で独立に計算する．これは圏の積であって，圏内の対象の積（第10回）とは異なる．
+
 \statement{命題}{}積圏における同型射は各成分が同型射である射である．
 \proofhead $(f,g)$ の逆射が $(a,b)$ なら $af=1,fa=1,bg=1,gb=1$．逆に各成分の逆射を組にすればよい．\proofend
 \statement{問}{}半順序集合の双対圏が逆順序の圏に一致することを示せ．

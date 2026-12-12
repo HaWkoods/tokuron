@@ -1,5 +1,12 @@
 \lecture{引き戻しと押し出し}
 \statement{定義}{}二射 $f:X\to Z,g:Y\to Z$ の引き戻しとは，対象 $P$ と射 $p:P\to X,q:P\to Y$ で $fp=gq$ を満たし，任意の $a:W\to X,b:W\to Y$ で $fa=gb$ となる組に対し，$pu=a,qu=b$ を満たす $u:W\to P$ が一意に存在するものをいう．$P=X\times_ZY$ と記す．
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+W\arrow[drr,bend left=12,"a"]\arrow[ddr,bend right=12,"b"']\arrow[dr,dashed,"\exists!u" description] &&\\ & P\arrow[r,"p"]\arrow[d,"q"'] & X\arrow[d,"f"]\\ & Y\arrow[r,"g"'] & Z
+\end{tikzcd}
+\]
+右下の正方形が可換で，かつ左上の任意の適合する組 $a,b$ に対し破線 $u$ が一意に存在するとき，引き戻しである．正方形の可換性だけでは引き戻しを特徴付けられない．
+
 \statement{命題}{}引き戻しは存在すれば一意な両射影保存同型を除いて一意である．
 \proofhead 二つの引き戻しの射影をそれぞれ他方の普遍性に適用する．得られる二つの比較射の両合成は射影との合成が恒等射のものと等しいから，一意性より恒等射となる．\proofend
 \statement{例題}{}集合の引き戻しは
@@ -9,15 +16,50 @@
 である．
 \solutionhead 条件 $fa=gb$ は $w\mapsto(a(w),b(w))$ の値が上の部分集合に入ることを意味する．その二成分は $a,b$ なので，集合の積の一意性よりこの写像は一意である．同じ構成は群・加群・位相空間にも適用でき，それぞれ部分群・部分加群・部分空間として構成される．\proofend
 \statement{命題}{}$g$ がモノ射なら引き戻し射影 $p$ もモノ射である．$g$ が同型射なら $p$ も同型射である．
+
+\[
+\begin{tikzcd}
+P\arrow[r,"p",tail]\arrow[d,"q"'] & X\arrow[d,"f"]\\ Y\arrow[r,"g"',tail] & Z
+\end{tikzcd}
+\]
+下段の $g$ がモノ射なら上段の $p$ もモノ射になる．証明では $p$ との合成が一致する二射を取り，下段の消去律で $q$ との合成も一致させる．
 \proofhead $pa=pb$ とすると $gqa=fpa=fpb=gqb$ である．$g$ がモノ射なので $qa=qb$，引き戻しの一意性から $a=b$．$g$ が同型なら $(1_X,g^{-1}f)$ に対する普遍射 $u:X\to P$ が存在する．$pu=1_X$，$p$ はモノ射なので $up=1_P$ も従う．\proofend
 \statement{命題}{}射 $f:X\to Z$ がモノ射であることと，$(X,1_X,1_X)$ が $f,f$ の引き戻しであることは同値である．
+
+\[
+\begin{tikzcd}
+X\arrow[r,"1_X"]\arrow[d,"1_X"'] & X\arrow[d,"f"]\\ X\arrow[r,"f"'] & Z
+\end{tikzcd}
+\]
+この図式は任意の $f$ で可換だが，引き戻しになるのは $f$ がモノ射の場合に限る．従って引き戻し性は可換性より強い条件である．
 \proofhead $fa=fb$ のとき $a=b$ となるなら，$u=a=b$ が一意な分解である．逆に分解 $u$ の存在は $a=u=b$ を意味する．\proofend
 \statement{命題}{}二つの隣接する可換正方形のうち右側が引き戻しであるとする．このとき左側が引き戻しであることと外側の長方形が引き戻しであることは同値である．
+
+\[
+\begin{tikzcd}
+A\arrow[r]\arrow[d] & B\arrow[r]\arrow[d] & C\arrow[d]\\ D\arrow[r] & E\arrow[r] & F
+\end{tikzcd}
+\]
+二正方形を横につないだ図式である．右側が引き戻しという仮定の下では，左側の引き戻し性を外側の長方形の引き戻し性に置き換えられる．
 \proofhead 上段 $A\to B\to C$，下段 $D\to E\to F$ の図式を考える．右側と左側が引き戻しなら，$W\to C,W\to D$ の適合する組をまず $W\to C,W\to E$ として右側へ分解し，次に $W\to B,W\to D$ として左側へ分解する．各段階の一意性から外側の普遍性を得る．逆に右側と外側が引き戻しなら，適合する $W\to B,W\to D$ の組は外側に対する組を与えるので $W\to A$ を一意に得る．その $B$ への合成は，右側の引き戻しの一意性により初めに与えた $W\to B$ と等しい．\proofend
 \statement{定義}{}射 $f:Z\to X,g:Z\to Y$ の押し出しとは引き戻しの双対である．対象 $Q$ と射 $i:X\to Q,j:Y\to Q$ で $if=jg$ かつ，$af=bg$ となる任意の $a:X\to W,b:Y\to W$ に対して $ui=a,uj=b$ となる $u:Q\to W$ が一意に存在するものをいう．
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+Z\arrow[r,"f"]\arrow[d,"g"'] & X\arrow[d,"i"]\arrow[ddr,bend left=12,"a"] &\\ Y\arrow[r,"j"']\arrow[drr,bend right=12,"b"'] & Q\arrow[dr,dashed,"\exists!u" description] &\\ && W
+\end{tikzcd}
+\]
+押し出しは引き戻しの双対である．適合条件は $af=bg$ であり，破線は $ui=a,uj=b$ を満たすよう一意に決まる．
+
 \statement{例題}{}集合の押し出しは非交和 $X\amalg Y$ を，$f(z)$ と $g(z)$ を同一視する生成同値関係で割った商集合である．
 \solutionhead $a,b$ は余積の普遍性から非交和の写像を定める．適合条件は生成同値関係上で値が等しくなる条件である．従って商を通じて一意に分解される．位相空間ではこの商に商位相を入れれば同じ普遍性を得る．\proofend
 \statement{命題}{}二項積と等化子を持つ圏では任意の引き戻しが存在する．
+
+\[
+\begin{tikzcd}
+P\arrow[r,"e",tail]\arrow[dr,bend right=14,"p_Ye"']\arrow[rr,bend left=15,"p_Xe"] & X\times Y\arrow[r,"p_X"]\arrow[d,"p_Y"'] & X\arrow[d,"f"]\\ & Y\arrow[r,"g"'] & Z
+\end{tikzcd}
+\]
+等化子 $e$ の条件 $fp_Xe=gp_Ye$ が引き戻しの可換性を与える．任意の適合する組はまず積にまとめられ，次に等化子へ分解される．
 \proofhead $p_X,p_Y$ を $X\times Y$ の射影とする．$fp_X,gp_Y:X\times Y\to Z$ の等化子 $e:P\to X\times Y$ を取る．$p_Xe,p_Ye$ は適合する．適合する任意の $(a,b)$ は積への射 $\langle a,b\rangle$ を与え，これは二射を等化するので一意に $e$ を通じて分解する．\proofend
 \statement{系}{}二項余積と余等化子を持つ圏では押し出しが存在する．終対象 $T$ が存在する場合 $X\to T\leftarrow Y$ の引き戻しは積である．
 \proofhead 第一は双対原理による．第二は $W\to T$ が一意なので任意の二射が引き戻しの適合条件を満たすことによる．\proofend

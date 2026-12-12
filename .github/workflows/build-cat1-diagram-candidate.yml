@@ -1,0 +1,63 @@
+name: Build CAT1 diagram candidate
+on:
+  push:
+    branches: [draft/cat1-002]
+    paths: ['.github/workflows/build-cat1-diagram-candidate.yml','lectures/CAT1/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    if: github.ref == 'refs/heads/draft/cat1-002'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install TeX
+        run: |
+          sudo apt-get update -o Dir::Etc::sourcelist="sources.list.d/ubuntu.sources" -o Dir::Etc::sourceparts="-"
+          sudo apt-get install -y --no-install-recommends texlive-lang-japanese texlive-latex-extra texlive-pictures texlive-fonts-recommended poppler-utils lmodern fonts-ipafont
+      - name: Build and inspect
+        run: |
+          set -euo pipefail
+          mkdir -p build
+          (
+            cd lectures/CAT1
+            for pass in 1 2 3; do
+              platex -kanji=utf8 -interaction=nonstopmode -halt-on-error main.tex
+            done
+            if kpsewhich ptex-haranoaji.map >/dev/null && kpsewhich HaranoAjiMincho-Regular.otf >/dev/null; then
+              dvipdfmx -f ptex-haranoaji.map -o ../../build/CAT1.pdf main.dvi
+            else
+              dvipdfmx -f ptex-ipa.map -o ../../build/CAT1.pdf main.dvi
+            fi
+          )
+          mkdir -p build/CAT1-review
+          pdfinfo build/CAT1.pdf | tee build/CAT1-review/pdfinfo.txt
+          pdffonts build/CAT1.pdf | tee build/CAT1-review/fonts.txt
+          cp lectures/CAT1/main.log lectures/CAT1/main.toc build/CAT1-review/
+          pdftotext -layout build/CAT1.pdf build/CAT1-review/text.txt
+          git hash-object build/CAT1.pdf | tee build/CAT1-review/pdf-blob.txt
+          if grep -Ei 'undefined references|undefined citations|Reference .* undefined|Citation .* undefined|Missing character' lectures/CAT1/main.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CAT1-revision-002-diagrams-review
+          path: |
+            build/CAT1.pdf
+            build/CAT1-review/
+            lectures/CAT1/*.tex
+            tex/tokuron-*.tex
+          if-no-files-found: error
+      - name: Save unpublished candidate
+        run: |
+          mkdir -p verification/pdf-candidates
+          cp build/CAT1.pdf verification/pdf-candidates/CAT1-revision-002-diagrams.pdf
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add verification/pdf-candidates/CAT1-revision-002-diagrams.pdf
+          git diff --cached --quiet && exit 0
+          git commit -m 'Save unpublished CAT1 draft PDF'
+          git fetch origin draft/cat1-002
+          git diff --quiet "$GITHUB_SHA" origin/draft/cat1-002 -- lectures/CAT1 tex scripts/build-pdf.sh
+          git rebase origin/draft/cat1-002
+          git push origin HEAD:draft/cat1-002

@@ -1,8 +1,22 @@
 \lecture{等化子と余等化子}
 \statement{定義}{}二つの射 $f,g:X\to Y$ の等化子とは，射 $e:E\to X$ で $fe=ge$ を満たし，$fh=gh$ となる任意の $h:Z\to X$ に対し，$ek=h$ となる射 $k:Z\to E$ が一意に存在するものをいう．
+\[
+\begin{tikzcd}
+& Z\arrow[d,"h"]\arrow[dl,dashed,"\exists! k"'] &\\ E\arrow[r,"e",tail] & X\arrow[r,shift left,"f"]\arrow[r,shift right,"g"'] & Y
+\end{tikzcd}
+\]
+条件 $fh=gh$ を満たす $h$ のみが対象となる．破線 $k$ は左側の三角形を可換にする唯一の射である．右側の二射は $fe=ge$ を満たす．
+
 \statement{命題}{}等化子はモノ射であり，等化子の対象と射は一意な同型を除いて一意である．
 \proofhead $ea=eb$ とすると $a,b$ は同じ射 $ea$ の等化子を通じた分解なので $a=b$．二つの等化子 $e,e'$ に互いの普遍性を適用して比較射を作れば，その両合成は一意性によって恒等射となる．\proofend
 \statement{定義}{}二射 $f,g:X\to Y$ の余等化子とは，射 $q:Y\to Q$ で $qf=qg$ を満たし，$hf=hg$ となる任意の $h:Y\to Z$ に対し $kq=h$ となる $k:Q\to Z$ が一意に存在するものをいう．双対原理によって余等化子はエピ射である．
+\[
+\begin{tikzcd}
+X\arrow[r,shift left,"f"]\arrow[r,shift right,"g"'] & Y\arrow[r,"q",two heads]\arrow[d,"h"'] & Q\arrow[dl,dashed,"\exists! k"]\\ & Z &
+\end{tikzcd}
+\]
+条件 $hf=hg$ を満たす射 $h$ は余等化子 $q$ を一意に通る．等化子の図式を反転した形である．
+
 \statement{例題}{}$\mathbf{Set}$ における等化子は $E=\{x\in X:f(x)=g(x)\}$ の包含である．余等化子は $f(x)\sim g(x)$ をすべて満たす最小同値関係による商集合である．
 \solutionhead $h$ の像が $E$ に含まれることと $fh=gh$ は同値である．余等化子の場合，$hf=hg$ なら $h$ の値が等しいという同値関係が生成関係を含む．従って $h$ は各同値類上一定であり，商集合の写像へ一意に降りる（SET-D-9.1，SET-D-9.3）．\proofend
 \statement{例題}{}群準同型 $f,g:G\to H$ の等化子は部分群 $\{x:f(x)=g(x)\}$，余等化子は
@@ -16,9 +30,16 @@
 \statement{命題}{}零対象 $0$ を持つ圏では，任意の $X,Y$ の間に $X\to0\to Y$ なる零射 $0_{X,Y}$ が存在し，任意の射との合成も零射となる．
 \proofhead $0$ を経由する二つの射は各々一意である．零射に前合成すれば零対象への一意な射が得られ，後合成すれば零対象からの一意な射が得られる．\proofend
 \statement{定義}{}零射を持つ圏において射 $f:X\to Y$ と零射 $0_{X,Y}$ の等化子を $f$ の核，余等化子を余核という．
+\[
+\begin{tikzcd}
+K\arrow[r,"k",tail] & X\arrow[r,shift left,"f"]\arrow[r,shift right,"0"'] & Y\arrow[r,"q",two heads] & Q
+\end{tikzcd}
+\]
+左側の $k$ は核，右側の $q$ は余核である．核は $fk=0$ を満たす射に対する普遍性，余核は $qf=0$ を満たす射に対する普遍性を持つ．両方が存在することは一般の零射を持つ圏では保証されない．
+
 \statement{例題}{}$R$ 加群の圏において核と余核は通常の $\ker f\hookrightarrow X$ と $Y\twoheadrightarrow Y/\operatorname{im}f$ である．
 \solutionhead 核は $f$ が零となる元からなる部分加群であり，射 $h$ に対して $fh=0$ は像が核に含まれることを意味する．余核は $hf=0$ と $\operatorname{im}f\subset\ker h$ の同値性と剰余加群の普遍性による．\proofend
-\statement{命題}{}射 $f:X\to Y$ の余等化子 $q:Y\to Q$ をとる議論において，$f,g$ が等しい場合，余等化子は恒等射 $1_Y$ でよい．同様に等化子は $1_X$ でよい．
+\statement{命題}{}二射 $f,g:X\to Y$ が等しい場合，余等化子は恒等射 $1_Y$ でよい．同様に等化子は $1_X$ でよい．
 \proofhead $hf=hg$ は任意の $h$ で成立するから，$h$ の恒等射による分解が一意である．\proofend
 \statement{問}{}加群準同型 $f,g$ の等化子と余等化子を $f-g$ の核と余核で表せ．
 \statement{問}{}等化子が同型であることと $f=g$ が同値であることを示せ．

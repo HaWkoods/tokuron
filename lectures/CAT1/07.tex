@@ -4,12 +4,40 @@
  F_{X,Y}:\mathcal C(X,Y)\longrightarrow\mathcal D(FX,FY)
 \]
 が全射であること，忠実であるとは単射であることをいう．充満かつ忠実な関手を充満忠実と呼ぶ．$\mathcal D$ の各対象がある $F(X)$ と同型である場合，本質的全射という．
+\[
+\begin{tikzcd}
+\mathcal C(X,Y)\arrow[r,"F_{X,Y}"] & \mathcal D(FX,FY)
+\end{tikzcd}
+\]
+この射集合の写像が単射なら忠実，全射なら充満である．本質的全射はこれとは別に，値域圏の対象が像の対象と同型になることを要求する．
+
 \statement{命題}{}忠実な関手はモノ射性・エピ射性を反映する．充満忠実な関手は同型射を反映し，$FX\cong FY$ なら $X\cong Y$ である．
 \proofhead $F(f)$ がモノ射で $fa=fb$ なら $F(f)F(a)=F(f)F(b)$ より $F(a)=F(b)$，忠実性から $a=b$．エピ射も同様．同型 $u:FX\to FY$ と逆射を充満性によって $f:X\to Y,g:Y\to X$ に持ち上げると，忠実性から $gf=1_X,fg=1_Y$ を得る．特に $u=F(f)$ の場合も同じ議論による．\proofend
 \statement{例題}{}忘却関手 $\mathbf{Grp}\to\mathbf{Set}$ は忠実だが充満でない．有限群の圏から $\mathbf{Grp}$ への包含は充満忠実だが本質的全射でない．
 \solutionhead 忘却関手は異なる準同型を区別するが，単位元を非単位元に送る集合写像を像に持たない．有限群の包含は射集合を変えず，無限群は有限群と同型にならない．\proofend
 \statement{定義}{}関手 $F:\mathcal C\to\mathcal D$ が圏同値を与えるとは，関手 $G:\mathcal D\to\mathcal C$ と自然同型 $1_\mathcal C\cong GF,\ FG\cong1_\mathcal D$ が存在することをいう．このとき $\mathcal C\simeq\mathcal D$ と書く．
+\[
+\begin{tikzcd}
+\mathcal C\arrow[r,bend left=17,"F"] & \mathcal D\arrow[l,bend left=17,"G"]
+\end{tikzcd}
+\]
+一般に $GF$ や $FG$ は恒等関手と等しくなくてよい．自然同型が存在することが圏同値の条件である．
+
 \statement{定理}{}関手 $F$ が圏同値を与えるための必要十分条件は，充満忠実かつ本質的全射であることである（対象ごとの代表と同型を選択できるサイズで考える）．
+
+\[
+\begin{tikzcd}
+F(GY)\arrow[r,"F(G(u))"]\arrow[d,"\epsilon_Y"',"\sim"] & F(GY')\arrow[d,"\epsilon_{Y'}","\sim"']\\ Y\arrow[r,"u"'] & Y'
+\end{tikzcd}
+\]
+逆向きの関手を作る際，まず縦の同型を選び，下段の射を与える．充満性で上段を $F$ の像として持ち上げ，忠実性によって持ち上げが一意になる．この正方形の可換性そのものが $\epsilon$ の自然性である．
+
+\[
+\begin{tikzcd}
+X\arrow[r,"f"]\arrow[d,"\eta_X"'] & X'\arrow[d,"\eta_{X'}"]\\ GFX\arrow[r,"GF(f)"'] & GFX'
+\end{tikzcd}
+\]
+もう一方の自然同型は充満忠実性で構成される．$F$ をこの正方形に適用して可換性を調べ，忠実性により元の圏に戻す．
 \proofhead まず同値であるとし $\eta:1_\mathcal C\cong GF,\epsilon:FG\cong1_\mathcal D$ とする．$\eta$ の自然性より $GF(f)=\eta_Y f\eta_X^{-1}$ であり，$GF$ は充満忠実である．同様に $FG$ も充満忠実．従って $F,G$ は忠実である．任意の $u:FX\to FY$ について，$GF$ の充満性から $GF(f)=G(u)$ となる $f:X\to Y$ が存在し，$G$ の忠実性から $F(f)=u$．本質的全射性は $\epsilon$ から従う．
 逆に充満忠実かつ本質的全射とする．各 $Y$ に対し $GY$ および同型 $\epsilon_Y:F(GY)\to Y$ を選ぶ．射 $u:Y\to Y'$ に対し
 \[

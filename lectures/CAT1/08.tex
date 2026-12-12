@@ -1,21 +1,63 @@
 \lecture{Hom関手と普遍性}
 \statement{定義}{}局所小圏 $\mathcal C$ の対象 $A$ に対し，二種類の集合値関手を定義する．共変Hom関手 $\mathcal C(A,-):\mathcal C\to\mathbf{Set}$ は $X\mapsto\mathcal C(A,X)$，$f:X\to Y$ に $u\mapsto fu$ を対応させる．反変Hom関手 $\mathcal C(-,A):\mathcal C^{\mathrm{op}}\to\mathbf{Set}$ は $X\mapsto\mathcal C(X,A)$，$f:X\to Y$ に $v\mapsto vf$ を対応させる．
+\[
+\begin{tikzcd}
+A\arrow[r,"u"]\arrow[rr,bend right=18,"fu"'] & X\arrow[r,"f"] & Y
+\end{tikzcd}
+\]
+共変Hom関手はこの三角形の上の経路を合成する．
+
+\[
+\begin{tikzcd}
+X\arrow[r,"f"]\arrow[rr,bend right=18,"vf"'] & Y\arrow[r,"v"] & A
+\end{tikzcd}
+\]
+反変Hom関手では後ろの射 $v$ を固定し，前に $f$ を合成する．
+
 \statement{命題}{}これらは関手である．より一般に
 \[
  \mathcal C(-,-):\mathcal C^{\mathrm{op}}\times\mathcal C\to\mathbf{Set}
 \]
 は $(f:A'\to A,g:B\to B')$ に $u\mapsto guf$ を対応させる関手である．
+
+\[
+\begin{tikzcd}
+A'\arrow[r,"f"]\arrow[rrr,bend right=22,"guf"'] & A\arrow[r,"u"] & B\arrow[r,"g"] & B'
+\end{tikzcd}
+\]
+二変数Hom関手は中間の射 $u$ を左右から合成して移す．第一変数の反変性と第二変数の共変性が同時に現れる．
 \proofhead 恒等射の場合は $1_Bu1_A=u$．さらに $f':A''\to A',g':B'\to B''$ との合成は $g'(guf)f'=(g'g)u(ff')$ であり，反変側の順序が逆であることに注意すれば関手性を得る．\proofend
 \statement{命題}{}射 $f:X\to Y$ がモノ射であることと，すべての $A$ に対し $\mathcal C(A,X)\to\mathcal C(A,Y)$ が単射となることは同値である．双対的にエピ射はすべての $A$ について $\mathcal C(Y,A)\to\mathcal C(X,A)$ が単射となる射である．
 \proofhead 二つの写像はそれぞれ $u\mapsto fu,v\mapsto vf$ であり，単射性は消去律そのものである．\proofend
 \statement{命題}{}射 $f:X\to Y$ が同型であることと，すべての $A$ に対して $\mathcal C(A,f)$ が全単射であることは同値である．
 \proofhead 同型なら逆射による写像が逆写像を与える．逆に $A=Y$ として全射性から $g:Y\to X$ で $fg=1_Y$ となるものを取る．$A=X$ での単射性により $f(gf)=f1_X$ から $gf=1_X$ である．\proofend
 \statement{定義}{}関手 $U:\mathcal D\to\mathcal C$ と対象 $A\in\mathcal C$ に対して，対象 $B\in\mathcal D$ と射 $\eta:A\to U(B)$ が普遍射をなすとは，任意の $D\in\mathcal D$ と $f:A\to U(D)$ に対し，$U(h)\eta=f$ を満たす $h:B\to D$ が一意に存在することをいう．
+\[
+\begin{tikzcd}
+A\arrow[r,"\eta"]\arrow[dr,"f"'] & U(B)\arrow[d,dashed,"U(h)"]\\ & U(D)
+\end{tikzcd}
+\]
+実線は与えられたデータであり，破線は普遍性により存在が保証される射の像である．一意なのは $\mathcal D$ における射 $h$ であって，$U(B)\to U(D)$ の任意の射ではない．
+
 \statement{命題}{}同じ $A,U$ に対する二つの普遍射 $(B,\eta),(B',\eta')$ は $\eta,\eta'$ と両立する一意な同型によって結ばれる．
+
+\[
+\begin{tikzcd}
+& A\arrow[dl,"\eta"']\arrow[dr,"\eta'"] &\\ U(B)\arrow[rr,"U(h)"'] && U(B')
+\end{tikzcd}
+\]
+二つの普遍射を比較するときは，$f=\eta'$ として普遍性を適用する．逆向きの比較射についても同じ操作をし，合成が恒等射であることを一意性によって示す．
 \proofhead 普遍性によって $h:B\to B',k:B'\to B$ を $U(h)\eta=\eta',U(k)\eta'=\eta$ となるように取る．$U(kh)\eta=\eta=U(1_B)\eta$ だから一意性により $kh=1_B$．同様に $hk=1_{B'}$．\proofend
 \statement{例題}{}群 $G$ の可換化は，包含 $U:\mathbf{Ab}\to\mathbf{Grp}$ に対する普遍射である．
 \solutionhead 任意の可換群 $A$ への準同型 $f:G\to A$ は交換子を単位元に送る．よって交換子部分群は核に含まれ，群論の商群の普遍性（GRP-T-6.3）から一意に $G/[G,G]\to A$ に分解される．この普遍性のみで可換化を同型を除いて決定できる．\proofend
 \statement{例題}{}自由 $R$ 加群 $R^{(S)}$ と標準基底への写像 $S\to U(R^{(S)})$ は，台集合への忘却関手 $U:R\text{-}\mathbf{Mod}\to\mathbf{Set}$ に対する普遍射である．
+
+\[
+\begin{tikzcd}
+S\arrow[r,"s\mapsto e_s"]\arrow[dr,"f"'] & U(R^{(S)})\arrow[d,dashed,"U(h)"]\\ & U(M)
+\end{tikzcd}
+\]
+上段は生成元の指定，斜めの射は任意の集合写像である．破線を得るには，$e_s$ の像を $f(s)$ に決め，線形結合へ拡張する．
 \solutionhead $S\to U(M)$ が与えられると，有限和 $\sum_{s\in S}r_se_s$ を $\sum_{s\in S}r_sf(s)$ に送る加群準同型が定まる．標準基底が加群を生成するのでこの拡張は一意である．\proofend
 \statement{問}{}群準同型 $\mathbb Z\to G$ が整数 $1$ の像によって一意に定まることをHom関手の言葉で述べよ．
 \statement{問}{}普遍射の双対概念を定義し，その一意性を示せ．
