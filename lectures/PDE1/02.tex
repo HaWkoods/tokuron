@@ -1,0 +1,45 @@
+\lecture{一階方程式と特性曲線}
+\statement{定義}{（輸送方程式）}一定速度 $c\in\mathbb R$ で量が移動する方程式 $u_t+cu_x=0$ を輸送方程式と呼ぶ．一般の一階線形方程式 $u_t+a(x,t)u_x+b(x,t)u=f(x,t)$ では，$x'(t)=a(x(t),t)$ を満たす曲線 $(x(t),t)$ を特性曲線と呼ぶ．
+\statement{定理}{（輸送方程式の初期値問題）}$f\in C^1(\mathbb R)$ のとき $u_t+cu_x=0,\ u(x,0)=f(x)$ の全直線上の古典解は
+\[
+ u(x,t)=f(x-ct)
+\]
+に限る．
+\proofhead 連鎖律により $v(s)=u(x-c(t-s),s)$ の導関数は $u_t+cu_x=0$．従って $v(t)=v(0)$ であり公式を得る．逆に公式を直接微分すればよい．\proofend
+\begin{center}
+\begin{tikzpicture}[xscale=1.2,yscale=1]
+\draw[->] (-.4,0)--(5.4,0) node[right]{$x$};\draw[->] (0,-.2)--(0,2.8) node[above]{$t$};
+\foreach \z in {0.5,1.4,2.3}{\draw[blue!70!black,thick,->] (\z,0)--({\z+1.9},2.4);}
+\draw[dashed] (0,1.8)--(4.8,1.8);
+\fill (3.725,1.8) circle(1.5pt);
+\node[right] at (3.8,1.8){$(x,t)$};
+\node[below] at (2.3,0){$x-ct$};
+\node at (3.7,2.65){$c>0$};
+\end{tikzpicture}
+\end{center}
+\statement{系}{}二つの有界な初期値 $f,g$ に対して同じ時刻での解の最大ノルム差は $\|f-g\|_\infty$ に等しい．
+\proofhead $x\mapsto x-ct$ が全単射であることから従う．よって輸送は振幅を減衰させず平行移動するだけである．\proofend
+\statement{定理}{（特性曲線に沿う積分公式）}領域上で $a,b,F$ が $C^1$ 級であるとする．各 $(x,t)$ を通る特性曲線 $X(s)$ が $0\le s\le t$ で存在するとき，古典解 $u$ は
+\[
+ u(x,t)=e^{-\int_0^t B(s)ds}f(X(0))
+ +\int_0^t e^{-\int_s^t B(r)dr}F(X(s),s)ds
+\]
+を満たす．ここで $B(s)=b(X(s),s)$，$u(x,0)=f(x)$ とする．
+\proofhead $w(s)=u(X(s),s)$ は $w'+B(s)w=F(X(s),s)$ を満たす．積分因子 $\exp(\int_0^s B(r)dr)$ を掛けて積分する．従って古典解が存在すれば一意である．公式からの存在には特性曲線の初期点依存性の微分可能性が必要であり，一般の存在定理はここでは主張しない．\proofend
+\statement{例題}{}$u_t+xu_x=-\gamma u,\ u(x,0)=f(x)$ ($\gamma>0$) を解け．
+\solutionhead $X(s)=xe^{s-t}$ だから $u(x,t)=e^{-\gamma t}f(xe^{-t})$．直接微分により $f\in C^1$ なら古典解であることを確認できる．空間方向の伸長と振幅の減衰を同時に表す．\proofend
+\statement{例題}{}$c>0$ とし半直線 $x>0,t>0$ で輸送方程式を解く．$u(x,0)=f(x)$ と $u(0,t)=g(t)$ を指定する．
+\solutionhead 特性曲線を後方へたどると $x\ge ct$ では初期線に，$x<ct$ では左端に達するので
+\[
+ u(x,t)=\begin{cases}f(x-ct)&x\ge ct,\\
+ g(t-x/c)&x<ct.\end{cases}
+\]
+$f(0)=g(0)$ なら連続で，$cf'(0)+g'(0)=0$ なら $C^1$ 級となる．右端を持つ有限区間でも，出ていく特性に独立なデータを勝手に課すことは一般にできない．\proofend
+\statement{命題}{}一定速度の非斉次方程式 $u_t+cu_x=F(x,t)$ について $f,F$ が $C^1$ 級なら
+\[
+ u(x,t)=f(x-ct)+\int_0^t F(x-c(t-s),s)ds
+\]
+は古典解であり一意である．
+\proofhead 積分の上端と被積分関数を微分する．$u_t+cu_x$ では積分内の二項が相殺し，上端の $F(x,t)$ だけ残る．一意性は差に斉次方程式を適用する．\proofend
+\statement{問}{}$u_t-2u_x=3u$，$u(x,0)=e^{-x^2}$ を解け．
+\statement{問}{}半直線輸送の例で $c=1,f(x)=x,g(t)=t$ とする．連続解は得られるが $C^1$ 級にならない場所を特定せよ．

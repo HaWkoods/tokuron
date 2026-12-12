@@ -1,0 +1,21 @@
+\lecture{二階方程式の分類と標準形}
+\statement{定義}{（主部）}二変数の二階線形方程式
+\[
+ Au_{xx}+2Bu_{xy}+Cu_{yy}+Du_x+Eu_y+Fu=G
+\]
+の二階微分を含む部分を主部と呼ぶ．$A,B,C$ のうち少なくとも一つは非零とする．主部の行列は $Q=\left(\begin{smallmatrix}A&B\\B&C\end{smallmatrix}\right)$ である．
+\statement{定義}{（楕円型・放物型・双曲型）}各点において $B^2-AC$ が負，零，正である場合をそれぞれ楕円型，放物型，双曲型という．係数が変化すれば型も点によって変化し得る．
+\statement{命題}{（座標変換に対する型の不変性）}局所的な $C^2$ 級座標変換 $(\xi,\eta)=\Phi(x,y)$ のJacobi行列 $J$ が正則なら，新しい主部の行列は $JQJ^t$ である．従って判別式の符号は保存される．
+\proofhead $u(x,y)=v(\xi,\eta)$ を二度微分する．$v_{\xi_i\xi_j}$ の係数は $\sum_{k,l}J_{ik}Q_{kl}J_{jl}$ であり，座標変換の二階導関数からは一階微分項しか生じない．$\det(JQJ^t)=(\det J)^2\det Q$ なので主張を得る．\proofend
+\statement{定理}{（定係数主部の標準形）}実対称行列 $Q\ne0$ を持つ定係数の主部は，正則な線形座標変換と非零定数倍によって，楕円型では $v_{\xi\xi}+v_{\eta\eta}$，放物型では $v_{\xi\xi}$，双曲型では $v_{\xi\xi}-v_{\eta\eta}$ にできる．
+\proofhead 実対称行列を直交変換で対角化する．固有値が同符号，片方が零，異符号の三場合に分け，非零固有値の絶対値を座標のスケールで1にする．全体の符号が必要なら反転する．この主張は主部のみの標準形であり，下位項は別に変換される．\proofend
+\statement{例題}{}熱方程式 $u_t-\kappa u_{xx}=0$ は $(x,t)$ について放物型，波動方程式 $u_{tt}-c^2u_{xx}=0$ ($c>0$) は双曲型，Laplace方程式 $u_{xx}+u_{yy}=0$ は楕円型である．
+\solutionhead 主部の係数行列は順に $\operatorname{diag}(-\kappa,0)$，$\operatorname{diag}(-c^2,1)$，$\operatorname{diag}(1,1)$．行列式の符号から分類できる．\proofend
+\statement{命題}{}双曲型の標準形 $v_{\xi\xi}-v_{\eta\eta}$ は $\alpha=\xi+\eta,\beta=\xi-\eta$ によって $4w_{\alpha\beta}$ となる．
+\proofhead $\partial_\xi=\partial_\alpha+\partial_\beta$，$\partial_\eta=\partial_\alpha-\partial_\beta$ であり，混合偏導関数の交換を用いて展開する．\proofend
+\statement{系}{}全平面上の古典解 $u_{tt}=c^2u_{xx}$ は $u(x,t)=F(x-ct)+G(x+ct)$ の形である．
+\proofhead $\alpha=x-ct,\beta=x+ct$ の変換で $u_{tt}-c^2u_{xx}=-4c^2w_{\alpha\beta}$．第1回の混合微分が零の場合の議論を全平面上で適用する．逆向きは直接微分する．\proofend
+\statement{例題}{}$u_{xx}+4u_{xy}+u_{yy}=0$ を変換する．
+\solutionhead $\xi=x+y,\eta=x-y$ とすると主部は $6v_{\xi\xi}-2v_{\eta\eta}$．さらに $\xi$ 座標を $1/\sqrt3$ 倍すれば主部は $2(v_{\xi\xi}-v_{\eta\eta})$ の形となる．従って二方向に進む任意関数の和で解が表される．\proofend
+\statement{問}{}$u_{xx}+2u_{xy}+u_{yy}=0$ を標準形に直し，全平面での解を求めよ．
+\statement{問}{}$u_{xx}+xu_{yy}=0$ の型が変化する点を求めよ．
