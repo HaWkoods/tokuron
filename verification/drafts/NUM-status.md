@@ -1,0 +1,2 @@
+# NUM 数値解析学 初稿制作記録
+全15回、149項目（定義36、例題37、命題19、問33、定理20、系3、補題1）、Mathematica実習15回・.wlファイル15本。原稿固定 17c455066fd992c9f7bf78f9fc74dee33fd3e5f6。CAL2/LIN2/ODE2台帳の実項目を参照。ANA1台帳未登録のため固有の既習事項としては用いない。固定Mathlibの8実ソース、Google Drive Nocedal-Wright 1999 第2・10章該当節、公開教科書 FNC conditioning/newton/euler、Wolfram公式説明を確認。制作計画参照。先行Lean4補助宣言は未実行。数学的主張を個別に対応させる監査は未完。自作実習と組込み関数の比較、記号と数値の違い、精度、誤差上界、残差、計算量、安定性を区別する。Wolframカーネル実行環境なし。コードは未実行。独立したPython/NumPy/SciPy計算で二分法、Newton平方根、最小二乗、台形・Simpson、冷却Euler、熱伝導差分の参照値を確認したが、これはMathematicaコードの動作確認を代替しない。PDFは候補ビルド中。全対象形式検証・個別Mathlib対応・依存監査・独立査読は未完。
