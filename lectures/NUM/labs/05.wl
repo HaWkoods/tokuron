@@ -18,3 +18,17 @@ mat=N[{{eps,1},{1,1}}]; rhs={1.,2.};
 Print[elim[mat,rhs,False]];
 sol=elim[mat,rhs,True];
 Print[{sol,LinearSolve[mat,rhs],Norm[mat.sol-rhs]}];
+
+(* Supplement *)
+ClearAll[mat, rhsList, times, solver, vals1, vals2, n];
+SeedRandom[123];
+n=200;
+mat=N[RandomReal[{-1,1},{n,n}]+n IdentityMatrix[n]];
+rhsList=RandomReal[{-1,1},{50,n}];
+times={AbsoluteTiming[
+   vals1=(LinearSolve[mat,#]& /@ rhsList);][[1]],
+ AbsoluteTiming[solver=LinearSolve[mat];
+   vals2=(solver /@ rhsList);][[1]]};
+Print[times];
+Print[Max[Norm /@ (vals1-vals2)]];
+Print[Max[MapThread[Norm[mat.#1-#2]&,{vals2,rhsList}]]];

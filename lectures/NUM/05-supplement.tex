@@ -1,0 +1,19 @@
+\par\medskip\noindent\textbf{補足：算法の計算時間を調べる}
+\statement{例題}{（計算時間の比較）}同じ係数行列を何度も解く問題を考える．例えば回路の抵抗値は固定し，注入電流のみを多数変える場合である．一回のGauss消去が $O(n^3)$，後退・前進代入が $O(n^2)$ であるから，$m$ 個の右辺のため毎回消去する算法では $O(mn^3)$，分解を再利用する場合には $O(n^3+mn^2)$ となる．
+\solutionhead Mathematicaの \verb|LinearSolve[mat]| は係数行列に対応する求解関数を作る．次の実験では一回の準備と全求解を合わせた時間を比較する．測定される時間は機種・実行時の負荷・ライブラリなどに依存し，理論的な演算量と同じものではない．
+\begin{verbatim}
+ClearAll[mat, rhsList, times, solver, vals1, vals2, n];
+SeedRandom[123];
+n=200;
+mat=N[RandomReal[{-1,1},{n,n}]+n IdentityMatrix[n]];
+rhsList=RandomReal[{-1,1},{50,n}];
+times={AbsoluteTiming[
+   vals1=(LinearSolve[mat,#]& /@ rhsList);][[1]],
+ AbsoluteTiming[solver=LinearSolve[mat];
+   vals2=(solver /@ rhsList);][[1]]};
+Print[times];
+Print[Max[Norm /@ (vals1-vals2)]];
+Print[Max[MapThread[Norm[mat.#1-#2]&,{vals2,rhsList}]]];
+\end{verbatim}
+\verb|AbsoluteTiming| は経過時間と評価結果を組にして返す．\verb|MapThread| は複数のリストの対応要素を関数に渡す．行列を $nI$ に小さい成分の乱数行列を加えたものとしたので，ほぼすべての生成結果で狭義行対角優位性が成り立つ（この構成では各非対角成分が高々1で，対角成分は $n-1$ 以上）．正則性と条件数に注意しながら実験する．\proofend
+\statement{問}{}$n=100,200,400$，右辺の個数を $1,10,50$ に変えて複数回の計測を行い，中央値で比較せよ．実行時間の増加率と理論的演算量の違いについて考察せよ．

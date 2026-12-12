@@ -20,3 +20,26 @@ Print[Show[Plot[Sin[Pi x],{x,0,1}],
 sol=NDSolveValue[{-u''[x]==Pi^2 Sin[Pi x],
  u[0]==0,u[1]==0},u,{x,0,1}];
 Print[{sol[1/2],1}];
+
+(* Supplement *)
+ClearAll[thomas,n,h,rhs,mat,x1,x2,grid,t1,t2];
+thomas[a_,b_,c_,d_] := Catch[Module[
+ {p=b,r=d,x,m=Length[b],i,q},
+ Do[If[p[[i-1]]==0,Throw[$Failed]];
+  q=a[[i-1]]/p[[i-1]];
+  p[[i]]=p[[i]]-q c[[i-1]];
+  r[[i]]=r[[i]]-q r[[i-1]],{i,2,m}];
+ If[p[[m]]==0,Throw[$Failed]];
+ x=ConstantArray[0,m]; x[[m]]=r[[m]]/p[[m]];
+ Do[x[[i]]=(r[[i]]-c[[i]] x[[i+1]])/p[[i]],
+ {i,m-1,1,-1}];x]];
+n=1000; h=1./n; grid=Range[n-1] h;
+rhs=h^2 Pi^2 Sin[Pi grid];
+mat=SparseArray[{Band[{1,1}]->2.,
+ Band[{1,2}]->-1.,Band[{2,1}]->-1.},{n-1,n-1}];
+{t1,x1}=AbsoluteTiming[thomas[ConstantArray[-1.,n-2],
+ ConstantArray[2.,n-1],ConstantArray[-1.,n-2],rhs]];
+{t2,x2}=AbsoluteTiming[LinearSolve[mat,rhs]];
+Print[{t1,t2,Norm[x1-x2,Infinity]}];
+Print[{Norm[mat.x1-rhs,Infinity],
+ Norm[x1-Sin[Pi grid],Infinity]}];
