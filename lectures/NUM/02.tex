@@ -1,0 +1,51 @@
+\lecture{誤差・条件数・残差}
+入力の微小な誤差が答えを大きく変える問題と，問題自体は良好でも解法により誤差を増幅する場合を区別する．この区別は測定データから未知量を求めるときに不可欠である．
+\statement{定義}{（条件数）}微分可能な実関数 $f$ の値 $f(x)$ を求める問題で $xf(x)\ne0$ とする．相対条件数を
+\[
+ \kappa_f(x)=\left|\frac{xf'(x)}{f(x)}\right|
+\]
+と定める．
+\statement{命題}{}入力誤差を $\Delta x$ とすると，
+\[
+ \frac{|f(x+\Delta x)-f(x)|}{|f(x)|}
+ =\kappa_f(x)\frac{|\Delta x|}{|x|}
+   +o(|\Delta x|)
+ \quad(\Delta x\to0)
+\]
+である．
+\proofhead 微分可能性から $f(x+\Delta x)-f(x)=f'(x)\Delta x+o(|\Delta x|)$．絶対値に関する逆三角不等式で余項を評価し，$|f(x)|$ で割る．\proofend
+\statement{例題}{}円の面積 $S(r)=\pi r^2$ の相対条件数は $2$，差 $f(x)=x-1$ の相対条件数は $|x/(x-1)|$ である．
+\solutionhead 前者では半径の相対誤差のほぼ2倍が面積に現れる．後者は $x\to1$ で発散する．例えば $x=1.00001$ のとき相対入力誤差 $10^{-8}$ でも出力の相対誤差は約 $10^{-3}$ になる．\proofend
+\statement{定義}{（前進誤差・後退誤差）}問題を写像 $f$ とし入力 $x$ に対して算法が $\hat y$ を返すとする．$|\hat y-f(x)|$ を前進誤差，$\hat y=f(x+\Delta x)$ と説明できる最小の入力摂動の大きさ（最小が存在しない場合は下限）を後退誤差と呼ぶ．後退安定な算法では丸め誤差程度の入力摂動で結果を説明できる．摂動の許し方やノルムも指定する．
+\statement{定義}{（行列の条件数）}正則行列 $A$ に対し，誘導ノルム（CAL2-D-6.1，CAL2-P-6.2）による条件数を $\kappa(A)=\|A\|\|A^{-1}\|$ とする．$\|A\|_\infty=\max_i\sum_j|a_{ij}|$ は最大成分ノルムに付随する誘導ノルムである．
+\proofhead $\|Ax\|_\infty\le\max_i\sum_j|a_{ij}|\|x\|_\infty$．最大の行の符号に合わせて $x_j=\pm1$ を取ると上界を実現できる．\proofend
+\statement{定理}{（右辺の摂動と条件数）}$Ax=b,A\hat x=\hat b$，$A$ 正則，$b\ne0$ とする．
+\[
+ \frac{\|\hat x-x\|}{\|x\|}
+ \le\kappa(A)\frac{\|\hat b-b\|}{\|b\|}.
+\]
+\proofhead $\hat x-x=A^{-1}(\hat b-b)$ から分子は $\|A^{-1}\|\|\hat b-b\|$ 以下．一方 $\|b\|\le\|A\|\|x\|$．これらを組み合わせる．\proofend
+\statement{系}{}近似解 $\hat x$ の残差 $r=b-A\hat x$ に対し $\|x-\hat x\|\le\|A^{-1}\|\|r\|$ である．
+\proofhead $A(x-\hat x)=r$ を用いる．残差が小さいだけでは解が正確とは限らない．相対残差を前の定理に適用すると，前進相対誤差の上界 $\kappa(A)\|r\|/\|b\|$ を得る．\proofend
+\statement{例題}{}$A=\left(\begin{smallmatrix}1&1\\1&1+\epsilon\end{smallmatrix}\right)$，$\epsilon=10^{-6}$ とする．真の解 $x=(1,1)^t$ と近似解 $\hat x=(2,0)^t$ では残差は $(0,\epsilon)^t$ である．
+\solutionhead 最大成分ノルムで誤差は $1$ だが残差は $10^{-6}$ にすぎない．逆行列は $\epsilon^{-1}\left(\begin{smallmatrix}1+\epsilon&-1\\-1&1\end{smallmatrix}\right)$ なので $\kappa_\infty(A)=(2+\epsilon)^2/\epsilon$．この大きな条件数が微小残差の解釈を変える．\proofend
+
+\statement{例題}{（Mathematica実習）}次のコードを新規ノートブックで上から実行し，計算を検討せよ．
+\begin{verbatim}
+ClearAll[mat, rhs, xtrue, xhat, res, kappa, eps];
+eps = 10^-6;
+mat = {{1,1},{1,1+eps}};
+xtrue = {1,1}; xhat = {2,0};
+rhs = mat.xtrue;
+res = rhs-mat.xhat;
+kappa = Norm[mat, Infinity] Norm[Inverse[mat], Infinity];
+Print[N[{kappa, Norm[res,Infinity],
+  Norm[xhat-xtrue,Infinity],
+  kappa Norm[res,Infinity]/Norm[rhs,Infinity]}]];
+Print[Table[{k, N[Norm[{{1,1},{1,1+10^-k}},Infinity]
+  Norm[Inverse[{{1,1},{1,1+10^-k}}],Infinity]]},
+  {k,1,12}]//TableForm];
+\end{verbatim}
+\solutionhead \verb|.| は行列・ベクトルの積（単なる要素ごとの積とは異なる）である．\verb|Norm[v,Infinity]| は最大成分ノルム，行列では最大行和ノルム．\verb|Inverse| は逆行列を求める．本実習では小行列の条件数の確認に使うが，一般に連立方程式を解くためだけに逆行列を明示的に求めるのは避ける．$\epsilon$ が小さくなるほど問題の条件が悪化することを確かめよ．\proofend
+\statement{問}{}$f(x)=\log x$ の相対条件数を求め，$x$ が $1$ に近い場合を考察せよ．
+\statement{問}{}上の行列で真の右辺の第2成分に $10^{-8}$ を加え，\verb|LinearSolve| で解を計算せよ．$\epsilon$ を $10^{-2},10^{-6},10^{-10}$ に変え，実際の前進誤差と上界を比較せよ．

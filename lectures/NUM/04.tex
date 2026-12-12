@@ -1,0 +1,58 @@
+\lecture{Newton法と連立非線形方程式}
+二分法は確実だが一次的にしか区間を縮められない．Newton法は局所的な線形近似を用いることで，適切な初期値から非常に速く収束する．
+\statement{定義}{（Newton法）}$f'(x_n)\ne0$ のとき
+\[
+ x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}
+\]
+とする反復である．接線 $y=f(x_n)+f'(x_n)(x-x_n)$ の $x$ 軸との交点を次の近似値とする．
+\statement{定義}{（収束次数）}近似列が $\alpha$ に収束するとき，十分大きい $n$ で $|x_{n+1}-\alpha|\le C|x_n-\alpha|^p$ を満たせば少なくとも次数 $p$ の収束という（$p=1$ の場合は $C<1$ を要求）．$p=2$ は二次収束である．
+\statement{定理}{（Newton法の局所二次収束）}$f$ が根 $\alpha$ の近傍で $C^2$ 級，$f'(\alpha)\ne0$ とする．十分近い初期値からNewton反復は定義され，$\alpha$ へ収束し，ある $C$ で
+\[
+ |x_{n+1}-\alpha|\le C|x_n-\alpha|^2
+\]
+が成り立つ．
+\proofhead 根の近傍の閉区間で $|f'|\ge m>0,|f''|\le M$ とする．Taylorの公式（CAL2-T-8.3 の一変数の場合）で $\alpha$ を $x_n$ のまわりに展開すると
+\[
+ 0=f(x_n)+f'(x_n)(\alpha-x_n)+
+ \tfrac12 f''(\xi_n)(\alpha-x_n)^2.
+\]
+従って $x_{n+1}-\alpha=\frac{f''(\xi_n)}{2f'(x_n)}(x_n-\alpha)^2$．$C=M/(2m)$ と取れる．半径 $r$ を $Cr<1$ となるよう縮めれば近似値は区間内に留まり，誤差は幾何級数的に零へ向かう．\proofend
+\statement{例題}{（平方根の計算）}$f(x)=x^2-a$（$a>0$）に適用すると $x_{n+1}=(x_n+a/x_n)/2$．
+\solutionhead $\alpha=\sqrt a$ とすれば
+\[
+ x_{n+1}-\alpha=\frac{(x_n-\alpha)^2}{2x_n}.
+\]
+任意の $x_0>0$ について $x_1\ge\alpha$．以後 $x_n\ge\alpha$ で $x_{n+1}\le x_n$ だから収束し，極限は $\alpha$．二次収束は上の恒等式から直接わかる．\proofend
+\statement{例題}{（失敗例）}$f(x)=x^3-2x+2$ に初期値 $0$ を選ぶと $x_1=1,x_2=0$ であり，反復は周期2となる．
+\solutionhead $f'(0)=-2,f'(1)=1$ を代入すればよい．根が存在しても大域的収束は保証されない．区間の符号変化が利用できる場合はNewton候補が区間外へ出る際に二分法へ切り替えるなどの方法がある．\proofend
+\statement{定義}{（多変数Newton法）}$F:\mathbb R^d\to\mathbb R^d$ に対して，Jacobi行列 $DF(x_n)$ が正則なら線形系
+\[
+ DF(x_n)s_n=-F(x_n),\qquad x_{n+1}=x_n+s_n
+\]
+を解く．逆行列を明示せず線形系として解くことが重要である．
+\statement{命題}{}$F$ が根 $\alpha$ の近傍で $C^2$ 級で $DF(\alpha)$ が正則なら，十分近い初期値で多変数Newton法も二次収束する．
+\proofhead Taylor展開で $0=F(x)+DF(x)(\alpha-x)+R$，$\|R\|\le C_0\|\alpha-x\|^2$．逆行列の各成分は行列式で表されるので $DF(\alpha)$ が正則なら近傍で逆行列のノルムは有界 $M$ となる．従って $\|x+s-\alpha\|=\|DF(x)^{-1}R\|\le MC_0\|\alpha-x\|^2$．前の定理と同じ半径の議論を適用する．\proofend
+
+\statement{例題}{（Mathematica実習）}次のコードを新規ノートブックで上から実行し，計算を検討せよ．
+\begin{verbatim}
+ClearAll[f, newton, seq, root, vv, ff, jj, step, xx, yy];
+f[x_] := x^2-2;
+newton[x_] := x-f[x]/(2 x);
+seq = NestList[newton, N[1,60], 7];
+root = N[Sqrt[2],60];
+Print[TableForm[Table[{n, N[seq[[n+1]],15],
+  Abs[seq[[n+1]]-root]}, {n,0,7}]]];
+Print[FindRoot[f[xx]==0,{xx,N[1,40]},
+  WorkingPrecision->40]];
+ff = {xx^2+yy^2-1,xx-yy};
+jj = Table[D[ff[[i]],v],{i,2},{v,{xx,yy}}];
+step[z_] := Module[{rules=Thread[{xx,yy}->z]},
+  z+LinearSolve[jj/.rules,-(ff/.rules)]];
+vv = NestList[step,N[{4/5,3/5},40],5];
+Print[N[vv,12]];
+Print[ff/.Thread[{xx,yy}->Last[vv]]];
+\end{verbatim}
+\solutionhead \verb|D| は記号微分，\verb|/.| は置換，\verb|Thread[{xx,yy}->z]| は各変数への代入規則を作る．\verb|FindRoot| は初期値近傍で数値的な根を探索する組込み関数であり，すべての根を返す保証はない．高精度を求めるときは正確な入力から高精度初期値を作る．連立例の正の根は $(1/\sqrt2,1/\sqrt2)$ である．残差と誤差を別々に調べよ．\proofend
+\statement{問}{}$f(x)=(x-1)^3$ にNewton法を適用すると一次収束になることを示し，数値実験で確認せよ．
+\statement{問}{}二分法とNewton法で $x=\cos x$ を解き，関数・導関数の評価回数，残差および高精度参照値との差を比較せよ．
+\statement{問}{}二つの円 $x^2+y^2=1,(x-1)^2+y^2=1$ の交点を多変数Newton法で求め，初期値により得られる解が変わることを確認せよ．

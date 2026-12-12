@@ -1,0 +1,46 @@
+\lecture{線形系・Gauss消去法}
+電気回路の節点電位，力の釣合い，差分化した微分方程式などの多くは線形系 $Ax=b$ に帰着する．線形代数で学んだ行基本変形を，計算量と丸め誤差の観点から扱う．
+\statement{定義}{（Gauss消去法）}$A=(a_{ij})$ の第 $k$ 列で $a_{kk}\ne0$ のとき，各 $i>k$ の行から第 $k$ 行の $m_{ik}=a_{ik}/a_{kk}$ 倍を引き，下三角部分を消去する．右辺にも同じ操作を適用する．
+\statement{命題}{}消去で得られる上三角行列 $U$ の対角成分が非零なら，後退代入
+\[
+ x_i=(b_i'-\sum_{j=i+1}^n u_{ij}x_j)/u_{ii}
+ \quad(i=n,n-1,\ldots,1)
+\]
+により解が一意に求められる．
+\proofhead 各行操作は逆操作を持つので解集合を変えない．最下行から一つずつ変数を確定すれば全ての方程式を満たす唯一の解を得る．\proofend
+\statement{命題}{（演算量）}密な $n$ 次の正則行列に対する消去の主要な加減乗算回数は $\frac23 n^3+O(n^2)$，後退代入は $O(n^2)$ である．
+\proofhead 段階 $k$ で $(n-k)$ 行のそれぞれについて $(n-k)$ 個の成分を更新し，乗算と減算を各1回行う．和は $2\sum_{r=1}^{n-1}r^2=\frac23n^3+O(n^2)$．乗数計算と右辺更新は $O(n^2)$．後退代入では第 $i$ 行の和に $O(n-i)$ 回を要する．\proofend
+\statement{定義}{（部分ピボット選択）}第 $k$ 段階で $i\ge k$ の中から $|a_{ik}|$ が最大の行を選び，第 $k$ 行と交換する．
+\statement{命題}{}正則行列の厳密演算では部分ピボット選択により各段階で非零ピボットを選べる．また消去の乗数は $|m_{ik}|\le1$ を満たす．
+\proofhead 既に消去した列を除く右下の正方部分が正則でないとすれば，ブロック上三角形になった行列全体も正則でない．従ってその第1列には非零成分がある．最大の絶対値を選んだので乗数の評価が従う．この評価だけでは全ての丸め誤差の上界が小さいことまでは保証しない．\proofend
+\statement{例題}{}$\epsilon=10^{-16}$ とし，$A=\left(\begin{smallmatrix}\epsilon&1\\1&1\end{smallmatrix}\right)$，$b=(1,2)^t$ とする．
+\solutionhead 行交換しないと乗数は $1/\epsilon=10^{16}$ となる．第2行の右辺と係数が大きな数の差によって表されるので，丸め誤差が後退代入で増幅され得る．行を交換すると乗数は $\epsilon$ となる．この行列の条件数は $\epsilon$ が零に近くても有界であり，問題そのものと解法の不安定性の違いがわかる．\proofend
+\statement{定義}{（LU分解）}置換行列 $P$ に対して $PA=LU$（$L$ は対角が1の下三角，$U$ は上三角）と分解する．同じ係数行列で右辺が何度も変わる問題では，一度分解しておけば毎回の計算は二回の三角系の求解で済む．
+\statement{命題}{}行交換なしで全段階の消去が可能なら $A=LU$ が得られる．
+\proofhead 第 $k$ 段階は消去行列 $E_k=I-\sum_{i>k}m_{ik}e_i e_k^t$ を左から掛ける操作である．各 $E_k^{-1}=I+\sum_{i>k}m_{ik}e_i e_k^t$ は対角が1の下三角．$U=E_{n-1}\cdots E_1A$ から $A=E_1^{-1}\cdots E_{n-1}^{-1}U$ を得る．行交換を伴う場合も交換を分解に取り込む．\proofend
+
+\statement{例題}{（Mathematica実習）}次のコードを新規ノートブックで上から実行し，計算を検討せよ．
+\begin{verbatim}
+ClearAll[elim,mat,rhs,sol,eps];
+elim[a_,b_,pivot_:True] := Module[
+ {m=Join[a,Transpose[{b}],2],n=Length[b],k,i,j,r,x},
+ For[k=1,k<=n,k++,
+  r=If[pivot,k-1+First[Ordering[Abs[m[[k;;n,k]]],-1]],k];
+  If[r!=k,m[[{k,r}]]=m[[{r,k}]]];
+  If[m[[k,k]]==0,Return[$Failed]];
+  For[i=k+1,i<=n,i++,
+   m[[i]]=m[[i]]-m[[i,k]]/m[[k,k]] m[[k]]]];
+ x=ConstantArray[0,n];
+ For[i=n,i>=1,i--,
+  x[[i]]=(m[[i,n+1]]-Sum[m[[i,j]] x[[j]],{j,i+1,n}])
+    /m[[i,i]]];
+ x];
+eps=10^-16;
+mat=N[{{eps,1},{1,1}}]; rhs={1.,2.};
+Print[elim[mat,rhs,False]];
+sol=elim[mat,rhs,True];
+Print[{sol,LinearSolve[mat,rhs],Norm[mat.sol-rhs]}];
+\end{verbatim}
+\solutionhead \verb|Join[a,Transpose[{b}],2]| は拡大係数行列を作る．\verb|m[[i,j]]| は成分，\verb|m[[k;;n,k]]| は第 $k$ 列の部分リストである．\verb|Ordering[..., -1]| は最大値の位置を返す．\verb|For| は繰返しである．\verb|LinearSolve[mat,rhs]| は連立方程式を解く組込み関数．実用上は零に近いピボット，異常値や入力の形も検査すべきだが，本例は小さい正則行列の教材用実装とする．\proofend
+\statement{問}{}抵抗 $R_1=2,R_2=3,R_3=6$ の二節点回路を考える．節点1と接地の間に $R_1$，節点2と接地の間に $R_2$，節点間に $R_3$ がある．注入電流を $(1,2)^t$ とし，電流保存から $(R_1^{-1}+R_3^{-1})v_1-R_3^{-1}v_2=1$ などの線形系を導き，電位を求めよ．
+\statement{問}{}$n$ 次Hilbert行列 $H_{ij}=1/(i+j-1)$ と $b=H(1,\ldots,1)^t$ を作り，$n=3,6,9,12$ で機械精度と高精度の \verb|LinearSolve| の解・残差を比較せよ．$b$ は正確な計算で作ってから近似せよ．

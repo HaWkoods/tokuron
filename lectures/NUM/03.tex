@@ -1,0 +1,46 @@
+\lecture{二分法と不動点反復}
+例えば化学反応の平衡濃度や，ある製品が所定の温度になる時刻は，閉じた形の解を持たない方程式の根として与えられる．まず確実に根を囲い込む方法を学ぶ．
+\statement{定義}{（二分法）}連続関数 $f:[a,b]\to\mathbb R$ が $f(a)f(b)<0$ を満たすとする．$m=(a+b)/2$ を取り，$f(m)=0$ なら終了する．そうでなければ $f(a)f(m)<0$ のとき $[a,m]$ を，そうでないとき $[m,b]$ を新しい区間とする．これを繰り返す．
+\statement{定理}{（二分法の誤差評価）}$n$ 回の更新で得た区間 $[a_n,b_n]$ の長さは $(b-a)2^{-n}$．その中点 $m_n$ と，二分法が選択するある根 $\alpha$ について
+\[
+ |m_n-\alpha|\le(b-a)2^{-n-1}
+\]
+が成り立つ．
+\proofhead 各更新で区間長は半分となり，符号が異なる両端を維持する．入れ子の閉区間の長さが零へ収束するため共通部分は一点 $\alpha$ である．中間値定理で各区間に根が存在するので，連続性により $\alpha$ も根である．中点から区間内の任意の点までの距離は半長以下．途中で根が得られた場合には以後その点を使う．\proofend
+\statement{例題}{}$x^3+x-1=0$ の根を区間 $[0,1]$ で絶対誤差 $10^{-8}$ 以下に求める．
+\solutionhead $f(0)=-1,f(1)=1$ なので二分法を適用できる．$2^{-n-1}\le10^{-8}$ となる $n=26$ 回の更新で十分である．$f'(x)=3x^2+1>0$ により根は一意．実装では積の符号判定が丸め・指数範囲の影響を受け得るため，ここでは正確な有理数で反復する．\proofend
+\statement{定義}{（不動点反復）}$x=g(x)$ を解くための反復 $x_{n+1}=g(x_n)$ を不動点反復という．方程式 $f(x)=0$ を $x=x-\lambda f(x)$ と変形してもよいが，$\lambda\ne0$ とする．
+\statement{定理}{（縮小写像による収束）}閉区間 $I$ を自身へ写す $g$ が $|g(x)-g(y)|\le q|x-y|$（$0\le q<1$）を満たすとする．任意の $x_0\in I$ に対して唯一の不動点 $\alpha$ に収束し，
+\[
+ |x_n-\alpha|\le\frac{q^n}{1-q}|x_1-x_0|,
+ \qquad |x_n-\alpha|\le\frac{|x_{n+1}-x_n|}{1-q}
+\]
+が成り立つ．
+\proofhead 不動点の存在一意性は CAL2-P-9.2 による．差 $|x_{k+1}-x_k|\le q^k|x_1-x_0|$ を帰納的に得る．$m>n$ について三角不等式と等比級数を用い $m\to\infty$ とすれば第一の評価となる．同じ議論を $x_n$ から始めれば第二の評価を得る．\proofend
+\statement{例題}{}$x=\cos x$ を $[0,1]$ で解く．
+\solutionhead $g(x)=\cos x$ は $[0,1]$ を自身に写し，$|g'(x)|\le\sin1<1$．平均値定理から縮小条件が成り立つ．二分法は $f(x)=\cos x-x$ に適用できる．どちらも収束するが必要反復数は評価の違いを反映する．\proofend
+
+\statement{例題}{（Mathematica実習）}次のコードを新規ノートブックで上から実行し，計算を検討せよ．
+\begin{verbatim}
+ClearAll[f, bisect, g, seq, bracket, niter];
+f[x_] := x^3+x-1;
+bisect[f_, a_, b_, n_Integer] := Module[{lo=a, hi=b,m,j},
+  If[f[lo] f[hi]>=0, Return[$Failed]];
+  Do[m=(lo+hi)/2;
+    If[f[m]==0, Return[{m,m}]];
+    If[Sign[f[m]]==Sign[f[lo]], lo=m, hi=m],
+    {j,n}];
+  {lo,hi}
+];
+bracket = bisect[f,0,1,26];
+Print[N[{bracket, Mean[bracket]},12]];
+Print[N[Subtract@@Reverse[bracket]]/2];
+g[x_] := Cos[x];
+seq = NestList[g, N[1/2,50], 35];
+Print[N[Last[seq],15]];
+Print[Abs[seq[[-1]]-seq[[-2]]]/(1-Sin[1]) Sin[1]//N];
+Print[ListLinePlot[seq, PlotRange->All]];
+\end{verbatim}
+\solutionhead \verb|Module| は局所変数を作り，\verb|Do| は指定回数だけ処理を実行する．\verb|If| は条件が真か偽かで分岐する．\verb|Return| は関数から値を返す．\verb|NestList[g,x,n]| は初期値を含む反復列を返す．最後の不動点誤差評価には $|x_n-\alpha|\le q|x_n-x_{n-1}|/(1-q)$ を用いた．これは前の定理の第二式と縮小条件から従う．\verb|[[-1]]| はリストの末尾である．二分法の端点は正確な有理数として計算しているので，丸めによる符号誤判定をこの例では回避できる．\proofend
+\statement{問}{}$e^{-x}=x$ を二分法と不動点反復で計算し，絶対誤差 $10^{-8}$ 以下を保証する停止条件をそれぞれ設計せよ．不動点反復には適切な閉区間を選べ．
+\statement{問}{}$g(x)=2x$ の反復が不動点を持っていても一般に収束しないことを確認し，縮小条件の役割を説明せよ．
