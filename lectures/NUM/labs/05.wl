@@ -10,7 +10,7 @@ elim[a_,b_,pivot_:True] := Catch[Module[
    m[[i]]=m[[i]]-m[[i,k]]/m[[k,k]] m[[k]]]];
  x=ConstantArray[0,n];
  For[i=n,i>=1,i--,
-  x[[i]]=(m[[i,n+1]]-Sum[m[[i,j]] x[[j]],{j,i+1,n}])
+  x[[i]]=(m[[i,n+1]]-Total[Table[m[[i,j]] x[[j]],{j,i+1,n}]])
     /m[[i,i]]];
  x]];
 eps=10^-16;

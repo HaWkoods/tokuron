@@ -5,7 +5,7 @@
  v_{k+1}=\frac{Av_k}{\|Av_k\|_2}
 \]
 を計算する．各段階で $Av_k\ne0$ と仮定する．
-\statement{定理}{}実対称行列 $A$ の固有値を $|\lambda_1|>|\lambda_2|\ge\cdots\ge|\lambda_n|$ とし，単位固有ベクトル $q_i$ を取る．$v_0$ の $q_1$ 成分が非零なら，べき乗法の方向は $q_1$ の張る直線に収束する．
+\statement{定理}{}実対称行列 $A$（$n\ge2$）の固有値を $|\lambda_1|>|\lambda_2|\ge\cdots\ge|\lambda_n|$ とし，単位固有ベクトル $q_i$ を取る．$v_0$ の $q_1$ 成分が非零なら，べき乗法の方向は $q_1$ の張る直線に収束する．
 \proofhead $v_0=\sum_i c_iq_i$ と書けば
 \[
  \frac{A^kv_0}{c_1\lambda_1^k}
@@ -32,7 +32,7 @@
 \proofhead 正規直交固有基底で $v=\sum_i d_iq_i$ とおけば残差ノルムの二乗は $\sum_i(\lambda_i-\mu)^2d_i^2$．これは $\min_i|\lambda_i-\mu|^2$ 以上である．この評価はどの固有値に近いかまでは保証しない．\proofend
 \statement{例題}{（2つの質点の振動）}同じ質量1の2質点の変位が $x''=-Ax$，$A=\left(\begin{smallmatrix}2&-1\\-1&2\end{smallmatrix}\right)$ を満たすとする．
 \solutionhead 固有値は $1,3$，固有方向は $(1,1)^t,(1,-1)^t$ である．振動モード $x(t)=q\cos(\omega t)$ を代入すると $Aq=\omega^2q$，固有角周波数は $1,\sqrt3$．べき乗法では絶対値最大の固有値 $3$ に近づく．初期値が $(1,1)^t$ だけならこの方向は得られない．\proofend
-\statement{命題}{（逆反復法）}$A-\sigma I$ が正則で，$\sigma$ からの距離が最小の固有値が単純かつ他より厳密に近いとする．$(A-\sigma I)^{-1}$ のべき乗法によってその固有方向を求められる（初期値の該当固有成分は非零とする）．
+\statement{命題}{（逆反復法）}$A$ は実対称行列，$\sigma\in\mathbb R$ とする．$A-\sigma I$ が正則で，$\sigma$ からの距離が最小の固有値が単純かつ他より厳密に近いとする．$(A-\sigma I)^{-1}$ のべき乗法によってその固有方向を求められる（初期値の該当固有成分は非零とする）．
 \proofhead 固有ベクトルは変わらず，固有値は $(\lambda_i-\sigma)^{-1}$ となる．前の定理を適用する．各反復では逆行列を作らず $(A-\sigma I)w=v$ を解く．\proofend
 
 \statement{例題}{（Mathematica実習）}次のコードを実行し，数値結果と理論を比較せよ．

@@ -34,13 +34,14 @@ $M_3,\eta>0$ なら右辺を最小にする刻み幅は $h_*=(3\eta/M_3)^{1/3}$ 
 
 \statement{例題}{（Mathematica実習）}以下を実行し，理論と比較せよ．
 \begin{verbatim}
-ClearAll[hs,forward,central,ref,rows,good];
+ClearAll[hs,forward,central,ref,rows,good,err];
 hs=Table[10.^(-k),{k,1,16}];
 forward[h_] := (Sin[1.+h]-Sin[1.])/h;
 central[h_] := (Sin[1.+h]-Sin[1.-h])/(2 h);
 ref=N[Cos[1],50];
-rows=Table[{h,Abs[forward[h]-ref],
- Abs[central[h]-ref]},{h,hs}];
+err[v_] := N[Abs[Rationalize[v,0]-ref],20];
+rows=Table[{h,err[forward[h]],
+ err[central[h]]},{h,hs}];
 Print[TableForm[rows]];
 good=Table[Select[rows[[All,{1,i}]],Last[#]>0&],
  {i,{2,3}}];
@@ -48,6 +49,6 @@ Print[ListLogLogPlot[good,Joined->True,
  PlotLegends->{"forward","central"},
  AxesLabel->{"h","absolute error"}]];
 \end{verbatim}
-\solutionhead \verb|ListLogLogPlot| は両軸を対数目盛にする．打切り誤差が支配的な範囲では前進差分の傾きが約1，中心差分が約2となる．小さい $h$ では丸め誤差が優勢になり，この傾きが崩れる．対数表示のため零の誤差は \verb|Select| で除いている．高精度で再計算する場合は \verb|1.| を \verb|N[1,50]|，$h$ も正確な有理数からの高精度近似に変更する．\proofend
+\solutionhead \verb|ListLogLogPlot| は両軸を対数目盛にする．打切り誤差が支配的な範囲では前進差分の傾きが約1，中心差分が約2となる．小さい $h$ では丸め誤差が優勢になり，この傾きが崩れる．\verb|Rationalize[v,0]| は保存された近似値を正確な有理数に変換する（元の真値を復元する操作ではない）．高精度参照値との比較を機械精度の減算で潰さないようにしている．対数表示のため零の誤差は \verb|Select| で除いている．高精度で再計算する場合は \verb|1.| を \verb|N[1,50]|，$h$ も正確な有理数からの高精度近似に変更する．\proofend
 \statement{問}{}前進差分にも各評価値の絶対誤差 $\eta$ があるとき，上界 $M_2h/2+2\eta/h$ を導き，最適刻み幅を求めよ．
 \statement{問}{}位置 $s(t)=t^3+2t^2$ のデータに最大 $10^{-5}$ の測定誤差を加え，中心二階差分で加速度を推定せよ．刻み幅と誤差の関係を調べよ．乱数を用いる場合は \verb|SeedRandom[123]| で再現可能にせよ．
