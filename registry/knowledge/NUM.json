@@ -3,14 +3,14 @@
   "schema_version": 1,
   "title": "数値解析学",
   "semester": 5,
-  "production_status": "initial_draft_pending_pdf_and_audits",
-  "source_commit": "17c455066fd992c9f7bf78f9fc74dee33fd3e5f6",
+  "production_status": "enriched_initial_draft_pending_pdf_review",
+  "source_commit": "a0240ea126a546edb8ef819e757f8538f0c28dc1",
   "source_path": "lectures/NUM/main.tex",
-  "source_blob_sha": "fa5b861639e88b451d518f9f795381a222176253",
+  "source_blob_sha": "1ae02a92ff5f7e40733863adff230e1017d18e83",
   "source_files": [
     {
       "path": "lectures/NUM/main.tex",
-      "blob_sha": "fa5b861639e88b451d518f9f795381a222176253"
+      "blob_sha": "1ae02a92ff5f7e40733863adff230e1017d18e83"
     },
     {
       "path": "lectures/NUM/01.tex",
@@ -71,6 +71,18 @@
     {
       "path": "lectures/NUM/15.tex",
       "blob_sha": "f242aa7430329bf4540df551cd3a700b620fe48e"
+    },
+    {
+      "path": "lectures/NUM/05-supplement.tex",
+      "blob_sha": "154ca76d9f7c953fc55097de51a6084f1834e448"
+    },
+    {
+      "path": "lectures/NUM/12-supplement.tex",
+      "blob_sha": "b45d5160dc48af196396e78338a9447031f20a82"
+    },
+    {
+      "path": "lectures/NUM/15-supplement.tex",
+      "blob_sha": "c9a4d2f23c1786bd3355c32b0244867bc751f724"
     }
   ],
   "prerequisites": [
@@ -80,15 +92,15 @@
     "ANA1"
   ],
   "counts": {
-    "定義": 36,
-    "例題": 37,
-    "命題": 19,
-    "問": 33,
+    "定義": 37,
+    "例題": 40,
+    "命題": 21,
+    "問": 35,
     "定理": 20,
-    "系": 3,
+    "系": 4,
     "補題": 1
   },
-  "total": 149,
+  "total": 158,
   "items": [
     {
       "id": "NUM-D-1.1",
@@ -1111,6 +1123,46 @@
       "source_blob_sha": "a012604c53663df175d0c057164f8295beaf246a",
       "line_start": 46,
       "line_end": 46,
+      "explicit_prior_knowledge_ids": [],
+      "semantic_audit": "pending",
+      "mathlib_item_audit": "pending",
+      "formal_status": "not_run",
+      "wolfram_lab": null
+    },
+    {
+      "id": "NUM-W-5.12",
+      "course_id": "NUM",
+      "semester": 5,
+      "lecture": 5,
+      "number": "5.12",
+      "kind": "例題",
+      "name": "計算時間の比較",
+      "statement_tex": "同じ係数行列を何度も解く問題を考える．例えば回路の抵抗値は固定し，注入電流のみを多数変える場合である．一回のGauss消去が $O(n^3)$，後退・前進代入が $O(n^2)$ であるから，$m$ 個の右辺のため毎回消去する算法では $O(mn^3)$，分解を再利用する場合には $O(n^3+mn^2)$ となる．",
+      "proof_tex": "\\solutionhead Mathematicaの \\verb|LinearSolve[mat]| は係数行列に対応する求解関数を作る．次の実験では一回の準備と全求解を合わせた時間を比較する．測定される時間は機種・実行時の負荷・ライブラリなどに依存し，理論的な演算量と同じものではない．\n\\begin{verbatim}\nClearAll[mat, rhsList, times, solver, vals1, vals2, n];\nSeedRandom[123];\nn=200;\nmat=N[RandomReal[{-1,1},{n,n}]+n IdentityMatrix[n]];\nrhsList=RandomReal[{-1,1},{50,n}];\ntimes={AbsoluteTiming[\n   vals1=(LinearSolve[mat,#]& /@ rhsList);][[1]],\n AbsoluteTiming[solver=LinearSolve[mat];\n   vals2=(solver /@ rhsList);][[1]]};\nPrint[times];\nPrint[Max[Norm /@ (vals1-vals2)]];\nPrint[Max[MapThread[Norm[mat.#1-#2]&,{vals2,rhsList}]]];\n\\end{verbatim}\n\\verb|AbsoluteTiming| は経過時間と評価結果を組にして返す．\\verb|MapThread| は複数のリストの対応要素を関数に渡す．行列を $nI$ に小さい成分の乱数行列を加えたものとしたので，ほぼすべての生成結果で狭義行対角優位性が成り立つ（この構成では各非対角成分が高々1で，対角成分は $n-1$ 以上）．正則性と条件数に注意しながら実験する．\\proofend",
+      "source_path": "lectures/NUM/05-supplement.tex",
+      "source_blob_sha": "154ca76d9f7c953fc55097de51a6084f1834e448",
+      "line_start": 2,
+      "line_end": 18,
+      "explicit_prior_knowledge_ids": [],
+      "semantic_audit": "pending",
+      "mathlib_item_audit": "pending",
+      "formal_status": "not_run",
+      "wolfram_lab": "lectures/NUM/labs/05.wl"
+    },
+    {
+      "id": "NUM-Q-5.13",
+      "course_id": "NUM",
+      "semester": 5,
+      "lecture": 5,
+      "number": "5.13",
+      "kind": "問",
+      "name": "$n=100,200,400$，右辺の個数を $1,10,50$ に変えて複数回の計測を行い，中央値で比較せよ",
+      "statement_tex": "$n=100,200,400$，右辺の個数を $1,10,50$ に変えて複数回の計測を行い，中央値で比較せよ．実行時間の増加率と理論的演算量の違いについて考察せよ．",
+      "proof_tex": null,
+      "source_path": "lectures/NUM/05-supplement.tex",
+      "source_blob_sha": "154ca76d9f7c953fc55097de51a6084f1834e448",
+      "line_start": 19,
+      "line_end": 19,
       "explicit_prior_knowledge_ids": [],
       "semantic_audit": "pending",
       "mathlib_item_audit": "pending",
@@ -2463,6 +2515,86 @@
       "wolfram_lab": null
     },
     {
+      "id": "NUM-D-12.11",
+      "course_id": "NUM",
+      "semester": 5,
+      "lecture": 12,
+      "number": "12.11",
+      "kind": "定義",
+      "name": "適応Simpson法",
+      "statement_tex": "区間 $[a,b]$ の一枚のSimpson値を $S_0$，中点で二分した二枚の和を $S_1$ とする．主要誤差が四次で支配されるなら第12回のRichardson評価を局所的に用いて $|S_1-S_0|/15$ を推定誤差とする．推定値が割り当てた許容誤差以下なら受理し，そうでなければ左右の小区間をそれぞれ再帰的に計算する．許容誤差は左右に半分ずつ配分する．",
+      "proof_tex": null,
+      "source_path": "lectures/NUM/12-supplement.tex",
+      "source_blob_sha": "b45d5160dc48af196396e78338a9447031f20a82",
+      "line_start": 2,
+      "line_end": 2,
+      "explicit_prior_knowledge_ids": [],
+      "semantic_audit": "pending",
+      "mathlib_item_audit": "pending",
+      "formal_status": "not_run",
+      "wolfram_lab": null
+    },
+    {
+      "id": "NUM-P-12.12",
+      "course_id": "NUM",
+      "semester": 5,
+      "lecture": 12,
+      "number": "12.12",
+      "kind": "命題",
+      "name": "もし各受理区間の真の絶対誤差が割り当てた許容誤差以下であれば，全体の絶対誤差は最初の許容誤差以下である",
+      "statement_tex": "もし各受理区間の真の絶対誤差が割り当てた許容誤差以下であれば，全体の絶対誤差は最初の許容誤差以下である．",
+      "proof_tex": "\\proofhead 一回の分割で左右の許容誤差の和は親区間の許容誤差に等しい．有限回の分割後も受理区間の許容誤差の総和は初期値に等しく，積分の加法性と三角不等式から主張が従う．ただしRichardsonの推定誤差は一般には真の誤差上界でないので，この条件は自動的に満たされるわけではない．\\proofend",
+      "source_path": "lectures/NUM/12-supplement.tex",
+      "source_blob_sha": "b45d5160dc48af196396e78338a9447031f20a82",
+      "line_start": 3,
+      "line_end": 4,
+      "explicit_prior_knowledge_ids": [],
+      "semantic_audit": "pending",
+      "mathlib_item_audit": "pending",
+      "formal_status": "not_run",
+      "wolfram_lab": null
+    },
+    {
+      "id": "NUM-W-12.13",
+      "course_id": "NUM",
+      "semester": 5,
+      "lecture": 12,
+      "number": "12.13",
+      "kind": "例題",
+      "name": "局所的なピークを積分する",
+      "statement_tex": "$f(x)=\\exp(-400(x-3/10)^2)$ を $[0,1]$ で積分する．固定刻み幅ではピークの付近以外にも同数の評価点を割り当てるが，適応法では変化の大きな部分を細分することが期待できる．",
+      "proof_tex": "\\solutionhead 以下は教材用再帰実装である．最大深さに達しても受理条件を満たさないときは失敗を明示し，数値を返して成功したように見せない．\n\\begin{verbatim}\nClearAll[sim1,adapt,f,ans,ref];\nsim1[f_,a_,b_] := (b-a)/6 (f[a]+4 f[(a+b)/2]+f[b]);\nadapt[f_,a_,b_,tol_,depth_Integer] := Module[\n {m=(a+b)/2,s0,s1,left,right},\n s0=sim1[f,a,b]; s1=sim1[f,a,m]+sim1[f,m,b];\n If[Abs[s1-s0]/15<=tol,Return[s1+(s1-s0)/15]];\n If[depth<=0,Return[$Failed]];\n left=adapt[f,a,m,tol/2,depth-1];\n right=adapt[f,m,b,tol/2,depth-1];\n If[left===$Failed||right===$Failed,$Failed,left+right]];\nf[x_] := Exp[-400 (x-3/10)^2];\nans=adapt[f,0.,1.,10^-8,20];\nref=NIntegrate[f[x],{x,0,1},WorkingPrecision->40];\nPrint[{ans,ref}];\nIf[ans=!=$Failed,Print[Abs[ans-ref]]];\n\\end{verbatim}\n補正項 $(S_1-S_0)/15$ は主要誤差を相殺するRichardson外挿である．このコードは評価値の再利用を行わない簡易版である．また，極端に狭いピークが評価点間に隠れる場合には分割が開始されない可能性がある．適応法が常にピークを検出できるとは限らない．\\proofend",
+      "source_path": "lectures/NUM/12-supplement.tex",
+      "source_blob_sha": "b45d5160dc48af196396e78338a9447031f20a82",
+      "line_start": 5,
+      "line_end": 24,
+      "explicit_prior_knowledge_ids": [],
+      "semantic_audit": "pending",
+      "mathlib_item_audit": "pending",
+      "formal_status": "not_run",
+      "wolfram_lab": "lectures/NUM/labs/12.wl"
+    },
+    {
+      "id": "NUM-Q-12.14",
+      "course_id": "NUM",
+      "semester": 5,
+      "lecture": 12,
+      "number": "12.14",
+      "kind": "問",
+      "name": "ピークの位置と幅を変え，固定刻みの方法，適応法，組込み積分で得られる値を比較せよ",
+      "statement_tex": "ピークの位置と幅を変え，固定刻みの方法，適応法，組込み積分で得られる値を比較せよ．誤差の推定が過小になる例を探せ．",
+      "proof_tex": null,
+      "source_path": "lectures/NUM/12-supplement.tex",
+      "source_blob_sha": "b45d5160dc48af196396e78338a9447031f20a82",
+      "line_start": 25,
+      "line_end": 25,
+      "explicit_prior_knowledge_ids": [],
+      "semantic_audit": "pending",
+      "mathlib_item_audit": "pending",
+      "formal_status": "not_run",
+      "wolfram_lab": null
+    },
+    {
       "id": "NUM-D-13.1",
       "course_id": "NUM",
       "semester": 5,
@@ -3083,6 +3215,66 @@
       "mathlib_item_audit": "pending",
       "formal_status": "not_run",
       "wolfram_lab": null
+    },
+    {
+      "id": "NUM-P-15.11",
+      "course_id": "NUM",
+      "semester": 5,
+      "lecture": 15,
+      "number": "15.11",
+      "kind": "命題",
+      "name": "三重対角行列のThomas法",
+      "statement_tex": "下側対角を $a_i$（$i=2,\\ldots,m$），主対角を $b_i$，上側対角を $c_i$（$i=1,\\ldots,m-1$）とする三重対角線形系を考える．消去の際にピボットが零にならなければ，\n\\[\n \\begin{aligned}\n  \\tilde b_1&=b_1,\\quad \\tilde d_1=d_1,\\\\\n  q_i&=a_i/\\tilde b_{i-1},\\\\\n  \\tilde b_i&=b_i-q_i c_{i-1},\\quad\n  \\tilde d_i=d_i-q_i\\tilde d_{i-1}\n \\end{aligned}\n\\]\nを計算し，$x_m=\\tilde d_m/\\tilde b_m$，\n$x_i=(\\tilde d_i-c_i x_{i+1})/\\tilde b_i$ とすれば解が得られる．必要演算回数・記憶量はいずれも $O(m)$ である．",
+      "proof_tex": "\\proofhead 第5回のGauss消去を，零でない三本の対角成分だけに対して実行したものである．第 $i-1$ 行を用いて第 $i$ 行の下側対角成分を消去しても，それより右側の遠い成分は生じない．各行で定数回の演算しか要さず，後退代入も同様．\\proofend",
+      "source_path": "lectures/NUM/15-supplement.tex",
+      "source_blob_sha": "c9a4d2f23c1786bd3355c32b0244867bc751f724",
+      "line_start": 2,
+      "line_end": 13,
+      "explicit_prior_knowledge_ids": [],
+      "semantic_audit": "pending",
+      "mathlib_item_audit": "pending",
+      "formal_status": "not_run",
+      "wolfram_lab": null
+    },
+    {
+      "id": "NUM-C-15.12",
+      "course_id": "NUM",
+      "semester": 5,
+      "lecture": 15,
+      "number": "15.12",
+      "kind": "系",
+      "name": "本回の熱伝導問題では $h^2A$ の主対角 $2$，上下対角 $-1$ に対して消去ピボットは $\\tilde b_i=(i+1)/i$ となる",
+      "statement_tex": "本回の熱伝導問題では $h^2A$ の主対角 $2$，上下対角 $-1$ に対して消去ピボットは $\\tilde b_i=(i+1)/i$ となる．従って零ピボットは発生しない．",
+      "proof_tex": "\\proofhead $\\tilde b_1=2$．$\\tilde b_i=2-1/\\tilde b_{i-1}=2-(i-1)/i=(i+1)/i$ を帰納的に得る．\\proofend",
+      "source_path": "lectures/NUM/15-supplement.tex",
+      "source_blob_sha": "c9a4d2f23c1786bd3355c32b0244867bc751f724",
+      "line_start": 14,
+      "line_end": 15,
+      "explicit_prior_knowledge_ids": [],
+      "semantic_audit": "pending",
+      "mathlib_item_audit": "pending",
+      "formal_status": "not_run",
+      "wolfram_lab": null
+    },
+    {
+      "id": "NUM-W-15.13",
+      "course_id": "NUM",
+      "semester": 5,
+      "lecture": 15,
+      "number": "15.13",
+      "kind": "例題",
+      "name": "高速解法の比較",
+      "statement_tex": "差分問題で行列を作る代わりに三本の対角成分だけを用いる．右辺は $h^2 f(x_i)$ として計算する．",
+      "proof_tex": "\\solutionhead 次のコードで自作のThomas法と疎行列の組込み解法を比較する．\n\\begin{verbatim}\nClearAll[thomas,n,h,rhs,mat,x1,x2,grid,t1,t2];\nthomas[a_,b_,c_,d_] := Catch[Module[\n {p=b,r=d,x,m=Length[b],i,q},\n Do[If[p[[i-1]]==0,Throw[$Failed]];\n  q=a[[i-1]]/p[[i-1]];\n  p[[i]]=p[[i]]-q c[[i-1]];\n  r[[i]]=r[[i]]-q r[[i-1]],{i,2,m}];\n If[p[[m]]==0,Throw[$Failed]];\n x=ConstantArray[0,m]; x[[m]]=r[[m]]/p[[m]];\n Do[x[[i]]=(r[[i]]-c[[i]] x[[i+1]])/p[[i]],\n {i,m-1,1,-1}];x]];\nn=1000; h=1./n; grid=Range[n-1] h;\nrhs=h^2 Pi^2 Sin[Pi grid];\nmat=SparseArray[{Band[{1,1}]->2.,\n Band[{1,2}]->-1.,Band[{2,1}]->-1.},{n-1,n-1}];\n{t1,x1}=AbsoluteTiming[thomas[ConstantArray[-1.,n-2],\n ConstantArray[2.,n-1],ConstantArray[-1.,n-2],rhs]];\n{t2,x2}=AbsoluteTiming[LinearSolve[mat,rhs]];\nPrint[{t1,t2,Norm[x1-x2,Infinity]}];\nPrint[{Norm[mat.x1-rhs,Infinity],\n Norm[x1-Sin[Pi grid],Infinity]}];\n\\end{verbatim}\n理論上の $O(n)$ という演算量は，処理系が高度に最適化した疎行列の求解より自作コードが必ず速いことを意味しない．実際の測定時間とノルムを確認し，実装と算法を区別する．ここでは内部点が多くなるため，疎行列を利用する意味が特に明確になる．\\proofend",
+      "source_path": "lectures/NUM/15-supplement.tex",
+      "source_blob_sha": "c9a4d2f23c1786bd3355c32b0244867bc751f724",
+      "line_start": 16,
+      "line_end": 41,
+      "explicit_prior_knowledge_ids": [],
+      "semantic_audit": "pending",
+      "mathlib_item_audit": "pending",
+      "formal_status": "not_run",
+      "wolfram_lab": "lectures/NUM/labs/15.wl"
     }
   ],
   "notes": "ANA1 台帳未登録。実習コードはMathematica未実行、全項目形式検証・意味照合未完。",
@@ -3095,5 +3287,6 @@
     "LIN2-C-10.7",
     "ODE2-C-1.4"
   ],
-  "wolfram_lab_count": 15
+  "wolfram_lab_count": 15,
+  "wolfram_code_experiments": 18
 }
