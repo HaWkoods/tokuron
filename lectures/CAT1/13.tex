@@ -28,7 +28,7 @@
 \statement{定義}{}図式 $F$ の余錐は射族 $\iota_j:F(j)\to Q$ で $\iota_jF(u)=\iota_i$ を満たすものである．任意の余錐 $(Y,y_j)$ に対して $h\iota_j=y_j$ なる $h:Q\to Y$ が一意に存在するとき余極限錐といい，$Q=\operatorname{colim}F$ と書く．
 \[
 \begin{tikzcd}
-F(i)\arrow[rr,"F(u)"]\arrow[dr,"\iota_i"'] && F(j)\arrow[dl,"\iota_j"]\\ & Q\arrow[d,dashed,"\exists!h"] &\\ & Y &
+F(i)\arrow[rr,"F(u)"]\arrow[dr,"\iota_i"]\arrow[ddr,bend right=15,"y_i"'] && F(j)\arrow[dl,"\iota_j"']\arrow[ddl,bend left=15,"y_j"]\\ & Q\arrow[d,dashed,"\exists!h"] &\\ & Y &
 \end{tikzcd}
 \]
 余錐では射が図式から頂点へ集まる．余極限では任意の余錐の頂点 $Y$ への射が一意に決まり，$h\iota_i=y_i$ をすべての $i$ について要求する．
