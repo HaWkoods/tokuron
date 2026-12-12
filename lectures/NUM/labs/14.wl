@@ -17,3 +17,15 @@ pts=Table[{0.03 k,(-2.)^k,(1/4.)^k,Exp[-3. k]},
  {k,0,12}];
 Print[ListLinePlot[Table[pts[[All,{1,i}]],{i,2,4}],
  PlotLegends->{"explicit","implicit","exact"}]];
+ClearAll[rkstep, ode, logistic, rrsol, t, yy];
+rkstep[f_,{t_,y_},h_] := Module[{k1,k2,k3,k4},
+ k1=f[t,y]; k2=f[t+h/2,y+h k1/2];
+ k3=f[t+h/2,y+h k2/2]; k4=f[t+h,y+h k3];
+ {t+h,y+h (k1+2 k2+2 k3+k4)/6}];
+ode[t_,y_] := y (1-y);
+logistic=NestList[rkstep[ode,#,1/20]&,N[{0,1/10}],100];
+rrsol=NDSolveValue[{yy'[t]==yy[t](1-yy[t]),
+ yy[0]==1/10},yy,{t,0,5}];
+Print[{Last[logistic],rrsol[5]}];
+Print[Show[ListLinePlot[logistic,PlotStyle->Red],
+ Plot[rrsol[t],{t,0,5}]]];

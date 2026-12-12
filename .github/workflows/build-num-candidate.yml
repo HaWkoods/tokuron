@@ -2,7 +2,7 @@ name: Build NUM review candidate
 on:
   push:
     branches: [draft/num-001]
-    paths: ['.github/workflows/build-num-candidate-candidate.yml','lectures/NUM/**']
+    paths: ['.github/workflows/build-num-candidate.yml','lectures/NUM/**']
   workflow_dispatch:
 permissions:
   contents: write
@@ -46,6 +46,7 @@ jobs:
             build/NUM.pdf
             build/NUM-review/
             lectures/NUM/*.tex
+            lectures/NUM/labs/*.wl
             tex/tokuron-*.tex
           if-no-files-found: error
       - name: Save unpublished candidate

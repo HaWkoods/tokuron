@@ -4,7 +4,7 @@ f[x_] := x^3+x-1;
 bisect[f_, a_, b_, n_Integer] := Module[{lo=a, hi=b,m,j},
   If[f[lo] f[hi]>=0, Return[$Failed]];
   Do[m=(lo+hi)/2;
-    If[f[m]==0, Return[{m,m}]];
+    If[f[m]==0, lo=m;hi=m;Break[]];
     If[Sign[f[m]]==Sign[f[lo]], lo=m, hi=m],
     {j,n}];
   {lo,hi}

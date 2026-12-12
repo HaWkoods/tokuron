@@ -28,7 +28,29 @@ Euler法は一歩で一回の傾きを評価するが，区間内の傾きの変
  Y_{k+1}&=Y_k+h(k_1+2k_2+2k_3+k_4)/6.
 \end{aligned}
 \]
-十分滑らかな問題に対する古典的4次法である．本稿では一般の非線形系での四次収束の完全証明は省き，以下で線形テスト方程式に対する誤差を導く．
+十分滑らかな問題に対する古典的4次法である．時間を一つの状態変数として追加すれば，非自律系も自律系として扱える．
+\statement{定理}{（古典的4段法の収束）}$y'=f(y)$ において $f$ は解と数値計算に用いる点を含む凸領域の近傍で $C^4$ 級とし，必要な導関数は一様に有界とする．固定時間区間で真値からの局所誤差は $O(h^5)$，同じ初期値からの大域誤差は $O(h^4)$ となる．
+\proofhead $f=f(y),A=Df(y),B=D^2f(y),C=D^3f(y)$ と置く．$B,C$ は対称多重線形写像である．真値の一歩の展開は
+\[
+ y+hf+\frac{h^2}{2}Af+\frac{h^3}{6}(A^2f+B(f,f))
+ +\frac{h^4}{24}\{A^3f+AB(f,f)+3B(f,Af)+C(f,f,f)\}
+ +O(h^5).
+\]
+これは $y'=f$ を順に微分して得る．算法の各傾きを同じ点 $y$ のまわりに三次まで展開すると
+\[
+\begin{aligned}
+ k_1={}&f,\\
+ k_2={}&f+\tfrac h2 Af+\tfrac{h^2}8 B(f,f)
+                    +\tfrac{h^3}{48}C(f,f,f)+O(h^4),\\
+ k_3={}&f+\tfrac h2 Af+h^2(\tfrac14 A^2f+\tfrac18 B(f,f))\\
+       &+h^3(\tfrac1{16}AB(f,f)+\tfrac18 B(f,Af)+
+                      \tfrac1{48}C(f,f,f))+O(h^4),\\
+ k_4={}&f+hAf+h^2(\tfrac12 A^2f+\tfrac12 B(f,f))\\
+       &+h^3(\tfrac14 A^3f+\tfrac18 AB(f,f)+
+                 \tfrac12 B(f,Af)+\tfrac16 C(f,f,f))+O(h^4).
+\end{aligned}
+\]
+重み $(1,2,2,1)/6$ を用いると真値の展開の四次まで一致する．ゆえに局所誤差は $O(h^5)$．各段階の傾きの差を $f$ のLipschitz定数で順に評価すると一歩写像のLipschitz定数は $1+O(h)$ である（例えば第2傾きの差は $L(1+hL/2)\|Y-Z\|$ 以下，第3・第4傾きも同様に有界な定数倍になる）．第13回の誤差漸化式で局所誤差の項を $Ch^5$ と置けば大域誤差 $O(h^4)$ が従う．\proofend
 \statement{命題}{}テスト方程式 $y'=\lambda y$ に対し，Euler法，中点法，古典的4段法はそれぞれ $Y_{k+1}=R(h\lambda)Y_k$ となり，
 \[
  R(z)=1+z,\quad 1+z+z^2/2,\quad
@@ -62,8 +84,20 @@ pts=Table[{0.03 k,(-2.)^k,(1/4.)^k,Exp[-3. k]},
  {k,0,12}];
 Print[ListLinePlot[Table[pts[[All,{1,i}]],{i,2,4}],
  PlotLegends->{"explicit","implicit","exact"}]];
+ClearAll[rkstep, ode, logistic, rrsol, t, yy];
+rkstep[f_,{t_,y_},h_] := Module[{k1,k2,k3,k4},
+ k1=f[t,y]; k2=f[t+h/2,y+h k1/2];
+ k3=f[t+h/2,y+h k2/2]; k4=f[t+h,y+h k3];
+ {t+h,y+h (k1+2 k2+2 k3+k4)/6}];
+ode[t_,y_] := y (1-y);
+logistic=NestList[rkstep[ode,#,1/20]&,N[{0,1/10}],100];
+rrsol=NDSolveValue[{yy'[t]==yy[t](1-yy[t]),
+ yy[0]==1/10},yy,{t,0,5}];
+Print[{Last[logistic],rrsol[5]}];
+Print[Show[ListLinePlot[logistic,PlotStyle->Red],
+ Plot[rrsol[t],{t,0,5}]]];
 \end{verbatim}
-\solutionhead \verb|Sequence@@| はリストの要素を外側のリストに展開するために使っている．厳密な有理刻み幅を用い，丸め誤差の影響が小さい条件で次数を観察する．\verb|RegionPlot| は条件を満たす平面領域を描く．虚数単位は大文字の \verb|I| である．この実習で確認するのは線形テスト方程式での収束であり，非線形問題の一般定理の代わりではない．\proofend
+\solutionhead \verb|Sequence@@| はリストの要素を外側のリストに展開するために使っている．厳密な有理刻み幅を用い，丸め誤差の影響が小さい条件で次数を観察する．\verb|RegionPlot| は条件を満たす平面領域を描く．虚数単位は大文字の \verb|I| である．前半では線形テスト方程式での収束と安定性を確認し，後半では実際に四段法を実装してロジスティック方程式を解く．\verb|rkstep| は時刻と状態の組を一歩進める関数である．\proofend
 \statement{問}{}中点法の絶対減衰領域と負の実軸の共通部分を求めよ．
-\statement{問}{}$y'=y(1-y)$ に対する古典的4段法を上の定義から実装し，$y(0)=1/10$，$0\le t\le5$ の解を \verb|NDSolveValue| の高精度結果と比較せよ．
+\statement{問}{}ロジスティック方程式の実習で刻み幅を半分ずつにし，高精度の初期値と \verb|NDSolveValue| の高精度結果を使って四次収束が観察できる範囲を調べよ．
 \statement{問}{}$y'=-100(y-\cos t)-\sin t,\ y(0)=1$ の真値が $\cos t$ であることを示し，陽的Euler法の刻み幅による違いを調べよ．
