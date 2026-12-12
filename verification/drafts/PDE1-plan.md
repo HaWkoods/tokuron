@@ -25,3 +25,6 @@ Stein–Shakarchi, Fourier Analysis: An Introduction, Princeton 2003, 第1章§1
 - Analysis/Calculus/Deriv/MeanValue.lean b6d4e325c07c622589dda35dea943edd4b5e8f19: exists_deriv_eq_slope, monotoneOn_of_deriv_nonneg
 - MeasureTheory/Integral/IntervalIntegral/IntegrationByParts.lean 259ac3c838379787b30d98dad0cc276cb1d04752: integral_mul_deriv_eq_deriv_mul_of_hasDerivAt（部分積分、形式版はLebesgue）
 直接対応は基礎補題まで。PDE全体の定理の直接対応は未特定。古典解の独自証明を使用。先行補助Leanは未実行。全項目形式化・意味照合・独立査読は未完。
+
+## 追加の実ソース照合・前提知識
+Mathlib AddCircle.lean の hasSum_sq_fourierCoeffOn, tsum_sq_fourierCoeffOn（L²・Lebesgue版のParseval）、fourierCoeff_tsum_fourier_smul（絶対収束級数の係数抽出）を実本文で取得。第5回はFejérの定理と有限次元直交性からRiemann版を証明するため、L²の定理を読者の前提としない。Stein–Shakarchi 第4章§4 pp.119–120 の周期熱核と畳み込みの本文を追加確認。CAL2実台帳の CAL2-T-3.1（置換積分と部分積分）、CAL2-T-7.2（連鎖律）、CAL2-T-8.5（極値の必要条件と二次判定）、CAL2-P-8.12（二階連鎖律）を確認し、回別参照候補を登録した。全項目の仮定・依存監査は未完。初回組版は題名のU+2160により失敗し、ASCII Iへ変更。第11回の速度項収束証明を整理、修正版原稿4a1805dfcb45111dae56cec462e24dc35c68fa6f、run 48997881474。
