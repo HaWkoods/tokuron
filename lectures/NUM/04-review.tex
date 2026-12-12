@@ -1,0 +1,36 @@
+\par\Needspace{5\baselineskip}\medskip
+\noindent\textbf{補足：根の誤差保証と惑星軌道}
+\statement{定理}{（残差による根の事後誤差評価）}$f$ は閉区間 $[a,b]$ で連続，内部で微分可能とする．根 $\alpha\in[a,b]$ が存在し，全内部点で $|f'|\ge m>0$ なら根は一意であり，
+\[
+ |x-\alpha|\le |f(x)|/m\qquad(x\in[a,b]).
+\]
+\proofhead 異なる二点を取れば平均値定理により $|f(x)-f(y)|\ge m|x-y|$ である．従って根は一意で，$y=\alpha$ を代入して誤差評価を得る．\proofend
+\statement{命題}{（区間を維持するNewton法）}連続な $f$ の符号が区間の両端で異なるとする．中点から計算したNewton候補が中央半分に入れば採用し，それ以外では中点を採用する．新しい符号変化区間を選ぶ操作を繰り返すと，途中で根が得られない限り，区間長は毎回高々 $3/4$ 倍となる．
+\proofhead 採用点は $[a+(b-a)/4,b-(b-a)/4]$ 内にある．どちらの部分区間も長さは高々 $3(b-a)/4$．二分法と同じ入れ子区間の議論で根への収束を得る．導関数が零で候補を作れない場合も中点を選ぶ．この保証は厳密演算におけるものである．\proofend
+\statement{例題}{（Kepler方程式）}楕円軌道における時刻に対応する平均近点角 $M$ と離心近点角 $E$ の関係を
+\[
+ E-e\sin E=M,\qquad 0\le e<1
+\]
+とモデル化する．$e=4/5,M=1$（角度はラジアン）で $E$ を求めよ．
+\solutionhead $f(E)=E-e\sin E-M$ と置くと $f(0)<0<f(\pi)$，$f'(E)=1-e\cos E\ge1-e=1/5$．従って根は一意で，残差の5倍が厳密演算での角度誤差上界になる．以下のコードは区間を維持する方法である．
+\begin{verbatim}
+ClearAll[kep,dkep,safe,ans,z];
+kep[z_] := z-(4/5) Sin[z]-1;
+dkep[z_] := 1-(4/5) Cos[z];
+safe[f_,df_,a_,b_,n_Integer] := Module[
+ {lo=a,hi=b,m,c,v,j},
+ If[Sign[f[lo]] Sign[f[hi]]>=0,Return[$Failed]];
+ Do[m=(lo+hi)/2;c=m;
+  If[df[m]!=0,v=m-f[m]/df[m];
+   If[lo+(hi-lo)/4<=v<=hi-(hi-lo)/4,c=v]];
+  If[f[c]==0,lo=c;hi=c;Break[]];
+  If[Sign[f[c]]==Sign[f[lo]],lo=c,hi=c],
+ {j,n}];{lo,hi}];
+ans=safe[kep,dkep,N[0,50],N[Pi,50],90];
+Print[N[{Mean[ans],(Last[ans]-First[ans])/2,
+ 5 Abs[kep[Mean[ans]]]},20]];
+Print[FindRoot[kep[z]==0,{z,N[1,50]},
+ WorkingPrecision->50]];
+\end{verbatim}
+出力の第2成分は区間半幅，第3成分は残差による評価である．高精度で計算しても符号判定や残差には丸め誤差が残るので，これらの表示値自体は厳密な証明付き区間ではない．\proofend
+\statement{問}{}$e=0,0.8,0.99$ と変えて，初期値 $E_0=M$ の通常のNewton法と区間維持法の挙動を比較せよ．$e$ が1に近づくと上の誤差評価がどう変わるか説明せよ．
