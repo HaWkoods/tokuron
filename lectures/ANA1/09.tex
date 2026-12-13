@@ -30,7 +30,7 @@ E(z+w)=E(z)E(w),\qquad E(0)=1,\qquad E(z)\ne0.
 $t>0$ で指数級数の全項が非負なので $e^t\ge t^{m+1}/(m+1)!$．よって $0\le t^me^{-t}\le(m+1)!/t\to0$．
 \end{proof}
 \begin{df}[複素三角関数]\label{complextrig}
-$\cos z=(e^{iz}+e^{-iz})/2$，$\sin z=(e^{iz}-e^{-iz})/(2i)$ と定める．
+複素数 $z\in\C$ に対して $\cos z=(e^{iz}+e^{-iz})/2$，$\sin z=(e^{iz}-e^{-iz})/(2i)$ と定める．
 \end{df}
 \begin{pr}[Eulerの公式と三角関数]
 任意の $z\in\C$ で
@@ -47,26 +47,26 @@ $\cos z=(e^{iz}+e^{-iz})/2$，$\sin z=(e^{iz}-e^{-iz})/(2i)$ と定める．
 \begin{pr}[複素指数の絶対値と周期]\label{expmod}
 $z=x+iy$ ($x,y\in\R$) に対して
 $e^z=e^x(\cos y+i\sin y)$，$|e^z|=e^x$ であり，
-$e^z=e^w$ と $z-w\in2\pi i\Z$ は同値である．
+任意の $w\in\C$ について $e^z=e^w$ と $z-w\in2\pi i\Z$ は同値である．
 \end{pr}
 \begin{proof}
 加法公式とEulerの公式を適用する．絶対値は $\cos^2y+\sin^2y=1$ から従う．$e^{z-w}=1$ なら絶対値により実部は0，虚部は実三角関数の周期性から $2\pi$ の整数倍である．逆は周期性から従う．
 \end{proof}
 \begin{worked}[1の冪根と直交性]
-$m\ge1$ とし $\omega=e^{2\pi i/m}$ とおく．整数 $k$ について $\sum_{j=0}^{m-1}\omega^{jk}$ を求めよ．
+正整数 $m$ をとり $\omega=e^{2\pi i/m}$ とおく．整数 $k$ について $\sum_{j=0}^{m-1}\omega^{jk}$ を求めよ．
 \end{worked}
 \begin{sol}
 $m$ が $k$ を割る場合は全項1で和は $m$．そうでなければ $\omega^k\ne1$ だから有限等比和の公式により $(1-\omega^{km})/(1-\omega^k)=0$ である．この消去は異なる周波数の直交性の離散版である．
 \end{sol}
 \begin{pr}[双曲線関数と指数表示]
-$\cosh z=(e^z+e^{-z})/2$，$\sinh z=(e^z-e^{-z})/2$ と定める．
+複素数 $z\in\C$ について $\cosh z=(e^z+e^{-z})/2$，$\sinh z=(e^z-e^{-z})/2$ と定める．
 $\cosh^2 z-\sinh^2z=1$，$\cos(iz)=\cosh z$，$\sin(iz)=i\sinh z$ が成り立ち，実変数について $\cosh'=\sinh$，$\sinh'=\cosh$ である．
 \end{pr}
 \begin{proof}
 第一の等式は平方差を展開し $e^ze^{-z}=1$ を使う．次の二式は複素三角関数の定義に $iz$ を代入すればよい．実変数の微分公式は指数関数の微分公式と連鎖律により従う．
 \end{proof}
 \begin{worked}[指数関数の近似]
-任意の $r>0$ に対し $|z|\le r$ で指数関数の次数 $N$ のTaylor多項式との差を評価せよ．
+任意の実数 $r>0$ と非負整数 $N$ に対し $|z|\le r$ で指数関数の次数 $N$ のTaylor多項式との差を評価せよ．
 \end{worked}
 \begin{sol}
 $N+2>r$ とする．尾部の各項について
