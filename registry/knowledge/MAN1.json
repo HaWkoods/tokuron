@@ -37,35 +37,35 @@
     },
     {
       "path": "lectures/MAN1/08.tex",
-      "blob_sha": "993b23618c65c2bba0a659892b85ab0cd3c9a798"
+      "blob_sha": "a455788c28c54a27824da0360e1118754a4c2184"
     },
     {
       "path": "lectures/MAN1/09.tex",
-      "blob_sha": "1c87bd4fc598e1bd33ca359e0084066a788ab78a"
+      "blob_sha": "b74c7b5d0df0f2cf5ddda7abb706e4bfe7ddfb0d"
     },
     {
       "path": "lectures/MAN1/10.tex",
-      "blob_sha": "76dd4d78c388745c617b73a738037e7c6e094fe5"
+      "blob_sha": "49a892fca87b0e2e4fa777eb1b23360e9c7dabc5"
     },
     {
       "path": "lectures/MAN1/11.tex",
-      "blob_sha": "e8df0898951361bfff92bdce7827e10291ea7662"
+      "blob_sha": "75058bc260fa4072437e2673f34c14393fd6c302"
     },
     {
       "path": "lectures/MAN1/12.tex",
-      "blob_sha": "2d290ec8f533b4e68ffe25f483b776e37d4d9cbb"
+      "blob_sha": "de4e3d1fcc3a7b482fb95715c80823608a26a936"
     },
     {
       "path": "lectures/MAN1/13.tex",
-      "blob_sha": "04a6cbbf47a59a143211de3ce9f7ce48d0c03c16"
+      "blob_sha": "052a8b0324c0c98433e17f80a6f37d05fa110634"
     },
     {
       "path": "lectures/MAN1/14.tex",
-      "blob_sha": "ad97a89b0c3175ee603719c503f39fd7c2b9d464"
+      "blob_sha": "058fd8e7e05148e15ea3aaa493e471050186641c"
     },
     {
       "path": "lectures/MAN1/15.tex",
-      "blob_sha": "83588785d116158491f8ba6288e0ed4f6c0cb551"
+      "blob_sha": "9d573a4e0ed0fb101791679b9b1c3e5d50c5bdbf"
     }
   ],
   "lectures": [
@@ -1987,12 +1987,12 @@
       "number": "8.1",
       "kind": "定義",
       "title": "関数芽",
-      "full_tex": "\\defn{関数芽}{$p$ の近傍で定義された滑らかな実数値関数を，ある共通近傍で一致するとき同値とする．その類全体 $\\mathcal O_p$ は和と積を持つ実代数である．値 $f(p)$ は芽のみに依存する．}",
+      "full_tex": "\\defn{関数芽}{滑らかな多様体 $M$ の点 $p\\in M$ の近傍で定義された滑らかな実数値関数を，ある共通近傍で一致するとき同値とする．その類全体 $\\mathcal O_p$ は和と積を持つ実代数である．値 $f(p)$ は芽のみに依存する．}",
       "proof_or_solution_present": false,
       "source_path": "lectures/MAN1/08.tex",
       "start_line": 3,
       "end_line": 3,
-      "source_blob_sha": "993b23618c65c2bba0a659892b85ab0cd3c9a798",
+      "source_blob_sha": "a455788c28c54a27824da0360e1118754a4c2184",
       "semantic_review": "pending"
     },
     {
@@ -2003,12 +2003,12 @@
       "number": "8.2",
       "kind": "定義",
       "title": "点における導分",
-      "full_tex": "\\defn{点における導分}{実線形写像 $D:\\mathcal O_p\\to\\R$ が $D(fg)=f(p)Dg+g(p)Df$ を満たすとき導分という．}",
+      "full_tex": "\\defn{点における導分}{滑らかな多様体 $M$ の点 $p\\in M$ における関数芽の代数 $\\mathcal O_p$ 上の実線形写像 $D:\\mathcal O_p\\to\\R$ が $D(fg)=f(p)Dg+g(p)Df$ を満たすとき導分という．}",
       "proof_or_solution_present": false,
       "source_path": "lectures/MAN1/08.tex",
       "start_line": 4,
       "end_line": 4,
-      "source_blob_sha": "993b23618c65c2bba0a659892b85ab0cd3c9a798",
+      "source_blob_sha": "a455788c28c54a27824da0360e1118754a4c2184",
       "semantic_review": "pending"
     },
     {
@@ -2019,12 +2019,12 @@
       "number": "8.3",
       "kind": "命題",
       "title": "曲線から導分へ",
-      "full_tex": "\\prop{曲線から導分へ}{$v=[c]\\in T_pM$ に対し $D_v f=(f\\circ c)'(0)$ と置けば，$D_v$ は導分であり $v\\mapsto D_v$ は線形である．}\n\\proofhead 芽の代表元の変更は十分小さい $t$ で値を変えない．座標表示での連鎖律から $D_v f=D(f\\varphi^{-1})_{\\varphi(p)}\\,v_\\varphi(v)$ となる．従って曲線の代表にも依存せず線形であり，積の微分公式が導分条件を与える．\\proofend",
+      "full_tex": "\\prop{曲線から導分へ}{滑らかな多様体 $M$ の点 $p\\in M$ における接ベクトル $v=[c]\\in T_pM$ に対し $D_v f=(f\\circ c)'(0)$ と置けば，$D_v$ は導分であり $v\\mapsto D_v$ は線形である．}\n\\proofhead 芽の代表元の変更は十分小さい $t$ で値を変えない．座標表示での連鎖律から $D_v f=D(f\\varphi^{-1})_{\\varphi(p)}\\,v_\\varphi(v)$ となる．従って曲線の代表にも依存せず線形であり，積の微分公式が導分条件を与える．\\proofend",
       "proof_or_solution_present": true,
       "source_path": "lectures/MAN1/08.tex",
       "start_line": 5,
       "end_line": 6,
-      "source_blob_sha": "993b23618c65c2bba0a659892b85ab0cd3c9a798",
+      "source_blob_sha": "a455788c28c54a27824da0360e1118754a4c2184",
       "semantic_review": "pending"
     },
     {
@@ -2040,7 +2040,7 @@
       "source_path": "lectures/MAN1/08.tex",
       "start_line": 7,
       "end_line": 10,
-      "source_blob_sha": "993b23618c65c2bba0a659892b85ab0cd3c9a798",
+      "source_blob_sha": "a455788c28c54a27824da0360e1118754a4c2184",
       "semantic_review": "pending"
     },
     {
@@ -2051,12 +2051,12 @@
       "number": "8.5",
       "kind": "定理",
       "title": "導分と接ベクトルの同一視",
-      "full_tex": "\\thm{導分と接ベクトルの同一視}{写像 $v\\mapsto D_v$ は $T_pM$ から導分全体への線形同型である．}\n\\proofhead 任意の導分 $D$ は $D1=D(1\\cdot1)=2D1$ より定数を消す．座標を原点に中心化し，上の展開に適用すれば\n\\[Df=\\sum_i D(x^i)\\,\\partial_i(f\\varphi^{-1})(0).\\]\n従って $a_i=D(x^i)$ と置くと $D=D_v$，ただし $v_\\varphi(v)=a$ である．また $D_v(x^i)=a_i$ であるから零導分に対応する速度は零のみである．\\proofend",
+      "full_tex": "\\thm{導分と接ベクトルの同一視}{滑らかな多様体 $M$ の点 $p\\in M$ における写像 $v\\mapsto D_v$ は $T_pM$ から導分全体への線形同型である．}\n\\proofhead 任意の導分 $D$ は $D1=D(1\\cdot1)=2D1$ より定数を消す．座標を原点に中心化し，上の展開に適用すれば\n\\[Df=\\sum_i D(x^i)\\,\\partial_i(f\\varphi^{-1})(0).\\]\n従って $a_i=D(x^i)$ と置くと $D=D_v$，ただし $v_\\varphi(v)=a$ である．また $D_v(x^i)=a_i$ であるから零導分に対応する速度は零のみである．\\proofend",
       "proof_or_solution_present": true,
       "source_path": "lectures/MAN1/08.tex",
       "start_line": 11,
       "end_line": 14,
-      "source_blob_sha": "993b23618c65c2bba0a659892b85ab0cd3c9a798",
+      "source_blob_sha": "a455788c28c54a27824da0360e1118754a4c2184",
       "semantic_review": "pending"
     },
     {
@@ -2067,12 +2067,12 @@
       "number": "8.6",
       "kind": "命題",
       "title": "大域関数による導分",
-      "full_tex": "\\prop{大域関数による導分}{芽の代わりに $C^\\infty(M)$ 上の導分を用いても同じ接空間を得る．}\n\\proofhead 大域関数の導分 $D$ に対し，$f$ が $p$ の近傍で零なら，そこに台を持ち $p$ で1となる隆起関数 $b$ を取ると $bf=0$ より $0=D(bf)=b(p)Df+f(p)Db=Df$ となる．従って導分は芽にのみ依存する．第6回の零延長構成により任意の芽は大域関数で表せる．この事実で大域導分を芽の導分へ延長でき，積と和の条件は代表の選び方によらない．逆に芽の導分は大域関数に制限でき，両操作は互いに逆である．\\proofend",
+      "full_tex": "\\prop{大域関数による導分}{滑らかな多様体 $M$ の点 $p\\in M$ における芽の代わりに $C^\\infty(M)$ 上の導分を用いても同じ接空間を得る．}\n\\proofhead 大域関数の導分 $D$ に対し，$f$ が $p$ の近傍で零なら，そこに台を持ち $p$ で1となる隆起関数 $b$ を取ると $bf=0$ より $0=D(bf)=b(p)Df+f(p)Db=Df$ となる．従って導分は芽にのみ依存する．第6回の零延長構成により任意の芽は大域関数で表せる．この事実で大域導分を芽の導分へ延長でき，積と和の条件は代表の選び方によらない．逆に芽の導分は大域関数に制限でき，両操作は互いに逆である．\\proofend",
       "proof_or_solution_present": true,
       "source_path": "lectures/MAN1/08.tex",
       "start_line": 15,
       "end_line": 16,
-      "source_blob_sha": "993b23618c65c2bba0a659892b85ab0cd3c9a798",
+      "source_blob_sha": "a455788c28c54a27824da0360e1118754a4c2184",
       "semantic_review": "pending"
     },
     {
@@ -2088,7 +2088,7 @@
       "source_path": "lectures/MAN1/08.tex",
       "start_line": 17,
       "end_line": 18,
-      "source_blob_sha": "993b23618c65c2bba0a659892b85ab0cd3c9a798",
+      "source_blob_sha": "a455788c28c54a27824da0360e1118754a4c2184",
       "semantic_review": "pending"
     },
     {
@@ -2104,7 +2104,7 @@
       "source_path": "lectures/MAN1/08.tex",
       "start_line": 19,
       "end_line": 22,
-      "source_blob_sha": "993b23618c65c2bba0a659892b85ab0cd3c9a798",
+      "source_blob_sha": "a455788c28c54a27824da0360e1118754a4c2184",
       "semantic_review": "pending"
     },
     {
@@ -2115,12 +2115,12 @@
       "number": "8.9",
       "kind": "系",
       "title": "導分と一次商の双対",
-      "full_tex": "\\cor{導分と一次商の双対}{接空間は自然に $(\\mathfrak m_p/\\mathfrak m_p^2)^*$ と同型である．}\n\\proofhead 導分は定数と $\\mathfrak m_p^2$ を消すので商上の線形汎関数を定める．逆に商上の汎関数 $\\ell$ から $Df=\\ell([f-f(p)])$ と定める．積を展開すると\n\\[fg-f(p)g(p)=f(p)(g-g(p))+g(p)(f-f(p))+(f-f(p))(g-g(p))\\]\nであり，最後の項は $\\mathfrak m_p^2$ に属する．従って積の公式が成立する．\\proofend",
+      "full_tex": "\\cor{導分と一次商の双対}{滑らかな多様体 $M$ の点 $p\\in M$ における接空間 $T_pM$ は自然に $(\\mathfrak m_p/\\mathfrak m_p^2)^*$ と同型である．}\n\\proofhead 導分は定数と $\\mathfrak m_p^2$ を消すので商上の線形汎関数を定める．逆に商上の汎関数 $\\ell$ から $Df=\\ell([f-f(p)])$ と定める．積を展開すると\n\\[fg-f(p)g(p)=f(p)(g-g(p))+g(p)(f-f(p))+(f-f(p))(g-g(p))\\]\nであり，最後の項は $\\mathfrak m_p^2$ に属する．従って積の公式が成立する．\\proofend",
       "proof_or_solution_present": true,
       "source_path": "lectures/MAN1/08.tex",
       "start_line": 23,
       "end_line": 26,
-      "source_blob_sha": "993b23618c65c2bba0a659892b85ab0cd3c9a798",
+      "source_blob_sha": "a455788c28c54a27824da0360e1118754a4c2184",
       "semantic_review": "pending"
     },
     {
@@ -2136,7 +2136,7 @@
       "source_path": "lectures/MAN1/08.tex",
       "start_line": 27,
       "end_line": 28,
-      "source_blob_sha": "993b23618c65c2bba0a659892b85ab0cd3c9a798",
+      "source_blob_sha": "a455788c28c54a27824da0360e1118754a4c2184",
       "semantic_review": "pending"
     },
     {
@@ -2152,7 +2152,7 @@
       "source_path": "lectures/MAN1/08.tex",
       "start_line": 29,
       "end_line": 34,
-      "source_blob_sha": "993b23618c65c2bba0a659892b85ab0cd3c9a798",
+      "source_blob_sha": "a455788c28c54a27824da0360e1118754a4c2184",
       "semantic_review": "pending"
     },
     {
@@ -2163,12 +2163,12 @@
       "number": "8.12",
       "kind": "命題",
       "title": "一次商の代数構造",
-      "full_tex": "\\prop{一次商の代数構造}{$\\mathcal O_p/\\mathfrak m_p^2$ は，座標 $x$ を選べば $\\R\\oplus\\R^n$ と線形同型となり，積は\n\\[(a,u)(b,v)=(ab,av+bu)\\]\nに対応する．}\n\\proofhead 芽 $f$ を $f(p)+(f-f(p))$ に分けると第二項は $\\mathfrak m_p$ に属する．先の一次商の同型により $[f]\\mapsto(f(p),\\partial f(p))$ は全射であり，核は $\\mathfrak m_p^2$ である．積の一次部分は通常の積の微分公式から $f(p)\\partial g(p)+g(p)\\partial f(p)$ となる．この式は一次までの情報を残したときに二つの一次部分の積が消えることを表している．\\proofend",
+      "full_tex": "\\prop{一次商の代数構造}{$n$ 次元滑らかな多様体 $M$ の点 $p\\in M$ において $\\mathcal O_p/\\mathfrak m_p^2$ は，座標 $x$ を選べば $\\R\\oplus\\R^n$ と線形同型となり，積は\n\\[(a,u)(b,v)=(ab,av+bu)\\]\nに対応する．}\n\\proofhead 芽 $f$ を $f(p)+(f-f(p))$ に分けると第二項は $\\mathfrak m_p$ に属する．先の一次商の同型により $[f]\\mapsto(f(p),\\partial f(p))$ は全射であり，核は $\\mathfrak m_p^2$ である．積の一次部分は通常の積の微分公式から $f(p)\\partial g(p)+g(p)\\partial f(p)$ となる．この式は一次までの情報を残したときに二つの一次部分の積が消えることを表している．\\proofend",
       "proof_or_solution_present": true,
       "source_path": "lectures/MAN1/08.tex",
       "start_line": 35,
       "end_line": 38,
-      "source_blob_sha": "993b23618c65c2bba0a659892b85ab0cd3c9a798",
+      "source_blob_sha": "a455788c28c54a27824da0360e1118754a4c2184",
       "semantic_review": "pending"
     },
     {
@@ -2184,7 +2184,7 @@
       "source_path": "lectures/MAN1/08.tex",
       "start_line": 39,
       "end_line": 39,
-      "source_blob_sha": "993b23618c65c2bba0a659892b85ab0cd3c9a798",
+      "source_blob_sha": "a455788c28c54a27824da0360e1118754a4c2184",
       "semantic_review": "pending"
     },
     {
@@ -2200,7 +2200,7 @@
       "source_path": "lectures/MAN1/08.tex",
       "start_line": 40,
       "end_line": 40,
-      "source_blob_sha": "993b23618c65c2bba0a659892b85ab0cd3c9a798",
+      "source_blob_sha": "a455788c28c54a27824da0360e1118754a4c2184",
       "semantic_review": "pending"
     },
     {
@@ -2211,12 +2211,12 @@
       "number": "9.1",
       "kind": "定義",
       "title": "接写像",
-      "full_tex": "\\defn{接写像}{滑らかな写像 $F:M\\to N$ に対して\n\\[\\dd F_p:T_pM\\to T_{F(p)}N,\\qquad [c]\\mapsto[F\\circ c]\\]\nと定める．}",
+      "full_tex": "\\defn{接写像}{滑らかな多様体 $M,N$ の間の滑らかな写像 $F:M\\to N$ と点 $p\\in M$ に対して\n\\[\\dd F_p:T_pM\\to T_{F(p)}N,\\qquad [c]\\mapsto[F\\circ c]\\]\nと定める．}",
       "proof_or_solution_present": false,
       "source_path": "lectures/MAN1/09.tex",
       "start_line": 3,
       "end_line": 5,
-      "source_blob_sha": "1c87bd4fc598e1bd33ca359e0084066a788ab78a",
+      "source_blob_sha": "b74c7b5d0df0f2cf5ddda7abb706e4bfe7ddfb0d",
       "semantic_review": "pending"
     },
     {
@@ -2227,12 +2227,12 @@
       "number": "9.2",
       "kind": "定理",
       "title": "微分の座標表示",
-      "full_tex": "\\thm{微分の座標表示}{接写像は代表元の選択に依存しない線形写像であり，座標基底に関する行列は $D(\\psi F\\varphi^{-1})_{\\varphi(p)}$ である．}\n\\proofhead 曲線の速度を座標で計算すれば\n\\[(\\psi Fc)'(0)=D(\\psi F\\varphi^{-1})_{\\varphi(p)}(\\varphi c)'(0).\\]\n右辺は曲線の同値類だけに依存し，速度に関して線形である．従って接写像は代表曲線の選び方によらず，両座標で線形である．\\proofend",
+      "full_tex": "\\thm{微分の座標表示}{滑らかな写像 $F:M\\to N$ と点 $p\\in M$ に対する接写像 $\\dd F_p$ は代表元の選択に依存しない線形写像であり，座標基底に関する行列は $D(\\psi F\\varphi^{-1})_{\\varphi(p)}$ である．}\n\\proofhead 曲線の速度を座標で計算すれば\n\\[(\\psi Fc)'(0)=D(\\psi F\\varphi^{-1})_{\\varphi(p)}(\\varphi c)'(0).\\]\n右辺は曲線の同値類だけに依存し，速度に関して線形である．従って接写像は代表曲線の選び方によらず，両座標で線形である．\\proofend",
       "proof_or_solution_present": true,
       "source_path": "lectures/MAN1/09.tex",
       "start_line": 6,
       "end_line": 9,
-      "source_blob_sha": "1c87bd4fc598e1bd33ca359e0084066a788ab78a",
+      "source_blob_sha": "b74c7b5d0df0f2cf5ddda7abb706e4bfe7ddfb0d",
       "semantic_review": "pending"
     },
     {
@@ -2243,12 +2243,12 @@
       "number": "9.3",
       "kind": "命題",
       "title": "導分による表示",
-      "full_tex": "\\prop{導分による表示}{$v\\in T_pM$ を導分と同一視すると $(\\dd F_pv)(g)=v(g\\circ F)$ である．}\n\\proofhead 曲線の代表 $c$ を取ると両辺は $(gFc)'(0)$ である．\\proofend",
+      "full_tex": "\\prop{導分による表示}{滑らかな写像 $F:M\\to N$，点 $p\\in M$，$g\\in\\mathcal O_{F(p)}$ に対し $v\\in T_pM$ を導分と同一視すると $(\\dd F_pv)(g)=v(g\\circ F)$ である．}\n\\proofhead 曲線の代表 $c$ を取ると両辺は $(gFc)'(0)$ である．\\proofend",
       "proof_or_solution_present": true,
       "source_path": "lectures/MAN1/09.tex",
       "start_line": 10,
       "end_line": 11,
-      "source_blob_sha": "1c87bd4fc598e1bd33ca359e0084066a788ab78a",
+      "source_blob_sha": "b74c7b5d0df0f2cf5ddda7abb706e4bfe7ddfb0d",
       "semantic_review": "pending"
     },
     {
@@ -2259,12 +2259,12 @@
       "number": "9.4",
       "kind": "定理",
       "title": "連鎖律",
-      "full_tex": "\\thm{連鎖律}{滑らかな写像 $F:M\\to N,G:N\\to P$ に対し\n\\[\\dd(G\\circ F)_p=\\dd G_{F(p)}\\circ\\dd F_p,\\qquad \\dd(\\id_M)_p=\\id_{T_pM}.\\]}\n\\proofhead 任意の曲線の同値類に両辺を作用させれば一致する．\\proofend",
+      "full_tex": "\\thm{連鎖律}{滑らかな写像 $F:M\\to N,G:N\\to P$ と点 $p\\in M$ に対し\n\\[\\dd(G\\circ F)_p=\\dd G_{F(p)}\\circ\\dd F_p,\\qquad \\dd(\\id_M)_p=\\id_{T_pM}.\\]}\n\\proofhead 任意の曲線の同値類に両辺を作用させれば一致する．\\proofend",
       "proof_or_solution_present": true,
       "source_path": "lectures/MAN1/09.tex",
       "start_line": 12,
       "end_line": 14,
-      "source_blob_sha": "1c87bd4fc598e1bd33ca359e0084066a788ab78a",
+      "source_blob_sha": "b74c7b5d0df0f2cf5ddda7abb706e4bfe7ddfb0d",
       "semantic_review": "pending"
     },
     {
@@ -2275,12 +2275,12 @@
       "number": "9.5",
       "kind": "系",
       "title": "微分同相の微分",
-      "full_tex": "\\cor{微分同相の微分}{微分同相 $F$ の微分は線形同型であり，逆は $\\dd(F^{-1})_{F(p)}$ である．特に非空な微分同相多様体の次元は等しい．}\n\\proofhead 二つの合成が恒等写像であることに連鎖律を適用する．\\proofend",
+      "full_tex": "\\cor{微分同相の微分}{滑らかな多様体の間の微分同相 $F:M\\to N$ の各点 $p\\in M$ における微分 $\\dd F_p$は線形同型であり，逆は $\\dd(F^{-1})_{F(p)}$ である．特に非空な微分同相多様体の次元は等しい．}\n\\proofhead 二つの合成が恒等写像であることに連鎖律を適用する．\\proofend",
       "proof_or_solution_present": true,
       "source_path": "lectures/MAN1/09.tex",
       "start_line": 15,
       "end_line": 16,
-      "source_blob_sha": "1c87bd4fc598e1bd33ca359e0084066a788ab78a",
+      "source_blob_sha": "b74c7b5d0df0f2cf5ddda7abb706e4bfe7ddfb0d",
       "semantic_review": "pending"
     },
     {
@@ -2296,7 +2296,7 @@
       "source_path": "lectures/MAN1/09.tex",
       "start_line": 17,
       "end_line": 20,
-      "source_blob_sha": "1c87bd4fc598e1bd33ca359e0084066a788ab78a",
+      "source_blob_sha": "b74c7b5d0df0f2cf5ddda7abb706e4bfe7ddfb0d",
       "semantic_review": "pending"
     },
     {
@@ -2312,7 +2312,7 @@
       "source_path": "lectures/MAN1/09.tex",
       "start_line": 21,
       "end_line": 22,
-      "source_blob_sha": "1c87bd4fc598e1bd33ca359e0084066a788ab78a",
+      "source_blob_sha": "b74c7b5d0df0f2cf5ddda7abb706e4bfe7ddfb0d",
       "semantic_review": "pending"
     },
     {
@@ -2323,12 +2323,12 @@
       "number": "9.8",
       "kind": "命題",
       "title": "座標の変更と微分行列",
-      "full_tex": "\\prop{座標の変更と微分行列}{始域・終域の座標をそれぞれ $x,y$ から $\\widetilde x,\\widetilde y$ へ変えると，微分行列 $A$ は\n\\[\\widetilde A=D(\\widetilde y y^{-1})\\,A\\,D(x\\widetilde x^{-1})\\]\nへ変換される．各微分は対応する点で評価する．}\n\\proofhead 第4回の座標表示の変換公式をEuclid空間の連鎖律で微分する．左右の行列は可逆だから，階数・単射性・全射性は保存される．\\proofend",
+      "full_tex": "\\prop{座標の変更と微分行列}{滑らかな写像 $F:M\\to N$ と点 $p\\in M$ に対し，始域・終域の座標をそれぞれ $x,y$ から $\\widetilde x,\\widetilde y$ へ変えると，微分行列 $A$ は\n\\[\\widetilde A=D(\\widetilde y y^{-1})\\,A\\,D(x\\widetilde x^{-1})\\]\nへ変換される．各微分は対応する点で評価する．}\n\\proofhead 第4回の座標表示の変換公式をEuclid空間の連鎖律で微分する．左右の行列は可逆だから，階数・単射性・全射性は保存される．\\proofend",
       "proof_or_solution_present": true,
       "source_path": "lectures/MAN1/09.tex",
       "start_line": 23,
       "end_line": 26,
-      "source_blob_sha": "1c87bd4fc598e1bd33ca359e0084066a788ab78a",
+      "source_blob_sha": "b74c7b5d0df0f2cf5ddda7abb706e4bfe7ddfb0d",
       "semantic_review": "pending"
     },
     {
@@ -2344,7 +2344,7 @@
       "source_path": "lectures/MAN1/09.tex",
       "start_line": 27,
       "end_line": 30,
-      "source_blob_sha": "1c87bd4fc598e1bd33ca359e0084066a788ab78a",
+      "source_blob_sha": "b74c7b5d0df0f2cf5ddda7abb706e4bfe7ddfb0d",
       "semantic_review": "pending"
     },
     {
@@ -2355,12 +2355,12 @@
       "number": "9.10",
       "kind": "命題",
       "title": "積写像の微分",
-      "full_tex": "\\prop{積写像の微分}{$F:M\\to N,G:M\\to P$ に対し $H=(F,G)$ とおけば，積の接空間の同一視の下で $\\dd H_p(v)=(\\dd F_p(v),\\dd G_p(v))$ となる．}\n\\proofhead 代表曲線を $H$ に合成して各成分を取ればそれぞれ $Fc,Gc$ となる．\\proofend",
+      "full_tex": "\\prop{積写像の微分}{滑らかな写像 $F:M\\to N,G:M\\to P$ と点 $p\\in M$，$v\\in T_pM$ に対し $H=(F,G)$ とおけば，積の接空間の同一視の下で $\\dd H_p(v)=(\\dd F_p(v),\\dd G_p(v))$ となる．}\n\\proofhead 代表曲線を $H$ に合成して各成分を取ればそれぞれ $Fc,Gc$ となる．\\proofend",
       "proof_or_solution_present": true,
       "source_path": "lectures/MAN1/09.tex",
       "start_line": 31,
       "end_line": 32,
-      "source_blob_sha": "1c87bd4fc598e1bd33ca359e0084066a788ab78a",
+      "source_blob_sha": "b74c7b5d0df0f2cf5ddda7abb706e4bfe7ddfb0d",
       "semantic_review": "pending"
     },
     {
@@ -2376,7 +2376,7 @@
       "source_path": "lectures/MAN1/09.tex",
       "start_line": 33,
       "end_line": 38,
-      "source_blob_sha": "1c87bd4fc598e1bd33ca359e0084066a788ab78a",
+      "source_blob_sha": "b74c7b5d0df0f2cf5ddda7abb706e4bfe7ddfb0d",
       "semantic_review": "pending"
     },
     {
@@ -2392,7 +2392,7 @@
       "source_path": "lectures/MAN1/09.tex",
       "start_line": 39,
       "end_line": 44,
-      "source_blob_sha": "1c87bd4fc598e1bd33ca359e0084066a788ab78a",
+      "source_blob_sha": "b74c7b5d0df0f2cf5ddda7abb706e4bfe7ddfb0d",
       "semantic_review": "pending"
     },
     {
@@ -2408,7 +2408,7 @@
       "source_path": "lectures/MAN1/09.tex",
       "start_line": 45,
       "end_line": 45,
-      "source_blob_sha": "1c87bd4fc598e1bd33ca359e0084066a788ab78a",
+      "source_blob_sha": "b74c7b5d0df0f2cf5ddda7abb706e4bfe7ddfb0d",
       "semantic_review": "pending"
     },
     {
@@ -2424,7 +2424,7 @@
       "source_path": "lectures/MAN1/09.tex",
       "start_line": 46,
       "end_line": 46,
-      "source_blob_sha": "1c87bd4fc598e1bd33ca359e0084066a788ab78a",
+      "source_blob_sha": "b74c7b5d0df0f2cf5ddda7abb706e4bfe7ddfb0d",
       "semantic_review": "pending"
     },
     {
@@ -2440,7 +2440,7 @@
       "source_path": "lectures/MAN1/10.tex",
       "start_line": 2,
       "end_line": 3,
-      "source_blob_sha": "76dd4d78c388745c617b73a738037e7c6e094fe5",
+      "source_blob_sha": "49a892fca87b0e2e4fa777eb1b23360e9c7dabc5",
       "semantic_review": "pending"
     },
     {
@@ -2456,7 +2456,7 @@
       "source_path": "lectures/MAN1/10.tex",
       "start_line": 4,
       "end_line": 4,
-      "source_blob_sha": "76dd4d78c388745c617b73a738037e7c6e094fe5",
+      "source_blob_sha": "49a892fca87b0e2e4fa777eb1b23360e9c7dabc5",
       "semantic_review": "pending"
     },
     {
@@ -2467,12 +2467,12 @@
       "number": "10.3",
       "kind": "定理",
       "title": "多様体の逆写像定理",
-      "full_tex": "\\thm{多様体の逆写像定理}{滑らかな写像 $F:M\\to N$ において $\\dd F_p$ が線形同型なら，$p$ の近傍から $F(p)$ の近傍への制限は微分同相となる．逆も成立する．}\n\\proofhead 微分の可逆性から両次元は等しい．点を含む座標を選ぶと座標表示の微分が可逆となる．前命題を適用し得られた局所逆写像を元の座標へ戻す．逆方向は第9回の連鎖律から従う．\\proofend",
+      "full_tex": "\\thm{多様体の逆写像定理}{滑らかな写像 $F:M\\to N$ と点 $p\\in M$ において $\\dd F_p$ が線形同型なら，$p$ の近傍から $F(p)$ の近傍への制限は微分同相となる．逆も成立する．}\n\\proofhead 微分の可逆性から両次元は等しい．点を含む座標を選ぶと座標表示の微分が可逆となる．前命題を適用し得られた局所逆写像を元の座標へ戻す．逆方向は第9回の連鎖律から従う．\\proofend",
       "proof_or_solution_present": true,
       "source_path": "lectures/MAN1/10.tex",
       "start_line": 5,
       "end_line": 6,
-      "source_blob_sha": "76dd4d78c388745c617b73a738037e7c6e094fe5",
+      "source_blob_sha": "49a892fca87b0e2e4fa777eb1b23360e9c7dabc5",
       "semantic_review": "pending"
     },
     {
@@ -2483,12 +2483,12 @@
       "number": "10.4",
       "kind": "系",
       "title": "開写像性",
-      "full_tex": "\\cor{開写像性}{局所微分同相は開写像である．さらに単射なら像への微分同相である．}\n\\proofhead 開集合の像は局所微分同相となる開近傍の像の和である．単射なら大域逆写像は各点で局所逆写像と一致する．\\proofend",
+      "full_tex": "\\cor{開写像性}{滑らかな多様体の間の局所微分同相 $F:M\\to N$ は開写像である．さらに単射なら像への微分同相である．}\n\\proofhead 開集合の像は局所微分同相となる開近傍の像の和である．単射なら大域逆写像は各点で局所逆写像と一致する．\\proofend",
       "proof_or_solution_present": true,
       "source_path": "lectures/MAN1/10.tex",
       "start_line": 7,
       "end_line": 8,
-      "source_blob_sha": "76dd4d78c388745c617b73a738037e7c6e094fe5",
+      "source_blob_sha": "49a892fca87b0e2e4fa777eb1b23360e9c7dabc5",
       "semantic_review": "pending"
     },
     {
@@ -2504,7 +2504,7 @@
       "source_path": "lectures/MAN1/10.tex",
       "start_line": 9,
       "end_line": 10,
-      "source_blob_sha": "76dd4d78c388745c617b73a738037e7c6e094fe5",
+      "source_blob_sha": "49a892fca87b0e2e4fa777eb1b23360e9c7dabc5",
       "semantic_review": "pending"
     },
     {
@@ -2520,7 +2520,7 @@
       "source_path": "lectures/MAN1/10.tex",
       "start_line": 11,
       "end_line": 12,
-      "source_blob_sha": "76dd4d78c388745c617b73a738037e7c6e094fe5",
+      "source_blob_sha": "49a892fca87b0e2e4fa777eb1b23360e9c7dabc5",
       "semantic_review": "pending"
     },
     {
@@ -2531,12 +2531,12 @@
       "number": "10.7",
       "kind": "命題",
       "title": "局所逆の一意性",
-      "full_tex": "\\prop{局所逆の一意性}{同じ点 $p$ を含む二つの近傍において $F$ の局所逆が与えられているなら，それらは $F(p)$ のある近傍で一致する．}\n\\proofhead 二つの始域近傍の共通部分に $p$ が含まれる．一方の微分同相の下でこの共通部分の像は開であり，その上で両逆写像は共通部分の点を返す．従って一致する．\\proofend",
+      "full_tex": "\\prop{局所逆の一意性}{滑らかな写像 $F:M\\to N$ について，同じ点 $p\\in M$ を含む二つの近傍において $F$ の局所逆が与えられているなら，それらは $F(p)$ のある近傍で一致する．}\n\\proofhead 二つの始域近傍の共通部分に $p$ が含まれる．一方の微分同相の下でこの共通部分の像は開であり，その上で両逆写像は共通部分の点を返す．従って一致する．\\proofend",
       "proof_or_solution_present": true,
       "source_path": "lectures/MAN1/10.tex",
       "start_line": 13,
       "end_line": 14,
-      "source_blob_sha": "76dd4d78c388745c617b73a738037e7c6e094fe5",
+      "source_blob_sha": "49a892fca87b0e2e4fa777eb1b23360e9c7dabc5",
       "semantic_review": "pending"
     },
     {
@@ -2552,7 +2552,7 @@
       "source_path": "lectures/MAN1/10.tex",
       "start_line": 15,
       "end_line": 16,
-      "source_blob_sha": "76dd4d78c388745c617b73a738037e7c6e094fe5",
+      "source_blob_sha": "49a892fca87b0e2e4fa777eb1b23360e9c7dabc5",
       "semantic_review": "pending"
     },
     {
@@ -2568,7 +2568,7 @@
       "source_path": "lectures/MAN1/10.tex",
       "start_line": 17,
       "end_line": 18,
-      "source_blob_sha": "76dd4d78c388745c617b73a738037e7c6e094fe5",
+      "source_blob_sha": "49a892fca87b0e2e4fa777eb1b23360e9c7dabc5",
       "semantic_review": "pending"
     },
     {
@@ -2584,7 +2584,7 @@
       "source_path": "lectures/MAN1/10.tex",
       "start_line": 19,
       "end_line": 24,
-      "source_blob_sha": "76dd4d78c388745c617b73a738037e7c6e094fe5",
+      "source_blob_sha": "49a892fca87b0e2e4fa777eb1b23360e9c7dabc5",
       "semantic_review": "pending"
     },
     {
@@ -2600,7 +2600,7 @@
       "source_path": "lectures/MAN1/10.tex",
       "start_line": 25,
       "end_line": 28,
-      "source_blob_sha": "76dd4d78c388745c617b73a738037e7c6e094fe5",
+      "source_blob_sha": "49a892fca87b0e2e4fa777eb1b23360e9c7dabc5",
       "semantic_review": "pending"
     },
     {
@@ -2616,7 +2616,7 @@
       "source_path": "lectures/MAN1/10.tex",
       "start_line": 29,
       "end_line": 29,
-      "source_blob_sha": "76dd4d78c388745c617b73a738037e7c6e094fe5",
+      "source_blob_sha": "49a892fca87b0e2e4fa777eb1b23360e9c7dabc5",
       "semantic_review": "pending"
     },
     {
@@ -2632,7 +2632,7 @@
       "source_path": "lectures/MAN1/10.tex",
       "start_line": 30,
       "end_line": 30,
-      "source_blob_sha": "76dd4d78c388745c617b73a738037e7c6e094fe5",
+      "source_blob_sha": "49a892fca87b0e2e4fa777eb1b23360e9c7dabc5",
       "semantic_review": "pending"
     },
     {
@@ -2643,12 +2643,12 @@
       "number": "11.1",
       "kind": "定義",
       "title": "階数",
-      "full_tex": "\\defn{階数}{滑らかな写像 $F:M\\to N$ の点 $p$ における階数を $\\rank\\dd F_p$ と定める．ある近傍で階数が一定のとき，その近傍で定階数であるという．}",
+      "full_tex": "\\defn{階数}{滑らかな写像 $F:M\\to N$ の点 $p\\in M$ における階数を $\\rank\\dd F_p$ と定める．ある近傍で階数が一定のとき，その近傍で定階数であるという．}",
       "proof_or_solution_present": false,
       "source_path": "lectures/MAN1/11.tex",
       "start_line": 3,
       "end_line": 3,
-      "source_blob_sha": "e8df0898951361bfff92bdce7827e10291ea7662",
+      "source_blob_sha": "75058bc260fa4072437e2673f34c14393fd6c302",
       "semantic_review": "pending"
     },
     {
@@ -2659,12 +2659,12 @@
       "number": "11.2",
       "kind": "命題",
       "title": "階数の下半連続性",
-      "full_tex": "\\prop{階数の下半連続性}{集合 $\\{p:\\rank\\dd F_p\\ge r\\}$ は開である．}\n\\proofhead 座標表示のJacobi行列の $r$ 次小行列式のうち少なくとも一つが非零であるという条件は開条件である．\\proofend",
+      "full_tex": "\\prop{階数の下半連続性}{滑らかな写像 $F:M\\to N$ と非負整数 $r$ に対し，集合 $\\{p\\in M:\\rank\\dd F_p\\ge r\\}$ は開である．}\n\\proofhead 座標表示のJacobi行列の $r$ 次小行列式のうち少なくとも一つが非零であるという条件は開条件である．\\proofend",
       "proof_or_solution_present": true,
       "source_path": "lectures/MAN1/11.tex",
       "start_line": 4,
       "end_line": 5,
-      "source_blob_sha": "e8df0898951361bfff92bdce7827e10291ea7662",
+      "source_blob_sha": "75058bc260fa4072437e2673f34c14393fd6c302",
       "semantic_review": "pending"
     },
     {
@@ -2675,12 +2675,12 @@
       "number": "11.3",
       "kind": "定理",
       "title": "定階数定理",
-      "full_tex": "\\thm{定階数定理}{点 $p$ の近傍で $F:M^m\\to N^n$ の階数が一定値 $r$ ならば，$p,F(p)$ を原点とする局所座標で $F$ は\n\\[(x_1,\\ldots,x_m)\\longmapsto(x_1,\\ldots,x_r,0,\\ldots,0)\\]\nと表される．}\n\\proofhead 座標によりEuclid空間の間の写像と考え，原点に平行移動する．$r>0$ なら非零の $r$ 次小行列式が存在するため，座標を並べ替えて左上部分を可逆にできる．$x=(u,v)\\in\\R^r\\times\\R^{m-r}$ とし $F=(P,Q)$ と書く．写像\n\\[H(u,v)=(P(u,v),v),\\qquad DH=\\begin{pmatrix}P_u&P_v\\\\0&I\\end{pmatrix}\\]\nは原点で微分が可逆なので局所微分同相となる．新しい始域座標 $(a,b)=H(u,v)$ では $\\widetilde F(a,b)=(a,R(a,b))$ となる．このJacobi行列は\n\\[D\\widetilde F=\\begin{pmatrix}I&0\\\\R_a&R_b\\end{pmatrix}.\\]\n左から可逆行列 $\\begin{pmatrix}I&0\\\\-R_a&I\\end{pmatrix}$ を乗じると $\\begin{pmatrix}I&0\\\\0&R_b\\end{pmatrix}$ となるから，階数は $r+\\rank R_b$ である．$H$ の逆写像との合成では階数が変わらない（第9回）．階数一定の仮定により $R_b=0$．始域を直積の開球に縮小すると，各固定 $a$ について線分に沿う微分が零であるから $R(a,b)=R(a,0)$．終域を第一成分が上の直積の第一因子に含まれる開集合に制限し，座標を $(c,d)\\mapsto(c,d-R(c,0))$ に変更する．逆は $(c,e)\\mapsto(c,e+R(c,0))$ なので微分同相である．この変換によって標準形を得る．$r=0$ の場合はすべての偏微分が零であり，十分小さい球上で写像が定数となる．平行移動で零写像にできる．\\proofend",
+      "full_tex": "\\thm{定階数定理}{点 $p\\in M$ の近傍で $F:M^m\\to N^n$ の階数が一定値 $r$ ならば，$p,F(p)$ を原点とする局所座標で $F$ は\n\\[(x_1,\\ldots,x_m)\\longmapsto(x_1,\\ldots,x_r,0,\\ldots,0)\\]\nと表される．}\n\\proofhead 座標によりEuclid空間の間の写像と考え，原点に平行移動する．$r>0$ なら非零の $r$ 次小行列式が存在するため，座標を並べ替えて左上部分を可逆にできる．$x=(u,v)\\in\\R^r\\times\\R^{m-r}$ とし $F=(P,Q)$ と書く．写像\n\\[H(u,v)=(P(u,v),v),\\qquad DH=\\begin{pmatrix}P_u&P_v\\\\0&I\\end{pmatrix}\\]\nは原点で微分が可逆なので局所微分同相となる．新しい始域座標 $(a,b)=H(u,v)$ では $\\widetilde F(a,b)=(a,R(a,b))$ となる．このJacobi行列は\n\\[D\\widetilde F=\\begin{pmatrix}I&0\\\\R_a&R_b\\end{pmatrix}.\\]\n左から可逆行列 $\\begin{pmatrix}I&0\\\\-R_a&I\\end{pmatrix}$ を乗じると $\\begin{pmatrix}I&0\\\\0&R_b\\end{pmatrix}$ となるから，階数は $r+\\rank R_b$ である．$H$ の逆写像との合成では階数が変わらない（第9回）．階数一定の仮定により $R_b=0$．始域を直積の開球に縮小すると，各固定 $a$ について線分に沿う微分が零であるから $R(a,b)=R(a,0)$．終域を第一成分が上の直積の第一因子に含まれる開集合に制限し，座標を $(c,d)\\mapsto(c,d-R(c,0))$ に変更する．逆は $(c,e)\\mapsto(c,e+R(c,0))$ なので微分同相である．この変換によって標準形を得る．$r=0$ の場合はすべての偏微分が零であり，十分小さい球上で写像が定数となる．平行移動で零写像にできる．\\proofend",
       "proof_or_solution_present": true,
       "source_path": "lectures/MAN1/11.tex",
       "start_line": 6,
       "end_line": 13,
-      "source_blob_sha": "e8df0898951361bfff92bdce7827e10291ea7662",
+      "source_blob_sha": "75058bc260fa4072437e2673f34c14393fd6c302",
       "semantic_review": "pending"
     },
     {
@@ -2696,7 +2696,7 @@
       "source_path": "lectures/MAN1/11.tex",
       "start_line": 14,
       "end_line": 15,
-      "source_blob_sha": "e8df0898951361bfff92bdce7827e10291ea7662",
+      "source_blob_sha": "75058bc260fa4072437e2673f34c14393fd6c302",
       "semantic_review": "pending"
     },
     {
@@ -2712,7 +2712,7 @@
       "source_path": "lectures/MAN1/11.tex",
       "start_line": 16,
       "end_line": 16,
-      "source_blob_sha": "e8df0898951361bfff92bdce7827e10291ea7662",
+      "source_blob_sha": "75058bc260fa4072437e2673f34c14393fd6c302",
       "semantic_review": "pending"
     },
     {
@@ -2723,12 +2723,12 @@
       "number": "11.6",
       "kind": "命題",
       "title": "階数と局所像",
-      "full_tex": "\\prop{階数と局所像}{定階数 $r$ の写像は各点 $p$ の十分小さい近傍 $U$ に制限すると，像が $r$ 次元の座標平面の開部分として表される．また各局所水準集合は $m-r$ 個の自由変数を持つ．}\n\\proofhead 定階数定理による始域座標を直積 $A\\times B\\subset\\R^r\\times\\R^{m-r}$ に縮める．標準形は $(a,b)\\mapsto(a,0)$ であるから像は $A\\times\\{0\\}$，点 $(a,0)$ の逆像は $\\{a\\}\\times B$ である．これは局所的な主張であり，異なる始域近傍の像が重なるときに大域像が同じ性質を持つとは限らない．\\proofend",
+      "full_tex": "\\prop{階数と局所像}{定階数 $r$ の滑らかな写像 $F:M^m\\to N^n$は各点 $p$ の十分小さい近傍 $U$ に制限すると，像が $r$ 次元の座標平面の開部分として表される．また各局所水準集合は $m-r$ 個の自由変数を持つ．}\n\\proofhead 定階数定理による始域座標を直積 $A\\times B\\subset\\R^r\\times\\R^{m-r}$ に縮める．標準形は $(a,b)\\mapsto(a,0)$ であるから像は $A\\times\\{0\\}$，点 $(a,0)$ の逆像は $\\{a\\}\\times B$ である．これは局所的な主張であり，異なる始域近傍の像が重なるときに大域像が同じ性質を持つとは限らない．\\proofend",
       "proof_or_solution_present": true,
       "source_path": "lectures/MAN1/11.tex",
       "start_line": 17,
       "end_line": 18,
-      "source_blob_sha": "e8df0898951361bfff92bdce7827e10291ea7662",
+      "source_blob_sha": "75058bc260fa4072437e2673f34c14393fd6c302",
       "semantic_review": "pending"
     },
     {
@@ -2744,7 +2744,7 @@
       "source_path": "lectures/MAN1/11.tex",
       "start_line": 19,
       "end_line": 20,
-      "source_blob_sha": "e8df0898951361bfff92bdce7827e10291ea7662",
+      "source_blob_sha": "75058bc260fa4072437e2673f34c14393fd6c302",
       "semantic_review": "pending"
     },
     {
@@ -2760,7 +2760,7 @@
       "source_path": "lectures/MAN1/11.tex",
       "start_line": 21,
       "end_line": 22,
-      "source_blob_sha": "e8df0898951361bfff92bdce7827e10291ea7662",
+      "source_blob_sha": "75058bc260fa4072437e2673f34c14393fd6c302",
       "semantic_review": "pending"
     },
     {
@@ -2776,7 +2776,7 @@
       "source_path": "lectures/MAN1/11.tex",
       "start_line": 23,
       "end_line": 24,
-      "source_blob_sha": "e8df0898951361bfff92bdce7827e10291ea7662",
+      "source_blob_sha": "75058bc260fa4072437e2673f34c14393fd6c302",
       "semantic_review": "pending"
     },
     {
@@ -2792,7 +2792,7 @@
       "source_path": "lectures/MAN1/11.tex",
       "start_line": 25,
       "end_line": 25,
-      "source_blob_sha": "e8df0898951361bfff92bdce7827e10291ea7662",
+      "source_blob_sha": "75058bc260fa4072437e2673f34c14393fd6c302",
       "semantic_review": "pending"
     },
     {
@@ -2808,7 +2808,7 @@
       "source_path": "lectures/MAN1/11.tex",
       "start_line": 26,
       "end_line": 26,
-      "source_blob_sha": "e8df0898951361bfff92bdce7827e10291ea7662",
+      "source_blob_sha": "75058bc260fa4072437e2673f34c14393fd6c302",
       "semantic_review": "pending"
     },
     {
@@ -2819,12 +2819,12 @@
       "number": "12.1",
       "kind": "定義",
       "title": "はめ込みと沈め込み",
-      "full_tex": "\\defn{はめ込みと沈め込み}{$F:M^m\\to N^n$ の微分が単射ならその点ではめ込み（immersion），全射なら沈め込み（submersion）という．全点で成立するとき写像自身をそれぞれはめ込み，沈め込みという．}",
+      "full_tex": "\\defn{はめ込みと沈め込み}{滑らかな写像 $F:M^m\\to N^n$ の点 $p\\in M$ における微分 $\\dd F_p$が単射ならその点ではめ込み（immersion），全射なら沈め込み（submersion）という．全点で成立するとき写像自身をそれぞれはめ込み，沈め込みという．}",
       "proof_or_solution_present": false,
       "source_path": "lectures/MAN1/12.tex",
       "start_line": 2,
       "end_line": 2,
-      "source_blob_sha": "2d290ec8f533b4e68ffe25f483b776e37d4d9cbb",
+      "source_blob_sha": "de4e3d1fcc3a7b482fb95715c80823608a26a936",
       "semantic_review": "pending"
     },
     {
@@ -2840,7 +2840,7 @@
       "source_path": "lectures/MAN1/12.tex",
       "start_line": 3,
       "end_line": 4,
-      "source_blob_sha": "2d290ec8f533b4e68ffe25f483b776e37d4d9cbb",
+      "source_blob_sha": "de4e3d1fcc3a7b482fb95715c80823608a26a936",
       "semantic_review": "pending"
     },
     {
@@ -2851,12 +2851,12 @@
       "number": "12.3",
       "kind": "系",
       "title": "はめ込みの局所単射性",
-      "full_tex": "\\cor{はめ込みの局所単射性}{はめ込みは各点の十分小さい近傍に制限すると単射である．}\n\\proofhead 標準形 $x\\mapsto(x,0)$ は単射である．\\proofend",
+      "full_tex": "\\cor{はめ込みの局所単射性}{はめ込み $F:M\\to N$ は各点の十分小さい近傍に制限すると単射である．}\n\\proofhead 標準形 $x\\mapsto(x,0)$ は単射である．\\proofend",
       "proof_or_solution_present": true,
       "source_path": "lectures/MAN1/12.tex",
       "start_line": 5,
       "end_line": 6,
-      "source_blob_sha": "2d290ec8f533b4e68ffe25f483b776e37d4d9cbb",
+      "source_blob_sha": "de4e3d1fcc3a7b482fb95715c80823608a26a936",
       "semantic_review": "pending"
     },
     {
@@ -2867,12 +2867,12 @@
       "number": "12.4",
       "kind": "系",
       "title": "沈め込みの開写像性",
-      "full_tex": "\\cor{沈め込みの開写像性}{沈め込みは開写像である．}\n\\proofhead 直積座標の射影は開写像である．各点の近傍でこれが成り立つので，任意の開集合の像はそのような開像の和となる．\\proofend",
+      "full_tex": "\\cor{沈め込みの開写像性}{沈め込み $F:M\\to N$ は開写像である．}\n\\proofhead 直積座標の射影は開写像である．各点の近傍でこれが成り立つので，任意の開集合の像はそのような開像の和となる．\\proofend",
       "proof_or_solution_present": true,
       "source_path": "lectures/MAN1/12.tex",
       "start_line": 7,
       "end_line": 8,
-      "source_blob_sha": "2d290ec8f533b4e68ffe25f483b776e37d4d9cbb",
+      "source_blob_sha": "de4e3d1fcc3a7b482fb95715c80823608a26a936",
       "semantic_review": "pending"
     },
     {
@@ -2888,7 +2888,7 @@
       "source_path": "lectures/MAN1/12.tex",
       "start_line": 9,
       "end_line": 9,
-      "source_blob_sha": "2d290ec8f533b4e68ffe25f483b776e37d4d9cbb",
+      "source_blob_sha": "de4e3d1fcc3a7b482fb95715c80823608a26a936",
       "semantic_review": "pending"
     },
     {
@@ -2899,12 +2899,12 @@
       "number": "12.6",
       "kind": "定理",
       "title": "沈め込みの局所切断による特徴付け",
-      "full_tex": "\\thm{沈め込みの局所切断による特徴付け}{$F$ が $p$ で沈め込みである必要十分条件は，$q=F(p)$ の近傍に $s(q)=p$ を満たす局所切断が存在することである．}\n\\proofhead 標準形では $x\\mapsto(x,0)$ を切断として選べる．逆に切断があれば連鎖律から $\\dd F_p\\dd s_q=I$ となるので $\\dd F_p$ は全射である．\\proofend",
+      "full_tex": "\\thm{沈め込みの局所切断による特徴付け}{滑らかな写像 $F:M\\to N$ が点 $p\\in M$ で沈め込みである必要十分条件は，$q=F(p)$ の近傍に $s(q)=p$ を満たす局所切断が存在することである．}\n\\proofhead 標準形では $x\\mapsto(x,0)$ を切断として選べる．逆に切断があれば連鎖律から $\\dd F_p\\dd s_q=I$ となるので $\\dd F_p$ は全射である．\\proofend",
       "proof_or_solution_present": true,
       "source_path": "lectures/MAN1/12.tex",
       "start_line": 10,
       "end_line": 11,
-      "source_blob_sha": "2d290ec8f533b4e68ffe25f483b776e37d4d9cbb",
+      "source_blob_sha": "de4e3d1fcc3a7b482fb95715c80823608a26a936",
       "semantic_review": "pending"
     },
     {
@@ -2920,7 +2920,7 @@
       "source_path": "lectures/MAN1/12.tex",
       "start_line": 12,
       "end_line": 13,
-      "source_blob_sha": "2d290ec8f533b4e68ffe25f483b776e37d4d9cbb",
+      "source_blob_sha": "de4e3d1fcc3a7b482fb95715c80823608a26a936",
       "semantic_review": "pending"
     },
     {
@@ -2936,7 +2936,7 @@
       "source_path": "lectures/MAN1/12.tex",
       "start_line": 14,
       "end_line": 14,
-      "source_blob_sha": "2d290ec8f533b4e68ffe25f483b776e37d4d9cbb",
+      "source_blob_sha": "de4e3d1fcc3a7b482fb95715c80823608a26a936",
       "semantic_review": "pending"
     },
     {
@@ -2952,7 +2952,7 @@
       "source_path": "lectures/MAN1/12.tex",
       "start_line": 15,
       "end_line": 16,
-      "source_blob_sha": "2d290ec8f533b4e68ffe25f483b776e37d4d9cbb",
+      "source_blob_sha": "de4e3d1fcc3a7b482fb95715c80823608a26a936",
       "semantic_review": "pending"
     },
     {
@@ -2968,7 +2968,7 @@
       "source_path": "lectures/MAN1/12.tex",
       "start_line": 17,
       "end_line": 18,
-      "source_blob_sha": "2d290ec8f533b4e68ffe25f483b776e37d4d9cbb",
+      "source_blob_sha": "de4e3d1fcc3a7b482fb95715c80823608a26a936",
       "semantic_review": "pending"
     },
     {
@@ -2984,7 +2984,7 @@
       "source_path": "lectures/MAN1/12.tex",
       "start_line": 19,
       "end_line": 20,
-      "source_blob_sha": "2d290ec8f533b4e68ffe25f483b776e37d4d9cbb",
+      "source_blob_sha": "de4e3d1fcc3a7b482fb95715c80823608a26a936",
       "semantic_review": "pending"
     },
     {
@@ -3000,7 +3000,7 @@
       "source_path": "lectures/MAN1/12.tex",
       "start_line": 21,
       "end_line": 22,
-      "source_blob_sha": "2d290ec8f533b4e68ffe25f483b776e37d4d9cbb",
+      "source_blob_sha": "de4e3d1fcc3a7b482fb95715c80823608a26a936",
       "semantic_review": "pending"
     },
     {
@@ -3016,7 +3016,7 @@
       "source_path": "lectures/MAN1/12.tex",
       "start_line": 23,
       "end_line": 24,
-      "source_blob_sha": "2d290ec8f533b4e68ffe25f483b776e37d4d9cbb",
+      "source_blob_sha": "de4e3d1fcc3a7b482fb95715c80823608a26a936",
       "semantic_review": "pending"
     },
     {
@@ -3032,7 +3032,7 @@
       "source_path": "lectures/MAN1/12.tex",
       "start_line": 25,
       "end_line": 25,
-      "source_blob_sha": "2d290ec8f533b4e68ffe25f483b776e37d4d9cbb",
+      "source_blob_sha": "de4e3d1fcc3a7b482fb95715c80823608a26a936",
       "semantic_review": "pending"
     },
     {
@@ -3048,7 +3048,7 @@
       "source_path": "lectures/MAN1/12.tex",
       "start_line": 26,
       "end_line": 26,
-      "source_blob_sha": "2d290ec8f533b4e68ffe25f483b776e37d4d9cbb",
+      "source_blob_sha": "de4e3d1fcc3a7b482fb95715c80823608a26a936",
       "semantic_review": "pending"
     },
     {
@@ -3059,12 +3059,12 @@
       "number": "13.1",
       "kind": "定義",
       "title": "埋め込み",
-      "full_tex": "\\defn{埋め込み}{はめ込み $i:S\\to M$ であって像への写像が相対位相について同相であるものを埋め込みという．}",
+      "full_tex": "\\defn{埋め込み}{滑らかな多様体 $S,M$ の間のはめ込み $i:S\\to M$ であって像への写像が相対位相について同相であるものを埋め込みという．}",
       "proof_or_solution_present": false,
       "source_path": "lectures/MAN1/13.tex",
       "start_line": 3,
       "end_line": 3,
-      "source_blob_sha": "04a6cbbf47a59a143211de3ce9f7ce48d0c03c16",
+      "source_blob_sha": "052a8b0324c0c98433e17f80a6f37d05fa110634",
       "semantic_review": "pending"
     },
     {
@@ -3080,7 +3080,7 @@
       "source_path": "lectures/MAN1/13.tex",
       "start_line": 4,
       "end_line": 6,
-      "source_blob_sha": "04a6cbbf47a59a143211de3ce9f7ce48d0c03c16",
+      "source_blob_sha": "052a8b0324c0c98433e17f80a6f37d05fa110634",
       "semantic_review": "pending"
     },
     {
@@ -3091,12 +3091,12 @@
       "number": "13.3",
       "kind": "定理",
       "title": "部分多様体の自然な構造",
-      "full_tex": "\\thm{部分多様体の自然な構造}{上の条件を満たす $S$ は自然な $k$ 次元可微分多様体となり，包含写像は埋め込みである．}\n\\proofhead 相対位相はHausdorffかつ第二可算である．適合座標を $S$ に制限し最後の $m-k$ 成分を除けば，$\\R^k$ の開集合への同相となる．これらの座標変換は $a\\mapsto\\pi_k(\\psi\\varphi^{-1}(a,0))$ で表され滑らかである．逆も同様である．包含の座標表示は $a\\mapsto(a,0)$ であり，微分は単射である．相対位相を与えたため像への同相でもある．\\proofend",
+      "full_tex": "\\thm{部分多様体の自然な構造}{$m$ 次元滑らかな多様体 $M$ の $k$ 次元部分多様体 $S\\subset M$ は自然な $k$ 次元可微分多様体となり，包含写像は埋め込みである．}\n\\proofhead 相対位相はHausdorffかつ第二可算である．適合座標を $S$ に制限し最後の $m-k$ 成分を除けば，$\\R^k$ の開集合への同相となる．これらの座標変換は $a\\mapsto\\pi_k(\\psi\\varphi^{-1}(a,0))$ で表され滑らかである．逆も同様である．包含の座標表示は $a\\mapsto(a,0)$ であり，微分は単射である．相対位相を与えたため像への同相でもある．\\proofend",
       "proof_or_solution_present": true,
       "source_path": "lectures/MAN1/13.tex",
       "start_line": 7,
       "end_line": 8,
-      "source_blob_sha": "04a6cbbf47a59a143211de3ce9f7ce48d0c03c16",
+      "source_blob_sha": "052a8b0324c0c98433e17f80a6f37d05fa110634",
       "semantic_review": "pending"
     },
     {
@@ -3112,7 +3112,7 @@
       "source_path": "lectures/MAN1/13.tex",
       "start_line": 9,
       "end_line": 10,
-      "source_blob_sha": "04a6cbbf47a59a143211de3ce9f7ce48d0c03c16",
+      "source_blob_sha": "052a8b0324c0c98433e17f80a6f37d05fa110634",
       "semantic_review": "pending"
     },
     {
@@ -3123,12 +3123,12 @@
       "number": "13.5",
       "kind": "命題",
       "title": "コンパクトな単射はめ込み",
-      "full_tex": "\\prop{コンパクトな単射はめ込み}{コンパクト多様体からHausdorff多様体への単射はめ込みは埋め込みである．}\n\\proofhead 像への連続全単射はコンパクト性とHausdorff性から同相である．\\proofend",
+      "full_tex": "\\prop{コンパクトな単射はめ込み}{コンパクトな滑らかな多様体 $S$ からHausdorffな滑らかな多様体 $M$ への単射はめ込み $i:S\\to M$は埋め込みである．}\n\\proofhead 像への連続全単射はコンパクト性とHausdorff性から同相である．\\proofend",
       "proof_or_solution_present": true,
       "source_path": "lectures/MAN1/13.tex",
       "start_line": 11,
       "end_line": 12,
-      "source_blob_sha": "04a6cbbf47a59a143211de3ce9f7ce48d0c03c16",
+      "source_blob_sha": "052a8b0324c0c98433e17f80a6f37d05fa110634",
       "semantic_review": "pending"
     },
     {
@@ -3144,7 +3144,7 @@
       "source_path": "lectures/MAN1/13.tex",
       "start_line": 13,
       "end_line": 14,
-      "source_blob_sha": "04a6cbbf47a59a143211de3ce9f7ce48d0c03c16",
+      "source_blob_sha": "052a8b0324c0c98433e17f80a6f37d05fa110634",
       "semantic_review": "pending"
     },
     {
@@ -3155,12 +3155,12 @@
       "number": "13.7",
       "kind": "命題",
       "title": "部分多様体への写像の判定",
-      "full_tex": "\\prop{部分多様体への写像の判定}{$S\\subset M$ が部分多様体で，$F:P\\to S$ が集合としての写像なら，$F$ が滑らかであることと $iF:P\\to M$ が滑らかであることは同値である．}\n\\proofhead 順方向は合成則．逆方向では相対位相によって $F$ が連続である．適合座標で $iF$ の最後の成分は零であり，最初の $k$ 成分が $F$ の座標表示となる．\\proofend",
+      "full_tex": "\\prop{部分多様体への写像の判定}{$S\\subset M$ が部分多様体で，$F:P\\to S$ が集合としての写像なら，$F$ が滑らかであることと 包含写像 $i:S\\hookrightarrow M$ との合成 $iF:P\\to M$ が滑らかであることは同値である．}\n\\proofhead 順方向は合成則．逆方向では相対位相によって $F$ が連続である．適合座標で $iF$ の最後の成分は零であり，最初の $k$ 成分が $F$ の座標表示となる．\\proofend",
       "proof_or_solution_present": true,
       "source_path": "lectures/MAN1/13.tex",
       "start_line": 15,
       "end_line": 16,
-      "source_blob_sha": "04a6cbbf47a59a143211de3ce9f7ce48d0c03c16",
+      "source_blob_sha": "052a8b0324c0c98433e17f80a6f37d05fa110634",
       "semantic_review": "pending"
     },
     {
@@ -3176,7 +3176,7 @@
       "source_path": "lectures/MAN1/13.tex",
       "start_line": 17,
       "end_line": 18,
-      "source_blob_sha": "04a6cbbf47a59a143211de3ce9f7ce48d0c03c16",
+      "source_blob_sha": "052a8b0324c0c98433e17f80a6f37d05fa110634",
       "semantic_review": "pending"
     },
     {
@@ -3192,7 +3192,7 @@
       "source_path": "lectures/MAN1/13.tex",
       "start_line": 19,
       "end_line": 20,
-      "source_blob_sha": "04a6cbbf47a59a143211de3ce9f7ce48d0c03c16",
+      "source_blob_sha": "052a8b0324c0c98433e17f80a6f37d05fa110634",
       "semantic_review": "pending"
     },
     {
@@ -3208,7 +3208,7 @@
       "source_path": "lectures/MAN1/13.tex",
       "start_line": 21,
       "end_line": 22,
-      "source_blob_sha": "04a6cbbf47a59a143211de3ce9f7ce48d0c03c16",
+      "source_blob_sha": "052a8b0324c0c98433e17f80a6f37d05fa110634",
       "semantic_review": "pending"
     },
     {
@@ -3224,7 +3224,7 @@
       "source_path": "lectures/MAN1/13.tex",
       "start_line": 23,
       "end_line": 24,
-      "source_blob_sha": "04a6cbbf47a59a143211de3ce9f7ce48d0c03c16",
+      "source_blob_sha": "052a8b0324c0c98433e17f80a6f37d05fa110634",
       "semantic_review": "pending"
     },
     {
@@ -3240,7 +3240,7 @@
       "source_path": "lectures/MAN1/13.tex",
       "start_line": 25,
       "end_line": 26,
-      "source_blob_sha": "04a6cbbf47a59a143211de3ce9f7ce48d0c03c16",
+      "source_blob_sha": "052a8b0324c0c98433e17f80a6f37d05fa110634",
       "semantic_review": "pending"
     },
     {
@@ -3256,7 +3256,7 @@
       "source_path": "lectures/MAN1/13.tex",
       "start_line": 27,
       "end_line": 28,
-      "source_blob_sha": "04a6cbbf47a59a143211de3ce9f7ce48d0c03c16",
+      "source_blob_sha": "052a8b0324c0c98433e17f80a6f37d05fa110634",
       "semantic_review": "pending"
     },
     {
@@ -3272,7 +3272,7 @@
       "source_path": "lectures/MAN1/13.tex",
       "start_line": 29,
       "end_line": 32,
-      "source_blob_sha": "04a6cbbf47a59a143211de3ce9f7ce48d0c03c16",
+      "source_blob_sha": "052a8b0324c0c98433e17f80a6f37d05fa110634",
       "semantic_review": "pending"
     },
     {
@@ -3288,7 +3288,7 @@
       "source_path": "lectures/MAN1/13.tex",
       "start_line": 33,
       "end_line": 34,
-      "source_blob_sha": "04a6cbbf47a59a143211de3ce9f7ce48d0c03c16",
+      "source_blob_sha": "052a8b0324c0c98433e17f80a6f37d05fa110634",
       "semantic_review": "pending"
     },
     {
@@ -3304,7 +3304,7 @@
       "source_path": "lectures/MAN1/13.tex",
       "start_line": 35,
       "end_line": 35,
-      "source_blob_sha": "04a6cbbf47a59a143211de3ce9f7ce48d0c03c16",
+      "source_blob_sha": "052a8b0324c0c98433e17f80a6f37d05fa110634",
       "semantic_review": "pending"
     },
     {
@@ -3320,7 +3320,7 @@
       "source_path": "lectures/MAN1/13.tex",
       "start_line": 36,
       "end_line": 36,
-      "source_blob_sha": "04a6cbbf47a59a143211de3ce9f7ce48d0c03c16",
+      "source_blob_sha": "052a8b0324c0c98433e17f80a6f37d05fa110634",
       "semantic_review": "pending"
     },
     {
@@ -3331,12 +3331,12 @@
       "number": "14.1",
       "kind": "定義",
       "title": "正則点と正則値",
-      "full_tex": "\\defn{正則点と正則値}{$F:M\\to N$ において $\\dd F_p$ が全射である点を正則点という．$q\\in N$ が正則値であるとは，逆像 $F^{-1}(q)$ の各点が正則点であることをいう．空の逆像の場合も正則値とする．}",
+      "full_tex": "\\defn{正則点と正則値}{滑らかな写像 $F:M\\to N$ と点 $p\\in M$ において $\\dd F_p$ が全射である点を正則点という．$q\\in N$ が正則値であるとは，逆像 $F^{-1}(q)$ の各点が正則点であることをいう．空の逆像の場合も正則値とする．}",
       "proof_or_solution_present": false,
       "source_path": "lectures/MAN1/14.tex",
       "start_line": 3,
       "end_line": 3,
-      "source_blob_sha": "ad97a89b0c3175ee603719c503f39fd7c2b9d464",
+      "source_blob_sha": "058fd8e7e05148e15ea3aaa493e471050186641c",
       "semantic_review": "pending"
     },
     {
@@ -3347,12 +3347,12 @@
       "number": "14.2",
       "kind": "定理",
       "title": "正則値定理",
-      "full_tex": "\\thm{正則値定理}{$F:M^m\\to N^n$ の正則値 $q$ の逆像が空でなければ，それは $m-n$ 次元の閉部分多様体である．}\n\\proofhead $p\\in F^{-1}(q)$ では階数が $n$ である．第11回の階数の下半連続性により $p$ のある開近傍で階数は $n$ 以上となるが，終域の次元が $n$ なのでちょうど $n$ である．沈め込みの標準形によれば $q$ を原点とした座標で逆像は $\\{(a,b):a=0\\}$ となる．成分を並べ替えれば部分多様体の条件となる．閉性は一点集合 $\\{q\\}$ がHausdorff空間で閉であることから従う．\\proofend",
+      "full_tex": "\\thm{正則値定理}{滑らかな写像 $F:M^m\\to N^n$ の正則値 $q$ の逆像が空でなければ，それは $m-n$ 次元の閉部分多様体である．}\n\\proofhead $p\\in F^{-1}(q)$ では階数が $n$ である．第11回の階数の下半連続性により $p$ のある開近傍で階数は $n$ 以上となるが，終域の次元が $n$ なのでちょうど $n$ である．沈め込みの標準形によれば $q$ を原点とした座標で逆像は $\\{(a,b):a=0\\}$ となる．成分を並べ替えれば部分多様体の条件となる．閉性は一点集合 $\\{q\\}$ がHausdorff空間で閉であることから従う．\\proofend",
       "proof_or_solution_present": true,
       "source_path": "lectures/MAN1/14.tex",
       "start_line": 4,
       "end_line": 5,
-      "source_blob_sha": "ad97a89b0c3175ee603719c503f39fd7c2b9d464",
+      "source_blob_sha": "058fd8e7e05148e15ea3aaa493e471050186641c",
       "semantic_review": "pending"
     },
     {
@@ -3363,12 +3363,12 @@
       "number": "14.3",
       "kind": "定理",
       "title": "水準集合の接空間",
-      "full_tex": "\\thm{水準集合の接空間}{$S=F^{-1}(q)$ が上の条件を満たすとき，包含の微分で $T_pS$ を $T_pM$ に同一視すれば\n\\[T_pS=\\ker\\dd F_p\\]\nが成立する．}\n\\proofhead 包含 $i$ に対し $Fi$ は定数写像なので連鎖律から $\\dd i_p(T_pS)\\subset\\ker\\dd F_p$．左辺の次元は $m-n$ であり，右辺も全射性と次元定理から $m-n$ である．従って一致する．\\proofend",
+      "full_tex": "\\thm{水準集合の接空間}{滑らかな写像 $F:M\\to N$ の正則値 $q\\in N$ に対し $S=F^{-1}(q)$ とおき，$p\\in S$ とするとき，包含の微分で $T_pS$ を $T_pM$ に同一視すれば\n\\[T_pS=\\ker\\dd F_p\\]\nが成立する．}\n\\proofhead 包含 $i$ に対し $Fi$ は定数写像なので連鎖律から $\\dd i_p(T_pS)\\subset\\ker\\dd F_p$．左辺の次元は $m-n$ であり，右辺も全射性と次元定理から $m-n$ である．従って一致する．\\proofend",
       "proof_or_solution_present": true,
       "source_path": "lectures/MAN1/14.tex",
       "start_line": 6,
       "end_line": 9,
-      "source_blob_sha": "ad97a89b0c3175ee603719c503f39fd7c2b9d464",
+      "source_blob_sha": "058fd8e7e05148e15ea3aaa493e471050186641c",
       "semantic_review": "pending"
     },
     {
@@ -3384,7 +3384,7 @@
       "source_path": "lectures/MAN1/14.tex",
       "start_line": 10,
       "end_line": 11,
-      "source_blob_sha": "ad97a89b0c3175ee603719c503f39fd7c2b9d464",
+      "source_blob_sha": "058fd8e7e05148e15ea3aaa493e471050186641c",
       "semantic_review": "pending"
     },
     {
@@ -3400,7 +3400,7 @@
       "source_path": "lectures/MAN1/14.tex",
       "start_line": 12,
       "end_line": 15,
-      "source_blob_sha": "ad97a89b0c3175ee603719c503f39fd7c2b9d464",
+      "source_blob_sha": "058fd8e7e05148e15ea3aaa493e471050186641c",
       "semantic_review": "pending"
     },
     {
@@ -3416,7 +3416,7 @@
       "source_path": "lectures/MAN1/14.tex",
       "start_line": 16,
       "end_line": 17,
-      "source_blob_sha": "ad97a89b0c3175ee603719c503f39fd7c2b9d464",
+      "source_blob_sha": "058fd8e7e05148e15ea3aaa493e471050186641c",
       "semantic_review": "pending"
     },
     {
@@ -3427,12 +3427,12 @@
       "number": "14.7",
       "kind": "命題",
       "title": "局所定階数の水準集合",
-      "full_tex": "\\prop{局所定階数の水準集合}{水準集合 $F^{-1}(q)$ の各点の近傍で階数が一定値 $r$ なら，空でない水準集合は $m-r$ 次元の閉部分多様体であり，その接空間は微分の核である．}\n\\proofhead 定階数定理で局所表示を $(a,b)\\mapsto(a,0)$ に直せる．従って水準集合は $a=0$ の切片であり，次元は $m-r$ となる．包含の微分の像は微分の核に含まれ，両辺の次元が等しいので一致する．閉性は連続性と終域のHausdorff性による．\\proofend",
+      "full_tex": "\\prop{局所定階数の水準集合}{滑らかな写像 $F:M^m\\to N^n$ と $q\\in N$ に対する水準集合 $F^{-1}(q)$ の各点の近傍で階数が一定値 $r$ なら，空でない水準集合は $m-r$ 次元の閉部分多様体であり，その接空間は微分の核である．}\n\\proofhead 定階数定理で局所表示を $(a,b)\\mapsto(a,0)$ に直せる．従って水準集合は $a=0$ の切片であり，次元は $m-r$ となる．包含の微分の像は微分の核に含まれ，両辺の次元が等しいので一致する．閉性は連続性と終域のHausdorff性による．\\proofend",
       "proof_or_solution_present": true,
       "source_path": "lectures/MAN1/14.tex",
       "start_line": 18,
       "end_line": 19,
-      "source_blob_sha": "ad97a89b0c3175ee603719c503f39fd7c2b9d464",
+      "source_blob_sha": "058fd8e7e05148e15ea3aaa493e471050186641c",
       "semantic_review": "pending"
     },
     {
@@ -3448,7 +3448,7 @@
       "source_path": "lectures/MAN1/14.tex",
       "start_line": 20,
       "end_line": 21,
-      "source_blob_sha": "ad97a89b0c3175ee603719c503f39fd7c2b9d464",
+      "source_blob_sha": "058fd8e7e05148e15ea3aaa493e471050186641c",
       "semantic_review": "pending"
     },
     {
@@ -3464,7 +3464,7 @@
       "source_path": "lectures/MAN1/14.tex",
       "start_line": 22,
       "end_line": 23,
-      "source_blob_sha": "ad97a89b0c3175ee603719c503f39fd7c2b9d464",
+      "source_blob_sha": "058fd8e7e05148e15ea3aaa493e471050186641c",
       "semantic_review": "pending"
     },
     {
@@ -3480,7 +3480,7 @@
       "source_path": "lectures/MAN1/14.tex",
       "start_line": 24,
       "end_line": 29,
-      "source_blob_sha": "ad97a89b0c3175ee603719c503f39fd7c2b9d464",
+      "source_blob_sha": "058fd8e7e05148e15ea3aaa493e471050186641c",
       "semantic_review": "pending"
     },
     {
@@ -3496,7 +3496,7 @@
       "source_path": "lectures/MAN1/14.tex",
       "start_line": 30,
       "end_line": 30,
-      "source_blob_sha": "ad97a89b0c3175ee603719c503f39fd7c2b9d464",
+      "source_blob_sha": "058fd8e7e05148e15ea3aaa493e471050186641c",
       "semantic_review": "pending"
     },
     {
@@ -3512,7 +3512,7 @@
       "source_path": "lectures/MAN1/14.tex",
       "start_line": 31,
       "end_line": 34,
-      "source_blob_sha": "ad97a89b0c3175ee603719c503f39fd7c2b9d464",
+      "source_blob_sha": "058fd8e7e05148e15ea3aaa493e471050186641c",
       "semantic_review": "pending"
     },
     {
@@ -3528,7 +3528,7 @@
       "source_path": "lectures/MAN1/14.tex",
       "start_line": 35,
       "end_line": 42,
-      "source_blob_sha": "ad97a89b0c3175ee603719c503f39fd7c2b9d464",
+      "source_blob_sha": "058fd8e7e05148e15ea3aaa493e471050186641c",
       "semantic_review": "pending"
     },
     {
@@ -3544,7 +3544,7 @@
       "source_path": "lectures/MAN1/14.tex",
       "start_line": 43,
       "end_line": 43,
-      "source_blob_sha": "ad97a89b0c3175ee603719c503f39fd7c2b9d464",
+      "source_blob_sha": "058fd8e7e05148e15ea3aaa493e471050186641c",
       "semantic_review": "pending"
     },
     {
@@ -3560,7 +3560,7 @@
       "source_path": "lectures/MAN1/14.tex",
       "start_line": 44,
       "end_line": 44,
-      "source_blob_sha": "ad97a89b0c3175ee603719c503f39fd7c2b9d464",
+      "source_blob_sha": "058fd8e7e05148e15ea3aaa493e471050186641c",
       "semantic_review": "pending"
     },
     {
@@ -3571,12 +3571,12 @@
       "number": "15.1",
       "kind": "定義",
       "title": "直交群",
-      "full_tex": "\\defn{直交群}{$O(n)=\\{A\\in\\Mat_n(\\R):A^tA=I\\}$ とする．また $SO(n)=\\{A\\in O(n):\\det A=1\\}$ とする．}",
+      "full_tex": "\\defn{直交群}{正整数 $n$ に対し $O(n)=\\{A\\in\\Mat_n(\\R):A^tA=I\\}$ とする．また $SO(n)=\\{A\\in O(n):\\det A=1\\}$ とする．}",
       "proof_or_solution_present": false,
       "source_path": "lectures/MAN1/15.tex",
       "start_line": 2,
       "end_line": 2,
-      "source_blob_sha": "83588785d116158491f8ba6288e0ed4f6c0cb551",
+      "source_blob_sha": "9d573a4e0ed0fb101791679b9b1c3e5d50c5bdbf",
       "semantic_review": "pending"
     },
     {
@@ -3587,12 +3587,12 @@
       "number": "15.2",
       "kind": "定理",
       "title": "直交群の多様体構造",
-      "full_tex": "\\thm{直交群の多様体構造}{$O(n)$ はコンパクトな $n(n-1)/2$ 次元部分多様体であり，\n\\[T_AO(n)=\\{AK:K^t=-K\\}\\]\nである．$SO(n)$ はその開かつ閉な部分多様体である．}\n\\proofhead 対称行列全体 $\\Sym_n$ は次元 $n(n+1)/2$ の実線形空間である．$F:\\Mat_n(\\R)\\to\\Sym_n$ を $F(A)=A^tA$ と置くと\n\\[DF_A(H)=A^tH+H^tA.\\]\n$A\\in O(n)$ において任意の $S\\in\\Sym_n$ に対し $H=AS/2$ とすれば $DF_A(H)=S$．ゆえに $I$ は正則値である．次元は $n^2-n(n+1)/2$ となる．$H=AK$ と書けば核の条件は $K+K^t=0$ である．閉性は水準集合であることから，また各列の長さが1であることから有界性が従い，コンパクトである．行列式は $O(n)$ 上で $\\pm1$ のみを取るので $SO(n)$ は開かつ閉である．\\proofend",
+      "full_tex": "\\thm{直交群の多様体構造}{正整数 $n$ に対して $O(n)$ はコンパクトな $n(n-1)/2$ 次元部分多様体であり，\n\\[T_AO(n)=\\{AK:K^t=-K\\}\\]\nである．$SO(n)$ はその開かつ閉な部分多様体である．}\n\\proofhead 対称行列全体 $\\Sym_n$ は次元 $n(n+1)/2$ の実線形空間である．$F:\\Mat_n(\\R)\\to\\Sym_n$ を $F(A)=A^tA$ と置くと\n\\[DF_A(H)=A^tH+H^tA.\\]\n$A\\in O(n)$ において任意の $S\\in\\Sym_n$ に対し $H=AS/2$ とすれば $DF_A(H)=S$．ゆえに $I$ は正則値である．次元は $n^2-n(n+1)/2$ となる．$H=AK$ と書けば核の条件は $K+K^t=0$ である．閉性は水準集合であることから，また各列の長さが1であることから有界性が従い，コンパクトである．行列式は $O(n)$ 上で $\\pm1$ のみを取るので $SO(n)$ は開かつ閉である．\\proofend",
       "proof_or_solution_present": true,
       "source_path": "lectures/MAN1/15.tex",
       "start_line": 3,
       "end_line": 8,
-      "source_blob_sha": "83588785d116158491f8ba6288e0ed4f6c0cb551",
+      "source_blob_sha": "9d573a4e0ed0fb101791679b9b1c3e5d50c5bdbf",
       "semantic_review": "pending"
     },
     {
@@ -3608,7 +3608,7 @@
       "source_path": "lectures/MAN1/15.tex",
       "start_line": 9,
       "end_line": 10,
-      "source_blob_sha": "83588785d116158491f8ba6288e0ed4f6c0cb551",
+      "source_blob_sha": "9d573a4e0ed0fb101791679b9b1c3e5d50c5bdbf",
       "semantic_review": "pending"
     },
     {
@@ -3624,7 +3624,7 @@
       "source_path": "lectures/MAN1/15.tex",
       "start_line": 11,
       "end_line": 14,
-      "source_blob_sha": "83588785d116158491f8ba6288e0ed4f6c0cb551",
+      "source_blob_sha": "9d573a4e0ed0fb101791679b9b1c3e5d50c5bdbf",
       "semantic_review": "pending"
     },
     {
@@ -3640,7 +3640,7 @@
       "source_path": "lectures/MAN1/15.tex",
       "start_line": 15,
       "end_line": 16,
-      "source_blob_sha": "83588785d116158491f8ba6288e0ed4f6c0cb551",
+      "source_blob_sha": "9d573a4e0ed0fb101791679b9b1c3e5d50c5bdbf",
       "semantic_review": "pending"
     },
     {
@@ -3651,12 +3651,12 @@
       "number": "15.6",
       "kind": "命題",
       "title": "行列式の微分",
-      "full_tex": "\\prop{行列式の微分}{可逆行列 $A$ に対して $D\\det_A(H)=\\det(A)\\tr(A^{-1}H)$ である．}\n\\proofhead $\\det(A+tH)=\\det(A)\\det(I+tA^{-1}H)$ と分解する．行列式を列に関する多重線形性で展開すると $\\det(I+tK)=1+t\\sum_i K_{ii}+O(t^2)$ である．微分の公式が従う．\\proofend",
+      "full_tex": "\\prop{行列式の微分}{正整数 $n$ と可逆実行列 $A\\in\\Mat_n(\\R)$，実行列 $H\\in\\Mat_n(\\R)$ に対して $D\\det_A(H)=\\det(A)\\tr(A^{-1}H)$ である．}\n\\proofhead $\\det(A+tH)=\\det(A)\\det(I+tA^{-1}H)$ と分解する．行列式を列に関する多重線形性で展開すると $\\det(I+tK)=1+t\\sum_i K_{ii}+O(t^2)$ である．微分の公式が従う．\\proofend",
       "proof_or_solution_present": true,
       "source_path": "lectures/MAN1/15.tex",
       "start_line": 17,
       "end_line": 18,
-      "source_blob_sha": "83588785d116158491f8ba6288e0ed4f6c0cb551",
+      "source_blob_sha": "9d573a4e0ed0fb101791679b9b1c3e5d50c5bdbf",
       "semantic_review": "pending"
     },
     {
@@ -3667,12 +3667,12 @@
       "number": "15.7",
       "kind": "系",
       "title": "特殊線形群の次元",
-      "full_tex": "\\cor{特殊線形群の次元}{$SL_n(\\R)$ は $n^2-1$ 次元部分多様体で，$T_ASL_n=\\{AK:\\tr K=0\\}$ である．}\n\\proofhead $\\det A=1$ なら $H=A/n$ に対する微分の値は1であり，行列式の微分は全射となる．正則値定理と核の公式を適用する．\\proofend",
+      "full_tex": "\\cor{特殊線形群の次元}{正整数 $n$ に対して $SL_n(\\R)$ は $n^2-1$ 次元部分多様体で，$T_ASL_n=\\{AK:\\tr K=0\\}$ である．}\n\\proofhead $\\det A=1$ なら $H=A/n$ に対する微分の値は1であり，行列式の微分は全射となる．正則値定理と核の公式を適用する．\\proofend",
       "proof_or_solution_present": true,
       "source_path": "lectures/MAN1/15.tex",
       "start_line": 19,
       "end_line": 20,
-      "source_blob_sha": "83588785d116158491f8ba6288e0ed4f6c0cb551",
+      "source_blob_sha": "9d573a4e0ed0fb101791679b9b1c3e5d50c5bdbf",
       "semantic_review": "pending"
     },
     {
@@ -3688,7 +3688,7 @@
       "source_path": "lectures/MAN1/15.tex",
       "start_line": 21,
       "end_line": 22,
-      "source_blob_sha": "83588785d116158491f8ba6288e0ed4f6c0cb551",
+      "source_blob_sha": "9d573a4e0ed0fb101791679b9b1c3e5d50c5bdbf",
       "semantic_review": "pending"
     },
     {
@@ -3699,12 +3699,12 @@
       "number": "15.9",
       "kind": "定理",
       "title": "定階数行列の多様体",
-      "full_tex": "\\thm{定階数行列の多様体}{$0\\le r\\le\\min(m,n)$ に対し，$\\Mat_{m\\times n}(\\R)$ のうち階数がちょうど $r$ の行列全体 $\\mathcal R_r$ は $r(m+n-r)$ 次元部分多様体である．}\n\\proofhead $r=0$ の場合は零行列一点である．$r>0$ とする．任意の階数 $r$ の行列の非零の $r$ 次小行列式を選び，行と列を並べ替えて左上ブロックにできる．そのブロックが可逆な開集合上で\n\\[X=\\begin{pmatrix}A&B\\\\C&D\\end{pmatrix},\\qquad A\\in\\GL_r(\\R)\\]\nと書く．左右から可逆なブロック三角行列を乗じると\n\\[\\begin{pmatrix}I&0\\\\-CA^{-1}&I\\end{pmatrix}X\n\\begin{pmatrix}I&-A^{-1}B\\\\0&I\\end{pmatrix}\n=\\begin{pmatrix}A&0\\\\0&D-CA^{-1}B\\end{pmatrix}.\n\\]\n従って階数が $r$ であることと $D=CA^{-1}B$ が同値である．右辺は $A,B,C$ の滑らかな関数なのでグラフは部分多様体であり，独立変数の数は\n\\[r^2+r(n-r)+(m-r)r=r(m+n-r)\\]\nとなる．非零小行列式ごとの開集合が $\\mathcal R_r$ を覆うため大域的に結論が従う．\\proofend",
+      "full_tex": "\\thm{定階数行列の多様体}{正整数 $m,n$ と整数 $0\\le r\\le\\min(m,n)$ に対し，$\\Mat_{m\\times n}(\\R)$ のうち階数がちょうど $r$ の行列全体 $\\mathcal R_r$ は $r(m+n-r)$ 次元部分多様体である．}\n\\proofhead $r=0$ の場合は零行列一点である．$r>0$ とする．任意の階数 $r$ の行列の非零の $r$ 次小行列式を選び，行と列を並べ替えて左上ブロックにできる．そのブロックが可逆な開集合上で\n\\[X=\\begin{pmatrix}A&B\\\\C&D\\end{pmatrix},\\qquad A\\in\\GL_r(\\R)\\]\nと書く．左右から可逆なブロック三角行列を乗じると\n\\[\\begin{pmatrix}I&0\\\\-CA^{-1}&I\\end{pmatrix}X\n\\begin{pmatrix}I&-A^{-1}B\\\\0&I\\end{pmatrix}\n=\\begin{pmatrix}A&0\\\\0&D-CA^{-1}B\\end{pmatrix}.\n\\]\n従って階数が $r$ であることと $D=CA^{-1}B$ が同値である．右辺は $A,B,C$ の滑らかな関数なのでグラフは部分多様体であり，独立変数の数は\n\\[r^2+r(n-r)+(m-r)r=r(m+n-r)\\]\nとなる．非零小行列式ごとの開集合が $\\mathcal R_r$ を覆うため大域的に結論が従う．\\proofend",
       "proof_or_solution_present": true,
       "source_path": "lectures/MAN1/15.tex",
       "start_line": 23,
       "end_line": 33,
-      "source_blob_sha": "83588785d116158491f8ba6288e0ed4f6c0cb551",
+      "source_blob_sha": "9d573a4e0ed0fb101791679b9b1c3e5d50c5bdbf",
       "semantic_review": "pending"
     },
     {
@@ -3715,12 +3715,12 @@
       "number": "15.10",
       "kind": "命題",
       "title": "定階数行列の接空間",
-      "full_tex": "\\prop{定階数行列の接空間}{$X\\in\\mathcal R_r$ に対して，行列 $H$ が $T_X\\mathcal R_r$ に属する必要十分条件は $H(\\ker X)\\subset\\operatorname{Im}X$ である．}\n\\proofhead まず $X=\\begin{pmatrix}I_r&0\\\\0&0\\end{pmatrix}$ の場合，上のグラフの式を微分すると $H$ の右下ブロックが零になることが必要十分である．これは最後の $n-r$ 成分からなる核を最初の $r$ 成分の空間へ移す条件に等しい．一般の $X$ については始域と終域の基底を選び，可逆行列 $P,Q$ により $PXQ$ をこの形にする．$Y\\mapsto PYQ$ は行列空間の線形同型で階数を保存する．従って接ベクトル $H$ は $PHQ$ に移り，$\\ker(PXQ)=Q^{-1}\\ker X$，$\\operatorname{Im}(PXQ)=P\\operatorname{Im}X$ であるから条件は元の基底でも同じになる．\\proofend",
+      "full_tex": "\\prop{定階数行列の接空間}{$X\\in\\mathcal R_r\\subset\\Mat_{m\\times n}(\\R)$ に対して，行列 $H$ が $T_X\\mathcal R_r$ に属する必要十分条件は $H(\\ker X)\\subset\\operatorname{Im}X$ である．}\n\\proofhead まず $X=\\begin{pmatrix}I_r&0\\\\0&0\\end{pmatrix}$ の場合，上のグラフの式を微分すると $H$ の右下ブロックが零になることが必要十分である．これは最後の $n-r$ 成分からなる核を最初の $r$ 成分の空間へ移す条件に等しい．一般の $X$ については始域と終域の基底を選び，可逆行列 $P,Q$ により $PXQ$ をこの形にする．$Y\\mapsto PYQ$ は行列空間の線形同型で階数を保存する．従って接ベクトル $H$ は $PHQ$ に移り，$\\ker(PXQ)=Q^{-1}\\ker X$，$\\operatorname{Im}(PXQ)=P\\operatorname{Im}X$ であるから条件は元の基底でも同じになる．\\proofend",
       "proof_or_solution_present": true,
       "source_path": "lectures/MAN1/15.tex",
       "start_line": 34,
       "end_line": 35,
-      "source_blob_sha": "83588785d116158491f8ba6288e0ed4f6c0cb551",
+      "source_blob_sha": "9d573a4e0ed0fb101791679b9b1c3e5d50c5bdbf",
       "semantic_review": "pending"
     },
     {
@@ -3736,7 +3736,7 @@
       "source_path": "lectures/MAN1/15.tex",
       "start_line": 36,
       "end_line": 39,
-      "source_blob_sha": "83588785d116158491f8ba6288e0ed4f6c0cb551",
+      "source_blob_sha": "9d573a4e0ed0fb101791679b9b1c3e5d50c5bdbf",
       "semantic_review": "pending"
     },
     {
@@ -3752,7 +3752,7 @@
       "source_path": "lectures/MAN1/15.tex",
       "start_line": 40,
       "end_line": 43,
-      "source_blob_sha": "83588785d116158491f8ba6288e0ed4f6c0cb551",
+      "source_blob_sha": "9d573a4e0ed0fb101791679b9b1c3e5d50c5bdbf",
       "semantic_review": "pending"
     },
     {
@@ -3768,7 +3768,7 @@
       "source_path": "lectures/MAN1/15.tex",
       "start_line": 44,
       "end_line": 44,
-      "source_blob_sha": "83588785d116158491f8ba6288e0ed4f6c0cb551",
+      "source_blob_sha": "9d573a4e0ed0fb101791679b9b1c3e5d50c5bdbf",
       "semantic_review": "pending"
     },
     {
@@ -3784,7 +3784,7 @@
       "source_path": "lectures/MAN1/15.tex",
       "start_line": 45,
       "end_line": 47,
-      "source_blob_sha": "83588785d116158491f8ba6288e0ed4f6c0cb551",
+      "source_blob_sha": "9d573a4e0ed0fb101791679b9b1c3e5d50c5bdbf",
       "semantic_review": "pending"
     }
   ],
@@ -3847,7 +3847,7 @@
   ],
   "notation_revision": {
     "date": "2026-12-14",
-    "scope": "第1〜7回の選択した主張の記号明示。証明精査・数学的再査読未実施。",
+    "scope": "全15回の選択した主張の記号明示。証明全文精査・数学的再査読未実施。",
     "edited_ids": [
       "MAN1-P-1.4",
       "MAN1-C-1.5",
@@ -3889,7 +3889,46 @@
       "MAN1-T-7.3",
       "MAN1-D-7.4",
       "MAN1-P-7.5",
-      "MAN1-P-7.10"
+      "MAN1-P-7.10",
+      "MAN1-D-8.1",
+      "MAN1-D-8.2",
+      "MAN1-P-8.3",
+      "MAN1-T-8.5",
+      "MAN1-P-8.6",
+      "MAN1-C-8.9",
+      "MAN1-P-8.12",
+      "MAN1-D-9.1",
+      "MAN1-T-9.2",
+      "MAN1-P-9.3",
+      "MAN1-T-9.4",
+      "MAN1-C-9.5",
+      "MAN1-P-9.8",
+      "MAN1-P-9.10",
+      "MAN1-T-10.3",
+      "MAN1-C-10.4",
+      "MAN1-P-10.7",
+      "MAN1-D-11.1",
+      "MAN1-P-11.2",
+      "MAN1-T-11.3",
+      "MAN1-P-11.6",
+      "MAN1-D-12.1",
+      "MAN1-C-12.3",
+      "MAN1-C-12.4",
+      "MAN1-T-12.6",
+      "MAN1-D-13.1",
+      "MAN1-T-13.3",
+      "MAN1-P-13.5",
+      "MAN1-P-13.7",
+      "MAN1-D-14.1",
+      "MAN1-T-14.2",
+      "MAN1-T-14.3",
+      "MAN1-P-14.7",
+      "MAN1-D-15.1",
+      "MAN1-T-15.2",
+      "MAN1-P-15.6",
+      "MAN1-C-15.7",
+      "MAN1-T-15.9",
+      "MAN1-P-15.10"
     ],
     "skipped": [],
     "commits": [
@@ -3899,7 +3938,15 @@
       "2ff67af0b25b568a019d70acc48344dd0ddc7c1b",
       "357a9aaba65802084b83cb1a03280b4ceba6cd5f",
       "bc0d0cfabb1ad8944df0fc1f0f9f0bcccd26696a",
-      "e4ec1cbdb58ae2f340c70e9aca45c14309adc286"
+      "e4ec1cbdb58ae2f340c70e9aca45c14309adc286",
+      "f5204f6778a16dbd381eceb90b81c7e442278c8f",
+      "e42fa316e4b62a34e65dec32a9f74a1608de8329",
+      "122bc9fcf381ebd4043b60f898f0551d18f875c2",
+      "d2e2b8e66a2cbac5e9acf3a62a0636aa893e925a",
+      "e08d22b145a0add75ad4c51aa1a49d095dca775f",
+      "0a3365f208f24eaf04a691609ec2e55a19969cef",
+      "e4a46223e793514b7dc7662b4a16adb3b952f814",
+      "fa6785c55e1d5f7c4f7f5f882a70e451b4c96343"
     ],
     "proof_edited_ids": []
   }
