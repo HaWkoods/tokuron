@@ -1,18 +1,18 @@
 \lecture{パラメータ表示された曲線}
 曲線を点の集合としてのみ扱うと，その点を通過する順序や速度が失われる．そこでまず写像として曲線を扱い，パラメータの選択に依存しない量を抽出する．以下，微分は成分ごとに行い，内積を $\langle\ ,\ \rangle$ と書く．
 \statement{定義}{（曲線と正則性）} 内点を持つ区間 $I\subset\mathbb R$ 上の滑らかな写像 $\gamma:I\to\mathbb R^n$ を曲線という．$\gamma'(t)\ne0$ がすべての $t \in I$ で成り立つとき正則という．本講義では特記しない限り滑らかとは $C^\infty$ 級をいう．端点では近傍への滑らかな延長を仮定する．
-\statement{定義}{（再パラメータ化）} 区間間の滑らかな微分同相 $\phi:J\to I$ によって $\widetilde\gamma=\gamma\circ\phi$ とする操作を再パラメータ化という．$\phi'>0$ のとき向きを保つという．
-\statement{命題}{（速度と接線）} 正則性および直線 $\gamma(t)+\mathbb R\gamma'(t)$ は再パラメータ化に依存しない．
+\statement{定義}{（再パラメータ化）} 曲線 $\gamma:I\to\mathbb R^n$ と区間 $I,J\subset\mathbb R$ の間の滑らかな微分同相 $\phi:J\to I$ によって $\widetilde\gamma=\gamma\circ\phi$ とする操作を再パラメータ化という．$\phi'>0$ のとき向きを保つという．
+\statement{命題}{（速度と接線）} 区間 $I\subset\mathbb R$ 上の正則曲線 $\gamma:I\to\mathbb R^n$ と再パラメータ化 $\widetilde\gamma=\gamma\circ\phi$（$\phi:J\to I$ は滑らかな微分同相）について，正則性および直線 $\gamma(t)+\mathbb R\gamma'(t)$ は再パラメータ化に依存しない．
 \proofhead 微分積分学 II「連鎖律」より $\widetilde\gamma'(u)=\gamma'(\phi(u))\phi'(u)$．逆写像にも連鎖律を適用すると $\phi'(u)\ne0$ であり，両速度は同一の一次元部分空間を生成する．\proofend
-\statement{命題}{（局所グラフ表示）} 正則曲線は各パラメータ値の近傍で，ある座標を独立変数とする滑らかなグラフとして表示できる．
+\statement{命題}{（局所グラフ表示）} 区間 $I\subset\mathbb R$ 上の正則曲線 $\gamma:I\to\mathbb R^n$ は各パラメータ値の近傍で，ある座標を独立変数とする滑らかなグラフとして表示できる．
 \proofhead $\gamma_j'(t_0)\ne0$ となる成分を選ぶ．微分積分学 II「逆関数定理」により $\gamma_j$ は局所逆写像 $h$ をもつ．他の成分を $\gamma_i\circ h$ とすればよい．逆写像の微分公式を繰り返し微分すれば $h$ は滑らかである．\proofend
 \statement{例題}{（自己交差）} $\gamma(t)=(\sin t,\sin2t)$ の原点における接線を考える．
 \solutionhead $t=0,\pi$ において原点を通る．速度はそれぞれ $(1,2),(-1,2)$ であるから，異なる二直線を得る．従って曲線の像だけから接線を一意に定められるとは限らない．また速度の二成分が同時に零になることはない．
-\statement{命題}{（正則点の局所単射性）} 正則曲線 $\gamma$ とパラメータ値 $t_0$ に対し，$\gamma$ がその像への同相写像となるような $t_0$ の相対開近傍 $J$ が存在する．
+\statement{命題}{（正則点の局所単射性）} 区間 $I\subset\mathbb R$ をとる．正則曲線 $\gamma$ とパラメータ値 $t_0$ に対し，$\gamma$ がその像への同相写像となるような $t_0$ の相対開近傍 $J$ が存在する．
 \proofhead $\gamma'_j(t_0)\ne0$ となる $j$ を選ぶ．連続性から近傍で $\gamma'_j$ は一定符号をもち，微分積分学 I「Lagrangeの平均値の定理」から $\gamma_j$ は狭義単調である．第1回の局所グラフ表示で用いた逆写像を $h$ とすると，$\gamma|_J$ の逆写像は $h\circ\pi_j$ であり連続である．従って同相である．この命題は異なるパラメータ値の近傍の像が互いに交わらないことを主張するものではない．\proofend
 \statement{例題}{（媒介変数を消去する際の注意）} $\gamma(t)=(\cos t,\sin t)$ と $\eta(t)=(\cos(t^3),\sin(t^3))$ を考える．両者の像は等しいが，後者は $t=0$ で正則でない．
 \solutionhead $\eta'(t)=3t^2(-\sin(t^3),\cos(t^3))$ であり，$\eta'(0)=0$．写像 $t\mapsto t^3$ は同相であるが逆写像の微分が原点で存在しない．従ってこれは本講義の意味の再パラメータ化ではない．また $\gamma$ は $\mathbb R$ 上では単射でないが，任意の長さ $2\pi$ 未満の区間に制限すれば単射になる．像，連続なパラメータ表示，正則なパラメータ表示を区別する必要がある．
-\statement{命題}{（接線の極限表示）} $\gamma$ が $t_0$ で正則ならば
+\statement{命題}{（接線の極限表示）} 滑らかな曲線 $\gamma:I\to\mathbb R^n$ と点 $t_0\in I$ をとる．$\gamma$ が $t_0$ で正則ならば
 \[
  \lim_{h\to0}\frac{\gamma(t_0+h)-\gamma(t_0)}{h}=\gamma'(t_0),\qquad
  \lim_{h\to0+}\frac{\gamma(t_0+h)-\gamma(t_0)}
@@ -26,7 +26,7 @@
 \statement{例題}{（Lissajous曲線の正則性）} $m,n$ を正の整数，$\gamma(t)=(\sin mt,\sin nt)$ とする．$m,n$ が互いに素で，一方が偶数，他方が奇数なら $\gamma$ は正則である．
 \solutionhead 速度が零なら $mt=(2k+1)\pi/2$，$nt=(2l+1)\pi/2$ となる整数 $k,l$ が存在する．従って $n(2k+1)=m(2l+1)$ である．左右の偶奇が一致しないので矛盾する．一方，$m,n$ がともに奇数なら $t=\pi/2$ で速度が零となる．
 正則性は平面内の自己交差の有無とは独立である．例えば $m=1,n=2$ では原点に二つの異なる接線があるが，それぞれの通過は正則である．
-\statement{命題}{（二階微分の再パラメータ化）} $\widetilde\gamma=\gamma\circ\phi$ とし，$\gamma$ が正則であるとする．各点の接線方向に垂直な部分空間への直交射影を $P^\perp$ とすれば
+\statement{命題}{（二階微分の再パラメータ化）} 区間 $I\subset\mathbb R$ 上の正則曲線 $\gamma:I\to\mathbb R^n$ と区間間の滑らかな微分同相 $\phi:J\to I$ をとる．$\widetilde\gamma=\gamma\circ\phi$ とし，$\gamma$ が正則であるとする．各点の接線方向に垂直な部分空間への直交射影を $P^\perp$ とすれば
 \[
  P^\perp\widetilde\gamma''(u)
   =\phi'(u)^2 P^\perp\gamma''(\phi(u)).
@@ -39,4 +39,4 @@
 第二項は接線方向に属するから射影で消える．第1項だけが残る．\proofend
 速度の大きさは媒介変数に依存する．加速度も同様であるが，その接線に垂直な成分には上の簡潔な変換則がある．第3回，第4回で定義する曲率はこの変換則を利用してパラメータへの依存を除いた量である．
 \statement{問}{} $\gamma(t)=(t^3,t^6)$ は原点で正則でないが，その像は正則な曲線の像であることを示せ．前述の尖点との違いを説明せよ．
-\statement{問}{} 正則曲線 $\gamma$ の速度が常に固定された一次元部分空間に属するとき，像が一本の直線に含まれることを示せ．
+\statement{問}{} 区間 $I\subset\mathbb R$ 上で，正則曲線 $\gamma$ の速度が常に固定された一次元部分空間に属するとき，像が一本の直線に含まれることを示せ．
