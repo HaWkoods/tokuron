@@ -15,24 +15,24 @@
 よって絶対収束級数はすべて収束する．\proofend
 \st{命題}{単関数の稠密性} 測度空間 $(X,\A,\mu)$ において，任意の $[f]\in L^1(\mu)$ に対し可積分単関数列 $s_n$ が $\|[s_n]-[f]\|_1\to0$ を満たす．
 \proofhead $f\ge0$ の場合は $0\le s_n\uparrow f$ を二進近似で取る．$\int(f-s_n)=\int f-\int s_n\to0$．実数値の場合は正負部分の近似の差，複素数値の場合は実虚部分の近似を組み合わせる．各 $s_n$ の非零値集合は可積分性により有限測度である．\proofend
-\st{命題}{積分の絶対連続性} 測度空間 $(X,\A,\mu)$ において，$f\in\mathcal L^1(\mu)$ なら任意の $\eps>0$ に対し $\delta>0$ が存在して $\mu(A)<\delta\Rightarrow\int_A|f|\dd\mu<\eps$．
+\st{命題}{積分の絶対連続性} 測度空間 $(X,\A,\mu)$ において，$f\in\mathcal L^1(\mu)$ なら任意の $\eps>0$ に対し $\delta>0$ が存在して 任意の $A\in\A$ について $\mu(A)<\delta\Rightarrow\int_A|f|\dd\mu<\eps$．
 \proofhead $M>0$ を $\int_{\{|f|>M\}}|f|<\eps/2$ となるように選ぶ（優収束）．$\int_A|f|\le M\mu(A)+\eps/2$ なので $\delta=\eps/(2M)$ と取る．有限測度空間であることは仮定していない．\proofend
 \st{命題}{$L^1$ 収束} 測度空間 $(X,\A,\mu)$ 上の $L^1(\mu)$ の元 $f_n,f$ に対し，$\|f_n-f\|_1\to0$ なら測度収束する．従って概収束する部分列を持つ．
 \proofhead 第7回の評価から $\eps\mu(\{|f_n-f|>\eps\})\le\|f_n-f\|_1$．第9回の部分列抽出を適用する．\proofend
-\st{定理}{Riemann積分との一致} 有限閉区間 $[a,b]$ 上の有界実数値関数 $f$ が Riemann 可積分なら $\lambda$ に関して可測・可積分であり，Lebesgue積分は Riemann積分に一致する．
+\st{定理}{Riemann積分との一致} 実数 $a\le b$ を端点とする有限閉区間 $[a,b]\subset\R$ 上の有界実数値関数 $f$ が Riemann 可積分なら $\lambda$ に関して可測・可積分であり，Lebesgue積分は Riemann積分に一致する．
 \proofhead 微分積分学 II の Darboux 判定により，上和と下和の差が $2^{-n}$ 未満となる分割を選ぶ．これらの分割から上下の階段関数 $l_n\le f\le u_n$ を作る（分割点では全体の下限・上限を用いればよい．点は零集合である）．$L_n=\max_{k\le n}l_k$，$U_n=\min_{k\le n}u_k$ とおけば $L_n\uparrow L$，$U_n\downarrow U$，$L\le f\le U$．$L,U$ は Borel可測で，
 \[
  0\le\int(U-L)\dd\lambda\le\int(u_n-l_n)\dd\lambda<2^{-n}.
 \]
 従って $U=L\ae$．完備性から $f$ は可測であり，有限区間で有界なので可積分．$\int l_n\le\int f\le\int u_n$ で両端は Riemann積分の下和・上和に等しい．極限から一致を得る．\proofend
-\st{系}{非負広義積分} $f:[a,\infty)\to[0,\infty)$ が各有界閉区間で Riemann可積分なら
+\st{系}{非負広義積分} 実数 $a\in\R$ と関数 $f:[a,\infty)\to[0,\infty)$ が各有界閉区間で Riemann可積分なら
 \[
  \int_{[a,\infty)} f\dd\lambda=\lim_{b\to\infty}\int_a^b f(x)\,dx.
 \]
 \proofhead 有界区間上の一致と単調収束による．符号を変える関数については $|f|$ の広義積分が有限なら正負部分に適用できる．\proofend
 \st{例題}{条件収束と絶対可積分性} $[1,\infty)$ 上の $f(x)=(-1)^n/n$ ($n\le x<n+1$) を考える．広義 Riemann積分は交代級数として収束するが $\int|f|\dd\lambda=\sum_n1/n=\infty$．従って広義積分の収束は Lebesgue 可積分性を保証しない．
 \st{例題}{Riemann積分の極限} $\Q\cap[0,1]=\{q_n:n\in\N\}$ とし $f_n=\ind_{\{q_1,\dots,q_n\}}$．各 $f_n$ の Riemann積分は0であるが，極限 $\ind_{\Q\cap[0,1]}$ の上下 Darboux 和はそれぞれ1と0である．一方 Lebesgue積分は単調収束により0である．
-\st{定理}{連続関数による稠密性} $\R$ 上の Lebesgue 測度 $\lambda$ について，コンパクトな台を持つ連続関数全体は $L^1(\lambda)$ において稠密である．
+\st{定理}{連続関数による稠密性} $\R$ 上の Lebesgue 測度 $\lambda$ について，コンパクトな台を持つ連続関数 $f:\R\to\R$（または $\C$）の全体は $L^1(\lambda)$ において稠密である．
 \proofhead 単関数の稠密性から有限測度可測集合 $A$ の指示関数を近似すれば十分である．正則性により $K\subset A$ コンパクト，$\lambda(A\setminus K)<\eps$ を選ぶ．$K$ を含む有界開集合 $U$ を $\lambda(U\setminus K)<\eps$ となるように取る．$K$ が空なら0で近似できる．そうでなければ
 \[
  u(x)=\frac{d(x,U^c)}{d(x,K)+d(x,U^c)}
