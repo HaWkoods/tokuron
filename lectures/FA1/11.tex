@@ -21,7 +21,61 @@ $c_0$ の場合 $a_n=f(e_n)$ とし，$n\le N$ で $x_n=\overline{a_n}/|a_n|$ ($
 \statement{定理}{（$\ell^p$ の双対）} $1<p<\infty$，$1/p+1/q=1$ とする．$(\ell^p)^*\simeq\ell^q$ が線形等長同型として成立し，対応は $a\mapsto[x\mapsto\sum a_nx_n]$ である．
 \proofhead Hölderの不等式により右辺は有界でノルムは $\norm a_q$ 以下である．逆に $f\in(\ell^p)^*$ とし $a_n=f(e_n)$ と置く．$N$ を固定し，$n\le N$ で $x_n=|a_n|^{q-1}\overline{a_n}/|a_n|$（$a_n=0$ のとき0），それ以外で0とする．$(q-1)p=q$ なので
 \[S_N=\sum_{n=1}^N|a_n|^q=f(x)\le\norm f\,S_N^{1/p}.\]
-$S_N>0$ なら $S_N^{1/q}\le\norm f$，零の場合も同じ評価である．従って $a\in\ell^q$ で $\norm a_q\le\norm f$ である．有限台列上での一致を稠密性と連続性により全空間へ延長する．逆に任意の $a\in\ell^q$ に対応する汎関数へ上の議論を適用すれば $\norm a_q\le\norm f$ となる．これで全射性と等長性を得る．一般の測度空間上の $L^p$ 双対の同定には別の議論が必要なので本講では扱わない．\proofend
+$S_N>0$ なら $S_N^{1/q}\le\norm f$，零の場合も同じ評価である．従って $a\in\ell^q$ で $\norm a_q\le\norm f$ である．有限台列上での一致を稠密性と連続性により全空間へ延長する．逆に任意の $a\in\ell^q$ に対応する汎関数へ上の議論を適用すれば $\norm a_q\le\norm f$ となる．これで全射性と等長性を得る．一般の測度空間上の $L^p$ 双対の同定は後の増補事項で扱う．\proofend
 \statement{例題}{（$L^p$ 上の積分汎関数のノルム）} $1<p<\infty$ とし $g\in L^q(\mu)$ による $F_g(f)=\int\overline g f$ を考える．$g\ne0$ なら $f=|g|^{q-2}g$（$g=0$ では0）を取ると $\norm f_p^p=\norm g_q^q$，$F_g(f)=\norm g_q^q$ となる．従って $\norm{F_g}=\norm g_q$ であり，Hölderの等号条件の一つの実現となる．この結果は対応 $g\mapsto F_g$ が共役線形等長埋め込みであることを示すが，この段階では全射性を主張しない．
 \statement{問}{（表現元）} $L^2([0,1])$ 上の $f\mapsto\int_0^1(t+i)f(t)\dd t$ の表現元とノルムを求めよ（複素空間）．
 \statement{問}{（$\ell^1$ の双対）} $f\in(\ell^1)^*$ がそのノルムを単位球上で達成する必要十分条件を，対応する $a\in\ell^\infty$ の成分から記述せよ．
+
+\par\medskip\noindent\textbf{積分汎関数の全射性}\quad
+数列空間の証明では標準基底への汎関数の値から表現元を構成した．一般の測度空間では有限測度集合の指示関数をその代わりに用いる．その値を測度とみなし，Radon--Nikodymの定理で密度を取り出すことが核心である．
+\statement{補題}{（有限測度集合上の密度の構成）} $1\le p<\infty$，$F\in(L^p(\mu))^*$ とする．有限測度の可測集合 $E$ に対し，一意な $h_E\in L^1(E,\mu|_E)$ が存在し，
+\[
+ F(v1_E)=\int_E h_E v\,\dd\mu
+\]
+が $E$ 上の全ての有界可測関数 $v$ に対して成立する（$v1_E$ は零延長を表す）．
+\proofhead $E$ の可測部分集合 $A$ に対して $\nu_E(A)=F(1_A)$ と定める．$\mu(E)<\infty$ なので指示関数は全て $L^p$ に属する．互いに素な $A_j\subset E$ の和集合を $A$ とすれば
+\[
+ \left\|1_A-\sum_{j=1}^{N}1_{A_j}\right\|_p^p
+ =\mu\left(\bigcup_{j>N}A_j\right)\longrightarrow0.
+\]
+$F$ の連続性から $\nu_E$ は可算加法的である．実の場合は有限符号付き測度，複素の場合は複素測度となる．零集合の全ての可測部分集合の指示関数は $L^p$ の零元なので，$\nu_E$ は $\mu|_E$ に絶対連続である．解析学 II の符号付き測度版のRadon--Nikodymの定理（ANA2-C-15.5）または複素測度版（ANA2-T-15.17）から一意な $h_E\in L^1(E)$ が得られ，
+\[
+ F(1_A)=\nu_E(A)=\int_A h_E\,\dd\mu\qquad(A\subset E)
+\]
+となる．線形性により単関数について表示が成立する．有界可測関数 $v$ は単関数で一様近似できる．$\mu(E)<\infty$ により左辺は $L^p$ ノルムでの連続性から，右辺は $\norm{h_E}_1$ と一様誤差の積による評価から極限を取れる．\proofend
+\statement{定理}{（$L^p$ の双対空間）} $(X,\mathcal A,\mu)$ を $\sigma$ 有限測度空間とし，$1<p<\infty$，$q=p/(p-1)$ とする．任意の $F\in(L^p(\mu))^*$ に対して一意な $g\in L^q(\mu)$ が存在して
+\[
+ F(f)=\int_X\overline{g}f\,\dd\mu\quad(f\in L^p(\mu)),
+ \qquad \norm{F}=\norm{g}_q
+\]
+となる．従って $g\mapsto F_g$ は実の場合は線形，複素の場合は共役線形の全射等長写像である．複素の場合も密度 $h=\overline g$ を用いれば線形等長同型 $L^q\simeq(L^p)^*$ が得られる．
+\proofhead $\sigma$ 有限性から $E_n\uparrow X$，$\mu(E_n)<\infty$ となる可測集合列を取る．前補題による密度を $h_n=h_{E_n}$ とする．$m\ge n$ なら任意の可測集合 $A\subset E_n$ について $\int_A h_m=\int_A h_n$ なので，密度の一意性から $h_m=h_n$ a.e. on $E_n$ となる．
+$E_0=\varnothing$ とし，各 $E_n\setminus E_{n-1}$ 上で $h=h_n$ と定義する．可測代表元を選んでおけば $h$ は可測であり，可算個の例外零集合を除いて $h|_{E_n}=h_n$ となる．よって有限測度集合 $E_n$ 上の有界可測関数について積分表示が成立する．
+
+次に $h\in L^q$ を示す．$A_n=E_n\cap\{|h|\le n\}$ とし，$h\ne0$ の点では
+\[
+ f_n=1_{A_n}\,\frac{\overline h}{|h|}|h|^{q-1},
+ \qquad f_n=0\quad(h=0)
+\]
+と定める．これは $E_n$ 上の有界可測関数の零延長である．$(q-1)p=q$ なので
+\[
+ S_n=\int_{A_n}|h|^q\,\dd\mu=F(f_n)
+ \le \norm{F}\norm{f_n}_p
+ =\norm{F}S_n^{1/p}.
+\]
+$S_n>0$ なら $S_n^{1/q}\le\norm{F}$ であり，$S_n=0$ の場合も同じ評価を得る．$A_n\uparrow X$ a.e. だから単調収束定理より $\norm h_q\le\norm F$ である．ここでは未知の密度が最初から $L^q$ に属すると仮定せず，切断でその可積分性を証明したことに注意する．
+
+$E_n$ 上で有界な関数の零延長の全体は $L^p$ で稠密である．実際任意の $f\in L^p$ に対し $f1_{E_n\cap\{|f|\le n\}}\to f$ in $L^p$ が優収束から従う（第6回の近似法）．Hölderの不等式から $f\mapsto\int hf$ は有界線形なので，稠密部分空間での一致は全空間での一致を与える．$g=\overline h$ と置く．Hölderによる逆向きの評価と合わせて $\norm F=\norm g_q$ となる．一意性は例題11.9の等長性，または各 $E_n$ 上での密度の一意性から従う．\proofend
+\statement{定理}{（$L^1$ の双対空間）} $\sigma$ 有限測度空間では $(L^1(\mu))^*$ は $L^\infty(\mu)$ と等長同型である．実の場合は $g\mapsto F_g$，複素の場合は共役を付けない密度 $h=\overline g$ による対応を用いると線形である．
+\proofhead 前定理と同様に有限測度集合列 $E_n$ を用いて $h_n$ を構成し，一意性により貼り合わせて可測な $h$ を得る．$\varepsilon>0$ に対して $B_n=E_n\cap\{|h|>\norm F+\varepsilon\}$ とおく．$f_n=1_{B_n}\overline h/|h|$（$h=0$ では0）を代入すれば
+\[
+ (\norm F+\varepsilon)\mu(B_n)
+ \le \int_{B_n}|h|\,\dd\mu
+ =F(f_n)\le \norm F\,\mu(B_n).
+\]
+従って $\mu(B_n)=0$ であり，$n\to\infty$，次いで $\varepsilon=1/k$ ($k\in\N$) と取れば $|h|\le\norm F$ a.e. となる．第6回の切断近似とHölderの不等式（端点の場合）から $F(f)=\int hf$ が全ての $f\in L^1$ について成立し，$\norm F=\norm h_\infty$ を得る．各 $E_n$ 上の密度の一意性から全空間での一意性も従う．逆に任意の $h\in L^\infty$ に対しても，同じ評価を対応する汎関数に適用して等長性を得る．\proofend
+\statement{例題}{（密度の復元とノルム）} Lebesgue測度を備えた $(0,1)$ 上で $F(f)=\int_0^1 t^{-1/3} f(t)\,\dd t$ とする．$L^2$ の汎関数としてのノルムは $\sqrt3$ であり，$L^{3/2}$ の汎関数としては有界に延長できない（後者ではまず有界可測関数上で定義する）．
+\solutionhead $p=2$ なら $q=2$ なので $\norm F=(\int_0^1 t^{-2/3}\dd t)^{1/2}=\sqrt3$．$p=3/2$ では $q=3$ であり $\int_0^1 t^{-1}\dd t=\infty$ だから密度は $L^3$ に属さない．もし有界に延長できれば上の定理と密度の一意性により同じ密度が $L^3$ に属することになり矛盾する．\proofend
+\statement{問}{（双対性と数え上げ測度）} 自然数上の数え上げ測度に対して前二定理を適用し，$(\ell^p)^*\simeq\ell^q$ ($1<p<\infty$) と $(\ell^1)^*\simeq\ell^\infty$ を再現せよ．
+\statement{問}{（有限測度性と本質的上限）} 有限測度集合の指示関数と密度の位相因子を用いて，任意の $g\in L^\infty$ に対する $L^1$ 上の汎関数のノルムが $\norm g_\infty$ であることを直接証明せよ（$\sigma$ 有限とする）．
+\par\smallskip\noindent 以上により，第5--6回で定義し完備性を示した $L^p$ 空間の連続双対を，$1\le p<\infty$ について具体的に記述できた．$p=\infty$ の場合，$L^1$ からの積分汎関数の対応は一般には全射でない．双対空間のさらなる構造は後続科目に委ねる．
