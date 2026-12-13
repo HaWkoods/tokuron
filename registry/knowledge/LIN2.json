@@ -4,7 +4,7 @@
   "course_title": "線形代数学Ⅱ",
   "semester": 2,
   "source_path": "lectures/LIN2/preview/main.tex",
-  "source_blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+  "source_blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
   "numbering": "lecture.shared_statement_counter",
   "prerequisites": [
     {
@@ -413,11 +413,11 @@
       "title": "商空間",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "$V$ の部分空間 $U$ に対し $x\\sim y\\Leftrightarrow x-y\\in U$ とおく．商集合 $V/U$ （集合と論理 定義9.3）の元を $x+U$ と書き，和とスカラー倍を\n\\[(x+U)+(y+U)=(x+y)+U,\\qquad a(x+U)=ax+U\\]\nで定める．$q:V\\to V/U$, $q(x)=x+U$ を商写像という．",
+      "statement_tex": "体 $\\F$ 上の有限次元線形空間 $V$ と $x,y\\in V,a\\in\\F$ をとる．$V$ の部分空間 $U$ に対し $x\\sim y\\Leftrightarrow x-y\\in U$ とおく．商集合 $V/U$ （集合と論理 定義9.3）の元を $x+U$ と書き，和とスカラー倍を\n\\[(x+U)+(y+U)=(x+y)+U,\\qquad a(x+U)=ax+U\\]\nで定める．$q:V\\to V/U$, $q(x)=x+U$ を商写像という．",
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 46,
         "last_line": 48
       },
@@ -438,13 +438,13 @@
       "title": "商空間の線形性",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "上の演算は代表元によらず定まり，$V/U$ は線形空間となる．$q$ は全射線形写像で $\\ker q=U$，$\\dim V/U=\\dim V-\\dim U$ である．",
+      "statement_tex": "体 $\\F$ 上の有限次元線形空間 $V$ の部分空間 $U$ と商写像 $q:V\\to V/U$ をとる．上の演算は代表元によらず定まり，$V/U$ は線形空間となる．$q$ は全射線形写像で $\\ker q=U$，$\\dim V/U=\\dim V-\\dim U$ である．",
       "tex_labels": [
         "quot"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 49,
         "last_line": 49,
         "evidence_last_line": 59
@@ -453,7 +453,7 @@
       "prior_knowledge_ids": [
         "LIN1-T-10.1"
       ],
-      "proof_or_solution_tex": "$x\\sim y$ を $x-y\\in U$ によって定める．$U$ は零元を含み，加法と加法逆元に閉じているので，これは同値関係である．$x-x',y-y'\\in U$ なら\n\\[\n(x+y)-(x'+y')=(x-x')+(y-y')\\in U,\\qquad ax-ax'=a(x-x')\\in U.\n\\]\n従って和とスカラー倍の定義は代表元によらない．結合律・交換律・分配律などは代表元について成立する等式を商へ移せば従う．零元は $0+U=U$，$x+U$ の加法逆元は $-x+U$ であるから，商は線形空間である．\n商写像 $q:x\\mapsto x+U$ は演算の定義により線形であり，任意の類が代表元をもつので全射である．$q(x)=U$ と $x\\in U$ は同値だから $\\ker q=U$．$V$ の基底を $(v_i)$ とすれば，任意の $q(x)$ は $x=\\sum_i a_iv_i$ に対して $\\sum_i a_iq(v_i)$ と書けるので $V/U$ は有限次元である．次元定理（線形代数学 I 定理10.1）を $q$ に適用すれば\n\\[\n\\dim V=\\dim\\ker q+\\dim\\im q=\\dim U+\\dim V/U\n\\]\nを得る．",
+      "proof_or_solution_tex": "$x,y\\in V$ に対し $x\\sim y$ を $x-y\\in U$ によって定める．$U$ は零元を含み，加法と加法逆元に閉じているので，これは同値関係である．$x-x',y-y'\\in U$ なら\n\\[\n(x+y)-(x'+y')=(x-x')+(y-y')\\in U,\\qquad ax-ax'=a(x-x')\\in U.\n\\]\n従って和とスカラー倍の定義は代表元によらない．結合律・交換律・分配律などは代表元について成立する等式を商へ移せば従う．零元は $0+U=U$，$x+U$ の加法逆元は $-x+U$ であるから，商は線形空間である．\n商写像 $q:x\\mapsto x+U$ は演算の定義により線形であり，任意の類が代表元をもつので全射である．$q(x)=U$ と $x\\in U$ は同値だから $\\ker q=U$．$V$ の基底を $(v_i)$ とすれば，任意の $q(x)$ は $x=\\sum_i a_iv_i$ に対して $\\sum_i a_iq(v_i)$ と書けるので $V/U$ は有限次元である．次元定理（線形代数学 I 定理10.1）を $q$ に適用すれば\n\\[\n\\dim V=\\dim\\ker q+\\dim\\im q=\\dim U+\\dim V/U\n\\]\nを得る．",
       "explicit_refs": []
     },
     {
@@ -467,13 +467,13 @@
       "title": "商写像の普遍性",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "線形写像 $T:V\\to W$ に対し $U\\subset\\ker T$ であることと，$T=\\bar Tq$ を満たす線形写像 $\\bar T:V/U\\to W$ が存在することは同値である．存在すれば一意である．",
+      "statement_tex": "同じ体 $\\F$ 上の有限次元線形空間 $V,W$ と部分空間 $U\\subset V$，商写像 $q:V\\to V/U$ をとる．線形写像 $T:V\\to W$ に対し $U\\subset\\ker T$ であることと，$T=\\bar Tq$ を満たす線形写像 $\\bar T:V/U\\to W$ が存在することは同値である．存在すれば一意である．",
       "tex_labels": [
         "quniv"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 60,
         "last_line": 60,
         "evidence_last_line": 71
@@ -496,13 +496,13 @@
       "title": "線形写像の準同型定理",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$V/\\ker T\\simeq\\im T$ である．",
+      "statement_tex": "同じ体 $\\F$ 上の有限次元線形空間 $V,W$ の間の線形写像 $T:V\\to W$ に対し，$V/\\ker T\\simeq\\im T$ である．",
       "tex_labels": [
         "firstiso"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 72,
         "last_line": 72,
         "evidence_last_line": 78
@@ -534,7 +534,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 79,
         "last_line": 79,
         "evidence_last_line": 80
@@ -543,7 +543,7 @@
         "firstiso"
       ],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "$T(x,y,z)=(x-y,z)$ は全射で核が $U$ なので，系\\ref{firstiso}より $[(x,y,z)]\\mapsto(x-y,z)$ が同型を与える．",
+      "proof_or_solution_tex": "線形写像 $T:\\R^3\\to\\R^2$ を $T(x,y,z)=(x-y,z)$ は全射で核が $U$ なので，系\\ref{firstiso}より $[(x,y,z)]\\mapsto(x-y,z)$ が同型を与える．",
       "explicit_refs": [
         {
           "label": "firstiso",
@@ -562,11 +562,11 @@
       "title": "双対空間",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "$V^*=\\Hom(V,\\F)$ を双対空間といい，その元を線形汎関数という．",
+      "statement_tex": "体 $\\F$ 上の有限次元線形空間 $V$ に対し，$V^*=\\Hom(V,\\F)$ を双対空間といい，その元を線形汎関数という．",
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 81,
         "last_line": 81
       },
@@ -585,13 +585,13 @@
       "title": "双対基底",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "基底 $(v_1,\\ldots,v_n)$ に対して $v_i^*(v_j)=\\delta_{ij}$ を満たす線形汎関数が一意に定まり，$(v_1^*,\\ldots,v_n^*)$ は $V^*$ の基底である．従って $\\dim V^*=\\dim V$．",
+      "statement_tex": "体 $\\F$ 上の有限次元線形空間 $V$ をとる．基底 $(v_1,\\ldots,v_n)$ に対して $v_i^*(v_j)=\\delta_{ij}$ を満たす線形汎関数が一意に定まり，$(v_1^*,\\ldots,v_n^*)$ は $V^*$ の基底である．従って $\\dim V^*=\\dim V$．",
       "tex_labels": [
         "dualbasis"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 82,
         "last_line": 82,
         "evidence_last_line": 88
@@ -600,7 +600,7 @@
       "prior_knowledge_ids": [
         "LIN1-T-9.9"
       ],
-      "proof_or_solution_tex": "任意の $v\\in V$ は一意に $v=\\sum_j a_jv_j$ と書ける．$i$ 番目の係数を取り出す写像 $v_i^*(v)=a_i$ は線形であり，$v_i^*(v_j)=\\delta_{ij}$ を満たす．基底上の値で線形写像が一意に決まること（線形代数学 I 定理9.9）から一意性を得る．\n任意の $f\\in V^*$ について，線形性から\n\\[\nf(v)=\\sum_i a_if(v_i)=\\left(\\sum_i f(v_i)v_i^*\\right)(v)\n\\]\nとなるので $f=\\sum_i f(v_i)v_i^*$．従って $(v_i^*)$ は $V^*$ を生成する．また $\\sum_i c_iv_i^*=0$ なら $v_j$ で評価して $c_j=0$ を得る．よって線形独立でもあり基底となる．その個数は $n$ であるから次元は等しい．",
+      "proof_or_solution_tex": "任意の $v\\in V$ は一意に $v=\\sum_j a_jv_j$（$a_j\\in\\F$）と書ける．$i$ 番目の係数を取り出す写像 $v_i^*(v)=a_i$ は線形であり，$v_i^*(v_j)=\\delta_{ij}$ を満たす．基底上の値で線形写像が一意に決まること（線形代数学 I 定理9.9）から一意性を得る．\n任意の $f\\in V^*$ について，線形性から\n\\[\nf(v)=\\sum_i a_if(v_i)=\\left(\\sum_i f(v_i)v_i^*\\right)(v)\n\\]\nとなるので $f=\\sum_i f(v_i)v_i^*$．従って $(v_i^*)$ は $V^*$ を生成する．また $\\sum_i c_iv_i^*=0$ なら $v_j$ で評価して $c_j=0$ を得る．よって線形独立でもあり基底となる．その個数は $n$ であるから次元は等しい．",
       "explicit_refs": []
     },
     {
@@ -618,7 +618,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 89,
         "last_line": 89,
         "evidence_last_line": 90
@@ -639,11 +639,11 @@
       "title": "商と補空間",
       "title_origin": "source",
       "status": "exercise_unsolved",
-      "statement_tex": "$V=U\\oplus W$ なら $q|_W$ が同型であることを示せ．",
+      "statement_tex": "体 $\\F$ 上の有限次元線形空間 $V$ の部分空間 $U,W$ と商写像 $q:V\\to V/U$ をとる．$V=U\\oplus W$ なら $q|_W$ が同型であることを示せ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 91,
         "last_line": 91
       },
@@ -666,7 +666,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 92,
         "last_line": 92
       },
@@ -685,13 +685,13 @@
       "title": "一般の基底",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "本項から次の命題までは有限次元とは限らない線形空間を扱う．部分集合 $B\\subset V$ の線形独立性とは，その相異なる有限個の元からなる任意の線形関係が自明であることをいう．$B$ が線形独立であり，すべての $v\\in V$ が $B$ の有限線形結合として表されるとき $B$ を基底という．",
+      "statement_tex": "本項から次の命題までは体 $\\F$ 上の有限次元とは限らない線形空間 $V$を扱う．部分集合 $B\\subset V$ の線形独立性とは，その相異なる有限個の元からなる任意の線形関係が自明であることをいう．$B$ が線形独立であり，すべての $v\\in V$ が $B$ の有限線形結合として表されるとき $B$ を基底という．",
       "tex_labels": [
         "hamel"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 98,
         "last_line": 98
       },
@@ -710,13 +710,13 @@
       "title": "一般の基底の存在と拡張",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "任意の線形独立部分集合は基底へ拡張できる．特に任意の線形空間は基底をもつ．",
+      "statement_tex": "体 $\\F$ 上の線形空間 $V$ について，任意の線形独立部分集合は基底へ拡張できる．特に任意の線形空間は基底をもつ．",
       "tex_labels": [
         "basiszorn"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 99,
         "last_line": 99,
         "evidence_last_line": 100
@@ -724,7 +724,7 @@
       "prior_knowledge_ids": [
         "SET-T-14.5"
       ],
-      "proof_or_solution_tex": "与えられた独立集合 $S$ を含む独立集合の全体を包含順序で考える．これは $S$ を含むので空でない．鎖の和は独立である．実際，その中の有限個の元は鎖のある一元にすべて含まれ，そこで独立性を使える．従って集合と論理 定理14.5（Zornの補題）から極大な独立集合 $B$ が存在する．もし $v\\notin\\Span B$ なら $B\\cup\\{v\\}$ は独立となり極大性に反する．よって $B$ は基底である．$S=\\varnothing$ とすれば存在を得る．",
+      "proof_or_solution_tex": "与えられた独立集合 $S\\subset V$ を含む独立集合の全体を包含順序で考える．これは $S$ を含むので空でない．鎖の和は独立である．実際，その中の有限個の元は鎖のある一元にすべて含まれ，そこで独立性を使える．従って集合と論理 定理14.5（Zornの補題）から極大な独立集合 $B$ が存在する．もし $v\\notin\\Span B$ なら $B\\cup\\{v\\}$ は独立となり極大性に反する．よって $B$ は基底である．$S=\\varnothing$ とすれば存在を得る．",
       "explicit_ref_labels": [],
       "explicit_refs": []
     },
@@ -739,19 +739,19 @@
       "title": "任意の基底上の値による線形写像",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "線形空間 $V,W$ と $V$ の基底 $B$ に対し，任意の写像 $g:B\\to W$ は一意な線形写像 $V\\to W$ に延長される．任意の部分空間 $U\\subset V$ は補空間をもち，$U$ 上の線形写像は $V$ 上へ延長できる．",
+      "statement_tex": "同じ体 $\\F$ 上の線形空間 $V,W$ と $V$ の基底 $B$ に対し，任意の写像 $g:B\\to W$ は一意な線形写像 $V\\to W$ に延長される．任意の部分空間 $U\\subset V$ は補空間をもち，$U$ 上の線形写像は $V$ 上へ延長できる．",
       "tex_labels": [
         "basisvalues"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 101,
         "last_line": 101,
         "evidence_last_line": 102
       },
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "基底展開が一意なので $T(\\sum_{b\\in F}a_b b)=\\sum_{b\\in F}a_b g(b)$ （$F$ は有限集合）とおけばよい．$U$ の基底を $V$ の基底へ拡張し，追加した基底元の生成空間を取れば補空間となる．追加した基底元の像を零に定めれば延長が得られる．",
+      "proof_or_solution_tex": "基底展開が一意なので $T(\\sum_{b\\in F}a_b b)=\\sum_{b\\in F}a_b g(b)$ （$F\\subset B$ は有限集合，$a_b\\in\\F$）とおけばよい．$U$ の基底を $V$ の基底へ拡張し，追加した基底元の生成空間を取れば補空間となる．追加した基底元の像を零に定めれば延長が得られる．",
       "explicit_ref_labels": [],
       "explicit_refs": []
     },
@@ -766,13 +766,13 @@
       "title": "線形空間族の直和",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "線形空間族 $(V_i)_{i\\in I}$ に対し，直積 $\\prod_iV_i$ は成分ごとの演算をもつ線形空間であり，そのうち非零成分が有限個である族全体を外部直和 $\\bigoplus_i V_i$ という．標準包含 $j_i:V_i\\to\\bigoplus_iV_i$ は第 $i$ 成分以外を零とする写像である．",
+      "statement_tex": "同じ体 $\\F$ 上の線形空間族 $(V_i)_{i\\in I}$ に対し，直積 $\\prod_iV_i$ は成分ごとの演算をもつ線形空間であり，そのうち非零成分が有限個である族全体を外部直和 $\\bigoplus_i V_i$ という．標準包含 $j_i:V_i\\to\\bigoplus_iV_i$ は第 $i$ 成分以外を零とする写像である．",
       "tex_labels": [
         "vectorsum"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 103,
         "last_line": 103
       },
@@ -793,13 +793,13 @@
       "title": "直和と直積の普遍性",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "任意の線形写像族 $f_i:V_i\\to W$ は一意な線形写像 $f:\\bigoplus_iV_i\\to W$ で $f\\circ j_i=f_i$ となるものを定める．一方，$g_i:W\\to V_i$ は一意な線形写像 $g:W\\to\\prod_iV_i$ で各射影との合成が $g_i$ となるものを定める．",
+      "statement_tex": "体 $\\F$ 上の線形空間族 $(V_i)_{i\\in I}$ と線形空間 $W$ をとる．任意の線形写像族 $f_i:V_i\\to W$ は一意な線形写像 $f:\\bigoplus_iV_i\\to W$ で $f\\circ j_i=f_i$ となるものを定める．一方，$g_i:W\\to V_i$ は一意な線形写像 $g:W\\to\\prod_iV_i$ で各射影との合成が $g_i$ となるものを定める．",
       "tex_labels": [
         "vectorsumuniv"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 104,
         "last_line": 104,
         "evidence_last_line": 105
@@ -822,11 +822,11 @@
       "title": "一般の双対",
       "title_origin": "source",
       "status": "exercise_unsolved",
-      "statement_tex": "$V$ の基底が $(e_i)_{i\\in I}$ のとき $V$ は有限台のスカラー族の空間 $\\F^{(I)}$ と同型であり，$V^*$ は全スカラー族の空間 $\\F^I$ と同型であることを示せ．",
+      "statement_tex": "体 $\\F$ 上の線形空間 $V$ をとる．$V$ の基底が $(e_i)_{i\\in I}$ のとき $V$ は有限台のスカラー族の空間 $\\F^{(I)}$ と同型であり，$V^*$ は全スカラー族の空間 $\\F^I$ と同型であることを示せ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 106,
         "last_line": 106
       },
@@ -845,11 +845,11 @@
       "title": "双対写像",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "$T:V\\to W$ の双対写像 $T^*:W^*\\to V^*$ を $T^*f=f\\circ T$ で定める．ここでの星印は代数的双対を表す．",
+      "statement_tex": "同じ体 $\\F$ 上の有限次元線形空間 $V,W$ の間の線形写像 $T:V\\to W$ の双対写像 $T^*:W^*\\to V^*$ を $T^*f=f\\circ T$ で定める．ここでの星印は代数的双対を表す．",
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 112,
         "last_line": 112
       },
@@ -868,13 +868,13 @@
       "title": "双対の演算法則",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "線形写像 $T,R:V\\to W$，$S:W\\to Z$ および $a,b\\in\\F$ に対し，双対写像は線形であり，$(ST)^*=T^*S^*$，$I^*=I$，$(aT+bR)^*=aT^*+bR^*$ である．",
+      "statement_tex": "同じ体 $\\F$ 上の有限次元線形空間 $V,W,Z$ をとる．線形写像 $T,R:V\\to W$，$S:W\\to Z$ および $a,b\\in\\F$ に対し，双対写像は線形であり，$(ST)^*=T^*S^*$，$I^*=I$，$(aT+bR)^*=aT^*+bR^*$ である．",
       "tex_labels": [
         "dualcalc"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 113,
         "last_line": 113,
         "evidence_last_line": 123
@@ -895,13 +895,13 @@
       "title": "双対写像の行列",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$T$ の基底に関する行列が $A=(a_{ij})$ なら，対応する双対基底に関する $T^*$ の行列は $A^{\\mathsf t}$ である．",
+      "statement_tex": "同じ体 $\\F$ 上の有限次元線形空間 $V,W$ と線形写像 $T:V\\to W$ をとる．$T$ の基底に関する行列が $A=(a_{ij})$ なら，対応する双対基底に関する $T^*$ の行列は $A^{\\mathsf t}$ である．",
       "tex_labels": [
         "dualmat"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 124,
         "last_line": 124,
         "evidence_last_line": 129
@@ -929,11 +929,11 @@
       "title": "零化空間",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "$U\\subset V$ が部分空間のとき $U^0=\\{f\\in V^*: f(U)=0\\}$ を零化空間という．同様に $M\\subset V^*$ に対し ${}^0M=\\{v\\in V: f(v)=0\\ (f\\in M)\\}$ とおく．",
+      "statement_tex": "体 $\\F$ 上の有限次元線形空間 $V$ をとる．$U\\subset V$ が部分空間のとき $U^0=\\{f\\in V^*: f(U)=0\\}$ を零化空間という．同様に $M\\subset V^*$ に対し ${}^0M=\\{v\\in V: f(v)=0\\ (f\\in M)\\}$ とおく．",
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 130,
         "last_line": 130
       },
@@ -952,13 +952,13 @@
       "title": "零化空間と次元",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$U^0$ は部分空間であり $(V/U)^*\\simeq U^0$，$\\dim U^0=\\dim V-\\dim U$，${}^0(U^0)=U$ である．",
+      "statement_tex": "体 $\\F$ 上の有限次元線形空間 $V$ とその部分空間 $U$ をとる．$U^0$ は部分空間であり $(V/U)^*\\simeq U^0$，$\\dim U^0=\\dim V-\\dim U$，${}^0(U^0)=U$ である．",
       "tex_labels": [
         "ann"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 131,
         "last_line": 131,
         "evidence_last_line": 132
@@ -998,13 +998,13 @@
       "title": "核・像の双対関係",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$\\ker T^*=(\\im T)^0$，$\\im T^*=(\\ker T)^0$，$\\rank T^*=\\rank T$ である．",
+      "statement_tex": "同じ体 $\\F$ 上の有限次元線形空間 $V,W$ の間の線形写像 $T:V\\to W$ に対して，$\\ker T^*=(\\im T)^0$，$\\im T^*=(\\ker T)^0$，$\\rank T^*=\\rank T$ である．",
       "tex_labels": [
         "dualkernel"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 133,
         "last_line": 133,
         "evidence_last_line": 134
@@ -1034,11 +1034,11 @@
       "title": "双対による単射・全射の交換",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$T$ が単射であることと $T^*$ が全射であることは同値であり，$T$ が全射であることと $T^*$ が単射であることも同値である．",
+      "statement_tex": "同じ体 $\\F$ 上の有限次元線形空間 $V,W$ と線形写像 $T:V\\to W$ をとる．$T$ が単射であることと $T^*$ が全射であることは同値であり，$T$ が全射であることと $T^*$ が単射であることも同値である．",
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 135,
         "last_line": 135,
         "evidence_last_line": 136
@@ -1066,13 +1066,13 @@
       "title": "二重双対",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$j_V:V\\to V^{**}$，$j_V(v)(f)=f(v)$ は同型であり，$j_W T=T^{**}j_V$ が成り立つ．",
+      "statement_tex": "同じ体 $\\F$ 上の有限次元線形空間 $V,W$ と線形写像 $T:V\\to W$ をとる．$j_V:V\\to V^{**}$，$j_V(v)(f)=f(v)$ は同型であり，$j_W T=T^{**}j_V$ が成り立つ．",
       "tex_labels": [
         "bidual"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 137,
         "last_line": 137,
         "evidence_last_line": 144
@@ -1106,7 +1106,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 145,
         "last_line": 145,
         "evidence_last_line": 146
@@ -1127,11 +1127,11 @@
       "title": "問 2.10",
       "title_origin": "number",
       "status": "exercise_unsolved",
-      "statement_tex": "$(U+W)^0=U^0\\cap W^0$ と $(U\\cap W)^0=U^0+W^0$ を示せ．",
+      "statement_tex": "体 $\\F$ 上の有限次元線形空間 $V$ の二つの部分空間 $U,W$ をとる．$(U+W)^0=U^0\\cap W^0$ と $(U\\cap W)^0=U^0+W^0$ を示せ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 147,
         "last_line": 147
       },
@@ -1154,7 +1154,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 148,
         "last_line": 148
       },
@@ -1179,7 +1179,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 154,
         "last_line": 154
       },
@@ -1204,7 +1204,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 155,
         "last_line": 155,
         "evidence_last_line": 158
@@ -1225,13 +1225,13 @@
       "title": "双線形形式と非退化性",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "双線形形式 $b:V\\times W\\to\\F$ に対し左核を $\\{v:b(v,w)=0\\ (\\forall w)\\}$，右核を $\\{w:b(v,w)=0\\ (\\forall v)\\}$ と定める．両核が零であるとき非退化という．$V=W$ の場合，$b(x,y)=b(y,x)$ を対称性，$b(x,x)=0$ を交代性という．",
+      "statement_tex": "同じ体 $\\F$ 上の有限次元線形空間 $V,W$ の間の双線形形式 $b:V\\times W\\to\\F$ に対し左核を $\\{v:b(v,w)=0\\ (\\forall w)\\}$，右核を $\\{w:b(v,w)=0\\ (\\forall v)\\}$ と定める．両核が零であるとき非退化という．$V=W$ の場合，$b(x,y)=b(y,x)$ を対称性，$b(x,x)=0$ を交代性という．",
       "tex_labels": [
         "bilform"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 159,
         "last_line": 159
       },
@@ -1250,13 +1250,13 @@
       "title": "双線形形式の行列と双対",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "基底 $(e_i),(f_j)$ に関する行列 $A=(b(e_i,f_j))$ を用いれば $b(x,y)=x^{\\mathsf t}Ay$（$x,y$ は座標列）である．基底変換行列 $P,Q$ により行列は $P^{\\mathsf t}AQ$ に変わる．有限次元では非退化性は $\\dim V=\\dim W$ かつ $A$ が可逆であることと同値である．",
+      "statement_tex": "同じ体 $\\F$ 上の有限次元線形空間 $V,W$ の間の双線形形式 $b:V\\times W\\to\\F$ をとる．基底 $(e_i),(f_j)$ に関する行列 $A=(b(e_i,f_j))$ を用いれば $b(x,y)=x^{\\mathsf t}Ay$（$x,y$ は座標列）である．基底変換行列 $P,Q$ により行列は $P^{\\mathsf t}AQ$ に変わる．有限次元では非退化性は $\\dim V=\\dim W$ かつ $A$ が可逆であることと同値である．",
       "tex_labels": [
         "bilmat"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 160,
         "last_line": 160,
         "evidence_last_line": 161
@@ -1284,13 +1284,13 @@
       "title": "対称形式と交代形式",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "交代双線形形式は $b(x,y)=-b(y,x)$ を満たす．$1+1\\ne0$ の体（標数が2でない体）では逆も成立し，任意の双線形形式は対称形式と交代形式の和に一意に分解できる．対称形式は $q(x)=b(x,x)$ から\n\\[b(x,y)=\\frac{q(x+y)-q(x)-q(y)}{2}\\]\nにより復元できる．",
+      "statement_tex": "体 $\\F$ 上の有限次元線形空間 $V$ 上の双線形形式 $b:V\\times V\\to\\F$ をとる．交代双線形形式は $b(x,y)=-b(y,x)$ を満たす．$1+1\\ne0$ の体（標数が2でない体）では逆も成立し，任意の双線形形式は対称形式と交代形式の和に一意に分解できる．対称形式は $q(x)=b(x,x)$ から\n\\[b(x,y)=\\frac{q(x+y)-q(x)-q(y)}{2}\\]\nにより復元できる．",
       "tex_labels": [
         "bilpolar"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 162,
         "last_line": 164,
         "evidence_last_line": 165
@@ -1317,13 +1317,13 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 166,
         "last_line": 166,
         "evidence_last_line": 169
       },
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "零空間の場合は空基底でよい．非零の $e$ を選ぶと非退化性により $b(e,f)\\ne0$ なる $f$ がある．スカラー倍で $b(e,f)=1$ とする．$P=\\Span(e,f)$ とし $Q=\\{x:b(e,x)=b(f,x)=0\\}$ とおく．任意の $x$ に対し\n\\[x=-b(f,x)e+b(e,x)f+q,\\quad q\\in Q\\]\nと書ける．$P\\cap Q=0$ は $b(e,f)=1,b(f,e)=-1$ から従う．従って $V=P\\oplus Q$．$Q$ 上の形式の核に属する元は $P$ とも直交するので全体の核に属し，零である．$Q$ に帰納法を適用する．",
+      "proof_or_solution_tex": "零空間の場合は空基底でよい．非零の $e\\in V$ を選ぶと非退化性により $b(e,f)\\ne0$ なる $f\\in V$ がある．スカラー倍で $b(e,f)=1$ とする．$P=\\Span(e,f)$ とし $Q=\\{x:b(e,x)=b(f,x)=0\\}$ とおく．任意の $x$ に対し\n\\[x=-b(f,x)e+b(e,x)f+q,\\quad q\\in Q\\]\nと書ける．$P\\cap Q=0$ は $b(e,f)=1,b(f,e)=-1$ から従う．従って $V=P\\oplus Q$．$Q$ 上の形式の核に属する元は $P$ とも直交するので全体の核に属し，零である．$Q$ に帰納法を適用する．",
       "explicit_ref_labels": [],
       "explicit_refs": []
     },
@@ -1344,7 +1344,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 170,
         "last_line": 172
       },
@@ -1363,13 +1363,13 @@
       "title": "テンソル積の基底と普遍性",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$V,W$ の基底を $(e_i),(f_j)$ とすると $(e_i\\otimes f_j)_{i,j}$ は $V\\otimes W$ の基底である．従って $\\dim(V\\otimes W)=\\dim V\\dim W$．任意の双線形写像 $B:V\\times W\\to Z$ は一意な線形写像 $\\widetilde B:V\\otimes W\\to Z$ を通じ $B(v,w)=\\widetilde B(v\\otimes w)$ と表される．",
+      "statement_tex": "同じ体 $\\F$ 上の有限次元線形空間 $V,W$ と同じ体上の線形空間 $Z$ をとる．$V,W$ の基底を $(e_i),(f_j)$ とすると $(e_i\\otimes f_j)_{i,j}$ は $V\\otimes W$ の基底である．従って $\\dim(V\\otimes W)=\\dim V\\dim W$．任意の双線形写像 $B:V\\times W\\to Z$ は一意な線形写像 $\\widetilde B:V\\otimes W\\to Z$ を通じ $B(v,w)=\\widetilde B(v\\otimes w)$ と表される．",
       "tex_labels": [
         "tensoruniv"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 173,
         "last_line": 173,
         "evidence_last_line": 174
@@ -1397,11 +1397,11 @@
       "title": "テンソル積の一意性",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "双線形写像 $V\\times W\\to T$ を備え，定理\\ref{tensoruniv}の普遍性を満たす線形空間 $T$ は単純テンソルにおける値を保存する一意な線形同型を除いて一意である．",
+      "statement_tex": "同じ体 $\\F$ 上の有限次元線形空間 $V,W$ をとる．双線形写像 $V\\times W\\to T$ を備え，定理\\ref{tensoruniv}の普遍性を満たす線形空間 $T$ は単純テンソルにおける値を保存する一意な線形同型を除いて一意である．",
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 175,
         "last_line": 175,
         "evidence_last_line": 176
@@ -1429,13 +1429,13 @@
       "title": "テンソル積に誘導される線形写像",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "線形写像 $A:V\\to V',B:W\\to W'$ に対し，$v\\otimes w\\mapsto Av\\otimes Bw$ となる一意な線形写像 $A\\otimes B$ が存在する．合成と恒等写像を保存する．",
+      "statement_tex": "体 $\\F$ 上の有限次元線形空間 $V,V',W,W'$ をとる．線形写像 $A:V\\to V',B:W\\to W'$ に対し，$v\\otimes w\\mapsto Av\\otimes Bw$ となる一意な線形写像 $A\\otimes B$ が存在する．合成と恒等写像を保存する．",
       "tex_labels": [
         "tensormap"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 177,
         "last_line": 177,
         "evidence_last_line": 178
@@ -1469,13 +1469,13 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 179,
         "last_line": 179,
         "evidence_last_line": 180
       },
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "双線形性から線形写像を得る．$e^i\\otimes f_j$ は基底であり，その像は $e_i$ を $f_j$ に，他の基底元を零に移す写像である．これらは行列単位に対応して $\\Hom(V,W)$ の基底をなすから同型である．",
+      "proof_or_solution_tex": "双線形性から線形写像を得る．$V,W$ の基底を $(e_i),(f_j)$，$V^*$ の双対基底を $(e^i)$ とすると，$e^i\\otimes f_j$ は基底であり，その像は $e_i$ を $f_j$ に，他の基底元を零に移す写像である．これらは行列単位に対応して $\\Hom(V,W)$ の基底をなすから同型である．",
       "explicit_ref_labels": [],
       "explicit_refs": []
     },
@@ -1494,7 +1494,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 181,
         "last_line": 181,
         "evidence_last_line": 182
@@ -1515,11 +1515,11 @@
       "title": "テンソル積と双対",
       "title_origin": "source",
       "status": "exercise_unsolved",
-      "statement_tex": "$(V\\otimes W)^*$ と $V^*\\otimes W^*$ の自然な同型を基底または普遍性により構成せよ．",
+      "statement_tex": "同じ体 $\\F$ 上の有限次元線形空間 $V,W$ をとる．$(V\\otimes W)^*$ と $V^*\\otimes W^*$ の自然な同型を基底または普遍性により構成せよ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 183,
         "last_line": 183
       },
@@ -1544,7 +1544,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 185,
         "last_line": 187,
         "evidence_last_line": 188
@@ -1572,13 +1572,13 @@
       "title": "交代多重線形形式と外積",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "多重線形形式 $\\omega:V^k\\to\\F$ で二つの引数が等しいとき零となるものを交代 $k$ 形式といい，その全体を $\\bigwedge^k V^*$ と書く．$k=0$ では $\\F$ とする．$\\alpha\\in\\bigwedge^kV^*,\\beta\\in\\bigwedge^\\ell V^*$ に対して\n\\[\n(\\alpha\\wedge\\beta)(v_1,\\ldots,v_{k+\\ell})\n=\\sum_{\\sigma\\in\\mathrm{Sh}(k,\\ell)}\n\\operatorname{sgn}(\\sigma)\\alpha(v_{\\sigma(1)},\\ldots,v_{\\sigma(k)})\n\\beta(v_{\\sigma(k+1)},\\ldots,v_{\\sigma(k+\\ell)})\n\\]\nと定める．$\\mathrm{Sh}(k,\\ell)$ は前後のブロック内の添字をそれぞれ昇順に保つ置換全体である．零次の場合は通常のスカラー倍である．",
+      "statement_tex": "体 $\\F$ 上の有限次元線形空間 $V$ と非負整数 $k$ をとる．多重線形形式 $\\omega:V^k\\to\\F$ で二つの引数が等しいとき零となるものを交代 $k$ 形式といい，その全体を $\\bigwedge^k V^*$ と書く．$k=0$ では $\\F$ とする．$\\alpha\\in\\bigwedge^kV^*,\\beta\\in\\bigwedge^\\ell V^*$ に対して\n\\[\n(\\alpha\\wedge\\beta)(v_1,\\ldots,v_{k+\\ell})\n=\\sum_{\\sigma\\in\\mathrm{Sh}(k,\\ell)}\n\\operatorname{sgn}(\\sigma)\\alpha(v_{\\sigma(1)},\\ldots,v_{\\sigma(k)})\n\\beta(v_{\\sigma(k+1)},\\ldots,v_{\\sigma(k+\\ell)})\n\\]\nと定める．$\\mathrm{Sh}(k,\\ell)$ は前後のブロック内の添字をそれぞれ昇順に保つ置換全体である．零次の場合は通常のスカラー倍である．",
       "tex_labels": [
         "altforms"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 190,
         "last_line": 197
       },
@@ -1597,13 +1597,13 @@
       "title": "外積の基本性質",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "外積は交代形式を与え，双線形・結合的であり $\\alpha\\wedge\\beta=(-1)^{k\\ell}\\beta\\wedge\\alpha$ が成立する．一次形式 $\\lambda$ について $\\lambda\\wedge\\lambda=0$ である．",
+      "statement_tex": "体 $\\F$ 上の有限次元線形空間 $V$ と $\\alpha\\in\\bigwedge^k V^*,\\beta\\in\\bigwedge^\\ell V^*$（$k,\\ell$ は非負整数）をとる．外積は交代形式を与え，双線形・結合的であり $\\alpha\\wedge\\beta=(-1)^{k\\ell}\\beta\\wedge\\alpha$ が成立する．一次形式 $\\lambda$ について $\\lambda\\wedge\\lambda=0$ である．",
       "tex_labels": [
         "wedgeprops"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 198,
         "last_line": 198,
         "evidence_last_line": 199
@@ -1624,13 +1624,13 @@
       "title": "交代形式の基底と次元",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$\\dim V=n$，$(e_i)$ を基底，$(e^i)$ を双対基底とすると\n\\[\ne^{i_1}\\wedge\\cdots\\wedge e^{i_k}\\quad(1\\le i_1<\\cdots<i_k\\le n)\n\\]\nは $\\bigwedge^kV^*$ の基底である．従って $\\dim\\bigwedge^kV^*=\\binom nk$（$n$ 個の元からなる集合の $k$ 元部分集合の個数，$k>n$ なら零）である．",
+      "statement_tex": "体 $\\F$ 上の有限次元線形空間 $V$ と非負整数 $k$ をとる．$\\dim V=n$，$(e_i)$ を基底，$(e^i)$ を双対基底とすると\n\\[\ne^{i_1}\\wedge\\cdots\\wedge e^{i_k}\\quad(1\\le i_1<\\cdots<i_k\\le n)\n\\]\nは $\\bigwedge^kV^*$ の基底である．従って $\\dim\\bigwedge^kV^*=\\binom nk$（$n$ 個の元からなる集合の $k$ 元部分集合の個数，$k>n$ なら零）である．",
       "tex_labels": [
         "wedgebasis"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 200,
         "last_line": 204,
         "evidence_last_line": 207
@@ -1655,13 +1655,13 @@
       "title": "交代形式の引き戻し",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "線形写像 $A:V\\to W$ に対し $A^*\\omega(v_1,\\ldots,v_k)=\\omega(Av_1,\\ldots,Av_k)$ と定めると，$A^*$ は交代形式の線形写像であり，外積を保存し $(BA)^*=A^*B^*$ となる．",
+      "statement_tex": "同じ体 $\\F$ 上の有限次元線形空間 $V,W$ と $\\omega\\in\\bigwedge^k W^*$（$k$ は非負整数）をとる．線形写像 $A:V\\to W$ に対し $A^*\\omega(v_1,\\ldots,v_k)=\\omega(Av_1,\\ldots,Av_k)$ と定めると，$A^*$ は交代形式の線形写像であり，外積を保存し $(BA)^*=A^*B^*$ となる．",
       "tex_labels": [
         "wedgepull"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 208,
         "last_line": 208,
         "evidence_last_line": 209
@@ -1686,7 +1686,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 210,
         "last_line": 210,
         "evidence_last_line": 211
@@ -1714,13 +1714,13 @@
       "title": "外積代数",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "$\\bigoplus_{k=0}^n\\bigwedge^kV^*$ に外積を双線形に拡張した積を入れたものを $V^*$ の外積代数といい，$\\bigwedge V^*$ と書く．$V$ の外積代数は $V^*$ に同じ構成を適用し，$V\\simeq V^{**}$ の同型で一次部分を $V$ と同一視する．",
+      "statement_tex": "体 $\\F$ 上の有限次元線形空間 $V$（$\\dim V=n$）に対して，$\\bigoplus_{k=0}^n\\bigwedge^kV^*$ に外積を双線形に拡張した積を入れたものを $V^*$ の外積代数といい，$\\bigwedge V^*$ と書く．$V$ の外積代数は $V^*$ に同じ構成を適用し，$V\\simeq V^{**}$ の同型で一次部分を $V$ と同一視する．",
       "tex_labels": [
         "exterioralgebra"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 212,
         "last_line": 212
       },
@@ -1739,11 +1739,11 @@
       "title": "外積代数の普遍性",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "結合的な単位元つき $\\F$ 代数 $A$（線形空間であって双線形な結合的積と単位元をもつもの）と線形写像 $u:V^*\\to A$ が $u(\\lambda)^2=0$ を満たすなら，$u$ は一意な単位元を保つ積保存線形写像 $\\bigwedge V^*\\to A$ に延長される．",
+      "statement_tex": "体 $\\F$ 上の有限次元線形空間 $V$ をとる．結合的な単位元つき $\\F$ 代数 $A$（線形空間であって双線形な結合的積と単位元をもつもの）と線形写像 $u:V^*\\to A$ が $u(\\lambda)^2=0$ を満たすなら，$u$ は一意な単位元を保つ積保存線形写像 $\\bigwedge V^*\\to A$ に延長される．",
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 213,
         "last_line": 213,
         "evidence_last_line": 214
@@ -1771,11 +1771,11 @@
       "title": "外積と小行列式",
       "title_origin": "source",
       "status": "exercise_unsolved",
-      "statement_tex": "$\\bigwedge^k A^*$ の行列の成分が $A$ の行列の $k$ 次小行列式になることを，双対基底に関して示せ．",
+      "statement_tex": "同じ体 $\\F$ 上の有限次元線形空間 $V,W$ の間の線形写像 $A:V\\to W$ と非負整数 $k$ をとる．$\\bigwedge^k A^*$ の行列の成分が $A$ の行列の $k$ 次小行列式になることを，双対基底に関して示せ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 215,
         "last_line": 215
       },
@@ -1794,11 +1794,11 @@
       "title": "多項式と次数",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "$\\F[X]$ を有限個を除き零となる係数列 $(a_0,a_1,\\ldots)$ の集合とし，$p=\\sum_i a_i X^i$ と書く．和は係数ごと，積は $(pq)_k=\\sum_{i+j=k}a_i b_j$ で定める．非零多項式の次数は非零係数の最大添字である．零多項式には有限の次数を定めない．非零多項式の最高次係数が1ならモニックという．",
+      "statement_tex": "体 $\\F$ に対し $\\F[X]$ を有限個を除き零となる係数列 $(a_0,a_1,\\ldots)$ の集合とし，$p=\\sum_i a_i X^i$ と書く．和は係数ごと，積は $(pq)_k=\\sum_{i+j=k}a_i b_j$ で定める．非零多項式の次数は非零係数の最大添字である．零多項式には有限の次数を定めない．非零多項式の最高次係数が1ならモニックという．",
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 221,
         "last_line": 221
       },
@@ -1817,20 +1817,20 @@
       "title": "多項式の基本演算",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "多項式の和と積は結合・可換・分配律を満たす．$p,q\\ne0$ なら $\\deg(pq)=\\deg p+\\deg q$．",
+      "statement_tex": "体 $\\F$ 上の多項式 $p,q\\in\\F[X]$ をとる．多項式の和と積は結合・可換・分配律を満たす．$p,q\\ne0$ なら $\\deg(pq)=\\deg p+\\deg q$．",
       "tex_labels": [
         "polycalc"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 222,
         "last_line": 222,
         "evidence_last_line": 223
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "係数を比較すれば和の性質と分配律が従う．三因子の積の第 $k$ 係数は $\\sum_{i+j+l=k}a_i b_j c_l$ である．交換は添字の交換による．最高次係数は非零の二数の積なので非零である．",
+      "proof_or_solution_tex": "係数を比較すれば和の性質と分配律が従う．三つの多項式の係数をそれぞれ $a_i,b_j,c_l$ とすると，三因子の積の第 $k$ 係数は $\\sum_{i+j+l=k}a_i b_j c_l$ である．交換は添字の交換による．最高次係数は非零の二数の積なので非零である．",
       "explicit_refs": []
     },
     {
@@ -1844,13 +1844,13 @@
       "title": "多項式の除法",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$g\\ne0$ に対し任意の $f$ は一意に $f=qg+r$，$r=0$ または $\\deg r<\\deg g$ と書ける．",
+      "statement_tex": "体 $\\F$ 上の多項式 $f,g\\in\\F[X]$ をとる．$g\\ne0$ に対し任意の $f$ は一意に $f=qg+r$，$r=0$ または $\\deg r<\\deg g$ と書ける．",
       "tex_labels": [
         "division"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 224,
         "last_line": 224,
         "evidence_last_line": 225
@@ -1859,7 +1859,7 @@
         "polycalc"
       ],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "$f=0$ または $\\deg f<\\deg g$ なら $q=0,r=f$ でよい．それ以外では最高次係数の比を $c$ とし，$cX^{\\deg f-\\deg g}g$ を引くと零になるか次数が減る．これを繰り返して商と余りを得る．二つの表示の差 $(q-q')g=r'-r$ で，右辺は零または次数が $\\deg g$ 未満である．$q-q'\\ne0$ なら左辺は非零で次数が $\\deg g$ 以上となり矛盾する（命題\\ref{polycalc}）．従って $q=q'$，さらに $r=r'$．",
+      "proof_or_solution_tex": "$f=0$ または $\\deg f<\\deg g$ なら $q=0,r=f$ でよい．それ以外では$f$ の最高次係数を $g$ の最高次係数で割った元を $c\\in\\F$ とし，$cX^{\\deg f-\\deg g}g$ を引くと零になるか次数が減る．これを繰り返して商と余りを得る．二つの表示の差 $(q-q')g=r'-r$ で，右辺は零または次数が $\\deg g$ 未満である．$q-q'\\ne0$ なら左辺は非零で次数が $\\deg g$ 以上となり矛盾する（命題\\ref{polycalc}）．従って $q=q'$，さらに $r=r'$．",
       "explicit_refs": [
         {
           "label": "polycalc",
@@ -1878,13 +1878,13 @@
       "title": "因数定理",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$f(a)=0$ と $X-a$ が $f$ を割り切ることは同値である．非零の $n$ 次多項式の相異なる根は高々 $n$ 個である．",
+      "statement_tex": "体 $\\F$ 上の多項式 $f\\in\\F[X]$ と $a\\in\\F$ をとる．$f(a)=0$ と $X-a$ が $f$ を割り切ることは同値である．非零の $n$ 次多項式の相異なる根は高々 $n$ 個である．",
       "tex_labels": [
         "factor"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 226,
         "last_line": 226,
         "evidence_last_line": 227
@@ -1905,11 +1905,11 @@
       "title": "線形作用素と多項式の代入",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "$V\\to V$ の線形写像を線形作用素といい，$\\End(V)$ でその全体を表す．$T^0=I$，$T^{k+1}=TT^k$ として $p(T)=\\sum_i a_i T^i$ と定める．",
+      "statement_tex": "体 $\\F$ 上の有限次元線形空間 $V$ について，$V\\to V$ の線形写像を線形作用素といい，$\\End(V)$ でその全体を表す．$T^0=I$，$T^{k+1}=TT^k$ として $p(T)=\\sum_i a_i T^i$ と定める．",
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 228,
         "last_line": 228
       },
@@ -1928,13 +1928,13 @@
       "title": "代入の演算法則",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$(p+q)(T)=p(T)+q(T)$，$(pq)(T)=p(T)q(T)$，$1(T)=I$．特に $p(T),q(T)$ は可換である．",
+      "statement_tex": "体 $\\F$ 上の有限次元線形空間 $V$ の線形作用素 $T:V\\to V$ と多項式 $p,q\\in\\F[X]$ をとる．$(p+q)(T)=p(T)+q(T)$，$(pq)(T)=p(T)q(T)$，$1(T)=I$．特に $p(T),q(T)$ は可換である．",
       "tex_labels": [
         "eval"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 229,
         "last_line": 229,
         "evidence_last_line": 235
@@ -1962,11 +1962,11 @@
       "title": "不変部分空間",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "部分空間 $U$ が $T(U)\\subset U$ を満たすとき $T$-不変という．このとき制限 $T|_U:U\\to U$ および誘導作用素 $\\bar T:V/U\\to V/U$，$\\bar T(x+U)=Tx+U$ が定まる．",
+      "statement_tex": "体 $\\F$ 上の有限次元線形空間 $V$ の線形作用素 $T:V\\to V$ をとる．部分空間 $U$ が $T(U)\\subset U$ を満たすとき $T$-不変という．このとき制限 $T|_U:U\\to U$ および誘導作用素 $\\bar T:V/U\\to V/U$，$\\bar T(x+U)=Tx+U$ が定まる．",
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 236,
         "last_line": 236
       },
@@ -1985,13 +1985,13 @@
       "title": "多項式による不変部分空間",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$\\ker p(T)$ と $\\im p(T)$ は $T$-不変であり，$T$-不変部分空間 $U$ は任意の $p(T)$ について不変である．",
+      "statement_tex": "体 $\\F$ 上の有限次元線形空間 $V$ の線形作用素 $T:V\\to V$ と $p\\in\\F[X]$ をとる．$\\ker p(T)$ と $\\im p(T)$ は $T$-不変であり，$T$-不変部分空間 $U$ は任意の $p(T)$ について不変である．",
       "tex_labels": [
         "invker"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 237,
         "last_line": 237,
         "evidence_last_line": 240
@@ -2030,7 +2030,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 241,
         "last_line": 241,
         "evidence_last_line": 249
@@ -2064,7 +2064,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 250,
         "last_line": 250,
         "evidence_last_line": 251
@@ -2085,11 +2085,11 @@
       "title": "問 3.11",
       "title_origin": "number",
       "status": "exercise_unsolved",
-      "statement_tex": "$T^2=T$ のとき $m_T$ の可能性をすべて求めよ．",
+      "statement_tex": "体 $\\F$ 上の有限次元線形空間 $V$ の線形作用素 $T:V\\to V$ をとる．$T^2=T$ のとき $m_T$ の可能性をすべて求めよ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 252,
         "last_line": 252
       },
@@ -2108,11 +2108,11 @@
       "title": "問 3.12",
       "title_origin": "number",
       "status": "exercise_unsolved",
-      "statement_tex": "$U$ が $T$-不変なら $m_{T|_U}$ と $m_{\\bar T}$ が $m_T$ を割り切ることを示せ．",
+      "statement_tex": "体 $\\F$ 上の有限次元線形空間 $V$ の線形作用素 $T:V\\to V$ と部分空間 $U\\subset V$ をとる．$U$ が $T$-不変なら $m_{T|_U}$ と $m_{\\bar T}$ が $m_T$ を割り切ることを示せ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 253,
         "last_line": 253
       },
@@ -2131,11 +2131,11 @@
       "title": "固有値と固有空間",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "$Tv=\\lambda v$ を満たす $v\\ne0$ が存在するとき $\\lambda\\in\\F$ を $T$ の固有値，$v$ を固有ベクトルという．$E_\\lambda=\\ker(T-\\lambda I)$ を固有空間という．",
+      "statement_tex": "体 $\\F$ 上の有限次元線形空間 $V$ の線形作用素 $T:V\\to V$ に対し，$Tv=\\lambda v$ を満たす $v\\in V\\setminus\\{0\\}$ が存在するとき $\\lambda\\in\\F$ を $T$ の固有値，$v$ を固有ベクトルという．$E_\\lambda=\\ker(T-\\lambda I)$ を固有空間という．",
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 258,
         "last_line": 258
       },
@@ -2154,11 +2154,11 @@
       "title": "特性多項式",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "$T$ の行列表示を $A$ とするとき $\\chi_T(X)=\\det(XI-A)$ と定める．行列式の置換公式を多項式の演算で計算する．",
+      "statement_tex": "体 $\\F$ 上の有限次元線形空間 $V$ の線形作用素 $T:V\\to V$ をとる．$T$ の行列表示を $A$ とするとき $\\chi_T(X)=\\det(XI-A)$ と定める．行列式の置換公式を多項式の演算で計算する．",
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 259,
         "last_line": 259
       },
@@ -2177,13 +2177,13 @@
       "title": "特性多項式の基本性質",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$\\chi_T$ は $n=\\dim V$ 次モニックであり，基底によらない．$\\lambda$ が固有値であることと $\\chi_T(\\lambda)=0$ は同値である．",
+      "statement_tex": "体 $\\F$ 上の有限次元線形空間 $V$ の線形作用素 $T:V\\to V$ と $\\lambda\\in\\F$ をとる．$\\chi_T$ は $n=\\dim V$ 次モニックであり，基底によらない．$\\lambda$ が固有値であることと $\\chi_T(\\lambda)=0$ は同値である．",
       "tex_labels": [
         "char"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 260,
         "last_line": 260,
         "evidence_last_line": 261
@@ -2208,13 +2208,13 @@
       "title": "多項式と固有ベクトル",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$Tv=\\lambda v$ なら $p(T)v=p(\\lambda)v$ である．従って固有値は $m_T$ の根である．",
+      "statement_tex": "体 $\\F$ 上の有限次元線形空間 $V$ の線形作用素 $T:V\\to V$，多項式 $p\\in\\F[X]$，$\\lambda\\in\\F$ と $v\\in V\\setminus\\{0\\}$ に対し，$Tv=\\lambda v$ なら $p(T)v=p(\\lambda)v$ である．従って固有値は $m_T$ の根である．",
       "tex_labels": [
         "evaleig"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 262,
         "last_line": 262,
         "evidence_last_line": 263
@@ -2235,13 +2235,13 @@
       "title": "異なる固有空間の直和",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "相異なる $\\lambda_1,\\ldots,\\lambda_r$ に対して $\\sum_i E_{\\lambda_i}$ は直和である．",
+      "statement_tex": "体 $\\F$ 上の有限次元線形空間 $V$ の線形作用素 $T:V\\to V$ の相異なる固有値 $\\lambda_1,\\ldots,\\lambda_r$ に対して $\\sum_i E_{\\lambda_i}$ は直和である．",
       "tex_labels": [
         "eigsum"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 264,
         "last_line": 264,
         "evidence_last_line": 273
@@ -2250,7 +2250,7 @@
         "evaleig"
       ],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "$v_i\\in E_{\\lambda_i}$ とし，$\\sum_i v_i=0$ と仮定する．直和であることを示すには，この等式から全ての $v_i=0$ が従うことを示せばよい．一つの $j$ を固定し，\n\\[\np_j(X)=\\prod_{i\\ne j}(X-\\lambda_i)\n\\]\nを考える．命題\\ref{evaleig}により $p_j(T)v_i=p_j(\\lambda_i)v_i$ であり，$i\\ne j$ の項は $p_j(\\lambda_i)=0$ なので消える．従って $\\sum_i v_i=0$ に $p_j(T)$ を作用させると\n\\[\n0=\\sum_i p_j(T)v_i=p_j(\\lambda_j)v_j.\n\\]\n$p_j(\\lambda_j)=\\prod_{i\\ne j}(\\lambda_j-\\lambda_i)\\ne0$ なので $v_j=0$．任意の $j$ について成立するため直和である．多項式によって一つの固有空間の成分だけを取り出したことになる．",
+      "proof_or_solution_tex": "$v_i\\in E_{\\lambda_i}$ とし，$\\sum_i v_i=0$ と仮定する．直和であることを示すには，この等式から全ての $v_i=0$ が従うことを示せばよい．一つの添字 $1\\le j\\le r$ を固定し，\n\\[\np_j(X)=\\prod_{i\\ne j}(X-\\lambda_i)\n\\]\nを考える．命題\\ref{evaleig}により $p_j(T)v_i=p_j(\\lambda_i)v_i$ であり，$i\\ne j$ の項は $p_j(\\lambda_i)=0$ なので消える．従って $\\sum_i v_i=0$ に $p_j(T)$ を作用させると\n\\[\n0=\\sum_i p_j(T)v_i=p_j(\\lambda_j)v_j.\n\\]\n$p_j(\\lambda_j)=\\prod_{i\\ne j}(\\lambda_j-\\lambda_i)\\ne0$ なので $v_j=0$．任意の $j$ について成立するため直和である．多項式によって一つの固有空間の成分だけを取り出したことになる．",
       "explicit_refs": [
         {
           "label": "evaleig",
@@ -2269,11 +2269,11 @@
       "title": "幾何重複度の評価",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "固有値 $\\lambda$ の固有空間の次元は $\\chi_T$ における根の重複度以下である．",
+      "statement_tex": "体 $\\F$ 上の有限次元線形空間 $V$ の線形作用素 $T:V\\to V$ をとる．固有値 $\\lambda$ の固有空間の次元は $\\chi_T$ における根の重複度以下である．",
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 274,
         "last_line": 274,
         "evidence_last_line": 275
@@ -2298,7 +2298,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 276,
         "last_line": 276,
         "evidence_last_line": 277
@@ -2323,7 +2323,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 278,
         "last_line": 278
       },
@@ -2346,7 +2346,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 279,
         "last_line": 279
       },
@@ -2365,11 +2365,11 @@
       "title": "問 4.10",
       "title_origin": "number",
       "status": "exercise_unsolved",
-      "statement_tex": "$T$ が可逆なら $T^{-1}$ の固有値と固有空間を $T$ のそれで記述せよ．",
+      "statement_tex": "体 $\\F$ 上の有限次元線形空間 $V$ の線形作用素 $T:V\\to V$ をとる．$T$ が可逆なら $T^{-1}$ の固有値と固有空間を $T$ のそれで記述せよ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 280,
         "last_line": 280
       },
@@ -2388,13 +2388,13 @@
       "title": "トレース",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "正方行列 $A$ の対角成分の和 $\\tr A=\\sum_i a_{ii}$ をトレースという．",
+      "statement_tex": "体 $\\F$ 上の正方行列 $A=(a_{ij})$ の対角成分の和 $\\tr A=\\sum_i a_{ii}$ をトレースという．",
       "tex_labels": [
         "lintrace"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 286,
         "last_line": 286
       },
@@ -2419,7 +2419,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 287,
         "last_line": 287,
         "evidence_last_line": 288
@@ -2444,7 +2444,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 289,
         "last_line": 289,
         "evidence_last_line": 290
@@ -2471,7 +2471,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 291,
         "last_line": 297,
         "evidence_last_line": 298
@@ -2496,7 +2496,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 299,
         "last_line": 299
       },
@@ -2528,7 +2528,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 305,
         "last_line": 305,
         "evidence_last_line": 306
@@ -2537,7 +2537,7 @@
       "prior_knowledge_ids": [
         "CAL1-C-2.9"
       ],
-      "proof_or_solution_tex": "$z=0$ は明らか．$z\\ne0$ なら高校数学の極形式 $z=r(\\cos\\theta+i\\sin\\theta)$ と加法公式を用いる．微分積分学 I 系2.9で正の $k$ 乗根 $r^{1/k}$ が存在し，$w=r^{1/k}(\\cos(\\theta/k)+i\\sin(\\theta/k))$ とすればよい．",
+      "proof_or_solution_tex": "$z=0$ は明らか．$z\\ne0$ なら高校数学の極形式 $z=r(\\cos\\theta+i\\sin\\theta)$（$r>0,\\theta\\in\\R$） と加法公式を用いる．微分積分学 I 系2.9で正の $k$ 乗根 $r^{1/k}$ が存在し，$w=r^{1/k}(\\cos(\\theta/k)+i\\sin(\\theta/k))$ とすればよい．",
       "explicit_refs": []
     },
     {
@@ -2557,7 +2557,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 307,
         "last_line": 307,
         "evidence_last_line": 310
@@ -2591,7 +2591,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 311,
         "last_line": 311,
         "evidence_last_line": 316
@@ -2635,7 +2635,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 317,
         "last_line": 317,
         "evidence_last_line": 318
@@ -2672,7 +2672,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 319,
         "last_line": 319,
         "evidence_last_line": 320
@@ -2697,7 +2697,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 321,
         "last_line": 321
       },
@@ -2720,7 +2720,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 322,
         "last_line": 322
       },
@@ -2739,11 +2739,11 @@
       "title": "不変旗と三角化",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "$0=V_0\\subset V_1\\subset\\cdots\\subset V_n=V$，$\\dim V_j=j$ で各 $V_j$ が $T$-不変であるとき不変旗という．ある基底で $T$ の行列が上三角となるとき三角化可能という．",
+      "statement_tex": "体 $\\F$ 上の有限次元線形空間 $V$ の線形作用素 $T:V\\to V$（$\\dim V=n$）をとる．$0=V_0\\subset V_1\\subset\\cdots\\subset V_n=V$，$\\dim V_j=j$ で各 $V_j$ が $T$-不変であるとき不変旗という．ある基底で $T$ の行列が上三角となるとき三角化可能という．",
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 327,
         "last_line": 327
       },
@@ -2762,13 +2762,13 @@
       "title": "不変旗の特徴づけ",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "三角化可能性と不変旗の存在は同値である．",
+      "statement_tex": "体 $\\F$ 上の有限次元線形空間 $V$ の線形作用素 $T:V\\to V$ に対し，三角化可能性と不変旗の存在は同値である．",
       "tex_labels": [
         "flag"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 328,
         "last_line": 328,
         "evidence_last_line": 329
@@ -2795,7 +2795,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 330,
         "last_line": 330,
         "evidence_last_line": 337
@@ -2806,7 +2806,7 @@
         "flag"
       ],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "次元 $n$ に関する帰納法による．$n=0$ のとき空基底でよい．$n>0$ とし，系\\ref{ceig}で固有ベクトル $v$ をとり $U=\\C v$ とおく．$Tv=\\lambda v$ だから $U$ は不変であり，命題\\ref{invker}によって商空間 $V/U$ に誘導作用素 $\\bar T$ が定まる．$\\dim V/U=n-1$ なので帰納法と命題\\ref{flag}により，商空間は不変旗\n\\[\n0=\\bar V_0\\subset\\bar V_1\\subset\\cdots\\subset\\bar V_{n-1}=V/U,\\qquad\n\\dim\\bar V_j=j\n\\]\nをもつ．商写像 $q$ によって $V_{j+1}=q^{-1}(\\bar V_j)$ とおく．$x\\in V_{j+1}$ なら $q(Tx)=\\bar Tq(x)\\in\\bar V_j$ だから $Tx\\in V_{j+1}$，すなわち不変である．また $q|_{V_{j+1}}$ は $\\bar V_j$ への全射で核は $U$ なので次元定理から $\\dim V_{j+1}=1+j$．\n従って $V_0=0$ を加えて $0=V_0\\subset V_1=U\\subset\\cdots\\subset V_n=V$ という不変旗が得られる．命題\\ref{flag}により $T$ は三角化可能である．この方法では固有ベクトルを一つ選んだ後，残りを補空間への制限ではなく商空間で扱っている．補空間が不変とは限らないからである．",
+      "proof_or_solution_tex": "次元 $n=\\dim V$ に関する帰納法による．$n=0$ のとき空基底でよい．$n>0$ とし，系\\ref{ceig}で固有ベクトル $v$ をとり $U=\\C v$ とおく．$Tv=\\lambda v$ だから $U$ は不変であり，命題\\ref{invker}によって商空間 $V/U$ に誘導作用素 $\\bar T$ が定まる．$\\dim V/U=n-1$ なので帰納法と命題\\ref{flag}により，商空間は不変旗\n\\[\n0=\\bar V_0\\subset\\bar V_1\\subset\\cdots\\subset\\bar V_{n-1}=V/U,\\qquad\n\\dim\\bar V_j=j\n\\]\nをもつ．商写像 $q$ によって $V_{j+1}=q^{-1}(\\bar V_j)$ とおく．$x\\in V_{j+1}$ なら $q(Tx)=\\bar Tq(x)\\in\\bar V_j$ だから $Tx\\in V_{j+1}$，すなわち不変である．また $q|_{V_{j+1}}$ は $\\bar V_j$ への全射で核は $U$ なので次元定理から $\\dim V_{j+1}=1+j$．\n従って $V_0=0$ を加えて $0=V_0\\subset V_1=U\\subset\\cdots\\subset V_n=V$ という不変旗が得られる．命題\\ref{flag}により $T$ は三角化可能である．この方法では固有ベクトルを一つ選んだ後，残りを補空間への制限ではなく商空間で扱っている．補空間が不変とは限らないからである．",
       "explicit_refs": [
         {
           "label": "ceig",
@@ -2839,7 +2839,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 338,
         "last_line": 338,
         "evidence_last_line": 357
@@ -2849,7 +2849,7 @@
         "LIN1-T-14.6",
         "LIN1-T-11.4"
       ],
-      "proof_or_solution_tex": "$n=0$ では $\\chi_T=1$ かつ $I=0$ なので成立する．$n>0$ とし，$T$ の行列 $A$ に対し多項式行列\n\\[\nB(X)=\\operatorname{adj}(XI-A)=\\sum_{j=0}^{n-1}B_jX^j\n\\]\nをとる（$\\operatorname{adj}$ は余因子行列の転置）．各余因子は $(n-1)$ 次の行列式なので次数は高々 $n-1$ である．余因子展開（線形代数学 I 定理14.6）の証明は多項式係数でも成立し，\n\\[\n(XI-A)B(X)=\\chi_T(X)I\n\\]\nを得る．ただしここで $X=A$ と形式的に置くだけでは，行列係数 $B_j$ と $A$ の積の順序が問題になる．そこで係数を比較する．\n$\\chi_T(X)=\\sum_{j=0}^n c_jX^j$，$B_{-1}=B_n=0$ と書けば\n\\[\nB_{j-1}-AB_j=c_jI\\qquad(0\\le j\\le n).\n\\]\n各式の左から $A^j$ を掛け，$j=0,\\ldots,n$ について加えると\n\\[\n\\sum_{j=0}^n c_jA^j\n=\\sum_{j=0}^n A^jB_{j-1}-\\sum_{j=0}^n A^{j+1}B_j=0.\n\\]\n実際，第一の和の非零になり得る項は添字を $k=j-1$ とすれば $\\sum_{k=0}^{n-1}A^{k+1}B_k$ であり，第二の和と一致する．従って $\\chi_T(A)=0$．行列表示の基本公式（線形代数学 I 定理11.4）より $\\chi_T(T)=0$ となる．",
+      "proof_or_solution_tex": "$n=\\dim V$ とする．$n=0$ では $\\chi_T=1$ かつ $I=0$ なので成立する．$n>0$ とし，$T$ の行列 $A$ に対し多項式行列\n\\[\nB(X)=\\operatorname{adj}(XI-A)=\\sum_{j=0}^{n-1}B_jX^j\n\\]\nをとる（$\\operatorname{adj}$ は余因子行列の転置）．各余因子は $(n-1)$ 次の行列式なので次数は高々 $n-1$ である．余因子展開（線形代数学 I 定理14.6）の証明は多項式係数でも成立し，\n\\[\n(XI-A)B(X)=\\chi_T(X)I\n\\]\nを得る．ただしここで $X=A$ と形式的に置くだけでは，行列係数 $B_j$ と $A$ の積の順序が問題になる．そこで係数を比較する．\n$\\chi_T(X)=\\sum_{j=0}^n c_jX^j$，$B_{-1}=B_n=0$ と書けば\n\\[\nB_{j-1}-AB_j=c_jI\\qquad(0\\le j\\le n).\n\\]\n各式の左から $A^j$ を掛け，$j=0,\\ldots,n$ について加えると\n\\[\n\\sum_{j=0}^n c_jA^j\n=\\sum_{j=0}^n A^jB_{j-1}-\\sum_{j=0}^n A^{j+1}B_j=0.\n\\]\n実際，第一の和の非零になり得る項は添字を $k=j-1$ とすれば $\\sum_{k=0}^{n-1}A^{k+1}B_k$ であり，第二の和と一致する．従って $\\chi_T(A)=0$．行列表示の基本公式（線形代数学 I 定理11.4）より $\\chi_T(T)=0$ となる．",
       "explicit_refs": []
     },
     {
@@ -2863,13 +2863,13 @@
       "title": "最小多項式と特性多項式",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$m_T\\mid\\chi_T$，特に $\\deg m_T\\le\\dim V$．",
+      "statement_tex": "体 $\\F$ 上の有限次元線形空間 $V$ の線形作用素 $T:V\\to V$ に対して，$m_T\\mid\\chi_T$，特に $\\deg m_T\\le\\dim V$．",
       "tex_labels": [
         "mindiv"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 358,
         "last_line": 358,
         "evidence_last_line": 359
@@ -2906,7 +2906,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 360,
         "last_line": 360,
         "evidence_last_line": 361
@@ -2931,7 +2931,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 362,
         "last_line": 362
       },
@@ -2954,7 +2954,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 363,
         "last_line": 363
       },
@@ -2973,11 +2973,11 @@
       "title": "トレースと固有値",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "特性多項式が一次式の積に分解するとき，トレースは重複度を含めた全固有値の和である．",
+      "statement_tex": "体 $\\F$ 上の有限次元線形空間 $V$ の線形作用素 $T:V\\to V$ について，特性多項式が一次式の積に分解するとき，トレースは重複度を含めた全固有値の和である．",
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 367,
         "last_line": 367,
         "evidence_last_line": 368
@@ -2998,11 +2998,11 @@
       "title": "対角化",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "ある基底に関する行列が対角となる作用素を対角化可能という．",
+      "statement_tex": "体 $\\F$ 上の有限次元線形空間 $V$ 上のある基底に関する行列が対角となる作用素を対角化可能という．",
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 373,
         "last_line": 373
       },
@@ -3021,13 +3021,13 @@
       "title": "対角化の判定",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$T$ が対角化可能であることと $V=\\bigoplus_\\lambda E_\\lambda$ は同値である．さらに $m_T$ が相異なる一次式の積であることとも同値である（零空間では空積）．",
+      "statement_tex": "体 $\\F$ 上の有限次元線形空間 $V$ の線形作用素 $T:V\\to V$ をとる．$T$ が対角化可能であることと $V=\\bigoplus_\\lambda E_\\lambda$ は同値である．さらに $m_T$ が相異なる一次式の積であることとも同値である（零空間では空積）．",
       "tex_labels": [
         "diagtest"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 374,
         "last_line": 374,
         "evidence_last_line": 377
@@ -3065,13 +3065,13 @@
       "title": "スペクトル射影の多項式表示",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "対角化可能な $T$ に対し $P_i=e_i(T)$ は $E_{\\lambda_i}$ への射影であり，$P_iP_j=\\delta_{ij}P_i$，$\\sum_i P_i=I$，$T=\\sum_i\\lambda_iP_i$ である．任意の多項式 $p$ について $p(T)=\\sum_i p(\\lambda_i)P_i$．",
+      "statement_tex": "体 $\\F$ 上の有限次元線形空間 $V$ の線形作用素 $T:V\\to V$ をとる．相異なる固有値を $\\lambda_1,\\ldots,\\lambda_r$ とし，前定理の補間多項式を $e_i$ とする．対角化可能な $T$ に対し $P_i=e_i(T)$ は $E_{\\lambda_i}$ への射影であり，$P_iP_j=\\delta_{ij}P_i$，$\\sum_i P_i=I$，$T=\\sum_i\\lambda_iP_i$ である．任意の多項式 $p$ について $p(T)=\\sum_i p(\\lambda_i)P_i$．",
       "tex_labels": [
         "specproj"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 378,
         "last_line": 378,
         "evidence_last_line": 388
@@ -3103,7 +3103,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 389,
         "last_line": 389,
         "evidence_last_line": 392
@@ -3128,7 +3128,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 393,
         "last_line": 393,
         "evidence_last_line": 394
@@ -3156,11 +3156,11 @@
       "title": "問 7.6",
       "title_origin": "number",
       "status": "exercise_unsolved",
-      "statement_tex": "$T^2=I$ なら $1+1\\ne0$ である体上で対角化可能であることを示せ．",
+      "statement_tex": "体 $\\F$ 上の有限次元線形空間 $V$ の線形作用素 $T:V\\to V$ をとる．$T^2=I$ なら $1+1\\ne0$ である体上で対角化可能であることを示せ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 395,
         "last_line": 395
       },
@@ -3183,7 +3183,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 396,
         "last_line": 396
       },
@@ -3202,11 +3202,11 @@
       "title": "最大公約多項式",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "$p,q$ の少なくとも一方が非零とする．両方を割り切り，任意の共通約数で割り切れるモニック多項式を最大公約多項式という．これが1なら互いに素という．",
+      "statement_tex": "体 $\\F$ 上の多項式 $p,q\\in\\F[X]$ をとる．$p,q$ の少なくとも一方が非零とする．両方を割り切り，任意の共通約数で割り切れるモニック多項式を最大公約多項式という．これが1なら互いに素という．",
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 401,
         "last_line": 401
       },
@@ -3225,13 +3225,13 @@
       "title": "Bézout恒等式",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "最大公約多項式 $d$ は一意に存在し，ある $a,b\\in\\F[X]$ により $d=ap+bq$ と書ける．",
+      "statement_tex": "体 $\\F$ 上の多項式 $p,q\\in\\F[X]$（少なくとも一方は非零）をとる．最大公約多項式 $d$ は一意に存在し，ある $a,b\\in\\F[X]$ により $d=ap+bq$ と書ける．",
       "tex_labels": [
         "bezout"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 402,
         "last_line": 402,
         "evidence_last_line": 404
@@ -3252,13 +3252,13 @@
       "title": "互いに素な因子による核の分解",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$p,q$ が互いに素なら $\\ker(pq)(T)=\\ker p(T)\\oplus\\ker q(T)$ である．",
+      "statement_tex": "体 $\\F$ 上の有限次元線形空間 $V$ の線形作用素 $T:V\\to V$ と多項式 $p,q\\in\\F[X]$ をとる．$p,q$ が互いに素なら $\\ker(pq)(T)=\\ker p(T)\\oplus\\ker q(T)$ である．",
       "tex_labels": [
         "primarytwo"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 405,
         "last_line": 405,
         "evidence_last_line": 412
@@ -3268,7 +3268,7 @@
         "eval"
       ],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "定理\\ref{bezout}により $ap+bq=1$ となる多項式 $a,b$ が存在する．命題\\ref{eval}により\n\\[\na(T)p(T)+b(T)q(T)=I.\n\\]\n$v\\in\\ker(pq)(T)$ とすると $v=b(T)q(T)v+a(T)p(T)v$ と分解できる．第一項に $p(T)$ を作用させると $b(T)(pq)(T)v=0$，第二項に $q(T)$ を作用させても $a(T)(pq)(T)v=0$ となる．ここで同一の作用素の多項式が互いに交換することを用いた．従って第一項は $\\ker p(T)$，第二項は $\\ker q(T)$ に属する．\n逆に $u\\in\\ker p(T),w\\in\\ker q(T)$ なら $(pq)(T)u=q(T)p(T)u=0$，$(pq)(T)w=p(T)q(T)w=0$ なので $u+w$ は左辺の核に属する．また $x$ が二つの核の共通部分に属すれば $x=a(T)p(T)x+b(T)q(T)x=0$ である．よって和は直和となる．\n互いに素であることは，Bézout恒等式を通じて分解を与えると同時に，共通部分が零であることも保証する．",
+      "proof_or_solution_tex": "定理\\ref{bezout}により $ap+bq=1$ となる多項式 $a,b\\in\\F[X]$ が存在する．命題\\ref{eval}により\n\\[\na(T)p(T)+b(T)q(T)=I.\n\\]\n$v\\in\\ker(pq)(T)$ とすると $v=b(T)q(T)v+a(T)p(T)v$ と分解できる．第一項に $p(T)$ を作用させると $b(T)(pq)(T)v=0$，第二項に $q(T)$ を作用させても $a(T)(pq)(T)v=0$ となる．ここで同一の作用素の多項式が互いに交換することを用いた．従って第一項は $\\ker p(T)$，第二項は $\\ker q(T)$ に属する．\n逆に $u\\in\\ker p(T),w\\in\\ker q(T)$ なら $(pq)(T)u=q(T)p(T)u=0$，$(pq)(T)w=p(T)q(T)w=0$ なので $u+w$ は左辺の核に属する．また $x$ が二つの核の共通部分に属すれば $x=a(T)p(T)x+b(T)q(T)x=0$ である．よって和は直和となる．\n互いに素であることは，Bézout恒等式を通じて分解を与えると同時に，共通部分が零であることも保証する．",
       "explicit_refs": [
         {
           "label": "bezout",
@@ -3291,11 +3291,11 @@
       "title": "一般固有空間と冪零作用素",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "$m_T=\\prod_{i=1}^r(X-\\lambda_i)^{s_i}$ と一次分解できるとする．ただし $\\lambda_i$ は相異なり，$s_i$ は正の整数とする（零空間では空積）．$G_i=\\ker((T-\\lambda_i I)^{s_i})$ を $\\lambda_i$ に属する一般固有空間という．ある整数 $k\\ge1$ で $N^k=0$ となる作用素 $N$ を冪零という．",
+      "statement_tex": "体 $\\F$ 上の有限次元線形空間 $V$ の線形作用素 $T:V\\to V$ をとる．$m_T=\\prod_{i=1}^r(X-\\lambda_i)^{s_i}$ と一次分解できるとする．ただし $\\lambda_i$ は相異なり，$s_i$ は正の整数とする（零空間では空積）．$G_i=\\ker((T-\\lambda_i I)^{s_i})$ を $\\lambda_i$ に属する一般固有空間という．ある整数 $k\\ge1$ で $N^k=0$ となる作用素 $N$ を冪零という．",
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 413,
         "last_line": 413
       },
@@ -3320,7 +3320,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 414,
         "last_line": 414,
         "evidence_last_line": 425
@@ -3359,7 +3359,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 426,
         "last_line": 426,
         "evidence_last_line": 434
@@ -3396,7 +3396,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 435,
         "last_line": 435,
         "evidence_last_line": 436
@@ -3417,11 +3417,11 @@
       "title": "問 8.8",
       "title_origin": "number",
       "status": "exercise_unsolved",
-      "statement_tex": "$\\ker N^k=\\ker N^{k+1}$ ならすべての $l\\ge k$ で $\\ker N^l=\\ker N^k$ となることを示せ．",
+      "statement_tex": "体 $\\F$ 上の有限次元線形空間 $V$ の作用素 $N:V\\to V$ と非負整数 $k$ をとる．$\\ker N^k=\\ker N^{k+1}$ ならすべての $l\\ge k$ で $\\ker N^l=\\ker N^k$ となることを示せ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 437,
         "last_line": 437
       },
@@ -3440,11 +3440,11 @@
       "title": "問 8.9",
       "title_origin": "number",
       "status": "exercise_unsolved",
-      "statement_tex": "$T$ の最小多項式が $(X-1)^2(X+1)$ の場合の一般固有空間への射影をBézout恒等式から求めよ（ $1+1\\ne0$ とする）．",
+      "statement_tex": "体 $\\F$ 上の有限次元線形空間 $V$ の線形作用素 $T:V\\to V$ をとる．$T$ の最小多項式が $(X-1)^2(X+1)$ の場合の一般固有空間への射影をBézout恒等式から求めよ（ $1+1\\ne0$ とする）．",
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 438,
         "last_line": 438
       },
@@ -3463,11 +3463,11 @@
       "title": "冪零鎖",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "冪零作用素 $N$ と整数 $s\\ge1$ に対し $N^sv=0$，$N^{s-1}v\\ne0$ となるとき $(N^{s-1}v,\\ldots,Nv,v)$ を長さ $s$ の鎖という．この列は独立である．実際 $\\sum_{j=0}^{s-1}a_jN^jv=0$ に非零係数があれば，最小の添字 $l$ に対し $N^{s-1-l}$ を作用させると $a_lN^{s-1}v=0$ となり矛盾する．この鎖の生成する不変部分空間における基底順序に対応する行列を $J_s(0)$ と書く（対角の一つ上が1，他は0）．$J_s(\\lambda)=\\lambda I+J_s(0)$ とする．",
+      "statement_tex": "体 $\\F$ 上の有限次元線形空間 $V$ 上の冪零作用素 $N:V\\to V$ と $v\\in V$，整数 $s\\ge1$ に対し $N^sv=0$，$N^{s-1}v\\ne0$ となるとき $(N^{s-1}v,\\ldots,Nv,v)$ を長さ $s$ の鎖という．この列は独立である．実際 $\\sum_{j=0}^{s-1}a_jN^jv=0$ に非零係数があれば，最小の添字 $l$ に対し $N^{s-1-l}$ を作用させると $a_lN^{s-1}v=0$ となり矛盾する．この鎖の生成する不変部分空間における基底順序に対応する行列を $J_s(0)$ と書く（対角の一つ上が1，他は0）．$J_s(\\lambda)=\\lambda I+J_s(0)$ とする．",
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 443,
         "last_line": 443
       },
@@ -3492,7 +3492,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 444,
         "last_line": 444,
         "evidence_last_line": 458
@@ -3519,7 +3519,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 459,
         "last_line": 459,
         "evidence_last_line": 476
@@ -3562,13 +3562,13 @@
       "title": "標準形と二つの多項式",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "各固有値のブロック長の総和が特性多項式の根の重複度，最大のブロック長が最小多項式の根の重複度である．",
+      "statement_tex": "複素有限次元線形空間 $V$ の作用素 $T:V\\to V$ のJordan標準形について，各固有値のブロック長の総和が特性多項式の根の重複度，最大のブロック長が最小多項式の根の重複度である．",
       "tex_labels": [
         "jpoly"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 477,
         "last_line": 477,
         "evidence_last_line": 489
@@ -3600,7 +3600,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 490,
         "last_line": 490,
         "evidence_last_line": 491
@@ -3625,7 +3625,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 497,
         "last_line": 497,
         "evidence_last_line": 498
@@ -3650,7 +3650,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 499,
         "last_line": 499
       },
@@ -3673,7 +3673,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 500,
         "last_line": 500
       },
@@ -3698,7 +3698,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 506,
         "last_line": 508
       },
@@ -3723,7 +3723,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 509,
         "last_line": 509,
         "evidence_last_line": 510
@@ -3748,7 +3748,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 511,
         "last_line": 511,
         "evidence_last_line": 512
@@ -3773,7 +3773,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 513,
         "last_line": 513
       },
@@ -3792,11 +3792,11 @@
       "title": "内積空間",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "写像 $\\ip{\\cdot}{\\cdot}:V\\times V\\to\\F$ が第一変数の線形性，$\\ip{x}{y}=\\overline{\\ip{y}{x}}$，$\\ip{x}{x}$ が非負実数であり， $\\ip{x}{x}=0\\Leftrightarrow x=0$ を満たすとき内積という．共役対称性から第二変数について共役線形となる．実の場合は共役を恒等写像とする．内積から $\\norm{x}=\\sqrt{\\ip{x}{x}}$ を定める．",
+      "statement_tex": "体 $\\F=\\R$ または $\\C$ 上の線形空間 $V$ をとる．写像 $\\ip{\\cdot}{\\cdot}:V\\times V\\to\\F$ が第一変数の線形性，$\\ip{x}{y}=\\overline{\\ip{y}{x}}$，$\\ip{x}{x}$ が非負実数であり， $\\ip{x}{x}=0\\Leftrightarrow x=0$ を満たすとき内積という．共役対称性から第二変数について共役線形となる．実の場合は共役を恒等写像とする．内積から $\\norm{x}=\\sqrt{\\ip{x}{x}}$ を定める．",
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 520,
         "last_line": 520
       },
@@ -3819,7 +3819,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 521,
         "last_line": 521
       },
@@ -3845,13 +3845,13 @@
       "title": "Cauchy–Schwarzの不等式",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$|\\ip{x}{y}|\\le\\norm{x}\\norm{y}$ であり，等号成立は $x,y$ が線形従属であることと同値である．",
+      "statement_tex": "実または複素の有限次元内積空間 $V$ の任意の $x,y\\in V$ に対し，$|\\ip{x}{y}|\\le\\norm{x}\\norm{y}$ であり，等号成立は $x,y$ が線形従属であることと同値である．",
       "tex_labels": [
         "cs"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 522,
         "last_line": 522,
         "evidence_last_line": 529
@@ -3872,13 +3872,13 @@
       "title": "ノルムと三角不等式",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$\\norm{ax}=|a|\\norm{x}$，$\\norm{x+y}\\le\\norm{x}+\\norm{y}$ が成り立つ．また $\\ip{x}{y}=0$ なら $\\norm{x+y}^2=\\norm{x}^2+\\norm{y}^2$．",
+      "statement_tex": "実または複素の有限次元内積空間 $V$ と $x,y\\in V,a\\in\\F$ をとる．$\\norm{ax}=|a|\\norm{x}$，$\\norm{x+y}\\le\\norm{x}+\\norm{y}$ が成り立つ．また $\\ip{x}{y}=0$ なら $\\norm{x+y}^2=\\norm{x}^2+\\norm{y}^2$．",
       "tex_labels": [
         "norm"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 530,
         "last_line": 530,
         "evidence_last_line": 531
@@ -3906,11 +3906,11 @@
       "title": "直交と正規直交基底",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "$\\ip{x}{y}=0$ のとき直交するという．$\\ip{e_i}{e_j}=\\delta_{ij}$ を満たす列を正規直交列といい，基底でもある場合は正規直交基底という．",
+      "statement_tex": "実または複素の有限次元内積空間 $V$ の $x,y\\in V$ について，$\\ip{x}{y}=0$ のとき直交するという．$\\ip{e_i}{e_j}=\\delta_{ij}$ を満たす列を正規直交列といい，基底でもある場合は正規直交基底という．",
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 532,
         "last_line": 532
       },
@@ -3929,13 +3929,13 @@
       "title": "Gram–Schmidtの直交化",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "独立列 $(v_1,\\ldots,v_m)$ に対し，各初めの $j$ 元の生成部分空間を保存する正規直交列が存在する．特に有限次元内積空間は正規直交基底をもつ．",
+      "statement_tex": "実または複素の有限次元内積空間 $V$ をとる．独立列 $(v_1,\\ldots,v_m)$ に対し，各初めの $j$ 元の生成部分空間を保存する正規直交列が存在する．特に有限次元内積空間は正規直交基底をもつ．",
       "tex_labels": [
         "gs"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 533,
         "last_line": 533,
         "evidence_last_line": 543
@@ -3958,13 +3958,13 @@
       "title": "正規直交座標",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "正規直交基底 $(e_i)$ に対して $x=\\sum_i\\ip{x}{e_i}e_i$，$\\norm{x}^2=\\sum_i|\\ip{x}{e_i}|^2$．",
+      "statement_tex": "実または複素の有限次元内積空間 $V$ と $x\\in V$ をとる．正規直交基底 $(e_i)$ に対して $x=\\sum_i\\ip{x}{e_i}e_i$，$\\norm{x}^2=\\sum_i|\\ip{x}{e_i}|^2$．",
       "tex_labels": [
         "oncoord"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 544,
         "last_line": 544,
         "evidence_last_line": 545
@@ -3989,7 +3989,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 546,
         "last_line": 546,
         "evidence_last_line": 547
@@ -4010,11 +4010,11 @@
       "title": "問 10.9",
       "title_origin": "number",
       "status": "exercise_unsolved",
-      "statement_tex": "$\\norm{x+y}^2+\\norm{x-y}^2=2\\norm{x}^2+2\\norm{y}^2$ を示せ．",
+      "statement_tex": "実または複素の有限次元内積空間 $V$ と $x,y\\in V$ をとる．$\\norm{x+y}^2+\\norm{x-y}^2=2\\norm{x}^2+2\\norm{y}^2$ を示せ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 548,
         "last_line": 548
       },
@@ -4033,11 +4033,11 @@
       "title": "問 10.10",
       "title_origin": "number",
       "status": "exercise_unsolved",
-      "statement_tex": "正規直交列の線形独立性を示せ．",
+      "statement_tex": "実または複素の有限次元内積空間 $V$ の正規直交列の線形独立性を示せ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 549,
         "last_line": 549
       },
@@ -4062,7 +4062,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 555,
         "last_line": 562,
         "evidence_last_line": 563
@@ -4087,7 +4087,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 564,
         "last_line": 564
       },
@@ -4106,11 +4106,11 @@
       "title": "直交補空間",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "部分空間 $U\\subset V$ に対し $U^\\perp=\\{x:\\ip{x}{u}=0\\ (u\\in U)\\}$ と定める．",
+      "statement_tex": "実または複素の有限次元内積空間 $V$ をとる．部分空間 $U\\subset V$ に対し $U^\\perp=\\{x:\\ip{x}{u}=0\\ (u\\in U)\\}$ と定める．",
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 570,
         "last_line": 570
       },
@@ -4129,13 +4129,13 @@
       "title": "直交分解",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "部分空間 $U$ に対して $V=U\\oplus U^\\perp$ である．$U$ の正規直交基底 $(e_i)$ を用い $P_Ux=\\sum_i\\ip{x}{e_i}e_i$ とおけば $x-P_Ux\\in U^\\perp$ である．",
+      "statement_tex": "実または複素の有限次元内積空間 $V$ をとる．部分空間 $U$ に対して $V=U\\oplus U^\\perp$ である．$U$ の正規直交基底 $(e_i)$ を用い $P_Ux=\\sum_i\\ip{x}{e_i}e_i$ とおけば $x-P_Ux\\in U^\\perp$ である．",
       "tex_labels": [
         "orthdec"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 571,
         "last_line": 571,
         "evidence_last_line": 578
@@ -4169,7 +4169,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 579,
         "last_line": 579
       },
@@ -4195,13 +4195,13 @@
       "title": "直交射影の基本性質",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$P_U$ は線形で $P_U^2=P_U$，$\\im P_U=U$，$\\ker P_U=U^\\perp$．さらに $\\norm{P_Ux}\\le\\norm{x}$ である．",
+      "statement_tex": "実または複素の有限次元内積空間 $V$ の部分空間 $U$ への直交射影を作用素 $P_U:V\\to V$ とみなす．$P_U$ は線形で $P_U^2=P_U$，$\\im P_U=U$，$\\ker P_U=U^\\perp$．さらに $\\norm{P_Ux}\\le\\norm{x}$ である．",
       "tex_labels": [
         "projprop"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 580,
         "last_line": 580,
         "evidence_last_line": 581
@@ -4229,13 +4229,13 @@
       "title": "最良近似",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "任意の $x\\in V$ に対し $\\norm{x-u}$ を $u\\in U$ で最小にする点はただ一つ存在し，$u=P_Ux$ である．",
+      "statement_tex": "実または複素の有限次元内積空間 $V$ の部分空間 $U$ をとる．任意の $x\\in V$ に対し $\\norm{x-u}$ を $u\\in U$ で最小にする点はただ一つ存在し，$u=P_Ux$ である．",
       "tex_labels": [
         "best"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 582,
         "last_line": 582,
         "evidence_last_line": 585
@@ -4256,13 +4256,13 @@
       "title": "有限次元Riesz表現",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "任意の $f\\in V^*$ に対し $f(x)=\\ip{x}{y}$ を満たす $y\\in V$ がただ一つ存在する．$y\\mapsto\\ip{\\cdot}{y}$ は全単射であり，実の場合は線形，複素の場合は共役線形である．",
+      "statement_tex": "実または複素の有限次元内積空間 $V$ について，任意の $f\\in V^*$ に対し $f(x)=\\ip{x}{y}$ を満たす $y\\in V$ がただ一つ存在する．$y\\mapsto\\ip{\\cdot}{y}$ は全単射であり，実の場合は線形，複素の場合は共役線形である．",
       "tex_labels": [
         "riesz"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 591,
         "last_line": 591,
         "evidence_last_line": 598
@@ -4287,7 +4287,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 599,
         "last_line": 599,
         "evidence_last_line": 600
@@ -4315,11 +4315,11 @@
       "title": "問 11.8",
       "title_origin": "number",
       "status": "exercise_unsolved",
-      "statement_tex": "$(U^\\perp)^\\perp=U$ を示せ．",
+      "statement_tex": "実または複素の有限次元内積空間 $V$ の部分空間 $U$ について，$(U^\\perp)^\\perp=U$ を示せ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 601,
         "last_line": 601
       },
@@ -4338,11 +4338,11 @@
       "title": "問 11.9",
       "title_origin": "number",
       "status": "exercise_unsolved",
-      "statement_tex": "$U\\subset W$ なら $P_UP_W=P_WP_U=P_U$ であることを示せ．",
+      "statement_tex": "実または複素の有限次元内積空間 $V$ の部分空間 $U,W$ をとる．$U\\subset W$ なら $P_UP_W=P_WP_U=P_U$ であることを示せ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 602,
         "last_line": 602
       },
@@ -4365,7 +4365,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 607,
         "last_line": 607
       },
@@ -4384,13 +4384,13 @@
       "title": "随伴の存在・行列表示",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "随伴は一意に存在し線形である．正規直交基底に関する $T$ の行列が $A$ なら随伴の行列は $A^\\dagger=\\overline A^{\\mathsf t}$ である．",
+      "statement_tex": "同じ体 $\\F=\\R$ または $\\C$ 上の有限次元内積空間 $V,W$ と線形写像 $T:V\\to W$ をとる．随伴は一意に存在し線形である．正規直交基底に関する $T$ の行列が $A$ なら随伴の行列は $A^\\dagger=\\overline A^{\\mathsf t}$ である．",
       "tex_labels": [
         "adj"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 608,
         "last_line": 608,
         "evidence_last_line": 609
@@ -4399,7 +4399,7 @@
         "riesz"
       ],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "各 $y$ に対し $x\\mapsto\\ip{Tx}{y}$ は線形汎関数なので定理\\ref{riesz}で一意の $T^\\dagger y$ が定まる．$x\\in V$，$y,z\\in W$，$a,b\\in\\F$ に対し $\\ip{Tx}{ay+bz}=\\bar a\\ip{x}{T^\\dagger y}+\\bar b\\ip{x}{T^\\dagger z}=\\ip{x}{aT^\\dagger y+bT^\\dagger z}$ である．一意性により $T^\\dagger(ay+bz)=aT^\\dagger y+bT^\\dagger z$ となる．正規直交基底 $e_j,f_i$ で $\\ip{Te_j}{f_i}=a_{ij}=\\ip{e_j}{T^\\dagger f_i}$ を比較すると随伴の第 $j,i$ 成分は $\\bar a_{ij}$ である．",
+      "proof_or_solution_tex": "各 $y\\in W$ に対し $x\\mapsto\\ip{Tx}{y}$ は線形汎関数なので定理\\ref{riesz}で一意の $T^\\dagger y$ が定まる．$x\\in V$，$y,z\\in W$，$a,b\\in\\F$ に対し $\\ip{Tx}{ay+bz}=\\bar a\\ip{x}{T^\\dagger y}+\\bar b\\ip{x}{T^\\dagger z}=\\ip{x}{aT^\\dagger y+bT^\\dagger z}$ である．一意性により $T^\\dagger(ay+bz)=aT^\\dagger y+bT^\\dagger z$ となる．正規直交基底 $e_j,f_i$ で $\\ip{Te_j}{f_i}=a_{ij}=\\ip{e_j}{T^\\dagger f_i}$ を比較すると随伴の第 $j,i$ 成分は $\\bar a_{ij}$ である．",
       "explicit_refs": [
         {
           "label": "riesz",
@@ -4418,20 +4418,20 @@
       "title": "随伴の演算法則",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$(ST)^\\dagger=T^\\dagger S^\\dagger$，$(T^\\dagger)^\\dagger=T$，$(aT+bR)^\\dagger=\\bar a T^\\dagger+\\bar b R^\\dagger$．",
+      "statement_tex": "同じ体 $\\F=\\R$ または $\\C$ 上の有限次元内積空間 $V,W$ と同じ体上の有限次元内積空間 $Z$，線形写像 $T,R:V\\to W,S:W\\to Z$，$a,b\\in\\F$ をとる．$(ST)^\\dagger=T^\\dagger S^\\dagger$，$(T^\\dagger)^\\dagger=T$，$(aT+bR)^\\dagger=\\bar a T^\\dagger+\\bar b R^\\dagger$．",
       "tex_labels": [
         "adjcalc"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 610,
         "last_line": 610,
         "evidence_last_line": 627
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "随伴の定義から，任意の適切な $x,z$ に対して\n\\[\n\\ip{STx}{z}=\\ip{Tx}{S^\\dagger z}=\\ip{x}{T^\\dagger S^\\dagger z}\n\\]\nとなるので，一意性により $(ST)^\\dagger=T^\\dagger S^\\dagger$ である．\nまた共役対称性を用いれば\n\\[\n\\ip{T^\\dagger y}{x}=\\overline{\\ip{x}{T^\\dagger y}}\n=\\overline{\\ip{Tx}{y}}=\\ip{y}{Tx}\n\\]\nであり，$T$ は $T^\\dagger$ の随伴である．最後に\n\\[\n\\ip{(aT+bR)x}{y}\n=a\\ip{x}{T^\\dagger y}+b\\ip{x}{R^\\dagger y}\n=\\ip{x}{(\\bar aT^\\dagger+\\bar bR^\\dagger)y}\n\\]\nだから，随伴をとる操作は複素数について共役線形である．実数体では共役は恒等となる．",
+      "proof_or_solution_tex": "随伴の定義から，任意の $x\\in V,z\\in Z$ に対して\n\\[\n\\ip{STx}{z}=\\ip{Tx}{S^\\dagger z}=\\ip{x}{T^\\dagger S^\\dagger z}\n\\]\nとなるので，一意性により $(ST)^\\dagger=T^\\dagger S^\\dagger$ である．\nまた共役対称性を用いれば\n\\[\n\\ip{T^\\dagger y}{x}=\\overline{\\ip{x}{T^\\dagger y}}\n=\\overline{\\ip{Tx}{y}}=\\ip{y}{Tx}\n\\]\nであり，$T$ は $T^\\dagger$ の随伴である．最後に\n\\[\n\\ip{(aT+bR)x}{y}\n=a\\ip{x}{T^\\dagger y}+b\\ip{x}{R^\\dagger y}\n=\\ip{x}{(\\bar aT^\\dagger+\\bar bR^\\dagger)y}\n\\]\nだから，随伴をとる操作は複素数について共役線形である．実数体では共役は恒等となる．",
       "explicit_refs": []
     },
     {
@@ -4445,13 +4445,13 @@
       "title": "随伴の核と像",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$\\ker T^\\dagger=(\\im T)^\\perp$，$\\im T^\\dagger=(\\ker T)^\\perp$．また $\\ker(T^\\dagger T)=\\ker T$．",
+      "statement_tex": "同じ体 $\\F=\\R$ または $\\C$ 上の有限次元内積空間 $V,W$ の間の線形写像 $T:V\\to W$ に対し，$\\ker T^\\dagger=(\\im T)^\\perp$，$\\im T^\\dagger=(\\ker T)^\\perp$．また $\\ker(T^\\dagger T)=\\ker T$．",
       "tex_labels": [
         "adjker"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 628,
         "last_line": 628,
         "evidence_last_line": 629
@@ -4461,7 +4461,7 @@
         "orthdec"
       ],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "$T^\\dagger y=0$ はすべての $x$ で $\\ip{Tx}{y}=0$ と同値である．第一式を $T^\\dagger$ に適用し命題\\ref{adjcalc}を用いると $\\ker T=(\\im T^\\dagger)^\\perp$ である．定理\\ref{orthdec}の直交分解から $(U^\\perp)^\\perp=U$ が従う（直交分解した元の $U^\\perp$ 成分は自己内積が0となる）ので第二式を得る．$T^\\dagger Tx=0$ なら $\\norm{Tx}^2=\\ip{T^\\dagger Tx}{x}=0$ より $Tx=0$，逆包含は明らかである．",
+      "proof_or_solution_tex": "$T^\\dagger y=0$ はすべての $x\\in V$ で $\\ip{Tx}{y}=0$ と同値である．第一式を $T^\\dagger$ に適用し命題\\ref{adjcalc}を用いると $\\ker T=(\\im T^\\dagger)^\\perp$ である．定理\\ref{orthdec}の直交分解から $(U^\\perp)^\\perp=U$ が従う（直交分解した元の $U^\\perp$ 成分は自己内積が0となる）ので第二式を得る．$T^\\dagger Tx=0$ なら $\\norm{Tx}^2=\\ip{T^\\dagger Tx}{x}=0$ より $Tx=0$，逆包含は明らかである．",
       "explicit_refs": [
         {
           "label": "adjcalc",
@@ -4484,11 +4484,11 @@
       "title": "自己随伴・正規・ユニタリ",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "作用素 $T$ について $T=T^\\dagger$ のとき自己随伴，$TT^\\dagger=T^\\dagger T$ のとき正規，$T^\\dagger T=TT^\\dagger=I$ のときユニタリという．実内積空間では最後のものを直交作用素ともいう．",
+      "statement_tex": "実または複素の有限次元内積空間 $V$ をとる．作用素 $T$ について $T=T^\\dagger$ のとき自己随伴，$TT^\\dagger=T^\\dagger T$ のとき正規，$T^\\dagger T=TT^\\dagger=I$ のときユニタリという．実内積空間では最後のものを直交作用素ともいう．",
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 630,
         "last_line": 630
       },
@@ -4507,13 +4507,13 @@
       "title": "ユニタリ作用素の特徴づけ",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "ユニタリ性は内積を保存することと同値であり，正規直交基底を正規直交基底に移すこととも同値である．",
+      "statement_tex": "実または複素の有限次元内積空間 $V$ の線形作用素 $T:V\\to V$ について，ユニタリ性は内積を保存することと同値であり，正規直交基底を正規直交基底に移すこととも同値である．",
       "tex_labels": [
         "unitary"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 631,
         "last_line": 631,
         "evidence_last_line": 632
@@ -4536,13 +4536,13 @@
       "title": "正規作用素のノルム等式",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$T$ が正規なら $\\norm{Tx}=\\norm{T^\\dagger x}$．$\\lambda\\in\\F$ について $T-\\lambda I$ も正規であり，$\\ker(T-\\lambda I)=\\ker(T^\\dagger-\\bar\\lambda I)$．",
+      "statement_tex": "実または複素の有限次元内積空間 $V$ の線形作用素 $T:V\\to V$ と $x\\in V$ をとる．$T$ が正規なら $\\norm{Tx}=\\norm{T^\\dagger x}$．$\\lambda\\in\\F$ について $T-\\lambda I$ も正規であり，$\\ker(T-\\lambda I)=\\ker(T^\\dagger-\\bar\\lambda I)$．",
       "tex_labels": [
         "normalnorm"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 633,
         "last_line": 633,
         "evidence_last_line": 642
@@ -4574,7 +4574,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 643,
         "last_line": 643,
         "evidence_last_line": 644
@@ -4595,13 +4595,13 @@
       "title": "一般の基底における随伴",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$V,W$ の任意の基底に関して内積が $\\ip{x}{y}_V=y^\\dagger G_Vx$，$\\ip{x}{y}_W=y^\\dagger G_Wx$ と表されるとき，$T$ の行列 $A$ に対する随伴の行列は $G_V^{-1}A^\\dagger G_W$ である．ただし $G_V,G_W$ は各内積のGram行列（成分は $G_{ij}=\\ip{e_j}{e_i}$）である．",
+      "statement_tex": "同じ体 $\\F=\\R$ または $\\C$ 上の有限次元内積空間 $V,W$ と線形写像 $T:V\\to W$ をとる．$V,W$ の任意の基底に関して内積が $\\ip{x}{y}_V=y^\\dagger G_Vx$，$\\ip{x}{y}_W=y^\\dagger G_Wx$ と表されるとき，$T$ の行列 $A$ に対する随伴の行列は $G_V^{-1}A^\\dagger G_W$ である．ただし $G_V,G_W$ は各内積のGram行列（成分は $G_{ij}=\\ip{e_j}{e_i}$）である．",
       "tex_labels": [
         "gramadj"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 645,
         "last_line": 645,
         "evidence_last_line": 646
@@ -4622,11 +4622,11 @@
       "title": "問 12.10",
       "title_origin": "number",
       "status": "exercise_unsolved",
-      "statement_tex": "直交射影が自己随伴であることを示せ．",
+      "statement_tex": "実または複素の有限次元内積空間 $V$ 上の直交射影が自己随伴であることを示せ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 647,
         "last_line": 647
       },
@@ -4645,11 +4645,11 @@
       "title": "問 12.11",
       "title_origin": "number",
       "status": "exercise_unsolved",
-      "statement_tex": "自己随伴な冪等作用素はその像への直交射影であることを示せ．",
+      "statement_tex": "実または複素の有限次元内積空間 $V$ 上の自己随伴な冪等作用素はその像への直交射影であることを示せ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 648,
         "last_line": 648
       },
@@ -4674,7 +4674,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 653,
         "last_line": 653,
         "evidence_last_line": 663
@@ -4723,7 +4723,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 664,
         "last_line": 664,
         "evidence_last_line": 670
@@ -4732,7 +4732,7 @@
         "ceig"
       ],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "次元について帰納法を行う．零次元では空基底でよい．$n>0$ とし，実内積空間の正規直交基底での自己随伴作用素の行列を $A$ とする．$A^{\\mathsf t}=A$ であり，これを $\\C^n$ 上の行列とみなすと $A^\\dagger=\\overline A^{\\mathsf t}=A$ である．系\\ref{ceig}により複素固有値 $\\lambda$ と非零の固有ベクトル $v$ が存在する．\n\\[\n\\lambda\\norm v^2=\\ip{Av}{v}=\\ip{v}{Av}=\\overline{\\ip{Av}{v}}\n\\]\nなので $\\ip{Av}{v}$ は実数であり，$\\norm v^2>0$ より $\\lambda\\in\\R$ である．$v=u+iw$ ($u,w\\in\\R^n$) と書けば，$A,\\lambda$ が実数であることから $Au=\\lambda u$，$Aw=\\lambda w$ が従う．$v\\ne0$ なので少なくとも一方は非零の実固有ベクトルである．これを規格化して $e$ とする．\n$x\\perp e$ なら $\\ip{Ax}{e}=\\ip{x}{Ae}=\\lambda\\ip{x}{e}=0$ なので実直交補空間 $M=e^\\perp$ は不変である．自己随伴の定義式を $M$ に制限すれば $A|_M$ も自己随伴である．$\\dim M=n-1$ より帰納法を適用し，$M$ の実正規直交固有基底に $e$ を加えて所望の基底を得る．逆に実正規直交基底で実対角行列なら転置で変わらないので，随伴の行列表示により自己随伴である．",
+      "proof_or_solution_tex": "次元 $n=\\dim V$ について帰納法を行う．零次元では空基底でよい．$n>0$ とし，実内積空間の正規直交基底での自己随伴作用素の行列を $A$ とする．$A^{\\mathsf t}=A$ であり，これを $\\C^n$ 上の行列とみなすと $A^\\dagger=\\overline A^{\\mathsf t}=A$ である．系\\ref{ceig}により複素固有値 $\\lambda$ と非零の固有ベクトル $v$ が存在する．\n\\[\n\\lambda\\norm v^2=\\ip{Av}{v}=\\ip{v}{Av}=\\overline{\\ip{Av}{v}}\n\\]\nなので $\\ip{Av}{v}$ は実数であり，$\\norm v^2>0$ より $\\lambda\\in\\R$ である．$v=u+iw$ ($u,w\\in\\R^n$) と書けば，$A,\\lambda$ が実数であることから $Au=\\lambda u$，$Aw=\\lambda w$ が従う．$v\\ne0$ なので少なくとも一方は非零の実固有ベクトルである．これを規格化して $e$ とする．\n$x\\perp e$ なら $\\ip{Ax}{e}=\\ip{x}{Ae}=\\lambda\\ip{x}{e}=0$ なので実直交補空間 $M=e^\\perp$ は不変である．自己随伴の定義式を $M$ に制限すれば $A|_M$ も自己随伴である．$\\dim M=n-1$ より帰納法を適用し，$M$ の実正規直交固有基底に $e$ を加えて所望の基底を得る．逆に実正規直交基底で実対角行列なら転置で変わらないので，随伴の行列表示により自己随伴である．",
       "explicit_refs": [
         {
           "label": "ceig",
@@ -4751,13 +4751,13 @@
       "title": "直交スペクトル分解",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "複素正規または実自己随伴な $T$ に対し，相異なる固有値の固有空間は互いに直交し，$T=\\sum_i\\lambda_i P_i$ と表せる．$P_i$ は固有空間への直交射影で，系\\ref{specproj}の多項式で表される．",
+      "statement_tex": "実または複素の有限次元内積空間 $V$ 上の作用素 $T:V\\to V$ をとる．複素正規または実自己随伴な $T$ に対し，相異なる固有値の固有空間は互いに直交し，$T=\\sum_i\\lambda_i P_i$ と表せる．$P_i$ は固有空間への直交射影で，系\\ref{specproj}の多項式で表される．",
       "tex_labels": [
         "orthspec"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 671,
         "last_line": 671,
         "evidence_last_line": 672
@@ -4790,11 +4790,11 @@
       "title": "正作用素",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "自己随伴作用素 $B$ について $\\ip{Bx}{x}$ は随伴性と共役対称性から実数である．これが全ての $x$ に対し非負であるとき正（半正定値）という．非零の $x$ で常に厳密な不等式なら正定値という．",
+      "statement_tex": "実または複素の有限次元内積空間 $V$ をとる．自己随伴作用素 $B$ について $\\ip{Bx}{x}$ は随伴性と共役対称性から実数である．これが全ての $x$ に対し非負であるとき正（半正定値）という．非零の $x$ で常に厳密な不等式なら正定値という．",
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 673,
         "last_line": 673
       },
@@ -4813,13 +4813,13 @@
       "title": "正作用素の固有値判定",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "自己随伴作用素が正であることと全固有値が非負であることは同値であり，正定値性は全固有値が正であることと同値である．特に $T^\\dagger T$ は正である．",
+      "statement_tex": "実または複素の有限次元内積空間 $V$ の自己随伴作用素 $B:V\\to V$ と線形作用素 $T:V\\to V$ をとる．自己随伴作用素が正であることと全固有値が非負であることは同値であり，正定値性は全固有値が正であることと同値である．特に $T^\\dagger T$ は正である．",
       "tex_labels": [
         "positive"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 674,
         "last_line": 674,
         "evidence_last_line": 675
@@ -4856,7 +4856,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 676,
         "last_line": 676,
         "evidence_last_line": 677
@@ -4881,7 +4881,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 678,
         "last_line": 678
       },
@@ -4904,7 +4904,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 679,
         "last_line": 679
       },
@@ -4923,13 +4923,13 @@
       "title": "正作用素の平方根",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "正作用素 $B$ に対し正作用素 $S$ で $S^2=B$ を満たすものがただ一つ存在する．これを $B^{1/2}$ と書く．",
+      "statement_tex": "実または複素の有限次元内積空間 $V$ をとる．正作用素 $B$ に対し正作用素 $S$ で $S^2=B$ を満たすものがただ一つ存在する．これを $B^{1/2}$ と書く．",
       "tex_labels": [
         "sqrt"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 684,
         "last_line": 684,
         "evidence_last_line": 685
@@ -4962,11 +4962,11 @@
       "title": "特異値",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "$T:V\\to W$ に対し $T^\\dagger T$ の固有値（重複を含む）の非負平方根を特異値という．以下では正のものを $\\sigma_1\\ge\\cdots\\ge\\sigma_r>0$ と並べ，必要に応じて零を補う．",
+      "statement_tex": "同じ体 $\\F=\\R$ または $\\C$ 上の有限次元内積空間 $V,W$ をとる．$T:V\\to W$ に対し $T^\\dagger T$ の固有値（重複を含む）の非負平方根を特異値という．以下では正のものを $\\sigma_1\\ge\\cdots\\ge\\sigma_r>0$ と並べ，必要に応じて零を補う．",
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 686,
         "last_line": 686
       },
@@ -4985,13 +4985,13 @@
       "title": "特異値分解",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$\\rank T=r$ とする．$V,W$ に正規直交基底 $(v_j),(u_i)$ が存在し，$Tv_j=\\sigma_j u_j$ ($1\\le j\\le r$)，$Tv_j=0$ ($j>r$) となる．従って，任意に固定した $V,W$ の正規直交基底に関する $T$ の行列 $A$ は $A=U\\Sigma V_0^\\dagger$ と分解できる．ここで $U,V_0$ はそれぞれ出力側・入力側のユニタリ行列，$\\Sigma$ は長方形対角行列で，第 $j,j$ 成分が $\\sigma_j$ ($j\\le r$)，他の成分は零である．",
+      "statement_tex": "同じ体 $\\F=\\R$ または $\\C$ 上の有限次元内積空間 $V,W$ と線形写像 $T:V\\to W$ をとる．$\\rank T=r$ とする．$V,W$ に正規直交基底 $(v_j),(u_i)$ が存在し，$Tv_j=\\sigma_j u_j$ ($1\\le j\\le r$)，$Tv_j=0$ ($j>r$) となる．従って，任意に固定した $V,W$ の正規直交基底に関する $T$ の行列 $A$ は $A=U\\Sigma V_0^\\dagger$ と分解できる．ここで $U,V_0$ はそれぞれ出力側・入力側のユニタリ行列，$\\Sigma$ は長方形対角行列で，第 $j,j$ 成分が $\\sigma_j$ ($j\\le r$)，他の成分は零である．",
       "tex_labels": [
         "svd"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 687,
         "last_line": 687,
         "evidence_last_line": 696
@@ -5029,13 +5029,13 @@
       "title": "作用素ノルム",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$\\|T\\|_{\\mathrm{op}}=\\sup_{\\norm x=1}\\norm{Tx}$ と定める（$V=0$ では0）．$T\\ne0$ なら $\\|T\\|_{\\mathrm{op}}=\\sigma_1$ であり，$T=0$ なら $\\|T\\|_{\\mathrm{op}}=0$ である．$V\\ne0$ の場合には上限は常に達成される．",
+      "statement_tex": "同じ体 $\\F=\\R$ または $\\C$ 上の有限次元内積空間 $V,W$ と線形写像 $T:V\\to W$ をとる．$\\|T\\|_{\\mathrm{op}}=\\sup_{\\norm x=1}\\norm{Tx}$ と定める（$V=0$ では0）．$T\\ne0$ なら $\\|T\\|_{\\mathrm{op}}=\\sigma_1$ であり，$T=0$ なら $\\|T\\|_{\\mathrm{op}}=0$ である．$V\\ne0$ の場合には上限は常に達成される．",
       "tex_labels": [
         "opnorm"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 697,
         "last_line": 697,
         "evidence_last_line": 698
@@ -5056,13 +5056,13 @@
       "title": "極分解",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$S=(T^\\dagger T)^{1/2}$ とすると $T=QS$ と書ける．$Q$ は $(\\ker T)^\\perp$ から $\\im T$ への等長同型で，$\\ker T$ 上で零となる線形写像として一意に定まる．特に $T:V\\to V$ が可逆なら $Q$ はユニタリである．",
+      "statement_tex": "同じ体 $\\F=\\R$ または $\\C$ 上の有限次元内積空間 $V,W$ と線形写像 $T:V\\to W$ をとる．$S=(T^\\dagger T)^{1/2}$ とすると $T=QS$ と書ける．$Q$ は $(\\ker T)^\\perp$ から $\\im T$ への等長同型で，$\\ker T$ 上で零となる線形写像として一意に定まる．特に $T:V\\to V$ が可逆なら $Q$ はユニタリである．",
       "tex_labels": [
         "polar"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 699,
         "last_line": 699,
         "evidence_last_line": 700
@@ -5071,7 +5071,7 @@
         "unitary"
       ],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "特異値分解の基底で $Qv_j=u_j$ ($j\\le r$)，$Qv_j=0$ ($j>r$) と定める．平方根 $S$ は $v_j$ に対して $\\sigma_j$ 倍（$j>r$ では0）なので $QS=T$．また $(\\ker T)^\\perp$ の基底 $(v_1,\\ldots,v_r)$ を $\\im T$ の正規直交基底 $(u_1,\\ldots,u_r)$ に移すため，$Q$ は両部分空間の間の等長同型である．$S$ は $(\\ker T)^\\perp$ 上可逆であるからその部分で $Q$ は一意に定まる．残りは零と指定されている．可逆の場合は正規直交基底を正規直交基底へ移すので命題\\ref{unitary}を適用する．",
+      "proof_or_solution_tex": "特異値分解の基底 $(v_j),(u_i)$ を用いて線形写像 $Q:V\\to W$ を $Qv_j=u_j$ ($j\\le r$)，$Qv_j=0$ ($j>r$) と定める．平方根 $S$ は $v_j$ に対して $\\sigma_j$ 倍（$j>r$ では0）なので $QS=T$．また $(\\ker T)^\\perp$ の基底 $(v_1,\\ldots,v_r)$ を $\\im T$ の正規直交基底 $(u_1,\\ldots,u_r)$ に移すため，$Q$ は両部分空間の間の等長同型である．$S$ は $(\\ker T)^\\perp$ 上可逆であるからその部分で $Q$ は一意に定まる．残りは零と指定されている．可逆の場合は正規直交基底を正規直交基底へ移すので命題\\ref{unitary}を適用する．",
       "explicit_refs": [
         {
           "label": "unitary",
@@ -5094,7 +5094,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 701,
         "last_line": 701,
         "evidence_last_line": 702
@@ -5119,7 +5119,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 703,
         "last_line": 703,
         "evidence_last_line": 704
@@ -5140,11 +5140,11 @@
       "title": "問 14.8",
       "title_origin": "number",
       "status": "exercise_unsolved",
-      "statement_tex": "$T$ と $T^\\dagger$ の正の特異値が重複度を含め一致することを示せ．",
+      "statement_tex": "同じ体 $\\F=\\R$ または $\\C$ 上の有限次元内積空間 $V,W$ と線形写像 $T:V\\to W$ をとる．$T$ と $T^\\dagger$ の正の特異値が重複度を含め一致することを示せ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 705,
         "last_line": 705
       },
@@ -5167,7 +5167,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 706,
         "last_line": 706
       },
@@ -5190,7 +5190,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 711,
         "last_line": 711
       },
@@ -5215,7 +5215,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 712,
         "last_line": 712,
         "evidence_last_line": 713
@@ -5252,7 +5252,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 714,
         "last_line": 714,
         "evidence_last_line": 715
@@ -5273,13 +5273,13 @@
       "title": "最小二乗法",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$T:V\\to W$，$b\\in W$ とする．$\\norm{Tx-b}$ を最小にする $x$ は存在し，その全体は正規方程式 $T^\\dagger Tx=T^\\dagger b$ の解集合に一致する．そのうちノルム最小の解は一意で，特異値分解により\n\\[x_0=\\sum_{j=1}^r\\frac{\\ip{b}{u_j}}{\\sigma_j}v_j\\]\nと与えられる．",
+      "statement_tex": "同じ体 $\\F=\\R$ または $\\C$ 上の有限次元内積空間 $V,W$ をとる．$T:V\\to W$，$b\\in W$ とする．$\\norm{Tx-b}$ を最小にする $x$ は存在し，その全体は正規方程式 $T^\\dagger Tx=T^\\dagger b$ の解集合に一致する．そのうちノルム最小の解は一意で，特異値分解により\n\\[x_0=\\sum_{j=1}^r\\frac{\\ip{b}{u_j}}{\\sigma_j}v_j\\]\nと与えられる．",
       "tex_labels": [
         "ls"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 716,
         "last_line": 718,
         "evidence_last_line": 732
@@ -5321,7 +5321,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 733,
         "last_line": 733,
         "evidence_last_line": 734
@@ -5342,11 +5342,11 @@
       "title": "Frobeniusノルム",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "$T:V\\to W$ に対し，$V$ の正規直交基底 $(e_j)$ を用いて $\\norm{T}_{\\mathrm F}=(\\sum_j\\norm{Te_j}^2)^{1/2}$ と定める．$V,W$ の正規直交基底に関する行列 $A=(a_{ij})$ では $\\norm{T}_{\\mathrm F}^2=\\sum_{i,j}|a_{ij}|^2$ である．",
+      "statement_tex": "同じ体 $\\F=\\R$ または $\\C$ 上の有限次元内積空間 $V,W$ をとる．$T:V\\to W$ に対し，$V$ の正規直交基底 $(e_j)$ を用いて $\\norm{T}_{\\mathrm F}=(\\sum_j\\norm{Te_j}^2)^{1/2}$ と定める．$V,W$ の正規直交基底に関する行列 $A=(a_{ij})$ では $\\norm{T}_{\\mathrm F}^2=\\sum_{i,j}|a_{ij}|^2$ である．",
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 735,
         "last_line": 735
       },
@@ -5365,13 +5365,13 @@
       "title": "Frobeniusノルムの不変性",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$\\norm{T}_{\\mathrm F}$ は正規直交基底によらず，$\\norm{T}_{\\mathrm F}^2=\\sum_{j=1}^r\\sigma_j^2$ である．また $\\norm{T}_{\\mathrm F}\\ge0$，$\\norm{T}_{\\mathrm F}=0\\Leftrightarrow T=0$，$\\norm{aT}_{\\mathrm F}=|a|\\norm{T}_{\\mathrm F}$，$\\norm{T+R}_{\\mathrm F}\\le\\norm{T}_{\\mathrm F}+\\norm{R}_{\\mathrm F}$ が成り立つ．",
+      "statement_tex": "同じ体 $\\F=\\R$ または $\\C$ 上の有限次元内積空間 $V,W$ と線形写像 $T,R:V\\to W$，$a\\in\\F$ をとる．$\\norm{T}_{\\mathrm F}$ は正規直交基底によらず，$\\norm{T}_{\\mathrm F}^2=\\sum_{j=1}^r\\sigma_j^2$ である．また $\\norm{T}_{\\mathrm F}\\ge0$，$\\norm{T}_{\\mathrm F}=0\\Leftrightarrow T=0$，$\\norm{aT}_{\\mathrm F}=|a|\\norm{T}_{\\mathrm F}$，$\\norm{T+R}_{\\mathrm F}\\le\\norm{T}_{\\mathrm F}+\\norm{R}_{\\mathrm F}$ が成り立つ．",
       "tex_labels": [
         "frobenius"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 736,
         "last_line": 736,
         "evidence_last_line": 737
@@ -5404,13 +5404,13 @@
       "title": "最良低階数近似",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "整数 $k\\ge0$ に対し，$T_kx=\\sum_{j=1}^{\\min(k,r)}\\sigma_j\\ip{x}{v_j}u_j$ とおく．$\\rank T_k\\le k$ である．$k<r$ のとき，階数 $k$ 以下の全ての線形写像 $B:V\\to W$ に対して\n\\[\\norm{T-B}_{\\mathrm{op}}\\ge\\sigma_{k+1},\\qquad \\norm{T-B}_{\\mathrm F}^2\\ge\\sum_{j>k}\\sigma_j^2 .\\]\n両不等式で $B=T_k$ のとき等号が成り立つ．$k\\ge r$ のときは $T_k=T$ であり，両誤差は0となる．",
+      "statement_tex": "同じ体 $\\F=\\R$ または $\\C$ 上の有限次元内積空間 $V,W$ と線形写像 $T:V\\to W$ に対し，特異値分解の定理の記号 $\\sigma_j,u_j,v_j,r$ を用いる．整数 $k\\ge0$ に対し，$T_kx=\\sum_{j=1}^{\\min(k,r)}\\sigma_j\\ip{x}{v_j}u_j$ とおく．$\\rank T_k\\le k$ である．$k<r$ のとき，階数 $k$ 以下の全ての線形写像 $B:V\\to W$ に対して\n\\[\\norm{T-B}_{\\mathrm{op}}\\ge\\sigma_{k+1},\\qquad \\norm{T-B}_{\\mathrm F}^2\\ge\\sum_{j>k}\\sigma_j^2 .\\]\n両不等式で $B=T_k$ のとき等号が成り立つ．$k\\ge r$ のときは $T_k=T$ であり，両誤差は0となる．",
       "tex_labels": [
         "ey"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 738,
         "last_line": 740,
         "evidence_last_line": 775
@@ -5457,7 +5457,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 776,
         "last_line": 776
       },
@@ -5476,11 +5476,11 @@
       "title": "問 15.10",
       "title_origin": "number",
       "status": "exercise_unsolved",
-      "statement_tex": "$T$ が単射のとき，最小二乗解を $(T^\\dagger T)^{-1}T^\\dagger b$ と書けることを示せ．",
+      "statement_tex": "同じ体 $\\F=\\R$ または $\\C$ 上の有限次元内積空間 $V,W$ と線形写像 $T:V\\to W$，$b\\in W$ をとる．$T$ が単射のとき，最小二乗解を $(T^\\dagger T)^{-1}T^\\dagger b$ と書けることを示せ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+        "blob_sha": "b5c33e171a5b36fd0d60056db8930120ecf958b1",
         "first_line": 777,
         "last_line": 777
       },
@@ -5630,5 +5630,145 @@
     "artifact_id": 16510147153,
     "notes": "取得したPDFの実測・全頁縮小目視・フォント全埋込・付属ログの未解決参照・欠字・Overfull/Underfullなしを確認。独立数学査読・Lean全対象検証・先行参照意味照合は未完了。"
   },
-  "total": 179
+  "total": 179,
+  "notation_revision": {
+    "date": "2026-12-13",
+    "previous_source_blob_sha": "0916406f999235bd1d7ae288bdf09c952096cb0c",
+    "scope": "全15回の主張一次点検と一部証明記号修正。番号維持。",
+    "edited_ids": [
+      "LIN2-D-1.1",
+      "LIN2-P-1.2",
+      "LIN2-T-1.3",
+      "LIN2-C-1.4",
+      "LIN2-D-1.6",
+      "LIN2-T-1.7",
+      "LIN2-Q-1.9",
+      "LIN2-D-1.11",
+      "LIN2-T-1.12",
+      "LIN2-P-1.13",
+      "LIN2-D-1.14",
+      "LIN2-P-1.15",
+      "LIN2-Q-1.16",
+      "LIN2-D-2.1",
+      "LIN2-P-2.2",
+      "LIN2-T-2.3",
+      "LIN2-D-2.4",
+      "LIN2-T-2.5",
+      "LIN2-T-2.6",
+      "LIN2-C-2.7",
+      "LIN2-T-2.8",
+      "LIN2-Q-2.10",
+      "LIN2-D-2.14",
+      "LIN2-P-2.15",
+      "LIN2-P-2.16",
+      "LIN2-T-2.19",
+      "LIN2-C-2.20",
+      "LIN2-P-2.21",
+      "LIN2-Q-2.24",
+      "LIN2-D-2.26",
+      "LIN2-P-2.27",
+      "LIN2-T-2.28",
+      "LIN2-P-2.29",
+      "LIN2-D-2.31",
+      "LIN2-P-2.32",
+      "LIN2-Q-2.33",
+      "LIN2-D-3.1",
+      "LIN2-P-3.2",
+      "LIN2-T-3.3",
+      "LIN2-C-3.4",
+      "LIN2-D-3.5",
+      "LIN2-P-3.6",
+      "LIN2-D-3.7",
+      "LIN2-P-3.8",
+      "LIN2-Q-3.11",
+      "LIN2-Q-3.12",
+      "LIN2-D-4.1",
+      "LIN2-D-4.2",
+      "LIN2-P-4.3",
+      "LIN2-P-4.4",
+      "LIN2-T-4.5",
+      "LIN2-C-4.6",
+      "LIN2-Q-4.10",
+      "LIN2-D-4.11",
+      "LIN2-D-6.1",
+      "LIN2-P-6.2",
+      "LIN2-C-6.5",
+      "LIN2-C-6.9",
+      "LIN2-D-7.1",
+      "LIN2-T-7.2",
+      "LIN2-C-7.3",
+      "LIN2-Q-7.6",
+      "LIN2-D-8.1",
+      "LIN2-T-8.2",
+      "LIN2-T-8.3",
+      "LIN2-D-8.4",
+      "LIN2-Q-8.8",
+      "LIN2-Q-8.9",
+      "LIN2-D-9.1",
+      "LIN2-C-9.4",
+      "LIN2-D-10.1",
+      "LIN2-T-10.3",
+      "LIN2-C-10.4",
+      "LIN2-D-10.5",
+      "LIN2-T-10.6",
+      "LIN2-C-10.7",
+      "LIN2-Q-10.9",
+      "LIN2-Q-10.10",
+      "LIN2-D-11.1",
+      "LIN2-T-11.2",
+      "LIN2-P-11.4",
+      "LIN2-T-11.5",
+      "LIN2-T-11.6",
+      "LIN2-Q-11.8",
+      "LIN2-Q-11.9",
+      "LIN2-T-12.2",
+      "LIN2-P-12.3",
+      "LIN2-T-12.4",
+      "LIN2-D-12.5",
+      "LIN2-P-12.6",
+      "LIN2-P-12.7",
+      "LIN2-P-12.9",
+      "LIN2-Q-12.10",
+      "LIN2-Q-12.11",
+      "LIN2-C-13.3",
+      "LIN2-D-13.4",
+      "LIN2-P-13.5",
+      "LIN2-T-14.1",
+      "LIN2-D-14.2",
+      "LIN2-T-14.3",
+      "LIN2-C-14.4",
+      "LIN2-T-14.5",
+      "LIN2-Q-14.8",
+      "LIN2-T-15.4",
+      "LIN2-D-15.6",
+      "LIN2-P-15.7",
+      "LIN2-T-15.8",
+      "LIN2-Q-15.10"
+    ],
+    "proof_edited_ids": [
+      "LIN2-P-1.2",
+      "LIN2-W-1.5",
+      "LIN2-T-1.7",
+      "LIN2-T-1.12",
+      "LIN2-P-1.13",
+      "LIN2-T-2.17",
+      "LIN2-P-2.22",
+      "LIN2-P-3.2",
+      "LIN2-T-3.3",
+      "LIN2-T-4.5",
+      "LIN2-P-5.1",
+      "LIN2-T-6.3",
+      "LIN2-T-6.4",
+      "LIN2-T-8.3",
+      "LIN2-T-12.2",
+      "LIN2-P-12.3",
+      "LIN2-T-12.4",
+      "LIN2-T-13.2",
+      "LIN2-T-14.5"
+    ],
+    "proof_review": "partial; selected proof edits; full proof review pending",
+    "skipped": [],
+    "pdf_status": "pending; old published PDF retained",
+    "commit": "0c8c9e897840c50f53e0cdece1b11c5fc778dc2a"
+  }
 }
