@@ -1,0 +1,43 @@
+\lecture{自由変数と捕獲を避ける代入}
+\statement{定義}{（自由変数）}項の変数集合 $\operatorname{Var}(t)$ は変数の出現全体とする．論理式 $A$ の自由変数集合 $\operatorname{FV}(A)$ を次で定める．
+\begin{align*}
+ \operatorname{FV}(s=t)&=\operatorname{Var}(s)\cup\operatorname{Var}(t),\\
+ \operatorname{FV}(R(t_1,\ldots,t_n))&=\bigcup_i\operatorname{Var}(t_i),\\
+ \operatorname{FV}(\bot)&=\varnothing,\\
+ \operatorname{FV}(A\to B)&=\operatorname{FV}(A)\cup\operatorname{FV}(B),\\
+ \operatorname{FV}(\forall x A)&=\operatorname{FV}(A)\setminus\{x\}.
+\end{align*}
+自由変数を持たない論理式を文という．同じ名前の変数が一つの式の中で自由な出現と束縛された出現の両方を持つことがある．
+\statement{例題}{（出現位置の区別）}$A=(P(x)\to\forall x\,R(x,y))$ の自由変数集合を求めよ．
+\solutionhead 最初の $x$ は自由であるが $R$ の第一引数の $x$ は束縛されている．従って $\operatorname{FV}(A)=\{x,y\}$．$\forall x A$ の自由変数は $y$ のみであり，$\forall y\forall x A$ は文となる．\proofend
+\statement{定義}{（項への同時代入）}写像 $\sigma:V\to\operatorname{Term}(L)$ に対して
+\[
+ x[\sigma]=\sigma(x),\quad
+ f(t_1,\ldots,t_n)[\sigma]=f(t_1[\sigma],\ldots,t_n[\sigma])
+\]
+と定める．$x$ のみを $s$ に置き換える代入を $t[s/x]$ と書く．代入した項の内部に同じ代入を再度施さない．
+\statement{命題}{（項代入の合成）}$(\tau*\sigma)(x)=\sigma(x)[\tau]$ とおけば $(t[\sigma])[\tau]=t[\tau*\sigma]$．
+\proofhead 変数では両辺とも $\sigma(x)[\tau]$ である．関数項の場合には両辺の根が同じ関数記号であり，各引数について帰納法の仮定が成立する．\proofend
+\statement{例題}{（同時代入と逐次代入）}$t=f(x,y)$ とし $\sigma(x)=y,\sigma(y)=x$ とする．
+\solutionhead $t[\sigma]=f(y,x)$ だが，先に $x$ を $y$ に，次に $y$ を $x$ に置換すると $f(x,x)$ を得る．同時代入は元の変数の出現を一斉に置き換える操作である．\proofend
+\statement{定義}{（自由代入可能性）}項 $t$ が式 $A$ の変数 $x$ に自由代入可能であるとは，$A$ 内の $x$ の自由出現に至る経路に $\operatorname{Var}(t)$ の元を束縛する量化子が存在しないことをいう．このとき $A[t/x]$ は $x$ の自由出現を全て $t$ で置換した式である．
+\statement{例題}{（変数捕獲）}$A=\forall y\,R(x,y)$ に $y$ を $x$ の代わりに素朴に代入すると $\forall y\,R(y,y)$ となる．
+\solutionhead 自由であるべき $y$ が量化子に捕獲された．例えば $R$ を等号として解釈すると二元以上の領域で元の式はどの $x$ に対しても偽だが，素朴な置換後の式は真である．正しくは束縛変数 $y$ を新しい $z$ に変え，$\forall z R(y,z)$ とする．\proofend
+\statement{定義}{（束縛変数の改名と $\alpha$ 同値）}量化式 $\forall y B$ を，$B$ に出現しない変数 $z$ により $\forall z B[z/y]$ に置き換える操作を束縛変数の改名という．部分式に対する改名とその逆を有限回繰り返して得られる関係を $\alpha$ 同値とする．
+\statement{命題}{（捕獲回避代入の存在）}任意の $A,x,t$ に対し $A$ と $\alpha$ 同値で $t$ が $x$ に自由代入可能な式 $A'$ が存在する．得られる $A'[t/x]$ の $\alpha$ 同値類は選択に依存しない．
+\proofhead $A$ に現れる変数および $\operatorname{Var}(t)\cup\{x\}$ は有限である．束縛子を外側から順に走査し，各束縛子の名前をこれらの有限集合および先に選んだ名前に含まれない新しい名前へ変える．全束縛子を相異なる名前にすれば捕獲は起こらない．
+二つの改名結果を比較する．元の構文木における各変数出現が自由か，またはどの量化子の頂点に対応するかは改名で変わらない．二つの式に出現しない相異なる新しい名前を各量化子の位置ごとに割り当て，両方の束縛子を共通の名前へ改名する．結果は同じ構文木とラベルを持つ．代入後も新たに挿入された項の変数は自由であるから同じ議論が適用できる．以後，式の捕獲回避代入はこの同値類を表す．\proofend
+\statement{命題}{（自由変数の代入公式）}
+\[
+ \operatorname{FV}(A[t/x])=
+ \begin{cases}
+ (\operatorname{FV}(A)\setminus\{x\})\cup\operatorname{Var}(t)&x\in\operatorname{FV}(A),\\
+ \operatorname{FV}(A)&x\notin\operatorname{FV}(A).
+ \end{cases}
+\]
+\proofhead 全束縛子を $x$ と $t$ の変数から離してよい．代入は自由な $x$ の葉だけを $t$ の構文木で置き換える．そのような葉が一つでもあれば $\operatorname{Var}(t)$ の全てが新たに自由出現し，存在しなければ自由出現は変わらない．\proofend
+\statement{例題}{（閉項代入）}閉項は任意の式の任意の変数に自由代入可能である．
+\solutionhead 捕獲され得る変数がない．式 $A$ の自由変数が $x_1,\ldots,x_n$ に含まれ，閉項 $t_i$ をそれぞれ同時代入すれば文を得る．この性質を項モデルで用いる．\proofend
+\statement{問}{}$\forall y(P(x,y)\to\exists x Q(x,y,z))$ の自由変数集合を求めよ．
+\statement{問}{}$\forall y\exists z\,R(x,y,z)$ に $f(y,z)$ を $x$ の代わりに捕獲を避けて代入せよ．
+\statement{問}{}項代入の合成公式から $\tau*(\sigma*\rho)=(\tau*\sigma)*\rho$ を示せ．

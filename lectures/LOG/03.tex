@@ -1,0 +1,43 @@
+\lecture{形式的証明と自然演繹}
+前回の $\Gamma\models A$ は全ての評価を調べる意味論的な関係である．これとは独立に，論理式の有限の木に関する関係を導入する．記号 $\vdash$ はこの形式体系内での導出を表す．
+\statement{定義}{（自然演繹による導出）}$\Gamma\subset\mathsf{Form}$ と $A\in\mathsf{Form}$ に対して，次の規則を有限回適用して得られる木を $\Gamma\vdash A$ の導出という．
+\[
+ \frac{A\in\Gamma}{\Gamma\vdash A}\ (\mathrm{Hyp})
+ \qquad
+ \frac{\Gamma\cup\{A\}\vdash B}{\Gamma\vdash A\to B}\ (\to I)
+\]
+\[
+ \frac{\Gamma\vdash A\to B\quad\Gamma\vdash A}{\Gamma\vdash B}\ (\to E)
+ \qquad
+ \frac{\Gamma\vdash\bot}{\Gamma\vdash A}\ (\bot E)
+ \qquad
+ \frac{\Gamma\cup\{\neg A\}\vdash\bot}{\Gamma\vdash A}\ (\mathrm{RAA}).
+\]
+最後の規則は古典的背理法である．$\Gamma$ は無限集合でもよいが，導出木の頂点数は有限とする．$\Gamma,A$ は $\Gamma\cup\{A\}$ の略記とする．
+\statement{例題}{（含意の合成）}$\vdash(p\to q)\to((q\to r)\to(p\to r))$ を示す．
+\solutionhead $\Delta=\{p\to q,q\to r,p\}$ と置けば，まず次の木が得られる．
+\[
+ \frac{
+   \dfrac{\Delta\vdash q\to r\qquad
+     \dfrac{\Delta\vdash p\to q\quad\Delta\vdash p}{\Delta\vdash q}\ (\to E)}
+     {\Delta\vdash r}\ (\to E)}
+ {\{p\to q,q\to r\}\vdash p\to r}\ (\to I)
+\]
+最上段の三つの仮定はHypである．さらに二回 $\to I$ を使い，順に $q\to r,p\to q$ を仮定から除けば結論を得る．\proofend
+\statement{命題}{（弱化）}$\Gamma\subset\Delta$ かつ $\Gamma\vdash A$ なら $\Delta\vdash A$．
+\proofhead 導出木の高さについて帰納する．Hypは $\Gamma\subset\Delta$ により成立する．$\to I$ の場合，前提の仮定集合 $\Gamma,B$ は $\Delta,B$ に含まれるので帰納法の仮定から $\Delta,B\vdash C$ を得て同じ規則を適用する．RAAも $\neg A$ を追加して同様に処理する．残る二規則では全前提に帰納法の仮定を適用し，最後の規則を再適用する．\proofend
+\statement{命題}{（導出の有限性）}$\Gamma\vdash A$ ならある有限集合 $\Gamma_0\subset\Gamma$ に対し $\Gamma_0\vdash A$．
+\proofhead 導出木の高さについて帰納する．Hypでは $\Gamma_0=\{A\}$ でよい．$\to E$ では二つの前提の有限部分集合の和を取り，弱化して規則を適用する．$\bot E$ では前提の有限集合をそのまま用いる．$\to I$ の前提から有限集合 $\Delta\subset\Gamma,B$ を得たなら $\Gamma_0=\Delta\setminus\{B\}$ として $\Gamma_0,B\vdash C$ を弱化により得る．RAAも同様に $\neg A$ を除く．\proofend
+\statement{命題}{（演繹定理）}$\Gamma,A\vdash B$ と $\Gamma\vdash A\to B$ は同値である．
+\proofhead 順方向は $\to I$．逆方向は弱化して $\Gamma,A\vdash A\to B$ とHypによる $\Gamma,A\vdash A$ を組み合わせ，$\to E$ を用いる．\proofend
+\statement{命題}{（導出の合成）}$\Gamma\vdash A$ かつ $\Gamma,A\vdash B$ なら $\Gamma\vdash B$．
+\proofhead 後者に演繹定理を使えば $\Gamma\vdash A\to B$ である．前者と $\to E$ を組み合わせればよい．\proofend
+\statement{系}{（否定の規則）}$\Gamma,A\vdash\bot$ なら $\Gamma\vdash\neg A$．また $\Gamma\vdash A$ かつ $\Gamma\vdash\neg A$ なら $\Gamma\vdash\bot$．
+\proofhead $\neg A=A\to\bot$ なので，それぞれ $\to I,\to E$ そのものである．\proofend
+\statement{命題}{（古典的な場合分け）}$\Gamma,A\vdash B$ かつ $\Gamma,\neg A\vdash B$ なら $\Gamma\vdash B$．
+\proofhead $\Delta=\Gamma,\neg B$ とおく．弱化より $\Delta,A\vdash B$ なので $\Delta,A\vdash\bot$．従って否定の規則から $\Delta\vdash\neg A$．一方 $\Delta,\neg A\vdash B$ であるから導出の合成で $\Delta\vdash B$．$\neg B$ と合わせて $\Delta\vdash\bot$ となり，RAAにより $\Gamma\vdash B$ を得る．\proofend
+\statement{例題}{（排中律と二重否定除去）}$\vdash A\lor\neg A$ および $\vdash\neg\neg A\to A$ を示す．
+\solutionhead 略記から $A\lor\neg A$ は $(\neg A)\to(\neg A)$ なので Hyp と $\to I$ により導出できる．一方 $\{\neg\neg A,\neg A\}\vdash\bot$ は $\to E$ による．RAAにより $\{\neg\neg A\}\vdash A$，さらに $\to I$ を適用すればよい．前者の略記による導出と，後者の古典的規則の使用を区別する．\proofend
+\statement{問}{}$\{A\to B,\neg B\}\vdash\neg A$ を示せ．
+\statement{問}{}$\vdash A\to(B\to A)$ の導出木を描け．
+\statement{問}{}$\vdash((A\to B)\to A)\to A$ をRAAを用いて示せ．

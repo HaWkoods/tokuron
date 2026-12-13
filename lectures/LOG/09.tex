@@ -1,0 +1,86 @@
+\lecture{理論・モデル・意味論的帰結}
+\statement{定義}{（理論とモデル）}$L$ 文の集合 $T$ を $L$ 理論と呼ぶ．全ての $A\in T$ を満たす構造 $\mathcal M$ を $T$ のモデルと呼び，$\mathcal M\models T$ と書く．モデルが存在する理論は充足可能である．文 $A$ に対し $T\models A$ とは全ての $T$ のモデルが $A$ を満たすことをいう．全構造で真となる文を妥当式という．
+\statement{例題}{（順序の理論）}言語 $L=\{\le\}$ に対して
+\begin{align*}
+ &\forall x(x\le x),\\
+ &\forall x\forall y((x\le y\land y\le x)\to x=y),\\
+ &\forall x\forall y\forall z((x\le y\land y\le z)\to x\le z)
+\end{align*}
+からなる理論を考える．
+\solutionhead モデルは非空の半順序集合である．$\forall x\forall y(x\le y\lor y\le x)$ を加えると全順序集合の理論を得る．二元集合の等号関係は前者のモデルだが後者のモデルではない．\proofend
+\statement{命題}{（反例による帰結の特徴付け）}$T\models A$ と $T\cup\{\neg A\}$ が充足不能であることは同値である．また $T\cup\{A\}\models B$ と $T\models A\to B$ は同値である．
+\proofhead 第一の両条件の否定は $T$ を満たすが $A$ を満たさない構造の存在である．第二では $T$ のモデルで $A$ が真，$B$ が偽となることが共通の反例条件である．\proofend
+\statement{定義}{（意味論的閉包）}$\operatorname{Cn}(T)=\{A:A\text{ は }L\text{ 文},\ T\models A\}$ と定める．
+\statement{命題}{（閉包の性質）}$T\subset\operatorname{Cn}(T)$，$T\subset S$ なら $\operatorname{Cn}(T)\subset\operatorname{Cn}(S)$，また $\operatorname{Cn}(\operatorname{Cn}(T))=\operatorname{Cn}(T)$．
+\proofhead 第一は定義．第二は $S$ のモデルが $T$ のモデルであることによる．$T$ のモデルはその全帰結を満たし，逆は第一の包含関係による．両理論は同じモデルを持つので第三の等式を得る．\proofend
+\statement{定義}{（構造の同型）}$L$ 構造 $\mathcal M,\mathcal N$ の同型とは全単射 $h:M\to N$ であって
+\[
+ h(f^{\mathcal M}(\boldsymbol a))=f^{\mathcal N}(h(\boldsymbol a)),\qquad
+ \boldsymbol a\in R^{\mathcal M}\iff h(\boldsymbol a)\in R^{\mathcal N}
+\]
+を全記号と適切な長さの組 $\boldsymbol a$ について満たすものである．特に定数について $h(c^{\mathcal M})=c^{\mathcal N}$ を要求する．
+\statement{定理}{（同型による真理の保存）}$h:\mathcal M\to\mathcal N$ が同型なら任意の式と割当てについて
+\[
+ \mathcal M,a\models A\iff\mathcal N,h\circ a\models A.
+\]
+\proofhead 項に関する構造帰納法から $h(t^{\mathcal M}[a])=t^{\mathcal N}[h\circ a]$ を得る．変数では明らかで関数項では同型の関数保存性を各引数の値に適用する．等号原子式では $h$ の単射性，関係原子式では関係の保存・反映性により充足が一致する．$\bot$ と含意は再帰定義による．全称量化では
+\[
+ h\circ(a[x\mapsto d])=(h\circ a)[x\mapsto h(d)]
+\]
+であり，$h$ の全射性により $d$ を $M$ 全体に動かすと $h(d)$ は $N$ 全体を動く．帰納法の仮定を用いれば量化後の真偽も一致する．\proofend
+\statement{定義}{（言語の拡大と還元）}$L\subset L'$ は各項数の記号集合が包含されることをいう．$L'$ 構造 $\mathcal N$ から $L'\setminus L$ の解釈を忘れた構造を還元 $\mathcal N|_L$ と呼ぶ．逆に還元が $\mathcal M$ である構造を $\mathcal M$ の拡大と呼ぶ．
+\statement{命題}{（還元による真理の保存）}$L$ 式 $A$ に対して $\mathcal N,a\models A$ と $\mathcal N|_L,a\models A$ は同値である．従って $L$ 理論の充足可能性は言語を拡大しても変わらない．
+\proofhead 領域と $L$ の記号の解釈が同じだから項の値・充足の再帰式は全構成子で一致する．拡大したモデルの還元は元のモデルとなる．逆に元のモデルがあれば，領域から一元 $d$ を選び新しい関数記号を定数値 $d$ の関数，新しい関係記号を空関係と解釈すれば拡大を得る．\proofend
+\statement{定義}{（初等同値と完全理論）}$\mathcal M,\mathcal N$ が全ての $L$ 文について同じ真偽を持つとき $\mathcal M\equiv\mathcal N$ と書き初等同値という．$\operatorname{Th}(\mathcal M)=\{A:A\text{ は文},\mathcal M\models A\}$ を $\mathcal M$ の完全理論という．
+\statement{命題}{}初等同値は同値関係である．同型なら初等同値である．$\operatorname{Th}(\mathcal M)$ は充足可能であり，任意の文 $A$ について $A,\neg A$ のちょうど一方を含む．
+\proofhead 初等同値は真となる文の集合の等しさである．同型の場合は真理保存定理を使う．$\operatorname{Th}(\mathcal M)$ は $\mathcal M$ 自身をモデルとし，古典論理の真偽から最後の性質を持つ．\proofend
+\statement{例題}{（有限領域の識別）}$\theta_n=\exists x_1\cdots\exists x_n\bigwedge_{i<j}\neg(x_i=x_j)$ とおく．
+\solutionhead $\mathcal M\models\theta_n$ は領域に相異なる $n$ 元が存在することと同値である．従って $\theta_n\land\neg\theta_{n+1}$ はちょうど $n$ 元を持つ構造を特徴付ける．第15回ではこれらの文を無限個集めて無限構造を構成する．\proofend
+\statement{問}{}二項関係 $E$ について「各頂点がちょうど一つの隣接頂点を持つ」を文として表せ．
+\statement{問}{}三元の全順序と四元の全順序を区別する文を与えよ．
+\statement{問}{}$\operatorname{Cn}(T)=\operatorname{Cn}(S)$ と両者のモデル全体が一致することが同値であることを示せ．
+
+
+\subsection*{補足：量化を含む論理式の標準形}
+\statement{定義}{（否定標準形と冠頭標準形）}ここでは $\neg,\land,\lor,\forall,\exists,\top,\bot$ を略記のまま扱い，それらで書いた式の形を考える．否定標準形とは否定が原子式にのみ作用し，他の構成子が $\land,\lor,\forall,\exists,\top,\bot$ である式をいう．冠頭標準形とは
+\[
+ Q_1x_1\cdots Q_nx_n\,B
+\]
+の形の式で，$Q_i\in\{\forall,\exists\}$，$B$ は量化を含まない式であるものをいう．$n=0$ も許す．
+\statement{定理}{（否定標準形定理）}任意の一階論理式は，自由変数を増やさずに否定標準形の式と論理的に同値になる．ここで式の論理的同値とは全ての構造と割当てにおける真偽の一致である．
+\proofhead 各式 $A$ について $A$ と同値な否定標準形 $A^+$，$\neg A$ と同値な否定標準形 $A^-$ を同時に構造帰納法で構成する．原子式の場合は $A^+=A,A^-=\neg A$ とし，$\bot$ の場合は $A^+=\bot,A^-=\top$ とする．含意と全称量化では次のように定める．
+\begin{align*}
+ (B\to C)^+&=B^-\lor C^+,&(B\to C)^-&=B^+\land C^-,\\
+ (\forall x B)^+&=\forall x B^+,&(\forall x B)^-&=\exists x B^-.
+\end{align*}
+含意の場合の同値性は二値論理の真理値表，量化の場合は充足の定義と量化の否定による．どの場合にも再帰で構成した式は否定標準形であり，新しい自由変数を導入しない．帰納法から結論を得る．\proofend
+\statement{命題}{（量化子の移動）}$x\notin\operatorname{FV}(C)$ とする．$Q=\forall$ または $\exists$，$\circ=\land$ または $\lor$ に対して
+\[
+ (Qx B)\circ C \quad\text{と}\quad Qx(B\circ C)
+\]
+は論理的に同値である．左と右の因子を交換した形も成立する．
+\proofhead 構造 $\mathcal M$ と割当て $a$ を固定する．一致補題から $a[x\mapsto d]$ における $C$ の真偽は $d$ によらない．連言の場合，$C$ が真なら両辺の真偽は $Qx B$ の真偽と一致する．$C$ が偽なら左辺は偽であり，右辺も偽である（$Q=\forall$ の場合には領域の非空性を使う）．選言の場合，$C$ が偽なら両辺は $Qx B$ の真偽と一致し，$C$ が真なら両辺は真である（$Q=\exists$ の場合には領域の非空性を使う）．交換した形は $\land,\lor$ の可換性から従う．\proofend
+\statement{定理}{（冠頭標準形定理）}任意の一階論理式は，自由変数を増やさずに冠頭標準形の式と論理的に同値になる．さらに量化を含まない部分をリテラルの連言標準形または選言標準形に取れる．
+\proofhead まず否定標準形にする．その式の構成について帰納し，原子式・否定原子式・$\top,\bot$ は既に冠頭標準形である．量化式の内部を帰納法で冠頭標準形にすれば，外側に量化子を付加するだけでよい．
+連言または選言の場合，両因子の冠頭標準形を
+\[
+ Q_1x_1\cdots Q_mx_m B,\qquad
+ P_1y_1\cdots P_ny_n C
+\]
+とする．第7回の改名を用い，全ての束縛変数が互いに相異なり，他方の因子の自由変数にも現れないようにする．前命題により量化子を一つずつ外へ移せるので，両因子の $\circ$ による結合は
+\[
+ Q_1x_1\cdots Q_mx_m P_1y_1\cdots P_ny_n (B\circ C)
+\]
+と同値である．内部は量化を含まない．従って帰納法を完了する．
+内部の有限個の原子式を命題変数とみなして第2回の標準形定理を適用する．原子式の任意の真理値評価について同値が成立するので，各構造の割当てによって原子式の値が決まる場合にも成立する．これによって内部をCNFまたはDNFとすることができる．\proofend
+\statement{例題}{（冠頭標準形への変換）}$A=\neg\forall x(P(x)\to\exists y R(x,y))$ を変換する．
+\solutionhead 否定標準形への変換では，まず全称量化の否定，次に含意の否定，最後に存在量化の否定を使う．
+\begin{align*}
+ A&\equiv\exists x\neg(P(x)\to\exists y R(x,y))\\
+  &\equiv\exists x(P(x)\land\neg\exists y R(x,y))\\
+  &\equiv\exists x(P(x)\land\forall y\neg R(x,y))\\
+  &\equiv\exists x\forall y(P(x)\land\neg R(x,y)).
+\end{align*}
+最後の変形には $y\notin\operatorname{FV}(P(x))$ を用いた．これは「$P$ を満たす元で，どの元とも $R$ の関係にないものが存在する」という意味である．量化子の順序を任意に入れ替える操作ではない．\proofend
+\statement{問}{}$(\forall x P(x))\to\exists x Q(x)$ を冠頭標準形に直せ．
+\statement{問}{}$\forall x\exists y R(x,y)$ と $\exists y\forall x R(x,y)$ が一般に同値でないことを説明し，後者から前者が従うことを示せ．

@@ -115,6 +115,8 @@
 - [確率論Ⅰ（第3稿・増補確認版・A4・35頁・全15回）](docs/pdf-revised/PRO1.pdf) — [原稿](lectures/PRO1/main.tex) — [増補・公開記録](verification/drafts/PRO1-enrichment-003.md)。全236知識項目。全対象形式検証・意味照合・独立数学査読は未完了。
 - [確率論Ⅱ（初稿確認版・A4・32頁・全15回）](docs/pdf-revised/PRO2.pdf) — [原稿](lectures/PRO2/main.tex) — [制作・公開記録](verification/drafts/PRO2-status.md)。全190知識項目。全対象形式検証・意味照合・独立数学査読は未完了。正式完成版ではない。
 
+- [数理論理学（初稿確認版・A4・32頁・全15回）](docs/pdf-revised/LOG.pdf) — [原稿](lectures/LOG/main.tex) — [制作・公開記録](verification/drafts/LOG-status.md)。全206項目・演習49問。全対象形式検証・意味照合・独立数学査読は未完。正式完成版ではない。
+
 - [常微分方程式論Ⅰ（第2稿・改訂確認版・A4・31頁・全15回）](docs/pdf-revised/ODE1.pdf) — [原稿](lectures/ODE1/main.tex) — [改訂・公開記録](verification/drafts/ODE1-pdf-revision-002.md)。既存開発Lean69宣言の成功は旧コードの履歴であり、第2稿全体の形式検証・独立数学査読は未完了。正式完成版ではない。
 
 - [曲線と曲面（Lean検証後改訂確認版・A4・34頁・全15回）](docs/pdf-revised/CUR.pdf) — [原稿](lectures/CUR/main.tex) — [改訂・組版・公開記録](verification/drafts/CUR-pdf-revision-019.md)。開発版Lean検証019は567宣言すべて成功。原稿全105対象の意味照合・独立数学査読は未完了。正式完成版ではない。

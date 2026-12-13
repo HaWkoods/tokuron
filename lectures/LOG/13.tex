@@ -1,0 +1,83 @@
+\lecture{項モデルと真理補題}
+前回までに，無矛盾理論を証人性のある極大無矛盾理論へ拡大できた．ここでは記号から対象を作る．等号の公理があるので，対象は閉項そのものではなく，理論内で等しいと証明される閉項の同値類である．
+\statement{定義}{（閉項の同値関係）}$S$ を証人性を持つ極大無矛盾 $L^*$ 理論とし，$L^*$ は定数を少なくとも一つ含むとする．閉項全体を $C$ と書き，
+\[
+ s\sim t\iff (s=t)\in S
+\]
+と定める．
+\statement{命題}{}$\sim$ は $C$ 上の同値関係である．また $s_i\sim t_i$ ($1\le i\le n$) なら
+\[
+ f(s_1,\ldots,s_n)\sim f(t_1,\ldots,t_n)
+\]
+であり，$R(s_1,\ldots,s_n)\in S$ と $R(t_1,\ldots,t_n)\in S$ は同値である．
+\proofhead 反射性は等号導入，対称性と推移性は第10回の等号の命題から従う．いずれも $S$ からの導出を所属関係に変えるために第12回の導出閉性を用いる．関数記号と関係記号についても第10回の合同性から従う．関係記号の逆方向は各等号の対称性を使う．\proofend
+\statement{定義}{（項モデル）}$\mathcal M_S$ の領域を $C/{\sim}$ とし，閉項 $t$ の類を $[t]$ と書く．関数記号，定数記号および関係記号の解釈を
+\[
+ f^{\mathcal M_S}([t_1],\ldots,[t_n])
+   =[f(t_1,\ldots,t_n)],\qquad c^{\mathcal M_S}=[c],
+\]
+\[
+ R^{\mathcal M_S}([t_1],\ldots,[t_n])
+ \iff R(t_1,\ldots,t_n)\in S
+\]
+で定める（最後の式は組が関係に属することの略記である）．
+\statement{命題}{}項モデルは $L^*$ 構造として正しく定まる．
+\proofhead $L^*$ は定数を含むため $C$ は非空であり，商集合も非空．各 $[t_i]$ の代表を別の同値な項で置き換えても，前命題によって関数の値の類および関係の成立は変わらない．定数の解釈は指定された類そのものである．従って第8回の構造の定義を満たす．\proofend
+\statement{例題}{（商を取る必要性）}$L$ に二つの定数 $c,d$ があり $S$ が $c=d$ を含むとする．
+\solutionhead 構文上 $c$ と $d$ は異なる記号である．閉項そのものを領域に取れば，等号の解釈は実際の等しさなので $c=d$ は偽になってしまう．項モデルでは $[c]=[d]$ であり，この等号を正しく満たす．さらに一項関数 $f$ があれば $f(c)$ と $f(d)$ の類も一致する．\proofend
+\statement{命題}{（項の値の計算）}項 $u$ の変数が $x_1,\ldots,x_n$ に含まれ，割当て $a$ が $a(x_i)=[t_i]$ を満たすとする（各 $t_i$ は閉項）．このとき
+\[
+ u^{\mathcal M_S}[a]=[u[t_1/x_1,\ldots,t_n/x_n]].
+\]
+\proofhead 閉項の同時代入を $\boldsymbol t/\boldsymbol x$ と略記する．変数の場合は割当ての定義による．関数項 $u=f(u_1,\ldots,u_m)$ の場合，帰納法の仮定から
+\begin{align*}
+ u^{\mathcal M_S}[a]
+ &=f^{\mathcal M_S}([u_1[\boldsymbol t/\boldsymbol x]],\ldots,
+                     [u_m[\boldsymbol t/\boldsymbol x]])\\
+ &=[f(u_1[\boldsymbol t/\boldsymbol x],\ldots,u_m[\boldsymbol t/\boldsymbol x])]\\
+ &=[u[\boldsymbol t/\boldsymbol x]]
+\end{align*}
+を得る．$m=0$ は定数の解釈による．\proofend
+\statement{命題}{（全称文の所属判定）}$B$ の自由変数が $x$ のみに含まれるとき
+\[
+ \forall x B\in S\iff \text{全ての閉項 }t\in C\text{ で }B[t/x]\in S.
+\]
+\proofhead 順方向は全称除去と導出閉性による．逆方向は対偶を示す．$\forall x B\notin S$ なら $\neg\forall x B\in S$．第11回の量化子の否定の導出から $\exists x\neg B\in S$ を得る．証人性によってある定数 $c$ に対し $\neg B[c/x]\in S$．無矛盾性から $B[c/x]\notin S$ となる．これが逆方向を与える．\proofend
+\statement{定理}{（真理補題）}式 $A$ の自由変数が $x_1,\ldots,x_n$ に含まれ，割当て $a$ が $a(x_i)=[t_i]$ を満たすとき
+\[
+ \mathcal M_S,a\models A
+ \iff A[t_1/x_1,\ldots,t_n/x_n]\in S.
+\]
+\proofhead 式の構造帰納法による．以下 $\widehat A=A[\boldsymbol t/\boldsymbol x]$ と書く．閉項代入なので捕獲は起こらず，右辺は文である．
+
+等号原子式 $u=v$ の場合，項の値の計算により左辺は $[u[\boldsymbol t/\boldsymbol x]]=[v[\boldsymbol t/\boldsymbol x]]$ と同値である．商の等号の定義で，これは $\widehat{(u=v)}\in S$ に等しい．関係原子式の場合も項の値の計算と関係記号の解釈の定義から直ちに従う．
+
+$\bot$ の場合，左辺は偽であり，$\bot\notin S$ だから右辺も偽である．
+
+含意 $A=B\to D$ の場合，充足の定義と帰納法の仮定から
+\[
+ \mathcal M_S,a\models A
+ \iff \widehat B\notin S\text{ または }\widehat D\in S.
+\]
+極大無矛盾理論の性質により右辺は $\widehat B\to\widehat D\in S$ と同値である．
+
+全称量化 $A=\forall x B$ の場合を考える．$B$ の自由変数のうち $x$ 以外をそれぞれ閉項で代入し，得られる式を $B_0(x)$ とする．必要なら束縛子を改名しておく．領域の全ての元は閉項の同値類であるから
+\[
+ \mathcal M_S,a\models\forall x B
+ \iff \text{全ての }t\in C\text{ で }
+        \mathcal M_S,a[x\mapsto[t]]\models B.
+\]
+帰納法の仮定によれば右辺は全ての $t\in C$ で $B_0[t/x]\in S$ となることに等しい．閉項代入は異なる変数に対して可換なのでこの文が帰納法の仮定の右辺と一致する．全称文の所属判定によりさらに $\forall x B_0\in S$ と同値である．これは $\widehat A\in S$ そのものである．以上で全構成子について証明できた．\proofend
+\statement{系}{（項モデルによる理論の実現）}$S$ の全ての文 $A$ について
+\[
+ \mathcal M_S\models A\iff A\in S.
+\]
+特に $\mathcal M_S\models S$ であり $\operatorname{Th}(\mathcal M_S)=S$．
+\proofhead 文には自由変数がないので真理補題の代入を空とすればよい．\proofend
+\statement{例題}{（存在文の実現）}$S$ が文 $\exists x P(x)$ を含むとする．
+\solutionhead 証人性からある定数 $c$ で $P(c)\in S$ となる．従って $[c]$ は項モデルで $P$ を満たす元である．逆に $\exists x P(x)\notin S$ なら $\forall x\neg P(x)\in S$ が導出閉性と二重否定から従い，全ての閉項 $t$ に対し $\neg P(t)\in S$．領域の全元が閉項で表されるため，項モデルには $P$ を満たす元が存在しない．\proofend
+\statement{命題}{（可算性）}$L^*$ が可算なら項モデルの領域は高々可算である．
+\proofhead 第6回の有限記号への依存の命題から閉項全体 $C$ は高々可算である．商写像 $C\to C/{\sim}$ が全射なので商集合も高々可算である．\proofend
+\statement{問}{}$S$ が $f(c)=d$ と $P(f(c))$ を含むとき，$\mathcal M_S\models P(d)$ を定義から確認せよ．
+\statement{問}{}閉項 $s,t$ について $s=t\notin S$ なら $\mathcal M_S\models\neg(s=t)$ を示せ．
+\statement{問}{}極大無矛盾性だけでは全称文の所属判定の逆方向を導く際にどの部分が欠けるか説明せよ．

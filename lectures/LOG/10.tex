@@ -1,0 +1,53 @@
+\lecture{一階述語論理の自然演繹}
+第3回の規則に等号と量化を加える．固有変数条件を保つため，導出木の各頂点の仮定集合は有限とする．無限の仮定からの導出は有限部分集合からの導出の存在によって定義する．$\alpha$ 同値な式は同一視する．
+\statement{定義}{（一階の導出規則）}$\Gamma$ は有限の式集合とする．第3回の Hyp，$\to I$，$\to E$，$\bot E$，RAAを採用し，次を加える．
+\[
+ \frac{\Gamma\vdash A}{\Delta\vdash A}\ (\mathrm W)
+ \quad(\Gamma\subset\Delta,\ \Delta\text{ は有限}),
+\]
+\[
+ \frac{\Gamma\vdash A}{\Gamma\vdash\forall x A}\ (\forall I)
+ \quad(x\notin\operatorname{FV}(\Gamma)),\qquad
+ \frac{\Gamma\vdash\forall x A}{\Gamma\vdash A[t/x]}\ (\forall E).
+\]
+ただし $\operatorname{FV}(\Gamma)=\bigcup_{B\in\Gamma}\operatorname{FV}(B)$ とする．さらに
+\[
+ \frac{}{\Gamma\vdash t=t}\ (=I),\qquad
+ \frac{\Gamma\vdash s=t\quad\Gamma\vdash A[s/x]}{\Gamma\vdash A[t/x]}\ (=E).
+\]
+代入は捕獲を回避する．導出は規則適用の有限木とし，規則に現れる項・式・変数などのパラメータも有限の証明データに含める．
+\statement{定義}{（任意の仮定集合からの導出）}任意の式集合 $\Gamma$ に対し $\Gamma\vdash A$ とは，有限部分集合 $\Gamma_0\subset\Gamma$ から $A$ への導出木が存在することをいう．有限 $\Gamma$ では明示弱化により元の定義と一致する．
+\statement{命題}{（構造規則と演繹定理）}任意の式集合について次が成立する．
+\begin{enumerate}
+ \item $\Gamma\subset\Delta$ かつ $\Gamma\vdash A$ なら $\Delta\vdash A$．
+ \item $\Gamma,A\vdash B$ と $\Gamma\vdash A\to B$ は同値である．
+ \item $\Gamma\vdash A$ と $\Gamma,A\vdash B$ から $\Gamma\vdash B$ が従う．
+\end{enumerate}
+\proofhead (1) は有限支持集合をそのまま用いる．(2) の順方向で $\Gamma,A$ の有限支持集合から $A$ を除いた集合を $\Gamma_0$ とする．明示弱化で $\Gamma_0,A\vdash B$ の木を得て $\to I$ を適用する．逆方向では有限支持集合に $A$ を加え，弱化と $\to E$ を使う．(3) は (2) によって含意を導出し，二つの有限支持集合の和に弱化して $\to E$ を用いる．他の命題規則も有限支持集合を取ることで任意の仮定集合に適用できる．\proofend
+\statement{命題}{（全称導入の一般化）}$\Gamma\vdash A$ かつ $x\notin\operatorname{FV}(\Gamma)$ なら $\Gamma\vdash\forall x A$．特に文だけからなる仮定集合では任意の変数について一般化できる．
+\proofhead 有限支持集合 $\Gamma_0$ を選べば $x\notin\operatorname{FV}(\Gamma_0)$ なので導出木に $\forall I$ を付加できる．\proofend
+\statement{例題}{（固有変数条件の必要性）}$P(x)\vdash P(x)$ から $\{P(x)\}\vdash\forall x P(x)$ を導出することは許されない．
+\solutionhead $x$ が仮定に自由に現れるためである．領域 $\{0,1\}$，$P^{\mathcal M}=\{0\}$，$a(x)=0$ なら仮定は真だが結論は偽である．仮定を大きくする際には既存の木の全頂点を変更せず，木の末尾に明示弱化規則を付けることが重要である．\proofend
+\statement{命題}{（存在導入）}$\Gamma\vdash A[t/x]$ なら $\Gamma\vdash\exists x A$．
+\proofhead $\Gamma,\forall x\neg A$ において $\forall E$ で $\neg A[t/x]$ を得る．仮定した導出を弱化して $A[t/x]$ を得れば $\bot$ が従う．$\to I$ で $\Gamma\vdash\neg\forall x\neg A$ を得る．\proofend
+\statement{命題}{（存在除去）}$y\ne x$ が $\Gamma,C,\exists x A$ の自由変数でないとき
+\[
+ \Gamma\vdash\exists x A,\quad\Gamma,A[y/x]\vdash C
+ \quad\Longrightarrow\quad\Gamma\vdash C.
+\]
+\proofhead $\Delta=\Gamma,\neg C$ とおく．第二の導出から $\Delta,A[y/x]\vdash\bot$，従って $\Delta\vdash\neg A[y/x]$．$y\notin\operatorname{FV}(\Delta)$ なので $\forall I$ により $\Delta\vdash\forall y\neg A[y/x]$．$y$ は $A$ の自由変数でないから捕獲回避代入の性質によりこの式は $\forall x\neg A$ と $\alpha$ 同値である．第一の導出を弱化すると $\Delta\vdash\neg\forall x\neg A$ を得るので矛盾する．RAAによって $\Gamma\vdash C$．\proofend
+\statement{命題}{（等号の対称性と推移性）}$\{s=t\}\vdash t=s$，$\{r=s,s=t\}\vdash r=t$．
+\proofhead 対称性では $s=s$ を $=I$ で得て，$s=t$ による $=E$ を式 $z=s$ の変数 $z$ に適用する．$z$ は項に出現しないように選べる．推移性では $r=s$ と $s=t$ に対して $=E$ を $r=z$ に適用する．\proofend
+\statement{命題}{（等号の合同性）}$s_i=t_i$ ($1\le i\le n$) を仮定すれば $f(\boldsymbol s)=f(\boldsymbol t)$ を導出できる．また $R(\boldsymbol s)$ と等号の仮定から $R(\boldsymbol t)$ を導出できる．
+\proofhead 前者では $=I$ による $f(\boldsymbol s)=f(\boldsymbol s)$ を出発点とし，右辺の第 $i$ 引数だけに新変数を置いた式を用いて $=E$ を順に適用する．後者も引数を一つずつ置換すればよい．対称性によって逆方向も導出できる．\proofend
+\statement{例題}{（量化された含意）}$\forall x(P(x)\to Q(x))$ と $\exists x P(x)$ から $\exists x Q(x)$ を導出する．
+\solutionhead $\Gamma$ をこの二文の集合とする．新しい $y$ について $\Delta=\Gamma,P(y)$ の下で
+\[
+ \frac{
+ \dfrac{\Delta\vdash\forall x(P(x)\to Q(x))}{\Delta\vdash P(y)\to Q(y)}
+ \quad\Delta\vdash P(y)}{\Delta\vdash Q(y)}
+\]
+を得る．存在導入で $\Delta\vdash\exists x Q(x)$．$y$ は $\Gamma$ と結論に自由に現れないので存在除去を用いて $\Gamma\vdash\exists x Q(x)$．\proofend
+\statement{問}{}$\forall x(A\to B),\forall x A\vdash\forall x B$ を導出せよ．
+\statement{問}{}$x\notin\operatorname{FV}(A)$ のとき $A\to\forall x A$ が導出可能であることを示せ．
+\statement{問}{}$\{s=t,\neg P(t)\}\vdash\neg P(s)$ を導出せよ．
