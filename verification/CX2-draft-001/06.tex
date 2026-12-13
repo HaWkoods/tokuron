@@ -27,3 +27,34 @@ $1-e^{2\pi i\alpha}=-2ie^{i\pi\alpha}\sin(\pi\alpha)$ を代入する．実積�
 $\alpha=1/2$ で零となることは $x\mapsto1/x$ による変数変換からも確認できる．
 \statement{問}{（振動積分）} $a>0,t>0$ に対し $\int_\R e^{itx}/(x^2+a^2)^2\dd x$ を二位の極の留数から求めよ．
 \statement{問}{（冪の積分）} $\int_0^\infty\dd x/(1+x^3)$ と $\int_0^\infty x\dd x/(1+x^3)$ が等しいことを変数変換で確認し，値を求めよ．
+
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+\fill[blue!8] (0,0) circle(2);
+\fill[white] (0,0) circle(.48);
+\fill[white] (0,-.13) rectangle(2.1,.13);
+\draw[thick,blue] (2,0.13) arc(3.727:356.273:2);
+\draw[thick,blue] (.462,.13) arc(15.7:344.3:.48);
+\draw[thick,blue,->] (.462,.13)--(1.45,.13);
+\draw[thick,blue] (1.45,.13)--(2,.13);
+\draw[thick,blue,->] (2,-.13)--(.85,-.13);
+\draw[thick,blue] (.85,-.13)--(.462,-.13);
+\draw[blue,thick,->] (0,2) arc(90:140:2);
+\draw[blue,thick,->] (-.48,0) arc(180:110:.48);
+\fill (-1,0) circle(1.5pt) node[below]{$-1$};
+\fill (0,0) circle(1.5pt) node[below]{$0$};
+\node[above right] at (1,.13){$\arg z\to0$};
+\node[below right] at (1,-.13){$\arg z\to2\pi$};
+\node at (-1.45,1.6){$R$};\node at (.2,.7){$\varepsilon$};
+\end{tikzpicture}
+
+\small 鍵穴型積分の境界．外円は反時計回り，内円は時計回り．
+\end{center}
+\statement{例題}{（分枝の位相因子と弧の評価）} 定理6.5の被積分関数 $F(z)=z^{\alpha-1}/(1+z)$ について，$0<\varepsilon<1<R$ とすれば内円と外円の積分の絶対値はそれぞれ
+\[
+ \frac{2\pi\varepsilon^\alpha}{1-\varepsilon},\qquad
+ \frac{2\pi R^\alpha}{R-1}
+\]
+以下である．
+\solutionhead 実数 $\alpha$ に対して選んだ分枝の冪の絶対値は $|z|^{\alpha-1}$ であり，分母を逆三角不等式で下から抑える．弧長はそれぞれ $2\pi\varepsilon,2\pi R$ 以下なので評価を得る．$\alpha>0$ は小円，$\alpha<1$ は大円の寄与を消すために必要な条件として現れる．\proofend
+\statement{問}{（半平面の選択）} $t<0$ のとき $e^{itz}/(z^2+a^2)$ の積分を下半円で閉じ，弧の向きと留数の符号を追って第6回の例題を再現せよ．
