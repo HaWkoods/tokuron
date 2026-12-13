@@ -1,15 +1,15 @@
 \lecture{分散と共分散}
 \noindent\textbf{前提科目}　微分積分学 I．
-\statement{定義}{（分散・共分散）} 有限確率変数について
+\statement{定義}{（分散・共分散）} 有限確率空間 $(\Omega,p)$ を固定し，その確率を $\Pp$ とする． 確率変数 $X,Y:\Omega\to\R$ をとる． 有限確率変数について
 \[\Var X=\E[(X-\E X)^2],\qquad \Cov(X,Y)=\E[(X-\E X)(Y-\E Y)]\]
 と定める．$\sqrt{\Var X}$ を標準偏差という．
-\statement{命題}{（展開公式）} $\Var X=\E X^2-(\E X)^2\ge0$，$\Cov(X,Y)=\E(XY)-\E X\E Y$．$\Var(aX+b)=a^2\Var X$．
+\statement{命題}{（展開公式）} 有限確率空間 $(\Omega,p)$ を固定し，その確率を $\Pp$ とする． 確率変数 $X,Y:\Omega\to\R$ をとる． $a,b\in\R$ とする． $\Var X=\E X^2-(\E X)^2\ge0$，$\Cov(X,Y)=\E(XY)-\E X\E Y$．$\Var(aX+b)=a^2\Var X$．
 \proofhead 二乗と積を展開し期待値の線形性及び定数の期待値を用いる．最後は $aX+b-\E(aX+b)=a(X-\E X)$ から従う．\proofend
-\statement{定理}{（分散の最小化）} 実数 $c$ について $\E[(X-c)^2]=\Var X+(\E X-c)^2$．従って二乗誤差を最小にする定数は $\E X$ であり一意である．
+\statement{定理}{（分散の最小化）} 有限確率空間 $(\Omega,p)$ を固定し，その確率を $\Pp$ とする． 確率変数 $X:\Omega\to\R$ をとる． 実数 $c$ について $\E[(X-c)^2]=\Var X+(\E X-c)^2$．従って二乗誤差を最小にする定数は $\E X$ であり一意である．
 \proofhead $X-c=(X-\E X)+(\E X-c)$ と分けると交差項の期待値は $2(\E X-c)\E(X-\E X)=0$ となる．\proofend
-\statement{命題}{（独立性と積の期待値）} 独立な有限確率変数 $X,Y$ は $\E(XY)=\E X\E Y$ を満たす．従って無相関，すなわち $\Cov(X,Y)=0$ である．
+\statement{命題}{（独立性と積の期待値）} 有限確率空間 $(\Omega,p)$ を固定し，その確率を $\Pp$ とする． 独立な有限確率変数 $X,Y$ は $\E(XY)=\E X\E Y$ を満たす．従って無相関，すなわち $\Cov(X,Y)=0$ である．
 \proofhead 同時分布で和をまとめれば $\sum_{x,y}xy\,p_{X,Y}(x,y)$ となる．独立性によって $p_X(x)p_Y(y)$ に置き換えると二つの和の積を得る．\proofend
-\statement{定理}{（和の分散）} 任意の有限族 $X_1,\ldots,X_n$ に対し
+\statement{定理}{（和の分散）} 有限確率空間 $(\Omega,p)$ を固定し，その確率を $\Pp$ とする． $X_1,\ldots,X_n$ を確率変数とする． 任意の有限族 $X_1,\ldots,X_n$ に対し
 \[\Var\Bigl(\sum_i X_i\Bigr)=\sum_i\Var X_i+2\sum_{i<j}\Cov(X_i,X_j).\]
 特に対ごとに無相関ならば分散は加法的である．
 \proofhead $U_i=X_i-\E X_i$ とおく．線形性から左辺は $\E[(\sum U_i)^2]$ である．二乗の展開を期待値に入れて対角項と非対角項を分ければ公式になる．\proofend
@@ -19,10 +19,10 @@
 \solutionhead $X_i$ を第 $i$ 回の印の指示関数，$p=M/N$ とする．$\Var X_i=p(1-p)$．異なる $i,j$ では対称性により $\E X_iX_j=M(M-1)/(N(N-1))$ であり，
 \[\Cov(X_i,X_j)=-\frac{p(1-p)}{N-1}.\]
 よって $\Var S=np(1-p)(N-n)/(N-1)$．復元抽出の分散 $np(1-p)$ より小さい．全数を抽出すると $S=M$ に固定されるので分散が0になる．
-\statement{問}{（分散零）} $\Var X=0$ と $\Pp(X=\E X)=1$ が同値であることを示せ．
-\statement{問}{（標準化）} $\Var X>0$ のとき $Z=(X-\E X)/\sqrt{\Var X}$ の期待値と分散を求めよ．
-\statement{問}{（線形結合）} $\Var(aX+bY)$ を分散と共分散で表せ．$\Var Y>0$ の場合，$\Var(X-tY)$ を最小にする $t$ を求めよ．
-\statement{定理}{（分散の分解）} 有限分割 $(A_i)$ による条件付き平均を $Y$ とし，$\Pp(A_i)>0$ で条件付き分散 $v_i=\E[(X-\E[X\mid A_i])^2\mid A_i]$ を定める．このとき
+\statement{問}{（分散零）} 有限確率空間 $(\Omega,p)$ を固定し，その確率を $\Pp$ とする． 確率変数 $X:\Omega\to\R$ をとる． $\Var X=0$ と $\Pp(X=\E X)=1$ が同値であることを示せ．
+\statement{問}{（標準化）} 有限確率空間 $(\Omega,p)$ を固定し，その確率を $\Pp$ とする． 確率変数 $X:\Omega\to\R$ をとる． $\Var X>0$ のとき $Z=(X-\E X)/\sqrt{\Var X}$ の期待値と分散を求めよ．
+\statement{問}{（線形結合）} 有限確率空間 $(\Omega,p)$ を固定し，その確率を $\Pp$ とする． 確率変数 $X,Y:\Omega\to\R$ をとる． $a,b,t\in\R$ とする． $\Var(aX+bY)$ を分散と共分散で表せ．$\Var Y>0$ の場合，$\Var(X-tY)$ を最小にする $t$ を求めよ．
+\statement{定理}{（分散の分解）} 有限確率空間 $(\Omega,p)$ を固定し，その確率を $\Pp$ とする． 確率変数 $X:\Omega\to\R$ をとる． 有限分割 $(A_i)$ による条件付き平均を $Y$ とし，$\Pp(A_i)>0$ で条件付き分散 $v_i=\E[(X-\E[X\mid A_i])^2\mid A_i]$ を定める．このとき
 \[\Var X=\sum_{i:\Pp(A_i)>0}\Pp(A_i)v_i+\Var Y.\]
 \proofhead $\E Y=\E X$ である．$X-\E X=(X-Y)+(Y-\E X)$ と分けて二乗する．第6回の条件付き平均の特徴づけを $W=Y-\E X$ に適用すると $\E[(X-Y)(Y-\E X)]=0$ となる．従って $\Var X=\E[(X-Y)^2]+\Var Y$．第一項を全期待値の公式で分解すると結論を得る．\proofend
 \statement{例題}{（条件付き平均による二乗誤差の最小化）} 分割片上で一定な全ての変数 $Z$ の中で $\E[(X-Z)^2]$ を最小にするものを求める．
