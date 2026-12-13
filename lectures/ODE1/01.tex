@@ -6,20 +6,20 @@
                  y'(t)=f(t,y(t))
 \]
 を一階の常微分方程式（正規形）という．空でない開区間 $I$ 上の $C^1$ 級写像 $y:I\to\mathbb R^n$ で，$(t,y(t))\in D$ かつ上式がすべての $t\in I$ で成立するものを解という．閉区間上の解については端点で片側微分を考える．以下，ベクトルのノルムはEuclidノルムとする．
-\statement{定義}{（初期値問題）} $(s,x)\in D$ を与え，$s\in I$ と $y(s)=x$ を満たす解を求める問題を初期値問題という．解の同一性は定義区間上で考える．$f$ が $t$ に依存しない場合を自律系という．
-\statement{命題}{（積分形）} $s\in I$，$x\in\mathbb R^n$ とし，連続写像 $y:I\to\mathbb R^n$ が $(t,y(t))\in D$ を満たすとする．初期値問題の解であることと
+\statement{定義}{（初期値問題）} 開集合 $D\subset\mathbb R\times\mathbb R^n$ 上の連続写像 $f:D\to\mathbb R^n$ による方程式 $y'=f(t,y)$ を考える．初期時刻 $s$ と初期値 $x$ の組 $(s,x)\in D$ を与え，$s\in I$ と $y(s)=x$ を満たす解を求める問題を初期値問題という．解の同一性は定義区間上で考える．$f$ が $t$ に依存しない場合を自律系という．
+\statement{命題}{（積分形）} 開集合 $D\subset\mathbb R\times\mathbb R^n$ 上の連続写像 $f:D\to\mathbb R^n$ と開区間 $I\subset\mathbb R$ をとる．$s\in I$，$x\in\mathbb R^n$ とし，連続写像 $y:I\to\mathbb R^n$ が $(t,y(t))\in D$ を満たすとする．初期値問題の解であることと
 \[
                y(t)=x+\int_s^t f(u,y(u))\,du\quad(t\in I)
 \]
 が成立することは同値である．積分は成分ごとのRiemann積分とする．
 \proofhead 解なら微分積分学 II「微分積分学の基本定理 II」を $s,t$ を結ぶ閉区間上の各成分に適用すればよい．逆に積分形が成立すると，被積分関数は連続なので同 I より $y$ は $C^1$ 級であり，微分して方程式を得る．$t=s$ として初期条件を得る．この議論は閉区間上でも片側微分を用いれば成り立つ．\proofend
-\statement{系}{（右辺が時刻だけに依存する場合）} 開区間 $I$ 上の連続写像 $g:I\to\mathbb R^n$ に対し，$y'=g(t),\ y(s)=x$ の解は $I$ 上で一意に
+\statement{系}{（右辺が時刻だけに依存する場合）} 初期時刻 $s\in I$ と初期値 $x\in\mathbb R^n$ をとる．開区間 $I\subset\mathbb R$ 上の連続写像 $g:I\to\mathbb R^n$ に対し，$y'=g(t),\ y(s)=x$ の解は $I$ 上で一意に
 \[
                         y(t)=x+\int_s^t g(u)\,du
 \]
 と表される．
 \proofhead 積分形の右辺に未知関数が含まれない．従って右辺は解を与え，他の解も同じ式で表される．\proofend
-\statement{命題}{（高階方程式の連立化）} $m$ 階の正規形
+\statement{命題}{（高階方程式の連立化）} 正整数 $m$ に対する $m$ 階の正規形
 \[
  u^{(m)}=F(t,u,u',\ldots,u^{(m-1)})
 \]
@@ -38,7 +38,7 @@
 \]
 は $E'=mv(-ku/m)+kuv=0$ を満たす．従って $E$ は一定であり，解は状態空間の楕円（または原点）上に留まる．このような量を保存量という．
 \statement{問}{} $u'''+2u''-u'+u=\sin t$ を一階連立系に直し，初期条件の対応を明記せよ．
-\statement{問}{} 自律系 $y'=f(y)$ の解 $y:I\to\mathbb R^n$ に対し，$z(t)=y(t+c)$ はどの区間上の解か．定数解が存在する条件も述べよ．
+\statement{問}{} 実数 $c$ と開集合 $D_0\subset\mathbb R^n$ 上の連続写像 $f:D_0\to\mathbb R^n$ を考える．自律系 $y'=f(y)$ の解 $y:I\to\mathbb R^n$ に対し，$z(t)=y(t+c)$ はどの区間上の解か．定数解が存在する条件も述べよ．
 \statement{例題}{（独立変数と状態変数）} $u''+\omega^2u=0$ ($\omega>0$) の解曲線を，時刻と状態の空間，および状態空間で比較する．
 \solutionhead $x=u,\ v=u'$ とおけば $x'=v,\ v'=-\omega^2x$ である．初期値 $(x(s),v(s))=(a,b)$ に対し，直接微分することによって
 \[
