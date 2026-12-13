@@ -1,0 +1,44 @@
+name: Build LOG review candidate
+on:
+  push:
+    branches: [draft/log-001]
+    paths: ['lectures/LOG/**','registry/knowledge/LOG.json','.github/workflows/build-log-candidate.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.ref == 'refs/heads/draft/log-001'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install TeX
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-lang-japanese texlive-latex-extra texlive-pictures texlive-fonts-recommended poppler-utils lmodern fonts-ipafont
+      - name: Compile candidate
+        run: |
+          set -euo pipefail
+          bash scripts/build-pdf.sh LOG
+          cd lectures/LOG
+          platex -kanji=utf8 -interaction=nonstopmode -halt-on-error main.tex
+          dvipdfmx -f ptex-ipa.map -o ../../build/LOG.pdf main.dvi
+          cd ../..
+          mkdir -p build/LOG-review
+          pdfinfo build/LOG.pdf | tee build/LOG-review/pdfinfo.txt
+          pdffonts build/LOG.pdf | tee build/LOG-review/fonts.txt
+          pdftotext -layout build/LOG.pdf build/LOG-review/text.txt
+          pdftoppm -r 90 -png build/LOG.pdf build/LOG-review/page
+          cp lectures/LOG/main.log build/LOG-review/
+          if grep -Ei 'undefined references|undefined citations|Missing character|Rerun to get cross-references right' lectures/LOG/main.log; then exit 1; fi
+          awk 'NR > 2 && NF >= 5 && $(NF-4) != "yes" {bad=1} END {exit bad}' build/LOG-review/fonts.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LOG-partial-review
+          path: |
+            build/LOG.pdf
+            build/LOG-review/
+            lectures/LOG/*.tex
+            tex/tokuron-*.tex
+          if-no-files-found: error

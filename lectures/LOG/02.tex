@@ -1,0 +1,50 @@
+\lecture{意味論的帰結と標準形}
+\statement{定義}{（充足と論理的帰結）}論理式の集合 $\Gamma$ について，任意の $A\in\Gamma$ で $v\models A$ となることを $v\models\Gamma$ と書く．このような評価が存在すれば $\Gamma$ は充足可能であるという．
+\[
+ \Gamma\models A
+ \quad\Longleftrightarrow\quad
+ \text{任意の評価 }v\text{ に対し }v\models\Gamma\text{ なら }v\models A.
+\]
+$\varnothing\models A$ のとき $A$ を恒真式と呼ぶ．$A,B$ の評価値が全ての評価で一致するとき両者は論理的に同値であるという．
+\statement{命題}{（帰結と反例）}次は同値である．
+\[
+ \Gamma\models A,\qquad
+ \Gamma\cup\{\neg A\}\text{ が充足不能},\qquad
+ \Gamma\cup\{\neg A\}\models\bot.
+\]
+\proofhead $\Gamma\models A$ の否定は，$\Gamma$ を満たし $A$ を満たさない評価の存在である．これは $\Gamma\cup\{\neg A\}$ の充足可能性に等しい．また $\bot$ を満たす評価はないので，任意の式集合が $\bot$ を帰結することは充足不能であることと同値である．\proofend
+\statement{命題}{（意味論的演繹定理）}
+\[
+ \Gamma\cup\{A\}\models B
+ \quad\Longleftrightarrow\quad
+ \Gamma\models A\to B.
+\]
+\proofhead $\Gamma$ を満たす評価を固定する．$A\to B$ が偽となるための必要十分条件は $A$ が真かつ $B$ が偽であることだから，両辺は同じ反例評価を持つ．\proofend
+\statement{例題}{（帰結の方向）}$\{p\to q,q\}\not\models p$ である．
+\solutionhead $v(p)=0,v(q)=1$ と置けば二つの仮定は真であるが結論は偽である．一方 $\{p,p\to q\}\models q$ は含意の真理値から従う．\proofend
+\statement{定義}{（リテラルと標準形）}$p$ または $\neg p$ をリテラルと呼ぶ．有限個のリテラルの連言の選言を選言標準形（DNF），有限個のリテラルの選言の連言を連言標準形（CNF）と呼ぶ．空連言は $\top$，空選言は $\bot$ とする．
+\statement{定理}{（標準形定理）}任意の論理式 $A$ は，出現する変数のみを用いた選言標準形および連言標準形と論理的に同値である．
+\proofhead $\operatorname{Var}(A)=\{p_1,\ldots,p_m\}$ とする（添字は便宜上付け直す）．$e\in\{0,1\}^m$ に対し
+\[
+ C_e=\bigwedge_{j=1}^m \ell_{e,j},\qquad
+ \ell_{e,j}=\begin{cases}p_j&e_j=1,\\\neg p_j&e_j=0.\end{cases}
+\]
+$C_e$ が真となる評価は制限が $e$ に等しいものに限る．第1回の有限依存性から $A$ の評価値を $\widehat e(A)$ と書ける．そこで
+\[
+ D_A=\bigvee_{\widehat e(A)=1} C_e
+\]
+とすれば，各評価で $D_A$ が真であることは $A$ が真であることと同値である．CNFは偽となる各評価を排除する節 $\neg C_e$ の連言で与えられる．De Morganの法則（集合と論理 第1回）により $\neg C_e$ はリテラルの選言と同値であるから
+\[
+ K_A=\bigwedge_{\widehat e(A)=0}
+ \left(\bigvee_{j=1}^m\neg\ell_{e,j}\right)
+\]
+が所望のCNFを与える．二重否定はリテラルに戻す．空の場合も上の約束で成立する．\proofend
+\statement{例題}{（排他的選言）}$(p\lor q)\land\neg(p\land q)$ の選言標準形を求める．
+\solutionhead この式が真となるのは $(v(p),v(q))=(0,1),(1,0)$ のときのみである．従って $(\neg p\land q)\lor(p\land\neg q)$ と同値である．また偽の行 $(0,0),(1,1)$ を排除すると $(p\lor q)\land(\neg p\lor\neg q)$ というCNFを得る．\proofend
+\statement{系}{（有限判定）}有限の式集合 $\Gamma$ と論理式 $A$ について，$\Gamma$ の充足可能性および $\Gamma\models A$ の成否を有限回の真理値計算で判定できる．
+\proofhead $\Gamma\cup\{A\}$ に現れる変数の和集合は有限である．その濃度を $m$ とすれば $2^m$ 通りの制限評価を列挙し，第1回の有限依存性を用いて全てを調べればよい．$\Gamma\models A$ の判定には $\Gamma\cup\{\neg A\}$ の充足不能性を判定する．\proofend
+\statement{例題}{（有限の条件）}$\{p\lor q,\neg q\lor r,\neg r\}$ が $p$ を帰結することを示す．
+\solutionhead 三つの式を満たす評価では $r$ が偽であり，第二式から $q$ が偽，第一式から $p$ が真になる．従って反例評価は存在しない．同じ帰結を真理値を参照しない有限の記号操作で得るのが次回の目的である．\proofend
+\statement{問}{}$((p\to q)\to p)\to p$ が恒真式であることを示せ．
+\statement{問}{}$(p\to q)\land(q\to r)$ のCNFとDNFを一つずつ求めよ．
+\statement{問}{}有限集合 $\Gamma$ が充足不能なら任意の $A$ について $\Gamma\models A$ となることを示せ．逆は成立するか．
