@@ -2,7 +2,7 @@
   "course_id": "ANA2",
   "title": "解析学Ⅱ",
   "semester": 4,
-  "production_status": "borel_definition_revision_pending_pdf_review",
+  "production_status": "borel_definition_revision_preview_published_pending_full_audits",
   "source_files": [
     {
       "path": "lectures/ANA2/preview/01.tex",
@@ -6322,24 +6322,30 @@
   },
   "pdf_preview": {
     "path": "docs/pdf-revised/ANA2.pdf",
-    "blob_sha": "8850192ad72c6f4b4682720c600265810fe56bcb",
+    "blob_sha": "863f354878f1bcb2d419ff1c2a67bd7bf2d39842",
     "pages": 37,
     "paper": "A4",
-    "status": "expansion_preview_published_pending_full_audits"
+    "status": "borel_definition_revision_preview_published_pending_full_audits"
   },
   "pdf_review": {
-    "status": "expansion_preview_published_pending_full_audits",
+    "status": "borel_definition_revision_preview_published_pending_full_audits",
     "pages": 37,
     "paper": "A4",
-    "bytes": 423120,
-    "path": "verification/pdf-candidates/ANA2-expansion-latest.pdf",
-    "blob_sha": "8850192ad72c6f4b4682720c600265810fe56bcb",
+    "bytes": 423102,
     "published_path": "docs/pdf-revised/ANA2.pdf",
-    "published_pdf_blob_sha": "8850192ad72c6f4b4682720c600265810fe56bcb",
-    "published_as": "基礎事項増補確認版・執筆中",
-    "run_id": 48785188217,
-    "artifact_id": 16522404594,
-    "notes": "取得したPDFの実測・全頁縮小目視・フォント全埋込・付属ログの未解決参照・欠字・Overfull/Underfullなしを確認。独立数学査読・Lean全対象検証・先行参照意味照合は未完了。"
+    "published_pdf_blob_sha": "863f354878f1bcb2d419ff1c2a67bd7bf2d39842",
+    "published_as": "Borel集合・Borel測度の定義修正済み増補確認版・執筆中",
+    "previous_published_pdf_blob_sha": "d7153229ce394eaf257cdd470ba114d8a49b5f83",
+    "build_source_commit": "41640edd67fe128f5b8fd9626063f52a63bbe491",
+    "source_tree_checked_at": "5fc3b862c734ec1dfcf7f45df5cfa4c8430837d7",
+    "run_id": 49068307193,
+    "artifact_id": 16657087189,
+    "artifact_zip_sha256": "8ed40b09a33ac72e4989078c78888112944d5f1a2e8ee4c49cf4ef7380f11638",
+    "published_pdf_sha256": "dfc72c612344dd3609c50fceb8439893690cb83bf0a0afa44411f9684f514f5c",
+    "staging_run_id": 49070225808,
+    "staging_commit": "09b90dfc73635b031e5c493a2b2cddf7d382176e",
+    "local_observed_pdf_sha256": "bb01615ec6c458896a7635bd89897abfe109ac115dd525c690a09c75e67b9536",
+    "notes": "原稿20ファイル・共通TeX2ファイルのblobをビルド時点と現行で照合。取得した成果物の全37頁縮小目視、修正頁2・4を140dpiで確認、全フォント埋込、未解決参照・欠字・Overfull/Underfullなし。フォントサイズ代替警告あり。ローカル抽出PDFのSHA256とビルドログの値に不一致があったため、元の成果物ZIPのダイジェストおよび元ビルドログのPDFハッシュをGitHub Actions側で照合してステージした。ローカルのPDF単体とのバイト一致は未確認。全対象Lean検証・独立査読・意味依存監査は未完。"
   },
   "naming_revision": {
     "status": "candidate_built_visual_overview_checked",
@@ -6405,7 +6411,30 @@
       "Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842: MeasureTheory/Constructions/BorelSpace/Basic.lean (borel, BorelSpace), MeasureTheory/Measure/MeasureSpaceDef.lean (Measure)"
     ],
     "lean_execution": "not_run",
-    "pdf_status": "pending; published preview unchanged"
+    "pdf_status": "published preview; full audits pending",
+    "publication": {
+      "status": "borel_definition_revision_preview_published_pending_full_audits",
+      "pages": 37,
+      "paper": "A4",
+      "bytes": 423102,
+      "published_path": "docs/pdf-revised/ANA2.pdf",
+      "published_pdf_blob_sha": "863f354878f1bcb2d419ff1c2a67bd7bf2d39842",
+      "published_as": "Borel集合・Borel測度の定義修正済み増補確認版・執筆中",
+      "previous_published_pdf_blob_sha": "d7153229ce394eaf257cdd470ba114d8a49b5f83",
+      "build_source_commit": "41640edd67fe128f5b8fd9626063f52a63bbe491",
+      "source_tree_checked_at": "5fc3b862c734ec1dfcf7f45df5cfa4c8430837d7",
+      "run_id": 49068307193,
+      "artifact_id": 16657087189,
+      "artifact_zip_sha256": "8ed40b09a33ac72e4989078c78888112944d5f1a2e8ee4c49cf4ef7380f11638",
+      "published_pdf_sha256": "dfc72c612344dd3609c50fceb8439893690cb83bf0a0afa44411f9684f514f5c",
+      "staging_run_id": 49070225808,
+      "staging_commit": "09b90dfc73635b031e5c493a2b2cddf7d382176e",
+      "local_observed_pdf_sha256": "bb01615ec6c458896a7635bd89897abfe109ac115dd525c690a09c75e67b9536",
+      "notes": "原稿20ファイル・共通TeX2ファイルのblobをビルド時点と現行で照合。取得した成果物の全37頁縮小目視、修正頁2・4を140dpiで確認、全フォント埋込、未解決参照・欠字・Overfull/Underfullなし。フォントサイズ代替警告あり。ローカル抽出PDFのSHA256とビルドログの値に不一致があったため、元の成果物ZIPのダイジェストおよび元ビルドログのPDFハッシュをGitHub Actions側で照合してステージした。ローカルのPDF単体とのバイト一致は未確認。全対象Lean検証・独立査読・意味依存監査は未完。"
+    }
   },
-  "source_path": "lectures/ANA2/preview/main.tex"
+  "source_path": "lectures/ANA2/preview/main.tex",
+  "pdf_path": "docs/pdf-revised/ANA2.pdf",
+  "pdf_pages": 37,
+  "pdf_blob_sha": "863f354878f1bcb2d419ff1c2a67bd7bf2d39842"
 }

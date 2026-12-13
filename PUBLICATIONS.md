@@ -46,7 +46,7 @@
 
 - [複素解析学Ⅰ（第2稿・改訂確認版・A4・37頁・全15回）](docs/pdf-revised/CX1.pdf) — [原稿](lectures/CX1/main.tex) — [改訂・公開記録](verification/drafts/CX1-pdf-revision-002.md)。先行開発Lean17宣言の実行・公理監査は成功。全242知識項目の意味照合・全対象形式検証・先行参照の意味監査・独立数学査読は未完了。正式完成版ではない。
 
-- [解析学Ⅱ（基礎事項増補確認版・A4・37頁・全15回）](docs/pdf-revised/ANA2.pdf) — [増補原稿](lectures/ANA2/preview/main.tex) — [増補記録](verification/drafts/ANA2-next/review.md)。全263知識項目。全対象形式検証・独立数学査読は未完了。
+- [解析学Ⅱ（Borel集合・Borel測度の定義修正済み増補確認版・A4・37頁・全15回）](docs/pdf-revised/ANA2.pdf) — [増補原稿](lectures/ANA2/preview/main.tex) — [増補記録](verification/drafts/ANA2-next/review.md)。全263知識項目。定義1.6・2.3を補完、番号変更なし。全対象形式検証・独立数学査読は未完了。
 
 - [環論（基礎事項増補確認版・A4・35頁・全15回）](docs/pdf-revised/RING.pdf) — [増補原稿](lectures/RING/preview/main.tex) — [増補記録](verification/drafts/RING-next/review.md)。全263知識項目。全対象形式検証・独立数学査読は未完了。
 

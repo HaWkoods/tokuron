@@ -20,3 +20,10 @@
 - 定義1.6にBorel σ代数の元をBorel集合と呼ぶ旨，定義2.3の末尾に位相空間のBorel σ代数上の測度をBorel測度と呼ぶ旨を追加。既存263 ID・番号・定理・証明を維持。知識台帳の該当本文と全関連source blobを同期。原稿blob ded7cd15a9078d885235b005c7811cbccf04cce0 / a0e8492d0f5ab21a0e474e122deaa9bd20ce8c50。
 - Google Drive提供 Bogachev, Measure Theory, Vol. I 定義1.2.10・1.3.6の本文を確認。Mathlib固定版 fc4f59e577feb1a4956671bc04ac18aaaf8cd842 の borel, BorelSpace（Constructions/BorelSpace/Basic.lean）および Measure（Measure/MeasureSpaceDef.lean）の定義を照合。Mathlibでは外測度として全ての集合に値を拡張するが可測集合上で可算加法的であり，本稿ではBorel σ代数上の測度を指す。局所有限性・正則性はBorel測度の定義には要求しない。
 - 新規定理はない。Lean実行・独立査読・新PDFの検査は未完。既公開PDFおよび過去の検査記録は保持。候補専用Actionsの起動対象。
+
+## 2026-12-13 修正済みPDFの公開
+
+ユーザーの公開指示に基づき、定義1.6・2.3を補完した増補確認版を公開。正式完成版ではない。原稿20ファイル・共通TeX2ファイルのblobをビルド時点と現行で照合。取得した成果物の全37頁縮小目視、修正頁2・4を140dpiで確認、全フォント埋込、未解決参照・欠字・Overfull/Underfullなし。フォントサイズ代替警告あり。ローカル抽出PDFのSHA256とビルドログの値に不一致があったため、元の成果物ZIPのダイジェストおよび元ビルドログのPDFハッシュをGitHub Actions側で照合してステージした。ローカルのPDF単体とのバイト一致は未確認。全対象Lean検証・独立査読・意味依存監査は未完。
+
+- 元ビルド: [run 49068307193](https://github.com/HaWkoods/tokuron/actions/runs/49068307193)、artifact 16657087189。
+- ステージ: [run 49070225808](https://github.com/HaWkoods/tokuron/actions/runs/49070225808)。PDF blob `863f354878f1bcb2d419ff1c2a67bd7bf2d39842`、A4・37頁。旧公開版は固定コミット `5fc3b862c734ec1dfcf7f45df5cfa4c8430837d7` に保持。
