@@ -1,13 +1,13 @@
 \lecture{平衡点と安定性の概念}
 有限時間の連続依存性では初期値の小ささを選ぶ際に時間の上限が必要であった．ここでは時間の上限を設けずに軌道を比較する．自律系 $x'=f(x)$ の $f$ は開集合 $U\subset\R^n$ 上の局所Lipschitz関数とする．
-\statement{定義}{（平衡点）} $f(p)=0$ を満たす $p\in U$ を平衡点と呼ぶ．一意性により $\varphi_t(p)=p$ が全時刻で成立する．
-\statement{定義}{（安定性）} 平衡点 $p$ が安定であるとは，任意の $\epsilon>0$ に対し $\delta>0$ が存在し，$\norm{z-p}<\delta$ なら未来の解が全時間で存在して
+\statement{定義}{（平衡点）} 開集合 $U\subset\R^n$ 上の局所Lipschitzな写像 $f:U\to\R^n$ に対し，$f(p)=0$ を満たす $p\in U$ を平衡点と呼ぶ．一意性により $\varphi_t(p)=p$ が全時刻で成立する．
+\statement{定義}{（安定性）} 開集合 $U\subset\R^n$ 上の局所Lipschitzな写像 $f:U\to\R^n$ の自律系の平衡点 $p\in U$ が安定であるとは，任意の $\epsilon>0$ に対し $\delta>0$ が存在し，$\norm{z-p}<\delta$ なら未来の解が全時間で存在して
 \[\norm{\varphi_t(z)-p}<\epsilon\qquad(t\ge0)\]
 を満たすことをいう．安定でない平衡点を不安定という．さらに安定であり，ある近傍の全点 $z$ に対し $\varphi_t(z)\to p$（$t\to\infty$）なら漸近安定という．
-\statement{定義}{（指数安定性）} ある $C,\alpha,r>0$ が存在し，$\norm{z-p}<r$ なら解は未来全体に存在し
+\statement{定義}{（指数安定性）} 開集合 $U\subset\R^n$ 上の局所Lipschitzな写像 $f:U\to\R^n$ の自律系の平衡点 $p\in U$ に対して，ある実数 $C,\alpha,r>0$ が存在し，$\norm{z-p}<r$ なら解は未来全体に存在し
 \[\norm{\varphi_t(z)-p}\le C\e^{-\alpha t}\norm{z-p}\qquad(t\ge0)\]
 を満たすとき，$p$ は指数安定であるという．
-\statement{命題}{（安定性の関係）} 指数安定なら漸近安定，漸近安定なら安定である．一般に逆は成り立たない．
+\statement{命題}{（安定性の関係）} 開集合 $U\subset\R^n$ 上の局所Lipschitzな写像 $f:U\to\R^n$ の自律系の平衡点 $p\in U$ について，指数安定なら漸近安定，漸近安定なら安定である．一般に逆は成り立たない．
 \proofhead 第一の含意は $\delta=\min(r,\epsilon/(2C))$ として安定性を確かめ，指数の極限を取ることで得られる．第二の含意は定義である．反例は次の例題で与える．\proofend
 \statement{例題}{（中心と遅い収束）} $x'=Jx$（$J$ は第3回の回転行列）と $u'=-u^3$ の原点の安定性を比較せよ．
 \solutionhead 第一の系は $\norm{x(t)}=\norm{x(0)}$ なので安定だが非零初期値の解は零に収束しない．第二の系は
@@ -17,7 +17,7 @@
 \proofhead 任意の安定性の候補 $\delta$ に対し十分大きい $j$ を選べば矛盾する．逆に $p$ が不安定なら，閉球 $\overline{B(p,\epsilon)}\subset U$ となる十分小さい $\epsilon>0$ について同様の列を取れる．球内に留まる軌道は延長基準により未来全体に存在するため，有限時間での存在の失敗だけを別に考える必要はない．\proofend
 \statement{例題}{（片側だけの安定性）} $x'=x^2$ の原点を調べよ．
 \solutionhead $x_0<0$ なら $x(t)=x_0/(1-tx_0)\to0$ であるが，$0<x_0<\epsilon$ なら時刻 $t=1/x_0-1/\epsilon$ に値が $\epsilon$ になる．従って原点は両側からの意味では不安定である．初期値の範囲を片側に限定した相対的な安定性と区別する必要がある．\proofend
-\statement{命題}{（吸引域の開性）} 平衡点 $p$ が漸近安定であるとする．$p$ の吸引域を
+\statement{命題}{（吸引域の開性）} 開集合 $U\subset\R^n$ 上の局所Lipschitzな写像 $f:U\to\R^n$ の自律系の平衡点 $p\in U$ が漸近安定であるとする．$p$ の吸引域を
 \[\mathcal B(p)=\{z\in U:[0,\infty)\subset I_z,\ \lim_{t\to\infty}\varphi_t(z)=p\}\]
 と定義する．この集合は開で，未来の流れによって保たれる．
 \proofhead 定義から $p$ のある開近傍 $V$ が $\mathcal B(p)$ に含まれる．$z\in\mathcal B(p)$ を取ると，ある $T>0$ で $\varphi_T(z)\in V$ である．第5回の流れの定義域の開性と連続性により，$z$ の近傍の各点 $w$ でも $\varphi_T(w)$ が定義され $V$ に含まれる．この点から未来全体に解が存在し $p$ に収束するので，合成則より $w\in\mathcal B(p)$ となる．未来の流れで保たれることも合成則から従う．\proofend
