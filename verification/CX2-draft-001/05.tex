@@ -24,3 +24,31 @@ $b=0$ も直接同じ結果となる．$a=1+r^2,b=-2r$ ($0\le r<1$) と置けば
 \proofhead 上半円では $z=a+\varepsilon e^{it}$ ($\pi\ge t\ge0$) と置くと $\int c/(z-a)\dd z=ic\int_\pi^0\dd t=-i\pi c$．正則部分の積分は長さ $\pi\varepsilon$ と近傍での有界性から零に近づく．下半円も向きを確認すればよい．\proofend
 \statement{問}{（有理関数）} $\int_\R (x^2+1)^{-1}(x^2+4)^{-1}\dd x$ を留数定理で計算せよ．
 \statement{問}{（周期積分）} $|r|<1$ のとき $\int_0^{2\pi}\cos t/(1-2r\cos t+r^2)\dd t$ を求めよ．
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\draw[->] (-2.6,0)--(2.7,0) node[right]{$\Re z$};
+\draw[->] (0,-.45)--(0,2.4) node[above]{$\Im z$};
+\draw[blue,thick,->] (-2,0)--(-.75,0);
+\draw[blue,thick] (-.75,0)--(2,0);
+\draw[blue,thick] (2,0) arc(0:180:2);
+\draw[blue,thick,->] (1.414,1.414) arc(45:100:2);
+\fill (0,.8) circle(1.5pt) node[right]{$ia$};
+\node[below] at (-2,0){$-R$};\node[below] at (2,0){$R$};
+\node[blue] at (1.5,1.75){$\Gamma_R$};
+\end{tikzpicture}
+\qquad
+\begin{tikzpicture}[scale=1.1]
+\draw[->] (-2,0)--(2.15,0) node[right]{$\Re z$};
+\draw[blue,thick,->] (-1.8,0)--(-.7,0);
+\draw[blue,thick] (-.7,0) arc(180:0:.7);
+\draw[blue,thick,->] (-.35,.606) arc(120:60:.7);
+\draw[blue,thick,->] (.7,0)--(1.8,0);
+\fill (0,0) circle(1.5pt) node[below]{$a$};
+\node[blue] at (0,1.15){$\Gamma_\varepsilon$};
+\end{tikzpicture}
+
+\small 左：大半円の正向き．右：実軸上の極を除外する小半円は時計回り．
+\end{center}
+\statement{例題}{（主値と通常の広義積分）} $\mathrm{PV}\int_{\R}(x(x^2+1))^{-1}\dd x$ を考える．原点を上側に避ける経路では $i$ の留数は $-1/2$，原点の留数は1である．大半円の寄与は $O(R^{-2})$，小半円の寄与は $-i\pi$ へ収束する．ゆえに主値は $-i\pi+i\pi=0$ となる．一方，原点近傍の片側積分はそれぞれ対数的に発散するため，通常の広義積分は存在しない．
+\statement{問}{（弧の誤差評価）} $R>a>0$ とし，半径 $R$ の上半円上で $1/(z^2+a^2)$ の積分の絶対値を $\pi R/(R^2-a^2)$ で評価せよ．
