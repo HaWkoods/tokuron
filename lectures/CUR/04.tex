@@ -1,16 +1,16 @@
 \lecture{空間曲線の曲率と捩率}
 空間では接線の変化だけでなく，曲線を含む局所的な平面の回転も測る必要がある．外積 $x\times y$ は $\langle x\times y,z\rangle=\det(x,y,z)$ によって定める．成分表示から $|x\times y|^2=|x|^2|y|^2-\langle x,y\rangle^2$ が従う．
-\statement{定義}{（Frenet標構）} 単位速度空間曲線について $T=\alpha'$，$\kappa=|T'|$ とし，$\kappa>0$ の範囲で $N=T'/\kappa,\ B=T\times N$ とおく．捩率は $\tau=-\langle B',N\rangle$ と定める．
-\statement{命題}{（一般パラメータにおける曲率と捩率）} 一般の正則曲線では第一式が常に成り立ち，第二式は $\gamma'\times\gamma''\ne0$ の範囲で成り立つ．
+\statement{定義}{（Frenet標構）} 区間 $I\subset\mathbb R$ 上の単位速度空間曲線 $\alpha:I\to\mathbb R^3$ について $T=\alpha'$，$\kappa=|T'|$ とし，$\kappa>0$ の範囲で $N=T'/\kappa,\ B=T\times N$ とおく．捩率は $\tau=-\langle B',N\rangle$ と定める．
+\statement{命題}{（一般パラメータにおける曲率と捩率）} 正則空間曲線 $\gamma:I\to\mathbb R^3$（$I\subset\mathbb R$ は区間）では第一式が常に成り立ち，第二式は $\gamma'\times\gamma''\ne0$ の範囲で成り立つ．
 \[
  \kappa=\frac{|\gamma'\times\gamma''|}{|\gamma'|^3},\qquad
  \tau=\frac{\det(\gamma',\gamma'',\gamma''')}{|\gamma'\times\gamma''|^2}.
 \]
 \proofhead $v=|\gamma'|$ とおく．弧長表示で $|T|=1$ より $T\perp dT/ds$ であり，$\gamma'=vT$，$\gamma''=v'T+v^2(dT/ds)$ である．外積のノルム公式から $|\gamma'\times\gamma''|=v^3|dT/ds|$ を得る．以下 $\kappa>0$ とする． $\gamma'=vT,\ \gamma''=v'T+v^2\kappa N$．したがって $\gamma'\times\gamma''=v^3\kappa B$．$B'$ は $B$ と $T$ に直交する（$\langle B,T\rangle=0$ を微分し $T'=\kappa N$ を用いる）から $B'=-\tau N$（ここで標構の微分は弧長による）．$\langle N',B\rangle=\tau$ であるから $\gamma'''$ の $B$ 成分は $v^3\kappa\tau$．行列式は $v^6\kappa^2\tau$ となる．\proofend
-\statement{命題}{（平面性の判定）} $\kappa>0$ の連結区間において $\tau=0$ であることと，曲線がある平面に含まれることは同値である．
+\statement{命題}{（平面性の判定）} 区間 $I\subset\mathbb R$ 上の単位速度空間曲線 $\alpha:I\to\mathbb R^3$ の曲率 $\kappa$ と捩率 $\tau$ を考える．$\kappa>0$ の連結区間において $\tau=0$ であることと，曲線がある平面に含まれることは同値である．
 \proofhead $\tau=0$ なら $B'=0$ なので $B=B_0$．$\langle\alpha,B_0\rangle'=0$ より平面に含まれる．逆に曲線が平面に含まれれば $T,N$ はその平面に平行であり，連続な単位法線 $B$ は一定である．\proofend
 \statement{例題}{（円螺旋）} $\gamma(t)=(a\cos t,a\sin t,bt)$，$a>0$ では $\kappa=a/(a^2+b^2)$，$\tau=b/(a^2+b^2)$．$b=0$ のときのみ平面曲線となる．
-\statement{命題}{（接触平面と三次近似）} $\kappa(s_0)>0$ とする．$p=\alpha(s_0)$ における接触平面とは $p+\operatorname{span}(T,N)$ をいう．Frenet標構を $s_0$ で評価すれば
+\statement{命題}{（接触平面と三次近似）} 区間 $I\subset\mathbb R$ 上の単位速度空間曲線 $\alpha:I\to\mathbb R^3$ の曲率が点 $s_0\in I$ において $\kappa(s_0)>0$ とする．$p=\alpha(s_0)$ における接触平面とは $p+\operatorname{span}(T,N)$ をいう．Frenet標構を $s_0$ で評価すれば
 \[
  \alpha(s_0+h)=p+hT+\frac{h^2}2\kappa N
  +\frac{h^3}6(-\kappa^2T+\kappa'N+\kappa\tau B)+o(h^3).
@@ -27,10 +27,10 @@
  B=c^{-1}(b\sin t,-b\cos t,a).
 \]
 $T'=(a/c^2)N$，$B'=-(b/c^2)N$ なので $\kappa=a/c^2,\tau=b/c^2$ である．$T$ と $z$ 軸との角の余弦は $b/c$ で一定であり，$B$ の $z$ 成分は $a/c$ である．軸方向は $bT+aB=(0,0,c)$ となる．
-\statement{命題}{（曲率と捩率のパラメータ不変性）} 正則な再パラメータ化は曲率を保存し，捩率が定義される点では捩率も保存する．
+\statement{命題}{（曲率と捩率のパラメータ不変性）} 正則空間曲線 $\gamma:I\to\mathbb R^3$ について，正則な再パラメータ化は曲率を保存し，捩率が定義される点では捩率も保存する．
 \proofhead $\widetilde\gamma'\times\widetilde\gamma''=(\phi')^3(\gamma'\times\gamma'')\circ\phi$ であるから曲率の分子・分母はともに $|\phi'|^3$ 倍される．三階微分は $(\gamma'''\circ\phi)(\phi')^3+3(\gamma''\circ\phi)\phi'\phi''+(\gamma'\circ\phi)\phi'''$．行列式の交代性により分子は $(\phi')^6$ 倍され，外積のノルムの二乗も同じ倍率である．よって捩率は向きを反転しても保存される．\proofend
 \statement{例}{} $\gamma(t)=(t,t^3,0)$ は正則だが原点で曲率は零となる．原点を除けば捩率は零であるものの，原点では $N,B$ を公式通りに定義できない．空間曲線の基本定理で $\kappa>0$ を課す理由の一つである．
-\statement{命題}{（外積と曲率ベクトル）} 正則曲線 $\gamma$ に対し，$v=|\gamma'|$ とし，接線の単位ベクトルを $T=\gamma'/v$ とする．弧長について微分した曲率ベクトルは
+\statement{命題}{（外積と曲率ベクトル）} 区間 $I\subset\mathbb R$ をとる．正則曲線 $\gamma$ に対し，$v=|\gamma'|$ とし，接線の単位ベクトルを $T=\gamma'/v$ とする．弧長について微分した曲率ベクトルは
 \[
  \frac{dT}{ds}=\frac{1}{v^2}
        \left(\gamma''-\frac{\langle\gamma'',\gamma'\rangle}{v^2}
@@ -51,7 +51,7 @@ $T'=(a/c^2)N$，$B'=-(b/c^2)N$ なので $\kappa=a/c^2,\tau=b/c^2$ である．$
 \]
 外積は全点で非零である．従って曲率は正であり，原点では $\kappa(0)=2,\tau(0)=0$．$t\ne0$ では捩率が非零なので，曲線は原点のどの開近傍でも平面に含まれない．
 接触平面は原点で $xy$ 平面となる．高さ成分は $t^4$ であるから，三次まで平面内にあっても四次の項で平面から離れ得る．平面性の判定には区間全体での捩率の消滅が必要である．
-\statement{命題}{（相似変換と曲率）} $a>0$，$Q$ を直交行列とし $\widetilde\gamma=aQ\gamma+b$ とする．曲率は $a^{-1}\kappa$，捩率が定義される範囲では $\widetilde\tau=a^{-1}(\det Q)\tau$ となる．
+\statement{命題}{（相似変換と曲率）} 正則空間曲線 $\gamma:I\to\mathbb R^3$ と定数ベクトル $b\in\mathbb R^3$ をとる．$a>0$，$Q$ を直交行列とし $\widetilde\gamma=aQ\gamma+b$ とする．曲率は $a^{-1}\kappa$，捩率が定義される範囲では $\widetilde\tau=a^{-1}(\det Q)\tau$ となる．
 \proofhead 外積の大きさは $a^2$ 倍，速度の三乗は $a^3$ 倍である．三重積は $a^3\det Q$ 倍，外積の大きさの二乗は $a^4$ 倍になる．一般パラメータの公式に代入すればよい．\proofend
 \statement{問}{} 外積の上記ノルム公式を成分計算で証明せよ．
 \statement{問}{} $\gamma(t)=(t,t^2,t^3)$ の曲率と捩率を求めよ．
