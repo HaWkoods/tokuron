@@ -4,7 +4,7 @@
   "course_title": "位相空間論",
   "semester": 2,
   "source_path": "lectures/TOP/preview/main.tex",
-  "source_blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+  "source_blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
   "numbering": "lecture.shared_statement_counter",
   "prerequisites": [
     {
@@ -532,7 +532,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 47,
         "last_line": 49,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -557,7 +557,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 50,
         "last_line": 50,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [
@@ -579,7 +579,7 @@
       "title": "距離の変動の評価",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$|d(x,z)-d(y,z)|\\le d(x,y)$，さらに $|d(x,y)-d(u,v)|\\le d(x,u)+d(y,v)$．",
+      "statement_tex": "距離空間 $(X,d)$ の任意の $x,y,z,u,v\\in X$ について，$|d(x,z)-d(y,z)|\\le d(x,y)$，さらに $|d(x,y)-d(u,v)|\\le d(x,u)+d(y,v)$．",
       "tex_labels": [
         "distineq"
       ],
@@ -587,7 +587,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 51,
         "last_line": 51,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 57
       },
       "explicit_ref_labels": [],
@@ -608,13 +608,13 @@
       "title": "開球と開集合",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "$B_d(x,r)=\\{y:d(x,y)<r\\}$ ($r>0$) を開球と呼ぶ．任意の $x\\in U$ に対し $B_d(x,r)\\subset U$ となる $r>0$ が存在するとき $U\\subset X$ は開集合という．",
+      "statement_tex": "距離空間 $(X,d)$ と点 $x\\in X$ をとる．$B_d(x,r)=\\{y:d(x,y)<r\\}$ ($r>0$) を開球と呼ぶ．任意の $x\\in U$ に対し $B_d(x,r)\\subset U$ となる $r>0$ が存在するとき $U\\subset X$ は開集合という．",
       "tex_labels": [],
       "source": {
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 58,
         "last_line": 58,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -633,7 +633,7 @@
       "title": "開球の開性",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "開球は開集合である．",
+      "statement_tex": "距離空間 $(X,d)$ の開球 $B_d(x,r)$（$x\\in X,r>0$）は開集合である．",
       "tex_labels": [
         "ballopen"
       ],
@@ -641,14 +641,14 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 59,
         "last_line": 59,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 60
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
       "concurrent_example_only_ids": [],
       "concurrent_example_only": false,
-      "proof_or_solution_tex": "$y\\in B_d(x,r)$ なら $s=r-d(x,y)>0$ とおく．$d(y,z)<s$ に対して $d(x,z)<r$ である．",
+      "proof_or_solution_tex": "$y\\in B_d(x,r)$ なら $s=r-d(x,y)>0$ とおく．$z\\in X$ が $d(y,z)<s$ を満たすとき $d(x,z)<r$ である．",
       "explicit_refs": []
     },
     {
@@ -668,7 +668,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 64,
         "last_line": 64,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 65
       },
       "explicit_ref_labels": [],
@@ -697,7 +697,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 66,
         "last_line": 66,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -719,13 +719,13 @@
       "title": "距離の変換",
       "title_origin": "source",
       "status": "exercise_unsolved",
-      "statement_tex": "$\\min(d,1)$ が距離であることを示せ．",
+      "statement_tex": "距離空間 $(X,d)$ に対し，$\\min(d,1)$ が距離であることを示せ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 67,
         "last_line": 67,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -744,13 +744,13 @@
       "title": "積の距離",
       "title_origin": "source",
       "status": "exercise_unsolved",
-      "statement_tex": "二つの距離空間の直積に $d((x,y),(x',y'))=\\max(d_X(x,x'),d_Y(y,y'))$ とおくと距離となることを示せ．",
+      "statement_tex": "二つの距離空間 $(X,d_X),(Y,d_Y)$ の直積 $X\\times Y$に $d((x,y),(x',y'))=\\max(d_X(x,x'),d_Y(y,y'))$ とおくと距離となることを示せ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 68,
         "last_line": 68,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -777,7 +777,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 73,
         "last_line": 73,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "prior_knowledge_ids": [],
       "concurrent_example_only_ids": [],
@@ -796,7 +796,7 @@
       "title": "一様連続写像",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "任意の $\\varepsilon>0$ に対しある $\\delta>0$ が存在し，$d_X(x,y)<\\delta$ なら $d_Y(f(x),f(y))<\\varepsilon$ となるとき，一様連続という（微分積分学 I 定義10.1の一般化）．",
+      "statement_tex": "距離空間 $(X,d_X),(Y,d_Y)$ の間の写像 $f:X\\to Y$ について，任意の $\\varepsilon>0$ に対しある $\\delta>0$ が存在し，$d_X(x,y)<\\delta$ なら $d_Y(f(x),f(y))<\\varepsilon$ となるとき，一様連続という（微分積分学 I 定義10.1の一般化）．",
       "tex_labels": [
         "uniformmetric"
       ],
@@ -804,7 +804,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 74,
         "last_line": 74,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "prior_knowledge_ids": [
         "CAL1-D-10.1"
@@ -825,7 +825,7 @@
       "title": "集合までの距離",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "非空集合 $A\\subset X$ に対し $d(x,A)=\\inf_{a\\in A}d(x,a)$ は $1$-Lipschitz である．二つの非空集合の距離を $d(A,B)=\\inf_{a\\in A,b\\in B}d(a,b)$ と定める．",
+      "statement_tex": "距離空間 $(X,d)$ と点 $x\\in X$ をとる．非空集合 $A\\subset X$ に対し $d(x,A)=\\inf_{a\\in A}d(x,a)$ は $1$-Lipschitz である．二つの非空集合の距離を $d(A,B)=\\inf_{a\\in A,b\\in B}d(a,b)$ と定める．",
       "tex_labels": [
         "distset"
       ],
@@ -833,7 +833,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 76,
         "last_line": 76,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 77
       },
       "prior_knowledge_ids": [],
@@ -854,19 +854,19 @@
       "title": "Lipschitz写像の一様連続性",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "Lipschitz 写像は一様連続である．",
+      "statement_tex": "距離空間 $(X,d_X),(Y,d_Y)$ の間の Lipschitz 写像 $f:X\\to Y$ は一様連続である．",
       "tex_labels": [],
       "source": {
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 78,
         "last_line": 78,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 79
       },
       "prior_knowledge_ids": [],
       "concurrent_example_only_ids": [],
       "concurrent_example_only": false,
-      "proof_or_solution_tex": "$\\delta=\\varepsilon/(L+1)$ とすればよい．",
+      "proof_or_solution_tex": "任意の実数 $\\varepsilon>0$ に対し，Lipschitz 定数 $L\\ge0$ を用いて $\\delta=\\varepsilon/(L+1)$ とすればよい．",
       "explicit_ref_labels": [],
       "explicit_refs": []
     },
@@ -881,13 +881,13 @@
       "title": "位相",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "$X$ の部分集合族 $\\calT$ が $\\varnothing,X\\in\\calT$，任意和について閉じていること，有限共通部分について閉じていることを満たすとき，$\\calT$ を位相という．$(X,\\calT)$ を位相空間，$\\calT$ の元を開集合，補集合が開集合である集合を閉集合という．",
+      "statement_tex": "集合 $X$ をとる．$X$ の部分集合族 $\\calT$ が $\\varnothing,X\\in\\calT$，任意和について閉じていること，有限共通部分について閉じていることを満たすとき，$\\calT$ を位相という．$(X,\\calT)$ を位相空間，$\\calT$ の元を開集合，補集合が開集合である集合を閉集合という．",
       "tex_labels": [],
       "source": {
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 84,
         "last_line": 84,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -906,7 +906,7 @@
       "title": "閉集合系の公理",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "閉集合系は空集合と全体集合を含み，任意共通部分と有限和について閉じている．逆にこの条件を満たす集合族の補集合全体は位相となる．",
+      "statement_tex": "位相空間 $X$ について，閉集合系は空集合と全体集合を含み，任意共通部分と有限和について閉じている．逆にこの条件を満たす集合族の補集合全体は位相となる．",
       "tex_labels": [
         "closedaxiom"
       ],
@@ -914,7 +914,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 85,
         "last_line": 85,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 86
       },
       "explicit_ref_labels": [],
@@ -937,7 +937,7 @@
       "title": "距離位相",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "距離空間の開集合全体は位相をなす．",
+      "statement_tex": "距離空間 $(X,d)$ の開集合全体は位相をなす．",
       "tex_labels": [
         "metricop"
       ],
@@ -945,7 +945,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 87,
         "last_line": 87,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 89
       },
       "explicit_ref_labels": [],
@@ -966,13 +966,13 @@
       "title": "離散位相・密着位相・補有限位相",
       "title_origin": "source",
       "status": "example",
-      "statement_tex": "冪集合 $\\mathcal P(X)$ は離散位相，$\\{\\varnothing,X\\}$ は密着位相である．$\\varnothing$ と補集合が有限な集合全体も位相である（補有限位相）．任意の非空な開集合の和の補集合はある有限集合の部分集合，有限共通部分の補集合は有限集合の有限和である．",
+      "statement_tex": "集合 $X$ に対し，冪集合 $\\mathcal P(X)$ は離散位相，$\\{\\varnothing,X\\}$ は密着位相である．$\\varnothing$ と補集合が有限な集合全体も位相である（補有限位相）．任意の非空な開集合の和の補集合はある有限集合の部分集合，有限共通部分の補集合は有限集合の有限和である．",
       "tex_labels": [],
       "source": {
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 90,
         "last_line": 90,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -991,13 +991,13 @@
       "title": "位相の比較",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "$\\calT_1\\subset\\calT_2$ のとき $\\calT_2$ は $\\calT_1$ より強い（細かい），$\\calT_1$ は弱い（粗い）という．",
+      "statement_tex": "集合 $X$ 上の二つの位相 $\\calT_1,\\calT_2$ に対し，$\\calT_1\\subset\\calT_2$ のとき $\\calT_2$ は $\\calT_1$ より強い（細かい），$\\calT_1$ は弱い（粗い）という．",
       "tex_labels": [],
       "source": {
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 91,
         "last_line": 91,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -1016,7 +1016,7 @@
       "title": "位相の共通部分",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "同じ集合上の位相族の共通部分は位相である．任意の部分集合族 $\\mathcal S$ を含む最弱の位相が存在する．",
+      "statement_tex": "集合 $X$ をとる．同じ集合上の位相族の共通部分は位相である．任意の部分集合族 $\\mathcal S$ を含む最弱の位相が存在する．",
       "tex_labels": [
         "topmeet"
       ],
@@ -1024,7 +1024,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 92,
         "last_line": 92,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 93
       },
       "explicit_ref_labels": [],
@@ -1051,7 +1051,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 94,
         "last_line": 94,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 95
       },
       "explicit_ref_labels": [],
@@ -1078,7 +1078,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 96,
         "last_line": 96,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -1103,7 +1103,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 97,
         "last_line": 97,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -1122,13 +1122,13 @@
       "title": "開基",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "位相 $\\calT$ の部分族 $\\calB$ で，任意の開集合が $\\calB$ の元の和で表されるものを開基という．",
+      "statement_tex": "位相空間 $(X,\\calT)$ に対し，位相 $\\calT$ の部分族 $\\calB$ で，任意の開集合が $\\calB$ の元の和で表されるものを開基という．",
       "tex_labels": [],
       "source": {
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 102,
         "last_line": 102,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -1155,7 +1155,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 103,
         "last_line": 103,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 110
       },
       "explicit_ref_labels": [],
@@ -1176,7 +1176,7 @@
       "title": "距離位相の開基",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "距離空間の開球全体は開基である．半径を正の有理数に限定してもよい．",
+      "statement_tex": "距離空間 $(X,d)$ の開球全体は開基である．半径を正の有理数に限定してもよい．",
       "tex_labels": [
         "metricbasis"
       ],
@@ -1184,7 +1184,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 111,
         "last_line": 111,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 112
       },
       "explicit_ref_labels": [
@@ -1214,13 +1214,13 @@
       "title": "準開基",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "有限共通部分（空共通部分 $X$ を含む）の全体が位相の開基となる集合族を準開基という．",
+      "statement_tex": "位相空間 $(X,\\calT)$ に対し，有限共通部分（空共通部分 $X$ を含む）の全体が位相の開基となる集合族を準開基という．",
       "tex_labels": [],
       "source": {
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 113,
         "last_line": 113,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -1239,7 +1239,7 @@
       "title": "準開基による生成",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "任意の部分集合族 $\\mathcal S$ は，それを含む最弱位相の準開基である．",
+      "statement_tex": "集合 $X$ をとる．任意の部分集合族 $\\mathcal S$ は，それを含む最弱位相の準開基である．",
       "tex_labels": [
         "subbasis"
       ],
@@ -1247,7 +1247,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 114,
         "last_line": 114,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 115
       },
       "explicit_ref_labels": [
@@ -1281,7 +1281,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 116,
         "last_line": 116,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 117
       },
       "explicit_ref_labels": [],
@@ -1302,7 +1302,7 @@
       "title": "開基による位相比較",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "位相 $\\calT_1,\\calT_2$ の開基を $\\calB_1,\\calB_2$ とすると，$\\calT_1\\subset\\calT_2$ は各 $x\\in B\\in\\calB_1$ に対し $x\\in C\\subset B$ となる $C\\in\\calB_2$ が存在することと同値である．",
+      "statement_tex": "同じ集合 $X$ 上で，位相 $\\calT_1,\\calT_2$ の開基を $\\calB_1,\\calB_2$ とすると，$\\calT_1\\subset\\calT_2$ は各 $x\\in B\\in\\calB_1$ に対し $x\\in C\\subset B$ となる $C\\in\\calB_2$ が存在することと同値である．",
       "tex_labels": [
         "basiscomp"
       ],
@@ -1310,7 +1310,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 118,
         "last_line": 118,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 119
       },
       "explicit_ref_labels": [],
@@ -1337,7 +1337,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 120,
         "last_line": 120,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -1356,13 +1356,13 @@
       "title": "同じ位相を与える距離",
       "title_origin": "source",
       "status": "exercise_unsolved",
-      "statement_tex": "$c d$ ($c>0$) と $d$ が同じ位相を与えることを示せ．",
+      "statement_tex": "距離空間 $(X,d)$ に対し，$c d$ ($c>0$) と $d$ が同じ位相を与えることを示せ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 121,
         "last_line": 121,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -1381,13 +1381,13 @@
       "title": "近傍と局所基",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "点 $x$ を含む開集合を含む集合を $x$ の近傍という．$x$ の開近傍の族で任意の近傍に含まれる一員をもつものを $x$ の局所基という．",
+      "statement_tex": "位相空間 $X$ と点 $x\\in X$ をとる．点 $x$ を含む開集合を含む集合を $x$ の近傍という．$x$ の開近傍の族で任意の近傍に含まれる一員をもつものを $x$ の局所基という．",
       "tex_labels": [],
       "source": {
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 126,
         "last_line": 126,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -1406,7 +1406,7 @@
       "title": "近傍による開性",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "集合 $U$ が開であることと，すべての $x\\in U$ の近傍であることは同値である．開基のうち $x$ を含む元全体は局所基となる．",
+      "statement_tex": "位相空間 $X$ と部分集合 $U\\subset X$ をとる．集合 $U$ が開であることと，すべての $x\\in U$ の近傍であることは同値である．開基のうち $x$ を含む元全体は局所基となる．",
       "tex_labels": [
         "nbhdopen"
       ],
@@ -1414,7 +1414,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 127,
         "last_line": 127,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 128
       },
       "explicit_ref_labels": [],
@@ -1435,13 +1435,13 @@
       "title": "内部・閉包・境界",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "$A\\subset X$ に含まれる開集合の和を内部 $\\Int A$，$A$ を含む閉集合の共通部分を閉包 $\\cl A$ とする．$\\bd A=\\cl A\\cap\\cl{X\\setminus A}$ を境界という．",
+      "statement_tex": "位相空間 $X$ について，$A\\subset X$ に含まれる開集合の和を内部 $\\Int A$，$A$ を含む閉集合の共通部分を閉包 $\\cl A$ とする．$\\bd A=\\cl A\\cap\\cl{X\\setminus A}$ を境界という．",
       "tex_labels": [],
       "source": {
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 129,
         "last_line": 129,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -1460,7 +1460,7 @@
       "title": "閉包と近傍",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$x\\in\\cl A$ と任意の $x$ の近傍が $A$ と交わることは同値である．また $x\\in\\Int A$ と $A$ が $x$ の近傍であることは同値である．",
+      "statement_tex": "位相空間 $X$ と部分集合 $A\\subset X$ と点 $x\\in X$ をとる．$x\\in\\cl A$ と任意の $x$ の近傍が $A$ と交わることは同値である．また $x\\in\\Int A$ と $A$ が $x$ の近傍であることは同値である．",
       "tex_labels": [
         "closure"
       ],
@@ -1468,7 +1468,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 130,
         "last_line": 130,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 131
       },
       "explicit_ref_labels": [],
@@ -1489,7 +1489,7 @@
       "title": "閉包・内部の演算法則",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$\\cl{\\cl A}=\\cl A$，$\\Int(\\Int A)=\\Int A$，$\\cl{A\\cup B}=\\cl A\\cup\\cl B$，$\\Int(A\\cap B)=\\Int A\\cap\\Int B$，$X\\setminus\\cl A=\\Int(X\\setminus A)$．また $\\bd A=\\cl A\\setminus\\Int A$．",
+      "statement_tex": "位相空間 $X$ と部分集合 $A,B\\subset X$ について，$\\cl{\\cl A}=\\cl A$，$\\Int(\\Int A)=\\Int A$，$\\cl{A\\cup B}=\\cl A\\cup\\cl B$，$\\Int(A\\cap B)=\\Int A\\cap\\Int B$，$X\\setminus\\cl A=\\Int(X\\setminus A)$．また $\\bd A=\\cl A\\setminus\\Int A$．",
       "tex_labels": [
         "closurecalc"
       ],
@@ -1497,7 +1497,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 132,
         "last_line": 132,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 135
       },
       "explicit_ref_labels": [],
@@ -1518,13 +1518,13 @@
       "title": "稠密集合",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "$\\cl A=X$ のとき $A$ は $X$ において稠密という．",
+      "statement_tex": "位相空間 $X$ と部分集合 $A\\subset X$ について，$\\cl A=X$ のとき $A$ は $X$ において稠密という．",
       "tex_labels": [],
       "source": {
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 136,
         "last_line": 136,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -1543,7 +1543,7 @@
       "title": "稠密性の判定",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$A$ が稠密であることと，空でない任意の開集合（または基本開集合）が $A$ と交わることは同値である．",
+      "statement_tex": "位相空間 $X$ と部分集合 $A\\subset X$ について，$A$ が稠密であることと，空でない任意の開集合（または基本開集合）が $A$ と交わることは同値である．",
       "tex_labels": [
         "dense"
       ],
@@ -1551,7 +1551,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 137,
         "last_line": 137,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 138
       },
       "explicit_ref_labels": [
@@ -1585,7 +1585,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 139,
         "last_line": 139,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 140
       },
       "explicit_ref_labels": [
@@ -1594,7 +1594,7 @@
       "prior_knowledge_ids": [],
       "concurrent_example_only_ids": [],
       "concurrent_example_only": false,
-      "proof_or_solution_tex": "定理\\ref{closure}より，任意の $r>0$ に対して $d(x,a)<r$ となる $a\\in A$ が存在することと同値である．これは下限が0という条件にほかならない．",
+      "proof_or_solution_tex": "定理\\ref{closure}より，任意の実数 $r>0$ に対して $d(x,a)<r$ となる $a\\in A$ が存在することと同値である．これは下限が0という条件にほかならない．",
       "explicit_refs": [
         {
           "label": "closure",
@@ -1613,13 +1613,13 @@
       "title": "境界",
       "title_origin": "source",
       "status": "exercise_unsolved",
-      "statement_tex": "$\\bd A=\\bd(X\\setminus A)$ と $\\bd(A\\cup B)\\subset\\bd A\\cup\\bd B$ を示せ．",
+      "statement_tex": "位相空間 $X$ と部分集合 $A,B\\subset X$ について，$\\bd A=\\bd(X\\setminus A)$ と $\\bd(A\\cup B)\\subset\\bd A\\cup\\bd B$ を示せ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 141,
         "last_line": 141,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -1638,13 +1638,13 @@
       "title": "閉包と無限和",
       "title_origin": "source",
       "status": "exercise_unsolved",
-      "statement_tex": "$\\cl{\\bigcup_n A_n}=\\bigcup_n\\cl{A_n}$ が成り立たない例を与えよ．",
+      "statement_tex": "位相空間 $X$ の部分集合列 $(A_n)$ について，$\\cl{\\bigcup_n A_n}=\\bigcup_n\\cl{A_n}$ が成り立たない例を与えよ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 142,
         "last_line": 142,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -1671,7 +1671,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 145,
         "last_line": 147,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "prior_knowledge_ids": [],
       "concurrent_example_only_ids": [],
@@ -1690,7 +1690,7 @@
       "title": "台と局所的な零性",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$f$ の台は閉集合であり，$x\\notin\\operatorname{supp}f$ であることと，$x$ のある開近傍 $U$ 上で $f$ が恒等的に零であることは同値である．特に台は，その外で $f$ が零となる最小の閉集合である．",
+      "statement_tex": "位相空間 $X$ 上の関数 $f:X\\to\\F$（$\\F=\\R$ または $\\C$）と点 $x\\in X$ をとる．$f$ の台は閉集合であり，$x\\notin\\operatorname{supp}f$ であることと，$x$ のある開近傍 $U$ 上で $f$ が恒等的に零であることは同値である．特に台は，その外で $f$ が零となる最小の閉集合である．",
       "tex_labels": [
         "supportlocalzero"
       ],
@@ -1698,7 +1698,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 148,
         "last_line": 148,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 149
       },
       "prior_knowledge_ids": [],
@@ -1732,7 +1732,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 150,
         "last_line": 150,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "prior_knowledge_ids": [],
       "concurrent_example_only_ids": [],
@@ -1751,7 +1751,7 @@
       "title": "集積点・孤立点・導集合",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "$A\\subset X$ とする．$x$ の任意の開近傍が $A\\setminus\\{x\\}$ と交わるとき $x$ を $A$ の集積点といい，その全体を導集合 $A'$ と書く．これは微分積分学 I 定義7.1の一般化である．$x\\in A$ が集積点でないとき $A$ の孤立点という．すべての点が孤立点である部分集合を離散部分集合という．",
+      "statement_tex": "位相空間 $X$ と点 $x\\in X$ をとる．$A\\subset X$ とする．$x$ の任意の開近傍が $A\\setminus\\{x\\}$ と交わるとき $x$ を $A$ の集積点といい，その全体を導集合 $A'$ と書く．これは微分積分学 I 定義7.1の一般化である．$x\\in A$ が集積点でないとき $A$ の孤立点という．すべての点が孤立点である部分集合を離散部分集合という．",
       "tex_labels": [
         "derivedset"
       ],
@@ -1759,7 +1759,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 155,
         "last_line": 155,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "prior_knowledge_ids": [
         "CAL1-D-7.1"
@@ -1780,7 +1780,7 @@
       "title": "導集合と閉包",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$\\cl A=A\\cup A'$ である．",
+      "statement_tex": "位相空間 $X$ と部分集合 $A\\subset X$ に対し，$\\cl A=A\\cup A'$ である．",
       "tex_labels": [
         "closurederived"
       ],
@@ -1788,7 +1788,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 156,
         "last_line": 156,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 157
       },
       "prior_knowledge_ids": [],
@@ -1816,7 +1816,7 @@
       "title": "台の演算法則",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "実数値または複素数値関数 $f,g$ に対し\n\\[\n\\operatorname{supp}(f+g)\\subset\\operatorname{supp}f\\cup\\operatorname{supp}g,\\qquad\n\\operatorname{supp}(fg)\\subset\\operatorname{supp}f\\cap\\operatorname{supp}g\n\\]\nである．",
+      "statement_tex": "位相空間 $X$ 上で，実数値または複素数値関数 $f,g$ に対し\n\\[\n\\operatorname{supp}(f+g)\\subset\\operatorname{supp}f\\cup\\operatorname{supp}g,\\qquad\n\\operatorname{supp}(fg)\\subset\\operatorname{supp}f\\cap\\operatorname{supp}g\n\\]\nである．",
       "tex_labels": [
         "supportops"
       ],
@@ -1824,7 +1824,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 158,
         "last_line": 163,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 164
       },
       "prior_knowledge_ids": [],
@@ -1851,7 +1851,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 165,
         "last_line": 165,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "prior_knowledge_ids": [],
       "concurrent_example_only_ids": [],
@@ -1876,7 +1876,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 166,
         "last_line": 166,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "prior_knowledge_ids": [],
       "concurrent_example_only_ids": [],
@@ -1901,7 +1901,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 171,
         "last_line": 171,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -1920,7 +1920,7 @@
       "title": "連続性の特徴づけ",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "次の条件は同値である．(i) $f$ は連続．(ii) すべての点で連続．(iii) 閉集合の逆像は閉．(iv) $f(\\cl A)\\subset\\cl{f(A)}$ ($A\\subset X$)．また (i) では終域の準開基の元の逆像だけを調べれば十分である．",
+      "statement_tex": "位相空間 $X,Y$ と写像 $f:X\\to Y$ をとる．次の条件は同値である．(i) $f$ は連続．(ii) すべての点で連続．(iii) 閉集合の逆像は閉．(iv) $f(\\cl A)\\subset\\cl{f(A)}$ ($A\\subset X$)．また (i) では終域の準開基の元の逆像だけを調べれば十分である．",
       "tex_labels": [
         "cont"
       ],
@@ -1928,7 +1928,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 172,
         "last_line": 172,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 176
       },
       "explicit_ref_labels": [
@@ -1963,7 +1963,7 @@
       "title": "距離空間の連続性",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "距離空間の間の写像が $x$ で連続であることは，任意の $\\varepsilon>0$ に対しある $\\delta>0$ が存在して $d_X(x,y)<\\delta$ なら $d_Y(f(x),f(y))<\\varepsilon$ となることと同値である．",
+      "statement_tex": "距離空間 $(X,d_X),(Y,d_Y)$ の間の写像 $f:X\\to Y$ が点 $x\\in X$ で連続であることは，任意の $\\varepsilon>0$ に対しある $\\delta>0$ が存在して $d_X(x,y)<\\delta$ なら $d_Y(f(x),f(y))<\\varepsilon$ となることと同値である．",
       "tex_labels": [
         "metriccont"
       ],
@@ -1971,7 +1971,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 177,
         "last_line": 177,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 178
       },
       "explicit_ref_labels": [],
@@ -1992,7 +1992,7 @@
       "title": "合成と恒等写像",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "恒等写像と連続写像の合成は連続である．",
+      "statement_tex": "位相空間 $X$ の恒等写像 $\\mathrm{id}_X$ と，連続写像 $f:X\\to Y,g:Y\\to Z$（$Y,Z$ は位相空間）の合成 $g\\circ f$は連続である．",
       "tex_labels": [
         "compose"
       ],
@@ -2000,14 +2000,14 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 179,
         "last_line": 179,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 180
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
       "concurrent_example_only_ids": [],
       "concurrent_example_only": false,
-      "proof_or_solution_tex": "$(gf)^{-1}(V)=f^{-1}(g^{-1}(V))$ を用いる．",
+      "proof_or_solution_tex": "任意の開集合 $V\\subset Z$ に対して $(gf)^{-1}(V)=f^{-1}(g^{-1}(V))$ を用いる．",
       "explicit_refs": []
     },
     {
@@ -2021,13 +2021,13 @@
       "title": "開写像・閉写像・同相写像",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "開集合の像が開である写像を開写像，閉集合の像が閉である写像を閉写像という．連続な全単射で逆写像も連続なものを同相写像という．",
+      "statement_tex": "位相空間 $X,Y$ と写像 $f:X\\to Y$ について，開集合の像が開である写像を開写像，閉集合の像が閉である写像を閉写像という．連続な全単射で逆写像も連続なものを同相写像という．",
       "tex_labels": [],
       "source": {
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 181,
         "last_line": 181,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -2046,7 +2046,7 @@
       "title": "同相写像の判定",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "連続な全単射について，開写像であること，閉写像であること，同相写像であることは同値である．",
+      "statement_tex": "位相空間 $X,Y$ の間の連続全単射 $f:X\\to Y$ について，開写像であること，閉写像であること，同相写像であることは同値である．",
       "tex_labels": [
         "homeo"
       ],
@@ -2054,7 +2054,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 182,
         "last_line": 182,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 183
       },
       "explicit_ref_labels": [],
@@ -2081,7 +2081,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 184,
         "last_line": 184,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 185
       },
       "explicit_ref_labels": [],
@@ -2110,7 +2110,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 186,
         "last_line": 186,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -2131,13 +2131,13 @@
       "title": "同値距離",
       "title_origin": "source",
       "status": "exercise_unsolved",
-      "statement_tex": "二つの距離 $d_1,d_2$ が $c d_1\\le d_2\\le C d_1$ ($0<c\\le C$) を満たすとき，両位相が一致することを示せ．",
+      "statement_tex": "同じ集合 $X$ 上で，二つの距離 $d_1,d_2$ が $c d_1\\le d_2\\le C d_1$ ($0<c\\le C$) を満たすとき，両位相が一致することを示せ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 187,
         "last_line": 187,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -2156,13 +2156,13 @@
       "title": "閉包の像",
       "title_origin": "source",
       "status": "exercise_unsolved",
-      "statement_tex": "連続写像 $f:X\\to Y$ について $f(\\cl A)=\\cl{f(A)}$ が成立しない例を与えよ．",
+      "statement_tex": "位相空間 $X,Y$ と部分集合 $A\\subset X$ をとる．連続写像 $f:X\\to Y$ について $f(\\cl A)=\\cl{f(A)}$ が成立しない例を与えよ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 188,
         "last_line": 188,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -2181,13 +2181,13 @@
       "title": "相対位相",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "$A\\subset X$ に対し $\\calT_A=\\{A\\cap U:U\\in\\calT_X\\}$ を相対位相という．$A$ にこれを入れた空間を部分空間という．",
+      "statement_tex": "位相空間 $(X,\\calT_X)$ について，$A\\subset X$ に対し $\\calT_A=\\{A\\cap U:U\\in\\calT_X\\}$ を相対位相という．$A$ にこれを入れた空間を部分空間という．",
       "tex_labels": [],
       "source": {
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 194,
         "last_line": 194,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -2206,7 +2206,7 @@
       "title": "部分空間の構造",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "相対位相は位相であり，その閉集合は $A\\cap F$ ($F$ は $X$ の閉集合) の形である．$B\\subset A$ の $A$ における閉包は $A\\cap\\cl B$ である．$X$ の開基の各元と $A$ との共通部分は $A$ の開基となる．",
+      "statement_tex": "位相空間 $X$ と部分集合 $A\\subset X$ について，相対位相は位相であり，その閉集合は $A\\cap F$ ($F$ は $X$ の閉集合) の形である．$B\\subset A$ の $A$ における閉包は $A\\cap\\cl B$ である．$X$ の開基の各元と $A$ との共通部分は $A$ の開基となる．",
       "tex_labels": [
         "subspace"
       ],
@@ -2214,7 +2214,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 195,
         "last_line": 195,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 208
       },
       "explicit_ref_labels": [],
@@ -2235,7 +2235,7 @@
       "title": "相対位相の普遍性",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "包含写像 $i:A\\to X$ は連続であり，任意の写像 $g:Z\\to A$ は $ig:Z\\to X$ が連続であるとき，かつそのときに限り連続である．",
+      "statement_tex": "位相空間 $X$ と部分集合 $A\\subset X$（相対位相を入れる）と位相空間 $Z$ をとる．包含写像 $i:A\\to X$ は連続であり，任意の写像 $g:Z\\to A$ は $ig:Z\\to X$ が連続であるとき，かつそのときに限り連続である．",
       "tex_labels": [
         "subuniv"
       ],
@@ -2243,7 +2243,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 209,
         "last_line": 209,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 210
       },
       "explicit_ref_labels": [],
@@ -2264,13 +2264,13 @@
       "title": "埋め込み",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "写像 $f:X\\to Y$ が単射であり，像 $f(X)$ に相対位相を入れると $X\\to f(X)$ が同相となるとき埋め込みという．",
+      "statement_tex": "位相空間 $X,Y$ の間で，写像 $f:X\\to Y$ が単射であり，像 $f(X)$ に相対位相を入れると $X\\to f(X)$ が同相となるとき埋め込みという．",
       "tex_labels": [],
       "source": {
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 211,
         "last_line": 211,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -2289,7 +2289,7 @@
       "title": "制限と距離の相対位相",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "連続写像の部分空間への制限は連続である．また距離空間の部分集合に距離を制限して得る位相は相対位相と一致する．",
+      "statement_tex": "位相空間 $X,Y$ の間の連続写像 $f:X\\to Y$ の部分空間 $A\\subset X$ への制限は連続である．また距離空間の部分集合に距離を制限して得る位相は相対位相と一致する．",
       "tex_labels": [
         "restriction"
       ],
@@ -2297,14 +2297,14 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 212,
         "last_line": 212,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 213
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
       "concurrent_example_only_ids": [],
       "concurrent_example_only": false,
-      "proof_or_solution_tex": "制限は包含写像との合成である．制限距離の開球は $A\\cap B_d(a,r)$ であり，これらが双方の開基となる．",
+      "proof_or_solution_tex": "制限は包含写像との合成である．制限距離の開球は $A\\cap B_d(a,r)$（$a\\in A,r>0$） であり，これらが双方の開基となる．",
       "explicit_refs": []
     },
     {
@@ -2324,7 +2324,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 214,
         "last_line": 214,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 215
       },
       "explicit_ref_labels": [
@@ -2352,13 +2352,13 @@
       "title": "開部分空間",
       "title_origin": "source",
       "status": "exercise_unsolved",
-      "statement_tex": "$A$ が $X$ で開なら $A$ の開集合は $X$ でも開であることを示せ．",
+      "statement_tex": "位相空間 $X$ と部分集合 $A\\subset X$ について，$A$ が $X$ で開なら $A$ の開集合は $X$ でも開であることを示せ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 216,
         "last_line": 216,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -2377,13 +2377,13 @@
       "title": "相対位相の推移性",
       "title_origin": "source",
       "status": "exercise_unsolved",
-      "statement_tex": "$A\\subset B\\subset X$ に相対位相を順に入れても $X$ から直接入れても同じ位相となることを示せ．",
+      "statement_tex": "位相空間 $X$ について，$A\\subset B\\subset X$ に相対位相を順に入れても $X$ から直接入れても同じ位相となることを示せ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 217,
         "last_line": 217,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -2402,7 +2402,7 @@
       "title": "連続写像の貼り合わせ",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$X=\\bigcup_i A_i$ が開被覆または有限閉被覆であるとする．各 $f_i:A_i\\to Y$ が連続で重なり上で一致するとき，一意な連続写像 $f:X\\to Y$ で $f|_{A_i}=f_i$ となるものが存在する．",
+      "statement_tex": "位相空間 $X,Y$ と部分集合族 $(A_i)_{i\\in I}$ をとる．$X=\\bigcup_i A_i$ が開被覆または有限閉被覆であるとする．各 $f_i:A_i\\to Y$ が連続で重なり上で一致するとき，一意な連続写像 $f:X\\to Y$ で $f|_{A_i}=f_i$ となるものが存在する．",
       "tex_labels": [
         "pasting"
       ],
@@ -2410,13 +2410,13 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 221,
         "last_line": 221,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 222
       },
       "prior_knowledge_ids": [],
       "concurrent_example_only_ids": [],
       "concurrent_example_only": false,
-      "proof_or_solution_tex": "重なり上の一致から $f(x)=f_i(x)$ ($x\\in A_i$) は矛盾なく定まり，一意である．開被覆の場合，開集合 $V\\subset Y$ に対し $f^{-1}(V)=\\bigcup_i f_i^{-1}(V)$ は開集合の和である．有限閉被覆の場合，閉集合 $F\\subset Y$ の逆像は有限個の閉集合 $f_i^{-1}(F)$ の和である．定理\\ref{cont}により連続性を得る．",
+      "proof_or_solution_tex": "重なり上の一致から 写像 $f:X\\to Y$ を $f(x)=f_i(x)$（$x\\in A_i$）と定めると は矛盾なく定まり，一意である．開被覆の場合，開集合 $V\\subset Y$ に対し $f^{-1}(V)=\\bigcup_i f_i^{-1}(V)$ は開集合の和である．有限閉被覆の場合，閉集合 $F\\subset Y$ の逆像は有限個の閉集合 $f_i^{-1}(F)$ の和である．定理\\ref{cont}により連続性を得る．",
       "explicit_ref_labels": [
         "cont"
       ],
@@ -2438,7 +2438,7 @@
       "title": "局所同相写像",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "各 $x\\in X$ が開近傍 $U$ をもち，$f(U)$ が $Y$ で開で $f|_U:U\\to f(U)$ が同相となる写像 $f:X\\to Y$ を局所同相写像という．",
+      "statement_tex": "位相空間 $X,Y$ について，各 $x\\in X$ が開近傍 $U$ をもち，$f(U)$ が $Y$ で開で $f|_U:U\\to f(U)$ が同相となる写像 $f:X\\to Y$ を局所同相写像という．",
       "tex_labels": [
         "localhomeo"
       ],
@@ -2446,7 +2446,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 223,
         "last_line": 223,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "prior_knowledge_ids": [],
       "concurrent_example_only_ids": [],
@@ -2465,13 +2465,13 @@
       "title": "局所同相写像の性質",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "局所同相写像は連続な開写像であり，全単射な局所同相写像は同相写像である．",
+      "statement_tex": "位相空間 $X,Y$ と写像 $f:X\\to Y$ について，局所同相写像は連続な開写像であり，全単射な局所同相写像は同相写像である．",
       "tex_labels": [],
       "source": {
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 224,
         "last_line": 224,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 225
       },
       "prior_knowledge_ids": [],
@@ -2492,7 +2492,7 @@
       "title": "零延長",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$U\\subset X$ を開集合とし，連続関数 $f:U\\to\\F$ の非零集合が $X$ の閉集合 $K\\subset U$ に含まれるとする．$U$ の外で $0$ と定めた延長は $X$ 上連続であり，その台は $K$ に含まれる．",
+      "statement_tex": "位相空間 $X$ と $\\F=\\R$ または $\\C$ をとる．$U\\subset X$ を開集合とし，連続関数 $f:U\\to\\F$ の非零集合が $X$ の閉集合 $K\\subset U$ に含まれるとする．$U$ の外で $0$ と定めた延長は $X$ 上連続であり，その台は $K$ に含まれる．",
       "tex_labels": [
         "zeroextension"
       ],
@@ -2500,7 +2500,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 226,
         "last_line": 226,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 227
       },
       "prior_knowledge_ids": [],
@@ -2539,7 +2539,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 228,
         "last_line": 228,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "prior_knowledge_ids": [],
       "concurrent_example_only_ids": [],
@@ -2558,13 +2558,13 @@
       "title": "等長写像と同相写像",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "等長写像は像への同相写像である．",
+      "statement_tex": "距離空間 $(X,d_X),(Y,d_Y)$ の間の等長写像 $f:X\\to Y$ は像への同相写像である．",
       "tex_labels": [],
       "source": {
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 229,
         "last_line": 229,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 230
       },
       "prior_knowledge_ids": [],
@@ -2598,7 +2598,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 235,
         "last_line": 235,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -2617,7 +2617,7 @@
       "title": "積の開基",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "積位相の開基は $\\prod_i U_i$（各 $U_i$ は開で，有限個を除いて $U_i=X_i$）である．",
+      "statement_tex": "位相空間族 $(X_i)_{i\\in I}$ の直積 $X=\\prod_{i\\in I}X_i$ をとる．積位相の開基は $\\prod_i U_i$（各 $U_i$ は開で，有限個を除いて $U_i=X_i$）である．",
       "tex_labels": [
         "prodbasis"
       ],
@@ -2625,7 +2625,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 236,
         "last_line": 236,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 237
       },
       "explicit_ref_labels": [
@@ -2653,7 +2653,7 @@
       "title": "積位相の普遍性",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "写像 $f:Z\\to\\prod_i X_i$ が連続であることと，すべての $\\pi_i f$ が連続であることは同値である．積位相はすべての射影を連続にする最弱の位相である．",
+      "statement_tex": "位相空間 $Z$ と位相空間族 $(X_i)_{i\\in I}$ をとる．写像 $f:Z\\to\\prod_i X_i$ が連続であることと，すべての $\\pi_i f$ が連続であることは同値である．積位相はすべての射影を連続にする最弱の位相である．",
       "tex_labels": [
         "produniv"
       ],
@@ -2661,7 +2661,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 238,
         "last_line": 238,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 245
       },
       "explicit_ref_labels": [
@@ -2699,7 +2699,7 @@
       "title": "成分写像の積",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "連続写像 $f_i:X_i\\to Y_i$ に対し $(x_i)\\mapsto(f_i(x_i))$ は連続である．各 $f_i$ が同相なら積写像も同相である．",
+      "statement_tex": "位相空間族 $(X_i)_{i\\in I},(Y_i)_{i\\in I}$ をとる．連続写像 $f_i:X_i\\to Y_i$ に対し $(x_i)\\mapsto(f_i(x_i))$ は連続である．各 $f_i$ が同相なら積写像も同相である．",
       "tex_labels": [
         "prodmap"
       ],
@@ -2707,7 +2707,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 246,
         "last_line": 246,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 247
       },
       "explicit_ref_labels": [
@@ -2735,13 +2735,13 @@
       "title": "有限積の距離",
       "title_origin": "source",
       "status": "worked_solution",
-      "statement_tex": "有限個の距離空間の積に $d(x,y)=\\max_i d_i(x_i,y_i)$ を入れると積位相が得られることを示せ．",
+      "statement_tex": "距離空間 $(X_i,d_i)$（$1\\le i\\le n$，$n\\ge1$）をとる．有限個の距離空間の積に $d(x,y)=\\max_i d_i(x_i,y_i)$ を入れると積位相が得られることを示せ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 248,
         "last_line": 248,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 249
       },
       "explicit_ref_labels": [
@@ -2775,7 +2775,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 250,
         "last_line": 250,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [
         "basis"
@@ -2807,7 +2807,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 251,
         "last_line": 251,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -2826,13 +2826,13 @@
       "title": "対角埋め込み",
       "title_origin": "source",
       "status": "exercise_unsolved",
-      "statement_tex": "対角写像 $x\\mapsto(x,x)$ が $X\\times X$ への埋め込みであることを示せ．",
+      "statement_tex": "位相空間 $X$ に対し，対角写像 $x\\mapsto(x,x)$ が $X\\times X$ への埋め込みであることを示せ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 252,
         "last_line": 252,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -2859,7 +2859,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 257,
         "last_line": 257,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "prior_knowledge_ids": [],
       "concurrent_example_only_ids": [],
@@ -2878,7 +2878,7 @@
       "title": "初期位相の普遍性",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "初期位相は各 $f_i$ を連続とする最弱の位相である．任意の位相空間 $Z$ に対し $g:Z\\to X$ が連続であることと，すべての $f_i\\circ g$ が連続であることは同値である．",
+      "statement_tex": "集合 $X$ と位相空間族 $(Y_i)_{i\\in I}$ への写像族 $f_i:X\\to Y_i$ について，初期位相は各 $f_i$ を連続とする最弱の位相である．任意の位相空間 $Z$ に対し $g:Z\\to X$ が連続であることと，すべての $f_i\\circ g$ が連続であることは同値である．",
       "tex_labels": [
         "initialuniversal"
       ],
@@ -2886,7 +2886,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 258,
         "last_line": 258,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 259
       },
       "prior_knowledge_ids": [],
@@ -2915,7 +2915,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 261,
         "last_line": 265,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 266
       },
       "prior_knowledge_ids": [
@@ -2938,13 +2938,13 @@
       "title": "商位相と商写像",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "全射 $q:X\\to Y$ に対し $\\{V\\subset Y:q^{-1}(V)\\text{ は }X\\text{ で開}\\}$ を商位相という．特に同値関係の商集合（集合と論理 定義9.3）に標準全射で入れる位相を商位相という．終域にこの位相が入った全射を商写像という．",
+      "statement_tex": "位相空間 $X$ と集合 $Y$ をとる．全射 $q:X\\to Y$ に対し $\\{V\\subset Y:q^{-1}(V)\\text{ は }X\\text{ で開}\\}$ を商位相という．特に同値関係の商集合（集合と論理 定義9.3）に標準全射で入れる位相を商位相という．終域にこの位相が入った全射を商写像という．",
       "tex_labels": [],
       "source": {
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 272,
         "last_line": 272,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [
@@ -2965,7 +2965,7 @@
       "title": "商位相の性質",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "商位相は位相であり，$q$ を連続にする最強の位相である．連続な全射が開写像または閉写像なら商写像である．",
+      "statement_tex": "位相空間 $X$ と集合 $Y$ への全射 $q:X\\to Y$ による商位相は位相であり，$q$ を連続にする最強の位相である．連続な全射が開写像または閉写像なら商写像である．",
       "tex_labels": [
         "quotprop"
       ],
@@ -2973,7 +2973,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 273,
         "last_line": 273,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 275
       },
       "explicit_ref_labels": [],
@@ -2994,7 +2994,7 @@
       "title": "商位相の普遍性",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "商写像 $q:X\\to Y$ に対し，写像 $g:Y\\to Z$ が連続であることと $gq$ が連続であることは同値である．従って $q$ の各ファイバー上で一定な連続写像 $f:X\\to Z$ は一意の連続写像 $\\bar f:Y\\to Z$ を誘導する．",
+      "statement_tex": "位相空間 $X,Y,Z$ をとる．商写像 $q:X\\to Y$ に対し，写像 $g:Y\\to Z$ が連続であることと $gq$ が連続であることは同値である．従って $q$ の各ファイバー上で一定な連続写像 $f:X\\to Z$ は一意の連続写像 $\\bar f:Y\\to Z$ を誘導する．",
       "tex_labels": [
         "quotuniv"
       ],
@@ -3002,7 +3002,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 276,
         "last_line": 276,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 283
       },
       "explicit_ref_labels": [],
@@ -3031,7 +3031,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 287,
         "last_line": 287,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 288
       },
       "explicit_ref_labels": [
@@ -3065,7 +3065,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 289,
         "last_line": 289,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [
@@ -3089,13 +3089,13 @@
       "title": "商写像の合成",
       "title_origin": "source",
       "status": "exercise_unsolved",
-      "statement_tex": "商写像の合成が商写像であることを示せ．",
+      "statement_tex": "位相空間 $X,Y,Z$ と商写像 $q:X\\to Y,p:Y\\to Z$ について，商写像の合成が商写像であることを示せ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 290,
         "last_line": 290,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -3114,13 +3114,13 @@
       "title": "一点への縮約",
       "title_origin": "source",
       "status": "exercise_unsolved",
-      "statement_tex": "非空部分集合 $A$ を一点に潰す商 $X/A$ の開集合を逆像で記述せよ．",
+      "statement_tex": "位相空間 $X$ について，非空部分集合 $A$ を一点に潰す商 $X/A$ の開集合を逆像で記述せよ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 291,
         "last_line": 291,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -3147,7 +3147,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 296,
         "last_line": 296,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "prior_knowledge_ids": [],
       "concurrent_example_only_ids": [],
@@ -3166,13 +3166,13 @@
       "title": "終位相の普遍性",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "終位相は各 $g_i$ を連続とする最強の位相である．終位相を入れた $Y$ から位相空間 $Z$ への写像 $h$ が連続であることと，各 $h\\circ g_i$ が連続であることは同値である．",
+      "statement_tex": "位相空間族 $(X_i)_{i\\in I}$ と集合 $Y$ への写像族 $g_i:X_i\\to Y$ について，終位相は各 $g_i$ を連続とする最強の位相である．終位相を入れた $Y$ から位相空間 $Z$ への写像 $h$ が連続であることと，各 $h\\circ g_i$ が連続であることは同値である．",
       "tex_labels": [],
       "source": {
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 297,
         "last_line": 297,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 298
       },
       "prior_knowledge_ids": [],
@@ -3193,13 +3193,13 @@
       "title": "位相的直和",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "集合としての直和 $\\bigsqcup_i X_i$ に各包含写像からの終位相を入れた空間を位相的直和という．各成分は開かつ閉であり，直和からの写像は各成分への制限が連続であるとき，かつそのときに限り連続である．",
+      "statement_tex": "位相空間族 $(X_i)_{i\\in I}$ について，集合としての直和 $\\bigsqcup_i X_i$ に各包含写像からの終位相を入れた空間を位相的直和という．各成分は開かつ閉であり，直和からの写像は各成分への制限が連続であるとき，かつそのときに限り連続である．",
       "tex_labels": [],
       "source": {
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 299,
         "last_line": 299,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 300
       },
       "prior_knowledge_ids": [],
@@ -3220,13 +3220,13 @@
       "title": "点列の収束",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "点列 $(x_n)$ が $x$ に収束するとは，$x$ の任意の近傍 $U$ に対し十分大きい $n$ で $x_n\\in U$ となることをいう．$x_n\\to x$ と書く．",
+      "statement_tex": "位相空間 $X$ の点 $x\\in X$ と点列 $(x_n)$ をとる．点列 $(x_n)$ が $x$ に収束するとは，$x$ の任意の近傍 $U$ に対し十分大きい $n$ で $x_n\\in U$ となることをいう．$x_n\\to x$ と書く．",
       "tex_labels": [],
       "source": {
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 305,
         "last_line": 305,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -3245,7 +3245,7 @@
       "title": "距離空間の収束と連続写像",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "距離空間では $x_n\\to x$ と $d(x_n,x)\\to0$ は同値である．連続写像 $f$ は収束を保存する．",
+      "statement_tex": "距離空間 $(X,d)$ の点列 $(x_n)$ と点 $x\\in X$ について， $x_n\\to x$ と $d(x_n,x)\\to0$ は同値である．連続写像 $f$ は収束を保存する．",
       "tex_labels": [
         "seqcont"
       ],
@@ -3253,7 +3253,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 306,
         "last_line": 306,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 307
       },
       "explicit_ref_labels": [],
@@ -3274,13 +3274,13 @@
       "title": "可算公理と可分性",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "各点が高々可算な局所基をもつ空間を第一可算，空間全体が高々可算な開基をもつ空間を第二可算という．高々可算な稠密集合をもつ空間を可分という．",
+      "statement_tex": "位相空間 $X$ について，各点が高々可算な局所基をもつ空間を第一可算，空間全体が高々可算な開基をもつ空間を第二可算という．高々可算な稠密集合をもつ空間を可分という．",
       "tex_labels": [],
       "source": {
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 308,
         "last_line": 308,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -3299,7 +3299,7 @@
       "title": "第一可算空間の点列判定",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "第一可算空間 $X$ では $x\\in\\cl A$ と $A$ 内の点列で $x$ に収束するものが存在することは同値である．また写像 $f:X\\to Y$ の連続性は収束点列を保存することと同値である．",
+      "statement_tex": "第一可算空間 $X$ と部分集合 $A\\subset X$，点 $x\\in X$，位相空間 $Y$ について， $x\\in\\cl A$ と $A$ 内の点列で $x$ に収束するものが存在することは同値である．また写像 $f:X\\to Y$ の連続性は収束点列を保存することと同値である．",
       "tex_labels": [
         "firstcount"
       ],
@@ -3307,7 +3307,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 309,
         "last_line": 309,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 312
       },
       "explicit_ref_labels": [
@@ -3319,7 +3319,7 @@
       ],
       "concurrent_example_only_ids": [],
       "concurrent_example_only": false,
-      "proof_or_solution_tex": "$x$ の可算局所基を $(U_n)$ とし（有限の場合は繰り返す），$V_n=\\bigcap_{j=1}^nU_j$ とおく．$V_{n+1}\\subset V_n$ であり，任意の $x$ の近傍 $W$ に対してある $U_j\\subset W$ が存在するから $V_j\\subset W$．従って $(V_n)$ も局所基である．\n$x\\in\\cl A$ なら定理\\ref{closure}により各 $V_n$ は $A$ と交わる．各 $A\\cap V_n$ から $x_n$ を選ぶ（集合と論理 公理13.2）．任意の近傍 $W$ に対して $V_j\\subset W$ となる $j$ があり，$n\\ge j$ では $x_n\\in V_n\\subset V_j\\subset W$ なので $x_n\\to x$ である．逆に $A$ 内の点列が $x$ に収束するなら任意の近傍は列の十分後の項を含み，従って $A$ と交わる．定理\\ref{closure}より $x\\in\\cl A$．\n連続写像が収束を保存することは既に示した．逆に全ての収束点列を保存する $f$ を考える．任意の $A\\subset X$ と $x\\in\\cl A$ に対して先の議論で $A$ 内の点列 $x_n\\to x$ をとれば $f(x_n)\\to f(x)$ である．従って $f(x)\\in\\cl{f(A)}$．定理\\ref{cont}の閉包による条件が成立するため $f$ は連続である．",
+      "proof_or_solution_tex": "$x$ の可算局所基を $(U_n)_{n\\ge1}$ とし（有限の場合は繰り返す），$V_n=\\bigcap_{j=1}^nU_j$ とおく．$V_{n+1}\\subset V_n$ であり，任意の $x$ の近傍 $W$ に対してある $U_j\\subset W$ が存在するから $V_j\\subset W$．従って $(V_n)$ も局所基である．\n$x\\in\\cl A$ なら定理\\ref{closure}により各 $V_n$ は $A$ と交わる．各 $A\\cap V_n$ から $x_n$ を選ぶ（集合と論理 公理13.2）．任意の近傍 $W$ に対して $V_j\\subset W$ となる $j$ があり，$n\\ge j$ では $x_n\\in V_n\\subset V_j\\subset W$ なので $x_n\\to x$ である．逆に $A$ 内の点列が $x$ に収束するなら任意の近傍は列の十分後の項を含み，従って $A$ と交わる．定理\\ref{closure}より $x\\in\\cl A$．\n連続写像が収束を保存することは既に示した．逆に全ての収束点列を保存する $f$ を考える．任意の $A\\subset X$ と $x\\in\\cl A$ に対して先の議論で $A$ 内の点列 $x_n\\to x$ をとれば $f(x_n)\\to f(x)$ である．従って $f(x)\\in\\cl{f(A)}$．定理\\ref{cont}の閉包による条件が成立するため $f$ は連続である．",
       "explicit_refs": [
         {
           "label": "closure",
@@ -3342,7 +3342,7 @@
       "title": "第二可算性の帰結",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "第二可算空間は第一可算かつ可分である．さらに任意の開被覆は高々可算な部分被覆をもつ．",
+      "statement_tex": "位相空間 $X$ について，第二可算空間は第一可算かつ可分である．さらに任意の開被覆は高々可算な部分被覆をもつ．",
       "tex_labels": [
         "secondcount"
       ],
@@ -3350,7 +3350,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 313,
         "last_line": 313,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 316
       },
       "explicit_ref_labels": [
@@ -3380,7 +3380,7 @@
       "title": "距離空間の可算性",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "距離空間は第一可算であり，第二可算性と可分性は同値である．",
+      "statement_tex": "距離空間 $(X,d)$ について，距離空間は第一可算であり，第二可算性と可分性は同値である．",
       "tex_labels": [
         "metriccount"
       ],
@@ -3388,7 +3388,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 317,
         "last_line": 317,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 318
       },
       "explicit_ref_labels": [
@@ -3425,7 +3425,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 319,
         "last_line": 319,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -3450,7 +3450,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 320,
         "last_line": 320,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -3475,7 +3475,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 321,
         "last_line": 321,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -3502,7 +3502,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 326,
         "last_line": 326,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "prior_knowledge_ids": [],
       "concurrent_example_only_ids": [],
@@ -3521,7 +3521,7 @@
       "title": "集積点の点列判定",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "第一可算空間で $x\\in A'$ であることと，$A\\setminus\\{x\\}$ 内の点列が $x$ に収束することは同値である．",
+      "statement_tex": "第一可算空間 $X$ の部分集合 $A\\subset X$ と点 $x\\in X$ について， $x\\in A'$ であることと，$A\\setminus\\{x\\}$ 内の点列が $x$ に収束することは同値である．",
       "tex_labels": [
         "derivedseq"
       ],
@@ -3529,7 +3529,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 327,
         "last_line": 327,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 328
       },
       "prior_knowledge_ids": [],
@@ -3557,13 +3557,13 @@
       "title": "$G_\\delta$集合と$F_\\sigma$集合",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "可算個の開集合の共通部分として表される集合を $G_\\delta$ 集合，可算個の閉集合の和として表される集合を $F_\\sigma$ 集合という．",
+      "statement_tex": "位相空間 $X$ の部分集合について，可算個の開集合の共通部分として表される集合を $G_\\delta$ 集合，可算個の閉集合の和として表される集合を $F_\\sigma$ 集合という．",
       "tex_labels": [],
       "source": {
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 332,
         "last_line": 332,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "prior_knowledge_ids": [],
       "concurrent_example_only_ids": [],
@@ -3582,13 +3582,13 @@
       "title": "距離空間の開閉集合と可算演算",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "距離空間の閉集合は $G_\\delta$ 集合，開集合は $F_\\sigma$ 集合である．",
+      "statement_tex": "距離空間 $(X,d)$ について，距離空間の閉集合は $G_\\delta$ 集合，開集合は $F_\\sigma$ 集合である．",
       "tex_labels": [],
       "source": {
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 333,
         "last_line": 333,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 334
       },
       "prior_knowledge_ids": [],
@@ -3624,7 +3624,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 335,
         "last_line": 335,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "prior_knowledge_ids": [],
       "concurrent_example_only_ids": [],
@@ -3643,7 +3643,7 @@
       "title": "ネットによる閉包と連続性の判定",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "任意の位相空間において $x\\in\\cl A$ と $A$ に値を取るネットで $x$ に収束するものが存在することは同値である．また写像が連続であることと，収束ネットをその極限への収束ネットに移すことは同値である．",
+      "statement_tex": "任意の位相空間 $X$ と部分集合 $A\\subset X$，点 $x\\in X$ について， $x\\in\\cl A$ と $A$ に値を取るネットで $x$ に収束するものが存在することは同値である．また写像が連続であることと，収束ネットをその極限への収束ネットに移すことは同値である．",
       "tex_labels": [
         "netclosure"
       ],
@@ -3651,7 +3651,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 336,
         "last_line": 336,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 337
       },
       "prior_knowledge_ids": [],
@@ -3679,13 +3679,13 @@
       "title": "分離公理",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "異なる二点の少なくとも一方を含み他方を含まない開集合が存在する空間を $T_0$ 空間，異なる任意の二点 $x,y$ に対し $x$ を含み $y$ を含まない開集合が存在する空間を $T_1$ 空間という．異なる二点が互いに交わらない開近傍をもつときHausdorff（$T_2$）空間という．",
+      "statement_tex": "位相空間 $X$ について，異なる二点の少なくとも一方を含み他方を含まない開集合が存在する空間を $T_0$ 空間，異なる任意の二点 $x,y$ に対し $x$ を含み $y$ を含まない開集合が存在する空間を $T_1$ 空間という．異なる二点が互いに交わらない開近傍をもつときHausdorff（$T_2$）空間という．",
       "tex_labels": [],
       "source": {
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 342,
         "last_line": 342,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -3704,7 +3704,7 @@
       "title": "分離公理の関係",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$T_2\\Rightarrow T_1\\Rightarrow T_0$．$T_1$ であることは一点集合がすべて閉であることと同値である．距離空間はHausdorffである．",
+      "statement_tex": "位相空間 $X$ について，$T_2\\Rightarrow T_1\\Rightarrow T_0$．$T_1$ であることは一点集合がすべて閉であることと同値である．距離空間はHausdorffである．",
       "tex_labels": [
         "sep"
       ],
@@ -3712,14 +3712,14 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 343,
         "last_line": 343,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 344
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
       "concurrent_example_only_ids": [],
       "concurrent_example_only": false,
-      "proof_or_solution_tex": "最初の含意は定義による．$T_1$ なら $X\\setminus\\{y\\}$ の各点がその中に開近傍をもつ．逆はこの補集合を使う．距離空間では異なる $x,y$ に半径 $d(x,y)/3$ の開球をとれば三角不等式により交わらない．",
+      "proof_or_solution_tex": "最初の含意は定義による．$T_1$ なら 任意の $y\\in X$ に対して $X\\setminus\\{y\\}$ の各点がその中に開近傍をもつ．逆はこの補集合を使う．距離空間では異なる $x,y$ に半径 $d(x,y)/3$ の開球をとれば三角不等式により交わらない．",
       "explicit_refs": []
     },
     {
@@ -3733,7 +3733,7 @@
       "title": "Hausdorff性の特徴づけ",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$X$ がHausdorffであることと対角集合 $\\Delta=\\{(x,x):x\\in X\\}$ が $X\\times X$ で閉であることは同値である．Hausdorff空間では点列の極限は一意である．",
+      "statement_tex": "位相空間 $X$ について，$X$ がHausdorffであることと対角集合 $\\Delta=\\{(x,x):x\\in X\\}$ が $X\\times X$ で閉であることは同値である．Hausdorff空間では点列の極限は一意である．",
       "tex_labels": [
         "hausdiag"
       ],
@@ -3741,7 +3741,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 345,
         "last_line": 345,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 346
       },
       "explicit_ref_labels": [],
@@ -3762,13 +3762,13 @@
       "title": "正則性・正規性",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "$T_1$ 空間で，点とそれを含まない閉集合が互いに交わらない開近傍をもつものを正則空間とする．$T_1$ 空間で，互いに交わらない二閉集合が互いに交わらない開近傍をもつものを正規空間とする．",
+      "statement_tex": "位相空間 $X$ について，$T_1$ 空間で，点とそれを含まない閉集合が互いに交わらない開近傍をもつものを正則空間とする．$T_1$ 空間で，互いに交わらない二閉集合が互いに交わらない開近傍をもつものを正規空間とする．",
       "tex_labels": [],
       "source": {
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 347,
         "last_line": 347,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -3787,7 +3787,7 @@
       "title": "閉包による分離の判定",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$T_1$ 空間が正則であることと，各 $x\\in U$（$U$ は開）に対し $x\\in V\\subset\\cl V\\subset U$ となる開集合 $V$ が存在することは同値である．正規性では点 $x$ を閉集合 $F\\subset U$ に置き換えればよい．",
+      "statement_tex": "$T_1$ 空間 $X$ をとる．$T_1$ 空間が正則であることと，各 $x\\in U$（$U$ は開）に対し $x\\in V\\subset\\cl V\\subset U$ となる開集合 $V$ が存在することは同値である．正規性では点 $x$ を閉集合 $F\\subset U$ に置き換えればよい．",
       "tex_labels": [
         "regular"
       ],
@@ -3795,7 +3795,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 348,
         "last_line": 348,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 349
       },
       "explicit_ref_labels": [],
@@ -3816,7 +3816,7 @@
       "title": "距離空間の正規性",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "距離空間は正規であり，従って正則である．",
+      "statement_tex": "距離空間 $(X,d)$ について，距離空間は正規であり，従って正則である．",
       "tex_labels": [
         "metricnormal"
       ],
@@ -3824,7 +3824,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 350,
         "last_line": 350,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 361
       },
       "explicit_ref_labels": [
@@ -3833,7 +3833,7 @@
       "prior_knowledge_ids": [],
       "concurrent_example_only_ids": [],
       "concurrent_example_only": false,
-      "proof_or_solution_tex": "空でない互いに交わらない閉集合 $A,B$ をとる．非空集合 $A$ について距離の三角不等式から，任意の $a\\in A$ に対し $d(x,a)\\le d(x,y)+d(y,a)$ である．右辺について $a$ の下限をとると $d(x,A)\\le d(x,y)+d(y,A)$ を得る．$x,y$ を交換して\n\\[\n|d(x,A)-d(y,A)|\\le d(x,y)\n\\]\nとなるので，距離関数 $x\\mapsto d(x,A)$ は連続である．同じことが $B$ についても成立する．閉包の距離による特徴づけから，閉集合 $A$ では $d(x,A)=0$ と $x\\in A$ が同値である．\n従って\n\\[\nU=\\{x:d(x,A)<d(x,B)\\},\\qquad\nV=\\{x:d(x,B)<d(x,A)\\}\n\\]\nは互いに交わらず，それぞれ $A,B$ を含む．不等式は連続関数の値の狭義不等式であり，例えば差 $d(x,B)-d(x,A)>0$ の点で二関数の変動をこの差より十分小さくすれば不等式が保たれる．よって $U,V$ は開である．一方が空の場合には空集合と全体集合が分離を与える．距離空間は $T_1$（命題\\ref{sep}）なので正規であり，一点集合も閉であるから点と閉集合の分離，すなわち正則性が従う．",
+      "proof_or_solution_tex": "空でない互いに交わらない閉集合 $A,B\\subset X$ をとる．非空集合 $A$ について距離の三角不等式から，任意の $a\\in A$ に対し $d(x,a)\\le d(x,y)+d(y,a)$ である．右辺について $a$ の下限をとると $d(x,A)\\le d(x,y)+d(y,A)$ を得る．$x,y$ を交換して\n\\[\n|d(x,A)-d(y,A)|\\le d(x,y)\n\\]\nとなるので，距離関数 $x\\mapsto d(x,A)$ は連続である．同じことが $B$ についても成立する．閉包の距離による特徴づけから，閉集合 $A$ では $d(x,A)=0$ と $x\\in A$ が同値である．\n従って\n\\[\nU=\\{x:d(x,A)<d(x,B)\\},\\qquad\nV=\\{x:d(x,B)<d(x,A)\\}\n\\]\nは互いに交わらず，それぞれ $A,B$ を含む．不等式は連続関数の値の狭義不等式であり，例えば差 $d(x,B)-d(x,A)>0$ の点で二関数の変動をこの差より十分小さくすれば不等式が保たれる．よって $U,V$ は開である．一方が空の場合には空集合と全体集合が分離を与える．距離空間は $T_1$（命題\\ref{sep}）なので正規であり，一点集合も閉であるから点と閉集合の分離，すなわち正則性が従う．",
       "explicit_refs": [
         {
           "label": "sep",
@@ -3860,7 +3860,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 362,
         "last_line": 362,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 372
       },
       "explicit_ref_labels": [
@@ -3893,13 +3893,13 @@
       "title": "逆の含意が成立しない例",
       "title_origin": "source",
       "status": "example",
-      "statement_tex": "二点集合 $\\{0,1\\}$ の位相 $\\{\\varnothing,\\{1\\},X\\}$ は $T_0$ だが $T_1$ でない．無限集合の補有限位相は $T_1$ だが空でない開集合は必ず交わるのでHausdorffでない．",
+      "statement_tex": "$X=\\{0,1\\}$ とする．二点集合 $\\{0,1\\}$ の位相 $\\{\\varnothing,\\{1\\},X\\}$ は $T_0$ だが $T_1$ でない．無限集合の補有限位相は $T_1$ だが空でない開集合は必ず交わるのでHausdorffでない．",
       "tex_labels": [],
       "source": {
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 373,
         "last_line": 373,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -3924,7 +3924,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 374,
         "last_line": 374,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -3949,7 +3949,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 375,
         "last_line": 375,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -3968,13 +3968,13 @@
       "title": "導集合の閉性と相異なる点列",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$T_1$ 空間では導集合 $A'$ は閉である．さらに第一可算なら，$x\\in A'$ は $A\\setminus\\{x\\}$ 内の相異なる点列の極限となることと同値である．",
+      "statement_tex": "$T_1$ 空間 $X$ の部分集合 $A\\subset X$ と点 $x\\in X$ をとる．$T_1$ 空間では導集合 $A'$ は閉である．さらに第一可算なら，$x\\in A'$ は $A\\setminus\\{x\\}$ 内の相異なる点列の極限となることと同値である．",
       "tex_labels": [],
       "source": {
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 380,
         "last_line": 380,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 381
       },
       "prior_knowledge_ids": [],
@@ -3995,7 +3995,7 @@
       "title": "開商写像とHausdorff性",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "開商写像 $q:X\\to Y$ について，$Y$ がHausdorffであるための必要十分条件は $R=\\{(x,x'):q(x)=q(x')\\}$ が $X\\times X$ で閉であることである．",
+      "statement_tex": "位相空間 $X,Y$ をとる．開商写像 $q:X\\to Y$ について，$Y$ がHausdorffであるための必要十分条件は $R=\\{(x,x'):q(x)=q(x')\\}$ が $X\\times X$ で閉であることである．",
       "tex_labels": [
         "quotienthaus"
       ],
@@ -4003,7 +4003,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 382,
         "last_line": 382,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 383
       },
       "prior_knowledge_ids": [],
@@ -4031,7 +4031,7 @@
       "title": "一致点集合と稠密性",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$Y$ がHausdorff空間で $f,g:X\\to Y$ が連続なら $\\{x:f(x)=g(x)\\}$ は閉である．特に稠密集合上で一致すれば $f=g$ である．",
+      "statement_tex": "位相空間 $X,Y$ をとる．$Y$ がHausdorff空間で $f,g:X\\to Y$ が連続なら $\\{x:f(x)=g(x)\\}$ は閉である．特に稠密集合上で一致すれば $f=g$ である．",
       "tex_labels": [
         "denseagree"
       ],
@@ -4039,7 +4039,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 384,
         "last_line": 384,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 385
       },
       "prior_knowledge_ids": [],
@@ -4060,7 +4060,7 @@
       "title": "正則Lindel\\\"of空間の正規性",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "正則かつ Lindel\\\"of な空間は正規である．",
+      "statement_tex": "位相空間 $X$ について，正則かつ Lindel\\\"of な空間は正規である．",
       "tex_labels": [
         "regularlindelof"
       ],
@@ -4068,13 +4068,13 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 386,
         "last_line": 386,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 392
       },
       "prior_knowledge_ids": [],
       "concurrent_example_only_ids": [],
       "concurrent_example_only": false,
-      "proof_or_solution_tex": "交わらない閉集合 $A,B$ を取る．閉部分空間は Lindel\\\"of である（開被覆に補集合を加えればよい）．正則性により $A$ の可算開被覆 $(U_n)$ で $\\cl{U_n}\\cap B=\\varnothing$，$B$ の可算開被覆 $(V_n)$ で $\\cl{V_n}\\cap A=\\varnothing$ となるものを得る（有限の場合は空集合を補う）．\n\\[\nU=\\bigcup_n(U_n\\setminus\\bigcup_{j\\le n}\\cl{V_j}),\\qquad\nV=\\bigcup_n(V_n\\setminus\\bigcup_{j\\le n}\\cl{U_j})\n\\]\nは開で $A\\subset U,B\\subset V$ である．もし両者に属する点があれば対応する添字 $n,m$ について $n\\le m$ または $m\\le n$ のいずれの場合も矛盾する．",
+      "proof_or_solution_tex": "交わらない閉集合 $A,B\\subset X$ を取る．閉部分空間は Lindel\\\"of である（開被覆に補集合を加えればよい）．正則性により $A$ の可算開被覆 $(U_n)$ で $\\cl{U_n}\\cap B=\\varnothing$，$B$ の可算開被覆 $(V_n)$ で $\\cl{V_n}\\cap A=\\varnothing$ となるものを得る（有限の場合は空集合を補う）．\n\\[\nU=\\bigcup_n(U_n\\setminus\\bigcup_{j\\le n}\\cl{V_j}),\\qquad\nV=\\bigcup_n(V_n\\setminus\\bigcup_{j\\le n}\\cl{U_j})\n\\]\nは開で $A\\subset U,B\\subset V$ である．もし両者に属する点があれば対応する添字 $n,m$ について $n\\le m$ または $m\\le n$ のいずれの場合も矛盾する．",
       "explicit_ref_labels": [],
       "explicit_refs": []
     },
@@ -4097,7 +4097,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 393,
         "last_line": 393,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 402
       },
       "prior_knowledge_ids": [],
@@ -4131,7 +4131,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 403,
         "last_line": 403,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "prior_knowledge_ids": [],
       "concurrent_example_only_ids": [],
@@ -4156,7 +4156,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 404,
         "last_line": 404,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 405
       },
       "prior_knowledge_ids": [],
@@ -4177,7 +4177,7 @@
       "title": "Tietzeの拡張定理",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "正規空間 $X$ の閉集合 $A$ 上の連続実数値関数 $f$ は $X$ 上の連続関数に延長できる．$|f|\\le M$ なら $|F|\\le M$ となる延長 $F$ が取れる．",
+      "statement_tex": "実数 $M\\ge0$ とする．正規空間 $X$ の閉集合 $A$ 上の連続実数値関数 $f$ は $X$ 上の連続関数に延長できる．$|f|\\le M$ なら $|F|\\le M$ となる延長 $F$ が取れる．",
       "tex_labels": [
         "tietze"
       ],
@@ -4185,7 +4185,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 406,
         "last_line": 406,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 409
       },
       "prior_knowledge_ids": [
@@ -4208,7 +4208,7 @@
       "title": "Urysohnの距離化定理",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "第二可算な正則空間は距離化可能である（すなわちその位相を与える距離が存在する）．",
+      "statement_tex": "位相空間 $X$ について，第二可算な正則空間は距離化可能である（すなわちその位相を与える距離が存在する）．",
       "tex_labels": [
         "urysohnmetr"
       ],
@@ -4216,7 +4216,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 410,
         "last_line": 410,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 411
       },
       "prior_knowledge_ids": [],
@@ -4255,7 +4255,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 412,
         "last_line": 412,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "prior_knowledge_ids": [],
       "concurrent_example_only_ids": [],
@@ -4274,13 +4274,13 @@
       "title": "コンパクト性",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "$X$ の開集合族で和が $X$ となるものを開被覆という．任意の開被覆が有限部分被覆をもつとき $X$ はコンパクトという．部分集合が相対位相でコンパクトなときコンパクト部分集合という．Hausdorff性は定義に含めない．",
+      "statement_tex": "位相空間 $X$ に対し，$X$ の開集合族で和が $X$ となるものを開被覆という．任意の開被覆が有限部分被覆をもつとき $X$ はコンパクトという．部分集合が相対位相でコンパクトなときコンパクト部分集合という．Hausdorff性は定義に含めない．",
       "tex_labels": [],
       "source": {
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 417,
         "last_line": 417,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -4299,7 +4299,7 @@
       "title": "有限交叉性による判定",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "コンパクト性は，有限交叉性をもつ閉集合族の全共通部分が空でないことと同値である．ここで有限交叉性とは，空族を含む任意の有限部分族の共通部分が空でないことをいう．",
+      "statement_tex": "位相空間 $X$ について，コンパクト性は，有限交叉性をもつ閉集合族の全共通部分が空でないことと同値である．ここで有限交叉性とは，空族を含む任意の有限部分族の共通部分が空でないことをいう．",
       "tex_labels": [
         "fipcompact"
       ],
@@ -4307,7 +4307,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 418,
         "last_line": 418,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 419
       },
       "explicit_ref_labels": [],
@@ -4330,7 +4330,7 @@
       "title": "コンパクト性の保存",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "コンパクト空間の閉部分空間および連続像はコンパクトである．コンパクト部分集合の有限和もコンパクトである．",
+      "statement_tex": "コンパクト空間 $X$ の閉部分空間および連続写像 $f:X\\to Y$（$Y$ は位相空間）による像はコンパクトである．コンパクト部分集合の有限和もコンパクトである．",
       "tex_labels": [
         "compactpres"
       ],
@@ -4338,7 +4338,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 420,
         "last_line": 420,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 423
       },
       "explicit_ref_labels": [],
@@ -4367,7 +4367,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 424,
         "last_line": 424,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 425
       },
       "explicit_ref_labels": [],
@@ -4388,7 +4388,7 @@
       "title": "連続全単射の同相判定",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "コンパクト空間からHausdorff空間への連続全単射は同相写像である．",
+      "statement_tex": "コンパクト空間 $X$ からHausdorff空間 $Y$ への連続全単射 $f:X\\to Y$は同相写像である．",
       "tex_labels": [
         "comphomeo"
       ],
@@ -4396,7 +4396,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 426,
         "last_line": 426,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 427
       },
       "explicit_ref_labels": [
@@ -4434,7 +4434,7 @@
       "title": "コンパクトHausdorff空間の正規性",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "コンパクトHausdorff空間は正規である．",
+      "statement_tex": "位相空間 $X$ について，コンパクトHausdorff空間は正規である．",
       "tex_labels": [
         "compactnormal"
       ],
@@ -4442,7 +4442,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 428,
         "last_line": 428,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 433
       },
       "explicit_ref_labels": [
@@ -4452,7 +4452,7 @@
       "prior_knowledge_ids": [],
       "concurrent_example_only_ids": [],
       "concurrent_example_only": false,
-      "proof_or_solution_tex": "交わらない閉集合 $A,B$ をとる．定理\\ref{compactpres}により両者はコンパクトである．$A$ が空なら空集合と全体集合で分離できる．$A$ が空でなければ各 $a\\in A$ は $B$ に属さないから，定理\\ref{compactclosed}により $a\\in U_a$，$B\\subset V_a$，$U_a\\cap V_a=\\varnothing$ となる開集合を選べる．$(U_a)_{a\\in A}$ は $A$ の開被覆なので，有限個 $U_{a_1},\\ldots,U_{a_m}$ で $A$ を覆える．\n\\[\nU=\\bigcup_{j=1}^m U_{a_j},\\qquad V=\\bigcap_{j=1}^m V_{a_j}\n\\]\nとおくと $A\\subset U$，$B\\subset V$ であり，ともに開である．もし $x\\in U\\cap V$ なら，ある $j$ で $x\\in U_{a_j}$ かつ $x\\in V_{a_j}$ となり矛盾する．従って交わらない閉集合の分離が得られる．Hausdorff空間は $T_1$ であるから正規である．",
+      "proof_or_solution_tex": "交わらない閉集合 $A,B\\subset X$ をとる．定理\\ref{compactpres}により両者はコンパクトである．$A$ が空なら空集合と全体集合で分離できる．$A$ が空でなければ各 $a\\in A$ は $B$ に属さないから，定理\\ref{compactclosed}により $a\\in U_a$，$B\\subset V_a$，$U_a\\cap V_a=\\varnothing$ となる開集合を選べる．$(U_a)_{a\\in A}$ は $A$ の開被覆なので，有限個 $U_{a_1},\\ldots,U_{a_m}$ で $A$ を覆える．\n\\[\nU=\\bigcup_{j=1}^m U_{a_j},\\qquad V=\\bigcap_{j=1}^m V_{a_j}\n\\]\nとおくと $A\\subset U$，$B\\subset V$ であり，ともに開である．もし $x\\in U\\cap V$ なら，ある $j$ で $x\\in U_{a_j}$ かつ $x\\in V_{a_j}$ となり矛盾する．従って交わらない閉集合の分離が得られる．Hausdorff空間は $T_1$ であるから正規である．",
       "explicit_refs": [
         {
           "label": "compactpres",
@@ -4475,7 +4475,7 @@
       "title": "閉区間のコンパクト性",
       "title_origin": "source",
       "status": "worked_solution",
-      "statement_tex": "$[a,b]\\subset\\R$ がコンパクトであることを示せ．",
+      "statement_tex": "実数 $a\\le b$ に対し，$[a,b]\\subset\\R$ がコンパクトであることを示せ．",
       "tex_labels": [
         "intervalcompact"
       ],
@@ -4483,7 +4483,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 434,
         "last_line": 434,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 436
       },
       "explicit_ref_labels": [],
@@ -4512,7 +4512,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 437,
         "last_line": 437,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [
         "intervalcompact",
@@ -4554,7 +4554,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 438,
         "last_line": 438,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -4579,7 +4579,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 439,
         "last_line": 439,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -4606,7 +4606,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 442,
         "last_line": 444,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "prior_knowledge_ids": [],
       "concurrent_example_only_ids": [],
@@ -4640,7 +4640,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 445,
         "last_line": 445,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 446
       },
       "prior_knowledge_ids": [],
@@ -4684,7 +4684,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 447,
         "last_line": 447,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "prior_knowledge_ids": [],
       "concurrent_example_only_ids": [],
@@ -4703,7 +4703,7 @@
       "title": "局所コンパクト性・相対コンパクト性",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "各点がコンパクトな近傍をもつ空間を局所コンパクト空間という．部分集合 $A\\subset X$ の閉包がコンパクトであるとき $A$ は相対コンパクトという．",
+      "statement_tex": "位相空間 $X$ について，各点がコンパクトな近傍をもつ空間を局所コンパクト空間という．部分集合 $A\\subset X$ の閉包がコンパクトであるとき $A$ は相対コンパクトという．",
       "tex_labels": [
         "localcompact"
       ],
@@ -4711,7 +4711,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 452,
         "last_line": 452,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "prior_knowledge_ids": [],
       "concurrent_example_only_ids": [],
@@ -4738,7 +4738,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 453,
         "last_line": 453,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 454
       },
       "prior_knowledge_ids": [],
@@ -4759,13 +4759,13 @@
       "title": "局所コンパクト性の遺伝",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "局所コンパクトHausdorff空間の開部分空間および閉部分空間は局所コンパクトである．",
+      "statement_tex": "位相空間 $X$ について，局所コンパクトHausdorff空間の開部分空間および閉部分空間は局所コンパクトである．",
       "tex_labels": [],
       "source": {
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 455,
         "last_line": 455,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 456
       },
       "prior_knowledge_ids": [],
@@ -4793,7 +4793,7 @@
       "title": "$\\sigma$コンパクト空間",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "高々可算個のコンパクト部分集合の和として表せる空間を $\\sigma$ コンパクト空間という．",
+      "statement_tex": "位相空間 $X$ について，高々可算個のコンパクト部分集合の和として表せる空間を $\\sigma$ コンパクト空間という．",
       "tex_labels": [
         "sigmacompact"
       ],
@@ -4801,7 +4801,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 457,
         "last_line": 457,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "prior_knowledge_ids": [],
       "concurrent_example_only_ids": [],
@@ -4820,7 +4820,7 @@
       "title": "可算性と局所コンパクト性",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$\\sigma$ コンパクト空間は Lindel\\\"of である．局所コンパクトな Lindel\\\"of 空間は $\\sigma$ コンパクトである．特に局所コンパクト第二可算空間は $\\sigma$ コンパクトである．",
+      "statement_tex": "位相空間 $X$ について，$\\sigma$ コンパクト空間は Lindel\\\"of である．局所コンパクトな Lindel\\\"of 空間は $\\sigma$ コンパクトである．特に局所コンパクト第二可算空間は $\\sigma$ コンパクトである．",
       "tex_labels": [
         "localcompactcount"
       ],
@@ -4828,7 +4828,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 458,
         "last_line": 458,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 459
       },
       "prior_knowledge_ids": [],
@@ -4849,7 +4849,7 @@
       "title": "コンパクト尽大列",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "局所コンパクトかつ $\\sigma$ コンパクトな空間にはコンパクト部分集合列 $(K_n)$ で\n\\[\nK_n\\subset\\Int K_{n+1},\\qquad X=\\bigcup_n\\Int K_n\n\\]\nとなるものが存在する．任意のコンパクト集合 $C\\subset X$ はある $\\Int K_n$ に含まれる．",
+      "statement_tex": "位相空間 $X$ について，局所コンパクトかつ $\\sigma$ コンパクトな空間にはコンパクト部分集合列 $(K_n)$ で\n\\[\nK_n\\subset\\Int K_{n+1},\\qquad X=\\bigcup_n\\Int K_n\n\\]\nとなるものが存在する．任意のコンパクト集合 $C\\subset X$ はある $\\Int K_n$ に含まれる．",
       "tex_labels": [
         "compactexhaustion"
       ],
@@ -4857,7 +4857,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 460,
         "last_line": 464,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 465
       },
       "prior_knowledge_ids": [],
@@ -4886,7 +4886,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 466,
         "last_line": 466,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 467
       },
       "prior_knowledge_ids": [],
@@ -4927,7 +4927,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 468,
         "last_line": 468,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 469
       },
       "prior_knowledge_ids": [],
@@ -4954,7 +4954,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 470,
         "last_line": 470,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 471
       },
       "prior_knowledge_ids": [],
@@ -4988,7 +4988,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 472,
         "last_line": 472,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "prior_knowledge_ids": [],
       "concurrent_example_only_ids": [],
@@ -5007,13 +5007,13 @@
       "title": "真写像と閉写像",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "閉写像で各ファイバーがコンパクトな連続写像は真写像である．逆に終域が局所コンパクトHausdorffなら真写像は閉写像で，各ファイバーはコンパクトである．",
+      "statement_tex": "閉写像で各ファイバーがコンパクトな連続写像 $f:X\\to Y$（$X,Y$ は位相空間）は真写像である．逆に終域が局所コンパクトHausdorffなら真写像は閉写像で，各ファイバーはコンパクトである．",
       "tex_labels": [],
       "source": {
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 473,
         "last_line": 473,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 474
       },
       "prior_knowledge_ids": [],
@@ -5034,7 +5034,7 @@
       "title": "コンパクト空間の集積点",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "コンパクト空間の任意の無限部分集合は集積点をもつ．",
+      "statement_tex": "位相空間 $X$ について，コンパクト空間の任意の無限部分集合は集積点をもつ．",
       "tex_labels": [
         "compactaccum"
       ],
@@ -5042,13 +5042,13 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 475,
         "last_line": 475,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 476
       },
       "prior_knowledge_ids": [],
       "concurrent_example_only_ids": [],
       "concurrent_example_only": false,
-      "proof_or_solution_tex": "集積点がないと仮定すれば，各点 $x$ に対して $A\\setminus\\{x\\}$ と交わらない開近傍が存在する．これらの有限部分被覆を選ぶと，$A$ は有限個の点に含まれることになり矛盾する．",
+      "proof_or_solution_tex": "無限部分集合 $A\\subset X$ に集積点がないと仮定すれば，各点 $x$ に対して $A\\setminus\\{x\\}$ と交わらない開近傍が存在する．これらの有限部分被覆を選ぶと，$A$ は有限個の点に含まれることになり矛盾する．",
       "explicit_ref_labels": [],
       "explicit_refs": []
     },
@@ -5069,7 +5069,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 477,
         "last_line": 477,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "prior_knowledge_ids": [],
       "concurrent_example_only_ids": [],
@@ -5088,13 +5088,13 @@
       "title": "コンパクト台の関数の演算",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$C_c(X,\\F)$ は加法，スカラー倍および積について閉じている．",
+      "statement_tex": "位相空間 $X$ と $\\F=\\R$ または $\\C$ に対し，$C_c(X,\\F)$ は加法，スカラー倍および積について閉じている．",
       "tex_labels": [],
       "source": {
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 481,
         "last_line": 481,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 482
       },
       "prior_knowledge_ids": [],
@@ -5122,13 +5122,13 @@
       "title": "フィルターの収束",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "$X$ 上のフィルター $\\mathcal F$ が $x$ に収束するとは，$x$ の任意の近傍が $\\mathcal F$ に属することをいう．",
+      "statement_tex": "位相空間 $X$ と点 $x\\in X$ をとる．$X$ 上のフィルター $\\mathcal F$ が $x$ に収束するとは，$x$ の任意の近傍が $\\mathcal F$ に属することをいう．",
       "tex_labels": [],
       "source": {
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 488,
         "last_line": 488,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -5147,7 +5147,7 @@
       "title": "超フィルターによるコンパクト性",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$X$ がコンパクトであることと，$X$ 上の任意の超フィルターが少なくとも一つの点に収束することは同値である．",
+      "statement_tex": "位相空間 $X$ について，$X$ がコンパクトであることと，$X$ 上の任意の超フィルターが少なくとも一つの点に収束することは同値である．",
       "tex_labels": [
         "ultracompact"
       ],
@@ -5155,7 +5155,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 489,
         "last_line": 489,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 492
       },
       "explicit_ref_labels": [
@@ -5186,7 +5186,7 @@
       "title": "超フィルターの像",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "写像 $f:X\\to Y$ に対し $X$ 上の超フィルター $\\mathcal F$ の像を $f_*\\mathcal F=\\{B\\subset Y:f^{-1}(B)\\in\\mathcal F\\}$ とおくと，$Y$ 上の超フィルターとなる．$f$ が連続で $\\mathcal F\\to x$ なら $f_*\\mathcal F\\to f(x)$．",
+      "statement_tex": "位相空間 $X,Y$ と点 $x\\in X$ をとる．写像 $f:X\\to Y$ に対し $X$ 上の超フィルター $\\mathcal F$ の像を $f_*\\mathcal F=\\{B\\subset Y:f^{-1}(B)\\in\\mathcal F\\}$ とおくと，$Y$ 上の超フィルターとなる．$f$ が連続で $\\mathcal F\\to x$ なら $f_*\\mathcal F\\to f(x)$．",
       "tex_labels": [
         "ultraimage"
       ],
@@ -5194,7 +5194,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 493,
         "last_line": 493,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 494
       },
       "explicit_ref_labels": [],
@@ -5223,7 +5223,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 495,
         "last_line": 495,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 502
       },
       "explicit_ref_labels": [
@@ -5236,7 +5236,7 @@
       ],
       "concurrent_example_only_ids": [],
       "concurrent_example_only": false,
-      "proof_or_solution_tex": "積を $X=\\prod_{i\\in I}X_i$ とおく．$X$ が空ならコンパクトである．そうでなければ $X$ 上の任意の超フィルター $\\mathcal F$ をとる．射影 $\\pi_i:X\\to X_i$ による像 $\\pi_{i*}\\mathcal F$ は命題\\ref{ultraimage}により超フィルターである．各 $X_i$ はコンパクトなので定理\\ref{ultracompact}より $\\pi_{i*}\\mathcal F$ は少なくとも一つの極限をもつ．集合と論理 公理13.2により各成分の極限 $x_i$ を選び，$x=(x_i)\\in X$ とする．\n$x$ の基本開近傍は有限集合 $J\\subset I$ と各 $x_i$ の開近傍 $U_i$ ($i\\in J$) を用いて\n\\[\nB=\\bigcap_{i\\in J}\\pi_i^{-1}(U_i)\n\\]\nと表される（命題\\ref{prodbasis}）．$\\pi_{i*}\\mathcal F\\to x_i$ だから $U_i\\in\\pi_{i*}\\mathcal F$，すなわち $\\pi_i^{-1}(U_i)\\in\\mathcal F$ である．$J$ が有限であるため $B\\in\\mathcal F$ を得る．任意の $x$ の近傍はこのような基本開近傍を含むので，フィルターの上方閉性から $\\mathcal F$ に属する．従って $\\mathcal F\\to x$ である．任意の超フィルターについて示したので定理\\ref{ultracompact}から結論が従う．\nこの証明では無限個の近傍の共通部分がフィルターに属するとは主張していない．積位相の基本開集合が有限個の成分だけを制限することが本質的である．",
+      "proof_or_solution_tex": "積を $X=\\prod_{i\\in I}X_i$（積位相） とおく．$X$ が空ならコンパクトである．そうでなければ $X$ 上の任意の超フィルター $\\mathcal F$ をとる．射影 $\\pi_i:X\\to X_i$ による像 $\\pi_{i*}\\mathcal F$ は命題\\ref{ultraimage}により超フィルターである．各 $X_i$ はコンパクトなので定理\\ref{ultracompact}より $\\pi_{i*}\\mathcal F$ は少なくとも一つの極限をもつ．集合と論理 公理13.2により各成分の極限 $x_i$ を選び，$x=(x_i)\\in X$ とする．\n$x$ の基本開近傍は有限集合 $J\\subset I$ と各 $x_i$ の開近傍 $U_i$ ($i\\in J$) を用いて\n\\[\nB=\\bigcap_{i\\in J}\\pi_i^{-1}(U_i)\n\\]\nと表される（命題\\ref{prodbasis}）．$\\pi_{i*}\\mathcal F\\to x_i$ だから $U_i\\in\\pi_{i*}\\mathcal F$，すなわち $\\pi_i^{-1}(U_i)\\in\\mathcal F$ である．$J$ が有限であるため $B\\in\\mathcal F$ を得る．任意の $x$ の近傍はこのような基本開近傍を含むので，フィルターの上方閉性から $\\mathcal F$ に属する．従って $\\mathcal F\\to x$ である．任意の超フィルターについて示したので定理\\ref{ultracompact}から結論が従う．\nこの証明では無限個の近傍の共通部分がフィルターに属するとは主張していない．積位相の基本開集合が有限個の成分だけを制限することが本質的である．",
       "explicit_refs": [
         {
           "label": "ultraimage",
@@ -5263,7 +5263,7 @@
       "title": "閉矩形とCantor空間",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$\\prod_{i=1}^n[a_i,b_i]$ はEuclid位相でコンパクトである．また離散二点集合の可算積 $\\{0,1\\}^{\\N}$ はコンパクトである．",
+      "statement_tex": "実数 $a_i\\le b_i$（$1\\le i\\le n$）をとる．$\\prod_{i=1}^n[a_i,b_i]$ はEuclid位相でコンパクトである．また離散二点集合の可算積 $\\{0,1\\}^{\\N}$ はコンパクトである．",
       "tex_labels": [
         "rectangle"
       ],
@@ -5271,7 +5271,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 503,
         "last_line": 503,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 504
       },
       "explicit_ref_labels": [
@@ -5309,20 +5309,20 @@
       "title": "有限積における管状近傍",
       "title_origin": "source",
       "status": "worked_solution",
-      "statement_tex": "$K$ がコンパクトで，$X\\times K$ の開集合 $O$ が $\\{x\\}\\times K$ を含むとする．$x$ の開近傍 $U$ で $U\\times K\\subset O$ となるものの存在を示せ．",
+      "statement_tex": "位相空間 $X,K$ と点 $x\\in X$ をとる．$K$ がコンパクトで，$X\\times K$ の開集合 $O$ が $\\{x\\}\\times K$ を含むとする．$x$ の開近傍 $U$ で $U\\times K\\subset O$ となるものの存在を示せ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 505,
         "last_line": 505,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 506
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
       "concurrent_example_only_ids": [],
       "concurrent_example_only": false,
-      "proof_or_solution_tex": "各 $y\\in K$ に対して $(x,y)\\in U_y\\times V_y\\subset O$ をとる．$V_y$ から有限部分被覆を選び，対応する $U_y$ の共通部分を $U$ とすればよい．$K=\\varnothing$ の場合も自明．",
+      "proof_or_solution_tex": "各 $y\\in K$ に対して $(x,y)\\in U_y\\times V_y\\subset O$ となる開集合 $U_y\\subset X,V_y\\subset K$ をとる．$V_y$ から有限部分被覆を選び，対応する $U_y$ の共通部分を $U$ とすればよい．$K=\\varnothing$ の場合も自明．",
       "explicit_refs": []
     },
     {
@@ -5342,7 +5342,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 507,
         "last_line": 507,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -5367,7 +5367,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 508,
         "last_line": 508,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -5386,7 +5386,7 @@
       "title": "局所有限族と細分",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "部分集合族 $(A_i)_{i\\in I}$ が局所有限であるとは，各点が有限個の $A_i$ としか交わらない開近傍をもつことをいう．被覆 $(V_j)$ が被覆 $(U_i)$ の細分であるとは，各 $V_j$ がある $U_i$ に含まれることをいう．",
+      "statement_tex": "位相空間 $X$ について，部分集合族 $(A_i)_{i\\in I}$ が局所有限であるとは，各点が有限個の $A_i$ としか交わらない開近傍をもつことをいう．被覆 $(V_j)$ が被覆 $(U_i)$ の細分であるとは，各 $V_j$ がある $U_i$ に含まれることをいう．",
       "tex_labels": [
         "locfinite"
       ],
@@ -5394,7 +5394,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 513,
         "last_line": 513,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "prior_knowledge_ids": [],
       "concurrent_example_only_ids": [],
@@ -5413,7 +5413,7 @@
       "title": "局所有限族と閉包",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$(A_i)$ が局所有限なら $(\\cl{A_i})$ も局所有限であり，\n\\[\n\\cl{\\bigcup_i A_i}=\\bigcup_i\\cl{A_i}\n\\]\nである．特に局所有限な閉集合族の和は閉である．",
+      "statement_tex": "位相空間 $X$ の部分集合族 $(A_i)_{i\\in I}$ をとる．$(A_i)$ が局所有限なら $(\\cl{A_i})$ も局所有限であり，\n\\[\n\\cl{\\bigcup_i A_i}=\\bigcup_i\\cl{A_i}\n\\]\nである．特に局所有限な閉集合族の和は閉である．",
       "tex_labels": [
         "locfiniteclosure"
       ],
@@ -5421,7 +5421,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 514,
         "last_line": 518,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 519
       },
       "prior_knowledge_ids": [],
@@ -5442,7 +5442,7 @@
       "title": "局所有限族の有限性",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "コンパクト集合と交わる局所有限族の元は有限個である．また，局所有限族の各元を有限個の部分集合に置き換えた族も局所有限である．",
+      "statement_tex": "位相空間 $X$ のコンパクト集合 $K$ と局所有限族 $(A_i)_{i\\in I}$ をとる．コンパクト集合と交わる局所有限族の元は有限個である．また，局所有限族の各元を有限個の部分集合に置き換えた族も局所有限である．",
       "tex_labels": [
         "locfinitecompact"
       ],
@@ -5450,7 +5450,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 520,
         "last_line": 520,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 521
       },
       "prior_knowledge_ids": [],
@@ -5471,7 +5471,7 @@
       "title": "局所有限な連続関数和",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "実数値または複素数値連続関数族 $(f_i)$ の台の族が局所有限なら，各点での和 $f(x)=\\sum_i f_i(x)$ は有限和として定まり，$f$ は連続である．",
+      "statement_tex": "位相空間 $X$ 上で，実数値または複素数値連続関数族 $(f_i)$ の台の族が局所有限なら，各点での和 $f(x)=\\sum_i f_i(x)$ は有限和として定まり，$f$ は連続である．",
       "tex_labels": [
         "locfinitesum"
       ],
@@ -5479,7 +5479,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 522,
         "last_line": 522,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 523
       },
       "prior_knowledge_ids": [],
@@ -5500,7 +5500,7 @@
       "title": "パラコンパクト空間",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "任意の開被覆が局所有限な開細分をもつ空間をパラコンパクト空間という．本書では定義にHausdorff性を含めず，必要な定理では別に仮定する．",
+      "statement_tex": "位相空間 $X$ について，任意の開被覆が局所有限な開細分をもつ空間をパラコンパクト空間という．本書では定義にHausdorff性を含めず，必要な定理では別に仮定する．",
       "tex_labels": [
         "paracompact"
       ],
@@ -5508,7 +5508,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 524,
         "last_line": 524,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "prior_knowledge_ids": [],
       "concurrent_example_only_ids": [],
@@ -5527,7 +5527,7 @@
       "title": "局所コンパクト空間のパラコンパクト性",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "局所コンパクトかつ $\\sigma$ コンパクトなHausdorff空間の任意の開被覆は，閉包まで局所有限な相対コンパクト開集合からなる可算細分をもつ．従ってその空間はパラコンパクトである．",
+      "statement_tex": "位相空間 $X$ について，局所コンパクトかつ $\\sigma$ コンパクトなHausdorff空間の任意の開被覆は，閉包まで局所有限な相対コンパクト開集合からなる可算細分をもつ．従ってその空間はパラコンパクトである．",
       "tex_labels": [
         "paracompactexhaustion"
       ],
@@ -5535,7 +5535,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 525,
         "last_line": 525,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 531
       },
       "prior_knowledge_ids": [],
@@ -5568,7 +5568,7 @@
       "title": "連続な1の分割",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "非負実数値連続関数族 $(\\rho_i)$ の台が局所有限で，任意の点において $\\sum_i\\rho_i=1$ であるとき，これを1の分割という．各台が開被覆のある元に含まれるとき，その被覆に従属するという．",
+      "statement_tex": "位相空間 $X$ 上で，非負実数値連続関数族 $(\\rho_i)$ の台が局所有限で，任意の点において $\\sum_i\\rho_i=1$ であるとき，これを1の分割という．各台が開被覆のある元に含まれるとき，その被覆に従属するという．",
       "tex_labels": [
         "partitionunity"
       ],
@@ -5576,7 +5576,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 532,
         "last_line": 532,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "prior_knowledge_ids": [],
       "concurrent_example_only_ids": [],
@@ -5595,7 +5595,7 @@
       "title": "連続な1の分割の存在",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "局所コンパクトかつ $\\sigma$ コンパクトなHausdorff空間の任意の開被覆に従属する連続な1の分割が存在する．",
+      "statement_tex": "位相空間 $X$ について，局所コンパクトかつ $\\sigma$ コンパクトなHausdorff空間の任意の開被覆に従属する連続な1の分割が存在する．",
       "tex_labels": [
         "partitionunityexist"
       ],
@@ -5603,7 +5603,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 533,
         "last_line": 533,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 534
       },
       "prior_knowledge_ids": [],
@@ -5647,7 +5647,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 535,
         "last_line": 535,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "prior_knowledge_ids": [],
       "concurrent_example_only_ids": [],
@@ -5666,7 +5666,7 @@
       "title": "局所有限族の集約",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "局所有限族の添字集合を互いに素な部分集合に分割して，各部分集合に属する元の和を取った族も局所有限である．",
+      "statement_tex": "位相空間 $X$ の局所有限族 $(A_i)_{i\\in I}$ について，局所有限族の添字集合を互いに素な部分集合に分割して，各部分集合に属する元の和を取った族も局所有限である．",
       "tex_labels": [
         "locfinitegroup"
       ],
@@ -5674,7 +5674,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 539,
         "last_line": 539,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 540
       },
       "prior_knowledge_ids": [],
@@ -5695,7 +5695,7 @@
       "title": "パラコンパクトHausdorff空間の正規性",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "パラコンパクトHausdorff空間は正規である．",
+      "statement_tex": "位相空間 $X$ について，パラコンパクトHausdorff空間は正規である．",
       "tex_labels": [
         "paranormal"
       ],
@@ -5703,13 +5703,13 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 541,
         "last_line": 541,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 543
       },
       "prior_knowledge_ids": [],
       "concurrent_example_only_ids": [],
       "concurrent_example_only": false,
-      "proof_or_solution_tex": "まず点 $x$ とこれを含まない閉集合 $F$ を取る．各 $y\\in F$ についてHausdorff性から $y$ の開近傍 $U_y$ と $x$ の開近傍を交わらないように選ぶ．特に $x\\notin\\cl{U_y}$ である．開被覆 $\\{U_y:y\\in F\\}\\cup\\{X\\setminus F\\}$ の局所有限開細分を取り，$F$ と交わる元だけを集めて $(V_i)$ とする．これらは各々ある $U_y$ に含まれるので $x\\notin\\cl{V_i}$．命題\\ref{locfiniteclosure}により $H=\\bigcup_i\\cl{V_i}$ は閉である．$\\bigcup_iV_i$ は $F$ を含む開集合，$X\\setminus H$ は $x$ の開近傍で，両者は交わらない．従って正則性が得られる．\n次に交わらない閉集合 $A,B$ を取る．各 $y\\in A$ に対して正則性から $y\\in U_y\\subset\\cl{U_y}\\subset X\\setminus B$ とする．開被覆 $\\{U_y:y\\in A\\}\\cup\\{X\\setminus A\\}$ の局所有限開細分のうち $A$ と交わる元 $(V_i)$ を選ぶ．上と同様に $\\bigcup_i V_i$ と $X\\setminus\\bigcup_i\\cl{V_i}$ が $A,B$ を分離する．",
+      "proof_or_solution_tex": "まず点 $x\\in X$ とこれを含まない閉集合 $F\\subset X$ を取る．各 $y\\in F$ についてHausdorff性から $y$ の開近傍 $U_y$ と $x$ の開近傍を交わらないように選ぶ．特に $x\\notin\\cl{U_y}$ である．開被覆 $\\{U_y:y\\in F\\}\\cup\\{X\\setminus F\\}$ の局所有限開細分を取り，$F$ と交わる元だけを集めて $(V_i)$ とする．これらは各々ある $U_y$ に含まれるので $x\\notin\\cl{V_i}$．命題\\ref{locfiniteclosure}により $H=\\bigcup_i\\cl{V_i}$ は閉である．$\\bigcup_iV_i$ は $F$ を含む開集合，$X\\setminus H$ は $x$ の開近傍で，両者は交わらない．従って正則性が得られる．\n次に交わらない閉集合 $A,B$ を取る．各 $y\\in A$ に対して正則性から $y\\in U_y\\subset\\cl{U_y}\\subset X\\setminus B$ とする．開被覆 $\\{U_y:y\\in A\\}\\cup\\{X\\setminus A\\}$ の局所有限開細分のうち $A$ と交わる元 $(V_i)$ を選ぶ．上と同様に $\\bigcup_i V_i$ と $X\\setminus\\bigcup_i\\cl{V_i}$ が $A,B$ を分離する．",
       "explicit_ref_labels": [
         "locfiniteclosure"
       ],
@@ -5739,7 +5739,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 544,
         "last_line": 544,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 545
       },
       "prior_knowledge_ids": [],
@@ -5760,7 +5760,7 @@
       "title": "閉グラフとコンパクト因子",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$Y$ がHausdorff空間なら連続写像 $f:X\\to Y$ のグラフ $\\Gamma_f=\\{(x,f(x)):x\\in X\\}$ は閉集合である．逆に $Y$ がコンパクトなら，グラフが閉である写像 $f:X\\to Y$ は連続である．",
+      "statement_tex": "位相空間 $X,Y$ をとる．$Y$ がHausdorff空間なら連続写像 $f:X\\to Y$ のグラフ $\\Gamma_f=\\{(x,f(x)):x\\in X\\}$ は閉集合である．逆に $Y$ がコンパクトなら，グラフが閉である写像 $f:X\\to Y$ は連続である．",
       "tex_labels": [
         "closedgraph"
       ],
@@ -5768,7 +5768,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 549,
         "last_line": 549,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 550
       },
       "prior_knowledge_ids": [],
@@ -5796,13 +5796,13 @@
       "title": "Cauchy列と完備性",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "距離空間の点列 $(x_n)$ が任意の $\\varepsilon>0$ に対し十分大きい $n,m$ で $d(x_n,x_m)<\\varepsilon$ となるときCauchy列という．任意のCauchy列が空間内の点に収束するとき完備という．",
+      "statement_tex": "距離空間 $(X,d)$ の点列 $(x_n)$ が任意の $\\varepsilon>0$ に対し十分大きい $n,m$ で $d(x_n,x_m)<\\varepsilon$ となるときCauchy列という．任意のCauchy列が空間内の点に収束するとき完備という．",
       "tex_labels": [],
       "source": {
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 555,
         "last_line": 555,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -5821,7 +5821,7 @@
       "title": "完備性の基本性質",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "収束列はCauchy列である．Cauchy列が収束部分列をもてば元の列も同じ点に収束する．完備距離空間の閉部分集合は完備であり，距離空間の完備な部分集合は閉である．",
+      "statement_tex": "距離空間 $(X,d)$ について，収束列はCauchy列である．Cauchy列が収束部分列をもてば元の列も同じ点に収束する．完備距離空間の閉部分集合は完備であり，距離空間の完備な部分集合は閉である．",
       "tex_labels": [
         "completeclosed"
       ],
@@ -5829,7 +5829,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 556,
         "last_line": 556,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 558
       },
       "explicit_ref_labels": [
@@ -5857,13 +5857,13 @@
       "title": "全有界性と点列コンパクト性",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "任意の $\\varepsilon>0$ について有限個の半径 $\\varepsilon$ の開球で覆える距離空間を全有界という．任意の点列が空間内で収束する部分列をもつ空間を点列コンパクトという．",
+      "statement_tex": "距離空間 $(X,d)$ について，任意の $\\varepsilon>0$ について有限個の半径 $\\varepsilon$ の開球で覆える距離空間を全有界という．任意の点列が空間内で収束する部分列をもつ空間を点列コンパクトという．",
       "tex_labels": [],
       "source": {
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 559,
         "last_line": 559,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -5890,7 +5890,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 560,
         "last_line": 560,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 576
       },
       "explicit_ref_labels": [
@@ -5938,7 +5938,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 577,
         "last_line": 577,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 578
       },
       "explicit_ref_labels": [
@@ -5971,7 +5971,7 @@
       "title": "コンパクト距離空間上の一様連続性",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "コンパクト距離空間から距離空間への連続写像は一様連続である．すなわち任意の $\\varepsilon>0$ に対し $\\delta>0$ が存在し，$d(x,y)<\\delta$ なら $d(f(x),f(y))<\\varepsilon$ である．",
+      "statement_tex": "コンパクト距離空間 $(X,d_X)$ から距離空間 $(Y,d_Y)$ への連続写像 $f:X\\to Y$ は一様連続である．すなわち任意の $\\varepsilon>0$ に対し $\\delta>0$ が存在し，$d(x,y)<\\delta$ なら $d(f(x),f(y))<\\varepsilon$ である．",
       "tex_labels": [
         "uniform"
       ],
@@ -5979,7 +5979,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 579,
         "last_line": 579,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 585
       },
       "explicit_ref_labels": [
@@ -5988,7 +5988,7 @@
       "prior_knowledge_ids": [],
       "concurrent_example_only_ids": [],
       "concurrent_example_only": false,
-      "proof_or_solution_tex": "一様連続性を否定すると，ある $\\varepsilon>0$ が存在し，任意の $\\delta>0$ に対して距離が $\\delta$ 未満であるにもかかわらず像の距離が $\\varepsilon$ 以上となる二点が存在する．$\\delta=1/n$ として $d(x_n,y_n)<1/n$，$d(f(x_n),f(y_n))\\ge\\varepsilon$ となる点列をとる．\n定理\\ref{metriccompact}より $x_{n_j}\\to x$ となる部分列がある．三角不等式から\n\\[\nd(y_{n_j},x)\\le d(y_{n_j},x_{n_j})+d(x_{n_j},x)\\to0\n\\]\nなので $y_{n_j}$ も同じ $x$ に収束する．連続性により両方の像が $f(x)$ に収束するため $d(f(x_{n_j}),f(y_{n_j}))\\to0$ となり，その距離が常に $\\varepsilon$ 以上であることに矛盾する．",
+      "proof_or_solution_tex": "一様連続性を否定すると，ある正の実数 $\\varepsilon$ が存在し，任意の $\\delta>0$ に対して距離が $\\delta$ 未満であるにもかかわらず像の距離が $\\varepsilon$ 以上となる二点が存在する．$\\delta=1/n$ として $d(x_n,y_n)<1/n$，$d(f(x_n),f(y_n))\\ge\\varepsilon$ となる点列をとる．\n定理\\ref{metriccompact}より $x_{n_j}\\to x$ となる部分列がある．三角不等式から\n\\[\nd(y_{n_j},x)\\le d(y_{n_j},x_{n_j})+d(x_{n_j},x)\\to0\n\\]\nなので $y_{n_j}$ も同じ $x$ に収束する．連続性により両方の像が $f(x)$ に収束するため $d(f(x_{n_j}),f(y_{n_j}))\\to0$ となり，その距離が常に $\\varepsilon$ 以上であることに矛盾する．",
       "explicit_refs": [
         {
           "label": "metriccompact",
@@ -6013,7 +6013,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 586,
         "last_line": 586,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -6038,7 +6038,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 587,
         "last_line": 587,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [
         "cont",
@@ -6092,7 +6092,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 588,
         "last_line": 588,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [
@@ -6119,7 +6119,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 589,
         "last_line": 589,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -6138,7 +6138,7 @@
       "title": "一様連続写像によるCauchy列の保存",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "一様連続写像は Cauchy 列を Cauchy 列に移す．",
+      "statement_tex": "距離空間 $(X,d_X),(Y,d_Y)$ の間の一様連続写像 $f:X\\to Y$ は Cauchy 列を Cauchy 列に移す．",
       "tex_labels": [
         "lipuniform"
       ],
@@ -6146,7 +6146,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 594,
         "last_line": 594,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 595
       },
       "prior_knowledge_ids": [],
@@ -6175,7 +6175,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 596,
         "last_line": 596,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 597
       },
       "prior_knowledge_ids": [],
@@ -6196,7 +6196,7 @@
       "title": "コンパクト集合の一様近傍",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "距離空間の非空コンパクト集合 $K$ と開集合 $U$ が $K\\subset U$ を満たすなら，ある $r>0$ に対して $\\{x:d(x,K)\\le r\\}\\subset U$ となる．特に $X=\\R^n$ ならこの閉近傍はコンパクトである．",
+      "statement_tex": "距離空間 $(X,d)$ について，距離空間の非空コンパクト集合 $K$ と開集合 $U$ が $K\\subset U$ を満たすなら，ある $r>0$ に対して $\\{x:d(x,K)\\le r\\}\\subset U$ となる．特に $X=\\R^n$ ならこの閉近傍はコンパクトである．",
       "tex_labels": [
         "compactthickening"
       ],
@@ -6204,7 +6204,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 598,
         "last_line": 598,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 599
       },
       "prior_knowledge_ids": [],
@@ -6233,13 +6233,13 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 600,
         "last_line": 600,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 602
       },
       "prior_knowledge_ids": [],
       "concurrent_example_only_ids": [],
       "concurrent_example_only": false,
-      "proof_or_solution_tex": "$x\\in X$ に対し $a_n\\in A$ を $d(a_n,x)<1/n$ となるように選ぶ．$(a_n)$ は Cauchy 列なので $(f(a_n))$ も Cauchy 列であり，$Y$ の完備性から $F(x)=\\lim_n f(a_n)$ が存在する．別の列 $b_n\\to x$ に対して $d(a_n,b_n)\\to0$，一様連続性から $d_Y(f(a_n),f(b_n))\\to0$ なので定義は列の選び方によらない．$x\\in A$ では定数列も使えるから $F|_A=f$．\n$\\varepsilon>0$ に対し $d(a,b)<\\delta$ なら $d_Y(f(a),f(b))<\\varepsilon/2$ となる $\\delta>0$ を取る．$d(x,y)<\\delta/3$ のとき $a_n\\to x,b_n\\to y$ を選ぶと十分大きい $n$ で $d(a_n,b_n)<\\delta$ であり，極限に移れば $d_Y(F(x),F(y))\\le\\varepsilon/2<\\varepsilon$ である．一意性は命題\\ref{denseagree}による．等長性は距離の連続性から極限に移せばよい．",
+      "proof_or_solution_tex": "$x\\in X$ に対し各正整数 $n$ について $a_n\\in A$ を $d(a_n,x)<1/n$ となるように選ぶ．$(a_n)$ は Cauchy 列なので $(f(a_n))$ も Cauchy 列であり，$Y$ の完備性から $F(x)=\\lim_n f(a_n)$ が存在する．別の列 $b_n\\to x$ に対して $d(a_n,b_n)\\to0$，一様連続性から $d_Y(f(a_n),f(b_n))\\to0$ なので定義は列の選び方によらない．$x\\in A$ では定数列も使えるから $F|_A=f$．\n$\\varepsilon>0$ に対し $d(a,b)<\\delta$ なら $d_Y(f(a),f(b))<\\varepsilon/2$ となる $\\delta>0$ を取る．$d(x,y)<\\delta/3$ のとき $a_n\\to x,b_n\\to y$ を選ぶと十分大きい $n$ で $d(a_n,b_n)<\\delta$ であり，極限に移れば $d_Y(F(x),F(y))\\le\\varepsilon/2<\\varepsilon$ である．一意性は命題\\ref{denseagree}による．等長性は距離の連続性から極限に移せばよい．",
       "explicit_ref_labels": [
         "denseagree"
       ],
@@ -6261,7 +6261,7 @@
       "title": "距離空間の完備化",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "任意の距離空間 $X$ は完備距離空間 $\\widehat X$ の稠密部分空間に等長に埋め込める．このような完備化は $X$ の埋め込みと両立する一意な全射等長写像を除いて一意である．",
+      "statement_tex": "任意の距離空間 $(X,d)$ は完備距離空間 $\\widehat X$ の稠密部分空間に等長に埋め込める．このような完備化は $X$ の埋め込みと両立する一意な全射等長写像を除いて一意である．",
       "tex_labels": [
         "metriccompletion"
       ],
@@ -6269,7 +6269,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 603,
         "last_line": 603,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 610
       },
       "prior_knowledge_ids": [
@@ -6304,13 +6304,13 @@
       "title": "完全距離化可能性",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "位相空間にその位相を与える完備距離が存在するとき，完全距離化可能であるという．完備性は指定した距離の性質であり，完全距離化可能性は位相の性質である．",
+      "statement_tex": "位相空間 $X$ について，位相空間にその位相を与える完備距離が存在するとき，完全距離化可能であるという．完備性は指定した距離の性質であり，完全距離化可能性は位相の性質である．",
       "tex_labels": [],
       "source": {
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 611,
         "last_line": 611,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "prior_knowledge_ids": [],
       "concurrent_example_only_ids": [],
@@ -6335,7 +6335,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 612,
         "last_line": 612,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "prior_knowledge_ids": [],
       "concurrent_example_only_ids": [],
@@ -6360,7 +6360,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 613,
         "last_line": 613,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "prior_knowledge_ids": [],
       "concurrent_example_only_ids": [],
@@ -6379,13 +6379,13 @@
       "title": "可算積の完備性",
       "title_origin": "source",
       "status": "exercise_unsolved",
-      "statement_tex": "各 $X_n$ が完備なら，距離 $D$ に関する積空間も完備であることを示せ．",
+      "statement_tex": "距離空間 $(X_n,d_n)$（$n\\ge1$）と第7回で定義した積距離 $D$ について，各 $X_n$ が完備なら，距離 $D$ に関する積空間も完備であることを示せ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 614,
         "last_line": 614,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "prior_knowledge_ids": [],
       "concurrent_example_only_ids": [],
@@ -6404,13 +6404,13 @@
       "title": "コンパクト集合と閉集合の距離",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "距離空間の互いに素な非空コンパクト集合 $K$ と非空閉集合 $F$ に対し $d(K,F)>0$ である．",
+      "statement_tex": "距離空間 $(X,d)$ について，距離空間の互いに素な非空コンパクト集合 $K$ と非空閉集合 $F$ に対し $d(K,F)>0$ である．",
       "tex_labels": [],
       "source": {
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 618,
         "last_line": 618,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 619
       },
       "prior_knowledge_ids": [],
@@ -6444,7 +6444,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 623,
         "last_line": 623,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 624
       },
       "prior_knowledge_ids": [],
@@ -6483,7 +6483,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 629,
         "last_line": 629,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -6502,7 +6502,7 @@
       "title": "連結性の判定",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$X$ が連結であることと，開かつ閉な集合が $\\varnothing,X$ のみであることは同値である．また二点離散空間への連続全射が存在しないこととも同値である．",
+      "statement_tex": "位相空間 $X$ について，$X$ が連結であることと，開かつ閉な集合が $\\varnothing,X$ のみであることは同値である．また二点離散空間への連続全射が存在しないこととも同値である．",
       "tex_labels": [
         "connectedclopen"
       ],
@@ -6510,7 +6510,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 630,
         "last_line": 630,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 631
       },
       "explicit_ref_labels": [],
@@ -6531,7 +6531,7 @@
       "title": "連続像と閉包の連結性",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "連結空間の連続像は連結である．連結集合 $A$ に対し $A\\subset B\\subset\\cl A$ なら $B$ も連結である．共通点をもつ連結集合族の和は連結である．",
+      "statement_tex": "連結空間 $X$ の連続写像 $f:X\\to Y$（$Y$ は位相空間）による像は連結である．連結集合 $A$ に対し $A\\subset B\\subset\\cl A$ なら $B$ も連結である．共通点をもつ連結集合族の和は連結である．",
       "tex_labels": [
         "connectedpres"
       ],
@@ -6539,7 +6539,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 632,
         "last_line": 632,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 635
       },
       "explicit_ref_labels": [
@@ -6575,7 +6575,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 636,
         "last_line": 636,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 637
       },
       "explicit_ref_labels": [],
@@ -6598,13 +6598,13 @@
       "title": "道連結性と弧",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "任意の二点 $x,y$ に対して連続写像 $c:[0,1]\\to X$ で $c(0)=x,c(1)=y$ を満たすものが存在するとき道連結（文献によって弧状連結ともいう）という．この写像を $x$ から $y$ への道という．空空間もこの定義では道連結である．ここでは単射な道で像への同相写像となるものを弧と区別する．",
+      "statement_tex": "位相空間 $X$ について，任意の二点 $x,y$ に対して連続写像 $c:[0,1]\\to X$ で $c(0)=x,c(1)=y$ を満たすものが存在するとき道連結（文献によって弧状連結ともいう）という．この写像を $x$ から $y$ への道という．空空間もこの定義では道連結である．ここでは単射な道で像への同相写像となるものを弧と区別する．",
       "tex_labels": [],
       "source": {
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 638,
         "last_line": 638,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -6623,7 +6623,7 @@
       "title": "道連結性と連結性",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "道連結空間は連結である．任意の非空な凸集合 $A\\subset\\R^n$（任意の二点を結ぶ線分を含む集合） は道連結である．連続像および非空な道連結空間の任意積は道連結である．",
+      "statement_tex": "道連結空間 $X$ は連結である．任意の非空な凸集合 $A\\subset\\R^n$（任意の二点を結ぶ線分を含む集合） は道連結である．連続像および非空な道連結空間の任意積は道連結である．",
       "tex_labels": [
         "pathconn"
       ],
@@ -6631,7 +6631,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 639,
         "last_line": 639,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 640
       },
       "explicit_ref_labels": [
@@ -6669,13 +6669,13 @@
       "title": "連結成分",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "$x$ を含む連結部分集合すべての和を $x$ の連結成分という．",
+      "statement_tex": "位相空間 $X$ と点 $x\\in X$ に対して，$x$ を含む連結部分集合すべての和を $x$ の連結成分という．",
       "tex_labels": [],
       "source": {
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 641,
         "last_line": 641,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -6694,7 +6694,7 @@
       "title": "連結成分の性質",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "連結成分は極大な連結部分集合であり，閉集合である．異なる成分は交わらず，成分全体は空間の分割となる．",
+      "statement_tex": "位相空間 $X$ について，連結成分は極大な連結部分集合であり，閉集合である．異なる成分は交わらず，成分全体は空間の分割となる．",
       "tex_labels": [
         "components"
       ],
@@ -6702,7 +6702,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 642,
         "last_line": 642,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 643
       },
       "explicit_ref_labels": [
@@ -6730,7 +6730,7 @@
       "title": "連結空間の積",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "非空な連結空間の任意積は連結である．",
+      "statement_tex": "位相空間族 $(X_i)_{i\\in I}$ について，非空な連結空間の任意積は連結である．",
       "tex_labels": [
         "connprod"
       ],
@@ -6738,7 +6738,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 644,
         "last_line": 644,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 651
       },
       "explicit_ref_labels": [
@@ -6749,7 +6749,7 @@
       "prior_knowledge_ids": [],
       "concurrent_example_only_ids": [],
       "concurrent_example_only": false,
-      "proof_or_solution_tex": "まず二因子を考える．$x_0\\in X$ を固定する．任意の $y\\in Y$ に対して $\\{x_0\\}\\times Y$ と $X\\times\\{y\\}$ はそれぞれ $Y,X$ と同相であり，$(x_0,y)$ を共通点としてもつ．従って定理\\ref{connectedpres}からその和 $C_y$ は連結である．全ての $C_y$ は $\\{x_0\\}\\times Y$ を含み，この集合は非空であるから，もう一度同定理を適用して $X\\times Y=\\bigcup_{y\\in Y}C_y$ は連結となる．有限積はこれを繰り返せばよい（空積は一点）．\n次に任意積 $X=\\prod_{i\\in I}X_i$ を考える．選択公理により一点 $a=(a_i)$ をとる．有限部分集合 $F\\subset I$ に対し\n\\[\nX_F=\\{x\\in X:x_i=a_i\\ (i\\notin F)\\}\n\\]\nとおく．$X_F$ は有限積 $\\prod_{i\\in F}X_i$ と同相である．実際，射影を $F$ の成分に制限した写像と，残りの成分に定数 $a_i$ を補う写像が互いに逆であり，積位相の普遍性（定理\\ref{produniv}）によってともに連続である．従って $X_F$ は連結であり，すべての $X_F$ が $a$ を含むので $D=\\bigcup_{F\\text{ finite}}X_F$ は連結である．\n$X$ の非空な基本開集合はある有限個の成分だけを制限する．その成分に開集合内の点を選び，残りに $a_i$ を入れた元は $D$ とその基本開集合の両方に属する．従って $D$ は稠密（定理\\ref{dense}）である．定理\\ref{connectedpres}により $X=\\cl D$ も連結となる．",
+      "proof_or_solution_tex": "まず二つの非空な連結空間 $X,Y$ を考える．$x_0\\in X$ を固定する．任意の $y\\in Y$ に対して $\\{x_0\\}\\times Y$ と $X\\times\\{y\\}$ はそれぞれ $Y,X$ と同相であり，$(x_0,y)$ を共通点としてもつ．従って定理\\ref{connectedpres}からその和 $C_y$ は連結である．全ての $C_y$ は $\\{x_0\\}\\times Y$ を含み，この集合は非空であるから，もう一度同定理を適用して $X\\times Y=\\bigcup_{y\\in Y}C_y$ は連結となる．有限積はこれを繰り返せばよい（空積は一点）．\n次に任意積 $X=\\prod_{i\\in I}X_i$ を考える．選択公理により一点 $a=(a_i)$ をとる．有限部分集合 $F\\subset I$ に対し\n\\[\nX_F=\\{x\\in X:x_i=a_i\\ (i\\notin F)\\}\n\\]\nとおく．$X_F$ は有限積 $\\prod_{i\\in F}X_i$ と同相である．実際，射影を $F$ の成分に制限した写像と，残りの成分に定数 $a_i$ を補う写像が互いに逆であり，積位相の普遍性（定理\\ref{produniv}）によってともに連続である．従って $X_F$ は連結であり，すべての $X_F$ が $a$ を含むので $D=\\bigcup_{F\\text{ finite}}X_F$ は連結である．\n$X$ の非空な基本開集合はある有限個の成分だけを制限する．その成分に開集合内の点を選び，残りに $a_i$ を入れた元は $D$ とその基本開集合の両方に属する．従って $D$ は稠密（定理\\ref{dense}）である．定理\\ref{connectedpres}により $X=\\cl D$ も連結となる．",
       "explicit_refs": [
         {
           "label": "connectedpres",
@@ -6782,7 +6782,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 652,
         "last_line": 652,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [
         "connectedpres",
@@ -6823,7 +6823,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 653,
         "last_line": 653,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -6848,7 +6848,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 654,
         "last_line": 654,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -6867,7 +6867,7 @@
       "title": "道連結成分と局所連結性",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "点 $x$ と道で結ばれる点全体を $x$ の道連結成分という．各点が連結な開近傍の局所基をもつ空間を局所連結空間，道連結な開近傍の局所基をもつ空間を局所道連結空間という．",
+      "statement_tex": "位相空間 $X$ と点 $x\\in X$ をとる．点 $x$ と道で結ばれる点全体を $x$ の道連結成分という．各点が連結な開近傍の局所基をもつ空間を局所連結空間，道連結な開近傍の局所基をもつ空間を局所道連結空間という．",
       "tex_labels": [
         "locconnected"
       ],
@@ -6875,7 +6875,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 659,
         "last_line": 659,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "prior_knowledge_ids": [],
       "concurrent_example_only_ids": [],
@@ -6894,13 +6894,13 @@
       "title": "道連結成分",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "道で結ばれることは同値関係であり，道連結成分は極大な道連結部分集合である．道連結成分は連結成分に含まれるが，一般には閉とは限らない．",
+      "statement_tex": "位相空間 $X$ について，道で結ばれることは同値関係であり，道連結成分は極大な道連結部分集合である．道連結成分は連結成分に含まれるが，一般には閉とは限らない．",
       "tex_labels": [],
       "source": {
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 660,
         "last_line": 660,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 661
       },
       "prior_knowledge_ids": [],
@@ -6921,7 +6921,7 @@
       "title": "局所連結性と成分",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "局所連結空間の連結成分は開かつ閉である．局所道連結空間では道連結成分は開かつ閉であり，連結成分に一致する．",
+      "statement_tex": "位相空間 $X$ について，局所連結空間の連結成分は開かつ閉である．局所道連結空間では道連結成分は開かつ閉であり，連結成分に一致する．",
       "tex_labels": [
         "localcomponents"
       ],
@@ -6929,7 +6929,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 662,
         "last_line": 662,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 663
       },
       "prior_knowledge_ids": [],
@@ -6958,7 +6958,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 664,
         "last_line": 664,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 665
       },
       "prior_knowledge_ids": [],
@@ -6985,7 +6985,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 666,
         "last_line": 666,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "prior_knowledge_ids": [],
       "concurrent_example_only_ids": [],
@@ -7004,7 +7004,7 @@
       "title": "局所定数写像の大域性",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "連結な空間上の局所定数写像は定数である．",
+      "statement_tex": "連結な空間 $X$ 上の局所定数写像 $f:X\\to Y$（$Y$ は集合）は定数である．",
       "tex_labels": [
         "locconstant"
       ],
@@ -7012,7 +7012,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 670,
         "last_line": 670,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 671
       },
       "prior_knowledge_ids": [],
@@ -7033,13 +7033,13 @@
       "title": "縮小写像",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "距離空間の自己写像 $T:X\\to X$ がある $0\\le q<1$ に対し $d(Tx,Ty)\\le qd(x,y)$ を満たすとき縮小写像という．",
+      "statement_tex": "距離空間 $(X,d)$ について，距離空間の自己写像 $T:X\\to X$ がある $0\\le q<1$ に対し $d(Tx,Ty)\\le qd(x,y)$ を満たすとき縮小写像という．",
       "tex_labels": [],
       "source": {
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 676,
         "last_line": 676,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -7058,7 +7058,7 @@
       "title": "Banachの不動点定理",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "空でない完備距離空間の縮小写像 $T$ は唯一の不動点 $p$ をもつ．任意の $x_0\\in X$ から $x_{n+1}=Tx_n$ と定めれば $x_n\\to p$ であり，\n\\[d(x_n,p)\\le\\frac{q^n}{1-q}d(x_1,x_0)\\]\nが成立する（$q^0=1$ とする）．",
+      "statement_tex": "空でない完備距離空間 $(X,d)$ の縮小写像 $T:X\\to X$（縮小率 $0\\le q<1$） は唯一の不動点 $p$ をもつ．任意の $x_0\\in X$ から $x_{n+1}=Tx_n$ と定めれば $x_n\\to p$ であり，\n\\[d(x_n,p)\\le\\frac{q^n}{1-q}d(x_1,x_0)\\]\nが成立する（$q^0=1$ とする）．",
       "tex_labels": [
         "banach"
       ],
@@ -7066,7 +7066,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 677,
         "last_line": 679,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 690
       },
       "explicit_ref_labels": [
@@ -7100,7 +7100,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 691,
         "last_line": 691,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 692
       },
       "explicit_ref_labels": [
@@ -7113,7 +7113,7 @@
       ],
       "concurrent_example_only_ids": [],
       "concurrent_example_only": false,
-      "proof_or_solution_tex": "$T(x)=\\cos x$ は閉区間を自身に移し，微分積分学 I 系12.7により $|T(x)-T(y)|\\le(\\sin 1)|x-y|$ である．$\\sin 1<1$ であり，$\\R$ は微分積分学 I 定理6.2により完備なので命題\\ref{completeclosed}，定理\\ref{banach}を適用する．",
+      "proof_or_solution_tex": "写像 $T:[0,1]\\to[0,1]$，$T(x)=\\cos x$ は閉区間を自身に移し，微分積分学 I 系12.7により $|T(x)-T(y)|\\le(\\sin 1)|x-y|$ である．$\\sin 1<1$ であり，$\\R$ は微分積分学 I 定理6.2により完備なので命題\\ref{completeclosed}，定理\\ref{banach}を適用する．",
       "explicit_refs": [
         {
           "label": "completeclosed",
@@ -7136,13 +7136,13 @@
       "title": "疎集合と第一類集合",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "$\\Int\\cl A=\\varnothing$ となる集合 $A$ を疎集合（nowhere dense）という．可算個の疎集合の和となる集合を第一類集合という．",
+      "statement_tex": "位相空間 $X$ と部分集合 $A\\subset X$ について，$\\Int\\cl A=\\varnothing$ となる集合 $A$ を疎集合（nowhere dense）という．可算個の疎集合の和となる集合を第一類集合という．",
       "tex_labels": [],
       "source": {
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 693,
         "last_line": 693,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -7161,7 +7161,7 @@
       "title": "Baireのカテゴリー定理",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "完備距離空間において可算個の稠密開集合の共通部分は稠密である．同値な形として，第一類集合の内部は空である．",
+      "statement_tex": "完備距離空間 $(X,d)$ において可算個の稠密開集合の共通部分は稠密である．同値な形として，第一類集合の内部は空である．",
       "tex_labels": [
         "baire"
       ],
@@ -7169,7 +7169,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 694,
         "last_line": 694,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 701
       },
       "explicit_ref_labels": [
@@ -7178,7 +7178,7 @@
       "prior_knowledge_ids": [],
       "concurrent_example_only_ids": [],
       "concurrent_example_only": false,
-      "proof_or_solution_tex": "稠密開集合 $G_1,G_2,\\ldots$ をとる．共通部分が稠密であることを示すには，定理\\ref{dense}により任意の空でない開集合 $U$ と交わることを示せばよい．$U\\cap G_1$ は空でない開集合なので，中心 $a_1$，半径 $0<r_1<1/2$ の閉球 $K_1=\\{x:d(x,a_1)\\le r_1\\}$ をその中にとれる．実際，開集合内の開球の半径を十分小さくするとその閉球が元の開球に含まれる．\n同じように $B_d(a_n,r_n)\\cap G_{n+1}$ は空でない開集合なので，その中に閉球 $K_{n+1}$ を半径 $0<r_{n+1}<2^{-n-1}$ でとる．従って\n\\[\nK_{n+1}\\subset K_n,\\qquad K_n\\subset U\\cap G_1\\cap\\cdots\\cap G_n.\n\\]\n$m\\ge n$ なら中心 $a_m\\in K_m\\subset K_n$ であるから $d(a_m,a_n)\\le r_n<2^{-n}$．従って中心列は Cauchy 列であり，完備性によって $a\\in X$ に収束する．各 $K_n$ は閉であり，列の十分後の項は $K_n$ に属するので $a\\in K_n$．よって $a\\in U\\cap\\bigcap_nG_n$ である．任意の $U$ について得られたので共通部分は稠密である．\n疎集合 $E$ の閉包は内部が空であるから $X\\setminus\\cl E$ は稠密開集合である．第一類集合 $\\bigcup_n E_n$ に対し上の結果をこれらの補集合に適用すれば $\\bigcap_n(X\\setminus\\cl E_n)$ が稠密となる．これは $\\bigcup_n E_n$ と交わらないので，その内部は空である．逆に稠密開集合の補集合は閉疎集合だから，第一類集合の内部が空であるという形の主張から稠密開集合の可算共通部分の稠密性が従う．",
+      "proof_or_solution_tex": "$X$ の稠密開集合列 $(G_n)_{n\\ge1}$ をとる．共通部分が稠密であることを示すには，定理\\ref{dense}により任意の空でない開集合 $U$ と交わることを示せばよい．$U\\cap G_1$ は空でない開集合なので，中心 $a_1$，半径 $0<r_1<1/2$ の閉球 $K_1=\\{x:d(x,a_1)\\le r_1\\}$ をその中にとれる．実際，開集合内の開球の半径を十分小さくするとその閉球が元の開球に含まれる．\n同じように $B_d(a_n,r_n)\\cap G_{n+1}$ は空でない開集合なので，その中に閉球 $K_{n+1}$ を半径 $0<r_{n+1}<2^{-n-1}$ でとる．従って\n\\[\nK_{n+1}\\subset K_n,\\qquad K_n\\subset U\\cap G_1\\cap\\cdots\\cap G_n.\n\\]\n$m\\ge n$ なら中心 $a_m\\in K_m\\subset K_n$ であるから $d(a_m,a_n)\\le r_n<2^{-n}$．従って中心列は Cauchy 列であり，完備性によって $a\\in X$ に収束する．各 $K_n$ は閉であり，列の十分後の項は $K_n$ に属するので $a\\in K_n$．よって $a\\in U\\cap\\bigcap_nG_n$ である．任意の $U$ について得られたので共通部分は稠密である．\n疎集合 $E$ の閉包は内部が空であるから $X\\setminus\\cl E$ は稠密開集合である．第一類集合 $\\bigcup_n E_n$ に対し上の結果をこれらの補集合に適用すれば $\\bigcap_n(X\\setminus\\cl E_n)$ が稠密となる．これは $\\bigcup_n E_n$ と交わらないので，その内部は空である．逆に稠密開集合の補集合は閉疎集合だから，第一類集合の内部が空であるという形の主張から稠密開集合の可算共通部分の稠密性が従う．",
       "explicit_refs": [
         {
           "label": "dense",
@@ -7197,7 +7197,7 @@
       "title": "可算閉被覆の性質",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "空でない完備距離空間が可算個の閉集合の和であれば，そのうち少なくとも一つは内部をもつ（内部が空でない）．",
+      "statement_tex": "空でない完備距離空間 $(X,d)$ が可算個の閉集合の和であれば，そのうち少なくとも一つは内部をもつ（内部が空でない）．",
       "tex_labels": [
         "bairecover"
       ],
@@ -7205,7 +7205,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 702,
         "last_line": 702,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 703
       },
       "explicit_ref_labels": [
@@ -7239,7 +7239,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 704,
         "last_line": 704,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4",
         "evidence_last_line": 705
       },
       "explicit_ref_labels": [
@@ -7273,7 +7273,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 706,
         "last_line": 706,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [
         "completeclosed",
@@ -7314,7 +7314,7 @@
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 707,
         "last_line": 707,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [
         "banach"
@@ -7340,13 +7340,13 @@
       "title": "Baireの定理の適用",
       "title_origin": "source",
       "status": "exercise_unsolved",
-      "statement_tex": "非空な完備距離空間を閉集合 $F_n$ の増加列の和で表すとき，ある $F_n$ は開球を含むことを示せ．",
+      "statement_tex": "非空な完備距離空間 $(X,d)$ を閉集合 $F_n$ の増加列の和で表すとき，ある $F_n$ は開球を含むことを示せ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/TOP/preview/main.tex",
         "first_line": 708,
         "last_line": 708,
-        "blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa"
+        "blob_sha": "86ac2097e42c6f29106424bc50d548d3f23b02b4"
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
@@ -7502,5 +7502,185 @@
     "published_path": "docs/pdf-revised/TOP.pdf",
     "published_as": "第3稿・増補確認版・執筆中",
     "notes": "A4・全35頁、全フォント埋込、全頁縮小表示を目視点検。独立数学査読・全対象形式検証・全意味照合は未完了。"
+  },
+  "notation_revision": {
+    "date": "2026-12-13",
+    "previous_source_blob_sha": "1da2be7b4038b36b52509f6f5a4914435f5d06aa",
+    "scope": "全15回の主張一次点検と一部証明記号修正。番号維持。",
+    "edited_ids": [
+      "TOP-P-1.3",
+      "TOP-D-1.4",
+      "TOP-P-1.5",
+      "TOP-Q-1.8",
+      "TOP-Q-1.9",
+      "TOP-D-1.11",
+      "TOP-P-1.12",
+      "TOP-P-1.13",
+      "TOP-D-2.1",
+      "TOP-P-2.2",
+      "TOP-T-2.3",
+      "TOP-E-2.4",
+      "TOP-D-2.5",
+      "TOP-P-2.6",
+      "TOP-D-3.1",
+      "TOP-C-3.3",
+      "TOP-D-3.4",
+      "TOP-T-3.5",
+      "TOP-P-3.7",
+      "TOP-Q-3.9",
+      "TOP-D-4.1",
+      "TOP-P-4.2",
+      "TOP-D-4.3",
+      "TOP-T-4.4",
+      "TOP-P-4.5",
+      "TOP-D-4.6",
+      "TOP-C-4.7",
+      "TOP-Q-4.9",
+      "TOP-Q-4.10",
+      "TOP-P-4.12",
+      "TOP-D-4.14",
+      "TOP-P-4.15",
+      "TOP-P-4.16",
+      "TOP-T-5.2",
+      "TOP-C-5.3",
+      "TOP-P-5.4",
+      "TOP-D-5.5",
+      "TOP-P-5.6",
+      "TOP-Q-5.9",
+      "TOP-Q-5.10",
+      "TOP-D-6.1",
+      "TOP-P-6.2",
+      "TOP-T-6.3",
+      "TOP-D-6.4",
+      "TOP-P-6.5",
+      "TOP-Q-6.7",
+      "TOP-Q-6.8",
+      "TOP-T-6.9",
+      "TOP-D-6.10",
+      "TOP-P-6.11",
+      "TOP-P-6.12",
+      "TOP-P-6.14",
+      "TOP-P-7.2",
+      "TOP-T-7.3",
+      "TOP-C-7.4",
+      "TOP-W-7.5",
+      "TOP-Q-7.8",
+      "TOP-T-7.10",
+      "TOP-D-8.1",
+      "TOP-P-8.2",
+      "TOP-T-8.3",
+      "TOP-Q-8.6",
+      "TOP-Q-8.7",
+      "TOP-T-8.9",
+      "TOP-D-8.10",
+      "TOP-D-9.1",
+      "TOP-P-9.2",
+      "TOP-D-9.3",
+      "TOP-T-9.4",
+      "TOP-P-9.5",
+      "TOP-T-9.6",
+      "TOP-P-9.11",
+      "TOP-D-9.12",
+      "TOP-P-9.13",
+      "TOP-T-9.15",
+      "TOP-D-10.1",
+      "TOP-P-10.2",
+      "TOP-T-10.3",
+      "TOP-D-10.4",
+      "TOP-P-10.5",
+      "TOP-T-10.6",
+      "TOP-E-10.8",
+      "TOP-P-10.11",
+      "TOP-P-10.12",
+      "TOP-P-10.13",
+      "TOP-T-10.14",
+      "TOP-T-10.18",
+      "TOP-T-10.19",
+      "TOP-D-11.1",
+      "TOP-T-11.2",
+      "TOP-T-11.3",
+      "TOP-C-11.5",
+      "TOP-T-11.6",
+      "TOP-W-11.7",
+      "TOP-D-11.14",
+      "TOP-C-11.16",
+      "TOP-D-11.17",
+      "TOP-P-11.18",
+      "TOP-T-11.19",
+      "TOP-P-11.24",
+      "TOP-P-11.25",
+      "TOP-P-11.27",
+      "TOP-D-12.1",
+      "TOP-T-12.2",
+      "TOP-P-12.3",
+      "TOP-C-12.5",
+      "TOP-W-12.6",
+      "TOP-D-12.9",
+      "TOP-P-12.10",
+      "TOP-P-12.11",
+      "TOP-P-12.12",
+      "TOP-D-12.13",
+      "TOP-T-12.14",
+      "TOP-D-12.15",
+      "TOP-T-12.16",
+      "TOP-P-12.18",
+      "TOP-T-12.19",
+      "TOP-P-12.21",
+      "TOP-D-13.1",
+      "TOP-P-13.2",
+      "TOP-D-13.3",
+      "TOP-T-13.6",
+      "TOP-P-13.11",
+      "TOP-P-13.13",
+      "TOP-T-13.15",
+      "TOP-D-13.16",
+      "TOP-Q-13.19",
+      "TOP-P-13.20",
+      "TOP-P-14.2",
+      "TOP-T-14.3",
+      "TOP-D-14.5",
+      "TOP-T-14.6",
+      "TOP-D-14.7",
+      "TOP-P-14.8",
+      "TOP-T-14.9",
+      "TOP-D-14.13",
+      "TOP-P-14.14",
+      "TOP-T-14.15",
+      "TOP-P-14.18",
+      "TOP-D-15.1",
+      "TOP-T-15.2",
+      "TOP-D-15.4",
+      "TOP-T-15.5",
+      "TOP-C-15.6",
+      "TOP-Q-15.10"
+    ],
+    "proof_edited_ids": [
+      "TOP-P-1.5",
+      "TOP-P-1.13",
+      "TOP-W-4.8",
+      "TOP-P-5.4",
+      "TOP-P-6.5",
+      "TOP-T-6.9",
+      "TOP-T-9.4",
+      "TOP-P-10.2",
+      "TOP-T-10.6",
+      "TOP-T-10.14",
+      "TOP-T-11.6",
+      "TOP-P-11.25",
+      "TOP-T-12.4",
+      "TOP-W-12.6",
+      "TOP-T-12.19",
+      "TOP-T-13.6",
+      "TOP-T-13.14",
+      "TOP-T-14.9",
+      "TOP-T-15.5",
+      "TOP-W-15.3"
+    ],
+    "proof_review": "partial; selected proof edits; full proof review pending",
+    "skipped": [
+      "T-11.4"
+    ],
+    "pdf_status": "pending; old published PDF retained",
+    "commit": "b08b54fc43770e90a5cb819b7e636fef07ba55e6"
   }
 }
