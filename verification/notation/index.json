@@ -72,7 +72,7 @@
     {
       "id": "ANA2",
       "title": "解析学Ⅱ",
-      "status": "first_statement_pass_completed_proof_review_pending",
+      "status": "first_statement_pass_published_proof_review_pending",
       "changed_items": 151,
       "reviewed_lectures": [
         1,
@@ -93,7 +93,25 @@
       ],
       "source_commit": "d23ebf6817b793cd0f9033b282a279fa841d34d5",
       "record": "verification/notation/ANA2.md",
-      "pdf_status": "pending"
+      "pdf_status": "published_preview",
+      "publication": {
+        "status": "notation_revision_preview_published_pending_full_audits",
+        "pages": 38,
+        "paper": "A4",
+        "bytes": 432832,
+        "published_path": "docs/pdf-revised/ANA2.pdf",
+        "published_pdf_blob_sha": "736cbf5e4340e9855b136b46efd7dce5e43ff418",
+        "previous_published_pdf_blob_sha": "863f354878f1bcb2d419ff1c2a67bd7bf2d39842",
+        "published_as": "記号明示改訂確認版（執筆中）",
+        "source_commit": "02ab1b0057f5abb1460cd10f58dc28eaaa250118",
+        "build_commit": "a8fa02b9b1f5237886431cb7fc4efa49249348b6",
+        "staging_commit": "1353988724c34adc640da6fd1cfcda60621f3f53",
+        "run_id": 49082158073,
+        "artifact_id": 16662467557,
+        "artifact_zip_sha256": "af48abe8850eaff89786670d381f20ec4ac67c041d218adda4c826778621a5f3",
+        "published_pdf_sha256": "21c3a259ec21832a12d38bc0c1e6f6bfaae7f0f89ab1253efd60b14d1e64e413",
+        "notes": "現行原稿20ファイル・共通TeX2ファイルのblob一致。全38ページの85dpi縮小目視、抽出テキストのBorel測度・単調収束・正則性等の修正確認、全フォント埋め込み。最終ログにOverfull/Underfull・欠字・未解決参照なし。フォントサイズ代替警告あり。成果物ZIP、ローカルPDF、GitHubステージPDFのSHA256を照合。ローカルgit hash-object出力はステージblobと不一致だが、実バイト列のSHA256は別途計算して一致を確認。証明内記号点検・全対象Lean検証・独立数学査読は未完。"
+      }
     },
     {
       "id": "CX1",
@@ -204,5 +222,5 @@
       "changed_items": 0
     }
   ],
-  "next": "ANA2の残存記号・証明本文の精査および組版検査。次いでCAL1、LIN1、SETから開講順に点検。"
+  "next": "1年次前期CAL1、LIN1、SET、後期CAL2、LIN2、TOPの順に点検。ANA2の証明内記号の残作業は継続管理。"
 }
