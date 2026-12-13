@@ -35,7 +35,7 @@ jobs:
           awk 'NR > 2 && NF >= 5 && $(NF-4) != "yes" {bad=1} END {exit bad}' build/LOG-review/fonts.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: LOG-partial-review
+          name: LOG-full-review
           path: |
             build/LOG.pdf
             build/LOG-review/
