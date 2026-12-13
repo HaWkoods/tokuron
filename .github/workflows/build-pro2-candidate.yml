@@ -2,10 +2,10 @@ name: Build PRO2 full review candidate
 on:
   push:
     branches: [draft/pro2-001]
-    paths: ['lectures/PRO2/**','.github/workflows/build-pro2-candidate.yml']
+    paths: ['lectures/PRO2/**','registry/knowledge/PRO2.json','.github/workflows/build-pro2-candidate.yml']
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   build:
     if: github.ref == 'refs/heads/draft/pro2-001'
@@ -45,3 +45,36 @@ jobs:
             lectures/PRO2/*.tex
             tex/tokuron-*.tex
           if-no-files-found: error
+
+      - name: Preserve reviewed-build candidate on draft branch
+        if: github.event_name == 'push'
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          ledger=json.loads(Path('registry/knowledge/PRO2.json').read_text())
+          for item in ledger['source_files']:
+              actual=subprocess.check_output(['git','hash-object',item['path']],text=True).strip()
+              if actual!=item['blob_sha']:
+                  print('Ledger does not yet match source; leave this run as an artifact only.')
+                  raise SystemExit(0)
+          assert ledger['production_status']=='full_draft_15_lectures_pending_audits'
+          Path('build/PRO2-review/ledger-matches').touch()
+          PY
+          if [ ! -f build/PRO2-review/ledger-matches ]; then exit 0; fi
+          git fetch origin draft/pro2-001
+          if [ "$(git rev-parse FETCH_HEAD)" != "$GITHUB_SHA" ]; then
+            echo "Draft head changed; do not overwrite newer candidate."
+            exit 0
+          fi
+          mkdir -p verification/drafts/PRO2-review
+          cp build/PRO2.pdf verification/drafts/PRO2-review/PRO2.pdf
+          cp build/PRO2-review/{pdfinfo.txt,fonts.txt} verification/drafts/PRO2-review/
+          sha256sum verification/drafts/PRO2-review/PRO2.pdf > verification/drafts/PRO2-review/sha256.txt
+          printf 'Build input: %s\nRun: %s\nStatus: compiled candidate; visual and formal review pending.\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" > verification/drafts/PRO2-review/build-status.txt
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add verification/drafts/PRO2-review
+          git commit -m "PRO2: preserve compiled draft PDF and build metadata" || exit 0
+          git push origin HEAD:refs/heads/draft/pro2-001
