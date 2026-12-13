@@ -1,0 +1,67 @@
+\lecture{積分布と独立な確率変数列の構成}
+\statement{定理}{（積分布による特徴付け）}確率変数 $X_1,\ldots,X_m$ の独立性は，結合分布が
+\[
+ \mu_{(X_1,\ldots,X_m)}=\mu_{X_1}\otimes\cdots\otimes\mu_{X_m}
+\]
+となることと同値である．
+\proofhead 積測度は解析学 II 第12回の有限個の積測度によって存在し，可測長方形上の値は周辺確率の積である．独立性の定義は結合分布と積測度が可測長方形上で一致することに等しい．長方形は積 $\sigma$ 代数を生成する $\pi$ 系で，両測度は有限だから解析学 II 第2回の一意性を適用できる．逆は長方形に制限すれば従う．\proofend
+\statement{定理}{（独立性と期待値の積）}独立な $X_i$ と非負可測関数 $g_i$ に対し
+\[
+ \E\prod_{i=1}^m g_i(X_i)=\prod_{i=1}^m\E g_i(X_i)
+\]
+が成立する（$0\cdot\infty=0$ と約束する）．各 $g_i(X_i)$ が可積分な実数値または複素数値の場合にも，積は可積分で等式が成立する．
+\proofhead 前定理と第3回の分布による期待値公式によって左辺を積測度上の積分に変換する．非負の場合，Tonelliの定理（解析学 II 第13回）により逐次積分を行う．実・複素の場合は絶対値に非負の場合を適用して可積分性を得た後，Fubiniの定理を適用する．\proofend
+\statement{系}{}対独立かつ有限二次モーメントを持つ $X_i$ に対して
+\[
+ \operatorname{Var}\left(\sum_{i=1}^mX_i\right)
+ =\sum_{i=1}^m\operatorname{Var}(X_i).
+\]
+\proofhead $Y_i=X_i-\E X_i$ とおく．$i\ne j$ では $\E Y_iY_j=\E Y_i\E Y_j=0$．$\E(\sum_iY_i)^2$ を展開し交差項を除けばよい．\proofend
+\statement{定義}{（畳み込み）}実直線上の確率測度 $\mu,\nu$ の畳み込み $\mu*\nu$ は加法写像 $s(x,y)=x+y$ による $\mu\otimes\nu$ の像測度である．
+\statement{定理}{（独立和の分布）}独立な実数値確率変数 $X,Y$ について $\mu_{X+Y}=\mu_X*\mu_Y$．特に $\mu_X,\mu_Y$ が密度 $f,g$ を持つなら，和の密度は
+\[
+ (f*g)(z)=\int_{\R}f(x)g(z-x)\,dx
+\]
+である（ほとんど至る所で定義）．
+\proofhead 積分布の特徴付けと像測度の合成から第一式が従う．可測集合 $B$ に対して
+\begin{align*}
+ \Pp(X+Y\in B)&=\int_{\R^2}\ind_B(x+y)f(x)g(y)\,dx\,dy\\
+ &=\int_B\left(\int_{\R}f(x)g(z-x)\,dx\right)dz.
+\end{align*}
+ここでTonelliと平行移動による変数変換を用いた．$B=\R$ とすれば内側の積分はほとんど至る所で有限で，全積分は1である．\proofend
+\statement{例題}{（一様分布の和）}$X,Y$ が独立でともに $(0,1)$ の一様分布を持つとする．
+\solutionhead $f=g=\ind_{(0,1)}$ とすれば，畳み込みは $(0,1)\cap(z-1,z)$ の長さなので
+\[
+ (f*g)(z)=
+ \begin{cases}z&0<z\le1,\\2-z&1<z<2,\\0&\text{その他}.\end{cases}
+\]
+従って例えば $\Pp(X+Y\le1/2)=\int_0^{1/2}z\,dz=1/8$．\proofend
+\statement{命題}{（二進桁の独立性）}$(0,1)$ にLebesgue確率を入れ，
+\[
+ b_k(u)=\lfloor2^ku\rfloor-2\lfloor2^{k-1}u\rfloor,\qquad k\ge1
+\]
+と定めると $(b_k)$ は独立なBernoulli$(1/2)$ 列である．
+\proofhead 各 $b_k$ は0または1を値にとるBorel関数である．最初の $N$ 個の桁を指定すると，対応する半開区間の長さは $2^{-N}$ である（端点の零集合は無視できる）．$m$ 個の桁だけを指定し，最大添字を $N$ とすれば残りの $N-m$ 桁には $2^{N-m}$ 通りある．従って指定事象の確率は $2^{-m}$ となり，独立性が成立する．\proofend
+\statement{定理}{（任意の実数値分布を持つ独立列の存在）}実直線上の任意の確率測度列 $(\mu_j)_{j\ge1}$ に対して，ある確率空間上に互いに独立で $\mu_{X_j}=\mu_j$ を満たす確率変数列が存在する．
+\proofhead 正整数を互いに素な無限集合 $I_j=\{2^{j-1}(2k-1):k\ge1\}$ に分割し，
+\[
+ U_j=\sum_{k=1}^{\infty}2^{-k}b_{2^{j-1}(2k-1)}
+\]
+とおく．級数は収束し，可測である．第4回の独立ブロックの命題から $(U_j)$ は独立．先頭 $m$ 桁が指定される事象の確率は $2^{-m}$ であり，後続の桁が全て0または1となる事象は確率0である（有限個指定した確率の極限）．従って各二進半開区間に入る確率はその長さに一致する．これらはBorel集合を生成するので $U_j$ は一様分布である．端点0,1の値を $1/2$ に置き換える．第2回の分位点構成で $\mu_j$ の分布関数に対応する $Q_j$ を取り $X_j=Q_j(U_j)$ とすれば分布も独立性も所望の通りである．\proofend
+\statement{系}{}$\R^{\mathbb N}$ の積 $\sigma$ 代数上に，各有限次元周辺分布が指定された $\mu_j$ の有限積である確率測度が一意に存在する．
+\proofhead 前定理で得た列の写像 $\omega\mapsto(X_1(\omega),X_2(\omega),\ldots)$ は円柱集合の逆像を調べれば可測．その像測度が存在を与える．有限円柱集合は生成 $\pi$ 系をなすので有限測度の一意性により唯一である．ここでは実数値の独立列だけを構成し，一般の整合的周辺分布の拡張は扱わない．\proofend
+\statement{例題}{（指数分布の無記憶性と最小値）}独立な指数変数 $X_j$ の率を $\lambda_j>0$ とする ($1\le j\le m$)．$M=\min_jX_j$ の分布と，どの変数が最初に最小値をとるかの確率を求める．
+\solutionhead $t\ge0$ に対して独立性により
+\[
+ \Pp(M>t)=\prod_j e^{-\lambda_jt}=e^{-(\sum_j\lambda_j)t}.
+\]
+従って $M$ は率 $\Lambda=\sum_j\lambda_j$ の指数分布である．同時密度から同値の最小値が生じる確率は0．$J$ を最小値の添字とすれば，$0\le a<b$ に対して
+\[
+ \Pp(J=j,\ a<M\le b)
+ =\int_a^b\lambda_j e^{-\lambda_jt}\prod_{k\ne j}e^{-\lambda_kt}\,dt
+ =\frac{\lambda_j}{\Lambda}\Pp(a<M\le b).
+\]
+区間の生成族による一意性から $J,M$ は独立であり $\Pp(J=j)=\lambda_j/\Lambda$．この計算は後の連続時間Markov過程における待ち時間のモデルを与える．\proofend
+\statement{問}{}独立な指数分布（率 $\lambda$）二つの和の密度を求めよ．
+\statement{問}{}独立なPoisson$(a)$ とPoisson$(b)$ の和がPoisson$(a+b)$ であることを畳み込みから示せ．
+\statement{問}{}独立なBernoulli$(p)$ 列を前定理により構成せよ．

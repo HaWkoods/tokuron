@@ -1,0 +1,77 @@
+\lecture{強大数法則}
+弱大数法則は各 $n$ における標本平均の誤差確率を制御する．強大数法則ではほとんど全ての試行列における極限を扱うため，部分和の最大値を同時に制御する．
+\statement{定理}{（Kolmogorovの最大不等式）}独立な中心化された実数値確率変数 $Y_1,\ldots,Y_n$ は有限二次モーメントを持つとし，$T_k=\sum_{j=1}^kY_j$ とおく．任意の $a>0$ について
+\[
+ \Pp\left(\max_{1\le k\le n}|T_k|\ge a\right)
+ \le a^{-2}\sum_{j=1}^n\E Y_j^2.
+\]
+\proofhead 初めて $|T_k|\ge a$ になる事象を
+\[
+ A_k=\{|T_1|<a,\ldots,|T_{k-1}|<a,\ |T_k|\ge a\}
+\]
+とする．これらは互いに素で，求める事象はその和である．$A_k$ と $T_k$ は最初の $k$ 個の変数の情報で決まり，$T_n-T_k$ は残りから決まるので第4回の独立ブロックの性質を使える．よって $\E[\ind_{A_k}T_k(T_n-T_k)]=0$ であり，
+\begin{align*}
+ \E[\ind_{A_k}T_n^2]
+ &=\E[\ind_{A_k}T_k^2]+\E[\ind_{A_k}(T_n-T_k)^2]\\
+ &\ge a^2\Pp(A_k).
+\end{align*}
+$k$ について和を取ると $a^2\sum_k\Pp(A_k)\le\E T_n^2$．第5回の分散加法性から右辺は $\sum_j\E Y_j^2$ に等しい．\proofend
+\statement{系}{（独立級数の概収束）}独立な中心化された $Y_k$ が $\sum_k\E Y_k^2<\infty$ を満たすなら $\sum_kY_k$ はa.s. 収束する．
+\proofhead $m_j$ を狭義増加に選び $\sum_{k>m_j}\E Y_k^2\le2^{-3j}$ とする．最大不等式と事象の下からの連続性から
+\[
+ \Pp\left(\sup_{n>m_j}\left|\sum_{k=m_j+1}^nY_k\right|>2^{-j}\right)
+ \le 2^{-j}.
+\]
+Borel--Cantelliの第1補題によりa.s. 十分大きい全ての $j$ について上の上限は $2^{-j}$ 以下となる．任意の $p,q>m_j$ で部分和の差は $2^{1-j}$ 以下である．従って部分和はa.s. Cauchy列となる．\proofend
+\statement{命題}{（Kroneckerの補題）}実数列 $(a_k)$ に対し $\sum_{k\ge1}a_k/k$ が収束するなら $n^{-1}\sum_{k=1}^na_k\to0$．
+\proofhead $b_n=\sum_{k=1}^na_k/k$，$b_0=0$ とおけば
+\[
+ \frac1n\sum_{k=1}^na_k
+ =\frac1n\sum_{k=1}^n k(b_k-b_{k-1})
+ =b_n-\frac1n\sum_{k=1}^{n-1}b_k.
+\]
+収束列のCesàro平均は元の極限に収束するため右辺は0へ収束する．\proofend
+\statement{定理}{（強大数法則）}i.i.d. な実数値確率変数列 $(X_n)$ が $\E|X_1|<\infty$ を満たすなら
+\[
+ \frac1n\sum_{k=1}^nX_k\longrightarrow\E X_1\quad\text{a.s.}
+\]
+\proofhead $Z_k=X_k\ind_{\{|X_k|\le k\}}$ とおく．第10回の尾確率の評価により
+\[
+ \sum_k\Pp(X_k\ne Z_k)=\sum_k\Pp(|X_1|>k)<\infty.
+\]
+従ってa.s. 有限個の項しか異ならず，$\sum_{k=1}^n(X_k-Z_k)/n\to0$．
+次に中心化した切断変数の分散を評価する．同一分布性と非負級数に対するTonelliから
+\begin{align*}
+ \sum_{k\ge1}\frac{\operatorname{Var}(Z_k)}{k^2}
+ &\le \E\left[|X_1|^2\sum_{k\ge1,\ k\ge |X_1|}k^{-2}\right]\\
+ &\le C\E|X_1|<\infty.
+\end{align*}
+最後の評価を確認する．$0\le x\le1$ では $x^2\sum k^{-2}\le2x$．$x>1$ では $m=\lceil x\rceil$ とおけば $\sum_{k\ge m}k^{-2}\le1/(m-1)$ であり，$m-1\ge x/2$ だから $x^2\sum_{k\ge m}k^{-2}\le2x$．従って $C=2$ でよい．
+$(Z_k-\E Z_k)/k$ は独立かつ中心化され，二次モーメントの和は有限なので独立級数の系から $\sum_k(Z_k-\E Z_k)/k$ がa.s. 収束する．Kroneckerの補題により
+\[
+ \frac1n\sum_{k=1}^n(Z_k-\E Z_k)\to0\quad\text{a.s.}
+\]
+最後に $\E Z_k=\E[X_1\ind_{\{|X_1|\le k\}}]\to\E X_1$ は優収束による．Cesàro平均を取り，有限個の切断誤差を戻すと結論が従う．\proofend
+\statement{系}{（積分可能性の必要性）}i.i.d. 列の標本平均がa.s. 有限な値へ収束するための必要十分条件は $\E|X_1|<\infty$ である．
+\proofhead 十分性は前定理，必要性は第10回の第2補題の帰結である．\proofend
+\statement{例題}{（経験分布関数）}i.i.d. 列の分布関数を $F$ とし，
+\[
+ F_n(x)=n^{-1}\sum_{k=1}^n\ind_{\{X_k\le x\}}
+\]
+と置く．
+\solutionhead 固定した $x$ について強大数法則から $F_n(x)\to F(x)$ a.s.．さらに全ての有理数 $q$ で同時にこの収束が起こる確率は1である．その集合上で $x$ が $F$ の連続点なら，有理数 $q<x<r$ を取り $F_n(q)\le F_n(x)\le F_n(r)$ と挟み，$q\uparrow x,\ r\downarrow x$ として $F_n(x)\to F(x)$ を得る．\proofend
+\statement{定理}{（対独立同分布列の強大数法則）}実数値確率変数列 $(X_k)$ が対独立同分布で $\E|X_1|<\infty$ なら，強大数法則の結論が成立する．
+\proofhead まず $X_k\ge0$ の場合を扱う．前定理と同じ切断 $Z_k=X_k\ind_{\{X_k\le k\}}$ を用いる．その際の $\sum_k\operatorname{Var}(Z_k)/k^2<\infty$ とa.s. 有限個の切断誤差という結論には全体の独立性を必要としない．$c>1$ を固定し $n_j=\lfloor c^j\rfloor$ とする．対独立性により
+\[
+ \sum_j \Pp\left(\left|\sum_{k=1}^{n_j}(Z_k-\E Z_k)\right|>\varepsilon n_j\right)
+ \le\varepsilon^{-2}\sum_k\operatorname{Var}(Z_k)\sum_{j:n_j\ge k}n_j^{-2}.
+\]
+$n_j\ge c^j/2$ （$c^j\ge1$）かつ $n_j\ge k$ なら $c^j\ge k$ なので，等比級数の和によって内側の級数は $C_c/k^2$ 以下となる．よって全体は有限である．第10回の概収束判定と $\E Z_k\to\E X_1$ のCesàro平均により $S_{n_j}/n_j\to\mu$ a.s. を得る．
+$S_n$ は非減少なので $n_j\le n<n_{j+1}$ のとき
+\[
+ \frac{S_{n_j}}{n_{j+1}}\le\frac{S_n}{n}\le\frac{S_{n_{j+1}}}{n_j}.
+\]
+$n_{j+1}/n_j\to c$ により $\mu/c\le\liminf S_n/n\le\limsup S_n/n\le c\mu$．$c=1+1/l$ ($l=1,2,\ldots$) に関する確率1の集合の共通部分上で $l\to\infty$ として結論を得る．一般の場合は $X_k^+,X_k^-$ の二列にこの結果を適用する．\proofend
+\statement{問}{}最大不等式から，独立な平均0・分散1の列について $\max_{k\le n}|S_k|/n\xrightarrow{\Pp}0$ を示せ．
+\statement{問}{}i.i.d. 列で $\E X_1^2<\infty$ なら標本分散 $n^{-1}\sum_{k=1}^n(X_k-\overline X_n)^2$ が母分散へa.s. 収束することを示せ．
+\statement{問}{}有界な独立同分布変数について，最大不等式を $n=2^j$ に適用する別証明で強大数法則を示せ．

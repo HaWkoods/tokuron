@@ -1,0 +1,79 @@
+\lecture{Borel--Cantelliの補題}
+独立性を導入したことで，無限回起こる事象の確率を判定できるようになる．第1回の事象の上極限を用いる．
+\statement{定理}{（Borel--Cantelliの第1補題）}事象列 $(A_n)$ に対して
+\[
+ \sum_{n=1}^{\infty}\Pp(A_n)<\infty
+ \quad\Longrightarrow\quad \Pp(\limsup_n A_n)=0.
+\]
+\proofhead 任意の $m$ に対し $\limsup A_n\subset\bigcup_{n\ge m}A_n$ であるから
+\[
+ \Pp(\limsup A_n)\le\sum_{n\ge m}\Pp(A_n).
+\]
+右辺を $m\to\infty$ とすると0となる．独立性は不要である．\proofend
+\statement{定理}{（Borel--Cantelliの第2補題）}独立な事象列 $(A_n)$ に対して
+\[
+ \sum_{n=1}^{\infty}\Pp(A_n)=\infty
+ \quad\Longrightarrow\quad\Pp(\limsup_n A_n)=1.
+\]
+\proofhead 第4回の補集合の独立性と $1-x\le e^{-x}$ ($x\ge0$) から，任意の $m\le N$ に対して
+\begin{align*}
+ \Pp\left(\bigcap_{n=m}^NA_n^c\right)
+ &=\prod_{n=m}^N(1-\Pp(A_n))\\
+ &\le\exp\left(-\sum_{n=m}^N\Pp(A_n)\right)\to0.
+\end{align*}
+測度の上からの連続性により $\Pp(\bigcap_{n\ge m}A_n^c)=0$．$m$ に関する可算和を取ると，$\limsup A_n$ の補集合の確率が0となる．\proofend
+\statement{例題}{（独立性がない場合）}全ての $A_n$ を一つの事象 $A$（$0<\Pp(A)<1$）に等しく取れば，確率の和は発散するが $\limsup A_n=A$ なのでその確率は1でない．
+\statement{系}{（概収束の判定）}全ての $\varepsilon>0$ について $\sum_n\Pp(|X_n-X|>\varepsilon)<\infty$ なら $X_n\to X$ a.s.．
+\proofhead $\varepsilon=1/k$ ごとに第1補題を適用する．その例外零集合の可算和を除けば，各 $k$ で誤差が $1/k$ を超えるのは有限回だけである．\proofend
+\statement{命題}{（尾確率と一次モーメント）}非負確率変数 $Z$ に対し
+\[
+ \sum_{n=1}^{\infty}\Pp(Z>n)\le \E Z
+ \le 1+\sum_{n=1}^{\infty}\Pp(Z>n).
+\]
+\proofhead 第3回の尾積分公式 $\E Z=\int_0^\infty\Pp(Z>t)\,dt$ と，単調非増加関数の各単位区間上の積分の上下評価による．無限値の場合も成立する．\proofend
+\statement{命題}{（独立同分布列の最大値）}独立同分布（以下i.i.d.）な実数値確率変数列 $(X_n)$ と $a>0$ に対して，$\E|X_1|<\infty$ なら $|X_n|>an$ はa.s. 有限回しか起こらない．$\E|X_1|=\infty$ ならa.s. 無限回起こる．
+\proofhead 前命題を $Z=|X_1|/a$ に適用すれば確率の和の収束・発散が分かる．発散の場合は第4回により事象 $\{|X_n|>an\}$ が独立なので第2補題を適用する．\proofend
+\statement{系}{}i.i.d. 列において $\E|X_1|<\infty$ なら $X_n/n\to0$ a.s.．逆に $\E|X_1|=\infty$ なら $S_n/n$（$S_n=\sum_{k=1}^n X_k$）はa.s. 有限な値へ収束しない．
+\proofhead 第一の主張は $a=1/k$ に対する前命題から従う．第二について有限な極限を持つ点では
+\[
+ \frac{X_n}{n}=\frac{S_n}{n}-\frac{n-1}{n}\frac{S_{n-1}}{n-1}\to0
+\]
+となるが，$|X_n|>n$ が無限回起こる確率は1である．\proofend
+\statement{例題}{（独立試行におけるまれな事象）}独立な一様変数 $U_n$ と $\alpha>0$ に対し $A_n=\{U_n<n^{-\alpha}\}$ とする．
+\solutionhead $\Pp(A_n)=n^{-\alpha}$ であるから，$\alpha>1$ では有限回，$0<\alpha\le1$ では無限回起こることがa.s. 成立する．各回の確率はどちらの場合も0へ収束するが，和の収束性が無限回の挙動を決める．\proofend
+\statement{命題}{（対独立の場合の第2補題）}第2補題の独立性を対独立に弱めても結論は成立する．
+\proofhead $N_{m,n}=\sum_{k=m}^n\ind_{A_k}$，$b_{m,n}=\E N_{m,n}$ とおく．第5回の分散加法性により $\operatorname{Var}(N_{m,n})=\sum_{k=m}^n\Pp(A_k)(1-\Pp(A_k))\le b_{m,n}$．従って $b_{m,n}>0$ の場合にはChebyshevの不等式から
+\[
+ \Pp(N_{m,n}=0)\le\Pp(|N_{m,n}-b_{m,n}|\ge b_{m,n})
+ \le b_{m,n}^{-1}.
+\]
+確率の総和が発散すれば固定した $m$ で $b_{m,n}\to\infty$ となる．測度の上からの連続性を用いれば $\Pp(\bigcap_{k\ge m}A_k^c)=0$．全ての $m$ について和を取ればよい．この証明は全体の積公式を使わず，二次モーメントのみを使っている．\proofend
+\statement{問}{}$\sum_n\E|X_n-X|^p<\infty$ ($p>0$) なら $X_n\to X$ a.s. を示せ．
+\statement{問}{}独立な公平なコイン投げにおいて，任意の固定された有限長の表裏のパターンが無限回現れることを示せ（重ならないブロックを考えよ）．
+\statement{問}{}i.i.d. な非負変数 $X_n$ に対し，$p>0$ について $X_n/n^{1/p}\to0$ a.s. と $\E X_1^p<\infty$ が同値であることを示せ．
+
+\subsection*{補足：末尾事象}
+
+\statement{定義}{（末尾 $\sigma$ 代数）}独立な確率変数列 $(X_n)$ に対し
+\[
+ \mathcal T=\bigcap_{m\ge1}\sigma(X_m,X_{m+1},\ldots)
+\]
+を末尾 $\sigma$ 代数と呼ぶ．有限個の初期座標を捨てても決まる事象を含む情報である．例えば $X_n\in B_n$ が無限回起こる事象は任意の $m$ に対して $n\ge m$ の項だけで表せるため $\mathcal T$ に属する．
+\statement{定理}{（Kolmogorovの零一法則）}独立な確率変数列の末尾 $\sigma$ 代数 $\mathcal T$ に属する任意の事象 $A$ について $\Pp(A)\in\{0,1\}$ が成立する．
+\proofhead 第4回の独立ブロックの命題により $\mathcal F_m=\sigma(X_1,\ldots,X_m)$ と $\sigma(X_{m+1},X_{m+2},\ldots)$ は独立である．従って $A\in\mathcal T$ を固定すれば，任意の $m$ と $B\in\mathcal F_m$ について $\Pp(A\cap B)=\Pp(A)\Pp(B)$ が成立する．
+一方，$\bigcup_m\mathcal F_m$ は増大する $\sigma$ 代数の和なので $\Omega$ を含む $\pi$ 系をなす．この生成する $\sigma$ 代数は $\sigma(X_1,X_2,\ldots)$ である．
+\[
+ \mathcal L=\{B\in\sigma(X_1,X_2,\ldots):
+                 \Pp(A\cap B)=\Pp(A)\Pp(B)\}
+\]
+は $\lambda$ 系であり，上の $\pi$ 系を含む．解析学 II 第1回の $\pi$--$\lambda$ 定理から $\mathcal L=\sigma(X_1,X_2,\ldots)$ となる．特に $A\in\mathcal L$ なので $\Pp(A)=\Pp(A)^2$．従って結論を得る．\proofend
+\statement{系}{}独立な確率変数列の末尾 $\sigma$ 代数に関して可測な実数値確率変数 $Y$ は a.s. 定数である．
+\proofhead 各 $x\in\R$ に対し $\{Y\le x\}\in\mathcal T$ だから分布関数 $F_Y(x)$ は0または1しかとらない．$F_Y$ の両端での極限と右連続性により $c=\inf\{x:F_Y(x)=1\}$ は有限であり，$x<c$ では $F_Y(x)=0$，$x\ge c$ では $F_Y(x)=1$ となる．従って $Y$ の分布は $\delta_c$ であり $\Pp(Y=c)=1$ である．\proofend
+\statement{例題}{（標本平均の極限が定数となる理由）}独立な実数値確率変数列 $(X_n)$ について，標本平均 $S_n/n$ が有限な極限を持つ事象 $A$ は末尾 $\sigma$ 代数に属する．
+\solutionhead 任意の $m$ を固定すれば，$n\ge m$ のとき
+\[
+ \frac{S_n}{n}
+ =\frac1n\sum_{k=1}^{m-1}X_k+\frac1n\sum_{k=m}^nX_k.
+\]
+第1項は各点で0へ収束する．従って $A$ は第2項の有限収束だけから決まり $\sigma(X_m,X_{m+1},\ldots)$ に属する．零一法則により $\Pp(A)=0$ または1である．さらに $A$ 上ではその極限を $Y$，$A^c$ 上では $Y=0$ と置けば，どの $m$ から始まる和からも同じ $Y$ を構成できるため末尾可測である．前系より，もし標本平均が a.s. 収束するならその極限は a.s. 定数である．次の二回ではその定数が母平均となるための条件を与える．\proofend
+\statement{問}{}独立な実数値確率変数列について級数 $\sum_{k\ge1}X_k$ が収束する事象の確率が0または1であることを示せ．

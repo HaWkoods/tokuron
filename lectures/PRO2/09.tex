@@ -1,0 +1,66 @@
+\lecture{一様可積分性}
+積分の極限交換には，点ごとの収束だけでなく積分値が小集合へ集中しない条件が必要である．解析学 II 第10回のVitaliの収束定理を確率論の形で用いる．
+\statement{定義}{（一様可積分性）}可積分な確率変数の族 $(X_i)_{i\in I}$ が一様可積分であるとは
+\[
+ \lim_{M\to\infty}\sup_{i\in I}\E[|X_i|\ind_{\{|X_i|>M\}}]=0
+\]
+が成立することをいう．
+\statement{定理}{（小集合上の積分による判定）}一様可積分性は次の二条件と同値である．
+\[
+ \sup_i\E|X_i|<\infty,\qquad
+ \lim_{\delta\downarrow0}\sup_{\substack{i\in I,\ A\in\F\\\Pp(A)\le\delta}}
+ \E[|X_i|\ind_A]=0.
+\]
+\proofhead 一様可積分性から，十分大きい $M$ で尾部積分が一様に1以下となるので $\E|X_i|\le M+1$．また
+\[
+ \E[|X_i|\ind_A]\le M\Pp(A)+\E[|X_i|\ind_{\{|X_i|>M\}}].
+\]
+まず尾部を小さくする $M$ を固定し，次に $\delta$ を小さく取れば第二条件が従う．逆に $C=\sup_i\E|X_i|<\infty$ とすれば，Markovの不等式により $\Pp(|X_i|>M)\le C/M$ が一様に成立する．小集合条件を $A=\{|X_i|>M\}$ に適用する．\proofend
+\statement{命題}{（十分条件）}次の各条件は一様可積分性を保証する．
+\begin{itemize}
+ \item $|X_i|\le Y$ a.s. を全ての $i$ について満たす可積分非負変数 $Y$ が存在する．
+ \item ある $p>1$ に対し $\sup_i\E|X_i|^p<\infty$．
+ \item 全ての $X_i$ が同じ可積分な分布を持つ．
+\end{itemize}
+\proofhead 第一条件では尾部積分を $\E[Y\ind_{\{Y>M\}}]$ で評価し優収束を用いる．第二条件では
+\[
+ |x|\ind_{\{|x|>M\}}\le M^{1-p}|x|^p.
+\]
+第三条件では第3回の分布による期待値公式から各尾部積分が同じであり，その値は優収束によって0へ収束する．\proofend
+\statement{定理}{（Vitaliの収束定理の確率論的形）}$X_n\xrightarrow{\Pp}X$ とし各 $X_n$ は可積分とする．次の三条件は同値である．
+\begin{enumerate}
+ \item $(X_n)$ は一様可積分である．
+ \item $X$ は可積分で，$\E|X_n-X|\to0$．
+ \item $\E|X_n|\to\E|X|<\infty$．
+\end{enumerate}
+\proofhead (1)から(2)への含意は解析学 II 第10回のVitaliの収束定理を確率測度に適用しても得られる．ここでは切断を用いる．概収束する部分列とFatouの補題から $\E|X|\le\sup_n\E|X_n|<\infty$．$T_M(x)=\max(-M,\min(x,M))$ とおけば連続写像の性質により $T_M(X_n)\xrightarrow{\Pp}T_M(X)$．差の絶対値は $2M$ 以下であり，
+\[
+ \E|T_M(X_n)-T_M(X)|\le\eta+2M\Pp(|T_M(X_n)-T_M(X)|>\eta)
+\]
+から平均も0へ収束する．三角不等式により
+\begin{align*}
+ \E|X_n-X|\le{}&\E|T_M(X_n)-T_M(X)|\\
+ &+\E[|X_n|\ind_{\{|X_n|>M\}}]+\E[|X|\ind_{\{|X|>M\}}].
+\end{align*}
+まず $M$ を大きくし，次に $n\to\infty$ とする．
+(2)から(3)は逆三角不等式．(3)から(2)について，任意の部分列から概収束する部分列 $X_{n_k}$ を選ぶ．$D_k=|X_{n_k}|+|X|-|X_{n_k}-X|$ は非負，$D_k\to2|X|$ a.s. で $D_k\le2|X|$．優収束から $\E D_k\to2\E|X|$ であり，(3)を使えば $\E|X_{n_k}-X|\to0$．任意の部分列にこの性質があるので全列について成立する．
+最後に(2)から(1)を示す．$\sup_n\E|X_n|<\infty$ であり，
+\[
+ \E[|X_n|\ind_A]\le \E|X_n-X|+\E[|X|\ind_A].
+\]
+大きい $n$ では第一項が一様に小さく，有限個の残りは積分の絶対連続性（解析学 II 第10回）を用いる．小集合判定から結論を得る．\proofend
+\statement{命題}{（条件付き期待値の族）}固定した可積分変数 $X$ に対して，部分 $\sigma$ 代数 $\mathcal G$ を全て動かした族 $\{\E[X\mid\mathcal G]\}$ は一様可積分である．
+\proofhead $Y_\mathcal G=\E[X\mid\mathcal G]$ と置くと $\E|Y_\mathcal G|\le\E|X|$．$A_\mathcal G=\{|Y_\mathcal G|>M\}\in\mathcal G$ について $\Pp(A_\mathcal G)\le\E|X|/M$．また
+\[
+ \E[|Y_\mathcal G|\ind_{A_\mathcal G}]
+ \le\E[\E[|X|\mid\mathcal G]\ind_{A_\mathcal G}]
+ =\E[|X|\ind_{A_\mathcal G}].
+\]
+固定した $X$ の積分の絶対連続性により右辺は $\mathcal G$ に関して一様に0へ収束する．\proofend
+\statement{例題}{（$L^1$ 有界と一様可積分の差）}前回の $X_n=n\ind_{(0,1/n)}$ では $\sup_n\E|X_n|=1$ だが，任意の $M>0$ に対し $n>M$ なら尾部積分は1である．
+\solutionhead 一方 $Y_n=n^{1/2}\ind_{(0,1/n)}$ は $\E Y_n^2=1$ なので一様可積分．概収束するので $L^1$ 収束するが $L^2$ 収束はしない．一般に $p$ 次モーメントの一様有界性は $q<p$ 次の平均の収束を与えるが，$q=p$ については別途一様可積分性が必要である．\proofend
+\statement{命題}{（一様可積分性の超線形増大関数による十分条件）}非減少関数 $\psi:[0,\infty)\to[0,\infty)$ が $\psi(t)/t\to\infty$ ($t\to\infty$) を満たし，$\sup_i\E\psi(|X_i|)<\infty$ なら $(X_i)$ は一様可積分である（$\psi$ は可測とする）．
+\proofhead $\varepsilon>0$ に対し十分大きい $M$ を選べば $t\le\varepsilon\psi(t)$ ($t>M$) となる．従って $\E[|X_i|\ind_{\{|X_i|>M\}}]\le\varepsilon\sup_j\E\psi(|X_j|)$ であり，$\varepsilon\downarrow0$ で結論を得る．特に $\psi(t)=t\log(1+t)$ は任意の $t^p$ ($p>1$) より遅く増大するが，その期待値の一様有界性で一様可積分性を保証できる．\proofend
+\statement{問}{}$X_n\xrightarrow{\Pp}X$，$\sup_n\E|X_n|^p<\infty$（$p>q\ge1$）なら $L^q$ 収束することを示せ．
+\statement{問}{}二つの一様可積分な族 $(X_i),(Y_i)$ に対し $(X_i+Y_i)$ も一様可積分であることを示せ．
+\statement{問}{}非負変数が概収束し，期待値が極限の期待値へ収束するなら $L^1$ 収束することを示せ．
