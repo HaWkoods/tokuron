@@ -4,11 +4,11 @@
   "semester": 5,
   "schema_version": 1,
   "production_status": "full_draft_15_lectures_pending_audits",
-  "source_commit": "47efdc127d84e3e464d281aa4ef55a4d96b4836e",
+  "source_commit": "e1a22b7d9ee5c1b1839d5559a8682c000ac706d4",
   "source_files": [
     {
       "path": "lectures/PRO2/main.tex",
-      "blob_sha": "ebd8749f9e3fe20c6497c4d427380d9d855df0df"
+      "blob_sha": "59bafa56e443e116b29325c956e05fdcda75a8e6"
     },
     {
       "path": "lectures/PRO2/01.tex",
@@ -71,7 +71,7 @@
       "blob_sha": "639245b5be4727dd2e528dd6d7f8a483a59a77de"
     }
   ],
-  "source_blob_sha": "ebd8749f9e3fe20c6497c4d427380d9d855df0df",
+  "source_blob_sha": "59bafa56e443e116b29325c956e05fdcda75a8e6",
   "prerequisites": [
     "PRO1",
     "ANA2"
@@ -4872,8 +4872,20 @@
     "note": "固定Mathlibの一部ソースを照合。全項目の意味照合・実行・独立査読は未完。"
   },
   "pdf_review": {
-    "status": "build_pending",
-    "source_commit": "47efdc127d84e3e464d281aa4ef55a4d96b4836e"
+    "status": "local_review_pdf_generated",
+    "page_size": "A4",
+    "pages": 32,
+    "local_pdf_sha256": "2e7f8564e643d74c8390110696ce4367033f237f1c5263fa1090fafde73cb80a",
+    "source_commit": "e1a22b7d9ee5c1b1839d5559a8682c000ac706d4",
+    "checks": [
+      "pLaTeX three passes",
+      "dvipdfmx Harano Aji",
+      "embedded fonts",
+      "no undefined references or missing characters or overfull/underfull warnings in final log",
+      "all 32 pages rendered and overview inspected",
+      "TOC and lecture bookmark page references checked"
+    ],
+    "note": "The previous remote PDF is a prior candidate; corrected remote build not yet verified. Independent mathematical review and complete formal audit pending."
   },
   "revision_id_map": {
     "previous_source_commit": "b16f8f94d1fa75e559bfdf4c839bd7547b241ffc",
