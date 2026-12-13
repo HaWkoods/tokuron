@@ -51,3 +51,23 @@
 \statement{問}{}$\forall x(A\to B),\forall x A\vdash\forall x B$ を導出せよ．
 \statement{問}{}$x\notin\operatorname{FV}(A)$ のとき $A\to\forall x A$ が導出可能であることを示せ．
 \statement{問}{}$\{s=t,\neg P(t)\}\vdash\neg P(s)$ を導出せよ．
+
+\statement{例題}{（全称量化と含意の導出木）}$\Gamma=\{\forall x(P(x)\to Q(x)),\forall x P(x)\}$ とする．$\Gamma\vdash\forall x Q(x)$ の導出を全ての規則を明記して構成する．
+\solutionhead $\Gamma$ は文集合なので任意の変数 $y$ に対して全称導入の条件を満たす．
+\[
+\frac{
+ \dfrac{
+   \dfrac{\Gamma\vdash\forall x(P(x)\to Q(x))}{\Gamma\vdash P(y)\to Q(y)}\,\forall E
+   \quad
+   \dfrac{\Gamma\vdash\forall x P(x)}{\Gamma\vdash P(y)}\,\forall E
+ }{\Gamma\vdash Q(y)}\,\to E
+}{\Gamma\vdash\forall y Q(y)}\,\forall I
+\]
+最上段の二つはHypであり，最下段で束縛変数を $x$ に改名する．固有変数条件は最下段の規則だけで検査する．この導出では仮定が全て文であることが重要である．\proofend
+\statement{例題}{（仮定の解消と一般化の順序）}$x\notin\operatorname{FV}(\Gamma)$ とする．$\Gamma,A\vdash B$ から $\Gamma\vdash\forall x(A\to B)$ を導出できるが，$x$ が $A$ に自由に出現する場合は，先に $\Gamma,A\vdash\forall x B$ とすることはできない．
+\solutionhead
+\[
+ \frac{\dfrac{\Gamma,A\vdash B}{\Gamma\vdash A\to B}\,\to I}
+      {\Gamma\vdash\forall x(A\to B)}\,\forall I
+\]
+は正しい導出である．例えば $\Gamma=\varnothing$，$A=B=P(x)$ とすれば，結論 $\forall x(P(x)\to P(x))$ は恒真であるが，$P(x)\vdash\forall x P(x)$ は例題10.5の反例で否定される．\proofend
