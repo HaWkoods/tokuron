@@ -4,7 +4,7 @@
   "course_title": "集合と論理",
   "semester": 1,
   "source_path": "lectures/SET/preview.tex",
-  "source_blob_sha": "d548e53c5bc66638a47a803f222c744a6f90f8ff",
+  "source_blob_sha": "4e587e6087061034f444adff3634d249b6d917ed",
   "numbering": "lecture.shared_statement_counter",
   "lectures": [
     {
@@ -337,7 +337,7 @@
       "title": "論理結合子の基本法則",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "次の論理式の同値が成り立つ．\n\\begin{align*}\n\\neg\\neg P&\\Leftrightarrow P,\\\\\n\\neg(P\\land Q)&\\Leftrightarrow(\\neg P\\lor\\neg Q),\\\\\n\\neg(P\\lor Q)&\\Leftrightarrow(\\neg P\\land\\neg Q),\\\\\n(P\\Rightarrow Q)&\\Leftrightarrow(\\neg P\\lor Q)\\Leftrightarrow(\\neg Q\\Rightarrow\\neg P),\\\\\n(P\\Leftrightarrow Q)&\\Leftrightarrow((P\\Rightarrow Q)\\land(Q\\Rightarrow P)).\n\\end{align*}",
+      "statement_tex": "命題 $P,Q$ に対し，次の論理式の同値が成り立つ．\n\\begin{align*}\n\\neg\\neg P&\\Leftrightarrow P,\\\\\n\\neg(P\\land Q)&\\Leftrightarrow(\\neg P\\lor\\neg Q),\\\\\n\\neg(P\\lor Q)&\\Leftrightarrow(\\neg P\\land\\neg Q),\\\\\n(P\\Rightarrow Q)&\\Leftrightarrow(\\neg P\\lor Q)\\Leftrightarrow(\\neg Q\\Rightarrow\\neg P),\\\\\n(P\\Leftrightarrow Q)&\\Leftrightarrow((P\\Rightarrow Q)\\land(Q\\Rightarrow P)).\n\\end{align*}",
       "tex_labels": [
         "logic"
       ],
@@ -362,7 +362,7 @@
       "title": "述語と量化",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "変数 $x$ の値により命題が定まる式 $P(x)$ を述語という．$\\forall x\\in X\\,P(x)$ は $X$ のすべての元で $P$ が真であること，$\\exists x\\in X\\,P(x)$ は $P$ が真となる元が少なくとも一つ存在することを表す．$\\exists!x\\in X\\,P(x)$ はそのような元がただ一つ存在することを表す．量化される変数を束縛変数といい，量化の作用範囲外にある変数を自由変数という．",
+      "statement_tex": "集合 $X$ の元 $x$ の値により命題が定まる式 $P(x)$ を述語という．$\\forall x\\in X\\,P(x)$ はすべての $x\\in X$ で $P(x)$ が真であること，$\\exists x\\in X\\,P(x)$ は $P(x)$ が真となる元が少なくとも一つ存在することを表す．$\\exists!x\\in X\\,P(x)$ はそのような元がただ一つ存在することを表す．量化される変数を束縛変数といい，量化の作用範囲外にある変数を自由変数という．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -383,7 +383,7 @@
       "title": "量化記号の否定",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "次が成り立つ．\n\\[\\neg(\\forall x\\in X\\,P(x))\\Leftrightarrow\\exists x\\in X\\,\\neg P(x),\\qquad\n\\neg(\\exists x\\in X\\,P(x))\\Leftrightarrow\\forall x\\in X\\,\\neg P(x).\\]",
+      "statement_tex": "集合 $X$ 上の述語 $P(x)$ について，次が成り立つ．\n\\[\\neg(\\forall x\\in X\\,P(x))\\Leftrightarrow\\exists x\\in X\\,\\neg P(x),\\qquad\n\\neg(\\exists x\\in X\\,P(x))\\Leftrightarrow\\forall x\\in X\\,\\neg P(x).\\]",
       "tex_labels": [
         "quantneg"
       ],
@@ -429,7 +429,7 @@
       "title": "一意存在の表現",
       "title_origin": "source",
       "status": "worked_solution",
-      "statement_tex": "$\\exists!x\\,P(x)$ を存在と一意性に分けよ．",
+      "statement_tex": "集合 $X$ 上の述語 $P(x)$ に関する論理式 $\\exists!x\\in X\\,P(x)$ を存在と一意性に分けよ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -452,7 +452,7 @@
       "title": "問 1.7",
       "title_origin": "number",
       "status": "exercise_unsolved",
-      "statement_tex": "$\\forall x\\exists y\\forall z\\ P(x,y,z)$ の否定を書け．",
+      "statement_tex": "三変数の述語 $P(x,y,z)$ に関する論理式 $\\forall x\\exists y\\forall z\\ P(x,y,z)$ の否定を書け．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -473,7 +473,7 @@
       "title": "問 1.8",
       "title_origin": "number",
       "status": "exercise_unsolved",
-      "statement_tex": "$P\\Rightarrow Q$ と $Q\\Rightarrow R$ から $P\\Rightarrow R$ が従うことを真理値表で確かめよ．",
+      "statement_tex": "命題 $P,Q,R$ に対し，$P\\Rightarrow Q$ と $Q\\Rightarrow R$ から $P\\Rightarrow R$ が従うことを真理値表で確かめよ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -494,7 +494,7 @@
       "title": "必要条件・十分条件",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "$P\\Rightarrow Q$ が真であるとき，$P$ を $Q$ の十分条件，$Q$ を $P$ の必要条件という．$P\\Leftrightarrow Q$ のとき互いに必要十分条件であるという．$Q\\Rightarrow P$ を逆，$\\neg Q\\Rightarrow\\neg P$ を対偶という．",
+      "statement_tex": "命題 $P,Q$ に対し，$P\\Rightarrow Q$ が真であるとき，$P$ を $Q$ の十分条件，$Q$ を $P$ の必要条件という．$P\\Leftrightarrow Q$ のとき互いに必要十分条件であるという．$Q\\Rightarrow P$ を逆，$\\neg Q\\Rightarrow\\neg P$ を対偶という．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -515,7 +515,7 @@
       "title": "直接証明・対偶・背理法",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$P\\Rightarrow Q$ を示すには $P$ を仮定して $Q$ を導けばよい．また $\\neg Q$ を仮定して $\\neg P$ を導いてもよい．命題 $P$ を示すために $\\neg P$ から矛盾を導く方法を背理法という．",
+      "statement_tex": "命題 $P,Q$ に対し，$P\\Rightarrow Q$ を示すには $P$ を仮定して $Q$ を導けばよい．また $\\neg Q$ を仮定して $\\neg P$ を導いてもよい．命題 $P$ を示すために $\\neg P$ から矛盾を導く方法を背理法という．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -591,7 +591,7 @@
       "title": "反例",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "全称命題 $\\forall x\\,P(x)$ に対して $\\neg P(a)$ を満たす $a$ を反例という．命題\\ref{quantneg}により反例が一つあれば全称命題は偽である．",
+      "statement_tex": "集合 $X$ 上の述語 $P(x)$ に関する全称命題 $\\forall x\\in X\\,P(x)$ に対して $\\neg P(a)$ を満たす $a\\in X$ を反例という．命題\\ref{quantneg}により反例が一つあれば全称命題は偽である．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -619,7 +619,7 @@
       "title": "逆は成立しない",
       "title_origin": "source",
       "status": "example",
-      "statement_tex": "$n$ が4の倍数ならば偶数であるが，逆は $n=2$ を反例とする．",
+      "statement_tex": "整数 $n$ が4の倍数ならば偶数であるが，逆は $n=2$ を反例とする．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -640,7 +640,7 @@
       "title": "自然数の帰納法",
       "title_origin": "source",
       "status": "assumed_axiom",
-      "statement_tex": "$\\N=\\{1,2,\\ldots\\}$ とする．$P(1)$ が真であり，すべての $n\\in\\N$ について $P(n)\\Rightarrow P(n+1)$ が成り立つならば $\\forall n\\in\\N\\,P(n)$ が成り立つ．本講義では自然数の通常の演算とこの原理を仮定する．$\\N_0=\\{0\\}\\cup\\N$ についても始点を0とした同じ原理が成り立つ．",
+      "statement_tex": "自然数についての述語 $P(n)$ を考える．$\\N=\\{1,2,\\ldots\\}$ とする．$P(1)$ が真であり，すべての $n\\in\\N$ について $P(n)\\Rightarrow P(n+1)$ が成り立つならば $\\forall n\\in\\N\\,P(n)$ が成り立つ．本講義では自然数の通常の演算とこの原理を仮定する．$\\N_0=\\{0\\}\\cup\\N$ についても始点を0とした同じ原理が成り立つ．",
       "tex_labels": [
         "ind"
       ],
@@ -663,7 +663,7 @@
       "title": "自然数の整列性",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "自然数の空でない部分集合は最小元をもつ．",
+      "statement_tex": "自然数の集合 $\\N$ の空でない部分集合 $A$ は最小元をもつ．",
       "tex_labels": [
         "natwell"
       ],
@@ -688,7 +688,7 @@
       "title": "強い帰納法",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "任意の $n\\in\\N$ に対し，すべての $k<n$ で $P(k)$ が成立するという仮定から $P(n)$ が従うなら，すべての $n$ で $P(n)$ が成立する．",
+      "statement_tex": "自然数についての述語 $P(n)$ に対し，任意の $n\\in\\N$ に対し，すべての $k<n$ で $P(k)$ が成立するという仮定から $P(n)$ が従うなら，すべての $n$ で $P(n)$ が成立する．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -711,7 +711,7 @@
       "title": "帰納法の例",
       "title_origin": "source",
       "status": "worked_solution",
-      "statement_tex": "$1+3+\\cdots+(2n-1)=n^2$ を示せ．",
+      "statement_tex": "任意の正整数 $n$ に対し，$1+3+\\cdots+(2n-1)=n^2$ を示せ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -741,7 +741,7 @@
       "title": "問 2.11",
       "title_origin": "number",
       "status": "exercise_unsolved",
-      "statement_tex": "$n\\ge1$ に対し $2^n\\ge n+1$ を示せ．",
+      "statement_tex": "正整数 $n$ に対し $2^n\\ge n+1$ を示せ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -762,7 +762,7 @@
       "title": "問 2.12",
       "title_origin": "number",
       "status": "exercise_unsolved",
-      "statement_tex": "「$a^2=b^2$ なら $a=b$」に整数の反例を与え，仮定を追加して真となる命題を作れ．",
+      "statement_tex": "「整数 $a,b$ について $a^2=b^2$ なら $a=b$」に整数の反例を与え，仮定を追加して真となる命題を作れ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -806,7 +806,7 @@
       "title": "包含",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "$\\forall x\\in A\\ (x\\in B)$ のとき $A\\subset B$ と書く．等号を許す．$A\\subset B$ かつ $A\\ne B$ のとき真部分集合といい $A\\subsetneq B$ と書く．",
+      "statement_tex": "集合 $A,B$ について，$\\forall x\\in A\\ (x\\in B)$ のとき $A\\subset B$ と書く．等号を許す．$A\\subset B$ かつ $A\\ne B$ のとき真部分集合といい $A\\subsetneq B$ と書く．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -827,7 +827,7 @@
       "title": "集合の等式の判定",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$A=B$ と $A\\subset B$ かつ $B\\subset A$ は同値である．また $A\\subset A$ であり，$A\\subset B, B\\subset C$ ならば $A\\subset C$ である．",
+      "statement_tex": "集合 $A,B,C$ に対し，$A=B$ と $A\\subset B$ かつ $B\\subset A$ は同値である．また $A\\subset A$ であり，$A\\subset B, B\\subset C$ ならば $A\\subset C$ である．",
       "tex_labels": [
         "subeq"
       ],
@@ -875,7 +875,7 @@
       "title": "対と和集合の存在",
       "title_origin": "source",
       "status": "assumed_axiom",
-      "statement_tex": "任意の集合 $a,b$ に対し $a,b$ のみを元とする集合 $\\{a,b\\}$ が存在する．また集合 $\\mathcal A$ に属する集合の元全体 $\\bigcup\\mathcal A$ は集合をなす．",
+      "statement_tex": "任意の集合 $a,b$ に対し $a,b$ のみを元とする集合 $\\{a,b\\}$ が存在する．また集合族 $\\mathcal A$ に属する集合の元全体 $\\bigcup\\mathcal A$ は集合をなす．",
       "tex_labels": [
         "pairunion"
       ],
@@ -990,7 +990,7 @@
       "title": "問 3.10",
       "title_origin": "number",
       "status": "exercise_unsolved",
-      "statement_tex": "$A\\subset B$ かつ $B\\in C$ から $A\\in C$ は一般には従わないことを示せ．",
+      "statement_tex": "集合 $A,B,C$ について，$A\\subset B$ かつ $B\\in C$ から $A\\in C$ は一般には従わないことを示せ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -1011,7 +1011,7 @@
       "title": "問 3.11",
       "title_origin": "number",
       "status": "exercise_unsolved",
-      "statement_tex": "$\\{a,b\\}=\\{c,d\\}$ なら $(a=c\\land b=d)\\lor(a=d\\land b=c)$ を示せ．",
+      "statement_tex": "集合 $a,b,c,d$ に対し，$\\{a,b\\}=\\{c,d\\}$ なら $(a=c\\land b=d)\\lor(a=d\\land b=c)$ を示せ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -1053,7 +1053,7 @@
       "title": "集合演算の法則",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "和・共通部分は可換，結合的である．また\n\\begin{align*}\n A\\cap(B\\cup C)&=(A\\cap B)\\cup(A\\cap C),\\\\\n A\\cup(B\\cap C)&=(A\\cup B)\\cap(A\\cup C),\\\\\n (A\\cup B)^c&=A^c\\cap B^c,\\qquad (A\\cap B)^c=A^c\\cup B^c.\n\\end{align*}\nさらに $A\\subset B\\Leftrightarrow A\\cap B=A\\Leftrightarrow A\\cup B=B$ である．",
+      "statement_tex": "共通の全体集合 $X$ の部分集合 $A,B,C$ について，集合の和 $\\cup$・共通部分 $\\cap$ は可換，結合的である．また\n\\begin{align*}\n A\\cap(B\\cup C)&=(A\\cap B)\\cup(A\\cap C),\\\\\n A\\cup(B\\cap C)&=(A\\cup B)\\cap(A\\cup C),\\\\\n (A\\cup B)^c&=A^c\\cap B^c,\\qquad (A\\cap B)^c=A^c\\cup B^c.\n\\end{align*}\nさらに $A\\subset B\\Leftrightarrow A\\cap B=A\\Leftrightarrow A\\cup B=B$ である．",
       "tex_labels": [
         "setlaws"
       ],
@@ -1134,7 +1134,7 @@
       "title": "対称差",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "$A\\triangle B=(A\\setminus B)\\cup(B\\setminus A)$ と定める．",
+      "statement_tex": "集合 $A,B$ に対し，対称差を $A\\triangle B=(A\\setminus B)\\cup(B\\setminus A)$ と定める．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -1155,7 +1155,7 @@
       "title": "対称差の消去",
       "title_origin": "source",
       "status": "worked_solution",
-      "statement_tex": "$A\\triangle B=\\varnothing$ と $A=B$ が同値であることを示せ．",
+      "statement_tex": "集合 $A,B$ について，$A\\triangle B=\\varnothing$ と $A=B$ が同値であることを示せ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -1185,7 +1185,7 @@
       "title": "冪集合と包含",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$A\\subset B$ と $\\mathcal P(A)\\subset\\mathcal P(B)$ は同値であり，$\\mathcal P(A\\cap B)=\\mathcal P(A)\\cap\\mathcal P(B)$ である．",
+      "statement_tex": "集合 $A,B$ について，$A\\subset B$ と $\\mathcal P(A)\\subset\\mathcal P(B)$ は同値であり，$\\mathcal P(A\\cap B)=\\mathcal P(A)\\cap\\mathcal P(B)$ である．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -1208,7 +1208,7 @@
       "title": "問 4.8",
       "title_origin": "number",
       "status": "exercise_unsolved",
-      "statement_tex": "$A\\triangle(B\\triangle C)=(A\\triangle B)\\triangle C$ を示せ．",
+      "statement_tex": "集合 $A,B,C$ に対して，$A\\triangle(B\\triangle C)=(A\\triangle B)\\triangle C$ を示せ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -1229,7 +1229,7 @@
       "title": "問 4.9",
       "title_origin": "number",
       "status": "exercise_unsolved",
-      "statement_tex": "$\\mathcal P(A\\cup B)=\\mathcal P(A)\\cup\\mathcal P(B)$ が成立するための必要十分条件を求めよ．",
+      "statement_tex": "集合 $A,B$ について，$\\mathcal P(A\\cup B)=\\mathcal P(A)\\cup\\mathcal P(B)$ が成立するための必要十分条件を求めよ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -1250,7 +1250,7 @@
       "title": "順序対",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "$(a,b)=\\{\\{a\\},\\{a,b\\}\\}$ と定める．この集合は公理\\ref{pairunion}により存在する．",
+      "statement_tex": "集合 $a,b$ について，$(a,b)=\\{\\{a\\},\\{a,b\\}\\}$ と定める．この集合は公理\\ref{pairunion}により存在する．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -1278,7 +1278,7 @@
       "title": "順序対の相等",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$(a,b)=(c,d)$ と $a=c,b=d$ は同値である．",
+      "statement_tex": "集合 $a,b,c,d$ に対し，$(a,b)=(c,d)$ と $a=c,b=d$ は同値である．",
       "tex_labels": [
         "paireq"
       ],
@@ -1303,7 +1303,7 @@
       "title": "直積",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "$A\\times B=\\{(a,b):a\\in A,b\\in B\\}$ と定める．順序対は $\\mathcal P(\\mathcal P(A\\cup B))$ の元なので分出で存在する．多項の組は順序対を繰り返して定める．",
+      "statement_tex": "集合 $A,B$ について，$A\\times B=\\{(a,b):a\\in A,b\\in B\\}$ と定める．順序対は $\\mathcal P(\\mathcal P(A\\cup B))$ の元なので分出で存在する．多項の組は順序対を繰り返して定める．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -1324,7 +1324,7 @@
       "title": "直積の演算",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$(A\\cup B)\\times C=(A\\times C)\\cup(B\\times C)$，$(A\\cap B)\\times C=(A\\times C)\\cap(B\\times C)$ である．また $A\\times B=\\varnothing$ と $A=\\varnothing$ または $B=\\varnothing$ は同値である．",
+      "statement_tex": "集合 $A,B,C$ に対し，$(A\\cup B)\\times C=(A\\times C)\\cup(B\\times C)$，$(A\\cap B)\\times C=(A\\times C)\\cap(B\\times C)$ である．また $A\\times B=\\varnothing$ と $A=\\varnothing$ または $B=\\varnothing$ は同値である．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -1347,7 +1347,7 @@
       "title": "二項関係",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "$R\\subset A\\times B$ を $A$ から $B$ への二項関係といい，$(a,b)\\in R$ を $aRb$ と書く．$A=B$ のとき $A$ 上の関係という．$A$ 上の関係について\n\\begin{enumerate}\\item すべての $a$ で $aRa$（反射律），\\item $aRb\\Rightarrow bRa$（対称律），\\item $aRb\\land bRa\\Rightarrow a=b$（反対称律），\\item $aRb\\land bRc\\Rightarrow aRc$（推移律）\n\\end{enumerate}を考える．",
+      "statement_tex": "集合 $A,B$ に対し，$R\\subset A\\times B$ を $A$ から $B$ への二項関係といい，$a\\in A,b\\in B$ に対して $(a,b)\\in R$ を $aRb$ と書く．$A=B$ のとき $A$ 上の関係という．$A$ 上の関係 $R$ について，各 $a,b,c\\in A$ に対し\n\\begin{enumerate}\\item $aRa$（反射律），\\item $aRb\\Rightarrow bRa$（対称律），\\item $aRb\\land bRa\\Rightarrow a=b$（反対称律），\\item $aRb\\land bRc\\Rightarrow aRc$（推移律）\n\\end{enumerate}を考える．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -1389,7 +1389,7 @@
       "title": "逆関係と関係の合成",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "$R\\subset A\\times B,S\\subset B\\times C$ に対し\n\\[R^{-1}=\\{(b,a):(a,b)\\in R\\},\\quad S\\circ R=\\{(a,c):\\exists b\\in B\\ (aRb\\land bSc)\\}\\]\nと定める．後者は $A\\times C$ の部分集合である．",
+      "statement_tex": "集合 $A,B,C$ に対し，$R\\subset A\\times B,S\\subset B\\times C$ に対し\n\\[R^{-1}=\\{(b,a):(a,b)\\in R\\},\\quad S\\circ R=\\{(a,c):\\exists b\\in B\\ (aRb\\land bSc)\\}\\]\nと定める．後者は $A\\times C$ の部分集合である．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -1410,7 +1410,7 @@
       "title": "関係の合成の結合律",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "合成が定義されるとき $T\\circ(S\\circ R)=(T\\circ S)\\circ R$ である．また $(S\\circ R)^{-1}=R^{-1}\\circ S^{-1}$ である．",
+      "statement_tex": "集合 $A,B,C,D$ の間の関係 $R\\subset A\\times B,\\ S\\subset B\\times C,\\ T\\subset C\\times D$ について，$T\\circ(S\\circ R)=(T\\circ S)\\circ R$ である．また $(S\\circ R)^{-1}=R^{-1}\\circ S^{-1}$ である．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -1433,7 +1433,7 @@
       "title": "関係の合成の計算",
       "title_origin": "source",
       "status": "worked_solution",
-      "statement_tex": "整数上で $aRb\\Leftrightarrow b=a+1$，$bSc\\Leftrightarrow c=2b$ とする．$S\\circ R$ を求めよ．",
+      "statement_tex": "整数の集合 $\\Z$ 上の二項関係 $R,S$ を $aRb\\Leftrightarrow b=a+1$，$bSc\\Leftrightarrow c=2b$ とする．$S\\circ R$ を求めよ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -1456,7 +1456,7 @@
       "title": "問 5.10",
       "title_origin": "number",
       "status": "exercise_unsolved",
-      "statement_tex": "関係 $R$ の推移性は $R\\circ R\\subset R$ と同値であることを示せ．",
+      "statement_tex": "集合 $A$ 上の関係 $R\\subset A\\times A$ の推移性は $R\\circ R\\subset R$ と同値であることを示せ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -1477,7 +1477,7 @@
       "title": "問 5.11",
       "title_origin": "number",
       "status": "exercise_unsolved",
-      "statement_tex": "対称的かつ反対称的な関係はどのような形であるか．",
+      "statement_tex": "集合 $A$ 上の対称的かつ反対称的な関係 $R$ はどのような形であるか．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -1498,7 +1498,7 @@
       "title": "写像",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "関係 $f\\subset A\\times B$ が，任意の $a\\in A$ に対して $(a,b)\\in f$ となる $b\\in B$ をただ一つもつとき，$A$ から $B$ への写像という．この $b$ を $f(a)$ と書き，写像を $f:A\\to B$ と表す．$A$ を定義域，$B$ を終域という．写像の等しさには定義域・終域の一致も要求する．$f$ の関係としての集合をグラフという．",
+      "statement_tex": "集合 $A,B$ について，関係 $f\\subset A\\times B$ が，任意の $a\\in A$ に対して $(a,b)\\in f$ となる $b\\in B$ をただ一つもつとき，$A$ から $B$ への写像という．この $b$ を $f(a)$ と書き，写像を $f:A\\to B$ と表す．$A$ を定義域，$B$ を終域という．写像の等しさには定義域・終域の一致も要求する．$f$ の関係としての集合をグラフという．",
       "tex_labels": [
         "map"
       ],
@@ -1544,7 +1544,7 @@
       "title": "写像の集合",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "$A$ から $B$ への写像全体を $B^A$ または $\\mathrm{Map}(A,B)$ と書く．固定された $A,B$ に対して写像は $\\mathcal P(A\\times B)$ の元として分出できる．",
+      "statement_tex": "集合 $A,B$ に対し，$A$ から $B$ への写像全体を $B^A$ または $\\mathrm{Map}(A,B)$ と書く．固定された $A,B$ に対して写像は $\\mathcal P(A\\times B)$ の元として分出できる．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -1565,7 +1565,7 @@
       "title": "空集合からの写像",
       "title_origin": "source",
       "status": "example",
-      "statement_tex": "$B^\\varnothing$ は空のグラフをもつ唯一の写像からなる．$A\\ne\\varnothing$ なら $\\varnothing^A=\\varnothing$ である．",
+      "statement_tex": "集合 $A,B$ について，$B^\\varnothing$ は空のグラフをもつ唯一の写像からなる．$A\\ne\\varnothing$ なら $\\varnothing^A=\\varnothing$ である．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -1609,7 +1609,7 @@
       "title": "単射・全射・全単射",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "$f:A\\to B$ が単射であるとは $f(a)=f(a')\\Rightarrow a=a'$ が成立すること，全射であるとは $f(A)=B$ であることをいう．両者を満たす写像を全単射という．",
+      "statement_tex": "$f:A\\to B$ が単射であるとは 任意の $a,a'\\in A$ に対して $f(a)=f(a')\\Rightarrow a=a'$ が成立すること，全射であるとは $f(A)=B$ であることをいう．両者を満たす写像を全単射という．",
       "tex_labels": [
         "inj"
       ],
@@ -1632,7 +1632,7 @@
       "title": "単射と全射のファイバーによる判定",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$b\\in B$ に対して $f^{-1}(\\{b\\})$ を $b$ のファイバーという．$f$ が単射であることとすべてのファイバーが高々一元からなることは同値である．全射であることとすべてのファイバーが非空であることは同値である．",
+      "statement_tex": "写像 $f:A\\to B$ に対し，$b\\in B$ に対して $f^{-1}(\\{b\\})$ を $b$ のファイバーという．$f$ が単射であることとすべてのファイバーが高々一元からなることは同値である．全射であることとすべてのファイバーが非空であることは同値である．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -1699,7 +1699,7 @@
       "title": "問 6.10",
       "title_origin": "number",
       "status": "exercise_unsolved",
-      "statement_tex": "$A\\ne\\varnothing$ のとき定数写像 $A\\to B$ が単射または全射となる条件を求めよ．",
+      "statement_tex": "集合 $A,B$ について，$A\\ne\\varnothing$ のとき定数写像 $f:A\\to B$ が単射または全射となる条件を求めよ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -1720,7 +1720,7 @@
       "title": "合成と恒等写像",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "$f:A\\to B,g:B\\to C$ に対し $(g\\circ f)(a)=g(f(a))$ で合成写像 $g\\circ f:A\\to C$ を定める．$\\mathrm{id}_A(a)=a$ で恒等写像を定める．",
+      "statement_tex": "$f:A\\to B,g:B\\to C$ に対し 各 $a\\in A$ に対し $(g\\circ f)(a)=g(f(a))$ で合成写像 $g\\circ f:A\\to C$ を定める．$\\mathrm{id}_A(a)=a$ で恒等写像 $\\mathrm{id}_A:A\\to A$ を定める．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -1741,7 +1741,7 @@
       "title": "合成の基本性質",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "写像の合成は結合的であり，$f\\circ\\mathrm{id}_A=\\mathrm{id}_B\\circ f=f$ である．単射同士の合成は単射，全射同士の合成は全射である．また $g\\circ f$ が単射なら $f$ は単射，$g\\circ f$ が全射なら $g$ は全射である．",
+      "statement_tex": "写像 $f:A\\to B,\\ g:B\\to C,\\ h:C\\to D$ について，写像の合成は結合的，すなわち $h\\circ(g\\circ f)=(h\\circ g)\\circ f$ であり，$f\\circ\\mathrm{id}_A=\\mathrm{id}_B\\circ f=f$ である．単射同士の合成は単射，全射同士の合成は全射である．また $g\\circ f$ が単射なら $f$ は単射，$g\\circ f$ が全射なら $g$ は全射である．",
       "tex_labels": [
         "compose"
       ],
@@ -1766,7 +1766,7 @@
       "title": "逆写像・左逆・右逆",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "$g:B\\to A$ が $g\\circ f=\\mathrm{id}_A$ を満たすとき左逆，$f\\circ g=\\mathrm{id}_B$ を満たすとき右逆という．両方を満たすとき逆写像といい $f^{-1}$ と書く．",
+      "statement_tex": "写像 $f:A\\to B$ に対し，$g:B\\to A$ が $g\\circ f=\\mathrm{id}_A$ を満たすとき $g$ を $f$ の左逆，$f\\circ g=\\mathrm{id}_B$ を満たすとき $g$ を $f$ の右逆という．両方を満たすとき逆写像といい $f^{-1}$ と書く．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -1787,7 +1787,7 @@
       "title": "逆写像の存在と一意性",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$f$ が全単射であることと逆写像をもつことは同値である．その場合逆写像は一意である．",
+      "statement_tex": "写像 $f:A\\to B$ に対し，$f$ が全単射であることと逆写像をもつことは同値である．その場合逆写像は一意である．",
       "tex_labels": [
         "inverse"
       ],
@@ -1819,7 +1819,7 @@
       "title": "片側逆の性質",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "左逆をもつ写像は単射，右逆をもつ写像は全射である．$A\\ne\\varnothing$ ならば単射 $f:A\\to B$ は左逆をもつ．",
+      "statement_tex": "写像 $f:A\\to B$ が左逆をもてば単射，右逆をもてば全射である．$A\\ne\\varnothing$ ならば単射 $f$ は左逆をもつ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -1849,7 +1849,7 @@
       "title": "像と逆像の演算法則",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$S,S'\\subset A,T,T'\\subset B$ とする．\n\\begin{align*}\nf(S\\cup S')&=f(S)\\cup f(S'),& f(S\\cap S')&\\subset f(S)\\cap f(S'),\\\\\nf^{-1}(T\\cup T')&=f^{-1}(T)\\cup f^{-1}(T'),& f^{-1}(T\\cap T')&=f^{-1}(T)\\cap f^{-1}(T'),\\\\\nf^{-1}(B\\setminus T)&=A\\setminus f^{-1}(T),& f(f^{-1}(T))&=T\\cap f(A),\\\\\nS&\\subset f^{-1}(f(S)).&&\n\\end{align*}\n単射なら第一行の包含と最後の包含は等号である．",
+      "statement_tex": "写像 $f:A\\to B$ と部分集合 $S,S'\\subset A,\\ T,T'\\subset B$ を考える．\n\\begin{align*}\nf(S\\cup S')&=f(S)\\cup f(S'),& f(S\\cap S')&\\subset f(S)\\cap f(S'),\\\\\nf^{-1}(T\\cup T')&=f^{-1}(T)\\cup f^{-1}(T'),& f^{-1}(T\\cap T')&=f^{-1}(T)\\cap f^{-1}(T'),\\\\\nf^{-1}(B\\setminus T)&=A\\setminus f^{-1}(T),& f(f^{-1}(T))&=T\\cap f(A),\\\\\nS&\\subset f^{-1}(f(S)).&&\n\\end{align*}\n単射なら第一行の包含と最後の包含は等号である．",
       "tex_labels": [
         "imglaws"
       ],
@@ -1895,7 +1895,7 @@
       "title": "問 7.8",
       "title_origin": "number",
       "status": "exercise_unsolved",
-      "statement_tex": "$f^{-1}(f(S))=S$ がすべての $S\\subset A$ で成り立つことと $f$ が単射であることの同値性を示せ．",
+      "statement_tex": "写像 $f:A\\to B$ について，$f^{-1}(f(S))=S$ がすべての $S\\subset A$ で成り立つことと $f$ が単射であることの同値性を示せ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -1916,7 +1916,7 @@
       "title": "問 7.9",
       "title_origin": "number",
       "status": "exercise_unsolved",
-      "statement_tex": "全単射 $f,g$ が合成できるとき $(g\\circ f)^{-1}=f^{-1}\\circ g^{-1}$ を示せ．",
+      "statement_tex": "全単射 $f:A\\to B,\\ g:B\\to C$ に対し $(g\\circ f)^{-1}=f^{-1}\\circ g^{-1}$ を示せ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -1958,7 +1958,7 @@
       "title": "任意和と任意共通部分",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "$A_i\\subset X$ とする．\n\\[\\bigcup_{i\\in I}A_i=\\{x\\in X:\\exists i\\in I\\ (x\\in A_i)\\},\\quad\n\\bigcap_{i\\in I}A_i=\\{x\\in X:\\forall i\\in I\\ (x\\in A_i)\\}.\\]\n空の添字集合に対して前者は $\\varnothing$，後者は $X$ である．共通部分は空族のとき全体集合を明示する必要がある．",
+      "statement_tex": "添字集合 $I$ による集合族 $(A_i)_{i\\in I}$ について，各 $i\\in I$ に対して $A_i\\subset X$ とする．\n\\[\\bigcup_{i\\in I}A_i=\\{x\\in X:\\exists i\\in I\\ (x\\in A_i)\\},\\quad\n\\bigcap_{i\\in I}A_i=\\{x\\in X:\\forall i\\in I\\ (x\\in A_i)\\}.\\]\n空の添字集合に対して前者は $\\varnothing$，後者は $X$ である．共通部分は空族のとき全体集合を明示する必要がある．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -1979,7 +1979,7 @@
       "title": "任意のDe Morganの法則",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "共通の全体集合 $X$ において\n\\[\\left(\\bigcup_{i\\in I}A_i\\right)^c=\\bigcap_{i\\in I}A_i^c,\\qquad\n\\left(\\bigcap_{i\\in I}A_i\\right)^c=\\bigcup_{i\\in I}A_i^c.\\]",
+      "statement_tex": "集合 $X$ の部分集合からなる族 $(A_i)_{i\\in I}$ に対し，補集合を $X$ に関してとると\n\\[\\left(\\bigcup_{i\\in I}A_i\\right)^c=\\bigcap_{i\\in I}A_i^c,\\qquad\n\\left(\\bigcap_{i\\in I}A_i\\right)^c=\\bigcup_{i\\in I}A_i^c.\\]",
       "tex_labels": [
         "demorgan"
       ],
@@ -2011,7 +2011,7 @@
       "title": "逆像と任意の集合演算",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$f:X\\to Y$，$B_i\\subset Y$ とすると\n\\[f^{-1}\\left(\\bigcup_{i\\in I}B_i\\right)=\\bigcup_{i\\in I}f^{-1}(B_i),\\qquad\nf^{-1}\\left(\\bigcap_{i\\in I}B_i\\right)=\\bigcap_{i\\in I}f^{-1}(B_i).\\]",
+      "statement_tex": "写像 $f:X\\to Y$ と集合 $Y$ の部分集合からなる族 $(B_i)_{i\\in I}$ について\n\\[f^{-1}\\left(\\bigcup_{i\\in I}B_i\\right)=\\bigcup_{i\\in I}f^{-1}(B_i),\\qquad\nf^{-1}\\left(\\bigcap_{i\\in I}B_i\\right)=\\bigcap_{i\\in I}f^{-1}(B_i).\\]",
       "tex_labels": [
         "preimagefamily"
       ],
@@ -2036,7 +2036,7 @@
       "title": "集合族の直積",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "$U=\\bigcup_{i\\in I} A_i$ とする．直積を\n\\[\\prod_{i\\in I} A_i=\\{a\\in U^I:\\forall i\\in I\\ (a(i)\\in A_i)\\}\\]\nと定める．元を $(a_i)_{i\\in I}$ と書く．$I=\\varnothing$ の場合は空の写像一つからなる．各 $i$ での値をとる写像 $\\pi_i:\\prod_j A_j\\to A_i$ を射影という．",
+      "statement_tex": "集合族 $(A_i)_{i\\in I}$ に対し，$U=\\bigcup_{i\\in I}A_i$ とする．その直積を\n\\[\\prod_{i\\in I} A_i=\\{a\\in U^I:\\forall i\\in I\\ (a(i)\\in A_i)\\}\\]\nと定める．元を $(a_i)_{i\\in I}$ と書く．$I=\\varnothing$ の場合は空の写像一つからなる．各 $i\\in I$ での値をとる写像 $\\pi_i:\\prod_{j\\in I} A_j\\to A_i$ を射影という．",
       "tex_labels": [
         "product"
       ],
@@ -2059,7 +2059,7 @@
       "title": "直積への写像の特徴づけ",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "写像 $f_i:X\\to A_i$ の族が与えられたとき，すべての $i$ で $\\pi_i\\circ f=f_i$ となる写像 $f:X\\to\\prod_i A_i$ がただ一つ存在する．",
+      "statement_tex": "集合族 $(A_i)_{i\\in I}$ と集合 $X$ に対し，写像 $f_i:X\\to A_i$ の族が与えられたとき，すべての $i\\in I$ で $\\pi_i\\circ f=f_i$ となる写像 $f:X\\to\\prod_{i\\in I} A_i$ がただ一つ存在する．",
       "tex_labels": [
         "productup"
       ],
@@ -2084,7 +2084,7 @@
       "title": "無限直積",
       "title_origin": "source",
       "status": "example",
-      "statement_tex": "$A_i=\\{0,1\\}$，$I=\\N$ のとき直積は0と1からなる無限列全体である．一つでも空の因子があれば非空添字の直積は空になる．逆は一般の集合族では選択公理に関係する．",
+      "statement_tex": "集合族 $(A_i)_{i\\in I}$ について $I=\\N$，すべての $i\\in I$ で $A_i=\\{0,1\\}$ のとき直積は0と1からなる無限列全体である．一つでも空の因子があれば非空添字の直積は空になる．逆は一般の集合族では選択公理に関係する．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -2128,7 +2128,7 @@
       "title": "問 8.9",
       "title_origin": "number",
       "status": "exercise_unsolved",
-      "statement_tex": "$A\\cap\\bigcup_i B_i=\\bigcup_i(A\\cap B_i)$ を示せ．",
+      "statement_tex": "集合 $A$ と集合族 $(B_i)_{i\\in I}$ に対し，$A\\cap\\bigcup_{i\\in I} B_i=\\bigcup_{i\\in I}(A\\cap B_i)$ を示せ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -2149,7 +2149,7 @@
       "title": "問 8.10",
       "title_origin": "number",
       "status": "exercise_unsolved",
-      "statement_tex": "$A\\times(B\\times C)$ と $(A\\times B)\\times C$ の間に自然な全単射を与えよ．",
+      "statement_tex": "集合 $A,B,C$ について，$A\\times(B\\times C)$ と $(A\\times B)\\times C$ の間に自然な全単射を与えよ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -2170,7 +2170,7 @@
       "title": "同値関係",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "集合 $X$ 上の反射的，対称的かつ推移的な関係を同値関係といい，$x\\sim y$ と書く．$[x]=\\{y\\in X:y\\sim x\\}$ を $x$ の同値類という．",
+      "statement_tex": "集合 $X$ 上の反射的，対称的かつ推移的な関係 $\\sim$ を同値関係といい，$x\\sim y$ と書く．$x\\in X$ に対し $[x]=\\{y\\in X:y\\sim x\\}$ を $x$ の同値類という．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -2191,7 +2191,7 @@
       "title": "同値類の基本性質",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$x\\in[x]$ であり，次の三条件は同値である．\n\\[x\\sim y,\\qquad [x]=[y],\\qquad [x]\\cap[y]\\ne\\varnothing.\\]",
+      "statement_tex": "集合 $X$ 上の同値関係 $\\sim$ と $x,y\\in X$ について，$x\\in[x]$ であり，次の三条件は同値である．\n\\[x\\sim y,\\qquad [x]=[y],\\qquad [x]\\cap[y]\\ne\\varnothing.\\]",
       "tex_labels": [
         "classes"
       ],
@@ -2216,7 +2216,7 @@
       "title": "分割と商集合",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "$X$ の空でない部分集合からなる族で，各元がただ一つの集合に属するもの（重複のない集合として考える）を分割という．同値類の集合 $X/{\\sim}=\\{[x]:x\\in X\\}$ を商集合といい，$q:X\\to X/{\\sim}$，$q(x)=[x]$ を商写像という．",
+      "statement_tex": "集合 $X$ に対し，$X$ の空でない部分集合からなる族 $\\mathcal D$ で，$X$ の各元がただ一つの集合に属するもの（重複のない集合として考える）を分割という．$X$ 上の同値関係 $\\sim$ の同値類の集合 $X/{\\sim}=\\{[x]:x\\in X\\}$ を商集合といい，$q:X\\to X/{\\sim}$，$q(x)=[x]$ を商写像という．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -2237,7 +2237,7 @@
       "title": "同値関係と分割の対応",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "同値関係の同値類全体は分割をなす．逆に分割 $\\mathcal D$ に対し，同じ $D\\in\\mathcal D$ に属するという関係は同値関係であり，その同値類全体は $\\mathcal D$ である．これらの対応は互いに逆である．",
+      "statement_tex": "集合 $X$ 上の同値関係 $\\sim$ の同値類全体は $X$ の分割をなす．逆に $X$ の分割 $\\mathcal D$ に対し，同じ $D\\in\\mathcal D$ に属するという関係は同値関係であり，その同値類全体は $\\mathcal D$ である．これらの対応は互いに逆である．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -2267,7 +2267,7 @@
       "title": "整数の合同関係",
       "title_origin": "source",
       "status": "example",
-      "statement_tex": "正整数 $m$ について $a\\sim b\\Leftrightarrow m\\mid(a-b)$ と定める．差の加法と符号反転により同値関係である．商集合は $[0],\\ldots,[m-1]$ の $m$ 元からなる（整数の除法による）．",
+      "statement_tex": "正整数 $m$ に対し，$\\Z$ 上の関係 $\\sim$ を $a\\sim b\\Leftrightarrow m\\mid(a-b)$ と定める．差の加法と符号反転により同値関係である．商集合は $[0],\\ldots,[m-1]$ の $m$ 元からなる（整数の除法による）．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -2288,7 +2288,7 @@
       "title": "商写像の普遍性",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$q:X\\to X/{\\sim}$ と写像 $f:X\\to Y$ に対して，$f=\\bar f\\circ q$ となる写像 $\\bar f:X/{\\sim}\\to Y$ が存在するための必要十分条件は，$x\\sim x'\\Rightarrow f(x)=f(x')$ である．存在すれば一意である．",
+      "statement_tex": "集合 $X$ 上の同値関係 $\\sim$ による商写像 $q:X\\to X/{\\sim}$ と写像 $f:X\\to Y$ に対して，$f=\\bar f\\circ q$ となる写像 $\\bar f:X/{\\sim}\\to Y$ が存在するための必要十分条件は，任意の $x,x'\\in X$ について $x\\sim x'\\Rightarrow f(x)=f(x')$ である．存在すれば一意である．",
       "tex_labels": [
         "quotup"
       ],
@@ -2352,7 +2352,7 @@
       "title": "代表元に依存しない演算",
       "title_origin": "source",
       "status": "worked_solution",
-      "statement_tex": "整数の法 $m$ の合同関係について $[a]+[b]=[a+b]$ が定義できることを示せ．",
+      "statement_tex": "正整数 $m$ に対し，整数の法 $m$ の合同関係について $[a]+[b]=[a+b]$ が定義できることを示せ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -2375,7 +2375,7 @@
       "title": "問 9.9",
       "title_origin": "number",
       "status": "exercise_unsolved",
-      "statement_tex": "同じ商集合に $[a][b]=[ab]$ が定義できることを示せ．",
+      "statement_tex": "正整数 $m$ による整数の合同関係の商集合に $[a][b]=[ab]$ が定義できることを示せ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -2424,7 +2424,7 @@
       "title": "半順序と全順序",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "反射的，反対称的かつ推移的な関係 $\\le$ を半順序という．任意の二元 $x,y$ に対し $x\\le y$ または $y\\le x$ なら全順序という．$x\\le y$ かつ $x\\ne y$ を $x<y$ と書く．半順序を備えた集合を順序集合という．",
+      "statement_tex": "集合 $P$ 上の反射的，反対称的かつ推移的な関係 $\\le$ を半順序という．任意の二元 $x,y\\in P$ に対し $x\\le y$ または $y\\le x$ なら全順序という．$x\\le y$ かつ $x\\ne y$ を $x<y$ と書く．半順序 $\\le$ を備えた集合 $P$ を順序集合という．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -2445,7 +2445,7 @@
       "title": "包含順序と整除順序",
       "title_origin": "source",
       "status": "example",
-      "statement_tex": "$\\mathcal P(X)$ は包含について順序集合である（命題\\ref{subeq}）．$X$ に異なる二元があれば全順序ではない．正整数の関係 $a\\le_d b\\Leftrightarrow a\\mid b$ も半順序である．反対称律は正整数で互いに割り切るなら等しいことから従う．",
+      "statement_tex": "集合 $X$ に対し，$\\mathcal P(X)$ は包含について順序集合である（命題\\ref{subeq}）．$X$ に異なる二元があれば全順序ではない．正整数の関係 $a\\le_d b\\Leftrightarrow a\\mid b$ も半順序である．反対称律は正整数で互いに割り切るなら等しいことから従う．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -2494,7 +2494,7 @@
       "title": "最大元と極大元",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "最大元は一意であり極大元である．全順序集合において極大元は最大元である．",
+      "statement_tex": "順序集合 $P$ の最大元 $m$ は存在すれば一意であり，極大元である．$P$ が全順序集合なら，任意の極大元は最大元である．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -2538,7 +2538,7 @@
       "title": "上界・下界・上限・下限",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "$S\\subset P$ のすべての $s$ に対して $s\\le u$ なら $u\\in P$ を上界という．上界全体の最小元を上限と呼ぶ．順序を逆にして下界・下限を定義する．上限は存在する場合に一意である．",
+      "statement_tex": "順序集合 $P$ において，$S\\subset P$ のすべての $s$ に対して $s\\le u$ なら $u\\in P$ を上界という．上界全体の最小元を上限と呼ぶ．順序を逆にして下界・下限を定義する．上限は存在する場合に一意である．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -2559,7 +2559,7 @@
       "title": "包含順序の上限と下限",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$\\mathcal A\\subset\\mathcal P(X)$ に対して，包含順序での上限は $\\bigcup\\mathcal A$，下限は $\\bigcap\\mathcal A$（空族の場合は $X$）である．",
+      "statement_tex": "集合 $X$ と集合族 $\\mathcal A\\subset\\mathcal P(X)$ に対して，包含順序での上限は $\\bigcup\\mathcal A$，下限は $\\bigcap\\mathcal A$（空族の場合は $X$）である．",
       "tex_labels": [
         "supset"
       ],
@@ -2584,7 +2584,7 @@
       "title": "鎖・整列集合・初切片",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "$P$ の部分集合で誘導順序が全順序となるものを鎖という．全順序集合 $W$ が整列されているとは，空でない任意の部分集合が最小元をもつことをいう．$w\\in W$ に対して $W_{<w}=\\{v\\in W:v<w\\}$ を $w$ の初切片という．",
+      "statement_tex": "順序集合 $P$ の部分集合 $C\\subset P$ で誘導順序が全順序となるものを鎖という．全順序集合 $W$ が整列されているとは，空でない任意の部分集合が最小元をもつことをいう．$w\\in W$ に対して $W_{<w}=\\{v\\in W:v<w\\}$ を $w$ の初切片という．",
       "tex_labels": [
         "wellorder"
       ],
@@ -2607,7 +2607,7 @@
       "title": "整列集合の基本性質",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "整列集合の部分集合は誘導順序について整列される．下に閉じた部分集合 $S$（$s\\in S,v<s\\Rightarrow v\\in S$）が真部分集合ならば $S=W_{<w}$ となる一意の $w\\in W$ が存在する．",
+      "statement_tex": "整列集合 $W$ の部分集合は誘導順序について整列される．下に閉じた部分集合 $S\\subset W$（$s\\in S,v<s\\Rightarrow v\\in S$）が真部分集合ならば $S=W_{<w}$ となる一意の $w\\in W$ が存在する．",
       "tex_labels": [
         "initial"
       ],
@@ -2655,7 +2655,7 @@
       "title": "問 10.11",
       "title_origin": "number",
       "status": "exercise_unsolved",
-      "statement_tex": "整列集合には狭義減少する無限列が存在しないことを示せ．",
+      "statement_tex": "整列集合 $W$ には狭義減少する無限列が存在しないことを示せ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -2718,7 +2718,7 @@
       "title": "濃度比較の基本性質",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "等濃度は反射律・対称律・推移律を満たす．濃度の大小は反射律・推移律を満たす．",
+      "statement_tex": "集合の等濃度関係 $\\sim_c$ は反射律・対称律・推移律を満たす．濃度の大小関係 $\\le$ は反射律・推移律を満たす．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -2753,7 +2753,7 @@
       "title": "Schröder–Bernsteinの定理",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "単射 $f:A\\to B$ と $g:B\\to A$ が存在するならば $A,B$ の間に全単射が存在する．",
+      "statement_tex": "集合 $A,B$ について，単射 $f:A\\to B$ と $g:B\\to A$ が存在するならば $A,B$ の間に全単射が存在する．",
       "tex_labels": [
         "sb"
       ],
@@ -2778,7 +2778,7 @@
       "title": "有限集合と無限集合",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "$[n]=\\{1,\\ldots,n\\}$，$[0]=\\varnothing$ とする．ある $n\\in\\N_0$ について $A$ と $[n]$ が等濃度であるとき有限集合という．そうでないとき無限集合という．",
+      "statement_tex": "集合 $A$ に対し，$[n]=\\{1,\\ldots,n\\}$，$[0]=\\varnothing$ とする．ある $n\\in\\N_0$ について $A$ と $[n]$ が等濃度であるとき $A$ を有限集合という．そうでないとき $A$ を無限集合という．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -2799,7 +2799,7 @@
       "title": "鳩の巣原理",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$m>n$ ならば $[m]\\to[n]$ なる単射は存在しない．従って有限集合の元の個数は一意である．",
+      "statement_tex": "非負整数 $m,n$ に対し，$m>n$ ならば $[m]\\to[n]$ なる単射は存在しない．従って有限集合の元の個数は一意である．",
       "tex_labels": [
         "pigeon"
       ],
@@ -2824,7 +2824,7 @@
       "title": "有限集合の部分集合",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "有限集合 $A$ の任意の部分集合は有限であり，真部分集合の個数は $A$ より小さい．",
+      "statement_tex": "有限集合 $A$ の任意の部分集合 $B\\subset A$ は有限であり，$B\\subsetneq A$ なら $B$ の元の個数は $A$ より小さい．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -2847,7 +2847,7 @@
       "title": "有限集合の和と直積",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "有限集合の有限和，有限直積は有限である．二つの有限集合 $A,B$ が互いに素なら $|A\\cup B|=|A|+|B|$（右辺は自然数の和），また $|A\\times B|=|A|\\,|B|$（右辺は自然数の積）である．",
+      "statement_tex": "有限個の有限集合 $A_1,\\ldots,A_n$ の和集合 $\\bigcup_{i=1}^n A_i$，直積 $\\prod_{i=1}^n A_i$は有限である．二つの有限集合 $A,B$ が互いに素なら $|A\\cup B|=|A|+|B|$（右辺は自然数の和），また $|A\\times B|=|A|\\,|B|$（右辺は自然数の積）である．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -2914,7 +2914,7 @@
       "title": "問 11.10",
       "title_origin": "number",
       "status": "exercise_unsolved",
-      "statement_tex": "$|A|\\le|B|\\le|C|$ かつ $|C|\\le|A|$ なら三集合は等濃度であることを示せ．",
+      "statement_tex": "集合 $A,B,C$ について，$|A|\\le|B|\\le|C|$ かつ $|C|\\le|A|$ なら三集合は等濃度であることを示せ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -2935,7 +2935,7 @@
       "title": "可算集合",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "$\\N$ と等濃度である集合を可算無限集合といい，有限集合または可算無限集合を高々可算集合という．高々可算でない集合を非可算集合という．",
+      "statement_tex": "集合 $A$ が $\\N$ と等濃度であるとき $A$ を可算無限集合といい，有限集合または可算無限集合を高々可算集合という．高々可算でない集合を非可算集合という．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -3048,7 +3048,7 @@
       "title": "列挙が指定された可算和",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "高々可算集合の列 $(A_n)$ に対して，非空な各 $A_n$ の全射 $f_n:\\N\\to A_n$ が族として既に与えられているなら，$\\bigcup_n A_n$ は高々可算である．",
+      "statement_tex": "高々可算集合の列 $(A_n)_{n\\in\\N}$ に対して，非空な各 $A_n$ の全射 $f_n:\\N\\to A_n$ が族として既に与えられているなら，$\\bigcup_n A_n$ は高々可算である．",
       "tex_labels": [
         "countspecified"
       ],
@@ -3161,7 +3161,7 @@
       "title": "問 12.9",
       "title_origin": "number",
       "status": "exercise_unsolved",
-      "statement_tex": "$A$ が無限なら $\\mathcal P(A)$ から $A$ への単射は存在しないことを示せ（実は有限でも成立する）．",
+      "statement_tex": "集合 $A$ が無限なら $\\mathcal P(A)$ から $A$ への単射は存在しないことを示せ（実は有限でも成立する）．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -3203,7 +3203,7 @@
       "title": "選択公理",
       "title_origin": "source",
       "status": "assumed_axiom",
-      "statement_tex": "非空集合のみからなる任意の集合族は選択関数をもつ．特に添字集合が $\\N$ である場合を可算選択公理という．",
+      "statement_tex": "非空集合のみからなる任意の集合族 $(A_i)_{i\\in I}$ は選択関数をもつ．特に添字集合が $\\N$ である場合を可算選択公理という．",
       "tex_labels": [
         "ac"
       ],
@@ -3258,7 +3258,7 @@
       "title": "高々可算集合の可算和",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "可算個の高々可算集合の和は高々可算である．",
+      "statement_tex": "高々可算な添字集合 $I$ による高々可算集合の族 $(A_i)_{i\\in I}$ の和集合 $\\bigcup_{i\\in I}A_i$ は高々可算である．",
       "tex_labels": [
         "countunion"
       ],
@@ -3320,7 +3320,7 @@
       "title": "選択と一意な対応",
       "title_origin": "source",
       "status": "worked_solution",
-      "statement_tex": "全単射の逆写像を作るのに選択公理が必要か．",
+      "statement_tex": "全単射 $f:A\\to B$ の逆写像 $f^{-1}:B\\to A$ を作るのに選択公理が必要か．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -3371,7 +3371,7 @@
       "title": "問 13.8",
       "title_origin": "number",
       "status": "exercise_unsolved",
-      "statement_tex": "選択公理を用いて無限集合が相異なる可算無限個の元からなる部分集合とその補集合に分割できることを示せ．",
+      "statement_tex": "選択公理を用いて無限集合 $X$ が相異なる可算無限個の元からなる部分集合とその補集合に分割できることを示せ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -3392,7 +3392,7 @@
       "title": "初切片としての延長",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "$S,T\\subset X$ に整列順序が与えられているとき，$S$ の順序が $T$ の誘導順序と一致し，$S=T$ または $S=T_{<t}$ ($t\\in T$) であるなら，$T$ は $S$ の初切片としての延長であるという．",
+      "statement_tex": "集合 $X$ に対し，$S,T\\subset X$ に整列順序が与えられているとき，$S$ の順序が $T$ の誘導順序と一致し，$S=T$ または $S=T_{<t}$ ($t\\in T$) であるなら，$T$ は $S$ の初切片としての延長であるという．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -3413,7 +3413,7 @@
       "title": "整列順序の整合的な合併",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "初切片としての延長関係について鎖をなす整列された部分集合の族は，その和集合に各順序を合わせることで整列される．各部分集合は和集合の下に閉じた部分集合となる．",
+      "statement_tex": "集合 $X$ の整列された部分集合からなる族 $(S_i)_{i\\in I}$ が初切片としての延長関係について鎖をなすとする．その和集合 $S=\\bigcup_{i\\in I}S_i$ は各順序を合わせることで整列され，各 $S_i$ は $S$ の下に閉じた部分集合となる．",
       "tex_labels": [
         "wellunion"
       ],
@@ -3496,7 +3496,7 @@
       "title": "Zornの補題",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "任意の鎖が上界をもつ順序集合は極大元をもつ．整列定理からこの主張が従う．",
+      "statement_tex": "順序集合 $P$ の任意の鎖 $C\\subset P$ が $P$ 内に上界をもつなら $P$ は極大元をもつ．整列定理からこの主張が従う．",
       "tex_labels": [
         "zorn"
       ],
@@ -3528,7 +3528,7 @@
       "title": "選択公理・整列定理・Zornの補題の同値性",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "上の三原理は互いに同値である．",
+      "statement_tex": "選択公理，整列定理，Zornの補題は互いに同値である．",
       "tex_labels": [
         "three"
       ],
@@ -3576,7 +3576,7 @@
       "title": "問 14.8",
       "title_origin": "number",
       "status": "exercise_unsolved",
-      "statement_tex": "整列定理から直接選択公理が従うことを，各 $A_i$ の最小元を用いて示せ．",
+      "statement_tex": "整列定理から直接選択公理が従うことを，非空集合の族 $(A_i)_{i\\in I}$ の各 $A_i$ の最小元を用いて示せ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -3643,7 +3643,7 @@
       "title": "濃度の演算",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "濃度の和・積・冪をそれぞれ\n\\[|A|+|B|=|(A\\times\\{0\\})\\cup(B\\times\\{1\\})|,\\qquad\n|A|\\,|B|=|A\\times B|,\\qquad |B|^{|A|}=|B^A|\\]\nで表す．自然数の濃度を $\\aleph_0=|\\N|$ と書き，$\\mathfrak c=2^{\\aleph_0}=|\\mathcal P(\\N)|$ を連続体濃度という．",
+      "statement_tex": "集合 $A,B$ に対し，濃度の和・積・冪をそれぞれ\n\\[|A|+|B|=|(A\\times\\{0\\})\\cup(B\\times\\{1\\})|,\\qquad\n|A|\\,|B|=|A\\times B|,\\qquad |B|^{|A|}=|B^A|\\]\nで表す．自然数の濃度を $\\aleph_0=|\\N|$ と書き，$\\mathfrak c=2^{\\aleph_0}=|\\mathcal P(\\N)|$ を連続体濃度という．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -3664,7 +3664,7 @@
       "title": "濃度演算の整合性",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "上の演算は集合を等濃度な集合に置き換えても値が変わらない．積は可換であり，積の冪に関して\n\\[|C|^{|A|\\,|B|}=(|C|^{|B|})^{|A|}\\]\nが成り立つ．",
+      "statement_tex": "集合 $A,B,C$ について，濃度の和・積・冪は集合を等濃度な集合に置き換えても値が変わらない．積は可換であり，積の冪に関して\n\\[|C|^{|A|\\,|B|}=(|C|^{|B|})^{|A|}\\]\nが成り立つ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -3687,7 +3687,7 @@
       "title": "可算濃度の演算",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$\\aleph_0+\\aleph_0=\\aleph_0$，$\\aleph_0\\cdot\\aleph_0=\\aleph_0$，$\\aleph_0<\\mathfrak c$，$\\mathfrak c\\cdot\\mathfrak c=\\mathfrak c$ が成り立つ．",
+      "statement_tex": "濃度 $\\aleph_0=|\\N|$ および $\\mathfrak c=|\\mathcal P(\\N)|$ に対し，$\\aleph_0+\\aleph_0=\\aleph_0$，$\\aleph_0\\cdot\\aleph_0=\\aleph_0$，$\\aleph_0<\\mathfrak c$，$\\mathfrak c\\cdot\\mathfrak c=\\mathfrak c$ が成り立つ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -3805,7 +3805,7 @@
       "title": "超フィルターの存在",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "任意のフィルターは超フィルターに含まれる．",
+      "statement_tex": "非空集合 $X$ 上の任意のフィルター $\\mathcal F$ は$X$ 上の超フィルター $\\mathcal U$ に含まれる．",
       "tex_labels": [
         "ultra"
       ],
@@ -3830,7 +3830,7 @@
       "title": "有限交叉性とフィルター",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$X\\ne\\varnothing$ とし，$\\mathcal A\\subset\\mathcal P(X)$ の任意の有限個の元の共通部分が非空であるとする（有限交叉性）．このとき $\\mathcal A$ を含むフィルターが存在する．",
+      "statement_tex": "$X\\ne\\varnothing$ とし，$\\mathcal A\\subset\\mathcal P(X)$ の任意の有限個の元の共通部分が非空であるとする（有限交叉性）．このとき $\\mathcal A$ を含む $X$ 上のフィルター $\\mathcal F$ が存在する．",
       "tex_labels": [
         "fip"
       ],
@@ -3855,7 +3855,7 @@
       "title": "超フィルターの特徴づけ",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "フィルター $\\mathcal U$ が超フィルターであるための必要十分条件は，任意の $A\\subset X$ について $A\\in\\mathcal U$ または $X\\setminus A\\in\\mathcal U$ が成り立つことである．両方が属することはない．",
+      "statement_tex": "非空集合 $X$ 上のフィルター $\\mathcal U$ が超フィルターであるための必要十分条件は，任意の $A\\subset X$ について $A\\in\\mathcal U$ または $X\\setminus A\\in\\mathcal U$ が成り立つことである．両方が属することはない．",
       "tex_labels": [
         "ultrachar"
       ],
@@ -3960,5 +3960,116 @@
   "previous_ledger_blob_sha": "5ccd6417d3a5d927a342465ed243558eba32f4d9",
   "revision_status": "exposition_draft_not_final",
   "numbered_statements_unchanged": true,
-  "verification_scope": "Existing Lean results for unchanged mapped mathematical statements; no new Lean run or line-by-line verification claimed."
+  "verification_scope": "Existing Lean results for unchanged mapped mathematical statements; no new Lean run or line-by-line verification claimed.",
+  "notation_revision": {
+    "base_commit": "a1881bd4b4d06b01e3ca99fa717456d46707a1f1",
+    "previous_source_blob_sha": "d548e53c5bc66638a47a803f222c744a6f90f8ff",
+    "date": "2026-12-13",
+    "scope": "現行確認版全15回・150知識項目の主張一次点検。証明本文・ID・番号は保持。",
+    "edited_ids": [
+      "SET-P-1.2",
+      "SET-D-1.3",
+      "SET-P-1.4",
+      "SET-W-1.6",
+      "SET-Q-1.7",
+      "SET-Q-1.8",
+      "SET-D-2.1",
+      "SET-P-2.2",
+      "SET-D-2.5",
+      "SET-E-2.6",
+      "SET-A-2.7",
+      "SET-P-2.8",
+      "SET-C-2.9",
+      "SET-W-2.10",
+      "SET-Q-2.11",
+      "SET-Q-2.12",
+      "SET-D-3.2",
+      "SET-P-3.3",
+      "SET-A-3.5",
+      "SET-Q-3.10",
+      "SET-Q-3.11",
+      "SET-P-4.2",
+      "SET-D-4.5",
+      "SET-W-4.6",
+      "SET-P-4.7",
+      "SET-Q-4.8",
+      "SET-Q-4.9",
+      "SET-D-5.1",
+      "SET-P-5.2",
+      "SET-D-5.3",
+      "SET-P-5.4",
+      "SET-D-5.5",
+      "SET-D-5.7",
+      "SET-P-5.8",
+      "SET-W-5.9",
+      "SET-Q-5.10",
+      "SET-Q-5.11",
+      "SET-D-6.1",
+      "SET-D-6.3",
+      "SET-E-6.4",
+      "SET-D-6.6",
+      "SET-P-6.7",
+      "SET-Q-6.10",
+      "SET-D-7.1",
+      "SET-P-7.2",
+      "SET-D-7.3",
+      "SET-T-7.4",
+      "SET-P-7.5",
+      "SET-T-7.6",
+      "SET-Q-7.8",
+      "SET-Q-7.9",
+      "SET-D-8.2",
+      "SET-P-8.3",
+      "SET-P-8.4",
+      "SET-T-8.6",
+      "SET-E-8.7",
+      "SET-Q-8.9",
+      "SET-Q-8.10",
+      "SET-D-9.1",
+      "SET-P-9.2",
+      "SET-D-9.3",
+      "SET-T-9.4",
+      "SET-E-9.5",
+      "SET-T-9.6",
+      "SET-W-9.8",
+      "SET-Q-9.9",
+      "SET-D-10.1",
+      "SET-E-10.2",
+      "SET-P-10.4",
+      "SET-D-10.6",
+      "SET-P-10.7",
+      "SET-D-10.8",
+      "SET-P-10.9",
+      "SET-Q-10.11",
+      "SET-P-11.2",
+      "SET-T-11.3",
+      "SET-D-11.4",
+      "SET-T-11.5",
+      "SET-C-11.6",
+      "SET-P-11.7",
+      "SET-Q-11.10",
+      "SET-D-12.1",
+      "SET-P-12.5",
+      "SET-Q-12.9",
+      "SET-A-13.2",
+      "SET-C-13.4",
+      "SET-W-13.6",
+      "SET-Q-13.8",
+      "SET-D-14.1",
+      "SET-P-14.2",
+      "SET-T-14.5",
+      "SET-T-14.6",
+      "SET-Q-14.8",
+      "SET-D-15.2",
+      "SET-P-15.3",
+      "SET-P-15.4",
+      "SET-T-15.8",
+      "SET-T-15.9",
+      "SET-T-15.10",
+      "SET-D-8.5"
+    ],
+    "skipped": [],
+    "proof_review": "pending",
+    "pdf_status": "pending; previous published PDF retained"
+  }
 }

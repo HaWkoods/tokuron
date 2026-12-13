@@ -1,0 +1,108 @@
+# 集合と論理：記号・対象明示の一次点検
+
+基準コミット a1881bd4b4d06b01e3ca99fa717456d46707a1f1。現行確認版全15回・150知識項目の主張を点検。100項目を修正。旧登録版、証明本文、ID、番号、公開PDFは変更しない。数学的仮定の変更は意図しない。証明内の全記号点検と独立した意味照合、PDF検査は未完。
+
+## 修正項目
+- SET-P-1.2: 命題 $P,Q$ に対し，次の論理式の同値が成り立つ．
+- SET-D-1.3: 集合 $X$ の元 $x$ の値により命題が定まる式 $P(x)$ を述語という．$\forall x\in X\,P(x)$ はすべての $x\in X$ で $P(x)$ が真であること，$\exists x\in X\,P(x)$ は $P(x)$ が真となる元が少なくとも一つ存在することを表す．$\exists!x\in X\,P(x)$ はそのような元がただ一つ存在することを表す．量化される変数を束縛変数といい，量化の作用範囲外にある変数を自由変数という．
+- SET-P-1.4: 集合 $X$ 上の述語 $P(x)$ について，次が成り立つ．
+- SET-W-1.6: 集合 $X$ 上の述語 $P(x)$ に関する論理式 $\exists!x\in X\,P(x)$ を存在と一意性に分けよ．
+- SET-Q-1.7: 三変数の述語 $P(x,y,z)$ に関する論理式 $\forall x\exists y\forall z\ P(x,y,z)$ の否定を書け．
+- SET-Q-1.8: 命題 $P,Q,R$ に対し，$P\Rightarrow Q$ と $Q\Rightarrow R$ から $P\Rightarrow R$ が従うことを真理値表で確かめよ．
+- SET-D-2.1: 命題 $P,Q$ に対し，$P\Rightarrow Q$ が真であるとき，$P$ を $Q$ の十分条件，$Q$ を $P$ の必要条件という．$P\Leftrightarrow Q$ のとき互いに必要十分条件であるという．$Q\Rightarrow P$ を逆，$\neg Q\Rightarrow\neg P$ を対偶という．
+- SET-P-2.2: 命題 $P,Q$ に対し，$P\Rightarrow Q$ を示すには $P$ を仮定して $Q$ を導けばよい．また $\neg Q$ を仮定して $\neg P$ を導いてもよい．命題 $P$ を示すために $\neg P$ から矛盾を導く方法を背理法という．
+- SET-D-2.5: 集合 $X$ 上の述語 $P(x)$ に関する全称命題 $\forall x\in X\,P(x)$ に対して $\neg P(a)$ を満たす $a\in X$ を反例という．命題\ref{quantneg}により反例が一つあれば全称命題は偽である．
+- SET-E-2.6: 整数 $n$ が4の倍数ならば偶数であるが，逆は $n=2$ を反例とする．
+- SET-A-2.7: 自然数についての述語 $P(n)$ を考える．$\N=\{1,2,\ldots\}$ とする．$P(1)$ が真であり，すべての $n\in\N$ について $P(n)\Rightarrow P(n+1)$ が成り立つならば $\forall n\in\N\,P(n)$ が成り立つ．本講義では自然数の通常の演算とこの原理を仮定する．$\N_0=\{0\}\cup\N$ についても始点を0とした同じ原理が成り立つ．
+- SET-P-2.8: 自然数の集合 $\N$ の空でない部分集合 $A$ は最小元をもつ．
+- SET-C-2.9: 自然数についての述語 $P(n)$ に対し，任意の $n\in\N$ に対し，すべての $k<n$ で $P(k)$ が成立するという仮定から $P(n)$ が従うなら，すべての $n$ で $P(n)$ が成立する．
+- SET-W-2.10: 任意の正整数 $n$ に対し，$1+3+\cdots+(2n-1)=n^2$ を示せ．
+- SET-Q-2.11: 正整数 $n$ に対し $2^n\ge n+1$ を示せ．
+- SET-Q-2.12: 「整数 $a,b$ について $a^2=b^2$ なら $a=b$」に整数の反例を与え，仮定を追加して真となる命題を作れ．
+- SET-D-3.2: 集合 $A,B$ について，$\forall x\in A\ (x\in B)$ のとき $A\subset B$ と書く．等号を許す．$A\subset B$ かつ $A\ne B$ のとき真部分集合といい $A\subsetneq B$ と書く．
+- SET-P-3.3: 集合 $A,B,C$ に対し，$A=B$ と $A\subset B$ かつ $B\subset A$ は同値である．また $A\subset A$ であり，$A\subset B, B\subset C$ ならば $A\subset C$ である．
+- SET-A-3.5: 任意の集合 $a,b$ に対し $a,b$ のみを元とする集合 $\{a,b\}$ が存在する．また集合族 $\mathcal A$ に属する集合の元全体 $\bigcup\mathcal A$ は集合をなす．
+- SET-Q-3.10: 集合 $A,B,C$ について，$A\subset B$ かつ $B\in C$ から $A\in C$ は一般には従わないことを示せ．
+- SET-Q-3.11: 集合 $a,b,c,d$ に対し，$\{a,b\}=\{c,d\}$ なら $(a=c\land b=d)\lor(a=d\land b=c)$ を示せ．
+- SET-P-4.2: 共通の全体集合 $X$ の部分集合 $A,B,C$ について，集合の和 $\cup$・共通部分 $\cap$ は可換，結合的である．また
+- SET-D-4.5: 集合 $A,B$ に対し，対称差を $A\triangle B=(A\setminus B)\cup(B\setminus A)$ と定める．
+- SET-W-4.6: 集合 $A,B$ について，$A\triangle B=\varnothing$ と $A=B$ が同値であることを示せ．
+- SET-P-4.7: 集合 $A,B$ について，$A\subset B$ と $\mathcal P(A)\subset\mathcal P(B)$ は同値であり，$\mathcal P(A\cap B)=\mathcal P(A)\cap\mathcal P(B)$ である．
+- SET-Q-4.8: 集合 $A,B,C$ に対して，$A\triangle(B\triangle C)=(A\triangle B)\triangle C$ を示せ．
+- SET-Q-4.9: 集合 $A,B$ について，$\mathcal P(A\cup B)=\mathcal P(A)\cup\mathcal P(B)$ が成立するための必要十分条件を求めよ．
+- SET-D-5.1: 集合 $a,b$ について，$(a,b)=\{\{a\},\{a,b\}\}$ と定める．この集合は公理\ref{pairunion}により存在する．
+- SET-P-5.2: 集合 $a,b,c,d$ に対し，$(a,b)=(c,d)$ と $a=c,b=d$ は同値である．
+- SET-D-5.3: 集合 $A,B$ について，$A\times B=\{(a,b):a\in A,b\in B\}$ と定める．順序対は $\mathcal P(\mathcal P(A\cup B))$ の元なので分出で存在する．多項の組は順序対を繰り返して定める．
+- SET-P-5.4: 集合 $A,B,C$ に対し，$(A\cup B)\times C=(A\times C)\cup(B\times C)$，$(A\cap B)\times C=(A\times C)\cap(B\times C)$ である．また $A\times B=\varnothing$ と $A=\varnothing$ または $B=\varnothing$ は同値である．
+- SET-D-5.5: 集合 $A,B$ に対し，$R\subset A\times B$ を $A$ から $B$ への二項関係といい，$a\in A,b\in B$ に対して $(a,b)\in R$ を $aRb$ と書く．$A=B$ のとき $A$ 上の関係という．$A$ 上の関係 $R$ について，各 $a,b,c\in A$ に対し
+- SET-D-5.7: 集合 $A,B,C$ に対し，$R\subset A\times B,S\subset B\times C$ に対し
+- SET-P-5.8: 集合 $A,B,C,D$ の間の関係 $R\subset A\times B,\ S\subset B\times C,\ T\subset C\times D$ について，$T\circ(S\circ R)=(T\circ S)\circ R$ である．また $(S\circ R)^{-1}=R^{-1}\circ S^{-1}$ である．
+- SET-W-5.9: 整数の集合 $\Z$ 上の二項関係 $R,S$ を $aRb\Leftrightarrow b=a+1$，$bSc\Leftrightarrow c=2b$ とする．$S\circ R$ を求めよ．
+- SET-Q-5.10: 集合 $A$ 上の関係 $R\subset A\times A$ の推移性は $R\circ R\subset R$ と同値であることを示せ．
+- SET-Q-5.11: 集合 $A$ 上の対称的かつ反対称的な関係 $R$ はどのような形であるか．
+- SET-D-6.1: 集合 $A,B$ について，関係 $f\subset A\times B$ が，任意の $a\in A$ に対して $(a,b)\in f$ となる $b\in B$ をただ一つもつとき，$A$ から $B$ への写像という．この $b$ を $f(a)$ と書き，写像を $f:A\to B$ と表す．$A$ を定義域，$B$ を終域という．写像の等しさには定義域・終域の一致も要求する．$f$ の関係としての集合をグラフという．
+- SET-D-6.3: 集合 $A,B$ に対し，$A$ から $B$ への写像全体を $B^A$ または $\mathrm{Map}(A,B)$ と書く．固定された $A,B$ に対して写像は $\mathcal P(A\times B)$ の元として分出できる．
+- SET-E-6.4: 集合 $A,B$ について，$B^\varnothing$ は空のグラフをもつ唯一の写像からなる．$A\ne\varnothing$ なら $\varnothing^A=\varnothing$ である．
+- SET-D-6.6: $f:A\to B$ が単射であるとは 任意の $a,a'\in A$ に対して $f(a)=f(a')\Rightarrow a=a'$ が成立すること，全射であるとは $f(A)=B$ であることをいう．両者を満たす写像を全単射という．
+- SET-P-6.7: 写像 $f:A\to B$ に対し，$b\in B$ に対して $f^{-1}(\{b\})$ を $b$ のファイバーという．$f$ が単射であることとすべてのファイバーが高々一元からなることは同値である．全射であることとすべてのファイバーが非空であることは同値である．
+- SET-Q-6.10: 集合 $A,B$ について，$A\ne\varnothing$ のとき定数写像 $f:A\to B$ が単射または全射となる条件を求めよ．
+- SET-D-7.1: $f:A\to B,g:B\to C$ に対し 各 $a\in A$ に対し $(g\circ f)(a)=g(f(a))$ で合成写像 $g\circ f:A\to C$ を定める．$\mathrm{id}_A(a)=a$ で恒等写像 $\mathrm{id}_A:A\to A$ を定める．
+- SET-P-7.2: 写像 $f:A\to B,\ g:B\to C,\ h:C\to D$ について，写像の合成は結合的，すなわち $h\circ(g\circ f)=(h\circ g)\circ f$ であり，$f\circ\mathrm{id}_A=\mathrm{id}_B\circ f=f$ である．単射同士の合成は単射，全射同士の合成は全射である．また $g\circ f$ が単射なら $f$ は単射，$g\circ f$ が全射なら $g$ は全射である．
+- SET-D-7.3: 写像 $f:A\to B$ に対し，$g:B\to A$ が $g\circ f=\mathrm{id}_A$ を満たすとき $g$ を $f$ の左逆，$f\circ g=\mathrm{id}_B$ を満たすとき $g$ を $f$ の右逆という．両方を満たすとき逆写像といい $f^{-1}$ と書く．
+- SET-T-7.4: 写像 $f:A\to B$ に対し，$f$ が全単射であることと逆写像をもつことは同値である．その場合逆写像は一意である．
+- SET-P-7.5: 写像 $f:A\to B$ が左逆をもてば単射，右逆をもてば全射である．$A\ne\varnothing$ ならば単射 $f$ は左逆をもつ．
+- SET-T-7.6: 写像 $f:A\to B$ と部分集合 $S,S'\subset A,\ T,T'\subset B$ を考える．
+- SET-Q-7.8: 写像 $f:A\to B$ について，$f^{-1}(f(S))=S$ がすべての $S\subset A$ で成り立つことと $f$ が単射であることの同値性を示せ．
+- SET-Q-7.9: 全単射 $f:A\to B,\ g:B\to C$ に対し $(g\circ f)^{-1}=f^{-1}\circ g^{-1}$ を示せ．
+- SET-D-8.2: 添字集合 $I$ による集合族 $(A_i)_{i\in I}$ について，各 $i\in I$ に対して $A_i\subset X$ とする．
+- SET-P-8.3: 集合 $X$ の部分集合からなる族 $(A_i)_{i\in I}$ に対し，補集合を $X$ に関してとると
+- SET-P-8.4: 写像 $f:X\to Y$ と集合 $Y$ の部分集合からなる族 $(B_i)_{i\in I}$ について
+- SET-D-8.5: 集合族 $(A_i)_{i\in I}$ に対し，$U=\bigcup_{i\in I}A_i$ とする．その直積を
+- SET-T-8.6: 集合族 $(A_i)_{i\in I}$ と集合 $X$ に対し，写像 $f_i:X\to A_i$ の族が与えられたとき，すべての $i\in I$ で $\pi_i\circ f=f_i$ となる写像 $f:X\to\prod_{i\in I} A_i$ がただ一つ存在する．
+- SET-E-8.7: 集合族 $(A_i)_{i\in I}$ について $I=\N$，すべての $i\in I$ で $A_i=\{0,1\}$ のとき直積は0と1からなる無限列全体である．一つでも空の因子があれば非空添字の直積は空になる．逆は一般の集合族では選択公理に関係する．
+- SET-Q-8.9: 集合 $A$ と集合族 $(B_i)_{i\in I}$ に対し，$A\cap\bigcup_{i\in I} B_i=\bigcup_{i\in I}(A\cap B_i)$ を示せ．
+- SET-Q-8.10: 集合 $A,B,C$ について，$A\times(B\times C)$ と $(A\times B)\times C$ の間に自然な全単射を与えよ．
+- SET-D-9.1: 集合 $X$ 上の反射的，対称的かつ推移的な関係 $\sim$ を同値関係といい，$x\sim y$ と書く．$x\in X$ に対し $[x]=\{y\in X:y\sim x\}$ を $x$ の同値類という．
+- SET-P-9.2: 集合 $X$ 上の同値関係 $\sim$ と $x,y\in X$ について，$x\in[x]$ であり，次の三条件は同値である．
+- SET-D-9.3: 集合 $X$ に対し，$X$ の空でない部分集合からなる族 $\mathcal D$ で，$X$ の各元がただ一つの集合に属するもの（重複のない集合として考える）を分割という．$X$ 上の同値関係 $\sim$ の同値類の集合 $X/{\sim}=\{[x]:x\in X\}$ を商集合といい，$q:X\to X/{\sim}$，$q(x)=[x]$ を商写像という．
+- SET-T-9.4: 集合 $X$ 上の同値関係 $\sim$ の同値類全体は $X$ の分割をなす．逆に $X$ の分割 $\mathcal D$ に対し，同じ $D\in\mathcal D$ に属するという関係は同値関係であり，その同値類全体は $\mathcal D$ である．これらの対応は互いに逆である．
+- SET-E-9.5: 正整数 $m$ に対し，$\Z$ 上の関係 $\sim$ を $a\sim b\Leftrightarrow m\mid(a-b)$ と定める．差の加法と符号反転により同値関係である．商集合は $[0],\ldots,[m-1]$ の $m$ 元からなる（整数の除法による）．
+- SET-T-9.6: 集合 $X$ 上の同値関係 $\sim$ による商写像 $q:X\to X/{\sim}$ と写像 $f:X\to Y$ に対して，$f=\bar f\circ q$ となる写像 $\bar f:X/{\sim}\to Y$ が存在するための必要十分条件は，任意の $x,x'\in X$ について $x\sim x'\Rightarrow f(x)=f(x')$ である．存在すれば一意である．
+- SET-W-9.8: 正整数 $m$ に対し，整数の法 $m$ の合同関係について $[a]+[b]=[a+b]$ が定義できることを示せ．
+- SET-Q-9.9: 正整数 $m$ による整数の合同関係の商集合に $[a][b]=[ab]$ が定義できることを示せ．
+- SET-D-10.1: 集合 $P$ 上の反射的，反対称的かつ推移的な関係 $\le$ を半順序という．任意の二元 $x,y\in P$ に対し $x\le y$ または $y\le x$ なら全順序という．$x\le y$ かつ $x\ne y$ を $x<y$ と書く．半順序 $\le$ を備えた集合 $P$ を順序集合という．
+- SET-E-10.2: 集合 $X$ に対し，$\mathcal P(X)$ は包含について順序集合である（命題\ref{subeq}）．$X$ に異なる二元があれば全順序ではない．正整数の関係 $a\le_d b\Leftrightarrow a\mid b$ も半順序である．反対称律は正整数で互いに割り切るなら等しいことから従う．
+- SET-P-10.4: 順序集合 $P$ の最大元 $m$ は存在すれば一意であり，極大元である．$P$ が全順序集合なら，任意の極大元は最大元である．
+- SET-D-10.6: 順序集合 $P$ において，$S\subset P$ のすべての $s$ に対して $s\le u$ なら $u\in P$ を上界という．上界全体の最小元を上限と呼ぶ．順序を逆にして下界・下限を定義する．上限は存在する場合に一意である．
+- SET-P-10.7: 集合 $X$ と集合族 $\mathcal A\subset\mathcal P(X)$ に対して，包含順序での上限は $\bigcup\mathcal A$，下限は $\bigcap\mathcal A$（空族の場合は $X$）である．
+- SET-D-10.8: 順序集合 $P$ の部分集合 $C\subset P$ で誘導順序が全順序となるものを鎖という．全順序集合 $W$ が整列されているとは，空でない任意の部分集合が最小元をもつことをいう．$w\in W$ に対して $W_{<w}=\{v\in W:v<w\}$ を $w$ の初切片という．
+- SET-P-10.9: 整列集合 $W$ の部分集合は誘導順序について整列される．下に閉じた部分集合 $S\subset W$（$s\in S,v<s\Rightarrow v\in S$）が真部分集合ならば $S=W_{<w}$ となる一意の $w\in W$ が存在する．
+- SET-Q-10.11: 整列集合 $W$ には狭義減少する無限列が存在しないことを示せ．
+- SET-P-11.2: 集合の等濃度関係 $\sim_c$ は反射律・対称律・推移律を満たす．濃度の大小関係 $\le$ は反射律・推移律を満たす．
+- SET-T-11.3: 集合 $A,B$ について，単射 $f:A\to B$ と $g:B\to A$ が存在するならば $A,B$ の間に全単射が存在する．
+- SET-D-11.4: 集合 $A$ に対し，$[n]=\{1,\ldots,n\}$，$[0]=\varnothing$ とする．ある $n\in\N_0$ について $A$ と $[n]$ が等濃度であるとき $A$ を有限集合という．そうでないとき $A$ を無限集合という．
+- SET-T-11.5: 非負整数 $m,n$ に対し，$m>n$ ならば $[m]\to[n]$ なる単射は存在しない．従って有限集合の元の個数は一意である．
+- SET-C-11.6: 有限集合 $A$ の任意の部分集合 $B\subset A$ は有限であり，$B\subsetneq A$ なら $B$ の元の個数は $A$ より小さい．
+- SET-P-11.7: 有限個の有限集合 $A_1,\ldots,A_n$ の和集合 $\bigcup_{i=1}^n A_i$，直積 $\prod_{i=1}^n A_i$は有限である．二つの有限集合 $A,B$ が互いに素なら $|A\cup B|=|A|+|B|$（右辺は自然数の和），また $|A\times B|=|A|\,|B|$（右辺は自然数の積）である．
+- SET-Q-11.10: 集合 $A,B,C$ について，$|A|\le|B|\le|C|$ かつ $|C|\le|A|$ なら三集合は等濃度であることを示せ．
+- SET-D-12.1: 集合 $A$ が $\N$ と等濃度であるとき $A$ を可算無限集合といい，有限集合または可算無限集合を高々可算集合という．高々可算でない集合を非可算集合という．
+- SET-P-12.5: 高々可算集合の列 $(A_n)_{n\in\N}$ に対して，非空な各 $A_n$ の全射 $f_n:\N\to A_n$ が族として既に与えられているなら，$\bigcup_n A_n$ は高々可算である．
+- SET-Q-12.9: 集合 $A$ が無限なら $\mathcal P(A)$ から $A$ への単射は存在しないことを示せ（実は有限でも成立する）．
+- SET-A-13.2: 非空集合のみからなる任意の集合族 $(A_i)_{i\in I}$ は選択関数をもつ．特に添字集合が $\N$ である場合を可算選択公理という．
+- SET-C-13.4: 高々可算な添字集合 $I$ による高々可算集合の族 $(A_i)_{i\in I}$ の和集合 $\bigcup_{i\in I}A_i$ は高々可算である．
+- SET-W-13.6: 全単射 $f:A\to B$ の逆写像 $f^{-1}:B\to A$ を作るのに選択公理が必要か．
+- SET-Q-13.8: 選択公理を用いて無限集合 $X$ が相異なる可算無限個の元からなる部分集合とその補集合に分割できることを示せ．
+- SET-D-14.1: 集合 $X$ に対し，$S,T\subset X$ に整列順序が与えられているとき，$S$ の順序が $T$ の誘導順序と一致し，$S=T$ または $S=T_{<t}$ ($t\in T$) であるなら，$T$ は $S$ の初切片としての延長であるという．
+- SET-P-14.2: 集合 $X$ の整列された部分集合からなる族 $(S_i)_{i\in I}$ が初切片としての延長関係について鎖をなすとする．その和集合 $S=\bigcup_{i\in I}S_i$ は各順序を合わせることで整列され，各 $S_i$ は $S$ の下に閉じた部分集合となる．
+- SET-T-14.5: 順序集合 $P$ の任意の鎖 $C\subset P$ が $P$ 内に上界をもつなら $P$ は極大元をもつ．整列定理からこの主張が従う．
+- SET-T-14.6: 選択公理，整列定理，Zornの補題は互いに同値である．
+- SET-Q-14.8: 整列定理から直接選択公理が従うことを，非空集合の族 $(A_i)_{i\in I}$ の各 $A_i$ の最小元を用いて示せ．
+- SET-D-15.2: 集合 $A,B$ に対し，濃度の和・積・冪をそれぞれ
+- SET-P-15.3: 集合 $A,B,C$ について，濃度の和・積・冪は集合を等濃度な集合に置き換えても値が変わらない．積は可換であり，積の冪に関して
+- SET-P-15.4: 濃度 $\aleph_0=|\N|$ および $\mathfrak c=|\mathcal P(\N)|$ に対し，$\aleph_0+\aleph_0=\aleph_0$，$\aleph_0\cdot\aleph_0=\aleph_0$，$\aleph_0<\mathfrak c$，$\mathfrak c\cdot\mathfrak c=\mathfrak c$ が成り立つ．
+- SET-T-15.8: 非空集合 $X$ 上の任意のフィルター $\mathcal F$ は$X$ 上の超フィルター $\mathcal U$ に含まれる．
+- SET-T-15.9: $X\ne\varnothing$ とし，$\mathcal A\subset\mathcal P(X)$ の任意の有限個の元の共通部分が非空であるとする（有限交叉性）．このとき $\mathcal A$ を含む $X$ 上のフィルター $\mathcal F$ が存在する．
+- SET-T-15.10: 非空集合 $X$ 上のフィルター $\mathcal U$ が超フィルターであるための必要十分条件は，任意の $A\subset X$ について $A\in\mathcal U$ または $X\setminus A\in\mathcal U$ が成り立つことである．両方が属することはない．
+
+## 保留
+自動対応の保留なし。未修正項目・証明内の自由変数、定義域、量化範囲は追加精査する。
