@@ -3,7 +3,7 @@
 \statement{定義}{（Gamma関数）} $a>0$ に対し
 \[\Gamma(a)=\int_0^\infty t^{a-1}e^{-t}\dd t\]
 と定める．原点近傍では $t^{a-1}$ が積分可能であり，無限遠では任意の冪を指数減衰が支配するので収束する．
-\statement{命題}{（Gamma関数の漸化式）} $\Gamma(a+1)=a\Gamma(a)$，$\Gamma(1)=1$，$\Gamma(1/2)=\sqrt\pi$．
+\statement{命題}{（Gamma関数の漸化式）} 実数 $a>0$ に対して $\Gamma(a+1)=a\Gamma(a)$，$\Gamma(1)=1$，$\Gamma(1/2)=\sqrt\pi$．
 \proofhead 有限区間で部分積分し，端点の $t^ae^{-t}$ が0に収束することを用いる．$a=1/2$ については $t=u^2$ と置換し，微分積分学 II「Gauss積分」を適用する．従って $\Gamma(m+1)=m!$ となる．\proofend
 \statement{定義}{（Gamma分布）} 形状母数 $a>0$，率母数 $\lambda>0$ に対して
 \[g_{a,\lambda}(x)=\frac{\lambda^a}{\Gamma(a)}x^{a-1}e^{-\lambda x}\quad(x>0)\]
@@ -12,16 +12,16 @@
 \[\E Y^r=\frac{\Gamma(a+r)}{\lambda^r\Gamma(a)},\qquad\E Y=\frac a\lambda,\qquad\Var Y=\frac a{\lambda^2}.\]
 また $c>0$ なら $cY\sim\operatorname{Gamma}(a,\lambda/c)$ である．
 \proofhead モーメントの積分で $t=\lambda x$ とおき，漸化式を用いる．尺度変換は確率論 I「単調変換」の適用である．\proofend
-\statement{定理}{（Beta積分）} $a,b>0$ に対し
+\statement{定理}{（Beta積分）} 実数 $a,b>0$ に対し
 \[\int_0^1u^{a-1}(1-u)^{b-1}\dd u=\frac{\Gamma(a)\Gamma(b)}{\Gamma(a+b)}.\]
 \proofhead $x,y>0$ の領域で $x^{a-1}y^{b-1}e^{-x-y}$ を積分する．積の形から $\Gamma(a)\Gamma(b)$ である．$s=x+y$，$u=x/(x+y)$ とすると逆変換は $(x,y)=(su,s(1-u))$，絶対Jacobianは $s$ である．積分は
 \[\int_0^\infty s^{a+b-1}e^{-s}\dd s\int_0^1u^{a-1}(1-u)^{b-1}\dd u\]
 に分かれる．変数変換の適用は正象限のコンパクトな部分領域で行い，非負性により両座標での増大する切断の極限を取る．どちらの切断も開領域内の各コンパクト集合を最終的に含むので，積分の上限は一致する．\proofend
-\statement{定理}{（同率Gamma分布の加法性）} 独立な $Y\sim\operatorname{Gamma}(a,\lambda)$，$Z\sim\operatorname{Gamma}(b,\lambda)$ に対し $S=Y+Z$ と $U=Y/(Y+Z)$ は独立である．$S\sim\operatorname{Gamma}(a+b,\lambda)$，$U$ は $(0,1)$ 上の密度 $u^{a-1}(1-u)^{b-1}/B(a,b)$ をもつ．ここで $B(a,b)=\Gamma(a)\Gamma(b)/\Gamma(a+b)$ とする．
+\statement{定理}{（同率Gamma分布の加法性）} 実数 $a,b,\lambda>0$ と独立な $Y\sim\operatorname{Gamma}(a,\lambda)$，$Z\sim\operatorname{Gamma}(b,\lambda)$ に対し $S=Y+Z$ と $U=Y/(Y+Z)$ は独立である．$S\sim\operatorname{Gamma}(a+b,\lambda)$，$U$ は $(0,1)$ 上の密度 $u^{a-1}(1-u)^{b-1}/B(a,b)$ をもつ．ここで $B(a,b)=\Gamma(a)\Gamma(b)/\Gamma(a+b)$ とする．
 \proofhead 前定理と同じ変数変換を積密度に適用すると
 \[\frac{\lambda^{a+b}s^{a+b-1}e^{-\lambda s}}{\Gamma(a+b)}\frac{u^{a-1}(1-u)^{b-1}}{B(a,b)}\]
 となる．各因子が全積分1をもつので周辺密度であり，積に分かれたことから独立性を得る．率が異なる場合には指数因子に $u$ が残るため，この分解は一般には成立しない．\proofend
-\statement{定義}{（カイ二乗分布）} $k>0$ に対し $\operatorname{Gamma}(k/2,1/2)$ を自由度 $k$ のカイ二乗分布といい，$\chi^2_k$ と書く．平均は $k$，分散は $2k$ である．
+\statement{定義}{（カイ二乗分布）} 実数 $k>0$ に対し $\operatorname{Gamma}(k/2,1/2)$ を自由度 $k$ のカイ二乗分布といい，$\chi^2_k$ と書く．平均は $k$，分散は $2k$ である．
 \statement{定理}{（正規変数の平方和）} 独立な標準正規変数 $Z_1,\ldots,Z_k$ ($k$ は正整数) に対して $\sum_iZ_i^2\sim\chi^2_k$．
 \proofhead $Z_1^2$ の分布関数は $x>0$ で $\Phi(\sqrt x)-\Phi(-\sqrt x)$ である．微分すると密度は $(2\pi x)^{-1/2}e^{-x/2}$ であり，$\Gamma(1/2)=\sqrt\pi$ から $\chi^2_1$ に一致する．平方は各座標のみの関数なので独立性を保つ．同率Gamma分布の加法性を反復適用する．\proofend
 \statement{例題}{（指数標本の和）} $X_i\iid\operatorname{Exp}(\lambda)$ なら $2\lambda\sum_iX_i\sim\chi^2_{2n}$．未知率を含むが，その分布は率によらない．この関係は第10回で区間推定に利用する．
