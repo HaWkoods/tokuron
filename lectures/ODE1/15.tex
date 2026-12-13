@@ -1,13 +1,13 @@
 \lecture{定数変化法と応用}
 \noindent\textbf{前提科目}　微分積分学 II，線形代数学 I・II．
 斉次系の解は基本行列によって記述できる．非斉次系では，斉次解の線形結合の係数を時刻によって変化させることで，入力による効果を積分として取り出せる．
-\statement{命題}{（逆行列の微分）} $C^1$ 級行列値関数 $\Phi:I\to M_n(\mathbb R)$ がすべての時刻で可逆ならば，$\Phi^{-1}$ も $C^1$ 級で
+\statement{命題}{（逆行列の微分）} 開区間 $I\subset\mathbb R$ と正整数 $n$ をとる．$C^1$ 級行列値関数 $\Phi:I\to M_n(\mathbb R)$ がすべての時刻で可逆ならば，$\Phi^{-1}$ も $C^1$ 級で
 \[
                 (\Phi^{-1})'=-\Phi^{-1}\Phi'\Phi^{-1}
 \]
 である．
 \proofhead 逆行列は余因子行列を行列式で割ったものであるから，成分は $C^1$ 級である（線形代数学 I の逆行列の公式）．$\Phi^{-1}\Phi=I_n$ を微分して右から $\Phi^{-1}$ を掛けると公式を得る．\proofend
-\statement{定理}{（定数変化法）} 連続な $A:I\to M_n(\mathbb R)$，$b:I\to\mathbb R^n$ に対して $\Phi$ を斉次系の基本行列とする．非斉次系 $y'=Ay+b,\ y(s)=x$ の唯一の解は
+\statement{定理}{（定数変化法）} 開区間 $I\subset\mathbb R$ と初期時刻 $s\in I$，初期値 $x\in\mathbb R^n$ をとる．連続な $A:I\to M_n(\mathbb R)$，$b:I\to\mathbb R^n$ に対して $\Phi$ を斉次系の基本行列とする．非斉次系 $y'=Ay+b,\ y(s)=x$ の唯一の解は
 \[
                   y(t)=\Phi(t)\left(\Phi(s)^{-1}x+
                               \int_s^t\Phi(u)^{-1}b(u)\,du\right)
@@ -23,7 +23,7 @@ $\Phi$ は全時刻で可逆なので，元の方程式は $c'=\Phi^{-1}b$ と�
  c(t)=\Phi(s)^{-1}x+\int_s^t\Phi(u)^{-1}b(u)\,du
 \]
 が唯一の解となる．$\Phi c$ に戻せば結論を得る．\proofend
-\statement{系}{（基本変換による表示）} 第13回の基本変換 $U$ を用いると
+\statement{系}{（基本変換による表示）} 開区間 $I\subset\mathbb R$ 上の連続行列関数 $A:I\to M_n(\mathbb R)$ と連続写像 $b:I\to\mathbb R^n$ による初期値問題 $y'=Ay+b,y(s)=x$（$s\in I,x\in\mathbb R^n$）について，第13回の基本変換 $U$ を用いると
 \[
                 y(t)=U(t,s)x+\int_s^t U(t,u)b(u)\,du
 \]
@@ -76,8 +76,8 @@ $\Phi$ は全時刻で可逆なので，元の方程式は $c'=\Phi^{-1}b$ と�
 \]
 最後に $q_1=(u+v)/2,\ q_2=(u-v)/2$ と戻す．線形代数学の固有モードの分解と，微分方程式の入力応答の積分表示とを組み合わせた解法である．
 \statement{問}{} $y'=\begin{pmatrix}1&1\\0&1\end{pmatrix}y+\begin{pmatrix}0\\1\end{pmatrix}$，$y(0)=0$ を定数変化法によって解け．
-\statement{問}{} $A(t)$ が連続で $P$ 周期，$b(t)$ も $P$ 周期であるとする．$I_n-U(P,0)$ が可逆なら，非斉次系は唯一の $P$ 周期解を持つことを示せ．
-\statement{例題}{（入力が停止した後の解）} 連続関数 $b$ がある $T>0$ に対して $t\ge T$ で零となるとする．$y'=Ay+b(t),\ y(0)=x$ において $A$ は定数行列とする．
+\statement{問}{} 実数 $P>0$ をとり，$A:\mathbb R\to M_n(\mathbb R),b:\mathbb R\to\mathbb R^n$ とする．$A(t)$ が連続で $P$ 周期，$b(t)$ も $P$ 周期であるとする．$I_n-U(P,0)$ が可逆なら，非斉次系は唯一の $P$ 周期解を持つことを示せ．
+\statement{例題}{（入力が停止した後の解）} 連続写像 $b:\mathbb R\to\mathbb R^n$ がある $T>0$ に対して $t\ge T$ で零となるとする．$y'=Ay+b(t),\ y(0)=x$ において $A$ は定数行列とする．
 \solutionhead 定数変化法より，$t\ge T$ では
 \[
  \begin{aligned}
@@ -92,4 +92,4 @@ $\Phi$ は全時刻で可逆なので，元の方程式は $c'=\Phi^{-1}b$ と�
       -\frac{\cos\omega t}{\omega}\int_0^T\sin\omega v\,f(v)\,dv .
 \]
 これは第7回の積分表示に正弦の加法定理を適用したものである．従って入力停止後に振動が残らない必要十分条件は，上の二つの積分がともに零となることである．入力そのものが非零でも，両積分が零になるような外力は存在する．例えば $C^2$ 級関数 $w$ が $[0,T]$ の外で零であるとき，$f=w''+\omega^2w$ とすれば零初期値解は $w$ であるため，入力停止後の運動も零になる．
-\statement{問}{} $A(t),b(t)$ が $P$ 周期であるとき，初期値 $x$ が周期解を与える条件を $(I_n-U(P,0))x=\int_0^P U(P,v)b(v)\,dv$ と表し，左辺の行列が特異な場合の存在条件を線形代数学の像と核を使って述べよ．
+\statement{問}{} 連続な $A:\mathbb R\to M_n(\mathbb R),b:\mathbb R\to\mathbb R^n$ と実数 $P>0$，初期値 $x\in\mathbb R^n$ をとる．$A(t),b(t)$ が $P$ 周期であるとき，初期値 $x$ が周期解を与える条件を $(I_n-U(P,0))x=\int_0^P U(P,v)b(v)\,dv$ と表し，左辺の行列が特異な場合の存在条件を線形代数学の像と核を使って述べよ．
