@@ -1,0 +1,40 @@
+\lecture{確率変数と分布}
+\statement{定義}{（確率変数）}確率空間 $(\Omega,\F,\Pp)$ から可測空間 $(S,\mathcal S)$ への可測写像 $X$ を $S$ 値確率変数という．$S=\R$ のときはBorel $\sigma$ 代数を用いる．事象 $X^{-1}(B)$ を $\{X\in B\}$ と略記する．
+\statement{定義}{（分布）}確率変数 $X$ の像測度
+\[
+ \mu_X(B)=\Pp(X^{-1}(B))\quad(B\in\mathcal S)
+\]
+を $X$ の分布という．解析学 II 第11回「像測度」により測度であり，$\mu_X(S)=1$ なので確率測度である．同じ分布を持つことを $X\overset{d}{=}Y$ と書く．
+\statement{命題}{（分布の変換）}$g:S\to T$ が可測なら $g(X)$ も確率変数であり，$\mu_{g(X)}=g_*\mu_X$．特に $X\overset{d}{=}Y$ なら $g(X)\overset{d}{=}g(Y)$．
+\proofhead 解析学 II 第6回「生成族判定と合成」により合成は可測．可測な $C\subset T$ について
+\[
+ \mu_{g(X)}(C)=\Pp(X\in g^{-1}(C))=\mu_X(g^{-1}(C)).
+\]
+よって等式を得る．\proofend
+\statement{例題}{}一様確率空間 $[0,1]$ 上で $X(\omega)=\omega,\ Y(\omega)=1-\omega$ とする．$X\overset{d}{=}Y$ であるが $X=Y$ はほとんど確実には成立しない．
+\solutionhead 平行移動と反射に対するLebesgue測度の不変性から両者の分布は一様分布．一致事象は一点集合 $\{1/2\}$ である．同一分布と概等しいことを区別する必要がある．\proofend
+\statement{定義}{（分布関数）}実数値確率変数 $X$ に対し $F_X(x)=\Pp(X\le x)$ と定める．
+\statement{定理}{（分布関数の特徴付けの必要性）}$F_X$ は単調非減少，右連続であり，$F_X(-\infty)=0,F_X(+\infty)=1$ を満たす．さらに
+\[
+ \Pp(a<X\le b)=F_X(b)-F_X(a),\qquad
+ \Pp(X=x)=F_X(x)-F_X(x-).
+\]
+\proofhead 事象の包含から単調性．$x_n\downarrow x$ なら $\{X\le x_n\}\downarrow\{X\le x\}$ なので第1回の単調極限を使う．$n\to\infty$ で $\{X\le n\}\uparrow\Omega$，$\{X\le -n\}\downarrow\varnothing$．区間確率は差集合の加法性から従う．$F_X(x-)=\Pp(X<x)$ は $\{X\le x-1/n\}\uparrow\{X<x\}$ による．\proofend
+\statement{定理}{（分布関数の一意性）}実数値確率変数について $F_X=F_Y$ と $X\overset{d}{=}Y$ は同値である．
+\proofhead 半直線 $(-\infty,x]$ と $\R$ は $\pi$ 系をなし，Borel $\sigma$ 代数を生成する．両分布は有限測度であり，解析学 II 第2回「有限測度の一意性」によって結論が従う．逆は定義から明らかである．\proofend
+\statement{定理}{（分布関数からの確率変数の構成）}単調非減少・右連続な $F:\R\to[0,1]$ が両端で0,1に収束するなら，これを分布関数とする確率変数が存在する．
+\proofhead $(0,1)$ にBorel Lebesgue確率を入れ，
+\[
+ Q(u)=\inf\{x\in\R:F(x)\ge u\}\quad(0<u<1)
+\]
+とおく．両端の極限から集合は空でなく下に有界なので $Q(u)$ は有限．任意の $x$ について
+\[
+ Q(u)\le x\quad\Longleftrightarrow\quad u\le F(x).
+\]
+右から左は定義による．左から右について，任意の $\varepsilon>0$ に対し $y<x+\varepsilon$ で $F(y)\ge u$ となる $y$ が存在するので $F(x+\varepsilon)\ge u$．右連続性から $F(x)\ge u$．従って $\{Q\le x\}=(0,1)\cap(0,F(x)]$ はBorel集合であり，半直線による生成族判定から $Q$ は可測である．その確率は $F(x)$ となる．\proofend
+\statement{例題}{（逆変換法）}$F(x)=1-e^{-\lambda x}$ ($x\ge0,\lambda>0$)，$x<0$ では0とする．
+\solutionhead 一様確率変数 $U$ に対して $Q(U)=-\lambda^{-1}\log(1-U)$ はこの分布関数を持つ．不連続な $F$ にも前定理は適用でき，通常の逆関数の存在は必要ない．\proofend
+\statement{例題}{（混合分布）}確率 $a$ で0，確率 $1-a$ で区間 $[0,1]$ の一様分布を選ぶ ($0<a<1$)．分布は $a\delta_0+(1-a)\lambda|_{[0,1]}$ であり，$0\le x<1$ では $F(x)=a+(1-a)x$．
+\solutionhead $F$ は0で跳躍するので分布全体はLebesgue測度に関する密度を持たない．一方 $(0,1)$ での連続成分は密度 $1-a$ を持つ．測度による定義ではこのようなモデルも一つの確率変数の分布として扱える．\proofend
+\statement{問}{}$F_X$ が全ての点で連続であることと，任意の $x$ に対し $\Pp(X=x)=0$ が成り立つことが同値であることを示せ．
+\statement{問}{}前の混合分布について分位点関数 $Q$ を計算し，逆変換法でこの分布を生成せよ．

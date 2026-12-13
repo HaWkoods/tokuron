@@ -1,0 +1,45 @@
+\lecture{確率空間と事象の極限}
+確率論 I では有限・可算集合上の確率質量と連続分布を区別した．解析学 II の測度を用いると，これらを同じ枠組みで扱うことができる．無限回の試行で何が起こるかを議論するためにも，可算個の事象を取り扱えることが重要である．
+\statement{定義}{（確率空間）}可測空間 $(\Omega,\F)$ 上の測度 $\Pp$ が $\Pp(\Omega)=1$ を満たすとき，$\Pp$ を確率測度，$(\Omega,\F,\Pp)$ を確率空間という．$\Omega$ を標本空間，$\F$ の元を事象と呼ぶ．解析学 II の測度の定義により，$\Pp$ は互いに素な事象列に対して可算加法的である．以後，測度値は有限なので実数として扱う．
+\statement{命題}{（確率の基本性質）}事象 $A,B,A_n$ に対して次が成り立つ．
+\[
+ 0\le\Pp(A)\le1,\quad
+ \Pp(A^c)=1-\Pp(A),\quad
+ \Pp\Bigl(\bigcup_{n\ge1} A_n\Bigr)\le\sum_{n\ge1}\Pp(A_n).
+\]
+また $\Pp(A\cup B)=\Pp(A)+\Pp(B)-\Pp(A\cap B)$．
+\proofhead 解析学 II 第2回「測度の基本性質」の単調性・劣加法性を適用する．余事象は $\Omega=A\sqcup A^c$ の加法性から，最後の式は $A\cup B=A\sqcup(B\setminus A)$ と $B=(A\cap B)\sqcup(B\setminus A)$ から従う．\proofend
+\statement{例題}{（離散確率の統一）}高々可算な $\Omega$ に対して $\F=2^\Omega$，$p_\omega\ge0$，$\sum_{\omega\in\Omega}p_\omega=1$ とする．
+\[
+ \Pp(A)=\sum_{\omega\in A}p_\omega
+\]
+は確率測度である．逆にこの可測空間の確率測度は全てこの形である．
+\solutionhead 非負級数の和の交換により可算加法性が成立する．逆に各一点集合の測度を $p_\omega$ と置けば，全ての集合は一点集合の互いに素な高々可算和である．従って確率論 I の有限・離散モデルは確率測度の特殊な場合に他ならない．\proofend
+\statement{例題}{（連続モデル）}$\Omega=[0,1]$ にBorel $\sigma$ 代数とLebesgue測度の制限を入れる．各 $\omega$ に対して $\Pp(\{\omega\})=0$ であるが $\Pp(\Omega)=1$ である．
+\solutionhead 可算加法性は非可算個の集合の和に適用できない．一点の確率が全て零であることは，標本空間全体の確率が零であることを意味しない．\proofend
+\statement{定理}{（事象の単調極限）}事象列 $A_n\uparrow A$ または $A_n\downarrow A$ なら $\Pp(A_n)\to\Pp(A)$．
+\proofhead 解析学 II 第2回「測度の連続性」を適用する．減少列の場合に必要な $\Pp(A_1)<\infty$ は確率測度の有限性により満たされる．\proofend
+\statement{定義}{（事象列の上極限・下極限）}
+\[
+ \limsup_n A_n=\bigcap_{m\ge1}\bigcup_{n\ge m}A_n,\qquad
+ \liminf_n A_n=\bigcup_{m\ge1}\bigcap_{n\ge m}A_n .
+\]
+前者は無限回起こる事象，後者はある時点以降常に起こる事象を表す．可算和・共通部分により両者とも事象である．
+\statement{命題}{}事象列について
+\[
+ \Pp(\liminf A_n)\le\liminf \Pp(A_n)
+ \le\limsup \Pp(A_n)\le\Pp(\limsup A_n).
+\]
+\proofhead $B_m=\bigcap_{n\ge m}A_n$，$C_m=\bigcup_{n\ge m}A_n$ とする．$B_m$ は増大し $C_m$ は減少する．
+\[
+ \Pp(B_m)\le\inf_{n\ge m}\Pp(A_n),\qquad
+ \sup_{n\ge m}\Pp(A_n)\le\Pp(C_m).
+\]
+単調極限の定理で $m\to\infty$ とする．\proofend
+\statement{定義}{（ほとんど確実）}ある性質が測度零の事象の外で成立するとき，ほとんど確実に（almost surely，a.s.）成立するという．可測な事象について，これはその事象の確率が1であることと同値である．
+\statement{命題}{}可算個の性質がそれぞれほとんど確実に成立するなら，それらは同時にほとんど確実に成立する．
+\proofhead 各性質の例外集合を含む可測零集合 $N_n$ を取る．劣加法性により $\Pp(\bigcup N_n)=0$．この外では全ての性質が成立する．\proofend
+\statement{例題}{}$[0,1]$ の一様確率で $A_n=(0,1/n)$，$B_n=(1/n,1]$ とする．
+\solutionhead $\limsup A_n=\varnothing$，$\liminf B_n=(0,1]$．従って前者の確率は0，後者は1である．確率1の事象が標本空間全体であるとは限らない．\proofend
+\statement{問}{}$A_n$ が増大列のとき，$\liminf A_n=\limsup A_n=\bigcup_n A_n$ を示せ．減少列についても対応する等式を示せ．
+\statement{問}{}$\Pp(A_n)=1$ ($n\ge1$) なら $\Pp(\bigcap_n A_n)=1$ を示せ．非可算個の場合にはこの主張が成立しない例を与えよ．

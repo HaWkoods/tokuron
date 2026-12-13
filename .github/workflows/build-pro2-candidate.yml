@@ -1,0 +1,38 @@
+name: Build PRO2 partial review candidate
+on:
+  push:
+    branches: [draft/pro2-001]
+    paths: ['lectures/PRO2/**','.github/workflows/build-pro2-candidate.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.ref == 'refs/heads/draft/pro2-001'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install TeX
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-lang-japanese texlive-latex-extra texlive-pictures texlive-fonts-recommended poppler-utils lmodern fonts-ipafont
+      - name: Compile partial review PDF
+        run: |
+          set -euo pipefail
+          bash scripts/build-pdf.sh PRO2
+          mkdir -p build/PRO2-review
+          pdfinfo build/PRO2.pdf | tee build/PRO2-review/pdfinfo.txt
+          pdffonts build/PRO2.pdf | tee build/PRO2-review/fonts.txt
+          pdftotext -layout build/PRO2.pdf build/PRO2-review/text.txt
+          cp lectures/PRO2/main.log build/PRO2-review/
+          if grep -Ei 'undefined references|undefined citations|Missing character' lectures/PRO2/main.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PRO2-partial-review
+          path: |
+            build/PRO2.pdf
+            build/PRO2-review/
+            lectures/PRO2/*.tex
+            tex/tokuron-*.tex
+          if-no-files-found: error

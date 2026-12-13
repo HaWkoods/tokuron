@@ -1,0 +1,29 @@
+% !TeX program = pLaTeX
+\documentclass[a4paper,11pt,nomag,dvipdfmx]{jsarticle}
+\input{../../tex/tokuron-preamble.tex}
+\usepackage{lmodern}
+\renewcommand{\lecture}[1]{\par\Needspace{8\baselineskip}\section{#1}}
+\raggedbottom
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathcal F}
+\newcommand{\B}{\mathcal B}
+\newcommand{\ind}{\mathbf 1}
+\tokuronheader{確率論 II}
+\title{確率論 II\\\large 第1--3回部分確認稿（全15回予定・執筆中）}
+\author{特論}
+\date{2026年12月13日}
+\begin{document}
+\maketitle
+\noindent\textbf{前提科目}\quad 確率論 I，解析学 II．
+
+\noindent\textbf{到達目標}\quad 測度論による確率空間・分布の統一から出発し，独立性，条件付き期待値，確率変数列の収束，大数法則，中心極限定理に至る．本部分稿は第1--3回を収録する．全項目の形式検証・独立査読は未完である．
+\tableofcontents
+\input{01.tex}
+\input{02.tex}
+\input{03.tex}
+\begin{thebibliography}{9}
+\bibitem{Durrett} R. Durrett, \textit{Probability: Theory and Examples}, Version 5, 2019, §§1.1--1.3, 1.6.
+\end{thebibliography}
+\end{document}
