@@ -1,20 +1,20 @@
 \lecture{信頼区間と枢軸量}
 点推定では誤差の大きさが報告されない．観測に応じて区間を構成し，真の母数を含む確率を制御することで推定の精度を表現する．
-\statement{定義}{（信頼区間）} $0<\alpha<1$ とし，統計量から定まる区間 $C(X)$ が全ての $\theta$ に対して
+\statement{定義}{（信頼区間）} 母数集合 $\Theta$ 上の推定対象 $g:\Theta\to\R$ と実数 $0<\alpha<1$ をとり，統計量から定まる区間 $C(X)$ が全ての $\theta$ に対して
 \[\Pp_\theta(g(\theta)\in C(X))\ge1-\alpha\]
 を満たすとき信頼係数 $1-\alpha$ の信頼区間という．確率は観測前の区間の変動に関するものであり，観測後の固定区間に未知母数が入る確率を意味しない．等号が全母数で成立するとき正確な被覆率をもつという．
 \statement{定義}{（分位点と枢軸量）} 連続で狭義増加な分布関数 $F$ の支持区間内で $F(q_p)=p$ となる値を $p$ 分位点とする（$0<p<1$）．標本と母数の関数 $Q(X,\theta)$ で，その分布が $\theta$ に依存しないものを枢軸量と呼ぶ．
-\statement{命題}{（枢軸量による反転）} $Q$ が枢軸量で，$\Pp(q_l\le Q\le q_u)=1-\alpha$ となる定数があるとする．$C(x)=\{\theta:q_l\le Q(x,\theta)\le q_u\}$ は母数に対する信頼集合である．区間となる場合には信頼区間である．
+\statement{命題}{（枢軸量による反転）} 母数集合 $\Theta$ 上で $Q(X,\theta)$ が枢軸量で，$\Pp(q_l\le Q\le q_u)=1-\alpha$ となる定数があるとする．$C(x)=\{\theta:q_l\le Q(x,\theta)\le q_u\}$ は母数に対する信頼集合である．区間となる場合には信頼区間である．
 \proofhead 各固定母数について $\theta\in C(X)$ と $q_l\le Q(X,\theta)\le q_u$ は同一の事象である．枢軸量の分布が母数に依存しないから被覆確率は所定の値に一致する．\proofend
-\statement{定理}{（正規母平均・既知分散）} $X_i\iid\N(\mu,\sigma^2)$ で $\sigma$ が既知とする．標準正規分布の $1-\alpha/2$ 分位点を $z$ とすれば
+\statement{定理}{（正規母平均・既知分散）} 実数値標本 $(X_1,\ldots,X_n)$ が $X_i\iid\N(\mu,\sigma^2)$ で $\sigma$ が既知とする．標準正規分布の $1-\alpha/2$ 分位点を $z$ とすれば
 \[\left[\bar X-z\frac\sigma{\sqrt n},\ \bar X+z\frac\sigma{\sqrt n}\right]\]
 は $\mu$ の正確な信頼区間である．
 \proofhead 第5回から $\sqrt n(\bar X-\mu)/\sigma$ は標準正規に従う．対称性により $[-z,z]$ に入る確率は $1-\alpha$ であり，不等式を $\mu$ について解く．\proofend
-\statement{定理}{（正規母平均・未知分散）} $\sigma$ が未知なら，自由度 $n-1$ のt分布の $1-\alpha/2$ 分位点を $t$ として
+\statement{定理}{（正規母平均・未知分散）} 正規標本 $X_i\iid\N(\mu,\sigma^2)$（$1\le i\le n,\ n\ge2,\sigma>0$）で $\sigma$ が未知なら，自由度 $n-1$ のt分布の $1-\alpha/2$ 分位点を $t$ として
 \[\left[\bar X-t\frac S{\sqrt n},\ \bar X+t\frac S{\sqrt n}\right]\]
 が同じ被覆率をもつ．
 \proofhead 第6回のStudent化された平均を枢軸量とする．$S>0$ は確率1で成立するので不等式の反転ができる．\proofend
-\statement{定理}{（正規母分散）} $q_l,q_u$ を $\chi^2_{n-1}$ の $\alpha/2,1-\alpha/2$ 分位点とする．正規母分散の信頼区間は
+\statement{定理}{（正規母分散）} 正規標本 $X_i\iid\N(\mu,\sigma^2)$（$1\le i\le n,\ n\ge2,\sigma>0$）について，$q_l,q_u$ を $\chi^2_{n-1}$ の $\alpha/2,1-\alpha/2$ 分位点とする．正規母分散の信頼区間は
 \[\left[\frac{(n-1)S^2}{q_u},\ \frac{(n-1)S^2}{q_l}\right]\]
 である．
 \proofhead $q_l\le(n-1)S^2/\sigma^2\le q_u$ を $\sigma^2$ について解く．分母が正であり，逆数を取ると向きが反転することに注意する．\proofend
