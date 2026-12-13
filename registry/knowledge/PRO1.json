@@ -6,31 +6,31 @@
   "source_files": [
     {
       "path": "lectures/PRO1/01.tex",
-      "blob_sha": "d7e0173cc2f1ddbe2b44a716e2eb8c3129ba63bc"
+      "blob_sha": "f9e3bae1be437f51c685dced7cc72a4fae9d4c61"
     },
     {
       "path": "lectures/PRO1/02.tex",
-      "blob_sha": "e2df33de68337a5c7ed2c841c31e7f3cd2b784a5"
+      "blob_sha": "ae431e4cfd9308aa70e349821b56acbf14befb46"
     },
     {
       "path": "lectures/PRO1/03.tex",
-      "blob_sha": "3a951c6eb7b92276420177837bd1619061026391"
+      "blob_sha": "732f8e039494d1b48b536a281b0e9d4ea1e1707f"
     },
     {
       "path": "lectures/PRO1/04.tex",
-      "blob_sha": "2d9eeaa1b60ba625f2e3d532e47e06044708e4d9"
+      "blob_sha": "5f33a98eb68a80034b0235fe782a52f05bc11214"
     },
     {
       "path": "lectures/PRO1/05.tex",
-      "blob_sha": "e6ab01f3c9b48b7a1943e61d3d99009608b761e7"
+      "blob_sha": "bed423d8b97030f3e9dda29d24ae66b78a88cbed"
     },
     {
       "path": "lectures/PRO1/06.tex",
-      "blob_sha": "2f054bd5432ca42f321ba7ff06c4e1f6ec1d3e18"
+      "blob_sha": "7db16b1f5837cd2c357da25d9e11c9cec062e6af"
     },
     {
       "path": "lectures/PRO1/07.tex",
-      "blob_sha": "079297ee3521dea531ac470dd16761cb037f556d"
+      "blob_sha": "a44105199c9ee80977845693355077df9fdb1602"
     },
     {
       "path": "lectures/PRO1/08.tex",
@@ -256,7 +256,7 @@
       "full_tex": "\\statement{定義}{（有限確率空間）} 空でない有限集合 $\\Omega$ と写像 $p:\\Omega\\to[0,1]$ で\n\\[\\sum_{\\omega\\in\\Omega}p(\\omega)=1\\]\nを満たすものの組 $(\\Omega,p)$ を有限確率空間という．$\\Omega$ を標本空間，その元を標本点，部分集合 $A\\subset\\Omega$ を事象という．事象の確率を\n\\[\\Pp(A)=\\sum_{\\omega\\in A}p(\\omega)\\]\nと定義する．空和は0とする．$A^c=\\Omega\\setminus A$ を余事象という．",
       "source": {
         "path": "lectures/PRO1/01.tex",
-        "blob_sha": "d7e0173cc2f1ddbe2b44a716e2eb8c3129ba63bc",
+        "blob_sha": "f9e3bae1be437f51c685dced7cc72a4fae9d4c61",
         "first_line": 4,
         "last_line": 8
       },
@@ -274,12 +274,12 @@
       "environment": "statement",
       "title": "確率の基本性質",
       "status": "revised_draft_pending_semantic_review",
-      "statement_tex": "$\\Pp(\\varnothing)=0,\\Pp(\\Omega)=1$ であり，互いに素な事象 $A_1,\\ldots,A_n$ に対して\n\\[\\Pp\\Bigl(\\bigcup_{i=1}^n A_i\\Bigr)=\\sum_{i=1}^n\\Pp(A_i).\\]\nさらに $A\\subset B$ ならば $\\Pp(A)\\le\\Pp(B)$ であり，$\\Pp(A^c)=1-\\Pp(A)$ である．\n",
+      "statement_tex": "有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． $A,B,A_1,\\ldots,A_n$ を事象，$n$ を正整数とする． $\\Pp(\\varnothing)=0,\\Pp(\\Omega)=1$ であり，互いに素な事象 $A_1,\\ldots,A_n$ に対して\n\\[\\Pp\\Bigl(\\bigcup_{i=1}^n A_i\\Bigr)=\\sum_{i=1}^n\\Pp(A_i).\\]\nさらに $A\\subset B$ ならば $\\Pp(A)\\le\\Pp(B)$ であり，$\\Pp(A^c)=1-\\Pp(A)$ である．\n",
       "proof_or_solution_tex": "最初の二式は定義である．互いに素な和集合上の和を各集合上の和に分ければ加法性を得る．$B=A\\sqcup(B\\setminus A)$ から単調性が，$\\Omega=A\\sqcup A^c$ から余事象の公式が従う．特に確率は $[0,1]$ に値をとる．\\proofend",
-      "full_tex": "\\statement{命題}{（確率の基本性質）} $\\Pp(\\varnothing)=0,\\Pp(\\Omega)=1$ であり，互いに素な事象 $A_1,\\ldots,A_n$ に対して\n\\[\\Pp\\Bigl(\\bigcup_{i=1}^n A_i\\Bigr)=\\sum_{i=1}^n\\Pp(A_i).\\]\nさらに $A\\subset B$ ならば $\\Pp(A)\\le\\Pp(B)$ であり，$\\Pp(A^c)=1-\\Pp(A)$ である．\n\\proofhead 最初の二式は定義である．互いに素な和集合上の和を各集合上の和に分ければ加法性を得る．$B=A\\sqcup(B\\setminus A)$ から単調性が，$\\Omega=A\\sqcup A^c$ から余事象の公式が従う．特に確率は $[0,1]$ に値をとる．\\proofend",
+      "full_tex": "\\statement{命題}{（確率の基本性質）} 有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． $A,B,A_1,\\ldots,A_n$ を事象，$n$ を正整数とする． $\\Pp(\\varnothing)=0,\\Pp(\\Omega)=1$ であり，互いに素な事象 $A_1,\\ldots,A_n$ に対して\n\\[\\Pp\\Bigl(\\bigcup_{i=1}^n A_i\\Bigr)=\\sum_{i=1}^n\\Pp(A_i).\\]\nさらに $A\\subset B$ ならば $\\Pp(A)\\le\\Pp(B)$ であり，$\\Pp(A^c)=1-\\Pp(A)$ である．\n\\proofhead 最初の二式は定義である．互いに素な和集合上の和を各集合上の和に分ければ加法性を得る．$B=A\\sqcup(B\\setminus A)$ から単調性が，$\\Omega=A\\sqcup A^c$ から余事象の公式が従う．特に確率は $[0,1]$ に値をとる．\\proofend",
       "source": {
         "path": "lectures/PRO1/01.tex",
-        "blob_sha": "d7e0173cc2f1ddbe2b44a716e2eb8c3129ba63bc",
+        "blob_sha": "f9e3bae1be437f51c685dced7cc72a4fae9d4c61",
         "first_line": 9,
         "last_line": 12
       },
@@ -297,12 +297,12 @@
       "environment": "statement",
       "title": "有限確率の特徴づけ",
       "status": "revised_draft_pending_semantic_review",
-      "statement_tex": "写像 $P:\\mathcal P(\\Omega)\\to[0,1]$ が $P(\\Omega)=1$ 及び互いに素な二事象に対する加法性を満たすならば，ある一意な質量関数 $p$ に対し $P(A)=\\sum_{\\omega\\in A}p(\\omega)$ である．\n",
+      "statement_tex": "空でない有限集合 $\\Omega$ をとる． 写像 $P:\\mathcal P(\\Omega)\\to[0,1]$ が $P(\\Omega)=1$ 及び互いに素な二事象に対する加法性を満たすならば，ある一意な質量関数 $p$ に対し $P(A)=\\sum_{\\omega\\in A}p(\\omega)$ である．\n",
       "proof_or_solution_tex": "$P(\\Omega)=P(\\Omega)+P(\\varnothing)$ だから $P(\\varnothing)=0$．$p(\\omega)=P(\\{\\omega\\})$ とおけば有限加法性の帰納的適用により表示を得る．$A=\\Omega$ から正規化を得る．一点集合を代入すれば一意性も従う．\\proofend",
-      "full_tex": "\\statement{定理}{（有限確率の特徴づけ）} 写像 $P:\\mathcal P(\\Omega)\\to[0,1]$ が $P(\\Omega)=1$ 及び互いに素な二事象に対する加法性を満たすならば，ある一意な質量関数 $p$ に対し $P(A)=\\sum_{\\omega\\in A}p(\\omega)$ である．\n\\proofhead $P(\\Omega)=P(\\Omega)+P(\\varnothing)$ だから $P(\\varnothing)=0$．$p(\\omega)=P(\\{\\omega\\})$ とおけば有限加法性の帰納的適用により表示を得る．$A=\\Omega$ から正規化を得る．一点集合を代入すれば一意性も従う．\\proofend",
+      "full_tex": "\\statement{定理}{（有限確率の特徴づけ）} 空でない有限集合 $\\Omega$ をとる． 写像 $P:\\mathcal P(\\Omega)\\to[0,1]$ が $P(\\Omega)=1$ 及び互いに素な二事象に対する加法性を満たすならば，ある一意な質量関数 $p$ に対し $P(A)=\\sum_{\\omega\\in A}p(\\omega)$ である．\n\\proofhead $P(\\Omega)=P(\\Omega)+P(\\varnothing)$ だから $P(\\varnothing)=0$．$p(\\omega)=P(\\{\\omega\\})$ とおけば有限加法性の帰納的適用により表示を得る．$A=\\Omega$ から正規化を得る．一点集合を代入すれば一意性も従う．\\proofend",
       "source": {
         "path": "lectures/PRO1/01.tex",
-        "blob_sha": "d7e0173cc2f1ddbe2b44a716e2eb8c3129ba63bc",
+        "blob_sha": "f9e3bae1be437f51c685dced7cc72a4fae9d4c61",
         "first_line": 13,
         "last_line": 14
       },
@@ -320,12 +320,12 @@
       "environment": "statement",
       "title": "包除原理",
       "status": "revised_draft_pending_semantic_review",
-      "statement_tex": "任意の事象 $A_1,\\dots,A_n$ に対し\n\\[\\Pp(\\cup_i A_i)=\\sum_{\\varnothing\\ne J\\subset\\{1,\\dots,n\\}}(-1)^{|J|+1}\\Pp(\\cap_{j\\in J} A_j).\\]\n",
+      "statement_tex": "有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． $n$ を正整数，$A_1,\\ldots,A_n$ を事象とする． 任意の事象 $A_1,\\dots,A_n$ に対し\n\\[\\Pp(\\cup_i A_i)=\\sum_{\\varnothing\\ne J\\subset\\{1,\\dots,n\\}}(-1)^{|J|+1}\\Pp(\\cap_{j\\in J} A_j).\\]\n",
       "proof_or_solution_tex": "標本点 $\\omega$ がちょうど $m$ 個の事象に属するとする．右辺を標本点ごとの寄与に直すと，$m>0$ なら係数は $\\sum_{k=1}^m(-1)^{k+1}\\binom mk=1$ である．ここで $\\binom mk$ は $m$ 元集合の $k$ 元部分集合の個数を表す（第2回で公式を求める）．この等式は $m$ 個の添字の部分集合を，固定した一つの添字を含むか否かで対にして符号を打ち消せば分かる．$m=0$ なら係数は0である．従って左辺に一致する．\\proofend",
-      "full_tex": "\\statement{定理}{（包除原理）} 任意の事象 $A_1,\\dots,A_n$ に対し\n\\[\\Pp(\\cup_i A_i)=\\sum_{\\varnothing\\ne J\\subset\\{1,\\dots,n\\}}(-1)^{|J|+1}\\Pp(\\cap_{j\\in J} A_j).\\]\n\\proofhead 標本点 $\\omega$ がちょうど $m$ 個の事象に属するとする．右辺を標本点ごとの寄与に直すと，$m>0$ なら係数は $\\sum_{k=1}^m(-1)^{k+1}\\binom mk=1$ である．ここで $\\binom mk$ は $m$ 元集合の $k$ 元部分集合の個数を表す（第2回で公式を求める）．この等式は $m$ 個の添字の部分集合を，固定した一つの添字を含むか否かで対にして符号を打ち消せば分かる．$m=0$ なら係数は0である．従って左辺に一致する．\\proofend",
+      "full_tex": "\\statement{定理}{（包除原理）} 有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． $n$ を正整数，$A_1,\\ldots,A_n$ を事象とする． 任意の事象 $A_1,\\dots,A_n$ に対し\n\\[\\Pp(\\cup_i A_i)=\\sum_{\\varnothing\\ne J\\subset\\{1,\\dots,n\\}}(-1)^{|J|+1}\\Pp(\\cap_{j\\in J} A_j).\\]\n\\proofhead 標本点 $\\omega$ がちょうど $m$ 個の事象に属するとする．右辺を標本点ごとの寄与に直すと，$m>0$ なら係数は $\\sum_{k=1}^m(-1)^{k+1}\\binom mk=1$ である．ここで $\\binom mk$ は $m$ 元集合の $k$ 元部分集合の個数を表す（第2回で公式を求める）．この等式は $m$ 個の添字の部分集合を，固定した一つの添字を含むか否かで対にして符号を打ち消せば分かる．$m=0$ なら係数は0である．従って左辺に一致する．\\proofend",
       "source": {
         "path": "lectures/PRO1/01.tex",
-        "blob_sha": "d7e0173cc2f1ddbe2b44a716e2eb8c3129ba63bc",
+        "blob_sha": "f9e3bae1be437f51c685dced7cc72a4fae9d4c61",
         "first_line": 15,
         "last_line": 17
       },
@@ -343,12 +343,12 @@
       "environment": "statement",
       "title": "和事象の上界",
       "status": "revised_draft_pending_semantic_review",
-      "statement_tex": "$\\Pp(\\cup_i A_i)\\le\\sum_i\\Pp(A_i)$．\n",
+      "statement_tex": "有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． 有限個の事象 $A_1,\\ldots,A_n$ をとる． $\\Pp(\\cup_i A_i)\\le\\sum_i\\Pp(A_i)$．\n",
       "proof_or_solution_tex": "$B_i=A_i\\setminus\\bigcup_{j<i}A_j$ とおくと $B_i$ は互いに素であり，和集合はもとの和集合に等しい．各 $B_i\\subset A_i$ だから加法性と単調性を用いる．\\proofend",
-      "full_tex": "\\statement{系}{（和事象の上界）} $\\Pp(\\cup_i A_i)\\le\\sum_i\\Pp(A_i)$．\n\\proofhead $B_i=A_i\\setminus\\bigcup_{j<i}A_j$ とおくと $B_i$ は互いに素であり，和集合はもとの和集合に等しい．各 $B_i\\subset A_i$ だから加法性と単調性を用いる．\\proofend",
+      "full_tex": "\\statement{系}{（和事象の上界）} 有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． 有限個の事象 $A_1,\\ldots,A_n$ をとる． $\\Pp(\\cup_i A_i)\\le\\sum_i\\Pp(A_i)$．\n\\proofhead $B_i=A_i\\setminus\\bigcup_{j<i}A_j$ とおくと $B_i$ は互いに素であり，和集合はもとの和集合に等しい．各 $B_i\\subset A_i$ だから加法性と単調性を用いる．\\proofend",
       "source": {
         "path": "lectures/PRO1/01.tex",
-        "blob_sha": "d7e0173cc2f1ddbe2b44a716e2eb8c3129ba63bc",
+        "blob_sha": "f9e3bae1be437f51c685dced7cc72a4fae9d4c61",
         "first_line": 18,
         "last_line": 19
       },
@@ -371,7 +371,7 @@
       "full_tex": "\\statement{例題}{（重みの異なる結果）} $\\Omega=\\{1,2,3,4\\}$ 上の質量を $p(i)=i/10$ とする．$A=\\{2,4\\}$，$B=\\{3,4\\}$ の和と共通部分の確率を求める．\n\\solutionhead $\\Pp(A)=6/10,\\Pp(B)=7/10,\\Pp(A\\cap B)=4/10$ であるから $\\Pp(A\\cup B)=9/10$．標本点の個数は各二個でも両事象の確率は異なる．",
       "source": {
         "path": "lectures/PRO1/01.tex",
-        "blob_sha": "d7e0173cc2f1ddbe2b44a716e2eb8c3129ba63bc",
+        "blob_sha": "f9e3bae1be437f51c685dced7cc72a4fae9d4c61",
         "first_line": 20,
         "last_line": 21
       },
@@ -394,7 +394,7 @@
       "full_tex": "\\statement{例題}{（零確率の標本点）} $\\Omega=\\{a,b,c\\}$，$p(a)=p(b)=1/2,\\ p(c)=0$ とする．確率1の事象と確率0の事象をすべて求める．\n\\solutionhead 確率0の事象は $\\varnothing,\\{c\\}$，確率1の事象は $\\{a,b\\},\\Omega$ である．一般にも有限空間で確率0の事象は正質量の点を含まない事象である．確率1であることと集合として全体に等しいことは区別する必要がある．",
       "source": {
         "path": "lectures/PRO1/01.tex",
-        "blob_sha": "d7e0173cc2f1ddbe2b44a716e2eb8c3129ba63bc",
+        "blob_sha": "f9e3bae1be437f51c685dced7cc72a4fae9d4c61",
         "first_line": 22,
         "last_line": 23
       },
@@ -412,12 +412,12 @@
       "environment": "statement",
       "title": "確率の上下界",
       "status": "revised_draft_pending_semantic_review",
-      "statement_tex": "$\\Pp(A)=2/3,\\Pp(B)=3/4$ のとき $\\Pp(A\\cup B)$ の可能な範囲を求め，両端を実現する有限確率空間を構成せよ．",
+      "statement_tex": "有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． $A,B$ を事象とする． $\\Pp(A)=2/3,\\Pp(B)=3/4$ のとき $\\Pp(A\\cup B)$ の可能な範囲を求め，両端を実現する有限確率空間を構成せよ．",
       "proof_or_solution_tex": null,
-      "full_tex": "\\statement{問}{（確率の上下界）} $\\Pp(A)=2/3,\\Pp(B)=3/4$ のとき $\\Pp(A\\cup B)$ の可能な範囲を求め，両端を実現する有限確率空間を構成せよ．",
+      "full_tex": "\\statement{問}{（確率の上下界）} 有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． $A,B$ を事象とする． $\\Pp(A)=2/3,\\Pp(B)=3/4$ のとき $\\Pp(A\\cup B)$ の可能な範囲を求め，両端を実現する有限確率空間を構成せよ．",
       "source": {
         "path": "lectures/PRO1/01.tex",
-        "blob_sha": "d7e0173cc2f1ddbe2b44a716e2eb8c3129ba63bc",
+        "blob_sha": "f9e3bae1be437f51c685dced7cc72a4fae9d4c61",
         "first_line": 24,
         "last_line": 24
       },
@@ -435,12 +435,12 @@
       "environment": "statement",
       "title": "三事象",
       "status": "revised_draft_pending_semantic_review",
-      "statement_tex": "三つの事象 $A,B,C$ のうちちょうど一つが生じる確率を，それらの共通部分の確率を用いて表せ．",
+      "statement_tex": "有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． 三つの事象 $A,B,C$ のうちちょうど一つが生じる確率を，それらの共通部分の確率を用いて表せ．",
       "proof_or_solution_tex": null,
-      "full_tex": "\\statement{問}{（三事象）} 三つの事象 $A,B,C$ のうちちょうど一つが生じる確率を，それらの共通部分の確率を用いて表せ．",
+      "full_tex": "\\statement{問}{（三事象）} 有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． 三つの事象 $A,B,C$ のうちちょうど一つが生じる確率を，それらの共通部分の確率を用いて表せ．",
       "source": {
         "path": "lectures/PRO1/01.tex",
-        "blob_sha": "d7e0173cc2f1ddbe2b44a716e2eb8c3129ba63bc",
+        "blob_sha": "f9e3bae1be437f51c685dced7cc72a4fae9d4c61",
         "first_line": 25,
         "last_line": 25
       },
@@ -458,12 +458,12 @@
       "environment": "statement",
       "title": "確率の比較",
       "status": "revised_draft_pending_semantic_review",
-      "statement_tex": "任意の事象 $A,B$ について $|\\Pp(A)-\\Pp(B)|\\le\\Pp((A\\setminus B)\\cup(B\\setminus A))$ を示せ．",
+      "statement_tex": "有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． 任意の事象 $A,B$ について $|\\Pp(A)-\\Pp(B)|\\le\\Pp((A\\setminus B)\\cup(B\\setminus A))$ を示せ．",
       "proof_or_solution_tex": null,
-      "full_tex": "\\statement{問}{（確率の比較）} 任意の事象 $A,B$ について $|\\Pp(A)-\\Pp(B)|\\le\\Pp((A\\setminus B)\\cup(B\\setminus A))$ を示せ．",
+      "full_tex": "\\statement{問}{（確率の比較）} 有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． 任意の事象 $A,B$ について $|\\Pp(A)-\\Pp(B)|\\le\\Pp((A\\setminus B)\\cup(B\\setminus A))$ を示せ．",
       "source": {
         "path": "lectures/PRO1/01.tex",
-        "blob_sha": "d7e0173cc2f1ddbe2b44a716e2eb8c3129ba63bc",
+        "blob_sha": "f9e3bae1be437f51c685dced7cc72a4fae9d4c61",
         "first_line": 26,
         "last_line": 26
       },
@@ -486,7 +486,7 @@
       "full_tex": "\\statement{例題}{（事象の確率を比較する方法）} 二つの事象について，$\\Pp(A)=a,\\Pp(B)=b$ とする．これらの情報だけから共通部分の確率 $r$ がどの程度決まるかを調べる．\n\\solutionhead $A\\cap B,A\\setminus B,B\\setminus A,(A\\cup B)^c$ は互いに素で全体を覆い，各確率は順に $r,a-r,b-r,1-a-b+r$ となる．従って\n\\[\\max(0,a+b-1)\\le r\\le\\min(a,b).\\]\n逆にこの範囲の $r$ を任意に選べば，四点集合の質量をこれら四数とし，初めの二点を $A$，第一・第三の点を $B$ とすれば実現できる．従って上の評価は最良である．個々の周辺の確率から共通部分を求めるには，さらに条件が必要となる（第4回の独立性）．",
       "source": {
         "path": "lectures/PRO1/01.tex",
-        "blob_sha": "d7e0173cc2f1ddbe2b44a716e2eb8c3129ba63bc",
+        "blob_sha": "f9e3bae1be437f51c685dced7cc72a4fae9d4c61",
         "first_line": 27,
         "last_line": 30
       },
@@ -509,7 +509,7 @@
       "full_tex": "\\statement{問}{（三つの事象の上界）} $0\\le a,b,c\\le1$ を与えたとき，これらを確率とする三事象の和集合の確率の最小値及び最大値を求め，有限確率空間で実現せよ．",
       "source": {
         "path": "lectures/PRO1/01.tex",
-        "blob_sha": "d7e0173cc2f1ddbe2b44a716e2eb8c3129ba63bc",
+        "blob_sha": "f9e3bae1be437f51c685dced7cc72a4fae9d4c61",
         "first_line": 31,
         "last_line": 31
       },
@@ -532,7 +532,7 @@
       "full_tex": "\\statement{例題}{（重みの変更と事象の確率）} 有限確率空間上の非負関数 $w$ をとり，$\\sum_\\omega w(\\omega)p(\\omega)>0$ とする．新しい質量を\n\\[q(\\omega)=\\frac{w(\\omega)p(\\omega)}{\\sum_{u\\in\\Omega}w(u)p(u)}\\]\nとおけば，$q$ は確率質量関数である．特に $p(\\omega)=0$ なら $q(\\omega)=0$ である．\n\\solutionhead 非負性と総和1は定義から従う．例えば四点集合上の一様質量に $w(1)=1,w(2)=2,w(3)=3,w(4)=4$ を掛けると，第一の例題の質量を得る．また事象 $A$ の内部で1，外部で0となる $w$ をとれば，正質量の事象に限定した正規化になる．これを第3回で一般の条件付き確率として扱う．",
       "source": {
         "path": "lectures/PRO1/01.tex",
-        "blob_sha": "d7e0173cc2f1ddbe2b44a716e2eb8c3129ba63bc",
+        "blob_sha": "f9e3bae1be437f51c685dced7cc72a4fae9d4c61",
         "first_line": 32,
         "last_line": 35
       },
@@ -555,7 +555,7 @@
       "full_tex": "\\statement{定義}{（一様分布）} 空でない有限集合 $\\Omega$ のすべての標本点に質量 $1/|\\Omega|$ を与えるとき，一様な確率空間という．このとき $\\Pp(A)=|A|/|\\Omega|$ である．",
       "source": {
         "path": "lectures/PRO1/02.tex",
-        "blob_sha": "e2df33de68337a5c7ed2c841c31e7f3cd2b784a5",
+        "blob_sha": "ae431e4cfd9308aa70e349821b56acbf14befb46",
         "first_line": 3,
         "last_line": 3
       },
@@ -573,12 +573,12 @@
       "environment": "statement",
       "title": "順列と組合せ",
       "status": "revised_draft_pending_semantic_review",
-      "statement_tex": "$n$ 元集合から相異なる $k$ 元を順序をつけて選ぶ方法の数は $n(n-1)\\cdots(n-k+1)$ であり，順序を無視する場合は\n\\[\\binom nk=\\frac{n!}{k!(n-k)!}\\quad(0\\le k\\le n)\\]\nである．$k>n$ なら0とする．$0!=1$ とする．\n",
+      "statement_tex": "$n,k$ を非負整数とし，$k\\le n$ とする． $n$ 元集合から相異なる $k$ 元を順序をつけて選ぶ方法の数は $n(n-1)\\cdots(n-k+1)$ であり，順序を無視する場合は\n\\[\\binom nk=\\frac{n!}{k!(n-k)!}\\quad(0\\le k\\le n)\\]\nである．$k>n$ なら0とする．$0!=1$ とする．\n",
       "proof_or_solution_tex": "最初の選択には $n$ 通りあり，第二の選択には $n-1$ 通りある．固定した長さ $j$ の列には常に $n-j$ 通りの延長が存在するので，帰納法で積を得る．各 $k$ 元部分集合は $k!$ 通りに並べ替えられる．これらの列は互いに素な類に分かれるから，総数を $k!$ で割ればよい．\\proofend",
-      "full_tex": "\\statement{命題}{（順列と組合せ）} $n$ 元集合から相異なる $k$ 元を順序をつけて選ぶ方法の数は $n(n-1)\\cdots(n-k+1)$ であり，順序を無視する場合は\n\\[\\binom nk=\\frac{n!}{k!(n-k)!}\\quad(0\\le k\\le n)\\]\nである．$k>n$ なら0とする．$0!=1$ とする．\n\\proofhead 最初の選択には $n$ 通りあり，第二の選択には $n-1$ 通りある．固定した長さ $j$ の列には常に $n-j$ 通りの延長が存在するので，帰納法で積を得る．各 $k$ 元部分集合は $k!$ 通りに並べ替えられる．これらの列は互いに素な類に分かれるから，総数を $k!$ で割ればよい．\\proofend",
+      "full_tex": "\\statement{命題}{（順列と組合せ）} $n,k$ を非負整数とし，$k\\le n$ とする． $n$ 元集合から相異なる $k$ 元を順序をつけて選ぶ方法の数は $n(n-1)\\cdots(n-k+1)$ であり，順序を無視する場合は\n\\[\\binom nk=\\frac{n!}{k!(n-k)!}\\quad(0\\le k\\le n)\\]\nである．$k>n$ なら0とする．$0!=1$ とする．\n\\proofhead 最初の選択には $n$ 通りあり，第二の選択には $n-1$ 通りある．固定した長さ $j$ の列には常に $n-j$ 通りの延長が存在するので，帰納法で積を得る．各 $k$ 元部分集合は $k!$ 通りに並べ替えられる．これらの列は互いに素な類に分かれるから，総数を $k!$ で割ればよい．\\proofend",
       "source": {
         "path": "lectures/PRO1/02.tex",
-        "blob_sha": "e2df33de68337a5c7ed2c841c31e7f3cd2b784a5",
+        "blob_sha": "ae431e4cfd9308aa70e349821b56acbf14befb46",
         "first_line": 4,
         "last_line": 7
       },
@@ -596,12 +596,12 @@
       "environment": "statement",
       "title": "二項定理",
       "status": "revised_draft_pending_semantic_review",
-      "statement_tex": "$x,y\\in\\R$ に対し\n\\[(x+y)^n=\\sum_{k=0}^n\\binom nk x^k y^{n-k}.\\]\n",
+      "statement_tex": "$n$ を非負整数とする． $x,y\\in\\R$ に対し\n\\[(x+y)^n=\\sum_{k=0}^n\\binom nk x^k y^{n-k}.\\]\n",
       "proof_or_solution_tex": "左辺を $n$ 個の因子の積と見れば，$k$ 個の因子から $x$ を，他の因子から $y$ を選ぶ項は $\\binom nk$ 個ある．これらをまとめる．\\proofend",
-      "full_tex": "\\statement{命題}{（二項定理）} $x,y\\in\\R$ に対し\n\\[(x+y)^n=\\sum_{k=0}^n\\binom nk x^k y^{n-k}.\\]\n\\proofhead 左辺を $n$ 個の因子の積と見れば，$k$ 個の因子から $x$ を，他の因子から $y$ を選ぶ項は $\\binom nk$ 個ある．これらをまとめる．\\proofend",
+      "full_tex": "\\statement{命題}{（二項定理）} $n$ を非負整数とする． $x,y\\in\\R$ に対し\n\\[(x+y)^n=\\sum_{k=0}^n\\binom nk x^k y^{n-k}.\\]\n\\proofhead 左辺を $n$ 個の因子の積と見れば，$k$ 個の因子から $x$ を，他の因子から $y$ を選ぶ項は $\\binom nk$ 個ある．これらをまとめる．\\proofend",
       "source": {
         "path": "lectures/PRO1/02.tex",
-        "blob_sha": "e2df33de68337a5c7ed2c841c31e7f3cd2b784a5",
+        "blob_sha": "ae431e4cfd9308aa70e349821b56acbf14befb46",
         "first_line": 8,
         "last_line": 10
       },
@@ -619,12 +619,12 @@
       "environment": "statement",
       "title": "Pascalの等式",
       "status": "revised_draft_pending_semantic_review",
-      "statement_tex": "$1\\le k\\le n$ に対し $\\binom{n+1}{k}=\\binom nk+\\binom n{k-1}$．\n",
+      "statement_tex": "$n$ を正整数とする． $1\\le k\\le n$ に対し $\\binom{n+1}{k}=\\binom nk+\\binom n{k-1}$．\n",
       "proof_or_solution_tex": "$n+1$ 個の元のうち一つを固定し，その元を含む $k$ 元部分集合と含まないものに分ける．\\proofend",
-      "full_tex": "\\statement{系}{（Pascalの等式）} $1\\le k\\le n$ に対し $\\binom{n+1}{k}=\\binom nk+\\binom n{k-1}$．\n\\proofhead $n+1$ 個の元のうち一つを固定し，その元を含む $k$ 元部分集合と含まないものに分ける．\\proofend",
+      "full_tex": "\\statement{系}{（Pascalの等式）} $n$ を正整数とする． $1\\le k\\le n$ に対し $\\binom{n+1}{k}=\\binom nk+\\binom n{k-1}$．\n\\proofhead $n+1$ 個の元のうち一つを固定し，その元を含む $k$ 元部分集合と含まないものに分ける．\\proofend",
       "source": {
         "path": "lectures/PRO1/02.tex",
-        "blob_sha": "e2df33de68337a5c7ed2c841c31e7f3cd2b784a5",
+        "blob_sha": "ae431e4cfd9308aa70e349821b56acbf14befb46",
         "first_line": 11,
         "last_line": 12
       },
@@ -642,12 +642,12 @@
       "environment": "statement",
       "title": "非復元抽出",
       "status": "revised_draft_pending_semantic_review",
-      "statement_tex": "$N\\ge1$ 個中 $M$ 個に印を付け，$0\\le n\\le N$ 個を一様に選ぶ．印の個数を $K$ とする（第5回の意味での確率変数）．印のあるものが $k$ 個含まれる確率を求める．\n",
+      "statement_tex": "$N,M,n$ は整数で，$0\\le M,n\\le N$，$N\\ge1$ とする． $N\\ge1$ 個中 $M$ 個に印を付け，$0\\le n\\le N$ 個を一様に選ぶ．印の個数を $K$ とする（第5回の意味での確率変数）．印のあるものが $k$ 個含まれる確率を求める．\n",
       "proof_or_solution_tex": "標本空間を $n$ 元部分集合全体とすると，総数は $\\binom Nn$ である．印のある集合から $k$ 個，残りから $n-k$ 個を選ぶから\n\\[\\Pp(K=k)=\\frac{\\binom Mk\\binom{N-M}{n-k}}{\\binom Nn}.\\]\nここで $0\\le k\\le M$ かつ $0\\le n-k\\le N-M$ の範囲外では0とする．この確率の総和が1となることは，標本空間を印の個数により分割したことから従う．この分布を第9回で再び扱う．",
-      "full_tex": "\\statement{例題}{（非復元抽出）} $N\\ge1$ 個中 $M$ 個に印を付け，$0\\le n\\le N$ 個を一様に選ぶ．印の個数を $K$ とする（第5回の意味での確率変数）．印のあるものが $k$ 個含まれる確率を求める．\n\\solutionhead 標本空間を $n$ 元部分集合全体とすると，総数は $\\binom Nn$ である．印のある集合から $k$ 個，残りから $n-k$ 個を選ぶから\n\\[\\Pp(K=k)=\\frac{\\binom Mk\\binom{N-M}{n-k}}{\\binom Nn}.\\]\nここで $0\\le k\\le M$ かつ $0\\le n-k\\le N-M$ の範囲外では0とする．この確率の総和が1となることは，標本空間を印の個数により分割したことから従う．この分布を第9回で再び扱う．",
+      "full_tex": "\\statement{例題}{（非復元抽出）} $N,M,n$ は整数で，$0\\le M,n\\le N$，$N\\ge1$ とする． $N\\ge1$ 個中 $M$ 個に印を付け，$0\\le n\\le N$ 個を一様に選ぶ．印の個数を $K$ とする（第5回の意味での確率変数）．印のあるものが $k$ 個含まれる確率を求める．\n\\solutionhead 標本空間を $n$ 元部分集合全体とすると，総数は $\\binom Nn$ である．印のある集合から $k$ 個，残りから $n-k$ 個を選ぶから\n\\[\\Pp(K=k)=\\frac{\\binom Mk\\binom{N-M}{n-k}}{\\binom Nn}.\\]\nここで $0\\le k\\le M$ かつ $0\\le n-k\\le N-M$ の範囲外では0とする．この確率の総和が1となることは，標本空間を印の個数により分割したことから従う．この分布を第9回で再び扱う．",
       "source": {
         "path": "lectures/PRO1/02.tex",
-        "blob_sha": "e2df33de68337a5c7ed2c841c31e7f3cd2b784a5",
+        "blob_sha": "ae431e4cfd9308aa70e349821b56acbf14befb46",
         "first_line": 13,
         "last_line": 16
       },
@@ -665,12 +665,12 @@
       "environment": "statement",
       "title": "衝突の確率",
       "status": "revised_draft_pending_semantic_review",
-      "statement_tex": "$d$ 種の記号から $n$ 回選ぶモデルを，$\\{1,\\dots,d\\}^n$ の一様分布で与える．重複がない確率は $n\\le d$ のとき\n\\[\\frac{d(d-1)\\cdots(d-n+1)}{d^n}=\\prod_{j=0}^{n-1}(1-j/d)\\]\nであり，$n>d$ なら0である．従って重複がある確率はその余事象である．順序付きの結果を等確率としたことが重要であり，結果を多重集合に置き換えた場合には一般に等確率とはならない．",
+      "statement_tex": "$d$ を正整数，$n$ を非負整数とする． $d$ 種の記号から $n$ 回選ぶモデルを，$\\{1,\\dots,d\\}^n$ の一様分布で与える．重複がない確率は $n\\le d$ のとき\n\\[\\frac{d(d-1)\\cdots(d-n+1)}{d^n}=\\prod_{j=0}^{n-1}(1-j/d)\\]\nであり，$n>d$ なら0である．従って重複がある確率はその余事象である．順序付きの結果を等確率としたことが重要であり，結果を多重集合に置き換えた場合には一般に等確率とはならない．",
       "proof_or_solution_tex": null,
-      "full_tex": "\\statement{例題}{（衝突の確率）} $d$ 種の記号から $n$ 回選ぶモデルを，$\\{1,\\dots,d\\}^n$ の一様分布で与える．重複がない確率は $n\\le d$ のとき\n\\[\\frac{d(d-1)\\cdots(d-n+1)}{d^n}=\\prod_{j=0}^{n-1}(1-j/d)\\]\nであり，$n>d$ なら0である．従って重複がある確率はその余事象である．順序付きの結果を等確率としたことが重要であり，結果を多重集合に置き換えた場合には一般に等確率とはならない．",
+      "full_tex": "\\statement{例題}{（衝突の確率）} $d$ を正整数，$n$ を非負整数とする． $d$ 種の記号から $n$ 回選ぶモデルを，$\\{1,\\dots,d\\}^n$ の一様分布で与える．重複がない確率は $n\\le d$ のとき\n\\[\\frac{d(d-1)\\cdots(d-n+1)}{d^n}=\\prod_{j=0}^{n-1}(1-j/d)\\]\nであり，$n>d$ なら0である．従って重複がある確率はその余事象である．順序付きの結果を等確率としたことが重要であり，結果を多重集合に置き換えた場合には一般に等確率とはならない．",
       "source": {
         "path": "lectures/PRO1/02.tex",
-        "blob_sha": "e2df33de68337a5c7ed2c841c31e7f3cd2b784a5",
+        "blob_sha": "ae431e4cfd9308aa70e349821b56acbf14befb46",
         "first_line": 17,
         "last_line": 19
       },
@@ -693,7 +693,7 @@
       "full_tex": "\\statement{例題}{（分割による恒等式）} 互いに素な $m$ 元集合と $n$ 元集合の和から $r$ 元を選ぶ方法を二通りに数えよ．\n\\solutionhead 前者から $k$ 個を選ぶ場合が $\\binom mk\\binom n{r-k}$ 通りあるから，$\\binom{m+n}r=\\sum_k\\binom mk\\binom n{r-k}$．許されない添字の項を0とする．これをVandermondeの恒等式という．",
       "source": {
         "path": "lectures/PRO1/02.tex",
-        "blob_sha": "e2df33de68337a5c7ed2c841c31e7f3cd2b784a5",
+        "blob_sha": "ae431e4cfd9308aa70e349821b56acbf14befb46",
         "first_line": 20,
         "last_line": 21
       },
@@ -711,12 +711,12 @@
       "environment": "statement",
       "title": "格子路",
       "status": "revised_draft_pending_semantic_review",
-      "statement_tex": "原点から $(m,n)$ まで，右または上に1ずつ進む経路の数を求めよ．点 $(a,b)$ を通過する経路の割合も求めよ．ただし $0\\le a\\le m,0\\le b\\le n$ とする．",
+      "statement_tex": "$a,b,m,n$ は非負整数とする． 原点から $(m,n)$ まで，右または上に1ずつ進む経路の数を求めよ．点 $(a,b)$ を通過する経路の割合も求めよ．ただし $0\\le a\\le m,0\\le b\\le n$ とする．",
       "proof_or_solution_tex": null,
-      "full_tex": "\\statement{問}{（格子路）} 原点から $(m,n)$ まで，右または上に1ずつ進む経路の数を求めよ．点 $(a,b)$ を通過する経路の割合も求めよ．ただし $0\\le a\\le m,0\\le b\\le n$ とする．",
+      "full_tex": "\\statement{問}{（格子路）} $a,b,m,n$ は非負整数とする． 原点から $(m,n)$ まで，右または上に1ずつ進む経路の数を求めよ．点 $(a,b)$ を通過する経路の割合も求めよ．ただし $0\\le a\\le m,0\\le b\\le n$ とする．",
       "source": {
         "path": "lectures/PRO1/02.tex",
-        "blob_sha": "e2df33de68337a5c7ed2c841c31e7f3cd2b784a5",
+        "blob_sha": "ae431e4cfd9308aa70e349821b56acbf14befb46",
         "first_line": 22,
         "last_line": 22
       },
@@ -739,7 +739,7 @@
       "full_tex": "\\statement{問}{（固定点）} $n$ 元集合の順列を一様に選ぶ．指定された $k$ 元がすべて固定点である確率を求め，第1回の包除原理により固定点がちょうど一つである確率を表せ．",
       "source": {
         "path": "lectures/PRO1/02.tex",
-        "blob_sha": "e2df33de68337a5c7ed2c841c31e7f3cd2b784a5",
+        "blob_sha": "ae431e4cfd9308aa70e349821b56acbf14befb46",
         "first_line": 23,
         "last_line": 23
       },
@@ -762,7 +762,7 @@
       "full_tex": "\\statement{問}{（非一様性）} 3回の公平なコインの列を一様に選ぶとき，表の回数0,1,2,3は等確率でないことを示せ．",
       "source": {
         "path": "lectures/PRO1/02.tex",
-        "blob_sha": "e2df33de68337a5c7ed2c841c31e7f3cd2b784a5",
+        "blob_sha": "ae431e4cfd9308aa70e349821b56acbf14befb46",
         "first_line": 24,
         "last_line": 24
       },
@@ -785,7 +785,7 @@
       "full_tex": "\\statement{例題}{（分布を数え上げる際の対称性）} $n\\ge2$ とし，$n$ 人に $n$ 個の異なる品物を一つずつ無作為に配る．予め各人に対応する品物を一つ決めておく．誰も対応する品物を受け取らない確率を求める．\n\\solutionhead 全単射の総数は $n!$ である．$A_i$ を第 $i$ 人が対応する品物を受け取る事象とすれば，$k$ 人を固定する共通事象の確率は $(n-k)!/n!$ である．包除原理と余事象の公式により\n\\[\\Pp\\Bigl(\\bigcap_{i=1}^n A_i^c\\Bigr)=1-\\sum_{k=1}^n(-1)^{k+1}\\binom nk\\frac{(n-k)!}{n!}=\\sum_{k=0}^n\\frac{(-1)^k}{k!}.\\]\n$n$ が大きくなると指数関数のTaylor展開（微分積分学 I「Taylorの定理」）により $e^{-1}$ に収束する．各人の受け取りは独立でないが，包除原理は独立性を要しない．",
       "source": {
         "path": "lectures/PRO1/02.tex",
-        "blob_sha": "e2df33de68337a5c7ed2c841c31e7f3cd2b784a5",
+        "blob_sha": "ae431e4cfd9308aa70e349821b56acbf14befb46",
         "first_line": 25,
         "last_line": 28
       },
@@ -808,7 +808,7 @@
       "full_tex": "\\statement{問}{（等確率な順序と部分集合）} $n$ 個の異なる元の一様な順列の最初の $k$ 元からなる集合は，$k$ 元部分集合全体の一様分布をもつことを示せ．",
       "source": {
         "path": "lectures/PRO1/02.tex",
-        "blob_sha": "e2df33de68337a5c7ed2c841c31e7f3cd2b784a5",
+        "blob_sha": "ae431e4cfd9308aa70e349821b56acbf14befb46",
         "first_line": 29,
         "last_line": 29
       },
@@ -826,12 +826,12 @@
       "environment": "statement",
       "title": "条件付き確率",
       "status": "revised_draft_pending_semantic_review",
-      "statement_tex": "$\\Pp(A)>0$ に対し $\\Pp(B\\mid A)=\\Pp(B\\cap A)/\\Pp(A)$ と定める．$A$ 上の質量関数は $p_A(\\omega)=p(\\omega)/\\Pp(A)$ ($\\omega\\in A$) である．零確率の事象による条件付けは本講義では定義しない．",
+      "statement_tex": "有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． $A,B$ を事象とする． $\\Pp(A)>0$ に対し $\\Pp(B\\mid A)=\\Pp(B\\cap A)/\\Pp(A)$ と定める．$A$ 上の質量関数は $p_A(\\omega)=p(\\omega)/\\Pp(A)$ ($\\omega\\in A$) である．零確率の事象による条件付けは本講義では定義しない．",
       "proof_or_solution_tex": null,
-      "full_tex": "\\statement{定義}{（条件付き確率）} $\\Pp(A)>0$ に対し $\\Pp(B\\mid A)=\\Pp(B\\cap A)/\\Pp(A)$ と定める．$A$ 上の質量関数は $p_A(\\omega)=p(\\omega)/\\Pp(A)$ ($\\omega\\in A$) である．零確率の事象による条件付けは本講義では定義しない．",
+      "full_tex": "\\statement{定義}{（条件付き確率）} 有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． $A,B$ を事象とする． $\\Pp(A)>0$ に対し $\\Pp(B\\mid A)=\\Pp(B\\cap A)/\\Pp(A)$ と定める．$A$ 上の質量関数は $p_A(\\omega)=p(\\omega)/\\Pp(A)$ ($\\omega\\in A$) である．零確率の事象による条件付けは本講義では定義しない．",
       "source": {
         "path": "lectures/PRO1/03.tex",
-        "blob_sha": "3a951c6eb7b92276420177837bd1619061026391",
+        "blob_sha": "732f8e039494d1b48b536a281b0e9d4ea1e1707f",
         "first_line": 4,
         "last_line": 4
       },
@@ -849,12 +849,12 @@
       "environment": "statement",
       "title": "条件付き確率空間",
       "status": "revised_draft_pending_semantic_review",
-      "statement_tex": "$p_A$ は $A$ 上の質量関数であり，$\\Pp(\\,\\cdot\\mid A)$ はその確率に対応する．\n",
+      "statement_tex": "有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． $\\Pp(A)>0$ を満たす事象 $A$ をとる． $p_A$ は $A$ 上の質量関数であり，$\\Pp(\\,\\cdot\\mid A)$ はその確率に対応する．\n",
       "proof_or_solution_tex": "非負性は明らかで，$\\sum_{\\omega\\in A}p_A(\\omega)=1$．$B\\cap A$ 上の和をとれば条件付き確率の式になる．従って第1回の加法性・単調性・余事象の公式をそのまま用いられる．\\proofend",
-      "full_tex": "\\statement{命題}{（条件付き確率空間）} $p_A$ は $A$ 上の質量関数であり，$\\Pp(\\,\\cdot\\mid A)$ はその確率に対応する．\n\\proofhead 非負性は明らかで，$\\sum_{\\omega\\in A}p_A(\\omega)=1$．$B\\cap A$ 上の和をとれば条件付き確率の式になる．従って第1回の加法性・単調性・余事象の公式をそのまま用いられる．\\proofend",
+      "full_tex": "\\statement{命題}{（条件付き確率空間）} 有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． $\\Pp(A)>0$ を満たす事象 $A$ をとる． $p_A$ は $A$ 上の質量関数であり，$\\Pp(\\,\\cdot\\mid A)$ はその確率に対応する．\n\\proofhead 非負性は明らかで，$\\sum_{\\omega\\in A}p_A(\\omega)=1$．$B\\cap A$ 上の和をとれば条件付き確率の式になる．従って第1回の加法性・単調性・余事象の公式をそのまま用いられる．\\proofend",
       "source": {
         "path": "lectures/PRO1/03.tex",
-        "blob_sha": "3a951c6eb7b92276420177837bd1619061026391",
+        "blob_sha": "732f8e039494d1b48b536a281b0e9d4ea1e1707f",
         "first_line": 5,
         "last_line": 6
       },
@@ -872,12 +872,12 @@
       "environment": "statement",
       "title": "乗法公式",
       "status": "revised_draft_pending_semantic_review",
-      "statement_tex": "$\\Pp(A)>0$ ならば $\\Pp(A\\cap B)=\\Pp(A)\\Pp(B\\mid A)$．さらに $\\Pp(\\cap_{i=1}^{n-1}A_i)>0$ ならば\n\\[\\Pp(\\cap_{i=1}^n A_i)=\\Pp(A_1)\\prod_{i=2}^n\\Pp(A_i\\mid\\cap_{j<i}A_j).\\]\n",
+      "statement_tex": "有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． $A,B,A_1,\\ldots,A_n$ を事象，$n\\ge2$ を整数とする． $\\Pp(A)>0$ ならば $\\Pp(A\\cap B)=\\Pp(A)\\Pp(B\\mid A)$．さらに $\\Pp(\\cap_{i=1}^{n-1}A_i)>0$ ならば\n\\[\\Pp(\\cap_{i=1}^n A_i)=\\Pp(A_1)\\prod_{i=2}^n\\Pp(A_i\\mid\\cap_{j<i}A_j).\\]\n",
       "proof_or_solution_tex": "第一式は定義を変形したものに過ぎない．各初期共通部分の確率は最後の初期共通部分の確率以上であるため，すべての分母は正である．第一式を繰り返せば積の形を得る．\\proofend",
-      "full_tex": "\\statement{命題}{（乗法公式）} $\\Pp(A)>0$ ならば $\\Pp(A\\cap B)=\\Pp(A)\\Pp(B\\mid A)$．さらに $\\Pp(\\cap_{i=1}^{n-1}A_i)>0$ ならば\n\\[\\Pp(\\cap_{i=1}^n A_i)=\\Pp(A_1)\\prod_{i=2}^n\\Pp(A_i\\mid\\cap_{j<i}A_j).\\]\n\\proofhead 第一式は定義を変形したものに過ぎない．各初期共通部分の確率は最後の初期共通部分の確率以上であるため，すべての分母は正である．第一式を繰り返せば積の形を得る．\\proofend",
+      "full_tex": "\\statement{命題}{（乗法公式）} 有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． $A,B,A_1,\\ldots,A_n$ を事象，$n\\ge2$ を整数とする． $\\Pp(A)>0$ ならば $\\Pp(A\\cap B)=\\Pp(A)\\Pp(B\\mid A)$．さらに $\\Pp(\\cap_{i=1}^{n-1}A_i)>0$ ならば\n\\[\\Pp(\\cap_{i=1}^n A_i)=\\Pp(A_1)\\prod_{i=2}^n\\Pp(A_i\\mid\\cap_{j<i}A_j).\\]\n\\proofhead 第一式は定義を変形したものに過ぎない．各初期共通部分の確率は最後の初期共通部分の確率以上であるため，すべての分母は正である．第一式を繰り返せば積の形を得る．\\proofend",
       "source": {
         "path": "lectures/PRO1/03.tex",
-        "blob_sha": "3a951c6eb7b92276420177837bd1619061026391",
+        "blob_sha": "732f8e039494d1b48b536a281b0e9d4ea1e1707f",
         "first_line": 7,
         "last_line": 9
       },
@@ -895,12 +895,12 @@
       "environment": "statement",
       "title": "全確率の公式",
       "status": "revised_draft_pending_semantic_review",
-      "statement_tex": "$A_1,\\ldots,A_n$ が $\\Omega$ の互いに素な分割で，$\\Pp(A_i)>0$ なら\n\\[\\Pp(B)=\\sum_i\\Pp(B\\mid A_i)\\Pp(A_i).\\]\n",
+      "statement_tex": "有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． $B$ を事象とする． $A_1,\\ldots,A_n$ が $\\Omega$ の互いに素な分割で，$\\Pp(A_i)>0$ なら\n\\[\\Pp(B)=\\sum_i\\Pp(B\\mid A_i)\\Pp(A_i).\\]\n",
       "proof_or_solution_tex": "$B$ は互いに素な $B\\cap A_i$ の和である．加法性と乗法公式を適用する．零確率の部分を含む場合にはその項を省略すればよい．\\proofend",
-      "full_tex": "\\statement{定理}{（全確率の公式）} $A_1,\\ldots,A_n$ が $\\Omega$ の互いに素な分割で，$\\Pp(A_i)>0$ なら\n\\[\\Pp(B)=\\sum_i\\Pp(B\\mid A_i)\\Pp(A_i).\\]\n\\proofhead $B$ は互いに素な $B\\cap A_i$ の和である．加法性と乗法公式を適用する．零確率の部分を含む場合にはその項を省略すればよい．\\proofend",
+      "full_tex": "\\statement{定理}{（全確率の公式）} 有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． $B$ を事象とする． $A_1,\\ldots,A_n$ が $\\Omega$ の互いに素な分割で，$\\Pp(A_i)>0$ なら\n\\[\\Pp(B)=\\sum_i\\Pp(B\\mid A_i)\\Pp(A_i).\\]\n\\proofhead $B$ は互いに素な $B\\cap A_i$ の和である．加法性と乗法公式を適用する．零確率の部分を含む場合にはその項を省略すればよい．\\proofend",
       "source": {
         "path": "lectures/PRO1/03.tex",
-        "blob_sha": "3a951c6eb7b92276420177837bd1619061026391",
+        "blob_sha": "732f8e039494d1b48b536a281b0e9d4ea1e1707f",
         "first_line": 10,
         "last_line": 12
       },
@@ -918,12 +918,12 @@
       "environment": "statement",
       "title": "Bayesの公式",
       "status": "revised_draft_pending_semantic_review",
-      "statement_tex": "前定理の条件に加え $\\Pp(B)>0$ なら\n\\[\\Pp(A_i\\mid B)=\\frac{\\Pp(B\\mid A_i)\\Pp(A_i)}{\\sum_j\\Pp(B\\mid A_j)\\Pp(A_j)}.\\]\n",
+      "statement_tex": "有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． 事象 $A_1,\\ldots,A_n$ は互いに素で，全体を覆うとする． 前定理の条件に加え $\\Pp(B)>0$ なら\n\\[\\Pp(A_i\\mid B)=\\frac{\\Pp(B\\mid A_i)\\Pp(A_i)}{\\sum_j\\Pp(B\\mid A_j)\\Pp(A_j)}.\\]\n",
       "proof_or_solution_tex": "条件付き確率の分子を乗法公式で，分母を全確率の公式で書き直す．\\proofend",
-      "full_tex": "\\statement{定理}{（Bayesの公式）} 前定理の条件に加え $\\Pp(B)>0$ なら\n\\[\\Pp(A_i\\mid B)=\\frac{\\Pp(B\\mid A_i)\\Pp(A_i)}{\\sum_j\\Pp(B\\mid A_j)\\Pp(A_j)}.\\]\n\\proofhead 条件付き確率の分子を乗法公式で，分母を全確率の公式で書き直す．\\proofend",
+      "full_tex": "\\statement{定理}{（Bayesの公式）} 有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． 事象 $A_1,\\ldots,A_n$ は互いに素で，全体を覆うとする． 前定理の条件に加え $\\Pp(B)>0$ なら\n\\[\\Pp(A_i\\mid B)=\\frac{\\Pp(B\\mid A_i)\\Pp(A_i)}{\\sum_j\\Pp(B\\mid A_j)\\Pp(A_j)}.\\]\n\\proofhead 条件付き確率の分子を乗法公式で，分母を全確率の公式で書き直す．\\proofend",
       "source": {
         "path": "lectures/PRO1/03.tex",
-        "blob_sha": "3a951c6eb7b92276420177837bd1619061026391",
+        "blob_sha": "732f8e039494d1b48b536a281b0e9d4ea1e1707f",
         "first_line": 13,
         "last_line": 15
       },
@@ -946,7 +946,7 @@
       "full_tex": "\\statement{例題}{（情報の更新）} ある部品が不良である事前確率は $1/100$，不良品の検査陽性率は $9/10$，良品の陽性率は $1/20$ とする．陽性であった部品が不良である確率は何か．\n\\solutionhead $D$ を不良，$B$ を陽性とすると\n\\[\\Pp(B)=\\tfrac{9}{1000}+\\tfrac{99}{2000}=\\tfrac{117}{2000},\\quad\n\\Pp(D\\mid B)=\\tfrac{18}{117}=\\tfrac2{13}.\\]\n検査の陽性率と陽性後の不良確率は同じでない．不良品の事前確率の小ささが分母に反映される．",
       "source": {
         "path": "lectures/PRO1/03.tex",
-        "blob_sha": "3a951c6eb7b92276420177837bd1619061026391",
+        "blob_sha": "732f8e039494d1b48b536a281b0e9d4ea1e1707f",
         "first_line": 16,
         "last_line": 20
       },
@@ -969,7 +969,7 @@
       "full_tex": "\\statement{例題}{（二段階の選択）} 箱1には赤2個白1個，箱2には赤1個白3個がある．一様に箱を選び，その箱から一様に一個選ぶ．赤が出たとき箱1である確率を求める．\n\\solutionhead 全確率は $\\frac12\\cdot\\frac23+\\frac12\\cdot\\frac14=\\frac{11}{24}$ である．従って答は $\\frac{1/3}{11/24}=8/11$．最初の箱を選ぶ確率が変われば答も変わる．全ての球をまとめて等確率とするモデルとは異なる．",
       "source": {
         "path": "lectures/PRO1/03.tex",
-        "blob_sha": "3a951c6eb7b92276420177837bd1619061026391",
+        "blob_sha": "732f8e039494d1b48b536a281b0e9d4ea1e1707f",
         "first_line": 21,
         "last_line": 22
       },
@@ -987,12 +987,12 @@
       "environment": "statement",
       "title": "条件付けの反復",
       "status": "revised_draft_pending_semantic_review",
-      "statement_tex": "$\\Pp(A\\cap B)>0$ とする．まず $A$ で条件付け，さらに $B\\cap A$ で条件付けると，最初から $A\\cap B$ で条件付けることと同じになることを示せ．",
+      "statement_tex": "有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． $A,B$ を事象とする． $\\Pp(A\\cap B)>0$ とする．まず $A$ で条件付け，さらに $B\\cap A$ で条件付けると，最初から $A\\cap B$ で条件付けることと同じになることを示せ．",
       "proof_or_solution_tex": null,
-      "full_tex": "\\statement{問}{（条件付けの反復）} $\\Pp(A\\cap B)>0$ とする．まず $A$ で条件付け，さらに $B\\cap A$ で条件付けると，最初から $A\\cap B$ で条件付けることと同じになることを示せ．",
+      "full_tex": "\\statement{問}{（条件付けの反復）} 有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． $A,B$ を事象とする． $\\Pp(A\\cap B)>0$ とする．まず $A$ で条件付け，さらに $B\\cap A$ で条件付けると，最初から $A\\cap B$ で条件付けることと同じになることを示せ．",
       "source": {
         "path": "lectures/PRO1/03.tex",
-        "blob_sha": "3a951c6eb7b92276420177837bd1619061026391",
+        "blob_sha": "732f8e039494d1b48b536a281b0e9d4ea1e1707f",
         "first_line": 23,
         "last_line": 23
       },
@@ -1015,7 +1015,7 @@
       "full_tex": "\\statement{問}{（抽出の順序）} 赤4個白6個から復元せず三個を順に選ぶ．最初の二個が赤で最後が白である確率を求めよ．順序を問わず赤二個白一個となる確率も求めよ．",
       "source": {
         "path": "lectures/PRO1/03.tex",
-        "blob_sha": "3a951c6eb7b92276420177837bd1619061026391",
+        "blob_sha": "732f8e039494d1b48b536a281b0e9d4ea1e1707f",
         "first_line": 24,
         "last_line": 24
       },
@@ -1038,7 +1038,7 @@
       "full_tex": "\\statement{問}{（事前確率への依存）} 陽性率 $a$，偽陽性率 $b$ ($0<b<a<1$) を固定する．事前確率 $p$ の関数として事後確率を表し，それが狭義増加することを示せ．",
       "source": {
         "path": "lectures/PRO1/03.tex",
-        "blob_sha": "3a951c6eb7b92276420177837bd1619061026391",
+        "blob_sha": "732f8e039494d1b48b536a281b0e9d4ea1e1707f",
         "first_line": 25,
         "last_line": 25
       },
@@ -1061,7 +1061,7 @@
       "full_tex": "\\statement{例題}{（観測の繰返しと尤度比）} 二つの仮説 $H_1,H_2$ が排反かつ全体を覆い，事前確率は $\\pi,1-\\pi$ ($0<\\pi<1$) とする．各仮説の下で $n$ 回の二値観測がなされ，指定された結果列の条件付き確率を $L_1,L_2>0$ とする．\n\\solutionhead 観測列を表す事象を $D$ とすれば，Bayesの公式から\n\\[\\frac{\\Pp(H_1\\mid D)}{\\Pp(H_2\\mid D)}=\\frac{\\pi}{1-\\pi}\\frac{L_1}{L_2}.\\]\n例えば各仮説の下で一回の成功確率が $p_i$ ($0<p_i<1$)，各観測が条件付きで独立（第4回）であれば，成功 $k$ 回の指定列の尤度は $L_i=p_i^k(1-p_i)^{n-k}$ である．成功数だけを観測した場合も両尤度に同じ組合せ係数が掛かるため，比は変わらない．条件付き独立を仮定しない場合にはこの積の表示は一般には成立しない．",
       "source": {
         "path": "lectures/PRO1/03.tex",
-        "blob_sha": "3a951c6eb7b92276420177837bd1619061026391",
+        "blob_sha": "732f8e039494d1b48b536a281b0e9d4ea1e1707f",
         "first_line": 26,
         "last_line": 29
       },
@@ -1084,7 +1084,7 @@
       "full_tex": "\\statement{問}{（条件付き確率の混合）} $A_1,A_2$ は正確率の分割片とする．$B$ は事象で $\\Pp(B)>0$ とする．$\\Pp(C\\mid B)$ を $\\Pp(C\\mid B\\cap A_i)$ と $\\Pp(A_i\\mid B)$ によって表せ（零確率の項は除く）．",
       "source": {
         "path": "lectures/PRO1/03.tex",
-        "blob_sha": "3a951c6eb7b92276420177837bd1619061026391",
+        "blob_sha": "732f8e039494d1b48b536a281b0e9d4ea1e1707f",
         "first_line": 30,
         "last_line": 30
       },
@@ -1107,7 +1107,7 @@
       "full_tex": "\\statement{例題}{（条件付き独立と混合）} 二つの箱から一様に一つを選ぶ．箱1では表の確率 $1/4$，箱2では表の確率 $3/4$ のコインを二回投げる．各箱内では二回の表がともに生じる確率は一回の表の確率の二乗とする（第4回の独立試行）．第一回が表なら第二回も表になる確率を求める．\n\\solutionhead 第一回，第二回の表の事象を $A,B$，選んだ箱を $H_i$ とする．各回の表の確率は $1/2$ だが，\n\\[\\Pp(A\\cap B)=\\tfrac12(\\tfrac14)^2+\\tfrac12(\\tfrac34)^2=\\tfrac5{16},\\quad\\Pp(B\\mid A)=\\tfrac58.\\]\n箱1を選んだという情報の下でも，箱2を選んだという情報の下でも，第一回の結果は第二回の表の確率を変化させない．しかし箱を観測しない場合，第一回の表は箱2である事後確率を $3/4$ に変える．従って混合後の確率は単一試行の確率 $1/2$ と一致しない．条件付き独立性と無条件の独立性は別の性質である．",
       "source": {
         "path": "lectures/PRO1/03.tex",
-        "blob_sha": "3a951c6eb7b92276420177837bd1619061026391",
+        "blob_sha": "732f8e039494d1b48b536a281b0e9d4ea1e1707f",
         "first_line": 31,
         "last_line": 34
       },
@@ -1125,12 +1125,12 @@
       "environment": "statement",
       "title": "独立性",
       "status": "revised_draft_pending_semantic_review",
-      "statement_tex": "二事象 $A,B$ が独立であるとは $\\Pp(A\\cap B)=\\Pp(A)\\Pp(B)$ が成立することである．有限個の事象 $A_1,\\dots,A_n$ が相互に独立であるとは，空でないすべての添字部分集合 $J$ について\n\\[\\Pp(\\cap_{j\\in J}A_j)=\\prod_{j\\in J}\\Pp(A_j)\\]\nが成立することである．二つずつが独立であることを対独立という．",
+      "statement_tex": "有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． 二事象 $A,B$ が独立であるとは $\\Pp(A\\cap B)=\\Pp(A)\\Pp(B)$ が成立することである．有限個の事象 $A_1,\\dots,A_n$ が相互に独立であるとは，空でないすべての添字部分集合 $J$ について\n\\[\\Pp(\\cap_{j\\in J}A_j)=\\prod_{j\\in J}\\Pp(A_j)\\]\nが成立することである．二つずつが独立であることを対独立という．",
       "proof_or_solution_tex": null,
-      "full_tex": "\\statement{定義}{（独立性）} 二事象 $A,B$ が独立であるとは $\\Pp(A\\cap B)=\\Pp(A)\\Pp(B)$ が成立することである．有限個の事象 $A_1,\\dots,A_n$ が相互に独立であるとは，空でないすべての添字部分集合 $J$ について\n\\[\\Pp(\\cap_{j\\in J}A_j)=\\prod_{j\\in J}\\Pp(A_j)\\]\nが成立することである．二つずつが独立であることを対独立という．",
+      "full_tex": "\\statement{定義}{（独立性）} 有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． 二事象 $A,B$ が独立であるとは $\\Pp(A\\cap B)=\\Pp(A)\\Pp(B)$ が成立することである．有限個の事象 $A_1,\\dots,A_n$ が相互に独立であるとは，空でないすべての添字部分集合 $J$ について\n\\[\\Pp(\\cap_{j\\in J}A_j)=\\prod_{j\\in J}\\Pp(A_j)\\]\nが成立することである．二つずつが独立であることを対独立という．",
       "source": {
         "path": "lectures/PRO1/04.tex",
-        "blob_sha": "2d9eeaa1b60ba625f2e3d532e47e06044708e4d9",
+        "blob_sha": "5f33a98eb68a80034b0235fe782a52f05bc11214",
         "first_line": 3,
         "last_line": 5
       },
@@ -1148,12 +1148,12 @@
       "environment": "statement",
       "title": "独立性と条件付け",
       "status": "revised_draft_pending_semantic_review",
-      "statement_tex": "$\\Pp(A)>0$ のとき $A,B$ の独立性は $\\Pp(B\\mid A)=\\Pp(B)$ と同値である．独立な事象の一方を余事象に取り替えても独立である．\n",
+      "statement_tex": "有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． $A,B$ を事象とする． $\\Pp(A)>0$ のとき $A,B$ の独立性は $\\Pp(B\\mid A)=\\Pp(B)$ と同値である．独立な事象の一方を余事象に取り替えても独立である．\n",
       "proof_or_solution_tex": "第一は条件付き確率の定義による．第二は $B=(B\\cap A)\\sqcup(B\\cap A^c)$ から $\\Pp(B\\cap A^c)=\\Pp(B)(1-\\Pp(A))$ を得ることによる．相互独立な有限族についても，同じ差の計算を任意の部分族に繰り返せば，任意の成分の余事象への置換が許される．\\proofend",
-      "full_tex": "\\statement{命題}{（独立性と条件付け）} $\\Pp(A)>0$ のとき $A,B$ の独立性は $\\Pp(B\\mid A)=\\Pp(B)$ と同値である．独立な事象の一方を余事象に取り替えても独立である．\n\\proofhead 第一は条件付き確率の定義による．第二は $B=(B\\cap A)\\sqcup(B\\cap A^c)$ から $\\Pp(B\\cap A^c)=\\Pp(B)(1-\\Pp(A))$ を得ることによる．相互独立な有限族についても，同じ差の計算を任意の部分族に繰り返せば，任意の成分の余事象への置換が許される．\\proofend",
+      "full_tex": "\\statement{命題}{（独立性と条件付け）} 有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． $A,B$ を事象とする． $\\Pp(A)>0$ のとき $A,B$ の独立性は $\\Pp(B\\mid A)=\\Pp(B)$ と同値である．独立な事象の一方を余事象に取り替えても独立である．\n\\proofhead 第一は条件付き確率の定義による．第二は $B=(B\\cap A)\\sqcup(B\\cap A^c)$ から $\\Pp(B\\cap A^c)=\\Pp(B)(1-\\Pp(A))$ を得ることによる．相互独立な有限族についても，同じ差の計算を任意の部分族に繰り返せば，任意の成分の余事象への置換が許される．\\proofend",
       "source": {
         "path": "lectures/PRO1/04.tex",
-        "blob_sha": "2d9eeaa1b60ba625f2e3d532e47e06044708e4d9",
+        "blob_sha": "5f33a98eb68a80034b0235fe782a52f05bc11214",
         "first_line": 6,
         "last_line": 7
       },
@@ -1176,7 +1176,7 @@
       "full_tex": "\\statement{定理}{（有限積確率空間）} 有限確率空間 $(\\Omega_i,p_i)$ ($1\\le i\\le n$) に対し\n\\[\\Omega=\\prod_i\\Omega_i,\\qquad p(\\omega)=\\prod_i p_i(\\omega_i)\\]\nは確率空間を与える．各座標の事象 $A_i\\subset\\Omega_i$ に対し $B_i=\\{\\omega:\\omega_i\\in A_i\\}$ は相互に独立で $\\Pp(B_i)=\\sum_{a\\in A_i}p_i(a)$ である．\n\\proofhead 有限和の分配律により $\\sum_{\\omega\\in\\Omega}p(\\omega)=\\prod_i\\sum_{a\\in\\Omega_i}p_i(a)=1$．部分族の共通部分の確率は，制約のある座標について $A_i$ 上の和，その他の座標について全体の和をとった積になる．後者は1であるから所要の積の公式を得る．\\proofend",
       "source": {
         "path": "lectures/PRO1/04.tex",
-        "blob_sha": "2d9eeaa1b60ba625f2e3d532e47e06044708e4d9",
+        "blob_sha": "5f33a98eb68a80034b0235fe782a52f05bc11214",
         "first_line": 8,
         "last_line": 11
       },
@@ -1199,7 +1199,7 @@
       "full_tex": "\\statement{例題}{（対独立と相互独立）} $\\Omega=\\{0,1\\}^2$ を一様分布とし，$A=\\{\\omega_1=1\\}$，$B=\\{\\omega_2=1\\}$，$C=\\{\\omega_1\\ne\\omega_2\\}$ とする．\n\\solutionhead 各事象の確率は $1/2$，二事象の共通部分は一点集合であるから対独立である．しかし $A\\cap B\\cap C=\\varnothing$ であり，$\\Pp(A)\\Pp(B)\\Pp(C)=1/8\\ne0$．従って相互独立ではない．対独立であっても全体の積の公式が成立するとは限らない．逆に全体の積の公式だけでは部分族の独立性を保証しない．",
       "source": {
         "path": "lectures/PRO1/04.tex",
-        "blob_sha": "2d9eeaa1b60ba625f2e3d532e47e06044708e4d9",
+        "blob_sha": "5f33a98eb68a80034b0235fe782a52f05bc11214",
         "first_line": 12,
         "last_line": 13
       },
@@ -1222,7 +1222,7 @@
       "full_tex": "\\statement{例題}{（少なくとも一回の成功）} 各回の成功確率が $p$ である $n$ 回の独立試行において，少なくとも一度成功する確率を求める．\n\\solutionhead 各回の結果を $\\{0,1\\}$ とした積空間を用いる．一度も成功しない事象は全座標が0となる事象で，確率は $(1-p)^n$．従って答は $1-(1-p)^n$．$p=0$ なら0，$p>0$ なら $n\\to\\infty$ で1に近づく．",
       "source": {
         "path": "lectures/PRO1/04.tex",
-        "blob_sha": "2d9eeaa1b60ba625f2e3d532e47e06044708e4d9",
+        "blob_sha": "5f33a98eb68a80034b0235fe782a52f05bc11214",
         "first_line": 14,
         "last_line": 15
       },
@@ -1240,12 +1240,12 @@
       "environment": "statement",
       "title": "独立性と排反性",
       "status": "revised_draft_pending_semantic_review",
-      "statement_tex": "排反な二事象が独立であるための必要十分条件は少なくとも一方の確率が0であることである．\n",
+      "statement_tex": "有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． 排反な二事象が独立であるための必要十分条件は少なくとも一方の確率が0であることである．\n",
       "proof_or_solution_tex": "左辺の共通部分の確率は0であるから，独立の等式は $\\Pp(A)\\Pp(B)=0$ と同値である．\\proofend",
-      "full_tex": "\\statement{命題}{（独立性と排反性）} 排反な二事象が独立であるための必要十分条件は少なくとも一方の確率が0であることである．\n\\proofhead 左辺の共通部分の確率は0であるから，独立の等式は $\\Pp(A)\\Pp(B)=0$ と同値である．\\proofend",
+      "full_tex": "\\statement{命題}{（独立性と排反性）} 有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． 排反な二事象が独立であるための必要十分条件は少なくとも一方の確率が0であることである．\n\\proofhead 左辺の共通部分の確率は0であるから，独立の等式は $\\Pp(A)\\Pp(B)=0$ と同値である．\\proofend",
       "source": {
         "path": "lectures/PRO1/04.tex",
-        "blob_sha": "2d9eeaa1b60ba625f2e3d532e47e06044708e4d9",
+        "blob_sha": "5f33a98eb68a80034b0235fe782a52f05bc11214",
         "first_line": 16,
         "last_line": 17
       },
@@ -1268,7 +1268,7 @@
       "full_tex": "\\statement{問}{（独立な試行）} 成功確率がそれぞれ $p_1,p_2,p_3$ である独立試行で，ちょうど二回成功する確率を求めよ．",
       "source": {
         "path": "lectures/PRO1/04.tex",
-        "blob_sha": "2d9eeaa1b60ba625f2e3d532e47e06044708e4d9",
+        "blob_sha": "5f33a98eb68a80034b0235fe782a52f05bc11214",
         "first_line": 18,
         "last_line": 18
       },
@@ -1286,12 +1286,12 @@
       "environment": "statement",
       "title": "独立の非推移性",
       "status": "revised_draft_pending_semantic_review",
-      "statement_tex": "$A$ と $B$，$B$ と $C$ がそれぞれ独立であるが $A$ と $C$ は独立でない例を構成せよ．",
+      "statement_tex": "有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． $A$ と $B$，$B$ と $C$ がそれぞれ独立であるが $A$ と $C$ は独立でない例を構成せよ．",
       "proof_or_solution_tex": null,
-      "full_tex": "\\statement{問}{（独立の非推移性）} $A$ と $B$，$B$ と $C$ がそれぞれ独立であるが $A$ と $C$ は独立でない例を構成せよ．",
+      "full_tex": "\\statement{問}{（独立の非推移性）} 有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． $A$ と $B$，$B$ と $C$ がそれぞれ独立であるが $A$ と $C$ は独立でない例を構成せよ．",
       "source": {
         "path": "lectures/PRO1/04.tex",
-        "blob_sha": "2d9eeaa1b60ba625f2e3d532e47e06044708e4d9",
+        "blob_sha": "5f33a98eb68a80034b0235fe782a52f05bc11214",
         "first_line": 19,
         "last_line": 19
       },
@@ -1314,7 +1314,7 @@
       "full_tex": "\\statement{問}{（情報を加えた場合）} 上の公平な二ビットの例で $C$ によって条件付けた後，$A,B$ が独立であるか調べよ．",
       "source": {
         "path": "lectures/PRO1/04.tex",
-        "blob_sha": "2d9eeaa1b60ba625f2e3d532e47e06044708e4d9",
+        "blob_sha": "5f33a98eb68a80034b0235fe782a52f05bc11214",
         "first_line": 20,
         "last_line": 20
       },
@@ -1332,12 +1332,12 @@
       "environment": "statement",
       "title": "相互独立な事象の真偽列",
       "status": "revised_draft_pending_semantic_review",
-      "statement_tex": "相互独立な事象 $A_i$ ($1\\le i\\le n$) について $p_i=\\Pp(A_i)$ とおく．$J\\subset\\{1,\\ldots,n\\}$ のみに属する事象の確率は\n\\[\\Pp\\left(\\bigcap_{i\\in J} A_i\\cap\\bigcap_{i\\notin J} A_i^c\\right)=\\prod_{i\\in J}p_i\\prod_{i\\notin J}(1-p_i).\\]\n逆に全ての $J$ に対してこの式が成立すれば相互独立である．\n",
+      "statement_tex": "有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． 相互独立な事象 $A_i$ ($1\\le i\\le n$) について $p_i=\\Pp(A_i)$ とおく．$J\\subset\\{1,\\ldots,n\\}$ のみに属する事象の確率は\n\\[\\Pp\\left(\\bigcap_{i\\in J} A_i\\cap\\bigcap_{i\\notin J} A_i^c\\right)=\\prod_{i\\in J}p_i\\prod_{i\\notin J}(1-p_i).\\]\n逆に全ての $J$ に対してこの式が成立すれば相互独立である．\n",
       "proof_or_solution_tex": "余事象への置換を一つずつ行い，相互独立性が保存されることを第4回の独立性と条件付けの命題から得る．逆方向では $K$ を固定し，$K\\subset J$ となる全真偽列の確率を加える．$K$ 以外の各座標には $p_i+(1-p_i)=1$ が現れるため，共通部分の確率は $\\prod_{i\\in K}p_i$ となる．\\proofend",
-      "full_tex": "\\statement{命題}{（相互独立な事象の真偽列）} 相互独立な事象 $A_i$ ($1\\le i\\le n$) について $p_i=\\Pp(A_i)$ とおく．$J\\subset\\{1,\\ldots,n\\}$ のみに属する事象の確率は\n\\[\\Pp\\left(\\bigcap_{i\\in J} A_i\\cap\\bigcap_{i\\notin J} A_i^c\\right)=\\prod_{i\\in J}p_i\\prod_{i\\notin J}(1-p_i).\\]\n逆に全ての $J$ に対してこの式が成立すれば相互独立である．\n\\proofhead 余事象への置換を一つずつ行い，相互独立性が保存されることを第4回の独立性と条件付けの命題から得る．逆方向では $K$ を固定し，$K\\subset J$ となる全真偽列の確率を加える．$K$ 以外の各座標には $p_i+(1-p_i)=1$ が現れるため，共通部分の確率は $\\prod_{i\\in K}p_i$ となる．\\proofend",
+      "full_tex": "\\statement{命題}{（相互独立な事象の真偽列）} 有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． 相互独立な事象 $A_i$ ($1\\le i\\le n$) について $p_i=\\Pp(A_i)$ とおく．$J\\subset\\{1,\\ldots,n\\}$ のみに属する事象の確率は\n\\[\\Pp\\left(\\bigcap_{i\\in J} A_i\\cap\\bigcap_{i\\notin J} A_i^c\\right)=\\prod_{i\\in J}p_i\\prod_{i\\notin J}(1-p_i).\\]\n逆に全ての $J$ に対してこの式が成立すれば相互独立である．\n\\proofhead 余事象への置換を一つずつ行い，相互独立性が保存されることを第4回の独立性と条件付けの命題から得る．逆方向では $K$ を固定し，$K\\subset J$ となる全真偽列の確率を加える．$K$ 以外の各座標には $p_i+(1-p_i)=1$ が現れるため，共通部分の確率は $\\prod_{i\\in K}p_i$ となる．\\proofend",
       "source": {
         "path": "lectures/PRO1/04.tex",
-        "blob_sha": "2d9eeaa1b60ba625f2e3d532e47e06044708e4d9",
+        "blob_sha": "5f33a98eb68a80034b0235fe782a52f05bc11214",
         "first_line": 21,
         "last_line": 24
       },
@@ -1360,7 +1360,7 @@
       "full_tex": "\\statement{例題}{（独立な部品からなる系）} 独立な三部品の稼働確率をそれぞれ $p$ とし，二個以上が稼働すれば系が稼働するとする．\n\\solutionhead ちょうど二個が稼働する真偽列が三通り，三個が稼働する列が一通りある．従って稼働確率は $3p^2(1-p)+p^3$．これと $p$ の差は $p(1-p)(2p-1)$ である．冗長化が常に稼働確率を上げるとは限らず，$p>1/2$ のとき初めて改善する．",
       "source": {
         "path": "lectures/PRO1/04.tex",
-        "blob_sha": "2d9eeaa1b60ba625f2e3d532e47e06044708e4d9",
+        "blob_sha": "5f33a98eb68a80034b0235fe782a52f05bc11214",
         "first_line": 25,
         "last_line": 26
       },
@@ -1383,7 +1383,7 @@
       "full_tex": "\\statement{問}{（積の公式の部分族）} 三事象について，全体の積の等式は成立するが対独立でない例を構成せよ．",
       "source": {
         "path": "lectures/PRO1/04.tex",
-        "blob_sha": "2d9eeaa1b60ba625f2e3d532e47e06044708e4d9",
+        "blob_sha": "5f33a98eb68a80034b0235fe782a52f05bc11214",
         "first_line": 27,
         "last_line": 27
       },
@@ -1406,7 +1406,7 @@
       "full_tex": "\\statement{例題}{（試行全体を観測しない場合）} $n$ 回の独立な0--1試行について，成功数 $k$ だけを観測した場合の最初の一回の成功確率を考える．成功確率は共通の $p\\in(0,1)$ とする．\n\\solutionhead $k=0$ なら0である．$1\\le k\\le n$ なら，全ての成功位置集合の質量が $p^k(1-p)^{n-k}$ で一致するため，条件付き分布は $k$ 元部分集合の一様分布になる．最初の位置を含むものは $\\binom{n-1}{k-1}$ 個であるから，求める確率は\n\\[\\frac{\\binom{n-1}{k-1}}{\\binom nk}=\\frac kn.\\]\n元の各試行が独立でも，成功数を固定した後の各試行は一般に独立でない．例えば $n=2,k=1$ なら一回目の成功が二回目の失敗を強制する．",
       "source": {
         "path": "lectures/PRO1/04.tex",
-        "blob_sha": "2d9eeaa1b60ba625f2e3d532e47e06044708e4d9",
+        "blob_sha": "5f33a98eb68a80034b0235fe782a52f05bc11214",
         "first_line": 28,
         "last_line": 31
       },
@@ -1424,12 +1424,12 @@
       "environment": "statement",
       "title": "確率変数",
       "status": "revised_draft_pending_semantic_review",
-      "statement_tex": "有限確率空間 $\\Omega$ 上の実数値写像 $X:\\Omega\\to\\R$ を確率変数という．$\\{X\\in B\\}=X^{-1}(B)$ と略記する．$B$ は $\\R$ の任意の部分集合でよい．",
+      "statement_tex": "有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． 有限確率空間 $\\Omega$ 上の実数値写像 $X:\\Omega\\to\\R$ を確率変数という．$\\{X\\in B\\}=X^{-1}(B)$ と略記する．$B$ は $\\R$ の任意の部分集合でよい．",
       "proof_or_solution_tex": null,
-      "full_tex": "\\statement{定義}{（確率変数）} 有限確率空間 $\\Omega$ 上の実数値写像 $X:\\Omega\\to\\R$ を確率変数という．$\\{X\\in B\\}=X^{-1}(B)$ と略記する．$B$ は $\\R$ の任意の部分集合でよい．",
+      "full_tex": "\\statement{定義}{（確率変数）} 有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． 有限確率空間 $\\Omega$ 上の実数値写像 $X:\\Omega\\to\\R$ を確率変数という．$\\{X\\in B\\}=X^{-1}(B)$ と略記する．$B$ は $\\R$ の任意の部分集合でよい．",
       "source": {
         "path": "lectures/PRO1/05.tex",
-        "blob_sha": "e6ab01f3c9b48b7a1943e61d3d99009608b761e7",
+        "blob_sha": "bed423d8b97030f3e9dda29d24ae66b78a88cbed",
         "first_line": 3,
         "last_line": 3
       },
@@ -1447,12 +1447,12 @@
       "environment": "statement",
       "title": "分布",
       "status": "revised_draft_pending_semantic_review",
-      "statement_tex": "$X$ の値域 $S=X(\\Omega)$ 上の質量関数\n\\[p_X(x)=\\Pp(X=x)=\\sum_{\\omega:X(\\omega)=x}p(\\omega)\\]\nを $X$ の分布という．$x\\notin S$ では $p_X(x)=0$ とする．",
+      "statement_tex": "有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． 確率変数 $X:\\Omega\\to\\R$ をとる． $X$ の値域 $S=X(\\Omega)$ 上の質量関数\n\\[p_X(x)=\\Pp(X=x)=\\sum_{\\omega:X(\\omega)=x}p(\\omega)\\]\nを $X$ の分布という．$x\\notin S$ では $p_X(x)=0$ とする．",
       "proof_or_solution_tex": null,
-      "full_tex": "\\statement{定義}{（分布）} $X$ の値域 $S=X(\\Omega)$ 上の質量関数\n\\[p_X(x)=\\Pp(X=x)=\\sum_{\\omega:X(\\omega)=x}p(\\omega)\\]\nを $X$ の分布という．$x\\notin S$ では $p_X(x)=0$ とする．",
+      "full_tex": "\\statement{定義}{（分布）} 有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． 確率変数 $X:\\Omega\\to\\R$ をとる． $X$ の値域 $S=X(\\Omega)$ 上の質量関数\n\\[p_X(x)=\\Pp(X=x)=\\sum_{\\omega:X(\\omega)=x}p(\\omega)\\]\nを $X$ の分布という．$x\\notin S$ では $p_X(x)=0$ とする．",
       "source": {
         "path": "lectures/PRO1/05.tex",
-        "blob_sha": "e6ab01f3c9b48b7a1943e61d3d99009608b761e7",
+        "blob_sha": "bed423d8b97030f3e9dda29d24ae66b78a88cbed",
         "first_line": 4,
         "last_line": 6
       },
@@ -1470,12 +1470,12 @@
       "environment": "statement",
       "title": "像分布",
       "status": "revised_draft_pending_semantic_review",
-      "statement_tex": "$p_X$ は $S$ 上の質量関数であり，任意の $B\\subset\\R$ に対して $\\Pp(X\\in B)=\\sum_{x\\in S\\cap B}p_X(x)$．\n",
+      "statement_tex": "有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． 確率変数 $X:\\Omega\\to\\R$ をとる． $p_X$ は $S$ 上の質量関数であり，任意の $B\\subset\\R$ に対して $\\Pp(X\\in B)=\\sum_{x\\in S\\cap B}p_X(x)$．\n",
       "proof_or_solution_tex": "$X$ の逆像 $X^{-1}(\\{x\\})$ ($x\\in S$) は互いに素で全体を覆う．これらを足し合わせると全質量1を得る．同じ分割を $B$ に属する $x$ だけに制限すれば第二式を得る．\\proofend",
-      "full_tex": "\\statement{命題}{（像分布）} $p_X$ は $S$ 上の質量関数であり，任意の $B\\subset\\R$ に対して $\\Pp(X\\in B)=\\sum_{x\\in S\\cap B}p_X(x)$．\n\\proofhead $X$ の逆像 $X^{-1}(\\{x\\})$ ($x\\in S$) は互いに素で全体を覆う．これらを足し合わせると全質量1を得る．同じ分割を $B$ に属する $x$ だけに制限すれば第二式を得る．\\proofend",
+      "full_tex": "\\statement{命題}{（像分布）} 有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． 確率変数 $X:\\Omega\\to\\R$ をとる． $p_X$ は $S$ 上の質量関数であり，任意の $B\\subset\\R$ に対して $\\Pp(X\\in B)=\\sum_{x\\in S\\cap B}p_X(x)$．\n\\proofhead $X$ の逆像 $X^{-1}(\\{x\\})$ ($x\\in S$) は互いに素で全体を覆う．これらを足し合わせると全質量1を得る．同じ分割を $B$ に属する $x$ だけに制限すれば第二式を得る．\\proofend",
       "source": {
         "path": "lectures/PRO1/05.tex",
-        "blob_sha": "e6ab01f3c9b48b7a1943e61d3d99009608b761e7",
+        "blob_sha": "bed423d8b97030f3e9dda29d24ae66b78a88cbed",
         "first_line": 7,
         "last_line": 8
       },
@@ -1493,12 +1493,12 @@
       "environment": "statement",
       "title": "分布関数",
       "status": "revised_draft_pending_semantic_review",
-      "statement_tex": "$F_X(t)=\\Pp(X\\le t)$ を分布関数という．",
+      "statement_tex": "有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． 確率変数 $X:\\Omega\\to\\R$ をとる． $t\\in\\R$ とする． $F_X(t)=\\Pp(X\\le t)$ を分布関数という．",
       "proof_or_solution_tex": null,
-      "full_tex": "\\statement{定義}{（分布関数）} $F_X(t)=\\Pp(X\\le t)$ を分布関数という．",
+      "full_tex": "\\statement{定義}{（分布関数）} 有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． 確率変数 $X:\\Omega\\to\\R$ をとる． $t\\in\\R$ とする． $F_X(t)=\\Pp(X\\le t)$ を分布関数という．",
       "source": {
         "path": "lectures/PRO1/05.tex",
-        "blob_sha": "e6ab01f3c9b48b7a1943e61d3d99009608b761e7",
+        "blob_sha": "bed423d8b97030f3e9dda29d24ae66b78a88cbed",
         "first_line": 9,
         "last_line": 9
       },
@@ -1516,12 +1516,12 @@
       "environment": "statement",
       "title": "有限分布関数",
       "status": "revised_draft_pending_semantic_review",
-      "statement_tex": "$F_X$ は非減少，右連続で，両端極限は0と1である．各 $t$ について $\\Pp(X=t)=F_X(t)-F_X(t-)$，$a<b$ について $\\Pp(a<X\\le b)=F_X(b)-F_X(a)$ である．\n",
+      "statement_tex": "有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． 確率変数 $X:\\Omega\\to\\R$ をとる． $F_X$ は非減少，右連続で，両端極限は0と1である．各 $t$ について $\\Pp(X=t)=F_X(t)-F_X(t-)$，$a<b$ について $\\Pp(a<X\\le b)=F_X(b)-F_X(a)$ である．\n",
       "proof_or_solution_tex": "$F_X(t)=\\sum_{x\\le t}p_X(x)$ である．有限個の値の間では定数であり，各点では右側の値をとる．最小値未満で0，最大値以上で1となる．$t$ 以下と $t$ 未満の差に属するのは $t$ のみである．区間の式も二つの入れ子になった事象の差から従う．\\proofend",
-      "full_tex": "\\statement{命題}{（有限分布関数）} $F_X$ は非減少，右連続で，両端極限は0と1である．各 $t$ について $\\Pp(X=t)=F_X(t)-F_X(t-)$，$a<b$ について $\\Pp(a<X\\le b)=F_X(b)-F_X(a)$ である．\n\\proofhead $F_X(t)=\\sum_{x\\le t}p_X(x)$ である．有限個の値の間では定数であり，各点では右側の値をとる．最小値未満で0，最大値以上で1となる．$t$ 以下と $t$ 未満の差に属するのは $t$ のみである．区間の式も二つの入れ子になった事象の差から従う．\\proofend",
+      "full_tex": "\\statement{命題}{（有限分布関数）} 有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． 確率変数 $X:\\Omega\\to\\R$ をとる． $F_X$ は非減少，右連続で，両端極限は0と1である．各 $t$ について $\\Pp(X=t)=F_X(t)-F_X(t-)$，$a<b$ について $\\Pp(a<X\\le b)=F_X(b)-F_X(a)$ である．\n\\proofhead $F_X(t)=\\sum_{x\\le t}p_X(x)$ である．有限個の値の間では定数であり，各点では右側の値をとる．最小値未満で0，最大値以上で1となる．$t$ 以下と $t$ 未満の差に属するのは $t$ のみである．区間の式も二つの入れ子になった事象の差から従う．\\proofend",
       "source": {
         "path": "lectures/PRO1/05.tex",
-        "blob_sha": "e6ab01f3c9b48b7a1943e61d3d99009608b761e7",
+        "blob_sha": "bed423d8b97030f3e9dda29d24ae66b78a88cbed",
         "first_line": 10,
         "last_line": 11
       },
@@ -1539,12 +1539,12 @@
       "environment": "statement",
       "title": "同時分布と周辺分布",
       "status": "revised_draft_pending_semantic_review",
-      "statement_tex": "$X,Y$ の同時分布を $p_{X,Y}(x,y)=\\Pp(X=x,Y=y)$ とする．このとき\n\\[p_X(x)=\\sum_y p_{X,Y}(x,y),\\qquad p_Y(y)=\\sum_x p_{X,Y}(x,y)\\]\nである．これらを周辺分布という．等式は繊維の分割による．",
+      "statement_tex": "有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． 確率変数 $X,Y:\\Omega\\to\\R$ をとる． $X,Y$ の同時分布を $p_{X,Y}(x,y)=\\Pp(X=x,Y=y)$ とする．このとき\n\\[p_X(x)=\\sum_y p_{X,Y}(x,y),\\qquad p_Y(y)=\\sum_x p_{X,Y}(x,y)\\]\nである．これらを周辺分布という．等式は繊維の分割による．",
       "proof_or_solution_tex": null,
-      "full_tex": "\\statement{定義}{（同時分布と周辺分布）} $X,Y$ の同時分布を $p_{X,Y}(x,y)=\\Pp(X=x,Y=y)$ とする．このとき\n\\[p_X(x)=\\sum_y p_{X,Y}(x,y),\\qquad p_Y(y)=\\sum_x p_{X,Y}(x,y)\\]\nである．これらを周辺分布という．等式は繊維の分割による．",
+      "full_tex": "\\statement{定義}{（同時分布と周辺分布）} 有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． 確率変数 $X,Y:\\Omega\\to\\R$ をとる． $X,Y$ の同時分布を $p_{X,Y}(x,y)=\\Pp(X=x,Y=y)$ とする．このとき\n\\[p_X(x)=\\sum_y p_{X,Y}(x,y),\\qquad p_Y(y)=\\sum_x p_{X,Y}(x,y)\\]\nである．これらを周辺分布という．等式は繊維の分割による．",
       "source": {
         "path": "lectures/PRO1/05.tex",
-        "blob_sha": "e6ab01f3c9b48b7a1943e61d3d99009608b761e7",
+        "blob_sha": "bed423d8b97030f3e9dda29d24ae66b78a88cbed",
         "first_line": 12,
         "last_line": 14
       },
@@ -1562,12 +1562,12 @@
       "environment": "statement",
       "title": "独立な確率変数",
       "status": "revised_draft_pending_semantic_review",
-      "statement_tex": "有限確率変数 $X,Y$ の独立性を，すべての $B,C\\subset\\R$ に対して $\\{X\\in B\\},\\{Y\\in C\\}$ が独立であることと定める．これは全ての $x,y$ について $p_{X,Y}(x,y)=p_X(x)p_Y(y)$ が成立することと同値である．\n",
+      "statement_tex": "有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． 確率変数 $X,Y:\\Omega\\to\\R$ をとる． 有限確率変数 $X,Y$ の独立性を，すべての $B,C\\subset\\R$ に対して $\\{X\\in B\\},\\{Y\\in C\\}$ が独立であることと定める．これは全ての $x,y$ について $p_{X,Y}(x,y)=p_X(x)p_Y(y)$ が成立することと同値である．\n",
       "proof_or_solution_tex": "必要性は一点集合を選べばよい．逆に同時分布を $B\\times C$ 上で足すと二つの和の積になる．\\proofend",
-      "full_tex": "\\statement{命題}{（独立な確率変数）} 有限確率変数 $X,Y$ の独立性を，すべての $B,C\\subset\\R$ に対して $\\{X\\in B\\},\\{Y\\in C\\}$ が独立であることと定める．これは全ての $x,y$ について $p_{X,Y}(x,y)=p_X(x)p_Y(y)$ が成立することと同値である．\n\\proofhead 必要性は一点集合を選べばよい．逆に同時分布を $B\\times C$ 上で足すと二つの和の積になる．\\proofend",
+      "full_tex": "\\statement{命題}{（独立な確率変数）} 有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． 確率変数 $X,Y:\\Omega\\to\\R$ をとる． 有限確率変数 $X,Y$ の独立性を，すべての $B,C\\subset\\R$ に対して $\\{X\\in B\\},\\{Y\\in C\\}$ が独立であることと定める．これは全ての $x,y$ について $p_{X,Y}(x,y)=p_X(x)p_Y(y)$ が成立することと同値である．\n\\proofhead 必要性は一点集合を選べばよい．逆に同時分布を $B\\times C$ 上で足すと二つの和の積になる．\\proofend",
       "source": {
         "path": "lectures/PRO1/05.tex",
-        "blob_sha": "e6ab01f3c9b48b7a1943e61d3d99009608b761e7",
+        "blob_sha": "bed423d8b97030f3e9dda29d24ae66b78a88cbed",
         "first_line": 15,
         "last_line": 16
       },
@@ -1590,7 +1590,7 @@
       "full_tex": "\\statement{例題}{（最大値の分布）} 公平な二つの六面体さいころの目を $X,Y$ とし $M=\\max(X,Y)$ とする．\n\\solutionhead $\\{M\\le k\\}=\\{X\\le k,Y\\le k\\}$ だから $F_M(k)=k^2/36$ ($1\\le k\\le6$)．従って $\\Pp(M=k)=(2k-1)/36$．最大値が小さいという事象を先に考えると個々の点の質量を列挙せずに分布が得られる．",
       "source": {
         "path": "lectures/PRO1/05.tex",
-        "blob_sha": "e6ab01f3c9b48b7a1943e61d3d99009608b761e7",
+        "blob_sha": "bed423d8b97030f3e9dda29d24ae66b78a88cbed",
         "first_line": 17,
         "last_line": 18
       },
@@ -1613,7 +1613,7 @@
       "full_tex": "\\statement{例題}{（同じ分布と同じ写像）} $\\Omega=\\{0,1\\}$ の一様分布上で $X(\\omega)=\\omega$，$Y(\\omega)=1-\\omega$ とする．$X,Y$ の分布は同じだが写像は相異なる．また $\\Pp(X=Y)=0$ であり，独立ではない．分布が同じという情報だけでは同時分布は決まらない．",
       "source": {
         "path": "lectures/PRO1/05.tex",
-        "blob_sha": "e6ab01f3c9b48b7a1943e61d3d99009608b761e7",
+        "blob_sha": "bed423d8b97030f3e9dda29d24ae66b78a88cbed",
         "first_line": 19,
         "last_line": 19
       },
@@ -1636,7 +1636,7 @@
       "full_tex": "\\statement{問}{（分布の変換）} $X$ が $\\{-2,-1,0,1,2\\}$ 上の一様分布をもつとき $X^2$ と $|X|$ の分布を求めよ．",
       "source": {
         "path": "lectures/PRO1/05.tex",
-        "blob_sha": "e6ab01f3c9b48b7a1943e61d3d99009608b761e7",
+        "blob_sha": "bed423d8b97030f3e9dda29d24ae66b78a88cbed",
         "first_line": 20,
         "last_line": 20
       },
@@ -1659,7 +1659,7 @@
       "full_tex": "\\statement{問}{（周辺分布の非一意性）} 二つの公平な0--1変数について，独立の場合と常に等しい場合の同時分布を表にし，周辺分布が同じであることを確かめよ．",
       "source": {
         "path": "lectures/PRO1/05.tex",
-        "blob_sha": "e6ab01f3c9b48b7a1943e61d3d99009608b761e7",
+        "blob_sha": "bed423d8b97030f3e9dda29d24ae66b78a88cbed",
         "first_line": 21,
         "last_line": 21
       },
@@ -1682,7 +1682,7 @@
       "full_tex": "\\statement{問}{（分布関数からの復元）} 有限個の跳躍をもち，非減少，右連続，両端極限が0,1で，各跳躍点間で定数である関数は有限確率変数の分布関数であることを示せ．",
       "source": {
         "path": "lectures/PRO1/05.tex",
-        "blob_sha": "e6ab01f3c9b48b7a1943e61d3d99009608b761e7",
+        "blob_sha": "bed423d8b97030f3e9dda29d24ae66b78a88cbed",
         "first_line": 22,
         "last_line": 22
       },
@@ -1700,12 +1700,12 @@
       "environment": "statement",
       "title": "有限族の独立性",
       "status": "revised_draft_pending_semantic_review",
-      "statement_tex": "有限確率変数 $X_1,\\ldots,X_n$ は，任意の $B_i\\subset\\R$ について\n\\[\\Pp(X_1\\in B_1,\\ldots,X_n\\in B_n)=\\prod_{i=1}^n\\Pp(X_i\\in B_i)\\]\nが成り立つとき相互に独立であるという．一部の $B_i=\\R$ とすれば部分族の独立性が従う．",
+      "statement_tex": "有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． $n$ を正整数とする． 有限確率変数 $X_1,\\ldots,X_n$ は，任意の $B_i\\subset\\R$ について\n\\[\\Pp(X_1\\in B_1,\\ldots,X_n\\in B_n)=\\prod_{i=1}^n\\Pp(X_i\\in B_i)\\]\nが成り立つとき相互に独立であるという．一部の $B_i=\\R$ とすれば部分族の独立性が従う．",
       "proof_or_solution_tex": null,
-      "full_tex": "\\statement{定義}{（有限族の独立性）} 有限確率変数 $X_1,\\ldots,X_n$ は，任意の $B_i\\subset\\R$ について\n\\[\\Pp(X_1\\in B_1,\\ldots,X_n\\in B_n)=\\prod_{i=1}^n\\Pp(X_i\\in B_i)\\]\nが成り立つとき相互に独立であるという．一部の $B_i=\\R$ とすれば部分族の独立性が従う．",
+      "full_tex": "\\statement{定義}{（有限族の独立性）} 有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． $n$ を正整数とする． 有限確率変数 $X_1,\\ldots,X_n$ は，任意の $B_i\\subset\\R$ について\n\\[\\Pp(X_1\\in B_1,\\ldots,X_n\\in B_n)=\\prod_{i=1}^n\\Pp(X_i\\in B_i)\\]\nが成り立つとき相互に独立であるという．一部の $B_i=\\R$ とすれば部分族の独立性が従う．",
       "source": {
         "path": "lectures/PRO1/05.tex",
-        "blob_sha": "e6ab01f3c9b48b7a1943e61d3d99009608b761e7",
+        "blob_sha": "bed423d8b97030f3e9dda29d24ae66b78a88cbed",
         "first_line": 23,
         "last_line": 25
       },
@@ -1723,12 +1723,12 @@
       "environment": "statement",
       "title": "独立性の判定と写像による保存",
       "status": "revised_draft_pending_semantic_review",
-      "statement_tex": "有限族が相互に独立であることと同時質量が周辺質量の積であることは同値である．互いに素な添字集合 $I,J$ について，$U=g((X_i)_{i\\in I})$ と $V=h((X_j)_{j\\in J})$ は独立である．\n",
+      "statement_tex": "有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． $X_1,\\ldots,X_n$ を確率変数とする． 有限族が相互に独立であることと同時質量が周辺質量の積であることは同値である．互いに素な添字集合 $I,J$ について，$U=g((X_i)_{i\\in I})$ と $V=h((X_j)_{j\\in J})$ は独立である．\n",
       "proof_or_solution_tex": "一点集合で必要性を得る．逆は同時質量を直積上で加えて有限和を積に分解する．後半では $U=u,V=v$ に対応する添字ブロック内の値の組を集める．二つのブロックの条件は直積をなすため，その確率は各ブロックの確率の積となる．残りの座標については全質量1を掛けることになる．\\proofend",
-      "full_tex": "\\statement{命題}{（独立性の判定と写像による保存）} 有限族が相互に独立であることと同時質量が周辺質量の積であることは同値である．互いに素な添字集合 $I,J$ について，$U=g((X_i)_{i\\in I})$ と $V=h((X_j)_{j\\in J})$ は独立である．\n\\proofhead 一点集合で必要性を得る．逆は同時質量を直積上で加えて有限和を積に分解する．後半では $U=u,V=v$ に対応する添字ブロック内の値の組を集める．二つのブロックの条件は直積をなすため，その確率は各ブロックの確率の積となる．残りの座標については全質量1を掛けることになる．\\proofend",
+      "full_tex": "\\statement{命題}{（独立性の判定と写像による保存）} 有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． $X_1,\\ldots,X_n$ を確率変数とする． 有限族が相互に独立であることと同時質量が周辺質量の積であることは同値である．互いに素な添字集合 $I,J$ について，$U=g((X_i)_{i\\in I})$ と $V=h((X_j)_{j\\in J})$ は独立である．\n\\proofhead 一点集合で必要性を得る．逆は同時質量を直積上で加えて有限和を積に分解する．後半では $U=u,V=v$ に対応する添字ブロック内の値の組を集める．二つのブロックの条件は直積をなすため，その確率は各ブロックの確率の積となる．残りの座標については全質量1を掛けることになる．\\proofend",
       "source": {
         "path": "lectures/PRO1/05.tex",
-        "blob_sha": "e6ab01f3c9b48b7a1943e61d3d99009608b761e7",
+        "blob_sha": "bed423d8b97030f3e9dda29d24ae66b78a88cbed",
         "first_line": 26,
         "last_line": 27
       },
@@ -1751,7 +1751,7 @@
       "full_tex": "\\statement{例題}{（周辺分布だけからは決まらない量）} $X,Y$ がいずれも公平な0--1分布をもつとする．$r=\\Pp(X=1,Y=1)$ とすれば同時分布は\n\\[\\begin{array}{c|cc}&Y=0&Y=1\\\\\\hline X=0&r&1/2-r\\\\X=1&1/2-r&r\\end{array}\\qquad(0\\le r\\le1/2).\\]\n従って $\\Pp(X=Y)=2r$ は0から1まで変化する．独立の場合だけ $r=1/4$ である．一つの変数の分布と複数の変数の結び付きとを区別する必要がある．",
       "source": {
         "path": "lectures/PRO1/05.tex",
-        "blob_sha": "e6ab01f3c9b48b7a1943e61d3d99009608b761e7",
+        "blob_sha": "bed423d8b97030f3e9dda29d24ae66b78a88cbed",
         "first_line": 28,
         "last_line": 30
       },
@@ -1774,7 +1774,7 @@
       "full_tex": "\\statement{問}{（分布関数の合成）} 独立な有限確率変数 $X_1,\\ldots,X_n$ に対し，最大値の分布関数及び最小値の尾確率を各分布関数で表せ．",
       "source": {
         "path": "lectures/PRO1/05.tex",
-        "blob_sha": "e6ab01f3c9b48b7a1943e61d3d99009608b761e7",
+        "blob_sha": "bed423d8b97030f3e9dda29d24ae66b78a88cbed",
         "first_line": 31,
         "last_line": 31
       },
@@ -1797,7 +1797,7 @@
       "full_tex": "\\statement{例題}{（同時分布と条件付き分布）} 二変数 $X,Y\\in\\{0,1\\}$ の同時質量を $p_{00}=1/2,p_{01}=1/8,p_{10}=1/8,p_{11}=1/4$ とする．$Y$ の周辺分布と $X$ を観測した場合の $Y$ の分布を求める．\n\\solutionhead $\\Pp(Y=1)=3/8$ である．また\n\\[\\Pp(Y=1\\mid X=0)=\\frac{1/8}{5/8}=\\frac15,\\qquad \\Pp(Y=1\\mid X=1)=\\frac{1/4}{3/8}=\\frac23.\\]\n周辺分布は条件付き分布を $X$ の質量で加重平均したものになり，$\\frac58\\cdot\\frac15+\\frac38\\cdot\\frac23=3/8$ である．逆に $X$ の周辺質量と，各正質量の値に対する $Y$ の条件付き質量が与えられれば，乗法公式により同時分布が一意に決まる．",
       "source": {
         "path": "lectures/PRO1/05.tex",
-        "blob_sha": "e6ab01f3c9b48b7a1943e61d3d99009608b761e7",
+        "blob_sha": "bed423d8b97030f3e9dda29d24ae66b78a88cbed",
         "first_line": 32,
         "last_line": 35
       },
@@ -1815,12 +1815,12 @@
       "environment": "statement",
       "title": "期待値",
       "status": "revised_draft_pending_semantic_review",
-      "statement_tex": "有限確率空間上の実数値確率変数 $X$ に対して\n\\[\\E X=\\sum_{\\omega\\in\\Omega}X(\\omega)p(\\omega)\\]\nと定める．これは標本点ごとの値の加重平均であって，最も確率の大きい値とは異なる．",
+      "statement_tex": "有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． 有限確率空間上の実数値確率変数 $X$ に対して\n\\[\\E X=\\sum_{\\omega\\in\\Omega}X(\\omega)p(\\omega)\\]\nと定める．これは標本点ごとの値の加重平均であって，最も確率の大きい値とは異なる．",
       "proof_or_solution_tex": null,
-      "full_tex": "\\statement{定義}{（期待値）} 有限確率空間上の実数値確率変数 $X$ に対して\n\\[\\E X=\\sum_{\\omega\\in\\Omega}X(\\omega)p(\\omega)\\]\nと定める．これは標本点ごとの値の加重平均であって，最も確率の大きい値とは異なる．",
+      "full_tex": "\\statement{定義}{（期待値）} 有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． 有限確率空間上の実数値確率変数 $X$ に対して\n\\[\\E X=\\sum_{\\omega\\in\\Omega}X(\\omega)p(\\omega)\\]\nと定める．これは標本点ごとの値の加重平均であって，最も確率の大きい値とは異なる．",
       "source": {
         "path": "lectures/PRO1/06.tex",
-        "blob_sha": "2f054bd5432ca42f321ba7ff06c4e1f6ec1d3e18",
+        "blob_sha": "7db16b1f5837cd2c357da25d9e11c9cec062e6af",
         "first_line": 3,
         "last_line": 5
       },
@@ -1838,12 +1838,12 @@
       "environment": "statement",
       "title": "期待値の線形性と順序",
       "status": "revised_draft_pending_semantic_review",
-      "statement_tex": "$\\E(aX+bY)=a\\E X+b\\E Y$，$\\E c=c$．$X\\le Y$（各標本点で）ならば $\\E X\\le\\E Y$．\n",
+      "statement_tex": "有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． 確率変数 $X,Y:\\Omega\\to\\R$ をとる． $a,b\\in\\R$ とする． $\\E(aX+bY)=a\\E X+b\\E Y$，$\\E c=c$．$X\\le Y$（各標本点で）ならば $\\E X\\le\\E Y$．\n",
       "proof_or_solution_tex": "線形性は有限和の分配律，定数の式は質量の総和1，順序は $p\\ge0$ による．特に $\\min X\\le\\E X\\le\\max X$ である．\\proofend",
-      "full_tex": "\\statement{命題}{（期待値の線形性と順序）} $\\E(aX+bY)=a\\E X+b\\E Y$，$\\E c=c$．$X\\le Y$（各標本点で）ならば $\\E X\\le\\E Y$．\n\\proofhead 線形性は有限和の分配律，定数の式は質量の総和1，順序は $p\\ge0$ による．特に $\\min X\\le\\E X\\le\\max X$ である．\\proofend",
+      "full_tex": "\\statement{命題}{（期待値の線形性と順序）} 有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． 確率変数 $X,Y:\\Omega\\to\\R$ をとる． $a,b\\in\\R$ とする． $\\E(aX+bY)=a\\E X+b\\E Y$，$\\E c=c$．$X\\le Y$（各標本点で）ならば $\\E X\\le\\E Y$．\n\\proofhead 線形性は有限和の分配律，定数の式は質量の総和1，順序は $p\\ge0$ による．特に $\\min X\\le\\E X\\le\\max X$ である．\\proofend",
       "source": {
         "path": "lectures/PRO1/06.tex",
-        "blob_sha": "2f054bd5432ca42f321ba7ff06c4e1f6ec1d3e18",
+        "blob_sha": "7db16b1f5837cd2c357da25d9e11c9cec062e6af",
         "first_line": 6,
         "last_line": 7
       },
@@ -1861,12 +1861,12 @@
       "environment": "statement",
       "title": "分布による表示",
       "status": "revised_draft_pending_semantic_review",
-      "statement_tex": "任意の実数値関数 $g$ について $\\E g(X)=\\sum_{x\\in X(\\Omega)}g(x)p_X(x)$．\n",
+      "statement_tex": "有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． 確率変数 $X:\\Omega\\to\\R$ をとる． $g:\\R\\to\\R$ とする． 任意の実数値関数 $g$ について $\\E g(X)=\\sum_{x\\in X(\\Omega)}g(x)p_X(x)$．\n",
       "proof_or_solution_tex": "標本空間を $X$ の値ごとに分割すると，繊維上で $g(X)$ は定数 $g(x)$ である．従って各繊維上の和は $g(x)p_X(x)$ に等しい．\\proofend",
-      "full_tex": "\\statement{命題}{（分布による表示）} 任意の実数値関数 $g$ について $\\E g(X)=\\sum_{x\\in X(\\Omega)}g(x)p_X(x)$．\n\\proofhead 標本空間を $X$ の値ごとに分割すると，繊維上で $g(X)$ は定数 $g(x)$ である．従って各繊維上の和は $g(x)p_X(x)$ に等しい．\\proofend",
+      "full_tex": "\\statement{命題}{（分布による表示）} 有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． 確率変数 $X:\\Omega\\to\\R$ をとる． $g:\\R\\to\\R$ とする． 任意の実数値関数 $g$ について $\\E g(X)=\\sum_{x\\in X(\\Omega)}g(x)p_X(x)$．\n\\proofhead 標本空間を $X$ の値ごとに分割すると，繊維上で $g(X)$ は定数 $g(x)$ である．従って各繊維上の和は $g(x)p_X(x)$ に等しい．\\proofend",
       "source": {
         "path": "lectures/PRO1/06.tex",
-        "blob_sha": "2f054bd5432ca42f321ba7ff06c4e1f6ec1d3e18",
+        "blob_sha": "7db16b1f5837cd2c357da25d9e11c9cec062e6af",
         "first_line": 8,
         "last_line": 9
       },
@@ -1884,12 +1884,12 @@
       "environment": "statement",
       "title": "指示関数",
       "status": "revised_draft_pending_semantic_review",
-      "statement_tex": "事象 $A$ に対し $\\ind_A(\\omega)=1$ ($\\omega\\in A$)，$0$ ($\\omega\\notin A$) と定める．$\\E\\ind_A=\\Pp(A)$．また $\\ind_{A\\cap B}=\\ind_A\\ind_B$ である．",
+      "statement_tex": "有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． $A$ を事象とする． 事象 $A$ に対し $\\ind_A(\\omega)=1$ ($\\omega\\in A$)，$0$ ($\\omega\\notin A$) と定める．$\\E\\ind_A=\\Pp(A)$．また $\\ind_{A\\cap B}=\\ind_A\\ind_B$ である．",
       "proof_or_solution_tex": null,
-      "full_tex": "\\statement{定義}{（指示関数）} 事象 $A$ に対し $\\ind_A(\\omega)=1$ ($\\omega\\in A$)，$0$ ($\\omega\\notin A$) と定める．$\\E\\ind_A=\\Pp(A)$．また $\\ind_{A\\cap B}=\\ind_A\\ind_B$ である．",
+      "full_tex": "\\statement{定義}{（指示関数）} 有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． $A$ を事象とする． 事象 $A$ に対し $\\ind_A(\\omega)=1$ ($\\omega\\in A$)，$0$ ($\\omega\\notin A$) と定める．$\\E\\ind_A=\\Pp(A)$．また $\\ind_{A\\cap B}=\\ind_A\\ind_B$ である．",
       "source": {
         "path": "lectures/PRO1/06.tex",
-        "blob_sha": "2f054bd5432ca42f321ba7ff06c4e1f6ec1d3e18",
+        "blob_sha": "7db16b1f5837cd2c357da25d9e11c9cec062e6af",
         "first_line": 10,
         "last_line": 10
       },
@@ -1907,12 +1907,12 @@
       "environment": "statement",
       "title": "個数の期待値",
       "status": "revised_draft_pending_semantic_review",
-      "statement_tex": "$N=\\sum_{i=1}^n\\ind_{A_i}$ とすれば $\\E N=\\sum_i\\Pp(A_i)$．独立性は仮定しない．\n",
+      "statement_tex": "有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． $A_1,\\ldots,A_n$ を事象とする． $N=\\sum_{i=1}^n\\ind_{A_i}$ とすれば $\\E N=\\sum_i\\Pp(A_i)$．独立性は仮定しない．\n",
       "proof_or_solution_tex": "線形性と指示関数の期待値を用いる．\\proofend",
-      "full_tex": "\\statement{命題}{（個数の期待値）} $N=\\sum_{i=1}^n\\ind_{A_i}$ とすれば $\\E N=\\sum_i\\Pp(A_i)$．独立性は仮定しない．\n\\proofhead 線形性と指示関数の期待値を用いる．\\proofend",
+      "full_tex": "\\statement{命題}{（個数の期待値）} 有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． $A_1,\\ldots,A_n$ を事象とする． $N=\\sum_{i=1}^n\\ind_{A_i}$ とすれば $\\E N=\\sum_i\\Pp(A_i)$．独立性は仮定しない．\n\\proofhead 線形性と指示関数の期待値を用いる．\\proofend",
       "source": {
         "path": "lectures/PRO1/06.tex",
-        "blob_sha": "2f054bd5432ca42f321ba7ff06c4e1f6ec1d3e18",
+        "blob_sha": "7db16b1f5837cd2c357da25d9e11c9cec062e6af",
         "first_line": 11,
         "last_line": 12
       },
@@ -1930,12 +1930,12 @@
       "environment": "statement",
       "title": "条件付き期待値",
       "status": "revised_draft_pending_semantic_review",
-      "statement_tex": "$\\Pp(A)>0$ のとき $\\E[X\\mid A]=\\E(X\\ind_A)/\\Pp(A)$ と定める．これは条件付き確率空間上の期待値である．",
+      "statement_tex": "有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． 確率変数 $X:\\Omega\\to\\R$ をとる． $\\Pp(A)>0$ を満たす事象 $A$ をとる． $\\Pp(A)>0$ のとき $\\E[X\\mid A]=\\E(X\\ind_A)/\\Pp(A)$ と定める．これは条件付き確率空間上の期待値である．",
       "proof_or_solution_tex": null,
-      "full_tex": "\\statement{定義}{（条件付き期待値）} $\\Pp(A)>0$ のとき $\\E[X\\mid A]=\\E(X\\ind_A)/\\Pp(A)$ と定める．これは条件付き確率空間上の期待値である．",
+      "full_tex": "\\statement{定義}{（条件付き期待値）} 有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． 確率変数 $X:\\Omega\\to\\R$ をとる． $\\Pp(A)>0$ を満たす事象 $A$ をとる． $\\Pp(A)>0$ のとき $\\E[X\\mid A]=\\E(X\\ind_A)/\\Pp(A)$ と定める．これは条件付き確率空間上の期待値である．",
       "source": {
         "path": "lectures/PRO1/06.tex",
-        "blob_sha": "2f054bd5432ca42f321ba7ff06c4e1f6ec1d3e18",
+        "blob_sha": "7db16b1f5837cd2c357da25d9e11c9cec062e6af",
         "first_line": 13,
         "last_line": 13
       },
@@ -1953,12 +1953,12 @@
       "environment": "statement",
       "title": "全期待値の公式",
       "status": "revised_draft_pending_semantic_review",
-      "statement_tex": "$A_i$ が有限分割なら，正確率の部分について\n\\[\\E X=\\sum_{i:\\Pp(A_i)>0}\\Pp(A_i)\\E[X\\mid A_i].\\]\n",
+      "statement_tex": "有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． 確率変数 $X:\\Omega\\to\\R$ をとる． $A_i$ が有限分割なら，正確率の部分について\n\\[\\E X=\\sum_{i:\\Pp(A_i)>0}\\Pp(A_i)\\E[X\\mid A_i].\\]\n",
       "proof_or_solution_tex": "$X=\\sum_i X\\ind_{A_i}$ である．線形性を用い，零確率の部分ではすべての点の質量が0なので寄与がない．\\proofend",
-      "full_tex": "\\statement{定理}{（全期待値の公式）} $A_i$ が有限分割なら，正確率の部分について\n\\[\\E X=\\sum_{i:\\Pp(A_i)>0}\\Pp(A_i)\\E[X\\mid A_i].\\]\n\\proofhead $X=\\sum_i X\\ind_{A_i}$ である．線形性を用い，零確率の部分ではすべての点の質量が0なので寄与がない．\\proofend",
+      "full_tex": "\\statement{定理}{（全期待値の公式）} 有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． 確率変数 $X:\\Omega\\to\\R$ をとる． $A_i$ が有限分割なら，正確率の部分について\n\\[\\E X=\\sum_{i:\\Pp(A_i)>0}\\Pp(A_i)\\E[X\\mid A_i].\\]\n\\proofhead $X=\\sum_i X\\ind_{A_i}$ である．線形性を用い，零確率の部分ではすべての点の質量が0なので寄与がない．\\proofend",
       "source": {
         "path": "lectures/PRO1/06.tex",
-        "blob_sha": "2f054bd5432ca42f321ba7ff06c4e1f6ec1d3e18",
+        "blob_sha": "7db16b1f5837cd2c357da25d9e11c9cec062e6af",
         "first_line": 14,
         "last_line": 16
       },
@@ -1981,7 +1981,7 @@
       "full_tex": "\\statement{例題}{（固定点の平均）} $n$ 元集合の順列を一様に選び，固定点の個数を $N$ とする．$\\E N$ を求める．\n\\solutionhead $A_i$ を第 $i$ 元が固定される事象とすると $\\Pp(A_i)=(n-1)!/n!=1/n$．従って $\\E N=n\\cdot1/n=1$．固定点の個数の分布全体は不要である．",
       "source": {
         "path": "lectures/PRO1/06.tex",
-        "blob_sha": "2f054bd5432ca42f321ba7ff06c4e1f6ec1d3e18",
+        "blob_sha": "7db16b1f5837cd2c357da25d9e11c9cec062e6af",
         "first_line": 17,
         "last_line": 18
       },
@@ -1999,12 +1999,12 @@
       "environment": "statement",
       "title": "情報の関数としての期待値",
       "status": "revised_draft_pending_semantic_review",
-      "statement_tex": "有限分割 $A_1,\\ldots,A_n$ に対し，$Y(\\omega)=\\E[X\\mid A_i]$ ($\\omega\\in A_i,\\Pp(A_i)>0$)，零確率の部分では0とする．このとき各分割片 $A_i$ で $\\E(Y\\ind_{A_i})=\\E(X\\ind_{A_i})$ であり，$\\E Y=\\E X$ である．\n",
+      "statement_tex": "有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． 確率変数 $X:\\Omega\\to\\R$ をとる． 有限分割 $A_1,\\ldots,A_n$ に対し，$Y(\\omega)=\\E[X\\mid A_i]$ ($\\omega\\in A_i,\\Pp(A_i)>0$)，零確率の部分では0とする．このとき各分割片 $A_i$ で $\\E(Y\\ind_{A_i})=\\E(X\\ind_{A_i})$ であり，$\\E Y=\\E X$ である．\n",
       "proof_or_solution_tex": "左辺は $Y$ が $A_i$ 上で一定だから，正確率なら $\\E[X\\mid A_i]\\Pp(A_i)$，零確率なら0．分割片全体を足すと第二式が出る．これが後の条件付き期待値の基礎となる．",
-      "full_tex": "\\statement{例題}{（情報の関数としての期待値）} 有限分割 $A_1,\\ldots,A_n$ に対し，$Y(\\omega)=\\E[X\\mid A_i]$ ($\\omega\\in A_i,\\Pp(A_i)>0$)，零確率の部分では0とする．このとき各分割片 $A_i$ で $\\E(Y\\ind_{A_i})=\\E(X\\ind_{A_i})$ であり，$\\E Y=\\E X$ である．\n\\solutionhead 左辺は $Y$ が $A_i$ 上で一定だから，正確率なら $\\E[X\\mid A_i]\\Pp(A_i)$，零確率なら0．分割片全体を足すと第二式が出る．これが後の条件付き期待値の基礎となる．",
+      "full_tex": "\\statement{例題}{（情報の関数としての期待値）} 有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． 確率変数 $X:\\Omega\\to\\R$ をとる． 有限分割 $A_1,\\ldots,A_n$ に対し，$Y(\\omega)=\\E[X\\mid A_i]$ ($\\omega\\in A_i,\\Pp(A_i)>0$)，零確率の部分では0とする．このとき各分割片 $A_i$ で $\\E(Y\\ind_{A_i})=\\E(X\\ind_{A_i})$ であり，$\\E Y=\\E X$ である．\n\\solutionhead 左辺は $Y$ が $A_i$ 上で一定だから，正確率なら $\\E[X\\mid A_i]\\Pp(A_i)$，零確率なら0．分割片全体を足すと第二式が出る．これが後の条件付き期待値の基礎となる．",
       "source": {
         "path": "lectures/PRO1/06.tex",
-        "blob_sha": "2f054bd5432ca42f321ba7ff06c4e1f6ec1d3e18",
+        "blob_sha": "7db16b1f5837cd2c357da25d9e11c9cec062e6af",
         "first_line": 19,
         "last_line": 20
       },
@@ -2027,7 +2027,7 @@
       "full_tex": "\\statement{問}{（異なる期待値）} $X$ が1,2,5をそれぞれ確率 $1/2,1/4,1/4$ でとるとき $\\E X$，$\\E X^2$，$(\\E X)^2$ を求めよ．",
       "source": {
         "path": "lectures/PRO1/06.tex",
-        "blob_sha": "2f054bd5432ca42f321ba7ff06c4e1f6ec1d3e18",
+        "blob_sha": "7db16b1f5837cd2c357da25d9e11c9cec062e6af",
         "first_line": 21,
         "last_line": 21
       },
@@ -2050,7 +2050,7 @@
       "full_tex": "\\statement{問}{（抽出の平均）} $N$ 個中 $M$ 個に印のある球から $n$ 個を非復元抽出する．指示関数を用いて印の個数の期待値が $nM/N$ であることを示せ．",
       "source": {
         "path": "lectures/PRO1/06.tex",
-        "blob_sha": "2f054bd5432ca42f321ba7ff06c4e1f6ec1d3e18",
+        "blob_sha": "7db16b1f5837cd2c357da25d9e11c9cec062e6af",
         "first_line": 22,
         "last_line": 22
       },
@@ -2068,12 +2068,12 @@
       "environment": "statement",
       "title": "零平均",
       "status": "revised_draft_pending_semantic_review",
-      "statement_tex": "$X\\ge0$ かつ $\\E X=0$ ならば $\\Pp(X=0)=1$ であることを示せ．$X=0$ がすべての標本点で成り立つとは限らない例も挙げよ．",
+      "statement_tex": "有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． 確率変数 $X:\\Omega\\to\\R$ をとる． $X\\ge0$ かつ $\\E X=0$ ならば $\\Pp(X=0)=1$ であることを示せ．$X=0$ がすべての標本点で成り立つとは限らない例も挙げよ．",
       "proof_or_solution_tex": null,
-      "full_tex": "\\statement{問}{（零平均）} $X\\ge0$ かつ $\\E X=0$ ならば $\\Pp(X=0)=1$ であることを示せ．$X=0$ がすべての標本点で成り立つとは限らない例も挙げよ．",
+      "full_tex": "\\statement{問}{（零平均）} 有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． 確率変数 $X:\\Omega\\to\\R$ をとる． $X\\ge0$ かつ $\\E X=0$ ならば $\\Pp(X=0)=1$ であることを示せ．$X=0$ がすべての標本点で成り立つとは限らない例も挙げよ．",
       "source": {
         "path": "lectures/PRO1/06.tex",
-        "blob_sha": "2f054bd5432ca42f321ba7ff06c4e1f6ec1d3e18",
+        "blob_sha": "7db16b1f5837cd2c357da25d9e11c9cec062e6af",
         "first_line": 23,
         "last_line": 23
       },
@@ -2091,12 +2091,12 @@
       "environment": "statement",
       "title": "分割による条件付き平均の特徴づけ",
       "status": "revised_draft_pending_semantic_review",
-      "statement_tex": "分割 $A_1,\\ldots,A_r$ に対して上の例題の $Y$ を考える．各 $A_i$ 上で一定な変数 $Z$ が全ての $i$ について $\\E(Z\\ind_{A_i})=\\E(X\\ind_{A_i})$ を満たすなら，$\\Pp(Y=Z)=1$ である．また分割片上で一定な任意の $W$ について $\\E(WY)=\\E(WX)$．\n",
+      "statement_tex": "有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． $X,Y$ を確率変数，$a,b\\in\\R$ とする． 分割 $A_1,\\ldots,A_r$ に対して上の例題の $Y$ を考える．各 $A_i$ 上で一定な変数 $Z$ が全ての $i$ について $\\E(Z\\ind_{A_i})=\\E(X\\ind_{A_i})$ を満たすなら，$\\Pp(Y=Z)=1$ である．また分割片上で一定な任意の $W$ について $\\E(WY)=\\E(WX)$．\n",
       "proof_or_solution_tex": "$\\Pp(A_i)>0$ のとき $Z$ のその片上の値は $\\E(X\\ind_{A_i})/\\Pp(A_i)$ に強制される．他の分割片の和は零確率である．後半は $W=\\sum_i w_i\\ind_{A_i}$ と書き，線形性を用いればよい．\\proofend",
-      "full_tex": "\\statement{命題}{（分割による条件付き平均の特徴づけ）} 分割 $A_1,\\ldots,A_r$ に対して上の例題の $Y$ を考える．各 $A_i$ 上で一定な変数 $Z$ が全ての $i$ について $\\E(Z\\ind_{A_i})=\\E(X\\ind_{A_i})$ を満たすなら，$\\Pp(Y=Z)=1$ である．また分割片上で一定な任意の $W$ について $\\E(WY)=\\E(WX)$．\n\\proofhead $\\Pp(A_i)>0$ のとき $Z$ のその片上の値は $\\E(X\\ind_{A_i})/\\Pp(A_i)$ に強制される．他の分割片の和は零確率である．後半は $W=\\sum_i w_i\\ind_{A_i}$ と書き，線形性を用いればよい．\\proofend",
+      "full_tex": "\\statement{命題}{（分割による条件付き平均の特徴づけ）} 有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． $X,Y$ を確率変数，$a,b\\in\\R$ とする． 分割 $A_1,\\ldots,A_r$ に対して上の例題の $Y$ を考える．各 $A_i$ 上で一定な変数 $Z$ が全ての $i$ について $\\E(Z\\ind_{A_i})=\\E(X\\ind_{A_i})$ を満たすなら，$\\Pp(Y=Z)=1$ である．また分割片上で一定な任意の $W$ について $\\E(WY)=\\E(WX)$．\n\\proofhead $\\Pp(A_i)>0$ のとき $Z$ のその片上の値は $\\E(X\\ind_{A_i})/\\Pp(A_i)$ に強制される．他の分割片の和は零確率である．後半は $W=\\sum_i w_i\\ind_{A_i}$ と書き，線形性を用いればよい．\\proofend",
       "source": {
         "path": "lectures/PRO1/06.tex",
-        "blob_sha": "2f054bd5432ca42f321ba7ff06c4e1f6ec1d3e18",
+        "blob_sha": "7db16b1f5837cd2c357da25d9e11c9cec062e6af",
         "first_line": 24,
         "last_line": 25
       },
@@ -2119,7 +2119,7 @@
       "full_tex": "\\statement{例題}{（逐次観測の平均）} 公平なコインを二回投げ，表の回数を $X$ とする．第一回の結果のみ観測したときの条件付き平均を $Y$ とする．\n\\solutionhead 第一回が表なら $X$ は1,2を等確率でとるため $Y=3/2$，裏なら $X$ は0,1を等確率でとるため $Y=1/2$．従って $\\E Y=1=\\E X$．条件付き平均は観測する前には一つの確率変数であり，観測結果が決まって初めて一つの数値になる．",
       "source": {
         "path": "lectures/PRO1/06.tex",
-        "blob_sha": "2f054bd5432ca42f321ba7ff06c4e1f6ec1d3e18",
+        "blob_sha": "7db16b1f5837cd2c357da25d9e11c9cec062e6af",
         "first_line": 26,
         "last_line": 27
       },
@@ -2142,7 +2142,7 @@
       "full_tex": "\\statement{問}{（粗い情報と細かい情報）} 分割 $(B_j)$ が分割 $(A_i)$ の細分であるとする．まず $(B_j)$ による条件付き平均を作り，それを $(A_i)$ で再び平均すれば，最初から $(A_i)$ で条件付き平均を作った結果と確率1で一致することを示せ．",
       "source": {
         "path": "lectures/PRO1/06.tex",
-        "blob_sha": "2f054bd5432ca42f321ba7ff06c4e1f6ec1d3e18",
+        "blob_sha": "7db16b1f5837cd2c357da25d9e11c9cec062e6af",
         "first_line": 28,
         "last_line": 28
       },
@@ -2165,7 +2165,7 @@
       "full_tex": "\\statement{例題}{（重み付き平均の二つの計算法）} 一様な $n$ 元集合の順列を選ぶとき，隣接する位置 $i,i+1$ で値が昇順である箇所の個数を $U$ とする．\n\\solutionhead 二つの位置を入れ替える写像は順列全体の全単射であり，昇順となる順列と降順となる順列とを交換する．各位置の昇順の確率は従って $1/2$ である．指示関数により $U$ は $n-1$ 個の変数の和だから $\\E U=(n-1)/2$．これらの指示関数は隣接する場合には一般に独立でない．例えば三位置が連続して昇順となる確率は $1/6$ であり，$(1/2)^2$ とは異なる．平均の計算には独立性を仮定する必要がない．",
       "source": {
         "path": "lectures/PRO1/06.tex",
-        "blob_sha": "2f054bd5432ca42f321ba7ff06c4e1f6ec1d3e18",
+        "blob_sha": "7db16b1f5837cd2c357da25d9e11c9cec062e6af",
         "first_line": 29,
         "last_line": 30
       },
@@ -2183,12 +2183,12 @@
       "environment": "statement",
       "title": "分散・共分散",
       "status": "revised_draft_pending_semantic_review",
-      "statement_tex": "有限確率変数について\n\\[\\Var X=\\E[(X-\\E X)^2],\\qquad \\Cov(X,Y)=\\E[(X-\\E X)(Y-\\E Y)]\\]\nと定める．$\\sqrt{\\Var X}$ を標準偏差という．",
+      "statement_tex": "有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． 確率変数 $X,Y:\\Omega\\to\\R$ をとる． 有限確率変数について\n\\[\\Var X=\\E[(X-\\E X)^2],\\qquad \\Cov(X,Y)=\\E[(X-\\E X)(Y-\\E Y)]\\]\nと定める．$\\sqrt{\\Var X}$ を標準偏差という．",
       "proof_or_solution_tex": null,
-      "full_tex": "\\statement{定義}{（分散・共分散）} 有限確率変数について\n\\[\\Var X=\\E[(X-\\E X)^2],\\qquad \\Cov(X,Y)=\\E[(X-\\E X)(Y-\\E Y)]\\]\nと定める．$\\sqrt{\\Var X}$ を標準偏差という．",
+      "full_tex": "\\statement{定義}{（分散・共分散）} 有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． 確率変数 $X,Y:\\Omega\\to\\R$ をとる． 有限確率変数について\n\\[\\Var X=\\E[(X-\\E X)^2],\\qquad \\Cov(X,Y)=\\E[(X-\\E X)(Y-\\E Y)]\\]\nと定める．$\\sqrt{\\Var X}$ を標準偏差という．",
       "source": {
         "path": "lectures/PRO1/07.tex",
-        "blob_sha": "079297ee3521dea531ac470dd16761cb037f556d",
+        "blob_sha": "a44105199c9ee80977845693355077df9fdb1602",
         "first_line": 3,
         "last_line": 5
       },
@@ -2206,12 +2206,12 @@
       "environment": "statement",
       "title": "展開公式",
       "status": "revised_draft_pending_semantic_review",
-      "statement_tex": "$\\Var X=\\E X^2-(\\E X)^2\\ge0$，$\\Cov(X,Y)=\\E(XY)-\\E X\\E Y$．$\\Var(aX+b)=a^2\\Var X$．\n",
+      "statement_tex": "有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． 確率変数 $X,Y:\\Omega\\to\\R$ をとる． $a,b\\in\\R$ とする． $\\Var X=\\E X^2-(\\E X)^2\\ge0$，$\\Cov(X,Y)=\\E(XY)-\\E X\\E Y$．$\\Var(aX+b)=a^2\\Var X$．\n",
       "proof_or_solution_tex": "二乗と積を展開し期待値の線形性及び定数の期待値を用いる．最後は $aX+b-\\E(aX+b)=a(X-\\E X)$ から従う．\\proofend",
-      "full_tex": "\\statement{命題}{（展開公式）} $\\Var X=\\E X^2-(\\E X)^2\\ge0$，$\\Cov(X,Y)=\\E(XY)-\\E X\\E Y$．$\\Var(aX+b)=a^2\\Var X$．\n\\proofhead 二乗と積を展開し期待値の線形性及び定数の期待値を用いる．最後は $aX+b-\\E(aX+b)=a(X-\\E X)$ から従う．\\proofend",
+      "full_tex": "\\statement{命題}{（展開公式）} 有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． 確率変数 $X,Y:\\Omega\\to\\R$ をとる． $a,b\\in\\R$ とする． $\\Var X=\\E X^2-(\\E X)^2\\ge0$，$\\Cov(X,Y)=\\E(XY)-\\E X\\E Y$．$\\Var(aX+b)=a^2\\Var X$．\n\\proofhead 二乗と積を展開し期待値の線形性及び定数の期待値を用いる．最後は $aX+b-\\E(aX+b)=a(X-\\E X)$ から従う．\\proofend",
       "source": {
         "path": "lectures/PRO1/07.tex",
-        "blob_sha": "079297ee3521dea531ac470dd16761cb037f556d",
+        "blob_sha": "a44105199c9ee80977845693355077df9fdb1602",
         "first_line": 6,
         "last_line": 7
       },
@@ -2229,12 +2229,12 @@
       "environment": "statement",
       "title": "分散の最小化",
       "status": "revised_draft_pending_semantic_review",
-      "statement_tex": "実数 $c$ について $\\E[(X-c)^2]=\\Var X+(\\E X-c)^2$．従って二乗誤差を最小にする定数は $\\E X$ であり一意である．\n",
+      "statement_tex": "有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． 確率変数 $X:\\Omega\\to\\R$ をとる． 実数 $c$ について $\\E[(X-c)^2]=\\Var X+(\\E X-c)^2$．従って二乗誤差を最小にする定数は $\\E X$ であり一意である．\n",
       "proof_or_solution_tex": "$X-c=(X-\\E X)+(\\E X-c)$ と分けると交差項の期待値は $2(\\E X-c)\\E(X-\\E X)=0$ となる．\\proofend",
-      "full_tex": "\\statement{定理}{（分散の最小化）} 実数 $c$ について $\\E[(X-c)^2]=\\Var X+(\\E X-c)^2$．従って二乗誤差を最小にする定数は $\\E X$ であり一意である．\n\\proofhead $X-c=(X-\\E X)+(\\E X-c)$ と分けると交差項の期待値は $2(\\E X-c)\\E(X-\\E X)=0$ となる．\\proofend",
+      "full_tex": "\\statement{定理}{（分散の最小化）} 有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． 確率変数 $X:\\Omega\\to\\R$ をとる． 実数 $c$ について $\\E[(X-c)^2]=\\Var X+(\\E X-c)^2$．従って二乗誤差を最小にする定数は $\\E X$ であり一意である．\n\\proofhead $X-c=(X-\\E X)+(\\E X-c)$ と分けると交差項の期待値は $2(\\E X-c)\\E(X-\\E X)=0$ となる．\\proofend",
       "source": {
         "path": "lectures/PRO1/07.tex",
-        "blob_sha": "079297ee3521dea531ac470dd16761cb037f556d",
+        "blob_sha": "a44105199c9ee80977845693355077df9fdb1602",
         "first_line": 8,
         "last_line": 9
       },
@@ -2252,12 +2252,12 @@
       "environment": "statement",
       "title": "独立性と積の期待値",
       "status": "revised_draft_pending_semantic_review",
-      "statement_tex": "独立な有限確率変数 $X,Y$ は $\\E(XY)=\\E X\\E Y$ を満たす．従って無相関，すなわち $\\Cov(X,Y)=0$ である．\n",
+      "statement_tex": "有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． 独立な有限確率変数 $X,Y$ は $\\E(XY)=\\E X\\E Y$ を満たす．従って無相関，すなわち $\\Cov(X,Y)=0$ である．\n",
       "proof_or_solution_tex": "同時分布で和をまとめれば $\\sum_{x,y}xy\\,p_{X,Y}(x,y)$ となる．独立性によって $p_X(x)p_Y(y)$ に置き換えると二つの和の積を得る．\\proofend",
-      "full_tex": "\\statement{命題}{（独立性と積の期待値）} 独立な有限確率変数 $X,Y$ は $\\E(XY)=\\E X\\E Y$ を満たす．従って無相関，すなわち $\\Cov(X,Y)=0$ である．\n\\proofhead 同時分布で和をまとめれば $\\sum_{x,y}xy\\,p_{X,Y}(x,y)$ となる．独立性によって $p_X(x)p_Y(y)$ に置き換えると二つの和の積を得る．\\proofend",
+      "full_tex": "\\statement{命題}{（独立性と積の期待値）} 有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． 独立な有限確率変数 $X,Y$ は $\\E(XY)=\\E X\\E Y$ を満たす．従って無相関，すなわち $\\Cov(X,Y)=0$ である．\n\\proofhead 同時分布で和をまとめれば $\\sum_{x,y}xy\\,p_{X,Y}(x,y)$ となる．独立性によって $p_X(x)p_Y(y)$ に置き換えると二つの和の積を得る．\\proofend",
       "source": {
         "path": "lectures/PRO1/07.tex",
-        "blob_sha": "079297ee3521dea531ac470dd16761cb037f556d",
+        "blob_sha": "a44105199c9ee80977845693355077df9fdb1602",
         "first_line": 10,
         "last_line": 11
       },
@@ -2275,12 +2275,12 @@
       "environment": "statement",
       "title": "和の分散",
       "status": "revised_draft_pending_semantic_review",
-      "statement_tex": "任意の有限族 $X_1,\\ldots,X_n$ に対し\n\\[\\Var\\Bigl(\\sum_i X_i\\Bigr)=\\sum_i\\Var X_i+2\\sum_{i<j}\\Cov(X_i,X_j).\\]\n特に対ごとに無相関ならば分散は加法的である．\n",
+      "statement_tex": "有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． $X_1,\\ldots,X_n$ を確率変数とする． 任意の有限族 $X_1,\\ldots,X_n$ に対し\n\\[\\Var\\Bigl(\\sum_i X_i\\Bigr)=\\sum_i\\Var X_i+2\\sum_{i<j}\\Cov(X_i,X_j).\\]\n特に対ごとに無相関ならば分散は加法的である．\n",
       "proof_or_solution_tex": "$U_i=X_i-\\E X_i$ とおく．線形性から左辺は $\\E[(\\sum U_i)^2]$ である．二乗の展開を期待値に入れて対角項と非対角項を分ければ公式になる．\\proofend",
-      "full_tex": "\\statement{定理}{（和の分散）} 任意の有限族 $X_1,\\ldots,X_n$ に対し\n\\[\\Var\\Bigl(\\sum_i X_i\\Bigr)=\\sum_i\\Var X_i+2\\sum_{i<j}\\Cov(X_i,X_j).\\]\n特に対ごとに無相関ならば分散は加法的である．\n\\proofhead $U_i=X_i-\\E X_i$ とおく．線形性から左辺は $\\E[(\\sum U_i)^2]$ である．二乗の展開を期待値に入れて対角項と非対角項を分ければ公式になる．\\proofend",
+      "full_tex": "\\statement{定理}{（和の分散）} 有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． $X_1,\\ldots,X_n$ を確率変数とする． 任意の有限族 $X_1,\\ldots,X_n$ に対し\n\\[\\Var\\Bigl(\\sum_i X_i\\Bigr)=\\sum_i\\Var X_i+2\\sum_{i<j}\\Cov(X_i,X_j).\\]\n特に対ごとに無相関ならば分散は加法的である．\n\\proofhead $U_i=X_i-\\E X_i$ とおく．線形性から左辺は $\\E[(\\sum U_i)^2]$ である．二乗の展開を期待値に入れて対角項と非対角項を分ければ公式になる．\\proofend",
       "source": {
         "path": "lectures/PRO1/07.tex",
-        "blob_sha": "079297ee3521dea531ac470dd16761cb037f556d",
+        "blob_sha": "a44105199c9ee80977845693355077df9fdb1602",
         "first_line": 12,
         "last_line": 15
       },
@@ -2303,7 +2303,7 @@
       "full_tex": "\\statement{例題}{（無相関だが従属）} $X$ が $-1,0,1$ を等確率でとり $Y=X^2$ とする．\n\\solutionhead $\\E X=\\E X^3=0$ であるから $\\Cov(X,Y)=0$．しかし $\\Pp(X=0,Y=0)=1/3$ で，$\\Pp(X=0)\\Pp(Y=0)=1/9$ である．無相関は線形的な積の期待値の情報しか与えない．",
       "source": {
         "path": "lectures/PRO1/07.tex",
-        "blob_sha": "079297ee3521dea531ac470dd16761cb037f556d",
+        "blob_sha": "a44105199c9ee80977845693355077df9fdb1602",
         "first_line": 16,
         "last_line": 17
       },
@@ -2326,7 +2326,7 @@
       "full_tex": "\\statement{例題}{（非復元抽出の分散）} $N\\ge2$ 個中 $M$ 個に印がある球から $n$ 個 ($1\\le n\\le N$) を順に非復元抽出する．印付きの個数を $S$ とする．\n\\solutionhead $X_i$ を第 $i$ 回の印の指示関数，$p=M/N$ とする．$\\Var X_i=p(1-p)$．異なる $i,j$ では対称性により $\\E X_iX_j=M(M-1)/(N(N-1))$ であり，\n\\[\\Cov(X_i,X_j)=-\\frac{p(1-p)}{N-1}.\\]\nよって $\\Var S=np(1-p)(N-n)/(N-1)$．復元抽出の分散 $np(1-p)$ より小さい．全数を抽出すると $S=M$ に固定されるので分散が0になる．",
       "source": {
         "path": "lectures/PRO1/07.tex",
-        "blob_sha": "079297ee3521dea531ac470dd16761cb037f556d",
+        "blob_sha": "a44105199c9ee80977845693355077df9fdb1602",
         "first_line": 18,
         "last_line": 21
       },
@@ -2344,12 +2344,12 @@
       "environment": "statement",
       "title": "分散零",
       "status": "revised_draft_pending_semantic_review",
-      "statement_tex": "$\\Var X=0$ と $\\Pp(X=\\E X)=1$ が同値であることを示せ．",
+      "statement_tex": "有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． 確率変数 $X:\\Omega\\to\\R$ をとる． $\\Var X=0$ と $\\Pp(X=\\E X)=1$ が同値であることを示せ．",
       "proof_or_solution_tex": null,
-      "full_tex": "\\statement{問}{（分散零）} $\\Var X=0$ と $\\Pp(X=\\E X)=1$ が同値であることを示せ．",
+      "full_tex": "\\statement{問}{（分散零）} 有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． 確率変数 $X:\\Omega\\to\\R$ をとる． $\\Var X=0$ と $\\Pp(X=\\E X)=1$ が同値であることを示せ．",
       "source": {
         "path": "lectures/PRO1/07.tex",
-        "blob_sha": "079297ee3521dea531ac470dd16761cb037f556d",
+        "blob_sha": "a44105199c9ee80977845693355077df9fdb1602",
         "first_line": 22,
         "last_line": 22
       },
@@ -2367,12 +2367,12 @@
       "environment": "statement",
       "title": "標準化",
       "status": "revised_draft_pending_semantic_review",
-      "statement_tex": "$\\Var X>0$ のとき $Z=(X-\\E X)/\\sqrt{\\Var X}$ の期待値と分散を求めよ．",
+      "statement_tex": "有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． 確率変数 $X:\\Omega\\to\\R$ をとる． $\\Var X>0$ のとき $Z=(X-\\E X)/\\sqrt{\\Var X}$ の期待値と分散を求めよ．",
       "proof_or_solution_tex": null,
-      "full_tex": "\\statement{問}{（標準化）} $\\Var X>0$ のとき $Z=(X-\\E X)/\\sqrt{\\Var X}$ の期待値と分散を求めよ．",
+      "full_tex": "\\statement{問}{（標準化）} 有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． 確率変数 $X:\\Omega\\to\\R$ をとる． $\\Var X>0$ のとき $Z=(X-\\E X)/\\sqrt{\\Var X}$ の期待値と分散を求めよ．",
       "source": {
         "path": "lectures/PRO1/07.tex",
-        "blob_sha": "079297ee3521dea531ac470dd16761cb037f556d",
+        "blob_sha": "a44105199c9ee80977845693355077df9fdb1602",
         "first_line": 23,
         "last_line": 23
       },
@@ -2390,12 +2390,12 @@
       "environment": "statement",
       "title": "線形結合",
       "status": "revised_draft_pending_semantic_review",
-      "statement_tex": "$\\Var(aX+bY)$ を分散と共分散で表せ．$\\Var Y>0$ の場合，$\\Var(X-tY)$ を最小にする $t$ を求めよ．",
+      "statement_tex": "有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． 確率変数 $X,Y:\\Omega\\to\\R$ をとる． $a,b,t\\in\\R$ とする． $\\Var(aX+bY)$ を分散と共分散で表せ．$\\Var Y>0$ の場合，$\\Var(X-tY)$ を最小にする $t$ を求めよ．",
       "proof_or_solution_tex": null,
-      "full_tex": "\\statement{問}{（線形結合）} $\\Var(aX+bY)$ を分散と共分散で表せ．$\\Var Y>0$ の場合，$\\Var(X-tY)$ を最小にする $t$ を求めよ．",
+      "full_tex": "\\statement{問}{（線形結合）} 有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． 確率変数 $X,Y:\\Omega\\to\\R$ をとる． $a,b,t\\in\\R$ とする． $\\Var(aX+bY)$ を分散と共分散で表せ．$\\Var Y>0$ の場合，$\\Var(X-tY)$ を最小にする $t$ を求めよ．",
       "source": {
         "path": "lectures/PRO1/07.tex",
-        "blob_sha": "079297ee3521dea531ac470dd16761cb037f556d",
+        "blob_sha": "a44105199c9ee80977845693355077df9fdb1602",
         "first_line": 24,
         "last_line": 24
       },
@@ -2413,12 +2413,12 @@
       "environment": "statement",
       "title": "分散の分解",
       "status": "revised_draft_pending_semantic_review",
-      "statement_tex": "有限分割 $(A_i)$ による条件付き平均を $Y$ とし，$\\Pp(A_i)>0$ で条件付き分散 $v_i=\\E[(X-\\E[X\\mid A_i])^2\\mid A_i]$ を定める．このとき\n\\[\\Var X=\\sum_{i:\\Pp(A_i)>0}\\Pp(A_i)v_i+\\Var Y.\\]\n",
+      "statement_tex": "有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． 確率変数 $X:\\Omega\\to\\R$ をとる． 有限分割 $(A_i)$ による条件付き平均を $Y$ とし，$\\Pp(A_i)>0$ で条件付き分散 $v_i=\\E[(X-\\E[X\\mid A_i])^2\\mid A_i]$ を定める．このとき\n\\[\\Var X=\\sum_{i:\\Pp(A_i)>0}\\Pp(A_i)v_i+\\Var Y.\\]\n",
       "proof_or_solution_tex": "$\\E Y=\\E X$ である．$X-\\E X=(X-Y)+(Y-\\E X)$ と分けて二乗する．第6回の条件付き平均の特徴づけを $W=Y-\\E X$ に適用すると $\\E[(X-Y)(Y-\\E X)]=0$ となる．従って $\\Var X=\\E[(X-Y)^2]+\\Var Y$．第一項を全期待値の公式で分解すると結論を得る．\\proofend",
-      "full_tex": "\\statement{定理}{（分散の分解）} 有限分割 $(A_i)$ による条件付き平均を $Y$ とし，$\\Pp(A_i)>0$ で条件付き分散 $v_i=\\E[(X-\\E[X\\mid A_i])^2\\mid A_i]$ を定める．このとき\n\\[\\Var X=\\sum_{i:\\Pp(A_i)>0}\\Pp(A_i)v_i+\\Var Y.\\]\n\\proofhead $\\E Y=\\E X$ である．$X-\\E X=(X-Y)+(Y-\\E X)$ と分けて二乗する．第6回の条件付き平均の特徴づけを $W=Y-\\E X$ に適用すると $\\E[(X-Y)(Y-\\E X)]=0$ となる．従って $\\Var X=\\E[(X-Y)^2]+\\Var Y$．第一項を全期待値の公式で分解すると結論を得る．\\proofend",
+      "full_tex": "\\statement{定理}{（分散の分解）} 有限確率空間 $(\\Omega,p)$ を固定し，その確率を $\\Pp$ とする． 確率変数 $X:\\Omega\\to\\R$ をとる． 有限分割 $(A_i)$ による条件付き平均を $Y$ とし，$\\Pp(A_i)>0$ で条件付き分散 $v_i=\\E[(X-\\E[X\\mid A_i])^2\\mid A_i]$ を定める．このとき\n\\[\\Var X=\\sum_{i:\\Pp(A_i)>0}\\Pp(A_i)v_i+\\Var Y.\\]\n\\proofhead $\\E Y=\\E X$ である．$X-\\E X=(X-Y)+(Y-\\E X)$ と分けて二乗する．第6回の条件付き平均の特徴づけを $W=Y-\\E X$ に適用すると $\\E[(X-Y)(Y-\\E X)]=0$ となる．従って $\\Var X=\\E[(X-Y)^2]+\\Var Y$．第一項を全期待値の公式で分解すると結論を得る．\\proofend",
       "source": {
         "path": "lectures/PRO1/07.tex",
-        "blob_sha": "079297ee3521dea531ac470dd16761cb037f556d",
+        "blob_sha": "a44105199c9ee80977845693355077df9fdb1602",
         "first_line": 25,
         "last_line": 27
       },
@@ -2441,7 +2441,7 @@
       "full_tex": "\\statement{例題}{（条件付き平均による二乗誤差の最小化）} 分割片上で一定な全ての変数 $Z$ の中で $\\E[(X-Z)^2]$ を最小にするものを求める．\n\\solutionhead 上と同様に $\\E[(X-Z)^2]=\\E[(X-Y)^2]+\\E[(Y-Z)^2]$．従って $Z=Y$ が最適であり，等号成立条件は $\\Pp(Y=Z)=1$ である．定数による近似の最小化を，観測から得られる情報による近似へ一般化したものである．",
       "source": {
         "path": "lectures/PRO1/07.tex",
-        "blob_sha": "079297ee3521dea531ac470dd16761cb037f556d",
+        "blob_sha": "a44105199c9ee80977845693355077df9fdb1602",
         "first_line": 28,
         "last_line": 29
       },
@@ -2464,7 +2464,7 @@
       "full_tex": "\\statement{問}{（二段階モデルの分散）} 二つの箱を等確率で選ぶ．箱1では公平なコイン，箱2では成功確率 $3/4$ のコインを二回独立に投げる．成功回数の分散を分散の分解で求めよ．",
       "source": {
         "path": "lectures/PRO1/07.tex",
-        "blob_sha": "079297ee3521dea531ac470dd16761cb037f556d",
+        "blob_sha": "a44105199c9ee80977845693355077df9fdb1602",
         "first_line": 30,
         "last_line": 30
       },
@@ -2487,7 +2487,7 @@
       "full_tex": "\\statement{例題}{（隣接する指示関数の共分散）} 前回の順列の例で，$n\\ge2$ とし，$U_i=\\ind_{\\{\\omega_i<\\omega_{i+1}\\}}$ ($1\\le i<n$) とおく．$U=\\sum_iU_i$ の分散を求める．\n\\solutionhead 各 $\\Var U_i=1/4$．隣接する二つの指示関数がともに1となる確率は，三つの異なる値の全ての相対順序が等確率であるため $1/6$ である．よって $\\Cov(U_i,U_{i+1})=-1/12$．二組の位置が重ならなければ，それぞれの組の位置を交換する二つの全単射によって四通りの大小関係の質量が全て等しくなる．従ってこの場合は独立で，共分散は0である．隣接対は $n-2$ 個であるから\n\\[\\Var U=\\frac{n-1}{4}-\\frac{2(n-2)}{12}=\\frac{n+1}{12}.\\]\n共分散の非零となる箇所だけを取り出すことで，順列全体の列挙を行わずに分散を計算できる．",
       "source": {
         "path": "lectures/PRO1/07.tex",
-        "blob_sha": "079297ee3521dea531ac470dd16761cb037f556d",
+        "blob_sha": "a44105199c9ee80977845693355077df9fdb1602",
         "first_line": 31,
         "last_line": 34
       },
@@ -5712,5 +5712,76 @@
     "pages": 35,
     "paper": "A4",
     "status": "revision_3_preview_published_pending_full_audits"
+  },
+  "notation_revision": {
+    "date": "2026-12-13",
+    "scope": "first_pass_statement_notation",
+    "revised_statement_ids": [
+      "PRO1-P-1.2",
+      "PRO1-T-1.3",
+      "PRO1-T-1.4",
+      "PRO1-C-1.5",
+      "PRO1-Q-1.8",
+      "PRO1-Q-1.9",
+      "PRO1-Q-1.10",
+      "PRO1-P-2.2",
+      "PRO1-P-2.3",
+      "PRO1-C-2.4",
+      "PRO1-W-2.5",
+      "PRO1-W-2.6",
+      "PRO1-Q-2.8",
+      "PRO1-D-3.1",
+      "PRO1-P-3.2",
+      "PRO1-P-3.3",
+      "PRO1-T-3.4",
+      "PRO1-T-3.5",
+      "PRO1-Q-3.8",
+      "PRO1-D-4.1",
+      "PRO1-P-4.2",
+      "PRO1-P-4.6",
+      "PRO1-Q-4.8",
+      "PRO1-P-4.10",
+      "PRO1-D-5.1",
+      "PRO1-D-5.2",
+      "PRO1-P-5.3",
+      "PRO1-D-5.4",
+      "PRO1-P-5.5",
+      "PRO1-D-5.6",
+      "PRO1-P-5.7",
+      "PRO1-D-5.13",
+      "PRO1-P-5.14",
+      "PRO1-D-6.1",
+      "PRO1-P-6.2",
+      "PRO1-P-6.3",
+      "PRO1-D-6.4",
+      "PRO1-P-6.5",
+      "PRO1-D-6.6",
+      "PRO1-T-6.7",
+      "PRO1-W-6.9",
+      "PRO1-Q-6.12",
+      "PRO1-P-6.13",
+      "PRO1-D-7.1",
+      "PRO1-P-7.2",
+      "PRO1-T-7.3",
+      "PRO1-P-7.4",
+      "PRO1-T-7.5",
+      "PRO1-Q-7.8",
+      "PRO1-Q-7.9",
+      "PRO1-Q-7.10",
+      "PRO1-T-7.11"
+    ],
+    "revised_proof_ids": [],
+    "skipped_ids": [],
+    "source_commits": [
+      "40a94f3fcfc9013321204a6749346b29c2edcdb1",
+      "2f23ec0bcf909708982e914f1bceaa03aa94af6f",
+      "aef3be2c3b1a0f9fea8838225ed17ca8a4871c57",
+      "7bb7e01b3ea72a6ff62200c54e09188de22f83c5",
+      "41a05942d00075af33045cabdabc7dc1792f138f",
+      "be8d8e593262e625013d1b4fa8bd2cb41d9386f7",
+      "d6d09addb79838bbc4d8e04e265f888c1419ff2a"
+    ],
+    "commit": "d6d09addb79838bbc4d8e04e265f888c1419ff2a",
+    "status": "partial_lectures_1_7"
   }
 }
