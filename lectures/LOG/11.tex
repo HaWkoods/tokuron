@@ -49,3 +49,14 @@ $\alpha$ 同値な代表の変更は第8回の改名の意味保存によって�
 \statement{問}{}$T$ が無矛盾なら，$T\vdash A$ と $T\vdash\neg A$ が同時に成立することはないと示せ．
 \statement{問}{}$\forall x(A\to B)$ から $\exists x A\to\exists x B$ を導出せよ．
 \statement{問}{}新定数の置換で，置換後の変数を固有変数と同じ名前に選んではならない理由を，具体的な導出を用いて説明せよ．
+
+\statement{例題}{（新定数の消去と固有変数）}定数 $c$ を追加した言語では
+\[
+ \frac{\{P(c)\}\vdash P(c)}{\{P(c)\}\vdash\forall x P(c)}\,\forall I
+\]
+という導出がある．$c$ を $x$ に置換する操作と，新しい変数 $y$ に置換する操作を比較する．
+\solutionhead 前者では束縛子をそのままにすると結論は $\{P(x)\}\vdash\forall x P(x)$ となり，固有変数条件に反する上に捕獲が生じる．捕獲を避けるためには束縛子の改名が必要である．命題11.8のように導出全体に現れない $y$ を選べば
+\[
+ \frac{\{P(y)\}\vdash P(y)}{\{P(y)\}\vdash\forall x P(y)}\,\forall I
+\]
+となり，$x\notin\operatorname{FV}(\{P(y)\})$ なので規則が保存される．定数の消去では結論だけでなく，途中の文脈・代入項・規則パラメータまで調べる必要がある．\proofend
