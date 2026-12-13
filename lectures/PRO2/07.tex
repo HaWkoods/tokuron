@@ -1,0 +1,49 @@
+\lecture{条件付き期待値の演算と二乗誤差}
+この回では $\E[\cdot\mid\mathcal G]$ の等式・不等式を全て a.s. の意味で述べる．
+\statement{定理}{（線形性・単調性）}可積分な $X,Y$ と実数 $a,b$ に対して
+\[
+ \E[aX+bY\mid\mathcal G]=a\E[X\mid\mathcal G]+b\E[Y\mid\mathcal G].
+\]
+$X\le Y$ a.s. なら $\E[X\mid\mathcal G]\le\E[Y\mid\mathcal G]$．従って $|\E[X\mid\mathcal G]|\le\E[|X|\mid\mathcal G]$ であり，$\E|\E[X\mid\mathcal G]|\le\E|X|$．
+\proofhead 線形結合は可積分かつ $\mathcal G$ 可測で，積分の線形性により定義式を満たす．非負変数の条件付き期待値は第6回の構成から非負なので $Y-X$ に適用する．$-|X|\le X\le|X|$ として絶対値評価を得て，$\Omega$ 上で積分すれば最後の式となる．\proofend
+\statement{定理}{（既知の因子の取り出し）}$H$ が $\mathcal G$ 可測で有界，$X$ が可積分なら
+\[
+ \E[HX\mid\mathcal G]=H\E[X\mid\mathcal G].
+\]
+$H$ が非有界でも $HX$ と $H\E[X\mid\mathcal G]$ が可積分なら同式が成り立つ．
+\proofhead $A\in\mathcal G$ に対して第6回の試験関数に $\ind_AH$ を取ると定義式を得る．非有界の場合は $H_n=H\ind_{\{|H|\le n\}}$ に適用し，両積の絶対値を優関数として優収束を使う．\proofend
+\statement{定理}{（塔の性質）}$\mathcal H\subset\mathcal G\subset\F$ なら
+\[
+ \E[\E[X\mid\mathcal G]\mid\mathcal H]=\E[X\mid\mathcal H].
+\]
+また $X$ が $\mathcal G$ 可測なら $\E[X\mid\mathcal G]=X$．
+\proofhead $A\in\mathcal H$ 上で左辺を積分すると内側の条件付き期待値の積分，さらに $X$ の積分に等しい．$\mathcal H$ 可測性と一意性から従う．後半は $X$ 自身が定義式を満たすことによる．\proofend
+\statement{命題}{（独立な情報）}$\sigma(X)$ と $\mathcal G$ が独立であれば $\E[X\mid\mathcal G]=\E X$．
+\proofhead $A\in\mathcal G$ に対し $X$ と $\ind_A$ は独立であるから第5回の期待値の積公式により $\E(X\ind_A)=\E X\,\Pp(A)$．定数 $\E X$ が定義式を満たす．\proofend
+\statement{定理}{（条件付きJensenの不等式）}$\phi:\R\to\R$ が凸で $X,\phi(X)$ が可積分なら
+\[
+ \phi(\E[X\mid\mathcal G])\le\E[\phi(X)\mid\mathcal G].
+\]
+\proofhead 有限値凸関数は連続であり，各有理数 $q$ における支持直線 $\ell_q(x)=\phi(q)+a_q(x-q)$ を持つ．実際，左側と右側の割線の傾きは凸性によって順序付けられ，その間の値を $a_q$ に選べばよい．任意の有界区間内部でこれらの傾きは両端を少し外に広げた割線により一様に有界となる．従って有理数列 $q\to x$ に沿い $\ell_q(x)\to\phi(x)$ であり，$\phi=\sup_{q\in\mathbb Q}\ell_q$．
+$\ell_q(X)\le\phi(X)$ から線形性・単調性により
+\[
+ \ell_q(\E[X\mid\mathcal G])\le\E[\phi(X)\mid\mathcal G].
+\]
+可算個の例外零集合を除き全ての $q$ で成立するので上限を取る．\proofend
+\statement{系}{（二乗可積分性）}$\E X^2<\infty$ なら $M=\E[X\mid\mathcal G]$ について $\E M^2\le\E X^2$．また条件付き分散 $\E[(X-M)^2\mid\mathcal G]$ は $\E[X^2\mid\mathcal G]-M^2$ に等しい．
+\proofhead $\phi(x)=x^2$ として条件付きJensenを使う．積 $XM$ は $2|XM|\le X^2+M^2$ により可積分である．既知の因子の取り出しと線形性により展開式が従う．\proofend
+\statement{定理}{（二乗誤差の最小化）}$\E X^2<\infty$ とし $M=\E[X\mid\mathcal G]$．任意の $\mathcal G$ 可測かつ二乗可積分な $H$ に対して
+\[
+ \E(X-H)^2=\E(X-M)^2+\E(M-H)^2.
+\]
+従って $M$ は二乗誤差を最小にする $\mathcal G$ 可測変数であり，a.s. の一致を除いて唯一である．
+\proofhead $K=M-H$ と置く．積 $(X-M)K$ は可積分で，取り出し定理から $\E[(X-M)K\mid\mathcal G]=K(\E[X\mid\mathcal G]-M)=0$．全期待値を取ると交差項が零となる．二乗を展開して等式を得る．最小値に等しいなら $\E(M-H)^2=0$ なので第3回のMarkov不等式から一致する．この議論はHilbert空間の射影定理を仮定していない．\proofend
+\statement{例題}{（情報の増加と予測精度）}$\mathcal H\subset\mathcal G$ とし，$M_1=\E[X\mid\mathcal H]$，$M_2=\E[X\mid\mathcal G]$ とする．
+\solutionhead $M_1$ も $\mathcal G$ 可測であるから前定理に $H=M_1$ を代入する．
+\[
+ \E(X-M_1)^2-\E(X-M_2)^2=\E(M_2-M_1)^2\ge0.
+\]
+情報を増やすことで最良予測の平均二乗誤差は増えない．また $\E X^2=\E(X-M_2)^2+\E M_2^2$ なので，全分散は条件付き分散の平均と条件付き平均の分散の和に分解される．\proofend
+\statement{問}{}$X,Y$ が独立で可積分なとき，$\E[X+Y\mid\sigma(X)]$ を求めよ．
+\statement{問}{}$p>1$ とし $\E|X|^p<\infty$ のとき $\E|\E[X\mid\mathcal G]|^p\le\E|X|^p$ を示せ．
+\statement{問}{}$X$ が二乗可積分なら $\operatorname{Var}(X)=\E[\operatorname{Var}(X\mid\mathcal G)]+\operatorname{Var}(\E[X\mid\mathcal G])$ を示せ．
