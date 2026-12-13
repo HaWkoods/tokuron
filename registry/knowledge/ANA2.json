@@ -34,35 +34,35 @@
     },
     {
       "path": "lectures/ANA2/preview/08.tex",
-      "blob_sha": "c5e46512faace1ed012a5afcb1b9117c53602211"
+      "blob_sha": "0f6c27d0518f4e8ce57ab26467a0d25e6c1348ec"
     },
     {
       "path": "lectures/ANA2/preview/09.tex",
-      "blob_sha": "5883960b7ffa0013940a56e24db907d2d5303f22"
+      "blob_sha": "18aeb1d8bc962e4fd90dd17b7c53de18edcc15f3"
     },
     {
       "path": "lectures/ANA2/preview/10.tex",
-      "blob_sha": "cd47e09763917ac30d6f3ff9ef0e150640993512"
+      "blob_sha": "6ccde276c45c28216a47cb2e5af3fc78dd66527d"
     },
     {
       "path": "lectures/ANA2/preview/11.tex",
-      "blob_sha": "1c22dbc99de9935ad5c4ced4c20300e8d4117cb6"
+      "blob_sha": "687d3b5c71de921ebaa0fb0041e7cc19f68d1fd6"
     },
     {
       "path": "lectures/ANA2/preview/12.tex",
-      "blob_sha": "0309a0d37800d01f8129442d6fdd61e557ec6831"
+      "blob_sha": "7775fc3ea02e05cb7aa80ad03970eb6532b76227"
     },
     {
       "path": "lectures/ANA2/preview/13.tex",
-      "blob_sha": "9342ba7be988d0a16c38cacc2f915a7dfaa4d51c"
+      "blob_sha": "841105d597ddb505d72cb3f8cf443c141d2fbce3"
     },
     {
       "path": "lectures/ANA2/preview/14.tex",
-      "blob_sha": "d6ef96bf4d17b1547de7ba749d186dcddd04fe47"
+      "blob_sha": "ff9251188832d36e387969e9e6369142cecad8b1"
     },
     {
       "path": "lectures/ANA2/preview/15.tex",
-      "blob_sha": "c1f5053accfc5f80efd492607a36dfe9adf8b7fd"
+      "blob_sha": "c3fa0dc06e5321c4887f277738ee57bee8d4dd65"
     },
     {
       "path": "lectures/ANA2/preview/10-supplement.tex",
@@ -2717,11 +2717,11 @@
       "environment": "st",
       "title": "可積分性",
       "status": "draft_pending_independent_semantic_review",
-      "statement_tex": "測度空間 $(X,\\A,\\mu)$ において，実数値可測関数 $f$ に対し $f^+=\\max(f,0)$，$f^-=\\max(-f,0)$ とする．$\\int |f|\\dd\\mu<\\infty$ のとき $f$ は可積分といい，\n\\[\n \\int f\\dd\\mu=\\int f^+\\dd\\mu-\\int f^-\\dd\\mu\n\\]\nと定める．複素数値可測関数 $f=u+iv$ についても $\\int|f|\\dd\\mu<\\infty$ を可積分性とし，$\\int f=\\int u+i\\int v$ とする．$|u|,|v|\\le|f|\\le|u|+|v|$ よりこれは両実成分の可積分性と同値である．",
+      "statement_tex": "測度空間 $(X,\\A,\\mu)$ において，実数値可測関数 $f:X\\to\\R$ に対し $f^+=\\max(f,0)$，$f^-=\\max(-f,0)$ とする．$\\int |f|\\dd\\mu<\\infty$ のとき $f$ は可積分といい，\n\\[\n \\int f\\dd\\mu=\\int f^+\\dd\\mu-\\int f^-\\dd\\mu\n\\]\nと定める．複素数値可測関数 $f=u+iv$ についても $\\int|f|\\dd\\mu<\\infty$ を可積分性とし，$\\int f=\\int u+i\\int v$ とする．$|u|,|v|\\le|f|\\le|u|+|v|$ よりこれは両実成分の可積分性と同値である．",
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/08.tex",
-        "blob_sha": "c5e46512faace1ed012a5afcb1b9117c53602211",
+        "blob_sha": "0f6c27d0518f4e8ce57ab26467a0d25e6c1348ec",
         "first_line": 2,
         "last_line": 6
       },
@@ -2743,7 +2743,7 @@
       "proof_or_solution_tex": "$|f|\\le a+b$ なので可積分である．$a+f^-=b+f^+$ の積分を非負積分の加法性で分け，有限数の等式として移項する．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/08.tex",
-        "blob_sha": "c5e46512faace1ed012a5afcb1b9117c53602211",
+        "blob_sha": "0f6c27d0518f4e8ce57ab26467a0d25e6c1348ec",
         "first_line": 7,
         "last_line": 8
       },
@@ -2761,11 +2761,11 @@
       "environment": "st",
       "title": "線形性と評価",
       "status": "draft_pending_independent_semantic_review",
-      "statement_tex": "測度空間 $(X,\\A,\\mu)$ において，可積分関数全体は線形空間をなし，積分は線形写像である．実数値関数では $f\\le g\\ae$ なら $\\int f\\le\\int g$．実・複素の場合とも\n\\[\n \\left|\\int f\\dd\\mu\\right|\\le\\int |f|\\dd\\mu.\n\\]\n",
+      "statement_tex": "測度空間 $(X,\\A,\\mu)$ において，実数値（または複素数値）可積分関数 $f$ の全体は線形空間をなし，積分は線形写像である．実数値関数では $f\\le g\\ae$ なら $\\int f\\le\\int g$．実・複素の場合とも\n\\[\n \\left|\\int f\\dd\\mu\\right|\\le\\int |f|\\dd\\mu.\n\\]\n",
       "proof_or_solution_tex": "$|af+bg|\\le|a||f|+|b||g|$ から可積分性．実数の場合は正負部分による差の表示と前補題を用いて線形性を得る．複素の場合は実虚部分に適用する．順序は $g-f\\ge0\\ae$ による．複素積分 $z=\\int f\\ne0$ なら $u=\\overline z/|z|$ とおけば $|z|=\\int\\operatorname{Re}(uf)\\le\\int|f|$．$z=0$ のときは自明．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/08.tex",
-        "blob_sha": "c5e46512faace1ed012a5afcb1b9117c53602211",
+        "blob_sha": "0f6c27d0518f4e8ce57ab26467a0d25e6c1348ec",
         "first_line": 9,
         "last_line": 13
       },
@@ -2793,11 +2793,11 @@
       "environment": "st",
       "title": "Lebesgueの優収束定理",
       "status": "draft_pending_independent_semantic_review",
-      "statement_tex": "測度空間 $(X,\\A,\\mu)$ において，実・複素可測関数 $f_n,f$ が $f_n\\to f\\ae$ を満たし，非負可積分 $g$ により $|f_n|\\le g\\ae$ ($n\\in\\N$) と評価されるとする．このとき $f_n,f$ は可積分であり\n\\[\n \\lim_n\\int|f_n-f|\\dd\\mu=0,\\qquad\n \\lim_n\\int f_n\\dd\\mu=\\int f\\dd\\mu.\n\\]\n",
+      "statement_tex": "測度空間 $(X,\\A,\\mu)$ において，実数値または複素数値可測関数列 $(f_n)_{n\\ge1}$ と同じ値域の可測関数 $f$ が $f_n\\to f\\ae$ を満たし，非負可積分 $g$ により $|f_n|\\le g\\ae$ ($n\\in\\N$) と評価されるとする．このとき $f_n,f$ は可積分であり\n\\[\n \\lim_n\\int|f_n-f|\\dd\\mu=0,\\qquad\n \\lim_n\\int f_n\\dd\\mu=\\int f\\dd\\mu.\n\\]\n",
       "proof_or_solution_tex": "可算個の例外集合の和を除けば $|f|\\le g$，$|f_n-f|\\le2g$ が成り立つ．従って全て可積分である．共通の例外集合上で各関数を0と定め直し，非負関数 $2g-|f_n-f|$ に Fatou を適用すると\n\\[\n 2\\int g\\dd\\mu\\le\\liminf_n\\left(2\\int g\\dd\\mu-\\int|f_n-f|\\dd\\mu\\right).\n\\]\n$\\int g<\\infty$ なので $\\limsup_n\\int|f_n-f|\\le0$．非負性から第一の極限が従い，積分の線形性と評価により第二の極限を得る．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/08.tex",
-        "blob_sha": "c5e46512faace1ed012a5afcb1b9117c53602211",
+        "blob_sha": "0f6c27d0518f4e8ce57ab26467a0d25e6c1348ec",
         "first_line": 14,
         "last_line": 23
       },
@@ -2825,11 +2825,11 @@
       "environment": "st",
       "title": "有界収束定理",
       "status": "draft_pending_independent_semantic_review",
-      "statement_tex": "測度空間 $(X,\\A,\\mu)$ 上の実・複素可測関数列 $f_n$ と可測関数 $f$ について，$\\mu(X)<\\infty$，$|f_n|\\le M$，$f_n\\to f\\ae$ なら積分は収束する．\n",
+      "statement_tex": "測度空間 $(X,\\A,\\mu)$ 上の実・複素可測関数列 $f_n$ と可測関数 $f$ について，$\\mu(X)<\\infty$，ある実数 $M\\ge0$ に対して $|f_n|\\le M$，$f_n\\to f\\ae$ なら積分は収束する．\n",
       "proof_or_solution_tex": "$g=M\\ind_X$ は可積分だから優収束定理を適用する．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/08.tex",
-        "blob_sha": "c5e46512faace1ed012a5afcb1b9117c53602211",
+        "blob_sha": "0f6c27d0518f4e8ce57ab26467a0d25e6c1348ec",
         "first_line": 24,
         "last_line": 25
       },
@@ -2851,7 +2851,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/08.tex",
-        "blob_sha": "c5e46512faace1ed012a5afcb1b9117c53602211",
+        "blob_sha": "0f6c27d0518f4e8ce57ab26467a0d25e6c1348ec",
         "first_line": 26,
         "last_line": 26
       },
@@ -2873,7 +2873,7 @@
       "proof_or_solution_tex": "任意の $t_n\\to t_0$ に対し十分大きい $n$ で共通の支配が成立する．各点収束と優収束を適用する．距離空間の点列による連続性判定（位相空間論）により結論を得る．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/08.tex",
-        "blob_sha": "c5e46512faace1ed012a5afcb1b9117c53602211",
+        "blob_sha": "0f6c27d0518f4e8ce57ab26467a0d25e6c1348ec",
         "first_line": 27,
         "last_line": 28
       },
@@ -2895,7 +2895,7 @@
       "proof_or_solution_tex": "実数値の場合，任意の $r_n\\to0$ ($r_n\\ne0$) について差商は平均値の定理（微分積分学 I）により絶対値が $g$ 以下．各点で偏導関数に収束する．従って偏導関数も可測・可積分であり，優収束と差商の線形性から結論が従う．複素数値の場合は実虚成分に同じ議論を適用する．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/08.tex",
-        "blob_sha": "c5e46512faace1ed012a5afcb1b9117c53602211",
+        "blob_sha": "0f6c27d0518f4e8ce57ab26467a0d25e6c1348ec",
         "first_line": 29,
         "last_line": 33
       },
@@ -2917,7 +2917,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/08.tex",
-        "blob_sha": "c5e46512faace1ed012a5afcb1b9117c53602211",
+        "blob_sha": "0f6c27d0518f4e8ce57ab26467a0d25e6c1348ec",
         "first_line": 34,
         "last_line": 34
       },
@@ -2939,7 +2939,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/08.tex",
-        "blob_sha": "c5e46512faace1ed012a5afcb1b9117c53602211",
+        "blob_sha": "0f6c27d0518f4e8ce57ab26467a0d25e6c1348ec",
         "first_line": 35,
         "last_line": 39
       },
@@ -2957,11 +2957,11 @@
       "environment": "st",
       "title": "Scheffé型の評価",
       "status": "draft_pending_independent_semantic_review",
-      "statement_tex": "測度空間 $(X,\\A,\\mu)$ において，非負可積分関数 $f_n,f$ が $f_n\\to f\\ae$ および $\\int f_n\\to\\int f$ を満たすなら $\\int|f_n-f|\\to0$．\n",
+      "statement_tex": "測度空間 $(X,\\A,\\mu)$ において，非負可積分関数列 $(f_n)_{n\\ge1}$ と非負可積分関数 $f$ が $f_n\\to f\\ae$ および $\\int f_n\\to\\int f$ を満たすなら $\\int|f_n-f|\\to0$．\n",
       "proof_or_solution_tex": "$m_n=\\min(f_n,f)$ とおけば $0\\le m_n\\le f$，$m_n\\to f\\ae$．優収束により $\\int m_n\\to\\int f$．恒等式 $|f_n-f|=f_n+f-2m_n$ の積分を取ると結論が従う．共通の支配関数が存在しなくても，非負性と積分値の収束から絶対値積分の収束を導ける．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/08.tex",
-        "blob_sha": "c5e46512faace1ed012a5afcb1b9117c53602211",
+        "blob_sha": "0f6c27d0518f4e8ce57ab26467a0d25e6c1348ec",
         "first_line": 40,
         "last_line": 41
       },
@@ -2983,7 +2983,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/08.tex",
-        "blob_sha": "c5e46512faace1ed012a5afcb1b9117c53602211",
+        "blob_sha": "0f6c27d0518f4e8ce57ab26467a0d25e6c1348ec",
         "first_line": 42,
         "last_line": 42
       },
@@ -3005,7 +3005,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/08.tex",
-        "blob_sha": "c5e46512faace1ed012a5afcb1b9117c53602211",
+        "blob_sha": "0f6c27d0518f4e8ce57ab26467a0d25e6c1348ec",
         "first_line": 43,
         "last_line": 43
       },
@@ -3027,7 +3027,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/08.tex",
-        "blob_sha": "c5e46512faace1ed012a5afcb1b9117c53602211",
+        "blob_sha": "0f6c27d0518f4e8ce57ab26467a0d25e6c1348ec",
         "first_line": 44,
         "last_line": 44
       },
@@ -3049,7 +3049,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/08.tex",
-        "blob_sha": "c5e46512faace1ed012a5afcb1b9117c53602211",
+        "blob_sha": "0f6c27d0518f4e8ce57ab26467a0d25e6c1348ec",
         "first_line": 45,
         "last_line": 45
       },
@@ -3067,11 +3067,11 @@
       "environment": "st",
       "title": "三つの収束",
       "status": "draft_pending_independent_semantic_review",
-      "statement_tex": "測度空間 $(X,\\A,\\mu)$ において，実数値可測関数列 $f_n$ と可測関数 $f$ について次を定める．\n\\begin{itemize}\n\\item 概収束：$f_n(x)\\to f(x)$ が $\\mu$-a.e. 成立する．\n\\item 測度収束：全ての $\\eps>0$ に対し $\\mu(\\{|f_n-f|>\\eps\\})\\to0$．\n\\item ほとんど一様収束：任意の $\\delta>0$ に対し $\\mu(E)<\\delta$ である可測集合 $E$ が存在し，$X\\setminus E$ 上で $f_n\\to f$ が一様である．\n\\end{itemize}\n一様収束の定義は解析学 I・関数列の一様収束を参照．",
+      "statement_tex": "測度空間 $(X,\\A,\\mu)$ において，実数値可測関数列 $(f_n:X\\to\\R)_{n\\ge1}$ と実数値可測関数 $f:X\\to\\R$ について次を定める．\n\\begin{itemize}\n\\item 概収束：$f_n(x)\\to f(x)$ が $\\mu$-a.e. 成立する．\n\\item 測度収束：全ての $\\eps>0$ に対し $\\mu(\\{|f_n-f|>\\eps\\})\\to0$．\n\\item ほとんど一様収束：任意の $\\delta>0$ に対し $\\mu(E)<\\delta$ である可測集合 $E$ が存在し，$X\\setminus E$ 上で $f_n\\to f$ が一様である．\n\\end{itemize}\n一様収束の定義は解析学 I・関数列の一様収束を参照．",
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/09.tex",
-        "blob_sha": "5883960b7ffa0013940a56e24db907d2d5303f22",
+        "blob_sha": "18aeb1d8bc962e4fd90dd17b7c53de18edcc15f3",
         "first_line": 2,
         "last_line": 8
       },
@@ -3093,7 +3093,7 @@
       "proof_or_solution_tex": "$k,m\\in\\N$ に対して\n\\[\n B_{k,m}=\\bigcup_{n\\ge m}\\{x:|f_n(x)-f(x)|>1/k\\}\n\\]\nとおく．固定した $k$ について $B_{k,m}$ は減少し，その共通部分は概収束の例外集合に含まれる．上からの連続性により $\\mu(B_{k,m})\\downarrow0$．任意の $\\delta>0$ に対し $m_k$ を $\\mu(B_{k,m_k})<\\delta 2^{-k}$ となるように選ぶ．$E=\\bigcup_k B_{k,m_k}$ は $\\mu(E)<\\delta$ であり，$x\\notin E$，$n\\ge m_k$ なら $|f_n(x)-f(x)|\\le1/k$ なので一様収束する．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/09.tex",
-        "blob_sha": "5883960b7ffa0013940a56e24db907d2d5303f22",
+        "blob_sha": "18aeb1d8bc962e4fd90dd17b7c53de18edcc15f3",
         "first_line": 9,
         "last_line": 14
       },
@@ -3124,7 +3124,7 @@
       "proof_or_solution_tex": "各 $k$ について例外集合 $E_k$ を $\\mu(E_k)<1/k$ となるように取る．収束しない点は $\\bigcap_k E_k$ に含まれ，これは零集合である．また $X\\setminus E_k$ での一様収束から任意の $\\eps>0$ に対し十分大きな $n$ で $\\{|f_n-f|>\\eps\\}\\subset E_k$．$k$ を任意に取れるので測度収束する．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/09.tex",
-        "blob_sha": "5883960b7ffa0013940a56e24db907d2d5303f22",
+        "blob_sha": "18aeb1d8bc962e4fd90dd17b7c53de18edcc15f3",
         "first_line": 15,
         "last_line": 16
       },
@@ -3146,7 +3146,7 @@
       "proof_or_solution_tex": "Egorovと前命題を用いる．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/09.tex",
-        "blob_sha": "5883960b7ffa0013940a56e24db907d2d5303f22",
+        "blob_sha": "18aeb1d8bc962e4fd90dd17b7c53de18edcc15f3",
         "first_line": 17,
         "last_line": 17
       },
@@ -3177,7 +3177,7 @@
       "proof_or_solution_tex": "左辺は全ての $m$ に対して $\\sum_{n\\ge m}\\mu(E_n)$ 以下．右辺の尾部は0に収束する．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/09.tex",
-        "blob_sha": "5883960b7ffa0013940a56e24db907d2d5303f22",
+        "blob_sha": "18aeb1d8bc962e4fd90dd17b7c53de18edcc15f3",
         "first_line": 18,
         "last_line": 19
       },
@@ -3195,11 +3195,11 @@
       "environment": "st",
       "title": "部分列抽出",
       "status": "draft_pending_independent_semantic_review",
-      "statement_tex": "任意の測度空間 $(X,\\A,\\mu)$ において $f_n\\to f$ が測度収束ならば，概収束する部分列が存在する．\n",
+      "statement_tex": "任意の測度空間 $(X,\\A,\\mu)$ において 実数値可測関数列 $(f_n:X\\to\\R)_{n\\ge1}$ と実数値可測関数 $f:X\\to\\R$ について，$f_n\\to f$ が測度収束ならば，概収束する部分列が存在する．\n",
       "proof_or_solution_tex": "$n_k>n_{k-1}$ を $\\mu(\\{|f_{n_k}-f|>2^{-k}\\})<2^{-k}$ となるように選ぶ．前補題より，ほとんど全ての $x$ はこれらの例外集合のうち有限個にしか属さない．従って $|f_{n_k}(x)-f(x)|\\le2^{-k}$ が十分大きな $k$ に対し成り立つ．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/09.tex",
-        "blob_sha": "5883960b7ffa0013940a56e24db907d2d5303f22",
+        "blob_sha": "18aeb1d8bc962e4fd90dd17b7c53de18edcc15f3",
         "first_line": 20,
         "last_line": 21
       },
@@ -3230,7 +3230,7 @@
       "proof_or_solution_tex": "任意の $\\eps>0$ について\n\\[\n \\{|f-g|>2\\eps\\}\\subset\\{|f_n-f|>\\eps\\}\\cup\\{|f_n-g|>\\eps\\}.\n\\]\n右辺の測度は0へ収束する．$\\eps=1/k$ とした集合の和を取れば $\\{f\\ne g\\}$ は零集合．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/09.tex",
-        "blob_sha": "5883960b7ffa0013940a56e24db907d2d5303f22",
+        "blob_sha": "18aeb1d8bc962e4fd90dd17b7c53de18edcc15f3",
         "first_line": 22,
         "last_line": 27
       },
@@ -3252,7 +3252,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/09.tex",
-        "blob_sha": "5883960b7ffa0013940a56e24db907d2d5303f22",
+        "blob_sha": "18aeb1d8bc962e4fd90dd17b7c53de18edcc15f3",
         "first_line": 28,
         "last_line": 28
       },
@@ -3274,7 +3274,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/09.tex",
-        "blob_sha": "5883960b7ffa0013940a56e24db907d2d5303f22",
+        "blob_sha": "18aeb1d8bc962e4fd90dd17b7c53de18edcc15f3",
         "first_line": 29,
         "last_line": 29
       },
@@ -3296,7 +3296,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/09.tex",
-        "blob_sha": "5883960b7ffa0013940a56e24db907d2d5303f22",
+        "blob_sha": "18aeb1d8bc962e4fd90dd17b7c53de18edcc15f3",
         "first_line": 30,
         "last_line": 30
       },
@@ -3318,7 +3318,7 @@
       "proof_or_solution_tex": "必要性は三角不等式による．十分性のため $n_k$ を増大に選び，$m,n\\ge n_k$ なら $\\mu(\\{|f_n-f_m|>2^{-k}\\})<2^{-k}$ となるようにする．$E_k=\\{|f_{n_{k+1}}-f_{n_k}|>2^{-k}\\}$ とすると，総和可能な例外集合の補題から a.e. の $x$ で十分大きい $k$ に対し $|f_{n_{k+1}}(x)-f_{n_k}(x)|\\le2^{-k}$．従って部分列は各点で Cauchy 列となり，実数の完備性により有限な極限 $f(x)$ を持つ．零集合上では0として $f$ を可測に取る．任意の $\\eps,\\delta>0$ について $m,n\\ge N$ なら $\\mu(\\{|f_m-f_n|>\\eps/2\\})<\\delta$ とできる．固定した $n\\ge N$ と十分大きな $k$ に対しこの評価を $m=n_k$ に適用する．a.e. で $|f_n-f|>\\eps$ なら $|f_n-f_{n_k}|>\\eps/2$ が最終的に成立するから，指示関数に Fatou を使って $\\mu(\\{|f_n-f|>\\eps\\})\\le\\delta$．よって測度収束が従う．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/09.tex",
-        "blob_sha": "5883960b7ffa0013940a56e24db907d2d5303f22",
+        "blob_sha": "18aeb1d8bc962e4fd90dd17b7c53de18edcc15f3",
         "first_line": 31,
         "last_line": 36
       },
@@ -3340,7 +3340,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/09.tex",
-        "blob_sha": "5883960b7ffa0013940a56e24db907d2d5303f22",
+        "blob_sha": "18aeb1d8bc962e4fd90dd17b7c53de18edcc15f3",
         "first_line": 37,
         "last_line": 37
       },
@@ -3362,7 +3362,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/09.tex",
-        "blob_sha": "5883960b7ffa0013940a56e24db907d2d5303f22",
+        "blob_sha": "18aeb1d8bc962e4fd90dd17b7c53de18edcc15f3",
         "first_line": 38,
         "last_line": 38
       },
@@ -3384,7 +3384,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/09.tex",
-        "blob_sha": "5883960b7ffa0013940a56e24db907d2d5303f22",
+        "blob_sha": "18aeb1d8bc962e4fd90dd17b7c53de18edcc15f3",
         "first_line": 39,
         "last_line": 39
       },
@@ -3406,7 +3406,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/09.tex",
-        "blob_sha": "5883960b7ffa0013940a56e24db907d2d5303f22",
+        "blob_sha": "18aeb1d8bc962e4fd90dd17b7c53de18edcc15f3",
         "first_line": 40,
         "last_line": 40
       },
@@ -3428,7 +3428,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/10.tex",
-        "blob_sha": "cd47e09763917ac30d6f3ff9ef0e150640993512",
+        "blob_sha": "6ccde276c45c28216a47cb2e5af3fc78dd66527d",
         "first_line": 2,
         "last_line": 2
       },
@@ -3450,7 +3450,7 @@
       "proof_or_solution_tex": "積分は零集合上の修正で変わらず，和・スカラー倍も同値類の代表によらない．$\\|f\\|_1=0$ は第7回の零積分の判定によって $[f]=[0]$ と同値．斉次性と三角不等式は第7・8回の積分の性質から従う．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/10.tex",
-        "blob_sha": "cd47e09763917ac30d6f3ff9ef0e150640993512",
+        "blob_sha": "6ccde276c45c28216a47cb2e5af3fc78dd66527d",
         "first_line": 3,
         "last_line": 4
       },
@@ -3472,7 +3472,7 @@
       "proof_or_solution_tex": "解析学 I の絶対収束による完備性判定を用いる．$\\sum_n\\|[u_n]\\|_1<\\infty$ とし，可積分な代表 $u_n$ を取る．非負関数 $g=\\sum_n|u_n|$ は\n\\[\n \\int g\\dd\\mu=\\sum_n\\|[u_n]\\|_1<\\infty\n\\]\nなので a.e. 有限である．$N=\\{g=\\infty\\}$ は可測零集合であり，$X\\setminus N$ で $u=\\sum_nu_n$，$N$ で $u=0$ とする．可測性は第6回の極限の命題，$|u|\\le g\\ae$ から可積分性が従う．さらに\n\\[\n \\left\\|[u]-\\sum_{n=1}^N[u_n]\\right\\|_1\n \\le\\int\\sum_{n>N}|u_n|\\dd\\mu=\\sum_{n>N}\\|[u_n]\\|_1\\longrightarrow0.\n\\]\nよって絶対収束級数はすべて収束する．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/10.tex",
-        "blob_sha": "cd47e09763917ac30d6f3ff9ef0e150640993512",
+        "blob_sha": "6ccde276c45c28216a47cb2e5af3fc78dd66527d",
         "first_line": 5,
         "last_line": 15
       },
@@ -3503,7 +3503,7 @@
       "proof_or_solution_tex": "$f\\ge0$ の場合は $0\\le s_n\\uparrow f$ を二進近似で取る．$\\int(f-s_n)=\\int f-\\int s_n\\to0$．実数値の場合は正負部分の近似の差，複素数値の場合は実虚部分の近似を組み合わせる．各 $s_n$ の非零値集合は可積分性により有限測度である．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/10.tex",
-        "blob_sha": "cd47e09763917ac30d6f3ff9ef0e150640993512",
+        "blob_sha": "6ccde276c45c28216a47cb2e5af3fc78dd66527d",
         "first_line": 16,
         "last_line": 17
       },
@@ -3521,11 +3521,11 @@
       "environment": "st",
       "title": "積分の絶対連続性",
       "status": "draft_pending_independent_semantic_review",
-      "statement_tex": "測度空間 $(X,\\A,\\mu)$ において，$f\\in\\mathcal L^1(\\mu)$ なら任意の $\\eps>0$ に対し $\\delta>0$ が存在して $\\mu(A)<\\delta\\Rightarrow\\int_A|f|\\dd\\mu<\\eps$．\n",
+      "statement_tex": "測度空間 $(X,\\A,\\mu)$ において，$f\\in\\mathcal L^1(\\mu)$ なら任意の $\\eps>0$ に対し $\\delta>0$ が存在して 任意の $A\\in\\A$ について $\\mu(A)<\\delta\\Rightarrow\\int_A|f|\\dd\\mu<\\eps$．\n",
       "proof_or_solution_tex": "$M>0$ を $\\int_{\\{|f|>M\\}}|f|<\\eps/2$ となるように選ぶ（優収束）．$\\int_A|f|\\le M\\mu(A)+\\eps/2$ なので $\\delta=\\eps/(2M)$ と取る．有限測度空間であることは仮定していない．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/10.tex",
-        "blob_sha": "cd47e09763917ac30d6f3ff9ef0e150640993512",
+        "blob_sha": "6ccde276c45c28216a47cb2e5af3fc78dd66527d",
         "first_line": 18,
         "last_line": 19
       },
@@ -3547,7 +3547,7 @@
       "proof_or_solution_tex": "第7回の評価から $\\eps\\mu(\\{|f_n-f|>\\eps\\})\\le\\|f_n-f\\|_1$．第9回の部分列抽出を適用する．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/10.tex",
-        "blob_sha": "cd47e09763917ac30d6f3ff9ef0e150640993512",
+        "blob_sha": "6ccde276c45c28216a47cb2e5af3fc78dd66527d",
         "first_line": 20,
         "last_line": 21
       },
@@ -3565,11 +3565,11 @@
       "environment": "st",
       "title": "Riemann積分との一致",
       "status": "draft_pending_independent_semantic_review",
-      "statement_tex": "有限閉区間 $[a,b]$ 上の有界実数値関数 $f$ が Riemann 可積分なら $\\lambda$ に関して可測・可積分であり，Lebesgue積分は Riemann積分に一致する．\n",
+      "statement_tex": "実数 $a\\le b$ を端点とする有限閉区間 $[a,b]\\subset\\R$ 上の有界実数値関数 $f$ が Riemann 可積分なら $\\lambda$ に関して可測・可積分であり，Lebesgue積分は Riemann積分に一致する．\n",
       "proof_or_solution_tex": "微分積分学 II の Darboux 判定により，上和と下和の差が $2^{-n}$ 未満となる分割を選ぶ．これらの分割から上下の階段関数 $l_n\\le f\\le u_n$ を作る（分割点では全体の下限・上限を用いればよい．点は零集合である）．$L_n=\\max_{k\\le n}l_k$，$U_n=\\min_{k\\le n}u_k$ とおけば $L_n\\uparrow L$，$U_n\\downarrow U$，$L\\le f\\le U$．$L,U$ は Borel可測で，\n\\[\n 0\\le\\int(U-L)\\dd\\lambda\\le\\int(u_n-l_n)\\dd\\lambda<2^{-n}.\n\\]\n従って $U=L\\ae$．完備性から $f$ は可測であり，有限区間で有界なので可積分．$\\int l_n\\le\\int f\\le\\int u_n$ で両端は Riemann積分の下和・上和に等しい．極限から一致を得る．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/10.tex",
-        "blob_sha": "cd47e09763917ac30d6f3ff9ef0e150640993512",
+        "blob_sha": "6ccde276c45c28216a47cb2e5af3fc78dd66527d",
         "first_line": 22,
         "last_line": 27
       },
@@ -3587,11 +3587,11 @@
       "environment": "st",
       "title": "非負広義積分",
       "status": "draft_pending_independent_semantic_review",
-      "statement_tex": "$f:[a,\\infty)\\to[0,\\infty)$ が各有界閉区間で Riemann可積分なら\n\\[\n \\int_{[a,\\infty)} f\\dd\\lambda=\\lim_{b\\to\\infty}\\int_a^b f(x)\\,dx.\n\\]\n",
+      "statement_tex": "実数 $a\\in\\R$ と関数 $f:[a,\\infty)\\to[0,\\infty)$ が各有界閉区間で Riemann可積分なら\n\\[\n \\int_{[a,\\infty)} f\\dd\\lambda=\\lim_{b\\to\\infty}\\int_a^b f(x)\\,dx.\n\\]\n",
       "proof_or_solution_tex": "有界区間上の一致と単調収束による．符号を変える関数については $|f|$ の広義積分が有限なら正負部分に適用できる．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/10.tex",
-        "blob_sha": "cd47e09763917ac30d6f3ff9ef0e150640993512",
+        "blob_sha": "6ccde276c45c28216a47cb2e5af3fc78dd66527d",
         "first_line": 28,
         "last_line": 32
       },
@@ -3613,7 +3613,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/10.tex",
-        "blob_sha": "cd47e09763917ac30d6f3ff9ef0e150640993512",
+        "blob_sha": "6ccde276c45c28216a47cb2e5af3fc78dd66527d",
         "first_line": 33,
         "last_line": 33
       },
@@ -3635,7 +3635,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/10.tex",
-        "blob_sha": "cd47e09763917ac30d6f3ff9ef0e150640993512",
+        "blob_sha": "6ccde276c45c28216a47cb2e5af3fc78dd66527d",
         "first_line": 34,
         "last_line": 34
       },
@@ -3653,11 +3653,11 @@
       "environment": "st",
       "title": "連続関数による稠密性",
       "status": "draft_pending_independent_semantic_review",
-      "statement_tex": "$\\R$ 上の Lebesgue 測度 $\\lambda$ について，コンパクトな台を持つ連続関数全体は $L^1(\\lambda)$ において稠密である．\n",
+      "statement_tex": "$\\R$ 上の Lebesgue 測度 $\\lambda$ について，コンパクトな台を持つ連続関数 $f:\\R\\to\\R$（または $\\C$）の全体は $L^1(\\lambda)$ において稠密である．\n",
       "proof_or_solution_tex": "単関数の稠密性から有限測度可測集合 $A$ の指示関数を近似すれば十分である．正則性により $K\\subset A$ コンパクト，$\\lambda(A\\setminus K)<\\eps$ を選ぶ．$K$ を含む有界開集合 $U$ を $\\lambda(U\\setminus K)<\\eps$ となるように取る．$K$ が空なら0で近似できる．そうでなければ\n\\[\n u(x)=\\frac{d(x,U^c)}{d(x,K)+d(x,U^c)}\n\\]\nとおく（距離は実直線の通常の距離）．分母は0にならず，距離関数は連続である（位相空間論）．$0\\le u\\le1$，$u=1$ on $K$，$u=0$ on $U^c$．従って台はコンパクトな $\\overline U$ に含まれ，$\\|u-\\ind_A\\|_1\\le\\lambda(A\\setminus K)+\\lambda(U\\setminus K)<2\\eps$．有限個の指示関数の線形結合に適用して結論を得る．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/10.tex",
-        "blob_sha": "cd47e09763917ac30d6f3ff9ef0e150640993512",
+        "blob_sha": "6ccde276c45c28216a47cb2e5af3fc78dd66527d",
         "first_line": 35,
         "last_line": 40
       },
@@ -3679,7 +3679,7 @@
       "proof_or_solution_tex": "各 $x\\in I$ に対し局所振動\n\\[\n \\omega_f(x)=\\inf_{r>0}\\left(\\sup_{y\\in I,\\ |y-x|<r}f(y)-\\inf_{y\\in I,\\ |y-x|<r}f(y)\\right)\n\\]\nを考える．$\\omega_f(x)=0$ と連続性は同値．$D_t=\\{x\\in I:\\omega_f(x)\\ge t\\}$ ($t>0$) は閉集合である．実際 $\\omega_f(x)<t$ ならある近傍で振動が $t$ 未満であり，近くの点にも同じ評価が成立する．不連続点は $D=\\bigcup_kD_{1/k}$ である．\nRiemann 可積分なら Darboux 上下和の差を任意に小さくできる．分割点を除いて $D_t$ に属する点は振動が $t$ 以上の小区間にしか属さないので，その測度は上下和の差を $t$ で割った値以下である．従って $\\lambda(D_t)=0$，$\\lambda(D)=0$．\n逆に $D$ が零集合とする．$|f|\\le M$ とし，$t>0$ を固定する．$D_t$ を測度 $\\eps$ 未満の開集合 $U$ で覆う．$I\\setminus U$ の各点は振動 $t$ 未満の相対開近傍を持つ．これらと $U$ は $I$ を覆い，コンパクト性から有限部分被覆を取れる．さらに十分細かい等分割の各小区間はこの被覆のいずれかに含まれる．実際，もしどんな細分でも含まれない小区間があれば長さが0に近づくものから点列を選び，コンパクト性による収束部分列の極限を含む開近傍に結局区間全体が入るため矛盾する．$U$ に含まれる小区間の総長は $\\lambda(U)<\\eps$，他の小区間の振動は $t$ 未満である．よって上下和の差は $2M\\eps+t(b-a)$ 以下である．$\\eps,t$ を任意に小さくして Darboux 判定を適用する．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/10.tex",
-        "blob_sha": "cd47e09763917ac30d6f3ff9ef0e150640993512",
+        "blob_sha": "6ccde276c45c28216a47cb2e5af3fc78dd66527d",
         "first_line": 41,
         "last_line": 48
       },
@@ -3701,7 +3701,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/10.tex",
-        "blob_sha": "cd47e09763917ac30d6f3ff9ef0e150640993512",
+        "blob_sha": "6ccde276c45c28216a47cb2e5af3fc78dd66527d",
         "first_line": 49,
         "last_line": 49
       },
@@ -3723,7 +3723,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/10.tex",
-        "blob_sha": "cd47e09763917ac30d6f3ff9ef0e150640993512",
+        "blob_sha": "6ccde276c45c28216a47cb2e5af3fc78dd66527d",
         "first_line": 50,
         "last_line": 50
       },
@@ -3745,7 +3745,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/10.tex",
-        "blob_sha": "cd47e09763917ac30d6f3ff9ef0e150640993512",
+        "blob_sha": "6ccde276c45c28216a47cb2e5af3fc78dd66527d",
         "first_line": 51,
         "last_line": 51
       },
@@ -3767,7 +3767,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/10.tex",
-        "blob_sha": "cd47e09763917ac30d6f3ff9ef0e150640993512",
+        "blob_sha": "6ccde276c45c28216a47cb2e5af3fc78dd66527d",
         "first_line": 52,
         "last_line": 52
       },
@@ -4191,11 +4191,11 @@
       "environment": "st",
       "title": "制限測度",
       "status": "draft_pending_independent_semantic_review",
-      "statement_tex": "測度空間 $(X,\\A,\\mu)$ において，可測集合 $E\\in\\A$ に対し $\\mu|_E(A)=\\mu(A\\cap E)$ と定める．また $E$ 上の制限 $\\sigma$ 代数 $\\A|_E$ に同じ値を割り当てた測度もこの記号で表す．",
+      "statement_tex": "測度空間 $(X,\\A,\\mu)$ において，可測集合 $E\\in\\A$ に対し 各 $A\\in\\A$ に対し $\\mu|_E(A)=\\mu(A\\cap E)$ と定める．また $E$ 上の制限 $\\sigma$ 代数 $\\A|_E$ に同じ値を割り当てた測度もこの記号で表す．",
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/11.tex",
-        "blob_sha": "1c22dbc99de9935ad5c4ced4c20300e8d4117cb6",
+        "blob_sha": "687d3b5c71de921ebaa0fb0041e7cc19f68d1fd6",
         "first_line": 2,
         "last_line": 2
       },
@@ -4217,7 +4217,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/11.tex",
-        "blob_sha": "1c22dbc99de9935ad5c4ced4c20300e8d4117cb6",
+        "blob_sha": "687d3b5c71de921ebaa0fb0041e7cc19f68d1fd6",
         "first_line": 3,
         "last_line": 7
       },
@@ -4248,7 +4248,7 @@
       "proof_or_solution_tex": "$h=\\ind_B$ の場合は像測度の定義に他ならない．非負単関数には線形性で拡張する．任意の非負可測関数には単調近似と単調収束を使う．実・複素の場合は $|h|$ への適用で可積分性の同値性を得て，正負部分・実虚部分へ適用する．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/11.tex",
-        "blob_sha": "1c22dbc99de9935ad5c4ced4c20300e8d4117cb6",
+        "blob_sha": "687d3b5c71de921ebaa0fb0041e7cc19f68d1fd6",
         "first_line": 8,
         "last_line": 13
       },
@@ -4279,7 +4279,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/11.tex",
-        "blob_sha": "1c22dbc99de9935ad5c4ced4c20300e8d4117cb6",
+        "blob_sha": "687d3b5c71de921ebaa0fb0041e7cc19f68d1fd6",
         "first_line": 14,
         "last_line": 14
       },
@@ -4301,7 +4301,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/11.tex",
-        "blob_sha": "1c22dbc99de9935ad5c4ced4c20300e8d4117cb6",
+        "blob_sha": "687d3b5c71de921ebaa0fb0041e7cc19f68d1fd6",
         "first_line": 15,
         "last_line": 19
       },
@@ -4319,11 +4319,11 @@
       "environment": "st",
       "title": "密度付き測度",
       "status": "draft_pending_independent_semantic_review",
-      "statement_tex": "測度空間 $(X,\\A,\\mu)$ において，$w:X\\to[0,\\infty]$ が可測なら $(w\\mu)(A)=\\int_A w\\dd\\mu$ と定める．第7回の正項級数の積分により測度である．",
+      "statement_tex": "測度空間 $(X,\\A,\\mu)$ において，$w:X\\to[0,\\infty]$ が可測なら 各 $A\\in\\A$ について $(w\\mu)(A)=\\int_A w\\dd\\mu$ と定める．第7回の正項級数の積分により測度である．",
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/11.tex",
-        "blob_sha": "1c22dbc99de9935ad5c4ced4c20300e8d4117cb6",
+        "blob_sha": "687d3b5c71de921ebaa0fb0041e7cc19f68d1fd6",
         "first_line": 20,
         "last_line": 20
       },
@@ -4341,11 +4341,11 @@
       "environment": "st",
       "title": "密度付き測度の積分",
       "status": "draft_pending_independent_semantic_review",
-      "statement_tex": "測度空間 $(X,\\A,\\mu)$ 上の非負可測関数 $w$ に対して，非負可測関数 $f$ について\n\\[\n \\int f\\dd(w\\mu)=\\int fw\\dd\\mu.\n\\]\n",
+      "statement_tex": "測度空間 $(X,\\A,\\mu)$ 上の非負可測関数 $w,f:X\\to[0,\\infty]$ について\n\\[\n \\int f\\dd(w\\mu)=\\int fw\\dd\\mu.\n\\]\n",
       "proof_or_solution_tex": "指示関数の場合は定義．非負単関数の場合は加法性．$s_n\\uparrow f$ に対し $s_nw\\uparrow fw$ が成立する（$w=\\infty$ の場合にも $0\\cdot\\infty=0$ の規約で成立）ので単調収束により一般の場合が従う．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/11.tex",
-        "blob_sha": "1c22dbc99de9935ad5c4ced4c20300e8d4117cb6",
+        "blob_sha": "687d3b5c71de921ebaa0fb0041e7cc19f68d1fd6",
         "first_line": 21,
         "last_line": 25
       },
@@ -4363,11 +4363,11 @@
       "environment": "st",
       "title": "密度の合成",
       "status": "draft_pending_independent_semantic_review",
-      "statement_tex": "測度空間 $(X,\\A,\\mu)$ において，非負可測 $u,w$ に対して $u(w\\mu)=(uw)\\mu$．実数値可測 $f$ に対して $\\int |f|\\dd(w\\mu)=\\int |f|w\\dd\\mu$．右辺が有限なら $\\int f\\dd(w\\mu)=\\int fw\\dd\\mu$（$fw$ が無限値となる零集合上は0に修正する）．",
+      "statement_tex": "測度空間 $(X,\\A,\\mu)$ において，非負可測関数 $u,w:X\\to[0,\\infty]$ に対して $u(w\\mu)=(uw)\\mu$．実数値可測 $f$ に対して $\\int |f|\\dd(w\\mu)=\\int |f|w\\dd\\mu$．右辺が有限なら $\\int f\\dd(w\\mu)=\\int fw\\dd\\mu$（$fw$ が無限値となる零集合上は0に修正する）．",
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/11.tex",
-        "blob_sha": "1c22dbc99de9935ad5c4ced4c20300e8d4117cb6",
+        "blob_sha": "687d3b5c71de921ebaa0fb0041e7cc19f68d1fd6",
         "first_line": 26,
         "last_line": 26
       },
@@ -4389,7 +4389,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/11.tex",
-        "blob_sha": "1c22dbc99de9935ad5c4ced4c20300e8d4117cb6",
+        "blob_sha": "687d3b5c71de921ebaa0fb0041e7cc19f68d1fd6",
         "first_line": 27,
         "last_line": 27
       },
@@ -4411,7 +4411,7 @@
       "proof_or_solution_tex": "零集合上の積分は0．第二の主張は $\\nu$ が $N$ と $N^c$ の両方で0となることによる．最後は $\\int_Aw=0$ なら $w\\ind_A=0\\ae$ という零積分の判定から従う．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/11.tex",
-        "blob_sha": "1c22dbc99de9935ad5c4ced4c20300e8d4117cb6",
+        "blob_sha": "687d3b5c71de921ebaa0fb0041e7cc19f68d1fd6",
         "first_line": 28,
         "last_line": 29
       },
@@ -4433,7 +4433,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/11.tex",
-        "blob_sha": "1c22dbc99de9935ad5c4ced4c20300e8d4117cb6",
+        "blob_sha": "687d3b5c71de921ebaa0fb0041e7cc19f68d1fd6",
         "first_line": 30,
         "last_line": 30
       },
@@ -4455,7 +4455,7 @@
       "proof_or_solution_tex": "像測度公式により $\\int|f\\circ T|\\dd\\mu=\\int|f|\\dd\\mu$．また $f=g\\ae$ なら $\\mu(T^{-1}(\\{f\\ne g\\}))=\\mu(\\{f\\ne g\\})=0$ なので同値類上で well-defined である．線形性は各点での演算から従う．一般に全射であるとは限らない．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/11.tex",
-        "blob_sha": "1c22dbc99de9935ad5c4ced4c20300e8d4117cb6",
+        "blob_sha": "687d3b5c71de921ebaa0fb0041e7cc19f68d1fd6",
         "first_line": 31,
         "last_line": 32
       },
@@ -4477,7 +4477,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/11.tex",
-        "blob_sha": "1c22dbc99de9935ad5c4ced4c20300e8d4117cb6",
+        "blob_sha": "687d3b5c71de921ebaa0fb0041e7cc19f68d1fd6",
         "first_line": 33,
         "last_line": 33
       },
@@ -4499,7 +4499,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/11.tex",
-        "blob_sha": "1c22dbc99de9935ad5c4ced4c20300e8d4117cb6",
+        "blob_sha": "687d3b5c71de921ebaa0fb0041e7cc19f68d1fd6",
         "first_line": 34,
         "last_line": 34
       },
@@ -4521,7 +4521,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/11.tex",
-        "blob_sha": "1c22dbc99de9935ad5c4ced4c20300e8d4117cb6",
+        "blob_sha": "687d3b5c71de921ebaa0fb0041e7cc19f68d1fd6",
         "first_line": 35,
         "last_line": 35
       },
@@ -4543,7 +4543,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/11.tex",
-        "blob_sha": "1c22dbc99de9935ad5c4ced4c20300e8d4117cb6",
+        "blob_sha": "687d3b5c71de921ebaa0fb0041e7cc19f68d1fd6",
         "first_line": 36,
         "last_line": 36
       },
@@ -4561,11 +4561,11 @@
       "environment": "st",
       "title": "積可測空間",
       "status": "draft_pending_independent_semantic_review",
-      "statement_tex": "可測空間 $(X,\\A),(Y,\\B)$ に対し\n\\[\n \\A\\otimes\\B=\\sigma(\\{A\\times B:A\\in\\A,\\ B\\in\\B\\})\n\\]\nを積 $\\sigma$ 代数という．$E\\subset X\\times Y$ の切断を $E_x=\\{y:(x,y)\\in E\\}$，$E^y=\\{x:(x,y)\\in E\\}$ とする．",
+      "statement_tex": "可測空間 $(X,\\A),(Y,\\B)$ に対し\n\\[\n \\A\\otimes\\B=\\sigma(\\{A\\times B:A\\in\\A,\\ B\\in\\B\\})\n\\]\nを積 $\\sigma$ 代数という．$E\\subset X\\times Y$ の切断を $E_x=\\{y\\in Y:(x,y)\\in E\\}$，$E^y=\\{x\\in X:(x,y)\\in E\\}$ とする．",
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/12.tex",
-        "blob_sha": "0309a0d37800d01f8129442d6fdd61e557ec6831",
+        "blob_sha": "7775fc3ea02e05cb7aa80ad03970eb6532b76227",
         "first_line": 2,
         "last_line": 6
       },
@@ -4583,11 +4583,11 @@
       "environment": "st",
       "title": "切断と積可測性",
       "status": "draft_pending_independent_semantic_review",
-      "statement_tex": "可測空間 $(X,\\A),(Y,\\B)$ に対し，$E\\in\\A\\otimes\\B$ なら全ての $x,y$ に対して $E_x\\in\\B$，$E^y\\in\\A$．また座標射影は可測であり，可測写像 $f,g$ の組 $(f,g)$ は積可測空間に値を取る可測写像である．\n",
+      "statement_tex": "可測空間 $(X,\\A),(Y,\\B)$ に対し，$E\\in\\A\\otimes\\B$ なら全ての $x\\in X,y\\in Y$ に対して $E_x\\in\\B$，$E^y\\in\\A$．また座標射影は可測であり，可測写像 $f,g$ の組 $(f,g)$ は積可測空間に値を取る可測写像である．\n",
       "proof_or_solution_tex": "全ての切断が可測であるという条件は補集合・可算和について閉じ，長方形で成立する．射影の逆像は長方形である．$(f,g)^{-1}(A\\times B)=f^{-1}(A)\\cap g^{-1}(B)$ なので生成族判定を使う．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/12.tex",
-        "blob_sha": "0309a0d37800d01f8129442d6fdd61e557ec6831",
+        "blob_sha": "7775fc3ea02e05cb7aa80ad03970eb6532b76227",
         "first_line": 7,
         "last_line": 8
       },
@@ -4605,11 +4605,11 @@
       "environment": "st",
       "title": "切断測度の可測性",
       "status": "draft_pending_independent_semantic_review",
-      "statement_tex": "可測空間 $(X,\\A),(Y,\\B)$ に対し，$\\nu$ を $Y$ 上の $\\sigma$ 有限測度とする．$E\\in\\A\\otimes\\B$ に対して $x\\mapsto\\nu(E_x)$ は可測である．\n",
+      "statement_tex": "可測空間 $(X,\\A),(Y,\\B)$ に対し，$\\nu$ を $(Y,\\B)$ 上の $\\sigma$ 有限測度とする．$E\\in\\A\\otimes\\B$ に対して $x\\mapsto\\nu(E_x)$ は可測である．\n",
       "proof_or_solution_tex": "$\\nu(Y)<\\infty$ の場合，結論が成立する $E$ 全体を $\\D$ とする．長方形では $\\nu((A\\times B)_x)=\\nu(B)\\ind_A(x)$．$\\D$ は全体集合を含み，補集合では $\\nu((E^c)_x)=\\nu(Y)-\\nu(E_x)$ であり，互いに素な可算和では切断測度が各切断測度の和になる．よって Dynkin 系であり，長方形の $\\pi$ 系を含むので $\\pi$--$\\lambda$ 定理から積 $\\sigma$ 代数を含む．一般には $Y_n\\uparrow Y$，$\\nu(Y_n)<\\infty$ として $\\nu(E_x\\cap Y_n)\\uparrow\\nu(E_x)$ を使う．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/12.tex",
-        "blob_sha": "0309a0d37800d01f8129442d6fdd61e557ec6831",
+        "blob_sha": "7775fc3ea02e05cb7aa80ad03970eb6532b76227",
         "first_line": 9,
         "last_line": 10
       },
@@ -4631,7 +4631,7 @@
       "proof_or_solution_tex": "第一の積分で集合関数 $\\rho$ を定める．前命題により被積分関数は可測である．互いに素な $E_n$ に対して $\\nu((\\bigcup_nE_n)_x)=\\sum_n\\nu((E_n)_x)$ だから正項級数の積分より $\\rho(\\bigcup_n E_n)=\\sum_n\\rho(E_n)$．空集合で0となり測度である．長方形では上式の積が得られる．$X_n\\uparrow X$，$Y_n\\uparrow Y$ を有限測度の被覆として，$X_n\\times Y_n$ は長方形の $\\pi$ 系の有限測度被覆である．第2回の一意性により所望の測度は唯一である．第二の積分による集合関数も同じ長方形の値を持つ測度なので一致する．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/12.tex",
-        "blob_sha": "0309a0d37800d01f8129442d6fdd61e557ec6831",
+        "blob_sha": "7775fc3ea02e05cb7aa80ad03970eb6532b76227",
         "first_line": 11,
         "last_line": 20
       },
@@ -4662,7 +4662,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/12.tex",
-        "blob_sha": "0309a0d37800d01f8129442d6fdd61e557ec6831",
+        "blob_sha": "7775fc3ea02e05cb7aa80ad03970eb6532b76227",
         "first_line": 21,
         "last_line": 21
       },
@@ -4684,7 +4684,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/12.tex",
-        "blob_sha": "0309a0d37800d01f8129442d6fdd61e557ec6831",
+        "blob_sha": "7775fc3ea02e05cb7aa80ad03970eb6532b76227",
         "first_line": 22,
         "last_line": 22
       },
@@ -4706,7 +4706,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/12.tex",
-        "blob_sha": "0309a0d37800d01f8129442d6fdd61e557ec6831",
+        "blob_sha": "7775fc3ea02e05cb7aa80ad03970eb6532b76227",
         "first_line": 23,
         "last_line": 23
       },
@@ -4728,7 +4728,7 @@
       "proof_or_solution_tex": "三つの可測集合の直積は両側の積 $\\sigma$ 代数を生成する．固定した $A_3$ について $E\\times A_3$ が3重長方形の生成する $\\sigma$ 代数に属する $E$ の族は，補集合を $X_1\\times X_2\\times A_3$ の中で取ることにより $\\sigma$ 代数となり，2重長方形を含む．従って一方の包含が従い，逆も同様．双方の測度は長方形で $\\mu_1(A_1)\\mu_2(A_2)\\mu_3(A_3)$ を与え，有限測度の長方形列で全体を覆えるから一意性が適用できる．帰納的に任意の有限個の積についても同様である．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/12.tex",
-        "blob_sha": "0309a0d37800d01f8129442d6fdd61e557ec6831",
+        "blob_sha": "7775fc3ea02e05cb7aa80ad03970eb6532b76227",
         "first_line": 24,
         "last_line": 25
       },
@@ -4750,7 +4750,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/12.tex",
-        "blob_sha": "0309a0d37800d01f8129442d6fdd61e557ec6831",
+        "blob_sha": "7775fc3ea02e05cb7aa80ad03970eb6532b76227",
         "first_line": 26,
         "last_line": 26
       },
@@ -4772,7 +4772,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/12.tex",
-        "blob_sha": "0309a0d37800d01f8129442d6fdd61e557ec6831",
+        "blob_sha": "7775fc3ea02e05cb7aa80ad03970eb6532b76227",
         "first_line": 27,
         "last_line": 27
       },
@@ -4794,7 +4794,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/12.tex",
-        "blob_sha": "0309a0d37800d01f8129442d6fdd61e557ec6831",
+        "blob_sha": "7775fc3ea02e05cb7aa80ad03970eb6532b76227",
         "first_line": 28,
         "last_line": 28
       },
@@ -4816,7 +4816,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/12.tex",
-        "blob_sha": "0309a0d37800d01f8129442d6fdd61e557ec6831",
+        "blob_sha": "7775fc3ea02e05cb7aa80ad03970eb6532b76227",
         "first_line": 29,
         "last_line": 29
       },
@@ -5017,7 +5017,7 @@
       "proof_or_solution_tex": "固定した $x$ について可測性は $f^{-1}(B)$ の切断の可測性による．指示関数 $f=\\ind_E$ に対しては第12回の積測度の構成そのものである．非負単関数の場合は有限和で成立し，一般の $f$ に対しては単関数 $s_n\\uparrow f$ を選ぶ．各切断で単調収束定理を適用すると $\\int_Y s_n(x,y)\\dd\\nu(y)\\uparrow\\int_Y f(x,y)\\dd\\nu(y)$ なので内側の積分は可測．さらに外側の積分と積空間上の積分で単調収束を使えば第一の等号を得る．第二の等号も同様である．積分値は無限でもよい．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/13.tex",
-        "blob_sha": "9342ba7be988d0a16c38cacc2f915a7dfaa4d51c",
+        "blob_sha": "841105d597ddb505d72cb3f8cf443c141d2fbce3",
         "first_line": 2,
         "last_line": 8
       },
@@ -5044,11 +5044,11 @@
       "environment": "st",
       "title": "Fubini",
       "status": "draft_pending_independent_semantic_review",
-      "statement_tex": "可測空間 $(X,\\A),(Y,\\B)$ 上のそれぞれの $\\sigma$ 有限測度を $\\mu,\\nu$ とする．実・複素積可測関数 $f$ が $\\mu\\times\\nu$ に関して可積分であるとする．このとき $\\mu$-a.e. $x$ について $f(x,\\cdot)$ は $\\nu$ 可積分，$\\nu$-a.e. $y$ について $f(\\cdot,y)$ は $\\mu$ 可積分であり，内側の積分を例外集合上で0と定めれば両反復積分は可積分で Tonelli と同じ等式が成立する．\n",
+      "statement_tex": "可測空間 $(X,\\A),(Y,\\B)$ 上のそれぞれの $\\sigma$ 有限測度を $\\mu,\\nu$ とする．実数値または複素数値の積可測関数 $f$ が $\\mu\\times\\nu$ に関して可積分であるとする．このとき $\\mu$-a.e. $x$ について $f(x,\\cdot)$ は $\\nu$ 可積分，$\\nu$-a.e. $y$ について $f(\\cdot,y)$ は $\\mu$ 可積分であり，内側の積分を例外集合上で0と定めれば両反復積分は可積分で Tonelli と同じ等式が成立する．\n",
       "proof_or_solution_tex": "$|f|$ に Tonelli を適用すると，内側の絶対値積分の積分は有限である．第7回の判定により内側の絶対値積分は a.e. 有限である．その例外集合は可測零集合．実数値の場合は $f^+,f^-$ に Tonelli を適用し，それぞれの積分が有限なので両等式を引き算できる．内側の符号付き積分は二つの非負可測関数の差を例外集合上で0にしたものであり，可測かつ積分の絶対値評価により可積分である．複素数値の場合は実虚成分に適用する．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/13.tex",
-        "blob_sha": "9342ba7be988d0a16c38cacc2f915a7dfaa4d51c",
+        "blob_sha": "841105d597ddb505d72cb3f8cf443c141d2fbce3",
         "first_line": 9,
         "last_line": 10
       },
@@ -5079,7 +5079,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/13.tex",
-        "blob_sha": "9342ba7be988d0a16c38cacc2f915a7dfaa4d51c",
+        "blob_sha": "841105d597ddb505d72cb3f8cf443c141d2fbce3",
         "first_line": 11,
         "last_line": 11
       },
@@ -5101,7 +5101,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/13.tex",
-        "blob_sha": "9342ba7be988d0a16c38cacc2f915a7dfaa4d51c",
+        "blob_sha": "841105d597ddb505d72cb3f8cf443c141d2fbce3",
         "first_line": 12,
         "last_line": 16
       },
@@ -5123,7 +5123,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/13.tex",
-        "blob_sha": "9342ba7be988d0a16c38cacc2f915a7dfaa4d51c",
+        "blob_sha": "841105d597ddb505d72cb3f8cf443c141d2fbce3",
         "first_line": 17,
         "last_line": 17
       },
@@ -5141,11 +5141,11 @@
       "environment": "st",
       "title": "layer-cake representation",
       "status": "draft_pending_independent_semantic_review",
-      "statement_tex": "$\\sigma$ 有限測度空間 $(X,\\A,\\mu)$ 上の非負可測関数 $h$ に対して\n\\[\n \\int_X h\\dd\\mu=\\int_0^\\infty\\mu(\\{x:h(x)>t\\})\\dd\\lambda_B(t).\n\\]\n",
+      "statement_tex": "$\\sigma$ 有限測度空間 $(X,\\A,\\mu)$ 上の非負可測関数 $h:X\\to[0,\\infty]$ に対して\n\\[\n \\int_X h\\dd\\mu=\\int_0^\\infty\\mu(\\{x:h(x)>t\\})\\dd\\lambda_B(t).\n\\]\n",
       "proof_or_solution_tex": "$E=\\{(x,t):0<t<h(x)\\}$ は積可測である．例えば $t<h(x)$ は $t<r<h(x)$ となる有理数 $r$ が存在することと同値なので可算和で表される．$\\ind_E$ に Tonelli を適用する．$x$ 固定の切断の長さは $h(x)$，$t$ 固定の切断の測度は右辺の被積分関数となる．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/13.tex",
-        "blob_sha": "9342ba7be988d0a16c38cacc2f915a7dfaa4d51c",
+        "blob_sha": "841105d597ddb505d72cb3f8cf443c141d2fbce3",
         "first_line": 18,
         "last_line": 22
       },
@@ -5168,7 +5168,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/13.tex",
-        "blob_sha": "9342ba7be988d0a16c38cacc2f915a7dfaa4d51c",
+        "blob_sha": "841105d597ddb505d72cb3f8cf443c141d2fbce3",
         "first_line": 23,
         "last_line": 23
       },
@@ -5186,11 +5186,11 @@
       "environment": "st",
       "title": "畳み込みの基本評価",
       "status": "draft_pending_independent_semantic_review",
-      "statement_tex": "$f,g\\in L^1(\\R,\\lambda_B)$ とする．a.e. $x$ に対して\n\\[\n (f*g)(x)=\\int_\\R f(x-y)g(y)\\dd\\lambda_B(y)\n\\]\nが定義され，$f*g\\in L^1$ かつ $\\|f*g\\|_1\\le\\|f\\|_1\\|g\\|_1$．\n",
+      "statement_tex": "$f,g\\in L^1(\\R,\\lambda_B)$ とする．$\\lambda_B$-a.e. $x\\in\\R$ に対して\n\\[\n (f*g)(x)=\\int_\\R f(x-y)g(y)\\dd\\lambda_B(y)\n\\]\nが定義され，$f*g\\in L^1$ かつ $\\|f*g\\|_1\\le\\|f\\|_1\\|g\\|_1$．\n",
       "proof_or_solution_tex": "可測代表を選ぶと $(x,y)\\mapsto f(x-y)g(y)$ は Borel 可測．Tonelli と平行移動不変性，像測度に関する積分変換により\n\\[\n \\int_\\R\\int_\\R|f(x-y)g(y)|\\dd\\lambda_B(x)\\dd\\lambda_B(y)\n =\\int_\\R |g(y)|\\|f\\|_1\\dd\\lambda_B(y)<\\infty.\n\\]\nFubini と積分の絶対値評価から結論が従う．代表を変えても同じ評価を差に適用すれば $L^1$ の元は変わらない．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/13.tex",
-        "blob_sha": "9342ba7be988d0a16c38cacc2f915a7dfaa4d51c",
+        "blob_sha": "841105d597ddb505d72cb3f8cf443c141d2fbce3",
         "first_line": 24,
         "last_line": 34
       },
@@ -5212,7 +5212,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/13.tex",
-        "blob_sha": "9342ba7be988d0a16c38cacc2f915a7dfaa4d51c",
+        "blob_sha": "841105d597ddb505d72cb3f8cf443c141d2fbce3",
         "first_line": 35,
         "last_line": 41
       },
@@ -5230,11 +5230,11 @@
       "environment": "st",
       "title": "畳み込みの交換法則",
       "status": "draft_pending_independent_semantic_review",
-      "statement_tex": "$f,g\\in L^1(\\lambda_B)$ について $f*g=g*f$ が $L^1$ の元として成立する．\n",
+      "statement_tex": "実直線の Borel Lebesgue 測度 $\\lambda_B$ に関して $f,g\\in L^1(\\lambda_B)$ について $f*g=g*f$ が $L^1$ の元として成立する．\n",
       "proof_or_solution_tex": "両方の畳み込みが定義できる $x$ の集合は全測度を持つ．第11回の $y\\mapsto x-y$ による積分変換を用いれば，そのような $x$ について\n\\[\n \\int f(x-y)g(y)\\dd y=\\int f(z)g(x-z)\\dd z.\n\\]\n従って a.e. 等しく，$L^1$ の元として一致する．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/13.tex",
-        "blob_sha": "9342ba7be988d0a16c38cacc2f915a7dfaa4d51c",
+        "blob_sha": "841105d597ddb505d72cb3f8cf443c141d2fbce3",
         "first_line": 42,
         "last_line": 47
       },
@@ -5256,7 +5256,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/13.tex",
-        "blob_sha": "9342ba7be988d0a16c38cacc2f915a7dfaa4d51c",
+        "blob_sha": "841105d597ddb505d72cb3f8cf443c141d2fbce3",
         "first_line": 48,
         "last_line": 48
       },
@@ -5278,7 +5278,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/13.tex",
-        "blob_sha": "9342ba7be988d0a16c38cacc2f915a7dfaa4d51c",
+        "blob_sha": "841105d597ddb505d72cb3f8cf443c141d2fbce3",
         "first_line": 49,
         "last_line": 49
       },
@@ -5300,7 +5300,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/13.tex",
-        "blob_sha": "9342ba7be988d0a16c38cacc2f915a7dfaa4d51c",
+        "blob_sha": "841105d597ddb505d72cb3f8cf443c141d2fbce3",
         "first_line": 50,
         "last_line": 50
       },
@@ -5462,7 +5462,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/14.tex",
-        "blob_sha": "d6ef96bf4d17b1547de7ba749d186dcddd04fe47",
+        "blob_sha": "ff9251188832d36e387969e9e6369142cecad8b1",
         "first_line": 2,
         "last_line": 2
       },
@@ -5484,7 +5484,7 @@
       "proof_or_solution_tex": "仮にある可測集合 $E$ に含まれる可測集合の $|\\eta|$ の値（ここでは実数の絶対値）が非有界とする．$B\\subset E$ を $|\\eta(B)|>1+|\\eta(E)|$ となるように選ぶと $|\\eta(E\\setminus B)|\\ge |\\eta(B)|-|\\eta(E)|>1$．もし $B,E\\setminus B$ の双方の部分集合上で有界なら，任意の $A\\subset E$ を二つに分けることにより $E$ 上でも有界になり矛盾する．従って一方は非有界である．その方を次の $E$ とし，他方を $C$ として除く．$E=X$ から繰り返すと互いに素な $C_n$ で $|\\eta(C_n)|>1$ を得る．これは可算加法性による級数の収束に反する．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/14.tex",
-        "blob_sha": "d6ef96bf4d17b1547de7ba749d186dcddd04fe47",
+        "blob_sha": "ff9251188832d36e387969e9e6369142cecad8b1",
         "first_line": 3,
         "last_line": 4
       },
@@ -5502,11 +5502,11 @@
       "environment": "st",
       "title": "連続性",
       "status": "draft_pending_independent_semantic_review",
-      "statement_tex": "有限符号付き測度 $\\eta$ は可測集合の増大列および減少列について連続である．\n",
+      "statement_tex": "可測空間 $(X,\\A)$ 上の有限符号付き測度 $\\eta$ は可測集合の増大列および減少列について連続である．\n",
       "proof_or_solution_tex": "増大列は差集合による互いに素な分割に還元し，可算加法性を使う．減少列は補集合を取る．$\\eta(X)$ は有限実数なので差を取る操作は常に可能である．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/14.tex",
-        "blob_sha": "d6ef96bf4d17b1547de7ba749d186dcddd04fe47",
+        "blob_sha": "ff9251188832d36e387969e9e6369142cecad8b1",
         "first_line": 5,
         "last_line": 6
       },
@@ -5528,7 +5528,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/14.tex",
-        "blob_sha": "d6ef96bf4d17b1547de7ba749d186dcddd04fe47",
+        "blob_sha": "ff9251188832d36e387969e9e6369142cecad8b1",
         "first_line": 7,
         "last_line": 7
       },
@@ -5550,7 +5550,7 @@
       "proof_or_solution_tex": "$M=\\sup_{A\\in\\A}\\eta(A)<\\infty$ とおく．$\\eta(A_n)>M-2^{-n}$ となる $A_n$ を選ぶ．有限和の測度を見積もるため\n\\[\n \\eta(A\\cup B)=\\eta(A)+\\eta(B)-\\eta(A\\cap B)\\ge\\eta(A)+\\eta(B)-M\n\\]\nを用いる．これを帰納的に使えば $\\eta(\\bigcup_{n=m}^k A_n)> M-\\sum_{n=m}^k2^{-n}$ となる（非狭義でも十分）．符号付き測度の下からの連続性により $U_m=\\bigcup_{n\\ge m}A_n$ に対し $M\\ge\\eta(U_m)\\ge M-2^{1-m}$．$U_m$ は減少するので上からの連続性により $P=\\bigcap_m U_m$ は $\\eta(P)=M$ を満たす．$A\\subset P$ で $\\eta(A)<0$ なら $\\eta(P\\setminus A)>M$，$B\\subset X\\setminus P$ で $\\eta(B)>0$ なら $\\eta(P\\cup B)>M$ となりいずれも矛盾する．従って $P$ は正集合，$N=X\\setminus P$ は負集合である．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/14.tex",
-        "blob_sha": "d6ef96bf4d17b1547de7ba749d186dcddd04fe47",
+        "blob_sha": "ff9251188832d36e387969e9e6369142cecad8b1",
         "first_line": 8,
         "last_line": 13
       },
@@ -5577,11 +5577,11 @@
       "environment": "st",
       "title": "Jordan分解",
       "status": "draft_pending_independent_semantic_review",
-      "statement_tex": "有限符号付き測度 $\\eta$ は $\\eta=\\eta^+-\\eta^-$ と互いに特異な有限正測度の差に一意に分解される．\n",
+      "statement_tex": "可測空間 $(X,\\A)$ 上の有限符号付き測度 $\\eta$ は $\\eta=\\eta^+-\\eta^-$ と互いに特異な有限正測度の差に一意に分解される．\n",
       "proof_or_solution_tex": "Hahn分解を取って $\\eta^+(A)=\\eta(A\\cap P)$，$\\eta^-(A)=-\\eta(A\\cap N)$ とおく．正負集合の定義により非負であり，可算加法性も継承する．互いに特異であり差は $\\eta$ に等しい．一意性のため $B\\subset A$ について $\\eta(B)\\le\\eta(B\\cap P)\\le\\eta(A\\cap P)$ を観察する．$B=A\\cap P$ で等号が成立するから\n\\[\n \\eta^+(A)=\\sup_{B\\subset A,\\ B\\in\\A}\\eta(B),\\qquad\n \\eta^-(A)=-\\inf_{B\\subset A,\\ B\\in\\A}\\eta(B).\n\\]\n任意の互いに特異な有限正測度の差表示はその集中する集合によって Hahn分解を与えるので上の式で決定される．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/14.tex",
-        "blob_sha": "d6ef96bf4d17b1547de7ba749d186dcddd04fe47",
+        "blob_sha": "ff9251188832d36e387969e9e6369142cecad8b1",
         "first_line": 14,
         "last_line": 20
       },
@@ -5603,7 +5603,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/14.tex",
-        "blob_sha": "d6ef96bf4d17b1547de7ba749d186dcddd04fe47",
+        "blob_sha": "ff9251188832d36e387969e9e6369142cecad8b1",
         "first_line": 21,
         "last_line": 21
       },
@@ -5625,7 +5625,7 @@
       "proof_or_solution_tex": "各分割について $|\\eta(A_j)|\\le\\eta^+(A_j)+\\eta^-(A_j)$ なので右辺は左辺以下．$A\\cap P,A\\cap N$ という分割で等号になる．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/14.tex",
-        "blob_sha": "d6ef96bf4d17b1547de7ba749d186dcddd04fe47",
+        "blob_sha": "ff9251188832d36e387969e9e6369142cecad8b1",
         "first_line": 22,
         "last_line": 26
       },
@@ -5647,7 +5647,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/14.tex",
-        "blob_sha": "d6ef96bf4d17b1547de7ba749d186dcddd04fe47",
+        "blob_sha": "ff9251188832d36e387969e9e6369142cecad8b1",
         "first_line": 27,
         "last_line": 27
       },
@@ -5665,11 +5665,11 @@
       "environment": "st",
       "title": "正負部分の最小性",
       "status": "draft_pending_independent_semantic_review",
-      "statement_tex": "$\\eta=\\rho-\\sigma$ を有限正測度の差とする．このとき $\\eta^+\\le\\rho$，$\\eta^-\\le\\sigma$（全可測集合上の不等号）．",
+      "statement_tex": "可測空間 $(X,\\A)$ 上で $\\eta=\\rho-\\sigma$ を有限正測度の差とする．このとき $\\eta^+\\le\\rho$，$\\eta^-\\le\\sigma$（全可測集合上の不等号）．",
       "proof_or_solution_tex": "$B\\subset A$ なら $\\eta(B)\\le\\rho(B)\\le\\rho(A)$ であり Jordan分解の上限式を使う．負部分も同様．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/14.tex",
-        "blob_sha": "d6ef96bf4d17b1547de7ba749d186dcddd04fe47",
+        "blob_sha": "ff9251188832d36e387969e9e6369142cecad8b1",
         "first_line": 28,
         "last_line": 28
       },
@@ -5691,7 +5691,7 @@
       "proof_or_solution_tex": "Jordan 分解の有限性と正測度性から最初の二つの主張が従う．$\\eta^+,\\eta^-\\le|\\eta|$ より両積分は絶対可積分であり，第8回の積分の絶対値評価と測度の和に関する積分の公式から最後の不等号を得る．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/14.tex",
-        "blob_sha": "d6ef96bf4d17b1547de7ba749d186dcddd04fe47",
+        "blob_sha": "ff9251188832d36e387969e9e6369142cecad8b1",
         "first_line": 29,
         "last_line": 34
       },
@@ -5713,7 +5713,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/14.tex",
-        "blob_sha": "d6ef96bf4d17b1547de7ba749d186dcddd04fe47",
+        "blob_sha": "ff9251188832d36e387969e9e6369142cecad8b1",
         "first_line": 35,
         "last_line": 35
       },
@@ -5735,7 +5735,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/14.tex",
-        "blob_sha": "d6ef96bf4d17b1547de7ba749d186dcddd04fe47",
+        "blob_sha": "ff9251188832d36e387969e9e6369142cecad8b1",
         "first_line": 36,
         "last_line": 36
       },
@@ -5757,7 +5757,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/14.tex",
-        "blob_sha": "d6ef96bf4d17b1547de7ba749d186dcddd04fe47",
+        "blob_sha": "ff9251188832d36e387969e9e6369142cecad8b1",
         "first_line": 37,
         "last_line": 37
       },
@@ -5779,7 +5779,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/14.tex",
-        "blob_sha": "d6ef96bf4d17b1547de7ba749d186dcddd04fe47",
+        "blob_sha": "ff9251188832d36e387969e9e6369142cecad8b1",
         "first_line": 38,
         "last_line": 38
       },
@@ -5801,7 +5801,7 @@
       "proof_or_solution_tex": "$0\\in\\mathcal F$，$M\\le\\nu(X)<\\infty$．$f,g\\in\\mathcal F$ なら $h=\\max(f,g)\\in\\mathcal F$ である．実際，$B=\\{f\\ge g\\}$ とおけば任意の可測 $A$ に対して\n\\[\n \\int_Ah\\dd\\mu=\\int_{A\\cap B}f\\dd\\mu+\\int_{A\\setminus B}g\\dd\\mu\n \\le\\nu(A\\cap B)+\\nu(A\\setminus B)=\\nu(A).\n\\]\n$\\int f_n>M-1/n$ となる $f_n\\in\\mathcal F$ を選び，$g_n=\\max(f_1,\\ldots,f_n)$ とおく．$g_n\\uparrow f$ であり単調収束により $\\int_A f=\\lim_n\\int_A g_n\\le\\nu(A)$．従って $f\\in\\mathcal F$ かつ $\\int f=M$．$f$ は a.e. 有限であり，必要なら無限値を取る零集合上で0に置き換える．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/15.tex",
-        "blob_sha": "c1f5053accfc5f80efd492607a36dfe9adf8b7fd",
+        "blob_sha": "c3fa0dc06e5321c4887f277738ee57bee8d4dd65",
         "first_line": 3,
         "last_line": 13
       },
@@ -5819,11 +5819,11 @@
       "environment": "st",
       "title": "有限測度のLebesgue分解",
       "status": "draft_pending_independent_semantic_review",
-      "statement_tex": "可測空間 $(X,\\A)$ において，有限正測度 $\\mu,\\nu$ に対し有限正測度 $\\rho$ と非負可積分関数 $f$ が存在して\n\\[\n \\nu=f\\mu+\\rho,\\qquad \\rho\\perp\\mu\n\\]\nとなる．\n",
+      "statement_tex": "可測空間 $(X,\\A)$ において，有限正測度 $\\mu,\\nu$ に対し有限正測度 $\\rho$ と$\\mu$ に関する非負可積分関数 $f$ が存在して\n\\[\n \\nu=f\\mu+\\rho,\\qquad \\rho\\perp\\mu\n\\]\nとなる．\n",
       "proof_or_solution_tex": "前補題で最大密度 $f$ を取り $\\rho=\\nu-f\\mu$ とおく．差を取る両測度は有限で $f\\mu\\le\\nu$ なので $\\rho$ は有限正測度である．各 $n\\in\\N$ について符号付き測度 $\\eta_n=\\rho-n^{-1}\\mu$ の Hahn分解 $X=P_n\\sqcup N_n$ を取る．任意の可測 $A$ に対して\n\\[\n \\rho(A\\cap P_n)\\ge n^{-1}\\mu(A\\cap P_n).\n\\]\n従って $h_n=f+n^{-1}\\ind_{P_n}$ は $\\mathcal F$ に属する．もし $\\mu(P_n)>0$ なら $\\int h_n=M+n^{-1}\\mu(P_n)>M$ で最大性に反する．ゆえに $\\mu(P_n)=0$．$P=\\bigcup_nP_n$ とおくと $\\mu(P)=0$ であり，$X\\setminus P\\subset N_n$ だから\n\\[\n 0\\le\\rho(X\\setminus P)\\le n^{-1}\\mu(X\\setminus P)\\le n^{-1}\\mu(X).\n\\]\n$n\\to\\infty$ とすれば $\\rho(X\\setminus P)=0$．すなわち $\\rho\\perp\\mu$．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/15.tex",
-        "blob_sha": "c1f5053accfc5f80efd492607a36dfe9adf8b7fd",
+        "blob_sha": "c3fa0dc06e5321c4887f277738ee57bee8d4dd65",
         "first_line": 14,
         "last_line": 27
       },
@@ -5841,11 +5841,11 @@
       "environment": "st",
       "title": "Lebesgue分解定理",
       "status": "draft_pending_independent_semantic_review",
-      "statement_tex": "可測空間 $(X,\\A)$ 上の測度 $\\mu,\\nu$ が $\\sigma$ 有限正測度なら $\\nu=f\\mu+\\rho$，$\\rho\\perp\\mu$ となる非負可測 $f$ と $\\sigma$ 有限正測度 $\\rho$ が存在する．$f$ は $\\mu$-a.e. 有限であり，$\\rho$ は一意，$f$ は a.e. の同値を除いて一意である．\n",
+      "statement_tex": "可測空間 $(X,\\A)$ 上の測度 $\\mu,\\nu$ が $\\sigma$ 有限正測度なら $\\nu=f\\mu+\\rho$，$\\rho\\perp\\mu$ となる非負可測関数 $f:X\\to[0,\\infty]$ と $\\sigma$ 有限正測度 $\\rho$ が存在する．$f$ は $\\mu$-a.e. 有限であり，$\\rho$ は一意，$f$ は a.e. の同値を除いて一意である．\n",
       "proof_or_solution_tex": "両測度が有限となる可測集合 $E_k$ に $X$ を互いに素に分割し（第2回），各制限に有限測度の定理を適用する．$E_k$ 上の密度 $f_k$ を貼り合わせ $f$ とし，各特異部分 $\\rho_k$ を $X$ に0で延長して $\\rho=\\sum_k\\rho_k$ とおく．任意の可測 $A$ に対し\n\\[\n \\nu(A)=\\sum_k\\nu(A\\cap E_k)=\\sum_k\\int_{A\\cap E_k} f_k\\dd\\mu+\\rho(A)\n =\\int_A f\\dd\\mu+\\rho(A).\n\\]\n各 $\\rho_k$ は $E_k$ 内の $\\mu$ 零集合 $P_k$ に集中するので $P=\\bigcup_kP_k$ も零集合で $\\rho(X\\setminus P)=0$．$\\rho\\le\\nu$ なので $\\sigma$ 有限であり，$f_k$ が各部分で a.e. 有限なので $f$ も同様．\n一意性を示すため $\\nu=f\\mu+\\rho=g\\mu+\\tau$ とし，両特異測度が集中する零集合の和を $P$ とおく．任意の $A$ で $\\nu(A\\cap P)=\\rho(A\\cap P)=\\tau(A\\cap P)$ だから $\\rho=\\tau$．$P^c$ では $f\\mu=g\\mu$ となり $P$ は零集合なので全体でも等しい．共通有限分割 $E_k$ 上で両密度の積分は有限である．無限値を取る零集合上で0に修正して有限値の代表を選べる．$B=E_k\\cap\\{f>g\\}$ なら $\\int_B f=\\int_Bg<\\infty$ から $\\int_B(f-g)=0$．零積分の判定により $\\mu(B)=0$．逆の不等号も同様に排除し，可算和を取る．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/15.tex",
-        "blob_sha": "c1f5053accfc5f80efd492607a36dfe9adf8b7fd",
+        "blob_sha": "c3fa0dc06e5321c4887f277738ee57bee8d4dd65",
         "first_line": 28,
         "last_line": 35
       },
@@ -5874,11 +5874,11 @@
       "environment": "st",
       "title": "Radon--Nikodym",
       "status": "draft_pending_independent_semantic_review",
-      "statement_tex": "可測空間 $(X,\\A)$ 上の測度 $\\mu,\\nu$ は $\\sigma$ 有限正測度とする．$\\nu\\ll\\mu$ であることと，非負可測関数 $f$ が存在して\n\\[\n \\nu(A)=\\int_A f\\dd\\mu\\quad(A\\in\\A)\n\\]\nとなることは同値である．$f$ は $\\mu$-a.e. の同値を除いて一意であり，$d\\nu/d\\mu$ と書く．\n",
+      "statement_tex": "可測空間 $(X,\\A)$ 上の測度 $\\mu,\\nu$ は $\\sigma$ 有限正測度とする．$\\nu\\ll\\mu$ であることと，非負可測関数 $f:X\\to[0,\\infty]$ が存在して\n\\[\n \\nu(A)=\\int_A f\\dd\\mu\\quad(A\\in\\A)\n\\]\nとなることは同値である．$f$ は $\\mu$-a.e. の同値を除いて一意であり，$d\\nu/d\\mu$ と書く．\n",
       "proof_or_solution_tex": "Lebesgue分解の $\\rho$ は $\\rho\\le\\nu$ だから $\\nu\\ll\\mu$ なら $\\rho\\ll\\mu$．同時に特異なので $\\rho=0$．逆は密度付き測度の絶対連続性による．一意性は分解定理から従う．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/15.tex",
-        "blob_sha": "c1f5053accfc5f80efd492607a36dfe9adf8b7fd",
+        "blob_sha": "c3fa0dc06e5321c4887f277738ee57bee8d4dd65",
         "first_line": 36,
         "last_line": 41
       },
@@ -5907,11 +5907,11 @@
       "environment": "st",
       "title": "有限符号付き測度の場合",
       "status": "draft_pending_independent_semantic_review",
-      "statement_tex": "可測空間 $(X,\\A)$ 上の測度 $\\mu$ が $\\sigma$ 有限，$\\eta$ が有限符号付き測度で $|\\eta|\\ll\\mu$ なら $\\eta(A)=\\int_A h\\dd\\mu$ となる実数値 $h\\in L^1(\\mu)$ が存在し a.e. 一意である．\n",
+      "statement_tex": "可測空間 $(X,\\A)$ 上の測度 $\\mu$ が $\\sigma$ 有限，$\\eta$ が有限符号付き測度で $|\\eta|\\ll\\mu$ なら $\\eta(A)=\\int_A h\\dd\\mu$ となる実数値 $h\\in L^1(\\mu)$ が存在し $\\mu$-a.e. 一意である．\n",
       "proof_or_solution_tex": "Jordan分解の各部分は $|\\eta|$ 以下なので RN定理を適用し，密度 $f^+,f^-$ の差を取る．両者の積分は有限であり $h$ は可積分．二つの表示の差を比較集合に制限すれば一意性を得る．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/15.tex",
-        "blob_sha": "c1f5053accfc5f80efd492607a36dfe9adf8b7fd",
+        "blob_sha": "c3fa0dc06e5321c4887f277738ee57bee8d4dd65",
         "first_line": 42,
         "last_line": 43
       },
@@ -5933,7 +5933,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/15.tex",
-        "blob_sha": "c1f5053accfc5f80efd492607a36dfe9adf8b7fd",
+        "blob_sha": "c3fa0dc06e5321c4887f277738ee57bee8d4dd65",
         "first_line": 44,
         "last_line": 44
       },
@@ -5951,11 +5951,11 @@
       "environment": "st",
       "title": "連鎖律",
       "status": "draft_pending_independent_semantic_review",
-      "statement_tex": "同じ可測空間上の $\\sigma$ 有限正測度 $\\rho,\\nu,\\mu$ が $\\rho\\ll\\nu\\ll\\mu$ を満たすなら\n\\[\n \\frac{d\\rho}{d\\mu}=\\frac{d\\rho}{d\\nu}\\frac{d\\nu}{d\\mu}\\quad\\mu\\text{-a.e.}\n\\]\n",
+      "statement_tex": "同じ可測空間 $(X,\\A)$ 上の $\\sigma$ 有限正測度 $\\rho,\\nu,\\mu$ が $\\rho\\ll\\nu\\ll\\mu$ を満たすなら\n\\[\n \\frac{d\\rho}{d\\mu}=\\frac{d\\rho}{d\\nu}\\frac{d\\nu}{d\\mu}\\quad\\mu\\text{-a.e.}\n\\]\n",
       "proof_or_solution_tex": "第11回の密度合成公式から積は $\\rho$ の $\\mu$ に関する密度である．$d\\rho/d\\nu$ の代表を $\\nu$ 零集合上で変更しても積は $\\mu$-a.e. 変わらない．実際その零集合上で $d\\nu/d\\mu=0$ が $\\mu$-a.e. 成立する．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/15.tex",
-        "blob_sha": "c1f5053accfc5f80efd492607a36dfe9adf8b7fd",
+        "blob_sha": "c3fa0dc06e5321c4887f277738ee57bee8d4dd65",
         "first_line": 45,
         "last_line": 49
       },
@@ -5977,7 +5977,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/15.tex",
-        "blob_sha": "c1f5053accfc5f80efd492607a36dfe9adf8b7fd",
+        "blob_sha": "c3fa0dc06e5321c4887f277738ee57bee8d4dd65",
         "first_line": 50,
         "last_line": 50
       },
@@ -5995,11 +5995,11 @@
       "environment": "st",
       "title": "有限測度に対する一様な絶対連続性",
       "status": "draft_pending_independent_semantic_review",
-      "statement_tex": "可測空間 $(X,\\A)$ 上の測度 $\\mu,\\nu$ が有限正測度のとき，$\\nu\\ll\\mu$ と次の条件は同値である：任意の $\\eps>0$ に対して $\\delta>0$ が存在し，$\\mu(A)<\\delta$ なら $\\nu(A)<\\eps$．\n",
+      "statement_tex": "可測空間 $(X,\\A)$ 上の測度 $\\mu,\\nu$ が有限正測度のとき，$\\nu\\ll\\mu$ と次の条件は同値である：任意の $\\eps>0$ に対して $\\delta>0$ が存在し，任意の $A\\in\\A$ について $\\mu(A)<\\delta$ なら $\\nu(A)<\\eps$．\n",
       "proof_or_solution_tex": "$\\nu\\ll\\mu$ なら RN定理により $\\nu=f\\mu$，$\\int f=\\nu(X)<\\infty$．第10回の積分の絶対連続性を適用する．逆に $\\mu(A)=0$ なら任意の $\\eps>0$ について $\\nu(A)<\\eps$ となる．従って $\\nu(A)=0$．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/15.tex",
-        "blob_sha": "c1f5053accfc5f80efd492607a36dfe9adf8b7fd",
+        "blob_sha": "c3fa0dc06e5321c4887f277738ee57bee8d4dd65",
         "first_line": 51,
         "last_line": 52
       },
@@ -6021,7 +6021,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/15.tex",
-        "blob_sha": "c1f5053accfc5f80efd492607a36dfe9adf8b7fd",
+        "blob_sha": "c3fa0dc06e5321c4887f277738ee57bee8d4dd65",
         "first_line": 53,
         "last_line": 53
       },
@@ -6043,7 +6043,7 @@
       "proof_or_solution_tex": "$\\xi(A)=0$ なら両測度とも0．RN定理と密度の加法性から $(p+q)\\xi=\\mu+\\nu=1\\xi$，一意性によって等式が従う．非負性から範囲の評価を得る．この操作は別々の測度を単一の測度に対する関数として比較する方法を与える．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/15.tex",
-        "blob_sha": "c1f5053accfc5f80efd492607a36dfe9adf8b7fd",
+        "blob_sha": "c3fa0dc06e5321c4887f277738ee57bee8d4dd65",
         "first_line": 54,
         "last_line": 55
       },
@@ -6065,7 +6065,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/15.tex",
-        "blob_sha": "c1f5053accfc5f80efd492607a36dfe9adf8b7fd",
+        "blob_sha": "c3fa0dc06e5321c4887f277738ee57bee8d4dd65",
         "first_line": 56,
         "last_line": 56
       },
@@ -6087,7 +6087,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/15.tex",
-        "blob_sha": "c1f5053accfc5f80efd492607a36dfe9adf8b7fd",
+        "blob_sha": "c3fa0dc06e5321c4887f277738ee57bee8d4dd65",
         "first_line": 57,
         "last_line": 57
       },
@@ -6109,7 +6109,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/15.tex",
-        "blob_sha": "c1f5053accfc5f80efd492607a36dfe9adf8b7fd",
+        "blob_sha": "c3fa0dc06e5321c4887f277738ee57bee8d4dd65",
         "first_line": 58,
         "last_line": 58
       },
@@ -6437,7 +6437,7 @@
   "pdf_blob_sha": "736cbf5e4340e9855b136b46efd7dce5e43ff418",
   "notation_revision": {
     "date": "2026-12-14",
-    "scope": "第1〜7回の選択した主張の記号明示。数学的再査読・証明精査未実施。",
+    "scope": "全15回の主要原稿における選択した主張の記号明示。補足原稿・証明全文・数学的再査読は未実施。",
     "edited_ids": [
       "ANA2-D-1.1",
       "ANA2-D-1.4",
@@ -6473,7 +6473,38 @@
       "ANA2-P-7.9",
       "ANA2-T-7.10",
       "ANA2-P-7.15",
-      "ANA2-P-7.16"
+      "ANA2-P-7.16",
+      "ANA2-D-8.1",
+      "ANA2-T-8.3",
+      "ANA2-T-8.4",
+      "ANA2-C-8.5",
+      "ANA2-P-8.11",
+      "ANA2-D-9.1",
+      "ANA2-T-9.6",
+      "ANA2-P-10.5",
+      "ANA2-T-10.7",
+      "ANA2-C-10.8",
+      "ANA2-T-10.11",
+      "ANA2-D-11.1",
+      "ANA2-D-11.6",
+      "ANA2-T-11.7",
+      "ANA2-C-11.8",
+      "ANA2-D-12.1",
+      "ANA2-P-12.2",
+      "ANA2-P-12.3",
+      "ANA2-T-13.2",
+      "ANA2-T-13.6",
+      "ANA2-P-13.8",
+      "ANA2-P-13.10",
+      "ANA2-P-14.3",
+      "ANA2-T-14.6",
+      "ANA2-P-14.10",
+      "ANA2-T-15.2",
+      "ANA2-T-15.3",
+      "ANA2-T-15.4",
+      "ANA2-C-15.5",
+      "ANA2-C-15.7",
+      "ANA2-P-15.9"
     ],
     "skipped": [],
     "commits": [
@@ -6483,7 +6514,15 @@
       "3690927937a15bbbc3a8d35561f59173cb2e1a02",
       "ca0ef6807ccef2fe8b57ddeada30668de6799873",
       "ab3b4778e5190b3d771b6c8ca7a2259cbbd554cc",
-      "ebec9e63c201e173f72616a7432e86de18fe3d85"
+      "ebec9e63c201e173f72616a7432e86de18fe3d85",
+      "128ecf5aa71265c0c14b14f7f573bfd53d978bec",
+      "00214bac1101f2d5890546c87a64552f1578f72c",
+      "d56dda88ee343e0070f3fe290a4b3be93a058230",
+      "34efb466c0f1b293df410054d2afb3d361b19ce4",
+      "0ef4dda9e7501eddb6a8a34e53022798582976a2",
+      "3e6cb41c2116b0937958f1ed5f52a7ffa0e32dfb",
+      "26fab8f1e4961814600b82dbdb6b1451abedf440",
+      "0bc02a978577956d81417a1f39ad3d9eb8e0fde3"
     ],
     "proof_edited_ids": []
   },
