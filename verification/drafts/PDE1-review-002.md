@@ -3,3 +3,5 @@
 
 ## 第2段階（2026-12-13）
 原稿 62b489dd8ce66d28357e964a651db6c237f81df3。前段階のActions run 49015635528、artifact 16634133619 を実際に取得、A4 22頁、PDF blob 267203cb955ab85b761fb1bc8e1a7a0346209938、ログ上Overfull・欠字・未解決参照なし。ローカルでplatex,dvipdfmxのPATH存在を実測、lean,lakeはPATHになく、git直接接続はDNSエラー。GitHub連携で続行。Drive Stein–Shakarchi Fourier Analysis 第4章§4 pp.119–120（周期熱核・級数表示）、第2章§5.2–5.4 pp.53–55（Fejér近似・Poisson積分）本文再取得。Mathlib固定版 AddCircle.lean の hasSum_sq_fourierCoeffOn, tsum_sq_fourierCoeffOn, hasSum_fourier_series_of_summable の定式化・証明を再確認。本文のRiemann積分による証明は既習制約に合わせ独自構成。第2回非線形輸送と特性交差、第6回Poincaréの不等式、第9回連続周期熱核・正値性・時間発展、第10回特性三角形エネルギー、第14回平均値性による調和性、第15回連続境界値と二次元熱方程式を増補。旧148 IDを維持し全169 ID（重複なし）、今回追加21。台帳の形式検証・意味依存監査・独立査読は未完。新版PDFビルドと目視検査、標準頁数の確認は次工程。正式公開不可。
+
+旧第2稿（22頁）を pdftoppm で全頁レンダリングし縮小一覧を目視確認。外観・図版・頁割に明白な破綻なし、全フォント埋込。数式・日本語の詳細全頁査読とは区別する。新原稿のActions run 49045469452 は確認時点で実行中、artifact未生成。旧版の目視結果を新原稿に流用しない。
