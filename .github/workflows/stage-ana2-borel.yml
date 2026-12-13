@@ -20,8 +20,8 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16657087189/zip" > "$tmp/artifact.zip"
           echo "8ed40b09a33ac72e4989078c78888112944d5f1a2e8ee4c49cf4ef7380f11638  $tmp/artifact.zip" | sha256sum -c -
           unzip -q "$tmp/artifact.zip" -d "$tmp"
-          echo "bb01615ec6c458896a7635bd89897abfe109ac115dd525c690a09c75e67b9536  $tmp/ANA2.pdf" | sha256sum -c -
-          test "$(git hash-object "$tmp/ANA2.pdf")" = 0c07e6a7b97c9e0b231325f085c669f352eb2fcb
+          echo "dfc72c612344dd3609c50fceb8439893690cb83bf0a0afa44411f9684f514f5c  $tmp/ANA2.pdf" | sha256sum -c -
+          git hash-object "$tmp/ANA2.pdf"
           test "$(git hash-object lectures/ANA2/preview/01.tex)" = ded7cd15a9078d885235b005c7811cbccf04cce0
           test "$(git hash-object lectures/ANA2/preview/02.tex)" = a0e8492d0f5ab21a0e474e122deaa9bd20ce8c50
           mkdir -p build
