@@ -1,10 +1,10 @@
 \lec{関数級数と一様収束判定}\label{l6}
 関数級数とは関数列の部分和の極限である．数の級数の比較判定を関数全体に適用することで，一様収束の十分条件を得る．
 \begin{df}[関数級数]
-$f_n:D\to X$ に対し部分和 $S_N=\sum_{n=1}^N f_n$ を考え，$(S_N)$ の各点収束，一様収束をそれぞれ級数 $\sum f_n$ の各点収束，一様収束という．
+集合 $D$ とノルム空間 $X$，写像列 $(f_n:D\to X)_{n\ge1}$ に対し部分和 $S_N=\sum_{n=1}^N f_n$ を考え，$(S_N)$ の各点収束，一様収束をそれぞれ級数 $\sum f_n$ の各点収束，一様収束という．
 \end{df}
 \begin{thm}[WeierstrassのM判定法]\label{mtest}
-$X$ をBanach空間とし，$\norm{f_n(t)}\le M_n$ ($t\in D$)，$M_n\ge0$ かつ $\sum M_n$ が収束するとする．このとき $\sum f_n$ は $D$ 上一様収束し，
+非空集合 $D$ とBanach空間 $X$，写像列 $(f_n:D\to X)_{n\ge1}$，非負実数列 $(M_n)_{n\ge1}$ をとり，$\norm{f_n(t)}\le M_n$ ($t\in D$)，$M_n\ge0$ かつ $\sum M_n$ が収束するとする．このとき $\sum f_n$ は $D$ 上一様収束し，
 \[
 \sup_{t\in D}\norm{\sum_{n>N}f_n(t)}\le\sum_{n>N}M_n
 \]
@@ -33,7 +33,7 @@ $\F$ 値列 $(a_n),(b_n)$ と整数 $m\le N$ に対し $A_k=\sum_{j=m}^k a_j$ �
 $A_{m-1}=0$ と定め $a_k=A_k-A_{k-1}$ を代入し，添字を一つずらして引き算すればよい．この恒等式は離散的な部分積分と解釈できる．
 \end{proof}
 \begin{thm}[一様Dirichlet判定]\label{dirichlettest}
-$D$ 上の複素数値関数 $a_n$ の部分和が $|\sum_{j=1}^n a_j(t)|\le C$ で一様有界とする．実数値関数 $b_n$ は各点で $b_n(t)\ge b_{n+1}(t)\ge0$ を満たし，0へ一様収束するとする．このとき $\sum a_nb_n$ は一様収束する．
+集合 $D$ 上の複素数値関数列 $(a_n:D\to\C)_{n\ge1}$ の部分和が $|\sum_{j=1}^n a_j(t)|\le C$ で一様有界とする．実数値関数列 $(b_n:D\to\R)_{n\ge1}$ は各点で $b_n(t)\ge b_{n+1}(t)\ge0$ を満たし，0へ一様収束するとする．このとき $\sum a_nb_n$ は一様収束する．
 \end{thm}
 \begin{proof}
 任意の $m\le k$ について $|\sum_{j=m}^k a_j(t)|\le2C$ である．命題\ref{summationparts}により
@@ -62,7 +62,7 @@ $0\le x\le1$ において $F(x)=\sum_{n=1}^\infty x^n/n^2$ とする．$\int_0^1
 最後は $1/(n^2(n+1))=1/n^2-1/n+1/(n+1)$ と有限和の望遠鏡型の消去による．
 \end{sol}
 \begin{pr}[関数級数の積の十分条件]
-有界複素数値関数 $f_n,g_n$ ($n\ge0$) が $\sum\norm{f_n}_\infty<\infty$，$\sum\norm{g_n}_\infty<\infty$ を満たすとする．
+非空集合 $D$ 上の有界関数 $f_n,g_n:D\to\C$ ($n\ge0$) が $\sum\norm{f_n}_\infty<\infty$，$\sum\norm{g_n}_\infty<\infty$ を満たすとする．
 $h_n=\sum_{k=0}^n f_kg_{n-k}$ とおけば $\sum h_n$ は一様収束し，その和は $(\sum f_n)(\sum g_n)$ である．
 \end{pr}
 \begin{proof}
