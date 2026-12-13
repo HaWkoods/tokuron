@@ -4,7 +4,7 @@
   "semester": 5,
   "schema_version": 1,
   "production_status": "full_draft_15_lectures_pending_audits",
-  "source_commit": "17912711bb7b14a958557aa92871a51e78fea608",
+  "source_commit": "7a3a2a3f253c0c594cef9ae6b19fc553942eb542",
   "source_files": [
     {
       "path": "lectures/LOG/main.tex",
@@ -44,7 +44,7 @@
     },
     {
       "path": "lectures/LOG/09.tex",
-      "blob_sha": "150f7667020d58befdfc476a0ce6c5c4ecf30eec"
+      "blob_sha": "0d85d21b5685c4b606c5e0252f4ee4b618c03926"
     },
     {
       "path": "lectures/LOG/10.tex",
@@ -56,7 +56,7 @@
     },
     {
       "path": "lectures/LOG/12.tex",
-      "blob_sha": "dd0856cfd835b2a17c243b707a295088df0e8bbc"
+      "blob_sha": "31d825f000bc611d88247742045be9f93246254d"
     },
     {
       "path": "lectures/LOG/13.tex",
@@ -68,7 +68,7 @@
     },
     {
       "path": "lectures/LOG/15.tex",
-      "blob_sha": "87ac31358e335f8d464957fa3e912d8b7668d07e"
+      "blob_sha": "891f147025eeb0fddd4469ea10522b392cc1b612"
     }
   ],
   "source_blob_sha": "29293756c663503559b12f57174503267b63d487",
@@ -260,7 +260,7 @@
       "number": 9,
       "title": "理論・モデル・意味論的帰結",
       "source_path": "lectures/LOG/09.tex",
-      "source_blob_sha": "150f7667020d58befdfc476a0ce6c5c4ecf30eec",
+      "source_blob_sha": "0d85d21b5685c4b606c5e0252f4ee4b618c03926",
       "knowledge_ids": [
         "LOG-D-9.1",
         "LOG-W-9.2",
@@ -273,12 +273,19 @@
         "LOG-P-9.9",
         "LOG-D-9.10",
         "LOG-P-9.11",
-        "LOG-W-9.12"
+        "LOG-W-9.12",
+        "LOG-D-9.16",
+        "LOG-T-9.17",
+        "LOG-P-9.18",
+        "LOG-T-9.19",
+        "LOG-W-9.20"
       ],
       "exercise_ids": [
         "LOG-Q-9.13",
         "LOG-Q-9.14",
-        "LOG-Q-9.15"
+        "LOG-Q-9.15",
+        "LOG-Q-9.21",
+        "LOG-Q-9.22"
       ]
     },
     {
@@ -331,7 +338,7 @@
       "number": 12,
       "title": "Henkin拡大と極大無矛盾理論",
       "source_path": "lectures/LOG/12.tex",
-      "source_blob_sha": "dd0856cfd835b2a17c243b707a295088df0e8bbc",
+      "source_blob_sha": "31d825f000bc611d88247742045be9f93246254d",
       "knowledge_ids": [
         "LOG-D-12.1",
         "LOG-P-12.2",
@@ -340,7 +347,8 @@
         "LOG-W-12.5",
         "LOG-T-12.6",
         "LOG-P-12.7",
-        "LOG-C-12.8"
+        "LOG-C-12.8",
+        "LOG-W-12.12"
       ],
       "exercise_ids": [
         "LOG-Q-12.9",
@@ -397,7 +405,7 @@
       "number": 15,
       "title": "コンパクト性の応用とLöwenheim--Skolemの定理",
       "source_path": "lectures/LOG/15.tex",
-      "source_blob_sha": "87ac31358e335f8d464957fa3e912d8b7668d07e",
+      "source_blob_sha": "891f147025eeb0fddd4469ea10522b392cc1b612",
       "knowledge_ids": [
         "LOG-T-15.1",
         "LOG-C-15.2",
@@ -409,24 +417,31 @@
         "LOG-T-15.8",
         "LOG-T-15.9",
         "LOG-W-15.10",
-        "LOG-P-15.11"
+        "LOG-P-15.11",
+        "LOG-D-15.15",
+        "LOG-P-15.16",
+        "LOG-T-15.17",
+        "LOG-T-15.18",
+        "LOG-W-15.19"
       ],
       "exercise_ids": [
         "LOG-Q-15.12",
         "LOG-Q-15.13",
-        "LOG-Q-15.14"
+        "LOG-Q-15.14",
+        "LOG-Q-15.20",
+        "LOG-Q-15.21"
       ]
     }
   ],
   "counts": {
-    "定義": 31,
-    "命題": 47,
-    "定理": 24,
-    "例題": 30,
-    "問": 45,
+    "定義": 33,
+    "命題": 49,
+    "定理": 28,
+    "例題": 33,
+    "問": 49,
     "系": 14
   },
-  "total": 191,
+  "total": 206,
   "records": [
     {
       "id": "LOG-D-1.1",
@@ -2868,7 +2883,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/LOG/09.tex",
-        "blob_sha": "150f7667020d58befdfc476a0ce6c5c4ecf30eec",
+        "blob_sha": "0d85d21b5685c4b606c5e0252f4ee4b618c03926",
         "first_line": 2,
         "last_line": 2
       },
@@ -2892,7 +2907,7 @@
       "proof_or_solution_tex": "\\solutionhead モデルは非空の半順序集合である．$\\forall x\\forall y(x\\le y\\lor y\\le x)$ を加えると全順序集合の理論を得る．二元集合の等号関係は前者のモデルだが後者のモデルではない．\\proofend",
       "source": {
         "path": "lectures/LOG/09.tex",
-        "blob_sha": "150f7667020d58befdfc476a0ce6c5c4ecf30eec",
+        "blob_sha": "0d85d21b5685c4b606c5e0252f4ee4b618c03926",
         "first_line": 3,
         "last_line": 10
       },
@@ -2916,7 +2931,7 @@
       "proof_or_solution_tex": "\\proofhead 第一の両条件の否定は $T$ を満たすが $A$ を満たさない構造の存在である．第二では $T$ のモデルで $A$ が真，$B$ が偽となることが共通の反例条件である．\\proofend",
       "source": {
         "path": "lectures/LOG/09.tex",
-        "blob_sha": "150f7667020d58befdfc476a0ce6c5c4ecf30eec",
+        "blob_sha": "0d85d21b5685c4b606c5e0252f4ee4b618c03926",
         "first_line": 11,
         "last_line": 12
       },
@@ -2940,7 +2955,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/LOG/09.tex",
-        "blob_sha": "150f7667020d58befdfc476a0ce6c5c4ecf30eec",
+        "blob_sha": "0d85d21b5685c4b606c5e0252f4ee4b618c03926",
         "first_line": 13,
         "last_line": 13
       },
@@ -2964,7 +2979,7 @@
       "proof_or_solution_tex": "\\proofhead 第一は定義．第二は $S$ のモデルが $T$ のモデルであることによる．$T$ のモデルはその全帰結を満たし，逆は第一の包含関係による．両理論は同じモデルを持つので第三の等式を得る．\\proofend",
       "source": {
         "path": "lectures/LOG/09.tex",
-        "blob_sha": "150f7667020d58befdfc476a0ce6c5c4ecf30eec",
+        "blob_sha": "0d85d21b5685c4b606c5e0252f4ee4b618c03926",
         "first_line": 14,
         "last_line": 15
       },
@@ -2988,7 +3003,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/LOG/09.tex",
-        "blob_sha": "150f7667020d58befdfc476a0ce6c5c4ecf30eec",
+        "blob_sha": "0d85d21b5685c4b606c5e0252f4ee4b618c03926",
         "first_line": 16,
         "last_line": 21
       },
@@ -3012,7 +3027,7 @@
       "proof_or_solution_tex": "\\proofhead 項に関する構造帰納法から $h(t^{\\mathcal M}[a])=t^{\\mathcal N}[h\\circ a]$ を得る．変数では明らかで関数項では同型の関数保存性を各引数の値に適用する．等号原子式では $h$ の単射性，関係原子式では関係の保存・反映性により充足が一致する．$\\bot$ と含意は再帰定義による．全称量化では\n\\[\n h\\circ(a[x\\mapsto d])=(h\\circ a)[x\\mapsto h(d)]\n\\]\nであり，$h$ の全射性により $d$ を $M$ 全体に動かすと $h(d)$ は $N$ 全体を動く．帰納法の仮定を用いれば量化後の真偽も一致する．\\proofend",
       "source": {
         "path": "lectures/LOG/09.tex",
-        "blob_sha": "150f7667020d58befdfc476a0ce6c5c4ecf30eec",
+        "blob_sha": "0d85d21b5685c4b606c5e0252f4ee4b618c03926",
         "first_line": 22,
         "last_line": 30
       },
@@ -3036,7 +3051,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/LOG/09.tex",
-        "blob_sha": "150f7667020d58befdfc476a0ce6c5c4ecf30eec",
+        "blob_sha": "0d85d21b5685c4b606c5e0252f4ee4b618c03926",
         "first_line": 31,
         "last_line": 31
       },
@@ -3060,7 +3075,7 @@
       "proof_or_solution_tex": "\\proofhead 領域と $L$ の記号の解釈が同じだから項の値・充足の再帰式は全構成子で一致する．拡大したモデルの還元は元のモデルとなる．逆に元のモデルがあれば，領域から一元 $d$ を選び新しい関数記号を定数値 $d$ の関数，新しい関係記号を空関係と解釈すれば拡大を得る．\\proofend",
       "source": {
         "path": "lectures/LOG/09.tex",
-        "blob_sha": "150f7667020d58befdfc476a0ce6c5c4ecf30eec",
+        "blob_sha": "0d85d21b5685c4b606c5e0252f4ee4b618c03926",
         "first_line": 32,
         "last_line": 33
       },
@@ -3084,7 +3099,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/LOG/09.tex",
-        "blob_sha": "150f7667020d58befdfc476a0ce6c5c4ecf30eec",
+        "blob_sha": "0d85d21b5685c4b606c5e0252f4ee4b618c03926",
         "first_line": 34,
         "last_line": 34
       },
@@ -3108,7 +3123,7 @@
       "proof_or_solution_tex": "\\proofhead 初等同値は真となる文の集合の等しさである．同型の場合は真理保存定理を使う．$\\operatorname{Th}(\\mathcal M)$ は $\\mathcal M$ 自身をモデルとし，古典論理の真偽から最後の性質を持つ．\\proofend",
       "source": {
         "path": "lectures/LOG/09.tex",
-        "blob_sha": "150f7667020d58befdfc476a0ce6c5c4ecf30eec",
+        "blob_sha": "0d85d21b5685c4b606c5e0252f4ee4b618c03926",
         "first_line": 35,
         "last_line": 36
       },
@@ -3132,7 +3147,7 @@
       "proof_or_solution_tex": "\\solutionhead $\\mathcal M\\models\\theta_n$ は領域に相異なる $n$ 元が存在することと同値である．従って $\\theta_n\\land\\neg\\theta_{n+1}$ はちょうど $n$ 元を持つ構造を特徴付ける．第15回ではこれらの文を無限個集めて無限構造を構成する．\\proofend",
       "source": {
         "path": "lectures/LOG/09.tex",
-        "blob_sha": "150f7667020d58befdfc476a0ce6c5c4ecf30eec",
+        "blob_sha": "0d85d21b5685c4b606c5e0252f4ee4b618c03926",
         "first_line": 37,
         "last_line": 38
       },
@@ -3156,7 +3171,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/LOG/09.tex",
-        "blob_sha": "150f7667020d58befdfc476a0ce6c5c4ecf30eec",
+        "blob_sha": "0d85d21b5685c4b606c5e0252f4ee4b618c03926",
         "first_line": 39,
         "last_line": 39
       },
@@ -3180,7 +3195,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/LOG/09.tex",
-        "blob_sha": "150f7667020d58befdfc476a0ce6c5c4ecf30eec",
+        "blob_sha": "0d85d21b5685c4b606c5e0252f4ee4b618c03926",
         "first_line": 40,
         "last_line": 40
       },
@@ -3204,9 +3219,177 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/LOG/09.tex",
-        "blob_sha": "150f7667020d58befdfc476a0ce6c5c4ecf30eec",
+        "blob_sha": "0d85d21b5685c4b606c5e0252f4ee4b618c03926",
         "first_line": 41,
         "last_line": 41
+      },
+      "prior_knowledge_ids": [],
+      "mathlib_candidates": [],
+      "lean_candidates": [],
+      "formal_status": "not_individually_reconciled",
+      "semantic_audit": "pending",
+      "status": "full_draft"
+    },
+    {
+      "id": "LOG-D-9.16",
+      "course_id": "LOG",
+      "semester": 5,
+      "lecture": 9,
+      "number": "9.16",
+      "kind": "定義",
+      "title": "否定標準形と冠頭標準形",
+      "title_status": "source_title",
+      "statement_tex": "ここでは $\\neg,\\land,\\lor,\\forall,\\exists,\\top,\\bot$ を略記のまま扱い，それらで書いた式の形を考える．否定標準形とは否定が原子式にのみ作用し，他の構成子が $\\land,\\lor,\\forall,\\exists,\\top,\\bot$ である式をいう．冠頭標準形とは\n\\[\n Q_1x_1\\cdots Q_nx_n\\,B\n\\]\nの形の式で，$Q_i\\in\\{\\forall,\\exists\\}$，$B$ は量化を含まない式であるものをいう．$n=0$ も許す．",
+      "proof_or_solution_tex": null,
+      "source": {
+        "path": "lectures/LOG/09.tex",
+        "blob_sha": "0d85d21b5685c4b606c5e0252f4ee4b618c03926",
+        "first_line": 45,
+        "last_line": 49
+      },
+      "prior_knowledge_ids": [],
+      "mathlib_candidates": [],
+      "lean_candidates": [],
+      "formal_status": "not_individually_reconciled",
+      "semantic_audit": "pending",
+      "status": "full_draft"
+    },
+    {
+      "id": "LOG-T-9.17",
+      "course_id": "LOG",
+      "semester": 5,
+      "lecture": 9,
+      "number": "9.17",
+      "kind": "定理",
+      "title": "否定標準形定理",
+      "title_status": "source_title",
+      "statement_tex": "任意の一階論理式は，自由変数を増やさずに否定標準形の式と論理的に同値になる．ここで式の論理的同値とは全ての構造と割当てにおける真偽の一致である．",
+      "proof_or_solution_tex": "\\proofhead 各式 $A$ について $A$ と同値な否定標準形 $A^+$，$\\neg A$ と同値な否定標準形 $A^-$ を同時に構造帰納法で構成する．原子式の場合は $A^+=A,A^-=\\neg A$ とし，$\\bot$ の場合は $A^+=\\bot,A^-=\\top$ とする．含意と全称量化では次のように定める．\n\\begin{align*}\n (B\\to C)^+&=B^-\\lor C^+,&(B\\to C)^-&=B^+\\land C^-,\\\\\n (\\forall x B)^+&=\\forall x B^+,&(\\forall x B)^-&=\\exists x B^-.\n\\end{align*}\n含意の場合の同値性は二値論理の真理値表，量化の場合は充足の定義と量化の否定による．どの場合にも再帰で構成した式は否定標準形であり，新しい自由変数を導入しない．帰納法から結論を得る．\\proofend",
+      "source": {
+        "path": "lectures/LOG/09.tex",
+        "blob_sha": "0d85d21b5685c4b606c5e0252f4ee4b618c03926",
+        "first_line": 50,
+        "last_line": 56
+      },
+      "prior_knowledge_ids": [],
+      "mathlib_candidates": [],
+      "lean_candidates": [],
+      "formal_status": "not_individually_reconciled",
+      "semantic_audit": "pending",
+      "status": "full_draft"
+    },
+    {
+      "id": "LOG-P-9.18",
+      "course_id": "LOG",
+      "semester": 5,
+      "lecture": 9,
+      "number": "9.18",
+      "kind": "命題",
+      "title": "量化子の移動",
+      "title_status": "source_title",
+      "statement_tex": "$x\\notin\\operatorname{FV}(C)$ とする．$Q=\\forall$ または $\\exists$，$\\circ=\\land$ または $\\lor$ に対して\n\\[\n (Qx B)\\circ C \\quad\\text{と}\\quad Qx(B\\circ C)\n\\]\nは論理的に同値である．左と右の因子を交換した形も成立する．",
+      "proof_or_solution_tex": "\\proofhead 構造 $\\mathcal M$ と割当て $a$ を固定する．一致補題から $a[x\\mapsto d]$ における $C$ の真偽は $d$ によらない．連言の場合，$C$ が真なら両辺の真偽は $Qx B$ の真偽と一致する．$C$ が偽なら左辺は偽であり，右辺も偽である（$Q=\\forall$ の場合には領域の非空性を使う）．選言の場合，$C$ が偽なら両辺は $Qx B$ の真偽と一致し，$C$ が真なら両辺は真である（$Q=\\exists$ の場合には領域の非空性を使う）．交換した形は $\\land,\\lor$ の可換性から従う．\\proofend",
+      "source": {
+        "path": "lectures/LOG/09.tex",
+        "blob_sha": "0d85d21b5685c4b606c5e0252f4ee4b618c03926",
+        "first_line": 57,
+        "last_line": 62
+      },
+      "prior_knowledge_ids": [],
+      "mathlib_candidates": [],
+      "lean_candidates": [],
+      "formal_status": "not_individually_reconciled",
+      "semantic_audit": "pending",
+      "status": "full_draft"
+    },
+    {
+      "id": "LOG-T-9.19",
+      "course_id": "LOG",
+      "semester": 5,
+      "lecture": 9,
+      "number": "9.19",
+      "kind": "定理",
+      "title": "冠頭標準形定理",
+      "title_status": "source_title",
+      "statement_tex": "任意の一階論理式は，自由変数を増やさずに冠頭標準形の式と論理的に同値になる．さらに量化を含まない部分をリテラルの連言標準形または選言標準形に取れる．",
+      "proof_or_solution_tex": "\\proofhead まず否定標準形にする．その式の構成について帰納し，原子式・否定原子式・$\\top,\\bot$ は既に冠頭標準形である．量化式の内部を帰納法で冠頭標準形にすれば，外側に量化子を付加するだけでよい．\n連言または選言の場合，両因子の冠頭標準形を\n\\[\n Q_1x_1\\cdots Q_mx_m B,\\qquad\n P_1y_1\\cdots P_ny_n C\n\\]\nとする．第7回の改名を用い，全ての束縛変数が互いに相異なり，他方の因子の自由変数にも現れないようにする．前命題により量化子を一つずつ外へ移せるので，両因子の $\\circ$ による結合は\n\\[\n Q_1x_1\\cdots Q_mx_m P_1y_1\\cdots P_ny_n (B\\circ C)\n\\]\nと同値である．内部は量化を含まない．従って帰納法を完了する．\n内部の有限個の原子式を命題変数とみなして第2回の標準形定理を適用する．原子式の任意の真理値評価について同値が成立するので，各構造の割当てによって原子式の値が決まる場合にも成立する．これによって内部をCNFまたはDNFとすることができる．\\proofend",
+      "source": {
+        "path": "lectures/LOG/09.tex",
+        "blob_sha": "0d85d21b5685c4b606c5e0252f4ee4b618c03926",
+        "first_line": 63,
+        "last_line": 75
+      },
+      "prior_knowledge_ids": [],
+      "mathlib_candidates": [],
+      "lean_candidates": [],
+      "formal_status": "not_individually_reconciled",
+      "semantic_audit": "pending",
+      "status": "full_draft"
+    },
+    {
+      "id": "LOG-W-9.20",
+      "course_id": "LOG",
+      "semester": 5,
+      "lecture": 9,
+      "number": "9.20",
+      "kind": "例題",
+      "title": "冠頭標準形への変換",
+      "title_status": "source_title",
+      "statement_tex": "$A=\\neg\\forall x(P(x)\\to\\exists y R(x,y))$ を変換する．",
+      "proof_or_solution_tex": "\\solutionhead 否定標準形への変換では，まず全称量化の否定，次に含意の否定，最後に存在量化の否定を使う．\n\\begin{align*}\n A&\\equiv\\exists x\\neg(P(x)\\to\\exists y R(x,y))\\\\\n  &\\equiv\\exists x(P(x)\\land\\neg\\exists y R(x,y))\\\\\n  &\\equiv\\exists x(P(x)\\land\\forall y\\neg R(x,y))\\\\\n  &\\equiv\\exists x\\forall y(P(x)\\land\\neg R(x,y)).\n\\end{align*}\n最後の変形には $y\\notin\\operatorname{FV}(P(x))$ を用いた．これは「$P$ を満たす元で，どの元とも $R$ の関係にないものが存在する」という意味である．量化子の順序を任意に入れ替える操作ではない．\\proofend",
+      "source": {
+        "path": "lectures/LOG/09.tex",
+        "blob_sha": "0d85d21b5685c4b606c5e0252f4ee4b618c03926",
+        "first_line": 76,
+        "last_line": 84
+      },
+      "prior_knowledge_ids": [],
+      "mathlib_candidates": [],
+      "lean_candidates": [],
+      "formal_status": "not_individually_reconciled",
+      "semantic_audit": "pending",
+      "status": "full_draft"
+    },
+    {
+      "id": "LOG-Q-9.21",
+      "course_id": "LOG",
+      "semester": 5,
+      "lecture": 9,
+      "number": "9.21",
+      "kind": "問",
+      "title": "$(\\forall x P(x))\\to\\exists x Q(x)$ を冠頭標準形に直せ．",
+      "title_status": "index_only",
+      "statement_tex": "$(\\forall x P(x))\\to\\exists x Q(x)$ を冠頭標準形に直せ．",
+      "proof_or_solution_tex": null,
+      "source": {
+        "path": "lectures/LOG/09.tex",
+        "blob_sha": "0d85d21b5685c4b606c5e0252f4ee4b618c03926",
+        "first_line": 85,
+        "last_line": 85
+      },
+      "prior_knowledge_ids": [],
+      "mathlib_candidates": [],
+      "lean_candidates": [],
+      "formal_status": "not_individually_reconciled",
+      "semantic_audit": "pending",
+      "status": "full_draft"
+    },
+    {
+      "id": "LOG-Q-9.22",
+      "course_id": "LOG",
+      "semester": 5,
+      "lecture": 9,
+      "number": "9.22",
+      "kind": "問",
+      "title": "$\\forall x\\exists y R(x,y)$ と $\\exists y\\forall x R(x,y)$ が一般に同値でないことを説明し，後者から前者が従うことを示せ．",
+      "title_status": "index_only",
+      "statement_tex": "$\\forall x\\exists y R(x,y)$ と $\\exists y\\forall x R(x,y)$ が一般に同値でないことを説明し，後者から前者が従うことを示せ．",
+      "proof_or_solution_tex": null,
+      "source": {
+        "path": "lectures/LOG/09.tex",
+        "blob_sha": "0d85d21b5685c4b606c5e0252f4ee4b618c03926",
+        "first_line": 86,
+        "last_line": 86
       },
       "prior_knowledge_ids": [],
       "mathlib_candidates": [],
@@ -3852,7 +4035,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/LOG/12.tex",
-        "blob_sha": "dd0856cfd835b2a17c243b707a295088df0e8bbc",
+        "blob_sha": "31d825f000bc611d88247742045be9f93246254d",
         "first_line": 3,
         "last_line": 7
       },
@@ -3876,7 +4059,7 @@
       "proof_or_solution_tex": "\\proofhead $H=\\exists x A\\to A[c/x]$ とおき，$T,H\\vdash_{L(c)}\\bot$ と仮定する．演繹定理から $T\\vdash\\neg H$．命題論理の恒真式 $\\neg(B\\to C)\\to B$ および $\\neg(B\\to C)\\to\\neg C$ を第11回の移植命題によって使うと\n\\[\n T\\vdash_{L(c)}\\exists x A,\\qquad T\\vdash_{L(c)}\\neg A[c/x].\n\\]\n第一の導出は保守性によって $L$ に戻せる．第二の導出には新定数の変数への置換を適用する．未出現の変数 $y$ を取れば $T\\vdash_L\\neg A[y/x]$．$T$ は文の集合なので全称導入が可能であり，改名して $T\\vdash_L\\forall x\\neg A$ となる．第一の導出はこの式の否定そのものだから $T\\vdash_L\\bot$ となる．これは仮定に反する．\\proofend",
       "source": {
         "path": "lectures/LOG/12.tex",
-        "blob_sha": "dd0856cfd835b2a17c243b707a295088df0e8bbc",
+        "blob_sha": "31d825f000bc611d88247742045be9f93246254d",
         "first_line": 8,
         "last_line": 17
       },
@@ -3900,7 +4083,7 @@
       "proof_or_solution_tex": "\\proofhead $T'$ が矛盾したと仮定する．矛盾の導出は有限支持を持つので，使用する証人公理は有限個 $H_{i_1},\\ldots,H_{i_m}$ のみである．言語 $L_0=L$，$L_k=L_{k-1}\\cup\\{c_{i_k}\\}$ として順に証人公理を追加する．$A_{i_k}$ は元の $L$ 式であり $c_{i_k}$ は $L_{k-1}$ にないため前命題を適用できる．よって $T\\cup\\{H_{i_1},\\ldots,H_{i_m}\\}$ は $L_m$ の理論として無矛盾である．残りの定数を加えても第11回の保守性により無矛盾のままである．これは有限個の公理から矛盾を導出できることに反する．\\proofend",
       "source": {
         "path": "lectures/LOG/12.tex",
-        "blob_sha": "dd0856cfd835b2a17c243b707a295088df0e8bbc",
+        "blob_sha": "31d825f000bc611d88247742045be9f93246254d",
         "first_line": 18,
         "last_line": 24
       },
@@ -3924,7 +4107,7 @@
       "proof_or_solution_tex": "\\proofhead まず新しい定数 $d$ を一つ加え $L_0=L(d)$ とする．$T_0=T$ は第11回の保守性によって $L_0$ で無矛盾である．\n各 $n\\ge0$ について，$L_n$ の式 $A$ と変数 $x$ で $\\operatorname{FV}(A)\\subset\\{x\\}$ となる全ての組 $(A,x)$ を考え，それぞれに別々の新しい定数 $c_{n,A,x}$ を割り当てる．これらを加えた言語を $L_{n+1}$，対応する公理を $T_n$ に加えた理論を $T_{n+1}$ とする．前命題から全ての $T_n$ は無矛盾である．\n\\[\n L^*=\\bigcup_{n\\ge0}L_n,\\qquad T^*=\\bigcup_{n\\ge0}T_n\n\\]\nとおく．もし $T^*\\vdash_{L^*}\\bot$ なら，有限の導出木に現れる記号と有限支持集合はある $L_N,T_N$ に全て含まれる．これは $T_N$ の無矛盾性に反する．\n一方，任意の $L^*$ 式 $A$ に現れる記号は有限なので，ある $L_n$ に既に属する．$\\operatorname{FV}(A)\\subset\\{x\\}$ なら対応する証人公理は $T_{n+1}$ に属し，従って $T^*$ から導出できる．これで証人性を得た．\\proofend",
       "source": {
         "path": "lectures/LOG/12.tex",
-        "blob_sha": "dd0856cfd835b2a17c243b707a295088df0e8bbc",
+        "blob_sha": "31d825f000bc611d88247742045be9f93246254d",
         "first_line": 25,
         "last_line": 32
       },
@@ -3948,7 +4131,7 @@
       "proof_or_solution_tex": "\\solutionhead $\\exists x P(x)$ の証人 $c$ を追加すると，拡大言語には例えば $\\exists x\\neg(x=c)$ という新しい文が現れる．この文の証人公理は元の言語の式だけを対象とする一段階の追加では保証されない．可算回の反復は，先に追加した定数を含む式にも証人を与えるために必要である．ここで反復の回数が可算であることと，各段階で追加される定数の個数が可算であることは別の問題である．\\proofend",
       "source": {
         "path": "lectures/LOG/12.tex",
-        "blob_sha": "dd0856cfd835b2a17c243b707a295088df0e8bbc",
+        "blob_sha": "31d825f000bc611d88247742045be9f93246254d",
         "first_line": 33,
         "last_line": 34
       },
@@ -3972,7 +4155,7 @@
       "proof_or_solution_tex": "\\proofhead $T$ を含む無矛盾な文集合全体を包含関係で順序付ける．空鎖には $T$ を上界として取る．空でない鎖の和が矛盾するなら，矛盾に必要な有限支持集合は鎖の一元に含まれ，その元も矛盾する．従って鎖の和は無矛盾である．集合と論理 第14回のZornの補題を適用して極大元を得る．\\proofend",
       "source": {
         "path": "lectures/LOG/12.tex",
-        "blob_sha": "dd0856cfd835b2a17c243b707a295088df0e8bbc",
+        "blob_sha": "31d825f000bc611d88247742045be9f93246254d",
         "first_line": 35,
         "last_line": 36
       },
@@ -3998,7 +4181,7 @@
       "proof_or_solution_tex": "\\proofhead 第5回と同じ構造的議論であるが，一階の導出規則で確認する．(1) の逆方向：$S\\vdash A$ なら $S,A$ が矛盾することは導出の合成に反する．極大性により $A\\in S$．(2) は第11回の矛盾による導出判定から少なくとも一方を追加でき，極大性から少なくとも一方は既に属する．両方が属すれば $\\to E$ により矛盾する．\n(3) の順方向で $A\\to B,A\\in S$ なら $\\to E$ と (1) から $B\\in S$．逆方向で $B\\in S$ なら $S,A\\vdash B$ から含意導入を用いる．$A\\notin S$ なら $\\neg A\\in S$，従って $S,A\\vdash\\bot$，$\\bot E$ と含意導入で $S\\vdash A\\to B$．(1) から所属が従う．\\proofend",
       "source": {
         "path": "lectures/LOG/12.tex",
-        "blob_sha": "dd0856cfd835b2a17c243b707a295088df0e8bbc",
+        "blob_sha": "31d825f000bc611d88247742045be9f93246254d",
         "first_line": 37,
         "last_line": 45
       },
@@ -4022,7 +4205,7 @@
       "proof_or_solution_tex": "\\proofhead Henkin拡大で $T^*$ を得てから，同じ言語 $L^*$ でLindenbaumの補題を適用する．証人公理は $S$ に含まれるので，$\\exists x A\\in S$ と合わせて $\\to E$ で $A[c/x]$ が導出される．極大理論の導出閉性によって $A[c/x]\\in S$．\\proofend",
       "source": {
         "path": "lectures/LOG/12.tex",
-        "blob_sha": "dd0856cfd835b2a17c243b707a295088df0e8bbc",
+        "blob_sha": "31d825f000bc611d88247742045be9f93246254d",
         "first_line": 46,
         "last_line": 47
       },
@@ -4046,7 +4229,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/LOG/12.tex",
-        "blob_sha": "dd0856cfd835b2a17c243b707a295088df0e8bbc",
+        "blob_sha": "31d825f000bc611d88247742045be9f93246254d",
         "first_line": 48,
         "last_line": 48
       },
@@ -4070,7 +4253,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/LOG/12.tex",
-        "blob_sha": "dd0856cfd835b2a17c243b707a295088df0e8bbc",
+        "blob_sha": "31d825f000bc611d88247742045be9f93246254d",
         "first_line": 49,
         "last_line": 49
       },
@@ -4094,9 +4277,33 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/LOG/12.tex",
-        "blob_sha": "dd0856cfd835b2a17c243b707a295088df0e8bbc",
+        "blob_sha": "31d825f000bc611d88247742045be9f93246254d",
         "first_line": 50,
         "last_line": 50
+      },
+      "prior_knowledge_ids": [],
+      "mathlib_candidates": [],
+      "lean_candidates": [],
+      "formal_status": "not_individually_reconciled",
+      "semantic_audit": "pending",
+      "status": "full_draft"
+    },
+    {
+      "id": "LOG-W-12.12",
+      "course_id": "LOG",
+      "semester": 5,
+      "lecture": 12,
+      "number": "12.12",
+      "kind": "例題",
+      "title": "極大無矛盾性と証人性の相違",
+      "title_status": "source_title",
+      "statement_tex": "言語 $L$ を定数 $c$ のみを持つ言語とし，二元集合 $\\{0,1\\}$ 上で $c$ を0と解釈した構造 $\\mathcal M$ を取る．",
+      "proof_or_solution_tex": "\\solutionhead $S=\\operatorname{Th}(\\mathcal M)$ は健全性から無矛盾であり，任意の文について文またはその否定を含むので極大無矛盾である．実際，$S$ に含まれない文を一つ加えればその否定が既に $S$ にあるから矛盾する．一方 $\\exists x\\neg(x=c)\\in S$ であるが，言語の唯一の閉項は $c$ であり，$\\neg(c=c)\\notin S$ である．従って証人性を持たない．この言語の閉項を用いて項モデルを構成すると領域は一元集合となり，元の理論を満たさない．Henkin拡大の証人公理は単なる技術上の付加ではなく，真理補題の量化段階に不可欠である．\\proofend",
+      "source": {
+        "path": "lectures/LOG/12.tex",
+        "blob_sha": "31d825f000bc611d88247742045be9f93246254d",
+        "first_line": 53,
+        "last_line": 54
       },
       "prior_knowledge_ids": [],
       "mathlib_candidates": [],
@@ -4729,7 +4936,7 @@
       "proof_or_solution_tex": "\\proofhead 第9回の文 $\\theta_n$ を用いて\n\\[\n T'=T\\cup\\{\\theta_n:n\\ge1\\}\n\\]\nとおく．有限部分集合 $\\Delta\\subset T'$ に現れる追加文は高々有限個である．その添字の最大値以上の元を持つ $T$ のモデルを取れば $\\Delta$ を満たす．追加文がない場合も仮定から $T$ のモデルが取れる．コンパクト性によって $T'$ のモデルが存在する．その領域は全ての自然数 $n$ について $n$ 元以上を持つので無限である．\\proofend",
       "source": {
         "path": "lectures/LOG/15.tex",
-        "blob_sha": "87ac31358e335f8d464957fa3e912d8b7668d07e",
+        "blob_sha": "891f147025eeb0fddd4469ea10522b392cc1b612",
         "first_line": 2,
         "last_line": 7
       },
@@ -4753,7 +4960,7 @@
       "proof_or_solution_tex": "\\proofhead そのような理論があれば各正整数 $n$ について $n$ 元の構造が存在し，これがモデルとなる．実際各関数記号を定数値関数，各関係記号を空関係として解釈すればよい．前定理により理論は無限モデルも持つことになり矛盾する．\\proofend",
       "source": {
         "path": "lectures/LOG/15.tex",
-        "blob_sha": "87ac31358e335f8d464957fa3e912d8b7668d07e",
+        "blob_sha": "891f147025eeb0fddd4469ea10522b392cc1b612",
         "first_line": 8,
         "last_line": 9
       },
@@ -4777,7 +4984,7 @@
       "proof_or_solution_tex": "\\solutionhead 各 $\\theta_n$ は $n$ 元以上を要求するので，この理論のモデルの領域は無限である．逆も明らかである．ただし単一の文で無限性を特徴付けることはできない．仮に文 $A$ が無限領域と同値なら $\\{\\neg A\\}$ が有限領域を特徴付け，前系に反する．同様に無限性は有限個の文からなる理論によっても特徴付けられない．有限個の文は一つの連言にまとめられるためである．\\proofend",
       "source": {
         "path": "lectures/LOG/15.tex",
-        "blob_sha": "87ac31358e335f8d464957fa3e912d8b7668d07e",
+        "blob_sha": "891f147025eeb0fddd4469ea10522b392cc1b612",
         "first_line": 10,
         "last_line": 11
       },
@@ -4801,7 +5008,7 @@
       "proof_or_solution_tex": "\\proofhead $L$ に $I$ で添字付けられた相異なる新しい定数 $c_i$ を加え，理論\n\\[\n T'=T\\cup\\{\\neg(c_i=c_j):i,j\\in I,\\ i\\ne j\\}\n\\]\nを考える．有限部分集合に現れる定数の個数は有限である．無限の $T$ のモデルにおいて，それらの定数を互いに異なる元として解釈し，残りの新定数を任意の元として解釈すればその有限部分集合を満たす拡大構造を得る．コンパクト性から $T'$ のモデル $\\mathcal N$ が存在する．$i\\mapsto c_i^{\\mathcal N}$ は単射であり，$\\mathcal N|_L$ は $T$ のモデルである．\\proofend",
       "source": {
         "path": "lectures/LOG/15.tex",
-        "blob_sha": "87ac31358e335f8d464957fa3e912d8b7668d07e",
+        "blob_sha": "891f147025eeb0fddd4469ea10522b392cc1b612",
         "first_line": 12,
         "last_line": 17
       },
@@ -4827,7 +5034,7 @@
       "proof_or_solution_tex": "\\solutionhead 新定数 $c$ を加え\n\\[\n T'=T\\cup\\{\\bar n<c:n\\ge0\\}\n\\]\nを考える．有限部分集合に現れる $n$ の最大値より大きな自然数を $c$ の値に取れば，元の $\\mathcal N$ の拡大でその有限部分集合を満たせる．コンパクト性によりある $T'$ のモデル $\\mathcal M$ が存在する．その還元は $\\mathcal N$ と初等同値だが，$\\mathcal N$ と同型ではない．仮に同型があれば $c^{\\mathcal M}$ に対応する自然数 $k$ は全ての $\\bar n$ の値より大きくなければならず，$n=k$ を取ると矛盾する．従って自然数について真である全ての一階文を公理としても，通常の自然数構造を同型を除いて一意に定めることはできない．\\proofend",
       "source": {
         "path": "lectures/LOG/15.tex",
-        "blob_sha": "87ac31358e335f8d464957fa3e912d8b7668d07e",
+        "blob_sha": "891f147025eeb0fddd4469ea10522b392cc1b612",
         "first_line": 18,
         "last_line": 23
       },
@@ -4851,7 +5058,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/LOG/15.tex",
-        "blob_sha": "87ac31358e335f8d464957fa3e912d8b7668d07e",
+        "blob_sha": "891f147025eeb0fddd4469ea10522b392cc1b612",
         "first_line": 24,
         "last_line": 28
       },
@@ -4875,7 +5082,7 @@
       "proof_or_solution_tex": "\\proofhead 項の値は帰納法で一致する．関数解釈は制限であり，計算途中の値も全て $N$ に属するためである．関係の解釈は $N^n$ への制限なので原子式の真偽が一致する．$\\bot$ と含意の真偽は構成子の再帰定義から一致する．しかし量化の範囲は一般に異なる．例えば領域 $\\{0\\}$ の等号のみの構造は領域 $\\{0,1\\}$ の部分構造であるが，$\\theta_2$ の真偽は異なる．\\proofend",
       "source": {
         "path": "lectures/LOG/15.tex",
-        "blob_sha": "87ac31358e335f8d464957fa3e912d8b7668d07e",
+        "blob_sha": "891f147025eeb0fddd4469ea10522b392cc1b612",
         "first_line": 29,
         "last_line": 30
       },
@@ -4899,14 +5106,16 @@
       "proof_or_solution_tex": "\\proofhead 必要性：初等部分構造なら左辺は $\\mathcal N$ でも真である．その証人 $d\\in N$ を取り初等性により $\\mathcal M\\models B(d,\\boldsymbol b)$．\n十分性：式について構造帰納法を行う．原子式，$\\bot$，含意の段階は前命題と同じである．全称式 $\\forall x B$ が $\\mathcal M$ で真なら任意の $d\\in N$ で $B(d,\\boldsymbol b)$ が $\\mathcal M$ で真であり，帰納法の仮定により $\\mathcal N$ でも真なので全称式は $\\mathcal N$ で真となる．逆に $\\mathcal M$ で偽なら $\\mathcal M\\models\\exists x\\neg B(x,\\boldsymbol b)$ である．条件によりある $d\\in N$ で $\\mathcal M\\models\\neg B(d,\\boldsymbol b)$．帰納法の仮定を $B$ に用いれば $\\mathcal N$ でも $B(d,\\boldsymbol b)$ は偽であるから全称式は偽となる．従って全構成子で真偽が一致する．\\proofend",
       "source": {
         "path": "lectures/LOG/15.tex",
-        "blob_sha": "87ac31358e335f8d464957fa3e912d8b7668d07e",
+        "blob_sha": "891f147025eeb0fddd4469ea10522b392cc1b612",
         "first_line": 31,
         "last_line": 39
       },
       "prior_knowledge_ids": [],
-      "mathlib_candidates": [],
+      "mathlib_candidates": [
+        "FirstOrder.Language.Embedding.isElementary_of_exists"
+      ],
       "lean_candidates": [],
-      "formal_status": "not_individually_reconciled",
+      "formal_status": "source_candidate_not_run",
       "semantic_audit": "pending",
       "status": "full_draft"
     },
@@ -4923,7 +5132,7 @@
       "proof_or_solution_tex": "\\proofhead $a_0\\in M$ を取り $A_0=A\\cup\\{a_0\\}$ とする．$A_n$ を高々可算の集合として構成済みとする．全ての式 $B(x,\\boldsymbol y)$ と $\\boldsymbol b\\in A_n^m$ で $\\mathcal M\\models\\exists x B(x,\\boldsymbol b)$ となるものに対して，証人 $d_{B,\\boldsymbol b}\\in M$ を一つ選ぶ．選択公理（集合と論理 第13回）を使用する．\n\\[\n A_{n+1}=A_n\\cup\\{d_{B,\\boldsymbol b}:\n                 \\mathcal M\\models\\exists x B(x,\\boldsymbol b)\\}.\n\\]\n式の全体は可算であり，各有限直積 $A_n^m$ は高々可算だから $A_{n+1}$ も高々可算である．\n$N=\\bigcup_{n\\ge0}A_n$ とおけば $N$ は非空かつ高々可算．各定数 $c$ に対し式 $\\exists x(x=c)$ の証人が $A_1$ に入るので $c^{\\mathcal M}\\in N$．任意の関数記号 $f$ と $\\boldsymbol b\\in N^m$ について，各 $b_i$ が同じ $A_n$ に入る $n$ を選ぶ．式 $\\exists x(x=f(\\boldsymbol b))$ の証人が $A_{n+1}$ に入るので $f^{\\mathcal M}(\\boldsymbol b)\\in N$ である．よって $N$ は部分構造を定める．\n最後に $\\boldsymbol b\\in N^m$ と $\\mathcal M\\models\\exists x B(x,\\boldsymbol b)$ を考える．有限個の元 $b_i$ は共通の $A_n$ に属するため，構成によって $A_{n+1}\\subset N$ に証人が存在する．Tarski--Vaughtの判定法から $\\mathcal N\\preceq\\mathcal M$ を得る．\\proofend",
       "source": {
         "path": "lectures/LOG/15.tex",
-        "blob_sha": "87ac31358e335f8d464957fa3e912d8b7668d07e",
+        "blob_sha": "891f147025eeb0fddd4469ea10522b392cc1b612",
         "first_line": 40,
         "last_line": 48
       },
@@ -4951,7 +5160,7 @@
       "proof_or_solution_tex": "\\solutionhead 下降Löwenheim--Skolemの定理から高々可算の初等部分構造が存在する．任意の $n$ について $\\mathcal R\\models\\theta_n$ なのでその部分構造は可算無限である．これは順序体としての全ての一階文を実数と共有する．しかし可算集合と非可算な実数は全単射を持たず，同型ではない．また実数の上限性質は，順序体の領域の任意の部分集合を量化する形では一階論理の文にならない．初等部分構造の存在と実数の完備性の特徴付けは矛盾しない．\\proofend",
       "source": {
         "path": "lectures/LOG/15.tex",
-        "blob_sha": "87ac31358e335f8d464957fa3e912d8b7668d07e",
+        "blob_sha": "891f147025eeb0fddd4469ea10522b392cc1b612",
         "first_line": 49,
         "last_line": 50
       },
@@ -4975,7 +5184,7 @@
       "proof_or_solution_tex": "\\proofhead 仮にそのような理論 $T$ が存在するとする．新定数 $a,b$ を加え，$\\psi_n(a,b)$ を $a$ から $b$ に長さ $n$ 以下の道（頂点の重複を許す歩道でもよい）が存在することを表す式とする．具体的に長さ0は $a=b$，長さ $k\\ge1$ は\n\\[\n \\exists x_1\\cdots\\exists x_{k-1}\n (E(a,x_1)\\land\\cdots\\land E(x_{k-1},b))\n\\]\nで表す（$k=1$ は $E(a,b)$）．これらを $0\\le k\\le n$ について選言すれば $\\psi_n$ となる．\n理論 $T'=T\\cup\\{\\neg\\psi_n(a,b):n\\ge0\\}$ を考える．任意の有限部分集合について，現れる最大の $n$ より長い有限の一本道グラフを取り，両端を $a,b$ と解釈すればそれを満たせる．従ってコンパクト性により $T'$ はモデルを持つ．その還元は $T$ のモデルなので連結なはずだが，$a,b$ の間にはいかなる有限長の道も存在しない．矛盾である．\\proofend",
       "source": {
         "path": "lectures/LOG/15.tex",
-        "blob_sha": "87ac31358e335f8d464957fa3e912d8b7668d07e",
+        "blob_sha": "891f147025eeb0fddd4469ea10522b392cc1b612",
         "first_line": 51,
         "last_line": 58
       },
@@ -4999,7 +5208,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/LOG/15.tex",
-        "blob_sha": "87ac31358e335f8d464957fa3e912d8b7668d07e",
+        "blob_sha": "891f147025eeb0fddd4469ea10522b392cc1b612",
         "first_line": 59,
         "last_line": 59
       },
@@ -5023,7 +5232,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/LOG/15.tex",
-        "blob_sha": "87ac31358e335f8d464957fa3e912d8b7668d07e",
+        "blob_sha": "891f147025eeb0fddd4469ea10522b392cc1b612",
         "first_line": 60,
         "last_line": 60
       },
@@ -5047,9 +5256,183 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/LOG/15.tex",
-        "blob_sha": "87ac31358e335f8d464957fa3e912d8b7668d07e",
+        "blob_sha": "891f147025eeb0fddd4469ea10522b392cc1b612",
         "first_line": 61,
         "last_line": 61
+      },
+      "prior_knowledge_ids": [],
+      "mathlib_candidates": [],
+      "lean_candidates": [],
+      "formal_status": "not_individually_reconciled",
+      "semantic_audit": "pending",
+      "status": "full_draft"
+    },
+    {
+      "id": "LOG-D-15.15",
+      "course_id": "LOG",
+      "semester": 5,
+      "lecture": 15,
+      "number": "15.15",
+      "kind": "定義",
+      "title": "初等埋め込みと初等図式",
+      "title_status": "source_title",
+      "statement_tex": "写像 $h:M\\to N$ が初等埋め込みであるとは，任意の $L$ 式と割当てについて\n\\[\n \\mathcal M,a\\models B\\iff\\mathcal N,h\\circ a\\models B\n\\]\nとなることをいう．この条件から $h$ の単射性，関数・関係・定数の保存が従う．\n各 $b\\in M$ に新定数 $c_b$ を割り当てた拡大言語を $L(M)$ と書く．$\\mathcal M$ において各 $c_b$ を $b$ と解釈した拡大構造を $\\mathcal M^+$ とする．$\\operatorname{Diag}_{\\rm el}(\\mathcal M)=\\operatorname{Th}_{L(M)}(\\mathcal M^+)$ を $\\mathcal M$ の初等図式と呼ぶ．",
+      "proof_or_solution_tex": null,
+      "source": {
+        "path": "lectures/LOG/15.tex",
+        "blob_sha": "891f147025eeb0fddd4469ea10522b392cc1b612",
+        "first_line": 64,
+        "last_line": 69
+      },
+      "prior_knowledge_ids": [],
+      "mathlib_candidates": [
+        "FirstOrder.Language.elementaryDiagram"
+      ],
+      "lean_candidates": [],
+      "formal_status": "source_candidate_not_run",
+      "semantic_audit": "pending",
+      "status": "full_draft"
+    },
+    {
+      "id": "LOG-P-15.16",
+      "course_id": "LOG",
+      "semester": 5,
+      "lecture": 15,
+      "number": "15.16",
+      "kind": "命題",
+      "title": "初等埋め込みの基本性質",
+      "title_status": "source_title",
+      "statement_tex": "初等埋め込み $h$ は，その像を領域とする $\\mathcal N$ の初等部分構造への同型である．",
+      "proof_or_solution_tex": "\\proofhead $a,b\\in M$ が異なれば $\\neg(x=y)$ の充足の保存から $h(a)\\ne h(b)$．任意の関数記号 $f$ について $b=f^{\\mathcal M}(\\boldsymbol a)$ とすると，原子式 $f(\\boldsymbol x)=y$ の保存により $h(b)=f^{\\mathcal N}(h(\\boldsymbol a))$ となる．定数の場合も同様である．関係原子式の真偽は保存・反映されるので，像は部分構造をなし $h$ はその像への同型となる．第9回の同型による真理保存と初等埋め込みの定義を組み合わせれば，像と $\\mathcal N$ の間で全ての論理式の充足が一致することが分かる．\\proofend",
+      "source": {
+        "path": "lectures/LOG/15.tex",
+        "blob_sha": "891f147025eeb0fddd4469ea10522b392cc1b612",
+        "first_line": 70,
+        "last_line": 71
+      },
+      "prior_knowledge_ids": [],
+      "mathlib_candidates": [],
+      "lean_candidates": [],
+      "formal_status": "not_individually_reconciled",
+      "semantic_audit": "pending",
+      "status": "full_draft"
+    },
+    {
+      "id": "LOG-T-15.17",
+      "course_id": "LOG",
+      "semester": 5,
+      "lecture": 15,
+      "number": "15.17",
+      "kind": "定理",
+      "title": "初等図式のモデル",
+      "title_status": "source_title",
+      "statement_tex": "$L(M)$ 構造 $\\mathcal N^+$ が $\\operatorname{Diag}_{\\rm el}(\\mathcal M)$ を満たすなら，\n\\[\n h:M\\to N,\\qquad b\\mapsto c_b^{\\mathcal N^+}\n\\]\nは $\\mathcal M$ から $\\mathcal N^+|_L$ への初等埋め込みとなる．",
+      "proof_or_solution_tex": "\\proofhead 任意の式 $B$ と割当て $a$ を固定し，自由変数を $x_1,\\ldots,x_n$ とする．$b_i=a(x_i)$ と置くと\n\\[\n B_0=B[c_{b_1}/x_1,\\ldots,c_{b_n}/x_n]\n\\]\nは $L(M)$ の文である．第8回の代入補題を繰り返すと $\\mathcal M,a\\models B$ と $\\mathcal M^+\\models B_0$ が同値になる．$\\mathcal M^+\\models B_0$ なら $B_0\\in\\operatorname{Diag}_{\\rm el}(\\mathcal M)$ なので $\\mathcal N^+\\models B_0$．逆に $\\mathcal M^+\\not\\models B_0$ なら $\\neg B_0$ が初等図式に属すため $\\mathcal N^+\\not\\models B_0$．従って両構造で $B_0$ の真偽が一致する．再び代入補題を $\\mathcal N^+$ に適用すれば $\\mathcal N^+\\models B_0$ と $\\mathcal N^+|_L,h\\circ a\\models B$ が同値である．これで初等埋め込みの定義を満たす．\\proofend",
+      "source": {
+        "path": "lectures/LOG/15.tex",
+        "blob_sha": "891f147025eeb0fddd4469ea10522b392cc1b612",
+        "first_line": 72,
+        "last_line": 81
+      },
+      "prior_knowledge_ids": [],
+      "mathlib_candidates": [
+        "FirstOrder.Language.ElementaryEmbedding.ofModelsElementaryDiagram"
+      ],
+      "lean_candidates": [],
+      "formal_status": "source_candidate_not_run",
+      "semantic_audit": "pending",
+      "status": "full_draft"
+    },
+    {
+      "id": "LOG-T-15.18",
+      "course_id": "LOG",
+      "semester": 5,
+      "lecture": 15,
+      "number": "15.18",
+      "kind": "定理",
+      "title": "上方Löwenheim--Skolemの定理：下界",
+      "title_status": "source_title",
+      "statement_tex": "無限の $L$ 構造 $\\mathcal M$ と任意の集合 $I$ に対し，$\\mathcal M$ の初等拡大 $\\mathcal N$ であって，その領域のうち $M$ の外部に $I$ の単射像を持つものが存在する．",
+      "proof_or_solution_tex": "\\proofhead $L(M)$ にさらに相異なる新定数 $d_i$ ($i\\in I$) を加え，\n\\begin{align*}\n T'=\\operatorname{Diag}_{\\rm el}(\\mathcal M)\n &\\cup\\{\\neg(d_i=d_j):i\\ne j\\}\\\\\n &\\cup\\{\\neg(d_i=c_b):i\\in I,\\ b\\in M\\}\n\\end{align*}\nを考える．有限部分集合に現れる $d_i$ は有限個であり，避けるべき $c_b$ も有限個である．$M$ が無限なので，元の $\\mathcal M^+$ の拡大においてその $d_i$ を互いに異なり，指定された有限個の $b$ とも異なる元として解釈できる．それ以外の定数は任意の元に解釈すればよい．従って有限充足可能であり，コンパクト性によって $T'$ のモデル $\\mathcal K$ が存在する．\n初等図式のモデルの定理により $h:b\\mapsto c_b^{\\mathcal K}$ は $\\mathcal M$ の初等埋め込みである．$i\\mapsto d_i^{\\mathcal K}$ は単射で，その像は $h(M)$ と交わらない．$h(M)$ の各元を対応する $b$ に置き換え，残りの元には $M$ と交わらない別の集合の元を対応させる全単射で構造を移送する．こうすれば $M$ を文字通り部分集合として含む初等拡大 $\\mathcal N$ が得られる．\\proofend",
+      "source": {
+        "path": "lectures/LOG/15.tex",
+        "blob_sha": "891f147025eeb0fddd4469ea10522b392cc1b612",
+        "first_line": 82,
+        "last_line": 90
+      },
+      "prior_knowledge_ids": [],
+      "mathlib_candidates": [
+        "FirstOrder.Language.Theory.exists_elementaryEmbedding_card_eq"
+      ],
+      "lean_candidates": [],
+      "formal_status": "source_candidate_not_run",
+      "semantic_audit": "pending",
+      "status": "full_draft"
+    },
+    {
+      "id": "LOG-W-15.19",
+      "course_id": "LOG",
+      "semester": 5,
+      "lecture": 15,
+      "number": "15.19",
+      "kind": "例題",
+      "title": "初等拡大と濃度の非一意性",
+      "title_status": "source_title",
+      "statement_tex": "可算無限構造 $\\mathcal M$ が与えられたとする．",
+      "proof_or_solution_tex": "\\solutionhead 非可算集合 $I$ に上方への拡大を適用すると，$\\mathcal M$ と初等同値だが非可算の構造を得る．初等同値は全ての文の真偽の一致であるにもかかわらず，濃度さえ一般には決定しない．初等図式は文の真偽だけでなく，指定された元を含む全ての論理式の真偽を保存する点で完全理論より強い要求である．\\proofend",
+      "source": {
+        "path": "lectures/LOG/15.tex",
+        "blob_sha": "891f147025eeb0fddd4469ea10522b392cc1b612",
+        "first_line": 91,
+        "last_line": 92
+      },
+      "prior_knowledge_ids": [],
+      "mathlib_candidates": [],
+      "lean_candidates": [],
+      "formal_status": "not_individually_reconciled",
+      "semantic_audit": "pending",
+      "status": "full_draft"
+    },
+    {
+      "id": "LOG-Q-15.20",
+      "course_id": "LOG",
+      "semester": 5,
+      "lecture": 15,
+      "number": "15.20",
+      "kind": "問",
+      "title": "初等埋め込みの合成が初等埋め込みであることを示せ．",
+      "title_status": "index_only",
+      "statement_tex": "初等埋め込みの合成が初等埋め込みであることを示せ．",
+      "proof_or_solution_tex": null,
+      "source": {
+        "path": "lectures/LOG/15.tex",
+        "blob_sha": "891f147025eeb0fddd4469ea10522b392cc1b612",
+        "first_line": 93,
+        "last_line": 93
+      },
+      "prior_knowledge_ids": [],
+      "mathlib_candidates": [],
+      "lean_candidates": [],
+      "formal_status": "not_individually_reconciled",
+      "semantic_audit": "pending",
+      "status": "full_draft"
+    },
+    {
+      "id": "LOG-Q-15.21",
+      "course_id": "LOG",
+      "semester": 5,
+      "lecture": 15,
+      "number": "15.21",
+      "kind": "問",
+      "title": "初等部分構造 $\\mathcal M\\preceq\\mathcal N$ において，$\\mathcal M$ が有限ならば $\\mathcal M=\\mathcal N$ となることを示せ．",
+      "title_status": "index_only",
+      "statement_tex": "初等部分構造 $\\mathcal M\\preceq\\mathcal N$ において，$\\mathcal M$ が有限ならば $\\mathcal M=\\mathcal N$ となることを示せ．",
+      "proof_or_solution_tex": null,
+      "source": {
+        "path": "lectures/LOG/15.tex",
+        "blob_sha": "891f147025eeb0fddd4469ea10522b392cc1b612",
+        "first_line": 94,
+        "last_line": 94
       },
       "prior_knowledge_ids": [],
       "mathlib_candidates": [],
@@ -5065,6 +5448,6 @@
   },
   "pdf_review": {
     "status": "build_started",
-    "source_commit": "17912711bb7b14a958557aa92871a51e78fea608"
+    "source_commit": "7a3a2a3f253c0c594cef9ae6b19fc553942eb542"
   }
 }

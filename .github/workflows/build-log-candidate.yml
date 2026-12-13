@@ -5,7 +5,7 @@ on:
     paths: ['lectures/LOG/**','registry/knowledge/LOG.json','.github/workflows/build-log-candidate.yml']
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   build:
     if: github.ref == 'refs/heads/draft/log-001'
@@ -31,7 +31,7 @@ jobs:
           pdftotext -layout build/LOG.pdf build/LOG-review/text.txt
           pdftoppm -r 90 -png build/LOG.pdf build/LOG-review/page
           cp lectures/LOG/main.log build/LOG-review/
-          if grep -Ei 'undefined references|undefined citations|Missing character|Rerun to get cross-references right' lectures/LOG/main.log; then exit 1; fi
+          if grep -Ei 'undefined references|undefined citations|Missing character|Rerun to get cross-references right|Overfull' lectures/LOG/main.log; then exit 1; fi
           awk 'NR > 2 && NF >= 5 && $(NF-4) != "yes" {bad=1} END {exit bad}' build/LOG-review/fonts.txt
       - uses: actions/upload-artifact@v4
         with:
@@ -42,3 +42,35 @@ jobs:
             lectures/LOG/*.tex
             tex/tokuron-*.tex
           if-no-files-found: error
+
+      - name: Preserve synchronized PDF on draft branch
+        if: github.event_name == 'push'
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          ledger=json.loads(Path('registry/knowledge/LOG.json').read_text())
+          if len(ledger['source_files']) != 16:
+              raise SystemExit(0)
+          for item in ledger['source_files']:
+              actual=subprocess.check_output(['git','hash-object',item['path']],text=True).strip()
+              if actual!=item['blob_sha']:
+                  print('Ledger does not match source; artifact only.')
+                  raise SystemExit(0)
+          assert ledger['production_status']=='full_draft_15_lectures_pending_audits'
+          Path('build/LOG-review/ledger-matches').touch()
+          PY
+          if [ ! -f build/LOG-review/ledger-matches ]; then exit 0; fi
+          git fetch origin draft/log-001
+          if [ "$(git rev-parse FETCH_HEAD)" != "$GITHUB_SHA" ]; then exit 0; fi
+          mkdir -p verification/drafts/LOG-review
+          cp build/LOG.pdf verification/drafts/LOG-review/LOG.pdf
+          cp build/LOG-review/{pdfinfo.txt,fonts.txt} verification/drafts/LOG-review/
+          sha256sum verification/drafts/LOG-review/LOG.pdf > verification/drafts/LOG-review/sha256.txt
+          printf 'Build input: %s\nRun: %s\nStatus: compiled candidate; visual and formal review pending.\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" > verification/drafts/LOG-review/build-status.txt
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add verification/drafts/LOG-review
+          git commit -m "LOG: preserve compiled review PDF and build metadata" || exit 0
+          git push origin HEAD:refs/heads/draft/log-001
