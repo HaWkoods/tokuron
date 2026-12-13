@@ -59,6 +59,8 @@
 固定した $X$ の積分の絶対連続性により右辺は $\mathcal G$ に関して一様に0へ収束する．\proofend
 \statement{例題}{（$L^1$ 有界と一様可積分の差）}前回の $X_n=n\ind_{(0,1/n)}$ では $\sup_n\E|X_n|=1$ だが，任意の $M>0$ に対し $n>M$ なら尾部積分は1である．
 \solutionhead 一方 $Y_n=n^{1/2}\ind_{(0,1/n)}$ は $\E Y_n^2=1$ なので一様可積分．概収束するので $L^1$ 収束するが $L^2$ 収束はしない．一般に $p$ 次モーメントの一様有界性は $q<p$ 次の平均の収束を与えるが，$q=p$ については別途一様可積分性が必要である．\proofend
+\statement{命題}{（一様可積分性の凸関数による十分条件）}非減少関数 $\psi:[0,\infty)\to[0,\infty)$ が $\psi(t)/t\to\infty$ ($t\to\infty$) を満たし，$\sup_i\E\psi(|X_i|)<\infty$ なら $(X_i)$ は一様可積分である（$\psi$ は可測とする）．
+\proofhead $\varepsilon>0$ に対し十分大きい $M$ を選べば $t\le\varepsilon\psi(t)$ ($t>M$) となる．従って $\E[|X_i|\ind_{\{|X_i|>M\}}]\le\varepsilon\sup_j\E\psi(|X_j|)$ であり，$\varepsilon\downarrow0$ で結論を得る．特に $\psi(t)=t\log(1+t)$ は任意の $t^p$ ($p>1$) より遅く増大するが，その期待値の一様有界性で一様可積分性を保証できる．\proofend
 \statement{問}{}$X_n\xrightarrow{\Pp}X$，$\sup_n\E|X_n|^p<\infty$（$p>q\ge1$）なら $L^q$ 収束することを示せ．
 \statement{問}{}二つの一様可積分な族 $(X_i),(Y_i)$ に対し $(X_i+Y_i)$ も一様可積分であることを示せ．
 \statement{問}{}非負変数が概収束し，期待値が極限の期待値へ収束するなら $L^1$ 収束することを示せ．

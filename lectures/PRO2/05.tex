@@ -50,6 +50,18 @@
 とおく．級数は収束し，可測である．第4回の独立ブロックの命題から $(U_j)$ は独立．先頭 $m$ 桁が指定される事象の確率は $2^{-m}$ であり，後続の桁が全て0または1となる事象は確率0である（有限個指定した確率の極限）．従って各二進半開区間に入る確率はその長さに一致する．これらはBorel集合を生成するので $U_j$ は一様分布である．端点0,1の値を $1/2$ に置き換える．第2回の分位点構成で $\mu_j$ の分布関数に対応する $Q_j$ を取り $X_j=Q_j(U_j)$ とすれば分布も独立性も所望の通りである．\proofend
 \statement{系}{}$\R^{\mathbb N}$ の積 $\sigma$ 代数上に，各有限次元周辺分布が指定された $\mu_j$ の有限積である確率測度が一意に存在する．
 \proofhead 前定理で得た列の写像 $\omega\mapsto(X_1(\omega),X_2(\omega),\ldots)$ は円柱集合の逆像を調べれば可測．その像測度が存在を与える．有限円柱集合は生成 $\pi$ 系をなすので有限測度の一意性により唯一である．ここでは実数値の独立列だけを構成し，一般の整合的周辺分布の拡張は扱わない．\proofend
+\statement{例題}{（指数分布の無記憶性と最小値）}独立な指数変数 $X_j$ の率を $\lambda_j>0$ とする ($1\le j\le m$)．$M=\min_jX_j$ の分布と，どの変数が最初に最小値をとるかの確率を求める．
+\solutionhead $t\ge0$ に対して独立性により
+\[
+ \Pp(M>t)=\prod_j e^{-\lambda_jt}=e^{-(\sum_j\lambda_j)t}.
+\]
+従って $M$ は率 $\Lambda=\sum_j\lambda_j$ の指数分布である．同時密度から同値の最小値が生じる確率は0．$J$ を最小値の添字とすれば，$0\le a<b$ に対して
+\[
+ \Pp(J=j,\ a<M\le b)
+ =\int_a^b\lambda_j e^{-\lambda_jt}\prod_{k\ne j}e^{-\lambda_kt}\,dt
+ =\frac{\lambda_j}{\Lambda}\Pp(a<M\le b).
+\]
+区間の生成族による一意性から $J,M$ は独立であり $\Pp(J=j)=\lambda_j/\Lambda$．この計算は後の連続時間Markov過程における待ち時間のモデルを与える．\proofend
 \statement{問}{}独立な指数分布（率 $\lambda$）二つの和の密度を求めよ．
 \statement{問}{}独立なPoisson$(a)$ とPoisson$(b)$ の和がPoisson$(a+b)$ であることを畳み込みから示せ．
 \statement{問}{}独立なBernoulli$(p)$ 列を前定理により構成せよ．

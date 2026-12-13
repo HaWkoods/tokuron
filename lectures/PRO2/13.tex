@@ -46,6 +46,8 @@ $c\ne0$ なら商についても対応する結論が成立する．
  \le \eta+\Pp(|Y_n-c|>\varepsilon/M).
 \]
 従って積の誤差も確率収束で0になる．一般に $Z_n\xrightarrow{d}Z$ かつ $D_n\xrightarrow{\Pp}0$ なら $Z_n+D_n\xrightarrow{d}Z$ である．前の分布関数の挟み撃ちを $Z_n,D_n$ に適用し，$x\pm\delta$ を極限分布の連続点に選んで $\delta\downarrow0$ とすればよい．これを $Z_n=X_n+c$ または $cX_n$ に使う．商は $1/Y_n\xrightarrow{\Pp}1/c$ と積の主張から従う．\proofend
+\statement{命題}{（分位点による分布収束の実現）}$\mu_n\Rightarrow\mu$ なら，共通の確率空間上の確率変数 $Y_n,Y$ をそれぞれの分布が $\mu_n,\mu$ であり $Y_n\to Y$ a.s. となるよう構成できる．
+\proofhead 第2回の分位点関数 $Q_n,Q$ を $(0,1)$ 上に取り，$Y_n(u)=Q_n(u)$，$Y(u)=Q(u)$ とする．$Q$ は単調関数なのでその不連続点は高々可算である．$u$ が $Q$ の連続点のとき，任意の $\varepsilon>0$ に対し $\delta>0$ を十分小さく取って $Q(u-\delta)>Q(u)-\varepsilon$，$Q(u+\delta)<Q(u)+\varepsilon$ とできる．$F$ の連続点 $a,b$ を $Q(u)-\varepsilon<a<Q(u-\delta)$，$Q(u+\delta)<b<Q(u)+\varepsilon$ と選ぶ．第2回の分位点の特徴付けにより $F(a)<u-\delta$，$F(b)\ge u+\delta$．従って十分大きい $n$ で $F_n(a)<u<F_n(b)$，すなわち $a<Q_n(u)\le b$ である．$\varepsilon\downarrow0$ とすれば $Q_n(u)\to Q(u)$．例外の可算集合は零測度である．\proofend
 \statement{問}{}$X_n\xrightarrow{d}c$（定数）なら $X_n\xrightarrow{\Pp}c$ であることを示せ．
 \statement{問}{}分布収束は期待値の収束を一般には導かないことを例で示せ．
 \statement{問}{}$\mu_n\Rightarrow\mu$ なら $\int |x|^p\,d\mu\le\liminf_n\int |x|^p\,d\mu_n$ ($p>0$) を示せ．

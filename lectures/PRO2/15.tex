@@ -56,6 +56,20 @@ $b_n^n=e^{c_n}\to e^c$ なので結論が従う．複素対数を用いる必要
 $\sigma>0$ なので $\sqrt{V_n}/\sigma\xrightarrow{\Pp}1$．第13回のSlutskyの定理を中心極限定理の変数に適用する．商を0と定めた事象の確率は0へ収束するためこの約束は分布極限に影響しない．\proofend
 \statement{例題}{（Monte Carlo積分）}独立な一様変数 $U_k$ と $f\in L^2([0,1])$ を取り，$I=\int_0^1f(x)\,dx$，$I_n=n^{-1}\sum_{k=1}^n f(U_k)$ とする．
 \solutionhead 代表としてBorel可測な $f$ を取る．第3回の分布による積分公式から $\E f(U_1)=I$，$\sigma^2=\int_0^1 f(x)^2dx-I^2$．強大数法則から $I_n\to I$ a.s.，$\sigma^2>0$ なら中心極限定理より $\sqrt n(I_n-I)/\sigma\xrightarrow{d}N(0,1)$ である．分散が0なら各変数はa.s. 定数で，誤差は0である．したがって独立な標本による数値積分には一般に $n^{-1/2}$ の尺度の誤差が現れる．\proofend
+\statement{命題}{（分布関数の一様収束）}分布関数 $F_n$ が連続な分布関数 $F$ に分布収束するなら
+\[
+ \sup_{x\in\R}|F_n(x)-F(x)|\longrightarrow0.
+\]
+\proofhead $\varepsilon>0$ を固定する．両端での極限から $F(-M)<\varepsilon$，$1-F(M)<\varepsilon$ を満たす $M$ を取る．$[-M,M]$ における $F$ の一様連続性により，各区間で $F$ の増加が $\varepsilon$ 以下となる有限分割を選ぶ．全ての分割点で $F_n\to F$ だから十分大きい $n$ でその差は $\varepsilon$ 以下．単調性により各分割区間で差は $2\varepsilon$ 以下であり，両側の尾でも端点の値で同様に評価できる．\proofend
+\statement{系}{}中心極限定理における標準化変数の分布関数は $\Phi$ に一様収束する．従って任意に動く区間 $(a_n,b_n]$ に対してもその確率と $\Phi(b_n)-\Phi(a_n)$ の差は0へ収束する．
+\proofhead 前命題と二つの端点での差の評価から従う．この結論は一様な近似可能性を保証するが，収束速度を与えるものではない．\proofend
+\statement{例題}{（特性関数からの極限分布の同定）}$X_n$ は成功確率 $\lambda/n$ の独立Bernoulli変数 $n$ 個の和とする（$n\ge\lambda>0$）．
+\solutionhead 独立和の公式から
+\[
+ \varphi_{X_n}(t)=\left(1+\frac{\lambda(e^{it}-1)}n\right)^n
+ \longrightarrow\exp(\lambda(e^{it}-1)).
+\]
+指数極限は本回の命題による．この極限は0で連続であり，Poisson$(\lambda)$ 分布の特性関数（第14回の問）と一致する．従ってLévyの連続性定理からPoisson分布への分布収束が従う．離散分布の各質点についても，その点を囲む長さ1未満の開区間で境界の質量は0だから確率が収束する．\proofend
 \statement{問}{}独立な指数分布（率 $\lambda$）の標本平均について，標準化した極限分布を求めよ．
 \statement{問}{}独立なPoisson$(\lambda)$ 列の和について中心極限定理を述べよ．
 \statement{問}{}i.i.d. 列の分散が正で有限のとき，$a>0$ に対して $\Pp(|\overline X_n-\mu|\le a/\sqrt n)$ の極限を求めよ．

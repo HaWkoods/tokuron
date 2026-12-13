@@ -44,6 +44,12 @@ $\ell_q(X)\le\phi(X)$ から線形性・単調性により
  \E(X-M_1)^2-\E(X-M_2)^2=\E(M_2-M_1)^2\ge0.
 \]
 情報を増やすことで最良予測の平均二乗誤差は増えない．また $\E X^2=\E(X-M_2)^2+\E M_2^2$ なので，全分散は条件付き分散の平均と条件付き平均の分散の和に分解される．\proofend
+\statement{例題}{（観測と二乗誤差の具体的比較）}第6回の三角形の一様モデルを再び考える．$X$ の母平均は $1/3$，$Z$ を観測したときの最良二乗予測は $Z/2$ であった．
+\solutionhead $Z$ の密度は $2z$ ($0<z<1$) なので $\E Z^2=1/2$．また $\E X^2=2\int_0^1\int_0^z x^2\,dx\,dz=1/6$．従って観測なしの誤差は $\operatorname{Var}(X)=1/6-1/9=1/18$，観測後の誤差は
+\[
+ \E(X-Z/2)^2=\E X^2-\E(Z/2)^2=1/6-1/8=1/24.
+\]
+誤差の減少 $1/72$ は $\operatorname{Var}(Z/2)$ に一致する．線形回帰一般の存在を仮定せずに，このモデルで条件付き平均が最良予測であることが分かった．\proofend
 \statement{問}{}$X,Y$ が独立で可積分なとき，$\E[X+Y\mid\sigma(X)]$ を求めよ．
 \statement{問}{}$p>1$ とし $\E|X|^p<\infty$ のとき $\E|\E[X\mid\mathcal G]|^p\le\E|X|^p$ を示せ．
 \statement{問}{}$X$ が二乗可積分なら $\operatorname{Var}(X)=\E[\operatorname{Var}(X\mid\mathcal G)]+\operatorname{Var}(\E[X\mid\mathcal G])$ を示せ．

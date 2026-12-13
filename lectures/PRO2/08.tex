@@ -48,6 +48,17 @@ $\varepsilon=1/k$ として可算和を取る．\proofend
 \]
 が成立することである．
 \proofhead 解析学 II 第9回の有限測度上の測度収束のCauchy条件を適用する．直接には添字 $n_k$ を誤差 $2^{-k}$ の確率が $2^{-k}$ 以下となるよう選び，前定理と同様の劣加法評価で隣接差が最終的に $2^{-k}$ 以下であることを得る．従って部分列はa.s. Cauchyとなり実数の完備性によって可測な極限を持つ．全列の収束はCauchy条件と三角不等式による．\proofend
+\statement{命題}{（確率収束に対応する距離）}実数値確率変数をa.s. の一致で同一視した集合上で
+\[
+ d(X,Y)=\E[\min(1,|X-Y|)]
+\]
+は距離を定める．この距離の収束は確率収束と同値であり，この距離空間は完備である．
+\proofhead 非負性・対称性は明らかで，$d(X,Y)=0$ なら非負変数の積分が0であることから $X=Y$ a.s.．$\min(1,a+b)\le\min(1,a)+\min(1,b)$ ($a,b\ge0$) により三角不等式が成立する．任意の $0<\varepsilon<1$ に対し
+\[
+ \varepsilon\Pp(|X-Y|>\varepsilon)\le d(X,Y)
+ \le\varepsilon+\Pp(|X-Y|>\varepsilon).
+\]
+左側は距離収束から確率収束を，右側は確率収束から距離収束を与える．同じ評価を $X_n,X_m$ に用いると，距離に関するCauchy性は前命題の確率的Cauchy条件に等しい．従って極限が存在し距離収束する．\proofend
 \statement{問}{}$X_n\xrightarrow{\Pp}X$ と $Y_n\xrightarrow{\Pp}Y$ で $Y\ne0$ a.s. なら $X_n/Y_n\xrightarrow{\Pp}X/Y$ を示せ（分母0の箇所では0と定義する）．
 \statement{問}{}$X_n\to X$ a.s. かつ $\E|X_n|^p\le C$ なら $\E|X|^p\le C$ を示せ．
 \statement{問}{}$X_n\xrightarrow{\Pp}X$ なら同じ結論が成立することを部分列判定から示せ．

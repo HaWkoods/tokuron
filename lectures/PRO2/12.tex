@@ -60,6 +60,18 @@ $(Z_k-\E Z_k)/k$ は独立かつ中心化され，二次モーメントの和は
 \]
 と置く．
 \solutionhead 固定した $x$ について強大数法則から $F_n(x)\to F(x)$ a.s.．さらに全ての有理数 $q$ で同時にこの収束が起こる確率は1である．その集合上で $x$ が $F$ の連続点なら，有理数 $q<x<r$ を取り $F_n(q)\le F_n(x)\le F_n(r)$ と挟み，$q\uparrow x,\ r\downarrow x$ として $F_n(x)\to F(x)$ を得る．\proofend
+\statement{定理}{（対独立同分布列の強大数法則）}実数値確率変数列 $(X_k)$ が対独立同分布で $\E|X_1|<\infty$ なら，強大数法則の結論が成立する．
+\proofhead まず $X_k\ge0$ の場合を扱う．前定理と同じ切断 $Z_k=X_k\ind_{\{X_k\le k\}}$ を用いる．その際の $\sum_k\operatorname{Var}(Z_k)/k^2<\infty$ とa.s. 有限個の切断誤差という結論には全体の独立性を必要としない．$c>1$ を固定し $n_j=\lfloor c^j\rfloor$ とする．対独立性により
+\[
+ \sum_j \Pp\left(\left|\sum_{k=1}^{n_j}(Z_k-\E Z_k)\right|>\varepsilon n_j\right)
+ \le\varepsilon^{-2}\sum_k\operatorname{Var}(Z_k)\sum_{j:n_j\ge k}n_j^{-2}.
+\]
+$n_j\ge c^j/2$ （$c^j\ge1$）かつ $n_j\ge k$ なら $c^j\ge k$ なので，等比級数の和によって内側の級数は $C_c/k^2$ 以下となる．よって全体は有限である．第10回の概収束判定と $\E Z_k\to\E X_1$ のCesàro平均により $S_{n_j}/n_j\to\mu$ a.s. を得る．
+$S_n$ は非減少なので $n_j\le n<n_{j+1}$ のとき
+\[
+ \frac{S_{n_j}}{n_{j+1}}\le\frac{S_n}{n}\le\frac{S_{n_{j+1}}}{n_j}.
+\]
+$n_{j+1}/n_j\to c$ により $\mu/c\le\liminf S_n/n\le\limsup S_n/n\le c\mu$．$c=1+1/l$ ($l=1,2,\ldots$) に関する確率1の集合の共通部分上で $l\to\infty$ として結論を得る．一般の場合は $X_k^+,X_k^-$ の二列にこの結果を適用する．\proofend
 \statement{問}{}最大不等式から，独立な平均0・分散1の列について $\max_{k\le n}|S_k|/n\xrightarrow{\Pp}0$ を示せ．
 \statement{問}{}i.i.d. 列で $\E X_1^2<\infty$ なら標本分散 $n^{-1}\sum_{k=1}^n(X_k-\overline X_n)^2$ が母分散へa.s. 収束することを示せ．
 \statement{問}{}有界な独立同分布変数について，最大不等式を $n=2^j$ に適用する別証明で強大数法則を示せ．
