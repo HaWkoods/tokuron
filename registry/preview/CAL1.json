@@ -4,7 +4,7 @@
   "course_title": "微分積分学Ⅰ",
   "semester": 1,
   "source_path": "lectures/CAL1/preview.tex",
-  "source_blob_sha": "8d56690bd7b6e4f4318a48f8dc65cf9c299e8d5e",
+  "source_blob_sha": "ec14919d9aaa3ed6aa87081dd1c368ba4695aca6",
   "base_a4_source_blob_sha": "75879d2dec12fdecfe59e328bf7dff9815429313",
   "previous_ledger_blob_sha": "fa592b0da20dcce0916323d5921ff5942734d568",
   "previous_ledger_source_blob_sha": "a2758fd34317aa4c816384fa1e6c7f6d8b3d3eb2",
@@ -1624,7 +1624,7 @@
       "tex_labels": [],
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "まず関数の極限条件を仮定する．$u_n\\in D\\setminus\\{a\\}$ かつ $u_n\\to a$ とする．任意の $\\varepsilon>0$ に対し，極限条件から対応する $\\delta>0$ を選ぶ．数列の収束よりある $N$ が存在し，$n\\ge N$ なら $0<|u_n-a|<\\delta$ である．従って $|f(u_n)-L|<\\varepsilon$ となり $f(u_n)\\to L$ を得る．\n\n逆に関数の極限条件が成立しないと仮定する．定義の量化を否定すると，ある $\\varepsilon_0>0$ が存在し，任意の $\\delta>0$ に対し\n\\[x\\in D,\\quad 0<|x-a|<\\delta,\\quad |f(x)-L|\\ge\\varepsilon_0\\]\nを満たす $x$ が存在する．$\\delta=1/(n+1)$ に対してこのような点を $u_n$ として選ぶ．すると $u_n\\ne a$ かつ $u_n\\to a$ であるにもかかわらず，すべての $n$ について $|f(u_n)-L|\\ge\\varepsilon_0$ となる．これは数列についての条件に矛盾する．"
+      "proof_or_solution_tex": "まず関数の極限条件を仮定する．$D\\setminus\\{a\\}$ 内の数列 $(u_n)$ が $u_n\\to a$ を満たすとする．任意の正の実数 $\\varepsilon$ に対し，極限条件から対応する正の実数 $\\delta$ を選ぶ．数列の収束よりある自然数 $N$ が存在し，$n\\ge N$ なら $0<|u_n-a|<\\delta$ である．従って $|f(u_n)-L|<\\varepsilon$ となり $f(u_n)\\to L$ を得る．\n\n逆に関数の極限条件が成立しないと仮定する．定義の量化を否定すると，ある正の実数 $\\varepsilon_0$ が存在し，任意の正の実数 $\\delta$ に対し\n\\[x\\in D,\\quad 0<|x-a|<\\delta,\\quad |f(x)-L|\\ge\\varepsilon_0\\]\nを満たす $x$ が存在する．各 $n\\in\\N$ に対し $\\delta=1/(n+1)$ としてこのような点 $u_n$ を選ぶ．すると $u_n\\ne a$ かつ $u_n\\to a$ であるにもかかわらず，すべての $n$ について $|f(u_n)-L|\\ge\\varepsilon_0$ となる．これは数列についての条件に矛盾する．"
     },
     {
       "id": "CAL1-A4-P-7.4",
@@ -1647,7 +1647,7 @@
       "tex_labels": [],
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "集積点の定義において半径を $1/(n+1)$ として点 $u_n\\in D\\setminus\\{a\\}$ を選べば $u_n\\to a$ となる．もし $f$ が二つの極限 $A,A'$ をもつなら，判定法よりこの列に沿って $f(u_n)\\to A$ かつ $f(u_n)\\to A'$ であるから $A=A'$ である．\n\n次に任意の除点列 $u_n\\to a$ をとる．$f(u_n)\\to A$，$g(u_n)\\to B$ だから数列の極限法則により\n\\[f(u_n)+g(u_n)\\to A+B,\\qquad f(u_n)g(u_n)\\to AB.\\]\n判定法の逆向きにより関数の和と積の極限を得る．差についても同じ議論が成立する．$B\\ne0$ の場合，$|g(x)-B|<|B|/2$ となる除点近傍をとれば $|g(x)|>|B|/2$ なので，その近傍では商が定義される．その範囲内で判定法と数列の商の極限法則を用いれば極限は $A/B$ である．\n\n順序について，最初に選んだ除点列の十分後ろでは $f(u_n)\\le g(u_n)$ だから $A\\le B$ である．さらに $A=B$ で挟み撃ちの仮定を満たす場合は，任意の除点列 $u_n\\to a$ の十分後ろで $f(u_n)\\le w(u_n)\\le g(u_n)$ が成立する．数列のはさみうちの原理から $w(u_n)\\to A$ となり，再び判定法によって結論を得る．"
+      "proof_or_solution_tex": "各 $n\\in\\N$ について集積点の定義における半径を $1/(n+1)$ として点 $u_n\\in D\\setminus\\{a\\}$ を選べば $u_n\\to a$ となる．もし $f$ が二つの実数値の極限 $A,A'$ をもつなら，判定法よりこの列に沿って $f(u_n)\\to A$ かつ $f(u_n)\\to A'$ であるから $A=A'$ である．\n\n次に$D\\setminus\\{a\\}$ 内の任意の数列 $(u_n)$ で $u_n\\to a$ となるもの をとる．$f(u_n)\\to A$，$g(u_n)\\to B$ だから数列の極限法則により\n\\[f(u_n)+g(u_n)\\to A+B,\\qquad f(u_n)g(u_n)\\to AB.\\]\n判定法の逆向きにより関数の和と積の極限を得る．差についても同じ議論が成立する．$B\\ne0$ の場合，$|g(x)-B|<|B|/2$ となる除点近傍をとれば $|g(x)|>|B|/2$ なので，その近傍では商が定義される．その範囲内で判定法と数列の商の極限法則を用いれば極限は $A/B$ である．\n\n順序について，最初に選んだ除点列の十分後ろでは $f(u_n)\\le g(u_n)$ だから $A\\le B$ である．さらに $A=B$ で挟み撃ちの仮定を満たす場合は，任意の除点列 $u_n\\to a$ の十分後ろで $f(u_n)\\le w(u_n)\\le g(u_n)$ が成立する．数列のはさみうちの原理から $w(u_n)\\to A$ となり，再び判定法によって結論を得る．"
     },
     {
       "id": "CAL1-A4-E-7.5",
@@ -1712,7 +1712,7 @@
       "tex_labels": [],
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "$|x-2|<1$ なら $|x+2|\\le |x-2|+4<5$ なので $|x^2-4|<5|x-2|$ である．従って $\\delta=\\min(1,\\varepsilon/5)$ と選べば $0<|x-2|<\\delta$ から $|x^2-4|<\\varepsilon$ が従う．このように近傍を先に狭めることで，変数を含む因子の上界を一定にできる．"
+      "proof_or_solution_tex": "実数 $x$ が $|x-2|<1$ を満たすなら $|x+2|\\le |x-2|+4<5$ なので $|x^2-4|<5|x-2|$ である．従って任意の正の実数 $\\varepsilon$ に対して $\\delta=\\min(1,\\varepsilon/5)$ と選べば $0<|x-2|<\\delta$ から $|x^2-4|<\\varepsilon$ が従う．このように近傍を先に狭めることで，変数を含む因子の上界を一定にできる．"
     },
     {
       "id": "CAL1-A4-Q-7.8",
@@ -1798,7 +1798,7 @@
       "tex_labels": [],
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "連続性を仮定し，$u_n\\in D$，$u_n\\to a$ とする．任意の $\\varepsilon>0$ に対して連続性の定義から $\\delta>0$ をとり，$|u_n-a|<\\delta$ が成立するように $n$ を大きくすれば $|f(u_n)-f(a)|<\\varepsilon$ となる．従って $f(u_n)\\to f(a)$ である．\n\n逆に $a$ で連続でなければ，ある $\\varepsilon_0>0$ に対して任意の $n$ について $u_n\\in D$，$|u_n-a|<1/(n+1)$，$|f(u_n)-f(a)|\\ge\\varepsilon_0$ となる点を選べる．$u_n\\to a$ だが $f(u_n)$ は $f(a)$ に収束しない．これは仮定に反する．"
+      "proof_or_solution_tex": "連続性を仮定し，$D$ 内の数列 $(u_n)$ が $u_n\\to a$ を満たすとする．任意の正の実数 $\\varepsilon$ に対して連続性の定義から正の実数 $\\delta$ をとり，$|u_n-a|<\\delta$ が成立するように $n$ を大きくすれば $|f(u_n)-f(a)|<\\varepsilon$ となる．従って $f(u_n)\\to f(a)$ である．\n\n逆に $a$ で連続でなければ，ある正の実数 $\\varepsilon_0$ に対して任意の $n\\in\\N$ について $u_n\\in D$，$|u_n-a|<1/(n+1)$，$|f(u_n)-f(a)|\\ge\\varepsilon_0$ となる点を選べる．$u_n\\to a$ だが $f(u_n)$ は $f(a)$ に収束しない．これは仮定に反する．"
     },
     {
       "id": "CAL1-A4-T-8.3",
@@ -1821,7 +1821,7 @@
       "tex_labels": [],
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "第3回の数列の極限法則を利用するため，$D$ 内の任意の点列 $u_n\\to a$ をとる．連続性の数列判定から $f(u_n)\\to f(a)$，$g(u_n)\\to g(a)$ である．従って\n\\[\nf(u_n)+g(u_n)\\to f(a)+g(a),\\qquad\nf(u_n)g(u_n)\\to f(a)g(a).\n\\]\n差および絶対値についても同様であり，再び数列判定によりそれらの関数の連続性を得る．\n$g(a)\\ne0$ の場合，連続性を $\\varepsilon=|g(a)|/2$ に対して適用すれば，十分近い $x\\in D$ について\n\\[\n|g(x)|\\ge |g(a)|-|g(x)-g(a)|>|g(a)|/2\n\\]\nとなる．従ってこの近傍内では商が定義される．数列の商の極限法則によって $f(u_n)/g(u_n)\\to f(a)/g(a)$ となり，商も連続である．\n最後に $f(D)\\subset E$ とし，$g:E\\to\\R$ が $f(a)$ で連続とする．任意の $D$ 内の点列 $u_n\\to a$ に対し，$f(u_n)$ は $E$ 内の点列で $f(a)$ に収束するから，$g$ の連続性によって $g(f(u_n))\\to g(f(a))$ となる．数列判定から合成の連続性が従う．"
+      "proof_or_solution_tex": "第3回の数列の極限法則を利用するため，$D$ 内の任意の点列 $u_n\\to a$ をとる．連続性の数列判定から $f(u_n)\\to f(a)$，$g(u_n)\\to g(a)$ である．従って\n\\[\nf(u_n)+g(u_n)\\to f(a)+g(a),\\qquad\nf(u_n)g(u_n)\\to f(a)g(a).\n\\]\n差および絶対値についても同様であり，再び数列判定によりそれらの関数の連続性を得る．\n$g(a)\\ne0$ の場合，連続性を $\\varepsilon=|g(a)|/2$ に対して適用すれば，十分近い $x\\in D$ について\n\\[\n|g(x)|\\ge |g(a)|-|g(x)-g(a)|>|g(a)|/2\n\\]\nとなる．従ってこの近傍内では商が定義される．数列の商の極限法則によって $f(u_n)/g(u_n)\\to f(a)/g(a)$ となり，商も連続である．\n最後に $f(D)\\subset E$ とし，$f$ が $a$ で，$g:E\\to\\R$ が $f(a)$ で連続とする．任意の $D$ 内の点列 $u_n\\to a$ に対し，$f(u_n)$ は $E$ 内の点列で $f(a)$ に収束するから，$g$ の連続性によって $g(f(u_n))\\to g(f(a))$ となる．数列判定から合成の連続性が従う．"
     },
     {
       "id": "CAL1-A4-D-8.4",
@@ -1865,7 +1865,7 @@
       "tex_labels": [],
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "狭義単調性から $f$ は単射なので，逆関数 $g:f(I)\\to I$ が定義される．任意の $a\\in I$ に対し $g$ が $f(a)$ で連続であることを示す．\n$\\varepsilon>0$ をとる．$a-\\varepsilon\\in I$ なら $d_-=|f(a-\\varepsilon)-f(a)|>0$ とし，そうでなければ $d_-=1$ とする．同様に $a+\\varepsilon\\in I$ なら $d_+=|f(a+\\varepsilon)-f(a)|>0$，そうでなければ $d_+=1$ とする．$\\delta=\\min(d_-,d_+)>0$ とおく．\n$y\\in f(I)$ で $|y-f(a)|<\\delta$ とし，$z=g(y)$ とおく．もし $z\\le a-\\varepsilon$ なら $z,a\\in I$ と区間性により $a-\\varepsilon\\in I$ である．狭義単調性により（増加の場合にも減少の場合にも）\n\\[\n|f(z)-f(a)|\\ge |f(a-\\varepsilon)-f(a)|=d_-\\ge\\delta\n\\]\nとなり矛盾する．$z\\ge a+\\varepsilon$ の場合も同様である．従って $|z-a|<\\varepsilon$，すなわち $|g(y)-g(f(a))|<\\varepsilon$ である．\nこの証明では $a$ が区間の端点である場合も，その側に離れた点が存在しないことにより扱われている．実際，逆関数の像上での連続性には狭義単調性と定義域の区間性だけで足りる．"
+      "proof_or_solution_tex": "狭義単調性から $f$ は単射なので，逆関数 $g:f(I)\\to I$ が定義される．任意の $a\\in I$ に対し $g$ が $f(a)$ で連続であることを示す．\n任意の正の実数 $\\varepsilon$ をとる．$a-\\varepsilon\\in I$ なら $d_-=|f(a-\\varepsilon)-f(a)|>0$ とし，そうでなければ $d_-=1$ とする．同様に $a+\\varepsilon\\in I$ なら $d_+=|f(a+\\varepsilon)-f(a)|>0$，そうでなければ $d_+=1$ とする．$\\delta=\\min(d_-,d_+)>0$ とおく．\n$y\\in f(I)$ で $|y-f(a)|<\\delta$ とし，$z=g(y)$ とおく．もし $z\\le a-\\varepsilon$ なら $z,a\\in I$ と区間性により $a-\\varepsilon\\in I$ である．狭義単調性により（増加の場合にも減少の場合にも）\n\\[\n|f(z)-f(a)|\\ge |f(a-\\varepsilon)-f(a)|=d_-\\ge\\delta\n\\]\nとなり矛盾する．$z\\ge a+\\varepsilon$ の場合も同様である．従って $|z-a|<\\varepsilon$，すなわち $|g(y)-g(f(a))|<\\varepsilon$ である．\nこの証明では $a$ が区間の端点である場合も，その側に離れた点が存在しないことにより扱われている．実際，逆関数の像上での連続性には狭義単調性と定義域の区間性だけで足りる．"
     },
     {
       "id": "CAL1-A4-P-8.6",
@@ -1888,7 +1888,7 @@
       "tex_labels": [],
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "$f(a)>0$ なので $\\varepsilon=f(a)/2>0$ として連続性を適用できる．ある $\\delta>0$ が存在し，$x\\in D$，$|x-a|<\\delta$ なら $|f(x)-f(a)|<f(a)/2$ となる．従って $f(x)>f(a)-f(a)/2=f(a)/2>0$ である．特に点 $a$ での狭義不等式は，連続性によって十分小さい近傍に引き継がれる．"
+      "proof_or_solution_tex": "$f(a)>0$ なので $\\varepsilon=f(a)/2>0$ として連続性を適用できる．ある正の実数 $\\delta$ が存在し，$x\\in D$，$|x-a|<\\delta$ なら $|f(x)-f(a)|<f(a)/2$ となる．従って $f(x)>f(a)-f(a)/2=f(a)/2>0$ である．特に点 $a$ での狭義不等式は，連続性によって十分小さい近傍に引き継がれる．"
     },
     {
       "id": "CAL1-A4-E-8.7",
@@ -1932,7 +1932,7 @@
       "tex_labels": [],
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "任意の $a$ に対して有理数の稠密性から $|q_n-a|<1/(n+1)$ となる有理数 $q_n$ をとれる．また $a-\\sqrt2$ に同様の近似を行えば $|r_n-(a-\\sqrt2)|<1/(n+1)$ となる有理数 $r_n$ をとれる．$p_n=r_n+\\sqrt2$ は無理数であり $p_n\\to a$．従って $q_n,p_n$ はともに $a$ に収束するが，像の列はそれぞれ $0,1$ に収束する．両者が同じ $f(a)$ に収束することはできないので，数列判定から $a$ で連続でない．"
+      "proof_or_solution_tex": "任意の実数 $a$ と各 $n\\in\\N$ に対して有理数の稠密性から $|q_n-a|<1/(n+1)$ となる有理数 $q_n$ をとれる．また $a-\\sqrt2$ に同様の近似を行えば $|r_n-(a-\\sqrt2)|<1/(n+1)$ となる有理数 $r_n$ をとれる．$p_n=r_n+\\sqrt2$ は無理数であり $p_n\\to a$．従って $q_n,p_n$ はともに $a$ に収束するが，像の列はそれぞれ $0,1$ に収束する．両者が同じ $f(a)$ に収束することはできないので，数列判定から $a$ で連続でない．"
     },
     {
       "id": "CAL1-A4-Q-8.9",
@@ -2018,7 +2018,7 @@
       "tex_labels": [],
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "まず $f$ が有界であることを示す．有界でないとすると各自然数 $n$ に対して $|f(x_n)|>n$ となる $x_n\\in[a,b]$ が存在する．数列 $x_n$ は有界だから，収束部分列 $x_{k_j}\\to x$ をもつ．$a\\le x_{k_j}\\le b$ の極限をとると $a\\le x\\le b$ である．従って連続性により $f(x_{k_j})\\to f(x)$ となり，この列は有界である．しかし $|f(x_{k_j})|>k_j\\ge j$ であり矛盾する．\n\nそこで $M=\\sup f([a,b])$ とおく．上限の近似性から各 $n$ について\n\\[M-1/(n+1)<f(y_n)\\le M,\\qquad y_n\\in[a,b]\\]\nとなる $y_n$ を選ぶ．この列も収束部分列 $y_{l_j}\\to v\\in[a,b]$ をもつ．はさみうちの原理によって $f(y_n)\\to M$ であり，連続性と部分列の極限の一意性から $f(v)=M$ を得る．$-f$ も連続であるので，これに既に示した最大値の存在を適用すると，ある $u\\in[a,b]$ に対して $-f(x)\\le-f(u)$ が全ての $x\\in[a,b]$ で成立する．従って $f(u)$ は最小値である．"
+      "proof_or_solution_tex": "まず $f$ が有界であることを示す．有界でないとすると各自然数 $n$ に対して $|f(x_n)|>n$ となる $x_n\\in[a,b]$ が存在する．数列 $(x_n)$ は有界だから，ある実数 $x$ に収束する部分列 $(x_{k_j})$ をもつ．$a\\le x_{k_j}\\le b$ の極限をとると $a\\le x\\le b$ である．従って連続性により $f(x_{k_j})\\to f(x)$ となり，この列は有界である．しかし $|f(x_{k_j})|>k_j\\ge j$ であり矛盾する．\n\nそこで $M=\\sup f([a,b])$ とおく．上限の近似性から各 $n\\in\\N$ について\n\\[M-1/(n+1)<f(y_n)\\le M,\\qquad y_n\\in[a,b]\\]\nとなる $y_n$ を選ぶ．この列も収束部分列 $y_{l_j}\\to v\\in[a,b]$ をもつ．はさみうちの原理によって $f(y_n)\\to M$ であり，連続性と部分列の極限の一意性から $f(v)=M$ を得る．$-f$ も連続であるので，これに既に示した最大値の存在を適用すると，ある $u\\in[a,b]$ に対して $-f(x)\\le-f(u)$ が全ての $x\\in[a,b]$ で成立する．従って $f(u)$ は最小値である．"
     },
     {
       "id": "CAL1-A4-T-9.3",
@@ -2041,7 +2041,7 @@
       "tex_labels": [],
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "$f(a)=c$ または $f(b)=c$ なら端点で実現される．以下 $f(a)<c<f(b)$ とする．$A=\\{x\\in[a,b]:f(x)\\le c\\}$ とおく．$a\\in A$ で非空，$b$ は上界なので $s=\\sup A$ が存在する．$a\\le s\\le b$ であり，$f(s)$ は定義される．\n各 $n$ について上限の近似性により $s-1/(n+1)<x_n\\le s$ となる $x_n\\in A$ を選ぶ．すると $x_n\\to s$ であり，連続性から $f(x_n)\\to f(s)$．$f(x_n)\\le c$ の極限をとると $f(s)\\le c$ である．ここでは $s$ が $A$ に属することを初めから仮定していない．\nもし $f(s)<c$ なら $f(b)>c$ より $s<b$ である．$c-f(s)>0$ を用いて連続性を適用すると，ある $\\delta>0$ について $|x-s|<\\delta$，$x\\in[a,b]$ なら $f(x)<c$ である．例えば\n\\[\nt=s+\\tfrac12\\min(\\delta,b-s)\n\\]\nとおけば $s<t\\le b$，$|t-s|<\\delta$ なので $t\\in A$ となる．これは $s$ の上界性に反する．従って $f(s)=c$．$f(b)<c<f(a)$ の場合は $-f$ と $-c$ に適用する．"
+      "proof_or_solution_tex": "$f(a),f(b)$ の間の任意の実数 $c$ をとる．$f(a)=c$ または $f(b)=c$ なら端点で実現される．以下 $f(a)<c<f(b)$ とする．$A=\\{x\\in[a,b]:f(x)\\le c\\}$ とおく．$a\\in A$ で非空，$b$ は上界なので $s=\\sup A$ が存在する．$a\\le s\\le b$ であり，$f(s)$ は定義される．\n各 $n\\in\\N$ について上限の近似性により $s-1/(n+1)<x_n\\le s$ となる $x_n\\in A$ を選ぶ．すると $x_n\\to s$ であり，連続性から $f(x_n)\\to f(s)$．$f(x_n)\\le c$ の極限をとると $f(s)\\le c$ である．ここでは $s$ が $A$ に属することを初めから仮定していない．\nもし $f(s)<c$ なら $f(b)>c$ より $s<b$ である．$c-f(s)>0$ を用いて連続性を適用すると，ある正の実数 $\\delta$ について $|x-s|<\\delta$，$x\\in[a,b]$ なら $f(x)<c$ である．例えば\n\\[\nt=s+\\tfrac12\\min(\\delta,b-s)\n\\]\nとおけば $s<t\\le b$，$|t-s|<\\delta$ なので $t\\in A$ となる．これは $s$ の上界性に反する．従って $f(s)=c$．$f(b)<c<f(a)$ の場合は $-f$ と $-c$ に適用する．"
     },
     {
       "id": "CAL1-A4-P-9.4",
@@ -2064,7 +2064,7 @@
       "tex_labels": [],
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "$I$ を区間とし，任意の $u,v\\in f(I)$ とその間の数 $w$ をとる．$f(x)=u$，$f(y)=v$ となる $x,y\\in I$ が存在する．$x=y$ なら $w=u=v$ であり，そうでなければ $x,y$ を端点とする閉区間は $I$ に含まれる．その区間に $f$ を制限して中間値の定理を適用すれば，$f(t)=w$ となる $t\\in I$ が得られる．従って $w\\in f(I)$ であり，像も区間である．\n$I$ が非空閉有界区間なら最大・最小値の定理により $m=\\min f$，$M=\\max f$ が実現される．定義から $f(I)\\subset[m,M]$，区間性と $m,M\\in f(I)$ から $[m,M]\\subset f(I)$ である．"
+      "proof_or_solution_tex": "$I$ を区間とし，任意の $u,v\\in f(I)$ とその間の実数 $w$ をとる．$f(x)=u$，$f(y)=v$ となる $x,y\\in I$ が存在する．$x=y$ なら $w=u=v$ であり，そうでなければ $x,y$ を端点とする閉区間は $I$ に含まれる．その区間に $f$ を制限して中間値の定理を適用すれば，$f(t)=w$ となる $t\\in I$ が得られる．従って $w\\in f(I)$ であり，像も区間である．\n$I$ が非空閉有界区間なら最大・最小値の定理により $m=\\min f$，$M=\\max f$ が実現される．定義から $f(I)\\subset[m,M]$，区間性と $m,M\\in f(I)$ から $[m,M]\\subset f(I)$ である．"
     },
     {
       "id": "CAL1-A4-E-9.5",
@@ -2215,7 +2215,7 @@
       "tex_labels": [],
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "$f$ が一様連続とする．$u_n,v_n\\in D$，$u_n-v_n\\to0$ とし，任意の $\\varepsilon>0$ をとる．一様連続性により，$x,y\\in D$，$|x-y|<\\delta$ なら $|f(x)-f(y)|<\\varepsilon$ となる $\\delta>0$ が存在する．ここで $\\delta$ は点 $x,y$ に依存しない．仮定よりある $N$ 以降では $|u_n-v_n|<\\delta$ となるので $|f(u_n)-f(v_n)|<\\varepsilon$ である．\n\n逆に一様連続でないとする．ある $\\varepsilon_0>0$ が存在し，任意の $\\delta>0$ に対して $u,v\\in D$ で $|u-v|<\\delta$ かつ $|f(u)-f(v)|\\ge\\varepsilon_0$ となるものがある．$\\delta=1/(n+1)$ として対応する $u_n,v_n$ を選べば $u_n-v_n\\to0$ だが $f(u_n)-f(v_n)$ は0に収束しない．従って数列についての条件に矛盾する．"
+      "proof_or_solution_tex": "$f$ が一様連続とする．$D$ 内の二数列 $(u_n),(v_n)$ が $u_n-v_n\\to0$ を満たすとし，任意の正の実数 $\\varepsilon$ をとる．一様連続性により，$x,y\\in D$，$|x-y|<\\delta$ なら $|f(x)-f(y)|<\\varepsilon$ となる正の実数 $\\delta$ が存在する．ここで $\\delta$ は点 $x,y$ に依存しない．仮定よりある自然数 $N$ 以降では $|u_n-v_n|<\\delta$ となるので $|f(u_n)-f(v_n)|<\\varepsilon$ である．\n\n逆に一様連続でないとする．ある正の実数 $\\varepsilon_0$ が存在し，任意の正の実数 $\\delta$ に対して $u,v\\in D$ で $|u-v|<\\delta$ かつ $|f(u)-f(v)|\\ge\\varepsilon_0$ となるものがある．各 $n\\in\\N$ に対し $\\delta=1/(n+1)$ として対応する $u_n,v_n$ を選べば $u_n-v_n\\to0$ だが $f(u_n)-f(v_n)$ は0に収束しない．従って数列についての条件に矛盾する．"
     },
     {
       "id": "CAL1-A4-T-10.3",
@@ -2238,7 +2238,7 @@
       "tex_labels": [],
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "$f$ が閉有界区間 $[a,b]$ で連続であるとする．一様連続でないと仮定すれば，前定理の証明によりある $\\varepsilon_0>0$ と $[a,b]$ 内の二点列 $u_n,v_n$ が存在して\n\\[\n|u_n-v_n|<1/(n+1),\\qquad |f(u_n)-f(v_n)|\\ge\\varepsilon_0\n\\]\nとなる．$u_n$ は有界なので Bolzano--Weierstrass の定理から $u_{\\phi(n)}\\to x$ となる部分列が存在する．$a\\le u_{\\phi(n)}\\le b$ において極限をとれば $a\\le x\\le b$ である．従って $x$ における $f$ の連続性を用いることができる．\n同じ添字で $v_{\\phi(n)}$ を取り出すと\n\\[\n|v_{\\phi(n)}-x|\\le|v_{\\phi(n)}-u_{\\phi(n)}|+|u_{\\phi(n)}-x|\\to0\n\\]\nである．従って $v_{\\phi(n)}\\to x$ であり，連続性によって両方の像は $f(x)$ に収束する．極限法則から $|f(u_{\\phi(n)})-f(v_{\\phi(n)})|\\to0$ となるが，すべての項が $\\varepsilon_0$ 以上という条件に反する．\n有界性は収束部分列の存在に，閉区間であることは極限が定義域に属することに必要である．"
+      "proof_or_solution_tex": "$f$ が閉有界区間 $I=[a,b]$（$a,b\\in\\R,\\ a\\le b$） で連続であるとする．一様連続でないと仮定すれば，前定理の証明によりある正の実数 $\\varepsilon_0$ と $[a,b]$ 内の二点列 $u_n,v_n$ が存在して\n\\[\n|u_n-v_n|<1/(n+1),\\qquad |f(u_n)-f(v_n)|\\ge\\varepsilon_0\n\\]\nとなる．$u_n$ は有界なので Bolzano--Weierstrass の定理から 狭義増加写像 $\\phi:\\N\\to\\N$ と実数 $x$ に対し $u_{\\phi(n)}\\to x$ となる部分列が存在する．$a\\le u_{\\phi(n)}\\le b$ において極限をとれば $a\\le x\\le b$ である．従って $x$ における $f$ の連続性を用いることができる．\n同じ添字で $v_{\\phi(n)}$ を取り出すと\n\\[\n|v_{\\phi(n)}-x|\\le|v_{\\phi(n)}-u_{\\phi(n)}|+|u_{\\phi(n)}-x|\\to0\n\\]\nである．従って $v_{\\phi(n)}\\to x$ であり，連続性によって両方の像は $f(x)$ に収束する．極限法則から $|f(u_{\\phi(n)})-f(v_{\\phi(n)})|\\to0$ となるが，すべての項が $\\varepsilon_0$ 以上という条件に反する．\n有界性は収束部分列の存在に，閉区間であることは極限が定義域に属することに必要である．"
     },
     {
       "id": "CAL1-A4-P-10.4",
@@ -2261,7 +2261,7 @@
       "tex_labels": [],
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "任意の $\\varepsilon>0$ をとる．一様連続性により，$x,y\\in D$ に対して $|x-y|<\\delta$ なら $|f(x)-f(y)|<\\varepsilon$ となる $\\delta>0$ が存在する．$u_n$ は Cauchy 列なので，この $\\delta$ に対してある $N$ が存在し $m,n\\ge N$ なら $|u_m-u_n|<\\delta$ となる．従ってそのようなすべての $m,n$ に対して $|f(u_m)-f(u_n)|<\\varepsilon$．よって像の列も Cauchy 列である．\n$u_n$ の極限が $D$ に属するとは限らない．この結果ではその極限における連続性を仮定せず，一様連続性だけを使っている．"
+      "proof_or_solution_tex": "任意の正の実数 $\\varepsilon$ をとる．一様連続性により，$x,y\\in D$ に対して $|x-y|<\\delta$ なら $|f(x)-f(y)|<\\varepsilon$ となる正の実数 $\\delta$ が存在する．$u_n$ は Cauchy 列なので，この $\\delta$ に対してある自然数 $N$ が存在し $m,n\\ge N$ なら $|u_m-u_n|<\\delta$ となる．従ってそのようなすべての $m,n$ に対して $|f(u_m)-f(u_n)|<\\varepsilon$．よって像の列も Cauchy 列である．\n$u_n$ の極限が $D$ に属するとは限らない．この結果ではその極限における連続性を仮定せず，一様連続性だけを使っている．"
     },
     {
       "id": "CAL1-A4-E-10.5",
@@ -2305,7 +2305,7 @@
       "tex_labels": [],
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "$x_n=1/(n+2)$ は $0$ に収束する Cauchy 列である．一様連続性による Cauchy 条件の保存から $f(x_n)$ も Cauchy 列となり，実数の完備性によってある $L\\in\\R$ に収束する．任意の $y_n\\in(0,1)$，$y_n\\to0$ に対して $y_n-x_n\\to0$ なので，一様連続性の数列判定より $f(y_n)-f(x_n)\\to0$．従って $f(y_n)\\to L$ である．第7回の関数の極限の数列判定から $\\lim_{x\\to0,\\ x>0}f(x)=L$ となる．そこで $f(0)=L$ と補えば $0$ で連続にできる．"
+      "proof_or_solution_tex": "実数列 $(x_n)$ を $x_n=1/(n+2)$（$n\\in\\N$）で定めると，これは $0$ に収束する Cauchy 列である．一様連続性による Cauchy 条件の保存から $f(x_n)$ も Cauchy 列となり，実数の完備性によってある $L\\in\\R$ に収束する．$(0,1)$ 内の任意の数列 $(y_n)$ で $y_n\\to0$ となるものに対して $y_n-x_n\\to0$ なので，一様連続性の数列判定より $f(y_n)-f(x_n)\\to0$．従って $f(y_n)\\to L$ である．第7回の関数の極限の数列判定から $\\lim_{x\\to0,\\ x>0}f(x)=L$ となる．そこで $f(0)=L$ と補えば $0$ で連続にできる．"
     },
     {
       "id": "CAL1-A4-Q-10.7",
@@ -3609,7 +3609,7 @@
       "CAL1-A4-T-15.3"
     ],
     "skipped": [],
-    "proof_review": "partial; lectures 1–6 reviewed for local symbols; lectures 7–15 pending",
+    "proof_review": "partial; lectures 1–10 reviewed for local symbols; lectures 11–15 pending",
     "pdf_status": "pending; previous published PDF retained",
     "proof_edited_ids": [
       "CAL1-A4-T-1.6",
@@ -3630,8 +3630,23 @@
       "CAL1-A4-W-5.7",
       "CAL1-A4-T-6.2",
       "CAL1-A4-T-6.3",
-      "CAL1-A4-W-6.6"
+      "CAL1-A4-W-6.6",
+      "CAL1-A4-T-7.3",
+      "CAL1-A4-P-7.4",
+      "CAL1-A4-W-7.7",
+      "CAL1-A4-P-8.2",
+      "CAL1-A4-T-8.3",
+      "CAL1-A4-T-8.5",
+      "CAL1-A4-P-8.6",
+      "CAL1-A4-W-8.8",
+      "CAL1-A4-T-9.2",
+      "CAL1-A4-T-9.3",
+      "CAL1-A4-P-9.4",
+      "CAL1-A4-T-10.2",
+      "CAL1-A4-T-10.3",
+      "CAL1-A4-P-10.4",
+      "CAL1-A4-W-10.6"
     ],
-    "proof_revision_commit": "5c56ab48f7b197382867028274985bb9e27fa6eb"
+    "proof_revision_commit": "07fec44e73467fbef7a1fd80b89c253bc85a9033"
   }
 }
