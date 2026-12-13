@@ -3,10 +3,10 @@
 \[
  \A\otimes\B=\sigma(\{A\times B:A\in\A,\ B\in\B\})
 \]
-を積 $\sigma$ 代数という．$E\subset X\times Y$ の切断を $E_x=\{y:(x,y)\in E\}$，$E^y=\{x:(x,y)\in E\}$ とする．
-\st{命題}{切断と積可測性} 可測空間 $(X,\A),(Y,\B)$ に対し，$E\in\A\otimes\B$ なら全ての $x,y$ に対して $E_x\in\B$，$E^y\in\A$．また座標射影は可測であり，可測写像 $f,g$ の組 $(f,g)$ は積可測空間に値を取る可測写像である．
+を積 $\sigma$ 代数という．$E\subset X\times Y$ の切断を $E_x=\{y\in Y:(x,y)\in E\}$，$E^y=\{x\in X:(x,y)\in E\}$ とする．
+\st{命題}{切断と積可測性} 可測空間 $(X,\A),(Y,\B)$ に対し，$E\in\A\otimes\B$ なら全ての $x\in X,y\in Y$ に対して $E_x\in\B$，$E^y\in\A$．また座標射影は可測であり，可測写像 $f,g$ の組 $(f,g)$ は積可測空間に値を取る可測写像である．
 \proofhead 全ての切断が可測であるという条件は補集合・可算和について閉じ，長方形で成立する．射影の逆像は長方形である．$(f,g)^{-1}(A\times B)=f^{-1}(A)\cap g^{-1}(B)$ なので生成族判定を使う．\proofend
-\st{命題}{切断測度の可測性} 可測空間 $(X,\A),(Y,\B)$ に対し，$\nu$ を $Y$ 上の $\sigma$ 有限測度とする．$E\in\A\otimes\B$ に対して $x\mapsto\nu(E_x)$ は可測である．
+\st{命題}{切断測度の可測性} 可測空間 $(X,\A),(Y,\B)$ に対し，$\nu$ を $(Y,\B)$ 上の $\sigma$ 有限測度とする．$E\in\A\otimes\B$ に対して $x\mapsto\nu(E_x)$ は可測である．
 \proofhead $\nu(Y)<\infty$ の場合，結論が成立する $E$ 全体を $\D$ とする．長方形では $\nu((A\times B)_x)=\nu(B)\ind_A(x)$．$\D$ は全体集合を含み，補集合では $\nu((E^c)_x)=\nu(Y)-\nu(E_x)$ であり，互いに素な可算和では切断測度が各切断測度の和になる．よって Dynkin 系であり，長方形の $\pi$ 系を含むので $\pi$--$\lambda$ 定理から積 $\sigma$ 代数を含む．一般には $Y_n\uparrow Y$，$\nu(Y_n)<\infty$ として $\nu(E_x\cap Y_n)\uparrow\nu(E_x)$ を使う．\proofend
 \st{定理}{積測度} 可測空間 $(X,\A),(Y,\B)$ 上のそれぞれの $\sigma$ 有限測度 $\mu,\nu$ に対し $\A\otimes\B$ 上に
 \[
