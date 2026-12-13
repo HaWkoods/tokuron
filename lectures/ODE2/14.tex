@@ -1,7 +1,7 @@
 \lecture{不変集合と極限集合}
 Lyapunov関数の微分が零になる点が原点以外にも存在する場合には，第13回の厳密な不等式を直接用いることができない．その零集合の中に留まり続ける軌道を調べれば，収束を判定できる場合がある．
-\statement{定義}{（正不変集合と不変集合）} 集合 $K\subset U$ が正不変であるとは，任意の $z\in K$ の最大解が未来全体に存在し $\varphi_t(z)\in K$（$t\ge0$）となることをいう．全実数時刻について同じことが成立するなら不変という．
-\statement{定義}{（\texorpdfstring{$\omega$}{omega} 極限集合）} 未来全体に存在する解の初期値 $z$ に対して
+\statement{定義}{（正不変集合と不変集合）} 開集合 $U\subset\R^n$ 上の局所Lipschitzな写像 $f:U\to\R^n$ の最大流 $\varphi$ について，集合 $K\subset U$ が正不変であるとは，任意の $z\in K$ の最大解が未来全体に存在し $\varphi_t(z)\in K$（$t\ge0$）となることをいう．全実数時刻について同じことが成立するなら不変という．
+\statement{定義}{（\texorpdfstring{$\omega$}{omega} 極限集合）} 開集合 $U\subset\R^n$ 上の局所Lipschitzな写像 $f:U\to\R^n$ の最大流 $\varphi$ について，未来全体に存在する解の初期値 $z\in U$ に対して
 \[\omega(z)=\bigcap_{T\ge0}\overline{\{\varphi_t(z):t\ge T\}}\]
 とおく．閉包は周囲のEuclid空間で取る．軌道が $U$ のコンパクト部分集合に含まれる場合には，これは $t_j\to\infty$ かつ $\varphi_{t_j}(z)\to q$ となる点 $q$ 全体である．実際，共通部分の点 $q$ には各整数 $j$ に対して尾部 $t\ge j$ の点で距離 $1/j$ 未満のものを選べる．逆包含は各尾部の閉性から従う．
 \statement{命題}{（コンパクト性と接近）} 正の軌道がコンパクト集合 $K\subset U$ に含まれるなら $\omega(z)$ は空でないコンパクト連結集合であり，$\operatorname{dist}(\varphi_t(z),\omega(z))\to0$ となる．
