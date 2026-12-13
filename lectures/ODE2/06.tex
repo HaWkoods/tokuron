@@ -1,9 +1,9 @@
 \lecture{変分方程式と初期値微分}
 連続依存性を一次近似にまで精密化する．以下では $f$ と状態微分 $D_xf$ が連続であるとする．時間微分の存在は要求しない．
-\statement{定義}{（変分方程式）} 基準解 $x(t)=x(t;s,z)$ に沿う線形系
+\statement{定義}{（変分方程式）} 開集合 $D\subset\R\times\R^n$ 上で $f:D\to\R^n$ と $D_xf$ が連続であるとする． 基準解 $x(t)=x(t;s,z)$ に沿う線形系
 \[v'=A(t)v,\qquad A(t)=D_xf(t,x(t))\]
 を変分方程式という．その $s$ における基本行列を $Y(t)$ とする．すなわち $Y'=AY$，$Y(s)=I$ である．
-\statement{定理}{（初期値に関する微分可能性）} 基準解が $[s,T]$ に存在するとき，初期値から解への写像 $z\mapsto x(\cdot;s,z)$ は近傍において上限ノルムに関して $C^1$ 級であり，
+\statement{定理}{（初期値に関する微分可能性）} 開集合 $D\subset\R\times\R^n$ 上で $f:D\to\R^n$ と $D_xf$ が連続であるとする． 初期値 $z\in\R^n$，$(s,z)\in D$ の基準解 $x(t;s,z)$ が $[s,T]$ に存在するとき，初期値から解への写像 $z\mapsto x(\cdot;s,z)$ は近傍において上限ノルムに関して $C^1$ 級であり，
 \[D_z x(t;s,z)h=Y(t)h.\]
 \proofhead 第1回により近傍の解が共通のコンパクトな管に留まり，$w_h(t)=x(t;s,z+h)-x(t;s,z)$ は $\sup\norm{w_h}\le C\norm h$ を満たす．管の断面は凸なので線分に沿う微分積分学の基本定理から
 \[
@@ -13,10 +13,10 @@
 ただし $\omega(\delta)\to0$ はコンパクトな管上での $D_xf$ の一様連続性から得られる．$e_h=w_h-Yh$ とおくと $e_h(s)=0$，$e_h'=Ae_h+r_h$ である．常微分方程式論 I「定数変化法」から
 \[e_h(t)=\int_s^t U_A(t,v)r_h(v)\dd v.\]
 $\norm{U_A(t,v)}\le\e^{M(t-v)}$（$M=\sup\norm A$）ゆえ，$\sup\norm{e_h}=o(\norm h)$ となる．これが上限ノルムでの全微分である．さらに $z_j\to z$ なら $x_j\to x$ が一様であるから $A_j=D_xf(t,x_j(t))\to A$ も一様となる．第4回の基本変換の摂動公式とノルム評価から $Y_j\to Y$ が一様に従い，微分の連続性が得られる．\proofend
-\statement{系}{（初期値微分の可逆性）} $D_z x(t;s,z)$ は可逆であり，
+\statement{系}{（初期値微分の可逆性）} 開集合 $D\subset\R\times\R^n$ 上で $f:D\to\R^n$ と $D_xf$ が連続であるとする． 初期値問題の解 $x(t;s,z)$ の初期値微分 $D_z x(t;s,z)$ は可逆であり，
 \[\det D_z x(t;s,z)=\exp\left(\int_s^t\operatorname{tr}D_xf(v,x(v;s,z))\dd v\right)>0.\]
 \proofhead 変分方程式の基本行列に常微分方程式論 I「Liouvilleの公式」を適用する．\proofend
-\statement{命題}{（初期時刻微分）} 上の仮定の下で
+\statement{命題}{（初期時刻微分）} 開集合 $D\subset\R\times\R^n$ 上で $f:D\to\R^n$ と $D_xf$ が連続であるとする． 初期値問題の解 $x(t;s,z)$ について
 \[\partial_s x(t;s,z)=-D_zx(t;s,z)f(s,z)\]
 が成立する．
 \proofhead $s+h$ から出発して時刻 $s$ に戻る解を $z_h=x(s;s+h,z)$ とする．積分表示と第2回の連続依存性より $z_h=z-hf(s,z)+o(h)$ である．一意性から $x(t;s+h,z)=x(t;s,z_h)$．初期値に関する全微分を適用し差商の極限を取る．\proofend
