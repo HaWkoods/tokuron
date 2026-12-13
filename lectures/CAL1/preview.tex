@@ -91,28 +91,28 @@ $\N=\{0,1,2,\ldots\}$，$\mathbb Z$，$\Q$，$\R$ はそれぞれ自然数，整
 
 \begin{defn}[数列] 写像 $u:\N\to K$ を $K$ の元の数列といい，$u(n)=u_n$ と書く．ここで $K$ は順序体とし，以下，特に断らない限り $K=\R$ とする．極限を $\lim_{n\to\infty}u_n=a$ とも書く．$a\in K$ に対して $u_n\to a$ とは，任意の $\varepsilon>0$ に対し $N\in\N$ が存在し，$n\ge N$ ならば $|u_n-a|<\varepsilon$ となることをいう．このとき $u$ は $a$ に収束し，$a$ を極限と呼ぶ．また極限をもつ列を収束列という．有界とはある $M\ge0$ に対し全ての $n$ で $|u_n|\le M$ となることをいう．\end{defn}
 \begin{prop}収束する実数列 $(u_n)$ の極限は一意であり，$(u_n)$ は有界である．\end{prop}
-\begin{proof}$u_n\to a$ かつ $u_n\to b$ とし，$a\ne b$ と仮定する．$\varepsilon=|a-b|/3>0$ に対して，収束の定義から自然数 $N_1,N_2$ を選び，$n\ge N_1$ なら $|u_n-a|<\varepsilon$，$n\ge N_2$ なら $|u_n-b|<\varepsilon$ とする．$n=\max(N_1,N_2)$ に対して
+\begin{proof}実数 $a,b$ に対して $u_n\to a$ かつ $u_n\to b$ とし，$a\ne b$ と仮定する．$\varepsilon=|a-b|/3>0$ に対して，収束の定義から自然数 $N_1,N_2$ を選び，$n\ge N_1$ なら $|u_n-a|<\varepsilon$，$n\ge N_2$ なら $|u_n-b|<\varepsilon$ とする．$n=\max(N_1,N_2)$ に対して
 \[|a-b|\le|a-u_n|+|u_n-b|<2|a-b|/3\]
 となり矛盾する．従って極限は一意である．
 
-次に $\varepsilon=1$ に対する $N$ を選ぶ．$n\ge N$ では $|u_n|\le|u_n-a|+|a|<1+|a|$ である．残りの有限個の項も含めるため
+次に $\varepsilon=1$ に対する自然数 $N$ を選ぶ．$n\ge N$ では $|u_n|\le|u_n-a|+|a|<1+|a|$ である．残りの有限個の項も含めるため
 \[M=|a|+1+\sum_{k<N}|u_k|\]
 とおく．$n<N$ の場合には和の各項が非負であることから $|u_n|\le\sum_{k<N}|u_k|\le M$ となる．従ってすべての $n$ に対し $|u_n|\le M$ が成立する．\end{proof}
 \begin{thm}実数列 $(u_n),(v_n)$ と実数 $a,b$ に対し，$u_n\to a$, $v_n\to b$ ならば和，差，積，絶対値の極限はそれぞれ $a+b,a-b,ab,|a|$ である．$b\ne0$ ならば十分大きな $n$ で $v_n\ne0$ かつ $u_n/v_n\to a/b$．\end{thm}
-\begin{proof}任意に $\varepsilon>0$ をとる．まず $|u_n-a|<\varepsilon/2$ および $|v_n-b|<\varepsilon/2$ が同時に成り立つように $N$ を選ぶ．$n\ge N$ ならば
+\begin{proof}任意の正の実数 $\varepsilon$ をとる．まず $|u_n-a|<\varepsilon/2$ および $|v_n-b|<\varepsilon/2$ が全ての自然数 $n\ge N$ について同時に成り立つように自然数 $N$ を選ぶ．$n\ge N$ ならば
 \begin{align*}
  |(u_n+v_n)-(a+b)|&\le |u_n-a|+|v_n-b|<\varepsilon,\\
  |(u_n-v_n)-(a-b)|&\le |u_n-a|+|v_n-b|<\varepsilon.
 \end{align*}
 従って和と差の極限法則が成立する．
 
-積については収束列の有界性から $|u_n|\le M$ となる $M\ge1$ をとる．恒等式
+積については収束列の有界性から 全ての $n\in\N$ に対して $|u_n|\le M$ となる実数 $M\ge1$ をとる．恒等式
 \[u_nv_n-ab=u_n(v_n-b)+b(u_n-a)\]
 から
 \[|u_nv_n-ab|\le M|v_n-b|+|b||u_n-a|.\]
-ここで $|v_n-b|<\varepsilon/(2M)$，$|u_n-a|<\varepsilon/(2(|b|+1))$ が同時に成り立つように $N$ を選べば，右辺は $\varepsilon$ 未満になる．絶対値については逆三角不等式 $||u_n|-|a||\le |u_n-a|$ が直接使える．
+ここで $|v_n-b|<\varepsilon/(2M)$，$|u_n-a|<\varepsilon/(2(|b|+1))$ が全ての $n\ge N$ について同時に成り立つように自然数 $N$ を選べば，右辺は $\varepsilon$ 未満になる．絶対値については逆三角不等式 $||u_n|-|a||\le |u_n-a|$ が直接使える．
 
-最後に $b\ne0$ とする．ある $N_0$ 以降では $|v_n-b|<|b|/2$ である．逆三角不等式より $|v_n|>|b|/2>0$ だから逆数が定義され，
+最後に $b\ne0$ とする．ある自然数 $N_0$ 以降では $|v_n-b|<|b|/2$ である．逆三角不等式より $|v_n|>|b|/2>0$ だから逆数が定義され，
 \[\left|\frac1{v_n}-\frac1b\right|=\frac{|v_n-b|}{|v_n||b|}\le\frac{2}{|b|^2}|v_n-b|.\]
 任意の $\varepsilon>0$ に対し $n$ をさらに大きくして $|v_n-b|<\varepsilon |b|^2/2$ とすれば，逆数の極限が $1/b$ であることが分かる．有限個の未定義の項には任意の値を補っても収束性に影響しない．積の極限法則を $u_n$ と $1/v_n$ に適用すれば商の法則を得る．なお，以上の証明は任意の順序体について成立する．\end{proof}
 \begin{thm}実数列 $(u_n),(v_n),(w_n)$ と実数 $a,b$ について，$u_n\to a$，$v_n\to b$ とする．十分大きな $n$（ある $N$ 以降の全ての $n$）で $u_n\le v_n$ なら $a\le b$．また $a=b$ かつ全ての $n$ で $u_n\le w_n\le v_n$ なら $w_n\to a$．\end{thm}
@@ -120,14 +120,14 @@ $\N=\{0,1,2,\ldots\}$，$\mathbb Z$，$\Q$，$\R$ はそれぞれ自然数，整
 \[u_n>a-\varepsilon>b+\varepsilon>v_n\]
 となり矛盾する．従って $a\le b$ である．
 
-次に $a=b$ とする．任意の $\varepsilon>0$ に対して十分大きい $n$ では
+次に $a=b$ とする．任意の正の実数 $\varepsilon$ に対して十分大きい $n$ では
 \[a-\varepsilon<u_n\le w_n\le v_n<a+\varepsilon.\]
 従って $|w_n-a|<\varepsilon$ であり，$w_n\to a$ である．この後半の結果をはさみうちの原理という．不等式が十分大きな添字でのみ成り立つ場合も成立する．\end{proof}
 \begin{ex}$u_n=(3n+1)/(n+2)$ の極限を定義から求める．恒等式 $u_n-3=-5/(n+2)$ により $|u_n-3|=5/(n+2)$ である．任意の $\varepsilon>0$ に対して $N>5/\varepsilon$ となる自然数を選ぶと，$n\ge N$ なら $|u_n-3|<\varepsilon$ である．よって $u_n\to3$ である．\end{ex}
 \begin{ex}$u_n=(-1)^n$ は有界だが収束しない．実際，もし $u_n\to a$ なら，$\varepsilon=1/2$ に対して十分大きな偶数 $n$ とその次の奇数 $n+1$ を選べば $2=|u_{n+1}-u_n|\le|u_{n+1}-a|+|u_n-a|<1$ となり矛盾する．\end{ex}
 
 \begin{worked} 極限の定義により $(2n+3)/(n+1)\to2$ を示す．\end{worked}
-\begin{sol} 差は $(2n+3)/(n+1)-2=1/(n+1)$ である．任意の $\varepsilon>0$ に対し $N>1/\varepsilon$ を選ぶと，$n\ge N$ では $1/(n+1)\le1/(N+1)<\varepsilon$．ここで $N$ は $\varepsilon$ に依存して選んでよいが，選んだ後はすべての $n\ge N$ について評価が成り立つ必要がある．\end{sol}
+\begin{sol} 差は $(2n+3)/(n+1)-2=1/(n+1)$ である．任意の正の実数 $\varepsilon$ に対し $N>1/\varepsilon$ となる自然数 $N$ を選ぶと，$n\ge N$ では $1/(n+1)\le1/(N+1)<\varepsilon$．ここで $N$ は $\varepsilon$ に依存して選んでよいが，選んだ後はすべての $n\ge N$ について評価が成り立つ必要がある．\end{sol}
 \begin{problem} 実数列 $(u_n)$ と実数 $a$ について，$u_n\to a$ かつ $a>0$ なら，十分大きな $n$ について $u_n>a/2$ であることを示せ．\end{problem}
 \begin{problem} 実数列 $(u_n),(v_n)$ と実数 $a,b$ について，$u_n\to a$ かつ $v_n\to b$ なら $\max(u_n,v_n)\to\max(a,b)$ を示せ．\end{problem}
 \section{単調収束と区間縮小}
@@ -136,29 +136,29 @@ $\N=\{0,1,2,\ldots\}$，$\mathbb Z$，$\Q$，$\R$ はそれぞれ自然数，整
 \begin{defn}全順序集合 $K$ の元の列 $u$ が非減少（非増加）であるとは，全ての $n$ で $u_n\le u_{n+1}$（$u_n\ge u_{n+1}$）となることをいう．いずれかの場合を単調という．数列が上に（下に）有界とは，その値域 $\{u_n:n\in\N\}$ が上に（下に）有界であることをいう．\end{defn}
 \begin{defn}[区間] $I\subset\R$ が区間であるとは，$a,b\in I$，$a\le x\le b$ なら $x\in I$ となることである．$[a,b]=\{x:a\le x\le b\}$ を閉区間，$(a,b)=\{x:a<x<b\}$ を開区間という．$a\le b$ のとき閉区間の長さを $b-a$ とする．$[a,b)=\{x:a\le x<b\}$，$(a,b]=\{x:a<x\le b\}$ と書く．同様に半直線 $(-\infty,a)=\{x:x<a\}$，$(a,\infty)=\{x:a<x\}$ を用いる（$\infty$ は実数を表さない）．\end{defn}
 \begin{thm}上に有界な非減少実数列 $(u_n)$ はその値域の上限 $\sup\{u_n:n\in\N\}$ に収束する．下に有界な非増加実数列 $(v_n)$ はその値域の下限 $\inf\{v_n:n\in\N\}$ に収束する．\end{thm}
-\begin{proof}$u_n$ を上に有界な非減少列とし，その値域を $A=\{u_n:n\in\N\}$ とおく．$A$ は非空かつ上に有界だから，上限公理により $s=\sup A$ が存在する．極限の候補として $s$ を選ぶのは，各項が $s$ 以下である一方，$s$ より小さい数は上界ではないためである．
-任意の $\varepsilon>0$ に対し，第2回の上限の特徴づけにより $s-\varepsilon<u_N\le s$ となる $N$ が存在する．非減少性と上界性を合わせると
+\begin{proof}$(u_n)$ を上に有界な非減少実数列とし，その値域を $A=\{u_n:n\in\N\}$ とおく．$A$ は非空かつ上に有界だから，上限公理により $s=\sup A$ が存在する．極限の候補として $s$ を選ぶのは，各項が $s$ 以下である一方，$s$ より小さい数は上界ではないためである．
+任意の正の実数 $\varepsilon$ に対し，第2回の上限の特徴づけにより $s-\varepsilon<u_N\le s$ となる自然数 $N$ が存在する．非減少性と上界性を合わせると
 \[
 s-\varepsilon<u_N\le u_n\le s\qquad(n\ge N)
 \]
 である．従って $|u_n-s|=s-u_n<\varepsilon$ がすべての $n\ge N$ について成立し，$u_n\to s$ を得る．
-下に有界な非増加列 $u_n$ については $-u_n$ が上に有界な非減少列なので，既に示した結果から $-u_n\to\sup\{-u_n:n\in\N\}$ となる．符号反転と下限の関係により $u_n\to\inf A$ である．\end{proof}
+下に有界な非増加実数列 $(v_n)$ については $(-v_n)$ が上に有界な非減少列なので，既に示した結果から $-v_n\to\sup\{-v_n:n\in\N\}$ となる．符号反転と下限の関係により $v_n\to\inf\{v_n:n\in\N\}$ である．\end{proof}
 \begin{prop}Archimedes 的順序体 $K$ において，上に有界な非減少列が全て収束すると仮定すれば$K$ において上限公理が成立する．\end{prop}
-\begin{proof}非空で上に有界な $A\subset K$ を任意にとる．$a\in A$ と上界 $b$ をとり $l_0=a-1,r_0=b$ とする．$l_0$ は上界でなく，$r_0$ は上界である．次の再帰式で二数列を定める．$m_n=(l_n+r_n)/2$ として
+\begin{proof}非空で上に有界な $A\subset K$ を任意にとる．$a\in A$ と $A$ の上界 $b\in K$ をとり $l_0=a-1,r_0=b$ とする．$l_0$ は上界でなく，$r_0$ は上界である．次の再帰式で $K$ の元の二数列 $(l_n),(r_n)$ を定める．$m_n=(l_n+r_n)/2$ として
 \[(l_{n+1},r_{n+1})=\begin{cases}(l_n,m_n)&m_n\text{ が上界のとき},\\(m_n,r_n)&\text{それ以外のとき}.
 \end{cases}\]
-帰納法により各 $l_n$ は上界でなく，各 $r_n$ は上界である．任意の $n,m$ に対し $l_n<r_m$ である．なぜなら $l_n\ge r_m$ なら $l_n$ も上界となるからである．また $l_n<m_n<r_n$ より
+帰納法により各 $l_n$ は上界でなく，各 $r_n$ は上界である．任意の $n,m\in\N$ に対し $l_n<r_m$ である．なぜなら $l_n\ge r_m$ なら $l_n$ も上界となるからである．また $l_n<m_n<r_n$ より
 \[l_n\le l_{n+1},\quad r_{n+1}\le r_n,\quad r_{n+1}-l_{n+1}=\frac{r_n-l_n}{2}.\]
-従って $l_n$ と $-r_n$ は上に有界な非減少列である．仮定により $l_n\to z$, $-r_n\to w$ と書ける．第3回の極限法則は順序体でも成立するから，最後の恒等式の両辺の極限をとると
+従って $l_n$ と $-r_n$ は上に有界な非減少列である．仮定によりある $z,w\in K$ に対し $l_n\to z$, $-r_n\to w$ と書ける．第3回の極限法則は順序体でも成立するから，最後の恒等式の両辺の極限をとると
 \[-w-z=\frac{-w-z}{2},\qquad w=-z.\]
-これで両端の列は同じ $z$ に収束する．全ての $x\in A$ に対して $x\le r_n$ であるから，順序に関する極限法則により $x\le z$．従って $z$ は上界である．任意の上界 $t$ は $l_n<t$ を満たすので，再び極限をとって $z\le t$ を得る．従って $z$ は上限であり，$A$ は任意だったから上限公理が成立する．\end{proof}
+これで両端の列は同じ $z$ に収束する．全ての $x\in A$ に対して $x\le r_n$ であるから，順序に関する極限法則により $x\le z$．従って $z$ は上界である．$A$ の任意の上界 $t\in K$ は $l_n<t$ を満たすので，再び極限をとって $z\le t$ を得る．従って $z$ は上限であり，$A$ は任意だったから上限公理が成立する．\end{proof}
 \begin{thm}各 $n$ で $a_n,b_n\in\R$，$a_n\le b_n$ とする．閉区間 $[a_n,b_n]$ が $[a_{n+1},b_{n+1}]\subset[a_n,b_n]$ を満たせば共通部分は非空である．さらに $b_n-a_n\to0$ ならば共通部分は一点である．\end{thm}
-\begin{proof}区間の包含から $a_n\le a_{n+1}$，$b_{n+1}\le b_n$ である．任意の $n,m$ に対し $a_n\le b_m$ となる．実際 $n\le m$ なら $a_n\le a_m\le b_m$，$m\le n$ なら $a_n\le b_n\le b_m$ である．従って各 $b_m$ は集合 $\{a_n:n\in\N\}$ の上界である．上限公理により $x=\sup_n a_n$ が存在する．上限が上界であることと最小の上界であることから，すべての $m$ で
+\begin{proof}区間の包含から $a_n\le a_{n+1}$，$b_{n+1}\le b_n$ である．任意の $n,m\in\N$ に対し $a_n\le b_m$ となる．実際 $n\le m$ なら $a_n\le a_m\le b_m$，$m\le n$ なら $a_n\le b_n\le b_m$ である．従って各 $b_m$ は集合 $\{a_n:n\in\N\}$ の上界である．上限公理により $x=\sup_n a_n$ が存在する．上限が上界であることと最小の上界であることから，すべての $m$ で
 \[
 a_m\le x\le b_m
 \]
 が成立する．ゆえに $x$ は全区間に共通する点である．
-さらに $b_n-a_n\to0$ と仮定し，共通部分の任意の二点 $x,y$ をとる．両点は各 $[a_n,b_n]$ に属するので $|x-y|\le b_n-a_n$ がすべての $n$ で成立する．右辺が零に収束することから $|x-y|\le0$，従って $x=y$ である．
+さらに $b_n-a_n\to0$ と仮定し，共通部分の任意の二点 $x',y'$ をとる．両点は各 $[a_n,b_n]$ に属するので $|x'-y'|\le b_n-a_n$ がすべての $n$ で成立する．右辺が零に収束することから $|x'-y'|\le0$，従って $x'=y'$ である．
 包含関係は共通点の存在に，長さが零へ収束する条件は一意性に用いられている．\end{proof}
 \begin{ex}$a_0=1$，$a_{n+1}=(a_n+2/a_n)/2$ とおく．全ての項は正である．$a_{n+1}^2-2=(a_n-2/a_n)^2/4\ge0$ より $n\ge1$ では $a_n\ge\sqrt2$．また $a_{n+1}-a_n=(2-a_n^2)/(2a_n)\le0$ である．従って第1項以降は下に有界な非増加列である．極限を $s$ とすると $s\ge\sqrt2>0$ であり，漸化式の両辺で極限をとって $s=(s+2/s)/2$ を得る．従って $s^2=2$，$s=\sqrt2$ である．この反復を第15回で再び扱う．\end{ex}
 
@@ -171,9 +171,9 @@ a_m\le x\le b_m
 
 \begin{defn}全順序集合 $X,Y$ の間の写像 $\phi:X\to Y$ が狭義増加であるとは，任意の $m,n\in X$ について $m<n$ なら $\phi(m)<\phi(n)$ となることをいう．数列 $(u_n)$ と狭義増加写像 $\phi:\N\to\N$ に対する列 $(u_{\phi(n)})$ を部分列といい，収束する部分列の極限を集積値という．\end{defn}
 \begin{prop}収束する実数列 $(u_n)$ の全ての部分列は $(u_n)$ と同じ極限に収束する．\end{prop}
-\begin{proof}狭義増加写像 $\phi:\N\to\N$ は $\phi(0)\ge0$，$\phi(n+1)\ge\phi(n)+1$ を満たすので，帰納法により $\phi(n)\ge n$ となる．$u_n\to a$ とし，任意の $\varepsilon>0$ に対して $k\ge N$ なら $|u_k-a|<\varepsilon$ となる $N$ をとる．$n\ge N$ なら $\phi(n)\ge n\ge N$ だから $|u_{\phi(n)}-a|<\varepsilon$．これで部分列も $a$ に収束する．\end{proof}
+\begin{proof}狭義増加写像 $\phi:\N\to\N$ は $\phi(0)\ge0$，$\phi(n+1)\ge\phi(n)+1$ を満たすので，帰納法により $\phi(n)\ge n$ となる．実数 $a$ に対し $u_n\to a$ とし，任意の正の実数 $\varepsilon$ に対して全ての $k\ge N$ で $|u_k-a|<\varepsilon$ となる自然数 $N$ をとる．$n\ge N$ なら $\phi(n)\ge n\ge N$ だから $|u_{\phi(n)}-a|<\varepsilon$．これで部分列も $a$ に収束する．\end{proof}
 \begin{thm}有界実数列 $(u_n)$ は収束部分列をもつ（Bolzano--Weierstrass）．\end{thm}
-\begin{proof}$|u_n|\le M$ となる $M>0$ をとり，$I_0=[-M,M]$ とする．以下，無限個の添字 $k$ について $u_k\in I_n$ が成り立つ閉区間 $I_n=[a_n,b_n]$ を構成する．中点 $m_n=(a_n+b_n)/2$ で二分した区間 $[a_n,m_n]$ と $[m_n,b_n]$ の少なくとも一方は無限個の添字に対応する項を含む．もし両方とも有限個しか含まなければ，その和集合も有限個しか含まないからである．そのような一方を $I_{n+1}$ として選ぶ．
+\begin{proof}全ての $n\in\N$ に対して $|u_n|\le M$ となる実数 $M>0$ をとり，$I_0=[-M,M]$ とする．以下，無限個の添字 $k\in\N$ について $u_k\in I_n$ が成り立つ閉区間 $I_n=[a_n,b_n]$ を構成する．中点 $m_n=(a_n+b_n)/2$ で二分した区間 $[a_n,m_n]$ と $[m_n,b_n]$ の少なくとも一方は無限個の添字に対応する項を含む．もし両方とも有限個しか含まなければ，その和集合も有限個しか含まないからである．そのような一方を $I_{n+1}$ として選ぶ．
 
 構成から $I_{n+1}\subset I_n$ かつ $b_n-a_n=2M/2^n$ である．帰納法により $2^n\ge n+1$ なので，Archimedes 性から区間長は0に収束する．区間縮小の定理により共通部分にはただ一つの点 $a$ がある．
 
@@ -181,19 +181,19 @@ $u_{k_0}\in I_0$ となる添字を一つ選び，$k_n$ を選んだ後は $k_{n
 \[|u_{k_n}-a|\le b_n-a_n=2M/2^n\to0.\]
 従って $u_{k_n}$ は $a$ に収束する部分列である．\end{proof}
 \begin{prop}実数列 $(u_n)$ と実数 $a$ について，$a$ が集積値であることと，任意の $\varepsilon>0,N\in\N$ に対し $n\ge N$, $|u_n-a|<\varepsilon$ となる $n$ が存在することは同値である．\end{prop}
-\begin{proof}$a$ が集積値ならば，狭義増加写像 $\phi:\N\to\N$ に対して $u_{\phi(k)}\to a$ と書ける．任意の $\varepsilon>0,N\in\N$ に対し，収束の定義から $k\ge N$ を十分大きく選んで $|u_{\phi(k)}-a|<\varepsilon$ とする．$\phi(k)\ge k\ge N$ だから $n=\phi(k)$ が求める添字である．
+\begin{proof}$a$ が集積値ならば，狭義増加写像 $\phi:\N\to\N$ に対して $u_{\phi(k)}\to a$ と書ける．任意の正の実数 $\varepsilon$ と自然数 $N$ に対し，収束の定義から $k\ge N$ を十分大きく選んで $|u_{\phi(k)}-a|<\varepsilon$ とする．$\phi(k)\ge k\ge N$ だから $n=\phi(k)$ が求める添字である．
 
-逆に条件を仮定する．$\varepsilon=1$，$N=0$ として $|u_{k_0}-a|<1$ となる添字を選ぶ．$k_j$ が定まったならば $\varepsilon=1/(j+2)$，$N=k_j+1$ として
+逆に条件を仮定する．$\varepsilon=1$，$N=0$ として $|u_{k_0}-a|<1$ となる自然数 $k_0$ を選ぶ．$k_j$ が定まったならば $\varepsilon=1/(j+2)$，$N=k_j+1$ として
 \[k_{j+1}>k_j,\qquad |u_{k_{j+1}}-a|<1/(j+2)\]
 となる添字を選べる．従って狭義増加列 $k_j$ が得られ，$|u_{k_j}-a|<1/(j+1)$ である．Archimedes 性より右辺は0に収束するから $u_{k_j}\to a$ となる．\end{proof}
 \begin{thm}有界実数列 $(u_n)$ の全ての集積値が実数 $a$ に等しければ $u_n\to a$．\end{thm}
-\begin{proof}$u_n$ が $a$ に収束しないと仮定する．収束の定義を否定すると，ある $\varepsilon>0$ が存在し，任意の $N$ に対して $n\ge N$ かつ $|u_n-a|\ge\varepsilon$ となる $n$ が存在する．まずそのような $k_0$ を選び，次に $N=k_j+1$ として順次 $k_{j+1}$ を選ぶ．これで
+\begin{proof}$u_n$ が $a$ に収束しないと仮定する．収束の定義を否定すると，ある正の実数 $\varepsilon$ が存在し，任意の自然数 $N$ に対して $n\ge N$ かつ $|u_n-a|\ge\varepsilon$ となる自然数 $n$ が存在する．まずそのような $k_0$ を選び，次に $N=k_j+1$ として順次 $k_{j+1}$ を選ぶ．これで
 \[|u_{k_j}-a|\ge\varepsilon\quad(j\in\N)\]
-となる部分列を得る．この部分列も有界であるから Bolzano--Weierstrass の定理によってさらに収束部分列 $u_{k_{\psi(j)}}\to b$ をもつ．合成された添字写像も狭義増加だから $b$ はもとの列の集積値である．仮定より $b=a$．しかし上の不等式の極限をとれば $|b-a|\ge\varepsilon$ であり，矛盾する．\end{proof}
+となる部分列を得る．この部分列も有界であるから Bolzano--Weierstrass の定理によって狭義増加写像 $\psi:\N\to\N$ と実数 $b$ に対し，さらに収束部分列 $u_{k_{\psi(j)}}\to b$ をもつ．合成された添字写像も狭義増加だから $b$ はもとの列の集積値である．仮定より $b=a$．しかし上の不等式の極限をとれば $|b-a|\ge\varepsilon$ であり，矛盾する．\end{proof}
 \begin{ex}$u_n=(-1)^n+1/(n+1)$ の集積値は $1,-1$ の二つである．偶数添字と奇数添字に分ければそれぞれの極限が $1,-1$ である．逆に収束部分列を任意にとると，その添字には偶数か奇数の少なくとも一方が無限個含まれる．その側だけを取り出した部分列は $1$ または $-1$ に収束するので，極限の一意性によって他の集積値はない．\end{ex}
 
 \begin{worked}[集積値の計算] $u_n=\sin(n\pi/2)+1/(n+1)$ の集積値を求める．\end{worked}
-\begin{sol} $n=4k,4k+1,4k+2,4k+3$ の四つの型に分ける．それぞれの部分列は $0,1,0,-1$ に収束する．任意の収束部分列の添字のうち，少なくとも一つの型は無限回現れるから，さらにその型だけの部分列をとれる．その極限は上の三つの値のいずれかであり，元の部分列の極限とも一致する．従って集積値は $-1,0,1$ で尽くされる．\end{sol}
+\begin{sol} $k\in\N$ として $n=4k,4k+1,4k+2,4k+3$ の四つの型に分ける．それぞれの部分列は $0,1,0,-1$ に収束する．任意の収束部分列の添字のうち，少なくとも一つの型は無限回現れるから，さらにその型だけの部分列をとれる．その極限は上の三つの値のいずれかであり，元の部分列の極限とも一致する．従って集積値は $-1,0,1$ で尽くされる．\end{sol}
 \begin{problem} 有界列 $(u_n)$ が二つの異なる集積値をもつなら収束しないことを示せ．\end{problem}
 \begin{problem} 非収束列で，収束部分列を一つももたない例を挙げよ．\end{problem}
 \section{Cauchy列と上・下極限}
@@ -201,25 +201,25 @@ $u_{k_0}\in I_0$ となる添字を一つ選び，$k_n$ を選んだ後は $k_{n
 
 \begin{defn}任意の $\varepsilon>0$ に対し $N\in\N$ が存在し，$m,n\ge N$ なら $|u_m-u_n|<\varepsilon$ となる実数列 $(u_n)$ を Cauchy 列という．\end{defn}
 \begin{thm}実数列 $(u_n)$ が収束することと $(u_n)$ が Cauchy 列であることは同値である．\end{thm}
-\begin{proof}$u_n\to a$ とする．任意の $\varepsilon>0$ に対して $n\ge N$ ならば $|u_n-a|<\varepsilon/2$ となる $N$ を選ぶ．$m,n\ge N$ ならば
+\begin{proof}実数 $a$ に対し $u_n\to a$ とする．任意の $\varepsilon>0$ に対して $n\ge N$ ならば $|u_n-a|<\varepsilon/2$ となる自然数 $N$ を選ぶ．$m,n\ge N$ ならば
 \[|u_m-u_n|\le |u_m-a|+|u_n-a|<\varepsilon.\]
 従って $u_n$ は Cauchy 列である．
 
-逆に $u_n$ を Cauchy 列とする．まず $\varepsilon=1$ に対して条件を適用すると，ある $N_0$ 以降では $|u_n-u_{N_0}|<1$ であり，$|u_n|<|u_{N_0}|+1$ である．有限個の先頭の項も含めて有界となる．従って Bolzano--Weierstrass の定理により $u_{k_j}\to a$ となる部分列をとれる．
+逆に $u_n$ を Cauchy 列とする．まず $\varepsilon=1$ に対して条件を適用すると，ある自然数 $N_0$ 以降では $|u_n-u_{N_0}|<1$ であり，$|u_n|<|u_{N_0}|+1$ である．有限個の先頭の項も含めて有界となる．従って Bolzano--Weierstrass の定理により ある実数 $a$ に対し $u_{k_j}\to a$ となる部分列をとれる．
 
-任意の $\varepsilon>0$ に対し，$m,n\ge N$ なら $|u_m-u_n|<\varepsilon/2$ となる $N$ をとる．部分列の収束と $k_j\ge j$ により，$k_j\ge N$ かつ $|u_{k_j}-a|<\varepsilon/2$ となる一つの $j$ を選ぶことができる．この $j$ を固定すれば，全ての $n\ge N$ について
+任意の $\varepsilon>0$ に対し，$m,n\ge N$ なら $|u_m-u_n|<\varepsilon/2$ となる自然数 $N$ をとる．部分列の収束と $k_j\ge j$ により，$k_j\ge N$ かつ $|u_{k_j}-a|<\varepsilon/2$ となる一つの $j$ を選ぶことができる．この $j$ を固定すれば，全ての $n\ge N$ について
 \[|u_n-a|\le |u_n-u_{k_j}|+|u_{k_j}-a|<\varepsilon.\]
 よって $u_n\to a$ である．\end{proof}
 \begin{thm}有界実数列 $(u_n)$ に対し $U_n=\sup_{k\ge n}u_k$, $L_n=\inf_{k\ge n}u_k$ とおく．両列は収束し，その極限 $U,L$ は集積値の最大元，最小元である．これらをそれぞれ上極限 $\limsup_{n\to\infty}u_n$，下極限 $\liminf_{n\to\infty}u_n$ という．また $u_n$ が収束することと $U=L$ は同値である．\end{thm}
-\begin{proof}$S_n=\{u_k:k\ge n\}$ とおく．各 $S_n$ は非空かつ有界であり，$S_{n+1}\subset S_n$ である．従って
+\begin{proof}各 $n\in\N$ に対し $S_n=\{u_k:k\in\N,\ k\ge n\}$ とおく．各 $S_n$ は非空かつ有界であり，$S_{n+1}\subset S_n$ である．従って
 \[L_n\le L_{n+1}\le U_{n+1}\le U_n.\]
-また $|u_k|\le M$ とすれば $-M\le L_n\le U_n\le M$ であるから，単調収束定理により $U_n\to U$，$L_n\to L$ と書ける．
+また 全ての $k\in\N$ に対して $|u_k|\le M$ となる実数 $M\ge0$ をとれば $-M\le L_n\le U_n\le M$ であるから，単調収束定理により $U_n\to U$，$L_n\to L$ と書ける．
 
-まず $U$ が集積値であることを示す．任意の $\varepsilon>0,N$ に対し $n\ge N$ で $|U_n-U|<\varepsilon/2$ となるものを選ぶ．上限の近似性により $k\ge n$ で $U_n-\varepsilon/2<u_k\le U_n$ となるものが存在する．このとき
+まず $U$ が集積値であることを示す．任意の正の実数 $\varepsilon$ と自然数 $N$ に対し $n\ge N$ で $|U_n-U|<\varepsilon/2$ となるものを選ぶ．上限の近似性により $k\ge n$ で $U_n-\varepsilon/2<u_k\le U_n$ となるものが存在する．このとき
 \[U-\varepsilon<u_k<U+\varepsilon\]
 となるから，第5回の集積値の判定条件を満たす．下限についても $L_n\le u_k<L_n+\varepsilon/2$ と選ぶことにより同じ結論を得る．
 
-任意の集積値 $c$ に対し $u_{\phi(j)}\to c$ とする．$L_{\phi(j)}\le u_{\phi(j)}\le U_{\phi(j)}$ である．両端は収束列の部分列だからそれぞれ $L,U$ に収束し，順序保存性から $L\le c\le U$ である．従って $L,U$ は集積値全体の最小元と最大元である．
+任意の集積値 $c$ に対し狭義増加写像 $\phi:\N\to\N$ を選び $u_{\phi(j)}\to c$ とする．$L_{\phi(j)}\le u_{\phi(j)}\le U_{\phi(j)}$ である．両端は収束列の部分列だからそれぞれ $L,U$ に収束し，順序保存性から $L\le c\le U$ である．従って $L,U$ は集積値全体の最小元と最大元である．
 
 もし $u_n\to a$ ならばすべての集積値は $a$ であり $L=U=a$ となる．逆に $L=U$ ならば $L_n\le u_n\le U_n$ にはさみうちの原理を適用して $u_n\to L$ を得る．\end{proof}
 \begin{ex}$u_n=(-1)^n+1/(n+1)$ について，前回の例と上・下極限の定理より $\limsup u_n=1$，$\liminf u_n=-1$ である．一般に有界列が収束することは上極限と下極限が一致することに他ならない．\end{ex}
@@ -230,7 +230,7 @@ $u_{k_0}\in I_0$ となる添字を一つ選び，$k_n$ を選んだ後は $k_{n
 \[
 s_{2n}-s_n=\sum_{k=n+1}^{2n}\frac1k\ge n\frac1{2n}=\frac12.
 \]
-従って $\varepsilon=1/2$ とすると，任意の $N$ に対して $n\ge\max(1,N)$ を選べば $n,2n\ge N$ であるにもかかわらず $|s_{2n}-s_n|\ge\varepsilon$ となる．Cauchy 条件が成立せず，収束判定法から発散する．\end{sol}
+従って $\varepsilon=1/2$ とすると，任意の自然数 $N$ に対して $n\ge\max(1,N)$ を選べば $n,2n\ge N$ であるにもかかわらず $|s_{2n}-s_n|\ge\varepsilon$ となる．Cauchy 条件が成立せず，収束判定法から発散する．\end{sol}
 \begin{problem} Cauchy 列 $(u_n),(v_n)$ の和も Cauchy 列であることを定義から示せ．\end{problem}
 \begin{problem} $u_n=(-1)^n(1-1/(n+1))$ の上極限と下極限を求めよ．\end{problem}
 \section{関数の極限}
