@@ -50,3 +50,40 @@
 \statement{命題}{（時間発展の合成）}周期解の時刻 $t$ の値を $S_tf$ と書き，$S_0f=f$ とする．$s,t\ge0$ に対し $S_tS_sf=S_{t+s}f$，また $\|S_tf\|_\infty\le\|f\|_\infty$ である．
 \proofhead 正時刻ではFourier係数に掛かる因子が $e^{-\kappa n^2t}e^{-\kappa n^2s}=e^{-\kappa n^2(t+s)}$ となる．係数の一意性から合成則を得る．ノルム評価は核の非負性と積分1から従う．時刻0を含む場合は定義から明らかである．\proofend
 \statement{問}{}$s,t>0$ に対して $H_s*H_t=H_{s+t}$ を証明し，$\int H_t(x)\cos(nx)dx$ を計算せよ．
+\statement{定理}{（連続初期値に対するNeumann熱方程式）}任意の $f\in C([0,L])$ に対して，零Neumann条件を満たす熱方程式の解が存在し，初期時刻まで連続である．解は既出の余弦級数で与えられる．
+\proofhead $f$ の偶 $2L$ 周期延長は連続である．周期を $2L$ に変更した周期熱方程式の定理を適用する（$x$ のスケールを変えると熱伝導係数は正定数倍になる）．初期値が偶関数なので，反射した解も同じ初期値を持ち，一意性によって解は偶である．周期性と偶性から $x=L$ についても対称である．正時刻で滑らかなので両端で $u_x=0$．一意性は既出のエネルギー法から従う．\proofend
+\statement{系}{（平均値への指数収束）}$t\ge s>0$ に対し $\overline f=L^{-1}\int_0^L f$ とおくと
+\[
+ \int_0^L |u(x,t)-\overline f|^2dx
+ \le e^{-2\kappa k_1^2(t-s)}
+       \int_0^L |u(x,s)-\overline f|^2dx .
+\]
+\proofhead $u-\overline f$ は平均値零であり，エネルギーの微分に第6回のPoincaréの不等式（平均値零の場合）を適用すれば従う．$s\downarrow0$ とすることも可能である．\proofend
+\statement{定理}{（非斉次Dirichlet熱方程式）}$T>0$ とし，$f$ は連続で両端で零，$F,F_x,F_{xx}$ は $[0,L]\times[0,T]$ 上で連続，$F(0,t)=F(L,t)=0$ とする．このとき零Dirichlet条件を満たす $u_t-\kappa u_{xx}=F,\ u(x,0)=f(x)$ の古典解は
+\[
+ u(x,t)=\sum_{n\ge1}e^{-\kappa k_n^2t}b_n\sin(k_nx)
+ +\sum_{n\ge1}W_n(t)\sin(k_nx),
+ \qquad
+ W_n(t)=\int_0^t e^{-\kappa k_n^2(t-s)}F_n(s)ds
+\]
+で与えられる．ここで $F_n(t)=2L^{-1}\int_0^L F(x,t)\sin(k_nx)dx$ である．
+\proofhead 第一の級数は第8回の定理で処理できる．第二の級数について $M=2\|F_{xx}\|_\infty$ とおく．二度の部分積分から $|F_n(t)|\le M/k_n^2$ であり，従って
+\[
+ |W_n(t)|\le\frac{M}{\kappa k_n^4},\qquad
+ |W_n'(t)|=|F_n(t)-\kappa k_n^2W_n(t)|
+ \le \frac{2M}{k_n^2}.
+\]
+この評価は $0\le t\le T$ で一様である．第二の級数は $x$ の二階微分，$t$ の一階微分まで一様収束する．項別微分し，$W_n'+\kappa k_n^2W_n=F_n$ を使えば，発熱項は $F$ の正弦級数に一致する．この級数が $F$ に一様収束することは第6回の定理と係数評価から従う．全項が両端で零，$W_n(0)=0$ であるから初期境界条件も満たす．一意性は比較原理による．\proofend
+\statement{系}{（Duhamelの原理）}零Dirichletの斉次熱方程式の時間発展を $T_tf$ と書く．前定理の仮定の下で
+\[
+ u(\cdot,t)=T_tf+\int_0^t T_{t-s}(F(\cdot,s))\,ds .
+\]
+\proofhead $|F_n(s)|\le M/k_n^2$ なので，$0\le s\le t$ における級数は一様絶対収束する．項別積分により $W_n(t)$ を得る．この表示は各時刻 $s$ に与えられた発熱を時刻 $t$ まで斉次方程式に従って発展させ，加え合わせることを意味する．\proofend
+\statement{例題}{}発熱 $F(x,t)=x(L-x)$，初期値零の場合を考える．
+\solutionhead 第6回で求めた $F_n=4(1-(-1)^n)/(Lk_n^3)$ を使うと $W_n=F_n(1-e^{-\kappa k_n^2t})/(\kappa k_n^2)$．長時間では $-\kappa v''=x(L-x)$，$v(0)=v(L)=0$ を満たす
+\[
+ v(x)=\frac1\kappa\left(\frac{x^4}{12}-\frac{Lx^3}{6}
+                  +\frac{L^3x}{12}\right)
+\]
+に一様収束する．これは定常方程式を直接二度積分しても得られる．\proofend
+\statement{問}{}境界温度が時間依存の $A(t),B(t)$ で与えられる場合，$\ell(x,t)=A(t)+(B(t)-A(t))x/L$ を引いて非斉次零境界問題に帰着せよ．発熱項の端点値が零でない場合には前定理を直ちに適用できないことも確認せよ．

@@ -82,3 +82,58 @@
 \solutionhead 第一項の固有値は $2\pi^2$，第二項は $13\pi^2$ である．それぞれに $e^{-2\kappa\pi^2t}$，$e^{-13\kappa\pi^2t}$ を掛ければ解となる．時間発展を決めるのは各方向の固有値の和である．\proofend
 \statement{問}{}二次元の零Dirichlet熱方程式の滑らかな解に対して
 $\frac d{dt}\frac12\int_\Omega u^2=-\kappa\int_\Omega(u_x^2+u_y^2)$ を示せ．
+\statement{定理}{（長方形Poisson方程式の無限級数解）}$F\in C^4(\overline\Omega)$，$F|_{\partial\Omega}=0$ とする．二重正弦係数 $F_{mn}$ を用いると，零Dirichlet条件の $-\Delta u=F$ の古典解は
+\[
+ u(x,y)=\sum_{m,n\ge1}\frac{F_{mn}}{k_m^2+l_n^2}
+                 \sin(k_mx)\sin(l_ny)
+\]
+で与えられる．この解は閉長方形まで $C^2$ 級であり一意である．
+\proofhead $x$ について二度部分積分し，さらに $y$ について二度部分積分する．$F$ は四辺で零であり，水平辺上では $F_{xx}=0$ でもある．よって境界項が消え，
+\[
+ F_{mn}=\frac{4}{LHk_m^2l_n^2}\int_0^H\int_0^L
+        F_{xxyy}(x,y)\sin(k_mx)\sin(l_ny)\,dx\,dy .
+\]
+従って $\sum_{m,n}|F_{mn}|<\infty$ である．両座標の奇周期延長は連続であるから，二重Fejér近似（前の二次元熱方程式の証明）により係数の一意性が成り立つ．ゆえに絶対一様収束する二重正弦級数の和は $F$ である．解の級数は二階までの偏微分についても一様絶対収束する．例えば $x$ 二階微分の項は $|F_{mn}|k_m^2/(k_m^2+l_n^2)\le|F_{mn}|$，混合微分の項は $|F_{mn}|k_ml_n/(k_m^2+l_n^2)\le|F_{mn}|/2$ で評価できる．一階微分と元の級数も同様に評価できる．項別微分によって $-\Delta u=F$ を得る．境界条件は各項から従い，一意性は最大値原理による．\proofend
+\statement{系}{（解作用素の安定性）}上の仮定を満たす二つの発熱分布 $F,G$ と解 $u,v$ について
+\[
+ \|u-v\|_\infty\le\frac{\min(L^2,H^2)}8\|F-G\|_\infty .
+\]
+\proofhead 差に第15回の最大ノルム評価を適用する．これは高階微分の大きさによらない評価である．\proofend
+\statement{例題}{}$L=H=\pi$，$F=\sin x\sin y+\sum_{n\ge2}n^{-6}\sin(nx)\sin(ny)$ とする．
+\solutionhead 各四階までの導関数の級数は $\sum n^{-2}$ で評価されるので $F$ は仮定を満たす．解は
+\[
+ u=\frac12\sin x\sin y+\frac12\sum_{n\ge2}n^{-8}\sin(nx)\sin(ny).
+\]
+熱方程式の指数減衰とは異なり，Poisson方程式を解く操作は固有値の逆数に相当する二次の減衰を与える．\proofend
+\statement{命題}{（Neumann問題の適合条件と一意性）}長方形の閉領域まで $C^2$ 級の関数 $u$ が $-\Delta u=F$，各辺で外向き法線微分 $\partial_\nu u=g$ を満たすなら
+\[
+ \int_\Omega F\,dx\,dy=-\int_{\partial\Omega}g\,ds
+\]
+が必要である．同じデータに対する二つの解の差は定数である．
+\proofhead $u_{xx},u_{yy}$ をそれぞれ対応する座標で積分すると，$-\int_\Omega\Delta u$ は四辺の外向き微分の積分の負になる．一意性は差 $w$ について $\Delta w=0,\partial_\nu w=0$ であることを用いる．各座標で部分積分すれば
+\[
+ \int_\Omega(w_x^2+w_y^2)
+ =\int_{\partial\Omega}w\partial_\nu w-\int_\Omega w\Delta w=0.
+\]
+連続性から両偏導関数は恒等的に零であり，連結性から $w$ は定数である．平均値を指定すれば一意となる．\proofend
+\statement{定理}{（零Neumann Poisson方程式の余弦級数解）}$k_0=l_0=0$ とし，連続な $F$ の二重余弦係数を
+\[
+ a_{mn}=\frac{\gamma_m\gamma_n}{LH}\int_0^H\int_0^L
+ F(x,y)\cos(k_mx)\cos(l_ny)\,dx\,dy,\qquad
+ \gamma_0=1,\quad \gamma_j=2\ (j\ge1)
+\]
+と定める．$\sum_{m,n\ge0}|a_{mn}|<\infty$ と仮定する．$\int_\Omega F=0$ なら，零Neumann条件で平均値零の唯一の古典解は
+\[
+ u(x,y)=\sum_{\substack{m,n\ge0\\(m,n)\ne(0,0)}}
+ \frac{a_{mn}}{k_m^2+l_n^2}\cos(k_mx)\cos(l_ny)
+\]
+である．
+\proofhead 偶周期延長は連続なので，二方向のFejér平均によって係数の一意性が従い，$F$ はその絶対一様収束する余弦級数に一致する．適合条件によって $a_{00}=0$ である．残る固有値は $\min(k_1^2,l_1^2)>0$ 以上であり，前のDirichlet級数と同じ評価で二階までの導関数の級数が一様絶対収束する．各項の法線微分は辺上で零であり，各項の面積積分も零である．項別微分で方程式を得る．定数を除く一意性は前命題による．\proofend
+\statement{例題}{}単位正方形における $F(x,y)=\cos(\pi x)+2\cos(2\pi y)$ に対する平均値零のNeumann解は
+\[
+ u(x,y)=\frac{\cos(\pi x)}{\pi^2}
+         +\frac{\cos(2\pi y)}{2\pi^2}.
+\]
+\solutionhead 定数モードがないので適合条件を満たす．各モードをその固有値で割る．一方 $F=1$ では零Neumann条件の解は存在しない．全熱量の収支が合わないためである．\proofend
+\statement{問}{}$F\in C^4(\overline\Omega)$ かつ $\partial_\nu F=0$ が各辺で成立するとき，二重余弦係数は絶対総和可能であることを，$m,n$ の一方が0の場合も含めて示せ．
+\statement{問}{}$F=1$ に対し，長方形上の $u=-x^2/2$ の外向き法線微分を求め，非斉次Neumann条件の適合条件を確認せよ．
