@@ -1,20 +1,20 @@
 \lecture{弱大数法則とPoisson極限}
 \noindent\textbf{前提科目}　微分積分学 I（数列の極限，Taylor公式），微分積分学 II（指数・対数）．
 無限列の独立な試行を一つの確率空間上に一般に構成するには，無限積の確率測度の理論が必要となる．ここでは各 $n$ ごとに $n$ 個の試行を含む有限確率空間を用意し，その確率の数列の極限を考える．
-\statement{定義}{（確率による集中）} 各 $n$ ごとに確率空間上の $Z_n$ が与えられるとき，すべての $\varepsilon>0$ で $\Pp_n(|Z_n-c|\ge\varepsilon)\to0$ となることを定数 $c$ への確率による集中と呼ぶ．共通の確率空間上の場合の確率収束に対応する．
-\statement{定理}{（弱大数法則：二次モーメント型）} 各 $n$ に対し有限確率空間上の $X_{n,1},\ldots,X_{n,n}$ が対ごとに無相関で，$\E X_{n,i}=\mu$，$\Var X_{n,i}\le C$（$C$ は $n,i$ によらない）とする．$\bar X_n=n^{-1}\sum_i X_{n,i}$ とすれば
+\statement{定義}{（確率による集中）} $n$ を正整数，$c\in\R$ とし，各モデルの確率を $\Pp_n$ とする． 各 $n$ ごとに確率空間上の $Z_n$ が与えられるとき，すべての $\varepsilon>0$ で $\Pp_n(|Z_n-c|\ge\varepsilon)\to0$ となることを定数 $c$ への確率による集中と呼ぶ．共通の確率空間上の場合の確率収束に対応する．
+\statement{定理}{（弱大数法則：二次モーメント型）} $n$ を正整数，$\mu\in\R,C\ge0$ とし，各モデルの確率を $\Pp_n$ とする． 各 $n$ に対し有限確率空間上の $X_{n,1},\ldots,X_{n,n}$ が対ごとに無相関で，$\E X_{n,i}=\mu$，$\Var X_{n,i}\le C$（$C$ は $n,i$ によらない）とする．$\bar X_n=n^{-1}\sum_i X_{n,i}$ とすれば
 \[\E[(\bar X_n-\mu)^2]\le C/n,\qquad
 \Pp_n(|\bar X_n-\mu|\ge\varepsilon)\le C/(n\varepsilon^2).\]
 特に $\bar X_n$ は $\mu$ に確率によって集中する．
 \proofhead 期待値の線形性により $\E\bar X_n=\mu$．和の分散公式と無相関性により \[\Var\bar X_n=n^{-2}\sum_i\Var X_{n,i}\le C/n.\]Chebyshevの不等式を適用し，右辺を $n\to\infty$ とする．\proofend
-\statement{系}{（Bernoulli試行の頻度）} 成功確率 $p$ の独立な $n$ 回の試行で成功数を $S_n$ とすれば
+\statement{系}{（Bernoulli試行の頻度）} $n$ を正整数，$p\in[0,1]$，$\varepsilon>0$ とする． 成功確率 $p$ の独立な $n$ 回の試行で成功数を $S_n$ とすれば
 \[\Pp_n(|S_n/n-p|\ge\varepsilon)\le\frac{p(1-p)}{n\varepsilon^2}.\]
 \proofhead 第9回の二項分布の平均・分散を代入する．\proofend
 \statement{例題}{（必要な試行数）} 成功確率 $p$ を相対頻度で推定し，絶対誤差 $0.05$ 以上の確率を $0.05$ 以下にしたい．
 \solutionhead $p(1-p)\le1/4$ だから，$1/(4n\cdot0.05^2)\le0.05$ を満たす $n\ge2000$ で十分である．これは分布によらない上界を用いた保証であり，必要最小の試行数とは限らない．
-\statement{補題}{（指数型極限）} $u_n\to0$，$n u_n\to\ell\in\R$ なら $(1+u_n)^n\to e^\ell$．
+\statement{補題}{（指数型極限）} $(u_n)_{n\ge1}$ を実数列とする． $u_n\to0$，$n u_n\to\ell\in\R$ なら $(1+u_n)^n\to e^\ell$．
 \proofhead 十分大きい $n$ で $1+u_n>0$．微分積分学 II の対数関数の微分公式から $\log(1+u)=u+o(u)$ ($u\to0$) である．従って $n\log(1+u_n)\to\ell$，指数関数の連続性から結論を得る．\proofend
-\statement{定理}{（二項分布のPoisson極限）} $p_n\in[0,1]$，$np_n\to\lambda>0$ とする．$S_n\sim\operatorname{Bin}(n,p_n)$ なら任意の固定した $k\in\N_0$ に対し
+\statement{定理}{（二項分布のPoisson極限）} $n$ を正整数とする． $p_n\in[0,1]$，$np_n\to\lambda>0$ とする．$S_n\sim\operatorname{Bin}(n,p_n)$ なら任意の固定した $k\in\N_0$ に対し
 \[\Pp(S_n=k)\longrightarrow e^{-\lambda}\frac{\lambda^k}{k!}.\]
 \proofhead $n\ge k$ で
 \[\binom nk p_n^k=\frac{(np_n)^k}{k!}\prod_{j=0}^{k-1}(1-j/n)\longrightarrow\lambda^k/k! .\]
@@ -26,13 +26,13 @@
 \[|B_nf(x)-f(x)|\le\varepsilon+2M\Pp(|S_n/n-x|\ge\delta)\le\varepsilon+\frac{M}{2n\delta^2}.\]
 右辺は $x$ によらない．従って任意の連続関数は多項式で一様近似できる．
 \statement{問}{（独立性の必要性）} $X_{n,i}=Y_n$ と全成分が同じ公平な0--1変数であるモデルを作り，頻度が $1/2$ に集中しないことを示せ．
-\statement{問}{（Poisson近似）} 各試行の成功確率が $2/n$ のとき，成功が少なくとも一回ある確率の極限を求めよ．
+\statement{問}{（Poisson近似）} $n\ge2$ とし，$n$ 回の独立試行を考える． 各試行の成功確率が $2/n$ のとき，成功が少なくとも一回ある確率の極限を求めよ．
 \statement{問}{（異なる平均）} 弱大数法則の仮定で平均を $\mu_{n,i}$ とし $n^{-1}\sum_i\mu_{n,i}\to\mu$ と仮定する．同じ集中結論を示せ．
 \statement{例題}{（期待値のみ有限の場合の弱法則）} 可算離散分布 $X$ が可積分で平均 $\mu$ をもつとする．各 $n$ についてこの分布をもつ独立な $n$ 個の変数を積空間上にとる．二次モーメントの仮定なしに $\bar X_n$ が $\mu$ に集中することを示す．
 \solutionhead $K>0$ に対し $Y=X\ind_{\{|X|\le K\}}$ とおく．$d_K=\E|X-Y|\to0$ である（絶対収束する和の尾部を任意に小さくできる）．$Y_i$ を各 $X_i$ の同じ切断とすれば独立であり，$|\E Y-\mu|\le d_K$．$d_K<\varepsilon/3$ なら三角不等式から
 \[\Pp(|\bar X_n-\mu|\ge\varepsilon)\le\Pp(|\bar Y_n-\E Y|\ge\varepsilon/3)+\Pp(|\bar X_n-\bar Y_n|\ge\varepsilon/3).\]
 切断変数の分散は $K^2$ 以下なので，和の分散公式（絶対収束する二重和で第7回と同様に証明できる）とChebyshevにより第一項は $9K^2/(n\varepsilon^2)$ 以下．第二項は $|\bar X_n-\bar Y_n|\le n^{-1}\sum_i|X_i-Y_i|$ とMarkovにより $3d_K/\varepsilon$ 以下である．まず $K$ を大きくして第二項を任意に小さくし，その $K$ を固定して $n\to\infty$ とすればよい．
-\statement{問}{（有界な関数による平均）} $X$ が可積分でなくても，実数値関数 $g$ が有界なら独立な同分布標本について $n^{-1}\sum_{i=1}^n g(X_i)$ が $\E g(X)$ に集中することを示せ．
+\statement{問}{（有界な関数による平均）} $X$ は可算離散確率変数とし，$g:\R\to\R$ とする． $X$ が可積分でなくても，実数値関数 $g$ が有界なら独立な同分布標本について $n^{-1}\sum_{i=1}^n g(X_i)$ が $\E g(X)$ に集中することを示せ．
 \statement{例題}{（モンテカルロ積分の有限モデル）} $f:[0,1]\to\R$ を連続とし，整数 $m\ge1$ に対して $U_m$ を $\{1/m,2/m,\ldots,1\}$ 上の一様分布とする．$n$ 個の独立な $U_m$ の値 $U_{m,i}$ から
 \[I_{m,n}=\frac1n\sum_{i=1}^nf(U_{m,i})\]
 を作る．$m,n\to\infty$ のとき $I_{m,n}$ は $\int_0^1 f(x)\,dx$ に確率によって集中する．
