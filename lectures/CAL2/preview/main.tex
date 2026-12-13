@@ -65,7 +65,7 @@ L(f,P)&=\sum_i m_i\Delta x_i.
 \begin{proof} 区間を二分すると各小区間の上限はもとの上限以下，下限はもとの下限以上となる．長さの加法性により最初の不等式を得る．二分割の分割点の和集合を昇順に並べれば共通細分 $P\cup Q$ が得られる．これに最初の不等式を適用すれば $L(f,P)\le U(f,Q)$ となる．また 実数 $M\ge0$ に対して $|f|\le M$ なら全ての上和・下和は $-M(b-a)$ と $M(b-a)$ の間にある．分割 $(a,b)$ が存在するので，下積分・上積分はともに実数として存在し，下積分は上積分以下である．\end{proof}
 \begin{df}[Riemann可積分性] 実数 $a<b$ と有界関数 $f:[a,b]\to\R$ をとる．下積分 $\sup_P L(f,P)$ と上積分 $\inf_P U(f,P)$ が一致するとき，$f$ はRiemann可積分という．共通値を $\int_a^b f(x)\dd x$ と書く．$a=b$ の積分は0と定める．\end{df}
 \begin{thm}[Darbouxの判定条件]\label{darb} 実数 $a<b$ と有界関数 $f:[a,b]\to\R$ をとる．$f$ が可積分であることと，任意の $\varepsilon>0$ に対し $U(f,P)-L(f,P)<\varepsilon$ となる分割が存在することは同値である．\end{thm}
-\begin{proof} 可積分なら上和と下和を共通値の $\varepsilon/2$ 以内に近づけ，共通細分をとる（命題\ref{refine}）．逆に下積分と上積分の差は各 $U(f,P)-L(f,P)$ 以下なので零である．
+\begin{proof} 任意の正の実数 $\varepsilon$ を固定する．可積分なら上和と下和を共通値の $\varepsilon/2$ 以内に近づけ，共通細分をとる（命題\ref{refine}）．逆に下積分と上積分の差は各 $U(f,P)-L(f,P)$ 以下なので零である．
 
 ここで $I$ を共通の積分値とし，$L(f,P)>I-\varepsilon/2$，$U(f,Q)<I+\varepsilon/2$ と選んだときの評価を明記すると
 \[
@@ -75,10 +75,10 @@ L(f,P)&=\sum_i m_i\Delta x_i.
 である．分割を一つに揃えることによって，異なる分割での上限・下限の近似が同時に実現される．
 \end{proof}
 \begin{thm}[連続関数・単調関数の可積分性]\label{basicint} 実数 $a<b$ に対し，閉区間 $[a,b]$ 上の実数値連続関数および単調関数は可積分である．\end{thm}
-\begin{proof} 連続関数は有界かつ一様連続である（微分積分学 I 定理9.1，定理10.5）．$\|P\|$ を十分小さくすれば各 $M_i-m_i\le\varepsilon/(2(b-a))$ とできる．非減少関数では等分割 $\Delta x=(b-a)/N$ に対し $U-L=\Delta x\sum_i(f(x_i)-f(x_{i-1}))=\Delta x(f(b)-f(a))\to0$．非増加の場合も同様である．定理\ref{darb}を適用する．\end{proof}
+\begin{proof} 連続関数は有界かつ一様連続である（微分積分学 I 定理9.1，定理10.5）．任意の正の実数 $\varepsilon$ に対し分割 $P$ の幅 $\|P\|$ を十分小さくすれば各 $M_i-m_i\le\varepsilon/(2(b-a))$ とできる．非減少関数では等分割 $\Delta x=(b-a)/N$ に対し $U-L=\Delta x\sum_i(f(x_i)-f(x_{i-1}))=\Delta x(f(b)-f(a))\to0$．非増加の場合も同様である．定理\ref{darb}を適用する．\end{proof}
 \begin{df}[Riemann和] 実数 $a<b$，有界関数 $f:[a,b]\to\R$ と分割 $P=(x_0,\ldots,x_N)$ をとり，$I_i=[x_{i-1},x_i]$，$\Delta x_i=x_i-x_{i-1}$（$1\le i\le N$）とする．各 $I_i$ に $\xi_i\in I_i$ をとったとき $S(f,P,\xi)=\sum_i f(\xi_i)\Delta x_i$ をRiemann和という．\end{df}
 \begin{thm}[Riemann和による特徴づけ]\label{rsum} 実数 $a<b$，有界関数 $f:[a,b]\to\R$ と実数 $I$ をとる．有界関数が可積分で積分値が $I$ であることと，任意の $\varepsilon>0$ に対しある $\delta>0$ が存在して，$\|P\|<\delta$ ならすべての標本点について $|S(f,P,\xi)-I|<\varepsilon$ となることは同値である．\end{thm}
-\begin{proof} 実数 $M\ge0$ に対して $|f|\le M$ とし $U(f,Q)-L(f,Q)<\varepsilon/2$ となる $Q$ を固定する．$P$ の小区間で $Q$ の内点を内部に含むものは高々 $Q$ の内点の個数 $k$ 個で，それらの長さの和は $k\|P\|$ 以下である．その他の区間は $Q$ の一区間に含まれる．従って細分 $P\cup Q$ との比較から
+\begin{proof} 可積分性と積分値が $I$ であることを仮定し，任意の正の実数 $\varepsilon$ をとる．実数 $M\ge0$ に対して $|f|\le M$ とし $U(f,Q)-L(f,Q)<\varepsilon/2$ となる $Q$ を固定する．$P$ の小区間で $Q$ の内点を内部に含むものは高々 $Q$ の内点の個数 $k$ 個で，それらの長さの和は $k\|P\|$ 以下である．その他の区間は $Q$ の一区間に含まれる．従って細分 $P\cup Q$ との比較から
 \[U(f,P)-L(f,P)\le U(f,Q)-L(f,Q)+2Mk\|P\|.\]
 $S$ と $I$ はともに $L(f,P)$ と $U(f,P)$ の間にあるから十分小さい $\|P\|$ で主張が従う．逆に十分細かい固定分割で，各区間の上限・下限に任意に近い値を標本点でとれる（有限個の選択）．仮定から $U(f,P)-L(f,P)\le2\varepsilon$ であり定理\ref{darb}により可積分．前半と極限の一意性により積分値は $I$ である．
 
@@ -109,7 +109,7 @@ $S$ と $I$ はともに $L(f,P)$ と $U(f,P)$ の間にあるから十分小さ
 二つの誤差の評価が同時に成立するように分割の細かさを選ぶ．定理\ref{rsum}は可積分性だけでなく積分値まで決定する．
 \end{proof}
 \begin{thm}[積・絶対値の可積分性]\label{prodint} 実数 $a<b$ と関数 $f,g:[a,b]\to\R$ をとる．可積分な $f,g$ に対して $fg,|f|$ も可積分である．特に $|\int_a^b f|\le\int_a^b|f|$．\end{thm}
-\begin{proof} 実数 $M\ge0$ に対して $|f|,|g|\le M$ とする．任意の小区間 $J$ において
+\begin{proof} 実数 $M\ge0$ に対して $|f|,|g|\le M$ とする．任意の小区間 $J\subset[a,b]$ において
 \[\begin{aligned}
 \osc_J(fg)&\le M(\osc_J f+\osc_J g),\\
 \osc_J|f|&\le\osc_J f,
@@ -125,11 +125,11 @@ $\int_b^a f=-\int_a^b f$ と約束すれば，三点の順序によらず加法�
 \begin{cor}[積分の評価]\label{intbound} 実数 $a<b$，$m,M\in\R$ と可積分関数 $f:[a,b]\to\R$ をとる．$m\le f\le M$ なら $m(b-a)\le\int_a^b f\le M(b-a)$．特に $|\int_a^b f|\le (b-a)\sup_{[a,b]}|f|$．\end{cor}
 \begin{proof} 定理\ref{linearint}を定数関数と比較して適用する．\end{proof}
 \begin{thm}[微分積分学の基本定理 I]\label{ftc1} 有界可積分な $f:[a,b]\to\R$ に対し $F(x)=\int_a^x f(t)\dd t$ とおく．$F$ はLipschitz連続であり，$f$ が連続な内点 $x$ では $F'(x)=f(x)$ である．端点 $a$ で $f$ が右連続なら $F'_+(a)=f(a)$，端点 $b$ で左連続なら $F'_-(b)=f(b)$ である．\end{thm}
-\begin{proof} $M=\sup|f|$ とすると定理\ref{intervaladd}，系\ref{intbound}より $|F(y)-F(x)|\le M|y-x|$．$x+h\in[a,b]$ となる実数 $h\ne0$ に対し
+\begin{proof} $M=\sup_{[a,b]}|f|$ とすると定理\ref{intervaladd}，系\ref{intbound}より $|F(y)-F(x)|\le M|y-x|$．$x+h\in[a,b]$ となる実数 $h\ne0$ に対し
 \[\frac{F(x+h)-F(x)}h-f(x)=\frac1h\int_x^{x+h}(f(t)-f(x))\dd t.\]
 右辺の絶対値は $x$ と $x+h$ の間での $|f(t)-f(x)|$ の上限以下であり，連続性により0に近づく．\end{proof}
 \begin{thm}[微分積分学の基本定理 II]\label{ftc2} 実数 $a<b$ と関数 $F:[a,b]\to\R$ をとる．$F$ が $[a,b]$ 上連続，$(a,b)$ で微分可能であり，$F'$ が端点に任意の有限値を補って $[a,b]$ 上Riemann可積分な関数 $f$ となるとする．このとき $\int_a^b f=F(b)-F(a)$ である．\end{thm}
-\begin{proof} 任意の分割について微分積分学 I 定理12.4を各小区間に適用する．$F(x_i)-F(x_{i-1})=f(\xi_i)\Delta x_i$ となる内点 $\xi_i$ が存在するから，両辺を加えると $F(b)-F(a)$ はRiemann和に等しい．分割の幅を0に近づけ，定理\ref{rsum}を適用する．\end{proof}
+\begin{proof} 任意の分割 $P=(a=x_0<\cdots<x_N=b)$ について微分積分学 I 定理12.4を各小区間に適用する．$F(x_i)-F(x_{i-1})=f(\xi_i)\Delta x_i$ となる内点 $\xi_i$ が存在するから，両辺を加えると $F(b)-F(a)$ はRiemann和に等しい．分割の幅を0に近づけ，定理\ref{rsum}を適用する．\end{proof}
 \begin{cor}[積分の平均値定理] 実数 $a<b$ と関数 $f:[a,b]\to\R$ をとる．$f$ が $[a,b]$ で連続，$a<b$ なら $\int_a^b f=f(c)(b-a)$ となる $c\in[a,b]$ が存在する．\end{cor}
 \begin{proof} 系\ref{intbound}と微分積分学 I 定理9.1，定理9.2により，平均値は $f$ の像に属する．\end{proof}
 \begin{worked}[積分で定まる関数の微分] $F(x)=\int_{x^2}^{x+1}\cos(t^2)\dd t$ の導関数を求めよ．\end{worked}
@@ -163,7 +163,7 @@ $\int_b^a f=-\int_a^b f$ と約束すれば，三点の順序によらず加法�
 $u,v$ が $C^1$ 級なら $\int_a^b uv'=[uv]_a^b-\int_a^b u'v$．\end{thm}
 \begin{proof} $f$ の原始関数を定理\ref{ftc1}で構成し，合成の導関数に基本定理 II を用いる．後半は積の微分公式を積分する．微分積分学 I 定理11.5，定理11.6を用いた．
 
-原始関数を $H$ とすれば $H'=f$ だから，
+原始関数を $H:J\to\R$ とすれば $H'=f$ だから，
 \[
  (H\circ\phi)'(t)=f(\phi(t))\phi'(t),\qquad
  \int_a^b (H\circ\phi)'=H(\phi(b))-H(\phi(a)).
@@ -177,7 +177,7 @@ $u,v$ が $C^1$ 級なら $\int_a^b uv'=[uv]_a^b-\int_a^b u'v$．\end{thm}
 \begin{sol} $u=\log x,v=x$ として $[x\log x]_1^b-\int_1^b1\dd x=b\log b-b+1$．\end{sol}
 \begin{df}[広義積分] 実数 $a$ と関数 $f:[a,\infty)\to\R$ について，$f$ が $[a,\infty)$ の各有限閉区間で可積分とする．$\lim_{b\to\infty}\int_a^b f$ が有限に存在するとき $\int_a^\infty f$ は収束するという．有限端点 $b$ で非有界となり得る場合も $\lim_{c\uparrow b}\int_a^c f$ で定める．両端が問題となる場合は内部の一点で分け，両方の収束を要求する．無限遠での極限が $L$ であるとは，任意の $\varepsilon>0$ に対しある $B\ge a$ が存在し，$b>B$ なら $|\int_a^b f-L|<\varepsilon$ となることである．\end{df}
 \begin{thm}[広義積分のCauchy判定]\label{impcauchy} 実数 $a$ と各有限閉区間で可積分な関数 $f:[a,\infty)\to\R$ をとる．$\int_a^\infty f$ が収束することと，任意の $\varepsilon>0$ に対しある $B$ が存在し $B<u<v$ なら $|\int_u^v f|<\varepsilon$ となることは同値である．有限の特異端点についても同様である．\end{thm}
-\begin{proof} $F(b)=\int_a^b f$ とすると必要性は極限の定義と三角不等式による．逆に $F(a+n)$ はCauchy列なので微分積分学 I 定理6.2により $L$ に収束する．$b>B$ について $a+n>b$ かつ $|F(a+n)-L|<\varepsilon/2$ となる $n$ をとれば $|F(b)-L|<\varepsilon$ となる（仮定は $\varepsilon/2$ に適用する）．有限端点では端点に近づく列を用いる．\end{proof}
+\begin{proof} $F(b)=\int_a^b f$ とすると必要性は極限の定義と三角不等式による．逆に $F(a+n)$ はCauchy列なので微分積分学 I 定理6.2により $L$ に収束する．$b>B$ について $a+n>b$ かつ $|F(a+n)-L|<\varepsilon/2$ となる自然数 $n$ をとれば $|F(b)-L|<\varepsilon$ となる（仮定は $\varepsilon/2$ に適用する）．有限端点では端点に近づく列を用いる．\end{proof}
 \begin{thm}[比較判定と絶対収束]\label{impcomp} 実数 $a$ と関数 $f,g:[a,\infty)\to\R$ をとる．$0\le f\le g$ が各有限区間で可積分で，$\int_a^\infty g$ が収束するなら $\int_a^\infty f$ は収束する．また $\int_a^\infty|f|$ が収束するなら $\int_a^\infty f$ も収束する．\end{thm}
 \begin{proof} 順序保存と定理\ref{prodint}により $|\int_u^v f|\le\int_u^v|f|$．定理\ref{impcauchy}を適用すればよい．非負関数の広義積分の収束は有限区間積分が上に有界であることとも同値である（上限の特徴づけ，微分積分学 I 命題2.3）．
 
@@ -202,7 +202,7 @@ $u,v$ が $C^1$ 級なら $\int_a^b uv'=[uv]_a^b-\int_a^b u'v$．\end{thm}
 \begin{proof} 部分和の単調性と微分積分学 I 定理4.2による．後半は有限個の初項と比較する．\end{proof}
 \begin{df}[絶対収束・条件収束] 実数または複素数の級数 $\sum_{n=1}^\infty a_n$ をとる．$\sum |a_n|$ が収束するとき $\sum a_n$ は絶対収束するという．収束するが絶対収束しないとき条件収束という．\end{df}
 \begin{thm}[絶対収束と並べ替え]\label{absseries} 実数または複素数の絶対収束級数 $\sum_{n\ge1}a_n$ は収束し，任意の全単射 $\sigma:\N\to\N$ による並べ替え $\sum a_{\sigma(n)}$ は同じ和に収束する．\end{thm}
-\begin{proof} 三角不等式と定理\ref{seriesc}により収束する．$\sum_{n>N}|a_n|<\varepsilon$ となる自然数 $N$ を選ぶ．十分大きい $m$ で $\{1,\dots,N\}\subset\{\sigma(1),\dots,\sigma(m)\}$．並べ替えた部分和と元の和との差は，残っている添字がすべて $N$ より大きいから，有限和の三角不等式を極限に移して $\varepsilon$ 以下である．
+\begin{proof} 三角不等式と定理\ref{seriesc}により収束する．任意の正の実数 $\varepsilon$ に対し $\sum_{n>N}|a_n|<\varepsilon$ となる自然数 $N$ を選ぶ．十分大きい $m$ で $\{1,\dots,N\}\subset\{\sigma(1),\dots,\sigma(m)\}$．並べ替えた部分和と元の和との差は，残っている添字がすべて $N$ より大きいから，有限和の三角不等式を極限に移して $\varepsilon$ 以下である．
 
 有限和から無限和への移行は次のように行う．$m$ を固定し，$l\ge\max_{1\le j\le m}\sigma(j)$ かつ $l\ge N$ とすると
 \[
@@ -227,7 +227,7 @@ $u,v$ が $C^1$ 級なら $\int_a^b uv'=[uv]_a^b-\int_a^b u'v$．\end{thm}
 例えば比判定の収束側では $0<r<1$ と $N$ を選んで $|a_{n+1}|\le r|a_n|$ ($n\ge N$) とできるから，帰納的に $|a_{N+k}|\le |a_N|r^k$ である．従って絶対値の尾部は等比級数の和 $|a_N|/(1-r)$ 以下となる．発散側で $r>1$ とすれば $|a_{N+k}|\ge r^k|a_N|$ となり，一般項の必要条件に反する．判定値が $1$ の場合にはこれらの評価は結論を与えない．
 \end{proof}
 \begin{thm}[積分判定法]\label{integraltest} $f:[1,\infty)\to[0,\infty)$ が非増加なら $\sum_{n=1}^\infty f(n)$ と $\int_1^\infty f$ の収束は同値である．\end{thm}
-\begin{proof} 各 $[n,n+1]$ で $f(n+1)\le f(x)\le f(n)$．積分して足すと
+\begin{proof} 各正整数 $n$ に対して区間 $[n,n+1]$ で $f(n+1)\le f(x)\le f(n)$．積分して足すと
 \[\sum_{n=2}^{N+1} f(n)\le\int_1^{N+1}f(x)\dd x\le\sum_{n=1}^N f(n).\]
 定理\ref{seriescomp}と非負広義積分の有界性判定による．\end{proof}
 \begin{cor}[$p$ 級数] 実数 $p$ に対し $\sum_{n=1}^\infty n^{-p}$ は $p>1$ のときに限り収束する．\end{cor}
@@ -258,14 +258,14 @@ $u,v$ が $C^1$ 級なら $\int_a^b uv'=[uv]_a^b-\int_a^b u'v$．\end{thm}
 \begin{proof} $A$ が閉で極限が外部なら，補集合に含まれる開球が存在して収束に反する．逆に補集合が開でなければ，ある $a\notin A$ に対し $B(a,1/k)\cap A$ がすべて非空なので，集合と論理 公理13.2（可算選択）により各球から元を選ぶ．この列は $a$ に収束する．閉包の外は $A$ と交わらない開球をもつ点，境界の外は $A$ または補集合の一方と交わらない開球をもつ点である．いずれも開集合である．\end{proof}
 \begin{df}[点列コンパクト性] 集合 $K\subset\R^n$ をとる．$K$ 内の任意の点列が $K$ 内の点に収束する部分列をもつとき，$K$ は点列コンパクトという．\end{df}
 \begin{thm}[閉有界集合の特徴づけ]\label{compact} $K\subset\R^n$ が点列コンパクトであることと閉かつ有界であることは同値である．\end{thm}
-\begin{proof} 閉有界なら定理\ref{euclidcomplete}と命題\ref{closedseq}を適用する．逆に非有界なら $\norm{x_k}>k$ と選んだ列は収束部分列をもたない．また $K$ 内の点列が $x$ に収束すれば，点列コンパクト性により $K$ 内の点に収束する部分列をもつ．極限の一意性から $x\in K$ であり，命題\ref{closedseq}より閉である．\end{proof}
+\begin{proof} 閉有界なら定理\ref{euclidcomplete}と命題\ref{closedseq}を適用する．逆に非有界なら 各正整数 $k$ に対し $\norm{x_k}>k$ となる $x_k\in K$ を選んだ列は収束部分列をもたない．また $K$ 内の点列が $x$ に収束すれば，点列コンパクト性により $K$ 内の点に収束する部分列をもつ．極限の一意性から $x\in K$ であり，命題\ref{closedseq}より閉である．\end{proof}
 \begin{thm}[有限被覆性]\label{cover} 閉有界集合 $K\subset\R^n$ が開集合の族で覆われているなら，その有限個で覆われる．\end{thm}
-\begin{proof} まず任意の正の実数 $r$ について $K$ は有限個の半径 $r$ の開球で覆われる．実際，$K$ を含む立方体を直径 $r$ 未満の小立方体に分ければよい．次に，ある正の実数 $\delta$ が存在して各 $x\in K$ について $B(x,\delta)$ が被覆の一員に含まれることを示す．否定すると各 $k$ についてどの一員にも含まれない $B(x_k,1/k)$ を選べる．定理\ref{compact}により部分列が $x\in K$ に収束する．$x$ を含む被覆の一員は開球 $B(x,r)$ を含むので，十分大きい部分列の添字では $B(x_k,1/k)\subset B(x,r)$ となり矛盾．$K$ と交わる直径 $\delta/2$ 未満の格子小立方体を有限個選び，各々から $K$ の点を一つ選ぶ．これらを中心とする半径 $\delta$ の球は $K$ を覆い，各球は被覆の一員に含まれる．従って有限被覆を得る．\end{proof}
+\begin{proof} まず任意の正の実数 $r$ について $K$ は有限個の半径 $r$ の開球で覆われる．実際，$K$ を含む立方体を直径 $r$ 未満の小立方体に分ければよい．次に，ある正の実数 $\delta$ が存在して各 $x\in K$ について $B(x,\delta)$ が被覆の一員に含まれることを示す．否定すると各正整数 $k$ についてどの一員にも含まれない $B(x_k,1/k)$ を選べる．定理\ref{compact}により部分列が $x\in K$ に収束する．$x$ を含む被覆の一員は開球 $B(x,r)$ を含むので，十分大きい部分列の添字では $B(x_k,1/k)\subset B(x,r)$ となり矛盾．$K$ と交わる直径 $\delta/2$ 未満の格子小立方体を有限個選び，各々から $K$ の点を一つ選ぶ．これらを中心とする半径 $\delta$ の球は $K$ を覆い，各球は被覆の一員に含まれる．従って有限被覆を得る．\end{proof}
 \begin{df}[写像の連続性と一様連続性] $f:D\subset\R^n\to\R^m$ が $a\in D$ で連続であるとは $\forall\varepsilon>0\ \exists\delta>0\ \forall x\in D\ (\norm{x-a}<\delta\Rightarrow\norm{f(x)-f(a)}<\varepsilon)$ をいう．一様連続性では $\delta$ が点によらず $\norm{x-y}<\delta$ に対して同じ評価が成り立つことを要求する．\end{df}
-\begin{pr}[連続性の点列判定と演算]\label{contvec} 写像 $f:D\to\R^m$（$D\subset\R^n$），点 $a\in D$ と $D$ 内の点列 $(x_k)$ をとる．連続性は $x_k\to a$ なら $f(x_k)\to f(a)$ であることと同値であり，成分ごとの連続性とも同値である．連続写像の合成は連続であり，線形写像は連続である．連続写像の開集合の逆像は定義域内で相対的に開である．\end{pr}
+\begin{pr}[連続性の点列判定と演算]\label{contvec} 写像 $f:D\to\R^m$（$D\subset\R^n$），点 $a\in D$ をとる．$a$ における連続性は $D$ 内の任意の点列 $(x_k)$ について $x_k\to a$ なら $f(x_k)\to f(a)$ であることと同値であり，成分ごとの連続性とも同値である．連続写像の合成は連続であり，線形写像は連続である．連続写像の開集合の逆像は定義域内で相対的に開である．\end{pr}
 \begin{proof} 微分積分学 I 命題8.2，定理8.4の証明は絶対値をノルムに替えてそのまま成立する（逆向きで可算選択を用いる）．成分の主張はノルム評価，線形写像は線形代数学 I 系12.5による．逆像の主張は開球の定義と連続性による．\end{proof}
 \begin{thm}[閉有界集合上の連続写像]\label{compactcont} 閉有界集合 $K\subset\R^n$ 上の連続写像 $f:K\to\R^m$ の像は閉有界であり，写像は一様連続である．特に $K\ne\varnothing$ なら実数値連続関数は最大・最小値をとる．\end{thm}
-\begin{proof} 像の点列の原像を選び，定理\ref{compact}と連続性を適用すると像は点列コンパクトである．一様連続でないなら $\norm{x_k-y_k}<1/k$ かつ $\norm{f(x_k)-f(y_k)}\ge\varepsilon_0>0$ となる点列をとる．$x_k$ の収束部分列に沿って $y_k$ も同じ極限をもつので矛盾する．実数の閉有界な非空集合は上限・下限を含む（微分積分学 I 命題2.3と命題\ref{closedseq}）．
+\begin{proof} 像の点列の原像を選び，定理\ref{compact}と連続性を適用すると像は点列コンパクトである．一様連続でないならある正の実数 $\varepsilon_0$ に対し各正整数 $k$ について $\norm{x_k-y_k}<1/k$ かつ $\norm{f(x_k)-f(y_k)}\ge\varepsilon_0>0$ となる $x_k,y_k\in K$ をとる．$x_k$ の収束部分列に沿って $y_k$ も同じ極限をもつので矛盾する．実数の閉有界な非空集合は上限・下限を含む（微分積分学 I 命題2.3と命題\ref{closedseq}）．
 
 像の点列 $z_k=f(x_k)$ に対し $x_k\in K$ を選び，$x_{k_j}\to x\in K$ とすると $z_{k_j}\to f(x)$ である．一様連続性の議論では同じ添字列に沿って
 \[
@@ -283,19 +283,19 @@ $u,v$ が $C^1$ 級なら $\int_a^b uv'=[uv]_a^b-\int_a^b u'v$．\end{thm}
 
 \begin{df}[作用素ノルム] 線形写像 $A:\R^n\to\R^m$ に対し $\opnorm A=\sup_{\norm{x}=1}\norm{Ax}$ と定める．$n\ge1$ とする．線形代数学 I 系12.5により有限である．\end{df}
 \begin{pr}[作用素ノルムの評価]\label{opest} 線形写像 $A:\R^n\to\R^m$ とベクトル $x\in\R^n$ をとる．合成・和についてはそれぞれ合成可能・加算可能な線形写像 $B$ をとる．$\norm{Ax}\le\opnorm A\norm{x}$，$\opnorm{BA}\le\opnorm B\opnorm A$，$\opnorm{A+B}\le\opnorm A+\opnorm B$ が成り立つ．作用素ノルムでの行列の収束は各成分の収束と同値である．\end{pr}
-\begin{proof} 単位ベクトルへの規格化とノルムの三角不等式を用いる．$|a_{ij}|\le\norm{Ae_j}\le\opnorm A\le(\sum_{i,j}a_{ij}^2)^{1/2}$ だから最後の主張が従う．\end{proof}
+\begin{proof} 行列表示を $A=(a_{ij})$ とする．単位ベクトルへの規格化とノルムの三角不等式を用いる．$|a_{ij}|\le\norm{Ae_j}\le\opnorm A\le(\sum_{i,j}a_{ij}^2)^{1/2}$ だから最後の主張が従う．\end{proof}
 \begin{df}[全微分]\label{derivdef} $U\subset\R^n$ は開集合，$f:U\to\R^m$ とする．点 $a\in U$ において線形写像 $A:\R^n\to\R^m$ が存在し
 \[f(a+h)=f(a)+Ah+r(h),\qquad \lim_{h\to0,\,h\ne0}\frac{\norm{r(h)}}{\norm h}=0\]
 となるとき，$f$ は $a$ で微分可能という．$r(h)=o(\norm h)$ と書き，$A=Df(a)$ を全微分という．\end{df}
 \begin{pr}[全微分の一意性と連続性]\label{derivunique} 開集合 $U\subset\R^n$，写像 $f:U\to\R^m$ と点 $a\in U$ をとる．全微分は一意である．微分可能な写像はその点で連続である．\end{pr}
-\begin{proof} $A,B$ が全微分の条件を満たすなら $(A-B)h=o(\norm h)$．$h=tv$（$t\in\R,\ v\in\R^n\setminus\{0\}$） とおき $t\to0$ とすると $\norm{(A-B)v}/\norm v=0$．従って $A=B$．また $Ah\to0$ と $r(h)\to0$ から連続性が従う．\end{proof}
+\begin{proof} 線形写像 $A,B:\R^n\to\R^m$ が全微分の条件を満たすなら $(A-B)h=o(\norm h)$．$h=tv$（$t\in\R,\ v\in\R^n\setminus\{0\}$） とおき $t\to0$ とすると $\norm{(A-B)v}/\norm v=0$．従って $A=B$．また $Ah\to0$ と $r(h)\to0$ から連続性が従う．\end{proof}
 \begin{df}[偏微分とJacobi行列] 開集合 $U\subset\R^n$，写像 $f:U\to\R^m$ と点 $a\in U$ をとる．$e_j$ を標準基底とする．極限 $\partial_j f(a)=\lim_{t\to0}(f(a+te_j)-f(a))/t$ が存在するとき第 $j$ 偏導関数という．$f=(f_1,\ldots,f_m)$ の偏導関数が存在する場合，$J_f=(\partial_j f_i)_{i,j}$ をJacobi行列という．\end{df}
 \begin{pr}[全微分の行列表示]\label{jacobian} 開集合 $U\subset\R^n$，写像 $f:U\to\R^m$ と点 $a\in U$ をとる．$f$ が $a$ で微分可能ならすべての偏微分が存在し，$Df(a)$ の行列表示は $J_f(a)$ である．\end{pr}
 \begin{proof} 定義\ref{derivdef}に $h=te_j$（$t\in\R,\ 1\le j\le n$） を代入して $\partial_j f(a)=Df(a)e_j$ を得る．線形代数学 I 定義11.3によれば，これが行列の第 $j$ 列である．\end{proof}
 \begin{ex}[偏微分だけでは十分でない例] $f(x,y)=xy/(x^2+y^2)$（原点以外），$f(0,0)=0$ とする．両偏微分は原点で0であるが，$f(t,t)=1/2$ ($t\ne0$) なので連続でなく微分可能でない（命題\ref{derivunique}）．\end{ex}
 \begin{df}[$C^1$ 級写像] 開集合 $U\subset\R^n$ 上で全ての一階偏導関数が存在し連続である写像を $C^1$ 級という．\end{df}
 \begin{thm}[$C^1$ 級写像の微分可能性]\label{c1} 開集合 $U\subset\R^n$ と写像 $f:U\to\R^m$ をとる．$C^1$ 級写像は微分可能であり，$a\mapsto Df(a)$ は作用素ノルムで連続である．逆に微分可能で全微分が連続なら $C^1$ 級である．\end{thm}
-\begin{proof} 成分ごとに示せばよいので実数値の場合を考える．$a^{(j)}=a+\sum_{i=1}^jh_ie_i$ とおくと，十分小さい $h$ に対し各線分は $U$ 内にある．微分積分学 I 定理12.4を各座標方向に適用すれば
+\begin{proof} 成分ごとに示せばよいので実数値の場合を考える．点 $a\in U$ と増分 $h=(h_1,\ldots,h_n)\in\R^n$ に対し $a^{(j)}=a+\sum_{i=1}^jh_ie_i$ とおくと，十分小さい $h$ に対し各線分は $U$ 内にある．微分積分学 I 定理12.4を各座標方向に適用すれば
 \[ f(a+h)-f(a)=\sum_{j=1}^n\partial_j f(c_j)h_j,\]
 ただし $c_j$ は $a^{(j-1)},a^{(j)}$ の間の点（$h_j=0$ の項は0）である．$c_j\to a$ なので $\sum_j(\partial_j f(c_j)-\partial_j f(a))h_j=o(\norm h)$．従って全微分が存在する．連続性と逆は命題\ref{opest}，\ref{jacobian}から従う．
 
@@ -323,7 +323,7 @@ $g(a)\ne0$ のとき商についても
 \begin{thm}[連鎖律]\label{chain} $f:U\subset\R^n\to V\subset\R^m$，$g:V\to\R^p$ ($U,V$ は開) とする．$f$ が $a$ で，$g$ が $b=f(a)$ で微分可能なら
 \[D(g\circ f)(a)=Dg(b)\circ Df(a).\]
 \end{thm}
-\begin{proof} $A=Df(a),B=Dg(b)$ とし $k=f(a+h)-b=Ah+r(h)$ とおく．命題\ref{opest}から $\norm k\le C\norm h$（十分小さい $h$）である．$g(b+k)-g(b)=Bk+s(k)$，$s(k)=o(\norm k)$（$s(0)=0$）だから $Br(h)+s(k)=o(\norm h)$．従って全微分は $BA$ である．行列表示の合成は線形代数学 I 定理11.4による．
+\begin{proof} 線形写像 $A=Df(a):\R^n\to\R^m,B=Dg(b):\R^m\to\R^p$ とし，増分 $h\in\R^n$ に対し $k=f(a+h)-b=Ah+r(h)$ とおく．命題\ref{opest}から $\norm k\le C\norm h$（十分小さい $h$）である．$g(b+k)-g(b)=Bk+s(k)$，$s(k)=o(\norm k)$（$s(0)=0$）だから $Br(h)+s(k)=o(\norm h)$．従って全微分は $BA$ である．行列表示の合成は線形代数学 I 定理11.4による．
 
 特に $k=0$ の場合を除けば
 \[
@@ -354,7 +354,7 @@ $h\to0$ で $k\to0$ だから右辺は0に収束し，$k=0$ では左辺も0で�
 \begin{pr}[双線形写像の微分]\label{bilinearderiv} 開集合 $U\subset\R^n$，点 $x\in U$，増分 $h\in\R^n$ と写像 $f:U\to\R^p,g:U\to\R^q$ をとる．有限次元実線形空間間の双線形写像 $B:\R^p\times\R^q\to\R^r$ と微分可能な写像 $f,g$ に対し
 \[D(B(f,g))(x)h=B(Df(x)h,g(x))+B(f(x),Dg(x)h).\]
 \end{pr}
-\begin{proof} 基底表示と有限和の三角不等式からある $C\ge0$ について $\norm{B(u,v)}\le C\norm u\norm v$ となる．$f(x+h)=f(x)+Df(x)h+r_f(h)$，$g$ も同様に展開する．増分同士の積は $O(\norm h^2)$，剰余項と定数の積は $o(\norm h)$ であるから，全微分の定義を満たす．\end{proof}
+\begin{proof} 基底表示と有限和の三角不等式からある実数 $C\ge0$ が存在し，全ての $u\in\R^p,v\in\R^q$ について $\norm{B(u,v)}\le C\norm u\norm v$ となる．$f(x+h)=f(x)+Df(x)h+r_f(h)$，$g$ も同様に展開する．増分同士の積は $O(\norm h^2)$，剰余項と定数の積は $o(\norm h)$ であるから，全微分の定義を満たす．\end{proof}
 \begin{df}[行列のトレース]\label{matrixtrace} 正方行列 $A=(a_{ij})$ の対角和 $\operatorname{tr}A=\sum_i a_{ii}$ をトレースという．\end{df}
 \begin{pr}[行列積とトレース] 積 $AB,BA$ がともに正方行列となる長方形行列に対し $\operatorname{tr}(AB)=\operatorname{tr}(BA)$．特に正方行列のトレースは相似変換で不変である．\end{pr}
 \begin{proof} $\sum_i\sum_j a_{ij}b_{ji}=\sum_j\sum_i b_{ji}a_{ij}$ である．$B$ に可逆な基底変換を組み合わせて適用すれば相似不変性が従う．\end{proof}
@@ -388,7 +388,7 @@ $h\to0$ で $k\to0$ だから右辺は0に収束し，$k=0$ では左辺も0で�
 
 \begin{df}[高階偏微分とHessian] 開集合 $U\subset\R^n$，写像 $f:U\to\R^m$，非負整数 $k$ をとる．$k$ 階までの全偏導関数が存在し連続である写像を $C^k$ 級という．実数値 $C^2$ 級関数の行列 $H_f(a)=(\partial_i\partial_j f(a))_{i,j}$ をHessianという．\end{df}
 \begin{thm}[混合偏導関数の交換]\label{schwarz} 開集合 $U\subset\R^n$ 上の関数 $f:U\to\R$ が $C^2$ 級なら $\partial_i\partial_j f=\partial_j\partial_i f$ である．\end{thm}
-\begin{proof} $i\ne j$ とする．十分小さい $s,t>0$ に対し差
+\begin{proof} 任意の $a\in U$ と添字 $1\le i,j\le n$（$i\ne j$）をとる．十分小さい $s,t>0$ に対し差
 \[f(a+se_i+te_j)-f(a+se_i)-f(a+te_j)+f(a)\]
 を考える．まず $i$ 方向，次に $j$ 方向に微分積分学 I 定理12.4を適用すると $st\partial_j\partial_i f(c)$ と表せる（$c$ は小矩形内）．順を交換すると $st\partial_i\partial_j f(d)$ となる．$st$ で割り $s,t\to0$ とすれば連続性によって等式が従う．\end{proof}
 \begin{thm}[多変数Taylor公式]\label{taylormulti} 開集合 $U\subset\R^n$，非負整数 $k$ と点 $a\in U$，増分 $h\in\R^n$ をとる．$f:U\to\R$ が $C^{k+1}$ 級で線分 $[a,a+h]\subset U$ とする．$T_0(x;h)=f(x)$ とし，$j\ge1$ に対し
@@ -403,10 +403,10 @@ f(a+h)&=\sum_{j=0}^k\frac{T_j(a;h)}{j!}\\
 特に $C^2$ 級の場合，$h\to0$ で
 \[ f(a+h)=f(a)+\langle\nabla f(a),h\rangle+\tfrac12 h^tH_f(a)h+o(\norm h^2).\]
 \end{thm}
-\begin{proof} $\phi(t)=f(a+th)$ とおく．連鎖律より $\phi'(t)=\sum_i\partial_i f(a+th)h_i$ である．各項をさらに微分すると定数 $h_{i_1}\cdots h_{i_j}$ に新たな因子 $h_i$ が掛かり，偏導関数に $\partial_i$ が作用する．従って帰納法により $\phi^{(j)}(t)=T_j(a+th;h)$ ($0\le j\le k+1$) である．微分積分学 I 定理14.2を $t=0,1$ に適用する．$C^2$ 級の場合は $k=1$ として $H_f(a+\theta h)$ を $H_f(a)$ に置き換える誤差が $o(\norm h^2)$ であることを命題\ref{opest}から得る．\end{proof}
+\begin{proof} 関数 $\phi$ を $[0,1]$ の近傍で $\phi(t)=f(a+th)$ と定める．連鎖律より $\phi'(t)=\sum_i\partial_i f(a+th)h_i$ である．各項をさらに微分すると定数 $h_{i_1}\cdots h_{i_j}$ に新たな因子 $h_i$ が掛かり，偏導関数に $\partial_i$ が作用する．従って帰納法により $\phi^{(j)}(t)=T_j(a+th;h)$ ($0\le j\le k+1$) である．微分積分学 I 定理14.2を $t=0,1$ に適用する．$C^2$ 級の場合は $k=1$ として $H_f(a+\theta h)$ を $H_f(a)$ に置き換える誤差が $o(\norm h^2)$ であることを命題\ref{opest}から得る．\end{proof}
 \begin{df}[停留点と二次形式] $\nabla f(a)=0$ となる点を停留点という．実対称行列 $H$ に対し $q(h)=h^tHh$ を二次形式といい，全ての $h\ne0$ で $q(h)>0$ なら正定値，$q(h)<0$ なら負定値，正負両方の値をとるなら不定値という．\end{df}
 \begin{thm}[極値の必要条件と二次判定]\label{extremum} 開集合内の点 $a$ で微分可能関数が極値をとるなら $\nabla f(a)=0$．$C^2$ 級の場合，停留点におけるHessianが正定値なら狭義極小，負定値なら狭義極大，不定値なら極値でない．極小なら $h^tH_f(a)h\ge0$ が全 $h$ で成り立つ．\end{thm}
-\begin{proof} 座標方向の一変数関数に微分積分学 I 命題12.2を適用する．正定値の場合，単位球面上の二次形式の最小値は定理\ref{compactcont}により $c>0$ だから $h^tH_f(a)h\ge c\norm h^2$．定理\ref{taylormulti}の誤差は十分小さい $h$ で $c\norm h^2/4$ 以下なので狭義極小となる．負定値の場合は $-f$ を考える．任意の $v$ に沿って $f(a+tv)-f(a)=t^2 q(v)/2+o(t^2)$ であり，$q(v)<0$ なら極小ではない．同様に正値があれば極大ではない．
+\begin{proof} 座標方向の一変数関数に微分積分学 I 命題12.2を適用する．正定値の場合，単位球面上の二次形式の最小値は定理\ref{compactcont}により $c>0$ だから $h^tH_f(a)h\ge c\norm h^2$．定理\ref{taylormulti}の誤差は十分小さい $h$ で $c\norm h^2/4$ 以下なので狭義極小となる．負定値の場合は $-f$ を考える．任意の $v\in\R^n$ に沿って $f(a+tv)-f(a)=t^2 q(v)/2+o(t^2)$ であり，$q(v)<0$ なら極小ではない．同様に正値があれば極大ではない．
 
 正定値の場合に必要なのは各方向での正値性だけでなく，方向によらない下界である．単位球面上で二次形式の最小値 $c$ を取れば，コンパクト性と正定値性により $c>0$ となる．任意の非零 $h$ は $h/\norm h$ に規格化できるから，二次形式は $c\norm h^2$ 以上である．この一様な下界が剰余の符号に依存しない判定を可能にする．
 \end{proof}
@@ -452,7 +452,7 @@ D^2(g\circ f)(x)(h,k)
 \item $(Df(y)-Df(x))(y-x)\ge0$ が任意の $x,y\in U$ について成立する．
 \end{enumerate}
 \end{thm}
-\begin{proof} (1)から(2)は凸性の不等式を $t>0$ で割って $t\downarrow0$ とすればよい．(2)を $x,y$ の両方向で加えると(3)を得る．(3)からは線分に沿う $\phi(t)=f(x+t(y-x))$ の導関数が非減少である．平均値の定理により $0<t<1$ で
+\begin{proof} 任意の $x,y\in U$ をとる．(1)から(2)は凸性の不等式を $t>0$ で割って $t\downarrow0$ とすればよい．(2)を $x,y$ の両方向で加えると(3)を得る．(3)からは線分に沿う $\phi(t)=f(x+t(y-x))$ の導関数が非減少である．平均値の定理により $0<t<1$ で
 \[(\phi(t)-\phi(0))/t\le(\phi(1)-\phi(t))/(1-t)\]
 となるので凸性が成立する．\end{proof}
 \begin{cor}[Hessianによる凸性判定]\label{convexhess} 開凸集合 $U\subset\R^n$ 上の $C^2$ 級関数 $f:U\to\R$が凸であることは，全点 $x$ で $h^{\mathsf t}H_f(x)h\ge0$ が任意の $h$ について成立することと同値である．全点で正定値なら狭義凸である．\end{cor}
@@ -468,13 +468,13 @@ D^2(g\circ f)(x)(h,k)
 
 \begin{df}[局所逆写像] $f:U\subset\R^n\to\R^n$ に対し $a\in U$ を含む開集合 $V\subset U$ と $f(a)$ を含む開集合 $W$ があり，$f|_V:V\to W$ が全単射であるとき，その逆写像を $a$ の近傍における局所逆写像という．\end{df}
 \begin{pr}[反復による不動点]\label{localfixed} 点 $a\in\R^n$ と実数 $r\ge0$ をとり，閉球 $K=\{x:\norm{x-a}\le r\}$ を自身に移す写像 $T$ が，ある $0\le q<1$ について $\norm{T(x)-T(y)}\le q\norm{x-y}$ を満たすなら，$T$ は $K$ にただ一つ不動点をもつ．\end{pr}
-\begin{proof} $a\in K$ なので $K$ は非空である．任意の $x_0\in K$ から $x_{k+1}=T(x_k)$ とおけば，$\norm{x_{k+1}-x_k}\le q^k\norm{x_1-x_0}$．三角不等式と等比和から $l>k$ に対し
+\begin{proof} $a\in K$ なので $K$ は非空である．任意の $x_0\in K$ から $x_{k+1}=T(x_k)$（$k\ge0$ は整数）とおけば，$\norm{x_{k+1}-x_k}\le q^k\norm{x_1-x_0}$．三角不等式と等比和から $l>k$ に対し
 \[\norm{x_l-x_k}\le \frac{q^k}{1-q}\norm{x_1-x_0}.\]
 定理\ref{euclidcomplete}と閉球の閉性により $x_k\to x\in K$．$T$ は連続だから $T(x)=x$．二つの不動点の距離 $d$ は $d\le qd$ を満たし，従って0である．\end{proof}
 \begin{thm}[逆関数定理]\label{inverse} 開集合 $U\subset\R^n$ 上の $C^1$ 級写像 $f:U\to\R^n$ と点 $a\in U$ に対し，$Df(a)$ が可逆なら，$a$ の近傍で $C^1$ 級の局所逆写像 $g$ が存在する．その定義域で
 \[Dg(y)=(Df(g(y)))^{-1}\]
 が成り立つ．\end{thm}
-\begin{proof} $A=Df(a)$ とし，$F(x)=A^{-1}(f(a+x)-f(a))$ に帰着する．$F(0)=0,DF(0)=I$．$DF$ の連続性により $K=\{x:\norm x\le r\}$ が定義域内にあり，その上で $\opnorm{I-DF(x)}\le q<1$ となる $r>0$ を選べる．
+\begin{proof} $A=Df(a)$ とし，$F(x)=A^{-1}(f(a+x)-f(a))$ に帰着する．$F(0)=0,DF(0)=I$．$DF$ の連続性により $K=\{x\in\R^n:\norm x\le r\}$ が定義域内にあり，その上で $\opnorm{I-DF(x)}\le q<1$ となる $r>0$ を選べる．
 $T_y(x)=x-F(x)+y$ とおく．定理\ref{mvvec}により $T_y$ は $K$ 上でLipschitz定数 $q$ をもつ．$\norm y<(1-q)r$ なら $\norm{T_y(x)}\le qr+\norm y<r$ である．命題\ref{localfixed}より $F(x)=y$ となる $x\in K$ がただ一つ存在し，その点は開球内にある．また $x,z\in K$ に対し
 \[(1-q)\norm{x-z}\le\norm{F(x)-F(z)}\le(1+q)\norm{x-z}.\]
 $W=B(0,(1-q)r)$，$V=B(0,r)\cap F^{-1}(W)$ とおけば命題\ref{contvec}により開集合であり，$F|_V$ は全単射で，逆写像 $g$ はLipschitz連続である．
@@ -506,7 +506,7 @@ $k\to0$ なら逆写像のLipschitz性によって $h\to0$ となるためであ
 \begin{thm}[定階数定理]\label{constantrank} 開集合上の $C^k$ 級写像 $f:U\subset\R^n\to\R^m$ ($k\ge1$) の階数が点 $a$ の近傍で一定値 $r$ であるとする．$a$ と $f(a)$ を原点とする適当な $C^k$ 級局所座標において $f$ は
 \[(u_1,\ldots,u_n)\longmapsto(u_1,\ldots,u_r,0,\ldots,0)\]
 となる．滑らかな場合には座標も滑らかに取れる．\end{thm}
-\begin{proof} 平行移動で $a=f(a)=0$ とする．$r=0$ なら凸な小球上で $Df=0$ なので定理\ref{mvvec}により $f=0$ である．$r>0$ なら座標を並べ替えて左上 $r$ 次小行列式を可逆にする．$x=(u,v)$，$f=(P,Q)$ と書き $H(u,v)=(P(u,v),v)$ とおくと $DH(0)$ は可逆である．定理\ref{smoothinverse}により $H$ は局所 $C^k$ 級座標を与える．この座標で $\widetilde f(s,v)=(s,R(s,v))$ であり，
+\begin{proof} 平行移動で $a=f(a)=0$ とする．$r=0$ なら凸な小球上で $Df=0$ なので定理\ref{mvvec}により $f=0$ である．$r>0$ なら座標を並べ替えて左上 $r$ 次小行列式を可逆にする．$x=(u,v)$（$u\in\R^r,v\in\R^{n-r}$），$f=(P,Q)$（$P$ は $\R^r$ 値，$Q$ は $\R^{m-r}$ 値） と書き $H(u,v)=(P(u,v),v)$ とおくと $DH(0)$ は可逆である．定理\ref{smoothinverse}により $H$ は局所 $C^k$ 級座標を与える．この座標で $\widetilde f(s,v)=(s,R(s,v))$ であり，
 \[D\widetilde f=\begin{pmatrix}I_r&0\\D_sR&D_vR\end{pmatrix}.\]
 階数が $r$ であることから $D_vR=0$ である（第一の $r$ 列は独立であり，残りの列は上部が零だから）．直積の小近傍に制限すれば平均値評価により $R(s,v)=R(s,0)$．終域の座標変換 $(s,z)\mapsto(s,z-R(s,0))$ は逆写像 $(s,w)\mapsto(s,w+R(s,0))$ をもつ $C^k$ 級写像である．これで標準形を得る．零次元の因子は一点として同じ式を解釈する．\end{proof}
 \begin{cor}[最大階数写像の局所標準形]\label{maxrank} $Df(a)$ が単射なら $f$ は局所的に座標平面への包含と同値であり，局所単射で像への同相写像となる．$Df(a)$ が全射なら $f$ は局所的に座標射影と同値であり，局所的に開写像となる．\end{cor}
@@ -520,7 +520,7 @@ $k\to0$ なら逆写像のLipschitz性によって $h\to0$ となるためであ
 \begin{thm}[陰関数定理]\label{implicit} 開集合 $U\subset\R^n\times\R^m$ 上の $C^1$ 級写像 $F:U\to\R^m$ と点 $(a,b)\in U$ に対し $F(a,b)=0$，$D_yF(a,b)$ が可逆であるとする．このとき $a,b$ の開近傍 $V,W$ と $C^1$ 級写像 $\phi:V\to W$ が存在し，$V\times W\subset U$ で
 \[F(x,y)=0\iff y=\phi(x)\qquad ((x,y)\in V\times W).\]
 また $\phi(a)=b$ であり，$D\phi(x)=-(D_yF(x,\phi(x)))^{-1}D_xF(x,\phi(x))$ である．ここで $D_x,D_y$ は各変数群に関する全微分を表す．\end{thm}
-\begin{proof} $G(x,y)=(x,F(x,y))$ とおく．$DG(a,b)$ の行列は $\begin{pmatrix}I&0\\D_xF&D_yF\end{pmatrix}$ であり，下段の方程式を解くことで可逆性が従う．定理\ref{inverse}より局所逆写像 $H$ が存在し，第一成分を保存するので $H(x,z)=(x,\psi(x,z))$ と書ける．$z=0$ として $\phi(x)=\psi(x,0)$ を得る．逆写像の定義域は $(a,0)$ の開近傍なので $x$ の近傍で定義される．もとの局所単射領域内に $V_0\times W$ をとり，$\phi(a)=b$ と連続性により $V\subset V_0$ を縮めて $\phi(V)\subset W$ とすれば，局所単射性から所望の同値が成り立つ．$D_yF$ は行列式の連続性により近傍を縮めて可逆とできる．$F(x,\phi(x))=0$ を連鎖律で微分すれば微分公式を得る．
+\begin{proof} 写像 $G:U\to\R^n\times\R^m$ を $G(x,y)=(x,F(x,y))$ と定める．$DG(a,b)$ の行列は $\begin{pmatrix}I&0\\D_xF&D_yF\end{pmatrix}$ であり，下段の方程式を解くことで可逆性が従う．定理\ref{inverse}より局所逆写像 $H$ が存在し，第一成分を保存するので $H(x,z)=(x,\psi(x,z))$ と書ける．$z=0$ として $\phi(x)=\psi(x,0)$ を得る．逆写像の定義域は $(a,0)$ の開近傍なので $x$ の近傍で定義される．もとの局所単射領域内に $V_0\times W$ をとり，$\phi(a)=b$ と連続性により $V\subset V_0$ を縮めて $\phi(V)\subset W$ とすれば，局所単射性から所望の同値が成り立つ．$D_yF$ は行列式の連続性により近傍を縮めて可逆とできる．$F(x,\phi(x))=0$ を連鎖律で微分すれば微分公式を得る．
 
 局所逆写像の微分公式を用いる必要はなく，恒等式 $F(x,\phi(x))=0$ に直接連鎖律を適用して
 \[
@@ -535,11 +535,11 @@ $k\to0$ なら逆写像のLipschitz性によって $h\to0$ となるためであ
 \end{center}
 \begin{df}[正則な制約と接方向] $F:U\subset\R^N\to\R^m$ が $C^1$ 級，$F(p)=0$，$DF(p)$ が全射であるとき，$p$ を制約集合 $F^{-1}(0)$ の正則点と呼ぶ．その接方向とは，$p$ を通る制約集合内の $C^1$ 級曲線 $c$ の速度 $c'(0)$ として実現されるベクトルである．\end{df}
 \begin{pr}[接方向の特徴づけ]\label{tangent} $C^1$ 級写像 $F:U\to\R^m$（$U\subset\R^N$ は開集合）とその制約集合の正則点 $p$ をとる．正則点 $p$ での接方向全体は $\ker DF(p)$ である．\end{pr}
-\begin{proof} 曲線について $F(c(t))=0$ を微分すれば包含が一方従う．逆に $DF(p)$ が全射なので線形代数学 I 定理15.4から $m$ 本の列を選んで可逆な小行列を得る．座標を並べ替え，陰関数定理により近傍で制約を $y=\phi(x)$ と書く．$v=(u,w)\in\ker DF(p)$ なら $w=-(D_yF)^{-1}D_xF\,u=D\phi(a)u$ だから $c(t)=(a+tu,\phi(a+tu))$ が所望の曲線となる．$N=m$ の場合は核が零であり定数曲線でよい．\end{proof}
+\begin{proof} 曲線について $F(c(t))=0$ を微分すれば包含が一方従う．逆に $DF(p)$ が全射なので線形代数学 I 定理15.4から $m$ 本の列を選んで可逆な小行列を得る．座標を並べ替え，陰関数定理により近傍で点 $p=(a,b)$ の近傍で制約を $y=\phi(x)$ と書く．$v=(u,w)\in\ker DF(p)$ なら $w=-(D_yF)^{-1}D_xF\,u=D\phi(a)u$ だから $c(t)=(a+tu,\phi(a+tu))$ が所望の曲線となる．$N=m$ の場合は核が零であり定数曲線でよい．\end{proof}
 \begin{thm}[Lagrangeの未定乗数法]\label{lagrange} $f:U\subset\R^N\to\R$ と $F=(F_1,\ldots,F_m):U\to\R^m$ は $C^1$ 級とする．$f$ が制約 $F=0$ 上の正則点 $p$ で局所極値をとるならば，ある $\lambda\in\R^m$ が存在して
 \[Df(p)=\lambda^t DF(p),\qquad\nabla f(p)=\sum_{j=1}^m\lambda_j\nabla F_j(p).\]
 \end{thm}
-\begin{proof} 命題\ref{tangent}の曲線に微分積分学 I 命題12.2を適用すると，$Df(p)$ は $\ker DF(p)$ 上で零である．$DF(p)$ は全射なので，$\ell(z)=Df(p)v$ ($DF(p)v=z$) と定めれば原像の選択に依存しない線形汎関数 $\ell:\R^m\to\R$ となる（集合と論理 定理9.6の考え方）．標準基底での値を $\lambda_j$ とすれば $\ell(z)=\lambda^t z$ である．
+\begin{proof} 命題\ref{tangent}の曲線に微分積分学 I 命題12.2を適用すると，$Df(p)$ は $\ker DF(p)$ 上で零である．$DF(p)$ は全射なので，各 $z\in\R^m$ について $\ell(z)=Df(p)v$（$v\in\R^N,DF(p)v=z$） と定めれば原像の選択に依存しない線形汎関数 $\ell:\R^m\to\R$ となる（集合と論理 定理9.6の考え方）．標準基底での値を $\lambda_j$ とすれば $\ell(z)=\lambda^t z$ である．
 
 原像 $v,v'$ が同じ $z$ に対応すれば $DF(p)(v-v')=0$ だから $Df(p)v=Df(p)v'$ である．また $v_1,v_2$ がそれぞれ $z_1,z_2$ の原像なら，$\alpha v_1+\beta v_2$ は $\alpha z_1+\beta z_2$ の原像である．従って $\ell$ の線形性が確認され，$Df(p)=\ell\circ DF(p)$ となる．この議論は乗数の存在が核の包含から従うことを示している．
 \end{proof}
@@ -557,7 +557,7 @@ $k\to0$ なら逆写像のLipschitz性によって $h\to0$ となるためであ
 \begin{pr}[正則水準集合の局所座標]\label{levelcoords} $C^k$ 級写像 $F:U\subset\R^n\to\R^m$ と $c\in\R^m$ について $F(a)=c$ かつ $DF(a)$ が全射なら，$a$ の近傍で水準集合 $F^{-1}(c)$ は $n-m$ 個の自由変数で $C^k$ 級に表示できる．その点における水準集合内の $C^1$ 級曲線の速度全体は $\ker DF(a)$ に等しい．\end{pr}
 \begin{proof} 系\ref{maxrank}の座標で $F$ は射影となり，水準集合は射影座標を固定した座標平面である．水準集合内の曲線を微分すれば速度は核に属する．逆にその核のベクトルを始域座標の微分で移すと射影の核のベクトルとなる．座標平面内の直線を逆座標で戻せば所望の曲線を得る．\end{proof}
 \begin{worked}[球面の局所座標] $S=\{x\in\R^n:\sum_i x_i^2=1\}$ ($n\ge2$) の各点で局所座標を与え，速度全体を求めよ．\end{worked}
-\begin{sol} $F(x)=\sum_i x_i^2$ とすると $DF(x)h=2\sum_i x_i h_i$ であり $S$ 上で非零である．$a_j\ne0$ となる添字を選べば近傍で $x_j=\operatorname{sgn}(a_j)\sqrt{1-\sum_{i\ne j}x_i^2}$ と表される．速度全体は $\{h:\sum_i a_i h_i=0\}$ である．\end{sol}
+\begin{sol} $F(x)=\sum_i x_i^2$ とすると $DF(x)h=2\sum_i x_i h_i$ であり $S$ 上で非零である．任意の $a\in S$ に対し $a_j\ne0$ となる添字 $1\le j\le n$を選べば近傍で $x_j=\operatorname{sgn}(a_j)\sqrt{1-\sum_{i\ne j}x_i^2}$ と表される．速度全体は $\{h:\sum_i a_i h_i=0\}$ である．\end{sol}
 
 
 \lec{多変数Riemann積分}\label{l11}
@@ -571,13 +571,13 @@ L(f,P)&=\sum_{J\in P}(\inf_J f)|J|.
 \end{aligned}\]
 $\inf_P U(f,P)=\sup_P L(f,P)$ のとき可積分といい，共通値を $\int_Q f(x)\dd x$ とする．\end{df}
 \begin{thm}[矩形積分の基本性質]\label{boxint} 閉矩形 $Q\subset\R^n$ と有界関数 $f:Q\to\R$ をとる．定理\ref{darb}のDarboux条件，定理\ref{rsum}のRiemann和による特徴づけは矩形でも成立する．線形性，順序保存，積・絶対値の可積分性，分割に関する加法性および $|\int_Q f|\le |Q|\sup_Q|f|$ も成立する．閉矩形上の連続関数は可積分である．\end{thm}
-\begin{proof} 共通細分は各座標の分割点の和から得られる．体積の加法性により上和・下和の単調性とDarboux条件の証明は第1回と同じである．Riemann和については固定分割 $P_0$ の座標方向の切断面を横切る小矩形の和を考える．各面を横切る小矩形はその面から距離 $\|P\|$ 以下の帯に含まれる．帯の体積は $2\|P\|$ と他の辺長の積以下だから，有限個の面に対する総体積は $C\|P\|$ 以下である．この部分の振幅を $2\sup|f|$ で評価すれば定理\ref{rsum}と同じ議論が適用できる．線形性と順序保存はRiemann和から，積と絶対値は定理\ref{prodint}の振幅評価から，分割加法性は共通細分から従う．連続関数は定理\ref{compactcont}で有界かつ一様連続なので，小矩形の直径を十分小さくすればDarboux条件を満たす．\end{proof}
+\begin{proof} 共通細分は各座標の分割点の和から得られる．体積の加法性により上和・下和の単調性とDarboux条件の証明は第1回と同じである．Riemann和については固定分割 $P_0$ の座標方向の切断面を横切る小矩形の和を考える．各面を横切る小矩形はその面から距離 $\|P\|$ 以下の帯に含まれる．帯の体積は $2\|P\|$ と他の辺長の積以下だから，有限個の面に対する総体積はある定数 $C\ge0$ に対し $C\|P\|$ 以下である．この部分の振幅を $2\sup|f|$ で評価すれば定理\ref{rsum}と同じ議論が適用できる．線形性と順序保存はRiemann和から，積と絶対値は定理\ref{prodint}の振幅評価から，分割加法性は共通細分から従う．連続関数は定理\ref{compactcont}で有界かつ一様連続なので，小矩形の直径を十分小さくすればDarboux条件を満たす．\end{proof}
 \begin{df}[Jordan零集合] 有界集合 $E\subset\R^n$ が任意の $\varepsilon>0$ に対して体積の総和が $\varepsilon$ 未満である有限個の閉矩形で覆われるとき，$E$ をJordan零集合という．閉矩形はわずかに拡大できるので，開矩形での有限被覆を要求しても同値である．\end{df}
 \begin{pr}[Jordan零集合の性質]\label{nullproperties} Jordan零集合の部分集合・有限和・閉包はJordan零集合である．有界な座標超平面の部分集合はJordan零集合である．Jordan零集合は体積総和を任意に小さくした有限個の立方体で覆える．\end{pr}
-\begin{proof} 最初の三主張は有限被覆と閉矩形の有限和の閉性による．座標超平面の有界部分は一辺を任意に薄くした矩形で覆える．矩形を覆う立方体の格子を一辺 $s$ とすれば，各方向で必要な個数は高々 $(b_j-a_j)/s+2$．総体積は $\prod_j(b_j-a_j+2s)$ 以下であり，$s\downarrow0$ で矩形体積に近づく．有限個の矩形に適用する．\end{proof}
+\begin{proof} 最初の三主張は有限被覆と閉矩形の有限和の閉性による．座標超平面の有界部分は一辺を任意に薄くした矩形で覆える．矩形 $\prod_{j=1}^n[a_j,b_j]$ を覆う立方体の格子の一辺を $s>0$ とすれば，各方向で必要な個数は高々 $(b_j-a_j)/s+2$．総体積は $\prod_j(b_j-a_j+2s)$ 以下であり，$s\downarrow0$ で矩形体積に近づく．有限個の矩形に適用する．\end{proof}
 \begin{df}[Jordan可測集合] 有界集合 $E\subset\R^n$ を含む矩形 $Q$ 上で指示関数（$E$ 上で1，それ以外で0をとる関数）$\chi_E$ が可積分であるとき $E$ はJordan可測という．$\vol(E)=\int_Q\chi_E$ をJordan体積と呼ぶ．$f:E\to\R$ が有界なら $Q\setminus E$ で0と延長して可積分な場合に $\int_E f$ を定義する．定理\ref{boxint}の分割加法性から十分大きい $Q$ の選択に依存しない．\end{df}
 \begin{thm}[Jordan可測性の境界判定]\label{jordan} 有界集合 $E\subset\R^n$ がJordan可測であることと $\partial E$ がJordan零集合であることは同値である．またJordan可測集合の閉包と内部は同じ体積をもち，有限和・共通部分・差もJordan可測である．体積は有限加法的である．\end{thm}
-\begin{proof} $E$ を内部に含む大きい矩形をとる．Darboux条件を満たす分割では $\chi_E$ の振幅が1である小矩形の体積の総和が任意に小さい．境界点は少なくとも一つのこのような小矩形に属する．実際，点を含む全小矩形の指示関数がそれぞれ一定なら，共通の点での値は一致し，点の近傍で一定となるからである．従って境界は零集合である．逆に境界を総体積 $\varepsilon$ 未満の開矩形の有限和 $O$ で覆う．境界は閉有界なので，十分細かい格子で境界と交わる小矩形はすべて $O$ に含まれる（定理\ref{compact}による距離の議論）．$\chi_E$ の振幅が1の小矩形は境界に交わる．これは矩形が線分で結ばれた集合であり，境界を避ければ指示関数が局所的に一定，線分上で一定となるからである（微分積分学 I 定理9.2）．よって総体積は $\varepsilon$ 以下（矩形の端点で共通細分して比較する）．Darboux条件が成立する．
+\begin{proof} $E$ を内部に含む大きい矩形をとる．Darboux条件を満たす分割では $\chi_E$ の振幅が1である小矩形の体積の総和が任意に小さい．境界点は少なくとも一つのこのような小矩形に属する．実際，点を含む全小矩形の指示関数がそれぞれ一定なら，共通の点での値は一致し，点の近傍で一定となるからである．従って境界は零集合である．逆に任意の正の実数 $\varepsilon$ に対して境界を総体積 $\varepsilon$ 未満の開矩形の有限和 $O$ で覆う．境界は閉有界なので，十分細かい格子で境界と交わる小矩形はすべて $O$ に含まれる（定理\ref{compact}による距離の議論）．$\chi_E$ の振幅が1の小矩形は境界に交わる．これは矩形が線分で結ばれた集合であり，境界を避ければ指示関数が局所的に一定，線分上で一定となるからである（微分積分学 I 定理9.2）．よって総体積は $\varepsilon$ 以下（矩形の端点で共通細分して比較する）．Darboux条件が成立する．
 Jordan零集合 $N$ の閉包も零集合であり，$\partial N\subset\overline N$ なので境界判定から $N$ は可測である．$\overline N$ を総体積 $\varepsilon$ 未満の開矩形の有限和 $O$ で覆う．閉有界性により十分細かい分割のうち $N$ と交わる小矩形は全て $O$ 内に含まれる．従って $\chi_N$ の上和は $\varepsilon$ 以下となり，$\vol(N)=0$ である．
 
 可測集合 $A,B$ に対し
@@ -590,10 +590,10 @@ Jordan零集合 $N$ の閉包も零集合であり，$\partial N\subset\overline
 \begin{thm}[Jordan集合上の連続関数]\label{jordancont} 有界Jordan可測集合 $E\subset\R^n$ 上の有界連続関数 $f:E\to\R$は $E$ 上可積分である．\end{thm}
 \begin{proof} 境界の開矩形有限被覆 $O$ の総体積を任意に小さくする．境界の閉有界性と有限被覆性により，境界を含み閉包が $O$ 内にある開矩形の有限和 $O'$ を選べる．$K=\overline E\setminus O'$ は閉有界で $E$ に含まれるから $f|_K$ は一様連続である．格子を十分細かくして $O'$ と交わる小矩形を全て $O$ 内に収める．それらの総体積は小さく，零延長の振幅は $2\sup_E|f|$ 以下である．他の小矩形は境界を避けるため全体が $E$ の内側または外側にあり，内側のものは $K$ に含まれるので一様連続性を用いて振幅を小さくできる．Darboux条件より結論を得る．
 
-誤差の大きさを定量的に書く．$|f|\le M$，全体を含む閉矩形を $Q$ とし，$O$ の体積の総和を $\delta$ 未満にする．$O'$ と交わる小矩形の寄与は $2M\delta$ 以下である．それ以外では $K$ 上の一様連続性から振幅を任意の $\eta>0$ 以下にできるので，零延長の上下和の差は $2M\delta+\eta|Q|$ 以下となる．先に $\delta$，次に $\eta$ を選べば判定条件が成立する．
+誤差の大きさを定量的に書く．実数 $M\ge0$ に対して $|f|\le M$，全体を含む閉矩形を $Q$ とし，$O$ の体積の総和を $\delta$ 未満にする．$O'$ と交わる小矩形の寄与は $2M\delta$ 以下である．それ以外では $K$ 上の一様連続性から振幅を任意の $\eta>0$ 以下にできるので，零延長の上下和の差は $2M\delta+\eta|Q|$ 以下となる．先に $\delta$，次に $\eta$ を選べば判定条件が成立する．
 \end{proof}
 \begin{worked}[有界連続グラフの零体積] 閉矩形 $Q\subset\R^{n-1}$ 上の連続関数 $g$ のグラフは $\R^n$ のJordan零集合であることを示せ．\end{worked}
-\begin{sol} $g$ は一様連続．$Q$ を十分細かい矩形に分割し各小矩形 $J$ 上のグラフを $J\times[\inf_Jg-\eta,\sup_Jg+\eta]$ で覆う．総体積は $(\max_J\osc_Jg+2\eta)|Q|$ 以下であり，任意に小さくできる．\end{sol}
+\begin{sol} $g$ は一様連続．任意の正の実数 $\eta$ に対し $Q$ を十分細かい矩形に分割し各小矩形 $J$ 上のグラフを $J\times[\inf_Jg-\eta,\sup_Jg+\eta]$ で覆う．総体積は $(\max_J\osc_Jg+2\eta)|Q|$ 以下であり，任意に小さくできる．\end{sol}
 \begin{problem}[境界と閉包] 有界な集合 $A,B$ について $\partial(A\cup B)\subset\partial A\cup\partial B$ を示せ．\end{problem}
 \begin{problem}[非可測集合] $[0,1]^n\cap\Q^n$ がJordan可測でないことを示せ．\end{problem}
 
@@ -616,7 +616,7 @@ Jordan零集合 $N$ の閉包も零集合であり，$\partial N\subset\overline
 \begin{pr}[二つのグラフに挟まれた領域]\label{between} 閉矩形 $Q\subset\R^n$ 上の連続関数 $u\le v$ に対し $E=\{(x,t):x\in Q,\ u(x)\le t\le v(x)\}$ はJordan可測である．$E$ 上の連続関数 $f$ に対し
 \[\int_E f=\int_Q\left(\int_{u(x)}^{v(x)}f(x,t)\dd t\right)\dd x.\]
 \end{pr}
-\begin{proof} $E$ は閉有界であり，境界は二つのグラフと $\partial Q\times[-M,M]$ ($M$ は十分大きい) の和に含まれる．前回のグラフの例題および命題\ref{nullproperties}により境界はJordan零集合である．切片は閉区間（退化区間も零体積として扱う）であるから系\ref{fubinijordan}による．\end{proof}
+\begin{proof} $E$ は閉有界であり，境界は二つのグラフと $\partial Q\times[-M,M]$ （実数 $M>0$ は $|u|,|v|\le M$ を満たすもの） の和に含まれる．前回のグラフの例題および命題\ref{nullproperties}により境界はJordan零集合である．切片は閉区間（退化区間も零体積として扱う）であるから系\ref{fubinijordan}による．\end{proof}
 \begin{center}
 \begin{tikzpicture}[x=2cm,y=1.8cm]
 \draw[->] (-.1,0)--(2.3,0) node[right]{$x$};\draw[->] (0,-.1)--(0,1.65) node[above]{$y$};\fill[gray!20] (.25,.25) -- plot[domain=.25:1.8] (\x,{.15+.28*\x}) -- (1.8,{1.35-.13*1.8*1.8}) -- plot[domain=1.8:.25] (\x,{1.35-.13*\x*\x}) -- cycle;
@@ -655,7 +655,7 @@ Jordan零集合 $N$ の閉包も零集合であり，$\partial N\subset\overline
 変数変換の証明には微分の近似誤差だけでなく，近似された領域の体積を制御する必要がある．ここではJordan体積と線形写像の関係を先に確立する．
 \begin{df}[Jacobi行列式と微分同相] $f:U\subset\R^n\to\R^n$ が微分可能なとき $J_f^{\det}(x)=\det Df(x)$ をJacobi行列式と呼ぶ．開集合 $U,V$ の間の全単射で，自身と逆写像がともに $C^1$ 級であるものを $C^1$ 級微分同相という．\end{df}
 \begin{pr}[Jordan零集合のLipschitz像]\label{nullimage} $E\subset\R^n$ がJordan零集合であり，$f:E\to\R^n$ がLipschitz連続なら $f(E)$ もJordan零集合である．さらに $f$ が $C^1$ 級で $E$ の閉包が定義域内にある場合にも同じ結論が成立する．\end{pr}
-\begin{proof} $E$ を一辺 $s_i$ の有限個の立方体で覆い，$\sum_i s_i^n$ を任意に小さくする（命題\ref{nullproperties}）．各立方体と $E$ の交わりから一点 $x_i$ を選ぶと，その像は $f(x_i)$ を中心とする半径 $L\sqrt n s_i$ の球に含まれる．一辺 $2L\sqrt n s_i$ の立方体で覆えば総体積は $(2L\sqrt n)^n\sum_i s_i^n$ 以下である（$L=0$ なら像は高々一点）．後半では閉包を有限個の，閉球が定義域内にある開球で覆う（定理\ref{cover}）．各閉球上で全微分は有界であり，系\ref{lipschitz}でLipschitz連続だから有限和により従う．\end{proof}
+\begin{proof} Lipschitz 定数を $L\ge0$ とする．$E$ を一辺 $s_i$ の有限個の立方体で覆い，$\sum_i s_i^n$ を任意に小さくする（命題\ref{nullproperties}）．各立方体と $E$ の交わりから一点 $x_i$ を選ぶと，その像は $f(x_i)$ を中心とする半径 $L\sqrt n s_i$ の球に含まれる．一辺 $2L\sqrt n s_i$ の立方体で覆えば総体積は $(2L\sqrt n)^n\sum_i s_i^n$ 以下である（$L=0$ なら像は高々一点）．後半では閉包を有限個の，閉球が定義域内にある開球で覆う（定理\ref{cover}）．各閉球上で全微分は有界であり，系\ref{lipschitz}でLipschitz連続だから有限和により従う．\end{proof}
 \begin{cor}[微分同相によるJordan可測性の保存]\label{jordanimage} 開集合 $U,V\subset\R^n$ をとる．$f:U\to V$ を $C^1$ 級微分同相とし，$E$ をJordan可測で $\overline E\subset U$ を満たす集合とする．$f(E)$ はJordan可測である．\end{cor}
 \begin{proof} $f(\overline E)$ は閉有界（定理\ref{compactcont}）で $V$ に含まれる．$f$ と逆写像の連続性および開集合の逆像の性質から $\partial f(E)=f(\partial E)$ となる．実際，閉包は両向きの連続性で対応し，内部は両向きの開性で対応する．$V$ 内に閉包があるので $\R^n$ での境界と相対境界は一致する．定理\ref{jordan}，命題\ref{nullimage}を適用する．\end{proof}
 \begin{thm}[線形写像とJordan体積]\label{linearvolume} 可逆な線形写像 $A:\R^n\to\R^n$ とJordan可測集合 $E$ に対し
@@ -663,7 +663,7 @@ Jordan零集合 $N$ の閉包も零集合であり，$\partial N\subset\overline
 特に平行体のJordan体積は線形代数学 I 定理15.6で得た幾何学的体積に一致する．\end{thm}
 \begin{proof} まず閉矩形 $Q$ の像について示す．Gauss消去法（線形代数学 I 定理4.5）により $A$ は行の交換，非零倍，他の行の倍の加算に対応する基本行列の積である．これらが平行体に作用すると再び平行体である．平行体は有限個の一次不等式で定義され，境界は有限個の超平面に含まれるからJordan可測である．各超平面は非零係数のある座標について解いて有界部分をグラフで覆えば零集合となる（第11回の例題）．
 座標の交換は矩形分割を交換するので体積を保存する．一座標の $c$ 倍は，その座標に平行な切片の長さを $|c|$ 倍する．一座標に他の座標の $c$ 倍を加える操作は，残りの座標を固定した切片を平行移動するので長さを保存する．平行体の各切片は閉区間または空集合である．系\ref{fubinijordan}を指示関数に適用すれば，体積の倍率は順に $1,|c|,1$ である．これらは基本行列の行列式の絶対値に等しい（線形代数学 I 第14回）．積公式（線形代数学 I 定理14.1）により矩形の主張が従う．
-一般の $E$ について，Darboux条件により内側・外側の有限個の格子小矩形の和 $E_-\subset E\subset E_+$ を選び $\vol(E_+)-\vol(E_-)<\varepsilon$ とできる．内側は全体が $E$ に含まれる小矩形，外側は $E$ と交わる小矩形の和である．各矩形の像の重複は境界の像に限られ，命題\ref{nullimage}により零集合である．系\ref{jordanimage}で各像は可測であり，有限加法性を使うと
+一般の $E$ と任意の正の実数 $\varepsilon$ について，Darboux条件により内側・外側の有限個の格子小矩形の和 $E_-\subset E\subset E_+$ を選び $\vol(E_+)-\vol(E_-)<\varepsilon$ とできる．内側は全体が $E$ に含まれる小矩形，外側は $E$ と交わる小矩形の和である．各矩形の像の重複は境界の像に限られ，命題\ref{nullimage}により零集合である．系\ref{jordanimage}で各像は可測であり，有限加法性を使うと
 \[|\det A|\vol(E_-)\le\vol(AE)\le|\det A|\vol(E_+).\]
 $\varepsilon$ を任意に小さくして結論を得る．
 
@@ -671,7 +671,7 @@ $\varepsilon$ を任意に小さくして結論を得る．
 \begin{pr}[局所線形近似による上からの体積評価]\label{localvol} 開集合 $U,V\subset\R^n$ と実数 $\eta\ge0$ をとる．$f:U\to V$ を $C^1$ 級微分同相とし，閉立方体 $Q\subset U$ の一辺を $s$，中心を $a$，$A=Df(a)$ とする．$Q$ 上で $\opnorm{A^{-1}Df(x)-I}\le\eta$ なら
 \[\vol(f(Q))\le |\det A|(1+\sqrt n\eta)^n |Q|.\]
 \end{pr}
-\begin{proof} $g(x)=A^{-1}(f(x)-f(a))$ とおけば $g(a)=0$ であり，定理\ref{mvvec}を $g(x)-(x-a)$ に適用すると $\norm{g(x)-(x-a)}\le\eta\norm{x-a}\le\eta\sqrt n s/2$．従って $g(Q)$ は中心0，一辺 $(1+\sqrt n\eta)s$ の立方体に含まれる．系\ref{jordanimage}および定理\ref{linearvolume}から主張を得る．平行移動が体積を保存することは分割を平行移動すれば従う．
+\begin{proof} 写像 $g:U\to\R^n$ を $g(x)=A^{-1}(f(x)-f(a))$ とおけば $g(a)=0$ であり，定理\ref{mvvec}を $g(x)-(x-a)$ に適用すると $\norm{g(x)-(x-a)}\le\eta\norm{x-a}\le\eta\sqrt n s/2$．従って $g(Q)$ は中心0，一辺 $(1+\sqrt n\eta)s$ の立方体に含まれる．系\ref{jordanimage}および定理\ref{linearvolume}から主張を得る．平行移動が体積を保存することは分割を平行移動すれば従う．
 
 この評価で必要な正規化は像の各座標の誤差を一様に制御するためのものである．各 $x\in Q$ に対して
 \[
@@ -707,12 +707,12 @@ $\varepsilon$ を任意に小さくして結論を得る．
 \[\vol(f(E))\ge\sum_{Q\subset E}(\inf_Q |\det Df|)|Q|.\]
 右辺は同じRiemann和の議論で $\int_E |\det Df|$ に収束する．上下の評価を合わせる．
 
-上からの評価の極限において，境界に交わる立方体の総体積を $b_s$ と書くと $b_s\to0$ である．$|\det Df|$ の上界を $M$ とし，内側の立方体上の最大振幅を $\omega_s$ とすれば一様連続性により $\omega_s\to0$ である．従って内側の和と積分との差は $\omega_s$ と全体の有界な体積の積以下であり，境界に由来する差は高々 $2Mb_s$ である．下からの評価に現れる下限の和にも同じ評価を適用できる．
+上からの評価の極限において，一辺 $s>0$ の格子で境界に交わる立方体の総体積を $b_s$ と書くと $b_s\to0$ である．$|\det Df|$ の上界を $M$ とし，内側の立方体上の最大振幅を $\omega_s$ とすれば一様連続性により $\omega_s\to0$ である．従って内側の和と積分との差は $\omega_s$ と全体の有界な体積の積以下であり，境界に由来する差は高々 $2Mb_s$ である．下からの評価に現れる下限の和にも同じ評価を適用できる．
 \end{proof}
 \begin{thm}[変数変換公式]\label{change} 定理\ref{volumeformula}の仮定のもとで $h:f(E)\to\R$ が有界連続ならば
 \[\int_{f(E)} h(y)\dd y=\int_E h(f(x))|\det Df(x)|\dd x.\]
 \end{thm}
-\begin{proof} まず $E$ が閉である場合を考える．格子小立方体による $E$ の有限分割を $E_i=E\cap Q_i$ とする．各 $E_i$ はJordan可測で，重複は零集合である．像も同様である（命題\ref{nullimage}，系\ref{jordanimage}）．空でない各 $E_i$ から $x_i$ を選ぶ．$h\circ f$ は閉有界な $E$ 上で一様連続なので，各 $E_i$ で $|h(f(x))-h(f(x_i))|\le\varepsilon$ となるよう格子を細かくする．体積公式より
+\begin{proof} まず $E$ が閉である場合を考える．格子小立方体による $E$ の有限分割を $E_i=E\cap Q_i$ とする．各 $E_i$ はJordan可測で，重複は零集合である．像も同様である（命題\ref{nullimage}，系\ref{jordanimage}）．空でない各 $E_i$ から $x_i\in E_i$ を選ぶ．任意の正の実数 $\varepsilon$ を固定する．$h\circ f$ は閉有界な $E$ 上で一様連続なので，各 $E_i$ で $|h(f(x))-h(f(x_i))|\le\varepsilon$ となるよう格子を細かくする．体積公式より
 \[\sum_i h(f(x_i))\vol(f(E_i))=\sum_i h(f(x_i))\int_{E_i}|\det Df|.\]
 左辺は $\int_{f(E)}h$ と高々 $\varepsilon\vol(f(E))$ だけ異なり，右辺は $\int_E h(f(x))|\det Df|$ と高々 $\varepsilon\int_E |\det Df|$ だけ異なる．よって等式を得る．
 一般の $E$ では，境界を総体積が任意に小さい有限個の開矩形の和 $O$ で覆う．$K=\overline E\setminus O$ は閉有界なJordan可測集合で $E$ に含まれる．$E\setminus K$ はJordan可測で体積が $\varepsilon$ 以下である．$|\det Df|\le M$ とすると体積公式により $\vol(f(E\setminus K))\le M\varepsilon$ である．$h$ は有界なので $K$ 上の等式と $E$ 上の両積分との差を任意に小さくできる．各積分の存在は定理\ref{jordancont}による．\end{proof}
@@ -739,7 +739,7 @@ $0<r<\infty,0<\theta<2\pi$ 上では単射かつ全微分可逆なので系\ref{
 \end{cor}
 \begin{proof} 命題\ref{diskpolar}において $h(x,y)=u(\sqrt{x^2+y^2})$ とおく．$u=1$ の場合は面積公式となる．\end{proof}
 \begin{thm}[Gauss積分]\label{gaussian} 広義積分 $\int_{-\infty}^\infty e^{-x^2}\dd x$ は収束し，値は $\sqrt\pi$ である．ここで $e^t=\exp(t)$ とする．\end{thm}
-\begin{proof} $x\ge1$ では $e^{-x^2}\le e^{-x}$ である．第3回の比較判定と指数関数の微分公式により両端の広義積分が収束する．$I_R=\int_{-R}^R e^{-x^2}\dd x$ とおくと定理\ref{fubini}より
+\begin{proof} $x\ge1$ では $e^{-x^2}\le e^{-x}$ である．第3回の比較判定と指数関数の微分公式により両端の広義積分が収束する．各実数 $R>0$ に対して $I_R=\int_{-R}^R e^{-x^2}\dd x$ とおくと定理\ref{fubini}より
 \[I_R^2=\int_{[-R,R]^2}e^{-x^2-y^2}\dd(x,y).\]
 $D_R\subset[-R,R]^2\subset D_{\sqrt2 R}$ であり，非負関数の積分は順序を保存する．系\ref{radial}と基本定理 II から
 \[\int_{D_R}e^{-x^2-y^2}\dd(x,y)=2\pi\int_0^R e^{-r^2}r\dd r=\pi(1-e^{-R^2}).\]
@@ -753,7 +753,7 @@ $D_R\subset[-R,R]^2\subset D_{\sqrt2 R}$ であり，非負関数の積分は順
 \end{tikzpicture}
 \end{center}
 \begin{worked}[球の体積] 実数 $R>0$ とする．半径 $R$ の三次元球の体積を求めよ．\end{worked}
-\begin{sol} 球面は上下二つの連続グラフであり，これらは閉矩形上の連続関数
+\begin{sol} 閉球 $B_R=\{(x,y,z)\in\R^3:x^2+y^2+z^2\le R^2\}$ の球面は上下二つの連続グラフであり，これらは閉矩形上の連続関数
 \[\pm\sqrt{\max(0,R^2-x^2-y^2)}\]
 のグラフに含まれるためJordan零集合である．高さ $z$ の切片は半径 $\sqrt{R^2-z^2}$ の円板であるから系\ref{fubinijordan}と系\ref{radial}により
 \[\vol(B_R)=\int_{-R}^R\pi(R^2-z^2)\dd z=\frac{4\pi}3R^3.\]
