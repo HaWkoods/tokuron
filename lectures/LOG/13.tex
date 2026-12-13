@@ -81,3 +81,8 @@ $\bot$ の場合，左辺は偽であり，$\bot\notin S$ だから右辺も偽�
 \statement{問}{}$S$ が $f(c)=d$ と $P(f(c))$ を含むとき，$\mathcal M_S\models P(d)$ を定義から確認せよ．
 \statement{問}{}閉項 $s,t$ について $s=t\notin S$ なら $\mathcal M_S\models\neg(s=t)$ を示せ．
 \statement{問}{}極大無矛盾性だけでは全称文の所属判定の逆方向を導く際にどの部分が欠けるか説明せよ．
+
+\statement{命題}{（閉項の定数による表示）}証人性を定数によって満たす極大無矛盾理論 $S$ に対し，任意の閉項 $t$ はある定数 $c$ と $S$ の下で等しい．すなわち $t=c\in S$ となる $c$ が存在する．
+\proofhead $=I$ により $S\vdash t=t$．新変数 $x$ を用いた存在導入から $S\vdash\exists x(t=x)$ となる．証人公理と含意除去から $S\vdash t=c$ を得て，導出閉性により $t=c\in S$．従って項モデルの領域の全元は定数の類でも表せる．閉項の類を用いる本稿の構成と，定数の類を用いる参考文献の構成との対応がこれで明確になる．\proofend
+\statement{例題}{（全称文の反例の構成）}$S$ を第13回冒頭の仮定を満たす理論とし，$\forall x P(x)\notin S$ とする．
+\solutionhead 極大無矛盾性から $\neg\forall x P(x)\in S$．量化子の否定と証人性によってある定数 $c$ で $\neg P(c)\in S$ となる．従って $P(c)\notin S$ であり，項モデルの関係記号の定義から $[c]\notin P^{\mathcal M_S}$ である．これは $\mathcal M_S\not\models\forall xP(x)$ の具体的な反例である．ここで極大無矛盾性は否定の所属を，証人性は反例を表す項の存在を保証する．一般の式の場合も真理補題の帰納法は同じ役割分担を持つ．\proofend
