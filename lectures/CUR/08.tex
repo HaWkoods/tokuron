@@ -1,17 +1,17 @@
 \lecture{第一基本形式}
 接ベクトルの長さを計るために周囲のEuclid内積を接平面に制限する．
-\statement{定義}{（第一基本形式）} $I_p(\xi,\eta)=\langle\xi,\eta\rangle$（$\xi,\eta\in T_pS$）とする．局所座標において
+\statement{定義}{（第一基本形式）} 正則曲面 $S\subset\mathbb R^3$ の局所座標 $X:U\to S$（$U\subset\mathbb R^2$ は開集合） と点 $p=X(u,v)$（$(u,v)\in U$）をとる．$I_p(\xi,\eta)=\langle\xi,\eta\rangle$（$\xi,\eta\in T_pS$）とする．局所座標において
 \[
  G=\begin{pmatrix}E&F\\F&H\end{pmatrix},\quad
  E=\langle X_u,X_u\rangle,\quad F=\langle X_u,X_v\rangle,\quad H=\langle X_v,X_v\rangle
 \]
 と書く．慣用的な第三係数 $G$ と行列との混同を避けるため第三係数を $H$ とする．
-\statement{命題}{（正定値性と変換則）} $G$ は正定値であり $EH-F^2=|X_u\times X_v|^2>0$．$Y=X\circ\phi$ なら $G_Y=D\phi^t(G_X\circ\phi)D\phi$．
+\statement{命題}{（正定値性と変換則）} 正則曲面 $S\subset\mathbb R^3$ の局所座標 $X:U\to S$（$U\subset\mathbb R^2$ は開集合） の第一基本形式の行列を $G$ とする．$G$ は正定値であり $EH-F^2=|X_u\times X_v|^2>0$．$Y=X\circ\phi$ なら $G_Y=D\phi^t(G_X\circ\phi)D\phi$．
 \proofhead $a^tGa=|DXa|^2>0$（$a\ne0$）は階数条件による．行列式の式は外積のノルム公式である．変換則は $DY=DXD\phi$ を $G_Y=DY^tDY$ に代入して得る．\proofend
-\statement{定義}{（局所等長写像）} 曲面の開部分間の滑らかな微分同相 $f$ が各点で $I_{f(p)}(Df\,\xi,Df\,\eta)=I_p(\xi,\eta)$ を満たすとき等長写像という．微分は座標で定め，連鎖律により接空間の写像として座標によらない．
+\statement{定義}{（局所等長写像）} 正則曲面 $S,S'$ の相対開集合 $W\subset S,W'\subset S'$ の間の滑らかな微分同相 $f:W\to W'$ が各点で $I_{f(p)}(Df\,\xi,Df\,\eta)=I_p(\xi,\eta)$ を満たすとき等長写像という．微分は座標で定め，連鎖律により接空間の写像として座標によらない．
 \statement{例題}{（円柱の展開）} $X(u,v)=(r\cos(u/r),r\sin(u/r),v)$ では $E=H=1,F=0$．幅 $2\pi r$ 未満の開帯に制限すれば，平面の帯と円柱の対応部分との等長写像を得る．周囲空間における直線性は保存されないが，曲面内の長さと角度は保存される．
 \statement{例}{} 球面の座標 $X(\theta,\varphi)=r(\sin\theta\cos\varphi,\sin\theta\sin\varphi,\cos\theta)$ では $G=\operatorname{diag}(r^2,r^2\sin^2\theta)$．$0<\theta<\pi$ とし，$\varphi$ の範囲を長さ $2\pi$ 未満に制限する．
-\statement{命題}{（曲面間の微分と計量行列）} 曲面間の微分同相 $f$ が座標 $X,Y$ の下で $\psi=Y^{-1}\circ f\circ X$ と表されるとする．$f$ が局所等長写像であるための必要十分条件は
+\statement{命題}{（曲面間の微分と計量行列）} 正則曲面 $S,S'$ の開部分間の微分同相 $f$ が座標 $X,Y$ の下で $\psi=Y^{-1}\circ f\circ X$ と表されるとする．$f$ が局所等長写像であるための必要十分条件は
 \[
  G_X(q)=D\psi(q)^tG_Y(\psi(q))D\psi(q)
 \]
@@ -31,7 +31,7 @@
  X_v=\frac{2}{d^2}(-2uv,d-2v^2,2v).
 \]
 内積を展開すると $|X_u|^2=|X_v|^2=4/d^2$，$\langle X_u,X_v\rangle=0$ である．従って $G=(4/d^2)I_2$．この座標ではすべての方向の長さが同じ倍率 $2/d$ で変化する．よって角度は保存されるが一般に長さは保存されない．
-\statement{命題}{（計量からの面積密度）} 座標接ベクトルが生成する平行四辺形の面積は $\sqrt{EH-F^2}$ である．直交座標では $\sqrt{EH}$ となる．
+\statement{命題}{（計量からの面積密度）} 正則曲面 $S\subset\mathbb R^3$ の局所座標 $X:U\to S$（$U\subset\mathbb R^2$ は開集合） の第一基本形式の係数を $E,F,H$ とする．座標接ベクトルが生成する平行四辺形の面積は $\sqrt{EH-F^2}$ である．直交座標では $\sqrt{EH}$ となる．
 \proofhead 面積は $|X_u|$ と，$X_v$ の $X_u$ に垂直な成分のノルムとの積である．線形代数学 I「直交射影」により後者の二乗は $H-F^2/E$ であるから，積の二乗は $EH-F^2$．この量は座標が直交していなくても正である．\proofend
 この面積密度を積分することにより次回の面積の定義が得られる．
 \statement{例題}{（回転面の第一基本形式）} $\rho(u)>0$，$\rho'(u)^2+z'(u)^2>0$ を満たす母線から
@@ -49,7 +49,7 @@
  I=du^2+\rho(u)^2\,dv^2
 \]
 という特に簡単な形を得る．ここで $du^2$ 等の記号は接ベクトル $(a,b)$ に対する二次形式 $a^2+\rho^2b^2$ を表す．後続の面積，曲率，測地線の計算に用いる．
-\statement{命題}{（計量と勾配の座標表示）} 第7回の勾配について $f\circ X=\widetilde f$ とする．$a$ を勾配の座標成分とすると
+\statement{命題}{（計量と勾配の座標表示）} 正則曲面 $S\subset\mathbb R^3$ 上の滑らかな関数 $f:S\to\mathbb R$ と局所座標 $X:U\to S$ をとる．第7回の勾配について $f\circ X=\widetilde f$ とする．$a$ を勾配の座標成分とすると
 \[
  a=G^{-1}
   \begin{pmatrix}\partial_u\widetilde f\\ \partial_v\widetilde f\end{pmatrix},
@@ -58,7 +58,7 @@
  (D\widetilde f)G^{-1}(D\widetilde f)^t.
 \]
 \proofhead 任意の座標ベクトル $b$ について $a^tGb=D\widetilde f\,b$ であるから $Ga=(D\widetilde f)^t$．正定値性により $G$ は可逆である．ノルムの式は $a^tGa$ に代入して得る．\proofend
-\statement{命題}{（計量の局所比較）} 座標定義域のコンパクト部分 $C$ 上である定数 $0<m\le M<\infty$ が存在し，
+\statement{命題}{（計量の局所比較）} 正則曲面 $S\subset\mathbb R^3$ の局所座標 $X:U\to S$（$U\subset\mathbb R^2$ は開集合） の第一基本形式の行列を $G$ とする．座標定義域のコンパクト部分 $C$ 上である定数 $0<m\le M<\infty$ が存在し，
 \[
  m|a|^2\le a^tG(q)a\le M|a|^2
        \quad(q\in C,\ a\in\mathbb R^2)
