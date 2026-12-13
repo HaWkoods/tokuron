@@ -1,0 +1,35 @@
+name: Semester 5 published PDF audit
+on:
+  push:
+    branches: [audit/semester5-2026-12-13]
+    paths: ['.github/workflows/audit-semester5-pdf.yml']
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - name: Inspect published bytes without recompiling
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends poppler-utils
+          mkdir -p audit
+          for id in GAL NT FA1 CX2 MAN2 AT1 PDE1 PRO2 NUM LOG COMM CAT1; do
+            f=docs/pdf-revised/$id.pdf
+            mkdir -p audit/$id
+            cp "$f" audit/$id/
+            git hash-object "$f" > audit/$id/blob.txt
+            pdfinfo "$f" > audit/$id/pdfinfo.txt
+            pdffonts "$f" > audit/$id/fonts.txt
+            pdftotext -layout "$f" audit/$id/text.txt
+            printf '%s ' "$id"
+            grep -E '^Pages:|^Page size:' audit/$id/pdfinfo.txt | tr '\n' ' '
+            printf '\n'
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: semester5-published-pdf-audit
+          path: audit/
+          if-no-files-found: error
