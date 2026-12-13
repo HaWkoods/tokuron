@@ -132,3 +132,18 @@ $n\to\infty$ の後 $\varepsilon\downarrow0$ とすれば残差総和が0へ収�
 \statement{問}{}独立な中心化変数 $Y_{n,j}$ について $\sum_j\E Y_{n,j}^2\to1$，かつ全ての $j$ に対し $|Y_{n,j}|\le c_n$ a.s. で $c_n\to0$ なら，行和が標準正規分布に分布収束することを示せ．
 
 以上で，測度としての確率から独立性・条件付き期待値・各種収束を経て，大数法則と中心極限定理に到達した．条件付き期待値は確率過程論のmartingaleやMarkov過程の基礎となり，極限定理は数理統計学 II における推定量の漸近理論へつながる．
+
+\statement{例題}{（小さい最大分散だけでは不十分）}各行で独立なBernoulli$(1/n)$ 変数 $B_{n,j}$ ($1\le j\le n$) を取り，$Y_{n,j}=B_{n,j}-1/n$ とする．
+\solutionhead $\sum_j\E Y_{n,j}^2=1-1/n\to1$，$\max_j\E Y_{n,j}^2=(1-1/n)/n\to0$ である．しかし $0<\eta<1/2$ とすると十分大きい $n$ で
+\[
+ L_n(\eta)=n\frac1n(1-1/n)^2\longrightarrow1.
+\]
+第15回のPoisson極限の例題から $\sum_jY_{n,j}\xrightarrow{d}\operatorname{Poisson}(1)-1$ であり，標準正規分布には収束しない．稀な大きい寄与を排除するLindeberg条件は，最大分散の消失だけより強い．\proofend
+\statement{例題}{（Lyapunov条件を用いる重み付き和）}独立な公平な符号変数 $\varepsilon_j$ に対し $Y_{n,j}=j\varepsilon_j/\sqrt{\sum_{k=1}^nk^2}$ とする．
+\solutionhead 分散の和は1である．$\sum_{k=1}^nk^2=n(n+1)(2n+1)/6$ および $\sum_{j=1}^n j^4\le n^5$ から
+\[
+ \sum_j\E|Y_{n,j}|^4\le
+ \frac{n^5}{(n^3/3)^2}=\frac9n\longrightarrow0.
+\]
+従って $\delta=2$ のLyapunov条件が成立し，標準化された重み付き和は標準正規分布へ分布収束する．\proofend
+\statement{問}{（正規極限とPoisson極限）}各行のBernoulli成功確率 $p_n$ が $p_n\to0$ を満たす場合，$np_n\to\infty$ なら分散で標準化した和が正規極限を持つことを示せ．$np_n\to1$ の場合と比較せよ．
