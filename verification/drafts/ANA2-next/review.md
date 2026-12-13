@@ -15,3 +15,8 @@
   - MeasureTheory/Measure/Lebesgue/EqHaar.lean f000b412219f4ec3fc019e3138593a22b8d66a7c L113–120（addHaarMeasure_eq_volume_pi）。MeasureTheory/Function/Jacobian.lean d4d3a3fa06202404b74c37ee0ded0c61dbfb1799 L801–,898–,928–,1033–（像測度とJacobian積分の比較）。Haar測度や一般の微分可能写像を先行知識にせずCAL2の微分同相体積公式を使用。
   - MeasureTheory/Integral/Bochner/Basic.lean f5eb148eafc025f23af275ae0798e06756994fb8 L238–247,981–（integral_add、norm_integral_le_integral_norm）。MeasureTheory/VectorMeasure/Basic.lean 256f0ee38a6c7b3f4af7abd715a0d0ba4f740e2f L49–78（可算加法性と外延性）。複素測度の全変動・極分解の専用形式化は未照合。Lusin専用の試行パスは404、参考書・独立した数学的論証で補う。
 - development.lean は3件の未実行の補助的宣言。Lean/lakeはローカルPATHに存在しない。新規全項目のLean対応・公理監査・独立査読は未完。旧正式台帳・公開PDFは変更しない。組版は候補専用Actionsで試行する。
+
+## 2026-12-13 Borel集合・Borel測度の定義補完
+- 定義1.6にBorel σ代数の元をBorel集合と呼ぶ旨，定義2.3の末尾に位相空間のBorel σ代数上の測度をBorel測度と呼ぶ旨を追加。既存263 ID・番号・定理・証明を維持。知識台帳の該当本文と全関連source blobを同期。原稿blob ded7cd15a9078d885235b005c7811cbccf04cce0 / a0e8492d0f5ab21a0e474e122deaa9bd20ce8c50。
+- Google Drive提供 Bogachev, Measure Theory, Vol. I 定義1.2.10・1.3.6の本文を確認。Mathlib固定版 fc4f59e577feb1a4956671bc04ac18aaaf8cd842 の borel, BorelSpace（Constructions/BorelSpace/Basic.lean）および Measure（Measure/MeasureSpaceDef.lean）の定義を照合。Mathlibでは外測度として全ての集合に値を拡張するが可測集合上で可算加法的であり，本稿ではBorel σ代数上の測度を指す。局所有限性・正則性はBorel測度の定義には要求しない。
+- 新規定理はない。Lean実行・独立査読・新PDFの検査は未完。既公開PDFおよび過去の検査記録は保持。候補専用Actionsの起動対象。

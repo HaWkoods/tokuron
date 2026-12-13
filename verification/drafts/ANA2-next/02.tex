@@ -9,7 +9,7 @@
 \[
 \mu\left(\bigsqcup_{n=1}^\infty A_n\right)=\sum_{n=1}^\infty\mu(A_n)
 \]
-を満たすとき測度という．$(X,\A,\mu)$ を測度空間という．$\mu(X)<\infty$ なら有限測度，$\mu(X)=1$ なら確率測度という．有限測度の可測集合の可算和で $X$ が覆われるとき $\sigma$ 有限という．
+を満たすとき測度という．$(X,\A,\mu)$ を測度空間という．$\mu(X)<\infty$ なら有限測度，$\mu(X)=1$ なら確率測度という．有限測度の可測集合の可算和で $X$ が覆われるとき $\sigma$ 有限という． 位相空間 $X$ に対して，可測空間 $(X,\B(X))$ 上の測度を $X$ 上の Borel 測度という．
 \st{例題}{点質量と数え上げ} $x\in X$ に対し $\delta_x(A)=\ind_A(x)$ は測度である．互いに素な集合列のうち高々一つだけが $x$ を含むためである．任意の集合 $X$ に対し $c(A)=|A|$（無限の場合 $\infty$）も $\Pp(X)$ 上の測度である．これは $X$ が可算の場合に限り $\sigma$ 有限である．
 \st{命題}{基本性質} $A\subset B$ なら $\mu(A)\le\mu(B)$．また可測集合列に対し $\mu(\bigcup A_n)\le\sum\mu(A_n)$．
 \proofhead $B=A\sqcup(B\setminus A)$ と分解する．次に $B_n=A_n\setminus\bigcup_{k<n}A_k$ とおけば $\bigcup A_n=\bigsqcup B_n$，$B_n\subset A_n$ であるから可算加法性と単調性を使う．\proofend
