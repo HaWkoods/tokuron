@@ -1,6 +1,6 @@
 \lecture{Lebesgue測度と正則性}
-\st{定義}{Lebesgue測度} $F(t)=t$ に対する Stieltjes 測度を $\lambda_B$ とする．その完備化を $\lambda$ といい，定義域を Lebesgue 可測集合族 $\mathcal L$ と書く．
-\st{命題}{区間と平行移動} $\lambda_B$ は有界区間の端点の開閉によらず長さ $b-a$ を与える．任意の $t\in\R$ について $A\in\mathcal L\Rightarrow A+t\in\mathcal L$，$\lambda(A+t)=\lambda(A)$．
+\st{定義}{Lebesgue測度} 恒等関数 $F:\R\to\R$，$F(t)=t$ に対する Stieltjes 測度を $\lambda_B$ とする．その完備化を $\lambda$ といい，定義域を Lebesgue 可測集合族 $\mathcal L$ と書く．
+\st{命題}{区間と平行移動} $\lambda_B$ は実数 $a<b$ を端点とする有界区間の端点の開閉によらず長さ $b-a$ を与える．任意の $t\in\R$ について $A\in\mathcal L\Rightarrow A+t\in\mathcal L$，$\lambda(A+t)=\lambda(A)$．
 \proofhead 点集合の測度は前回の原子の公式から0．Borel集合について $A\mapsto\lambda_B(A+t)$ は測度であり半開区間上で $\lambda_B$ と一致する．一意性によって全 Borel 集合上で一致する．完備化の表示 $A\triangle B\subset N$ を平行移動すると $N+t$ も Borel 零集合なので結論が従う．\proofend
 \st{命題}{区間被覆による外測度} 任意の $E\subset\R$ について
 \[
@@ -8,7 +8,7 @@
 \]
 は $\lambda_B$ から第3回の方法で作る外測度と一致する．
 \proofhead 右辺の外測度を $m^*$ とする．可測被覆の定義と劣加法性により $\lambda_B^*\le m^*$．一方半開区間の被覆で定義した外測度は第4回の $F(t)=t$ の拡張に等しい．具体的には各 $X_j$ で前測度の被覆下限が $\lambda_B$ に一致し，任意の有限測度 Borel 集合 $B$ を $X_j$ に分割すれば，半開区間の可算被覆で総長 $\lambda_B(B)+\eps$ 以下のものを得られる．各区間の右端を $\eps 2^{-n}$ だけ広げて開区間に置き換える．従って $m^*(B)\le\lambda_B(B)$．任意の $E$ の Borel 被覆について下限を取れば逆向きを得る．\proofend
-\st{定理}{正則性} $A\in\mathcal L$ に対して
+\st{定理}{正則性} 実直線上の Lebesgue 可測集合 $A\in\mathcal L$ と Lebesgue 測度 $\lambda$ に対して
 \[
  \lambda(A)=\inf_{U\supset A,\ U\text{ 開}}\lambda(U).
 \]
@@ -22,7 +22,7 @@ $\lambda(A)<\infty$ なら $\lambda(A)=\sup_{K\subset A,\ K\text{ コンパク�
 \st{命題}{開集合の区間分解} 実直線の開集合 $U$ は互いに素な開区間（無限区間も許す）の高々可算和である．従ってその測度は各区間の長さの和である．
 \proofhead $x,y\in U$ について $[\min(x,y),\max(x,y)]\subset U$ を同値関係とする．各同値類は区間であり，開集合 $U$ の開性から各類は開区間となる．互いに素な非空開区間はそれぞれ有理数を含むので高々可算個である．可算加法性から最後の主張を得る．\proofend
 \st{例題}{稠密な小測度開集合} $[0,1]$ の有理数を列挙して各 $q_n$ の周囲に長さ $\eps 2^{-n}$ の開区間を取る．その和 $U$ は $[0,1]$ において稠密で，$\lambda(U)\le\eps$．$K=[0,1]\setminus U$ はコンパクトで内部が空であるが，$0<\eps<1$ なら $\lambda(K)\ge1-\eps>0$．従って内部が空であることと零測度であることは異なる．
-\st{系}{対称差による有限区間近似} Lebesgue 可測集合 $A$ について，$\lambda(A)<\infty$ なら任意の $\eps>0$ に対して有限個の有界開区間の和 $G$ で $\lambda(A\triangle G)<\eps$ となるものが存在する．
+\st{系}{対称差による有限区間近似} 実直線上の Lebesgue 可測集合 $A\in\mathcal L$ について，$\lambda(A)<\infty$ なら任意の $\eps>0$ に対して有限個の有界開区間の和 $G$ で $\lambda(A\triangle G)<\eps$ となるものが存在する．
 \proofhead 正則性により $K\subset A\subset U$，$\lambda(U\setminus K)<\eps$ となるコンパクト集合 $K$ と開集合 $U$ を取る．各 $x\in K$ を $U$ に含まれる有界開区間で覆い，コンパクト性により有限部分被覆 $G$ を取る．$A\triangle G\subset U\setminus K$ である．\proofend
 \st{問}{稠密零集合} $\Q\cap[0,1]$ を測度が任意に小さい開集合で覆えることを示せ．
 \st{問}{伸縮} Lebesgue 可測集合 $A$ と実数 $a,b$ ($a\ne0$) に対し $\lambda(aA+b)=|a|\lambda(A)$ を示せ．まず Borel 集合上で一意性を利用せよ．
