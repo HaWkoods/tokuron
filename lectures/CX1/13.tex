@@ -1,11 +1,11 @@
 \lecture{Morera の定理と広義一様収束}
 一般の微分可能関数の一様極限は微分可能とは限らない．正則関数の場合は Cauchy の理論により，適切な一様収束から正則性とすべての導関数の収束が従う．
-\st{定理}{Morera の定理}\label{morera} 開集合 $U$ 上の連続関数 $f$ について，任意の閉三角形 $T\subset U$ に対し $\int_{\partial T} f\dd z=0$ が成立するなら $f$ は正則である．
+\st{定理}{Morera の定理}\label{morera} 開集合 $U\subset\C$ 上の連続関数 $f:U\to\C$ について，任意の閉三角形 $T\subset U$ に対し $\int_{\partial T} f\dd z=0$ が成立するなら $f$ は正則である．
 \proofhead 任意の $a\in U$ の小円板 $D(a,r)\subset U$ に補題\ref{triangleprimitive}を適用して原始関数 $F$ を得る．$F$ は正則であるから系\ref{allhigher}により $F'$ も正則である．$F'=f$ なので $f$ は $a$ の近傍で正則，$a$ は任意だから $U$ 上で正則である．\proofend
-\st{系}{連続延長の正則性} $f$ が $U$ 上連続で一点 $a\in U$ を除き正則なら $f$ は $U$ 上正則である．
+\st{系}{連続延長の正則性} 開集合 $U\subset\C$ 上の関数 $f:U\to\C$ が $U$ 上連続で一点 $a\in U$ を除き正則なら $f$ は $U$ 上正則である．
 \proofhead 命題\ref{exceptiontri}で三角形の境界積分が0になることを証明済みである．Morera の定理を適用する．特に第5回で考えた差商の連続延長は正則となる．\proofend
-\st{定義}{広義一様収束} 解析学 I（ANA1-D-4.5）に従い，開集合 $U$ 上の関数列 $(f_n)$ が $f$ に広義一様収束するとは，任意の非空コンパクト集合 $K\subset U$ について $\sup_K|f_n-f|\to0$ となることをいう．連続関数に対してはこの上限は最大値である．
-\st{定理}{Weierstrass の収束定理}\label{weierstrass} $f_n\in\Hol(U)$ が $f$ に広義一様収束するなら $f\in\Hol(U)$．さらに任意の整数 $k\ge1$ に対し $f_n^{(k)}$ は $f^{(k)}$ に広義一様収束する．
+\st{定義}{広義一様収束} 解析学 I（ANA1-D-4.5）に従い，開集合 $U\subset\C$ 上の関数列 $(f_n:U\to\C)_{n\ge1}$ が関数 $f:U\to\C$ に広義一様収束するとは，任意の非空コンパクト集合 $K\subset U$ について $\sup_K|f_n-f|\to0$ となることをいう．連続関数に対してはこの上限は最大値である．
+\st{定理}{Weierstrass の収束定理}\label{weierstrass} 開集合 $U\subset\C$ 上の正則関数列 $(f_n)_{n\ge1}$ が関数 $f:U\to\C$ に広義一様収束するなら $f\in\Hol(U)$．さらに任意の整数 $k\ge1$ に対し $f_n^{(k)}$ は $f^{(k)}$ に広義一様収束する．
 \proofhead 各点の閉小円板上で一様収束するので $f$ は連続である．任意の閉三角形 $T\subset U$ についてその境界像はコンパクトであるから，定理\ref{uniformint}と定理\ref{goursat}により
 \[
  \int_{\partial T} f\dd z=\lim_{n\to\infty}\int_{\partial T} f_n\dd z=0.
@@ -39,7 +39,7 @@ Morera の定理から $f$ は正則である．次に非空コンパクト集�
  G^{(k)}(0)=\int_0^1t^k\dd t=\frac1{k+1},\qquad G(z)=\sum_{k\ge0}\frac{z^k}{(k+1)!}.
 \]
 この例では一点での商の定義の問題を積分表示によって回避できる．
-\st{命題}{局所一様極限による完全性} 正則関数列 $(f_n)$ が $U$ の任意の非空コンパクト集合 $K\subset U$ 上で一様 Cauchy 列であるなら，ある $f\in\Hol(U)$ に広義一様収束する．
+\st{命題}{局所一様極限による完全性} 開集合 $U\subset\C$ 上の正則関数列 $(f_n:U\to\C)_{n\ge1}$ が $U$ の任意の非空コンパクト集合 $K\subset U$ 上で一様 Cauchy 列であるなら，ある $f\in\Hol(U)$ に広義一様収束する．
 \proofhead 各点の値は $\C$ の完備性から極限をもつ．$K$ を固定し，任意の $\varepsilon>0$ に対して $n,m\ge N$ なら $\max_K|f_n-f_m|\le\varepsilon$ とする．各点で $m\to\infty$ とすれば $|f_n(z)-f(z)|\le\varepsilon$ ($z\in K$)．従って広義一様収束し，定理\ref{weierstrass}から極限は正則である．\proofend
 \st{例題}{無限積による整関数} $a_n=2^{-n}$ ($n\ge1$) とし $P_N(z)=\prod_{n=1}^N(1+a_nz)$ とおく．任意の $R>0$ について $|z|\le R$ では $|P_N(z)|\le\prod_{n=1}^N(1+a_nR)\le\exp(R\sum_{n=1}^N a_n)\le\ee^R$．$m>n$ のとき積の差を望遠和に展開すると
 \[
