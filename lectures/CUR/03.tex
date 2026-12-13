@@ -1,7 +1,7 @@
 \lecture{平面曲線と符号付き曲率}
 単位速度の平面曲線について，接線の回転の速さを測る．$J(x,y)=(-y,x)$ とする．
-\statement{定義}{（符号付き曲率）} 単位速度曲線 $\alpha$ に対し $T=\alpha'$，$N=JT$ とおく．$T'=\kappa N$ を満たす実数値関数 $\kappa$ を符号付き曲率という．
-\statement{命題}{（平面のFrenet公式）} $T'=\kappa N,\ N'=-\kappa T$ であり，一般の正則パラメータについて，その向きに沿った符号付き曲率は
+\statement{定義}{（符号付き曲率）} 区間 $I\subset\mathbb R$ 上の単位速度平面曲線 $\alpha:I\to\mathbb R^2$ に対し $T=\alpha'$，$N=JT$ とおく．$T'=\kappa N$ を満たす実数値関数 $\kappa$ を符号付き曲率という．
+\statement{命題}{（平面のFrenet公式）} 区間 $I\subset\mathbb R$ 上の単位速度平面曲線 $\alpha:I\to\mathbb R^2$ の接線 $T$，法線 $N$，符号付き曲率 $\kappa$ について $T'=\kappa N,\ N'=-\kappa T$ であり，一般の正則パラメータについて，その向きに沿った符号付き曲率は
 \[
  \kappa=\frac{\det(\gamma',\gamma'')}{|\gamma'|^3}.
 \]
@@ -13,7 +13,7 @@
 \]
 とすれば存在が従う．一意性のため，同じ曲率をもつ二つの接線 $T_1,T_2$ の差 $w$ を考えると $w'=\kappa Jw$，従って $(|w|^2)'=0$．初期値が零なら $w=0$ であり，初期点も等しいので曲線は一致する．\proofend
 \statement{例題}{（放物線の曲率）} $\gamma(t)=(t,t^2)$ では $\kappa=2/(1+4t^2)^{3/2}$．原点で最大となり，遠方では零に近づく．$\kappa\ne0$ なら $\alpha+\kappa^{-1}N$ を曲率中心という．原点の曲率中心は $(0,1/2)$ である．
-\statement{命題}{（接触円）} 単位速度平面曲線の点 $s_0$ で $\kappa(s_0)\ne0$ とする．その点の位置，速度，加速度に一致する単位速度円弧は一意である．中心は $C=\alpha(s_0)+N(s_0)/\kappa(s_0)$，半径は $1/|\kappa(s_0)|$ である．
+\statement{命題}{（接触円）} 区間 $I\subset\mathbb R$ 上の単位速度平面曲線 $\alpha:I\to\mathbb R^2$ のパラメータ値 $s_0\in I$ で $\kappa(s_0)\ne0$ とする．その点の位置，速度，加速度に一致する単位速度円弧は一意である．中心は $C=\alpha(s_0)+N(s_0)/\kappa(s_0)$，半径は $1/|\kappa(s_0)|$ である．
 \proofhead $p=\alpha(s_0),\,T_0=T(s_0),\,N_0=N(s_0),\,k=\kappa(s_0)$ とおく．
 \[
  \beta(s_0+h)=p+\frac{\sin(kh)}k T_0+
@@ -30,10 +30,10 @@
  \kappa(t)=\frac{ab}{(a^2\sin^2t+b^2\cos^2t)^{3/2}} .
 \]
 長軸の端点 $t=0,\pi$ で最大値 $a/b^2$，短軸の端点で最小値 $b/a^2$ をとる．最大曲率の点では接触円の半径は $b^2/a$ である．曲線全体の形状を局所的な円の半径の変化によって把握できる．
-\statement{命題}{（向きの反転）} 向きを反転する再パラメータ化は符号付き曲率の符号を反転させる．また平面の直交変換 $Q$ による曲率の変化は $\widetilde\kappa=(\det Q)\kappa$ である．
+\statement{命題}{（向きの反転）} 正則平面曲線 $\gamma:I\to\mathbb R^2$ の符号付き曲率を $\kappa$ とする．向きを反転する再パラメータ化は符号付き曲率の符号を反転させる．また平面の直交変換 $Q$ による曲率の変化は $\widetilde\kappa=(\det Q)\kappa$ である．
 \proofhead $\widetilde\gamma'=\gamma'\phi'$，$\widetilde\gamma''=\gamma''(\phi')^2+\gamma'\phi''$ を行列式に代入すると分子は $(\phi')^3\det(\gamma',\gamma'')$，分母は $|\phi'|^3|\gamma'|^3$ となる．直交変換では分母は不変で，行列式の積公式によって分子が $\det Q$ 倍される．\proofend
 \statement{例}{} $\kappa(s)=s$ を指定すると接線角は $\theta(s)=\theta_0+s^2/2$ である．曲率の符号が原点で変化する曲線が基本定理によって構成される．円や直線のような定曲率の場合に限らず，任意の滑らかな曲率から曲線を構成できることが基本定理の意義である．
-\statement{命題}{（接線角の持ち上げ）} 単位速度平面曲線の任意の区間 $I$ と $s_0\in I$ に対し，滑らかな実数値関数 $\theta$ が存在し
+\statement{命題}{（接線角の持ち上げ）} 区間 $I\subset\mathbb R$ 上の単位速度平面曲線 $\alpha:I\to\mathbb R^2$ の定義区間 $I$ と $s_0\in I$ に対し，滑らかな実数値関数 $\theta$ が存在し
 \[
  T(s)=(\cos\theta(s),\sin\theta(s)),\qquad
  \theta'(s)=\kappa(s)
@@ -44,14 +44,14 @@
  (|W|^2)'=2\kappa\langle W,JW\rangle=0.
 \]
 初期値が零だから $W=0$ である．逆に $T=(\cos\theta,\sin\theta)$ を微分すると $T'=\theta' JT$ なので $\theta'=\kappa$ となる．初期値と積分で一意性が従う．\proofend
-\statement{系}{（閉曲線の全曲率）} 正則な $P$ 周期平面曲線を弧長表示し，一周期の長さを $L$ とすると，
+\statement{系}{（閉曲線の全曲率）} 実数 $P>0$ と正則な $P$ 周期平面曲線 $\gamma:\mathbb R\to\mathbb R^2$を弧長表示し，一周期の長さを $L$ とすると，
 \[
  \int_0^L \kappa(s)\,ds=2\pi m\quad(m\in\mathbb Z)
 \]
 である．
 \proofhead 周期性より $T(0)=T(L)$ なので，前命題の接線角の差は $2\pi$ の整数倍である．基本定理により角の差は積分に等しい．\proofend
 整数 $m$ は接線が一周の間に何回回転したかを符号付きで表す．この証明では曲線の単純性を仮定していない．単純閉曲線についての回転数の詳細な分類はここでは扱わない．
-\statement{例題}{（曲率半径と縮閉線）} $\kappa\ne0$ となる区間で曲率中心の軌跡 $C(s)=\alpha(s)+\kappa(s)^{-1}N(s)$ を考える．
+\statement{例題}{（曲率半径と縮閉線）} 区間 $I\subset\mathbb R$ 上の単位速度平面曲線 $\alpha:I\to\mathbb R^2$ の曲率 $\kappa$ と法線 $N$ を用いる．$\kappa\ne0$ となる区間で曲率中心の軌跡 $C(s)=\alpha(s)+\kappa(s)^{-1}N(s)$ を考える．
 \solutionhead 平面のFrenet公式を用いれば
 \[
  C'=T-\frac{\kappa'}{\kappa^2}N+\frac{1}{\kappa}(-\kappa T)
