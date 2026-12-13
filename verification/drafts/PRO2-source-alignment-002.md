@@ -11,3 +11,4 @@ Mathlib固定 fc4f59e577feb1a4956671bc04ac18aaaf8cd842。実ソース確認：
 Google Driveの Durrett, Probability: Theory and Examples, Version 5, 2019 の本文を再取得。§2.1 Theorem 2.1.1、§2.2 Theorems 2.2.1, 2.2.12、§2.3 Borel–Cantelliと必要条件、§2.4 Theorem 2.4.1 と切断補題、§3.3 特性関数の導入、§3.4 Theorems 3.4.1–2、§4.1 条件付き期待値の定義と一意性、§4.6 Theorem 4.6.3 を確認。
 ANA2台帳の第7–15回（単調収束・優収束・測度収束・L1・Vitali・積測度・Fubini・RN）を取得。個別本文との再照合は未完。
 ローカル platex, dvipdfmx はPATH上に存在、lean,lake は見つからず、git直接通信はDNS失敗。先行コードの追加は未実行、#checkは形式的証明ではなく候補照合用。独立査読・全項目形式化は未完。
+追加調査：Durrett §2.5 Theorem 2.5.3 の末尾σ代数の零一法則、§3.4.2 Theorem 3.4.10 のLindeberg条件・特性関数の積の証明をDrive本文から確認し、補足を執筆。追加定理のMathlib個別対応は未完。

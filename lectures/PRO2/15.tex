@@ -73,4 +73,62 @@ $\sigma>0$ なので $\sqrt{V_n}/\sigma\xrightarrow{\Pp}1$．第13回のSlutsky�
 \statement{問}{}独立な指数分布（率 $\lambda$）の標本平均について，標準化した極限分布を求めよ．
 \statement{問}{}独立なPoisson$(\lambda)$ 列の和について中心極限定理を述べよ．
 \statement{問}{}i.i.d. 列の分散が正で有限のとき，$a>0$ に対して $\Pp(|\overline X_n-\mu|\le a/\sqrt n)$ の極限を求めよ．
+
+\subsection*{補足：独立な三角配列への拡張}
+同一分布という仮定を外すと，各変数の寄与が極端に大きくないことを明示的に仮定する必要がある．以下ではこの条件を用いて中心極限定理を一般化する．
+\statement{定義}{（Lindeberg条件）}各 $n$ に対して $Y_{n,1},\ldots,Y_{n,k_n}$ は独立で平均0，有限二次モーメントを持つとする．異なる行の間の独立性は仮定しない．この三角配列がLindeberg条件を満たすとは，任意の $\eta>0$ に対して
+\[
+ L_n(\eta)=\sum_{j=1}^{k_n}
+ \E\!\left[Y_{n,j}^2\ind_{\{|Y_{n,j}|>\eta\}}\right]\longrightarrow0
+\]
+となることである．行内の各変数が小さいという性質を二次モーメントの寄与で測っている．
+\statement{定理}{（Lindeberg--Fellerの中心極限定理：十分性）}上の三角配列がLindeberg条件を満たし，
+\[
+ s_n^2=\sum_{j=1}^{k_n}\E Y_{n,j}^2\longrightarrow s^2,\qquad 0<s^2<\infty
+\]
+であるなら，$\sum_{j=1}^{k_n}Y_{n,j}\xrightarrow{d}N(0,s^2)$ が成立する．
+\proofhead $v_{n,j}=\E Y_{n,j}^2$ とおく．まず $\max_jv_{n,j}\to0$ を示す．任意の $\eta>0$ に対して
+\[
+ v_{n,j}\le\eta^2+\E[Y_{n,j}^2\ind_{\{|Y_{n,j}|>\eta\}}]
+ \le\eta^2+L_n(\eta)
+\]
+だから $\limsup_n\max_jv_{n,j}\le\eta^2$．$\eta\downarrow0$ とすればよい．
+固定した $t\in\R$ について $r(u)=e^{iu}-1-iu+u^2/2$ とする．本回の二次展開の証明から $|r(u)|\le u^2$ であり $r(u)/u^2\to0$．$t=0$ の場合は自明なので $t\ne0$ とする．$\varepsilon>0$ に対し，$|u|\le|t|\eta$ で $|r(u)|\le\varepsilon u^2$ となるように $\eta>0$ を選ぶ．$\E Y_{n,j}=0$ より
+\[
+ \varphi_{Y_{n,j}}(t)=1-\frac{t^2v_{n,j}}2+\E r(tY_{n,j}).
+\]
+従って残差の絶対値の総和は
+\[
+ \sum_j|\E r(tY_{n,j})|
+ \le \varepsilon t^2s_n^2+t^2L_n(\eta).
+\]
+$n\to\infty$ の後 $\varepsilon\downarrow0$ とすれば残差総和が0へ収束することが分かる．
+次に $a_{n,j}=\varphi_{Y_{n,j}}(t)$，$b_{n,j}=1-t^2v_{n,j}/2$ とおく．$|a_{n,j}|\le1$ であり，$\max_jv_{n,j}\to0$ なので十分大きい $n$ で $1/2\le b_{n,j}\le1$ が全ての $j$ に対して成立する．積の差を一因子ずつ置き換えると
+\[
+ \left|\prod_j a_{n,j}-\prod_j b_{n,j}\right|
+ \le\sum_j|a_{n,j}-b_{n,j}|\longrightarrow0.
+\]
+残る積を実対数で評価する．$0\le x\le1/2$ で $|\log(1-x)+x|\le x^2$ は積分表示 $\log(1-x)=-\int_0^x(1-u)^{-1}\,du$ から従う．よって
+\begin{align*}
+ \left|\sum_j\log b_{n,j}+\frac{t^2}2s_n^2\right|
+ &\le\frac{t^4}{4}\sum_jv_{n,j}^2\\
+ &\le\frac{t^4}{4}(\max_jv_{n,j})s_n^2\longrightarrow0.
+\end{align*}
+従って $\prod_j b_{n,j}\to e^{-s^2t^2/2}$ となる．各行の独立性により $\prod_j a_{n,j}$ は行和の特性関数である．極限は第14回で計算した正規分布の特性関数に一致するので，Lévyの連続性定理を適用して結論を得る．\proofend
+\statement{系}{（Lyapunov条件）}ある $\delta>0$ について $\sum_j\E|Y_{n,j}|^{2+\delta}\to0$ ならLindeberg条件が成立する．
+\proofhead $|y|>\eta$ で $|y|^2\le\eta^{-\delta}|y|^{2+\delta}$ となるので，$L_n(\eta)\le\eta^{-\delta}\sum_j\E|Y_{n,j}|^{2+\delta}\to0$．\proofend
+\statement{例題}{（同一分布の場合との関係）}独立同分布で平均0，有限分散 $s^2>0$ を持つ $Z_j$ について $Y_{n,j}=Z_j/\sqrt n$ ($1\le j\le n$) とおく．
+\solutionhead $s_n^2=s^2$ である．さらに
+\[
+ L_n(\eta)=\E[Z_1^2\ind_{\{|Z_1|>\eta\sqrt n\}}]\to0
+\]
+は優収束による．従って上の一般化からも通常の中心極限定理が従う．三次以上のモーメントを必要としないことに注意する．\proofend
+\statement{例題}{（不均一なBernoulli試行）}独立なBernoulli$(p_j)$ 変数 $B_j$ を考える．$s_n^2=\sum_{j=1}^np_j(1-p_j)\to\infty$ と仮定する．
+\solutionhead $Y_{n,j}=(B_j-p_j)/s_n$ と置けば各行の分散の和は1である．しかも $|Y_{n,j}|\le1/s_n$ なので任意の $\eta>0$ で十分大きい $n$ では $L_n(\eta)=0$．従って
+\[
+ \frac{\sum_{j=1}^n(B_j-p_j)}{\sqrt{\sum_{j=1}^np_j(1-p_j)}}\xrightarrow{d}N(0,1).
+\]
+各試行の成功確率が一定でなくても，全体の分散が発散し個々の標準化された寄与が小さければ正規極限が成立する．\proofend
+\statement{問}{}独立な中心化変数 $Y_{n,j}$ について $\sum_j\E Y_{n,j}^2\to1$，かつ全ての $j$ に対し $|Y_{n,j}|\le c_n$ a.s. で $c_n\to0$ なら，行和が標準正規分布に分布収束することを示せ．
+
 以上で，測度としての確率から独立性・条件付き期待値・各種収束を経て，大数法則と中心極限定理に到達した．条件付き期待値は確率過程論のmartingaleやMarkov過程の基礎となり，極限定理は数理統計学 II における推定量の漸近理論へつながる．
