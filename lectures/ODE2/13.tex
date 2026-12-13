@@ -11,7 +11,7 @@
 \proofhead 安定性の証明により十分小さい初期値の解は条件が成立する球内に留まる．$\dot V\le-(c_3/c_2)V$ を積分すると
 \[\norm{x(t)}\le\sqrt{c_2/c_1}\exp(-c_3t/(2c_2))\norm{x(0)}\]
 を得る．\proofend
-\statement{定理}{（Lyapunov行列方程式）} $s(A)<0$ とする．任意の対称正定値行列 $Q$ に対して
+\statement{定理}{（Lyapunov行列方程式）} 実行列 $A\in M_n(\R)$ に対して $s(A)<0$ とする．任意の対称正定値行列 $Q$ に対して
 \[A^tP+PA=-Q\]
 を満たす行列 $P$ はただ一つ存在し，対称正定値である．
 \proofhead 第10回の指数評価により
@@ -25,7 +25,7 @@
 \solutionhead $V=(x^2+y^2)/2$ とおくと交差項が打ち消され，$\dot V=-x^4-y^4<0$（原点以外）である．原点は漸近安定である．線形化は回転行列で固有値は $\pm i$ であるから，第12回の指数安定の必要条件により指数安定ではない．また $x^4+y^4\ge(x^2+y^2)^2/2=2V^2$ より $V(t)\le V(0)/(1+2tV(0))$ が得られる．\proofend
 \statement{例題}{（二次形式の具体計算）} $A=\begin{pmatrix}-1&2\\0&-1\end{pmatrix}$ に対して $Q=I$ のLyapunov行列を求めよ．
 \solutionhead $P=\begin{pmatrix}a&b\\b&c\end{pmatrix}$ として代入すると $-2a=-1$，$2a-2b=0$，$4b-2c=-1$ である．従って $a=b=1/2,c=3/2$．行列式は $1/2>0$ で第一対角成分も正だから正定値である．Euclidノルムが単調減少するとは限らない系であっても，適切な二次形式を選べば厳密に減少する．\proofend
-\statement{系}{（Lyapunov行列方程式の特徴付け）} 対称正定値な $P,Q$ に対し $A^tP+PA=-Q$ が成立するなら $s(A)<0$ である．従って全ての固有値の実部が負であることはこのような $P,Q$ が存在することと同値である．
+\statement{系}{（Lyapunov行列方程式の特徴付け）} 実行列 $A\in M_n(\R)$ と対称正定値な実行列 $P,Q\in M_n(\R)$ に対し $A^tP+PA=-Q$ が成立するなら $s(A)<0$ である．従って全ての固有値の実部が負であることはこのような $P,Q$ が存在することと同値である．
 \proofhead 複素固有ベクトル $v\ne0$，$Av=\lambda v$ を取る．式の左から $v^*$，右から $v$ を乗ずると $2\operatorname{Re}\lambda\,v^*Pv=-v^*Qv<0$ である．正定値性は複素化しても保たれる（実部と虚部に分ける）ため，$\operatorname{Re}\lambda<0$．逆はLyapunov行列方程式の定理による．\proofend
 \statement{命題}{（時間依存Lyapunov関数）} 非自律系 $x'=f(t,x)$ に対し，$V(t,x)$ が $C^1$ 級で，時刻によらない正定数 $c_1,c_2,c_3,R$ によって
 \[c_1\norm x^2\le V(t,x)\le c_2\norm x^2,\qquad \partial_t V+D_xVf\le-c_3\norm x^2\quad(\norm x\le R)\]
