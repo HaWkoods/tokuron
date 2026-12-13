@@ -1,0 +1,28 @@
+name: Stage verified semester 5 publication
+on:
+  push:
+    branches: [publish/semester5-reviewed-20261213]
+    paths:
+      - '.github/workflows/stage-semester5-publication.yml'
+      - 'verification/publication/**'
+permissions:
+  contents: write
+  actions: read
+jobs:
+  stage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Install PDF metadata tool
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils
+      - name: Stage exact reviewed PDFs and matching source on isolated output branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cp verification/publication/semester5-reviewed-20261213.json /tmp/semester5-publication.json
+          cp verification/publication/publish-semester5-reviewed.py /tmp/publish-semester5-reviewed.py
+          python /tmp/publish-semester5-reviewed.py
