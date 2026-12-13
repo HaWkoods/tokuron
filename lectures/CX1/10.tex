@@ -1,5 +1,5 @@
 \lecture{Cauchy の高階微分公式と評価}
-\st{定理}{高階微分の積分表示}\label{higherformula} $r>0$ とし，$f$ は $\overline D(a,r)$ 上連続で $D(a,r)$ 上正則，$|w-a|<r$ とする．$n\ge0$ に対して
+\st{定理}{高階微分の積分表示}\label{higherformula} $a\in\C,r>0$ とし，複素数値関数 $f$ は $\overline D(a,r)$ 上連続で $D(a,r)$ 上正則，$|w-a|<r$ とする．$n\ge0$ に対して
 \[
  f^{(n)}(w)=\frac{n!}{2\pi\ii}\oint_{C(a,r)}\frac{f(z)}{(z-w)^{n+1}}\dd z .
 \]
@@ -8,12 +8,12 @@
  \frac1{\zeta-w-h}=\sum_{n=0}^\infty\frac{h^n}{(\zeta-w)^{n+1}}
 \]
 は円周上で一様絶対収束する．$w+h$ に積分公式を適用して項別積分すれば，$w$ を中心とする Taylor 展開の係数が $\frac1{2\pi\ii}\oint f(z)/(z-w)^{n+1}\dd z$ となる．系\ref{allhigher}の係数公式から結論を得る．\proofend
-\st{定理}{Cauchy の評価}\label{cauchyestimate} $r>0$ とし，$f$ が $\overline D(a,r)$ 上連続で内部正則，$|f(z)|\le M$ ($|z-a|=r$) なら
+\st{定理}{Cauchy の評価}\label{cauchyestimate} $a\in\C,r>0$ とし，複素数値関数 $f$ が $\overline D(a,r)$ 上連続で内部正則，$|f(z)|\le M$ ($|z-a|=r$) なら
 \[
  |f^{(n)}(a)|\le\frac{n! M}{r^n}\qquad(n\ge0).
 \]
 \proofhead 定理\ref{higherformula}の $w=a$ に定理\ref{ML}を適用する．円周の長さは $2\pi r$，核の絶対値は $r^{-n-1}$ なので積分の絶対値は $2\pi rMr^{-n-1}$ 以下である．\proofend
-\st{系}{開円板上の有界性からの評価} $f\in\Hol(D(a,R))$，$|f(z)|\le M$ ($|z-a|<R<\infty$) とする．任意の $n\ge0$ で $|f^{(n)}(a)|\le n!M/R^n$．
+\st{系}{開円板上の有界性からの評価} $a\in\C,R>0$ とし，$f\in\Hol(D(a,R))$，$|f(z)|\le M$ ($|z-a|<R<\infty$) とする．任意の $n\ge0$ で $|f^{(n)}(a)|\le n!M/R^n$．
 \proofhead 任意の $0<r<R$ について定理\ref{cauchyestimate}を適用し $r\uparrow R$ とする．境界までの連続延長は必要ない．\proofend
 \st{補題}{コンパクト集合の一様近傍}\label{compactthick} 非空コンパクト集合 $K\subset U$（$U$ は開集合）に対し，ある $r>0$ が存在して
 \[
@@ -46,7 +46,7 @@
  |f^{(k)}(a)-g^{(k)}(a)|\le k!10^{-6}/r^k.
 \]
 $r\uparrow1$ として $k!10^{-6}$ を得る．関数値の近似精度だけで導関数の近似精度を保証できる一方，高階になると階乗が現れる．半径を縮めることが不可欠であり，例えば単位円板で $f_n(z)=z^n/n$ は一様に0へ収束するが $f_n'(z)=z^{n-1}$ の円板全体の上限は1である．
-\st{命題}{Taylor 係数と二乗平均による評価} $r>0$ とし，$f$ は閉円板 $\overline D(a,r)$ 上連続で内部正則とする．$c_n=f^{(n)}(a)/n!$ とおくと
+\st{命題}{Taylor 係数と二乗平均による評価} $a\in\C,r>0$ とし，複素数値関数 $f$ は閉円板 $\overline D(a,r)$ 上連続で内部正則とする．$c_n=f^{(n)}(a)/n!$ とおくと
 \[
  \sum_{n=0}^\infty |c_n|^2r^{2n}
  =\frac1{2\pi}\int_0^{2\pi}|f(a+r\ee^{\ii t})|^2\dd t.
