@@ -36,3 +36,26 @@
 \proofhead 他の変数を固定し，上の補題を各座標方向の閉区間へ適用する．局所一様収束によって導関数の和も連続である．\proofend
 \statement{問}{}$f(x)=x$ の余弦展開を求めよ．
 \statement{問}{}$f\in C^4([0,L])$ が $f=f''=0$ を両端で満たすなら，正弦係数が $O(n^{-4})$ となることを示せ．
+\statement{定理}{（Poincaréの不等式）}端点で零となる $f\in C^1([0,L])$ に対して
+\[
+ \int_0^L |f(x)|^2dx\le\frac{L^2}{\pi^2}\int_0^L|f'(x)|^2dx
+\]
+が成立する．定数 $L^2/\pi^2$ は最良である．
+\proofhead 第5回のParsevalの等式を奇周期延長に適用すれば
+\[
+ \int_0^L |f|^2dx=\frac L2\sum_{n\ge1}|b_n|^2.
+\]
+$f'$ の余弦係数を $a_n'$ と書く．部分積分から
+\[
+ a_n'=\frac2L\int_0^L f'(x)\cos(k_nx)dx
+ =k_nb_n,\qquad a_0'=0.
+\]
+$f'$ の偶周期延長は連続であるため，Parsevalの等式より $\int_0^L|f'|^2dx=(L/2)\sum k_n^2|b_n|^2$．$k_n\ge k_1$ を用いれば結論を得る．$f(x)=\sin(k_1x)$ では等号が成立するため，定数を小さくできない．\proofend
+\statement{系}{（平均値零の場合）}$f\in C^1([0,L])$ が $\int_0^L f=0$ を満たせば，同じ不等式が成立する．
+\proofhead 今度は $f$ の余弦係数 $a_n$ を使う．$a_0=0$，$f'$ の正弦係数は $-k_na_n$ である．$f'$ の奇延長が端点で連続とは限らないので，この場合は有限和のBesselの不等式を用いれば十分である．実際，
+\[
+ \frac L2\sum_{n\ge1}k_n^2|a_n|^2\le\int_0^L |f'|^2dx,
+ \qquad \frac L2\sum_{n\ge1}|a_n|^2=\int_0^L |f|^2dx.
+\]
+前者は有限正弦多項式への直交射影の計算で直接得られる．$k_n\ge k_1$ より結論を得る．\proofend
+\statement{問}{}端点値零の場合にPoincaréの不等式で等号が成立する関数を全て求めよ．

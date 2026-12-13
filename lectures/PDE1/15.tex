@@ -53,3 +53,32 @@
 \statement{問}{}長方形の下辺だけに非零の境界値を与えた場合の級数解を求めよ．
 \statement{問}{}上辺・下辺の双方に境界値を与え，左右は零とする問題を重ね合わせで解け．
 \statement{問}{}長方形の零境界Poisson方程式で $F\ge0$ なら $u\ge0$ となることを示せ．$F$ が負でないことと $u$ の最大値の位置との関係を考察せよ．
+\statement{定理}{（連続境界値への拡張）}第15回冒頭の長方形Dirichlet問題で $f$ の仮定を $f\in C([0,L])$，$f(0)=f(L)=0$ に弱めても，同じ級数が内部で調和な唯一の連続解を与える．
+\proofhead 奇周期延長のFejér平均によって $f$ を正弦多項式 $p_j$ で一様近似する．それぞれに対応する有限級数解を $v_j$ とすると最大値原理から $\|v_j-v_l\|_\infty\le\|p_j-p_l\|_\infty$．連続な一様極限 $v$ は指定境界値を持つ．上辺から $\delta>0$ 離れた部分では
+\[
+ \left|\frac{\sinh(k_ny)}{\sinh(k_nH)}\right|
+ \le \frac{2e^{-k_n\delta}}{1-e^{-2k_1H}}
+\]
+であり，$|b_n(p_j)-b_n(f)|\le2\|p_j-f\|_\infty$ なので極限は所要の級数に一致する．第15回冒頭の導関数評価を使えば内部で任意回の項別微分が可能であり，調和性が従う．一意性は最大値原理による．\proofend
+\statement{定理}{（二次元長方形の熱方程式）}$\Omega=(0,L)\times(0,H)$ とし，$k_m=m\pi/L,l_n=n\pi/H$ とする．$f\in C(\overline\Omega)$ が境界で零なら，零Dirichlet条件と初期値 $f$ を持つ $u_t=\kappa\Delta u$ の解は正の時刻で
+\[
+ u(x,y,t)=\sum_{m,n\ge1}b_{mn}e^{-\kappa(k_m^2+l_n^2)t}
+ \sin(k_mx)\sin(l_ny)
+\]
+と表され，初期時刻まで連続である．ただし
+\[
+ b_{mn}=\frac4{LH}\int_0^H\int_0^L
+ f(x,y)\sin(k_mx)\sin(l_ny)\,dx\,dy .
+\]
+\proofhead 両座標に関して奇周期延長する．境界値が零なので延長は連続である．各座標方向にFejér平均を取る．核の非負性と正規化積分1によって各平均作用素の最大ノルムは1以下であり，基本長方形上の一様連続性から各方向の近似は他方の座標にも一様に収束する．従って二重正弦多項式 $p_j$ を $\|p_j-f\|_\infty\to0$ となるよう取れる．
+有限モードの熱方程式の解を $v_j$ とする．第8回の最大値原理は空間二次元でも成立する．内部最大点では $v_{xx},v_{yy}\le0$ であり，$v-\varepsilon t$ を用いた同じ議論が成立するからである．これにより有限モード解の一様Cauchy性が従い，連続な極限 $v$ は初期境界条件を満たす．
+さらに係数差は $|b_{mn}(p_j)-b_{mn}(f)|\le4\|p_j-f\|_\infty$ である．$t\ge\delta>0$ において指数因子の総和は
+\[
+ \sum_{m\ge1}e^{-\kappa k_m^2\delta}
+ \sum_{n\ge1}e^{-\kappa l_n^2\delta}<\infty
+\]
+なので，$v$ は表示された級数と一致する．各階の偏微分によって生じる多項式因子は指数減衰によって総和可能である．従って局所一様な項別微分によって方程式が成立する．最大値原理で一意性も従う．\proofend
+\statement{例題}{}単位正方形で $f=\sin(\pi x)\sin(\pi y)+\sin(2\pi x)\sin(3\pi y)$ とする．
+\solutionhead 第一項の固有値は $2\pi^2$，第二項は $13\pi^2$ である．それぞれに $e^{-2\kappa\pi^2t}$，$e^{-13\kappa\pi^2t}$ を掛ければ解となる．時間発展を決めるのは各方向の固有値の和である．\proofend
+\statement{問}{}二次元の零Dirichlet熱方程式の滑らかな解に対して
+$\frac d{dt}\frac12\int_\Omega u^2=-\kappa\int_\Omega(u_x^2+u_y^2)$ を示せ．

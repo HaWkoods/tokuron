@@ -34,3 +34,19 @@
 \solutionhead 積分値は $2ct$ である．波動方程式には初期速度に由来する増加があるので，熱方程式と同じ最大値原理は成立しない．\proofend
 \statement{問}{}$f(x)=\sin x,g=0,c=1$ の解が $\sin x\cos t$ となることを示せ．
 \statement{問}{}$f=0,g(x)=e^{-x^2}$ として，$x=0$ での $u(0,t)$ が単調増加であることを示せ．
+\statement{命題}{（局所エネルギー保存則）}波動方程式の $C^2$ 級解について $e=(u_t^2+c^2u_x^2)/2$，$j=-c^2u_tu_x$ とおくと $e_t+j_x=0$ となる．
+\proofhead 積の微分から $e_t=u_tu_{tt}+c^2u_xu_{xt}$，$j_x=-c^2u_{tx}u_x-c^2u_tu_{xx}$ であり，和は $u_t(u_{tt}-c^2u_{xx})=0$ となる．従って区間内のエネルギーの変化は境界を通過する流束に等しい．\proofend
+\statement{定理}{（特性三角形のエネルギー評価）}点 $(x_0,T)$ を頂点とする後方特性三角形で解が $C^2$ 級であるとする．$0\le t<T$ で
+\[
+ a(t)=x_0-c(T-t),\quad b(t)=x_0+c(T-t),
+ \quad E(t)=\int_{a(t)}^{b(t)} e(x,t)dx
+\]
+とおくと $E'(t)\le0$ である．
+\proofhead $a'=c,b'=-c$ なので，積分区間の変化も含めて微分すると
+\begin{align*}
+ E'(t)&=-j(b,t)+j(a,t)-ce(b,t)-ce(a,t)\\
+ &=-\frac c2(u_t-cu_x)^2(b,t)
+   -\frac c2(u_t+cu_x)^2(a,t)\le0.
+\end{align*}
+初期区間で $u=u_t=0$ なら $u_x=0$ でもあるため $E(0)=0$．各時刻で積分の非負性から $u_x=u_t=0$ となり，連続性と初期値によって頂点まで $u=0$ である．この証明は明示公式を使わず有限伝播速度を示す．\proofend
+\statement{問}{}進行波 $u=F(x-ct)$ ではエネルギー流束 $j=ce$ となることを示し，左向きの進行波と比較せよ．
