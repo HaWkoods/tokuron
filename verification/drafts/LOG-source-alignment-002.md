@@ -2,3 +2,5 @@
 2026-12-13。固定Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842。Syntax.lean Term, BoundedFormula, Term.subst の再帰式、Semantics.lean Term.realize, Term.realize_subst の構造帰納証明、BoundedFormula.Realize の5構成子を再取得。Satisfiability.lean Theory.isSatisfiable_iff_isFinitelySatisfiable の超積を用いる実証明を取得。本文は SET のみを前提とするため Henkin 法を採用し、構文的完全性を超積の意味論的コンパクト性で置き換えない。ElementarySubstructures.lean は取得したが下降LS定理の個別宣言特定は未完。
 Drive: Marker (2024, corrected 2025) Ch.1 Def.1.1,1.2,1.5,1.7–1.9 の言語・構造・構文・割当て・充足、Ch.4 Lemmas 4.5–4.7 と Theorem 4.8 の標準模型と真理補題、Ch.5 Theorem 5.1 と Cor.5.2 のコンパクト性、Ch.2 Theorem 2.19 の証人選択による下降LSを実本文で再確認。前回調査の形式証明・証人性と合わせる。Markerは定数類を領域とするが、本文は閉項類を領域にして関数記号の解釈を直接定義する。自然演繹の規則は有限文脈と明示弱化を採用し、固有変数条件の弱化問題を回避する。束縛変数の改名を明示、言語拡大の保守性・新定数置換の補題を証明する。
 先行Leanに項代入の意味論・意味論的コンパクト性の対応候補を追記。Lean/lake がPATHに存在せず未実行。独自の導出体系の健全性・Henkin完全性は別の形式化を必要とする。これらを検証済みとはしない。
+
+増補：Marker Ch.1 Def.1.19,1.26, Lemma 1.20, Ex.1.60–61（否定・冠頭標準形）および Ch.7 Def.7.4, Ex.7.38（初等図式）・Ch.2 Thm.2.18（Tarski–Vaught）を本文から再確認。Mathlib ModelTheory/ElementaryMaps.lean の elementaryDiagram, ElementaryEmbedding.ofModelsElementaryDiagram, Embedding.isElementary_of_exists の型・証明を確認。上方LSは下界の形を独立に証明し、厳密な濃度等号版は後続科目へ。冠頭標準形のMathlib直接対応は未特定。

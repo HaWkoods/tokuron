@@ -39,3 +39,48 @@
 \statement{問}{}二項関係 $E$ について「各頂点がちょうど一つの隣接頂点を持つ」を文として表せ．
 \statement{問}{}三元の全順序と四元の全順序を区別する文を与えよ．
 \statement{問}{}$\operatorname{Cn}(T)=\operatorname{Cn}(S)$ と両者のモデル全体が一致することが同値であることを示せ．
+
+
+\subsection*{補足：量化を含む論理式の標準形}
+\statement{定義}{（否定標準形と冠頭標準形）}ここでは $\neg,\land,\lor,\forall,\exists,\top,\bot$ を略記のまま扱い，それらで書いた式の形を考える．否定標準形とは否定が原子式にのみ作用し，他の構成子が $\land,\lor,\forall,\exists,\top,\bot$ である式をいう．冠頭標準形とは
+\[
+ Q_1x_1\cdots Q_nx_n\,B
+\]
+の形の式で，$Q_i\in\{\forall,\exists\}$，$B$ は量化を含まない式であるものをいう．$n=0$ も許す．
+\statement{定理}{（否定標準形定理）}任意の一階論理式は，自由変数を増やさずに否定標準形の式と論理的に同値になる．ここで式の論理的同値とは全ての構造と割当てにおける真偽の一致である．
+\proofhead 各式 $A$ について $A$ と同値な否定標準形 $A^+$，$\neg A$ と同値な否定標準形 $A^-$ を同時に構造帰納法で構成する．原子式の場合は $A^+=A,A^-=\neg A$ とし，$\bot$ の場合は $A^+=\bot,A^-=\top$ とする．含意と全称量化では次のように定める．
+\begin{align*}
+ (B\to C)^+&=B^-\lor C^+,&(B\to C)^-&=B^+\land C^-,\\
+ (\forall x B)^+&=\forall x B^+,&(\forall x B)^-&=\exists x B^-.
+\end{align*}
+含意の場合の同値性は二値論理の真理値表，量化の場合は充足の定義と量化の否定による．どの場合にも再帰で構成した式は否定標準形であり，新しい自由変数を導入しない．帰納法から結論を得る．\proofend
+\statement{命題}{（量化子の移動）}$x\notin\operatorname{FV}(C)$ とする．$Q=\forall$ または $\exists$，$\circ=\land$ または $\lor$ に対して
+\[
+ (Qx B)\circ C \quad\text{と}\quad Qx(B\circ C)
+\]
+は論理的に同値である．左と右の因子を交換した形も成立する．
+\proofhead 構造 $\mathcal M$ と割当て $a$ を固定する．一致補題から $a[x\mapsto d]$ における $C$ の真偽は $d$ によらない．連言の場合，$C$ が真なら両辺の真偽は $Qx B$ の真偽と一致する．$C$ が偽なら左辺は偽であり，右辺も偽である（$Q=\forall$ の場合には領域の非空性を使う）．選言の場合，$C$ が偽なら両辺は $Qx B$ の真偽と一致し，$C$ が真なら両辺は真である（$Q=\exists$ の場合には領域の非空性を使う）．交換した形は $\land,\lor$ の可換性から従う．\proofend
+\statement{定理}{（冠頭標準形定理）}任意の一階論理式は，自由変数を増やさずに冠頭標準形の式と論理的に同値になる．さらに量化を含まない部分をリテラルの連言標準形または選言標準形に取れる．
+\proofhead まず否定標準形にする．その式の構成について帰納し，原子式・否定原子式・$\top,\bot$ は既に冠頭標準形である．量化式の内部を帰納法で冠頭標準形にすれば，外側に量化子を付加するだけでよい．
+連言または選言の場合，両因子の冠頭標準形を
+\[
+ Q_1x_1\cdots Q_mx_m B,\qquad
+ P_1y_1\cdots P_ny_n C
+\]
+とする．第7回の改名を用い，全ての束縛変数が互いに相異なり，他方の因子の自由変数にも現れないようにする．前命題により量化子を一つずつ外へ移せるので，両因子の $\circ$ による結合は
+\[
+ Q_1x_1\cdots Q_mx_m P_1y_1\cdots P_ny_n (B\circ C)
+\]
+と同値である．内部は量化を含まない．従って帰納法を完了する．
+内部の有限個の原子式を命題変数とみなして第2回の標準形定理を適用する．原子式の任意の真理値評価について同値が成立するので，各構造の割当てによって原子式の値が決まる場合にも成立する．これによって内部をCNFまたはDNFとすることができる．\proofend
+\statement{例題}{（冠頭標準形への変換）}$A=\neg\forall x(P(x)\to\exists y R(x,y))$ を変換する．
+\solutionhead 否定標準形への変換では，まず全称量化の否定，次に含意の否定，最後に存在量化の否定を使う．
+\begin{align*}
+ A&\equiv\exists x\neg(P(x)\to\exists y R(x,y))\\
+  &\equiv\exists x(P(x)\land\neg\exists y R(x,y))\\
+  &\equiv\exists x(P(x)\land\forall y\neg R(x,y))\\
+  &\equiv\exists x\forall y(P(x)\land\neg R(x,y)).
+\end{align*}
+最後の変形には $y\notin\operatorname{FV}(P(x))$ を用いた．これは「$P$ を満たす元で，どの元とも $R$ の関係にないものが存在する」という意味である．量化子の順序を任意に入れ替える操作ではない．\proofend
+\statement{問}{}$(\forall x P(x))\to\exists x Q(x)$ を冠頭標準形に直せ．
+\statement{問}{}$\forall x\exists y R(x,y)$ と $\exists y\forall x R(x,y)$ が一般に同値でないことを説明し，後者から前者が従うことを示せ．

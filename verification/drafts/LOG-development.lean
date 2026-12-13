@@ -1,6 +1,7 @@
 import Mathlib.ModelTheory.Syntax
 import Mathlib.ModelTheory.Semantics
 import Mathlib.ModelTheory.Satisfiability
+import Mathlib.ModelTheory.ElementaryMaps
 
 -- Draft candidates; no execution result.
 open FirstOrder
@@ -77,3 +78,7 @@ theorem semantic_compactness {L : Language} (T : L.Theory) :
 #print axioms term_substitution_semantics
 #print axioms semantic_compactness
 end Tokuron.LOG
+
+#check FirstOrder.Language.elementaryDiagram
+#check FirstOrder.Language.ElementaryEmbedding.ofModelsElementaryDiagram
+#check FirstOrder.Language.Embedding.isElementary_of_exists

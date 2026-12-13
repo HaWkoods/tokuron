@@ -59,4 +59,38 @@ $N=\bigcup_{n\ge0}A_n$ とおけば $N$ は非空かつ高々可算．各定数 
 \statement{問}{}有限の単一文ではなく理論全体を許しても，領域が有限であるという条件を表せない理由を説明せよ．
 \statement{問}{}グラフが有限であると仮定したとき，直径が $n$ 以下であることを一階文で表せ．
 \statement{問}{}無限モデルを持つ可算言語の完全理論について，互いに同型でない二つのモデルが存在することを示せ．
+
+\subsection*{補足：初等図式と上方への拡大}
+\statement{定義}{（初等埋め込みと初等図式）}写像 $h:M\to N$ が初等埋め込みであるとは，任意の $L$ 式と割当てについて
+\[
+ \mathcal M,a\models B\iff\mathcal N,h\circ a\models B
+\]
+となることをいう．この条件から $h$ の単射性，関数・関係・定数の保存が従う．
+各 $b\in M$ に新定数 $c_b$ を割り当てた拡大言語を $L(M)$ と書く．$\mathcal M$ において各 $c_b$ を $b$ と解釈した拡大構造を $\mathcal M^+$ とする．$\operatorname{Diag}_{\rm el}(\mathcal M)=\operatorname{Th}_{L(M)}(\mathcal M^+)$ を $\mathcal M$ の初等図式と呼ぶ．
+\statement{命題}{（初等埋め込みの基本性質）}初等埋め込み $h$ は，その像を領域とする $\mathcal N$ の初等部分構造への同型である．
+\proofhead $a,b\in M$ が異なれば $\neg(x=y)$ の充足の保存から $h(a)\ne h(b)$．任意の関数記号 $f$ について $b=f^{\mathcal M}(\boldsymbol a)$ とすると，原子式 $f(\boldsymbol x)=y$ の保存により $h(b)=f^{\mathcal N}(h(\boldsymbol a))$ となる．定数の場合も同様である．関係原子式の真偽は保存・反映されるので，像は部分構造をなし $h$ はその像への同型となる．第9回の同型による真理保存と初等埋め込みの定義を組み合わせれば，像と $\mathcal N$ の間で全ての論理式の充足が一致することが分かる．\proofend
+\statement{定理}{（初等図式のモデル）}$L(M)$ 構造 $\mathcal N^+$ が $\operatorname{Diag}_{\rm el}(\mathcal M)$ を満たすなら，
+\[
+ h:M\to N,\qquad b\mapsto c_b^{\mathcal N^+}
+\]
+は $\mathcal M$ から $\mathcal N^+|_L$ への初等埋め込みとなる．
+\proofhead 任意の式 $B$ と割当て $a$ を固定し，自由変数を $x_1,\ldots,x_n$ とする．$b_i=a(x_i)$ と置くと
+\[
+ B_0=B[c_{b_1}/x_1,\ldots,c_{b_n}/x_n]
+\]
+は $L(M)$ の文である．第8回の代入補題を繰り返すと $\mathcal M,a\models B$ と $\mathcal M^+\models B_0$ が同値になる．$\mathcal M^+\models B_0$ なら $B_0\in\operatorname{Diag}_{\rm el}(\mathcal M)$ なので $\mathcal N^+\models B_0$．逆に $\mathcal M^+\not\models B_0$ なら $\neg B_0$ が初等図式に属すため $\mathcal N^+\not\models B_0$．従って両構造で $B_0$ の真偽が一致する．再び代入補題を $\mathcal N^+$ に適用すれば $\mathcal N^+\models B_0$ と $\mathcal N^+|_L,h\circ a\models B$ が同値である．これで初等埋め込みの定義を満たす．\proofend
+\statement{定理}{（上方Löwenheim--Skolemの定理：下界）}無限の $L$ 構造 $\mathcal M$ と任意の集合 $I$ に対し，$\mathcal M$ の初等拡大 $\mathcal N$ であって，その領域のうち $M$ の外部に $I$ の単射像を持つものが存在する．
+\proofhead $L(M)$ にさらに相異なる新定数 $d_i$ ($i\in I$) を加え，
+\begin{align*}
+ T'=\operatorname{Diag}_{\rm el}(\mathcal M)
+ &\cup\{\neg(d_i=d_j):i\ne j\}\\
+ &\cup\{\neg(d_i=c_b):i\in I,\ b\in M\}
+\end{align*}
+を考える．有限部分集合に現れる $d_i$ は有限個であり，避けるべき $c_b$ も有限個である．$M$ が無限なので，元の $\mathcal M^+$ の拡大においてその $d_i$ を互いに異なり，指定された有限個の $b$ とも異なる元として解釈できる．それ以外の定数は任意の元に解釈すればよい．従って有限充足可能であり，コンパクト性によって $T'$ のモデル $\mathcal K$ が存在する．
+初等図式のモデルの定理により $h:b\mapsto c_b^{\mathcal K}$ は $\mathcal M$ の初等埋め込みである．$i\mapsto d_i^{\mathcal K}$ は単射で，その像は $h(M)$ と交わらない．$h(M)$ の各元を対応する $b$ に置き換え，残りの元には $M$ と交わらない別の集合の元を対応させる全単射で構造を移送する．こうすれば $M$ を文字通り部分集合として含む初等拡大 $\mathcal N$ が得られる．\proofend
+\statement{例題}{（初等拡大と濃度の非一意性）}可算無限構造 $\mathcal M$ が与えられたとする．
+\solutionhead 非可算集合 $I$ に上方への拡大を適用すると，$\mathcal M$ と初等同値だが非可算の構造を得る．初等同値は全ての文の真偽の一致であるにもかかわらず，濃度さえ一般には決定しない．初等図式は文の真偽だけでなく，指定された元を含む全ての論理式の真偽を保存する点で完全理論より強い要求である．\proofend
+\statement{問}{}初等埋め込みの合成が初等埋め込みであることを示せ．
+\statement{問}{}初等部分構造 $\mathcal M\preceq\mathcal N$ において，$\mathcal M$ が有限ならば $\mathcal M=\mathcal N$ となることを示せ．
+
 以上で，形式言語の構文から始め，構造の意味論，形式的証明，健全性，Henkinによる完全性およびコンパクト性を得た．これらは公理的集合論，モデル理論，証明論の出発点となる．Gödelの不完全性定理は，本講義で扱った一階論理の完全性定理とは異なる問題であり，算術の形式化と計算可能性を必要とするため後続科目で扱う．
