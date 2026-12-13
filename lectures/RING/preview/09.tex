@@ -1,7 +1,7 @@
 \lecture{Gaussの補題と既約性}
 原始性の二つの概念を区別する．一般可換環で係数が生成するイデアルが全体となる条件と，UFDにおける最大公約元が単元となる条件とは一般には異なる．Atiyah--Macdonald，第1章問2(iv) の主張を最初に扱う．
-\st{定義}{係数イデアル} $f=\sum a_iX^i$ に対し $\mathfrak c(f)=(a_0,a_1,\ldots)$ と置く．$\mathfrak c(f)=R$ のときイデアルの意味で原始的という．
-\st{定理}{一般可換環上の原始性} 任意の可換環 $R$ で $\mathfrak c(fg)=R\iff \mathfrak c(f)=\mathfrak c(g)=R$．
+\st{定義}{係数イデアル} 可換環 $R$ 上の多項式について，$f=\sum a_iX^i$ に対し $\mathfrak c(f)=(a_0,a_1,\ldots)$ と置く．$\mathfrak c(f)=R$ のときイデアルの意味で原始的という．
+\st{定理}{一般可換環上の原始性} 任意の可換環 $R$ と多項式 $f,g\in R[X]$ について $\mathfrak c(fg)=R\iff \mathfrak c(f)=\mathfrak c(g)=R$．
 \proofhead $\mathfrak c(fg)\subset\mathfrak c(f)\mathfrak c(g)\subset\mathfrak c(f)\cap\mathfrak c(g)$ なので必要性は明らか．逆に $\mathfrak c(fg)$ が真なら極大イデアル $M$ に含まれる．係数の剰余写像 $R[X]\to(R/M)[X]$ では $fg$ の像が零．$R/M$ は体でその多項式環は整域だから $f$ 又は $g$ の像が零であり，その係数イデアルは $M$ に含まれる．矛盾．\proofend
 \st{定義}{内容と原始多項式} 以下 $R$ はUFD，$K=\Frac(R)$ とする．非零多項式 $f$ の係数の最大公約元（同伴を除く）を内容 $c(f)$ とし，$c(f)$ が単元なら原始多項式という．$f=c(f)f_0$ と書けば $f_0$ は原始的である．二つの原始性の違いは，本回後半で $k[X,Y]$ がUFDであることを示した後の問で確認する．
 \st{補題}{原始多項式の積} $f,g$ が原始的なら $fg$ も原始的である．従って $c(fg)$ は $c(f)c(g)$ と同伴である．
