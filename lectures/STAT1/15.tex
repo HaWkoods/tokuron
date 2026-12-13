@@ -1,15 +1,15 @@
 \lecture{線形回帰と統計模型の幾何}
 最後に，線形代数学 II の直交射影と本講の正規標本の理論を組み合わせる．単なる平均の推定を，複数の説明変数をもつ線形模型へ一般化する．
-\statement{定義}{（固定計画の線形模型）} 既知の実 $n\times d$ 行列 $A$（列階数 $d<n$）に対し観測ベクトル $Y=A\beta+\varepsilon$ を考える．未知係数 $\beta\in\R^d$，誤差 $\varepsilon$ の各座標は独立で平均0，共通分散 $\sigma^2>0$ とする．正規線形模型ではさらに誤差が正規分布に従うと仮定する．説明変数を固定して扱うため，説明変数の分布を仮定しない．
-\statement{定理}{（最小二乗推定量）} 残差平方和 $\|Y-Ab\|^2$ を最小化する一意な $b$ は
+\statement{定義}{（固定計画の線形模型）} 正整数 $n,d$ と既知の実 $n\times d$ 行列 $A$（列階数 $d<n$）に対し観測ベクトル $Y=A\beta+\varepsilon$ を考える．未知係数 $\beta\in\R^d$，誤差 $\varepsilon$ の各座標は独立で平均0，共通分散 $\sigma^2>0$ とする．正規線形模型ではさらに誤差が正規分布に従うと仮定する．説明変数を固定して扱うため，説明変数の分布を仮定しない．
+\statement{定理}{（最小二乗推定量）} 固定計画の線形模型 $Y=A\beta+\varepsilon$（$A$ は列階数 $d<n$ の実 $n\times d$ 行列）における残差平方和 $\|Y-Ab\|^2$ を最小化する一意な $b$ は
 \[\widehat\beta=(A^{\mathsf T}A)^{-1}A^{\mathsf T}Y.\]
 また $P=A(A^{\mathsf T}A)^{-1}A^{\mathsf T}$ は $\operatorname{Im}A$ への直交射影で，残差は $(I-P)Y$ である．
 \proofhead 列階数が $d$ なので $v\ne0$ なら $v^{\mathsf T}A^{\mathsf T}Av=\|Av\|^2>0$ であり，逆行列が存在する．正規方程式 $A^{\mathsf T}(Y-Ab)=0$ の解が上式である．任意の $b$ に対し
 \[\|Y-Ab\|^2=\|Y-A\widehat\beta\|^2+\|A(b-\widehat\beta)\|^2\]
 となるのは二つのベクトルが直交するためである．第二項は $b=\widehat\beta$ のときのみ0．$P=P^{\mathsf T}=P^2$ かつ像が $\operatorname{Im}A$ であることは行列積から従う．\proofend
-\statement{命題}{（不偏性と共分散行列）} $\E\widehat\beta=\beta$，$\Cov(\widehat\beta)=\sigma^2(A^{\mathsf T}A)^{-1}$ である．ここでベクトルの共分散行列は中心化したベクトルとその転置の積の期待値である．
+\statement{命題}{（不偏性と共分散行列）} 固定計画の線形模型 $Y=A\beta+\varepsilon$ の最小二乗推定量 $\widehat\beta$ に対し，$\E\widehat\beta=\beta$，$\Cov(\widehat\beta)=\sigma^2(A^{\mathsf T}A)^{-1}$ である．ここでベクトルの共分散行列は中心化したベクトルとその転置の積の期待値である．
 \proofhead $B=(A^{\mathsf T}A)^{-1}A^{\mathsf T}$ とおけば $BA=I_d$，$\widehat\beta=\beta+B\varepsilon$ である．$\E\varepsilon=0$，$\E(\varepsilon\varepsilon^{\mathsf T})=\sigma^2I$ を代入すると $\sigma^2BB^{\mathsf T}=\sigma^2(A^{\mathsf T}A)^{-1}$ を得る．\proofend
-\statement{定理}{（線形不偏推定量の最小分散）} 任意の線形不偏推定量 $CY$（全ての $\beta$ で不偏）と任意の $u\in\R^d$ について
+\statement{定理}{（線形不偏推定量の最小分散）} 固定計画の線形模型 $Y=A\beta+\varepsilon$ に対する任意の線形不偏推定量 $CY$（全ての $\beta$ で不偏）と任意の $u\in\R^d$ について
 \[\Var(u^{\mathsf T}CY)\ge\Var(u^{\mathsf T}\widehat\beta).\]
 \proofhead 不偏性は $CA=I_d$ と同値である．$D=C-B$ と置くと $DA=0$ である．従って $DB^{\mathsf T}=DA(A^{\mathsf T}A)^{-1}=0$，転置も0であるから
 \[CC^{\mathsf T}=BB^{\mathsf T}+DD^{\mathsf T}.\]
