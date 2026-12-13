@@ -51,3 +51,18 @@ $c\ne0$ なら商についても対応する結論が成立する．
 \statement{問}{}$X_n\xrightarrow{d}c$（定数）なら $X_n\xrightarrow{\Pp}c$ であることを示せ．
 \statement{問}{}分布収束は期待値の収束を一般には導かないことを例で示せ．
 \statement{問}{}$\mu_n\Rightarrow\mu$ なら $\int |x|^p\,d\mu\le\liminf_n\int |x|^p\,d\mu_n$ ($p>0$) を示せ．
+
+\statement{例題}{（収束概念の含意と逆の反例）}同一確率空間上の確率変数を考える．$1\le q<p<\infty$ とし，既出の結果をまとめる．
+\[
+\begin{array}{ccccc}
+ L^p&\Longrightarrow& L^q& &\text{概収束}\\
+ &&\Downarrow&&\Downarrow\\
+ &&\multicolumn{3}{c}{\text{確率収束}}\\
+ &&\multicolumn{3}{c}{\Downarrow}\\
+ &&\multicolumn{3}{c}{\text{分布収束}}
+\end{array}
+\]
+\solutionhead 逆の含意は一般には成立しない．例題8.6の二進分割の指示関数列は全ての有限指数で $L^p$ 収束するが概収束しない．例題8.7の $n\ind_{(0,1/n)}$ は概収束するが $L^1$ 収束せず，従ってどの $p\ge1$ でも $L^p$ 収束しない．さらに $n^{1/p}\ind_{(0,1/n)}$ は $q$ 次モーメントが $n^{q/p-1}\to0$ となる一方，$p$ 次モーメントは1なので $L^q$ から $L^p$ への逆も成立しない．第13回の $X_n=-X$（公平な符号変数）は分布収束するが確率収束しない．
+
+逆向きを得る条件として，第8回の部分列判定（確率収束なら任意の部分列から概収束部分列を抽出），第9回のVitaliの収束定理（一様可積分性と確率収束による $L^1$ 収束），および定数への分布収束なら確率収束（問13.11）を挙げられる．概収束と $L^p$ 収束の間には一般にはいずれの向きの含意もない．\proofend
+\statement{問}{（一様可積分性による逆向き）}$X_n\xrightarrow{\Pp}X$ で $\{|X_n|^p:n\ge1\}$ が一様可積分なら $X_n\to X$ in $L^p$ となることを示せ（$1\le p<\infty$）．
