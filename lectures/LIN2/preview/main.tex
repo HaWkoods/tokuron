@@ -46,7 +46,7 @@
 \begin{df}[商空間] 体 $\F$ 上の有限次元線形空間 $V$ と $x,y\in V,a\in\F$ をとる．$V$ の部分空間 $U$ に対し $x\sim y\Leftrightarrow x-y\in U$ とおく．商集合 $V/U$ （集合と論理 定義9.3）の元を $x+U$ と書き，和とスカラー倍を
 \[(x+U)+(y+U)=(x+y)+U,\qquad a(x+U)=ax+U\]
 で定める．$q:V\to V/U$, $q(x)=x+U$ を商写像という．\end{df}
-\begin{pr}[商空間の線形性]\label{quot} 体 $\F$ 上の有限次元線形空間 $V$ の部分空間 $U$ と商写像 $q:V\to V/U$ をとる．上の演算は代表元によらず定まり，$V/U$ は線形空間となる．$q$ は全射線形写像で $\ker q=U$，$\dim V/U=\dim V-\dim U$ である．\end{pr}
+\begin{pr}[商空間の線形性]\label{quot} 体 $\F$ 上の有限次元線形空間 $V$ の部分空間 $U$ と商写像 $q:V\to V/U$ をとる．商空間の加法とスカラー倍は代表元によらず定まり，$V/U$ は線形空間となる．$q$ は全射線形写像で $\ker q=U$，$\dim V/U=\dim V-\dim U$ である．\end{pr}
 \begin{proof} $x,y\in V$ に対し $x\sim y$ を $x-y\in U$ によって定める．$U$ は零元を含み，加法と加法逆元に閉じているので，これは同値関係である．$x,x',y,y'\in V$，$a\in\F$ に対し $x-x',y-y'\in U$ なら
 \[
 (x+y)-(x'+y')=(x-x')+(y-y')\in U,\qquad ax-ax'=a(x-x')\in U.
@@ -156,7 +156,7 @@ $v\ne0$ なら $v$ を含む基底をとり，その基底における $v$ の�
 \begin{proof} 各 $1\le s\le k$ と $v_s\in V_s$ に対し $v_s=\sum_i a^{(s)}_i e^{(s)}_i$ を代入して多重線形性を順に用いると
 \[B(v_1,\ldots,v_k)=\sum_{i_1,\ldots,i_k}a^{(1)}_{i_1}\cdots a^{(k)}_{i_k}B(e^{(1)}_{i_1},\ldots,e^{(k)}_{i_k})\]
 を得る．逆に右辺によって定めた写像は各座標について線形であり，指定値を取る．\end{proof}
-\begin{df}[双線形形式と非退化性]\label{bilform} 同じ体 $\F$ 上の有限次元線形空間 $V,W$ の間の双線形形式 $b:V\times W\to\F$ に対し左核を $\{v:b(v,w)=0\ (\forall w)\}$，右核を $\{w:b(v,w)=0\ (\forall v)\}$ と定める．両核が零であるとき非退化という．$V=W$ の場合，$b(x,y)=b(y,x)$ を対称性，$b(x,x)=0$ を交代性という．\end{df}
+\begin{df}[双線形形式と非退化性]\label{bilform} 同じ体 $\F$ 上の有限次元線形空間 $V,W$ の間の双線形形式 $b:V\times W\to\F$ に対し左核を $\{v\in V:b(v,w)=0\ (\forall w\in W)\}$，右核を $\{w\in W:b(v,w)=0\ (\forall v\in V)\}$ と定める．両核が零であるとき非退化という．$V=W$ の場合，$b(x,y)=b(y,x)$ を対称性，$b(x,x)=0$ を交代性という．\end{df}
 \begin{pr}[双線形形式の行列と双対]\label{bilmat} 同じ体 $\F$ 上の有限次元線形空間 $V,W$ の間の双線形形式 $b:V\times W\to\F$ をとる．基底 $(e_i),(f_j)$ に関する行列 $A=(b(e_i,f_j))$ を用いれば $b(x,y)=x^{\mathsf t}Ay$（$x,y$ は座標列）である．基底変換行列 $P,Q$ により行列は $P^{\mathsf t}AQ$ に変わる．有限次元では非退化性は $\dim V=\dim W$ かつ $A$ が可逆であることと同値である．\end{pr}
 \begin{proof} 定理\ref{multicoords}の $k=2$ の場合が第一式である．座標の変換 $x=Px',y=Qy'$ を代入すれば変換式を得る．左核は $A^{\mathsf t}$ の核，右核は $A$ の核に対応する．両者が零なら行階数と列階数の一致から $\rank A=\dim V=\dim W$ であり，逆も従う．また $v\mapsto b(v,\cdot)$ は $V\to W^*$ の線形写像となり，この写像が同型であることと非退化性は同値である．\end{proof}
 \begin{pr}[対称形式と交代形式]\label{bilpolar} 体 $\F$ 上の有限次元線形空間 $V$ 上の双線形形式 $b:V\times V\to\F$ をとる．交代双線形形式は $b(x,y)=-b(y,x)$ を満たす．$1+1\ne0$ の体（標数が2でない体）では逆も成立し，任意の双線形形式は対称形式と交代形式の和に一意に分解できる．対称形式は $q(x)=b(x,x)$ から
@@ -225,7 +225,7 @@ e^{i_1}\wedge\cdots\wedge e^{i_k}\quad(1\le i_1<\cdots<i_k\le n)
 \begin{proof} $f=0$ または $\deg f<\deg g$ なら $q=0,r=f$ でよい．それ以外では$f$ の最高次係数を $g$ の最高次係数で割った元を $c\in\F$ とし，$cX^{\deg f-\deg g}g$ を引くと零になるか次数が減る．これを繰り返して商と余りを得る．二つの表示の差 $(q-q')g=r'-r$ で，右辺は零または次数が $\deg g$ 未満である．$q-q'\ne0$ なら左辺は非零で次数が $\deg g$ 以上となり矛盾する（命題\ref{polycalc}）．従って $q=q'$，さらに $r=r'$．\end{proof}
 \begin{cor}[因数定理]\label{factor} 体 $\F$ 上の多項式 $f\in\F[X]$ と $a\in\F$ をとる．$f(a)=0$ と $X-a$ が $f$ を割り切ることは同値である．非零の $n$ 次多項式の相異なる根は高々 $n$ 個である．\end{cor}
 \begin{proof} $X-a$ による除法の余りは定数で，$a$ での値に等しい．相異なる根 $a_1,\ldots,a_l\in\F$ があれば，$X-a_1$ で割った商は $a_2,\ldots,a_l$ を根にもつ（各 $a_j-a_1\ne0$）．繰り返し除けば次数が少なくとも $l$ 減るから $l\le n$．\end{proof}
-\begin{df}[線形作用素と多項式の代入] 体 $\F$ 上の有限次元線形空間 $V$ について，$V\to V$ の線形写像を線形作用素といい，$\End(V)$ でその全体を表す．$T^0=I$，$T^{k+1}=TT^k$ として $p(T)=\sum_i a_i T^i$ と定める．\end{df}
+\begin{df}[線形作用素と多項式の代入] 体 $\F$ 上の有限次元線形空間 $V$ について，$V\to V$ の線形写像を線形作用素といい，$\End(V)$ でその全体を表す．$T\in\End(V)$，多項式 $p(X)=\sum_i a_iX^i\in\F[X]$ に対し $T^0=I$，$T^{k+1}=TT^k$（$k\ge0$）として $p(T)=\sum_i a_i T^i$ と定める．\end{df}
 \begin{pr}[代入の演算法則]\label{eval} 体 $\F$ 上の有限次元線形空間 $V$ の線形作用素 $T:V\to V$ と多項式 $p,q\in\F[X]$ をとる．$(p+q)(T)=p(T)+q(T)$，$(pq)(T)=p(T)q(T)$，$1(T)=I$．特に $p(T),q(T)$ は可換である．\end{pr}
 \begin{proof} $p(X)=\sum_i a_iX^i$，$q(X)=\sum_j b_jX^j$（$a_i,b_j\in\F$，添字は非負整数） と書く．和については係数ごとの和と作用素の和が対応するから第一式が成立する．積については
 \[
@@ -261,7 +261,7 @@ $p(T)=0$ と仮定する．多項式の除法により $p=qm+r$，$r=0$ また�
 \begin{proof} 置換公式で最高次 $X^n$ を生じるのは対角項の積のみである．基底変換（線形代数学 I 定理11.7）で $A'=P^{-1}AP$ となる．行列式の積公式（線形代数学 I 定理14.1）の証明は多項式係数にも適用できる（交代多重線形の展開は有限和のみを用いる）ので不変性が従う．固有値の条件は $\lambda I-A$ が可逆でないこと，すなわち行列式が零であること（線形代数学 I 定理14.3）に等しい．\end{proof}
 \begin{pr}[多項式と固有ベクトル]\label{evaleig} 体 $\F$ 上の有限次元線形空間 $V$ の線形作用素 $T:V\to V$，多項式 $p\in\F[X]$，$\lambda\in\F$ と $v\in V\setminus\{0\}$ に対し，$Tv=\lambda v$ なら $p(T)v=p(\lambda)v$ である．従って固有値は $m_T$ の根である．\end{pr}
 \begin{proof} 各非負整数 $k$ について $T^kv=\lambda^kv$ を帰納法で示して代入する．$p=m_T$ とすると $v\ne0$ だから $m_T(\lambda)=0$．\end{proof}
-\begin{thm}[異なる固有空間の直和]\label{eigsum} 体 $\F$ 上の有限次元線形空間 $V$ の線形作用素 $T:V\to V$ の相異なるスカラー $\lambda_1,\ldots,\lambda_r$ に対して $\sum_i E_{\lambda_i}$ は直和である．\end{thm}
+\begin{thm}[異なる固有空間の直和]\label{eigsum} 体 $\F$ 上の有限次元線形空間 $V$ の線形作用素 $T:V\to V$ と相異なるスカラー $\lambda_1,\ldots,\lambda_r\in\F$ に対して $\sum_i E_{\lambda_i}$ は直和である．\end{thm}
 \begin{proof} $v_i\in E_{\lambda_i}$ とし，$\sum_i v_i=0$ と仮定する．直和であることを示すには，この等式から全ての $v_i=0$ が従うことを示せばよい．一つの添字 $1\le j\le r$ を固定し，
 \[
 p_j(X)=\prod_{i\ne j}(X-\lambda_i)
@@ -531,7 +531,7 @@ $x=(x-cy)+cy$ という分解の二項は互いに直交する．内積を展開
 \begin{proof} 第一式は内積の性質による．二乗を展開して交差項 $2\Re\ip{x}{y}$ を定理\ref{cs}で評価する．直交時には交差項が零となる．\end{proof}
 \begin{df}[直交と正規直交基底] 実または複素の有限次元内積空間 $V$ の $x,y\in V$ について，$\ip{x}{y}=0$ のとき直交するという．$\ip{e_i}{e_j}=\delta_{ij}$ を満たす列を正規直交列といい，基底でもある場合は正規直交基底という．\end{df}
 \begin{thm}[Gram--Schmidtの直交化]\label{gs} 実または複素の有限次元内積空間 $V$ をとる．独立列 $(v_1,\ldots,v_m)$ に対し，各初めの $j$ 元の生成部分空間を保存する正規直交列が存在する．特に有限次元内積空間は正規直交基底をもつ．\end{thm}
-\begin{proof} $1\le j\le n$ とし，$e_1,\ldots,e_{j-1}$ を既に構成し，それらが正規直交で $\Span(e_1,\ldots,e_{j-1})=\Span(v_1,\ldots,v_{j-1})$ を満たすとする．$v_j$ から先行ベクトルの方向の成分を除くため
+\begin{proof} $1\le j\le m$ とし，$e_1,\ldots,e_{j-1}$ を既に構成し，それらが正規直交で $\Span(e_1,\ldots,e_{j-1})=\Span(v_1,\ldots,v_{j-1})$ を満たすとする．$v_j$ から先行ベクトルの方向の成分を除くため
 \[
 u_j=v_j-\sum_{i<j}\ip{v_j}{e_i}e_i
 \]
@@ -735,7 +735,7 @@ $Tv_j=\sigma_j u_j$ に着目し，$x_0=\sum_{j=1}^r(\ip{b}{u_j}/\sigma_j)v_j$ �
 \begin{df}[Frobeniusノルム] 同じ体 $\F=\R$ または $\C$ 上の有限次元内積空間 $V,W$ をとる．$T:V\to W$ に対し，$V$ の正規直交基底 $(e_j)$ を用いて $\norm{T}_{\mathrm F}=(\sum_j\norm{Te_j}^2)^{1/2}$ と定める．$V,W$ の正規直交基底に関する行列 $A=(a_{ij})$ では $\norm{T}_{\mathrm F}^2=\sum_{i,j}|a_{ij}|^2$ である．\end{df}
 \begin{pr}[Frobeniusノルムの不変性]\label{frobenius} 同じ体 $\F=\R$ または $\C$ 上の有限次元内積空間 $V,W$ と線形写像 $T,R:V\to W$，$a\in\F$ をとる．$\norm{T}_{\mathrm F}$ は正規直交基底によらず，$\norm{T}_{\mathrm F}^2=\sum_{j=1}^r\sigma_j^2$ である．また $\norm{T}_{\mathrm F}\ge0$，$\norm{T}_{\mathrm F}=0\Leftrightarrow T=0$，$\norm{aT}_{\mathrm F}=|a|\norm{T}_{\mathrm F}$，$\norm{T+R}_{\mathrm F}\le\norm{T}_{\mathrm F}+\norm{R}_{\mathrm F}$ が成り立つ．\end{pr}
 \begin{proof} 特異値分解から $\norm{Te_i}^2=\sum_{j=1}^r\sigma_j^2|\ip{e_i}{v_j}|^2$．$i$ について和をとり系\ref{oncoord}を $v_j$ に適用する．$V,W$ の正規直交基底を固定すれば，定義の平方根は行列成分を一列に並べたベクトルの標準内積によるノルムであるため，系\ref{norm}から残りの性質が従う．\end{proof}
-\begin{thm}[最良低階数近似]\label{ey} 同じ体 $\F=\R$ または $\C$ 上の有限次元内積空間 $V,W$ と線形写像 $T:V\to W$ に対し，特異値分解の定理の記号 $\sigma_j,u_j,v_j,r$ を用いる．整数 $k\ge0$ に対し，$T_kx=\sum_{j=1}^{\min(k,r)}\sigma_j\ip{x}{v_j}u_j$ とおく．$\rank T_k\le k$ である．$k<r$ のとき，階数 $k$ 以下の全ての線形写像 $B:V\to W$ に対して
+\begin{thm}[最良低階数近似]\label{ey} 同じ体 $\F=\R$ または $\C$ 上の有限次元内積空間 $V,W$ と線形写像 $T:V\to W$ に対し，特異値分解の定理の記号 $\sigma_j,u_j,v_j,r$ を用いる．整数 $k\ge0$ に対し，線形写像 $T_k:V\to W$ を $x\in V$ について $T_kx=\sum_{j=1}^{\min(k,r)}\sigma_j\ip{x}{v_j}u_j$ とおく．$\rank T_k\le k$ である．$k<r$ のとき，階数 $k$ 以下の全ての線形写像 $B:V\to W$ に対して
 \[\norm{T-B}_{\mathrm{op}}\ge\sigma_{k+1},\qquad \norm{T-B}_{\mathrm F}^2\ge\sum_{j>k}\sigma_j^2 .\]
 両不等式で $B=T_k$ のとき等号が成り立つ．$k\ge r$ のときは $T_k=T$ であり，両誤差は0となる．\end{thm}
 \begin{proof} $T_k$ の像は $\Span(u_1,\ldots,u_{\min(k,r)})$ に含まれるから階数は高々 $k$ である．$k\ge r$ なら特異値分解の非零項を全て含むので $T_k=T$ となる．以下 $k<r$ とし，階数が $k$ 以下の任意の線形写像 $B:V\to W$ を考える．
