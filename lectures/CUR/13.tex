@@ -1,7 +1,7 @@
 \lecture{曲面の基本方程式}
 接ベクトルの微分を接成分と法成分に分ける．以下，添字は1,2を動き，反復する上下添字について和を取る．$g_{ij}=\langle X_i,X_j\rangle$，$(g^{ij})=G^{-1}$ と書く．
 \statement{命題}{（Gauss・Weingarten公式）}
-\[
+正則曲面 $S\subset\mathbb R^3$ の局所座標 $X:U\to S$（$U\subset\mathbb R^2$ は開集合） と局所単位法線 $n$ をとる．$X_i=\partial_i X$，$g_{ij}=\langle X_i,X_j\rangle$，$(g^{ij})=(g_{ij})^{-1}$，$b_{ij}=\langle X_{ij},n\rangle$ とする．添字は $1,2$ を走り，重複添字について和を取る．以下の式が成り立つ．\[
  X_{ij}=\Gamma^k_{ij}X_k+b_{ij}n,\qquad
  n_i=-b_{ij}g^{jk}X_k,
 \quad
@@ -13,7 +13,7 @@
 \]
 逆行列を掛ければ接成分が定まる．法線微分の式は $\langle n_i,X_j\rangle=-b_{ij}$ から従う．\proofend
 \statement{定理}{（Gauss・Codazzi方程式）} 
-\[
+正則曲面 $S\subset\mathbb R^3$ の局所座標 $X:U\to S$（$U\subset\mathbb R^2$ は開集合） と局所単位法線 $n$ をとる．第一・第二基本形式の成分を $g_{ij},b_{ij}$，逆行列の成分を $g^{ij}$，Christoffel記号を $\Gamma^k_{ij}$ とする．添字は $1,2$ を走り，重複添字について和を取る．\[
  R^l{}_{kij}=\partial_i\Gamma^l_{jk}-\partial_j\Gamma^l_{ik}
  +\Gamma^m_{jk}\Gamma^l_{im}-\Gamma^m_{ik}\Gamma^l_{jm}
  =b_{jk}b_{im}g^{ml}-b_{ik}b_{jm}g^{ml},
@@ -24,13 +24,13 @@
 \]
 \proofhead $\partial_i X_{jk}$ にGauss公式を代入して微分する．接成分の係数は $\partial_i\Gamma^l_{jk}+\Gamma^m_{jk}\Gamma^l_{im}-b_{jk}b_{im}g^{ml}$ であり，法成分は $\partial_i b_{jk}+\Gamma^m_{jk}b_{im}$ である．$i,j$ を交換した式と比較し，$\Gamma^m_{ij}=\Gamma^m_{ji}$ を用いると両式を得る．\proofend
 \statement{例}{} 平面の直交座標ではすべての $\Gamma,b$ が零である．円柱の第8回の座標も $\Gamma=0$ だが $b_{11}=-1/r$ である．Gauss方程式は $\det B=0$ であることに対応する．
-\statement{命題}{（曲面上の接ベクトルの微分の接成分）} 曲線 $\gamma=X(c(t))$ に沿う滑らかな接ベクトル場を $V=v^kX_k$ と書く．$V'$ の接成分 $D_tV$ は
+\statement{命題}{（曲面上の接ベクトルの微分の接成分）} 正則曲面 $S\subset\mathbb R^3$ の局所座標 $X:U\to S$（$U\subset\mathbb R^2$ は開集合） と区間 $I\subset\mathbb R$ 上の座標曲線 $c:I\to U$ をとる．曲線 $\gamma=X(c(t))$ に沿う滑らかな接ベクトル場を $V=v^kX_k$ と書く．$V'$ の接成分 $D_tV$ は
 \[
  D_tV=(\dot v^l+\Gamma^l_{ik}\dot c^iv^k)X_l
 \]
 である．
 \proofhead 積の微分によって $V'=\dot v^kX_k+v^k\dot c^iX_{ik}$ となる．Gauss公式で $X_{ik}$ を分解し法成分を除けば式を得る．定義は周囲空間の微分の直交射影であるため座標に依存しない．\proofend
-\statement{命題}{（計量と接成分の微分）} 曲線上の接ベクトル場 $V,W$ に対し
+\statement{命題}{（計量と接成分の微分）} 正則曲面 $S\subset\mathbb R^3$ 上の滑らかな曲線 $\gamma:I\to S$ をとる．曲線上の接ベクトル場 $V,W$ に対し
 \[
  \frac d{dt}\langle V,W\rangle
  =\langle D_tV,W\rangle+\langle V,D_tW\rangle.
@@ -57,8 +57,8 @@ $\Gamma^1_{22}=-\sin\theta\cos\theta,\ \Gamma^2_{12}=\Gamma^2_{21}=\cot\theta$
  (\partial_i\lambda)g_{jk}=(\partial_j\lambda)g_{ik}
 \]
 を得る．$i=1,j=2$ とし $k=1,2$ を代入すると $G$ の二行の線形独立性から $\partial_1\lambda=\partial_2\lambda=0$．従って $\lambda$ は一定である．$\lambda=0$ なら平面の部分である．$\lambda\ne0$ なら $n_i=-\lambda X_i$ より $X+\lambda^{-1}n$ が一定であり，半径 $1/|\lambda|$ の球面の部分となる．
-\statement{定義}{（平行な接ベクトル場）} 曲線 $\gamma$ に沿う滑らかな接ベクトル場 $V$ に対して $D_tV=0$ が成り立つとき，$V$ は曲線に沿って平行であるという．
-\statement{命題}{（平行移動の存在と内積の保存）} 一つの座標近傍内に含まれる曲線に対し，任意の初期接ベクトルから始まる平行な接ベクトル場は一意に存在する．また二つの平行なベクトル場 $V,W$ の内積は一定である．
+\statement{定義}{（平行な接ベクトル場）} 正則曲面 $S\subset\mathbb R^3$ 上で考える．曲線 $\gamma$ に沿う滑らかな接ベクトル場 $V$ に対して $D_tV=0$ が成り立つとき，$V$ は曲線に沿って平行であるという．
+\statement{命題}{（平行移動の存在と内積の保存）} 正則曲面 $S\subset\mathbb R^3$ の局所座標 $X:U\to S$（$U\subset\mathbb R^2$ は開集合） について，一つの座標近傍内に含まれる曲線に対し，任意の初期接ベクトルから始まる平行な接ベクトル場は一意に存在する．また二つの平行なベクトル場 $V,W$ の内積は一定である．
 \proofhead $V=v^kX_k$ とおく．平行性は
 \[
  \dot v^l=-\Gamma^l_{ik}(c(t))\dot c^i v^k
