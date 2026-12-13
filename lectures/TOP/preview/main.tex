@@ -61,7 +61,7 @@
 \begin{center}\begin{tikzpicture}[scale=.85]
 \draw (0,0) circle (1.55);\draw (.65,.2) circle (.65);\fill (0,0) circle (1.6pt) node[below]{$x$};\fill (.65,.2) circle (1.6pt) node[above]{$y$};\draw[->] (0,0)--(-1.55,0) node[midway,above]{$r$};\node at (2.95,.6){$B_d(y,s)\subset B_d(x,r)$};
 \end{tikzpicture}\end{center}
-\begin{worked}[関数の距離] $C([0,1])$ を実数値連続関数全体とする．$d_\infty(f,g)=\max_{[0,1]}|f-g|$ が距離となることを示せ．\end{worked}
+\begin{worked}[関数の距離] $C([0,1])$ を$[0,1]$ 上の実数値連続関数全体とする．$d_\infty(f,g)=\max_{[0,1]}|f-g|$ が距離となることを示せ．\end{worked}
 \begin{sol} 微分積分学 I 定理9.1で最大値が存在する．非負性・対称性・分離性は各点での絶対値の性質による．任意の $f,g,h\in C([0,1])$ と $t\in[0,1]$ に対し $|f(t)-h(t)|\le |f(t)-g(t)|+|g(t)-h(t)|$ の最大値をとれば三角不等式を得る．\end{sol}
 \begin{ex}[同時開講科目の応用例：作用素の距離] 有限次元実または複素内積空間の間の線形写像全体に $d(S,T)=\norm{S-T}_F$ とおく．線形代数学 II 定義15.6，命題15.7のFrobeniusノルムの性質から距離となる．\end{ex}
 \begin{problem}[距離の変換] 距離空間 $(X,d)$ に対し，$\min(d,1)$ が距離であることを示せ．\end{problem}
@@ -304,7 +304,7 @@ q^{-1}(g^{-1}(W))=(gq)^{-1}(W)
 
 \begin{df}[点列の収束] 位相空間 $X$ の点 $x\in X$ と点列 $(x_n)$ をとる．点列 $(x_n)$ が $x$ に収束するとは，$x$ の任意の近傍 $U$ に対し十分大きい $n$ で $x_n\in U$ となることをいう．$x_n\to x$ と書く．\end{df}
 \begin{pr}[距離空間の収束と連続写像]\label{seqcont} 距離空間 $(X,d)$ の点列 $(x_n)$ と点 $x\in X$ について， $x_n\to x$ と $d(x_n,x)\to0$ は同値である．また任意の位相空間 $X,Y$ の間の連続写像 $f:X\to Y$ は収束を保存する．\end{pr}
-\begin{proof} 第一の主張は開球が局所基であることによる．第二の主張は $f(x)$ の開近傍の逆像に収束の定義を適用する．\end{proof}
+\begin{proof} 第一の主張は開球が局所基であることによる．第二の主張は $x_n\to x$ とする点列 $(x_n)$ に対し，$f(x)$ の開近傍の逆像に収束の定義を適用する．\end{proof}
 \begin{df}[可算公理と可分性] 位相空間 $X$ について，各点が高々可算な局所基をもつ空間を第一可算，空間全体が高々可算な開基をもつ空間を第二可算という．高々可算な稠密集合をもつ空間を可分という．\end{df}
 \begin{thm}[第一可算空間の点列判定]\label{firstcount} 第一可算空間 $X$ と部分集合 $A\subset X$，点 $x\in X$，位相空間 $Y$ について， $x\in\cl A$ と $A$ 内の点列で $x$ に収束するものが存在することは同値である．また写像 $f:X\to Y$ の連続性は収束点列を保存することと同値である．\end{thm}
 \begin{proof} $x$ の可算局所基を $(U_n)_{n\ge1}$ とし（有限の場合は繰り返す），$V_n=\bigcap_{j=1}^nU_j$ とおく．$V_{n+1}\subset V_n$ であり，任意の $x$ の近傍 $W$ に対してある $U_j\subset W$ が存在するから $V_j\subset W$．従って $(V_n)$ も局所基である．
