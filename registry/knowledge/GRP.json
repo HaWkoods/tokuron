@@ -4,7 +4,7 @@
   "course_title": "群論",
   "semester": 3,
   "source_path": "lectures/GRP/preview/main.tex",
-  "source_blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+  "source_blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
   "numbering": "lecture.shared_statement_counter",
   "prerequisites": [
     {
@@ -355,13 +355,13 @@
       "title": "群",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "集合 $G$ に二項演算 $G\\times G\\to G$，$(a,b)\\mapsto ab$ があり，結合律 $(ab)c=a(bc)$，単位元 $1$ の存在（$1a=a1=a$），各元の逆元の存在（$ab=ba=1$ となる $b$）を満たすとき群という．さらに $ab=ba$ が常に成り立つとき Abel 群という．有限群の元の個数を位数 $|G|$ とする．Abel 群を加法で書くとき単位元は $0$，逆元は $-a$ と書く．",
+      "statement_tex": "集合 $G$ に二項演算 $G\\times G\\to G$，$(a,b)\\mapsto ab$ があり，任意の $a,b,c\\in G$ について結合律 $(ab)c=a(bc)$，単位元 $1$ の存在（$1a=a1=a$），各元の逆元の存在（各 $a\\in G$ に対し $ab=ba=1$ となる $b\\in G$）を満たすとき群という．さらに $ab=ba$ が常に成り立つとき Abel 群という．有限群の元の個数を位数 $|G|$ とする．Abel 群を加法で書くとき単位元は $0$，逆元は $-a$ と書く．",
       "tex_labels": [
         "group"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 48,
         "last_line": 48
       },
@@ -380,20 +380,20 @@
       "title": "単位元・逆元と消去律",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "単位元と各元の逆元は一意である．$(ab)^{-1}=b^{-1}a^{-1}$ であり，$ab=ac$ または $ba=ca$ なら $b=c$ である．",
+      "statement_tex": "群 $G$ の単位元と各元の逆元は一意である．任意の $a,b,c\\in G$ について，$(ab)^{-1}=b^{-1}a^{-1}$ であり，$ab=ac$ または $ba=ca$ なら $b=c$ である．",
       "tex_labels": [
         "cancel"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 49,
         "last_line": 49,
         "evidence_last_line": 57
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "単位元 $e,e'$ に対し $e=ee'=e'$ である．$b,c$ が $a$ の逆元なら $b=b(ac)=(ba)c=c$ である．\n積の逆元については，結合律と逆元の性質から\n\\[\n(ab)(b^{-1}a^{-1})=a(bb^{-1})a^{-1}=1,\\qquad\n(b^{-1}a^{-1})(ab)=b^{-1}(a^{-1}a)b=1\n\\]\nとなるので，逆元の一意性により従う．また $ab=ac$ の両辺に左から $a^{-1}$ を掛ければ $b=c$，$ba=ca$ の場合には右から掛ければよい．\nここで積の逆元の因子の順序が逆になることに注意する．一般の群では積の順序を交換できないためである．",
+      "proof_or_solution_tex": "二つの単位元 $e,e'\\in G$ に対し $e=ee'=e'$ である．$b,c$ が $a$ の逆元なら $b=b(ac)=(ba)c=c$ である．\n積の逆元については，結合律と逆元の性質から\n\\[\n(ab)(b^{-1}a^{-1})=a(bb^{-1})a^{-1}=1,\\qquad\n(b^{-1}a^{-1})(ab)=b^{-1}(a^{-1}a)b=1\n\\]\nとなるので，逆元の一意性により従う．また $ab=ac$ の両辺に左から $a^{-1}$ を掛ければ $b=c$，$ba=ca$ の場合には右から掛ければよい．\nここで積の逆元の因子の順序が逆になることに注意する．一般の群では積の順序を交換できないためである．",
       "explicit_refs": []
     },
     {
@@ -407,13 +407,13 @@
       "title": "整数冪",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$a^0=1$，$a^{n+1}=a^na$ ($n\\ge0$)，$a^{-n}=(a^n)^{-1}$ ($n>0$) と定めると，$a^ma^n=a^{m+n}$，$(a^m)^n=a^{mn}$ ($m,n\\in\\mathbb Z$) が成り立つ．",
+      "statement_tex": "群 $G$ と元 $a\\in G$ をとる．$a^0=1$，$a^{n+1}=a^na$ ($n\\ge0$)，$a^{-n}=(a^n)^{-1}$ ($n>0$) と定めると，$a^ma^n=a^{m+n}$，$(a^m)^n=a^{mn}$ ($m,n\\in\\mathbb Z$) が成り立つ．",
       "tex_labels": [
         "powers"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 58,
         "last_line": 58,
         "evidence_last_line": 64
@@ -442,7 +442,7 @@
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 65,
         "last_line": 65,
         "evidence_last_line": 67
@@ -478,7 +478,7 @@
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 68,
         "last_line": 68,
         "evidence_last_line": 74
@@ -499,13 +499,13 @@
       "title": "逆元をとる写像",
       "title_origin": "source",
       "status": "exercise_unsolved",
-      "statement_tex": "写像 $a\\mapsto a^{-1}$ が積を保つことと $G$ が Abel 群であることが同値であることを示せ．",
+      "statement_tex": "群 $G$ について，写像 $a\\mapsto a^{-1}$ が積を保つことと $G$ が Abel 群であることが同値であることを示せ．",
       "tex_labels": [
         "q1"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 75,
         "last_line": 75
       },
@@ -530,7 +530,7 @@
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 80,
         "last_line": 80
       },
@@ -549,20 +549,20 @@
       "title": "部分群判定法",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "空でない部分集合 $H\\subset G$ が部分群であることと，任意の $a,b\\in H$ に対し $ab^{-1}\\in H$ が成り立つことは同値である．",
+      "statement_tex": "群 $G$ について，空でない部分集合 $H\\subset G$ が部分群であることと，任意の $a,b\\in H$ に対し $ab^{-1}\\in H$ が成り立つことは同値である．",
       "tex_labels": [
         "subcriterion"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 81,
         "last_line": 81,
         "evidence_last_line": 83
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "部分群であれば逆元と積について閉じているから必要条件を満たす．逆に $H$ は空でないので $a\\in H$ を一つ選べる．仮定を $(a,a)$ に適用すると $aa^{-1}=1\\in H$，さらに $(1,b)$ に適用すると任意の $b\\in H$ について $b^{-1}\\in H$ を得る．従って $a,b\\in H$ なら $b^{-1}\\in H$ であり，再び仮定を適用して $a(b^{-1})^{-1}=ab\\in H$ となる．結合律は $G$ から受け継がれるので，$H$ は $1$ を単位元とする群である．\nこの判定法では単位元・逆元・積という三条件を，空でないことと一つの条件にまとめている．",
+      "proof_or_solution_tex": "部分群であれば逆元と積について閉じているから必要条件を満たす．逆に $H$ は空でないので $a\\in H$ を一つ選べる．仮定を $(a,a)\\in H\\times H$ に適用すると $aa^{-1}=1\\in H$，さらに $(1,b)$ に適用すると任意の $b\\in H$ について $b^{-1}\\in H$ を得る．従って $a,b\\in H$ なら $b^{-1}\\in H$ であり，再び仮定を適用して $a(b^{-1})^{-1}=ab\\in H$ となる．結合律は $G$ から受け継がれるので，$H$ は $1$ を単位元とする群である．\nこの判定法では単位元・逆元・積という三条件を，空でないことと一つの条件にまとめている．",
       "explicit_refs": []
     },
     {
@@ -576,13 +576,13 @@
       "title": "生成部分群",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "$S\\subset G$ を含むすべての部分群の共通部分を $\\langle S\\rangle$ と書き，$S$ の生成する部分群という．$G=\\langle S\\rangle$ なら $S$ を生成系という．",
+      "statement_tex": "群 $G$ について，$S\\subset G$ を含むすべての部分群の共通部分を $\\langle S\\rangle$ と書き，$S$ の生成する部分群という．$G=\\langle S\\rangle$ なら $S$ を生成系という．",
       "tex_labels": [
         "generated"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 84,
         "last_line": 84
       },
@@ -601,13 +601,13 @@
       "title": "生成部分群の具体形",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "部分群の任意の共通部分は部分群である（空族の共通部分は $G$ とする）．$\\langle S\\rangle$ は $s_1^{\\varepsilon_1}\\cdots s_r^{\\varepsilon_r}$ ($r\\ge0,\\ s_i\\in S,\\ \\varepsilon_i=\\pm1$) 全体である．空積は $1$ とする．",
+      "statement_tex": "群 $G$ と部分集合 $S\\subset G$ をとる．部分群の任意の共通部分は部分群である（空族の共通部分は $G$ とする）．$\\langle S\\rangle$ は $s_1^{\\varepsilon_1}\\cdots s_r^{\\varepsilon_r}$ ($r\\ge0,\\ s_i\\in S,\\ \\varepsilon_i=\\pm1$) 全体である．空積は $1$ とする．",
       "tex_labels": [
         "words"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 85,
         "last_line": 85,
         "evidence_last_line": 92
@@ -640,13 +640,13 @@
       "title": "中心と中心化群",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "$S\\subset G$ に対し $C_G(S)=\\{g\\in G:gs=sg\\ (\\forall s\\in S)\\}$ を中心化群といい，$Z(G)=C_G(G)$ を中心という．$C_G(\\{a\\})$ は $C_G(a)$ と略す．",
+      "statement_tex": "群 $G$ について，$S\\subset G$ に対し $C_G(S)=\\{g\\in G:gs=sg\\ (\\forall s\\in S)\\}$ を中心化群といい，$Z(G)=C_G(G)$ を中心という．$C_G(\\{a\\})$ は $C_G(a)$ と略す．",
       "tex_labels": [
         "center"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 93,
         "last_line": 93
       },
@@ -665,13 +665,13 @@
       "title": "中心化群は部分群",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$C_G(S)\\le G$ である．特に $Z(G)$ は Abel 部分群である．",
+      "statement_tex": "群 $G$ と部分集合 $S\\subset G$ について，$C_G(S)\\le G$ である．特に $Z(G)$ は Abel 部分群である．",
       "tex_labels": [
         "centersub"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 94,
         "last_line": 94,
         "evidence_last_line": 99
@@ -680,7 +680,7 @@
         "subcriterion"
       ],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "$1$ は任意の $s\\in S$ と交換する．$bs=sb$ の両辺に左と右から $b^{-1}$ を掛けると $sb^{-1}=b^{-1}s$ を得る．従って $a,b\\in C_G(S)$ なら任意の $s\\in S$ について\n\\[\nab^{-1}s=asb^{-1}=sab^{-1}\n\\]\nとなり，$ab^{-1}\\in C_G(S)$ である．定理\\ref{subcriterion}から部分群である．$a,b\\in Z(G)$ の場合には，特に $a$ は $b$ と交換するので中心は Abel 群となる．",
+      "proof_or_solution_tex": "$1$ は任意の $s\\in S$ と交換する．任意の $b\\in C_G(S),s\\in S$ に対し $bs=sb$ の両辺に左と右から $b^{-1}$ を掛けると $sb^{-1}=b^{-1}s$ を得る．従って $a,b\\in C_G(S)$ なら任意の $s\\in S$ について\n\\[\nab^{-1}s=asb^{-1}=sab^{-1}\n\\]\nとなり，$ab^{-1}\\in C_G(S)$ である．定理\\ref{subcriterion}から部分群である．$a,b\\in Z(G)$ の場合には，特に $a$ は $b$ と交換するので中心は Abel 群となる．",
       "explicit_refs": [
         {
           "label": "subcriterion",
@@ -699,13 +699,13 @@
       "title": "共通部分と和集合",
       "title_origin": "source",
       "status": "exercise_unsolved",
-      "statement_tex": "二つの部分群 $H,K$ について，$H\\cup K$ が部分群となるための必要十分条件を求めよ．",
+      "statement_tex": "群 $G$ の二つの部分群 $H,K$ について，$H\\cup K$ が部分群となるための必要十分条件を求めよ．",
       "tex_labels": [
         "q2"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 100,
         "last_line": 100
       },
@@ -724,13 +724,13 @@
       "title": "巡回群・元の位数",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "一元 $a$ で生成される群を巡回群という．$\\langle a\\rangle=\\{a^n:n\\in\\mathbb Z\\}$ である．$a^n=1$ となる正整数があればその最小値を $\\operatorname{ord}(a)$ とし，なければ位数は無限とする．",
+      "statement_tex": "ある元 $a\\in G$ で生成される群 $G$を巡回群という．$\\langle a\\rangle=\\{a^n:n\\in\\mathbb Z\\}$ である．元 $a\\in G$ に対して $a^n=1$ となる正整数 $n$があればその最小値を $\\operatorname{ord}(a)$ とし，なければ位数は無限とする．",
       "tex_labels": [
         "cyclic"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 105,
         "last_line": 105
       },
@@ -755,7 +755,7 @@
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 106,
         "last_line": 106,
         "evidence_last_line": 108
@@ -776,13 +776,13 @@
       "title": "冪の一致条件",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$a$ の位数が有限 $d$ なら $a^m=a^n$ と $d\\mid(m-n)$ は同値であり，$|\\langle a\\rangle|=d$．位数が無限なら整数冪はすべて相異なる．",
+      "statement_tex": "群 $G$ の元 $a\\in G$ と整数 $m,n$ をとる．$a$ の位数が有限 $d$ なら $a^m=a^n$ と $d\\mid(m-n)$ は同値であり，$|\\langle a\\rangle|=d$．位数が無限なら整数冪はすべて相異なる．",
       "tex_labels": [
         "powereq"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 109,
         "last_line": 109,
         "evidence_last_line": 111
@@ -793,7 +793,7 @@
         "powers"
       ],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "$L=\\{k\\in\\mathbb Z:a^k=1\\}$ とおく．$0\\in L$ であり，$m,n\\in L$ なら $a^{m-n}=a^m(a^n)^{-1}=1$ なので，定理\\ref{subcriterion}により $L$ は加法群 $\\mathbb Z$ の部分群である．命題\\ref{zsub}により $L=d\\mathbb Z$ と書ける．有限位数の場合には $d$ は $L$ の最小正元，すなわち $\\operatorname{ord}(a)$ であり，無限位数の場合には $L=\\{0\\}$ である．\n命題\\ref{powers}と消去律により $a^m=a^n$ と $m-n\\in L$ は同値である．有限の場合は任意の整数 $m$ を $m=qd+r$ ($0\\le r<d$) と書けば $a^m=a^r$ であり，異なる $r$ の冪は一致条件により異なる．よって $|\\langle a\\rangle|=d$．無限の場合には一致条件が $m=n$ となる．",
+      "proof_or_solution_tex": "$L=\\{k\\in\\mathbb Z:a^k=1\\}$ とおく．$L\\subset\\mathbb Z$ で $0\\in L$ であり，$m,n\\in L$ なら $a^{m-n}=a^m(a^n)^{-1}=1$ なので，定理\\ref{subcriterion}により $L$ は加法群 $\\mathbb Z$ の部分群である．命題\\ref{zsub}により $L=d\\mathbb Z$ と書ける．有限位数の場合には $d$ は $L$ の最小正元，すなわち $\\operatorname{ord}(a)$ であり，無限位数の場合には $L=\\{0\\}$ である．\n命題\\ref{powers}と消去律により $a^m=a^n$ と $m-n\\in L$ は同値である．有限の場合は任意の整数 $m$ を $m=qd+r$ ($0\\le r<d$) と書けば $a^m=a^r$ であり，異なる $r$ の冪は一致条件により異なる．よって $|\\langle a\\rangle|=d$．無限の場合には一致条件が $m=n$ となる．",
       "explicit_refs": [
         {
           "label": "subcriterion",
@@ -826,7 +826,7 @@
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 112,
         "last_line": 112,
         "evidence_last_line": 114
@@ -859,13 +859,13 @@
       "title": "冪の位数",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$\\operatorname{ord}(a)=n<\\infty$ なら $\\operatorname{ord}(a^k)=n/\\gcd(n,k)$．",
+      "statement_tex": "群 $G$ の元 $a\\in G$ と整数 $k$ をとる．$\\operatorname{ord}(a)=n<\\infty$ なら $\\operatorname{ord}(a^k)=n/\\gcd(n,k)$．",
       "tex_labels": [
         "orderpower"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 115,
         "last_line": 115,
         "evidence_last_line": 116
@@ -875,7 +875,7 @@
         "zsub"
       ],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "$g=\\gcd(n,k)$，$n=gn_0$，$k=gk_0$ とおく．定理\\ref{powereq}より $(a^k)^t=1$ と $n\\mid kt$ は同値である．これは $n_0\\mid k_0t$ と同値であり，$\\gcd(n_0,k_0)=1$ なので Bézout の等式（命題\\ref{zsub}）を用いて $n_0\\mid t$ と同値になる．実際 $un_0+vk_0=1$ の両辺に $t$ を掛ければこの含意が分かる．最小の正の $t$ は $n_0=n/g$ である．",
+      "proof_or_solution_tex": "$g=\\gcd(n,k)$，$n=gn_0$，$k=gk_0$ とおく．定理\\ref{powereq}より 正整数 $t$ に対して $(a^k)^t=1$ と $n\\mid kt$ は同値である．これは $n_0\\mid k_0t$ と同値であり，$\\gcd(n_0,k_0)=1$ なので Bézout の等式（命題\\ref{zsub}）を用いて $n_0\\mid t$ と同値になる．実際 $un_0+vk_0=1$ の両辺に $t$ を掛ければこの含意が分かる．最小の正の $t$ は $n_0=n/g$ である．",
       "explicit_refs": [
         {
           "label": "powereq",
@@ -904,7 +904,7 @@
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 117,
         "last_line": 117
       },
@@ -923,13 +923,13 @@
       "title": "剰余類と指数",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "$H\\le G$，$a\\in G$ に対し $aH=\\{ah:h\\in H\\}$，$Ha=\\{ha:h\\in H\\}$ を左・右剰余類という．左剰余類全体を $G/H$ と書き，その濃度 $[G:H]$ を指数という．この段階では商群の演算を仮定しない．",
+      "statement_tex": "群 $G$ について，$H\\le G$，$a\\in G$ に対し $aH=\\{ah:h\\in H\\}$，$Ha=\\{ha:h\\in H\\}$ を左・右剰余類という．左剰余類全体を $G/H$ と書き，その濃度 $[G:H]$ を指数という．この段階では商群の演算を仮定しない．",
       "tex_labels": [
         "cosets"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 122,
         "last_line": 122
       },
@@ -948,13 +948,13 @@
       "title": "剰余類分解",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$aH=bH$ と $a^{-1}b\\in H$ は同値である．左剰余類は $G$ の分割をなし，各剰余類と $H$ は全単射で対応する．",
+      "statement_tex": "群 $G$ と部分群 $H\\le G$，元 $a,b\\in G$ をとる．$aH=bH$ と $a^{-1}b\\in H$ は同値である．左剰余類は $G$ の分割をなし，各剰余類と $H$ は全単射で対応する．",
       "tex_labels": [
         "cosetpartition"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 123,
         "last_line": 123,
         "evidence_last_line": 125
@@ -984,7 +984,7 @@
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 126,
         "last_line": 126,
         "evidence_last_line": 131
@@ -993,7 +993,7 @@
         "cosetpartition"
       ],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "命題\\ref{cosetpartition}により，相異なる左剰余類 $a_1H,\\ldots,a_rH$ は互いに交わらず，その和集合は $G$ となる．ここで $r=[G:H]$ である．各 $a_iH$ の元の個数は全単射 $h\\mapsto a_ih$ により $|H|$ である．従って\n\\[\n|G|=\\sum_{i=1}^r|a_iH|=r|H|=[G:H]|H|.\n\\]\nこの式は部分群の元の個数と剰余類の個数を結びつけるものであり，$H$ の正規性は必要ない．",
+      "proof_or_solution_tex": "命題\\ref{cosetpartition}により，相異なる左剰余類 $a_1H,\\ldots,a_rH$（$a_i\\in G$） は互いに交わらず，その和集合は $G$ となる．ここで $r=[G:H]$ である．各 $a_iH$ の元の個数は全単射 $h\\mapsto a_ih$ により $|H|$ である．従って\n\\[\n|G|=\\sum_{i=1}^r|a_iH|=r|H|=[G:H]|H|.\n\\]\nこの式は部分群の元の個数と剰余類の個数を結びつけるものであり，$H$ の正規性は必要ない．",
       "explicit_refs": [
         {
           "label": "cosetpartition",
@@ -1018,7 +1018,7 @@
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 132,
         "last_line": 132,
         "evidence_last_line": 137
@@ -1028,7 +1028,7 @@
         "lagrange"
       ],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "有限群では $a$ の整数冪がすべて相異なることはないから $\\operatorname{ord}(a)$ は有限である．定理\\ref{powereq}と定理\\ref{lagrange}により\n\\[\n\\operatorname{ord}(a)=|\\langle a\\rangle|\\mid |G|.\n\\]\n再び定理\\ref{powereq}により $a^{|G|}=1$ となる．$|G|=p$ が素数なら，非単位元 $a$ の位数は $1$ ではなく $p$ の約数だから $p$ である．従って $\\langle a\\rangle$ は $G$ と同数の元をもち，$G=\\langle a\\rangle$ となる．",
+      "proof_or_solution_tex": "有限群 $G$ の任意の元 $a\\in G$ について，$a$ の整数冪がすべて相異なることはないから $\\operatorname{ord}(a)$ は有限である．定理\\ref{powereq}と定理\\ref{lagrange}により\n\\[\n\\operatorname{ord}(a)=|\\langle a\\rangle|\\mid |G|.\n\\]\n再び定理\\ref{powereq}により $a^{|G|}=1$ となる．$|G|=p$ が素数なら，非単位元 $a$ の位数は $1$ ではなく $p$ の約数だから $p$ である．従って $\\langle a\\rangle$ は $G$ と同数の元をもち，$G=\\langle a\\rangle$ となる．",
       "explicit_refs": [
         {
           "label": "powereq",
@@ -1057,7 +1057,7 @@
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 138,
         "last_line": 138,
         "evidence_last_line": 139
@@ -1091,7 +1091,7 @@
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 140,
         "last_line": 140
       },
@@ -1116,7 +1116,7 @@
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 145,
         "last_line": 145
       },
@@ -1135,20 +1135,20 @@
       "title": "正規性の判定",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$N\\le G$ について，正規性，任意の $g$ に対する $gN=Ng$，任意の $g$ に対する $gNg^{-1}\\subset N$ は同値である．指数 $2$ の部分群は正規である．",
+      "statement_tex": "群 $G$ について，$N\\le G$ について，正規性，任意の $g$ に対する $gN=Ng$，任意の $g$ に対する $gNg^{-1}\\subset N$ は同値である．指数 $2$ の部分群は正規である．",
       "tex_labels": [
         "normalcrit"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 146,
         "last_line": 146,
         "evidence_last_line": 148
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "任意の $g$ に対し $gNg^{-1}=N$ と $gN=Ng$ は集合の右に $g$ または $g^{-1}$ を掛けることによって互いに導ける．等号から包含は直ちに従う．逆にすべての $g$ について $gNg^{-1}\\subset N$ なら，$g^{-1}$ に対しても $g^{-1}Ng\\subset N$ が成立する．両側を $g$ で共役すれば $N\\subset gNg^{-1}$ となり等号を得る．\n指数 $2$ の場合，左剰余類は $N$ と $G\\setminus N$ の二つである．逆元写像は左剰余類 $gN$ を右剰余類 $Ng^{-1}$ に送るから右剰余類の個数も二つであり，これらも $N$ とその補集合である．従って $g\\in N$ のとき $gN=Ng=N$，$g\\notin N$ のとき $gN=Ng=G\\setminus N$ である．",
+      "proof_or_solution_tex": "任意の $g\\in G$ に対し $gNg^{-1}=N$ と $gN=Ng$ は集合の右に $g$ または $g^{-1}$ を掛けることによって互いに導ける．等号から包含は直ちに従う．逆にすべての $g$ について $gNg^{-1}\\subset N$ なら，$g^{-1}$ に対しても $g^{-1}Ng\\subset N$ が成立する．両側を $g$ で共役すれば $N\\subset gNg^{-1}$ となり等号を得る．\n指数 $2$ の場合，左剰余類は $N$ と $G\\setminus N$ の二つである．逆元写像は左剰余類 $gN$ を右剰余類 $Ng^{-1}$ に送るから右剰余類の個数も二つであり，これらも $N$ とその補集合である．従って $g\\in N$ のとき $gN=Ng=N$，$g\\notin N$ のとき $gN=Ng=G\\setminus N$ である．",
       "explicit_refs": []
     },
     {
@@ -1162,20 +1162,20 @@
       "title": "商群の構成",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$N\\trianglelefteq G$ に対し $(aN)(bN)=abN$ で $G/N$ に群構造が定まる．単位元は $N$，$(aN)^{-1}=a^{-1}N$ である．",
+      "statement_tex": "群 $G$ について，$N\\trianglelefteq G$ に対し $(aN)(bN)=abN$ で $G/N$ に群構造が定まる．単位元は $N$，$(aN)^{-1}=a^{-1}N$ である．",
       "tex_labels": [
         "quotient"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 149,
         "last_line": 149,
         "evidence_last_line": 159
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "代表元を $a'=an$，$b'=bm$ ($n,m\\in N$) に取り替えると\n\\[\na'b'=anbm=ab(b^{-1}nb)m.\n\\]\n正規性により $b^{-1}nb\\in N$ であり，$(b^{-1}nb)m\\in N$ となる．よって $a'b'N=abN$ である．これは積の値が代表元によらないことを意味する．\nこうして定まった演算について\n\\[\n((aN)(bN))(cN)=(ab)cN=a(bc)N=(aN)((bN)(cN))\n\\]\nであり，$N=1N$ が単位元，$a^{-1}N$ が $aN$ の両側逆元となる．従って $G/N$ は群である．正規性はまさに，二つ目の代表元 $b$ を越えて $n$ を移すときに必要となる条件である．",
+      "proof_or_solution_tex": "$a,b\\in G$ とし，代表元を $a'=an$，$b'=bm$ ($n,m\\in N$) に取り替えると\n\\[\na'b'=anbm=ab(b^{-1}nb)m.\n\\]\n正規性により $b^{-1}nb\\in N$ であり，$(b^{-1}nb)m\\in N$ となる．よって $a'b'N=abN$ である．これは積の値が代表元によらないことを意味する．\nこうして定まった演算について\n\\[\n((aN)(bN))(cN)=(ab)cN=a(bc)N=(aN)((bN)(cN))\n\\]\nであり，$N=1N$ が単位元，$a^{-1}N$ が $aN$ の両側逆元となる．従って $G/N$ は群である．正規性はまさに，二つ目の代表元 $b$ を越えて $n$ を移すときに必要となる条件である．",
       "explicit_refs": []
     },
     {
@@ -1189,13 +1189,13 @@
       "title": "中心による商",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$Z(G)\\trianglelefteq G$ である．$G/Z(G)$ が巡回群なら $G$ は Abel 群である．",
+      "statement_tex": "群 $G$ について，$Z(G)\\trianglelefteq G$ である．$G/Z(G)$ が巡回群なら $G$ は Abel 群である．",
       "tex_labels": [
         "centralquot"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 160,
         "last_line": 160,
         "evidence_last_line": 166
@@ -1205,7 +1205,7 @@
         "cosetpartition"
       ],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "$z\\in Z(G)$ なら任意の $g$ について $gzg^{-1}=z$ であるから $gZ(G)g^{-1}=Z(G)$．従って中心による商群が定義できる．$Z=Z(G)$ と略し，$G/Z=\\langle aZ\\rangle$ と仮定する．任意の $x,y\\in G$ についてある整数 $m,n$ が存在して $xZ=a^mZ$，$yZ=a^nZ$ となる（命題\\ref{powers}）．命題\\ref{cosetpartition}より $x=a^mz$，$y=a^nw$ と書ける（$z,w\\in Z$）．\n$z,w$ はすべての元と交換するので\n\\[\nxy=a^ma^nzw=a^{m+n}zw=a^{n+m}wz=yx.\n\\]\nここでは，$x,y$ 自身が $a$ の冪とは限らないが，中心に属する因子を除けばどちらも同じ元の冪であることを用いた．",
+      "proof_or_solution_tex": "$z\\in Z(G)$ なら任意の $g\\in G$ について $gzg^{-1}=z$ であるから $gZ(G)g^{-1}=Z(G)$．従って中心による商群が定義できる．$Z=Z(G)$ と略し，$G/Z=\\langle aZ\\rangle$ と仮定する．任意の $x,y\\in G$ についてある整数 $m,n$ が存在して $xZ=a^mZ$，$yZ=a^nZ$ となる（命題\\ref{powers}）．命題\\ref{cosetpartition}より $x=a^mz$，$y=a^nw$ と書ける（$z,w\\in Z$）．\n$z,w$ はすべての元と交換するので\n\\[\nxy=a^ma^nzw=a^{m+n}zw=a^{n+m}wz=yx.\n\\]\nここでは，$x,y$ 自身が $a$ の冪とは限らないが，中心に属する因子を除けばどちらも同じ元の冪であることを用いた．",
       "explicit_refs": [
         {
           "label": "powers",
@@ -1234,7 +1234,7 @@
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 167,
         "last_line": 167,
         "evidence_last_line": 168
@@ -1257,13 +1257,13 @@
       "title": "正規部分群の共通部分",
       "title_origin": "source",
       "status": "exercise_unsolved",
-      "statement_tex": "正規部分群の任意の共通部分が正規部分群であることを示せ．",
+      "statement_tex": "群 $G$ の正規部分群の任意の共通部分が正規部分群であることを示せ．",
       "tex_labels": [
         "q5"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 169,
         "last_line": 169
       },
@@ -1282,13 +1282,13 @@
       "title": "特性部分群と正規閉包",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "部分群 $H\\subset G$ がすべての自己同型 $\\alpha$ に対して $\\alpha(H)=H$ を満たすとき特性部分群という．部分集合 $S\\subset G$ を含む最小の正規部分群を $S$ の正規閉包という．",
+      "statement_tex": "群 $G$ について，部分群 $H\\subset G$ がすべての自己同型 $\\alpha$ に対して $\\alpha(H)=H$ を満たすとき特性部分群という．部分集合 $S\\subset G$ を含む最小の正規部分群を $S$ の正規閉包という．",
       "tex_labels": [
         "characteristic"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 175,
         "last_line": 175
       },
@@ -1307,13 +1307,13 @@
       "title": "特性部分群の性質",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "特性部分群は正規である．$H$ が $G$ の正規部分群で $K$ が $H$ の特性部分群なら $K$ は $G$ で正規である．特性部分群の特性部分群は特性部分群である．",
+      "statement_tex": "群 $G$ の特性部分群は正規である．$H$ が $G$ の正規部分群で $K$ が $H$ の特性部分群なら $K$ は $G$ で正規である．特性部分群の特性部分群は特性部分群である．",
       "tex_labels": [
         "charprop"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 176,
         "last_line": 176,
         "evidence_last_line": 177
@@ -1334,13 +1334,13 @@
       "title": "正規閉包の表示",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$S$ の正規閉包は $\\langle gsg^{-1}:g\\in G,s\\in S\\rangle$ である．",
+      "statement_tex": "群 $G$ と部分集合 $S\\subset G$ について，$S$ の正規閉包は $\\langle gsg^{-1}:g\\in G,s\\in S\\rangle$ である．",
       "tex_labels": [
         "normalclosure"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 178,
         "last_line": 178,
         "evidence_last_line": 179
@@ -1365,7 +1365,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 180,
         "last_line": 180
       },
@@ -1384,13 +1384,13 @@
       "title": "準同型・核・像",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "群の写像 $f:G\\to H$ が $f(ab)=f(a)f(b)$ を満たすとき準同型という．全単射準同型を同型とし $G\\simeq H$ と書く．$\\ker f=\\{g:f(g)=1\\}$，$\\operatorname{Im}f=\\{f(g):g\\in G\\}$ を核，像という．",
+      "statement_tex": "二つの群 $G,H$ の間の写像 $f:G\\to H$ が任意の $a,b\\in G$ に対し $f(ab)=f(a)f(b)$ を満たすとき準同型という．全単射準同型を同型とし $G\\simeq H$ と書く．$\\ker f=\\{g\\in G:f(g)=1_H\\}$，$\\operatorname{Im}f=\\{f(g):g\\in G\\}$ を核，像という．",
       "tex_labels": [
         "hom"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 186,
         "last_line": 186
       },
@@ -1409,13 +1409,13 @@
       "title": "準同型の基本性質",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "準同型は単位元と逆元を保ち，像は部分群，核は正規部分群である．単射であることと核が $\\{1\\}$ であることは同値である．全単射準同型の逆も準同型である．",
+      "statement_tex": "群 $G,H$ と準同型 $f:G\\to H$ について，準同型は単位元と逆元を保ち，像は部分群，核は正規部分群である．単射であることと核が $\\{1\\}$ であることは同値である．全単射準同型の逆も準同型である．",
       "tex_labels": [
         "homprops"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 187,
         "last_line": 187,
         "evidence_last_line": 194
@@ -1425,7 +1425,7 @@
         "normalcrit"
       ],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "$f(1)=f(1)^2$ を消去すると $f(1)=1$．従って $f(a)f(a^{-1})=f(aa^{-1})=1$ から $f(a^{-1})=f(a)^{-1}$．\n像と核はいずれも単位元を含み，$f(a)f(b)^{-1}=f(ab^{-1})$ より定理\\ref{subcriterion}を満たす．特に $k,l\\in\\ker f$ なら $f(kl^{-1})=1$．さらに $g\\in G$，$k\\in\\ker f$ に対し $f(gkg^{-1})=f(g)1f(g)^{-1}=1$ だから，命題\\ref{normalcrit}より核は正規である．\n$f(a)=f(b)$ と $f(a^{-1}b)=1$ は同値である．核が自明なら後者から $a=b$，逆に単射なら $f(a)=f(1)$ から $a=1$ となる．全単射の場合，任意の $u,v\\in H$ を $u=f(a)$，$v=f(b)$ と書けば\n\\[\nf^{-1}(uv)=f^{-1}(f(ab))=ab=f^{-1}(u)f^{-1}(v)\n\\]\nとなり，逆写像も準同型である．",
+      "proof_or_solution_tex": "$f(1_G)=f(1_G)^2$ を消去すると $f(1)=1$．従って $f(a)f(a^{-1})=f(aa^{-1})=1$ から $f(a^{-1})=f(a)^{-1}$．\n像と核はいずれも単位元を含み，$f(a)f(b)^{-1}=f(ab^{-1})$ より定理\\ref{subcriterion}を満たす．特に $k,l\\in\\ker f$ なら $f(kl^{-1})=1$．さらに $g\\in G$，$k\\in\\ker f$ に対し $f(gkg^{-1})=f(g)1f(g)^{-1}=1$ だから，命題\\ref{normalcrit}より核は正規である．\n$f(a)=f(b)$ と $f(a^{-1}b)=1$ は同値である．核が自明なら後者から $a=b$，逆に単射なら $f(a)=f(1)$ から $a=1$ となる．全単射の場合，任意の $u,v\\in H$ を $u=f(a)$，$v=f(b)$ と書けば\n\\[\nf^{-1}(uv)=f^{-1}(f(ab))=ab=f^{-1}(u)f^{-1}(v)\n\\]\nとなり，逆写像も準同型である．",
       "explicit_refs": [
         {
           "label": "subcriterion",
@@ -1448,13 +1448,13 @@
       "title": "商群の普遍性",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$N\\trianglelefteq G$ とし $q:G\\to G/N$，$q(g)=gN$ とする．準同型 $f:G\\to H$ について $N\\subset\\ker f$ と $f=\\bar f\\circ q$ を満たす準同型 $\\bar f:G/N\\to H$ の存在は同値である．存在すれば一意である．",
+      "statement_tex": "群 $G,H$ をとる．$N\\trianglelefteq G$ とし $q:G\\to G/N$，$q(g)=gN$ とする．準同型 $f:G\\to H$ について $N\\subset\\ker f$ と $f=\\bar f\\circ q$ を満たす準同型 $\\bar f:G/N\\to H$ の存在は同値である．存在すれば一意である．",
       "tex_labels": [
         "quotuniv"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 195,
         "last_line": 195,
         "evidence_last_line": 201
@@ -1463,7 +1463,7 @@
       "prior_knowledge_ids": [
         "SET-T-9.6"
       ],
-      "proof_or_solution_tex": "$f=\\bar f\\circ q$ なら $n\\in N$ に対して $f(n)=\\bar f(N)=1$ であるから $N\\subset\\ker f$．\n逆に $N\\subset\\ker f$ とする．$aN=bN$ なら $a^{-1}b\\in N$ より $f(a)^{-1}f(b)=1$ であり，$f(a)=f(b)$ となる．従って商写像の普遍性（集合と論理 定理9.6）により\n\\[\n\\bar f:G/N\\longrightarrow H,\\qquad \\bar f(aN)=f(a)\n\\]\nが代表元によらず定まり，$f=\\bar f\\circ q$ を満たす．また $\\bar f((aN)(bN))=f(ab)=f(a)f(b)=\\bar f(aN)\\bar f(bN)$ だから準同型である．$q$ は全射なので，上の式はすべての剰余類における $\\bar f$ の値を指定しており，一意性も従う．",
+      "proof_or_solution_tex": "$f=\\bar f\\circ q$ なら $n\\in N$ に対して $f(n)=\\bar f(N)=1$ であるから $N\\subset\\ker f$．\n逆に $N\\subset\\ker f$ とする．$a,b\\in G$ に対し $aN=bN$ なら $a^{-1}b\\in N$ より $f(a)^{-1}f(b)=1$ であり，$f(a)=f(b)$ となる．従って商写像の普遍性（集合と論理 定理9.6）により\n\\[\n\\bar f:G/N\\longrightarrow H,\\qquad \\bar f(aN)=f(a)\n\\]\nが代表元によらず定まり，$f=\\bar f\\circ q$ を満たす．また $\\bar f((aN)(bN))=f(ab)=f(a)f(b)=\\bar f(aN)\\bar f(bN)$ だから準同型である．$q$ は全射なので，上の式はすべての剰余類における $\\bar f$ の値を指定しており，一意性も従う．",
       "explicit_refs": []
     },
     {
@@ -1477,13 +1477,13 @@
       "title": "第一準同型定理",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "任意の準同型 $f:G\\to H$ に対し $G/\\ker f\\simeq\\operatorname{Im}f$．",
+      "statement_tex": "群 $G,H$ について，任意の準同型 $f:G\\to H$ に対し $G/\\ker f\\simeq\\operatorname{Im}f$．",
       "tex_labels": [
         "iso1"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 202,
         "last_line": 202,
         "evidence_last_line": 208
@@ -1516,13 +1516,13 @@
       "title": "行列式準同型",
       "title_origin": "source",
       "status": "solution_in_text",
-      "statement_tex": "$\\operatorname{GL}_n(K)$ の行列式準同型から商群を求めよ．",
+      "statement_tex": "体 $K$ と正整数 $n$ をとる．$\\operatorname{GL}_n(K)$ の行列式準同型から商群を求めよ．",
       "tex_labels": [
         "det"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 209,
         "last_line": 209,
         "evidence_last_line": 210
@@ -1552,7 +1552,7 @@
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 211,
         "last_line": 211,
         "evidence_last_line": 212
@@ -1596,7 +1596,7 @@
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 213,
         "last_line": 213
       },
@@ -1615,13 +1615,13 @@
       "title": "部分群対応定理",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "全射準同型 $q:G\\to H$ に対し，$\\ker q$ を含む $G$ の部分群と $H$ の部分群は $K\\mapsto q(K)$，$L\\mapsto q^{-1}(L)$ によって包含を保つ全単射で対応する．正規性も対応する．",
+      "statement_tex": "群 $G,H$ をとる．全射準同型 $q:G\\to H$ に対し，$\\ker q$ を含む $G$ の部分群と $H$ の部分群は $K\\mapsto q(K)$，$L\\mapsto q^{-1}(L)$ によって包含を保つ全単射で対応する．正規性も対応する．",
       "tex_labels": [
         "correspond"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 218,
         "last_line": 218,
         "evidence_last_line": 221
@@ -1659,13 +1659,13 @@
       "title": "第二・第三準同型定理",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$H\\le G$，$N\\trianglelefteq G$ なら $HN=\\{hn:h\\in H,n\\in N\\}\\le G$，$H\\cap N\\trianglelefteq H$，$H/(H\\cap N)\\simeq HN/N$．また $N\\subset M$，$N,M\\trianglelefteq G$ なら $(G/N)/(M/N)\\simeq G/M$．",
+      "statement_tex": "群 $G$ について，$H\\le G$，$N\\trianglelefteq G$ なら $HN=\\{hn:h\\in H,n\\in N\\}\\le G$，$H\\cap N\\trianglelefteq H$，$H/(H\\cap N)\\simeq HN/N$．また $N\\subset M$，$N,M\\trianglelefteq G$ なら $(G/N)/(M/N)\\simeq G/M$．",
       "tex_labels": [
         "iso23"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 222,
         "last_line": 222,
         "evidence_last_line": 224
@@ -1676,7 +1676,7 @@
         "iso1"
       ],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "商写像 $q:G\\to G/N$ に対し $q(g)\\in q(H)$ と，ある $h\\in H$ について $q(h^{-1}g)=N$ となることは同値である．後者は $g\\in hN$ と同値なので $q^{-1}(q(H))=HN$ である．従って定理\\ref{correspond}により $HN$ は部分群である．制限した準同型 $q|_H:H\\to HN/N$ は全射で核は $H\\cap N$ だから，命題\\ref{homprops}と定理\\ref{iso1}を適用して第一の同型を得る．\n第二の主張では $gN\\mapsto gM$ が $N\\subset M$ によって代表元によらず定まる．これは積を保つ全射であり，$gM=M$ と $g\\in M$ は同値である．従ってその核は $M/N$ であり，定理\\ref{iso1}を適用する．",
+      "proof_or_solution_tex": "商写像 $q:G\\to G/N$ に対し 任意の $g\\in G$ に対して $q(g)\\in q(H)$ と，ある $h\\in H$ について $q(h^{-1}g)=N$ となることは同値である．後者は $g\\in hN$ と同値なので $q^{-1}(q(H))=HN$ である．従って定理\\ref{correspond}により $HN$ は部分群である．制限した準同型 $q|_H:H\\to HN/N$ は全射で核は $H\\cap N$ だから，命題\\ref{homprops}と定理\\ref{iso1}を適用して第一の同型を得る．\n第二の主張では $gN\\mapsto gM$ が $N\\subset M$ によって代表元によらず定まる．これは積を保つ全射であり，$gM=M$ と $g\\in M$ は同値である．従ってその核は $M/N$ であり，定理\\ref{iso1}を適用する．",
       "explicit_refs": [
         {
           "label": "correspond",
@@ -1709,7 +1709,7 @@
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 225,
         "last_line": 225
       },
@@ -1728,13 +1728,13 @@
       "title": "内部直積",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$H,K\\trianglelefteq G$，$H\\cap K=\\{1\\}$，$HK=G$ なら $(h,k)\\mapsto hk$ は $H\\times K\\simeq G$ を与える．",
+      "statement_tex": "群 $G$ について，$H,K\\trianglelefteq G$，$H\\cap K=\\{1\\}$，$HK=G$ なら $(h,k)\\mapsto hk$ は $H\\times K\\simeq G$ を与える．",
       "tex_labels": [
         "internaldirect"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 226,
         "last_line": 226,
         "evidence_last_line": 233
@@ -1768,7 +1768,7 @@
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 234,
         "last_line": 234,
         "evidence_last_line": 240
@@ -1807,7 +1807,7 @@
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 241,
         "last_line": 241
       },
@@ -1832,7 +1832,7 @@
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 247,
         "last_line": 249
       },
@@ -1851,19 +1851,19 @@
       "title": "半直積の群構造",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "半直積は群であり，$N\\times\\{1\\}$ は正規部分群，$\\{1\\}\\times H$ は部分群である．商は $H$ と同型である．",
+      "statement_tex": "群 $N,H$ と準同型 $\\varphi:H\\to\\operatorname{Aut}(N)$ に対して半直積 $N\\rtimes_\\varphi H$ は群であり，$N\\times\\{1\\}$ は正規部分群，$\\{1\\}\\times H$ は部分群である．商は $H$ と同型である．",
       "tex_labels": [
         "semidirectgroup"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 250,
         "last_line": 250,
         "evidence_last_line": 251
       },
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "三元の積の第一成分はどちらの括弧付けでも $n\\varphi(h)(n')\\varphi(hh')(n'')$ となる．単位元は $(1,1)$，逆元は $(\\varphi(h^{-1})(n^{-1}),h^{-1})$ である．第二成分への射影は全射準同型で核が $N\\times\\{1\\}$ なので，定理\\ref{iso1}から商を得る．",
+      "proof_or_solution_tex": "任意の $(n,h),(n',h'),(n'',h'')\\in N\\times H$ の積の第一成分はどちらの括弧付けでも $n\\varphi(h)(n')\\varphi(hh')(n'')$ となる．単位元は $(1,1)$，逆元は $(\\varphi(h^{-1})(n^{-1}),h^{-1})$ である．第二成分への射影は全射準同型で核が $N\\times\\{1\\}$ なので，定理\\ref{iso1}から商を得る．",
       "explicit_ref_labels": [
         "iso1"
       ],
@@ -1885,13 +1885,13 @@
       "title": "内部半直積",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$N\\triangleleft G,H\\subset G$ が部分群で $G=NH,N\\cap H=\\{1\\}$ なら，$\\varphi(h)(n)=hnh^{-1}$ に対して $G\\simeq N\\rtimes_\\varphi H$ である．",
+      "statement_tex": "群 $G$ について，$N\\triangleleft G,H\\subset G$ が部分群で $G=NH,N\\cap H=\\{1\\}$ なら，$\\varphi(h)(n)=hnh^{-1}$ に対して $G\\simeq N\\rtimes_\\varphi H$ である．",
       "tex_labels": [
         "internalsemi"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 252,
         "last_line": 252,
         "evidence_last_line": 253
@@ -1912,17 +1912,17 @@
       "title": "分裂する群の拡大",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "全射準同型 $q:G\\to H$ に準同型 $s:H\\to G$ で $q\\circ s=\\operatorname{id}_H$ を満たすものが存在すれば $G\\simeq\\ker q\\rtimes H$ である．",
+      "statement_tex": "群 $G,H$ をとる．全射準同型 $q:G\\to H$ に準同型 $s:H\\to G$ で $q\\circ s=\\operatorname{id}_H$ を満たすものが存在すれば $G\\simeq\\ker q\\rtimes H$ である．",
       "tex_labels": [],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 254,
         "last_line": 254,
         "evidence_last_line": 255
       },
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "$s$ は単射であり，$g=(gs(q(g))^{-1})s(q(g))$ と書ける．第一因子は核に属する．核と $s(H)$ の共通部分は自明なので定理\\ref{internalsemi}を適用する．",
+      "proof_or_solution_tex": "$s$ は単射であり，任意の $g\\in G$ は $g=(gs(q(g))^{-1})s(q(g))$ と書ける．第一因子は核に属する．核と $s(H)$ の共通部分は自明なので定理\\ref{internalsemi}を適用する．",
       "explicit_ref_labels": [
         "internalsemi"
       ],
@@ -1944,11 +1944,11 @@
       "title": "二面体群と半直積",
       "title_origin": "source",
       "status": "solution_in_text",
-      "statement_tex": "$C_2$ の非自明元が $C_n$ に逆元を取る自己同型で作用するとき $C_n\\rtimes C_2$ の積を求めよ．",
+      "statement_tex": "正整数 $n$ に対し，$C_n=\\mathbb Z/n\\mathbb Z$ とする．$C_2$ の非自明元が $C_n$ に逆元を取る自己同型で作用するとき $C_n\\rtimes C_2$ の積を求めよ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 256,
         "last_line": 256,
         "evidence_last_line": 257
@@ -1969,13 +1969,13 @@
       "title": "対称群と巡回置換",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "$S_n=\\operatorname{Sym}(\\{1,\\ldots,n\\})$ とおく．相異なる $a_1,\\ldots,a_r$ に対し $(a_1\\,\\cdots\\,a_r)$ は $a_i\\mapsto a_{i+1}$（添字は巡回）とし，他の点を固定する置換である．$r=2$ の巡回置換を互換という．合成は右から作用させる．",
+      "statement_tex": "正整数 $n$ をとる．$S_n=\\operatorname{Sym}(\\{1,\\ldots,n\\})$ とおく．相異なる $a_1,\\ldots,a_r\\in\\{1,\\ldots,n\\}$（$1\\le r\\le n$） に対し $(a_1\\,\\cdots\\,a_r)$ は $a_i\\mapsto a_{i+1}$（添字は巡回）とし，他の点を固定する置換である．$r=2$ の巡回置換を互換という．合成は右から作用させる．",
       "tex_labels": [
         "symmetric"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 263,
         "last_line": 263
       },
@@ -1994,20 +1994,20 @@
       "title": "互いに素な巡回置換への分解",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "任意の置換は長さ $2$ 以上の互いに台の交わらない巡回置換の積に，因子の順序と各巡回置換の巡回的な書き換えを除いて一意に分解される．その位数は各長さの最小公倍数である．恒等置換では空積とし位数を $1$ とする．",
+      "statement_tex": "正整数 $n$ と対称群 $S_n$ について，任意の置換は長さ $2$ 以上の互いに台の交わらない巡回置換の積に，因子の順序と各巡回置換の巡回的な書き換えを除いて一意に分解される．その位数は各長さの最小公倍数である．恒等置換では空積とし位数を $1$ とする．",
       "tex_labels": [
         "cycles"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 264,
         "last_line": 264,
         "evidence_last_line": 267
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "任意の点 $a$ について有限列の反復 $a,\\sigma(a),\\sigma^2(a),\\ldots$ のどこかで二項が一致する．$\\sigma^i(a)=\\sigma^j(a)$ ($i<j$) なら $\\sigma^{-i}$ を作用させて $\\sigma^{j-i}(a)=a$ となる．従って最小の正整数 $r$ で $\\sigma^r(a)=a$ となるものがあり，$a,\\ldots,\\sigma^{r-1}(a)$ は互いに異なる．この点集合は $\\sigma$ と $\\sigma^{-1}$ で不変であり，その上で $\\sigma$ は一つの巡回置換として作用する．\n残りの点から同じ操作を繰り返せば点集合全体を分割する．長さ一の因子を除いて各巡回置換の積を作ると，各点における作用が $\\sigma$ に一致する．また各因子の台は，ある点を整数回反復して得られる集合として $\\sigma$ 自身によって定まる．巡回置換の点の順序も $\\sigma$ の作用によって決まり，始点を選ぶ自由と因子を並べる順序の自由だけが残る．\n互いに台の交わらない置換は交換する．$\\sigma^k=1$ となるには各巡回因子の全点が元の点に戻ることが必要十分であり，長さ $r_i$ の因子では $r_i\\mid k$ が必要十分である．従って最小の正の $k$ は $\\operatorname{lcm}(r_1,\\ldots,r_t)$ となる．",
+      "proof_or_solution_tex": "任意の置換 $\\sigma\\in S_n$ と点 $a\\in\\{1,\\ldots,n\\}$ について有限列の反復 $a,\\sigma(a),\\sigma^2(a),\\ldots$ のどこかで二項が一致する．$\\sigma^i(a)=\\sigma^j(a)$ ($i<j$) なら $\\sigma^{-i}$ を作用させて $\\sigma^{j-i}(a)=a$ となる．従って最小の正整数 $r$ で $\\sigma^r(a)=a$ となるものがあり，$a,\\ldots,\\sigma^{r-1}(a)$ は互いに異なる．この点集合は $\\sigma$ と $\\sigma^{-1}$ で不変であり，その上で $\\sigma$ は一つの巡回置換として作用する．\n残りの点から同じ操作を繰り返せば点集合全体を分割する．長さ一の因子を除いて各巡回置換の積を作ると，各点における作用が $\\sigma$ に一致する．また各因子の台は，ある点を整数回反復して得られる集合として $\\sigma$ 自身によって定まる．巡回置換の点の順序も $\\sigma$ の作用によって決まり，始点を選ぶ自由と因子を並べる順序の自由だけが残る．\n互いに台の交わらない置換は交換する．$\\sigma^k=1$ となるには各巡回因子の全点が元の点に戻ることが必要十分であり，長さ $r_i$ の因子では $r_i\\mid k$ が必要十分である．従って最小の正の $k$ は $\\operatorname{lcm}(r_1,\\ldots,r_t)$ となる．",
       "explicit_refs": []
     },
     {
@@ -2021,13 +2021,13 @@
       "title": "互換による生成",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$S_n$ は互換によって生成される．",
+      "statement_tex": "正整数 $n$ について，$S_n$ は互換によって生成される．",
       "tex_labels": [
         "transpositions"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 268,
         "last_line": 268,
         "evidence_last_line": 273
@@ -2055,13 +2055,13 @@
       "title": "符号と交代群",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "$\\sigma\\in S_n$ の置換行列 $P_\\sigma$ を $P_\\sigma e_i=e_{\\sigma(i)}$ で定め，$\\operatorname{sgn}(\\sigma)=\\det P_\\sigma\\in\\{1,-1\\}$（実数上で計算）を符号という．$A_n=\\ker(\\operatorname{sgn})$ を交代群という．",
+      "statement_tex": "正整数 $n$ をとる．$\\sigma\\in S_n$ の置換行列 $P_\\sigma$ を $\\R^n$ の標準基底 $(e_i)_{i=1}^n$ に対し $P_\\sigma e_i=e_{\\sigma(i)}$ で定め，$\\operatorname{sgn}(\\sigma)=\\det P_\\sigma\\in\\{1,-1\\}$（実数上で計算）を符号という．$A_n=\\ker(\\operatorname{sgn})$ を交代群という．",
       "tex_labels": [
         "sign"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 274,
         "last_line": 274
       },
@@ -2080,13 +2080,13 @@
       "title": "符号と三巡回置換",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$n\\ge2$ なら $\\operatorname{sgn}:S_n\\to\\{1,-1\\}$ は全射準同型，$|A_n|=n!/2$．$A_n$ は長さ $3$ の巡回置換によって生成される．",
+      "statement_tex": "整数 $n$ について，$n\\ge2$ なら $\\operatorname{sgn}:S_n\\to\\{1,-1\\}$ は全射準同型，$|A_n|=n!/2$．$A_n$ は長さ $3$ の巡回置換によって生成される．",
       "tex_labels": [
         "alternating"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 275,
         "last_line": 275,
         "evidence_last_line": 281
@@ -2101,7 +2101,7 @@
         "LIN1-P-13.4",
         "LIN1-T-13.5"
       ],
-      "proof_or_solution_tex": "標準ベクトルに作用させて $P_{\\sigma\\tau}=P_\\sigma P_\\tau$ を得る．行列式の積公式（線形代数学 I 定理14.1）により符号は積を保つ．互換の置換行列は単位行列の二列を交換したものなので行列式は $-1$ である（同 命題13.4および行列式の交代性）．命題\\ref{transpositions}により任意の置換の符号は $\\pm1$ であり，互換が存在する $n\\ge2$ では全射となる．$S_n$ の元は各点の像を順次選ぶと $n!$ 個である．第一準同型定理と Lagrange の定理（定理\\ref{iso1}，定理\\ref{lagrange}）から $[S_n:A_n]=2$，$|A_n|=n!/2$ を得る．\n任意の三巡回置換は二互換の積なので符号 $1$ である．逆に符号 $1$ の置換を互換の積で表せば，その因子数は偶数である．隣接する互換を二つずつ組にする．同じ互換の積は恒等置換，一点を共有する二互換の積は三巡回置換である．台が交わらない場合には\n\\[\n(ab)(cd)=(acb)(acd)\n\\]\nと書ける（各点への作用を比較する）．従って各組を三巡回置換の積で置き換えられる．これで生成が示された．",
+      "proof_or_solution_tex": "任意の $\\sigma,\\tau\\in S_n$ について標準ベクトルに作用させて $P_{\\sigma\\tau}=P_\\sigma P_\\tau$ を得る．行列式の積公式（線形代数学 I 定理14.1）により符号は積を保つ．互換の置換行列は単位行列の二列を交換したものなので行列式は $-1$ である（同 命題13.4および行列式の交代性）．命題\\ref{transpositions}により任意の置換の符号は $\\pm1$ であり，互換が存在する $n\\ge2$ では全射となる．$S_n$ の元は各点の像を順次選ぶと $n!$ 個である．第一準同型定理と Lagrange の定理（定理\\ref{iso1}，定理\\ref{lagrange}）から $[S_n:A_n]=2$，$|A_n|=n!/2$ を得る．\n任意の三巡回置換は二互換の積なので符号 $1$ である．逆に符号 $1$ の置換を互換の積で表せば，その因子数は偶数である．隣接する互換を二つずつ組にする．同じ互換の積は恒等置換，一点を共有する二互換の積は三巡回置換である．台が交わらない場合には\n\\[\n(ab)(cd)=(acb)(acd)\n\\]\nと書ける（各点への作用を比較する）．従って各組を三巡回置換の積で置き換えられる．これで生成が示された．",
       "explicit_refs": [
         {
           "label": "transpositions",
@@ -2134,7 +2134,7 @@
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 282,
         "last_line": 282,
         "evidence_last_line": 284
@@ -2161,7 +2161,7 @@
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 285,
         "last_line": 285
       },
@@ -2180,13 +2180,13 @@
       "title": "群作用",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "群 $G$ と集合 $X$ に対し，写像 $G\\times X\\to X$，$(g,x)\\mapsto gx$ が $1x=x$，$(gh)x=g(hx)$ を満たすとき左作用という．",
+      "statement_tex": "群 $G$ と集合 $X$ に対し，写像 $G\\times X\\to X$，$(g,x)\\mapsto gx$ が任意の $g,h\\in G,x\\in X$ に対し $1x=x$，$(gh)x=g(hx)$ を満たすとき左作用という．",
       "tex_labels": [
         "action"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 290,
         "last_line": 290
       },
@@ -2205,20 +2205,20 @@
       "title": "作用と置換準同型",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "左作用と準同型 $G\\to\\operatorname{Sym}(X)$ は一対一に対応する．",
+      "statement_tex": "群 $G$ と集合 $X$ をとる．左作用と準同型 $G\\to\\operatorname{Sym}(X)$ は一対一に対応する．",
       "tex_labels": [
         "actionhom"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 291,
         "last_line": 291,
         "evidence_last_line": 292
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "作用から $\\rho(g)(x)=gx$ を定めれば $\\rho(g^{-1})$ が逆写像であり $\\rho(gh)=\\rho(g)\\rho(h)$．逆に準同型 $\\rho$ から $gx=\\rho(g)(x)$ とすれば作用の二条件が成立する．",
+      "proof_or_solution_tex": "作用から 写像 $\\rho:G\\to\\operatorname{Sym}(X)$ を $\\rho(g)(x)=gx$ を定めれば $\\rho(g^{-1})$ が逆写像であり $\\rho(gh)=\\rho(g)\\rho(h)$．逆に準同型 $\\rho$ から $gx=\\rho(g)(x)$ とすれば作用の二条件が成立する．",
       "explicit_refs": []
     },
     {
@@ -2238,7 +2238,7 @@
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 293,
         "last_line": 293,
         "evidence_last_line": 294
@@ -2248,7 +2248,7 @@
         "iso1"
       ],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "左乗法 $gx$ は $G$ の $G$ 自身への作用である．命題\\ref{actionhom}による準同型は $1$ における値が $g$ なので単射．定理\\ref{iso1}を用いる．",
+      "proof_or_solution_tex": "左乗法 $(g,x)\\mapsto gx$（$g,x\\in G$） は $G$ の $G$ 自身への作用である．命題\\ref{actionhom}による準同型は $1$ における値が $g$ なので単射．定理\\ref{iso1}を用いる．",
       "explicit_refs": [
         {
           "label": "actionhom",
@@ -2271,13 +2271,13 @@
       "title": "軌道・固定部分群",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "作用 $G\\curvearrowright X$ に対し $Gx=\\{gx:g\\in G\\}$ を軌道，$G_x=\\{g:gx=x\\}$ を固定部分群（安定化群）という．軌道がただ一つで $X\\ne\\varnothing$ のとき推移的という．",
+      "statement_tex": "群 $G$ の集合 $X$ への作用 $G\\curvearrowright X$ と点 $x\\in X$ に対し $Gx=\\{gx:g\\in G\\}$ を軌道，$G_x=\\{g\\in G:gx=x\\}$ を固定部分群（安定化群）という．軌道がただ一つで $X\\ne\\varnothing$ のとき推移的という．",
       "tex_labels": [
         "orbit"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 295,
         "last_line": 295
       },
@@ -2296,13 +2296,13 @@
       "title": "軌道・固定部分群定理",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "軌道は $X$ の分割をなし，$G_x\\le G$ である．写像 $gG_x\\mapsto gx$ は $G/G_x$ から $Gx$ への全単射である．特に有限群なら $|Gx|=[G:G_x]$．",
+      "statement_tex": "群 $G$ の集合 $X$ への左作用 $G\\curvearrowright X$ と点 $x\\in X$ について，軌道は $X$ の分割をなし，$G_x\\le G$ である．写像 $gG_x\\mapsto gx$ は $G/G_x$ から $Gx$ への全単射である．特に有限群なら $|Gx|=[G:G_x]$．",
       "tex_labels": [
         "orbitstab"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 296,
         "last_line": 296,
         "evidence_last_line": 305
@@ -2312,7 +2312,7 @@
         "cosetpartition"
       ],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "$x\\sim y$ をある $g\\in G$ について $y=gx$ と書けることとする．$1x=x$ で反射性，$y=gx$ なら $x=g^{-1}y$ で対称性，$z=hy$ なら $z=(hg)x$ で推移性が従う．同値類が軌道そのものであるから軌道は $X$ を分割する．\n$G_x$ は $1$ を含む．$h\\in G_x$ なら $h^{-1}x=h^{-1}(hx)=x$，$g\\in G_x$ なら $(gh^{-1})x=gx=x$ となるので定理\\ref{subcriterion}を適用できる．\n任意の $g,h\\in G$ について\n\\[\ngx=hx\\quad\\Longleftrightarrow\\quad(h^{-1}g)x=x\n\\quad\\Longleftrightarrow\\quad h^{-1}g\\in G_x.\n\\]\n最後の条件は命題\\ref{cosetpartition}により $gG_x=hG_x$ と同値である．従って $gG_x\\mapsto gx$ は代表元によらず定まり，しかも単射である．軌道の定義から全射でもある．有限群なら全単射の両辺を数えれば $|Gx|=[G:G_x]$ が従う．\nこの対応によって，作用の対象の個数を群の部分群の指数として計算できる．",
+      "proof_or_solution_tex": "任意の $x,y\\in X$ について $x\\sim y$ をある $g\\in G$ について $y=gx$ と書けることとする．$1x=x$ で反射性，$y=gx$ なら $x=g^{-1}y$ で対称性，$z=hy$ なら $z=(hg)x$ で推移性が従う．同値類が軌道そのものであるから軌道は $X$ を分割する．\n$G_x$ は $1$ を含む．$h\\in G_x$ なら $h^{-1}x=h^{-1}(hx)=x$，$g\\in G_x$ なら $(gh^{-1})x=gx=x$ となるので定理\\ref{subcriterion}を適用できる．\n任意の $g,h\\in G$ について\n\\[\ngx=hx\\quad\\Longleftrightarrow\\quad(h^{-1}g)x=x\n\\quad\\Longleftrightarrow\\quad h^{-1}g\\in G_x.\n\\]\n最後の条件は命題\\ref{cosetpartition}により $gG_x=hG_x$ と同値である．従って $gG_x\\mapsto gx$ は代表元によらず定まり，しかも単射である．軌道の定義から全射でもある．有限群なら全単射の両辺を数えれば $|Gx|=[G:G_x]$ が従う．\nこの対応によって，作用の対象の個数を群の部分群の指数として計算できる．",
       "explicit_refs": [
         {
           "label": "subcriterion",
@@ -2335,13 +2335,13 @@
       "title": "剰余類への作用",
       "title_origin": "source",
       "status": "solution_in_text",
-      "statement_tex": "$H\\le G$ に対し $G/H$ への作用を与え，$H$ の固定部分群を求めよ．",
+      "statement_tex": "群 $G$ について，$H\\le G$ に対し $G/H$ への作用を与え，$H$ の固定部分群を求めよ．",
       "tex_labels": [
         "cosetaction"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 306,
         "last_line": 306,
         "evidence_last_line": 307
@@ -2362,13 +2362,13 @@
       "title": "作用の核",
       "title_origin": "source",
       "status": "exercise_unsolved",
-      "statement_tex": "剰余類への作用の核が $\\bigcap_{g\\in G}gHg^{-1}$ であることを示せ．",
+      "statement_tex": "群 $G$ と部分群 $H\\le G$ に対し，剰余類への作用の核が $\\bigcap_{g\\in G}gHg^{-1}$ であることを示せ．",
       "tex_labels": [
         "q9"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 308,
         "last_line": 308
       },
@@ -2387,13 +2387,13 @@
       "title": "推移的作用と自由な作用",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "空でない $G$ 集合 $X$ がただ一つの軌道からなるとき作用は推移的という．各点の固定部分群が自明なとき自由という．",
+      "statement_tex": "群 $G$ について，空でない $G$ 集合 $X$ がただ一つの軌道からなるとき作用は推移的という．各点の固定部分群が自明なとき自由という．",
       "tex_labels": [
         "transitive"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 314,
         "last_line": 314
       },
@@ -2412,13 +2412,13 @@
       "title": "軌道の剰余類表示",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "任意の点 $x\\in X$ の軌道は $G/G_x$ と $G$ の作用を保つ全単射で対応する．従って推移的な $G$ 集合はある部分群の左剰余類集合に同型である．",
+      "statement_tex": "群 $G$ の集合 $X$ への左作用 $G\\curvearrowright X$ について，任意の点 $x\\in X$ の軌道は $G/G_x$ と $G$ の作用を保つ全単射で対応する．従って推移的な $G$ 集合はある部分群の左剰余類集合に同型である．",
       "tex_labels": [
         "orbitcoset"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 315,
         "last_line": 315,
         "evidence_last_line": 316
@@ -2439,17 +2439,17 @@
       "title": "推移的作用の同型分類",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$G/H$ と $G/K$ が $G$ 集合として同型であることと $H,K$ が共役であることは同値である．",
+      "statement_tex": "群 $G$ と部分群 $H,K\\le G$ について，$G/H$ と $G/K$ が $G$ 集合として同型であることと $H,K$ が共役であることは同値である．",
       "tex_labels": [],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 317,
         "last_line": 317,
         "evidence_last_line": 318
       },
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "同型が $H$ を $aK$ に移すなら固定部分群の一致から $H=aKa^{-1}$．逆にこの等式が成立すれば $gH\\mapsto gaK$ は良定義な全単射で作用を保つ．",
+      "proof_or_solution_tex": "同型が $H$ を $aK$（$a\\in G$） に移すなら固定部分群の一致から $H=aKa^{-1}$．逆にこの等式が成立すれば $gH\\mapsto gaK$ は良定義な全単射で作用を保つ．",
       "explicit_ref_labels": [],
       "explicit_refs": []
     },
@@ -2464,11 +2464,11 @@
       "title": "剰余類作用の核",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$G/H$ への左作用の核は $\\bigcap_{g\\in G}gHg^{-1}$ であり，$H$ に含まれる最大の正規部分群である．",
+      "statement_tex": "群 $G$ と部分群 $H\\le G$ について，$G/H$ への左作用の核は $\\bigcap_{g\\in G}gHg^{-1}$ であり，$H$ に含まれる最大の正規部分群である．",
       "tex_labels": [],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 319,
         "last_line": 319,
         "evidence_last_line": 320
@@ -2489,11 +2489,11 @@
       "title": "自由かつ推移的な作用",
       "title_origin": "source",
       "status": "exercise_unsolved",
-      "statement_tex": "自由かつ推移的な $G$ 集合は $G$ の左正則作用と同型であることを示せ．",
+      "statement_tex": "群 $G$ について，自由かつ推移的な $G$ 集合は $G$ の左正則作用と同型であることを示せ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 321,
         "last_line": 321
       },
@@ -2512,13 +2512,13 @@
       "title": "共役と正規化群",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "$G$ の $G$ 自身への作用 $g\\cdot x=gxg^{-1}$ を共役作用という．軌道を共役類という．部分群 $H$ の正規化群を $N_G(H)=\\{g:gHg^{-1}=H\\}$ とする．",
+      "statement_tex": "群 $G$ をとる．$G$ の $G$ 自身への作用 $g\\cdot x=gxg^{-1}$ を共役作用という．軌道を共役類という．部分群 $H\\le G$ の正規化群を $N_G(H)=\\{g\\in G:gHg^{-1}=H\\}$ とする．",
       "tex_labels": [
         "conjugation"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 327,
         "last_line": 327
       },
@@ -2537,13 +2537,13 @@
       "title": "共役作用の固定部分群",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "共役作用における $x$ の固定部分群は $C_G(x)$ である．部分群全体への共役作用における $H$ の固定部分群は $N_G(H)$ である．特に $H\\trianglelefteq N_G(H)\\le G$．",
+      "statement_tex": "群 $G$ と部分群 $H\\le G$ と元 $x\\in G$ について，共役作用における $x$ の固定部分群は $C_G(x)$ である．部分群全体への共役作用における $H$ の固定部分群は $N_G(H)$ である．特に $H\\trianglelefteq N_G(H)\\le G$．",
       "tex_labels": [
         "conjstab"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 328,
         "last_line": 328,
         "evidence_last_line": 329
@@ -2577,7 +2577,7 @@
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 330,
         "last_line": 331,
         "evidence_last_line": 333
@@ -2615,20 +2615,20 @@
       "title": "共役による置換の巡回型",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$S_n$ の二元が共役であることと巡回分解における長さの多重集合（固定点も含む）が一致することは同値である．",
+      "statement_tex": "正整数 $n$ について，$S_n$ の二元が共役であることと巡回分解における長さの多重集合（固定点も含む）が一致することは同値である．",
       "tex_labels": [
         "cycconj"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 334,
         "last_line": 334,
         "evidence_last_line": 340
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "$\\sigma=(a_1\\,\\cdots\\,a_r)$ のとき，$\\tau\\sigma\\tau^{-1}$ は $\\tau(a_i)$ を $\\tau(a_{i+1})$ に送り，他の点を固定する．従って\n\\[\n\\tau(a_1\\,\\cdots\\,a_r)\\tau^{-1}=(\\tau(a_1)\\,\\cdots\\,\\tau(a_r)).\n\\]\n共役は因子の積を保つので，巡回分解の各因子にこの式を適用すれば，長さの多重集合が変わらないことを得る．\n逆に同じ長さの因子を一対一に対応させ，対応する巡回置換の点を巡回順に並べたとき同じ位置の点を対応させる．固定点も長さ一の因子とみなす．各分解が点集合を分割しているので，これらの対応を合わせると全単射 $\\tau$ が得られる．上の式から $\\tau\\sigma\\tau^{-1}$ はもう一方の置換に等しい．",
+      "proof_or_solution_tex": "$\\tau\\in S_n$ と巡回置換 $\\sigma=(a_1\\,\\cdots\\,a_r)\\in S_n$ のとき，$\\tau\\sigma\\tau^{-1}$ は $\\tau(a_i)$ を $\\tau(a_{i+1})$ に送り，他の点を固定する．従って\n\\[\n\\tau(a_1\\,\\cdots\\,a_r)\\tau^{-1}=(\\tau(a_1)\\,\\cdots\\,\\tau(a_r)).\n\\]\n共役は因子の積を保つので，巡回分解の各因子にこの式を適用すれば，長さの多重集合が変わらないことを得る．\n逆に同じ長さの因子を一対一に対応させ，対応する巡回置換の点を巡回順に並べたとき同じ位置の点を対応させる．固定点も長さ一の因子とみなす．各分解が点集合を分割しているので，これらの対応を合わせると全単射 $\\tau$ が得られる．上の式から $\\tau\\sigma\\tau^{-1}$ はもう一方の置換に等しい．",
       "explicit_refs": []
     },
     {
@@ -2648,7 +2648,7 @@
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 341,
         "last_line": 341,
         "evidence_last_line": 342
@@ -2669,13 +2669,13 @@
       "title": "共役類の大きさ",
       "title_origin": "source",
       "status": "exercise_unsolved",
-      "statement_tex": "$D_{2n}$ の回転 $r^k$ の共役類を求めよ．",
+      "statement_tex": "整数 $n\\ge3$ と整数 $k$ について，$D_{2n}$ の回転 $r^k$ の共役類を求めよ．",
       "tex_labels": [
         "q10"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 343,
         "last_line": 343
       },
@@ -2694,13 +2694,13 @@
       "title": "$p$ 群",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "素数 $p$ に対して位数が $p^a$ ($a\\ge0$) の有限群を $p$ 群という．作用 $G\\curvearrowright X$ で $X^G=\\{x:gx=x\\ (\\forall g\\in G)\\}$ と書く．",
+      "statement_tex": "素数 $p$ に対して位数が $p^a$ （$a$ は非負整数） の有限群を $p$ 群という．群 $G$ の集合 $X$ への左作用 $G\\curvearrowright X$ で $X^G=\\{x\\in X:gx=x\\ (\\forall g\\in G)\\}$ と書く．",
       "tex_labels": [
         "pgroup"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 348,
         "last_line": 348
       },
@@ -2719,13 +2719,13 @@
       "title": "固定点の合同式",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "有限 $p$ 群 $P$ が有限集合 $X$ に作用するとき $|X|\\equiv |X^P|\\pmod p$．",
+      "statement_tex": "素数 $p$ をとる．有限 $p$ 群 $P$ が有限集合 $X$ に作用するとき $|X|\\equiv |X^P|\\pmod p$．",
       "tex_labels": [
         "fixedmod"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 349,
         "last_line": 349,
         "evidence_last_line": 354
@@ -2753,13 +2753,13 @@
       "title": "$p$ 群の中心",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "非自明な有限 $p$ 群 $P$ について $p\\mid |Z(P)|$．特に中心は非自明である．",
+      "statement_tex": "素数 $p$ をとる．非自明な有限 $p$ 群 $P$ について $p\\mid |Z(P)|$．特に中心は非自明である．",
       "tex_labels": [
         "pcenter"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 355,
         "last_line": 355,
         "evidence_last_line": 356
@@ -2793,7 +2793,7 @@
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 357,
         "last_line": 357,
         "evidence_last_line": 364
@@ -2837,7 +2837,7 @@
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 365,
         "last_line": 367,
         "evidence_last_line": 373
@@ -2846,7 +2846,7 @@
         "orbitstab"
       ],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "集合 $F=\\{(g,x)\\in G\\times X:gx=x\\}$ を，第一成分と第二成分のそれぞれについて数える．第一成分 $g$ を固定したときの個数は $|\\{x\\in X:gx=x\\}|$，第二成分 $x$ を固定したときの個数は $|G_x|$ だから\n\\[\n|F|=\\sum_{g\\in G}|\\{x\\in X:gx=x\\}|=\\sum_{x\\in X}|G_x|.\n\\]\n定理\\ref{orbitstab}と Lagrange の定理により，軌道 $O$ に属する任意の $x$ について $|G_x|=|G|/|O|$ である．従って $O$ の寄与は $\\sum_{x\\in O}|G_x|=|G|$ となる．軌道の個数を $r$ とすると $|F|=r|G|$．両辺を $|G|$ で割って主張を得る．\n個々の軌道を列挙する代わりに，各群元が固定する点の個数を調べることがこの公式の特徴である．",
+      "proof_or_solution_tex": "集合 $F=\\{(g,x)\\in G\\times X:gx=x\\}$ を，第一成分と第二成分のそれぞれについて数える．第一成分 $g\\in G$ を固定したときの個数は $|\\{x\\in X:gx=x\\}|$，第二成分 $x\\in X$ を固定したときの個数は $|G_x|$ だから\n\\[\n|F|=\\sum_{g\\in G}|\\{x\\in X:gx=x\\}|=\\sum_{x\\in X}|G_x|.\n\\]\n定理\\ref{orbitstab}と Lagrange の定理により，軌道 $O$ に属する任意の $x$ について $|G_x|=|G|/|O|$ である．従って $O$ の寄与は $\\sum_{x\\in O}|G_x|=|G|$ となる．軌道の個数を $r$ とすると $|F|=r|G|$．両辺を $|G|$ で割って主張を得る．\n個々の軌道を列挙する代わりに，各群元が固定する点の個数を調べることがこの公式の特徴である．",
       "explicit_refs": [
         {
           "label": "orbitstab",
@@ -2871,7 +2871,7 @@
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 374,
         "last_line": 374
       },
@@ -2890,13 +2890,13 @@
       "title": "Sylow 部分群",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "有限群 $G$ について $|G|=p^am$，$p\\nmid m$ とする．位数 $p^a$ の部分群を $p$-Sylow 部分群という．その全体を $\\operatorname{Syl}_p(G)$ と書く．",
+      "statement_tex": "素数 $p$ をとる．有限群 $G$ について $|G|=p^am$，$p\\nmid m$ とする．位数 $p^a$ の部分群を $p$-Sylow 部分群という．その全体を $\\operatorname{Syl}_p(G)$ と書く．",
       "tex_labels": [
         "sylowdef"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 379,
         "last_line": 379
       },
@@ -2921,7 +2921,7 @@
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 380,
         "last_line": 380,
         "evidence_last_line": 388
@@ -2934,7 +2934,7 @@
       "prior_knowledge_ids": [
         "SET-C-2.9"
       ],
-      "proof_or_solution_tex": "$|G|$ に関する強い帰納法（集合と論理 系2.9）を用いる．$|G|=p^am$ ($p\\nmid m$) と書く．$a=0$ なら自明部分群が所望の位数 $1$ をもつ．以下 $a\\ge1$ とする．\nまず指数 $[G:H]$ が $p$ で割れない真部分群 $H$ が存在する場合を考える．Lagrange の定理から $|G|=[G:H]|H|$ であるから $|H|$ を割る $p$ の最大冪も $p^a$ である．$|H|<|G|$ なので帰納法を適用して $H$ の位数 $p^a$ の部分群を得る．これは $G$ の部分群でもある．\nそのような真部分群が存在しないとする．非中心元 $x$ に対して中心化群 $C_G(x)$ は真部分群である．従ってその指数は仮定より $p$ の倍数である．類等式（定理\\ref{classeq}）において非中心項がすべて $p$ で割れ，左辺も $p$ で割れるので $p\\mid |Z(G)|$ となる．Cauchy の定理（定理\\ref{cauchy}）を $Z(G)$ に適用し，位数 $p$ の元 $z$ を選ぶ．$N=\\langle z\\rangle$ は中心に含まれるので正規である．\n$G/N$ の位数は $p^{a-1}m$ で $|G/N|<|G|$．帰納法により商群の位数 $p^{a-1}$ の部分群 $Q$ が存在する．商写像 $q:G\\to G/N$ に対して $P=q^{-1}(Q)$ は定理\\ref{correspond}により部分群である．制限 $q|_P$ は $Q$ への全射で核は $N$ だから，第一準同型定理と Lagrange の定理から\n\\[\n|P|=|N|\\,|P/N|=p\\cdot p^{a-1}=p^a\n\\]\nを得る．これで両場合に証明された．",
+      "proof_or_solution_tex": "$|G|$ に関する強い帰納法（集合と論理 系2.9）を用いる．$|G|=p^am$（$a$ は非負整数，$m$ は正整数，$p\\nmid m$） と書く．$a=0$ なら自明部分群が所望の位数 $1$ をもつ．以下 $a\\ge1$ とする．\nまず指数 $[G:H]$ が $p$ で割れない真部分群 $H$ が存在する場合を考える．Lagrange の定理から $|G|=[G:H]|H|$ であるから $|H|$ を割る $p$ の最大冪も $p^a$ である．$|H|<|G|$ なので帰納法を適用して $H$ の位数 $p^a$ の部分群を得る．これは $G$ の部分群でもある．\nそのような真部分群が存在しないとする．非中心元 $x$ に対して中心化群 $C_G(x)$ は真部分群である．従ってその指数は仮定より $p$ の倍数である．類等式（定理\\ref{classeq}）において非中心項がすべて $p$ で割れ，左辺も $p$ で割れるので $p\\mid |Z(G)|$ となる．Cauchy の定理（定理\\ref{cauchy}）を $Z(G)$ に適用し，位数 $p$ の元 $z$ を選ぶ．$N=\\langle z\\rangle$ は中心に含まれるので正規である．\n$G/N$ の位数は $p^{a-1}m$ で $|G/N|<|G|$．帰納法により商群の位数 $p^{a-1}$ の部分群 $Q$ が存在する．商写像 $q:G\\to G/N$ に対して $P=q^{-1}(Q)$ は定理\\ref{correspond}により部分群である．制限 $q|_P$ は $Q$ への全射で核は $N$ だから，第一準同型定理と Lagrange の定理から\n\\[\n|P|=|N|\\,|P/N|=p\\cdot p^{a-1}=p^a\n\\]\nを得る．これで両場合に証明された．",
       "explicit_refs": [
         {
           "label": "classeq",
@@ -2961,13 +2961,13 @@
       "title": "Sylow の第二定理",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "任意の $p$ 部分群（位数が $p$ の冪の部分群）$H$ はある $p$-Sylow 部分群に含まれる．特にすべての $p$-Sylow 部分群は共役である．",
+      "statement_tex": "有限群 $G$ と素数 $p$ をとる．任意の $p$ 部分群（位数が $p$ の冪の部分群）$H$ はある $p$-Sylow 部分群に含まれる．特にすべての $p$-Sylow 部分群は共役である．",
       "tex_labels": [
         "sylow2"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 389,
         "last_line": 389,
         "evidence_last_line": 392
@@ -3005,13 +3005,13 @@
       "title": "Sylow の第三定理",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$n_p=|\\operatorname{Syl}_p(G)|$ とすると\n\\[n_p=[G:N_G(P)],\\qquad n_p\\mid m,\\qquad n_p\\equiv1\\pmod p.\\]\n特に $n_p=1$ と $P\\trianglelefteq G$ は同値である．",
+      "statement_tex": "有限群 $G$ と素数 $p$ に対し $|G|=p^am$（非負整数 $a$，正整数 $m$，$p\\nmid m$）とし，$P\\in\\operatorname{Syl}_p(G)$ をとる．$n_p=|\\operatorname{Syl}_p(G)|$ とすると\n\\[n_p=[G:N_G(P)],\\qquad n_p\\mid m,\\qquad n_p\\equiv1\\pmod p.\\]\n特に $n_p=1$ と $P\\trianglelefteq G$ は同値である．",
       "tex_labels": [
         "sylow3"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 393,
         "last_line": 395,
         "evidence_last_line": 406
@@ -3060,7 +3060,7 @@
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 407,
         "last_line": 407,
         "evidence_last_line": 413
@@ -3104,7 +3104,7 @@
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 414,
         "last_line": 414
       },
@@ -3123,13 +3123,13 @@
       "title": "互いに素な指数への分解",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "加法的 Abel 群 $A$ が $mnA=0$（すべての $x\\in A$ について $mnx=0$）を満たし $\\gcd(m,n)=1$ なら，$A=A[m]\\oplus A[n]$．ここで $A[d]=\\{x:dx=0\\}$，$\\oplus$ は内部直積を加法で表した記号である．",
+      "statement_tex": "整数 $m,n$ をとる．加法的 Abel 群 $A$ が $mnA=0$（すべての $x\\in A$ について $mnx=0$）を満たし $\\gcd(m,n)=1$ なら，$A=A[m]\\oplus A[n]$．ここで $A[d]=\\{x:dx=0\\}$，$\\oplus$ は内部直積を加法で表した記号である．",
       "tex_labels": [
         "coprimepart"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 419,
         "last_line": 419,
         "evidence_last_line": 425
@@ -3139,7 +3139,7 @@
         "internaldirect"
       ],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "$A[d]$ は零元を含み，$dx=dy=0$ なら $d(x-y)=0$ なので部分群である．命題\\ref{zsub}から $um+vn=1$ となる整数 $u,v$ が存在する．従って任意の $x\\in A$ は\n\\[\nx=umx+vnx\n\\]\nと書ける．仮定 $mnA=0$ により $n(umx)=0$，$m(vnx)=0$ なので第一項は $A[n]$，第二項は $A[m]$ に属する．よって $A=A[m]+A[n]$．一方 $x\\in A[m]\\cap A[n]$ なら同じ等式の右辺の両項が零となり $x=0$．両部分群は Abel 群の部分群なので正規であり，定理\\ref{internaldirect}により内部直積である．\nこの分解では，元が消える整数倍の条件を互いに素な二つの条件に分離している．",
+      "proof_or_solution_tex": "任意の整数 $d$ に対し $A[d]$ は零元を含み，$dx=dy=0$ なら $d(x-y)=0$ なので部分群である．命題\\ref{zsub}から $um+vn=1$ となる整数 $u,v$ が存在する．従って任意の $x\\in A$ は\n\\[\nx=umx+vnx\n\\]\nと書ける．仮定 $mnA=0$ により $n(umx)=0$，$m(vnx)=0$ なので第一項は $A[n]$，第二項は $A[m]$ に属する．よって $A=A[m]+A[n]$．一方 $x\\in A[m]\\cap A[n]$ なら同じ等式の右辺の両項が零となり $x=0$．両部分群は Abel 群の部分群なので正規であり，定理\\ref{internaldirect}により内部直積である．\nこの分解では，元が消える整数倍の条件を互いに素な二つの条件に分離している．",
       "explicit_refs": [
         {
           "label": "zsub",
@@ -3168,7 +3168,7 @@
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 426,
         "last_line": 426,
         "evidence_last_line": 428
@@ -3201,20 +3201,20 @@
       "title": "有限 Abel $p$ 群の巡回分解",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "有限 Abel $p$ 群は位数が $p$ の正の冪である巡回群の有限直積と同型である．",
+      "statement_tex": "素数 $p$ をとる．有限 Abel $p$ 群は位数が $p$ の正の冪である巡回群の有限直積と同型である．",
       "tex_labels": [
         "abelianp"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 429,
         "last_line": 429,
         "evidence_last_line": 447
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "$|A|$ に関する帰納法を用いる．$A=\\{0\\}$ は空の直積である．非自明な $A$ の元の位数はすべて $p$ の冪なので，最大位数を $p^e$ とし，位数 $p^e$ の元 $a$ を選べる．全ての元の位数は $p^e$ を割るから $p^eA=0$ である．目標は $\\langle a\\rangle$ を一つの直積因子として取り出すことである．そのために $C=\\mathbb Z/p^e\\mathbb Z$ とおき，$B_0=\\langle a\\rangle$ 上の同型 $f_0:B_0\\to C$，$f_0(a)=1$ を $A$ 全体まで延長する．\nいま $B_0\\subset B\\le A$ 上に延長 $f:B\\to C$ が定まっているとし，$B\\ne A$ なら $x\\notin B$ をとる．$A$ は Abel 群なので $A/B$ が定まり，$x+B$ は非零で $p^e(x+B)=B$ である．従ってその位数を $p^k$ とすれば $1\\le k\\le e$，$p^kx\\in B$ となる．\n$f$ を $B+\\langle x\\rangle$ に延長するには $x$ の像 $y\\in C$ を定める必要があり，$p^kx\\in B$ であるから $p^ky=f(p^kx)$ でなければならない．この方程式が解けることを示す．\n\\[\np^{e-k}f(p^kx)=f(p^ex)=f(0)=0.\n\\]\n$C$ の元 $u$ が $p^{e-k}u=0$ を満たすとは，整数代表 $t$ について $p^e\\mid p^{e-k}t$，すなわち $p^k\\mid t$ ということである．従って $f(p^kx)=p^ky$ となる $y\\in C$ を選べる．\nそこで\n\\[\nf'(b+tx)=f(b)+ty\\qquad(b\\in B,\\ t\\in\\mathbb Z)\n\\]\nと定める．二つの表示 $b+tx=b'+t'x$ があれば $(t-t')x=b'-b\\in B$ である．商群における $x+B$ の位数の定義により $t-t'=lp^k$ となる整数 $l$ が存在する．従って\n\\[\nf(b')-f(b)=f((t-t')x)=l f(p^kx)=lp^ky=(t-t')y,\n\\]\nすなわち $f(b)+ty=f(b')+t'y$ となる．よって $f'$ は表示によらず定まり，加法を保ち，$t=0$ とすれば $f$ の延長であることが分かる．\n$B+\\langle x\\rangle$ は $B$ を真に含むため，有限性によりこの延長操作を繰り返せば $A$ 上の準同型 $f$ が得られる．その $B_0$ への制限は初めの同型 $f_0$ のままである．任意の $x\\in A$ について $f(x)=f(b)$ となる $b\\in B_0$ が一意に存在し，$x-b\\in\\ker f$．従って $A=B_0+\\ker f$．$B_0\\cap\\ker f=\\{0\\}$ は $f_0$ の単射性による．内部直積定理から $A\\simeq B_0\\times\\ker f$ である．\n$B_0$ は非自明なので $|\\ker f|<|A|$．$\\ker f$ も有限 Abel $p$ 群であり帰納法を適用できる．これを $B_0\\simeq\\mathbb Z/p^e\\mathbb Z$ と合わせて所望の分解を得る．",
+      "proof_or_solution_tex": "$|A|$ に関する帰納法を用いる．$A=\\{0\\}$ は空の直積である．非自明な $A$ の元の位数はすべて $p$ の冪なので，最大位数を $p^e$ とし，位数 $p^e$ の元 $a\\in A$ を選べる．全ての元の位数は $p^e$ を割るから $p^eA=0$ である．目標は $\\langle a\\rangle$ を一つの直積因子として取り出すことである．そのために $C=\\mathbb Z/p^e\\mathbb Z$ とおき，$B_0=\\langle a\\rangle$ 上の同型 $f_0:B_0\\to C$，$f_0(a)=1$ を $A$ 全体まで延長する．\nいま $B_0\\subset B\\le A$ 上に延長 $f:B\\to C$ が定まっているとし，$B\\ne A$ なら $x\\notin B$ をとる．$A$ は Abel 群なので $A/B$ が定まり，$x+B$ は非零で $p^e(x+B)=B$ である．従ってその位数を $p^k$ とすれば $1\\le k\\le e$，$p^kx\\in B$ となる．\n$f$ を $B+\\langle x\\rangle$ に延長するには $x$ の像 $y\\in C$ を定める必要があり，$p^kx\\in B$ であるから $p^ky=f(p^kx)$ でなければならない．この方程式が解けることを示す．\n\\[\np^{e-k}f(p^kx)=f(p^ex)=f(0)=0.\n\\]\n$C$ の元 $u$ が $p^{e-k}u=0$ を満たすとは，整数代表 $t$ について $p^e\\mid p^{e-k}t$，すなわち $p^k\\mid t$ ということである．従って $f(p^kx)=p^ky$ となる $y\\in C$ を選べる．\nそこで\n\\[\nf'(b+tx)=f(b)+ty\\qquad(b\\in B,\\ t\\in\\mathbb Z)\n\\]\nと定める．二つの表示 $b+tx=b'+t'x$ があれば $(t-t')x=b'-b\\in B$ である．商群における $x+B$ の位数の定義により $t-t'=lp^k$ となる整数 $l$ が存在する．従って\n\\[\nf(b')-f(b)=f((t-t')x)=l f(p^kx)=lp^ky=(t-t')y,\n\\]\nすなわち $f(b)+ty=f(b')+t'y$ となる．よって $f'$ は表示によらず定まり，加法を保ち，$t=0$ とすれば $f$ の延長であることが分かる．\n$B+\\langle x\\rangle$ は $B$ を真に含むため，有限性によりこの延長操作を繰り返せば $A$ 上の準同型 $f$ が得られる．その $B_0$ への制限は初めの同型 $f_0$ のままである．任意の $x\\in A$ について $f(x)=f(b)$ となる $b\\in B_0$ が一意に存在し，$x-b\\in\\ker f$．従って $A=B_0+\\ker f$．$B_0\\cap\\ker f=\\{0\\}$ は $f_0$ の単射性による．内部直積定理から $A\\simeq B_0\\times\\ker f$ である．\n$B_0$ は非自明なので $|\\ker f|<|A|$．$\\ker f$ も有限 Abel $p$ 群であり帰納法を適用できる．これを $B_0\\simeq\\mathbb Z/p^e\\mathbb Z$ と合わせて所望の分解を得る．",
       "explicit_refs": []
     },
     {
@@ -3228,20 +3228,20 @@
       "title": "巡回分解の一意性",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "有限 Abel $p$ 群の分解 $A\\simeq\\prod_{i=1}^r\\mathbb Z/p^{e_i}\\mathbb Z$ ($e_i\\ge1$) に現れる指数の多重集合は $A$ により一意に定まる．",
+      "statement_tex": "素数 $p$ をとる．有限 Abel $p$ 群の分解 $A\\simeq\\prod_{i=1}^r\\mathbb Z/p^{e_i}\\mathbb Z$ ($e_i\\ge1$) に現れる指数の多重集合は $A$ により一意に定まる．",
       "tex_labels": [
         "abelianunique"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 448,
         "last_line": 448,
         "evidence_last_line": 459
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "各 $k\\ge0$ について $A[p^k]=\\{x:p^kx=0\\}$ は群の同型によって対応する部分群である．従ってその位数は群の同型型のみから定まる．$|A[p^k]|=p^{b_k}$ と書く．\n一つの因子 $\\mathbb Z/p^{e_i}\\mathbb Z$ において $p^kx=0$ である条件は，整数代表 $t$ に対して $p^{e_i}\\mid p^kt$ という条件である．$k\\ge e_i$ なら全ての $p^{e_i}$ 個の元がこれを満たし，$k<e_i$ なら $p^{e_i-k}$ の倍数の合同類だけなので $p^k$ 個である．よって直積の各成分を独立に数えると\n\\[\n|A[p^k]|=\\prod_{i=1}^r p^{\\min(k,e_i)},\\qquad\nb_k=\\sum_{i=1}^r\\min(k,e_i).\n\\]\n$k\\ge1$ とすると $\\min(k,e_i)-\\min(k-1,e_i)$ は $e_i\\ge k$ のとき $1$，それ以外のとき $0$ である．従って $b_k-b_{k-1}$ は $e_i\\ge k$ となる因子数を表す．特に指数がちょうど $k$ である因子の個数は\n\\[\n(b_k-b_{k-1})-(b_{k+1}-b_k)=2b_k-b_{k-1}-b_{k+1}.\n\\]\n右辺は群から定まるから，各指数の重複度が一意に定まり，順序を除く分解の一意性が従う．",
+      "proof_or_solution_tex": "各非負整数 $k$ について $A[p^k]=\\{x:p^kx=0\\}$ は群の同型によって対応する部分群である．従ってその位数は群の同型型のみから定まる．$|A[p^k]|=p^{b_k}$ と書く．\n一つの因子 $\\mathbb Z/p^{e_i}\\mathbb Z$ において $p^kx=0$ である条件は，整数代表 $t$ に対して $p^{e_i}\\mid p^kt$ という条件である．$k\\ge e_i$ なら全ての $p^{e_i}$ 個の元がこれを満たし，$k<e_i$ なら $p^{e_i-k}$ の倍数の合同類だけなので $p^k$ 個である．よって直積の各成分を独立に数えると\n\\[\n|A[p^k]|=\\prod_{i=1}^r p^{\\min(k,e_i)},\\qquad\nb_k=\\sum_{i=1}^r\\min(k,e_i).\n\\]\n$k\\ge1$ とすると $\\min(k,e_i)-\\min(k-1,e_i)$ は $e_i\\ge k$ のとき $1$，それ以外のとき $0$ である．従って $b_k-b_{k-1}$ は $e_i\\ge k$ となる因子数を表す．特に指数がちょうど $k$ である因子の個数は\n\\[\n(b_k-b_{k-1})-(b_{k+1}-b_k)=2b_k-b_{k-1}-b_{k+1}.\n\\]\n右辺は群から定まるから，各指数の重複度が一意に定まり，順序を除く分解の一意性が従う．",
       "explicit_refs": []
     },
     {
@@ -3261,7 +3261,7 @@
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 460,
         "last_line": 460,
         "evidence_last_line": 461
@@ -3305,7 +3305,7 @@
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 462,
         "last_line": 462,
         "evidence_last_line": 471
@@ -3343,13 +3343,13 @@
       "title": "指数と巡回群",
       "title_origin": "source",
       "status": "exercise_unsolved",
-      "statement_tex": "有限 Abel 群が巡回群となる必要十分条件を，各素数成分の巡回分解を用いて記述せよ．",
+      "statement_tex": "有限 Abel 群 $A$ が巡回群となる必要十分条件を，各素数成分の巡回分解を用いて記述せよ．",
       "tex_labels": [
         "q13"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 472,
         "last_line": 472
       },
@@ -3374,7 +3374,7 @@
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 478,
         "last_line": 478
       },
@@ -3393,13 +3393,13 @@
       "title": "指数の基本性質",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$\\exp G$ は $|G|$ を割る．部分群と商群の指数は $G$ の指数を割る．有限群の直積の指数は各因子の指数の最小公倍数である．",
+      "statement_tex": "有限群 $G$ について，$\\exp G$ は $|G|$ を割る．部分群と商群の指数は $G$ の指数を割る．有限群の直積の指数は各因子の指数の最小公倍数である．",
       "tex_labels": [
         "exponentprop"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 479,
         "last_line": 479,
         "evidence_last_line": 480
@@ -3426,7 +3426,7 @@
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 481,
         "last_line": 481,
         "evidence_last_line": 482
@@ -3463,7 +3463,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 483,
         "last_line": 483
       },
@@ -3482,13 +3482,13 @@
       "title": "交換子と交換子群",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "$[a,b]=aba^{-1}b^{-1}$ とし，すべての交換子が生成する部分群を $G'=[G,G]$ という．",
+      "statement_tex": "群 $G$ の任意の $a,b\\in G$ に対し $[a,b]=aba^{-1}b^{-1}$ とし，すべての交換子が生成する部分群を $G'=[G,G]$ という．",
       "tex_labels": [
         "commutator"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 489,
         "last_line": 489
       },
@@ -3507,13 +3507,13 @@
       "title": "Abel 化",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$G'\\trianglelefteq G$ で $G/G'$ は Abel 群である．$N\\trianglelefteq G$ に対し $G/N$ が Abel 群であることと $G'\\subset N$ は同値である．Abel 群への任意の準同型は $G/G'$ を経由して一意に分解する．",
+      "statement_tex": "群 $G$ について，$G'\\trianglelefteq G$ で $G/G'$ は Abel 群である．$N\\trianglelefteq G$ に対し $G/N$ が Abel 群であることと $G'\\subset N$ は同値である．Abel 群への任意の準同型は $G/G'$ を経由して一意に分解する．",
       "tex_labels": [
         "abelianization"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 490,
         "last_line": 490,
         "evidence_last_line": 497
@@ -3546,13 +3546,13 @@
       "title": "導来列と可解群",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "$G^{(0)}=G$，$G^{(i+1)}=(G^{(i)})'$ と定める．ある有限の $r$ で $G^{(r)}=\\{1\\}$ となる群を可解群という．",
+      "statement_tex": "群 $G$ について，$G^{(0)}=G$，$G^{(i+1)}=(G^{(i)})'$ と定める．ある有限の $r$ で $G^{(r)}=\\{1\\}$ となる群を可解群という．",
       "tex_labels": [
         "solvable"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 498,
         "last_line": 498
       },
@@ -3571,13 +3571,13 @@
       "title": "可解性と部分群・商・拡大",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "可解群の部分群と準同型像は可解である．$N\\trianglelefteq G$ について $N$ と $G/N$ が可解なら $G$ も可解である．",
+      "statement_tex": "群 $G$ について，可解群の部分群と準同型像は可解である．$N\\trianglelefteq G$ について $N$ と $G/N$ が可解なら $G$ も可解である．",
       "tex_labels": [
         "solvprops"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 499,
         "last_line": 499,
         "evidence_last_line": 506
@@ -3586,7 +3586,7 @@
         "words"
       ],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "$H\\le G$ なら $H$ の交換子はすべて $G$ の交換子でもあるから $H'\\le G'$．同じ議論を導来列の各段に適用すると $H^{(i)}\\le G^{(i)}$ が全ての $i$ について成立する．従って $G^{(r)}=\\{1\\}$ なら $H^{(r)}=\\{1\\}$ である．\n準同型 $f:G\\to K$ については $f([a,b])=[f(a),f(b)]$ である．$f(G')$ の生成元はこの形の交換子であり，逆に $f(G)$ における全ての交換子もこの形である（命題\\ref{words}）．従って $f(G')=f(G)'$ であり，帰納的に $f(G^{(i)})=f(G)^{(i)}$．可解性が像に移ることが分かる．\n次に $q:G\\to G/N$ を商写像とし，$(G/N)^{(r)}=\\{N\\}$ とする．いま示した像と導来列の関係から $q(G^{(r)})=\\{N\\}$ だから $G^{(r)}\\subset\\ker q=N$ となる．$N^{(s)}=\\{1\\}$ と仮定すれば部分群に関する議論を $G^{(r)}\\le N$ に適用して\n\\[\nG^{(r+s)}=(G^{(r)})^{(s)}\\le N^{(s)}=\\{1\\}.\n\\]\n従って $G$ は可解である．",
+      "proof_or_solution_tex": "部分群 $H\\le G$ について $H$ の交換子はすべて $G$ の交換子でもあるから $H'\\le G'$．同じ議論を導来列の各段に適用すると $H^{(i)}\\le G^{(i)}$ が全ての $i$ について成立する．従って $G^{(r)}=\\{1\\}$ なら $H^{(r)}=\\{1\\}$ である．\n準同型 $f:G\\to K$ については $f([a,b])=[f(a),f(b)]$ である．$f(G')$ の生成元はこの形の交換子であり，逆に $f(G)$ における全ての交換子もこの形である（命題\\ref{words}）．従って $f(G')=f(G)'$ であり，帰納的に $f(G^{(i)})=f(G)^{(i)}$．可解性が像に移ることが分かる．\n次に $q:G\\to G/N$ を商写像とし，$(G/N)^{(r)}=\\{N\\}$ とする．いま示した像と導来列の関係から $q(G^{(r)})=\\{N\\}$ だから $G^{(r)}\\subset\\ker q=N$ となる．$N^{(s)}=\\{1\\}$ と仮定すれば部分群に関する議論を $G^{(r)}\\le N$ に適用して\n\\[\nG^{(r+s)}=(G^{(r)})^{(s)}\\le N^{(s)}=\\{1\\}.\n\\]\n従って $G$ は可解である．",
       "explicit_refs": [
         {
           "label": "words",
@@ -3605,13 +3605,13 @@
       "title": "有限 $p$ 群の可解性",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "有限 $p$ 群は可解である．",
+      "statement_tex": "素数 $p$ について，有限 $p$ 群は可解である．",
       "tex_labels": [
         "psolvable"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 507,
         "last_line": 507,
         "evidence_last_line": 508
@@ -3655,7 +3655,7 @@
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 509,
         "last_line": 509,
         "evidence_last_line": 514
@@ -3694,7 +3694,7 @@
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 515,
         "last_line": 515
       },
@@ -3713,13 +3713,13 @@
       "title": "部分正規列",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "$G=G_0\\supset G_1\\supset\\cdots\\supset G_s=\\{1\\}$ で $G_{i+1}\\triangleleft G_i$ を満たす有限列を部分正規列という．すべての $G_i$ が $G$ で正規なら正規列という．",
+      "statement_tex": "群 $G$ について，$G=G_0\\supset G_1\\supset\\cdots\\supset G_s=\\{1\\}$ で $G_{i+1}\\triangleleft G_i$ を満たす有限列を部分正規列という．すべての $G_i$ が $G$ で正規なら正規列という．",
       "tex_labels": [
         "subnormalseries"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 521,
         "last_line": 521
       },
@@ -3738,13 +3738,13 @@
       "title": "可解群の部分正規列による特徴付け",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "群が可解であることと，各商 $G_i/G_{i+1}$ がAbel群である部分正規列をもつことは同値である．",
+      "statement_tex": "群 $G$ が可解であることと，各商 $G_i/G_{i+1}$ がAbel群である部分正規列をもつことは同値である．",
       "tex_labels": [
         "solvseries"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 522,
         "last_line": 522,
         "evidence_last_line": 523
@@ -3765,13 +3765,13 @@
       "title": "有限可解群の巡回商による特徴付け",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "有限群が可解であることと，すべての商が素数位数の巡回群となる部分正規列をもつことは同値である．",
+      "statement_tex": "有限群 $G$ が可解であることと，すべての商が素数位数の巡回群となる部分正規列をもつことは同値である．",
       "tex_labels": [
         "solvprime"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 524,
         "last_line": 524,
         "evidence_last_line": 525
@@ -3799,13 +3799,13 @@
       "title": "上中心列と冪零群",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "$Z_0(G)=\\{1\\}$ とし，$Z_{i+1}(G)$ を $G/Z_i(G)$ の中心の商写像による逆像とする．ある有限の $c$ について $Z_c(G)=G$ となる群を冪零群という．",
+      "statement_tex": "群 $G$ について，$Z_0(G)=\\{1\\}$ とし，$Z_{i+1}(G)$ を $G/Z_i(G)$ の中心の商写像による逆像とする．ある有限の $c$ について $Z_c(G)=G$ となる群を冪零群という．",
       "tex_labels": [
         "nilpotent"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 526,
         "last_line": 526
       },
@@ -3824,17 +3824,17 @@
       "title": "上中心列の性質",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "上中心列の各項は特性部分群であり，各商 $Z_{i+1}/Z_i$ はAbel群である．従って冪零群は可解である．",
+      "statement_tex": "群 $G$ について，上中心列の各項は特性部分群であり，各商 $Z_{i+1}/Z_i$ はAbel群である．従って冪零群は可解である．",
       "tex_labels": [],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 527,
         "last_line": 527,
         "evidence_last_line": 528
       },
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "$Z_i$ が特性なら自己同型は商の自己同型を誘導し，その中心を保つので $Z_{i+1}$ も特性である．商は中心であるからAbelである．列を逆順に読んで定理\\ref{solvseries}を適用する．",
+      "proof_or_solution_tex": "非負整数 $i$ について $Z_i=Z_i(G)$ が特性なら自己同型は商の自己同型を誘導し，その中心を保つので $Z_{i+1}$ も特性である．商は中心であるからAbelである．列を逆順に読んで定理\\ref{solvseries}を適用する．",
       "explicit_ref_labels": [
         "solvseries"
       ],
@@ -3856,13 +3856,13 @@
       "title": "有限p群の冪零性",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "有限 $p$ 群は冪零群である．",
+      "statement_tex": "素数 $p$ について，有限 $p$ 群は冪零群である．",
       "tex_labels": [
         "pnilpotent"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 529,
         "last_line": 529,
         "evidence_last_line": 530
@@ -3894,7 +3894,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 531,
         "last_line": 531
       },
@@ -3913,13 +3913,13 @@
       "title": "単純群",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "自明群でなく，正規部分群が $\\{1\\}$ と自身に限られる群を単純群という．",
+      "statement_tex": "群 $G$ が自明群でなく，正規部分群が $\\{1\\}$ と自身に限られる群を単純群という．",
       "tex_labels": [
         "simple"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 537,
         "last_line": 537
       },
@@ -3938,13 +3938,13 @@
       "title": "有限単純 Abel 群",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "有限 Abel 群が単純であることと素数位数の巡回群であることは同値である．",
+      "statement_tex": "有限 Abel 群 $G$ が単純であることと素数位数の巡回群であることは同値である．",
       "tex_labels": [
         "simpleabelian"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 538,
         "last_line": 538,
         "evidence_last_line": 539
@@ -3953,7 +3953,7 @@
         "cycsub"
       ],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "非自明な有限 Abel 単純群 $G$ をとる．Abel 群ではすべての部分群が正規である．非単位元 $a$ に対する $\\langle a\\rangle$ は非自明な部分群なので，単純性から $G=\\langle a\\rangle$，すなわち巡回群である．もし $|G|$ が合成数なら真の約数 $d$ ($1<d<|G|$) に対して定理\\ref{cycsub}が非自明な真部分群を与えるので矛盾する．従って $|G|$ は素数である．逆に素数位数の巡回群の部分群の位数は Lagrange の定理により $1$ または $|G|$ に限られるので単純である．",
+      "proof_or_solution_tex": "非自明な有限 Abel 単純群 $G$ をとる．Abel 群ではすべての部分群が正規である．非単位元 $a\\in G$ に対する $\\langle a\\rangle$ は非自明な部分群なので，単純性から $G=\\langle a\\rangle$，すなわち巡回群である．もし $|G|$ が合成数なら真の約数 $d$ ($1<d<|G|$) に対して定理\\ref{cycsub}が非自明な真部分群を与えるので矛盾する．従って $|G|$ は素数である．逆に素数位数の巡回群の部分群の位数は Lagrange の定理により $1$ または $|G|$ に限られるので単純である．",
       "explicit_refs": [
         {
           "label": "cycsub",
@@ -3978,7 +3978,7 @@
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 540,
         "last_line": 540,
         "evidence_last_line": 542
@@ -4027,7 +4027,7 @@
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 543,
         "last_line": 543,
         "evidence_last_line": 557
@@ -4076,7 +4076,7 @@
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 558,
         "last_line": 558,
         "evidence_last_line": 560
@@ -4120,7 +4120,7 @@
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 561,
         "last_line": 561
       },
@@ -4139,13 +4139,13 @@
       "title": "組成列",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "部分正規列で各包含が真であり，各商が単純群であるものを組成列という．各商を組成因子という．",
+      "statement_tex": "群 $G$ の部分正規列で各包含が真であり，各商が単純群であるものを組成列という．各商を組成因子という．",
       "tex_labels": [
         "composition"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 567,
         "last_line": 567
       },
@@ -4170,13 +4170,13 @@
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 568,
         "last_line": 568,
         "evidence_last_line": 569
       },
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "非自明なら極大な真の正規部分群 $M$ を選ぶ．対応定理から $G/M$ は単純群である．$|M|<|G|$ なので帰納的に $M$ の組成列を取り，その先頭に $G$ を加える．自明群は長さ零の列をもつ．",
+      "proof_or_solution_tex": "有限群 $G$ が非自明なら極大な真の正規部分群 $M\\trianglelefteq G$ を選ぶ．対応定理から $G/M$ は単純群である．$|M|<|G|$ なので帰納的に $M$ の組成列を取り，その先頭に $G$ を加える．自明群は長さ零の列をもつ．",
       "explicit_ref_labels": [],
       "explicit_refs": []
     },
@@ -4197,13 +4197,13 @@
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 570,
         "last_line": 570,
         "evidence_last_line": 571
       },
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "$|G|$ に関する帰納法による．二列の最初の真の部分群を $M,N$ とする．一致すればその部分群に帰納法を適用する．異なればともに極大真正規部分群なので $MN=G$ である．$L=M\\cap N$ とおくと $M/L\\simeq G/N$，$N/L\\simeq G/M$ であり，ともに単純である．命題\\ref{compsexists}で $L$ の組成列を一つ選ぶと，$M\\supset L\\supset\\cdots$ と $N\\supset L\\supset\\cdots$ はそれぞれ組成列である．$M,N$ に帰納法を適用すれば，元の二列の因子はいずれも $G/M,G/N$ と $L$ の組成因子からなる．",
+      "proof_or_solution_tex": "$|G|$ に関する帰納法による．二列の最初の真の正規部分群を $M,N\\trianglelefteq G$ とする．一致すればその部分群に帰納法を適用する．異なればともに極大真正規部分群なので $MN=G$ である．$L=M\\cap N$ とおくと $M/L\\simeq G/N$，$N/L\\simeq G/M$ であり，ともに単純である．命題\\ref{compsexists}で $L$ の組成列を一つ選ぶと，$M\\supset L\\supset\\cdots$ と $N\\supset L\\supset\\cdots$ はそれぞれ組成列である．$M,N$ に帰納法を適用すれば，元の二列の因子はいずれも $G/M,G/N$ と $L$ の組成因子からなる．",
       "explicit_ref_labels": [
         "compsexists"
       ],
@@ -4229,7 +4229,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 572,
         "last_line": 572,
         "evidence_last_line": 573
@@ -4273,7 +4273,7 @@
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 574,
         "last_line": 574
       },
@@ -4292,13 +4292,13 @@
       "title": "自由群の構成と普遍性",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "上の積は良定義で $F(S)$ は群である．任意の写像 $f:S\\to G$ は一意な準同型 $F(S)\\to G$ に延長される．",
+      "statement_tex": "集合 $S$ と群 $G$ について，上の積は良定義で $F(S)$ は群である．任意の写像 $f:S\\to G$ は一意な準同型 $F(S)\\to G$ に延長される．",
       "tex_labels": [
         "freeuniv"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 575,
         "last_line": 575,
         "evidence_last_line": 576
@@ -4319,13 +4319,13 @@
       "title": "自由群の既約語標準形",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "隣接する互いに逆の記号を含まない語を既約語という．各同値類にはただ一つの既約語が存在する．特に $S\\to F(S)$ は単射である．",
+      "statement_tex": "集合 $S$ の自由群 $F(S)$ について，隣接する互いに逆の記号を含まない語を既約語という．各同値類にはただ一つの既約語が存在する．特に $S\\to F(S)$ は単射である．",
       "tex_labels": [
         "reducedwords"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 577,
         "last_line": 577,
         "evidence_last_line": 578
@@ -4346,13 +4346,13 @@
       "title": "生成元と関係式による表示",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "自由群 $F(S)$ の部分集合 $R$ の正規閉包を $N$ とするとき $F(S)/N$ を $\\langle S\\mid R\\rangle$ と書く．各 $r\\in R$ を関係式 $r=1$ と解釈する．",
+      "statement_tex": "集合 $S$ をとる．自由群 $F(S)$ の部分集合 $R$ の正規閉包を $N$ とするとき $F(S)/N$ を $\\langle S\\mid R\\rangle$ と書く．各 $r\\in R$ を関係式 $r=1$ と解釈する．",
       "tex_labels": [
         "presentation"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 579,
         "last_line": 579
       },
@@ -4371,19 +4371,19 @@
       "title": "群の表示の普遍性",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "写像 $f:S\\to H$ がすべての関係語 $r\\in R$ を $1$ に移すなら，一意な準同型 $\\langle S\\mid R\\rangle\\to H$ を誘導する．すべての群はこの形の表示をもつ．",
+      "statement_tex": "集合 $S$，部分集合 $R\\subset F(S)$ と群 $H$ をとる．写像 $f:S\\to H$ がすべての関係語 $r\\in R$ を $1$ に移すなら，一意な準同型 $\\langle S\\mid R\\rangle\\to H$ を誘導する．すべての群はこの形の表示をもつ．",
       "tex_labels": [
         "presentationuniv"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 580,
         "last_line": 580,
         "evidence_last_line": 581
       },
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "定理\\ref{freeuniv}の準同型の核は正規で $R$ を含むので正規閉包を含む．商群の普遍性を適用する．任意の群 $G$ に対し $S$ をその生成集合（例えば全体）とし，$F(S)\\to G$ の核を $R$ とすれば第一準同型定理から表示を得る．",
+      "proof_or_solution_tex": "定理\\ref{freeuniv}による延長準同型 $F(S)\\to H$の核は正規で $R$ を含むので正規閉包を含む．商群の普遍性を適用する．任意の群 $G$ に対し $S$ をその生成集合（例えば全体）とし，$F(S)\\to G$ の核を $R$ とすれば第一準同型定理から表示を得る．",
       "explicit_ref_labels": [
         "freeuniv"
       ],
@@ -4409,7 +4409,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 582,
         "last_line": 582,
         "evidence_last_line": 583
@@ -4437,13 +4437,13 @@
       "title": "群の自由積",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "群族 $(G_i)$ の元を添字付きの生成記号 $[i,g]$ とし，$[i,1]=1$ と $[i,g][i,h]=[i,gh]$ を関係式とする群を自由積 $\\ast_iG_i$ という．",
+      "statement_tex": "添字集合 $I$ をとる．群族 $(G_i)_{i\\in I}$ の元を添字付きの生成記号 $[i,g]$ とし，$[i,1]=1$ と $[i,g][i,h]=[i,gh]$ を関係式とする群を自由積 $\\ast_iG_i$ という．",
       "tex_labels": [
         "freeproduct"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 584,
         "last_line": 584
       },
@@ -4462,19 +4462,19 @@
       "title": "自由積の普遍性",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "自由積には各 $G_i$ から単射準同型 $j_i$ があり，任意の準同型族 $f_i:G_i\\to H$ に対し $f\\circ j_i=f_i$ を満たす準同型 $f:\\ast_iG_i\\to H$ が一意に存在する．",
+      "statement_tex": "群族 $(G_i)_{i\\in I}$ と群 $H$ をとる．自由積には各 $G_i$ から単射準同型 $j_i$ があり，任意の準同型族 $f_i:G_i\\to H$ に対し $f\\circ j_i=f_i$ を満たす準同型 $f:\\ast_iG_i\\to H$ が一意に存在する．",
       "tex_labels": [
         "freeproduniv"
       ],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 585,
         "last_line": 585,
         "evidence_last_line": 586
       },
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "関係式により $g\\mapsto[i,g]$ は準同型である．$[i,g]\\mapsto f_i(g)$ はすべての関係式を満たすので定理\\ref{presentationuniv}を適用する．固定した $i$ について $f_i=\\operatorname{id}_{G_i}$，他を自明準同型として適用すれば $j_i$ の左逆を得るから単射である．",
+      "proof_or_solution_tex": "関係式により 各 $i\\in I$ について $g\\in G_i$ を $[i,g]$ に移す写像 は準同型である．$[i,g]\\mapsto f_i(g)$ はすべての関係式を満たすので定理\\ref{presentationuniv}を適用する．固定した $i$ について $f_i=\\operatorname{id}_{G_i}$，他を自明準同型として適用すれば $j_i$ の左逆を得るから単射である．",
       "explicit_ref_labels": [
         "presentationuniv"
       ],
@@ -4500,7 +4500,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 587,
         "last_line": 587
       },
@@ -4519,11 +4519,11 @@
       "title": "自由積と直積",
       "title_origin": "source",
       "status": "exercise_unsolved",
-      "statement_tex": "$G,H$ の自由積に異なる因子の元が可換であるという関係を追加すれば直積が得られることを示せ．",
+      "statement_tex": "二つの群 $G,H$ の自由積に異なる因子の元が可換であるという関係を追加すれば直積が得られることを示せ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/GRP/preview/main.tex",
-        "blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+        "blob_sha": "917410d93f57614b172602170fce9e6374a6b3fe",
         "first_line": 588,
         "last_line": 588
       },
@@ -4641,5 +4641,138 @@
     "artifact_id": 16520473303,
     "notes": "取得したPDFの実測・全頁縮小目視・フォント全埋込・付属ログの未解決参照・欠字・Overfull/Underfullなしを確認。独立数学査読・Lean全対象検証・先行参照意味照合は未完了。25頁のため標準分量未達。"
   },
-  "total": 135
+  "total": 135,
+  "notation_revision": {
+    "date": "2026-12-13",
+    "previous_source_blob_sha": "6048df81c2efce4cf4274ba9c6bd055b4a3784dd",
+    "scope": "全15回の番号付き主張の一次点検・記号明示。証明は選択的修正。数学的仮定の追加を意図しない。",
+    "edited_ids": [
+      "GRP-P-1.3",
+      "GRP-Q-1.6",
+      "GRP-T-2.2",
+      "GRP-D-2.3",
+      "GRP-P-2.4",
+      "GRP-D-2.5",
+      "GRP-P-2.6",
+      "GRP-Q-2.7",
+      "GRP-T-3.3",
+      "GRP-C-3.5",
+      "GRP-D-4.1",
+      "GRP-P-4.2",
+      "GRP-P-5.2",
+      "GRP-T-5.3",
+      "GRP-P-5.4",
+      "GRP-Q-5.6",
+      "GRP-D-5.7",
+      "GRP-P-5.9",
+      "GRP-P-6.2",
+      "GRP-T-6.3",
+      "GRP-T-6.4",
+      "GRP-W-6.5",
+      "GRP-T-7.1",
+      "GRP-T-7.2",
+      "GRP-T-7.4",
+      "GRP-T-7.9",
+      "GRP-C-7.10",
+      "GRP-W-7.11",
+      "GRP-D-8.1",
+      "GRP-T-8.2",
+      "GRP-P-8.3",
+      "GRP-D-8.4",
+      "GRP-P-8.5",
+      "GRP-P-9.2",
+      "GRP-T-9.5",
+      "GRP-W-9.6",
+      "GRP-Q-9.7",
+      "GRP-D-9.8",
+      "GRP-T-9.9",
+      "GRP-P-9.10",
+      "GRP-C-9.11",
+      "GRP-Q-9.12",
+      "GRP-D-10.1",
+      "GRP-P-10.2",
+      "GRP-P-10.4",
+      "GRP-Q-10.6",
+      "GRP-T-11.2",
+      "GRP-C-11.3",
+      "GRP-D-12.1",
+      "GRP-T-12.3",
+      "GRP-T-12.4",
+      "GRP-P-13.1",
+      "GRP-T-13.3",
+      "GRP-T-13.4",
+      "GRP-P-13.9",
+      "GRP-T-14.2",
+      "GRP-D-14.3",
+      "GRP-P-14.4",
+      "GRP-C-14.5",
+      "GRP-D-14.8",
+      "GRP-D-14.11",
+      "GRP-P-14.12",
+      "GRP-T-14.13",
+      "GRP-T-15.12",
+      "GRP-P-15.13",
+      "GRP-D-15.14",
+      "GRP-T-15.15",
+      "GRP-D-15.17",
+      "GRP-T-15.18",
+      "GRP-D-1.1",
+      "GRP-P-1.2",
+      "GRP-D-3.1",
+      "GRP-D-6.1",
+      "GRP-D-9.4",
+      "GRP-D-9.1",
+      "GRP-D-11.1",
+      "GRP-P-7.8",
+      "GRP-D-14.1",
+      "GRP-P-5.8",
+      "GRP-D-15.1",
+      "GRP-D-15.7",
+      "GRP-P-15.2",
+      "GRP-Q-13.7",
+      "GRP-T-14.9",
+      "GRP-T-14.10",
+      "GRP-Q-15.20"
+    ],
+    "proof_edited_ids": [
+      "GRP-P-1.2",
+      "GRP-T-2.2",
+      "GRP-P-2.6",
+      "GRP-T-3.3",
+      "GRP-C-3.5",
+      "GRP-T-4.3",
+      "GRP-C-4.4",
+      "GRP-P-5.2",
+      "GRP-T-5.3",
+      "GRP-P-5.4",
+      "GRP-P-6.2",
+      "GRP-T-6.3",
+      "GRP-T-7.2",
+      "GRP-P-7.8",
+      "GRP-C-7.10",
+      "GRP-T-8.2",
+      "GRP-P-8.5",
+      "GRP-P-9.2",
+      "GRP-T-9.3",
+      "GRP-T-9.5",
+      "GRP-P-9.10",
+      "GRP-P-10.4",
+      "GRP-T-11.5",
+      "GRP-T-12.2",
+      "GRP-P-13.1",
+      "GRP-T-13.3",
+      "GRP-T-13.4",
+      "GRP-P-14.4",
+      "GRP-P-14.12",
+      "GRP-P-15.2",
+      "GRP-P-15.8",
+      "GRP-T-15.9",
+      "GRP-T-15.15",
+      "GRP-T-15.18"
+    ],
+    "proof_review": "全証明精査未実施",
+    "skipped": [],
+    "pdf_status": "最新PDF未検査、旧公開版維持",
+    "commit": "9a4cc0f515ba32af2e23f9ccd9ed533aa779901f"
+  }
 }
