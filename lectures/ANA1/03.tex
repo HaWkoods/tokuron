@@ -8,7 +8,7 @@
 とする．$D$ が位相空間の場合，有界連続写像の全体を $C_b(D,X)$ とする．
 \end{df}
 \begin{thm}[一様ノルムの完備性]\label{bcomplete}
-$X$ がBanach空間なら $B(D,X)$ は一様ノルムについてBanach空間である．$D$ が位相空間なら $C_b(D,X)$ もBanach空間である．
+非空集合 $D$ とBanach空間 $X$ に対して $B(D,X)$ は一様ノルムについてBanach空間である．$D$ が位相空間なら $C_b(D,X)$ もBanach空間である．
 \end{thm}
 \begin{proof}
 各点でノルムの条件を適用し上限をとれば，$\norm{\cdot}_\infty$ はノルムである．$(f_n)$ をCauchy列とする．任意の $t\in D$ で
@@ -27,13 +27,13 @@ $f_n$ が連続なら $f$ も連続である．実際，点 $a\in D$ と $\varep
 従って $C_b(D,X)$ は閉部分空間であり，命題\ref{finitebanach}により完備である．
 \end{proof}
 \begin{cor}[コンパクト空間上の連続関数]
-非空コンパクト空間 $K$ 上の連続写像 $K\to X$ は有界であり，$X$ がBanach空間なら $C(K,X)$ は一様ノルムについてBanach空間である．
+非空コンパクト空間 $K$ 上のノルム空間 $X$ への連続写像 $f:K\to X$ は有界であり，$X$ がBanach空間なら $C(K,X)$ は一様ノルムについてBanach空間である．
 \end{cor}
 \begin{proof}
 ノルムの連続性と位相空間論のコンパクト性の保存から，ノルムの像は $\R$ のコンパクト部分集合なので有界である．定理\ref{bcomplete}を適用する．
 \end{proof}
 \begin{df}[数列空間]\label{seqspaces}
-$\F$ 値数列について
+$\F=\R$ または $\C$ に値をとる数列 $x=(x_j)_{j\ge1}$ について
 \[
 \begin{aligned}
 \ell^\infty&=\{x=(x_j):\sup_j|x_j|<\infty\},\\
@@ -69,7 +69,7 @@ $\norm{x-x^{[N]}}_\infty=\sup_{j>N}|x_j|\to0$．従って閉包は $c_0$ であ�
 $\ell^2=\{x=(x_j):\sum_j|x_j|^2<\infty\}$ とおき，$\norm{x}_2=(\sum_j|x_j|^2)^{1/2}$ とする．
 \end{df}
 \begin{thm}[二乗可和列の完備性]\label{l2complete}
-$\ell^2$ はBanach空間であり，
+$\ell^2$ はBanach空間であり，任意の $x=(x_j),y=(y_j)\in\ell^2$ に対して
 \[
 \ip xy=\sum_{j=1}^\infty x_j\overline{y_j}
 \]
@@ -99,7 +99,7 @@ $\ell^1$ の元は有界であり $\sum|x_j|^2\le\norm{x}_\infty\sum|x_j|<\infty
 $(1/j)$ は $\ell^2$ に属するが $\ell^1$ には属さない．$(1/\sqrt j)$ は $c_0$ に属するが $\ell^2$ には属さない．これらは微分積分学 II の $p$ 級数の判定の適用である．
 \end{sol}
 \begin{problem}[二つのノルム]
-$\ell^1\subset c_0$ と $\norm{x}_\infty\le\norm{x}_1$ を示せ．逆向きの一定定数による評価が成立しないことを示せ．
+包含 $\ell^1\subset c_0$ と，任意の $x\in\ell^1$ に対する評価 $\norm{x}_\infty\le\norm{x}_1$ を示せ．逆向きの一定定数による評価が成立しないことを示せ．
 \end{problem}
 \begin{problem}[連続関数の部分空間]
 $C([0,1],\R)$ の部分空間 $\{f:f(0)=0\}$ がBanach空間であることを示せ．
