@@ -21,7 +21,7 @@
 | 知識台帳 | [registry/index.json](registry/index.json)、`registry/knowledge/COURSE_ID.json` |
 | 検証・進捗 | `verification/` の対象科目・対象記録 |
 | 制作・再ビルド操作 | [OPERATIONS.md](OPERATIONS.md) |
-| 旧版の保管場所 | [整理・復元記録](verification/cleanup-2026-12-13.md) |
+| 旧版の保管場所 | [第1回整理](verification/cleanup-2026-12-13.md)・[第2回整理](verification/cleanup-2026-12-13-02.md) |
 
 ## 公開サイト
 
