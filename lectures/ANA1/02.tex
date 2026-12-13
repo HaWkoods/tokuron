@@ -1,18 +1,18 @@
 \lec{Banach空間とノルム級数}\label{l2}
 数列の収束だけではなく，級数の収束を調べる際にも完備性が重要である．複素数の場合と同じく，部分和のCauchy性から和の存在を導きたい．
 \begin{df}[Banach空間と級数]\label{banachdef}
-ノルムから誘導される距離について完備なノルム空間をBanach空間という．
+ノルムから誘導される距離について完備なノルム空間 $(X,\norm{\cdot})$をBanach空間という．
 $x_n\in X$ の級数 $\sum_{n=1}^\infty x_n$ が収束するとは，部分和 $s_N=\sum_{n=1}^N x_n$ が $X$ 内で収束することをいう．
 $\sum_n\norm{x_n}$ が実数級数として収束するとき絶対収束という．
 \end{df}
 \begin{pr}[完備な部分空間と有限次元空間]\label{finitebanach}
-Banach空間の閉線形部分空間はBanach空間である．任意の有限次元ノルム空間はBanach空間である．従ってノルム空間の有限次元部分空間は閉である．
+Banach空間 $X$ の閉線形部分空間 $Y\subset X$はBanach空間である．任意の有限次元ノルム空間はBanach空間である．従ってノルム空間の有限次元部分空間は閉である．
 \end{pr}
 \begin{proof}
 第1の主張は位相空間論の完備性の基本性質の適用である．有限次元については定理\ref{equivnorm}により座標最大値ノルムだけを考えればよい．Cauchy列の各座標は $\F$ 内でCauchy列なので収束する（微分積分学 I：実数のCauchy判定，微分積分学 II：複素数の完備性）．有限個の座標の極限を並べれば空間内の極限を得る．最後は完備部分集合が閉であること（位相空間論：完備性の基本性質）による．
 \end{proof}
 \begin{thm}[級数のCauchy判定と絶対収束]\label{normseries}
-Banach空間 $X$ の級数 $\sum x_n$ が収束するための必要十分条件は
+Banach空間 $(X,\norm{\cdot})$ 内の点列 $(x_n)_{n\ge1}$ の級数 $\sum_{n=1}^\infty x_n$ が収束するための必要十分条件は
 \[
 \forall\varepsilon>0\ \exists N\ \forall m>n\ge N:
 \quad \norm{\sum_{k=n+1}^m x_k}<\varepsilon
@@ -33,7 +33,7 @@ $\sum\norm{x_k}$ が収束すれば，実数級数のCauchy判定（微分積分
 は任意に小さくなる．よって $s_m$ は収束する．$n$ を固定し $m\to\infty$ とすればノルムの連続性により最後の評価を得る．
 \end{proof}
 \begin{thm}[絶対収束による完備性の特徴づけ]\label{banachcharacter}
-ノルム空間 $X$ がBanach空間であることと，任意の絶対収束級数が $X$ 内で収束することは同値である．
+ノルム空間 $(X,\norm{\cdot})$ がBanach空間であることと，任意の絶対収束級数が $X$ 内で収束することは同値である．
 \end{thm}
 \begin{proof}
 必要性は定理\ref{normseries}による．逆に $(x_n)$ をCauchy列とする．Cauchy性により狭義増加な添字列 $(n_j)$ を選び，$m,n\ge n_j$ なら $\norm{x_m-x_n}\le2^{-j}$ となるようにできる．
@@ -44,7 +44,7 @@ $u_j=x_{n_{j+1}}-x_{n_j}$ とおくと
 仮定により $\sum u_j=u$ が $X$ 内で存在する．有限和は $x_{n_{k+1}}-x_{n_1}$ に等しいから，$x_{n_j}\to x_{n_1}+u$．Cauchy列が収束部分列をもてば元の列も同じ極限をもつ（位相空間論：完備性の基本性質）．
 \end{proof}
 \begin{pr}[絶対収束級数の並べ替え]\label{rearrange}
-Banach空間で絶対収束する級数は，任意の全単射 $\sigma:\N\to\N$ による並べ替えでも同じ和に収束する．
+Banach空間 $(X,\norm{\cdot})$ で絶対収束する級数 $\sum_{n\ge1}x_n$は，任意の全単射 $\sigma:\N\to\N$ による並べ替えでも同じ和に収束する．
 \end{pr}
 \begin{proof}
 $\sum\norm{x_n}$ の並べ替えは微分積分学 II の絶対収束と並べ替えの定理で同じ和をもつので，並べ替えたベクトル級数も収束する．
@@ -56,13 +56,13 @@ $\sum_{k>N}\norm{x_k}<\varepsilon$ を満たす $N$ を固定し，$\sigma(1),\l
 $m$ を固定して $l\to\infty$ とすれば，元の級数の和と並べ替えた第 $m$ 部分和の距離は $\varepsilon$ 以下である．この評価は十分大きい全ての $m$ で成立するから，$m\to\infty$，次いで $\varepsilon\downarrow0$ として二つの和が一致する．
 \end{proof}
 \begin{worked}[完備性を欠く空間]
-有限個の成分を除いて0である数列全体 $c_{00}$ に最大値ノルムを入れる．この空間の非完備性を示せ．
+有限個の成分を除いて0である$\F=\R$ または $\C$ に値をとる数列全体 $c_{00}$ に最大値ノルムを入れる．この空間の非完備性を示せ．
 \end{worked}
 \begin{sol}
 第 $n$ 成分だけ1である列を $e_n$ とする．$\sum 2^{-n}e_n$ は絶対収束の条件を満たす．部分和が $c_{00}$ 内で $x$ に収束すれば，各固定成分の差はノルム以下なので $x_n=2^{-n}$ でなければならない．これは有限台ではない．定理\ref{banachcharacter}により非完備である．
 \end{sol}
 \begin{pr}[級数の線形性と有限項の除去]
-ノルム空間の収束級数 $\sum x_n,\sum y_n$ と $\alpha,\beta\in\F$ について $\sum(\alpha x_n+\beta y_n)$ は収束し，
+ノルム空間 $(X,\norm{\cdot})$（基礎体 $\F$）の収束級数 $\sum x_n,\sum y_n$ と $\alpha,\beta\in\F$ について $\sum(\alpha x_n+\beta y_n)$ は収束し，
 \[
 \sum_{n=1}^\infty(\alpha x_n+\beta y_n)
 =\alpha\sum_{n=1}^\infty x_n+\beta\sum_{n=1}^\infty y_n .
@@ -81,7 +81,7 @@ $x\ne0$ を一つとり，$x_n=(-1)^{n-1}x/n$ とする．
 一方 $\sum\norm{x_n}=\norm x\sum1/n$ は発散する．この例は完備性が絶対収束を通常の収束に変換するための条件であって，逆の含意を与える条件ではないことを示す．
 \end{sol}
 \begin{worked}[反復法の誤差と級数]
-Banach空間上の写像 $T$ が $\norm{Tx-Ty}\le q\norm{x-y}$ ($0<q<1$) を満たすとする．$x_{n+1}=Tx_n$ と定めたとき，級数の議論によって不動点の存在を示せ．
+Banach空間 $(X,\norm{\cdot})$ 上の写像 $T:X\to X$ が $\norm{Tx-Ty}\le q\norm{x-y}$ ($0<q<1$) を満たすとする．任意の $x_0\in X$ から $x_{n+1}=Tx_n$（$n\ge0$）と定めたとき，級数の議論によって不動点の存在を示せ．
 \end{worked}
 \begin{sol}
 これは位相空間論のBanachの不動点定理を適用できる状況であるが，ここでは級数の観点から同じ結論を確認する．帰納的に
@@ -91,7 +91,7 @@ $\norm{p-x_n}\le q^n\norm{x_1-x_0}/(1-q)$．
 誤差を級数の尾部として評価することが，後の関数級数にも共通する手法となる．
 \end{sol}
 \begin{problem}[収束級数の一般項]
-ノルム空間で $\sum x_n$ が収束すれば $x_n\to0$ を示せ．逆が成立しない例を与えよ．
+ノルム空間 $(X,\norm{\cdot})$ で $\sum x_n$ が収束すれば $x_n\to0$ を示せ．逆が成立しない例を与えよ．
 \end{problem}
 \begin{problem}[幾何的誤差評価]
 Banach空間で $\norm{x_{n+1}-x_n}\le Cq^n$ ($C>0,0<q<1$) なら $x_n$ は収束する．極限 $x$ に対する $\norm{x-x_n}$ の上界を求めよ．
