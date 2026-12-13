@@ -4,7 +4,7 @@
   "semester": 5,
   "schema_version": 1,
   "production_status": "full_draft_15_lectures_pending_audits",
-  "source_commit": "d6ed3c25161945e0c97c91811286099efc99aafb",
+  "source_commit": "47efdc127d84e3e464d281aa4ef55a4d96b4836e",
   "source_files": [
     {
       "path": "lectures/PRO2/main.tex",
@@ -48,7 +48,7 @@
     },
     {
       "path": "lectures/PRO2/10.tex",
-      "blob_sha": "668f20fcb7eace1d836dadfccf3b940b51f91b81"
+      "blob_sha": "aa99f20aab028c444396d654481c9edde2f4e54e"
     },
     {
       "path": "lectures/PRO2/11.tex",
@@ -68,7 +68,7 @@
     },
     {
       "path": "lectures/PRO2/15.tex",
-      "blob_sha": "0f495ac3b238b7358fd58672533b563c00522822"
+      "blob_sha": "639245b5be4727dd2e528dd6d7f8a483a59a77de"
     }
   ],
   "source_blob_sha": "ebd8749f9e3fe20c6497c4d427380d9d855df0df",
@@ -281,7 +281,7 @@
       "number": 10,
       "title": "Borel--Cantelliの補題",
       "source_path": "lectures/PRO2/10.tex",
-      "source_blob_sha": "668f20fcb7eace1d836dadfccf3b940b51f91b81",
+      "source_blob_sha": "aa99f20aab028c444396d654481c9edde2f4e54e",
       "knowledge_ids": [
         "PRO2-T-10.1",
         "PRO2-T-10.2",
@@ -291,12 +291,17 @@
         "PRO2-P-10.6",
         "PRO2-C-10.7",
         "PRO2-W-10.8",
-        "PRO2-P-10.9"
+        "PRO2-P-10.9",
+        "PRO2-D-10.13",
+        "PRO2-T-10.14",
+        "PRO2-C-10.15",
+        "PRO2-W-10.16"
       ],
       "exercise_ids": [
         "PRO2-Q-10.10",
         "PRO2-Q-10.11",
-        "PRO2-Q-10.12"
+        "PRO2-Q-10.12",
+        "PRO2-Q-10.17"
       ]
     },
     {
@@ -387,7 +392,7 @@
       "number": 15,
       "title": "中心極限定理",
       "source_path": "lectures/PRO2/15.tex",
-      "source_blob_sha": "0f495ac3b238b7358fd58672533b563c00522822",
+      "source_blob_sha": "639245b5be4727dd2e528dd6d7f8a483a59a77de",
       "knowledge_ids": [
         "PRO2-P-15.1",
         "PRO2-P-15.2",
@@ -398,24 +403,30 @@
         "PRO2-W-15.7",
         "PRO2-P-15.8",
         "PRO2-C-15.9",
-        "PRO2-W-15.10"
+        "PRO2-W-15.10",
+        "PRO2-D-15.14",
+        "PRO2-T-15.15",
+        "PRO2-C-15.16",
+        "PRO2-W-15.17",
+        "PRO2-W-15.18"
       ],
       "exercise_ids": [
         "PRO2-Q-15.11",
         "PRO2-Q-15.12",
-        "PRO2-Q-15.13"
+        "PRO2-Q-15.13",
+        "PRO2-Q-15.19"
       ]
     }
   ],
   "counts": {
-    "定義": 18,
+    "定義": 20,
     "命題": 35,
-    "例題": 32,
-    "定理": 34,
-    "問": 43,
-    "系": 17
+    "例題": 35,
+    "定理": 36,
+    "問": 45,
+    "系": 19
   },
-  "total": 179,
+  "total": 190,
   "records": [
     {
       "id": "PRO2-D-1.1",
@@ -3018,7 +3029,7 @@
       "proof_or_solution_tex": "\\proofhead 任意の $m$ に対し $\\limsup A_n\\subset\\bigcup_{n\\ge m}A_n$ であるから\n\\[\n \\Pp(\\limsup A_n)\\le\\sum_{n\\ge m}\\Pp(A_n).\n\\]\n右辺を $m\\to\\infty$ とすると0となる．独立性は不要である．\\proofend",
       "source": {
         "path": "lectures/PRO2/10.tex",
-        "blob_sha": "668f20fcb7eace1d836dadfccf3b940b51f91b81",
+        "blob_sha": "aa99f20aab028c444396d654481c9edde2f4e54e",
         "first_line": 3,
         "last_line": 12
       },
@@ -3041,7 +3052,7 @@
       "proof_or_solution_tex": "\\proofhead 第4回の補集合の独立性と $1-x\\le e^{-x}$ ($x\\ge0$) から，任意の $m\\le N$ に対して\n\\begin{align*}\n \\Pp\\left(\\bigcap_{n=m}^NA_n^c\\right)\n &=\\prod_{n=m}^N(1-\\Pp(A_n))\\\\\n &\\le\\exp\\left(-\\sum_{n=m}^N\\Pp(A_n)\\right)\\to0.\n\\end{align*}\n測度の上からの連続性により $\\Pp(\\bigcap_{n\\ge m}A_n^c)=0$．$m$ に関する可算和を取ると，$\\limsup A_n$ の補集合の確率が0となる．\\proofend",
       "source": {
         "path": "lectures/PRO2/10.tex",
-        "blob_sha": "668f20fcb7eace1d836dadfccf3b940b51f91b81",
+        "blob_sha": "aa99f20aab028c444396d654481c9edde2f4e54e",
         "first_line": 13,
         "last_line": 24
       },
@@ -3066,7 +3077,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/PRO2/10.tex",
-        "blob_sha": "668f20fcb7eace1d836dadfccf3b940b51f91b81",
+        "blob_sha": "aa99f20aab028c444396d654481c9edde2f4e54e",
         "first_line": 25,
         "last_line": 25
       },
@@ -3089,7 +3100,7 @@
       "proof_or_solution_tex": "\\proofhead $\\varepsilon=1/k$ ごとに第1補題を適用する．その例外零集合の可算和を除けば，各 $k$ で誤差が $1/k$ を超えるのは有限回だけである．\\proofend",
       "source": {
         "path": "lectures/PRO2/10.tex",
-        "blob_sha": "668f20fcb7eace1d836dadfccf3b940b51f91b81",
+        "blob_sha": "aa99f20aab028c444396d654481c9edde2f4e54e",
         "first_line": 26,
         "last_line": 27
       },
@@ -3112,7 +3123,7 @@
       "proof_or_solution_tex": "\\proofhead 第3回の尾積分公式 $\\E Z=\\int_0^\\infty\\Pp(Z>t)\\,dt$ と，単調非増加関数の各単位区間上の積分の上下評価による．無限値の場合も成立する．\\proofend",
       "source": {
         "path": "lectures/PRO2/10.tex",
-        "blob_sha": "668f20fcb7eace1d836dadfccf3b940b51f91b81",
+        "blob_sha": "aa99f20aab028c444396d654481c9edde2f4e54e",
         "first_line": 28,
         "last_line": 33
       },
@@ -3135,7 +3146,7 @@
       "proof_or_solution_tex": "\\proofhead 前命題を $Z=|X_1|/a$ に適用すれば確率の和の収束・発散が分かる．発散の場合は第4回により事象 $\\{|X_n|>an\\}$ が独立なので第2補題を適用する．\\proofend",
       "source": {
         "path": "lectures/PRO2/10.tex",
-        "blob_sha": "668f20fcb7eace1d836dadfccf3b940b51f91b81",
+        "blob_sha": "aa99f20aab028c444396d654481c9edde2f4e54e",
         "first_line": 34,
         "last_line": 35
       },
@@ -3158,7 +3169,7 @@
       "proof_or_solution_tex": "\\proofhead 第一の主張は $a=1/k$ に対する前命題から従う．第二について有限な極限を持つ点では\n\\[\n \\frac{X_n}{n}=\\frac{S_n}{n}-\\frac{n-1}{n}\\frac{S_{n-1}}{n-1}\\to0\n\\]\nとなるが，$|X_n|>n$ が無限回起こる確率は1である．\\proofend",
       "source": {
         "path": "lectures/PRO2/10.tex",
-        "blob_sha": "668f20fcb7eace1d836dadfccf3b940b51f91b81",
+        "blob_sha": "aa99f20aab028c444396d654481c9edde2f4e54e",
         "first_line": 36,
         "last_line": 41
       },
@@ -3181,7 +3192,7 @@
       "proof_or_solution_tex": "\\solutionhead $\\Pp(A_n)=n^{-\\alpha}$ であるから，$\\alpha>1$ では有限回，$0<\\alpha\\le1$ では無限回起こることがa.s. 成立する．各回の確率はどちらの場合も0へ収束するが，和の収束性が無限回の挙動を決める．\\proofend",
       "source": {
         "path": "lectures/PRO2/10.tex",
-        "blob_sha": "668f20fcb7eace1d836dadfccf3b940b51f91b81",
+        "blob_sha": "aa99f20aab028c444396d654481c9edde2f4e54e",
         "first_line": 42,
         "last_line": 43
       },
@@ -3204,7 +3215,7 @@
       "proof_or_solution_tex": "\\proofhead $N_{m,n}=\\sum_{k=m}^n\\ind_{A_k}$，$b_{m,n}=\\E N_{m,n}$ とおく．第5回の分散加法性により $\\operatorname{Var}(N_{m,n})=\\sum_{k=m}^n\\Pp(A_k)(1-\\Pp(A_k))\\le b_{m,n}$．従って $b_{m,n}>0$ の場合にはChebyshevの不等式から\n\\[\n \\Pp(N_{m,n}=0)\\le\\Pp(|N_{m,n}-b_{m,n}|\\ge b_{m,n})\n \\le b_{m,n}^{-1}.\n\\]\n確率の総和が発散すれば固定した $m$ で $b_{m,n}\\to\\infty$ となる．測度の上からの連続性を用いれば $\\Pp(\\bigcap_{k\\ge m}A_k^c)=0$．全ての $m$ について和を取ればよい．この証明は全体の積公式を使わず，二次モーメントのみを使っている．\\proofend",
       "source": {
         "path": "lectures/PRO2/10.tex",
-        "blob_sha": "668f20fcb7eace1d836dadfccf3b940b51f91b81",
+        "blob_sha": "aa99f20aab028c444396d654481c9edde2f4e54e",
         "first_line": 44,
         "last_line": 50
       },
@@ -3227,7 +3238,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/PRO2/10.tex",
-        "blob_sha": "668f20fcb7eace1d836dadfccf3b940b51f91b81",
+        "blob_sha": "aa99f20aab028c444396d654481c9edde2f4e54e",
         "first_line": 51,
         "last_line": 51
       },
@@ -3250,7 +3261,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/PRO2/10.tex",
-        "blob_sha": "668f20fcb7eace1d836dadfccf3b940b51f91b81",
+        "blob_sha": "aa99f20aab028c444396d654481c9edde2f4e54e",
         "first_line": 52,
         "last_line": 52
       },
@@ -3273,9 +3284,124 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/PRO2/10.tex",
-        "blob_sha": "668f20fcb7eace1d836dadfccf3b940b51f91b81",
+        "blob_sha": "aa99f20aab028c444396d654481c9edde2f4e54e",
         "first_line": 53,
         "last_line": 53
+      },
+      "prior_knowledge_ids": [],
+      "mathlib_candidates": [],
+      "formal_status": "not_individually_reconciled",
+      "semantic_audit": "pending",
+      "status": "full_draft"
+    },
+    {
+      "id": "PRO2-D-10.13",
+      "course_id": "PRO2",
+      "semester": 5,
+      "lecture": 10,
+      "number": "10.13",
+      "kind": "定義",
+      "title": "末尾 $\\sigma$ 代数",
+      "title_status": "source_title",
+      "statement_tex": "独立な確率変数列 $(X_n)$ に対し\n\\[\n \\mathcal T=\\bigcap_{m\\ge1}\\sigma(X_m,X_{m+1},\\ldots)\n\\]\nを末尾 $\\sigma$ 代数と呼ぶ．有限個の初期座標を捨てても決まる事象を含む情報である．例えば $X_n\\in B_n$ が無限回起こる事象は任意の $m$ に対して $n\\ge m$ の項だけで表せるため $\\mathcal T$ に属する．",
+      "proof_or_solution_tex": null,
+      "source": {
+        "path": "lectures/PRO2/10.tex",
+        "blob_sha": "aa99f20aab028c444396d654481c9edde2f4e54e",
+        "first_line": 57,
+        "last_line": 61
+      },
+      "prior_knowledge_ids": [],
+      "mathlib_candidates": [],
+      "formal_status": "not_individually_reconciled",
+      "semantic_audit": "pending",
+      "status": "full_draft"
+    },
+    {
+      "id": "PRO2-T-10.14",
+      "course_id": "PRO2",
+      "semester": 5,
+      "lecture": 10,
+      "number": "10.14",
+      "kind": "定理",
+      "title": "Kolmogorovの零一法則",
+      "title_status": "source_title",
+      "statement_tex": "独立な確率変数列の末尾 $\\sigma$ 代数 $\\mathcal T$ に属する任意の事象 $A$ について $\\Pp(A)\\in\\{0,1\\}$ が成立する．",
+      "proof_or_solution_tex": "\\proofhead 第4回の独立ブロックの命題により $\\mathcal F_m=\\sigma(X_1,\\ldots,X_m)$ と $\\sigma(X_{m+1},X_{m+2},\\ldots)$ は独立である．従って $A\\in\\mathcal T$ を固定すれば，任意の $m$ と $B\\in\\mathcal F_m$ について $\\Pp(A\\cap B)=\\Pp(A)\\Pp(B)$ が成立する．\n一方，$\\bigcup_m\\mathcal F_m$ は増大する $\\sigma$ 代数の和なので $\\Omega$ を含む $\\pi$ 系をなす．この生成する $\\sigma$ 代数は $\\sigma(X_1,X_2,\\ldots)$ である．\n\\[\n \\mathcal L=\\{B\\in\\sigma(X_1,X_2,\\ldots):\n                 \\Pp(A\\cap B)=\\Pp(A)\\Pp(B)\\}\n\\]\nは $\\lambda$ 系であり，上の $\\pi$ 系を含む．解析学 II 第1回の $\\pi$--$\\lambda$ 定理から $\\mathcal L=\\sigma(X_1,X_2,\\ldots)$ となる．特に $A\\in\\mathcal L$ なので $\\Pp(A)=\\Pp(A)^2$．従って結論を得る．\\proofend",
+      "source": {
+        "path": "lectures/PRO2/10.tex",
+        "blob_sha": "aa99f20aab028c444396d654481c9edde2f4e54e",
+        "first_line": 62,
+        "last_line": 69
+      },
+      "prior_knowledge_ids": [],
+      "mathlib_candidates": [],
+      "formal_status": "not_individually_reconciled",
+      "semantic_audit": "pending",
+      "status": "full_draft"
+    },
+    {
+      "id": "PRO2-C-10.15",
+      "course_id": "PRO2",
+      "semester": 5,
+      "lecture": 10,
+      "number": "10.15",
+      "kind": "系",
+      "title": "独立な確率変数列の末尾 $\\sigma$ 代数に関して可測な実数値確率変数 $Y$ は a.s. 定数である．",
+      "title_status": "index_only",
+      "statement_tex": "独立な確率変数列の末尾 $\\sigma$ 代数に関して可測な実数値確率変数 $Y$ は a.s. 定数である．",
+      "proof_or_solution_tex": "\\proofhead 各 $x\\in\\R$ に対し $\\{Y\\le x\\}\\in\\mathcal T$ だから分布関数 $F_Y(x)$ は0または1しかとらない．$F_Y$ の両端での極限と右連続性により $c=\\inf\\{x:F_Y(x)=1\\}$ は有限であり，$x<c$ では $F_Y(x)=0$，$x\\ge c$ では $F_Y(x)=1$ となる．従って $Y$ の分布は $\\delta_c$ であり $\\Pp(Y=c)=1$ である．\\proofend",
+      "source": {
+        "path": "lectures/PRO2/10.tex",
+        "blob_sha": "aa99f20aab028c444396d654481c9edde2f4e54e",
+        "first_line": 70,
+        "last_line": 71
+      },
+      "prior_knowledge_ids": [],
+      "mathlib_candidates": [],
+      "formal_status": "not_individually_reconciled",
+      "semantic_audit": "pending",
+      "status": "full_draft"
+    },
+    {
+      "id": "PRO2-W-10.16",
+      "course_id": "PRO2",
+      "semester": 5,
+      "lecture": 10,
+      "number": "10.16",
+      "kind": "例題",
+      "title": "標本平均の極限が定数となる理由",
+      "title_status": "source_title",
+      "statement_tex": "独立な実数値確率変数列 $(X_n)$ について，標本平均 $S_n/n$ が有限な極限を持つ事象 $A$ は末尾 $\\sigma$ 代数に属する．",
+      "proof_or_solution_tex": "\\solutionhead 任意の $m$ を固定すれば，$n\\ge m$ のとき\n\\[\n \\frac{S_n}{n}\n =\\frac1n\\sum_{k=1}^{m-1}X_k+\\frac1n\\sum_{k=m}^nX_k.\n\\]\n第1項は各点で0へ収束する．従って $A$ は第2項の有限収束だけから決まり $\\sigma(X_m,X_{m+1},\\ldots)$ に属する．零一法則により $\\Pp(A)=0$ または1である．さらに $A$ 上ではその極限を $Y$，$A^c$ 上では $Y=0$ と置けば，どの $m$ から始まる和からも同じ $Y$ を構成できるため末尾可測である．前系より，もし標本平均が a.s. 収束するならその極限は a.s. 定数である．次の二回ではその定数が母平均となるための条件を与える．\\proofend",
+      "source": {
+        "path": "lectures/PRO2/10.tex",
+        "blob_sha": "aa99f20aab028c444396d654481c9edde2f4e54e",
+        "first_line": 72,
+        "last_line": 78
+      },
+      "prior_knowledge_ids": [],
+      "mathlib_candidates": [],
+      "formal_status": "not_individually_reconciled",
+      "semantic_audit": "pending",
+      "status": "full_draft"
+    },
+    {
+      "id": "PRO2-Q-10.17",
+      "course_id": "PRO2",
+      "semester": 5,
+      "lecture": 10,
+      "number": "10.17",
+      "kind": "問",
+      "title": "独立な実数値確率変数列について級数 $\\sum_{k\\ge1}X_k$ が収束する事象の確率が0または1であることを示せ．",
+      "title_status": "index_only",
+      "statement_tex": "独立な実数値確率変数列について級数 $\\sum_{k\\ge1}X_k$ が収束する事象の確率が0または1であることを示せ．",
+      "proof_or_solution_tex": null,
+      "source": {
+        "path": "lectures/PRO2/10.tex",
+        "blob_sha": "aa99f20aab028c444396d654481c9edde2f4e54e",
+        "first_line": 79,
+        "last_line": 79
       },
       "prior_knowledge_ids": [],
       "mathlib_candidates": [],
@@ -4314,7 +4440,7 @@
       "proof_or_solution_tex": "\\proofhead 実数 $u$ に対し微積分の基本定理を2回用い\n\\[\n e^{iu}-1-iu=-u^2\\int_0^1(1-v)e^{ivu}\\,dv.\n\\]\n従って $r(u)=e^{iu}-1-iu+u^2/2$ は $|r(u)|\\le u^2$ かつ $r(u)/u^2\\to0$ を満たす．$t\\ne0$ で $|r(tX)/t^2|\\le X^2$，さらに各点で $r(tX)/t^2\\to0$ だから優収束により $\\E r(tX)=o(t^2)$．期待値を取って結論を得る．\\proofend",
       "source": {
         "path": "lectures/PRO2/15.tex",
-        "blob_sha": "0f495ac3b238b7358fd58672533b563c00522822",
+        "blob_sha": "639245b5be4727dd2e528dd6d7f8a483a59a77de",
         "first_line": 3,
         "last_line": 12
       },
@@ -4337,7 +4463,7 @@
       "proof_or_solution_tex": "\\proofhead $c_n$ は有界なので，十分大きい $n$ で $|c_n/n|<1/2$．一般に $|z|<1/2$ で $|e^z-(1+z)|\\le C|z|^2$ は指数級数から従う．$a_n=1+c_n/n$，$b_n=e^{c_n/n}$ とすると $\\max(|a_n|,|b_n|)\\le e^{K/n}$ ($K=\\sup_n|c_n|$) である．積の差の因数分解から\n\\[\n |a_n^n-b_n^n|\\le n e^K |a_n-b_n|\\le C e^KK^2/n\\to0.\n\\]\n$b_n^n=e^{c_n}\\to e^c$ なので結論が従う．複素対数を用いる必要はない．\\proofend",
       "source": {
         "path": "lectures/PRO2/15.tex",
-        "blob_sha": "0f495ac3b238b7358fd58672533b563c00522822",
+        "blob_sha": "639245b5be4727dd2e528dd6d7f8a483a59a77de",
         "first_line": 13,
         "last_line": 18
       },
@@ -4360,7 +4486,7 @@
       "proof_or_solution_tex": "\\proofhead $Y_k=(X_k-\\mu)/\\sigma$ と置けば独立同分布性を保ち，$\\E Y_k=0$，$\\E Y_k^2=1$．二次展開により\n\\[\n \\varphi_{Y_1}(u)=1-u^2/2+o(u^2).\n\\]\n第14回の独立和の特性関数公式から，$W_n=n^{-1/2}\\sum_{k=1}^nY_k$ について\n\\[\n \\varphi_{W_n}(t)=\\left(\\varphi_{Y_1}(t/\\sqrt n)\\right)^n\n =\\left(1-\\frac{t^2}{2n}+o(n^{-1})\\right)^n.\n\\]\n固定した $t$ について前補題を適用すれば $e^{-t^2/2}$ へ収束する．これは第14回のGaussian積分により標準正規分布の特性関数に等しく，0で連続である．Lévyの連続性定理から所望の分布収束を得る．\\proofend",
       "source": {
         "path": "lectures/PRO2/15.tex",
-        "blob_sha": "0f495ac3b238b7358fd58672533b563c00522822",
+        "blob_sha": "639245b5be4727dd2e528dd6d7f8a483a59a77de",
         "first_line": 19,
         "last_line": 33
       },
@@ -4385,7 +4511,7 @@
       "proof_or_solution_tex": "\\proofhead 標準正規分布関数 $\\Phi$ は全点で連続なので，第13回の分布収束の定義により両端点の差を取ればよい．\\proofend",
       "source": {
         "path": "lectures/PRO2/15.tex",
-        "blob_sha": "0f495ac3b238b7358fd58672533b563c00522822",
+        "blob_sha": "639245b5be4727dd2e528dd6d7f8a483a59a77de",
         "first_line": 34,
         "last_line": 40
       },
@@ -4408,7 +4534,7 @@
       "proof_or_solution_tex": "\\solutionhead $B_n$ は $n$ 個の独立なBernoulli$(p)$ 変数の和の分布である．従って\n\\[\n \\frac{B_n-np}{\\sqrt{np(1-p)}}\\xrightarrow{d}N(0,1).\n\\]\n例えば $p=1/2,\\ n=400$ なら平均200，標準偏差10である．$\\Pp(180\\le B_n\\le220)$ は正規近似で $\\Phi(2)-\\Phi(-2)\\simeq0.9545$ となる．連続性補正を施せば端点は $\\pm2.05$ となる．本定理のみから有限の $n$ における近似誤差の数値上界は得られないことに注意する．\\proofend",
       "source": {
         "path": "lectures/PRO2/15.tex",
-        "blob_sha": "0f495ac3b238b7358fd58672533b563c00522822",
+        "blob_sha": "639245b5be4727dd2e528dd6d7f8a483a59a77de",
         "first_line": 41,
         "last_line": 46
       },
@@ -4431,7 +4557,7 @@
       "proof_or_solution_tex": "\\proofhead 第12回の強大数法則を $X_k$ と $X_k^2$ に適用する．\n\\[\n V_n=n^{-1}\\sum_{k=1}^nX_k^2-\\overline X_n^2\\to\\E X_1^2-\\mu^2=\\sigma^2\\quad\\text{a.s.}\n\\]\n$\\sigma>0$ なので $\\sqrt{V_n}/\\sigma\\xrightarrow{\\Pp}1$．第13回のSlutskyの定理を中心極限定理の変数に適用する．商を0と定めた事象の確率は0へ収束するためこの約束は分布極限に影響しない．\\proofend",
       "source": {
         "path": "lectures/PRO2/15.tex",
-        "blob_sha": "0f495ac3b238b7358fd58672533b563c00522822",
+        "blob_sha": "639245b5be4727dd2e528dd6d7f8a483a59a77de",
         "first_line": 47,
         "last_line": 56
       },
@@ -4454,7 +4580,7 @@
       "proof_or_solution_tex": "\\solutionhead 代表としてBorel可測な $f$ を取る．第3回の分布による積分公式から $\\E f(U_1)=I$，$\\sigma^2=\\int_0^1 f(x)^2dx-I^2$．強大数法則から $I_n\\to I$ a.s.，$\\sigma^2>0$ なら中心極限定理より $\\sqrt n(I_n-I)/\\sigma\\xrightarrow{d}N(0,1)$ である．分散が0なら各変数はa.s. 定数で，誤差は0である．したがって独立な標本による数値積分には一般に $n^{-1/2}$ の尺度の誤差が現れる．\\proofend",
       "source": {
         "path": "lectures/PRO2/15.tex",
-        "blob_sha": "0f495ac3b238b7358fd58672533b563c00522822",
+        "blob_sha": "639245b5be4727dd2e528dd6d7f8a483a59a77de",
         "first_line": 57,
         "last_line": 58
       },
@@ -4477,7 +4603,7 @@
       "proof_or_solution_tex": "\\proofhead $\\varepsilon>0$ を固定する．両端での極限から $F(-M)<\\varepsilon$，$1-F(M)<\\varepsilon$ を満たす $M$ を取る．$[-M,M]$ における $F$ の一様連続性により，各区間で $F$ の増加が $\\varepsilon$ 以下となる有限分割を選ぶ．全ての分割点で $F_n\\to F$ だから十分大きい $n$ でその差は $\\varepsilon$ 以下．単調性により各分割区間で差は $2\\varepsilon$ 以下であり，両側の尾でも端点の値で同様に評価できる．\\proofend",
       "source": {
         "path": "lectures/PRO2/15.tex",
-        "blob_sha": "0f495ac3b238b7358fd58672533b563c00522822",
+        "blob_sha": "639245b5be4727dd2e528dd6d7f8a483a59a77de",
         "first_line": 59,
         "last_line": 63
       },
@@ -4500,7 +4626,7 @@
       "proof_or_solution_tex": "\\proofhead 前命題と二つの端点での差の評価から従う．この結論は一様な近似可能性を保証するが，収束速度を与えるものではない．\\proofend",
       "source": {
         "path": "lectures/PRO2/15.tex",
-        "blob_sha": "0f495ac3b238b7358fd58672533b563c00522822",
+        "blob_sha": "639245b5be4727dd2e528dd6d7f8a483a59a77de",
         "first_line": 64,
         "last_line": 65
       },
@@ -4523,7 +4649,7 @@
       "proof_or_solution_tex": "\\solutionhead 独立和の公式から\n\\[\n \\varphi_{X_n}(t)=\\left(1+\\frac{\\lambda(e^{it}-1)}n\\right)^n\n \\longrightarrow\\exp(\\lambda(e^{it}-1)).\n\\]\n指数極限は本回の命題による．この極限は0で連続であり，Poisson$(\\lambda)$ 分布の特性関数 $\\sum_{k=0}^\\infty e^{itk}e^{-\\lambda}\\lambda^k/k!=\\exp(\\lambda(e^{it}-1))$ と一致する．従ってLévyの連続性定理からPoisson分布への分布収束が従う．離散分布の各質点についても，その点を囲む長さ1未満の開区間で境界の質量は0だから確率が収束する．\\proofend",
       "source": {
         "path": "lectures/PRO2/15.tex",
-        "blob_sha": "0f495ac3b238b7358fd58672533b563c00522822",
+        "blob_sha": "639245b5be4727dd2e528dd6d7f8a483a59a77de",
         "first_line": 66,
         "last_line": 72
       },
@@ -4546,7 +4672,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/PRO2/15.tex",
-        "blob_sha": "0f495ac3b238b7358fd58672533b563c00522822",
+        "blob_sha": "639245b5be4727dd2e528dd6d7f8a483a59a77de",
         "first_line": 73,
         "last_line": 73
       },
@@ -4569,7 +4695,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/PRO2/15.tex",
-        "blob_sha": "0f495ac3b238b7358fd58672533b563c00522822",
+        "blob_sha": "639245b5be4727dd2e528dd6d7f8a483a59a77de",
         "first_line": 74,
         "last_line": 74
       },
@@ -4592,9 +4718,147 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/PRO2/15.tex",
-        "blob_sha": "0f495ac3b238b7358fd58672533b563c00522822",
+        "blob_sha": "639245b5be4727dd2e528dd6d7f8a483a59a77de",
         "first_line": 75,
         "last_line": 75
+      },
+      "prior_knowledge_ids": [],
+      "mathlib_candidates": [],
+      "formal_status": "not_individually_reconciled",
+      "semantic_audit": "pending",
+      "status": "full_draft"
+    },
+    {
+      "id": "PRO2-D-15.14",
+      "course_id": "PRO2",
+      "semester": 5,
+      "lecture": 15,
+      "number": "15.14",
+      "kind": "定義",
+      "title": "Lindeberg条件",
+      "title_status": "source_title",
+      "statement_tex": "各 $n$ に対して $Y_{n,1},\\ldots,Y_{n,k_n}$ は独立で平均0，有限二次モーメントを持つとする．異なる行の間の独立性は仮定しない．この三角配列がLindeberg条件を満たすとは，任意の $\\eta>0$ に対して\n\\[\n L_n(\\eta)=\\sum_{j=1}^{k_n}\n \\E\\!\\left[Y_{n,j}^2\\ind_{\\{|Y_{n,j}|>\\eta\\}}\\right]\\longrightarrow0\n\\]\nとなることである．行内の各変数が小さいという性質を二次モーメントの寄与で測っている．",
+      "proof_or_solution_tex": null,
+      "source": {
+        "path": "lectures/PRO2/15.tex",
+        "blob_sha": "639245b5be4727dd2e528dd6d7f8a483a59a77de",
+        "first_line": 79,
+        "last_line": 84
+      },
+      "prior_knowledge_ids": [],
+      "mathlib_candidates": [],
+      "formal_status": "not_individually_reconciled",
+      "semantic_audit": "pending",
+      "status": "full_draft"
+    },
+    {
+      "id": "PRO2-T-15.15",
+      "course_id": "PRO2",
+      "semester": 5,
+      "lecture": 15,
+      "number": "15.15",
+      "kind": "定理",
+      "title": "Lindeberg--Fellerの中心極限定理：十分性",
+      "title_status": "source_title",
+      "statement_tex": "上の三角配列がLindeberg条件を満たし，\n\\[\n s_n^2=\\sum_{j=1}^{k_n}\\E Y_{n,j}^2\\longrightarrow s^2,\\qquad 0<s^2<\\infty\n\\]\nであるなら，$\\sum_{j=1}^{k_n}Y_{n,j}\\xrightarrow{d}N(0,s^2)$ が成立する．",
+      "proof_or_solution_tex": "\\proofhead $v_{n,j}=\\E Y_{n,j}^2$ とおく．まず $\\max_jv_{n,j}\\to0$ を示す．任意の $\\eta>0$ に対して\n\\[\n v_{n,j}\\le\\eta^2+\\E[Y_{n,j}^2\\ind_{\\{|Y_{n,j}|>\\eta\\}}]\n \\le\\eta^2+L_n(\\eta)\n\\]\nだから $\\limsup_n\\max_jv_{n,j}\\le\\eta^2$．$\\eta\\downarrow0$ とすればよい．\n固定した $t\\in\\R$ について $r(u)=e^{iu}-1-iu+u^2/2$ とする．本回の二次展開の証明から $|r(u)|\\le u^2$ であり $r(u)/u^2\\to0$．$t=0$ の場合は自明なので $t\\ne0$ とする．$\\varepsilon>0$ に対し，$|u|\\le|t|\\eta$ で $|r(u)|\\le\\varepsilon u^2$ となるように $\\eta>0$ を選ぶ．$\\E Y_{n,j}=0$ より\n\\[\n \\varphi_{Y_{n,j}}(t)=1-\\frac{t^2v_{n,j}}2+\\E r(tY_{n,j}).\n\\]\n従って残差の絶対値の総和は\n\\[\n \\sum_j|\\E r(tY_{n,j})|\n \\le \\varepsilon t^2s_n^2+t^2L_n(\\eta).\n\\]\n$n\\to\\infty$ の後 $\\varepsilon\\downarrow0$ とすれば残差総和が0へ収束することが分かる．\n次に $a_{n,j}=\\varphi_{Y_{n,j}}(t)$，$b_{n,j}=1-t^2v_{n,j}/2$ とおく．$|a_{n,j}|\\le1$ であり，$\\max_jv_{n,j}\\to0$ なので十分大きい $n$ で $1/2\\le b_{n,j}\\le1$ が全ての $j$ に対して成立する．積の差を一因子ずつ置き換えると\n\\[\n \\left|\\prod_j a_{n,j}-\\prod_j b_{n,j}\\right|\n \\le\\sum_j|a_{n,j}-b_{n,j}|\\longrightarrow0.\n\\]\n残る積を実対数で評価する．$0\\le x\\le1/2$ で $|\\log(1-x)+x|\\le x^2$ は積分表示 $\\log(1-x)=-\\int_0^x(1-u)^{-1}\\,du$ から従う．よって\n\\begin{align*}\n \\left|\\sum_j\\log b_{n,j}+\\frac{t^2}2s_n^2\\right|\n &\\le\\frac{t^4}{4}\\sum_jv_{n,j}^2\\\\\n &\\le\\frac{t^4}{4}(\\max_jv_{n,j})s_n^2\\longrightarrow0.\n\\end{align*}\n従って $\\prod_j b_{n,j}\\to e^{-s^2t^2/2}$ となる．各行の独立性により $\\prod_j a_{n,j}$ は行和の特性関数である．極限は第14回で計算した正規分布の特性関数に一致するので，Lévyの連続性定理を適用して結論を得る．\\proofend",
+      "source": {
+        "path": "lectures/PRO2/15.tex",
+        "blob_sha": "639245b5be4727dd2e528dd6d7f8a483a59a77de",
+        "first_line": 85,
+        "last_line": 117
+      },
+      "prior_knowledge_ids": [],
+      "mathlib_candidates": [],
+      "formal_status": "not_individually_reconciled",
+      "semantic_audit": "pending",
+      "status": "full_draft"
+    },
+    {
+      "id": "PRO2-C-15.16",
+      "course_id": "PRO2",
+      "semester": 5,
+      "lecture": 15,
+      "number": "15.16",
+      "kind": "系",
+      "title": "Lyapunov条件",
+      "title_status": "source_title",
+      "statement_tex": "ある $\\delta>0$ について $\\sum_j\\E|Y_{n,j}|^{2+\\delta}\\to0$ ならLindeberg条件が成立する．",
+      "proof_or_solution_tex": "\\proofhead $|y|>\\eta$ で $|y|^2\\le\\eta^{-\\delta}|y|^{2+\\delta}$ となるので，$L_n(\\eta)\\le\\eta^{-\\delta}\\sum_j\\E|Y_{n,j}|^{2+\\delta}\\to0$．\\proofend",
+      "source": {
+        "path": "lectures/PRO2/15.tex",
+        "blob_sha": "639245b5be4727dd2e528dd6d7f8a483a59a77de",
+        "first_line": 118,
+        "last_line": 119
+      },
+      "prior_knowledge_ids": [],
+      "mathlib_candidates": [],
+      "formal_status": "not_individually_reconciled",
+      "semantic_audit": "pending",
+      "status": "full_draft"
+    },
+    {
+      "id": "PRO2-W-15.17",
+      "course_id": "PRO2",
+      "semester": 5,
+      "lecture": 15,
+      "number": "15.17",
+      "kind": "例題",
+      "title": "同一分布の場合との関係",
+      "title_status": "source_title",
+      "statement_tex": "独立同分布で平均0，有限分散 $s^2>0$ を持つ $Z_j$ について $Y_{n,j}=Z_j/\\sqrt n$ ($1\\le j\\le n$) とおく．",
+      "proof_or_solution_tex": "\\solutionhead $s_n^2=s^2$ である．さらに\n\\[\n L_n(\\eta)=\\E[Z_1^2\\ind_{\\{|Z_1|>\\eta\\sqrt n\\}}]\\to0\n\\]\nは優収束による．従って上の一般化からも通常の中心極限定理が従う．三次以上のモーメントを必要としないことに注意する．\\proofend",
+      "source": {
+        "path": "lectures/PRO2/15.tex",
+        "blob_sha": "639245b5be4727dd2e528dd6d7f8a483a59a77de",
+        "first_line": 120,
+        "last_line": 125
+      },
+      "prior_knowledge_ids": [],
+      "mathlib_candidates": [],
+      "formal_status": "not_individually_reconciled",
+      "semantic_audit": "pending",
+      "status": "full_draft"
+    },
+    {
+      "id": "PRO2-W-15.18",
+      "course_id": "PRO2",
+      "semester": 5,
+      "lecture": 15,
+      "number": "15.18",
+      "kind": "例題",
+      "title": "不均一なBernoulli試行",
+      "title_status": "source_title",
+      "statement_tex": "独立なBernoulli$(p_j)$ 変数 $B_j$ を考える．$s_n^2=\\sum_{j=1}^np_j(1-p_j)\\to\\infty$ と仮定する．",
+      "proof_or_solution_tex": "\\solutionhead $Y_{n,j}=(B_j-p_j)/s_n$ と置けば各行の分散の和は1である．しかも $|Y_{n,j}|\\le1/s_n$ なので任意の $\\eta>0$ で十分大きい $n$ では $L_n(\\eta)=0$．従って\n\\[\n \\frac{\\sum_{j=1}^n(B_j-p_j)}{\\sqrt{\\sum_{j=1}^np_j(1-p_j)}}\\xrightarrow{d}N(0,1).\n\\]\n各試行の成功確率が一定でなくても，全体の分散が発散し個々の標準化された寄与が小さければ正規極限が成立する．\\proofend",
+      "source": {
+        "path": "lectures/PRO2/15.tex",
+        "blob_sha": "639245b5be4727dd2e528dd6d7f8a483a59a77de",
+        "first_line": 126,
+        "last_line": 131
+      },
+      "prior_knowledge_ids": [],
+      "mathlib_candidates": [],
+      "formal_status": "not_individually_reconciled",
+      "semantic_audit": "pending",
+      "status": "full_draft"
+    },
+    {
+      "id": "PRO2-Q-15.19",
+      "course_id": "PRO2",
+      "semester": 5,
+      "lecture": 15,
+      "number": "15.19",
+      "kind": "問",
+      "title": "独立な中心化変数 $Y_{n,j}$ について $\\sum_j\\E Y_{n,j}^2\\to1$，かつ全ての $j$ に対し $|Y_{n,j}|\\le c_n$ a.s. で $",
+      "title_status": "index_only",
+      "statement_tex": "独立な中心化変数 $Y_{n,j}$ について $\\sum_j\\E Y_{n,j}^2\\to1$，かつ全ての $j$ に対し $|Y_{n,j}|\\le c_n$ a.s. で $c_n\\to0$ なら，行和が標準正規分布に分布収束することを示せ．",
+      "proof_or_solution_tex": null,
+      "source": {
+        "path": "lectures/PRO2/15.tex",
+        "blob_sha": "639245b5be4727dd2e528dd6d7f8a483a59a77de",
+        "first_line": 132,
+        "last_line": 132
       },
       "prior_knowledge_ids": [],
       "mathlib_candidates": [],
@@ -4609,7 +4873,7 @@
   },
   "pdf_review": {
     "status": "build_pending",
-    "source_commit": "d6ed3c25161945e0c97c91811286099efc99aafb"
+    "source_commit": "47efdc127d84e3e464d281aa4ef55a4d96b4836e"
   },
   "revision_id_map": {
     "previous_source_commit": "b16f8f94d1fa75e559bfdf4c839bd7547b241ffc",
