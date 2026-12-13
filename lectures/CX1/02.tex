@@ -1,7 +1,7 @@
 \lecture{曲線と曲線積分}
 複素積分は曲線に沿って行う．解析学 I（ANA1-D-5.2, ANA1-P-5.3）で定義した複素数値の実変数 Riemann 積分を用いる．
 \st{定義}{区分的滑らかな道} $\gamma:[a,b]\to U$ を連続写像とする．有限分割 $a=t_0<\cdots<t_m=b$ が存在し，各閉部分区間上で $\gamma$ が $C^1$ 級（端点では片側微分）であるとき，区分的 $C^1$ 級の道という．$\gamma(a),\gamma(b)$ を始点・終点，$\gamma([a,b])$ を像とする．始点と終点が等しいとき閉曲線という．像が同じでも通る向きと回数によって積分は異なる．
-\st{定義}{曲線積分}\label{pathint} $f$ が曲線 $\gamma$ の像上で連続であるとき
+\st{定義}{曲線積分}\label{pathint} 区分的 $C^1$ 級の道 $\gamma:[a,b]\to\C$ の像 $K$ 上で関数 $f:K\to\C$ が連続であるとき
 \[
 \int_\gamma f(z)\dd z=\sum_{j=1}^m\int_{t_{j-1}}^{t_j}f(\gamma(t))\gamma'(t)\dd t
 \]
@@ -13,18 +13,18 @@
 \]
 各積分は区分的にとる．
 \proofhead $f(\gamma)\gamma'=(u+\ii v)(x'+\ii y')$ の積を展開し，複素数値 Riemann 積分の定義を適用する．\proofend
-\st{定義}{逆向きと連結} 道は向きを保つ線形変換で $[0,1]$ 上に規格化できる．逆向きの道を $\gamma^{-}(t)=\gamma(1-t)$ とする．$\gamma(1)=\eta(0)$ のとき，$\gamma*\eta$ を前半で $\gamma(2t)$，後半で $\eta(2t-1)$ と定める．
-\st{命題}{曲線積分の基本演算} $\alpha,\beta\in\C$ について
+\st{定義}{逆向きと連結} 区分的 $C^1$ 級の道 $\gamma,\eta$ は向きを保つ線形変換で $[0,1]$ 上に規格化できる．逆向きの道を $\gamma^{-}(t)=\gamma(1-t)$ とする．$\gamma(1)=\eta(0)$ のとき，$\gamma*\eta$ を前半で $\gamma(2t)$，後半で $\eta(2t-1)$ と定める．
+\st{命題}{曲線積分の基本演算} 区分的 $C^1$ 級の道 $\gamma$ とその像 $K$ 上の連続関数 $f,g:K\to\C$，$\alpha,\beta\in\C$ について
 \begin{align*}
  \int_\gamma(\alpha f+\beta g)\dd z&=\alpha\int_\gamma f\dd z+\beta\int_\gamma g\dd z,\\
  \int_{\gamma^{-}}f\dd z&=-\int_\gamma f\dd z,\\
  \int_{\gamma*\eta}f\dd z&=\int_\gamma f\dd z+\int_\eta f\dd z .
 \end{align*}
 \proofhead 第一式は実積分の線形性，第二・第三式は実変数の置換積分から従う．例えば逆向きでは $\gamma^{-\prime}(t)=-\gamma'(1-t)$ なので変数 $s=1-t$ によって符号が反転する．\proofend
-\st{命題}{再パラメータ化} $\phi:[c,d]\to[a,b]$ が向きを保つ区分的 $C^1$ 級の狭義単調な全単射であれば $\int_{\gamma\circ\phi}f\dd z=\int_\gamma f\dd z$ である．
+\st{命題}{再パラメータ化} 区分的 $C^1$ 級の道 $\gamma:[a,b]\to\C$ とその像 $K$ 上の連続関数 $f:K\to\C$ に対して，$\phi:[c,d]\to[a,b]$ が向きを保つ区分的 $C^1$ 級の狭義単調な全単射であれば $\int_{\gamma\circ\phi}f\dd z=\int_\gamma f\dd z$ である．
 \proofhead $\phi$ の分割点および $\gamma$ の分割点の逆像で区間を細分し，各区間で連鎖律を適用すると $(\gamma\circ\phi)'=(\gamma'\circ\phi)\phi'$．実積分の置換公式を用い，各区間について和をとる．$\phi'$ が零になる点があっても連続被積分関数の原始関数に対する連鎖律によって置換公式は成立する．\proofend
-\st{定義}{長さ} 道 $\gamma$ の長さを $L(\gamma)=\int_a^b|\gamma'(t)|\dd t$ と定める．線分 $[p,q]$ は $t\mapsto p+t(q-p)$ ($0\le t\le1$)，正向き円周 $C(c,r)$ は $t\mapsto c+r\ee^{\ii t}$ ($0\le t\le2\pi$，$r>0$) とする．長さはそれぞれ $|q-p|$，$2\pi r$ である．
-\st{命題}{長さと端点間距離} $|\gamma(b)-\gamma(a)|\le L(\gamma)$．また再パラメータ化で長さは不変であり，連結した道の長さは和となる．
+\st{定義}{長さ} 区分的 $C^1$ 級の道 $\gamma:[a,b]\to\C$ の長さを $L(\gamma)=\int_a^b|\gamma'(t)|\dd t$ と定める．線分 $[p,q]$ は $t\mapsto p+t(q-p)$ ($0\le t\le1$)，正向き円周 $C(c,r)$ は $t\mapsto c+r\ee^{\ii t}$ ($0\le t\le2\pi$，$r>0$) とする．長さはそれぞれ $|q-p|$，$2\pi r$ である．
+\st{命題}{長さと端点間距離} 区分的 $C^1$ 級の道 $\gamma:[a,b]\to\C$ に対して $|\gamma(b)-\gamma(a)|\le L(\gamma)$．また再パラメータ化で長さは不変であり，連結した道の長さは和となる．
 \proofhead 区分的積分の基本定理から $\gamma(b)-\gamma(a)=\int_a^b\gamma'(t)\dd t$．ANA1-P-5.3 の評価を適用する．他は置換積分と加法性による．\proofend
 \st{例題}{線分上の積分} $\int_{[p,q]}z\dd z$ を求めよ．
 \solutionhead $\gamma(t)=p+t(q-p)$ とすると
