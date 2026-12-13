@@ -1,0 +1,90 @@
+\lecture{Fejér核とFourier級数の一意性}
+連続関数であってもFourier部分和が常に一様収束するわけではない．そこで部分和の平均を利用して，一意性と復元の基礎を証明する．
+\statement{定義}{（周期畳み込み）}連続な周期関数に対し
+\[
+ (f*K)(x)=\frac1{2\pi}\int_{-\pi}^{\pi}f(x-y)K(y)dy
+\]
+と定める．周期性から積分区間は任意の長さ $2\pi$ の区間でよい．
+\statement{命題}{（Dirichlet核）}$D_N(y)=\sum_{|n|\le N}e^{iny}$ とおけば $S_Nf=f*D_N$ である．また $y\notin2\pi\mathbb Z$ で $D_N(y)=\sin((N+1/2)y)/\sin(y/2)$．
+\proofhead 畳み込みの積分を有限和へ分配し，$z=x-y$ と変数変換する．周期性から各項は $\widehat f(n)e^{inx}$．核の表示は有限等比級数を計算すれば得られる．\proofend
+\statement{定義}{（Fejér平均）}$\sigma_N f=(S_0f+\cdots+S_{N-1}f)/N$ ($N\ge1$) とおく．
+\statement{命題}{（Fejér核）}$\sigma_N f=f*K_N$ であり，
+\[
+ K_N(y)=\frac1N\left|\sum_{j=0}^{N-1}e^{ijy}\right|^2
+ =\frac1N\frac{\sin^2(Ny/2)}{\sin^2(y/2)}
+\]
+である（$y=0$ では連続延長により $K_N(0)=N$）．
+\proofhead 積を展開すると指数 $n=j-k$ の項数は $N-|n|$ ($|n|<N$) である．従って $N^{-1}\sum_{k=0}^{N-1}D_k$ に一致する．等比級数を用いて最後の式を得る．また $K_N\ge0$，$\frac1{2\pi}\int K_N=1$ は定数項が1であることから従う．\proofend
+\statement{定理}{（Fejérの定理）}連続な $2\pi$ 周期関数 $f$ に対して $\sigma_N f\to f$ は一様収束する．
+\proofhead $f$ は一様連続である．$\varepsilon>0$ に対し $0<\delta<\pi$ を $|y|<\delta$ なら $|f(x-y)-f(x)|<\varepsilon$ となるよう選ぶ．核は非負で積分の正規化値が1なので，差の積分を $|y|<\delta$ とその補集合に分けると
+\[
+ |\sigma_Nf(x)-f(x)|
+ \le\varepsilon+
+ \frac{2\|f\|_\infty}{N\sin^2(\delta/2)}.
+\]
+右辺は $x$ によらない．$N\to\infty$，次に $\varepsilon\to0$ とする．\proofend
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=.76\linewidth,height=4.4cm,domain=-3.14:3.14,samples=151,xlabel={$y$},ylabel={$K_N(y)$},grid=major,legend pos=north east]
+\addplot[blue!70!black,thick] {abs(x)<0.00001 ? 3 : (sin(deg(3*x/2)))^2/(3*(sin(deg(x/2)))^2)};
+\addlegendentry{$N=3$}
+\addplot[red!70!black,dashed,thick] {abs(x)<0.00001 ? 10 : (sin(deg(10*x/2)))^2/(10*(sin(deg(x/2)))^2)};
+\addlegendentry{$N=10$}
+\end{axis}
+\end{tikzpicture}
+
+\small 核の積分は一定であり，$N$ が増すと原点の近傍に集中する．
+\end{center}
+\statement{系}{（Fourier係数の一意性）}二つの連続周期関数のFourier係数が全て一致するなら，関数は一致する．
+\proofhead 差の部分和もFejér平均も零なので，Fejérの定理より差は零である．\proofend
+\statement{系}{（三角多項式による一様近似）}連続周期関数は三角多項式で一様近似できる．さらに
+\[
+ \frac1{2\pi}\int_{-\pi}^{\pi}|f|^2
+ =\sum_{n\in\mathbb Z}|\widehat f(n)|^2
+\]
+が成立する（Parsevalの等式）．
+\proofhead $\sigma_N f$ は三角多項式で一様収束する．第4回の最小二乗性より $\|f-S_N f\|_2\le\|f-\sigma_N f\|_2$ なので左辺は0へ収束する．直交性による二乗ノルムの分解から等式を得る．\proofend
+\statement{定理}{（絶対収束するFourier級数）}$\sum_n|\widehat f(n)|<\infty$ ならFourier級数は $f$ に絶対一様収束する．
+\proofhead Weierstrassの判定法により連続周期関数 $g$ に一様収束する．項別積分により $\widehat g(n)=\widehat f(n)$．一意性から $g=f$ である．\proofend
+\statement{例題}{}第4回の $x^2$ のFourier級数は絶対一様収束するので $x=\pi$ を代入すると $\sum_{n=1}^\infty n^{-2}=\pi^2/6$ が得られる．
+\solutionhead $\pi^2=\pi^2/3+4\sum_{n\ge1}1/n^2$ を整理する．ここでは級数の収束と関数への一致を別々に証明した点が重要である．\proofend
+\statement{問}{}Fejér平均の係数が $(1-|n|/N)\widehat f(n)$ ($|n|<N$) であることを示せ．
+\statement{問}{}$f(x)=\sin x+\cos2x$ にParsevalの等式を適用し，直接の積分と比較せよ．
+\statement{補題}{（Riemann--Lebesgueの補題）}$g$ が有限区間 $[a,b]$ 上で区分的連続なら，$|\lambda|\to\infty$ のとき
+\[
+ \int_a^b g(t)e^{i\lambda t}dt\longrightarrow0 .
+\]
+\proofhead 任意の $\varepsilon>0$ に対し，有限個の区間で定数となる階段関数 $h$ を $\int_a^b|g-h|<\varepsilon$ となるよう取る．これは各連続部分の一様連続性から従う．$h=c_j$ on $(a_j,b_j)$ なら，各部分の積分は $c_j(e^{i\lambda b_j}-e^{i\lambda a_j})/(i\lambda)$ であり，有限和は零へ収束する．積分の差は $\varepsilon$ 以下である．$\varepsilon$ は任意なので結論を得る．\proofend
+\statement{定理}{（区分的に滑らかな関数のFourier級数）}$f$ が $2\pi$ 周期であり，一周期を有限個の区間に分けて各区間の内部で $C^1$ 級，かつ各区間の両端に関数と導関数が連続に延長できるとする（接続点で左右の値が異なってもよい）．このとき
+\[
+ S_N f(x)\longrightarrow\frac{f(x+0)+f(x-0)}2 .
+\]
+\proofhead Fourier係数の積分は区分的連続な関数にも定義できる．Dirichlet核の偶性と $\int_0^\pi D_N(t)dt=\pi$ により，$m=(f(x+0)+f(x-0))/2$ とすると
+\[
+ S_Nf(x)-m=\frac1{2\pi}\int_0^\pi
+ \frac{f(x+t)+f(x-t)-2m}{\sin(t/2)}
+ \sin((N+1/2)t)\,dt.
+\]
+分子は $t\downarrow0$ で $O(t)$ であり，左右の導関数の延長により商は有限な右極限を持つ．その他の点では分母は非零なので商は区分的連続である．Riemann--Lebesgueの補題を適用すれば結論を得る．従って不連続点の値を変更しても係数は変わらず，級数はその点での値ではなく左右極限の平均を選ぶ．\proofend
+\statement{例題}{（鋸歯状波）}$f(x)=x$ ($-\pi<x<\pi$) を周期延長し，接続点での値を0とする．
+\solutionhead 奇関数だから余弦係数は零であり，部分積分から $b_n=2(-1)^{n+1}/n$．従って
+\[
+ x=2\sum_{n\ge1}\frac{(-1)^{n+1}}n\sin(nx)
+ \quad(-\pi<x<\pi).
+\]
+$x=\pm\pi$ では右辺は0となる．この級数は点ごとには収束するが，連続な三角多項式の一様極限は連続なので，一周期上の一様収束は成立しない．\proofend
+\statement{定理}{（$C^1$ 級周期関数の絶対一様収束）}$f$ が $2\pi$ 周期の $C^1$ 級関数なら，Fourier級数は絶対一様収束する．
+\proofhead 部分積分から $\widehat{f'}(n)=in\widehat f(n)$．Besselの不等式を $f'$ に適用すると
+\[
+ \sum_{n\in\mathbb Z} n^2|\widehat f(n)|^2
+ \le \frac1{2\pi}\int_{-\pi}^{\pi}|f'(x)|^2dx .
+\]
+Cauchy--Schwarzにより
+\[
+ \sum_{n\ne0}|\widehat f(n)|
+ \le\left(\sum_{n\ne0}n^{-2}\right)^{1/2}
+       \left(\sum_n n^2|\widehat f(n)|^2\right)^{1/2}<\infty .
+\]
+既出の絶対収束の定理を適用する．二階微分可能性は不要である．同じ議論を導関数へ繰り返せば $C^{m+1}$ 級周期関数では $m$ 階までの項別微分が正当化される．\proofend
+\statement{問}{}$f(x)=1$ ($0<x<\pi$)，$f(x)=-1$ ($-\pi<x<0$) のFourier級数を求め，接続点での収束値を述べよ．
+\statement{問}{}鋸歯状波の級数で $x=\pi/2$ を代入し，$\pi/4=1-1/3+1/5-\cdots$ を導け．

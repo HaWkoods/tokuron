@@ -1,0 +1,59 @@
+\lecture{波動方程式のエネルギーと非斉次問題}
+\statement{定義}{（波動エネルギー）}滑らかな波動方程式の解に対し
+\[
+ E(t)=\frac12\int_0^L (u_t^2+c^2u_x^2)\,dx
+\]
+と定める．弦の力学モデルでは定数倍を除いて運動エネルギーと弾性エネルギーの和に相当する．
+\statement{定理}{（エネルギー保存）}閉区間まで $C^2$ 級で $u_{tt}=c^2u_{xx}$ を満たし，零Dirichlet条件または零Neumann条件を満たす解では $E$ は一定である．
+\proofhead 積分の微分と部分積分から
+\[
+ E'=\int_0^L u_tu_{tt}+c^2u_xu_{xt}\,dx
+ =c^2[u_tu_x]_0^L.
+\]
+Dirichlet条件なら端点で $u_t=0$，Neumann条件なら $u_x=0$ なので境界項が消える．初期変位・速度の二乗積分でエネルギーが決まる．\proofend
+\statement{系}{（固定端波動方程式の一意性）}同じ初期・境界条件を持つ上記のクラスの二つの解は一致する．
+\proofhead 差 $w$ の初期エネルギーは0．保存則と非負性より $w_t=w_x=0$．初期変位零から $w=0$．\proofend
+\statement{系}{}初期データの差を $f-\tilde f,g-\tilde g$ とすると
+\[
+ \|u_t-v_t\|_2^2+c^2\|u_x-v_x\|_2^2
+ =\|g-\tilde g\|_2^2+c^2\|f'-\tilde f'\|_2^2.
+\]
+固定端なら $|u(x,t)-v(x,t)|\le\sqrt L\,\|u_x-v_x\|_2$ も成り立つ．
+\proofhead 差のエネルギー保存と端点からの積分表示・Cauchy--Schwarzを用いる．エネルギーノルムで初期データへの連続依存性が得られる．\proofend
+\statement{命題}{（外力によるエネルギー変化）}$u_{tt}-c^2u_{xx}=F$ なら零境界条件の下で
+\[
+ E'(t)=\int_0^L F(x,t)u_t(x,t)dx .
+\]
+\proofhead 前の定理の計算で外力項だけが残る．従って $E'\le\|F\|_2\sqrt{2E}$．$E$ が零となる点での除算を避けるため $\sqrt{2E+\varepsilon}$ を微分し積分すると，$\varepsilon\downarrow0$ により $\sqrt{2E(t)}\le\sqrt{2E(0)}+\int_0^t\|F(\cdot,s)\|_2ds$ を得る．\proofend
+\statement{命題}{（非斉次波動方程式の有限モード解）}初期変位・速度・外力が有限個の正弦モードで表され，外力係数 $F_n(t)$ は連続とする．各時間係数は
+\[
+ U_n(t)=b_n\cos\omega_nt+\frac{d_n}{\omega_n}\sin\omega_nt
+       +\frac1{\omega_n}\int_0^t\sin(\omega_n(t-s))F_n(s)ds
+\]
+である．
+\proofhead $U_n''+\omega_n^2U_n=F_n$ を積分公式によって解く．積分項を二度微分すると，上端から $F_n(t)$ が現れ，残りは $-\omega_n^2$ 倍となる．有限和を代入すれば方程式と初期境界条件を満たし，一意性は差にエネルギー法を適用して得る．\proofend
+\statement{例題}{（共鳴）}初期値零で $F(x,t)=A\cos(\omega_1t)\sin(k_1x)$ とすると
+\[
+ u(x,t)=\frac{At}{2\omega_1}\sin(\omega_1t)\sin(k_1x).
+\]
+\solutionhead 時間係数を直接二度微分すると $U_1''+\omega_1^2U_1=A\cos\omega_1t$．初期値・速度も零なので所要解となる．振幅の包絡線は時間に比例して増える．減衰のない理想的なモデルである．\proofend
+\statement{問}{}減衰項を加えた $u_{tt}+2\gamma u_t=c^2u_{xx}$ ($\gamma>0$) では $E'=-2\gamma\int u_t^2$ になることを示せ．
+\statement{問}{}$F=A\cos(\nu t)\sin(k_1x)$，$\nu\ne\omega_1$ の零初期値解を求め，$\nu\to\omega_1$ の極限を計算せよ．
+\statement{定理}{（全直線の非斉次波動方程式）}$f\in C^2(\mathbb R),g\in C^1(\mathbb R)$ とし，$F,F_x$ が $\mathbb R\times[0,\infty)$ 上で連続であるとする．初期変位 $f$，初期速度 $g$ に対する $u_{tt}-c^2u_{xx}=F$ の古典解は，第10回の斉次解に
+\[
+ w(x,t)=\frac1{2c}\int_0^t\int_{x-c(t-s)}^{x+c(t-s)}F(y,s)\,dy\,ds
+\]
+を加えたものである．
+\proofhead $a=x-c(t-s),b=x+c(t-s)$ とおく．積分の端点を微分すると
+\begin{align*}
+ w_t&=\frac12\int_0^t(F(b,s)+F(a,s))\,ds,\\
+ w_x&=\frac1{2c}\int_0^t(F(b,s)-F(a,s))\,ds,\\
+ w_{tt}&=F(x,t)+\frac c2\int_0^t(F_x(b,s)-F_x(a,s))\,ds,\\
+ w_{xx}&=\frac1{2c}\int_0^t(F_x(b,s)-F_x(a,s))\,ds.
+\end{align*}
+同様に混合微分も連続である．仮定した連続性によりコンパクトな積分領域上で微分積分の交換ができる．従って $w_{tt}-c^2w_{xx}=F$，$w(x,0)=w_t(x,0)=0$．一意性は差に第10回の定理を適用する．\proofend
+\statement{系}{}外力の影響は $0\le s\le t,\ |y-x|\le c(t-s)$ の範囲に限られる．外力が有界なら $\|w(\cdot,t)\|_\infty\le(t^2/2)\sup_{0\le s\le t}\|F(\cdot,s)\|_\infty$．
+\proofhead 内側の積分区間の長さは $2c(t-s)$ であり，$\int_0^t(t-s)ds=t^2/2$ である．\proofend
+\statement{例題}{}零初期値，$F=A$ が定数の場合，解は $At^2/2$ である．
+\solutionhead 二重積分を計算する．空間的に一様な加速度を表す．\proofend
+\statement{問}{}零初期値，$F(x,t)=\cos(kx)$ ($k>0$) の解を求めよ．

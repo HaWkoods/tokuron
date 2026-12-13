@@ -74,6 +74,8 @@
 
 ## 公開レジュメ
 
+- [偏微分方程式論Ⅰ（第2稿・精査増補確認版・A4・31頁・全15回）](docs/pdf-revised/PDE1.pdf) — [原稿](lectures/PDE1/main.tex) — [知識台帳](registry/knowledge/PDE1.json) — [精査・公開記録](verification/drafts/PDE1-pdf-publication-002.md)。全194知識項目・演習47問。全対象形式検証・独立数学査読・完全な意味依存監査は未完、正式完成版ではない。
+
 - [数値解析学（第2稿・精査増補確認版・A4・37頁・全15回）](docs/pdf-revised/NUM.pdf) — [原稿](lectures/NUM/main.tex) — [Mathematica実習15本](lectures/NUM/labs) — [精査記録](verification/drafts/NUM-review-003.md)。175知識項目、20計算実験。Wolfram・Lean実行検証および独立査読未完、正式完成版ではない。
 
 - [圏論Ⅰ（第3稿・精査増補確認版・A4・36頁・全15回）](docs/pdf-revised/CAT1.pdf) — [原稿](lectures/CAT1/main.tex) — [精査・増補記録](verification/drafts/CAT1-enrichment-003.md) — [組版・公開記録](verification/drafts/CAT1-pdf-revision-003.md)。全212知識項目、84図式、旧181 ID維持。全対象形式検証・依存監査・独立数学査読は未完。正式完成版ではない。

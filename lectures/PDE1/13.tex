@@ -1,0 +1,28 @@
+\lecture{Laplace方程式と調和関数}
+熱方程式の定常状態では時間微分が消える．二次元の場合，熱源のない定常温度はLaplace方程式で記述される．
+\statement{定義}{（Laplacianと調和関数）}$\Omega\subset\mathbb R^2$ 上で $\Delta u=u_{xx}+u_{yy}$ と定義する．$C^2$ 級で $\Delta u=0$ を満たす関数を調和関数と呼ぶ．一般の $\mathbb R^d$ では $\Delta=\sum_{i=1}^d\partial_i^2$ である．
+\statement{例題}{}$u=x^2-y^2$，$v=2xy$ は調和関数であり，$x^2+y^2$ は調和関数ではない．
+\solutionhead 前二者のLaplacianは0，後者は4である．さらに $r=\sqrt{x^2+y^2}$ とすると $\log r$ は原点を除く平面で調和である．$u_x=x/r^2,u_{xx}=1/r^2-2x^2/r^4$ と $y$ 方向の同様の計算を加えればよい．\proofend
+\statement{定理}{（弱最大値原理）}有界開集合 $\Omega$ 上で $u\in C^2(\Omega)\cap C(\overline\Omega)$ とする．$\Delta u\ge0$ なら $\max_{\overline\Omega}u\le\max_{\partial\Omega}u$．
+\proofhead $u_\varepsilon=u+\varepsilon(x^2+y^2)$ とすると $\Delta u_\varepsilon>0$．内部最大点では $u_{\varepsilon,xx},u_{\varepsilon,yy}\le0$ となり矛盾する．よって最大は境界にあり，$\Omega$ が有界であるから $\varepsilon\downarrow0$ として結論を得る．\proofend
+\statement{系}{（Dirichlet問題の一意性）}同一境界値を持つ二つの調和関数は一致する．また
+\[
+ \|u-v\|_{C(\overline\Omega)}
+ \le\|u-v\|_{C(\partial\Omega)}
+\]
+が成立する．
+\proofhead $u-v$ と $v-u$ に最大値原理を適用する．Poisson方程式 $\Delta u=F$ でも同一の $F$ と境界値を持つ解の差は調和なので一意性が得られる．\proofend
+\statement{補題}{（極座標でのLaplacian）}$r>0$，$x=r\cos\theta,y=r\sin\theta$ とすると
+\[
+ \Delta u=u_{rr}+\frac1r u_r+\frac1{r^2}u_{\theta\theta}.
+\]
+\proofhead $\partial_x=\cos\theta\partial_r-(\sin\theta/r)\partial_\theta$，$\partial_y=\sin\theta\partial_r+(\cos\theta/r)\partial_\theta$ を二度作用させる．二階混合項は相殺され，$u_{rr}$ の係数は1，$u_{\theta\theta}$ の係数は $r^{-2}$，一階項は $r^{-1}u_r$ のみ残る．\proofend
+\statement{定理}{（調和関数の平均値性）}$u$ が閉円板 $\overline B(a,R)$ の近傍で調和なら，$0<r\le R$ に対し
+\[
+ u(a)=\frac1{2\pi}\int_0^{2\pi}u(a+r(\cos\theta,\sin\theta))d\theta.
+\]
+\proofhead 右辺を $m(r)$ とおく．極座標公式を積分すると $m''(r)+r^{-1}m'(r)=0$（周期性により $\theta$ 微分項の積分は零）．従って $(rm')'=0$ で $m(r)=A\log r+B$．原点での連続性により $A=0,B=u(a)$．円板全体での面積平均も極座標積分で同じ値となる．\proofend
+\statement{系}{（強最大値原理）}連結開集合上の調和関数が内部点で領域全体の最大値を取るなら定数である．
+\proofhead 最大値を $M$ とする．$u(a)=M$ なら任意の十分小さい円周上で平均値は $M$，かつ値は $M$ 以下である．連続性から円周上の全点で $u=M$．すべての小半径を取ると近傍で定数となる．最大値集合は開かつ閉で非空なので連結性より全体となる．最小値についても $-u$ に適用する．\proofend
+\statement{問}{}原点を除く平面で $r^n\cos(n\theta)$ と $r^{-n}\sin(n\theta)$ ($n\ge1$) が調和であることを示せ．
+\statement{問}{}調和関数が閉円板の境界上で非負かつ恒等的に零でないとき，内部では正であることを示せ．

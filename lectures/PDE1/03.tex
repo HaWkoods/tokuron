@@ -1,0 +1,50 @@
+\lecture{二階方程式の分類と標準形}
+\statement{定義}{（主部）}二変数の二階線形方程式
+\[
+ Au_{xx}+2Bu_{xy}+Cu_{yy}+Du_x+Eu_y+Fu=G
+\]
+の二階微分を含む部分を主部と呼ぶ．$A,B,C$ のうち少なくとも一つは非零とする．主部の行列は $Q=\left(\begin{smallmatrix}A&B\\B&C\end{smallmatrix}\right)$ である．
+\statement{定義}{（楕円型・放物型・双曲型）}各点において $B^2-AC$ が負，零，正である場合をそれぞれ楕円型，放物型，双曲型という．係数が変化すれば型も点によって変化し得る．
+\statement{命題}{（座標変換に対する型の不変性）}局所的な $C^2$ 級座標変換 $(\xi,\eta)=\Phi(x,y)$ のJacobi行列 $J$ が正則なら，新しい主部の行列は $JQJ^t$ である．従って判別式の符号は保存される．
+\proofhead $u(x,y)=v(\xi,\eta)$ を二度微分する．$v_{\xi_i\xi_j}$ の係数は $\sum_{k,l}J_{ik}Q_{kl}J_{jl}$ であり，座標変換の二階導関数からは一階微分項しか生じない．$\det(JQJ^t)=(\det J)^2\det Q$ なので主張を得る．\proofend
+\statement{定理}{（定係数主部の標準形）}実対称行列 $Q\ne0$ を持つ定係数の主部は，正則な線形座標変換と非零定数倍によって，楕円型では $v_{\xi\xi}+v_{\eta\eta}$，放物型では $v_{\xi\xi}$，双曲型では $v_{\xi\xi}-v_{\eta\eta}$ にできる．
+\proofhead 実対称行列を直交変換で対角化する．固有値が同符号，片方が零，異符号の三場合に分け，非零固有値の絶対値を座標のスケールで1にする．全体の符号が必要なら反転する．この主張は主部のみの標準形であり，下位項は別に変換される．\proofend
+\statement{例題}{}熱方程式 $u_t-\kappa u_{xx}=0$ は $(x,t)$ について放物型，波動方程式 $u_{tt}-c^2u_{xx}=0$ ($c>0$) は双曲型，Laplace方程式 $u_{xx}+u_{yy}=0$ は楕円型である．
+\solutionhead 主部の係数行列は順に $\operatorname{diag}(-\kappa,0)$，$\operatorname{diag}(-c^2,1)$，$\operatorname{diag}(1,1)$．行列式の符号から分類できる．\proofend
+\statement{命題}{}双曲型の標準形 $v_{\xi\xi}-v_{\eta\eta}$ は $\alpha=\xi+\eta,\beta=\xi-\eta$ によって $4w_{\alpha\beta}$ となる．
+\proofhead $\partial_\xi=\partial_\alpha+\partial_\beta$，$\partial_\eta=\partial_\alpha-\partial_\beta$ であり，混合偏導関数の交換を用いて展開する．\proofend
+\statement{系}{}全平面上の古典解 $u_{tt}=c^2u_{xx}$ は $u(x,t)=F(x-ct)+G(x+ct)$ の形である．
+\proofhead $\alpha=x-ct,\beta=x+ct$ の変換で $u_{tt}-c^2u_{xx}=-4c^2w_{\alpha\beta}$．第1回の混合微分が零の場合の議論を全平面上で適用する．逆向きは直接微分する．\proofend
+\statement{例題}{}$u_{xx}+4u_{xy}+u_{yy}=0$ を変換する．
+\solutionhead $\xi=x+y,\eta=x-y$ とすると主部は $6v_{\xi\xi}-2v_{\eta\eta}$．さらに $\xi$ 座標を $1/\sqrt3$ 倍すれば主部は $2(v_{\xi\xi}-v_{\eta\eta})$ の形となる．従って二方向に進む任意関数の和で解が表される．\proofend
+\statement{問}{}$u_{xx}+2u_{xy}+u_{yy}=0$ を標準形に直し，全平面での解を求めよ．
+\statement{問}{}$u_{xx}+xu_{yy}=0$ の型が変化する点を求めよ．
+\statement{定義}{（特性曲線）}二階方程式の主部の行列を $Q$ とする．曲線が局所的に $\phi(x,y)=\mathrm{const.}$ と表され，$\nabla\phi\ne0$ かつ
+\[
+ A\phi_x^2+2B\phi_x\phi_y+C\phi_y^2=0
+\]
+を満たすとき，特性曲線という．これは座標変換 $\xi=\phi$ における $v_{\xi\xi}$ の係数が零になる条件である．曲線を $y=y(x)$ と書ける場合，法線は $(-y',1)$ に比例するため
+\[
+ A(y')^2-2By'+C=0
+\]
+となる．一階方程式と同じく，曲線に沿う常微分方程式が座標構成の手段となる．
+\statement{定理}{（変数係数の双曲型標準形）}$A,B,C$ が $C^2$ 級であり，ある点の近傍で $B^2-AC>0$，$A\ne0$ とする．その点の十分小さい近傍に $C^2$ 級座標 $(\xi,\eta)$ を取れば，主部を非零係数の $v_{\xi\eta}$ のみにできる．
+\proofhead 二つの特性方向の傾きを
+\[
+ p_\pm(x,y)=\frac{B\pm\sqrt{B^2-AC}}{A}
+\]
+とおく．これらは $C^2$ 級で互いに異なる．初期横断線 $x=x_0$ 上の初期値を $\alpha$ として $y'=p_+(x,y)$ の局所解 $Y_+(x,\alpha)$ を取る．常微分方程式の初期値依存性により $Y_+$ は $C^2$ 級であり，$\partial_\alpha Y_+(x_0,\alpha)=1$．従って局所的に $y=Y_+(x,\xi)$ を $\xi=\xi(x,y)$ について解ける．$\xi_x+p_+\xi_y=0$ であるから $\xi$ の二次係数は零となる．同じ方法で $p_-$ に対する $\eta$ を構成する．$\xi_y,\eta_y$ は非零で，
+\[
+ \det\frac{\partial(\xi,\eta)}{\partial(x,y)}
+ =(p_--p_+)\xi_y\eta_y\ne0 .
+\]
+従って両者は局所座標である．主部の対角係数は零，行列式は負であるから混合項の係数は非零である．これで割れば標準形 $v_{\xi\eta}+\text{一階以下の項}=0$ となる（非斉次項は右辺に残す）．$A=0$ の点でも非零の二次形式の方向を新しい第一座標に選べば同じ議論を適用できる．\proofend
+\statement{命題}{（変数係数の放物型標準形）}近傍で $A\ne0$，$B^2=AC$ が成立し，係数が $C^2$ 級なら，局所座標によって主部を $Av_{\xi\xi}$ にできる．
+\proofhead 特性方向は $p=B/A$ 一つである．前定理と同じ初期値構成で $\eta_x+p\eta_y=0,\ \eta_y\ne0$ を満たす関数を取る．$\xi=x$ とすればJacobi行列は正則．$Q=A(1,p)^t(1,p)$ だから $\nabla\eta$ との積が零となり，$v_{\eta\eta}$ と $v_{\xi\eta}$ の係数は共に消える．$v_{\xi\xi}$ の係数は $A$ である．変数係数楕円型の座標構成には別の議論が必要であり，定係数の対角化だけで一般の場合を結論しない．\proofend
+\statement{例題}{}$x>0$ で $u_{xx}-x^2u_{yy}=0$ を標準形にする．
+\solutionhead 特性方程式は $y'=\pm x$ である．従って $\xi=y+x^2/2,\eta=y-x^2/2$ を取れば，Jacobi行列式は $2x$ である．連鎖律により
+\[
+ u_{xx}-x^2u_{yy}=-4x^2v_{\xi\eta}+v_\xi-v_\eta.
+\]
+係数が変数に依存する場合，主部を標準化しても座標変換による下位項が生じる．従って単に $v_{\xi\eta}=0$ と置くことはできない．\proofend
+\statement{問}{}$u_{xx}+2xu_{xy}+x^2u_{yy}=0$ に $\xi=x,\eta=y-x^2/2$ を代入し，放物型の標準形を求めよ．

@@ -1,0 +1,35 @@
+\lecture{Fourier級数と直交性}
+熱や波動を基本振動の重ね合わせとして扱うため，周期関数を三角関数の和で表す理論を導入する．まず周期を $2\pi$ とする．
+\statement{定義}{（Fourier係数）}連続な $2\pi$ 周期の複素数値関数 $f$ に対し
+\[
+ \widehat f(n)=\frac{1}{2\pi}\int_{-\pi}^{\pi}f(x)e^{-inx}\,dx
+ \quad(n\in\mathbb Z)
+\]
+と定める．複素積分は実部・虚部のRiemann積分である．$S_Nf(x)=\sum_{|n|\le N}\widehat f(n)e^{inx}$ を第 $N$ 部分和という．この段階では $S_N f$ の収束を仮定しない．
+\statement{補題}{（直交性）}$\frac1{2\pi}\int_{-\pi}^{\pi}e^{inx}e^{-imx}dx=\delta_{nm}$．
+\proofhead $n=m$ なら被積分関数は1．そうでなければ原始関数 $e^{i(n-m)x}/(i(n-m))$ の端点での差が0となる．\proofend
+\statement{命題}{}三角多項式 $p(x)=\sum_{|n|\le N}c_ne^{inx}$ のFourier係数は $|n|\le N$ で $c_n$，その他で0である．
+\proofhead 有限和と積分の交換および直交性を用いる．\proofend
+\statement{定義}{（実Fourier係数）}実関数について
+\[
+ a_n=\frac1\pi\int_{-\pi}^{\pi}f(x)\cos(nx)dx,\quad
+ b_n=\frac1\pi\int_{-\pi}^{\pi}f(x)\sin(nx)dx
+\]
+とおく．$a_0/2+\sum_{n\ge1}(a_n\cos nx+b_n\sin nx)$ が実表示である．
+\proofhead $f$ が実なら $\widehat f(-n)=\overline{\widehat f(n)}$．Eulerの公式より $a_n=2\operatorname{Re}\widehat f(n)$，$b_n=-2\operatorname{Im}\widehat f(n)$ ($n\ge1$)，$a_0=2\widehat f(0)$ となる．\proofend
+\statement{命題}{（Besselの不等式）}$\sum_{|n|\le N}|\widehat f(n)|^2\le\frac1{2\pi}\int_{-\pi}^{\pi}|f|^2$．さらに，$S_N f$ は次数 $N$ 以下の三角多項式の中で二乗積分誤差を最小にする唯一のものとなる．
+\proofhead $\langle g,h\rangle=(2\pi)^{-1}\int g\bar h$ と定義する．直交性により $f-S_Nf$ は各 $e^{inx}$ ($|n|\le N$) と直交する．任意の三角多項式 $p$ に対して
+\[
+ \|f-p\|_2^2=\|f-S_Nf\|_2^2+\|S_Nf-p\|_2^2
+\]
+である．$p=0$ の場合からBesselの不等式を得る．連続関数の二乗積分が0なら恒等的に零であるので最小化の一意性も従う．\proofend
+\statement{例題}{}$f(x)=\cos x+2\sin 3x$ の係数を求める．
+\solutionhead $a_1=1,b_3=2$，その他の実係数は0．複素係数は $\widehat f(\pm1)=1/2$，$\widehat f(3)=-i,\widehat f(-3)=i$ となる．\proofend
+\statement{例題}{}$f(x)=x^2$ を $[-\pi,\pi]$ で定め周期延長する．
+\solutionhead 偶関数なので $b_n=0$．$a_0/2=\pi^2/3$．二度の部分積分により
+\[
+ a_n=\frac2\pi\int_0^\pi x^2\cos(nx)\,dx=\frac{4(-1)^n}{n^2}\quad(n\ge1).
+\]
+これらの係数から元の関数を復元できることは次回証明する．\proofend
+\statement{問}{}周期関数 $f(x)=|x|$ ($-\pi\le x\le\pi$) の実Fourier係数を求めよ．
+\statement{問}{}長さ $T>0$ の周期について指数関数 $e^{2\pi inx/T}$ の直交性を示し，係数の正規化を求めよ．
