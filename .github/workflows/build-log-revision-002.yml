@@ -1,0 +1,47 @@
+name: Build LOG revision 002 review candidate
+on:
+  push:
+    branches: [revision/semester5-log-002]
+    paths:
+      - 'lectures/LOG/**'
+      - '.github/workflows/build-log-revision-002.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.ref == 'refs/heads/revision/semester5-log-002'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install TeX and inspection tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-lang-japanese texlive-latex-extra texlive-fonts-recommended poppler-utils lmodern
+      - name: Build and inspect candidate
+        run: |
+          set -euo pipefail
+          cd lectures/LOG
+          for n in 1 2 3; do
+            platex -kanji=utf8 -interaction=nonstopmode -halt-on-error main.tex > "platex-$n.txt" || { tail -80 "platex-$n.txt"; exit 1; }
+          done
+          dvipdfmx -f ptex-haranoaji.map -o LOG.pdf main.dvi
+          if grep -Ei 'undefined references|undefined citations|Reference .* undefined|Citation .* undefined|Missing character|Overfull' main.log; then exit 1; fi
+          pdfinfo LOG.pdf
+          pdffonts LOG.pdf | tee fonts.txt
+          awk 'NR > 2 && NF >= 5 && $(NF-4) != "yes" {bad=1} END {exit bad}' fonts.txt
+          pdftotext -layout LOG.pdf LOG.txt
+          git hash-object LOG.pdf
+          mkdir -p rendered
+          pdftoppm -r 85 -png LOG.pdf rendered/page
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LOG-revision-002-review
+          path: |
+            lectures/LOG/LOG.pdf
+            lectures/LOG/LOG.txt
+            lectures/LOG/main.log
+            lectures/LOG/fonts.txt
+            lectures/LOG/rendered/*.png
+          if-no-files-found: error
