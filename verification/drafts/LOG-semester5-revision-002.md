@@ -5,3 +5,6 @@ Google Drive の D. Marker, An Invitation to Mathematical Logic (2024, corrected
 Mathlib固定版 fc4f59e577feb1a4956671bc04ac18aaaf8cd842：ModelTheory/Semantics.lean（d682194262f2de65285dd46c07e62f8d13eb6617）realize_imp, realize_not, realize_all の定式化、ModelTheory/Satisfiability.lean（c5bcf012098e42fd3bf86b5f0c1d236a8380d1a9）models_iff_not_satisfiable と isSatisfiable_iff_isFinitelySatisfiable の実証明を確認。後者は超積による意味論的コンパクト性であり、構文的Henkin証明とは別。自然演繹の固有変数条件・証明木・証人追加・真理補題・構文的完全性の直接対応は未特定。先行開発コード verification/drafts/LOG-henkin-revision-development.lean（319eb381b967ad2e128f016ece4a38f6027283ec）は意味論的反例モデルとコンパクト性の2宣言のみ、未実行。lean/lakeはPATHにない。全対象形式化・実行・公理監査・独立査読・意味依存監査は未完。
 ## 組版
 隔離候補ビルド 7e5d3203aacafb8083ac9cf3fe341f799850bc2e、run 49064523329 の起動・実行中を確認。公開版を変更しない。候補取得・全頁検査未完。
+
+## PDF検査
+run 49064523329 成功、artifact 16655835352、ZIP SHA256 35fc6d5a13301669badc92a5679475285891203dcfe15735252d32f8c0751e69、PDF blob 8746c0a5de8187faaa1e5a2960167218e047fb56（350162 bytes）をZIPから再計算し一致。A4縦35頁、しおり15、空頁0、ページ外文字ブロック0、全フォント埋込、ビルド時Overfull・欠字・未解決参照なし。全35頁縮小概観を目視。最終頁は参考文献のみ、本文欠落なし。逐字査読・形式検証・独立査読・意味依存監査未完。公開は確認版として扱う。
