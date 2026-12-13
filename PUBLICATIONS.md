@@ -1,0 +1,94 @@
+# 特論 公開版一覧
+
+公開・確認版の版情報と原稿・検証記録の対応。制作規約は[AGENTS.md](AGENTS.md)。
+
+## 特別講義
+
+通常の学期別カリキュラムとは独立した講義レジュメ。通常科目の科目数・講義数・先修関係には算入しない。確認版は正式完成版と区別する。
+
+- [非線型積分汎関数の表現論（SPECIAL-001・第2稿精査増補確認版・A4・34頁・全15回）](docs/pdf-special/Nonlinear_integral_functionals-rev2.pdf) — [旧版](docs/pdf-special/Nonlinear_integral_functionals.pdf) — [原稿](verification/drafts/SPECIAL-001-rev2/main.tex) — [精査記録](verification/drafts/SPECIAL-001-rev2/review.md) — [知識台帳](registry/knowledge/SPECIAL-001.json)。旧98項目の番号を維持し、63項目増補（全161項目・演習35問）。全項目の形式検証・独立査読・意味依存監査は未完。正式完成版ではない。
+
+## 公開レジュメ
+
+- [3年次前期・全12科目の横断精査記録（2026-12-13）](verification/semester5-cross-review-2026-12-13.md)
+
+- [偏微分方程式論Ⅰ（第3稿・増補確認版・A4・31頁・全15回）](docs/pdf-revised/PDE1.pdf) — [原稿](lectures/PDE1/main.tex) — [改訂・検査記録](verification/drafts/PDE1-semester5-revision-003.md)。全194知識項目・演習47問。全対象形式検証・独立数学査読・意味依存監査は未完。正式完成版ではない。
+
+- [数値解析学（第2稿・精査増補確認版・A4・37頁・全15回）](docs/pdf-revised/NUM.pdf) — [原稿](lectures/NUM/main.tex) — [Mathematica実習15本](lectures/NUM/labs) — [精査記録](verification/drafts/NUM-review-003.md)。175知識項目、20計算実験。Wolfram・Lean実行検証および独立査読未完、正式完成版ではない。
+
+- [圏論Ⅰ（第3稿・精査増補確認版・A4・36頁・全15回）](docs/pdf-revised/CAT1.pdf) — [原稿](lectures/CAT1/main.tex) — [精査・増補記録](verification/drafts/CAT1-enrichment-003.md) — [組版・公開記録](verification/drafts/CAT1-pdf-revision-003.md)。全212知識項目、84図式、旧181 ID維持。全対象形式検証・依存監査・独立数学査読は未完。正式完成版ではない。
+
+- [可換環論（第2稿・定理名修正版・A4・39頁・全15回）](docs/pdf-revised/COMM.pdf) — [原稿](lectures/COMM/main.tex) — [改訂記録](verification/drafts/COMM-revision-002.md) — [組版・公開記録](verification/drafts/COMM-pdf-revision-003.md)。全281知識項目、定理55・例題51・問49。全対象形式検証・暗黙依存監査・独立数学査読は未完了。正式完成版ではない。
+
+- [代数的位相幾何学Ⅰ（第3稿・Mathlib照合中確認版・A4・36頁・全15回）](docs/pdf-revised/AT1.pdf) — [原稿](lectures/AT1/main.tex) — [Mathlib照合・改訂記録](verification/drafts/AT1-mathlib-item-audit.md) — [組版検査・公開記録](verification/drafts/AT1-pdf-revision-003.md)。全260知識ID維持、9項目修正。全項目の一次対応調査は完了、全対象形式検証・独立数学査読・全意味照合は未完。正式完成版ではない。
+
+- [複素解析学Ⅱ（第2稿・増補確認版・A4・31頁・全15回）](docs/pdf-revised/CX2.pdf) — [原稿](verification/CX2-draft-001/main.tex) — [改訂・検査記録](verification/drafts/CX2-semester5-revision-002.md)。全170知識項目・演習36問。全対象形式検証・独立数学査読・意味依存監査は未完。正式完成版ではない。
+
+- [関数解析学Ⅰ（第3稿・増補確認版・A4・34頁・全15回）](docs/pdf-revised/FA1.pdf) — [原稿](lectures/FA1/main.tex) — [改訂・検査記録](verification/drafts/FA1-semester5-revision-003.md)。全202知識項目・演習32問。全対象形式検証・独立数学査読・意味依存監査は未完。正式完成版ではない。
+
+- [整数論Ⅰ（第2稿・改訂確認版・A4・31頁・全15回）](docs/pdf-revised/NT.pdf) — [原稿](lectures/NT/main.tex) — [改訂・公開記録](verification/drafts/NT-pdf-revision-002.md)。全221知識項目の意味照合・全対象形式検証・先行参照の意味監査・独立数学査読は未完了。正式完成版ではない。
+
+
+- [多様体論Ⅱ（第2稿・改訂確認版・A4・31頁・全15回）](docs/pdf-revised/MAN2.pdf) — [原稿](lectures/MAN2/main.tex) — [改訂・公開記録](verification/drafts/MAN2-pdf-revision-002.md)。全219知識項目の意味照合・全対象形式検証・先行参照の意味監査・独立数学査読は未完了。正式完成版ではない。
+
+
+- [体論・Galois理論（第2稿・改訂確認版・A4・32頁・全15回）](docs/pdf-revised/GAL.pdf) — [原稿](lectures/GAL/main.tex) — [改訂・公開記録](verification/drafts/GAL-pdf-revision-002.md)。全211知識項目の意味照合・全対象形式検証・先行参照の意味監査・独立数学査読は未完了。正式完成版ではない。
+
+
+- [数理統計学Ⅰ（初稿確認版・A4・30頁・全15回）](docs/pdf-revised/STAT1.pdf) — [原稿](lectures/STAT1/main.tex) — [制作・公開記録](verification/drafts/STAT1-pdf-draft-review.md)。全185知識項目の意味照合・全対象形式検証・先行参照の意味監査・独立数学査読は未完了。正式完成版ではない。
+
+
+- [常微分方程式論Ⅱ（第2稿・改訂確認版・A4・34頁・全15回）](docs/pdf-revised/ODE2.pdf) — [原稿](lectures/ODE2/main.tex) — [改訂・公開記録](verification/drafts/ODE2-pdf-revision-002.md)。全188知識項目の意味照合・全対象形式検証・先行参照の意味監査・独立数学査読は未完了。正式完成版ではない。
+
+
+- [多様体論Ⅰ（第2稿・改訂確認版・A4・32頁・全15回）](docs/pdf-revised/MAN1.pdf) — [原稿](lectures/MAN1/main.tex) — [改訂・公開記録](verification/drafts/MAN1-pdf-revision-002.md)。全211知識項目の意味照合・全対象形式検証・先行参照の意味監査・独立数学査読は未完了。正式完成版ではない。
+
+
+- [複素解析学Ⅰ（第2稿・改訂確認版・A4・37頁・全15回）](docs/pdf-revised/CX1.pdf) — [原稿](lectures/CX1/main.tex) — [改訂・公開記録](verification/drafts/CX1-pdf-revision-002.md)。先行開発Lean17宣言の実行・公理監査は成功。全242知識項目の意味照合・全対象形式検証・先行参照の意味監査・独立数学査読は未完了。正式完成版ではない。
+
+- [解析学Ⅱ（基礎事項増補確認版・A4・37頁・全15回）](docs/pdf-revised/ANA2.pdf) — [増補原稿](verification/drafts/ANA2-next/main.tex) — [増補記録](verification/drafts/ANA2-next/review.md)。全263知識項目。全対象形式検証・独立数学査読は未完了。
+
+- [環論（基礎事項増補確認版・A4・35頁・全15回）](docs/pdf-revised/RING.pdf) — [増補原稿](verification/drafts/RING-next/main.tex) — [増補記録](verification/drafts/RING-next/review.md)。全263知識項目。全対象形式検証・独立数学査読は未完了。
+
+- [確率論Ⅰ（第3稿・増補確認版・A4・35頁・全15回）](docs/pdf-revised/PRO1.pdf) — [原稿](lectures/PRO1/main.tex) — [増補・公開記録](verification/drafts/PRO1-enrichment-003.md)。全236知識項目。全対象形式検証・意味照合・独立数学査読は未完了。
+- [確率論Ⅱ（第2稿・増補確認版・A4・34頁・全15回）](docs/pdf-revised/PRO2.pdf) — [原稿](lectures/PRO2/main.tex) — [改訂・検査記録](verification/drafts/PRO2-semester5-revision-002.md)。全197知識項目・演習48問。全対象形式検証・独立数学査読・意味依存監査は未完。正式完成版ではない。
+
+- [数理論理学（第2稿・増補確認版・A4・35頁・全15回）](docs/pdf-revised/LOG.pdf) — [原稿](lectures/LOG/main.tex) — [改訂・検査記録](verification/drafts/LOG-semester5-revision-002.md)。全215知識項目・演習50問。全対象形式検証・独立数学査読・意味依存監査は未完。正式完成版ではない。
+
+- [常微分方程式論Ⅰ（第2稿・改訂確認版・A4・31頁・全15回）](docs/pdf-revised/ODE1.pdf) — [原稿](lectures/ODE1/main.tex) — [改訂・公開記録](verification/drafts/ODE1-pdf-revision-002.md)。既存開発Lean69宣言の成功は旧コードの履歴であり、第2稿全体の形式検証・独立数学査読は未完了。正式完成版ではない。
+
+- [曲線と曲面（Lean検証後改訂確認版・A4・34頁・全15回）](docs/pdf-revised/CUR.pdf) — [原稿](lectures/CUR/main.tex) — [改訂・組版・公開記録](verification/drafts/CUR-pdf-revision-019.md)。開発版Lean検証019は567宣言すべて成功。原稿全105対象の意味照合・独立数学査読は未完了。正式完成版ではない。
+
+- [解析学Ⅰ（第2稿・改訂確認版・A4・32頁・全15回）](docs/pdf-revised/ANA1.pdf) — [原稿](verification/drafts/ANA1/main.tex) — [改訂・公開記録](verification/drafts/ANA1-pdf-revision-007.json)。Lean実行検証007は全493宣言成功。第2稿の独立した意味照合・数学査読は未完了。
+
+### 第一次本文改訂・確認版（2026年12月7日）
+
+ユーザーの指示により、全7科目の数学的な行間を補った改訂候補を閲覧用に先行公開する。正式版・A4組版確認版はそのまま保持する。改訂確認版は執筆中であり、標準分量・数学査読・台帳およびLean照合の完了を意味しない。先行科目の参照番号に未照合の箇所がある。
+
+- [微分積分学Ⅰ（A4・29頁、改訂確認版）](docs/pdf-revised/CAL1.pdf) — [改訂記録](verification/drafts/CAL1-exposition-review.md)
+- [線形代数学Ⅰ（A4・28頁、改訂確認版）](docs/pdf-revised/LIN1.pdf) — [改訂記録](verification/drafts/LIN1-exposition-review.md)
+- [集合と論理（A4・24頁、改訂確認版）](docs/pdf-revised/SET.pdf) — [改訂記録](verification/drafts/SET-exposition-review.md)
+- [微分積分学Ⅱ（基礎事項増補確認版・A4・34頁・全15回）](docs/pdf-revised/CAL2.pdf) — [増補原稿](verification/drafts/CAL2-next/main.tex) — [増補記録](verification/drafts/CAL2-next/review.md)。全175知識項目。全対象形式検証・独立数学査読は未完了。
+- [線形代数学Ⅱ（基礎事項増補確認版・A4・33頁・全15回）](docs/pdf-revised/LIN2.pdf) — [増補原稿](verification/drafts/LIN2-next/main.tex) — [増補記録](verification/drafts/LIN2-next/review.md)。全179知識項目。全対象形式検証・独立数学査読は未完了。
+- [位相空間論（第3稿・増補確認版・A4・35頁・全15回）](docs/pdf-revised/TOP.pdf) — [増補原稿](verification/drafts/TOP-next/main.tex) — [増補・公開記録](verification/drafts/TOP-next/review.md)。全226知識項目。全対象形式検証・独立数学査読は未完了。旧正式版は保持。
+- [群論（基礎事項増補確認版・A4・25頁・全15回）](docs/pdf-revised/GRP.pdf) — [増補原稿](verification/drafts/GRP-next/main.tex) — [増補記録](verification/drafts/GRP-next/review.md)。全135知識項目。全対象形式検証・独立数学査読は未完了。標準分量未達。
+
+[全7科目の公開確認記録](verification/exposition-preview-publication-2026-12-07.md)
+
+全7科目のA4組版を実施。集合と論理・線形代数学Ⅱ・位相空間論・群論は数学本文不変の正式な組版改訂版に差し替えた。微分積分学Ⅰ・Ⅱおよび線形代数学Ⅰは現行原稿と旧知識台帳の内容差が残るため、A4組版確認版を先行公開し、旧正式版を保持する。[組版検査・移行記録](verification/a4-layout-review-2026-12-07.md)。分量・内容の増補は未完了。
+
+- [微分積分学Ⅰ（A4組版確認版・22ページ・全15回）](docs/pdf-a4/CAL1.pdf) — [旧正式A5版・31ページ](docs/pdf/CAL1.pdf) — 原稿・台帳照合中
+- [線形代数学Ⅰ（A4組版確認版・24ページ・全15回）](docs/pdf-a4/LIN1.pdf) — [旧正式A5版・36ページ](docs/pdf/LIN1.pdf) — 原稿・台帳照合中
+- [集合と論理（全15回、A4・20ページ）](docs/pdf/SET.pdf) — [pLaTeX正本](lectures/SET/main.tex)
+- [微分積分学Ⅱ（A4組版確認版・25ページ・全15回）](docs/pdf-a4/CAL2.pdf) — [旧正式A5版・37ページ](docs/pdf/CAL2.pdf) — 原稿・台帳照合中
+- [線形代数学Ⅱ（全15回、A4・19ページ）](docs/pdf/LIN2.pdf) — [pLaTeX正本](lectures/LIN2/main.tex)
+- [位相空間論（全15回、A4・18ページ）](docs/pdf/TOP.pdf) — [pLaTeX正本](lectures/TOP/main.tex)
+- [群論（全15回、A4・13ページ）](docs/pdf/GRP.pdf) — [pLaTeX正本](lectures/GRP/main.tex)
+
+微分積分学Ⅰの完成版は単一の main.tex に統合されており、旧 `01.tex` は履歴用で参照しない。
+
+[2026-12-11 最新確認版の一括公開記録](verification/publication-2026-12-11.md)
+
+### 定理名表記の改訂（2026年12月12日）
+
+曲線と曲面・多様体論Ⅱ・常微分方程式論Ⅱ・解析学Ⅱ・整数論Ⅰの名称修正済み確認版を公開。頁数・数学的主張・知識IDは維持。詳細は[検査記録](verification/drafts/theorem-name-review-2026-12-12.md)。正式完成判定は従前どおり未完。
