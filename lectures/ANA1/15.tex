@@ -17,7 +17,7 @@ $f\in C_{\rm per}$ に対して
 従って平均二乗収束する．命題\ref{bessel}の二番目の等式で $N\to\infty$ とするとParseval等式が得られる．
 \end{proof}
 \begin{pr}[区分的連続関数への拡張]\label{parsevalpiece}
-$f$ は有界周期関数で，一周期に有限個の不連続点を除いて連続であるとする．このとき $f$ はRiemann可積分であり，定理\ref{parseval}の二つの結論が成立する．
+$f:\R\to\C$ は有界な $2\pi$ 周期関数で，一周期に有限個の不連続点を除いて連続であるとする．このとき $f$ はRiemann可積分であり，定理\ref{parseval}の二つの結論が成立する．
 \end{pr}
 \begin{proof}
 $|f|\le M$ とする．不連続点を含む互いに交わらない有限個の周期的開区間を取り，長さの総和を $\eta$ 未満とする．各区間の端点を連続点に選び，区間の外では $f$ と一致，区間内では両端の関数値を線形補間した連続周期関数 $g$ を作る．すると $|g|\le M$，$|f-g|\le2M$ であり，
@@ -29,7 +29,7 @@ $\norm{g-P}_\infty$ を任意に小さくする三角多項式 $P$ が系\ref{tr
 二乗評価 $|f-P|^2\le2|f-g|^2+2|g-P|^2$ により $\norm{f-P}_2$ は任意に小さくできる．命題\ref{bessel}を適用して平均二乗収束と等式を得る．
 \end{proof}
 \begin{thm}[滑らかな周期関数の一様収束]\label{smoothfourier}
-$f$ が $C^2$ 級の $2\pi$ 周期関数ならFourier級数は絶対かつ一様に収束し，その和は $f$ である．
+関数 $f:\R\to\C$ が $C^2$ 級の $2\pi$ 周期関数ならFourier級数は絶対かつ一様に収束し，その和は $f$ である．
 \end{thm}
 \begin{proof}
 $k\ne0$ に対し部分積分を二回行う．$f,f'$ はともに周期的なので境界項は消え，
@@ -83,5 +83,5 @@ $\sum_{k=1}^\infty k^{-4}=(\pi^4/5-\pi^4/9)/8=\pi^4/90$．
 第13回の半周期で符号が変わる関数についてParseval等式を適用し，$\sum_{n=0}^\infty(2n+1)^{-2}$ を求めよ．
 \end{problem}
 \begin{problem}[微分と係数]
-$C^1$ 級周期関数に対して $\widehat{f'}(k)=ik\widehat f(k)$ を示し，Parseval等式から $\sum_{k\in\Z}k^2|\widehat f(k)|^2$ を積分で表せ．
+$C^1$ 級の $2\pi$ 周期関数 $f:\R\to\C$ と整数 $k$ に対して $\widehat{f'}(k)=ik\widehat f(k)$ を示し，Parseval等式から $\sum_{k\in\Z}k^2|\widehat f(k)|^2$ を積分で表せ．
 \end{problem}
