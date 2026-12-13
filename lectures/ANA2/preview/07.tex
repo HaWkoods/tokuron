@@ -5,16 +5,16 @@
  I(s)=\sum_{j=1}^m a_j\mu(A_j)
 \]
 と定める．係数0の項は測度が無限でも0とする．
-\st{命題}{単関数積分の性質} 測度空間 $(X,\A,\mu)$ 上の非負単関数 $s,t$ に対して，$I(s)$ は表示によらず，$I(s+t)=I(s)+I(t)$，$I(cs)=cI(s)$ ($c\ge0$)，$s\le t\Rightarrow I(s)\le I(t)$ を満たす．
+\st{命題}{単関数積分の性質} 測度空間 $(X,\A,\mu)$ 上の非負単関数 $s,t:X\to[0,\infty)$ に対して，$I(s)$ は表示によらず，$I(s+t)=I(s)+I(t)$，$I(cs)=cI(s)$ ($c\ge0$)，$s\le t\Rightarrow I(s)\le I(t)$ を満たす．
 \proofhead 値集合の有限分割を共通細分する．具体的に $X=\bigsqcup A_i=\bigsqcup B_j$ とし，$s=a_i$ on $A_i$，$t=b_j$ on $B_j$ とする．$A_i\cap B_j$ 上の値はそれぞれ $a_i,b_j$ であり，有限加法性によって $I(s)=\sum_{i,j}a_i\mu(A_i\cap B_j)$．表示独立性，和，順序の各主張はこの式から従う．\proofend
 \st{定義}{非負積分} 測度空間 $(X,\A,\mu)$ において，非負可測関数 $f:X\to[0,\infty]$ に対し
 \[
  \int_X f\dd\mu=\sup\{I(s):0\le s\le f,\ s\text{ は単関数}\}
 \]
 と定める．可測集合 $A$ 上の積分は $f\ind_A$ の積分とする（$A^c$ 上では0）．実直線上で $\int_a^b f\dd\lambda$ と書くときは $[a,b]$ 上の積分を指す（端点の測度は0）．
-\st{命題}{整合性・単調性} 測度空間 $(X,\A,\mu)$ 上の非負可測関数 $f,g$ に対し，$f$ が非負単関数なら定義は $I(f)$ と一致する．$f\le g$ なら $\int f\dd\mu\le\int g\dd\mu$．$N$ が可測零集合なら $\int_N f\dd\mu=0$．したがって $f=g\ae$ なら両者の積分は等しい．
+\st{命題}{整合性・単調性} 測度空間 $(X,\A,\mu)$ 上の非負可測関数 $f,g:X\to[0,\infty]$ に対し，$f$ が非負単関数なら定義は $I(f)$ と一致する．$f\le g$ なら $\int f\dd\mu\le\int g\dd\mu$．$N$ が可測零集合なら $\int_N f\dd\mu=0$．したがって $f=g\ae$ なら両者の積分は等しい．
 \proofhead 最初の二つは上限の定義から従う．$f\ind_N$ 以下の単関数は正値集合が $N$ に含まれるため積分が0である．任意の単関数 $s\le f$ を $N^c$ に制限したものは $g$ 以下であり，その積分は $I(s)$ と等しい．対称的な評価をして等式を得る．\proofend
-\st{定理}{単調収束定理} 測度空間 $(X,\A,\mu)$ 上の非負可測関数列 $f_n$ と非負可測関数 $f$ について，$0\le f_n\uparrow f$ が各点で成立するならば
+\st{定理}{単調収束定理} 測度空間 $(X,\A,\mu)$ 上の非負可測関数列 $(f_n:X\to[0,\infty])_{n\ge1}$ と非負可測関数 $f:X\to[0,\infty]$ について，$0\le f_n\uparrow f$ が各点で成立するならば
 \[
  \int f\dd\mu=\lim_{n\to\infty}\int f_n\dd\mu.
 \]
@@ -25,20 +25,20 @@
 \]
 $c\uparrow1$ として右辺の極限は $I(s)$ 以上である．$I(s)=\infty$ の場合も $cI(s)=\infty$ なので同じ結論．全ての $s$ に関して上限を取る．a.e. に単調収束する場合は共通の可測零集合上で全関数を0に変えればよい．\proofend
 \st{系}{単関数による計算} 測度空間 $(X,\A,\mu)$ 上の非負可測関数 $f$ に対する 第6回の二進近似 $s_n$ について $\int f\dd\mu=\lim I(s_n)$．したがって上限を直接求めず近似の極限で積分を計算できる．
-\st{定理}{非負積分の加法性} 測度空間 $(X,\A,\mu)$ において，非負可測 $f,g$ と $a,b\ge0$ に対し
+\st{定理}{非負積分の加法性} 測度空間 $(X,\A,\mu)$ において，非負可測関数 $f,g:X\to[0,\infty]$ と $a,b\ge0$ に対し
 \[
  \int(af+bg)\dd\mu=a\int f\dd\mu+b\int g\dd\mu.
 \]
 \proofhead $s_n\uparrow f$，$t_n\uparrow g$ を取ると $as_n+bt_n\uparrow af+bg$．単関数積分の線形性と単調収束を各辺に適用する．\proofend
-\st{系}{正項級数の積分} 測度空間 $(X,\A,\mu)$ 上の非負可測関数列 $f_n$ について $\int\sum_n f_n\dd\mu=\sum_n\int f_n\dd\mu$．特に $A\mapsto\int_A f\dd\mu$ は測度である．
+\st{系}{正項級数の積分} 測度空間 $(X,\A,\mu)$ 上の非負可測関数列 $(f_n:X\to[0,\infty])_{n\ge1}$ について $\int\sum_n f_n\dd\mu=\sum_n\int f_n\dd\mu$．特に $A\mapsto\int_A f\dd\mu$ は測度である．
 \proofhead 有限部分和の積分を加法性で分け，単調収束を用いる．互いに素な $A_n$ に対して $f\ind_{\cup A_n}=\sum_n f\ind_{A_n}$ なので後半が従う．\proofend
-\st{命題}{Markov型評価と零積分} 測度空間 $(X,\A,\mu)$ 上の非負可測関数 $f$ と $t>0$ に対して
+\st{命題}{Markov型評価と零積分} 測度空間 $(X,\A,\mu)$ 上の非負可測関数 $f:X\to[0,\infty]$ と $t>0$ に対して
 \[
  t\mu(\{f\ge t\})\le\int f\dd\mu.
 \]
 特に $\int f\dd\mu=0\Leftrightarrow f=0\ae$．また $\int f\dd\mu<\infty$ なら $f<\infty\ae$．
 \proofhead $t\ind_{\{f\ge t\}}\le f$ を積分する．零積分なら $\{f>0\}=\bigcup_n\{f\ge1/n\}$ は零集合となる．逆向きは零集合上の積分である．$\{f=\infty\}$ の測度は任意の $n$ に対して $n^{-1}\int f\dd\mu$ 以下なので0．\proofend
-\st{定理}{Fatouの補題} 測度空間 $(X,\A,\mu)$ において，非負可測関数列 $f_n$ に対し
+\st{定理}{Fatouの補題} 測度空間 $(X,\A,\mu)$ において，非負可測関数列 $(f_n:X\to[0,\infty])_{n\ge1}$ に対し
 \[
  \int\liminf_n f_n\dd\mu\le\liminf_n\int f_n\dd\mu.
 \]
@@ -51,9 +51,9 @@ $c\uparrow1$ として右辺の極限は $I(s)$ 以上である．$I(s)=\infty$ 
  \int f\dd\mu=\sum_{j\ge1}a_jf(x_j).
 \]
 特に $\delta_x$ に関する積分は $f(x)$ に等しい．
-\st{命題}{減少収束} 測度空間 $(X,\A,\mu)$ において，非負可測関数 $f_n\downarrow f$ かつ $\int f_1\dd\mu<\infty$ なら $\int f_n\dd\mu\downarrow\int f\dd\mu$．
+\st{命題}{減少収束} 測度空間 $(X,\A,\mu)$ において，非負可測関数列 $(f_n:X\to[0,\infty])_{n\ge1}$ と非負可測関数 $f:X\to[0,\infty]$ が $f_n\downarrow f$ かつ $\int f_1\dd\mu<\infty$ なら $\int f_n\dd\mu\downarrow\int f\dd\mu$．
 \proofhead $f_1$ が有限でない零集合上は全て0に置き換える．すると $f_1-f_n\uparrow f_1-f$ なので単調収束を適用できる．非負積分の加法性により $\int(f_1-f_n)=\int f_1-\int f_n$．有限数 $\int f_1$ から引けば結論となる．$\int f_1=\infty$ の場合には数え上げ測度の $\ind_{\{n,n+1,\ldots\}}$ が反例である．\proofend
-\st{命題}{測度の和に関する積分} 可測空間 $(X,\A)$ において，測度列 $\mu_n$ に対して $\mu=\sum_n\mu_n$ とすると非負可測関数 $f$ は $\int f\dd\mu=\sum_n\int f\dd\mu_n$ を満たす．
+\st{命題}{測度の和に関する積分} 可測空間 $(X,\A)$ において，$(X,\A)$ 上の測度列 $(\mu_n)_{n\ge1}$ に対して $\mu=\sum_n\mu_n$ とすると非負可測関数 $f$ は $\int f\dd\mu=\sum_n\int f\dd\mu_n$ を満たす．
 \proofhead 指示関数から非負単関数へは定義と有限和の交換により従う．単調近似 $s_k\uparrow f$ に対し $\sum_n\int s_k\dd\mu_n$ は増大する．任意の有限部分和を取って $k\to\infty$ とすると極限は $\sum_{n\le N}\int f\dd\mu_n$ 以上であり，$N$ を任意にできる．逆向きは各 $s_k\le f$ による．\proofend
 \st{問}{単調収束の逆} 非負関数列の積分が増大し極限関数の積分に一致していても関数列が単調とは限らない．具体例を与えよ．
 \st{問}{局所化} 測度空間 $(X,\A,\mu)$ 上の非負可測関数 $f$ と可測集合列 $A_n$ について，$A_n\uparrow X$ のとき $\int_{A_n}f\dd\mu\uparrow\int_X f\dd\mu$ を示せ．
