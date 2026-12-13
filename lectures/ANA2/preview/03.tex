@@ -1,13 +1,13 @@
 \lecture{外測度とCarathéodoryの定理}
 測度の定義域を先に決める代わりに，まず全ての部分集合に上からの大きさを与え，それを加法的に分割する集合だけを選び出す．
-\st{定義}{外測度} $m^*:\Pp(X)\to[0,\infty]$ が空集合で0，単調，かつ可算劣加法的であるとき外測度という．
-\st{命題}{被覆による構成} $\mathcal E\subset\Pp(X)$ は空集合を含み $w:\mathcal E\to[0,\infty]$，$w(\varnothing)=0$ とする．
+\st{定義}{外測度} 集合 $X$ 上の写像 $m^*:\Pp(X)\to[0,\infty]$ が空集合で0，単調，かつ可算劣加法的であるとき外測度という．
+\st{命題}{被覆による構成} 集合 $X$ 上の集合族 $\mathcal E\subset\Pp(X)$ は空集合を含み $w:\mathcal E\to[0,\infty]$，$w(\varnothing)=0$ とする．
 \[
  m^*(A)=\inf\left\{\sum_{n=1}^\infty w(E_n): E_n\in\mathcal E,\ A\subset\bigcup_nE_n\right\}
 \]
 （候補がなければ $\infty$）は外測度である．また $m^*(E)\le w(E)$ ($E\in\mathcal E$)．
 \proofhead 空集合と単調性は定義から従う．$\sum_km^*(A_k)=\infty$ の場合は劣加法性は自明．有限なら各 $A_k$ を被覆する $E_{kn}$ を $\sum_n w(E_{kn})<m^*(A_k)+\eps 2^{-k}$ となるように選ぶ．二重列を一列に並べて和集合を被覆し，第2回の非負級数の交換を用いれば $m^*(\bigcup A_k)\le\sum_km^*(A_k)+\eps$．$\eps\downarrow0$ とする．最後は $E$ と空集合で被覆する．\proofend
-\st{定義}{Carathéodory可測性} $m^*$ を外測度とする．集合 $A\subset X$ が全ての $T\subset X$ に対し
+\st{定義}{Carathéodory可測性} 集合 $X$ 上の外測度を $m^*$ とする．集合 $A\subset X$ が全ての $T\subset X$ に対し
 \[
  m^*(T)=m^*(T\cap A)+m^*(T\setminus A)
 \]
@@ -29,11 +29,11 @@
 $n$ の上限を取る．$m^*(T\cap A)\le\sum_k m^*(T\cap A_k)$ なので $A$ は可測である．任意の可測集合列は差集合を用いて互いに素な列に置き換えられるから $\mathcal M$ は $\sigma$ 代数．$T=A$ とおけば $m^*(A)\ge\sum_k m^*(A_k)$ となり逆向きは劣加法性である．最後に $m^*(N)=0$ なら任意の $B\subset N$ に対し $m^*(T\cap B)=0$，$m^*(T\setminus B)\le m^*(T)$ なので $B\in\mathcal M$ かつ $m(B)=0$．\proofend
 \st{例題}{外測度の非加法性} $X=\{a,b\}$ において $m^*(\varnothing)=0$，$m^*(A)=1$ ($A\ne\varnothing$) とする．これは外測度だが $\{a\}$ は $T=X$ を試験集合に取ると $1\ne1+1$ なので可測でない．可測集合族は $\{\varnothing,X\}$ である．
 \st{例題}{測度から作った外測度} 可測空間 $(X,\A)$ 上の測度 $\mu$ に対し $\mu^*(T)=\inf\{\mu(A):T\subset A,\ A\in\A\}$ とおく．可測集合での被覆の和は可測であるから，これは可算被覆による外測度と同じである．$E\in\A$ について可測な $A\supset T$ を $E$ と $E^c$ で分けると $\mu(A)\ge\mu^*(T\cap E)+\mu^*(T\setminus E)$．下限を取れば $E$ は $\mu^*$ 可測である．
-\st{命題}{可測包絡} 測度空間 $(X,\A,\mu)$ とその測度から作った外測度 $\mu^*$ に対して，$\mu^*(T)<\infty$ のとき $T\subset A$，$A\in\A$，$\mu(A)=\mu^*(T)$ となる $A$ が存在する．
+\st{命題}{可測包絡} 測度空間 $(X,\A,\mu)$ とその測度から作った外測度 $\mu^*$ に対して，部分集合 $T\subset X$ が $\mu^*(T)<\infty$ のとき $T\subset A$，$A\in\A$，$\mu(A)=\mu^*(T)$ となる $A$ が存在する．
 \proofhead $\mu(A_n)\le\mu^*(T)+1/n$ となる可測な被覆を選び $A=\bigcap_nA_n$ とおく．単調性と外測度の定義から両側評価が成立する．\proofend
 \st{系}{完備化との一致} 測度空間 $(X,\A,\mu)$ において，$\mu$ が $\sigma$ 有限ならば上の $\mu^*$ に関する Carathéodory 可測集合族は $\mu$ の完備化に一致する．
 \proofhead 一方の包含は可測集合と零集合の部分集合が $\mu^*$ 可測であることから従う．有限測度の場合，$T$ が $\mu^*$ 可測なら可測包絡 $A\supset T$ について $\mu(A)=\mu^*(T)+\mu^*(A\setminus T)$．左辺は有限かつ $\mu^*(T)$ に等しいから $\mu^*(A\setminus T)=0$．再び包絡を取り $T$ が完備化に属することを得る．一般の場合は $X$ を有限測度可測集合に可算分割し，各部分にこの議論を適用して和を取る．\proofend
-\st{命題}{外測度の制限と包絡} 外測度 $m^*$ の可測集合 $E$ に対し，任意の $T\subset X$ の外測度は $m^*(T\cap E)+m^*(T\cap E^c)$ に分かれる．特に可測集合列 $E_n$ が $X$ を互いに素に分割するとき
+\st{命題}{外測度の制限と包絡} 集合 $X$ 上の外測度 $m^*$ の可測集合 $E$ に対し，任意の $T\subset X$ の外測度は $m^*(T\cap E)+m^*(T\cap E^c)$ に分かれる．特に可測集合列 $E_n$ が $X$ を互いに素に分割するとき
 \[
  m^*(T)=\sum_n m^*(T\cap E_n)
 \]
