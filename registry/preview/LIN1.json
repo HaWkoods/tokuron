@@ -4,7 +4,7 @@
   "course_title": "線形代数学Ⅰ",
   "semester": 1,
   "source_path": "lectures/LIN1/preview.tex",
-  "source_blob_sha": "a3a3129a495ffee3f76835029a7295d9af7af0ba",
+  "source_blob_sha": "d0d2c655380b9ad13c72ec9720cd284503e73839",
   "base_a4_source_blob_sha": "7c44fb8d7ed9ac1287756389acf0c497f857ab31",
   "previous_ledger_blob_sha": "3b4eeb09457f3b801f5a8cad0aa740e67197e97a",
   "previous_ledger_source_blob_sha": "90735d030c4bfde2056b601942712826f9323e51",
@@ -429,7 +429,7 @@
         "last_line": 63,
         "evidence_last_line": 64
       },
-      "proof_or_solution_tex": "各成分について体の公理を適用すればよい．例えば $(a(x+y))_i=a(x_i+y_i)=ax_i+ay_i$ である．",
+      "proof_or_solution_tex": "$x,y\\in\\F^n$，$a,b\\in\\F$ とする．各成分について体の公理を適用すればよい．例えば $(a(x+y))_i=a(x_i+y_i)=ax_i+ay_i$ である．",
       "explicit_ref_labels": [],
       "explicit_refs": []
     },
@@ -473,7 +473,7 @@
         "last_line": 73,
         "evidence_last_line": 74
       },
-      "proof_or_solution_tex": "$au+bv=(a+3b,2a-b)^t$ だから $b=2a$，$7a=7$．実数体上では $a=1,b=2$ である．",
+      "proof_or_solution_tex": "実数 $a,b$ を未知数とすると $au+bv=(a+3b,2a-b)^t$ だから $b=2a$，$7a=7$．実数体上では $a=1,b=2$ である．",
       "explicit_ref_labels": [],
       "explicit_refs": []
     },
@@ -538,7 +538,7 @@
         "last_line": 77,
         "evidence_last_line": 78
       },
-      "proof_or_solution_tex": "二つの値が一致すると $(s-t)(v-u)=0$．$v-u$ の非零成分に着目すれば $s-t=0$ である．",
+      "proof_or_solution_tex": "$s,t\\in\\F$ に対し $u+s(v-u)=u+t(v-u)$ ならば $(s-t)(v-u)=0$．$v-u$ の非零成分に着目すれば $s-t=0$ である．",
       "explicit_ref_labels": [],
       "explicit_refs": []
     },
@@ -626,7 +626,7 @@
         "last_line": 91,
         "evidence_last_line": 98
       },
-      "proof_or_solution_tex": "$C$ のサイズを $p\\times q$ とすると，\n\\[\\begin{aligned}\n((AB)C)_{ij}&=\\sum_{k=1}^p\\sum_{l=1}^n a_{il}b_{lk}c_{kj}\\\\\n&=\\sum_{l=1}^n a_{il}\\sum_{k=1}^p b_{lk}c_{kj}\\\\\n&=(A(BC))_{ij}.\n\\end{aligned}\\]\n有限和の順序の交換と体の分配律を用いた．他の公式も成分を比較して従う．",
+      "proof_or_solution_tex": "$A=(a_{il})\\in\\mat_{m,n}(\\F)$，$B=(b_{lk})\\in\\mat_{n,p}(\\F)$，$C=(c_{kj})\\in\\mat_{p,q}(\\F)$ とすると，各 $1\\le i\\le m,\\ 1\\le j\\le q$ について，\n\\[\\begin{aligned}\n((AB)C)_{ij}&=\\sum_{k=1}^p\\sum_{l=1}^n a_{il}b_{lk}c_{kj}\\\\\n&=\\sum_{l=1}^n a_{il}\\sum_{k=1}^p b_{lk}c_{kj}\\\\\n&=(A(BC))_{ij}.\n\\end{aligned}\\]\n有限和の順序の交換と体の分配律を用いた．他の公式も成分を比較して従う．",
       "explicit_ref_labels": [],
       "explicit_refs": []
     },
@@ -670,7 +670,7 @@
         "last_line": 100,
         "evidence_last_line": 101
       },
-      "proof_or_solution_tex": "第三式の $(i,j)$ 成分は両辺とも $\\sum_k a_{jk}b_{ki}$ である．他は定義から従う．",
+      "proof_or_solution_tex": "積 $AB$ が定義されるとき $A=(a_{ij}),B=(b_{ij})$ と書く．第三式の $(i,j)$ 成分は両辺とも $\\sum_k a_{jk}b_{ki}$ である．他は定義から従う．",
       "explicit_ref_labels": [],
       "explicit_refs": []
     },
@@ -714,7 +714,7 @@
         "last_line": 103,
         "evidence_last_line": 104
       },
-      "proof_or_solution_tex": "$BA=I_n,AC=I_n$ なら $B=B(AC)=(BA)C=C$．積の公式も左右から掛けて確かめればよい．",
+      "proof_or_solution_tex": "$A,B,C\\in\\mat_{n,n}(\\F)$ が $BA=I_n,AC=I_n$ を満たすなら $B=B(AC)=(BA)C=C$．積の公式も左右から掛けて確かめればよい．",
       "explicit_ref_labels": [],
       "explicit_refs": []
     },
@@ -892,7 +892,7 @@
         "last_line": 129,
         "evidence_last_line": 131
       },
-      "proof_or_solution_tex": "行数 $m$ に関する帰納法による．$m=0$ または全成分が零なら既に階段形である．そうでなければ非零成分を含む最も左の列 $j$ を選ぶ．その列の非零成分を含む行を第一行と交換し，第一行の $j$ 成分を $a\\ne0$ とする．各 $i>1$ について第 $i$ 行から $(a_{ij}/a)$ 倍の第一行を引く．\nこれで第一行より下の行の第 $1$ 列から第 $j$ 列までの成分はすべて零となる．残りの $m-1$ 行に帰納法を適用し，その行のみに行基本変形を施す．零である最初の $j$ 列は零のままであり，残りの非零行の主成分は第 $j$ 列より右にある．第一行の主成分と合わせて全体が階段形となる．",
+      "proof_or_solution_tex": "$A=(a_{ij})\\in\\mat_{m,n}(\\F)$ とし，行数 $m$ に関する帰納法による．$m=0$ または全成分が零なら既に階段形である．そうでなければ非零成分を含む最も左の列 $j$ を選ぶ．その列の非零成分を含む行を第一行と交換し，第一行の $j$ 成分を $a\\ne0$ とする．各 $2\\le i\\le m$ について第 $i$ 行から $(a_{ij}/a)$ 倍の第一行を引く．\nこれで第一行より下の行の第 $1$ 列から第 $j$ 列までの成分はすべて零となる．残りの $m-1$ 行に帰納法を適用し，その行のみに行基本変形を施す．零である最初の $j$ 列は零のままであり，残りの非零行の主成分は第 $j$ 列より右にある．第一行の主成分と合わせて全体が階段形となる．",
       "explicit_ref_labels": [],
       "explicit_refs": []
     },
@@ -917,7 +917,7 @@
         "last_line": 132,
         "evidence_last_line": 137
       },
-      "proof_or_solution_tex": "前半の行は $0=c$ ($c\\ne0$) を表す．そうでなければ，主成分のない列の未知数を任意に固定し，最下段の非零行から上に向かって解く．第 $i$ 非零行の主成分の列番号を $j_i$ とする．$j_1<\\cdots<j_r$ であるから，逆順に\n\\[\nx_{j_i}=\\frac{b_i-\\sum_{k>j_i}a_{ik}x_k}{a_{i j_i}}\n\\]\nと定める際，右辺の未知数はすべて既に定まっている．分母は非零であるから各段で解は存在して一意であり，帰納的に全非零行を満たす唯一の解が得られる．零行の方程式は常に満たされる．命題\\ref{rowsol}により，もとの方程式にも同じ結論が成り立つ．",
+      "proof_or_solution_tex": "前半の行は $c\\in\\F\\setminus\\{0\\}$ に対する $0=c$ を表す．そうでなければ，主成分のない列の未知数を任意に固定し，最下段の非零行から上に向かって解く．階段形の拡大係数行列を $(a_{ij}\\mid b_i)$ と書き，非零行数を $r$，第 $i$ 非零行の主成分の列番号を $j_i$（$1\\le i\\le r$）とする．$j_1<\\cdots<j_r$ であるから，逆順に\n\\[\nx_{j_i}=\\frac{b_i-\\sum_{k>j_i}a_{ik}x_k}{a_{i j_i}}\n\\]\nと定める際，右辺の未知数はすべて既に定まっている．分母は非零であるから各段で解は存在して一意であり，帰納的に全非零行を満たす唯一の解が得られる．零行の方程式は常に満たされる．命題\\ref{rowsol}により，もとの方程式にも同じ結論が成り立つ．",
       "explicit_ref_labels": [
         "rowsol"
       ],
@@ -947,7 +947,7 @@
         "last_line": 140,
         "evidence_last_line": 147
       },
-      "proof_or_solution_tex": "拡大係数行列を変形する．\n\\[\\begin{aligned}\n&\\left(\\begin{array}{rrr|r}1&2&-1&1\\\\2&3&1&4\\\\3&5&0&5\\end{array}\\right)\\\\\n&\\quad\\longrightarrow\\left(\\begin{array}{rrr|r}1&2&-1&1\\\\0&-1&3&2\\\\0&-1&3&2\\end{array}\\right)\\\\\n&\\quad\\longrightarrow\\left(\\begin{array}{rrr|r}1&2&-1&1\\\\0&-1&3&2\\\\0&0&0&0\\end{array}\\right).\n\\end{aligned}\\]\n$z=t$ とおくと $y=3t-2$，$x=5-5t$ である．従って解全体は $(5,-2,0)^t+t(-5,3,1)^t$ ($t\\in\\R$)．",
+      "proof_or_solution_tex": "拡大係数行列を変形する．\n\\[\\begin{aligned}\n&\\left(\\begin{array}{rrr|r}1&2&-1&1\\\\2&3&1&4\\\\3&5&0&5\\end{array}\\right)\\\\\n&\\quad\\longrightarrow\\left(\\begin{array}{rrr|r}1&2&-1&1\\\\0&-1&3&2\\\\0&-1&3&2\\end{array}\\right)\\\\\n&\\quad\\longrightarrow\\left(\\begin{array}{rrr|r}1&2&-1&1\\\\0&-1&3&2\\\\0&0&0&0\\end{array}\\right).\n\\end{aligned}\\]\n自由変数を $z=t\\in\\R$ とおくと $y=3t-2$，$x=5-5t$ である．従って解全体は $(5,-2,0)^t+t(-5,3,1)^t$ ($t\\in\\R$)．",
       "explicit_ref_labels": [],
       "explicit_refs": []
     },
@@ -1116,7 +1116,7 @@
         "last_line": 160,
         "evidence_last_line": 161
       },
-      "proof_or_solution_tex": "行の交換・スカラー倍・他の行の倍の加算は，それぞれ $E$ の行と $A$ の列との積で同じ操作となる．逆操作の基本行列を $F$ とすれば，$I_m$ に二つの操作を順に適用して $FE=EF=I_m$ を得る．",
+      "proof_or_solution_tex": "行の交換・スカラー倍・他の行の倍の加算は，それぞれ $E$ の行と $A$ の列との積で同じ操作となる．逆操作の基本行列を $F\\in\\mat_{m,m}(\\F)$ とすれば，$I_m$ に二つの操作を順に適用して $FE=EF=I_m$ を得る．",
       "explicit_ref_labels": [],
       "explicit_refs": []
     },
@@ -1141,7 +1141,7 @@
         "last_line": 164,
         "evidence_last_line": 172
       },
-      "proof_or_solution_tex": "(1) $\\Rightarrow$ (3)：$Ax=0$ なら $A^{-1}Ax=A^{-1}0=0$ であるから $x=0$．\n(3) $\\Rightarrow$ (2)：定理\\ref{consistent}により斉次方程式の解は自由変数を任意に選ぶことで一意に定まる．もし自由変数が一つでもあれば，その変数を $1$，残りを $0$ とした非零解が得られ，(3) に反する．従って全ての $n$ 列が主成分の列であり，階段形の非零行は $n$ 本である．簡約階段形にすると各主成分は $1$，その列の他の成分は $0$ となるため，行列全体が $I_n$ である．\n(2) $\\Rightarrow$ (1)：行基本変形を順に表す基本行列を $E_1,\\ldots,E_k$ とし，$P=E_k\\cdots E_1$ とおく．命題\\ref{elem}によって $PA=I_n$ であり，各 $E_i$ が可逆なので $P$ も可逆である．従って $A=P^{-1}$ となり，$A$ は可逆である．\n最後に同じ行基本変形を拡大行列 $(A\\mid I_n)$ に施せば\n\\[\nP(A\\mid I_n)=(PA\\mid P)=(I_n\\mid P).\n\\]\n上の議論で $P=A^{-1}$ であるから，右側に求める逆行列が現れる．この計算法では $n$ 個の方程式 $Ax=e_j$ を一度に解いていると理解できる．",
+      "proof_or_solution_tex": "(1) $\\Rightarrow$ (3)：$x\\in\\F^n$ が $Ax=0$ を満たすなら $A^{-1}Ax=A^{-1}0=0$ であるから $x=0$．\n(3) $\\Rightarrow$ (2)：定理\\ref{consistent}により斉次方程式の解は自由変数を任意に選ぶことで一意に定まる．もし自由変数が一つでもあれば，その変数を $1$，残りを $0$ とした非零解が得られ，(3) に反する．従って全ての $n$ 列が主成分の列であり，階段形の非零行は $n$ 本である．簡約階段形にすると各主成分は $1$，その列の他の成分は $0$ となるため，行列全体が $I_n$ である．\n(2) $\\Rightarrow$ (1)：行基本変形を順に表す基本行列を $E_1,\\ldots,E_k$ とし，$P=E_k\\cdots E_1$ とおく．命題\\ref{elem}によって $PA=I_n$ であり，各 $E_i$ が可逆なので $P$ も可逆である．従って $A=P^{-1}$ となり，$A$ は可逆である．\n最後に同じ行基本変形を拡大行列 $(A\\mid I_n)$ に施せば\n\\[\nP(A\\mid I_n)=(PA\\mid P)=(I_n\\mid P).\n\\]\n上の議論で $P=A^{-1}$ であるから，右側に求める逆行列が現れる．この計算法では $n$ 個の方程式 $Ax=e_j$ を一度に解いていると理解できる．",
       "explicit_ref_labels": [
         "consistent",
         "elem"
@@ -1199,7 +1199,7 @@
         "last_line": 182,
         "evidence_last_line": 183
       },
-      "proof_or_solution_tex": "$Bx=0$ なら $x=ABx=0$ だから定理\\ref{inv}より $B$ は可逆．$A=B^{-1}$ となる．",
+      "proof_or_solution_tex": "$x\\in\\F^n$ が $Bx=0$ を満たすなら $x=ABx=0$ だから定理\\ref{inv}より $B$ は可逆．$A=B^{-1}$ となる．",
       "explicit_ref_labels": [
         "inv"
       ],
@@ -1231,7 +1231,7 @@
         "last_line": 184,
         "evidence_last_line": 185
       },
-      "proof_or_solution_tex": "$Ax=b$ なら $A(x-x_0)=0$．逆に $Az=0$ なら $A(x_0+z)=b$．",
+      "proof_or_solution_tex": "$x\\in\\F^n$ が $Ax=b$ を満たすなら $A(x-x_0)=0$．逆に $z\\in\\F^n$ が $Az=0$ を満たすなら $A(x_0+z)=b$．",
       "explicit_ref_labels": [],
       "explicit_refs": []
     },
@@ -1340,7 +1340,7 @@
         "last_line": 200,
         "evidence_last_line": 201
       },
-      "proof_or_solution_tex": "二つの零元があれば $0=0+0'=0'$．二つの逆元 $v,w$ があれば $v=v+(u+w)=(v+u)+w=w$ である．$0u=0u+0u$，$a0=a0+a0$ の両辺からそれぞれ $0u,a0$ を引けば最初の二式を得る．$u+(-1)u=(1-1)u=0$ より第三式．$a\\ne0$ のとき $au=0$ に $a^{-1}$ を作用させると $u=0$．",
+      "proof_or_solution_tex": "二つの零元 $0,0'\\in V$ があれば $0=0+0'=0'$．$u$ の二つの加法逆元 $v,w\\in V$ があれば $v=v+(u+w)=(v+u)+w=w$ である．$0u=0u+0u$，$a0=a0+a0$ の両辺からそれぞれ $0u,a0$ を引けば最初の二式を得る．$u+(-1)u=(1-1)u=0$ より第三式．$a\\ne0$ のとき $au=0$ に $a^{-1}$ を作用させると $u=0$．",
       "explicit_ref_labels": [],
       "explicit_refs": []
     },
@@ -1451,7 +1451,7 @@
         "last_line": 207,
         "evidence_last_line": 208
       },
-      "proof_or_solution_tex": "$A0=0$ であり，$Au=Av=0$ なら $A(au+bv)=aAu+bAv=0$ である．定理\\ref{subtest}による．非斉次方程式の解集合は $b\\ne0$ なら零元を含まないため部分空間ではない．",
+      "proof_or_solution_tex": "$A0=0$ であり，$u,v\\in W$，$a,b\\in\\F$ なら $Au=Av=0$ なので $A(au+bv)=aAu+bAv=0$ である．定理\\ref{subtest}による．非斉次方程式 $Ax=c$ の解集合は $c\\in\\F^m\\setminus\\{0\\}$ なら零元を含まないため部分空間ではない．",
       "explicit_ref_labels": [
         "subtest"
       ],
@@ -1481,7 +1481,7 @@
         "last_line": 209,
         "evidence_last_line": 210
       },
-      "proof_or_solution_tex": "$0^t=0$ であり，$A^t=A,B^t=B$ なら $(aA+bB)^t=aA+bB$．",
+      "proof_or_solution_tex": "$0^t=0$ であり，$A,B\\in W$，$a,b\\in\\F$ なら $(aA+bB)^t=aA+bB$．",
       "explicit_ref_labels": [],
       "explicit_refs": []
     },
@@ -1620,7 +1620,7 @@
         "last_line": 223,
         "evidence_last_line": 224
       },
-      "proof_or_solution_tex": "非自明な関係 $\\sum_i a_iv_i=0$ において $a_j\\ne0$ を選べば $v_j=-\\sum_{i\\ne j}(a_i/a_j)v_i$．逆にそのような表示は非自明な関係を与える．",
+      "proof_or_solution_tex": "係数 $a_1,\\ldots,a_r\\in\\F$ による非自明な関係 $\\sum_i a_iv_i=0$ において $a_j\\ne0$ を選べば $v_j=-\\sum_{i\\ne j}(a_i/a_j)v_i$．逆にそのような表示は非自明な関係を与える．",
       "explicit_ref_labels": [],
       "explicit_refs": []
     },
@@ -1645,7 +1645,7 @@
         "last_line": 225,
         "evidence_last_line": 226
       },
-      "proof_or_solution_tex": "$\\sum a_iv_i+bv=0$ で $b\\ne0$ なら $v$ は先の列の線形結合である．$b=0$ なら独立性からすべての $a_i=0$．逆は命題\\ref{dep}による．",
+      "proof_or_solution_tex": "$a_1,\\ldots,a_r,b\\in\\F$ に対して $\\sum a_iv_i+bv=0$ で $b\\ne0$ なら $v$ は先の列の線形結合である．$b=0$ なら独立性からすべての $a_i=0$．逆は命題\\ref{dep}による．",
       "explicit_ref_labels": [
         "dep"
       ],
@@ -1675,7 +1675,7 @@
         "last_line": 227,
         "evidence_last_line": 228
       },
-      "proof_or_solution_tex": "$v_3=v_1+v_2$ だから線形従属．$av_1+bv_2=(a,a+b,b)^t$ より $\\Span\\{v_1,v_2,v_3\\}=\\{(x,y,z)^t:y=x+z\\}$．$v_1,v_2$ は第一成分と第三成分を比較すれば線形独立である．",
+      "proof_or_solution_tex": "$v_3=v_1+v_2$ だから線形従属．$a,b\\in\\R$ に対して $av_1+bv_2=(a,a+b,b)^t$ より $\\Span\\{v_1,v_2,v_3\\}=\\{(x,y,z)^t:y=x+z\\}$．$v_1,v_2$ は第一成分と第三成分を比較すれば線形独立である．",
       "explicit_ref_labels": [],
       "explicit_refs": []
     },
@@ -1700,7 +1700,7 @@
         "last_line": 232,
         "evidence_last_line": 244
       },
-      "proof_or_solution_tex": "$w_1,\\ldots,w_n$ が生成列であるという仮定から，$v_1$ をそれらの線形結合として表せる．$r=0$ なら主張は自明なので $r>0$ とする．独立性から $v_1\\ne0$ であり，\n\\[\nv_1=\\sum_{i=1}^n a_iw_i\n\\]\nにおいて少なくとも一つの $a_j$ は非零である．この係数で割れば\n\\[\nw_j=a_j^{-1}v_1-\\sum_{i\\ne j}(a_i/a_j)w_i.\n\\]\n従って $w_j$ を $v_1$ に置き換えても，元のすべての $w_i$ が新しい列の生成部分空間に入るので，新しい列も $V$ を生成する．\n一般に $k$ 回の置換が済み，$v_1,\\ldots,v_k$ と残りの $n-k$ 個の $w_i$ で $V$ が生成されているとする．$k<r$ のとき $v_{k+1}$ をこの列の線形結合で表す．残りの $w_i$ の係数が全て零なら $v_{k+1}\\in\\Span\\{v_1,\\ldots,v_k\\}$ となり，$v_i$ の独立性に反する．従って非零係数をもつ残りの $w_i$ が存在し，先と同じ変形によってこれを $v_{k+1}$ に置き換えられる．\nこの操作を $r$ 回行えることから $r\\le n$ が従う．実際，$r>n$ なら $n$ 回の置換の後は $v_1,\\ldots,v_n$ だけで $V$ を生成するので，$v_{n+1}$ の独立性に矛盾する．\nこの補題の核心は，独立な元を一つ追加するたびに生成列から一つの元を除いても生成性を保てることである．",
+      "proof_or_solution_tex": "$w_1,\\ldots,w_n$ が生成列であるという仮定から，$r>0$ の場合，$v_1$ をそれらの線形結合として表せる．$r=0$ なら主張は自明なので $r>0$ とする．独立性から $v_1\\ne0$ であり，\n\\[\nv_1=\\sum_{i=1}^n a_iw_i\n\\]\n（$a_1,\\ldots,a_n\\in\\F$）において少なくとも一つの $a_j$ は非零である．この係数で割れば\n\\[\nw_j=a_j^{-1}v_1-\\sum_{i\\ne j}(a_i/a_j)w_i.\n\\]\n従って $w_j$ を $v_1$ に置き換えても，元のすべての $w_i$ が新しい列の生成部分空間に入るので，新しい列も $V$ を生成する．\n一般に整数 $k$（$0\\le k\\le n$）回の置換が済み，$v_1,\\ldots,v_k$ と残りの $n-k$ 個の $w_i$ で $V$ が生成されているとする．$k<r$ のとき $v_{k+1}$ をこの列の線形結合で表す．残りの $w_i$ の係数が全て零なら $v_{k+1}\\in\\Span\\{v_1,\\ldots,v_k\\}$ となり，$v_i$ の独立性に反する．従って非零係数をもつ残りの $w_i$ が存在し，先と同じ変形によってこれを $v_{k+1}$ に置き換えられる．\nこの操作を $r$ 回行えることから $r\\le n$ が従う．実際，$r>n$ なら $n$ 回の置換の後は $v_1,\\ldots,v_n$ だけで $V$ を生成するので，$v_{n+1}$ の独立性に矛盾する．\nこの補題の核心は，独立な元を一つ追加するたびに生成列から一つの元を除いても生成性を保てることである．",
       "explicit_ref_labels": [],
       "explicit_refs": []
     },
@@ -1813,7 +1813,7 @@
         "last_line": 254,
         "evidence_last_line": 257
       },
-      "proof_or_solution_tex": "$V$ の有限生成列 $w_1,\\ldots,w_n$ を固定し，任意の独立列 $v_1,\\ldots,v_r$ から出発する．もしこの列が $V$ を生成するなら既に基底である．そうでなければ，その生成部分空間に入らない $w_j$ が存在する．実際，全ての $w_j$ が入ればそれらの線形結合も全て入り，$V$ が生成されてしまうからである．\nその $w_j$ を列の末尾に追加すると，系\\ref{addind}により線形独立性を保つ．この操作を生成性が得られるまで繰り返す．定理\\ref{exchange}により任意の独立列の長さは $n$ 以下であるから，$n-r$ 回を超えて追加することはできない．従って有限回で生成性と独立性の両方を満たす基底を得る．\n空の列も線形独立であるので，$r=0$ から始めれば有限基底の存在を得る．この証明では空間の次元が既に定義されているとは仮定せず，有限生成列の長さを停止の根拠にしている．",
+      "proof_or_solution_tex": "$V$ の有限生成列 $w_1,\\ldots,w_n$ を固定し，任意の独立列 $v_1,\\ldots,v_r$ から出発する．もしこの列が $V$ を生成するなら既に基底である．そうでなければ，その生成部分空間に入らない $w_j$（$1\\le j\\le n$）が存在する．実際，全ての $w_j$ が入ればそれらの線形結合も全て入り，$V$ が生成されてしまうからである．\nその $w_j$ を列の末尾に追加すると，系\\ref{addind}により線形独立性を保つ．この操作を生成性が得られるまで繰り返す．定理\\ref{exchange}により任意の独立列の長さは $n$ 以下であるから，$n-r$ 回を超えて追加することはできない．従って有限回で生成性と独立性の両方を満たす基底を得る．\n空の列も線形独立であるので，$r=0$ から始めれば有限基底の存在を得る．この証明では空間の次元が既に定義されているとは仮定せず，有限生成列の長さを停止の根拠にしている．",
       "explicit_ref_labels": [
         "addind",
         "exchange"
@@ -1947,7 +1947,7 @@
         "last_line": 266,
         "evidence_last_line": 269
       },
-      "proof_or_solution_tex": "$x_2=s,x_3=t$ とおくと $x_1=-s-t,x_4=-s$．よって\n\\[(-1,1,0,-1)^t,\\quad (-1,0,1,0)^t\\]\nが生成する．第二，第三成分により独立性も従う．$\\dim W=2$．",
+      "proof_or_solution_tex": "$x_2=s,x_3=t$（$s,t\\in\\R$） とおくと $x_1=-s-t,x_4=-s$．よって\n\\[(-1,1,0,-1)^t,\\quad (-1,0,1,0)^t\\]\nが生成する．第二，第三成分により独立性も従う．$\\dim W=2$．",
       "explicit_ref_labels": [],
       "explicit_refs": []
     },
@@ -2033,7 +2033,7 @@
         "last_line": 278,
         "evidence_last_line": 279
       },
-      "proof_or_solution_tex": "どちらも $0$ を含み線形結合について閉じるので定理\\ref{subtest}による．$U,W$ を含む部分空間はすべての $u+w$ を含む．",
+      "proof_or_solution_tex": "どちらも $0$ を含み線形結合について閉じるので定理\\ref{subtest}による．$U,W$ を含む部分空間はすべての $u+w$（$u\\in U,w\\in W$） を含む．",
       "explicit_ref_labels": [
         "subtest"
       ],
@@ -2065,7 +2065,7 @@
         "last_line": 282,
         "evidence_last_line": 293
       },
-      "proof_or_solution_tex": "$U\\cap W$ は部分空間であり，有限次元なのでその基底を $c_1,\\ldots,c_r$ とできる．定理\\ref{extend}によってそれぞれ $U$ の基底 $(c_i,u_j)$，$W$ の基底 $(c_i,w_k)$ に拡張する．ここで追加する元の個数をそれぞれ $p,q$ とする．列\n\\[\nc_1,\\ldots,c_r,\\quad u_1,\\ldots,u_p,\\quad w_1,\\ldots,w_q\n\\]\nが $U+W$ の基底になることを示す．任意の元 $x\\in U+W$ は $x=u+w$ と書け，$u$ と $w$ を各基底で展開するとこの列の線形結合になるので生成性が従う．\n次に\n\\[\n\\sum_i a_ic_i+\\sum_j b_ju_j+\\sum_k d_kw_k=0\n\\]\nとする．最後の和は $W$ に属する一方，最初の二つの和の負に等しいので $U$ にも属する．従って $U\\cap W$ の基底によって $\\sum_k d_kw_k=\\sum_i h_ic_i$ と表される．これを $W$ の基底の線形関係と見れば，その独立性から全ての $d_k$ と $h_i$ が零である．残る関係は $U$ の基底の線形関係なので全ての $a_i,b_j$ も零である．\n従って上の列は基底であり，$\\dim(U+W)=r+p+q$ である．一方 $\\dim U=r+p$，$\\dim W=r+q$，$\\dim(U\\cap W)=r$ だから所望の式が成立する．共通部分の基底だけは二つの基底の双方に現れるため，その次元を一度引くことになる．",
+      "proof_or_solution_tex": "$U\\cap W$ は部分空間であり，有限次元なのでその基底を $c_1,\\ldots,c_r$ とできる．定理\\ref{extend}によってそれぞれ $U$ の基底 $(c_i,u_j)$，$W$ の基底 $(c_i,w_k)$ に拡張する．ここで追加する元の個数をそれぞれ $p,q$ とする．列\n\\[\nc_1,\\ldots,c_r,\\quad u_1,\\ldots,u_p,\\quad w_1,\\ldots,w_q\n\\]\nが $U+W$ の基底になることを示す．任意の元 $x\\in U+W$ は $x=u+w$（$u\\in U,w\\in W$）と書け，$u$ と $w$ を各基底で展開するとこの列の線形結合になるので生成性が従う．\n次に係数 $a_1,\\ldots,a_r,b_1,\\ldots,b_p,d_1,\\ldots,d_q\\in\\F$ に対して\n\\[\n\\sum_i a_ic_i+\\sum_j b_ju_j+\\sum_k d_kw_k=0\n\\]\nとする．最後の和は $W$ に属する一方，最初の二つの和の負に等しいので $U$ にも属する．従って $U\\cap W$ の基底によって $\\sum_k d_kw_k=\\sum_i h_ic_i$ （$h_1,\\ldots,h_r\\in\\F$）と表される．これを $W$ の基底の線形関係と見れば，その独立性から全ての $d_k$ と $h_i$ が零である．残る関係は $U$ の基底の線形関係なので全ての $a_i,b_j$ も零である．\n従って上の列は基底であり，$\\dim(U+W)=r+p+q$ である．一方 $\\dim U=r+p$，$\\dim W=r+q$，$\\dim(U\\cap W)=r$ だから所望の式が成立する．共通部分の基底だけは二つの基底の双方に現れるため，その次元を一度引くことになる．",
       "explicit_ref_labels": [
         "extend"
       ],
@@ -2118,7 +2118,7 @@
         "last_line": 295,
         "evidence_last_line": 303
       },
-      "proof_or_solution_tex": "$V=U+W$ によって任意の $v\\in V$ は少なくとも一つの分解 $v=u+w$ をもつ．この分解の一意性と共通部分の関係を調べる．\n$U\\cap W=\\{0\\}$ とする．二つの分解 $u+w=u'+w'$ があれば\n\\[\nu-u'=w'-w\n\\]\nである．左辺は $U$，右辺は $W$ の元なので，共通の値は $U\\cap W$ に属し零である．従って $u=u'$，$w=w'$ となる．\n逆にすべての分解が一意であると仮定する．$c\\in U\\cap W$ なら $c\\in U$，$-c\\in W$ であるから $0=0+0=c+(-c)$ という二つの分解がある．一意性から $c=0$．従って $U\\cap W=\\{0\\}$ である．\n直和とは単に二つの部分空間で全体を生成することではなく，各成分を一意に取り出せることである．",
+      "proof_or_solution_tex": "$V=U+W$ によって任意の $v\\in V$ は少なくとも一つの分解 $v=u+w$ をもつ．この分解の一意性と共通部分の関係を調べる．\n$U\\cap W=\\{0\\}$ とする．二つの分解 $u+w=u'+w'$（$u,u'\\in U,\\ w,w'\\in W$） があれば\n\\[\nu-u'=w'-w\n\\]\nである．左辺は $U$，右辺は $W$ の元なので，共通の値は $U\\cap W$ に属し零である．従って $u=u'$，$w=w'$ となる．\n逆にすべての分解が一意であると仮定する．$c\\in U\\cap W$ なら $c\\in U$，$-c\\in W$ であるから $0=0+0=c+(-c)$ という二つの分解がある．一意性から $c=0$．従って $U\\cap W=\\{0\\}$ である．\n直和とは単に二つの部分空間で全体を生成することではなく，各成分を一意に取り出せることである．",
       "explicit_ref_labels": [],
       "explicit_refs": []
     },
@@ -2352,7 +2352,7 @@
         "last_line": 324,
         "evidence_last_line": 325
       },
-      "proof_or_solution_tex": "どちらも零元を含む．$u,v\\in\\ker T$ なら $T(au+bv)=0$，また $T(u),T(v)\\in\\im T$ ならその線形結合は $T(au+bv)$ である．部分空間の判定による．$T(u)=T(v)$ と $T(u-v)=0$ は同値であるから単射性の判定を得る．全射性の判定は定義そのものである．",
+      "proof_or_solution_tex": "どちらも零元を含む．$a,b\\in\\F$ とする．$u,v\\in\\ker T$ なら $T(au+bv)=0$，また $u,v\\in V$ に対して $T(u),T(v)\\in\\im T$ でありその線形結合は $T(au+bv)$ である．部分空間の判定による．$T(u)=T(v)$ と $T(u-v)=0$ は同値であるから単射性の判定を得る．全射性の判定は定義そのものである．",
       "explicit_ref_labels": [],
       "explicit_refs": []
     },
@@ -2375,7 +2375,7 @@
         "last_line": 333,
         "evidence_last_line": 334
       },
-      "proof_or_solution_tex": "$S:W\\to U$ も線形なら $(S\\circ T)(au+bv)=aS(T(u))+bS(T(v))$．和とスカラー倍については線形写像の定義を直接確かめればよい．写像全体に $(f+g)(v)=f(v)+g(v)$，$(af)(v)=af(v)$ を定めると，線形空間の公理は各 $v$ において $W$ の公理から従う．線形写像全体は零写像 $v\\mapsto0$ を含み，和とスカラー倍について閉じるから，部分空間の判定を適用できる．",
+      "proof_or_solution_tex": "$u,v\\in V$，$a,b\\in\\F$ とすると $(S\\circ T)(au+bv)=aS(T(u))+bS(T(v))$．和とスカラー倍については線形写像の定義を直接確かめればよい．写像 $f,g:V\\to W$ 全体に $(f+g)(v)=f(v)+g(v)$，$(af)(v)=af(v)$ を定めると，線形空間の公理は各 $v$ において $W$ の公理から従う．線形写像全体は零写像 $v\\mapsto0$ を含み，和とスカラー倍について閉じるから，部分空間の判定を適用できる．",
       "explicit_ref_labels": [],
       "explicit_refs": []
     },
@@ -2419,7 +2419,7 @@
         "last_line": 336,
         "evidence_last_line": 337
       },
-      "proof_or_solution_tex": "$y=T(u),z=T(v)$ と表すと $T^{-1}(ay+bz)=T^{-1}(T(au+bv))=au+bv$．",
+      "proof_or_solution_tex": "任意の $y,z\\in W$ を $y=T(u),z=T(v)$（$u,v\\in V$）と表すと，任意の $a,b\\in\\F$ に対して $T^{-1}(ay+bz)=T^{-1}(T(au+bv))=au+bv$．",
       "explicit_ref_labels": [],
       "explicit_refs": []
     },
@@ -2444,7 +2444,7 @@
         "last_line": 338,
         "evidence_last_line": 348
       },
-      "proof_or_solution_tex": "定理\\ref{unique}により任意の $v\\in V$ はただ一通り $v=\\sum_i a_iv_i$ と書ける．そこで\n\\[\nT\\left(\\sum_i a_iv_i\\right)=\\sum_i a_iw_i\n\\]\nと定める．係数が一意であるため，これは $v$ の表示に依存しない写像である．$u=\\sum_i b_iv_i$ とすると $cv+du=\\sum_i(ca_i+db_i)v_i$ だから\n\\[\nT(cv+du)=\\sum_i(ca_i+db_i)w_i=cT(v)+dT(u).\n\\]\n従って $T$ は線形である．特に $v=v_j$ の係数は第 $j$ 成分のみ $1$ であるから $T(v_j)=w_j$．逆に同じ条件を満たす線形写像 $S$ は，線形性により $S(v)=\\sum_i a_iS(v_i)=\\sum_i a_iw_i$ となるので $S=T$ である．\nここで基底の生成性は写像の値が全て決まることに，線形独立性はその値が矛盾なく定まることに対応する．",
+      "proof_or_solution_tex": "定理\\ref{unique}により任意の $v\\in V$ はただ一通り $v=\\sum_i a_iv_i$（$a_i\\in\\F$）と書ける．そこで\n\\[\nT\\left(\\sum_i a_iv_i\\right)=\\sum_i a_iw_i\n\\]\nと定める．係数が一意であるため，これは $v$ の表示に依存しない写像である．$u=\\sum_i b_iv_i\\in V$（$b_i\\in\\F$），$c,d\\in\\F$ とすると $cv+du=\\sum_i(ca_i+db_i)v_i$ だから\n\\[\nT(cv+du)=\\sum_i(ca_i+db_i)w_i=cT(v)+dT(u).\n\\]\n従って $T$ は線形である．特に $v=v_j$ の係数は第 $j$ 成分のみ $1$ であるから $T(v_j)=w_j$．逆に同じ条件を満たす線形写像 $S$ は，線形性により $S(v)=\\sum_i a_iS(v_i)=\\sum_i a_iw_i$ となるので $S=T$ である．\nここで基底の生成性は写像の値が全て決まることに，線形独立性はその値が矛盾なく定まることに対応する．",
       "explicit_ref_labels": [
         "unique"
       ],
@@ -2541,7 +2541,7 @@
         "last_line": 359,
         "evidence_last_line": 375
       },
-      "proof_or_solution_tex": "命題\\ref{kerim}により $\\ker T$ は $V$ の部分空間なので有限次元である．その基底を $u_1,\\ldots,u_r$ とし，定理\\ref{extend}によって\n\\[\nu_1,\\ldots,u_r,\\quad v_1,\\ldots,v_s\n\\]\nという $V$ の基底に拡張する．従って $\\dim V=r+s$．$\\ker T$ の方向は $T$ によって消えるので，残りの基底ベクトルの像だけで $\\im T$ の基底が得られることを示す．\n任意の $y\\in\\im T$ はある $x\\in V$ の像である．$x=\\sum_j b_ju_j+\\sum_i a_iv_i$ と表せば\n\\[\ny=T(x)=\\sum_j b_jT(u_j)+\\sum_i a_iT(v_i)\n=\\sum_i a_iT(v_i).\n\\]\nよって $(T(v_i))$ は像を生成する．さらに $\\sum_i a_iT(v_i)=0$ なら線形性から $\\sum_i a_iv_i\\in\\ker T$．従って $\\sum_i a_iv_i=\\sum_j b_ju_j$ となる係数 $b_j$ が存在する．これを移項した関係\n\\[\n\\sum_i a_iv_i-\\sum_j b_ju_j=0\n\\]\nは $V$ の基底の線形関係であり，その独立性からすべての $a_i=0$ である．従って像のベクトル列は独立でもある．これで $\\dim\\im T=s$ が得られ，$\\dim V=\\dim\\ker T+\\dim\\im T$ となる．\nこの証明は，定義域の基底を核の方向とそれ以外の方向に分けることで，線形写像によって失われる次元と残る次元を数えている．",
+      "proof_or_solution_tex": "命題\\ref{kerim}により $\\ker T$ は $V$ の部分空間なので有限次元である．その基底を $u_1,\\ldots,u_r$ とし，定理\\ref{extend}によって\n\\[\nu_1,\\ldots,u_r,\\quad v_1,\\ldots,v_s\n\\]\nという $V$ の基底に拡張する．従って $\\dim V=r+s$．$\\ker T$ の方向は $T$ によって消えるので，残りの基底ベクトルの像だけで $\\im T$ の基底が得られることを示す．\n任意の $y\\in\\im T$ はある $x\\in V$ の像である．$x=\\sum_j b_ju_j+\\sum_i a_iv_i$（$b_j,a_i\\in\\F$）と表せば\n\\[\ny=T(x)=\\sum_j b_jT(u_j)+\\sum_i a_iT(v_i)\n=\\sum_i a_iT(v_i).\n\\]\nよって $(T(v_i))$ は像を生成する．さらに $\\sum_i a_iT(v_i)=0$ なら線形性から $\\sum_i a_iv_i\\in\\ker T$．従って $\\sum_i a_iv_i=\\sum_j b_ju_j$ となる係数 $b_j$ が存在する．これを移項した関係\n\\[\n\\sum_i a_iv_i-\\sum_j b_ju_j=0\n\\]\nは $V$ の基底の線形関係であり，その独立性からすべての $a_i=0$ である．従って像のベクトル列は独立でもある．これで $\\dim\\im T=s$ が得られ，$\\dim V=\\dim\\ker T+\\dim\\im T$ となる．\nこの証明は，定義域の基底を核の方向とそれ以外の方向に分けることで，線形写像によって失われる次元と残る次元を数えている．",
       "explicit_ref_labels": [
         "kerim",
         "extend"
@@ -2641,7 +2641,7 @@
         "last_line": 379,
         "evidence_last_line": 382
       },
-      "proof_or_solution_tex": "行基本変形により $A$ を階段形 $B$ に移し，その非零行数を $r$ とする．命題\\ref{rowsol}により $Ax=0$ と $Bx=0$ の解集合は一致する．定理\\ref{consistent}によれば自由変数が $n-r$ 個あり，それらを任意に与えると解が一意に定まる．自由変数を一つずつ $1$，他を $0$ とした解を $z_1,\\ldots,z_{n-r}$ とする．各 $z_i$ の自由変数成分は標準座標ベクトルだから，これらは独立である．任意の解の自由変数を $t_i$ とすると $\\sum_i t_i z_i$ は同じ自由変数をもつ解であり，一意性から元の解に等しい．従って $(z_i)$ は核の基底であり，$\\dim\\ker T_A=n-r$．次元定理（定理\\ref{ranknull}）より $\\rank A=n-(n-r)=r$ となる．\n次に行ベクトルの生成部分空間を調べる．各行基本変形後の行は変形前の行の線形結合であるから生成部分空間は元のものに含まれる．逆操作も行基本変形なので逆包含も成り立つ．従って行基本変形で行の生成部分空間は変わらない．\n階段形 $B$ の非零行を上から $b_1,\\ldots,b_r$ とし，主成分の列を $j_1<\\cdots<j_r$ とする．もし $\\sum_i c_ib_i=0$ が非自明な関係なら，$c_i\\ne0$ である最小の添字を $i_0$ とする．第 $j_{i_0}$ 成分では，それより下の行は全て零であり，上の行の係数は零だから $c_{i_0}(b_{i_0})_{j_{i_0}}=0$ となる．両因子は非零なので矛盾する．従って非零行は独立であり，行の生成部分空間の次元も $r$ である．",
+      "proof_or_solution_tex": "行基本変形により $A$ を階段形 $B$ に移し，その非零行数を $r$ とする．命題\\ref{rowsol}により $Ax=0$ と $Bx=0$ の解集合は一致する．定理\\ref{consistent}によれば自由変数が $n-r$ 個あり，それらを任意に与えると解が一意に定まる．自由変数を一つずつ $1$，他を $0$ とした解を $z_1,\\ldots,z_{n-r}$ とする．各 $z_i$ の自由変数成分は標準座標ベクトルだから，これらは独立である．任意の解の自由変数を $t_i\\in\\F$（$1\\le i\\le n-r$） とすると $\\sum_i t_i z_i$ は同じ自由変数をもつ解であり，一意性から元の解に等しい．従って $(z_i)$ は核の基底であり，$\\dim\\ker T_A=n-r$．次元定理（定理\\ref{ranknull}）より $\\rank A=n-(n-r)=r$ となる．\n次に行ベクトルの生成部分空間を調べる．各行基本変形後の行は変形前の行の線形結合であるから生成部分空間は元のものに含まれる．逆操作も行基本変形なので逆包含も成り立つ．従って行基本変形で行の生成部分空間は変わらない．\n階段形 $B$ の非零行を上から $b_1,\\ldots,b_r$ とし，主成分の列を $j_1<\\cdots<j_r$ とする．もし $c_1,\\ldots,c_r\\in\\F$ に対する $\\sum_i c_ib_i=0$ が非自明な関係なら，$c_i\\ne0$ である最小の添字を $i_0$ とする．第 $j_{i_0}$ 成分では，それより下の行は全て零であり，上の行の係数は零だから $c_{i_0}(b_{i_0})_{j_{i_0}}=0$ となる．両因子は非零なので矛盾する．従って非零行は独立であり，行の生成部分空間の次元も $r$ である．",
       "explicit_ref_labels": [
         "rowsol",
         "consistent",
@@ -2706,7 +2706,7 @@
         "last_line": 385,
         "evidence_last_line": 386
       },
-      "proof_or_solution_tex": "$Ax=0$ は $x+2y+3z=x+y+z=0$ に等価だから $y=-2z,x=z$．核の基底は $(1,-2,1)^t$ である．次元定理より階数は $2$．第一列と第二列は独立であるから像の基底である．",
+      "proof_or_solution_tex": "未知列ベクトルを $(x,y,z)^t\\in\\R^3$ とすると斉次方程式は $x+2y+3z=x+y+z=0$ に等価だから $y=-2z,x=z$．核の基底は $(1,-2,1)^t$ である．次元定理より階数は $2$．第一列と第二列は独立であるから像の基底である．",
       "explicit_ref_labels": [],
       "explicit_refs": []
     },
@@ -2729,7 +2729,7 @@
         "last_line": 387,
         "evidence_last_line": 388
       },
-      "proof_or_solution_tex": "$v=(v-Pv)+Pv$ と書くと $P(v-Pv)=0$ である．また $w\\in\\ker P\\cap\\im P$ なら $w=Pu$ と書けて $0=Pw=P^2u=w$．直和の定義から結論を得る．",
+      "proof_or_solution_tex": "任意の $v\\in V$ を $v=(v-Pv)+Pv$ と書くと $P(v-Pv)=0$ である．また $w\\in\\ker P\\cap\\im P$ なら $w=Pu$（$u\\in V$）と書けて $0=Pw=P^2u=w$．直和の定義から結論を得る．",
       "explicit_ref_labels": [],
       "explicit_refs": []
     },
@@ -2861,7 +2861,7 @@
         "last_line": 405,
         "evidence_last_line": 406
       },
-      "proof_or_solution_tex": "$v=\\sum_i x_iv_i$ に線形性を適用すると $T(v)=\\sum_j(\\sum_i a_{ji}x_i)w_j$ である．これが第一式．二つの写像に第一式を適用すると積の公式を得る．標準基底の各ベクトルに対する値が等しいため，二つの行列は一致する．",
+      "proof_or_solution_tex": "$\\mathcal B=(v_1,\\ldots,v_n)$，$\\mathcal C=(w_1,\\ldots,w_m)$，$[T]_{\\mathcal C\\leftarrow\\mathcal B}=(a_{ji})$ と書く．任意の $v=\\sum_i x_iv_i\\in V$（$x_i\\in\\F$）に線形性を適用すると $T(v)=\\sum_j(\\sum_i a_{ji}x_i)w_j$ である．これが第一式．二つの写像に第一式を適用すると積の公式を得る．標準基底の各ベクトルに対する値が等しいため，二つの行列は一致する．",
       "explicit_ref_labels": [],
       "explicit_refs": []
     },
@@ -2937,7 +2937,7 @@
         "last_line": 416,
         "evidence_last_line": 427
       },
-      "proof_or_solution_tex": "$P$ は基底 $\\mathcal B'$ での座標を $\\mathcal B$ での座標へ移す行列である．定理\\ref{repr}により $[v]_{\\mathcal B}=P[v]_{\\mathcal B'}$．逆方向の座標変換を $P'=[\\mathrm{id}_V]_{\\mathcal B'\\leftarrow\\mathcal B}$ とすれば，恒等写像の合成の行列表示から $PP'=P'P=I$ である．従って $P$ は可逆で，$P'=P^{-1}$．$Q$ も同様である．\nいま同じベクトル $T(v)$ の座標を二通りに表すと，\n\\[\n[T(v)]_{\\mathcal C}=A[v]_{\\mathcal B}=AP[v]_{\\mathcal B'}\n\\]\nである一方，$[T(v)]_{\\mathcal C}=Q[T(v)]_{\\mathcal C'}$ である．左から $Q^{-1}$ を掛けることで\n\\[\n[T(v)]_{\\mathcal C'}=Q^{-1}AP[v]_{\\mathcal B'}\n\\]\nを得る．これは全ての $v$ について成立し，$[v]_{\\mathcal B'}$ は任意の座標ベクトルを取り得るので，新しい行列表示は $Q^{-1}AP$ である．\n作用素の場合，入力側と出力側で同じ基底を変更するなら $Q=P$ となる．このとき新しい表示は $P^{-1}AP$ である．変化するのは行列による表示であって，作用素そのものは同じである．",
+      "proof_or_solution_tex": "$P$ は基底 $\\mathcal B'$ での座標を $\\mathcal B$ での座標へ移す行列である．定理\\ref{repr}により $[v]_{\\mathcal B}=P[v]_{\\mathcal B'}$．逆方向の座標変換を $P'=[\\mathrm{id}_V]_{\\mathcal B'\\leftarrow\\mathcal B}$ とすれば，恒等写像の合成の行列表示から $PP'=P'P=I_{\\dim V}$ である．従って $P$ は可逆で，$P'=P^{-1}$．$Q$ も同様である．\nいま任意の $v\\in V$ に対し，同じベクトル $T(v)$ の座標を二通りに表すと，\n\\[\n[T(v)]_{\\mathcal C}=A[v]_{\\mathcal B}=AP[v]_{\\mathcal B'}\n\\]\nである一方，$[T(v)]_{\\mathcal C}=Q[T(v)]_{\\mathcal C'}$ である．左から $Q^{-1}$ を掛けることで\n\\[\n[T(v)]_{\\mathcal C'}=Q^{-1}AP[v]_{\\mathcal B'}\n\\]\nを得る．これは全ての $v$ について成立し，$[v]_{\\mathcal B'}$ は任意の座標ベクトルを取り得るので，新しい行列表示は $Q^{-1}AP$ である．\n作用素の場合，入力側と出力側で同じ基底を変更するなら $Q=P$ となる．このとき新しい表示は $P^{-1}AP$ である．変化するのは行列による表示であって，作用素そのものは同じである．",
       "explicit_ref_labels": [
         "repr"
       ],
@@ -3099,7 +3099,7 @@
         "last_line": 445,
         "evidence_last_line": 448
       },
-      "proof_or_solution_tex": "$y=0$ なら自明．$y\\ne0$ とし $t=\\langle x,y\\rangle/\\norm{y}^2$ とおくと\n\\[0\\le\\norm{x-ty}^2=\\norm{x}^2-\\frac{\\langle x,y\\rangle^2}{\\norm{y}^2}.\\]\n両辺を $\\norm{y}^2$ 倍し平方根をとれば不等式を得る．等号成立は $x-ty=0$ と同値である．$y\\ne0$ の下で $x,y$ が線形従属なら $x=cy$ となる $c$ が存在し，内積の線形性から $c=t$ である．逆も明らかなので等号条件が従う．",
+      "proof_or_solution_tex": "$y=0$ なら自明．$y\\ne0$ とし $t=\\langle x,y\\rangle/\\norm{y}^2$ とおくと\n\\[0\\le\\norm{x-ty}^2=\\norm{x}^2-\\frac{\\langle x,y\\rangle^2}{\\norm{y}^2}.\\]\n両辺を $\\norm{y}^2$ 倍し平方根をとれば不等式を得る．等号成立は $x-ty=0$ と同値である．$y\\ne0$ の下で $x,y$ が線形従属なら $x=cy$ となる $c\\in\\R$ が存在し，内積の線形性から $c=t$ である．逆も明らかなので等号条件が従う．",
       "explicit_ref_labels": [],
       "explicit_refs": []
     },
@@ -3149,7 +3149,7 @@
         "last_line": 453,
         "evidence_last_line": 454
       },
-      "proof_or_solution_tex": "各行に定理\\ref{CS}を適用すると $(\\sum_j a_{ij}x_j)^2\\le(\\sum_j a_{ij}^2)\\norm{x}^2$ である．これを $i$ について加え平方根をとる．",
+      "proof_or_solution_tex": "任意の $x\\in\\R^n$ に対し，各行（$1\\le i\\le m$）に定理\\ref{CS}を適用すると $(\\sum_j a_{ij}x_j)^2\\le(\\sum_j a_{ij}^2)\\norm{x}^2$ である．これを $i$ について加え平方根をとる．",
       "explicit_ref_labels": [
         "CS"
       ],
@@ -3200,7 +3200,7 @@
         "last_line": 456,
         "evidence_last_line": 457
       },
-      "proof_or_solution_tex": "$\\sum_i a_iv_i=0$ の両辺と $v_j$ の内積をとると $a_j\\norm{v_j}^2=0$．第二の主張も同じ計算で従う．",
+      "proof_or_solution_tex": "$a_1,\\ldots,a_r\\in\\R$ が $\\sum_i a_iv_i=0$ を満たすとする．この等式の両辺と $v_j$ の内積をとると $a_j\\norm{v_j}^2=0$．第二の主張も同じ計算で従う．",
       "explicit_ref_labels": [],
       "explicit_refs": []
     },
@@ -3225,7 +3225,7 @@
         "last_line": 460,
         "evidence_last_line": 473
       },
-      "proof_or_solution_tex": "帰納的に $k-1$ まで正規直交列が構成され，生成部分空間も一致すると仮定する．$k=1$ の場合，空の和なので $u_1=v_1\\ne0$ となり，規格化して $q_1$ が得られる．\n一般の $k$ で，先行する各 $q_i$ について\n\\[\n\\langle u_k,q_i\\rangle\n=\\langle v_k,q_i\\rangle-\\sum_{j<k}\\langle v_k,q_j\\rangle\\langle q_j,q_i\\rangle\n=0\n\\]\nである．ここでは正規直交性によって $j=i$ の項のみが残ることを用いた．もし $u_k=0$ なら $v_k$ は先行する $q_j$ の線形結合，帰納法の仮定により先行する $v_j$ の線形結合となり，元の列の独立性に反する．よって $\\norm{u_k}>0$ なので $q_k=u_k/\\norm{u_k}$ が定義できる．これを追加しても正規直交性は保たれる．\nさらに $u_k$ の定義式から $q_k$ は $v_1,\\ldots,v_k$ の生成部分空間に属する．逆に\n\\[\nv_k=\\norm{u_k}q_k+\\sum_{j<k}\\langle v_k,q_j\\rangle q_j\n\\]\nなので $v_k$ は $q_1,\\ldots,q_k$ の生成部分空間に属する．帰納法によって先行部分の生成部分空間は同じであるから，第 $k$ 段でも一致する．この操作を $r$ まで行えば主張が従う．",
+      "proof_or_solution_tex": "帰納的に $k-1$ まで正規直交列が構成され，生成部分空間も一致すると仮定する．$k=1$ の場合，空の和なので $u_1=v_1\\ne0$ となり，規格化して $q_1$ が得られる．\n一般の整数 $k$（$2\\le k\\le r$）で，先行する各 $q_i$（$1\\le i<k$） について\n\\[\n\\langle u_k,q_i\\rangle\n=\\langle v_k,q_i\\rangle-\\sum_{j<k}\\langle v_k,q_j\\rangle\\langle q_j,q_i\\rangle\n=0\n\\]\nである．ここでは正規直交性によって $j=i$ の項のみが残ることを用いた．もし $u_k=0$ なら $v_k$ は先行する $q_j$ の線形結合，帰納法の仮定により先行する $v_j$ の線形結合となり，元の列の独立性に反する．よって $\\norm{u_k}>0$ なので $q_k=u_k/\\norm{u_k}$ が定義できる．これを追加しても正規直交性は保たれる．\nさらに $u_k$ の定義式から $q_k$ は $v_1,\\ldots,v_k$ の生成部分空間に属する．逆に\n\\[\nv_k=\\norm{u_k}q_k+\\sum_{j<k}\\langle v_k,q_j\\rangle q_j\n\\]\nなので $v_k$ は $q_1,\\ldots,q_k$ の生成部分空間に属する．帰納法によって先行部分の生成部分空間は同じであるから，第 $k$ 段でも一致する．この操作を $r$ まで行えば主張が従う．",
       "explicit_ref_labels": [],
       "explicit_refs": []
     },
@@ -3273,7 +3273,7 @@
         "last_line": 479,
         "evidence_last_line": 491
       },
-      "proof_or_solution_tex": "$p$ は $U$ の基底の線形結合だから $U$ に属する．正規直交性により，各 $j$ について\n\\[\n\\langle x-p,q_j\\rangle\n=\\langle x,q_j\\rangle-\\sum_i\\langle x,q_i\\rangle\\langle q_i,q_j\\rangle=0.\n\\]\n任意の $u\\in U$ は $q_j$ の線形結合として表されるため，内積の線形性によって $\\langle x-p,u\\rangle=0$ である．従って $x-p$ は $U$ の全ての元と直交する．\n任意の $u\\in U$ に対して $p-u\\in U$ だから，$x-u=(x-p)+(p-u)$ は直交する二項の和となる．内積を展開し交差項が零となることを用いれば\n\\[\n\\norm{x-u}^2=\\norm{x-p}^2+\\norm{p-u}^2.\n\\]\n第二項が非負なので $\\norm{x-p}\\le\\norm{x-u}$．等号となるのは $\\norm{p-u}=0$ の場合，すなわち $p=u$ に限る．\n従って $p$ は $x$ に最も近い $U$ の元として一意に定まる．この特徴づけは基底によらないので，正規直交基底の選び方を変えても $p$ は同じである．",
+      "proof_or_solution_tex": "$p$ は $U$ の基底の線形結合だから $U$ に属する．正規直交性により，各 $1\\le j\\le r$ について\n\\[\n\\langle x-p,q_j\\rangle\n=\\langle x,q_j\\rangle-\\sum_i\\langle x,q_i\\rangle\\langle q_i,q_j\\rangle=0.\n\\]\n任意の $u\\in U$ は $q_j$ の線形結合として表されるため，内積の線形性によって $\\langle x-p,u\\rangle=0$ である．従って $x-p$ は $U$ の全ての元と直交する．\n任意の $u\\in U$ に対して $p-u\\in U$ だから，$x-u=(x-p)+(p-u)$ は直交する二項の和となる．内積を展開し交差項が零となることを用いれば\n\\[\n\\norm{x-u}^2=\\norm{x-p}^2+\\norm{p-u}^2.\n\\]\n第二項が非負なので $\\norm{x-p}\\le\\norm{x-u}$．等号となるのは $\\norm{p-u}=0$ の場合，すなわち $p=u$ に限る．\n従って $p$ は $x$ に最も近い $U$ の元として一意に定まる．この特徴づけは基底によらないので，正規直交基底の選び方を変えても $p$ は同じである．",
       "explicit_ref_labels": [],
       "explicit_refs": []
     },
@@ -3361,7 +3361,7 @@
         "last_line": 500,
         "evidence_last_line": 501
       },
-      "proof_or_solution_tex": "二つの位置に同じベクトル $u+v$ を代入すると零である．二つの変数に関する線形性によって展開し，同じベクトルを含む二項が零となることを用いれば $D(\\ldots,u,\\ldots,v,\\ldots)+D(\\ldots,v,\\ldots,u,\\ldots)=0$ を得る．",
+      "proof_or_solution_tex": "$u,v\\in\\F^n$ とする．二つの位置に同じベクトル $u+v$ を代入すると零である．二つの変数に関する線形性によって展開し，同じベクトルを含む二項が零となることを用いれば $D(\\ldots,u,\\ldots,v,\\ldots)+D(\\ldots,v,\\ldots,u,\\ldots)=0$ を得る．",
       "explicit_ref_labels": [],
       "explicit_refs": []
     },
@@ -3407,7 +3407,7 @@
         "last_line": 504,
         "evidence_last_line": 505
       },
-      "proof_or_solution_tex": "隣接する二項を交換すると，その二項間の転倒の有無だけが変わる（他の項に関する転倒数の総和は不変）．従って符号が反転する．距離 $d$ だけ離れた二項を交換する操作は $2d-1$ 回の隣接交換で実現できるから，一般の交換でも符号が反転する．逆置換については $(i,j)$ が転倒なら $(\\sigma(j),\\sigma(i))$ が $\\sigma^{-1}$ の転倒であり，この対応は全単射である．",
+      "proof_or_solution_tex": "隣接する二項を交換すると，その二項間の転倒の有無だけが変わる（他の項に関する転倒数の総和は不変）．従って符号が反転する．位置の差が正整数 $d$ である二項を交換する操作は $2d-1$ 回の隣接交換で実現できるから，一般の交換でも符号が反転する．逆置換については $(i,j)$ が転倒なら $(\\sigma(j),\\sigma(i))$ が $\\sigma^{-1}$ の転倒であり，この対応は全単射である．",
       "explicit_ref_labels": [],
       "explicit_refs": []
     },
@@ -3432,7 +3432,7 @@
         "last_line": 508,
         "evidence_last_line": 513
       },
-      "proof_or_solution_tex": "まず一意性を示す．各列を $a_j=\\sum_i a_{ij}e_i$ と表して多重線形性を用いると，\n\\[D(a_1,\\ldots,a_n)=\\sum_{i_1,\\ldots,i_n=1}^n a_{i_1,1}\\cdots a_{i_n,n}D(e_{i_1},\\ldots,e_{i_n}).\\]\n添字が重複する項は交代性により零である．重複しない場合は $i_j=\\sigma(j)$ と書ける．隣接する逆順の二項を交換して転倒を一つずつ減らすと，$N(\\sigma)$ 回の交換で $(1,\\ldots,n)$ となる．命題\\ref{altswap}により $D(e_{\\sigma(1)},\\ldots,e_{\\sigma(n)})=\\operatorname{sgn}(\\sigma)$ である．従って表示式以外の値はとれない．\n\n逆に表示式で $D$ を定める．各項が各列の成分をちょうど一つずつ含むから多重線形である．第 $p$ 列と第 $q$ 列が一致する場合，置換 $\\sigma$ の第 $p,q$ 成分を交換した置換を対応させると，積の値は等しく符号が逆になる．この対応により項が対となって打ち消し合うので $D=0$．従って交代的である．単位行列では恒等置換の項のみが $1$ であり，他は零である．",
+      "proof_or_solution_tex": "まず一意性を示す．各列を $a_j=\\sum_i a_{ij}e_i$ と表して多重線形性を用いると，\n\\[D(a_1,\\ldots,a_n)=\\sum_{i_1,\\ldots,i_n=1}^n a_{i_1,1}\\cdots a_{i_n,n}D(e_{i_1},\\ldots,e_{i_n}).\\]\n添字が重複する項は交代性により零である．重複しない場合は $i_j=\\sigma(j)$ と書ける．隣接する逆順の二項を交換して転倒を一つずつ減らすと，$N(\\sigma)$ 回の交換で $(1,\\ldots,n)$ となる．命題\\ref{altswap}により $D(e_{\\sigma(1)},\\ldots,e_{\\sigma(n)})=\\operatorname{sgn}(\\sigma)$ である．従って表示式以外の値はとれない．\n\n逆に表示式で $D$ を定める．各項が各列の成分をちょうど一つずつ含むから多重線形である．異なる列番号 $p,q\\in\\{1,\\ldots,n\\}$ に対して第 $p$ 列と第 $q$ 列が一致する場合，置換 $\\sigma$ の第 $p,q$ 成分を交換した置換を対応させると，積の値は等しく符号が逆になる．この対応により項が対となって打ち消し合うので $D=0$．従って交代的である．単位行列では恒等置換の項のみが $1$ であり，他は零である．",
       "explicit_ref_labels": [
         "altswap"
       ],
@@ -3517,7 +3517,7 @@
         "last_line": 524,
         "evidence_last_line": 525
       },
-      "proof_or_solution_tex": "上三角行列で $\\sigma$ の項が非零なら $\\sigma(j)\\le j$ がすべての $j$ で成り立つ．置換なので $\\sum_j\\sigma(j)=\\sum_jj$ であり，従ってすべて等号となる．下三角行列では不等号が逆になるだけである．",
+      "proof_or_solution_tex": "上三角行列で置換 $\\sigma\\in S_n$ の項が非零なら $\\sigma(j)\\le j$ がすべての $j$ で成り立つ．置換なので $\\sum_j\\sigma(j)=\\sum_jj$ であり，従ってすべて等号となる．下三角行列では不等号が逆になるだけである．",
       "explicit_ref_labels": [],
       "explicit_refs": []
     },
@@ -3584,7 +3584,7 @@
         "last_line": 535,
         "evidence_last_line": 546
       },
-      "proof_or_solution_tex": "$A$ を固定する．$B$ の列を $b_1,\\ldots,b_n$ とすれば $AB$ の列は $Ab_1,\\ldots,Ab_n$ である．ここで $B$ の各列を変数とする写像\n\\[\nD_A(b_1,\\ldots,b_n)=\\det(Ab_1,\\ldots,Ab_n)\n\\]\nを考える．線形写像 $b\\mapsto Ab$ と行列式の各列についての線形性を合成しているため $D_A$ は多重線形である．また二つの $b_i$ が一致すれば対応する $Ab_i$ も一致し，行列式の交代性から値は零となる．よって $D_A$ は交代多重線形形式である．\n標準基底について $D_A(e_1,\\ldots,e_n)=\\det(Ae_1,\\ldots,Ae_n)=\\det A$ である．系\\ref{allalt}を $D_A$ に適用すると\n\\[\n\\det(AB)=D_A(b_1,\\ldots,b_n)\n=D_A(e_1,\\ldots,e_n)\\det B=\\det A\\det B.\n\\]\nこの証明では二つの行列式の和を直接展開する代わりに，交代多重線形形式が標準基底上の値一つで決まることを利用している．",
+      "proof_or_solution_tex": "$A$ を固定する．$B$ の列を $b_1,\\ldots,b_n$ とすれば $AB$ の列は $Ab_1,\\ldots,Ab_n$ である．ここで $B$ の各列を変数とする写像 $D_A:(\\F^n)^n\\to\\F$\n\\[\nD_A(b_1,\\ldots,b_n)=\\det(Ab_1,\\ldots,Ab_n)\n\\]\nを考える．線形写像 $b\\mapsto Ab$ と行列式の各列についての線形性を合成しているため $D_A$ は多重線形である．また二つの $b_i$ が一致すれば対応する $Ab_i$ も一致し，行列式の交代性から値は零となる．よって $D_A$ は交代多重線形形式である．\n標準基底について $D_A(e_1,\\ldots,e_n)=\\det(Ae_1,\\ldots,Ae_n)=\\det A$ である．系\\ref{allalt}を $D_A$ に適用すると\n\\[\n\\det(AB)=D_A(b_1,\\ldots,b_n)\n=D_A(e_1,\\ldots,e_n)\\det B=\\det A\\det B.\n\\]\nこの証明では二つの行列式の和を直接展開する代わりに，交代多重線形形式が標準基底上の値一つで決まることを利用している．",
       "explicit_ref_labels": [
         "allalt"
       ],
@@ -3616,7 +3616,7 @@
         "last_line": 547,
         "evidence_last_line": 548
       },
-      "proof_or_solution_tex": "定理\\ref{detexist}の公式において $\\det A^t=\\sum_{\\sigma}\\operatorname{sgn}(\\sigma)\\prod_j a_{j,\\sigma(j)}$．積の添字を $i=\\sigma(j)$ に取り替えれば $\\prod_i a_{\\sigma^{-1}(i),i}$ となり，命題\\ref{sign}によって $\\det A$ に等しい．",
+      "proof_or_solution_tex": "$A=(a_{ij})\\in\\mat_{n,n}(\\F)$ と書く．定理\\ref{detexist}の公式において $\\det A^t=\\sum_{\\sigma}\\operatorname{sgn}(\\sigma)\\prod_j a_{j,\\sigma(j)}$．積の添字を $i=\\sigma(j)$ に取り替えれば $\\prod_i a_{\\sigma^{-1}(i),i}$ となり，命題\\ref{sign}によって $\\det A$ に等しい．",
       "explicit_ref_labels": [
         "detexist",
         "sign"
@@ -3773,7 +3773,7 @@
         "last_line": 572,
         "evidence_last_line": 579
       },
-      "proof_or_solution_tex": "$\\operatorname{adj}(A)$ の定義において余因子行列を転置しているので，$A\\operatorname{adj}(A)$ の $(i,j)$ 成分は $\\sum_k a_{ik}C_{jk}$ である．$i=j$ ならこれは第 $j$ 行についての余因子展開（定理\\ref{cofactor}）だから $\\det A$ である．\n$i\\ne j$ の場合，$A$ の第 $j$ 行だけを第 $i$ 行と同じものに取り替えた行列を $B$ とする．第 $j$ 行を除いて作る小行列は取り替え前後で変化しないので，$B$ の第 $j$ 行の余因子は $A$ の $C_{jk}$ に等しい．従って\n\\[\n\\det B=\\sum_k a_{ik}C_{jk}.\n\\]\nところが $B$ の第 $i,j$ 行は一致しており，行についての交代性から $\\det B=0$ である．従って非対角成分は零であり $A\\operatorname{adj}(A)=(\\det A)I_n$ を得る．\n逆順の積については $(i,j)$ 成分が $\\sum_k C_{ki}a_{kj}$ であることを用いる．$i=j$ なら第 $i$ 列の余因子展開，$i\\ne j$ なら第 $i$ 列を第 $j$ 列で置き換えた行列の展開となるため，同じ理由で $\\operatorname{adj}(A)A=(\\det A)I_n$ である．$\\det A\\ne0$ なら両等式を $\\det A$ で割ると両側逆行列の定義を満たすので，最後の公式が従う．",
+      "proof_or_solution_tex": "$\\operatorname{adj}(A)$ の定義において余因子行列を転置しているので，$A\\operatorname{adj}(A)$ の $(i,j)$ 成分（$1\\le i,j\\le n$）は $\\sum_k a_{ik}C_{jk}$ である．$i=j$ ならこれは第 $j$ 行についての余因子展開（定理\\ref{cofactor}）だから $\\det A$ である．\n$i\\ne j$ の場合，$A$ の第 $j$ 行だけを第 $i$ 行と同じものに取り替えた行列を $B$ とする．第 $j$ 行を除いて作る小行列は取り替え前後で変化しないので，$B$ の第 $j$ 行の余因子は $A$ の $C_{jk}$ に等しい．従って\n\\[\n\\det B=\\sum_k a_{ik}C_{jk}.\n\\]\nところが $B$ の第 $i,j$ 行は一致しており，行についての交代性から $\\det B=0$ である．従って非対角成分は零であり $A\\operatorname{adj}(A)=(\\det A)I_n$ を得る．\n逆順の積については $(i,j)$ 成分が $\\sum_k C_{ki}a_{kj}$ であることを用いる．$i=j$ なら第 $i$ 列の余因子展開，$i\\ne j$ なら第 $i$ 列を第 $j$ 列で置き換えた行列の展開となるため，同じ理由で $\\operatorname{adj}(A)A=(\\det A)I_n$ である．$\\det A\\ne0$ なら両等式を $\\det A$ で割ると両側逆行列の定義を満たすので，最後の公式が従う．",
       "explicit_ref_labels": [
         "cofactor"
       ],
@@ -3847,7 +3847,7 @@
         "last_line": 588,
         "evidence_last_line": 589
       },
-      "proof_or_solution_tex": "$b=\\sum_i x_i a_i$ を分子に代入し多重線形性で展開する．$i\\ne j$ の項は同じ列が二つあるので零，$i=j$ の項は $x_j\\det A$ である．定理\\ref{detinv}より $\\det A\\ne0$ なので割ればよい．",
+      "proof_or_solution_tex": "一意な解 $x=(x_1,\\ldots,x_n)^t\\in\\F^n$ に対する $b=\\sum_i x_i a_i$ を分子に代入し多重線形性で展開する．$i\\ne j$ の項は同じ列が二つあるので零，$i=j$ の項は $x_j\\det A$ である．定理\\ref{detinv}より $\\det A\\ne0$ なので割ればよい．",
       "explicit_ref_labels": [
         "detinv"
       ],
@@ -3923,7 +3923,7 @@
         "last_line": 593,
         "evidence_last_line": 596
       },
-      "proof_or_solution_tex": "ある $k$ 次小行列式が非零とする．これは $k$ 本の列と $k$ 本の行を選んで得た正方行列が可逆であることを意味する（定理\\ref{detinv}）．選ばれた元の $k$ 本の列を $a_{j_1},\\ldots,a_{j_k}$ とすると，それらの線形関係 $\\sum_\\ell c_\\ell a_{j_\\ell}=0$ は選んだ行だけに制限しても成立する．その部分行列の可逆性から係数は全て零となる．従って元の列も独立であり，$\\rank A=\\dim\\im T_A$ だから $k\\le\\rank A$ である．\n逆に $r=\\rank A>0$ とする．$A$ の列は $\\im T_A$ を生成しているので，その中から基底となる $r$ 本を選べる．それらを並べた $m\\times r$ 行列を $B$ とおくと $\\rank B=r$ である．行階数と列階数の一致（命題\\ref{rowrank}）により，$B$ の行が生成する空間の次元も $r$ である．従ってその行から独立な $r$ 本を選べる．これによって得る $r$ 次正方部分行列 $C$ の行階数は $r$，従って列階数も $r$ である．次元定理と可逆性の判定により $C$ は可逆で，$\\det C\\ne0$ である．\n以上から非零小行列式の次数は全て $r$ 以下であり，次数 $r$ の非零小行列式が存在する．$\\rank A=0$ なら全ての列が零なので，正次数の非零小行列式は存在せず，定めた約束と一致する．",
+      "proof_or_solution_tex": "ある正整数 $k$ に対する $k$ 次小行列式が非零とする．これは $k$ 本の列と $k$ 本の行を選んで得た正方行列が可逆であることを意味する（定理\\ref{detinv}）．選ばれた元の $k$ 本の列を $a_{j_1},\\ldots,a_{j_k}$ とすると，係数 $c_1,\\ldots,c_k\\in\\F$ によるそれらの線形関係 $\\sum_\\ell c_\\ell a_{j_\\ell}=0$ は選んだ行だけに制限しても成立する．その部分行列の可逆性から係数は全て零となる．従って元の列も独立であり，$\\rank A=\\dim\\im T_A$ だから $k\\le\\rank A$ である．\n逆に $r=\\rank A>0$ とする．$A$ の列は $\\im T_A$ を生成しているので，その中から基底となる $r$ 本を選べる．それらを並べた $m\\times r$ 行列を $B$ とおくと $\\rank B=r$ である．行階数と列階数の一致（命題\\ref{rowrank}）により，$B$ の行が生成する空間の次元も $r$ である．従ってその行から独立な $r$ 本を選べる．これによって得る $r$ 次正方部分行列 $C$ の行階数は $r$，従って列階数も $r$ である．次元定理と可逆性の判定により $C$ は可逆で，$\\det C\\ne0$ である．\n以上から非零小行列式の次数は全て $r$ 以下であり，次数 $r$ の非零小行列式が存在する．$\\rank A=0$ なら全ての列が零なので，正次数の非零小行列式は存在せず，定めた約束と一致する．",
       "explicit_ref_labels": [
         "detinv",
         "rowrank"
@@ -3990,7 +3990,7 @@
         "last_line": 603,
         "evidence_last_line": 608
       },
-      "proof_or_solution_tex": "列が従属なら体積は定義により零，行列式も定理\\ref{detinv}によって零である．独立な場合は定理\\ref{gs}により $v_i$ から直交化した $u_i$ および正規直交列 $q_i=u_i/\\norm{u_i}$ を得る．第 $i$ 辺の先行する辺の生成部分空間に対する高さは $\\norm{u_i}$ なので，底面と高さの規則を繰り返すと体積は $\\prod_i\\norm{u_i}$ となる．\n\n$Q=(q_1,\\ldots,q_n)$ とすると $Q^tQ=I_n$ であり，積公式と転置の公式から $(\\det Q)^2=1$，すなわち $|\\det Q|=1$．各 $v_i$ の $q_j$ に関する座標を列とした行列を $R$ とすると $A=QR$ であり，$R$ は上三角で対角成分は $\\norm{u_i}$ である．よって\n\\[|\\det A|=|\\det Q||\\det R|=\\prod_{i=1}^n\\norm{u_i}\\]\nが成り立つ．",
+      "proof_or_solution_tex": "列が従属なら体積は定義により零，行列式も定理\\ref{detinv}によって零である．独立な場合は定理\\ref{gs}により $v_i$ から直交化した $u_i$ および正規直交列 $q_i=u_i/\\norm{u_i}$ を得る．第 $i$ 辺の先行する辺の生成部分空間に対する高さは $\\norm{u_i}$ なので，底面と高さの規則を繰り返すと体積は $\\prod_i\\norm{u_i}$ となる．\n\n$Q=(q_1,\\ldots,q_n)\\in\\mat_{n,n}(\\R)$ とすると $Q^tQ=I_n$ であり，積公式と転置の公式から $(\\det Q)^2=1$，すなわち $|\\det Q|=1$．各 $v_i$ の $q_j$ に関する座標を列とした行列を $R$ とすると $A=QR$ であり，$R$ は上三角で対角成分は $\\norm{u_i}$ である．よって\n\\[|\\det A|=|\\det Q||\\det R|=\\prod_{i=1}^n\\norm{u_i}\\]\nが成り立つ．",
       "explicit_ref_labels": [
         "detinv",
         "gs"
@@ -4025,7 +4025,7 @@
         "last_line": 615,
         "evidence_last_line": 616
       },
-      "proof_or_solution_tex": "辺を並べた行列を $B$ とすれば変換後の辺の行列は $AB$ であり，定理\\ref{vol}と積公式より $|\\det(AB)|=|\\det A||\\det B|$．",
+      "proof_or_solution_tex": "辺を並べた行列を $B=(v_1,\\ldots,v_n)\\in\\mat_{n,n}(\\R)$ とすれば変換後の辺の行列は $AB$ であり，定理\\ref{vol}と積公式より $|\\det(AB)|=|\\det A||\\det B|$．",
       "explicit_ref_labels": [
         "vol"
       ],
@@ -5400,7 +5400,61 @@
       "LIN1-A4-Q-15.10"
     ],
     "skipped": [],
-    "proof_review": "pending",
-    "pdf_status": "pending; previous published PDF retained"
+    "proof_review": "first pass of numbered proof and solution text in lectures 1–15 completed; independent review pending",
+    "pdf_status": "pending; previous published PDF retained",
+    "proof_edited_ids": [
+      "LIN1-A4-P-1.6",
+      "LIN1-A4-W-1.8",
+      "LIN1-A4-P-1.11",
+      "LIN1-A4-T-2.4",
+      "LIN1-A4-P-2.6",
+      "LIN1-A4-P-2.8",
+      "LIN1-A4-T-3.5",
+      "LIN1-A4-T-3.6",
+      "LIN1-A4-W-3.7",
+      "LIN1-A4-P-4.4",
+      "LIN1-A4-T-4.5",
+      "LIN1-A4-C-4.7",
+      "LIN1-A4-P-4.8",
+      "LIN1-A4-P-5.2",
+      "LIN1-A4-W-5.7",
+      "LIN1-A4-W-5.8",
+      "LIN1-A4-P-6.4",
+      "LIN1-A4-C-6.5",
+      "LIN1-A4-W-6.6",
+      "LIN1-A4-T-6.7",
+      "LIN1-A4-T-7.3",
+      "LIN1-A4-W-7.8",
+      "LIN1-A4-P-8.2",
+      "LIN1-A4-T-8.3",
+      "LIN1-A4-T-8.5",
+      "LIN1-A4-P-9.5",
+      "LIN1-A4-P-9.6",
+      "LIN1-A4-P-9.8",
+      "LIN1-A4-T-9.9",
+      "LIN1-A4-T-10.1",
+      "LIN1-A4-P-10.4",
+      "LIN1-A4-W-10.6",
+      "LIN1-A4-W-10.7",
+      "LIN1-A4-T-11.4",
+      "LIN1-A4-T-11.7",
+      "LIN1-A4-T-12.3",
+      "LIN1-A4-C-12.5",
+      "LIN1-A4-P-12.7",
+      "LIN1-A4-T-12.8",
+      "LIN1-A4-P-12.10",
+      "LIN1-A4-P-13.2",
+      "LIN1-A4-P-13.4",
+      "LIN1-A4-T-13.5",
+      "LIN1-A4-P-13.8",
+      "LIN1-A4-T-14.1",
+      "LIN1-A4-P-14.2",
+      "LIN1-A4-T-14.7",
+      "LIN1-A4-T-15.1",
+      "LIN1-A4-T-15.4",
+      "LIN1-A4-T-15.6",
+      "LIN1-A4-C-15.7"
+    ],
+    "proof_revision_commit": "def1fa68b0f826defd7375302ab53fadf3291191"
   }
 }
