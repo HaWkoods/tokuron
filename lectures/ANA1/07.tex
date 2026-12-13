@@ -8,7 +8,7 @@ L=\limsup_{n\to\infty}|a_n|^{1/n},\qquad R=1/L
 とおく．$L=0$ なら $R=\infty$，$L=\infty$ なら $R=0$ と約束し，$R$ を収束半径という．
 \end{df}
 \begin{thm}[Cauchy--Hadamardの公式]\label{radius}
-冪級数は $|z-a|<R$ で絶対収束し，$|z-a|>R$ で発散する．任意の $0\le r<R$ に対し閉円板 $|z-a|\le r$ 上で一様収束する．
+複素数列 $(a_n)_{n\ge0}$ と中心 $a\in\C$ をもつ冪級数 $\sum_{n\ge0}a_n(z-a)^n$ の収束半径を $R$ とする．この冪級数は $|z-a|<R$ で絶対収束し，$|z-a|>R$ で発散する．任意の $0\le r<R$ に対し閉円板 $|z-a|\le r$ 上で一様収束する．
 \end{thm}
 \begin{proof}
 $z=a$ では定数項以外0である（$R=0$ の場合にも中心では収束する）．$|z-a|>0$ について根判定法（微分積分学 II：比判定法と根判定法）に現れる上極限は $L|z-a|$ である（$L=0,\infty$ の場合も $|z-a|>0$ なのでこの積は定まる）．これが1未満か1より大きいかに応じて絶対収束または発散する．$0<r<R$ なら $\sum |a_n|r^n$ が収束するので，$|z-a|\le r$ 上で $|a_n(z-a)^n|\le|a_n|r^n$ にM判定法を適用できる．$r=0$ の場合は明らかである．
@@ -19,14 +19,14 @@ $\sum z^n$，$\sum_{n\ge1}z^n/n$，$\sum_{n\ge1}z^n/n^2$ は全て収束半径1�
 第1は $|z|=1$ で一般項が0へ収束しない．第2は $z=1$ で発散し $z=-1$ で交代級数として収束する．第3は境界円全体で絶対収束する．従って収束半径だけでは境界の収束は分からない．
 \end{ex}
 \begin{pr}[収束点からの半径評価]\label{radiuspoint}
-$\sum a_n(z-a)^n$ が $z_0\ne a$ で収束するなら，$R\ge |z_0-a|$ である．
+収束半径 $R$ の冪級数 $\sum_{n\ge0}a_n(z-a)^n$（$a_n,a\in\C$）が $z_0\in\C\setminus\{a\}$ で収束するなら，$R\ge |z_0-a|$ である．
 \end{pr}
 \begin{proof}
 一般項は有界なのである $M$ に対し $|a_n||z_0-a|^n\le M$ となる．$r<|z_0-a|$ のとき
 $|a_n|r^n\le M(r/|z_0-a|)^n$ だから絶対収束する．定理\ref{radius}の発散側から半径の下界を得る．
 \end{proof}
 \begin{thm}[Abelの極限定理]\label{abel}
-$\sum_{n=0}^\infty a_n$ が複素数級数として収束し，和を $S$ とする．このとき $\sum a_nt^n$ は $0\le t\le1$ で一様収束し，
+複素数列 $(a_n)_{n\ge0}$ の級数 $\sum_{n=0}^\infty a_n$ が複素数級数として収束し，和を $S$ とする．このとき $\sum a_nt^n$ は $0\le t\le1$ で一様収束し，
 \[
 \lim_{t\uparrow1}\sum_{n=0}^\infty a_nt^n=S.
 \]
@@ -62,7 +62,7 @@ $\sum_{n=1}^\infty 3^nz^{2n}$，$\sum_{n=1}^\infty z^{n!}$ の収束半径を求
 いずれも零係数が無限個存在するため，係数の比の極限ではなく上極限による判定が自然である．
 \end{sol}
 \begin{worked}[冪級数の一様収束の定量評価]
-$\sum a_nz^n$ が $z=s>0$ で収束するとする．$0<r<s$ に対し閉円板 $|z|\le r$ 上で次数 $N$ の打切り誤差を評価せよ．
+複素係数の冪級数 $\sum_{n\ge0}a_nz^n$ が $z=s>0$ で収束するとする．$0<r<s$ に対し閉円板 $|z|\le r$ 上で次数 $N$ の打切り誤差を評価せよ．
 \end{worked}
 \begin{sol}
 一般項 $a_ns^n$ は有界であるから $M=\sup_n|a_n|s^n<\infty$．
