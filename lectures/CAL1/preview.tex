@@ -239,15 +239,15 @@ s_{2n}-s_n=\sum_{k=n+1}^{2n}\frac1k\ge n\frac1{2n}=\frac12.
 \begin{defn}[近傍・集積点] $a\in\R$，$r>0$ に対して $(a-r,a+r)$ を $a$ の半径 $r$ の近傍，そこから $a$ を除いた集合を除点近傍という．集合 $D\subset\R$ の集積点とは，任意の $r>0$ に対し $0<|x-a|<r$ となる $x\in D$ が存在する点 $a$ をいう．$a\in D$ は要求しない．\end{defn}
 \begin{defn}$D\subset\R$，$a,L\in\R$ とし，$f:D\to\R$ とする．$\lim_{x\to a,\ x\in D\setminus\{a\}}f(x)=L$ とは，任意の $\varepsilon>0$ に対し $\delta>0$ が存在し，$x\in D$, $0<|x-a|<\delta$ なら $|f(x)-L|<\varepsilon$ となることである．\end{defn}
 \begin{thm}集合 $D\subset\R$，関数 $f:D\to\R$，実数 $a,L$ に対して，$\lim_{x\to a,\,x\in D\setminus\{a\}}f(x)=L$ であることは，$D\setminus\{a\}$ の任意の点列 $u_n\to a$ に対し $f(u_n)\to L$ となることと同値である．\end{thm}
-\begin{proof}まず関数の極限条件を仮定する．$u_n\in D\setminus\{a\}$ かつ $u_n\to a$ とする．任意の $\varepsilon>0$ に対し，極限条件から対応する $\delta>0$ を選ぶ．数列の収束よりある $N$ が存在し，$n\ge N$ なら $0<|u_n-a|<\delta$ である．従って $|f(u_n)-L|<\varepsilon$ となり $f(u_n)\to L$ を得る．
+\begin{proof}まず関数の極限条件を仮定する．$D\setminus\{a\}$ 内の数列 $(u_n)$ が $u_n\to a$ を満たすとする．任意の正の実数 $\varepsilon$ に対し，極限条件から対応する正の実数 $\delta$ を選ぶ．数列の収束よりある自然数 $N$ が存在し，$n\ge N$ なら $0<|u_n-a|<\delta$ である．従って $|f(u_n)-L|<\varepsilon$ となり $f(u_n)\to L$ を得る．
 
-逆に関数の極限条件が成立しないと仮定する．定義の量化を否定すると，ある $\varepsilon_0>0$ が存在し，任意の $\delta>0$ に対し
+逆に関数の極限条件が成立しないと仮定する．定義の量化を否定すると，ある正の実数 $\varepsilon_0$ が存在し，任意の正の実数 $\delta$ に対し
 \[x\in D,\quad 0<|x-a|<\delta,\quad |f(x)-L|\ge\varepsilon_0\]
-を満たす $x$ が存在する．$\delta=1/(n+1)$ に対してこのような点を $u_n$ として選ぶ．すると $u_n\ne a$ かつ $u_n\to a$ であるにもかかわらず，すべての $n$ について $|f(u_n)-L|\ge\varepsilon_0$ となる．これは数列についての条件に矛盾する．\end{proof}
+を満たす $x$ が存在する．各 $n\in\N$ に対し $\delta=1/(n+1)$ としてこのような点 $u_n$ を選ぶ．すると $u_n\ne a$ かつ $u_n\to a$ であるにもかかわらず，すべての $n$ について $|f(u_n)-L|\ge\varepsilon_0$ となる．これは数列についての条件に矛盾する．\end{proof}
 \begin{prop}$D\subset\R$ とし，$f,g,w:D\to\R$ とし，$a$ が $D$ の集積点であり，$a$ における $f,g$ の極限が $A,B$ であるとする．極限は一意であり，和，差，積の極限は $A+B,A-B,AB$．$B\ne0$ なら $a$ の十分近くの除点近傍で $g\ne0$ かつ商の極限は $A/B$．またある除点近傍内の全ての $x\in D$ で $f(x)\le g(x)$ なら $A\le B$，$A=B$ かつある除点近傍内の全ての $x\in D$ で $f(x)\le w(x)\le g(x)$ なら $w$ の極限は $A$．\end{prop}
-\begin{proof}集積点の定義において半径を $1/(n+1)$ として点 $u_n\in D\setminus\{a\}$ を選べば $u_n\to a$ となる．もし $f$ が二つの極限 $A,A'$ をもつなら，判定法よりこの列に沿って $f(u_n)\to A$ かつ $f(u_n)\to A'$ であるから $A=A'$ である．
+\begin{proof}各 $n\in\N$ について集積点の定義における半径を $1/(n+1)$ として点 $u_n\in D\setminus\{a\}$ を選べば $u_n\to a$ となる．もし $f$ が二つの実数値の極限 $A,A'$ をもつなら，判定法よりこの列に沿って $f(u_n)\to A$ かつ $f(u_n)\to A'$ であるから $A=A'$ である．
 
-次に任意の除点列 $u_n\to a$ をとる．$f(u_n)\to A$，$g(u_n)\to B$ だから数列の極限法則により
+次に$D\setminus\{a\}$ 内の任意の数列 $(u_n)$ で $u_n\to a$ となるもの をとる．$f(u_n)\to A$，$g(u_n)\to B$ だから数列の極限法則により
 \[f(u_n)+g(u_n)\to A+B,\qquad f(u_n)g(u_n)\to AB.\]
 判定法の逆向きにより関数の和と積の極限を得る．差についても同じ議論が成立する．$B\ne0$ の場合，$|g(x)-B|<|B|/2$ となる除点近傍をとれば $|g(x)|>|B|/2$ なので，その近傍では商が定義される．その範囲内で判定法と数列の商の極限法則を用いれば極限は $A/B$ である．
 
@@ -256,7 +256,7 @@ s_{2n}-s_n=\sum_{k=n+1}^{2n}\frac1k\ge n\frac1{2n}=\frac12.
 \begin{remark}集合 $D\subset\R$ と点 $a\in\R$ について，$a$ が $D$ の集積点でないとき，ある除点近傍には $D$ の点が存在しない．その場合は極限の条件が任意の $L$ について成立してしまう．従って通常，関数の極限値を論ずる際には集積点であることを要求する．\end{remark}
 
 \begin{worked}[除点近傍における評価] $\lim_{x\to2}x^2=4$ を定義から示す．\end{worked}
-\begin{sol} $|x-2|<1$ なら $|x+2|\le |x-2|+4<5$ なので $|x^2-4|<5|x-2|$ である．従って $\delta=\min(1,\varepsilon/5)$ と選べば $0<|x-2|<\delta$ から $|x^2-4|<\varepsilon$ が従う．このように近傍を先に狭めることで，変数を含む因子の上界を一定にできる．\end{sol}
+\begin{sol} 実数 $x$ が $|x-2|<1$ を満たすなら $|x+2|\le |x-2|+4<5$ なので $|x^2-4|<5|x-2|$ である．従って任意の正の実数 $\varepsilon$ に対して $\delta=\min(1,\varepsilon/5)$ と選べば $0<|x-2|<\delta$ から $|x^2-4|<\varepsilon$ が従う．このように近傍を先に狭めることで，変数を含む因子の上界を一定にできる．\end{sol}
 \begin{problem} $a\in\R$ に対し $\lim_{x\to a}|x|=|a|$ を定義から示せ．\end{problem}
 \begin{problem} $f(x)=1$ ($x>0$)，$f(x)=-1$ ($x<0$) とする．$x=0$ における極限が存在しないことを数列判定で示せ．\end{problem}
 \section{連続性}
@@ -264,9 +264,9 @@ s_{2n}-s_n=\sum_{k=n+1}^{2n}\frac1k\ge n\frac1{2n}=\frac12.
 
 \begin{defn}集合 $D\subset\R$ 上の関数 $f:D\to\R$ を考える．$a\in D$ において $f$ が連続であるとは，任意の $\varepsilon>0$ に対して $\delta>0$ が存在し，$x\in D$, $|x-a|<\delta$ なら $|f(x)-f(a)|<\varepsilon$ となることをいう．全ての $a\in D$ で連続であるとき $D$ 上で連続という．\end{defn}
 \begin{prop}集合 $D\subset\R$ 上の関数 $f:D\to\R$ が点 $a\in D$ において連続であることは，任意の $D$ 内の数列 $u_n\to a$ に対して $f(u_n)\to f(a)$ となることと同値である．\end{prop}
-\begin{proof}連続性を仮定し，$u_n\in D$，$u_n\to a$ とする．任意の $\varepsilon>0$ に対して連続性の定義から $\delta>0$ をとり，$|u_n-a|<\delta$ が成立するように $n$ を大きくすれば $|f(u_n)-f(a)|<\varepsilon$ となる．従って $f(u_n)\to f(a)$ である．
+\begin{proof}連続性を仮定し，$D$ 内の数列 $(u_n)$ が $u_n\to a$ を満たすとする．任意の正の実数 $\varepsilon$ に対して連続性の定義から正の実数 $\delta$ をとり，$|u_n-a|<\delta$ が成立するように $n$ を大きくすれば $|f(u_n)-f(a)|<\varepsilon$ となる．従って $f(u_n)\to f(a)$ である．
 
-逆に $a$ で連続でなければ，ある $\varepsilon_0>0$ に対して任意の $n$ について $u_n\in D$，$|u_n-a|<1/(n+1)$，$|f(u_n)-f(a)|\ge\varepsilon_0$ となる点を選べる．$u_n\to a$ だが $f(u_n)$ は $f(a)$ に収束しない．これは仮定に反する．\end{proof}
+逆に $a$ で連続でなければ，ある正の実数 $\varepsilon_0$ に対して任意の $n\in\N$ について $u_n\in D$，$|u_n-a|<1/(n+1)$，$|f(u_n)-f(a)|\ge\varepsilon_0$ となる点を選べる．$u_n\to a$ だが $f(u_n)$ は $f(a)$ に収束しない．これは仮定に反する．\end{proof}
 \begin{thm}同じ集合 $D$ 上で定義され，$a\in D$ で連続な二関数 $f,g:D\to\R$ の和，差，積，および $|f|$ は $a$ で連続である．$g(a)\ne0$ ならばその近傍でも非零であり，商は連続である．また関数 $f:D\to\R,\ g:E\to\R$（$E\subset\R$）について $f(D)\subset E$ で $f$ が $a$ において，$g$ が $f(a)$ において連続ならば $g\circ f$ は $a$ において連続である．\end{thm}
 \begin{proof}第3回の数列の極限法則を利用するため，$D$ 内の任意の点列 $u_n\to a$ をとる．連続性の数列判定から $f(u_n)\to f(a)$，$g(u_n)\to g(a)$ である．従って
 \[
@@ -279,11 +279,11 @@ $g(a)\ne0$ の場合，連続性を $\varepsilon=|g(a)|/2$ に対して適用す
 |g(x)|\ge |g(a)|-|g(x)-g(a)|>|g(a)|/2
 \]
 となる．従ってこの近傍内では商が定義される．数列の商の極限法則によって $f(u_n)/g(u_n)\to f(a)/g(a)$ となり，商も連続である．
-最後に $f(D)\subset E$ とし，$g:E\to\R$ が $f(a)$ で連続とする．任意の $D$ 内の点列 $u_n\to a$ に対し，$f(u_n)$ は $E$ 内の点列で $f(a)$ に収束するから，$g$ の連続性によって $g(f(u_n))\to g(f(a))$ となる．数列判定から合成の連続性が従う．\end{proof}
+最後に $f(D)\subset E$ とし，$f$ が $a$ で，$g:E\to\R$ が $f(a)$ で連続とする．任意の $D$ 内の点列 $u_n\to a$ に対し，$f(u_n)$ は $E$ 内の点列で $f(a)$ に収束するから，$g$ の連続性によって $g(f(u_n))\to g(f(a))$ となる．数列判定から合成の連続性が従う．\end{proof}
 \begin{defn}関数 $f:I\to\R$ が狭義増加（狭義減少）であるとは，$x<y$ なる任意の $x,y\in I$ に対して $f(x)<f(y)$（$f(x)>f(y)$）となることをいう．両者を合わせて狭義単調という．狭義単調関数は単射であり，$f(I)=\{f(x):x\in I\}$ 上に $g(f(x))=x$ により逆関数 $g$ が定まる．\end{defn}
 \begin{thm}区間 $I$ 上の連続な狭義単調関数 $f:I\to\R$ の逆関数 $g:f(I)\to I$は $f(I)$ 上で連続である．\end{thm}
 \begin{proof}狭義単調性から $f$ は単射なので，逆関数 $g:f(I)\to I$ が定義される．任意の $a\in I$ に対し $g$ が $f(a)$ で連続であることを示す．
-$\varepsilon>0$ をとる．$a-\varepsilon\in I$ なら $d_-=|f(a-\varepsilon)-f(a)|>0$ とし，そうでなければ $d_-=1$ とする．同様に $a+\varepsilon\in I$ なら $d_+=|f(a+\varepsilon)-f(a)|>0$，そうでなければ $d_+=1$ とする．$\delta=\min(d_-,d_+)>0$ とおく．
+任意の正の実数 $\varepsilon$ をとる．$a-\varepsilon\in I$ なら $d_-=|f(a-\varepsilon)-f(a)|>0$ とし，そうでなければ $d_-=1$ とする．同様に $a+\varepsilon\in I$ なら $d_+=|f(a+\varepsilon)-f(a)|>0$，そうでなければ $d_+=1$ とする．$\delta=\min(d_-,d_+)>0$ とおく．
 $y\in f(I)$ で $|y-f(a)|<\delta$ とし，$z=g(y)$ とおく．もし $z\le a-\varepsilon$ なら $z,a\in I$ と区間性により $a-\varepsilon\in I$ である．狭義単調性により（増加の場合にも減少の場合にも）
 \[
 |f(z)-f(a)|\ge |f(a-\varepsilon)-f(a)|=d_-\ge\delta
@@ -291,13 +291,13 @@ $y\in f(I)$ で $|y-f(a)|<\delta$ とし，$z=g(y)$ とおく．もし $z\le a-\
 となり矛盾する．$z\ge a+\varepsilon$ の場合も同様である．従って $|z-a|<\varepsilon$，すなわち $|g(y)-g(f(a))|<\varepsilon$ である．
 この証明では $a$ が区間の端点である場合も，その側に離れた点が存在しないことにより扱われている．実際，逆関数の像上での連続性には狭義単調性と定義域の区間性だけで足りる．\end{proof}
 \begin{prop}実数値関数 $f:D\to\R$ と点 $a\in D$ について，$f$ が $a$ で連続かつ $f(a)>0$ ならば，$a$ の十分近くの $D$ 内で $f>0$．\end{prop}
-\begin{proof}$f(a)>0$ なので $\varepsilon=f(a)/2>0$ として連続性を適用できる．ある $\delta>0$ が存在し，$x\in D$，$|x-a|<\delta$ なら $|f(x)-f(a)|<f(a)/2$ となる．従って $f(x)>f(a)-f(a)/2=f(a)/2>0$ である．特に点 $a$ での狭義不等式は，連続性によって十分小さい近傍に引き継がれる．\end{proof}
+\begin{proof}$f(a)>0$ なので $\varepsilon=f(a)/2>0$ として連続性を適用できる．ある正の実数 $\delta$ が存在し，$x\in D$，$|x-a|<\delta$ なら $|f(x)-f(a)|<f(a)/2$ となる．従って $f(x)>f(a)-f(a)/2=f(a)/2>0$ である．特に点 $a$ での狭義不等式は，連続性によって十分小さい近傍に引き継がれる．\end{proof}
 \begin{ex}任意の $a\in\R$ に対して $x\mapsto x^2$ は $a$ で連続である．$|x-a|<1$ ならば $|x+a|\le |x-a|+2|a|<1+2|a|$ だから
 \[|x^2-a^2|<(1+2|a|)|x-a|\]
 である（$x=a$ のときは左辺は0）．従って $\delta=\min(1,\varepsilon/(1+2|a|))$ をとればよい．この $\delta$ は点 $a$ に依存する．\end{ex}
 
 \begin{worked}[稠密な集合による連続性の判定] $f:\R\to\R$ が $f(x)=0$ ($x\in\Q$)，$f(x)=1$ ($x\notin\Q$) で定義されるとき，どの点でも連続でないことを示す．\end{worked}
-\begin{sol} 任意の $a$ に対して有理数の稠密性から $|q_n-a|<1/(n+1)$ となる有理数 $q_n$ をとれる．また $a-\sqrt2$ に同様の近似を行えば $|r_n-(a-\sqrt2)|<1/(n+1)$ となる有理数 $r_n$ をとれる．$p_n=r_n+\sqrt2$ は無理数であり $p_n\to a$．従って $q_n,p_n$ はともに $a$ に収束するが，像の列はそれぞれ $0,1$ に収束する．両者が同じ $f(a)$ に収束することはできないので，数列判定から $a$ で連続でない．\end{sol}
+\begin{sol} 任意の実数 $a$ と各 $n\in\N$ に対して有理数の稠密性から $|q_n-a|<1/(n+1)$ となる有理数 $q_n$ をとれる．また $a-\sqrt2$ に同様の近似を行えば $|r_n-(a-\sqrt2)|<1/(n+1)$ となる有理数 $r_n$ をとれる．$p_n=r_n+\sqrt2$ は無理数であり $p_n\to a$．従って $q_n,p_n$ はともに $a$ に収束するが，像の列はそれぞれ $0,1$ に収束する．両者が同じ $f(a)$ に収束することはできないので，数列判定から $a$ で連続でない．\end{sol}
 \begin{problem} $x\mapsto\sqrt{x}$ が $[0,\infty)$ 上連続であることを，$|\sqrt x-\sqrt y|^2\le |x-y|$ を示して証明せよ．\end{problem}
 \begin{problem} 関数 $f,g:\R\to\R$ が連続で，すべての有理数 $q$ で $f(q)=g(q)$ なら $f=g$ であることを示せ．\end{problem}
 \section{閉区間上の連続関数}
@@ -305,21 +305,21 @@ $y\in f(I)$ で $|y-f(a)|<\delta$ とし，$z=g(y)$ とおく．もし $z\le a-\
 
 \begin{defn}集合 $D\subset\R$ 上の関数 $f:D\to\R$ の値域 $f(D)$ が上に（下に）有界なとき，$f$ は上に（下に）有界という．両方が成立するとき有界という．$f(D)$ の最大元（最小元）を $f$ の最大値（最小値）という．\end{defn}
 \begin{thm}実数 $a\le b$ とする．閉区間 $[a,b]$ 上の連続関数 $f:[a,b]\to\R$ は最大値と最小値をとる．\end{thm}
-\begin{proof}まず $f$ が有界であることを示す．有界でないとすると各自然数 $n$ に対して $|f(x_n)|>n$ となる $x_n\in[a,b]$ が存在する．数列 $x_n$ は有界だから，収束部分列 $x_{k_j}\to x$ をもつ．$a\le x_{k_j}\le b$ の極限をとると $a\le x\le b$ である．従って連続性により $f(x_{k_j})\to f(x)$ となり，この列は有界である．しかし $|f(x_{k_j})|>k_j\ge j$ であり矛盾する．
+\begin{proof}まず $f$ が有界であることを示す．有界でないとすると各自然数 $n$ に対して $|f(x_n)|>n$ となる $x_n\in[a,b]$ が存在する．数列 $(x_n)$ は有界だから，ある実数 $x$ に収束する部分列 $(x_{k_j})$ をもつ．$a\le x_{k_j}\le b$ の極限をとると $a\le x\le b$ である．従って連続性により $f(x_{k_j})\to f(x)$ となり，この列は有界である．しかし $|f(x_{k_j})|>k_j\ge j$ であり矛盾する．
 
-そこで $M=\sup f([a,b])$ とおく．上限の近似性から各 $n$ について
+そこで $M=\sup f([a,b])$ とおく．上限の近似性から各 $n\in\N$ について
 \[M-1/(n+1)<f(y_n)\le M,\qquad y_n\in[a,b]\]
 となる $y_n$ を選ぶ．この列も収束部分列 $y_{l_j}\to v\in[a,b]$ をもつ．はさみうちの原理によって $f(y_n)\to M$ であり，連続性と部分列の極限の一意性から $f(v)=M$ を得る．$-f$ も連続であるので，これに既に示した最大値の存在を適用すると，ある $u\in[a,b]$ に対して $-f(x)\le-f(u)$ が全ての $x\in[a,b]$ で成立する．従って $f(u)$ は最小値である．\end{proof}
 \begin{thm}実数 $a\le b$ に対し，閉区間 $[a,b]$ 上の連続関数 $f:[a,b]\to\R$ は $f(a),f(b)$ の間の全ての値をとる（中間値の定理）．\end{thm}
-\begin{proof}$f(a)=c$ または $f(b)=c$ なら端点で実現される．以下 $f(a)<c<f(b)$ とする．$A=\{x\in[a,b]:f(x)\le c\}$ とおく．$a\in A$ で非空，$b$ は上界なので $s=\sup A$ が存在する．$a\le s\le b$ であり，$f(s)$ は定義される．
-各 $n$ について上限の近似性により $s-1/(n+1)<x_n\le s$ となる $x_n\in A$ を選ぶ．すると $x_n\to s$ であり，連続性から $f(x_n)\to f(s)$．$f(x_n)\le c$ の極限をとると $f(s)\le c$ である．ここでは $s$ が $A$ に属することを初めから仮定していない．
-もし $f(s)<c$ なら $f(b)>c$ より $s<b$ である．$c-f(s)>0$ を用いて連続性を適用すると，ある $\delta>0$ について $|x-s|<\delta$，$x\in[a,b]$ なら $f(x)<c$ である．例えば
+\begin{proof}$f(a),f(b)$ の間の任意の実数 $c$ をとる．$f(a)=c$ または $f(b)=c$ なら端点で実現される．以下 $f(a)<c<f(b)$ とする．$A=\{x\in[a,b]:f(x)\le c\}$ とおく．$a\in A$ で非空，$b$ は上界なので $s=\sup A$ が存在する．$a\le s\le b$ であり，$f(s)$ は定義される．
+各 $n\in\N$ について上限の近似性により $s-1/(n+1)<x_n\le s$ となる $x_n\in A$ を選ぶ．すると $x_n\to s$ であり，連続性から $f(x_n)\to f(s)$．$f(x_n)\le c$ の極限をとると $f(s)\le c$ である．ここでは $s$ が $A$ に属することを初めから仮定していない．
+もし $f(s)<c$ なら $f(b)>c$ より $s<b$ である．$c-f(s)>0$ を用いて連続性を適用すると，ある正の実数 $\delta$ について $|x-s|<\delta$，$x\in[a,b]$ なら $f(x)<c$ である．例えば
 \[
 t=s+\tfrac12\min(\delta,b-s)
 \]
 とおけば $s<t\le b$，$|t-s|<\delta$ なので $t\in A$ となる．これは $s$ の上界性に反する．従って $f(s)=c$．$f(b)<c<f(a)$ の場合は $-f$ と $-c$ に適用する．\end{proof}
 \begin{prop}区間 $I\subset\R$ 上の連続関数 $f:I\to\R$ の像 $f(I)$ は区間である．$I$ が非空閉有界区間ならば $f(I)$ は $[\min f,\max f]$ である．\end{prop}
-\begin{proof}$I$ を区間とし，任意の $u,v\in f(I)$ とその間の数 $w$ をとる．$f(x)=u$，$f(y)=v$ となる $x,y\in I$ が存在する．$x=y$ なら $w=u=v$ であり，そうでなければ $x,y$ を端点とする閉区間は $I$ に含まれる．その区間に $f$ を制限して中間値の定理を適用すれば，$f(t)=w$ となる $t\in I$ が得られる．従って $w\in f(I)$ であり，像も区間である．
+\begin{proof}$I$ を区間とし，任意の $u,v\in f(I)$ とその間の実数 $w$ をとる．$f(x)=u$，$f(y)=v$ となる $x,y\in I$ が存在する．$x=y$ なら $w=u=v$ であり，そうでなければ $x,y$ を端点とする閉区間は $I$ に含まれる．その区間に $f$ を制限して中間値の定理を適用すれば，$f(t)=w$ となる $t\in I$ が得られる．従って $w\in f(I)$ であり，像も区間である．
 $I$ が非空閉有界区間なら最大・最小値の定理により $m=\min f$，$M=\max f$ が実現される．定義から $f(I)\subset[m,M]$，区間性と $m,M\in f(I)$ から $[m,M]\subset f(I)$ である．\end{proof}
 \begin{ex}非空閉区間という条件は重要である．$f(x)=1/x$ は $(0,1]$ 上で連続だが上に有界でない．また $g(x)=x$ は $(0,1)$ 上で有界かつ連続であるが最大値も最小値もとらない．実際，任意の $x\in(0,1)$ に対して $x/2<x<(x+1)/2$ である．\end{ex}
 \begin{ex}多項式 $p(x)=x^3+x-1$ は連続である（和と積の連続性）．$p(0)=-1$，$p(1)=1$ だから中間値の定理により $(0,1)$ に零点が存在する．$0\le x<y\le1$ なら $p(y)-p(x)=(y-x)(y^2+xy+x^2+1)>0$ だからこの区間の零点は一意である．\end{ex}
@@ -333,15 +333,15 @@ $I$ が非空閉有界区間なら最大・最小値の定理により $m=\min f
 
 \begin{defn}集合 $D\subset\R$ 上の関数 $f:D\to\R$ とする．任意の $\varepsilon>0$ に対し $\delta>0$ が存在し，任意の $x,y\in D$ について $|x-y|<\delta$ なら $|f(x)-f(y)|<\varepsilon$ となるとき，$f$ は $D$ 上で一様連続という．\end{defn}
 \begin{thm}集合 $D\subset\R$ 上の関数 $f:D\to\R$ とする．$f$ の一様連続性は，$D$ 内の任意の二数列 $u_n,v_n$ に対し $u_n-v_n\to0$ なら $f(u_n)-f(v_n)\to0$ となることと同値である．\end{thm}
-\begin{proof}$f$ が一様連続とする．$u_n,v_n\in D$，$u_n-v_n\to0$ とし，任意の $\varepsilon>0$ をとる．一様連続性により，$x,y\in D$，$|x-y|<\delta$ なら $|f(x)-f(y)|<\varepsilon$ となる $\delta>0$ が存在する．ここで $\delta$ は点 $x,y$ に依存しない．仮定よりある $N$ 以降では $|u_n-v_n|<\delta$ となるので $|f(u_n)-f(v_n)|<\varepsilon$ である．
+\begin{proof}$f$ が一様連続とする．$D$ 内の二数列 $(u_n),(v_n)$ が $u_n-v_n\to0$ を満たすとし，任意の正の実数 $\varepsilon$ をとる．一様連続性により，$x,y\in D$，$|x-y|<\delta$ なら $|f(x)-f(y)|<\varepsilon$ となる正の実数 $\delta$ が存在する．ここで $\delta$ は点 $x,y$ に依存しない．仮定よりある自然数 $N$ 以降では $|u_n-v_n|<\delta$ となるので $|f(u_n)-f(v_n)|<\varepsilon$ である．
 
-逆に一様連続でないとする．ある $\varepsilon_0>0$ が存在し，任意の $\delta>0$ に対して $u,v\in D$ で $|u-v|<\delta$ かつ $|f(u)-f(v)|\ge\varepsilon_0$ となるものがある．$\delta=1/(n+1)$ として対応する $u_n,v_n$ を選べば $u_n-v_n\to0$ だが $f(u_n)-f(v_n)$ は0に収束しない．従って数列についての条件に矛盾する．\end{proof}
+逆に一様連続でないとする．ある正の実数 $\varepsilon_0$ が存在し，任意の正の実数 $\delta$ に対して $u,v\in D$ で $|u-v|<\delta$ かつ $|f(u)-f(v)|\ge\varepsilon_0$ となるものがある．各 $n\in\N$ に対し $\delta=1/(n+1)$ として対応する $u_n,v_n$ を選べば $u_n-v_n\to0$ だが $f(u_n)-f(v_n)$ は0に収束しない．従って数列についての条件に矛盾する．\end{proof}
 \begin{thm}閉有界区間 $I\subset\R$ 上の連続関数 $f:I\to\R$ は一様連続である．\end{thm}
-\begin{proof}$f$ が閉有界区間 $[a,b]$ で連続であるとする．一様連続でないと仮定すれば，前定理の証明によりある $\varepsilon_0>0$ と $[a,b]$ 内の二点列 $u_n,v_n$ が存在して
+\begin{proof}$f$ が閉有界区間 $I=[a,b]$（$a,b\in\R,\ a\le b$） で連続であるとする．一様連続でないと仮定すれば，前定理の証明によりある正の実数 $\varepsilon_0$ と $[a,b]$ 内の二点列 $u_n,v_n$ が存在して
 \[
 |u_n-v_n|<1/(n+1),\qquad |f(u_n)-f(v_n)|\ge\varepsilon_0
 \]
-となる．$u_n$ は有界なので Bolzano--Weierstrass の定理から $u_{\phi(n)}\to x$ となる部分列が存在する．$a\le u_{\phi(n)}\le b$ において極限をとれば $a\le x\le b$ である．従って $x$ における $f$ の連続性を用いることができる．
+となる．$u_n$ は有界なので Bolzano--Weierstrass の定理から 狭義増加写像 $\phi:\N\to\N$ と実数 $x$ に対し $u_{\phi(n)}\to x$ となる部分列が存在する．$a\le u_{\phi(n)}\le b$ において極限をとれば $a\le x\le b$ である．従って $x$ における $f$ の連続性を用いることができる．
 同じ添字で $v_{\phi(n)}$ を取り出すと
 \[
 |v_{\phi(n)}-x|\le|v_{\phi(n)}-u_{\phi(n)}|+|u_{\phi(n)}-x|\to0
@@ -349,14 +349,14 @@ $I$ が非空閉有界区間なら最大・最小値の定理により $m=\min f
 である．従って $v_{\phi(n)}\to x$ であり，連続性によって両方の像は $f(x)$ に収束する．極限法則から $|f(u_{\phi(n)})-f(v_{\phi(n)})|\to0$ となるが，すべての項が $\varepsilon_0$ 以上という条件に反する．
 有界性は収束部分列の存在に，閉区間であることは極限が定義域に属することに必要である．\end{proof}
 \begin{prop}集合 $D\subset\R$ 上の関数 $f:D\to\R$ が一様連続であり，$D$ 内の数列 $u_n$ が Cauchy 列ならば，$f(u_n)$ も Cauchy 列である．\end{prop}
-\begin{proof}任意の $\varepsilon>0$ をとる．一様連続性により，$x,y\in D$ に対して $|x-y|<\delta$ なら $|f(x)-f(y)|<\varepsilon$ となる $\delta>0$ が存在する．$u_n$ は Cauchy 列なので，この $\delta$ に対してある $N$ が存在し $m,n\ge N$ なら $|u_m-u_n|<\delta$ となる．従ってそのようなすべての $m,n$ に対して $|f(u_m)-f(u_n)|<\varepsilon$．よって像の列も Cauchy 列である．
+\begin{proof}任意の正の実数 $\varepsilon$ をとる．一様連続性により，$x,y\in D$ に対して $|x-y|<\delta$ なら $|f(x)-f(y)|<\varepsilon$ となる正の実数 $\delta$ が存在する．$u_n$ は Cauchy 列なので，この $\delta$ に対してある自然数 $N$ が存在し $m,n\ge N$ なら $|u_m-u_n|<\delta$ となる．従ってそのようなすべての $m,n$ に対して $|f(u_m)-f(u_n)|<\varepsilon$．よって像の列も Cauchy 列である．
 $u_n$ の極限が $D$ に属するとは限らない．この結果ではその極限における連続性を仮定せず，一様連続性だけを使っている．\end{proof}
 \begin{ex}$f(x)=x^2$ は $\R$ 上で連続だが一様連続でない．実際 $u_n=n$，$v_n=n+1/(n+1)$ とおくと $u_n-v_n\to0$ である一方，
 \[v_n^2-u_n^2=\frac{2n}{n+1}+\frac1{(n+1)^2}\to2.\]
 従って数列による一様連続性の判定条件が成立しない．一方 $[-M,M]$ 上では $|x^2-y^2|\le2M|x-y|$ であるから一様連続性は直接にも確認できる．\end{ex}
 
 \begin{worked}[一様連続関数の端点への延長] $f:(0,1)\to\R$ が一様連続とする．$0$ に近づくときの有限な極限が存在することを示す．\end{worked}
-\begin{sol} $x_n=1/(n+2)$ は $0$ に収束する Cauchy 列である．一様連続性による Cauchy 条件の保存から $f(x_n)$ も Cauchy 列となり，実数の完備性によってある $L\in\R$ に収束する．任意の $y_n\in(0,1)$，$y_n\to0$ に対して $y_n-x_n\to0$ なので，一様連続性の数列判定より $f(y_n)-f(x_n)\to0$．従って $f(y_n)\to L$ である．第7回の関数の極限の数列判定から $\lim_{x\to0,\ x>0}f(x)=L$ となる．そこで $f(0)=L$ と補えば $0$ で連続にできる．\end{sol}
+\begin{sol} 実数列 $(x_n)$ を $x_n=1/(n+2)$（$n\in\N$）で定めると，これは $0$ に収束する Cauchy 列である．一様連続性による Cauchy 条件の保存から $f(x_n)$ も Cauchy 列となり，実数の完備性によってある $L\in\R$ に収束する．$(0,1)$ 内の任意の数列 $(y_n)$ で $y_n\to0$ となるものに対して $y_n-x_n\to0$ なので，一様連続性の数列判定より $f(y_n)-f(x_n)\to0$．従って $f(y_n)\to L$ である．第7回の関数の極限の数列判定から $\lim_{x\to0,\ x>0}f(x)=L$ となる．そこで $f(0)=L$ と補えば $0$ で連続にできる．\end{sol}
 \begin{problem} $\sqrt{x}$ が $[0,\infty)$ で一様連続であることを示せ．\end{problem}
 \begin{problem} $f(x)=1/x$ が $(0,1]$ 上で一様連続でないことを，二点列を用いて示せ．\end{problem}
 \section{微分}
