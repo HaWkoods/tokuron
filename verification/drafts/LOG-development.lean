@@ -50,3 +50,30 @@ inductive Derives : Set Form → Form → Prop
 -- Soundness and completeness for this custom syntax remain to be formalized.
 #print axioms eval_agree
 end Tokuron.LOG
+
+
+-- Additional source-aligned candidates (not executed).
+#check FirstOrder.Language.Term.subst
+#check FirstOrder.Language.Term.realize_subst
+#check FirstOrder.Language.BoundedFormula.Realize
+#check FirstOrder.Language.BoundedFormula.realize_bot
+#check FirstOrder.Language.BoundedFormula.realize_not
+#check FirstOrder.Language.BoundedFormula.realize_bdEqual
+#check FirstOrder.Language.Theory.IsSatisfiable
+#check FirstOrder.Language.Theory.IsFinitelySatisfiable
+#check FirstOrder.Language.Theory.exists_large_model_of_infinite_model
+
+namespace Tokuron.LOG
+open FirstOrder
+theorem term_substitution_semantics {L : Language} {α β M : Type*}
+    [L.Structure M] (t : L.Term α) (σ : α → L.Term β) (v : β → M) :
+    (t.subst σ).realize v = t.realize (fun a => (σ a).realize v) :=
+  Language.Term.realize_subst
+
+theorem semantic_compactness {L : Language} (T : L.Theory) :
+    T.IsSatisfiable ↔ T.IsFinitelySatisfiable :=
+  Language.Theory.isSatisfiable_iff_isFinitelySatisfiable
+
+#print axioms term_substitution_semantics
+#print axioms semantic_compactness
+end Tokuron.LOG
