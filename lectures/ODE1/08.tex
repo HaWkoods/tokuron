@@ -7,7 +7,7 @@
  d_\infty(u,v)=\|u-v\|_\infty
 \]
 と定める．最大値はコンパクト性によって存在し，三角不等式は各点での不等式から従う．
-\statement{定理}{（関数空間の完備性）} $(C(J,\mathbb R^n),d_\infty)$ は完備である．
+\statement{定理}{（関数空間の完備性）} 非空コンパクト区間 $J=[a,b]\subset\mathbb R$ と正整数 $n$ をとり，一様距離を $d_\infty$ とする．$(C(J,\mathbb R^n),d_\infty)$ は完備である．
 \proofhead Cauchy列 $(u_k)$ に対し，$\|u_k(t)-u_l(t)\|\le d_\infty(u_k,u_l)$ だから各点で極限 $u(t)=\lim_lu_l(t)$ が存在する（微分積分学 II「Euclid空間の完備性と部分列定理」）．$k,l\ge N$ で $d_\infty(u_k,u_l)<\varepsilon/2$ となる $N$ を取り，$l\to\infty$ とすれば
 \[
                \|u_k(t)-u(t)\|\le\varepsilon/2
@@ -19,24 +19,24 @@
  \|u(t)-u_k(t)\|+\|u_k(t)-u_k(t_0)\|+\|u_k(t_0)-u(t_0)\|
 \]
 と評価する．$u_k$ の連続性から十分小さい $|t-t_0|$ に対して中央の項が $\varepsilon/3$ 未満になるので，$u$ は連続である．ゆえに $u\in C(J,\mathbb R^n)$ で上限距離で収束する．\proofend
-\statement{系}{（閉球値の関数空間）} $s\in J,\ x\in\mathbb R^n,\ R>0$ に対し
+\statement{系}{（閉球値の関数空間）} 非空コンパクト区間 $J=[a,b]\subset\mathbb R$ をとり，$C(J,\mathbb R^n)$ に一様距離 $d_\infty$ を入れる．$s\in J,\ x\in\mathbb R^n,\ R>0$ に対し
 \[
  X=\{u\in C(J,\mathbb R^n):u(s)=x,\ \|u(t)-x\|\le R\ (t\in J)\}
 \]
 は空でない完備距離空間である．
 \proofhead 定数関数 $x$ が属し，初期値と閉球の条件は各点での極限により保たれる．従って $X$ は閉集合であり，位相空間論「完備性の基本性質」により完備である．\proofend
-\statement{命題}{（ベクトル値積分の評価）} 連続写像 $g:[a,b]\to\mathbb R^n$ に対して
+\statement{命題}{（ベクトル値積分の評価）} 実数 $a\le b$ をとる．連続写像 $g:[a,b]\to\mathbb R^n$ に対して
 \[
  \left\|\int_a^b g(t)\,dt\right\|\le\int_a^b\|g(t)\|\,dt
  \le(b-a)\max_{[a,b]}\|g\|.
 \]
 \proofhead Riemann和ごとに三角不等式を適用し，分割の幅を零に近づける．ノルムの連続性から第一式，積分の順序性から第二式が従う．\proofend
-\statement{定義}{（Picard作用素）} $J=[s-h,s+h]$，$B=\overline B(x,R)$ とし，$f$ は $J\times B$ 上連続とする．$u\in X$ に対して
+\statement{定義}{（Picard作用素）} 時刻 $s\in\mathbb R$，初期値 $x\in\mathbb R^n$，実数 $h,R>0$ をとる．$J=[s-h,s+h]$，$B=\overline B(x,R)$ とし，$f$ は $J\times B$ 上連続とする．$u\in X$ に対して
 \[
                       (Tu)(t)=x+\int_s^t f(w,u(w))\,dw
 \]
 と定める．
-\statement{命題}{（自己写像と縮小評価）} $J\times B$ 上で $\|f(t,z)\|\le M$，$\|f(t,z)-f(t,w)\|\le L\|z-w\|$ とする．$Mh\le R$ なら $T:X\to X$ であり，
+\statement{命題}{（自己写像と縮小評価）} $J=[s-h,s+h]$，$B=\overline B(x,R)$（$s\in\mathbb R,x\in\mathbb R^n,h,R>0$）とし，連続写像 $f:J\times B\to\mathbb R^n$ とPicard作用素 $T$ を考える．実数 $M,L\ge0$ をとる．$J\times B$ 上で $\|f(t,z)\|\le M$，$\|f(t,z)-f(t,w)\|\le L\|z-w\|$ とする．$Mh\le R$ なら $T:X\to X$ であり，
 \[
                         d_\infty(Tu,Tv)\le Lh\,d_\infty(u,v).
 \]
@@ -47,7 +47,7 @@
  \le Lh\|u-v\|_\infty .
 \]
 最大値を取ればよい．\proofend
-\statement{命題}{（階乗型反復評価）} 上の仮定で $m\ge0$ に対し
+\statement{命題}{（階乗型反復評価）} 前命題の設定で $Mh\le R$ とし，$u,v\in X,t\in J$ をとる．上の仮定で $m\ge0$ に対し
 \[
  \|(T^mu)(t)-(T^mv)(t)\|
  \le\frac{(L|t-s|)^m}{m!}\|u-v\|_\infty .
