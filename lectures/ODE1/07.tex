@@ -1,7 +1,7 @@
 \lecture{非斉次方程式と強制振動}
 \noindent\textbf{前提科目}　微分積分学 I・II，線形代数学 I．
 非斉次方程式の特解を一つ求めれば残りは斉次解である．入力が簡単な場合の代数的解法と，任意の連続入力に対する積分表示を扱う．
-\statement{命題}{（指数入力と共鳴）} $L=d^2/dt^2+a\,d/dt+b$，$p(X)=X^2+aX+b$ とする．$\lambda\in\mathbb C$ に対する $Lu=e^{\lambda t}$ の特解は
+\statement{命題}{（指数入力と共鳴）} 実数 $a,b$ をとる．$L=d^2/dt^2+a\,d/dt+b$，$p(X)=X^2+aX+b$ とする．$\lambda\in\mathbb C$ に対する $Lu=e^{\lambda t}$ の特解は
 \[
  u_p=\begin{cases}
  e^{\lambda t}/p(\lambda),&p(\lambda)\ne0,\\
@@ -15,7 +15,7 @@
  L(e^{\lambda t}v)=e^{\lambda t}(v''+p'(\lambda)v'+p(\lambda)v).
 \]
 それぞれ定数，一次式，二次式を代入して括弧を $1$ にすればよい．\proofend
-\statement{系}{（多項式入力）} $Lu=e^{\lambda t}q(t)$ で $q$ が次数 $d$ 以下の多項式とする．$\lambda$ が $p$ の根として重複度 $r$ を持つとき（根でなければ $r=0$），$e^{\lambda t}t^rv(t)$ の形の特解が存在する．ここで $v$ は次数 $d$ 以下の多項式である．
+\statement{系}{（多項式入力）} 実数 $a,b$ による作用素 $L=d^2/dt^2+a\,d/dt+b$ と特性多項式 $p(X)=X^2+aX+b$，複素数 $\lambda$，非負整数 $d$ をとる．$Lu=e^{\lambda t}q(t)$ で $q$ が次数 $d$ 以下の多項式とする．$\lambda$ が $p$ の根として重複度 $r$ を持つとき（根でなければ $r=0$），$e^{\lambda t}t^rv(t)$ の形の特解が存在する．ここで $v$ は次数 $d$ 以下の多項式である．
 \proofhead $p(\lambda+X)=X^r\widetilde p(X)$，$\widetilde p(0)\ne0$ と書く．$d$ 次以下の多項式空間で微分作用素は冪零なので，$\widetilde p(d/dt)$ は対角成分が $\widetilde p(0)$ の三角行列で可逆である．$r$ 階微分は $t^r$ の倍数で次数 $d+r$ 以下の多項式から $d$ 次以下の多項式への同型である．二つの写像の合成を解けばよい．\proofend
 \statement{例題}{（共鳴）} $\omega>0$ とし $u''+\omega^2u=\cos\omega t$ を解く．
 \solutionhead $p(i\omega)=0,\ p'(i\omega)=2i\omega$ なので複素特解の実部を取り，
@@ -23,7 +23,7 @@
  u(t)=C\cos\omega t+D\sin\omega t+\frac{t}{2\omega}\sin\omega t.
 \]
 入力の周波数が固有周波数と一致すると振幅が時間に比例して増大する．入力が $\cos\nu t$ ($\nu\ne\omega,\ \nu\ge0$) なら特解は $\cos\nu t/(\omega^2-\nu^2)$ である．
-\statement{定理}{（二階方程式の積分表示）} $G''+aG'+bG=0,\ G(0)=0,\ G'(0)=1$ とする．連続関数 $f:I\to\mathbb R$，$s\in I$ に対し
+\statement{定理}{（二階方程式の積分表示）} 実数 $a,b$ と開区間 $I\subset\mathbb R$ をとり，$L=d^2/dt^2+a\,d/dt+b$ とする．$G''+aG'+bG=0,\ G(0)=0,\ G'(0)=1$ とする．連続関数 $f:I\to\mathbb R$，$s\in I$ に対し
 \[
                          v(t)=\int_s^tG(t-u)f(u)\,du
 \]
