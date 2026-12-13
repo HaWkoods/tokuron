@@ -1,0 +1,1031 @@
+{
+  "course_id": "PRO2",
+  "title": "確率論Ⅱ",
+  "semester": 5,
+  "schema_version": 1,
+  "production_status": "partial_draft_lectures_01_03_pending_audits",
+  "source_commit": "b8795d60a9c71e8bfd30ddaf3c5cf5765fda466c",
+  "source_files": [
+    {
+      "path": "lectures/PRO2/main.tex",
+      "blob_sha": "071eb50fd4b1e7af7607d5992b94a0b4187f3a73"
+    },
+    {
+      "path": "lectures/PRO2/01.tex",
+      "blob_sha": "a7c5502fa48a190fb162a68314dab2ed7aeb70dd"
+    },
+    {
+      "path": "lectures/PRO2/02.tex",
+      "blob_sha": "b7ff1c181d96928436a20f8c1746992e541a0e3d"
+    },
+    {
+      "path": "lectures/PRO2/03.tex",
+      "blob_sha": "f0356c14f965560ea78267944f0c57ed9166172f"
+    }
+  ],
+  "source_blob_sha": "071eb50fd4b1e7af7607d5992b94a0b4187f3a73",
+  "prerequisites": [
+    "PRO1",
+    "ANA2"
+  ],
+  "lectures": [
+    {
+      "number": 1,
+      "title": "確率空間と事象の極限",
+      "source_path": "lectures/PRO2/01.tex",
+      "source_blob_sha": "a7c5502fa48a190fb162a68314dab2ed7aeb70dd",
+      "knowledge_ids": [
+        "PRO2-D-1.1",
+        "PRO2-P-1.2",
+        "PRO2-W-1.3",
+        "PRO2-W-1.4",
+        "PRO2-T-1.5",
+        "PRO2-D-1.6",
+        "PRO2-P-1.7",
+        "PRO2-D-1.8",
+        "PRO2-P-1.9",
+        "PRO2-W-1.10"
+      ],
+      "exercise_ids": [
+        "PRO2-Q-1.11",
+        "PRO2-Q-1.12"
+      ]
+    },
+    {
+      "number": 2,
+      "title": "確率変数と分布",
+      "source_path": "lectures/PRO2/02.tex",
+      "source_blob_sha": "b7ff1c181d96928436a20f8c1746992e541a0e3d",
+      "knowledge_ids": [
+        "PRO2-D-2.1",
+        "PRO2-D-2.2",
+        "PRO2-P-2.3",
+        "PRO2-W-2.4",
+        "PRO2-D-2.5",
+        "PRO2-T-2.6",
+        "PRO2-T-2.7",
+        "PRO2-T-2.8",
+        "PRO2-W-2.9",
+        "PRO2-W-2.10"
+      ],
+      "exercise_ids": [
+        "PRO2-Q-2.11",
+        "PRO2-Q-2.12"
+      ]
+    },
+    {
+      "number": 3,
+      "title": "期待値・分布とモーメント",
+      "source_path": "lectures/PRO2/03.tex",
+      "source_blob_sha": "f0356c14f965560ea78267944f0c57ed9166172f",
+      "knowledge_ids": [
+        "PRO2-D-3.1",
+        "PRO2-P-3.2",
+        "PRO2-T-3.3",
+        "PRO2-C-3.4",
+        "PRO2-W-3.5",
+        "PRO2-D-3.6",
+        "PRO2-P-3.7",
+        "PRO2-T-3.8",
+        "PRO2-W-3.9",
+        "PRO2-P-3.10",
+        "PRO2-C-3.11"
+      ],
+      "exercise_ids": [
+        "PRO2-Q-3.12",
+        "PRO2-Q-3.13",
+        "PRO2-Q-3.14"
+      ]
+    }
+  ],
+  "counts": {
+    "定義": 8,
+    "命題": 7,
+    "例題": 8,
+    "定理": 6,
+    "問": 7,
+    "系": 2
+  },
+  "total": 38,
+  "records": [
+    {
+      "id": "PRO2-D-1.1",
+      "course_id": "PRO2",
+      "semester": 5,
+      "lecture": 1,
+      "number": "1.1",
+      "kind": "定義",
+      "title": "確率空間",
+      "title_status": "source_title",
+      "statement_tex": "可測空間 $(\\Omega,\\F)$ 上の測度 $\\Pp$ が $\\Pp(\\Omega)=1$ を満たすとき，$\\Pp$ を確率測度，$(\\Omega,\\F,\\Pp)$ を確率空間という．$\\Omega$ を標本空間，$\\F$ の元を事象と呼ぶ．解析学 II の測度の定義により，$\\Pp$ は互いに素な事象列に対して可算加法的である．以後，測度値は有限なので実数として扱う．",
+      "proof_or_solution_tex": null,
+      "source": {
+        "path": "lectures/PRO2/01.tex",
+        "blob_sha": "a7c5502fa48a190fb162a68314dab2ed7aeb70dd",
+        "first_line": 3,
+        "last_line": 3
+      },
+      "prior_knowledge_ids": [],
+      "mathlib_candidates": [
+        "IsProbabilityMeasure",
+        "ProbabilityMeasure"
+      ],
+      "formal_status": "source_candidate_not_run",
+      "semantic_audit": "pending",
+      "status": "partial_draft"
+    },
+    {
+      "id": "PRO2-P-1.2",
+      "course_id": "PRO2",
+      "semester": 5,
+      "lecture": 1,
+      "number": "1.2",
+      "kind": "命題",
+      "title": "確率の基本性質",
+      "title_status": "source_title",
+      "statement_tex": "事象 $A,B,A_n$ に対して次が成り立つ．\n\\[\n 0\\le\\Pp(A)\\le1,\\quad\n \\Pp(A^c)=1-\\Pp(A),\\quad\n \\Pp\\Bigl(\\bigcup_{n\\ge1} A_n\\Bigr)\\le\\sum_{n\\ge1}\\Pp(A_n).\n\\]\nまた $\\Pp(A\\cup B)=\\Pp(A)+\\Pp(B)-\\Pp(A\\cap B)$．",
+      "proof_or_solution_tex": "\\proofhead 解析学 II 第2回「測度の基本性質」の単調性・劣加法性を適用する．余事象は $\\Omega=A\\sqcup A^c$ の加法性から，最後の式は $A\\cup B=A\\sqcup(B\\setminus A)$ と $B=(A\\cap B)\\sqcup(B\\setminus A)$ から従う．\\proofend",
+      "source": {
+        "path": "lectures/PRO2/01.tex",
+        "blob_sha": "a7c5502fa48a190fb162a68314dab2ed7aeb70dd",
+        "first_line": 4,
+        "last_line": 11
+      },
+      "prior_knowledge_ids": [
+        "ANA2-T-2.6"
+      ],
+      "mathlib_candidates": [
+        "prob_compl_eq_one_sub"
+      ],
+      "formal_status": "source_candidate_not_run",
+      "semantic_audit": "pending",
+      "status": "partial_draft"
+    },
+    {
+      "id": "PRO2-W-1.3",
+      "course_id": "PRO2",
+      "semester": 5,
+      "lecture": 1,
+      "number": "1.3",
+      "kind": "例題",
+      "title": "離散確率の統一",
+      "title_status": "source_title",
+      "statement_tex": "高々可算な $\\Omega$ に対して $\\F=2^\\Omega$，$p_\\omega\\ge0$，$\\sum_{\\omega\\in\\Omega}p_\\omega=1$ とする．\n\\[\n \\Pp(A)=\\sum_{\\omega\\in A}p_\\omega\n\\]\nは確率測度である．逆にこの可測空間の確率測度は全てこの形である．",
+      "proof_or_solution_tex": "\\solutionhead 非負級数の和の交換により可算加法性が成立する．逆に各一点集合の測度を $p_\\omega$ と置けば，全ての集合は一点集合の互いに素な高々可算和である．従って確率論 I の有限・離散モデルは確率測度の特殊な場合に他ならない．\\proofend",
+      "source": {
+        "path": "lectures/PRO2/01.tex",
+        "blob_sha": "a7c5502fa48a190fb162a68314dab2ed7aeb70dd",
+        "first_line": 12,
+        "last_line": 17
+      },
+      "prior_knowledge_ids": [],
+      "mathlib_candidates": [],
+      "formal_status": "not_individually_reconciled",
+      "semantic_audit": "pending",
+      "status": "partial_draft"
+    },
+    {
+      "id": "PRO2-W-1.4",
+      "course_id": "PRO2",
+      "semester": 5,
+      "lecture": 1,
+      "number": "1.4",
+      "kind": "例題",
+      "title": "連続モデル",
+      "title_status": "source_title",
+      "statement_tex": "$\\Omega=[0,1]$ にBorel $\\sigma$ 代数とLebesgue測度の制限を入れる．各 $\\omega$ に対して $\\Pp(\\{\\omega\\})=0$ であるが $\\Pp(\\Omega)=1$ である．",
+      "proof_or_solution_tex": "\\solutionhead 可算加法性は非可算個の集合の和に適用できない．一点の確率が全て零であることは，標本空間全体の確率が零であることを意味しない．\\proofend",
+      "source": {
+        "path": "lectures/PRO2/01.tex",
+        "blob_sha": "a7c5502fa48a190fb162a68314dab2ed7aeb70dd",
+        "first_line": 18,
+        "last_line": 19
+      },
+      "prior_knowledge_ids": [],
+      "mathlib_candidates": [],
+      "formal_status": "not_individually_reconciled",
+      "semantic_audit": "pending",
+      "status": "partial_draft"
+    },
+    {
+      "id": "PRO2-T-1.5",
+      "course_id": "PRO2",
+      "semester": 5,
+      "lecture": 1,
+      "number": "1.5",
+      "kind": "定理",
+      "title": "事象の単調極限",
+      "title_status": "source_title",
+      "statement_tex": "事象列 $A_n\\uparrow A$ または $A_n\\downarrow A$ なら $\\Pp(A_n)\\to\\Pp(A)$．",
+      "proof_or_solution_tex": "\\proofhead 解析学 II 第2回「測度の連続性」を適用する．減少列の場合に必要な $\\Pp(A_1)<\\infty$ は確率測度の有限性により満たされる．\\proofend",
+      "source": {
+        "path": "lectures/PRO2/01.tex",
+        "blob_sha": "a7c5502fa48a190fb162a68314dab2ed7aeb70dd",
+        "first_line": 20,
+        "last_line": 21
+      },
+      "prior_knowledge_ids": [
+        "ANA2-T-2.6"
+      ],
+      "mathlib_candidates": [],
+      "formal_status": "not_individually_reconciled",
+      "semantic_audit": "pending",
+      "status": "partial_draft"
+    },
+    {
+      "id": "PRO2-D-1.6",
+      "course_id": "PRO2",
+      "semester": 5,
+      "lecture": 1,
+      "number": "1.6",
+      "kind": "定義",
+      "title": "事象列の上極限・下極限",
+      "title_status": "source_title",
+      "statement_tex": "\\[\n \\limsup_n A_n=\\bigcap_{m\\ge1}\\bigcup_{n\\ge m}A_n,\\qquad\n \\liminf_n A_n=\\bigcup_{m\\ge1}\\bigcap_{n\\ge m}A_n .\n\\]\n前者は無限回起こる事象，後者はある時点以降常に起こる事象を表す．可算和・共通部分により両者とも事象である．",
+      "proof_or_solution_tex": null,
+      "source": {
+        "path": "lectures/PRO2/01.tex",
+        "blob_sha": "a7c5502fa48a190fb162a68314dab2ed7aeb70dd",
+        "first_line": 22,
+        "last_line": 27
+      },
+      "prior_knowledge_ids": [],
+      "mathlib_candidates": [],
+      "formal_status": "not_individually_reconciled",
+      "semantic_audit": "pending",
+      "status": "partial_draft"
+    },
+    {
+      "id": "PRO2-P-1.7",
+      "course_id": "PRO2",
+      "semester": 5,
+      "lecture": 1,
+      "number": "1.7",
+      "kind": "命題",
+      "title": "事象列について\n\\[\n \\Pp(\\liminf A_n)\\le\\liminf \\Pp(A_n)\n \\le\\limsup \\Pp(A_n)\\le\\Pp(\\limsup A_n).\n\\]",
+      "title_status": "index_only",
+      "statement_tex": "事象列について\n\\[\n \\Pp(\\liminf A_n)\\le\\liminf \\Pp(A_n)\n \\le\\limsup \\Pp(A_n)\\le\\Pp(\\limsup A_n).\n\\]",
+      "proof_or_solution_tex": "\\proofhead $B_m=\\bigcap_{n\\ge m}A_n$，$C_m=\\bigcup_{n\\ge m}A_n$ とする．$B_m$ は増大し $C_m$ は減少する．\n\\[\n \\Pp(B_m)\\le\\inf_{n\\ge m}\\Pp(A_n),\\qquad\n \\sup_{n\\ge m}\\Pp(A_n)\\le\\Pp(C_m).\n\\]\n単調極限の定理で $m\\to\\infty$ とする．\\proofend",
+      "source": {
+        "path": "lectures/PRO2/01.tex",
+        "blob_sha": "a7c5502fa48a190fb162a68314dab2ed7aeb70dd",
+        "first_line": 28,
+        "last_line": 38
+      },
+      "prior_knowledge_ids": [],
+      "mathlib_candidates": [],
+      "formal_status": "not_individually_reconciled",
+      "semantic_audit": "pending",
+      "status": "partial_draft"
+    },
+    {
+      "id": "PRO2-D-1.8",
+      "course_id": "PRO2",
+      "semester": 5,
+      "lecture": 1,
+      "number": "1.8",
+      "kind": "定義",
+      "title": "ほとんど確実",
+      "title_status": "source_title",
+      "statement_tex": "ある性質が測度零の事象の外で成立するとき，ほとんど確実に（almost surely，a.s.）成立するという．可測な事象について，これはその事象の確率が1であることと同値である．",
+      "proof_or_solution_tex": null,
+      "source": {
+        "path": "lectures/PRO2/01.tex",
+        "blob_sha": "a7c5502fa48a190fb162a68314dab2ed7aeb70dd",
+        "first_line": 39,
+        "last_line": 39
+      },
+      "prior_knowledge_ids": [],
+      "mathlib_candidates": [],
+      "formal_status": "not_individually_reconciled",
+      "semantic_audit": "pending",
+      "status": "partial_draft"
+    },
+    {
+      "id": "PRO2-P-1.9",
+      "course_id": "PRO2",
+      "semester": 5,
+      "lecture": 1,
+      "number": "1.9",
+      "kind": "命題",
+      "title": "可算個の性質がそれぞれほとんど確実に成立するなら，それらは同時にほとんど確実に成立する．",
+      "title_status": "index_only",
+      "statement_tex": "可算個の性質がそれぞれほとんど確実に成立するなら，それらは同時にほとんど確実に成立する．",
+      "proof_or_solution_tex": "\\proofhead 各性質の例外集合を含む可測零集合 $N_n$ を取る．劣加法性により $\\Pp(\\bigcup N_n)=0$．この外では全ての性質が成立する．\\proofend",
+      "source": {
+        "path": "lectures/PRO2/01.tex",
+        "blob_sha": "a7c5502fa48a190fb162a68314dab2ed7aeb70dd",
+        "first_line": 40,
+        "last_line": 41
+      },
+      "prior_knowledge_ids": [],
+      "mathlib_candidates": [],
+      "formal_status": "not_individually_reconciled",
+      "semantic_audit": "pending",
+      "status": "partial_draft"
+    },
+    {
+      "id": "PRO2-W-1.10",
+      "course_id": "PRO2",
+      "semester": 5,
+      "lecture": 1,
+      "number": "1.10",
+      "kind": "例題",
+      "title": "$[0,1]$ の一様確率で $A_n=(0,1/n)$，$B_n=(1/n,1]$ とする．",
+      "title_status": "index_only",
+      "statement_tex": "$[0,1]$ の一様確率で $A_n=(0,1/n)$，$B_n=(1/n,1]$ とする．",
+      "proof_or_solution_tex": "\\solutionhead $\\limsup A_n=\\varnothing$，$\\liminf B_n=(0,1]$．従って前者の確率は0，後者は1である．確率1の事象が標本空間全体であるとは限らない．\\proofend",
+      "source": {
+        "path": "lectures/PRO2/01.tex",
+        "blob_sha": "a7c5502fa48a190fb162a68314dab2ed7aeb70dd",
+        "first_line": 42,
+        "last_line": 43
+      },
+      "prior_knowledge_ids": [],
+      "mathlib_candidates": [],
+      "formal_status": "not_individually_reconciled",
+      "semantic_audit": "pending",
+      "status": "partial_draft"
+    },
+    {
+      "id": "PRO2-Q-1.11",
+      "course_id": "PRO2",
+      "semester": 5,
+      "lecture": 1,
+      "number": "1.11",
+      "kind": "問",
+      "title": "$A_n$ が増大列のとき，$\\liminf A_n=\\limsup A_n=\\bigcup_n A_n$ を示せ．減少列についても対応する等式を示せ．",
+      "title_status": "index_only",
+      "statement_tex": "$A_n$ が増大列のとき，$\\liminf A_n=\\limsup A_n=\\bigcup_n A_n$ を示せ．減少列についても対応する等式を示せ．",
+      "proof_or_solution_tex": null,
+      "source": {
+        "path": "lectures/PRO2/01.tex",
+        "blob_sha": "a7c5502fa48a190fb162a68314dab2ed7aeb70dd",
+        "first_line": 44,
+        "last_line": 44
+      },
+      "prior_knowledge_ids": [],
+      "mathlib_candidates": [],
+      "formal_status": "not_individually_reconciled",
+      "semantic_audit": "pending",
+      "status": "partial_draft"
+    },
+    {
+      "id": "PRO2-Q-1.12",
+      "course_id": "PRO2",
+      "semester": 5,
+      "lecture": 1,
+      "number": "1.12",
+      "kind": "問",
+      "title": "$\\Pp(A_n)=1$ ($n\\ge1$) なら $\\Pp(\\bigcap_n A_n)=1$ を示せ．非可算個の場合にはこの主張が成立しない例を与えよ．",
+      "title_status": "index_only",
+      "statement_tex": "$\\Pp(A_n)=1$ ($n\\ge1$) なら $\\Pp(\\bigcap_n A_n)=1$ を示せ．非可算個の場合にはこの主張が成立しない例を与えよ．",
+      "proof_or_solution_tex": null,
+      "source": {
+        "path": "lectures/PRO2/01.tex",
+        "blob_sha": "a7c5502fa48a190fb162a68314dab2ed7aeb70dd",
+        "first_line": 45,
+        "last_line": 45
+      },
+      "prior_knowledge_ids": [],
+      "mathlib_candidates": [],
+      "formal_status": "not_individually_reconciled",
+      "semantic_audit": "pending",
+      "status": "partial_draft"
+    },
+    {
+      "id": "PRO2-D-2.1",
+      "course_id": "PRO2",
+      "semester": 5,
+      "lecture": 2,
+      "number": "2.1",
+      "kind": "定義",
+      "title": "確率変数",
+      "title_status": "source_title",
+      "statement_tex": "確率空間 $(\\Omega,\\F,\\Pp)$ から可測空間 $(S,\\mathcal S)$ への可測写像 $X$ を $S$ 値確率変数という．$S=\\R$ のときはBorel $\\sigma$ 代数を用いる．事象 $X^{-1}(B)$ を $\\{X\\in B\\}$ と略記する．",
+      "proof_or_solution_tex": null,
+      "source": {
+        "path": "lectures/PRO2/02.tex",
+        "blob_sha": "b7ff1c181d96928436a20f8c1746992e541a0e3d",
+        "first_line": 2,
+        "last_line": 2
+      },
+      "prior_knowledge_ids": [
+        "ANA2-D-6.1"
+      ],
+      "mathlib_candidates": [],
+      "formal_status": "not_individually_reconciled",
+      "semantic_audit": "pending",
+      "status": "partial_draft"
+    },
+    {
+      "id": "PRO2-D-2.2",
+      "course_id": "PRO2",
+      "semester": 5,
+      "lecture": 2,
+      "number": "2.2",
+      "kind": "定義",
+      "title": "分布",
+      "title_status": "source_title",
+      "statement_tex": "確率変数 $X$ の像測度\n\\[\n \\mu_X(B)=\\Pp(X^{-1}(B))\\quad(B\\in\\mathcal S)\n\\]\nを $X$ の分布という．解析学 II 第11回「像測度」により測度であり，$\\mu_X(S)=1$ なので確率測度である．同じ分布を持つことを $X\\overset{d}{=}Y$ と書く．",
+      "proof_or_solution_tex": null,
+      "source": {
+        "path": "lectures/PRO2/02.tex",
+        "blob_sha": "b7ff1c181d96928436a20f8c1746992e541a0e3d",
+        "first_line": 3,
+        "last_line": 7
+      },
+      "prior_knowledge_ids": [
+        "ANA2-D-11.2"
+      ],
+      "mathlib_candidates": [
+        "Measure.map_apply",
+        "Measure.isProbabilityMeasure_map_iff"
+      ],
+      "formal_status": "source_candidate_not_run",
+      "semantic_audit": "pending",
+      "status": "partial_draft"
+    },
+    {
+      "id": "PRO2-P-2.3",
+      "course_id": "PRO2",
+      "semester": 5,
+      "lecture": 2,
+      "number": "2.3",
+      "kind": "命題",
+      "title": "分布の変換",
+      "title_status": "source_title",
+      "statement_tex": "$g:S\\to T$ が可測なら $g(X)$ も確率変数であり，$\\mu_{g(X)}=g_*\\mu_X$．特に $X\\overset{d}{=}Y$ なら $g(X)\\overset{d}{=}g(Y)$．",
+      "proof_or_solution_tex": "\\proofhead 解析学 II 第6回「生成族判定と合成」により合成は可測．可測な $C\\subset T$ について\n\\[\n \\mu_{g(X)}(C)=\\Pp(X\\in g^{-1}(C))=\\mu_X(g^{-1}(C)).\n\\]\nよって等式を得る．\\proofend",
+      "source": {
+        "path": "lectures/PRO2/02.tex",
+        "blob_sha": "b7ff1c181d96928436a20f8c1746992e541a0e3d",
+        "first_line": 8,
+        "last_line": 13
+      },
+      "prior_knowledge_ids": [
+        "ANA2-P-6.2",
+        "ANA2-D-11.2"
+      ],
+      "mathlib_candidates": [
+        "Measure.map_map"
+      ],
+      "formal_status": "source_candidate_not_run",
+      "semantic_audit": "pending",
+      "status": "partial_draft"
+    },
+    {
+      "id": "PRO2-W-2.4",
+      "course_id": "PRO2",
+      "semester": 5,
+      "lecture": 2,
+      "number": "2.4",
+      "kind": "例題",
+      "title": "一様確率空間 $[0,1]$ 上で $X(\\omega)=\\omega,\\ Y(\\omega)=1-\\omega$ とする．$X\\overset{d}{=}Y$ であるが $X=Y$ はほとんど確実に",
+      "title_status": "index_only",
+      "statement_tex": "一様確率空間 $[0,1]$ 上で $X(\\omega)=\\omega,\\ Y(\\omega)=1-\\omega$ とする．$X\\overset{d}{=}Y$ であるが $X=Y$ はほとんど確実には成立しない．",
+      "proof_or_solution_tex": "\\solutionhead 平行移動と反射に対するLebesgue測度の不変性から両者の分布は一様分布．一致事象は一点集合 $\\{1/2\\}$ である．同一分布と概等しいことを区別する必要がある．\\proofend",
+      "source": {
+        "path": "lectures/PRO2/02.tex",
+        "blob_sha": "b7ff1c181d96928436a20f8c1746992e541a0e3d",
+        "first_line": 14,
+        "last_line": 15
+      },
+      "prior_knowledge_ids": [],
+      "mathlib_candidates": [],
+      "formal_status": "not_individually_reconciled",
+      "semantic_audit": "pending",
+      "status": "partial_draft"
+    },
+    {
+      "id": "PRO2-D-2.5",
+      "course_id": "PRO2",
+      "semester": 5,
+      "lecture": 2,
+      "number": "2.5",
+      "kind": "定義",
+      "title": "分布関数",
+      "title_status": "source_title",
+      "statement_tex": "実数値確率変数 $X$ に対し $F_X(x)=\\Pp(X\\le x)$ と定める．",
+      "proof_or_solution_tex": null,
+      "source": {
+        "path": "lectures/PRO2/02.tex",
+        "blob_sha": "b7ff1c181d96928436a20f8c1746992e541a0e3d",
+        "first_line": 16,
+        "last_line": 16
+      },
+      "prior_knowledge_ids": [],
+      "mathlib_candidates": [],
+      "formal_status": "not_individually_reconciled",
+      "semantic_audit": "pending",
+      "status": "partial_draft"
+    },
+    {
+      "id": "PRO2-T-2.6",
+      "course_id": "PRO2",
+      "semester": 5,
+      "lecture": 2,
+      "number": "2.6",
+      "kind": "定理",
+      "title": "分布関数の特徴付けの必要性",
+      "title_status": "source_title",
+      "statement_tex": "$F_X$ は単調非減少，右連続であり，$F_X(-\\infty)=0,F_X(+\\infty)=1$ を満たす．さらに\n\\[\n \\Pp(a<X\\le b)=F_X(b)-F_X(a),\\qquad\n \\Pp(X=x)=F_X(x)-F_X(x-).\n\\]",
+      "proof_or_solution_tex": "\\proofhead 事象の包含から単調性．$x_n\\downarrow x$ なら $\\{X\\le x_n\\}\\downarrow\\{X\\le x\\}$ なので第1回の単調極限を使う．$n\\to\\infty$ で $\\{X\\le n\\}\\uparrow\\Omega$，$\\{X\\le -n\\}\\downarrow\\varnothing$．区間確率は差集合の加法性から従う．$F_X(x-)=\\Pp(X<x)$ は $\\{X\\le x-1/n\\}\\uparrow\\{X<x\\}$ による．\\proofend",
+      "source": {
+        "path": "lectures/PRO2/02.tex",
+        "blob_sha": "b7ff1c181d96928436a20f8c1746992e541a0e3d",
+        "first_line": 17,
+        "last_line": 22
+      },
+      "prior_knowledge_ids": [],
+      "mathlib_candidates": [],
+      "formal_status": "not_individually_reconciled",
+      "semantic_audit": "pending",
+      "status": "partial_draft"
+    },
+    {
+      "id": "PRO2-T-2.7",
+      "course_id": "PRO2",
+      "semester": 5,
+      "lecture": 2,
+      "number": "2.7",
+      "kind": "定理",
+      "title": "分布関数の一意性",
+      "title_status": "source_title",
+      "statement_tex": "実数値確率変数について $F_X=F_Y$ と $X\\overset{d}{=}Y$ は同値である．",
+      "proof_or_solution_tex": "\\proofhead 半直線 $(-\\infty,x]$ と $\\R$ は $\\pi$ 系をなし，Borel $\\sigma$ 代数を生成する．両分布は有限測度であり，解析学 II 第2回「有限測度の一意性」によって結論が従う．逆は定義から明らかである．\\proofend",
+      "source": {
+        "path": "lectures/PRO2/02.tex",
+        "blob_sha": "b7ff1c181d96928436a20f8c1746992e541a0e3d",
+        "first_line": 23,
+        "last_line": 24
+      },
+      "prior_knowledge_ids": [
+        "ANA2-P-2.8"
+      ],
+      "mathlib_candidates": [],
+      "formal_status": "not_individually_reconciled",
+      "semantic_audit": "pending",
+      "status": "partial_draft"
+    },
+    {
+      "id": "PRO2-T-2.8",
+      "course_id": "PRO2",
+      "semester": 5,
+      "lecture": 2,
+      "number": "2.8",
+      "kind": "定理",
+      "title": "分布関数からの確率変数の構成",
+      "title_status": "source_title",
+      "statement_tex": "単調非減少・右連続な $F:\\R\\to[0,1]$ が両端で0,1に収束するなら，これを分布関数とする確率変数が存在する．",
+      "proof_or_solution_tex": "\\proofhead $(0,1)$ にBorel Lebesgue確率を入れ，\n\\[\n Q(u)=\\inf\\{x\\in\\R:F(x)\\ge u\\}\\quad(0<u<1)\n\\]\nとおく．両端の極限から集合は空でなく下に有界なので $Q(u)$ は有限．任意の $x$ について\n\\[\n Q(u)\\le x\\quad\\Longleftrightarrow\\quad u\\le F(x).\n\\]\n右から左は定義による．左から右について，任意の $\\varepsilon>0$ に対し $y<x+\\varepsilon$ で $F(y)\\ge u$ となる $y$ が存在するので $F(x+\\varepsilon)\\ge u$．右連続性から $F(x)\\ge u$．従って $\\{Q\\le x\\}=(0,1)\\cap(0,F(x)]$ はBorel集合であり，半直線による生成族判定から $Q$ は可測である．その確率は $F(x)$ となる．\\proofend",
+      "source": {
+        "path": "lectures/PRO2/02.tex",
+        "blob_sha": "b7ff1c181d96928436a20f8c1746992e541a0e3d",
+        "first_line": 25,
+        "last_line": 34
+      },
+      "prior_knowledge_ids": [
+        "ANA2-P-6.2"
+      ],
+      "mathlib_candidates": [],
+      "formal_status": "not_individually_reconciled",
+      "semantic_audit": "pending",
+      "status": "partial_draft"
+    },
+    {
+      "id": "PRO2-W-2.9",
+      "course_id": "PRO2",
+      "semester": 5,
+      "lecture": 2,
+      "number": "2.9",
+      "kind": "例題",
+      "title": "逆変換法",
+      "title_status": "source_title",
+      "statement_tex": "$F(x)=1-e^{-\\lambda x}$ ($x\\ge0,\\lambda>0$)，$x<0$ では0とする．",
+      "proof_or_solution_tex": "\\solutionhead 一様確率変数 $U$ に対して $Q(U)=-\\lambda^{-1}\\log(1-U)$ はこの分布関数を持つ．不連続な $F$ にも前定理は適用でき，通常の逆関数の存在は必要ない．\\proofend",
+      "source": {
+        "path": "lectures/PRO2/02.tex",
+        "blob_sha": "b7ff1c181d96928436a20f8c1746992e541a0e3d",
+        "first_line": 35,
+        "last_line": 36
+      },
+      "prior_knowledge_ids": [],
+      "mathlib_candidates": [],
+      "formal_status": "not_individually_reconciled",
+      "semantic_audit": "pending",
+      "status": "partial_draft"
+    },
+    {
+      "id": "PRO2-W-2.10",
+      "course_id": "PRO2",
+      "semester": 5,
+      "lecture": 2,
+      "number": "2.10",
+      "kind": "例題",
+      "title": "混合分布",
+      "title_status": "source_title",
+      "statement_tex": "確率 $a$ で0，確率 $1-a$ で区間 $[0,1]$ の一様分布を選ぶ ($0<a<1$)．分布は $a\\delta_0+(1-a)\\lambda|_{[0,1]}$ であり，$0\\le x<1$ では $F(x)=a+(1-a)x$．",
+      "proof_or_solution_tex": "\\solutionhead $F$ は0で跳躍するので分布全体はLebesgue測度に関する密度を持たない．一方 $(0,1)$ での連続成分は密度 $1-a$ を持つ．測度による定義ではこのようなモデルも一つの確率変数の分布として扱える．\\proofend",
+      "source": {
+        "path": "lectures/PRO2/02.tex",
+        "blob_sha": "b7ff1c181d96928436a20f8c1746992e541a0e3d",
+        "first_line": 37,
+        "last_line": 38
+      },
+      "prior_knowledge_ids": [],
+      "mathlib_candidates": [],
+      "formal_status": "not_individually_reconciled",
+      "semantic_audit": "pending",
+      "status": "partial_draft"
+    },
+    {
+      "id": "PRO2-Q-2.11",
+      "course_id": "PRO2",
+      "semester": 5,
+      "lecture": 2,
+      "number": "2.11",
+      "kind": "問",
+      "title": "$F_X$ が全ての点で連続であることと，任意の $x$ に対し $\\Pp(X=x)=0$ が成り立つことが同値であることを示せ．",
+      "title_status": "index_only",
+      "statement_tex": "$F_X$ が全ての点で連続であることと，任意の $x$ に対し $\\Pp(X=x)=0$ が成り立つことが同値であることを示せ．",
+      "proof_or_solution_tex": null,
+      "source": {
+        "path": "lectures/PRO2/02.tex",
+        "blob_sha": "b7ff1c181d96928436a20f8c1746992e541a0e3d",
+        "first_line": 39,
+        "last_line": 39
+      },
+      "prior_knowledge_ids": [],
+      "mathlib_candidates": [],
+      "formal_status": "not_individually_reconciled",
+      "semantic_audit": "pending",
+      "status": "partial_draft"
+    },
+    {
+      "id": "PRO2-Q-2.12",
+      "course_id": "PRO2",
+      "semester": 5,
+      "lecture": 2,
+      "number": "2.12",
+      "kind": "問",
+      "title": "前の混合分布について分位点関数 $Q$ を計算し，逆変換法でこの分布を生成せよ．",
+      "title_status": "index_only",
+      "statement_tex": "前の混合分布について分位点関数 $Q$ を計算し，逆変換法でこの分布を生成せよ．",
+      "proof_or_solution_tex": null,
+      "source": {
+        "path": "lectures/PRO2/02.tex",
+        "blob_sha": "b7ff1c181d96928436a20f8c1746992e541a0e3d",
+        "first_line": 40,
+        "last_line": 40
+      },
+      "prior_knowledge_ids": [],
+      "mathlib_candidates": [],
+      "formal_status": "not_individually_reconciled",
+      "semantic_audit": "pending",
+      "status": "partial_draft"
+    },
+    {
+      "id": "PRO2-D-3.1",
+      "course_id": "PRO2",
+      "semester": 5,
+      "lecture": 3,
+      "number": "3.1",
+      "kind": "定義",
+      "title": "期待値",
+      "title_status": "source_title",
+      "statement_tex": "実数値可積分確率変数 $X$ に対し\n\\[\n \\E X=\\int_\\Omega X\\,d\\Pp\n\\]\nと定める．非負確率変数に対しては拡張実数値の積分を許す．可積分とは $\\E|X|<\\infty$ を意味する．正部分と負部分が共に無限の変数に実数値期待値を割り当てない．",
+      "proof_or_solution_tex": null,
+      "source": {
+        "path": "lectures/PRO2/03.tex",
+        "blob_sha": "f0356c14f965560ea78267944f0c57ed9166172f",
+        "first_line": 2,
+        "last_line": 6
+      },
+      "prior_knowledge_ids": [],
+      "mathlib_candidates": [],
+      "formal_status": "not_individually_reconciled",
+      "semantic_audit": "pending",
+      "status": "partial_draft"
+    },
+    {
+      "id": "PRO2-P-3.2",
+      "course_id": "PRO2",
+      "semester": 5,
+      "lecture": 3,
+      "number": "3.2",
+      "kind": "命題",
+      "title": "期待値の基本性質",
+      "title_status": "source_title",
+      "statement_tex": "可積分な $X,Y$ と実数 $a,b$ について $\\E(aX+bY)=a\\E X+b\\E Y$．$X\\le Y$ a.s. なら $\\E X\\le\\E Y$．$|\\E X|\\le\\E|X|$，$\\E\\ind_A=\\Pp(A)$．",
+      "proof_or_solution_tex": "\\proofhead 解析学 II 第8回「線形性と評価」を確率測度に適用する．指示関数は非負単関数の積分の定義による．\\proofend",
+      "source": {
+        "path": "lectures/PRO2/03.tex",
+        "blob_sha": "f0356c14f965560ea78267944f0c57ed9166172f",
+        "first_line": 7,
+        "last_line": 8
+      },
+      "prior_knowledge_ids": [
+        "ANA2-T-8.3"
+      ],
+      "mathlib_candidates": [],
+      "formal_status": "not_individually_reconciled",
+      "semantic_audit": "pending",
+      "status": "partial_draft"
+    },
+    {
+      "id": "PRO2-T-3.3",
+      "course_id": "PRO2",
+      "semester": 5,
+      "lecture": 3,
+      "number": "3.3",
+      "kind": "定理",
+      "title": "分布による期待値の計算",
+      "title_status": "source_title",
+      "statement_tex": "$X$ を $S$ 値確率変数，$h:S\\to\\R$ を可測関数とする．$h\\ge0$ の場合は拡張値で，また $\\int|h|\\,d\\mu_X<\\infty$ の場合は実数値で\n\\[\n \\E h(X)=\\int_S h(x)\\,d\\mu_X(x)\n\\]\nが成立する．可積分性は $h(X)$ と $h$ のそれぞれの測度に関する可積分性が同値である．",
+      "proof_or_solution_tex": "\\proofhead $\\mu_X=X_*\\Pp$ であるから解析学 II 第11回「像測度に関する積分変換」を適用する．\\proofend",
+      "source": {
+        "path": "lectures/PRO2/03.tex",
+        "blob_sha": "f0356c14f965560ea78267944f0c57ed9166172f",
+        "first_line": 9,
+        "last_line": 14
+      },
+      "prior_knowledge_ids": [
+        "ANA2-T-11.3"
+      ],
+      "mathlib_candidates": [
+        "integral_map_of_stronglyMeasurable",
+        "integral_map"
+      ],
+      "formal_status": "source_candidate_not_run",
+      "semantic_audit": "pending",
+      "status": "partial_draft"
+    },
+    {
+      "id": "PRO2-C-3.4",
+      "course_id": "PRO2",
+      "semester": 5,
+      "lecture": 3,
+      "number": "3.4",
+      "kind": "系",
+      "title": "同一分布の実数値確率変数 $X,Y$ に対して非負Borel関数 $h$ の期待値 $\\E h(X),\\E h(Y)$ は一致する．$h(X)$ が可積分なら $h(Y)$ も可積分であり期待値が一致",
+      "title_status": "index_only",
+      "statement_tex": "同一分布の実数値確率変数 $X,Y$ に対して非負Borel関数 $h$ の期待値 $\\E h(X),\\E h(Y)$ は一致する．$h(X)$ が可積分なら $h(Y)$ も可積分であり期待値が一致する．",
+      "proof_or_solution_tex": "\\proofhead 前定理の右辺が両者の共通の分布に関する積分であることによる．\\proofend",
+      "source": {
+        "path": "lectures/PRO2/03.tex",
+        "blob_sha": "f0356c14f965560ea78267944f0c57ed9166172f",
+        "first_line": 15,
+        "last_line": 16
+      },
+      "prior_knowledge_ids": [],
+      "mathlib_candidates": [],
+      "formal_status": "not_individually_reconciled",
+      "semantic_audit": "pending",
+      "status": "partial_draft"
+    },
+    {
+      "id": "PRO2-W-3.5",
+      "course_id": "PRO2",
+      "semester": 5,
+      "lecture": 3,
+      "number": "3.5",
+      "kind": "例題",
+      "title": "離散・密度表示の統一",
+      "title_status": "source_title",
+      "statement_tex": "離散分布 $\\mu_X=\\sum_j p_j\\delta_{x_j}$ を持つ場合は $\\E h(X)=\\sum_jp_jh(x_j)$，密度 $f$ を持つ分布の場合は $\\E h(X)=\\int_\\R h(x)f(x)\\,dx$ である．",
+      "proof_or_solution_tex": "\\solutionhead 前定理と解析学 II 第11回「密度付き測度の積分」を用いる．非負の場合は無限値を許し，符号付きの場合は絶対可積分性を要する．離散分布・連続分布の計算が同じ定理に帰着した．\\proofend",
+      "source": {
+        "path": "lectures/PRO2/03.tex",
+        "blob_sha": "f0356c14f965560ea78267944f0c57ed9166172f",
+        "first_line": 17,
+        "last_line": 18
+      },
+      "prior_knowledge_ids": [
+        "ANA2-T-11.7"
+      ],
+      "mathlib_candidates": [],
+      "formal_status": "not_individually_reconciled",
+      "semantic_audit": "pending",
+      "status": "partial_draft"
+    },
+    {
+      "id": "PRO2-D-3.6",
+      "course_id": "PRO2",
+      "semester": 5,
+      "lecture": 3,
+      "number": "3.6",
+      "kind": "定義",
+      "title": "モーメント",
+      "title_status": "source_title",
+      "statement_tex": "$p>0$ に対して $\\E|X|^p$ を $p$ 次絶対モーメントという．$\\E X^2<\\infty$ なら分散を $\\operatorname{Var}(X)=\\E[(X-\\E X)^2]$ と定める．",
+      "proof_or_solution_tex": null,
+      "source": {
+        "path": "lectures/PRO2/03.tex",
+        "blob_sha": "f0356c14f965560ea78267944f0c57ed9166172f",
+        "first_line": 19,
+        "last_line": 19
+      },
+      "prior_knowledge_ids": [],
+      "mathlib_candidates": [],
+      "formal_status": "not_individually_reconciled",
+      "semantic_audit": "pending",
+      "status": "partial_draft"
+    },
+    {
+      "id": "PRO2-P-3.7",
+      "course_id": "PRO2",
+      "semester": 5,
+      "lecture": 3,
+      "number": "3.7",
+      "kind": "命題",
+      "title": "分散の計算",
+      "title_status": "source_title",
+      "statement_tex": "二次モーメントが有限なら一次絶対モーメントは有限であり，\n\\[\n \\operatorname{Var}(X)=\\E X^2-(\\E X)^2.\n\\]\nまた任意の $c\\in\\R$ に対し $\\E(X-c)^2=\\operatorname{Var}(X)+(\\E X-c)^2$．",
+      "proof_or_solution_tex": "\\proofhead $|x|\\le1+x^2$ により可積分性が従う．二乗を展開して期待値の線形性を用いる．第二式では $X-c=(X-\\E X)+(\\E X-c)$ の交差項の期待値が零となる．従って二乗誤差を最小にする定数は期待値である．\\proofend",
+      "source": {
+        "path": "lectures/PRO2/03.tex",
+        "blob_sha": "f0356c14f965560ea78267944f0c57ed9166172f",
+        "first_line": 20,
+        "last_line": 25
+      },
+      "prior_knowledge_ids": [],
+      "mathlib_candidates": [],
+      "formal_status": "not_individually_reconciled",
+      "semantic_audit": "pending",
+      "status": "partial_draft"
+    },
+    {
+      "id": "PRO2-T-3.8",
+      "course_id": "PRO2",
+      "semester": 5,
+      "lecture": 3,
+      "number": "3.8",
+      "kind": "定理",
+      "title": "尾積分によるモーメント",
+      "title_status": "source_title",
+      "statement_tex": "$Z\\ge0$ を確率変数，$p>0$ とする．拡張非負実数の等式として\n\\[\n \\E Z^p=p\\int_0^\\infty t^{p-1}\\Pp(Z>t)\\,dt\n\\]\nが成立する．",
+      "proof_or_solution_tex": "\\proofhead 解析学 II 第13回の layer-cake representation を $Z^p$ に適用すると $\\E Z^p=\\int_0^\\infty\\Pp(Z^p>s)\\,ds$．$s=t^p$ と変数変換する．あるいは積可測な非負関数 $p t^{p-1}\\ind_{\\{t<Z(\\omega)\\}}$ にTonelliの定理を適用して直接得る．\\proofend",
+      "source": {
+        "path": "lectures/PRO2/03.tex",
+        "blob_sha": "f0356c14f965560ea78267944f0c57ed9166172f",
+        "first_line": 26,
+        "last_line": 31
+      },
+      "prior_knowledge_ids": [
+        "ANA2-T-13.6",
+        "ANA2-T-13.1"
+      ],
+      "mathlib_candidates": [],
+      "formal_status": "not_individually_reconciled",
+      "semantic_audit": "pending",
+      "status": "partial_draft"
+    },
+    {
+      "id": "PRO2-W-3.9",
+      "course_id": "PRO2",
+      "semester": 5,
+      "lecture": 3,
+      "number": "3.9",
+      "kind": "例題",
+      "title": "Pareto型の尾確率",
+      "title_status": "source_title",
+      "statement_tex": "$\\alpha>0$，$Z\\ge1$ かつ $\\Pp(Z>t)=t^{-\\alpha}$ ($t\\ge1$) とする．この分布は第2回の構成定理から存在する．",
+      "proof_or_solution_tex": "\\solutionhead $t<1$ では尾確率は1なので\n\\[\n \\E Z^p=1+p\\int_1^\\infty t^{p-1-\\alpha}dt\n =\\begin{cases}\\alpha/(\\alpha-p)&p<\\alpha,\\\\\n +\\infty&p\\ge\\alpha.\\end{cases}\n\\]\n例えば $1<\\alpha\\le2$ では有限な平均を持つが分散は有限でない．後に大数法則と中心極限定理の仮定の違いが重要になる．\\proofend",
+      "source": {
+        "path": "lectures/PRO2/03.tex",
+        "blob_sha": "f0356c14f965560ea78267944f0c57ed9166172f",
+        "first_line": 32,
+        "last_line": 39
+      },
+      "prior_knowledge_ids": [],
+      "mathlib_candidates": [],
+      "formal_status": "not_individually_reconciled",
+      "semantic_audit": "pending",
+      "status": "partial_draft"
+    },
+    {
+      "id": "PRO2-P-3.10",
+      "course_id": "PRO2",
+      "semester": 5,
+      "lecture": 3,
+      "number": "3.10",
+      "kind": "命題",
+      "title": "Markovの不等式",
+      "title_status": "source_title",
+      "statement_tex": "$Z\\ge0$，$a>0$ なら $\\Pp(Z\\ge a)\\le a^{-1}\\E Z$．",
+      "proof_or_solution_tex": "\\proofhead 点ごとの不等式 $a\\ind_{\\{Z\\ge a\\}}\\le Z$ を積分する．期待値が無限の場合も拡張値として成立する．\\proofend",
+      "source": {
+        "path": "lectures/PRO2/03.tex",
+        "blob_sha": "f0356c14f965560ea78267944f0c57ed9166172f",
+        "first_line": 40,
+        "last_line": 41
+      },
+      "prior_knowledge_ids": [],
+      "mathlib_candidates": [],
+      "formal_status": "not_individually_reconciled",
+      "semantic_audit": "pending",
+      "status": "partial_draft"
+    },
+    {
+      "id": "PRO2-C-3.11",
+      "course_id": "PRO2",
+      "semester": 5,
+      "lecture": 3,
+      "number": "3.11",
+      "kind": "系",
+      "title": "Chebyshevの不等式",
+      "title_status": "source_title",
+      "statement_tex": "$X$ が有限二次モーメントを持つなら，$\\varepsilon>0$ に対して\n\\[\n \\Pp(|X-\\E X|\\ge\\varepsilon)\\le\\frac{\\operatorname{Var}(X)}{\\varepsilon^2}.\n\\]",
+      "proof_or_solution_tex": "\\proofhead $Z=|X-\\E X|^2,\\ a=\\varepsilon^2$ としてMarkovの不等式を適用する．\\proofend",
+      "source": {
+        "path": "lectures/PRO2/03.tex",
+        "blob_sha": "f0356c14f965560ea78267944f0c57ed9166172f",
+        "first_line": 42,
+        "last_line": 46
+      },
+      "prior_knowledge_ids": [],
+      "mathlib_candidates": [],
+      "formal_status": "not_individually_reconciled",
+      "semantic_audit": "pending",
+      "status": "partial_draft"
+    },
+    {
+      "id": "PRO2-Q-3.12",
+      "course_id": "PRO2",
+      "semester": 5,
+      "lecture": 3,
+      "number": "3.12",
+      "kind": "問",
+      "title": "指数分布の尾確率 $\\Pp(X>t)=e^{-\\lambda t}$ ($t\\ge0$) から，尾積分公式で平均と二次モーメントを計算せよ．",
+      "title_status": "index_only",
+      "statement_tex": "指数分布の尾確率 $\\Pp(X>t)=e^{-\\lambda t}$ ($t\\ge0$) から，尾積分公式で平均と二次モーメントを計算せよ．",
+      "proof_or_solution_tex": null,
+      "source": {
+        "path": "lectures/PRO2/03.tex",
+        "blob_sha": "f0356c14f965560ea78267944f0c57ed9166172f",
+        "first_line": 47,
+        "last_line": 47
+      },
+      "prior_knowledge_ids": [],
+      "mathlib_candidates": [],
+      "formal_status": "not_individually_reconciled",
+      "semantic_audit": "pending",
+      "status": "partial_draft"
+    },
+    {
+      "id": "PRO2-Q-3.13",
+      "course_id": "PRO2",
+      "semester": 5,
+      "lecture": 3,
+      "number": "3.13",
+      "kind": "問",
+      "title": "非負確率変数 $Z$ について $\\E Z=0$ なら $Z=0$ a.s. であることをMarkovの不等式から示せ．",
+      "title_status": "index_only",
+      "statement_tex": "非負確率変数 $Z$ について $\\E Z=0$ なら $Z=0$ a.s. であることをMarkovの不等式から示せ．",
+      "proof_or_solution_tex": null,
+      "source": {
+        "path": "lectures/PRO2/03.tex",
+        "blob_sha": "f0356c14f965560ea78267944f0c57ed9166172f",
+        "first_line": 48,
+        "last_line": 48
+      },
+      "prior_knowledge_ids": [],
+      "mathlib_candidates": [],
+      "formal_status": "not_individually_reconciled",
+      "semantic_audit": "pending",
+      "status": "partial_draft"
+    },
+    {
+      "id": "PRO2-Q-3.14",
+      "course_id": "PRO2",
+      "semester": 5,
+      "lecture": 3,
+      "number": "3.14",
+      "kind": "問",
+      "title": "$X$ が有限な $q$ 次絶対モーメントを持つとき，$0<p<q$ なら $\\E|X|^p<\\infty$ を示せ．",
+      "title_status": "index_only",
+      "statement_tex": "$X$ が有限な $q$ 次絶対モーメントを持つとき，$0<p<q$ なら $\\E|X|^p<\\infty$ を示せ．",
+      "proof_or_solution_tex": null,
+      "source": {
+        "path": "lectures/PRO2/03.tex",
+        "blob_sha": "f0356c14f965560ea78267944f0c57ed9166172f",
+        "first_line": 49,
+        "last_line": 49
+      },
+      "prior_knowledge_ids": [],
+      "mathlib_candidates": [],
+      "formal_status": "not_individually_reconciled",
+      "semantic_audit": "pending",
+      "status": "partial_draft"
+    }
+  ],
+  "formal_review": {
+    "status": "not_run",
+    "fixed_mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "development_path": "verification/drafts/PRO2-development.lean"
+  },
+  "pdf_review": {
+    "status": "pending"
+  }
+}
