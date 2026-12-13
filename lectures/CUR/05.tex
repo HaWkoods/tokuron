@@ -1,10 +1,10 @@
 \lecture{Frenet--Serretの公式と曲線の基本定理}
-\statement{定理}{（Frenet--Serret公式）} $\kappa>0$ の単位速度空間曲線について
+\statement{定理}{（Frenet--Serret公式）} 区間 $I\subset\mathbb R$ 上の単位速度空間曲線 $\alpha:I\to\mathbb R^3$ が正曲率 $\kappa>0$ をもつとする．そのFrenet標構 $(T,N,B)$ と捩率 $\tau$ について
 \[
  T'=\kappa N,\quad N'=-\kappa T+\tau B,\quad B'=-\tau N.
 \]
 \proofhead 正規直交性を微分すれば標構の微分の係数行列は歪対称である．前回の $T',B'$ の式から残りの $N'$ が定まる．\proofend
-\statement{命題}{（線形系の存在と一意性）} 連続な行列関数 $A$ と初期行列 $Y_0$ に対し $Y'=YA,\ Y(s_0)=Y_0$ は区間全体で一意に解をもつ．
+\statement{命題}{（線形系の存在と一意性）} 区間 $I\subset\mathbb R$，点 $s_0\in I$，正整数 $m,n$ をとる．連続な行列関数 $A$ と初期行列 $Y_0$ に対し $Y'=YA,\ Y(s_0)=Y_0$ は区間全体で一意に解をもつ．
 \proofhead 初期点 $s_0$ を含むコンパクトな小区間で $M=\sup\|A\|$ とし，長さ $\delta$ を $M\delta<1$ となるように取る．行列ノルムには Frobenius ノルムを用いる（劣乗法性は Cauchy--Schwarz の不等式による）．連続行列関数の空間を上限ノルムで測れば完備である．実際，Cauchy列は成分ごとに一様収束し，極限の連続性は三角不等式による通常の $\varepsilon$ 論法で従う．
 \[
  (\mathcal FY)(s)=Y_0+\int_{s_0}^sY(u)A(u)\,du
@@ -12,13 +12,13 @@
 は連続行列関数を連続行列関数に移し，劣乗法性を満たす行列ノルムについて
 \[\|\mathcal FY-\mathcal FZ\|_\infty\le M\delta\|Y-Z\|_\infty.\]
 従って縮小写像である．位相空間論「Banachの不動点定理」により一意な不動点をもつ．微分積分学の基本定理で微分方程式を得る．初期点 $s_0$ と任意の $s$ を含む閉区間では $A$ が有界である．これを $M\delta<1$ となる小区間に分け，端点値を次の初期値として右または左へ順次延長する．継ぎ目では値が一致し，方程式より左右の導関数も一致する．二つの延長は共通の区間上で初期値から同じ手順で一意性を適用できるため一致する．従って各点への解は貼り合わさり，区間全体の一意な解を与える．$A$ が滑らかなら方程式を繰り返し微分して解も滑らかである．\proofend
-\statement{定理}{（空間曲線の基本定理）} 滑らかな $\kappa>0,\tau$ は，向きを保つ剛体運動を除いて一意に単位速度空間曲線を定める．
+\statement{定理}{（空間曲線の基本定理）} 区間 $I\subset\mathbb R$ 上の滑らかな実数値関数 $\kappa,\tau:I\to\mathbb R$（$\kappa>0$） は，向きを保つ剛体運動を除いて一意に単位速度空間曲線を定める．
 \proofhead $F=(T,N,B)$ に対して
 \[
  F'=FA,\quad A=\begin{pmatrix}0&-\kappa&0\\ \kappa&0&-\tau\\0&\tau&0\end{pmatrix}
 \]
 を初期値 $F_0\in SO(3)$ で解く（$SO(3)$ は行列式1の直交行列の集合を表すだけであり，群論を仮定しない）．$(FF^t)'=F(A+A^t)F^t=0$ より $FF^t=I$．行列式は連続で初期値1なので常に1．$\alpha(s)=p+\int_{s_0}^{s}T(u)\,du$ とおく．$|T|=1$，$T'=\kappa N$ と $B'=-\tau N$ から，$\alpha$ は所定の曲率と捩率をもつ．初期標構・初期点を剛体運動で一致させれば線形系の一意性により二曲線は一致する．\proofend
-\statement{例}{} $\kappa,\tau$ が定数なら $\tau T+\kappa B$ は一定ベクトルである．従って接線と一定方向との角度は一定である．
+\statement{例}{} 区間 $I\subset\mathbb R$ 上の単位速度空間曲線 $\alpha:I\to\mathbb R^3$ のFrenet標構 $(T,N,B)$ を考える．$\kappa,\tau$ が定数なら $\tau T+\kappa B$ は一定ベクトルである．従って接線と一定方向との角度は一定である．
 \statement{命題}{（行列関数の空間の完備性）} コンパクト区間 $J$ 上の連続な実 $m\times n$ 行列関数全体は，上限 Frobenius ノルムによる距離について完備である．
 \proofhead $|C|_F^2=\sum_{i,j}c_{ij}^2$ と定める．線形代数学 I の Cauchy--Schwarz の不等式により
 \[
@@ -35,9 +35,9 @@ $s_0\in J$ に対し，この上限が $\varepsilon/3$ 未満となる $j$ を�
  \alpha(s)=(a\cos(ds),a\sin(ds),bds)
 \]
 は単位速度で，$\kappa=k,\tau=q$ を満たす．基本定理より任意の同じ曲率・捩率を持つ曲線はこれと向きを保つ剛体運動で一致する．また $q=0$ の場合は半径 $1/k$ の円である．
-\statement{命題}{（曲線の合同判定における初期条件）} 同一区間の単位速度空間曲線 $\alpha,\beta$ が正曲率を持ち，曲率と捩率が一致するならば，一つの行列 $Q$（$Q^tQ=I,\det Q=1$）と一つの定数ベクトル $a$ により $\beta=Q\alpha+a$ と書ける．
+\statement{命題}{（曲線の合同判定における初期条件）} 区間 $I\subset\mathbb R$ 上で考える．同一区間の単位速度空間曲線 $\alpha,\beta$ が正曲率を持ち，曲率と捩率が一致するならば，一つの行列 $Q$（$Q^tQ=I,\det Q=1$）と一つの定数ベクトル $a$ により $\beta=Q\alpha+a$ と書ける．
 \proofhead 共通の $s_0$ で両標構を $F_\alpha,F_\beta$ とすると $Q=F_\beta(s_0)F_\alpha(s_0)^t$ は向きを保つ直交行列である．$QF_\alpha$ と $F_\beta$ は同じ方程式と初期値を持つので一致する．第一列を比較して $\beta'=Q\alpha'$．積分すると $\beta=Q\alpha+\beta(s_0)-Q\alpha(s_0)$ である．\proofend
-\statement{命題}{（一定方向を持つ接線と一般螺旋）} 正曲率の単位速度空間曲線について，接線 $T$ がある一定単位ベクトル $e$ と一定角をなすことと，$\tau/\kappa$ が一定であることは同値である．
+\statement{命題}{（一定方向を持つ接線と一般螺旋）} 区間 $I\subset\mathbb R$ 上の単位速度空間曲線 $\alpha:I\to\mathbb R^3$ が正曲率 $\kappa>0$ をもつとき，接線 $T$ がある一定単位ベクトル $e$ と一定角をなすことと，$\tau/\kappa$ が一定であることは同値である．
 \proofhead $\langle T,e\rangle=c$ が一定とする．微分して $\kappa\langle N,e\rangle=0$，従って $e=cT+dB$ と書ける．$|e|=1$ より $d^2=1-c^2$ であり，連続性から $d$ は一定．もし $d=0$ なら $T$ が一定になり $\kappa>0$ に矛盾する．Frenet--Serret公式を代入すると
 \[
  0=e'=(c\kappa-d\tau)N
