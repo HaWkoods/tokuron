@@ -1,0 +1,41 @@
+\lecture{理論・モデル・意味論的帰結}
+\statement{定義}{（理論とモデル）}$L$ 文の集合 $T$ を $L$ 理論と呼ぶ．全ての $A\in T$ を満たす構造 $\mathcal M$ を $T$ のモデルと呼び，$\mathcal M\models T$ と書く．モデルが存在する理論は充足可能である．文 $A$ に対し $T\models A$ とは全ての $T$ のモデルが $A$ を満たすことをいう．全構造で真となる文を妥当式という．
+\statement{例題}{（順序の理論）}言語 $L=\{\le\}$ に対して
+\begin{align*}
+ &\forall x(x\le x),\\
+ &\forall x\forall y((x\le y\land y\le x)\to x=y),\\
+ &\forall x\forall y\forall z((x\le y\land y\le z)\to x\le z)
+\end{align*}
+からなる理論を考える．
+\solutionhead モデルは非空の半順序集合である．$\forall x\forall y(x\le y\lor y\le x)$ を加えると全順序集合の理論を得る．二元集合の等号関係は前者のモデルだが後者のモデルではない．\proofend
+\statement{命題}{（反例による帰結の特徴付け）}$T\models A$ と $T\cup\{\neg A\}$ が充足不能であることは同値である．また $T\cup\{A\}\models B$ と $T\models A\to B$ は同値である．
+\proofhead 第一の両条件の否定は $T$ を満たすが $A$ を満たさない構造の存在である．第二では $T$ のモデルで $A$ が真，$B$ が偽となることが共通の反例条件である．\proofend
+\statement{定義}{（意味論的閉包）}$\operatorname{Cn}(T)=\{A:A\text{ は }L\text{ 文},\ T\models A\}$ と定める．
+\statement{命題}{（閉包の性質）}$T\subset\operatorname{Cn}(T)$，$T\subset S$ なら $\operatorname{Cn}(T)\subset\operatorname{Cn}(S)$，また $\operatorname{Cn}(\operatorname{Cn}(T))=\operatorname{Cn}(T)$．
+\proofhead 第一は定義．第二は $S$ のモデルが $T$ のモデルであることによる．$T$ のモデルはその全帰結を満たし，逆は第一の包含関係による．両理論は同じモデルを持つので第三の等式を得る．\proofend
+\statement{定義}{（構造の同型）}$L$ 構造 $\mathcal M,\mathcal N$ の同型とは全単射 $h:M\to N$ であって
+\[
+ h(f^{\mathcal M}(\boldsymbol a))=f^{\mathcal N}(h(\boldsymbol a)),\qquad
+ \boldsymbol a\in R^{\mathcal M}\iff h(\boldsymbol a)\in R^{\mathcal N}
+\]
+を全記号と適切な長さの組 $\boldsymbol a$ について満たすものである．特に定数について $h(c^{\mathcal M})=c^{\mathcal N}$ を要求する．
+\statement{定理}{（同型による真理の保存）}$h:\mathcal M\to\mathcal N$ が同型なら任意の式と割当てについて
+\[
+ \mathcal M,a\models A\iff\mathcal N,h\circ a\models A.
+\]
+\proofhead 項に関する構造帰納法から $h(t^{\mathcal M}[a])=t^{\mathcal N}[h\circ a]$ を得る．変数では明らかで関数項では同型の関数保存性を各引数の値に適用する．等号原子式では $h$ の単射性，関係原子式では関係の保存・反映性により充足が一致する．$\bot$ と含意は再帰定義による．全称量化では
+\[
+ h\circ(a[x\mapsto d])=(h\circ a)[x\mapsto h(d)]
+\]
+であり，$h$ の全射性により $d$ を $M$ 全体に動かすと $h(d)$ は $N$ 全体を動く．帰納法の仮定を用いれば量化後の真偽も一致する．\proofend
+\statement{定義}{（言語の拡大と還元）}$L\subset L'$ は各項数の記号集合が包含されることをいう．$L'$ 構造 $\mathcal N$ から $L'\setminus L$ の解釈を忘れた構造を還元 $\mathcal N|_L$ と呼ぶ．逆に還元が $\mathcal M$ である構造を $\mathcal M$ の拡大と呼ぶ．
+\statement{命題}{（還元による真理の保存）}$L$ 式 $A$ に対して $\mathcal N,a\models A$ と $\mathcal N|_L,a\models A$ は同値である．従って $L$ 理論の充足可能性は言語を拡大しても変わらない．
+\proofhead 領域と $L$ の記号の解釈が同じだから項の値・充足の再帰式は全構成子で一致する．拡大したモデルの還元は元のモデルとなる．逆に元のモデルがあれば，領域から一元 $d$ を選び新しい関数記号を定数値 $d$ の関数，新しい関係記号を空関係と解釈すれば拡大を得る．\proofend
+\statement{定義}{（初等同値と完全理論）}$\mathcal M,\mathcal N$ が全ての $L$ 文について同じ真偽を持つとき $\mathcal M\equiv\mathcal N$ と書き初等同値という．$\operatorname{Th}(\mathcal M)=\{A:A\text{ は文},\mathcal M\models A\}$ を $\mathcal M$ の完全理論という．
+\statement{命題}{}初等同値は同値関係である．同型なら初等同値である．$\operatorname{Th}(\mathcal M)$ は充足可能であり，任意の文 $A$ について $A,\neg A$ のちょうど一方を含む．
+\proofhead 初等同値は真となる文の集合の等しさである．同型の場合は真理保存定理を使う．$\operatorname{Th}(\mathcal M)$ は $\mathcal M$ 自身をモデルとし，古典論理の真偽から最後の性質を持つ．\proofend
+\statement{例題}{（有限領域の識別）}$\theta_n=\exists x_1\cdots\exists x_n\bigwedge_{i<j}\neg(x_i=x_j)$ とおく．
+\solutionhead $\mathcal M\models\theta_n$ は領域に相異なる $n$ 元が存在することと同値である．従って $\theta_n\land\neg\theta_{n+1}$ はちょうど $n$ 元を持つ構造を特徴付ける．第15回ではこれらの文を無限個集めて無限構造を構成する．\proofend
+\statement{問}{}二項関係 $E$ について「各頂点がちょうど一つの隣接頂点を持つ」を文として表せ．
+\statement{問}{}三元の全順序と四元の全順序を区別する文を与えよ．
+\statement{問}{}$\operatorname{Cn}(T)=\operatorname{Cn}(S)$ と両者のモデル全体が一致することが同値であることを示せ．
