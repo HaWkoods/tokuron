@@ -4,7 +4,7 @@
   "course_title": "微分積分学Ⅰ",
   "semester": 1,
   "source_path": "lectures/CAL1/preview.tex",
-  "source_blob_sha": "c3d7557f6fa733c2fdc69949bb79e7ee9f9f2416",
+  "source_blob_sha": "221f849f6d72dfebcca568bf8f1bd4baf40085b1",
   "base_a4_source_blob_sha": "75879d2dec12fdecfe59e328bf7dff9815429313",
   "previous_ledger_blob_sha": "fa592b0da20dcce0916323d5921ff5942734d568",
   "previous_ledger_source_blob_sha": "a2758fd34317aa4c816384fa1e6c7f6d8b3d3eb2",
@@ -419,7 +419,7 @@
       "tex_labels": [],
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "$a\\ge0$ ならば $-a\\le0\\le a$ であるから $|a|=a$，$a<0$ ならば $a<0<-a$ であるから $|a|=-a$ となる．従って $|a|\\ge0$ であり，等号が成り立つのは $a=0$ のときに限る．また $|{-a}|=|a|$ である．\n\n積について，$a,b$ がともに非負なら $|ab|=ab=|a||b|$ である．一方が負ならその元を符号反転して非負の場合に帰着できる．実際，$|(-a)b|=|-ab|=|ab|$ かつ $|-a|=|a|$ であるから，符号反転は示すべき等式の両辺を変えない．\n\n絶対値の定義から任意の $t\\ge0$ に対して\n\\[|x|\\le t\\iff -t\\le x\\le t\\]\nである．$-|a|\\le a\\le |a|$ と $-|b|\\le b\\le |b|$ を辺々加えると\n\\[-(|a|+|b|)\\le a+b\\le |a|+|b|\\]\nとなる．従って三角不等式が成立する．さらに $a=(a-b)+b$ に三角不等式を適用すると $|a|-|b|\\le|a-b|$ を得る．$a,b$ を交換すれば $|b|-|a|\\le|b-a|=|a-b|$ である．この二式を合わせると逆三角不等式を得る．"
+      "proof_or_solution_tex": "$a\\ge0$ ならば $-a\\le0\\le a$ であるから $|a|=a$，$a<0$ ならば $a<0<-a$ であるから $|a|=-a$ となる．従って $|a|\\ge0$ であり，等号が成り立つのは $a=0$ のときに限る．また $|{-a}|=|a|$ である．\n\n積について，$a,b$ がともに非負なら $|ab|=ab=|a||b|$ である．一方が負ならその元を符号反転して非負の場合に帰着できる．実際，$|(-a)b|=|-ab|=|ab|$ かつ $|-a|=|a|$ であるから，符号反転は示すべき等式の両辺を変えない．\n\n絶対値の定義から任意の $x,t\\in K$（$t\\ge0$）に対して\n\\[|x|\\le t\\iff -t\\le x\\le t\\]\nである．$-|a|\\le a\\le |a|$ と $-|b|\\le b\\le |b|$ を辺々加えると\n\\[-(|a|+|b|)\\le a+b\\le |a|+|b|\\]\nとなる．従って三角不等式が成立する．さらに $a=(a-b)+b$ に三角不等式を適用すると $|a|-|b|\\le|a-b|$ を得る．$a,b$ を交換すれば $|b|-|a|\\le|b-a|=|a-b|$ である．この二式を合わせると逆三角不等式を得る．"
     },
     {
       "id": "CAL1-A4-P-1.7",
@@ -442,7 +442,7 @@
       "tex_labels": [],
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "有理数を既約分数 $p/r$（$p,r\\in\\mathbb Z$，$r>0$）で表す．$(p/r)^2=2$ と仮定すると $p^2=2r^2$ より $p$ は偶数である．$p=2k$ とおけば $r^2=2k^2$ だから $r$ も偶数となり，既約性に矛盾する．"
+      "proof_or_solution_tex": "有理数 $q$ を既約分数 $p/r$（$p,r\\in\\mathbb Z$，$r>0$）で表す．$(p/r)^2=2$ と仮定すると $p^2=2r^2$ より $p$ は偶数である．整数 $k$ を用いて $p=2k$ とおけば $r^2=2k^2$ だから $r$ も偶数となり，既約性に矛盾する．"
     },
     {
       "id": "CAL1-A4-P-1.8",
@@ -660,7 +660,7 @@
       "tex_labels": [],
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "自然数全体が上に有界であると仮定する．上限公理により $s=\\sup\\N$ が存在する．上限の近似性を $\\varepsilon=1$ に対して適用すると $s-1<n\\le s$ となる自然数 $n$ が存在する．ところが $n+1$ も自然数であり，$n+1>s$ となるので $s$ の上界性に矛盾する．従って自然数全体は上に有界でない．任意の $x$ に対し $\\max(x,0)<n$ となる自然数 $n$ が存在し，この $n$ は正である．次に $\\varepsilon>0$ に対して $x=1/\\varepsilon$ とし，$n>1/\\varepsilon$ となる正整数を選ぶ．両辺に $\\varepsilon/n>0$ を乗ずれば $1/n<\\varepsilon$ となる．"
+      "proof_or_solution_tex": "自然数全体が上に有界であると仮定する．上限公理により $s=\\sup\\N$ が存在する．上限の近似性を $\\varepsilon=1$ に対して適用すると $s-1<n\\le s$ となる自然数 $n$ が存在する．ところが $n+1$ も自然数であり，$n+1>s$ となるので $s$ の上界性に矛盾する．従って自然数全体は上に有界でない．任意の実数 $x$ に対し $\\max(x,0)<n$ となる自然数 $n$ が存在し，この $n$ は正である．次に正の実数 $\\varepsilon$ に対して $x=1/\\varepsilon$ とし，$n>1/\\varepsilon$ となる正整数を選ぶ．両辺に $\\varepsilon/n>0$ を乗ずれば $1/n<\\varepsilon$ となる．"
     },
     {
       "id": "CAL1-A4-P-2.6",
@@ -706,7 +706,7 @@
       "tex_labels": [],
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "正整数 $m$ に対し $A=\\{t\\in\\R:t\\ge0,\\ t^m\\le c\\}$ とする．$\\min(1,c)>0$ は $A$ に属し，$\\max(1,c)+1$ は上界である．$s=\\sup A$ とおけば $s>0$．$0\\le u,v\\le s+1$ ならば因数分解\n\\[u^m-v^m=(u-v)\\sum_{j=0}^{m-1}u^{m-1-j}v^j\\]\n（右辺を展開すると中間項が相殺される）より $|u^m-v^m|\\le m(s+1)^{m-1}|u-v|$．ここで $B=m(s+1)^{m-1}>0$ とおく．$s^m<c$ なら $0<h<\\min(1,(c-s^m)/B)$ に対し $(s+h)^m<c$ となり，上界性に反する．$s^m>c$ なら $0<h<\\min(s,1,(s^m-c)/B)$ とすると $(s-h)^m>c$．上の因数分解から任意の $0<u<v$ に対して $u^m<v^m$ であるので $s-h$ は $A$ の上界となり矛盾する．従って $s^m=c$．一意性もこの不等式から従う．$m=2$ の場合を特に $\\sqrt c$ と書き，一般に $c^{1/m}$ と書く．"
+      "proof_or_solution_tex": "正整数 $m$ に対し $A=\\{t\\in\\R:t\\ge0,\\ t^m\\le c\\}$ とする．$\\min(1,c)>0$ は $A$ に属し，$\\max(1,c)+1$ は上界である．$s=\\sup A$ とおけば $s>0$．実数 $u,v$ が $0\\le u,v\\le s+1$ を満たすならば因数分解\n\\[u^m-v^m=(u-v)\\sum_{j=0}^{m-1}u^{m-1-j}v^j\\]\n（右辺を展開すると中間項が相殺される）より $|u^m-v^m|\\le m(s+1)^{m-1}|u-v|$．ここで $B=m(s+1)^{m-1}>0$ とおく．$s^m<c$ なら $0<h<\\min(1,(c-s^m)/B)$ を満たす実数 $h$ に対し $(s+h)^m<c$ となり，上界性に反する．$s^m>c$ なら $0<h<\\min(s,1,(s^m-c)/B)$ を満たす実数 $h$ をとると $(s-h)^m>c$．上の因数分解から任意の実数 $u,v$（$0<u<v$）に対して $u^m<v^m$ であるので $s-h$ は $A$ の上界となり矛盾する．従って $s^m=c$．一意性もこの不等式から従う．$m=2$ の場合を特に $\\sqrt c$ と書き，一般に $c^{1/m}$ と書く．"
     },
     {
       "id": "CAL1-A4-E-2.8",
@@ -3609,7 +3609,14 @@
       "CAL1-A4-T-15.3"
     ],
     "skipped": [],
-    "proof_review": "pending",
-    "pdf_status": "pending; previous published PDF retained"
+    "proof_review": "partial; lectures 1–2 reviewed for local symbols; lectures 3–15 pending",
+    "pdf_status": "pending; previous published PDF retained",
+    "proof_edited_ids": [
+      "CAL1-A4-T-1.6",
+      "CAL1-A4-P-1.7",
+      "CAL1-A4-T-2.5",
+      "CAL1-A4-T-2.7"
+    ],
+    "proof_revision_commit": "a99e243e289f6427e8d9392e4123efab07081f28"
   }
 }
