@@ -8,7 +8,7 @@
   "source_files": [
     {
       "path": "lectures/LOG/main.tex",
-      "blob_sha": "07f4deeebe7220ae248be88f1a6cc23e096a82e6"
+      "blob_sha": "d4dd34efc0987573554da9c48ef64eeb42c660cd"
     },
     {
       "path": "lectures/LOG/01.tex",
@@ -31,7 +31,7 @@
       "blob_sha": "2e182aa09a58066c4ae0e8408d8e2929dc6b70ce"
     }
   ],
-  "source_blob_sha": "07f4deeebe7220ae248be88f1a6cc23e096a82e6",
+  "source_blob_sha": "d4dd34efc0987573554da9c48ef64eeb42c660cd",
   "prerequisites": [
     "SET"
   ],
@@ -1355,7 +1355,9 @@
         "first_line": 6,
         "last_line": 7
       },
-      "prior_knowledge_ids": [],
+      "prior_knowledge_ids": [
+        "SET-T-14.5"
+      ],
       "mathlib_candidates": [],
       "lean_candidates": [],
       "formal_status": "not_individually_reconciled",
@@ -1584,7 +1586,18 @@
     "note": "先行候補未実行、全項目の形式化・意味照合・独立査読未完"
   },
   "pdf_review": {
-    "status": "build_started",
-    "source_commit": "94cfb87cd4343520244b0e0d736323d87e84df71"
+    "status": "local_partial_pdf_generated",
+    "pages": 9,
+    "paper": "A4",
+    "local_pdf_sha256": "6d009725a43c4ae1a192ebba262255112841b49d1df9f8a2c75f9558214a9963",
+    "local_source_main_blob": "d4dd34efc0987573554da9c48ef64eeb42c660cd",
+    "checks": [
+      "three pLaTeX passes and dvipdfmx",
+      "all fonts embedded",
+      "final log clean of overfull/underfull, unresolved references, missing character warnings",
+      "all nine pages rendered and overview inspected"
+    ],
+    "previous_remote_build": 49055117219,
+    "note": "First remote PDF was nine pages but bibliography overfull; corrected local build inspected. Corrected remote build not yet verified. Partial draft only."
   }
 }

@@ -2083,7 +2083,7 @@
       "title": "数理論理学",
       "semester": 5,
       "lectures": 5,
-      "source_blob_sha": "07f4deeebe7220ae248be88f1a6cc23e096a82e6",
+      "source_blob_sha": "d4dd34efc0987573554da9c48ef64eeb42c660cd",
       "path": "knowledge/LOG.json",
       "counts": {
         "定義": 9,
@@ -2095,7 +2095,22 @@
       },
       "total": 59,
       "production_status": "partial_draft_lectures_01_05_pending_audits",
-      "prior_reference_audit": "pending"
+      "prior_reference_audit": "pending",
+      "pdf_review": {
+        "status": "local_partial_pdf_generated",
+        "pages": 9,
+        "paper": "A4",
+        "local_pdf_sha256": "6d009725a43c4ae1a192ebba262255112841b49d1df9f8a2c75f9558214a9963",
+        "local_source_main_blob": "d4dd34efc0987573554da9c48ef64eeb42c660cd",
+        "checks": [
+          "three pLaTeX passes and dvipdfmx",
+          "all fonts embedded",
+          "final log clean of overfull/underfull, unresolved references, missing character warnings",
+          "all nine pages rendered and overview inspected"
+        ],
+        "previous_remote_build": 49055117219,
+        "note": "First remote PDF was nine pages but bibliography overfull; corrected local build inspected. Corrected remote build not yet verified. Partial draft only."
+      }
     }
   ],
   "eligibility": {
