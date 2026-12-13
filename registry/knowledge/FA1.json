@@ -3,9 +3,9 @@
   "course_id": "FA1",
   "course_title": "関数解析学Ⅰ",
   "semester": 5,
-  "production_status": "revision_002_preview_published_pending_full_audits",
+  "production_status": "revision_003_preview_published_pending_full_audits",
   "source_path": "lectures/FA1/main.tex",
-  "source_blob_sha": "ebba976fa9ffecef7497baea8f66ce15a19af265",
+  "source_blob_sha": "84e8ee33a3871d2486970bc2b735a3ebe44b4914",
   "source_files": [
     {
       "path": "lectures/FA1/01.tex",
@@ -49,7 +49,7 @@
     },
     {
       "path": "lectures/FA1/11.tex",
-      "blob_sha": "c9bc0ace120ca52abfe7952244b2dec10325313a"
+      "blob_sha": "adfec2335734a4461e4bd7b4d2112c99dd56e629"
     },
     {
       "path": "lectures/FA1/12.tex",
@@ -361,7 +361,7 @@
       "number": 11,
       "title": "双対空間とRieszの表現定理",
       "source_path": "lectures/FA1/11.tex",
-      "source_blob_sha": "c9bc0ace120ca52abfe7952244b2dec10325313a",
+      "source_blob_sha": "adfec2335734a4461e4bd7b4d2112c99dd56e629",
       "first_line": 1,
       "knowledge_ids": [
         "FA1-D-11.1",
@@ -372,13 +372,22 @@
         "FA1-P-11.6",
         "FA1-P-11.7",
         "FA1-T-11.8",
-        "FA1-W-11.9"
+        "FA1-W-11.9",
+        "FA1-L-11.12",
+        "FA1-T-11.13",
+        "FA1-T-11.14",
+        "FA1-W-11.15"
       ],
       "exercise_ids": [
         "FA1-Q-11.10",
-        "FA1-Q-11.11"
+        "FA1-Q-11.11",
+        "FA1-Q-11.16",
+        "FA1-Q-11.17"
       ],
-      "prior_knowledge_ids": []
+      "prior_knowledge_ids": [
+        "ANA2-C-15.5",
+        "ANA2-T-15.17"
+      ]
     },
     {
       "number": 12,
@@ -492,11 +501,11 @@
   "counts": {
     "定義": 17,
     "命題": 47,
-    "例題": 51,
-    "定理": 35,
+    "例題": 52,
+    "定理": 37,
     "系": 14,
-    "問": 30,
-    "補題": 2
+    "問": 32,
+    "補題": 3
   },
   "records": [
     {
@@ -2889,7 +2898,7 @@
       "source_path": "lectures/FA1/11.tex",
       "start_line": 3,
       "end_line": 3,
-      "source_blob_sha": "c9bc0ace120ca52abfe7952244b2dec10325313a",
+      "source_blob_sha": "adfec2335734a4461e4bd7b4d2112c99dd56e629",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -2907,7 +2916,7 @@
       "source_path": "lectures/FA1/11.tex",
       "start_line": 4,
       "end_line": 5,
-      "source_blob_sha": "c9bc0ace120ca52abfe7952244b2dec10325313a",
+      "source_blob_sha": "adfec2335734a4461e4bd7b4d2112c99dd56e629",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -2925,7 +2934,7 @@
       "source_path": "lectures/FA1/11.tex",
       "start_line": 6,
       "end_line": 6,
-      "source_blob_sha": "c9bc0ace120ca52abfe7952244b2dec10325313a",
+      "source_blob_sha": "adfec2335734a4461e4bd7b4d2112c99dd56e629",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -2943,7 +2952,7 @@
       "source_path": "lectures/FA1/11.tex",
       "start_line": 7,
       "end_line": 13,
-      "source_blob_sha": "c9bc0ace120ca52abfe7952244b2dec10325313a",
+      "source_blob_sha": "adfec2335734a4461e4bd7b4d2112c99dd56e629",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -2961,7 +2970,7 @@
       "source_path": "lectures/FA1/11.tex",
       "start_line": 14,
       "end_line": 14,
-      "source_blob_sha": "c9bc0ace120ca52abfe7952244b2dec10325313a",
+      "source_blob_sha": "adfec2335734a4461e4bd7b4d2112c99dd56e629",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -2979,7 +2988,7 @@
       "source_path": "lectures/FA1/11.tex",
       "start_line": 15,
       "end_line": 18,
-      "source_blob_sha": "c9bc0ace120ca52abfe7952244b2dec10325313a",
+      "source_blob_sha": "adfec2335734a4461e4bd7b4d2112c99dd56e629",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -2997,7 +3006,7 @@
       "source_path": "lectures/FA1/11.tex",
       "start_line": 19,
       "end_line": 20,
-      "source_blob_sha": "c9bc0ace120ca52abfe7952244b2dec10325313a",
+      "source_blob_sha": "adfec2335734a4461e4bd7b4d2112c99dd56e629",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -3009,13 +3018,13 @@
       "number": "11.8",
       "kind": "定理",
       "title": "$\\ell^p$ の双対",
-      "full_tex": "\\statement{定理}{（$\\ell^p$ の双対）} $1<p<\\infty$，$1/p+1/q=1$ とする．$(\\ell^p)^*\\simeq\\ell^q$ が線形等長同型として成立し，対応は $a\\mapsto[x\\mapsto\\sum a_nx_n]$ である．\n\\proofhead Hölderの不等式により右辺は有界でノルムは $\\norm a_q$ 以下である．逆に $f\\in(\\ell^p)^*$ とし $a_n=f(e_n)$ と置く．$N$ を固定し，$n\\le N$ で $x_n=|a_n|^{q-1}\\overline{a_n}/|a_n|$（$a_n=0$ のとき0），それ以外で0とする．$(q-1)p=q$ なので\n\\[S_N=\\sum_{n=1}^N|a_n|^q=f(x)\\le\\norm f\\,S_N^{1/p}.\\]\n$S_N>0$ なら $S_N^{1/q}\\le\\norm f$，零の場合も同じ評価である．従って $a\\in\\ell^q$ で $\\norm a_q\\le\\norm f$ である．有限台列上での一致を稠密性と連続性により全空間へ延長する．逆に任意の $a\\in\\ell^q$ に対応する汎関数へ上の議論を適用すれば $\\norm a_q\\le\\norm f$ となる．これで全射性と等長性を得る．一般の測度空間上の $L^p$ 双対の同定には別の議論が必要なので本講では扱わない．\\proofend",
+      "full_tex": "\\statement{定理}{（$\\ell^p$ の双対）} $1<p<\\infty$，$1/p+1/q=1$ とする．$(\\ell^p)^*\\simeq\\ell^q$ が線形等長同型として成立し，対応は $a\\mapsto[x\\mapsto\\sum a_nx_n]$ である．\n\\proofhead Hölderの不等式により右辺は有界でノルムは $\\norm a_q$ 以下である．逆に $f\\in(\\ell^p)^*$ とし $a_n=f(e_n)$ と置く．$N$ を固定し，$n\\le N$ で $x_n=|a_n|^{q-1}\\overline{a_n}/|a_n|$（$a_n=0$ のとき0），それ以外で0とする．$(q-1)p=q$ なので\n\\[S_N=\\sum_{n=1}^N|a_n|^q=f(x)\\le\\norm f\\,S_N^{1/p}.\\]\n$S_N>0$ なら $S_N^{1/q}\\le\\norm f$，零の場合も同じ評価である．従って $a\\in\\ell^q$ で $\\norm a_q\\le\\norm f$ である．有限台列上での一致を稠密性と連続性により全空間へ延長する．逆に任意の $a\\in\\ell^q$ に対応する汎関数へ上の議論を適用すれば $\\norm a_q\\le\\norm f$ となる．これで全射性と等長性を得る．一般の測度空間上の $L^p$ 双対の同定は後の増補事項で扱う．\\proofend",
       "statement_tex": "\\statement{定理}{（$\\ell^p$ の双対）} $1<p<\\infty$，$1/p+1/q=1$ とする．$(\\ell^p)^*\\simeq\\ell^q$ が線形等長同型として成立し，対応は $a\\mapsto[x\\mapsto\\sum a_nx_n]$ である．",
       "proof_or_solution_present": true,
       "source_path": "lectures/FA1/11.tex",
       "start_line": 21,
       "end_line": 24,
-      "source_blob_sha": "c9bc0ace120ca52abfe7952244b2dec10325313a",
+      "source_blob_sha": "adfec2335734a4461e4bd7b4d2112c99dd56e629",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -3033,7 +3042,7 @@
       "source_path": "lectures/FA1/11.tex",
       "start_line": 25,
       "end_line": 25,
-      "source_blob_sha": "c9bc0ace120ca52abfe7952244b2dec10325313a",
+      "source_blob_sha": "adfec2335734a4461e4bd7b4d2112c99dd56e629",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -3051,7 +3060,7 @@
       "source_path": "lectures/FA1/11.tex",
       "start_line": 26,
       "end_line": 26,
-      "source_blob_sha": "c9bc0ace120ca52abfe7952244b2dec10325313a",
+      "source_blob_sha": "adfec2335734a4461e4bd7b4d2112c99dd56e629",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -3069,7 +3078,119 @@
       "source_path": "lectures/FA1/11.tex",
       "start_line": 27,
       "end_line": 27,
-      "source_blob_sha": "c9bc0ace120ca52abfe7952244b2dec10325313a",
+      "source_blob_sha": "adfec2335734a4461e4bd7b4d2112c99dd56e629",
+      "semantic_review": "pending",
+      "prior_reference_audit": "pending"
+    },
+    {
+      "id": "FA1-L-11.12",
+      "course_id": "FA1",
+      "semester": 5,
+      "lecture": 11,
+      "number": "11.12",
+      "kind": "補題",
+      "title": "有限測度集合上の密度の構成",
+      "full_tex": "\\statement{補題}{（有限測度集合上の密度の構成）} $1\\le p<\\infty$，$F\\in(L^p(\\mu))^*$ とする．有限測度の可測集合 $E$ に対し，一意な $h_E\\in L^1(E,\\mu|_E)$ が存在し，\n\\[\n F(v1_E)=\\int_E h_E v\\,\\dd\\mu\n\\]\nが $E$ 上の全ての有界可測関数 $v$ に対して成立する（$v1_E$ は零延長を表す）．\n\\proofhead $E$ の可測部分集合 $A$ に対して $\\nu_E(A)=F(1_A)$ と定める．$\\mu(E)<\\infty$ なので指示関数は全て $L^p$ に属する．互いに素な $A_j\\subset E$ の和集合を $A$ とすれば\n\\[\n \\left\\|1_A-\\sum_{j=1}^{N}1_{A_j}\\right\\|_p^p\n =\\mu\\left(\\bigcup_{j>N}A_j\\right)\\longrightarrow0.\n\\]\n$F$ の連続性から $\\nu_E$ は可算加法的である．実の場合は有限符号付き測度，複素の場合は複素測度となる．零集合の全ての可測部分集合の指示関数は $L^p$ の零元なので，$\\nu_E$ は $\\mu|_E$ に絶対連続である．解析学 II の符号付き測度版のRadon--Nikodymの定理（ANA2-C-15.5）または複素測度版（ANA2-T-15.17）から一意な $h_E\\in L^1(E)$ が得られ，\n\\[\n F(1_A)=\\nu_E(A)=\\int_A h_E\\,\\dd\\mu\\qquad(A\\subset E)\n\\]\nとなる．線形性により単関数について表示が成立する．有界可測関数 $v$ は単関数で一様近似できる．$\\mu(E)<\\infty$ により左辺は $L^p$ ノルムでの連続性から，右辺は $\\norm{h_E}_1$ と一様誤差の積による評価から極限を取れる．\\proofend",
+      "statement_tex": "\\statement{補題}{（有限測度集合上の密度の構成）} $1\\le p<\\infty$，$F\\in(L^p(\\mu))^*$ とする．有限測度の可測集合 $E$ に対し，一意な $h_E\\in L^1(E,\\mu|_E)$ が存在し，\n\\[\n F(v1_E)=\\int_E h_E v\\,\\dd\\mu\n\\]\nが $E$ 上の全ての有界可測関数 $v$ に対して成立する（$v1_E$ は零延長を表す）．",
+      "proof_or_solution_present": true,
+      "source_path": "lectures/FA1/11.tex",
+      "start_line": 31,
+      "end_line": 45,
+      "source_blob_sha": "adfec2335734a4461e4bd7b4d2112c99dd56e629",
+      "semantic_review": "pending",
+      "prior_reference_audit": "pending",
+      "prior_knowledge_ids": [
+        "ANA2-C-15.5",
+        "ANA2-T-15.17"
+      ]
+    },
+    {
+      "id": "FA1-T-11.13",
+      "course_id": "FA1",
+      "semester": 5,
+      "lecture": 11,
+      "number": "11.13",
+      "kind": "定理",
+      "title": "$L^p$ の双対空間",
+      "full_tex": "\\statement{定理}{（$L^p$ の双対空間）} $(X,\\mathcal A,\\mu)$ を $\\sigma$ 有限測度空間とし，$1<p<\\infty$，$q=p/(p-1)$ とする．任意の $F\\in(L^p(\\mu))^*$ に対して一意な $g\\in L^q(\\mu)$ が存在して\n\\[\n F(f)=\\int_X\\overline{g}f\\,\\dd\\mu\\quad(f\\in L^p(\\mu)),\n \\qquad \\norm{F}=\\norm{g}_q\n\\]\nとなる．従って $g\\mapsto F_g$ は実の場合は線形，複素の場合は共役線形の全射等長写像である．複素の場合も密度 $h=\\overline g$ を用いれば線形等長同型 $L^q\\simeq(L^p)^*$ が得られる．\n\\proofhead $\\sigma$ 有限性から $E_n\\uparrow X$，$\\mu(E_n)<\\infty$ となる可測集合列を取る．前補題による密度を $h_n=h_{E_n}$ とする．$m\\ge n$ なら任意の可測集合 $A\\subset E_n$ について $\\int_A h_m=\\int_A h_n$ なので，密度の一意性から $h_m=h_n$ a.e. on $E_n$ となる．\n$E_0=\\varnothing$ とし，各 $E_n\\setminus E_{n-1}$ 上で $h=h_n$ と定義する．可測代表元を選んでおけば $h$ は可測であり，可算個の例外零集合を除いて $h|_{E_n}=h_n$ となる．よって有限測度集合 $E_n$ 上の有界可測関数について積分表示が成立する．\n\n次に $h\\in L^q$ を示す．$A_n=E_n\\cap\\{|h|\\le n\\}$ とし，$h\\ne0$ の点では\n\\[\n f_n=1_{A_n}\\,\\frac{\\overline h}{|h|}|h|^{q-1},\n \\qquad f_n=0\\quad(h=0)\n\\]\nと定める．これは $E_n$ 上の有界可測関数の零延長である．$(q-1)p=q$ なので\n\\[\n S_n=\\int_{A_n}|h|^q\\,\\dd\\mu=F(f_n)\n \\le \\norm{F}\\norm{f_n}_p\n =\\norm{F}S_n^{1/p}.\n\\]\n$S_n>0$ なら $S_n^{1/q}\\le\\norm{F}$ であり，$S_n=0$ の場合も同じ評価を得る．$A_n\\uparrow X$ a.e. だから単調収束定理より $\\norm h_q\\le\\norm F$ である．ここでは未知の密度が最初から $L^q$ に属すると仮定せず，切断でその可積分性を証明したことに注意する．\n\n$E_n$ 上で有界な関数の零延長の全体は $L^p$ で稠密である．実際任意の $f\\in L^p$ に対し $f1_{E_n\\cap\\{|f|\\le n\\}}\\to f$ in $L^p$ が優収束から従う（第6回の近似法）．Hölderの不等式から $f\\mapsto\\int hf$ は有界線形なので，稠密部分空間での一致は全空間での一致を与える．$g=\\overline h$ と置く．Hölderによる逆向きの評価と合わせて $\\norm F=\\norm g_q$ となる．一意性は例題11.9の等長性，または各 $E_n$ 上での密度の一意性から従う．\\proofend",
+      "statement_tex": "\\statement{定理}{（$L^p$ の双対空間）} $(X,\\mathcal A,\\mu)$ を $\\sigma$ 有限測度空間とし，$1<p<\\infty$，$q=p/(p-1)$ とする．任意の $F\\in(L^p(\\mu))^*$ に対して一意な $g\\in L^q(\\mu)$ が存在して\n\\[\n F(f)=\\int_X\\overline{g}f\\,\\dd\\mu\\quad(f\\in L^p(\\mu)),\n \\qquad \\norm{F}=\\norm{g}_q\n\\]\nとなる．従って $g\\mapsto F_g$ は実の場合は線形，複素の場合は共役線形の全射等長写像である．複素の場合も密度 $h=\\overline g$ を用いれば線形等長同型 $L^q\\simeq(L^p)^*$ が得られる．",
+      "proof_or_solution_present": true,
+      "source_path": "lectures/FA1/11.tex",
+      "start_line": 46,
+      "end_line": 68,
+      "source_blob_sha": "adfec2335734a4461e4bd7b4d2112c99dd56e629",
+      "semantic_review": "pending",
+      "prior_reference_audit": "pending"
+    },
+    {
+      "id": "FA1-T-11.14",
+      "course_id": "FA1",
+      "semester": 5,
+      "lecture": 11,
+      "number": "11.14",
+      "kind": "定理",
+      "title": "$L^1$ の双対空間",
+      "full_tex": "\\statement{定理}{（$L^1$ の双対空間）} $\\sigma$ 有限測度空間では $(L^1(\\mu))^*$ は $L^\\infty(\\mu)$ と等長同型である．実の場合は $g\\mapsto F_g$，複素の場合は共役を付けない密度 $h=\\overline g$ による対応を用いると線形である．\n\\proofhead 前定理と同様に有限測度集合列 $E_n$ を用いて $h_n$ を構成し，一意性により貼り合わせて可測な $h$ を得る．$\\varepsilon>0$ に対して $B_n=E_n\\cap\\{|h|>\\norm F+\\varepsilon\\}$ とおく．$f_n=1_{B_n}\\overline h/|h|$（$h=0$ では0）を代入すれば\n\\[\n (\\norm F+\\varepsilon)\\mu(B_n)\n \\le \\int_{B_n}|h|\\,\\dd\\mu\n =F(f_n)\\le \\norm F\\,\\mu(B_n).\n\\]\n従って $\\mu(B_n)=0$ であり，$n\\to\\infty$，次いで $\\varepsilon=1/k$ ($k\\in\\N$) と取れば $|h|\\le\\norm F$ a.e. となる．第6回の切断近似とHölderの不等式（端点の場合）から $F(f)=\\int hf$ が全ての $f\\in L^1$ について成立し，$\\norm F=\\norm h_\\infty$ を得る．各 $E_n$ 上の密度の一意性から全空間での一意性も従う．逆に任意の $h\\in L^\\infty$ に対しても，同じ評価を対応する汎関数に適用して等長性を得る．\\proofend",
+      "statement_tex": "\\statement{定理}{（$L^1$ の双対空間）} $\\sigma$ 有限測度空間では $(L^1(\\mu))^*$ は $L^\\infty(\\mu)$ と等長同型である．実の場合は $g\\mapsto F_g$，複素の場合は共役を付けない密度 $h=\\overline g$ による対応を用いると線形である．",
+      "proof_or_solution_present": true,
+      "source_path": "lectures/FA1/11.tex",
+      "start_line": 69,
+      "end_line": 76,
+      "source_blob_sha": "adfec2335734a4461e4bd7b4d2112c99dd56e629",
+      "semantic_review": "pending",
+      "prior_reference_audit": "pending"
+    },
+    {
+      "id": "FA1-W-11.15",
+      "course_id": "FA1",
+      "semester": 5,
+      "lecture": 11,
+      "number": "11.15",
+      "kind": "例題",
+      "title": "密度の復元とノルム",
+      "full_tex": "\\statement{例題}{（密度の復元とノルム）} Lebesgue測度を備えた $(0,1)$ 上で $F(f)=\\int_0^1 t^{-1/3} f(t)\\,\\dd t$ とする．$L^2$ の汎関数としてのノルムは $\\sqrt3$ であり，$L^{3/2}$ の汎関数としては有界に延長できない（後者ではまず有界可測関数上で定義する）．\n\\solutionhead $p=2$ なら $q=2$ なので $\\norm F=(\\int_0^1 t^{-2/3}\\dd t)^{1/2}=\\sqrt3$．$p=3/2$ では $q=3$ であり $\\int_0^1 t^{-1}\\dd t=\\infty$ だから密度は $L^3$ に属さない．もし有界に延長できれば上の定理と密度の一意性により同じ密度が $L^3$ に属することになり矛盾する．\\proofend",
+      "statement_tex": "\\statement{例題}{（密度の復元とノルム）} Lebesgue測度を備えた $(0,1)$ 上で $F(f)=\\int_0^1 t^{-1/3} f(t)\\,\\dd t$ とする．$L^2$ の汎関数としてのノルムは $\\sqrt3$ であり，$L^{3/2}$ の汎関数としては有界に延長できない（後者ではまず有界可測関数上で定義する）．",
+      "proof_or_solution_present": true,
+      "source_path": "lectures/FA1/11.tex",
+      "start_line": 77,
+      "end_line": 78,
+      "source_blob_sha": "adfec2335734a4461e4bd7b4d2112c99dd56e629",
+      "semantic_review": "pending",
+      "prior_reference_audit": "pending"
+    },
+    {
+      "id": "FA1-Q-11.16",
+      "course_id": "FA1",
+      "semester": 5,
+      "lecture": 11,
+      "number": "11.16",
+      "kind": "問",
+      "title": "双対性と数え上げ測度",
+      "full_tex": "\\statement{問}{（双対性と数え上げ測度）} 自然数上の数え上げ測度に対して前二定理を適用し，$(\\ell^p)^*\\simeq\\ell^q$ ($1<p<\\infty$) と $(\\ell^1)^*\\simeq\\ell^\\infty$ を再現せよ．",
+      "statement_tex": "\\statement{問}{（双対性と数え上げ測度）} 自然数上の数え上げ測度に対して前二定理を適用し，$(\\ell^p)^*\\simeq\\ell^q$ ($1<p<\\infty$) と $(\\ell^1)^*\\simeq\\ell^\\infty$ を再現せよ．",
+      "proof_or_solution_present": false,
+      "source_path": "lectures/FA1/11.tex",
+      "start_line": 79,
+      "end_line": 79,
+      "source_blob_sha": "adfec2335734a4461e4bd7b4d2112c99dd56e629",
+      "semantic_review": "pending",
+      "prior_reference_audit": "pending"
+    },
+    {
+      "id": "FA1-Q-11.17",
+      "course_id": "FA1",
+      "semester": 5,
+      "lecture": 11,
+      "number": "11.17",
+      "kind": "問",
+      "title": "有限測度性と本質的上限",
+      "full_tex": "\\statement{問}{（有限測度性と本質的上限）} 有限測度集合の指示関数と密度の位相因子を用いて，任意の $g\\in L^\\infty$ に対する $L^1$ 上の汎関数のノルムが $\\norm g_\\infty$ であることを直接証明せよ（$\\sigma$ 有限とする）．",
+      "statement_tex": "\\statement{問}{（有限測度性と本質的上限）} 有限測度集合の指示関数と密度の位相因子を用いて，任意の $g\\in L^\\infty$ に対する $L^1$ 上の汎関数のノルムが $\\norm g_\\infty$ であることを直接証明せよ（$\\sigma$ 有限とする）．",
+      "proof_or_solution_present": false,
+      "source_path": "lectures/FA1/11.tex",
+      "start_line": 80,
+      "end_line": 80,
+      "source_blob_sha": "adfec2335734a4461e4bd7b4d2112c99dd56e629",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -4115,7 +4236,7 @@
       "start_line": 2,
       "end_line": 2,
       "full_tex": "ベクトルをスカラーに移す連続線形汎関数を考える．有限次元では代数的双対と連続双対は一致するが，無限次元では連続性が本質的である．",
-      "source_blob_sha": "c9bc0ace120ca52abfe7952244b2dec10325313a"
+      "source_blob_sha": "adfec2335734a4461e4bd7b4d2112c99dd56e629"
     },
     {
       "lecture": 12,
@@ -4148,6 +4269,22 @@
       "end_line": 2,
       "full_tex": "有界作用素による線形方程式を考える．逆の存在とその連続性は無限次元では別の問題である．本回では具体的にノルムを評価できる場合の逆作用素の構成を扱う．一般の有界逆写像定理は関数解析学 II の主題である．",
       "source_blob_sha": "996f31984ca4ac736d1fee4b81d37ad9f0db8370"
+    },
+    {
+      "lecture": 11,
+      "source_path": "lectures/FA1/11.tex",
+      "source_blob_sha": "adfec2335734a4461e4bd7b4d2112c99dd56e629",
+      "start_line": 29,
+      "end_line": 30,
+      "full_tex": "\\par\\medskip\\noindent\\textbf{積分汎関数の全射性}\\quad\n数列空間の証明では標準基底への汎関数の値から表現元を構成した．一般の測度空間では有限測度集合の指示関数をその代わりに用いる．その値を測度とみなし，Radon--Nikodymの定理で密度を取り出すことが核心である．"
+    },
+    {
+      "lecture": 11,
+      "source_path": "lectures/FA1/11.tex",
+      "source_blob_sha": "adfec2335734a4461e4bd7b4d2112c99dd56e629",
+      "start_line": 81,
+      "end_line": 81,
+      "full_tex": "\\par\\smallskip\\noindent 以上により，第5--6回で定義し完備性を示した $L^p$ 空間の連続双対を，$1\\le p<\\infty$ について具体的に記述できた．$p=\\infty$ の場合，$L^1$ からの積分汎関数の対応は一般には全射でない．双対空間のさらなる構造は後続科目に委ねる．"
     }
   ],
   "dependency_scope": "先行学期のみ。主要参照候補を記録、全項目の意味照合未完了。ANA1標準台帳欠落、原稿の全参照照合未完了。",
@@ -4167,9 +4304,29 @@
     "LIN2-T-10.6",
     "SET-T-14.5",
     "TOP-D-13.1",
-    "TOP-T-13.4"
+    "TOP-T-13.4",
+    "ANA2-C-15.5",
+    "ANA2-T-15.17"
   ],
   "pdf_review": {
+    "status": "revision_003_preview_published_pending_full_audits",
+    "source_commit": "98ba57944453da8434b293890ca9d750e1d9db80",
+    "build_commit": "75f44d91502bd5d4349dbf9f16202499e6d903ed",
+    "pages": 34,
+    "paper": "A4",
+    "pdf_blob": "dbef20fff79ec94b4fd3764630c67d9fcb6a8185",
+    "bytes": 399012,
+    "workflow_run": 49064031652,
+    "artifact": 16655266184,
+    "all_fonts_embedded": true,
+    "visual_review": "all 34 pages overview; p24 enlarged; full audits pending",
+    "publication": "user-directed preview publication; full audits pending",
+    "published_path": "docs/pdf-revised/FA1.pdf",
+    "published_pdf_blob_sha": "dbef20fff79ec94b4fd3764630c67d9fcb6a8185",
+    "published_as": "第3稿・増補確認版",
+    "publication_review_record": "verification/semester5-publication-2026-12-13.md"
+  },
+  "previous_pdf_review": {
     "status": "revision_002_reviewed_preview_published",
     "pages": 32,
     "paper": "A4",
@@ -4184,22 +4341,12 @@
     "local_pdf_blob_sha": "ffe0f231bdd340d45bc1c82bd93e9e8dd960a338",
     "published_as": "第2稿・改訂確認版・執筆中"
   },
-  "previous_pdf_review": {
-    "status": "first_draft_candidate_render_reviewed",
-    "pages": 30,
-    "paper": "A4",
-    "path": "verification/pdf-candidates/FA1-draft-001.pdf",
-    "blob_sha": "56821174b8eae8ff633c01c052730c782d1372f8",
-    "bytes": 442068,
-    "common_preamble_sha": "862e56b39be02b6168faec09688a232c9bd5b9fe",
-    "common_layout_sha": "b21c84b7a3940f22c1c9ff56be678cc26b07c7de",
-    "notes": "pLaTeX, dvipdfmx Harano Aji map; 30 pages at 85 dpi rendered and contact sheets visually reviewed; fonts embedded; font size substitution warnings; full audit pending; some proofs span pages, final page has whitespace."
-  },
   "pdf_preview": {
     "path": "docs/pdf-revised/FA1.pdf",
-    "blob_sha": "ffe0f231bdd340d45bc1c82bd93e9e8dd960a338",
-    "pages": 32,
+    "blob_sha": "dbef20fff79ec94b4fd3764630c67d9fcb6a8185",
+    "pages": 34,
     "paper": "A4",
-    "status": "revision_002_preview_published"
-  }
+    "status": "revision_003_preview_published_pending_full_audits"
+  },
+  "source_commit": "98ba57944453da8434b293890ca9d750e1d9db80"
 }

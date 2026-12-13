@@ -53,3 +53,12 @@ $\ell_q(X)\le\phi(X)$ から線形性・単調性により
 \statement{問}{}$X,Y$ が独立で可積分なとき，$\E[X+Y\mid\sigma(X)]$ を求めよ．
 \statement{問}{}$p>1$ とし $\E|X|^p<\infty$ のとき $\E|\E[X\mid\mathcal G]|^p\le\E|X|^p$ を示せ．
 \statement{問}{}$X$ が二乗可積分なら $\operatorname{Var}(X)=\E[\operatorname{Var}(X\mid\mathcal G)]+\operatorname{Var}(\E[X\mid\mathcal G])$ を示せ．
+
+\statement{例題}{（塔の性質と独立な情報の相違）}独立な公平なBernoulli変数 $U,V$ を取り，$X=U+2V$，$\mathcal G=\sigma(U,V)$，$\mathcal H=\sigma(U)$ とする．
+\solutionhead $\E[X\mid\mathcal G]=X$．$V$ と $\mathcal H$ の独立性から $\E[V\mid\mathcal H]=1/2$ なので $\E[X\mid\mathcal H]=U+1$ となる．塔の性質を用いれば
+\[
+ \E[\E[X\mid\mathcal G]\mid\mathcal H]=U+1,\qquad
+ \E[\E[X\mid\mathcal H]\mid\mathcal G]=U+1.
+\]
+後者は $\mathcal G$ に関する可測性による．一般には後者が $X$ に戻るわけではない．一方 $W=U+V$ については $W$ と $\sigma(U)$ は独立でない（$U=0$ では $W=2$ が起きない）．従って $\E[W\mid\sigma(U)]=U+1/2$ は定数でない．\proofend
+\statement{問}{（条件付けの順序）}上の $X$ について $\mathcal K=\sigma(V)$ とし，$\E[\E[X\mid\mathcal H]\mid\mathcal K]$ と $\E[X\mid\mathcal K]$ を比較せよ．

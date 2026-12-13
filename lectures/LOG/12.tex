@@ -52,3 +52,23 @@
 
 \statement{例題}{（極大無矛盾性と証人性の相違）}言語 $L$ を定数 $c$ のみを持つ言語とし，二元集合 $\{0,1\}$ 上で $c$ を0と解釈した構造 $\mathcal M$ を取る．
 \solutionhead $S=\operatorname{Th}(\mathcal M)$ は健全性から無矛盾であり，任意の文について文またはその否定を含むので極大無矛盾である．実際，$S$ に含まれない文を一つ加えればその否定が既に $S$ にあるから矛盾する．一方 $\exists x\neg(x=c)\in S$ であるが，言語の唯一の閉項は $c$ であり，$\neg(c=c)\notin S$ である．従って証人性を持たない．この言語の閉項を用いて項モデルを構成すると領域は一元集合となり，元の理論を満たさない．Henkin拡大の証人公理は単なる技術上の付加ではなく，真理補題の量化段階に不可欠である．\proofend
+
+\statement{命題}{（証人公理追加の保守性）}$T$ を $L$ の理論，$A$ を自由変数が高々 $x$ の $L$ 式，$c$ を新定数とし，$H=(\exists x A\to A[c/x])$ とおく．任意の $L$ 文 $B$ について
+\[
+ T,H\vdash_{L(c)}B\quad\Longrightarrow\quad T\vdash_L B
+\]
+が成り立つ．
+\proofhead $T\not\vdash_L B$ と仮定すると命題11.4により $U=T\cup\{\neg B\}$ は無矛盾である．$U$ は元の $L$ の理論なので，命題12.2を $U$ に適用して $U\cup\{H\}$ も無矛盾となる．一方 $T,H\vdash B$ なら弱化と含意除去によって $U,H\vdash\bot$ となる．矛盾である．
+ここで必要なのはモデルの存在ではなく，既に構文的に証明した命題12.2だけである．完全性定理を先取りしていない．\proofend
+\statement{例題}{（Henkin拡大の二段階）}言語に関係記号 $R$ と定数 $d$ があるとする．第1段階で $\exists x R(x,d)$ に対し定数 $c$ を追加すれば，$R(c,d)$ を証人として使う公理を得る．第2段階では新しい式 $\exists y R(y,c)$ を対象にできる．
+\solutionhead 次の図で各横矢印は定数・証人公理の同時追加を表す．
+\[
+\begin{array}{cccccc}
+ L_0&\subset&L_1&\subset&L_2&\subset\cdots\\
+ d\in L_0&&c\in L_1&&e\in L_2&\\
+ T_0&\subset&T_1&\subset&T_2&\subset\cdots\\
+ &&\exists xR(x,d)\to R(c,d)\in T_1&&
+ \exists yR(y,c)\to R(e,c)\in T_2&
+\end{array}
+\]
+二つ目の証人公理は $c$ を含むため，初期言語の式のみを列挙した段階には含まれない．各式・各有限導出の全記号がある有限段階に入ることから，和の段階で証人性と無矛盾性が両立する．\proofend

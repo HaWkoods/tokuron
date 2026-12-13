@@ -1,9 +1,9 @@
 # 3年次前期 横断精査後の改訂進捗（2026-12-13）
 精査記録: [semester5-cross-review-2026-12-13.md](semester5-cross-review-2026-12-13.md)。
 
-- PDE1：第3稿候補、194 ID・47問維持。再ビルド [49063606410](https://github.com/HaWkoods/tokuron/actions/runs/49063606410) 成功。A4・31頁、PDF blob d3a3b53925821243f099c1d62610e96db4a5e812。全頁概観検査、比較表の見出しの改ページ解消、台帳・索引同期済み。[作業ブランチ](https://github.com/HaWkoods/tokuron/tree/revision/semester5-pde1-003)、[固定記録](https://github.com/HaWkoods/tokuron/blob/bbbd98e8dd1f6099a3870cafc36430795c374649/verification/drafts/PDE1-semester5-revision-003.md)。
-- CX2：第2稿候補、158旧ID維持・12増補、170項目・36問。再ビルド [49063610130](https://github.com/HaWkoods/tokuron/actions/runs/49063610130) 成功。A4・31頁、PDF blob f5801fa71822223a924009a1f9ef66377440f24b。全頁概観検査、参考文献孤立頁解消、台帳・索引同期済み。[作業ブランチ](https://github.com/HaWkoods/tokuron/tree/revision/semester5-cx2-002)、[固定記録](https://github.com/HaWkoods/tokuron/blob/9d3e0e421cebe45fe143b734ca91a8bb63f033a3/verification/drafts/CX2-semester5-revision-002.md)。
-- FA1：第3稿候補、196旧ID維持・6増補、202項目・32問。Radon–NikodymによるL^p・L^1双対。候補ビルド [49064031652](https://github.com/HaWkoods/tokuron/actions/runs/49064031652) 成功、A4・34頁、PDF blob dbef20fff79ec94b4fd3764630c67d9fcb6a8185。全頁概観検査済み、台帳・索引同期済み。[作業ブランチ](https://github.com/HaWkoods/tokuron/tree/revision/semester5-fa1-003)、[固定記録](https://github.com/HaWkoods/tokuron/blob/57da88f4747331f6234f94e1f03be8cf900debb7/verification/drafts/FA1-semester5-revision-003.md)。
-- LOG：第10–14回の導出図・固有変数・証人公理保守性・閉項と定数・完全性依存図を増補。206旧ID維持、9項目追加（215項目・50問）。全16原稿blobと台帳の一致、ID重複なし。候補ビルド [49064523329](https://github.com/HaWkoods/tokuron/actions/runs/49064523329) 実行中を確認。[作業ブランチ](https://github.com/HaWkoods/tokuron/tree/revision/semester5-log-002)、[固定記録](https://github.com/HaWkoods/tokuron/blob/d0eed76922d5bc4f6aff77bc3c2ae5d2f649c3ee/verification/drafts/LOG-semester5-revision-002.md)。
-- 全4科目：旧公開版維持、全対象Lean形式検証・独立査読・意味依存監査未完。
+- PDE1：第3稿・増補確認版 31頁、194項目・47問。候補検査済み、[公開PDF](../docs/pdf-revised/PDE1.pdf)・[改訂記録](../verification/drafts/PDE1-semester5-revision-003.md)。正式完成ではない。
+- CX2：第2稿・増補確認版 31頁、170項目・36問。候補検査済み、[公開PDF](../docs/pdf-revised/CX2.pdf)・[改訂記録](../verification/drafts/CX2-semester5-revision-002.md)。正式完成ではない。
+- FA1：第3稿・増補確認版 34頁、202項目・32問。候補検査済み、[公開PDF](../docs/pdf-revised/FA1.pdf)・[改訂記録](../verification/drafts/FA1-semester5-revision-003.md)。正式完成ではない。
+- LOG：第2稿・増補確認版 35頁、215項目・50問。候補検査済み、[公開PDF](../docs/pdf-revised/LOG.pdf)・[改訂記録](../verification/drafts/LOG-semester5-revision-002.md)。正式完成ではない。
+- 全4科目：旧公開版の履歴を維持し、検査済み候補を確認版として掲載、全対象Lean形式検証・独立査読・意味依存監査未完。
 - 次：LOG候補PDF検査、PRO2、MAN2、AT1、NUM、GAL、NT、COMM、CAT1。

@@ -51,3 +51,23 @@
 \statement{問}{}理論 $T$ が文 $A$ を帰結しないとき，$T\cup\{\neg A\}$ のモデルが存在することを構文的完全性から説明せよ．
 \statement{問}{}可算言語の理論が有限個の元では実現できず，充足可能であるなら，可算無限のモデルを持つことを示せ．
 \statement{問}{}理論 $T$ の有限部分集合が全てある文 $A$ を帰結しないなら，$T$ も $A$ を帰結しないことを示せ．
+
+\statement{例題}{（構文的完全性の証明における依存関係）}モデル存在定理から完全性を得るまでの論証を，使用する命題とともに整理する．
+\solutionhead
+\[
+\begin{array}{c}
+ T\not\vdash A\\
+ \downarrow\ {\scriptstyle 11.4}\\
+ T\cup\{\neg A\}\text{ は無矛盾}\\
+ \downarrow\ {\scriptstyle 12.2,\ 12.3,\ 12.4}\\
+ T^*\text{ は無矛盾で証人性を持つ}\\
+ \downarrow\ {\scriptstyle 12.6,\ 12.8}\\
+ S\text{ は極大無矛盾で証人性を持つ}\\
+ \downarrow\ {\scriptstyle 13.2,\ 13.4,\ 13.8,\ 13.9}\\
+ \mathcal M_S\models S\\
+ \downarrow\ {\scriptstyle \text{言語の還元}}\\
+ \mathcal M_S|_L\models T,\qquad\mathcal M_S|_L\not\models A
+\end{array}
+\]
+ここで $T^*$ は $T\cup\{\neg A\}$ のHenkin拡大を表す．上から五段目までは構文からの構成であり，真理補題によって初めてモデルの充足関係に移る．この図の下から上への逆向きの含意を一つずつ証明する必要はなく，健全性が別の議論として逆方向を与える．対象言語の記号 $\to$ と，この図でメタ言語の論証を表す矢印を区別する．\proofend
+\statement{問}{（開論理式の反例と閉文）}式 $P(x)$ を新定数 $c_x$ によって文 $P(c_x)$ に直す．$P(c_x)$ がある拡大構造で偽であることから，元の言語で $P(x)$ が偽となる構造と割当てをどのように得るか述べよ．
