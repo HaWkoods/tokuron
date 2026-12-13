@@ -1,18 +1,18 @@
 \lecture{接平面と法線}
-\statement{定義}{（接空間）} $p\in S$ に対し $T_pS$ を，$p$ を通る滑らかな曲線 $\gamma$ が $S$ 内を動くときの速度 $\gamma'(0)$ の全体とする．
-\statement{定理}{（接平面の座標表示）} $p=X(u,v)$ なら $T_pS=\operatorname{span}(X_u,X_v)$ である．特に二次元線形部分空間である．
+\statement{定義}{（接空間）} 正則曲面 $S\subset\mathbb R^3$ をとる．$p\in S$ に対し $T_pS$ を，$p$ を通る滑らかな曲線 $\gamma$ が $S$ 内を動くときの速度 $\gamma'(0)$ の全体とする．
+\statement{定理}{（接平面の座標表示）} 正則曲面 $S\subset\mathbb R^3$ の局所座標 $X:U\to S$（$U\subset\mathbb R^2$ は開集合） と点 $(u,v)\in U$ について，$p=X(u,v)$ なら $T_pS=\operatorname{span}(X_u,X_v)$ である．特に二次元線形部分空間である．
 \proofhead $\gamma$ を局所座標で $\gamma=X\circ c$ と書ける．前回の局所逆写像の表示により $c$ は滑らかであるから連鎖律で速度は右辺に属する．逆に任意の $aX_u+bX_v$ は $X((u,v)+t(a,b))$ の速度である．\proofend
-\statement{系}{（等位面の接平面）} $S=f^{-1}(c)$ が第6回の条件を満たすなら $T_pS=\ker Df(p)=(\mathbb R\nabla f(p))^\perp$．
+\statement{系}{（等位面の接平面）} 開集合 $V\subset\mathbb R^3$ 上の滑らかな関数 $f:V\to\mathbb R$，実数 $c$ と点 $p\in f^{-1}(c)$ をとる．$S=f^{-1}(c)$ が第6回の条件を満たすなら $T_pS=\ker Df(p)=(\mathbb R\nabla f(p))^\perp$．
 \proofhead 曲線に沿って $f=c$ を微分すると左辺が核に含まれる．$Df(p)$ の階数は1であるから核は二次元であり，次元の一致で等号を得る．\proofend
-\statement{定義}{（単位法線）} $n=(X_u\times X_v)/|X_u\times X_v|$ を局所単位法線とする．座標変換 $\phi$ によって $Y=X\circ\phi$ とすれば
+\statement{定義}{（単位法線）} 正則曲面 $S\subset\mathbb R^3$ の局所座標 $X:U\to S$（$U\subset\mathbb R^2$ は開集合） について，$n=(X_u\times X_v)/|X_u\times X_v|$ を局所単位法線とする．座標変換 $\phi$ によって $Y=X\circ\phi$ とすれば
 \[
  Y_1\times Y_2=(\det D\phi)((X_u\times X_v)\circ\phi)
 \]
 である．従って法線は符号を除いて座標によらない．
-\statement{定義}{（向き付け）} 曲面全体で滑らかに変化する単位法線を選ぶことを向き付けという．滑らかさは各局所座標における合成で判定する．
+\statement{定義}{（向き付け）} 正則曲面 $S\subset\mathbb R^3$ について，曲面全体で滑らかに変化する単位法線を選ぶことを向き付けという．滑らかさは各局所座標における合成で判定する．
 \statement{例題}{（球面とグラフ）} 球面では $n(p)=p/r$ が外向き法線である．グラフ $X(u,v)=(u,v,h(u,v))$ では $n=(-h_u,-h_v,1)/\sqrt{1+h_u^2+h_v^2}$ を選べる．
 \statement{定義}{（曲面上の滑らかな写像）} 正則曲面 $S$ の開部分 $W$ 上の写像 $f:W\to\mathbb R^m$ が滑らかであるとは，各局所座標 $X$ において $f\circ X$ が滑らかなことをいう．曲面 $S'$ に値を取る写像にもこの定義を適用する．座標変換が滑らかであるから，条件は座標選択によらない．
-\statement{命題}{（接写像）} 滑らかな $f:W\to\mathbb R^m$ に対し線形写像 $df_p:T_pS\to\mathbb R^m$ が
+\statement{命題}{（接写像）} 正則曲面 $S\subset\mathbb R^3$ の相対開集合 $W\subset S$ と点 $p\in W$ をとる．滑らかな $f:W\to\mathbb R^m$ に対し線形写像 $df_p:T_pS\to\mathbb R^m$ が
 \[
  df_p(\gamma'(0))=(f\circ\gamma)'(0)
 \]
@@ -23,7 +23,7 @@
  df_p(aX_u+bX_v)=ah_u+bh_v .
 \]
 特に $df_p=0$ であることと，接平面が水平であることは同値である．周囲空間で定義された関数の制限の場合，接写像は全微分の接空間への制限となる．
-\statement{命題}{（正則曲面の局所的な法線の選択）} 同じ連結な座標近傍における任意の二つの滑らかな単位法線 $n,\widetilde n$ は，全域で一致するか全域で符号が反対である．
+\statement{命題}{（正則曲面の局所的な法線の選択）} 正則曲面 $S\subset\mathbb R^3$ について，同じ連結な座標近傍における任意の二つの滑らかな単位法線 $n,\widetilde n$ は，全域で一致するか全域で符号が反対である．
 \proofhead 各点で法線空間は一次元であるから $\langle n,\widetilde n\rangle$ は $\{1,-1\}$ に値を取る連続関数である．連結性と連続像の連結性（位相空間論 定理14.3）によりこの関数は一定となる．\proofend
 \statement{例題}{（トーラスの接平面）} $\rho=R+r\cos v$ とし，第6回のトーラスを $X(u,v)=(\rho\cos u,\rho\sin u,r\sin v)$ と表す．
 \solutionhead
@@ -35,7 +35,7 @@
  X_u\times X_v=\rho r(\cos v\cos u,\cos v\sin u,\sin v).
 \]
 従って外向き単位法線は括弧内のベクトルであり，接平面はこれとの内積が零となる方向からなる．第6回の等位面の勾配による法線とも一致する．
-\statement{命題}{（接平面への射影による座標）} $p\in S$ とし，$P:\mathbb R^3\to T_pS$ を直交射影とする．$q\mapsto P(q-p)$ は $p$ のある曲面内開近傍を $T_pS$ 内の原点近傍へ微分同相に移す．
+\statement{命題}{（接平面への射影による座標）} 正則曲面 $S\subset\mathbb R^3$ をとる．$p\in S$ とし，$P:\mathbb R^3\to T_pS$ を直交射影とする．$q\mapsto P(q-p)$ は $p$ のある曲面内開近傍を $T_pS$ 内の原点近傍へ微分同相に移す．
 \proofhead $p=X(q_0)$ とする．$D(PX)(q_0)=P DX(q_0)$ であり，$DX(q_0)$ の値域は $T_pS$ だから $P DX(q_0)=DX(q_0)$．これは $\mathbb R^2$ から $T_pS$ への線形同型である．$T_pS$ に正規直交座標を選んで微分積分学 II「逆関数定理」を適用する．滑らかな逆写像が得られるので主張が従う．\proofend
 従って曲面は各点で，その点の接平面上のグラフとして表示できる．$e_1,e_2$ を接平面の正規直交基底，$n$ を単位法線とすれば
 \[
@@ -43,8 +43,8 @@
  h(0,0)=0,\quad Dh(0,0)=0
 \]
 という形になる．第12回で曲面の局所形状を調べる際に，この表示を使用する．
-\statement{定義}{（曲面上の勾配）} 滑らかな実数値関数 $f$ に対し，すべての $\xi\in T_pS$ について $\langle\operatorname{grad}_S f,\xi\rangle=df_p(\xi)$ となる接ベクトルを曲面上の勾配という．
-\statement{命題}{（勾配の射影公式）} $f=F|_S$ となる周囲空間の滑らかな関数 $F$ があるとき，
+\statement{定義}{（曲面上の勾配）} 正則曲面 $S\subset\mathbb R^3$ 上の滑らかな実数値関数 $f:S\to\mathbb R$ と点 $p\in S$ に対し，すべての $\xi\in T_pS$ について $\langle\operatorname{grad}_S f,\xi\rangle=df_p(\xi)$ となる接ベクトルを曲面上の勾配という．
+\statement{命題}{（勾配の射影公式）} 正則曲面 $S\subset\mathbb R^3$ 上の関数 $f:S\to\mathbb R$ と局所単位法線 $n$ について，$f=F|_S$ となる周囲空間の滑らかな関数 $F$ があるとき，
 \[
  \operatorname{grad}_S f=\nabla F-\langle\nabla F,n\rangle n .
 \]
@@ -56,5 +56,5 @@
  |\operatorname{grad}_S f|^2=1-\frac{p_3^2}{r^2}.
 \]
 従って勾配が零となる点は北極と南極のみである．この勾配は単位接ベクトルとの内積の最大値を実現する向き，すなわち曲面内で高さが最も急に増加する向きを与える（零でない点において）．
-\statement{問}{} 等位面の仮定のもとで $n=\nabla f/|\nabla f|$ が向き付けを与えることを示せ．
+\statement{問}{} 開集合 $V\subset\mathbb R^3$ 上の滑らかな関数 $f:V\to\mathbb R$ と実数 $c$ をとる．等位面の仮定のもとで $n=\nabla f/|\nabla f|$ が向き付けを与えることを示せ．
 \statement{問}{} 第6回のトーラスにおける高さ関数について，曲面上の勾配が零となる点の集合を求めよ．
