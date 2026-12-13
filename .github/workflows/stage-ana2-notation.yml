@@ -1,0 +1,38 @@
+name: ANA2 notation revision candidate
+on:
+  push:
+    branches: [stage-ana2-notation-20261213]
+    paths: ['.github/workflows/stage-ana2-notation.yml']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install TeX
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y texlive-lang-japanese texlive-latex-extra texlive-fonts-recommended poppler-utils lmodern fonts-ipafont
+      - name: Build and inspect candidate
+        run: |
+          bash scripts/build-pdf.sh ANA2 current
+          cd build/ANA2-review
+          sha256sum ANA2.pdf
+          pdftotext -layout ANA2.pdf ANA2.txt
+          mkdir -p rendered
+          pdftoppm -r 85 -png ANA2.pdf rendered/page
+      - name: Upload for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ANA2-notation-review
+          path: build/ANA2-review/
+          retention-days: 14
+      - name: Stage candidate on isolated branch only
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f build/ANA2.pdf
+          git commit -m 'Stage ANA2 notation candidate; not published'
+          git push origin HEAD:stage-ana2-notation-20261213
