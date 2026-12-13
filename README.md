@@ -17,11 +17,11 @@
 | --- | --- |
 | 開講順・前提科目 | [CURRICULUM.md](CURRICULUM.md) |
 | 公開版・確認版・原稿と検査記録の対応 | [PUBLICATIONS.md](PUBLICATIONS.md) |
-| 数学原稿 | `lectures/COURSE_ID/` または公開版一覧に示す現行原稿 |
-| 知識台帳 | [registry/index.json](registry/index.json)、`registry/knowledge/COURSE_ID.json` |
-| 検証・進捗 | `verification/` の対象科目・対象記録 |
+| 数学原稿 | [現行原稿対応表](registry/sources.json)（`lectures/COURSE_ID/`） |
+| 知識台帳 | [検索用索引](registry/catalog.json)、`registry/search/COURSE_ID.json`、対応する詳細台帳 |
+| 検証・進捗 | [検証索引](verification/index.json)、`verification/courses/COURSE_ID.json` |
 | 制作・再ビルド操作 | [OPERATIONS.md](OPERATIONS.md) |
-| 旧版の保管場所 | [第1回整理](verification/cleanup-2026-12-13.md)・[第2回整理](verification/cleanup-2026-12-13-02.md) |
+| 旧版の保管場所 | [第1回整理](verification/cleanup-2026-12-13.md)・[第2回整理](verification/cleanup-2026-12-13-02.md)・[第3回整理](verification/cleanup-2026-12-13-03.md) |
 
 ## 公開サイト
 
@@ -31,7 +31,7 @@
 
 通常の学期別カリキュラムとは独立した講義レジュメ。通常科目の科目数・講義数・先修関係には算入しない。確認版は正式完成版と区別する。
 
-- [非線型積分汎関数の表現論（SPECIAL-001・第2稿精査増補確認版・A4・34頁・全15回）](docs/pdf-special/Nonlinear_integral_functionals-rev2.pdf) — [旧版](docs/pdf-special/Nonlinear_integral_functionals.pdf) — [原稿](verification/drafts/SPECIAL-001-rev2/main.tex) — [精査記録](verification/drafts/SPECIAL-001-rev2/review.md) — [知識台帳](registry/knowledge/SPECIAL-001.json)。旧98項目の番号を維持し、63項目増補（全161項目・演習35問）。全項目の形式検証・独立査読・意味依存監査は未完。正式完成版ではない。
+- [非線型積分汎関数の表現論（SPECIAL-001・第2稿精査増補確認版・A4・34頁・全15回）](docs/pdf-special/Nonlinear_integral_functionals-rev2.pdf) — [旧版](docs/pdf-special/Nonlinear_integral_functionals.pdf) — [原稿](lectures/SPECIAL-001/main.tex) — [精査記録](verification/drafts/SPECIAL-001-rev2/review.md) — [知識台帳](registry/knowledge/SPECIAL-001.json)。旧98項目の番号を維持し、63項目増補（全161項目・演習35問）。全項目の形式検証・独立査読・意味依存監査は未完。正式完成版ではない。
 
 ## 原稿のビルド
 

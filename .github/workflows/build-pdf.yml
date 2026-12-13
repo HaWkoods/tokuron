@@ -1,80 +1,89 @@
 name: Build lecture PDFs
 on:
+  workflow_dispatch:
+    inputs:
+      course_id:
+        description: 'Course ID (e.g. CAL1, SPECIAL-001), or ALL'
+        required: true
+        default: CAL1
+        type: string
+      edition:
+        description: 'Source edition'
+        type: choice
+        options: [current, registered]
+        default: current
   push:
     branches: [main]
-    paths:
-      - 'lectures/**'
-      - 'tex/**'
-      - 'scripts/build-pdf.sh'
-      - '.github/workflows/build-pdf.yml'
-  workflow_dispatch:
+    paths: ['lectures/**', 'tex/**', 'scripts/build-pdf.sh', 'registry/sources.json', '.github/workflows/build-pdf.yml']
 permissions:
-  contents: write
-concurrency:
-  group: tokuron-pdf-main
-  cancel-in-progress: true
+  contents: read
 jobs:
-  build:
-    if: github.ref == 'refs/heads/main' && (github.event_name != 'push' || !contains(github.event.head_commit.message, '[reviewed-pdf]'))
-    runs-on: ubuntu-24.04
-    timeout-minutes: 25
+  select:
+    if: github.event_name != 'push' || (!contains(github.event.head_commit.message, '[repo-structure-only]') && !contains(github.event.head_commit.message, '[reviewed-pdf]'))
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.courses.outputs.matrix }}
+      count: ${{ steps.courses.outputs.count }}
     steps:
       - uses: actions/checkout@v5
-      - name: Install pLaTeX
+        with:
+          fetch-depth: 0
+      - id: courses
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          COURSE: ${{ inputs.course_id }}
+          EDITION: ${{ inputs.edition }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          courses = json.loads(Path("registry/sources.json").read_text())["courses"]
+          if os.environ["EVENT_NAME"] == "workflow_dispatch":
+              cid = os.environ["COURSE"].strip()
+              edition = os.environ["EDITION"] or "current"
+              selected = list(courses) if cid == "ALL" else [cid]
+              if cid == "ALL" and edition == "registered":
+                  selected = [c for c in selected if "registered" in courses[c]]
+              for c in selected:
+                  if c not in courses or edition not in courses[c]:
+                      raise SystemExit(f"Unknown course or edition: {c} {edition}")
+          else:
+              edition = "current"
+              diff = subprocess.run(["git", "diff", "--name-only", os.environ["BEFORE"], "HEAD"], capture_output=True, text=True)
+              paths = diff.stdout.splitlines()
+              shared = any(not p.startswith("lectures/") for p in paths)
+              selected = list(courses) if diff.returncode or shared else sorted({p.split("/")[1] for p in paths if p.startswith("lectures/") and p.split("/")[1] in courses})
+          matrix = [{"course": c, "edition": edition} for c in selected]
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              print("matrix=" + json.dumps(matrix, separators=(",", ":")), file=f)
+              print("count=" + str(len(matrix)), file=f)
+          PY
+  build:
+    needs: select
+    if: needs.select.outputs.count != '0'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include: ${{ fromJSON(needs.select.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install TeX
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends texlive-lang-japanese texlive-latex-extra texlive-fonts-recommended poppler-utils lmodern fonts-ipafont
-      - name: Compile published courses
-        shell: bash
-        run: |
-          set -euo pipefail
-          shopt -s nullglob
-          for pdf in docs/pdf/*.pdf; do
-            id="$(basename "$pdf" .pdf)"
-            bash scripts/build-pdf.sh "$id"
-            pdfinfo "build/$id.pdf"
-            if grep -Ei 'undefined references|undefined citations|Reference .* undefined|Citation .* undefined' "lectures/$id/main.log"; then
-              echo "Unresolved references: $id" >&2
-              exit 1
-            fi
-            cp "build/$id.pdf" "$pdf"
-          done
-      - name: Build unpublished GRP review candidate
-        shell: bash
-        run: |
-          set -euo pipefail
-          if [[ ! -f docs/pdf/GRP.pdf ]]; then
-            bash scripts/build-pdf.sh GRP
-            pdfinfo build/GRP.pdf
-            if grep -Ei 'undefined references|undefined citations|Reference .* undefined|Citation .* undefined' lectures/GRP/main.log; then
-              echo "Unresolved references: GRP" >&2
-              exit 1
-            fi
-            mkdir -p verification/pdf-candidates
-            cp build/GRP.pdf verification/pdf-candidates/GRP.pdf
-          fi
-      - uses: actions/upload-artifact@v4
+          sudo apt-get install -y texlive-lang-japanese texlive-latex-extra texlive-fonts-recommended poppler-utils lmodern fonts-ipafont
+      - name: Build candidate
+        env:
+          COURSE: ${{ matrix.course }}
+          EDITION: ${{ matrix.edition }}
+        run: bash scripts/build-pdf.sh "$COURSE" "$EDITION"
+      - name: Save candidate and diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
         with:
-          name: lecture-pdfs
-          path: |
-            docs/pdf/*.pdf
-            verification/pdf-candidates/*.pdf
-          if-no-files-found: error
-      - name: Commit compiled PDFs
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add docs/pdf
-          if [[ -d verification/pdf-candidates ]]; then git add verification/pdf-candidates; fi
-          if git diff --cached --quiet; then exit 0; fi
-          git commit -m "Build lecture PDFs"
-          for attempt in 1 2 3; do
-            if git push origin HEAD:main; then exit 0; fi
-            git fetch origin main
-            if ! git diff --quiet "$GITHUB_SHA" origin/main -- lectures tex scripts/build-pdf.sh; then
-              echo "Source changed during build; refusing to publish stale PDFs."
-              exit 1
-            fi
-            git rebase origin/main
-          done
-          exit 1
+          name: lecture-${{ matrix.course }}-${{ matrix.edition }}
+          path: build/${{ matrix.course }}-review/
+          if-no-files-found: warn
+          retention-days: 14
