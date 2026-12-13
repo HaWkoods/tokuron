@@ -6,31 +6,31 @@
   "source_files": [
     {
       "path": "lectures/RING/preview/01.tex",
-      "blob_sha": "c753ef498c5863ac3b519deb84ec0fd5a60b28c5"
+      "blob_sha": "d20378d5d937fbdf007579cdc79589c9a961ada6"
     },
     {
       "path": "lectures/RING/preview/02.tex",
-      "blob_sha": "83c94fbb92319bcf14ec00febffa5f79e2c64abf"
+      "blob_sha": "7028ebc081c04238d2f078cce439e351e99f2813"
     },
     {
       "path": "lectures/RING/preview/03.tex",
-      "blob_sha": "f67a594f08aa28aff2d48bee7c9a4ae8be2d2f92"
+      "blob_sha": "3a14315fce9f771ac522a2942801ca0280dc0db9"
     },
     {
       "path": "lectures/RING/preview/04.tex",
-      "blob_sha": "33f34a7f244118fa19115a75f81d0c5686377be6"
+      "blob_sha": "accaa697b4ed3649e701cb68b6741dd404e0807b"
     },
     {
       "path": "lectures/RING/preview/05.tex",
-      "blob_sha": "2862349375bf1be360eaabcff7fddae606672655"
+      "blob_sha": "93ef9d87abe08fa2aa54cef579d10d50c912919d"
     },
     {
       "path": "lectures/RING/preview/06.tex",
-      "blob_sha": "085903950f1f78c79973c640e5ec4c6a712f4b52"
+      "blob_sha": "810834ff8a3a95c536e06c90a4c1e72567993a4a"
     },
     {
       "path": "lectures/RING/preview/07.tex",
-      "blob_sha": "c01b8aa2cb8c71918747660bdeb596d3ac460698"
+      "blob_sha": "c461dff81deb6eaa23776f57905c860d3aee33d6"
     },
     {
       "path": "lectures/RING/preview/08.tex",
@@ -255,12 +255,12 @@
       "environment": "st",
       "title": "環",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "集合 $R$ に二つの二項演算 $+,\\cdot$ があり，$(R,+)$ がAbel群，$(R,\\cdot)$ が単位元 $1$ をもつ結合的モノイドであり，左右の分配法則\n\\[ a(b+c)=ab+ac,\\qquad (a+b)c=ac+bc \\]\nを満たすとき，$R$ を環という．乗法が可換なら可換環という．本稿では単位元を含む環を扱う．零環も環と認める．",
+      "statement_tex": "集合 $R$ に二つの二項演算 $+,\\cdot$ があり，$(R,+)$ がAbel群，$(R,\\cdot)$ が単位元 $1$ をもつ結合的モノイドであり，任意の $a,b,c\\in R$ に対して左右の分配法則\n\\[ a(b+c)=ab+ac,\\qquad (a+b)c=ac+bc \\]\nを満たすとき，$R$ を環という．乗法が可換なら可換環という．本稿では単位元を含む環を扱う．零環も環と認める．",
       "proof_or_solution_tex": null,
-      "full_tex": "\\st{定義}{環} 集合 $R$ に二つの二項演算 $+,\\cdot$ があり，$(R,+)$ がAbel群，$(R,\\cdot)$ が単位元 $1$ をもつ結合的モノイドであり，左右の分配法則\n\\[ a(b+c)=ab+ac,\\qquad (a+b)c=ac+bc \\]\nを満たすとき，$R$ を環という．乗法が可換なら可換環という．本稿では単位元を含む環を扱う．零環も環と認める．",
+      "full_tex": "\\st{定義}{環} 集合 $R$ に二つの二項演算 $+,\\cdot$ があり，$(R,+)$ がAbel群，$(R,\\cdot)$ が単位元 $1$ をもつ結合的モノイドであり，任意の $a,b,c\\in R$ に対して左右の分配法則\n\\[ a(b+c)=ab+ac,\\qquad (a+b)c=ac+bc \\]\nを満たすとき，$R$ を環という．乗法が可換なら可換環という．本稿では単位元を含む環を扱う．零環も環と認める．",
       "source": {
         "path": "lectures/RING/preview/01.tex",
-        "blob_sha": "c753ef498c5863ac3b519deb84ec0fd5a60b28c5",
+        "blob_sha": "d20378d5d937fbdf007579cdc79589c9a961ada6",
         "first_line": 3,
         "last_line": 5
       },
@@ -278,12 +278,12 @@
       "environment": "st",
       "title": "基本演算法則",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "任意の環で $0a=a0=0$，$(-a)b=a(-b)=-(ab)$，$(-a)(-b)=ab$ が成立する．$1=0$ なら $R=\\{0\\}$ である．\n",
+      "statement_tex": "任意の環 $R$ と元 $a,b\\in R$ について $0a=a0=0$，$(-a)b=a(-b)=-(ab)$，$(-a)(-b)=ab$ が成立する．$1=0$ なら $R=\\{0\\}$ である．\n",
       "proof_or_solution_tex": "$0a=(0+0)a=0a+0a$ より加法群の消去律で $0a=0$．$0=(a+(-a))b=ab+(-a)b$ より第二式を得る．右からも同様に計算し，符号を二度変えると第三式を得る．$1=0$ なら $a=a1=a0=0$ である．\\proofend",
-      "full_tex": "\\st{命題}{基本演算法則} 任意の環で $0a=a0=0$，$(-a)b=a(-b)=-(ab)$，$(-a)(-b)=ab$ が成立する．$1=0$ なら $R=\\{0\\}$ である．\n\\proofhead $0a=(0+0)a=0a+0a$ より加法群の消去律で $0a=0$．$0=(a+(-a))b=ab+(-a)b$ より第二式を得る．右からも同様に計算し，符号を二度変えると第三式を得る．$1=0$ なら $a=a1=a0=0$ である．\\proofend",
+      "full_tex": "\\st{命題}{基本演算法則} 任意の環 $R$ と元 $a,b\\in R$ について $0a=a0=0$，$(-a)b=a(-b)=-(ab)$，$(-a)(-b)=ab$ が成立する．$1=0$ なら $R=\\{0\\}$ である．\n\\proofhead $0a=(0+0)a=0a+0a$ より加法群の消去律で $0a=0$．$0=(a+(-a))b=ab+(-a)b$ より第二式を得る．右からも同様に計算し，符号を二度変えると第三式を得る．$1=0$ なら $a=a1=a0=0$ である．\\proofend",
       "source": {
         "path": "lectures/RING/preview/01.tex",
-        "blob_sha": "c753ef498c5863ac3b519deb84ec0fd5a60b28c5",
+        "blob_sha": "d20378d5d937fbdf007579cdc79589c9a961ada6",
         "first_line": 6,
         "last_line": 7
       },
@@ -301,12 +301,12 @@
       "environment": "st",
       "title": "部分環と中心",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "部分集合 $S\\subset R$ が $1$ を含み，差と積に関して閉じているとき部分環という．$Z(R)=\\{a\\in R: ax=xa\\ (\\forall x\\in R)\\}$ を中心という．",
+      "statement_tex": "環 $R$ の部分集合 $S\\subset R$ が $1$ を含み，差と積に関して閉じているとき部分環という．$Z(R)=\\{a\\in R: ax=xa\\ (\\forall x\\in R)\\}$ を中心という．",
       "proof_or_solution_tex": null,
-      "full_tex": "\\st{定義}{部分環と中心} 部分集合 $S\\subset R$ が $1$ を含み，差と積に関して閉じているとき部分環という．$Z(R)=\\{a\\in R: ax=xa\\ (\\forall x\\in R)\\}$ を中心という．",
+      "full_tex": "\\st{定義}{部分環と中心} 環 $R$ の部分集合 $S\\subset R$ が $1$ を含み，差と積に関して閉じているとき部分環という．$Z(R)=\\{a\\in R: ax=xa\\ (\\forall x\\in R)\\}$ を中心という．",
       "source": {
         "path": "lectures/RING/preview/01.tex",
-        "blob_sha": "c753ef498c5863ac3b519deb84ec0fd5a60b28c5",
+        "blob_sha": "d20378d5d937fbdf007579cdc79589c9a961ada6",
         "first_line": 8,
         "last_line": 8
       },
@@ -324,12 +324,12 @@
       "environment": "st",
       "title": "中心の環構造",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "$Z(R)$ は可換部分環である．\n",
+      "statement_tex": "環 $R$ について，$Z(R)$ は可換部分環である．\n",
       "proof_or_solution_tex": "$1\\in Z(R)$ であり，中心の二元 $a,b$ に対して $(a-b)x=x(a-b)$，$(ab)x=a(xb)=x(ab)$ である．中心の元同士は可換である．\\proofend",
-      "full_tex": "\\st{命題}{中心の環構造} $Z(R)$ は可換部分環である．\n\\proofhead $1\\in Z(R)$ であり，中心の二元 $a,b$ に対して $(a-b)x=x(a-b)$，$(ab)x=a(xb)=x(ab)$ である．中心の元同士は可換である．\\proofend",
+      "full_tex": "\\st{命題}{中心の環構造} 環 $R$ について，$Z(R)$ は可換部分環である．\n\\proofhead $1\\in Z(R)$ であり，中心の二元 $a,b$ に対して $(a-b)x=x(a-b)$，$(ab)x=a(xb)=x(ab)$ である．中心の元同士は可換である．\\proofend",
       "source": {
         "path": "lectures/RING/preview/01.tex",
-        "blob_sha": "c753ef498c5863ac3b519deb84ec0fd5a60b28c5",
+        "blob_sha": "d20378d5d937fbdf007579cdc79589c9a961ada6",
         "first_line": 9,
         "last_line": 10
       },
@@ -347,12 +347,12 @@
       "environment": "st",
       "title": "単元と整域",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "両側逆元をもつ元を単元といい，その全体を $R^\\times$ と書く．非零元 $a$ に対し $ab=0$ または $ba=0$ となる非零元 $b$ があるとき $a$ を零因子という．可換環で $1\\ne0$ かつ非零零因子がないものを整域，非零元がすべて単元である非零可換環を体という．",
+      "statement_tex": "環 $R$ の元について考える． 両側逆元をもつ元を単元といい，その全体を $R^\\times$ と書く．非零元 $a$ に対し $ab=0$ または $ba=0$ となる非零元 $b$ があるとき $a$ を零因子という．可換環で $1\\ne0$ かつ非零零因子がないものを整域，非零元がすべて単元である非零可換環を体という．",
       "proof_or_solution_tex": null,
-      "full_tex": "\\st{定義}{単元と整域} 両側逆元をもつ元を単元といい，その全体を $R^\\times$ と書く．非零元 $a$ に対し $ab=0$ または $ba=0$ となる非零元 $b$ があるとき $a$ を零因子という．可換環で $1\\ne0$ かつ非零零因子がないものを整域，非零元がすべて単元である非零可換環を体という．",
+      "full_tex": "\\st{定義}{単元と整域} 環 $R$ の元について考える． 両側逆元をもつ元を単元といい，その全体を $R^\\times$ と書く．非零元 $a$ に対し $ab=0$ または $ba=0$ となる非零元 $b$ があるとき $a$ を零因子という．可換環で $1\\ne0$ かつ非零零因子がないものを整域，非零元がすべて単元である非零可換環を体という．",
       "source": {
         "path": "lectures/RING/preview/01.tex",
-        "blob_sha": "c753ef498c5863ac3b519deb84ec0fd5a60b28c5",
+        "blob_sha": "d20378d5d937fbdf007579cdc79589c9a961ada6",
         "first_line": 11,
         "last_line": 11
       },
@@ -370,12 +370,12 @@
       "environment": "st",
       "title": "消去律と単元群",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "$R^\\times$ は乗法群をなす．非零可換環が整域であるための必要十分条件は，任意の非零元 $a$ に対して $ab=ac\\Rightarrow b=c$ が成り立つことである．\n",
+      "statement_tex": "環 $R$ について，$R^\\times$ は乗法群をなす．非零可換環が整域であるための必要十分条件は，任意の非零元 $a$ に対して $ab=ac\\Rightarrow b=c$ が成り立つことである．\n",
       "proof_or_solution_tex": "逆元の一意性は群論第1回の議論と同じで，$(ab)^{-1}=b^{-1}a^{-1}$ である．消去律は $a(b-c)=0$ と同値な形に書けばよい．\\proofend",
-      "full_tex": "\\st{命題}{消去律と単元群} $R^\\times$ は乗法群をなす．非零可換環が整域であるための必要十分条件は，任意の非零元 $a$ に対して $ab=ac\\Rightarrow b=c$ が成り立つことである．\n\\proofhead 逆元の一意性は群論第1回の議論と同じで，$(ab)^{-1}=b^{-1}a^{-1}$ である．消去律は $a(b-c)=0$ と同値な形に書けばよい．\\proofend",
+      "full_tex": "\\st{命題}{消去律と単元群} 環 $R$ について，$R^\\times$ は乗法群をなす．非零可換環が整域であるための必要十分条件は，任意の非零元 $a$ に対して $ab=ac\\Rightarrow b=c$ が成り立つことである．\n\\proofhead 逆元の一意性は群論第1回の議論と同じで，$(ab)^{-1}=b^{-1}a^{-1}$ である．消去律は $a(b-c)=0$ と同値な形に書けばよい．\\proofend",
       "source": {
         "path": "lectures/RING/preview/01.tex",
-        "blob_sha": "c753ef498c5863ac3b519deb84ec0fd5a60b28c5",
+        "blob_sha": "d20378d5d937fbdf007579cdc79589c9a961ada6",
         "first_line": 12,
         "last_line": 13
       },
@@ -393,12 +393,12 @@
       "environment": "st",
       "title": "有限整域",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "有限整域は体である．\n",
+      "statement_tex": "有限整域 $R$ は体である．\n",
       "proof_or_solution_tex": "非零元 $a$ に対し $x\\mapsto ax$ は消去律により単射である．有限集合の自己単射は全射（集合と論理，第11回）なので $ax=1$ を満たす $x$ がある．\\proofend",
-      "full_tex": "\\st{定理}{有限整域} 有限整域は体である．\n\\proofhead 非零元 $a$ に対し $x\\mapsto ax$ は消去律により単射である．有限集合の自己単射は全射（集合と論理，第11回）なので $ax=1$ を満たす $x$ がある．\\proofend",
+      "full_tex": "\\st{定理}{有限整域} 有限整域 $R$ は体である．\n\\proofhead 非零元 $a$ に対し $x\\mapsto ax$ は消去律により単射である．有限集合の自己単射は全射（集合と論理，第11回）なので $ax=1$ を満たす $x$ がある．\\proofend",
       "source": {
         "path": "lectures/RING/preview/01.tex",
-        "blob_sha": "c753ef498c5863ac3b519deb84ec0fd5a60b28c5",
+        "blob_sha": "d20378d5d937fbdf007579cdc79589c9a961ada6",
         "first_line": 14,
         "last_line": 15
       },
@@ -421,7 +421,7 @@
       "full_tex": "\\st{例題}{行列環の中心} 体 $k$ 上の行列環 $\\Mat_n(k)$ の中心を求めよ．\n\\solutionhead 行列単位 $E_{ij}$ を用いる．$AE_{ii}=E_{ii}A$ は第 $i$ 行・列の非対角成分が零であることを意味するから，$A=\\operatorname{diag}(a_1,\\ldots,a_n)$．さらに $AE_{ij}=a_iE_{ij}$，$E_{ij}A=a_jE_{ij}$ より全ての $a_i$ が等しい．従って中心は $kI_n$ である．",
       "source": {
         "path": "lectures/RING/preview/01.tex",
-        "blob_sha": "c753ef498c5863ac3b519deb84ec0fd5a60b28c5",
+        "blob_sha": "d20378d5d937fbdf007579cdc79589c9a961ada6",
         "first_line": 16,
         "last_line": 17
       },
@@ -444,7 +444,7 @@
       "full_tex": "\\st{例題}{双対数環} $k\\times k$ に $(a,b)(c,d)=(ac,ad+bc)$ を定める．単元と零因子を求めよ．\n\\solutionhead 成分ごとの加法とこの乗法は環公理を満たす（結合律は三元の積の第2成分 $acf+ade+bce$ で確認できる）．$a\\ne0$ なら逆元は $(a^{-1},-a^{-2}b)$．$a=0$ なら $(0,b)^2=0$ である．従って単元は第1成分が非零の元，非零零因子は $(0,b)$ ($b\\ne0$) である．",
       "source": {
         "path": "lectures/RING/preview/01.tex",
-        "blob_sha": "c753ef498c5863ac3b519deb84ec0fd5a60b28c5",
+        "blob_sha": "d20378d5d937fbdf007579cdc79589c9a961ada6",
         "first_line": 18,
         "last_line": 19
       },
@@ -462,12 +462,12 @@
       "environment": "st",
       "title": "標数",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "$n1=0$ を満たす最小の正整数 $n$ があればこれを $\\operatorname{char}R$ といい，存在しなければ $0$ とする．",
+      "statement_tex": "環 $R$ の単位元を $1_R$ とする． $n1=0$ を満たす最小の正整数 $n$ があればこれを $\\operatorname{char}R$ といい，存在しなければ $0$ とする．",
       "proof_or_solution_tex": null,
-      "full_tex": "\\st{定義}{標数} $n1=0$ を満たす最小の正整数 $n$ があればこれを $\\operatorname{char}R$ といい，存在しなければ $0$ とする．",
+      "full_tex": "\\st{定義}{標数} 環 $R$ の単位元を $1_R$ とする． $n1=0$ を満たす最小の正整数 $n$ があればこれを $\\operatorname{char}R$ といい，存在しなければ $0$ とする．",
       "source": {
         "path": "lectures/RING/preview/01.tex",
-        "blob_sha": "c753ef498c5863ac3b519deb84ec0fd5a60b28c5",
+        "blob_sha": "d20378d5d937fbdf007579cdc79589c9a961ada6",
         "first_line": 20,
         "last_line": 20
       },
@@ -485,12 +485,12 @@
       "environment": "st",
       "title": "整域の標数",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "整域の標数は $0$ または素数である．\n",
+      "statement_tex": "整域 $R$ について，整域の標数は $0$ または素数である．\n",
       "proof_or_solution_tex": "正標数 $n=ab$ ($1<a,b<n$) なら $(a1)(b1)=0$ だが両因子は非零となり矛盾する．\\proofend",
-      "full_tex": "\\st{命題}{整域の標数} 整域の標数は $0$ または素数である．\n\\proofhead 正標数 $n=ab$ ($1<a,b<n$) なら $(a1)(b1)=0$ だが両因子は非零となり矛盾する．\\proofend",
+      "full_tex": "\\st{命題}{整域の標数} 整域 $R$ について，整域の標数は $0$ または素数である．\n\\proofhead 正標数 $n=ab$ ($1<a,b<n$) なら $(a1)(b1)=0$ だが両因子は非零となり矛盾する．\\proofend",
       "source": {
         "path": "lectures/RING/preview/01.tex",
-        "blob_sha": "c753ef498c5863ac3b519deb84ec0fd5a60b28c5",
+        "blob_sha": "d20378d5d937fbdf007579cdc79589c9a961ada6",
         "first_line": 21,
         "last_line": 22
       },
@@ -508,12 +508,12 @@
       "environment": "st",
       "title": "冪等元と単元",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "可換環で $e^2=e$ とする．$e$ が単元なら $e=1$ であり，$e\\ne0,1$ なら $e$ は零因子である．また $a^m=0$ なら $1-a$ は単元である．\n",
+      "statement_tex": "可換環 $R$ の元 $e,a\\in R$ を考える． 可換環で $e^2=e$ とする．$e$ が単元なら $e=1$ であり，$e\\ne0,1$ なら $e$ は零因子である．また $a^m=0$ なら $1-a$ は単元である．\n",
       "proof_or_solution_tex": "$e(e-1)=0$ であるから，$e$ が単元なら $e-1=0$．$e\\ne0,1$ なら $1-e\\ne0$ が $e$ を消去する．最後の主張は $(1-a)(1+a+\\cdots+a^{m-1})=1-a^m=1$ による．\\proofend",
-      "full_tex": "\\st{命題}{冪等元と単元} 可換環で $e^2=e$ とする．$e$ が単元なら $e=1$ であり，$e\\ne0,1$ なら $e$ は零因子である．また $a^m=0$ なら $1-a$ は単元である．\n\\proofhead $e(e-1)=0$ であるから，$e$ が単元なら $e-1=0$．$e\\ne0,1$ なら $1-e\\ne0$ が $e$ を消去する．最後の主張は $(1-a)(1+a+\\cdots+a^{m-1})=1-a^m=1$ による．\\proofend",
+      "full_tex": "\\st{命題}{冪等元と単元} 可換環 $R$ の元 $e,a\\in R$ を考える． 可換環で $e^2=e$ とする．$e$ が単元なら $e=1$ であり，$e\\ne0,1$ なら $e$ は零因子である．また $a^m=0$ なら $1-a$ は単元である．\n\\proofhead $e(e-1)=0$ であるから，$e$ が単元なら $e-1=0$．$e\\ne0,1$ なら $1-e\\ne0$ が $e$ を消去する．最後の主張は $(1-a)(1+a+\\cdots+a^{m-1})=1-a^m=1$ による．\\proofend",
       "source": {
         "path": "lectures/RING/preview/01.tex",
-        "blob_sha": "c753ef498c5863ac3b519deb84ec0fd5a60b28c5",
+        "blob_sha": "d20378d5d937fbdf007579cdc79589c9a961ada6",
         "first_line": 23,
         "last_line": 24
       },
@@ -536,7 +536,7 @@
       "full_tex": "\\st{例題}{関数環と幾何学的情報} 区間 $[0,1]$ 上の連続実数値関数の環 $C([0,1],\\mathbb R)$ の単元を求め，零因子でない非単元の例を与えよ．\n\\solutionhead 単元であれば全ての $t$ で $f(t)g(t)=1$ であり，従って $f$ は零点を持たない．逆に零点を持たない連続関数の逆数は連続である．$f(t)=t$ は零点 $0$ を持つから非単元．$fg=0$ なら $t>0$ で $g(t)=0$，連続性から $g(0)=0$ でもある．従って $f$ は零因子でない．この例は零因子と非単元の区別が有限環と異なることを示す．",
       "source": {
         "path": "lectures/RING/preview/01.tex",
-        "blob_sha": "c753ef498c5863ac3b519deb84ec0fd5a60b28c5",
+        "blob_sha": "d20378d5d937fbdf007579cdc79589c9a961ada6",
         "first_line": 25,
         "last_line": 26
       },
@@ -559,7 +559,7 @@
       "full_tex": "\\st{例題}{左右の逆元} 無限次元線形空間 $V$ を $k$ の元の有限台の列全体の線形空間とし，$e_n$ を第 $n$ 成分だけが1の列とする．この空間において $S(e_n)=e_{n+1}$，$L(e_0)=0,L(e_{n+1})=e_n$ とする．$LS=1$ だが $SL\\ne1$ である．\n\\solutionhead 基底上で $LS(e_n)=e_n$，$SL(e_n)=e_n$ ($n\\ge1$)，$SL(e_0)=0$．従って $S$ は左逆元を持つが全射でないので右逆元を持たない．有限次元の自己準同型なら左逆元の存在は単射性を意味し，次元定理から全射性も従う．一般の非可換環では左右の逆元を区別しなければならない．",
       "source": {
         "path": "lectures/RING/preview/01.tex",
-        "blob_sha": "c753ef498c5863ac3b519deb84ec0fd5a60b28c5",
+        "blob_sha": "d20378d5d937fbdf007579cdc79589c9a961ada6",
         "first_line": 27,
         "last_line": 28
       },
@@ -582,7 +582,7 @@
       "full_tex": "\\st{問}{演算の順序} 非可換環で $ab$ が単元であっても $a,b$ がともに単元とは限らないことを左右の逆元の例から示せ．整域における対応する主張は真であることを証明せよ．",
       "source": {
         "path": "lectures/RING/preview/01.tex",
-        "blob_sha": "c753ef498c5863ac3b519deb84ec0fd5a60b28c5",
+        "blob_sha": "d20378d5d937fbdf007579cdc79589c9a961ada6",
         "first_line": 29,
         "last_line": 29
       },
@@ -605,7 +605,7 @@
       "full_tex": "\\st{問}{写像環} 非空集合 $X$ と体 $k$ に対し全写像の集合 $k^X$ に点ごとの演算を入れ，単元・非零零因子を特徴づけよ．",
       "source": {
         "path": "lectures/RING/preview/01.tex",
-        "blob_sha": "c753ef498c5863ac3b519deb84ec0fd5a60b28c5",
+        "blob_sha": "d20378d5d937fbdf007579cdc79589c9a961ada6",
         "first_line": 30,
         "last_line": 30
       },
@@ -628,7 +628,7 @@
       "full_tex": "\\st{問}{冪零元} $a$ と可換な単元 $u$ と冪零元 $a$ に対し $u+a$ も単元であることを示せ．",
       "source": {
         "path": "lectures/RING/preview/01.tex",
-        "blob_sha": "c753ef498c5863ac3b519deb84ec0fd5a60b28c5",
+        "blob_sha": "d20378d5d937fbdf007579cdc79589c9a961ada6",
         "first_line": 31,
         "last_line": 31
       },
@@ -646,12 +646,12 @@
       "environment": "st",
       "title": "環準同型",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "写像 $f:R\\to S$ が加法・乗法・単位元を保つとき環準同型という．全単射な環準同型を環同型という．$\\ker f=f^{-1}(0)$，$\\im f=f(R)$ とおく．",
+      "statement_tex": "環 $R,S$ をとる． 写像 $f:R\\to S$ が加法・乗法・単位元を保つとき環準同型という．全単射な環準同型を環同型という．$\\ker f=f^{-1}(0)$，$\\im f=f(R)$ とおく．",
       "proof_or_solution_tex": null,
-      "full_tex": "\\st{定義}{環準同型} 写像 $f:R\\to S$ が加法・乗法・単位元を保つとき環準同型という．全単射な環準同型を環同型という．$\\ker f=f^{-1}(0)$，$\\im f=f(R)$ とおく．",
+      "full_tex": "\\st{定義}{環準同型} 環 $R,S$ をとる． 写像 $f:R\\to S$ が加法・乗法・単位元を保つとき環準同型という．全単射な環準同型を環同型という．$\\ker f=f^{-1}(0)$，$\\im f=f(R)$ とおく．",
       "source": {
         "path": "lectures/RING/preview/02.tex",
-        "blob_sha": "83c94fbb92319bcf14ec00febffa5f79e2c64abf",
+        "blob_sha": "7028ebc081c04238d2f078cce439e351e99f2813",
         "first_line": 2,
         "last_line": 2
       },
@@ -669,12 +669,12 @@
       "environment": "st",
       "title": "両側イデアル",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "加法部分群 $I\\subset R$ が $RI\\subset I$，$IR\\subset I$ を満たすとき両側イデアルという．可換環では単にイデアルという．$I\\ne R$ なら真イデアルという．",
+      "statement_tex": "環 $R$ をとる． 加法部分群 $I\\subset R$ が $RI\\subset I$，$IR\\subset I$ を満たすとき両側イデアルという．可換環では単にイデアルという．$I\\ne R$ なら真イデアルという．",
       "proof_or_solution_tex": null,
-      "full_tex": "\\st{定義}{両側イデアル} 加法部分群 $I\\subset R$ が $RI\\subset I$，$IR\\subset I$ を満たすとき両側イデアルという．可換環では単にイデアルという．$I\\ne R$ なら真イデアルという．",
+      "full_tex": "\\st{定義}{両側イデアル} 環 $R$ をとる． 加法部分群 $I\\subset R$ が $RI\\subset I$，$IR\\subset I$ を満たすとき両側イデアルという．可換環では単にイデアルという．$I\\ne R$ なら真イデアルという．",
       "source": {
         "path": "lectures/RING/preview/02.tex",
-        "blob_sha": "83c94fbb92319bcf14ec00febffa5f79e2c64abf",
+        "blob_sha": "7028ebc081c04238d2f078cce439e351e99f2813",
         "first_line": 3,
         "last_line": 3
       },
@@ -692,12 +692,12 @@
       "environment": "st",
       "title": "生成イデアル",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "$S\\subset R$ を含む最小の両側イデアルは有限和 $\\sum_{j=1}^m r_js_jt_j$ ($r_j,t_j\\in R,s_j\\in S$) 全体である．可換環では $\\sum r_js_j$ と書ける．\n",
+      "statement_tex": "環 $R$ をとる． $S\\subset R$ を含む最小の両側イデアルは有限和 $\\sum_{j=1}^m r_js_jt_j$ ($r_j,t_j\\in R,s_j\\in S$) 全体である．可換環では $\\sum r_js_j$ と書ける．\n",
       "proof_or_solution_tex": "この集合は空和 $0$ を含み，差・左右からの積に閉じる．$s=1s1$ により $S$ を含み，$S$ を含む両側イデアルは各項とその和を含む．\\proofend",
-      "full_tex": "\\st{命題}{生成イデアル} $S\\subset R$ を含む最小の両側イデアルは有限和 $\\sum_{j=1}^m r_js_jt_j$ ($r_j,t_j\\in R,s_j\\in S$) 全体である．可換環では $\\sum r_js_j$ と書ける．\n\\proofhead この集合は空和 $0$ を含み，差・左右からの積に閉じる．$s=1s1$ により $S$ を含み，$S$ を含む両側イデアルは各項とその和を含む．\\proofend",
+      "full_tex": "\\st{命題}{生成イデアル} 環 $R$ をとる． $S\\subset R$ を含む最小の両側イデアルは有限和 $\\sum_{j=1}^m r_js_jt_j$ ($r_j,t_j\\in R,s_j\\in S$) 全体である．可換環では $\\sum r_js_j$ と書ける．\n\\proofhead この集合は空和 $0$ を含み，差・左右からの積に閉じる．$s=1s1$ により $S$ を含み，$S$ を含む両側イデアルは各項とその和を含む．\\proofend",
       "source": {
         "path": "lectures/RING/preview/02.tex",
-        "blob_sha": "83c94fbb92319bcf14ec00febffa5f79e2c64abf",
+        "blob_sha": "7028ebc081c04238d2f078cce439e351e99f2813",
         "first_line": 4,
         "last_line": 5
       },
@@ -715,12 +715,12 @@
       "environment": "st",
       "title": "剰余環の構成",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "両側イデアル $I$ に対し加法商群 $R/I$ に\n\\[(a+I)(b+I)=ab+I\\]\nと定めると環となる．標準写像 $q:R\\to R/I$ は全射環準同型であり $\\ker q=I$．\n",
+      "statement_tex": "環 $R$ とその両側イデアル $I$ に対し加法商群 $R/I$ に\n\\[(a+I)(b+I)=ab+I\\]\nと定めると環となる．標準写像 $q:R\\to R/I$ は全射環準同型であり $\\ker q=I$．\n",
       "proof_or_solution_tex": "群論第5回の商群の構成を加法群に適用する．$a'=a+i,b'=b+j$ なら $a'b'-ab=aj+ib+ij\\in I$ であるから乗法は代表元によらない．結合律・分配律は代表元上の等式を商に移せば成立する．単位元は $1+I$ である．\\proofend",
-      "full_tex": "\\st{定理}{剰余環の構成} 両側イデアル $I$ に対し加法商群 $R/I$ に\n\\[(a+I)(b+I)=ab+I\\]\nと定めると環となる．標準写像 $q:R\\to R/I$ は全射環準同型であり $\\ker q=I$．\n\\proofhead 群論第5回の商群の構成を加法群に適用する．$a'=a+i,b'=b+j$ なら $a'b'-ab=aj+ib+ij\\in I$ であるから乗法は代表元によらない．結合律・分配律は代表元上の等式を商に移せば成立する．単位元は $1+I$ である．\\proofend",
+      "full_tex": "\\st{定理}{剰余環の構成} 環 $R$ とその両側イデアル $I$ に対し加法商群 $R/I$ に\n\\[(a+I)(b+I)=ab+I\\]\nと定めると環となる．標準写像 $q:R\\to R/I$ は全射環準同型であり $\\ker q=I$．\n\\proofhead 群論第5回の商群の構成を加法群に適用する．$a'=a+i,b'=b+j$ なら $a'b'-ab=aj+ib+ij\\in I$ であるから乗法は代表元によらない．結合律・分配律は代表元上の等式を商に移せば成立する．単位元は $1+I$ である．\\proofend",
       "source": {
         "path": "lectures/RING/preview/02.tex",
-        "blob_sha": "83c94fbb92319bcf14ec00febffa5f79e2c64abf",
+        "blob_sha": "7028ebc081c04238d2f078cce439e351e99f2813",
         "first_line": 6,
         "last_line": 9
       },
@@ -738,12 +738,12 @@
       "environment": "st",
       "title": "剰余環の普遍性",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "環準同型 $f:R\\to S$ が $I$ 上で零となることと，$f=\\bar f q$ を満たす環準同型 $\\bar f:R/I\\to S$ が存在することは同値である．このとき $\\bar f$ は一意である．\n",
+      "statement_tex": "環 $R,S$ と $R$ の両側イデアル $I$ をとる． 環準同型 $f:R\\to S$ が $I$ 上で零となることと，$f=\\bar f q$ を満たす環準同型 $\\bar f:R/I\\to S$ が存在することは同値である．このとき $\\bar f$ は一意である．\n",
       "proof_or_solution_tex": "$I\\subset\\ker f$ なら $a-b\\in I$ から $f(a)=f(b)$ が従う．集合と論理，商写像の普遍性（定理9.6）により $\\bar f(a+I)=f(a)$ が一意に定まる．代表元で演算を調べれば準同型である．逆は $q(I)=0$ より明らか．\\proofend",
-      "full_tex": "\\st{定理}{剰余環の普遍性} 環準同型 $f:R\\to S$ が $I$ 上で零となることと，$f=\\bar f q$ を満たす環準同型 $\\bar f:R/I\\to S$ が存在することは同値である．このとき $\\bar f$ は一意である．\n\\proofhead $I\\subset\\ker f$ なら $a-b\\in I$ から $f(a)=f(b)$ が従う．集合と論理，商写像の普遍性（定理9.6）により $\\bar f(a+I)=f(a)$ が一意に定まる．代表元で演算を調べれば準同型である．逆は $q(I)=0$ より明らか．\\proofend",
+      "full_tex": "\\st{定理}{剰余環の普遍性} 環 $R,S$ と $R$ の両側イデアル $I$ をとる． 環準同型 $f:R\\to S$ が $I$ 上で零となることと，$f=\\bar f q$ を満たす環準同型 $\\bar f:R/I\\to S$ が存在することは同値である．このとき $\\bar f$ は一意である．\n\\proofhead $I\\subset\\ker f$ なら $a-b\\in I$ から $f(a)=f(b)$ が従う．集合と論理，商写像の普遍性（定理9.6）により $\\bar f(a+I)=f(a)$ が一意に定まる．代表元で演算を調べれば準同型である．逆は $q(I)=0$ より明らか．\\proofend",
       "source": {
         "path": "lectures/RING/preview/02.tex",
-        "blob_sha": "83c94fbb92319bcf14ec00febffa5f79e2c64abf",
+        "blob_sha": "7028ebc081c04238d2f078cce439e351e99f2813",
         "first_line": 10,
         "last_line": 11
       },
@@ -761,12 +761,12 @@
       "environment": "st",
       "title": "第一準同型定理",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "$f:R\\to S$ に対し $R/\\ker f\\simeq\\im f$．\n",
+      "statement_tex": "環 $R,S$ の間の環準同型 $f:R\\to S$ に対し $R/\\ker f\\simeq\\im f$．\n",
       "proof_or_solution_tex": "$\\ker f$ は差・左右の積に閉じる．像は部分環である．普遍性により得た誘導準同型は像への全射で，その核は零である．加法群の第一準同型定理（群論第6回）と同じ単射性の判定を適用する．逆写像も演算を保つ．\\proofend",
-      "full_tex": "\\st{定理}{第一準同型定理} $f:R\\to S$ に対し $R/\\ker f\\simeq\\im f$．\n\\proofhead $\\ker f$ は差・左右の積に閉じる．像は部分環である．普遍性により得た誘導準同型は像への全射で，その核は零である．加法群の第一準同型定理（群論第6回）と同じ単射性の判定を適用する．逆写像も演算を保つ．\\proofend",
+      "full_tex": "\\st{定理}{第一準同型定理} 環 $R,S$ の間の環準同型 $f:R\\to S$ に対し $R/\\ker f\\simeq\\im f$．\n\\proofhead $\\ker f$ は差・左右の積に閉じる．像は部分環である．普遍性により得た誘導準同型は像への全射で，その核は零である．加法群の第一準同型定理（群論第6回）と同じ単射性の判定を適用する．逆写像も演算を保つ．\\proofend",
       "source": {
         "path": "lectures/RING/preview/02.tex",
-        "blob_sha": "83c94fbb92319bcf14ec00febffa5f79e2c64abf",
+        "blob_sha": "7028ebc081c04238d2f078cce439e351e99f2813",
         "first_line": 12,
         "last_line": 13
       },
@@ -789,7 +789,7 @@
       "full_tex": "\\st{例題}{整数の剰余環} $\\Z/n\\Z$ ($n\\ge2$) の単元を特徴づけよ．\n\\solutionhead $\\bar a$ が単元であることは $ab+nc=1$ を満たす整数 $b,c$ があることと同値．実際，$a,n$ の整数係数の線形結合のうち最小の正の元を $d$ とすると，整数の除法で $a,n$ を $d$ で割った余りも線形結合なので零である．他方，共通の約数は $d$ を割る．従って $d=\\gcd(a,n)$ であり，$1$ が線形結合であることと $d=1$ は同値である（一般化は第6回）．例えば $\\Z/12\\Z$ の単元は $\\bar1,\\bar5,\\bar7,\\bar{11}$ である．$\\bar 6\\bar 2=0$ なので整域ではない．",
       "source": {
         "path": "lectures/RING/preview/02.tex",
-        "blob_sha": "83c94fbb92319bcf14ec00febffa5f79e2c64abf",
+        "blob_sha": "7028ebc081c04238d2f078cce439e351e99f2813",
         "first_line": 14,
         "last_line": 15
       },
@@ -812,7 +812,7 @@
       "full_tex": "\\st{例題}{行列環の両側イデアル} 体 $k$ 上の $\\Mat_n(k)$ の両側イデアルは $0$ と全体に限る．\n\\solutionhead 非零イデアル $I$ から非零成分 $a_{ij}$ を持つ行列 $A$ を取る．$E_{ri}AE_{js}=a_{ij}E_{rs}\\in I$ であり，$a_{ij}^{-1}I_n$ を掛ければ全行列単位が $I$ に属する．全ての行列はそれらの線形結合である．$n\\ge2$ ではこの環は体でない．両側イデアルによる体の特徴づけに可換性が必要な理由である．",
       "source": {
         "path": "lectures/RING/preview/02.tex",
-        "blob_sha": "83c94fbb92319bcf14ec00febffa5f79e2c64abf",
+        "blob_sha": "7028ebc081c04238d2f078cce439e351e99f2813",
         "first_line": 16,
         "last_line": 17
       },
@@ -835,7 +835,7 @@
       "full_tex": "\\st{命題}{環準同型の標準分解} 環準同型 $f:R\\to S$ は標準全射 $R\\to R/\\ker f$，同型 $R/\\ker f\\to\\im f$，部分環の包含 $\\im f\\hookrightarrow S$ の合成に分解する．単射性と $\\ker f=0$ は同値である．\n\\proofhead 第一準同型定理による同型の定義は $a+\\ker f\\mapsto f(a)$ である．従って合成は $f$ に等しい．最後は加法群の準同型の性質である．\\proofend",
       "source": {
         "path": "lectures/RING/preview/02.tex",
-        "blob_sha": "83c94fbb92319bcf14ec00febffa5f79e2c64abf",
+        "blob_sha": "7028ebc081c04238d2f078cce439e351e99f2813",
         "first_line": 18,
         "last_line": 19
       },
@@ -858,7 +858,7 @@
       "full_tex": "\\st{例題}{複素数の環としての表示} 集合 $\\mathbb R^2$ に $(a,b)(c,d)=(ac-bd,ad+bc)$ を定めた環と，$\\mathbb R$ 上の行列の部分環\n\\[S=\\left\\{\\begin{pmatrix}a&-b\\\\b&a\\end{pmatrix}:a,b\\in\\mathbb R\\right\\}\\]\nは同型である．\n\\solutionhead 対応は成分の比較で単射であり定義から全射．行列の積が指定された乗法と一致する．$a^2+b^2\\ne0$ なら行列の逆元は $(a^2+b^2)^{-1}\\begin{pmatrix}a&b\\\\-b&a\\end{pmatrix}$ であるから，この部分環は体である．行列環の非可換性と対照的である．",
       "source": {
         "path": "lectures/RING/preview/02.tex",
-        "blob_sha": "83c94fbb92319bcf14ec00febffa5f79e2c64abf",
+        "blob_sha": "7028ebc081c04238d2f078cce439e351e99f2813",
         "first_line": 20,
         "last_line": 23
       },
@@ -881,7 +881,7 @@
       "full_tex": "\\st{例題}{環の構造の情報を落とす写像} $R=\\{(a,b):a,b\\in\\mathbb R\\}$ に第1回の双対数の積を定める．$f(a,b)=a$ の核 $I$ は $\\{(0,b)\\}$ であり $I^2=0$，$R/I\\simeq\\mathbb R$．\n\\solutionhead $f$ は積の第1成分を保ち，全射である．核の任意の二元の積が零であり，$I$ は非零にもかかわらず積が消える．剰余環はこの冪零方向を同一視しており，$R$ 自体には非零零因子があるので体ではない．",
       "source": {
         "path": "lectures/RING/preview/02.tex",
-        "blob_sha": "83c94fbb92319bcf14ec00febffa5f79e2c64abf",
+        "blob_sha": "7028ebc081c04238d2f078cce439e351e99f2813",
         "first_line": 24,
         "last_line": 25
       },
@@ -904,7 +904,7 @@
       "full_tex": "\\st{問}{剰余類の演算} $\\Mat_2(k)$ の上三角行列全体は部分環だが両側イデアルではないことを示せ．非イデアルを法とする加法商で乗法が定まらない理由を説明せよ．",
       "source": {
         "path": "lectures/RING/preview/02.tex",
-        "blob_sha": "83c94fbb92319bcf14ec00febffa5f79e2c64abf",
+        "blob_sha": "7028ebc081c04238d2f078cce439e351e99f2813",
         "first_line": 26,
         "last_line": 26
       },
@@ -927,7 +927,7 @@
       "full_tex": "\\st{問}{標数と標準準同型} $\\Z\\to R$，$n\\mapsto n1$ が唯一の単位元を保つ環準同型であることを示し，その核・像を標数で記述せよ．",
       "source": {
         "path": "lectures/RING/preview/02.tex",
-        "blob_sha": "83c94fbb92319bcf14ec00febffa5f79e2c64abf",
+        "blob_sha": "7028ebc081c04238d2f078cce439e351e99f2813",
         "first_line": 27,
         "last_line": 27
       },
@@ -950,7 +950,7 @@
       "full_tex": "\\st{問}{全射性の必要性} 準同型によるイデアルの逆像はイデアルであることを示せ．像が一般にイデアルでない例を作れ．",
       "source": {
         "path": "lectures/RING/preview/02.tex",
-        "blob_sha": "83c94fbb92319bcf14ec00febffa5f79e2c64abf",
+        "blob_sha": "7028ebc081c04238d2f078cce439e351e99f2813",
         "first_line": 28,
         "last_line": 28
       },
@@ -968,12 +968,12 @@
       "environment": "st",
       "title": "和・積・共通部分",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "両側イデアル $I,J$ に対して $I+J=\\{a+b:a\\in I,b\\in J\\}$，$IJ=\\{\\sum_{k=1}^m a_kb_k:a_k\\in I,b_k\\in J\\}$ とおく．$I\\cap J$ は共通部分とする．",
+      "statement_tex": "環 $R$ の両側イデアル $I,J$ に対して $I+J=\\{a+b:a\\in I,b\\in J\\}$，$IJ=\\{\\sum_{k=1}^m a_kb_k:a_k\\in I,b_k\\in J\\}$ とおく．$I\\cap J$ は共通部分とする．",
       "proof_or_solution_tex": null,
-      "full_tex": "\\st{定義}{和・積・共通部分} 両側イデアル $I,J$ に対して $I+J=\\{a+b:a\\in I,b\\in J\\}$，$IJ=\\{\\sum_{k=1}^m a_kb_k:a_k\\in I,b_k\\in J\\}$ とおく．$I\\cap J$ は共通部分とする．",
+      "full_tex": "\\st{定義}{和・積・共通部分} 環 $R$ の両側イデアル $I,J$ に対して $I+J=\\{a+b:a\\in I,b\\in J\\}$，$IJ=\\{\\sum_{k=1}^m a_kb_k:a_k\\in I,b_k\\in J\\}$ とおく．$I\\cap J$ は共通部分とする．",
       "source": {
         "path": "lectures/RING/preview/03.tex",
-        "blob_sha": "f67a594f08aa28aff2d48bee7c9a4ae8be2d2f92",
+        "blob_sha": "3a14315fce9f771ac522a2942801ca0280dc0db9",
         "first_line": 2,
         "last_line": 2
       },
@@ -991,12 +991,12 @@
       "environment": "st",
       "title": "イデアルの演算",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "これらは両側イデアルであり，$IJ\\subset I\\cap J$．$I+J$ は両者を含む最小のイデアル，$I\\cap J$ は両者に含まれる最大のイデアルである．\n",
+      "statement_tex": "環 $R$ の両側イデアル $I,J$ に対し，$I+J,IJ,I\\cap J$ は両側イデアルであり，$IJ\\subset I\\cap J$．$I+J$ は両者を含む最小のイデアル，$I\\cap J$ は両者に含まれる最大のイデアルである．\n",
       "proof_or_solution_tex": "和・共通部分の閉性は加法部分群と積に関する吸収性から従う．積の元は有限和で，左から $r$ を掛ければ $ra_k\\in I$，右から掛ければ $b_kr\\in J$ である．各 $a_kb_k$ は両イデアルに属する．最小性・最大性は定義より明らか．\\proofend",
-      "full_tex": "\\st{命題}{イデアルの演算} これらは両側イデアルであり，$IJ\\subset I\\cap J$．$I+J$ は両者を含む最小のイデアル，$I\\cap J$ は両者に含まれる最大のイデアルである．\n\\proofhead 和・共通部分の閉性は加法部分群と積に関する吸収性から従う．積の元は有限和で，左から $r$ を掛ければ $ra_k\\in I$，右から掛ければ $b_kr\\in J$ である．各 $a_kb_k$ は両イデアルに属する．最小性・最大性は定義より明らか．\\proofend",
+      "full_tex": "\\st{命題}{イデアルの演算} 環 $R$ の両側イデアル $I,J$ に対し，$I+J,IJ,I\\cap J$ は両側イデアルであり，$IJ\\subset I\\cap J$．$I+J$ は両者を含む最小のイデアル，$I\\cap J$ は両者に含まれる最大のイデアルである．\n\\proofhead 和・共通部分の閉性は加法部分群と積に関する吸収性から従う．積の元は有限和で，左から $r$ を掛ければ $ra_k\\in I$，右から掛ければ $b_kr\\in J$ である．各 $a_kb_k$ は両イデアルに属する．最小性・最大性は定義より明らか．\\proofend",
       "source": {
         "path": "lectures/RING/preview/03.tex",
-        "blob_sha": "f67a594f08aa28aff2d48bee7c9a4ae8be2d2f92",
+        "blob_sha": "3a14315fce9f771ac522a2942801ca0280dc0db9",
         "first_line": 3,
         "last_line": 4
       },
@@ -1014,12 +1014,12 @@
       "environment": "st",
       "title": "イデアル対応",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "$q:R\\to R/I$ によって $I$ を含む両側イデアルと $R/I$ の両側イデアルは包含順序を保って一対一に対応する．\n",
+      "statement_tex": "環 $R$ と両側イデアル $I$ をとる． $q:R\\to R/I$ によって $I$ を含む両側イデアルと $R/I$ の両側イデアルは包含順序を保って一対一に対応する．\n",
       "proof_or_solution_tex": "逆像と全射の像は両側イデアルを保つ．$J\\supset I$ のとき $q^{-1}q(J)=J$ である（$q(x)=q(y)$ なら $x-y\\in I$）．全射性から $q(q^{-1}L)=L$ である．\\proofend",
-      "full_tex": "\\st{定理}{イデアル対応} $q:R\\to R/I$ によって $I$ を含む両側イデアルと $R/I$ の両側イデアルは包含順序を保って一対一に対応する．\n\\proofhead 逆像と全射の像は両側イデアルを保つ．$J\\supset I$ のとき $q^{-1}q(J)=J$ である（$q(x)=q(y)$ なら $x-y\\in I$）．全射性から $q(q^{-1}L)=L$ である．\\proofend",
+      "full_tex": "\\st{定理}{イデアル対応} 環 $R$ と両側イデアル $I$ をとる． $q:R\\to R/I$ によって $I$ を含む両側イデアルと $R/I$ の両側イデアルは包含順序を保って一対一に対応する．\n\\proofhead 逆像と全射の像は両側イデアルを保つ．$J\\supset I$ のとき $q^{-1}q(J)=J$ である（$q(x)=q(y)$ なら $x-y\\in I$）．全射性から $q(q^{-1}L)=L$ である．\\proofend",
       "source": {
         "path": "lectures/RING/preview/03.tex",
-        "blob_sha": "f67a594f08aa28aff2d48bee7c9a4ae8be2d2f92",
+        "blob_sha": "3a14315fce9f771ac522a2942801ca0280dc0db9",
         "first_line": 5,
         "last_line": 6
       },
@@ -1037,12 +1037,12 @@
       "environment": "st",
       "title": "第三準同型定理",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "$I\\subset J$ なら $(R/I)/(J/I)\\simeq R/J$．\n",
+      "statement_tex": "環 $R$ の両側イデアル $I,J$ について，$I\\subset J$ なら $(R/I)/(J/I)\\simeq R/J$．\n",
       "proof_or_solution_tex": "$a+I\\mapsto a+J$ は全射で核が $J/I$ であるから第一準同型定理を用いる．\\proofend",
-      "full_tex": "\\st{定理}{第三準同型定理} $I\\subset J$ なら $(R/I)/(J/I)\\simeq R/J$．\n\\proofhead $a+I\\mapsto a+J$ は全射で核が $J/I$ であるから第一準同型定理を用いる．\\proofend",
+      "full_tex": "\\st{定理}{第三準同型定理} 環 $R$ の両側イデアル $I,J$ について，$I\\subset J$ なら $(R/I)/(J/I)\\simeq R/J$．\n\\proofhead $a+I\\mapsto a+J$ は全射で核が $J/I$ であるから第一準同型定理を用いる．\\proofend",
       "source": {
         "path": "lectures/RING/preview/03.tex",
-        "blob_sha": "f67a594f08aa28aff2d48bee7c9a4ae8be2d2f92",
+        "blob_sha": "3a14315fce9f771ac522a2942801ca0280dc0db9",
         "first_line": 7,
         "last_line": 8
       },
@@ -1065,7 +1065,7 @@
       "full_tex": "\\st{定義}{互いに素なイデアル} 以下，本回では $R$ を可換環とする．$I+J=R$ なら $I,J$ は互いに素であるという．",
       "source": {
         "path": "lectures/RING/preview/03.tex",
-        "blob_sha": "f67a594f08aa28aff2d48bee7c9a4ae8be2d2f92",
+        "blob_sha": "3a14315fce9f771ac522a2942801ca0280dc0db9",
         "first_line": 9,
         "last_line": 9
       },
@@ -1083,12 +1083,12 @@
       "environment": "st",
       "title": "中国剰余定理",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "有限個のイデアル $I_1,\\ldots,I_n$ ($n\\ge1$) に対する準同型\n\\[ \\phi:R\\longrightarrow\\prod_{i=1}^nR/I_i,\\qquad x\\longmapsto(x+I_i)_i \\]\nは $\\ker\\phi=\\bigcap I_i$ を満たす．全射であることは $I_i+I_j=R$ ($i\\ne j$) と同値であり，このとき $\\bigcap I_i=\\prod I_i$，従って $R/(\\prod I_i)\\simeq\\prod R/I_i$．\n",
+      "statement_tex": "可換環 $R$ の有限個のイデアル $I_1,\\ldots,I_n$ ($n\\ge1$) に対する準同型\n\\[ \\phi:R\\longrightarrow\\prod_{i=1}^nR/I_i,\\qquad x\\longmapsto(x+I_i)_i \\]\nは $\\ker\\phi=\\bigcap I_i$ を満たす．全射であることは $I_i+I_j=R$ ($i\\ne j$) と同値であり，このとき $\\bigcap I_i=\\prod I_i$，従って $R/(\\prod I_i)\\simeq\\prod R/I_i$．\n",
       "proof_or_solution_tex": "核は成分ごとの零判定で得る．全射なら第 $i$ 成分が $1$，第 $j$ 成分が $0$ の元の逆像 $x$ を取れば $1=(1-x)+x\\in I_i+I_j$．逆に各 $j\\ne i$ に対し $u_{ij}\\in I_i,v_{ij}\\in I_j$ で $u_{ij}+v_{ij}=1$ とする．$e_i=\\prod_{j\\ne i}v_{ij}$ は第 $i$ 成分が $1$，他が $0$．従って $\\sum a_ie_i$ が任意の剰余類の組 $(a_i+I_i)$ の逆像となる．\n\n二つのイデアルでは $u+v=1$ として $x\\in I\\cap J$ に対し $x=xu+xv\\in IJ$ となる．一般の場合，$I_n+\\prod_{i<n}I_i=R$ は $I_n$ を法として $1$ になる積を作れば従う．帰納法で積と共通部分が一致する．第一準同型定理を適用する．\\proofend",
-      "full_tex": "\\st{定理}{中国剰余定理} 有限個のイデアル $I_1,\\ldots,I_n$ ($n\\ge1$) に対する準同型\n\\[ \\phi:R\\longrightarrow\\prod_{i=1}^nR/I_i,\\qquad x\\longmapsto(x+I_i)_i \\]\nは $\\ker\\phi=\\bigcap I_i$ を満たす．全射であることは $I_i+I_j=R$ ($i\\ne j$) と同値であり，このとき $\\bigcap I_i=\\prod I_i$，従って $R/(\\prod I_i)\\simeq\\prod R/I_i$．\n\\proofhead 核は成分ごとの零判定で得る．全射なら第 $i$ 成分が $1$，第 $j$ 成分が $0$ の元の逆像 $x$ を取れば $1=(1-x)+x\\in I_i+I_j$．逆に各 $j\\ne i$ に対し $u_{ij}\\in I_i,v_{ij}\\in I_j$ で $u_{ij}+v_{ij}=1$ とする．$e_i=\\prod_{j\\ne i}v_{ij}$ は第 $i$ 成分が $1$，他が $0$．従って $\\sum a_ie_i$ が任意の剰余類の組 $(a_i+I_i)$ の逆像となる．\n\n二つのイデアルでは $u+v=1$ として $x\\in I\\cap J$ に対し $x=xu+xv\\in IJ$ となる．一般の場合，$I_n+\\prod_{i<n}I_i=R$ は $I_n$ を法として $1$ になる積を作れば従う．帰納法で積と共通部分が一致する．第一準同型定理を適用する．\\proofend",
+      "full_tex": "\\st{定理}{中国剰余定理} 可換環 $R$ の有限個のイデアル $I_1,\\ldots,I_n$ ($n\\ge1$) に対する準同型\n\\[ \\phi:R\\longrightarrow\\prod_{i=1}^nR/I_i,\\qquad x\\longmapsto(x+I_i)_i \\]\nは $\\ker\\phi=\\bigcap I_i$ を満たす．全射であることは $I_i+I_j=R$ ($i\\ne j$) と同値であり，このとき $\\bigcap I_i=\\prod I_i$，従って $R/(\\prod I_i)\\simeq\\prod R/I_i$．\n\\proofhead 核は成分ごとの零判定で得る．全射なら第 $i$ 成分が $1$，第 $j$ 成分が $0$ の元の逆像 $x$ を取れば $1=(1-x)+x\\in I_i+I_j$．逆に各 $j\\ne i$ に対し $u_{ij}\\in I_i,v_{ij}\\in I_j$ で $u_{ij}+v_{ij}=1$ とする．$e_i=\\prod_{j\\ne i}v_{ij}$ は第 $i$ 成分が $1$，他が $0$．従って $\\sum a_ie_i$ が任意の剰余類の組 $(a_i+I_i)$ の逆像となる．\n\n二つのイデアルでは $u+v=1$ として $x\\in I\\cap J$ に対し $x=xu+xv\\in IJ$ となる．一般の場合，$I_n+\\prod_{i<n}I_i=R$ は $I_n$ を法として $1$ になる積を作れば従う．帰納法で積と共通部分が一致する．第一準同型定理を適用する．\\proofend",
       "source": {
         "path": "lectures/RING/preview/03.tex",
-        "blob_sha": "f67a594f08aa28aff2d48bee7c9a4ae8be2d2f92",
+        "blob_sha": "3a14315fce9f771ac522a2942801ca0280dc0db9",
         "first_line": 10,
         "last_line": 15
       },
@@ -1111,7 +1111,7 @@
       "full_tex": "\\st{例題}{同時合同式} $x\\equiv2\\pmod3$，$x\\equiv3\\pmod5$，$x\\equiv4\\pmod7$ を解け．\n\\solutionhead $e_1=70,e_2=21,e_3=15$ はそれぞれ対応する法で $1$，他で $0$．よって $x=140+63+60=263\\equiv53\\pmod{105}$．核が $(105)$ だから解は全て $53+105k$ ($k\\in\\Z$)．",
       "source": {
         "path": "lectures/RING/preview/03.tex",
-        "blob_sha": "f67a594f08aa28aff2d48bee7c9a4ae8be2d2f92",
+        "blob_sha": "3a14315fce9f771ac522a2942801ca0280dc0db9",
         "first_line": 16,
         "last_line": 17
       },
@@ -1129,12 +1129,12 @@
       "environment": "st",
       "title": "冪等元と直積",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "$e^2=e$ なら $R\\simeq eR\\times(1-e)R$（各因子の単位元は $e,1-e$）．\n",
+      "statement_tex": "可換環 $R$ の元 $e\\in R$ について，$e^2=e$ なら $R\\simeq eR\\times(1-e)R$（各因子の単位元は $e,1-e$）．\n",
       "proof_or_solution_tex": "$x\\mapsto(ex,(1-e)x)$ は単位元を保つ準同型である．逆写像は $(a,b)\\mapsto a+b$ であり，$e(1-e)=0$ により両写像が互いに逆になる．\\proofend",
-      "full_tex": "\\st{命題}{冪等元と直積} $e^2=e$ なら $R\\simeq eR\\times(1-e)R$（各因子の単位元は $e,1-e$）．\n\\proofhead $x\\mapsto(ex,(1-e)x)$ は単位元を保つ準同型である．逆写像は $(a,b)\\mapsto a+b$ であり，$e(1-e)=0$ により両写像が互いに逆になる．\\proofend",
+      "full_tex": "\\st{命題}{冪等元と直積} 可換環 $R$ の元 $e\\in R$ について，$e^2=e$ なら $R\\simeq eR\\times(1-e)R$（各因子の単位元は $e,1-e$）．\n\\proofhead $x\\mapsto(ex,(1-e)x)$ は単位元を保つ準同型である．逆写像は $(a,b)\\mapsto a+b$ であり，$e(1-e)=0$ により両写像が互いに逆になる．\\proofend",
       "source": {
         "path": "lectures/RING/preview/03.tex",
-        "blob_sha": "f67a594f08aa28aff2d48bee7c9a4ae8be2d2f92",
+        "blob_sha": "3a14315fce9f771ac522a2942801ca0280dc0db9",
         "first_line": 18,
         "last_line": 19
       },
@@ -1152,12 +1152,12 @@
       "environment": "st",
       "title": "第二準同型定理（部分環）",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "$S\\subset R$ が部分環，$I\\subset R$ が両側イデアルなら $S+I$ は部分環，$S\\cap I$ は $S$ の両側イデアルで，$S/(S\\cap I)\\simeq(S+I)/I$．\n",
+      "statement_tex": "環 $R$ をとる． $S\\subset R$ が部分環，$I\\subset R$ が両側イデアルなら $S+I$ は部分環，$S\\cap I$ は $S$ の両側イデアルで，$S/(S\\cap I)\\simeq(S+I)/I$．\n",
       "proof_or_solution_tex": "$(s+i)(t+j)=st+sj+it+ij\\in S+I$，差にも閉じ，$1$ を含む．$S\\cap I$ の吸収性は $S$ 内で成立する．$S\\to(S+I)/I$ の像は全体，核は $S\\cap I$ であり，第一準同型定理でよい．\\proofend",
-      "full_tex": "\\st{定理}{第二準同型定理（部分環）} $S\\subset R$ が部分環，$I\\subset R$ が両側イデアルなら $S+I$ は部分環，$S\\cap I$ は $S$ の両側イデアルで，$S/(S\\cap I)\\simeq(S+I)/I$．\n\\proofhead $(s+i)(t+j)=st+sj+it+ij\\in S+I$，差にも閉じ，$1$ を含む．$S\\cap I$ の吸収性は $S$ 内で成立する．$S\\to(S+I)/I$ の像は全体，核は $S\\cap I$ であり，第一準同型定理でよい．\\proofend",
+      "full_tex": "\\st{定理}{第二準同型定理（部分環）} 環 $R$ をとる． $S\\subset R$ が部分環，$I\\subset R$ が両側イデアルなら $S+I$ は部分環，$S\\cap I$ は $S$ の両側イデアルで，$S/(S\\cap I)\\simeq(S+I)/I$．\n\\proofhead $(s+i)(t+j)=st+sj+it+ij\\in S+I$，差にも閉じ，$1$ を含む．$S\\cap I$ の吸収性は $S$ 内で成立する．$S\\to(S+I)/I$ の像は全体，核は $S\\cap I$ であり，第一準同型定理でよい．\\proofend",
       "source": {
         "path": "lectures/RING/preview/03.tex",
-        "blob_sha": "f67a594f08aa28aff2d48bee7c9a4ae8be2d2f92",
+        "blob_sha": "3a14315fce9f771ac522a2942801ca0280dc0db9",
         "first_line": 20,
         "last_line": 21
       },
@@ -1180,7 +1180,7 @@
       "full_tex": "\\st{命題}{イデアルの分配則とモジュラー律} 可換環のイデアルについて $I(J+K)=IJ+IK$．また $K\\subset I$ なら $I\\cap(J+K)=(I\\cap J)+K$．\n\\proofhead 積を定義する有限和に分配法則を適用すると左辺は右辺に含まれ，逆は $J,K\\subset J+K$ から従う．第二式は右辺が左辺に含まれることは明らか．$x=j+k\\in I$ なら $k\\in I$ より $j=x-k\\in I\\cap J$．\\proofend",
       "source": {
         "path": "lectures/RING/preview/03.tex",
-        "blob_sha": "f67a594f08aa28aff2d48bee7c9a4ae8be2d2f92",
+        "blob_sha": "3a14315fce9f771ac522a2942801ca0280dc0db9",
         "first_line": 22,
         "last_line": 23
       },
@@ -1203,7 +1203,7 @@
       "full_tex": "\\st{例題}{イデアルの交わりの分配性は一般に成立しない} $k$ を体とし，第1回の双対数環を三成分に拡張した $R=k\\oplus k^2$ に $(a,u)(b,v)=(ab,av+bu)$ を定める．$k^2$ の三つの直線 $L_1=k(1,0), L_2=k(0,1), L_3=k(1,1)$ に対応するイデアル $I_j=0\\oplus L_j$ を考える．\n\\solutionhead 積の第2成分の公式により各 $I_j$ はイデアルである．$I_1\\cap(I_2+I_3)=I_1$ だが $(I_1\\cap I_2)+(I_1\\cap I_3)=0$ である．集合の共通部分と合併の分配則をイデアルの和にそのまま移せない．",
       "source": {
         "path": "lectures/RING/preview/03.tex",
-        "blob_sha": "f67a594f08aa28aff2d48bee7c9a4ae8be2d2f92",
+        "blob_sha": "3a14315fce9f771ac522a2942801ca0280dc0db9",
         "first_line": 24,
         "last_line": 25
       },
@@ -1226,7 +1226,7 @@
       "full_tex": "\\st{例題}{CRTと単元群} $\\Z/45\\Z\\simeq\\Z/9\\Z\\times\\Z/5\\Z$ より単元群の位数は $6\\cdot4=24$．\n\\solutionhead 直積で単元である条件は各成分が単元であることに等しい．$\\Z/9\\Z$ では $3$ の倍数の三元以外が単元，$\\Z/5\\Z$ では非零四元が単元．従って単元群の位数は積になる．一般の $n=\\prod p_i^{a_i}$ について同じ議論が適用できる（素数分解の一般化は第7回）．",
       "source": {
         "path": "lectures/RING/preview/03.tex",
-        "blob_sha": "f67a594f08aa28aff2d48bee7c9a4ae8be2d2f92",
+        "blob_sha": "3a14315fce9f771ac522a2942801ca0280dc0db9",
         "first_line": 26,
         "last_line": 27
       },
@@ -1249,7 +1249,7 @@
       "full_tex": "\\st{例題}{商の中の情報と積の違い} $R=\\Z$，$I=(4),J=(6)$ とすると $I\\cap J=(12)$ だが $IJ=(24)$ である．$R/(24)$ から $R/(4)\\times R/(6)$ への準同型の核と像を求める．\n\\solutionhead 核は $(12)/(24)$ で，二つの元を持つ．像の元 $(a+(4),b+(6))$ は $x=a+4u=b+6v$ と書けること，すなわち $b-a=4u-6v$ と同値である．$4,6$ の線形結合の集合は $(2)$ なので，条件は $a,b$ の偶奇の一致である．条件を満たせば，例えば $b-a=2t$ とおき $u=-t,v=-t$ を選べる．像の濃度は $4\\cdot3=12$ となり，核による剰余の濃度 $24/2$ と一致する．イデアルの積を法とした商から直積への写像は，互いに素でなければ一般に単射でも全射でもない．",
       "source": {
         "path": "lectures/RING/preview/03.tex",
-        "blob_sha": "f67a594f08aa28aff2d48bee7c9a4ae8be2d2f92",
+        "blob_sha": "3a14315fce9f771ac522a2942801ca0280dc0db9",
         "first_line": 28,
         "last_line": 29
       },
@@ -1272,7 +1272,7 @@
       "full_tex": "\\st{問}{互いに素でない場合} 一般に $R/I\\times R/J$ の組 $(a+I,b+J)$ が共通代表元をもつ条件は $a-b\\in I+J$ であることを示せ．",
       "source": {
         "path": "lectures/RING/preview/03.tex",
-        "blob_sha": "f67a594f08aa28aff2d48bee7c9a4ae8be2d2f92",
+        "blob_sha": "3a14315fce9f771ac522a2942801ca0280dc0db9",
         "first_line": 30,
         "last_line": 30
       },
@@ -1295,7 +1295,7 @@
       "full_tex": "\\st{問}{冪等元} $\\Z/30\\Z$ の冪等元を全て求めよ．",
       "source": {
         "path": "lectures/RING/preview/03.tex",
-        "blob_sha": "f67a594f08aa28aff2d48bee7c9a4ae8be2d2f92",
+        "blob_sha": "3a14315fce9f771ac522a2942801ca0280dc0db9",
         "first_line": 31,
         "last_line": 31
       },
@@ -1318,7 +1318,7 @@
       "full_tex": "\\st{問}{イデアルの積} $I+J=R$ なら任意の正整数 $m,n$ について $I^m+J^n=R$ であることを，$1=(u+v)^{m+n-1}$ の展開によって示せ．",
       "source": {
         "path": "lectures/RING/preview/03.tex",
-        "blob_sha": "f67a594f08aa28aff2d48bee7c9a4ae8be2d2f92",
+        "blob_sha": "3a14315fce9f771ac522a2942801ca0280dc0db9",
         "first_line": 32,
         "last_line": 32
       },
@@ -1336,12 +1336,12 @@
       "environment": "st",
       "title": "素イデアル・極大イデアル",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "真イデアル $P$ が $ab\\in P\\Rightarrow a\\in P\\ \\text{又は}\\ b\\in P$ を満たすとき素イデアルという．真イデアル全体の包含順序における極大元を極大イデアルという．",
+      "statement_tex": "可換環 $R$ の真イデアル $P$ が $ab\\in P\\Rightarrow a\\in P\\ \\text{又は}\\ b\\in P$ を満たすとき素イデアルという．真イデアル全体の包含順序における極大元を極大イデアルという．",
       "proof_or_solution_tex": null,
-      "full_tex": "\\st{定義}{素イデアル・極大イデアル} 真イデアル $P$ が $ab\\in P\\Rightarrow a\\in P\\ \\text{又は}\\ b\\in P$ を満たすとき素イデアルという．真イデアル全体の包含順序における極大元を極大イデアルという．",
+      "full_tex": "\\st{定義}{素イデアル・極大イデアル} 可換環 $R$ の真イデアル $P$ が $ab\\in P\\Rightarrow a\\in P\\ \\text{又は}\\ b\\in P$ を満たすとき素イデアルという．真イデアル全体の包含順序における極大元を極大イデアルという．",
       "source": {
         "path": "lectures/RING/preview/04.tex",
-        "blob_sha": "33f34a7f244118fa19115a75f81d0c5686377be6",
+        "blob_sha": "accaa697b4ed3649e701cb68b6741dd404e0807b",
         "first_line": 3,
         "last_line": 3
       },
@@ -1359,12 +1359,12 @@
       "environment": "st",
       "title": "剰余環による判定",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "$R/P$ が整域であることと $P$ が素イデアルであることは同値である．$R/M$ が体であることと $M$ が極大イデアルであることは同値である．\n",
+      "statement_tex": "可換環 $R$ の真イデアル $P,M$ について，$R/P$ が整域であることと $P$ が素イデアルであることは同値である．$R/M$ が体であることと $M$ が極大イデアルであることは同値である．\n",
       "proof_or_solution_tex": "第一の主張は $(a+P)(b+P)=0$ と $ab\\in P$ の同値性，及び $P\\ne R$ と $R/P\\ne0$ の同値性から従う．非零可換環 $A$ が体であることはイデアルが $0,A$ のみであることと同値である．実際，体の非零イデアルは非零元 $a$ と $a^{-1}$ の積 $1$ を含む．逆に $a\\ne0$ なら $(a)=A$ なので $1=ab$ と書ける．これをイデアル対応に適用する．\\proofend",
-      "full_tex": "\\st{定理}{剰余環による判定} $R/P$ が整域であることと $P$ が素イデアルであることは同値である．$R/M$ が体であることと $M$ が極大イデアルであることは同値である．\n\\proofhead 第一の主張は $(a+P)(b+P)=0$ と $ab\\in P$ の同値性，及び $P\\ne R$ と $R/P\\ne0$ の同値性から従う．非零可換環 $A$ が体であることはイデアルが $0,A$ のみであることと同値である．実際，体の非零イデアルは非零元 $a$ と $a^{-1}$ の積 $1$ を含む．逆に $a\\ne0$ なら $(a)=A$ なので $1=ab$ と書ける．これをイデアル対応に適用する．\\proofend",
+      "full_tex": "\\st{定理}{剰余環による判定} 可換環 $R$ の真イデアル $P,M$ について，$R/P$ が整域であることと $P$ が素イデアルであることは同値である．$R/M$ が体であることと $M$ が極大イデアルであることは同値である．\n\\proofhead 第一の主張は $(a+P)(b+P)=0$ と $ab\\in P$ の同値性，及び $P\\ne R$ と $R/P\\ne0$ の同値性から従う．非零可換環 $A$ が体であることはイデアルが $0,A$ のみであることと同値である．実際，体の非零イデアルは非零元 $a$ と $a^{-1}$ の積 $1$ を含む．逆に $a\\ne0$ なら $(a)=A$ なので $1=ab$ と書ける．これをイデアル対応に適用する．\\proofend",
       "source": {
         "path": "lectures/RING/preview/04.tex",
-        "blob_sha": "33f34a7f244118fa19115a75f81d0c5686377be6",
+        "blob_sha": "accaa697b4ed3649e701cb68b6741dd404e0807b",
         "first_line": 4,
         "last_line": 5
       },
@@ -1387,7 +1387,7 @@
       "full_tex": "\\st{系}{極大性と素性} 極大イデアルは素イデアルである．整域の零イデアルは素であり，体の場合に限って極大である．",
       "source": {
         "path": "lectures/RING/preview/04.tex",
-        "blob_sha": "33f34a7f244118fa19115a75f81d0c5686377be6",
+        "blob_sha": "accaa697b4ed3649e701cb68b6741dd404e0807b",
         "first_line": 6,
         "last_line": 6
       },
@@ -1405,12 +1405,12 @@
       "environment": "st",
       "title": "極大イデアルの存在",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "任意の真イデアル $I$ はある極大イデアルに含まれる．\n",
+      "statement_tex": "可換環 $R$ について，任意の真イデアル $I$ はある極大イデアルに含まれる．\n",
       "proof_or_solution_tex": "$I$ を含む真イデアル全体を包含で順序づける．空でない鎖の合併は加法・乗法に関するイデアル条件を満たす（二元は鎖の一つのイデアルに同時に入る）．いずれのイデアルも $1$ を含まないので，合併も真である．空鎖の上界には $I$ を取る．集合と論理，Zornの補題（定理14.5）により極大元 $M$ が存在する．$M$ を真に含む真イデアルも $I$ を含むから，$M$ は極大イデアルである．\\proofend",
-      "full_tex": "\\st{定理}{極大イデアルの存在} 任意の真イデアル $I$ はある極大イデアルに含まれる．\n\\proofhead $I$ を含む真イデアル全体を包含で順序づける．空でない鎖の合併は加法・乗法に関するイデアル条件を満たす（二元は鎖の一つのイデアルに同時に入る）．いずれのイデアルも $1$ を含まないので，合併も真である．空鎖の上界には $I$ を取る．集合と論理，Zornの補題（定理14.5）により極大元 $M$ が存在する．$M$ を真に含む真イデアルも $I$ を含むから，$M$ は極大イデアルである．\\proofend",
+      "full_tex": "\\st{定理}{極大イデアルの存在} 可換環 $R$ について，任意の真イデアル $I$ はある極大イデアルに含まれる．\n\\proofhead $I$ を含む真イデアル全体を包含で順序づける．空でない鎖の合併は加法・乗法に関するイデアル条件を満たす（二元は鎖の一つのイデアルに同時に入る）．いずれのイデアルも $1$ を含まないので，合併も真である．空鎖の上界には $I$ を取る．集合と論理，Zornの補題（定理14.5）により極大元 $M$ が存在する．$M$ を真に含む真イデアルも $I$ を含むから，$M$ は極大イデアルである．\\proofend",
       "source": {
         "path": "lectures/RING/preview/04.tex",
-        "blob_sha": "33f34a7f244118fa19115a75f81d0c5686377be6",
+        "blob_sha": "accaa697b4ed3649e701cb68b6741dd404e0807b",
         "first_line": 7,
         "last_line": 8
       },
@@ -1433,7 +1433,7 @@
       "full_tex": "\\st{系}{非単元の特徴づけ} 非単元全体は極大イデアル全体の合併である．\n\\proofhead $a$ が非単元であることは $(a)\\ne R$ と同値．極大イデアル存在定理を適用する．単元が真イデアルに属することはない．\\proofend",
       "source": {
         "path": "lectures/RING/preview/04.tex",
-        "blob_sha": "33f34a7f244118fa19115a75f81d0c5686377be6",
+        "blob_sha": "accaa697b4ed3649e701cb68b6741dd404e0807b",
         "first_line": 9,
         "last_line": 10
       },
@@ -1451,12 +1451,12 @@
       "environment": "st",
       "title": "素イデアルの逆像",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "環準同型 $f:R\\to S$ と素イデアル $Q\\subset S$ に対し $f^{-1}(Q)$ は素である．$f$ が全射なら極大イデアルの逆像も極大である．\n",
+      "statement_tex": "可換環 $R,S$ をとる． 環準同型 $f:R\\to S$ と素イデアル $Q\\subset S$ に対し $f^{-1}(Q)$ は素である．$f$ が全射なら極大イデアルの逆像も極大である．\n",
       "proof_or_solution_tex": "$f(1)=1\\notin Q$ より逆像は真．$ab\\in f^{-1}Q$ なら $f(a)f(b)\\in Q$．全射の場合は $R/f^{-1}Q\\simeq S/Q$ だから体性も移る．\\proofend",
-      "full_tex": "\\st{命題}{素イデアルの逆像} 環準同型 $f:R\\to S$ と素イデアル $Q\\subset S$ に対し $f^{-1}(Q)$ は素である．$f$ が全射なら極大イデアルの逆像も極大である．\n\\proofhead $f(1)=1\\notin Q$ より逆像は真．$ab\\in f^{-1}Q$ なら $f(a)f(b)\\in Q$．全射の場合は $R/f^{-1}Q\\simeq S/Q$ だから体性も移る．\\proofend",
+      "full_tex": "\\st{命題}{素イデアルの逆像} 可換環 $R,S$ をとる． 環準同型 $f:R\\to S$ と素イデアル $Q\\subset S$ に対し $f^{-1}(Q)$ は素である．$f$ が全射なら極大イデアルの逆像も極大である．\n\\proofhead $f(1)=1\\notin Q$ より逆像は真．$ab\\in f^{-1}Q$ なら $f(a)f(b)\\in Q$．全射の場合は $R/f^{-1}Q\\simeq S/Q$ だから体性も移る．\\proofend",
       "source": {
         "path": "lectures/RING/preview/04.tex",
-        "blob_sha": "33f34a7f244118fa19115a75f81d0c5686377be6",
+        "blob_sha": "accaa697b4ed3649e701cb68b6741dd404e0807b",
         "first_line": 11,
         "last_line": 12
       },
@@ -1479,7 +1479,7 @@
       "full_tex": "\\st{例題}{逆像と極大性} 包含 $\\Z\\hookrightarrow\\Q$ は極大イデアル $(0)$ を逆像で $(0)$ に移すが，後者は極大でない．また $\\Z$ の真イデアル $(n)$ ($n>1$) の $\\Q$ における生成イデアルは全体である．従って非全射の写像ではイデアルの像・逆像の振舞いは対称でない．",
       "source": {
         "path": "lectures/RING/preview/04.tex",
-        "blob_sha": "33f34a7f244118fa19115a75f81d0c5686377be6",
+        "blob_sha": "accaa697b4ed3649e701cb68b6741dd404e0807b",
         "first_line": 13,
         "last_line": 13
       },
@@ -1502,7 +1502,7 @@
       "full_tex": "\\st{例題}{直積の素イデアル} 非零環 $A,B$ に対し $A\\times B$ の素イデアルを記述せよ．\n\\solutionhead $(1,0)(0,1)=0$ より素イデアルは少なくとも一方の冪等元を含む．例えば $(0,1)$ を含めば $0\\times B$ を含むので，対応定理により $P\\times B$ ($P$ は $A$ の素イデアル) の形である．同様に $A\\times Q$ が残る全てである．剰余環が体となる条件も同じ形で $P,Q$ の極大性で判定できる．",
       "source": {
         "path": "lectures/RING/preview/04.tex",
-        "blob_sha": "33f34a7f244118fa19115a75f81d0c5686377be6",
+        "blob_sha": "accaa697b4ed3649e701cb68b6741dd404e0807b",
         "first_line": 14,
         "last_line": 15
       },
@@ -1525,7 +1525,7 @@
       "full_tex": "\\st{命題}{冪零元全体} 可換環 $R$ で $\\mathfrak n=\\{a:a^m=0\\text{ となる }m\\ge1\\text{ がある}\\}$ はイデアルであり，任意の素イデアルに含まれる．\n\\proofhead $a^m=b^n=0$ なら二項展開により $(a-b)^{m+n-1}=0$．$ra$ も冪零．素イデアルが $a^m$ を含めば素性を繰り返し用いて $a$ を含む．\\proofend",
       "source": {
         "path": "lectures/RING/preview/04.tex",
-        "blob_sha": "33f34a7f244118fa19115a75f81d0c5686377be6",
+        "blob_sha": "accaa697b4ed3649e701cb68b6741dd404e0807b",
         "first_line": 16,
         "last_line": 17
       },
@@ -1543,12 +1543,12 @@
       "environment": "st",
       "title": "根基",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "イデアル $I$ の根基を $\\sqrt I=\\{a:\\exists n\\ge1,a^n\\in I\\}$ とおく．",
+      "statement_tex": "可換環 $R$ のイデアル $I$ の根基を $\\sqrt I=\\{a:\\exists n\\ge1,a^n\\in I\\}$ とおく．",
       "proof_or_solution_tex": null,
-      "full_tex": "\\st{定義}{根基} イデアル $I$ の根基を $\\sqrt I=\\{a:\\exists n\\ge1,a^n\\in I\\}$ とおく．",
+      "full_tex": "\\st{定義}{根基} 可換環 $R$ のイデアル $I$ の根基を $\\sqrt I=\\{a:\\exists n\\ge1,a^n\\in I\\}$ とおく．",
       "source": {
         "path": "lectures/RING/preview/04.tex",
-        "blob_sha": "33f34a7f244118fa19115a75f81d0c5686377be6",
+        "blob_sha": "accaa697b4ed3649e701cb68b6741dd404e0807b",
         "first_line": 18,
         "last_line": 18
       },
@@ -1566,12 +1566,12 @@
       "environment": "st",
       "title": "根基と素イデアル",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "$\\sqrt I$ は $I$ を含むイデアルで，$I$ を含む全ての素イデアルの共通部分に等しい．空族の共通部分は $R$ とする．\n",
+      "statement_tex": "可換環 $R$ のイデアル $I$ の根基について，$\\sqrt I$ は $I$ を含むイデアルで，$I$ を含む全ての素イデアルの共通部分に等しい．空族の共通部分は $R$ とする．\n",
       "proof_or_solution_tex": "$R/I$ の冪零元全体はイデアルなのでその逆像が $\\sqrt I$ である．素イデアルが $a^n$ を含めば $a$ を含むから，一方の包含は明らか．逆に $a\\notin\\sqrt I$ とする．$I$ を含み $1,a,a^2,\\ldots$ と交わらないイデアル全体を考える．鎖の合併もこの条件を満たすのでZornの補題で極大元 $P$ を取れる．$x,y\\notin P$ なら $P+(x)$ と $P+(y)$ はそれぞれある $a^m,a^n$ を含む．従って $a^{m+n}\\in P+(xy)$．もし $xy\\in P$ なら矛盾する．故に $P$ は素イデアルで $a\\notin P$．これで逆包含が従う．\\proofend",
-      "full_tex": "\\st{定理}{根基と素イデアル} $\\sqrt I$ は $I$ を含むイデアルで，$I$ を含む全ての素イデアルの共通部分に等しい．空族の共通部分は $R$ とする．\n\\proofhead $R/I$ の冪零元全体はイデアルなのでその逆像が $\\sqrt I$ である．素イデアルが $a^n$ を含めば $a$ を含むから，一方の包含は明らか．逆に $a\\notin\\sqrt I$ とする．$I$ を含み $1,a,a^2,\\ldots$ と交わらないイデアル全体を考える．鎖の合併もこの条件を満たすのでZornの補題で極大元 $P$ を取れる．$x,y\\notin P$ なら $P+(x)$ と $P+(y)$ はそれぞれある $a^m,a^n$ を含む．従って $a^{m+n}\\in P+(xy)$．もし $xy\\in P$ なら矛盾する．故に $P$ は素イデアルで $a\\notin P$．これで逆包含が従う．\\proofend",
+      "full_tex": "\\st{定理}{根基と素イデアル} 可換環 $R$ のイデアル $I$ の根基について，$\\sqrt I$ は $I$ を含むイデアルで，$I$ を含む全ての素イデアルの共通部分に等しい．空族の共通部分は $R$ とする．\n\\proofhead $R/I$ の冪零元全体はイデアルなのでその逆像が $\\sqrt I$ である．素イデアルが $a^n$ を含めば $a$ を含むから，一方の包含は明らか．逆に $a\\notin\\sqrt I$ とする．$I$ を含み $1,a,a^2,\\ldots$ と交わらないイデアル全体を考える．鎖の合併もこの条件を満たすのでZornの補題で極大元 $P$ を取れる．$x,y\\notin P$ なら $P+(x)$ と $P+(y)$ はそれぞれある $a^m,a^n$ を含む．従って $a^{m+n}\\in P+(xy)$．もし $xy\\in P$ なら矛盾する．故に $P$ は素イデアルで $a\\notin P$．これで逆包含が従う．\\proofend",
       "source": {
         "path": "lectures/RING/preview/04.tex",
-        "blob_sha": "33f34a7f244118fa19115a75f81d0c5686377be6",
+        "blob_sha": "accaa697b4ed3649e701cb68b6741dd404e0807b",
         "first_line": 19,
         "last_line": 20
       },
@@ -1594,7 +1594,7 @@
       "full_tex": "\\st{例題}{整数の冪零元} $R=\\Z/72\\Z$ で冪零元全体は $(\\bar6)$ である．\n\\solutionhead $72=8\\cdot9$．$x^n$ が $72$ の倍数なら，$x$ は $2,3$ の双方で割れる（素数の剰余体で考える）．逆に $6\\mid x$ なら $x^3$ は $2^3 3^3$ の倍数で $72$ で割れる．従って冪零元全体は $6$ の倍数の剰余類である．$R/(\\bar6)\\simeq\\Z/6\\Z$ は冪零元を持たないが，零因子を持つ．",
       "source": {
         "path": "lectures/RING/preview/04.tex",
-        "blob_sha": "33f34a7f244118fa19115a75f81d0c5686377be6",
+        "blob_sha": "accaa697b4ed3649e701cb68b6741dd404e0807b",
         "first_line": 21,
         "last_line": 22
       },
@@ -1617,7 +1617,7 @@
       "full_tex": "\\st{例題}{局所環の予備的特徴} 非零可換環 $R$ が唯一の極大イデアル $M$ を持つことと，非単元全体がイデアルになることは同値である．\n\\solutionhead 非単元の特徴づけより唯一なら非単元全体は $M$．逆に非単元全体 $J$ がイデアルなら $1\\notin J$ なので真である．全ての真イデアルは $J$ に含まれるから $J$ が唯一の極大イデアルである．このような環を局所環と呼ぶ．詳細は可換環論で扱う．",
       "source": {
         "path": "lectures/RING/preview/04.tex",
-        "blob_sha": "33f34a7f244118fa19115a75f81d0c5686377be6",
+        "blob_sha": "accaa697b4ed3649e701cb68b6741dd404e0807b",
         "first_line": 23,
         "last_line": 24
       },
@@ -1640,7 +1640,7 @@
       "full_tex": "\\st{定義}{Jacobson根基} 可換環 $R$ の極大イデアル全体の共通部分を $J(R)$ とおく．",
       "source": {
         "path": "lectures/RING/preview/04.tex",
-        "blob_sha": "33f34a7f244118fa19115a75f81d0c5686377be6",
+        "blob_sha": "accaa697b4ed3649e701cb68b6741dd404e0807b",
         "first_line": 25,
         "last_line": 25
       },
@@ -1658,12 +1658,12 @@
       "environment": "st",
       "title": "Jacobson根基の単元判定",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "$a\\in J(R)$ と，任意の $b\\in R$ について $1-ab$ が単元であることは同値である．\n",
+      "statement_tex": "可換環 $R$ と元 $a\\in R$ について，$a\\in J(R)$ と，任意の $b\\in R$ について $1-ab$ が単元であることは同値である．\n",
       "proof_or_solution_tex": "$a\\in J(R)$ とし $1-ab$ が非単元なら，ある極大イデアル $M$ に含まれる．$a\\in M$ より $1=(1-ab)+ab\\in M$ となって矛盾する．逆に $a\\notin M$ となる極大イデアル $M$ があれば，$M+(a)=R$ なので $1=m+ab$ と書ける．従って $1-ab=m\\in M$ は単元でない．零環の場合も双方の条件は成立する．\\proofend",
-      "full_tex": "\\st{命題}{Jacobson根基の単元判定} $a\\in J(R)$ と，任意の $b\\in R$ について $1-ab$ が単元であることは同値である．\n\\proofhead $a\\in J(R)$ とし $1-ab$ が非単元なら，ある極大イデアル $M$ に含まれる．$a\\in M$ より $1=(1-ab)+ab\\in M$ となって矛盾する．逆に $a\\notin M$ となる極大イデアル $M$ があれば，$M+(a)=R$ なので $1=m+ab$ と書ける．従って $1-ab=m\\in M$ は単元でない．零環の場合も双方の条件は成立する．\\proofend",
+      "full_tex": "\\st{命題}{Jacobson根基の単元判定} 可換環 $R$ と元 $a\\in R$ について，$a\\in J(R)$ と，任意の $b\\in R$ について $1-ab$ が単元であることは同値である．\n\\proofhead $a\\in J(R)$ とし $1-ab$ が非単元なら，ある極大イデアル $M$ に含まれる．$a\\in M$ より $1=(1-ab)+ab\\in M$ となって矛盾する．逆に $a\\notin M$ となる極大イデアル $M$ があれば，$M+(a)=R$ なので $1=m+ab$ と書ける．従って $1-ab=m\\in M$ は単元でない．零環の場合も双方の条件は成立する．\\proofend",
       "source": {
         "path": "lectures/RING/preview/04.tex",
-        "blob_sha": "33f34a7f244118fa19115a75f81d0c5686377be6",
+        "blob_sha": "accaa697b4ed3649e701cb68b6741dd404e0807b",
         "first_line": 26,
         "last_line": 27
       },
@@ -1686,7 +1686,7 @@
       "full_tex": "\\st{例題}{根基の二つの概念} $R=\\Z$ では $J(R)=0$ である．実際，非零整数 $a$ について $1-ab$ は任意の整数 $b$ で単元とは限らない（例えば $|b|$ を十分大きく取る）．一方，$R=\\{a/b\\in\\Q:b\\text{ は奇数}\\}$ では $J(R)=2R$ だが $\\sqrt{(0)}=0$ である．\n\\solutionhead 分数 $a/b$ の偶奇は分母が奇数であるため定まる．分子が奇数なら逆数もこの環に属し単元である．分子が偶数なら積で1を作れない．従って非単元全体は $2R$ であり，第4回の局所環の判定より唯一の極大イデアルである．この環は $\\Q$ の部分環なので整域であり冪零元は零のみ．根基とJacobson根基は一般には異なる．この相違を可換環論で再び扱う．",
       "source": {
         "path": "lectures/RING/preview/04.tex",
-        "blob_sha": "33f34a7f244118fa19115a75f81d0c5686377be6",
+        "blob_sha": "accaa697b4ed3649e701cb68b6741dd404e0807b",
         "first_line": 28,
         "last_line": 29
       },
@@ -1709,7 +1709,7 @@
       "full_tex": "\\st{問}{Boolean環} 非零環 $R$ が $x^2=x$ を全元について満たすとき $2x=0$ を示せ．全ての素イデアルが極大で剰余体が二元体であることを示せ．",
       "source": {
         "path": "lectures/RING/preview/04.tex",
-        "blob_sha": "33f34a7f244118fa19115a75f81d0c5686377be6",
+        "blob_sha": "accaa697b4ed3649e701cb68b6741dd404e0807b",
         "first_line": 30,
         "last_line": 30
       },
@@ -1732,7 +1732,7 @@
       "full_tex": "\\st{問}{極大イデアルの具体例} $\\Z/60\\Z$ の素イデアル・極大イデアルを全て求めよ（整数の整除と剰余環による判定を用いてよい）．",
       "source": {
         "path": "lectures/RING/preview/04.tex",
-        "blob_sha": "33f34a7f244118fa19115a75f81d0c5686377be6",
+        "blob_sha": "accaa697b4ed3649e701cb68b6741dd404e0807b",
         "first_line": 31,
         "last_line": 31
       },
@@ -1755,7 +1755,7 @@
       "full_tex": "\\st{問}{素イデアルの回避} $R$ のイデアル $I,J$ に対して $\\sqrt{IJ}=\\sqrt{I\\cap J}=\\sqrt I\\cap\\sqrt J$ を示せ．",
       "source": {
         "path": "lectures/RING/preview/04.tex",
-        "blob_sha": "33f34a7f244118fa19115a75f81d0c5686377be6",
+        "blob_sha": "accaa697b4ed3649e701cb68b6741dd404e0807b",
         "first_line": 32,
         "last_line": 32
       },
@@ -1773,12 +1773,12 @@
       "environment": "st",
       "title": "整除と同伴",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "整域 $R$ で $b=ac$ となる $c\\in R$ が存在するとき $a\\mid b$ と書く．$a=ub$ となる単元 $u$ があるとき $a,b$ は同伴であるという．",
+      "statement_tex": "整域 $R$ の元 $a,b\\in R$ について， $b=ac$ となる $c\\in R$ が存在するとき $a\\mid b$ と書く．$a=ub$ となる単元 $u$ があるとき $a,b$ は同伴であるという．",
       "proof_or_solution_tex": null,
-      "full_tex": "\\st{定義}{整除と同伴} 整域 $R$ で $b=ac$ となる $c\\in R$ が存在するとき $a\\mid b$ と書く．$a=ub$ となる単元 $u$ があるとき $a,b$ は同伴であるという．",
+      "full_tex": "\\st{定義}{整除と同伴} 整域 $R$ の元 $a,b\\in R$ について， $b=ac$ となる $c\\in R$ が存在するとき $a\\mid b$ と書く．$a=ub$ となる単元 $u$ があるとき $a,b$ は同伴であるという．",
       "source": {
         "path": "lectures/RING/preview/05.tex",
-        "blob_sha": "2862349375bf1be360eaabcff7fddae606672655",
+        "blob_sha": "93ef9d87abe08fa2aa54cef579d10d50c912919d",
         "first_line": 2,
         "last_line": 2
       },
@@ -1796,12 +1796,12 @@
       "environment": "st",
       "title": "整除とイデアル",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "$a\\mid b\\iff(b)\\subset(a)$．二元が同伴であることは $(a)=(b)$ と同値である．\n",
+      "statement_tex": "整域 $R$ と元 $a,b\\in R$ について，$a\\mid b\\iff(b)\\subset(a)$．二元が同伴であることは $(a)=(b)$ と同値である．\n",
       "proof_or_solution_tex": "後者について $a,b$ の一方が零なら双方零．そうでなければ $a=sb,b=ta$ から $a=sta$，消去律で $st=1$ を得る．\\proofend",
-      "full_tex": "\\st{命題}{整除とイデアル} $a\\mid b\\iff(b)\\subset(a)$．二元が同伴であることは $(a)=(b)$ と同値である．\n\\proofhead 後者について $a,b$ の一方が零なら双方零．そうでなければ $a=sb,b=ta$ から $a=sta$，消去律で $st=1$ を得る．\\proofend",
+      "full_tex": "\\st{命題}{整除とイデアル} 整域 $R$ と元 $a,b\\in R$ について，$a\\mid b\\iff(b)\\subset(a)$．二元が同伴であることは $(a)=(b)$ と同値である．\n\\proofhead 後者について $a,b$ の一方が零なら双方零．そうでなければ $a=sb,b=ta$ から $a=sta$，消去律で $st=1$ を得る．\\proofend",
       "source": {
         "path": "lectures/RING/preview/05.tex",
-        "blob_sha": "2862349375bf1be360eaabcff7fddae606672655",
+        "blob_sha": "93ef9d87abe08fa2aa54cef579d10d50c912919d",
         "first_line": 3,
         "last_line": 4
       },
@@ -1819,12 +1819,12 @@
       "environment": "st",
       "title": "既約元と素元",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "非零非単元 $p$ について，$p=ab$ なら少なくとも一方が単元であるとき既約元という．$p\\mid ab\\Rightarrow p\\mid a\\text{ 又は }p\\mid b$ が成り立つとき素元という．",
+      "statement_tex": "整域 $R$ の非零非単元 $p$ について，$p=ab$ なら少なくとも一方が単元であるとき既約元という．$p\\mid ab\\Rightarrow p\\mid a\\text{ 又は }p\\mid b$ が成り立つとき素元という．",
       "proof_or_solution_tex": null,
-      "full_tex": "\\st{定義}{既約元と素元} 非零非単元 $p$ について，$p=ab$ なら少なくとも一方が単元であるとき既約元という．$p\\mid ab\\Rightarrow p\\mid a\\text{ 又は }p\\mid b$ が成り立つとき素元という．",
+      "full_tex": "\\st{定義}{既約元と素元} 整域 $R$ の非零非単元 $p$ について，$p=ab$ なら少なくとも一方が単元であるとき既約元という．$p\\mid ab\\Rightarrow p\\mid a\\text{ 又は }p\\mid b$ が成り立つとき素元という．",
       "source": {
         "path": "lectures/RING/preview/05.tex",
-        "blob_sha": "2862349375bf1be360eaabcff7fddae606672655",
+        "blob_sha": "93ef9d87abe08fa2aa54cef579d10d50c912919d",
         "first_line": 5,
         "last_line": 5
       },
@@ -1842,12 +1842,12 @@
       "environment": "st",
       "title": "素元の性質",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "素元は既約であり，非零非単元 $p$ が素元であることは $(p)$ が素イデアルであることと同値である．\n",
+      "statement_tex": "整域 $R$ について，素元は既約であり，非零非単元 $p$ が素元であることは $(p)$ が素イデアルであることと同値である．\n",
       "proof_or_solution_tex": "$p=ab$ なら例えば $a=pc$ と書ける．$p=pcb$ より $cb=1$．後半は整除とイデアルの関係に帰着する．\\proofend",
-      "full_tex": "\\st{命題}{素元の性質} 素元は既約であり，非零非単元 $p$ が素元であることは $(p)$ が素イデアルであることと同値である．\n\\proofhead $p=ab$ なら例えば $a=pc$ と書ける．$p=pcb$ より $cb=1$．後半は整除とイデアルの関係に帰着する．\\proofend",
+      "full_tex": "\\st{命題}{素元の性質} 整域 $R$ について，素元は既約であり，非零非単元 $p$ が素元であることは $(p)$ が素イデアルであることと同値である．\n\\proofhead $p=ab$ なら例えば $a=pc$ と書ける．$p=pcb$ より $cb=1$．後半は整除とイデアルの関係に帰着する．\\proofend",
       "source": {
         "path": "lectures/RING/preview/05.tex",
-        "blob_sha": "2862349375bf1be360eaabcff7fddae606672655",
+        "blob_sha": "93ef9d87abe08fa2aa54cef579d10d50c912919d",
         "first_line": 6,
         "last_line": 7
       },
@@ -1870,7 +1870,7 @@
       "full_tex": "\\st{定理}{商体の構成} 整域 $R$ に対し $R\\times(R\\setminus\\{0\\})$ 上の関係 $(a,b)\\sim(c,d)\\iff ad=bc$ は同値関係である．同値類を $a/b$ と書くと，\n\\[\\frac a b+\\frac c d=\\frac{ad+bc}{bd},\\qquad\\frac a b\\frac c d=\\frac{ac}{bd}\\]\nにより体 $\\Frac(R)$ が定まり，$a\\mapsto a/1$ は単射準同型である．\n\\proofhead 推移性は $ad=bc,cf=de$ から $adf=bcf=bde$ を得て $d\\ne0$ を消去する．演算について $ab'=a'b,cd'=c'd$ とする．積では $acb'd'=a'c'bd$，和では\n\\[(ad+bc)b'd'=a'bdd'+c'dbb'=(a'd'+b'c')bd\\]\nとなり代表元によらない．各分母の積は非零．結合律，分配律は通分して $R$ 内の等式に帰着する．零元は $0/1$，単位元は $1/1$，加法逆元は $(-a)/b$．$a/b=0$ は $a=0$ と同値で，$a\\ne0$ なら $b/a$ が逆元である．$a/1=c/1\\Rightarrow a=c$ より単射性を得る．\\proofend",
       "source": {
         "path": "lectures/RING/preview/05.tex",
-        "blob_sha": "2862349375bf1be360eaabcff7fddae606672655",
+        "blob_sha": "93ef9d87abe08fa2aa54cef579d10d50c912919d",
         "first_line": 8,
         "last_line": 13
       },
@@ -1888,12 +1888,12 @@
       "environment": "st",
       "title": "商体の普遍性",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "体 $K$ への単射環準同型 $f:R\\to K$ は唯一の環準同型 $\\tilde f:\\Frac(R)\\to K$ に延長される．\n",
+      "statement_tex": "整域 $R$ について，体 $K$ への単射環準同型 $f:R\\to K$ は唯一の環準同型 $\\tilde f:\\Frac(R)\\to K$ に延長される．\n",
       "proof_or_solution_tex": "$\\tilde f(a/b)=f(a)f(b)^{-1}$ と置く．単射性から分母は非零であり，$ad=bc$ を $f$ で移せば代表元によらない．演算保存を上式で確認する．任意の延長は $a/b=(a/1)(b/1)^{-1}$ の像をこの形に定めなければならない．\\proofend",
-      "full_tex": "\\st{定理}{商体の普遍性} 体 $K$ への単射環準同型 $f:R\\to K$ は唯一の環準同型 $\\tilde f:\\Frac(R)\\to K$ に延長される．\n\\proofhead $\\tilde f(a/b)=f(a)f(b)^{-1}$ と置く．単射性から分母は非零であり，$ad=bc$ を $f$ で移せば代表元によらない．演算保存を上式で確認する．任意の延長は $a/b=(a/1)(b/1)^{-1}$ の像をこの形に定めなければならない．\\proofend",
+      "full_tex": "\\st{定理}{商体の普遍性} 整域 $R$ について，体 $K$ への単射環準同型 $f:R\\to K$ は唯一の環準同型 $\\tilde f:\\Frac(R)\\to K$ に延長される．\n\\proofhead $\\tilde f(a/b)=f(a)f(b)^{-1}$ と置く．単射性から分母は非零であり，$ad=bc$ を $f$ で移せば代表元によらない．演算保存を上式で確認する．任意の延長は $a/b=(a/1)(b/1)^{-1}$ の像をこの形に定めなければならない．\\proofend",
       "source": {
         "path": "lectures/RING/preview/05.tex",
-        "blob_sha": "2862349375bf1be360eaabcff7fddae606672655",
+        "blob_sha": "93ef9d87abe08fa2aa54cef579d10d50c912919d",
         "first_line": 14,
         "last_line": 15
       },
@@ -1916,7 +1916,7 @@
       "full_tex": "\\st{例題}{二次整数環} $R=\\Z[\\sqrt{-5}]\\subset\\mathbb C$ の商体は $\\Q[\\sqrt{-5}]$ である．\n\\solutionhead $a+b\\sqrt{-5}$ ($a,b\\in\\Q$) の非零元の逆元は $(a-b\\sqrt{-5})/(a^2+5b^2)$ であるから右辺は体．一方有理係数を共通分母で払えば $R$ の元の商である．",
       "source": {
         "path": "lectures/RING/preview/05.tex",
-        "blob_sha": "2862349375bf1be360eaabcff7fddae606672655",
+        "blob_sha": "93ef9d87abe08fa2aa54cef579d10d50c912919d",
         "first_line": 16,
         "last_line": 17
       },
@@ -1939,7 +1939,7 @@
       "full_tex": "\\st{命題}{商体の一意性} 整域 $R$ を含む二つの体 $K,L$ の任意の元が $R$ の元の商で表されるなら，$R$ 上恒等な体同型 $K\\simeq L$ が一意に存在する．\n\\proofhead 商体の普遍性から $\\Frac(R)\\to K,L$ を作る．非零体への単位元を保つ準同型は核が零であり，仮定により全射でもある．二つの同型を合成すれば結論を得る．一意性は分数の像が指定されることによる．\\proofend",
       "source": {
         "path": "lectures/RING/preview/05.tex",
-        "blob_sha": "2862349375bf1be360eaabcff7fddae606672655",
+        "blob_sha": "93ef9d87abe08fa2aa54cef579d10d50c912919d",
         "first_line": 18,
         "last_line": 19
       },
@@ -1962,7 +1962,7 @@
       "full_tex": "\\st{例題}{分数体の計算} $R=\\Z[\\sqrt2]$ とすると $\\Frac(R)=\\Q[\\sqrt2]$ であり，$1+\\sqrt2$ は $R$ の単元だが $2$ は単元でない．\n\\solutionhead $a+b\\sqrt2$ の逆元は $(a-b\\sqrt2)/(a^2-2b^2)$．有理数 $a,b$ が同時に零でないなら分母は非零である．従って $\\Q[\\sqrt2]$ は体で，全元が $R$ の元の商．$(1+\\sqrt2)(\\sqrt2-1)=1$ である．$2(a+b\\sqrt2)=1$ は整数係数では $2a=1$ を要求し不可能．",
       "source": {
         "path": "lectures/RING/preview/05.tex",
-        "blob_sha": "2862349375bf1be360eaabcff7fddae606672655",
+        "blob_sha": "93ef9d87abe08fa2aa54cef579d10d50c912919d",
         "first_line": 20,
         "last_line": 21
       },
@@ -1985,7 +1985,7 @@
       "full_tex": "\\st{例題}{既約でない元と単元の判定} $\\Z[i]$ で $N(a+bi)=a^2+b^2$ とおく．$N$ は乗法的であり，単元は $\\{1,-1,i,-i\\}$ である．$1+i$ は既約だが $2$ は既約でない．\n\\solutionhead 単元なら $N(z)N(z^{-1})=1$ だから $N(z)=1$．逆にノルムが1なら共役が逆元．$N(1+i)=2$ が素数であるため，非単元二元の積にはなり得ない．一方 $2=(1+i)(1-i)$ で両因子のノルムは2である．",
       "source": {
         "path": "lectures/RING/preview/05.tex",
-        "blob_sha": "2862349375bf1be360eaabcff7fddae606672655",
+        "blob_sha": "93ef9d87abe08fa2aa54cef579d10d50c912919d",
         "first_line": 22,
         "last_line": 23
       },
@@ -2008,7 +2008,7 @@
       "full_tex": "\\st{問}{分数の一意性} $R$ の商体において $a/b=c/d$ である条件を述べよ．$\\Frac(R)$ の任意の部分体で $R$ を含むものは $\\Frac(R)$ に等しいことを証明せよ．",
       "source": {
         "path": "lectures/RING/preview/05.tex",
-        "blob_sha": "2862349375bf1be360eaabcff7fddae606672655",
+        "blob_sha": "93ef9d87abe08fa2aa54cef579d10d50c912919d",
         "first_line": 24,
         "last_line": 24
       },
@@ -2031,7 +2031,7 @@
       "full_tex": "\\st{問}{非整域の困難} $\\Z/6\\Z$ を体に単射準同型で埋め込めないことを示せ．",
       "source": {
         "path": "lectures/RING/preview/05.tex",
-        "blob_sha": "2862349375bf1be360eaabcff7fddae606672655",
+        "blob_sha": "93ef9d87abe08fa2aa54cef579d10d50c912919d",
         "first_line": 25,
         "last_line": 25
       },
@@ -2054,7 +2054,7 @@
       "full_tex": "\\st{問}{単元と同伴} $\\Z[\\sqrt{-5}]$ の単元をノルム $N(a+b\\sqrt{-5})=a^2+5b^2$ によって求めよ．",
       "source": {
         "path": "lectures/RING/preview/05.tex",
-        "blob_sha": "2862349375bf1be360eaabcff7fddae606672655",
+        "blob_sha": "93ef9d87abe08fa2aa54cef579d10d50c912919d",
         "first_line": 26,
         "last_line": 26
       },
@@ -2072,12 +2072,12 @@
       "environment": "st",
       "title": "Euclid整域",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "整域 $R$ に写像 $\\delta:R\\setminus\\{0\\}\\to\\mathbb N$ があり，任意の $a\\in R,b\\ne0$ について $a=bq+r$ かつ $r=0$ 又は $\\delta(r)<\\delta(b)$ となる $q,r$ が存在するときEuclid整域という．",
+      "statement_tex": "整域 $R$ に写像 $\\delta:R\\setminus\\{0\\}\\to\\mathbb N$ があり，任意の $a\\in R,b\\in R\\setminus\\{0\\}$ について $a=bq+r$ かつ $r=0$ 又は $\\delta(r)<\\delta(b)$ となる $q,r$ が存在するときEuclid整域という．",
       "proof_or_solution_tex": null,
-      "full_tex": "\\st{定義}{Euclid整域} 整域 $R$ に写像 $\\delta:R\\setminus\\{0\\}\\to\\mathbb N$ があり，任意の $a\\in R,b\\ne0$ について $a=bq+r$ かつ $r=0$ 又は $\\delta(r)<\\delta(b)$ となる $q,r$ が存在するときEuclid整域という．",
+      "full_tex": "\\st{定義}{Euclid整域} 整域 $R$ に写像 $\\delta:R\\setminus\\{0\\}\\to\\mathbb N$ があり，任意の $a\\in R,b\\in R\\setminus\\{0\\}$ について $a=bq+r$ かつ $r=0$ 又は $\\delta(r)<\\delta(b)$ となる $q,r$ が存在するときEuclid整域という．",
       "source": {
         "path": "lectures/RING/preview/06.tex",
-        "blob_sha": "085903950f1f78c79973c640e5ec4c6a712f4b52",
+        "blob_sha": "810834ff8a3a95c536e06c90a4c1e72567993a4a",
         "first_line": 2,
         "last_line": 2
       },
@@ -2100,7 +2100,7 @@
       "full_tex": "\\st{定義}{単項イデアル整域} 全てのイデアルが単項イデアルである整域をPIDという．",
       "source": {
         "path": "lectures/RING/preview/06.tex",
-        "blob_sha": "085903950f1f78c79973c640e5ec4c6a712f4b52",
+        "blob_sha": "810834ff8a3a95c536e06c90a4c1e72567993a4a",
         "first_line": 3,
         "last_line": 3
       },
@@ -2123,7 +2123,7 @@
       "full_tex": "\\st{定理}{Euclid整域はPID} Euclid整域はPIDである．\n\\proofhead 非零イデアル $I$ から $\\delta$ 最小の非零元 $b$ を取る（集合と論理，整列性）．$a\\in I$ を $b$ で割ると余り $r=a-bq\\in I$．最小性から $r=0$．従って $I=(b)$．零イデアルは $(0)$．\\proofend",
       "source": {
         "path": "lectures/RING/preview/06.tex",
-        "blob_sha": "085903950f1f78c79973c640e5ec4c6a712f4b52",
+        "blob_sha": "810834ff8a3a95c536e06c90a4c1e72567993a4a",
         "first_line": 4,
         "last_line": 5
       },
@@ -2141,12 +2141,12 @@
       "environment": "st",
       "title": "最大公約元",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "$d\\mid a,d\\mid b$ であり，$c\\mid a,c\\mid b$ なら $c\\mid d$ となる $d$ を最大公約元という．零の場合もこの定義を用いる．",
+      "statement_tex": "整域 $R$ の元 $a,b,d\\in R$ について，$d\\mid a,d\\mid b$ であり，$c\\mid a,c\\mid b$ なら $c\\mid d$ となる $d$ を最大公約元という．零の場合もこの定義を用いる．",
       "proof_or_solution_tex": null,
-      "full_tex": "\\st{定義}{最大公約元} $d\\mid a,d\\mid b$ であり，$c\\mid a,c\\mid b$ なら $c\\mid d$ となる $d$ を最大公約元という．零の場合もこの定義を用いる．",
+      "full_tex": "\\st{定義}{最大公約元} 整域 $R$ の元 $a,b,d\\in R$ について，$d\\mid a,d\\mid b$ であり，$c\\mid a,c\\mid b$ なら $c\\mid d$ となる $d$ を最大公約元という．零の場合もこの定義を用いる．",
       "source": {
         "path": "lectures/RING/preview/06.tex",
-        "blob_sha": "085903950f1f78c79973c640e5ec4c6a712f4b52",
+        "blob_sha": "810834ff8a3a95c536e06c90a4c1e72567993a4a",
         "first_line": 6,
         "last_line": 6
       },
@@ -2164,12 +2164,12 @@
       "environment": "st",
       "title": "Bézout等式",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "PIDで $(a,b)=(d)$ とすれば $d$ は最大公約元であり $d=ua+vb$ と書ける．逆に最大公約元は $d$ と同伴である．\n",
+      "statement_tex": "PID $R$ の元 $a,b,d\\in R$ について，PIDで $(a,b)=(d)$ とすれば $d$ は最大公約元であり $d=ua+vb$ と書ける．逆に最大公約元は $d$ と同伴である．\n",
       "proof_or_solution_tex": "$a,b$ は $(d)$ に属し，$d$ は $(a,b)$ に属するから等式を得る．公約元 $c$ は全ての線形結合を割るので $c\\mid d$．最大公約元二つは互いに割り合い，第5回の命題で同伴となる．\\proofend",
-      "full_tex": "\\st{定理}{Bézout等式} PIDで $(a,b)=(d)$ とすれば $d$ は最大公約元であり $d=ua+vb$ と書ける．逆に最大公約元は $d$ と同伴である．\n\\proofhead $a,b$ は $(d)$ に属し，$d$ は $(a,b)$ に属するから等式を得る．公約元 $c$ は全ての線形結合を割るので $c\\mid d$．最大公約元二つは互いに割り合い，第5回の命題で同伴となる．\\proofend",
+      "full_tex": "\\st{定理}{Bézout等式} PID $R$ の元 $a,b,d\\in R$ について，PIDで $(a,b)=(d)$ とすれば $d$ は最大公約元であり $d=ua+vb$ と書ける．逆に最大公約元は $d$ と同伴である．\n\\proofhead $a,b$ は $(d)$ に属し，$d$ は $(a,b)$ に属するから等式を得る．公約元 $c$ は全ての線形結合を割るので $c\\mid d$．最大公約元二つは互いに割り合い，第5回の命題で同伴となる．\\proofend",
       "source": {
         "path": "lectures/RING/preview/06.tex",
-        "blob_sha": "085903950f1f78c79973c640e5ec4c6a712f4b52",
+        "blob_sha": "810834ff8a3a95c536e06c90a4c1e72567993a4a",
         "first_line": 7,
         "last_line": 8
       },
@@ -2187,12 +2187,12 @@
       "environment": "st",
       "title": "互除法",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "Euclid整域において $a=bq+r$ なら $(a,b)=(b,r)$．余りが零になるまで繰り返すと最後の非零余りが最大公約元であり，逆代入でBézout等式を得る．\n",
+      "statement_tex": "Euclid整域 $R$ の元 $a,b,q,r\\in R$ をとる． Euclid整域において $a=bq+r$ なら $(a,b)=(b,r)$．余りが零になるまで繰り返すと最後の非零余りが最大公約元であり，逆代入でBézout等式を得る．\n",
       "proof_or_solution_tex": "$a$ は $b,r$ の線形結合，$r$ は $a,b$ の線形結合だからイデアルは一致する．非零余りの $\\delta$ は厳密に減少する自然数なので停止する．\n\\proofend",
-      "full_tex": "\\st{命題}{互除法} Euclid整域において $a=bq+r$ なら $(a,b)=(b,r)$．余りが零になるまで繰り返すと最後の非零余りが最大公約元であり，逆代入でBézout等式を得る．\n\\proofhead $a$ は $b,r$ の線形結合，$r$ は $a,b$ の線形結合だからイデアルは一致する．非零余りの $\\delta$ は厳密に減少する自然数なので停止する．\n\\proofend",
+      "full_tex": "\\st{命題}{互除法} Euclid整域 $R$ の元 $a,b,q,r\\in R$ をとる． Euclid整域において $a=bq+r$ なら $(a,b)=(b,r)$．余りが零になるまで繰り返すと最後の非零余りが最大公約元であり，逆代入でBézout等式を得る．\n\\proofhead $a$ は $b,r$ の線形結合，$r$ は $a,b$ の線形結合だからイデアルは一致する．非零余りの $\\delta$ は厳密に減少する自然数なので停止する．\n\\proofend",
       "source": {
         "path": "lectures/RING/preview/06.tex",
-        "blob_sha": "085903950f1f78c79973c640e5ec4c6a712f4b52",
+        "blob_sha": "810834ff8a3a95c536e06c90a4c1e72567993a4a",
         "first_line": 9,
         "last_line": 11
       },
@@ -2210,12 +2210,12 @@
       "environment": "st",
       "title": "PIDの昇鎖停止",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "PIDのイデアルの昇鎖 $I_1\\subset I_2\\subset\\cdots$ はある段階で停止する．\n",
+      "statement_tex": "PID $R$ について，PIDのイデアルの昇鎖 $I_1\\subset I_2\\subset\\cdots$ はある段階で停止する．\n",
       "proof_or_solution_tex": "合併 $I$ は鎖であることからイデアル．$I=(a)$ とすれば $a\\in I_N$ となる $N$ があり，$I\\subset I_N\\subset I$ である．\\proofend",
-      "full_tex": "\\st{定理}{PIDの昇鎖停止} PIDのイデアルの昇鎖 $I_1\\subset I_2\\subset\\cdots$ はある段階で停止する．\n\\proofhead 合併 $I$ は鎖であることからイデアル．$I=(a)$ とすれば $a\\in I_N$ となる $N$ があり，$I\\subset I_N\\subset I$ である．\\proofend",
+      "full_tex": "\\st{定理}{PIDの昇鎖停止} PID $R$ について，PIDのイデアルの昇鎖 $I_1\\subset I_2\\subset\\cdots$ はある段階で停止する．\n\\proofhead 合併 $I$ は鎖であることからイデアル．$I=(a)$ とすれば $a\\in I_N$ となる $N$ があり，$I\\subset I_N\\subset I$ である．\\proofend",
       "source": {
         "path": "lectures/RING/preview/06.tex",
-        "blob_sha": "085903950f1f78c79973c640e5ec4c6a712f4b52",
+        "blob_sha": "810834ff8a3a95c536e06c90a4c1e72567993a4a",
         "first_line": 12,
         "last_line": 13
       },
@@ -2238,7 +2238,7 @@
       "full_tex": "\\st{例題}{Gauss整数環} $\\Z[i]$ はEuclid整域である．\n\\solutionhead $N(z)=z\\bar z$ とする．$a/b\\in\\mathbb C$ の実部・虚部に最も近い整数を選び $q\\in\\Z[i]$ を作ると $N(a/b-q)\\le1/2$．従って $r=a-bq$ は零又は $N(r)\\le N(b)/2<N(b)$．",
       "source": {
         "path": "lectures/RING/preview/06.tex",
-        "blob_sha": "085903950f1f78c79973c640e5ec4c6a712f4b52",
+        "blob_sha": "810834ff8a3a95c536e06c90a4c1e72567993a4a",
         "first_line": 14,
         "last_line": 15
       },
@@ -2261,7 +2261,7 @@
       "full_tex": "\\st{例題}{互除法と整数方程式} $84x+30y=6$ の整数解を求めよ．\n\\solutionhead $84=2\\cdot30+24,30=24+6$ より $6=3\\cdot30-84$．特解 $(-1,3)$ を得る．差の方程式 $14(x+1)+5(y-3)=0$ から $x=-1+5t,y=3-14t$ ($t\\in\\Z$)．",
       "source": {
         "path": "lectures/RING/preview/06.tex",
-        "blob_sha": "085903950f1f78c79973c640e5ec4c6a712f4b52",
+        "blob_sha": "810834ff8a3a95c536e06c90a4c1e72567993a4a",
         "first_line": 16,
         "last_line": 17
       },
@@ -2284,7 +2284,7 @@
       "full_tex": "\\st{例題}{整数環の全イデアル} $\\Z$ の任意の非零イデアルは唯一の正整数 $d$ によって $(d)$ と表される．\n\\solutionhead $\\delta(n)=|n|$ は整数の除法によってEuclid関数となる．従ってPIDであり，生成元の符号を正に選べる．正の生成元二つが同伴なら，整数の単元が $\\pm1$ のみであるから一致する．また $\\Z$ の極大イデアルは $(p)$ ($p$ 素数) である．$p$ が素数なら $p$ の約数の判定により $(p)$ を真に含むイデアルは全体のみ．合成数なら真の中間イデアルが存在する．",
       "source": {
         "path": "lectures/RING/preview/06.tex",
-        "blob_sha": "085903950f1f78c79973c640e5ec4c6a712f4b52",
+        "blob_sha": "810834ff8a3a95c536e06c90a4c1e72567993a4a",
         "first_line": 18,
         "last_line": 19
       },
@@ -2302,12 +2302,12 @@
       "environment": "st",
       "title": "一次方程式の解の構造",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "PIDで $a,b$ が同時に零でないとき $ax+by=c$ が解を持つことは $d\\mid c$（$d$ は最大公約元）と同値．特解 $(x_0,y_0)$ があれば解全体は\n\\[ (x,y)=(x_0,y_0)+t(b/d,-a/d)\\quad(t\\in R) \\]\nである．\n",
+      "statement_tex": "PID $R$ の元 $a,b,c\\in R$ について，PIDで $a,b$ が同時に零でないとき $ax+by=c$ が解を持つことは $d\\mid c$（$d$ は最大公約元）と同値．特解 $(x_0,y_0)$ があれば解全体は\n\\[ (x,y)=(x_0,y_0)+t(b/d,-a/d)\\quad(t\\in R) \\]\nである．\n",
       "proof_or_solution_tex": "像は $(a,b)=(d)$ であるから存在条件が従う．$a=da',b=db'$ とすれば $a',b'$ はBézout等式 $ua'+vb'=1$ を満たす．差の方程式 $a'x+b'y=0$ について $x=(ua'+vb')x=b'(vx-uy)$，$y=(ua'+vb')y=-a'(vx-uy)$ と書ける（ここでは特解との差を $x,y$ と書いた）．逆は代入で確認できる．\\proofend",
-      "full_tex": "\\st{命題}{一次方程式の解の構造} PIDで $a,b$ が同時に零でないとき $ax+by=c$ が解を持つことは $d\\mid c$（$d$ は最大公約元）と同値．特解 $(x_0,y_0)$ があれば解全体は\n\\[ (x,y)=(x_0,y_0)+t(b/d,-a/d)\\quad(t\\in R) \\]\nである．\n\\proofhead 像は $(a,b)=(d)$ であるから存在条件が従う．$a=da',b=db'$ とすれば $a',b'$ はBézout等式 $ua'+vb'=1$ を満たす．差の方程式 $a'x+b'y=0$ について $x=(ua'+vb')x=b'(vx-uy)$，$y=(ua'+vb')y=-a'(vx-uy)$ と書ける（ここでは特解との差を $x,y$ と書いた）．逆は代入で確認できる．\\proofend",
+      "full_tex": "\\st{命題}{一次方程式の解の構造} PID $R$ の元 $a,b,c\\in R$ について，PIDで $a,b$ が同時に零でないとき $ax+by=c$ が解を持つことは $d\\mid c$（$d$ は最大公約元）と同値．特解 $(x_0,y_0)$ があれば解全体は\n\\[ (x,y)=(x_0,y_0)+t(b/d,-a/d)\\quad(t\\in R) \\]\nである．\n\\proofhead 像は $(a,b)=(d)$ であるから存在条件が従う．$a=da',b=db'$ とすれば $a',b'$ はBézout等式 $ua'+vb'=1$ を満たす．差の方程式 $a'x+b'y=0$ について $x=(ua'+vb')x=b'(vx-uy)$，$y=(ua'+vb')y=-a'(vx-uy)$ と書ける（ここでは特解との差を $x,y$ と書いた）．逆は代入で確認できる．\\proofend",
       "source": {
         "path": "lectures/RING/preview/06.tex",
-        "blob_sha": "085903950f1f78c79973c640e5ec4c6a712f4b52",
+        "blob_sha": "810834ff8a3a95c536e06c90a4c1e72567993a4a",
         "first_line": 20,
         "last_line": 23
       },
@@ -2330,7 +2330,7 @@
       "full_tex": "\\st{例題}{Gauss整数環での具体計算} $a=7+i,b=3+2i$ の最大公約元を求めよ．\n\\solutionhead $a/b=(23-11i)/13$ に最も近いGauss整数として $2-i$ を選ぶと $a-(2-i)b=-1$ となる．従って最大公約元は $1$．特に $1=(2-i)(3+2i)-(7+i)$ である．この計算は整除をノルムによって判定するのでなく，余りを縮小する手順である．",
       "source": {
         "path": "lectures/RING/preview/06.tex",
-        "blob_sha": "085903950f1f78c79973c640e5ec4c6a712f4b52",
+        "blob_sha": "810834ff8a3a95c536e06c90a4c1e72567993a4a",
         "first_line": 24,
         "last_line": 25
       },
@@ -2353,7 +2353,7 @@
       "full_tex": "\\st{問}{Euclid性} 体の任意の非零元に $\\delta(a)=0$ と定めればEuclid整域であることを確認せよ．",
       "source": {
         "path": "lectures/RING/preview/06.tex",
-        "blob_sha": "085903950f1f78c79973c640e5ec4c6a712f4b52",
+        "blob_sha": "810834ff8a3a95c536e06c90a4c1e72567993a4a",
         "first_line": 26,
         "last_line": 26
       },
@@ -2376,7 +2376,7 @@
       "full_tex": "\\st{問}{Gauss整数の互除法} $3+4i$ と $5$ の最大公約元を求め，Bézout等式を一つ与えよ．",
       "source": {
         "path": "lectures/RING/preview/06.tex",
-        "blob_sha": "085903950f1f78c79973c640e5ec4c6a712f4b52",
+        "blob_sha": "810834ff8a3a95c536e06c90a4c1e72567993a4a",
         "first_line": 27,
         "last_line": 27
       },
@@ -2399,7 +2399,7 @@
       "full_tex": "\\st{問}{イデアルと最小公倍元} PIDで $(a)\\cap(b)=(m)$ なら $m$ が最小公倍元であることを示せ．$a,b$ が互いに素なら $m$ は $ab$ と同伴である．",
       "source": {
         "path": "lectures/RING/preview/06.tex",
-        "blob_sha": "085903950f1f78c79973c640e5ec4c6a712f4b52",
+        "blob_sha": "810834ff8a3a95c536e06c90a4c1e72567993a4a",
         "first_line": 28,
         "last_line": 28
       },
@@ -2422,7 +2422,7 @@
       "full_tex": "\\st{定義}{一意分解整域} 整域 $R$ の任意の非零非単元が既約元の有限積に分解され，分解が順序及び各因子の同伴を除いて一意であるとき，一意分解整域（UFD）という．単元には空積を許す．",
       "source": {
         "path": "lectures/RING/preview/07.tex",
-        "blob_sha": "c01b8aa2cb8c71918747660bdeb596d3ac460698",
+        "blob_sha": "c461dff81deb6eaa23776f57905c860d3aee33d6",
         "first_line": 2,
         "last_line": 2
       },
@@ -2440,12 +2440,12 @@
       "environment": "st",
       "title": "既約元の素性",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "UFDでは既約元は素元である．逆に全ての非零非単元が既約元の積に分解され，全ての既約元が素元ならUFDである．\n",
+      "statement_tex": "整域 $R$ をとる． UFDでは既約元は素元である．逆に全ての非零非単元が既約元の積に分解され，全ての既約元が素元ならUFDである．\n",
       "proof_or_solution_tex": "$p\\mid ab$ で $ab\\ne0$ なら $ab=pc$ と書き，両辺を既約因子に分解する．一意性により $p$ は $a,b$ のいずれかの因子と同伴である．$ab=0$ の場合は一方が零．逆に二つの分解 $p_1\\cdots p_m=u q_1\\cdots q_n$ があれば，素性で $p_1$ はある $q_j$ を割る．既約性で同伴であり，消去して帰納法を適用する．\\proofend",
-      "full_tex": "\\st{命題}{既約元の素性} UFDでは既約元は素元である．逆に全ての非零非単元が既約元の積に分解され，全ての既約元が素元ならUFDである．\n\\proofhead $p\\mid ab$ で $ab\\ne0$ なら $ab=pc$ と書き，両辺を既約因子に分解する．一意性により $p$ は $a,b$ のいずれかの因子と同伴である．$ab=0$ の場合は一方が零．逆に二つの分解 $p_1\\cdots p_m=u q_1\\cdots q_n$ があれば，素性で $p_1$ はある $q_j$ を割る．既約性で同伴であり，消去して帰納法を適用する．\\proofend",
+      "full_tex": "\\st{命題}{既約元の素性} 整域 $R$ をとる． UFDでは既約元は素元である．逆に全ての非零非単元が既約元の積に分解され，全ての既約元が素元ならUFDである．\n\\proofhead $p\\mid ab$ で $ab\\ne0$ なら $ab=pc$ と書き，両辺を既約因子に分解する．一意性により $p$ は $a,b$ のいずれかの因子と同伴である．$ab=0$ の場合は一方が零．逆に二つの分解 $p_1\\cdots p_m=u q_1\\cdots q_n$ があれば，素性で $p_1$ はある $q_j$ を割る．既約性で同伴であり，消去して帰納法を適用する．\\proofend",
       "source": {
         "path": "lectures/RING/preview/07.tex",
-        "blob_sha": "c01b8aa2cb8c71918747660bdeb596d3ac460698",
+        "blob_sha": "c461dff81deb6eaa23776f57905c860d3aee33d6",
         "first_line": 3,
         "last_line": 4
       },
@@ -2463,12 +2463,12 @@
       "environment": "st",
       "title": "PIDはUFD",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "PIDでは既約元が素元であり，従ってPIDはUFDである．\n",
+      "statement_tex": "PID $R$ について，PIDでは既約元が素元であり，従ってPIDはUFDである．\n",
       "proof_or_solution_tex": "既約元 $p$ について $(p)\\subset(d)\\subset R$ なら $d\\mid p$ より $d$ が単元か $p$ と同伴である．従って $(p)$ は極大，特に素である．\n\n分解できない非零非単元 $a$ があると仮定する．$a$ は既約でないから $a=bc$ と非単元に分解できる．少なくとも一方，例えば $b$ は既約分解をもたない．$b$ が $a$ と同伴なら $c$ が単元となるので $(a)\\subsetneq(b)$．これを反復して真の昇鎖を得るが，第6回の昇鎖停止に反する．分解の存在と前命題より結論を得る．\\proofend",
-      "full_tex": "\\st{定理}{PIDはUFD} PIDでは既約元が素元であり，従ってPIDはUFDである．\n\\proofhead 既約元 $p$ について $(p)\\subset(d)\\subset R$ なら $d\\mid p$ より $d$ が単元か $p$ と同伴である．従って $(p)$ は極大，特に素である．\n\n分解できない非零非単元 $a$ があると仮定する．$a$ は既約でないから $a=bc$ と非単元に分解できる．少なくとも一方，例えば $b$ は既約分解をもたない．$b$ が $a$ と同伴なら $c$ が単元となるので $(a)\\subsetneq(b)$．これを反復して真の昇鎖を得るが，第6回の昇鎖停止に反する．分解の存在と前命題より結論を得る．\\proofend",
+      "full_tex": "\\st{定理}{PIDはUFD} PID $R$ について，PIDでは既約元が素元であり，従ってPIDはUFDである．\n\\proofhead 既約元 $p$ について $(p)\\subset(d)\\subset R$ なら $d\\mid p$ より $d$ が単元か $p$ と同伴である．従って $(p)$ は極大，特に素である．\n\n分解できない非零非単元 $a$ があると仮定する．$a$ は既約でないから $a=bc$ と非単元に分解できる．少なくとも一方，例えば $b$ は既約分解をもたない．$b$ が $a$ と同伴なら $c$ が単元となるので $(a)\\subsetneq(b)$．これを反復して真の昇鎖を得るが，第6回の昇鎖停止に反する．分解の存在と前命題より結論を得る．\\proofend",
       "source": {
         "path": "lectures/RING/preview/07.tex",
-        "blob_sha": "c01b8aa2cb8c71918747660bdeb596d3ac460698",
+        "blob_sha": "c461dff81deb6eaa23776f57905c860d3aee33d6",
         "first_line": 5,
         "last_line": 8
       },
@@ -2486,12 +2486,12 @@
       "environment": "st",
       "title": "付値による整除判定",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "UFDで各既約元の同伴類の代表 $p$ を固定し，非零元 $a$ の因数分解における $p$ の指数を $v_p(a)$ とする．$a\\mid b$ は全ての $p$ について $v_p(a)\\le v_p(b)$ と同値．$\\gcd(a,b)$ と $\\operatorname{lcm}(a,b)$ の指数はそれぞれ最小値，最大値である．\n",
+      "statement_tex": "UFD $R$ の非零元 $a,b$ について考える． UFDで各既約元の同伴類の代表 $p$ を固定し，非零元 $a$ の因数分解における $p$ の指数を $v_p(a)$ とする．$a\\mid b$ は全ての $p$ について $v_p(a)\\le v_p(b)$ と同値．$\\gcd(a,b)$ と $\\operatorname{lcm}(a,b)$ の指数はそれぞれ最小値，最大値である．\n",
       "proof_or_solution_tex": "積に対して指数が加法的になるのは一意分解による．指数の差が全て非負であれば有限積から商を作れる．最小・最大値はそれぞれ整除順序の下限・上限の定義に合致する．\\proofend",
-      "full_tex": "\\st{命題}{付値による整除判定} UFDで各既約元の同伴類の代表 $p$ を固定し，非零元 $a$ の因数分解における $p$ の指数を $v_p(a)$ とする．$a\\mid b$ は全ての $p$ について $v_p(a)\\le v_p(b)$ と同値．$\\gcd(a,b)$ と $\\operatorname{lcm}(a,b)$ の指数はそれぞれ最小値，最大値である．\n\\proofhead 積に対して指数が加法的になるのは一意分解による．指数の差が全て非負であれば有限積から商を作れる．最小・最大値はそれぞれ整除順序の下限・上限の定義に合致する．\\proofend",
+      "full_tex": "\\st{命題}{付値による整除判定} UFD $R$ の非零元 $a,b$ について考える． UFDで各既約元の同伴類の代表 $p$ を固定し，非零元 $a$ の因数分解における $p$ の指数を $v_p(a)$ とする．$a\\mid b$ は全ての $p$ について $v_p(a)\\le v_p(b)$ と同値．$\\gcd(a,b)$ と $\\operatorname{lcm}(a,b)$ の指数はそれぞれ最小値，最大値である．\n\\proofhead 積に対して指数が加法的になるのは一意分解による．指数の差が全て非負であれば有限積から商を作れる．最小・最大値はそれぞれ整除順序の下限・上限の定義に合致する．\\proofend",
       "source": {
         "path": "lectures/RING/preview/07.tex",
-        "blob_sha": "c01b8aa2cb8c71918747660bdeb596d3ac460698",
+        "blob_sha": "c461dff81deb6eaa23776f57905c860d3aee33d6",
         "first_line": 9,
         "last_line": 10
       },
@@ -2514,7 +2514,7 @@
       "full_tex": "\\st{例題}{一意分解が成立しない整域} $R=\\Z[\\sqrt{-5}]$ はUFDでない．\n\\solutionhead $N(a+b\\sqrt{-5})=a^2+5b^2$ は乗法的である．単元は $N=1$ の元 $\\pm1$．$N=2,3$ の元は存在しない．$2,3,1\\pm\\sqrt{-5}$ のノルムは $4,9,6,6$ なので，非単元二元への分解があればノルムの因子として $2$ 又は $3$ が必要になり矛盾する．従って全て既約である．しかし\n\\[6=2\\cdot3=(1+\\sqrt{-5})(1-\\sqrt{-5})\\]\nは互いに同伴でない因子を含む異なる分解である．また $2$ は右辺の積を割るが各因子を割らず，既約と素の違いが現れる．",
       "source": {
         "path": "lectures/RING/preview/07.tex",
-        "blob_sha": "c01b8aa2cb8c71918747660bdeb596d3ac460698",
+        "blob_sha": "c461dff81deb6eaa23776f57905c860d3aee33d6",
         "first_line": 11,
         "last_line": 14
       },
@@ -2537,7 +2537,7 @@
       "full_tex": "\\st{例題}{整数の平方和} $p$ を奇素数とし，$t^2\\equiv-1\\pmod p$ を満たす整数 $t$ があるとする．$p=a^2+b^2$ と書けることを示せ．\n\\solutionhead $\\Z[i]$ はPID，従ってUFD．$p\\mid(t+i)(t-i)$ だが $p$ はどちらも割らない．よって $p$ は素元でなく既約でない．$p=zw$ と非単元に分解すると $N(z)N(w)=p^2$ で，両方 $1$ より大きい整数だから $N(z)=p$ である．",
       "source": {
         "path": "lectures/RING/preview/07.tex",
-        "blob_sha": "c01b8aa2cb8c71918747660bdeb596d3ac460698",
+        "blob_sha": "c461dff81deb6eaa23776f57905c860d3aee33d6",
         "first_line": 15,
         "last_line": 16
       },
@@ -2555,12 +2555,12 @@
       "environment": "st",
       "title": "素元の冪と剰余",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "UFDの素元 $p$ と $n\\ge1$ に対して $p^n\\mid a$ と $v_p(a)\\ge n$ は非零元 $a$ について同値である．$a$ が $p$ で割れず，かつ $R$ がPIDであれば $a$ は $R/(p^n)$ で単元である．\n",
+      "statement_tex": "UFD $R$ をとる． UFDの素元 $p$ と $n\\ge1$ に対して $p^n\\mid a$ と $v_p(a)\\ge n$ は非零元 $a$ について同値である．$a$ が $p$ で割れず，かつ $R$ がPIDであれば $a$ は $R/(p^n)$ で単元である．\n",
       "proof_or_solution_tex": "前半は指数の判定．後半は $a,p^n$ が共通既約因子を持たないから最大公約元が単元であり，Bézout等式 $ua+vp^n=1$ を剰余に移す．\\proofend",
-      "full_tex": "\\st{命題}{素元の冪と剰余} UFDの素元 $p$ と $n\\ge1$ に対して $p^n\\mid a$ と $v_p(a)\\ge n$ は非零元 $a$ について同値である．$a$ が $p$ で割れず，かつ $R$ がPIDであれば $a$ は $R/(p^n)$ で単元である．\n\\proofhead 前半は指数の判定．後半は $a,p^n$ が共通既約因子を持たないから最大公約元が単元であり，Bézout等式 $ua+vp^n=1$ を剰余に移す．\\proofend",
+      "full_tex": "\\st{命題}{素元の冪と剰余} UFD $R$ をとる． UFDの素元 $p$ と $n\\ge1$ に対して $p^n\\mid a$ と $v_p(a)\\ge n$ は非零元 $a$ について同値である．$a$ が $p$ で割れず，かつ $R$ がPIDであれば $a$ は $R/(p^n)$ で単元である．\n\\proofhead 前半は指数の判定．後半は $a,p^n$ が共通既約因子を持たないから最大公約元が単元であり，Bézout等式 $ua+vp^n=1$ を剰余に移す．\\proofend",
       "source": {
         "path": "lectures/RING/preview/07.tex",
-        "blob_sha": "c01b8aa2cb8c71918747660bdeb596d3ac460698",
+        "blob_sha": "c461dff81deb6eaa23776f57905c860d3aee33d6",
         "first_line": 17,
         "last_line": 18
       },
@@ -2583,7 +2583,7 @@
       "full_tex": "\\st{例題}{非単元を検出するノルム} $3$ が $\\Z[i]$ で素元であることを示し，$5$ の既約分解と比較せよ．\n\\solutionhead $3$ が非単元二元の積ならノルム9の因数分解により両者のノルムは3である．$a^2+b^2=3$ に整数解はないので $3$ は既約，UFDなので素元である．他方 $5=(2+i)(2-i)$ で両因子のノルムは5，従って両方既約．同伴でないことは $\\pm1,\\pm i$ を掛けて確認できる．同じ整数の素数でも環を変えると分解の仕方が異なる．",
       "source": {
         "path": "lectures/RING/preview/07.tex",
-        "blob_sha": "c01b8aa2cb8c71918747660bdeb596d3ac460698",
+        "blob_sha": "c461dff81deb6eaa23776f57905c860d3aee33d6",
         "first_line": 19,
         "last_line": 20
       },
@@ -2606,7 +2606,7 @@
       "full_tex": "\\st{例題}{同伴類の順序} UFDで固定した非零元 $a$ の約元の同伴類全体は有限である．$a=u\\prod_{i=1}^r p_i^{e_i}$ ならその個数は $\\prod_{i=1}^r(e_i+1)$ となる．\n\\solutionhead 約元の指数は各 $i$ について $0\\le f_i\\le e_i$ であり，他の素元は出現しない．逆にこの条件の指数族は約元を一意に（同伴を除いて）与える．従って積の原理による個数であり，整除順序は各指数の成分ごとの大小に一致する．例えば $\\Z[i]$ における $5^2$ の約元は同伴を除いて $3^2=9$ 個である．",
       "source": {
         "path": "lectures/RING/preview/07.tex",
-        "blob_sha": "c01b8aa2cb8c71918747660bdeb596d3ac460698",
+        "blob_sha": "c461dff81deb6eaa23776f57905c860d3aee33d6",
         "first_line": 21,
         "last_line": 22
       },
@@ -2629,7 +2629,7 @@
       "full_tex": "\\st{定理}{Fermatの二平方和定理（素数の場合）} 奇素数 $p$ は $p\\equiv1\\pmod4$ のとき，かつそのときに限り二つの整数の平方和で表される．\n\\proofhead 整数の平方は $4$ を法として $0,1$ のいずれかなので，平方和が奇素数なら $1\\pmod4$ である．逆に $p\\equiv1\\pmod4$ とする．体 $\\Z/p\\Z$ の非零元の積を逆元同士で組にすると，自分自身が逆元である元は $x^2=1$，すなわち $1,-1$ のみだから\n\\[(p-1)!\\equiv-1\\pmod p.\\]\nここで $h=(p-1)/2$ とおくと後半の $h$ 個の元は $-1,\\ldots,-h$ であり，$(p-1)!\\equiv(-1)^h(h!)^2\\pmod p$．仮定から $h$ は偶数なので $(h!)^2\\equiv-1\\pmod p$．先の平方和の例題に $t=h!$ を用いれば結論を得る．この証明では二平方和を探すことを $\\Z[i]$ での既約性の問題に変換した．\\proofend",
       "source": {
         "path": "lectures/RING/preview/07.tex",
-        "blob_sha": "c01b8aa2cb8c71918747660bdeb596d3ac460698",
+        "blob_sha": "c461dff81deb6eaa23776f57905c860d3aee33d6",
         "first_line": 23,
         "last_line": 26
       },
@@ -2652,7 +2652,7 @@
       "full_tex": "\\st{問}{整除の指数} UFDの非零元 $a,b$ について $(a)\\cap(b)=(\\operatorname{lcm}(a,b))$ を示せ．$(a,b)$ が最大公約元の生成イデアルに等しいとは限らない理由を次回以降の例と関連づけよ．",
       "source": {
         "path": "lectures/RING/preview/07.tex",
-        "blob_sha": "c01b8aa2cb8c71918747660bdeb596d3ac460698",
+        "blob_sha": "c461dff81deb6eaa23776f57905c860d3aee33d6",
         "first_line": 27,
         "last_line": 27
       },
@@ -2675,7 +2675,7 @@
       "full_tex": "\\st{問}{既約と極大} 整域の非零主イデアル $(p)$ が極大なら $p$ は既約であることを示せ．",
       "source": {
         "path": "lectures/RING/preview/07.tex",
-        "blob_sha": "c01b8aa2cb8c71918747660bdeb596d3ac460698",
+        "blob_sha": "c461dff81deb6eaa23776f57905c860d3aee33d6",
         "first_line": 28,
         "last_line": 28
       },
@@ -2698,7 +2698,7 @@
       "full_tex": "\\st{問}{Euclidの補題} UFDで $a,b$ が共通の既約因子をもたず $a\\mid bc$ なら $a\\mid c$ を示せ．",
       "source": {
         "path": "lectures/RING/preview/07.tex",
-        "blob_sha": "c01b8aa2cb8c71918747660bdeb596d3ac460698",
+        "blob_sha": "c461dff81deb6eaa23776f57905c860d3aee33d6",
         "first_line": 29,
         "last_line": 29
       },
@@ -6425,5 +6425,67 @@
     "artifact_id": 16520967859,
     "notes": "取得したPDFの実測・全頁縮小目視・フォント全埋込・付属ログの未解決参照・欠字・Overfull/Underfullなしを確認。独立数学査読・Lean全対象検証・先行参照意味照合は未完了。"
   },
-  "source_path": "lectures/RING/preview/main.tex"
+  "source_path": "lectures/RING/preview/main.tex",
+  "notation_revision": {
+    "date": "2026-12-14",
+    "scope": "第1〜7回の選択した主張の記号明示。数学的再査読・証明精査未実施。",
+    "edited_ids": [
+      "RING-D-1.1",
+      "RING-P-1.2",
+      "RING-D-1.3",
+      "RING-P-1.4",
+      "RING-D-1.5",
+      "RING-P-1.6",
+      "RING-T-1.7",
+      "RING-D-1.10",
+      "RING-P-1.11",
+      "RING-P-1.12",
+      "RING-D-2.1",
+      "RING-D-2.2",
+      "RING-P-2.3",
+      "RING-T-2.4",
+      "RING-T-2.5",
+      "RING-T-2.6",
+      "RING-D-3.1",
+      "RING-P-3.2",
+      "RING-T-3.3",
+      "RING-T-3.4",
+      "RING-T-3.6",
+      "RING-P-3.8",
+      "RING-T-3.9",
+      "RING-D-4.1",
+      "RING-T-4.2",
+      "RING-T-4.4",
+      "RING-P-4.6",
+      "RING-D-4.10",
+      "RING-T-4.11",
+      "RING-P-4.15",
+      "RING-D-5.1",
+      "RING-P-5.2",
+      "RING-D-5.3",
+      "RING-P-5.4",
+      "RING-T-5.6",
+      "RING-D-6.1",
+      "RING-D-6.4",
+      "RING-T-6.5",
+      "RING-P-6.6",
+      "RING-T-6.7",
+      "RING-P-6.11",
+      "RING-P-7.2",
+      "RING-T-7.3",
+      "RING-P-7.4",
+      "RING-P-7.7"
+    ],
+    "skipped": [],
+    "commits": [
+      "366a4e34d31e121ad81947ce0c08e868912e5092",
+      "bd3c4a368bba581f35074c5258f38c14812676ed",
+      "16f6acd174f50b972992b3f2de2a44bcf5aac337",
+      "f6a09699dc30e6429ad04c45154b78f2373f59a8",
+      "a27609b079597ca6607ce5aefe174bd6537fe314",
+      "d442d898d5ecf2f1a41ca0e2225cf1594d3835ce",
+      "3a5401a98602962174f9e21f4e63b4ac455fe547"
+    ],
+    "proof_edited_ids": []
+  }
 }
