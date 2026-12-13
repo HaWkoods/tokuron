@@ -45,27 +45,27 @@
     },
     {
       "path": "lectures/ANA1/10.tex",
-      "blob_sha": "dcba7d56d076b3bebc5eff2f5731d584860203d8"
+      "blob_sha": "a2413cf824776ce668c4d722bc25be17ac945efc"
     },
     {
       "path": "lectures/ANA1/11.tex",
-      "blob_sha": "bd50ce5103c66462f30d01e29aa4dfc1233f0059"
+      "blob_sha": "f04fc02c8dd106a904c946f0488c090b69fb7ecc"
     },
     {
       "path": "lectures/ANA1/12.tex",
-      "blob_sha": "eac48a78c68436657f712f035d546f3dd92befdf"
+      "blob_sha": "a146e7590c61e146486f48425d102fa02638a723"
     },
     {
       "path": "lectures/ANA1/13.tex",
-      "blob_sha": "9347acaee1659bdc0078926410560433df4b3245"
+      "blob_sha": "d90f95e800be6cfd43e2dcec4f287a76ab12853a"
     },
     {
       "path": "lectures/ANA1/14.tex",
-      "blob_sha": "882114413fe7e1b1413cceeb8b81c6f53c884766"
+      "blob_sha": "a39bb10983d26c6d09375d72f8e66230cbab08cd"
     },
     {
       "path": "lectures/ANA1/15.tex",
-      "blob_sha": "38579b013fd20b4464bed2ae876d63dcc88bb1d6"
+      "blob_sha": "920a6e4d72fea36c3c18c48d9a3a4c7d79b86acf"
     }
   ],
   "numbering": "lecture.shared_statement_counter",
@@ -366,7 +366,7 @@
       "number": 10,
       "title": "複素微分の基礎",
       "source_path": "lectures/ANA1/10.tex",
-      "source_blob_sha": "dcba7d56d076b3bebc5eff2f5731d584860203d8",
+      "source_blob_sha": "a2413cf824776ce668c4d722bc25be17ac945efc",
       "first_line": 1,
       "knowledge_ids": [
         "ANA1-D-10.1",
@@ -396,7 +396,7 @@
       "number": 11,
       "title": "有界線形写像",
       "source_path": "lectures/ANA1/11.tex",
-      "source_blob_sha": "bd50ce5103c66462f30d01e29aa4dfc1233f0059",
+      "source_blob_sha": "f04fc02c8dd106a904c946f0488c090b69fb7ecc",
       "first_line": 1,
       "knowledge_ids": [
         "ANA1-T-11.1",
@@ -424,7 +424,7 @@
       "number": 12,
       "title": "Fourier係数と直交性",
       "source_path": "lectures/ANA1/12.tex",
-      "source_blob_sha": "eac48a78c68436657f712f035d546f3dd92befdf",
+      "source_blob_sha": "a146e7590c61e146486f48425d102fa02638a723",
       "first_line": 1,
       "knowledge_ids": [
         "ANA1-D-12.1",
@@ -454,7 +454,7 @@
       "number": 13,
       "title": "Fourier部分和とDirichlet核",
       "source_path": "lectures/ANA1/13.tex",
-      "source_blob_sha": "9347acaee1659bdc0078926410560433df4b3245",
+      "source_blob_sha": "d90f95e800be6cfd43e2dcec4f287a76ab12853a",
       "first_line": 1,
       "knowledge_ids": [
         "ANA1-D-13.1",
@@ -482,7 +482,7 @@
       "number": 14,
       "title": "Fejérの定理と三角多項式近似",
       "source_path": "lectures/ANA1/14.tex",
-      "source_blob_sha": "882114413fe7e1b1413cceeb8b81c6f53c884766",
+      "source_blob_sha": "a39bb10983d26c6d09375d72f8e66230cbab08cd",
       "first_line": 1,
       "knowledge_ids": [
         "ANA1-D-14.1",
@@ -507,7 +507,7 @@
       "number": 15,
       "title": "平均二乗収束とFourier級数の応用",
       "source_path": "lectures/ANA1/15.tex",
-      "source_blob_sha": "38579b013fd20b4464bed2ae876d63dcc88bb1d6",
+      "source_blob_sha": "920a6e4d72fea36c3c18c48d9a3a4c7d79b86acf",
       "first_line": 1,
       "knowledge_ids": [
         "ANA1-T-15.1",
@@ -3102,13 +3102,13 @@
       "title": "複素微分可能性",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "開集合 $U\\subset\\C$ 上の関数 $f:U\\to\\C$ に対し\n\\[\nf'(z)=\\lim_{h\\to0,\\,h\\ne0}\\frac{f(z+h)-f(z)}{h}\n\\]\nが複素数として存在するとき $z$ で複素微分可能という．全点で複素微分可能な関数を正則という．",
+      "statement_tex": "開集合 $U\\subset\\C$ 上の関数 $f:U\\to\\C$ と点 $z\\in U$ に対し\n\\[\nf'(z)=\\lim_{h\\to0,\\,h\\ne0}\\frac{f(z+h)-f(z)}{h}\n\\]\nが複素数として存在するとき $z$ で複素微分可能という．全点で複素微分可能な関数を正則という．",
       "tex_labels": [
         "complexdiff"
       ],
       "source": {
         "path": "lectures/ANA1/10.tex",
-        "blob_sha": "dcba7d56d076b3bebc5eff2f5731d584860203d8",
+        "blob_sha": "a2413cf824776ce668c4d722bc25be17ac945efc",
         "first_line": 3,
         "last_line": 9
       },
@@ -3126,14 +3126,14 @@
       "title": "複素微分と実全微分",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$f=u+iv$ を $\\R^2$ から $\\R^2$ への写像とみなす．$z=x+iy$ で複素微分可能であることと，実全微分が存在して複素線形であることは同値である．このとき\n\\[\nu_x=v_y,\\qquad u_y=-v_x,\\qquad f'(z)=u_x+iv_x.\n\\]\n逆に $u,v$ が $C^1$ 級でこの二つの等式（Cauchy--Riemann方程式）を満たすなら $f$ は正則である．",
+      "statement_tex": "開集合 $U\\subset\\C$ 上の関数 $f:U\\to\\C$ の実部・虚部を $u,v:U\\to\\R$ とし，$f=u+iv$ を $\\R^2$ の開集合 $U$ から $\\R^2$ への写像とみなす．$z=x+iy$ で複素微分可能であることと，実全微分が存在して複素線形であることは同値である．このとき\n\\[\nu_x=v_y,\\qquad u_y=-v_x,\\qquad f'(z)=u_x+iv_x.\n\\]\n逆に $u,v$ が $C^1$ 級でこの二つの等式（Cauchy--Riemann方程式）を満たすなら $f$ は正則である．",
       "proof_or_solution_tex": "複素微分が $A$ なら $f(z+h)-f(z)=Ah+r(h)$，$|r(h)|/|h|\\to0$ である．$h\\mapsto Ah$ は実線形であるから実全微分の定義（微分積分学 II：全微分）を満たす．逆に全微分が複素線形なら $A=Df(z)(1)$ として $Df(z)(h)=Ah$ なので差商の極限が存在する．\n$A=p+iq$ による乗法の実行列は\n\\[\n\\begin{pmatrix}p&-q\\\\q&p\\end{pmatrix}.\n\\]\nこれと実全微分のJacobi行列（微分積分学 II：全微分の行列表示）を比較して方程式を得る．$C^1$ 級の場合は実全微分が存在する（微分積分学 II：$C^1$ 級写像の微分可能性）から，方程式を満たせばこの形の行列となり十分性が従う．",
       "tex_labels": [
         "crlinear"
       ],
       "source": {
         "path": "lectures/ANA1/10.tex",
-        "blob_sha": "dcba7d56d076b3bebc5eff2f5731d584860203d8",
+        "blob_sha": "a2413cf824776ce668c4d722bc25be17ac945efc",
         "first_line": 10,
         "last_line": 16,
         "evidence_last_line": 24
@@ -3157,7 +3157,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/10.tex",
-        "blob_sha": "dcba7d56d076b3bebc5eff2f5731d584860203d8",
+        "blob_sha": "a2413cf824776ce668c4d722bc25be17ac945efc",
         "first_line": 25,
         "last_line": 27,
         "evidence_last_line": 36
@@ -3187,7 +3187,7 @@
       ],
       "source": {
         "path": "lectures/ANA1/10.tex",
-        "blob_sha": "dcba7d56d076b3bebc5eff2f5731d584860203d8",
+        "blob_sha": "a2413cf824776ce668c4d722bc25be17ac945efc",
         "first_line": 37,
         "last_line": 40,
         "evidence_last_line": 50
@@ -3215,7 +3215,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/10.tex",
-        "blob_sha": "dcba7d56d076b3bebc5eff2f5731d584860203d8",
+        "blob_sha": "a2413cf824776ce668c4d722bc25be17ac945efc",
         "first_line": 51,
         "last_line": 53,
         "evidence_last_line": 56
@@ -3243,7 +3243,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/10.tex",
-        "blob_sha": "dcba7d56d076b3bebc5eff2f5731d584860203d8",
+        "blob_sha": "a2413cf824776ce668c4d722bc25be17ac945efc",
         "first_line": 57,
         "last_line": 59,
         "evidence_last_line": 62
@@ -3262,12 +3262,12 @@
       "title": "複素微分と方向に依存しない拡大率",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$f$ が $z$ で複素微分可能で $f'(z)\\ne0$ なら，その実全微分は可逆で，任意の $v,w\\in\\C$ について\n\\[\n|Df(z)v|=|f'(z)|\\,|v|,\\qquad\n\\ip{Df(z)v}{Df(z)w}_{\\R^2}\n=|f'(z)|^2\\ip vw_{\\R^2}.\n\\]",
+      "statement_tex": "開集合 $U\\subset\\C$ 上の関数 $f:U\\to\\C$ が点 $z\\in U$ で複素微分可能で $f'(z)\\ne0$ なら，その実全微分は可逆で，任意の $v,w\\in\\C$ について\n\\[\n|Df(z)v|=|f'(z)|\\,|v|,\\qquad\n\\ip{Df(z)v}{Df(z)w}_{\\R^2}\n=|f'(z)|^2\\ip vw_{\\R^2}.\n\\]",
       "proof_or_solution_tex": "命題\\ref{crlinear}より $Df(z)v=f'(z)v$．複素数の積の絶対値から第一の等式を得る．実Euclid内積は $\\operatorname{Re}(v\\bar w)$ なので第二の等式も従う．$f'(z)\\ne0$ なら複素数の逆元が存在し，全微分は可逆である．このことは一次近似が方向に依存しない拡大と回転であることを表す．",
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/10.tex",
-        "blob_sha": "dcba7d56d076b3bebc5eff2f5731d584860203d8",
+        "blob_sha": "a2413cf824776ce668c4d722bc25be17ac945efc",
         "first_line": 63,
         "last_line": 70,
         "evidence_last_line": 73
@@ -3290,12 +3290,12 @@
       "title": "局所逆写像の複素微分",
       "title_origin": "source",
       "status": "solution_in_text",
-      "statement_tex": "$U$ 上の正則関数 $f$ が実 $C^1$ 級で $f'(a)\\ne0$ とする．$a$ の近傍で正則な局所逆写像が存在することを示せ．",
+      "statement_tex": "開集合 $U\\subset\\C$ 上の正則関数 $f:U\\to\\C$ が実 $C^1$ 級で 点 $a\\in U$ で $f'(a)\\ne0$ とする．$a$ の近傍で正則な局所逆写像が存在することを示せ．",
       "proof_or_solution_tex": "$f$ の実全微分は可逆である．微分積分学 II の逆関数定理を $\\R^2$ の写像として適用すれば，$a$ と $f(a)$ の開近傍間に $C^1$ 級局所逆 $g$ が存在する．さらに $Dg(y)=(Df(g(y)))^{-1}$．複素線形写像の逆は複素線形であるから，命題\\ref{crlinear}より $g$ は正則であり\n\\[\ng'(y)=1/f'(g(y)).\n\\]\n例えば $f(z)=z^2$ は $a\\ne0$ で $f'(a)=2a\\ne0$ だから，$a^2$ の十分小さな近傍上で値が $a$ に近い平方根を正則関数として選べる．一方大域的に一価の平方根を選べるかは別の問題である．",
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/10.tex",
-        "blob_sha": "dcba7d56d076b3bebc5eff2f5731d584860203d8",
+        "blob_sha": "a2413cf824776ce668c4d722bc25be17ac945efc",
         "first_line": 74,
         "last_line": 76,
         "evidence_last_line": 83
@@ -3322,7 +3322,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/10.tex",
-        "blob_sha": "dcba7d56d076b3bebc5eff2f5731d584860203d8",
+        "blob_sha": "a2413cf824776ce668c4d722bc25be17ac945efc",
         "first_line": 84,
         "last_line": 86
       },
@@ -3340,11 +3340,11 @@
       "title": "調和関数",
       "title_origin": "source",
       "status": "unsolved_exercise",
-      "statement_tex": "$u,v$ が $C^2$ 級で $u+iv$ が正則なら $u_{xx}+u_{yy}=v_{xx}+v_{yy}=0$ を示せ（微分積分学 II：混合偏導関数の交換）．",
+      "statement_tex": "開集合 $U\\subset\\R^2$ 上の実数値関数 $u,v:U\\to\\R$ が $C^2$ 級で $u+iv$ が正則なら $u_{xx}+u_{yy}=v_{xx}+v_{yy}=0$ を示せ（微分積分学 II：混合偏導関数の交換）．",
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/10.tex",
-        "blob_sha": "dcba7d56d076b3bebc5eff2f5731d584860203d8",
+        "blob_sha": "a2413cf824776ce668c4d722bc25be17ac945efc",
         "first_line": 87,
         "last_line": 89
       },
@@ -3369,7 +3369,7 @@
       ],
       "source": {
         "path": "lectures/ANA1/11.tex",
-        "blob_sha": "bd50ce5103c66462f30d01e29aa4dfc1233f0059",
+        "blob_sha": "f04fc02c8dd106a904c946f0488c090b69fb7ecc",
         "first_line": 3,
         "last_line": 10,
         "evidence_last_line": 15
@@ -3388,13 +3388,13 @@
       "title": "作用素ノルム",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "上の同値条件を満たす線形写像を有界線形写像という．その全体を $\\mathcal L(X,Y)$ と書き，\n\\[\n\\norm T=\\sup_{\\norm{x}\\le1}\\norm{Tx}\n\\]\nを作用素ノルムと呼ぶ．",
+      "statement_tex": "ノルム空間 $X,Y$ の間の線形写像 $T:X\\to Y$ で，前定理の同値条件を満たすものを有界線形写像という．その全体を $\\mathcal L(X,Y)$ と書き，\n\\[\n\\norm T=\\sup_{\\norm{x}\\le1}\\norm{Tx}\n\\]\nを作用素ノルムと呼ぶ．",
       "tex_labels": [
         "opnorm"
       ],
       "source": {
         "path": "lectures/ANA1/11.tex",
-        "blob_sha": "bd50ce5103c66462f30d01e29aa4dfc1233f0059",
+        "blob_sha": "f04fc02c8dd106a904c946f0488c090b69fb7ecc",
         "first_line": 16,
         "last_line": 22
       },
@@ -3412,14 +3412,14 @@
       "title": "作用素ノルムの基本性質",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$\\mathcal L(X,Y)$ は作用素ノルムについてノルム空間であり，\n$\\norm{Tx}\\le\\norm T\\norm x$，$\\norm{ST}\\le\\norm S\\norm T$ （合成が定義されるとき）である．",
+      "statement_tex": "ノルム空間 $X,Y,Z$ と有界線形写像 $T:X\\to Y,S:Y\\to Z$，$x\\in X$ について，$\\mathcal L(X,Y)$ は作用素ノルムについてノルム空間であり，\n$\\norm{Tx}\\le\\norm T\\norm x$，$\\norm{ST}\\le\\norm S\\norm T$ （合成が定義されるとき）である．",
       "proof_or_solution_tex": "$x\\ne0$ を $\\norm x$ で規格化すれば最初の評価が従う．定理\\ref{boundedoperator}により単位球上の値は有界であり，作用素ノルムは有限である．二つの有界線形写像の和とスカラー倍も有界である．三角不等式・斉次性は単位球上で各点の評価をとればよい．$\\norm T=0$ なら $Tx=0$ が全点で成立する．\n$\\norm{STx}\\le\\norm S\\norm{Tx}\\le\\norm S\\norm T\\norm x$ であるから合成の評価を得る．",
       "tex_labels": [
         "opproperties"
       ],
       "source": {
         "path": "lectures/ANA1/11.tex",
-        "blob_sha": "bd50ce5103c66462f30d01e29aa4dfc1233f0059",
+        "blob_sha": "f04fc02c8dd106a904c946f0488c090b69fb7ecc",
         "first_line": 23,
         "last_line": 26,
         "evidence_last_line": 30
@@ -3442,14 +3442,14 @@
       "title": "作用素空間の完備性",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$Y$ がBanach空間なら $\\mathcal L(X,Y)$ はBanach空間である．",
+      "statement_tex": "ノルム空間 $X$ とBanach空間 $Y$ に対して $\\mathcal L(X,Y)$ はBanach空間である．",
       "proof_or_solution_tex": "作用素ノルムでのCauchy列 $(T_n)$ に対して任意の $x$ で\n$\\norm{T_nx-T_mx}\\le\\norm{T_n-T_m}\\norm x$．従って $Tx=\\lim_nT_nx$ が存在する．命題\\ref{normops}により $T$ は線形である．\n$\\varepsilon>0$ に対し $m,n\\ge N$ で $\\norm{T_n-T_m}<\\varepsilon$ とする．固定した $n,x$ で $m\\to\\infty$ とすれば\n$\\norm{T_nx-Tx}\\le\\varepsilon\\norm x$．従って $\\norm{Tx}\\le(\\norm{T_N}+\\varepsilon)\\norm x$ となり $T$ は有界である．単位球で上限をとれば $\\norm{T_n-T}\\le\\varepsilon$ を得る．",
       "tex_labels": [
         "opcomplete"
       ],
       "source": {
         "path": "lectures/ANA1/11.tex",
-        "blob_sha": "bd50ce5103c66462f30d01e29aa4dfc1233f0059",
+        "blob_sha": "f04fc02c8dd106a904c946f0488c090b69fb7ecc",
         "first_line": 31,
         "last_line": 33,
         "evidence_last_line": 39
@@ -3472,14 +3472,14 @@
       "title": "Neumann級数",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "Banach空間 $X$ 上の有界線形作用素 $A$ が $\\norm A<1$ を満たすなら，$I-A$ は有界な逆写像をもち，\n\\[\n(I-A)^{-1}=\\sum_{n=0}^\\infty A^n,\\qquad\n\\norm{(I-A)^{-1}}\\le\\frac1{1-\\norm A}.\n\\]",
+      "statement_tex": "Banach空間 $X$ 上の有界線形作用素 $A:X\\to X$ が $\\norm A<1$ を満たすなら，$I-A$ は有界な逆写像をもち，\n\\[\n(I-A)^{-1}=\\sum_{n=0}^\\infty A^n,\\qquad\n\\norm{(I-A)^{-1}}\\le\\frac1{1-\\norm A}.\n\\]",
       "proof_or_solution_tex": "命題\\ref{opproperties}より $\\norm{A^n}\\le\\norm{A}^{\\,n}$である．定理\\ref{opcomplete}と定理\\ref{normseries}により級数は作用素ノルムで収束し，和を $B$ とする．\n有限和 $B_N=\\sum_{n=0}^N A^n$ について $(I-A)B_N=B_N(I-A)=I-A^{N+1}$．作用素ノルムの合成評価より極限をとって $(I-A)B=B(I-A)=I$．最後の評価は等比級数の和から従う．",
       "tex_labels": [
         "neumann"
       ],
       "source": {
         "path": "lectures/ANA1/11.tex",
-        "blob_sha": "bd50ce5103c66462f30d01e29aa4dfc1233f0059",
+        "blob_sha": "f04fc02c8dd106a904c946f0488c090b69fb7ecc",
         "first_line": 40,
         "last_line": 46,
         "evidence_last_line": 50
@@ -3511,7 +3511,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/11.tex",
-        "blob_sha": "bd50ce5103c66462f30d01e29aa4dfc1233f0059",
+        "blob_sha": "f04fc02c8dd106a904c946f0488c090b69fb7ecc",
         "first_line": 51,
         "last_line": 53,
         "evidence_last_line": 56
@@ -3534,12 +3534,12 @@
       "title": "積分方程式の解",
       "title_origin": "source",
       "status": "solution_in_text",
-      "statement_tex": "$g\\in C([0,1],\\C)$ と $|\\lambda|<1$ について\n$f(x)-\\lambda\\int_0^x f(t)\\dd t=g(x)$ を満たす連続関数の存在と一意性を示せ．",
+      "statement_tex": "$g\\in C([0,1],\\C)$ と 複素数 $\\lambda$（$|\\lambda|<1$） について\n$f(x)-\\lambda\\int_0^x f(t)\\dd t=g(x)$ を満たす連続関数の存在と一意性を示せ．",
       "proof_or_solution_tex": "前例の $T$ に対し $\\norm{\\lambda T}=|\\lambda|<1$ だから，定理\\ref{neumann}より\n$f=\\sum_{n=0}^\\infty\\lambda^nT^ng$ が唯一の解である．有限和で打ち切った誤差は $\\norm g_\\infty|\\lambda|^{N+1}/(1-|\\lambda|)$ 以下である．これは関数の方程式がBanach空間の線形方程式になる例である．",
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/11.tex",
-        "blob_sha": "bd50ce5103c66462f30d01e29aa4dfc1233f0059",
+        "blob_sha": "f04fc02c8dd106a904c946f0488c090b69fb7ecc",
         "first_line": 57,
         "last_line": 60,
         "evidence_last_line": 64
@@ -3567,7 +3567,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/11.tex",
-        "blob_sha": "bd50ce5103c66462f30d01e29aa4dfc1233f0059",
+        "blob_sha": "f04fc02c8dd106a904c946f0488c090b69fb7ecc",
         "first_line": 65,
         "last_line": 67,
         "evidence_last_line": 75
@@ -3597,7 +3597,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/11.tex",
-        "blob_sha": "bd50ce5103c66462f30d01e29aa4dfc1233f0059",
+        "blob_sha": "f04fc02c8dd106a904c946f0488c090b69fb7ecc",
         "first_line": 76,
         "last_line": 78,
         "evidence_last_line": 82
@@ -3616,12 +3616,12 @@
       "title": "任意の係数をもつVolterra型積分方程式",
       "title_origin": "source",
       "status": "solution_in_text",
-      "statement_tex": "先の積分作用素 $T$ に対し，$\\lambda\\in\\C$ を任意として $I-\\lambda T$ の逆写像の存在を示せ．",
+      "statement_tex": "$X=C([0,1],\\C)$ 上の積分作用素 $T:X\\to X$，$(Tf)(x)=\\int_0^x f(t)\\dd t$ に対し，$\\lambda\\in\\C$ を任意として $I-\\lambda T$ の逆写像の存在を示せ．",
       "proof_or_solution_tex": "$n\\ge1$ について\n\\[\n|T^nf(x)|\\le \\frac{x^n}{n!}\\norm{f}_\\infty\n\\]\nが帰納的に従う．$n=1$ は既に示した．$n$ で成立すれば次の段階は $\\int_0^x t^n/n!\\dd t=x^{n+1}/(n+1)!$ による．\n従って $\\norm{(\\lambda T)^n}\\le|\\lambda|^n/n!$ であり，$\\sum_{n\\ge0}(\\lambda T)^n$ は作用素ノルムで絶対収束する．定理\\ref{neumann}の証明と同じ有限和の恒等式から，極限が $I-\\lambda T$ の両側逆となる．そのノルムは $e^{|\\lambda|}$ 以下である．\nこの例では $\\norm{\\lambda T}<1$ を要求する一般的なNeumann級数の十分条件よりも，個別の作用素の冪を詳しく評価する方が強い結論を得る．",
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/11.tex",
-        "blob_sha": "bd50ce5103c66462f30d01e29aa4dfc1233f0059",
+        "blob_sha": "f04fc02c8dd106a904c946f0488c090b69fb7ecc",
         "first_line": 83,
         "last_line": 85,
         "evidence_last_line": 94
@@ -3648,7 +3648,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/11.tex",
-        "blob_sha": "bd50ce5103c66462f30d01e29aa4dfc1233f0059",
+        "blob_sha": "f04fc02c8dd106a904c946f0488c090b69fb7ecc",
         "first_line": 95,
         "last_line": 97
       },
@@ -3666,11 +3666,11 @@
       "title": "逆写像の安定性",
       "title_origin": "source",
       "status": "unsolved_exercise",
-      "statement_tex": "Banach空間上で $T$ が有界な逆写像をもち，$\\norm{T^{-1}(S-T)}<1$ なら $S$ も有界な逆写像をもつことを示せ．",
+      "statement_tex": "Banach空間 $X$ 上の有界線形作用素 $S,T:X\\to X$ に対し $T$ が有界な逆写像をもち，$\\norm{T^{-1}(S-T)}<1$ なら $S$ も有界な逆写像をもつことを示せ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/11.tex",
-        "blob_sha": "bd50ce5103c66462f30d01e29aa4dfc1233f0059",
+        "blob_sha": "f04fc02c8dd106a904c946f0488c090b69fb7ecc",
         "first_line": 98,
         "last_line": 100
       },
@@ -3688,13 +3688,13 @@
       "title": "Fourier係数と部分和",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "有界Riemann可積分な $2\\pi$ 周期関数 $f$ に対し\n\\[\n\\widehat f(k)=\\frac1{2\\pi}\\int_{-\\pi}^{\\pi}f(x)e^{-ikx}\\dd x\n\\quad(k\\in\\Z),\\qquad\nS_Nf(x)=\\sum_{k=-N}^N\\widehat f(k)e^{ikx}\n\\]\nと定め，それぞれFourier係数，Fourier部分和という．",
+      "statement_tex": "有界Riemann可積分な $2\\pi$ 周期関数 $f:\\R\\to\\C$ と非負整数 $N$ に対し\n\\[\n\\widehat f(k)=\\frac1{2\\pi}\\int_{-\\pi}^{\\pi}f(x)e^{-ikx}\\dd x\n\\quad(k\\in\\Z),\\qquad\nS_Nf(x)=\\sum_{k=-N}^N\\widehat f(k)e^{ikx}\n\\]\nと定め，それぞれFourier係数，Fourier部分和という．",
       "tex_labels": [
         "fourierdef"
       ],
       "source": {
         "path": "lectures/ANA1/12.tex",
-        "blob_sha": "eac48a78c68436657f712f035d546f3dd92befdf",
+        "blob_sha": "a146e7590c61e146486f48425d102fa02638a723",
         "first_line": 4,
         "last_line": 12
       },
@@ -3719,7 +3719,7 @@
       ],
       "source": {
         "path": "lectures/ANA1/12.tex",
-        "blob_sha": "eac48a78c68436657f712f035d546f3dd92befdf",
+        "blob_sha": "a146e7590c61e146486f48425d102fa02638a723",
         "first_line": 13,
         "last_line": 20,
         "evidence_last_line": 24
@@ -3738,13 +3738,13 @@
       "title": "平均二乗ノルム",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "$f,g\\in C_{\\rm per}$ に対して\n\\[\n\\ip fg=\\frac1{2\\pi}\\int_{-\\pi}^{\\pi} f(x)\\overline{g(x)}\\dd x,\\qquad\n\\norm f_2=\\sqrt{\\ip ff}\n\\]\nと定める．有界可積分関数一般についても同じ式を用いるが，この場合 $\\norm f_2=0$ から $f=0$ が従うとは限らない．",
+      "statement_tex": "連続な複素数値 $2\\pi$ 周期関数の空間 $C_{\\rm per}$ の元 $f,g$ に対して\n\\[\n\\ip fg=\\frac1{2\\pi}\\int_{-\\pi}^{\\pi} f(x)\\overline{g(x)}\\dd x,\\qquad\n\\norm f_2=\\sqrt{\\ip ff}\n\\]\nと定める．有界可積分関数一般についても同じ式を用いるが，この場合 $\\norm f_2=0$ から $f=0$ が従うとは限らない．",
       "tex_labels": [
         "meansquare"
       ],
       "source": {
         "path": "lectures/ANA1/12.tex",
-        "blob_sha": "eac48a78c68436657f712f035d546f3dd92befdf",
+        "blob_sha": "a146e7590c61e146486f48425d102fa02638a723",
         "first_line": 25,
         "last_line": 32
       },
@@ -3762,14 +3762,14 @@
       "title": "最小二乗近似とBesselの不等式",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "有界可積分周期関数 $f$ と三角多項式 $P=\\sum_{|k|\\le N} c_ke^{ikx}$ について\n\\[\n\\begin{aligned}\n\\norm{f-P}_2^2\n&=\\norm{f-S_Nf}_2^2+\\sum_{|k|\\le N}|c_k-\\widehat f(k)|^2,\\\\\n\\norm{f-S_Nf}_2^2&=\\norm f_2^2-\\sum_{|k|\\le N}|\\widehat f(k)|^2 .\n\\end{aligned}\n\\]\n従って $S_Nf$ は平均二乗誤差を最小にする唯一の三角多項式であり，\n$\\sum_{k\\in\\Z}|\\widehat f(k)|^2\\le\\norm f_2^2$ である．",
+      "statement_tex": "有界Riemann可積分な $2\\pi$ 周期関数 $f:\\R\\to\\C$，非負整数 $N$ と三角多項式 $P=\\sum_{|k|\\le N} c_ke^{ikx}$ について\n\\[\n\\begin{aligned}\n\\norm{f-P}_2^2\n&=\\norm{f-S_Nf}_2^2+\\sum_{|k|\\le N}|c_k-\\widehat f(k)|^2,\\\\\n\\norm{f-S_Nf}_2^2&=\\norm f_2^2-\\sum_{|k|\\le N}|\\widehat f(k)|^2 .\n\\end{aligned}\n\\]\n従って $S_Nf$ は平均二乗誤差を最小にする唯一の三角多項式であり，\n$\\sum_{k\\in\\Z}|\\widehat f(k)|^2\\le\\norm f_2^2$ である．",
       "proof_or_solution_tex": "命題\\ref{orthogonal}により $e_k(x)=e^{ikx}$ は $\\ip{e_j}{e_k}=\\delta_{jk}$ を満たす．一般の可積分関数上では正定値性は不要であり，この等式と積分の線形性を用いる．\n各 $|k|\\le N$ に対し\n$\\ip{f-S_Nf}{e_k}=\\widehat f(k)-\\widehat f(k)=0$．\nゆえに $f-S_Nf$ は $S_Nf-P$ に直交する．積分の線形性から二乗を展開すると交差項が消え，\n\\[\n\\norm{f-P}_2^2=\\norm{f-S_Nf}_2^2+\\norm{S_Nf-P}_2^2.\n\\]\n右辺第2項を直交性で計算して第一の等式を得る．$P=0$ として第二の等式を得る．各項が非負なので最小は係数が全て一致する場合だけであり，部分和の非負性と有界性からBesselの不等式が従う．\nこの議論は有限次元の直交射影（線形代数学 II：直交分解）と同じ構造をもつが，一般の可積分関数については内積の正定値性を仮定せずに二乗の恒等式だけを使った．",
       "tex_labels": [
         "bessel"
       ],
       "source": {
         "path": "lectures/ANA1/12.tex",
-        "blob_sha": "eac48a78c68436657f712f035d546f3dd92befdf",
+        "blob_sha": "a146e7590c61e146486f48425d102fa02638a723",
         "first_line": 34,
         "last_line": 45,
         "evidence_last_line": 56
@@ -3792,14 +3792,14 @@
       "title": "実Fourier係数",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$f$ が実数値なら $\\widehat f(-k)=\\overline{\\widehat f(k)}$ であり，\n\\[\n\\begin{aligned}\nS_Nf(x)&=\\frac{a_0}{2}+\\sum_{k=1}^N(a_k\\cos kx+b_k\\sin kx),\\\\\na_k&=\\frac1\\pi\\int_{-\\pi}^\\pi f(x)\\cos kx\\dd x,\\\\\nb_k&=\\frac1\\pi\\int_{-\\pi}^\\pi f(x)\\sin kx\\dd x .\n\\end{aligned}\n\\]",
+      "statement_tex": "有界Riemann可積分な実数値 $2\\pi$ 周期関数 $f:\\R\\to\\R$ について $\\widehat f(-k)=\\overline{\\widehat f(k)}$ であり，\n\\[\n\\begin{aligned}\nS_Nf(x)&=\\frac{a_0}{2}+\\sum_{k=1}^N(a_k\\cos kx+b_k\\sin kx),\\\\\na_k&=\\frac1\\pi\\int_{-\\pi}^\\pi f(x)\\cos kx\\dd x,\\\\\nb_k&=\\frac1\\pi\\int_{-\\pi}^\\pi f(x)\\sin kx\\dd x .\n\\end{aligned}\n\\]",
       "proof_or_solution_tex": "Eulerの公式により $\\widehat f(k)=(a_k-ib_k)/2$．共役と積分が交換できることから $\\widehat f(-k)=\\overline{\\widehat f(k)}$．正負の項を対にして整理する．",
       "tex_labels": [
         "realcoeff"
       ],
       "source": {
         "path": "lectures/ANA1/12.tex",
-        "blob_sha": "eac48a78c68436657f712f035d546f3dd92befdf",
+        "blob_sha": "a146e7590c61e146486f48425d102fa02638a723",
         "first_line": 57,
         "last_line": 66,
         "evidence_last_line": 69
@@ -3825,7 +3825,7 @@
       ],
       "source": {
         "path": "lectures/ANA1/12.tex",
-        "blob_sha": "eac48a78c68436657f712f035d546f3dd92befdf",
+        "blob_sha": "a146e7590c61e146486f48425d102fa02638a723",
         "first_line": 70,
         "last_line": 72,
         "evidence_last_line": 81
@@ -3849,7 +3849,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/12.tex",
-        "blob_sha": "eac48a78c68436657f712f035d546f3dd92befdf",
+        "blob_sha": "a146e7590c61e146486f48425d102fa02638a723",
         "first_line": 82,
         "last_line": 84,
         "evidence_last_line": 92
@@ -3877,7 +3877,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/12.tex",
-        "blob_sha": "eac48a78c68436657f712f035d546f3dd92befdf",
+        "blob_sha": "a146e7590c61e146486f48425d102fa02638a723",
         "first_line": 93,
         "last_line": 95,
         "evidence_last_line": 107
@@ -3900,7 +3900,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/12.tex",
-        "blob_sha": "eac48a78c68436657f712f035d546f3dd92befdf",
+        "blob_sha": "a146e7590c61e146486f48425d102fa02638a723",
         "first_line": 108,
         "last_line": 110
       },
@@ -3918,11 +3918,11 @@
       "title": "係数の安定性",
       "title_origin": "source",
       "status": "unsolved_exercise",
-      "statement_tex": "有界可積分周期関数 $f,g$ について $|\\widehat f(k)-\\widehat g(k)|\\le\\norm{f-g}_\\infty$ を示せ．",
+      "statement_tex": "有界Riemann可積分な $2\\pi$ 周期関数 $f,g:\\R\\to\\C$ と整数 $k$ について $|\\widehat f(k)-\\widehat g(k)|\\le\\norm{f-g}_\\infty$ を示せ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/12.tex",
-        "blob_sha": "eac48a78c68436657f712f035d546f3dd92befdf",
+        "blob_sha": "a146e7590c61e146486f48425d102fa02638a723",
         "first_line": 111,
         "last_line": 113
       },
@@ -3940,11 +3940,11 @@
       "title": "周期畳み込み",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "有界可積分周期関数 $f,g$ について，積分が存在するとき\n$(f*g)(x)=(2\\pi)^{-1}\\int_{-\\pi}^\\pi f(x-t)g(t)\\dd t$ と定める．以下は一方が三角多項式の場合など，積分の存在が保証される場合に用いる．",
+      "statement_tex": "有界Riemann可積分な $2\\pi$ 周期関数 $f,g:\\R\\to\\C$ について，積分が存在するとき\n$(f*g)(x)=(2\\pi)^{-1}\\int_{-\\pi}^\\pi f(x-t)g(t)\\dd t$ と定める．以下は一方が三角多項式の場合など，積分の存在が保証される場合に用いる．",
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/13.tex",
-        "blob_sha": "9347acaee1659bdc0078926410560433df4b3245",
+        "blob_sha": "d90f95e800be6cfd43e2dcec4f287a76ab12853a",
         "first_line": 3,
         "last_line": 6
       },
@@ -3962,14 +3962,14 @@
       "title": "Dirichlet核",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$D_N(t)=\\sum_{k=-N}^Ne^{ikt}$ とおくと\n\\[\nS_Nf=f*D_N,\\qquad\nD_N(t)=\\frac{\\sin((N+\\tfrac12)t)}{\\sin(t/2)}\n\\quad(t\\notin2\\pi\\Z),\\qquad D_N(0)=2N+1 .\n\\]\nまた $(2\\pi)^{-1}\\int_{-\\pi}^{\\pi}D_N=1$ である．",
+      "statement_tex": "有界Riemann可積分な $2\\pi$ 周期関数 $f:\\R\\to\\C$ と非負整数 $N$ に対して $D_N(t)=\\sum_{k=-N}^Ne^{ikt}$ とおくと\n\\[\nS_Nf=f*D_N,\\qquad\nD_N(t)=\\frac{\\sin((N+\\tfrac12)t)}{\\sin(t/2)}\n\\quad(t\\notin2\\pi\\Z),\\qquad D_N(0)=2N+1 .\n\\]\nまた $(2\\pi)^{-1}\\int_{-\\pi}^{\\pi}D_N=1$ である．",
       "proof_or_solution_tex": "Fourier係数の定義と有限和の交換により\n\\[\nS_Nf(x)=\\frac1{2\\pi}\\int_{-\\pi}^\\pi f(y)D_N(x-y)\\dd y.\n\\]\n置換 $t=x-y$ と周期積分の不変性（命題\\ref{orthogonal}）で畳み込み表示を得る．\n$t\\notin2\\pi\\Z$ では有限等比和により\n$D_N(t)=e^{-iNt}(1-e^{i(2N+1)t})/(1-e^{it})$．分子と分母から半角の指数因子をくくり出しEulerの公式を適用すると正弦の比となる．積分は $k=0$ の項だけが残る．",
       "tex_labels": [
         "dirichletkernel"
       ],
       "source": {
         "path": "lectures/ANA1/13.tex",
-        "blob_sha": "9347acaee1659bdc0078926410560433df4b3245",
+        "blob_sha": "d90f95e800be6cfd43e2dcec4f287a76ab12853a",
         "first_line": 7,
         "last_line": 15,
         "evidence_last_line": 24
@@ -3999,7 +3999,7 @@
       ],
       "source": {
         "path": "lectures/ANA1/13.tex",
-        "blob_sha": "9347acaee1659bdc0078926410560433df4b3245",
+        "blob_sha": "d90f95e800be6cfd43e2dcec4f287a76ab12853a",
         "first_line": 25,
         "last_line": 31,
         "evidence_last_line": 47
@@ -4018,14 +4018,14 @@
       "title": "一点におけるFourier収束",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$f$ は有界Riemann可積分な周期関数とし，点 $x$ で左右極限 $f(x+),f(x-)$ が存在するとする．さらにある $\\delta,C>0$ が存在して $0<t<\\delta$ について\n\\[\n|f(x+t)-f(x+)|+|f(x-t)-f(x-)|\\le Ct\n\\]\nが成り立つなら，\n$\\lim_{N\\to\\infty}S_Nf(x)=(f(x+)+f(x-))/2$ である．",
+      "statement_tex": "$f:\\R\\to\\C$ は有界Riemann可積分な $2\\pi$ 周期関数とし，点 $x\\in\\R$ で左右極限 $f(x+),f(x-)$ が存在するとする．さらにある $\\delta,C>0$ が存在して $0<t<\\delta$ について\n\\[\n|f(x+t)-f(x+)|+|f(x-t)-f(x-)|\\le Ct\n\\]\nが成り立つなら，\n$\\lim_{N\\to\\infty}S_Nf(x)=(f(x+)+f(x-))/2$ である．",
       "proof_or_solution_tex": "$D_N(-t)=D_N(t)$ は和の添字を $k\\mapsto-k$ と交換すれば従う．従って $D_N$ は偶関数なので，$A=(f(x+)+f(x-))/2$ とおけば\n\\[\nS_Nf(x)-A\n=\\frac1{2\\pi}\\int_0^\\pi\n\\frac{f(x+t)+f(x-t)-2A}{\\sin(t/2)}\n\\sin((N+\\tfrac12)t)\\dd t.\n\\]\n分母は $t>0$ で零でない．$t\\downarrow0$ において $\\sin(t/2)/t\\to1/2$ であり，仮定から商は有界である．\n任意の $\\eta>0$ について $[\\eta,\\pi]$ 上では $f$ の平行移動・反転が可積分で，連続な $1/\\sin(t/2)$ との積も可積分である（微分積分学 II：積・絶対値の可積分性）．商の $t=0$ における値を例えば0と定める．0近傍の小区間の振幅を有界性で評価すると商は $[0,\\pi]$ 上でも可積分となる．実際 $[0,\\eta]$ の上下和の差は $2M\\eta$ 以下（実部・虚部の各上界 $M$）なのでDarboux条件を満たす．\n定理\\ref{rl}を正弦の指数表示に適用すれば右辺は0へ収束する．",
       "tex_labels": [
         "pointfourier"
       ],
       "source": {
         "path": "lectures/ANA1/13.tex",
-        "blob_sha": "9347acaee1659bdc0078926410560433df4b3245",
+        "blob_sha": "d90f95e800be6cfd43e2dcec4f287a76ab12853a",
         "first_line": 48,
         "last_line": 55,
         "evidence_last_line": 67
@@ -4048,12 +4048,12 @@
       "title": "微分可能な点での収束",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$f$ が点 $x$ で微分可能なら $S_Nf(x)\\to f(x)$ である．",
+      "statement_tex": "有界Riemann可積分な $2\\pi$ 周期関数 $f:\\R\\to\\C$ が点 $x\\in\\R$ で微分可能なら $S_Nf(x)\\to f(x)$ である．",
       "proof_or_solution_tex": "微分可能性から左右極限は $f(x)$ であり，差商は0近傍で有界だから定理\\ref{pointfourier}の仮定を満たす．",
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/13.tex",
-        "blob_sha": "9347acaee1659bdc0078926410560433df4b3245",
+        "blob_sha": "d90f95e800be6cfd43e2dcec4f287a76ab12853a",
         "first_line": 68,
         "last_line": 70,
         "evidence_last_line": 73
@@ -4081,7 +4081,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/13.tex",
-        "blob_sha": "9347acaee1659bdc0078926410560433df4b3245",
+        "blob_sha": "d90f95e800be6cfd43e2dcec4f287a76ab12853a",
         "first_line": 74,
         "last_line": 76,
         "evidence_last_line": 79
@@ -4106,14 +4106,14 @@
       "title": "Fourier部分和の局所化原理",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "有界可積分周期関数 $f,g$ が点 $x$ の近傍で一致するなら\n$S_Nf(x)-S_Ng(x)\\to0$ である．",
+      "statement_tex": "有界Riemann可積分な $2\\pi$ 周期関数 $f,g:\\R\\to\\C$ が点 $x\\in\\R$ の近傍で一致するなら\n$S_Nf(x)-S_Ng(x)\\to0$ である．",
       "proof_or_solution_tex": "$h=f-g$ は $x$ の近傍で0である．特に左右極限は0で，定理\\ref{pointfourier}の仮定を満たす．線形性により $S_Nf-S_Ng=S_Nh$ だから結論が従う．\nFourier係数の計算には全ての点の関数値が必要であるが，部分和の一点での収束を妨げる現象はその点の近傍に起因する．",
       "tex_labels": [
         "localization"
       ],
       "source": {
         "path": "lectures/ANA1/13.tex",
-        "blob_sha": "9347acaee1659bdc0078926410560433df4b3245",
+        "blob_sha": "d90f95e800be6cfd43e2dcec4f287a76ab12853a",
         "first_line": 80,
         "last_line": 83,
         "evidence_last_line": 87
@@ -4136,12 +4136,12 @@
       "title": "滑らかさとFourier係数の減衰",
       "title_origin": "source",
       "status": "solution_in_text",
-      "statement_tex": "$f$ が $C^1$ 級の周期関数ならば $k\\widehat f(k)\\to0$ ($|k|\\to\\infty$) を示せ．",
+      "statement_tex": "$f:\\R\\to\\C$ が $C^1$ 級の $2\\pi$ 周期関数ならば $k\\widehat f(k)\\to0$ ($|k|\\to\\infty$) を示せ．",
       "proof_or_solution_tex": "部分積分を適用すると\n\\[\n\\widehat{f'}(k)\n=\\frac1{2\\pi}[f(x)e^{-ikx}]_{-\\pi}^{\\pi}\n+\\frac{ik}{2\\pi}\\int_{-\\pi}^{\\pi}f(x)e^{-ikx}\\dd x\n=ik\\widehat f(k)\n\\]\nである．境界項は $f$ と指数関数の周期性で消える．\n$f'$ は連続だから定理\\ref{rl}を適用でき，$\\widehat{f'}(k)\\to0$ が従う．\n従って連続性だけで得られる $\\widehat f(k)\\to0$ より強い減衰が得られる．さらに高階の微分が存在すれば同じ議論を繰り返せる．",
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/13.tex",
-        "blob_sha": "9347acaee1659bdc0078926410560433df4b3245",
+        "blob_sha": "d90f95e800be6cfd43e2dcec4f287a76ab12853a",
         "first_line": 88,
         "last_line": 90,
         "evidence_last_line": 102
@@ -4168,7 +4168,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/13.tex",
-        "blob_sha": "9347acaee1659bdc0078926410560433df4b3245",
+        "blob_sha": "d90f95e800be6cfd43e2dcec4f287a76ab12853a",
         "first_line": 103,
         "last_line": 105
       },
@@ -4190,7 +4190,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/13.tex",
-        "blob_sha": "9347acaee1659bdc0078926410560433df4b3245",
+        "blob_sha": "d90f95e800be6cfd43e2dcec4f287a76ab12853a",
         "first_line": 106,
         "last_line": 108
       },
@@ -4208,13 +4208,13 @@
       "title": "Cesàro平均とFejér核",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "$\\sigma_Nf=(N+1)^{-1}\\sum_{j=0}^N S_jf$，\n$K_N=(N+1)^{-1}\\sum_{j=0}^N D_j$ とおく．",
+      "statement_tex": "有界Riemann可積分な $2\\pi$ 周期関数 $f:\\R\\to\\C$ と非負整数 $N$ に対し $\\sigma_Nf=(N+1)^{-1}\\sum_{j=0}^N S_jf$，\n$K_N=(N+1)^{-1}\\sum_{j=0}^N D_j$ とおく．",
       "tex_labels": [
         "fejerdef"
       ],
       "source": {
         "path": "lectures/ANA1/14.tex",
-        "blob_sha": "882114413fe7e1b1413cceeb8b81c6f53c884766",
+        "blob_sha": "a39bb10983d26c6d09375d72f8e66230cbab08cd",
         "first_line": 3,
         "last_line": 6
       },
@@ -4239,7 +4239,7 @@
       ],
       "source": {
         "path": "lectures/ANA1/14.tex",
-        "blob_sha": "882114413fe7e1b1413cceeb8b81c6f53c884766",
+        "blob_sha": "a39bb10983d26c6d09375d72f8e66230cbab08cd",
         "first_line": 7,
         "last_line": 18,
         "evidence_last_line": 23
@@ -4269,7 +4269,7 @@
       ],
       "source": {
         "path": "lectures/ANA1/14.tex",
-        "blob_sha": "882114413fe7e1b1413cceeb8b81c6f53c884766",
+        "blob_sha": "a39bb10983d26c6d09375d72f8e66230cbab08cd",
         "first_line": 24,
         "last_line": 26,
         "evidence_last_line": 40
@@ -4299,7 +4299,7 @@
       ],
       "source": {
         "path": "lectures/ANA1/14.tex",
-        "blob_sha": "882114413fe7e1b1413cceeb8b81c6f53c884766",
+        "blob_sha": "a39bb10983d26c6d09375d72f8e66230cbab08cd",
         "first_line": 41,
         "last_line": 43,
         "evidence_last_line": 46
@@ -4322,12 +4322,12 @@
       "title": "Lipschitz関数の近似誤差",
       "title_origin": "source",
       "status": "solution_in_text",
-      "statement_tex": "$f\\in C_{\\rm per}$ が $|f(x-t)-f(x)|\\le L|t|$ を満たすとする．Fejér平均の誤差の具体的上界を求めよ．",
+      "statement_tex": "$f\\in C_{\\rm per}$ が ある実数 $L\\ge0$ に対し全ての $x,t\\in\\R$ で $|f(x-t)-f(x)|\\le L|t|$ を満たすとする．Fejér平均の誤差の具体的上界を求めよ．",
       "proof_or_solution_tex": "$0<\\delta<\\pi$ とし，定理\\ref{fejer}の証明の前半を $L\\delta$ で評価する．\n$0\\le\\delta/2\\le\\pi/2$ では $\\sin(\\delta/2)\\ge\\delta/\\pi$（正弦の凹性または平均値の定理）だから\n\\[\n\\norm{\\sigma_Nf-f}_\\infty\\le\nL\\delta+\\frac{2\\pi^2\\norm f_\\infty}{(N+1)\\delta^2}.\n\\]\n例えば $\\delta=(N+1)^{-1/3}$ ととれば $O((N+1)^{-1/3})$ の誤差評価が得られる．これは最良の評価を主張するものではないが，核の集中から具体的な近似精度が導けることを示す．",
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/14.tex",
-        "blob_sha": "882114413fe7e1b1413cceeb8b81c6f53c884766",
+        "blob_sha": "a39bb10983d26c6d09375d72f8e66230cbab08cd",
         "first_line": 47,
         "last_line": 49,
         "evidence_last_line": 58
@@ -4350,12 +4350,12 @@
       "title": "Fejér平均の作用素としての性質",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$\\sigma_N:C_{\\rm per}\\to C_{\\rm per}$ は有界線形写像で，一様ノルムに関する作用素ノルムは1である．",
+      "statement_tex": "各非負整数 $N$ について，$\\sigma_N:C_{\\rm per}\\to C_{\\rm per}$ は有界線形写像で，一様ノルムに関する作用素ノルムは1である．",
       "proof_or_solution_tex": "Fourier係数および有限和の線形性から線形性が従う．核が非負で積分値が $2\\pi$ であるから\n\\[\n|\\sigma_Nf(x)|\\le\\frac1{2\\pi}\\int_{-\\pi}^{\\pi}|f(x-t)|K_N(t)\\dd t\n\\le\\norm f_\\infty.\n\\]\n従って作用素ノルムは1以下である．定数関数 $f=1$ に対して $\\sigma_Nf=1$ なので1以上である．",
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/14.tex",
-        "blob_sha": "882114413fe7e1b1413cceeb8b81c6f53c884766",
+        "blob_sha": "a39bb10983d26c6d09375d72f8e66230cbab08cd",
         "first_line": 59,
         "last_line": 61,
         "evidence_last_line": 69
@@ -4381,7 +4381,7 @@
       ],
       "source": {
         "path": "lectures/ANA1/14.tex",
-        "blob_sha": "882114413fe7e1b1413cceeb8b81c6f53c884766",
+        "blob_sha": "a39bb10983d26c6d09375d72f8e66230cbab08cd",
         "first_line": 70,
         "last_line": 72,
         "evidence_last_line": 84
@@ -4408,7 +4408,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/14.tex",
-        "blob_sha": "882114413fe7e1b1413cceeb8b81c6f53c884766",
+        "blob_sha": "a39bb10983d26c6d09375d72f8e66230cbab08cd",
         "first_line": 85,
         "last_line": 88
       },
@@ -4426,11 +4426,11 @@
       "title": "非負性の保存",
       "title_origin": "source",
       "status": "unsolved_exercise",
-      "statement_tex": "$f\\in C_{\\rm per}$ が実数値で $m\\le f\\le M$ なら $m\\le \\sigma_Nf\\le M$ が成立することを示せ．",
+      "statement_tex": "$f\\in C_{\\rm per}$ が実数値で 実数 $m,M$ に対し $m\\le f\\le M$ なら $m\\le \\sigma_Nf\\le M$ が成立することを示せ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/14.tex",
-        "blob_sha": "882114413fe7e1b1413cceeb8b81c6f53c884766",
+        "blob_sha": "a39bb10983d26c6d09375d72f8e66230cbab08cd",
         "first_line": 89,
         "last_line": 91
       },
@@ -4455,7 +4455,7 @@
       ],
       "source": {
         "path": "lectures/ANA1/15.tex",
-        "blob_sha": "38579b013fd20b4464bed2ae876d63dcc88bb1d6",
+        "blob_sha": "920a6e4d72fea36c3c18c48d9a3a4c7d79b86acf",
         "first_line": 3,
         "last_line": 11,
         "evidence_last_line": 18
@@ -4480,14 +4480,14 @@
       "title": "区分的連続関数への拡張",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$f$ は有界周期関数で，一周期に有限個の不連続点を除いて連続であるとする．このとき $f$ はRiemann可積分であり，定理\\ref{parseval}の二つの結論が成立する．",
+      "statement_tex": "$f:\\R\\to\\C$ は有界な $2\\pi$ 周期関数で，一周期に有限個の不連続点を除いて連続であるとする．このとき $f$ はRiemann可積分であり，定理\\ref{parseval}の二つの結論が成立する．",
       "proof_or_solution_tex": "$|f|\\le M$ とする．不連続点を含む互いに交わらない有限個の周期的開区間を取り，長さの総和を $\\eta$ 未満とする．各区間の端点を連続点に選び，区間の外では $f$ と一致，区間内では両端の関数値を線形補間した連続周期関数 $g$ を作る．すると $|g|\\le M$，$|f-g|\\le2M$ であり，\n\\[\n\\norm{f-g}_2^2\\le\\frac{4M^2\\eta}{2\\pi}.\n\\]\nここで可積分性は次のように確認できる．不連続点を覆う区間での上下和の差は実部・虚部についてそれぞれ $2M\\eta$ 以下であり，残りの有限個の閉区間では連続だからDarboux条件を満たす分割を選べる．$\\eta$ を任意に小さくできるので $f$ は可積分である．\n$\\norm{g-P}_\\infty$ を任意に小さくする三角多項式 $P$ が系\\ref{trigdense}により存在する．\n二乗評価 $|f-P|^2\\le2|f-g|^2+2|g-P|^2$ により $\\norm{f-P}_2$ は任意に小さくできる．命題\\ref{bessel}を適用して平均二乗収束と等式を得る．",
       "tex_labels": [
         "parsevalpiece"
       ],
       "source": {
         "path": "lectures/ANA1/15.tex",
-        "blob_sha": "38579b013fd20b4464bed2ae876d63dcc88bb1d6",
+        "blob_sha": "920a6e4d72fea36c3c18c48d9a3a4c7d79b86acf",
         "first_line": 19,
         "last_line": 21,
         "evidence_last_line": 30
@@ -4514,14 +4514,14 @@
       "title": "滑らかな周期関数の一様収束",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "$f$ が $C^2$ 級の $2\\pi$ 周期関数ならFourier級数は絶対かつ一様に収束し，その和は $f$ である．",
+      "statement_tex": "関数 $f:\\R\\to\\C$ が $C^2$ 級の $2\\pi$ 周期関数ならFourier級数は絶対かつ一様に収束し，その和は $f$ である．",
       "proof_or_solution_tex": "$k\\ne0$ に対し部分積分を二回行う．$f,f'$ はともに周期的なので境界項は消え，\n\\[\n\\widehat f(k)=\\frac1{ik}\\widehat {f'}(k)\n=\\frac1{(ik)^2}\\widehat {f''}(k).\n\\]\n命題\\ref{complexbound}から $|\\widehat f(k)|\\le\\norm{f''}_\\infty/k^2$．$p$ 級数の収束（微分積分学 II：$p$ 級数）とM判定法によりFourier級数は一様収束する．正負の添字を合わせた絶対値の和が有限なので，対称部分和 $S_Nf$ の一様極限 $g$ は連続周期関数である．固定した $k$ について $S_Nf(x)e^{-ikx}\\to g(x)e^{-ikx}$ は一様収束する．命題\\ref{complexbound}により積分を極限と交換でき，$N\\ge|k|$ では直交性から $\\widehat{S_Nf}(k)=\\widehat f(k)$ であるから $\\widehat g(k)=\\widehat f(k)$．系\\ref{trigdense}による係数の一意性で $g=f$ である．",
       "tex_labels": [
         "smoothfourier"
       ],
       "source": {
         "path": "lectures/ANA1/15.tex",
-        "blob_sha": "38579b013fd20b4464bed2ae876d63dcc88bb1d6",
+        "blob_sha": "920a6e4d72fea36c3c18c48d9a3a4c7d79b86acf",
         "first_line": 31,
         "last_line": 33,
         "evidence_last_line": 41
@@ -4551,7 +4551,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/15.tex",
-        "blob_sha": "38579b013fd20b4464bed2ae876d63dcc88bb1d6",
+        "blob_sha": "920a6e4d72fea36c3c18c48d9a3a4c7d79b86acf",
         "first_line": 42,
         "last_line": 44,
         "evidence_last_line": 51
@@ -4581,7 +4581,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/15.tex",
-        "blob_sha": "38579b013fd20b4464bed2ae876d63dcc88bb1d6",
+        "blob_sha": "920a6e4d72fea36c3c18c48d9a3a4c7d79b86acf",
         "first_line": 52,
         "last_line": 54,
         "evidence_last_line": 60
@@ -4605,7 +4605,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/15.tex",
-        "blob_sha": "38579b013fd20b4464bed2ae876d63dcc88bb1d6",
+        "blob_sha": "920a6e4d72fea36c3c18c48d9a3a4c7d79b86acf",
         "first_line": 61,
         "last_line": 63,
         "evidence_last_line": 67
@@ -4633,7 +4633,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/15.tex",
-        "blob_sha": "38579b013fd20b4464bed2ae876d63dcc88bb1d6",
+        "blob_sha": "920a6e4d72fea36c3c18c48d9a3a4c7d79b86acf",
         "first_line": 68,
         "last_line": 70,
         "evidence_last_line": 81
@@ -4656,7 +4656,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/15.tex",
-        "blob_sha": "38579b013fd20b4464bed2ae876d63dcc88bb1d6",
+        "blob_sha": "920a6e4d72fea36c3c18c48d9a3a4c7d79b86acf",
         "first_line": 82,
         "last_line": 84
       },
@@ -4674,11 +4674,11 @@
       "title": "微分と係数",
       "title_origin": "source",
       "status": "unsolved_exercise",
-      "statement_tex": "$C^1$ 級周期関数に対して $\\widehat{f'}(k)=ik\\widehat f(k)$ を示し，Parseval等式から $\\sum_{k\\in\\Z}k^2|\\widehat f(k)|^2$ を積分で表せ．",
+      "statement_tex": "$C^1$ 級の $2\\pi$ 周期関数 $f:\\R\\to\\C$ と整数 $k$ に対して $\\widehat{f'}(k)=ik\\widehat f(k)$ を示し，Parseval等式から $\\sum_{k\\in\\Z}k^2|\\widehat f(k)|^2$ を積分で表せ．",
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/15.tex",
-        "blob_sha": "38579b013fd20b4464bed2ae876d63dcc88bb1d6",
+        "blob_sha": "920a6e4d72fea36c3c18c48d9a3a4c7d79b86acf",
         "first_line": 85,
         "last_line": 87
       },
@@ -4701,7 +4701,7 @@
       "topic": "連続周期関数空間 C_per と有界Riemann可積分周期関数の約束",
       "source": {
         "path": "lectures/ANA1/12.tex",
-        "blob_sha": "eac48a78c68436657f712f035d546f3dd92befdf"
+        "blob_sha": "a146e7590c61e146486f48425d102fa02638a723"
       },
       "status": "introduced_in_prose"
     }
@@ -5393,7 +5393,7 @@
   "revision_note": "第2稿。検証007の固定版に基づく証明・説明の補完。全159知識IDを維持し、Fejér核の平方表示の適用範囲を明確化。独立した全件意味照合・公開判定は未完。",
   "notation_revision": {
     "date": "2026-12-13",
-    "scope": "第1〜9回の主張の記号一次改訂。第10〜15回・証明精査未完。",
+    "scope": "全15回の番号付き主張の記号一次点検・修正。証明の精査未完。",
     "previous_source_files": [
       {
         "path": "lectures/ANA1/01.tex",
@@ -5494,7 +5494,37 @@
       "ANA1-C-8.4",
       "ANA1-P-9.6",
       "ANA1-W-9.7",
-      "ANA1-W-9.9"
+      "ANA1-W-9.9",
+      "ANA1-D-10.1",
+      "ANA1-P-10.2",
+      "ANA1-P-10.7",
+      "ANA1-W-10.8",
+      "ANA1-Q-10.10",
+      "ANA1-D-11.2",
+      "ANA1-P-11.3",
+      "ANA1-T-11.4",
+      "ANA1-T-11.5",
+      "ANA1-W-11.7",
+      "ANA1-W-11.10",
+      "ANA1-Q-11.12",
+      "ANA1-D-12.1",
+      "ANA1-D-12.3",
+      "ANA1-P-12.4",
+      "ANA1-P-12.5",
+      "ANA1-Q-12.10",
+      "ANA1-D-13.1",
+      "ANA1-P-13.2",
+      "ANA1-T-13.4",
+      "ANA1-C-13.5",
+      "ANA1-C-13.7",
+      "ANA1-W-13.8",
+      "ANA1-D-14.1",
+      "ANA1-W-14.5",
+      "ANA1-P-14.6",
+      "ANA1-Q-14.9",
+      "ANA1-P-15.2",
+      "ANA1-T-15.3",
+      "ANA1-Q-15.9"
     ],
     "proof_edited_ids": [
       "ANA1-P-1.2",
@@ -5502,6 +5532,15 @@
     ],
     "skipped": [],
     "pdf_status": "最新PDF未検査、公開版維持",
-    "note": "呼出し上限で中断された逐次原稿更新を読み戻して台帳同期。"
+    "note": "呼出し上限で中断された逐次原稿更新を読み戻して台帳同期。",
+    "commits": [
+      "e55298ac9697847c7179348cff9ac2c9da652143",
+      "a2b56a3becbcb75955bd8c28b111fd44acb7829a",
+      "4d9f7a56adaab5ac8e6389f367ea208d03224f35",
+      "f46be81faedbe7ad63bd6a14922d3430f0f512e0",
+      "e29cb141914bccc13069737f75f4876df8e6f624",
+      "4a52fec063e42ac2fc97a390438b161db899402b"
+    ],
+    "commit": "4a52fec063e42ac2fc97a390438b161db899402b"
   }
 }
