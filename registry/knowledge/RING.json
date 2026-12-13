@@ -34,35 +34,35 @@
     },
     {
       "path": "lectures/RING/preview/08.tex",
-      "blob_sha": "1db0f753cac7cf60f00b49ff0acc29bf0b947fd0"
+      "blob_sha": "d2fa9a6b5ab83ecf873e7dcb4bc1c6084374af8a"
     },
     {
       "path": "lectures/RING/preview/09.tex",
-      "blob_sha": "bbce4e8d2089e5da3810c049385327b91e15528d"
+      "blob_sha": "5d4072e6bb0837149dcf92177d7b7d51eca8f0bc"
     },
     {
       "path": "lectures/RING/preview/10.tex",
-      "blob_sha": "8d70d12b26b5915653728ff808783c01204fe996"
+      "blob_sha": "0e5f25a022dfdfde329309a27b678cd92add5977"
     },
     {
       "path": "lectures/RING/preview/11.tex",
-      "blob_sha": "daec2ac21175255a08c35d4814f6b16738abb325"
+      "blob_sha": "9a38e62b4b7d744ece6c5f26851210ed0f88126b"
     },
     {
       "path": "lectures/RING/preview/12.tex",
-      "blob_sha": "5614dcbb9df35ee2a6692d13feed794545a3c7d1"
+      "blob_sha": "cd93674a537fed2cd620515b91b9033fea73b44f"
     },
     {
       "path": "lectures/RING/preview/13.tex",
-      "blob_sha": "4cb5a775da6f0fd969d87cc25b262525d56e0066"
+      "blob_sha": "00cbcf9b20489af267d5eaa2e31364754005b0db"
     },
     {
       "path": "lectures/RING/preview/14.tex",
-      "blob_sha": "2cef0197a565ecb4417196273a0d50dee512c367"
+      "blob_sha": "d1206b1cd5fc4e670cef2bd9373cc1e69a33f139"
     },
     {
       "path": "lectures/RING/preview/15.tex",
-      "blob_sha": "fa6e1306f8d8ab9849edb945cb6623c60c0d523a"
+      "blob_sha": "9e803831687c07d6c432a1afb7ef7fcc3e2096bc"
     },
     {
       "path": "lectures/RING/preview/08-supplement.tex",
@@ -2721,7 +2721,7 @@
       "full_tex": "\\st{定義}{形式的多項式} 可換環 $R$ に対し $R[X]$ を有限台の列 $(a_0,a_1,\\ldots)$ 全体とし，$\\sum a_iX^i$ と表す．加法は成分ごと，積の $n$ 次係数は $\\sum_{i+j=n}a_ib_j$ とする．定数列と $X=(0,1,0,\\ldots)$ を区別する．",
       "source": {
         "path": "lectures/RING/preview/08.tex",
-        "blob_sha": "1db0f753cac7cf60f00b49ff0acc29bf0b947fd0",
+        "blob_sha": "d2fa9a6b5ab83ecf873e7dcb4bc1c6084374af8a",
         "first_line": 2,
         "last_line": 2
       },
@@ -2739,12 +2739,12 @@
       "environment": "st",
       "title": "環構造と次数",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "$R[X]$ は可換環で，$R$ は定数多項式として埋め込まれる．非零多項式の最大の非零係数の添字を次数とする．整域上では非零多項式 $f,g$ について $\\deg(fg)=\\deg f+\\deg g$，従って $R[X]$ も整域である．\n",
+      "statement_tex": "可換環 $R$ について，$R[X]$ は可換環で，$R$ は定数多項式として埋め込まれる．非零多項式の最大の非零係数の添字を次数とする．整域上では非零多項式 $f,g$ について $\\deg(fg)=\\deg f+\\deg g$，従って $R[X]$ も整域である．\n",
       "proof_or_solution_tex": "有限和の並べ替えで結合律を確認する．最高次係数の積は整域では非零なので次数の式が従う．\\proofend",
-      "full_tex": "\\st{命題}{環構造と次数} $R[X]$ は可換環で，$R$ は定数多項式として埋め込まれる．非零多項式の最大の非零係数の添字を次数とする．整域上では非零多項式 $f,g$ について $\\deg(fg)=\\deg f+\\deg g$，従って $R[X]$ も整域である．\n\\proofhead 有限和の並べ替えで結合律を確認する．最高次係数の積は整域では非零なので次数の式が従う．\\proofend",
+      "full_tex": "\\st{命題}{環構造と次数} 可換環 $R$ について，$R[X]$ は可換環で，$R$ は定数多項式として埋め込まれる．非零多項式の最大の非零係数の添字を次数とする．整域上では非零多項式 $f,g$ について $\\deg(fg)=\\deg f+\\deg g$，従って $R[X]$ も整域である．\n\\proofhead 有限和の並べ替えで結合律を確認する．最高次係数の積は整域では非零なので次数の式が従う．\\proofend",
       "source": {
         "path": "lectures/RING/preview/08.tex",
-        "blob_sha": "1db0f753cac7cf60f00b49ff0acc29bf0b947fd0",
+        "blob_sha": "d2fa9a6b5ab83ecf873e7dcb4bc1c6084374af8a",
         "first_line": 3,
         "last_line": 4
       },
@@ -2767,7 +2767,7 @@
       "full_tex": "\\st{定理}{多項式環の普遍性} 可換環の準同型 $\\varphi:R\\to S$ と $s\\in S$ に対し，$R[X]\\to S$ で $\\varphi$ を延長し $X\\mapsto s$ とする準同型は一意に存在する．\n\\proofhead $\\sum a_iX^i\\mapsto\\sum\\varphi(a_i)s^i$ とすれば積の係数の畳み込みから演算保存が従う．$X$ と定数多項式で全てを生成するから一意である．\\proofend",
       "source": {
         "path": "lectures/RING/preview/08.tex",
-        "blob_sha": "1db0f753cac7cf60f00b49ff0acc29bf0b947fd0",
+        "blob_sha": "d2fa9a6b5ab83ecf873e7dcb4bc1c6084374af8a",
         "first_line": 5,
         "last_line": 6
       },
@@ -2785,12 +2785,12 @@
       "environment": "st",
       "title": "多項式の除法",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "$0\\ne g\\in R[X]$ の最高次係数が単元であれば，任意の $f$ は一意に $f=qg+r$ ($r=0$ 又は $\\deg r<\\deg g$) と書ける．\n",
+      "statement_tex": "可換環 $R$ をとり，$f\\in R[X]$ とする． $0\\ne g\\in R[X]$ の最高次係数が単元であれば，任意の $f$ は一意に $f=qg+r$ ($r=0$ 又は $\\deg r<\\deg g$) と書ける．\n",
       "proof_or_solution_tex": "$f=0$ 又は $\\deg f<\\deg g$ なら自明．それ以外では最高次項を相殺する $cX^{\\deg f-\\deg g}g$ を引く．次数が減少するから強い帰納法（集合と論理，系2.9）で存在が従う．二つの表示の差は $(q-q')g=r'-r$．$q-q'\\ne0$ なら $g$ の最高次係数が単元であるため左辺の次数は $\\deg g$ 以上となり矛盾する．\\proofend",
-      "full_tex": "\\st{定理}{多項式の除法} $0\\ne g\\in R[X]$ の最高次係数が単元であれば，任意の $f$ は一意に $f=qg+r$ ($r=0$ 又は $\\deg r<\\deg g$) と書ける．\n\\proofhead $f=0$ 又は $\\deg f<\\deg g$ なら自明．それ以外では最高次項を相殺する $cX^{\\deg f-\\deg g}g$ を引く．次数が減少するから強い帰納法（集合と論理，系2.9）で存在が従う．二つの表示の差は $(q-q')g=r'-r$．$q-q'\\ne0$ なら $g$ の最高次係数が単元であるため左辺の次数は $\\deg g$ 以上となり矛盾する．\\proofend",
+      "full_tex": "\\st{定理}{多項式の除法} 可換環 $R$ をとり，$f\\in R[X]$ とする． $0\\ne g\\in R[X]$ の最高次係数が単元であれば，任意の $f$ は一意に $f=qg+r$ ($r=0$ 又は $\\deg r<\\deg g$) と書ける．\n\\proofhead $f=0$ 又は $\\deg f<\\deg g$ なら自明．それ以外では最高次項を相殺する $cX^{\\deg f-\\deg g}g$ を引く．次数が減少するから強い帰納法（集合と論理，系2.9）で存在が従う．二つの表示の差は $(q-q')g=r'-r$．$q-q'\\ne0$ なら $g$ の最高次係数が単元であるため左辺の次数は $\\deg g$ 以上となり矛盾する．\\proofend",
       "source": {
         "path": "lectures/RING/preview/08.tex",
-        "blob_sha": "1db0f753cac7cf60f00b49ff0acc29bf0b947fd0",
+        "blob_sha": "d2fa9a6b5ab83ecf873e7dcb4bc1c6084374af8a",
         "first_line": 7,
         "last_line": 8
       },
@@ -2813,7 +2813,7 @@
       "full_tex": "\\st{系}{体上の多項式環} 体 $k$ 上の $k[X]$ は次数をEuclid関数とするEuclid整域である．従ってPIDかつUFDである．",
       "source": {
         "path": "lectures/RING/preview/08.tex",
-        "blob_sha": "1db0f753cac7cf60f00b49ff0acc29bf0b947fd0",
+        "blob_sha": "d2fa9a6b5ab83ecf873e7dcb4bc1c6084374af8a",
         "first_line": 9,
         "last_line": 9
       },
@@ -2836,7 +2836,7 @@
       "full_tex": "\\st{系}{因数定理と根の個数} $f(a)=0$ と $X-a\\mid f$ は同値．整域上の次数 $n$ の非零多項式は高々 $n$ 個の根しかもたない．\n\\proofhead モニック多項式 $X-a$ で割った余りは定数 $f(a)$．$f=(X-a)g$ なら $a$ 以外の根は消去律から $g$ の根となる．次数に関する帰納法を適用する．\\proofend",
       "source": {
         "path": "lectures/RING/preview/08.tex",
-        "blob_sha": "1db0f753cac7cf60f00b49ff0acc29bf0b947fd0",
+        "blob_sha": "d2fa9a6b5ab83ecf873e7dcb4bc1c6084374af8a",
         "first_line": 10,
         "last_line": 11
       },
@@ -2859,7 +2859,7 @@
       "full_tex": "\\st{例題}{多項式と多項式関数} $\\F_2=\\Z/2\\Z$ とする．$\\F_2[X]$ の $f=X^2-X$ は非零多項式だが，$\\F_2$ 上で恒等的に零を取る．$\\F_2[X]\\to\\F_2^{\\F_2}$ の核は $(X^2-X)$ である．\n\\solutionhead $f$ で割った余りは $a+bX$．これが $0,1$ で零になるなら $a=b=0$．従って核は主イデアル．定数と $X$ の線形結合で任意の二点上の値を実現できるから全射である．",
       "source": {
         "path": "lectures/RING/preview/08.tex",
-        "blob_sha": "1db0f753cac7cf60f00b49ff0acc29bf0b947fd0",
+        "blob_sha": "d2fa9a6b5ab83ecf873e7dcb4bc1c6084374af8a",
         "first_line": 12,
         "last_line": 13
       },
@@ -2882,7 +2882,7 @@
       "full_tex": "\\st{例題}{互いに素な因子} $k$ を標数が $2$ でない体とする．$k[X]/(X^2-1)\\simeq k\\times k$ を具体的に与えよ．\n\\solutionhead $X^2-1=(X-1)(X+1)$ で，差 $2$ が単元なので二つのイデアルは互いに素．CRTの写像は $f\\mapsto(f(1),f(-1))$．逆像として $\\frac{u+v}2+\\frac{u-v}2X$ が取れる．",
       "source": {
         "path": "lectures/RING/preview/08.tex",
-        "blob_sha": "1db0f753cac7cf60f00b49ff0acc29bf0b947fd0",
+        "blob_sha": "d2fa9a6b5ab83ecf873e7dcb4bc1c6084374af8a",
         "first_line": 14,
         "last_line": 15
       },
@@ -2905,7 +2905,7 @@
       "full_tex": "\\st{命題}{多項式環の単元} 整域 $R$ 上の多項式環 $R[X]$ の単元は定数多項式であって，$R$ の単元に等しい．\n\\proofhead $fg=1$ なら次数の加法性から両者の次数は零．定数で逆元をもつ条件は $R$ で単元であること．整域の仮定を除けばこの結論は成り立たない．例えば $(\\Z/4\\Z)[X]$ で $(1+2X)^2=1$．\\proofend",
       "source": {
         "path": "lectures/RING/preview/08.tex",
-        "blob_sha": "1db0f753cac7cf60f00b49ff0acc29bf0b947fd0",
+        "blob_sha": "d2fa9a6b5ab83ecf873e7dcb4bc1c6084374af8a",
         "first_line": 16,
         "last_line": 17
       },
@@ -2928,7 +2928,7 @@
       "full_tex": "\\st{例題}{多項式環の剰余による体の構成} $\\mathbb R[X]/(X^2+1)$ は複素数体と同型である．\n\\solutionhead $f\\mapsto f(i)$ は全射環準同型である．任意の多項式は $X^2+1$ で割った余り $a+bX$ を持つ．$a+bi=0$ なら $a=b=0$ なので核は $(X^2+1)$．準同型定理で結論を得る．このように既約多項式を法とする剰余環を作る操作は，次の体論で重要になる．",
       "source": {
         "path": "lectures/RING/preview/08.tex",
-        "blob_sha": "1db0f753cac7cf60f00b49ff0acc29bf0b947fd0",
+        "blob_sha": "d2fa9a6b5ab83ecf873e7dcb4bc1c6084374af8a",
         "first_line": 18,
         "last_line": 19
       },
@@ -2951,7 +2951,7 @@
       "full_tex": "\\st{例題}{有限体上の剰余} $k=\\Z/2\\Z$ とし $g=X^2+X+1$ とする．$g$ は $0,1$ のいずれも根としないので既約である（次数2の非自明な分解は一次因子を持つ）．$k[X]/(g)$ は四元体である．\n\\solutionhead 余りは $a+bX$ ($a,b\\in k$) に一意に定まるから四元である．$k[X]$ はPIDであり既約元の生成イデアルは極大．従って剰余は体である．$\\alpha=X+(g)$ とすると $\\alpha^2=\\alpha+1$，$\\alpha(\\alpha+1)=1$．全ての非零元の逆元をこの式から求められる．",
       "source": {
         "path": "lectures/RING/preview/08.tex",
-        "blob_sha": "1db0f753cac7cf60f00b49ff0acc29bf0b947fd0",
+        "blob_sha": "d2fa9a6b5ab83ecf873e7dcb4bc1c6084374af8a",
         "first_line": 20,
         "last_line": 21
       },
@@ -2974,7 +2974,7 @@
       "full_tex": "\\st{例題}{多項式のBézout等式} $k=\\Q$ において $f=X^3-X,g=X^2+1$ の最大公約元とBézout等式を求めよ．\n\\solutionhead $f-Xg=-2X$，$g+\\frac X2(-2X)=1$ なので $1=\\frac X2 f+(1-\\frac{X^2}{2})g$．従って最大公約元は1．特に $X^3-X$ は $k[X]/(X^2+1)$ で単元となる．",
       "source": {
         "path": "lectures/RING/preview/08.tex",
-        "blob_sha": "1db0f753cac7cf60f00b49ff0acc29bf0b947fd0",
+        "blob_sha": "d2fa9a6b5ab83ecf873e7dcb4bc1c6084374af8a",
         "first_line": 22,
         "last_line": 23
       },
@@ -2997,7 +2997,7 @@
       "full_tex": "\\st{定理}{多項式環の冪零元と単元} 任意の可換環 $R$ について $f=\\sum_{i=0}^n a_iX^i$ が冪零であることは各係数が冪零であることと同値．$f$ が単元であることは $a_0\\in R^\\times$ かつ $i\\ge1$ の各係数が冪零であることと同値である．\n\\proofhead $f$ が冪零なら任意の素イデアル $P$ による還元像は整域 $(R/P)[X]$ の冪零元なので零．各係数が全素イデアルの共通部分に属するので第4回の根基定理により冪零である．逆に有限個の冪零係数の和である多項式は冪零（冪零元全体は可換環のイデアル）．\n\n$f$ が単元なら $f(0)=a_0$ も単元である．各素イデアル $P$ による像も単元なので，整域上の多項式環の単元の判定により定数多項式である．従って $i\\ge1$ の係数は全素イデアルに属し冪零となる．逆に $f=a_0(1+g)$ と書き $g$ の全係数が冪零であれば，前半から $g$ は冪零であり，第1回の有限等比級数の公式によって $1+g$ は単元である．\\proofend",
       "source": {
         "path": "lectures/RING/preview/08.tex",
-        "blob_sha": "1db0f753cac7cf60f00b49ff0acc29bf0b947fd0",
+        "blob_sha": "d2fa9a6b5ab83ecf873e7dcb4bc1c6084374af8a",
         "first_line": 24,
         "last_line": 27
       },
@@ -3020,7 +3020,7 @@
       "full_tex": "\\st{例題}{零因子を持つ係数環} $R=\\Z/12\\Z$ の多項式環の単元を記述せよ．\n\\solutionhead $R$ の冪零元は $6$ の倍数の剰余類である．実際，素数 $2,3$ の双方で割れることが必要であり，$6^2$ は $12$ で割れるから十分である．従って $R[X]$ の単元は定数項が $1,5,7,11$ のいずれかで，他の係数が $0,6$ のいずれかである多項式全体である．例えば $5+6X+6X^3$ の平方は $25+60(X+X^3)+36(X+X^3)^2=1$ となる．",
       "source": {
         "path": "lectures/RING/preview/08.tex",
-        "blob_sha": "1db0f753cac7cf60f00b49ff0acc29bf0b947fd0",
+        "blob_sha": "d2fa9a6b5ab83ecf873e7dcb4bc1c6084374af8a",
         "first_line": 28,
         "last_line": 29
       },
@@ -3043,7 +3043,7 @@
       "full_tex": "\\st{定理}{多項式の零因子判定} 非零可換環 $R$ 上の非零多項式 $f=\\sum_{i=0}^n a_iX^i$ が零因子であるための必要十分条件は，ある非零元 $b\\in R$ が全係数を消去すること，すなわち $bf=0$ である．\n\\proofhead 十分性は定義から明らか．必要性について，$fg=0$ を満たす非零多項式 $g=\\sum_{j=0}^m b_jX^j$ のうち次数最小のものを選ぶ．最高次係数の積 $a_nb_m=0$ なので $a_ng$ は零又は次数が $m$ 未満である．しかも $f(a_ng)=0$ だから，最小性により $a_ng=0$ である．\n\nここで $a_ig=0$ ($i>k$) が示されているとすると $\\left(\\sum_{i=0}^k a_iX^i\\right)g=0$．$X^{k+m}$ の係数を比較して $a_kb_m=0$ を得る．よって $a_kg$ は零又は次数が $m$ 未満であり，$f(a_kg)=0$ から $a_kg=0$ である．降下帰納法により全ての $a_i$ が $g$ を消去する．特に最高次係数 $b_m\\ne0$ は全ての $a_i$ を消去する．この議論は係数環が整域でなくても成立する（Atiyah--Macdonald，第1章問2(iii)）．\\proofend",
       "source": {
         "path": "lectures/RING/preview/08.tex",
-        "blob_sha": "1db0f753cac7cf60f00b49ff0acc29bf0b947fd0",
+        "blob_sha": "d2fa9a6b5ab83ecf873e7dcb4bc1c6084374af8a",
         "first_line": 30,
         "last_line": 33
       },
@@ -3066,7 +3066,7 @@
       "full_tex": "\\st{例題}{係数ごとの零因子性だけでは不十分} $R=\\Z/6\\Z$ において $f=2+3X$ は零因子ではない．\n\\solutionhead $2,3$ はいずれも零因子だが，$2b=3b=0$ なら $b=3b-2b=0$ である．直前の定理により $f$ は零因子でない．他方 $f$ の定数項は単元でないので $f$ は単元でもない．一般に係数イデアルが $R$ に等しければこの定理によって多項式は零因子でない（係数の線形結合が1となるため）．",
       "source": {
         "path": "lectures/RING/preview/08.tex",
-        "blob_sha": "1db0f753cac7cf60f00b49ff0acc29bf0b947fd0",
+        "blob_sha": "d2fa9a6b5ab83ecf873e7dcb4bc1c6084374af8a",
         "first_line": 34,
         "last_line": 35
       },
@@ -3089,7 +3089,7 @@
       "full_tex": "\\st{問}{補間} 体 $k$ の相異なる $a_1,\\ldots,a_n$ と任意の $b_1,\\ldots,b_n$ に対し，$f(a_i)=b_i$ となる次数 $n$ 未満の多項式が一意に存在することを中国剰余定理から示せ．",
       "source": {
         "path": "lectures/RING/preview/08.tex",
-        "blob_sha": "1db0f753cac7cf60f00b49ff0acc29bf0b947fd0",
+        "blob_sha": "d2fa9a6b5ab83ecf873e7dcb4bc1c6084374af8a",
         "first_line": 36,
         "last_line": 36
       },
@@ -3112,7 +3112,7 @@
       "full_tex": "\\st{問}{二変数環} $k[X,Y]$ を $k[X][Y]$ として構成せよ．$(X,Y)$ が主イデアルでないことを示せ（次数又は $X,Y$ の整除を用いよ）．",
       "source": {
         "path": "lectures/RING/preview/08.tex",
-        "blob_sha": "1db0f753cac7cf60f00b49ff0acc29bf0b947fd0",
+        "blob_sha": "d2fa9a6b5ab83ecf873e7dcb4bc1c6084374af8a",
         "first_line": 37,
         "last_line": 37
       },
@@ -3135,7 +3135,7 @@
       "full_tex": "\\st{問}{零因子と根} $\\Z/8\\Z$ 上で $X^2-1$ が次数より多くの根をもつことを確認せよ．",
       "source": {
         "path": "lectures/RING/preview/08.tex",
-        "blob_sha": "1db0f753cac7cf60f00b49ff0acc29bf0b947fd0",
+        "blob_sha": "d2fa9a6b5ab83ecf873e7dcb4bc1c6084374af8a",
         "first_line": 38,
         "last_line": 38
       },
@@ -3538,12 +3538,12 @@
       "environment": "st",
       "title": "係数イデアル",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "$f=\\sum a_iX^i$ に対し $\\mathfrak c(f)=(a_0,a_1,\\ldots)$ と置く．$\\mathfrak c(f)=R$ のときイデアルの意味で原始的という．",
+      "statement_tex": "可換環 $R$ 上の多項式について，$f=\\sum a_iX^i$ に対し $\\mathfrak c(f)=(a_0,a_1,\\ldots)$ と置く．$\\mathfrak c(f)=R$ のときイデアルの意味で原始的という．",
       "proof_or_solution_tex": null,
-      "full_tex": "\\st{定義}{係数イデアル} $f=\\sum a_iX^i$ に対し $\\mathfrak c(f)=(a_0,a_1,\\ldots)$ と置く．$\\mathfrak c(f)=R$ のときイデアルの意味で原始的という．",
+      "full_tex": "\\st{定義}{係数イデアル} 可換環 $R$ 上の多項式について，$f=\\sum a_iX^i$ に対し $\\mathfrak c(f)=(a_0,a_1,\\ldots)$ と置く．$\\mathfrak c(f)=R$ のときイデアルの意味で原始的という．",
       "source": {
         "path": "lectures/RING/preview/09.tex",
-        "blob_sha": "bbce4e8d2089e5da3810c049385327b91e15528d",
+        "blob_sha": "5d4072e6bb0837149dcf92177d7b7d51eca8f0bc",
         "first_line": 3,
         "last_line": 3
       },
@@ -3561,12 +3561,12 @@
       "environment": "st",
       "title": "一般可換環上の原始性",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "任意の可換環 $R$ で $\\mathfrak c(fg)=R\\iff \\mathfrak c(f)=\\mathfrak c(g)=R$．\n",
+      "statement_tex": "任意の可換環 $R$ と多項式 $f,g\\in R[X]$ について $\\mathfrak c(fg)=R\\iff \\mathfrak c(f)=\\mathfrak c(g)=R$．\n",
       "proof_or_solution_tex": "$\\mathfrak c(fg)\\subset\\mathfrak c(f)\\mathfrak c(g)\\subset\\mathfrak c(f)\\cap\\mathfrak c(g)$ なので必要性は明らか．逆に $\\mathfrak c(fg)$ が真なら極大イデアル $M$ に含まれる．係数の剰余写像 $R[X]\\to(R/M)[X]$ では $fg$ の像が零．$R/M$ は体でその多項式環は整域だから $f$ 又は $g$ の像が零であり，その係数イデアルは $M$ に含まれる．矛盾．\\proofend",
-      "full_tex": "\\st{定理}{一般可換環上の原始性} 任意の可換環 $R$ で $\\mathfrak c(fg)=R\\iff \\mathfrak c(f)=\\mathfrak c(g)=R$．\n\\proofhead $\\mathfrak c(fg)\\subset\\mathfrak c(f)\\mathfrak c(g)\\subset\\mathfrak c(f)\\cap\\mathfrak c(g)$ なので必要性は明らか．逆に $\\mathfrak c(fg)$ が真なら極大イデアル $M$ に含まれる．係数の剰余写像 $R[X]\\to(R/M)[X]$ では $fg$ の像が零．$R/M$ は体でその多項式環は整域だから $f$ 又は $g$ の像が零であり，その係数イデアルは $M$ に含まれる．矛盾．\\proofend",
+      "full_tex": "\\st{定理}{一般可換環上の原始性} 任意の可換環 $R$ と多項式 $f,g\\in R[X]$ について $\\mathfrak c(fg)=R\\iff \\mathfrak c(f)=\\mathfrak c(g)=R$．\n\\proofhead $\\mathfrak c(fg)\\subset\\mathfrak c(f)\\mathfrak c(g)\\subset\\mathfrak c(f)\\cap\\mathfrak c(g)$ なので必要性は明らか．逆に $\\mathfrak c(fg)$ が真なら極大イデアル $M$ に含まれる．係数の剰余写像 $R[X]\\to(R/M)[X]$ では $fg$ の像が零．$R/M$ は体でその多項式環は整域だから $f$ 又は $g$ の像が零であり，その係数イデアルは $M$ に含まれる．矛盾．\\proofend",
       "source": {
         "path": "lectures/RING/preview/09.tex",
-        "blob_sha": "bbce4e8d2089e5da3810c049385327b91e15528d",
+        "blob_sha": "5d4072e6bb0837149dcf92177d7b7d51eca8f0bc",
         "first_line": 4,
         "last_line": 5
       },
@@ -3589,7 +3589,7 @@
       "full_tex": "\\st{定義}{内容と原始多項式} 以下 $R$ はUFD，$K=\\Frac(R)$ とする．非零多項式 $f$ の係数の最大公約元（同伴を除く）を内容 $c(f)$ とし，$c(f)$ が単元なら原始多項式という．$f=c(f)f_0$ と書けば $f_0$ は原始的である．二つの原始性の違いは，本回後半で $k[X,Y]$ がUFDであることを示した後の問で確認する．",
       "source": {
         "path": "lectures/RING/preview/09.tex",
-        "blob_sha": "bbce4e8d2089e5da3810c049385327b91e15528d",
+        "blob_sha": "5d4072e6bb0837149dcf92177d7b7d51eca8f0bc",
         "first_line": 6,
         "last_line": 6
       },
@@ -3612,7 +3612,7 @@
       "full_tex": "\\st{補題}{原始多項式の積} $f,g$ が原始的なら $fg$ も原始的である．従って $c(fg)$ は $c(f)c(g)$ と同伴である．\n\\proofhead 既約元 $p$ が $fg$ の全係数を割ると仮定する．UFDでは $p$ は素なので $(R/(p))[X]$ は整域である．そこで $fg$ の像が零となれば $f$ 又は $g$ の全係数が $p$ で割れ，原始性に反する．内容の積公式は $f=c(f)f_0,g=c(g)g_0$ として適用すればよい．\\proofend",
       "source": {
         "path": "lectures/RING/preview/09.tex",
-        "blob_sha": "bbce4e8d2089e5da3810c049385327b91e15528d",
+        "blob_sha": "5d4072e6bb0837149dcf92177d7b7d51eca8f0bc",
         "first_line": 7,
         "last_line": 8
       },
@@ -3635,7 +3635,7 @@
       "full_tex": "\\st{補題}{分母払い} $K[X]$ の任意の非零多項式は $\\lambda f_0$ ($\\lambda\\in K^\\times,f_0\\in R[X]$ 原始的) と書ける．原始多項式 $f_0,g_0$ に対し $f_0=\\lambda g_0$ なら $\\lambda\\in R^\\times$．\n\\proofhead 前半は共通分母を掛けて内容を除く．後半は $\\lambda=a/b$ を共通既約因子のない $a,b\\in R$ ($b\\ne0$) で表す．$bf_0=ag_0$ より内容の同伴性から $b,a$ は同伴である．共通因子をもたないので両者は単元．\\proofend",
       "source": {
         "path": "lectures/RING/preview/09.tex",
-        "blob_sha": "bbce4e8d2089e5da3810c049385327b91e15528d",
+        "blob_sha": "5d4072e6bb0837149dcf92177d7b7d51eca8f0bc",
         "first_line": 9,
         "last_line": 10
       },
@@ -3658,7 +3658,7 @@
       "full_tex": "\\st{定理}{Gaussの補題} $R$ がUFDで $f\\in R[X]$ が原始多項式なら，$R[X]$ で既約であることと $K[X]$ で既約であることは同値．\n\\proofhead $f$ が $K[X]$ で正次数の因子 $g,h$ に分解されれば，分母払いで $g=ag_0,h=bh_0$ と書く．$g_0h_0$ は原始的だから $f=abg_0h_0$ において $ab\\in R^\\times$．従って $R[X]$ でも分解される．逆に $R[X]$ で非単元二元への分解があれば，両因子の内容は単元である．定数因子は単元となってしまうから双方正次数，ゆえに $K[X]$ でも非単元である．原始定数多項式は両環で単元なので同値を満たす．\\proofend",
       "source": {
         "path": "lectures/RING/preview/09.tex",
-        "blob_sha": "bbce4e8d2089e5da3810c049385327b91e15528d",
+        "blob_sha": "5d4072e6bb0837149dcf92177d7b7d51eca8f0bc",
         "first_line": 11,
         "last_line": 12
       },
@@ -3681,7 +3681,7 @@
       "full_tex": "\\st{定理}{多項式環の一意分解} $R$ がUFDなら $R[X]$ はUFD．\n\\proofhead 非零 $f=c(f)f_0$ について内容を $R$ で分解し，原始部分を $K[X]$ で分解する．各因子を原始形に直すとその積も原始的であり，分母払いにより残りの定数は単元である．正次数の各因子はGaussの補題で既約．一意性は内容の一意性と $K[X]$ の一意性，原始多項式の同伴性が $K$ から $R$ に戻ることによる．定数の既約元は次数の加法性により $R[X]$ でも既約．\\proofend",
       "source": {
         "path": "lectures/RING/preview/09.tex",
-        "blob_sha": "bbce4e8d2089e5da3810c049385327b91e15528d",
+        "blob_sha": "5d4072e6bb0837149dcf92177d7b7d51eca8f0bc",
         "first_line": 13,
         "last_line": 14
       },
@@ -3704,7 +3704,7 @@
       "full_tex": "\\st{定理}{Eisensteinの判定法} UFD $R$ の素元 $p$ と原始多項式 $f=a_nX^n+\\cdots+a_0$ ($n\\ge1$) が $p\\nmid a_n$，$p\\mid a_i$ ($i<n$)，$p^2\\nmid a_0$ を満たせば $f$ は $K[X]$ で既約である．\n\\proofhead $f=gh$ と $R[X]$ で正次数に分解されたとする．最高次係数はともに $p$ で割れない．$R/(p)$ 上で $\\bar g\\bar h=\\bar a_nX^n$ となる．整域の多項式では最低非零次数も最高次数も積に対して加法的なので，両因子は単項式である．次数は保たれて正であり，従って両因子の定数項は $p$ で割れる．これは $p^2\\mid a_0$ に反する．Gaussの補題を用いる．\\proofend",
       "source": {
         "path": "lectures/RING/preview/09.tex",
-        "blob_sha": "bbce4e8d2089e5da3810c049385327b91e15528d",
+        "blob_sha": "5d4072e6bb0837149dcf92177d7b7d51eca8f0bc",
         "first_line": 15,
         "last_line": 16
       },
@@ -3727,7 +3727,7 @@
       "full_tex": "\\st{例題}{円分型多項式} 素数 $p$ に対し $1+X+\\cdots+X^{p-1}$ は $\\Q[X]$ で既約である．\n\\solutionhead $X\\mapsto X+1$ による置換は環自己同型であり，置換後は $((X+1)^p-1)/X$ となる．最高次係数は $1$，他の係数は $p$ の倍数，定数項は $p$．Eisensteinの判定法を適用する．",
       "source": {
         "path": "lectures/RING/preview/09.tex",
-        "blob_sha": "bbce4e8d2089e5da3810c049385327b91e15528d",
+        "blob_sha": "5d4072e6bb0837149dcf92177d7b7d51eca8f0bc",
         "first_line": 17,
         "last_line": 18
       },
@@ -3750,7 +3750,7 @@
       "full_tex": "\\st{例題}{係数還元による既約性判定} UFD $R$ の素元 $p$ に対して原始多項式 $f\\in R[X]$ の最高次係数が $p$ で割れず，$(R/(p))[X]$ における像が既約なら $f$ は商体上既約である．\n\\solutionhead 商体上で分解されればGaussの補題で $R[X]$ の正次数因子への分解が存在する．最高次係数が $p$ で割れないため両因子の次数は還元後も保たれる．従って還元後に正次数の因子への分解ができてしまう．例えば $X^3+X+1$ は $\\Z/2\\Z$ 上で根を持たない三次式だから既約であり，$\\Q[X]$ でも既約である．",
       "source": {
         "path": "lectures/RING/preview/09.tex",
-        "blob_sha": "bbce4e8d2089e5da3810c049385327b91e15528d",
+        "blob_sha": "5d4072e6bb0837149dcf92177d7b7d51eca8f0bc",
         "first_line": 19,
         "last_line": 20
       },
@@ -3773,7 +3773,7 @@
       "full_tex": "\\st{例題}{最高次係数の条件} $f=2X^2+3X+1$ は $(2X+1)(X+1)$ と分解するが，$2$ を法とすると $X+1$ となり既約である．還元の際に次数が下がると上の判定は使えない．",
       "source": {
         "path": "lectures/RING/preview/09.tex",
-        "blob_sha": "bbce4e8d2089e5da3810c049385327b91e15528d",
+        "blob_sha": "5d4072e6bb0837149dcf92177d7b7d51eca8f0bc",
         "first_line": 21,
         "last_line": 21
       },
@@ -3796,7 +3796,7 @@
       "full_tex": "\\st{例題}{一般可換環の係数イデアル} $R=k[X,Y]$ は二度の一意分解定理によりUFDである．$f=X+YT\\in R[T]$ は最大公約元の意味では原始的だが，係数イデアルは真である．\n\\solutionhead $X$ は素元（剰余が $k[Y]$），$X\\nmid Y$ なので最大公約元は1．他方 $(X,Y)$ は原点での評価写像の核なので真である．この例では $f$ は商体上で次数1のため既約であり，Gaussの補題で $R[T]$ においても既約である．係数イデアルの条件は一般環で自然だが，UFDでの既約性移行には強すぎる条件である．",
       "source": {
         "path": "lectures/RING/preview/09.tex",
-        "blob_sha": "bbce4e8d2089e5da3810c049385327b91e15528d",
+        "blob_sha": "5d4072e6bb0837149dcf92177d7b7d51eca8f0bc",
         "first_line": 22,
         "last_line": 23
       },
@@ -3819,7 +3819,7 @@
       "full_tex": "\\st{命題}{係数イデアルと根基} 任意の可換環 $R$ 上の多項式 $f,g$ について\n\\[\\sqrt{\\mathfrak c(fg)}=\\sqrt{\\mathfrak c(f)\\mathfrak c(g)}=\\sqrt{\\mathfrak c(f)}\\cap\\sqrt{\\mathfrak c(g)}.\\]\n\\proofhead 任意の素イデアル $P$ に対して $\\mathfrak c(fg)\\subset P$ は還元された積が零となることと同値である．整域 $(R/P)[X]$ では一方の因子が零となるから $\\mathfrak c(f)\\subset P$ 又は $\\mathfrak c(g)\\subset P$ と同値．これは $\\mathfrak c(f)\\mathfrak c(g)\\subset P$ とも同値である（両イデアルに $P$ に属さない元があればその積が反例となる）．第4回の根基定理により結論を得る．\\proofend",
       "source": {
         "path": "lectures/RING/preview/09.tex",
-        "blob_sha": "bbce4e8d2089e5da3810c049385327b91e15528d",
+        "blob_sha": "5d4072e6bb0837149dcf92177d7b7d51eca8f0bc",
         "first_line": 24,
         "last_line": 26
       },
@@ -3842,7 +3842,7 @@
       "full_tex": "\\st{例題}{係数イデアルの積との相違} $R=k[A,B]$，$f=A+BT$，$g=A-BT$ とする．$\\mathfrak c(fg)=(A^2,B^2)$ であるが $\\mathfrak c(f)\\mathfrak c(g)=(A^2,AB,B^2)$ であり一致しない．\n\\solutionhead もし $AB=A^2u+B^2v$ なら両辺の $AB$ の係数を比較して矛盾する．一方 $AB$ の平方は $A^2B^2$ であるから $AB$ は左辺のイデアルの根基に属する．両イデアルの根基はともに $(A,B)$ である．UFD上の内容の積公式を一般の係数イデアルの等式と誤解してはならない．",
       "source": {
         "path": "lectures/RING/preview/09.tex",
-        "blob_sha": "bbce4e8d2089e5da3810c049385327b91e15528d",
+        "blob_sha": "5d4072e6bb0837149dcf92177d7b7d51eca8f0bc",
         "first_line": 27,
         "last_line": 28
       },
@@ -3865,7 +3865,7 @@
       "full_tex": "\\st{問}{二つの原始性} $\\Z[X]$ では二つの原始性が同値であることを示せ．$k[X,Y]$ 上の原始多項式 $X+YT$ の係数イデアルを求めよ．",
       "source": {
         "path": "lectures/RING/preview/09.tex",
-        "blob_sha": "bbce4e8d2089e5da3810c049385327b91e15528d",
+        "blob_sha": "5d4072e6bb0837149dcf92177d7b7d51eca8f0bc",
         "first_line": 29,
         "last_line": 29
       },
@@ -3888,7 +3888,7 @@
       "full_tex": "\\st{問}{多変数環} 任意の体 $k$ に対し $k[X_1,\\ldots,X_n]$ がUFDであることを示し，$n\\ge2$ ではPIDでないことを第8回の問の直接証明で示せ．",
       "source": {
         "path": "lectures/RING/preview/09.tex",
-        "blob_sha": "bbce4e8d2089e5da3810c049385327b91e15528d",
+        "blob_sha": "5d4072e6bb0837149dcf92177d7b7d51eca8f0bc",
         "first_line": 30,
         "last_line": 30
       },
@@ -3911,7 +3911,7 @@
       "full_tex": "\\st{問}{既約性} $X^4+4X^3+6X^2+4X+3$ の $\\Q$ 上の既約性を，適切な変数変換とEisensteinの判定法で調べよ．",
       "source": {
         "path": "lectures/RING/preview/09.tex",
-        "blob_sha": "bbce4e8d2089e5da3810c049385327b91e15528d",
+        "blob_sha": "5d4072e6bb0837149dcf92177d7b7d51eca8f0bc",
         "first_line": 31,
         "last_line": 31
       },
@@ -4114,7 +4114,7 @@
       "full_tex": "\\st{定義}{左加群} 環 $R$ とAbel群 $M$ に対し $R\\times M\\to M$，$(a,x)\\mapsto ax$ が\n\\[(a+b)x=ax+bx,\\quad a(x+y)=ax+ay,\\quad (ab)x=a(bx),\\quad 1x=x\\]\nを満たすとき $M$ を左 $R$ 加群という．可換環上では単に加群と呼ぶ．",
       "source": {
         "path": "lectures/RING/preview/10.tex",
-        "blob_sha": "8d70d12b26b5915653728ff808783c01204fe996",
+        "blob_sha": "0e5f25a022dfdfde329309a27b678cd92add5977",
         "first_line": 3,
         "last_line": 5
       },
@@ -4137,7 +4137,7 @@
       "full_tex": "\\st{例}{加群の具体例} 体上の加群は線形空間である．任意のAbel群は整数倍により $\\Z$ 加群となり，逆に $\\Z$ 加群のスカラー倍は加法群構造から一意に定まる．$R$ 自身は左乗法で左加群となり，その部分加群は左イデアルにほかならない．",
       "source": {
         "path": "lectures/RING/preview/10.tex",
-        "blob_sha": "8d70d12b26b5915653728ff808783c01204fe996",
+        "blob_sha": "0e5f25a022dfdfde329309a27b678cd92add5977",
         "first_line": 6,
         "last_line": 6
       },
@@ -4155,12 +4155,12 @@
       "environment": "st",
       "title": "部分加群・生成",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "加法部分群 $N\\subset M$ が $RN\\subset N$ を満たすとき部分加群という．部分集合 $S$ の生成する部分加群 $\\langle S\\rangle_R$ は有限線形結合 $\\sum a_ix_i$ ($x_i\\in S$) 全体である．有限集合で生成できる加群を有限生成という．",
+      "statement_tex": "環 $R$ 上の加群 $M$ と部分集合 $S\\subset M$ をとる． 加法部分群 $N\\subset M$ が $RN\\subset N$ を満たすとき部分加群という．部分集合 $S$ の生成する部分加群 $\\langle S\\rangle_R$ は有限線形結合 $\\sum a_ix_i$ ($x_i\\in S$) 全体である．有限集合で生成できる加群を有限生成という．",
       "proof_or_solution_tex": null,
-      "full_tex": "\\st{定義}{部分加群・生成} 加法部分群 $N\\subset M$ が $RN\\subset N$ を満たすとき部分加群という．部分集合 $S$ の生成する部分加群 $\\langle S\\rangle_R$ は有限線形結合 $\\sum a_ix_i$ ($x_i\\in S$) 全体である．有限集合で生成できる加群を有限生成という．",
+      "full_tex": "\\st{定義}{部分加群・生成} 環 $R$ 上の加群 $M$ と部分集合 $S\\subset M$ をとる． 加法部分群 $N\\subset M$ が $RN\\subset N$ を満たすとき部分加群という．部分集合 $S$ の生成する部分加群 $\\langle S\\rangle_R$ は有限線形結合 $\\sum a_ix_i$ ($x_i\\in S$) 全体である．有限集合で生成できる加群を有限生成という．",
       "source": {
         "path": "lectures/RING/preview/10.tex",
-        "blob_sha": "8d70d12b26b5915653728ff808783c01204fe996",
+        "blob_sha": "0e5f25a022dfdfde329309a27b678cd92add5977",
         "first_line": 7,
         "last_line": 7
       },
@@ -4178,12 +4178,12 @@
       "environment": "st",
       "title": "生成と和",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "$\\langle S\\rangle_R$ は $S$ を含む最小の部分加群．部分加群の任意の共通部分と有限和は部分加群である．\n",
+      "statement_tex": "環 $R$ 上の加群 $M$ と部分集合 $S\\subset M$ について，$\\langle S\\rangle_R$ は $S$ を含む最小の部分加群．部分加群の任意の共通部分と有限和は部分加群である．\n",
       "proof_or_solution_tex": "有限線形結合は差とスカラー倍に閉じ，$S$ を含む．任意の部分加群で $S$ を含むものは全ての有限線形結合を含む．和・共通部分についても閉性を直接確認できる．\\proofend",
-      "full_tex": "\\st{命題}{生成と和} $\\langle S\\rangle_R$ は $S$ を含む最小の部分加群．部分加群の任意の共通部分と有限和は部分加群である．\n\\proofhead 有限線形結合は差とスカラー倍に閉じ，$S$ を含む．任意の部分加群で $S$ を含むものは全ての有限線形結合を含む．和・共通部分についても閉性を直接確認できる．\\proofend",
+      "full_tex": "\\st{命題}{生成と和} 環 $R$ 上の加群 $M$ と部分集合 $S\\subset M$ について，$\\langle S\\rangle_R$ は $S$ を含む最小の部分加群．部分加群の任意の共通部分と有限和は部分加群である．\n\\proofhead 有限線形結合は差とスカラー倍に閉じ，$S$ を含む．任意の部分加群で $S$ を含むものは全ての有限線形結合を含む．和・共通部分についても閉性を直接確認できる．\\proofend",
       "source": {
         "path": "lectures/RING/preview/10.tex",
-        "blob_sha": "8d70d12b26b5915653728ff808783c01204fe996",
+        "blob_sha": "0e5f25a022dfdfde329309a27b678cd92add5977",
         "first_line": 8,
         "last_line": 9
       },
@@ -4201,12 +4201,12 @@
       "environment": "st",
       "title": "加群準同型",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "写像 $f:M\\to N$ が $f(x+y)=f(x)+f(y)$，$f(ax)=af(x)$ を満たすとき加群準同型という．その全体を $\\Hom_R(M,N)$ と記す．これは点ごとの加法でAbel群となり，$R$ が可換なら $(ah)(x)=a h(x)$ により $R$ 加群となる．",
+      "statement_tex": "環 $R$ 上の加群 $M,N$ をとる． 写像 $f:M\\to N$ が $f(x+y)=f(x)+f(y)$，$f(ax)=af(x)$ を満たすとき加群準同型という．その全体を $\\Hom_R(M,N)$ と記す．これは点ごとの加法でAbel群となり，$R$ が可換なら $(ah)(x)=a h(x)$ により $R$ 加群となる．",
       "proof_or_solution_tex": null,
-      "full_tex": "\\st{定義}{加群準同型} 写像 $f:M\\to N$ が $f(x+y)=f(x)+f(y)$，$f(ax)=af(x)$ を満たすとき加群準同型という．その全体を $\\Hom_R(M,N)$ と記す．これは点ごとの加法でAbel群となり，$R$ が可換なら $(ah)(x)=a h(x)$ により $R$ 加群となる．",
+      "full_tex": "\\st{定義}{加群準同型} 環 $R$ 上の加群 $M,N$ をとる． 写像 $f:M\\to N$ が $f(x+y)=f(x)+f(y)$，$f(ax)=af(x)$ を満たすとき加群準同型という．その全体を $\\Hom_R(M,N)$ と記す．これは点ごとの加法でAbel群となり，$R$ が可換なら $(ah)(x)=a h(x)$ により $R$ 加群となる．",
       "source": {
         "path": "lectures/RING/preview/10.tex",
-        "blob_sha": "8d70d12b26b5915653728ff808783c01204fe996",
+        "blob_sha": "0e5f25a022dfdfde329309a27b678cd92add5977",
         "first_line": 10,
         "last_line": 10
       },
@@ -4224,12 +4224,12 @@
       "environment": "st",
       "title": "商加群と普遍性",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "部分加群 $N\\subset M$ に対して加法商群 $M/N$ に $a(x+N)=ax+N$ を入れると加群となる．$N\\subset\\ker f$ なる準同型 $f:M\\to L$ は唯一の準同型 $M/N\\to L$ に降りる．\n",
+      "statement_tex": "環 $R$ 上の加群 $M,L$ をとる． 部分加群 $N\\subset M$ に対して加法商群 $M/N$ に $a(x+N)=ax+N$ を入れると加群となる．$N\\subset\\ker f$ なる準同型 $f:M\\to L$ は唯一の準同型 $M/N\\to L$ に降りる．\n",
       "proof_or_solution_tex": "$x-x'\\in N$ なら $a(x-x')\\in N$ なので作用が定まる．加群公理は代表元から移る．集合と論理（商写像の普遍性）によって誘導写像が一意に存在し，代表元でスカラー倍の保存を確認できる．\\proofend",
-      "full_tex": "\\st{定理}{商加群と普遍性} 部分加群 $N\\subset M$ に対して加法商群 $M/N$ に $a(x+N)=ax+N$ を入れると加群となる．$N\\subset\\ker f$ なる準同型 $f:M\\to L$ は唯一の準同型 $M/N\\to L$ に降りる．\n\\proofhead $x-x'\\in N$ なら $a(x-x')\\in N$ なので作用が定まる．加群公理は代表元から移る．集合と論理（商写像の普遍性）によって誘導写像が一意に存在し，代表元でスカラー倍の保存を確認できる．\\proofend",
+      "full_tex": "\\st{定理}{商加群と普遍性} 環 $R$ 上の加群 $M,L$ をとる． 部分加群 $N\\subset M$ に対して加法商群 $M/N$ に $a(x+N)=ax+N$ を入れると加群となる．$N\\subset\\ker f$ なる準同型 $f:M\\to L$ は唯一の準同型 $M/N\\to L$ に降りる．\n\\proofhead $x-x'\\in N$ なら $a(x-x')\\in N$ なので作用が定まる．加群公理は代表元から移る．集合と論理（商写像の普遍性）によって誘導写像が一意に存在し，代表元でスカラー倍の保存を確認できる．\\proofend",
       "source": {
         "path": "lectures/RING/preview/10.tex",
-        "blob_sha": "8d70d12b26b5915653728ff808783c01204fe996",
+        "blob_sha": "0e5f25a022dfdfde329309a27b678cd92add5977",
         "first_line": 11,
         "last_line": 12
       },
@@ -4247,12 +4247,12 @@
       "environment": "st",
       "title": "加群の準同型定理",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "$M/\\ker f\\simeq\\im f$．また $A,B\\subset M$ が部分加群なら $A/(A\\cap B)\\simeq(A+B)/B$．\n",
+      "statement_tex": "環 $R$ 上の加群 $M,N$ の間の準同型 $f:M\\to N$ について，$M/\\ker f\\simeq\\im f$．また $A,B\\subset M$ が部分加群なら $A/(A\\cap B)\\simeq(A+B)/B$．\n",
       "proof_or_solution_tex": "核と像は部分加群であり，商加群の普遍性によって得られる写像は全単射である．第二式は $a\\mapsto a+B$ の核が $A\\cap B$，像が $(A+B)/B$ であることによる．線形代数学 II の第一準同型定理と同じ論法である．\\proofend",
-      "full_tex": "\\st{定理}{加群の準同型定理} $M/\\ker f\\simeq\\im f$．また $A,B\\subset M$ が部分加群なら $A/(A\\cap B)\\simeq(A+B)/B$．\n\\proofhead 核と像は部分加群であり，商加群の普遍性によって得られる写像は全単射である．第二式は $a\\mapsto a+B$ の核が $A\\cap B$，像が $(A+B)/B$ であることによる．線形代数学 II の第一準同型定理と同じ論法である．\\proofend",
+      "full_tex": "\\st{定理}{加群の準同型定理} 環 $R$ 上の加群 $M,N$ の間の準同型 $f:M\\to N$ について，$M/\\ker f\\simeq\\im f$．また $A,B\\subset M$ が部分加群なら $A/(A\\cap B)\\simeq(A+B)/B$．\n\\proofhead 核と像は部分加群であり，商加群の普遍性によって得られる写像は全単射である．第二式は $a\\mapsto a+B$ の核が $A\\cap B$，像が $(A+B)/B$ であることによる．線形代数学 II の第一準同型定理と同じ論法である．\\proofend",
       "source": {
         "path": "lectures/RING/preview/10.tex",
-        "blob_sha": "8d70d12b26b5915653728ff808783c01204fe996",
+        "blob_sha": "0e5f25a022dfdfde329309a27b678cd92add5977",
         "first_line": 13,
         "last_line": 14
       },
@@ -4275,7 +4275,7 @@
       "full_tex": "\\st{例題}{作用素から加群へ} $k$ を体，$T:V\\to V$ を $k$ 線形写像とする．$f\\cdot v=f(T)v$ により $V$ は $k[X]$ 加群となる．\n\\solutionhead $\\End_k(V)$ は加法と合成で環となる．$f\\mapsto f(T)$ は係数をスカラー作用素に移す環準同型である（それらは $T$ と可換である）．従って合成の積が加群公理を保証する．部分加群は $T$ 不変な線形部分空間に一致する．この観察を第15回で用いる．",
       "source": {
         "path": "lectures/RING/preview/10.tex",
-        "blob_sha": "8d70d12b26b5915653728ff808783c01204fe996",
+        "blob_sha": "0e5f25a022dfdfde329309a27b678cd92add5977",
         "first_line": 15,
         "last_line": 16
       },
@@ -4293,12 +4293,12 @@
       "environment": "st",
       "title": "消去イデアル",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "可換環上の加群 $M$ の部分集合 $S$ に対し $\\Ann(S)=\\{a:ax=0\\ (\\forall x\\in S)\\}$ はイデアルである．$I\\subset\\Ann(M)$ であれば $M$ は自然に $R/I$ 加群となる．\n",
+      "statement_tex": "可換環 $R$ をとる． 可換環上の加群 $M$ の部分集合 $S$ に対し $\\Ann(S)=\\{a:ax=0\\ (\\forall x\\in S)\\}$ はイデアルである．$I\\subset\\Ann(M)$ であれば $M$ は自然に $R/I$ 加群となる．\n",
       "proof_or_solution_tex": "各 $x$ に対する消去条件は差・任意の元の積で保存される．$a-a'\\in I$ なら $(a-a')x=0$ なので $(a+I)x=ax$ は代表元によらず，もとの加群公理を引き継ぐ．逆に $R/I$ 加群に剰余写像を通じて $R$ を作用させると $I$ は全元を消去する．\\proofend",
-      "full_tex": "\\st{命題}{消去イデアル} 可換環上の加群 $M$ の部分集合 $S$ に対し $\\Ann(S)=\\{a:ax=0\\ (\\forall x\\in S)\\}$ はイデアルである．$I\\subset\\Ann(M)$ であれば $M$ は自然に $R/I$ 加群となる．\n\\proofhead 各 $x$ に対する消去条件は差・任意の元の積で保存される．$a-a'\\in I$ なら $(a-a')x=0$ なので $(a+I)x=ax$ は代表元によらず，もとの加群公理を引き継ぐ．逆に $R/I$ 加群に剰余写像を通じて $R$ を作用させると $I$ は全元を消去する．\\proofend",
+      "full_tex": "\\st{命題}{消去イデアル} 可換環 $R$ をとる． 可換環上の加群 $M$ の部分集合 $S$ に対し $\\Ann(S)=\\{a:ax=0\\ (\\forall x\\in S)\\}$ はイデアルである．$I\\subset\\Ann(M)$ であれば $M$ は自然に $R/I$ 加群となる．\n\\proofhead 各 $x$ に対する消去条件は差・任意の元の積で保存される．$a-a'\\in I$ なら $(a-a')x=0$ なので $(a+I)x=ax$ は代表元によらず，もとの加群公理を引き継ぐ．逆に $R/I$ 加群に剰余写像を通じて $R$ を作用させると $I$ は全元を消去する．\\proofend",
       "source": {
         "path": "lectures/RING/preview/10.tex",
-        "blob_sha": "8d70d12b26b5915653728ff808783c01204fe996",
+        "blob_sha": "0e5f25a022dfdfde329309a27b678cd92add5977",
         "first_line": 17,
         "last_line": 18
       },
@@ -4321,7 +4321,7 @@
       "full_tex": "\\st{例題}{巡回加群と消去イデアル} $M=R/(a)$ では $\\Ann(M)=(a)$ である．$R=\\Z$，$a=12$ のとき $\\bar4$ の消去イデアルは $(3)$，生成部分加群は $\\{0,\\bar4,\\bar8\\}$ である．\n\\solutionhead $R/(a)$ は $1+(a)$ で生成されるから，消去イデアルはこの元を消去する全スカラーに一致する．後者の例では $12\\mid4n$ と $3\\mid n$ が同値．写像 $\\Z\\to M$，$n\\mapsto\\overline{4n}$ の核が $(3)$ なので第一準同型定理により生成部分加群は $\\Z/3\\Z$ と同型．",
       "source": {
         "path": "lectures/RING/preview/10.tex",
-        "blob_sha": "8d70d12b26b5915653728ff808783c01204fe996",
+        "blob_sha": "0e5f25a022dfdfde329309a27b678cd92add5977",
         "first_line": 19,
         "last_line": 20
       },
@@ -4344,7 +4344,7 @@
       "full_tex": "\\st{例題}{準同型群の計算} $m,n\\ge1$ について $\\Hom_{\\Z}(\\Z/m\\Z,\\Z/n\\Z)\\simeq\\Z/\\gcd(m,n)\\Z$．\n\\solutionhead 準同型は $\\bar1$ の像 $y$ で一意に決まり，必要十分条件は $my=0$．$d=\\gcd(m,n)$ とすれば $n\\mid my$ は $n/d\\mid y$ と同値である．従って許される $y$ は $\\overline{(n/d)t}$ ($t\\in\\Z$) であり，$t$ の核は $(d)$．加法に関する同型となる．",
       "source": {
         "path": "lectures/RING/preview/10.tex",
-        "blob_sha": "8d70d12b26b5915653728ff808783c01204fe996",
+        "blob_sha": "0e5f25a022dfdfde329309a27b678cd92add5977",
         "first_line": 21,
         "last_line": 22
       },
@@ -4367,7 +4367,7 @@
       "full_tex": "\\st{命題}{巡回加群間の準同型} 可換環 $R$ とイデアル $I,J$ に対して $\\Hom_R(R/I,R/J)$ は\n\\[\\{y\\in R/J:ay=0\\ (\\forall a\\in I)\\}\\]\nと $R$ 加群として自然に同型である．\n\\proofhead 準同型 $h$ は $h(1+I)=y$ で決まり，$I$ の作用が零であるため必要条件が従う．逆に条件を満たす $y$ に対し $h(a+I)=ay$ と置けば代表元によらず準同型となる．これらの対応は加法・スカラー倍を保ち互いに逆である．\\proofend",
       "source": {
         "path": "lectures/RING/preview/10.tex",
-        "blob_sha": "8d70d12b26b5915653728ff808783c01204fe996",
+        "blob_sha": "0e5f25a022dfdfde329309a27b678cd92add5977",
         "first_line": 23,
         "last_line": 26
       },
@@ -4390,7 +4390,7 @@
       "full_tex": "\\st{例題}{作用素と可換環} $T$ を有限次元 $k$ 線形空間 $V$ の自己準同型とする．$V$ に第10回の $k[X]$ 加群構造を入れたとき，$k[X]$ 加群自己準同型全体は $\\End_k(V)$ における $T$ の可換化環 $\\{S:ST=TS\\}$ に一致する．\n\\solutionhead $k[X]$ 線形なら定数多項式の作用を保つので $k$ 線形であり，$X$ の作用を保つので $ST=TS$．逆にこの等式から $ST^j=T^jS$ が帰納的に従い，全多項式の作用を保つ．例えば $T=\\operatorname{diag}(1,2)$ ($k=\\Q$) の場合は非対角成分が零となるので可換化環は対角行列全体である．$T$ がスカラー行列なら全行列環となる．",
       "source": {
         "path": "lectures/RING/preview/10.tex",
-        "blob_sha": "8d70d12b26b5915653728ff808783c01204fe996",
+        "blob_sha": "0e5f25a022dfdfde329309a27b678cd92add5977",
         "first_line": 27,
         "last_line": 28
       },
@@ -4413,7 +4413,7 @@
       "full_tex": "\\st{問}{消去元} $x\\in M$ に対し $\\Ann(x)=\\{a\\in R:ax=0\\}$ は可換環 $R$ のイデアルであり $Rx\\simeq R/\\Ann(x)$ を示せ．",
       "source": {
         "path": "lectures/RING/preview/10.tex",
-        "blob_sha": "8d70d12b26b5915653728ff808783c01204fe996",
+        "blob_sha": "0e5f25a022dfdfde329309a27b678cd92add5977",
         "first_line": 29,
         "last_line": 29
       },
@@ -4436,7 +4436,7 @@
       "full_tex": "\\st{問}{非自由な加群} $\\Z/n\\Z$ ($n\\ge2$) では $n$ 倍写像が零である．この加群が $\\Z^r$ ($r\\ge0$) と同型にならないことを示せ．",
       "source": {
         "path": "lectures/RING/preview/10.tex",
-        "blob_sha": "8d70d12b26b5915653728ff808783c01204fe996",
+        "blob_sha": "0e5f25a022dfdfde329309a27b678cd92add5977",
         "first_line": 30,
         "last_line": 30
       },
@@ -4459,7 +4459,7 @@
       "full_tex": "\\st{問}{核・像の関係} 加群準同型 $f:M\\to N$ と部分加群 $A\\subset M$ に対し $f^{-1}(f(A))=A+\\ker f$ を示せ．",
       "source": {
         "path": "lectures/RING/preview/10.tex",
-        "blob_sha": "8d70d12b26b5915653728ff808783c01204fe996",
+        "blob_sha": "0e5f25a022dfdfde329309a27b678cd92add5977",
         "first_line": 31,
         "last_line": 31
       },
@@ -4592,12 +4592,12 @@
       "environment": "st",
       "title": "直積と直和",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "加群族 $(M_i)_{i\\in I}$ の直積は成分ごとの演算を入れた全ての族 $(x_i)_i$ の加群であり，直和 $\\bigoplus_i M_i$ は有限個の成分を除いて $x_i=0$ である族の部分加群である．有限族では一致する．",
+      "statement_tex": "環 $R$ と添字集合 $I$ をとる． 加群族 $(M_i)_{i\\in I}$ の直積は成分ごとの演算を入れた全ての族 $(x_i)_i$ の加群であり，直和 $\\bigoplus_i M_i$ は有限個の成分を除いて $x_i=0$ である族の部分加群である．有限族では一致する．",
       "proof_or_solution_tex": null,
-      "full_tex": "\\st{定義}{直積と直和} 加群族 $(M_i)_{i\\in I}$ の直積は成分ごとの演算を入れた全ての族 $(x_i)_i$ の加群であり，直和 $\\bigoplus_i M_i$ は有限個の成分を除いて $x_i=0$ である族の部分加群である．有限族では一致する．",
+      "full_tex": "\\st{定義}{直積と直和} 環 $R$ と添字集合 $I$ をとる． 加群族 $(M_i)_{i\\in I}$ の直積は成分ごとの演算を入れた全ての族 $(x_i)_i$ の加群であり，直和 $\\bigoplus_i M_i$ は有限個の成分を除いて $x_i=0$ である族の部分加群である．有限族では一致する．",
       "source": {
         "path": "lectures/RING/preview/11.tex",
-        "blob_sha": "daec2ac21175255a08c35d4814f6b16738abb325",
+        "blob_sha": "9a38e62b4b7d744ece6c5f26851210ed0f88126b",
         "first_line": 2,
         "last_line": 2
       },
@@ -4615,12 +4615,12 @@
       "environment": "st",
       "title": "直和の普遍性",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "加群準同型 $f_i:M_i\\to N$ の族に対し，標準包含 $\\iota_i$ について $f\\iota_i=f_i$ を満たす準同型 $f:\\bigoplus_i M_i\\to N$ は一意に存在する．\n",
+      "statement_tex": "環 $R$ 上の加群族 $(M_i)_{i\\in I}$ と加群 $N$ をとる． 加群準同型 $f_i:M_i\\to N$ の族に対し，標準包含 $\\iota_i$ について $f\\iota_i=f_i$ を満たす準同型 $f:\\bigoplus_i M_i\\to N$ は一意に存在する．\n",
       "proof_or_solution_tex": "$f((x_i))=\\sum_i f_i(x_i)$ と定めれば，有限台条件によって和が有限となる．任意の元は $\\sum_i\\iota_i(x_i)$ であるから一意である．\\proofend",
-      "full_tex": "\\st{命題}{直和の普遍性} 加群準同型 $f_i:M_i\\to N$ の族に対し，標準包含 $\\iota_i$ について $f\\iota_i=f_i$ を満たす準同型 $f:\\bigoplus_i M_i\\to N$ は一意に存在する．\n\\proofhead $f((x_i))=\\sum_i f_i(x_i)$ と定めれば，有限台条件によって和が有限となる．任意の元は $\\sum_i\\iota_i(x_i)$ であるから一意である．\\proofend",
+      "full_tex": "\\st{命題}{直和の普遍性} 環 $R$ 上の加群族 $(M_i)_{i\\in I}$ と加群 $N$ をとる． 加群準同型 $f_i:M_i\\to N$ の族に対し，標準包含 $\\iota_i$ について $f\\iota_i=f_i$ を満たす準同型 $f:\\bigoplus_i M_i\\to N$ は一意に存在する．\n\\proofhead $f((x_i))=\\sum_i f_i(x_i)$ と定めれば，有限台条件によって和が有限となる．任意の元は $\\sum_i\\iota_i(x_i)$ であるから一意である．\\proofend",
       "source": {
         "path": "lectures/RING/preview/11.tex",
-        "blob_sha": "daec2ac21175255a08c35d4814f6b16738abb325",
+        "blob_sha": "9a38e62b4b7d744ece6c5f26851210ed0f88126b",
         "first_line": 3,
         "last_line": 4
       },
@@ -4638,12 +4638,12 @@
       "environment": "st",
       "title": "自由加群",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "加群 $M$ の族 $(e_i)_{i\\in I}$ が，各 $x\\in M$ を一意な有限台の係数族によって $x=\\sum_i a_ie_i$ と表せるとき，これを基底といい，基底を持つ加群を自由加群という．空基底は零加群の基底である．有限線形結合が零となるとき全係数が零でなければならない族を線形独立という．従って基底は線形独立な生成系である．",
+      "statement_tex": "環 $R$ をとる． 加群 $M$ の族 $(e_i)_{i\\in I}$ が，各 $x\\in M$ を一意な有限台の係数族によって $x=\\sum_i a_ie_i$ と表せるとき，これを基底といい，基底を持つ加群を自由加群という．空基底は零加群の基底である．有限線形結合が零となるとき全係数が零でなければならない族を線形独立という．従って基底は線形独立な生成系である．",
       "proof_or_solution_tex": null,
-      "full_tex": "\\st{定義}{自由加群} 加群 $M$ の族 $(e_i)_{i\\in I}$ が，各 $x\\in M$ を一意な有限台の係数族によって $x=\\sum_i a_ie_i$ と表せるとき，これを基底といい，基底を持つ加群を自由加群という．空基底は零加群の基底である．有限線形結合が零となるとき全係数が零でなければならない族を線形独立という．従って基底は線形独立な生成系である．",
+      "full_tex": "\\st{定義}{自由加群} 環 $R$ をとる． 加群 $M$ の族 $(e_i)_{i\\in I}$ が，各 $x\\in M$ を一意な有限台の係数族によって $x=\\sum_i a_ie_i$ と表せるとき，これを基底といい，基底を持つ加群を自由加群という．空基底は零加群の基底である．有限線形結合が零となるとき全係数が零でなければならない族を線形独立という．従って基底は線形独立な生成系である．",
       "source": {
         "path": "lectures/RING/preview/11.tex",
-        "blob_sha": "daec2ac21175255a08c35d4814f6b16738abb325",
+        "blob_sha": "9a38e62b4b7d744ece6c5f26851210ed0f88126b",
         "first_line": 5,
         "last_line": 5
       },
@@ -4661,12 +4661,12 @@
       "environment": "st",
       "title": "自由加群の普遍性",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "集合 $I$ に対し $R^{(I)}=\\bigoplus_{i\\in I}R$ は標準基底を持つ．任意の写像 $u:I\\to M$ は標準基底を $u(i)$ に移す唯一の準同型に延長される．\n",
+      "statement_tex": "環 $R$ 上の加群 $M$ をとる． 集合 $I$ に対し $R^{(I)}=\\bigoplus_{i\\in I}R$ は標準基底を持つ．任意の写像 $u:I\\to M$ は標準基底を $u(i)$ に移す唯一の準同型に延長される．\n",
       "proof_or_solution_tex": "直和の普遍性で $f_i(a)=au(i)$ とすればよい．逆に基底をもつ加群はその係数写像により $R^{(I)}$ と同型である．\\proofend",
-      "full_tex": "\\st{定理}{自由加群の普遍性} 集合 $I$ に対し $R^{(I)}=\\bigoplus_{i\\in I}R$ は標準基底を持つ．任意の写像 $u:I\\to M$ は標準基底を $u(i)$ に移す唯一の準同型に延長される．\n\\proofhead 直和の普遍性で $f_i(a)=au(i)$ とすればよい．逆に基底をもつ加群はその係数写像により $R^{(I)}$ と同型である．\\proofend",
+      "full_tex": "\\st{定理}{自由加群の普遍性} 環 $R$ 上の加群 $M$ をとる． 集合 $I$ に対し $R^{(I)}=\\bigoplus_{i\\in I}R$ は標準基底を持つ．任意の写像 $u:I\\to M$ は標準基底を $u(i)$ に移す唯一の準同型に延長される．\n\\proofhead 直和の普遍性で $f_i(a)=au(i)$ とすればよい．逆に基底をもつ加群はその係数写像により $R^{(I)}$ と同型である．\\proofend",
       "source": {
         "path": "lectures/RING/preview/11.tex",
-        "blob_sha": "daec2ac21175255a08c35d4814f6b16738abb325",
+        "blob_sha": "9a38e62b4b7d744ece6c5f26851210ed0f88126b",
         "first_line": 6,
         "last_line": 7
       },
@@ -4684,12 +4684,12 @@
       "environment": "st",
       "title": "有限生成加群の表示",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "加群 $M$ が有限生成であることと，ある $n$ に対し $R^n\\to M$ の全射が存在することは同値である．核を $N$ とおけば $M\\simeq R^n/N$ である．さらに $N$ が有限生成ならある有限行列 $A\\in\\Mat_{n\\times m}(R)$ により $M\\simeq R^n/\\im A$ と表せる（有限表示）．\n",
+      "statement_tex": "環 $R$ をとる． 加群 $M$ が有限生成であることと，ある $n$ に対し $R^n\\to M$ の全射が存在することは同値である．核を $N$ とおけば $M\\simeq R^n/N$ である．さらに $N$ が有限生成ならある有限行列 $A\\in\\Mat_{n\\times m}(R)$ により $M\\simeq R^n/\\im A$ と表せる（有限表示）．\n",
       "proof_or_solution_tex": "生成元 $m_1,\\ldots,m_n$ を自由基底の像として指定する．像は生成部分加群そのものである．核が $v_1,\\ldots,v_m$ で生成されれば，それらを列とする行列の像は核と一致する．\\proofend",
-      "full_tex": "\\st{命題}{有限生成加群の表示} 加群 $M$ が有限生成であることと，ある $n$ に対し $R^n\\to M$ の全射が存在することは同値である．核を $N$ とおけば $M\\simeq R^n/N$ である．さらに $N$ が有限生成ならある有限行列 $A\\in\\Mat_{n\\times m}(R)$ により $M\\simeq R^n/\\im A$ と表せる（有限表示）．\n\\proofhead 生成元 $m_1,\\ldots,m_n$ を自由基底の像として指定する．像は生成部分加群そのものである．核が $v_1,\\ldots,v_m$ で生成されれば，それらを列とする行列の像は核と一致する．\\proofend",
+      "full_tex": "\\st{命題}{有限生成加群の表示} 環 $R$ をとる． 加群 $M$ が有限生成であることと，ある $n$ に対し $R^n\\to M$ の全射が存在することは同値である．核を $N$ とおけば $M\\simeq R^n/N$ である．さらに $N$ が有限生成ならある有限行列 $A\\in\\Mat_{n\\times m}(R)$ により $M\\simeq R^n/\\im A$ と表せる（有限表示）．\n\\proofhead 生成元 $m_1,\\ldots,m_n$ を自由基底の像として指定する．像は生成部分加群そのものである．核が $v_1,\\ldots,v_m$ で生成されれば，それらを列とする行列の像は核と一致する．\\proofend",
       "source": {
         "path": "lectures/RING/preview/11.tex",
-        "blob_sha": "daec2ac21175255a08c35d4814f6b16738abb325",
+        "blob_sha": "9a38e62b4b7d744ece6c5f26851210ed0f88126b",
         "first_line": 8,
         "last_line": 9
       },
@@ -4707,12 +4707,12 @@
       "environment": "st",
       "title": "有限自由加群の階数",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "非零可換環 $R$ に対して $R^m\\simeq R^n$ なら $m=n$．\n",
+      "statement_tex": "非負整数 $m,n$ をとる． 非零可換環 $R$ に対して $R^m\\simeq R^n$ なら $m=n$．\n",
       "proof_or_solution_tex": "極大イデアル $\\mathfrak m$ を取り，$R^m\\to R^n$ の同型は $\\mathfrak m R^m$ を $\\mathfrak m R^n$ に移す．実際，$\\mathfrak m M$ は $am$ ($a\\in\\mathfrak m$) の有限和全体であるから準同型で保存される．逆写像も同様．従って剰余は体 $R/\\mathfrak m$ 上の線形空間の同型 $(R/\\mathfrak m)^m\\simeq(R/\\mathfrak m)^n$ を与える．線形代数学 I の次元の一意性により $m=n$．\\proofend",
-      "full_tex": "\\st{定理}{有限自由加群の階数} 非零可換環 $R$ に対して $R^m\\simeq R^n$ なら $m=n$．\n\\proofhead 極大イデアル $\\mathfrak m$ を取り，$R^m\\to R^n$ の同型は $\\mathfrak m R^m$ を $\\mathfrak m R^n$ に移す．実際，$\\mathfrak m M$ は $am$ ($a\\in\\mathfrak m$) の有限和全体であるから準同型で保存される．逆写像も同様．従って剰余は体 $R/\\mathfrak m$ 上の線形空間の同型 $(R/\\mathfrak m)^m\\simeq(R/\\mathfrak m)^n$ を与える．線形代数学 I の次元の一意性により $m=n$．\\proofend",
+      "full_tex": "\\st{定理}{有限自由加群の階数} 非負整数 $m,n$ をとる． 非零可換環 $R$ に対して $R^m\\simeq R^n$ なら $m=n$．\n\\proofhead 極大イデアル $\\mathfrak m$ を取り，$R^m\\to R^n$ の同型は $\\mathfrak m R^m$ を $\\mathfrak m R^n$ に移す．実際，$\\mathfrak m M$ は $am$ ($a\\in\\mathfrak m$) の有限和全体であるから準同型で保存される．逆写像も同様．従って剰余は体 $R/\\mathfrak m$ 上の線形空間の同型 $(R/\\mathfrak m)^m\\simeq(R/\\mathfrak m)^n$ を与える．線形代数学 I の次元の一意性により $m=n$．\\proofend",
       "source": {
         "path": "lectures/RING/preview/11.tex",
-        "blob_sha": "daec2ac21175255a08c35d4814f6b16738abb325",
+        "blob_sha": "9a38e62b4b7d744ece6c5f26851210ed0f88126b",
         "first_line": 10,
         "last_line": 11
       },
@@ -4735,7 +4735,7 @@
       "full_tex": "\\st{例題}{関係式の行列} 二元 $u,v$ に $2u+v=0,3v=0$ の関係を課した $\\Z$ 加群を求めよ．\n\\solutionhead $v=-2u$ なので $6u=0$．$\\Z^2$ から $\\Z/6\\Z$ に $(a,b)\\mapsto\\overline{a-2b}$ と写す．全射で関係ベクトル $(2,1),(0,3)$ を核に含む．逆に $a-2b=6k$ なら $(a,b)=(b+3k)(2,1)-k(0,3)$．従って核はこの二列の張る加群である．余核は $\\Z/6\\Z$ と同型．",
       "source": {
         "path": "lectures/RING/preview/11.tex",
-        "blob_sha": "daec2ac21175255a08c35d4814f6b16738abb325",
+        "blob_sha": "9a38e62b4b7d744ece6c5f26851210ed0f88126b",
         "first_line": 12,
         "last_line": 13
       },
@@ -4758,7 +4758,7 @@
       "full_tex": "\\st{命題}{有限生成と直和} 任意の環上で有限生成加群 $M,N$ の直和は有限生成であり，逆に $M\\oplus N$ が有限生成なら各因子は有限生成である．無限直和で無限個の成分が非零なら有限生成ではない．\n\\proofhead 有限生成系の標準包含の像を併せれば直和の生成系となる．逆に射影で生成系を移せばよい．無限直和の有限生成候補の台の和集合は有限であり，その外側にある非零成分は生成できない．\\proofend",
       "source": {
         "path": "lectures/RING/preview/11.tex",
-        "blob_sha": "daec2ac21175255a08c35d4814f6b16738abb325",
+        "blob_sha": "9a38e62b4b7d744ece6c5f26851210ed0f88126b",
         "first_line": 14,
         "last_line": 15
       },
@@ -4781,7 +4781,7 @@
       "full_tex": "\\st{例題}{有限生成と有限表示の相違} $R=k[X_1,X_2,\\ldots]$ を有限個の変数のみを含む多項式の環とし，$I=(X_1,X_2,\\ldots)$ とする．$R/I$ は巡回加群だが有限表示を持たない．\n\\solutionhead $I$ は有限生成でない．実際，有限個の候補はある $X_1,\\ldots,X_N$ のみを用い，定数項零である．それらのイデアルは $(X_1,\\ldots,X_N)$ に含まれるが $X_{N+1}$ は含まれない（最初の $N$ 変数を零にする評価で分かる）．\n\n$R/I$ が有限表示 $R^m\\xrightarrow A R^n\\xrightarrow q R/I\\to0$ を持つと仮定する．$q(e_j)=a_j+I$，$q(v)=1+I$ となる $v\\in R^n$ を選ぶ．線形写像 $h:R^n\\to R$ を $h(e_j)=a_j$ とし，$b=h(v)$ とすれば $b-1\\in I$．$x\\in I$ に対して $xv\\in\\ker q=\\im A$，従って $xb=h(xv)\\in h(\\im A)$．よって $x=xb-x(b-1)$ は $h(Ae_i)$ と $b-1$ の有限個で生成されるイデアルに属する．これら自身も $I$ に属するから $I$ は有限生成となり矛盾する．",
       "source": {
         "path": "lectures/RING/preview/11.tex",
-        "blob_sha": "daec2ac21175255a08c35d4814f6b16738abb325",
+        "blob_sha": "9a38e62b4b7d744ece6c5f26851210ed0f88126b",
         "first_line": 16,
         "last_line": 19
       },
@@ -4804,7 +4804,7 @@
       "full_tex": "\\st{問}{非有限生成} $\\Q$ は $\\Z$ 加群として有限生成でないことを示せ．",
       "source": {
         "path": "lectures/RING/preview/11.tex",
-        "blob_sha": "daec2ac21175255a08c35d4814f6b16738abb325",
+        "blob_sha": "9a38e62b4b7d744ece6c5f26851210ed0f88126b",
         "first_line": 20,
         "last_line": 20
       },
@@ -4827,7 +4827,7 @@
       "full_tex": "\\st{問}{生成元と関係式} $R=k[X,Y]$ のイデアル $(X,Y)$ の二生成元の関係式全体を求めよ．",
       "source": {
         "path": "lectures/RING/preview/11.tex",
-        "blob_sha": "daec2ac21175255a08c35d4814f6b16738abb325",
+        "blob_sha": "9a38e62b4b7d744ece6c5f26851210ed0f88126b",
         "first_line": 21,
         "last_line": 21
       },
@@ -4850,7 +4850,7 @@
       "full_tex": "\\st{問}{直和と直積} 無限個の非零加群に対して標準包含 $\\bigoplus M_i\\to\\prod M_i$ が全射でないことを示せ．",
       "source": {
         "path": "lectures/RING/preview/11.tex",
-        "blob_sha": "daec2ac21175255a08c35d4814f6b16738abb325",
+        "blob_sha": "9a38e62b4b7d744ece6c5f26851210ed0f88126b",
         "first_line": 22,
         "last_line": 22
       },
@@ -4868,12 +4868,12 @@
       "environment": "st",
       "title": "完全列",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "加群準同型の列 $L\\xrightarrow{f}M\\xrightarrow{g}N$ が $M$ で完全とは $\\im f=\\ker g$ のことである．列 $0\\to L\\xrightarrow{f}M\\xrightarrow{g}N\\to0$ が各位置で完全なとき短完全列という．すなわち $f$ は単射，$g$ は全射，$\\im f=\\ker g$ である．",
+      "statement_tex": "環 $R$ 上の加群 $L,M,N$ について，加群準同型の列 $L\\xrightarrow{f}M\\xrightarrow{g}N$ が $M$ で完全とは $\\im f=\\ker g$ のことである．列 $0\\to L\\xrightarrow{f}M\\xrightarrow{g}N\\to0$ が各位置で完全なとき短完全列という．すなわち $f$ は単射，$g$ は全射，$\\im f=\\ker g$ である．",
       "proof_or_solution_tex": null,
-      "full_tex": "\\st{定義}{完全列} 加群準同型の列 $L\\xrightarrow{f}M\\xrightarrow{g}N$ が $M$ で完全とは $\\im f=\\ker g$ のことである．列 $0\\to L\\xrightarrow{f}M\\xrightarrow{g}N\\to0$ が各位置で完全なとき短完全列という．すなわち $f$ は単射，$g$ は全射，$\\im f=\\ker g$ である．",
+      "full_tex": "\\st{定義}{完全列} 環 $R$ 上の加群 $L,M,N$ について，加群準同型の列 $L\\xrightarrow{f}M\\xrightarrow{g}N$ が $M$ で完全とは $\\im f=\\ker g$ のことである．列 $0\\to L\\xrightarrow{f}M\\xrightarrow{g}N\\to0$ が各位置で完全なとき短完全列という．すなわち $f$ は単射，$g$ は全射，$\\im f=\\ker g$ である．",
       "source": {
         "path": "lectures/RING/preview/12.tex",
-        "blob_sha": "5614dcbb9df35ee2a6692d13feed794545a3c7d1",
+        "blob_sha": "cd93674a537fed2cd620515b91b9033fea73b44f",
         "first_line": 2,
         "last_line": 2
       },
@@ -4891,12 +4891,12 @@
       "environment": "st",
       "title": "標準短完全列",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "任意の部分加群 $L\\subset M$ に対して $0\\to L\\to M\\to M/L\\to0$ は短完全列である．任意の短完全列はこの形の列と同型である．\n",
+      "statement_tex": "環 $R$ 上の加群 $M$ について，任意の部分加群 $L\\subset M$ に対して $0\\to L\\to M\\to M/L\\to0$ は短完全列である．任意の短完全列はこの形の列と同型である．\n",
       "proof_or_solution_tex": "包含と商写像を取る．逆に $f$ により $L$ を像と同一視すれば $M/f(L)\\simeq N$ は第一準同型定理から従う．\\proofend",
-      "full_tex": "\\st{命題}{標準短完全列} 任意の部分加群 $L\\subset M$ に対して $0\\to L\\to M\\to M/L\\to0$ は短完全列である．任意の短完全列はこの形の列と同型である．\n\\proofhead 包含と商写像を取る．逆に $f$ により $L$ を像と同一視すれば $M/f(L)\\simeq N$ は第一準同型定理から従う．\\proofend",
+      "full_tex": "\\st{命題}{標準短完全列} 環 $R$ 上の加群 $M$ について，任意の部分加群 $L\\subset M$ に対して $0\\to L\\to M\\to M/L\\to0$ は短完全列である．任意の短完全列はこの形の列と同型である．\n\\proofhead 包含と商写像を取る．逆に $f$ により $L$ を像と同一視すれば $M/f(L)\\simeq N$ は第一準同型定理から従う．\\proofend",
       "source": {
         "path": "lectures/RING/preview/12.tex",
-        "blob_sha": "5614dcbb9df35ee2a6692d13feed794545a3c7d1",
+        "blob_sha": "cd93674a537fed2cd620515b91b9033fea73b44f",
         "first_line": 3,
         "last_line": 4
       },
@@ -4914,12 +4914,12 @@
       "environment": "st",
       "title": "分裂の同値条件",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "短完全列 $0\\to L\\xrightarrow{f}M\\xrightarrow{g}N\\to0$ において次は同値である．\n\\begin{enumerate}\n\\item $gs=\\id_N$ を満たす準同型 $s:N\\to M$ が存在する．\n\\item $rf=\\id_L$ を満たす準同型 $r:M\\to L$ が存在する．\n\\item $M\\simeq L\\oplus N$ なる同型で $f$ が第1成分への包含，$g$ が第2成分への射影に対応するものが存在する．\n\\end{enumerate}\n",
+      "statement_tex": "環 $R$ 上の短完全列 $0\\to L\\xrightarrow{f}M\\xrightarrow{g}N\\to0$ において次は同値である．\n\\begin{enumerate}\n\\item $gs=\\id_N$ を満たす準同型 $s:N\\to M$ が存在する．\n\\item $rf=\\id_L$ を満たす準同型 $r:M\\to L$ が存在する．\n\\item $M\\simeq L\\oplus N$ なる同型で $f$ が第1成分への包含，$g$ が第2成分への射影に対応するものが存在する．\n\\end{enumerate}\n",
       "proof_or_solution_tex": "(1) なら任意の $m$ は $m-sg(m)\\in\\ker g=\\im f$ により $m=f(l)+s(n)$ と書ける．$f(l)+s(n)=0$ に $g$ を作用させれば $n=0$，さらに $l=0$ だから一意である．従って $(l,n)\\mapsto f(l)+s(n)$ は所望の同型．(3) なら射影が (2) を与える．(2) なら $m=f(r(m))+(m-f(r(m)))$ で第2項は $\\ker r$ に属す．$\\ker r\\cap\\im f=0$．$g|_{\\ker r}$ は単射で，上の分解により全射である．逆写像を包含と合成すれば (1)．\\proofend",
-      "full_tex": "\\st{定理}{分裂の同値条件} 短完全列 $0\\to L\\xrightarrow{f}M\\xrightarrow{g}N\\to0$ において次は同値である．\n\\begin{enumerate}\n\\item $gs=\\id_N$ を満たす準同型 $s:N\\to M$ が存在する．\n\\item $rf=\\id_L$ を満たす準同型 $r:M\\to L$ が存在する．\n\\item $M\\simeq L\\oplus N$ なる同型で $f$ が第1成分への包含，$g$ が第2成分への射影に対応するものが存在する．\n\\end{enumerate}\n\\proofhead (1) なら任意の $m$ は $m-sg(m)\\in\\ker g=\\im f$ により $m=f(l)+s(n)$ と書ける．$f(l)+s(n)=0$ に $g$ を作用させれば $n=0$，さらに $l=0$ だから一意である．従って $(l,n)\\mapsto f(l)+s(n)$ は所望の同型．(3) なら射影が (2) を与える．(2) なら $m=f(r(m))+(m-f(r(m)))$ で第2項は $\\ker r$ に属す．$\\ker r\\cap\\im f=0$．$g|_{\\ker r}$ は単射で，上の分解により全射である．逆写像を包含と合成すれば (1)．\\proofend",
+      "full_tex": "\\st{定理}{分裂の同値条件} 環 $R$ 上の短完全列 $0\\to L\\xrightarrow{f}M\\xrightarrow{g}N\\to0$ において次は同値である．\n\\begin{enumerate}\n\\item $gs=\\id_N$ を満たす準同型 $s:N\\to M$ が存在する．\n\\item $rf=\\id_L$ を満たす準同型 $r:M\\to L$ が存在する．\n\\item $M\\simeq L\\oplus N$ なる同型で $f$ が第1成分への包含，$g$ が第2成分への射影に対応するものが存在する．\n\\end{enumerate}\n\\proofhead (1) なら任意の $m$ は $m-sg(m)\\in\\ker g=\\im f$ により $m=f(l)+s(n)$ と書ける．$f(l)+s(n)=0$ に $g$ を作用させれば $n=0$，さらに $l=0$ だから一意である．従って $(l,n)\\mapsto f(l)+s(n)$ は所望の同型．(3) なら射影が (2) を与える．(2) なら $m=f(r(m))+(m-f(r(m)))$ で第2項は $\\ker r$ に属す．$\\ker r\\cap\\im f=0$．$g|_{\\ker r}$ は単射で，上の分解により全射である．逆写像を包含と合成すれば (1)．\\proofend",
       "source": {
         "path": "lectures/RING/preview/12.tex",
-        "blob_sha": "5614dcbb9df35ee2a6692d13feed794545a3c7d1",
+        "blob_sha": "cd93674a537fed2cd620515b91b9033fea73b44f",
         "first_line": 5,
         "last_line": 11
       },
@@ -4942,7 +4942,7 @@
       "full_tex": "\\st{系}{自由加群への全射} 短完全列で $N$ が自由なら分裂する．\n\\proofhead $N$ の基底の各元 $e_i$ に対し逆像 $m_i\\in M$ を取る．自由加群の普遍性で $s(e_i)=m_i$ なる準同型 $s$ を作れば，$gs$ と恒等写像は基底上で一致する．\\proofend",
       "source": {
         "path": "lectures/RING/preview/12.tex",
-        "blob_sha": "5614dcbb9df35ee2a6692d13feed794545a3c7d1",
+        "blob_sha": "cd93674a537fed2cd620515b91b9033fea73b44f",
         "first_line": 12,
         "last_line": 13
       },
@@ -4960,12 +4960,12 @@
       "environment": "st",
       "title": "Homの左完全性",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "短完全列 $0\\to L\\xrightarrow f M\\xrightarrow g N\\to0$ と加群 $P$ に対し\n\\[0\\longrightarrow\\Hom_R(P,L)\\xrightarrow{f\\circ-}\\Hom_R(P,M)\\xrightarrow{g\\circ-}\\Hom_R(P,N)\\]\nはAbel群の完全列である．$P$ が自由なら末尾の写像も全射となる．\n",
+      "statement_tex": "環 $R$ 上の短完全列 $0\\to L\\xrightarrow f M\\xrightarrow g N\\to0$ と加群 $P$ に対し\n\\[0\\longrightarrow\\Hom_R(P,L)\\xrightarrow{f\\circ-}\\Hom_R(P,M)\\xrightarrow{g\\circ-}\\Hom_R(P,N)\\]\nはAbel群の完全列である．$P$ が自由なら末尾の写像も全射となる．\n",
       "proof_or_solution_tex": "$f$ の単射性から合成写像は単射．$gh=0$ なら $h(P)\\subset\\im f$ であり，各 $h(x)$ の $f$ による逆像を一意に取れば準同型 $P\\to L$ となる．逆の包含は $gf=0$ による．$P$ が自由なら任意の $P\\to N$ に対し基底の像を $M$ に持ち上げて延長する．\\proofend",
-      "full_tex": "\\st{命題}{Homの左完全性} 短完全列 $0\\to L\\xrightarrow f M\\xrightarrow g N\\to0$ と加群 $P$ に対し\n\\[0\\longrightarrow\\Hom_R(P,L)\\xrightarrow{f\\circ-}\\Hom_R(P,M)\\xrightarrow{g\\circ-}\\Hom_R(P,N)\\]\nはAbel群の完全列である．$P$ が自由なら末尾の写像も全射となる．\n\\proofhead $f$ の単射性から合成写像は単射．$gh=0$ なら $h(P)\\subset\\im f$ であり，各 $h(x)$ の $f$ による逆像を一意に取れば準同型 $P\\to L$ となる．逆の包含は $gf=0$ による．$P$ が自由なら任意の $P\\to N$ に対し基底の像を $M$ に持ち上げて延長する．\\proofend",
+      "full_tex": "\\st{命題}{Homの左完全性} 環 $R$ 上の短完全列 $0\\to L\\xrightarrow f M\\xrightarrow g N\\to0$ と加群 $P$ に対し\n\\[0\\longrightarrow\\Hom_R(P,L)\\xrightarrow{f\\circ-}\\Hom_R(P,M)\\xrightarrow{g\\circ-}\\Hom_R(P,N)\\]\nはAbel群の完全列である．$P$ が自由なら末尾の写像も全射となる．\n\\proofhead $f$ の単射性から合成写像は単射．$gh=0$ なら $h(P)\\subset\\im f$ であり，各 $h(x)$ の $f$ による逆像を一意に取れば準同型 $P\\to L$ となる．逆の包含は $gf=0$ による．$P$ が自由なら任意の $P\\to N$ に対し基底の像を $M$ に持ち上げて延長する．\\proofend",
       "source": {
         "path": "lectures/RING/preview/12.tex",
-        "blob_sha": "5614dcbb9df35ee2a6692d13feed794545a3c7d1",
+        "blob_sha": "cd93674a537fed2cd620515b91b9033fea73b44f",
         "first_line": 14,
         "last_line": 17
       },
@@ -4988,7 +4988,7 @@
       "full_tex": "\\st{例題}{分裂しない短完全列} $0\\to\\Z\\xrightarrow{\\times n}\\Z\\to\\Z/n\\Z\\to0$ ($n\\ge2$) は分裂しない．\n\\solutionhead もし切断 $s$ があれば $n s(\\bar1)=s(n\\bar1)=0$．$\\Z$ はねじれを持たないので $s(\\bar1)=0$ となり，商写像との合成が恒等写像であることに反する．",
       "source": {
         "path": "lectures/RING/preview/12.tex",
-        "blob_sha": "5614dcbb9df35ee2a6692d13feed794545a3c7d1",
+        "blob_sha": "cd93674a537fed2cd620515b91b9033fea73b44f",
         "first_line": 18,
         "last_line": 19
       },
@@ -5006,12 +5006,12 @@
       "environment": "st",
       "title": "反変Homの完全性",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "短完全列 $0\\to L\\xrightarrow f M\\xrightarrow g N\\to0$ と加群 $P$ に対し\n\\[0\\longrightarrow\\Hom_R(N,P)\\xrightarrow{-\\circ g}\\Hom_R(M,P)\\xrightarrow{-\\circ f}\\Hom_R(L,P)\\]\nは完全である．列が分裂するときは末尾も全射である．\n",
+      "statement_tex": "環 $R$ 上の短完全列 $0\\to L\\xrightarrow f M\\xrightarrow g N\\to0$ と加群 $P$ に対し\n\\[0\\longrightarrow\\Hom_R(N,P)\\xrightarrow{-\\circ g}\\Hom_R(M,P)\\xrightarrow{-\\circ f}\\Hom_R(L,P)\\]\nは完全である．列が分裂するときは末尾も全射である．\n",
       "proof_or_solution_tex": "$g$ の全射性から $g$ との合成は単射．$hf=0$ なる $h:M\\to P$ は $\\im f$ 上で零なので，商加群の普遍性と $M/\\im f\\simeq N$ により一意に $g$ を経由する．逆包含は $gf=0$ による．分裂するとき $rf=1$ を満たす $r$ があり，任意の $u:L\\to P$ は $u r$ の $f$ による制限である．\\proofend",
-      "full_tex": "\\st{命題}{反変Homの完全性} 短完全列 $0\\to L\\xrightarrow f M\\xrightarrow g N\\to0$ と加群 $P$ に対し\n\\[0\\longrightarrow\\Hom_R(N,P)\\xrightarrow{-\\circ g}\\Hom_R(M,P)\\xrightarrow{-\\circ f}\\Hom_R(L,P)\\]\nは完全である．列が分裂するときは末尾も全射である．\n\\proofhead $g$ の全射性から $g$ との合成は単射．$hf=0$ なる $h:M\\to P$ は $\\im f$ 上で零なので，商加群の普遍性と $M/\\im f\\simeq N$ により一意に $g$ を経由する．逆包含は $gf=0$ による．分裂するとき $rf=1$ を満たす $r$ があり，任意の $u:L\\to P$ は $u r$ の $f$ による制限である．\\proofend",
+      "full_tex": "\\st{命題}{反変Homの完全性} 環 $R$ 上の短完全列 $0\\to L\\xrightarrow f M\\xrightarrow g N\\to0$ と加群 $P$ に対し\n\\[0\\longrightarrow\\Hom_R(N,P)\\xrightarrow{-\\circ g}\\Hom_R(M,P)\\xrightarrow{-\\circ f}\\Hom_R(L,P)\\]\nは完全である．列が分裂するときは末尾も全射である．\n\\proofhead $g$ の全射性から $g$ との合成は単射．$hf=0$ なる $h:M\\to P$ は $\\im f$ 上で零なので，商加群の普遍性と $M/\\im f\\simeq N$ により一意に $g$ を経由する．逆包含は $gf=0$ による．分裂するとき $rf=1$ を満たす $r$ があり，任意の $u:L\\to P$ は $u r$ の $f$ による制限である．\\proofend",
       "source": {
         "path": "lectures/RING/preview/12.tex",
-        "blob_sha": "5614dcbb9df35ee2a6692d13feed794545a3c7d1",
+        "blob_sha": "cd93674a537fed2cd620515b91b9033fea73b44f",
         "first_line": 20,
         "last_line": 23
       },
@@ -5034,7 +5034,7 @@
       "full_tex": "\\st{例題}{反変Homの全射性の失敗} $0\\to\\Z\\xrightarrow{\\times n}\\Z\\to\\Z/n\\Z\\to0$ に $\\Hom_{\\Z}(-,\\Z)$ を適用すると，$0\\to0\\to\\Z\\xrightarrow{\\times n}\\Z$ が得られる．\n\\solutionhead $\\Hom_{\\Z}(\\Z/n\\Z,\\Z)=0$ であり，$\\Hom_{\\Z}(\\Z,\\Z)$ は $1$ の像によって $\\Z$ と同一視できる．$h\\circ(\\times n)$ は $1$ を $nh(1)$ に移すから最後の写像は $n$ 倍である．$n\\ge2$ では全射でない．",
       "source": {
         "path": "lectures/RING/preview/12.tex",
-        "blob_sha": "5614dcbb9df35ee2a6692d13feed794545a3c7d1",
+        "blob_sha": "cd93674a537fed2cd620515b91b9033fea73b44f",
         "first_line": 24,
         "last_line": 25
       },
@@ -5057,7 +5057,7 @@
       "full_tex": "\\st{命題}{有限生成性の拡大} 短完全列の両端 $L,N$ が有限生成なら $M$ は有限生成である．\n\\proofhead $L$ の生成系 $l_i$ と $N$ の生成系 $n_j$ を選ぶ．$g(m_j)=n_j$ となる $m_j$ を選ぶ．任意の $m$ について $g(m)=\\sum b_j n_j$ なら $m-\\sum b_j m_j\\in\\ker g=\\im f$ なので $f(l_i)$ の線形結合である．従って有限個の $f(l_i),m_j$ が $M$ を生成する．分裂は必要ない．\\proofend",
       "source": {
         "path": "lectures/RING/preview/12.tex",
-        "blob_sha": "5614dcbb9df35ee2a6692d13feed794545a3c7d1",
+        "blob_sha": "cd93674a537fed2cd620515b91b9033fea73b44f",
         "first_line": 26,
         "last_line": 27
       },
@@ -5080,7 +5080,7 @@
       "full_tex": "\\st{命題}{完全列の貼り合わせ} $L\\xrightarrow f M\\xrightarrow g N$ が $M$ で完全なら，$0\\to\\ker f\\to L\\to\\im f\\to0$ と $0\\to\\im f\\to M\\to\\im g\\to0$ は短完全列である．\n\\proofhead それぞれ核への包含と像への制限を用いる．二番目の列が中央で完全であることはもとの列の仮定そのものである．従って長い完全列も短完全列の連続として考えることができる．\\proofend",
       "source": {
         "path": "lectures/RING/preview/12.tex",
-        "blob_sha": "5614dcbb9df35ee2a6692d13feed794545a3c7d1",
+        "blob_sha": "cd93674a537fed2cd620515b91b9033fea73b44f",
         "first_line": 28,
         "last_line": 29
       },
@@ -5103,7 +5103,7 @@
       "full_tex": "\\st{例題}{次元の加法性と交代和} 有限次元線形空間の完全列 $0\\to V_0\\to V_1\\to\\cdots\\to V_n\\to0$ に対して $\\sum_{i=0}^n(-1)^i\\dim V_i=0$ である．\n\\solutionhead $W_i=\\im(V_{i-1}\\to V_i)$ と置き，端では $W_0=W_{n+1}=0$ とする．完全性より $0\\to W_i\\to V_i\\to W_{i+1}\\to0$ は短完全列である．線形空間は自由加群なのでこの列は分裂し $\\dim V_i=\\dim W_i+\\dim W_{i+1}$．交代和を取れば内部の次元は相殺され端の項は零．同じ論法は有限Abel群の位数の対数にも適用できる．",
       "source": {
         "path": "lectures/RING/preview/12.tex",
-        "blob_sha": "5614dcbb9df35ee2a6692d13feed794545a3c7d1",
+        "blob_sha": "cd93674a537fed2cd620515b91b9033fea73b44f",
         "first_line": 30,
         "last_line": 31
       },
@@ -5126,7 +5126,7 @@
       "full_tex": "\\st{問}{同型と分裂} 短完全列で $M$ が有限生成なら $N$ が有限生成であることを示せ．$L$ も有限生成とは限らないことを第11回の無限変数環の例で示せ．",
       "source": {
         "path": "lectures/RING/preview/12.tex",
-        "blob_sha": "5614dcbb9df35ee2a6692d13feed794545a3c7d1",
+        "blob_sha": "cd93674a537fed2cd620515b91b9033fea73b44f",
         "first_line": 32,
         "last_line": 32
       },
@@ -5149,7 +5149,7 @@
       "full_tex": "\\st{問}{Homの全射性の失敗} 上の非分裂列に $\\Hom_{\\Z}(\\Z/n\\Z,-)$ を適用し，末尾の写像が全射でないことを確かめよ．",
       "source": {
         "path": "lectures/RING/preview/12.tex",
-        "blob_sha": "5614dcbb9df35ee2a6692d13feed794545a3c7d1",
+        "blob_sha": "cd93674a537fed2cd620515b91b9033fea73b44f",
         "first_line": 33,
         "last_line": 33
       },
@@ -5172,7 +5172,7 @@
       "full_tex": "\\st{問}{分裂と自由性} $R$ を非零可換環とする．$R^n\\to R^m$ が全射なら切断を持つことを示せ．さらに極大イデアルによる剰余を用いて $m\\le n$ を示せ．",
       "source": {
         "path": "lectures/RING/preview/12.tex",
-        "blob_sha": "5614dcbb9df35ee2a6692d13feed794545a3c7d1",
+        "blob_sha": "cd93674a537fed2cd620515b91b9033fea73b44f",
         "first_line": 34,
         "last_line": 34
       },
@@ -5305,12 +5305,12 @@
       "environment": "st",
       "title": "自由加群の部分加群",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "$R^n$ の任意の部分加群 $N$ は有限自由で，階数は $n$ 以下である．\n",
+      "statement_tex": "PID $R$ と非負整数 $n$ について，$R^n$ の任意の部分加群 $N$ は有限自由で，階数は $n$ 以下である．\n",
       "proof_or_solution_tex": "$n$ に関する帰納法による．$n=0$ は自明．第1成分への射影 $\\pi$ に対し $\\pi(N)$ は $R$ のイデアル，従って $(a)$ と書ける．$a=0$ なら $N\\subset0\\oplus R^{n-1}$ なので帰納法でよい．$a\\ne0$ のとき $v\\in N$ で $\\pi(v)=a$ なるものを選ぶ．任意の $x\\in N$ に対し $\\pi(x)=ba$ と書けば $x-bv\\in N\\cap\\ker\\pi$．また $cv\\in\\ker\\pi$ なら $ca=0$ より $c=0$．従って\n\\[N=Rv\\oplus(N\\cap\\ker\\pi).\\]\n$Rv\\simeq R$ であり，第2項は $R^{n-1}$ の部分加群である．帰納法によって基底を得る．\\proofend",
-      "full_tex": "\\st{定理}{自由加群の部分加群} $R^n$ の任意の部分加群 $N$ は有限自由で，階数は $n$ 以下である．\n\\proofhead $n$ に関する帰納法による．$n=0$ は自明．第1成分への射影 $\\pi$ に対し $\\pi(N)$ は $R$ のイデアル，従って $(a)$ と書ける．$a=0$ なら $N\\subset0\\oplus R^{n-1}$ なので帰納法でよい．$a\\ne0$ のとき $v\\in N$ で $\\pi(v)=a$ なるものを選ぶ．任意の $x\\in N$ に対し $\\pi(x)=ba$ と書けば $x-bv\\in N\\cap\\ker\\pi$．また $cv\\in\\ker\\pi$ なら $ca=0$ より $c=0$．従って\n\\[N=Rv\\oplus(N\\cap\\ker\\pi).\\]\n$Rv\\simeq R$ であり，第2項は $R^{n-1}$ の部分加群である．帰納法によって基底を得る．\\proofend",
+      "full_tex": "\\st{定理}{自由加群の部分加群} PID $R$ と非負整数 $n$ について，$R^n$ の任意の部分加群 $N$ は有限自由で，階数は $n$ 以下である．\n\\proofhead $n$ に関する帰納法による．$n=0$ は自明．第1成分への射影 $\\pi$ に対し $\\pi(N)$ は $R$ のイデアル，従って $(a)$ と書ける．$a=0$ なら $N\\subset0\\oplus R^{n-1}$ なので帰納法でよい．$a\\ne0$ のとき $v\\in N$ で $\\pi(v)=a$ なるものを選ぶ．任意の $x\\in N$ に対し $\\pi(x)=ba$ と書けば $x-bv\\in N\\cap\\ker\\pi$．また $cv\\in\\ker\\pi$ なら $ca=0$ より $c=0$．従って\n\\[N=Rv\\oplus(N\\cap\\ker\\pi).\\]\n$Rv\\simeq R$ であり，第2項は $R^{n-1}$ の部分加群である．帰納法によって基底を得る．\\proofend",
       "source": {
         "path": "lectures/RING/preview/13.tex",
-        "blob_sha": "4cb5a775da6f0fd969d87cc25b262525d56e0066",
+        "blob_sha": "00cbcf9b20489af267d5eaa2e31364754005b0db",
         "first_line": 3,
         "last_line": 6
       },
@@ -5333,7 +5333,7 @@
       "full_tex": "\\st{系}{有限表示} PID上の有限生成加群は有限表示を持つ．その部分加群も有限生成である．\n\\proofhead $R^n\\to M$ の核は前定理で有限生成．部分加群 $L\\subset M$ の逆像も有限生成で，その生成元の像が $L$ を生成する．\\proofend",
       "source": {
         "path": "lectures/RING/preview/13.tex",
-        "blob_sha": "4cb5a775da6f0fd969d87cc25b262525d56e0066",
+        "blob_sha": "00cbcf9b20489af267d5eaa2e31364754005b0db",
         "first_line": 7,
         "last_line": 8
       },
@@ -5351,12 +5351,12 @@
       "environment": "st",
       "title": "ねじれ部分加群",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "整域上の加群 $M$ に対し $T(M)=\\{x\\in M:\\exists a\\ne0,ax=0\\}$ とおく．$T(M)=M$ ならねじれ加群，$T(M)=0$ ならねじれなしという．",
+      "statement_tex": "整域 $R$ をとる． 整域上の加群 $M$ に対し $T(M)=\\{x\\in M:\\exists a\\ne0,ax=0\\}$ とおく．$T(M)=M$ ならねじれ加群，$T(M)=0$ ならねじれなしという．",
       "proof_or_solution_tex": null,
-      "full_tex": "\\st{定義}{ねじれ部分加群} 整域上の加群 $M$ に対し $T(M)=\\{x\\in M:\\exists a\\ne0,ax=0\\}$ とおく．$T(M)=M$ ならねじれ加群，$T(M)=0$ ならねじれなしという．",
+      "full_tex": "\\st{定義}{ねじれ部分加群} 整域 $R$ をとる． 整域上の加群 $M$ に対し $T(M)=\\{x\\in M:\\exists a\\ne0,ax=0\\}$ とおく．$T(M)=M$ ならねじれ加群，$T(M)=0$ ならねじれなしという．",
       "source": {
         "path": "lectures/RING/preview/13.tex",
-        "blob_sha": "4cb5a775da6f0fd969d87cc25b262525d56e0066",
+        "blob_sha": "00cbcf9b20489af267d5eaa2e31364754005b0db",
         "first_line": 9,
         "last_line": 9
       },
@@ -5374,12 +5374,12 @@
       "environment": "st",
       "title": "ねじれなし商",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "$T(M)$ は部分加群であり，$M/T(M)$ はねじれなしである．\n",
+      "statement_tex": "整域 $R$ 上の加群 $M$ のねじれ部分 $T(M)$ について，$T(M)$ は部分加群であり，$M/T(M)$ はねじれなしである．\n",
       "proof_or_solution_tex": "$ax=by=0$，$a,b\\ne0$ なら $ab(x-y)=0$ かつ $ab\\ne0$．スカラー倍にも閉じる．$c(x+T(M))=0$ かつ $c\\ne0$ なら $cx\\in T(M)$，従って $dcx=0$ なる $d\\ne0$ がある．$dc\\ne0$ より $x\\in T(M)$．\\proofend",
-      "full_tex": "\\st{命題}{ねじれなし商} $T(M)$ は部分加群であり，$M/T(M)$ はねじれなしである．\n\\proofhead $ax=by=0$，$a,b\\ne0$ なら $ab(x-y)=0$ かつ $ab\\ne0$．スカラー倍にも閉じる．$c(x+T(M))=0$ かつ $c\\ne0$ なら $cx\\in T(M)$，従って $dcx=0$ なる $d\\ne0$ がある．$dc\\ne0$ より $x\\in T(M)$．\\proofend",
+      "full_tex": "\\st{命題}{ねじれなし商} 整域 $R$ 上の加群 $M$ のねじれ部分 $T(M)$ について，$T(M)$ は部分加群であり，$M/T(M)$ はねじれなしである．\n\\proofhead $ax=by=0$，$a,b\\ne0$ なら $ab(x-y)=0$ かつ $ab\\ne0$．スカラー倍にも閉じる．$c(x+T(M))=0$ かつ $c\\ne0$ なら $cx\\in T(M)$，従って $dcx=0$ なる $d\\ne0$ がある．$dc\\ne0$ より $x\\in T(M)$．\\proofend",
       "source": {
         "path": "lectures/RING/preview/13.tex",
-        "blob_sha": "4cb5a775da6f0fd969d87cc25b262525d56e0066",
+        "blob_sha": "00cbcf9b20489af267d5eaa2e31364754005b0db",
         "first_line": 10,
         "last_line": 11
       },
@@ -5397,12 +5397,12 @@
       "environment": "st",
       "title": "ねじれなし有限生成加群",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "PID上の有限生成ねじれなし加群は自由である．\n",
+      "statement_tex": "PID $R$ 上の有限生成ねじれなし加群は自由である．\n",
       "proof_or_solution_tex": "有限生成系から極大な線形独立部分族 $e_1,\\ldots,e_r$ を選ぶ．残りの各生成元 $x_j$ について，極大性から $a_jx_j+\\sum_i b_{ij}e_i=0$ となる非自明な関係があり，独立性から $a_j\\ne0$．$a=\\prod_j a_j$ とすれば $a\\ne0$ で $aM\\subset F=\\sum Re_i\\simeq R^r$．ねじれなし性から $x\\mapsto ax$ は単射であり $M\\simeq aM$．自由加群の部分加群定理により結論を得る．\\proofend",
-      "full_tex": "\\st{定理}{ねじれなし有限生成加群} PID上の有限生成ねじれなし加群は自由である．\n\\proofhead 有限生成系から極大な線形独立部分族 $e_1,\\ldots,e_r$ を選ぶ．残りの各生成元 $x_j$ について，極大性から $a_jx_j+\\sum_i b_{ij}e_i=0$ となる非自明な関係があり，独立性から $a_j\\ne0$．$a=\\prod_j a_j$ とすれば $a\\ne0$ で $aM\\subset F=\\sum Re_i\\simeq R^r$．ねじれなし性から $x\\mapsto ax$ は単射であり $M\\simeq aM$．自由加群の部分加群定理により結論を得る．\\proofend",
+      "full_tex": "\\st{定理}{ねじれなし有限生成加群} PID $R$ 上の有限生成ねじれなし加群は自由である．\n\\proofhead 有限生成系から極大な線形独立部分族 $e_1,\\ldots,e_r$ を選ぶ．残りの各生成元 $x_j$ について，極大性から $a_jx_j+\\sum_i b_{ij}e_i=0$ となる非自明な関係があり，独立性から $a_j\\ne0$．$a=\\prod_j a_j$ とすれば $a\\ne0$ で $aM\\subset F=\\sum Re_i\\simeq R^r$．ねじれなし性から $x\\mapsto ax$ は単射であり $M\\simeq aM$．自由加群の部分加群定理により結論を得る．\\proofend",
       "source": {
         "path": "lectures/RING/preview/13.tex",
-        "blob_sha": "4cb5a775da6f0fd969d87cc25b262525d56e0066",
+        "blob_sha": "00cbcf9b20489af267d5eaa2e31364754005b0db",
         "first_line": 12,
         "last_line": 13
       },
@@ -5425,7 +5425,7 @@
       "full_tex": "\\st{系}{ねじれと自由部分の分離} PID上の有限生成加群は $M\\simeq R^r\\oplus T(M)$ と分解する．$r$ は一意である．\n\\proofhead $M/T(M)$ は有限生成ねじれなしだから有限自由．標準短完全列は第12回の系により分裂する．階数 $r$ は $M/T(M)$ の階数であり，第11回の定理で一意である．\\proofend",
       "source": {
         "path": "lectures/RING/preview/13.tex",
-        "blob_sha": "4cb5a775da6f0fd969d87cc25b262525d56e0066",
+        "blob_sha": "00cbcf9b20489af267d5eaa2e31364754005b0db",
         "first_line": 14,
         "last_line": 15
       },
@@ -5448,7 +5448,7 @@
       "full_tex": "\\st{例題}{部分格子} $N=\\{(x,y)\\in\\Z^2: x+y\\equiv0\\pmod 3\\}$ の基底を求めよ．\n\\solutionhead $x+y=3k$ より $(x,y)=x(1,-1)+k(0,3)$．この二元は独立である．従って $N$ は階数2の自由加群だが $\\Z^2/N\\simeq\\Z/3\\Z$ は自由でない．",
       "source": {
         "path": "lectures/RING/preview/13.tex",
-        "blob_sha": "4cb5a775da6f0fd969d87cc25b262525d56e0066",
+        "blob_sha": "00cbcf9b20489af267d5eaa2e31364754005b0db",
         "first_line": 16,
         "last_line": 17
       },
@@ -5471,7 +5471,7 @@
       "full_tex": "\\st{命題}{有限生成ねじれ加群の消去元} 整域 $R$ 上の有限生成ねじれ加群 $M$ には $aM=0$ となる非零元 $a\\in R$ が存在する．PIDなら $\\Ann(M)$ は非零主イデアルである．\n\\proofhead 生成元 $m_1,\\ldots,m_n$ ごとに $a_i\\ne0$ で $a_im_i=0$ とする．積 $a=\\prod_i a_i$ は非零で，全生成元を消去する．消去イデアルは非零でありPIDなら単項である．\\proofend",
       "source": {
         "path": "lectures/RING/preview/13.tex",
-        "blob_sha": "4cb5a775da6f0fd969d87cc25b262525d56e0066",
+        "blob_sha": "00cbcf9b20489af267d5eaa2e31364754005b0db",
         "first_line": 18,
         "last_line": 19
       },
@@ -5494,7 +5494,7 @@
       "full_tex": "\\st{例題}{ねじれなし性だけでは不十分} $\\Q$ は $\\Z$ 加群としてねじれなしだが自由でない．\n\\solutionhead $\\Q$ の任意の二つの非零元 $a,b$ は有理数なので $ma+nb=0$ となる整数 $m,n$ が同時に零でないように取れる．従って自由であれば基底は高々一元であり，非零なので階数1．しかし $\\Q$ が一つの有理数 $q$ で生成されるなら $q/2$ も $q$ の整数倍である必要があり矛盾する．有限生成の仮定を落とせない．",
       "source": {
         "path": "lectures/RING/preview/13.tex",
-        "blob_sha": "4cb5a775da6f0fd969d87cc25b262525d56e0066",
+        "blob_sha": "00cbcf9b20489af267d5eaa2e31364754005b0db",
         "first_line": 20,
         "last_line": 21
       },
@@ -5517,7 +5517,7 @@
       "full_tex": "\\st{例題}{商体で測る階数} $R$ をPID，$K=\\Frac(R)$ とし，$N\\subset R^n$ の $K$ 線形包を $KN\\subset K^n$ とする．$N$ の階数は $\\dim_K KN$ である．\n\\solutionhead $R$ 基底 $v_1,\\ldots,v_r$ が $K$ 上で線形従属なら非自明な関係の係数の共通分母を払うと $R$ 上の非自明な関係となる．従って $K$ 上独立．$N$ を $R$ 上で生成するから $KN$ を $K$ 上で生成する．この見方により $N$ の階数と $R^n/N$ のねじれ性の関係を調べられる．",
       "source": {
         "path": "lectures/RING/preview/13.tex",
-        "blob_sha": "4cb5a775da6f0fd969d87cc25b262525d56e0066",
+        "blob_sha": "00cbcf9b20489af267d5eaa2e31364754005b0db",
         "first_line": 22,
         "last_line": 23
       },
@@ -5540,7 +5540,7 @@
       "full_tex": "\\st{問}{仮定の必要性} $R=k[X,Y]$ でイデアル $(X,Y)$ は有限生成ねじれなしだが自由でないことを示せ．自由と仮定すれば，独立な二元 $a,b\\in R$ は関係 $ba-ab=0$ を持つことに注意せよ．",
       "source": {
         "path": "lectures/RING/preview/13.tex",
-        "blob_sha": "4cb5a775da6f0fd969d87cc25b262525d56e0066",
+        "blob_sha": "00cbcf9b20489af267d5eaa2e31364754005b0db",
         "first_line": 24,
         "last_line": 24
       },
@@ -5563,7 +5563,7 @@
       "full_tex": "\\st{問}{ねじれ部分} $M=\\Z\\oplus\\Z/12\\Z\\oplus\\Z/18\\Z$ の $T(M)$，$M/T(M)$ を求めよ．$T(M)$ を消去する非零整数全体を求めよ．",
       "source": {
         "path": "lectures/RING/preview/13.tex",
-        "blob_sha": "4cb5a775da6f0fd969d87cc25b262525d56e0066",
+        "blob_sha": "00cbcf9b20489af267d5eaa2e31364754005b0db",
         "first_line": 25,
         "last_line": 25
       },
@@ -5586,7 +5586,7 @@
       "full_tex": "\\st{問}{部分加群の階数} PID上の $R^n$ の部分加群 $N$ が階数 $n$ であることと $R^n/N$ がねじれ加群であることの同値性を証明せよ．",
       "source": {
         "path": "lectures/RING/preview/13.tex",
-        "blob_sha": "4cb5a775da6f0fd969d87cc25b262525d56e0066",
+        "blob_sha": "00cbcf9b20489af267d5eaa2e31364754005b0db",
         "first_line": 26,
         "last_line": 26
       },
@@ -5604,12 +5604,12 @@
       "environment": "st",
       "title": "行列の同値",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "$A,B\\in\\Mat_{m\\times n}(R)$ に対し可逆行列 $P\\in\\GL_m(R)$，$Q\\in\\GL_n(R)$ があって $B=PAQ$ となるとき同値という．これは定義域・終域で独立に基底を変更することに相当し，相似とは異なる．",
+      "statement_tex": "環 $R$ 上の行列 $A,B\\in\\Mat_{m\\times n}(R)$ に対し可逆行列 $P\\in\\GL_m(R)$，$Q\\in\\GL_n(R)$ があって $B=PAQ$ となるとき同値という．これは定義域・終域で独立に基底を変更することに相当し，相似とは異なる．",
       "proof_or_solution_tex": null,
-      "full_tex": "\\st{定義}{行列の同値} $A,B\\in\\Mat_{m\\times n}(R)$ に対し可逆行列 $P\\in\\GL_m(R)$，$Q\\in\\GL_n(R)$ があって $B=PAQ$ となるとき同値という．これは定義域・終域で独立に基底を変更することに相当し，相似とは異なる．",
+      "full_tex": "\\st{定義}{行列の同値} 環 $R$ 上の行列 $A,B\\in\\Mat_{m\\times n}(R)$ に対し可逆行列 $P\\in\\GL_m(R)$，$Q\\in\\GL_n(R)$ があって $B=PAQ$ となるとき同値という．これは定義域・終域で独立に基底を変更することに相当し，相似とは異なる．",
       "source": {
         "path": "lectures/RING/preview/14.tex",
-        "blob_sha": "2cef0197a565ecb4417196273a0d50dee512c367",
+        "blob_sha": "d1206b1cd5fc4e670cef2bd9373cc1e69a33f139",
         "first_line": 3,
         "last_line": 3
       },
@@ -5632,7 +5632,7 @@
       "full_tex": "\\st{補題}{Bézout操作} $a,b$ が同時に零でないとし，$(a,b)=(d)$ とする．$a=da',b=db'$，$d=ua+vb$ と書くと\n\\[\\begin{pmatrix}u&v\\\\-b'&a'\\end{pmatrix}\\binom{a}{b}=\\binom d0,\\qquad ua'+vb'=1.\\]\n従って左の行列は可逆である．行ベクトルについても転置した操作が可能である．\n\\proofhead 行列の行列式は $ua'+vb'=1$（$d\\ne0$ を消去）であり，逆行列を余因子により直接構成できる．\\proofend",
       "source": {
         "path": "lectures/RING/preview/14.tex",
-        "blob_sha": "2cef0197a565ecb4417196273a0d50dee512c367",
+        "blob_sha": "d1206b1cd5fc4e670cef2bd9373cc1e69a33f139",
         "first_line": 4,
         "last_line": 7
       },
@@ -5650,12 +5650,12 @@
       "environment": "st",
       "title": "Smith標準形の存在",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "任意の $A\\in\\Mat_{m\\times n}(R)$ は\n\\[D=\\operatorname{diag}(d_1,\\ldots,d_r,0,\\ldots,0),\\qquad d_i\\ne0,\\quad d_1\\mid\\cdots\\mid d_r\\]\nという長方形対角行列と同値である．\n",
+      "statement_tex": "PID $R$ 上の任意の行列 $A\\in\\Mat_{m\\times n}(R)$ は\n\\[D=\\operatorname{diag}(d_1,\\ldots,d_r,0,\\ldots,0),\\qquad d_i\\ne0,\\quad d_1\\mid\\cdots\\mid d_r\\]\nという長方形対角行列と同値である．\n",
       "proof_or_solution_tex": "$A=0$ 又は $m=0,n=0$ のいずれかなら自明．$A$ と同値な全ての行列の非零成分が生成する主イデアルのうち，包含に関して極大なもの $(d)$ を取る．第6回の昇鎖停止より存在する（存在しなければ真の昇鎖が作れる）．行列を取り替え，行・列交換によりその成分を左上に置く．\n\n第1列の成分 $b$ が $d$ で割れないなら，Bézout操作で左上成分を $(d,b)$ の生成元 $c$ にできる．$(d)\\subsetneq(c)$ となり極大性に反する．第1行も同様．従って第1列の他成分を行の加減で零にし，第1行の他成分を列の加減で零にできる．第1列の下方は零になっているため，後者の操作はその零を壊さない．結果は\n\\[\\begin{pmatrix}d&0\\\\0&B\\end{pmatrix}.\\]\n\nもし $B$ の成分 $b$ が $d$ で割れなければ，その成分の属する行を第1行に加える．左上の $d$ は変わらず，第1行に $b$ が現れる．Bézout列操作によって再び極大性に反する．従って $B$ の全成分が $d$ の倍数である．$\\min(m,n)$ についての帰納法で $B$ を整除順序付き対角形に変形する．その変形後の成分も元の成分の線形結合なので $d$ の倍数である．従って整除鎖全体が得られる．\\proofend",
-      "full_tex": "\\st{定理}{Smith標準形の存在} 任意の $A\\in\\Mat_{m\\times n}(R)$ は\n\\[D=\\operatorname{diag}(d_1,\\ldots,d_r,0,\\ldots,0),\\qquad d_i\\ne0,\\quad d_1\\mid\\cdots\\mid d_r\\]\nという長方形対角行列と同値である．\n\\proofhead $A=0$ 又は $m=0,n=0$ のいずれかなら自明．$A$ と同値な全ての行列の非零成分が生成する主イデアルのうち，包含に関して極大なもの $(d)$ を取る．第6回の昇鎖停止より存在する（存在しなければ真の昇鎖が作れる）．行列を取り替え，行・列交換によりその成分を左上に置く．\n\n第1列の成分 $b$ が $d$ で割れないなら，Bézout操作で左上成分を $(d,b)$ の生成元 $c$ にできる．$(d)\\subsetneq(c)$ となり極大性に反する．第1行も同様．従って第1列の他成分を行の加減で零にし，第1行の他成分を列の加減で零にできる．第1列の下方は零になっているため，後者の操作はその零を壊さない．結果は\n\\[\\begin{pmatrix}d&0\\\\0&B\\end{pmatrix}.\\]\n\nもし $B$ の成分 $b$ が $d$ で割れなければ，その成分の属する行を第1行に加える．左上の $d$ は変わらず，第1行に $b$ が現れる．Bézout列操作によって再び極大性に反する．従って $B$ の全成分が $d$ の倍数である．$\\min(m,n)$ についての帰納法で $B$ を整除順序付き対角形に変形する．その変形後の成分も元の成分の線形結合なので $d$ の倍数である．従って整除鎖全体が得られる．\\proofend",
+      "full_tex": "\\st{定理}{Smith標準形の存在} PID $R$ 上の任意の行列 $A\\in\\Mat_{m\\times n}(R)$ は\n\\[D=\\operatorname{diag}(d_1,\\ldots,d_r,0,\\ldots,0),\\qquad d_i\\ne0,\\quad d_1\\mid\\cdots\\mid d_r\\]\nという長方形対角行列と同値である．\n\\proofhead $A=0$ 又は $m=0,n=0$ のいずれかなら自明．$A$ と同値な全ての行列の非零成分が生成する主イデアルのうち，包含に関して極大なもの $(d)$ を取る．第6回の昇鎖停止より存在する（存在しなければ真の昇鎖が作れる）．行列を取り替え，行・列交換によりその成分を左上に置く．\n\n第1列の成分 $b$ が $d$ で割れないなら，Bézout操作で左上成分を $(d,b)$ の生成元 $c$ にできる．$(d)\\subsetneq(c)$ となり極大性に反する．第1行も同様．従って第1列の他成分を行の加減で零にし，第1行の他成分を列の加減で零にできる．第1列の下方は零になっているため，後者の操作はその零を壊さない．結果は\n\\[\\begin{pmatrix}d&0\\\\0&B\\end{pmatrix}.\\]\n\nもし $B$ の成分 $b$ が $d$ で割れなければ，その成分の属する行を第1行に加える．左上の $d$ は変わらず，第1行に $b$ が現れる．Bézout列操作によって再び極大性に反する．従って $B$ の全成分が $d$ の倍数である．$\\min(m,n)$ についての帰納法で $B$ を整除順序付き対角形に変形する．その変形後の成分も元の成分の線形結合なので $d$ の倍数である．従って整除鎖全体が得られる．\\proofend",
       "source": {
         "path": "lectures/RING/preview/14.tex",
-        "blob_sha": "2cef0197a565ecb4417196273a0d50dee512c367",
+        "blob_sha": "d1206b1cd5fc4e670cef2bd9373cc1e69a33f139",
         "first_line": 8,
         "last_line": 16
       },
@@ -5673,12 +5673,12 @@
       "environment": "st",
       "title": "小行列式イデアル",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "$A$ の全 $j$ 次小行列式で生成されるイデアルを $I_j(A)$ とする．$I_0(A)=R$，$j>\\min(m,n)$ なら $I_j(A)=0$ とする．",
+      "statement_tex": "PID $R$ 上の行列 $A\\in\\Mat_{m\\times n}(R)$ の全 $j$ 次（$j$ は非負整数）小行列式で生成されるイデアルを $I_j(A)$ とする．$I_0(A)=R$，$j>\\min(m,n)$ なら $I_j(A)=0$ とする．",
       "proof_or_solution_tex": null,
-      "full_tex": "\\st{定義}{小行列式イデアル} $A$ の全 $j$ 次小行列式で生成されるイデアルを $I_j(A)$ とする．$I_0(A)=R$，$j>\\min(m,n)$ なら $I_j(A)=0$ とする．",
+      "full_tex": "\\st{定義}{小行列式イデアル} PID $R$ 上の行列 $A\\in\\Mat_{m\\times n}(R)$ の全 $j$ 次（$j$ は非負整数）小行列式で生成されるイデアルを $I_j(A)$ とする．$I_0(A)=R$，$j>\\min(m,n)$ なら $I_j(A)=0$ とする．",
       "source": {
         "path": "lectures/RING/preview/14.tex",
-        "blob_sha": "2cef0197a565ecb4417196273a0d50dee512c367",
+        "blob_sha": "d1206b1cd5fc4e670cef2bd9373cc1e69a33f139",
         "first_line": 17,
         "last_line": 17
       },
@@ -5701,7 +5701,7 @@
       "full_tex": "\\st{補題}{小行列式イデアルの不変性} $A,B$ が同値なら $I_j(A)=I_j(B)$．\n\\proofhead $PA$ の小行列式を行について多重線形性で展開すると，$A$ の行を選んだ小行列式の $R$ 線形結合となる．同じ行を二度選ぶ項は零で，順序が異なる項は符号を移せる．従って $I_j(PA)\\subset I_j(A)$．可逆性より $P^{-1}$ で逆包含．列の操作も同様．行列式の多重線形性は線形代数学 I の置換による定義から可換環上にもそのまま成立する．\\proofend",
       "source": {
         "path": "lectures/RING/preview/14.tex",
-        "blob_sha": "2cef0197a565ecb4417196273a0d50dee512c367",
+        "blob_sha": "d1206b1cd5fc4e670cef2bd9373cc1e69a33f139",
         "first_line": 18,
         "last_line": 19
       },
@@ -5719,12 +5719,12 @@
       "environment": "st",
       "title": "Smith標準形の一意性",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "整除鎖付きの非零対角成分 $d_1,\\ldots,d_r$ は同伴を除いて一意である．\n",
+      "statement_tex": "PID $R$ 上の行列 $A$ のSmith標準形について，整除鎖付きの非零対角成分 $d_1,\\ldots,d_r$ は同伴を除いて一意である．\n",
       "proof_or_solution_tex": "対角形の $j$ 次小行列式の非零なものは相異なる対角成分の積（符号を除く）であり，整除鎖より全て $d_1\\cdots d_j$ で割れ，この積自身も現れる．ゆえに $I_j=(d_1\\cdots d_j)$ ($j\\le r$)，それ以外は零．$r$ は非零の最大の添字で決まり，各累積積は同伴を除いて決まる．整域の消去律により相続く累積積を比較すれば各 $d_j$ が同伴を除いて決まる．\\proofend",
-      "full_tex": "\\st{定理}{Smith標準形の一意性} 整除鎖付きの非零対角成分 $d_1,\\ldots,d_r$ は同伴を除いて一意である．\n\\proofhead 対角形の $j$ 次小行列式の非零なものは相異なる対角成分の積（符号を除く）であり，整除鎖より全て $d_1\\cdots d_j$ で割れ，この積自身も現れる．ゆえに $I_j=(d_1\\cdots d_j)$ ($j\\le r$)，それ以外は零．$r$ は非零の最大の添字で決まり，各累積積は同伴を除いて決まる．整域の消去律により相続く累積積を比較すれば各 $d_j$ が同伴を除いて決まる．\\proofend",
+      "full_tex": "\\st{定理}{Smith標準形の一意性} PID $R$ 上の行列 $A$ のSmith標準形について，整除鎖付きの非零対角成分 $d_1,\\ldots,d_r$ は同伴を除いて一意である．\n\\proofhead 対角形の $j$ 次小行列式の非零なものは相異なる対角成分の積（符号を除く）であり，整除鎖より全て $d_1\\cdots d_j$ で割れ，この積自身も現れる．ゆえに $I_j=(d_1\\cdots d_j)$ ($j\\le r$)，それ以外は零．$r$ は非零の最大の添字で決まり，各累積積は同伴を除いて決まる．整域の消去律により相続く累積積を比較すれば各 $d_j$ が同伴を除いて決まる．\\proofend",
       "source": {
         "path": "lectures/RING/preview/14.tex",
-        "blob_sha": "2cef0197a565ecb4417196273a0d50dee512c367",
+        "blob_sha": "d1206b1cd5fc4e670cef2bd9373cc1e69a33f139",
         "first_line": 20,
         "last_line": 21
       },
@@ -5747,7 +5747,7 @@
       "full_tex": "\\st{例題}{整数行列の標準形} $A=\\begin{pmatrix}6&10\\\\4&8\\end{pmatrix}$ のSmith標準形を求めよ．\n\\solutionhead 全成分の最大公約数は $2$，行列式は $8$．従って $I_1=(2), I_2=(8)$ より $d_1=2,d_2=4$ と選べる．実際，第1行から第2行を引けば $(2,2)$，第2行から第1行の2倍を引けば $(0,4)$，第2列から第1列を引けば $\\operatorname{diag}(2,4)$ になる．",
       "source": {
         "path": "lectures/RING/preview/14.tex",
-        "blob_sha": "2cef0197a565ecb4417196273a0d50dee512c367",
+        "blob_sha": "d1206b1cd5fc4e670cef2bd9373cc1e69a33f139",
         "first_line": 22,
         "last_line": 23
       },
@@ -5765,12 +5765,12 @@
       "environment": "st",
       "title": "標準形による核と余核",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "$D=PAQ$ がSmith標準形で非零対角成分が $r$ 個なら，$\\ker A=Q\\ker D$ は階数 $n-r$ の自由加群であり，$\\coker A\\simeq R^{m-r}\\oplus\\bigoplus_{i=1}^r R/(d_i)$．\n",
+      "statement_tex": "PID $R$ 上の行列 $A\\in\\Mat_{m\\times n}(R)$ について，$D=PAQ$ がSmith標準形で非零対角成分が $r$ 個なら，$\\ker A=Q\\ker D$ は階数 $n-r$ の自由加群であり，$\\coker A\\simeq R^{m-r}\\oplus\\bigoplus_{i=1}^r R/(d_i)$．\n",
       "proof_or_solution_tex": "$D x=0$ は $A(Qx)=0$ と同値．対角形の核は最初の $r$ 成分が零であるベクトル全体（整域の消去律）．$\\im D=P\\im A$ なので余核は同型である．対角形の像の第 $i$ 成分は $d_iR$ ($i\\le r$)，残りは零であり，成分ごとの剰余を取れば結論を得る．\\proofend",
-      "full_tex": "\\st{命題}{標準形による核と余核} $D=PAQ$ がSmith標準形で非零対角成分が $r$ 個なら，$\\ker A=Q\\ker D$ は階数 $n-r$ の自由加群であり，$\\coker A\\simeq R^{m-r}\\oplus\\bigoplus_{i=1}^r R/(d_i)$．\n\\proofhead $D x=0$ は $A(Qx)=0$ と同値．対角形の核は最初の $r$ 成分が零であるベクトル全体（整域の消去律）．$\\im D=P\\im A$ なので余核は同型である．対角形の像の第 $i$ 成分は $d_iR$ ($i\\le r$)，残りは零であり，成分ごとの剰余を取れば結論を得る．\\proofend",
+      "full_tex": "\\st{命題}{標準形による核と余核} PID $R$ 上の行列 $A\\in\\Mat_{m\\times n}(R)$ について，$D=PAQ$ がSmith標準形で非零対角成分が $r$ 個なら，$\\ker A=Q\\ker D$ は階数 $n-r$ の自由加群であり，$\\coker A\\simeq R^{m-r}\\oplus\\bigoplus_{i=1}^r R/(d_i)$．\n\\proofhead $D x=0$ は $A(Qx)=0$ と同値．対角形の核は最初の $r$ 成分が零であるベクトル全体（整域の消去律）．$\\im D=P\\im A$ なので余核は同型である．対角形の像の第 $i$ 成分は $d_iR$ ($i\\le r$)，残りは零であり，成分ごとの剰余を取れば結論を得る．\\proofend",
       "source": {
         "path": "lectures/RING/preview/14.tex",
-        "blob_sha": "2cef0197a565ecb4417196273a0d50dee512c367",
+        "blob_sha": "d1206b1cd5fc4e670cef2bd9373cc1e69a33f139",
         "first_line": 24,
         "last_line": 25
       },
@@ -5793,7 +5793,7 @@
       "full_tex": "\\st{例題}{三行二列の行列} $A=\\begin{pmatrix}2&4\\\\6&8\\\\10&12\\end{pmatrix}$ の余核を求めよ．\n\\solutionhead $I_1=(2)$，二次小行列式は $-8,-16,-8$ で $I_2=(8)$．従って非零対角成分は $2,4$，余核は $\\Z\\oplus\\Z/2\\Z\\oplus\\Z/4\\Z$ である．明示的に，第2行から第1行の3倍，第3行から第1行の5倍を引くと第2列の下二成分が $-4,-8$ となる．第3行から第2行の2倍を引き，第2列から第1列の2倍を引く．第2行の符号を変えて標準形を得る．",
       "source": {
         "path": "lectures/RING/preview/14.tex",
-        "blob_sha": "2cef0197a565ecb4417196273a0d50dee512c367",
+        "blob_sha": "d1206b1cd5fc4e670cef2bd9373cc1e69a33f139",
         "first_line": 26,
         "last_line": 27
       },
@@ -5816,7 +5816,7 @@
       "full_tex": "\\st{例題}{多項式行列の標準形} $R=k[X]$ とし $A=\\begin{pmatrix}X&1\\\\0&X\\end{pmatrix}$ とする．$I_1(A)=R$，$I_2(A)=(X^2)$ なので標準形は $\\operatorname{diag}(1,X^2)$ である．\n\\solutionhead 余核は $k[X]/(X^2)$．これは単元成分が零加群を与える例である．直接には関係 $Xu=0,u+Xv=0$ によって $u=-Xv$，$X^2v=0$ が従い，$v$ だけの表示に帰着する．",
       "source": {
         "path": "lectures/RING/preview/14.tex",
-        "blob_sha": "2cef0197a565ecb4417196273a0d50dee512c367",
+        "blob_sha": "d1206b1cd5fc4e670cef2bd9373cc1e69a33f139",
         "first_line": 28,
         "last_line": 29
       },
@@ -5839,7 +5839,7 @@
       "full_tex": "\\st{例題}{整数方程式の全解} $A=\\begin{pmatrix}6&10&2\\\\4&8&2\\end{pmatrix}$ として $A(x,y,z)^t=(u,v)^t$ の可解性を判定せよ．\n\\solutionhead 第1行から第2行を引き，第2行から新しい第1行の2倍を引くと\n\\[\\begin{pmatrix}2&2&0\\\\0&4&2\\end{pmatrix}\\begin{pmatrix}x\\\\y\\\\z\\end{pmatrix}=\\begin{pmatrix}u-v\\\\3v-2u\\end{pmatrix}.\\]\n第1式は $x+y=(u-v)/2$，第2式は $2y+z=(3v-2u)/2$ である．従って必要十分条件は $u-v$ と $3v-2u$ がともに偶数，すなわち $u,v$ がともに偶数であること．任意の整数 $t$ に対し\n\\[x=(u-v)/2-t,\\quad y=t,\\quad z=(3v-2u)/2-2t\\]\nが全解となる．この例の小行列式イデアルは $I_1=(2),I_2=(4)$ であるからSmith標準形は $\\operatorname{diag}(2,2)$（残り一列零）．核は $(-1,1,-2)$ の生成する階数1の自由加群である．",
       "source": {
         "path": "lectures/RING/preview/14.tex",
-        "blob_sha": "2cef0197a565ecb4417196273a0d50dee512c367",
+        "blob_sha": "d1206b1cd5fc4e670cef2bd9373cc1e69a33f139",
         "first_line": 30,
         "last_line": 35
       },
@@ -5862,7 +5862,7 @@
       "full_tex": "\\st{問}{長方形行列} $\\begin{pmatrix}2&4&6\\\\4&8&12\\end{pmatrix}$ のSmith標準形と核・像の基底を求めよ．",
       "source": {
         "path": "lectures/RING/preview/14.tex",
-        "blob_sha": "2cef0197a565ecb4417196273a0d50dee512c367",
+        "blob_sha": "d1206b1cd5fc4e670cef2bd9373cc1e69a33f139",
         "first_line": 36,
         "last_line": 36
       },
@@ -5885,7 +5885,7 @@
       "full_tex": "\\st{問}{余核と整数方程式} $\\begin{pmatrix}6&10\\\\4&8\\end{pmatrix}\\binom{x}{y}=\\binom{u}{v}$ が整数解を持つための必要十分条件を，例題の行操作を追跡して求めよ．",
       "source": {
         "path": "lectures/RING/preview/14.tex",
-        "blob_sha": "2cef0197a565ecb4417196273a0d50dee512c367",
+        "blob_sha": "d1206b1cd5fc4e670cef2bd9373cc1e69a33f139",
         "first_line": 37,
         "last_line": 37
       },
@@ -5908,7 +5908,7 @@
       "full_tex": "\\st{問}{同値と相似} $\\operatorname{diag}(2,3)$ が整数環で $\\operatorname{diag}(1,6)$ と同値であることを示せ．これらは有理数上でも相似でないことを確認せよ．",
       "source": {
         "path": "lectures/RING/preview/14.tex",
-        "blob_sha": "2cef0197a565ecb4417196273a0d50dee512c367",
+        "blob_sha": "d1206b1cd5fc4e670cef2bd9373cc1e69a33f139",
         "first_line": 38,
         "last_line": 38
       },
@@ -5931,7 +5931,7 @@
       "full_tex": "\\st{定理}{不変因子分解} PID $R$ 上の任意の有限生成加群 $M$ は\n\\[M\\simeq R^r\\oplus\\bigoplus_{i=1}^s R/(d_i),\\qquad 0\\ne d_i\\notin R^\\times,\\quad d_1\\mid\\cdots\\mid d_s\\]\nと表される．$r,s$ と各 $d_i$ の同伴類は一意である．\n\\proofhead まず存在を示す．第13回により $M\\simeq R^n/\\im A$ という有限表示を持つ．$A$ を第14回のSmith標準形 $D=PAQ$ に変形する．$Q$ は定義域の自己同型なので像を変えず，$P$ は $\\im A$ を $\\im D$ に移す．従って余核は同型である．対角表示の余核は非零対角成分 $a_i$ に対応する $R/(a_i)$ と残りの自由成分の直和である．単元による零加群を除けば所望の形を得る．一意性は以下の単因子分解の議論で証明する．\\proofend",
       "source": {
         "path": "lectures/RING/preview/15.tex",
-        "blob_sha": "fa6e1306f8d8ab9849edb945cb6623c60c0d523a",
+        "blob_sha": "9e803831687c07d6c432a1afb7ef7fcc3e2096bc",
         "first_line": 2,
         "last_line": 5
       },
@@ -5954,7 +5954,7 @@
       "full_tex": "\\st{定義}{素冪成分} 素元 $p$ に対し $T_p(M)=\\{x\\in M:\\exists k\\ge1,p^kx=0\\}$ とおく．$p$ の同伴元を取ってもこの部分加群は変わらない．",
       "source": {
         "path": "lectures/RING/preview/15.tex",
-        "blob_sha": "fa6e1306f8d8ab9849edb945cb6623c60c0d523a",
+        "blob_sha": "9e803831687c07d6c432a1afb7ef7fcc3e2096bc",
         "first_line": 6,
         "last_line": 6
       },
@@ -5972,12 +5972,12 @@
       "environment": "st",
       "title": "単因子分解と一意性",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "ねじれ部分 $T(M)$ は有限個の素元の同伴類 $p$ に関する $T_p(M)$ の直和であり，各成分は\n\\[T_p(M)\\simeq\\bigoplus_{j=1}^{s_p} R/(p^{e_{p,j}}),\\qquad 1\\le e_{p,1}\\le\\cdots\\le e_{p,s_p}\\]\nと分解する．指数の多重集合は $M$ から一意に定まる．\n",
+      "statement_tex": "PID $R$ 上の有限生成加群 $M$ について，ねじれ部分 $T(M)$ は有限個の素元の同伴類 $p$ に関する $T_p(M)$ の直和であり，各成分は\n\\[T_p(M)\\simeq\\bigoplus_{j=1}^{s_p} R/(p^{e_{p,j}}),\\qquad 1\\le e_{p,1}\\le\\cdots\\le e_{p,s_p}\\]\nと分解する．指数の多重集合は $M$ から一意に定まる．\n",
       "proof_or_solution_tex": "$d_i$ を既約因子に分解する．相異なる素元の冪の生成イデアルは互いに素である（PIDのBézout等式）．CRTで各 $R/(d_i)$ を $R/(p^e)$ の直和に分解する．別の素元 $q$ の冪は $R/(p^e)$ 上で単元として作用するので，$q$ によるねじれ元は零のみ．自由部分もねじれなしである．従って各 $T_p(M)$ は上記の直和に一致する．\n\n一意性のため，$k\\ge1$ に対して $R/(p)$ 線形空間\n\\[V_{p,k}=p^{k-1}T_p(M)/p^kT_p(M)\\]\nを考える．$p$ はこの商を消去するので作用が剰余体を経由する．$R/(p^e)$ に対して $k\\le e$ なら，$a\\mapsto p^{k-1}a$ の誘導写像でこの商は $R/(p)$ と同型であり，$k>e$ なら零である．前者の核の判定は $p^{k-1}a\\in(p^k)+(p^e)=(p^k)$ から整域で $p^{k-1}$ を消去すればよい．ゆえに\n\\[\\dim_{R/(p)}V_{p,k}=\\#\\{j:e_{p,j}\\ge k\\}.\\]\n隣り合う次元の差を取れば指数がちょうど $k$ の個数が得られる．各空間は加群 $M$ から内在的に定まるから一意性が従う．\\proofend",
-      "full_tex": "\\st{定理}{単因子分解と一意性} ねじれ部分 $T(M)$ は有限個の素元の同伴類 $p$ に関する $T_p(M)$ の直和であり，各成分は\n\\[T_p(M)\\simeq\\bigoplus_{j=1}^{s_p} R/(p^{e_{p,j}}),\\qquad 1\\le e_{p,1}\\le\\cdots\\le e_{p,s_p}\\]\nと分解する．指数の多重集合は $M$ から一意に定まる．\n\\proofhead $d_i$ を既約因子に分解する．相異なる素元の冪の生成イデアルは互いに素である（PIDのBézout等式）．CRTで各 $R/(d_i)$ を $R/(p^e)$ の直和に分解する．別の素元 $q$ の冪は $R/(p^e)$ 上で単元として作用するので，$q$ によるねじれ元は零のみ．自由部分もねじれなしである．従って各 $T_p(M)$ は上記の直和に一致する．\n\n一意性のため，$k\\ge1$ に対して $R/(p)$ 線形空間\n\\[V_{p,k}=p^{k-1}T_p(M)/p^kT_p(M)\\]\nを考える．$p$ はこの商を消去するので作用が剰余体を経由する．$R/(p^e)$ に対して $k\\le e$ なら，$a\\mapsto p^{k-1}a$ の誘導写像でこの商は $R/(p)$ と同型であり，$k>e$ なら零である．前者の核の判定は $p^{k-1}a\\in(p^k)+(p^e)=(p^k)$ から整域で $p^{k-1}$ を消去すればよい．ゆえに\n\\[\\dim_{R/(p)}V_{p,k}=\\#\\{j:e_{p,j}\\ge k\\}.\\]\n隣り合う次元の差を取れば指数がちょうど $k$ の個数が得られる．各空間は加群 $M$ から内在的に定まるから一意性が従う．\\proofend",
+      "full_tex": "\\st{定理}{単因子分解と一意性} PID $R$ 上の有限生成加群 $M$ について，ねじれ部分 $T(M)$ は有限個の素元の同伴類 $p$ に関する $T_p(M)$ の直和であり，各成分は\n\\[T_p(M)\\simeq\\bigoplus_{j=1}^{s_p} R/(p^{e_{p,j}}),\\qquad 1\\le e_{p,1}\\le\\cdots\\le e_{p,s_p}\\]\nと分解する．指数の多重集合は $M$ から一意に定まる．\n\\proofhead $d_i$ を既約因子に分解する．相異なる素元の冪の生成イデアルは互いに素である（PIDのBézout等式）．CRTで各 $R/(d_i)$ を $R/(p^e)$ の直和に分解する．別の素元 $q$ の冪は $R/(p^e)$ 上で単元として作用するので，$q$ によるねじれ元は零のみ．自由部分もねじれなしである．従って各 $T_p(M)$ は上記の直和に一致する．\n\n一意性のため，$k\\ge1$ に対して $R/(p)$ 線形空間\n\\[V_{p,k}=p^{k-1}T_p(M)/p^kT_p(M)\\]\nを考える．$p$ はこの商を消去するので作用が剰余体を経由する．$R/(p^e)$ に対して $k\\le e$ なら，$a\\mapsto p^{k-1}a$ の誘導写像でこの商は $R/(p)$ と同型であり，$k>e$ なら零である．前者の核の判定は $p^{k-1}a\\in(p^k)+(p^e)=(p^k)$ から整域で $p^{k-1}$ を消去すればよい．ゆえに\n\\[\\dim_{R/(p)}V_{p,k}=\\#\\{j:e_{p,j}\\ge k\\}.\\]\n隣り合う次元の差を取れば指数がちょうど $k$ の個数が得られる．各空間は加群 $M$ から内在的に定まるから一意性が従う．\\proofend",
       "source": {
         "path": "lectures/RING/preview/15.tex",
-        "blob_sha": "fa6e1306f8d8ab9849edb945cb6623c60c0d523a",
+        "blob_sha": "9e803831687c07d6c432a1afb7ef7fcc3e2096bc",
         "first_line": 7,
         "last_line": 16
       },
@@ -6000,7 +6000,7 @@
       "full_tex": "\\st{系}{不変因子の復元} 前定理の指数列を昇順に並べ，$s=\\max_p s_p$ とし（ねじれ部分が零なら $s=0$），各列の左側を零で埋めて長さ $s$ とする．その第 $i$ 成分を $a_{p,i}$ とすれば $d_i=\\prod_p p^{a_{p,i}}$ である．\n\\proofhead 整除鎖では各素元の指数が非減少であり，零指数は左側にしか現れない．$d_1$ は非単元だから少なくとも一つの素元の指数列に零がなく，最大長は $s$ である．前定理によって各指数列が決まるので，各不変因子は同伴を除いて一意．自由階数は第13回の系で一意である．これで構造定理の証明が完結する．\\proofend",
       "source": {
         "path": "lectures/RING/preview/15.tex",
-        "blob_sha": "fa6e1306f8d8ab9849edb945cb6623c60c0d523a",
+        "blob_sha": "9e803831687c07d6c432a1afb7ef7fcc3e2096bc",
         "first_line": 17,
         "last_line": 18
       },
@@ -6023,7 +6023,7 @@
       "full_tex": "\\st{例題}{有限生成Abel群} $G=\\Z/12\\Z\\oplus\\Z/18\\Z\\oplus\\Z/20\\Z$ の不変因子を求めよ．\n\\solutionhead $2$ の指数列は $(1,2,2)$，$3$ の指数列は $(1,2)$，$5$ の指数列は $(1)$ である．左を零で埋めると $(0,1,2)$ と $(0,0,1)$．従って不変因子は $2,12,180$ であり，積は $4320=12\\cdot18\\cdot20$ となる．",
       "source": {
         "path": "lectures/RING/preview/15.tex",
-        "blob_sha": "fa6e1306f8d8ab9849edb945cb6623c60c0d523a",
+        "blob_sha": "9e803831687c07d6c432a1afb7ef7fcc3e2096bc",
         "first_line": 19,
         "last_line": 20
       },
@@ -6041,12 +6041,12 @@
       "environment": "st",
       "title": "線形作用素の巡回分解",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "有限次元 $k$ 線形空間 $V$ 上の作用素 $T$ に対し $Xv=Tv$ で定めた $k[X]$ 加群は有限生成ねじれ加群である．従ってモニックな非定数多項式の整除鎖 $f_1\\mid\\cdots\\mid f_s$ により $V\\simeq\\bigoplus k[X]/(f_i)$ と一意に表される．\n",
+      "statement_tex": "体 $k$ をとる． 有限次元 $k$ 線形空間 $V$ 上の作用素 $T$ に対し $Xv=Tv$ で定めた $k[X]$ 加群は有限生成ねじれ加群である．従ってモニックな非定数多項式の整除鎖 $f_1\\mid\\cdots\\mid f_s$ により $V\\simeq\\bigoplus k[X]/(f_i)$ と一意に表される．\n",
       "proof_or_solution_tex": "$k$ 基底は $k[X]$ 加群としても生成系．任意の $v$ について $v,Tv,\\ldots,T^{\\dim V}v$ は線形従属なので，非零多項式 $f$ が $f(T)v=0$ を満たす．$k[X]$ はPIDであり，構造定理を適用する．モニック代表は一意．各巡回成分の基底 $1,X,\\ldots,X^{\\deg f_i-1}$ に関する $T$ の行列は，最後の列を $f_i$ の係数から得るコンパニオン行列である．\\proofend",
-      "full_tex": "\\st{定理}{線形作用素の巡回分解} 有限次元 $k$ 線形空間 $V$ 上の作用素 $T$ に対し $Xv=Tv$ で定めた $k[X]$ 加群は有限生成ねじれ加群である．従ってモニックな非定数多項式の整除鎖 $f_1\\mid\\cdots\\mid f_s$ により $V\\simeq\\bigoplus k[X]/(f_i)$ と一意に表される．\n\\proofhead $k$ 基底は $k[X]$ 加群としても生成系．任意の $v$ について $v,Tv,\\ldots,T^{\\dim V}v$ は線形従属なので，非零多項式 $f$ が $f(T)v=0$ を満たす．$k[X]$ はPIDであり，構造定理を適用する．モニック代表は一意．各巡回成分の基底 $1,X,\\ldots,X^{\\deg f_i-1}$ に関する $T$ の行列は，最後の列を $f_i$ の係数から得るコンパニオン行列である．\\proofend",
+      "full_tex": "\\st{定理}{線形作用素の巡回分解} 体 $k$ をとる． 有限次元 $k$ 線形空間 $V$ 上の作用素 $T$ に対し $Xv=Tv$ で定めた $k[X]$ 加群は有限生成ねじれ加群である．従ってモニックな非定数多項式の整除鎖 $f_1\\mid\\cdots\\mid f_s$ により $V\\simeq\\bigoplus k[X]/(f_i)$ と一意に表される．\n\\proofhead $k$ 基底は $k[X]$ 加群としても生成系．任意の $v$ について $v,Tv,\\ldots,T^{\\dim V}v$ は線形従属なので，非零多項式 $f$ が $f(T)v=0$ を満たす．$k[X]$ はPIDであり，構造定理を適用する．モニック代表は一意．各巡回成分の基底 $1,X,\\ldots,X^{\\deg f_i-1}$ に関する $T$ の行列は，最後の列を $f_i$ の係数から得るコンパニオン行列である．\\proofend",
       "source": {
         "path": "lectures/RING/preview/15.tex",
-        "blob_sha": "fa6e1306f8d8ab9849edb945cb6623c60c0d523a",
+        "blob_sha": "9e803831687c07d6c432a1afb7ef7fcc3e2096bc",
         "first_line": 21,
         "last_line": 22
       },
@@ -6069,7 +6069,7 @@
       "full_tex": "\\st{例題}{最小多項式と標準形} 上記の分解で $V\\ne0$ とする．$T$ の最小多項式は $f_s$ である．\n\\solutionhead $g(T)=0$ は各成分に対して $g\\cdot1=0$，すなわち $f_i\\mid g$ と同値．整除鎖によってこれは $f_s\\mid g$ と同値である．$f_s$ はモニックなので最小多項式に一致する．各 $f_i$ が一次因子に分解する場合，単因子 $k[X]/((X-a)^e)$ の基底 $1,(X-a),\\ldots,(X-a)^{e-1}$ では $T$ が固有値 $a$ のJordan鎖を与える．",
       "source": {
         "path": "lectures/RING/preview/15.tex",
-        "blob_sha": "fa6e1306f8d8ab9849edb945cb6623c60c0d523a",
+        "blob_sha": "9e803831687c07d6c432a1afb7ef7fcc3e2096bc",
         "first_line": 23,
         "last_line": 24
       },
@@ -6087,12 +6087,12 @@
       "environment": "st",
       "title": "最小生成元数",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "構造定理の表示で $M\\simeq R^r\\oplus\\bigoplus_{i=1}^sR/(d_i)$ とすると，$M$ の最小生成元数は $r+s$ である．\n",
+      "statement_tex": "PID $R$ 上の有限生成加群 $M$ について，構造定理の表示で $M\\simeq R^r\\oplus\\bigoplus_{i=1}^sR/(d_i)$ とすると，$M$ の最小生成元数は $r+s$ である．\n",
       "proof_or_solution_tex": "各巡回成分の生成元を取れば $r+s$ 個で生成できる．$s>0$ なら $d_1$ の素因子 $p$ を取る．整除鎖から全 $d_i$ が $p$ で割れるので $M/pM\\simeq(R/(p))^{r+s}$ である．生成系の像は剰余体上の生成系となるから少なくとも $r+s$ 個必要．$s=0$ なら第11回の階数の議論と同じく極大イデアルを法とした剰余で下界を得る．\\proofend",
-      "full_tex": "\\st{命題}{最小生成元数} 構造定理の表示で $M\\simeq R^r\\oplus\\bigoplus_{i=1}^sR/(d_i)$ とすると，$M$ の最小生成元数は $r+s$ である．\n\\proofhead 各巡回成分の生成元を取れば $r+s$ 個で生成できる．$s>0$ なら $d_1$ の素因子 $p$ を取る．整除鎖から全 $d_i$ が $p$ で割れるので $M/pM\\simeq(R/(p))^{r+s}$ である．生成系の像は剰余体上の生成系となるから少なくとも $r+s$ 個必要．$s=0$ なら第11回の階数の議論と同じく極大イデアルを法とした剰余で下界を得る．\\proofend",
+      "full_tex": "\\st{命題}{最小生成元数} PID $R$ 上の有限生成加群 $M$ について，構造定理の表示で $M\\simeq R^r\\oplus\\bigoplus_{i=1}^sR/(d_i)$ とすると，$M$ の最小生成元数は $r+s$ である．\n\\proofhead 各巡回成分の生成元を取れば $r+s$ 個で生成できる．$s>0$ なら $d_1$ の素因子 $p$ を取る．整除鎖から全 $d_i$ が $p$ で割れるので $M/pM\\simeq(R/(p))^{r+s}$ である．生成系の像は剰余体上の生成系となるから少なくとも $r+s$ 個必要．$s=0$ なら第11回の階数の議論と同じく極大イデアルを法とした剰余で下界を得る．\\proofend",
       "source": {
         "path": "lectures/RING/preview/15.tex",
-        "blob_sha": "fa6e1306f8d8ab9849edb945cb6623c60c0d523a",
+        "blob_sha": "9e803831687c07d6c432a1afb7ef7fcc3e2096bc",
         "first_line": 25,
         "last_line": 26
       },
@@ -6115,7 +6115,7 @@
       "full_tex": "\\st{例題}{同じ位数で異なる群} $G=\\Z/4\\Z\\oplus\\Z/4\\Z$ と $H=\\Z/2\\Z\\oplus\\Z/8\\Z$ はいずれも位数16，最小生成元数2だが同型でない．\n\\solutionhead $G$ の2冪指数列は $(2,2)$，$H$ は $(1,3)$．$2G/4G$ は二次元 $\\Z/2\\Z$ 線形空間だが $2H/4H$ は一次元である．群同型は整数倍を保つからこの商の次元も保つ．これは群論の分類を加群の内在的な不変量として回収する例である．",
       "source": {
         "path": "lectures/RING/preview/15.tex",
-        "blob_sha": "fa6e1306f8d8ab9849edb945cb6623c60c0d523a",
+        "blob_sha": "9e803831687c07d6c432a1afb7ef7fcc3e2096bc",
         "first_line": 27,
         "last_line": 28
       },
@@ -6138,7 +6138,7 @@
       "full_tex": "\\st{例題}{巡回分解とJordan形} $k$ を体とし $T$ がある基底で $\\begin{pmatrix}0&1&0\\\\0&0&1\\\\0&0&0\\end{pmatrix}$ で表されるとする．\n\\solutionhead 第3標準基底ベクトル $e_3$ は $Te_3=e_2,T^2e_3=e_1,T^3e_3=0$ を満たすので巡回ベクトルである．$k[X]\\to V$，$f\\mapsto f(T)e_3$ の核は $(X^3)$（次数2以下の余りが零作用するには全係数が零）．従って不変因子は $X^3$ のみ．これに対し $T=0$ なら $V\\simeq(k[X]/(X))^3$ であり，不変因子は $X,X,X$．同じ固有値の重複度でも加群の構造は異なる．",
       "source": {
         "path": "lectures/RING/preview/15.tex",
-        "blob_sha": "fa6e1306f8d8ab9849edb945cb6623c60c0d523a",
+        "blob_sha": "9e803831687c07d6c432a1afb7ef7fcc3e2096bc",
         "first_line": 29,
         "last_line": 30
       },
@@ -6156,12 +6156,12 @@
       "environment": "st",
       "title": "特性多項式と不変因子",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "有限次元 $k$ 線形空間上の作用素 $T$ の不変因子を $f_1\\mid\\cdots\\mid f_s$ とすると，その特性多項式は $\\prod_i f_i$ である．\n",
+      "statement_tex": "体 $k$ と有限次元 $k$ 線形空間 $V$ をとる． 有限次元 $k$ 線形空間上の作用素 $T$ の不変因子を $f_1\\mid\\cdots\\mid f_s$ とすると，その特性多項式は $\\prod_i f_i$ である．\n",
       "proof_or_solution_tex": "巡回成分 $k[X]/(f)$ の基底を $1,X,\\ldots,X^{d-1}$ とし $f=X^d+a_{d-1}X^{d-1}+\\cdots+a_0$ とする．作用素の行列は下副対角成分が1，最終列が $(-a_0,\\ldots,-a_{d-1})^t$，他が零である．$tI-T$ の最終列に沿って展開すれば $t^d+\\sum_{j=0}^{d-1}a_jt^j$ となる．実際，$j+1$ 行を除いた余因子は $t^j$（副対角の $-1$ と余因子の符号が相殺）である．直和に対し特性多項式は積になるから結論が従う．\\proofend",
-      "full_tex": "\\st{命題}{特性多項式と不変因子} 有限次元 $k$ 線形空間上の作用素 $T$ の不変因子を $f_1\\mid\\cdots\\mid f_s$ とすると，その特性多項式は $\\prod_i f_i$ である．\n\\proofhead 巡回成分 $k[X]/(f)$ の基底を $1,X,\\ldots,X^{d-1}$ とし $f=X^d+a_{d-1}X^{d-1}+\\cdots+a_0$ とする．作用素の行列は下副対角成分が1，最終列が $(-a_0,\\ldots,-a_{d-1})^t$，他が零である．$tI-T$ の最終列に沿って展開すれば $t^d+\\sum_{j=0}^{d-1}a_jt^j$ となる．実際，$j+1$ 行を除いた余因子は $t^j$（副対角の $-1$ と余因子の符号が相殺）である．直和に対し特性多項式は積になるから結論が従う．\\proofend",
+      "full_tex": "\\st{命題}{特性多項式と不変因子} 体 $k$ と有限次元 $k$ 線形空間 $V$ をとる． 有限次元 $k$ 線形空間上の作用素 $T$ の不変因子を $f_1\\mid\\cdots\\mid f_s$ とすると，その特性多項式は $\\prod_i f_i$ である．\n\\proofhead 巡回成分 $k[X]/(f)$ の基底を $1,X,\\ldots,X^{d-1}$ とし $f=X^d+a_{d-1}X^{d-1}+\\cdots+a_0$ とする．作用素の行列は下副対角成分が1，最終列が $(-a_0,\\ldots,-a_{d-1})^t$，他が零である．$tI-T$ の最終列に沿って展開すれば $t^d+\\sum_{j=0}^{d-1}a_jt^j$ となる．実際，$j+1$ 行を除いた余因子は $t^j$（副対角の $-1$ と余因子の符号が相殺）である．直和に対し特性多項式は積になるから結論が従う．\\proofend",
       "source": {
         "path": "lectures/RING/preview/15.tex",
-        "blob_sha": "fa6e1306f8d8ab9849edb945cb6623c60c0d523a",
+        "blob_sha": "9e803831687c07d6c432a1afb7ef7fcc3e2096bc",
         "first_line": 31,
         "last_line": 32
       },
@@ -6184,7 +6184,7 @@
       "full_tex": "\\st{系}{対角化可能性の判定} $T$ が $k$ 上で対角化可能であることは，最小多項式が $k$ 上の相異なる一次式の積であることと同値である（零空間のときは空積1）．\n\\proofhead 対角行列に対し $g(T)=0$ は $g$ が全固有値で零になることと同値なので必要性が従う．逆に最小多項式 $f_s$ が相異なる一次式の積なら各 $f_i$ もそうである．CRTにより各巡回成分 $k[X]/(f_i)$ は $k[X]/(X-a)\\simeq k$ の直和となり，各成分上の $X$ の作用は $a$ 倍である．従ってこれらの基底を併せれば対角化できる．\\proofend",
       "source": {
         "path": "lectures/RING/preview/15.tex",
-        "blob_sha": "fa6e1306f8d8ab9849edb945cb6623c60c0d523a",
+        "blob_sha": "9e803831687c07d6c432a1afb7ef7fcc3e2096bc",
         "first_line": 33,
         "last_line": 34
       },
@@ -6207,7 +6207,7 @@
       "full_tex": "\\st{例題}{同じ特性多項式で異なる相似類} $k=\\Q$ とし特性多項式が $(X-1)^4$，最小多項式が $(X-1)^2$ である作用素の相似類を全て求める．\n\\solutionhead 単因子の指数は総和4で最大値2，従って昇順で $(2,2)$ 又は $(1,1,2)$ の二通りに限る．それぞれ $k[X]/((X-1)^2)$ の二直和，または $k[X]/(X-1)$ の二直和と $k[X]/((X-1)^2)$ の直和に対応する．各巡回成分のコンパニオン行列を直和すれば実現でき，構造定理により異なる二類である．このように固有多項式と最小多項式だけでは相似類を決められないが，不変因子の全列は決める．",
       "source": {
         "path": "lectures/RING/preview/15.tex",
-        "blob_sha": "fa6e1306f8d8ab9849edb945cb6623c60c0d523a",
+        "blob_sha": "9e803831687c07d6c432a1afb7ef7fcc3e2096bc",
         "first_line": 35,
         "last_line": 36
       },
@@ -6225,12 +6225,12 @@
       "environment": "st",
       "title": "作用素の表示行列",
       "status": "draft_pending_semantic_review",
-      "statement_tex": "$V=k^n$ とし，作用素 $T$ の行列を $A$ とする．$Xv=Av$ による $k[X]$ 加群構造に対して\n\\[V\\simeq k[X]^n/\\im(XI_n-A)\\]\nが成立する．従って $XI_n-A$ のSmith標準形の非単元成分が $T$ の不変因子に一致する．\n",
+      "statement_tex": "体 $k$ 上の線形空間 $V=k^n$ とし，作用素 $T$ の行列を $A$ とする．$Xv=Av$ による $k[X]$ 加群構造に対して\n\\[V\\simeq k[X]^n/\\im(XI_n-A)\\]\nが成立する．従って $XI_n-A$ のSmith標準形の非単元成分が $T$ の不変因子に一致する．\n",
       "proof_or_solution_tex": "$F=k[X]^n$ の標準基底 $e_j$ を $V$ の標準基底 $v_j$ に移す加群準同型 $\\pi:F\\to V$ を考える．定数ベクトルが $V$ 全体を覆うので全射である．行列 $XI_n-A$ の第 $j$ 列は $Xe_j-\\sum_i a_{ij}e_i$ であり，$\\pi$ で零に移る．従って像は核に含まれる．\n\n逆の包含を証明する．$F/\\im(XI_n-A)$ においては任意の定数ベクトル $w\\in k^n$ に対して $Xw=Aw$ が成立する．帰納法により $X^jw=A^jw$ となる．従って任意の多項式ベクトル $u=\\sum_j X^jw_j$ はこの商で定数ベクトル $\\sum_j A^jw_j$ と同じ剰余類を表す．$\\pi(u)=0$ ならこの定数ベクトルは零であり，$u\\in\\im(XI_n-A)$ である．第一準同型定理を適用する．さらに $\\det(XI_n-A)$ はモニックな次数 $n$ の多項式なので非零であり，Smith標準形の対角成分は全て非零となる．第14回の余核公式と本回の一意性により結論を得る．\\proofend",
-      "full_tex": "\\st{定理}{作用素の表示行列} $V=k^n$ とし，作用素 $T$ の行列を $A$ とする．$Xv=Av$ による $k[X]$ 加群構造に対して\n\\[V\\simeq k[X]^n/\\im(XI_n-A)\\]\nが成立する．従って $XI_n-A$ のSmith標準形の非単元成分が $T$ の不変因子に一致する．\n\\proofhead $F=k[X]^n$ の標準基底 $e_j$ を $V$ の標準基底 $v_j$ に移す加群準同型 $\\pi:F\\to V$ を考える．定数ベクトルが $V$ 全体を覆うので全射である．行列 $XI_n-A$ の第 $j$ 列は $Xe_j-\\sum_i a_{ij}e_i$ であり，$\\pi$ で零に移る．従って像は核に含まれる．\n\n逆の包含を証明する．$F/\\im(XI_n-A)$ においては任意の定数ベクトル $w\\in k^n$ に対して $Xw=Aw$ が成立する．帰納法により $X^jw=A^jw$ となる．従って任意の多項式ベクトル $u=\\sum_j X^jw_j$ はこの商で定数ベクトル $\\sum_j A^jw_j$ と同じ剰余類を表す．$\\pi(u)=0$ ならこの定数ベクトルは零であり，$u\\in\\im(XI_n-A)$ である．第一準同型定理を適用する．さらに $\\det(XI_n-A)$ はモニックな次数 $n$ の多項式なので非零であり，Smith標準形の対角成分は全て非零となる．第14回の余核公式と本回の一意性により結論を得る．\\proofend",
+      "full_tex": "\\st{定理}{作用素の表示行列} 体 $k$ 上の線形空間 $V=k^n$ とし，作用素 $T$ の行列を $A$ とする．$Xv=Av$ による $k[X]$ 加群構造に対して\n\\[V\\simeq k[X]^n/\\im(XI_n-A)\\]\nが成立する．従って $XI_n-A$ のSmith標準形の非単元成分が $T$ の不変因子に一致する．\n\\proofhead $F=k[X]^n$ の標準基底 $e_j$ を $V$ の標準基底 $v_j$ に移す加群準同型 $\\pi:F\\to V$ を考える．定数ベクトルが $V$ 全体を覆うので全射である．行列 $XI_n-A$ の第 $j$ 列は $Xe_j-\\sum_i a_{ij}e_i$ であり，$\\pi$ で零に移る．従って像は核に含まれる．\n\n逆の包含を証明する．$F/\\im(XI_n-A)$ においては任意の定数ベクトル $w\\in k^n$ に対して $Xw=Aw$ が成立する．帰納法により $X^jw=A^jw$ となる．従って任意の多項式ベクトル $u=\\sum_j X^jw_j$ はこの商で定数ベクトル $\\sum_j A^jw_j$ と同じ剰余類を表す．$\\pi(u)=0$ ならこの定数ベクトルは零であり，$u\\in\\im(XI_n-A)$ である．第一準同型定理を適用する．さらに $\\det(XI_n-A)$ はモニックな次数 $n$ の多項式なので非零であり，Smith標準形の対角成分は全て非零となる．第14回の余核公式と本回の一意性により結論を得る．\\proofend",
       "source": {
         "path": "lectures/RING/preview/15.tex",
-        "blob_sha": "fa6e1306f8d8ab9849edb945cb6623c60c0d523a",
+        "blob_sha": "9e803831687c07d6c432a1afb7ef7fcc3e2096bc",
         "first_line": 37,
         "last_line": 42
       },
@@ -6253,7 +6253,7 @@
       "full_tex": "\\st{例題}{行列から不変因子を計算する} $k=\\Q$ とし\n\\[A=\\begin{pmatrix}2&1&0\\\\0&2&0\\\\0&0&2\\end{pmatrix},\\qquad B=XI_3-A.\\]\n$B$ の一次小行列式イデアルは $R$（$-1$ が成分），二次小行列式イデアルは $(X-2)$（全ての二次小行列式が $X-2$ で割れ，$-(X-2)$ も現れる），行列式は $(X-2)^3$．従って標準形は $\\operatorname{diag}(1,X-2,(X-2)^2)$ である．\n\\solutionhead 作用素の加群は $R/(X-2)\\oplus R/((X-2)^2)$．最小多項式は $(X-2)^2$，特性多項式は $(X-2)^3$，固有空間は二次元である．この計算は固有ベクトルを直接求めることなく，イデアルの生成元だけから相似類を決定する手段を与える．\\par",
       "source": {
         "path": "lectures/RING/preview/15.tex",
-        "blob_sha": "fa6e1306f8d8ab9849edb945cb6623c60c0d523a",
+        "blob_sha": "9e803831687c07d6c432a1afb7ef7fcc3e2096bc",
         "first_line": 43,
         "last_line": 46
       },
@@ -6276,7 +6276,7 @@
       "full_tex": "\\st{問}{有限生成Abel群の分類} $\\Z/8\\Z\\oplus\\Z/9\\Z\\oplus\\Z/12\\Z\\oplus\\Z/25\\Z$ の不変因子を求めよ．",
       "source": {
         "path": "lectures/RING/preview/15.tex",
-        "blob_sha": "fa6e1306f8d8ab9849edb945cb6623c60c0d523a",
+        "blob_sha": "9e803831687c07d6c432a1afb7ef7fcc3e2096bc",
         "first_line": 47,
         "last_line": 47
       },
@@ -6299,7 +6299,7 @@
       "full_tex": "\\st{問}{相似の判定} 二つの線形作用素が相似であることと，対応する $k[X]$ 加群が同型であることが同値であることを示せ．",
       "source": {
         "path": "lectures/RING/preview/15.tex",
-        "blob_sha": "fa6e1306f8d8ab9849edb945cb6623c60c0d523a",
+        "blob_sha": "9e803831687c07d6c432a1afb7ef7fcc3e2096bc",
         "first_line": 48,
         "last_line": 48
       },
@@ -6322,7 +6322,7 @@
       "full_tex": "\\st{問}{行列から加群へ} $T=\\begin{pmatrix}0&-2\\\\1&3\\end{pmatrix}$ を $\\Q^2$ 上の作用素とし，巡回ベクトルを一つ求めて $\\Q[X]$ 加群の不変因子を求めよ．",
       "source": {
         "path": "lectures/RING/preview/15.tex",
-        "blob_sha": "fa6e1306f8d8ab9849edb945cb6623c60c0d523a",
+        "blob_sha": "9e803831687c07d6c432a1afb7ef7fcc3e2096bc",
         "first_line": 49,
         "last_line": 49
       },
@@ -6428,7 +6428,7 @@
   "source_path": "lectures/RING/preview/main.tex",
   "notation_revision": {
     "date": "2026-12-14",
-    "scope": "第1〜7回の選択した主張の記号明示。数学的再査読・証明精査未実施。",
+    "scope": "全15回の主要原稿の選択した主張の記号明示。補足原稿および証明全文精査・数学的再査読未実施。",
     "edited_ids": [
       "RING-D-1.1",
       "RING-P-1.2",
@@ -6474,7 +6474,42 @@
       "RING-P-7.2",
       "RING-T-7.3",
       "RING-P-7.4",
-      "RING-P-7.7"
+      "RING-P-7.7",
+      "RING-P-8.2",
+      "RING-T-8.4",
+      "RING-D-9.1",
+      "RING-T-9.2",
+      "RING-D-10.3",
+      "RING-P-10.4",
+      "RING-D-10.5",
+      "RING-T-10.6",
+      "RING-T-10.7",
+      "RING-P-10.9",
+      "RING-D-11.1",
+      "RING-P-11.2",
+      "RING-D-11.3",
+      "RING-T-11.4",
+      "RING-P-11.5",
+      "RING-T-11.6",
+      "RING-D-12.1",
+      "RING-P-12.2",
+      "RING-T-12.3",
+      "RING-P-12.5",
+      "RING-P-12.7",
+      "RING-T-13.1",
+      "RING-D-13.3",
+      "RING-P-13.4",
+      "RING-T-13.5",
+      "RING-D-14.1",
+      "RING-T-14.3",
+      "RING-D-14.4",
+      "RING-T-14.6",
+      "RING-P-14.8",
+      "RING-T-15.3",
+      "RING-T-15.6",
+      "RING-P-15.8",
+      "RING-P-15.11",
+      "RING-T-15.14"
     ],
     "skipped": [],
     "commits": [
@@ -6484,7 +6519,15 @@
       "f6a09699dc30e6429ad04c45154b78f2373f59a8",
       "a27609b079597ca6607ce5aefe174bd6537fe314",
       "d442d898d5ecf2f1a41ca0e2225cf1594d3835ce",
-      "3a5401a98602962174f9e21f4e63b4ac455fe547"
+      "3a5401a98602962174f9e21f4e63b4ac455fe547",
+      "31375c25478105aacbc28f965e6b314508bc21f0",
+      "a83a31072d7a059c181e358dd8b6590e1877ac5b",
+      "b0cc60777aba39940fecdf353a306ebd8ba0efb7",
+      "74a50c5aaa4e6a77e914c4b3df265e2b9ae75188",
+      "e8ecd6eb703d89b1f973d434ccdbe83c30a77ed0",
+      "b28b6785aca455a2bf713b15a6db126767dc2b62",
+      "a4f7d945c8f428828d22cd1d8c4e099c41e924a5",
+      "6043651f062b7ae66a8990f0e0682aa2fbd87084"
     ],
     "proof_edited_ids": []
   }
