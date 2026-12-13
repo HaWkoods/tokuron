@@ -1,0 +1,51 @@
+\lecture{分布収束}
+確率収束は同じ標本空間上の誤差に関する概念であった．分布だけの収束を導入すれば，異なる標本空間上の変数を比較でき，標準化した和の極限分布を述べられる．
+\statement{定義}{（分布収束）}実数値確率変数 $X_n,X$ の分布関数を $F_n,F$ とする．$F$ の全ての連続点 $x$ で $F_n(x)\to F(x)$ となるとき $X_n\xrightarrow{d}X$ と書く．確率測度については $\mu_n\Rightarrow\mu$ とも書く．
+\statement{命題}{}同じ確率空間上で $X_n\xrightarrow{\Pp}X$ なら $X_n\xrightarrow{d}X$．
+\proofhead $\delta>0$ に対して
+\[
+ F(x-\delta)-\Pp(|X_n-X|>\delta)
+ \le F_n(x)\le F(x+\delta)+\Pp(|X_n-X|>\delta).
+\]
+$n\to\infty$ とした後，$F$ の連続点で $\delta\downarrow0$ とすればよい．\proofend
+\statement{例題}{}公平なコインを表す $X\in\{-1,1\}$ を取り $X_n=-X$ とすれば，全ての $n$ で $X_n$ と $X$ は同一分布だが $\Pp(|X_n-X|>1)=1$ である．従って分布収束から確率収束は一般に従わない．
+\statement{定義}{（緊密性）}実直線上の確率測度族 $(\mu_i)$ が緊密（tight）であるとは，任意の $\varepsilon>0$ に対しある $M>0$ が存在して $\sup_i\mu_i(\R\setminus[-M,M])<\varepsilon$ となることをいう．
+\statement{命題}{}分布収束する確率測度列は緊密である．
+\proofhead 極限分布の両側の尾確率が小さくなるように十分大きい $M$ を選び，さらに $\pm M$ が分布関数の連続点となるよう選ぶ（単調関数の不連続点は高々可算）．$F_n(\pm M)\to F(\pm M)$ から十分大きい $n$ で尾確率が小さい．有限個の残りは $M$ を拡大して処理する．\proofend
+\statement{定理}{（Portmanteauの定理：実直線）}確率測度 $\mu_n,\mu$ に対し次は同値である．
+\begin{enumerate}
+ \item $\mu_n\Rightarrow\mu$．
+ \item 任意の有界連続実関数 $h$ について $\int h\,d\mu_n\to\int h\,d\mu$．
+ \item 任意の閉集合 $C$ に対し $\limsup_n\mu_n(C)\le\mu(C)$．
+ \item 任意の開集合 $G$ に対し $\liminf_n\mu_n(G)\ge\mu(G)$．
+\end{enumerate}
+\proofhead (1)から(2)を示す．緊密性により両測度の $[-M,M]$ 外の質量を一様に小さくする．端点を $F$ の連続点に選ぶ．$h$ はこの区間で一様連続なので，分布関数の連続点のみを端点とする十分細かい分割を取れば，各半開区間 $(a,b]$ 上の振動を任意に小さくできる．区間上の定数近似の積分は $F_n(b)-F_n(a)$ の有限線形結合であるから収束する．左端点を含まないことによる誤差は $F_n(-M)$ で評価でき，最初に尾とともに小さくできる．近似誤差と尾の寄与を $\|h\|_\infty$ で評価して結論を得る．
+(2)から(3)：空でない閉集合 $C$ について $h_m(x)=\max(0,1-m\,d(x,C))$ とおく．これは有界連続で $\ind_C\le h_m$，$h_m\downarrow\ind_C$ である．
+\[
+ \limsup_n\mu_n(C)\le\int h_m\,d\mu\ \longrightarrow\ \mu(C).
+\]
+(3)と(4)は補集合により同値．最後に(3),(4)から(1)を示す．$F$ の連続点 $x$ において
+\[
+ \mu((-\infty,x))\le\liminf_n F_n(x)
+ \le\limsup_n F_n(x)\le\mu((-\infty,x]).
+\]
+両端は一致するので (1) が従う．\proofend
+\statement{系}{}$\mu_n\Rightarrow\mu$ で $\mu(\partial B)=0$ なら $\mu_n(B)\to\mu(B)$（$B$ はBorel集合）．
+\proofhead $B^\circ\subset B\subset\overline B$ に開集合・閉集合の評価を適用し，境界が零であることを使う．\proofend
+\statement{系}{（連続写像定理）}$X_n\xrightarrow{d}X$ なら連続な $g:\R\to\R$ について $g(X_n)\xrightarrow{d}g(X)$．
+\proofhead 有界連続試験関数 $h$ に対して $h\circ g$ も有界連続である．Portmanteauの定理を使う．\proofend
+\statement{定理}{（Slutskyの定理）}$X_n\xrightarrow{d}X$，$Y_n\xrightarrow{\Pp}c$（$c$ は定数，$X_n,Y_n$ は各 $n$ で同じ空間上）なら
+\[
+ X_n+Y_n\xrightarrow{d}X+c,\qquad
+ X_nY_n\xrightarrow{d}cX.
+\]
+$c\ne0$ なら商についても対応する結論が成立する．
+\proofhead $Y_n-c$ は確率収束で0に近づく．緊密性により任意の $\eta>0$ に対し $\sup_n\Pp(|X_n|>M)<\eta$ となる $M>0$ が取れるので
+\[
+ \Pp(|X_n(Y_n-c)|>\varepsilon)
+ \le \eta+\Pp(|Y_n-c|>\varepsilon/M).
+\]
+従って積の誤差も確率収束で0になる．一般に $Z_n\xrightarrow{d}Z$ かつ $D_n\xrightarrow{\Pp}0$ なら $Z_n+D_n\xrightarrow{d}Z$ である．前の分布関数の挟み撃ちを $Z_n,D_n$ に適用し，$x\pm\delta$ を極限分布の連続点に選んで $\delta\downarrow0$ とすればよい．これを $Z_n=X_n+c$ または $cX_n$ に使う．商は $1/Y_n\xrightarrow{\Pp}1/c$ と積の主張から従う．\proofend
+\statement{問}{}$X_n\xrightarrow{d}c$（定数）なら $X_n\xrightarrow{\Pp}c$ であることを示せ．
+\statement{問}{}分布収束は期待値の収束を一般には導かないことを例で示せ．
+\statement{問}{}$\mu_n\Rightarrow\mu$ なら $\int |x|^p\,d\mu\le\liminf_n\int |x|^p\,d\mu_n$ ($p>0$) を示せ．

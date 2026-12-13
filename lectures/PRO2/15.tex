@@ -1,0 +1,62 @@
+\lecture{中心極限定理}
+大数法則は標本平均の極限を与えたが，誤差の分布までは記述しなかった．中心極限定理はその誤差を $\sqrt n$ 倍することで非退化な極限を得る．
+\statement{命題}{（特性関数の二次展開）}実数値確率変数 $X$ が $\E X^2<\infty$ を満たすなら
+\[
+ \varphi_X(t)=1+it\E X-\frac{t^2}{2}\E X^2+o(t^2)
+ \qquad(t\to0).
+\]
+\proofhead 実数 $u$ に対し微積分の基本定理を2回用い
+\[
+ e^{iu}-1-iu=-u^2\int_0^1(1-v)e^{ivu}\,dv.
+\]
+従って $r(u)=e^{iu}-1-iu+u^2/2$ は $|r(u)|\le u^2$ かつ $r(u)/u^2\to0$ を満たす．$t\ne0$ で $|r(tX)/t^2|\le X^2$，さらに各点で $r(tX)/t^2\to0$ だから優収束により $\E r(tX)=o(t^2)$．期待値を取って結論を得る．\proofend
+\statement{命題}{（複素数の指数極限）}$c_n\to c$ in $\mathbb C$ なら $(1+c_n/n)^n\to e^c$．
+\proofhead $c_n$ は有界なので，十分大きい $n$ で $|c_n/n|<1/2$．一般に $|z|<1/2$ で $|e^z-(1+z)|\le C|z|^2$ は指数級数から従う．$a_n=1+c_n/n$，$b_n=e^{c_n/n}$ とすると $\max(|a_n|,|b_n|)\le e^{K/n}$ ($K=\sup_n|c_n|$) である．積の差の因数分解から
+\[
+ |a_n^n-b_n^n|\le n e^K |a_n-b_n|\le C e^KK^2/n\to0.
+\]
+$b_n^n=e^{c_n}\to e^c$ なので結論が従う．複素対数を用いる必要はない．\proofend
+\statement{定理}{（中心極限定理）}i.i.d. な実数値確率変数列 $(X_n)$ が $\mu=\E X_1$，$0<\sigma^2=\operatorname{Var}(X_1)<\infty$ を満たすなら
+\[
+ \frac{S_n-n\mu}{\sigma\sqrt n}\xrightarrow{d}N(0,1).
+\]
+ここで $N(0,1)$ は密度 $(2\pi)^{-1/2}e^{-x^2/2}$ を持つ標準正規分布である．
+\proofhead $Y_k=(X_k-\mu)/\sigma$ と置けば独立同分布性を保ち，$\E Y_k=0$，$\E Y_k^2=1$．二次展開により
+\[
+ \varphi_{Y_1}(u)=1-u^2/2+o(u^2).
+\]
+第14回の独立和の特性関数公式から，$W_n=n^{-1/2}\sum_{k=1}^nY_k$ について
+\[
+ \varphi_{W_n}(t)=\left(\varphi_{Y_1}(t/\sqrt n)\right)^n
+ =\left(1-\frac{t^2}{2n}+o(n^{-1})\right)^n.
+\]
+固定した $t$ について前補題を適用すれば $e^{-t^2/2}$ へ収束する．これは第14回のGaussian積分により標準正規分布の特性関数に等しく，0で連続である．Lévyの連続性定理から所望の分布収束を得る．\proofend
+\statement{系}{（平均の誤差分布）}$a<b$ に対して
+\[
+ \lim_{n\to\infty}\Pp\left(a<\frac{\sqrt n(\overline X_n-\mu)}{\sigma}\le b\right)
+ =\Phi(b)-\Phi(a),\quad
+ \Phi(x)=\int_{-\infty}^xg_1(t)\,dt.
+\]
+\proofhead 標準正規分布関数 $\Phi$ は全点で連続なので，第13回の分布収束の定義により両端点の差を取ればよい．\proofend
+\statement{例題}{（二項分布の正規近似）}$B_n$ は二項分布 $\operatorname{Bin}(n,p)$ ($0<p<1$) に従うとする．
+\solutionhead $B_n$ は $n$ 個の独立なBernoulli$(p)$ 変数の和の分布である．従って
+\[
+ \frac{B_n-np}{\sqrt{np(1-p)}}\xrightarrow{d}N(0,1).
+\]
+例えば $p=1/2,\ n=400$ なら平均200，標準偏差10である．$\Pp(180\le B_n\le220)$ は正規近似で $\Phi(2)-\Phi(-2)\simeq0.9545$ となる．連続性補正を施せば端点は $\pm2.05$ となる．本定理のみから有限の $n$ における近似誤差の数値上界は得られないことに注意する．\proofend
+\statement{定理}{（標本分散による標準化）}中心極限定理の仮定のもとで
+\[
+ V_n=\frac1n\sum_{k=1}^n(X_k-\overline X_n)^2
+\]
+とおくと $\sqrt n(\overline X_n-\mu)/\sqrt{V_n}\xrightarrow{d}N(0,1)$（$V_n=0$ の点で商を0と約束する）．
+\proofhead 第12回の強大数法則を $X_k$ と $X_k^2$ に適用する．
+\[
+ V_n=n^{-1}\sum_kX_k^2-\overline X_n^2\to\E X_1^2-\mu^2=\sigma^2\quad\text{a.s.}
+\]
+$\sigma>0$ なので $\sqrt{V_n}/\sigma\xrightarrow{\Pp}1$．第13回のSlutskyの定理を中心極限定理の変数に適用する．商を0と定めた事象の確率は0へ収束するためこの約束は分布極限に影響しない．\proofend
+\statement{例題}{（Monte Carlo積分）}独立な一様変数 $U_k$ と $f\in L^2([0,1])$ を取り，$I=\int_0^1f(x)\,dx$，$I_n=n^{-1}\sum_k f(U_k)$ とする．
+\solutionhead 代表としてBorel可測な $f$ を取る．第3回の分布による積分公式から $\E f(U_1)=I$，$\sigma^2=\int_0^1 f(x)^2dx-I^2$．強大数法則から $I_n\to I$ a.s.，$\sigma^2>0$ なら中心極限定理より $\sqrt n(I_n-I)/\sigma\xrightarrow{d}N(0,1)$ である．分散が0なら各変数はa.s. 定数で，誤差は0である．したがって独立な標本による数値積分には一般に $n^{-1/2}$ の尺度の誤差が現れる．\proofend
+\statement{問}{}独立な指数分布（率 $\lambda$）の標本平均について，標準化した極限分布を求めよ．
+\statement{問}{}独立なPoisson$(\lambda)$ 列の和について中心極限定理を述べよ．
+\statement{問}{}i.i.d. 列の分散が正で有限のとき，$a>0$ に対して $\Pp(|\overline X_n-\mu|\le a/\sqrt n)$ の極限を求めよ．
+以上で，測度としての確率から独立性・条件付き期待値・各種収束を経て，大数法則と中心極限定理に到達した．条件付き期待値は確率過程論のmartingaleやMarkov過程の基礎となり，極限定理は数理統計学 II における推定量の漸近理論へつながる．

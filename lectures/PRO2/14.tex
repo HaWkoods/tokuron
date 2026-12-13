@@ -1,0 +1,65 @@
+\lecture{特性関数とLévyの連続性定理}
+\statement{定義}{（特性関数）}実数値確率変数 $X$ の特性関数を
+\[
+ \varphi_X(t)=\E e^{itX}=\int_{\R}e^{itx}\,d\mu_X(x),\qquad t\in\R
+\]
+と定める．複素期待値は実部・虚部に分けて定める（解析学 II 第8回）．絶対値が1の関数を積分するので常に存在する．
+\statement{命題}{（基本性質）}$\varphi_X(0)=1$，$|\varphi_X(t)|\le1$，$\varphi_X(-t)=\overline{\varphi_X(t)}$．また $\varphi_X$ は一様連続で，
+\[
+ \varphi_{aX+b}(t)=e^{itb}\varphi_X(at),\qquad
+ \varphi_{X+Y}(t)=\varphi_X(t)\varphi_Y(t)\quad(X,Y\text{ 独立}).
+\]
+\proofhead 最初の性質は積分の定義と三角不等式から従う．一様連続性は $|\varphi_X(t+h)-\varphi_X(t)|\le\E|e^{ihX}-1|\to0$（優収束）による．積の公式には第5回の独立な変数の期待値公式を使う．\proofend
+\statement{例題}{（基本分布の特性関数）}Bernoulli$(p)$ の特性関数は $1-p+pe^{it}$，率 $\lambda>0$ の指数分布は $\lambda/(\lambda-it)$ である．
+\solutionhead 前者は離散分布の期待値公式，後者は $\int_0^\infty\lambda e^{-(\lambda-it)x}\,dx$ を積分して得る．\proofend
+\statement{命題}{（Gaussian積分）}$g_s(x)=(2\pi s^2)^{-1/2}e^{-x^2/(2s^2)}$ ($s>0$) とする．$\int g_s=1$ であり
+\[
+ \int_{\R}e^{itx}g_s(x)\,dx=e^{-s^2t^2/2},\qquad
+ g_s(x)=\frac1{2\pi}\int_{\R}e^{-itx}e^{-s^2t^2/2}\,dt.
+\]
+\proofhead $\int e^{-x^2/2}dx=\sqrt{2\pi}$ は積分の二乗を平面上の積分として極座標で計算すれば得られる（微分積分学 II）．第1の式の左辺を $I(t)$ とする．$|x|g_s(x)$ が可積分なので差商を優収束により積分内へ移すことができる．$g_s'(x)=-xg_s(x)/s^2$ と部分積分から
+\[
+ I'(t)=-is^2\int e^{itx}g_s'(x)\,dx=-s^2t I(t).
+\]
+$I(0)=1$ であるから微分方程式を解いて第1式を得る．第2式は第1式に $s^{-1}$ を用い，変数の役割を交換して正規化定数を整理すれば得られる．\proofend
+\statement{定理}{（特性関数の一意性）}$\varphi_X=\varphi_Y$ なら $\mu_X=\mu_Y$．
+\proofhead 確率測度 $\mu$ にGaussian密度 $g_s$ を畳み込んだ測度は，第5回のTonelliの議論から密度 $f_{\mu,s}(x)=\int g_s(x-y)\,d\mu(y)$ を持つ．前補題を用い，$\int e^{-s^2t^2/2}\,dt<\infty$ によりFubiniを適用すると
+\[
+ f_{\mu,s}(x)=\frac1{2\pi}\int_{\R}e^{-itx}e^{-s^2t^2/2}\varphi_\mu(t)\,dt.
+\]
+従って特性関数の等しい二測度は，全ての $s>0$ で同じ畳み込み密度を持つ．一方，独立な標準正規変数 $Z$ と分布 $\mu$ の変数 $X$ を第5回により構成すれば，$X+sZ\to X$ a.s. である．第8,13回により $\mu*g_s\Rightarrow\mu$ ($s\downarrow0$)．二つの極限分布関数は共通の連続点で一致し，右連続性から全点で一致する．\proofend
+\statement{命題}{（緊密な列の部分列選択）}実直線上の緊密な確率測度列は，分布収束する部分列を持つ．
+\proofhead 有理数を列挙し，各 $q\in\mathbb Q$ で $F_n(q)$ が収束する部分列を対角線論法により選ぶ．その極限を $L(q)$ とし，
+\[
+ F(x)=\inf_{q\in\mathbb Q,\ q>x}L(q)
+\]
+とおく．$L$ の単調性から $F$ は単調である．任意の $\eta>0$ に対し $q>x$ で $L(q)<F(x)+\eta$ を選べば $x<y<q$ で $F(x)\le F(y)\le L(q)$ となり右連続である．緊密性により $L(q)$ は両端で0,1へ近づくから $F$ も同様である．従って第2回の構成定理から確率測度の分布関数である．$F$ の連続点 $x$ で有理数 $a<x<b$ を取れば
+\[
+ L(a)\le\liminf_k F_{n_k}(x)\le\limsup_k F_{n_k}(x)\le L(b).
+\]
+$a$ を $x$ の左から近づけると $L(a)\to F(x)$（$y<a$ なら $F(y)\le L(a)\le F(x)$），$b$ を右から近づけると定義により $L(b)\to F(x)$．よって分布収束する．\proofend
+\statement{命題}{（特性関数による緊密性の評価）}$T>0$ に対し
+\[
+ \mu_X(\{|x|\ge2/T\})\le
+ \frac1T\int_{-T}^T(1-\operatorname{Re}\varphi_X(t))\,dt.
+\]
+\proofhead Fubiniにより
+\[
+ \frac1{2T}\int_{-T}^T(1-\operatorname{Re}\varphi_X(t))\,dt
+ =\E\left[1-\frac{\sin(TX)}{TX}\right]
+\]
+となる（$X=0$ で比を1とする）．被積分関数は非負であり，$|TX|\ge2$ では $|\sin(TX)/(TX)|\le1/2$ なので右辺は $\frac12\Pp(|TX|\ge2)$ 以上である．\proofend
+\statement{定理}{（Lévyの連続性定理）}確率測度列 $(\mu_n)$ の特性関数を $\varphi_n$ とする．
+\begin{enumerate}
+ \item $\mu_n\Rightarrow\mu$ なら全ての $t$ について $\varphi_n(t)\to\varphi_\mu(t)$．
+ \item 全ての $t$ で $\varphi_n(t)\to\varphi(t)$，かつ $\varphi$ が0で連続なら，ある確率測度 $\mu$ が存在し $\varphi=\varphi_\mu$，$\mu_n\Rightarrow\mu$．
+\end{enumerate}
+\proofhead (1) は第13回のPortmanteauの定理を $\cos(tx),\sin(tx)$ に適用する．(2) について $\varphi(0)=1$ だから，0での連続性により任意の $\varepsilon>0$ について十分小さい $T>0$ で $|1-\varphi(t)|<\varepsilon/4$ ($|t|\le T$) となる．$|\varphi_n|\le1$ であるため有界収束により前補題の右辺の極限は
+\[
+ T^{-1}\int_{-T}^T(1-\operatorname{Re}\varphi(t))\,dt<\varepsilon/2.
+\]
+従って十分大きい $n$ で $\mu_n(|x|\ge2/T)<\varepsilon$．有限個の残りについて半径を拡大すれば緊密性が成立する．
+部分列選択の補題で $\mu_{n_k}\Rightarrow\mu$ を得る．(1)から $\varphi_\mu=\varphi$．同じ議論を任意の部分列に適用すると分布収束する部分列を抽出でき，特性関数の一意性からその極限は常に $\mu$ である．もし全列が $\mu$ へ分布収束しないなら，ある連続点で分布関数の値が極限から一定以上離れる部分列があるが，これは矛盾である．\proofend
+\statement{問}{}Poisson$(\lambda)$ の特性関数を級数から求めよ．
+\statement{問}{}独立な正規変数 $N(a,s^2),N(b,t^2)$ の和の分布を特性関数から求めよ．
+\statement{問}{}$\mu_n=\delta_n$ は緊密でないことを示せ．また $\mu_n$ が区間 $[-n,n]$ の一様分布のとき，特性関数の各点極限を求め，0での連続性の仮定の必要性を説明せよ．
