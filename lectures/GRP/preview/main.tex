@@ -271,7 +271,7 @@ x\longmapsto(x+m\mathbb Z,x+n\mathbb Z)
 (a_1\,a_2\,\cdots\,a_r)=(a_1\,a_r)(a_1\,a_{r-1})\cdots(a_1\,a_2).
 \]
 実際，右辺は $a_1$ を $a_2$ へ送り，$2\le i<r$ に対して $a_i$ を途中で $a_1$ に移したのち $a_{i+1}$ に送る．$a_r$ は $a_1$ に移り，それ以外の点は固定される．従って各巡回因子が互換の積で表される．定理\ref{cycles}を用いれば任意の置換も互換の積で表される．\end{proof}
-\begin{df}[符号と交代群]\label{sign} 正整数 $n$ をとる．$\sigma\in S_n$ の置換行列 $P_\sigma$ を $\R^n$ の標準基底 $(e_i)_{i=1}^n$ に対し $P_\sigma e_i=e_{\sigma(i)}$ で定め，$\operatorname{sgn}(\sigma)=\det P_\sigma\in\{1,-1\}$（実数上で計算）を符号という．$A_n=\ker(\operatorname{sgn})$ を交代群という．\end{df}
+\begin{df}[符号と交代群]\label{sign} 正整数 $n$ をとる．$\sigma\in S_n$ の置換行列 $P_\sigma$ を $\mathbb{R}^n$ の標準基底 $(e_i)_{i=1}^n$ に対し $P_\sigma e_i=e_{\sigma(i)}$ で定め，$\operatorname{sgn}(\sigma)=\det P_\sigma\in\{1,-1\}$（実数上で計算）を符号という．$A_n=\ker(\operatorname{sgn})$ を交代群という．\end{df}
 \begin{pr}[符号と三巡回置換]\label{alternating} 整数 $n$ について，$n\ge2$ なら $\operatorname{sgn}:S_n\to\{1,-1\}$ は全射準同型，$|A_n|=n!/2$．$A_n$ は長さ $3$ の巡回置換によって生成される．\end{pr}
 \begin{proof} 任意の $\sigma,\tau\in S_n$ について標準ベクトルに作用させて $P_{\sigma\tau}=P_\sigma P_\tau$ を得る．行列式の積公式（線形代数学 I 定理14.1）により符号は積を保つ．互換の置換行列は単位行列の二列を交換したものなので行列式は $-1$ である（同 命題13.4および行列式の交代性）．命題\ref{transpositions}により任意の置換の符号は $\pm1$ であり，互換が存在する $n\ge2$ では全射となる．$S_n$ の元は各点の像を順次選ぶと $n!$ 個である．第一準同型定理と Lagrange の定理（定理\ref{iso1}，定理\ref{lagrange}）から $[S_n:A_n]=2$，$|A_n|=n!/2$ を得る．
 任意の三巡回置換は二互換の積なので符号 $1$ である．逆に符号 $1$ の置換を互換の積で表せば，その因子数は偶数である．隣接する互換を二つずつ組にする．同じ互換の積は恒等置換，一点を共有する二互換の積は三巡回置換である．台が交わらない場合には
