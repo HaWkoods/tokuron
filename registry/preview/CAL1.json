@@ -4,7 +4,7 @@
   "course_title": "微分積分学Ⅰ",
   "semester": 1,
   "source_path": "lectures/CAL1/preview.tex",
-  "source_blob_sha": "34946ad3a0785bb584bc8012653016410611ff79",
+  "source_blob_sha": "c3d7557f6fa733c2fdc69949bb79e7ee9f9f2416",
   "base_a4_source_blob_sha": "75879d2dec12fdecfe59e328bf7dff9815429313",
   "previous_ledger_blob_sha": "fa592b0da20dcce0916323d5921ff5942734d568",
   "previous_ledger_source_blob_sha": "a2758fd34317aa4c816384fa1e6c7f6d8b3d3eb2",
@@ -300,7 +300,7 @@
       "title": "二項演算",
       "title_origin": "source",
       "status": "statement_in_text",
-      "statement_tex": "集合 $X$ に対する写像 $X\\times X\\to X$ を二項演算という．その値を $x*y$ と書くとき，任意の $x,y,z\\in X$ について $(x*y)*z=x*(y*z)$ が成り立つことを結合律，$x*y=y*x$ が成り立つことを交換律という．結合律を満たす演算を結合的，交換律を満たす演算を可換という．全ての $x$ について $e*x=x*e=x$ となる $e$ を単位元といい，$x*y=y*x=e$ となる $y$ を $x$ の逆元という．",
+      "statement_tex": "集合 $X$ に対する写像 $*:X\\times X\\to X$ を二項演算という．その値を $x*y$ と書くとき，任意の $x,y,z\\in X$ について $(x*y)*z=x*(y*z)$ が成り立つことを結合律，$x*y=y*x$ が成り立つことを交換律という．結合律を満たす演算を結合的，交換律を満たす演算を可換という．全ての $x\\in X$ について $e*x=x*e=x$ となる $e\\in X$ を単位元といい，$x*y=y*x=e$ となる $y\\in X$ を $x$ の逆元という．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 24,
@@ -386,7 +386,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "proof_or_solution_in_text",
-      "statement_tex": "順序体において正元の積は正，非零元の平方は正である．$a<b$ ならば $c>0$ に対し $ac<bc$，$c<0$ に対し $bc<ac$．",
+      "statement_tex": "順序体 $K$ において正元の積は正，非零元の平方は正である．$a,b,c\\in K$ について $a<b$ ならば $c>0$ に対し $ac<bc$，$c<0$ に対し $bc<ac$．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 36,
@@ -478,7 +478,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "statement_in_text",
-      "statement_tex": "絶対値は二点間の隔たりを測る．例えば $|x-a|<r$（$r>0$）は $a-r<x<a+r$ と同値である．また二点 $a,b$ に対して $|x-a|+|x-b|\\ge|a-b|$ である．$a\\le x\\le b$ ならば左辺は $(x-a)+(b-x)=b-a$ となって等号が成立する．$x<a$ なら左辺は $a+b-2x>b-a$，$b<x$ なら $2x-a-b>b-a$ である．従って等号成立条件は $a\\le x\\le b$ である（$b<a$ の場合は端点を交換する）．",
+      "statement_tex": "実数 $x,a,b$ について，絶対値は二点間の隔たりを測る．例えば $|x-a|<r$（$r>0$）は $a-r<x<a+r$ と同値である．また二点 $a,b$ に対して $|x-a|+|x-b|\\ge|a-b|$ である．$a\\le x\\le b$ ならば左辺は $(x-a)+(b-x)=b-a$ となって等号が成立する．$x<a$ なら左辺は $a+b-2x>b-a$，$b<x$ なら $2x-a-b>b-a$ である．従って等号成立条件は $a\\le x\\le b$ である（$b<a$ の場合は端点を交換する）．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 58,
@@ -522,7 +522,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "question_only",
-      "statement_tex": "$|x-a|<r$，$|y-a|<s$ なら $|x-y|<r+s$ であることを示せ．",
+      "statement_tex": "実数 $x,y,a,r,s$ に対し，$|x-a|<r$，$|y-a|<s$ なら $|x-y|<r+s$ であることを示せ．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 62,
@@ -543,7 +543,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "question_only",
-      "statement_tex": "順序体において $0<a<b$ なら $0<b^{-1}<a^{-1}$ となることを示せ．",
+      "statement_tex": "順序体 $K$ の元 $a,b$ について $0<a<b$ なら $0<b^{-1}<a^{-1}$ となることを示せ．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 63,
@@ -585,7 +585,7 @@
       "title": "上限・下限",
       "title_origin": "source",
       "status": "statement_in_text",
-      "statement_tex": "上界全体の最小元を上限 $\\sup A$，下界全体の最大元を下限 $\\inf A$ という（存在する場合）．これらは $A$ に属するとは限らない．",
+      "statement_tex": "全順序集合 $K$ の部分集合 $A$ に対し，上界全体の最小元を上限 $\\sup A$，下界全体の最大元を下限 $\\inf A$ という（存在する場合）．これらは $A$ に属するとは限らない．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 68,
@@ -629,7 +629,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "statement_in_text",
-      "statement_tex": "任意の $x\\in K$ に対して $x<n$ となる正整数 $n$ が存在する順序体を Archimedes 的順序体という．",
+      "statement_tex": "順序体 $K$ において任意の $x\\in K$ に対して $x<n$ となる正整数 $n$ が存在するとき $K$ を Archimedes 的順序体という．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 74,
@@ -696,7 +696,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "proof_or_solution_in_text",
-      "statement_tex": "実数 $c>0$ に対し $s^2=c$ を満たす正数 $s$ はただ一つ存在する．また正整数 $m$ に対し $s^m=c$ を満たす正数もただ一つ存在する．",
+      "statement_tex": "実数 $c>0$ に対し $s^2=c$ を満たす正数 $s$ はただ一つ存在する．また正整数 $m$ に対し $s^m=c$ を満たす正数 $s$ もただ一つ存在する．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 79,
@@ -784,7 +784,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "question_only",
-      "statement_tex": "$A+B=\\{a+b:a\\in A,b\\in B\\}$ とおく．非空有界集合 $A,B$ に対し $\\sup(A+B)=\\sup A+\\sup B$ を示せ．",
+      "statement_tex": "$A+B=\\{a+b:a\\in A,b\\in B\\}$ とおく．非空有界集合 $A,B\\subset\\R$ に対し $\\sup(A+B)=\\sup A+\\sup B$ を示せ．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 88,
@@ -805,7 +805,7 @@
       "title": "数列",
       "title_origin": "source",
       "status": "statement_in_text",
-      "statement_tex": "写像 $u:\\N\\to K$ を $K$ の元の数列といい，$u(n)=u_n$ と書く．ここで $K$ は順序体とし，以下，特に断らない限り $K=\\R$ とする．極限を $\\lim_{n\\to\\infty}u_n=a$ とも書く．$u_n\\to a$ とは，任意の $\\varepsilon>0$ に対し $N\\in\\N$ が存在し，$n\\ge N$ ならば $|u_n-a|<\\varepsilon$ となることをいう．このとき $u$ は $a$ に収束し，$a$ を極限と呼ぶ．また極限をもつ列を収束列という．有界とはある $M\\ge0$ に対し全ての $n$ で $|u_n|\\le M$ となることをいう．",
+      "statement_tex": "写像 $u:\\N\\to K$ を $K$ の元の数列といい，$u(n)=u_n$ と書く．ここで $K$ は順序体とし，以下，特に断らない限り $K=\\R$ とする．極限を $\\lim_{n\\to\\infty}u_n=a$ とも書く．$a\\in K$ に対して $u_n\\to a$ とは，任意の $\\varepsilon>0$ に対し $N\\in\\N$ が存在し，$n\\ge N$ ならば $|u_n-a|<\\varepsilon$ となることをいう．このとき $u$ は $a$ に収束し，$a$ を極限と呼ぶ．また極限をもつ列を収束列という．有界とはある $M\\ge0$ に対し全ての $n$ で $|u_n|\\le M$ となることをいう．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 92,
@@ -826,7 +826,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "proof_or_solution_in_text",
-      "statement_tex": "収束列の極限は一意であり，収束列は有界である．",
+      "statement_tex": "収束する実数列 $(u_n)$ の極限は一意であり，$(u_n)$ は有界である．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 93,
@@ -849,7 +849,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "proof_or_solution_in_text",
-      "statement_tex": "$u_n\\to a$, $v_n\\to b$ ならば和，差，積，絶対値の極限はそれぞれ $a+b,a-b,ab,|a|$ である．$b\\ne0$ ならば十分大きな $n$ で $v_n\\ne0$ かつ $u_n/v_n\\to a/b$．",
+      "statement_tex": "実数列 $(u_n),(v_n)$ と実数 $a,b$ に対し，$u_n\\to a$, $v_n\\to b$ ならば和，差，積，絶対値の極限はそれぞれ $a+b,a-b,ab,|a|$ である．$b\\ne0$ ならば十分大きな $n$ で $v_n\\ne0$ かつ $u_n/v_n\\to a/b$．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 101,
@@ -872,7 +872,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "proof_or_solution_in_text",
-      "statement_tex": "$u_n\\to a$，$v_n\\to b$ とする．十分大きな $n$（ある $N$ 以降の全ての $n$）で $u_n\\le v_n$ なら $a\\le b$．また $a=b$ かつ全ての $n$ で $u_n\\le w_n\\le v_n$ なら $w_n\\to a$．",
+      "statement_tex": "実数列 $(u_n),(v_n),(w_n)$ と実数 $a,b$ について，$u_n\\to a$，$v_n\\to b$ とする．十分大きな $n$（ある $N$ 以降の全ての $n$）で $u_n\\le v_n$ なら $a\\le b$．また $a=b$ かつ全ての $n$ で $u_n\\le w_n\\le v_n$ なら $w_n\\to a$．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 118,
@@ -960,7 +960,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "question_only",
-      "statement_tex": "$u_n\\to a$ かつ $a>0$ なら，十分大きな $n$ について $u_n>a/2$ であることを示せ．",
+      "statement_tex": "実数列 $(u_n)$ と実数 $a$ について，$u_n\\to a$ かつ $a>0$ なら，十分大きな $n$ について $u_n>a/2$ であることを示せ．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 131,
@@ -981,7 +981,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "question_only",
-      "statement_tex": "$u_n\\to a$ かつ $v_n\\to b$ なら $\\max(u_n,v_n)\\to\\max(a,b)$ を示せ．",
+      "statement_tex": "実数列 $(u_n),(v_n)$ と実数 $a,b$ について，$u_n\\to a$ かつ $v_n\\to b$ なら $\\max(u_n,v_n)\\to\\max(a,b)$ を示せ．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 132,
@@ -1002,7 +1002,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "statement_in_text",
-      "statement_tex": "全順序集合の元の列 $u$ が非減少（非増加）であるとは，全ての $n$ で $u_n\\le u_{n+1}$（$u_n\\ge u_{n+1}$）となることをいう．いずれかの場合を単調という．数列が上に（下に）有界とは，その値域 $\\{u_n:n\\in\\N\\}$ が上に（下に）有界であることをいう．",
+      "statement_tex": "全順序集合 $K$ の元の列 $u$ が非減少（非増加）であるとは，全ての $n$ で $u_n\\le u_{n+1}$（$u_n\\ge u_{n+1}$）となることをいう．いずれかの場合を単調という．数列が上に（下に）有界とは，その値域 $\\{u_n:n\\in\\N\\}$ が上に（下に）有界であることをいう．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 136,
@@ -1044,7 +1044,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "proof_or_solution_in_text",
-      "statement_tex": "上に有界な非減少列はその値域の上限に収束する．下に有界な非増加列は下限に収束する．",
+      "statement_tex": "上に有界な非減少実数列 $(u_n)$ はその値域の上限 $\\sup\\{u_n:n\\in\\N\\}$ に収束する．下に有界な非増加実数列 $(v_n)$ はその値域の下限 $\\inf\\{v_n:n\\in\\N\\}$ に収束する．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 138,
@@ -1067,7 +1067,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "proof_or_solution_in_text",
-      "statement_tex": "Archimedes 的順序体において，上に有界な非減少列が全て収束すると仮定すれば上限公理が成立する．",
+      "statement_tex": "Archimedes 的順序体 $K$ において，上に有界な非減少列が全て収束すると仮定すれば$K$ において上限公理が成立する．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 146,
@@ -1199,7 +1199,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "statement_in_text",
-      "statement_tex": "全順序集合の間の写像 $\\phi$ が狭義増加であるとは，$m<n$ なら $\\phi(m)<\\phi(n)$ となることをいう．狭義増加写像 $\\phi:\\N\\to\\N$ による $u_{\\phi(n)}$ を部分列といい，収束する部分列の極限を集積値という．",
+      "statement_tex": "全順序集合 $X,Y$ の間の写像 $\\phi:X\\to Y$ が狭義増加であるとは，任意の $m,n\\in X$ について $m<n$ なら $\\phi(m)<\\phi(n)$ となることをいう．数列 $(u_n)$ と狭義増加写像 $\\phi:\\N\\to\\N$ に対する列 $(u_{\\phi(n)})$ を部分列といい，収束する部分列の極限を集積値という．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 172,
@@ -1220,7 +1220,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "proof_or_solution_in_text",
-      "statement_tex": "収束列の全ての部分列は同じ極限に収束する．",
+      "statement_tex": "収束する実数列 $(u_n)$ の全ての部分列は $(u_n)$ と同じ極限に収束する．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 173,
@@ -1243,7 +1243,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "proof_or_solution_in_text",
-      "statement_tex": "有界実数列は収束部分列をもつ（Bolzano--Weierstrass）．",
+      "statement_tex": "有界実数列 $(u_n)$ は収束部分列をもつ（Bolzano--Weierstrass）．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 175,
@@ -1266,7 +1266,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "proof_or_solution_in_text",
-      "statement_tex": "$a$ が集積値であることと，任意の $\\varepsilon>0,N\\in\\N$ に対し $n\\ge N$, $|u_n-a|<\\varepsilon$ となる $n$ が存在することは同値である．",
+      "statement_tex": "実数列 $(u_n)$ と実数 $a$ について，$a$ が集積値であることと，任意の $\\varepsilon>0,N\\in\\N$ に対し $n\\ge N$, $|u_n-a|<\\varepsilon$ となる $n$ が存在することは同値である．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 183,
@@ -1289,7 +1289,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "proof_or_solution_in_text",
-      "statement_tex": "有界列の全ての集積値が $a$ に等しければ $u_n\\to a$．",
+      "statement_tex": "有界実数列 $(u_n)$ の全ての集積値が実数 $a$ に等しければ $u_n\\to a$．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 189,
@@ -1398,7 +1398,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "statement_in_text",
-      "statement_tex": "任意の $\\varepsilon>0$ に対し $N$ が存在し，$m,n\\ge N$ なら $|u_m-u_n|<\\varepsilon$ となる数列を Cauchy 列という．",
+      "statement_tex": "任意の $\\varepsilon>0$ に対し $N\\in\\N$ が存在し，$m,n\\ge N$ なら $|u_m-u_n|<\\varepsilon$ となる実数列 $(u_n)$ を Cauchy 列という．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 202,
@@ -1419,7 +1419,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "proof_or_solution_in_text",
-      "statement_tex": "実数列が収束することと Cauchy 列であることは同値である．",
+      "statement_tex": "実数列 $(u_n)$ が収束することと $(u_n)$ が Cauchy 列であることは同値である．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 203,
@@ -1442,7 +1442,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "proof_or_solution_in_text",
-      "statement_tex": "有界列に対し $U_n=\\sup_{k\\ge n}u_k$, $L_n=\\inf_{k\\ge n}u_k$ とおく．両列は収束し，その極限 $U,L$ は集積値の最大元，最小元である．これらをそれぞれ上極限 $\\limsup_{n\\to\\infty}u_n$，下極限 $\\liminf_{n\\to\\infty}u_n$ という．また $u_n$ が収束することと $U=L$ は同値である．",
+      "statement_tex": "有界実数列 $(u_n)$ に対し $U_n=\\sup_{k\\ge n}u_k$, $L_n=\\inf_{k\\ge n}u_k$ とおく．両列は収束し，その極限 $U,L$ は集積値の最大元，最小元である．これらをそれぞれ上極限 $\\limsup_{n\\to\\infty}u_n$，下極限 $\\liminf_{n\\to\\infty}u_n$ という．また $u_n$ が収束することと $U=L$ は同値である．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 213,
@@ -1593,7 +1593,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "statement_in_text",
-      "statement_tex": "$D\\subset\\R$ とし，$f:D\\to\\R$ とする．$\\lim_{x\\to a,\\ x\\in D\\setminus\\{a\\}}f(x)=L$ とは，任意の $\\varepsilon>0$ に対し $\\delta>0$ が存在し，$x\\in D$, $0<|x-a|<\\delta$ なら $|f(x)-L|<\\varepsilon$ となることである．",
+      "statement_tex": "$D\\subset\\R$，$a,L\\in\\R$ とし，$f:D\\to\\R$ とする．$\\lim_{x\\to a,\\ x\\in D\\setminus\\{a\\}}f(x)=L$ とは，任意の $\\varepsilon>0$ に対し $\\delta>0$ が存在し，$x\\in D$, $0<|x-a|<\\delta$ なら $|f(x)-L|<\\varepsilon$ となることである．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 240,
@@ -1614,7 +1614,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "proof_or_solution_in_text",
-      "statement_tex": "上の極限条件は，$D\\setminus\\{a\\}$ の任意の点列 $u_n\\to a$ に対し $f(u_n)\\to L$ となることと同値である．",
+      "statement_tex": "集合 $D\\subset\\R$，関数 $f:D\\to\\R$，実数 $a,L$ に対して，$\\lim_{x\\to a,\\,x\\in D\\setminus\\{a\\}}f(x)=L$ であることは，$D\\setminus\\{a\\}$ の任意の点列 $u_n\\to a$ に対し $f(u_n)\\to L$ となることと同値である．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 241,
@@ -1637,7 +1637,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "proof_or_solution_in_text",
-      "statement_tex": "$f,g,w:D\\to\\R$ とし，$a$ が $D$ の集積点であり，$a$ における $f,g$ の極限が $A,B$ であるとする．極限は一意であり，和，差，積の極限は $A+B,A-B,AB$．$B\\ne0$ なら $a$ の十分近くの除点近傍で $g\\ne0$ かつ商の極限は $A/B$．またある除点近傍内の全ての $x\\in D$ で $f(x)\\le g(x)$ なら $A\\le B$，$A=B$ かつある除点近傍内の全ての $x\\in D$ で $f(x)\\le w(x)\\le g(x)$ なら $w$ の極限は $A$．",
+      "statement_tex": "$D\\subset\\R$ とし，$f,g,w:D\\to\\R$ とし，$a$ が $D$ の集積点であり，$a$ における $f,g$ の極限が $A,B$ であるとする．極限は一意であり，和，差，積の極限は $A+B,A-B,AB$．$B\\ne0$ なら $a$ の十分近くの除点近傍で $g\\ne0$ かつ商の極限は $A/B$．またある除点近傍内の全ての $x\\in D$ で $f(x)\\le g(x)$ なら $A\\le B$，$A=B$ かつある除点近傍内の全ての $x\\in D$ で $f(x)\\le w(x)\\le g(x)$ なら $w$ の極限は $A$．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 247,
@@ -1660,7 +1660,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "statement_in_text",
-      "statement_tex": "$f(x)=(x^2-a^2)/(x-a)$ を $\\R\\setminus\\{a\\}$ 上で定める．$x\\ne a$ なら $f(x)=x+a$ であるから，$|f(x)-2a|=|x-a|$．任意の $\\varepsilon>0$ に対して $\\delta=\\varepsilon$ とすれば $\\lim_{x\\to a}f(x)=2a$ を得る．この例では $f(a)$ が定義されていないにもかかわらず極限が存在する．",
+      "statement_tex": "実数 $a$ に対し，$f(x)=(x^2-a^2)/(x-a)$ を $\\R\\setminus\\{a\\}$ 上で定める．$x\\ne a$ なら $f(x)=x+a$ であるから，$|f(x)-2a|=|x-a|$．任意の $\\varepsilon>0$ に対して $\\delta=\\varepsilon$ とすれば $\\lim_{x\\to a}f(x)=2a$ を得る．この例では $f(a)$ が定義されていないにもかかわらず極限が存在する．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 255,
@@ -1681,7 +1681,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "statement_in_text",
-      "statement_tex": "$a$ が $D$ の集積点でないとき，ある除点近傍には $D$ の点が存在しない．その場合は極限の条件が任意の $L$ について成立してしまう．従って通常，関数の極限値を論ずる際には集積点であることを要求する．",
+      "statement_tex": "集合 $D\\subset\\R$ と点 $a\\in\\R$ について，$a$ が $D$ の集積点でないとき，ある除点近傍には $D$ の点が存在しない．その場合は極限の条件が任意の $L$ について成立してしまう．従って通常，関数の極限値を論ずる際には集積点であることを要求する．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 256,
@@ -1767,7 +1767,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "statement_in_text",
-      "statement_tex": "$f:D\\to\\R$ とする．$a\\in D$ において $f$ が連続であるとは，任意の $\\varepsilon>0$ に対して $\\delta>0$ が存在し，$x\\in D$, $|x-a|<\\delta$ なら $|f(x)-f(a)|<\\varepsilon$ となることをいう．全ての $a\\in D$ で連続であるとき $D$ 上で連続という．",
+      "statement_tex": "集合 $D\\subset\\R$ 上の関数 $f:D\\to\\R$ を考える．$a\\in D$ において $f$ が連続であるとは，任意の $\\varepsilon>0$ に対して $\\delta>0$ が存在し，$x\\in D$, $|x-a|<\\delta$ なら $|f(x)-f(a)|<\\varepsilon$ となることをいう．全ての $a\\in D$ で連続であるとき $D$ 上で連続という．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 265,
@@ -1788,7 +1788,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "proof_or_solution_in_text",
-      "statement_tex": "連続性は，任意の $D$ 内の数列 $u_n\\to a$ に対して $f(u_n)\\to f(a)$ となることと同値である．",
+      "statement_tex": "集合 $D\\subset\\R$ 上の関数 $f:D\\to\\R$ が点 $a\\in D$ において連続であることは，任意の $D$ 内の数列 $u_n\\to a$ に対して $f(u_n)\\to f(a)$ となることと同値である．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 266,
@@ -1811,7 +1811,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "proof_or_solution_in_text",
-      "statement_tex": "同じ集合 $D$ 上で定義され，$a\\in D$ で連続な二関数 $f,g$ の和，差，積，および $|f|$ は $a$ で連続である．分母が当該点で非零ならばその近傍でも非零であり，商は連続である．また $f(D)\\subset E$ で $f$ が $a$ において，$g$ が $f(a)$ において連続ならば $g\\circ f$ は $a$ において連続である．",
+      "statement_tex": "同じ集合 $D$ 上で定義され，$a\\in D$ で連続な二関数 $f,g:D\\to\\R$ の和，差，積，および $|f|$ は $a$ で連続である．$g(a)\\ne0$ ならばその近傍でも非零であり，商は連続である．また関数 $f:D\\to\\R,\\ g:E\\to\\R$（$E\\subset\\R$）について $f(D)\\subset E$ で $f$ が $a$ において，$g$ が $f(a)$ において連続ならば $g\\circ f$ は $a$ において連続である．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 270,
@@ -1855,7 +1855,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "proof_or_solution_in_text",
-      "statement_tex": "区間 $I$ 上の連続な狭義単調関数 $f$ の逆関数は $f(I)$ 上で連続である．",
+      "statement_tex": "区間 $I$ 上の連続な狭義単調関数 $f:I\\to\\R$ の逆関数 $g:f(I)\\to I$は $f(I)$ 上で連続である．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 284,
@@ -1878,7 +1878,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "proof_or_solution_in_text",
-      "statement_tex": "$f$ が $a$ で連続かつ $f(a)>0$ ならば，$a$ の十分近くの $D$ 内で $f>0$．",
+      "statement_tex": "実数値関数 $f:D\\to\\R$ と点 $a\\in D$ について，$f$ が $a$ で連続かつ $f(a)>0$ ならば，$a$ の十分近くの $D$ 内で $f>0$．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 293,
@@ -1966,7 +1966,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "question_only",
-      "statement_tex": "$f,g$ が $\\R$ 上連続で，すべての有理数 $q$ で $f(q)=g(q)$ なら $f=g$ であることを示せ．",
+      "statement_tex": "関数 $f,g:\\R\\to\\R$ が連続で，すべての有理数 $q$ で $f(q)=g(q)$ なら $f=g$ であることを示せ．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 302,
@@ -1987,7 +1987,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "statement_in_text",
-      "statement_tex": "関数 $f:D\\to\\R$ の値域 $f(D)$ が上に（下に）有界なとき，$f$ は上に（下に）有界という．両方が成立するとき有界という．$f(D)$ の最大元（最小元）を $f$ の最大値（最小値）という．",
+      "statement_tex": "集合 $D\\subset\\R$ 上の関数 $f:D\\to\\R$ の値域 $f(D)$ が上に（下に）有界なとき，$f$ は上に（下に）有界という．両方が成立するとき有界という．$f(D)$ の最大元（最小元）を $f$ の最大値（最小値）という．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 306,
@@ -2008,7 +2008,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "proof_or_solution_in_text",
-      "statement_tex": "$a\\le b$ とする．$[a,b]$ 上の連続関数は最大値と最小値をとる．",
+      "statement_tex": "実数 $a\\le b$ とする．閉区間 $[a,b]$ 上の連続関数 $f:[a,b]\\to\\R$ は最大値と最小値をとる．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 307,
@@ -2031,7 +2031,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "proof_or_solution_in_text",
-      "statement_tex": "$[a,b]$ 上の連続関数は $f(a),f(b)$ の間の全ての値をとる（中間値の定理）．",
+      "statement_tex": "実数 $a\\le b$ に対し，閉区間 $[a,b]$ 上の連続関数 $f:[a,b]\\to\\R$ は $f(a),f(b)$ の間の全ての値をとる（中間値の定理）．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 313,
@@ -2054,7 +2054,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "proof_or_solution_in_text",
-      "statement_tex": "区間の連続像は区間である．非空閉有界区間の連続像は $[\\min f,\\max f]$ である．",
+      "statement_tex": "区間 $I\\subset\\R$ 上の連続関数 $f:I\\to\\R$ の像 $f(I)$ は区間である．$I$ が非空閉有界区間ならば $f(I)$ は $[\\min f,\\max f]$ である．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 321,
@@ -2184,7 +2184,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "statement_in_text",
-      "statement_tex": "$f:D\\to\\R$ とする．任意の $\\varepsilon>0$ に対し $\\delta>0$ が存在し，任意の $x,y\\in D$ について $|x-y|<\\delta$ なら $|f(x)-f(y)|<\\varepsilon$ となるとき，$f$ は $D$ 上で一様連続という．",
+      "statement_tex": "集合 $D\\subset\\R$ 上の関数 $f:D\\to\\R$ とする．任意の $\\varepsilon>0$ に対し $\\delta>0$ が存在し，任意の $x,y\\in D$ について $|x-y|<\\delta$ なら $|f(x)-f(y)|<\\varepsilon$ となるとき，$f$ は $D$ 上で一様連続という．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 334,
@@ -2205,7 +2205,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "proof_or_solution_in_text",
-      "statement_tex": "$f:D\\to\\R$ とする．一様連続性は，$D$ 内の任意の二数列 $u_n,v_n$ に対し $u_n-v_n\\to0$ なら $f(u_n)-f(v_n)\\to0$ となることと同値である．",
+      "statement_tex": "集合 $D\\subset\\R$ 上の関数 $f:D\\to\\R$ とする．$f$ の一様連続性は，$D$ 内の任意の二数列 $u_n,v_n$ に対し $u_n-v_n\\to0$ なら $f(u_n)-f(v_n)\\to0$ となることと同値である．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 335,
@@ -2228,7 +2228,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "proof_or_solution_in_text",
-      "statement_tex": "閉有界区間上の連続関数は一様連続である．",
+      "statement_tex": "閉有界区間 $I\\subset\\R$ 上の連続関数 $f:I\\to\\R$ は一様連続である．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 339,
@@ -2251,7 +2251,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "proof_or_solution_in_text",
-      "statement_tex": "$f:D\\to\\R$ が一様連続であり，$D$ 内の数列 $u_n$ が Cauchy 列ならば，$f(u_n)$ も Cauchy 列である．",
+      "statement_tex": "集合 $D\\subset\\R$ 上の関数 $f:D\\to\\R$ が一様連続であり，$D$ 内の数列 $u_n$ が Cauchy 列ならば，$f(u_n)$ も Cauchy 列である．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 351,
@@ -2381,7 +2381,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "statement_in_text",
-      "statement_tex": "$f$ が $a$ の近傍で定義されているとする．$\\lim_{h\\to0,h\\ne0}(f(a+h)-f(a))/h=A$ となる実数 $A$ が存在するとき $a$ で微分可能といい，$A$ を微分係数と呼び $f'(a)=A$ と書く．開集合 $D$ の全点で微分可能なら $D$ 上で微分可能という．各点に微分係数を対応させた関数 $f':D\\to\\R$ を導関数という．",
+      "statement_tex": "実数値関数 $f$ が点 $a\\in\\R$ の近傍で定義されているとする．$\\lim_{h\\to0,h\\ne0}(f(a+h)-f(a))/h=A$ となる実数 $A$ が存在するとき $a$ で微分可能といい，$A$ を微分係数と呼び $f'(a)=A$ と書く．開集合 $D$ の全点で微分可能なら $D$ 上で微分可能という．各点に微分係数を対応させた関数 $f':D\\to\\R$ を導関数という．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 366,
@@ -2402,7 +2402,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "proof_or_solution_in_text",
-      "statement_tex": "微分係数が $A$ であることは，$\\eta(h)\\to0$ かつ十分小さい $h$ に対して $f(a+h)=f(a)+Ah+h\\eta(h)$ となる関数 $\\eta$ の存在と同値である．微分可能なら連続である．",
+      "statement_tex": "点 $a$ の近傍で定義された実数値関数 $f$ の $a$ における微分係数が実数 $A$ であることは，$\\eta(h)\\to0$ かつ十分小さい $h$ に対して $f(a+h)=f(a)+Ah+h\\eta(h)$ となる関数 $\\eta$ の存在と同値である．$f$ が $a$ で微分可能なら $a$ で連続である．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 367,
@@ -2425,7 +2425,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "proof_or_solution_in_text",
-      "statement_tex": "$f'(a)=A,g'(a)=B$ とする．和，積，商，定数倍の微分係数はそれぞれ\n\\[ A+B,\\quad Ag(a)+f(a)B,\\quad \\frac{Ag(a)-f(a)B}{g(a)^2},\\quad cA\\]\nである（商について $g(a)\\ne0$）．",
+      "statement_tex": "点 $a$ の近傍で定義された実数値関数 $f,g$ と実数 $c$ に対し，$f'(a)=A,g'(a)=B$ とする．和，積，商，定数倍の微分係数はそれぞれ\n\\[ A+B,\\quad Ag(a)+f(a)B,\\quad \\frac{Ag(a)-f(a)B}{g(a)^2},\\quad cA\\]\nである（商について $g(a)\\ne0$）．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 375,
@@ -2448,7 +2448,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "proof_or_solution_in_text",
-      "statement_tex": "$f'(a)=A$, $g'(f(a))=B$ ならば $(g\\circ f)'(a)=BA$．",
+      "statement_tex": "点 $a$ の近傍で定義された実数値関数 $f$ と点 $f(a)$ の近傍で定義された実数値関数 $g$ について，$f'(a)=A$, $g'(f(a))=B$ ならば $(g\\circ f)'(a)=BA$．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 394,
@@ -2471,7 +2471,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "proof_or_solution_in_text",
-      "statement_tex": "開区間 $I$ 上の連続な狭義単調関数 $f$ が $a\\in I$ で微分可能で $f'(a)\\ne0$ なら，逆関数 $g$ は $f(a)$ で微分可能であり $g'(f(a))=1/f'(a)$．",
+      "statement_tex": "開区間 $I$ 上の連続な狭義単調関数 $f:I\\to\\R$ が $a\\in I$ で微分可能で $f'(a)\\ne0$ なら，逆関数 $g:f(I)\\to I$ は $f(a)$ で微分可能であり $g'(f(a))=1/f'(a)$．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 407,
@@ -2603,7 +2603,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "question_only",
-      "statement_tex": "$f,g$ が $a$ で微分可能で $f(a)=g(a)=0$ なら $(fg)'(a)=0$ であることを示せ．",
+      "statement_tex": "点 $a$ の近傍で定義された実数値関数 $f,g$ について，$f,g$ が $a$ で微分可能で $f(a)=g(a)=0$ なら $(fg)'(a)=0$ であることを示せ．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 430,
@@ -2645,7 +2645,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "statement_in_text",
-      "statement_tex": "$a$ が $f$ の定義域 $D$ に属するとする．ある $r>0$ が存在し，全ての $x\\in D$，$|x-a|<r$ について $f(a)\\le f(x)$（$f(a)\\ge f(x)$）となるとき，$a$ を局所極小点（局所極大点）という．さらに $x\\ne a$ に対して不等号が厳密であれば狭義局所極小点（狭義局所極大点）という．局所極小点または局所極大点における値を極値という．",
+      "statement_tex": "集合 $D\\subset\\R$ 上の実数値関数 $f:D\\to\\R$ と点 $a\\in D$ を考える．ある $r>0$ が存在し，全ての $x\\in D$，$|x-a|<r$ について $f(a)\\le f(x)$（$f(a)\\ge f(x)$）となるとき，$a$ を局所極小点（局所極大点）という．さらに $x\\ne a$ に対して不等号が厳密であれば狭義局所極小点（狭義局所極大点）という．局所極小点または局所極大点における値を極値という．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 435,
@@ -2666,7 +2666,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "proof_or_solution_in_text",
-      "statement_tex": "定義域の内点 $a$ で微分可能な関数 $f$ について，$a$ が局所極小点または局所極大点ならば $f'(a)=0$．",
+      "statement_tex": "集合 $D\\subset\\R$ の内点 $a$ で微分可能な関数 $f:D\\to\\R$ について，$a$ が局所極小点または局所極大点ならば $f'(a)=0$．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 436,
@@ -2689,7 +2689,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "proof_or_solution_in_text",
-      "statement_tex": "$a<b$ とし，$f$ は $[a,b]$ で連続，$(a,b)$ で微分可能とする．$f(a)=f(b)$ ならば $f'(c)=0$ となる $c\\in(a,b)$ が存在する（Rolle）．また一般に\n\\[f(b)-f(a)=f'(c)(b-a)\\]\nとなる $c\\in(a,b)$ が存在する（Lagrange）．",
+      "statement_tex": "実数 $a<b$ とし，関数 $f:[a,b]\\to\\R$ は $[a,b]$ で連続，$(a,b)$ で微分可能とする．$f(a)=f(b)$ ならば $f'(c)=0$ となる $c\\in(a,b)$ が存在する（Rolle）．また一般に\n\\[f(b)-f(a)=f'(c)(b-a)\\]\nとなる $c\\in(a,b)$ が存在する（Lagrange）．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 438,
@@ -2712,7 +2712,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "proof_or_solution_in_text",
-      "statement_tex": "同じ仮定を満たす二関数 $f,g$ に対し，ある $c\\in(a,b)$ で\n\\[(f(b)-f(a))g'(c)=(g(b)-g(a))f'(c)\\]\nが成り立つ（Cauchy の平均値の定理）．",
+      "statement_tex": "実数 $a<b$ と，$[a,b]$ 上で連続かつ $(a,b)$ 上で微分可能な二関数 $f,g:[a,b]\\to\\R$ に対し，ある $c\\in(a,b)$ で\n\\[(f(b)-f(a))g'(c)=(g(b)-g(a))f'(c)\\]\nが成り立つ（Cauchy の平均値の定理）．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 448,
@@ -2735,7 +2735,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "proof_or_solution_in_text",
-      "statement_tex": "区間 $I$ 上連続かつ内部で微分可能な $f$ について，内部で $f'\\ge0$ なら非減少，$f'>0$ なら狭義増加，$f'=0$ なら定数である．さらに $[a,b]$ 上で平均値の定理の仮定を満たし内部で $|f'|\\le M$ なら $|f(b)-f(a)|\\le M|b-a|$．",
+      "statement_tex": "区間 $I$ 上連続かつ内部で微分可能な関数 $f:I\\to\\R$ について，内部で $f'\\ge0$ なら非減少，$f'>0$ なら狭義増加，$f'=0$ なら定数である．さらに $[a,b]$ 上で平均値の定理の仮定を満たし内部で $|f'|\\le M$ なら $|f(b)-f(a)|\\le M|b-a|$．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 455,
@@ -2779,7 +2779,7 @@
       "title": "導関数の下界と逆関数",
       "title_origin": "source",
       "status": "proof_or_solution_in_text",
-      "statement_tex": "区間 $I$ で $f$ は連続，内部で微分可能であり，内部の全ての点で $f'(x)\\ge m>0$ とする．逆関数 $g$ について $|g(u)-g(v)|\\le |u-v|/m$ を示す．",
+      "statement_tex": "区間 $I$ 上の実数値関数 $f:I\\to\\R$ は連続，内部で微分可能であり，内部の全ての点で $f'(x)\\ge m>0$ とする．逆関数 $g$ について $|g(u)-g(v)|\\le |u-v|/m$ を示す．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 464,
@@ -2823,7 +2823,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "question_only",
-      "statement_tex": "$f$ が $[a,b]$ で連続，$(a,b)$ で微分可能であり $f'(x)\\ne0$ なら，同じ値をとる異なる二点は存在しないことを示せ．",
+      "statement_tex": "実数 $a<b$ と実数値関数 $f:[a,b]\\to\\R$ について，$f$ が $[a,b]$ で連続，$(a,b)$ で微分可能であり $f'(x)\\ne0$ なら，同じ値をとる異なる二点は存在しないことを示せ．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 467,
@@ -2844,7 +2844,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "proof_or_solution_in_text",
-      "statement_tex": "開区間 $I$ 上で微分可能な $f$ に対し，$a<b$ が $I$ に属するとき，$f'(a),f'(b)$ の間の値は全て $[a,b]$ 上の導関数の値として現れる（Darboux）．",
+      "statement_tex": "開区間 $I$ 上で微分可能な関数 $f:I\\to\\R$ に対し，$a<b$ が $I$ に属するとき，$f'(a),f'(b)$ の間の値は全て $[a,b]$ 上の導関数の値として現れる（Darboux）．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 471,
@@ -2867,7 +2867,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "statement_in_text",
-      "statement_tex": "関数 $h:D\\to\\R$ に対し，$\\lim_{x\\to a-}h(x)$，$\\lim_{x\\to a+}h(x)$ をそれぞれ $D\\cap(-\\infty,a)$，$D\\cap(a,\\infty)$ に制限した第7回の極限として定義し，左極限，右極限という．以下では対応する側から $a$ に近づく点が任意に存在する場合のみ用いる．",
+      "statement_tex": "集合 $D\\subset\\R$ 上の関数 $h:D\\to\\R$ と点 $a\\in\\R$ に対し，$\\lim_{x\\to a-}h(x)$，$\\lim_{x\\to a+}h(x)$ をそれぞれ $D\\cap(-\\infty,a)$，$D\\cap(a,\\infty)$ に制限した第7回の極限として定義し，左極限，右極限という．以下では対応する側から $a$ に近づく点が任意に存在する場合のみ用いる．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 479,
@@ -2888,7 +2888,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "proof_or_solution_in_text",
-      "statement_tex": "開区間上で微分可能な関数の導関数のある内点における有限な左右極限 $L,R$ が存在するなら $L=R$．",
+      "statement_tex": "開区間 $I$ 上で微分可能な関数 $f:I\\to\\R$ の導関数 $f'$ の点 $a\\in I$ における有限な左右極限 $L,R$ が存在するなら $L=R$．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 480,
@@ -2911,7 +2911,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "proof_or_solution_in_text",
-      "statement_tex": "$f,g$ は $a$ の開近傍で連続，$f(a)=g(a)=0$ とする．除点近傍で両者が微分可能かつ $g'\\ne0$ であり，$f'/g'\\to L\\in\\R$ ならば $f/g\\to L$（L'Hôpital の定理）．",
+      "statement_tex": "実数 $a$ と実数値関数 $f,g$ について，$f,g$ は $a$ の開近傍で連続，$f(a)=g(a)=0$ とする．除点近傍で両者が微分可能かつ $g'\\ne0$ であり，$f'/g'\\to L\\in\\R$ ならば $f/g\\to L$（L'Hôpital の定理）．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 482,
@@ -2955,7 +2955,7 @@
       "title": "有理数値の導関数",
       "title_origin": "source",
       "status": "proof_or_solution_in_text",
-      "statement_tex": "開区間 $I$ 上で微分可能な $f$ が，すべての $x\\in I$ で $f'(x)\\in\\Q$ を満たすとする．$f$ の形を求める．",
+      "statement_tex": "開区間 $I$ 上で微分可能な関数 $f:I\\to\\R$ が，すべての $x\\in I$ で $f'(x)\\in\\Q$ を満たすとする．$f$ の形を求める．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 496,
@@ -3020,7 +3020,7 @@
       "title": "高階導関数",
       "title_origin": "source",
       "status": "statement_in_text",
-      "statement_tex": "開区間 $I$ 上の関数 $f$ に対し $f^{(0)}=f$ とし，$f^{(k)}$ が $I$ 上で微分可能なら $f^{(k+1)}=(f^{(k)})'$ と定める．$f^{(n)}$ を $n$ 階導関数という．$f''=f^{(2)}$ と書く．$0\\le k\\le n$ の全てについて $f^{(k)}$ が存在し連続であるとき $f$ を $C^n$ 級といい，そのような関数全体を $C^n(I)$ と書く．",
+      "statement_tex": "開区間 $I$ 上の関数 $f:I\\to\\R$ に対し $f^{(0)}=f$ とし，$f^{(k)}$ が $I$ 上で微分可能なら $f^{(k+1)}=(f^{(k)})'$ と定める．$f^{(n)}$ を $n$ 階導関数という．$f''=f^{(2)}$ と書く．$0\\le k\\le n$ の全てについて $f^{(k)}$ が存在し連続であるとき $f$ を $C^n$ 級といい，そのような関数全体を $C^n(I)$ と書く．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 503,
@@ -3041,7 +3041,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "statement_in_text",
-      "statement_tex": "$k!=\\prod_{j=1}^k j$ を階乗といい，$0!=1$ とする．$f\\in C^n(I)$，$a\\in I$ に対し，$a$ を中心とする $n$ 次 Taylor 多項式を\n\\[T_n(x)=\\sum_{k=0}^{n}\\frac{f^{(k)}(a)}{k!}(x-a)^k\\]\nと定義する．",
+      "statement_tex": "$k!=\\prod_{j=1}^k j$ を階乗といい，$0!=1$ とする．開区間 $I$，非負整数 $n$，$f\\in C^n(I)$，$a\\in I$ に対し，$a$ を中心とする $n$ 次 Taylor 多項式を\n\\[T_n(x)=\\sum_{k=0}^{n}\\frac{f^{(k)}(a)}{k!}(x-a)^k\\]\nと定義する．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 504,
@@ -3062,7 +3062,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "proof_or_solution_in_text",
-      "statement_tex": "開区間 $I$ で $f\\in C^n(I)$ かつ $f^{(n)}$ が微分可能とする．$a,x\\in I$, $x\\ne a$ なら，両点の間に $\\xi$ が存在し\n\\[f(x)=T_n(x)+\\frac{f^{(n+1)}(\\xi)}{(n+1)!}(x-a)^{n+1}.\\]",
+      "statement_tex": "開区間 $I$ と非負整数 $n$ に対して $f\\in C^n(I)$ かつ $f^{(n)}$ が微分可能とする．$a,x\\in I$, $x\\ne a$ とし，$T_n$ を $a$ を中心とする $f$ の $n$ 次 Taylor 多項式とする．両点の間に実数 $\\xi$ が存在し\n\\[f(x)=T_n(x)+\\frac{f^{(n+1)}(\\xi)}{(n+1)!}(x-a)^{n+1}.\\]",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 507,
@@ -3085,7 +3085,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "proof_or_solution_in_text",
-      "statement_tex": "直前の定理の仮定のもとで，両点の間の全ての $t$ に対して $|f^{(n+1)}(t)|\\le M$ なら\n\\[|f(x)-T_n(x)|\\le\\frac{M}{(n+1)!}|x-a|^{n+1}.\\]",
+      "statement_tex": "開区間 $I$ と非負整数 $n$ に対し，$f\\in C^n(I)$ かつ $f^{(n)}$ が微分可能とする．$a,x\\in I$，$x\\ne a$ とし，$T_n$ を $a$ を中心とする $f$ の $n$ 次 Taylor 多項式とする．実数 $M\\ge0$ が存在して両点の間の全ての $t$ に対して $|f^{(n+1)}(t)|\\le M$ なら\n\\[|f(x)-T_n(x)|\\le\\frac{M}{(n+1)!}|x-a|^{n+1}.\\]",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 523,
@@ -3217,7 +3217,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "statement_in_text",
-      "statement_tex": "収束列 $x_n\\to\\alpha$ に対し，誤差 $e_n=|x_n-\\alpha|$ がある $C>0$ について十分大きな $n$ で $e_{n+1}\\le Ce_n^2$ を満たすとき，ここでは少なくとも二次の収束という．",
+      "statement_tex": "収束実数列 $(x_n)$ とその極限 $\\alpha$ に対し，誤差 $e_n=|x_n-\\alpha|$ がある $C>0$ について十分大きな $n$ で $e_{n+1}\\le Ce_n^2$ を満たすとき，ここでは少なくとも二次の収束という．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 546,
@@ -3238,7 +3238,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "statement_in_text",
-      "statement_tex": "$f'(x)\\ne0$ のとき Newton 写像を $N_f(x)=x-f(x)/f'(x)$ と定義し，$x_{n+1}=N_f(x_n)$ とする．",
+      "statement_tex": "微分可能な実数値関数 $f$ に対し，$f'(x)\\ne0$ となる定義域内の点 $x$ で Newton 写像を $N_f(x)=x-f(x)/f'(x)$ と定義し，初期値 $x_0$ からの反復を $x_{n+1}=N_f(x_n)$ とする．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 547,
@@ -3259,7 +3259,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "proof_or_solution_in_text",
-      "statement_tex": "開区間 $I$ 上で $f\\in C^2(I)$，$\\alpha\\in I$, $f(\\alpha)=0$, $f'(\\alpha)\\ne0$ とする．ある $r,C>0$ が存在し，$|x_0-\\alpha|\\le r$ なら全ての反復が $I$ 内で定義され，$x_n\\to\\alpha$ かつ\n\\[|x_{n+1}-\\alpha|\\le C|x_n-\\alpha|^2\\]\nが全ての $n$ で成立する．",
+      "statement_tex": "開区間 $I$ 上で $f\\in C^2(I)$，$\\alpha\\in I$, $f(\\alpha)=0$, $f'(\\alpha)\\ne0$ とする．ある $r,C>0$ が存在し，初期値 $x_0\\in I$ が $|x_0-\\alpha|\\le r$ を満たすなら Newton 反復 $x_{n+1}=N_f(x_n)$ が全て $I$ 内で定義され，$x_n\\to\\alpha$ かつ\n\\[|x_{n+1}-\\alpha|\\le C|x_n-\\alpha|^2\\]\nが全ての $n$ で成立する．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 548,
@@ -3431,7 +3431,7 @@
       "old_title": "Bolzano–Weierstrassの定理",
       "candidate_id": "CAL1-A4-T-5.3",
       "old_statement": "有界な実数列は収束する部分列をもつ．",
-      "candidate_statement": "有界実数列は収束部分列をもつ（Bolzano--Weierstrass）．",
+      "candidate_statement": "有界実数列 $(u_n)$ は収束部分列をもつ（Bolzano--Weierstrass）．",
       "status": "candidate_correspondence_requires_review"
     },
     {
@@ -3439,7 +3439,7 @@
       "old_title": "Cauchyの収束判定法",
       "candidate_id": "CAL1-A4-T-6.2",
       "old_statement": "実数列が収束するための必要十分条件はCauchy列であることである．",
-      "candidate_statement": "実数列が収束することと Cauchy 列であることは同値である．",
+      "candidate_statement": "実数列 $(u_n)$ が収束することと $(u_n)$ が Cauchy 列であることは同値である．",
       "status": "candidate_correspondence_requires_review"
     },
     {
@@ -3447,7 +3447,7 @@
       "old_title": "数列による特徴づけ",
       "candidate_id": "CAL1-A4-T-7.3",
       "old_statement": "$a$ は $D$ の集積点とする．$\\lim_{x\\to a}f(x)=L$ と，$x_n\\in D\\setminus\\{a\\}$，$x_n\\to a$ を満たすすべての数列について $f(x_n)\\to L$ が成り立つことは同値である．",
-      "candidate_statement": "上の極限条件は，$D\\setminus\\{a\\}$ の任意の点列 $u_n\\to a$ に対し $f(u_n)\\to L$ となることと同値である．",
+      "candidate_statement": "集合 $D\\subset\\R$，関数 $f:D\\to\\R$，実数 $a,L$ に対して，$\\lim_{x\\to a,\\,x\\in D\\setminus\\{a\\}}f(x)=L$ であることは，$D\\setminus\\{a\\}$ の任意の点列 $u_n\\to a$ に対し $f(u_n)\\to L$ となることと同値である．",
       "status": "candidate_correspondence_requires_review"
     },
     {
@@ -3455,7 +3455,7 @@
       "old_title": "連続性の数列判定",
       "candidate_id": "CAL1-A4-P-8.2",
       "old_statement": "$f$ が $a\\in D$ で連続であるための必要十分条件は，$D$ の任意の数列 $x_n\\to a$ に対し $f(x_n)\\to f(a)$ となることである．",
-      "candidate_statement": "連続性は，任意の $D$ 内の数列 $u_n\\to a$ に対して $f(u_n)\\to f(a)$ となることと同値である．",
+      "candidate_statement": "集合 $D\\subset\\R$ 上の関数 $f:D\\to\\R$ が点 $a\\in D$ において連続であることは，任意の $D$ 内の数列 $u_n\\to a$ に対して $f(u_n)\\to f(a)$ となることと同値である．",
       "status": "candidate_correspondence_requires_review"
     },
     {
@@ -3463,7 +3463,7 @@
       "old_title": "単調関数の逆関数",
       "candidate_id": "CAL1-A4-T-8.5",
       "old_statement": "区間 $I$ 上の連続な狭義単調関数 $f$ の逆写像 $f^{-1}:f(I)\\to I$ は連続である．",
-      "candidate_statement": "区間 $I$ 上の連続な狭義単調関数 $f$ の逆関数は $f(I)$ 上で連続である．",
+      "candidate_statement": "区間 $I$ 上の連続な狭義単調関数 $f:I\\to\\R$ の逆関数 $g:f(I)\\to I$は $f(I)$ 上で連続である．",
       "status": "candidate_correspondence_requires_review"
     },
     {
@@ -3471,7 +3471,7 @@
       "old_title": "最大最小値の定理",
       "candidate_id": "CAL1-A4-T-9.2",
       "old_statement": "$a\\le b$ とする．$f:[a,b]\\to\\R$ が連続ならば，ある $u,v\\in[a,b]$ が存在して\n\\[f(u)\\le f(x)\\le f(v)\\qquad(x\\in[a,b])\\]\nが成り立つ．",
-      "candidate_statement": "$a\\le b$ とする．$[a,b]$ 上の連続関数は最大値と最小値をとる．",
+      "candidate_statement": "実数 $a\\le b$ とする．閉区間 $[a,b]$ 上の連続関数 $f:[a,b]\\to\\R$ は最大値と最小値をとる．",
       "status": "candidate_correspondence_requires_review"
     },
     {
@@ -3479,7 +3479,7 @@
       "old_title": "中間値の定理",
       "candidate_id": "CAL1-A4-T-9.3",
       "old_statement": "$a\\le b$ とする．$f:[a,b]\\to\\R$ が連続であり，$c$ が $f(a)$ と $f(b)$ の間の実数であるならば，ある $\\xi\\in[a,b]$ に対して $f(\\xi)=c$ が成り立つ．",
-      "candidate_statement": "$[a,b]$ 上の連続関数は $f(a),f(b)$ の間の全ての値をとる（中間値の定理）．",
+      "candidate_statement": "実数 $a\\le b$ に対し，閉区間 $[a,b]$ 上の連続関数 $f:[a,b]\\to\\R$ は $f(a),f(b)$ の間の全ての値をとる（中間値の定理）．",
       "status": "candidate_correspondence_requires_review"
     },
     {
@@ -3487,7 +3487,7 @@
       "old_title": "Heine–Cantorの定理",
       "candidate_id": "CAL1-A4-T-10.3",
       "old_statement": "閉区間 $[a,b]$ 上の連続関数は一様連続である．",
-      "candidate_statement": "閉有界区間上の連続関数は一様連続である．",
+      "candidate_statement": "閉有界区間 $I\\subset\\R$ 上の連続関数 $f:I\\to\\R$ は一様連続である．",
       "status": "candidate_correspondence_requires_review"
     },
     {
@@ -3495,7 +3495,7 @@
       "old_title": "連鎖律",
       "candidate_id": "CAL1-A4-T-11.5",
       "old_statement": "$f$ が $a$ で微分可能，$g$ が $b=f(a)$ で微分可能とし，合成が $a$ の近傍で定義されるとする．このとき $(g\\circ f)'(a)=g'(b)f'(a)$．",
-      "candidate_statement": "$f'(a)=A$, $g'(f(a))=B$ ならば $(g\\circ f)'(a)=BA$．",
+      "candidate_statement": "点 $a$ の近傍で定義された実数値関数 $f$ と点 $f(a)$ の近傍で定義された実数値関数 $g$ について，$f'(a)=A$, $g'(f(a))=B$ ならば $(g\\circ f)'(a)=BA$．",
       "status": "candidate_correspondence_requires_review"
     },
     {
@@ -3503,7 +3503,7 @@
       "old_title": "逆関数の微分",
       "candidate_id": "CAL1-A4-T-11.6",
       "old_statement": "開区間 $I$ 上の連続な狭義単調関数 $f$ が $a\\in I$ で微分可能で $f'(a)\\ne0$ とする．$g=f^{-1}$ は $b=f(a)$ で微分可能であり，$g'(b)=1/f'(a)$ である．",
-      "candidate_statement": "開区間 $I$ 上の連続な狭義単調関数 $f$ が $a\\in I$ で微分可能で $f'(a)\\ne0$ なら，逆関数 $g$ は $f(a)$ で微分可能であり $g'(f(a))=1/f'(a)$．",
+      "candidate_statement": "開区間 $I$ 上の連続な狭義単調関数 $f:I\\to\\R$ が $a\\in I$ で微分可能で $f'(a)\\ne0$ なら，逆関数 $g:f(I)\\to I$ は $f(a)$ で微分可能であり $g'(f(a))=1/f'(a)$．",
       "status": "candidate_correspondence_requires_review"
     },
     {
@@ -3511,7 +3511,7 @@
       "old_title": "Darbouxの定理",
       "candidate_id": "CAL1-A4-T-13.1",
       "old_statement": "開区間 $I$ 上で $f$ が微分可能とする．$a<b$ が $I$ に属し，$\\lambda$ が $f'(a)$ と $f'(b)$ の間の数であれば，ある $c\\in[a,b]$ について $f'(c)=\\lambda$ となる．",
-      "candidate_statement": "開区間 $I$ 上で微分可能な $f$ に対し，$a<b$ が $I$ に属するとき，$f'(a),f'(b)$ の間の値は全て $[a,b]$ 上の導関数の値として現れる（Darboux）．",
+      "candidate_statement": "開区間 $I$ 上で微分可能な関数 $f:I\\to\\R$ に対し，$a<b$ が $I$ に属するとき，$f'(a),f'(b)$ の間の値は全て $[a,b]$ 上の導関数の値として現れる（Darboux）．",
       "status": "candidate_correspondence_requires_review"
     },
     {
@@ -3519,7 +3519,7 @@
       "old_title": "Taylorの定理（Lagrange剰余項）",
       "candidate_id": "CAL1-A4-T-14.3",
       "old_statement": "$f$ は $a$ と $x$ を含む開区間で $C^n$ 級であり，その区間で $n+1$ 階微分可能とする．$x\\ne a$ ならば $\\min\\{a,x\\}<\\xi<\\max\\{a,x\\}$ を満たすある点 $\\xi$ について\n\\[ f(x)=\\sum_{k=0}^n\\frac{f^{(k)}(a)}{k!}(x-a)^k+\\frac{f^{(n+1)}(\\xi)}{(n+1)!}(x-a)^{n+1}\\]\nが成り立つ．",
-      "candidate_statement": "開区間 $I$ で $f\\in C^n(I)$ かつ $f^{(n)}$ が微分可能とする．$a,x\\in I$, $x\\ne a$ なら，両点の間に $\\xi$ が存在し\n\\[f(x)=T_n(x)+\\frac{f^{(n+1)}(\\xi)}{(n+1)!}(x-a)^{n+1}.\\]",
+      "candidate_statement": "開区間 $I$ と非負整数 $n$ に対して $f\\in C^n(I)$ かつ $f^{(n)}$ が微分可能とする．$a,x\\in I$, $x\\ne a$ とし，$T_n$ を $a$ を中心とする $f$ の $n$ 次 Taylor 多項式とする．両点の間に実数 $\\xi$ が存在し\n\\[f(x)=T_n(x)+\\frac{f^{(n+1)}(\\xi)}{(n+1)!}(x-a)^{n+1}.\\]",
       "status": "candidate_correspondence_requires_review"
     },
     {
@@ -3527,8 +3527,89 @@
       "old_title": "Newton法の局所二次収束",
       "candidate_id": "CAL1-A4-T-15.3",
       "old_statement": "$I$ を開区間とし，$f:I\\to\\R$ は $C^2$ 級，$\\alpha\\in I$，$f(\\alpha)=0,f'(\\alpha)\\ne0$ とする．このときある $r>0,C>0$ が存在し，$\\abs{x_0-\\alpha}\\le r$ ならばすべての $n\\ge0$ について $x_n\\in I$，$f'(x_n)\\ne0$ となり，Newton反復は $\\alpha$ に収束する．さらに\n\\[\\abs{x_{n+1}-\\alpha}\\le C\\abs{x_n-\\alpha}^2\\]\nが成り立つ．",
-      "candidate_statement": "開区間 $I$ 上で $f\\in C^2(I)$，$\\alpha\\in I$, $f(\\alpha)=0$, $f'(\\alpha)\\ne0$ とする．ある $r,C>0$ が存在し，$|x_0-\\alpha|\\le r$ なら全ての反復が $I$ 内で定義され，$x_n\\to\\alpha$ かつ\n\\[|x_{n+1}-\\alpha|\\le C|x_n-\\alpha|^2\\]\nが全ての $n$ で成立する．",
+      "candidate_statement": "開区間 $I$ 上で $f\\in C^2(I)$，$\\alpha\\in I$, $f(\\alpha)=0$, $f'(\\alpha)\\ne0$ とする．ある $r,C>0$ が存在し，初期値 $x_0\\in I$ が $|x_0-\\alpha|\\le r$ を満たすなら Newton 反復 $x_{n+1}=N_f(x_n)$ が全て $I$ 内で定義され，$x_n\\to\\alpha$ かつ\n\\[|x_{n+1}-\\alpha|\\le C|x_n-\\alpha|^2\\]\nが全ての $n$ で成立する．",
       "status": "candidate_correspondence_requires_review"
     }
-  ]
+  ],
+  "notation_revision": {
+    "base_commit": "02ab1b0057f5abb1460cd10f58dc28eaaa250118",
+    "previous_source_blob_sha": "34946ad3a0785bb584bc8012653016410611ff79",
+    "date": "2026-12-13",
+    "scope": "現行確認版全15回・141知識項目の主張一次点検。証明本文・ID・番号は保持。",
+    "edited_ids": [
+      "CAL1-A4-D-1.1",
+      "CAL1-A4-P-1.5",
+      "CAL1-A4-E-1.9",
+      "CAL1-A4-Q-1.11",
+      "CAL1-A4-Q-1.12",
+      "CAL1-A4-D-2.2",
+      "CAL1-A4-D-2.4",
+      "CAL1-A4-T-2.7",
+      "CAL1-A4-Q-2.11",
+      "CAL1-A4-D-3.1",
+      "CAL1-A4-P-3.2",
+      "CAL1-A4-T-3.3",
+      "CAL1-A4-T-3.4",
+      "CAL1-A4-Q-3.8",
+      "CAL1-A4-Q-3.9",
+      "CAL1-A4-D-4.1",
+      "CAL1-A4-T-4.3",
+      "CAL1-A4-P-4.4",
+      "CAL1-A4-D-5.1",
+      "CAL1-A4-P-5.2",
+      "CAL1-A4-T-5.3",
+      "CAL1-A4-P-5.4",
+      "CAL1-A4-T-5.5",
+      "CAL1-A4-D-6.1",
+      "CAL1-A4-T-6.2",
+      "CAL1-A4-T-6.3",
+      "CAL1-A4-D-7.2",
+      "CAL1-A4-T-7.3",
+      "CAL1-A4-P-7.4",
+      "CAL1-A4-E-7.5",
+      "CAL1-A4-N-7.6",
+      "CAL1-A4-D-8.1",
+      "CAL1-A4-P-8.2",
+      "CAL1-A4-T-8.3",
+      "CAL1-A4-T-8.5",
+      "CAL1-A4-P-8.6",
+      "CAL1-A4-Q-8.10",
+      "CAL1-A4-D-9.1",
+      "CAL1-A4-T-9.2",
+      "CAL1-A4-T-9.3",
+      "CAL1-A4-P-9.4",
+      "CAL1-A4-D-10.1",
+      "CAL1-A4-T-10.2",
+      "CAL1-A4-T-10.3",
+      "CAL1-A4-P-10.4",
+      "CAL1-A4-D-11.2",
+      "CAL1-A4-P-11.3",
+      "CAL1-A4-T-11.4",
+      "CAL1-A4-T-11.5",
+      "CAL1-A4-T-11.6",
+      "CAL1-A4-Q-11.12",
+      "CAL1-A4-D-12.2",
+      "CAL1-A4-P-12.3",
+      "CAL1-A4-T-12.4",
+      "CAL1-A4-T-12.5",
+      "CAL1-A4-P-12.6",
+      "CAL1-A4-W-12.8",
+      "CAL1-A4-Q-12.10",
+      "CAL1-A4-T-13.1",
+      "CAL1-A4-D-13.2",
+      "CAL1-A4-P-13.3",
+      "CAL1-A4-T-13.4",
+      "CAL1-A4-W-13.6",
+      "CAL1-A4-D-14.1",
+      "CAL1-A4-D-14.2",
+      "CAL1-A4-T-14.3",
+      "CAL1-A4-P-14.4",
+      "CAL1-A4-D-15.1",
+      "CAL1-A4-D-15.2",
+      "CAL1-A4-T-15.3"
+    ],
+    "skipped": [],
+    "proof_review": "pending",
+    "pdf_status": "pending; previous published PDF retained"
+  }
 }
