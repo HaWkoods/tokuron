@@ -74,6 +74,8 @@
 
 ## 公開レジュメ
 
+- [3年次前期・全12科目の横断精査記録（2026-12-13）](verification/semester5-cross-review-2026-12-13.md)
+
 - [偏微分方程式論Ⅰ（第2稿・精査増補確認版・A4・31頁・全15回）](docs/pdf-revised/PDE1.pdf) — [原稿](lectures/PDE1/main.tex) — [知識台帳](registry/knowledge/PDE1.json) — [精査・公開記録](verification/drafts/PDE1-pdf-publication-002.md)。全194知識項目・演習47問。全対象形式検証・独立数学査読・完全な意味依存監査は未完、正式完成版ではない。
 
 - [数値解析学（第2稿・精査増補確認版・A4・37頁・全15回）](docs/pdf-revised/NUM.pdf) — [原稿](lectures/NUM/main.tex) — [Mathematica実習15本](lectures/NUM/labs) — [精査記録](verification/drafts/NUM-review-003.md)。175知識項目、20計算実験。Wolfram・Lean実行検証および独立査読未完、正式完成版ではない。
