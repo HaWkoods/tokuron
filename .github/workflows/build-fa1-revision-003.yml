@@ -1,0 +1,47 @@
+name: Build FA1 revision 003 review candidate
+on:
+  push:
+    branches: [revision/semester5-fa1-003]
+    paths:
+      - 'lectures/FA1/**'
+      - '.github/workflows/build-fa1-revision-003.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.ref == 'refs/heads/revision/semester5-fa1-003'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install TeX and inspection tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-lang-japanese texlive-latex-extra texlive-fonts-recommended poppler-utils lmodern
+      - name: Build and inspect candidate
+        run: |
+          set -euo pipefail
+          cd lectures/FA1
+          for n in 1 2 3; do
+            platex -kanji=utf8 -interaction=nonstopmode -halt-on-error main.tex > "platex-$n.txt" || { tail -80 "platex-$n.txt"; exit 1; }
+          done
+          dvipdfmx -f ptex-haranoaji.map -o FA1.pdf main.dvi
+          if grep -Ei 'undefined references|undefined citations|Reference .* undefined|Citation .* undefined|Missing character|Overfull' main.log; then exit 1; fi
+          pdfinfo FA1.pdf
+          pdffonts FA1.pdf | tee fonts.txt
+          awk 'NR > 2 && NF >= 5 && $(NF-4) != "yes" {bad=1} END {exit bad}' fonts.txt
+          pdftotext -layout FA1.pdf FA1.txt
+          git hash-object FA1.pdf
+          mkdir -p rendered
+          pdftoppm -r 85 -png FA1.pdf rendered/page
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FA1-revision-003-review
+          path: |
+            lectures/FA1/FA1.pdf
+            lectures/FA1/FA1.txt
+            lectures/FA1/main.log
+            lectures/FA1/fonts.txt
+            lectures/FA1/rendered/*.png
+          if-no-files-found: error
