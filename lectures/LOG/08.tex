@@ -7,13 +7,13 @@
 からなる．定数 $c$ の解釈は $c^{\mathcal M}\in M$ であり，等号は $M$ の元の実際の等しさとする．$M$ を領域と呼ぶ．
 \statement{例題}{（同じ言語の異なる構造）}$L=\{c,f\}$，$c$ は定数，$f$ は一項関数記号とする．
 \solutionhead 自然数上で $c^{\mathcal M}=0,f^{\mathcal M}(n)=n+1$ とする構造と，$\{0,1\}$ 上で $c^{\mathcal N}=0,f^{\mathcal N}(n)=1-n$ とする構造は同じ言語を持つ．前者で $f(f(c))$ は2，後者では0を表す．同じ項でも解釈によって値が変わる．\proofend
-\statement{定義}{（割当てと項の値）}変数割当ては写像 $a:V\to M$ である．$a[x\mapsto b]$ は $x$ だけの値を $b$ に変更した割当てとする．
+\statement{定義}{（割当てと項の値）}一階言語 $L$ の構造 $\mathcal M$ の領域を $M$ とすると，変数割当ては写像 $a:V\to M$ である．$a[x\mapsto b]$ は $x$ だけの値を $b$ に変更した割当てとする．
 \[
  x^{\mathcal M}[a]=a(x),\qquad
  f(t_1,\ldots,t_n)^{\mathcal M}[a]
  =f^{\mathcal M}(t_1^{\mathcal M}[a],\ldots,t_n^{\mathcal M}[a]).
 \]
-\statement{命題}{（項の値の有限依存性）}$a,b$ が $\operatorname{Var}(t)$ 上で一致すれば $t^{\mathcal M}[a]=t^{\mathcal M}[b]$．
+\statement{命題}{（項の値の有限依存性）}一階言語 $L$ の構造 $\mathcal M$ の領域 $M$ と項 $t\in\operatorname{Term}(L)$ に対し，割当て $a,b:V\to M$ が $\operatorname{Var}(t)$ 上で一致すれば $t^{\mathcal M}[a]=t^{\mathcal M}[b]$．
 \proofhead 変数については定義から従う．関数項の各引数の変数は全て $\operatorname{Var}(t)$ に含まれるので帰納法の仮定によって引数の値が一致する．特に閉項の値は割当てに依存しない．\proofend
 \statement{定理}{（項代入の意味論）}$a_\sigma(x)=\sigma(x)^{\mathcal M}[a]$ と定めれば
 \[

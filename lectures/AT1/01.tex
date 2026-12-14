@@ -1,13 +1,13 @@
 \lecture{ホモトピーと変形収縮}
 位相空間の同相型を分類することは一般に難しい．そこで連続変形の下で保存される量を構成する．以下 $I=[0,1]$ とし，積空間には積位相を入れる．
-\statement{定義}{（ホモトピー）}連続写像 $f,g:X\to Y$ に対し，連続写像 $H:X\times I\to Y$ で $H(x,0)=f(x), H(x,1)=g(x)$ を満たすものをホモトピーという．このとき $f\simeq g$ と書く．部分集合 $A\subset X$ 上で $H(a,t)=f(a)$ が成り立つとき，$A$ を固定するホモトピーという．
-\statement{命題}{}ホモトピーは連続写像全体の同値関係であり，合成と両立する．
+\statement{定義}{（ホモトピー）}位相空間 $X,Y$ と連続写像 $f,g:X\to Y$ に対し，$I=[0,1]$ とおく．連続写像 $H:X\times I\to Y$ で $H(x,0)=f(x), H(x,1)=g(x)$ を満たすものをホモトピーという．このとき $f\simeq g$ と書く．部分集合 $A\subset X$ 上で $H(a,t)=f(a)$ が成り立つとき，$A$ を固定するホモトピーという．
+\statement{命題}{}位相空間 $X,Y$ 間のホモトピーは連続写像 $X\to Y$ 全体の同値関係であり，合成と両立する．
 \proofhead 恒等的な変形 $H(x,t)=f(x)$，逆向きの変形 $H(x,1-t)$ を用いる．$H:f\simeq g,\ K:g\simeq h$ の推移性は
 \[
 L(x,t)=\begin{cases}H(x,2t)&t\leq1/2,\\K(x,2t-1)&t\geq1/2\end{cases}
 \]
 から従う．境界で値が一致するから有限閉集合の貼り合わせ補題により連続である．$u:W\to X,v:Y\to Z$ が連続なら $v(H(u(w),t))$ が所要の変形を与える．\proofend
-\statement{定義}{（ホモトピー同値）}$f:X\to Y,g:Y\to X$ が $gf\simeq1_X,fg\simeq1_Y$ を満たすとき $X,Y$ はホモトピー同値である．一点とホモトピー同値な空間を可縮という．
+\statement{定義}{（ホモトピー同値）}位相空間 $X,Y$ の間の連続写像 $f:X\to Y,g:Y\to X$ が $gf\simeq1_X,fg\simeq1_Y$ を満たすとき $X,Y$ はホモトピー同値である．一点とホモトピー同値な空間を可縮という．
 \statement{定義}{（変形収縮）}包含 $i:A\hookrightarrow X$ に対し $ri=1_A$ となる連続写像 $r:X\to A$ を収縮という．$ir\simeq1_X$ が $A$ を固定して成り立つとき $A$ は変形収縮先である．
 \statement{例題}{}$\mathbb R^n\setminus\{0\}$ は $S^{n-1}$ に変形収縮する．
 \solutionhead $r(x)=x/\|x\|$ とおく．

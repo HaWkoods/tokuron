@@ -5,7 +5,7 @@
  \mathcal C(Y,Z)\times\mathcal C(X,Y)\longrightarrow\mathcal C(X,Z),
  \quad(g,f)\longmapsto g\circ f
 \]
-からなり，$(h\circ g)\circ f=h\circ(g\circ f)$ および $1_Y\circ f=f=f\circ1_X$ を満たす．射 $f\in\mathcal C(X,Y)$ を $f:X\to Y$ と書く．以下合成の記号 $\circ$ を省くことがある．
+からなり，任意の合成可能な射 $f:X\to Y,g:Y\to Z,h:Z\to W$ について $(h\circ g)\circ f=h\circ(g\circ f)$ および $1_Y\circ f=f=f\circ1_X$ を満たす．射 $f\in\mathcal C(X,Y)$ を $f:X\to Y$ と書く．以下合成の記号 $\circ$ を省くことがある．
 \[
 \begin{tikzcd}
 X\arrow[r,"f"]\arrow[rr,bend right=22,"gf"'] & Y\arrow[r,"g"] & Z
@@ -20,7 +20,7 @@ X\arrow[r,"f"] & Y\arrow[r,"g"] & Z\arrow[r,"h"] & W
 \]
 三本の射を合成する際，最初の二本をまとめても最後の二本をまとめても $hgf$ は同じである．
 
-\statement{定義}{（サイズ）}対象と射の集まりがともに集合である圏を小圏，各 $\mathcal C(X,Y)$ が集合である圏を局所小圏という．本稿では必要な集合のサイズをあらかじめ固定し，それら全体の圏を扱うときは一段大きい集合の世界で考える．$\mathbf{Set}$ は固定したサイズの集合の圏とし，小さい添字集合に対する直積・直和・商集合は同じ世界に属すると約束する．無制限な「すべての集合の集合」は用いない．
+\statement{定義}{（サイズ）}圏 $\mathcal C$ の対象と射の集まりがともに集合である圏を小圏，各 $\mathcal C(X,Y)$ が集合である圏を局所小圏という．本稿では必要な集合のサイズをあらかじめ固定し，それら全体の圏を扱うときは一段大きい集合の世界で考える．$\mathbf{Set}$ は固定したサイズの集合の圏とし，小さい添字集合に対する直積・直和・商集合は同じ世界に属すると約束する．無制限な「すべての集合の集合」は用いない．
 \statement{例題}{}集合と写像，群と準同型，環と単位元を保つ準同型，位相空間と連続写像はそれぞれ圏をなす．これらを $\mathbf{Set},\mathbf{Grp},\mathbf{Ring},\mathbf{Top}$ と記す．
 \solutionhead 各恒等写像は構造を保つ．群の準同型 $f,g$ について $(gf)(xy)=g(f(x)f(y))=(gf)(x)(gf)(y)$ であり，合成も準同型となる．他の構造についても同様である．結合律と単位律は写像の合成におけるものから従う．\proofend
 \statement{例題}{}前順序集合 $(P,\leq)$ から圏が得られる．

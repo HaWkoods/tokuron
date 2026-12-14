@@ -7,7 +7,7 @@
 を得る．
 \proofhead 積分の時間微分を交換し，右辺を $K\int_a^b u_{xx}\,dx$ と書く．任意の小区間で $Cu_t-Ku_{xx}$ の積分が零なので連続性により各点で零である．Fourierの熱伝導則はここでは物理的仮定である．\proofend
 \statement{定義}{（変数分離）}$u(x,t)=X(x)T(t)$ の形の解を求める方法をいう．熱方程式では $X''=-\lambda X,T'=-\kappa\lambda T$ を解くことで積の解を得る．非零の積の解については，$X,T$ が非零の点を一つずつ固定することで定数 $\lambda$ の存在が従う．
-\statement{命題}{（Dirichlet固有値問題）}$X''+\lambda X=0,\ X(0)=X(L)=0$ に非零解が存在する実数 $\lambda$ は $\lambda=k_n^2$ ($n\ge1$) に限り，固有関数は $\sin(k_nx)$ の定数倍である．
+\statement{命題}{（Dirichlet固有値問題）}実数 $L>0$ と $k_n=n\pi/L$ ($n$ は正整数) に対し，$X''+\lambda X=0,\ X(0)=X(L)=0$ に非零解が存在する実数 $\lambda$ は $\lambda=k_n^2$ ($n\ge1$) に限り，固有関数は $\sin(k_nx)$ の定数倍である．
 \proofhead 方程式に $X$ を掛けて部分積分すれば $\int(X')^2=\lambda\int X^2$．非零解では左辺は正なので $\lambda>0$．一般解 $A\cos(\sqrt\lambda x)+B\sin(\sqrt\lambda x)$ に端点条件を課して結論を得る．\proofend
 \statement{定理}{（Dirichlet熱方程式の級数解）}$f\in C^2([0,L]), f(0)=f(L)=0$ とする．
 \[

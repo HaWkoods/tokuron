@@ -5,7 +5,7 @@
  =\operatorname{Re}\frac{1+re^{i\theta}}{1-re^{i\theta}}
  =1+2\sum_{n\ge1}r^n\cos(n\theta)\]
 と定める．第一の等式は分母を共役で有理化し，第二は等比級数の実部を取れば得られる．固定した $r<1$ で級数は絶対一様収束する．
-\statement{命題}{（Poisson核の基本性質）} $P_r(\theta)>0$，$\frac1{2\pi}\int_{-\pi}^\pi P_r(\theta)\dd\theta=1$ である．さらに任意の $0<\delta<\pi$ に対して
+\statement{命題}{（Poisson核の基本性質）} $0\le r<1$ と $\theta\in\R$ に対してPoisson核は $P_r(\theta)>0$，$\frac1{2\pi}\int_{-\pi}^\pi P_r(\theta)\dd\theta=1$ である．さらに任意の $0<\delta<\pi$ に対して
 \[\sup_{\delta\le|\theta|\le\pi}P_r(\theta)\longrightarrow0\quad(r\uparrow1).\]
 \proofhead 正値性は分子・分母の符号から従う．平均値は級数の項別積分で余弦項が消えることによる（第5回の周期積分からも分かる）．分母は $(1-r)^2+2r(1-\cos\theta)$ であり，指定された範囲では $2r(1-\cos\delta)$ 以上である．分子は零へ近づく．\proofend
 \statement{定理}{（円板のDirichlet問題）} 単位円周上の実連続関数 $g$ に対し，単位円板内で調和，閉円板で連続，境界値が $g$ である関数 $u$ は一意に存在する．内部では

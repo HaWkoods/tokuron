@@ -1,14 +1,14 @@
 \lecture{\texorpdfstring{$L^p$}{Lp} 空間と積分不等式}
 関数を平均的な大きさで測るには，点ごとの値ではなく零集合を無視した同値類を用いる．解析学 II の測度・Lebesgue積分を前提とする．測度空間を $(S,\mathcal A,\mu)$ とし，関数は $\K$ 値可測関数とする．
-\statement{定義}{（$L^p$ 空間）} $1\le p<\infty$ に対し $\int_S|f|^p\dd\mu<\infty$ を満たす可測関数を概至る所（a.e.）の等しさで同一視したものを $L^p(\mu)$ と書き，
+\statement{定義}{（$L^p$ 空間）} 測度空間 $(S,\mathcal A,\mu)$ と $1\le p<\infty$ に対し $\int_S|f|^p\dd\mu<\infty$ を満たす可測関数を概至る所（a.e.）の等しさで同一視したものを $L^p(\mu)$ と書き，
 \[\norm f_p=\left(\int_S|f|^p\dd\mu\right)^{1/p}\]
 とする．$L^\infty(\mu)$ はある $C<\infty$ により $|f|\le C$ a.e. と評価される可測関数の同値類の空間であり，$\norm f_\infty=\inf\{C\ge0:|f|\le C\text{ a.e.}\}$ とする．可算個の零集合の和集合が零集合であることから $|f|\le\norm f_\infty$ a.e. が成り立つ．
 \statement{命題}{（共役指数とYoungの不等式）} $1<p<\infty$，$q=p/(p-1)$ とする．$a,b\ge0$ に対し $ab\le a^p/p+b^q/q$ であり，等号条件は $a^p=b^q$ である．
 \proofhead $a>0,b>0$ について $\log$ の凹性（第二導関数が負）を重み $1/p,1/q$ で適用し，指数を取る．厳密な凹性から等号条件を得る．どちらかが零の場合は直接確認する．\proofend
-\statement{定理}{（Hölderの不等式）} $1\le p,q\le\infty$，$1/p+1/q=1$ とする（$1/\infty=0$）．$f\in L^p,g\in L^q$ なら $fg\in L^1$ であり，
+\statement{定理}{（Hölderの不等式）} 測度空間 $(S,\mathcal A,\mu)$ において $1\le p,q\le\infty$，$1/p+1/q=1$ とする（$1/\infty=0$）．$f\in L^p,g\in L^q$ なら $fg\in L^1$ であり，
 \[\int|fg|\dd\mu\le\norm f_p\norm g_q.\]
 \proofhead $p=1,q=\infty$ またはその逆では本質的上界を用いる．他の場合，いずれかのノルムが零なら自明である．$a=|f|/\norm f_p,b=|g|/\norm g_q$ にYoungの不等式を適用し積分すると右辺は $1/p+1/q=1$ である．積の可積分性と評価が同時に従う．\proofend
-\statement{定理}{（Minkowskiの不等式）} $1\le p\le\infty$ なら $f,g\in L^p$ に対して $f+g\in L^p$ かつ $\norm{f+g}_p\le\norm f_p+\norm g_p$ である．従って $L^p$ はノルム空間となる．
+\statement{定理}{（Minkowskiの不等式）} 測度空間 $(S,\mathcal A,\mu)$ と $1\le p\le\infty$ に対し $f,g\in L^p$ に対して $f+g\in L^p$ かつ $\norm{f+g}_p\le\norm f_p+\norm g_p$ である．従って $L^p$ はノルム空間となる．
 \proofhead 両端の指数は三角不等式から直ちに従う．$1<p<\infty$ では $|f+g|^p\le 2^{p-1}(|f|^p+|g|^p)$（$t^p$ の凸性）からまず $f+g\in L^p$ を得る．$h=|f+g|^{p-1}$ は $L^q$ に属し $\norm h_q=\norm{f+g}_p^{p-1}$ である．Hölderの不等式より
 \[\norm{f+g}_p^p\le\int h(|f|+|g|)\dd\mu\le\norm{f+g}_p^{p-1}(\norm f_p+\norm g_p).\]
 左辺が零でなければ除算する．有限指数での斉次性は積分から，分離性は非負積分が零となる条件（解析学 II）から従う．無限大の指数では本質的上界の定義から両性質が従う．同値類による演算と各ノルムは代表元に依らない（可算和の零集合を除けば同じ値を取る）．\proofend

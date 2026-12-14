@@ -3,10 +3,10 @@
 \statement{定義}{（内部積）}$X\in\vf(M)$ に対して $\iota_X:\Omega^k(M)\to\Omega^{k-1}(M)$ を
 \[(\iota_X\omega)(v_1,\dots,v_{k-1})=\omega(X,v_1,\dots,v_{k-1})\]
 と定める．零次には零写像とする．滑らかさは座標表示から従う．
-\statement{命題}{（内部積の次数付き導分則）}$\iota_X^2=0$，$\iota_X\iota_Y=-\iota_Y\iota_X$ であり，
+\statement{命題}{（内部積の次数付き導分則）}滑らかな多様体 $M$ と $X,Y\in\vf(M)$ に対し，$\iota_X^2=0$，$\iota_X\iota_Y=-\iota_Y\iota_X$ であり，
 \[\iota_X(\alpha\wedge\beta)=\iota_X\alpha\wedge\beta+(-1)^k\alpha\wedge\iota_X\beta\quad(\deg\alpha=k).\]
 \proofhead 最初の二式は交代性による．外積のshuffle和において第一引数 $X$ が第一ブロックに入る項と第二ブロックに入る項に分ける．後者では $X$ を第一ブロックの $k$ 個の引数の後に移すため符号 $(-1)^k$ が付く．それぞれ残りの和は表示された二項となる．\proofend
-\statement{定義}{（形式のLie微分）}局所流 $\Phi_t$ により $\Lie_X\omega=\left.\frac{\dd}{\dd t}\right|_{0}\Phi_t^*\omega$ と定める．零形式では $\Lie_X f=Xf$ である．これは固定した点の外積空間での微分であり，流れの滑らかさと局所座標表示から滑らかな $k$ 形式となる．
+\statement{定義}{（形式のLie微分）}滑らかな多様体 $M$ 上のベクトル場 $X$ の局所流 $\Phi_t$ と微分形式 $\omega\in\Omega^k(M)$ に対し $\Lie_X\omega=\left.\frac{\dd}{\dd t}\right|_{0}\Phi_t^*\omega$ と定める．零形式では $\Lie_X f=Xf$ である．これは固定した点の外積空間での微分であり，流れの滑らかさと局所座標表示から滑らかな $k$ 形式となる．
 \statement{命題}{（Lie微分の積の公式）}$\Lie_X$ は次数0の導分であり，$\Lie_X\dd=\dd\Lie_X$ を満たす．
 \proofhead 引き戻しが外積を保存する式を $t$ で微分すれば積の公式となる．引き戻しと外微分の可換性を微分すれば第二式を得る．座標で係数の $t$ 微分と $x$ 微分を交換できるのは流れが滑らかであるためである．\proofend
 \statement{定理}{（Cartanの公式）}任意の微分形式について

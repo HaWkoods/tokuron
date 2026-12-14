@@ -1,6 +1,6 @@
 \lecture{Noether加群とNoether環}
 有限生成加群の部分加群は一般には有限生成でない．この問題を解消するための条件がNoether性である．
-\statement{定義}{（Noether加群）} $A$ 加群 $M$ の部分加群の任意の昇鎖 $M_1\subset M_2\subset\cdots$ がある段階以後一定になるとき，$M$ をNoether加群という．$A$ 自身が $A$ 加群としてNoetherなら $A$ をNoether環という．
+\statement{定義}{（Noether加群）} 環 $A$ 上の加群 $M$ の部分加群の任意の昇鎖 $M_1\subset M_2\subset\cdots$ がある段階以後一定になるとき，$M$ をNoether加群という．$A$ 自身が $A$ 加群としてNoetherなら $A$ をNoether環という．
 \statement{定理}{（Noether性の同値条件）} 次は同値である．
 \begin{enumerate}
  \item $M$ はNoether加群である．
@@ -8,7 +8,7 @@
  \item $M$ のすべての部分加群が有限生成である．
 \end{enumerate}
 \proofhead (1)から(2)：極大元がなければ族の中から真に大きい元を逐次選択して停止しない昇鎖を作れる．(2)から(3)：部分加群 $N$ の有限生成部分加群の族は $0$ を含む．その極大元 $L$ が $N$ に一致しなければ $x\in N\setminus L$ を選んで $L+Ax$ と拡張できる．(3)から(1)：昇鎖の和集合 $N=\bigcup_i M_i$ は部分加群であり，有限個の生成元はある一つの $M_j$ に全て含まれるため $N=M_j$ となる．\proofend
-\statement{定理}{（短完全列とNoether性）} 短完全列 $0\to L\to M\to N\to0$ に対し，$M$ がNoetherであることと $L,N$ がともにNoetherであることは同値である．
+\statement{定理}{（短完全列とNoether性）} 環 $A$ 上の加群の短完全列 $0\to L\to M\to N\to0$ に対し，$M$ がNoetherであることと $L,N$ がともにNoetherであることは同値である．
 \proofhead $L$ を $M$ の部分加群とみなし，$N=M/L$ としてよい．$M$ の部分加群の昇鎖条件から $L$ の昇鎖条件を得る．$N$ の昇鎖を逆像に持ち上げれば $N$ の場合も従う．逆に $M_1\subset M_2\subset\cdots$ とし，$M_i\cap L$ と $M_i$ の $N$ における像はそれぞれ停止するので，両方が停止した段階 $j$ を選ぶ．$x\in M_{j+1}$ の像はある $y\in M_j$ の像に等しく，$x-y\in M_{j+1}\cap L=M_j\cap L$ である．よって $x\in M_j$．それ以後も同じ議論が成り立つ．\proofend
 \statement{系}{（Noether環上の有限生成加群）} Noether環 $A$ 上の有限生成加群はNoetherである．特にその部分加群も有限生成である．
 \proofhead 短完全列 $0\to A^{n-1}\to A^n\to A\to0$ により $A^n$ は帰納的にNoether．任意の有限生成加群はその商である．\proofend

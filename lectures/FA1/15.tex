@@ -1,7 +1,7 @@
 \lecture{逆作用素と方程式の解法}
 有界作用素による線形方程式を考える．逆の存在とその連続性は無限次元では別の問題である．本回では具体的にノルムを評価できる場合の逆作用素の構成を扱う．一般の有界逆写像定理は関数解析学 II の主題である．
-\statement{定義}{（有界可逆作用素）} $T\in\mathcal B(X,Y)$ が有界可逆であるとは，$S\in\mathcal B(Y,X)$ で $ST=I_X,TS=I_Y$ となるものが存在することをいう．そのような $S$ は一意である（$S_1=S_1TS_2=S_2$）ので $T^{-1}$ と書く．
-\statement{定理}{（下からの評価と閉像）} $X$ をBanach空間，$T\in\mathcal B(X,Y)$ とする．ある $c>0$ で $\norm{Tx}\ge c\norm x$ が全 $x$ に対して成り立つなら $T$ は単射，像は閉であり，像への逆写像のノルムは $1/c$ 以下である．
+\statement{定義}{（有界可逆作用素）} ノルム空間 $X,Y$ 間の $T\in\mathcal B(X,Y)$ が有界可逆であるとは，$S\in\mathcal B(Y,X)$ で $ST=I_X,TS=I_Y$ となるものが存在することをいう．そのような $S$ は一意である（$S_1=S_1TS_2=S_2$）ので $T^{-1}$ と書く．
+\statement{定理}{（下からの評価と閉像）} $X$ をBanach空間，$Y$ をノルム空間，$T\in\mathcal B(X,Y)$ とする．ある $c>0$ で $\norm{Tx}\ge c\norm x$ が全 $x$ に対して成り立つなら $T$ は単射，像は閉であり，像への逆写像のノルムは $1/c$ 以下である．
 \proofhead 単射性は下からの評価による．$Tx_n\to y$ なら $\norm{x_n-x_m}\le c^{-1}\norm{Tx_n-Tx_m}$ なので $(x_n)$ はCauchy列となり $x\in X$ に収束する．連続性から $Tx=y$ であり像は閉である．同じ評価を逆写像に読み替えるとノルムの評価となる．特に $T$ が全射なら有界可逆である．\proofend
 \statement{定理}{（Neumann級数）} Banach空間 $X$ 上の $A\in\mathcal B(X,X)$ が $\norm A<1$ を満たすなら $I-A$ は有界可逆であり
 \[(I-A)^{-1}=\sum_{n=0}^\infty A^n,\qquad\norm{(I-A)^{-1}}\le\frac1{1-\norm A}.

@@ -5,11 +5,11 @@
 は互いに逆な包含反転全単射であり，
 \[[L:L^H]=|H|,\qquad [L^H:K]=[G:H].\]
 \proofhead 任意の中間体 $E$ に対し $L/E$ は分離的である（最小多項式が $K$ 上のものを割る）．また $L/E$ の埋め込みは $K$ 埋め込みでもあるから正規でありGaloisである．前回の系により $L^{G_E}=E$．一方 Artin の固定体定理から $\Gal(L/L^H)=H$．包含 $E_1\subset E_2$ なら $G_{E_2}\subset G_{E_1}$，包含 $H_1\subset H_2$ なら $L^{H_2}\subset L^{H_1}$ は定義から従う．次数公式は固定体定理と次数の乗法性による．\proofend
-\statement{定理}{（正規部分群と商群）} $E=L^H$ とすると $E/K$ がGaloisであることと $H\trianglelefteq G$ は同値である．このとき制限写像によって
+\statement{定理}{（正規部分群と商群）} 有限Galois拡大 $L/K$ のGalois群 $G=\Gal(L/K)$ の部分群 $H$ に対して $E=L^H$ とすると $E/K$ がGaloisであることと $H\trianglelefteq G$ は同値である．このとき制限写像によって
 \[G/H\simeq \Gal(E/K)\]
 が成り立つ．
 \proofhead $\sigma\in G$ に対し $\sigma(L^H)=L^{\sigma H\sigma^{-1}}$ である．実際 $x$ を $H$ の元が全て固定することと，$\sigma x$ を $\sigma H\sigma^{-1}$ が固定することは同値である．任意の $E/K$ の埋め込みは $L$ の $K$ 埋め込みに延長され，$L/K$ の正規性によりその像は $L$ である．従って $E/K$ の正規性は全ての $\sigma\in G$ に対する $\sigma(E)=E$ と同値である．対応の単射性を用いればこれは $H$ の正規性と同値である．$E/K$ は既に分離的である．正規の場合，制限写像 $G\to\Gal(E/K)$ は群準同型で，延長定理から全射，核は $H$ である．群論の準同型定理により結論を得る．\proofend
-\statement{命題}{（交わりと合成）} 中間体 $E_1,E_2$ に対応する部分群を $H_1,H_2$ とすると
+\statement{命題}{（交わりと合成）} 有限Galois拡大 $L/K$ の中間体 $E_1,E_2$ に対応する部分群を $H_1,H_2$ とすると
 \[G_{E_1E_2}=H_1\cap H_2,\qquad G_{E_1\cap E_2}=\langle H_1,H_2\rangle.\]
 \proofhead 合成体を固定することは両体を固定することと同値である．また $H_1,H_2$ の両方で固定される元はそれらが生成する群で固定されるので $L^{\langle H_1,H_2\rangle}=L^{H_1}\cap L^{H_2}$．対応を用いれば結論となる．\proofend
 \statement{例題}{（二重二次拡大の全中間体）} $L=\Q(\sqrt2,\sqrt3)$ は $G\simeq C_2\times C_2$ をもつ．符号変更を $s,t$ とすると位数2の部分群は $\langle s\rangle,\langle t\rangle,\langle st\rangle$ の3個．対応する体はそれぞれ $\Q(\sqrt3),\Q(\sqrt2),\Q(\sqrt6)$ である．全ての部分群が正規なので全中間体は $\Q$ 上Galoisである．全体と基礎体を除けばこれらしかない．

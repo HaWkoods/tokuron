@@ -1,8 +1,8 @@
 \lecture{全直線の波動方程式}
 張力 $\mathcal T>0$ と線密度 $\rho>0$ を持つ弦の微小な横変位 $u(x,t)$ を考える．小さい傾きの近似の下で，区間の両端に働く横方向の力の差は $\mathcal T(u_x(b,t)-u_x(a,t))$ と表される．
-\statement{命題}{（波動方程式の導出）}Newtonの運動方程式 $\rho\int_a^b u_{tt}dx=\mathcal T[u_x]_a^b$ から $u_{tt}=c^2u_{xx}$，$c=\sqrt{\mathcal T/\rho}$ を得る．
+\statement{命題}{（波動方程式の導出）}正定数 $\rho,\mathcal T$ と区間 $[a,b]$ に対するNewtonの運動方程式 $\rho\int_a^b u_{tt}dx=\mathcal T[u_x]_a^b$ から $u_{tt}=c^2u_{xx}$，$c=\sqrt{\mathcal T/\rho}$ を得る．
 \proofhead 右辺を二階導関数の積分で表し，任意の区間での積分が零であることを用いる．このモデルは小さい横変位・一定張力を仮定した近似である．\proofend
-\statement{定理}{（d'Alembertの公式）}$f\in C^2(\mathbb R),g\in C^1(\mathbb R)$ に対して初期値 $u(x,0)=f(x),u_t(x,0)=g(x)$ を持つ全直線上の波動方程式の一意な古典解は
+\statement{定理}{（d'Alembertの公式）}波の速さ $c>0$ と $f\in C^2(\mathbb R),g\in C^1(\mathbb R)$ に対して初期値 $u(x,0)=f(x),u_t(x,0)=g(x)$ を持つ全直線上の波動方程式の一意な古典解は
 \[
  u(x,t)=\frac{f(x-ct)+f(x+ct)}{2}
        +\frac1{2c}\int_{x-ct}^{x+ct}g(s)ds.

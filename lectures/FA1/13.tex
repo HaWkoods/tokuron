@@ -4,13 +4,13 @@
 \proofhead 実線形空間とみなし $u=\operatorname{Re}f$ を考える．$u$ の実汎関数ノルムは $\norm f$ に等しい．実際 $|u(x)|\le|f(x)|$ であり，$f(x)\ne0$ なら $\lambda=\overline{f(x)}/|f(x)|$ に対して $u(\lambda x)=|f(x)|$，$\norm{\lambda x}=\norm x$ である．実版により $u$ を実線形汎関数 $U$ に同じノルムで延長する．
 \[F(x)=U(x)-iU(ix)\]
 と定義すると実線形で $F(ix)=iF(x)$ だから複素線形である．$x\in M$ では $\operatorname{Re}f(ix)=-\operatorname{Im}f(x)$ なので $F|_M=f$ である．$\operatorname{Re}F=U$ であり，先と同じ単位複素数による回転を用いれば $\norm F=\norm U=\norm f$ を得る．\proofend
-\statement{定理}{（ノルムを与える汎関数）} $x\ne0$ に対して $f\in X^*$ で $\norm f=1$，$f(x)=\norm x$ となるものが存在する．従って全ての $x\in X$ について
+\statement{定理}{（ノルムを与える汎関数）} ノルム空間 $X$ の任意の非零元 $x\in X$ に対して $f\in X^*$ で $\norm f=1$，$f(x)=\norm x$ となるものが存在する．従って全ての $x\in X$ について
 \[\norm x=\max_{\norm f\le1}|f(x)|\]
 である．
 \proofhead $\K x$ 上に $f_0(\lambda x)=\lambda\norm x$ と定めるとノルムは1である．実版または複素版のHahn--Banachを適用する．逆向きの評価は作用素ノルムの定義から従い，$x=0$ の場合は自明である．注意すべきは，固定した $f$ に対する $\sup_{\norm x\le1}|f(x)|$ が達成されるとは限らないことである（第4回の $c_0$ の例）．\proofend
 \statement{系}{（閉部分空間と点の分離）} $M\subset X$ を閉部分空間，$x\notin M$ とする．$f|_M=0$，$\norm f=1$，$f(x)=\dist(x,M)>0$ を満たす $f\in X^*$ が存在する．
 \proofhead 商空間 $X/M$ で $qx\ne0$ に前定理を適用する．得られた汎関数 $g$ と商写像の合成 $f=gq$ は第4回のノルム等式から $\norm f=1$ を満たす．\proofend
-\statement{定義}{（消去空間）} 部分空間 $M\subset X$ に対して $M^\circ=\{f\in X^*:f|_M=0\}$ と置く．これは $X^*$ の閉部分空間である（各 $x\in M$ に対する連続な評価の核の共通部分）．
+\statement{定義}{（消去空間）} ノルム空間 $X$ の線形部分空間 $M\subset X$ に対して $M^\circ=\{f\in X^*:f|_M=0\}$ と置く．これは $X^*$ の閉部分空間である（各 $x\in M$ に対する連続な評価の核の共通部分）．
 \statement{命題}{（閉包の双対的特徴づけ）} 任意の部分空間 $M\subset X$ に対し
 \[\overline M=\{x\in X:f(x)=0\ (f\in M^\circ)\}.
 \]

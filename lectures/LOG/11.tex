@@ -16,7 +16,7 @@ $=I$：項の値は自分自身に等しい．
 $=E$：帰納法の仮定から $s^{\mathcal M}[a]=t^{\mathcal M}[a]$ および $\mathcal M,a\models A[s/x]$．代入補題により $A$ は $a[x\mapsto s^{\mathcal M}[a]]$ の下で真である．この割当ては $a[x\mapsto t^{\mathcal M}[a]]$ と同じなので，再び代入補題から $\mathcal M,a\models A[t/x]$ を得る．
 
 $\alpha$ 同値な代表の変更は第8回の改名の意味保存によって真偽を変えない．以上で全規則を検査した．任意の $\Gamma$ の場合は有限支持集合 $\Gamma_0\subset\Gamma$ を選ぶ．$\Gamma$ を満たす割当ては $\Gamma_0$ も満たすので，有限の場合を適用できる．\proofend
-\statement{定義}{（一階の無矛盾性）}理論 $T$ が無矛盾であるとは $T\not\vdash\bot$ であることをいう．$T\vdash\bot$ の場合は矛盾するという．
+\statement{定義}{（一階の無矛盾性）}一階言語 $L$ の理論 $T$ が無矛盾であるとは $T\not\vdash\bot$ であることをいう．$T\vdash\bot$ の場合は矛盾するという．
 \statement{系}{}充足可能な理論は無矛盾である．矛盾した理論からは任意の式が導出可能である．
 \proofhead モデルが存在すれば健全性から $\bot$ を導出できない．第二の主張は $\bot E$ による．\proofend
 \statement{命題}{（矛盾による導出の判定）}任意の理論 $T$ と文 $A$ について

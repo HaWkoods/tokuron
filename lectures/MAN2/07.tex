@@ -1,7 +1,7 @@
 \lecture{交代形式と外積}
 接空間の上で長さではなく向き付きの体積を測る多重線形形式を構成する．外積の符号と基底は，後の微分・積分の符号を支える．
-\statement{定義}{（交代形式）}有限次元実線形空間 $V$ に対して $V^k\to\R$ の多重線形写像で，二つの変数を交換すると符号が変わるものを交代 $k$ 形式と呼ぶ．その空間を $\bigwedge^kV^*$ と書き，$k=0$ では $\R$ とする．二つの引数が等しければ値は零である．逆にこの零条件から交代性が従う（同じ位置に $v+w$ を入れて展開する）．
-\statement{定義}{（外積）}$\alpha\in\bigwedge^kV^*,\beta\in\bigwedge^\ell V^*$ に対して
+\statement{定義}{（交代形式）}有限次元実線形空間 $V$ と非負整数 $k$ に対して $V^k\to\R$ の多重線形写像で，二つの変数を交換すると符号が変わるものを交代 $k$ 形式と呼ぶ．その空間を $\bigwedge^kV^*$ と書き，$k=0$ では $\R$ とする．二つの引数が等しければ値は零である．逆にこの零条件から交代性が従う（同じ位置に $v+w$ を入れて展開する）．
+\statement{定義}{（外積）}有限次元実線形空間 $V$ と非負整数 $k,\ell$ に対し，$\alpha\in\bigwedge^kV^*,\beta\in\bigwedge^\ell V^*$ に対して
 \[(\alpha\wedge\beta)(v_1,\dots,v_{k+\ell})=\sum_{\sigma}\operatorname{sgn}(\sigma)\alpha(v_{\sigma(1)},\dots,v_{\sigma(k)})\beta(v_{\sigma(k+1)},\dots,v_{\sigma(k+\ell)})\]
 と定める．和は各ブロック内で添字が昇順となる置換（shuffle）について取る．零次の場合は通常のスカラー倍である．
 \statement{命題}{（外積の性質）}外積は双線形・結合的であり，$\alpha\wedge\beta=(-1)^{k\ell}\beta\wedge\alpha$ を満たす．特に一次形式 $\lambda$ について $\lambda\wedge\lambda=0$ である．

@@ -1,7 +1,7 @@
 \lecture{準素分解}
 整域でない環のイデアルを素イデアルそのものの積に分解できるとは限らない．代わりに，素イデアルの冪に似た性質をもつ準素イデアルを使う．
-\statement{定義}{（準素イデアル）} 真イデアル $Q$ が準素であるとは，$xy\in Q,\ x\notin Q$ ならばある $n\ge1$ に対して $y^n\in Q$ となることである．
-\statement{命題}{（準素イデアルの根基）} $Q$ が準素なら $\mathfrak p=\sqrt Q$ は素イデアルである．このとき $Q$ を $\mathfrak p$ 準素という．
+\statement{定義}{（準素イデアル）} 環 $A$ の真イデアル $Q$ が準素であるとは，$xy\in Q,\ x\notin Q$ ならばある $n\ge1$ に対して $y^n\in Q$ となることである．
+\statement{命題}{（準素イデアルの根基）} 環 $A$ のイデアル $Q$ が準素なら $\mathfrak p=\sqrt Q$ は素イデアルである．このとき $Q$ を $\mathfrak p$ 準素という．
 \proofhead $xy\in\sqrt Q,\ x\notin\sqrt Q$ とする．ある $r$ について $x^ry^r\in Q$ であり $x^r\notin Q$ だから，ある $s$ に対して $y^{rs}\in Q$ である．従って $y\in\sqrt Q$．\proofend
 \statement{例題}{（素イデアルの冪）} $\Z$ では $(p^n)$ は $(p)$ 準素である．しかし素イデアルの冪が常に準素とは限らない．
 \solutionhead $A=k[X,Y]/(XY)$ で $P=(\bar X)$ は素イデアルである．$\bar X\bar Y=0\in P^2$ かつ $\bar X\notin P^2$ だが $\bar Y$ のどの正冪も $P^2$ に属さない．従って $P^2$ は準素でない．

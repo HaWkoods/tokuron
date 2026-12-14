@@ -1,6 +1,6 @@
 \lecture{Borel--Cantelliの補題}
 独立性を導入したことで，無限回起こる事象の確率を判定できるようになる．第1回の事象の上極限を用いる．
-\statement{定理}{（Borel--Cantelliの第1補題）}事象列 $(A_n)$ に対して
+\statement{定理}{（Borel--Cantelliの第1補題）}確率空間 $(\Omega,\F,\Pp)$ の事象列 $(A_n)_{n\ge1}$ に対して
 \[
  \sum_{n=1}^{\infty}\Pp(A_n)<\infty
  \quad\Longrightarrow\quad \Pp(\limsup_n A_n)=0.
@@ -10,7 +10,7 @@
  \Pp(\limsup A_n)\le\sum_{n\ge m}\Pp(A_n).
 \]
 右辺を $m\to\infty$ とすると0となる．独立性は不要である．\proofend
-\statement{定理}{（Borel--Cantelliの第2補題）}独立な事象列 $(A_n)$ に対して
+\statement{定理}{（Borel--Cantelliの第2補題）}確率空間 $(\Omega,\F,\Pp)$ の独立な事象列 $(A_n)_{n\ge1}$ に対して
 \[
  \sum_{n=1}^{\infty}\Pp(A_n)=\infty
  \quad\Longrightarrow\quad\Pp(\limsup_n A_n)=1.

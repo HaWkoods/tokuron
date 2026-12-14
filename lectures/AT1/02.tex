@@ -1,12 +1,12 @@
 \lecture{道と端点固定ホモトピー}
-\statement{定義}{（道）}道とは連続写像 $p:I\to X$ である．$p(0)=a,p(1)=b$ のとき $a$ から $b$ への道という．$a=b$ なら閉道という．定値道を $c_a$ とする．
+\statement{定義}{（道）}位相空間 $X$ における道とは連続写像 $p:I=[0,1]\to X$ である．$p(0)=a,p(1)=b$ のとき $a$ から $b$ への道という．$a=b$ なら閉道という．定値道を $c_a$ とする．
 \statement{定義}{}$p:a\to b,q:b\to c$ に対し
 \[
 (p*q)(t)=\begin{cases}p(2t)&0\leq t\leq1/2,\\q(2t-1)&1/2\leq t\leq1,\end{cases}
 \qquad \bar p(t)=p(1-t).
 \]
 積は左から右へたどる順に記す．
-\statement{定義}{}同じ端点を持つ道 $p,q$ に対し，$H:I^2\to X$ が $H(t,0)=p(t),H(t,1)=q(t),H(0,s)=a,H(1,s)=b$ を満たすとき端点固定ホモトピーという．$p\sim q$ と書く．
+\statement{定義}{}位相空間 $X$ 内で同じ始点 $a$ と終点 $b$ を持つ道 $p,q:I\to X$ に対し，$H:I^2\to X$ が $H(t,0)=p(t),H(t,1)=q(t),H(0,s)=a,H(1,s)=b$ を満たすとき端点固定ホモトピーという．$p\sim q$ と書く．
 \statement{命題}{}$\sim$ は同値関係であり，$p\sim p',q\sim q'$ なら $p*q\sim p'*q'$ である．また $\bar p\sim\bar p'$ である．
 \proofhead 第1回の貼り合わせを時間変数に適用すれば同値関係となる．積は $t=1/2$ で二つの変形を接着する．接着部分は常に共通の端点なので連続である．逆道の変形は $H(1-t,s)$ である．\proofend
 \statement{補題}{（再パラメータ化）}連続写像 $\lambda:I\to I$ が $\lambda(0)=0,\lambda(1)=1$ を満たすなら $p\circ\lambda\sim p$ である．単調性は不要である．

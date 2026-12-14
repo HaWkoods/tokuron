@@ -6,7 +6,7 @@
 \[\ip{y}{Tx}_K=\ip{T^*y}{x}_H\quad(x\in H,y\in K)
 \]
 を満たす $T^*:K\to H$ を随伴作用素という．双対作用素 $T'$ と区別する．
-\statement{定理}{（随伴の存在と基本性質）} 随伴作用素はただ一つ存在し，有界線形で $\norm{T^*}=\norm T$，$(T^*)^*=T$ である．また
+\statement{定理}{（随伴の存在と基本性質）} Hilbert空間 $H,K$ 間の有界線形作用素 $T:H\to K$ の随伴作用素 $T^*:K\to H$ はただ一つ存在し，有界線形で $\norm{T^*}=\norm T$，$(T^*)^*=T$ である．また
 \[(ST)^*=T^*S^*,\qquad (aT+bS)^*=\overline a T^*+\overline b S^*\]
 である（各式において合成または和が定義されるものとする）．
 \proofhead 固定した $y$ に対して $x\mapsto\ip{y}{Tx}$ はノルム $\norm y\norm T$ 以下の連続線形汎関数なのでRiesz表現から一意に $T^*y$ が得られる．$x\mapsto\ip{ay+bz}{Tx}=\overline a\ip y{Tx}+\overline b\ip z{Tx}=\ip{aT^*y+bT^*z}{x}$ より表現元の一意性から $T^*$ は線形であり，表現定理のノルム等式から $\norm{T^*}\le\norm T$．共役対称性から $\ip{x}{T^*y}=\ip{Tx}{y}$ であるので二重随伴は $T$ となり逆不等式も得る．合成と和の式は定義式を展開し表現元の一意性を用いる．\proofend

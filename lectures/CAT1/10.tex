@@ -1,5 +1,5 @@
 \lecture{始対象・終対象・積と余積}
-\statement{定義}{}すべての対象 $X$ から一意な射 $X\to T$ が存在するとき $T$ を終対象という．すべての $X$ へ一意な射 $I\to X$ が存在するとき $I$ を始対象という．両者を兼ねる対象を零対象という．
+\statement{定義}{}圏 $\mathcal C$ のすべての対象 $X$ から一意な射 $X\to T$ が存在するとき $T$ を終対象という．すべての $X$ へ一意な射 $I\to X$ が存在するとき $I$ を始対象という．両者を兼ねる対象を零対象という．
 \statement{命題}{}終対象（始対象）は存在すれば一意な同型を除いて一意である．
 
 \[
@@ -11,7 +11,7 @@ T\arrow[r,"f",shift left]\arrow[loop left,"1_T"] & T'\arrow[l,"g",shift left]\ar
 \proofhead 二つの終対象 $T,T'$ に一意な射 $f:T\to T',g:T'\to T$ が存在する．$gf$ は $T\to T$ の射なので恒等射と等しい．同様に $fg=1_{T'}$．始対象については双対原理を使う．\proofend
 \statement{例題}{}$\mathbf{Set}$ の始対象は空集合，終対象は一点集合．$\mathbf{Grp}$ と $R$ 加群の圏では自明群と零加群が零対象である．$\mathbf{Ring}$ では整数環が始対象であり，零環を許す場合には零環が終対象である．
 \solutionhead 空集合からの写像は一意で，一点集合への写像も一意である．群・加群の単位元・零元による射は一意である．単位元を保つ環準同型 $\mathbb Z\to R$ は $n\mapsto n1_R$ に限られ，零環への写像も一意である．\proofend
-\statement{定義}{}対象族 $(X_i)_{i\in I}$ の積は対象 $P$ と射 $p_i:P\to X_i$ であって，任意の対象 $Z$ と射族 $f_i:Z\to X_i$ に対し $p_i f=f_i$ を全 $i$ で満たす $f:Z\to P$ が一意に存在するものをいう．$P=\prod_i X_i$，$f=\langle f_i\rangle$ と書く．
+\statement{定義}{}圏 $\mathcal C$ の対象族 $(X_i)_{i\in I}$ の積は対象 $P$ と射 $p_i:P\to X_i$ であって，任意の対象 $Z$ と射族 $f_i:Z\to X_i$ に対し $p_i f=f_i$ を全 $i$ で満たす $f:Z\to P$ が一意に存在するものをいう．$P=\prod_i X_i$，$f=\langle f_i\rangle$ と書く．
 \[
 \begin{tikzcd}
 & Z\arrow[dl,"f_1"']\arrow[d,dashed,"\exists! f"]\arrow[dr,"f_2"] &\\ X_1 & P\arrow[l,"p_1"]\arrow[r,"p_2"'] & X_2

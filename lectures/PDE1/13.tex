@@ -1,6 +1,6 @@
 \lecture{Laplace方程式と調和関数}
 熱方程式の定常状態では時間微分が消える．二次元の場合，熱源のない定常温度はLaplace方程式で記述される．
-\statement{定義}{（Laplacianと調和関数）}$\Omega\subset\mathbb R^2$ 上で $\Delta u=u_{xx}+u_{yy}$ と定義する．$C^2$ 級で $\Delta u=0$ を満たす関数を調和関数と呼ぶ．一般の $\mathbb R^d$ では $\Delta=\sum_{i=1}^d\partial_i^2$ である．
+\statement{定義}{（Laplacianと調和関数）}開集合 $\Omega\subset\mathbb R^2$ 上の $C^2$ 級関数 $u:\Omega\to\mathbb R$ に対し $\Delta u=u_{xx}+u_{yy}$ と定義する．$C^2$ 級で $\Delta u=0$ を満たす関数を調和関数と呼ぶ．一般の $\mathbb R^d$ では $\Delta=\sum_{i=1}^d\partial_i^2$ である．
 \statement{例題}{}$u=x^2-y^2$，$v=2xy$ は調和関数であり，$x^2+y^2$ は調和関数ではない．
 \solutionhead 前二者のLaplacianは0，後者は4である．さらに $r=\sqrt{x^2+y^2}$ とすると $\log r$ は原点を除く平面で調和である．$u_x=x/r^2,u_{xx}=1/r^2-2x^2/r^4$ と $y$ 方向の同様の計算を加えればよい．\proofend
 \statement{定理}{（弱最大値原理）}有界開集合 $\Omega$ 上で $u\in C^2(\Omega)\cap C(\overline\Omega)$ とする．$\Delta u\ge0$ なら $\max_{\overline\Omega}u\le\max_{\partial\Omega}u$．

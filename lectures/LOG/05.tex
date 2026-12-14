@@ -1,6 +1,6 @@
 \lecture{命題論理のコンパクト性}
 前回までの完全性は有限の仮定に対するものである．無限の式集合を扱うには，矛盾の有限性を用いて無矛盾集合から評価を構成する．この考え方は後の一階述語論理の完全性の証明にも現れる．
-\statement{定義}{（無矛盾性）}$\Gamma\not\vdash\bot$ であるとき，$\Gamma$ は無矛盾であるという．無矛盾な $\Gamma$ の真の上位集合が全て矛盾する場合，極大無矛盾という．
+\statement{定義}{（無矛盾性）}論理式の集合 $\Gamma\subset\mathsf{Form}$ に対し，$\Gamma\not\vdash\bot$ であるとき，$\Gamma$ は無矛盾であるという．無矛盾な $\Gamma$ の真の上位集合が全て矛盾する場合，極大無矛盾という．
 \statement{命題}{（無矛盾集合の拡大）}$\Gamma$ が無矛盾なら，任意の論理式 $A$ について $\Gamma,A$ と $\Gamma,\neg A$ の少なくとも一方は無矛盾である．
 \proofhead 両方が矛盾すると仮定する．$\Gamma,A\vdash\bot$ より $\Gamma\vdash\neg A$，$\Gamma,\neg A\vdash\bot$ より導出の合成によって $\Gamma\vdash\bot$ となる．これは仮定に反する．\proofend
 \statement{定理}{（Lindenbaumの補題）}任意の無矛盾集合 $\Gamma$ はある極大無矛盾集合 $\Delta$ に含まれる．

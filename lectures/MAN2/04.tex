@@ -1,7 +1,7 @@
 \lecture{Lie括弧とベクトル場の代数}
 二つの場を関数に続けて作用させたとき，順序を入れ替える差が新たな場になる．Lie括弧はその差を測り，流れの交換性・分布の積分可能性を判定する．
-\statement{定義}{（Lie括弧）}$X,Y\in\vf(M)$ に対して $[X,Y]f=X(Yf)-Y(Xf)$ と定める．
-\statement{定理}{（Lie括弧の存在と座標表示）}右辺は導分であり，従ってベクトル場 $[X,Y]$ を定める．座標では
+\statement{定義}{（Lie括弧）}滑らかな多様体 $M$ と $X,Y\in\vf(M), f\in C^\infty(M)$ に対して $[X,Y]f=X(Yf)-Y(Xf)$ と定める．
+\statement{定理}{（Lie括弧の存在と座標表示）}滑らかな多様体 $M$ のベクトル場 $X,Y\in\vf(M)$ に対し，写像 $f\mapsto X(Yf)-Y(Xf)$ は導分であり，従ってベクトル場 $[X,Y]$ を定める．座標では
 \[[X,Y]=\sum_j\left(\sum_i X^i\pd_iY^j-Y^i\pd_iX^j\right)\pd_j.\]
 \proofhead $X(Y(fg))$ を積の微分で展開すると $X(Yf)g+Yf Xg+Xf Yg+fX(Yg)$ となる．逆順の式との差を取れば中間の二項が消え，導分則を得る．局所表示を展開すると二階微分の項は混合偏微分の対称性により相殺される．残る一次微分の係数が上式である．\proofend
 \statement{命題}{（Lie代数の性質）}括弧は実双線形かつ反対称であり，Jacobi恒等式

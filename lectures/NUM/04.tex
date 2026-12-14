@@ -5,8 +5,8 @@
  x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}
 \]
 とする反復である．接線 $y=f(x_n)+f'(x_n)(x-x_n)$ の $x$ 軸との交点を次の近似値とする．
-\statement{定義}{（収束次数）}近似列が $\alpha$ に収束するとき，十分大きい $n$ で $|x_{n+1}-\alpha|\le C|x_n-\alpha|^p$ を満たせば少なくとも次数 $p$ の収束という（$p=1$ の場合は $C<1$ を要求）．$p=2$ は二次収束である．
-\statement{定理}{（Newton法の局所二次収束）}$f$ が根 $\alpha$ の近傍で $C^2$ 級，$f'(\alpha)\ne0$ とする．十分近い初期値からNewton反復は定義され，$\alpha$ へ収束し，ある $C$ で
+\statement{定義}{（収束次数）}実数の近似列 $(x_n)$ が $\alpha\in\mathbb R$ に収束するとき，十分大きい $n$ で $|x_{n+1}-\alpha|\le C|x_n-\alpha|^p$ を満たせば少なくとも次数 $p$ の収束という（$p=1$ の場合は $C<1$ を要求）．$p=2$ は二次収束である．
+\statement{定理}{（Newton法の局所二次収束）}実数値関数 $f$ がその根 $\alpha\in\mathbb R$ の近傍で $C^2$ 級，$f'(\alpha)\ne0$ とする．十分近い初期値からNewton反復は定義され，$\alpha$ へ収束し，ある $C$ で
 \[
  |x_{n+1}-\alpha|\le C|x_n-\alpha|^2
 \]

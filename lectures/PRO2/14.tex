@@ -1,10 +1,10 @@
 \lecture{特性関数とLévyの連続性定理}
-\statement{定義}{（特性関数）}実数値確率変数 $X$ の特性関数を
+\statement{定義}{（特性関数）}確率空間 $(\Omega,\F,\Pp)$ 上の実数値確率変数 $X$ の特性関数を
 \[
  \varphi_X(t)=\E e^{itX}=\int_{\R}e^{itx}\,d\mu_X(x),\qquad t\in\R
 \]
 と定める．複素期待値は実部・虚部に分けて定める（解析学 II 第8回）．絶対値が1の関数を積分するので常に存在する．
-\statement{命題}{（基本性質）}$\varphi_X(0)=1$，$|\varphi_X(t)|\le1$，$\varphi_X(-t)=\overline{\varphi_X(t)}$．また $\varphi_X$ は一様連続で，
+\statement{命題}{（基本性質）}実数値確率変数 $X$ の特性関数 $\varphi_X:\R\to\mathbb C$ について $\varphi_X(0)=1$，$|\varphi_X(t)|\le1$，$\varphi_X(-t)=\overline{\varphi_X(t)}$．また $\varphi_X$ は一様連続で，
 \[
  \varphi_{aX+b}(t)=e^{itb}\varphi_X(at),\qquad
  \varphi_{X+Y}(t)=\varphi_X(t)\varphi_Y(t)\quad(X,Y\text{ 独立}).

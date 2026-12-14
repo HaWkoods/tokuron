@@ -1,7 +1,7 @@
 \lecture{Lie微分と流れの交換性}
 Lie括弧を流れの微分として再解釈する．括弧が零なら時間発展が交換でき，さらに分布の対合性から積分部分多様体を局所的に構成できる．
-\statement{定義}{（ベクトル場のLie微分）}$X$ の局所流を $\Phi_t$ とする．$Y$ の引き戻しを $\Phi_t^*Y(p)=\dd(\Phi_{-t})_{\Phi_t(p)}Y_{\Phi_t(p)}$ とし，$\Lie_XY=\left.\frac{\dd}{\dd t}\right|_0\Phi_t^*Y$ と定める．微分は固定した $T_pM$ 内で行う．
-\statement{定理}{（Lie微分と括弧）}$\Lie_XY=[X,Y]$．
+\statement{定義}{（ベクトル場のLie微分）}滑らかな多様体 $M$ のベクトル場 $X,Y\in\vf(M)$ をとり，$X$ の局所流を $\Phi_t$ とする．$Y$ の引き戻しを $\Phi_t^*Y(p)=\dd(\Phi_{-t})_{\Phi_t(p)}Y_{\Phi_t(p)}$ とし，$\Lie_XY=\left.\frac{\dd}{\dd t}\right|_0\Phi_t^*Y$ と定める．微分は固定した $T_pM$ 内で行う．
+\statement{定理}{（Lie微分と括弧）}滑らかな多様体 $M$ と $X,Y\in\vf(M)$ に対し，$\Lie_XY=[X,Y]$．
 \proofhead 座標で $\Phi_t(p)=p+tX(p)+o(t)$，$D_p\Phi_t=I+tDX(p)+o(t)$ である．後者は変分方程式の $t=0$ での微分による．逆微分は $I-tDX(p)+o(t)$，$Y(\Phi_t(p))=Y(p)+tDY(p)X(p)+o(t)$ である．従って微分は $DY(p)X(p)-DX(p)Y(p)$ となり，第4回の括弧の座標表示に一致する．\proofend
 \statement{命題}{（任意時刻の微分）}$\frac{\dd}{\dd t}\Phi_t^*Y=\Phi_t^*[X,Y]$ が局所的に成立する．
 \proofhead 流れの合成則と引き戻しの合成則により $\Phi_{t+h}^*Y=\Phi_t^*(\Phi_h^*Y)$ である．固定点で引き戻しは線形写像であるから $h$ で微分して結論を得る．\proofend

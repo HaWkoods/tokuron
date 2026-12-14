@@ -1,6 +1,6 @@
 \lecture{外微分}
 関数の微分を任意次数の形式に拡張する．座標に依らないことと二度微分すると零になることが，局所的な原始形式と大域的な障害を分ける鍵となる．
-\statement{定理}{（外微分の存在と一意性）}線形写像 $\dd:\Omega^k(M)\to\Omega^{k+1}(M)$ で，零形式では通常の微分に一致し，$\dd^2=0$ と
+\statement{定理}{（外微分の存在と一意性）}滑らかな多様体 $M$ と非負整数 $k$ に対する実線形写像 $\dd:\Omega^k(M)\to\Omega^{k+1}(M)$ で，零形式では通常の微分に一致し，$\dd^2=0$ と
 \[\dd(\alpha\wedge\beta)=\dd\alpha\wedge\beta+(-1)^k\alpha\wedge\dd\beta\quad(\alpha\in\Omega^k(M))\]
 を満たすものが一意に存在する．座標では $\dd(\sum_I f_I\dd x^I)=\sum_I\dd f_I\wedge\dd x^I$ である．ただし $\dd x^I=\dd x^{i_1}\wedge\cdots\wedge\dd x^{i_k}$ と略記した．
 \proofhead まず各座標上でこの公式を定義とする．二階微分は
@@ -10,13 +10,13 @@
 滑らかな座標間の写像 $F$ について $F^*(f\dd y^I)=(f\circ F)\dd F^{i_1}\wedge\cdots\wedge\dd F^{i_k}$ である．これを外微分すると，$\dd^2F^{i_j}=0$ によって $\dd(f\circ F)\wedge\dd F^{i_1}\wedge\cdots$ だけが残る．これは $F^*\dd(f\dd y^I)$ である．従って座標変換で外微分は一致し，大域的に定義できる．
 
 一意性について，条件を満たす作用素 $D$ は局所的である．$\omega$ が $p$ の近傍で零なら，その近傍に台をもち $p$ の近傍で1の隆起関数 $\rho$ を取ると $\rho\omega=0$．従って $D(\rho\omega)=\dd\rho\wedge\omega+\rho D\omega=0$ より $D\omega(p)=0$ である．局所座標関数・係数を隆起関数で大域化して $p$ の近傍で一致させると，積の公式と $D^2=0$ から強制的に上の公式となる．\proofend
-\statement{系}{（外微分の自然性）}任意の滑らかな写像 $F:M\to N$ について $\dd F^*\omega=F^*\dd\omega$ が成り立つ．
+\statement{系}{（外微分の自然性）}滑らかな多様体間の任意の滑らかな写像 $F:M\to N$ と $\omega\in\Omega^k(N)$ ($k\ge0$) について $\dd F^*\omega=F^*\dd\omega$ が成り立つ．
 \proofhead 存在証明で示した計算は座標間の微分同相に限らず，任意の滑らかな座標表示に成立する．\proofend
 \statement{例題}{（平面の外微分）}$\omega=P\dd x+Q\dd y$ に対して $\dd\omega=(Q_x-P_y)\dd x\wedge\dd y$ である．$P=x^2y,Q=xy^2$ なら $\dd\omega=(y^2-x^2)\dd x\wedge\dd y$ となる．
 \statement{例題}{（三次元での回転と発散）}$\alpha=P\dd x+Q\dd y+R\dd z$ に対し
 \[\dd\alpha=(R_y-Q_z)\dd y\wedge\dd z+(P_z-R_x)\dd z\wedge\dd x+(Q_x-P_y)\dd x\wedge\dd y.\]
 また $\beta=A\dd y\wedge\dd z+B\dd z\wedge\dd x+C\dd x\wedge\dd y$ に対し $\dd\beta=(A_x+B_y+C_z)\dd x\wedge\dd y\wedge\dd z$ である．$\dd^2=0$ は勾配の回転が零，回転の発散が零という恒等式を同時に説明する．これらのベクトル表示にはEuclid座標を用いているが，外微分自体は内積を必要としない．
-\statement{定義}{（閉形式と完全形式）}$\dd\omega=0$ のとき $\omega$ は閉形式，$\omega=\dd\eta$ と書けるとき完全形式という．零次では完全形式を零と定める．$\dd^2=0$ により完全形式は閉形式である．
+\statement{定義}{（閉形式と完全形式）}滑らかな多様体 $M$ 上の $k$ 形式 $\omega\in\Omega^k(M)$ ($k\ge0$) について，$\dd\omega=0$ のとき $\omega$ は閉形式，$\omega=\dd\eta$ と書けるとき完全形式という．零次では完全形式を零と定める．$\dd^2=0$ により完全形式は閉形式である．
 \statement{例題}{（角度形式）}$\R^2\setminus\{0\}$ 上の $\alpha=(-y\dd x+x\dd y)/(x^2+y^2)$ は閉じている．局所的な角度関数 $\theta$ に対して $\alpha=\dd\theta$ なので局所的には完全である．大域的に完全でないことを後に線積分で証明する．
 \statement{命題}{（積と閉性）}$\alpha,\beta$ が閉じていれば $\alpha\wedge\beta$ も閉じている．さらに $\alpha=\dd\gamma$ が完全なら $\alpha\wedge\beta=\dd(\gamma\wedge\beta)$ である．
 \proofhead いずれも外微分の積の公式を適用すればよい．従って閉形式を完全形式の差で同一視することは外積と両立する．\proofend

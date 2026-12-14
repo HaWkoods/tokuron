@@ -1,6 +1,6 @@
 \lecture{一階述語論理の自然演繹}
 第3回の規則に等号と量化を加える．固有変数条件を保つため，導出木の各頂点の仮定集合は有限とする．無限の仮定からの導出は有限部分集合からの導出の存在によって定義する．$\alpha$ 同値な式は同一視する．
-\statement{定義}{（一階の導出規則）}$\Gamma$ は有限の式集合とする．第3回の Hyp，$\to I$，$\to E$，$\bot E$，RAAを採用し，次を加える．
+\statement{定義}{（一階の導出規則）}一階言語 $L$ において $\Gamma$ は有限の $L$ 式の集合とする．第3回の Hyp，$\to I$，$\to E$，$\bot E$，RAAを採用し，次を加える．
 \[
  \frac{\Gamma\vdash A}{\Delta\vdash A}\ (\mathrm W)
  \quad(\Gamma\subset\Delta,\ \Delta\text{ は有限}),
@@ -16,7 +16,7 @@
  \frac{\Gamma\vdash s=t\quad\Gamma\vdash A[s/x]}{\Gamma\vdash A[t/x]}\ (=E).
 \]
 代入は捕獲を回避する．導出は規則適用の有限木とし，規則に現れる項・式・変数などのパラメータも有限の証明データに含める．
-\statement{定義}{（任意の仮定集合からの導出）}任意の式集合 $\Gamma$ に対し $\Gamma\vdash A$ とは，有限部分集合 $\Gamma_0\subset\Gamma$ から $A$ への導出木が存在することをいう．有限 $\Gamma$ では明示弱化により元の定義と一致する．
+\statement{定義}{（任意の仮定集合からの導出）}一階言語 $L$ の任意の式集合 $\Gamma$ と $L$ 式 $A$ に対し $\Gamma\vdash A$ とは，有限部分集合 $\Gamma_0\subset\Gamma$ から $A$ への導出木が存在することをいう．有限 $\Gamma$ では明示弱化により元の定義と一致する．
 \statement{命題}{（構造規則と演繹定理）}任意の式集合について次が成立する．
 \begin{enumerate}
  \item $\Gamma\subset\Delta$ かつ $\Gamma\vdash A$ なら $\Delta\vdash A$．

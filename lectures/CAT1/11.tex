@@ -1,5 +1,5 @@
 \lecture{等化子と余等化子}
-\statement{定義}{}二つの射 $f,g:X\to Y$ の等化子とは，射 $e:E\to X$ で $fe=ge$ を満たし，$fh=gh$ となる任意の $h:Z\to X$ に対し，$ek=h$ となる射 $k:Z\to E$ が一意に存在するものをいう．
+\statement{定義}{}圏 $\mathcal C$ の二つの射 $f,g:X\to Y$ の等化子とは，射 $e:E\to X$ で $fe=ge$ を満たし，$fh=gh$ となる任意の $h:Z\to X$ に対し，$ek=h$ となる射 $k:Z\to E$ が一意に存在するものをいう．
 \[
 \begin{tikzcd}
 & Z\arrow[d,"h"]\arrow[dl,dashed,"\exists! k"'] &\\ E\arrow[r,"e",tail] & X\arrow[r,shift left,"f"]\arrow[r,shift right,"g"'] & Y
@@ -9,7 +9,7 @@
 
 \statement{命題}{}等化子はモノ射であり，等化子の対象と射は一意な同型を除いて一意である．
 \proofhead $ea=eb$ とすると $a,b$ は同じ射 $ea$ の等化子を通じた分解なので $a=b$．二つの等化子 $e,e'$ に互いの普遍性を適用して比較射を作れば，その両合成は一意性によって恒等射となる．\proofend
-\statement{定義}{}二射 $f,g:X\to Y$ の余等化子とは，射 $q:Y\to Q$ で $qf=qg$ を満たし，$hf=hg$ となる任意の $h:Y\to Z$ に対し $kq=h$ となる $k:Q\to Z$ が一意に存在するものをいう．双対原理によって余等化子はエピ射である．
+\statement{定義}{}圏 $\mathcal C$ の二射 $f,g:X\to Y$ の余等化子とは，射 $q:Y\to Q$ で $qf=qg$ を満たし，$hf=hg$ となる任意の $h:Y\to Z$ に対し $kq=h$ となる $k:Q\to Z$ が一意に存在するものをいう．双対原理によって余等化子はエピ射である．
 \[
 \begin{tikzcd}
 X\arrow[r,shift left,"f"]\arrow[r,shift right,"g"'] & Y\arrow[r,"q",two heads]\arrow[d,"h"'] & Q\arrow[dl,dashed,"\exists! k"]\\ & Z &

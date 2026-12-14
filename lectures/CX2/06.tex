@@ -1,6 +1,6 @@
 \lecture{振動積分と分枝を用いる積分}
 指数因子 $e^{itz}$ の絶対値は $e^{-t\operatorname{Im}z}$ である．従って振動積分では符号に応じて半平面を選ぶ．また，分枝を持つ関数では積分路の両岸で値が異なることを利用する．
-\statement{補題}{（Jordan型の半円評価）} $t>0$ とする．上半円 $\Gamma_R$ 上で $\sup|g(z)|\le M_R$ なら
+\statement{補題}{（Jordan型の半円評価）} 実数 $t>0$ と半径 $R>0$ をとる．上半円 $\Gamma_R$ 上で $\sup|g(z)|\le M_R$ なら
 \[\left|\int_{\Gamma_R} e^{itz}g(z)\dd z\right|\le \frac{\pi M_R}{t}.\]
 従って $M_R\to0$ なら半円積分は零に収束する．
 \proofhead $z=Re^{i\theta}$ と置くと上界は $RM_R\int_0^\pi e^{-tR\sin\theta}\dd\theta$ である．$0\le\theta\le\pi/2$ では $\sin\theta\ge2\theta/\pi$ だから，対称性を用いて積分は $2\int_0^{\pi/2}e^{-2tR\theta/\pi}\dd\theta\le\pi/(tR)$ となる．\proofend

@@ -1,12 +1,12 @@
 \lecture{有界線形作用素}
 線形写像が極限と交換できる条件を調べる．無限次元では線形性だけから連続性は従わない．
-\statement{定義}{（有界線形作用素）} ノルム空間 $X,Y$ 間の線形写像 $T$ が有界であるとは，ある $C\ge0$ に対し $\norm{Tx}\le C\norm{x}$ が全ての $x\in X$ で成立することをいう．有界線形作用素全体を $\mathcal B(X,Y)$ と書く．
+\statement{定義}{（有界線形作用素）} ノルム空間 $X,Y$ 間の線形写像 $T:X\to Y$ が有界であるとは，ある $C\ge0$ に対し $\norm{Tx}\le C\norm{x}$ が全ての $x\in X$ で成立することをいう．有界線形作用素全体を $\mathcal B(X,Y)$ と書く．
 \statement{定理}{（有界性と連続性）} 線形写像 $T:X\to Y$ について次の条件は同値である．有界であること，連続であること，原点で連続であること．
 \proofhead 有界なら $\norm{Tx-Ty}\le C\norm{x-y}$ なので連続である．原点で連続なら $\norm{x}<\delta$ のとき $\norm{Tx}<1$ となる $\delta>0$ が存在する．$x\ne0$ に対して $\delta x/(2\norm{x})$ を代入すると $\norm{Tx}\le(2/\delta)\norm{x}$ を得る．\proofend
 \statement{定義}{（作用素ノルム）} $T\in\mathcal B(X,Y)$ に対して
 \[\norm T=\sup_{\norm x\le1}\norm{Tx}=\inf\{C\ge0:\norm{Tx}\le C\norm x\ (x\in X)\}\]
 と定める．$X\ne\{0\}$ なら単位球面上の上限にも等しい．これは非零ベクトルをそのノルムで割ることから従う．
-\statement{命題}{（作用素ノルムの性質）} $\mathcal B(X,Y)$ は作用素ノルムについてノルム空間であり，$S\in\mathcal B(Y,Z)$ について $\norm{ST}\le\norm S\norm T$ である．
+\statement{命題}{（作用素ノルムの性質）} ノルム空間 $X,Y,Z$ に対し，$\mathcal B(X,Y)$ は作用素ノルムについてノルム空間であり，$S\in\mathcal B(Y,Z)$ について $\norm{ST}\le\norm S\norm T$ である．
 \proofhead 各 $x$ において $\norm{(T_1+T_2)x}$ を評価し単位球上の上限を取れば三角不等式となる（ここで和の二作用素は同一の始域・終域を持つ）．斉次性は明らかであり，零ノルムの作用素は全ベクトルで零となる．合成について $\norm{S(Tx)}\le\norm S\norm T\norm x$ である．\proofend
 \statement{定理}{（作用素空間の完備性）} $Y$ がBanach空間ならば，$X$ の完備性に依らず $\mathcal B(X,Y)$ はBanach空間である．
 \proofhead Cauchy列 $(T_n)$ に対して $\norm{T_nx-T_mx}\le\norm{T_n-T_m}\norm x$ であるから，各 $x$ について $Tx=\lim T_nx$ が存在する．加法とスカラー倍の連続性から $T$ は線形である．$(\norm{T_n})$ は有界なので $\norm{Tx}\le (\sup_n\norm{T_n})\norm x$ となる．さらに $n,m\ge N$ のとき $\norm{T_n-T_m}\le\varepsilon$ なら $m\to\infty$ として $\norm{(T_n-T)x}\le\varepsilon\norm x$．上限を取れば $T_n\to T$ である．\proofend

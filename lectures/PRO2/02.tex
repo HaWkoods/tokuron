@@ -1,11 +1,11 @@
 \lecture{確率変数と分布}
 \statement{定義}{（確率変数）}確率空間 $(\Omega,\F,\Pp)$ から可測空間 $(S,\mathcal S)$ への可測写像 $X$ を $S$ 値確率変数という．$S=\R$ のときはBorel $\sigma$ 代数を用いる．事象 $X^{-1}(B)$ を $\{X\in B\}$ と略記する．
-\statement{定義}{（分布）}確率変数 $X$ の像測度
+\statement{定義}{（分布）}確率空間 $(\Omega,\F,\Pp)$ 上の $S$ 値確率変数 $X:\Omega\to S$ の像測度
 \[
  \mu_X(B)=\Pp(X^{-1}(B))\quad(B\in\mathcal S)
 \]
 を $X$ の分布という．解析学 II 第11回「像測度」により測度であり，$\mu_X(S)=1$ なので確率測度である．同じ分布を持つことを $X\overset{d}{=}Y$ と書く．
-\statement{命題}{（分布の変換）}$g:S\to T$ が可測なら $g(X)$ も確率変数であり，$\mu_{g(X)}=g_*\mu_X$．特に $X\overset{d}{=}Y$ なら $g(X)\overset{d}{=}g(Y)$．
+\statement{命題}{（分布の変換）}可測空間 $(S,\mathcal S),(T,\mathcal T)$ と $S$ 値確率変数 $X$ に対して $g:S\to T$ が可測なら $g(X)$ も確率変数であり，$\mu_{g(X)}=g_*\mu_X$．特に $X\overset{d}{=}Y$ なら $g(X)\overset{d}{=}g(Y)$．
 \proofhead 解析学 II 第6回「生成族判定と合成」により合成は可測．可測な $C\subset T$ について
 \[
  \mu_{g(X)}(C)=\Pp(X\in g^{-1}(C))=\mu_X(g^{-1}(C)).

@@ -1,5 +1,5 @@
 \lecture{同型・モノ射・エピ射}
-\statement{定義}{}射 $f:X\to Y$ が同型射であるとは，$g:Y\to X$ が存在して $gf=1_X,fg=1_Y$ となることをいう．$X\cong Y$ と書く．
+\statement{定義}{}圏 $\mathcal C$ の射 $f:X\to Y$ が同型射であるとは，$g:Y\to X$ が存在して $gf=1_X,fg=1_Y$ となることをいう．$X\cong Y$ と書く．
 \[
 \begin{tikzcd}
 X\arrow[r,"f",shift left]\arrow[loop left,"1_X"] & Y\arrow[l,"g",shift left]\arrow[loop right,"1_Y"]
@@ -9,7 +9,7 @@ X\arrow[r,"f",shift left]\arrow[loop left,"1_X"] & Y\arrow[l,"g",shift left]\arr
 
 \statement{命題}{}同型射の逆射は一意であり，同型は対象の同値関係である．
 \proofhead $g,h$ が逆射なら $g=g1_Y=g(fh)=(gf)h=h$．恒等射は同型で，逆射も同型である．同型 $f:X\to Y,g:Y\to Z$ の合成の逆射は $f^{-1}g^{-1}$ だから推移律も従う．\proofend
-\statement{定義}{}射 $f:X\to Y$ がモノ射であるとは，任意の対象 $Z$ と $a,b:Z\to X$ について $fa=fb$ なら $a=b$ が成り立つことをいう．任意の $a,b:Y\to Z$ について $af=bf$ なら $a=b$ が成り立つときエピ射という．
+\statement{定義}{}圏 $\mathcal C$ の射 $f:X\to Y$ がモノ射であるとは，任意の対象 $Z$ と $a,b:Z\to X$ について $fa=fb$ なら $a=b$ が成り立つことをいう．任意の $a,b:Y\to Z$ について $af=bf$ なら $a=b$ が成り立つときエピ射という．
 \[
 \begin{tikzcd}
 Z\arrow[r,shift left,"a"]\arrow[r,shift right,"b"'] & X\arrow[r,"f",tail] & Y

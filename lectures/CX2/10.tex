@@ -1,9 +1,9 @@
 \lecture{正規族と正則関数列の極限}
 一つの正則関数の導関数を制御するCauchy評価を関数族に適用すれば，局所有界性から広義一様収束部分列の存在が従う．ここでは関数解析学 I の定理を前提とせず，点列抽出の議論を直接与える．
 \statement{定義}{（正規族）} 領域 $U$ 上の正則関数族 $\mathcal F\subset\Hol(U)$ が正規であるとは，任意の列 $(f_n)\subset\mathcal F$ が $U$ 上の正則関数に広義一様収束する部分列を持つことをいう．本稿では有限値の極限のみを許す．各 $a\in U$ にある開近傍 $V$ と $M$ が存在して全ての $f\in\mathcal F,z\in V$ で $|f(z)|\le M$ となるとき局所有界という．
-\statement{命題}{（コンパクト集合上一様有界）} 局所有界性は任意のコンパクト集合 $K\subset U$ 上で一つの上界 $M_K$ が全ての $f\in\mathcal F$ に共通に取れることと同値である．
+\statement{命題}{（コンパクト集合上一様有界）} 領域 $U\subset\C$ 上の正則関数族 $\mathcal F\subset\Hol(U)$ の局所有界性は任意のコンパクト集合 $K\subset U$ 上で一つの上界 $M_K$ が全ての $f\in\mathcal F$ に共通に取れることと同値である．
 \proofhead 有限個の局所近傍で $K$ を覆い，その上界の最大を取る．逆は各点を中心とする閉小円板をコンパクト集合として用いる．\proofend
-\statement{補題}{（局所同程度連続性）} $\mathcal F$ が局所有界なら，各 $a\in U$ に対しある $r>0,M>0$ が存在し，$z,w\in D(a,r)$ に対して $|f(z)-f(w)|\le(M/r)|z-w|$ が全 $f\in\mathcal F$ で成立する．
+\statement{補題}{（局所同程度連続性）} 領域 $U\subset\C$ 上の正則関数族 $\mathcal F\subset\Hol(U)$ が局所有界なら，各 $a\in U$ に対しある $r>0,M>0$ が存在し，$z,w\in D(a,r)$ に対して $|f(z)-f(w)|\le(M/r)|z-w|$ が全 $f\in\mathcal F$ で成立する．
 \proofhead $\overline D(a,2r)\subset U$ 上で共通上界 $M$ を取る．任意の $u\in D(a,r)$ を中心とする半径 $r$ の円上でCauchyの微分評価を用いれば $|f'(u)|\le M/r$ である．$z,w$ を結ぶ線分上で微分を積分して評価する．\proofend
 \statement{定理}{（Montelの定理）} 正則関数族 $\mathcal F\subset\Hol(U)$ が正規であることと局所有界であることは同値である．
 \proofhead 局所有界とする．$U$ の可算稠密集合 $(a_j)$ を取り，$(f_n(a_1))$ は有界な複素数列だから収束部分列を持つ．以下 $a_j$ での収束を一つずつ追加して部分列を抽出し，対角列 $(g_n)$ を取ると全 $j$ で $g_n(a_j)$ が収束する．任意のコンパクト集合 $K\subset U$ と $\varepsilon>0$ に対し，前補題により各 $x\in K$ の十分小さい近傍では $|g_n(z)-g_n(w)|<\varepsilon/3$ が $n$ に依らず成立する．稠密点をこの近傍内に選び，さらに小さい近傍が $K$ の有限被覆をなすようにする．有限個の選んだ稠密点でのCauchy性から，十分大きな $n,m$ に対し $\sup_K|g_n-g_m|<\varepsilon$ となる．従って $g_n$ は点ごとの極限に広義一様収束し，CX1-T-13.4により極限は正則である．

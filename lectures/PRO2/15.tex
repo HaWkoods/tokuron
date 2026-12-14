@@ -1,6 +1,6 @@
 \lecture{中心極限定理}
 大数法則は標本平均の極限を与えたが，誤差の分布までは記述しなかった．中心極限定理はその誤差を $\sqrt n$ 倍することで非退化な極限を得る．
-\statement{命題}{（特性関数の二次展開）}実数値確率変数 $X$ が $\E X^2<\infty$ を満たすなら
+\statement{命題}{（特性関数の二次展開）}確率空間 $(\Omega,\F,\Pp)$ 上の実数値確率変数 $X$ が $\E X^2<\infty$ を満たすなら
 \[
  \varphi_X(t)=1+it\E X-\frac{t^2}{2}\E X^2+o(t^2)
  \qquad(t\to0).
@@ -16,7 +16,7 @@
  |a_n^n-b_n^n|\le n e^K |a_n-b_n|\le C e^KK^2/n\to0.
 \]
 $b_n^n=e^{c_n}\to e^c$ なので結論が従う．複素対数を用いる必要はない．\proofend
-\statement{定理}{（中心極限定理）}i.i.d. な実数値確率変数列 $(X_n)$ が $\mu=\E X_1$，$0<\sigma^2=\operatorname{Var}(X_1)<\infty$ を満たすなら
+\statement{定理}{（中心極限定理）}同一確率空間上の独立同分布な実数値確率変数列 $(X_n)_{n\ge1}$ が $\mu=\E X_1$，$0<\sigma^2=\operatorname{Var}(X_1)<\infty$ を満たすなら
 \[
  \frac{S_n-n\mu}{\sigma\sqrt n}\xrightarrow{d}N(0,1).
 \]

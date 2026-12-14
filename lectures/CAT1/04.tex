@@ -1,5 +1,5 @@
 \lecture{関手}
-\statement{定義}{}関手 $F:\mathcal C\to\mathcal D$ は対象 $X$ に対象 $F(X)$，射 $f:X\to Y$ に射 $F(f):F(X)\to F(Y)$ を対応させ，
+\statement{定義}{}圏 $\mathcal C,\mathcal D$ の間の関手 $F:\mathcal C\to\mathcal D$ は対象 $X$ に対象 $F(X)$，射 $f:X\to Y$ に射 $F(f):F(X)\to F(Y)$ を対応させ，
 \[
  F(1_X)=1_{F(X)},\qquad F(gf)=F(g)F(f)
 \]
@@ -11,7 +11,7 @@ FX\arrow[r,"F(f)"]\arrow[rr,bend right=22,"F(gf)"'] & FY\arrow[r,"F(g)"] & FZ
 \]
 もとの圏での合成を先に取ってから $F$ を適用する経路と，各射に $F$ を適用してから合成する経路が一致する．これは単なる対象間の対応では保証されない．
 
-\statement{命題}{}関手の合成は関手であり，恒等関手が存在する．
+\statement{命題}{}圏 $\mathcal C,\mathcal D,\mathcal E$ に対する関手 $F:\mathcal C\to\mathcal D,G:\mathcal D\to\mathcal E$ の合成 $GF$ は関手であり，恒等関手が存在する．
 
 \[
 \begin{tikzcd}

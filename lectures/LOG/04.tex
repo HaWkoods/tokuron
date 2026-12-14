@@ -1,5 +1,5 @@
 \lecture{命題論理の健全性と完全性}
-\statement{定理}{（健全性定理）}$\Gamma\vdash A$ なら $\Gamma\models A$ である．
+\statement{定理}{（健全性定理）}命題論理の論理式の集合 $\Gamma\subset\mathsf{Form}$ と $A\in\mathsf{Form}$ に対し，$\Gamma\vdash A$ なら $\Gamma\models A$ である．
 \proofhead 導出木の高さについて帰納する．Hypは充足の定義から成立する．$\to I$ の場合，$\Gamma,B\models C$ は帰納法の仮定であり，第2回の意味論的演繹定理から $\Gamma\models B\to C$．$\to E$ の場合，$\Gamma$ を満たす評価では $B\to C$ と $B$ がともに真なので $C$ が真となる．$\bot E$ の場合，$\Gamma\models\bot$ なので $\Gamma$ を満たす評価はない．RAAの場合，帰納法の仮定により $\Gamma,\neg A\models\bot$．第2回の反例判定から $\Gamma\models A$．以上で全規則を検査した．\proofend
 \statement{定義}{（評価に対応するリテラル集合）}有限変数集合 $W\subset V$ と $e:W\to\{0,1\}$ に対して
 \[

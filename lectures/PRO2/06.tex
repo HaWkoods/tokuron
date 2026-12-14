@@ -1,6 +1,6 @@
 \lecture{条件付き期待値}
 情報を部分 $\sigma$ 代数 $\mathcal G\subset\F$ として表す．有限分割で知り得る情報は分割のセルであり，連続確率変数を観測した場合にはその生成する $\sigma$ 代数が情報となる．確率0の事象での割り算を避けるため，条件付けを積分によって特徴付ける．
-\statement{定義}{（条件付き期待値）}可積分な実数値確率変数 $X$ に対し，次を満たす $Y$ を $X$ の $\mathcal G$ に関する条件付き期待値と呼び，$\E[X\mid\mathcal G]$ と表す．
+\statement{定義}{（条件付き期待値）}確率空間 $(\Omega,\F,\Pp)$ と部分 $\sigma$ 代数 $\mathcal G\subset\F$，可積分な実数値確率変数 $X$ に対し，次を満たす $Y$ を $X$ の $\mathcal G$ に関する条件付き期待値と呼び，$\E[X\mid\mathcal G]$ と表す．
 \[
  Y\text{ は }\mathcal G\text{ 可測かつ可積分},\qquad
  \int_A Y\,d\Pp=\int_A X\,d\Pp\quad(A\in\mathcal G).
@@ -13,7 +13,7 @@
  \frac{\E[X\ind_{B_j}]}{\Pp(B_j)}\ind_{B_j}
 \]
 と置く．零確率セル上の値は0とした．$\mathcal G$ の任意の事象はセルの和であり，セルごとに積分が一致するので定義を満たす．これは有限の場合の条件付き平均に一致する．\proofend
-\statement{定理}{（存在と一意性）}任意の部分 $\sigma$ 代数 $\mathcal G$ と可積分な $X$ に対し，条件付き期待値は存在し，ほとんど確実な一致を除いて一意である．
+\statement{定理}{（存在と一意性）}確率空間 $(\Omega,\F,\Pp)$ の任意の部分 $\sigma$ 代数 $\mathcal G\subset\F$ と可積分な実数値確率変数 $X$ に対し，条件付き期待値は存在し，ほとんど確実な一致を除いて一意である．
 \proofhead まず $X\ge0$ とする．$(\Omega,\mathcal G)$ 上で $\nu(A)=\int_A X\,d\Pp$ と置けば，単調収束により有限測度となる．$\Pp|_{\mathcal G}(A)=0$ なら $\nu(A)=0$ だから $\nu\ll\Pp|_{\mathcal G}$．解析学 II 第15回のRadon--Nikodymの定理より $\mathcal G$ 可測な非負密度 $Y$ が存在し，
 \[
  \nu(A)=\int_A Y\,d\Pp\quad(A\in\mathcal G).

@@ -8,7 +8,7 @@
 \end{align*}
 からなる理論を考える．
 \solutionhead モデルは非空の半順序集合である．$\forall x\forall y(x\le y\lor y\le x)$ を加えると全順序集合の理論を得る．二元集合の等号関係は前者のモデルだが後者のモデルではない．\proofend
-\statement{命題}{（反例による帰結の特徴付け）}$T\models A$ と $T\cup\{\neg A\}$ が充足不能であることは同値である．また $T\cup\{A\}\models B$ と $T\models A\to B$ は同値である．
+\statement{命題}{（反例による帰結の特徴付け）}一階言語 $L$ の理論 $T$ と $L$ 文 $A,B$ について，$T\models A$ と $T\cup\{\neg A\}$ が充足不能であることは同値である．また $T\cup\{A\}\models B$ と $T\models A\to B$ は同値である．
 \proofhead 第一の両条件の否定は $T$ を満たすが $A$ を満たさない構造の存在である．第二では $T$ のモデルで $A$ が真，$B$ が偽となることが共通の反例条件である．\proofend
 \statement{定義}{（意味論的閉包）}$\operatorname{Cn}(T)=\{A:A\text{ は }L\text{ 文},\ T\models A\}$ と定める．
 \statement{命題}{（閉包の性質）}$T\subset\operatorname{Cn}(T)$，$T\subset S$ なら $\operatorname{Cn}(T)\subset\operatorname{Cn}(S)$，また $\operatorname{Cn}(\operatorname{Cn}(T))=\operatorname{Cn}(T)$．

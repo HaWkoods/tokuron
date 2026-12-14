@@ -1,18 +1,18 @@
 \lecture{条件付き期待値の演算と二乗誤差}
 この回では $\E[\cdot\mid\mathcal G]$ の等式・不等式を全て a.s. の意味で述べる．
-\statement{定理}{（線形性・単調性）}可積分な $X,Y$ と実数 $a,b$ に対して
+\statement{定理}{（線形性・単調性）}確率空間 $(\Omega,\F,\Pp)$ 上の可積分な実数値確率変数 $X,Y$（$\mathcal G\subset\F$ は部分 $\sigma$ 代数） と実数 $a,b$ に対して
 \[
  \E[aX+bY\mid\mathcal G]=a\E[X\mid\mathcal G]+b\E[Y\mid\mathcal G].
 \]
 $X\le Y$ a.s. なら $\E[X\mid\mathcal G]\le\E[Y\mid\mathcal G]$．従って $|\E[X\mid\mathcal G]|\le\E[|X|\mid\mathcal G]$ であり，$\E|\E[X\mid\mathcal G]|\le\E|X|$．
 \proofhead 線形結合は可積分かつ $\mathcal G$ 可測で，積分の線形性により定義式を満たす．非負変数の条件付き期待値は第6回の構成から非負なので $Y-X$ に適用する．$-|X|\le X\le|X|$ として絶対値評価を得て，$\Omega$ 上で積分すれば最後の式となる．\proofend
-\statement{定理}{（既知の因子の取り出し）}$H$ が $\mathcal G$ 可測で有界，$X$ が可積分なら
+\statement{定理}{（既知の因子の取り出し）}確率空間 $(\Omega,\F,\Pp)$ と部分 $\sigma$ 代数 $\mathcal G\subset\F$ に対し，実数値関数 $H$ が $\mathcal G$ 可測で有界，$X$ が可積分なら
 \[
  \E[HX\mid\mathcal G]=H\E[X\mid\mathcal G].
 \]
 $H$ が非有界でも $HX$ と $H\E[X\mid\mathcal G]$ が可積分なら同式が成り立つ．
 \proofhead $A\in\mathcal G$ に対して第6回の試験関数に $\ind_AH$ を取ると定義式を得る．非有界の場合は $H_n=H\ind_{\{|H|\le n\}}$ に適用し，両積の絶対値を優関数として優収束を使う．\proofend
-\statement{定理}{（塔の性質）}$\mathcal H\subset\mathcal G\subset\F$ なら
+\statement{定理}{（塔の性質）}確率空間 $(\Omega,\F,\Pp)$ 上の可積分な実数値確率変数 $X$ と部分 $\sigma$ 代数 $\mathcal H\subset\mathcal G\subset\F$ について
 \[
  \E[\E[X\mid\mathcal G]\mid\mathcal H]=\E[X\mid\mathcal H].
 \]

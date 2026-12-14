@@ -1,6 +1,6 @@
 \lecture{Gauss整数と二平方和}
 二平方和をGauss整数のノルムとして読むと，整数の表示問題が環の素因数分解に移る．第7回の平方剰余判定と環論のEuclid性を結び付ける．
-\statement{定義}{（Gauss整数）} $\Z[i]=\{a+bi:a,b\in\Z\}$ とし，ノルムを $N(a+bi)=a^2+b^2$ とする．共役を $\bar z=a-bi$ とすれば $N(z)=z\bar z$ であり $N(zw)=N(z)N(w)$ である．
+\statement{定義}{（Gauss整数）} $\Z[i]=\{a+bi:a,b\in\Z\}$ とし，ノルムを $N(a+bi)=a^2+b^2$ とする．$z=a+bi\in\Z[i]$ の共役を $\bar z=a-bi$ とすれば $N(z)=z\bar z$ であり $N(zw)=N(z)N(w)$ である．
 \statement{定理}{（Gauss整数のEuclid性）} $\Z[i]$ はノルムに関するEuclid整域であり，従ってPIDかつUFDである．単元は $\pm1,\pm i$ の4個である．
 \proofhead $\alpha,\beta\in\Z[i],\beta\ne0$ に対し $\alpha/\beta$ を複素数として考え，その実部・虚部に最も近い整数を選んで $q\in\Z[i]$ とする．ここでは複素数にも $N(z)=|z|^2$ と書く．$N(\alpha/\beta-q)\le(1/2)^2+(1/2)^2=1/2$ だから $r=\alpha-q\beta$ は $N(r)<N(\beta)$ を満たす．環論「Euclid整域はPID」「PIDはUFD」を適用する．単元はノルム1の元に限り，逆元は共役だから十分でもある．\proofend
 \statement{例題}{（Euclidの算法）} $\alpha=7+4i,\beta=3+i$ に対し $\alpha/\beta=(25+5i)/10=2.5+0.5i$ である．$q=3+i$ とすれば $\alpha-q\beta=-1-2i$ となりノルム5は10より小さい．丸め方には自由があるが最大公約元は単元倍を除いて一意である．

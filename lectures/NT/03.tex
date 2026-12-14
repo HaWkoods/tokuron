@@ -1,12 +1,12 @@
 \lecture{単元群とEulerの定理}
 合同式のうち逆元を持つ剰余類に着目すると有限群が得られる．群の位数と元の位数は，冪の計算と素数判定の双方に役立つ．
-\statement{定義}{（Euler関数）} $\varphi(n)=|(\Z/n\Z)^\times|$ とする．これは $1\le a\le n$ で $\gcd(a,n)=1$ となるものの個数であり，$\varphi(1)=1$ とする．
+\statement{定義}{（Euler関数）} 正整数 $n$ に対して $\varphi(n)=|(\Z/n\Z)^\times|$ とする．これは $1\le a\le n$ で $\gcd(a,n)=1$ となるものの個数であり，$\varphi(1)=1$ とする．
 \statement{命題}{（Euler関数の計算）} $n=\prod p^{e_p}$ に対して
 \[
  \varphi(n)=\prod_{p\mid n}p^{e_p-1}(p-1)=n\prod_{p\mid n}(1-1/p).
 \]
 \proofhead $p^e$ 個の剰余類のうち $p$ の倍数は $p^{e-1}$ 個で，残りは全て単元である．中国剰余定理による環同型は単元群の直積同型を誘導するので個数は積となる．\proofend
-\statement{定理}{（Eulerの定理とFermatの小定理）} $\gcd(a,n)=1$ なら $a^{\varphi(n)}\equiv1\pmod n$．素数 $p$ と任意の整数 $a$ について $a^p\equiv a\pmod p$．
+\statement{定理}{（Eulerの定理とFermatの小定理）} 整数 $a$ と正整数 $n$ に対し，$\gcd(a,n)=1$ なら $a^{\varphi(n)}\equiv1\pmod n$．素数 $p$ と任意の整数 $a$ について $a^p\equiv a\pmod p$．
 \proofhead 群論「Lagrangeの定理」を有限群 $(\Z/n\Z)^\times$ に適用する．$n=p$ なら $\varphi(p)=p-1$ であり $p\nmid a$ の場合は $a$ を掛ける．$p\mid a$ なら両辺は0である．\proofend
 \statement{例題}{（巨大な冪の剰余）} $7^{222}$ を法100で求める．$\varphi(100)=40$ より指数を22に減らせる．$7^2=49$，$7^4\equiv1\pmod{100}$ なので $7^{222}\equiv49\pmod{100}$ である．群の位数よりも実際の元の位数の方が小さくなることがある．
 \statement{定義}{（乗法位数と指数）} $n\ge2,\ \gcd(a,n)=1$ のとき $\ord_n(a)=\min\{d\ge1:a^d\equiv1\pmod n\}$ とする．単元群全体の指数 $\lambda(n)$ は各元の位数の最小公倍数である．

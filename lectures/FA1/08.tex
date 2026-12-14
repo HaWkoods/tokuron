@@ -5,11 +5,11 @@
 \proofhead $d=\dist(x,C)$ とし $\norm{x-y_n}\to d$ となる列 $y_n\in C$ を取る．平行四辺形法則を $x-y_n,x-y_m$ に適用して
 \[\norm{y_n-y_m}^2=2\norm{x-y_n}^2+2\norm{x-y_m}^2-4\norm{x-(y_n+y_m)/2}^2\]
 を得る．中点は $C$ に属するから最後のノルムは $d$ 以上である．従って $0\le\norm{y_n-y_m}^2\le 2\norm{x-y_n}^2+2\norm{x-y_m}^2-4d^2\to0$ であり，$(y_n)$ はCauchy列である．完備性と閉性により $y_n\to y\in C$，ノルムの連続性から $\norm{x-y}=d$．二つの最小点に同じ等式を適用すると差のノルム平方は0以下となるので一意である．\proofend
-\statement{命題}{（最小点の特徴づけ）} $y=P_Cx$ である必要十分条件は $y\in C$ かつ任意の $z\in C$ に対し $\operatorname{Re}\ip{x-y}{z-y}\le0$ となることである．
+\statement{命題}{（最小点の特徴づけ）} Hilbert空間 $H$ の非空閉凸集合 $C$ と $x,y\in H$ に対し，$y=P_Cx$ である必要十分条件は $y\in C$ かつ任意の $z\in C$ に対し $\operatorname{Re}\ip{x-y}{z-y}\le0$ となることである．
 \proofhead $y+t(z-y)\in C$ ($0<t\le1$) なので最小性から
 \[0\le -2t\operatorname{Re}\ip{x-y}{z-y}+t^2\norm{z-y}^2.\]
 $t$ で割って $t\downarrow0$ とする．逆に $\operatorname{Re}\ip{x-y}{z-y}\le0$ なら，平方ノルムの展開において $t=1$ として $\norm{x-z}^2-\norm{x-y}^2\ge\norm{z-y}^2\ge0$ を得る．なおこの特徴づけの証明そのものには完備性は不要である．\proofend
-\statement{系}{（射影の非拡大性）} $\norm{P_Cx-P_Cw}\le\norm{x-w}$ である．
+\statement{系}{（射影の非拡大性）} Hilbert空間 $H$ の非空閉凸集合 $C$ と任意の $x,w\in H$ に対し，$\norm{P_Cx-P_Cw}\le\norm{x-w}$ である．
 \proofhead $y=P_Cx,v=P_Cw$ とし特徴づけでそれぞれ $z=v,y$ を選ぶ．二式を足して $\norm{y-v}^2\le\operatorname{Re}\ip{x-w}{y-v}$ を得る．Cauchy--Schwarzにより結論を得る．\proofend
 \statement{定理}{（直交分解）} 閉部分空間 $M\subset H$ に対して $H=M\oplus M^\perp$ であり，$P_M$ は線形で $P_M^2=P_M$，$\ker P_M=M^\perp$，$\norm{P_Mx}\le\norm x$ である．$P_Mx=y$ は $y\in M$ かつ $x-y\in M^\perp$ によって特徴づけられる．
 \proofhead $M$ は閉凸集合である．最小点の条件で $z=y+tm$ ($m\in M,t\in\K$) とすれば，$t=\pm1$ および複素の場合 $t=\pm i$ を用いることにより $\ip{x-y}{m}=0$ を得る．逆は最小点の特徴づけによる．$M\cap M^\perp=\{0\}$ なので分解は一意である．二つの直交分解を加え，スカラー倍を取ってもそれぞれの部分空間に属するから射影は線形である．$P_M$ は $M$ 上恒等なので冪等であり，零となるのは $x\in M^\perp$ のときに限る．ノルム評価は直交分解のPythagorasの等式（または非拡大性）による．\proofend

@@ -1,6 +1,6 @@
 \lecture{\texorpdfstring{$L^p$}{Lp} の完備性と近似}
 点ごとの収束がなくてもノルムCauchy列は極限を持つ．その証明では差の絶対値の級数から一つの支配関数を構成する．
-\statement{定理}{（Riesz--Fischerの定理）} 任意の測度空間について $L^p(\mu)$ ($1\le p\le\infty$) はBanach空間である．
+\statement{定理}{（Riesz--Fischerの定理）} 任意の測度空間 $(S,\mathcal A,\mu)$ について $L^p(\mu)$ ($1\le p\le\infty$) はBanach空間である．
 \proofhead まず $p<\infty$ とする．第2回の絶対収束級数による判定を用い，$f_n\in L^p$，$\sum\norm{f_n}_p<\infty$ とする．可測な代表元を選び $g_N=\sum_{n=1}^N|f_n|$ と置けばMinkowskiの不等式により $\norm{g_N}_p\le A=\sum\norm{f_n}_p$ である．$g_N$ は単調に増加するから解析学 II「単調収束定理」により $g=\lim g_N$ は $\int g^p\le A^p$ を満たし，有限a.e. である．その集合上で $f=\sum f_n$ と定義し，例外の可測零集合上で零とする．$|f|\le g$ a.e. なので $f\in L^p$．また
 \[\left|f-\sum_{n=1}^Nf_n\right|^p\le g^p\quad\text{a.e.}\]
 であり左辺は零に収束するので優収束定理によりノルム収束する．$p=\infty$ の場合，各 $n$ の零集合を除けば $|f_n|\le\norm{f_n}_\infty$ であり，可算和を除いた集合上で級数は一様絶対収束する．その和は可測かつ本質的に有界で，剰余ノルムは $\sum_{n>N}\norm{f_n}_\infty$ 以下である．従っていずれも完備性の判定を満たす．\proofend

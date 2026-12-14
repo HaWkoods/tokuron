@@ -1,9 +1,9 @@
 \lecture{平方剰余とLegendre記号}
 ここから奇素数 $p$ を固定する．二次合同式は一次合同式と異なり単なる逆元の計算では解けない．
-\statement{定義}{（平方剰余とLegendre記号）} $\leg ap$ は $p\mid a$ のとき0，$p\nmid a$ かつ $x^2\equiv a\pmod p$ が可解のとき1，それ以外は $-1$ とする．
-\statement{命題}{（平方類）} $\Fp^\times$ の平方全体は指数2の部分群である．従って非零平方剰余と非剰余はそれぞれ $(p-1)/2$ 個であり，Legendre記号は $\leg{ab}p=\leg ap\leg bp$ を満たす．
+\statement{定義}{（平方剰余とLegendre記号）} 奇素数 $p$ と整数 $a$ に対し，$\leg ap$ は $p\mid a$ のとき0，$p\nmid a$ かつ $x^2\equiv a\pmod p$ が可解のとき1，それ以外は $-1$ とする．
+\statement{命題}{（平方類）} 奇素数 $p$ に対し，$\Fp^\times$ の平方全体は指数2の部分群である．従って非零平方剰余と非剰余はそれぞれ $(p-1)/2$ 個であり，Legendre記号は $\leg{ab}p=\leg ap\leg bp$ を満たす．
 \proofhead 平方写像は乗法群の準同型であり，核は $\{1,-1\}$ である．準同型定理で像の指数が2となる．商群を $\{1,-1\}$ に同一視すれば記号の乗法性を得る．零がある場合も定義により成立する．\proofend
-\statement{定理}{（Eulerの規準）} 任意の整数 $a$ について
+\statement{定理}{（Eulerの規準）} 奇素数 $p$ と任意の整数 $a$ について
 \[
  \leg ap\equiv a^{(p-1)/2}\pmod p.
 \]
