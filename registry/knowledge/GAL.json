@@ -13,11 +13,11 @@
     },
     {
       "path": "lectures/GAL/02.tex",
-      "blob_sha": "f5a152813dc4fb1f9ccffe00580edf6a0c976b8c"
+      "blob_sha": "55c6ed845ba89474e4c03e3342b91a65148d8c78"
     },
     {
       "path": "lectures/GAL/03.tex",
-      "blob_sha": "a93c78579019de4788a082092a5bfb5c4cb6f535"
+      "blob_sha": "1a94bad47020356091cbaf1857aff1977aa47465"
     },
     {
       "path": "lectures/GAL/04.tex",
@@ -135,7 +135,7 @@
       "number": 2,
       "title": "代数元と最小多項式",
       "source_path": "lectures/GAL/02.tex",
-      "source_blob_sha": "f5a152813dc4fb1f9ccffe00580edf6a0c976b8c",
+      "source_blob_sha": "55c6ed845ba89474e4c03e3342b91a65148d8c78",
       "first_line": 1,
       "knowledge_ids": [
         "GAL-D-2.1",
@@ -169,7 +169,7 @@
       "number": 3,
       "title": "根の添加と分解体",
       "source_path": "lectures/GAL/03.tex",
-      "source_blob_sha": "a93c78579019de4788a082092a5bfb5c4cb6f535",
+      "source_blob_sha": "1a94bad47020356091cbaf1857aff1977aa47465",
       "first_line": 1,
       "knowledge_ids": [
         "GAL-T-3.1",
@@ -856,7 +856,7 @@
       "source_path": "lectures/GAL/02.tex",
       "start_line": 3,
       "end_line": 3,
-      "source_blob_sha": "f5a152813dc4fb1f9ccffe00580edf6a0c976b8c",
+      "source_blob_sha": "55c6ed845ba89474e4c03e3342b91a65148d8c78",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -868,13 +868,13 @@
       "number": "2.2",
       "kind": "定理",
       "title": "最小多項式",
-      "full_tex": "\\statement{定理}{（最小多項式）} 体拡大 $L/K$ の $K$ 上代数的な元 $a\\in L$ に対し，$a$ で消える多項式のイデアルは一意なモニック既約多項式 $m_{a,K}$ で生成される．さらに\n\\[K[a]=K(a)\\simeq K[X]/(m_{a,K}),\\qquad [K(a):K]=\\deg m_{a,K}.\\]\n\\proofhead 評価準同型 $f\\mapsto f(a)$ の核は非零イデアルであり，環論「体上の多項式環」から単項である．モニック生成元 $m$ が二つの正次数多項式の積なら，一方が $a$ で消え最小次数性に反する．よって既約である．環論「剰余環による判定」により $(m)$ は極大イデアルであり，像 $K[a]$ は体である．除法により剰余類は次数 $\\deg m$ 未満の多項式で一意に表される．従って $1,a,\\ldots,a^{d-1}$ が基底となる．\\proofend",
-      "statement_tex": "\\statement{定理}{（最小多項式）} 体拡大 $L/K$ の $K$ 上代数的な元 $a\\in L$ に対し，$a$ で消える多項式のイデアルは一意なモニック既約多項式 $m_{a,K}$ で生成される．さらに\n\\[K[a]=K(a)\\simeq K[X]/(m_{a,K}),\\qquad [K(a):K]=\\deg m_{a,K}.\\]",
+      "full_tex": "\\statement{定理}{（最小多項式）} 体拡大 $L/K$ の $K$ 上代数的な元 $a\\in L$ に対し，$a$ で消える多項式からなる $K[X]$ のイデアルは一意なモニック既約多項式 $m_{a,K}$ で生成される．さらに\n\\[K[a]=K(a)\\simeq K[X]/(m_{a,K}),\\qquad [K(a):K]=\\deg m_{a,K}.\\]\n\\proofhead 評価準同型 $K[X]\\to L,\\ f\\mapsto f(a)$ の核は非零イデアルであり，環論「体上の多項式環」から単項である．モニック生成元 $m$ が二つの正次数多項式の積なら，一方が $a$ で消え最小次数性に反する．よって既約である．環論「剰余環による判定」により $(m)$ は極大イデアルであり，像 $K[a]$ は体である．除法により剰余類は次数 $\\deg m$ 未満の多項式で一意に表される．従って $d=\\deg m$ とすると $1,a,\\ldots,a^{d-1}$ が $K[a]$ の $K$ 上の基底となる．\\proofend",
+      "statement_tex": "\\statement{定理}{（最小多項式）} 体拡大 $L/K$ の $K$ 上代数的な元 $a\\in L$ に対し，$a$ で消える多項式からなる $K[X]$ のイデアルは一意なモニック既約多項式 $m_{a,K}$ で生成される．さらに\n\\[K[a]=K(a)\\simeq K[X]/(m_{a,K}),\\qquad [K(a):K]=\\deg m_{a,K}.\\]",
       "proof_or_solution_present": true,
       "source_path": "lectures/GAL/02.tex",
       "start_line": 4,
       "end_line": 6,
-      "source_blob_sha": "f5a152813dc4fb1f9ccffe00580edf6a0c976b8c",
+      "source_blob_sha": "55c6ed845ba89474e4c03e3342b91a65148d8c78",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -886,13 +886,13 @@
       "number": "2.3",
       "kind": "命題",
       "title": "単拡大の判定",
-      "full_tex": "\\statement{命題}{（単拡大の判定）} 体拡大 $L/K$ と $a\\in L$ に対し，$a$ が $K$ 上代数的であること，$K[a]$ が有限次元であること，$K(a)/K$ が有限であることは同値である．また $a$ が超越的なら $K[a]\\simeq K[X]$，$K(a)\\simeq K(X)$ である．\n\\proofhead 前定理と，有限次元なら十分多くの $1,a,a^2,\\ldots$ が線形従属となることによる．超越的なら評価写像は単射であるので商体にも延長できる．\\proofend",
-      "statement_tex": "\\statement{命題}{（単拡大の判定）} 体拡大 $L/K$ と $a\\in L$ に対し，$a$ が $K$ 上代数的であること，$K[a]$ が有限次元であること，$K(a)/K$ が有限であることは同値である．また $a$ が超越的なら $K[a]\\simeq K[X]$，$K(a)\\simeq K(X)$ である．",
+      "full_tex": "\\statement{命題}{（単拡大の判定）} 体拡大 $L/K$ と $a\\in L$ に対し，$a$ が $K$ 上代数的であること，$K[a]$ が $K$ 上有限次元であること，$K(a)/K$ が有限であることは同値である．また $a$ が超越的なら $K[a]\\simeq K[X]$，$K(a)\\simeq K(X)$ である．\n\\proofhead 前定理と，有限次元なら十分多くの $1,a,a^2,\\ldots$ が線形従属となることによる．超越的なら評価写像は単射であるので商体にも延長できる．\\proofend",
+      "statement_tex": "\\statement{命題}{（単拡大の判定）} 体拡大 $L/K$ と $a\\in L$ に対し，$a$ が $K$ 上代数的であること，$K[a]$ が $K$ 上有限次元であること，$K(a)/K$ が有限であることは同値である．また $a$ が超越的なら $K[a]\\simeq K[X]$，$K(a)\\simeq K(X)$ である．",
       "proof_or_solution_present": true,
       "source_path": "lectures/GAL/02.tex",
       "start_line": 7,
       "end_line": 8,
-      "source_blob_sha": "f5a152813dc4fb1f9ccffe00580edf6a0c976b8c",
+      "source_blob_sha": "55c6ed845ba89474e4c03e3342b91a65148d8c78",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -904,13 +904,13 @@
       "number": "2.4",
       "kind": "例題",
       "title": "三次単拡大の演算",
-      "full_tex": "\\statement{例題}{（三次単拡大の演算）} $a^3=2$ とする．$X^3-2$ は環論「Eisensteinの判定法」により既約である．従って $\\Q(a)$ の基底は $1,a,a^2$．例えば\n\\[(a-1)(a^2+a+1)=a^3-1=1\\]\nなので $(a-1)^{-1}=a^2+a+1$．一般の非零 $g(a)$ の逆元は $\\gcd(g,m)=1$ と環論「多項式のBézout等式」から求められる．",
-      "statement_tex": "\\statement{例題}{（三次単拡大の演算）} $a^3=2$ とする．$X^3-2$ は環論「Eisensteinの判定法」により既約である．従って $\\Q(a)$ の基底は $1,a,a^2$．例えば\n\\[(a-1)(a^2+a+1)=a^3-1=1\\]\nなので $(a-1)^{-1}=a^2+a+1$．一般の非零 $g(a)$ の逆元は $\\gcd(g,m)=1$ と環論「多項式のBézout等式」から求められる．",
+      "full_tex": "\\statement{例題}{（三次単拡大の演算）} $a\\in\\C$ が $a^3=2$ を満たすとする．$X^3-2$ は環論「Eisensteinの判定法」により既約である．従って $\\Q(a)$ の基底は $1,a,a^2$．例えば\n\\[(a-1)(a^2+a+1)=a^3-1=1\\]\nなので $(a-1)^{-1}=a^2+a+1$．一般に $g\\in\\Q[X]$ と $m=X^3-2$ に対し，非零元 $g(a)$ の逆元は $\\gcd(g,m)=1$ と環論「多項式のBézout等式」から求められる．",
+      "statement_tex": "\\statement{例題}{（三次単拡大の演算）} $a\\in\\C$ が $a^3=2$ を満たすとする．$X^3-2$ は環論「Eisensteinの判定法」により既約である．従って $\\Q(a)$ の基底は $1,a,a^2$．例えば\n\\[(a-1)(a^2+a+1)=a^3-1=1\\]\nなので $(a-1)^{-1}=a^2+a+1$．一般に $g\\in\\Q[X]$ と $m=X^3-2$ に対し，非零元 $g(a)$ の逆元は $\\gcd(g,m)=1$ と環論「多項式のBézout等式」から求められる．",
       "proof_or_solution_present": false,
       "source_path": "lectures/GAL/02.tex",
       "start_line": 9,
       "end_line": 11,
-      "source_blob_sha": "f5a152813dc4fb1f9ccffe00580edf6a0c976b8c",
+      "source_blob_sha": "55c6ed845ba89474e4c03e3342b91a65148d8c78",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -928,7 +928,7 @@
       "source_path": "lectures/GAL/02.tex",
       "start_line": 12,
       "end_line": 12,
-      "source_blob_sha": "f5a152813dc4fb1f9ccffe00580edf6a0c976b8c",
+      "source_blob_sha": "55c6ed845ba89474e4c03e3342b91a65148d8c78",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -940,13 +940,13 @@
       "number": "2.6",
       "kind": "定理",
       "title": "代数元の集合",
-      "full_tex": "\\statement{定理}{（代数元の集合）} $L/K$ の中で $K$ 上代数的な元の集合は部分体である．\n\\proofhead 代数元 $a,b$ を取る．$b$ は $K(a)$ 上も代数的であるから $K(a,b)/K(a)$ は有限であり，次数の乗法性から $K(a,b)/K$ は有限．有限拡大の各元 $c$ について $1,c,c^2,\\ldots$ は一次従属なので $c$ は代数的である．従って $a\\pm b,ab$ と，$a\\ne0$ の場合 $a^{-1}$ は代数的である．$K$ 自体の元も代数的である．\\proofend",
-      "statement_tex": "\\statement{定理}{（代数元の集合）} $L/K$ の中で $K$ 上代数的な元の集合は部分体である．",
+      "full_tex": "\\statement{定理}{（代数元の集合）} $L/K$ の中で $K$ 上代数的な元の集合は $L$ の部分体である．\n\\proofhead $K$ 上代数的な元 $a,b\\in L$ を取る．$b$ は $K(a)$ 上も代数的であるから $K(a,b)/K(a)$ は有限であり，次数の乗法性から $K(a,b)/K$ は有限．有限拡大 $K(a,b)/K$ の各元 $c\\in K(a,b)$ について $1,c,c^2,\\ldots$ は一次従属なので $c$ は代数的である．従って $a\\pm b,ab$ と，$a\\ne0$ の場合 $a^{-1}$ は代数的である．$K$ 自体の元も代数的である．\\proofend",
+      "statement_tex": "\\statement{定理}{（代数元の集合）} $L/K$ の中で $K$ 上代数的な元の集合は $L$ の部分体である．",
       "proof_or_solution_present": true,
       "source_path": "lectures/GAL/02.tex",
       "start_line": 13,
       "end_line": 14,
-      "source_blob_sha": "f5a152813dc4fb1f9ccffe00580edf6a0c976b8c",
+      "source_blob_sha": "55c6ed845ba89474e4c03e3342b91a65148d8c78",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -958,13 +958,13 @@
       "number": "2.7",
       "kind": "定理",
       "title": "代数性の推移性",
-      "full_tex": "\\statement{定理}{（代数性の推移性）} $K\\subset E\\subset L$ において $E/K,L/E$ が代数拡大なら $L/K$ も代数拡大である．\n\\proofhead $a\\in L$ の満たす非零多項式の係数を $b_0,\\ldots,b_d\\in E$ とする．$E_0=K(b_0,\\ldots,b_d)$ は有限回の有限単拡大である．$a$ は $E_0$ 上代数的なので $E_0(a)/E_0$ は有限．従って $E_0(a)/K$ は有限で $a$ は $K$ 上代数的である．$E$ 全体が有限である必要はない．\\proofend",
-      "statement_tex": "\\statement{定理}{（代数性の推移性）} $K\\subset E\\subset L$ において $E/K,L/E$ が代数拡大なら $L/K$ も代数拡大である．",
+      "full_tex": "\\statement{定理}{（代数性の推移性）} 体の包含 $K\\subset E\\subset L$ において $E/K,L/E$ が代数拡大なら $L/K$ も代数拡大である．\n\\proofhead 任意の $a\\in L$ の満たす非零多項式 $f\\in E[X]$の係数を $b_0,\\ldots,b_d\\in E$ とする．$E_0=K(b_0,\\ldots,b_d)$ は有限回の有限単拡大である．$a$ は $E_0$ 上代数的なので $E_0(a)/E_0$ は有限．従って $E_0(a)/K$ は有限で $a$ は $K$ 上代数的である．$E$ 全体が有限である必要はない．\\proofend",
+      "statement_tex": "\\statement{定理}{（代数性の推移性）} 体の包含 $K\\subset E\\subset L$ において $E/K,L/E$ が代数拡大なら $L/K$ も代数拡大である．",
       "proof_or_solution_present": true,
       "source_path": "lectures/GAL/02.tex",
       "start_line": 15,
       "end_line": 16,
-      "source_blob_sha": "f5a152813dc4fb1f9ccffe00580edf6a0c976b8c",
+      "source_blob_sha": "55c6ed845ba89474e4c03e3342b91a65148d8c78",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -982,7 +982,7 @@
       "source_path": "lectures/GAL/02.tex",
       "start_line": 17,
       "end_line": 17,
-      "source_blob_sha": "f5a152813dc4fb1f9ccffe00580edf6a0c976b8c",
+      "source_blob_sha": "55c6ed845ba89474e4c03e3342b91a65148d8c78",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -994,13 +994,13 @@
       "number": "2.9",
       "kind": "例題",
       "title": "二重二次拡大",
-      "full_tex": "\\statement{例題}{（二重二次拡大）} $\\sqrt3\\notin\\Q(\\sqrt2)$ を示す．仮に $\\sqrt3=a+b\\sqrt2$ ($a,b\\in\\Q$) とおくと，平方して $2ab=0$，$a^2+2b^2=3$．$a=0$ 又は $b=0$ のいずれも素因数分解に反する．従って $[\\Q(\\sqrt2,\\sqrt3):\\Q]=4$．第1回の $\\alpha$ は $\\alpha^2=5+2\\sqrt6$ より $X^4-10X^2+1$ の根である．次数4からこれが最小多項式となる．",
-      "statement_tex": "\\statement{例題}{（二重二次拡大）} $\\sqrt3\\notin\\Q(\\sqrt2)$ を示す．仮に $\\sqrt3=a+b\\sqrt2$ ($a,b\\in\\Q$) とおくと，平方して $2ab=0$，$a^2+2b^2=3$．$a=0$ 又は $b=0$ のいずれも素因数分解に反する．従って $[\\Q(\\sqrt2,\\sqrt3):\\Q]=4$．第1回の $\\alpha$ は $\\alpha^2=5+2\\sqrt6$ より $X^4-10X^2+1$ の根である．次数4からこれが最小多項式となる．",
+      "full_tex": "\\statement{例題}{（二重二次拡大）} $\\sqrt3\\notin\\Q(\\sqrt2)$ を示す．仮に $\\sqrt3=a+b\\sqrt2$ ($a,b\\in\\Q$) とおくと，平方して $2ab=0$，$a^2+2b^2=3$．$a=0$ 又は $b=0$ のいずれも素因数分解に反する．従って $[\\Q(\\sqrt2,\\sqrt3):\\Q]=4$．第1回の $\\alpha=\\sqrt2+\\sqrt3$ は $\\alpha^2=5+2\\sqrt6$ より $X^4-10X^2+1$ の根である．次数4からこれが最小多項式となる．",
+      "statement_tex": "\\statement{例題}{（二重二次拡大）} $\\sqrt3\\notin\\Q(\\sqrt2)$ を示す．仮に $\\sqrt3=a+b\\sqrt2$ ($a,b\\in\\Q$) とおくと，平方して $2ab=0$，$a^2+2b^2=3$．$a=0$ 又は $b=0$ のいずれも素因数分解に反する．従って $[\\Q(\\sqrt2,\\sqrt3):\\Q]=4$．第1回の $\\alpha=\\sqrt2+\\sqrt3$ は $\\alpha^2=5+2\\sqrt6$ より $X^4-10X^2+1$ の根である．次数4からこれが最小多項式となる．",
       "proof_or_solution_present": false,
       "source_path": "lectures/GAL/02.tex",
       "start_line": 18,
       "end_line": 18,
-      "source_blob_sha": "f5a152813dc4fb1f9ccffe00580edf6a0c976b8c",
+      "source_blob_sha": "55c6ed845ba89474e4c03e3342b91a65148d8c78",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -1012,13 +1012,13 @@
       "number": "2.10",
       "kind": "例題",
       "title": "線形写像としての最小多項式",
-      "full_tex": "\\statement{例題}{（線形写像としての最小多項式）} $a$ が有限拡大 $L/K$ の元なら $M_a:L\\to L$，$x\\mapsto ax$ は $K$ 線形である．$f(M_a)=M_{f(a)}$ であり，$M_{f(a)}=0$ と $f(a)=0$ は $1$ で評価して同値となる．従って線形代数学 II の作用素の最小多項式は $m_{a,K}$ と一致する．これは体論を線形代数学の言葉で扱う方法である．",
-      "statement_tex": "\\statement{例題}{（線形写像としての最小多項式）} $a$ が有限拡大 $L/K$ の元なら $M_a:L\\to L$，$x\\mapsto ax$ は $K$ 線形である．$f(M_a)=M_{f(a)}$ であり，$M_{f(a)}=0$ と $f(a)=0$ は $1$ で評価して同値となる．従って線形代数学 II の作用素の最小多項式は $m_{a,K}$ と一致する．これは体論を線形代数学の言葉で扱う方法である．",
+      "full_tex": "\\statement{例題}{（線形写像としての最小多項式）} $a$ が有限拡大 $L/K$ の元なら $M_a:L\\to L$，$x\\mapsto ax$ は $K$ 線形である．任意の $f\\in K[X]$ に対し $f(M_a)=M_{f(a)}$ であり，$M_{f(a)}=0$ と $f(a)=0$ は $1_L$ で評価して同値となる．従って線形代数学 II の作用素の最小多項式は $m_{a,K}$ と一致する．これは体論を線形代数学の言葉で扱う方法である．",
+      "statement_tex": "\\statement{例題}{（線形写像としての最小多項式）} $a$ が有限拡大 $L/K$ の元なら $M_a:L\\to L$，$x\\mapsto ax$ は $K$ 線形である．任意の $f\\in K[X]$ に対し $f(M_a)=M_{f(a)}$ であり，$M_{f(a)}=0$ と $f(a)=0$ は $1_L$ で評価して同値となる．従って線形代数学 II の作用素の最小多項式は $m_{a,K}$ と一致する．これは体論を線形代数学の言葉で扱う方法である．",
       "proof_or_solution_present": false,
       "source_path": "lectures/GAL/02.tex",
       "start_line": 19,
       "end_line": 19,
-      "source_blob_sha": "f5a152813dc4fb1f9ccffe00580edf6a0c976b8c",
+      "source_blob_sha": "55c6ed845ba89474e4c03e3342b91a65148d8c78",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -1030,13 +1030,13 @@
       "number": "2.11",
       "kind": "命題",
       "title": "二次拡大の一致条件",
-      "full_tex": "\\statement{命題}{（二次拡大の一致条件）} $K$ の標数が2でなく，$a,b\\in K^\\times$ がともに平方でないとする．同じ拡大体内で平方根を選ぶとき $K(\\sqrt a)=K(\\sqrt b)$ となる必要十分条件は $a/b\\in(K^\\times)^2$ である．\n\\proofhead 等しいなら $\\sqrt a=u+v\\sqrt b$ ($u,v\\in K$) と表示できる．平方して $a=u^2+v^2b+2uv\\sqrt b$ である．基底の独立性から $2uv=0$．$v=0$ なら $a$ が平方となり矛盾するため $u=0$．従って $a/b=v^2$．逆に $a/b=v^2$ なら $\\sqrt a=\\pm v\\sqrt b$ であるから両体は等しい．\\proofend",
-      "statement_tex": "\\statement{命題}{（二次拡大の一致条件）} $K$ の標数が2でなく，$a,b\\in K^\\times$ がともに平方でないとする．同じ拡大体内で平方根を選ぶとき $K(\\sqrt a)=K(\\sqrt b)$ となる必要十分条件は $a/b\\in(K^\\times)^2$ である．",
+      "full_tex": "\\statement{命題}{（二次拡大の一致条件）} 体 $K$ の標数が2でなく，$a,b\\in K^\\times$ がともに平方でないとする．同じ拡大体内で平方根を選ぶとき $K(\\sqrt a)=K(\\sqrt b)$ となる必要十分条件は $a/b\\in(K^\\times)^2$ である．\n\\proofhead 等しいなら $\\sqrt a=u+v\\sqrt b$ ($u,v\\in K$) と表示できる．平方して $a=u^2+v^2b+2uv\\sqrt b$ である．基底の独立性から $2uv=0$．$v=0$ なら $a$ が平方となり矛盾するため $u=0$．従って $a/b=v^2$．逆に $a/b=v^2$ なら $\\sqrt a=\\pm v\\sqrt b$ であるから両体は等しい．\\proofend",
+      "statement_tex": "\\statement{命題}{（二次拡大の一致条件）} 体 $K$ の標数が2でなく，$a,b\\in K^\\times$ がともに平方でないとする．同じ拡大体内で平方根を選ぶとき $K(\\sqrt a)=K(\\sqrt b)$ となる必要十分条件は $a/b\\in(K^\\times)^2$ である．",
       "proof_or_solution_present": true,
       "source_path": "lectures/GAL/02.tex",
       "start_line": 20,
       "end_line": 21,
-      "source_blob_sha": "f5a152813dc4fb1f9ccffe00580edf6a0c976b8c",
+      "source_blob_sha": "55c6ed845ba89474e4c03e3342b91a65148d8c78",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -1048,13 +1048,13 @@
       "number": "2.12",
       "kind": "例題",
       "title": "三つの二次元方向",
-      "full_tex": "\\statement{例題}{（三つの二次元方向）} $a,b,ab$ がどれも $K$ で平方でないとする（標数は2でない）．上の命題より $K(\\sqrt a)$ と $K(\\sqrt b)$ は異なり，合成体の基底は $1,\\sqrt a,\\sqrt b,\\sqrt a\\sqrt b$ である（以下 $\\sqrt{ab}=\\sqrt a\\sqrt b$ と選ぶ）．$u=\\sqrt a+\\sqrt b$ とおけば $u(\\sqrt a-\\sqrt b)=a-b$ である．$a\\ne b$ なので $u\\ne0$，従って $\\sqrt a=(u+(a-b)/u)/2$，$\\sqrt b=(u-(a-b)/u)/2$．よって $u$ は原始元である．その最小多項式は\n\\[X^4-2(a+b)X^2+(a-b)^2\\]\nとなる．実際 $u^2-a-b=2\\sqrt{ab}$ を平方して得る多項式はモニックであり，$u$ の次数は4である．",
-      "statement_tex": "\\statement{例題}{（三つの二次元方向）} $a,b,ab$ がどれも $K$ で平方でないとする（標数は2でない）．上の命題より $K(\\sqrt a)$ と $K(\\sqrt b)$ は異なり，合成体の基底は $1,\\sqrt a,\\sqrt b,\\sqrt a\\sqrt b$ である（以下 $\\sqrt{ab}=\\sqrt a\\sqrt b$ と選ぶ）．$u=\\sqrt a+\\sqrt b$ とおけば $u(\\sqrt a-\\sqrt b)=a-b$ である．$a\\ne b$ なので $u\\ne0$，従って $\\sqrt a=(u+(a-b)/u)/2$，$\\sqrt b=(u-(a-b)/u)/2$．よって $u$ は原始元である．その最小多項式は\n\\[X^4-2(a+b)X^2+(a-b)^2\\]\nとなる．実際 $u^2-a-b=2\\sqrt{ab}$ を平方して得る多項式はモニックであり，$u$ の次数は4である．",
+      "full_tex": "\\statement{例題}{（三つの二次元方向）} 標数が2でない体 $K$ の元 $a,b\\in K$ について，$a,b,ab$ がどれも $K$ で平方でないとする．共通の拡大体内で平方根を選ぶ．上の命題より $K(\\sqrt a)$ と $K(\\sqrt b)$ は異なり，合成体の基底は $1,\\sqrt a,\\sqrt b,\\sqrt a\\sqrt b$ である（以下 $\\sqrt{ab}=\\sqrt a\\sqrt b$ と選ぶ）．$u=\\sqrt a+\\sqrt b$ とおけば $u(\\sqrt a-\\sqrt b)=a-b$ である．$a\\ne b$ なので $u\\ne0$，従って $\\sqrt a=(u+(a-b)/u)/2$，$\\sqrt b=(u-(a-b)/u)/2$．よって $u$ は原始元である．その最小多項式は\n\\[X^4-2(a+b)X^2+(a-b)^2\\]\nとなる．実際 $u^2-a-b=2\\sqrt{ab}$ を平方して得る多項式はモニックであり，$u$ の次数は4である．",
+      "statement_tex": "\\statement{例題}{（三つの二次元方向）} 標数が2でない体 $K$ の元 $a,b\\in K$ について，$a,b,ab$ がどれも $K$ で平方でないとする．共通の拡大体内で平方根を選ぶ．上の命題より $K(\\sqrt a)$ と $K(\\sqrt b)$ は異なり，合成体の基底は $1,\\sqrt a,\\sqrt b,\\sqrt a\\sqrt b$ である（以下 $\\sqrt{ab}=\\sqrt a\\sqrt b$ と選ぶ）．$u=\\sqrt a+\\sqrt b$ とおけば $u(\\sqrt a-\\sqrt b)=a-b$ である．$a\\ne b$ なので $u\\ne0$，従って $\\sqrt a=(u+(a-b)/u)/2$，$\\sqrt b=(u-(a-b)/u)/2$．よって $u$ は原始元である．その最小多項式は\n\\[X^4-2(a+b)X^2+(a-b)^2\\]\nとなる．実際 $u^2-a-b=2\\sqrt{ab}$ を平方して得る多項式はモニックであり，$u$ の次数は4である．",
       "proof_or_solution_present": false,
       "source_path": "lectures/GAL/02.tex",
       "start_line": 22,
       "end_line": 24,
-      "source_blob_sha": "f5a152813dc4fb1f9ccffe00580edf6a0c976b8c",
+      "source_blob_sha": "55c6ed845ba89474e4c03e3342b91a65148d8c78",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -1066,13 +1066,13 @@
       "number": "2.13",
       "kind": "命題",
       "title": "代数的数の和の次数",
-      "full_tex": "\\statement{命題}{（代数的数の和の次数）} $a,b$ が $K$ 上代数的であれば $a+b,ab$ の次数は $[K(a):K][K(b):K]$ 以下である．\n\\proofhead $K(a+b),K(ab)$ はともに合成体 $K(a,b)$ の中間体である．第1回の合成体の上界と乗法性を用いればよい．個々の次数だけから和や積の次数が確定するとは限らない．例えば $a=b$ なら $a+b$ の次数は $[K(a):K]$ 以下であり，$b=-a$ なら $a+b$ の次数は1になる．\\proofend",
-      "statement_tex": "\\statement{命題}{（代数的数の和の次数）} $a,b$ が $K$ 上代数的であれば $a+b,ab$ の次数は $[K(a):K][K(b):K]$ 以下である．",
+      "full_tex": "\\statement{命題}{（代数的数の和の次数）} 体拡大 $L/K$ の元 $a,b\\in L$ が $K$ 上代数的であれば $a+b,ab$ の次数は $[K(a):K][K(b):K]$ 以下である．\n\\proofhead $K(a+b),K(ab)$ はともに合成体 $K(a,b)$ の中間体である．第1回の合成体の上界と乗法性を用いればよい．個々の次数だけから和や積の次数が確定するとは限らない．例えば $a=b$ なら $a+b$ の次数は $[K(a):K]$ 以下であり，$b=-a$ なら $a+b$ の次数は1になる．\\proofend",
+      "statement_tex": "\\statement{命題}{（代数的数の和の次数）} 体拡大 $L/K$ の元 $a,b\\in L$ が $K$ 上代数的であれば $a+b,ab$ の次数は $[K(a):K][K(b):K]$ 以下である．",
       "proof_or_solution_present": true,
       "source_path": "lectures/GAL/02.tex",
       "start_line": 25,
       "end_line": 26,
-      "source_blob_sha": "f5a152813dc4fb1f9ccffe00580edf6a0c976b8c",
+      "source_blob_sha": "55c6ed845ba89474e4c03e3342b91a65148d8c78",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -1084,13 +1084,13 @@
       "number": "2.14",
       "kind": "問",
       "title": "代数性",
-      "full_tex": "\\statement{問}{（代数性）} $a$ が $K$ 上超越的なら $a^2$ も超越的であることを示せ．",
-      "statement_tex": "\\statement{問}{（代数性）} $a$ が $K$ 上超越的なら $a^2$ も超越的であることを示せ．",
+      "full_tex": "\\statement{問}{（代数性）} 体拡大 $L/K$ の元 $a\\in L$ が $K$ 上超越的なら $a^2$ も超越的であることを示せ．",
+      "statement_tex": "\\statement{問}{（代数性）} 体拡大 $L/K$ の元 $a\\in L$ が $K$ 上超越的なら $a^2$ も超越的であることを示せ．",
       "proof_or_solution_present": false,
       "source_path": "lectures/GAL/02.tex",
       "start_line": 27,
       "end_line": 27,
-      "source_blob_sha": "f5a152813dc4fb1f9ccffe00580edf6a0c976b8c",
+      "source_blob_sha": "55c6ed845ba89474e4c03e3342b91a65148d8c78",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -1102,13 +1102,13 @@
       "number": "2.15",
       "kind": "問",
       "title": "基底と逆元",
-      "full_tex": "\\statement{問}{（基底と逆元）} $a^3+a+1=0$ を満たす $a$ に対し $[\\Q(a):\\Q]$ と $(a+1)^{-1}$ を求めよ．",
-      "statement_tex": "\\statement{問}{（基底と逆元）} $a^3+a+1=0$ を満たす $a$ に対し $[\\Q(a):\\Q]$ と $(a+1)^{-1}$ を求めよ．",
+      "full_tex": "\\statement{問}{（基底と逆元）} $a^3+a+1=0$ を満たす複素数 $a$ に対し $[\\Q(a):\\Q]$ と $(a+1)^{-1}$ を求めよ．",
+      "statement_tex": "\\statement{問}{（基底と逆元）} $a^3+a+1=0$ を満たす複素数 $a$ に対し $[\\Q(a):\\Q]$ と $(a+1)^{-1}$ を求めよ．",
       "proof_or_solution_present": false,
       "source_path": "lectures/GAL/02.tex",
       "start_line": 28,
       "end_line": 28,
-      "source_blob_sha": "f5a152813dc4fb1f9ccffe00580edf6a0c976b8c",
+      "source_blob_sha": "55c6ed845ba89474e4c03e3342b91a65148d8c78",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -1126,7 +1126,7 @@
       "source_path": "lectures/GAL/03.tex",
       "start_line": 3,
       "end_line": 4,
-      "source_blob_sha": "a93c78579019de4788a082092a5bfb5c4cb6f535",
+      "source_blob_sha": "1a94bad47020356091cbaf1857aff1977aa47465",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -1138,13 +1138,13 @@
       "number": "3.2",
       "kind": "定義",
       "title": "分解体",
-      "full_tex": "\\statement{定義}{（分解体）} 非定数多項式 $f\\in K[X]$ に対し，$f$ が一次式の積に分解し，その根全体が $K$ 上生成する体 $L$ を $f$ の分解体と呼ぶ．分解体は単なる分解する体とは区別する．",
-      "statement_tex": "\\statement{定義}{（分解体）} 非定数多項式 $f\\in K[X]$ に対し，$f$ が一次式の積に分解し，その根全体が $K$ 上生成する体 $L$ を $f$ の分解体と呼ぶ．分解体は単なる分解する体とは区別する．",
+      "full_tex": "\\statement{定義}{（分解体）} 体 $K$ 上の非定数多項式 $f\\in K[X]$ に対し，$f$ が $L[X]$ で一次式の積に分解し，その根全体が $K$ 上生成する拡大体 $L/K$ を $f$ の分解体と呼ぶ．分解体は単なる分解する体とは区別する．",
+      "statement_tex": "\\statement{定義}{（分解体）} 体 $K$ 上の非定数多項式 $f\\in K[X]$ に対し，$f$ が $L[X]$ で一次式の積に分解し，その根全体が $K$ 上生成する拡大体 $L/K$ を $f$ の分解体と呼ぶ．分解体は単なる分解する体とは区別する．",
       "proof_or_solution_present": false,
       "source_path": "lectures/GAL/03.tex",
       "start_line": 5,
       "end_line": 5,
-      "source_blob_sha": "a93c78579019de4788a082092a5bfb5c4cb6f535",
+      "source_blob_sha": "1a94bad47020356091cbaf1857aff1977aa47465",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -1156,13 +1156,13 @@
       "number": "3.3",
       "kind": "定理",
       "title": "分解体の存在",
-      "full_tex": "\\statement{定理}{（分解体の存在）} 体 $K$ 上の任意の非定数多項式 $f\\in K[X]$ は有限拡大である分解体をもつ．次数 $n$ の多項式の分解体の次数は $n!$ を上界にもつ．\n\\proofhead $f$ の既約因子の根 $a$ を添加する．$K(a)[X]$ で $f=(X-a)g$ と書け，$\\deg g=n-1$ である．$n=1$ なら根は $K$ にある．$n>1$ なら $g$ の分解体を帰納的に作れば全根を得る．$a$ の添加次数は高々 $n$，次の添加次数は高々 $n-1$ であるから乗法性により $n!$ 以下となる．生成した拡大は根だけで生成されている．\\proofend",
-      "statement_tex": "\\statement{定理}{（分解体の存在）} 体 $K$ 上の任意の非定数多項式 $f\\in K[X]$ は有限拡大である分解体をもつ．次数 $n$ の多項式の分解体の次数は $n!$ を上界にもつ．",
+      "full_tex": "\\statement{定理}{（分解体の存在）} 体 $K$ 上の任意の非定数多項式 $f\\in K[X]$ は有限拡大である分解体をもつ．次数 $n=\\deg f$ の多項式の分解体の次数は $n!$ を上界にもつ．\n\\proofhead $f$ の既約因子の根 $a$ を添加する．$K(a)[X]$ で $g\\in K(a)[X]$ を用いて $f=(X-a)g$ と書け，$\\deg g=n-1$ である．$n=1$ なら根は $K$ にある．$n>1$ なら $g$ の分解体を帰納的に作れば全根を得る．$a$ の添加次数は高々 $n$，次の添加次数は高々 $n-1$ であるから乗法性により $n!$ 以下となる．生成した拡大は根だけで生成されている．\\proofend",
+      "statement_tex": "\\statement{定理}{（分解体の存在）} 体 $K$ 上の任意の非定数多項式 $f\\in K[X]$ は有限拡大である分解体をもつ．次数 $n=\\deg f$ の多項式の分解体の次数は $n!$ を上界にもつ．",
       "proof_or_solution_present": true,
       "source_path": "lectures/GAL/03.tex",
       "start_line": 6,
       "end_line": 7,
-      "source_blob_sha": "a93c78579019de4788a082092a5bfb5c4cb6f535",
+      "source_blob_sha": "1a94bad47020356091cbaf1857aff1977aa47465",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -1174,13 +1174,13 @@
       "number": "3.4",
       "kind": "例題",
       "title": "二つの分解体",
-      "full_tex": "\\statement{例題}{（二つの分解体）} $X^2-2$ の分解体は $\\Q(\\sqrt2)$ である．$X^3-2$ の分解体を $\\C$ 内で求めると，$a=\\sqrt[3]2$，$\\omega^2+\\omega+1=0$（$\\omega\\ne1$）に対し $L=\\Q(a,\\omega)$ となる．$a\\omega/a=\\omega$ であり全根から両者が得られる．$\\Q(a)\\subset\\R$ なので $\\omega\\notin\\Q(a)$．よって $[L:\\Q]=2\\cdot3=6$．根を一つ添加することと全根を添加することの差が現れる．",
-      "statement_tex": "\\statement{例題}{（二つの分解体）} $X^2-2$ の分解体は $\\Q(\\sqrt2)$ である．$X^3-2$ の分解体を $\\C$ 内で求めると，$a=\\sqrt[3]2$，$\\omega^2+\\omega+1=0$（$\\omega\\ne1$）に対し $L=\\Q(a,\\omega)$ となる．$a\\omega/a=\\omega$ であり全根から両者が得られる．$\\Q(a)\\subset\\R$ なので $\\omega\\notin\\Q(a)$．よって $[L:\\Q]=2\\cdot3=6$．根を一つ添加することと全根を添加することの差が現れる．",
+      "full_tex": "\\statement{例題}{（二つの分解体）} $\\Q$ 上の $X^2-2$ の分解体は $\\Q(\\sqrt2)$ である．$\\Q$ 上の $X^3-2$ の分解体を $\\C$ 内で求めると，$a=\\sqrt[3]2$，$\\omega^2+\\omega+1=0$（$\\omega\\ne1$）に対し $L=\\Q(a,\\omega)$ となる．$a\\omega/a=\\omega$ であり全根から両者が得られる．$\\Q(a)\\subset\\R$ なので $\\omega\\notin\\Q(a)$．よって $[L:\\Q]=2\\cdot3=6$．根を一つ添加することと全根を添加することの差が現れる．",
+      "statement_tex": "\\statement{例題}{（二つの分解体）} $\\Q$ 上の $X^2-2$ の分解体は $\\Q(\\sqrt2)$ である．$\\Q$ 上の $X^3-2$ の分解体を $\\C$ 内で求めると，$a=\\sqrt[3]2$，$\\omega^2+\\omega+1=0$（$\\omega\\ne1$）に対し $L=\\Q(a,\\omega)$ となる．$a\\omega/a=\\omega$ であり全根から両者が得られる．$\\Q(a)\\subset\\R$ なので $\\omega\\notin\\Q(a)$．よって $[L:\\Q]=2\\cdot3=6$．根を一つ添加することと全根を添加することの差が現れる．",
       "proof_or_solution_present": false,
       "source_path": "lectures/GAL/03.tex",
       "start_line": 8,
       "end_line": 8,
-      "source_blob_sha": "a93c78579019de4788a082092a5bfb5c4cb6f535",
+      "source_blob_sha": "1a94bad47020356091cbaf1857aff1977aa47465",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -1192,13 +1192,13 @@
       "number": "3.5",
       "kind": "命題",
       "title": "複数多項式の分解",
-      "full_tex": "\\statement{命題}{（複数多項式の分解）} $f_1,\\ldots,f_r\\in K[X]$ が非零で少なくとも一つが非定数なら，積の分解体は各多項式の根を全て含む最小の拡大である．共通の拡大の中で各分解体を選ぶならその合成体である．\n\\proofhead 積の根は因子の根の和集合に一致する．従って根全体による生成条件は合成体の定義と同じである．\\proofend",
-      "statement_tex": "\\statement{命題}{（複数多項式の分解）} $f_1,\\ldots,f_r\\in K[X]$ が非零で少なくとも一つが非定数なら，積の分解体は各多項式の根を全て含む最小の拡大である．共通の拡大の中で各分解体を選ぶならその合成体である．",
+      "full_tex": "\\statement{命題}{（複数多項式の分解）} 体 $K$ 上の多項式 $f_1,\\ldots,f_r\\in K[X]$ が非零で少なくとも一つが非定数なら，積の分解体は各多項式の根を全て含む最小の拡大である．共通の拡大の中で各分解体を選ぶならその合成体である．\n\\proofhead 積の根は因子の根の和集合に一致する．従って根全体による生成条件は合成体の定義と同じである．\\proofend",
+      "statement_tex": "\\statement{命題}{（複数多項式の分解）} 体 $K$ 上の多項式 $f_1,\\ldots,f_r\\in K[X]$ が非零で少なくとも一つが非定数なら，積の分解体は各多項式の根を全て含む最小の拡大である．共通の拡大の中で各分解体を選ぶならその合成体である．",
       "proof_or_solution_present": true,
       "source_path": "lectures/GAL/03.tex",
       "start_line": 9,
       "end_line": 10,
-      "source_blob_sha": "a93c78579019de4788a082092a5bfb5c4cb6f535",
+      "source_blob_sha": "1a94bad47020356091cbaf1857aff1977aa47465",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -1210,13 +1210,13 @@
       "number": "3.6",
       "kind": "例題",
       "title": "四次多項式",
-      "full_tex": "\\statement{例題}{（四次多項式）} $X^4-2$ の分解体は $\\Q(a,i)$ ($a=\\sqrt[4]2$) で，次数は8．実数体の部分体 $\\Q(a)$ に $i$ は含まれず，$X^2+1$ により次数2を得る．一般の四次多項式の上界24と比較すると，特別な根の関係によって次数が小さくなることが分かる．",
-      "statement_tex": "\\statement{例題}{（四次多項式）} $X^4-2$ の分解体は $\\Q(a,i)$ ($a=\\sqrt[4]2$) で，次数は8．実数体の部分体 $\\Q(a)$ に $i$ は含まれず，$X^2+1$ により次数2を得る．一般の四次多項式の上界24と比較すると，特別な根の関係によって次数が小さくなることが分かる．",
+      "full_tex": "\\statement{例題}{（四次多項式）} $\\Q$ 上の $X^4-2$ の $\\C$ 内の分解体は $\\Q(a,i)$ ($a=\\sqrt[4]2$) で，次数は8．実数体の部分体 $\\Q(a)$ に $i$ は含まれず，$X^2+1$ により次数2を得る．一般の四次多項式の上界24と比較すると，特別な根の関係によって次数が小さくなることが分かる．",
+      "statement_tex": "\\statement{例題}{（四次多項式）} $\\Q$ 上の $X^4-2$ の $\\C$ 内の分解体は $\\Q(a,i)$ ($a=\\sqrt[4]2$) で，次数は8．実数体の部分体 $\\Q(a)$ に $i$ は含まれず，$X^2+1$ により次数2を得る．一般の四次多項式の上界24と比較すると，特別な根の関係によって次数が小さくなることが分かる．",
       "proof_or_solution_present": false,
       "source_path": "lectures/GAL/03.tex",
       "start_line": 11,
       "end_line": 11,
-      "source_blob_sha": "a93c78579019de4788a082092a5bfb5c4cb6f535",
+      "source_blob_sha": "1a94bad47020356091cbaf1857aff1977aa47465",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -1228,13 +1228,13 @@
       "number": "3.7",
       "kind": "命題",
       "title": "根の個数と単拡大",
-      "full_tex": "\\statement{命題}{（根の個数と単拡大）} $a$ が $K$ 上代数的で $d=[K(a):K]$ のとき，$K(a)$ 内で $a$ の最小多項式がもつ相異なる根は高々 $d$ 個である．$K$ を固定する体準同型は $a$ の像で一意に決まる．\n\\proofhead 多項式の根の個数は環論の除法から次数を越えない．$K(a)=K[a]$ であるから写像の値は $a$ の像で決定する．準同型は $m_{a,K}(a)=0$ を保存するので像はその根でなければならない．\\proofend",
-      "statement_tex": "\\statement{命題}{（根の個数と単拡大）} $a$ が $K$ 上代数的で $d=[K(a):K]$ のとき，$K(a)$ 内で $a$ の最小多項式がもつ相異なる根は高々 $d$ 個である．$K$ を固定する体準同型は $a$ の像で一意に決まる．",
+      "full_tex": "\\statement{命題}{（根の個数と単拡大）} 体拡大 $L/K$ の元 $a\\in L$ が $K$ 上代数的で $d=[K(a):K]$ のとき，$K(a)$ 内で $a$ の最小多項式がもつ相異なる根は高々 $d$ 個である．拡大体 $M/K$ への $K$ を固定する体準同型 $K(a)\\to M$ は $a$ の像で一意に決まる．\n\\proofhead 多項式の根の個数は環論の除法から次数を越えない．$K(a)=K[a]$ であるから写像の値は $a$ の像で決定する．準同型は $m_{a,K}(a)=0$ を保存するので像はその根でなければならない．\\proofend",
+      "statement_tex": "\\statement{命題}{（根の個数と単拡大）} 体拡大 $L/K$ の元 $a\\in L$ が $K$ 上代数的で $d=[K(a):K]$ のとき，$K(a)$ 内で $a$ の最小多項式がもつ相異なる根は高々 $d$ 個である．拡大体 $M/K$ への $K$ を固定する体準同型 $K(a)\\to M$ は $a$ の像で一意に決まる．",
       "proof_or_solution_present": true,
       "source_path": "lectures/GAL/03.tex",
       "start_line": 12,
       "end_line": 13,
-      "source_blob_sha": "a93c78579019de4788a082092a5bfb5c4cb6f535",
+      "source_blob_sha": "1a94bad47020356091cbaf1857aff1977aa47465",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -1246,13 +1246,13 @@
       "number": "3.8",
       "kind": "例題",
       "title": "根の添加と既約性",
-      "full_tex": "\\statement{例題}{（根の添加と既約性）} $X^4+1$ は $X\\mapsto X+1$ の変換により $X^4+4X^3+6X^2+4X+2$ となり，Eisenstein判定法により $\\Q$ 上既約である．根 $\\zeta$ は位数8をもち，全根は $\\zeta,\\zeta^3,\\zeta^5,\\zeta^7$ である．一つの根の添加で既に分解体になる．$\\Q(\\zeta)=\\Q(i,\\sqrt2)$ であることも $\\zeta^2=i$ と $\\zeta+\\zeta^{-1}=\\sqrt2$（$\\zeta=e^{\\pi i/4}$ を選ぶ）から分かる．",
-      "statement_tex": "\\statement{例題}{（根の添加と既約性）} $X^4+1$ は $X\\mapsto X+1$ の変換により $X^4+4X^3+6X^2+4X+2$ となり，Eisenstein判定法により $\\Q$ 上既約である．根 $\\zeta$ は位数8をもち，全根は $\\zeta,\\zeta^3,\\zeta^5,\\zeta^7$ である．一つの根の添加で既に分解体になる．$\\Q(\\zeta)=\\Q(i,\\sqrt2)$ であることも $\\zeta^2=i$ と $\\zeta+\\zeta^{-1}=\\sqrt2$（$\\zeta=e^{\\pi i/4}$ を選ぶ）から分かる．",
+      "full_tex": "\\statement{例題}{（根の添加と既約性）} 多項式 $X^4+1\\in\\Q[X]$ は $X\\mapsto X+1$ の変換により $X^4+4X^3+6X^2+4X+2$ となり，Eisenstein判定法により $\\Q$ 上既約である．根 $\\zeta$ は位数8をもち，全根は $\\zeta,\\zeta^3,\\zeta^5,\\zeta^7$ である．一つの根の添加で既に分解体になる．$\\Q(\\zeta)=\\Q(i,\\sqrt2)$ であることも $\\zeta^2=i$ と $\\zeta+\\zeta^{-1}=\\sqrt2$（$\\zeta=e^{\\pi i/4}$ を選ぶ）から分かる．",
+      "statement_tex": "\\statement{例題}{（根の添加と既約性）} 多項式 $X^4+1\\in\\Q[X]$ は $X\\mapsto X+1$ の変換により $X^4+4X^3+6X^2+4X+2$ となり，Eisenstein判定法により $\\Q$ 上既約である．根 $\\zeta$ は位数8をもち，全根は $\\zeta,\\zeta^3,\\zeta^5,\\zeta^7$ である．一つの根の添加で既に分解体になる．$\\Q(\\zeta)=\\Q(i,\\sqrt2)$ であることも $\\zeta^2=i$ と $\\zeta+\\zeta^{-1}=\\sqrt2$（$\\zeta=e^{\\pi i/4}$ を選ぶ）から分かる．",
       "proof_or_solution_present": false,
       "source_path": "lectures/GAL/03.tex",
       "start_line": 14,
       "end_line": 14,
-      "source_blob_sha": "a93c78579019de4788a082092a5bfb5c4cb6f535",
+      "source_blob_sha": "1a94bad47020356091cbaf1857aff1977aa47465",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -1270,7 +1270,7 @@
       "source_path": "lectures/GAL/03.tex",
       "start_line": 15,
       "end_line": 15,
-      "source_blob_sha": "a93c78579019de4788a082092a5bfb5c4cb6f535",
+      "source_blob_sha": "1a94bad47020356091cbaf1857aff1977aa47465",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -1282,13 +1282,13 @@
       "number": "3.10",
       "kind": "命題",
       "title": "根の添加の逐次計算",
-      "full_tex": "\\statement{命題}{（根の添加の逐次計算）} 既約多項式 $p\\in K[X]$ の根 $a$ を添加したとき，$g\\in K[X]$ の $K(a)$ 上での因数分解は，環 $K[X,Y]/(p(X))$ における $g(Y)$ の因数分解に一致する．\n\\proofhead $K[X,Y]=(K[X])[Y]$ とみなす．係数を $K[X]/(p)$ に送る準同型は全射であり，核は係数が全て $(p)$ に属する多項式全体，すなわちイデアル $(p(X))$ である．従って剰余環は $(K[X]/(p))[Y]\\simeq K(a)[Y]$ となる．これは根の添加後の演算を元の体上の多項式演算に還元する方法を与える．\\proofend",
-      "statement_tex": "\\statement{命題}{（根の添加の逐次計算）} 既約多項式 $p\\in K[X]$ の根 $a$ を添加したとき，$g\\in K[X]$ の $K(a)$ 上での因数分解は，環 $K[X,Y]/(p(X))$ における $g(Y)$ の因数分解に一致する．",
+      "full_tex": "\\statement{命題}{（根の添加の逐次計算）} 体 $K$ 上の既約多項式 $p\\in K[X]$ の根 $a$ を拡大体内に添加したとき，$g\\in K[X]$ の $K(a)$ 上での因数分解は，環 $K[X,Y]/(p(X))$ における $g(Y)$ の因数分解に一致する．\n\\proofhead $K[X,Y]=(K[X])[Y]$ とみなす．係数を $K[X]/(p)$ に送る準同型 $K[X,Y]\\to(K[X]/(p))[Y]$は全射であり，核は係数が全て $(p)$ に属する多項式全体，すなわちイデアル $(p(X))$ である．従って剰余環は $(K[X]/(p))[Y]\\simeq K(a)[Y]$ となる．これは根の添加後の演算を元の体上の多項式演算に還元する方法を与える．\\proofend",
+      "statement_tex": "\\statement{命題}{（根の添加の逐次計算）} 体 $K$ 上の既約多項式 $p\\in K[X]$ の根 $a$ を拡大体内に添加したとき，$g\\in K[X]$ の $K(a)$ 上での因数分解は，環 $K[X,Y]/(p(X))$ における $g(Y)$ の因数分解に一致する．",
       "proof_or_solution_present": true,
       "source_path": "lectures/GAL/03.tex",
       "start_line": 16,
       "end_line": 17,
-      "source_blob_sha": "a93c78579019de4788a082092a5bfb5c4cb6f535",
+      "source_blob_sha": "1a94bad47020356091cbaf1857aff1977aa47465",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -1300,13 +1300,13 @@
       "number": "3.11",
       "kind": "例題",
       "title": "三次式の残りの二根",
-      "full_tex": "\\statement{例題}{（三次式の残りの二根）} $a$ を $f=X^3+uX+v$ の一根とする．$f(a)=0$ から\n\\[f=(X-a)(X^2+aX+a^2+u)\\]\nを得る．従って標数が2でなければ分解体は $K(a,\\sqrt{-3a^2-4u})$ となる．これは一般の三次方程式の分解体の次数が高々6であることを具体化したものである．$f=X^3-2$ では二次式の判別式は $-3a^2$ となり，$\\sqrt{-3}$ の添加で分解体を得る．",
-      "statement_tex": "\\statement{例題}{（三次式の残りの二根）} $a$ を $f=X^3+uX+v$ の一根とする．$f(a)=0$ から\n\\[f=(X-a)(X^2+aX+a^2+u)\\]\nを得る．従って標数が2でなければ分解体は $K(a,\\sqrt{-3a^2-4u})$ となる．これは一般の三次方程式の分解体の次数が高々6であることを具体化したものである．$f=X^3-2$ では二次式の判別式は $-3a^2$ となり，$\\sqrt{-3}$ の添加で分解体を得る．",
+      "full_tex": "\\statement{例題}{（三次式の残りの二根）} 体 $K$ と $u,v\\in K$ に対し，$a$ を $f=X^3+uX+v\\in K[X]$ のある拡大体内の一根とする．$f(a)=0$ から\n\\[f=(X-a)(X^2+aX+a^2+u)\\]\nを得る．従って標数が2でなければ分解体は $K(a,\\sqrt{-3a^2-4u})$ となる．これは一般の三次方程式の分解体の次数が高々6であることを具体化したものである．$f=X^3-2$ では二次式の判別式は $-3a^2$ となり，$\\sqrt{-3}$ の添加で分解体を得る．",
+      "statement_tex": "\\statement{例題}{（三次式の残りの二根）} 体 $K$ と $u,v\\in K$ に対し，$a$ を $f=X^3+uX+v\\in K[X]$ のある拡大体内の一根とする．$f(a)=0$ から\n\\[f=(X-a)(X^2+aX+a^2+u)\\]\nを得る．従って標数が2でなければ分解体は $K(a,\\sqrt{-3a^2-4u})$ となる．これは一般の三次方程式の分解体の次数が高々6であることを具体化したものである．$f=X^3-2$ では二次式の判別式は $-3a^2$ となり，$\\sqrt{-3}$ の添加で分解体を得る．",
       "proof_or_solution_present": false,
       "source_path": "lectures/GAL/03.tex",
       "start_line": 18,
       "end_line": 20,
-      "source_blob_sha": "a93c78579019de4788a082092a5bfb5c4cb6f535",
+      "source_blob_sha": "1a94bad47020356091cbaf1857aff1977aa47465",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -1324,7 +1324,7 @@
       "source_path": "lectures/GAL/03.tex",
       "start_line": 21,
       "end_line": 21,
-      "source_blob_sha": "a93c78579019de4788a082092a5bfb5c4cb6f535",
+      "source_blob_sha": "1a94bad47020356091cbaf1857aff1977aa47465",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -1336,13 +1336,13 @@
       "number": "3.13",
       "kind": "問",
       "title": "根の添加",
-      "full_tex": "\\statement{問}{（根の添加）} $K[X]/(p)$ における $X$ の剰余類が $p$ の根となることを演算で確かめよ．$p=X^2+X+1\\in\\F_2[X]$ の場合の全元と非零元の積を求めよ．",
-      "statement_tex": "\\statement{問}{（根の添加）} $K[X]/(p)$ における $X$ の剰余類が $p$ の根となることを演算で確かめよ．$p=X^2+X+1\\in\\F_2[X]$ の場合の全元と非零元の積を求めよ．",
+      "full_tex": "\\statement{問}{（根の添加）} 体 $K$ と既約多項式 $p\\in K[X]$ に対し，$K[X]/(p)$ における $X$ の剰余類が $p$ の根となることを演算で確かめよ．$p=X^2+X+1\\in\\F_2[X]$ の場合の全元と非零元の積を求めよ．",
+      "statement_tex": "\\statement{問}{（根の添加）} 体 $K$ と既約多項式 $p\\in K[X]$ に対し，$K[X]/(p)$ における $X$ の剰余類が $p$ の根となることを演算で確かめよ．$p=X^2+X+1\\in\\F_2[X]$ の場合の全元と非零元の積を求めよ．",
       "proof_or_solution_present": false,
       "source_path": "lectures/GAL/03.tex",
       "start_line": 22,
       "end_line": 22,
-      "source_blob_sha": "a93c78579019de4788a082092a5bfb5c4cb6f535",
+      "source_blob_sha": "1a94bad47020356091cbaf1857aff1977aa47465",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -4667,6 +4667,181 @@
     "failed": [],
     "previous_blob": "2413de91b463272294eb7c269cf983784ff8b04a",
     "current_blob": "013a3bdc29843d4baee95558b244765c2ae589af",
+    "scope": "notation review only, independent math audit pending"
+  },
+  "notation_audit_lecture02_03_2026_12_14": {
+    "reviewed_lectures": [
+      2,
+      3
+    ],
+    "changes": [
+      {
+        "id": "GAL-T-2.2",
+        "before": "$a$ で消える多項式のイデアル",
+        "after": "$a$ で消える多項式からなる $K[X]$ のイデアル"
+      },
+      {
+        "id": "GAL-T-2.2",
+        "before": "評価準同型 $f\\mapsto f(a)$",
+        "after": "評価準同型 $K[X]\\to L,\\ f\\mapsto f(a)$"
+      },
+      {
+        "id": "GAL-T-2.2",
+        "before": "$1,a,\\ldots,a^{d-1}$ が基底",
+        "after": "$d=\\deg m$ とすると $1,a,\\ldots,a^{d-1}$ が $K[a]$ の $K$ 上の基底"
+      },
+      {
+        "id": "GAL-P-2.3",
+        "before": "$K[a]$ が有限次元",
+        "after": "$K[a]$ が $K$ 上有限次元"
+      },
+      {
+        "id": "GAL-W-2.4",
+        "before": "$a^3=2$ とする",
+        "after": "$a\\in\\C$ が $a^3=2$ を満たすとする"
+      },
+      {
+        "id": "GAL-W-2.4",
+        "before": "一般の非零 $g(a)$ の逆元",
+        "after": "一般に $g\\in\\Q[X]$ と $m=X^3-2$ に対し，非零元 $g(a)$ の逆元"
+      },
+      {
+        "id": "GAL-T-2.6",
+        "before": "集合は部分体",
+        "after": "集合は $L$ の部分体"
+      },
+      {
+        "id": "GAL-T-2.6",
+        "before": "代数元 $a,b$ を取る",
+        "after": "$K$ 上代数的な元 $a,b\\in L$ を取る"
+      },
+      {
+        "id": "GAL-T-2.6",
+        "before": "有限拡大の各元 $c$ について",
+        "after": "有限拡大 $K(a,b)/K$ の各元 $c\\in K(a,b)$ について"
+      },
+      {
+        "id": "GAL-T-2.7",
+        "before": "$K\\subset E\\subset L$ において",
+        "after": "体の包含 $K\\subset E\\subset L$ において"
+      },
+      {
+        "id": "GAL-T-2.7",
+        "before": "$a\\in L$ の満たす非零多項式",
+        "after": "任意の $a\\in L$ の満たす非零多項式 $f\\in E[X]$"
+      },
+      {
+        "id": "GAL-W-2.9",
+        "before": "第1回の $\\alpha$ は",
+        "after": "第1回の $\\alpha=\\sqrt2+\\sqrt3$ は"
+      },
+      {
+        "id": "GAL-W-2.10",
+        "before": "$f(M_a)=M_{f(a)}$",
+        "after": "任意の $f\\in K[X]$ に対し $f(M_a)=M_{f(a)}$"
+      },
+      {
+        "id": "GAL-W-2.10",
+        "before": "$1$ で評価して",
+        "after": "$1_L$ で評価して"
+      },
+      {
+        "id": "GAL-P-2.11",
+        "before": "$K$ の標数が2でなく",
+        "after": "体 $K$ の標数が2でなく"
+      },
+      {
+        "id": "GAL-W-2.12",
+        "before": "$a,b,ab$ がどれも $K$ で平方でないとする（標数は2でない）",
+        "after": "標数が2でない体 $K$ の元 $a,b\\in K$ について，$a,b,ab$ がどれも $K$ で平方でないとする．共通の拡大体内で平方根を選ぶ"
+      },
+      {
+        "id": "GAL-P-2.13",
+        "before": "$a,b$ が $K$ 上代数的であれば",
+        "after": "体拡大 $L/K$ の元 $a,b\\in L$ が $K$ 上代数的であれば"
+      },
+      {
+        "id": "GAL-Q-2.14",
+        "before": "$a$ が $K$ 上超越的なら",
+        "after": "体拡大 $L/K$ の元 $a\\in L$ が $K$ 上超越的なら"
+      },
+      {
+        "id": "GAL-Q-2.15",
+        "before": "を満たす $a$ に対し",
+        "after": "を満たす複素数 $a$ に対し"
+      },
+      {
+        "id": "GAL-D-3.2",
+        "before": "非定数多項式 $f\\in K[X]$ に対し，$f$ が一次式の積に分解し，その根全体が $K$ 上生成する体 $L$",
+        "after": "体 $K$ 上の非定数多項式 $f\\in K[X]$ に対し，$f$ が $L[X]$ で一次式の積に分解し，その根全体が $K$ 上生成する拡大体 $L/K$"
+      },
+      {
+        "id": "GAL-T-3.3",
+        "before": "次数 $n$ の多項式",
+        "after": "次数 $n=\\deg f$ の多項式"
+      },
+      {
+        "id": "GAL-T-3.3",
+        "before": "$f=(X-a)g$ と書け",
+        "after": "$g\\in K(a)[X]$ を用いて $f=(X-a)g$ と書け"
+      },
+      {
+        "id": "GAL-W-3.4",
+        "before": "$X^2-2$ の分解体は",
+        "after": "$\\Q$ 上の $X^2-2$ の分解体は"
+      },
+      {
+        "id": "GAL-W-3.4",
+        "before": "$X^3-2$ の分解体を",
+        "after": "$\\Q$ 上の $X^3-2$ の分解体を"
+      },
+      {
+        "id": "GAL-P-3.5",
+        "before": "$f_1,\\ldots,f_r\\in K[X]$",
+        "after": "体 $K$ 上の多項式 $f_1,\\ldots,f_r\\in K[X]$"
+      },
+      {
+        "id": "GAL-W-3.6",
+        "before": "$X^4-2$ の分解体は",
+        "after": "$\\Q$ 上の $X^4-2$ の $\\C$ 内の分解体は"
+      },
+      {
+        "id": "GAL-P-3.7",
+        "before": "$a$ が $K$ 上代数的で",
+        "after": "体拡大 $L/K$ の元 $a\\in L$ が $K$ 上代数的で"
+      },
+      {
+        "id": "GAL-P-3.7",
+        "before": "$K$ を固定する体準同型は",
+        "after": "拡大体 $M/K$ への $K$ を固定する体準同型 $K(a)\\to M$ は"
+      },
+      {
+        "id": "GAL-W-3.8",
+        "before": "$X^4+1$ は $X\\mapsto X+1$ の変換",
+        "after": "多項式 $X^4+1\\in\\Q[X]$ は $X\\mapsto X+1$ の変換"
+      },
+      {
+        "id": "GAL-P-3.10",
+        "before": "既約多項式 $p\\in K[X]$ の根 $a$ を添加したとき",
+        "after": "体 $K$ 上の既約多項式 $p\\in K[X]$ の根 $a$ を拡大体内に添加したとき"
+      },
+      {
+        "id": "GAL-P-3.10",
+        "before": "係数を $K[X]/(p)$ に送る準同型",
+        "after": "係数を $K[X]/(p)$ に送る準同型 $K[X,Y]\\to(K[X]/(p))[Y]$"
+      },
+      {
+        "id": "GAL-W-3.11",
+        "before": "$a$ を $f=X^3+uX+v$ の一根とする",
+        "after": "体 $K$ と $u,v\\in K$ に対し，$a$ を $f=X^3+uX+v\\in K[X]$ のある拡大体内の一根とする"
+      },
+      {
+        "id": "GAL-Q-3.13",
+        "before": "$K[X]/(p)$ における",
+        "after": "体 $K$ と既約多項式 $p\\in K[X]$ に対し，$K[X]/(p)$ における"
+      }
+    ],
+    "failed": [],
     "scope": "notation review only, independent math audit pending"
   }
 }

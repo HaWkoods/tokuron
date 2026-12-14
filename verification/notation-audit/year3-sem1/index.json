@@ -1,13 +1,13 @@
 {
   "base_commit": "53a8ec95ea0b852337289bd6200865767a7bb4c5",
-  "scope": "all IDs inventoried; manual notation audit only GAL lecture 1",
+  "scope": "all IDs inventoried; manual notation audit only GAL lectures 1-3",
   "courses": {
     "GAL": {
       "total": 211,
       "status_counts": {
-        "reviewed_no_change": 5,
-        "reviewed_revised": 10,
-        "manual_review_pending": 196
+        "reviewed_no_change": 10,
+        "reviewed_revised": 32,
+        "manual_review_pending": 169
       },
       "source_alignment_issues": 0
     },
@@ -154,6 +154,171 @@
       "id": "GAL-Q-1.15",
       "before": "二つの次数2の拡大 $E,M$ に対し",
       "after": "同じ拡大体内の次数2の体拡大 $E/K,M/K$ に対し"
+    },
+    {
+      "id": "GAL-T-2.2",
+      "before": "$a$ で消える多項式のイデアル",
+      "after": "$a$ で消える多項式からなる $K[X]$ のイデアル"
+    },
+    {
+      "id": "GAL-T-2.2",
+      "before": "評価準同型 $f\\mapsto f(a)$",
+      "after": "評価準同型 $K[X]\\to L,\\ f\\mapsto f(a)$"
+    },
+    {
+      "id": "GAL-T-2.2",
+      "before": "$1,a,\\ldots,a^{d-1}$ が基底",
+      "after": "$d=\\deg m$ とすると $1,a,\\ldots,a^{d-1}$ が $K[a]$ の $K$ 上の基底"
+    },
+    {
+      "id": "GAL-P-2.3",
+      "before": "$K[a]$ が有限次元",
+      "after": "$K[a]$ が $K$ 上有限次元"
+    },
+    {
+      "id": "GAL-W-2.4",
+      "before": "$a^3=2$ とする",
+      "after": "$a\\in\\C$ が $a^3=2$ を満たすとする"
+    },
+    {
+      "id": "GAL-W-2.4",
+      "before": "一般の非零 $g(a)$ の逆元",
+      "after": "一般に $g\\in\\Q[X]$ と $m=X^3-2$ に対し，非零元 $g(a)$ の逆元"
+    },
+    {
+      "id": "GAL-T-2.6",
+      "before": "集合は部分体",
+      "after": "集合は $L$ の部分体"
+    },
+    {
+      "id": "GAL-T-2.6",
+      "before": "代数元 $a,b$ を取る",
+      "after": "$K$ 上代数的な元 $a,b\\in L$ を取る"
+    },
+    {
+      "id": "GAL-T-2.6",
+      "before": "有限拡大の各元 $c$ について",
+      "after": "有限拡大 $K(a,b)/K$ の各元 $c\\in K(a,b)$ について"
+    },
+    {
+      "id": "GAL-T-2.7",
+      "before": "$K\\subset E\\subset L$ において",
+      "after": "体の包含 $K\\subset E\\subset L$ において"
+    },
+    {
+      "id": "GAL-T-2.7",
+      "before": "$a\\in L$ の満たす非零多項式",
+      "after": "任意の $a\\in L$ の満たす非零多項式 $f\\in E[X]$"
+    },
+    {
+      "id": "GAL-W-2.9",
+      "before": "第1回の $\\alpha$ は",
+      "after": "第1回の $\\alpha=\\sqrt2+\\sqrt3$ は"
+    },
+    {
+      "id": "GAL-W-2.10",
+      "before": "$f(M_a)=M_{f(a)}$",
+      "after": "任意の $f\\in K[X]$ に対し $f(M_a)=M_{f(a)}$"
+    },
+    {
+      "id": "GAL-W-2.10",
+      "before": "$1$ で評価して",
+      "after": "$1_L$ で評価して"
+    },
+    {
+      "id": "GAL-P-2.11",
+      "before": "$K$ の標数が2でなく",
+      "after": "体 $K$ の標数が2でなく"
+    },
+    {
+      "id": "GAL-W-2.12",
+      "before": "$a,b,ab$ がどれも $K$ で平方でないとする（標数は2でない）",
+      "after": "標数が2でない体 $K$ の元 $a,b\\in K$ について，$a,b,ab$ がどれも $K$ で平方でないとする．共通の拡大体内で平方根を選ぶ"
+    },
+    {
+      "id": "GAL-P-2.13",
+      "before": "$a,b$ が $K$ 上代数的であれば",
+      "after": "体拡大 $L/K$ の元 $a,b\\in L$ が $K$ 上代数的であれば"
+    },
+    {
+      "id": "GAL-Q-2.14",
+      "before": "$a$ が $K$ 上超越的なら",
+      "after": "体拡大 $L/K$ の元 $a\\in L$ が $K$ 上超越的なら"
+    },
+    {
+      "id": "GAL-Q-2.15",
+      "before": "を満たす $a$ に対し",
+      "after": "を満たす複素数 $a$ に対し"
+    },
+    {
+      "id": "GAL-D-3.2",
+      "before": "非定数多項式 $f\\in K[X]$ に対し，$f$ が一次式の積に分解し，その根全体が $K$ 上生成する体 $L$",
+      "after": "体 $K$ 上の非定数多項式 $f\\in K[X]$ に対し，$f$ が $L[X]$ で一次式の積に分解し，その根全体が $K$ 上生成する拡大体 $L/K$"
+    },
+    {
+      "id": "GAL-T-3.3",
+      "before": "次数 $n$ の多項式",
+      "after": "次数 $n=\\deg f$ の多項式"
+    },
+    {
+      "id": "GAL-T-3.3",
+      "before": "$f=(X-a)g$ と書け",
+      "after": "$g\\in K(a)[X]$ を用いて $f=(X-a)g$ と書け"
+    },
+    {
+      "id": "GAL-W-3.4",
+      "before": "$X^2-2$ の分解体は",
+      "after": "$\\Q$ 上の $X^2-2$ の分解体は"
+    },
+    {
+      "id": "GAL-W-3.4",
+      "before": "$X^3-2$ の分解体を",
+      "after": "$\\Q$ 上の $X^3-2$ の分解体を"
+    },
+    {
+      "id": "GAL-P-3.5",
+      "before": "$f_1,\\ldots,f_r\\in K[X]$",
+      "after": "体 $K$ 上の多項式 $f_1,\\ldots,f_r\\in K[X]$"
+    },
+    {
+      "id": "GAL-W-3.6",
+      "before": "$X^4-2$ の分解体は",
+      "after": "$\\Q$ 上の $X^4-2$ の $\\C$ 内の分解体は"
+    },
+    {
+      "id": "GAL-P-3.7",
+      "before": "$a$ が $K$ 上代数的で",
+      "after": "体拡大 $L/K$ の元 $a\\in L$ が $K$ 上代数的で"
+    },
+    {
+      "id": "GAL-P-3.7",
+      "before": "$K$ を固定する体準同型は",
+      "after": "拡大体 $M/K$ への $K$ を固定する体準同型 $K(a)\\to M$ は"
+    },
+    {
+      "id": "GAL-W-3.8",
+      "before": "$X^4+1$ は $X\\mapsto X+1$ の変換",
+      "after": "多項式 $X^4+1\\in\\Q[X]$ は $X\\mapsto X+1$ の変換"
+    },
+    {
+      "id": "GAL-P-3.10",
+      "before": "既約多項式 $p\\in K[X]$ の根 $a$ を添加したとき",
+      "after": "体 $K$ 上の既約多項式 $p\\in K[X]$ の根 $a$ を拡大体内に添加したとき"
+    },
+    {
+      "id": "GAL-P-3.10",
+      "before": "係数を $K[X]/(p)$ に送る準同型",
+      "after": "係数を $K[X]/(p)$ に送る準同型 $K[X,Y]\\to(K[X]/(p))[Y]$"
+    },
+    {
+      "id": "GAL-W-3.11",
+      "before": "$a$ を $f=X^3+uX+v$ の一根とする",
+      "after": "体 $K$ と $u,v\\in K$ に対し，$a$ を $f=X^3+uX+v\\in K[X]$ のある拡大体内の一根とする"
+    },
+    {
+      "id": "GAL-Q-3.13",
+      "before": "$K[X]/(p)$ における",
+      "after": "体 $K$ と既約多項式 $p\\in K[X]$ に対し，$K[X]/(p)$ における"
     }
   ],
   "failed": []
