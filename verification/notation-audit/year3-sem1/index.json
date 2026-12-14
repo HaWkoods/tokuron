@@ -1,13 +1,13 @@
 {
   "base_commit": "53a8ec95ea0b852337289bd6200865767a7bb4c5",
-  "scope": "all IDs inventoried; manual notation audit only GAL lectures 1-3",
+  "scope": "all IDs inventoried; manual notation audit only GAL lectures 1-5",
   "courses": {
     "GAL": {
       "total": 211,
       "status_counts": {
-        "reviewed_no_change": 10,
-        "reviewed_revised": 32,
-        "manual_review_pending": 169
+        "reviewed_no_change": 15,
+        "reviewed_revised": 58,
+        "manual_review_pending": 138
       },
       "source_alignment_issues": 0
     },
@@ -319,6 +319,211 @@
       "id": "GAL-Q-3.13",
       "before": "$K[X]/(p)$ における",
       "after": "体 $K$ と既約多項式 $p\\in K[X]$ に対し，$K[X]/(p)$ における"
+    },
+    {
+      "id": "GAL-T-4.2",
+      "before": "$f(a)=g(a)$ なら",
+      "after": "$f,g\\in K[X]$ について $f(a)=g(a)$ なら"
+    },
+    {
+      "id": "GAL-T-4.3",
+      "before": "より一般に基礎体の同型 $\\sigma:K\\to K'$ は $f,\\sigma f$ の分解体間の同型に延長される",
+      "after": "より一般に体の同型 $\\sigma:K\\to K'$ は $f$ の $K$ 上の分解体 $L$ と係数を移した $\\sigma f\\in K'[X]$ の $K'$ 上の分解体 $M$ の間の同型に延長される"
+    },
+    {
+      "id": "GAL-D-4.4",
+      "before": "どの非定数多項式も根をもつ体",
+      "after": "全ての非定数多項式 $f\\in K[X]$ が $K$ 内に根をもつ体 $K$"
+    },
+    {
+      "id": "GAL-T-4.5",
+      "before": "$A=K[T_f:f]$",
+      "after": "$A=K[T_f:f\\in K[X]\\text{ はモニック非定数}]$"
+    },
+    {
+      "id": "GAL-T-4.5",
+      "before": "$I=(f(T_f):f)$ とおく",
+      "after": "$A$ のイデアル $I=(f(T_f):f\\in K[X]\\text{ はモニック非定数})$ とおく"
+    },
+    {
+      "id": "GAL-T-4.6",
+      "before": "任意の埋め込み $K\\to\\Omega$",
+      "after": "任意の体埋め込み $\\sigma:K\\to\\Omega$"
+    },
+    {
+      "id": "GAL-T-4.6",
+      "before": "中間体 $E$ と",
+      "after": "中間体 $K\\subset E\\subset L$ と"
+    },
+    {
+      "id": "GAL-C-4.7",
+      "before": "二つの代数閉包の間には",
+      "after": "体 $K$ の二つの代数閉包 $\\Omega_1,\\Omega_2$ の間には"
+    },
+    {
+      "id": "GAL-C-4.7",
+      "before": "延長定理による埋め込みの像",
+      "after": "延長定理による $K$ 埋め込み $\\Omega_1\\to\\Omega_2$ の像"
+    },
+    {
+      "id": "GAL-W-4.8",
+      "before": "は代数閉包である",
+      "after": "は $\\Q$ の代数閉包である"
+    },
+    {
+      "id": "GAL-W-4.8",
+      "before": "その係数をもつ多項式には",
+      "after": "任意の非定数多項式 $f\\in\\overline{\\Q}[X]$ には"
+    },
+    {
+      "id": "GAL-W-4.9",
+      "before": "$\\Q(t)$ の $t\\mapsto t^2$",
+      "after": "不定元 $t$ の有理関数体 $\\Q(t)$ の自己写像 $\\Q(t)\\to\\Q(t),\\ t\\mapsto t^2$"
+    },
+    {
+      "id": "GAL-P-4.10",
+      "before": "$K\\subset E\\subset\\Omega$ で",
+      "after": "体の包含 $K\\subset E\\subset\\Omega$ で"
+    },
+    {
+      "id": "GAL-P-4.10",
+      "before": "$A$ 係数の任意の非定数多項式",
+      "after": "任意の非定数多項式 $f\\in A[X]$"
+    },
+    {
+      "id": "GAL-W-4.11",
+      "before": "もし次数 $d$ なら",
+      "after": "もし $\\Q$ 上の有限次数 $d$ を持つなら"
+    },
+    {
+      "id": "GAL-W-4.11",
+      "before": "任意の $m\\ge1$",
+      "after": "任意の正整数 $m$"
+    },
+    {
+      "id": "GAL-W-4.13",
+      "before": "$\\Q(\\sqrt[3]2)$ の3個の $\\Q$ 埋め込みは",
+      "after": "$a=\\sqrt[3]2\\in\\R$，$\\omega=e^{2\\pi i/3}$ とすると，$\\Q(a)\\to\\C$ の3個の $\\Q$ 埋め込みは"
+    },
+    {
+      "id": "GAL-Q-4.15",
+      "before": "さらに $K$ の代数閉包",
+      "after": "さらに体 $K$ の代数閉包"
+    },
+    {
+      "id": "GAL-D-5.1",
+      "before": "非零多項式 $f\\in K[X]$ が代数閉包内",
+      "after": "体 $K$ 上の非零多項式 $f\\in K[X]$ が $K$ の代数閉包内"
+    },
+    {
+      "id": "GAL-D-5.1",
+      "before": "代数元 $a$ の最小多項式",
+      "after": "体拡大 $L/K$ の $K$ 上代数的な元 $a\\in L$ の最小多項式"
+    },
+    {
+      "id": "GAL-P-5.2",
+      "before": "$\\Omega[X]$ で $f=(X-a)^m g$",
+      "after": "$K$ の代数閉包 $\\Omega$ における根 $a\\in\\Omega$ に対して，$\\Omega[X]$ で $f=(X-a)^m g$ ($m\\ge1,\\ g\\in\\Omega[X]$)"
+    },
+    {
+      "id": "GAL-P-5.4",
+      "before": "$f'=0$ と",
+      "after": "$f\\in K[X]$ について $f'=0$ と"
+    },
+    {
+      "id": "GAL-P-5.4",
+      "before": "$(x+y)^p=x^p+y^p$",
+      "after": "任意の $x,y\\in K$ について $(x+y)^p=x^p+y^p$"
+    },
+    {
+      "id": "GAL-D-5.5",
+      "before": "全ての代数拡大が分離的である体",
+      "after": "任意の代数拡大 $L/K$ が分離的である体 $K$"
+    },
+    {
+      "id": "GAL-T-5.6",
+      "before": "標数 $p>0$ の体は，Frobenius写像",
+      "after": "標数 $p>0$ の体 $K$ は，Frobenius写像 $K\\to K,\\ x\\mapsto x^p$"
+    },
+    {
+      "id": "GAL-T-5.6",
+      "before": "逆に $a\\notin K^p$ を取ると",
+      "after": "逆に $a\\in K\\setminus K^p$ を取り，$K$ の代数閉包内で $b^p=a$ となる $b$ を選ぶと"
+    },
+    {
+      "id": "GAL-W-5.7",
+      "before": "$K=\\F_p(t)$ において",
+      "after": "素数 $p$ と不定元 $t$ に対し $K=\\F_p(t)$ において"
+    },
+    {
+      "id": "GAL-W-5.7",
+      "before": "$t=(g/h)^p$ とすると",
+      "after": "$g,h\\in\\F_p[t]$，$h\\ne0$ に対して $t=(g/h)^p$ とすると"
+    },
+    {
+      "id": "GAL-W-5.7",
+      "before": "$K(a)\\to\\Omega$ の $K$ 埋め込み",
+      "after": "$K$ の代数閉包 $\\Omega$ に $a$ を取ったときの $K(a)\\to\\Omega$ の $K$ 埋め込み"
+    },
+    {
+      "id": "GAL-P-5.8",
+      "before": "標数 $p>0$ の既約多項式 $f$",
+      "after": "標数 $p>0$ の体 $K$ 上の既約多項式 $f\\in K[X]$"
+    },
+    {
+      "id": "GAL-P-5.8",
+      "before": "$g$ は既約分離多項式，$e\\ge0$",
+      "after": "$g\\in K[X]$ は既約分離多項式，$e$ は非負整数"
+    },
+    {
+      "id": "GAL-P-5.8",
+      "before": "$g(Y)=c\\prod_j(Y-b_j)$ とすると",
+      "after": "$K$ の代数閉包 $\\Omega$ 内で $g(Y)=c\\prod_j(Y-b_j)$ とすると"
+    },
+    {
+      "id": "GAL-D-5.9",
+      "before": "標数 $p>0$ で，ある $e\\ge0$ に対し $a^{p^e}\\in K$ となる代数元",
+      "after": "標数 $p>0$ の体拡大 $L/K$ において，ある非負整数 $e$ に対し $a^{p^e}\\in K$ となる $K$ 上代数的な元 $a\\in L$"
+    },
+    {
+      "id": "GAL-P-5.10",
+      "before": "代数元 $a$ が",
+      "after": "標数 $p>0$ の体拡大 $L/K$ の $K$ 上代数的な元 $a\\in L$ が"
+    },
+    {
+      "id": "GAL-P-5.10",
+      "before": "前者から $m$ は",
+      "after": "$m=m_{a,K}$ とする．前者から $m$ は"
+    },
+    {
+      "id": "GAL-W-5.11",
+      "before": "有限体の Frobenius は",
+      "after": "有限体 $K$（標数 $p$）の Frobenius $K\\to K,\\ x\\mapsto x^p$ は"
+    },
+    {
+      "id": "GAL-P-5.12",
+      "before": "となる $r$ が存在",
+      "after": "となる非負整数 $r$ が存在"
+    },
+    {
+      "id": "GAL-P-5.12",
+      "before": "となる $s$ が存在",
+      "after": "となる非負整数 $s$ が存在"
+    },
+    {
+      "id": "GAL-W-5.13",
+      "before": "$K=\\F_p(t)$，$f=X^{2p}-t$ とし $p$ は奇素数とする",
+      "after": "奇素数 $p$ と不定元 $t$ に対し，$K=\\F_p(t)$，$f=X^{2p}-t\\in K[X]$ とする"
+    },
+    {
+      "id": "GAL-P-5.14",
+      "before": "代数閉包で $b^p=a$ となる $b$",
+      "after": "$E$ の代数閉包 $\\Omega$ で $b^p=a$ となる $b\\in\\Omega$"
+    },
+    {
+      "id": "GAL-Q-5.16",
+      "before": "標数 $p$ の拡大で純非分離元全体",
+      "after": "標数 $p>0$ の体拡大 $L/K$ で $K$ 上純非分離的な元 $a\\in L$ の全体"
     }
   ],
   "failed": []
