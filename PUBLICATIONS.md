@@ -35,7 +35,7 @@
 - [多様体論Ⅱ（第2稿・改訂確認版・A4・31頁・全15回）](docs/pdf-revised/MAN2.pdf) — [原稿](lectures/MAN2/main.tex) — [改訂・公開記録](verification/drafts/MAN2-pdf-revision-002.md)。全219知識項目の意味照合・全対象形式検証・先行参照の意味監査・独立数学査読は未完了。正式完成版ではない。
 
 
-- [体論・Galois理論（第2稿・改訂確認版・A4・32頁・全15回）](docs/pdf-revised/GAL.pdf) — [原稿](lectures/GAL/main.tex) — [改訂・公開記録](verification/drafts/GAL-pdf-revision-002.md)。全211知識項目の意味照合・全対象形式検証・先行参照の意味監査・独立数学査読は未完了。正式完成版ではない。
+- [体論・Galois理論（記号明示監査確認版・A4・34頁・全15回）](docs/pdf-revised/GAL.pdf) — [原稿](lectures/GAL/main.tex) — [改訂・公開記録](verification/drafts/GAL-pdf-revision-002.md)。全211知識項目の意味照合・全対象形式検証・先行参照の意味監査・独立数学査読は未完了。正式完成版ではない。
 
 
 - [数理統計学Ⅰ（記号明示改訂確認版・A4・30頁・全15回）](docs/pdf-revised/STAT1.pdf) — [原稿](lectures/STAT1/main.tex) — [制作・公開記録](verification/drafts/STAT1-pdf-draft-review.md)。全185知識項目の意味照合・全対象形式検証・先行参照の意味監査・独立数学査読は未完了。正式完成版ではない。 — 2026-12-14の記号明示改訂。当該既存検証・改訂記録は前版を含む履歴であり、現行全対象の独立査読・再形式検証は未完。
@@ -122,3 +122,7 @@
 | MAN1 | 16684524058 | 32 |
 | ODE2 | 16684811871 | 35 |
 | STAT1 | 16684784119 | 30 |
+
+### 2026-12-14 体論・Galois理論の記号明示監査確認版
+
+- [監査・公開検査記録](verification/notation-audit/year3-sem1/GAL-publication.md)。211項目個別点検（179修正・32修正不要）、272箇所改訂。正式完成版ではない。残る11科目の個別監査・公開は未完了。
