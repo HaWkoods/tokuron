@@ -1,0 +1,101 @@
+name: Finish GAL audit and build candidate
+on:
+  push:
+    branches: ['revision/year3-sem1-notation-audit-2026-12-14']
+    paths: ['.github/workflows/finish-gal-audit.yml']
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Finish outstanding notation item
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import json, hashlib
+          from collections import Counter
+          def blob(s):
+              b=s.encode();return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+          root=Path('verification/notation-audit/year3-sem1')
+          jp=Path('registry/knowledge/GAL.json');j=json.loads(jp.read_text())
+          ap=root/'GAL.json';a=json.loads(ap.read_text())
+          ip=root/'index.json';i=json.loads(ip.read_text())
+          edits=[
+              ('GAL-P-12.12','（$V_{ki}=a_k^{i-1}$）','（$V=(a_k^{i-1})_{1\\le k,i\\le n}$）'),
+              ('GAL-T-13.3','と同一視 とすれば','と同一視すると'),
+              ('GAL-P-8.10','とすれば 写像','とし，写像'),
+              ('GAL-W-9.5','ここで $r(a)=\\omega a,\\ r(\\omega)=\\omega$，$s$ は複素共役である．','上で定めた $r,s$ に対し，'),
+              ('GAL-T-15.4','分解体を $L/K$，$G$ をその群','分解体を $L$，$G=\\Gal(L/K)$'),
+          ]
+          rec={r['id']:r for r in j['records']}
+          def sync(obj,p,h):
+              if isinstance(obj,dict):
+                  if obj.get('source_path',obj.get('path'))==p:
+                      for k in ('source_blob_sha','blob_sha'):
+                          if k in obj:obj[k]=h
+                  for v in obj.values():sync(v,p,h)
+              elif isinstance(obj,list):
+                  for v in obj:sync(v,p,h)
+          for ident,before,after in edits:
+              r=rec[ident];p=r['source_path'];path=Path(p);old=path.read_text();ls=old.splitlines(keepends=True)
+              start,end=r['start_line'],r['end_line'];seg=''.join(ls[start-1:end]);assert seg.count(before)==1,(ident,seg)
+              new=seg.replace(before,after,1);assert len(new.splitlines(keepends=True))==end-start+1
+              ls[start-1:end]=new.splitlines(keepends=True)
+              for k in ('full_tex','statement_tex','proof_tex','proof_or_solution_tex'):
+                  if r.get(k) and before in r[k]:
+                      assert r[k].count(before)==1
+                      r[k]=r[k].replace(before,after,1)
+              s=''.join(ls);assert s.count('\n')==old.count('\n')
+              h=blob(s)
+              for k in ('source_files','lectures','records','items','unnumbered_selected','unnumbered_revision_notes'):
+                  if k in j:sync(j[k],p,h)
+              for rr in j['records']:
+                  if rr['source_path']==p:
+                      t=''.join(ls[rr['start_line']-1:rr['end_line']])
+                      for k in ('full_tex','statement_tex','proof_tex','proof_or_solution_tex'):
+                          if rr.get(k):assert rr[k] in t,(rr['id'],k)
+              for row in a['rows']:
+                  if row['source']==p:row['source_blob']=h
+                  if row['id']==ident and ident=='GAL-P-12.12':
+                      row['status']='reviewed_revised';row['reason']='修正：最小多項式の根の所在と行列Vの添字を明示。'
+              path.write_text(s)
+              i['GAL_lecture1_changes'].append({'id':ident,'before':before,'after':after})
+          i['failed']=[]
+          counts=dict(Counter(r['status'] for r in a['rows']))
+          assert counts.get('manual_review_pending',0)==0
+          a['counts']=counts;i['courses']['GAL']['status_counts']=counts
+          i['scope']='all IDs inventoried; individual notation audit completed for GAL only'
+          i['GAL_notation_edits']=i.pop('GAL_lecture1_changes')
+          j['notation_audit_finish_2026_12_14']={'status':'all 211 GAL IDs individually reviewed for notation only','changes':[{'id':x,'before':y,'after':z} for x,y,z in edits],'independent_review_pending':True,'published_pdf_unchanged':True}
+          for path,data in ((jp,j),(ap,a),(ip,i)):path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
+          rp=root/'README.md';t=rp.read_text().replace('| [GAL](GAL.json) | 211 | 178 | 32 | 1 | 0 |','| [GAL](GAL.json) | 211 | 179 | 32 | 0 | 0 |')
+          t+='\nGALは全211知識IDの個別記号点検を完了（179項目修正、32項目修正不要）。残る11科目は個別精査未完。公開PDFは未変更。\n'
+          rp.write_text(t)
+          PY
+          python3 scripts/update-indexes.py
+          python3 scripts/update-indexes.py --check
+          git rm .github/workflows/finish-gal-audit.yml
+          git add lectures registry verification
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Finish individual GAL notation audit and correct final wording"
+          git push origin HEAD:revision/year3-sem1-notation-audit-2026-12-14
+          git rev-parse HEAD > /tmp/gal-audit-source.txt
+      - name: Install TeX
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y texlive-lang-japanese texlive-latex-extra texlive-fonts-recommended poppler-utils lmodern fonts-ipafont
+      - name: Build GAL candidate
+        run: |
+          bash scripts/build-pdf.sh GAL current
+          cp /tmp/gal-audit-source.txt build/GAL-review/audit-source-commit.txt
+      - name: Save candidate and diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lecture-GAL-audited-current
+          path: build/GAL-review/
+          if-no-files-found: warn
+          retention-days: 14
