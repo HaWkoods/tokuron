@@ -1,13 +1,13 @@
 {
   "base_commit": "53a8ec95ea0b852337289bd6200865767a7bb4c5",
-  "scope": "all IDs inventoried; manual notation audit only GAL lectures 1-11",
+  "scope": "all IDs inventoried; manual notation audit only GAL lectures 1-15",
   "courses": {
     "GAL": {
       "total": 211,
       "status_counts": {
-        "reviewed_no_change": 26,
-        "reviewed_revised": 126,
-        "manual_review_pending": 59
+        "reviewed_no_change": 32,
+        "reviewed_revised": 178,
+        "manual_review_pending": 1
       },
       "source_alignment_issues": 0
     },
@@ -979,7 +979,457 @@
       "id": "GAL-Q-11.13",
       "before": "$\\Q(\\zeta_{12})$ の全中間体",
       "after": "$\\zeta_{12}=e^{2\\pi i/12}$ に対し $\\Q(\\zeta_{12})/\\Q$ の全中間体"
+    },
+    {
+      "id": "GAL-P-12.2",
+      "before": "ノルムは乗法的",
+      "after": "ノルム $\\Nm:L\\to K$ は乗法的"
+    },
+    {
+      "id": "GAL-P-12.2",
+      "before": "$\\Nm(a)=0$ と",
+      "after": "$a\\in L$ に対し $\\Nm(a)=0$ と"
+    },
+    {
+      "id": "GAL-P-12.2",
+      "before": "$M_{a+b}=M_a+M_b$",
+      "after": "$a,b\\in L,c\\in K$ に対して $M_{a+b}=M_a+M_b$"
+    },
+    {
+      "id": "GAL-T-12.3",
+      "before": "$K(a)$ 上の基底 $v_1,\\ldots,v_r$",
+      "after": "$L$ の $K(a)$ 上の基底 $v_1,\\ldots,v_r$"
+    },
+    {
+      "id": "GAL-T-12.3",
+      "before": "$x\\mapsto xv_j$ によって共役",
+      "after": "$K$ 線形同型 $K(a)\\to K(a)v_j,\\ x\\mapsto xv_j$ によって共役"
+    },
+    {
+      "id": "GAL-C-12.4",
+      "before": "最小多項式が $m_{a,K}",
+      "after": "最小多項式（次数 $d$，係数 $c_i\\in K$）が $m_{a,K}"
+    },
+    {
+      "id": "GAL-T-12.5",
+      "before": "$L/K$ が有限分離拡大なら",
+      "after": "$L/K$ が有限分離拡大で $a\\in L$，$\\Omega$ が $L$ を含む $K$ の代数閉包なら"
+    },
+    {
+      "id": "GAL-T-12.5",
+      "before": "各 $K(a)/K$ 埋め込みは",
+      "after": "$r=[L:K(a)]$ とする．各 $K$ 埋め込み $K(a)\\to\\Omega$ は"
+    },
+    {
+      "id": "GAL-P-12.6",
+      "before": "$E/K$ の各埋め込み",
+      "after": "$L$ を含む $K$ の代数閉包 $\\Omega$ と任意の $a\\in L$ を固定する．$E/K$ の各 $K$ 埋め込み"
+    },
+    {
+      "id": "GAL-W-12.7",
+      "before": "について\n",
+      "after": "の $\\Q$ 上の基底 $1,\\sqrt d$ と $a,b\\in\\Q$ について\n"
+    },
+    {
+      "id": "GAL-P-12.8",
+      "before": "双線形形式 $B(a,b)=",
+      "after": "$K$ 双線形形式 $B:L\\times L\\to K,\\ B(a,b)="
+    },
+    {
+      "id": "GAL-P-12.8",
+      "before": "$\\sum_\\sigma \\sigma$",
+      "after": "$\\sum_{\\sigma\\in\\Hom_K(L,\\Omega)}\\sigma$（$\\Omega$ は $K$ の代数閉包）"
+    },
+    {
+      "id": "GAL-P-12.8",
+      "before": "任意の $a\\ne0$",
+      "after": "任意の非零元 $a\\in L$"
+    },
+    {
+      "id": "GAL-W-12.9",
+      "before": "双対基底は",
+      "after": "トレース形式に関する双対基底は"
+    },
+    {
+      "id": "GAL-P-12.10",
+      "before": "$L=\\F_{q^n},K=\\F_q$ について",
+      "after": "素数冪 $q$ と正整数 $n$ に対し，$L=\\F_{q^n}$，その部分体 $K=\\F_q$ と元 $a\\in L$ について"
+    },
+    {
+      "id": "GAL-P-12.11",
+      "before": "有限分離拡大 $L/K$ の基底",
+      "after": "有限分離拡大 $L/K$ の $K$ 上の基底"
+    },
+    {
+      "id": "GAL-P-12.11",
+      "before": "基底変換行列 $A$",
+      "after": "基底変換行列 $A\\in\\operatorname{GL}_n(K)$"
+    },
+    {
+      "id": "GAL-P-12.11",
+      "before": "その行列 $B$ は",
+      "after": "その行列 $B=(\\Tr_{L/K}(u_i u_j))_{ij}$ は"
+    },
+    {
+      "id": "GAL-P-12.12",
+      "before": "有限分離単拡大 $L=K(a)$ の最小多項式の相異なる根",
+      "after": "有限分離単拡大 $L=K(a)$ の生成元 $a$ の最小多項式 $m_{a,K}$ の $K$ の代数閉包内の相異なる根"
+    },
+    {
+      "id": "GAL-W-12.13",
+      "before": "$a^3=2$ とし $L=\\Q(a)$ とする",
+      "after": "$a=\\sqrt[3]2$ とし $L=\\Q(a)$，跡は $\\Tr_{L/\\Q}$ とする"
+    },
+    {
+      "id": "GAL-Q-12.14",
+      "before": "$a^3=2$ とし $\\Q(a)$ で",
+      "after": "$a=\\sqrt[3]2$ とし $\\Q(a)/\\Q$ の"
+    },
+    {
+      "id": "GAL-Q-12.15",
+      "before": "非分離拡大",
+      "after": "素数 $p$ と不定元 $t$ に対し，非分離拡大"
+    },
+    {
+      "id": "GAL-T-13.1",
+      "before": "$\\charac K\\ne2$ のとき任意の二次拡大",
+      "after": "標数が2でない体 $K$ の任意の二次拡大 $L/K$"
+    },
+    {
+      "id": "GAL-T-13.1",
+      "before": "生成元 $a\\notin K$ の最小多項式を $X^2+bX+c$",
+      "after": "生成元 $a\\in L\\setminus K$ の最小多項式を $X^2+bX+c$ ($b,c\\in K$)"
+    },
+    {
+      "id": "GAL-T-13.1",
+      "before": "二根は $\\pm\\sqrt d$",
+      "after": "$X^2-d$ の二根は $\\pm\\sqrt d$"
+    },
+    {
+      "id": "GAL-T-13.3",
+      "before": "$\\charac K\\ne2$ とし",
+      "after": "体 $K$ の標数を2でないとし"
+    },
+    {
+      "id": "GAL-T-13.3",
+      "before": "$G=\\Gal(L/K)\\subset S_n$",
+      "after": "$n=\\deg f$，根への作用で $G=\\Gal(L/K)\\subset S_n$ と同一視"
+    },
+    {
+      "id": "GAL-T-13.3",
+      "before": "$\\Delta$ は根の置換",
+      "after": "$f$ の根を $a_1,\\ldots,a_n\\in L$ とし，$\\Delta=\\prod_{i<j}(a_i-a_j)$ とおく．$\\Delta$ は根の置換"
+    },
+    {
+      "id": "GAL-C-13.4",
+      "before": "標数が2でない体上の分離既約三次多項式の群",
+      "after": "標数が2でない体 $K$ 上の分離既約三次多項式 $f\\in K[X]$ のGalois群"
+    },
+    {
+      "id": "GAL-P-13.5",
+      "before": "$f=X^3+uX+v$ の判別式",
+      "after": "体 $K$ と $u,v\\in K$ に対し $f=X^3+uX+v\\in K[X]$ の判別式"
+    },
+    {
+      "id": "GAL-P-13.5",
+      "before": "根 $a,b,c$ に対し",
+      "after": "$K$ の代数閉包内の根を重複度込みで $(a_1,a_2,a_3)=(a,b,c)$ とすると"
+    },
+    {
+      "id": "GAL-P-13.5",
+      "before": "$\\prod f'(a_i)=-D$",
+      "after": "$\\prod_{i=1}^3 f'(a_i)=-D(f)$"
+    },
+    {
+      "id": "GAL-W-13.6",
+      "before": "$X^3-2$ の判別式",
+      "after": "$\\Q$ 上の $X^3-2$ の判別式"
+    },
+    {
+      "id": "GAL-W-13.7",
+      "before": "$L=\\Q(a,i)$，$a^4=2$ とする",
+      "after": "$a=\\sqrt[4]2$ とし $L=\\Q(a,i)$ とする"
+    },
+    {
+      "id": "GAL-W-13.7",
+      "before": "は自己同型である",
+      "after": "は $L$ の $\\Q$ 自己同型である"
+    },
+    {
+      "id": "GAL-P-13.8",
+      "before": "モニック分離四次式 $f=X^4+bX^3+cX^2+dX+e$ の根",
+      "after": "体 $K$ 上のモニック分離四次式 $f=X^4+bX^3+cX^2+dX+e\\in K[X]$ の分解体 $L$ 内の根"
+    },
+    {
+      "id": "GAL-P-13.8",
+      "before": "Galois群はこの三元",
+      "after": "根への作用で $S_4$ の部分群とみなした $G=\\Gal(L/K)$ はこの三元"
+    },
+    {
+      "id": "GAL-W-13.9",
+      "before": "$\\charac K\\ne2$ とし，$f$ は",
+      "after": "体 $K$ の標数を2でないとし，$f\\in K[X]$ は"
+    },
+    {
+      "id": "GAL-W-13.9",
+      "before": "$G$ の位数は4",
+      "after": "$f$ のGalois群 $G$ の位数は4"
+    },
+    {
+      "id": "GAL-W-13.10",
+      "before": "$L=\\Q(a,i)$ ($a^4=2$)，$G=\\langle r,s\\rangle$ を上の二面体群とする",
+      "after": "$a=\\sqrt[4]2$，$L=\\Q(a,i)$ とし，$G=\\Gal(L/\\Q)=\\langle r,s\\rangle$（$r(a)=ia,r(i)=i$，$s$ は複素共役）とする"
+    },
+    {
+      "id": "GAL-P-13.11",
+      "before": "既約分離四次式について三次分解式",
+      "after": "体 $K$ 上のモニック既約分離四次式 $f\\in K[X]$ について三次分解式 $R_f$"
+    },
+    {
+      "id": "GAL-P-13.11",
+      "before": "このとき $G$ は",
+      "after": "このとき $f$ の分解体を $L$ とすると $G=\\Gal(L/K)$ は"
+    },
+    {
+      "id": "GAL-Q-13.13",
+      "before": "$X^4-2$ に対して",
+      "after": "$\\Q$ 上の $X^4-2$ に対して"
+    },
+    {
+      "id": "GAL-T-14.1",
+      "before": "$b^n=a$ なら",
+      "after": "$K$ の代数閉包内の元 $b$ が $b^n=a$ を満たすなら"
+    },
+    {
+      "id": "GAL-T-14.1",
+      "before": "$\\sigma\\mapsto\\sigma(b)/b\\in\\mu_n$ と定める",
+      "after": "$\\Gal(K(b)/K)\\to\\mu_n,\\ \\sigma\\mapsto\\sigma(b)/b$ と定める"
+    },
+    {
+      "id": "GAL-P-14.2",
+      "before": "生成元を $\\sigma$",
+      "after": "$\\Gal(L/K)$ の生成元を $\\sigma$"
+    },
+    {
+      "id": "GAL-P-14.2",
+      "before": "となる $x$ を取り",
+      "after": "となる $x\\in L$ を取り"
+    },
+    {
+      "id": "GAL-W-14.4",
+      "before": "$L/K$ の次数が2なら",
+      "after": "標数2でない体 $K$ の二次拡大 $L/K$ なら"
+    },
+    {
+      "id": "GAL-W-14.4",
+      "before": "非自明な自己同型 $\\sigma$",
+      "after": "非自明な $K$ 自己同型 $\\sigma:L\\to L$"
+    },
+    {
+      "id": "GAL-W-14.4",
+      "before": "となる $x$ から",
+      "after": "となる $x\\in L$ から"
+    },
+    {
+      "id": "GAL-P-14.5",
+      "before": "上の $L/K$ において $L_j=\\{x:",
+      "after": "位数 $n$ の巡回Galois拡大 $L/K$ で $K$ が原始 $n$ 乗根 $\\zeta$ を含むとする．$\\Gal(L/K)$ の生成元 $\\sigma$ と $\\sigma(b)=\\zeta b$ を満たす非零元 $b\\in L$ を選ぶ．整数 $0\\le j<n$ に対し $L_j=\\{x\\in L:"
+    },
+    {
+      "id": "GAL-W-14.6",
+      "before": "$\\Q(\\sqrt[3]2)/\\Q$ は",
+      "after": "$a=\\sqrt[3]2$，$\\omega=e^{2\\pi i/3}$ とすると $\\Q(a)/\\Q$ は"
+    },
+    {
+      "id": "GAL-P-14.7",
+      "before": "$K$ が原始 $\\ell$ 乗根",
+      "after": "体 $K$ が原始 $\\ell$ 乗根"
+    },
+    {
+      "id": "GAL-P-14.7",
+      "before": "$b^\\ell=a$ とすると",
+      "after": "$K$ の代数閉包内で $b^\\ell=a$ となる元 $b$ を取ると"
+    },
+    {
+      "id": "GAL-W-14.8",
+      "before": "$K$ が原始 $\\ell$ 乗根を含み",
+      "after": "素数 $\\ell$ に対し体 $K$ が原始 $\\ell$ 乗根 $\\zeta$ を含み"
+    },
+    {
+      "id": "GAL-W-14.8",
+      "before": "$b^\\ell=a$ とする",
+      "after": "$K$ の代数閉包内で $b^\\ell=a$ となる $b$ を取る"
+    },
+    {
+      "id": "GAL-W-14.8",
+      "before": "$d^\\ell=c$ ($d\\in K(b)$) なら",
+      "after": "$\\Gal(K(b)/K)$ の生成元 $\\sigma$ を $\\sigma(b)=\\zeta b$ となるように取る．$d^\\ell=c$ ($d\\in K(b)$) なら"
+    },
+    {
+      "id": "GAL-W-14.8",
+      "before": "($e\\in K$) と書ける",
+      "after": "($e\\in K,\\ 0\\le j<\\ell$) と書ける"
+    },
+    {
+      "id": "GAL-T-14.9",
+      "before": "となる $x$ を選ぶ",
+      "after": "となる $x\\in L$ を選ぶ"
+    },
+    {
+      "id": "GAL-W-14.10",
+      "before": "の元 $a=x+y\\sqrt d$",
+      "after": "の元 $a=x+y\\sqrt d$ ($x,y\\in K$)"
+    },
+    {
+      "id": "GAL-W-14.10",
+      "before": "$a\\ne-1$ の場合",
+      "after": "非自明な $K$ 自己同型を $\\sigma$ とする．$a\\ne-1$ の場合"
+    },
+    {
+      "id": "GAL-T-14.11",
+      "before": "に対して $\\Tr(a)=0$",
+      "after": "に対して $a\\in L$ とすると，$\\Tr_{L/K}(a)=0$"
+    },
+    {
+      "id": "GAL-P-14.12",
+      "before": "本命題では標数 $p>0$ とする",
+      "after": "本命題では体 $K$ の標数を $p>0$ とする"
+    },
+    {
+      "id": "GAL-P-14.12",
+      "before": "一根 $b$ の全共役候補",
+      "after": "$K$ の代数閉包内の一根 $b$ の全共役候補"
+    },
+    {
+      "id": "GAL-P-14.12",
+      "before": "逆に位数 $p$ の巡回拡大では",
+      "after": "逆に位数 $p$ の巡回Galois拡大 $L/K$ とその群の生成元 $\\sigma$ に対して"
+    },
+    {
+      "id": "GAL-Q-14.13",
+      "before": "上の巡回拡大で",
+      "after": "位数 $n$ の巡回Galois拡大 $L/K$ で $K$ が原始 $n$ 乗根 $\\zeta$ を含むとする．生成元 $\\sigma\\in\\Gal(L/K)$ と $\\sigma(b)=\\zeta b$ なる非零元 $b\\in L$，$L_j=\\{x\\in L:\\sigma(x)=\\zeta^jx\\}$ ($0\\le j<n$) に対し"
+    },
+    {
+      "id": "GAL-Q-14.14",
+      "before": "$\\Q(\\omega)$ 上で",
+      "after": "$\\omega=e^{2\\pi i/3}$ とし，$\\Q(\\omega)$ 上で"
+    },
+    {
+      "id": "GAL-T-14.9",
+      "before": "写像 $T=\\sum_{j=0}^{n-1}c_j\\sigma^j$ は",
+      "after": "$K$ 線形写像 $T:L\\to L$ を $T=\\sum_{j=0}^{n-1}c_j\\sigma^j$ と定めると，これは"
+    },
+    {
+      "id": "GAL-D-15.1",
+      "before": "$K=E_0\\subset E_1\\subset\\cdots\\subset E_r$ が各",
+      "after": "非負整数 $r$ に対する体の包含列 $K=E_0\\subset E_1\\subset\\cdots\\subset E_r$ が各 $1\\le j\\le r$ で"
+    },
+    {
+      "id": "GAL-D-15.1",
+      "before": "($n_j\\ge1$)",
+      "after": "（$n_j$ は正整数）"
+    },
+    {
+      "id": "GAL-L-15.2",
+      "before": "各 $G_{j+1}\\trianglelefteq G_j$",
+      "after": "各整数 $0\\le j<s$ で $G_{j+1}\\trianglelefteq G_j$"
+    },
+    {
+      "id": "GAL-T-15.3",
+      "before": "与えられた冪根の塔を $E_j$ とする",
+      "after": "$K$ の代数閉包 $\\Omega$ 内で与えられた冪根の塔を $K=E_0\\subset\\cdots\\subset E_r$，$E_j=E_{j-1}(b_j)$ とする"
+    },
+    {
+      "id": "GAL-T-15.3",
+      "before": "$M_0=K(\\zeta_N)$ を取る",
+      "after": "$\\Omega$ 内の原始 $N$ 乗根 $\\zeta_N$ に対し $M_0=K(\\zeta_N)$ を取る"
+    },
+    {
+      "id": "GAL-T-15.4",
+      "before": "標数0の体 $K$ 上の非定数多項式のGalois群",
+      "after": "標数0の体 $K$ 上の非定数多項式 $f\\in K[X]$ のGalois群"
+    },
+    {
+      "id": "GAL-T-15.4",
+      "before": "$L/K$ を分解体，$G$ をその群",
+      "after": "$K$ の代数閉包内の $f$ の分解体を $L/K$，$G$ をその群"
+    },
+    {
+      "id": "GAL-T-15.4",
+      "before": "$b^{\\ell}\\in F_j$",
+      "after": "$b^{\\ell}\\in F_j$（$\\ell=[F_{j+1}:F_j]$）"
+    },
+    {
+      "id": "GAL-C-15.5",
+      "before": "標数0の体上の次数1以上4以下の多項式",
+      "after": "標数0の体 $K$ 上の次数1以上4以下の多項式 $f\\in K[X]$"
+    },
+    {
+      "id": "GAL-C-15.5",
+      "before": "列 $S_4\\trianglerighteq A_4",
+      "after": "$C_2$ を $V_4$ の位数2部分群とすると，列 $S_4\\trianglerighteq A_4"
+    },
+    {
+      "id": "GAL-L-15.6",
+      "before": "$G\\subset S_p$ ($p$ は素数) が推移的",
+      "after": "素数 $p$ と部分群 $G\\subset S_p$ に対し，$G$ が $\\{1,\\ldots,p\\}$ 上推移的"
+    },
+    {
+      "id": "GAL-T-15.7",
+      "before": "根へのGalois群 $G\\subset S_5$ の作用",
+      "after": "$f$ の $\\Q$ 上の分解体 $L\\subset\\C$ のGalois群 $G=\\Gal(L/\\Q)\\subset S_5$ の根への作用"
+    },
+    {
+      "id": "GAL-W-15.8",
+      "before": "$X^5-2$ の分解体",
+      "after": "$\\zeta_5=e^{2\\pi i/5}$ とすると，$\\Q$ 上の $X^5-2$ の分解体"
+    },
+    {
+      "id": "GAL-W-15.9",
+      "before": "標数0で $f=X^3+uX+v$ とする",
+      "after": "標数0の体 $K$ と $u,v\\in K$ に対し $f=X^3+uX+v\\in K[X]$ とする"
+    },
+    {
+      "id": "GAL-W-15.9",
+      "before": "$x=A+B$ と置く",
+      "after": "$K$ の代数閉包内の元 $A,B$ により $x=A+B$ と置く"
+    },
+    {
+      "id": "GAL-P-15.10",
+      "before": "標数0の体 $K$ 上の代数元 $a$",
+      "after": "標数0の体 $K$ の代数閉包内の元 $a$"
+    },
+    {
+      "id": "GAL-W-15.11",
+      "before": "$\\sqrt[3]2$ は次数3",
+      "after": "基礎体を $\\Q$ とし $\\zeta_n=e^{2\\pi i/n}$ とする．$\\sqrt[3]2$ は次数3"
+    },
+    {
+      "id": "GAL-W-15.12",
+      "before": "ゆえに分解体のGalois群の位数",
+      "after": "ゆえに $f$ の $\\Q$ 上のGalois群 $G$ の位数"
+    },
+    {
+      "id": "GAL-Q-15.15",
+      "before": "任意の $n\\ge1$ について",
+      "after": "任意の正整数 $n$ について $\\Q$ 上"
+    },
+    {
+      "id": "GAL-W-2.5",
+      "before": "拡大した基礎体上の最小多項式は元の最小多項式を割る",
+      "after": "体の包含 $K\\subset E\\subset L$ と $K$ 上代数的な $b\\in L$ に対し，$m_{b,E}$ は $m_{b,K}$ を $E[X]$ で割る"
+    },
+    {
+      "id": "GAL-T-6.1",
+      "before": "有限拡大 $L/K$ と$K$ の代数閉包 $\\Omega$ に対して",
+      "after": "有限拡大 $L/K$ を $K$ の代数閉包 $\\Omega$ 内に実現する．このとき"
     }
   ],
-  "failed": []
+  "failed": [
+    {
+      "id": "GAL-P-12.12",
+      "before": "($V_{ki}=a_k^{i-1}$)"
+    }
+  ]
 }
