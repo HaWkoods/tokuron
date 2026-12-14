@@ -1,13 +1,12 @@
 {
   "base_commit": "53a8ec95ea0b852337289bd6200865767a7bb4c5",
-  "scope": "all IDs inventoried; manual notation audit only GAL lectures 1-15",
+  "scope": "all IDs inventoried; individual notation audit completed for GAL only",
   "courses": {
     "GAL": {
       "total": 211,
       "status_counts": {
         "reviewed_no_change": 32,
-        "reviewed_revised": 178,
-        "manual_review_pending": 1
+        "reviewed_revised": 179
       },
       "source_alignment_issues": 0
     },
@@ -89,7 +88,8 @@
       "source_alignment_issues": 0
     }
   },
-  "GAL_lecture1_changes": [
+  "failed": [],
+  "GAL_notation_edits": [
     {
       "id": "GAL-P-1.2",
       "before": "標数が $0$ ならば",
@@ -1424,12 +1424,31 @@
       "id": "GAL-T-6.1",
       "before": "有限拡大 $L/K$ と$K$ の代数閉包 $\\Omega$ に対して",
       "after": "有限拡大 $L/K$ を $K$ の代数閉包 $\\Omega$ 内に実現する．このとき"
-    }
-  ],
-  "failed": [
+    },
     {
       "id": "GAL-P-12.12",
-      "before": "($V_{ki}=a_k^{i-1}$)"
+      "before": "（$V_{ki}=a_k^{i-1}$）",
+      "after": "（$V=(a_k^{i-1})_{1\\le k,i\\le n}$）"
+    },
+    {
+      "id": "GAL-T-13.3",
+      "before": "と同一視 とすれば",
+      "after": "と同一視すると"
+    },
+    {
+      "id": "GAL-P-8.10",
+      "before": "とすれば 写像",
+      "after": "とし，写像"
+    },
+    {
+      "id": "GAL-W-9.5",
+      "before": "ここで $r(a)=\\omega a,\\ r(\\omega)=\\omega$，$s$ は複素共役である．",
+      "after": "上で定めた $r,s$ に対し，"
+    },
+    {
+      "id": "GAL-T-15.4",
+      "before": "分解体を $L/K$，$G$ をその群",
+      "after": "分解体を $L$，$G=\\Gal(L/K)$"
     }
   ]
 }
