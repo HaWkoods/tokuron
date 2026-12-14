@@ -1,0 +1,160 @@
+{
+  "base_commit": "53a8ec95ea0b852337289bd6200865767a7bb4c5",
+  "scope": "all IDs inventoried; manual notation audit only GAL lecture 1",
+  "courses": {
+    "GAL": {
+      "total": 211,
+      "status_counts": {
+        "reviewed_no_change": 5,
+        "reviewed_revised": 10,
+        "manual_review_pending": 196
+      },
+      "source_alignment_issues": 0
+    },
+    "NT": {
+      "total": 221,
+      "status_counts": {
+        "manual_review_pending": 221
+      },
+      "source_alignment_issues": 0
+    },
+    "FA1": {
+      "total": 202,
+      "status_counts": {
+        "manual_review_pending": 202
+      },
+      "source_alignment_issues": 0
+    },
+    "CX2": {
+      "total": 170,
+      "status_counts": {
+        "manual_review_pending": 170
+      },
+      "source_alignment_issues": 0
+    },
+    "MAN2": {
+      "total": 219,
+      "status_counts": {
+        "manual_review_pending": 219
+      },
+      "source_alignment_issues": 0
+    },
+    "AT1": {
+      "total": 260,
+      "status_counts": {
+        "manual_review_pending": 260
+      },
+      "source_alignment_issues": 0
+    },
+    "PDE1": {
+      "total": 194,
+      "status_counts": {
+        "manual_review_pending": 194
+      },
+      "source_alignment_issues": 0
+    },
+    "PRO2": {
+      "total": 197,
+      "status_counts": {
+        "manual_review_pending": 197
+      },
+      "source_alignment_issues": 0
+    },
+    "NUM": {
+      "total": 175,
+      "status_counts": {
+        "manual_review_pending": 175
+      },
+      "source_alignment_issues": 0
+    },
+    "LOG": {
+      "total": 215,
+      "status_counts": {
+        "manual_review_pending": 215
+      },
+      "source_alignment_issues": 0
+    },
+    "COMM": {
+      "total": 281,
+      "status_counts": {
+        "manual_review_pending": 281
+      },
+      "source_alignment_issues": 0
+    },
+    "CAT1": {
+      "total": 212,
+      "status_counts": {
+        "manual_review_pending": 212
+      },
+      "source_alignment_issues": 0
+    }
+  },
+  "GAL_lecture1_changes": [
+    {
+      "id": "GAL-P-1.2",
+      "before": "標数が $0$ ならば",
+      "after": "$K$ の標数が $0$ ならば"
+    },
+    {
+      "id": "GAL-P-1.2",
+      "before": "$n\\mapsto n1$",
+      "after": "$n\\mapsto n1_K$"
+    },
+    {
+      "id": "GAL-D-1.3",
+      "before": "$K$ と $S$ を含む部分体すべて",
+      "after": "$K$ と $S$ を含む $L$ の部分体すべて"
+    },
+    {
+      "id": "GAL-D-1.3",
+      "before": "$K$ と $S$ で生成される部分環",
+      "after": "$K$ と $S$ で生成される $L$ の部分環"
+    },
+    {
+      "id": "GAL-P-1.4",
+      "before": "特に有限個の生成元の場合，その元は",
+      "after": "特に $S=\\{a_1,\\ldots,a_r\\}$ の場合，$K(S)$ の各元は $f,g\\in K[X_1,\\ldots,X_r]$ を用いて"
+    },
+    {
+      "id": "GAL-T-1.5",
+      "before": "$x=\\sum_j b_jv_j$，$b_j=\\sum_i c_{ij}u_i$ と展開すると",
+      "after": "任意の $x\\in L$ を $x=\\sum_{j=1}^n b_jv_j$ ($b_j\\in E$)，$b_j=\\sum_{i=1}^m c_{ij}u_i$ ($c_{ij}\\in K$) と展開すると"
+    },
+    {
+      "id": "GAL-P-1.9",
+      "before": "$V=\\sum_i Mu_i$",
+      "after": "$V=\\sum_{i=1}^m Mu_i$"
+    },
+    {
+      "id": "GAL-P-1.9",
+      "before": "乗法 $V\\to V$",
+      "after": "乗法写像 $V\\to V,\\ x\\mapsto ax$"
+    },
+    {
+      "id": "GAL-W-1.10",
+      "before": "$[E:K]=m,[M:K]=n$ が",
+      "after": "同じ拡大体内の有限体拡大 $E/K,M/K$ の次数 $[E:K]=m,[M:K]=n$ が"
+    },
+    {
+      "id": "GAL-W-1.12",
+      "before": "根 $b=a,\\omega a$ のそれぞれに対して評価準同型 $\\Q[X]\\to\\Q[b]$",
+      "after": "根 $b\\in\\{a,\\omega a\\}$ のそれぞれに対して評価準同型 $\\Q[X]\\to\\Q[b],\\ f\\mapsto f(b)$"
+    },
+    {
+      "id": "GAL-P-1.13",
+      "before": "$u_1,\\ldots,u_m$ を $E/D$ の基底とする",
+      "after": "同じ拡大体内の有限体拡大 $E/K,M/K$ に対して $D=E\\cap M$ とし，$u_1,\\ldots,u_m$ を $E$ の $D$ 上の基底とする"
+    },
+    {
+      "id": "GAL-Q-1.14",
+      "before": "$[L:K]=15$ のとき",
+      "after": "体拡大 $L/K$ が $[L:K]=15$ を満たすとき"
+    },
+    {
+      "id": "GAL-Q-1.15",
+      "before": "二つの次数2の拡大 $E,M$ に対し",
+      "after": "同じ拡大体内の次数2の体拡大 $E/K,M/K$ に対し"
+    }
+  ],
+  "failed": []
+}
