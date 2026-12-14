@@ -1,0 +1,125 @@
+name: Inventory notation audit and apply reviewed GAL lecture
+on:
+  push:
+    branches: ['revision/year3-sem1-notation-audit-2026-12-14']
+    paths: ['.github/workflows/notation-audit-year3-sem1.yml']
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Apply individual reviewed changes and produce complete per-ID audit inventory
+        run: |
+          python3 - <<'PY'
+          import json, re, hashlib, subprocess
+          from pathlib import Path
+          from collections import Counter
+          base='53a8ec95ea0b852337289bd6200865767a7bb4c5'
+          courseids='GAL NT FA1 CX2 MAN2 AT1 PDE1 PRO2 NUM LOG COMM CAT1'.split()
+          plan=json.loads(Path('verification/drafts/GAL-lecture01-notation-audit.json').read_text())
+          first=json.loads(Path('verification/year3-sem1-notation-review-2026-12-14.json').read_text())
+          second=json.loads(Path('verification/year3-sem1-notation-pass2-2026-12-14.json').read_text())
+          out=Path('verification/notation-audit/year3-sem1')
+          out.mkdir(parents=True,exist_ok=True)
+          def blob(t):
+              b=t.encode();return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+          def loc(r):
+              if isinstance(r.get('source'),dict):
+                  s=r['source'];return s.get('path'),s.get('first_line'),s.get('last_line')
+              return r.get('source_path'),r.get('start_line',r.get('line_start')),r.get('end_line',r.get('line_end'))
+          def sync(obj,p,h):
+              if isinstance(obj,dict):
+                  if obj.get('path',obj.get('source_path'))==p:
+                      for k in ('blob_sha','source_blob_sha'):
+                          if k in obj:obj[k]=h
+                  for v in obj.values():sync(v,p,h)
+              elif isinstance(obj,list):
+                  for v in obj:sync(v,p,h)
+          led=Path('registry/knowledge/GAL.json')
+          j=json.loads(led.read_text()); rec={r['id']:r for r in j['records']}
+          source='lectures/GAL/01.tex'; orig=Path(source).read_text(); lines=orig.splitlines(keepends=True)
+          changed=[];failed=[]
+          assert set(plan['reviewed'])=={r['id'] for r in j['records'] if r['lecture']==1}
+          for ident,before,after in plan['edits']:
+              r=rec[ident];p,a,b=loc(r)
+              assert p==source
+              seg=''.join(lines[a-1:b])
+              keys=[k for k in ('statement_tex','full_tex','proof_tex','proof_or_solution_tex') if r.get(k) and before in r[k]]
+              if seg.count(before)!=1 or not keys or any(r[k].count(before)!=1 for k in keys):
+                  failed.append({'id':ident,'before':before});continue
+              for k in keys:r[k]=r[k].replace(before,after,1)
+              new=seg.replace(before,after,1).splitlines(keepends=True)
+              assert len(new)==b-a+1
+              lines[a-1:b]=new;changed.append({'id':ident,'before':before,'after':after})
+          revised=''.join(lines);assert revised.count('\\statement{')==orig.count('\\statement{')
+          assert revised.count('\n')==orig.count('\n')
+          for r in j['records']:
+              p,a,b=loc(r)
+              if p==source:
+                  seg=''.join(lines[a-1:b])
+                  for k in ('statement_tex','full_tex','proof_tex','proof_or_solution_tex'):
+                      if r.get(k):assert r[k] in seg,(r['id'],k)
+          for k in ('source_files','lectures','records','items','unnumbered_selected','unnumbered_revision_notes'):
+              if k in j:sync(j[k],source,blob(revised))
+          j['notation_audit_2026_12_14']={'reviewed_lecture':1,'changes':changed,'failed':failed,'previous_blob':blob(orig),'current_blob':blob(revised),'scope':'notation review only, independent math audit pending'}
+          Path(source).write_text(revised);led.write_text(json.dumps(j,ensure_ascii=False,indent=2)+'\n')
+          summary={}
+          for cid in courseids:
+              j=json.loads(Path(f'registry/knowledge/{cid}.json').read_text())
+              records=j.get('records',j.get('items'))
+              assert len({r['id'] for r in records})==len(records)
+              old1={x['id'] for x in first['courses'][cid]['changed']}
+              old2={x['id'] for x in second['courses'][cid]['changes']}
+              seen={};rows=[]
+              for r in sorted(records,key=lambda x:(x['lecture'],tuple(int(y) for y in x['number'].split('.')))):
+                  p,a,b=loc(r);issues=[]
+                  if p not in seen:
+                      raw=Path(p).read_text();seen[p]=(raw.splitlines(keepends=True),blob(raw))
+                  ls,h=seen[p];seg=''.join(ls[a-1:b])
+                  for k in ('statement_tex','full_tex','proof_tex','proof_or_solution_tex'):
+                      if r.get(k) and r[k] not in seg:issues.append(k+'_mismatch')
+                  stored=r.get('source_blob_sha') or (r.get('source') or {}).get('blob_sha')
+                  if stored and stored!=h:issues.append('source_blob_sha_mismatch')
+                  st=r.get('statement_tex','')
+                  proof=r.get('proof_tex') or r.get('proof_or_solution_tex') or ''
+                  full=r.get('full_tex','')
+                  if not proof:
+                      m=re.search(r'\\(?:proofhead|solutionhead)\b',full)
+                      if m:proof=full[m.start():]
+                  # Heuristics only: a hit is a review prompt, no hit is not a pass.
+                  prompts=[]
+                  if re.search(r'前項|上式|上と同じ|前命題|前定理|次は同値|これらは',st):prompts.append('context_dependent_statement')
+                  if re.search(r'任意の|各|全て|すべて|存在',st):prompts.append('check_quantifier_scope')
+                  if re.search(r'を(取|と|選|置|お|固定|定)|と(お|置)く',proof):prompts.append('check_local_introductions')
+                  if re.search(r'\\(?:mapsto|to|longrightarrow|xrightarrow)',st+proof):prompts.append('check_map_types')
+                  if re.search(r'a\\.e\\.|a\\.s\\.|可測|可積分|ノルム|内積',st+proof):prompts.append('check_ambient_structure')
+                  status='manual_review_pending';reason='機械的照合と点検候補抽出のみ。修正不要とは判定しない。'
+                  if cid=='GAL' and r['id'] in plan['reviewed']:
+                      reason=plan['reviewed'][r['id']]
+                      status='reviewed_no_change' if reason.startswith('修正不要') else 'reviewed_revised'
+                      if any(x['id']==r['id'] for x in failed):status='manual_review_pending';reason+=' ただし一部置換失敗。'
+                  if issues:status='source_alignment_issue'
+                  rows.append({'id':r['id'],'lecture':r['lecture'],'number':r['number'],'kind':r['kind'],'title':r.get('title'),'source':p,'line_range':[a,b],'source_blob':h,'source_alignment_issues':issues,'previous_notation_revision':r['id'] in old1|old2,'review_prompts':prompts,'proof_or_solution_present':bool(proof),'status':status,'reason':reason})
+              counts=dict(Counter(r['status'] for r in rows))
+              summary[cid]={'total':len(rows),'status_counts':counts,'source_alignment_issues':sum(bool(r['source_alignment_issues']) for r in rows)}
+              (out/f'{cid}.json').write_text(json.dumps({'course':cid,'base_commit':base,'rows':rows,'counts':counts},ensure_ascii=False,indent=2)+'\n')
+          (out/'index.json').write_text(json.dumps({'base_commit':base,'scope':'all IDs inventoried; manual notation audit only GAL lecture 1','courses':summary,'GAL_lecture1_changes':changed,'failed':failed},ensure_ascii=False,indent=2)+'\n')
+          md=['# 三年次前期 記号明示監査台帳（2026-12-14）','','全知識IDの順序付き点検台帳を作成。原稿との文字列照合・ハッシュ照合と機械的候補抽出を全対象で実施。人手相当の個別判断はGAL第1回のみ。未確認を修正不要と扱わない。','旧版の形式検証記録を保持し、独立数学査読・資料再照合・Lean・PDF検査は別工程。','','| 科目 | 全ID | 修正 | 修正不要 | 未精査 | 原稿照合問題 |','|---|---:|---:|---:|---:|---:|']
+          for c,v in summary.items():
+              n=v['status_counts'];md.append(f'| [{c}]({c}.json) | {v["total"]} | {n.get("reviewed_revised",0)} | {n.get("reviewed_no_change",0)} | {n.get("manual_review_pending",0)} | {n.get("source_alignment_issue",0)} |')
+          md+=['','全変更前後・集計は[index.json](index.json)。未精査行に記録した候補は機械的ヒューリスティックであり、欠陥の確定や完全性の保証ではない。']
+          (out/'README.md').write_text('\n'.join(md)+'\n')
+          print('\n'.join(md))
+          PY
+          python3 scripts/update-indexes.py
+          python3 scripts/update-indexes.py --check
+          git rm .github/workflows/notation-audit-year3-sem1.yml
+          git add lectures registry verification
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Inventory all year 3 semester 1 notation audit items and review GAL lecture 1"
+          git push origin HEAD:revision/year3-sem1-notation-audit-2026-12-14
