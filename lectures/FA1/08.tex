@@ -1,6 +1,6 @@
 \lecture{Hilbert空間の射影定理}
 有限次元の最小二乗法は直交射影によって説明される．無限次元でも閉性と完備性があれば最良近似が存在する．
-\statement{定義}{（凸集合と直交補空間）} $C\subset H$ が凸であるとは $x,y\in C$，$0\le t\le1$ に対し $(1-t)x+ty\in C$ となることをいう．部分集合 $M\subset H$ に対して $M^\perp=\{z:\ip z m=0\ (m\in M)\}$ とする．$M^\perp$ は閉部分空間である（内積の連続性と線形性による）．
+\statement{定義}{（凸集合と直交補空間）} 内積空間 $H$ の部分集合 $C\subset H$ が凸であるとは $x,y\in C$，$0\le t\le1$ に対し $(1-t)x+ty\in C$ となることをいう．部分集合 $M\subset H$ に対して $M^\perp=\{z\in H:\ip z m=0\ (m\in M)\}$ とする．$M^\perp$ は閉部分空間である（内積の連続性と線形性による）．
 \statement{定理}{（閉凸集合への射影）} $H$ をHilbert空間，$C\subset H$ を空でない閉凸集合とする．任意の $x\in H$ について $\norm{x-y}=\dist(x,C)$ となる $y\in C$ がただ一つ存在する．これを $P_Cx$ と書く．
 \proofhead $d=\dist(x,C)$ とし $\norm{x-y_n}\to d$ となる列 $y_n\in C$ を取る．平行四辺形法則を $x-y_n,x-y_m$ に適用して
 \[\norm{y_n-y_m}^2=2\norm{x-y_n}^2+2\norm{x-y_m}^2-4\norm{x-(y_n+y_m)/2}^2\]

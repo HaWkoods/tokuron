@@ -6,8 +6,8 @@
 \proofhead $K$ 線形作用素
 \[T=\sum_{j=0}^{n-1}\zeta^{-j}\sigma^j:L\longrightarrow L\]
 は第8回の体埋め込みの一次独立性から零写像でない．添字をずらすと $\sigma T=\zeta T$ が成り立つ．従って $T(x)\ne0$ となる $x$ を取り $b=T(x)$ と置けばよい．これは線形代数学の固有空間を用いた構成である．\proofend
-\statement{定理}{（巡回拡大の冪根表示）} 上と同じ条件の下で $L=K(b)$，$b^n\in K$ と書ける．
-\proofhead $\sigma(b^n)=\zeta^nb^n=b^n$ なので $b^n\in L^{\langle\sigma\rangle}=K$．一方 $\sigma^j(b)=\zeta^jb$ は $0\le j<n$ で相異なる．軌道多項式の次数は $n$ となるため $[K(b):K]=n=[L:K]$ であり，$K(b)=L$．従って必要な冪根を含む体上では巡回拡大と一つの冪根の添加が対応する．\proofend
+\statement{定理}{（巡回拡大の冪根表示）} 位数 $n$ の巡回Galois拡大 $L/K$ で $K$ が原始 $n$ 乗根 $\zeta$ を含むとき，ある $b\in L$ によって $L=K(b)$，$b^n\in K$ と書ける．
+\proofhead $\sigma$ を $\Gal(L/K)$ の生成元とし，前命題の非零元 $b\in L$（$\sigma(b)=\zeta b$）を取る．$\sigma(b^n)=\zeta^nb^n=b^n$ なので $b^n\in L^{\langle\sigma\rangle}=K$．一方 $\sigma^j(b)=\zeta^jb$ は $0\le j<n$ で相異なる．軌道多項式の次数は $n$ となるため $[K(b):K]=n=[L:K]$ であり，$K(b)=L$．従って必要な冪根を含む体上では巡回拡大と一つの冪根の添加が対応する．\proofend
 \statement{例題}{（二次拡大の線形代数的再証明）} $L/K$ の次数が2なら $\zeta=-1$ を取れる．非自明な自己同型 $\sigma$ に対して $T=1-\sigma$ であり，$\sigma(x)\ne x$ となる $x$ から $b=x-\sigma(x)$ を作ると $b^2\in K$ かつ $b\notin K$ となる．第13回の二次式の平方完成に対応する．
 \statement{命題}{（巡回拡大の全ての固有空間）} 上の $L/K$ において $L_j=\{x:\sigma(x)=\zeta^jx\}$ とすると
 \[L=\bigoplus_{j=0}^{n-1} L_j,\qquad L_j=Kb^j.\]

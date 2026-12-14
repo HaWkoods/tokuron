@@ -16,7 +16,7 @@
  f(t_1,\ldots,t_n)[\sigma]=f(t_1[\sigma],\ldots,t_n[\sigma])
 \]
 と定める．$x$ のみを $s$ に置き換える代入を $t[s/x]$ と書く．代入した項の内部に同じ代入を再度施さない．
-\statement{命題}{（項代入の合成）}一階言語 $L$ の代入 $\sigma,\tau:V\to\operatorname{Term}(L)$ に対し，$(\tau*\sigma)(x)=\sigma(x)[\tau]$ とおけば $(t[\sigma])[\tau]=t[\tau*\sigma]$．
+\statement{命題}{（項代入の合成）}一階言語 $L$ の代入 $\sigma,\tau:V\to\operatorname{Term}(L)$ と項 $t\in\operatorname{Term}(L)$ に対し，各 $x\in V$ で $(\tau*\sigma)(x)=\sigma(x)[\tau]$ とおけば $(t[\sigma])[\tau]=t[\tau*\sigma]$．
 \proofhead 変数では両辺とも $\sigma(x)[\tau]$ である．関数項の場合には両辺の根が同じ関数記号であり，各引数について帰納法の仮定が成立する．\proofend
 \statement{例題}{（同時代入と逐次代入）}$t=f(x,y)$ とし $\sigma(x)=y,\sigma(y)=x$ とする．
 \solutionhead $t[\sigma]=f(y,x)$ だが，先に $x$ を $y$ に，次に $y$ を $x$ に置換すると $f(x,x)$ を得る．同時代入は元の変数の出現を一斉に置き換える操作である．\proofend

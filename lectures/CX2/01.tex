@@ -3,14 +3,14 @@
 \statement{定義}{（環状領域とLaurent級数）} $a\in\C$ と半径 $0\le r<R\le\infty$ に対し $A(a;r,R)=\{z\in\C:r<|z-a|<R\}$ と置く．両側級数 $\sum_{n\in\Z}c_n(z-a)^n$ は，非負冪の級数と負冪の級数の和を意味する．負冪の部分を主要部という．
 \statement{命題}{（収束と正則性）} 中心 $a\in\C$ と複素係数 $(c_n)_{n\in\Z}$ のLaurent級数の正冪部の収束半径を $R$，$\sum_{n\ge1}c_{-n}w^n$ の収束半径を $S$ とする．$1/S<|z-a|<R$ では両者が絶対収束し，任意の閉小環状領域で一様収束する．従ってその和は正則であり項別微分できる．ただし $1/\infty=0,1/0=\infty$ とする．
 \proofhead 負冪部には $w=1/(z-a)$ を代入する．閉環状領域 $s\le|z-a|\le t$ 上の二つの冪級数の引数はそれぞれ $t<R$，$1/s<S$ で抑えられる．冪級数の絶対一様収束とWeierstrassの収束定理（CX1-T-13.4）を適用する．\proofend
-\statement{定理}{（Laurent展開定理）} $f\in\Hol(A(a;r,R))$ なら，この環状領域上で
+\statement{定理}{（Laurent展開定理）} $a\in\C$，$0\le r<R\le\infty$ とし，$f\in\Hol(A(a;r,R))$ なら，この環状領域上で
 \[
  f(z)=\sum_{n\in\Z}c_n(z-a)^n,\qquad
  c_n=\frac1{2\pi i}\oint_{C(a,\rho)}\frac{f(\zeta)}{(\zeta-a)^{n+1}}\dd\zeta
  \quad(r<\rho<R)
 \]
 と一意に表される．収束は任意の閉小環状領域上で絶対一様である．
-\proofhead 係数の積分は半径に依らない．実際 $f(\zeta)(\zeta-a)^{-n-1}$ は環状領域で正則であり，同心円はこの領域内でホモトピックである．複素解析学 I の局所原始関数による積分の不変性を適用する．$r<\alpha<|z-a|<\beta<R$ を選び，二境界公式において外円と内円でそれぞれ
+\proofhead 係数の積分は半径に依らない．実際 $f(\zeta)(\zeta-a)^{-n-1}$ は環状領域で正則であり，同心円はこの領域内でホモトピックである．複素解析学 I の局所原始関数による積分の不変性を適用する．任意の $z\in A(a;r,R)$ を固定し，実数 $\alpha,\beta$ を $r<\alpha<|z-a|<\beta<R$ となるように選び，二境界公式において外円と内円でそれぞれ
 \begin{align*}
  \frac1{\zeta-z}&=\sum_{k\ge0}\frac{(z-a)^k}{(\zeta-a)^{k+1}} &&(|\zeta-a|=\beta),\\
  -\frac1{\zeta-z}&=\sum_{k\ge0}\frac{(\zeta-a)^k}{(z-a)^{k+1}} &&(|\zeta-a|=\alpha)

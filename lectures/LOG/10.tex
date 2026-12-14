@@ -17,13 +17,13 @@
 \]
 代入は捕獲を回避する．導出は規則適用の有限木とし，規則に現れる項・式・変数などのパラメータも有限の証明データに含める．
 \statement{定義}{（任意の仮定集合からの導出）}一階言語 $L$ の任意の式集合 $\Gamma$ と $L$ 式 $A$ に対し $\Gamma\vdash A$ とは，有限部分集合 $\Gamma_0\subset\Gamma$ から $A$ への導出木が存在することをいう．有限 $\Gamma$ では明示弱化により元の定義と一致する．
-\statement{命題}{（構造規則と演繹定理）}任意の式集合について次が成立する．
+\statement{命題}{（構造規則と演繹定理）}一階言語 $L$ の任意の式集合 $\Gamma,\Delta$ と $L$ 式 $A,B$ について次が成立する．
 \begin{enumerate}
  \item $\Gamma\subset\Delta$ かつ $\Gamma\vdash A$ なら $\Delta\vdash A$．
  \item $\Gamma,A\vdash B$ と $\Gamma\vdash A\to B$ は同値である．
  \item $\Gamma\vdash A$ と $\Gamma,A\vdash B$ から $\Gamma\vdash B$ が従う．
 \end{enumerate}
-\proofhead (1) は有限支持集合をそのまま用いる．(2) の順方向で $\Gamma,A$ の有限支持集合から $A$ を除いた集合を $\Gamma_0$ とする．明示弱化で $\Gamma_0,A\vdash B$ の木を得て $\to I$ を適用する．逆方向では有限支持集合に $A$ を加え，弱化と $\to E$ を使う．(3) は (2) によって含意を導出し，二つの有限支持集合の和に弱化して $\to E$ を用いる．他の命題規則も有限支持集合を取ることで任意の仮定集合に適用できる．\proofend
+\proofhead (1) は有限支持集合をそのまま用いる．(2) の順方向で $\Gamma\cup\{A\}$ の有限支持集合から $A$ を除いた集合を $\Gamma_0$ とする．明示弱化で $\Gamma_0,A\vdash B$ の木を得て $\to I$ を適用する．逆方向では有限支持集合に $A$ を加え，弱化と $\to E$ を使う．(3) は (2) によって含意を導出し，二つの有限支持集合の和に弱化して $\to E$ を用いる．他の命題規則も有限支持集合を取ることで任意の仮定集合に適用できる．\proofend
 \statement{命題}{（全称導入の一般化）}$\Gamma\vdash A$ かつ $x\notin\operatorname{FV}(\Gamma)$ なら $\Gamma\vdash\forall x A$．特に文だけからなる仮定集合では任意の変数について一般化できる．
 \proofhead 有限支持集合 $\Gamma_0$ を選べば $x\notin\operatorname{FV}(\Gamma_0)$ なので導出木に $\forall I$ を付加できる．\proofend
 \statement{例題}{（固有変数条件の必要性）}$P(x)\vdash P(x)$ から $\{P(x)\}\vdash\forall x P(x)$ を導出することは許されない．

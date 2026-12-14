@@ -5,7 +5,7 @@
  p(T)=T^n+a_1T^{n-1}+\cdots+a_n
 \]
 で $p(u)=0$ となるものが存在する．
-\proofhead 生成元 $m_1,\ldots,m_n$ を選び，$u(m_i)=\sum_j b_{ij}m_j$，$b_{ij}\in I$ と表す．$M^n$ 上で $u$ を各成分に作用させれば $(uE-B)m=0$ である．$u$ とスカラー倍は可換なので，余因子行列を掛けて $\det(uE-B)m=0$ を得る．$p(T)=\det(TE-B)$ とすれば，最高次以外の係数は $B$ の元を含む積の和なので $I$ に属する．生成元を消すから $p(u)=0$．$M=0$ の場合は $p(T)=T$ としてよい．\proofend
+\proofhead 加群 $M$ の有限生成系 $m_1,\ldots,m_n$ を選び，$u(m_i)=\sum_j b_{ij}m_j$，$b_{ij}\in I$ と表す．$B=(b_{ij})\in M_n(A)$，$E$ を $n$ 次単位行列，$m=(m_1,\ldots,m_n)^t\in M^n$ とする．$M^n$ 上で $u$ を各成分に作用させれば $(uE-B)m=0$ である．$u$ とスカラー倍は可換なので，余因子行列を掛けて $\det(uE-B)m=0$ を得る．$p(T)=\det(TE-B)$ とすれば，最高次以外の係数は $B$ の元を含む積の和なので $I$ に属する．生成元を消すから $p(u)=0$．$M=0$ の場合は $p(T)=T$ としてよい．\proofend
 \statement{系}{（有限生成加群の消去元）} 環 $A$ 上の有限生成加群 $M$ とイデアル $I\subset A$ について $IM=M$ ならば，ある $a\in I$ に対して $(1-a)M=0$ となる．
 \proofhead 行列式技巧を $u=1_M$ に適用すれば $p(1)=1+a_1+\cdots+a_n$ が $M$ を消す．\proofend
 \statement{定理}{（中山の補題）} $A$ を環，$M$ を有限生成 $A$ 加群，$I\subset J(A)$ をイデアルとする．$IM=M$ なら $M=0$ である．

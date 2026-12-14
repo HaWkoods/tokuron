@@ -13,8 +13,8 @@
 \statement{補題}{（平方根の計算：$p\equiv3\pmod4$）} $\leg ap=1$，$p\equiv3\pmod4$ なら $x\equiv\pm a^{(p+1)/4}$ が全ての平方根である．
 \proofhead 右辺の平方は $a^{(p+1)/2}=a\cdot a^{(p-1)/2}\equiv a$ となる．非零根は $x$ と $-x$ の二つである．\proofend
 \statement{例題}{（平方根の直接計算）} 法23で $a=13$ の平方根を求める．$13^2\equiv8$，$13^4\equiv18$，$13^6\equiv6$ である．$6^2\equiv13$ となるから解は $6,17$．
-\statement{定理}{（Gaussの補題）} $p\nmid a$ とし $h=(p-1)/2$ とする．$a,2a,\ldots,ha$ の法 $p$ における最小正剰余のうち $p/2$ より大きいものの個数を $N$ とすれば $\leg ap=(-1)^N$ である．
-\proofhead 各 $ja$ の最小正剰余を $r_j$ とし，$r_j>p/2$ なら $s_j=p-r_j$，それ以外は $s_j=r_j$ とする．$1\le s_j\le h$ である．$s_i=s_j$ なら $ai\equiv\pm aj$，従って $i\equiv\pm j\pmod p$ となる．$1\le i,j\le h$ だから負符号では $i+j<p$ となり不可能，正符号では $i=j$ である．従って $s_j$ は $1,\ldots,h$ の置換である．積を取ると $a^h h!\equiv(-1)^N h!\pmod p$．$h!$ を消去しEulerの規準を用いる．\proofend
+\statement{定理}{（Gaussの補題）} 奇素数 $p$ と整数 $a$ が $p\nmid a$ を満たすとし $h=(p-1)/2$ とする．$a,2a,\ldots,ha$ の法 $p$ における最小正剰余のうち $p/2$ より大きいものの個数を $N$ とすれば $\leg ap=(-1)^N$ である．
+\proofhead 各整数 $1\le j\le h$ に対する $ja$ の法 $p$ での最小正剰余を $r_j$ とし，$r_j>p/2$ なら $s_j=p-r_j$，それ以外は $s_j=r_j$ とする．$1\le s_j\le h$ である．$s_i=s_j$ なら $ai\equiv\pm aj$，従って $i\equiv\pm j\pmod p$ となる．$1\le i,j\le h$ だから負符号では $i+j<p$ となり不可能，正符号では $i=j$ である．従って $s_j$ は $1,\ldots,h$ の置換である．積を取ると $a^h h!\equiv(-1)^N h!\pmod p$．$h!$ を消去しEulerの規準を用いる．\proofend
 \statement{例題}{（Gaussの補題による計算）} $p=13,a=5$ では最小正剰余は $5,10,2,7,12,4$．$p/2$ より大きいものは3個であるから $\leg5{13}=-1$ となる．指数を計算する代わりに剰余の配置から判定できる．
 \statement{命題}{（二次式の根の判定）} $p\nmid A$ のとき $Ax^2+Bx+C\equiv0\pmod p$ の解の個数は $1+\leg{B^2-4AC}p$ である．
 \proofhead $4A$ を掛けて平方完成すると $(2Ax+B)^2\equiv B^2-4AC$ になる．$2A$ は単元なので $x$ と $2Ax+B$ は一対一に対応する．右辺が零なら1個，非零平方なら2個，非剰余なら0個である．\proofend

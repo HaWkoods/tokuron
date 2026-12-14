@@ -24,7 +24,7 @@
  {\{p\to q,q\to r\}\vdash p\to r}\ (\to I)
 \]
 最上段の三つの仮定はHypである．さらに二回 $\to I$ を使い，順に $q\to r,p\to q$ を仮定から除けば結論を得る．\proofend
-\statement{命題}{（弱化）}$\Gamma\subset\Delta$ かつ $\Gamma\vdash A$ なら $\Delta\vdash A$．
+\statement{命題}{（弱化）}論理式の集合 $\Gamma,\Delta\subset\mathsf{Form}$ と $A\in\mathsf{Form}$ に対し，$\Gamma\subset\Delta$ かつ $\Gamma\vdash A$ なら $\Delta\vdash A$．
 \proofhead 導出木の高さについて帰納する．Hypは $\Gamma\subset\Delta$ により成立する．$\to I$ の場合，前提の仮定集合 $\Gamma,B$ は $\Delta,B$ に含まれるので帰納法の仮定から $\Delta,B\vdash C$ を得て同じ規則を適用する．RAAも $\neg A$ を追加して同様に処理する．残る二規則では全前提に帰納法の仮定を適用し，最後の規則を再適用する．\proofend
 \statement{命題}{（導出の有限性）}論理式の集合 $\Gamma\subset\mathsf{Form}$ と $A\in\mathsf{Form}$ に対して $\Gamma\vdash A$ ならある有限集合 $\Gamma_0\subset\Gamma$ に対し $\Gamma_0\vdash A$．
 \proofhead 導出木の高さについて帰納する．Hypでは $\Gamma_0=\{A\}$ でよい．$\to E$ では二つの前提の有限部分集合の和を取り，弱化して規則を適用する．$\bot E$ では前提の有限集合をそのまま用いる．$\to I$ の前提から有限集合 $\Delta\subset\Gamma,B$ を得たなら $\Gamma_0=\Delta\setminus\{B\}$ として $\Gamma_0,B\vdash C$ を弱化により得る．RAAも同様に $\neg A$ を除く．\proofend

@@ -1,11 +1,11 @@
 \lecture{健全性・無矛盾性と言語拡大}
-\statement{定理}{（一階述語論理の健全性定理）}任意の式集合 $\Gamma$ と式 $A$ に対し，$\Gamma\vdash A$ なら任意の $L$ 構造 $\mathcal M$ と割当て $a$ について
+\statement{定理}{（一階述語論理の健全性定理）}任意の一階言語 $L$ の式集合 $\Gamma$ と $L$ 式 $A$ に対し，$\Gamma\vdash A$ なら任意の領域 $M$ を持つ $L$ 構造 $\mathcal M$ と変数割当て $a:V\to M$ について
 \[
  (\mathcal M,a\models B\text{ for all }B\in\Gamma)
  \Longrightarrow\mathcal M,a\models A
 \]
 が成立する．特に理論 $T$ と文 $A$ に対し $T\vdash A$ なら $T\models A$．
-\proofhead まず有限の仮定集合からの導出木の高さについて帰納する．Hypと含意・偽・背理法に関する規則は第4回と同じ真理値の議論が適用できる．明示弱化Wは仮定集合の包含関係による．残りの規則を個別に検査する．
+\proofhead まず有限の $L$ 式の仮定集合からの導出木の高さについて帰納する．Hypと含意・偽・背理法に関する規則は第4回と同じ真理値の議論が適用できる．明示弱化Wは仮定集合の包含関係による．残りの規則を個別に検査する．
 
 $\forall I$：$\mathcal M,a\models\Gamma$ とする．任意の $d\in M$ について，$x\notin\operatorname{FV}(\Gamma)$ と第8回の一致補題から $\mathcal M,a[x\mapsto d]\models\Gamma$．帰納法の仮定で $\mathcal M,a[x\mapsto d]\models A$ を得る．従って $\mathcal M,a\models\forall x A$．
 

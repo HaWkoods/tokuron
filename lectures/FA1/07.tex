@@ -1,6 +1,6 @@
 \lecture{内積空間とHilbert空間}
 線形代数学 II の内積を無限次元へ拡張する．ノルムだけでは直交性を定義できないが，内積は近似の誤差を直交分解する手段を与える．
-\statement{定義}{（内積とHilbert空間）} $\K$ 線形空間 $H$ 上の内積 $\ip{x}{y}$ は第二変数について線形，$\ip{y}{x}=\overline{\ip{x}{y}}$，$\ip{x}{x}\ge0$ かつ $\ip{x}{x}=0\Leftrightarrow x=0$ を満たすものとする．内積から定まるノルムについて完備なものをHilbert空間という．第一変数については共役線形である．線形代数学 II では第一変数を線形とする規約であったが，本講ではその共役を取ったものを用いる．
+\statement{定義}{（内積とHilbert空間）} $\K$ 線形空間 $H$ 上の内積 $\ip{\cdot}{\cdot}:H\times H\to\K$ は第二変数について線形であり，任意の $x,y\in H$ について，$\ip{y}{x}=\overline{\ip{x}{y}}$，$\ip{x}{x}\ge0$ かつ $\ip{x}{x}=0\Leftrightarrow x=0$ を満たすものとする．内積から定まるノルムについて完備なものをHilbert空間という．第一変数については共役線形である．線形代数学 II では第一変数を線形とする規約であったが，本講ではその共役を取ったものを用いる．
 \statement{命題}{（Cauchy--Schwarzと内積ノルム）} 内積空間 $H$ の任意の $x,y\in H$ に対し，$|\ip{x}{y}|\le\norm x\norm y$ ($\norm x=\sqrt{\ip{x}{x}}$) であり，$\norm\cdot$ はノルムである．
 \proofhead 線形代数学 II のCauchy--Schwarzの論証は有限次元性を用いない．$x\ne0$ のとき $y-x\ip{x}{y}/\norm x^2$ の内積平方を展開すると $\norm y^2-|\ip{x}{y}|^2/\norm x^2\ge0$ である．等号は二元が一次従属の場合に限る．$\norm{x+y}^2=\norm x^2+2\operatorname{Re}\ip{x}{y}+\norm y^2\le(\norm x+\norm y)^2$ より三角不等式を得る．\proofend
 \statement{例題}{（基本的なHilbert空間）} $L^2(\mu)$ 上で $\ip f g=\int\overline f g\dd\mu$ と置けばHölderの不等式から内積が定義でき，ノルムは $L^2$ ノルムに一致する．第6回の定理から完備である．特に $\ell^2$ では $\ip{x}{y}=\sum\overline{x_j}y_j$ となる．一方有限台列だけの空間はこのノルムについて完備でない．

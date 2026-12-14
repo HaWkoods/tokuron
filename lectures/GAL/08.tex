@@ -3,8 +3,8 @@ Galois対応を証明するには，体から群を作るだけでなく，群�
 \statement{定義}{（固定体）} 体 $L$ の自己同型群の部分群 $H$ に対し
 \[L^H=\{x\in L:\ \sigma(x)=x\ (\sigma\in H)\}\]
 を固定体という．各自己同型が体の演算を保存するので部分体である．
-\statement{補題}{（相異なる体埋め込みの一次独立性）} 相異なる体埋め込み $\sigma_1,\ldots,\sigma_r:L\to M$ は $M$ 係数の関数として一次独立である．すなわち全ての $x\in L$ について $\sum_i c_i\sigma_i(x)=0$ なら $c_i=0$ ($1\le i\le r$) である．
-\proofhead 非自明な関係のうち非零係数の個数が最小のものを選び，非零係数だけを並べる．$r=1$ なら $x=1$ で矛盾する．$r\ge2$ とし $\sigma_1(y)\ne\sigma_r(y)$ となる $y$ を取る．関係式を $xy$ で評価したものから $x$ で評価した式の $\sigma_r(y)$ 倍を引くと
+\statement{補題}{（相異なる体埋め込みの一次独立性）} 相異なる体埋め込み $\sigma_1,\ldots,\sigma_r:L\to M$ は $M$ 係数の関数として一次独立である．すなわち係数 $c_1,\ldots,c_r\in M$ に対し，全ての $x\in L$ について $\sum_i c_i\sigma_i(x)=0$ なら $c_i=0$ ($1\le i\le r$) である．
+\proofhead 非自明な関係のうち非零係数の個数が最小のものを選び，非零係数だけを並べる．$r=1$ なら $x=1$ で矛盾する．$r\ge2$ とし $\sigma_1(y)\ne\sigma_r(y)$ となる $y\in L$ を取る．関係式を $xy$ で評価したものから $x$ で評価した式の $\sigma_r(y)$ 倍を引くと
 \[\sum_{i=1}^{r-1}c_i(\sigma_i(y)-\sigma_r(y))\sigma_i(x)=0.\]
 第一係数は零でないが，第 $r$ 項は消えた．最小性に反する．\proofend
 \statement{定理}{（Artinの固定体定理）} $H$ が体 $L$ の自己同型群の有限部分群なら $L/L^H$ は有限Galois拡大で，$[L:L^H]=|H|$ および $\Gal(L/L^H)=H$ が成り立つ．

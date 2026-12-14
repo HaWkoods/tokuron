@@ -1,7 +1,7 @@
 \lecture{円板のDirichlet問題とPoisson核}
 \statement{命題}{（円板での変数分離）}単位円板の調和関数を $u(r,\theta)=R(r)\Theta(\theta)$ と分離する．非零の角度方向の周期解について $\Theta''+n^2\Theta=0$ ($n\ge0$)，半径方向は $r^2R''+rR'-n^2R=0$ となる．
 \proofhead 極座標公式に代入して分離する．角度方向の $2\pi$ 周期性から固有値は $n^2$ となる（負の固有値なら指数関数，零なら定数，正なら三角関数）．$s=\log r$ と変数変換すると半径方向は定係数ODEとなり，$n>0$ で $R=Ar^n+Br^{-n}$，$n=0$ で $A+B\log r$．原点で有界な解では負べき・対数の項を除く．\proofend
-\statement{定義}{（Poisson核）}$0\le r<1$ に対し
+\statement{定義}{（Poisson核）}実数 $0\le r<1$ に対し
 \[
  P_r(\theta)=\sum_{n\in\mathbb Z}r^{|n|}e^{in\theta}
  =\frac{1-r^2}{1-2r\cos\theta+r^2}.
@@ -50,7 +50,7 @@ $r=0$ では定数項を1とする．
 \]
 境界値が非負であるためこれを境界値に掛けて積分できる．中心でのPoisson積分が境界値の平均であることから結論を得る．\proofend
 \statement{系}{（非負調和関数のLiouvilleの定理）}全平面上の非負な調和関数は定数である．
-\proofhead 任意の二点 $a,x$ を固定し，任意に大きな $R>|x-a|$ で上の不等式を適用する．$R\to\infty$ とすれば両係数が1へ収束し，$u(x)=u(a)$ となる．\proofend
+\proofhead 任意の二点 $a,x\in\mathbb R^2$ を固定し，任意に大きな $R>|x-a|$ で上の不等式を適用する．$R\to\infty$ とすれば両係数が1へ収束し，$u(x)=u(a)$ となる．\proofend
 \statement{問}{}単位円板の非負調和関数に対して $|x|,|y|\le1/2$ なら $u(x)\le9u(y)$ を示せ．半径 $R<1$ で適用して $R\uparrow1$ とせよ．
 \statement{定理}{（平均値性による調和性の特徴付け）}開集合 $\Omega\subset\mathbb R^2$ 上の連続関数 $v$ が，$\overline B(a,r)\subset\Omega$ となる全ての円板について
 \[

@@ -25,8 +25,8 @@
  \Pp(\limsup A_k)\le\lim_{m\to\infty}\sum_{k\ge m}2^{-k}=0.
 \]
 この外では十分大きい $k$ で誤差は $2^{-k}$ 以下となる．逆に確率収束しないなら $\varepsilon,\delta>0$ と部分列が存在し，全ての項で誤差が $\varepsilon$ を超える確率が $\delta$ 以上である．そのいかなる部分列も概収束できない．\proofend
-\statement{系}{（連続写像と確率収束）}$X_n\xrightarrow{\Pp}X$ かつ $Y_n\xrightarrow{\Pp}Y$ なら，任意の連続関数 $g:\R^2\to\R$ について $g(X_n,Y_n)\xrightarrow{\Pp}g(X,Y)$．
-\proofhead 任意の部分列からまず $X$ に概収束する部分列を選び，さらにその中から $Y$ に概収束する部分列を選ぶ．両者が収束する確率1の集合上で連続性を使う．部分列判定により結論が従う．\proofend
+\statement{系}{（連続写像と確率収束）}同一確率空間 $(\Omega,\F,\Pp)$ 上の実数値確率変数列 $(X_n),(Y_n)$ と確率変数 $X,Y$ に対し，$X_n\xrightarrow{\Pp}X$ かつ $Y_n\xrightarrow{\Pp}Y$ なら，任意の連続関数 $g:\R^2\to\R$ について $g(X_n,Y_n)\xrightarrow{\Pp}g(X,Y)$．
+\proofhead 任意の部分列からまず $X$ に概収束する部分列を選び，さらにその中から $Y$ に概収束する部分列を選ぶ．両者が収束する可測集合 $A\in\F$（$\Pp(A)=1$）上で連続性を使う．部分列判定により結論が従う．\proofend
 \statement{命題}{（極限の一意性）}$X_n\xrightarrow{\Pp}X$ かつ $X_n\xrightarrow{\Pp}Y$ なら $X=Y$ a.s. である．
 \proofhead 三角不等式から
 \[

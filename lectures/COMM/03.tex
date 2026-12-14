@@ -3,13 +3,13 @@
 \statement{定義}{（スカラー拡大）} 環準同型 $A\to B$ と $A$ 加群 $M$ に対し，この準同型により $B$ を $A$ 加群とみなす．$B\otimes_A M$ に $b'(b\otimes m)=b'b\otimes m$ と作用させると $B$ 加群となる．これを $M$ の $B$ へのスカラー拡大と呼ぶ．
 \statement{命題}{（スカラー拡大の普遍性）} 環準同型 $A\to B$，$A$ 加群 $M$ と $B$ 加群 $P$ に対し，$A$ 線形写像 $M\to P$ と $B$ 線形写像 $B\otimes_A M\to P$ は一対一に対応する．
 \proofhead $f:M\to P$ から $b\otimes m\mapsto bf(m)$ を双線形性により定める．逆には $m\mapsto g(1\otimes m)$ を取る．$B$ 線形性と生成元上の計算から相互に逆である．\proofend
-\statement{定理}{（右完全性）} $L\xrightarrow{f}M\xrightarrow{g}N\to0$ が完全ならば
+\statement{定理}{（右完全性）} 環 $A$ 上の加群 $L,M,N,P$ と $A$ 線形写像 $f,g$ に対して $L\xrightarrow{f}M\xrightarrow{g}N\to0$ が完全ならば
 \[
  L\otimes_A P\longrightarrow M\otimes_A P
  \longrightarrow N\otimes_A P\longrightarrow0
 \]
 も完全である．
-\proofhead $K=\im(f\otimes1)$ とし，$Q=(M\otimes P)/K$ とおく．$N=M/\im f$ との同型により，$(g(m),p)\mapsto m\otimes p+K$ を定める．$g(m)=g(m')$ なら $m-m'=f(l)$ だから差は $K$ に属し，写像は代表元によらない．双線形性から $N\otimes P\to Q$ を得る．逆向きは $m\otimes p\mapsto g(m)\otimes p$ を商に降ろした写像である．両者の合成は生成元上恒等であり，結論を得る．\proofend
+\proofhead $K=\im(f\otimes1_P)\subset M\otimes_A P$ とし，$Q=(M\otimes P)/K$ とおく．$N=M/\im f$ との同型により，$(g(m),p)\mapsto m\otimes p+K$ を定める．$g(m)=g(m')$ なら $m-m'=f(l)$ だから差は $K$ に属し，写像は代表元によらない．双線形性から $N\otimes P\to Q$ を得る．逆向きは $m\otimes p\mapsto g(m)\otimes p$ を商に降ろした写像である．両者の合成は生成元上恒等であり，結論を得る．\proofend
 \statement{系}{（商によるスカラー拡大）} イデアル $I$ と加群 $M$ に対し
 \[
  (A/I)\otimes_A M\simeq M/IM,

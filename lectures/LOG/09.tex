@@ -30,7 +30,7 @@
 であり，$h$ の全射性により $d$ を $M$ 全体に動かすと $h(d)$ は $N$ 全体を動く．帰納法の仮定を用いれば量化後の真偽も一致する．\proofend
 \statement{定義}{（言語の拡大と還元）}$L\subset L'$ は各項数の記号集合が包含されることをいう．$L'$ 構造 $\mathcal N$ から $L'\setminus L$ の解釈を忘れた構造を還元 $\mathcal N|_L$ と呼ぶ．逆に還元が $\mathcal M$ である構造を $\mathcal M$ の拡大と呼ぶ．
 \statement{命題}{（還元による真理の保存）}$L$ 式 $A$ に対して $\mathcal N,a\models A$ と $\mathcal N|_L,a\models A$ は同値である．従って $L$ 理論の充足可能性は言語を拡大しても変わらない．
-\proofhead 領域と $L$ の記号の解釈が同じだから項の値・充足の再帰式は全構成子で一致する．拡大したモデルの還元は元のモデルとなる．逆に元のモデルがあれば，領域から一元 $d$ を選び新しい関数記号を定数値 $d$ の関数，新しい関係記号を空関係と解釈すれば拡大を得る．\proofend
+\proofhead 領域と $L$ の記号の解釈が同じだから項の値・充足の再帰式は全構成子で一致する．拡大したモデルの還元は元のモデルとなる．逆に元のモデルがあれば，元のモデルの非空な領域 $M$ から一元 $d\in M$ を選び新しい関数記号を定数値 $d$ の関数，新しい関係記号を空関係と解釈すれば拡大を得る．\proofend
 \statement{定義}{（初等同値と完全理論）}$\mathcal M,\mathcal N$ が全ての $L$ 文について同じ真偽を持つとき $\mathcal M\equiv\mathcal N$ と書き初等同値という．$\operatorname{Th}(\mathcal M)=\{A:A\text{ は文},\mathcal M\models A\}$ を $\mathcal M$ の完全理論という．
 \statement{命題}{}初等同値は同値関係である．同型なら初等同値である．$\operatorname{Th}(\mathcal M)$ は充足可能であり，任意の文 $A$ について $A,\neg A$ のちょうど一方を含む．
 \proofhead 初等同値は真となる文の集合の等しさである．同型の場合は真理保存定理を使う．$\operatorname{Th}(\mathcal M)$ は $\mathcal M$ 自身をモデルとし，古典論理の真偽から最後の性質を持つ．\proofend

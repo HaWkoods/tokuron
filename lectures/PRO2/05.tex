@@ -16,7 +16,7 @@
  \operatorname{Var}\left(\sum_{i=1}^mX_i\right)
  =\sum_{i=1}^m\operatorname{Var}(X_i).
 \]
-\proofhead $Y_i=X_i-\E X_i$ とおく．$i\ne j$ では $\E Y_iY_j=\E Y_i\E Y_j=0$．$\E(\sum_iY_i)^2$ を展開し交差項を除けばよい．\proofend
+\proofhead 各添字 $i$ に対して中心化した確率変数 $Y_i=X_i-\E X_i$ とおく．$i\ne j$ では $\E Y_iY_j=\E Y_i\E Y_j=0$．$\E(\sum_iY_i)^2$ を展開し交差項を除けばよい．\proofend
 \statement{定義}{（畳み込み）}実直線上の確率測度 $\mu,\nu$ の畳み込み $\mu*\nu$ は加法写像 $s(x,y)=x+y$ による $\mu\otimes\nu$ の像測度である．
 \statement{定理}{（独立和の分布）}独立な実数値確率変数 $X,Y$ について $\mu_{X+Y}=\mu_X*\mu_Y$．特に $\mu_X,\mu_Y$ が密度 $f,g$ を持つなら，和の密度は
 \[

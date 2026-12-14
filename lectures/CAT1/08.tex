@@ -26,7 +26,7 @@ A'\arrow[r,"f"]\arrow[rrr,bend right=22,"guf"'] & A\arrow[r,"u"] & B\arrow[r,"g"
 \end{tikzcd}
 \]
 二変数Hom関手は中間の射 $u$ を左右から合成して移す．第一変数の反変性と第二変数の共変性が同時に現れる．
-\proofhead 恒等射の場合は $1_Bu1_A=u$．さらに $f':A''\to A',g':B'\to B''$ との合成は $g'(guf)f'=(g'g)u(ff')$ であり，反変側の順序が逆であることに注意すれば関手性を得る．\proofend
+\proofhead 対象 $A,B$ と射 $u:A\to B$ に対し，恒等射の場合は $1_Bu1_A=u$．さらに $f':A''\to A',g':B'\to B''$ との合成は $g'(guf)f'=(g'g)u(ff')$ であり，反変側の順序が逆であることに注意すれば関手性を得る．\proofend
 \statement{命題}{}局所小圏 $\mathcal C$ の射 $f:X\to Y$ がモノ射であることと，すべての $A$ に対し $\mathcal C(A,X)\to\mathcal C(A,Y)$ が単射となることは同値である．双対的にエピ射はすべての $A$ について $\mathcal C(Y,A)\to\mathcal C(X,A)$ が単射となる射である．
 \proofhead 二つの写像はそれぞれ $u\mapsto fu,v\mapsto vf$ であり，単射性は消去律そのものである．\proofend
 \statement{命題}{}射 $f:X\to Y$ が同型であることと，すべての $A$ に対して $\mathcal C(A,f)$ が全単射であることは同値である．

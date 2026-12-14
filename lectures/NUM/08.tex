@@ -5,14 +5,14 @@
  v_{k+1}=\frac{Av_k}{\|Av_k\|_2}
 \]
 を計算する．各段階で $Av_k\ne0$ と仮定する．
-\statement{定理}{}実対称行列 $A$（$n\ge2$）の固有値を $|\lambda_1|>|\lambda_2|\ge\cdots\ge|\lambda_n|$ とし，単位固有ベクトル $q_i$ を取る．$v_0$ の $q_1$ 成分が非零なら，べき乗法の方向は $q_1$ の張る直線に収束する．
-\proofhead $v_0=\sum_i c_iq_i$ と書けば
+\statement{定理}{}実対称 $n$ 次行列 $A$（$n\ge2$）の固有値を $|\lambda_1|>|\lambda_2|\ge\cdots\ge|\lambda_n|$ とし，単位固有ベクトル $q_i$ を取る．$v_0$ の $q_1$ 成分が非零なら，べき乗法の方向は $q_1$ の張る直線に収束する．
+\proofhead 初期ベクトル $v_0\in\mathbb R^n$ を正規直交固有基底 $(q_i)_{i=1}^n$ で $v_0=\sum_{i=1}^n c_iq_i$ ($c_i\in\mathbb R$) と書けば
 \[
  \frac{A^kv_0}{c_1\lambda_1^k}
  =q_1+\sum_{i=2}^n\frac{c_i}{c_1}
              (\lambda_i/\lambda_1)^kq_i.
 \]
-右辺の第2項のノルムは $C(|\lambda_2/\lambda_1|)^k$ 以下．よって正規化した方向は支配固有ベクトルの方向に近づく．$\lambda_1<0$ なら符号が反転し得るので，ベクトルそのものの収束とは区別する．\proofend
+右辺の第2項のノルムは $C(|\lambda_2/\lambda_1|)^k$ 以下（$C=(\sum_{i=2}^n|c_i/c_1|^2)^{1/2}$）．よって正規化した方向は支配固有ベクトルの方向に近づく．$\lambda_1<0$ なら符号が反転し得るので，ベクトルそのものの収束とは区別する．\proofend
 \statement{定義}{（Rayleigh商）}実対称 $n$ 次行列 $A$ に対し非零ベクトル $v\in\mathbb R^n$ のRayleigh商を
 \[
  R_A(v)=\frac{v^tAv}{v^tv}

@@ -11,8 +11,8 @@
 \]
 この射集合の写像が単射なら忠実，全射なら充満である．本質的全射はこれとは別に，値域圏の対象が像の対象と同型になることを要求する．
 
-\statement{命題}{}忠実な関手はモノ射性・エピ射性を反映する．充満忠実な関手は同型射を反映し，$FX\cong FY$ なら $X\cong Y$ である．
-\proofhead $F(f)$ がモノ射で $fa=fb$ なら $F(f)F(a)=F(f)F(b)$ より $F(a)=F(b)$，忠実性から $a=b$．エピ射も同様．同型 $u:FX\to FY$ と逆射を充満性によって $f:X\to Y,g:Y\to X$ に持ち上げると，忠実性から $gf=1_X,fg=1_Y$ を得る．特に $u=F(f)$ の場合も同じ議論による．\proofend
+\statement{命題}{}圏の間の忠実な関手 $F:\mathcal C\to\mathcal D$ はモノ射性・エピ射性を反映する．充満忠実な関手は同型射を反映し，$FX\cong FY$ なら $X\cong Y$ である．
+\proofhead $\mathcal C$ の射 $f:X\to Y$ に対し，$F(f)$ がモノ射で二射 $a,b:Z\to X$ が $fa=fb$ を満たすなら $F(f)F(a)=F(f)F(b)$ より $F(a)=F(b)$，忠実性から $a=b$．エピ射も同様．同型 $u:FX\to FY$ と逆射を充満性によって $f:X\to Y,g:Y\to X$ に持ち上げると，忠実性から $gf=1_X,fg=1_Y$ を得る．特に $u=F(f)$ の場合も同じ議論による．\proofend
 \statement{例題}{}忘却関手 $\mathbf{Grp}\to\mathbf{Set}$ は忠実だが充満でない．有限群の圏から $\mathbf{Grp}$ への包含は充満忠実だが本質的全射でない．
 \solutionhead 忘却関手は異なる準同型を区別するが，単位元を非単位元に送る集合写像を像に持たない．有限群の包含は射集合を変えず，無限群は有限群と同型にならない．\proofend
 \statement{定義}{}関手 $F:\mathcal C\to\mathcal D$ が圏同値を与えるとは，関手 $G:\mathcal D\to\mathcal C$ と自然同型 $1_\mathcal C\cong GF,\ FG\cong1_\mathcal D$ が存在することをいう．このとき $\mathcal C\simeq\mathcal D$ と書く．

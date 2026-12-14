@@ -5,7 +5,7 @@
  (f*K)(x)=\frac1{2\pi}\int_{-\pi}^{\pi}f(x-y)K(y)dy
 \]
 と定める．周期性から積分区間は任意の長さ $2\pi$ の区間でよい．
-\statement{命題}{（Dirichlet核）}$D_N(y)=\sum_{|n|\le N}e^{iny}$ とおけば $S_Nf=f*D_N$ である．また $y\notin2\pi\mathbb Z$ で $D_N(y)=\sin((N+1/2)y)/\sin(y/2)$．
+\statement{命題}{（Dirichlet核）}連続な $2\pi$ 周期関数 $f:\mathbb R\to\mathbb C$，非負整数 $N$ に対し，$D_N(y)=\sum_{|n|\le N}e^{iny}$ ($y\in\mathbb R$) とおけば $S_Nf=f*D_N$ である．また $y\notin2\pi\mathbb Z$ で $D_N(y)=\sin((N+1/2)y)/\sin(y/2)$．
 \proofhead 畳み込みの積分を有限和へ分配し，$z=x-y$ と変数変換する．周期性から各項は $\widehat f(n)e^{inx}$．核の表示は有限等比級数を計算すれば得られる．\proofend
 \statement{定義}{（Fejér平均）}連続な $2\pi$ 周期の関数 $f:\mathbb R\to\mathbb C$ と正整数 $N$ に対し，$\sigma_N f=(S_0f+\cdots+S_{N-1}f)/N$ ($N\ge1$) とおく．
 \statement{命題}{（Fejér核）}$\sigma_N f=f*K_N$ であり，

@@ -8,7 +8,7 @@ t(x)=\frac{-x\cdot v+\sqrt{(x\cdot v)^2+(1-\|x\|^2)\|v\|^2}}{\|v\|^2}.
 \]
 これは連続で非負，$\|r(x)\|=1$ である．$\|x\|=1$ なら $x\cdot v=1-x\cdot f(x)>0$（等号なら $f(x)=x$）ゆえ $t(x)=0$．従って収縮となり矛盾する．\proofend
 \statement{定理}{（代数学の基本定理）}非定数複素多項式 $P$ は複素根を持つ．
-\proofhead $P(z)=a_nz^n+\cdots+a_0$ とする．十分大きい $R$ で $\sum_{k<n}|a_k|R^k<|a_n|R^n$．根がなければ $F(z)=P(Rz)/|P(Rz)|$ は閉円板から円周への連続写像であるから境界での次数は0である．一方，
+\proofhead $P(z)=a_nz^n+\cdots+a_0$ ($n\ge1,\ a_k\in\mathbb C,\ a_n\ne0$) とする．十分大きい実数 $R>0$ で $\sum_{k<n}|a_k|R^k<|a_n|R^n$．根がなければ $F:D^2\to S^1,\ z\mapsto P(Rz)/|P(Rz)|$ は閉円板から円周への連続写像であるから境界での次数は0である．一方，
 \[
 H(z,s)=\frac{a_nR^nz^n+(1-s)\sum_{k<n}a_kR^kz^k}
 {|a_nR^nz^n+(1-s)\sum_{k<n}a_kR^kz^k|},\quad |z|=1

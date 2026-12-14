@@ -6,7 +6,7 @@
 \statement{例題}{（素イデアルの冪）} $\Z$ では $(p^n)$ は $(p)$ 準素である．しかし素イデアルの冪が常に準素とは限らない．
 \solutionhead $A=k[X,Y]/(XY)$ で $P=(\bar X)$ は素イデアルである．$\bar X\bar Y=0\in P^2$ かつ $\bar X\notin P^2$ だが $\bar Y$ のどの正冪も $P^2$ に属さない．従って $P^2$ は準素でない．
 \statement{定義}{（既約イデアル）} 真イデアル $I$ が，$I$ を真に含む二つのイデアルの交わりとして表せないとき，既約イデアルという．
-\statement{補題}{（Noether環の既約分解）} Noether環の任意の真イデアルは有限個の既約イデアルの交わりに表せる．
+\statement{補題}{（Noether環の既約分解）} Noether環 $A$ の任意の真イデアル $I$は有限個の既約イデアルの交わりに表せる．
 \proofhead 表せない真イデアルがあれば，Noether性によりそれらの中の極大元 $I$ を取れる．$I$ は既約ではないので $I=J\cap K$，$I\subsetneq J,K$ と書ける．極大性により $J,K$ は有限個の既約イデアルの交わりであり，その全ての交わりが $I$ を表す．矛盾である．\proofend
 \statement{補題}{（既約イデアルは準素）} Noether環の既約イデアルは準素である．
 \proofhead 商を取って $I=0$ の場合に帰着する．$xy=0$，$x\ne0$ とし，$y$ は冪零でないと仮定する．$\Ann(y)\subset\Ann(y^2)\subset\cdots$ は停止するので $\Ann(y^n)=\Ann(y^{n+1})$ なる $n$ を取る．$z\in(x)\cap(y^n)$ なら $z=ax=by^n$ と書ける．$yz=0$ なので $by^{n+1}=0$，従って $by^n=0$ となる．よって $(x)\cap(y^n)=0$ だが両イデアルは非零である．既約性に反する．\proofend

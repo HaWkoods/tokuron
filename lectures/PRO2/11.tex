@@ -24,12 +24,12 @@
  \frac{p(1-p)}{n\varepsilon^2}\le\frac{1}{4n\varepsilon^2}.
 \]
 \solutionhead $X_k^2=X_k$ より分散は $p(1-p)$．例えば $\varepsilon=0.05$ で誤差がこれを超える確率を $0.05$ 以下と保証するには $n\ge2000$ で十分である．これは分布の正規近似を用いない上界であり，必要試行数の最小値を与えるものではない．\proofend
-\statement{定理}{（一次モーメントのもとでの弱大数法則）}対独立同分布な列 $(X_k)$ について $\E|X_1|<\infty$ とする．このとき
+\statement{定理}{（一次モーメントのもとでの弱大数法則）}同一確率空間 $(\Omega,\F,\Pp)$ 上の対独立同分布な実数値確率変数列 $(X_k)_{k\ge1}$ について $\E|X_1|<\infty$ とする．このとき
 \[
  \overline X_n\xrightarrow{L^1}\mu=\E X_1
 \]
 であり，特に確率収束する．
-\proofhead $Y_k^{(M)}=X_k\ind_{\{|X_k|\le M\}}$，$\mu_M=\E Y_1^{(M)}$ とおく．固定した $M$ について $Y_k^{(M)}$ は対独立同分布で有界．前定理とJensenの不等式により
+\proofhead 実数 $M>0$ と正整数 $k$ に対し，$Y_k^{(M)}=X_k\ind_{\{|X_k|\le M\}}$，$\mu_M=\E Y_1^{(M)}$ とおく．固定した $M$ について $Y_k^{(M)}$ は対独立同分布で有界．前定理とJensenの不等式により
 \[
  \E\left|\frac1n\sum_{k=1}^nY_k^{(M)}-\mu_M\right|
  \le \sqrt{\operatorname{Var}(Y_1^{(M)})/n}\to0.

@@ -1,7 +1,7 @@
 \lecture{Riemannの写像定理}
 単連結な平面領域の形は非常に多様であるが，正則な座標変換を許すと，本質的には平面と円板の二種類に分類される．ここでは複素解析学 I の平方根の分枝と前回の正規族を組み合わせる．
 \statement{命題}{（単射有界正則写像の存在）} $U\subsetneq\C$ を単連結領域とする．$U$ から $\D$ への単射正則写像が存在する．
-\proofhead $b\notin U$ を取り，$z-b$ の正則平方根 $h$ を取る（CX1-C-14.3, CX1-T-14.8）．$h(z)^2=z-b$ なので $h$ は単射かつ非零であり，$h(U)\cap(-h(U))=\varnothing$ である．実際 $h(z)=-h(w)$ なら平方して $z=w$，従って $h(z)=0$ となり矛盾する．任意の $a\in U$ について開写像定理により $D(h(a),r)\subset h(U)$ となる $r>0$ が存在する．従って $D(-h(a),r)\cap h(U)=\varnothing$．$z\mapsto(r/2)/(h(z)+h(a))$ は単射正則で絶対値が $1/2$ 以下となる．\proofend
+\proofhead $b\in\C\setminus U$ を取り，$z-b$ の正則平方根 $h:U\to\C$ を取る（CX1-C-14.3, CX1-T-14.8）．$h(z)^2=z-b$ なので $h$ は単射かつ非零であり，$h(U)\cap(-h(U))=\varnothing$ である．実際 $h(z)=-h(w)$ なら平方して $z=w$，従って $h(z)=0$ となり矛盾する．任意の $a\in U$ について開写像定理により $D(h(a),r)\subset h(U)$ となる $r>0$ が存在する．従って $D(-h(a),r)\cap h(U)=\varnothing$．$z\mapsto(r/2)/(h(z)+h(a))$ は単射正則で絶対値が $1/2$ 以下となる．\proofend
 \statement{命題}{（正規化された写像族）} $a\in U$ を固定し
 \[\mathcal F=\{f:U\to\D\mid f\text{ は単射正則},\ f(a)=0,\ f'(a)>0\}\]
 とする．$\mathcal F$ は空でない．さらに $M=\sup_{f\in\mathcal F}f'(a)$ は有限正であり，ある $f\in\mathcal F$ で最大値を取る．
