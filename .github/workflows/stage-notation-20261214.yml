@@ -1,0 +1,90 @@
+name: Stage explicitly requested notation publication
+on:
+  push:
+    branches: ['publication/notation-2026-12-14']
+    paths: ['.github/workflows/stage-notation-20261214.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Stage exact previously generated candidates
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, re, subprocess, tempfile, zipfile
+          from pathlib import Path
+          rows = [
+            ('CAL1',16664152300,30,'99c901f4ad814c3c643d6294ed134d0bc98ff9aeb913dc1e7c0e1ad3d8430135'),
+            ('LIN1',16664901448,30,'c888c190f15de27e64d257bf419cf034d361e4fe3aa18bb44f0454f530472f48'),
+            ('SET',16664657441,25,'534b9df34d0178da023c1e37474ab064fc438edb38ca2dee985564061e762a09'),
+            ('CAL2',16668450658,35,'8ca86510e971fa502377abb8af50e9b6daf3cb911535255cffdd06603c257b6a'),
+            ('LIN2',16668152308,35,'dccf139056ff93444fa198e3c22dc249316747b2df17438e94f38b7749108989'),
+            ('TOP',16668217161,37,'cc0a272d9e831b960765f9ebd0e848ecc48a0cd78f3a268d6b6d20909a3cf22c'),
+            ('GRP',16669059270,26,'67c1cb8b9f85abffa6c5802104cf6c4788a0619561bb0d0dd9dcad0866436e2b'),
+            ('ANA1',16669870346,33,'d33a85a3a2b322ed7ab49a5401163e4bae852266b50afbbb1b4693b44408f63f'),
+            ('CUR',16669785570,36,'1c9075f8aefbe508b960ed9e2abd38a3ed7f0f49e82c74e35e2a9703d655a767'),
+            ('ODE1',16669960355,31,'070ac3d7678cc95168145bfd88934ae28483ca2ec450b263ec2441f085662804'),
+            ('PRO1',16669666717,36,'c598c20d5b6b69101870655d25b42710d67782e62f95577f1eacc852ef83301e'),
+            ('RING',16684616549,36,'736cffe80f2cb48086ff65c93a1d4934c3c213e105e908c3e288d2fb94087800'),
+            ('ANA2',16684283817,39,'fe989bf5a63c664842df9fd57abf3742d545d3346b368f9c89b17c1336fd63f1'),
+            ('CX1',16684592681,38,'e4e7f429a1cd8fc8a5f2acdfd1d70bcc5f85901fc6a74c02b6f9967901bf9b2d'),
+            ('MAN1',16684524058,32,'982bc49b71f2fd4d290c0da7be4565ce530e141ff7e62b114c95295a4ca0cc2f'),
+            ('ODE2',16684811871,35,'e16d25223ceae355ed6b84cc2d2a5c6ca84d23dc6a86d0b984bfb5226e8ebd91'),
+            ('STAT1',16684784119,30,'3b7a1c5dae722528a652829d69a688bdf3c9066983ddc0eaa5fa3e9965a5aaaa'),
+          ]
+          site=Path('docs/index.html')
+          html=site.read_text()
+          pub=Path('PUBLICATIONS.md')
+          lines=pub.read_text().splitlines()
+          for cid,aid,pages,digest in rows:
+              with tempfile.TemporaryDirectory() as tmp:
+                  zpath=Path(tmp)/'artifact.zip'
+                  with zpath.open('wb') as out:
+                      subprocess.run(['gh','api',f'repos/HaWkoods/tokuron/actions/artifacts/{aid}/zip'],stdout=out,check=True)
+                  with zipfile.ZipFile(zpath) as z:
+                      names=[n for n in z.namelist() if Path(n).name==cid+'.pdf']
+                      assert len(names)==1,(cid,names)
+                      data=z.read(names[0])
+                  assert hashlib.sha256(data).hexdigest()==digest,cid
+                  path=Path(f'docs/pdf-revised/{cid}.pdf')
+                  assert path.is_file(),cid
+                  path.write_bytes(data)
+              pattern=rf'<article class="course" data-search="{cid} .*?</article>'
+              def card(m):
+                  s=m.group()
+                  s=re.sub(r'<span class="ready">.*?</span>','<span class="ready">記号明示改訂確認版</span>',s,count=1)
+                  s=re.sub(r'(<a class="primary" href="[^"]+">).*?(</a>)',r'\g<1>改訂確認版を閲覧\g<2>',s,count=1)
+                  s=re.sub(rf'pdf-revised/{cid}\.pdf(?:\?[^"]*)?',f'pdf-revised/{cid}.pdf?v=20261214-notation',s)
+                  note=' · 標準分量未達' if pages<30 else ''
+                  s=re.sub(r'<small>.*?</small>',f'<small>A4 · {pages}ページ · 全15回 · 記号明示改訂確認版（執筆中）{note}</small>',s,count=1)
+                  return s
+              html,n=re.subn(pattern,card,html,count=1,flags=re.S)
+              assert n==1,cid
+              matched=0
+              for i,line in enumerate(lines):
+                  if f'](docs/pdf-revised/{cid}.pdf)' in line:
+                      if matched: raise ValueError(f'duplicate publication line {cid}')
+                      matched+=1
+                      line=re.sub(r'\[([^（(]+)[（(][^\]]*\]\(docs/pdf-revised/'+cid+r'\.pdf\)',lambda m:f'[{m.group(1)}（記号明示改訂確認版・A4・{pages}頁・全15回）](docs/pdf-revised/{cid}.pdf)',line,count=1)
+                      lines[i]=line+' — 2026-12-14の記号明示改訂。以下の既存検証・改訂記録は前版を含む履歴であり、現行全対象の独立査読・再形式検証は未完。'
+              assert matched==1,cid
+          site.write_text(html)
+          i=lines.index('## 公開レジュメ')+1
+          lines[i:i]=['','2026-12-14 記号明示一次改訂の確認版17科目。正式版は保持し、旧確認版は直前の固定コミット d16fe428007c7afb249a533a02277726b171281c で参照可能。全対象の独立数学査読・Lean再検証・意味依存監査は未完。集合と論理・群論は標準分量未達。','']
+          pub.write_text('\n'.join(lines)+'\n')
+          PY
+          python3 scripts/update-indexes.py
+          python3 scripts/update-indexes.py --check
+          git rm .github/workflows/stage-notation-20261214.yml
+          git add docs/index.html docs/pdf-revised PUBLICATIONS.md registry verification
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Stage notation review PDFs for 17 courses"
+          git push origin HEAD:publication/notation-2026-12-14
