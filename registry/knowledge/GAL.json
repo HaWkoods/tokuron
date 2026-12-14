@@ -29,11 +29,11 @@
     },
     {
       "path": "lectures/GAL/06.tex",
-      "blob_sha": "b195b3c6a54490a3a85cb381d4ff2590822fedf5"
+      "blob_sha": "9e7b60a8735f8cd953261044d5c9046de6651d8b"
     },
     {
       "path": "lectures/GAL/07.tex",
-      "blob_sha": "f0aa36efb6362b8ac5f6176ef4ac6c14e122d50c"
+      "blob_sha": "fed1f2613c845e2eedc8432e55510131ee19386d"
     },
     {
       "path": "lectures/GAL/08.tex",
@@ -263,7 +263,7 @@
       "number": 6,
       "title": "埋め込みの個数と原始元定理",
       "source_path": "lectures/GAL/06.tex",
-      "source_blob_sha": "b195b3c6a54490a3a85cb381d4ff2590822fedf5",
+      "source_blob_sha": "9e7b60a8735f8cd953261044d5c9046de6651d8b",
       "first_line": 1,
       "knowledge_ids": [
         "GAL-T-6.1",
@@ -291,7 +291,7 @@
       "number": 7,
       "title": "正規拡大とGalois拡大",
       "source_path": "lectures/GAL/07.tex",
-      "source_blob_sha": "f0aa36efb6362b8ac5f6176ef4ac6c14e122d50c",
+      "source_blob_sha": "fed1f2613c845e2eedc8432e55510131ee19386d",
       "first_line": 1,
       "knowledge_ids": [
         "GAL-D-7.1",
@@ -1918,7 +1918,7 @@
       "source_path": "lectures/GAL/06.tex",
       "start_line": 3,
       "end_line": 5,
-      "source_blob_sha": "b195b3c6a54490a3a85cb381d4ff2590822fedf5",
+      "source_blob_sha": "9e7b60a8735f8cd953261044d5c9046de6651d8b",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -1930,13 +1930,13 @@
       "number": "6.2",
       "kind": "定理",
       "title": "分離性の特徴づけ",
-      "full_tex": "\\statement{定理}{（分離性の特徴づけ）} 有限拡大 $L/K$ が分離的である必要十分条件は $s(L/K)=[L:K]$ である．有限個の分離元で生成された拡大は分離的である．\n\\proofhead 分離拡大なら各生成元の中間体上の最小多項式は $K$ 上の分離多項式を割るので分離的である．各段階で根の個数は次数に等しいから結論を得る．同じ議論は有限個の分離元による生成の場合にも適用できる．逆に $s(L/K)=[L:K]$ なら任意の $a\\in L$ に対して\n\\[[L:K]=s(L/K)=s(L/K(a))s(K(a)/K)\\le [L:K(a)][K(a):K]\\]\nとなり両因子の不等式は等号でなければならない．従って $a$ の最小多項式は分離的である．\\proofend",
-      "statement_tex": "\\statement{定理}{（分離性の特徴づけ）} 有限拡大 $L/K$ が分離的である必要十分条件は $s(L/K)=[L:K]$ である．有限個の分離元で生成された拡大は分離的である．",
+      "full_tex": "\\statement{定理}{（分離性の特徴づけ）} 有限拡大 $L/K$ が分離的である必要十分条件は $s(L/K)=[L:K]$ である．$K$ 上分離的な有限個の元で生成された体拡大は分離的である．\n\\proofhead 分離拡大なら各生成元の中間体上の最小多項式は $K$ 上の分離多項式を割るので分離的である．各段階で根の個数は次数に等しいから結論を得る．同じ議論は有限個の分離元による生成の場合にも適用できる．逆に $s(L/K)=[L:K]$ なら任意の $a\\in L$ に対して\n\\[[L:K]=s(L/K)=s(L/K(a))s(K(a)/K)\\le [L:K(a)][K(a):K]\\]\nとなり両因子の不等式は等号でなければならない．従って $a$ の最小多項式は分離的である．\\proofend",
+      "statement_tex": "\\statement{定理}{（分離性の特徴づけ）} 有限拡大 $L/K$ が分離的である必要十分条件は $s(L/K)=[L:K]$ である．$K$ 上分離的な有限個の元で生成された体拡大は分離的である．",
       "proof_or_solution_present": true,
       "source_path": "lectures/GAL/06.tex",
       "start_line": 6,
       "end_line": 9,
-      "source_blob_sha": "b195b3c6a54490a3a85cb381d4ff2590822fedf5",
+      "source_blob_sha": "9e7b60a8735f8cd953261044d5c9046de6651d8b",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -1948,13 +1948,13 @@
       "number": "6.3",
       "kind": "系",
       "title": "分離性の推移性",
-      "full_tex": "\\statement{系}{（分離性の推移性）} 有限拡大の塔 $K\\subset E\\subset L$ について $L/K$ が分離的であることと $E/K,L/E$ がともに分離的であることは同値である．これは埋め込み数と次数の乗法性による．代数拡大一般についても同じ同値が成り立つ．下から上への向きでは $a\\in L$ を取り，$E$ 上の分離的最小多項式の係数が生成する有限拡大を $E_0/K$ とする．$E_0/K$ は分離的であり，$a$ の $E_0$ 上の最小多項式はその分離多項式を割る．従って有限拡大の結果から $E_0(a)/K$ は分離的である．逆向きでは $K$ 上の分離多項式を中間体上で考え，最小多項式がその因子であることを用いればよい．",
-      "statement_tex": "\\statement{系}{（分離性の推移性）} 有限拡大の塔 $K\\subset E\\subset L$ について $L/K$ が分離的であることと $E/K,L/E$ がともに分離的であることは同値である．これは埋め込み数と次数の乗法性による．代数拡大一般についても同じ同値が成り立つ．下から上への向きでは $a\\in L$ を取り，$E$ 上の分離的最小多項式の係数が生成する有限拡大を $E_0/K$ とする．$E_0/K$ は分離的であり，$a$ の $E_0$ 上の最小多項式はその分離多項式を割る．従って有限拡大の結果から $E_0(a)/K$ は分離的である．逆向きでは $K$ 上の分離多項式を中間体上で考え，最小多項式がその因子であることを用いればよい．",
+      "full_tex": "\\statement{系}{（分離性の推移性）} 体の包含からなる有限拡大の塔 $K\\subset E\\subset L$ について $L/K$ が分離的であることと $E/K,L/E$ がともに分離的であることは同値である．これは埋め込み数と次数の乗法性による．代数拡大一般についても同じ同値が成り立つ．下から上への向きでは $a\\in L$ を取り，$a$ の $E$ 上の分離的最小多項式 $m_{a,E}$ の係数が生成する有限拡大を $E_0/K$ とする．$E_0/K$ は分離的であり，$a$ の $E_0$ 上の最小多項式はその分離多項式を割る．従って有限拡大の結果から $E_0(a)/K$ は分離的である．逆向きでは $K$ 上の分離多項式を中間体上で考え，最小多項式がその因子であることを用いればよい．",
+      "statement_tex": "\\statement{系}{（分離性の推移性）} 体の包含からなる有限拡大の塔 $K\\subset E\\subset L$ について $L/K$ が分離的であることと $E/K,L/E$ がともに分離的であることは同値である．これは埋め込み数と次数の乗法性による．代数拡大一般についても同じ同値が成り立つ．下から上への向きでは $a\\in L$ を取り，$a$ の $E$ 上の分離的最小多項式 $m_{a,E}$ の係数が生成する有限拡大を $E_0/K$ とする．$E_0/K$ は分離的であり，$a$ の $E_0$ 上の最小多項式はその分離多項式を割る．従って有限拡大の結果から $E_0(a)/K$ は分離的である．逆向きでは $K$ 上の分離多項式を中間体上で考え，最小多項式がその因子であることを用いればよい．",
       "proof_or_solution_present": false,
       "source_path": "lectures/GAL/06.tex",
       "start_line": 10,
       "end_line": 10,
-      "source_blob_sha": "b195b3c6a54490a3a85cb381d4ff2590822fedf5",
+      "source_blob_sha": "9e7b60a8735f8cd953261044d5c9046de6651d8b",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -1966,13 +1966,13 @@
       "number": "6.4",
       "kind": "定理",
       "title": "無限体上の原始元定理",
-      "full_tex": "\\statement{定理}{（無限体上の原始元定理）} $K$ が無限体で $L/K$ が有限分離拡大なら，ある $a\\in L$ に対し $L=K(a)$ である．\n\\proofhead $L=K(b,c)$ の場合を示せば有限生成元について帰納法を適用できる．$K$ の代数閉包 $\\Omega$ を固定し，$\\sigma_1,\\ldots,\\sigma_n$ を $K$ 埋め込み $L\\to\\Omega$ の全体とする．$i\\ne j$ なら $\\sigma_i,\\sigma_j$ は $b,c$ の少なくとも一方で異なる．従って\n\\[\\sigma_i(b)+t\\sigma_i(c)=\\sigma_j(b)+t\\sigma_j(c)\\]\nを満たす $t\\in K$ は高々一つである．有限個の例外を除いた $t\\in K$ を選び $a=b+tc$ とすれば，$\\sigma_i(a)$ は全て異なる．これらは $m_{a,K}$ の根だから $[K(a):K]\\ge n=[L:K]$．乗法性により $K(a)=L$．\\proofend",
+      "full_tex": "\\statement{定理}{（無限体上の原始元定理）} $K$ が無限体で $L/K$ が有限分離拡大なら，ある $a\\in L$ に対し $L=K(a)$ である．\n\\proofhead $b,c\\in L$ によって $L=K(b,c)$ と書ける場合を示せば有限生成元について帰納法を適用できる．$K$ の代数閉包 $\\Omega$ を固定し，$\\sigma_1,\\ldots,\\sigma_n$ を $K$ 埋め込み $L\\to\\Omega$ の全体とする．$1\\le i,j\\le n$ に対して $i\\ne j$ なら $\\sigma_i,\\sigma_j$ は $b,c$ の少なくとも一方で異なる．従って\n\\[\\sigma_i(b)+t\\sigma_i(c)=\\sigma_j(b)+t\\sigma_j(c)\\]\nを満たす $t\\in K$ は高々一つである．有限個の例外を除いた $t\\in K$ を選び $a=b+tc$ とすれば，$\\sigma_i(a)$ は全て異なる．これらは $m_{a,K}$ の根だから $[K(a):K]\\ge n=[L:K]$．乗法性により $K(a)=L$．\\proofend",
       "statement_tex": "\\statement{定理}{（無限体上の原始元定理）} $K$ が無限体で $L/K$ が有限分離拡大なら，ある $a\\in L$ に対し $L=K(a)$ である．",
       "proof_or_solution_present": true,
       "source_path": "lectures/GAL/06.tex",
       "start_line": 11,
       "end_line": 14,
-      "source_blob_sha": "b195b3c6a54490a3a85cb381d4ff2590822fedf5",
+      "source_blob_sha": "9e7b60a8735f8cd953261044d5c9046de6651d8b",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -1984,13 +1984,13 @@
       "number": "6.5",
       "kind": "例題",
       "title": "原始元の選択",
-      "full_tex": "\\statement{例題}{（原始元の選択）} $L=\\Q(\\sqrt2,\\sqrt3)$ の四つの埋め込みは平方根の符号を独立に変える．$a=\\sqrt2+t\\sqrt3$ ($t\\in\\Q$) に関して，$t\\ne0$ なら四つの像は異なる．異なる二つの符号組で等しいと仮定すれば $\\sqrt2/\\sqrt3\\in\\Q$ 又は $t=0$ が従うからである．よって任意の非零有理数 $t$ が原始元を与える．",
-      "statement_tex": "\\statement{例題}{（原始元の選択）} $L=\\Q(\\sqrt2,\\sqrt3)$ の四つの埋め込みは平方根の符号を独立に変える．$a=\\sqrt2+t\\sqrt3$ ($t\\in\\Q$) に関して，$t\\ne0$ なら四つの像は異なる．異なる二つの符号組で等しいと仮定すれば $\\sqrt2/\\sqrt3\\in\\Q$ 又は $t=0$ が従うからである．よって任意の非零有理数 $t$ が原始元を与える．",
+      "full_tex": "\\statement{例題}{（原始元の選択）} $L=\\Q(\\sqrt2,\\sqrt3)$ から $\\C$ への四つの $\\Q$ 埋め込みは平方根の符号を独立に変える．$a=\\sqrt2+t\\sqrt3$ ($t\\in\\Q$) に関して，$t\\ne0$ なら四つの像は異なる．異なる二つの符号組で等しいと仮定すれば $\\sqrt2/\\sqrt3\\in\\Q$ 又は $t=0$ が従うからである．よって任意の非零有理数 $t$ が原始元を与える．",
+      "statement_tex": "\\statement{例題}{（原始元の選択）} $L=\\Q(\\sqrt2,\\sqrt3)$ から $\\C$ への四つの $\\Q$ 埋め込みは平方根の符号を独立に変える．$a=\\sqrt2+t\\sqrt3$ ($t\\in\\Q$) に関して，$t\\ne0$ なら四つの像は異なる．異なる二つの符号組で等しいと仮定すれば $\\sqrt2/\\sqrt3\\in\\Q$ 又は $t=0$ が従うからである．よって任意の非零有理数 $t$ が原始元を与える．",
       "proof_or_solution_present": false,
       "source_path": "lectures/GAL/06.tex",
       "start_line": 15,
       "end_line": 15,
-      "source_blob_sha": "b195b3c6a54490a3a85cb381d4ff2590822fedf5",
+      "source_blob_sha": "9e7b60a8735f8cd953261044d5c9046de6651d8b",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -2002,13 +2002,13 @@
       "number": "6.6",
       "kind": "命題",
       "title": "分離次数と非分離次数",
-      "full_tex": "\\statement{命題}{（分離次数と非分離次数）} 標数 $p>0$ の有限拡大の次数は $s(L/K)p^e$ ($e\\ge0$) の形である．\n\\proofhead 単拡大における次数と相異なる根の個数の比は第5回の命題によって $p$ の冪である．単拡大の塔でこの比を掛け合わせればよい．この $s(L/K)$ を分離次数，比 $[L:K]/s(L/K)$ を非分離次数という．従って $[L:K]$ が $p$ と互いに素なら $L/K$ は分離的である．\\proofend",
-      "statement_tex": "\\statement{命題}{（分離次数と非分離次数）} 標数 $p>0$ の有限拡大の次数は $s(L/K)p^e$ ($e\\ge0$) の形である．",
+      "full_tex": "\\statement{命題}{（分離次数と非分離次数）} 標数 $p>0$ の有限体拡大 $L/K$ の次数 $[L:K]$は $s(L/K)p^e$ ($e$ は非負整数) の形である．\n\\proofhead 単拡大における次数と相異なる根の個数の比は第5回の命題によって $p$ の冪である．単拡大の塔でこの比を掛け合わせればよい．この $s(L/K)$ を分離次数，比 $[L:K]/s(L/K)$ を非分離次数という．従って $[L:K]$ が $p$ と互いに素なら $L/K$ は分離的である．\\proofend",
+      "statement_tex": "\\statement{命題}{（分離次数と非分離次数）} 標数 $p>0$ の有限体拡大 $L/K$ の次数 $[L:K]$は $s(L/K)p^e$ ($e$ は非負整数) の形である．",
       "proof_or_solution_present": true,
       "source_path": "lectures/GAL/06.tex",
       "start_line": 16,
       "end_line": 17,
-      "source_blob_sha": "b195b3c6a54490a3a85cb381d4ff2590822fedf5",
+      "source_blob_sha": "9e7b60a8735f8cd953261044d5c9046de6651d8b",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -2020,13 +2020,13 @@
       "number": "6.7",
       "kind": "例題",
       "title": "非分離拡大の中の分離元",
-      "full_tex": "\\statement{例題}{（非分離拡大の中の分離元）} $K=\\F_p(t)$，$a^p=t$ とし $b$ を $K$ 上分離的な代数元とする．$K(b)/K$ は分離的であるから $a\\notin K(b)$．$X^p-t$ は $K(b)$ 上でも既約であり，$[K(a,b):K]=p[K(b):K]$．各 $K$ 埋め込みは $a$ を固定するため，埋め込み数は $[K(b):K]$ となる．",
-      "statement_tex": "\\statement{例題}{（非分離拡大の中の分離元）} $K=\\F_p(t)$，$a^p=t$ とし $b$ を $K$ 上分離的な代数元とする．$K(b)/K$ は分離的であるから $a\\notin K(b)$．$X^p-t$ は $K(b)$ 上でも既約であり，$[K(a,b):K]=p[K(b):K]$．各 $K$ 埋め込みは $a$ を固定するため，埋め込み数は $[K(b):K]$ となる．",
+      "full_tex": "\\statement{例題}{（非分離拡大の中の分離元）} 素数 $p$ と不定元 $t$ に対し $K=\\F_p(t)$ とする．$K$ の代数閉包内で $a^p=t$ となる $a$ と $K$ 上分離的な代数元 $b$ を取る．$K(b)/K$ は分離的であるから $a\\notin K(b)$．$X^p-t$ は $K(b)$ 上でも既約であり，$[K(a,b):K]=p[K(b):K]$．各 $K$ 埋め込みは $a$ を固定するため，埋め込み数は $[K(b):K]$ となる．",
+      "statement_tex": "\\statement{例題}{（非分離拡大の中の分離元）} 素数 $p$ と不定元 $t$ に対し $K=\\F_p(t)$ とする．$K$ の代数閉包内で $a^p=t$ となる $a$ と $K$ 上分離的な代数元 $b$ を取る．$K(b)/K$ は分離的であるから $a\\notin K(b)$．$X^p-t$ は $K(b)$ 上でも既約であり，$[K(a,b):K]=p[K(b):K]$．各 $K$ 埋め込みは $a$ を固定するため，埋め込み数は $[K(b):K]$ となる．",
       "proof_or_solution_present": false,
       "source_path": "lectures/GAL/06.tex",
       "start_line": 18,
       "end_line": 18,
-      "source_blob_sha": "b195b3c6a54490a3a85cb381d4ff2590822fedf5",
+      "source_blob_sha": "9e7b60a8735f8cd953261044d5c9046de6651d8b",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -2038,13 +2038,13 @@
       "number": "6.8",
       "kind": "定理",
       "title": "最大分離部分体",
-      "full_tex": "\\statement{定理}{（最大分離部分体）} 有限拡大 $L/K$ において $K$ 上分離的な元全体 $E$ は中間体であり，$[E:K]=s(L/K)$ である．標数 $p>0$ なら $L/E$ は純非分離拡大である．\n\\proofhead $a,b$ が分離的なら $K(a,b)/K$ は分離元による有限生成のため分離的である．従って和・差・積・逆元は再び分離的であり $E$ は部分体である．$a\\in L$ の最小多項式を第5回に従って $g(X^{p^r})$ と書けば $a^{p^r}$ は既約分離多項式 $g$ の根である．従って $a^{p^r}\\in E$，$L/E$ は純非分離である．純非分離元の像は一意であるから $L\\to\\Omega$ の $E$ 埋め込みは包含写像のみ．埋め込み数の乗法性により $s(L/K)=s(E/K)=[E:K]$ となる．標数0では $E=L$ である．\\proofend",
+      "full_tex": "\\statement{定理}{（最大分離部分体）} 有限拡大 $L/K$ において $K$ 上分離的な元全体 $E$ は中間体であり，$[E:K]=s(L/K)$ である．標数 $p>0$ なら $L/E$ は純非分離拡大である．\n\\proofhead $a,b\\in L$ が $K$ 上分離的なら $K(a,b)/K$ は分離元による有限生成のため分離的である．従って和・差・積・逆元は再び分離的であり $E$ は部分体である．$a\\in L$ の最小多項式を第5回に従って $g(X^{p^r})$ と書けば $a^{p^r}$ は既約分離多項式 $g$ の根である．従って $a^{p^r}\\in E$，$L/E$ は純非分離である．純非分離元の像は一意であるから $L$ を含む $K$ の代数閉包 $\\Omega$ への $E$ 埋め込み $L\\to\\Omega$は包含写像のみ．埋め込み数の乗法性により $s(L/K)=s(E/K)=[E:K]$ となる．標数0では $E=L$ である．\\proofend",
       "statement_tex": "\\statement{定理}{（最大分離部分体）} 有限拡大 $L/K$ において $K$ 上分離的な元全体 $E$ は中間体であり，$[E:K]=s(L/K)$ である．標数 $p>0$ なら $L/E$ は純非分離拡大である．",
       "proof_or_solution_present": true,
       "source_path": "lectures/GAL/06.tex",
       "start_line": 19,
       "end_line": 20,
-      "source_blob_sha": "b195b3c6a54490a3a85cb381d4ff2590822fedf5",
+      "source_blob_sha": "9e7b60a8735f8cd953261044d5c9046de6651d8b",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -2056,13 +2056,13 @@
       "number": "6.9",
       "kind": "例題",
       "title": "分離部分体の計算",
-      "full_tex": "\\statement{例題}{（分離部分体の計算）} 第5回の $X^{2p}-t$ の根 $a$ の場合，$b=a^p$ は $b^2=t$ を満たす．$K(b)/K$ は次数2で分離的．一方 $K(a)/K(b)$ は次数 $p$ で純非分離的である．従って $E=K(b)$ が最大分離部分体である．この例では $L/K$ の埋め込みは二つであり，$a$ の像は $a$ と $-a$ である．また $L$ は $X^{2p}-t$ の分解体であるが，分離的ではない．",
-      "statement_tex": "\\statement{例題}{（分離部分体の計算）} 第5回の $X^{2p}-t$ の根 $a$ の場合，$b=a^p$ は $b^2=t$ を満たす．$K(b)/K$ は次数2で分離的．一方 $K(a)/K(b)$ は次数 $p$ で純非分離的である．従って $E=K(b)$ が最大分離部分体である．この例では $L/K$ の埋め込みは二つであり，$a$ の像は $a$ と $-a$ である．また $L$ は $X^{2p}-t$ の分解体であるが，分離的ではない．",
+      "full_tex": "\\statement{例題}{（分離部分体の計算）} 第5回の奇素数 $p$ と不定元 $t$ に対する $K=\\F_p(t)$，その代数閉包内の $X^{2p}-t$ の根 $a$ を取り $L=K(a)$ とする場合，$b=a^p$ は $b^2=t$ を満たす．$K(b)/K$ は次数2で分離的．一方 $K(a)/K(b)$ は次数 $p$ で純非分離的である．従って $E=K(b)$ が最大分離部分体である．この例では $L/K$ の埋め込みは二つであり，$a$ の像は $a$ と $-a$ である．また $L$ は $X^{2p}-t$ の分解体であるが，分離的ではない．",
+      "statement_tex": "\\statement{例題}{（分離部分体の計算）} 第5回の奇素数 $p$ と不定元 $t$ に対する $K=\\F_p(t)$，その代数閉包内の $X^{2p}-t$ の根 $a$ を取り $L=K(a)$ とする場合，$b=a^p$ は $b^2=t$ を満たす．$K(b)/K$ は次数2で分離的．一方 $K(a)/K(b)$ は次数 $p$ で純非分離的である．従って $E=K(b)$ が最大分離部分体である．この例では $L/K$ の埋め込みは二つであり，$a$ の像は $a$ と $-a$ である．また $L$ は $X^{2p}-t$ の分解体であるが，分離的ではない．",
       "proof_or_solution_present": false,
       "source_path": "lectures/GAL/06.tex",
       "start_line": 21,
       "end_line": 21,
-      "source_blob_sha": "b195b3c6a54490a3a85cb381d4ff2590822fedf5",
+      "source_blob_sha": "9e7b60a8735f8cd953261044d5c9046de6651d8b",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -2074,13 +2074,13 @@
       "number": "6.10",
       "kind": "命題",
       "title": "単拡大性と中間体の有限性：必要性",
-      "full_tex": "\\statement{命題}{（単拡大性と中間体の有限性：必要性）} 有限単拡大 $L=K(a)$ は有限個の中間体しかもたない．\n\\proofhead 中間体 $E$ ごとに $a$ の $E$ 上のモニック最小多項式 $m_E\\in E[X]$ を $L[X]$ の多項式とみなす．$m_E$ は $m_{a,K}$ のモニック因子なので有限通りである．$E_0$ を $m_E$ の係数が $K$ 上生成する体とすると $E_0\\subset E$ である．$m_E$ は $E_0$ 上も既約（$E$ 上既約）なので $[L:E_0]=\\deg m_E=[L:E]$ となり $E_0=E$．従って $m_E$ は $E$ を一意に定める．\\proofend",
-      "statement_tex": "\\statement{命題}{（単拡大性と中間体の有限性：必要性）} 有限単拡大 $L=K(a)$ は有限個の中間体しかもたない．",
+      "full_tex": "\\statement{命題}{（単拡大性と中間体の有限性：必要性）} 体 $K$ の有限単拡大 $L=K(a)$ は有限個の中間体しかもたない．\n\\proofhead 各中間体 $K\\subset E\\subset L$ に対し $a$ の $E$ 上のモニック最小多項式 $m_E\\in E[X]$ を $L[X]$ の多項式とみなす．$m_E$ は $m_{a,K}$ のモニック因子なので有限通りである．$E_0$ を $m_E$ の係数が $K$ 上生成する体とすると $E_0\\subset E$ である．$m_E$ は $E_0$ 上も既約（$E$ 上既約）なので $[L:E_0]=\\deg m_E=[L:E]$ となり $E_0=E$．従って $m_E$ は $E$ を一意に定める．\\proofend",
+      "statement_tex": "\\statement{命題}{（単拡大性と中間体の有限性：必要性）} 体 $K$ の有限単拡大 $L=K(a)$ は有限個の中間体しかもたない．",
       "proof_or_solution_present": true,
       "source_path": "lectures/GAL/06.tex",
       "start_line": 22,
       "end_line": 23,
-      "source_blob_sha": "b195b3c6a54490a3a85cb381d4ff2590822fedf5",
+      "source_blob_sha": "9e7b60a8735f8cd953261044d5c9046de6651d8b",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -2092,13 +2092,13 @@
       "number": "6.11",
       "kind": "例題",
       "title": "無限個の中間体",
-      "full_tex": "\\statement{例題}{（無限個の中間体）} $K=\\F_p(s,t)$，$L=K(s^{1/p},t^{1/p})$ とする．$u=s^{1/p},v=t^{1/p}$ とおけば $u,v$ は代数的独立である（$\\F_p$ 係数の多項式関係を $p$ 乗すると $s,t$ の多項式関係となる）．従って$L=\\F_p(u,v)$，$K=\\F_p(u^p,v^p)$．$u^iv^j$ ($0\\le i,j<p$) は $K$ 上独立である．実際，係数の分母を払うと異なる $(i,j)$ から来る単項式の指数対は $p$ を法として異なり，相殺できない．これらは $u^p,v^p\\in K$ から生成系でもあり次数 $p^2$ となる．各 $c\\in K$ について $K(u+cv)$ は次数 $p$ の中間体である．二つが等しく $c\\ne d$ なら差から $v$ が，さらに $u$ がその体に属するので次数が $p^2$ となり矛盾する．従って無限個の中間体がある．",
-      "statement_tex": "\\statement{例題}{（無限個の中間体）} $K=\\F_p(s,t)$，$L=K(s^{1/p},t^{1/p})$ とする．$u=s^{1/p},v=t^{1/p}$ とおけば $u,v$ は代数的独立である（$\\F_p$ 係数の多項式関係を $p$ 乗すると $s,t$ の多項式関係となる）．従って$L=\\F_p(u,v)$，$K=\\F_p(u^p,v^p)$．$u^iv^j$ ($0\\le i,j<p$) は $K$ 上独立である．実際，係数の分母を払うと異なる $(i,j)$ から来る単項式の指数対は $p$ を法として異なり，相殺できない．これらは $u^p,v^p\\in K$ から生成系でもあり次数 $p^2$ となる．各 $c\\in K$ について $K(u+cv)$ は次数 $p$ の中間体である．二つが等しく $c\\ne d$ なら差から $v$ が，さらに $u$ がその体に属するので次数が $p^2$ となり矛盾する．従って無限個の中間体がある．",
+      "full_tex": "\\statement{例題}{（無限個の中間体）} 素数 $p$ と独立な不定元 $s,t$ に対し $K=\\F_p(s,t)$ とし，その代数閉包内で $L=K(s^{1/p},t^{1/p})$ とする．$u=s^{1/p},v=t^{1/p}$ とおけば $u,v$ は代数的独立である（$\\F_p$ 係数の多項式関係を $p$ 乗すると $s,t$ の多項式関係となる）．従って$L=\\F_p(u,v)$，$K=\\F_p(u^p,v^p)$．$u^iv^j$ ($0\\le i,j<p$) は $K$ 上独立である．実際，係数の分母を払うと異なる $(i,j)$ から来る単項式の指数対は $p$ を法として異なり，相殺できない．これらは $u^p,v^p\\in K$ から生成系でもあり次数 $p^2$ となる．各 $c\\in K$ について $K(u+cv)$ は次数 $p$ の中間体である．二つが等しく $c\\ne d$ なら差から $v$ が，さらに $u$ がその体に属するので次数が $p^2$ となり矛盾する．従って無限個の中間体がある．",
+      "statement_tex": "\\statement{例題}{（無限個の中間体）} 素数 $p$ と独立な不定元 $s,t$ に対し $K=\\F_p(s,t)$ とし，その代数閉包内で $L=K(s^{1/p},t^{1/p})$ とする．$u=s^{1/p},v=t^{1/p}$ とおけば $u,v$ は代数的独立である（$\\F_p$ 係数の多項式関係を $p$ 乗すると $s,t$ の多項式関係となる）．従って$L=\\F_p(u,v)$，$K=\\F_p(u^p,v^p)$．$u^iv^j$ ($0\\le i,j<p$) は $K$ 上独立である．実際，係数の分母を払うと異なる $(i,j)$ から来る単項式の指数対は $p$ を法として異なり，相殺できない．これらは $u^p,v^p\\in K$ から生成系でもあり次数 $p^2$ となる．各 $c\\in K$ について $K(u+cv)$ は次数 $p$ の中間体である．二つが等しく $c\\ne d$ なら差から $v$ が，さらに $u$ がその体に属するので次数が $p^2$ となり矛盾する．従って無限個の中間体がある．",
       "proof_or_solution_present": false,
       "source_path": "lectures/GAL/06.tex",
       "start_line": 24,
       "end_line": 24,
-      "source_blob_sha": "b195b3c6a54490a3a85cb381d4ff2590822fedf5",
+      "source_blob_sha": "9e7b60a8735f8cd953261044d5c9046de6651d8b",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -2110,13 +2110,13 @@
       "number": "6.12",
       "kind": "問",
       "title": "原始元",
-      "full_tex": "\\statement{問}{（原始元）} $\\Q(\\sqrt2,\\sqrt5)$ の原始元を一つ選び，その最小多項式を計算せよ．",
-      "statement_tex": "\\statement{問}{（原始元）} $\\Q(\\sqrt2,\\sqrt5)$ の原始元を一つ選び，その最小多項式を計算せよ．",
+      "full_tex": "\\statement{問}{（原始元）} 体拡大 $\\Q(\\sqrt2,\\sqrt5)/\\Q$ の原始元を一つ選び，その最小多項式を計算せよ．",
+      "statement_tex": "\\statement{問}{（原始元）} 体拡大 $\\Q(\\sqrt2,\\sqrt5)/\\Q$ の原始元を一つ選び，その最小多項式を計算せよ．",
       "proof_or_solution_present": false,
       "source_path": "lectures/GAL/06.tex",
       "start_line": 25,
       "end_line": 25,
-      "source_blob_sha": "b195b3c6a54490a3a85cb381d4ff2590822fedf5",
+      "source_blob_sha": "9e7b60a8735f8cd953261044d5c9046de6651d8b",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -2134,7 +2134,7 @@
       "source_path": "lectures/GAL/06.tex",
       "start_line": 26,
       "end_line": 26,
-      "source_blob_sha": "b195b3c6a54490a3a85cb381d4ff2590822fedf5",
+      "source_blob_sha": "9e7b60a8735f8cd953261044d5c9046de6651d8b",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -2146,13 +2146,13 @@
       "number": "7.1",
       "kind": "定義",
       "title": "正規拡大",
-      "full_tex": "\\statement{定義}{（正規拡大）} 代数拡大 $L/K$ において，$K$ 上既約な多項式が $L$ 内に根を一つもてば $L$ 上で完全に一次式に分解するとき，$L/K$ は正規であるという．有限拡大が正規かつ分離的であるとき Galois 拡大と呼ぶ．$K$ を固定する $L$ の自己同型群を $\\Gal(L/K)$ と書く（非Galoisの場合にもこの記号を用いる）．",
-      "statement_tex": "\\statement{定義}{（正規拡大）} 代数拡大 $L/K$ において，$K$ 上既約な多項式が $L$ 内に根を一つもてば $L$ 上で完全に一次式に分解するとき，$L/K$ は正規であるという．有限拡大が正規かつ分離的であるとき Galois 拡大と呼ぶ．$K$ を固定する $L$ の自己同型群を $\\Gal(L/K)$ と書く（非Galoisの場合にもこの記号を用いる）．",
+      "full_tex": "\\statement{定義}{（正規拡大）} 代数拡大 $L/K$ において，任意の既約多項式 $f\\in K[X]$ が $L$ 内に根を一つもてば $L$ 上で完全に一次式に分解するとき，$L/K$ は正規であるという．有限拡大が正規かつ分離的であるとき Galois 拡大と呼ぶ．$K$ を固定する $L$ の自己同型群を $\\Gal(L/K)$ と書く（非Galoisの場合にもこの記号を用いる）．",
+      "statement_tex": "\\statement{定義}{（正規拡大）} 代数拡大 $L/K$ において，任意の既約多項式 $f\\in K[X]$ が $L$ 内に根を一つもてば $L$ 上で完全に一次式に分解するとき，$L/K$ は正規であるという．有限拡大が正規かつ分離的であるとき Galois 拡大と呼ぶ．$K$ を固定する $L$ の自己同型群を $\\Gal(L/K)$ と書く（非Galoisの場合にもこの記号を用いる）．",
       "proof_or_solution_present": false,
       "source_path": "lectures/GAL/07.tex",
       "start_line": 3,
       "end_line": 3,
-      "source_blob_sha": "f0aa36efb6362b8ac5f6176ef4ac6c14e122d50c",
+      "source_blob_sha": "fed1f2613c845e2eedc8432e55510131ee19386d",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -2164,13 +2164,13 @@
       "number": "7.2",
       "kind": "定理",
       "title": "有限正規拡大の特徴",
-      "full_tex": "\\statement{定理}{（有限正規拡大の特徴）} 有限拡大 $L/K$ について次は同値である．\n\\begin{enumerate}\\item $L/K$ は正規である．\\item 任意の $K$ 埋め込み $\\sigma:L\\to\\Omega$ について $\\sigma(L)=L$ である．\\item $L$ はある非定数多項式の分解体である．\\end{enumerate}\n\\proofhead (1)$\\Rightarrow$(2)：各 $a\\in L$ の像 $\\sigma(a)$ は $m_{a,K}$ の根であり，正規性により $L$ に属する．$\\sigma$ は単射な $K$ 線形自己写像なので全射である．(2)$\\Rightarrow$(1)：$a\\in L$ とその共役根 $b\\in\\Omega$ に対し，第4回の延長定理で $a\\mapsto b$ を $L$ の埋め込みに延長できる．従って $b\\in L$．(1)$\\Rightarrow$(3)：$L=K(a_1,\\ldots,a_r)$ と書けば各 $m_{a_i,K}$ の全根を $L$ が含むため，$L$ はそれらの積の分解体となる．$L=K$ の場合は $X$ を取る．(3)$\\Rightarrow$(2)：埋め込みは生成元である根を他の根へ送るから，像は $L$ 内にあり，有限次元性から等しい．\\proofend",
-      "statement_tex": "\\statement{定理}{（有限正規拡大の特徴）} 有限拡大 $L/K$ について次は同値である．\n\\begin{enumerate}\\item $L/K$ は正規である．\\item 任意の $K$ 埋め込み $\\sigma:L\\to\\Omega$ について $\\sigma(L)=L$ である．\\item $L$ はある非定数多項式の分解体である．\\end{enumerate}",
+      "full_tex": "\\statement{定理}{（有限正規拡大の特徴）} 有限体拡大 $L/K$ を $K$ の代数閉包 $\\Omega$ 内に実現する．このとき次は同値である．\n\\begin{enumerate}\\item $L/K$ は正規である．\\item 任意の $K$ 埋め込み $\\sigma:L\\to\\Omega$ について $\\sigma(L)=L$ である．\\item $L$ はある非定数多項式 $f\\in K[X]$ の $K$ 上の分解体である．\\end{enumerate}\n\\proofhead (1)$\\Rightarrow$(2)：各 $a\\in L$ の像 $\\sigma(a)$ は $m_{a,K}$ の根であり，正規性により $L$ に属する．$\\sigma$ は単射な $K$ 線形自己写像なので全射である．(2)$\\Rightarrow$(1)：$a\\in L$ とその共役根 $b\\in\\Omega$ に対し，第4回の延長定理で $a\\mapsto b$ を $L$ の埋め込みに延長できる．従って $b\\in L$．(1)$\\Rightarrow$(3)：$L=K(a_1,\\ldots,a_r)$ と書けば各 $m_{a_i,K}$ の全根を $L$ が含むため，$L$ はそれらの積の分解体となる．$L=K$ の場合は $X$ を取る．(3)$\\Rightarrow$(2)：埋め込みは生成元である根を他の根へ送るから，像は $L$ 内にあり，有限次元性から等しい．\\proofend",
+      "statement_tex": "\\statement{定理}{（有限正規拡大の特徴）} 有限体拡大 $L/K$ を $K$ の代数閉包 $\\Omega$ 内に実現する．このとき次は同値である．\n\\begin{enumerate}\\item $L/K$ は正規である．\\item 任意の $K$ 埋め込み $\\sigma:L\\to\\Omega$ について $\\sigma(L)=L$ である．\\item $L$ はある非定数多項式 $f\\in K[X]$ の $K$ 上の分解体である．\\end{enumerate}",
       "proof_or_solution_present": true,
       "source_path": "lectures/GAL/07.tex",
       "start_line": 4,
       "end_line": 6,
-      "source_blob_sha": "f0aa36efb6362b8ac5f6176ef4ac6c14e122d50c",
+      "source_blob_sha": "fed1f2613c845e2eedc8432e55510131ee19386d",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -2182,13 +2182,13 @@
       "number": "7.3",
       "kind": "定理",
       "title": "Galois拡大の特徴",
-      "full_tex": "\\statement{定理}{（Galois拡大の特徴）} 有限拡大 $L/K$ がGaloisであることと $|\\Gal(L/K)|=[L:K]$ は同値である．またこれは分離多項式の分解体となることと同値である．\n\\proofhead 自己同型は埋め込みに含まれる．第6回の上界が等号なら全埋め込みが自己同型であり，分離性と正規性の特徴づけを適用できる．逆にGaloisならその二条件から個数は次数に等しい．Galois拡大は有限個の分離的最小多項式の積の分解体である．重複する既約因子を除けば分離多項式を得る．分離多項式の分解体なら根の生成による分離性と正規性が従う．\\proofend",
-      "statement_tex": "\\statement{定理}{（Galois拡大の特徴）} 有限拡大 $L/K$ がGaloisであることと $|\\Gal(L/K)|=[L:K]$ は同値である．またこれは分離多項式の分解体となることと同値である．",
+      "full_tex": "\\statement{定理}{（Galois拡大の特徴）} 有限拡大 $L/K$ がGaloisであることと $|\\Gal(L/K)|=[L:K]$ は同値である．またこれはある分離多項式 $f\\in K[X]$ の $K$ 上の分解体となることと同値である．\n\\proofhead $L$ を含む $K$ の代数閉包 $\\Omega$ を取ると，$K$ 自己同型は $K$ 埋め込み $L\\to\\Omega$ に含まれる．第6回の上界が等号なら全埋め込みが自己同型であり，分離性と正規性の特徴づけを適用できる．逆にGaloisならその二条件から個数は次数に等しい．Galois拡大は有限個の分離的最小多項式の積の分解体である．重複する既約因子を除けば分離多項式を得る．分離多項式の分解体なら根の生成による分離性と正規性が従う．\\proofend",
+      "statement_tex": "\\statement{定理}{（Galois拡大の特徴）} 有限拡大 $L/K$ がGaloisであることと $|\\Gal(L/K)|=[L:K]$ は同値である．またこれはある分離多項式 $f\\in K[X]$ の $K$ 上の分解体となることと同値である．",
       "proof_or_solution_present": true,
       "source_path": "lectures/GAL/07.tex",
       "start_line": 7,
       "end_line": 8,
-      "source_blob_sha": "f0aa36efb6362b8ac5f6176ef4ac6c14e122d50c",
+      "source_blob_sha": "fed1f2613c845e2eedc8432e55510131ee19386d",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -2200,13 +2200,13 @@
       "number": "7.4",
       "kind": "命題",
       "title": "正規閉包",
-      "full_tex": "\\statement{命題}{（正規閉包）} 有限分離拡大 $L/K$ に対し，$L$ を含む有限Galois拡大のうち $\\Omega$ 内で最小のものが存在する．\n\\proofhead $L$ の有限個の生成元の最小多項式を全て分解する体 $N$ を取る．正規拡大で $L$ を含むものは各多項式の全根を含まなければならないので $N$ を含む．$N$ は分離多項式の分解体でありGaloisである．\\proofend",
-      "statement_tex": "\\statement{命題}{（正規閉包）} 有限分離拡大 $L/K$ に対し，$L$ を含む有限Galois拡大のうち $\\Omega$ 内で最小のものが存在する．",
+      "full_tex": "\\statement{命題}{（正規閉包）} 有限分離拡大 $L/K$ を含む $K$ の代数閉包 $\\Omega$ に対し，$L$ を含む $\\Omega$ 内の有限Galois拡大のうち最小のものが存在する．\n\\proofhead $L$ の有限個の生成元の最小多項式を全て分解する体 $N$ を取る．正規拡大で $L$ を含むものは各多項式の全根を含まなければならないので $N$ を含む．$N$ は分離多項式の分解体でありGaloisである．\\proofend",
+      "statement_tex": "\\statement{命題}{（正規閉包）} 有限分離拡大 $L/K$ を含む $K$ の代数閉包 $\\Omega$ に対し，$L$ を含む $\\Omega$ 内の有限Galois拡大のうち最小のものが存在する．",
       "proof_or_solution_present": true,
       "source_path": "lectures/GAL/07.tex",
       "start_line": 9,
       "end_line": 10,
-      "source_blob_sha": "f0aa36efb6362b8ac5f6176ef4ac6c14e122d50c",
+      "source_blob_sha": "fed1f2613c845e2eedc8432e55510131ee19386d",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -2218,13 +2218,13 @@
       "number": "7.5",
       "kind": "例題",
       "title": "正規でない分離拡大",
-      "full_tex": "\\statement{例題}{（正規でない分離拡大）} $L=\\Q(\\sqrt[3]2)$ は標数0なので分離的だが，非実根を含まず正規でない．自己同型は恒等写像のみである．正規閉包は第3回の $\\Q(a,\\omega)$ である．",
-      "statement_tex": "\\statement{例題}{（正規でない分離拡大）} $L=\\Q(\\sqrt[3]2)$ は標数0なので分離的だが，非実根を含まず正規でない．自己同型は恒等写像のみである．正規閉包は第3回の $\\Q(a,\\omega)$ である．",
+      "full_tex": "\\statement{例題}{（正規でない分離拡大）} $a=\\sqrt[3]2$，$\\omega=e^{2\\pi i/3}$ とすると，$L=\\Q(a)$ の $\\Q$ 上の拡大は標数0なので分離的だが，非実根を含まず正規でない．自己同型は恒等写像のみである．正規閉包は第3回の $\\Q(a,\\omega)$ である．",
+      "statement_tex": "\\statement{例題}{（正規でない分離拡大）} $a=\\sqrt[3]2$，$\\omega=e^{2\\pi i/3}$ とすると，$L=\\Q(a)$ の $\\Q$ 上の拡大は標数0なので分離的だが，非実根を含まず正規でない．自己同型は恒等写像のみである．正規閉包は第3回の $\\Q(a,\\omega)$ である．",
       "proof_or_solution_present": false,
       "source_path": "lectures/GAL/07.tex",
       "start_line": 11,
       "end_line": 11,
-      "source_blob_sha": "f0aa36efb6362b8ac5f6176ef4ac6c14e122d50c",
+      "source_blob_sha": "fed1f2613c845e2eedc8432e55510131ee19386d",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -2236,13 +2236,13 @@
       "number": "7.6",
       "kind": "例題",
       "title": "分離的でない正規拡大",
-      "full_tex": "\\statement{例題}{（分離的でない正規拡大）} $K=\\F_p(t)$，$a^p=t$ とした拡大 $K(a)/K$ は $X^p-t$ の分解体であるため正規である．しかし次数 $p$，自己同型数1でありGaloisではない．",
-      "statement_tex": "\\statement{例題}{（分離的でない正規拡大）} $K=\\F_p(t)$，$a^p=t$ とした拡大 $K(a)/K$ は $X^p-t$ の分解体であるため正規である．しかし次数 $p$，自己同型数1でありGaloisではない．",
+      "full_tex": "\\statement{例題}{（分離的でない正規拡大）} 素数 $p$ と不定元 $t$ に対し $K=\\F_p(t)$，その代数閉包内の $a^p=t$ となる元 $a$ を取った拡大 $K(a)/K$ は $X^p-t$ の分解体であるため正規である．しかし次数 $p$，自己同型数1でありGaloisではない．",
+      "statement_tex": "\\statement{例題}{（分離的でない正規拡大）} 素数 $p$ と不定元 $t$ に対し $K=\\F_p(t)$，その代数閉包内の $a^p=t$ となる元 $a$ を取った拡大 $K(a)/K$ は $X^p-t$ の分解体であるため正規である．しかし次数 $p$，自己同型数1でありGaloisではない．",
       "proof_or_solution_present": false,
       "source_path": "lectures/GAL/07.tex",
       "start_line": 12,
       "end_line": 12,
-      "source_blob_sha": "f0aa36efb6362b8ac5f6176ef4ac6c14e122d50c",
+      "source_blob_sha": "fed1f2613c845e2eedc8432e55510131ee19386d",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -2254,13 +2254,13 @@
       "number": "7.7",
       "kind": "命題",
       "title": "根への忠実な作用",
-      "full_tex": "\\statement{命題}{（根への忠実な作用）} 分離多項式 $f$ の分解体 $L$ に対し $\\Gal(L/K)$ は $f$ の相異なる根の集合に忠実に作用する．$f$ が既約なら作用は推移的である．逆に分離多項式の根の集合への作用が推移的なら $f$ は定数倍を除いて既約である（ここでは $f$ は非定数とする）．\n\\proofhead 自己同型は根を根へ送る．全根を固定すれば生成条件により恒等写像である．既約の場合は任意の二根間の埋め込みが第4回の定理により $L$ の自己同型に延長される．逆に $K[X]$ の既約因子の根の集合は作用で不変であるから，推移的なら既約因子は一つである．\\proofend",
-      "statement_tex": "\\statement{命題}{（根への忠実な作用）} 分離多項式 $f$ の分解体 $L$ に対し $\\Gal(L/K)$ は $f$ の相異なる根の集合に忠実に作用する．$f$ が既約なら作用は推移的である．逆に分離多項式の根の集合への作用が推移的なら $f$ は定数倍を除いて既約である（ここでは $f$ は非定数とする）．",
+      "full_tex": "\\statement{命題}{（根への忠実な作用）} 体 $K$ 上の分離多項式 $f\\in K[X]$ の分解体 $L$ に対し $\\Gal(L/K)$ は $f$ の相異なる根の集合に忠実に作用する．$f$ が既約なら作用は推移的である．逆に分離多項式の根の集合への作用が推移的なら $f$ は定数倍を除いて既約である（ここでは $f$ は非定数とする）．\n\\proofhead 自己同型は根を根へ送る．全根を固定すれば生成条件により恒等写像である．既約の場合は任意の二根間の埋め込みが第4回の定理により $L$ の自己同型に延長される．逆に $K[X]$ の既約因子の根の集合は作用で不変であるから，推移的なら既約因子は一つである．\\proofend",
+      "statement_tex": "\\statement{命題}{（根への忠実な作用）} 体 $K$ 上の分離多項式 $f\\in K[X]$ の分解体 $L$ に対し $\\Gal(L/K)$ は $f$ の相異なる根の集合に忠実に作用する．$f$ が既約なら作用は推移的である．逆に分離多項式の根の集合への作用が推移的なら $f$ は定数倍を除いて既約である（ここでは $f$ は非定数とする）．",
       "proof_or_solution_present": true,
       "source_path": "lectures/GAL/07.tex",
       "start_line": 13,
       "end_line": 14,
-      "source_blob_sha": "f0aa36efb6362b8ac5f6176ef4ac6c14e122d50c",
+      "source_blob_sha": "fed1f2613c845e2eedc8432e55510131ee19386d",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -2272,13 +2272,13 @@
       "number": "7.8",
       "kind": "例題",
       "title": "三次多項式の群",
-      "full_tex": "\\statement{例題}{（三次多項式の群）} $X^3-2$ の分解体の自己同型群は次数6なので $S_3$ と同型である．自己同型は $a\\mapsto\\omega^j a$ と $\\omega\\mapsto\\omega^\\epsilon$ ($j=0,1,2,\\epsilon=1,2$) により表される．実際，根への作用の忠実性と群の位数6から全ての置換が得られる．",
-      "statement_tex": "\\statement{例題}{（三次多項式の群）} $X^3-2$ の分解体の自己同型群は次数6なので $S_3$ と同型である．自己同型は $a\\mapsto\\omega^j a$ と $\\omega\\mapsto\\omega^\\epsilon$ ($j=0,1,2,\\epsilon=1,2$) により表される．実際，根への作用の忠実性と群の位数6から全ての置換が得られる．",
+      "full_tex": "\\statement{例題}{（三次多項式の群）} $a=\\sqrt[3]2$，$\\omega=e^{2\\pi i/3}$ とすると，$X^3-2$ の $\\Q$ 上の分解体 $L=\\Q(a,\\omega)$ の $\\Q$ 自己同型群は次数6なので $S_3$ と同型である．自己同型は $a\\mapsto\\omega^j a$ と $\\omega\\mapsto\\omega^\\epsilon$ ($j=0,1,2,\\epsilon=1,2$) により表される．実際，根への作用の忠実性と群の位数6から全ての置換が得られる．",
+      "statement_tex": "\\statement{例題}{（三次多項式の群）} $a=\\sqrt[3]2$，$\\omega=e^{2\\pi i/3}$ とすると，$X^3-2$ の $\\Q$ 上の分解体 $L=\\Q(a,\\omega)$ の $\\Q$ 自己同型群は次数6なので $S_3$ と同型である．自己同型は $a\\mapsto\\omega^j a$ と $\\omega\\mapsto\\omega^\\epsilon$ ($j=0,1,2,\\epsilon=1,2$) により表される．実際，根への作用の忠実性と群の位数6から全ての置換が得られる．",
       "proof_or_solution_present": false,
       "source_path": "lectures/GAL/07.tex",
       "start_line": 15,
       "end_line": 15,
-      "source_blob_sha": "f0aa36efb6362b8ac5f6176ef4ac6c14e122d50c",
+      "source_blob_sha": "fed1f2613c845e2eedc8432e55510131ee19386d",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -2290,13 +2290,13 @@
       "number": "7.9",
       "kind": "命題",
       "title": "基礎体拡大によるGalois性",
-      "full_tex": "\\statement{命題}{（基礎体拡大によるGalois性）} 同じ代数閉包内で $L/K$ が有限Galois拡大，$M/K$ が代数拡大なら $LM/M$ は有限Galois拡大である．制限写像は単射準同型\n\\[\\Gal(LM/M)\\longrightarrow\\Gal(L/K)\\]\nを与える．\n\\proofhead $L$ を分離多項式 $f\\in K[X]$ の分解体とすれば，$LM$ は $M$ 上の $f$ の分解体である．分離性は変わらない．$M$ を固定する自己同型は根を置換するので $L$ を保存する．$L$ と $M$ の両方を固定する自己同型は合成体を固定するから核は自明である．\\proofend",
-      "statement_tex": "\\statement{命題}{（基礎体拡大によるGalois性）} 同じ代数閉包内で $L/K$ が有限Galois拡大，$M/K$ が代数拡大なら $LM/M$ は有限Galois拡大である．制限写像は単射準同型\n\\[\\Gal(LM/M)\\longrightarrow\\Gal(L/K)\\]\nを与える．",
+      "full_tex": "\\statement{命題}{（基礎体拡大によるGalois性）} 同じ代数閉包内で $L/K$ が有限Galois拡大，$M/K$ が代数拡大なら $LM/M$ は有限Galois拡大である．制限写像 $\\sigma\\mapsto\\sigma|_L$ は単射準同型\n\\[\\Gal(LM/M)\\longrightarrow\\Gal(L/K)\\]\nを与える．\n\\proofhead $L$ を分離多項式 $f\\in K[X]$ の分解体とすれば，$LM$ は $M$ 上の $f$ の分解体である．分離性は変わらない．$M$ を固定する自己同型は根を置換するので $L$ を保存する．$L$ と $M$ の両方を固定する自己同型は合成体を固定するから核は自明である．\\proofend",
+      "statement_tex": "\\statement{命題}{（基礎体拡大によるGalois性）} 同じ代数閉包内で $L/K$ が有限Galois拡大，$M/K$ が代数拡大なら $LM/M$ は有限Galois拡大である．制限写像 $\\sigma\\mapsto\\sigma|_L$ は単射準同型\n\\[\\Gal(LM/M)\\longrightarrow\\Gal(L/K)\\]\nを与える．",
       "proof_or_solution_present": true,
       "source_path": "lectures/GAL/07.tex",
       "start_line": 16,
       "end_line": 19,
-      "source_blob_sha": "f0aa36efb6362b8ac5f6176ef4ac6c14e122d50c",
+      "source_blob_sha": "fed1f2613c845e2eedc8432e55510131ee19386d",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -2314,7 +2314,7 @@
       "source_path": "lectures/GAL/07.tex",
       "start_line": 20,
       "end_line": 20,
-      "source_blob_sha": "f0aa36efb6362b8ac5f6176ef4ac6c14e122d50c",
+      "source_blob_sha": "fed1f2613c845e2eedc8432e55510131ee19386d",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -2326,13 +2326,13 @@
       "number": "7.11",
       "kind": "例題",
       "title": "四次分解体の群の作用",
-      "full_tex": "\\statement{例題}{（四次分解体の群の作用）} $f=X^4-2$ の4根を $a,ia,-a,-ia$ の順に並べる．$a\\mapsto ia$，$i\\mapsto i$ という自己同型が存在することは $[\\Q(a,i):\\Q(i)]=4$ と単拡大延長定理による．根への作用は4-cycle $(1234)$ である．複素共役の作用は $(24)$ である．この二つの置換は8個の相異なる置換を生成し，次数8からGalois群全体である．群が $S_4$ 全体でないのは，四根の間に $a_3=-a_1$，$a_4=-a_2$ の関係があるからである．",
-      "statement_tex": "\\statement{例題}{（四次分解体の群の作用）} $f=X^4-2$ の4根を $a,ia,-a,-ia$ の順に並べる．$a\\mapsto ia$，$i\\mapsto i$ という自己同型が存在することは $[\\Q(a,i):\\Q(i)]=4$ と単拡大延長定理による．根への作用は4-cycle $(1234)$ である．複素共役の作用は $(24)$ である．この二つの置換は8個の相異なる置換を生成し，次数8からGalois群全体である．群が $S_4$ 全体でないのは，四根の間に $a_3=-a_1$，$a_4=-a_2$ の関係があるからである．",
+      "full_tex": "\\statement{例題}{（四次分解体の群の作用）} $a=\\sqrt[4]2$ とし，$f=X^4-2\\in\\Q[X]$ の4根を $(a_1,a_2,a_3,a_4)=(a,ia,-a,-ia)$ の順に並べる．$a\\mapsto ia$，$i\\mapsto i$ という自己同型が存在することは $[\\Q(a,i):\\Q(i)]=4$ と単拡大延長定理による．根への作用は4-cycle $(1234)$ である．複素共役の作用は $(24)$ である．この二つの置換は8個の相異なる置換を生成し，次数8からGalois群全体である．群が $S_4$ 全体でないのは，四根の間に $a_3=-a_1$，$a_4=-a_2$ の関係があるからである．",
+      "statement_tex": "\\statement{例題}{（四次分解体の群の作用）} $a=\\sqrt[4]2$ とし，$f=X^4-2\\in\\Q[X]$ の4根を $(a_1,a_2,a_3,a_4)=(a,ia,-a,-ia)$ の順に並べる．$a\\mapsto ia$，$i\\mapsto i$ という自己同型が存在することは $[\\Q(a,i):\\Q(i)]=4$ と単拡大延長定理による．根への作用は4-cycle $(1234)$ である．複素共役の作用は $(24)$ である．この二つの置換は8個の相異なる置換を生成し，次数8からGalois群全体である．群が $S_4$ 全体でないのは，四根の間に $a_3=-a_1$，$a_4=-a_2$ の関係があるからである．",
       "proof_or_solution_present": false,
       "source_path": "lectures/GAL/07.tex",
       "start_line": 21,
       "end_line": 21,
-      "source_blob_sha": "f0aa36efb6362b8ac5f6176ef4ac6c14e122d50c",
+      "source_blob_sha": "fed1f2613c845e2eedc8432e55510131ee19386d",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -2344,13 +2344,13 @@
       "number": "7.12",
       "kind": "問",
       "title": "次数と群",
-      "full_tex": "\\statement{問}{（次数と群）} $\\Q(\\sqrt[4]2)/\\Q$ の自己同型群を求めよ．",
-      "statement_tex": "\\statement{問}{（次数と群）} $\\Q(\\sqrt[4]2)/\\Q$ の自己同型群を求めよ．",
+      "full_tex": "\\statement{問}{（次数と群）} $\\Q(\\sqrt[4]2)/\\Q$ の $\\Q$ 自己同型群を求めよ．",
+      "statement_tex": "\\statement{問}{（次数と群）} $\\Q(\\sqrt[4]2)/\\Q$ の $\\Q$ 自己同型群を求めよ．",
       "proof_or_solution_present": false,
       "source_path": "lectures/GAL/07.tex",
       "start_line": 22,
       "end_line": 22,
-      "source_blob_sha": "f0aa36efb6362b8ac5f6176ef4ac6c14e122d50c",
+      "source_blob_sha": "fed1f2613c845e2eedc8432e55510131ee19386d",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -2362,13 +2362,13 @@
       "number": "7.13",
       "kind": "問",
       "title": "合成体",
-      "full_tex": "\\statement{問}{（合成体）} 二つの有限Galois拡大の合成体もGaloisであることを示せ．",
-      "statement_tex": "\\statement{問}{（合成体）} 二つの有限Galois拡大の合成体もGaloisであることを示せ．",
+      "full_tex": "\\statement{問}{（合成体）} 同じ拡大体内の二つの有限Galois拡大 $L/K,M/K$ の合成体 $LM$ の $K$ 上の拡大もGaloisであることを示せ．",
+      "statement_tex": "\\statement{問}{（合成体）} 同じ拡大体内の二つの有限Galois拡大 $L/K,M/K$ の合成体 $LM$ の $K$ 上の拡大もGaloisであることを示せ．",
       "proof_or_solution_present": false,
       "source_path": "lectures/GAL/07.tex",
       "start_line": 23,
       "end_line": 23,
-      "source_blob_sha": "f0aa36efb6362b8ac5f6176ef4ac6c14e122d50c",
+      "source_blob_sha": "fed1f2613c845e2eedc8432e55510131ee19386d",
       "semantic_review": "pending",
       "prior_reference_audit": "pending"
     },
@@ -5054,6 +5054,166 @@
         "id": "GAL-Q-5.16",
         "before": "標数 $p$ の拡大で純非分離元全体",
         "after": "標数 $p>0$ の体拡大 $L/K$ で $K$ 上純非分離的な元 $a\\in L$ の全体"
+      }
+    ],
+    "failed": [],
+    "scope": "notation review only, independent math audit pending"
+  },
+  "notation_audit_lecture06_07_2026_12_14": {
+    "reviewed_lectures": [
+      6,
+      7
+    ],
+    "changes": [
+      {
+        "id": "GAL-T-6.2",
+        "before": "有限個の分離元で生成された拡大",
+        "after": "$K$ 上分離的な有限個の元で生成された体拡大"
+      },
+      {
+        "id": "GAL-C-6.3",
+        "before": "有限拡大の塔 $K\\subset E\\subset L$",
+        "after": "体の包含からなる有限拡大の塔 $K\\subset E\\subset L$"
+      },
+      {
+        "id": "GAL-C-6.3",
+        "before": "$E$ 上の分離的最小多項式の係数",
+        "after": "$a$ の $E$ 上の分離的最小多項式 $m_{a,E}$ の係数"
+      },
+      {
+        "id": "GAL-T-6.4",
+        "before": "$L=K(b,c)$ の場合",
+        "after": "$b,c\\in L$ によって $L=K(b,c)$ と書ける場合"
+      },
+      {
+        "id": "GAL-T-6.4",
+        "before": "$i\\ne j$ なら",
+        "after": "$1\\le i,j\\le n$ に対して $i\\ne j$ なら"
+      },
+      {
+        "id": "GAL-W-6.5",
+        "before": "$L=\\Q(\\sqrt2,\\sqrt3)$ の四つの埋め込み",
+        "after": "$L=\\Q(\\sqrt2,\\sqrt3)$ から $\\C$ への四つの $\\Q$ 埋め込み"
+      },
+      {
+        "id": "GAL-P-6.6",
+        "before": "標数 $p>0$ の有限拡大の次数",
+        "after": "標数 $p>0$ の有限体拡大 $L/K$ の次数 $[L:K]$"
+      },
+      {
+        "id": "GAL-P-6.6",
+        "before": "($e\\ge0$)",
+        "after": "($e$ は非負整数)"
+      },
+      {
+        "id": "GAL-W-6.7",
+        "before": "$K=\\F_p(t)$，$a^p=t$ とし $b$ を $K$ 上分離的な代数元とする",
+        "after": "素数 $p$ と不定元 $t$ に対し $K=\\F_p(t)$ とする．$K$ の代数閉包内で $a^p=t$ となる $a$ と $K$ 上分離的な代数元 $b$ を取る"
+      },
+      {
+        "id": "GAL-T-6.8",
+        "before": "$a,b$ が分離的なら",
+        "after": "$a,b\\in L$ が $K$ 上分離的なら"
+      },
+      {
+        "id": "GAL-T-6.8",
+        "before": "$L\\to\\Omega$ の $E$ 埋め込み",
+        "after": "$L$ を含む $K$ の代数閉包 $\\Omega$ への $E$ 埋め込み $L\\to\\Omega$"
+      },
+      {
+        "id": "GAL-W-6.9",
+        "before": "第5回の $X^{2p}-t$ の根 $a$ の場合",
+        "after": "第5回の奇素数 $p$ と不定元 $t$ に対する $K=\\F_p(t)$，その代数閉包内の $X^{2p}-t$ の根 $a$ を取り $L=K(a)$ とする場合"
+      },
+      {
+        "id": "GAL-P-6.10",
+        "before": "有限単拡大 $L=K(a)$",
+        "after": "体 $K$ の有限単拡大 $L=K(a)$"
+      },
+      {
+        "id": "GAL-P-6.10",
+        "before": "中間体 $E$ ごとに",
+        "after": "各中間体 $K\\subset E\\subset L$ に対し"
+      },
+      {
+        "id": "GAL-W-6.11",
+        "before": "$K=\\F_p(s,t)$，$L=K(s^{1/p},t^{1/p})$ とする",
+        "after": "素数 $p$ と独立な不定元 $s,t$ に対し $K=\\F_p(s,t)$ とし，その代数閉包内で $L=K(s^{1/p},t^{1/p})$ とする"
+      },
+      {
+        "id": "GAL-Q-6.12",
+        "before": "$\\Q(\\sqrt2,\\sqrt5)$ の原始元",
+        "after": "体拡大 $\\Q(\\sqrt2,\\sqrt5)/\\Q$ の原始元"
+      },
+      {
+        "id": "GAL-D-7.1",
+        "before": "$K$ 上既約な多項式が",
+        "after": "任意の既約多項式 $f\\in K[X]$ が"
+      },
+      {
+        "id": "GAL-T-7.2",
+        "before": "有限拡大 $L/K$ について",
+        "after": "有限体拡大 $L/K$ を $K$ の代数閉包 $\\Omega$ 内に実現する．このとき"
+      },
+      {
+        "id": "GAL-T-7.2",
+        "before": "ある非定数多項式の分解体",
+        "after": "ある非定数多項式 $f\\in K[X]$ の $K$ 上の分解体"
+      },
+      {
+        "id": "GAL-T-7.3",
+        "before": "分離多項式の分解体となること",
+        "after": "ある分離多項式 $f\\in K[X]$ の $K$ 上の分解体となること"
+      },
+      {
+        "id": "GAL-T-7.3",
+        "before": "自己同型は埋め込みに含まれる",
+        "after": "$L$ を含む $K$ の代数閉包 $\\Omega$ を取ると，$K$ 自己同型は $K$ 埋め込み $L\\to\\Omega$ に含まれる"
+      },
+      {
+        "id": "GAL-P-7.4",
+        "before": "有限分離拡大 $L/K$ に対し，$L$ を含む有限Galois拡大のうち $\\Omega$ 内で",
+        "after": "有限分離拡大 $L/K$ を含む $K$ の代数閉包 $\\Omega$ に対し，$L$ を含む $\\Omega$ 内の有限Galois拡大のうち"
+      },
+      {
+        "id": "GAL-W-7.5",
+        "before": "$L=\\Q(\\sqrt[3]2)$ は標数0なので",
+        "after": "$a=\\sqrt[3]2$，$\\omega=e^{2\\pi i/3}$ とすると，$L=\\Q(a)$ の $\\Q$ 上の拡大は標数0なので"
+      },
+      {
+        "id": "GAL-W-7.6",
+        "before": "$K=\\F_p(t)$，$a^p=t$ とした",
+        "after": "素数 $p$ と不定元 $t$ に対し $K=\\F_p(t)$，その代数閉包内の $a^p=t$ となる元 $a$ を取った"
+      },
+      {
+        "id": "GAL-P-7.7",
+        "before": "分離多項式 $f$ の分解体 $L$",
+        "after": "体 $K$ 上の分離多項式 $f\\in K[X]$ の分解体 $L$"
+      },
+      {
+        "id": "GAL-W-7.8",
+        "before": "$X^3-2$ の分解体の自己同型群",
+        "after": "$a=\\sqrt[3]2$，$\\omega=e^{2\\pi i/3}$ とすると，$X^3-2$ の $\\Q$ 上の分解体 $L=\\Q(a,\\omega)$ の $\\Q$ 自己同型群"
+      },
+      {
+        "id": "GAL-P-7.9",
+        "before": "制限写像は単射準同型",
+        "after": "制限写像 $\\sigma\\mapsto\\sigma|_L$ は単射準同型"
+      },
+      {
+        "id": "GAL-W-7.11",
+        "before": "$f=X^4-2$ の4根を $a,ia,-a,-ia$ の順に並べる",
+        "after": "$a=\\sqrt[4]2$ とし，$f=X^4-2\\in\\Q[X]$ の4根を $(a_1,a_2,a_3,a_4)=(a,ia,-a,-ia)$ の順に並べる"
+      },
+      {
+        "id": "GAL-Q-7.12",
+        "before": "の自己同型群",
+        "after": "の $\\Q$ 自己同型群"
+      },
+      {
+        "id": "GAL-Q-7.13",
+        "before": "二つの有限Galois拡大の合成体もGalois",
+        "after": "同じ拡大体内の二つの有限Galois拡大 $L/K,M/K$ の合成体 $LM$ の $K$ 上の拡大もGalois"
       }
     ],
     "failed": [],

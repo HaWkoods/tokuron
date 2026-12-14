@@ -1,13 +1,13 @@
 {
   "base_commit": "53a8ec95ea0b852337289bd6200865767a7bb4c5",
-  "scope": "all IDs inventoried; manual notation audit only GAL lectures 1-5",
+  "scope": "all IDs inventoried; manual notation audit only GAL lectures 1-7",
   "courses": {
     "GAL": {
       "total": 211,
       "status_counts": {
-        "reviewed_no_change": 15,
-        "reviewed_revised": 58,
-        "manual_review_pending": 138
+        "reviewed_no_change": 17,
+        "reviewed_revised": 81,
+        "manual_review_pending": 113
       },
       "source_alignment_issues": 0
     },
@@ -524,6 +524,156 @@
       "id": "GAL-Q-5.16",
       "before": "標数 $p$ の拡大で純非分離元全体",
       "after": "標数 $p>0$ の体拡大 $L/K$ で $K$ 上純非分離的な元 $a\\in L$ の全体"
+    },
+    {
+      "id": "GAL-T-6.2",
+      "before": "有限個の分離元で生成された拡大",
+      "after": "$K$ 上分離的な有限個の元で生成された体拡大"
+    },
+    {
+      "id": "GAL-C-6.3",
+      "before": "有限拡大の塔 $K\\subset E\\subset L$",
+      "after": "体の包含からなる有限拡大の塔 $K\\subset E\\subset L$"
+    },
+    {
+      "id": "GAL-C-6.3",
+      "before": "$E$ 上の分離的最小多項式の係数",
+      "after": "$a$ の $E$ 上の分離的最小多項式 $m_{a,E}$ の係数"
+    },
+    {
+      "id": "GAL-T-6.4",
+      "before": "$L=K(b,c)$ の場合",
+      "after": "$b,c\\in L$ によって $L=K(b,c)$ と書ける場合"
+    },
+    {
+      "id": "GAL-T-6.4",
+      "before": "$i\\ne j$ なら",
+      "after": "$1\\le i,j\\le n$ に対して $i\\ne j$ なら"
+    },
+    {
+      "id": "GAL-W-6.5",
+      "before": "$L=\\Q(\\sqrt2,\\sqrt3)$ の四つの埋め込み",
+      "after": "$L=\\Q(\\sqrt2,\\sqrt3)$ から $\\C$ への四つの $\\Q$ 埋め込み"
+    },
+    {
+      "id": "GAL-P-6.6",
+      "before": "標数 $p>0$ の有限拡大の次数",
+      "after": "標数 $p>0$ の有限体拡大 $L/K$ の次数 $[L:K]$"
+    },
+    {
+      "id": "GAL-P-6.6",
+      "before": "($e\\ge0$)",
+      "after": "($e$ は非負整数)"
+    },
+    {
+      "id": "GAL-W-6.7",
+      "before": "$K=\\F_p(t)$，$a^p=t$ とし $b$ を $K$ 上分離的な代数元とする",
+      "after": "素数 $p$ と不定元 $t$ に対し $K=\\F_p(t)$ とする．$K$ の代数閉包内で $a^p=t$ となる $a$ と $K$ 上分離的な代数元 $b$ を取る"
+    },
+    {
+      "id": "GAL-T-6.8",
+      "before": "$a,b$ が分離的なら",
+      "after": "$a,b\\in L$ が $K$ 上分離的なら"
+    },
+    {
+      "id": "GAL-T-6.8",
+      "before": "$L\\to\\Omega$ の $E$ 埋め込み",
+      "after": "$L$ を含む $K$ の代数閉包 $\\Omega$ への $E$ 埋め込み $L\\to\\Omega$"
+    },
+    {
+      "id": "GAL-W-6.9",
+      "before": "第5回の $X^{2p}-t$ の根 $a$ の場合",
+      "after": "第5回の奇素数 $p$ と不定元 $t$ に対する $K=\\F_p(t)$，その代数閉包内の $X^{2p}-t$ の根 $a$ を取り $L=K(a)$ とする場合"
+    },
+    {
+      "id": "GAL-P-6.10",
+      "before": "有限単拡大 $L=K(a)$",
+      "after": "体 $K$ の有限単拡大 $L=K(a)$"
+    },
+    {
+      "id": "GAL-P-6.10",
+      "before": "中間体 $E$ ごとに",
+      "after": "各中間体 $K\\subset E\\subset L$ に対し"
+    },
+    {
+      "id": "GAL-W-6.11",
+      "before": "$K=\\F_p(s,t)$，$L=K(s^{1/p},t^{1/p})$ とする",
+      "after": "素数 $p$ と独立な不定元 $s,t$ に対し $K=\\F_p(s,t)$ とし，その代数閉包内で $L=K(s^{1/p},t^{1/p})$ とする"
+    },
+    {
+      "id": "GAL-Q-6.12",
+      "before": "$\\Q(\\sqrt2,\\sqrt5)$ の原始元",
+      "after": "体拡大 $\\Q(\\sqrt2,\\sqrt5)/\\Q$ の原始元"
+    },
+    {
+      "id": "GAL-D-7.1",
+      "before": "$K$ 上既約な多項式が",
+      "after": "任意の既約多項式 $f\\in K[X]$ が"
+    },
+    {
+      "id": "GAL-T-7.2",
+      "before": "有限拡大 $L/K$ について",
+      "after": "有限体拡大 $L/K$ を $K$ の代数閉包 $\\Omega$ 内に実現する．このとき"
+    },
+    {
+      "id": "GAL-T-7.2",
+      "before": "ある非定数多項式の分解体",
+      "after": "ある非定数多項式 $f\\in K[X]$ の $K$ 上の分解体"
+    },
+    {
+      "id": "GAL-T-7.3",
+      "before": "分離多項式の分解体となること",
+      "after": "ある分離多項式 $f\\in K[X]$ の $K$ 上の分解体となること"
+    },
+    {
+      "id": "GAL-T-7.3",
+      "before": "自己同型は埋め込みに含まれる",
+      "after": "$L$ を含む $K$ の代数閉包 $\\Omega$ を取ると，$K$ 自己同型は $K$ 埋め込み $L\\to\\Omega$ に含まれる"
+    },
+    {
+      "id": "GAL-P-7.4",
+      "before": "有限分離拡大 $L/K$ に対し，$L$ を含む有限Galois拡大のうち $\\Omega$ 内で",
+      "after": "有限分離拡大 $L/K$ を含む $K$ の代数閉包 $\\Omega$ に対し，$L$ を含む $\\Omega$ 内の有限Galois拡大のうち"
+    },
+    {
+      "id": "GAL-W-7.5",
+      "before": "$L=\\Q(\\sqrt[3]2)$ は標数0なので",
+      "after": "$a=\\sqrt[3]2$，$\\omega=e^{2\\pi i/3}$ とすると，$L=\\Q(a)$ の $\\Q$ 上の拡大は標数0なので"
+    },
+    {
+      "id": "GAL-W-7.6",
+      "before": "$K=\\F_p(t)$，$a^p=t$ とした",
+      "after": "素数 $p$ と不定元 $t$ に対し $K=\\F_p(t)$，その代数閉包内の $a^p=t$ となる元 $a$ を取った"
+    },
+    {
+      "id": "GAL-P-7.7",
+      "before": "分離多項式 $f$ の分解体 $L$",
+      "after": "体 $K$ 上の分離多項式 $f\\in K[X]$ の分解体 $L$"
+    },
+    {
+      "id": "GAL-W-7.8",
+      "before": "$X^3-2$ の分解体の自己同型群",
+      "after": "$a=\\sqrt[3]2$，$\\omega=e^{2\\pi i/3}$ とすると，$X^3-2$ の $\\Q$ 上の分解体 $L=\\Q(a,\\omega)$ の $\\Q$ 自己同型群"
+    },
+    {
+      "id": "GAL-P-7.9",
+      "before": "制限写像は単射準同型",
+      "after": "制限写像 $\\sigma\\mapsto\\sigma|_L$ は単射準同型"
+    },
+    {
+      "id": "GAL-W-7.11",
+      "before": "$f=X^4-2$ の4根を $a,ia,-a,-ia$ の順に並べる",
+      "after": "$a=\\sqrt[4]2$ とし，$f=X^4-2\\in\\Q[X]$ の4根を $(a_1,a_2,a_3,a_4)=(a,ia,-a,-ia)$ の順に並べる"
+    },
+    {
+      "id": "GAL-Q-7.12",
+      "before": "の自己同型群",
+      "after": "の $\\Q$ 自己同型群"
+    },
+    {
+      "id": "GAL-Q-7.13",
+      "before": "二つの有限Galois拡大の合成体もGalois",
+      "after": "同じ拡大体内の二つの有限Galois拡大 $L/K,M/K$ の合成体 $LM$ の $K$ 上の拡大もGalois"
     }
   ],
   "failed": []
