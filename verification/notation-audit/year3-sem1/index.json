@@ -1,13 +1,13 @@
 {
   "base_commit": "53a8ec95ea0b852337289bd6200865767a7bb4c5",
-  "scope": "all IDs inventoried; manual notation audit only GAL lectures 1-7",
+  "scope": "all IDs inventoried; manual notation audit only GAL lectures 1-11",
   "courses": {
     "GAL": {
       "total": 211,
       "status_counts": {
-        "reviewed_no_change": 17,
-        "reviewed_revised": 81,
-        "manual_review_pending": 113
+        "reviewed_no_change": 26,
+        "reviewed_revised": 126,
+        "manual_review_pending": 59
       },
       "source_alignment_issues": 0
     },
@@ -674,6 +674,311 @@
       "id": "GAL-Q-7.13",
       "before": "二つの有限Galois拡大の合成体もGalois",
       "after": "同じ拡大体内の二つの有限Galois拡大 $L/K,M/K$ の合成体 $LM$ の $K$ 上の拡大もGalois"
+    },
+    {
+      "id": "GAL-L-8.2",
+      "before": "相異なる体埋め込み $\\sigma_1",
+      "after": "体 $L,M$ の間の相異なる体埋め込み $\\sigma_1"
+    },
+    {
+      "id": "GAL-L-8.2",
+      "before": "$r=1$ なら $x=1$",
+      "after": "$r=1$ なら $x=1_L$"
+    },
+    {
+      "id": "GAL-T-8.3",
+      "before": "$L$ 係数の斉次連立一次方程式",
+      "after": "未知数 $c_1,\\ldots,c_{r+1}\\in L$ に関する $L$ 係数の斉次連立一次方程式"
+    },
+    {
+      "id": "GAL-P-8.5",
+      "before": "$H$ が有限自己同型群，$a\\in L$",
+      "after": "$H$ が体 $L$ の自己同型群の有限部分群，$a\\in L$"
+    },
+    {
+      "id": "GAL-P-8.5",
+      "before": "$H$ による軌道 $Ha$",
+      "after": "$H$ による軌道 $Ha=\\{\\sigma(a):\\sigma\\in H\\}$"
+    },
+    {
+      "id": "GAL-P-8.5",
+      "before": "$[E(a):E]=[H:H_a]$",
+      "after": "$[E(a):E]=[H:H_a]$（$H_a=\\{\\sigma\\in H:\\sigma(a)=a\\}$）"
+    },
+    {
+      "id": "GAL-W-8.6",
+      "before": "で，$\\sigma(\\sqrt2)",
+      "after": "で，$\\Q$ 自己同型 $\\sigma:L\\to L$ が $\\sigma(\\sqrt2)"
+    },
+    {
+      "id": "GAL-W-8.7",
+      "before": "標数0で $K(t)$ の",
+      "after": "標数0の体 $K$ と不定元 $t$ に対し，$K(t)$ の"
+    },
+    {
+      "id": "GAL-P-8.8",
+      "before": "$[K(a):K]=[G:G_a]$",
+      "after": "$[K(a):K]=[G:G_a]$（$G_a=\\{\\sigma\\in G:\\sigma(a)=a\\}$）"
+    },
+    {
+      "id": "GAL-W-8.9",
+      "before": "$L=K(t)$ とする",
+      "after": "不定元 $t$ の有理関数体を $L=K(t)$ とする"
+    },
+    {
+      "id": "GAL-W-8.9",
+      "before": "$\\sigma(t)=1/t$ は",
+      "after": "$\\sigma:L\\to L$，$\\sigma(t)=1/t$ は"
+    },
+    {
+      "id": "GAL-P-8.10",
+      "before": "$H$ が体 $L$ の有限自己同型群",
+      "after": "$H$ が体 $L$ の自己同型群の有限部分群"
+    },
+    {
+      "id": "GAL-P-8.10",
+      "before": "$P(x)=|H|^{-1}",
+      "after": "写像 $P:L\\to E$ を $P(x)=|H|^{-1}"
+    },
+    {
+      "id": "GAL-P-8.10",
+      "before": "は $L$ から $E$ への $E$ 線形射影である",
+      "after": "と定めると $E$ 線形射影である"
+    },
+    {
+      "id": "GAL-Q-8.12",
+      "before": "の全自己同型群に対し",
+      "after": "の $\\Q$ 自己同型群に対し"
+    },
+    {
+      "id": "GAL-T-9.1",
+      "before": "中間体と $G$ の部分群の間の写像",
+      "after": "中間体 $K\\subset E\\subset L$ と $G$ の部分群 $H\\le G$ の間の写像"
+    },
+    {
+      "id": "GAL-T-9.2",
+      "before": "実際 $x$ を",
+      "after": "実際 $x\\in L$ を"
+    },
+    {
+      "id": "GAL-T-9.2",
+      "before": "制限写像 $G\\to\\Gal(E/K)$",
+      "after": "制限写像 $G\\to\\Gal(E/K),\\ \\sigma\\mapsto\\sigma|_E$"
+    },
+    {
+      "id": "GAL-P-9.3",
+      "before": "対応する部分群を $H_1,H_2$",
+      "after": "対応する部分群を $H_i=G_{E_i}=\\Gal(L/E_i)$ ($i=1,2$)"
+    },
+    {
+      "id": "GAL-W-9.4",
+      "before": "は $G\\simeq C_2\\times C_2$ をもつ．符号変更を $s,t$ とすると",
+      "after": "の $\\Q$ 上のGalois群 $G=\\Gal(L/\\Q)$ は $C_2\\times C_2$ と同型である．$\\sqrt2$ のみの符号変更を $s$，$\\sqrt3$ のみの符号変更を $t$ とすると"
+    },
+    {
+      "id": "GAL-W-9.5",
+      "before": "$L=\\Q(a,\\omega)$ ($a^3=2$) の $S_3$",
+      "after": "$a=\\sqrt[3]2$，$\\omega=e^{2\\pi i/3}$，$L=\\Q(a,\\omega)$ とする．$\\Gal(L/\\Q)\\simeq S_3$"
+    },
+    {
+      "id": "GAL-W-9.5",
+      "before": "対応を表にまとめると",
+      "after": "$r(a)=\\omega a,\\ r(\\omega)=\\omega$ を満たす $r\\in\\Gal(L/\\Q)$ と複素共役 $s\\in\\Gal(L/\\Q)$ を取る．対応を表にまとめると"
+    },
+    {
+      "id": "GAL-P-9.6",
+      "before": "$E=L^H$ の $K$ 埋め込み",
+      "after": "有限Galois拡大 $L/K$ を $K$ の代数閉包 $\\Omega$ 内に取り，$G=\\Gal(L/K)$ とする．$H\\le G$ に対する $E=L^H$ の $K$ 埋め込み"
+    },
+    {
+      "id": "GAL-C-9.7",
+      "before": "$E/K$ の正規閉包は",
+      "after": "有限Galois拡大 $L/K$ を $K$ の代数閉包 $\\Omega$ 内に取り，$G=\\Gal(L/K)$，$H\\le G$，$E=L^H$ とする．$E/K$ の正規閉包は"
+    },
+    {
+      "id": "GAL-T-9.8",
+      "before": "同じ代数閉包内で",
+      "after": "$K$ の同じ代数閉包内で"
+    },
+    {
+      "id": "GAL-C-9.9",
+      "before": "上の条件で $L\\cap M=K$ なら",
+      "after": "同じ拡大体内の有限Galois拡大 $L/K$ と有限体拡大 $M/K$ に対し $L\\cap M=K$ なら"
+    },
+    {
+      "id": "GAL-P-9.10",
+      "before": "$L/K,M/K$ が有限Galoisで",
+      "after": "同じ拡大体内の $L/K,M/K$ が有限Galois拡大で"
+    },
+    {
+      "id": "GAL-P-9.10",
+      "before": "制限の組は直積への群準同型",
+      "after": "制限の組 $\\sigma\\mapsto(\\sigma|_L,\\sigma|_M)$ は直積への群準同型"
+    },
+    {
+      "id": "GAL-W-9.11",
+      "before": "合成体の群は",
+      "after": "合成体 $\\Q(i,\\sqrt2)$ の $\\Q$ 上のGalois群は"
+    },
+    {
+      "id": "GAL-P-9.12",
+      "before": "$E=L^H$ とすると",
+      "after": "有限Galois拡大 $L/K$ と $G=\\Gal(L/K)$ の部分群 $H$ に対し，$E=L^H$ とすると"
+    },
+    {
+      "id": "GAL-Q-9.13",
+      "before": "$G\\simeq C_6$ の場合",
+      "after": "有限Galois拡大 $L/K$ の群 $G=\\Gal(L/K)\\simeq C_6$ の場合"
+    },
+    {
+      "id": "GAL-Q-9.14",
+      "before": "$S_3$ の位数2部分群の共役の共通部分",
+      "after": "有限Galois拡大 $L/K$ の群 $G=\\Gal(L/K)\\simeq S_3$ の位数2部分群の共役の共通部分"
+    },
+    {
+      "id": "GAL-T-10.1",
+      "before": "根全体 $S$ は $x^q=x$ を満たす集合である",
+      "after": "根全体を $S=\\{x\\in L:x^q=x\\}$ とする"
+    },
+    {
+      "id": "GAL-T-10.1",
+      "before": "Frobenius の反復から",
+      "after": "任意の $x,y\\in S$ に対し Frobenius の反復から"
+    },
+    {
+      "id": "GAL-T-10.2",
+      "before": "$\\F_{p^n}/\\F_p$ は",
+      "after": "素数 $p$ と正整数 $n$ に対し $\\F_{p^n}/\\F_p$ は"
+    },
+    {
+      "id": "GAL-T-10.2",
+      "before": "$X^q-X$ は",
+      "after": "$q=p^n$ とすると $X^q-X\\in\\F_p[X]$ は"
+    },
+    {
+      "id": "GAL-T-10.2",
+      "before": "Frobenius $\\varphi$ は",
+      "after": "Frobenius $\\varphi:\\F_q\\to\\F_q,\\ x\\mapsto x^p$ は"
+    },
+    {
+      "id": "GAL-C-10.3",
+      "before": "$\\{x:x^{p^d}=x\\}$",
+      "after": "$\\{x\\in\\F_{p^n}:x^{p^d}=x\\}$"
+    },
+    {
+      "id": "GAL-C-10.3",
+      "before": "巡回群の各指数",
+      "after": "$\\varphi:x\\mapsto x^p$ が生成する $\\Gal(\\F_{p^n}/\\F_p)$ の各指数"
+    },
+    {
+      "id": "GAL-T-10.4",
+      "before": "各素数 $\\ell$ について",
+      "after": "$m$ を割る各素数 $\\ell$ について"
+    },
+    {
+      "id": "GAL-C-10.5",
+      "before": "$\\F_{q^r}/\\F_q$ のような",
+      "after": "素数冪 $q$ と正整数 $r$ に対する $\\F_{q^r}/\\F_q$ のような"
+    },
+    {
+      "id": "GAL-P-10.7",
+      "before": "$f\\in\\F_q[X]$ を",
+      "after": "素数冪 $q$ と正整数 $n$ に対し，$f\\in\\F_q[X]$ を"
+    },
+    {
+      "id": "GAL-P-10.7",
+      "before": "根 $a$ を添加した体",
+      "after": "$\\F_q$ の代数閉包内の $f$ の根 $a$ を添加した体 $\\F_q(a)$"
+    },
+    {
+      "id": "GAL-P-10.8",
+      "before": "$N_d(q)$ を",
+      "after": "素数冪 $q$ と正整数 $d,n$ に対し，$N_d(q)$ を"
+    },
+    {
+      "id": "GAL-W-10.9",
+      "before": "同じ代数閉包内で",
+      "after": "素数 $p$ と正整数 $m,n$ に対し，$\\F_p$ の同じ代数閉包内で"
+    },
+    {
+      "id": "GAL-P-10.10",
+      "before": "$q=p^r$ とし",
+      "after": "素数 $p$ と正整数 $r,n$ に対し $q=p^r$ とし"
+    },
+    {
+      "id": "GAL-P-10.10",
+      "before": "$\\varphi_q:x\\mapsto x^q$",
+      "after": "$\\varphi_q:L\\to L,\\ x\\mapsto x^q$"
+    },
+    {
+      "id": "GAL-P-10.12",
+      "before": "正次数 $n\\ge1$ の",
+      "after": "素数冪 $q$ に対し，正次数 $n\\ge1$ の"
+    },
+    {
+      "id": "GAL-Q-10.15",
+      "before": "$a\\in\\F_{q^n}$ に対して",
+      "after": "素数冪 $q$，正整数 $n$ と $a\\in\\F_{q^n}$ に対して"
+    },
+    {
+      "id": "GAL-D-11.1",
+      "before": "代数閉包における",
+      "after": "$K$ の代数閉包 $\\Omega$ における"
+    },
+    {
+      "id": "GAL-T-11.2",
+      "before": "($\\gcd(a,n)=1$)",
+      "after": "（整数 $a$ は $\\gcd(a,n)=1$ を満たす）"
+    },
+    {
+      "id": "GAL-D-11.3",
+      "before": "$\\C$ 内の原始 $n$ 乗根",
+      "after": "正整数 $n$ と $\\C$ 内の原始 $n$ 乗根"
+    },
+    {
+      "id": "GAL-T-11.5",
+      "before": "$\\Phi_n$ は",
+      "after": "正整数 $n$ に対する円分多項式 $\\Phi_n$ は"
+    },
+    {
+      "id": "GAL-T-11.5",
+      "before": "係数を $p$ で還元すると",
+      "after": "係数を $\\Z\\to\\F_p$ で還元し，還元した多項式を上線で表すと"
+    },
+    {
+      "id": "GAL-W-11.6",
+      "before": "$r\\ge1$ なら",
+      "after": "$r$ が正整数なら"
+    },
+    {
+      "id": "GAL-W-11.7",
+      "before": "$\\Q(\\zeta_8)=\\Q(i,\\sqrt2)$",
+      "after": "$\\zeta_8=e^{2\\pi i/8}$ に対し $\\Q(\\zeta_8)=\\Q(i,\\sqrt2)$"
+    },
+    {
+      "id": "GAL-P-11.8",
+      "before": "$n>2$ のとき",
+      "after": "整数 $n>2$ と $\\zeta_n=e^{2\\pi i/n}$ に対し"
+    },
+    {
+      "id": "GAL-P-11.9",
+      "before": "$m,n\\ge1$ とし",
+      "after": "$m,n$ を正整数とし"
+    },
+    {
+      "id": "GAL-C-11.10",
+      "before": "$(m,n)=1$ のとき",
+      "after": "互いに素な正整数 $m,n$ に対し"
+    },
+    {
+      "id": "GAL-W-11.11",
+      "before": "$\\zeta=\\zeta_5$",
+      "after": "$\\zeta=\\zeta_5=e^{2\\pi i/5}$"
+    },
+    {
+      "id": "GAL-Q-11.13",
+      "before": "$\\Q(\\zeta_{12})$ の全中間体",
+      "after": "$\\zeta_{12}=e^{2\\pi i/12}$ に対し $\\Q(\\zeta_{12})/\\Q$ の全中間体"
     }
   ],
   "failed": []
