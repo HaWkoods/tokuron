@@ -1,0 +1,130 @@
+name: Apply second notation review
+on:
+  push:
+    branches: ['revision/year3-sem1-notation-pass2-2026-12-14']
+    paths: ['.github/workflows/year3-sem1-notation-pass2.yml']
+permissions:
+  contents: write
+jobs:
+  revise:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Apply reviewed changes
+        run: |
+          python3 - <<'PY'
+          import json, re, hashlib, subprocess
+          from pathlib import Path
+          plans={}
+          for suffix in 'abc':
+              plans.update(json.loads(Path(f'verification/drafts/year3-sem1-notation-pass2-{suffix}.json').read_text()))
+          base=subprocess.check_output(['git','merge-base','HEAD','origin/main'],text=True).strip()
+          # Keep ambiguous changes pending rather than silently changing the scope.
+          exclude={('PDE1-D-6.3','S'),('GAL-T-7.2','S'),('NUM-T-11.2','S')}
+          # In this pass only edit statements/proofs whose original text matches both source and active ledger.
+          def blob(s):
+              b=s.encode('utf-8')
+              return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+          def loc(r):
+              if isinstance(r.get('source'),dict):
+                  s=r['source'];return s.get('path'),s.get('first_line'),s.get('last_line')
+              return r.get('source_path'),r.get('start_line',r.get('line_start')),r.get('end_line',r.get('line_end'))
+          def sync(obj,hashes):
+              if isinstance(obj,dict):
+                  p=obj.get('path',obj.get('source_path'))
+                  if p in hashes:
+                      for k in ('blob_sha','source_blob_sha'):
+                          if k in obj:obj[k]=hashes[p][1]
+                  for v in obj.values():sync(v,hashes)
+              elif isinstance(obj,list):
+                  for v in obj:sync(v,hashes)
+          def proof(r):
+              for k in ('proof_tex','proof_or_solution_tex'):
+                  if r.get(k):return r[k]
+              full=r.get('full_tex','')
+              m=re.search(r'\\(?:proofhead|solutionhead)\b',full)
+              return full[m.start():] if m else ''
+          allrep={}
+          for cid,edits in plans.items():
+              path=Path(f'registry/knowledge/{cid}.json')
+              ledger=json.loads(path.read_text())
+              records=ledger.get('records',ledger.get('items'))
+              byid={r['id']:r for r in records}
+              assert len(byid)==len(records)
+              oldfiles={};newfiles={};changed=[];skipped=[]
+              for ident,typ,before,after in edits:
+                  if (ident,typ) in exclude:
+                      skipped.append({'id':ident,'part':typ,'reason':'additional scope review required'});continue
+                  if ident=='AT1-T-14.2' and before.startswith('$x$ から出る'):
+                      after='$x$ から出る道全体に，二つの道 $\\alpha,\\beta:I\\to X$ の終点が等しく'
+                  r=byid.get(ident)
+                  if not r:
+                      skipped.append({'id':ident,'part':typ,'reason':'missing ID'});continue
+                  source,start,end=loc(r)
+                  raw=r.get('statement_tex','') if typ=='S' else proof(r)
+                  if not source or not start or not end or not raw or raw.count(before)!=1 or before==after:
+                      skipped.append({'id':ident,'part':typ,'reason':'not unique in designated ledger text','before':before});continue
+                  if source not in oldfiles:
+                      oldfiles[source]=Path(source).read_text()
+                      newfiles[source]=oldfiles[source].splitlines(keepends=True)
+                  lines=newfiles[source]
+                  seg=''.join(lines[start-1:end])
+                  if seg.count(raw)!=1 or seg.count(before)!=1:
+                      skipped.append({'id':ident,'part':typ,'reason':'exact source mismatch','before':before});continue
+                  newraw=raw.replace(before,after,1)
+                  newseg=seg.replace(raw,newraw,1)
+                  if len(newseg.splitlines(keepends=True))!=end-start+1:
+                      skipped.append({'id':ident,'part':typ,'reason':'line count would change'});continue
+                  keys=['statement_tex'] if typ=='S' else ['proof_tex','proof_or_solution_tex']
+                  if 'full_tex' in r:keys.append('full_tex')
+                  present=[k for k in keys if r.get(k)]
+                  if not present or any(r[k].count(before)!=1 for k in present):
+                      skipped.append({'id':ident,'part':typ,'reason':'ledger field mismatch'});continue
+                  for k in present:r[k]=r[k].replace(before,after,1)
+                  lines[start-1:end]=newseg.splitlines(keepends=True)
+                  changed.append({'id':ident,'part':typ,'source':source,'before':before,'after':after})
+              hashes={}
+              for source,old in oldfiles.items():
+                  new=''.join(newfiles[source])
+                  if old==new:continue
+                  assert old.count('\\statement{')==new.count('\\statement{') and old.count('\n')==new.count('\n'),source
+                  hashes[source]=(blob(old),blob(new))
+              for r in records:
+                  source,start,end=loc(r)
+                  if source not in hashes:continue
+                  seg=''.join(newfiles[source][start-1:end])
+                  for k in ('statement_tex','full_tex','proof_tex','proof_or_solution_tex'):
+                      if r.get(k) and r[k] not in seg:
+                          raise ValueError(f'{cid}: source/ledger {k} mismatch {r["id"]}')
+              for k in ('source_files','lectures','records','items','unnumbered_selected','unnumbered_revision_notes'):
+                  if k in ledger:sync(ledger[k],hashes)
+              for source in hashes:Path(source).write_text(''.join(newfiles[source]))
+              sid=sorted({x['id'] for x in changed if x['part']=='S'})
+              pid=sorted({x['id'] for x in changed if x['part']=='P'})
+              ledger['notation_revision_pass2_2026_12_14']={
+                'status':'partial_statement_and_proof_revision_pending_full_audits',
+                'base_commit':base,'statement_ids':sid,'proof_solution_ids':pid,
+                'changed_source_files':{p:{'previous_blob':v[0],'current_blob':v[1]} for p,v in hashes.items()},
+                'published_pdf_unchanged':True,
+                'note':'選択的二次改訂。全主張・証明・解答の網羅的点検、独立査読、資料再照合、Lean再検証、PDF検査は未完。旧版の検証記録は変更しない。'
+              }
+              path.write_text(json.dumps(ledger,ensure_ascii=False,indent=2)+'\n')
+              allrep[cid]={'items':len(records),'statement_ids':sid,'proof_solution_ids':pid,'changes':changed,'skipped':skipped,'files':list(hashes)}
+          summary=['# 三年次前期 記号明示二次改訂（2026-12-14）','','一次改訂後の残存主張と証明・解答の局所記号の選択的明示。全12科目を対象としたが全項目の網羅的点検ではない。変更対象の原稿行と台帳の主張・証明・full_texを照合し、番号・行数を維持した。旧公開PDFを保持する。','','| 科目 | 主張ID | 証明・解答ID | 変更箇所 | 保留箇所 | 原稿ファイル |','|---|---:|---:|---:|---:|---:|']
+          for c,r in allrep.items():
+              summary.append(f'| {c} | {len(r["statement_ids"])} | {len(r["proof_solution_ids"])} | {len(r["changes"])} | {len(r["skipped"])} | {len(r["files"])} |')
+          summary+=['','変更前後・ID・保留理由は [詳細記録](year3-sem1-notation-pass2-2026-12-14.json)。全項目の局所記号監査、未変更箇所、Mathlib・Driveの新たな本文照合、独立数学査読、Lean実行、PDF組版検査、公開は未完了。']
+          Path('verification/year3-sem1-notation-pass2-2026-12-14.md').write_text('\n'.join(summary)+'\n')
+          Path('verification/year3-sem1-notation-pass2-2026-12-14.json').write_text(json.dumps({'base_commit':base,'scope':'partial selected statement/proof/solution notation review','courses':allrep,'pending':['remaining statements','remaining proof/solution symbols','Mathlib and Drive comparison','independent audit','Lean','PDF review','publication']},ensure_ascii=False,indent=2)+'\n')
+          print('\n'.join(summary))
+          PY
+          python3 scripts/update-indexes.py
+          python3 scripts/update-indexes.py --check
+          git rm .github/workflows/year3-sem1-notation-pass2.yml
+          git add lectures registry verification
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Clarify remaining selected statements and proof notation in year 3 semester 1"
+          git push origin HEAD:revision/year3-sem1-notation-pass2-2026-12-14
