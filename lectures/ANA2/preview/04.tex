@@ -17,7 +17,7 @@
 \[
  F(b)-F(a)\le\sum_n\{F(b_n)-F(a_n)\}.
 \]
-\proofhead $a<b$ としてよい．任意の $\eps>0$ に対し $a+\delta<b$，$F(a+\delta)-F(a)<\eps$ となる $\delta>0$ を選ぶ．各 $n$ に対し $F(b_n+\eta_n)-F(b_n)<2^{-n}\eps$ となる $\eta_n>0$ を取る．開区間 $(a_n,b_n+\eta_n)$ は閉区間 $[a+\delta,b]$ を覆う．位相空間論のコンパクト性によって有限部分被覆がある．前補題の有限劣加法性を用いれば
+\proofhead $a<b$ としてよい．任意の $\eps>0$ に対し $a+\delta<b$，$F(a+\delta)-F(a)<\eps$ となる $\delta>0$ を選ぶ．各整数 $n\ge1$ に対し $F(b_n+\eta_n)-F(b_n)<2^{-n}\eps$ となる $\eta_n>0$ を取る．開区間 $(a_n,b_n+\eta_n)$ は閉区間 $[a+\delta,b]$ を覆う．位相空間論のコンパクト性によって有限部分被覆があるので，その添字の有限集合を $J\subset\N$ とする．前補題の有限劣加法性を用いれば
 \[
  F(b)-F(a+\delta)\le\sum_{n\in J}[F(b_n+\eta_n)-F(a_n)]
  \le\sum_n[F(b_n)-F(a_n)]+\eps.

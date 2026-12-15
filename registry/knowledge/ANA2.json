@@ -14,15 +14,15 @@
     },
     {
       "path": "lectures/ANA2/preview/03.tex",
-      "blob_sha": "b0d57b15d8b596a2396846bc01f51715dee8b211"
+      "blob_sha": "51a827c9d2541f047db3d88cf6cd69ff46d23da4"
     },
     {
       "path": "lectures/ANA2/preview/04.tex",
-      "blob_sha": "0dd69bab80b84dd50354703f4db876a3c52815c4"
+      "blob_sha": "6b388634e9abd6a9cfd3099c7dee94e384011c61"
     },
     {
       "path": "lectures/ANA2/preview/05.tex",
-      "blob_sha": "56b26e538e4b950af638630a0dca6d8c87fe6577"
+      "blob_sha": "fed21101f4b5d921e627ecb8cf0bfb02e5744cd0"
     },
     {
       "path": "lectures/ANA2/preview/06.tex",
@@ -38,7 +38,7 @@
     },
     {
       "path": "lectures/ANA2/preview/09.tex",
-      "blob_sha": "18aeb1d8bc962e4fd90dd17b7c53de18edcc15f3"
+      "blob_sha": "c0e9b1b9390bb3c7ea898fbcb31dc4134ebe574a"
     },
     {
       "path": "lectures/ANA2/preview/10.tex",
@@ -1016,7 +1016,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/03.tex",
-        "blob_sha": "b0d57b15d8b596a2396846bc01f51715dee8b211",
+        "blob_sha": "51a827c9d2541f047db3d88cf6cd69ff46d23da4",
         "first_line": 3,
         "last_line": 3
       },
@@ -1035,10 +1035,10 @@
       "title": "被覆による構成",
       "status": "draft_pending_independent_semantic_review",
       "statement_tex": "集合 $X$ 上の集合族 $\\mathcal E\\subset\\Pp(X)$ は空集合を含み $w:\\mathcal E\\to[0,\\infty]$，$w(\\varnothing)=0$ とする．\n\\[\n m^*(A)=\\inf\\left\\{\\sum_{n=1}^\\infty w(E_n): E_n\\in\\mathcal E,\\ A\\subset\\bigcup_nE_n\\right\\}\n\\]\n（候補がなければ $\\infty$）は外測度である．また $m^*(E)\\le w(E)$ ($E\\in\\mathcal E$)．\n",
-      "proof_or_solution_tex": "空集合と単調性は定義から従う．$\\sum_km^*(A_k)=\\infty$ の場合は劣加法性は自明．有限なら各 $A_k$ を被覆する $E_{kn}$ を $\\sum_n w(E_{kn})<m^*(A_k)+\\eps 2^{-k}$ となるように選ぶ．二重列を一列に並べて和集合を被覆し，第2回の非負級数の交換を用いれば $m^*(\\bigcup A_k)\\le\\sum_km^*(A_k)+\\eps$．$\\eps\\downarrow0$ とする．最後は $E$ と空集合で被覆する．\\proofend",
+      "proof_or_solution_tex": "空集合と単調性は定義から従う．可算劣加法性を示すため，任意の部分集合列 $(A_k)_{k\\ge1}$（$A_k\\subset X$）を固定する．$\\sum_km^*(A_k)=\\infty$ の場合は劣加法性は自明．有限なら任意の $\\eps>0$ を固定し，各 $A_k$ を被覆する列 $(E_{kn})_{n\\ge1}$（$E_{kn}\\in\\mathcal E$）を $\\sum_n w(E_{kn})<m^*(A_k)+\\eps 2^{-k}$ となるように選ぶ．二重列を一列に並べて和集合を被覆し，第2回の非負級数の交換を用いれば $m^*(\\bigcup A_k)\\le\\sum_km^*(A_k)+\\eps$．$\\eps\\downarrow0$ とする．最後は $E$ と空集合で被覆する．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/03.tex",
-        "blob_sha": "b0d57b15d8b596a2396846bc01f51715dee8b211",
+        "blob_sha": "51a827c9d2541f047db3d88cf6cd69ff46d23da4",
         "first_line": 4,
         "last_line": 9
       },
@@ -1060,7 +1060,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/03.tex",
-        "blob_sha": "b0d57b15d8b596a2396846bc01f51715dee8b211",
+        "blob_sha": "51a827c9d2541f047db3d88cf6cd69ff46d23da4",
         "first_line": 10,
         "last_line": 14
       },
@@ -1082,7 +1082,7 @@
       "proof_or_solution_tex": "空集合・補集合は明らか．$A,B$ が可測なら $T$ をまず $A$ で分割し，残りを $B$ で分割する．\n\\[\n m^*(T)=m^*(T\\cap A)+m^*((T\\setminus A)\\cap B)+m^*(T\\setminus(A\\cup B)).\n\\]\n最初の二項の和は劣加法性により $m^*(T\\cap(A\\cup B))$ 以上であり，可測性が従う．互いに素な場合は同じ分割を帰納的に繰り返せば表示が得られる．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/03.tex",
-        "blob_sha": "b0d57b15d8b596a2396846bc01f51715dee8b211",
+        "blob_sha": "51a827c9d2541f047db3d88cf6cd69ff46d23da4",
         "first_line": 15,
         "last_line": 23
       },
@@ -1104,7 +1104,7 @@
       "proof_or_solution_tex": "互いに素な $A_n\\in\\mathcal M$ と $A=\\bigcup A_n$ に対し，前補題と単調性から\n\\[\n m^*(T)\\ge\\sum_{k\\le n}m^*(T\\cap A_k)+m^*(T\\setminus A).\n\\]\n$n$ の上限を取る．$m^*(T\\cap A)\\le\\sum_k m^*(T\\cap A_k)$ なので $A$ は可測である．任意の可測集合列は差集合を用いて互いに素な列に置き換えられるから $\\mathcal M$ は $\\sigma$ 代数．$T=A$ とおけば $m^*(A)\\ge\\sum_k m^*(A_k)$ となり逆向きは劣加法性である．最後に $m^*(N)=0$ なら任意の $B\\subset N$ に対し $m^*(T\\cap B)=0$，$m^*(T\\setminus B)\\le m^*(T)$ なので $B\\in\\mathcal M$ かつ $m(B)=0$．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/03.tex",
-        "blob_sha": "b0d57b15d8b596a2396846bc01f51715dee8b211",
+        "blob_sha": "51a827c9d2541f047db3d88cf6cd69ff46d23da4",
         "first_line": 24,
         "last_line": 29
       },
@@ -1136,7 +1136,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/03.tex",
-        "blob_sha": "b0d57b15d8b596a2396846bc01f51715dee8b211",
+        "blob_sha": "51a827c9d2541f047db3d88cf6cd69ff46d23da4",
         "first_line": 30,
         "last_line": 30
       },
@@ -1158,7 +1158,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/03.tex",
-        "blob_sha": "b0d57b15d8b596a2396846bc01f51715dee8b211",
+        "blob_sha": "51a827c9d2541f047db3d88cf6cd69ff46d23da4",
         "first_line": 31,
         "last_line": 31
       },
@@ -1180,7 +1180,7 @@
       "proof_or_solution_tex": "$\\mu(A_n)\\le\\mu^*(T)+1/n$ となる可測な被覆を選び $A=\\bigcap_nA_n$ とおく．単調性と外測度の定義から両側評価が成立する．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/03.tex",
-        "blob_sha": "b0d57b15d8b596a2396846bc01f51715dee8b211",
+        "blob_sha": "51a827c9d2541f047db3d88cf6cd69ff46d23da4",
         "first_line": 32,
         "last_line": 33
       },
@@ -1202,7 +1202,7 @@
       "proof_or_solution_tex": "一方の包含は可測集合と零集合の部分集合が $\\mu^*$ 可測であることから従う．有限測度の場合，$T$ が $\\mu^*$ 可測なら可測包絡 $A\\supset T$ について $\\mu(A)=\\mu^*(T)+\\mu^*(A\\setminus T)$．左辺は有限かつ $\\mu^*(T)$ に等しいから $\\mu^*(A\\setminus T)=0$．再び包絡を取り $T$ が完備化に属することを得る．一般の場合は $X$ を有限測度可測集合に可算分割し，各部分にこの議論を適用して和を取る．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/03.tex",
-        "blob_sha": "b0d57b15d8b596a2396846bc01f51715dee8b211",
+        "blob_sha": "51a827c9d2541f047db3d88cf6cd69ff46d23da4",
         "first_line": 34,
         "last_line": 35
       },
@@ -1224,7 +1224,7 @@
       "proof_or_solution_tex": "有限分割の公式から各有限部分和は左辺以下．上限を取った逆向きの不等号は劣加法性である．これは $m^*$ が全ての部分集合に対して加法的という主張ではない．分割に用いる集合の可測性が本質である．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/03.tex",
-        "blob_sha": "b0d57b15d8b596a2396846bc01f51715dee8b211",
+        "blob_sha": "51a827c9d2541f047db3d88cf6cd69ff46d23da4",
         "first_line": 36,
         "last_line": 41
       },
@@ -1246,7 +1246,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/03.tex",
-        "blob_sha": "b0d57b15d8b596a2396846bc01f51715dee8b211",
+        "blob_sha": "51a827c9d2541f047db3d88cf6cd69ff46d23da4",
         "first_line": 42,
         "last_line": 42
       },
@@ -1268,7 +1268,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/03.tex",
-        "blob_sha": "b0d57b15d8b596a2396846bc01f51715dee8b211",
+        "blob_sha": "51a827c9d2541f047db3d88cf6cd69ff46d23da4",
         "first_line": 43,
         "last_line": 43
       },
@@ -1290,7 +1290,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/03.tex",
-        "blob_sha": "b0d57b15d8b596a2396846bc01f51715dee8b211",
+        "blob_sha": "51a827c9d2541f047db3d88cf6cd69ff46d23da4",
         "first_line": 44,
         "last_line": 44
       },
@@ -1312,7 +1312,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/03.tex",
-        "blob_sha": "b0d57b15d8b596a2396846bc01f51715dee8b211",
+        "blob_sha": "51a827c9d2541f047db3d88cf6cd69ff46d23da4",
         "first_line": 45,
         "last_line": 45
       },
@@ -1334,7 +1334,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/04.tex",
-        "blob_sha": "0dd69bab80b84dd50354703f4db876a3c52815c4",
+        "blob_sha": "6b388634e9abd6a9cfd3099c7dee94e384011c61",
         "first_line": 2,
         "last_line": 2
       },
@@ -1356,7 +1356,7 @@
       "proof_or_solution_tex": "第3回の被覆による外測度 $w^*$ を作る．$E\\in\\mathcal E$ の任意の被覆 $E\\subset\\bigcup_n E_n'$ に対し $B_n=(E\\cap E_n')\\setminus\\bigcup_{k<n}E_k'$ は互いに素で和が $E$，各 $B_n\\in\\mathcal E$ である．よって\n\\[\n w(E)=\\sum_n w(B_n)\\le\\sum_n w(E_n'),\\qquad w(E)\\le w^*(E).\n\\]\n逆向きは外測度の構成から明らか．次に任意の $T\\subset X$ の被覆 $T\\subset\\bigcup_n E_n'$ を $E$ により分割すると\n\\[\n w^*(T\\cap E)+w^*(T\\setminus E)\n \\le\\sum_n\\{w(E_n'\\cap E)+w(E_n'\\setminus E)\\}=\\sum_n w(E_n').\n\\]\n下限を取って $E$ の Carathéodory 可測性を得る．従って $\\sigma(\\mathcal E)$ は可測集合族に含まれる．一意性は $E_n$ を有限和で増大列に変え，第2回の一意性の系を使う．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/04.tex",
-        "blob_sha": "0dd69bab80b84dd50354703f4db876a3c52815c4",
+        "blob_sha": "6b388634e9abd6a9cfd3099c7dee94e384011c61",
         "first_line": 3,
         "last_line": 13
       },
@@ -1378,7 +1378,7 @@
       "proof_or_solution_tex": "二つの有限表示に現れる全端点を順に並べる．各半開区間を隣接端点間の区間に分割したとき，$F$ の差の和は望遠和によって元の値に一致する．従って同じ集合は同じ値を持つ．互いに素な集合の和についてもこの細分による．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/04.tex",
-        "blob_sha": "0dd69bab80b84dd50354703f4db876a3c52815c4",
+        "blob_sha": "6b388634e9abd6a9cfd3099c7dee94e384011c61",
         "first_line": 14,
         "last_line": 15
       },
@@ -1397,10 +1397,10 @@
       "title": "可算被覆の評価",
       "status": "draft_pending_independent_semantic_review",
       "statement_tex": "さらに $F$ が右連続とする．有界半開区間 $(a,b]\\subset\\bigcup_n(a_n,b_n]$ に対し\n\\[\n F(b)-F(a)\\le\\sum_n\\{F(b_n)-F(a_n)\\}.\n\\]\n",
-      "proof_or_solution_tex": "$a<b$ としてよい．任意の $\\eps>0$ に対し $a+\\delta<b$，$F(a+\\delta)-F(a)<\\eps$ となる $\\delta>0$ を選ぶ．各 $n$ に対し $F(b_n+\\eta_n)-F(b_n)<2^{-n}\\eps$ となる $\\eta_n>0$ を取る．開区間 $(a_n,b_n+\\eta_n)$ は閉区間 $[a+\\delta,b]$ を覆う．位相空間論のコンパクト性によって有限部分被覆がある．前補題の有限劣加法性を用いれば\n\\[\n F(b)-F(a+\\delta)\\le\\sum_{n\\in J}[F(b_n+\\eta_n)-F(a_n)]\n \\le\\sum_n[F(b_n)-F(a_n)]+\\eps.\n\\]\n左辺に $F(a+\\delta)-F(a)$ を加え $\\eps\\downarrow0$ とする．\\proofend",
+      "proof_or_solution_tex": "$a<b$ としてよい．任意の $\\eps>0$ に対し $a+\\delta<b$，$F(a+\\delta)-F(a)<\\eps$ となる $\\delta>0$ を選ぶ．各整数 $n\\ge1$ に対し $F(b_n+\\eta_n)-F(b_n)<2^{-n}\\eps$ となる $\\eta_n>0$ を取る．開区間 $(a_n,b_n+\\eta_n)$ は閉区間 $[a+\\delta,b]$ を覆う．位相空間論のコンパクト性によって有限部分被覆があるので，その添字の有限集合を $J\\subset\\N$ とする．前補題の有限劣加法性を用いれば\n\\[\n F(b)-F(a+\\delta)\\le\\sum_{n\\in J}[F(b_n+\\eta_n)-F(a_n)]\n \\le\\sum_n[F(b_n)-F(a_n)]+\\eps.\n\\]\n左辺に $F(a+\\delta)-F(a)$ を加え $\\eps\\downarrow0$ とする．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/04.tex",
-        "blob_sha": "0dd69bab80b84dd50354703f4db876a3c52815c4",
+        "blob_sha": "6b388634e9abd6a9cfd3099c7dee94e384011c61",
         "first_line": 16,
         "last_line": 25
       },
@@ -1422,7 +1422,7 @@
       "proof_or_solution_tex": "$X_j=(j,j+1]$ ($j\\in\\mathbb Z$) 上の有限半開区間の和の代数を考える．有限加法性は前補題による．有限和の集合 $E$ がこの代数の集合列 $E_n$ で覆われるとする．$E$ の各互いに素な区間成分を $E_n$ の区間成分との共通部分で覆い，前補題の被覆評価を適用する．各 $E_n$ について共通部分の長さの和は有限加法性と単調性により $w(E_n)$ 以下である．従って $w(E)\\le\\sum_nw(E_n)$．$E=\\bigsqcup_n E_n$ の場合は有限部分和の単調性により逆向きも成立し，前測度である．拡張定理により $X_j$ 上の Borel 測度 $\\mu_j$ を得る．$\\mu_F(A)=\\sum_j\\mu_j(A\\cap X_j)$ と定めると第2回の級数の交換によって測度である．有界半開区間は有限個の $X_j$ と交わり，有限分割の望遠和によって所定の値を取る．一意性は $(-n,n]$ による有限被覆と半開区間の $\\pi$ 系に対する第2回の一意性から従う．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/04.tex",
-        "blob_sha": "0dd69bab80b84dd50354703f4db876a3c52815c4",
+        "blob_sha": "6b388634e9abd6a9cfd3099c7dee94e384011c61",
         "first_line": 26,
         "last_line": 31
       },
@@ -1453,7 +1453,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/04.tex",
-        "blob_sha": "0dd69bab80b84dd50354703f4db876a3c52815c4",
+        "blob_sha": "6b388634e9abd6a9cfd3099c7dee94e384011c61",
         "first_line": 32,
         "last_line": 32
       },
@@ -1475,7 +1475,7 @@
       "proof_or_solution_tex": "$(a-1/n,a]\\downarrow\\{a\\}$ は有限測度の減少列なので測度の上からの連続性を適用する．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/04.tex",
-        "blob_sha": "0dd69bab80b84dd50354703f4db876a3c52815c4",
+        "blob_sha": "6b388634e9abd6a9cfd3099c7dee94e384011c61",
         "first_line": 33,
         "last_line": 34
       },
@@ -1497,7 +1497,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/04.tex",
-        "blob_sha": "0dd69bab80b84dd50354703f4db876a3c52815c4",
+        "blob_sha": "6b388634e9abd6a9cfd3099c7dee94e384011c61",
         "first_line": 35,
         "last_line": 35
       },
@@ -1519,7 +1519,7 @@
       "proof_or_solution_tex": "測度の連続性から順に従う．逆向きに $(-n,t]\\uparrow(-\\infty,t]$ なので $\\mu_G(( -\\infty,t])=\\lim_n(G(t)-G(-n))=G(t)$．$t\\to\\infty$ の極限で全質量の式を得る．また $\\nu((a,b])=G(b)-G(a)$ であるから $\\nu=\\mu_G$．従って有限 Borel 測度は分布関数だけで復元できる．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/04.tex",
-        "blob_sha": "0dd69bab80b84dd50354703f4db876a3c52815c4",
+        "blob_sha": "6b388634e9abd6a9cfd3099c7dee94e384011c61",
         "first_line": 36,
         "last_line": 37
       },
@@ -1541,7 +1541,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/04.tex",
-        "blob_sha": "0dd69bab80b84dd50354703f4db876a3c52815c4",
+        "blob_sha": "6b388634e9abd6a9cfd3099c7dee94e384011c61",
         "first_line": 38,
         "last_line": 38
       },
@@ -1563,7 +1563,7 @@
       "proof_or_solution_tex": "非減少関数の左極限と右連続性から不連続点は跳躍点である．第4回の原子の公式から跳躍の大きさは $\\nu(\\{t\\})$．各 $k\\in\\N$ について $\\nu(\\{t\\})\\ge1/k$ となる点は有限個である（任意の有限集合の測度は $\\nu(\\R)$ 以下）．それらの可算和で結論が従う．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/04.tex",
-        "blob_sha": "0dd69bab80b84dd50354703f4db876a3c52815c4",
+        "blob_sha": "6b388634e9abd6a9cfd3099c7dee94e384011c61",
         "first_line": 39,
         "last_line": 40
       },
@@ -1585,7 +1585,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/04.tex",
-        "blob_sha": "0dd69bab80b84dd50354703f4db876a3c52815c4",
+        "blob_sha": "6b388634e9abd6a9cfd3099c7dee94e384011c61",
         "first_line": 41,
         "last_line": 41
       },
@@ -1607,7 +1607,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/04.tex",
-        "blob_sha": "0dd69bab80b84dd50354703f4db876a3c52815c4",
+        "blob_sha": "6b388634e9abd6a9cfd3099c7dee94e384011c61",
         "first_line": 42,
         "last_line": 42
       },
@@ -1629,7 +1629,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/04.tex",
-        "blob_sha": "0dd69bab80b84dd50354703f4db876a3c52815c4",
+        "blob_sha": "6b388634e9abd6a9cfd3099c7dee94e384011c61",
         "first_line": 43,
         "last_line": 43
       },
@@ -1651,7 +1651,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/05.tex",
-        "blob_sha": "56b26e538e4b950af638630a0dca6d8c87fe6577",
+        "blob_sha": "fed21101f4b5d921e627ecb8cf0bfb02e5744cd0",
         "first_line": 2,
         "last_line": 2
       },
@@ -1673,7 +1673,7 @@
       "proof_or_solution_tex": "点集合の測度は前回の原子の公式から0．Borel集合について $A\\mapsto\\lambda_B(A+t)$ は測度であり半開区間上で $\\lambda_B$ と一致する．一意性によって全 Borel 集合上で一致する．完備化の表示 $A\\triangle B\\subset N$ を平行移動すると $N+t$ も Borel 零集合なので結論が従う．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/05.tex",
-        "blob_sha": "56b26e538e4b950af638630a0dca6d8c87fe6577",
+        "blob_sha": "fed21101f4b5d921e627ecb8cf0bfb02e5744cd0",
         "first_line": 3,
         "last_line": 4
       },
@@ -1701,10 +1701,10 @@
       "title": "区間被覆による外測度",
       "status": "draft_pending_independent_semantic_review",
       "statement_tex": "任意の $E\\subset\\R$ について\n\\[\n \\lambda^*(E)=\\inf\\left\\{\\sum_n(b_n-a_n):E\\subset\\bigcup_n(a_n,b_n)\\right\\}\n\\]\nは $\\lambda_B$ から第3回の方法で作る外測度と一致する．\n",
-      "proof_or_solution_tex": "右辺の外測度を $m^*$ とする．可測被覆の定義と劣加法性により $\\lambda_B^*\\le m^*$．一方半開区間の被覆で定義した外測度は第4回の $F(t)=t$ の拡張に等しい．具体的には各 $X_j$ で前測度の被覆下限が $\\lambda_B$ に一致し，任意の有限測度 Borel 集合 $B$ を $X_j$ に分割すれば，半開区間の可算被覆で総長 $\\lambda_B(B)+\\eps$ 以下のものを得られる．各区間の右端を $\\eps 2^{-n}$ だけ広げて開区間に置き換える．従って $m^*(B)\\le\\lambda_B(B)$．任意の $E$ の Borel 被覆について下限を取れば逆向きを得る．\\proofend",
+      "proof_or_solution_tex": "開区間被覆による外測度を $m^*$ とする．任意の $\\eps>0$ を固定する．可測被覆の定義と劣加法性により $\\lambda_B^*\\le m^*$．一方半開区間の被覆で定義した外測度は第4回の $F(t)=t$ の拡張に等しい．具体的には第4回の有限測度への局所化に用いる集合 $X_j$（$j\\ge1$）の各々で前測度の被覆下限が $\\lambda_B$ に一致し，任意の有限測度 Borel 集合 $B$ を $X_j$ に分割すれば，半開区間の可算被覆で総長 $\\lambda_B(B)+\\eps$ 以下のものを得られる．各区間の右端を $\\eps 2^{-n}$ だけ広げて開区間に置き換える．従って $m^*(B)\\le\\lambda_B(B)$．任意の $E$ の Borel 被覆について下限を取れば逆向きを得る．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/05.tex",
-        "blob_sha": "56b26e538e4b950af638630a0dca6d8c87fe6577",
+        "blob_sha": "fed21101f4b5d921e627ecb8cf0bfb02e5744cd0",
         "first_line": 5,
         "last_line": 10
       },
@@ -1723,10 +1723,10 @@
       "title": "正則性",
       "status": "draft_pending_independent_semantic_review",
       "statement_tex": "実直線上の Lebesgue 可測集合 $A\\in\\mathcal L$ と Lebesgue 測度 $\\lambda$ に対して\n\\[\n \\lambda(A)=\\inf_{U\\supset A,\\ U\\text{ 開}}\\lambda(U).\n\\]\n$\\lambda(A)<\\infty$ なら $\\lambda(A)=\\sup_{K\\subset A,\\ K\\text{ コンパクト}}\\lambda(K)$．\n",
-      "proof_or_solution_tex": "外測度を近似する開区間被覆の和を $U$ とすれば $\\lambda(U)\\le\\lambda(A)+\\eps$．有限測度の場合，まず $A_n=A\\cap[-n,n]$ に対して $\\lambda(A\\setminus A_n)<\\eps$ となる $n$ を選ぶ．$[-n,n]\\setminus A$ を開集合 $V$ で覆い $\\lambda(V)\\le\\lambda([-n,n]\\setminus A)+\\eps$ とする．$K=[-n,n]\\setminus V$ は閉有界でコンパクト（位相空間論・閉矩形のコンパクト性），$K\\subset A$，かつ $\\lambda(A_n\\setminus K)\\le\\eps$．従って $\\lambda(A)-\\lambda(K)\\le2\\eps$．\\proofend",
+      "proof_or_solution_tex": "任意の $\\eps>0$ を固定する．$\\lambda(A)=\\infty$ のとき外正則性は単調性から従う．$\\lambda(A)<\\infty$ として，外測度を近似する開区間被覆の和を $U$ とすれば $\\lambda(U)\\le\\lambda(A)+\\eps$．内正則性について，まず各整数 $n\\ge1$ に対し $A_n=A\\cap[-n,n]$ に対して $\\lambda(A\\setminus A_n)<\\eps$ となる $n$ を選ぶ．$[-n,n]\\setminus A$ を開集合 $V$ で覆い $\\lambda(V)\\le\\lambda([-n,n]\\setminus A)+\\eps$ とする．$K=[-n,n]\\setminus V$ は閉有界でコンパクト（位相空間論・閉矩形のコンパクト性），$K\\subset A$，かつ $\\lambda(A_n\\setminus K)\\le\\eps$．従って $\\lambda(A)-\\lambda(K)\\le2\\eps$．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/05.tex",
-        "blob_sha": "56b26e538e4b950af638630a0dca6d8c87fe6577",
+        "blob_sha": "fed21101f4b5d921e627ecb8cf0bfb02e5744cd0",
         "first_line": 11,
         "last_line": 16
       },
@@ -1748,7 +1748,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/05.tex",
-        "blob_sha": "56b26e538e4b950af638630a0dca6d8c87fe6577",
+        "blob_sha": "fed21101f4b5d921e627ecb8cf0bfb02e5744cd0",
         "first_line": 17,
         "last_line": 17
       },
@@ -1770,7 +1770,7 @@
       "proof_or_solution_tex": "$[0,1]$ 上の同値関係 $x\\sim y\\Leftrightarrow x-y\\in\\Q$ の各類から一点を選んだ集合を $V$ とする．$q\\in\\Q\\cap[-1,1]$ について $V+q$ は互いに素であり，その和は $[0,1]$ を含み $[-1,2]$ に含まれる．もし $V$ が可測なら全ての平行移動の測度は同じ $c$ であり，その可算和は $c=0$ なら0，$c>0$ なら無限大である．しかし和の測度は1以上3以下で矛盾する．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/05.tex",
-        "blob_sha": "56b26e538e4b950af638630a0dca6d8c87fe6577",
+        "blob_sha": "fed21101f4b5d921e627ecb8cf0bfb02e5744cd0",
         "first_line": 18,
         "last_line": 19
       },
@@ -1792,7 +1792,7 @@
       "proof_or_solution_tex": "Cantor集合 $C$ の濃度は連続体濃度であり，$\\Pp(C)$ は全て Lebesgue 可測である．一方，Borel 集合族の濃度は連続体濃度以下であることを示す．有理端点の開区間・空集合を葉，補集合演算を一つの子を持つ節点，可算和演算を高々可算個の子を持つ節点として，無限の下降路を持たない木で集合演算を記述する．節点には有限自然数列による番号を付けることができる．木の形と各節点のラベルは可算集合上の情報であるから，その記述全体の濃度は連続体濃度以下である．一つの木から二つの異なる集合が得られることはない．もし根で異なるなら，補集合・和集合の性質により少なくとも一つの子でも異なり，これを繰り返せば葉に至らない下降路が生じる．集合を実際に表す木の族で根の集合全体を考えると，有理端点の開区間を含み，根に補集合・可算和を付け加えることによって $\\sigma$ 代数をなす．よって全 Borel 集合を含む．Cantorの定理から $|\\Pp(C)|>|\\R|$ なので，Borel でない部分集合が存在する．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/05.tex",
-        "blob_sha": "56b26e538e4b950af638630a0dca6d8c87fe6577",
+        "blob_sha": "fed21101f4b5d921e627ecb8cf0bfb02e5744cd0",
         "first_line": 20,
         "last_line": 21
       },
@@ -1814,7 +1814,7 @@
       "proof_or_solution_tex": "$x,y\\in U$ について $[\\min(x,y),\\max(x,y)]\\subset U$ を同値関係とする．各同値類は区間であり，開集合 $U$ の開性から各類は開区間となる．互いに素な非空開区間はそれぞれ有理数を含むので高々可算個である．可算加法性から最後の主張を得る．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/05.tex",
-        "blob_sha": "56b26e538e4b950af638630a0dca6d8c87fe6577",
+        "blob_sha": "fed21101f4b5d921e627ecb8cf0bfb02e5744cd0",
         "first_line": 22,
         "last_line": 23
       },
@@ -1836,7 +1836,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/05.tex",
-        "blob_sha": "56b26e538e4b950af638630a0dca6d8c87fe6577",
+        "blob_sha": "fed21101f4b5d921e627ecb8cf0bfb02e5744cd0",
         "first_line": 24,
         "last_line": 24
       },
@@ -1855,10 +1855,10 @@
       "title": "対称差による有限区間近似",
       "status": "draft_pending_independent_semantic_review",
       "statement_tex": "実直線上の Lebesgue 可測集合 $A\\in\\mathcal L$ について，$\\lambda(A)<\\infty$ なら任意の $\\eps>0$ に対して有限個の有界開区間の和 $G$ で $\\lambda(A\\triangle G)<\\eps$ となるものが存在する．\n",
-      "proof_or_solution_tex": "正則性により $K\\subset A\\subset U$，$\\lambda(U\\setminus K)<\\eps$ となるコンパクト集合 $K$ と開集合 $U$ を取る．各 $x\\in K$ を $U$ に含まれる有界開区間で覆い，コンパクト性により有限部分被覆 $G$ を取る．$A\\triangle G\\subset U\\setminus K$ である．\\proofend",
+      "proof_or_solution_tex": "任意の $\\eps>0$ を固定する．正則性により $K\\subset A\\subset U$，$\\lambda(U\\setminus K)<\\eps$ となるコンパクト集合 $K$ と開集合 $U$ を取る．各 $x\\in K$ を $U$ に含まれる有界開区間で覆い，コンパクト性により有限部分被覆 $G$ を取る．$A\\triangle G\\subset U\\setminus K$ である．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/05.tex",
-        "blob_sha": "56b26e538e4b950af638630a0dca6d8c87fe6577",
+        "blob_sha": "fed21101f4b5d921e627ecb8cf0bfb02e5744cd0",
         "first_line": 25,
         "last_line": 26
       },
@@ -1880,7 +1880,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/05.tex",
-        "blob_sha": "56b26e538e4b950af638630a0dca6d8c87fe6577",
+        "blob_sha": "fed21101f4b5d921e627ecb8cf0bfb02e5744cd0",
         "first_line": 27,
         "last_line": 27
       },
@@ -1902,7 +1902,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/05.tex",
-        "blob_sha": "56b26e538e4b950af638630a0dca6d8c87fe6577",
+        "blob_sha": "fed21101f4b5d921e627ecb8cf0bfb02e5744cd0",
         "first_line": 28,
         "last_line": 28
       },
@@ -1924,7 +1924,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/05.tex",
-        "blob_sha": "56b26e538e4b950af638630a0dca6d8c87fe6577",
+        "blob_sha": "fed21101f4b5d921e627ecb8cf0bfb02e5744cd0",
         "first_line": 29,
         "last_line": 29
       },
@@ -3071,7 +3071,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/09.tex",
-        "blob_sha": "18aeb1d8bc962e4fd90dd17b7c53de18edcc15f3",
+        "blob_sha": "c0e9b1b9390bb3c7ea898fbcb31dc4134ebe574a",
         "first_line": 2,
         "last_line": 8
       },
@@ -3093,7 +3093,7 @@
       "proof_or_solution_tex": "$k,m\\in\\N$ に対して\n\\[\n B_{k,m}=\\bigcup_{n\\ge m}\\{x:|f_n(x)-f(x)|>1/k\\}\n\\]\nとおく．固定した $k$ について $B_{k,m}$ は減少し，その共通部分は概収束の例外集合に含まれる．上からの連続性により $\\mu(B_{k,m})\\downarrow0$．任意の $\\delta>0$ に対し $m_k$ を $\\mu(B_{k,m_k})<\\delta 2^{-k}$ となるように選ぶ．$E=\\bigcup_k B_{k,m_k}$ は $\\mu(E)<\\delta$ であり，$x\\notin E$，$n\\ge m_k$ なら $|f_n(x)-f(x)|\\le1/k$ なので一様収束する．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/09.tex",
-        "blob_sha": "18aeb1d8bc962e4fd90dd17b7c53de18edcc15f3",
+        "blob_sha": "c0e9b1b9390bb3c7ea898fbcb31dc4134ebe574a",
         "first_line": 9,
         "last_line": 14
       },
@@ -3121,10 +3121,10 @@
       "title": "ほとんど一様収束の帰結",
       "status": "draft_pending_independent_semantic_review",
       "statement_tex": "任意の測度空間 $(X,\\A,\\mu)$ 上の実数値可測関数列 $f_n$ と実数値可測関数 $f$ について，$f_n$ が $f$ にほとんど一様収束なら概収束かつ測度収束である．\n",
-      "proof_or_solution_tex": "各 $k$ について例外集合 $E_k$ を $\\mu(E_k)<1/k$ となるように取る．収束しない点は $\\bigcap_k E_k$ に含まれ，これは零集合である．また $X\\setminus E_k$ での一様収束から任意の $\\eps>0$ に対し十分大きな $n$ で $\\{|f_n-f|>\\eps\\}\\subset E_k$．$k$ を任意に取れるので測度収束する．\\proofend",
+      "proof_or_solution_tex": "各整数 $k\\ge1$ について可測な例外集合 $E_k\\in\\A$ を $\\mu(E_k)<1/k$ となるように取る．収束しない点は $\\bigcap_k E_k$ に含まれ，これは零集合である．また $X\\setminus E_k$ での一様収束から任意の $\\eps>0$ に対し十分大きな $n$ で $\\{|f_n-f|>\\eps\\}\\subset E_k$．$k$ を任意に取れるので測度収束する．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/09.tex",
-        "blob_sha": "18aeb1d8bc962e4fd90dd17b7c53de18edcc15f3",
+        "blob_sha": "c0e9b1b9390bb3c7ea898fbcb31dc4134ebe574a",
         "first_line": 15,
         "last_line": 16
       },
@@ -3146,7 +3146,7 @@
       "proof_or_solution_tex": "Egorovと前命題を用いる．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/09.tex",
-        "blob_sha": "18aeb1d8bc962e4fd90dd17b7c53de18edcc15f3",
+        "blob_sha": "c0e9b1b9390bb3c7ea898fbcb31dc4134ebe574a",
         "first_line": 17,
         "last_line": 17
       },
@@ -3177,7 +3177,7 @@
       "proof_or_solution_tex": "左辺は全ての $m$ に対して $\\sum_{n\\ge m}\\mu(E_n)$ 以下．右辺の尾部は0に収束する．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/09.tex",
-        "blob_sha": "18aeb1d8bc962e4fd90dd17b7c53de18edcc15f3",
+        "blob_sha": "c0e9b1b9390bb3c7ea898fbcb31dc4134ebe574a",
         "first_line": 18,
         "last_line": 19
       },
@@ -3199,7 +3199,7 @@
       "proof_or_solution_tex": "$n_k>n_{k-1}$ を $\\mu(\\{|f_{n_k}-f|>2^{-k}\\})<2^{-k}$ となるように選ぶ．前補題より，ほとんど全ての $x$ はこれらの例外集合のうち有限個にしか属さない．従って $|f_{n_k}(x)-f(x)|\\le2^{-k}$ が十分大きな $k$ に対し成り立つ．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/09.tex",
-        "blob_sha": "18aeb1d8bc962e4fd90dd17b7c53de18edcc15f3",
+        "blob_sha": "c0e9b1b9390bb3c7ea898fbcb31dc4134ebe574a",
         "first_line": 20,
         "last_line": 21
       },
@@ -3227,10 +3227,10 @@
       "title": "測度収束の極限の一意性",
       "status": "draft_pending_independent_semantic_review",
       "statement_tex": "測度空間 $(X,\\A,\\mu)$ 上の実数値可測関数列 $f_n$ と実数値可測関数 $f,g$ について，$f_n$ が $f,g$ に測度収束するなら $f=g\\ae$．\n",
-      "proof_or_solution_tex": "任意の $\\eps>0$ について\n\\[\n \\{|f-g|>2\\eps\\}\\subset\\{|f_n-f|>\\eps\\}\\cup\\{|f_n-g|>\\eps\\}.\n\\]\n右辺の測度は0へ収束する．$\\eps=1/k$ とした集合の和を取れば $\\{f\\ne g\\}$ は零集合．\\proofend",
+      "proof_or_solution_tex": "任意の $\\eps>0$ について\n\\[\n \\{|f-g|>2\\eps\\}\\subset\\{|f_n-f|>\\eps\\}\\cup\\{|f_n-g|>\\eps\\}.\n\\]\n右辺の測度は0へ収束する．各整数 $k\\ge1$ について $\\eps=1/k$ とした左辺の集合の可算和を取れば $\\{f\\ne g\\}$ は零集合．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/09.tex",
-        "blob_sha": "18aeb1d8bc962e4fd90dd17b7c53de18edcc15f3",
+        "blob_sha": "c0e9b1b9390bb3c7ea898fbcb31dc4134ebe574a",
         "first_line": 22,
         "last_line": 27
       },
@@ -3252,7 +3252,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/09.tex",
-        "blob_sha": "18aeb1d8bc962e4fd90dd17b7c53de18edcc15f3",
+        "blob_sha": "c0e9b1b9390bb3c7ea898fbcb31dc4134ebe574a",
         "first_line": 28,
         "last_line": 28
       },
@@ -3274,7 +3274,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/09.tex",
-        "blob_sha": "18aeb1d8bc962e4fd90dd17b7c53de18edcc15f3",
+        "blob_sha": "c0e9b1b9390bb3c7ea898fbcb31dc4134ebe574a",
         "first_line": 29,
         "last_line": 29
       },
@@ -3296,7 +3296,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/09.tex",
-        "blob_sha": "18aeb1d8bc962e4fd90dd17b7c53de18edcc15f3",
+        "blob_sha": "c0e9b1b9390bb3c7ea898fbcb31dc4134ebe574a",
         "first_line": 30,
         "last_line": 30
       },
@@ -3315,10 +3315,10 @@
       "title": "測度に関するCauchy条件",
       "status": "draft_pending_independent_semantic_review",
       "statement_tex": "任意の測度空間 $(X,\\A,\\mu)$ で実数値可測関数列 $f_n$ が測度収束するための必要十分条件は，任意の $\\eps>0$ に対し\n\\[\n \\lim_{N\\to\\infty}\\sup_{m,n\\ge N}\\mu(\\{|f_n-f_m|>\\eps\\})=0\n\\]\nが成立することである．\n",
-      "proof_or_solution_tex": "必要性は三角不等式による．十分性のため $n_k$ を増大に選び，$m,n\\ge n_k$ なら $\\mu(\\{|f_n-f_m|>2^{-k}\\})<2^{-k}$ となるようにする．$E_k=\\{|f_{n_{k+1}}-f_{n_k}|>2^{-k}\\}$ とすると，総和可能な例外集合の補題から a.e. の $x$ で十分大きい $k$ に対し $|f_{n_{k+1}}(x)-f_{n_k}(x)|\\le2^{-k}$．従って部分列は各点で Cauchy 列となり，実数の完備性により有限な極限 $f(x)$ を持つ．零集合上では0として $f$ を可測に取る．任意の $\\eps,\\delta>0$ について $m,n\\ge N$ なら $\\mu(\\{|f_m-f_n|>\\eps/2\\})<\\delta$ とできる．固定した $n\\ge N$ と十分大きな $k$ に対しこの評価を $m=n_k$ に適用する．a.e. で $|f_n-f|>\\eps$ なら $|f_n-f_{n_k}|>\\eps/2$ が最終的に成立するから，指示関数に Fatou を使って $\\mu(\\{|f_n-f|>\\eps\\})\\le\\delta$．よって測度収束が従う．\\proofend",
+      "proof_or_solution_tex": "必要性は三角不等式による．十分性のため，仮定を各整数 $k\\ge1$ に対して適用し，正整数の狭義増加列 $(n_k)_{k\\ge1}$ を選び，$m,n\\ge n_k$ なら $\\mu(\\{|f_n-f_m|>2^{-k}\\})<2^{-k}$ となるようにする．$E_k=\\{|f_{n_{k+1}}-f_{n_k}|>2^{-k}\\}$ とすると，総和可能な例外集合の補題から a.e. の $x$ で十分大きい $k$ に対し $|f_{n_{k+1}}(x)-f_{n_k}(x)|\\le2^{-k}$．従って部分列は各点で Cauchy 列となり，実数の完備性により有限な極限 $f(x)$ を持つ．零集合上では0として $f$ を可測に取る．任意の $\\eps,\\delta>0$ を固定する．仮定からある整数 $N\\ge1$ が存在し，全ての整数 $m,n\\ge N$ に対して $\\mu(\\{|f_m-f_n|>\\eps/2\\})<\\delta$ とできる．固定した $n\\ge N$ と十分大きな $k$ に対しこの評価を $m=n_k$ に適用する．a.e. で $|f_n-f|>\\eps$ なら $|f_n-f_{n_k}|>\\eps/2$ が最終的に成立するから，指示関数に Fatou を使って $\\mu(\\{|f_n-f|>\\eps\\})\\le\\delta$．よって測度収束が従う．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/09.tex",
-        "blob_sha": "18aeb1d8bc962e4fd90dd17b7c53de18edcc15f3",
+        "blob_sha": "c0e9b1b9390bb3c7ea898fbcb31dc4134ebe574a",
         "first_line": 31,
         "last_line": 36
       },
@@ -3340,7 +3340,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/09.tex",
-        "blob_sha": "18aeb1d8bc962e4fd90dd17b7c53de18edcc15f3",
+        "blob_sha": "c0e9b1b9390bb3c7ea898fbcb31dc4134ebe574a",
         "first_line": 37,
         "last_line": 37
       },
@@ -3362,7 +3362,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/09.tex",
-        "blob_sha": "18aeb1d8bc962e4fd90dd17b7c53de18edcc15f3",
+        "blob_sha": "c0e9b1b9390bb3c7ea898fbcb31dc4134ebe574a",
         "first_line": 38,
         "last_line": 38
       },
@@ -3384,7 +3384,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/09.tex",
-        "blob_sha": "18aeb1d8bc962e4fd90dd17b7c53de18edcc15f3",
+        "blob_sha": "c0e9b1b9390bb3c7ea898fbcb31dc4134ebe574a",
         "first_line": 39,
         "last_line": 39
       },
@@ -3406,7 +3406,7 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/09.tex",
-        "blob_sha": "18aeb1d8bc962e4fd90dd17b7c53de18edcc15f3",
+        "blob_sha": "c0e9b1b9390bb3c7ea898fbcb31dc4134ebe574a",
         "first_line": 40,
         "last_line": 40
       },
@@ -6549,7 +6549,7 @@
   "proof_quantifier_revision": {
     "date": "2026-12-15",
     "base_commit": "fa2055afb760f126517608699dfeec1965b5b586",
-    "scope": "第10回の epsilon を含む証明11項目の局所記号・量化明示。全263知識項目から抽出した epsilon 使用証明23項目のうち残り12項目、その他の記号の網羅点検は未完。",
+    "scope": "全263知識項目から抽出した epsilon 使用証明23項目のうち第3・4・5・9・10回の19項目を改訂。残り4項目、その他の記号の網羅点検は未完。",
     "edited_ids": [
       "ANA2-P-10.5",
       "ANA2-P-10.6",
@@ -6561,7 +6561,15 @@
       "ANA2-L-10.24",
       "ANA2-T-10.25",
       "ANA2-T-10.29",
-      "ANA2-T-10.30"
+      "ANA2-T-10.30",
+      "ANA2-P-3.2",
+      "ANA2-L-4.4",
+      "ANA2-P-5.3",
+      "ANA2-T-5.4",
+      "ANA2-C-5.10",
+      "ANA2-P-9.3",
+      "ANA2-P-9.7",
+      "ANA2-T-9.11"
     ],
     "source_files": [
       {
@@ -6571,6 +6579,22 @@
       {
         "path": "lectures/ANA2/preview/10-supplement.tex",
         "blob_sha": "08de9b65165353751c300461b33235458d7a9aea"
+      },
+      {
+        "path": "lectures/ANA2/preview/03.tex",
+        "blob_sha": "51a827c9d2541f047db3d88cf6cd69ff46d23da4"
+      },
+      {
+        "path": "lectures/ANA2/preview/04.tex",
+        "blob_sha": "6b388634e9abd6a9cfd3099c7dee94e384011c61"
+      },
+      {
+        "path": "lectures/ANA2/preview/05.tex",
+        "blob_sha": "fed21101f4b5d921e627ecb8cf0bfb02e5744cd0"
+      },
+      {
+        "path": "lectures/ANA2/preview/09.tex",
+        "blob_sha": "c0e9b1b9390bb3c7ea898fbcb31dc4134ebe574a"
       }
     ],
     "statement_change": false,

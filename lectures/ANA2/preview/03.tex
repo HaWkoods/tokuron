@@ -6,7 +6,7 @@
  m^*(A)=\inf\left\{\sum_{n=1}^\infty w(E_n): E_n\in\mathcal E,\ A\subset\bigcup_nE_n\right\}
 \]
 （候補がなければ $\infty$）は外測度である．また $m^*(E)\le w(E)$ ($E\in\mathcal E$)．
-\proofhead 空集合と単調性は定義から従う．$\sum_km^*(A_k)=\infty$ の場合は劣加法性は自明．有限なら各 $A_k$ を被覆する $E_{kn}$ を $\sum_n w(E_{kn})<m^*(A_k)+\eps 2^{-k}$ となるように選ぶ．二重列を一列に並べて和集合を被覆し，第2回の非負級数の交換を用いれば $m^*(\bigcup A_k)\le\sum_km^*(A_k)+\eps$．$\eps\downarrow0$ とする．最後は $E$ と空集合で被覆する．\proofend
+\proofhead 空集合と単調性は定義から従う．可算劣加法性を示すため，任意の部分集合列 $(A_k)_{k\ge1}$（$A_k\subset X$）を固定する．$\sum_km^*(A_k)=\infty$ の場合は劣加法性は自明．有限なら任意の $\eps>0$ を固定し，各 $A_k$ を被覆する列 $(E_{kn})_{n\ge1}$（$E_{kn}\in\mathcal E$）を $\sum_n w(E_{kn})<m^*(A_k)+\eps 2^{-k}$ となるように選ぶ．二重列を一列に並べて和集合を被覆し，第2回の非負級数の交換を用いれば $m^*(\bigcup A_k)\le\sum_km^*(A_k)+\eps$．$\eps\downarrow0$ とする．最後は $E$ と空集合で被覆する．\proofend
 \st{定義}{Carathéodory可測性} 集合 $X$ 上の外測度を $m^*$ とする．集合 $A\subset X$ が全ての $T\subset X$ に対し
 \[
  m^*(T)=m^*(T\cap A)+m^*(T\setminus A)
