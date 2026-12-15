@@ -33,6 +33,10 @@
 
 - [非線型積分汎関数の表現論（SPECIAL-001・第2稿精査増補確認版・A4・34頁・全15回）](docs/pdf-special/Nonlinear_integral_functionals-rev2.pdf) — [旧版](docs/pdf-special/Nonlinear_integral_functionals.pdf) — [原稿](lectures/SPECIAL-001/main.tex) — [精査記録](verification/drafts/SPECIAL-001-rev2/review.md) — [知識台帳](registry/knowledge/SPECIAL-001.json)。旧98項目の番号を維持し、63項目増補（全161項目・演習35問）。全項目の形式検証・独立査読・意味依存監査は未完。正式完成版ではない。
 
+## 科目別校正・指摘コメント
+
+公開サイトの各科目の「指摘・訂正コメント」から、PDFの頁・引用・知識番号・分類・指摘内容・対応状態を記録できる。PDFの版はURLと取得時のSHA-256で識別する（取得できない場合は未確認と表示）。コメントは科目ごとにブラウザ内に保存し、JSONの書き出し・読み込みで受け渡す。自動でGitHubへ送信・公開されるものではない。PDF選択機能は外部の固定版PDF.jsを利用し、読み込み不可時には標準PDFビューアと手入力に切り替える。未公開科目にも構成等の指摘を記録できる。
+
 ## 原稿のビルド
 
 `bash scripts/build-pdf.sh COURSE_ID` で pLaTeX → dvipdfmx により `build/COURSE_ID.pdf` を生成する。
