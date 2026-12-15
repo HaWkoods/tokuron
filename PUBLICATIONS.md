@@ -2,13 +2,52 @@
 
 公開・確認版の版情報と原稿・検証記録の対応。制作規約は[AGENTS.md](AGENTS.md)。
 
-## 特別講義
+## 2026年12月15日　記号・証明改訂確認版
+
+[原稿の固定版](https://github.com/HaWkoods/tokuron/commit/3b6894f3fcf11f39e76a5e87c1869a2482c907e5) に基づく確認版。[改訂箇所](verification/clarity-20261215/changes.md) と [組版記録](https://github.com/HaWkoods/tokuron/actions/runs/49538806537) を参照。全科目ともA4・全15回。形式検証、独立査読、全項目の精査は未完了。30頁未満の科目は分量についても要再点検。
+
+| 科目・PDF | ID | 頁 | TeX | 知識台帳 | 旧確認版 |
+| --- | --- | ---: | --- | --- | --- |
+| [微分積分学Ⅰ](docs/pdf-clarity/CAL1.pdf) | CAL1 | 30 | [原稿](lectures/CAL1/preview.tex) | [台帳](registry/preview/CAL1.json) | [前版](docs/pdf-revised/CAL1.pdf) |
+| [線形代数学Ⅰ](docs/pdf-clarity/LIN1.pdf) | LIN1 | 30 | [原稿](lectures/LIN1/preview.tex) | [台帳](registry/preview/LIN1.json) | [前版](docs/pdf-revised/LIN1.pdf) |
+| [集合と論理](docs/pdf-clarity/SET.pdf) | SET | 25 | [原稿](lectures/SET/preview.tex) | [台帳](registry/preview/SET.json) | [前版](docs/pdf-revised/SET.pdf) |
+| [微分積分学Ⅱ](docs/pdf-clarity/CAL2.pdf) | CAL2 | 35 | [原稿](lectures/CAL2/preview/main.tex) | [台帳](registry/knowledge/CAL2.json) | [前版](docs/pdf-revised/CAL2.pdf) |
+| [線形代数学Ⅱ](docs/pdf-clarity/LIN2.pdf) | LIN2 | 35 | [原稿](lectures/LIN2/preview/main.tex) | [台帳](registry/knowledge/LIN2.json) | [前版](docs/pdf-revised/LIN2.pdf) |
+| [位相空間論](docs/pdf-clarity/TOP.pdf) | TOP | 38 | [原稿](lectures/TOP/preview/main.tex) | [台帳](registry/knowledge/TOP.json) | [前版](docs/pdf-revised/TOP.pdf) |
+| [群論](docs/pdf-clarity/GRP.pdf) | GRP | 26 | [原稿](lectures/GRP/preview/main.tex) | [台帳](registry/knowledge/GRP.json) | [前版](docs/pdf-revised/GRP.pdf) |
+| [解析学Ⅰ](docs/pdf-clarity/ANA1.pdf) | ANA1 | 33 | [原稿](lectures/ANA1/main.tex) | [台帳](registry/preview/ANA1.json) | [前版](docs/pdf-revised/ANA1.pdf) |
+| [曲線と曲面](docs/pdf-clarity/CUR.pdf) | CUR | 36 | [原稿](lectures/CUR/main.tex) | [台帳](registry/knowledge/CUR.json) | [前版](docs/pdf-revised/CUR.pdf) |
+| [常微分方程式論Ⅰ](docs/pdf-clarity/ODE1.pdf) | ODE1 | 32 | [原稿](lectures/ODE1/main.tex) | [台帳](registry/knowledge/ODE1.json) | [前版](docs/pdf-revised/ODE1.pdf) |
+| [確率論Ⅰ](docs/pdf-clarity/PRO1.pdf) | PRO1 | 36 | [原稿](lectures/PRO1/main.tex) | [台帳](registry/knowledge/PRO1.json) | [前版](docs/pdf-revised/PRO1.pdf) |
+| [環論](docs/pdf-clarity/RING.pdf) | RING | 36 | [原稿](lectures/RING/preview/main.tex) | [台帳](registry/knowledge/RING.json) | [前版](docs/pdf-revised/RING.pdf) |
+| [解析学Ⅱ](docs/pdf-clarity/ANA2.pdf) | ANA2 | 42 | [原稿](lectures/ANA2/preview/main.tex) | [台帳](registry/knowledge/ANA2.json) | [前版](docs/pdf-revised/ANA2.pdf) |
+| [複素解析学Ⅰ](docs/pdf-clarity/CX1.pdf) | CX1 | 38 | [原稿](lectures/CX1/main.tex) | [台帳](registry/knowledge/CX1.json) | [前版](docs/pdf-revised/CX1.pdf) |
+| [多様体論Ⅰ](docs/pdf-clarity/MAN1.pdf) | MAN1 | 33 | [原稿](lectures/MAN1/main.tex) | [台帳](registry/knowledge/MAN1.json) | [前版](docs/pdf-revised/MAN1.pdf) |
+| [常微分方程式論Ⅱ](docs/pdf-clarity/ODE2.pdf) | ODE2 | 35 | [原稿](lectures/ODE2/main.tex) | [台帳](registry/knowledge/ODE2.json) | [前版](docs/pdf-revised/ODE2.pdf) |
+| [数理統計学Ⅰ](docs/pdf-clarity/STAT1.pdf) | STAT1 | 31 | [原稿](lectures/STAT1/main.tex) | [台帳](registry/knowledge/STAT1.json) | [前版](docs/pdf-revised/STAT1.pdf) |
+| [体論・Galois理論](docs/pdf-clarity/GAL.pdf) | GAL | 34 | [原稿](lectures/GAL/main.tex) | [台帳](registry/knowledge/GAL.json) | [前版](docs/pdf-revised/GAL.pdf) |
+| [整数論Ⅰ](docs/pdf-clarity/NT.pdf) | NT | 32 | [原稿](lectures/NT/main.tex) | [台帳](registry/knowledge/NT.json) | [前版](docs/pdf-revised/NT.pdf) |
+| [関数解析学Ⅰ](docs/pdf-clarity/FA1.pdf) | FA1 | 35 | [原稿](lectures/FA1/main.tex) | [台帳](registry/knowledge/FA1.json) | [前版](docs/pdf-revised/FA1.pdf) |
+| [複素解析学Ⅱ](docs/pdf-clarity/CX2.pdf) | CX2 | 32 | [原稿](lectures/CX2/main.tex) | [台帳](registry/knowledge/CX2.json) | [前版](docs/pdf-revised/CX2.pdf) |
+| [多様体論Ⅱ](docs/pdf-clarity/MAN2.pdf) | MAN2 | 32 | [原稿](lectures/MAN2/main.tex) | [台帳](registry/knowledge/MAN2.json) | [前版](docs/pdf-revised/MAN2.pdf) |
+| [代数的位相幾何学Ⅰ](docs/pdf-clarity/AT1.pdf) | AT1 | 37 | [原稿](lectures/AT1/main.tex) | [台帳](registry/knowledge/AT1.json) | [前版](docs/pdf-revised/AT1.pdf) |
+| [偏微分方程式論Ⅰ](docs/pdf-clarity/PDE1.pdf) | PDE1 | 32 | [原稿](lectures/PDE1/main.tex) | [台帳](registry/knowledge/PDE1.json) | [前版](docs/pdf-revised/PDE1.pdf) |
+| [確率論Ⅱ](docs/pdf-clarity/PRO2.pdf) | PRO2 | 35 | [原稿](lectures/PRO2/main.tex) | [台帳](registry/knowledge/PRO2.json) | [前版](docs/pdf-revised/PRO2.pdf) |
+| [数値解析学](docs/pdf-clarity/NUM.pdf) | NUM | 37 | [原稿](lectures/NUM/main.tex) | [台帳](registry/knowledge/NUM.json) | [前版](docs/pdf-revised/NUM.pdf) |
+| [数理論理学](docs/pdf-clarity/LOG.pdf) | LOG | 35 | [原稿](lectures/LOG/main.tex) | [台帳](registry/knowledge/LOG.json) | [前版](docs/pdf-revised/LOG.pdf) |
+| [可換環論](docs/pdf-clarity/COMM.pdf) | COMM | 39 | [原稿](lectures/COMM/main.tex) | [台帳](registry/knowledge/COMM.json) | [前版](docs/pdf-revised/COMM.pdf) |
+| [圏論Ⅰ](docs/pdf-clarity/CAT1.pdf) | CAT1 | 36 | [原稿](lectures/CAT1/main.tex) | [台帳](registry/knowledge/CAT1.json) | [前版](docs/pdf-revised/CAT1.pdf) |
+| [非線型積分汎関数の表現論](docs/pdf-clarity/SPECIAL-001.pdf) | SPECIAL-001 | 34 | [原稿](lectures/SPECIAL-001/main.tex) | [台帳](registry/knowledge/SPECIAL-001.json) | [前版](docs/pdf-special/Nonlinear_integral_functionals-rev2.pdf) |
+
+## 過去の公開記録
+
+### 特別講義
 
 通常の学期別カリキュラムとは独立した講義レジュメ。通常科目の科目数・講義数・先修関係には算入しない。確認版は正式完成版と区別する。
 
 - [非線型積分汎関数の表現論（SPECIAL-001・第2稿精査増補確認版・A4・34頁・全15回）](docs/pdf-special/Nonlinear_integral_functionals-rev2.pdf) — [旧版](docs/pdf-special/Nonlinear_integral_functionals.pdf) — [原稿](lectures/SPECIAL-001/main.tex) — [精査記録](verification/drafts/SPECIAL-001-rev2/review.md) — [知識台帳](registry/knowledge/SPECIAL-001.json)。旧98項目の番号を維持し、63項目増補（全161項目・演習35問）。全項目の形式検証・独立査読・意味依存監査は未完。正式完成版ではない。
 
-## 公開レジュメ
+### 公開レジュメ
 
 2026-12-14 記号明示一次改訂の確認版17科目。正式版は保持し、旧確認版は直前の固定コミット d16fe428007c7afb249a533a02277726b171281c で参照可能。全対象の独立数学査読・Lean再検証・意味依存監査は未完。集合と論理・群論は標準分量未達。
 
