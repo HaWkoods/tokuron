@@ -49,7 +49,7 @@ $n\to\infty$ とすれば $\rho(X\setminus P)=0$．すなわち $\rho\perp\mu$�
 \proofhead 第11回の密度合成公式から積は $\rho$ の $\mu$ に関する密度である．$d\rho/d\nu$ の代表を $\nu$ 零集合上で変更しても積は $\mu$-a.e. 変わらない．実際その零集合上で $d\nu/d\mu=0$ が $\mu$-a.e. 成立する．\proofend
 \st{例題}{$\sigma$ 有限性を欠くRN} $[0,1]$ の Borel 集合上の数え上げ測度 $c$ を考える．$c$ の零集合は空集合のみなので $\lambda_B\ll c$．もし $\lambda_B=f c$ なら一点集合の値から全ての $x$ で $f(x)=0$ となり，$\lambda_B([0,1])=1$ に反する．
 \st{命題}{有限測度に対する一様な絶対連続性} 可測空間 $(X,\A)$ 上の測度 $\mu,\nu$ が有限正測度のとき，$\nu\ll\mu$ と次の条件は同値である：任意の $\eps>0$ に対して $\delta>0$ が存在し，任意の $A\in\A$ について $\mu(A)<\delta$ なら $\nu(A)<\eps$．
-\proofhead $\nu\ll\mu$ なら RN定理により $\nu=f\mu$，$\int f=\nu(X)<\infty$．第10回の積分の絶対連続性を適用する．逆に $\mu(A)=0$ なら任意の $\eps>0$ について $\nu(A)<\eps$ となる．従って $\nu(A)=0$．\proofend
+\proofhead $\nu\ll\mu$ なら RN定理により $\nu=f\mu$，$\int f=\nu(X)<\infty$．第10回の積分の絶対連続性を適用する．逆に条件を仮定し，任意の $A\in\A$ で $\mu(A)=0$ とする．このとき任意の $\eps>0$ について $\nu(A)<\eps$ となる．従って $\nu(A)=0$．\proofend
 \st{例題}{密度を介した測度の比較} $\mu=\lambda_B$，$\nu=e^{-x}\ind_{(0,\infty)}\mu$，$\rho=e^{-2x}\ind_{(0,\infty)}\mu$ とする．$\rho\ll\nu$ であり $d\rho/d\nu=e^{-x}$ ($x>0$) と取れる．$x\le0$ における値は $\nu$ に関して零集合上の変更なので一意に定まらない．$d\nu/d\mu$ はその部分で0であり，連鎖律により $d\rho/d\mu=e^{-2x}\ind_{(0,\infty)}$ となる．$\nu$ と $\mu$ は相互絶対連続ではないが，$\rho$ と $\nu$ は相互絶対連続である．
 \st{系}{有限正測度の共通支配測度} 可測空間 $(X,\A)$ において，有限正測度 $\mu,\nu$ に対し $\xi=\mu+\nu$ とおくと $\mu,\nu\ll\xi$．$p=d\mu/d\xi$，$q=d\nu/d\xi$ とすれば $p+q=1\ae$（$\xi$ に関して），$0\le p,q\le1\ae$．
 \proofhead $\xi(A)=0$ なら両測度とも0．RN定理と密度の加法性から $(p+q)\xi=\mu+\nu=1\xi$，一意性によって等式が従う．非負性から範囲の評価を得る．この操作は別々の測度を単一の測度に対する関数として比較する方法を与える．\proofend
