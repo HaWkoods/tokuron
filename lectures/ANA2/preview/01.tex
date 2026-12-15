@@ -2,7 +2,7 @@
 区間の長さを任意の集合に拡張したい．しかし，後に示すように平行移動不変性と可算加法性を保ったまま全ての部分集合に長さを与えることはできない．そこでまず測定の対象となる集合族を指定する．以下 $\N=\{1,2,\dots\}$ とし，$\Pp(X)$ は $X$ の冪集合，補集合は全体集合 $X$ に関するものとする．
 \st{定義}{集合代数と可測空間} 集合 $X$ 上の集合族 $\A\subset\Pp(X)$ が $X$ を含み，補集合および有限和集合について閉じているとき集合代数という．さらに可算和集合について閉じているとき $\sigma$ 代数といい，$(X,\A)$ を可測空間という．$A\in\A$ を可測集合という．
 \st{命題}{集合演算} 集合 $X$ 上の $\sigma$ 代数 $\A$ は可算共通部分，差集合，対称差について閉じている．
-\proofhead $\bigcap A_n=(\bigcup A_n^c)^c$，$A\setminus B=A\cap B^c$，$A\triangle B=(A\setminus B)\cup(B\setminus A)$ による．\proofend
+\proofhead 任意の $A,B\in\A$ と，任意の列 $(A_n)_{n\ge1}$（各 $A_n\in\A$）を固定する．$\bigcap A_n=(\bigcup A_n^c)^c$，$A\setminus B=A\cap B^c$，$A\triangle B=(A\setminus B)\cup(B\setminus A)$ による．\proofend
 \st{例題}{有限・余有限代数} 無限集合 $X$ 上の有限集合とその補集合全体は集合代数である．$X=\N$ では $\bigcup_n\{2n\}$ は有限でも余有限でもないから $\sigma$ 代数ではない．一方，可算集合または余可算集合全体は $\sigma$ 代数をなす．実際，可算集合の可算和は可算であり，和集合に余可算集合が一つでも含まれればその補集合は可算である．
 \st{定義}{生成} 集合 $X$ 上の集合族 $\mathcal E\subset\Pp(X)$ を含む最小の $\sigma$ 代数を $\sigma(\mathcal E)$ と書く．
 \st{命題}{生成代数の存在と比較} 集合 $X$ 上の集合族 $\mathcal E,\mathcal F\subset\Pp(X)$ に対し，$\sigma(\mathcal E)$ は $\mathcal E$ を含む全ての $\sigma$ 代数の共通部分である．特に $\mathcal E\subset\sigma(\mathcal F)$ ならば $\sigma(\mathcal E)\subset\sigma(\mathcal F)$．
@@ -14,7 +14,7 @@
 \st{補題}{差集合と単調和} Dynkin 系 $\D$ において $A\subset B$，$A,B\in\D$ なら $B\setminus A\in\D$．また $\D$ の元からなる増大列の和集合は $\D$ に属する．Dynkin 系が $\pi$ 系でもあれば $\sigma$ 代数となる．
 \proofhead $B\setminus A=(B^c\cup A)^c$ で右辺の和は互いに素である．増大列は $A_1,A_2\setminus A_1,\dots$ に分割する．有限交叉閉性を仮定すると任意の列 $A_n$ を $B_n=A_n\setminus\bigcup_{k<n}A_k$ によって互いに素な列にできる．各 $B_n\in\D$ なので和も属する．\proofend
 \st{定理}{$\pi$--$\lambda$ 定理} 集合 $X$ 上の集合族 $\mathcal E$ を $\pi$ 系とする．$\mathcal E$ を含む任意の Dynkin 系は $\sigma(\mathcal E)$ を含む．
-\proofhead $\mathcal E$ を含む最小 Dynkin 系 $\D_0$ を共通部分で構成する．$A\in\D_0$ に対し
+\proofhead $\mathcal E$ を含む最小 Dynkin 系 $\D_0$ を共通部分で構成する．任意の $A\in\D_0$ に対し
 \[
 \D_A=\{B\in\D_0:A\cap B\in\D_0\}
 \]

@@ -8,7 +8,7 @@
 \statement{定理}{（正規部分群と商群）} 有限Galois拡大 $L/K$ のGalois群 $G=\Gal(L/K)$ の部分群 $H$ に対して $E=L^H$ とすると $E/K$ がGaloisであることと $H\trianglelefteq G$ は同値である．このとき制限写像によって
 \[G/H\simeq \Gal(E/K)\]
 が成り立つ．
-\proofhead $\sigma\in G$ に対し $\sigma(L^H)=L^{\sigma H\sigma^{-1}}$ である．実際 $x\in L$ を $H$ の元が全て固定することと，$\sigma x$ を $\sigma H\sigma^{-1}$ が固定することは同値である．任意の $E/K$ の埋め込みは $L$ の $K$ 埋め込みに延長され，$L/K$ の正規性によりその像は $L$ である．従って $E/K$ の正規性は全ての $\sigma\in G$ に対する $\sigma(E)=E$ と同値である．対応の単射性を用いればこれは $H$ の正規性と同値である．$E/K$ は既に分離的である．正規の場合，制限写像 $G\to\Gal(E/K),\ \sigma\mapsto\sigma|_E$ は群準同型で，延長定理から全射，核は $H$ である．群論の準同型定理により結論を得る．\proofend
+\proofhead 任意の $\sigma\in G$ に対し $\sigma(L^H)=L^{\sigma H\sigma^{-1}}$ である．鍵は各 $h\in H$，$x\in L$ に対する $(\sigma h\sigma^{-1})(\sigma x)=\sigma(hx)$ と $\sigma$ の全単射性である．実際 $x\in L$ を $H$ の元が全て固定することと，$\sigma x$ を $\sigma H\sigma^{-1}$ が固定することは同値である．任意の $E/K$ の埋め込みは $L$ の $K$ 埋め込みに延長され，$L/K$ の正規性によりその像は $L$ である．従って $E/K$ の正規性は全ての $\sigma\in G$ に対する $\sigma(E)=E$ と同値である．対応の単射性を用いればこれは $H$ の正規性と同値である．$E/K$ は既に分離的である．正規の場合，制限写像 $G\to\Gal(E/K),\ \sigma\mapsto\sigma|_E$ は群準同型で，延長定理から全射，核は $H$ である．群論の準同型定理により結論を得る．\proofend
 \statement{命題}{（交わりと合成）} 有限Galois拡大 $L/K$ の中間体 $E_1,E_2$ に対応する部分群を $H_i=G_{E_i}=\Gal(L/E_i)$ ($i=1,2$) とすると
 \[G_{E_1E_2}=H_1\cap H_2,\qquad G_{E_1\cap E_2}=\langle H_1,H_2\rangle.\]
 \proofhead 合成体を固定することは両体を固定することと同値である．また $H_1,H_2$ の両方で固定される元はそれらが生成する群で固定されるので $L^{\langle H_1,H_2\rangle}=L^{H_1}\cap L^{H_2}$．対応を用いれば結論となる．\proofend

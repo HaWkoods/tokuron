@@ -17,7 +17,7 @@
 \statement{命題}{（$T^*T$ のノルム）} $T^*T$ は正作用素であり $\norm{T^*T}=\norm T^2$ である．
 \proofhead 随伴の合成則から自己随伴であり，$\ip{x}{T^*Tx}=\norm{Tx}^2\ge0$ となる．$\norm{Tx}^2\le\norm x\norm{T^*Tx}\le\norm{T^*T}\norm x^2$ から $\norm T^2\le\norm{T^*T}$ である．逆は合成のノルム評価と $\norm{T^*}=\norm T$ から従う．\proofend
 \statement{例題}{（シフト作用素）} $\ell^2$ 上で $S(x_1,x_2,\ldots)=(0,x_1,x_2,\ldots)$ とすれば $\norm S=1$ であり，内積の級数表示から $S^*(y_1,y_2,\ldots)=(y_2,y_3,\ldots)$ となる．$S^*S=I$ だが $SS^*x=x-x_1e_1$ である．等長作用素は全射とは限らず，片側逆が存在しても両側逆とは限らない．
-\statement{例題}{（積分作用素の随伴）} $K\in L^2([0,1]^2)$ とし $(Tf)(s)=\int K(s,t)f(t)\dd t$ とする．積可測な代表を取る（Lebesgue測度の完備化ならBorel代表に取り直す）．Tonelliにより $K(s,\cdot)\in L^2$ a.e. であるから，Hölderによってほとんど全ての $s$ で積分が定義される．例外集合で零と置けば可測であり，\[|Tf(s)|^2\le\norm f_2^2\int_0^1|K(s,t)|^2\dd t\] を積分して $\norm{Tf}_2\le\norm K_2\norm f_2$ を得る．$f,g\in L^2$ について $\overline{g(s)}K(s,t)f(t)$ は積空間上で可積分である．実際Cauchy--SchwarzとTonelliにより絶対積分は $\norm K_2\norm g_2\norm f_2$ 以下である．従ってFubiniから
+\statement{例題}{（積分作用素の随伴）} $K\in L^2([0,1]^2)$ とし $(Tf)(s)=\int K(s,t)f(t)\dd t$ とする．積可測な代表を取る（Lebesgue測度の完備化ならBorel代表に取り直す）．Tonelliにより $K(s,\cdot)\in L^2$ a.e. であるから，Hölderによってほとんど全ての $s$ で積分が定義される．例外集合で零と置けば可測であり，\[|Tf(s)|^2\le\norm f_2^2\int_0^1|K(s,t)|^2\dd t\] を積分して $\norm{Tf}_2\le\norm K_2\norm f_2$ を得る．任意の $f,g\in L^2$ について $\overline{g(s)}K(s,t)f(t)$ は積空間上で可積分である．実際Cauchy--SchwarzとTonelliにより絶対積分は $\norm K_2\norm g_2\norm f_2$ 以下である．従ってFubiniから
 \[(T^*g)(t)=\int_0^1\overline{K(s,t)}g(s)\dd s\]
 を得る．$K(s,t)=\overline{K(t,s)}$ a.e. なら $T$ は自己随伴である．
 \statement{命題}{（直交射影の作用素的特徴づけ）} $P\in\mathcal B(H,H)$ が閉部分空間への直交射影であることと $P^2=P,P^*=P$ であることは同値である．

@@ -11,7 +11,7 @@
 
 一意性について，条件を満たす作用素 $D$ は局所的である．$\omega$ が $p$ の近傍で零なら，その近傍に台をもち $p$ の近傍で1の隆起関数 $\rho$ を取ると $\rho\omega=0$．従って $D(\rho\omega)=\dd\rho\wedge\omega+\rho D\omega=0$ より $D\omega(p)=0$ である．局所座標関数・係数を隆起関数で大域化して $p$ の近傍で一致させると，積の公式と $D^2=0$ から強制的に上の公式となる．\proofend
 \statement{系}{（外微分の自然性）}滑らかな多様体間の任意の滑らかな写像 $F:M\to N$ と $\omega\in\Omega^k(N)$ ($k\ge0$) について $\dd F^*\omega=F^*\dd\omega$ が成り立つ．
-\proofhead 存在証明で示した計算は座標間の微分同相に限らず，任意の滑らかな座標表示に成立する．\proofend
+\proofhead 局所的に $\omega$ の一項を $a\,dy^{i_1}\wedge\cdots\wedge dy^{i_k}$ と書く．引き戻した後に外微分すると，$d^2=0$ より $d(a\circ F)\wedge d(y^{i_1}\circ F)\wedge\cdots\wedge d(y^{i_k}\circ F)$ となる．連鎖律からこれは先に外微分した項の引き戻しに等しい．各項を足せばよい．\proofend
 \statement{例題}{（平面の外微分）}$\omega=P\dd x+Q\dd y$ に対して $\dd\omega=(Q_x-P_y)\dd x\wedge\dd y$ である．$P=x^2y,Q=xy^2$ なら $\dd\omega=(y^2-x^2)\dd x\wedge\dd y$ となる．
 \statement{例題}{（三次元での回転と発散）}$\alpha=P\dd x+Q\dd y+R\dd z$ に対し
 \[\dd\alpha=(R_y-Q_z)\dd y\wedge\dd z+(P_z-R_x)\dd z\wedge\dd x+(Q_x-P_y)\dd x\wedge\dd y.\]

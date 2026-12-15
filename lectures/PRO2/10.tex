@@ -24,13 +24,13 @@
 測度の上からの連続性により $\Pp(\bigcap_{n\ge m}A_n^c)=0$．$m$ に関する可算和を取ると，$\limsup A_n$ の補集合の確率が0となる．\proofend
 \statement{例題}{（独立性がない場合）}全ての $A_n$ を一つの事象 $A$（$0<\Pp(A)<1$）に等しく取れば，確率の和は発散するが $\limsup A_n=A$ なのでその確率は1でない．
 \statement{系}{（概収束の判定）}全ての $\varepsilon>0$ について $\sum_n\Pp(|X_n-X|>\varepsilon)<\infty$ なら $X_n\to X$ a.s.．
-\proofhead $\varepsilon=1/k$ ごとに第1補題を適用する．その例外零集合の可算和を除けば，各 $k$ で誤差が $1/k$ を超えるのは有限回だけである．\proofend
+\proofhead 各正整数 $k$ に対し $A_{n,k}=\{|X_n-X|>1/k\}$ とおく．仮定から $\sum_n\Pp(A_{n,k})<\infty$ なので，第1補題により $N_k=\limsup_n A_{n,k}$ は零集合である．$\bigcup_{k\ge1}N_k$ の外の任意の $\omega$ と任意の $\varepsilon>0$ に対し，$1/k<\varepsilon$ となる $k$ を取る．$\omega\notin N_k$ より，ある $n_0$ 以降の全ての $n$ で $|X_n(\omega)-X(\omega)|\le1/k<\varepsilon$ となる．\proofend
 \statement{命題}{（尾確率と一次モーメント）}非負確率変数 $Z$ に対し
 \[
  \sum_{n=1}^{\infty}\Pp(Z>n)\le \E Z
  \le 1+\sum_{n=1}^{\infty}\Pp(Z>n).
 \]
-\proofhead 第3回の尾積分公式 $\E Z=\int_0^\infty\Pp(Z>t)\,dt$ と，単調非増加関数の各単位区間上の積分の上下評価による．無限値の場合も成立する．\proofend
+\proofhead 任意の正整数 $n$ に対し $n-1\le t\le n$ で $\Pp(Z>n)\le\Pp(Z>t)\le\Pp(Z>n-1)$．各区間で積分し，$n=1$ から順に足し合わせて極限を取ると，中央は第3回の尾積分公式により $\E Z$ である．右辺の初項は $\Pp(Z>0)\le1$ であり，残りは左辺と一致する．非負項なので無限値の場合もよい．\proofend
 \statement{命題}{（独立同分布列の最大値）}独立同分布（以下i.i.d.）な実数値確率変数列 $(X_n)$ と $a>0$ に対して，$\E|X_1|<\infty$ なら $|X_n|>an$ はa.s. 有限回しか起こらない．$\E|X_1|=\infty$ ならa.s. 無限回起こる．
 \proofhead 前命題を $Z=|X_1|/a$ に適用すれば確率の和の収束・発散が分かる．発散の場合は第4回により事象 $\{|X_n|>an\}$ が独立なので第2補題を適用する．\proofend
 \statement{系}{}i.i.d. 列において $\E|X_1|<\infty$ なら $X_n/n\to0$ a.s.．逆に $\E|X_1|=\infty$ なら $S_n/n$（$S_n=\sum_{k=1}^n X_k$）はa.s. 有限な値へ収束しない．

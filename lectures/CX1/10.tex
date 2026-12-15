@@ -35,12 +35,12 @@
 \]
 各 $z$ の周りに半径 $r-\rho$ の円をとって Cauchy 評価を適用した．解析学 I で扱った一般の連続微分可能関数空間では微分作用素は一様ノルムについて有界でないが，正則関数では領域を縮めることで一様な評価が得られる．
 \st{例題}{高階導関数の消失} $m\ge1$，$f\in\Hol(D(a,R))$，$f^{(m)}(z)=0$ が全点で成立するとする．$a$ での Taylor 係数は $n\ge m$ で0となる（零関数をさらに微分する）．従って $f$ はその円板上で次数 $m-1$ 以下の多項式である．
-\st{命題}{Cauchy 評価による Taylor 多項式の安定性} $f,g$ が $\overline D(a,r)$ の近傍で正則で，$\max_{|z-a|=r}|f(z)-g(z)|\le\varepsilon$ とする．Taylor 多項式を $P_N(f),P_N(g)$ とすると，$0\le\rho<r$ に対し
+\st{命題}{Cauchy 評価による Taylor 多項式の安定性} 中心 $a\in\C$，半径 $r>0$，誤差の上界 $\varepsilon\ge0$ を固定する．複素数値関数 $f,g$ が $\overline D(a,r)$ の近傍で正則で，$\max_{|z-a|=r}|f(z)-g(z)|\le\varepsilon$ とする．任意の非負整数 $N$ について $a$ を中心とする $N$ 次までの Taylor 多項式を $P_N(f),P_N(g)$ とすると，$0\le\rho<r$ に対し
 \[
  \max_{|z-a|\le\rho}|P_N(f)(z)-P_N(g)(z)|
  \le\varepsilon\frac{1-(\rho/r)^{N+1}}{1-\rho/r}.
 \]
-\proofhead 差の Taylor 係数について $|f^{(n)}(a)-g^{(n)}(a)|/n!\le\varepsilon/r^n$ を定理\ref{cauchyestimate}から得る．有限和の三角不等式と等比和の公式を使う．特に $N$ によらない上界 $\varepsilon/(1-\rho/r)$ を得る．\proofend
+\proofhead 差の Taylor 係数について $|f^{(n)}(a)-g^{(n)}(a)|/n!\le\varepsilon/r^n$ を定理\ref{cauchyestimate}から得る．各 $|z-a|\le\rho$ に対して第 $n$ 項の絶対値は $\varepsilon(\rho/r)^n$ 以下なので，和の絶対値は $\varepsilon\sum_{n=0}^N(\rho/r)^n$ 以下である．$0\le\rho/r<1$ より等比和の公式が使える．特に $N$ によらない上界 $\varepsilon/(1-\rho/r)$ を得る．\proofend
 \st{例題}{導関数と関数値の誤差の関係} $f,g$ が $D(0,2)$ で正則で，$\sup_{|z|<2}|f(z)-g(z)|\le10^{-6}$ とする．$|a|\le1$ では半径 $r<1$ の閉円板が $D(0,2)$ に含まれるから
 \[
  |f^{(k)}(a)-g^{(k)}(a)|\le k!10^{-6}/r^k.

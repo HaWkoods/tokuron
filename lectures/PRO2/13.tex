@@ -2,7 +2,7 @@
 確率収束は同じ標本空間上の誤差に関する概念であった．分布だけの収束を導入すれば，異なる標本空間上の変数を比較でき，標準化した和の極限分布を述べられる．
 \statement{定義}{（分布収束）}実数値確率変数列 $(X_n)_{n\ge1}$ と実数値確率変数 $X$（同一確率空間上である必要はない） の分布関数を $F_n,F$ とする．$F$ の全ての連続点 $x$ で $F_n(x)\to F(x)$ となるとき $X_n\xrightarrow{d}X$ と書く．確率測度については $\mu_n\Rightarrow\mu$ とも書く．
 \statement{命題}{}同じ確率空間上で $X_n\xrightarrow{\Pp}X$ なら $X_n\xrightarrow{d}X$．
-\proofhead $\delta>0$ に対して
+\proofhead $X_n,X$ の分布関数をそれぞれ $F_n,F$ とする．$F$ の任意の連続点 $x$ と任意の $\delta>0$ を固定する．事象 $|X_n-X|\le\delta$ 上では $X\le x-\delta$ なら $X_n\le x$，また $X_n\le x$ なら $X\le x+\delta$ である．この事象の補集合の確率を考慮すると
 \[
  F(x-\delta)-\Pp(|X_n-X|>\delta)
  \le F_n(x)\le F(x+\delta)+\Pp(|X_n-X|>\delta).

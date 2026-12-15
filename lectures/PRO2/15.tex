@@ -60,7 +60,7 @@ $\sigma>0$ なので $\sqrt{V_n}/\sigma\xrightarrow{\Pp}1$．第13回のSlutsky�
 \[
  \sup_{x\in\R}|F_n(x)-F(x)|\longrightarrow0.
 \]
-\proofhead $\varepsilon>0$ を固定する．両端での極限から $F(-M)<\varepsilon$，$1-F(M)<\varepsilon$ を満たす $M$ を取る．$[-M,M]$ における $F$ の一様連続性により，各区間で $F$ の増加が $\varepsilon$ 以下となる有限分割を選ぶ．全ての分割点で $F_n\to F$ だから十分大きい $n$ でその差は $\varepsilon$ 以下．単調性により各分割区間で差は $2\varepsilon$ 以下であり，両側の尾でも端点の値で同様に評価できる．\proofend
+\proofhead 任意の実数 $\varepsilon>0$ を固定する．両端での極限から $F(-M)<\varepsilon$，$1-F(M)<\varepsilon$ を満たす $M$ を取る．$[-M,M]$ における $F$ の一様連続性により，各区間で $F$ の増加が $\varepsilon$ 以下となる有限分割を選ぶ．全ての分割点で $F_n\to F$ だから十分大きい $n$ でその差は $\varepsilon$ 以下．単調性により各分割区間で差は $2\varepsilon$ 以下であり，両側の尾でも端点の値で同様に評価できる．\proofend
 \statement{系}{}中心極限定理における標準化変数の分布関数は $\Phi$ に一様収束する．従って任意に動く区間 $(a_n,b_n]$ に対してもその確率と $\Phi(b_n)-\Phi(a_n)$ の差は0へ収束する．
 \proofhead 前命題と二つの端点での差の評価から従う．この結論は一様な近似可能性を保証するが，収束速度を与えるものではない．\proofend
 \statement{例題}{（特性関数からの極限分布の同定）}$X_n$ は成功確率 $\lambda/n$ の独立Bernoulli変数 $n$ 個の和とする（$n\ge\lambda>0$）．
@@ -93,7 +93,7 @@ $\sigma>0$ なので $\sqrt{V_n}/\sigma\xrightarrow{\Pp}1$．第13回のSlutsky�
  \le\eta^2+L_n(\eta)
 \]
 だから $\limsup_n\max_jv_{n,j}\le\eta^2$．$\eta\downarrow0$ とすればよい．
-固定した $t\in\R$ について $r(u)=e^{iu}-1-iu+u^2/2$ とする．本回の二次展開の証明から $|r(u)|\le u^2$ であり $r(u)/u^2\to0$．$t=0$ の場合は自明なので $t\ne0$ とする．$\varepsilon>0$ に対し，$|u|\le|t|\eta$ で $|r(u)|\le\varepsilon u^2$ となるように $\eta>0$ を選ぶ．$\E Y_{n,j}=0$ より
+固定した $t\in\R$ について $r(u)=e^{iu}-1-iu+u^2/2$ とする．本回の二次展開の証明から $|r(u)|\le u^2$ であり $r(u)/u^2\to0$．$t=0$ の場合は自明なので $t\ne0$ とする．任意の実数 $\varepsilon>0$ に対し，$|u|\le|t|\eta$ で $|r(u)|\le\varepsilon u^2$ となるように $\eta>0$ を選ぶ．$\E Y_{n,j}=0$ より
 \[
  \varphi_{Y_{n,j}}(t)=1-\frac{t^2v_{n,j}}2+\E r(tY_{n,j}).
 \]

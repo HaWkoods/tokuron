@@ -15,8 +15,8 @@
  (e^{-A}w)'=e^{-A}(w'-aw)=e^{-A}a(u-w)\le0.
 \]
 平均値の定理から $e^{-A}w$ は単調減少であり，$A(s)=0,\ w(s)=c$ なので $w(t)\le ce^{A(t)}$．$u\le w$ と合わせて結論を得る．なお証明には $u$ の非負性そのものは不要である．\proofend
-\statement{系}{（定数係数評価）} 実数 $s<b$ と連続関数 $u:[s,b]\to\mathbb R$ について，$u$ が $u(t)\le c+L\int_s^t u(v)\,dv$ ($L,c\ge0$) を満たすなら $u(t)\le ce^{L(t-s)}$ である．特に $c=0$ かつ $u\ge0$ なら $u=0$ である．
-\proofhead 定理で $a=L$ とする．\proofend
+\statement{系}{（定数係数評価）} 実数 $s<b$ と連続関数 $u:[s,b]\to\mathbb R$ について，ある定数 $L,c\ge0$ に対して $u$ が全ての $t\in[s,b]$ で $u(t)\le c+L\int_s^t u(v)\,dv$ を満たすなら $u(t)\le ce^{L(t-s)}$ である．特に $c=0$ かつ $u\ge0$ なら $u=0$ である．
+\proofhead 前定理に定数関数 $a(v)=L$ を代入する．$\int_s^t a(v)\,dv=L(t-s)$ より所望の評価が従い，$c=0$ かつ $u\ge0$ なら $0\le u(t)\le0$ となる．\proofend
 \statement{命題}{（微分不等式）} $w:[s,b]\to\mathbb R$ が $C^1$ 級で，$w'\le aw$ を満たし，$a:[s,b]\to\mathbb R$ は連続とし，$A(t)=\int_s^t a(v)\,dv$ とする．このとき $w(t)\le w(s)e^{A(t)}$ である．
 \proofhead $(e^{-A}w)'=e^{-A}(w'-aw)\le0$ なので平均値の定理から従う．$a$ の符号はこの形では制限しない．\proofend
 \statement{命題}{（解の差の評価）} 開集合 $D\subset\mathbb R\times\mathbb R^n$ 上の連続写像 $f:D\to\mathbb R^n$ と実数 $s<b$，部分集合 $B\subset\mathbb R^n$ を考える．$f$ が状態変数について，区間 $[s,b]$ 上で共通のLipschitz定数 $L$ を持つ集合 $B$ に対し，二つの解 $y,z$ が $[s,b]$ で $B$ に値を持つとする．このとき

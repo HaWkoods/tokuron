@@ -4,7 +4,7 @@
   "course_title": "線形代数学Ⅱ",
   "semester": 2,
   "source_path": "lectures/LIN2/preview/main.tex",
-  "source_blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+  "source_blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
   "numbering": "lecture.shared_statement_counter",
   "prerequisites": [
     {
@@ -417,7 +417,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 46,
         "last_line": 48
       },
@@ -444,7 +444,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 49,
         "last_line": 49,
         "evidence_last_line": 59
@@ -453,7 +453,7 @@
       "prior_knowledge_ids": [
         "LIN1-T-10.1"
       ],
-      "proof_or_solution_tex": "$x,y\\in V$ に対し $x\\sim y$ を $x-y\\in U$ によって定める．$U$ は零元を含み，加法と加法逆元に閉じているので，これは同値関係である．$x,x',y,y'\\in V$，$a\\in\\F$ に対し $x-x',y-y'\\in U$ なら\n\\[\n(x+y)-(x'+y')=(x-x')+(y-y')\\in U,\\qquad ax-ax'=a(x-x')\\in U.\n\\]\n従って和とスカラー倍の定義は代表元によらない．結合律・交換律・分配律などは代表元について成立する等式を商へ移せば従う．零元は $0+U=U$，$x+U$ の加法逆元は $-x+U$ であるから，商は線形空間である．\n商写像 $q:x\\mapsto x+U$ は演算の定義により線形であり，任意の類が代表元をもつので全射である．$q(x)=U$ と $x\\in U$ は同値だから $\\ker q=U$．$V$ の基底を $(v_i)$ とすれば，任意の $q(x)$ は $x=\\sum_i a_iv_i$ に対して $\\sum_i a_iq(v_i)$ と書けるので $V/U$ は有限次元である．次元定理（線形代数学 I 定理10.1）を $q$ に適用すれば\n\\[\n\\dim V=\\dim\\ker q+\\dim\\im q=\\dim U+\\dim V/U\n\\]\nを得る．",
+      "proof_or_solution_tex": "任意の $x,y\\in V$ に対し $x\\sim y$ を $x-y\\in U$ によって定める．$U$ は零元を含み，加法と加法逆元に閉じているので，これは同値関係である．$x,x',y,y'\\in V$，$a\\in\\F$ に対し $x-x',y-y'\\in U$ なら\n\\[\n(x+y)-(x'+y')=(x-x')+(y-y')\\in U,\\qquad ax-ax'=a(x-x')\\in U.\n\\]\n従って和とスカラー倍の定義は代表元によらない．結合律・交換律・分配律などは代表元について成立する等式を商へ移せば従う．零元は $0+U=U$，$x+U$ の加法逆元は $-x+U$ であるから，商は線形空間である．\n商写像 $q:x\\mapsto x+U$ は演算の定義により線形であり，任意の類が代表元をもつので全射である．$q(x)=U$ と $x\\in U$ は同値だから $\\ker q=U$．$V$ の基底を $(v_i)$ とすれば，任意の $q(x)$ は $x=\\sum_i a_iv_i$ に対して $\\sum_i a_iq(v_i)$ と書けるので $V/U$ は有限次元である．次元定理（線形代数学 I 定理10.1）を $q$ に適用すれば\n\\[\n\\dim V=\\dim\\ker q+\\dim\\im q=\\dim U+\\dim V/U\n\\]\nを得る．",
       "explicit_refs": []
     },
     {
@@ -473,7 +473,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 60,
         "last_line": 60,
         "evidence_last_line": 71
@@ -482,7 +482,7 @@
       "prior_knowledge_ids": [
         "SET-T-9.6"
       ],
-      "proof_or_solution_tex": "$T=\\bar Tq$ なら $u\\in U$ に対して $q(u)=0$ であり，$T(u)=\\bar T(0)=0$ となる．従って $U\\subset\\ker T$ は必要である．\n逆に $U\\subset\\ker T$ とする．$x,y\\in V$ に対し $x+U=y+U$ なら $x-y\\in U$ なので $T(x)-T(y)=T(x-y)=0$．従って集合と論理 定理9.6 により\n\\[\n\\bar T:V/U\\longrightarrow W,\\qquad \\bar T(x+U)=T(x)\n\\]\nが代表元によらず定まり，$T=\\bar Tq$ を満たす．また\n\\[\n\\bar T(a(x+U)+b(y+U))=T(ax+by)=a\\bar T(x+U)+b\\bar T(y+U)\n\\]\nであるから線形である．$q$ は全射なので，分解式は $\\bar T$ の全ての値を指定しており一意性も従う．\nこの結果は，$U$ の方向の差を無視しても $T$ の値が変わらないとき，$T$ を商空間上の写像として扱えることを述べている．",
+      "proof_or_solution_tex": "$T=\\bar Tq$ なら $u\\in U$ に対して $q(u)=0$ であり，$T(u)=\\bar T(0)=0$ となる．従って $U\\subset\\ker T$ は必要である．\n逆に $U\\subset\\ker T$ とする．任意の $x,y\\in V$ に対し $x+U=y+U$ なら $x-y\\in U$ なので $T(x)-T(y)=T(x-y)=0$．従って集合と論理 定理9.6 により\n\\[\n\\bar T:V/U\\longrightarrow W,\\qquad \\bar T(x+U)=T(x)\n\\]\nが代表元によらず定まり，$T=\\bar Tq$ を満たす．また\n\\[\n\\bar T(a(x+U)+b(y+U))=T(ax+by)=a\\bar T(x+U)+b\\bar T(y+U)\n\\]\nであるから線形である．$q$ は全射なので，分解式は $\\bar T$ の全ての値を指定しており一意性も従う．\nこの結果は，$U$ の方向の差を無視しても $T$ の値が変わらないとき，$T$ を商空間上の写像として扱えることを述べている．",
       "explicit_refs": []
     },
     {
@@ -502,7 +502,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 72,
         "last_line": 72,
         "evidence_last_line": 78
@@ -534,7 +534,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 79,
         "last_line": 79,
         "evidence_last_line": 80
@@ -566,7 +566,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 81,
         "last_line": 81
       },
@@ -591,7 +591,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 82,
         "last_line": 82,
         "evidence_last_line": 88
@@ -618,7 +618,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 89,
         "last_line": 89,
         "evidence_last_line": 90
@@ -643,7 +643,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 91,
         "last_line": 91
       },
@@ -666,7 +666,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 92,
         "last_line": 92
       },
@@ -691,7 +691,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 98,
         "last_line": 98
       },
@@ -716,7 +716,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 99,
         "last_line": 99,
         "evidence_last_line": 100
@@ -745,7 +745,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 101,
         "last_line": 101,
         "evidence_last_line": 102
@@ -772,7 +772,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 103,
         "last_line": 103
       },
@@ -799,7 +799,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 104,
         "last_line": 104,
         "evidence_last_line": 105
@@ -826,7 +826,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 106,
         "last_line": 106
       },
@@ -849,7 +849,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 112,
         "last_line": 112
       },
@@ -874,14 +874,14 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 113,
         "last_line": 113,
         "evidence_last_line": 123
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "$f\\in W^*$ に対して $T^*f=f\\circ T$ は線形汎関数である．また $f,g\\in W^*$ と $a,b\\in\\F$ に対し $(af+bg)\\circ T=a(f\\circ T)+b(g\\circ T)$ だから，$T^*:W^*\\to V^*$ は線形である．\n$h\\in Z^*$，$v\\in V$ について\n\\[\n((ST)^*h)(v)=h(S(Tv))=(T^*(S^*h))(v)\n\\]\nであり，従って $(ST)^*=T^*S^*$．合成の順序が逆になるのは，汎関数を終域側から引き戻すためである．同様に $(I^*f)(v)=f(v)$ より $I^*=I$．さらに\n\\[\n((aT+bR)^*f)(v)=f(aTv+bRv)=a(T^*f)(v)+b(R^*f)(v)\n\\]\nより最後の式が従う．",
+      "proof_or_solution_tex": "任意の $f\\in W^*$ に対して $T^*f=f\\circ T$ は線形汎関数である．また $f,g\\in W^*$ と $a,b\\in\\F$ に対し $(af+bg)\\circ T=a(f\\circ T)+b(g\\circ T)$ だから，$T^*:W^*\\to V^*$ は線形である．\n$h\\in Z^*$，$v\\in V$ について\n\\[\n((ST)^*h)(v)=h(S(Tv))=(T^*(S^*h))(v)\n\\]\nであり，従って $(ST)^*=T^*S^*$．合成の順序が逆になるのは，汎関数を終域側から引き戻すためである．恒等写像 $I_V:V\\to V$ については任意の $\\varphi\\in V^*$ と $v\\in V$ に対し $(I_V^*\\varphi)(v)=\\varphi(I_Vv)=\\varphi(v)$ なので $I_V^*=I_{V^*}$．さらに\n\\[\n((aT+bR)^*f)(v)=f(aTv+bRv)=a(T^*f)(v)+b(R^*f)(v)\n\\]\nより最後の式が従う．",
       "explicit_refs": []
     },
     {
@@ -901,7 +901,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 124,
         "last_line": 124,
         "evidence_last_line": 129
@@ -933,7 +933,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 130,
         "last_line": 130
       },
@@ -958,7 +958,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 131,
         "last_line": 131,
         "evidence_last_line": 132
@@ -1004,7 +1004,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 133,
         "last_line": 133,
         "evidence_last_line": 134
@@ -1038,7 +1038,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 135,
         "last_line": 135,
         "evidence_last_line": 136
@@ -1047,7 +1047,7 @@
         "dualkernel"
       ],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "定理\\ref{dualkernel}の階数公式と次元定理による．",
+      "proof_or_solution_tex": "定理\\ref{dualkernel}より $T$ と $T^*:W^*\\to V^*$ の階数は等しい．共通の値を $r$ とする．次元定理より $T$ が単射である条件は $r=\\dim V=\\dim V^*$，すなわち $T^*$ の全射性である．同じく $T$ が全射である条件は $r=\\dim W=\\dim W^*$，すなわち $T^*$ の単射性である．",
       "explicit_refs": [
         {
           "label": "dualkernel",
@@ -1066,13 +1066,13 @@
       "title": "二重双対",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "同じ体 $\\F$ 上の有限次元線形空間 $V,W$ と線形写像 $T:V\\to W$ をとる．$j_V:V\\to V^{**}$，$j_V(v)(f)=f(v)$ は同型であり，$j_W T=T^{**}j_V$ が成り立つ．",
+      "statement_tex": "同じ体 $\\F$ 上の有限次元線形空間 $V,W$ と線形写像 $T:V\\to W$ をとる．$j_V:V\\to V^{**}$，$j_V(v)(f)=f(v)$（$v\\in V,\\ f\\in V^*$）は同型であり，$j_W T=T^{**}j_V$ が成り立つ．",
       "tex_labels": [
         "bidual"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 137,
         "last_line": 137,
         "evidence_last_line": 144
@@ -1083,7 +1083,7 @@
       "prior_knowledge_ids": [
         "LIN1-C-10.3"
       ],
-      "proof_or_solution_tex": "$v\\in V$ を固定すると，$f\\mapsto f(v)$ は $V^*$ 上の線形汎関数であるから $j_V(v)\\in V^{**}$ が定まる．さらに任意の $v,w\\in V$，$a,b\\in\\F$，$f\\in V^*$ に対し $j_V(av+bw)(f)=af(v)+bf(w)$ なので $j_V$ は線形である．\n$v\\ne0$ なら $v$ を含む基底をとり，その基底における $v$ の係数を取り出す汎関数 $f$ を選べる．このとき $j_V(v)(f)=1$ なので $j_V(v)\\ne0$．よって $j_V$ は単射である．定理\\ref{dualbasis}を二度用いて $\\dim V^{**}=\\dim V^*=\\dim V$ を得るから，等次元間の単射は同型である（線形代数学 I 系10.3）．\n最後に $v\\in V,f\\in W^*$ とすると\n\\[\n(j_W Tv)(f)=f(Tv)=(T^*f)(v)=(T^{**}j_V(v))(f).\n\\]\n任意の $f$ で一致するので所望の等式が成り立つ．この同型の定義は基底によらず，線形写像との合成にも整合する点が重要である．",
+      "proof_or_solution_tex": "任意の $v\\in V$ を固定すると，$f\\mapsto f(v)$ は $V^*$ 上の線形汎関数であるから $j_V(v)\\in V^{**}$ が定まる．さらに任意の $v,w\\in V$，$a,b\\in\\F$，$f\\in V^*$ に対し $j_V(av+bw)(f)=af(v)+bf(w)$ なので $j_V$ は線形である．\n$v\\ne0$ なら $v$ を含む基底をとり，その基底における $v$ の係数を取り出す汎関数 $f$ を選べる．このとき $j_V(v)(f)=1$ なので $j_V(v)\\ne0$．よって $j_V$ は単射である．定理\\ref{dualbasis}を二度用いて $\\dim V^{**}=\\dim V^*=\\dim V$ を得るから，等次元間の単射は同型である（線形代数学 I 系10.3）．\n最後に $v\\in V,f\\in W^*$ とすると\n\\[\n(j_W Tv)(f)=f(Tv)=(T^*f)(v)=(T^{**}j_V(v))(f).\n\\]\n任意の $f$ で一致するので所望の等式が成り立つ．この同型の定義は基底によらず，線形写像との合成にも整合する点が重要である．",
       "explicit_refs": [
         {
           "label": "dualbasis",
@@ -1106,7 +1106,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 145,
         "last_line": 145,
         "evidence_last_line": 146
@@ -1131,7 +1131,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 147,
         "last_line": 147
       },
@@ -1154,7 +1154,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 148,
         "last_line": 148
       },
@@ -1179,7 +1179,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 154,
         "last_line": 154
       },
@@ -1204,7 +1204,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 155,
         "last_line": 155,
         "evidence_last_line": 158
@@ -1231,7 +1231,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 159,
         "last_line": 159
       },
@@ -1256,7 +1256,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 160,
         "last_line": 160,
         "evidence_last_line": 161
@@ -1290,7 +1290,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 162,
         "last_line": 164,
         "evidence_last_line": 165
@@ -1317,7 +1317,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 166,
         "last_line": 166,
         "evidence_last_line": 169
@@ -1338,13 +1338,13 @@
       "title": "テンソル積",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "有限次元線形空間 $V,W$ に対し，$V^*\\times W^*\\to\\F$ の双線形形式全体を $V\\otimes_\\F W$ と定める．$v\\in V,w\\in W$ に対し\n\\[(v\\otimes w)(\\lambda,\\mu)=\\lambda(v)\\mu(w)\\]\nとおく．この元を単純テンソルという．",
+      "statement_tex": "有限次元線形空間 $V,W$ に対し，$V^*\\times W^*\\to\\F$ の双線形形式全体を $V\\otimes_\\F W$ と定める．任意の $v\\in V,w\\in W$ に対し\n\\[(v\\otimes w)(\\lambda,\\mu)=\\lambda(v)\\mu(w)\\]\nとおく．この元を単純テンソルという．",
       "tex_labels": [
         "tensorlin"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 170,
         "last_line": 172
       },
@@ -1369,7 +1369,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 173,
         "last_line": 173,
         "evidence_last_line": 174
@@ -1401,7 +1401,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 175,
         "last_line": 175,
         "evidence_last_line": 176
@@ -1435,7 +1435,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 177,
         "last_line": 177,
         "evidence_last_line": 178
@@ -1469,7 +1469,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 179,
         "last_line": 179,
         "evidence_last_line": 180
@@ -1494,7 +1494,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 181,
         "last_line": 181,
         "evidence_last_line": 182
@@ -1519,7 +1519,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 183,
         "last_line": 183
       },
@@ -1544,7 +1544,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 185,
         "last_line": 187,
         "evidence_last_line": 188
@@ -1578,7 +1578,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 190,
         "last_line": 197
       },
@@ -1603,7 +1603,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 198,
         "last_line": 198,
         "evidence_last_line": 199
@@ -1630,7 +1630,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 200,
         "last_line": 204,
         "evidence_last_line": 207
@@ -1661,7 +1661,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 208,
         "last_line": 208,
         "evidence_last_line": 209
@@ -1686,7 +1686,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 210,
         "last_line": 210,
         "evidence_last_line": 211
@@ -1720,7 +1720,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 212,
         "last_line": 212
       },
@@ -1743,7 +1743,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 213,
         "last_line": 213,
         "evidence_last_line": 214
@@ -1775,7 +1775,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 215,
         "last_line": 215
       },
@@ -1798,7 +1798,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 221,
         "last_line": 221
       },
@@ -1823,7 +1823,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 222,
         "last_line": 222,
         "evidence_last_line": 223
@@ -1850,7 +1850,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 224,
         "last_line": 224,
         "evidence_last_line": 225
@@ -1884,7 +1884,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 226,
         "last_line": 226,
         "evidence_last_line": 227
@@ -1909,7 +1909,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 228,
         "last_line": 228
       },
@@ -1934,7 +1934,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 229,
         "last_line": 229,
         "evidence_last_line": 235
@@ -1966,7 +1966,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 236,
         "last_line": 236
       },
@@ -1991,7 +1991,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 237,
         "last_line": 237,
         "evidence_last_line": 240
@@ -2030,7 +2030,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 241,
         "last_line": 241,
         "evidence_last_line": 249
@@ -2064,7 +2064,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 250,
         "last_line": 250,
         "evidence_last_line": 251
@@ -2089,7 +2089,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 252,
         "last_line": 252
       },
@@ -2112,7 +2112,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 253,
         "last_line": 253
       },
@@ -2135,7 +2135,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 258,
         "last_line": 258
       },
@@ -2158,7 +2158,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 259,
         "last_line": 259
       },
@@ -2183,7 +2183,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 260,
         "last_line": 260,
         "evidence_last_line": 261
@@ -2214,7 +2214,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 262,
         "last_line": 262,
         "evidence_last_line": 263
@@ -2241,7 +2241,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 264,
         "last_line": 264,
         "evidence_last_line": 273
@@ -2273,7 +2273,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 274,
         "last_line": 274,
         "evidence_last_line": 275
@@ -2298,7 +2298,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 276,
         "last_line": 276,
         "evidence_last_line": 277
@@ -2323,7 +2323,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 278,
         "last_line": 278
       },
@@ -2346,7 +2346,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 279,
         "last_line": 279
       },
@@ -2369,7 +2369,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 280,
         "last_line": 280
       },
@@ -2394,7 +2394,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 286,
         "last_line": 286
       },
@@ -2419,7 +2419,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 287,
         "last_line": 287,
         "evidence_last_line": 288
@@ -2444,7 +2444,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 289,
         "last_line": 289,
         "evidence_last_line": 290
@@ -2471,7 +2471,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 291,
         "last_line": 297,
         "evidence_last_line": 298
@@ -2496,7 +2496,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 299,
         "last_line": 299
       },
@@ -2528,7 +2528,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 305,
         "last_line": 305,
         "evidence_last_line": 306
@@ -2557,7 +2557,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 307,
         "last_line": 307,
         "evidence_last_line": 310
@@ -2591,7 +2591,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 311,
         "last_line": 311,
         "evidence_last_line": 316
@@ -2635,7 +2635,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 317,
         "last_line": 317,
         "evidence_last_line": 318
@@ -2672,7 +2672,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 319,
         "last_line": 319,
         "evidence_last_line": 320
@@ -2697,7 +2697,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 321,
         "last_line": 321
       },
@@ -2720,7 +2720,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 322,
         "last_line": 322
       },
@@ -2743,7 +2743,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 327,
         "last_line": 327
       },
@@ -2768,7 +2768,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 328,
         "last_line": 328,
         "evidence_last_line": 329
@@ -2795,7 +2795,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 330,
         "last_line": 330,
         "evidence_last_line": 337
@@ -2833,13 +2833,13 @@
       "title": "Cayley–Hamiltonの定理",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "任意の体上の有限次元作用素について $\\chi_T(T)=0$ が成り立つ．",
+      "statement_tex": "任意の体 $\\F$ 上の有限次元線形空間 $V$ と線形作用素 $T:V\\to V$ に対し，その特性多項式を $\\chi_T$ とすると $\\chi_T(T)=0$ が成り立つ．",
       "tex_labels": [
         "ch"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 338,
         "last_line": 338,
         "evidence_last_line": 357
@@ -2869,7 +2869,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 358,
         "last_line": 358,
         "evidence_last_line": 359
@@ -2879,7 +2879,7 @@
         "minimal"
       ],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "定理\\ref{ch}と定理\\ref{minimal}による．",
+      "proof_or_solution_tex": "$m_T$ を最小多項式，$\\chi_T$ を特性多項式とする．定理\\ref{ch}より $\\chi_T(T)=0$．定理\\ref{minimal}により $T$ を零化する多項式は全て $m_T$ の倍数であるから $m_T\\mid\\chi_T$．$\\deg\\chi_T=\\dim V$ なので次数の不等式も従う．",
       "explicit_refs": [
         {
           "label": "ch",
@@ -2906,7 +2906,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 360,
         "last_line": 360,
         "evidence_last_line": 361
@@ -2931,7 +2931,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 362,
         "last_line": 362
       },
@@ -2954,7 +2954,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 363,
         "last_line": 363
       },
@@ -2977,7 +2977,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 367,
         "last_line": 367,
         "evidence_last_line": 368
@@ -3002,7 +3002,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 373,
         "last_line": 373
       },
@@ -3027,7 +3027,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 374,
         "last_line": 374,
         "evidence_last_line": 377
@@ -3071,7 +3071,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 378,
         "last_line": 378,
         "evidence_last_line": 388
@@ -3103,7 +3103,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 389,
         "last_line": 389,
         "evidence_last_line": 392
@@ -3128,7 +3128,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 393,
         "last_line": 393,
         "evidence_last_line": 394
@@ -3160,7 +3160,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 395,
         "last_line": 395
       },
@@ -3183,7 +3183,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 396,
         "last_line": 396
       },
@@ -3206,7 +3206,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 401,
         "last_line": 401
       },
@@ -3231,7 +3231,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 402,
         "last_line": 402,
         "evidence_last_line": 404
@@ -3258,7 +3258,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 405,
         "last_line": 405,
         "evidence_last_line": 412
@@ -3295,7 +3295,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 413,
         "last_line": 413
       },
@@ -3320,7 +3320,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 414,
         "last_line": 414,
         "evidence_last_line": 425
@@ -3359,7 +3359,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 426,
         "last_line": 426,
         "evidence_last_line": 434
@@ -3396,7 +3396,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 435,
         "last_line": 435,
         "evidence_last_line": 436
@@ -3421,7 +3421,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 437,
         "last_line": 437
       },
@@ -3444,7 +3444,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 438,
         "last_line": 438
       },
@@ -3467,7 +3467,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 443,
         "last_line": 443
       },
@@ -3492,7 +3492,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 444,
         "last_line": 444,
         "evidence_last_line": 458
@@ -3519,7 +3519,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 459,
         "last_line": 459,
         "evidence_last_line": 476
@@ -3568,7 +3568,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 477,
         "last_line": 477,
         "evidence_last_line": 489
@@ -3600,7 +3600,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 490,
         "last_line": 490,
         "evidence_last_line": 491
@@ -3625,7 +3625,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 497,
         "last_line": 497,
         "evidence_last_line": 498
@@ -3650,7 +3650,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 499,
         "last_line": 499
       },
@@ -3673,7 +3673,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 500,
         "last_line": 500
       },
@@ -3698,7 +3698,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 506,
         "last_line": 508
       },
@@ -3723,7 +3723,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 509,
         "last_line": 509,
         "evidence_last_line": 510
@@ -3748,7 +3748,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 511,
         "last_line": 511,
         "evidence_last_line": 512
@@ -3773,7 +3773,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 513,
         "last_line": 513
       },
@@ -3796,7 +3796,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 520,
         "last_line": 520
       },
@@ -3819,7 +3819,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 521,
         "last_line": 521
       },
@@ -3851,7 +3851,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 522,
         "last_line": 522,
         "evidence_last_line": 529
@@ -3878,7 +3878,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 530,
         "last_line": 530,
         "evidence_last_line": 531
@@ -3910,7 +3910,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 532,
         "last_line": 532
       },
@@ -3935,7 +3935,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 533,
         "last_line": 533,
         "evidence_last_line": 543
@@ -3964,14 +3964,14 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 544,
         "last_line": 544,
         "evidence_last_line": 545
       },
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "基底表示を各 $e_i$ との内積で評価し，その表示の内積を展開する．",
+      "proof_or_solution_tex": "$n=\\dim V$ とし，基底表示を $x=\\sum_{i=1}^n a_i e_i$ と書く．各 $j=1,\\ldots,n$ について $\\ip{x}{e_j}=\\sum_i a_i\\ip{e_i}{e_j}=a_j$．従って $\\norm{x}^2=\\ip{x}{x}=\\sum_i\\overline{a_i}\\ip{x}{e_i}=\\sum_i|a_i|^2$．",
       "explicit_refs": []
     },
     {
@@ -3989,7 +3989,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 546,
         "last_line": 546,
         "evidence_last_line": 547
@@ -4014,7 +4014,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 548,
         "last_line": 548
       },
@@ -4037,7 +4037,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 549,
         "last_line": 549
       },
@@ -4062,7 +4062,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 555,
         "last_line": 562,
         "evidence_last_line": 563
@@ -4087,7 +4087,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 564,
         "last_line": 564
       },
@@ -4110,7 +4110,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 570,
         "last_line": 570
       },
@@ -4135,7 +4135,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 571,
         "last_line": 571,
         "evidence_last_line": 578
@@ -4169,7 +4169,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 579,
         "last_line": 579
       },
@@ -4201,7 +4201,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 580,
         "last_line": 580,
         "evidence_last_line": 581
@@ -4235,7 +4235,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 582,
         "last_line": 582,
         "evidence_last_line": 585
@@ -4262,7 +4262,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 591,
         "last_line": 591,
         "evidence_last_line": 598
@@ -4287,7 +4287,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 599,
         "last_line": 599,
         "evidence_last_line": 600
@@ -4319,7 +4319,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 601,
         "last_line": 601
       },
@@ -4342,7 +4342,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 602,
         "last_line": 602
       },
@@ -4365,7 +4365,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 607,
         "last_line": 607
       },
@@ -4390,7 +4390,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 608,
         "last_line": 608,
         "evidence_last_line": 609
@@ -4424,7 +4424,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 610,
         "last_line": 610,
         "evidence_last_line": 627
@@ -4451,7 +4451,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 628,
         "last_line": 628,
         "evidence_last_line": 629
@@ -4461,7 +4461,7 @@
         "orthdec"
       ],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "$y\\in W$ に対して $T^\\dagger y=0$ はすべての $x\\in V$ で $\\ip{Tx}{y}=0$ と同値である．第一式を $T^\\dagger$ に適用し命題\\ref{adjcalc}を用いると $\\ker T=(\\im T^\\dagger)^\\perp$ である．定理\\ref{orthdec}の直交分解から $(U^\\perp)^\\perp=U$ が従う（直交分解した元の $U^\\perp$ 成分は自己内積が0となる）ので第二式を得る．$T^\\dagger Tx=0$ なら $\\norm{Tx}^2=\\ip{T^\\dagger Tx}{x}=0$ より $Tx=0$，逆包含は明らかである．",
+      "proof_or_solution_tex": "任意の $y\\in W$ に対して $T^\\dagger y=0$ はすべての $x\\in V$ で $\\ip{Tx}{y}=0$ と同値である．第一式を $T^\\dagger$ に適用し命題\\ref{adjcalc}を用いると $\\ker T=(\\im T^\\dagger)^\\perp$ である．定理\\ref{orthdec}の直交分解から $(U^\\perp)^\\perp=U$ が従う（直交分解した元の $U^\\perp$ 成分は自己内積が0となる）ので第二式を得る．$T^\\dagger Tx=0$ なら $\\norm{Tx}^2=\\ip{T^\\dagger Tx}{x}=0$ より $Tx=0$，逆包含は明らかである．",
       "explicit_refs": [
         {
           "label": "adjcalc",
@@ -4488,7 +4488,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 630,
         "last_line": 630
       },
@@ -4513,7 +4513,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 631,
         "last_line": 631,
         "evidence_last_line": 632
@@ -4536,13 +4536,13 @@
       "title": "正規作用素のノルム等式",
       "title_origin": "source",
       "status": "proof_in_text",
-      "statement_tex": "実または複素の有限次元内積空間 $V$ の線形作用素 $T:V\\to V$ と $x\\in V$ をとる．$T$ が正規なら $\\norm{Tx}=\\norm{T^\\dagger x}$．$\\lambda\\in\\F$ について $T-\\lambda I$ も正規であり，$\\ker(T-\\lambda I)=\\ker(T^\\dagger-\\bar\\lambda I)$．",
+      "statement_tex": "実または複素の有限次元内積空間 $V$ の線形作用素 $T:V\\to V$ と $x\\in V$ をとる．$T$ が正規なら $\\norm{Tx}=\\norm{T^\\dagger x}$．任意の $\\lambda\\in\\F$ について $T-\\lambda I$ も正規であり，$\\ker(T-\\lambda I)=\\ker(T^\\dagger-\\bar\\lambda I)$．",
       "tex_labels": [
         "normalnorm"
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 633,
         "last_line": 633,
         "evidence_last_line": 642
@@ -4574,7 +4574,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 643,
         "last_line": 643,
         "evidence_last_line": 644
@@ -4601,7 +4601,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 645,
         "last_line": 645,
         "evidence_last_line": 646
@@ -4626,7 +4626,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 647,
         "last_line": 647
       },
@@ -4649,7 +4649,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 648,
         "last_line": 648
       },
@@ -4674,7 +4674,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 653,
         "last_line": 653,
         "evidence_last_line": 663
@@ -4686,7 +4686,7 @@
         "orthdec"
       ],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "正規直交基底に関する $T$ の行列が対角行列なら，命題\\ref{adj}により随伴の行列も共役対角行列である．二つの対角行列は交換するから $T$ は正規である．\n逆に $T$ を正規とし，次元について帰納法を行う．零次元では空基底でよい．正の次元では系\\ref{ceig}により固有ベクトルが存在し，規格化して $Te=\\lambda e$，$\\norm e=1$ とできる．命題\\ref{normalnorm}による核の一致から $T^\\dagger e=\\bar\\lambda e$ である．ここで正規性を用いて $T$ の固有ベクトルが随伴の固有ベクトルにもなることを得た．\n$M=\\{x\\in V:\\ip{x}{e}=0\\}=e^\\perp$ とする．$x\\in M$ に対して\n\\[\n\\ip{Tx}{e}=\\ip{x}{T^\\dagger e}=\\lambda\\ip{x}{e}=0,\\qquad\n\\ip{T^\\dagger x}{e}=\\ip{x}{Te}=\\bar\\lambda\\ip{x}{e}=0.\n\\]\nよって $M$ は $T,T^\\dagger$ の両方について不変である．従って $T|_M$ と $T^\\dagger|_M$ が $M$ 上の作用素となり，随伴の定義式は $M$ の内積についても成り立つから $(T|_M)^\\dagger=T^\\dagger|_M$ である．両作用素の合成は制限と可換であり，$T^\\dagger T=TT^\\dagger$ を $M$ に制限すれば $T|_M$ も正規である．\n定理\\ref{orthdec}により $V=\\C e\\oplus M$，$\\dim M=\\dim V-1$ なので帰納法を適用できる．$M$ の正規直交固有基底に $e$ を加えれば $V$ の正規直交固有基底となる．\n第6回の三角化では固有ベクトルから作った一次元部分空間による商を考えたが，ここでは正規性のおかげで直交補空間そのものが不変となるため，対角化まで進むことができる．",
+      "proof_or_solution_tex": "正規直交基底に関する $T$ の行列が対角行列なら，命題\\ref{adj}により随伴の行列も共役対角行列である．二つの対角行列は交換するから $T$ は正規である．\n逆に $T$ を正規とし，次元について帰納法を行う．零次元では空基底でよい．正の次元では系\\ref{ceig}により固有ベクトルが存在し，規格化して $Te=\\lambda e$，$\\norm e=1$ とできる．命題\\ref{normalnorm}による核の一致から $T^\\dagger e=\\bar\\lambda e$ である．ここで正規性を用いて $T$ の固有ベクトルが随伴の固有ベクトルにもなることを得た．\n$M=\\{x\\in V:\\ip{x}{e}=0\\}=e^\\perp$ とする．任意の $x\\in M$ に対して\n\\[\n\\ip{Tx}{e}=\\ip{x}{T^\\dagger e}=\\lambda\\ip{x}{e}=0,\\qquad\n\\ip{T^\\dagger x}{e}=\\ip{x}{Te}=\\bar\\lambda\\ip{x}{e}=0.\n\\]\nよって $M$ は $T,T^\\dagger$ の両方について不変である．従って $T|_M$ と $T^\\dagger|_M$ が $M$ 上の作用素となり，随伴の定義式は $M$ の内積についても成り立つから $(T|_M)^\\dagger=T^\\dagger|_M$ である．両作用素の合成は制限と可換であり，$T^\\dagger T=TT^\\dagger$ を $M$ に制限すれば $T|_M$ も正規である．\n定理\\ref{orthdec}により $V=\\C e\\oplus M$，$\\dim M=\\dim V-1$ なので帰納法を適用できる．$M$ の正規直交固有基底に $e$ を加えれば $V$ の正規直交固有基底となる．\n第6回の三角化では固有ベクトルから作った一次元部分空間による商を考えたが，ここでは正規性のおかげで直交補空間そのものが不変となるため，対角化まで進むことができる．",
       "explicit_refs": [
         {
           "label": "adj",
@@ -4723,7 +4723,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 664,
         "last_line": 664,
         "evidence_last_line": 670
@@ -4757,7 +4757,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 671,
         "last_line": 671,
         "evidence_last_line": 672
@@ -4794,7 +4794,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 673,
         "last_line": 673
       },
@@ -4819,7 +4819,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 674,
         "last_line": 674,
         "evidence_last_line": 675
@@ -4856,7 +4856,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 676,
         "last_line": 676,
         "evidence_last_line": 677
@@ -4881,7 +4881,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 678,
         "last_line": 678
       },
@@ -4904,7 +4904,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 679,
         "last_line": 679
       },
@@ -4929,7 +4929,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 684,
         "last_line": 684,
         "evidence_last_line": 685
@@ -4966,7 +4966,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 686,
         "last_line": 686
       },
@@ -4991,7 +4991,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 687,
         "last_line": 687,
         "evidence_last_line": 696
@@ -5035,7 +5035,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 697,
         "last_line": 697,
         "evidence_last_line": 698
@@ -5062,7 +5062,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 699,
         "last_line": 699,
         "evidence_last_line": 700
@@ -5094,7 +5094,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 701,
         "last_line": 701,
         "evidence_last_line": 702
@@ -5119,7 +5119,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 703,
         "last_line": 703,
         "evidence_last_line": 704
@@ -5144,7 +5144,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 705,
         "last_line": 705
       },
@@ -5167,7 +5167,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 706,
         "last_line": 706
       },
@@ -5190,7 +5190,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 711,
         "last_line": 711
       },
@@ -5215,7 +5215,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 712,
         "last_line": 712,
         "evidence_last_line": 713
@@ -5252,7 +5252,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 714,
         "last_line": 714,
         "evidence_last_line": 715
@@ -5279,7 +5279,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 716,
         "last_line": 718,
         "evidence_last_line": 732
@@ -5290,7 +5290,7 @@
         "norm"
       ],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "$Tx$ が取り得る範囲は $\\im T$ にほかならない．従って $\\norm{Tx-b}$ の最小化は，まず $b$ に最も近い像の元 $y\\in\\im T$ を求め，次に $Tx=y$ を解くという二段階の問題である．定理\\ref{best}によりその最良の像は $y=P_{\\im T}b$ であり，$y\\in\\im T$ なので少なくとも一つの $x\\in V$ が存在する．\n直交分解により $Tx=P_{\\im T}b$ と $Tx-b\\in(\\im T)^\\perp$ は同値である．定理\\ref{adjker}で $(\\im T)^\\perp=\\ker T^\\dagger$ だから\n\\[\nTx-b\\in(\\im T)^\\perp\n\\ \\Longleftrightarrow\\ T^\\dagger(Tx-b)=0\n\\ \\Longleftrightarrow\\ T^\\dagger Tx=T^\\dagger b.\n\\]\nこれが正規方程式であり，必要十分条件である．\n特異値分解の基底を用いると $\\im T$ の正規直交基底は $u_1,\\ldots,u_r$ なので\n\\[\nP_{\\im T}b=\\sum_{j=1}^r\\ip{b}{u_j}u_j.\n\\]\n$Tv_j=\\sigma_j u_j$ に着目し，$x_0=\\sum_{j=1}^r(\\ip{b}{u_j}/\\sigma_j)v_j$ とおけば $Tx_0=P_{\\im T}b$ となる．また $\\ker T=\\Span(v_{r+1},\\ldots,v_{\\dim V})$ なので $x_0\\perp\\ker T$ である．\n他の解 $x$ は $Tx=Tx_0$ を満たすことと $x-x_0\\in\\ker T$ であることが同値だから，解全体は $x_0+\\ker T$ である．$z\\in\\ker T$ に対して $\\norm{x_0+z}^2=\\norm{x_0}^2+\\norm z^2$（系\\ref{norm}）なので，$z=0$ の場合に限りノルムが最小である．従って $x_0$ は一意の最小ノルム解となる．",
+      "proof_or_solution_tex": "$Tx$ が取り得る範囲は $\\im T$ にほかならない．従って $\\norm{Tx-b}$ の最小化は，まず $b$ に最も近い像の元 $y\\in\\im T$ を求め，次に $Tx=y$ を解くという二段階の問題である．定理\\ref{best}によりその最良の像は $y=P_{\\im T}b$ であり，$y\\in\\im T$ なので少なくとも一つの $x\\in V$ が存在する．\n直交分解により $Tx=P_{\\im T}b$ と $Tx-b\\in(\\im T)^\\perp$ は同値である．定理\\ref{adjker}で $(\\im T)^\\perp=\\ker T^\\dagger$ だから\n\\[\nTx-b\\in(\\im T)^\\perp\n\\ \\Longleftrightarrow\\ T^\\dagger(Tx-b)=0\n\\ \\Longleftrightarrow\\ T^\\dagger Tx=T^\\dagger b.\n\\]\nこれが正規方程式であり，必要十分条件である．\n特異値分解の基底を用いると $\\im T$ の正規直交基底は $u_1,\\ldots,u_r$ なので\n\\[\nP_{\\im T}b=\\sum_{j=1}^r\\ip{b}{u_j}u_j.\n\\]\n$Tv_j=\\sigma_j u_j$ に着目し，$x_0=\\sum_{j=1}^r(\\ip{b}{u_j}/\\sigma_j)v_j$ とおけば $Tx_0=P_{\\im T}b$ となる．また $\\ker T=\\Span(v_{r+1},\\ldots,v_{\\dim V})$ なので $x_0\\perp\\ker T$ である．\n他の解 $x$ は $Tx=Tx_0$ を満たすことと $x-x_0\\in\\ker T$ であることが同値だから，解全体は $x_0+\\ker T$ である．任意の $z\\in\\ker T$ に対して $\\norm{x_0+z}^2=\\norm{x_0}^2+\\norm z^2$（系\\ref{norm}）なので，$z=0$ の場合に限りノルムが最小である．従って $x_0$ は一意の最小ノルム解となる．",
       "explicit_refs": [
         {
           "label": "best",
@@ -5321,7 +5321,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 733,
         "last_line": 733,
         "evidence_last_line": 734
@@ -5346,7 +5346,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 735,
         "last_line": 735
       },
@@ -5371,7 +5371,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 736,
         "last_line": 736,
         "evidence_last_line": 737
@@ -5410,7 +5410,7 @@
       ],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 738,
         "last_line": 740,
         "evidence_last_line": 775
@@ -5457,7 +5457,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 776,
         "last_line": 776
       },
@@ -5480,7 +5480,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/LIN2/preview/main.tex",
-        "blob_sha": "7d0c2a4ebc41cc430eb383ffa6367e9a77ee6bba",
+        "blob_sha": "a9381b9e1ae9ee6d0ddf31e511bcf79b06147db2",
         "first_line": 777,
         "last_line": 777
       },
@@ -5607,28 +5607,6 @@
     "renumbered_ids": [],
     "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
     "lean_execution": "not_run"
-  },
-  "production_status": "expansion_preview_published_pending_full_audits",
-  "pdf_preview": {
-    "path": "docs/pdf-revised/LIN2.pdf",
-    "blob_sha": "ccc88ce32ac1db4daf49aaa1025bf23c84a1a00b",
-    "pages": 33,
-    "paper": "A4",
-    "status": "expansion_preview_published_pending_full_audits"
-  },
-  "pdf_review": {
-    "status": "expansion_preview_published_pending_full_audits",
-    "pages": 33,
-    "paper": "A4",
-    "bytes": 343332,
-    "path": "verification/pdf-candidates/LIN2-expansion-latest.pdf",
-    "blob_sha": "ccc88ce32ac1db4daf49aaa1025bf23c84a1a00b",
-    "published_path": "docs/pdf-revised/LIN2.pdf",
-    "published_pdf_blob_sha": "ccc88ce32ac1db4daf49aaa1025bf23c84a1a00b",
-    "published_as": "基礎事項増補確認版・執筆中",
-    "run_id": 48760984901,
-    "artifact_id": 16510147153,
-    "notes": "取得したPDFの実測・全頁縮小目視・フォント全埋込・付属ログの未解決参照・欠字・Overfull/Underfullなしを確認。独立数学査読・Lean全対象検証・先行参照意味照合は未完了。"
   },
   "total": 179,
   "notation_revision": {
@@ -5812,5 +5790,51 @@
     "skipped": [],
     "pdf_status": "pending; old published PDF retained",
     "commit": "c6e23c784f30c5da38f78affdbe81eea4303eee0"
+  },
+  "production_status": "clarity_revision_draft_pending_review",
+  "clarity_revision_2026_12_15": {
+    "base_commit": "059a9e4c238771622e74200d4089b3fe1633d767",
+    "base_ledger_blob_sha": "cca9732aad720ec6565713f47b8cc4ad1ae1deb2",
+    "edited_ids": [
+      "LIN2-P-1.2",
+      "LIN2-T-1.3",
+      "LIN2-P-2.2",
+      "LIN2-C-2.7",
+      "LIN2-T-2.8",
+      "LIN2-D-2.18",
+      "LIN2-T-6.4",
+      "LIN2-C-6.5",
+      "LIN2-C-10.7",
+      "LIN2-T-12.4",
+      "LIN2-P-12.7",
+      "LIN2-T-13.1",
+      "LIN2-T-15.4"
+    ],
+    "report": "verification/clarity-20261215/README.md",
+    "scope": "改訂草稿。従前の組版・検証・査読履歴は旧版に属する。改訂箇所の形式検証、独立査読、PDF確認は未完了。",
+    "previous_version": {
+      "pdf_review": {
+        "status": "expansion_preview_published_pending_full_audits",
+        "pages": 33,
+        "paper": "A4",
+        "bytes": 343332,
+        "path": "verification/pdf-candidates/LIN2-expansion-latest.pdf",
+        "blob_sha": "ccc88ce32ac1db4daf49aaa1025bf23c84a1a00b",
+        "published_path": "docs/pdf-revised/LIN2.pdf",
+        "published_pdf_blob_sha": "ccc88ce32ac1db4daf49aaa1025bf23c84a1a00b",
+        "published_as": "基礎事項増補確認版・執筆中",
+        "run_id": 48760984901,
+        "artifact_id": 16510147153,
+        "notes": "取得したPDFの実測・全頁縮小目視・フォント全埋込・付属ログの未解決参照・欠字・Overfull/Underfullなしを確認。独立数学査読・Lean全対象検証・先行参照意味照合は未完了。"
+      },
+      "pdf_preview": {
+        "path": "docs/pdf-revised/LIN2.pdf",
+        "blob_sha": "ccc88ce32ac1db4daf49aaa1025bf23c84a1a00b",
+        "pages": 33,
+        "paper": "A4",
+        "status": "expansion_preview_published_pending_full_audits"
+      },
+      "production_status": "expansion_preview_published_pending_full_audits"
+    }
   }
 }

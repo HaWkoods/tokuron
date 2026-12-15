@@ -9,9 +9,9 @@
  I_{2n+1}=\frac{2\cdot4\cdots2n}{3\cdot5\cdots(2n+1)}=\frac1{(2n+1)c_n}.\]
 また $I_{2n+1}\le I_{2n}\le I_{2n-1}$（$0\le\sin x\le1$）であり，$I_{2n-1}/I_{2n+1}=(2n+1)/(2n)\to1$ である．従って $I_{2n}/I_{2n+1}=(\pi/2)(2n+1)c_n^2\to1$．$c_n>0$ より結論を得る．\proofend
 \statement{定義}{（公平な歩み）} $n$ を正整数，$i=1,\ldots,n$ とする． $n$ 個の独立な確率変数 $\xi_i$ が $+1,-1$ をそれぞれ確率 $1/2$ でとるとし，$S_n=\sum_i\xi_i$ とおく．このとき $\E S_n=0,\Var S_n=n$ である．各 $n$ のモデルは第4回の有限積空間によって構成する．
-\statement{定理}{（局所正規近似）} $S_m$ を第15.3項の公平な歩み（$m$ は正整数）とする． $\phi(x)=(2\pi)^{-1/2}e^{-x^2/2}$ を標準正規密度とする． $n$ を正整数とする． $M>0$ を固定する．$x_{n,k}=2k/\sqrt{2n}$，$h_n=2/\sqrt{2n}$ とおくと
+\statement{定理}{（局所正規近似）} $S_m$ を第15.3項の公平な歩み（$m$ は正整数）とする． $\phi(x)=(2\pi)^{-1/2}e^{-x^2/2}$ を標準正規密度とする． $n$ を正整数とする． 任意の実数 $M>0$ を固定する．$x_{n,k}=2k/\sqrt{2n}$，$h_n=2/\sqrt{2n}$ とおくと
 \[\sup_{k\in\mathbb Z,\ |x_{n,k}|\le M}\left|\frac{\Pp(S_{2n}=2k)}{h_n}-\phi(x_{n,k})\right|\longrightarrow0.\]
-\proofhead 二項分布から $\Pp(S_{2n}=2k)=4^{-n}\binom{2n}{n+k}$ である．$k\ge0$ なら中心質量との比は
+\proofhead 二項分布から $\Pp(S_{2n}=2k)=4^{-n}\binom{2n}{n+k}$ である．中心質量を $c_n=\Pp(S_{2n}=0)=4^{-n}\binom{2n}{n}$ と書く．$0\le k\le n$ なら中心質量との比は
 \[R_{n,k}=\prod_{j=1}^k\frac{n-j+1}{n+j}.\]
 $|x_{n,k}|\le M$ では $k\le M\sqrt{n/2}$ なので，十分大きい $n$ で全ての $j/n$ は $1/2$ 以下である．Taylorの定理により $|\log(1+u)-u|\le C u^2$ ($|u|\le1/2$) となる定数 $C$ が存在する．従って
 \[\begin{aligned}

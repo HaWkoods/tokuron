@@ -67,7 +67,7 @@ $S_n>0$ なら $S_n^{1/q}\le\norm{F}$ であり，$S_n=0$ の場合も同じ評�
 
 $E_n$ 上で有界な関数の零延長の全体は $L^p$ で稠密である．実際任意の $f\in L^p$ に対し $f1_{E_n\cap\{|f|\le n\}}\to f$ in $L^p$ が優収束から従う（第6回の近似法）．Hölderの不等式から $f\mapsto\int hf$ は有界線形なので，稠密部分空間での一致は全空間での一致を与える．$g=\overline h$ と置く．Hölderによる逆向きの評価と合わせて $\norm F=\norm g_q$ となる．一意性は例題11.9の等長性，または各 $E_n$ 上での密度の一意性から従う．\proofend
 \statement{定理}{（$L^1$ の双対空間）} $\sigma$ 有限測度空間では $(L^1(\mu))^*$ は $L^\infty(\mu)$ と等長同型である．実の場合は $g\mapsto F_g$，複素の場合は共役を付けない密度 $h=\overline g$ による対応を用いると線形である．
-\proofhead 前定理と同様に有限測度集合列 $E_n$ を用いて $h_n$ を構成し，一意性により貼り合わせて可測な $h$ を得る．$\varepsilon>0$ に対して $B_n=E_n\cap\{|h|>\norm F+\varepsilon\}$ とおく．$f_n=1_{B_n}\overline h/|h|$（$h=0$ では0）を代入すれば
+\proofhead 任意の $F\in(L^1(\mu))^*$ を固定する．$\sigma$ 有限性により全空間を覆う有限測度集合の増大列 $(E_n)$ を取る．前定理と同様に $E_n$ 上で $F(1_A)=\int_A h_n\,\dd\mu$（可測な $A\subset E_n$）を満たす密度 $h_n$ を得る．$m\ge n$ なら一意性により $h_m=h_n$ が $E_n$ 上ほとんど至る所成り立つ．$E_0=\varnothing$ とし $E_n\setminus E_{n-1}$ で $h=h_n$ と定める．単関数近似より各 $E_n$ に台をもつ有界可測関数に対しても積分表示が成り立つ．任意の実数 $\varepsilon>0$ に対して $B_n=E_n\cap\{|h|>\norm F+\varepsilon\}$ とおく．$f_n=1_{B_n}\overline h/|h|$（$h=0$ では0）を代入すれば
 \[
  (\norm F+\varepsilon)\mu(B_n)
  \le \int_{B_n}|h|\,\dd\mu

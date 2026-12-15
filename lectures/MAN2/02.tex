@@ -15,7 +15,7 @@
 は $M$ 上の階数 $r$ の束となる．
 \proofhead $E|_U\simeq U\times\R^r$ に対して $F^*E|_{F^{-1}(U)}\simeq F^{-1}(U)\times\R^r$ とすれば，遷移行列は $A_{ji}\circ F$ であり滑らかである．$s$ が $E$ の切断なら $p\mapsto(p,s(F(p)))$ は引き戻し束の切断である．\proofend
 \statement{命題}{（双対束と評価）}束 $E$ の各ファイバーの双対を取った $E^*$ はベクトル束である．遷移行列は $A_{ji}^{-T}$ であり，評価 $(\lambda,v)\mapsto\lambda(v)$ は同じ基点上で滑らかである．
-\proofhead 余接束の変換の論証を一般の局所枠について適用する．評価の座標表示は $a^Tv$ である．\proofend
+\proofhead 重なり上の各点でベクトルの座標列を $v_i,v_j$，双対ベクトルの係数列を $a_i,a_j$ とする．$v_j=A_{ji}v_i$ のとき全ての $v_i$ に対し $a_i^Tv_i=a_j^TA_{ji}v_i$ となる条件は $a_j=(A_{ji}^{-1})^Ta_i$ である．逆行列と転置は滑らかで，この変換は重なり上で合成と両立する．評価も局所的には $a_i^Tv_i$ なので滑らかである．\proofend
 \statement{例題}{（微分は余接束の切断）}$f\in C^\infty(M)$ に対し $\dd f_p:T_pM\to\R$ は $T_p^*M$ の元である．局所表示は $\dd f=\sum_i\pd_i f\,\dd x^i$ となるから滑らかな切断である．$\dd(fg)=f\dd g+g\dd f$ が成り立つ．
 \statement{例題}{（極座標における余接ベクトル）}$x=r\cos\theta,y=r\sin\theta$ とする．$r>0$ で
 \[\dd r=\frac{x\dd x+y\dd y}{r},\qquad \dd\theta=\frac{-y\dd x+x\dd y}{r^2}.\]
@@ -26,7 +26,7 @@
 \statement{定義}{（余接束上の標準一次形式）}$\pi:T^*M\to M$ とする．$\alpha\in T_p^*M$ と $W\in T_\alpha(T^*M)$ に対して $\lambda_\alpha(W)=\alpha(\dd\pi_\alpha W)$ とおく．これは多様体 $T^*M$ 上の一次形式，すなわち $T^*(T^*M)$ の滑らかな切断である．本回では一次形式を余接束の切断の意味で用い，$F^*\alpha=\alpha\circ\dd F$ を一次形式の引き戻しと呼ぶ（一般次数は第8回）．
 \proofhead 座標 $(x,a)$ において $\dd\pi$ は $(u,b)\mapsto u$ であり，$\lambda_\alpha(W)=\sum_i a_i u^i$ である．従って $\lambda=\sum_i a_i\dd x^i$ という局所表示を持ち滑らかである．定義自体は座標を含まないので，任意の余接束上に自然な一次形式が定まる．\proofend
 \statement{命題}{（切断による標準形式の引き戻し）}滑らかな余接束切断 $s:M\to T^*M$ に対して $s^*\lambda=s$（右辺は一次形式として見る）である．
-\proofhead $v\in T_pM$ に対し $(s^*\lambda)_p(v)=s(p)(\dd\pi_{s(p)}\dd s_pv)$ である．$\pi\circ s=\id$ なので連鎖律により括弧内は $v$ に等しい．特に零切断の引き戻しは零であり，$s=\dd f$ なら $s^*\lambda=\dd f$ である．\proofend
+\proofhead 束射影を $\pi:T^*M\to M$ とする．任意の $p\in M$ と $v\in T_pM$ に対し $(s^*\lambda)_p(v)=s(p)(\dd\pi_{s(p)}\dd s_pv)$ である．$\pi\circ s=\id$ なので連鎖律により括弧内は $v$ に等しい．特に零切断の引き戻しは零であり，$s=\dd f$ なら $s^*\lambda=\dd f$ である．\proofend
 \statement{例題}{（微分同相の余接束への持ち上げ）}$F:M\to N$ が微分同相なら $\widehat F(\alpha_p)=\alpha_p\circ\dd(F^{-1})_{F(p)}$ と定めると $T^*M\to T^*N$ の微分同相である．$\pi_N\widehat F=F\pi_M$ なので
 \[\lambda_{\widehat F(\alpha)}(\dd\widehat F W)=\alpha(\dd F^{-1}\dd F\dd\pi_M W)=\lambda_\alpha(W).\]
 従って $\widehat F^*\lambda_N=\lambda_M$ である．一般の滑らかな $F$ では各点における双対写像 $(\dd F_p)^*:T^*_{F(p)}N\to T_p^*M$ が自然に定まり，束写像としては $F^*T^*N\to T^*M$ となる．$TN$ への接写像と同じ向きの余接束写像が定まるわけではない．

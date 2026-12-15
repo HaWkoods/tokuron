@@ -5,7 +5,7 @@
 \[\binom nk=\frac{n!}{k!(n-k)!}\quad(0\le k\le n)\]
 である．$k>n$ なら0とする．$0!=1$ とする．
 \proofhead 最初の選択には $n$ 通りあり，第二の選択には $n-1$ 通りある．固定した長さ $j$ の列には常に $n-j$ 通りの延長が存在するので，帰納法で積を得る．各 $k$ 元部分集合は $k!$ 通りに並べ替えられる．これらの列は互いに素な類に分かれるから，総数を $k!$ で割ればよい．\proofend
-\statement{命題}{（二項定理）} $n$ を非負整数とする． $x,y\in\R$ に対し
+\statement{命題}{（二項定理）} $n$ を非負整数とする． 任意の $x,y\in\R$ に対し
 \[(x+y)^n=\sum_{k=0}^n\binom nk x^k y^{n-k}.\]
 \proofhead 左辺を $n$ 個の因子の積と見れば，$k$ 個の因子から $x$ を，他の因子から $y$ を選ぶ項は $\binom nk$ 個ある．これらをまとめる．\proofend
 \statement{系}{（Pascalの等式）} $n$ を正整数とする． $1\le k\le n$ に対し $\binom{n+1}{k}=\binom nk+\binom n{k-1}$．

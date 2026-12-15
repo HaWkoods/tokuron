@@ -11,9 +11,9 @@
 \proofhead 期待値の線形性と確率論 I「和の分散」を適用する．連続積模型における共分散の消滅は積密度を用いる絶対収束の累次積分から従う．前命題を $a=\mu$ として期待値を取れば
 \[\E\sum_i(X_i-\bar X)^2=n\sigma^2-n\Var\bar X=(n-1)\sigma^2.\]
 従って最後の式が得られる．\proofend
-\statement{系}{（二乗損失と平均の集中）} $\E(\bar X-\mu)^2=\sigma^2/n$ であり，任意の $\varepsilon>0$ に対し
+\statement{系}{（二乗損失と平均の集中）} 母平均 $\mu$，有限母分散 $\sigma^2$ の母集団からの独立同分布な標本 $X_1,\ldots,X_n$ に対し，$\bar X=n^{-1}\sum_{i=1}^n X_i$ とおく．$\E(\bar X-\mu)^2=\sigma^2/n$ であり，任意の $\varepsilon>0$ に対し
 \[\Pp(|\bar X-\mu|\ge\varepsilon)\le\frac{\sigma^2}{n\varepsilon^2}.\]
-\proofhead 離散の場合は確率論 I「弱大数法則：二次モーメント型」の論証を可算積にも適用する．連続の場合も標本密度の積分領域 $|\bar x-\mu|\ge\varepsilon$ 上では $(\bar x-\mu)^2\ge\varepsilon^2$ であるから，直接の積分評価で結論を得る．\proofend
+\proofhead 独立性から $i\ne j$ では $\E[(X_i-\mu)(X_j-\mu)]=0$．従って二乗を展開すると対角項だけが残り，$\E(\bar X-\mu)^2=n^{-2}\sum_{i=1}^n\sigma^2=\sigma^2/n$．任意の $\varepsilon>0$ に対し，$|\bar X-\mu|\ge\varepsilon$ の事象上では二乗誤差が $\varepsilon^2$ 以上なので，その確率に $\varepsilon^2$ を掛けた量はこの期待値以下である．\proofend
 \statement{例題}{（標本数と精度）} Bernoulli標本では $\Var(\bar X)=p(1-p)/n\le1/(4n)$ である．従って全ての $p$ に対して $|\bar X-p|\ge0.05$ の確率を $0.05$ 以下にするには $n\ge2000$ で十分である．これは最小の標本数ではなく，分散のみを利用する安全側の評価である．
 \statement{命題}{（分散の推定の二乗誤差）} 平均 $\mu$，分散 $\sigma^2$ をもつ独立同分布標本 $(X_1,\ldots,X_n)$（$n\ge2$）の中心四次モーメント $m_4=\E(X_1-\mu)^4$ が有限なら
 \[\Var(S^2)=\frac1n\left(m_4-\frac{n-3}{n-1}\sigma^4\right).\]

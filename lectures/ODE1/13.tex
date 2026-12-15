@@ -60,8 +60,8 @@
 \statement{例}{（Wronskianの適用範囲）} 一般の $C^1$ 級関数ではWronskianが恒等的に零でも線形従属とは限らない．$u(t)=t^2,\ v(t)=t|t|$ では $uv'-u'v=0$ が全時刻で成立するが，正負の半直線上で $v/u$ の符号が異なるので線形独立である．同一の線形方程式の解に対する判定には，解の一意性が本質的である．
 \statement{問}{} $u''+2tu'+u=0$ の二解のWronskianが $W(0)=2$ を満たすとき $W(t)$ を求めよ．
 \statement{問}{} 開区間 $I\subset\mathbb R$ 上の連続行列関数 $A:I\to M_n(\mathbb R)$ に対し，$\Phi,\Psi$ が同じ線形系の基本行列なら，ある定数可逆行列 $C$ に対し $\Psi(t)=\Phi(t)C$ であることを示せ．
-\statement{例題}{（高階方程式の次数低減）} $u''+a(t)u'+b(t)u=0$ の零にならない解 $u_1$ が区間 $I$ 上に与えられているとする．第二の線形独立な解を構成する．
-\solutionhead $s\in I$ を固定し，$u_2=u_1v$ とおく．積の微分から $u_1u_2'-u_1'u_2=u_1^2v'$ である．Abelの公式によるWronskianの必要条件を，$W(s)=1$ と規格化して書くと
+\statement{例題}{（高階方程式の次数低減）} 区間 $I$ 上の連続関数 $a,b:I\to\mathbb R$ に対し，$u''+a(t)u'+b(t)u=0$ の解 $u_1:I\to\mathbb R$ が全ての $t\in I$ で $u_1(t)\ne0$ を満たすとする．第二の線形独立な解を構成する．
+\solutionhead 任意の $s\in I$ を固定し，$u_2=u_1v$ とおく．積の微分から $u_1u_2'-u_1'u_2=u_1^2v'$ である．Abelの公式によるWronskianの必要条件を，$W(s)=1$ と規格化して書くと
 \[
  v'(t)=\frac{\exp(-\int_s^t a(w)\,dw)}{u_1(t)^2}.
 \]

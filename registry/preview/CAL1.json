@@ -4,11 +4,10 @@
   "course_title": "微分積分学Ⅰ",
   "semester": 1,
   "source_path": "lectures/CAL1/preview.tex",
-  "source_blob_sha": "1494633a5d915a3ba1702bd33224a8e5a624a195",
+  "source_blob_sha": "ca5d1f44e96ffd335147df59100cf08d62f27f32",
   "base_a4_source_blob_sha": "75879d2dec12fdecfe59e328bf7dff9815429313",
   "previous_ledger_blob_sha": "fa592b0da20dcce0916323d5921ff5942734d568",
   "previous_ledger_source_blob_sha": "a2758fd34317aa4c816384fa1e6c7f6d8b3d3eb2",
-  "revision_status": "exposition_draft_unreconciled",
   "numbering": "provisional CAL1-A4 namespace; preserve existing A4 numbering; new worked and problem items appended to each lecture",
   "lectures": [
     {
@@ -300,7 +299,7 @@
       "title": "二項演算",
       "title_origin": "source",
       "status": "statement_in_text",
-      "statement_tex": "集合 $X$ に対する写像 $*:X\\times X\\to X$ を二項演算という．その値を $x*y$ と書くとき，任意の $x,y,z\\in X$ について $(x*y)*z=x*(y*z)$ が成り立つことを結合律，$x*y=y*x$ が成り立つことを交換律という．結合律を満たす演算を結合的，交換律を満たす演算を可換という．全ての $x\\in X$ について $e*x=x*e=x$ となる $e\\in X$ を単位元といい，$x*y=y*x=e$ となる $y\\in X$ を $x$ の逆元という．",
+      "statement_tex": "集合 $X$ に対する写像 $*:X\\times X\\to X$ を二項演算という．各 $(x,y)\\in X\\times X$ での値を $x*y$ と書くとき，任意の $x,y,z\\in X$ について $(x*y)*z=x*(y*z)$ が成り立つことを結合律，$x*y=y*x$ が成り立つことを交換律という．結合律を満たす演算を結合的，交換律を満たす演算を可換という．全ての $x\\in X$ について $e*x=x*e=x$ となる $e\\in X$ を単位元といい，単位元 $e$ があるとき，各 $x\\in X$ に対し $x*y=y*x=e$ となる $y\\in X$ を $x$ の逆元という．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 24,
@@ -321,7 +320,7 @@
       "title": "体",
       "title_origin": "source",
       "status": "statement_in_text",
-      "statement_tex": "集合 $K$ に二つの二項演算 $+$，$\\cdot$ が与えられ，次の条件が成立するとき $K$ を体という．\n\\begin{enumerate}\n\\item 加法は結合的かつ可換であり，単位元 $0$ をもち，各元 $a$ は加法に関する逆元 $-a$ をもつ．\n\\item 乗法は結合的かつ可換であり，単位元 $1\\ne0$ をもち，各 $a\\ne0$ は乗法に関する逆元 $a^{-1}$ をもつ．\n\\item 任意の $a,b,c\\in K$ に対し $a(b+c)=ab+ac$ が成立する（分配律）．\n\\end{enumerate}\nここで $ab=a\\cdot b$，$a-b=a+(-b)$，$a/b=ab^{-1}$（$b\\ne0$）とする．自然数 $n$ に対し， $a^0=1$，$a^{n+1}=a^na$ と定める．単位元の一意性は $e=e*e'=e'$，逆元の一意性は $y=y*(x*z)=(y*x)*z=z$ から従う．",
+      "statement_tex": "集合 $K$ に二つの二項演算 $+$，$\\cdot$ が与えられ，次の条件が成立するとき $K$ を体という．\n\\begin{enumerate}\n\\item 加法は結合的かつ可換であり，単位元 $0$ をもち，各元 $a$ は加法に関する逆元 $-a$ をもつ．\n\\item 乗法は結合的かつ可換であり，単位元 $1\\ne0$ をもち，各 $a\\ne0$ は乗法に関する逆元 $a^{-1}$ をもつ．\n\\item 任意の $a,b,c\\in K$ に対し $a(b+c)=ab+ac$ が成立する（分配律）．\n\\end{enumerate}\nここで $ab=a\\cdot b$，$a-b=a+(-b)$，$a/b=ab^{-1}$（$b\\ne0$）とする．自然数 $n$ に対し， $a^0=1$，$a^{n+1}=a^na$ と定める．一般に結合的な演算 $*$ で $e,e'$ がともに単位元なら $e=e*e'=e'$．同じ元 $x$ の逆元が $y,z$ なら，単位元 $e$ に対し $y=y*e=y*(x*z)=(y*x)*z=e*z=z$ である．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 25,
@@ -365,7 +364,7 @@
       "title": "全順序と順序体",
       "title_origin": "source",
       "status": "statement_in_text",
-      "statement_tex": "集合 $X$ 上の二項関係 $\\le$ が，任意の $a,b,c\\in X$ について $a\\le a$，$a\\le b$ かつ $b\\le a$ なら $a=b$，$a\\le b\\le c$ なら $a\\le c$，さらに $a\\le b$ または $b\\le a$ を満たすとき，全順序という．$a<b$ は $a\\le b$ かつ $a\\ne b$ を表す．$a\\ge b$，$a>b$ はそれぞれ $b\\le a$，$b<a$ を表す．二元の大きい方を $\\max(a,b)$，小さい方を $\\min(a,b)$ と書く．\n体 $K$ が全順序をもち，$a\\le b$ なら $a+c\\le b+c$，$0<a$ かつ $0<b$ なら $0<ab$ が成り立つとき，順序体という．$a>0$ の元を正元，$a<0$ の元を負元といい，$a\\ge0$ を非負，$a\\le0$ を非正という．絶対値を $|a|=\\max(a,-a)$ と定義する．",
+      "statement_tex": "集合 $X$ 上の二項関係 $\\le$ が，任意の $a,b,c\\in X$ について $a\\le a$，$a\\le b$ かつ $b\\le a$ なら $a=b$，$a\\le b\\le c$ なら $a\\le c$，さらに $a\\le b$ または $b\\le a$ を満たすとき，全順序という．$a<b$ は $a\\le b$ かつ $a\\ne b$ を表す．$a\\ge b$，$a>b$ はそれぞれ $b\\le a$，$b<a$ を表す．二元の大きい方を $\\max(a,b)$，小さい方を $\\min(a,b)$ と書く．\n体 $K$ が全順序をもち，全ての $a,b,c\\in K$ について，$a\\le b$ なら $a+c\\le b+c$，$0<a$ かつ $0<b$ なら $0<ab$ が成り立つとき，順序体という．$a>0$ の元を正元，$a<0$ の元を負元といい，$a\\ge0$ を非負，$a\\le0$ を非正という．絶対値を $|a|=\\max(a,-a)$ と定義する．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 34,
@@ -386,7 +385,7 @@
       "title": null,
       "title_origin": "not_assigned",
       "status": "proof_or_solution_in_text",
-      "statement_tex": "順序体 $K$ において正元の積は正，非零元の平方は正である．$a,b,c\\in K$ について $a<b$ ならば $c>0$ に対し $ac<bc$，$c<0$ に対し $bc<ac$．",
+      "statement_tex": "順序体 $K$ において正元の積は正，非零元の平方は正である．任意の $a,b,c\\in K$ について $a<b$ ならば $c>0$ に対し $ac<bc$，$c<0$ に対し $bc<ac$．",
       "source": {
         "path": "lectures/CAL1/preview.tex",
         "first_line": 36,
@@ -3095,7 +3094,7 @@
       "tex_labels": [],
       "explicit_ref_labels": [],
       "prior_knowledge_ids": [],
-      "proof_or_solution_tex": "Taylor の等式に絶対値をとる．"
+      "proof_or_solution_tex": "Taylor の等式により $a,x$ の間にある実数 $\\xi$ が存在し，$f(x)-T_n(x)=f^{(n+1)}(\\xi)(x-a)^{n+1}/(n+1)!$．この $\\xi$ にも仮定の上界が使えるので，両辺の絶対値をとればよい．"
     },
     {
       "id": "CAL1-A4-P-14.5",
@@ -3669,5 +3668,22 @@
       "CAL1-A4-W-15.6"
     ],
     "proof_revision_commit": "8cf035aeb84a017a04a3739eff6263ebbe447fd1"
+  },
+  "revision_status": "clarity_revision_draft_pending_review",
+  "clarity_revision_2026_12_15": {
+    "base_commit": "059a9e4c238771622e74200d4089b3fe1633d767",
+    "base_ledger_blob_sha": "ffe1f4e607f141d93d1ba6564c48f88d58c4ceeb",
+    "edited_ids": [
+      "CAL1-A4-D-1.1",
+      "CAL1-A4-D-1.2",
+      "CAL1-A4-D-1.4",
+      "CAL1-A4-P-1.5",
+      "CAL1-A4-P-14.4"
+    ],
+    "report": "verification/clarity-20261215/README.md",
+    "scope": "改訂草稿。従前の組版・検証・査読履歴は旧版に属する。改訂箇所の形式検証、独立査読、PDF確認は未完了。",
+    "previous_version": {
+      "revision_status": "exposition_draft_unreconciled"
+    }
   }
 }

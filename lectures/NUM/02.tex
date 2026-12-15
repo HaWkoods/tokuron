@@ -24,11 +24,11 @@
  \frac{\|\hat x-x\|}{\|x\|}
  \le\kappa(A)\frac{\|\hat b-b\|}{\|b\|}.
 \]
-\proofhead $\hat x-x=A^{-1}(\hat b-b)$ から分子は $\|A^{-1}\|\|\hat b-b\|$ 以下．一方 $\|b\|\le\|A\|\|x\|$．これらを組み合わせる．\proofend
-\statement{系}{}近似解 $\hat x$ の残差 $r=b-A\hat x$ に対し $\|x-\hat x\|\le\|A^{-1}\|\|r\|$ である．
-\proofhead $A(x-\hat x)=r$ を用いる．残差が小さいだけでは解が正確とは限らない．相対残差を前の定理に適用すると，前進相対誤差の上界 $\kappa(A)\|r\|/\|b\|$ を得る．\proofend
+\proofhead $\hat x-x=A^{-1}(\hat b-b)$ から分子は $\|A^{-1}\|\|\hat b-b\|$ 以下．一方 $\|b\|\le\|A\|\|x\|$．正則性と $b\ne0$ により $x\ne0$ である．第二の評価から $1/\|x\|\le\|A\|/\|b\|$ を得る．第一の評価にこの不等式を掛けて $\kappa(A)=\|A^{-1}\|\|A\|$ を用いる．\proofend
+\statement{系}{}正則行列 $A$ と右辺 $b$ に対する $Ax=b$ の厳密解を $x$ とする．任意の近似解 $\hat x$ の残差 $r=b-A\hat x$ に対し $\|x-\hat x\|\le\|A^{-1}\|\|r\|$ である．
+\proofhead $A(x-\hat x)=r$ を用いる．残差が小さいだけでは解が正確とは限らない．$b\ne0$ の場合は $\hat b=A\hat x=b-r$ として前の定理を適用すると，前進相対誤差の上界 $\kappa(A)\|r\|/\|b\|$ を得る．\proofend
 \statement{例題}{}$A=\left(\begin{smallmatrix}1&1\\1&1+\epsilon\end{smallmatrix}\right)$，$\epsilon=10^{-6}$ とする．真の解 $x=(1,1)^t$ と近似解 $\hat x=(2,0)^t$ では残差は $(0,\epsilon)^t$ である．
-\solutionhead 最大成分ノルムで誤差は $1$ だが残差は $10^{-6}$ にすぎない．逆行列は $\epsilon^{-1}\left(\begin{smallmatrix}1+\epsilon&-1\\-1&1\end{smallmatrix}\right)$ なので $\kappa_\infty(A)=(2+\epsilon)^2/\epsilon$．この大きな条件数が微小残差の解釈を変える．\proofend
+\solutionhead 右辺は $b=Ax=(2,2+\epsilon)^t$，$A\hat x=(2,2)^t$ なので $b-A\hat x=(0,\epsilon)^t$，一方 $x-\hat x=(-1,1)^t$ である．最大成分ノルムで誤差は $1$ だが残差は $10^{-6}$ にすぎない．逆行列は $\epsilon^{-1}\left(\begin{smallmatrix}1+\epsilon&-1\\-1&1\end{smallmatrix}\right)$ なので $\kappa_\infty(A)=(2+\epsilon)^2/\epsilon$．この大きな条件数が微小残差の解釈を変える．\proofend
 
 \statement{例題}{（Mathematica実習）}次のコードを新規ノートブックで上から実行し，計算を検討せよ．
 \begin{verbatim}
@@ -46,6 +46,6 @@ Print[Table[{k, N[Norm[{{1,1},{1,1+10^-k}},Infinity]
   Norm[Inverse[{{1,1},{1,1+10^-k}}],Infinity]]},
   {k,1,12}]//TableForm];
 \end{verbatim}
-\solutionhead \verb|.| は行列・ベクトルの積（単なる要素ごとの積とは異なる）である．\verb|Norm[v,Infinity]| は最大成分ノルム，行列では最大行和ノルム．\verb|Inverse| は逆行列を求める．本実習では小行列の条件数の確認に使うが，一般に連立方程式を解くためだけに逆行列を明示的に求めるのは避ける．$\epsilon$ が小さくなるほど問題の条件が悪化することを確かめよ．\proofend
+\solutionhead \verb|.| は行列・ベクトルの積（単なる要素ごとの積とは異なる）である．\verb|Norm[v,Infinity]| は最大成分ノルム，行列では最大行和ノルム．\verb|Inverse| は逆行列を求める．本実習では小行列の条件数の確認に使うが，一般に連立方程式を解くためだけに逆行列を明示的に求めるのは避ける．コード中の \verb|eps| は前例の行列の右下成分を $1+\epsilon$ とする実数 $\epsilon=10^{-6}$ である．表では整数 $k=1,\ldots,12$ に対して $\epsilon=10^{-k}$ とする．前例の式は $\kappa_\infty(A)=4\cdot10^k+4+10^{-k}$ となるので，これと出力を照合せよ．\proofend
 \statement{問}{}$f(x)=\log x$ の相対条件数を求め，$x$ が $1$ に近い場合を考察せよ．
 \statement{問}{}上の行列で真の右辺の第2成分に $10^{-8}$ を加え，\verb|LinearSolve| で解を計算せよ．$\epsilon$ を $10^{-2},10^{-6},10^{-10}$ に変え，実際の前進誤差と上界を比較せよ．

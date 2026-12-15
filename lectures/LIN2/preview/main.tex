@@ -47,7 +47,7 @@
 \[(x+U)+(y+U)=(x+y)+U,\qquad a(x+U)=ax+U\]
 で定める．$q:V\to V/U$, $q(x)=x+U$ を商写像という．\end{df}
 \begin{pr}[商空間の線形性]\label{quot} 体 $\F$ 上の有限次元線形空間 $V$ の部分空間 $U$ と商写像 $q:V\to V/U$ をとる．商空間の加法とスカラー倍は代表元によらず定まり，$V/U$ は線形空間となる．$q$ は全射線形写像で $\ker q=U$，$\dim V/U=\dim V-\dim U$ である．\end{pr}
-\begin{proof} $x,y\in V$ に対し $x\sim y$ を $x-y\in U$ によって定める．$U$ は零元を含み，加法と加法逆元に閉じているので，これは同値関係である．$x,x',y,y'\in V$，$a\in\F$ に対し $x-x',y-y'\in U$ なら
+\begin{proof} 任意の $x,y\in V$ に対し $x\sim y$ を $x-y\in U$ によって定める．$U$ は零元を含み，加法と加法逆元に閉じているので，これは同値関係である．$x,x',y,y'\in V$，$a\in\F$ に対し $x-x',y-y'\in U$ なら
 \[
 (x+y)-(x'+y')=(x-x')+(y-y')\in U,\qquad ax-ax'=a(x-x')\in U.
 \]
@@ -59,7 +59,7 @@
 を得る．\end{proof}
 \begin{thm}[商写像の普遍性]\label{quniv} 同じ体 $\F$ 上の有限次元線形空間 $V,W$ と部分空間 $U\subset V$，商写像 $q:V\to V/U$ をとる．線形写像 $T:V\to W$ に対し $U\subset\ker T$ であることと，$T=\bar Tq$ を満たす線形写像 $\bar T:V/U\to W$ が存在することは同値である．存在すれば一意である．\end{thm}
 \begin{proof} $T=\bar Tq$ なら $u\in U$ に対して $q(u)=0$ であり，$T(u)=\bar T(0)=0$ となる．従って $U\subset\ker T$ は必要である．
-逆に $U\subset\ker T$ とする．$x,y\in V$ に対し $x+U=y+U$ なら $x-y\in U$ なので $T(x)-T(y)=T(x-y)=0$．従って集合と論理 定理9.6 により
+逆に $U\subset\ker T$ とする．任意の $x,y\in V$ に対し $x+U=y+U$ なら $x-y\in U$ なので $T(x)-T(y)=T(x-y)=0$．従って集合と論理 定理9.6 により
 \[
 \bar T:V/U\longrightarrow W,\qquad \bar T(x+U)=T(x)
 \]
@@ -111,12 +111,12 @@ f(v)=\sum_i a_if(v_i)=\left(\sum_i f(v_i)v_i^*\right)(v)
 
 \begin{df}[双対写像] 同じ体 $\F$ 上の有限次元線形空間 $V,W$ の間の線形写像 $T:V\to W$ の双対写像 $T^*:W^*\to V^*$ を $T^*f=f\circ T$ で定める．ここでの星印は代数的双対を表す．\end{df}
 \begin{pr}[双対の演算法則]\label{dualcalc} 同じ体 $\F$ 上の有限次元線形空間 $V,W,Z$ をとる．線形写像 $T,R:V\to W$，$S:W\to Z$ および $a,b\in\F$ に対し，双対写像は線形であり，$(ST)^*=T^*S^*$，$I^*=I$，$(aT+bR)^*=aT^*+bR^*$ である．\end{pr}
-\begin{proof} $f\in W^*$ に対して $T^*f=f\circ T$ は線形汎関数である．また $f,g\in W^*$ と $a,b\in\F$ に対し $(af+bg)\circ T=a(f\circ T)+b(g\circ T)$ だから，$T^*:W^*\to V^*$ は線形である．
+\begin{proof} 任意の $f\in W^*$ に対して $T^*f=f\circ T$ は線形汎関数である．また $f,g\in W^*$ と $a,b\in\F$ に対し $(af+bg)\circ T=a(f\circ T)+b(g\circ T)$ だから，$T^*:W^*\to V^*$ は線形である．
 $h\in Z^*$，$v\in V$ について
 \[
 ((ST)^*h)(v)=h(S(Tv))=(T^*(S^*h))(v)
 \]
-であり，従って $(ST)^*=T^*S^*$．合成の順序が逆になるのは，汎関数を終域側から引き戻すためである．同様に $(I^*f)(v)=f(v)$ より $I^*=I$．さらに
+であり，従って $(ST)^*=T^*S^*$．合成の順序が逆になるのは，汎関数を終域側から引き戻すためである．恒等写像 $I_V:V\to V$ については任意の $\varphi\in V^*$ と $v\in V$ に対し $(I_V^*\varphi)(v)=\varphi(I_Vv)=\varphi(v)$ なので $I_V^*=I_{V^*}$．さらに
 \[
 ((aT+bR)^*f)(v)=f(aTv+bRv)=a(T^*f)(v)+b(R^*f)(v)
 \]
@@ -133,9 +133,9 @@ $h\in Z^*$，$v\in V$ について
 \begin{thm}[核・像の双対関係]\label{dualkernel} 同じ体 $\F$ 上の有限次元線形空間 $V,W$ の間の線形写像 $T:V\to W$ に対して，$\ker T^*=(\im T)^0$，$\im T^*=(\ker T)^0$，$\rank T^*=\rank T$ である．\end{thm}
 \begin{proof} 最初の等式は定義による．任意の $f\in W^*$ に対して $T^*f$ は $\ker T$ 上零である．次元定理（線形代数学 I 定理10.1）と定理\ref{ann}で $\dim\im T^*=\dim W^*-\dim(\im T)^0=\dim\im T$ を得る．定理\ref{ann}と次元定理により $\dim(\ker T)^0=\dim V-\dim\ker T=\dim\im T$ である．従って先の包含の両辺の次元が等しく，第二式も成り立つ．\end{proof}
 \begin{cor}[双対による単射・全射の交換] 同じ体 $\F$ 上の有限次元線形空間 $V,W$ と線形写像 $T:V\to W$ をとる．$T$ が単射であることと $T^*$ が全射であることは同値であり，$T$ が全射であることと $T^*$ が単射であることも同値である．\end{cor}
-\begin{proof} 定理\ref{dualkernel}の階数公式と次元定理による．\end{proof}
-\begin{thm}[二重双対]\label{bidual} 同じ体 $\F$ 上の有限次元線形空間 $V,W$ と線形写像 $T:V\to W$ をとる．$j_V:V\to V^{**}$，$j_V(v)(f)=f(v)$ は同型であり，$j_W T=T^{**}j_V$ が成り立つ．\end{thm}
-\begin{proof} $v\in V$ を固定すると，$f\mapsto f(v)$ は $V^*$ 上の線形汎関数であるから $j_V(v)\in V^{**}$ が定まる．さらに任意の $v,w\in V$，$a,b\in\F$，$f\in V^*$ に対し $j_V(av+bw)(f)=af(v)+bf(w)$ なので $j_V$ は線形である．
+\begin{proof} 定理\ref{dualkernel}より $T$ と $T^*:W^*\to V^*$ の階数は等しい．共通の値を $r$ とする．次元定理より $T$ が単射である条件は $r=\dim V=\dim V^*$，すなわち $T^*$ の全射性である．同じく $T$ が全射である条件は $r=\dim W=\dim W^*$，すなわち $T^*$ の単射性である．\end{proof}
+\begin{thm}[二重双対]\label{bidual} 同じ体 $\F$ 上の有限次元線形空間 $V,W$ と線形写像 $T:V\to W$ をとる．$j_V:V\to V^{**}$，$j_V(v)(f)=f(v)$（$v\in V,\ f\in V^*$）は同型であり，$j_W T=T^{**}j_V$ が成り立つ．\end{thm}
+\begin{proof} 任意の $v\in V$ を固定すると，$f\mapsto f(v)$ は $V^*$ 上の線形汎関数であるから $j_V(v)\in V^{**}$ が定まる．さらに任意の $v,w\in V$，$a,b\in\F$，$f\in V^*$ に対し $j_V(av+bw)(f)=af(v)+bf(w)$ なので $j_V$ は線形である．
 $v\ne0$ なら $v$ を含む基底をとり，その基底における $v$ の係数を取り出す汎関数 $f$ を選べる．このとき $j_V(v)(f)=1$ なので $j_V(v)\ne0$．よって $j_V$ は単射である．定理\ref{dualbasis}を二度用いて $\dim V^{**}=\dim V^*=\dim V$ を得るから，等次元間の単射は同型である（線形代数学 I 系10.3）．
 最後に $v\in V,f\in W^*$ とすると
 \[
@@ -167,7 +167,7 @@ $v\ne0$ なら $v$ を含む基底をとり，その基底における $v$ の�
 \begin{proof} 零空間の場合は空基底でよい．非零の $e\in V$ を選ぶと非退化性により $b(e,f)\ne0$ なる $f\in V$ がある．スカラー倍で $b(e,f)=1$ とする．$P=\Span(e,f)$ とし $Q=\{x\in V:b(e,x)=b(f,x)=0\}$ とおく．任意の $x\in V$ に対し
 \[x=-b(f,x)e+b(e,x)f+q,\quad q\in Q\]
 と書ける．$P\cap Q=0$ は $b(e,f)=1,b(f,e)=-1$ から従う．従って $V=P\oplus Q$．$Q$ 上の形式の核に属する元は $P$ とも直交するので全体の核に属し，零である．$Q$ に帰納法を適用する．\end{proof}
-\begin{df}[テンソル積]\label{tensorlin} 有限次元線形空間 $V,W$ に対し，$V^*\times W^*\to\F$ の双線形形式全体を $V\otimes_\F W$ と定める．$v\in V,w\in W$ に対し
+\begin{df}[テンソル積]\label{tensorlin} 有限次元線形空間 $V,W$ に対し，$V^*\times W^*\to\F$ の双線形形式全体を $V\otimes_\F W$ と定める．任意の $v\in V,w\in W$ に対し
 \[(v\otimes w)(\lambda,\mu)=\lambda(v)\mu(w)\]
 とおく．この元を単純テンソルという．\end{df}
 \begin{thm}[テンソル積の基底と普遍性]\label{tensoruniv} 同じ体 $\F$ 上の有限次元線形空間 $V,W$ と同じ体上の線形空間 $Z$ をとる．$V,W$ の基底を $(e_i),(f_j)$ とすると $(e_i\otimes f_j)_{i,j}$ は $V\otimes W$ の基底である．従って $\dim(V\otimes W)=\dim V\dim W$．任意の双線形写像 $B:V\times W\to Z$ は一意な線形写像 $\widetilde B:V\otimes W\to Z$ を通じ $B(v,w)=\widetilde B(v\otimes w)$ と表される．\end{thm}
@@ -335,7 +335,7 @@ M\begin{pmatrix}I&-A^{-1}B\\0&I\end{pmatrix}
 \]
 をもつ．商写像 $q$ によって $V_{j+1}=q^{-1}(\bar V_j)$ とおく．$x\in V_{j+1}$ なら $q(Tx)=\bar Tq(x)\in\bar V_j$ だから $Tx\in V_{j+1}$，すなわち不変である．また $q|_{V_{j+1}}$ は $\bar V_j$ への全射で核は $U$ なので次元定理から $\dim V_{j+1}=1+j$．
 従って $V_0=0$ を加えて $0=V_0\subset V_1=U\subset\cdots\subset V_n=V$ という不変旗が得られる．命題\ref{flag}により $T$ は三角化可能である．この方法では固有ベクトルを一つ選んだ後，残りを補空間への制限ではなく商空間で扱っている．補空間が不変とは限らないからである．\end{proof}
-\begin{thm}[Cayley--Hamiltonの定理]\label{ch} 任意の体上の有限次元作用素について $\chi_T(T)=0$ が成り立つ．\end{thm}
+\begin{thm}[Cayley--Hamiltonの定理]\label{ch} 任意の体 $\F$ 上の有限次元線形空間 $V$ と線形作用素 $T:V\to V$ に対し，その特性多項式を $\chi_T$ とすると $\chi_T(T)=0$ が成り立つ．\end{thm}
 \begin{proof} $n=\dim V$ とする．$n=0$ では $\chi_T=1$ かつ $I=0$ なので成立する．$n>0$ とし，ある基底に関する $T$ の行列 $A\in M_n(\F)$ に対し多項式行列
 \[
 B(X)=\operatorname{adj}(XI-A)=\sum_{j=0}^{n-1}B_jX^j
@@ -356,7 +356,7 @@ B_{j-1}-AB_j=c_jI\qquad(0\le j\le n).
 \]
 実際，第一の和の非零になり得る項は添字を $k=j-1$ とすれば $\sum_{k=0}^{n-1}A^{k+1}B_k$ であり，第二の和と一致する．従って $\chi_T(A)=0$．行列表示の基本公式（線形代数学 I 定理11.4）より $\chi_T(T)=0$ となる．\end{proof}
 \begin{cor}[最小多項式と特性多項式]\label{mindiv} 体 $\F$ 上の有限次元線形空間 $V$ の線形作用素 $T:V\to V$ に対して，$m_T\mid\chi_T$，特に $\deg m_T\le\dim V$．\end{cor}
-\begin{proof} 定理\ref{ch}と定理\ref{minimal}による．\end{proof}
+\begin{proof} $m_T$ を最小多項式，$\chi_T$ を特性多項式とする．定理\ref{ch}より $\chi_T(T)=0$．定理\ref{minimal}により $T$ を零化する多項式は全て $m_T$ の倍数であるから $m_T\mid\chi_T$．$\deg\chi_T=\dim V$ なので次数の不等式も従う．\end{proof}
 \begin{worked}[逆行列の多項式表示] $\F=\R$ とし，$A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$ の逆行列をCayley--Hamiltonの定理から求めよ．\end{worked}
 \begin{sol} $\chi_A=X^2-5X-2$ なので $A(A-5I)=2I$．従って $A^{-1}=(A-5I)/2$．\end{sol}
 \begin{problem} $n\ge1$ とし，$A$ が $n$ 次可逆行列なら $A^{-1}$ が $A$ の次数 $n-1$ 以下の多項式で表されることを示せ．\end{problem}
@@ -542,7 +542,7 @@ u_j=v_j-\sum_{i<j}\ip{v_j}{e_i}e_i
 である．もし $u_j=0$ なら $v_j\in\Span(e_1,\ldots,e_{j-1})=\Span(v_1,\ldots,v_{j-1})$ となり，元の列の独立性に反する．従って $e_j=u_j/\norm{u_j}$ が定義でき，正規直交性が保たれる．
 構成式から $e_j$ は $\Span(v_1,\ldots,v_j)$ に属し，逆に $v_j=\norm{u_j}e_j+\sum_{i<j}\ip{v_j}{e_i}e_i$ だから $v_j$ は $\Span(e_1,\ldots,e_j)$ に属する．先行部分の生成空間は一致しているので，$j$ 段目でも一致する．これを帰納的に繰り返す．特に $V$ の基底から出発すれば正規直交基底を得る．線形代数学 I 定理12.8の構成と同じである．\end{proof}
 \begin{cor}[正規直交座標]\label{oncoord} 実または複素の有限次元内積空間 $V$ と $x\in V$ をとる．正規直交基底 $(e_i)$ に対して $x=\sum_i\ip{x}{e_i}e_i$，$\norm{x}^2=\sum_i|\ip{x}{e_i}|^2$．\end{cor}
-\begin{proof} 基底表示を各 $e_i$ との内積で評価し，その表示の内積を展開する．\end{proof}
+\begin{proof} $n=\dim V$ とし，基底表示を $x=\sum_{i=1}^n a_i e_i$ と書く．各 $j=1,\ldots,n$ について $\ip{x}{e_j}=\sum_i a_i\ip{e_i}{e_j}=a_j$．従って $\norm{x}^2=\ip{x}{x}=\sum_i\overline{a_i}\ip{x}{e_i}=\sum_i|a_i|^2$．\end{proof}
 \begin{worked}[複素空間の直交化] $\C^2$ の標準内積で $(1,i),(1,0)$ を直交化せよ．\end{worked}
 \begin{sol} $e_1=(1,i)/\sqrt2$，$u_2=(1,-i)/2$ なので $e_2=(1,-i)/\sqrt2$ である．\end{sol}
 \begin{problem} 実または複素の有限次元内積空間 $V$ と $x,y\in V$ をとる．$\norm{x+y}^2+\norm{x-y}^2=2\norm{x}^2+2\norm{y}^2$ を示せ．\end{problem}
@@ -626,11 +626,11 @@ y=\sum_i\overline{f(e_i)}e_i
 \]
 だから，随伴をとる操作は複素数について共役線形である．実数体では共役は恒等となる．\end{proof}
 \begin{thm}[随伴の核と像]\label{adjker} 同じ体 $\F=\R$ または $\C$ 上の有限次元内積空間 $V,W$ の間の線形写像 $T:V\to W$ に対し，$\ker T^\dagger=(\im T)^\perp$，$\im T^\dagger=(\ker T)^\perp$．また $\ker(T^\dagger T)=\ker T$．\end{thm}
-\begin{proof} $y\in W$ に対して $T^\dagger y=0$ はすべての $x\in V$ で $\ip{Tx}{y}=0$ と同値である．第一式を $T^\dagger$ に適用し命題\ref{adjcalc}を用いると $\ker T=(\im T^\dagger)^\perp$ である．定理\ref{orthdec}の直交分解から $(U^\perp)^\perp=U$ が従う（直交分解した元の $U^\perp$ 成分は自己内積が0となる）ので第二式を得る．$T^\dagger Tx=0$ なら $\norm{Tx}^2=\ip{T^\dagger Tx}{x}=0$ より $Tx=0$，逆包含は明らかである．\end{proof}
+\begin{proof} 任意の $y\in W$ に対して $T^\dagger y=0$ はすべての $x\in V$ で $\ip{Tx}{y}=0$ と同値である．第一式を $T^\dagger$ に適用し命題\ref{adjcalc}を用いると $\ker T=(\im T^\dagger)^\perp$ である．定理\ref{orthdec}の直交分解から $(U^\perp)^\perp=U$ が従う（直交分解した元の $U^\perp$ 成分は自己内積が0となる）ので第二式を得る．$T^\dagger Tx=0$ なら $\norm{Tx}^2=\ip{T^\dagger Tx}{x}=0$ より $Tx=0$，逆包含は明らかである．\end{proof}
 \begin{df}[自己随伴・正規・ユニタリ] 実または複素の有限次元内積空間 $V$ をとる．作用素 $T$ について $T=T^\dagger$ のとき自己随伴，$TT^\dagger=T^\dagger T$ のとき正規，$T^\dagger T=TT^\dagger=I$ のときユニタリという．実内積空間では最後のものを直交作用素ともいう．\end{df}
 \begin{pr}[ユニタリ作用素の特徴づけ]\label{unitary} 実または複素の有限次元内積空間 $V$ の線形作用素 $T:V\to V$ について，ユニタリ性は内積を保存することと同値であり，正規直交基底を正規直交基底に移すこととも同値である．\end{pr}
 \begin{proof} 内積保存と $T^\dagger T=I$ は随伴の定義式から同値．このとき単射であり等次元なので可逆（線形代数学 I 系10.3），従って $TT^\dagger=I$．基底については内積を展開して確認できる．\end{proof}
-\begin{pr}[正規作用素のノルム等式]\label{normalnorm} 実または複素の有限次元内積空間 $V$ の線形作用素 $T:V\to V$ と $x\in V$ をとる．$T$ が正規なら $\norm{Tx}=\norm{T^\dagger x}$．$\lambda\in\F$ について $T-\lambda I$ も正規であり，$\ker(T-\lambda I)=\ker(T^\dagger-\bar\lambda I)$．\end{pr}
+\begin{pr}[正規作用素のノルム等式]\label{normalnorm} 実または複素の有限次元内積空間 $V$ の線形作用素 $T:V\to V$ と $x\in V$ をとる．$T$ が正規なら $\norm{Tx}=\norm{T^\dagger x}$．任意の $\lambda\in\F$ について $T-\lambda I$ も正規であり，$\ker(T-\lambda I)=\ker(T^\dagger-\bar\lambda I)$．\end{pr}
 \begin{proof} 随伴の定義と共役対称性により $\norm{Tx}^2=\ip{T^\dagger Tx}{x}$，$\norm{T^\dagger x}^2=\ip{TT^\dagger x}{x}$ である．正規性は $T^\dagger T=TT^\dagger$ という等式だから二つのノルムは等しい．
 任意の $\lambda\in\F$ に対し $S=T-\lambda I$ とおくと命題\ref{adjcalc}より $S^\dagger=T^\dagger-\bar\lambda I$ である．従って
 \[
@@ -653,7 +653,7 @@ SS^\dagger&=TT^\dagger-\bar\lambda T-\lambda T^\dagger+|\lambda|^2I.
 \begin{thm}[複素正規作用素のスペクトル定理]\label{spectral} 複素有限次元内積空間上の作用素 $T$ が正規であることと，正規直交基底によって対角化できることは同値である．\end{thm}
 \begin{proof} 正規直交基底に関する $T$ の行列が対角行列なら，命題\ref{adj}により随伴の行列も共役対角行列である．二つの対角行列は交換するから $T$ は正規である．
 逆に $T$ を正規とし，次元について帰納法を行う．零次元では空基底でよい．正の次元では系\ref{ceig}により固有ベクトルが存在し，規格化して $Te=\lambda e$，$\norm e=1$ とできる．命題\ref{normalnorm}による核の一致から $T^\dagger e=\bar\lambda e$ である．ここで正規性を用いて $T$ の固有ベクトルが随伴の固有ベクトルにもなることを得た．
-$M=\{x\in V:\ip{x}{e}=0\}=e^\perp$ とする．$x\in M$ に対して
+$M=\{x\in V:\ip{x}{e}=0\}=e^\perp$ とする．任意の $x\in M$ に対して
 \[
 \ip{Tx}{e}=\ip{x}{T^\dagger e}=\lambda\ip{x}{e}=0,\qquad
 \ip{T^\dagger x}{e}=\ip{x}{Te}=\bar\lambda\ip{x}{e}=0.
@@ -729,7 +729,7 @@ Tx-b\in(\im T)^\perp
 P_{\im T}b=\sum_{j=1}^r\ip{b}{u_j}u_j.
 \]
 $Tv_j=\sigma_j u_j$ に着目し，$x_0=\sum_{j=1}^r(\ip{b}{u_j}/\sigma_j)v_j$ とおけば $Tx_0=P_{\im T}b$ となる．また $\ker T=\Span(v_{r+1},\ldots,v_{\dim V})$ なので $x_0\perp\ker T$ である．
-他の解 $x$ は $Tx=Tx_0$ を満たすことと $x-x_0\in\ker T$ であることが同値だから，解全体は $x_0+\ker T$ である．$z\in\ker T$ に対して $\norm{x_0+z}^2=\norm{x_0}^2+\norm z^2$（系\ref{norm}）なので，$z=0$ の場合に限りノルムが最小である．従って $x_0$ は一意の最小ノルム解となる．\end{proof}
+他の解 $x$ は $Tx=Tx_0$ を満たすことと $x-x_0\in\ker T$ であることが同値だから，解全体は $x_0+\ker T$ である．任意の $z\in\ker T$ に対して $\norm{x_0+z}^2=\norm{x_0}^2+\norm z^2$（系\ref{norm}）なので，$z=0$ の場合に限りノルムが最小である．従って $x_0$ は一意の最小ノルム解となる．\end{proof}
 \begin{worked}[直線による近似] 三点 $(0,1),(1,2),(2,2)$ に直線 $y=a+bx$ を最小二乗法であてはめよ．\end{worked}
 \begin{sol} $T=\begin{pmatrix}1&0\\1&1\\1&2\end{pmatrix}$，$c=(1,2,2)^{\mathsf t}$ とおく．正規方程式は $3a+3b=5$，$3a+5b=6$．従って $b=1/2$，$a=7/6$ である．\end{sol}
 \begin{df}[Frobeniusノルム] 同じ体 $\F=\R$ または $\C$ 上の有限次元内積空間 $V,W$ をとる．$T:V\to W$ に対し，$V$ の正規直交基底 $(e_j)$ を用いて $\norm{T}_{\mathrm F}=(\sum_j\norm{Te_j}^2)^{1/2}$ と定める．$V,W$ の正規直交基底に関する行列 $A=(a_{ij})$ では $\norm{T}_{\mathrm F}^2=\sum_{i,j}|a_{ij}|^2$ である．\end{df}

@@ -32,9 +32,8 @@ $\norm{STx}\le\norm S\norm{Tx}\le\norm S\norm T\norm x$ であるから合成の
 ノルム空間 $X$ とBanach空間 $Y$ に対して $\mathcal L(X,Y)$ はBanach空間である．
 \end{thm}
 \begin{proof}
-作用素ノルムでのCauchy列 $(T_n)$ に対して任意の $x$ で
-$\norm{T_nx-T_mx}\le\norm{T_n-T_m}\norm x$．従って $Tx=\lim_nT_nx$ が存在する．命題\ref{normops}により $T$ は線形である．
-$\varepsilon>0$ に対し $m,n\ge N$ で $\norm{T_n-T_m}<\varepsilon$ とする．固定した $n,x$ で $m\to\infty$ とすれば
+作用素ノルムでのCauchy列 $(T_n)$ に対して任意の $x\in X$ で $\norm{T_nx-T_mx}\le\norm{T_n-T_m}\norm x$．従って $Tx=\lim_nT_nx$ が存在する．命題\ref{normops}により $T$ は線形である．
+任意の $\varepsilon>0$ に対し，Cauchy性より $x$ に依存しない正整数 $N$ が存在し，全ての $m,n\ge N$ で $\norm{T_n-T_m}<\varepsilon$ となる．固定した $n,x$ で $m\to\infty$ とすれば
 $\norm{T_nx-Tx}\le\varepsilon\norm x$．従って $\norm{Tx}\le(\norm{T_N}+\varepsilon)\norm x$ となり $T$ は有界である．単位球で上限をとれば $\norm{T_n-T}\le\varepsilon$ を得る．
 \end{proof}
 \begin{thm}[Neumann級数]\label{neumann}

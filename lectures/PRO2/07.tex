@@ -11,15 +11,15 @@ $X\le Y$ a.s. なら $\E[X\mid\mathcal G]\le\E[Y\mid\mathcal G]$．従って $|\
  \E[HX\mid\mathcal G]=H\E[X\mid\mathcal G].
 \]
 $H$ が非有界でも $HX$ と $H\E[X\mid\mathcal G]$ が可積分なら同式が成り立つ．
-\proofhead $A\in\mathcal G$ に対して第6回の試験関数に $\ind_AH$ を取ると定義式を得る．非有界の場合は $H_n=H\ind_{\{|H|\le n\}}$ に適用し，両積の絶対値を優関数として優収束を使う．\proofend
+\proofhead $Y=\E[X\mid\mathcal G]$ とし，任意の $A\in\mathcal G$ を固定する．$H$ が有界なら $\ind_A H$ は有界な $\mathcal G$ 可測関数なので $\E[\ind_A HX]=\E[\ind_A HY]$ である．$H$ が非有界なら正整数 $n$ ごとに $H_n=H\ind_{\{|H|\le n\}}$ と置き，この等式を $H_n$ に適用する．左右の被積分関数はそれぞれ可積分な $|HX|,|HY|$ で抑えられるので，優収束定理により $n\to\infty$ として同じ等式を得る．$HY$ は $\mathcal G$ 可測なので条件付き期待値の一意性から主張が従う．\proofend
 \statement{定理}{（塔の性質）}確率空間 $(\Omega,\F,\Pp)$ 上の可積分な実数値確率変数 $X$ と部分 $\sigma$ 代数 $\mathcal H\subset\mathcal G\subset\F$ について
 \[
  \E[\E[X\mid\mathcal G]\mid\mathcal H]=\E[X\mid\mathcal H].
 \]
 また $X$ が $\mathcal G$ 可測なら $\E[X\mid\mathcal G]=X$．
 \proofhead $A\in\mathcal H$ 上で左辺を積分すると内側の条件付き期待値の積分，さらに $X$ の積分に等しい．$\mathcal H$ 可測性と一意性から従う．後半は $X$ 自身が定義式を満たすことによる．\proofend
-\statement{命題}{（独立な情報）}$\sigma(X)$ と $\mathcal G$ が独立であれば $\E[X\mid\mathcal G]=\E X$．
-\proofhead $A\in\mathcal G$ に対し $X$ と $\ind_A$ は独立であるから第5回の期待値の積公式により $\E(X\ind_A)=\E X\,\Pp(A)$．定数 $\E X$ が定義式を満たす．\proofend
+\statement{命題}{（独立な情報）}確率空間 $(\Omega,\F,\Pp)$ 上の可積分な実数値確率変数 $X$ と部分 $\sigma$ 代数 $\mathcal G\subset\F$ に対し，$\sigma(X)$ と $\mathcal G$ が独立であれば $\E[X\mid\mathcal G]=\E X$．
+\proofhead 任意の $A\in\mathcal G$ に対し $X$ と $\ind_A$ は独立であるから第5回の期待値の積公式により $\E(X\ind_A)=\E X\,\Pp(A)$．定数 $\E X$ が定義式を満たす．\proofend
 \statement{定理}{（条件付きJensenの不等式）}$\phi:\R\to\R$ が凸で $X,\phi(X)$ が可積分なら
 \[
  \phi(\E[X\mid\mathcal G])\le\E[\phi(X)\mid\mathcal G].

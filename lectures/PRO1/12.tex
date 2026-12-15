@@ -13,7 +13,7 @@ $R\to\infty$ で第一項は0となる．同じ計算を $x^2$ に適用する�
 \proofhead $|x|\phi(x)$ は両半直線上で積分可能である（$\phi'(x)=-x\phi(x)$）．奇関数 $x\phi(x)$ の全積分は0．部分積分により
 \[\int_{-R}^R x^2\phi(x)\,dx=-[x\phi(x)]_{-R}^R+\int_{-R}^R\phi(x)\,dx\to1.\]
 非負の積分なので二次モーメントの収束も得られる．\proofend
-\statement{定義}{（正規分布）} $Z$ は標準正規分布の値とし，$\phi$ はその密度とする． $\mu\in\R,\sigma>0$ に対し $\frac1\sigma\phi((x-\mu)/\sigma)$ を密度とする分布を $N(\mu,\sigma^2)$ と書く．前回の変換公式によって $\mu+\sigma Z$ の分布に一致し，期待値は $\mu$，分散は $\sigma^2$ である．
+\statement{定義}{（正規分布）} $Z$ は標準正規分布の値とし，$\phi$ はその密度とする． 任意の $\mu\in\R,\sigma>0$ に対し $\frac1\sigma\phi((x-\mu)/\sigma)$ を密度とする分布を $N(\mu,\sigma^2)$ と書く．前回の変換公式によって $\mu+\sigma Z$ の分布に一致し，期待値は $\mu$，分散は $\sigma^2$ である．
 \statement{命題}{（正規分布の尾の評価）} $\phi(x)=(2\pi)^{-1/2}e^{-x^2/2}$ を標準正規密度とする． $a>0$ なら
 \[\left(\frac1a-\frac1{a^3}\right)\phi(a)\le\int_a^\infty\phi(x)\,dx\le\frac{\phi(a)}a.\]
 \proofhead $x\ge a$ において $\phi(x)\le x\phi(x)/a=-\phi'(x)/a$ を積分して上界を得る．さらに部分積分から $\int_a^\infty\phi(x)\,dx=\phi(a)/a-\int_a^\infty\phi(x)/x^2\,dx$．残項を $a^{-2}\int_a^\infty\phi(x)\,dx\le\phi(a)/a^3$ で抑える．\proofend
@@ -28,7 +28,7 @@ $R\to\infty$ で第一項は0となる．同じ計算を $x^2$ に適用する�
 \statement{例題}{（正規分布と指数分布の尾）} 標準正規分布の尾関数 $Q(a)=\int_a^\infty\phi(x)\,dx$ と，率1の指数分布の尾関数 $e^{-a}$ を比較する．
 \solutionhead 前出の評価により $a>0$ で $0\le e^a Q(a)\le (a\sqrt{2\pi})^{-1}\exp(a-a^2/2)\to0$．従って正規分布の右尾は指数分布よりも速く減衰する．平均や分散だけでなく，尾確率の減衰の仕方も分布の重要な特徴となる．
 \statement{問}{（対称な分布の分位点）} $X\sim N(\mu,\sigma^2)$ の中央値を求め，中央値が一意であることを示せ．
-\statement{例題}{（待ち時間を変数変換する）} $U$ を $(0,1)$ の一様分布の値とする．$\lambda>0$ に対して $T=-\lambda^{-1}\log U$ の分布を求める．
+\statement{例題}{（待ち時間を変数変換する）} $U$ を $(0,1)$ の一様分布の値とする．任意の実数 $\lambda>0$ に対して $T=-\lambda^{-1}\log U$ の分布を求める．
 \solutionhead $t\ge0$ では $T>t$ は $U<e^{-\lambda t}$ と同値であり，その区間確率は $e^{-\lambda t}$ である．従って $T$ は指数分布に従う．一様な値を非線形に変換すると，一様でない密度を実現できる．逆に指数分布の $T$ を $e^{-\lambda T}$ で変換すれば，$(0,1)$ の一様分布が得られる．いずれの計算にも一般の確率測度の構成は必要でない．
 
 \medskip

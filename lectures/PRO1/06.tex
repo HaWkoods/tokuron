@@ -9,7 +9,7 @@
 \proofhead 標本空間を $X$ の値ごとに分割すると，繊維上で $g(X)$ は定数 $g(x)$ である．従って各繊維上の和は $g(x)p_X(x)$ に等しい．\proofend
 \statement{定義}{（指示関数）} 有限確率空間 $(\Omega,p)$ を固定し，その確率を $\Pp$ とする． $A$ を事象とする． 事象 $A$ に対し $\ind_A(\omega)=1$ ($\omega\in A$)，$0$ ($\omega\notin A$) と定める．$\E\ind_A=\Pp(A)$．また $\ind_{A\cap B}=\ind_A\ind_B$ である．
 \statement{命題}{（個数の期待値）} 有限確率空間 $(\Omega,p)$ を固定し，その確率を $\Pp$ とする． $A_1,\ldots,A_n$ を事象とする． $N=\sum_{i=1}^n\ind_{A_i}$ とすれば $\E N=\sum_i\Pp(A_i)$．独立性は仮定しない．
-\proofhead 線形性と指示関数の期待値を用いる．\proofend
+\proofhead 任意の $i$ について $\E\ind_{A_i}=\sum_{\omega\in A_i}p(\omega)=\Pp(A_i)$．従って有限和の線形性だけで $\E N=\sum_{i=1}^n\E\ind_{A_i}=\sum_{i=1}^n\Pp(A_i)$ を得る．\proofend
 \statement{定義}{（条件付き期待値）} 有限確率空間 $(\Omega,p)$ を固定し，その確率を $\Pp$ とする． 確率変数 $X:\Omega\to\R$ をとる． $\Pp(A)>0$ を満たす事象 $A$ をとる． $\Pp(A)>0$ のとき $\E[X\mid A]=\E(X\ind_A)/\Pp(A)$ と定める．これは条件付き確率空間上の期待値である．
 \statement{定理}{（全期待値の公式）} 有限確率空間 $(\Omega,p)$ を固定し，その確率を $\Pp$ とする． 確率変数 $X:\Omega\to\R$ をとる． $A_i$ が有限分割なら，正確率の部分について
 \[\E X=\sum_{i:\Pp(A_i)>0}\Pp(A_i)\E[X\mid A_i].\]

@@ -7,14 +7,14 @@
 \end{itemize}
 一様収束の定義は解析学 I・関数列の一様収束を参照．
 \st{定理}{Egorovの定理} 測度空間 $(X,\A,\mu)$ 上の実数値可測関数列 $f_n$ と実数値可測関数 $f$ について，$\mu(X)<\infty$ なら概収束はほとんど一様収束を導く．
-\proofhead $k,m\in\N$ に対して
+\proofhead $f_n\to f$ が $\mu$ に関して概収束すると仮定する．各 $k,m\in\N$ に対して
 \[
  B_{k,m}=\bigcup_{n\ge m}\{x:|f_n(x)-f(x)|>1/k\}
 \]
-とおく．固定した $k$ について $B_{k,m}$ は減少し，その共通部分は概収束の例外集合に含まれる．上からの連続性により $\mu(B_{k,m})\downarrow0$．任意の $\delta>0$ に対し $m_k$ を $\mu(B_{k,m_k})<\delta 2^{-k}$ となるように選ぶ．$E=\bigcup_k B_{k,m_k}$ は $\mu(E)<\delta$ であり，$x\notin E$，$n\ge m_k$ なら $|f_n(x)-f(x)|\le1/k$ なので一様収束する．\proofend
+とおく．固定した $k$ について $B_{k,m}$ は減少し，その共通部分は概収束の例外集合に含まれる．$\mu(B_{k,1})\le\mu(X)<\infty$ なので測度の上からの連続性により $\mu(B_{k,m})\downarrow0$．除いてよい集合の測度の上限 $\delta>0$ を任意に固定し，各 $k\in\N$ に対して整数 $m_k\ge1$ を $\mu(B_{k,m_k})<\delta 2^{-k}$ となるように選ぶ．$E=\bigcup_{k\ge1} B_{k,m_k}$ とすると，劣加法性より $\mu(E)\le\sum_{k\ge1}\mu(B_{k,m_k})<\delta$．ここで任意の $\eps>0$ に対して $1/k<\eps$ となる $k\in\N$ を選ぶ．全ての $x\in X\setminus E$ と $n\ge m_k$ について $|f_n(x)-f(x)|\le1/k<\eps$ であり，$m_k$ は $x$ に依存しない．\proofend
 \st{命題}{ほとんど一様収束の帰結} 任意の測度空間 $(X,\A,\mu)$ 上の実数値可測関数列 $f_n$ と実数値可測関数 $f$ について，$f_n$ が $f$ にほとんど一様収束なら概収束かつ測度収束である．
 \proofhead 各整数 $k\ge1$ について可測な例外集合 $E_k\in\A$ を $\mu(E_k)<1/k$ となるように取る．収束しない点は $\bigcap_k E_k$ に含まれ，これは零集合である．また $X\setminus E_k$ での一様収束から任意の $\eps>0$ に対し十分大きな $n$ で $\{|f_n-f|>\eps\}\subset E_k$．$k$ を任意に取れるので測度収束する．\proofend
-\st{系}{有限測度上の概収束} 有限測度空間 $(X,\A,\mu)$ 上の実数値可測関数列 $f_n$ と実数値可測関数 $f$ について，$f_n$ が $f$ に概収束なら測度収束する．\proofhead Egorovと前命題を用いる．\proofend
+\st{系}{有限測度上の概収束} 有限測度空間 $(X,\A,\mu)$ 上の実数値可測関数列 $f_n$ と実数値可測関数 $f$ について，$f_n$ が $f$ に概収束なら測度収束する．\proofhead 任意の実数 $\eps,\delta>0$ を固定する．Egorovの定理により $\mu(E)<\delta$ かつ $X\setminus E$ 上で一様収束する可測集合 $E$ を取る．ある整数 $N$ が存在し，全ての $n\ge N$ で $\{|f_n-f|>\eps\}\subset E$ だからその測度は $\delta$ 未満である．\proofend
 \st{補題}{総和可能な例外集合} 測度空間 $(X,\A,\mu)$ 上の可測集合列 $E_n$ に対し，$\sum_n\mu(E_n)<\infty$ なら $\mu(\bigcap_m\bigcup_{n\ge m}E_n)=0$．
 \proofhead 左辺は全ての $m$ に対して $\sum_{n\ge m}\mu(E_n)$ 以下．右辺の尾部は0に収束する．\proofend
 \st{定理}{部分列抽出} 任意の測度空間 $(X,\A,\mu)$ において 実数値可測関数列 $(f_n:X\to\R)_{n\ge1}$ と実数値可測関数 $f:X\to\R$ について，$f_n\to f$ が測度収束ならば，概収束する部分列が存在する．

@@ -9,7 +9,7 @@
 \statement{補題}{（直交性）}$\frac1{2\pi}\int_{-\pi}^{\pi}e^{inx}e^{-imx}dx=\delta_{nm}$．
 \proofhead $n=m$ なら被積分関数は1．そうでなければ原始関数 $e^{i(n-m)x}/(i(n-m))$ の端点での差が0となる．\proofend
 \statement{命題}{}三角多項式 $p(x)=\sum_{|n|\le N}c_ne^{inx}$ のFourier係数は $|n|\le N$ で $c_n$，その他で0である．
-\proofhead 有限和と積分の交換および直交性を用いる．\proofend
+\proofhead 任意の整数 $k$ を固定する．定義に有限和を代入して積分との順序を交換すると，係数は $\sum_{|n|\le N}c_n(2\pi)^{-1}\int_{-\pi}^{\pi}e^{i(n-k)x}\,dx$ である．$n=k$ なら積分は $2\pi$，$n\ne k$ なら原始関数 $e^{i(n-k)x}/(i(n-k))$ の両端の値が等しいため積分は零となる．\proofend
 \statement{定義}{（実Fourier係数）}実関数について
 \[
  a_n=\frac1\pi\int_{-\pi}^{\pi}f(x)\cos(nx)dx,\quad

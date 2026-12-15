@@ -19,12 +19,12 @@ $\varnothing\models A$ のとき $A$ を恒真式と呼ぶ．$A,B$ の評価値�
  \quad\Longleftrightarrow\quad
  \Gamma\models A\to B.
 \]
-\proofhead $\Gamma$ を満たす評価を固定する．$A\to B$ が偽となるための必要十分条件は $A$ が真かつ $B$ が偽であることだから，両辺は同じ反例評価を持つ．\proofend
+\proofhead 任意の評価 $v$ を考える．$v$ が $\Gamma$ を満たさなければ，どちらの帰結関係にとっても反例ではない．そこで $v$ が $\Gamma$ を満たす場合を考える．$A\to B$ が偽となるための必要十分条件は $A$ が真かつ $B$ が偽であることだから，両辺は同じ反例評価を持つ．\proofend
 \statement{例題}{（帰結の方向）}$\{p\to q,q\}\not\models p$ である．
 \solutionhead $v(p)=0,v(q)=1$ と置けば二つの仮定は真であるが結論は偽である．一方 $\{p,p\to q\}\models q$ は含意の真理値から従う．\proofend
 \statement{定義}{（リテラルと標準形）}$p$ または $\neg p$ をリテラルと呼ぶ．有限個のリテラルの連言の選言を選言標準形（DNF），有限個のリテラルの選言の連言を連言標準形（CNF）と呼ぶ．空連言は $\top$，空選言は $\bot$ とする．
 \statement{定理}{（標準形定理）}任意の論理式 $A$ は，出現する変数のみを用いた選言標準形および連言標準形と論理的に同値である．
-\proofhead $\operatorname{Var}(A)=\{p_1,\ldots,p_m\}$ とする（添字は便宜上付け直す）．$e\in\{0,1\}^m$ に対し
+\proofhead $\operatorname{Var}(A)=\{p_1,\ldots,p_m\}$ とする（添字は便宜上付け直す）．任意の $e\in\{0,1\}^m$ に対し
 \[
  C_e=\bigwedge_{j=1}^m \ell_{e,j},\qquad
  \ell_{e,j}=\begin{cases}p_j&e_j=1,\\\neg p_j&e_j=0.\end{cases}

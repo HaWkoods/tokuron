@@ -30,7 +30,7 @@
 \st{系}{最適重みの一意性} $0<\norm f_p<\infty$ なら $\int|f|w\dd\mu=\norm f_p$ となる $w\in W_q$ は定理\ref{th:weight}の $w_f$ に限る。
 \pf 等号が成立するなら $\norm w_q=1$ であり，上の命題から $w^q=|f|^p/\norm f_p^p$ となる。\qe
 \st{命題}{正の重みへの制限} $W_q$ の上限表示は $w>0$ a.e. を満たす重みだけを用いても成立する。
-\pf 有限測度分割 $A_n$ を取り，$v=\sum_{n\ge1}2^{-n}(1+\mu(A_n))^{-1/q}\one_{A_n}$ とすれば $v>0$ a.e. かつ $\int v^q\dd\mu\le1$ である。$w\in W_q$ に対して $w_\epsilon=(1-\epsilon)w+\epsilon v$ と置く。$t^q$ の凸性から $w_\epsilon\in W_q$ であり，$w_\epsilon>0$ a.e. である。$\int|f|w_\epsilon\dd\mu\ge(1-\epsilon)\int|f|w\dd\mu$ と $\epsilon\downarrow0$ を用いる。\qe
+\pf 有限測度分割 $A_n$ を取り，$v=\sum_{n\ge1}2^{-n}(1+\mu(A_n))^{-1/q}\one_{A_n}$ とすれば $v>0$ a.e. かつ $\int v^q\dd\mu\le1$ である。任意の $w\in W_q$ を一つ固定し，各実数 $0<\epsilon<1$ に対して $w_\epsilon=(1-\epsilon)w+\epsilon v$ と置く。$t^q$ の凸性から $w_\epsilon\in W_q$ であり，$w_\epsilon>0$ a.e. である。$\int|f|w_\epsilon\dd\mu\ge(1-\epsilon)\int|f|w\dd\mu$ と $\epsilon\downarrow0$ を用いる。\qe
 \st{例}{正の最適重みが存在しない場合} $f=\one_A$，$0<\mu(A)<\infty$，$\mu(X\setminus A)>0$ なら $w_f=\mu(A)^{-1/q}\one_A$ である。従って正の重みだけでもノルムを回復するが，上限は実現されない。等号実現と上限値の回復は区別する必要がある。
 \st{命題}{分離する重みの役割} $N(f)=\sup_{w\in W}\int |f|w\dd\mu$ とする。この拡張ノルムは絶対値にのみ依存し，単調である。$N(f)=0$ が $f=0$ a.e. を含意することと，すべての正測度集合 $A$ に対してある $w\in W$ が $\int_Aw\dd\mu>0$ を満たすことは同値である。
 \pf 必要性は $f=\one_A$ による。逆に  $f$ が零同値類でないならある $k\ge1$ で $A=\{|f|>1/k\}$ が正測度を持つ。$N(f)\ge k^{-1}\int_Aw\dd\mu>0$ となる。\qe

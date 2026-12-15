@@ -16,7 +16,7 @@
 \statement{例題}{（積分方程式）} $C([0,1])$ 上で $Af(s)=\lambda\int_0^1st f(t)\dd t$ とすると $\norm A=|\lambda|/2$ である．$|\lambda|<2$ の場合，$f=g+Af$ は任意の連続な $g$ について唯一の解を持つ．具体的には $h=\int_0^1tf(t)\dd t$ と置くと $h=\int_0^1tg(t)\dd t+\lambda h/3$ なので
 \[f(s)=g(s)+\frac{\lambda s}{1-\lambda/3}\int_0^1tg(t)\dd t.\]
 この式は $\lambda\ne3$ でも成立する．$\norm A<1$ は逆の存在の十分条件であって必要条件ではない．$\lambda=3$ では同次方程式の解は $f(s)=cs$ ($c\in\K$) であり，$\int_0^1tg(t)\dd t=0$ が非同次方程式の可解性の必要十分条件である．条件を満たすとき全ての解は $g(s)+cs$ である．
-\statement{定理}{（逐次近似と誤差評価）} Banach空間 $X$ 上の $A\in\mathcal B(X,X)$ が $\norm A=r<1$ を満たすとする．$x_0,b\in X$ に対し $x_{n+1}=Ax_n+b$ と定めると，唯一の解 $x=(I-A)^{-1}b$ に対して
+\statement{定理}{（逐次近似と誤差評価）} Banach空間 $X$ 上の $A\in\mathcal B(X,X)$ が $\norm A=r<1$ を満たすとする．任意の $x_0,b\in X$ に対し $x_{n+1}=Ax_n+b$ と定めると，唯一の解 $x=(I-A)^{-1}b$ に対して
 \[\norm{x_n-x}\le r^n\norm{x_0-x},\qquad
  \norm{x_n-x}\le\frac{r^n}{1-r}\norm{x_1-x_0}
 \]

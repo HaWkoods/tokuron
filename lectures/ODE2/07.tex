@@ -8,7 +8,7 @@
 初期値 $(z(p),p)$ の微分の下段は恒等写像で，時間発展により変わらない．上段だけを取り出せば所要の方程式を得る．\proofend
 \statement{系}{（感度の積分表示）} $A(t)=D_xF(t,x(t),p)$，$B(t)=D_pF(t,x(t),p)$ とし，$U_A$ を基本変換とすると
 \[Z(t)=U_A(t,s)Dz(p)+\int_s^t U_A(t,v)B(v)\dd v.\]
-\proofhead 定数変化法を各列に適用する．\proofend
+\proofhead パラメータ空間の各標準基底ベクトル $e_j$ に対して $Z_j(t)=Z(t)e_j$ とおく．すると $Z_j'=A(t)Z_j+B(t)e_j$，$Z_j(s)=Dz(p)e_j$ である．定数変化法より $Z_j(t)=U_A(t,s)Dz(p)e_j+\int_s^t U_A(t,v)B(v)e_j\dd v$．この等式を列ごとに並べればよい．\proofend
 \statement{例題}{（成長率への感度）} $x'=p x(1-x)$，$x(0)=a\in(0,1)$ の $p$ 微分を求めよ．
 \solutionhead $x(t)=a\e^{pt}/(1+a(\e^{pt}-1))$ より $\partial_p x=t x(1-x)$ である．変分方程式は $Z'=p(1-2x)Z+x(1-x)$，$Z(0)=0$ となる．得られた候補を微分して代入すれば両式を満たし，一意性から一致する．$p>0$ の場合，長時間における感度は $t\e^{-pt}$ の程度で零に近づく．\proofend
 \statement{定理}{（二階変分）} $f$ の状態に関する二階までの微分が連続とする．初期値に関して解は $C^2$ 級であり，$W(t)=D_z^2x(t;s,z)[h,k]$ は

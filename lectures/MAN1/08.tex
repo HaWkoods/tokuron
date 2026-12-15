@@ -15,7 +15,7 @@
 \prop{大域関数による導分}{滑らかな多様体 $M$ の点 $p\in M$ における芽の代わりに $C^\infty(M)$ 上の導分を用いても同じ接空間を得る．}
 \proofhead 大域関数の導分 $D$ に対し，$f$ が $p$ の近傍で零なら，そこに台を持ち $p$ で1となる隆起関数 $b$ を取ると $bf=0$ より $0=D(bf)=b(p)Df+f(p)Db=Df$ となる．従って導分は芽にのみ依存する．第6回の零延長構成により任意の芽は大域関数で表せる．この事実で大域導分を芽の導分へ延長でき，積と和の条件は代表の選び方によらない．逆に芽の導分は大域関数に制限でき，両操作は互いに逆である．\proofend
 \prob{二階微分は導分か}{$\R$ の原点で $f\mapsto f''(0)$ が導分でないことを示せ．}
-\solutionhead $f=g=x$ とすれば $(fg)''(0)=2$ であるが，導分条件の右辺は零である．\proofend
+\solutionhead $D(f)=f''(0)$ とし，$f,g:\R\to\R$ を $f(x)=g(x)=x$ と選ぶ．すると $fg$ は $x\mapsto x^2$ なので $D(fg)=2$ だが，$f(0)D(g)+g(0)D(f)=0$ であり，積の法則を満たさない．\proofend
 \prop{点のイデアルと一次情報}{$\mathfrak m_p=\{f\in\mathcal O_p:f(p)=0\}$ とし，$\mathfrak m_p^2$ をその要素の積の有限和の全体とする．いずれも実線形部分空間であり，任意の芽を乗じてもその内部に留まる．以下の商は線形空間の商として理解すればよい．中心化座標 $x$ に関して
 \[\mathfrak m_p/\mathfrak m_p^2\longrightarrow\R^n,\quad [f]\longmapsto (\partial_1f(p),\ldots,\partial_nf(p))\]
 は線形同型である．}

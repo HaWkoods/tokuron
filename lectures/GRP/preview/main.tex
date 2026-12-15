@@ -47,7 +47,7 @@
 
 \begin{df}[群]\label{group} 集合 $G$ に二項演算 $G\times G\to G$，$(a,b)\mapsto ab$ があり，任意の $a,b,c\in G$ について結合律 $(ab)c=a(bc)$，単位元 $1$ の存在（$1a=a1=a$），各元の逆元の存在（各 $a\in G$ に対し $ab=ba=1$ となる $b\in G$）を満たすとき群という．さらに $ab=ba$ が常に成り立つとき Abel 群という．有限群の元の個数を位数 $|G|$ とする．Abel 群を加法で書くとき単位元は $0$，逆元は $-a$ と書く．\end{df}
 \begin{pr}[単位元・逆元と消去律]\label{cancel} 群 $G$ の単位元と各元の逆元は一意である．任意の $a,b,c\in G$ について，$(ab)^{-1}=b^{-1}a^{-1}$ であり，$ab=ac$ または $ba=ca$ なら $b=c$ である．\end{pr}
-\begin{proof} 二つの単位元 $e,e'\in G$ に対し $e=ee'=e'$ である．$b,c$ が $a$ の逆元なら $b=b(ac)=(ba)c=c$ である．
+\begin{proof} 二つの単位元 $e,e'\in G$ に対し $e=ee'=e'$ である．任意の $a\in G$ に対し $b,c\in G$ がともに $a$ の逆元なら $b=b1=b(ac)=(ba)c=1c=c$ である．
 積の逆元については，結合律と逆元の性質から
 \[
 (ab)(b^{-1}a^{-1})=a(bb^{-1})a^{-1}=1,\qquad
@@ -60,7 +60,7 @@
 \[
 a^ma^{n+1}=(a^ma^n)a=a^{m+n+1}
 \]
-から帰納法（集合と論理 公理2.7）により第一式が従う．$a$ と $a^{-1}$ は交換するから，$a^r(a^{-1})^r=1$ ($r\ge0$) であり，$a^{-r}=(a^{-1})^r$ とも書ける．例えば $m\ge0$，$n=-r$ ($r>0$) のときは，$m\ge r$ なら $a^m a^{-r}=a^{m-r}a^ra^{-r}=a^{m-r}$，$m<r$ なら $a^m a^{-r}=a^ma^{-m}a^{-(r-m)}$ となる．逆の順序の場合も $a$ と $a^{-1}$ が交換するので同様であり，両指数が負の場合は $a^{-1}$ の非負整数冪の積に帰着する．
+から帰納法（集合と論理 公理2.7）により第一式が従う．$aa^{-1}=a^{-1}a=1$ より $a$ と $a^{-1}$ は交換するから，全ての非負整数 $r$ について $a^r(a^{-1})^r=(aa^{-1})^r=1$ であり，$a^{-r}=(a^{-1})^r$ とも書ける．例えば $m\ge0$，$n=-r$ ($r>0$) のときは，$m\ge r$ なら $a^m a^{-r}=a^{m-r}a^ra^{-r}=a^{m-r}$，$m<r$ なら $a^m a^{-r}=a^ma^{-m}a^{-(r-m)}$ となる．逆の順序の場合も $a$ と $a^{-1}$ が交換するので同様であり，両指数が負の場合は $a^{-1}$ の非負整数冪の積に帰着する．
 第二式は $n\ge0$ のとき第一式を繰り返せばよい．$n<0$ のときは $(a^m)^{-n}$ の逆元をとり，第一式による $(a^k)^{-1}=a^{-k}$ を用いる．\end{proof}
 \begin{pr}[加法群・乗法群・置換群・一般線形群]\label{basicexamples} 整数全体 $\mathbb Z$ と線形空間 $V$ は加法について Abel 群，体 $K$ の非零元全体 $K^\times=K\setminus\{0\}$ は乗法について Abel 群である．集合 $X$ の全単射全体 $\operatorname{Sym}(X)$ は合成について群である．体 $K$ 上の可逆 $n$ 次正方行列全体 $\operatorname{GL}_n(K)$ は行列積について群である．また線形空間 $V$ の線形自己同型全体 $\operatorname{GL}(V)$ は合成について群である．\end{pr}
 \begin{proof} 加法群と乗法群の公理は整数の演算，線形空間の定義および体の定義（線形代数学 I 定義1.1，定義5.1）から従う．特に体では非零元の積は非零であり，乗法逆元も非零であるので，$K^\times$ の内部で演算を行える．
@@ -194,7 +194,7 @@ f^{-1}(uv)=f^{-1}(f(ab))=ab=f^{-1}(u)f^{-1}(v)
 となり，逆写像も準同型である．\end{proof}
 \begin{thm}[商群の普遍性]\label{quotuniv} 群 $G,H$ をとる．$N\trianglelefteq G$ とし $q:G\to G/N$，$q(g)=gN$ とする．準同型 $f:G\to H$ について $N\subset\ker f$ と $f=\bar f\circ q$ を満たす準同型 $\bar f:G/N\to H$ の存在は同値である．存在すれば一意である．\end{thm}
 \begin{proof} $f=\bar f\circ q$ なら $n\in N$ に対して $f(n)=\bar f(N)=1$ であるから $N\subset\ker f$．
-逆に $N\subset\ker f$ とする．$a,b\in G$ に対し $aN=bN$ なら $a^{-1}b\in N$ より $f(a)^{-1}f(b)=1$ であり，$f(a)=f(b)$ となる．従って商写像の普遍性（集合と論理 定理9.6）により
+逆に $N\subset\ker f$ とする．任意の $a,b\in G$ に対し $aN=bN$ なら $a^{-1}b\in N$ より $f(a)^{-1}f(b)=1$ であり，$f(a)=f(b)$ となる．従って商写像の普遍性（集合と論理 定理9.6）により
 \[
 \bar f:G/N\longrightarrow H,\qquad \bar f(aN)=f(a)
 \]
@@ -254,7 +254,7 @@ x\longmapsto(x+m\mathbb Z,x+n\mathbb Z)
 \begin{cor}[分裂する群の拡大] 群 $G,H$ をとる．全射準同型 $q:G\to H$ に準同型 $s:H\to G$ で $q\circ s=\operatorname{id}_H$ を満たすものが存在すれば $G\simeq\ker q\rtimes H$ である．\end{cor}
 \begin{proof} $s$ は単射であり，任意の $g\in G$ は $g=(gs(q(g))^{-1})s(q(g))$ と書ける．第一因子は核に属する．核と $s(H)$ の共通部分は自明なので定理\ref{internalsemi}を適用する．\end{proof}
 \begin{worked}[二面体群と半直積] 正整数 $n$ に対し，$C_n=\mathbb Z/n\mathbb Z$ とする．$C_2$ の非自明元が $C_n$ に逆元を取る自己同型で作用するとき $C_n\rtimes C_2$ の積を求めよ．\end{worked}
-\begin{sol} $(a,\varepsilon)$ を $a\in\mathbb Z/n\mathbb Z,\varepsilon\in\mathbb Z/2\mathbb Z$ と書けば積は $(a+(-1)^\varepsilon b,\varepsilon+\delta)$ である．回転と反射を表し，$n\ge3$ なら正 $n$ 角形の対称群に同型である．\end{sol}
+\begin{sol} 任意の $a,b\in C_n$，$\varepsilon,\delta\in C_2$ について $(a,\varepsilon)(b,\delta)=(a+(-1)^\varepsilon b,\varepsilon+\delta)$ である．ここで $(-1)^\varepsilon$ は代表整数の偶奇だけで決まり，第一成分は法 $n$，第二成分は法 $2$ で計算する．回転と反射を表し，$n\ge3$ なら正 $n$ 角形の対称群に同型である．\end{sol}
 
 
 \lec{置換群}
@@ -326,7 +326,7 @@ gx=hx\quad\Longleftrightarrow\quad(h^{-1}g)x=x
 
 \begin{df}[共役と正規化群]\label{conjugation} 群 $G$ をとる．$G$ の $G$ 自身への作用 $g\cdot x=gxg^{-1}$ を共役作用という．軌道を共役類という．部分群 $H\le G$ の正規化群を $N_G(H)=\{g\in G:gHg^{-1}=H\}$ とする．\end{df}
 \begin{pr}[共役作用の固定部分群]\label{conjstab} 群 $G$ と部分群 $H\le G$ と元 $x\in G$ について，共役作用における $x$ の固定部分群は $C_G(x)$ である．部分群全体への共役作用における $H$ の固定部分群は $N_G(H)$ である．特に $H\trianglelefteq N_G(H)\le G$．\end{pr}
-\begin{proof} $gxg^{-1}=x$ と $gx=xg$ は同値であるから，共役作用における固定部分群は $C_G(x)$ にほかならない．共役 $c_g:x\mapsto gxg^{-1}$ は逆写像 $c_{g^{-1}}$ をもち，$c_g(xy)=c_g(x)c_g(y)$ だから自己同型である．従って部分群を部分群に送り，$c_g(c_h(H))=c_{gh}(H)$，$c_1(H)=H$ より部分群全体にも作用を与える．その固定部分群の定義が $N_G(H)$ である．定理\ref{orbitstab}によりこれは部分群である．$h\in H$ について $hHh^{-1}=H$ だから $H\le N_G(H)$．また正規化群の各元による共役は定義上 $H$ を不変に保つので $H\trianglelefteq N_G(H)$ となる．\end{proof}
+\begin{proof} $gxg^{-1}=x$ と $gx=xg$ は同値であるから，共役作用における固定部分群は $C_G(x)$ にほかならない．共役 $c_g:x\mapsto gxg^{-1}$ は逆写像 $c_{g^{-1}}$ をもち，$c_g(xy)=c_g(x)c_g(y)$ だから自己同型である．従って部分群を部分群に送り，$c_g(c_h(H))=c_{gh}(H)$，$c_1(H)=H$ より部分群全体にも作用を与える．その固定部分群の定義が $N_G(H)$ である．定理\ref{orbitstab}によりこれは部分群である．任意の $h\in H$ について $hHh^{-1}=H$ だから $H\le N_G(H)$．また正規化群の各元による共役は定義上 $H$ を不変に保つので $H\trianglelefteq N_G(H)$ となる．\end{proof}
 \begin{thm}[類等式]\label{classeq} 有限群 $G$ の非中心的な共役類の代表元を $x_1,\ldots,x_r$ とすると
 \[|G|=|Z(G)|+\sum_{i=1}^r[G:C_G(x_i)].\]\end{thm}
 \begin{proof} 命題\ref{conjstab}と軌道・固定部分群定理（定理\ref{orbitstab}）により，$x_i$ の共役類の位数は $[G:C_G(x_i)]$ である．一点の共役類をもつ元 $x$ は，すべての $g\in G$ について $gxg^{-1}=x$ を満たすから中心の元にほかならない．逆に中心の元はそれぞれ一点の共役類をなす．

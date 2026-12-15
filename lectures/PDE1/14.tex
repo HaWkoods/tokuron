@@ -36,8 +36,8 @@ $r=0$ では定数項を1とする．
  u(r,\theta)=3+2r^2\cos2\theta-r^3\sin3\theta.
 \]
 \solutionhead 各モードに $r^{|n|}$ を掛ける．中心の値は3，すなわち境界値の平均である．Cartesian座標では $3+2(x^2-y^2)-(3x^2y-y^3)$ であり直接調和性を確認できる．\proofend
-\statement{系}{}境界値の差の最大ノルムが $\varepsilon$ 以下なら，円板内での解の差も $\varepsilon$ 以下である．
-\proofhead 核が非負で正規化積分が1なので積分表示から従う．あるいは最大値原理でも得られる．\proofend
+\statement{系}{}単位円板の連続な境界値 $f,g$ と対応する調和解 $u,v$ について，実数 $\varepsilon\ge0$ が $\|f-g\|_\infty\le\varepsilon$ を満たすなら，円板内の各点で $|u-v|\le\varepsilon$ である．
+\proofhead 任意の $0\le r<1$ と偏角 $\theta$ に対し，Poisson積分表示の差に三角不等式を適用する．核は非負なので $|u(r,\theta)-v(r,\theta)|\le\varepsilon(2\pi)^{-1}\int_{-\pi}^{\pi} P_r(\theta-t)\,dt=\varepsilon$．最後の等号には核の正規化を用いた．\proofend
 \statement{問}{}境界値 $f(\theta)=\cos\theta+\cos(4\theta)$ の解をCartesian座標で表せ．
 \statement{問}{}境界値が定数でない場合に円板の内部で境界の最大値に達しないことをPoisson核の正値性から直接示せ．
 \statement{定理}{（Harnackの不等式）}閉円板 $\overline B(a,R)$ の近傍で非負な調和関数 $u$ に対して，$|x-a|=r<R$ なら

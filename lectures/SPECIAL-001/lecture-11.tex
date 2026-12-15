@@ -29,6 +29,6 @@
 \st{命題}{心の切断近似} $f\in H^\Phi$ とし $f_n=\sgn(f)(|f|\wedge n)\one_{X_n}$ と置く。このとき $\norm{f-f_n}_{\Phi,L}\to0$ である。
 \pf 任意の $\epsilon>0$ について $\Phi(|f-f_n|/\epsilon)\le\Phi(|f|/\epsilon)$ は可積分であり，点ごとに0へ収束する。支配収束定理により十分大きい $n$ では $\rho_\Phi((f-f_n)/\epsilon)\le1$，よってノルムが $\epsilon$ 以下となる。\qe
 \st{命題}{心の閉性} $H^\Phi$ は $L^\Phi$ の閉線型部分空間である。
-\pf 線型性は $\Phi(c|f+h|)\le(\Phi(2c|f|)+\Phi(2c|h|))/2$ から従う。$f_n\in H^\Phi$，$\norm{f-f_n}_{\Phi,L}\to0$ とする。$c>0$ を固定し，$\norm{f-f_n}_{\Phi,L}<1/(2c)$ となる $n$ を選べば $\rho_\Phi(2c(f-f_n))\le1$。凸性から $\rho_\Phi(cf)\le(\rho_\Phi(2cf_n)+1)/2<\infty$。任意の $c$ で成立する。\qe
+\pf 線型性は $\Phi(c|f+h|)\le(\Phi(2c|f|)+\Phi(2c|h|))/2$ から従う。$f_n\in H^\Phi$，$\norm{f-f_n}_{\Phi,L}\to0$ とする。任意の実数 $c>0$ を固定し，$\norm{f-f_n}_{\Phi,L}<1/(2c)$ となる $n$ を選べば $\rho_\Phi(2c(f-f_n))\le1$。凸性から $\rho_\Phi(cf)\le(\rho_\Phi(2cf_n)+1)/2<\infty$。任意の $c$ で成立する。\qe
 \st{系}{有界有限台関数の閉包} 有界で有限測度集合に台を持つ単関数の $L^\Phi$ における閉包は $H^\Phi$ と一致する。
 \pf これらの単関数は $H^\Phi$ に属する。逆に心の切断近似を用い，各切断を一様に単関数で近似する。誤差の台の測度を $m$ とすれば $\rho_\Phi(\text{誤差}/\epsilon)\le m\Phi(\norm{\text{誤差}}_\infty/\epsilon)$ が0へ収束する。\qe

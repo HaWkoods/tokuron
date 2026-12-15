@@ -18,7 +18,7 @@
                         y(t)=x+\int_s^t g(u)\,du
 \]
 と表される．
-\proofhead 積分形の右辺に未知関数が含まれない．従って右辺は解を与え，他の解も同じ式で表される．\proofend
+\proofhead 上の式で $y:I\to\mathbb R^n$ を定めると，積分の上下端が一致するので $y(s)=x$，微積分の基本定理より $y'(t)=g(t)$ となる．任意の別の解 $z$ についても $z(t)-x=\int_s^t z'(u)\,du=\int_s^t g(u)\,du$ なので $z=y$．\proofend
 \statement{命題}{（高階方程式の連立化）} 正整数 $m$ に対する $m$ 階の正規形
 \[
  u^{(m)}=F(t,u,u',\ldots,u^{(m-1)})

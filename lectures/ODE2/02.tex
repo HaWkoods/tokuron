@@ -6,7 +6,7 @@
 である．第1回の誤差評価の右辺が管の半径の半分未満となるように $z,p$ を選べば，最大解は管を出ず有限端点での延長基準が適用される．同様の評価を任意の二つの近傍パラメータに適用すれば，写像は近傍の各点でも連続となる．\proofend
 \statement{系}{（パラメータのLipschitz評価）} 上の管で $\norm{F(t,x,p)-F(t,x,q)}\le C\norm{p-q}$ なら
 \[\norm{x(t;z,p)-x(t;w,q)}\le \e^{L(t-s)}\norm{z-w}+C\norm{p-q}\int_s^t\e^{L(t-v)}\dd v.\]
-\proofhead 第1回の評価に $\eta=C\norm{p-q}$ を代入する．\proofend
+\proofhead パラメータ $p,q$ を固定し，二つの右辺を $f(t,x)=F(t,x,p)$，$g(t,x)=F(t,x,q)$ とする．同じ点での差は仮定から $C\norm{p-q}$ 以下である．命題1.2で $\delta=\norm{z-w}$ とし，区間上の定数関数 $\eta(v)=C\norm{p-q}$ を用いると所望の評価を得る．\proofend
 \statement{命題}{（非自律系の自律化）} 開集合 $D\subset\R\times\R^n$ 上の連続かつ状態変数について局所一様Lipschitzな写像 $f:D\to\R^n$ による方程式 $x'=f(t,x)$ は $\R^{n+1}$ の自律系
 \[\tau'=1,\qquad y'=f(\tau,y)\]
 に帰着する．初期値 $(\tau(0),y(0))=(s,z)$ に対応する解は $(s+u,x(s+u;s,z))$ である．

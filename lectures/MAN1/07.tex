@@ -10,7 +10,7 @@
 \defn{座標基底}{$n$ 次元滑らかな多様体 $M$ の点 $p$ を含む座標 $(U,\varphi)$ に対し，線形同型 $v_\varphi:T_pM\to\R^n$ による標準基底 $e_i$（$1\le i\le n$） の逆像を $\partial/\partial x^i|_p$ と書く．}
 \prop{基底の変換則}{$n$ 次元滑らかな多様体 $M$ の点 $p\in M$ を含む二つの座標 $x,y$ と $1\le i\le n$ について
 \[\left.\frac{\partial}{\partial x^i}\right|_p=\sum_j\frac{\partial y^j}{\partial x^i}(p)\left.\frac{\partial}{\partial y^j}\right|_p.\]}
-\proofhead 左辺を $y$ 座標で表すと座標変換の微分の第 $i$ 列になる．\proofend
+\proofhead 第 $i$ 標準基底ベクトルを $e_i$ とする．十分小さい $|t|$ に対して $c(t)=x^{-1}(x(p)+te_i)$ とおくと，この曲線の速度が左辺である．その $y$ 座標での第 $j$ 成分は $(y^j\circ c)'(0)=\partial_i(y^j\circ x^{-1})(x(p))$ であり，これが右辺の各係数である．\proofend
 \prob{極座標}{$\R^2\setminus\{0\}$ の局所極座標 $(r,\theta)$ に対し接基底をCartesian座標で求めよ．}
 \solutionhead $x=r\cos\theta,y=r\sin\theta$ を微分して
 \[\partial_r=\cos\theta\,\partial_x+\sin\theta\,\partial_y,\qquad

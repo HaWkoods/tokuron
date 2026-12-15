@@ -9,7 +9,7 @@
 \[
  \leg ap=(-1)^{\sum_{j=1}^{(p-1)/2}\lfloor aj/p\rfloor}.
 \]
-\proofhead $aj=pq_j+r_j$ ($1\le r_j<p$) と書く．Gaussの補題における符号付き代表を $\epsilon_j s_j$ とすれば $r_j=\epsilon_js_j+p\delta_j$，ここで $\delta_j=1$ は $\epsilon_j=-1$ のとき，それ以外は0である．従って法2で $aj\equiv q_j+s_j+\delta_j$ となる．$a$ は奇数，$s_j$ は $j$ の置換なので全 $j$ について足すと $\sum q_j\equiv\sum\delta_j\pmod2$ を得る．Gaussの補題を適用する．\proofend
+\proofhead 各整数 $1\le j\le(p-1)/2$ に対し $q_j=\lfloor aj/p\rfloor$，$r_j=aj-pq_j$ とおく．$p\nmid aj$ より $1\le r_j<p$ である．Gaussの補題における符号付き代表を $\epsilon_j s_j$ とすれば $r_j=\epsilon_js_j+p\delta_j$，ここで $\delta_j=1$ は $\epsilon_j=-1$ のとき，それ以外は0である．従って法2で $aj\equiv q_j+s_j+\delta_j$ となる．$a$ は奇数，$s_j$ は $j$ の置換なので全 $j$ について足すと $\sum q_j\equiv\sum\delta_j\pmod2$ を得る．Gaussの補題を適用する．\proofend
 \statement{定理}{（平方剰余の相互法則）} 相異なる奇素数 $p,q$ に対して
 \[
  \leg qp\leg pq=(-1)^{\frac{p-1}{2}\frac{q-1}{2}}.

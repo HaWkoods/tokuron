@@ -3,13 +3,12 @@
   "course_id": "MAN1",
   "course_title": "多様体論Ⅰ",
   "semester": 4,
-  "production_status": "revision_002_preview_published_pending_full_audits",
   "source_path": "lectures/MAN1/main.tex",
   "source_blob_sha": "5367b56fb058b3f67d2ceda90e605952ddb3ed69",
   "source_files": [
     {
       "path": "lectures/MAN1/01.tex",
-      "blob_sha": "72e727a11a5cdd4739c2e2da8ceb044fdf2223a1"
+      "blob_sha": "ad9a1412550708fb350f118f29a27a9df147fb57"
     },
     {
       "path": "lectures/MAN1/02.tex",
@@ -17,7 +16,7 @@
     },
     {
       "path": "lectures/MAN1/03.tex",
-      "blob_sha": "f614d2b64016b82b67df1148e4b1da22b6b8e27b"
+      "blob_sha": "46a6803fa51e1fb26bc3f806fdca2e8d7dc24527"
     },
     {
       "path": "lectures/MAN1/04.tex",
@@ -25,7 +24,7 @@
     },
     {
       "path": "lectures/MAN1/05.tex",
-      "blob_sha": "b8ba238879108921e03c5ab80827e9fa4f44950a"
+      "blob_sha": "c25252bfc8c68ab28cf186f592fb8e6550533d1b"
     },
     {
       "path": "lectures/MAN1/06.tex",
@@ -33,15 +32,15 @@
     },
     {
       "path": "lectures/MAN1/07.tex",
-      "blob_sha": "93d204e30015d54e1474faafbb2bd43e434776ad"
+      "blob_sha": "dd01fed41355e96fb6d786219e32400535576c46"
     },
     {
       "path": "lectures/MAN1/08.tex",
-      "blob_sha": "a455788c28c54a27824da0360e1118754a4c2184"
+      "blob_sha": "e058032bd49bcfb8a6dd05d333d91f574af1d8e1"
     },
     {
       "path": "lectures/MAN1/09.tex",
-      "blob_sha": "b74c7b5d0df0f2cf5ddda7abb706e4bfe7ddfb0d"
+      "blob_sha": "8499ab8e21b01aafeaed38742ad615100d934b7c"
     },
     {
       "path": "lectures/MAN1/10.tex",
@@ -53,15 +52,15 @@
     },
     {
       "path": "lectures/MAN1/12.tex",
-      "blob_sha": "de4e3d1fcc3a7b482fb95715c80823608a26a936"
+      "blob_sha": "6ca70310c33b26e1f6257d9fe64e81878a408ba0"
     },
     {
       "path": "lectures/MAN1/13.tex",
-      "blob_sha": "052a8b0324c0c98433e17f80a6f37d05fa110634"
+      "blob_sha": "a194e6583e3a857fb4d7299ccb5e245490189331"
     },
     {
       "path": "lectures/MAN1/14.tex",
-      "blob_sha": "058fd8e7e05148e15ea3aaa493e471050186641c"
+      "blob_sha": "131590c56a9e7c41d1de6de4c78bfc8b2ef6cc03"
     },
     {
       "path": "lectures/MAN1/15.tex",
@@ -424,7 +423,7 @@
       "source_path": "lectures/MAN1/01.tex",
       "start_line": 3,
       "end_line": 4,
-      "source_blob_sha": "72e727a11a5cdd4739c2e2da8ceb044fdf2223a1",
+      "source_blob_sha": "ad9a1412550708fb350f118f29a27a9df147fb57",
       "semantic_review": "pending"
     },
     {
@@ -440,7 +439,7 @@
       "source_path": "lectures/MAN1/01.tex",
       "start_line": 5,
       "end_line": 5,
-      "source_blob_sha": "72e727a11a5cdd4739c2e2da8ceb044fdf2223a1",
+      "source_blob_sha": "ad9a1412550708fb350f118f29a27a9df147fb57",
       "semantic_review": "pending"
     },
     {
@@ -451,12 +450,12 @@
       "number": "1.3",
       "kind": "命題",
       "title": "開部分空間と積",
-      "full_tex": "\\prop{開部分空間と積}{$M,N$ がそれぞれ $m,n$ 次元位相多様体ならば，$M$ の開部分空間は $m$ 次元，積空間 $M\\times N$ は $m+n$ 次元位相多様体となる．}\n\\proofhead 開部分空間では座標近傍を制限すればよい．積のHausdorff性は異なる成分を分離して得られ，第二可算性は両空間の可算開基の直積から従う．座標 $(U,\\varphi),(V,\\psi)$ に対して\n\\[(p,q)\\longmapsto(\\varphi(p),\\psi(q))\\]\nは $U\\times V$ から $\\varphi(U)\\times\\psi(V)$ への同相である．後者は $\\R^{m+n}$ の開集合である．\\proofend",
+      "full_tex": "\\prop{開部分空間と積}{$M,N$ がそれぞれ $m,n$ 次元位相多様体ならば，$M$ の開部分空間は $m$ 次元，積空間 $M\\times N$ は $m+n$ 次元位相多様体となる．}\n\\proofhead 開集合 $W\\subset M$ の各 $p\\in W$ に対し，$p$ を含む座標 $(U,\\varphi)$ を選ぶ．制限 $\\varphi|_{U\\cap W}$ は $U\\cap W$ と開集合 $\\varphi(U\\cap W)$ の同相写像であり，Hausdorff性と第二可算性は部分空間に遺伝する．積のHausdorff性は異なる成分を分離して得られ，第二可算性は両空間の可算開基の直積から従う．座標 $(U,\\varphi),(V,\\psi)$ に対して\n\\[(p,q)\\longmapsto(\\varphi(p),\\psi(q))\\]\nは $U\\times V$ から $\\varphi(U)\\times\\psi(V)$ への同相である．後者は $\\R^{m+n}$ の開集合である．\\proofend",
       "proof_or_solution_present": true,
       "source_path": "lectures/MAN1/01.tex",
       "start_line": 6,
       "end_line": 9,
-      "source_blob_sha": "72e727a11a5cdd4739c2e2da8ceb044fdf2223a1",
+      "source_blob_sha": "ad9a1412550708fb350f118f29a27a9df147fb57",
       "semantic_review": "pending"
     },
     {
@@ -472,7 +471,7 @@
       "source_path": "lectures/MAN1/01.tex",
       "start_line": 10,
       "end_line": 11,
-      "source_blob_sha": "72e727a11a5cdd4739c2e2da8ceb044fdf2223a1",
+      "source_blob_sha": "ad9a1412550708fb350f118f29a27a9df147fb57",
       "semantic_review": "pending"
     },
     {
@@ -488,7 +487,7 @@
       "source_path": "lectures/MAN1/01.tex",
       "start_line": 12,
       "end_line": 13,
-      "source_blob_sha": "72e727a11a5cdd4739c2e2da8ceb044fdf2223a1",
+      "source_blob_sha": "ad9a1412550708fb350f118f29a27a9df147fb57",
       "semantic_review": "pending"
     },
     {
@@ -504,7 +503,7 @@
       "source_path": "lectures/MAN1/01.tex",
       "start_line": 14,
       "end_line": 15,
-      "source_blob_sha": "72e727a11a5cdd4739c2e2da8ceb044fdf2223a1",
+      "source_blob_sha": "ad9a1412550708fb350f118f29a27a9df147fb57",
       "semantic_review": "pending"
     },
     {
@@ -520,7 +519,7 @@
       "source_path": "lectures/MAN1/01.tex",
       "start_line": 16,
       "end_line": 17,
-      "source_blob_sha": "72e727a11a5cdd4739c2e2da8ceb044fdf2223a1",
+      "source_blob_sha": "ad9a1412550708fb350f118f29a27a9df147fb57",
       "semantic_review": "pending"
     },
     {
@@ -536,7 +535,7 @@
       "source_path": "lectures/MAN1/01.tex",
       "start_line": 18,
       "end_line": 19,
-      "source_blob_sha": "72e727a11a5cdd4739c2e2da8ceb044fdf2223a1",
+      "source_blob_sha": "ad9a1412550708fb350f118f29a27a9df147fb57",
       "semantic_review": "pending"
     },
     {
@@ -552,7 +551,7 @@
       "source_path": "lectures/MAN1/01.tex",
       "start_line": 20,
       "end_line": 21,
-      "source_blob_sha": "72e727a11a5cdd4739c2e2da8ceb044fdf2223a1",
+      "source_blob_sha": "ad9a1412550708fb350f118f29a27a9df147fb57",
       "semantic_review": "pending"
     },
     {
@@ -568,7 +567,7 @@
       "source_path": "lectures/MAN1/01.tex",
       "start_line": 22,
       "end_line": 23,
-      "source_blob_sha": "72e727a11a5cdd4739c2e2da8ceb044fdf2223a1",
+      "source_blob_sha": "ad9a1412550708fb350f118f29a27a9df147fb57",
       "semantic_review": "pending"
     },
     {
@@ -584,7 +583,7 @@
       "source_path": "lectures/MAN1/01.tex",
       "start_line": 24,
       "end_line": 25,
-      "source_blob_sha": "72e727a11a5cdd4739c2e2da8ceb044fdf2223a1",
+      "source_blob_sha": "ad9a1412550708fb350f118f29a27a9df147fb57",
       "semantic_review": "pending"
     },
     {
@@ -600,7 +599,7 @@
       "source_path": "lectures/MAN1/01.tex",
       "start_line": 26,
       "end_line": 26,
-      "source_blob_sha": "72e727a11a5cdd4739c2e2da8ceb044fdf2223a1",
+      "source_blob_sha": "ad9a1412550708fb350f118f29a27a9df147fb57",
       "semantic_review": "pending"
     },
     {
@@ -616,7 +615,7 @@
       "source_path": "lectures/MAN1/01.tex",
       "start_line": 27,
       "end_line": 28,
-      "source_blob_sha": "72e727a11a5cdd4739c2e2da8ceb044fdf2223a1",
+      "source_blob_sha": "ad9a1412550708fb350f118f29a27a9df147fb57",
       "semantic_review": "pending"
     },
     {
@@ -632,7 +631,7 @@
       "source_path": "lectures/MAN1/01.tex",
       "start_line": 29,
       "end_line": 30,
-      "source_blob_sha": "72e727a11a5cdd4739c2e2da8ceb044fdf2223a1",
+      "source_blob_sha": "ad9a1412550708fb350f118f29a27a9df147fb57",
       "semantic_review": "pending"
     },
     {
@@ -648,7 +647,7 @@
       "source_path": "lectures/MAN1/01.tex",
       "start_line": 31,
       "end_line": 31,
-      "source_blob_sha": "72e727a11a5cdd4739c2e2da8ceb044fdf2223a1",
+      "source_blob_sha": "ad9a1412550708fb350f118f29a27a9df147fb57",
       "semantic_review": "pending"
     },
     {
@@ -664,7 +663,7 @@
       "source_path": "lectures/MAN1/01.tex",
       "start_line": 32,
       "end_line": 32,
-      "source_blob_sha": "72e727a11a5cdd4739c2e2da8ceb044fdf2223a1",
+      "source_blob_sha": "ad9a1412550708fb350f118f29a27a9df147fb57",
       "semantic_review": "pending"
     },
     {
@@ -872,7 +871,7 @@
       "source_path": "lectures/MAN1/03.tex",
       "start_line": 2,
       "end_line": 7,
-      "source_blob_sha": "f614d2b64016b82b67df1148e4b1da22b6b8e27b",
+      "source_blob_sha": "46a6803fa51e1fb26bc3f806fdca2e8d7dc24527",
       "semantic_review": "pending"
     },
     {
@@ -888,7 +887,7 @@
       "source_path": "lectures/MAN1/03.tex",
       "start_line": 8,
       "end_line": 8,
-      "source_blob_sha": "f614d2b64016b82b67df1148e4b1da22b6b8e27b",
+      "source_blob_sha": "46a6803fa51e1fb26bc3f806fdca2e8d7dc24527",
       "semantic_review": "pending"
     },
     {
@@ -904,7 +903,7 @@
       "source_path": "lectures/MAN1/03.tex",
       "start_line": 9,
       "end_line": 9,
-      "source_blob_sha": "f614d2b64016b82b67df1148e4b1da22b6b8e27b",
+      "source_blob_sha": "46a6803fa51e1fb26bc3f806fdca2e8d7dc24527",
       "semantic_review": "pending"
     },
     {
@@ -920,7 +919,7 @@
       "source_path": "lectures/MAN1/03.tex",
       "start_line": 10,
       "end_line": 11,
-      "source_blob_sha": "f614d2b64016b82b67df1148e4b1da22b6b8e27b",
+      "source_blob_sha": "46a6803fa51e1fb26bc3f806fdca2e8d7dc24527",
       "semantic_review": "pending"
     },
     {
@@ -936,7 +935,7 @@
       "source_path": "lectures/MAN1/03.tex",
       "start_line": 12,
       "end_line": 15,
-      "source_blob_sha": "f614d2b64016b82b67df1148e4b1da22b6b8e27b",
+      "source_blob_sha": "46a6803fa51e1fb26bc3f806fdca2e8d7dc24527",
       "semantic_review": "pending"
     },
     {
@@ -952,7 +951,7 @@
       "source_path": "lectures/MAN1/03.tex",
       "start_line": 16,
       "end_line": 19,
-      "source_blob_sha": "f614d2b64016b82b67df1148e4b1da22b6b8e27b",
+      "source_blob_sha": "46a6803fa51e1fb26bc3f806fdca2e8d7dc24527",
       "semantic_review": "pending"
     },
     {
@@ -968,7 +967,7 @@
       "source_path": "lectures/MAN1/03.tex",
       "start_line": 20,
       "end_line": 20,
-      "source_blob_sha": "f614d2b64016b82b67df1148e4b1da22b6b8e27b",
+      "source_blob_sha": "46a6803fa51e1fb26bc3f806fdca2e8d7dc24527",
       "semantic_review": "pending"
     },
     {
@@ -979,12 +978,12 @@
       "number": "3.8",
       "kind": "例題",
       "title": "球面の別のアトラス",
-      "full_tex": "\\prob{球面の別のアトラス}{各 $i=0,\\ldots,n$ と符号 $\\epsilon=\\pm1$ について $\\epsilon x_i>0$ なる半球から第 $i$ 成分を除く写像も球面の滑らかな座標であることを示せ．}\n\\solutionhead 像は単位開球であり，逆写像は第 $i$ 成分として $\\epsilon\\sqrt{1-|y|^2}$ を挿入する式である．この式は開球上で滑らかで，立体射影との変換はこれらの式と分母が非零の有理式の合成となる．逆変換も滑らかである．よって前に定めた構造に含まれる．半球座標は等式 $|x|^2=1$ を一変数について解く構成である．\\proofend",
+      "full_tex": "\\prob{球面の別のアトラス}{各 $i=0,\\ldots,n$ と符号 $\\epsilon=\\pm1$ について $\\epsilon x_i>0$ なる半球から第 $i$ 成分を除く写像も球面の滑らかな座標であることを示せ．}\n\\solutionhead 像は単位開球 $B=\\{y\\in\\mathbb R^n:|y|<1\\}$ である．実際，球面の方程式から $x_i^2=1-|y|^2$ であり，任意の $y\\in B$ に対し符号条件により第 $i$ 成分は $x_i=\\epsilon\\sqrt{1-|y|^2}$ と一意に復元できる．この式は開球上で滑らかで，立体射影との変換はこれらの式と分母が非零の有理式の合成となる．逆変換も滑らかである．よって前に定めた構造に含まれる．半球座標は等式 $|x|^2=1$ を一変数について解く構成である．\\proofend",
       "proof_or_solution_present": true,
       "source_path": "lectures/MAN1/03.tex",
       "start_line": 21,
       "end_line": 22,
-      "source_blob_sha": "f614d2b64016b82b67df1148e4b1da22b6b8e27b",
+      "source_blob_sha": "46a6803fa51e1fb26bc3f806fdca2e8d7dc24527",
       "semantic_review": "pending"
     },
     {
@@ -1000,7 +999,7 @@
       "source_path": "lectures/MAN1/03.tex",
       "start_line": 23,
       "end_line": 26,
-      "source_blob_sha": "f614d2b64016b82b67df1148e4b1da22b6b8e27b",
+      "source_blob_sha": "46a6803fa51e1fb26bc3f806fdca2e8d7dc24527",
       "semantic_review": "pending"
     },
     {
@@ -1016,7 +1015,7 @@
       "source_path": "lectures/MAN1/03.tex",
       "start_line": 27,
       "end_line": 28,
-      "source_blob_sha": "f614d2b64016b82b67df1148e4b1da22b6b8e27b",
+      "source_blob_sha": "46a6803fa51e1fb26bc3f806fdca2e8d7dc24527",
       "semantic_review": "pending"
     },
     {
@@ -1032,7 +1031,7 @@
       "source_path": "lectures/MAN1/03.tex",
       "start_line": 29,
       "end_line": 29,
-      "source_blob_sha": "f614d2b64016b82b67df1148e4b1da22b6b8e27b",
+      "source_blob_sha": "46a6803fa51e1fb26bc3f806fdca2e8d7dc24527",
       "semantic_review": "pending"
     },
     {
@@ -1048,7 +1047,7 @@
       "source_path": "lectures/MAN1/03.tex",
       "start_line": 30,
       "end_line": 34,
-      "source_blob_sha": "f614d2b64016b82b67df1148e4b1da22b6b8e27b",
+      "source_blob_sha": "46a6803fa51e1fb26bc3f806fdca2e8d7dc24527",
       "semantic_review": "pending"
     },
     {
@@ -1064,7 +1063,7 @@
       "source_path": "lectures/MAN1/03.tex",
       "start_line": 35,
       "end_line": 36,
-      "source_blob_sha": "f614d2b64016b82b67df1148e4b1da22b6b8e27b",
+      "source_blob_sha": "46a6803fa51e1fb26bc3f806fdca2e8d7dc24527",
       "semantic_review": "pending"
     },
     {
@@ -1080,7 +1079,7 @@
       "source_path": "lectures/MAN1/03.tex",
       "start_line": 37,
       "end_line": 37,
-      "source_blob_sha": "f614d2b64016b82b67df1148e4b1da22b6b8e27b",
+      "source_blob_sha": "46a6803fa51e1fb26bc3f806fdca2e8d7dc24527",
       "semantic_review": "pending"
     },
     {
@@ -1096,7 +1095,7 @@
       "source_path": "lectures/MAN1/03.tex",
       "start_line": 38,
       "end_line": 38,
-      "source_blob_sha": "f614d2b64016b82b67df1148e4b1da22b6b8e27b",
+      "source_blob_sha": "46a6803fa51e1fb26bc3f806fdca2e8d7dc24527",
       "semantic_review": "pending"
     },
     {
@@ -1336,7 +1335,7 @@
       "source_path": "lectures/MAN1/05.tex",
       "start_line": 3,
       "end_line": 3,
-      "source_blob_sha": "b8ba238879108921e03c5ab80827e9fa4f44950a",
+      "source_blob_sha": "c25252bfc8c68ab28cf186f592fb8e6550533d1b",
       "semantic_review": "pending"
     },
     {
@@ -1352,7 +1351,7 @@
       "source_path": "lectures/MAN1/05.tex",
       "start_line": 4,
       "end_line": 5,
-      "source_blob_sha": "b8ba238879108921e03c5ab80827e9fa4f44950a",
+      "source_blob_sha": "c25252bfc8c68ab28cf186f592fb8e6550533d1b",
       "semantic_review": "pending"
     },
     {
@@ -1368,7 +1367,7 @@
       "source_path": "lectures/MAN1/05.tex",
       "start_line": 6,
       "end_line": 7,
-      "source_blob_sha": "b8ba238879108921e03c5ab80827e9fa4f44950a",
+      "source_blob_sha": "c25252bfc8c68ab28cf186f592fb8e6550533d1b",
       "semantic_review": "pending"
     },
     {
@@ -1384,7 +1383,7 @@
       "source_path": "lectures/MAN1/05.tex",
       "start_line": 8,
       "end_line": 9,
-      "source_blob_sha": "b8ba238879108921e03c5ab80827e9fa4f44950a",
+      "source_blob_sha": "c25252bfc8c68ab28cf186f592fb8e6550533d1b",
       "semantic_review": "pending"
     },
     {
@@ -1400,7 +1399,7 @@
       "source_path": "lectures/MAN1/05.tex",
       "start_line": 10,
       "end_line": 10,
-      "source_blob_sha": "b8ba238879108921e03c5ab80827e9fa4f44950a",
+      "source_blob_sha": "c25252bfc8c68ab28cf186f592fb8e6550533d1b",
       "semantic_review": "pending"
     },
     {
@@ -1411,12 +1410,12 @@
       "number": "5.6",
       "kind": "系",
       "title": "多様体のパラコンパクト性",
-      "full_tex": "\\cor{多様体のパラコンパクト性}{すべての位相多様体はパラコンパクトである．}\n\\proofhead 直前の定理から直ちに従う．\\proofend",
+      "full_tex": "\\cor{多様体のパラコンパクト性}{すべての位相多様体はパラコンパクトである．}\n\\proofhead 多様体 $M$ の任意の開被覆 $(G_a)$ を取る．局所有限な座標球による細分の定理で得た被覆 $(B_i)$ は開かつ局所有限である．各 $i$ に対しある $a$ が存在して $B_i\\subset\\overline B_i\\subset G_a$ だから，これは求める開細分である．\\proofend",
       "proof_or_solution_present": true,
       "source_path": "lectures/MAN1/05.tex",
       "start_line": 11,
       "end_line": 12,
-      "source_blob_sha": "b8ba238879108921e03c5ab80827e9fa4f44950a",
+      "source_blob_sha": "c25252bfc8c68ab28cf186f592fb8e6550533d1b",
       "semantic_review": "pending"
     },
     {
@@ -1432,7 +1431,7 @@
       "source_path": "lectures/MAN1/05.tex",
       "start_line": 13,
       "end_line": 14,
-      "source_blob_sha": "b8ba238879108921e03c5ab80827e9fa4f44950a",
+      "source_blob_sha": "c25252bfc8c68ab28cf186f592fb8e6550533d1b",
       "semantic_review": "pending"
     },
     {
@@ -1448,7 +1447,7 @@
       "source_path": "lectures/MAN1/05.tex",
       "start_line": 15,
       "end_line": 16,
-      "source_blob_sha": "b8ba238879108921e03c5ab80827e9fa4f44950a",
+      "source_blob_sha": "c25252bfc8c68ab28cf186f592fb8e6550533d1b",
       "semantic_review": "pending"
     },
     {
@@ -1464,7 +1463,7 @@
       "source_path": "lectures/MAN1/05.tex",
       "start_line": 17,
       "end_line": 18,
-      "source_blob_sha": "b8ba238879108921e03c5ab80827e9fa4f44950a",
+      "source_blob_sha": "c25252bfc8c68ab28cf186f592fb8e6550533d1b",
       "semantic_review": "pending"
     },
     {
@@ -1480,7 +1479,7 @@
       "source_path": "lectures/MAN1/05.tex",
       "start_line": 19,
       "end_line": 20,
-      "source_blob_sha": "b8ba238879108921e03c5ab80827e9fa4f44950a",
+      "source_blob_sha": "c25252bfc8c68ab28cf186f592fb8e6550533d1b",
       "semantic_review": "pending"
     },
     {
@@ -1496,7 +1495,7 @@
       "source_path": "lectures/MAN1/05.tex",
       "start_line": 21,
       "end_line": 22,
-      "source_blob_sha": "b8ba238879108921e03c5ab80827e9fa4f44950a",
+      "source_blob_sha": "c25252bfc8c68ab28cf186f592fb8e6550533d1b",
       "semantic_review": "pending"
     },
     {
@@ -1512,7 +1511,7 @@
       "source_path": "lectures/MAN1/05.tex",
       "start_line": 23,
       "end_line": 24,
-      "source_blob_sha": "b8ba238879108921e03c5ab80827e9fa4f44950a",
+      "source_blob_sha": "c25252bfc8c68ab28cf186f592fb8e6550533d1b",
       "semantic_review": "pending"
     },
     {
@@ -1528,7 +1527,7 @@
       "source_path": "lectures/MAN1/05.tex",
       "start_line": 25,
       "end_line": 25,
-      "source_blob_sha": "b8ba238879108921e03c5ab80827e9fa4f44950a",
+      "source_blob_sha": "c25252bfc8c68ab28cf186f592fb8e6550533d1b",
       "semantic_review": "pending"
     },
     {
@@ -1544,7 +1543,7 @@
       "source_path": "lectures/MAN1/05.tex",
       "start_line": 26,
       "end_line": 26,
-      "source_blob_sha": "b8ba238879108921e03c5ab80827e9fa4f44950a",
+      "source_blob_sha": "c25252bfc8c68ab28cf186f592fb8e6550533d1b",
       "semantic_review": "pending"
     },
     {
@@ -1800,7 +1799,7 @@
       "source_path": "lectures/MAN1/07.tex",
       "start_line": 3,
       "end_line": 3,
-      "source_blob_sha": "93d204e30015d54e1474faafbb2bd43e434776ad",
+      "source_blob_sha": "dd01fed41355e96fb6d786219e32400535576c46",
       "semantic_review": "pending"
     },
     {
@@ -1816,7 +1815,7 @@
       "source_path": "lectures/MAN1/07.tex",
       "start_line": 4,
       "end_line": 5,
-      "source_blob_sha": "93d204e30015d54e1474faafbb2bd43e434776ad",
+      "source_blob_sha": "dd01fed41355e96fb6d786219e32400535576c46",
       "semantic_review": "pending"
     },
     {
@@ -1832,7 +1831,7 @@
       "source_path": "lectures/MAN1/07.tex",
       "start_line": 6,
       "end_line": 9,
-      "source_blob_sha": "93d204e30015d54e1474faafbb2bd43e434776ad",
+      "source_blob_sha": "dd01fed41355e96fb6d786219e32400535576c46",
       "semantic_review": "pending"
     },
     {
@@ -1848,7 +1847,7 @@
       "source_path": "lectures/MAN1/07.tex",
       "start_line": 10,
       "end_line": 10,
-      "source_blob_sha": "93d204e30015d54e1474faafbb2bd43e434776ad",
+      "source_blob_sha": "dd01fed41355e96fb6d786219e32400535576c46",
       "semantic_review": "pending"
     },
     {
@@ -1859,12 +1858,12 @@
       "number": "7.5",
       "kind": "命題",
       "title": "基底の変換則",
-      "full_tex": "\\prop{基底の変換則}{$n$ 次元滑らかな多様体 $M$ の点 $p\\in M$ を含む二つの座標 $x,y$ と $1\\le i\\le n$ について\n\\[\\left.\\frac{\\partial}{\\partial x^i}\\right|_p=\\sum_j\\frac{\\partial y^j}{\\partial x^i}(p)\\left.\\frac{\\partial}{\\partial y^j}\\right|_p.\\]}\n\\proofhead 左辺を $y$ 座標で表すと座標変換の微分の第 $i$ 列になる．\\proofend",
+      "full_tex": "\\prop{基底の変換則}{$n$ 次元滑らかな多様体 $M$ の点 $p\\in M$ を含む二つの座標 $x,y$ と $1\\le i\\le n$ について\n\\[\\left.\\frac{\\partial}{\\partial x^i}\\right|_p=\\sum_j\\frac{\\partial y^j}{\\partial x^i}(p)\\left.\\frac{\\partial}{\\partial y^j}\\right|_p.\\]}\n\\proofhead 第 $i$ 標準基底ベクトルを $e_i$ とする．十分小さい $|t|$ に対して $c(t)=x^{-1}(x(p)+te_i)$ とおくと，この曲線の速度が左辺である．その $y$ 座標での第 $j$ 成分は $(y^j\\circ c)'(0)=\\partial_i(y^j\\circ x^{-1})(x(p))$ であり，これが右辺の各係数である．\\proofend",
       "proof_or_solution_present": true,
       "source_path": "lectures/MAN1/07.tex",
       "start_line": 11,
       "end_line": 13,
-      "source_blob_sha": "93d204e30015d54e1474faafbb2bd43e434776ad",
+      "source_blob_sha": "dd01fed41355e96fb6d786219e32400535576c46",
       "semantic_review": "pending"
     },
     {
@@ -1880,7 +1879,7 @@
       "source_path": "lectures/MAN1/07.tex",
       "start_line": 14,
       "end_line": 18,
-      "source_blob_sha": "93d204e30015d54e1474faafbb2bd43e434776ad",
+      "source_blob_sha": "dd01fed41355e96fb6d786219e32400535576c46",
       "semantic_review": "pending"
     },
     {
@@ -1896,7 +1895,7 @@
       "source_path": "lectures/MAN1/07.tex",
       "start_line": 19,
       "end_line": 20,
-      "source_blob_sha": "93d204e30015d54e1474faafbb2bd43e434776ad",
+      "source_blob_sha": "dd01fed41355e96fb6d786219e32400535576c46",
       "semantic_review": "pending"
     },
     {
@@ -1912,7 +1911,7 @@
       "source_path": "lectures/MAN1/07.tex",
       "start_line": 21,
       "end_line": 22,
-      "source_blob_sha": "93d204e30015d54e1474faafbb2bd43e434776ad",
+      "source_blob_sha": "dd01fed41355e96fb6d786219e32400535576c46",
       "semantic_review": "pending"
     },
     {
@@ -1928,7 +1927,7 @@
       "source_path": "lectures/MAN1/07.tex",
       "start_line": 23,
       "end_line": 26,
-      "source_blob_sha": "93d204e30015d54e1474faafbb2bd43e434776ad",
+      "source_blob_sha": "dd01fed41355e96fb6d786219e32400535576c46",
       "semantic_review": "pending"
     },
     {
@@ -1944,7 +1943,7 @@
       "source_path": "lectures/MAN1/07.tex",
       "start_line": 27,
       "end_line": 28,
-      "source_blob_sha": "93d204e30015d54e1474faafbb2bd43e434776ad",
+      "source_blob_sha": "dd01fed41355e96fb6d786219e32400535576c46",
       "semantic_review": "pending"
     },
     {
@@ -1960,7 +1959,7 @@
       "source_path": "lectures/MAN1/07.tex",
       "start_line": 29,
       "end_line": 29,
-      "source_blob_sha": "93d204e30015d54e1474faafbb2bd43e434776ad",
+      "source_blob_sha": "dd01fed41355e96fb6d786219e32400535576c46",
       "semantic_review": "pending"
     },
     {
@@ -1976,7 +1975,7 @@
       "source_path": "lectures/MAN1/07.tex",
       "start_line": 30,
       "end_line": 30,
-      "source_blob_sha": "93d204e30015d54e1474faafbb2bd43e434776ad",
+      "source_blob_sha": "dd01fed41355e96fb6d786219e32400535576c46",
       "semantic_review": "pending"
     },
     {
@@ -1992,7 +1991,7 @@
       "source_path": "lectures/MAN1/08.tex",
       "start_line": 3,
       "end_line": 3,
-      "source_blob_sha": "a455788c28c54a27824da0360e1118754a4c2184",
+      "source_blob_sha": "e058032bd49bcfb8a6dd05d333d91f574af1d8e1",
       "semantic_review": "pending"
     },
     {
@@ -2008,7 +2007,7 @@
       "source_path": "lectures/MAN1/08.tex",
       "start_line": 4,
       "end_line": 4,
-      "source_blob_sha": "a455788c28c54a27824da0360e1118754a4c2184",
+      "source_blob_sha": "e058032bd49bcfb8a6dd05d333d91f574af1d8e1",
       "semantic_review": "pending"
     },
     {
@@ -2024,7 +2023,7 @@
       "source_path": "lectures/MAN1/08.tex",
       "start_line": 5,
       "end_line": 6,
-      "source_blob_sha": "a455788c28c54a27824da0360e1118754a4c2184",
+      "source_blob_sha": "e058032bd49bcfb8a6dd05d333d91f574af1d8e1",
       "semantic_review": "pending"
     },
     {
@@ -2040,7 +2039,7 @@
       "source_path": "lectures/MAN1/08.tex",
       "start_line": 7,
       "end_line": 10,
-      "source_blob_sha": "a455788c28c54a27824da0360e1118754a4c2184",
+      "source_blob_sha": "e058032bd49bcfb8a6dd05d333d91f574af1d8e1",
       "semantic_review": "pending"
     },
     {
@@ -2056,7 +2055,7 @@
       "source_path": "lectures/MAN1/08.tex",
       "start_line": 11,
       "end_line": 14,
-      "source_blob_sha": "a455788c28c54a27824da0360e1118754a4c2184",
+      "source_blob_sha": "e058032bd49bcfb8a6dd05d333d91f574af1d8e1",
       "semantic_review": "pending"
     },
     {
@@ -2072,7 +2071,7 @@
       "source_path": "lectures/MAN1/08.tex",
       "start_line": 15,
       "end_line": 16,
-      "source_blob_sha": "a455788c28c54a27824da0360e1118754a4c2184",
+      "source_blob_sha": "e058032bd49bcfb8a6dd05d333d91f574af1d8e1",
       "semantic_review": "pending"
     },
     {
@@ -2083,12 +2082,12 @@
       "number": "8.7",
       "kind": "例題",
       "title": "二階微分は導分か",
-      "full_tex": "\\prob{二階微分は導分か}{$\\R$ の原点で $f\\mapsto f''(0)$ が導分でないことを示せ．}\n\\solutionhead $f=g=x$ とすれば $(fg)''(0)=2$ であるが，導分条件の右辺は零である．\\proofend",
+      "full_tex": "\\prob{二階微分は導分か}{$\\R$ の原点で $f\\mapsto f''(0)$ が導分でないことを示せ．}\n\\solutionhead $D(f)=f''(0)$ とし，$f,g:\\R\\to\\R$ を $f(x)=g(x)=x$ と選ぶ．すると $fg$ は $x\\mapsto x^2$ なので $D(fg)=2$ だが，$f(0)D(g)+g(0)D(f)=0$ であり，積の法則を満たさない．\\proofend",
       "proof_or_solution_present": true,
       "source_path": "lectures/MAN1/08.tex",
       "start_line": 17,
       "end_line": 18,
-      "source_blob_sha": "a455788c28c54a27824da0360e1118754a4c2184",
+      "source_blob_sha": "e058032bd49bcfb8a6dd05d333d91f574af1d8e1",
       "semantic_review": "pending"
     },
     {
@@ -2104,7 +2103,7 @@
       "source_path": "lectures/MAN1/08.tex",
       "start_line": 19,
       "end_line": 22,
-      "source_blob_sha": "a455788c28c54a27824da0360e1118754a4c2184",
+      "source_blob_sha": "e058032bd49bcfb8a6dd05d333d91f574af1d8e1",
       "semantic_review": "pending"
     },
     {
@@ -2120,7 +2119,7 @@
       "source_path": "lectures/MAN1/08.tex",
       "start_line": 23,
       "end_line": 26,
-      "source_blob_sha": "a455788c28c54a27824da0360e1118754a4c2184",
+      "source_blob_sha": "e058032bd49bcfb8a6dd05d333d91f574af1d8e1",
       "semantic_review": "pending"
     },
     {
@@ -2136,7 +2135,7 @@
       "source_path": "lectures/MAN1/08.tex",
       "start_line": 27,
       "end_line": 28,
-      "source_blob_sha": "a455788c28c54a27824da0360e1118754a4c2184",
+      "source_blob_sha": "e058032bd49bcfb8a6dd05d333d91f574af1d8e1",
       "semantic_review": "pending"
     },
     {
@@ -2152,7 +2151,7 @@
       "source_path": "lectures/MAN1/08.tex",
       "start_line": 29,
       "end_line": 34,
-      "source_blob_sha": "a455788c28c54a27824da0360e1118754a4c2184",
+      "source_blob_sha": "e058032bd49bcfb8a6dd05d333d91f574af1d8e1",
       "semantic_review": "pending"
     },
     {
@@ -2168,7 +2167,7 @@
       "source_path": "lectures/MAN1/08.tex",
       "start_line": 35,
       "end_line": 38,
-      "source_blob_sha": "a455788c28c54a27824da0360e1118754a4c2184",
+      "source_blob_sha": "e058032bd49bcfb8a6dd05d333d91f574af1d8e1",
       "semantic_review": "pending"
     },
     {
@@ -2184,7 +2183,7 @@
       "source_path": "lectures/MAN1/08.tex",
       "start_line": 39,
       "end_line": 39,
-      "source_blob_sha": "a455788c28c54a27824da0360e1118754a4c2184",
+      "source_blob_sha": "e058032bd49bcfb8a6dd05d333d91f574af1d8e1",
       "semantic_review": "pending"
     },
     {
@@ -2200,7 +2199,7 @@
       "source_path": "lectures/MAN1/08.tex",
       "start_line": 40,
       "end_line": 40,
-      "source_blob_sha": "a455788c28c54a27824da0360e1118754a4c2184",
+      "source_blob_sha": "e058032bd49bcfb8a6dd05d333d91f574af1d8e1",
       "semantic_review": "pending"
     },
     {
@@ -2216,7 +2215,7 @@
       "source_path": "lectures/MAN1/09.tex",
       "start_line": 3,
       "end_line": 5,
-      "source_blob_sha": "b74c7b5d0df0f2cf5ddda7abb706e4bfe7ddfb0d",
+      "source_blob_sha": "8499ab8e21b01aafeaed38742ad615100d934b7c",
       "semantic_review": "pending"
     },
     {
@@ -2232,7 +2231,7 @@
       "source_path": "lectures/MAN1/09.tex",
       "start_line": 6,
       "end_line": 9,
-      "source_blob_sha": "b74c7b5d0df0f2cf5ddda7abb706e4bfe7ddfb0d",
+      "source_blob_sha": "8499ab8e21b01aafeaed38742ad615100d934b7c",
       "semantic_review": "pending"
     },
     {
@@ -2243,12 +2242,12 @@
       "number": "9.3",
       "kind": "命題",
       "title": "導分による表示",
-      "full_tex": "\\prop{導分による表示}{滑らかな写像 $F:M\\to N$，点 $p\\in M$，$g\\in\\mathcal O_{F(p)}$ に対し $v\\in T_pM$ を導分と同一視すると $(\\dd F_pv)(g)=v(g\\circ F)$ である．}\n\\proofhead 曲線の代表 $c$ を取ると両辺は $(gFc)'(0)$ である．\\proofend",
+      "full_tex": "\\prop{導分による表示}{滑らかな写像 $F:M\\to N$，点 $p\\in M$，$g\\in\\mathcal O_{F(p)}$ に対し $v\\in T_pM$ を導分と同一視すると $(\\dd F_pv)(g)=v(g\\circ F)$ である．}\n\\proofhead $v$ を表す曲線 $c:(-a,a)\\to M$（$a>0,\\ c(0)=p$）と，芽 $g$ の代表関数を取る．$F\\circ c$ は $F(p)$ を通るので，必要なら区間を縮めて合成を定義できる．すると $(\\dd F_pv)(g)=(g\\circ F\\circ c)'(0)=v(g\\circ F)$ となる．\\proofend",
       "proof_or_solution_present": true,
       "source_path": "lectures/MAN1/09.tex",
       "start_line": 10,
       "end_line": 11,
-      "source_blob_sha": "b74c7b5d0df0f2cf5ddda7abb706e4bfe7ddfb0d",
+      "source_blob_sha": "8499ab8e21b01aafeaed38742ad615100d934b7c",
       "semantic_review": "pending"
     },
     {
@@ -2259,12 +2258,12 @@
       "number": "9.4",
       "kind": "定理",
       "title": "連鎖律",
-      "full_tex": "\\thm{連鎖律}{滑らかな写像 $F:M\\to N,G:N\\to P$ と点 $p\\in M$ に対し\n\\[\\dd(G\\circ F)_p=\\dd G_{F(p)}\\circ\\dd F_p,\\qquad \\dd(\\id_M)_p=\\id_{T_pM}.\\]}\n\\proofhead 任意の曲線の同値類に両辺を作用させれば一致する．\\proofend",
+      "full_tex": "\\thm{連鎖律}{滑らかな写像 $F:M\\to N,G:N\\to P$ と点 $p\\in M$ に対し\n\\[\\dd(G\\circ F)_p=\\dd G_{F(p)}\\circ\\dd F_p,\\qquad \\dd(\\id_M)_p=\\id_{T_pM}.\\]}\n\\proofhead 任意の $v\\in T_pM$ を曲線 $c$ の同値類 $[c]$ と書く．$\\dd G_{F(p)}(\\dd F_p[c])=\\dd G_{F(p)}[F\\circ c]=[G\\circ F\\circ c]=\\dd(G\\circ F)_p[c]$ である．\\proofend",
       "proof_or_solution_present": true,
       "source_path": "lectures/MAN1/09.tex",
       "start_line": 12,
       "end_line": 14,
-      "source_blob_sha": "b74c7b5d0df0f2cf5ddda7abb706e4bfe7ddfb0d",
+      "source_blob_sha": "8499ab8e21b01aafeaed38742ad615100d934b7c",
       "semantic_review": "pending"
     },
     {
@@ -2275,12 +2274,12 @@
       "number": "9.5",
       "kind": "系",
       "title": "微分同相の微分",
-      "full_tex": "\\cor{微分同相の微分}{滑らかな多様体の間の微分同相 $F:M\\to N$ の各点 $p\\in M$ における微分 $\\dd F_p$は線形同型であり，逆は $\\dd(F^{-1})_{F(p)}$ である．特に非空な微分同相多様体の次元は等しい．}\n\\proofhead 二つの合成が恒等写像であることに連鎖律を適用する．\\proofend",
+      "full_tex": "\\cor{微分同相の微分}{滑らかな多様体の間の微分同相 $F:M\\to N$ の各点 $p\\in M$ における微分 $\\dd F_p$は線形同型であり，逆は $\\dd(F^{-1})_{F(p)}$ である．特に非空な微分同相多様体の次元は等しい．}\n\\proofhead 任意の $p\\in M$ に対し $q=F(p)$ とおく．$F^{-1}\\circ F$ と $F\\circ F^{-1}$ にそれぞれ連鎖律を用いると $\\dd(F^{-1})_q\\circ\\dd F_p$ は $T_pM$ の恒等写像，$\\dd F_p\\circ\\dd(F^{-1})_q$ は $T_qN$ の恒等写像となる．従って両接空間は同型で次元が等しい．\\proofend",
       "proof_or_solution_present": true,
       "source_path": "lectures/MAN1/09.tex",
       "start_line": 15,
       "end_line": 16,
-      "source_blob_sha": "b74c7b5d0df0f2cf5ddda7abb706e4bfe7ddfb0d",
+      "source_blob_sha": "8499ab8e21b01aafeaed38742ad615100d934b7c",
       "semantic_review": "pending"
     },
     {
@@ -2296,7 +2295,7 @@
       "source_path": "lectures/MAN1/09.tex",
       "start_line": 17,
       "end_line": 20,
-      "source_blob_sha": "b74c7b5d0df0f2cf5ddda7abb706e4bfe7ddfb0d",
+      "source_blob_sha": "8499ab8e21b01aafeaed38742ad615100d934b7c",
       "semantic_review": "pending"
     },
     {
@@ -2312,7 +2311,7 @@
       "source_path": "lectures/MAN1/09.tex",
       "start_line": 21,
       "end_line": 22,
-      "source_blob_sha": "b74c7b5d0df0f2cf5ddda7abb706e4bfe7ddfb0d",
+      "source_blob_sha": "8499ab8e21b01aafeaed38742ad615100d934b7c",
       "semantic_review": "pending"
     },
     {
@@ -2328,7 +2327,7 @@
       "source_path": "lectures/MAN1/09.tex",
       "start_line": 23,
       "end_line": 26,
-      "source_blob_sha": "b74c7b5d0df0f2cf5ddda7abb706e4bfe7ddfb0d",
+      "source_blob_sha": "8499ab8e21b01aafeaed38742ad615100d934b7c",
       "semantic_review": "pending"
     },
     {
@@ -2344,7 +2343,7 @@
       "source_path": "lectures/MAN1/09.tex",
       "start_line": 27,
       "end_line": 30,
-      "source_blob_sha": "b74c7b5d0df0f2cf5ddda7abb706e4bfe7ddfb0d",
+      "source_blob_sha": "8499ab8e21b01aafeaed38742ad615100d934b7c",
       "semantic_review": "pending"
     },
     {
@@ -2355,12 +2354,12 @@
       "number": "9.10",
       "kind": "命題",
       "title": "積写像の微分",
-      "full_tex": "\\prop{積写像の微分}{滑らかな写像 $F:M\\to N,G:M\\to P$ と点 $p\\in M$，$v\\in T_pM$ に対し $H=(F,G)$ とおけば，積の接空間の同一視の下で $\\dd H_p(v)=(\\dd F_p(v),\\dd G_p(v))$ となる．}\n\\proofhead 代表曲線を $H$ に合成して各成分を取ればそれぞれ $Fc,Gc$ となる．\\proofend",
+      "full_tex": "\\prop{積写像の微分}{滑らかな写像 $F:M\\to N,G:M\\to P$ と点 $p\\in M$，$v\\in T_pM$ に対し $H=(F,G)$ とおけば，積の接空間の同一視の下で $\\dd H_p(v)=(\\dd F_p(v),\\dd G_p(v))$ となる．}\n\\proofhead $v$ を表す曲線 $c$ を一つ取り，$c(0)=p$ とする．$H\\circ c=(F\\circ c,G\\circ c)$ であり，各成分の $0$ における速度がそれぞれ $\\dd F_p(v),\\dd G_p(v)$ なので，積の接空間の同一視により結論を得る．\\proofend",
       "proof_or_solution_present": true,
       "source_path": "lectures/MAN1/09.tex",
       "start_line": 31,
       "end_line": 32,
-      "source_blob_sha": "b74c7b5d0df0f2cf5ddda7abb706e4bfe7ddfb0d",
+      "source_blob_sha": "8499ab8e21b01aafeaed38742ad615100d934b7c",
       "semantic_review": "pending"
     },
     {
@@ -2371,12 +2370,12 @@
       "number": "9.11",
       "kind": "命題",
       "title": "芽の引き戻しと接写像",
-      "full_tex": "\\prop{芽の引き戻しと接写像}{$F:M\\to N$ が滑らかで $q=F(p)$ ならば，合成は線形写像\n\\[\\overline{F^*}:\\mathfrak m_q/\\mathfrak m_q^2\\longrightarrow\\mathfrak m_p/\\mathfrak m_p^2,\\qquad [g]\\longmapsto[g\\circ F]\\]\nを定める．第8回の同型の下で接写像 $\\dd F_p$ はこの写像の双対写像に一致する．}\n\\proofhead 芽の代表が $q$ の近傍で一致すれば，連続性によりその合成は $p$ の近傍で一致する．$g(q)=0$ ならば $(gF)(p)=0$ であり，積と有限和は合成により保存されるので $\\mathfrak m_q^2$ は $\\mathfrak m_p^2$ に移る．したがって商写像は定義できる．$v\\in T_pM$ に対して，対応する汎関数 $\\ell_v$ は $[f]\\mapsto v(f)$ であった．任意の $g\\in\\mathfrak m_q$ について\n\\[(\\overline{F^*}^{\\, *}\\ell_v)([g])=\\ell_v([g\\circ F])=v(g\\circ F)=(\\dd F_pv)(g)\\]\nとなる．最後の等式は導分による接写像の表示である．したがって二つの線形写像は一致する．微分を写像の一次情報として理解する別の方法が得られた．\\proofend",
+      "full_tex": "\\prop{芽の引き戻しと接写像}{$F:M\\to N$ が滑らかで $q=F(p)$ ならば，合成は線形写像\n\\[\\overline{F^*}:\\mathfrak m_q/\\mathfrak m_q^2\\longrightarrow\\mathfrak m_p/\\mathfrak m_p^2,\\qquad [g]\\longmapsto[g\\circ F]\\]\nを定める．第8回の同型の下で接写像 $\\dd F_p$ はこの写像の双対写像に一致する．}\n\\proofhead 芽の代表が $q$ の近傍で一致すれば，連続性によりその合成は $p$ の近傍で一致する．$g(q)=0$ ならば $(gF)(p)=0$ であり，積と有限和は合成により保存されるので $\\mathfrak m_q^2$ は $\\mathfrak m_p^2$ に移る．したがって商写像は定義できる．任意の $v\\in T_pM$ に対して，対応する汎関数 $\\ell_v$ は $[f]\\mapsto v(f)$ であった．任意の $g\\in\\mathfrak m_q$ について\n\\[(\\overline{F^*}^{\\, *}\\ell_v)([g])=\\ell_v([g\\circ F])=v(g\\circ F)=(\\dd F_pv)(g)\\]\nとなる．最後の等式は導分による接写像の表示である．したがって二つの線形写像は一致する．微分を写像の一次情報として理解する別の方法が得られた．\\proofend",
       "proof_or_solution_present": true,
       "source_path": "lectures/MAN1/09.tex",
       "start_line": 33,
       "end_line": 38,
-      "source_blob_sha": "b74c7b5d0df0f2cf5ddda7abb706e4bfe7ddfb0d",
+      "source_blob_sha": "8499ab8e21b01aafeaed38742ad615100d934b7c",
       "semantic_review": "pending"
     },
     {
@@ -2392,7 +2391,7 @@
       "source_path": "lectures/MAN1/09.tex",
       "start_line": 39,
       "end_line": 44,
-      "source_blob_sha": "b74c7b5d0df0f2cf5ddda7abb706e4bfe7ddfb0d",
+      "source_blob_sha": "8499ab8e21b01aafeaed38742ad615100d934b7c",
       "semantic_review": "pending"
     },
     {
@@ -2408,7 +2407,7 @@
       "source_path": "lectures/MAN1/09.tex",
       "start_line": 45,
       "end_line": 45,
-      "source_blob_sha": "b74c7b5d0df0f2cf5ddda7abb706e4bfe7ddfb0d",
+      "source_blob_sha": "8499ab8e21b01aafeaed38742ad615100d934b7c",
       "semantic_review": "pending"
     },
     {
@@ -2424,7 +2423,7 @@
       "source_path": "lectures/MAN1/09.tex",
       "start_line": 46,
       "end_line": 46,
-      "source_blob_sha": "b74c7b5d0df0f2cf5ddda7abb706e4bfe7ddfb0d",
+      "source_blob_sha": "8499ab8e21b01aafeaed38742ad615100d934b7c",
       "semantic_review": "pending"
     },
     {
@@ -2824,7 +2823,7 @@
       "source_path": "lectures/MAN1/12.tex",
       "start_line": 2,
       "end_line": 2,
-      "source_blob_sha": "de4e3d1fcc3a7b482fb95715c80823608a26a936",
+      "source_blob_sha": "6ca70310c33b26e1f6257d9fe64e81878a408ba0",
       "semantic_review": "pending"
     },
     {
@@ -2840,7 +2839,7 @@
       "source_path": "lectures/MAN1/12.tex",
       "start_line": 3,
       "end_line": 4,
-      "source_blob_sha": "de4e3d1fcc3a7b482fb95715c80823608a26a936",
+      "source_blob_sha": "6ca70310c33b26e1f6257d9fe64e81878a408ba0",
       "semantic_review": "pending"
     },
     {
@@ -2851,12 +2850,12 @@
       "number": "12.3",
       "kind": "系",
       "title": "はめ込みの局所単射性",
-      "full_tex": "\\cor{はめ込みの局所単射性}{はめ込み $F:M\\to N$ は各点の十分小さい近傍に制限すると単射である．}\n\\proofhead 標準形 $x\\mapsto(x,0)$ は単射である．\\proofend",
+      "full_tex": "\\cor{はめ込みの局所単射性}{はめ込み $F:M\\to N$ は各点の十分小さい近傍に制限すると単射である．}\n\\proofhead 任意の $p\\in M$ に対し，$p$ と $F(p)$ の周りで標準形 $x\\mapsto(x,0)$ を与える座標を選ぶ．その座標近傍内の二点の像が等しければ，像の最初の $\\dim M$ 成分を比較して元の座標が等しい．座標写像は単射だから二点は一致する．\\proofend",
       "proof_or_solution_present": true,
       "source_path": "lectures/MAN1/12.tex",
       "start_line": 5,
       "end_line": 6,
-      "source_blob_sha": "de4e3d1fcc3a7b482fb95715c80823608a26a936",
+      "source_blob_sha": "6ca70310c33b26e1f6257d9fe64e81878a408ba0",
       "semantic_review": "pending"
     },
     {
@@ -2872,7 +2871,7 @@
       "source_path": "lectures/MAN1/12.tex",
       "start_line": 7,
       "end_line": 8,
-      "source_blob_sha": "de4e3d1fcc3a7b482fb95715c80823608a26a936",
+      "source_blob_sha": "6ca70310c33b26e1f6257d9fe64e81878a408ba0",
       "semantic_review": "pending"
     },
     {
@@ -2888,7 +2887,7 @@
       "source_path": "lectures/MAN1/12.tex",
       "start_line": 9,
       "end_line": 9,
-      "source_blob_sha": "de4e3d1fcc3a7b482fb95715c80823608a26a936",
+      "source_blob_sha": "6ca70310c33b26e1f6257d9fe64e81878a408ba0",
       "semantic_review": "pending"
     },
     {
@@ -2904,7 +2903,7 @@
       "source_path": "lectures/MAN1/12.tex",
       "start_line": 10,
       "end_line": 11,
-      "source_blob_sha": "de4e3d1fcc3a7b482fb95715c80823608a26a936",
+      "source_blob_sha": "6ca70310c33b26e1f6257d9fe64e81878a408ba0",
       "semantic_review": "pending"
     },
     {
@@ -2920,7 +2919,7 @@
       "source_path": "lectures/MAN1/12.tex",
       "start_line": 12,
       "end_line": 13,
-      "source_blob_sha": "de4e3d1fcc3a7b482fb95715c80823608a26a936",
+      "source_blob_sha": "6ca70310c33b26e1f6257d9fe64e81878a408ba0",
       "semantic_review": "pending"
     },
     {
@@ -2936,7 +2935,7 @@
       "source_path": "lectures/MAN1/12.tex",
       "start_line": 14,
       "end_line": 14,
-      "source_blob_sha": "de4e3d1fcc3a7b482fb95715c80823608a26a936",
+      "source_blob_sha": "6ca70310c33b26e1f6257d9fe64e81878a408ba0",
       "semantic_review": "pending"
     },
     {
@@ -2952,7 +2951,7 @@
       "source_path": "lectures/MAN1/12.tex",
       "start_line": 15,
       "end_line": 16,
-      "source_blob_sha": "de4e3d1fcc3a7b482fb95715c80823608a26a936",
+      "source_blob_sha": "6ca70310c33b26e1f6257d9fe64e81878a408ba0",
       "semantic_review": "pending"
     },
     {
@@ -2968,7 +2967,7 @@
       "source_path": "lectures/MAN1/12.tex",
       "start_line": 17,
       "end_line": 18,
-      "source_blob_sha": "de4e3d1fcc3a7b482fb95715c80823608a26a936",
+      "source_blob_sha": "6ca70310c33b26e1f6257d9fe64e81878a408ba0",
       "semantic_review": "pending"
     },
     {
@@ -2984,7 +2983,7 @@
       "source_path": "lectures/MAN1/12.tex",
       "start_line": 19,
       "end_line": 20,
-      "source_blob_sha": "de4e3d1fcc3a7b482fb95715c80823608a26a936",
+      "source_blob_sha": "6ca70310c33b26e1f6257d9fe64e81878a408ba0",
       "semantic_review": "pending"
     },
     {
@@ -3000,7 +2999,7 @@
       "source_path": "lectures/MAN1/12.tex",
       "start_line": 21,
       "end_line": 22,
-      "source_blob_sha": "de4e3d1fcc3a7b482fb95715c80823608a26a936",
+      "source_blob_sha": "6ca70310c33b26e1f6257d9fe64e81878a408ba0",
       "semantic_review": "pending"
     },
     {
@@ -3016,7 +3015,7 @@
       "source_path": "lectures/MAN1/12.tex",
       "start_line": 23,
       "end_line": 24,
-      "source_blob_sha": "de4e3d1fcc3a7b482fb95715c80823608a26a936",
+      "source_blob_sha": "6ca70310c33b26e1f6257d9fe64e81878a408ba0",
       "semantic_review": "pending"
     },
     {
@@ -3032,7 +3031,7 @@
       "source_path": "lectures/MAN1/12.tex",
       "start_line": 25,
       "end_line": 25,
-      "source_blob_sha": "de4e3d1fcc3a7b482fb95715c80823608a26a936",
+      "source_blob_sha": "6ca70310c33b26e1f6257d9fe64e81878a408ba0",
       "semantic_review": "pending"
     },
     {
@@ -3048,7 +3047,7 @@
       "source_path": "lectures/MAN1/12.tex",
       "start_line": 26,
       "end_line": 26,
-      "source_blob_sha": "de4e3d1fcc3a7b482fb95715c80823608a26a936",
+      "source_blob_sha": "6ca70310c33b26e1f6257d9fe64e81878a408ba0",
       "semantic_review": "pending"
     },
     {
@@ -3064,7 +3063,7 @@
       "source_path": "lectures/MAN1/13.tex",
       "start_line": 3,
       "end_line": 3,
-      "source_blob_sha": "052a8b0324c0c98433e17f80a6f37d05fa110634",
+      "source_blob_sha": "a194e6583e3a857fb4d7299ccb5e245490189331",
       "semantic_review": "pending"
     },
     {
@@ -3080,7 +3079,7 @@
       "source_path": "lectures/MAN1/13.tex",
       "start_line": 4,
       "end_line": 6,
-      "source_blob_sha": "052a8b0324c0c98433e17f80a6f37d05fa110634",
+      "source_blob_sha": "a194e6583e3a857fb4d7299ccb5e245490189331",
       "semantic_review": "pending"
     },
     {
@@ -3096,7 +3095,7 @@
       "source_path": "lectures/MAN1/13.tex",
       "start_line": 7,
       "end_line": 8,
-      "source_blob_sha": "052a8b0324c0c98433e17f80a6f37d05fa110634",
+      "source_blob_sha": "a194e6583e3a857fb4d7299ccb5e245490189331",
       "semantic_review": "pending"
     },
     {
@@ -3112,7 +3111,7 @@
       "source_path": "lectures/MAN1/13.tex",
       "start_line": 9,
       "end_line": 10,
-      "source_blob_sha": "052a8b0324c0c98433e17f80a6f37d05fa110634",
+      "source_blob_sha": "a194e6583e3a857fb4d7299ccb5e245490189331",
       "semantic_review": "pending"
     },
     {
@@ -3123,12 +3122,12 @@
       "number": "13.5",
       "kind": "命題",
       "title": "コンパクトな単射はめ込み",
-      "full_tex": "\\prop{コンパクトな単射はめ込み}{コンパクトな滑らかな多様体 $S$ からHausdorffな滑らかな多様体 $M$ への単射はめ込み $i:S\\to M$は埋め込みである．}\n\\proofhead 像への連続全単射はコンパクト性とHausdorff性から同相である．\\proofend",
+      "full_tex": "\\prop{コンパクトな単射はめ込み}{コンパクトな滑らかな多様体 $S$ からHausdorffな滑らかな多様体 $M$ への単射はめ込み $i:S\\to M$は埋め込みである．}\n\\proofhead 写像 $i:S\\to i(S)$ は連続全単射である．$S$ の任意の閉集合 $C$ はコンパクトなので $i(C)$ もコンパクトであり，Hausdorff性から $i(S)$ で閉である．従って逆写像も連続で，もとのはめ込みは像への同相写像となる．\\proofend",
       "proof_or_solution_present": true,
       "source_path": "lectures/MAN1/13.tex",
       "start_line": 11,
       "end_line": 12,
-      "source_blob_sha": "052a8b0324c0c98433e17f80a6f37d05fa110634",
+      "source_blob_sha": "a194e6583e3a857fb4d7299ccb5e245490189331",
       "semantic_review": "pending"
     },
     {
@@ -3144,7 +3143,7 @@
       "source_path": "lectures/MAN1/13.tex",
       "start_line": 13,
       "end_line": 14,
-      "source_blob_sha": "052a8b0324c0c98433e17f80a6f37d05fa110634",
+      "source_blob_sha": "a194e6583e3a857fb4d7299ccb5e245490189331",
       "semantic_review": "pending"
     },
     {
@@ -3160,7 +3159,7 @@
       "source_path": "lectures/MAN1/13.tex",
       "start_line": 15,
       "end_line": 16,
-      "source_blob_sha": "052a8b0324c0c98433e17f80a6f37d05fa110634",
+      "source_blob_sha": "a194e6583e3a857fb4d7299ccb5e245490189331",
       "semantic_review": "pending"
     },
     {
@@ -3176,7 +3175,7 @@
       "source_path": "lectures/MAN1/13.tex",
       "start_line": 17,
       "end_line": 18,
-      "source_blob_sha": "052a8b0324c0c98433e17f80a6f37d05fa110634",
+      "source_blob_sha": "a194e6583e3a857fb4d7299ccb5e245490189331",
       "semantic_review": "pending"
     },
     {
@@ -3192,7 +3191,7 @@
       "source_path": "lectures/MAN1/13.tex",
       "start_line": 19,
       "end_line": 20,
-      "source_blob_sha": "052a8b0324c0c98433e17f80a6f37d05fa110634",
+      "source_blob_sha": "a194e6583e3a857fb4d7299ccb5e245490189331",
       "semantic_review": "pending"
     },
     {
@@ -3208,7 +3207,7 @@
       "source_path": "lectures/MAN1/13.tex",
       "start_line": 21,
       "end_line": 22,
-      "source_blob_sha": "052a8b0324c0c98433e17f80a6f37d05fa110634",
+      "source_blob_sha": "a194e6583e3a857fb4d7299ccb5e245490189331",
       "semantic_review": "pending"
     },
     {
@@ -3224,7 +3223,7 @@
       "source_path": "lectures/MAN1/13.tex",
       "start_line": 23,
       "end_line": 24,
-      "source_blob_sha": "052a8b0324c0c98433e17f80a6f37d05fa110634",
+      "source_blob_sha": "a194e6583e3a857fb4d7299ccb5e245490189331",
       "semantic_review": "pending"
     },
     {
@@ -3240,7 +3239,7 @@
       "source_path": "lectures/MAN1/13.tex",
       "start_line": 25,
       "end_line": 26,
-      "source_blob_sha": "052a8b0324c0c98433e17f80a6f37d05fa110634",
+      "source_blob_sha": "a194e6583e3a857fb4d7299ccb5e245490189331",
       "semantic_review": "pending"
     },
     {
@@ -3256,7 +3255,7 @@
       "source_path": "lectures/MAN1/13.tex",
       "start_line": 27,
       "end_line": 28,
-      "source_blob_sha": "052a8b0324c0c98433e17f80a6f37d05fa110634",
+      "source_blob_sha": "a194e6583e3a857fb4d7299ccb5e245490189331",
       "semantic_review": "pending"
     },
     {
@@ -3272,7 +3271,7 @@
       "source_path": "lectures/MAN1/13.tex",
       "start_line": 29,
       "end_line": 32,
-      "source_blob_sha": "052a8b0324c0c98433e17f80a6f37d05fa110634",
+      "source_blob_sha": "a194e6583e3a857fb4d7299ccb5e245490189331",
       "semantic_review": "pending"
     },
     {
@@ -3288,7 +3287,7 @@
       "source_path": "lectures/MAN1/13.tex",
       "start_line": 33,
       "end_line": 34,
-      "source_blob_sha": "052a8b0324c0c98433e17f80a6f37d05fa110634",
+      "source_blob_sha": "a194e6583e3a857fb4d7299ccb5e245490189331",
       "semantic_review": "pending"
     },
     {
@@ -3304,7 +3303,7 @@
       "source_path": "lectures/MAN1/13.tex",
       "start_line": 35,
       "end_line": 35,
-      "source_blob_sha": "052a8b0324c0c98433e17f80a6f37d05fa110634",
+      "source_blob_sha": "a194e6583e3a857fb4d7299ccb5e245490189331",
       "semantic_review": "pending"
     },
     {
@@ -3320,7 +3319,7 @@
       "source_path": "lectures/MAN1/13.tex",
       "start_line": 36,
       "end_line": 36,
-      "source_blob_sha": "052a8b0324c0c98433e17f80a6f37d05fa110634",
+      "source_blob_sha": "a194e6583e3a857fb4d7299ccb5e245490189331",
       "semantic_review": "pending"
     },
     {
@@ -3336,7 +3335,7 @@
       "source_path": "lectures/MAN1/14.tex",
       "start_line": 3,
       "end_line": 3,
-      "source_blob_sha": "058fd8e7e05148e15ea3aaa493e471050186641c",
+      "source_blob_sha": "131590c56a9e7c41d1de6de4c78bfc8b2ef6cc03",
       "semantic_review": "pending"
     },
     {
@@ -3352,7 +3351,7 @@
       "source_path": "lectures/MAN1/14.tex",
       "start_line": 4,
       "end_line": 5,
-      "source_blob_sha": "058fd8e7e05148e15ea3aaa493e471050186641c",
+      "source_blob_sha": "131590c56a9e7c41d1de6de4c78bfc8b2ef6cc03",
       "semantic_review": "pending"
     },
     {
@@ -3368,7 +3367,7 @@
       "source_path": "lectures/MAN1/14.tex",
       "start_line": 6,
       "end_line": 9,
-      "source_blob_sha": "058fd8e7e05148e15ea3aaa493e471050186641c",
+      "source_blob_sha": "131590c56a9e7c41d1de6de4c78bfc8b2ef6cc03",
       "semantic_review": "pending"
     },
     {
@@ -3379,12 +3378,12 @@
       "number": "14.4",
       "kind": "系",
       "title": "Euclid空間での水準集合",
-      "full_tex": "\\cor{Euclid空間での水準集合}{滑らかな写像 $f:U\\subset\\R^m\\to\\R^n$ に対し $Df$ が $f^{-1}(0)$ 上で階数 $n$ なら，空でない零点集合は $m-n$ 次元部分多様体である．その接空間は $Df_p$ の核である．}\n\\proofhead 正則値定理を $q=0$ に適用する．\\proofend",
+      "full_tex": "\\cor{Euclid空間での水準集合}{滑らかな写像 $f:U\\subset\\R^m\\to\\R^n$ に対し $Df$ が $f^{-1}(0)$ 上で階数 $n$ なら，空でない零点集合は $m-n$ 次元部分多様体である．その接空間は $Df_p$ の核である．}\n\\proofhead 任意の $p\\in f^{-1}(0)$ で $Df_p:\\R^m\\to\\R^n$ の階数が $n$ なので，この写像は全射である．従って $0\\in\\R^n$ は正則値であり，正則値定理より接空間は $\\ker Df_p$，その次元は次元定理により $m-n$ である．\\proofend",
       "proof_or_solution_present": true,
       "source_path": "lectures/MAN1/14.tex",
       "start_line": 10,
       "end_line": 11,
-      "source_blob_sha": "058fd8e7e05148e15ea3aaa493e471050186641c",
+      "source_blob_sha": "131590c56a9e7c41d1de6de4c78bfc8b2ef6cc03",
       "semantic_review": "pending"
     },
     {
@@ -3400,7 +3399,7 @@
       "source_path": "lectures/MAN1/14.tex",
       "start_line": 12,
       "end_line": 15,
-      "source_blob_sha": "058fd8e7e05148e15ea3aaa493e471050186641c",
+      "source_blob_sha": "131590c56a9e7c41d1de6de4c78bfc8b2ef6cc03",
       "semantic_review": "pending"
     },
     {
@@ -3416,7 +3415,7 @@
       "source_path": "lectures/MAN1/14.tex",
       "start_line": 16,
       "end_line": 17,
-      "source_blob_sha": "058fd8e7e05148e15ea3aaa493e471050186641c",
+      "source_blob_sha": "131590c56a9e7c41d1de6de4c78bfc8b2ef6cc03",
       "semantic_review": "pending"
     },
     {
@@ -3432,7 +3431,7 @@
       "source_path": "lectures/MAN1/14.tex",
       "start_line": 18,
       "end_line": 19,
-      "source_blob_sha": "058fd8e7e05148e15ea3aaa493e471050186641c",
+      "source_blob_sha": "131590c56a9e7c41d1de6de4c78bfc8b2ef6cc03",
       "semantic_review": "pending"
     },
     {
@@ -3448,7 +3447,7 @@
       "source_path": "lectures/MAN1/14.tex",
       "start_line": 20,
       "end_line": 21,
-      "source_blob_sha": "058fd8e7e05148e15ea3aaa493e471050186641c",
+      "source_blob_sha": "131590c56a9e7c41d1de6de4c78bfc8b2ef6cc03",
       "semantic_review": "pending"
     },
     {
@@ -3464,7 +3463,7 @@
       "source_path": "lectures/MAN1/14.tex",
       "start_line": 22,
       "end_line": 23,
-      "source_blob_sha": "058fd8e7e05148e15ea3aaa493e471050186641c",
+      "source_blob_sha": "131590c56a9e7c41d1de6de4c78bfc8b2ef6cc03",
       "semantic_review": "pending"
     },
     {
@@ -3480,7 +3479,7 @@
       "source_path": "lectures/MAN1/14.tex",
       "start_line": 24,
       "end_line": 29,
-      "source_blob_sha": "058fd8e7e05148e15ea3aaa493e471050186641c",
+      "source_blob_sha": "131590c56a9e7c41d1de6de4c78bfc8b2ef6cc03",
       "semantic_review": "pending"
     },
     {
@@ -3496,7 +3495,7 @@
       "source_path": "lectures/MAN1/14.tex",
       "start_line": 30,
       "end_line": 30,
-      "source_blob_sha": "058fd8e7e05148e15ea3aaa493e471050186641c",
+      "source_blob_sha": "131590c56a9e7c41d1de6de4c78bfc8b2ef6cc03",
       "semantic_review": "pending"
     },
     {
@@ -3512,7 +3511,7 @@
       "source_path": "lectures/MAN1/14.tex",
       "start_line": 31,
       "end_line": 34,
-      "source_blob_sha": "058fd8e7e05148e15ea3aaa493e471050186641c",
+      "source_blob_sha": "131590c56a9e7c41d1de6de4c78bfc8b2ef6cc03",
       "semantic_review": "pending"
     },
     {
@@ -3528,7 +3527,7 @@
       "source_path": "lectures/MAN1/14.tex",
       "start_line": 35,
       "end_line": 42,
-      "source_blob_sha": "058fd8e7e05148e15ea3aaa493e471050186641c",
+      "source_blob_sha": "131590c56a9e7c41d1de6de4c78bfc8b2ef6cc03",
       "semantic_review": "pending"
     },
     {
@@ -3544,7 +3543,7 @@
       "source_path": "lectures/MAN1/14.tex",
       "start_line": 43,
       "end_line": 43,
-      "source_blob_sha": "058fd8e7e05148e15ea3aaa493e471050186641c",
+      "source_blob_sha": "131590c56a9e7c41d1de6de4c78bfc8b2ef6cc03",
       "semantic_review": "pending"
     },
     {
@@ -3560,7 +3559,7 @@
       "source_path": "lectures/MAN1/14.tex",
       "start_line": 44,
       "end_line": 44,
-      "source_blob_sha": "058fd8e7e05148e15ea3aaa493e471050186641c",
+      "source_blob_sha": "131590c56a9e7c41d1de6de4c78bfc8b2ef6cc03",
       "semantic_review": "pending"
     },
     {
@@ -3805,26 +3804,6 @@
     "MAN1-Q-15.12": "MAN1-Q-15.14"
   },
   "dependency_scope": "先行科目の台帳取得済み、全参照の意味照合未完了",
-  "pdf_review": {
-    "status": "revision_002_reviewed_preview_published",
-    "pages": 32,
-    "paper": "A4",
-    "published_path": "docs/pdf-revised/MAN1.pdf",
-    "published_pdf_blob_sha": "9138c88308bbf3c0098c5d3f2c5cedd2aa65e4e9",
-    "local_pdf_blob_sha": "9138c88308bbf3c0098c5d3f2c5cedd2aa65e4e9",
-    "published_as": "第2稿・改訂確認版・執筆中",
-    "bytes": 434508,
-    "common_preamble_sha": "862e56b39be02b6168faec09688a232c9bd5b9fe",
-    "common_layout_sha": "b21c84b7a3940f22c1c9ff56be678cc26b07c7de",
-    "notes": "前回の全32頁縮小目視検査・全フォント埋込確認済みPDFと同一blob。全形式検証・意味照合・独立数学査読は未完了。"
-  },
-  "pdf_preview": {
-    "path": "docs/pdf-revised/MAN1.pdf",
-    "blob_sha": "9138c88308bbf3c0098c5d3f2c5cedd2aa65e4e9",
-    "pages": 32,
-    "paper": "A4",
-    "status": "revision_002_preview_published"
-  },
   "numbering": "lecture.shared_statement_counter",
   "prior_reference_audit": "pending",
   "prerequisites": [
@@ -3949,5 +3928,50 @@
       "fa6785c55e1d5f7c4f7f5f882a70e451b4c96343"
     ],
     "proof_edited_ids": []
+  },
+  "production_status": "clarity_revision_draft_pending_review",
+  "clarity_revision_2026_12_15": {
+    "base_commit": "059a9e4c238771622e74200d4089b3fe1633d767",
+    "base_ledger_blob_sha": "ee558c1ca68fa40ae7473e252e900fdb4433e4f2",
+    "edited_ids": [
+      "MAN1-P-1.3",
+      "MAN1-W-3.8",
+      "MAN1-C-5.6",
+      "MAN1-P-7.5",
+      "MAN1-W-8.7",
+      "MAN1-P-9.3",
+      "MAN1-T-9.4",
+      "MAN1-C-9.5",
+      "MAN1-P-9.10",
+      "MAN1-P-9.11",
+      "MAN1-C-12.3",
+      "MAN1-P-13.5",
+      "MAN1-C-14.4"
+    ],
+    "report": "verification/clarity-20261215/README.md",
+    "scope": "改訂草稿。従前の組版・検証・査読履歴は旧版に属する。改訂箇所の形式検証、独立査読、PDF確認は未完了。",
+    "previous_version": {
+      "pdf_review": {
+        "status": "revision_002_reviewed_preview_published",
+        "pages": 32,
+        "paper": "A4",
+        "published_path": "docs/pdf-revised/MAN1.pdf",
+        "published_pdf_blob_sha": "9138c88308bbf3c0098c5d3f2c5cedd2aa65e4e9",
+        "local_pdf_blob_sha": "9138c88308bbf3c0098c5d3f2c5cedd2aa65e4e9",
+        "published_as": "第2稿・改訂確認版・執筆中",
+        "bytes": 434508,
+        "common_preamble_sha": "862e56b39be02b6168faec09688a232c9bd5b9fe",
+        "common_layout_sha": "b21c84b7a3940f22c1c9ff56be678cc26b07c7de",
+        "notes": "前回の全32頁縮小目視検査・全フォント埋込確認済みPDFと同一blob。全形式検証・意味照合・独立数学査読は未完了。"
+      },
+      "pdf_preview": {
+        "path": "docs/pdf-revised/MAN1.pdf",
+        "blob_sha": "9138c88308bbf3c0098c5d3f2c5cedd2aa65e4e9",
+        "pages": 32,
+        "paper": "A4",
+        "status": "revision_002_preview_published"
+      },
+      "production_status": "revision_002_preview_published_pending_full_audits"
+    }
   }
 }

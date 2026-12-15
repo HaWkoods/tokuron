@@ -3,8 +3,8 @@
 \statement{定義}{（トレース・ノルム）} 有限体拡大 $L/K$ と $a\in L$ による $K$ 線形な乗法写像 $M_a:L\to L,\ x\mapsto ax$ の跡と行列式を
 \[\Tr_{L/K}(a)=\operatorname{tr}M_a,\qquad \Nm_{L/K}(a)=\det M_a\]
 と定める．どちらも $K$ の元である．線形代数学 I・II の基底変換の性質により選んだ基底に依らない．
-\statement{命題}{（基本性質）} 有限体拡大 $L/K$ のトレース $\Tr:L\to K$ は $K$ 線形であり，ノルム $\Nm:L\to K$ は乗法的である．$a\in L$ に対し $\Nm(a)=0$ と $a=0$ は同値．$c\in K$ に対して $\Tr(c)=[L:K]c$，$\Nm(c)=c^{[L:K]}$ となる．
-\proofhead $a,b\in L,c\in K$ に対して $M_{a+b}=M_a+M_b$，$M_{ca}=cM_a$，$M_{ab}=M_aM_b$，$M_c=cI$ である．$a\ne0$ なら $M_{a^{-1}}$ が逆写像である．跡と行列式の基本性質を適用する．\proofend
+\statement{命題}{（基本性質）} 有限体拡大 $L/K$ のトレース $\Tr:L\to K$ は $K$ 線形であり，ノルム $\Nm:L\to K$ は乗法的である．任意の $a\in L$ に対し $\Nm(a)=0$ と $a=0$ は同値．任意の $c\in K$ に対して $\Tr(c)=[L:K]c$，$\Nm(c)=c^{[L:K]}$ となる．
+\proofhead 各 $u\in L$ に対し $M_u:L\to L$ は $x\mapsto ux$ で定まる $K$ 線形写像である．$a,b\in L,c\in K$ に対して $M_{a+b}=M_a+M_b$，$M_{ca}=cM_a$，$M_{ab}=M_aM_b$，$M_c=cI$ である．$a\ne0$ なら $M_{a^{-1}}$ が逆写像である．跡と行列式の基本性質を適用する．\proofend
 \statement{定理}{（乗法作用素の特性多項式）} 有限体拡大 $L/K$ の元 $a\in L$ の最小多項式を $m_{a,K}$，$r=[L:K(a)]$ とすると
 \[\det(XI-M_a)=m_{a,K}(X)^r.\]
 \proofhead $L$ の $K(a)$ 上の基底 $v_1,\ldots,v_r$ を取ると $L=\bigoplus_j K(a)v_j$ は $M_a$ の不変部分空間の直和である．各部分空間での作用素は，$K(a)$ を $K$ 線形空間として見たときの $x\mapsto ax$ と，$K$ 線形同型 $K(a)\to K(a)v_j,\ x\mapsto xv_j$ によって共役である．その作用素は第2回の例題から最小多項式が $m_{a,K}$ であり，線形代数学 II の Cayley--Hamilton 定理から最小多項式は特性多項式を割る．両者はモニックで次数 $[K(a):K]$ が等しいので一致する．直和の特性多項式は積となるので結論を得る．\proofend

@@ -22,12 +22,12 @@
 \end{center}
 \statement{系}{（有限伝播速度）}点 $(x,t)$ における解は初期データの区間 $[x-ct,x+ct]$ 上の値だけで決まる．初期変位と速度が $[-R,R]$ の外で零なら $|x|>R+ct$ で解は零である．
 \proofhead 公式の各評価点と積分区間に注目する．熱方程式とは異なり，初期の局所的な変化の影響は有限速度でしか到達しない．\proofend
-\statement{系}{}有界初期データの差について
+\statement{系}{}同じ速さ $c>0$ の波動方程式で，$u,v$ に対する初期変位と初速度の組をそれぞれ $(f,g),(\tilde f,\tilde g)$ とする．初期データの差が有界なら任意の $t\ge0$ に対して
 \[
  \|u(\cdot,t)-v(\cdot,t)\|_\infty
  \le\|f-\tilde f\|_\infty+t\|g-\tilde g\|_\infty .
 \]
-\proofhead 積分区間の長さは $2ct$ である．三角不等式から従う．\proofend
+\proofhead 二つの解の表示を引く．任意の $x$ で初期変位の二項の平均の絶対値は $\|f-\tilde f\|_\infty$ 以下である．初速度の寄与は積分区間の長さが $2ct$ なので $(2c)^{-1}(2ct)\|g-\tilde g\|_\infty=t\|g-\tilde g\|_\infty$ 以下である．両者を足し，$x$ について上限を取る．\proofend
 \statement{例題}{}$g=0,f(x)=e^{-x^2}$ のとき $u=(e^{-(x-ct)^2}+e^{-(x+ct)^2})/2$ となる．
 \solutionhead 初期の山は半分の振幅を持つ左右の進行波に分かれる．一方 $g=-cf'$ と指定すれば $u=f(x-ct)$ という一方向だけの進行波になる．\proofend
 \statement{例題}{}$f=0,g(x)=1$ なら $u=t$ となる．

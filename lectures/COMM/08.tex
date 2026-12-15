@@ -19,7 +19,7 @@ $f\in I$，$\deg f=m\ge d$ のとき，最高次係数を $\sum_i c_i a_i$ と�
 \statement{命題}{（冪零イデアル）} Noether環において，すべての元が冪零であるイデアル $I$ は冪零である．
 \proofhead $I=(a_1,\ldots,a_r)$，$a_i^{n_i}=0$ とする．$N=1+\sum_i(n_i-1)$ とおけば $I^N$ の各生成単項式はある $a_i^{n_i}$ を因子として含む．従って $I^N=0$．\proofend
 \statement{系}{（根基の冪）} Noether環 $A$ のイデアル $I$ に対し，ある $n$ について $(\sqrt I)^n\subset I$．
-\proofhead $A/I$ の冪零根基に前命題を適用し，商写像で引き戻す．\proofend
+\proofhead $A/I$ もNoether環であり，$a+I$ が冪零である条件はある正整数 $m$ に対して $a^m\in I$ となることなので，冪零根基は $\sqrt I/I$ である．前命題よりある正整数 $n$ が存在して $(\sqrt I/I)^n=0$．従って $(\sqrt I)^n$ の各元は商写像の核 $I$ に入る．\proofend
 \statement{例題}{（非Noether環の冪零根基）} $A=k[X_1,X_2,\ldots]/(X_1^2,X_2^2,\ldots)$ とする．
 \solutionhead 各変数の像は冪零であり，それらで生成されるイデアル $\mathfrak n$ の各元は有限個の変数しか含まないから冪零である．商 $A/\mathfrak n=k$ は体なので $\mathfrak n$ は冪零根基に一致する．一方 $X_1\cdots X_r$ の像は0でないため $\mathfrak n^r\ne0$ がすべての $r$ で成立する．
 \statement{問}{（Laurent多項式）} $A$ がNoetherなら $A[X,X^{-1}]$ はNoetherであることを示せ．

@@ -10,7 +10,7 @@
 \end{align*}
 第2の収束を確率収束，第1を概収束と呼ぶ．$L^p$ は有限 $p$ 次絶対モーメントを持つ変数をa.s. の一致で同一視したものである．
 \statement{命題}{（収束の含意）}同一確率空間 $(\Omega,\F,\Pp)$ 上の実数値確率変数列 $(X_n)$ と確率変数 $X$ に対し，$X$ への概収束なら確率収束．また $L^p$ 収束なら確率収束．$p\ge q\ge1$ なら $L^p$ 収束から $L^q$ 収束が従う．
-\proofhead 概収束では $\ind_{\{|X_n-X|>\varepsilon\}}\to0$ a.s. であり，有界収束定理（解析学 II 第8回）を用いる．$L^p$ の場合はMarkovの不等式
+\proofhead 任意の実数 $\varepsilon>0$ を固定する．概収束では $\ind_{\{|X_n-X|>\varepsilon\}}\to0$ a.s. であり，有界収束定理（解析学 II 第8回）を用いる．$L^p$ の場合はMarkovの不等式
 \[
  \Pp(|X_n-X|>\varepsilon)\le\varepsilon^{-p}\E|X_n-X|^p
 \]
@@ -28,12 +28,12 @@
 \statement{系}{（連続写像と確率収束）}同一確率空間 $(\Omega,\F,\Pp)$ 上の実数値確率変数列 $(X_n),(Y_n)$ と確率変数 $X,Y$ に対し，$X_n\xrightarrow{\Pp}X$ かつ $Y_n\xrightarrow{\Pp}Y$ なら，任意の連続関数 $g:\R^2\to\R$ について $g(X_n,Y_n)\xrightarrow{\Pp}g(X,Y)$．
 \proofhead 任意の部分列からまず $X$ に概収束する部分列を選び，さらにその中から $Y$ に概収束する部分列を選ぶ．両者が収束する可測集合 $A\in\F$（$\Pp(A)=1$）上で連続性を使う．部分列判定により結論が従う．\proofend
 \statement{命題}{（極限の一意性）}$X_n\xrightarrow{\Pp}X$ かつ $X_n\xrightarrow{\Pp}Y$ なら $X=Y$ a.s. である．
-\proofhead 三角不等式から
+\proofhead 任意の実数 $\varepsilon>0$ を固定する．$|X_n-X|\le\varepsilon$ と $|X_n-Y|\le\varepsilon$ がともに成り立てば，三角不等式から $|X-Y|\le2\varepsilon$ である．対偶をとり，和事象の確率を評価すると
 \[
  \Pp(|X-Y|>2\varepsilon)\le
  \Pp(|X_n-X|>\varepsilon)+\Pp(|X_n-Y|>\varepsilon)\to0.
 \]
-$\varepsilon=1/k$ として可算和を取る．\proofend
+左辺は $n$ によらないので零である．$\{X\ne Y\}=\bigcup_{k=1}^\infty\{|X-Y|>2/k\}$ なので，$\varepsilon=1/k$ とした零集合の可算和を取ればよい．\proofend
 \statement{例題}{（概収束しない確率収束）}$[0,1)$ を一様確率空間とする．各 $k\ge0$ で $j=0,\ldots,2^k-1$ に対して
 \[
  X_{2^k+j}=\ind_{[j2^{-k},(j+1)2^{-k})}

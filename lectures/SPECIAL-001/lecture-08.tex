@@ -8,11 +8,11 @@
 \[
  F(u)=\sup_{\ell\in E^*}\{\ell(u)-F^*(\ell)\}.
 \]
-\pf 上界は共役の定義から得られる。逆に $a<F(u)$ とする。閉凸集合 $\operatorname{epi}F$ と点 $(u,a)$ をHahn--Banachの分離定理で強分離し，ある $(\ell,-b)\in E^*\times\R$ を得る：
+\pf 上界は共役の定義から得られる。逆向きを示すため，任意の $u\in E$ と $a<F(u)$ を満たす任意の実数 $a$ を固定する。閉凸集合 $\operatorname{epi}F$ と点 $(u,a)$ をHahn--Banachの分離定理で強分離し，ある $(\ell,-b)\in E^*\times\R$ を得る：
 \[
  \ell(u)-ba>\sup_{v\in E,\ t\ge F(v)}(\ell(v)-bt).
 \]
-上方向に無限に延びるため $b\ge0$ である。$b>0$ の場合は $b$ で割れば $a<(\ell/b)(u)-F^*(\ell/b)$ を得る。$b=0$ の場合，まず $F(v_0)<\infty$ なる $v_0$ と $a_0<F(v_0)$ に対して同じ分離を適用する。今回は $(v_0,F(v_0))\in\operatorname{epi}F$ なので分離の係数 $b_0$ は正であり，$F$ の連続アフィン下界が一つ得られる。この分離汎関数を $(\ell_0,-b_0)$ とし，$M_0=\sup_{(v,t)\in\operatorname{epi}F}(\ell_0(v)-b_0t)<\infty$ とおく。元の分離の正の間隔を $\delta$ とすれば，$(\ell+\epsilon\ell_0,-\epsilon b_0)$ の間隔は少なくとも $\delta+\epsilon(\ell_0(u)-b_0a-M_0)$ であり，十分小さい $\epsilon>0$ で正となる。以上より任意の $a<F(u)$ に対して逆向きの不等式が成立する。\qe
+上方向に無限に延びるため $b\ge0$ である。$b>0$ の場合は $b$ で割れば $a<(\ell/b)(u)-F^*(\ell/b)$ を得る。$b=0$ の場合，まず $F(v_0)<\infty$ なる $v_0$ と $a_0<F(v_0)$ に対して同じ分離を適用する。今回は $(v_0,F(v_0))\in\operatorname{epi}F$ なので分離の係数 $b_0$ は正であり，$F$ の連続アフィン下界が一つ得られる。この分離汎関数を $(\ell_0,-b_0)$ とし，$M_0=\sup_{(v,t)\in\operatorname{epi}F}(\ell_0(v)-b_0t)<\infty$ とおく。元の分離の正の間隔を $\delta$ とし，$C=|\ell_0(u)-b_0a-M_0|$ と置く。$0<\epsilon<\delta/(1+C)$ となる実数を一つ選べば，$(\ell+\epsilon\ell_0,-\epsilon b_0)$ の間隔は少なくとも $\delta+\epsilon(\ell_0(u)-b_0a-M_0)$ であり，十分小さい $\epsilon>0$ で正となる。以上より任意の $a<F(u)$ に対して逆向きの不等式が成立する。\qe
 \st{系}{積分による凸汎関数の表現} $E=L^p$ のとき
 \[
  F(f)=\sup_{g\in L^q}\left\{\int fg\dd\mu-F^*(g)\right\}.

@@ -13,7 +13,7 @@
 が成立する．可積分性は $h(X)$ と $h$ のそれぞれの測度に関する可積分性が同値である．
 \proofhead $\mu_X=X_*\Pp$ であるから解析学 II 第11回「像測度に関する積分変換」を適用する．\proofend
 \statement{系}{}同一分布の実数値確率変数 $X,Y$ に対して非負Borel関数 $h$ の期待値 $\E h(X),\E h(Y)$ は一致する．$h(X)$ が可積分なら $h(Y)$ も可積分であり期待値が一致する．
-\proofhead 前定理の右辺が両者の共通の分布に関する積分であることによる．\proofend
+\proofhead $X,Y$ の共通の分布を $\nu$ とする．任意の非負Borel関数 $h$ について，前定理より両期待値はともに $\int_{\mathbb R}h(t)\,\nu(dt)$ に等しい．一般の実数値Borel関数ではまず $|h|$ にこの等式を適用して可積分性を確認し，次に正負部分の期待値の等式を引く．\proofend
 \statement{例題}{（離散・密度表示の統一）}離散分布 $\mu_X=\sum_j p_j\delta_{x_j}$ を持つ場合は $\E h(X)=\sum_jp_jh(x_j)$，密度 $f$ を持つ分布の場合は $\E h(X)=\int_\R h(x)f(x)\,dx$ である．
 \solutionhead 前定理と解析学 II 第11回「密度付き測度の積分」を用いる．非負の場合は無限値を許し，符号付きの場合は絶対可積分性を要する．離散分布・連続分布の計算が同じ定理に帰着した．\proofend
 \statement{定義}{（モーメント）}$p>0$ に対して $\E|X|^p$ を $p$ 次絶対モーメントという．$\E X^2<\infty$ なら分散を $\operatorname{Var}(X)=\E[(X-\E X)^2]$ と定める．
@@ -43,7 +43,7 @@
 \[
  \Pp(|X-\E X|\ge\varepsilon)\le\frac{\operatorname{Var}(X)}{\varepsilon^2}.
 \]
-\proofhead $Z=|X-\E X|^2,\ a=\varepsilon^2$ としてMarkovの不等式を適用する．\proofend
+\proofhead 任意の実数 $\varepsilon>0$ に対し $Z=|X-\E X|^2$ は非負かつ可積分である．$\{|X-\E X|\ge\varepsilon\}=\{Z\ge\varepsilon^2\}$ なのでMarkovの不等式から確率は $\E Z/\varepsilon^2$ 以下となる．分子は $X$ の分散である．\proofend
 \statement{問}{}指数分布の尾確率 $\Pp(X>t)=e^{-\lambda t}$ ($t\ge0$) から，尾積分公式で平均と二次モーメントを計算せよ．
 \statement{問}{}非負確率変数 $Z$ について $\E Z=0$ なら $Z=0$ a.s. であることをMarkovの不等式から示せ．
 \statement{問}{}$X$ が有限な $q$ 次絶対モーメントを持つとき，$0<p<q$ なら $\E|X|^p<\infty$ を示せ．

@@ -8,7 +8,8 @@
 \[\|Y-Ab\|^2=\|Y-A\widehat\beta\|^2+\|A(b-\widehat\beta)\|^2\]
 となるのは二つのベクトルが直交するためである．第二項は $b=\widehat\beta$ のときのみ0．$P=P^{\mathsf T}=P^2$ かつ像が $\operatorname{Im}A$ であることは行列積から従う．\proofend
 \statement{命題}{（不偏性と共分散行列）} 固定計画の線形模型 $Y=A\beta+\varepsilon$ の最小二乗推定量 $\widehat\beta$ に対し，$\E\widehat\beta=\beta$，$\Cov(\widehat\beta)=\sigma^2(A^{\mathsf T}A)^{-1}$ である．ここでベクトルの共分散行列は中心化したベクトルとその転置の積の期待値である．
-\proofhead $B=(A^{\mathsf T}A)^{-1}A^{\mathsf T}$ とおけば $BA=I_d$，$\widehat\beta=\beta+B\varepsilon$ である．$\E\varepsilon=0$，$\E(\varepsilon\varepsilon^{\mathsf T})=\sigma^2I$ を代入すると $\sigma^2BB^{\mathsf T}=\sigma^2(A^{\mathsf T}A)^{-1}$ を得る．\proofend
+\proofhead $A$ は列階数 $d$ なので $G=A^{\mathsf T}A$ は正則である．$B=G^{-1}A^{\mathsf T}$ は $d\times n$ 行列で $BA=I_d$ となる．従って $\widehat\beta=BY=\beta+B\varepsilon$ であり，$\E\varepsilon=0$ より不偏である．誤差の各成分が独立で共通分散 $\sigma^2$ をもつから $\E(\varepsilon\varepsilon^{\mathsf T})=\sigma^2 I_n$ である．$G^{-1}$ の対称性を使うと
+\[\begin{aligned}\Cov(\widehat\beta)&=B\,\E(\varepsilon\varepsilon^{\mathsf T})B^{\mathsf T}=\sigma^2BB^{\mathsf T}\\&=\sigma^2G^{-1}A^{\mathsf T}AG^{-1}=\sigma^2G^{-1}.\end{aligned}\]\proofend
 \statement{定理}{（線形不偏推定量の最小分散）} 固定計画の線形模型 $Y=A\beta+\varepsilon$ に対する任意の線形不偏推定量 $CY$（全ての $\beta$ で不偏）と任意の $u\in\R^d$ について
 \[\Var(u^{\mathsf T}CY)\ge\Var(u^{\mathsf T}\widehat\beta).\]
 \proofhead 不偏性は $CA=I_d$ と同値である．$D=C-B$ と置くと $DA=0$ である．従って $DB^{\mathsf T}=DA(A^{\mathsf T}A)^{-1}=0$，転置も0であるから
@@ -27,10 +28,10 @@
 \[Q_0=Q+\|(P-P_0)Y\|^2.\]
 帰無仮説では $Y$ の平均は $V_0$ に属するから二つの平方和には平均の寄与がない．第5回の直交変換により，それぞれを $\sigma^2$ で割れば独立なカイ二乗分布となり，自由度は $d-d_0,n-d$ である．第6回のF分布の定義から表示式を得る．従って上側 $1-\alpha$ 分位点を越えたときに棄却すれば水準 $\alpha$ である．\proofend
 \statement{例題}{（単回帰と平均模型の比較）} 第15回の単回帰模型で $V_0$ を定数ベクトルの空間とすれば，$d=2,d_0=1$ である．傾きの帰無仮説 $b=0$ の下で，追加の平方和は $\widehat b^2\sum_i(x_i-\bar x)^2$ である．これは $V\cap V_0^\perp$ がベクトル $(x_i-\bar x)_i$ の張る一次元空間であることから従う．従ってF統計量は傾きのt統計量の二乗に一致する．第6回の $t_k^2\sim F_{1,k}$ が，二通りの検定の一致を説明する．\proofend
-\statement{命題}{（正規回帰の予測区間）} 第15回の正規線形模型で，既知ベクトル $a\in\R^d$ に対し独立な将来観測 $Y_*=a^{\mathsf T}\beta+\varepsilon_*$ を考える．$\varepsilon_*\sim\N(0,\sigma^2)$ は既存標本と独立とする．このとき
+\statement{命題}{（正規回帰の予測区間）} 第15回の正規線形模型で，実数 $0<\alpha<1$ を固定し，既知ベクトル $a\in\R^d$ に対し独立な将来観測 $Y_*=a^{\mathsf T}\beta+\varepsilon_*$ を考える．$\varepsilon_*\sim\N(0,\sigma^2)$ は既存標本と独立とする．このとき
 \[a^{\mathsf T}\widehat\beta\ \pm\ t_{n-d,1-\alpha/2}\widehat\sigma\sqrt{1+a^{\mathsf T}(A^{\mathsf T}A)^{-1}a}\]
 は $Y_*$ を確率 $1-\alpha$ で含む区間である．
-\proofhead $Y_*-a^{\mathsf T}\widehat\beta=\varepsilon_*-a^{\mathsf T}B\varepsilon$ は平均0の正規変数で，分散は $\sigma^2(1+a^{\mathsf T}(A^{\mathsf T}A)^{-1}a)$ である．既存の誤差の線形結合は残差平方和と独立であり，将来誤差も既存標本全体と独立である．従ってこの変数と残差平方和は独立であり，自由度 $n-d$ のt分布を構成できる．分位点の不等式を反転すれば表示式を得る．平均応答 $a^{\mathsf T}\beta$ の信頼区間では平方根の中の1がない．新たな観測自体の誤差を含むか否かが両者の相違である．\proofend
+\proofhead $B=(A^{\mathsf T}A)^{-1}A^{\mathsf T}$ とおく．$\widehat\beta=\beta+B\varepsilon$ より，$Y_*-a^{\mathsf T}\widehat\beta=\varepsilon_*-a^{\mathsf T}B\varepsilon$ は平均0の正規変数で，分散は $\sigma^2(1+a^{\mathsf T}(A^{\mathsf T}A)^{-1}a)$ である．実際，$a^{\mathsf T}B\varepsilon$ の分散は $\sigma^2a^{\mathsf T}BB^{\mathsf T}a$ であり，将来誤差と独立なので分散を加えられる．また $a^{\mathsf T}B\varepsilon=a^{\mathsf T}(\widehat\beta-\beta)$ は最小二乗推定量だけの関数なので残差平方和と独立であり，将来誤差も既存標本全体と独立である．従ってこの変数と残差平方和は独立であり，自由度 $n-d$ のt分布を構成できる．分位点の不等式を反転すれば表示式を得る．平均応答 $a^{\mathsf T}\beta$ の信頼区間では平方根の中の1がない．新たな観測自体の誤差を含むか否かが両者の相違である．\proofend
 \statement{例題}{（回帰による補間と外挿）} 切片と傾きを含む単回帰模型で，既知の説明変数を $x_1,\ldots,x_n$ とし，$D=\sum_i(x_i-\bar x)^2>0$ とする．新しい説明変数 $x_*$ における平均応答は $a+bx_*$ である．
 \solutionhead $\widehat a+\widehat b x_*=\bar Y+(x_*-\bar x)\widehat b$ と書く．$\bar Y$ と $\widehat b$ の共分散は0である．実際，誤差に対する係数がそれぞれ $(1/n)_i$ と $((x_i-\bar x)/D)_i$ であり，これらの内積が0となる．従って
 \[\Var(\widehat a+\widehat b x_*)=\sigma^2\left\{\frac1n+\frac{(x_*-\bar x)^2}{D}\right\}.\]

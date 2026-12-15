@@ -24,7 +24,11 @@ Dirichlet条件なら端点で $u_t=0$，Neumann条件なら $u_x=0$ なので�
 \[
  E'(t)=\int_0^L F(x,t)u_t(x,t)dx .
 \]
-\proofhead 前の定理の計算で外力項だけが残る．従って $E'\le\|F\|_2\sqrt{2E}$．$E$ が零となる点での除算を避けるため $\sqrt{2E+\varepsilon}$ を微分し積分すると，$\varepsilon\downarrow0$ により $\sqrt{2E(t)}\le\sqrt{2E(0)}+\int_0^t\|F(\cdot,s)\|_2ds$ を得る．\proofend
+\proofhead 零境界条件を時間微分すると両端で $u_t=0$．空間変数について部分積分すれば
+\[E'(t)=c^2[u_xu_t]_0^L+\int_0^L u_t(u_{tt}-c^2u_{xx})\,dx=\int_0^L u_tF\,dx.\]
+Cauchy--Schwarzの不等式と $\|u_t(\cdot,t)\|_2^2\le2E(t)$ から，任意の実数 $\varepsilon>0$ について
+\[\frac{d}{dt}\sqrt{2E(t)+\varepsilon}=\frac{E'(t)}{\sqrt{2E(t)+\varepsilon}}\le\|F(\cdot,t)\|_2\frac{\sqrt{2E(t)}}{\sqrt{2E(t)+\varepsilon}}\le\|F(\cdot,t)\|_2.\]
+この形なら $E(t)=0$ でも分母は正である．$0$ から $t$ まで積分してから $\varepsilon\downarrow0$ とすれば $\sqrt{2E(t)}\le\sqrt{2E(0)}+\int_0^t\|F(\cdot,s)\|_2ds$ を得る．\proofend
 \statement{命題}{（非斉次波動方程式の有限モード解）}初期変位・速度・外力が有限個の正弦モードで表され，外力係数 $F_n(t)$ は連続とする．各時間係数は
 \[
  U_n(t)=b_n\cos\omega_nt+\frac{d_n}{\omega_n}\sin\omega_nt
@@ -55,5 +59,5 @@ Dirichlet条件なら端点で $u_t=0$，Neumann条件なら $u_x=0$ なので�
 \statement{系}{}外力の影響は $0\le s\le t,\ |y-x|\le c(t-s)$ の範囲に限られる．外力が有界なら $\|w(\cdot,t)\|_\infty\le(t^2/2)\sup_{0\le s\le t}\|F(\cdot,s)\|_\infty$．
 \proofhead 内側の積分区間の長さは $2c(t-s)$ であり，$\int_0^t(t-s)ds=t^2/2$ である．\proofend
 \statement{例題}{}零初期値，$F=A$ が定数の場合，解は $At^2/2$ である．
-\solutionhead 二重積分を計算する．空間的に一様な加速度を表す．\proofend
+\solutionhead 時刻 $s\in[0,t]$ で内側の積分は $A$ に区間長 $2c(t-s)$ を掛けたものである．従って $u(x,t)=(2c)^{-1}\int_0^t 2cA(t-s)\,ds=A[t s-s^2/2]_0^t=At^2/2$ であり，位置 $x$ に依存しない．\proofend
 \statement{問}{}零初期値，$F(x,t)=\cos(kx)$ ($k>0$) の解を求めよ．

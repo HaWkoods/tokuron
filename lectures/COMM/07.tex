@@ -10,8 +10,8 @@
 \proofhead 行列式技巧を $u=1_M$ に適用すれば $p(1)=1+a_1+\cdots+a_n$ が $M$ を消す．\proofend
 \statement{定理}{（中山の補題）} $A$ を環，$M$ を有限生成 $A$ 加群，$I\subset J(A)$ をイデアルとする．$IM=M$ なら $M=0$ である．
 \proofhead 前系より $(1-a)M=0$ となる $a\in I$ がある．$1-a$ は第1回の単元判定により単元なので $M=0$．\proofend
-\statement{系}{（部分加群版）} $M$ が有限生成で $I\subset J(A)$ なら，$M=N+IM$ から $M=N$ が従う．
-\proofhead 有限生成商加群 $M/N$ に中山の補題を適用する．\proofend
+\statement{系}{（部分加群版）} 可換環 $A$ の有限生成加群 $M$，部分加群 $N\subset M$，イデアル $I\subset J(A)$ を取る．このとき，$M=N+IM$ から $M=N$ が従う．
+\proofhead $Q=M/N$ とおく．$M$ の有限生成系の像が $Q$ を生成し，仮定から $IQ=(IM+N)/N=M/N=Q$ である．$I\subset J(A)$ より中山の補題を適用すると $Q=0$，従って $M=N$ となる．\proofend
 \statement{定理}{（局所環上の最小生成元数）} $(A,\mathfrak m)$ を局所環，$k=A/\mathfrak m$，$M$ を有限生成加群とする．$M/\mathfrak mM$ の $k$ 基底を持ち上げた元は $M$ を生成し，最小生成元数は $\dim_k(M/\mathfrak mM)$ に等しい．
 \proofhead 持ち上げた元の生成する部分加群 $N$ は $M=N+\mathfrak mM$ を満たす．部分加群版により $N=M$．逆に $M$ の任意の生成系の像は剰余ベクトル空間を生成するので，基底の元数以上の元が必要である．\proofend
 \statement{命題}{（全射自己準同型）} Noether加群 $M$ の全射自己準同型 $f$ は同型である．

@@ -9,7 +9,7 @@
 \statement{定理}{（Cauchy--Schwarzの不等式）} $X,Y$ は同じ確率空間上で定義する． 有限確率変数 $X,Y$ に対し $|\E(XY)|^2\le\E X^2\E Y^2$．可算離散の場合も両二次モーメントが有限なら成立する．
 \proofhead 有限の場合 $\E(X-tY)^2\ge0$ がすべての実数 $t$ に対して成立する．$\E Y^2>0$ なら $t=\E(XY)/\E Y^2$ を代入すればよい．$\E Y^2=0$ なら正質量の点で $Y=0$ である．可算の場合 $2|XY|\le X^2+Y^2$ より積は可積分であり，同じ二次式の議論を用いられる．\proofend
 \statement{系}{（相関係数）} 同一の有限確率空間上の $X,Y$，又は同一の可算離散確率空間上の有限二次モーメントをもつ $X,Y$ について $|\Cov(X,Y)|\le\sqrt{\Var X\Var Y}$．両分散が正の場合，相関係数 \[\rho=\frac{\Cov(X,Y)}{\sqrt{\Var X\Var Y}}\] は $[-1,1]$ に属する．
-\proofhead 中心化した二変数に前定理を適用する．\proofend
+\proofhead $U=X-\E X$，$V=Y-\E Y$ とおく．前定理より $|\Cov(X,Y)|^2=|\E(UV)|^2\le\E(U^2)\E(V^2)=\Var X\Var Y$．平方根を取り，両分散が正ならさらに $\sqrt{\Var X\Var Y}$ で割る．\proofend
 \statement{定義}{（凸関数）} $I\subset\R$ を区間，$g:I\to\R$ とする． 区間 $I$ 上の関数 $g$ が凸であるとは $x,y\in I,0\le t\le1$ について $g(tx+(1-t)y)\le tg(x)+(1-t)g(y)$ となることをいう．
 \statement{定理}{（有限Jensen不等式）} 有限確率変数 $X$ の値が区間 $I$ に属し，$g:I\to\R$ が凸なら $g(\E X)\le\E g(X)$．
 \proofhead 正の質量をもつ点だけを考え，その個数について帰納法を行う．最後の点の重みが $t$ なら，他の点の重みを $1-t$ で割って正規化し平均を $m$ とする．全体の平均は $(1-t)m+tx$ である．二点の凸性と帰納法から結論を得る．一個の場合は等号である．\proofend

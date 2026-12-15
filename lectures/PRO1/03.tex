@@ -10,9 +10,9 @@
 \statement{定理}{（全確率の公式）} 有限確率空間 $(\Omega,p)$ を固定し，その確率を $\Pp$ とする． $B$ を事象とする． $A_1,\ldots,A_n$ が $\Omega$ の互いに素な分割で，$\Pp(A_i)>0$ なら
 \[\Pp(B)=\sum_i\Pp(B\mid A_i)\Pp(A_i).\]
 \proofhead $B$ は互いに素な $B\cap A_i$ の和である．加法性と乗法公式を適用する．零確率の部分を含む場合にはその項を省略すればよい．\proofend
-\statement{定理}{（Bayesの公式）} 有限確率空間 $(\Omega,p)$ を固定し，その確率を $\Pp$ とする． 事象 $A_1,\ldots,A_n$ は互いに素で，全体を覆うとする． 前定理の条件に加え $\Pp(B)>0$ なら
+\statement{定理}{（Bayesの公式）} 有限確率空間 $(\Omega,p)$ を固定し，その確率を $\Pp$ とする． 事象 $A_1,\ldots,A_n$ は互いに素で，全体を覆うとする． 全ての $j=1,\ldots,n$ で $\Pp(A_j)>0$ を仮定する．$\Pp(B)>0$ となる任意の事象 $B$ と各 $i=1,\ldots,n$ に対し
 \[\Pp(A_i\mid B)=\frac{\Pp(B\mid A_i)\Pp(A_i)}{\sum_j\Pp(B\mid A_j)\Pp(A_j)}.\]
-\proofhead 条件付き確率の分子を乗法公式で，分母を全確率の公式で書き直す．\proofend
+\proofhead 定義により $\Pp(A_i\mid B)=\Pp(B\cap A_i)/\Pp(B)$．分子は $\Pp(B\mid A_i)\Pp(A_i)$ に等しい．$B$ は $B\cap A_j$ の互いに素な和なので分母は $\sum_{j=1}^n\Pp(B\mid A_j)\Pp(A_j)$ であり，仮定により正である．\proofend
 \statement{例題}{（情報の更新）} ある部品が不良である事前確率は $1/100$，不良品の検査陽性率は $9/10$，良品の陽性率は $1/20$ とする．陽性であった部品が不良である確率は何か．
 \solutionhead $D$ を不良，$B$ を陽性とすると
 \[\Pp(B)=\tfrac{9}{1000}+\tfrac{99}{2000}=\tfrac{117}{2000},\quad

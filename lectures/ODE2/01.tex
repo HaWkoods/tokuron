@@ -5,7 +5,9 @@
 \[
 \norm{x(t)-y(t)}\le \delta\e^{L(t-s)}+\int_s^t\e^{L(t-v)}\eta(v)\dd v.
 \]
-\proofhead 積分方程式を引き，三角不等式とLipschitz条件から $u=\norm{x-y}$ に対し $u(t)\le\delta+\int_s^t(Lu+\eta)$ を得る．常微分方程式論 I「強制項を伴う比較評価」を適用する．特に $\eta\le\epsilon$ なら第二項は $L>0$ のとき $\epsilon(\e^{L(t-s)}-1)/L$，$L=0$ のとき $\epsilon(t-s)$ である．後退時間は $t$ を反転することで同様に扱う．\proofend
+\proofhead $u:[s,T]\to[0,\infty)$ を $u(t)=\norm{x(t)-y(t)}$ とする．各 $v\in[s,T]$ について $f(v,y(v))$ を足し引きすると
+\[\begin{aligned}\norm{f(v,x(v))-g(v,y(v))}&\le\norm{f(v,x(v))-f(v,y(v))}\\&\quad+\norm{f(v,y(v))-g(v,y(v))}\\&\le Lu(v)+\eta(v).\end{aligned}\]
+二つの積分方程式を引き，この評価を用いると $u(t)\le\delta+\int_s^t(Lu(v)+\eta(v))\dd v$ を得る．常微分方程式論 I「強制項を伴う比較評価」を適用する．特に定数 $\epsilon\ge0$ が全ての $v\in[s,T]$ で $\eta(v)\le\epsilon$ を満たすなら，第二項は $\epsilon\int_0^{t-s}\e^{Lu}\dd u$ 以下である．この上界は $L>0$ のとき $\epsilon(\e^{L(t-s)}-1)/L$，$L=0$ のとき $\epsilon(t-s)$ である．後退時間は $t$ を反転することで同様に扱う．\proofend
 \statement{定理}{（共通時間区間上の局所存在と依存性）} 開集合 $D\subset\R\times\R^n$ 上の連続かつ状態変数について局所一様Lipschitzな写像 $f:D\to\R^n$ と実数 $s<T$ に対し，$x:[s,T]\to\R^n$ が $f$ の解であるとする．ある $\delta_0>0$ が存在して，$\norm{z-x(s)}<\delta_0$ なら初期値 $y(s)=z$ の解は $[s,T]$ に存在し，初期値から解への写像は上限ノルムについて連続である．
 \proofhead $x$ のグラフは $D$ のコンパクト部分集合である．各点でLipschitz条件の成立する開矩形を選び，時間幅と状態球の半径を半分にした開矩形でグラフを覆い，有限部分被覆を取る．元の状態球の半径の半分の最小値より小さい $r>0$ を選べば，縮小矩形に属する $(t,x(t))$ に対して $x(t)$ 中心の半径 $r$ の閉球は元の状態球に含まれる．従って閉じた管
 \[
@@ -15,13 +17,13 @@ K=\{(t,w):s\le t\le T,\ \norm{w-x(t)}\le r\}
 \statement{系}{（有限時間のLipschitz依存性）} 上の初期値近傍をさらに縮めれば，二つの近傍解 $y_z,y_w$ について
 \[\sup_{s\le t\le T}\norm{y_z(t)-y_w(t)}\le \e^{L(T-s)}\norm{z-w}\]
 が成立する．
-\proofhead 二つの解は同じ管の断面にあるので前の誤差評価を適用できる．\proofend
+\proofhead 初期値近傍から任意の二点 $z,w$ を取る．各時刻で両解は同じ管の断面内にあり，右辺も同じなので，命題1.2で $\eta=0,\ \delta=\norm{z-w}$ とできる．全ての $s\le t\le T$ で $\e^{L(t-s)}\le\e^{L(T-s)}$ だから左辺の上限を取ればよい．\proofend
 \statement{例題}{（最大存在時間と有限時間依存性）} $x'=x^2$，$x(0)=a$ を考える．
 \solutionhead $x_a(t)=a/(1-at)$ であり，$a>0$ なら未来の最大存在時間は $1/a$，$a\le0$ なら未来全体に存在する．$a>0$ なら $0<T<1/a$，$a\le0$ なら任意の有限な $T>0$ とすると $b$ を $a$ に十分近づければ $1-bt$ は $[0,T]$ で零にならず，
 \[x_b(t)-x_a(t)=\frac{b-a}{(1-at)(1-bt)}\]
 から一様な連続依存性を直接確認できる．ただし $a>0$ の場合に $T\uparrow 1/a$ とすると誤差定数は発散する．有限時間での依存性を無限時間の一様安定性と混同してはならない．\proofend
-\statement{例題}{（近似曲線の誤差）} $z$ が $C^1$ 級で $\norm{z'-f(t,z)}\le\epsilon$，$z(s)=x(s)$ とする．
-\solutionhead $z$ を右辺 $f(t,w)+z'(t)-f(t,z(t))$ の解とみなす．共通のLipschitz領域に留まる限り，$\norm{z(t)-x(t)}\le \epsilon\int_s^t\e^{L(t-v)}\dd v$ である．数値近似の誤差や，後に扱うモデルの摂動の評価に使える．\proofend
+\statement{例題}{（近似曲線の誤差）} $x:[s,T]\to\R^n$ を $x'=f(t,x)$ の解とする．$C^1$ 級の曲線 $z:[s,T]\to\R^n$ が $z(s)=x(s)$ を満たし，ある定数 $\epsilon\ge0$ に対し，全ての $t\in[s,T]$ で $\norm{z'(t)-f(t,z(t))}\le\epsilon$ とする．
+\solutionhead $z$ を右辺 $f(t,w)+z'(t)-f(t,z(t))$ の解とみなす．命題1.2の共通のLipschitz条件を定数 $L$ で満たす範囲では，$\delta=0,\ \eta(v)=\epsilon$ として，各 $s\le t\le T$ について$\norm{z(t)-x(t)}\le \epsilon\int_s^t\e^{L(t-v)}\dd v$ である．数値近似の誤差や，後に扱うモデルの摂動の評価に使える．\proofend
 \statement{命題}{（解の順序と比較原理）} 開集合 $D\subset\R^2$ 上の連続な右辺 $f:D\to\R$ による一次元の方程式 $x'=f(t,x)$ を考える．$[s,T]\times I\subset D$，$I$ は区間で，$f$ は状態変数について共通のLipschitz定数 $L$ をもつとする．$a,b:[s,T]\to I$ が $C^1$ 級で
 \[a'\le f(t,a),\quad b'\ge f(t,b),\qquad a(s)\le b(s)\]
 なら $a(t)\le b(t)$ が全区間で成立する．

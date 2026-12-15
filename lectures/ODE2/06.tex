@@ -15,7 +15,7 @@
 $\norm{U_A(t,v)}\le\e^{M(t-v)}$（$M=\sup\norm A$）ゆえ，$\sup\norm{e_h}=o(\norm h)$ となる．これが上限ノルムでの全微分である．さらに $z_j\to z$ なら $x_j\to x$ が一様であるから $A_j=D_xf(t,x_j(t))\to A$ も一様となる．第4回の基本変換の摂動公式とノルム評価から $Y_j\to Y$ が一様に従い，微分の連続性が得られる．\proofend
 \statement{系}{（初期値微分の可逆性）} 開集合 $D\subset\R\times\R^n$ 上で $f:D\to\R^n$ と $D_xf$ が連続であるとする． 初期値問題の解 $x(t;s,z)$ の初期値微分 $D_z x(t;s,z)$ は可逆であり，
 \[\det D_z x(t;s,z)=\exp\left(\int_s^t\operatorname{tr}D_xf(v,x(v;s,z))\dd v\right)>0.\]
-\proofhead 変分方程式の基本行列に常微分方程式論 I「Liouvilleの公式」を適用する．\proofend
+\proofhead 解の存在区間上で $Y(t)=D_zx(t;s,z)$，$A(t)=D_xf(t,x(t;s,z))$ と置く．変分方程式より $Y'=A(t)Y$，$Y(s)=I_n$．常微分方程式論 I「Liouvilleの公式」の初期因子は $\det Y(s)=1$ であり，実数の指数関数は正だから $\det Y(t)>0$ となる．\proofend
 \statement{命題}{（初期時刻微分）} 開集合 $D\subset\R\times\R^n$ 上で $f:D\to\R^n$ と $D_xf$ が連続であるとする． 初期値問題の解 $x(t;s,z)$ について
 \[\partial_s x(t;s,z)=-D_zx(t;s,z)f(s,z)\]
 が成立する．

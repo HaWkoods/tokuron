@@ -18,12 +18,12 @@
 \proofend
 \statement{系}{}i.i.d. 列で $\mu=\E X_1$，$\sigma^2=\operatorname{Var}(X_1)<\infty$ なら $\overline X_n=S_n/n$ について $\E(\overline X_n-\mu)^2=\sigma^2/n$．
 \proofhead 対独立性により異なる添字の中心化変数の積の期待値は0であり，第5回の分散加法性から $\E(\overline X_n-\mu)^2=n^{-2}\sum_{k=1}^n\operatorname{Var}(X_k)=\sigma^2/n$．\proofend
-\statement{例題}{（Bernoulli試行）}$X_k$ が成功確率 $p$ の独立なBernoulli変数なら，成功割合 $\widehat p_n=\overline X_n$ は
+\statement{例題}{（Bernoulli試行）}任意の正整数 $n$ と $p\in[0,1]$ について，$X_1,\ldots,X_n$ を成功確率 $p$ の独立なBernoulli変数とする．成功割合 $\widehat p_n=n^{-1}\sum_{k=1}^n X_k$ は任意の実数 $\varepsilon>0$ に対し次を満たす．
 \[
  \Pp(|\widehat p_n-p|>\varepsilon)\le
  \frac{p(1-p)}{n\varepsilon^2}\le\frac{1}{4n\varepsilon^2}.
 \]
-\solutionhead $X_k^2=X_k$ より分散は $p(1-p)$．例えば $\varepsilon=0.05$ で誤差がこれを超える確率を $0.05$ 以下と保証するには $n\ge2000$ で十分である．これは分布の正規近似を用いない上界であり，必要試行数の最小値を与えるものではない．\proofend
+\solutionhead $X_k^2=X_k$ より各 $X_k$ の分散は $p-p^2=p(1-p)$．独立性から成功割合の分散は $n^{-2}np(1-p)=p(1-p)/n$ である．Chebyshevの不等式と $p(1-p)=1/4-(p-1/2)^2$ を用いる．例えば $\varepsilon=0.05$ で誤差がこれを超える確率を $0.05$ 以下と保証するには $1/(4n\cdot0.05^2)\le0.05$，すなわち $n\ge2000$ で十分である．これは分布の正規近似を用いない上界であり，必要試行数の最小値を与えるものではない．\proofend
 \statement{定理}{（一次モーメントのもとでの弱大数法則）}同一確率空間 $(\Omega,\F,\Pp)$ 上の対独立同分布な実数値確率変数列 $(X_k)_{k\ge1}$ について $\E|X_1|<\infty$ とする．このとき
 \[
  \overline X_n\xrightarrow{L^1}\mu=\E X_1

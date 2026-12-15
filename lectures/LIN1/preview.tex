@@ -75,7 +75,7 @@ $a-b=a+(-b)$，$a/b=ab^{-1}$ ($b\ne0$) と定める．有限和 $\sum$，有限�
 \begin{problem} $v=(1,2,3)^t$ と $w=(2,1,0)^t$ に対し，$av+bw=0$ ならば $a=b=0$ であることを $\R$ 上で示せ．\end{problem}
 \begin{problem} $p=5$ の余りの体で $2^{-1}$ と $3^{-1}$ を求めよ．また $2x+3=0$ を解け．\end{problem}
 \begin{pr} 体 $\F$ に対し，$u,v\in\F^n$ とし，$u\ne v$ とする．$u+t(v-u)$ ($t\in\F$) という表示において，異なる $t$ は異なるベクトルを与える．\end{pr}
-\begin{proof} $s,t\in\F$ に対し $u+s(v-u)=u+t(v-u)$ ならば $(s-t)(v-u)=0$．$v-u$ の非零成分に着目すれば $s-t=0$ である．\end{proof}
+\begin{proof} 任意の $s,t\in\F$ に対し $u+s(v-u)=u+t(v-u)$ ならば $(s-t)(v-u)=0$．$v\ne u$ より $v_j-u_j\ne0$ となる添字 $j\in\{1,\ldots,n\}$ が存在する．第 $j$ 成分の等式 $(s-t)(v_j-u_j)=0$ を $v_j-u_j$ で割ると $s=t$ を得る．\end{proof}
 実数の場合，この集合は $u,v$ を通る直線に相当する．線形結合はこのような図形の記述にも用いられる．
 
 \lec{行列と行列演算}\label{l2}
@@ -138,7 +138,7 @@ x_{j_i}=\frac{b_i-\sum_{k>j_i}a_{ik}x_k}{a_{i j_i}}
 \begin{worked} 実数体上で次の方程式を解け．
 \[\begin{cases}x+2y-z=1,\\2x+3y+z=4,\\3x+5y=5.\end{cases}\]
 \end{worked}
-\begin{sol} 拡大係数行列を変形する．
+\begin{sol} 行番号を $i$ として現在の第 $i$ 行を $R_i$ と書く．まず $R_2$ から $2R_1$，$R_3$ から $3R_1$ を引き，次に新しい $R_3$ から新しい $R_2$ を引く．
 \[\begin{aligned}
 &\left(\begin{array}{rrr|r}1&2&-1&1\\2&3&1&4\\3&5&0&5\end{array}\right)\\
 &\quad\longrightarrow\left(\begin{array}{rrr|r}1&2&-1&1\\0&-1&3&2\\0&-1&3&2\end{array}\right)\\
@@ -146,7 +146,7 @@ x_{j_i}=\frac{b_i-\sum_{k>j_i}a_{ik}x_k}{a_{i j_i}}
 \end{aligned}\]
 自由変数を $z=t\in\R$ とおくと $y=3t-2$，$x=5-5t$ である．従って解全体は $(5,-2,0)^t+t(-5,3,1)^t$ ($t\in\R$)．\end{sol}
 \begin{worked} 上の方程式の第三式の右辺だけを $6$ に変えるとどうなるか．\end{worked}
-\begin{sol} 最終行が $(0,0,0\mid1)$ となる．従って解は存在しない．\end{sol}
+\begin{sol} 左辺では第三式は第一式と第二式の和である．ところが右辺では $6-(1+4)=1$ となる．従って第三式から第一式と第二式を引くと $0x+0y+0z=1$ となり，解は存在しない．\end{sol}
 \begin{problem} 実数体上で $x+y+z=1,\ x+2y+3z=2,\ 2x+3y+4z=a$ が解をもつための $a$ の条件を求めよ．\end{problem}
 \begin{problem} 体 $\F$ 上の行列 $A\in\mat_{m,n}(\F)$（$m<n$）に対する斉次連立一次方程式 $Ax=0$ は非零解をもつことを定理\ref{consistent}から示せ．\end{problem}
 
@@ -222,10 +222,10 @@ P(A\mid I_n)=(PA\mid P)=(I_n\mid P).
 が任意のスカラー $a_1,\ldots,a_r\in\F$ に対して成り立つことをいう．そうでないとき線形従属という．一般の集合については，異なる有限個の元からなる列がすべて線形独立であることを線形独立と呼ぶ．空の列も線形独立とする．\end{df}
 \begin{pr}\label{dep} 体 $\F$ 上の線形空間 $V$ の有限列 $v_1,\ldots,v_r$ が線形従属であるための必要十分条件は，ある一つのベクトルが他のベクトルの線形結合で表されることである．\end{pr}
 \begin{proof} 係数 $a_1,\ldots,a_r\in\F$ による非自明な関係 $\sum_i a_iv_i=0$ において $a_j\ne0$ を選べば $v_j=-\sum_{i\ne j}(a_i/a_j)v_i$．逆にそのような表示は非自明な関係を与える．\end{proof}
-\begin{cor}\label{addind} 体 $\F$ 上の線形空間 $V$ において，$v_1,\ldots,v_r$ が線形独立ならば，これに $v$ を加えた列が線形独立であるための必要十分条件は $v\notin\Span\{v_1,\ldots,v_r\}$ である．\end{cor}
-\begin{proof} $a_1,\ldots,a_r,b\in\F$ に対して $\sum a_iv_i+bv=0$ で $b\ne0$ なら $v$ は先の列の線形結合である．$b=0$ なら独立性からすべての $a_i=0$．逆は命題\ref{dep}による．\end{proof}
+\begin{cor}\label{addind} 体 $\F$ 上の線形空間 $V$ において，$v_1,\ldots,v_r\in V$ が線形独立ならば，任意の $v\in V$ について，これに $v$ を加えた列が線形独立であるための必要十分条件は $v\notin\Span\{v_1,\ldots,v_r\}$ である．\end{cor}
+\begin{proof} 任意の $a_1,\ldots,a_r,b\in\F$ に対して $\sum a_iv_i+bv=0$ で $b\ne0$ なら $v=\sum_{i=1}^r(-a_i/b)v_i$ は先の列の線形結合である．$b=0$ なら独立性からすべての $a_i=0$．逆は命題\ref{dep}による．\end{proof}
 \begin{worked} $v_1=(1,1,0)^t,v_2=(0,1,1)^t,v_3=(1,2,1)^t$ が線形従属であることを示し，その生成部分空間を求めよ（実数体上）．\end{worked}
-\begin{sol} $v_3=v_1+v_2$ だから線形従属．$a,b\in\R$ に対して $av_1+bv_2=(a,a+b,b)^t$ より $\Span\{v_1,v_2,v_3\}=\{(x,y,z)^t:y=x+z\}$．$v_1,v_2$ は第一成分と第三成分を比較すれば線形独立である．\end{sol}
+\begin{sol} $v_3=v_1+v_2$ だから線形従属．任意の $a,b\in\R$ に対して $av_1+bv_2=(a,a+b,b)^t$ より $\Span\{v_1,v_2,v_3\}=\{(x,y,z)^t:y=x+z\}$．$v_1,v_2$ は第一成分と第三成分を比較すれば線形独立である．\end{sol}
 \begin{center}\begin{tikzpicture}[scale=.85,>=stealth]
 \draw[->](-.3,0)--(4.2,0);\draw[->](0,-.2)--(0,2.6);\draw[->,thick](0,0)--(2,.5) node[below right]{$u$};\draw[->,thick](0,0)--(.8,1.7) node[above]{$v$};\draw[dashed](2,.5)--(2.8,2.2)--(.8,1.7);\draw[->,thick](0,0)--(2.8,2.2) node[above right]{$u+v$};\node at (2.7,-.45){$u,v$ が独立なら平面を生成};
 \end{tikzpicture}\end{center}
@@ -615,7 +615,7 @@ $Q=(q_1,\ldots,q_n)\in\mat_{n,n}(\R)$ とすると $Q^tQ=I_n$ であり，積公
 \begin{cor} 可逆実正方行列 $A\in\mat_{n,n}(\R)$ による線形変換 $T_A:\R^n\to\R^n$ が平行体 $P(v_1,\ldots,v_n)$ に作用すると，体積は $|\det A|$ 倍になる．\end{cor}
 \begin{proof} 辺を並べた行列を $B=(v_1,\ldots,v_n)\in\mat_{n,n}(\R)$ とすれば変換後の辺の行列は $AB$ であり，定理\ref{vol}と積公式より $|\det(AB)|=|\det A||\det B|$．\end{proof}
 \begin{worked} $v_1=(1,2)^t,v_2=(3,1)^t$ によって張られる平行四辺形の面積を求めよ．\end{worked}
-\begin{sol} $|\det(v_1,v_2)|=|1-6|=5$．\end{sol}
+\begin{sol} 辺ベクトルを列とする行列の行列式は符号付き面積なので，面積は $|\det(v_1,v_2)|=|1\cdot1-3\cdot2|=5$ である．\end{sol}
 \begin{problem} ベクトル $v_1,\ldots,v_n\in\R^n$ を辺とする平行体の体積の二乗はGram行列 $G=(\langle v_i,v_j\rangle)$ の行列式に等しいことを示せ．\end{problem}
 \begin{problem} $A\in\mat_{n,n}(\R)$ が実正方行列で $A^tA=I_n$ を満たすとき，線形変換 $T_A:\R^n\to\R^n$ は長さと内積と平行体の体積を保存することを示せ．\end{problem}
 

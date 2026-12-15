@@ -22,7 +22,7 @@
 \end{align*}
 よって $F'=f$．\proofend
 \st{補題}{三角形積分による原始関数の構成}\label{triangleprimitive} 凸開集合 $V$ 上の連続関数 $f$ に対し，$V$ 内の任意の閉三角形 $T$ の向き付き境界で $\int_{\partial T}f\dd z=0$ とする．このとき $f$ は $V$ 上の原始関数をもつ．
-\proofhead $a\in V$ を固定して $F(z)=\int_{[a,z]}f\dd w$ とおく．$a,z,z+h$ を頂点とする三角形は凸性から $V$ に含まれる．境界積分0により $F(z+h)-F(z)=\int_{[z,z+h]}f\dd w$ が成り立つ．三点が一直線上にある場合も線分の加法性で成立する．定理\ref{pathindependent}の差商評価を適用して $F'=f$．\proofend
+\proofhead $V$ が空の場合は自明なので，基点 $a\in V$ を一つ固定し，$F:V\to\C$ を $F(z)=\int_{[a,z]}f\dd w$ で定める．任意の $z\in V$ と $z+h\in V$ となる $h\in\C$ を取る．$a,z,z+h$ を頂点とする三角形は凸性から $V$ に含まれる．境界積分0により $F(z+h)-F(z)=\int_{[z,z+h]}f\dd w$ が成り立つ．三点が一直線上にある場合も線分の加法性で成立する．定理\ref{pathindependent}の差商評価を適用して $F'=f$．\proofend
 \st{例題}{冪関数の原始関数} $n\in\Z\setminus\{-1\}$ に対し $F(z)=z^{n+1}/(n+1)$ は $z^n$ の原始関数である．$n\ge0$ なら $\C$ 上，$n\le-2$ なら $\C\setminus\{0\}$ 上で成立する．従って $\oint_\gamma z^n\dd z=0$．一方 $z^{-1}$ は $\C\setminus\{0\}$ に原始関数をもたない．実際，命題\ref{circlepower}から単位円での積分は $2\pi\ii\ne0$ である．
 \st{例題}{冪級数の原始関数} $f(z)=\sum_{n\ge0}c_n(z-a)^n$ が半径 $R>0$ をもつなら
 \[

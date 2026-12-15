@@ -39,11 +39,11 @@
 \statement{問}{} $u''-4u'+4u=0,\ u(0)=1,\ u'(0)=0$ を解け．
 \statement{問}{} $u''+2u'+5u=0$ の全解を求め，原点での初期値行列の行列式を計算せよ．
 \statement{例題}{（初期値を固定したときの重根への極限）} 実数 $a$ をとる．$u''+2au'+(a^2-\varepsilon^2)u=0$ ($\varepsilon>0$) に対し $u(0)=0,\ u'(0)=1$ の解を求め，$\varepsilon\to0+$ の極限を考える．
-\solutionhead 二つの特性根は $-a\pm\varepsilon$ なので初期条件から
+\solutionhead 任意の実数 $\varepsilon>0$ を固定する．二つの特性根が $-a\pm\varepsilon$ なので，解は $u_\varepsilon(t)=e^{-at}(Ce^{\varepsilon t}+De^{-\varepsilon t})$（$C,D$ は実定数）と書ける．初期条件より $C+D=0$，$-a(C+D)+\varepsilon(C-D)=1$ である．従って $C=-D=1/(2\varepsilon)$ となり
 \[
  u_\varepsilon(t)=e^{-at}\frac{e^{\varepsilon t}-e^{-\varepsilon t}}{2\varepsilon}
 \]
-を得る．指数関数の微分係数の定義より，固定した $t$ に対し括弧内の商は $t$ に収束する．従って $u_\varepsilon(t)\to te^{-at}$ であり，重根の場合の解に一致する．さらに $|t|\le R$ で平均値の定理を適用すると，商は $te^{\theta\varepsilon t}$（$|\theta|\le1$）の形に書けるから
+を得る．指数関数の微分係数の定義より，固定した $t$ に対し括弧内の商は $t$ に収束する．従って $u_\varepsilon(t)\to te^{-at}$ であり，重根の場合の解に一致する．さらに任意の $R>0$ を固定する．各 $|t|\le R$ について関数 $s\mapsto e^{st}$ に区間 $[-\varepsilon,\varepsilon]$ で平均値の定理を適用すると，ある $\theta\in(-1,1)$ が存在して商は $te^{\theta\varepsilon t}$ に等しい．従って
 \[
  \left|\frac{e^{\varepsilon t}-e^{-\varepsilon t}}{2\varepsilon}-t\right|
  \le R(e^{\varepsilon R}-1).

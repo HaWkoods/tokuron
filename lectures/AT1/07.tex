@@ -4,13 +4,13 @@ $p(t)=e^{2\pi it}$ を用いる．基点は $1$ とする．
 \statement{定理}{}$w$ はホモトピー類に依存する群準同型 $\pi_1(S^1,1)\to\mathbb Z$ を与え，これは同型である．
 \proofhead 端点固定ホモトピーの持ち上げは端点を固定するから良定義である．$\alpha,\beta$ の $0$ からの持ち上げを $a,b$ とすると $\alpha*\beta$ の持ち上げは $a$ と $a(1)+b$ の積である．従って $w(\alpha*\beta)=w(\alpha)+w(\beta)$．閉道 $\gamma_n(t)=e^{2\pi int}$ は $w=n$ なので全射．$w(\gamma)=0$ なら $\tilde\gamma$ は $\mathbb R$ の閉道となり，直線ホモトピーで定値道に変形できる．これを $p$ によって射影すれば $\gamma$ も自明である．\proofend
 \statement{系}{}円周 $S^1$ の基点 $1$ における二つの閉道 $\alpha,\beta:I\to S^1$ が同じ回転数を持つことと端点固定ホモトピックであることは同値である．
-\proofhead 同型性から従う．\proofend
+\proofhead 回転数は $\pi_1(S^1,1)$ から $\mathbb Z$ への同型を与える．従って二つの回転数が等しいことは $[\alpha]=[\beta]$ と同値である．この類の等しさがちょうど端点固定ホモトピーの存在を意味する．\proofend
 \statement{定義}{}連続写像 $f:S^1\to S^1$ の次数 $\deg f$ を閉道 $t\mapsto f(e^{2\pi it})/f(1)$ の回転数と定める．
 \statement{命題}{}$\deg(gf)=\deg g\deg f$，$\deg(1)=1$．ホモトピックな写像の次数は等しい．
 \proofhead 基点を変更する回転写像によって誘導準同型を $\mathbb Z$ の準同型と同一視すると，それは $n\mapsto n\deg f$ である．回転写像同士は道を通じてホモトピックであり，$\mathbb Z$ は可換だから基点変更の共役は自明である．第4回の合成則とホモトピー不変性を適用する．\proofend
-\statement{例題}{}$z\mapsto z^m$ の次数は $m\in\mathbb Z$ である．
-\solutionhead 持ち上げは $t\mapsto mt$ である．負の整数は反対向きの回転を表す．\proofend
+\statement{例題}{}任意の $m\in\mathbb Z$ について写像 $f_m:S^1\to S^1$，$f_m(z)=z^m$ の次数は $m$ である．
+\solutionhead 標準的な一周の道 $\gamma(t)=e^{2\pi it}$（$0\le t\le1$）に対し $f_m(\gamma(t))=e^{2\pi imt}$ である．よって $0$ から始まる持ち上げは $t\mapsto mt$ であり，終点と始点の差は $m$ となる．負の整数は反対向きの回転を表す．\proofend
 \statement{系}{}$\pi_1(T^n)\cong\mathbb Z^n$．
-\proofhead $T^n=(S^1)^n$ に積空間の定理を繰り返し適用する．\proofend
+\proofhead $T^n=(S^1)^n$ とし，基点を $(1,\ldots,1)$ に取る．各閉道をその $n$ 個の成分に送ると，積空間の定理より基本群は $\pi_1(S^1,1)$ の $n$ 個の直積に同型となる．各成分を回転数に送る同型を用いれば $\mathbb Z^n$ を得る．\proofend
 \statement{問}{}$f,g:S^1\to S^1$ の点ごとの積の次数が和になることを示せ．
 \statement{問}{}円周の同相写像の次数は $\pm1$ に限られることを示せ．

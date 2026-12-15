@@ -8,12 +8,12 @@
 \[(\psi Fc)'(0)=D(\psi F\varphi^{-1})_{\varphi(p)}(\varphi c)'(0).\]
 右辺は曲線の同値類だけに依存し，速度に関して線形である．従って接写像は代表曲線の選び方によらず，両座標で線形である．\proofend
 \prop{導分による表示}{滑らかな写像 $F:M\to N$，点 $p\in M$，$g\in\mathcal O_{F(p)}$ に対し $v\in T_pM$ を導分と同一視すると $(\dd F_pv)(g)=v(g\circ F)$ である．}
-\proofhead 曲線の代表 $c$ を取ると両辺は $(gFc)'(0)$ である．\proofend
+\proofhead $v$ を表す曲線 $c:(-a,a)\to M$（$a>0,\ c(0)=p$）と，芽 $g$ の代表関数を取る．$F\circ c$ は $F(p)$ を通るので，必要なら区間を縮めて合成を定義できる．すると $(\dd F_pv)(g)=(g\circ F\circ c)'(0)=v(g\circ F)$ となる．\proofend
 \thm{連鎖律}{滑らかな写像 $F:M\to N,G:N\to P$ と点 $p\in M$ に対し
 \[\dd(G\circ F)_p=\dd G_{F(p)}\circ\dd F_p,\qquad \dd(\id_M)_p=\id_{T_pM}.\]}
-\proofhead 任意の曲線の同値類に両辺を作用させれば一致する．\proofend
+\proofhead 任意の $v\in T_pM$ を曲線 $c$ の同値類 $[c]$ と書く．$\dd G_{F(p)}(\dd F_p[c])=\dd G_{F(p)}[F\circ c]=[G\circ F\circ c]=\dd(G\circ F)_p[c]$ である．\proofend
 \cor{微分同相の微分}{滑らかな多様体の間の微分同相 $F:M\to N$ の各点 $p\in M$ における微分 $\dd F_p$は線形同型であり，逆は $\dd(F^{-1})_{F(p)}$ である．特に非空な微分同相多様体の次元は等しい．}
-\proofhead 二つの合成が恒等写像であることに連鎖律を適用する．\proofend
+\proofhead 任意の $p\in M$ に対し $q=F(p)$ とおく．$F^{-1}\circ F$ と $F\circ F^{-1}$ にそれぞれ連鎖律を用いると $\dd(F^{-1})_q\circ\dd F_p$ は $T_pM$ の恒等写像，$\dd F_p\circ\dd(F^{-1})_q$ は $T_qN$ の恒等写像となる．従って両接空間は同型で次元が等しい．\proofend
 \prob{行列積の微分}{行列積 $m(A,B)=AB$ の微分を求めよ．}
 \solutionhead Euclid空間の接空間を同じ線形空間と同一視する．
 \[(A+tH)(B+tK)=AB+t(HB+AK)+t^2HK\]
@@ -29,11 +29,11 @@
 \[\frac{x_i v_j-x_jv_i}{x_i^2}.\]
 これらがすべて零であることと $v_j=(v_i/x_i)x_j$ が全成分で成立することは同値である．よって核は $\R x$，階数は $n$ である．スカラー倍の方向は射影点を変えないという事実を線形化した結果である．\proofend
 \prop{積写像の微分}{滑らかな写像 $F:M\to N,G:M\to P$ と点 $p\in M$，$v\in T_pM$ に対し $H=(F,G)$ とおけば，積の接空間の同一視の下で $\dd H_p(v)=(\dd F_p(v),\dd G_p(v))$ となる．}
-\proofhead 代表曲線を $H$ に合成して各成分を取ればそれぞれ $Fc,Gc$ となる．\proofend
+\proofhead $v$ を表す曲線 $c$ を一つ取り，$c(0)=p$ とする．$H\circ c=(F\circ c,G\circ c)$ であり，各成分の $0$ における速度がそれぞれ $\dd F_p(v),\dd G_p(v)$ なので，積の接空間の同一視により結論を得る．\proofend
 \prop{芽の引き戻しと接写像}{$F:M\to N$ が滑らかで $q=F(p)$ ならば，合成は線形写像
 \[\overline{F^*}:\mathfrak m_q/\mathfrak m_q^2\longrightarrow\mathfrak m_p/\mathfrak m_p^2,\qquad [g]\longmapsto[g\circ F]\]
 を定める．第8回の同型の下で接写像 $\dd F_p$ はこの写像の双対写像に一致する．}
-\proofhead 芽の代表が $q$ の近傍で一致すれば，連続性によりその合成は $p$ の近傍で一致する．$g(q)=0$ ならば $(gF)(p)=0$ であり，積と有限和は合成により保存されるので $\mathfrak m_q^2$ は $\mathfrak m_p^2$ に移る．したがって商写像は定義できる．$v\in T_pM$ に対して，対応する汎関数 $\ell_v$ は $[f]\mapsto v(f)$ であった．任意の $g\in\mathfrak m_q$ について
+\proofhead 芽の代表が $q$ の近傍で一致すれば，連続性によりその合成は $p$ の近傍で一致する．$g(q)=0$ ならば $(gF)(p)=0$ であり，積と有限和は合成により保存されるので $\mathfrak m_q^2$ は $\mathfrak m_p^2$ に移る．したがって商写像は定義できる．任意の $v\in T_pM$ に対して，対応する汎関数 $\ell_v$ は $[f]\mapsto v(f)$ であった．任意の $g\in\mathfrak m_q$ について
 \[(\overline{F^*}^{\, *}\ell_v)([g])=\ell_v([g\circ F])=v(g\circ F)=(\dd F_pv)(g)\]
 となる．最後の等式は導分による接写像の表示である．したがって二つの線形写像は一致する．微分を写像の一次情報として理解する別の方法が得られた．\proofend
 \prob{Grassmann座標における射影の微分}{第3回のグラフ座標で $E$ に対応する点 $A=0$ において，写像 $L\mapsto P_L$ の微分を求めよ．}

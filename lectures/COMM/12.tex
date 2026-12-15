@@ -11,7 +11,7 @@
 \statement{補題}{（既約イデアルは準素）} Noether環の既約イデアルは準素である．
 \proofhead 商を取って $I=0$ の場合に帰着する．$xy=0$，$x\ne0$ とし，$y$ は冪零でないと仮定する．$\Ann(y)\subset\Ann(y^2)\subset\cdots$ は停止するので $\Ann(y^n)=\Ann(y^{n+1})$ なる $n$ を取る．$z\in(x)\cap(y^n)$ なら $z=ax=by^n$ と書ける．$yz=0$ なので $by^{n+1}=0$，従って $by^n=0$ となる．よって $(x)\cap(y^n)=0$ だが両イデアルは非零である．既約性に反する．\proofend
 \statement{定理}{（準素分解の存在）} Noether環の任意の真イデアルは有限個の準素イデアルの交わりである．
-\proofhead 直前の二補題を合成する．\proofend
+\proofhead Noether環 $A$ の任意の真イデアル $I$ を取る．既約分解の補題により有限個の既約イデアル $Q_1,\ldots,Q_r$ が存在して $I=\bigcap_{j=1}^r Q_j$ となる．各 $Q_j$ は同じNoether環の既約イデアルなので，直前の補題により準素である．\proofend
 \statement{命題}{（同じ根基をもつ成分の合併）} 有限個の $\mathfrak p$ 準素イデアルの交わりは $\mathfrak p$ 準素である．
 \proofhead 根基は有限交わりと両立する．$xy$ が全成分に属し $x$ が少なくとも一つの成分に属さなければ，その成分の準素性から $y\in\mathfrak p$．各成分に対して適当な $y$ の冪が属し，指数の最大を取れば交わりに属する．\proofend
 \statement{定義}{（最小準素分解）} 準素分解 $I=\bigcap_{i=1}^r Q_i$ が最小であるとは，根基 $\mathfrak p_i=\sqrt{Q_i}$ が互いに異なり，どの成分も省けないことである．前命題と冗長成分の除去により最小分解を選べる．

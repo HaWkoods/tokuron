@@ -38,7 +38,7 @@ X\arrow[r,"f"]\arrow[d,"\eta_X"'] & X'\arrow[d,"\eta_{X'}"]\\ GFX\arrow[r,"GF(f)
 \end{tikzcd}
 \]
 もう一方の自然同型は充満忠実性で構成される．$F$ をこの正方形に適用して可換性を調べ，忠実性により元の圏に戻す．
-\proofhead まず同値であるとし $\eta:1_\mathcal C\cong GF,\epsilon:FG\cong1_\mathcal D$ とする．$\eta$ の自然性より $GF(f)=\eta_Y f\eta_X^{-1}$ であり，$GF$ は充満忠実である．同様に $FG$ も充満忠実．従って $F,G$ は忠実である．任意の $u:FX\to FY$ について，$GF$ の充満性から $GF(f)=G(u)$ となる $f:X\to Y$ が存在し，$G$ の忠実性から $F(f)=u$．本質的全射性は $\epsilon$ から従う．
+\proofhead まず $F:\mathcal C\to\mathcal D$ が同値であるとし，準逆関手 $G:\mathcal D\to\mathcal C$ と自然同型 $\eta:1_\mathcal C\cong GF,\epsilon:FG\cong1_\mathcal D$ とする．$\eta$ の自然性より $GF(f)=\eta_Y f\eta_X^{-1}$ であり，$GF$ は充満忠実である．同様に $FG$ も充満忠実．従って $F,G$ は忠実である．任意の $u:FX\to FY$ について，$GF$ の充満性から $GF(f)=G(u)$ となる $f:X\to Y$ が存在し，$G$ の忠実性から $F(f)=u$．本質的全射性は $\epsilon$ から従う．
 逆に充満忠実かつ本質的全射とする．各 $Y$ に対し $GY$ および同型 $\epsilon_Y:F(GY)\to Y$ を選ぶ．射 $u:Y\to Y'$ に対し
 \[
  F(G(u))=\epsilon_{Y'}^{-1}u\epsilon_Y
@@ -51,7 +51,7 @@ X\arrow[r,"f"]\arrow[d,"\eta_X"'] & X'\arrow[d,"\eta_{X'}"]\\ GFX\arrow[r,"GF(f)
 だから $\eta$ は自然同型である．従って圏同値を得る．\proofend
 \statement{定義}{}各同型類からちょうど一つの対象を含む充満部分圏を骨格という．
 \statement{系}{}骨格の包含は圏同値を与える．
-\proofhead 充満部分圏なので充満忠実であり，骨格の定義から本質的全射である．\proofend
+\proofhead 圏 $\mathcal C$ の骨格を $\mathcal S$ とし，包含を $I:\mathcal S\to\mathcal C$ とする．骨格は充満部分圏なので任意の二対象間で $I$ は射の集合に全単射を誘導する．また $\mathcal C$ の任意の対象 $X$ に対し，その同型類の代表 $S\in\mathcal S$ が存在し $I(S)$ と $X$ は同型である．従って $I$ は充満忠実かつ本質的全射である．\proofend
 \statement{例題}{}体 $k$ を固定する．第1回の行列の圏は有限次元 $k$ 線形空間の圏と同値である．
 \solutionhead 対象 $n$ を $k^n$，行列を対応する線形写像に送る．標準基底に関する行列表示の一意性から射集合ごとに全単射を得る．有限次元線形空間はある $k^n$ と線形同型なので本質的全射である．これは基底を選ばなくても圏として比較できることを意味する．\proofend
 \statement{命題}{}圏同値を与える関手はモノ射・エピ射を保存する．

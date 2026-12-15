@@ -37,7 +37,9 @@
  \norm f_p^p=p\int_0^\infty t^{p-1}d_f(t)\dd t.
 \]
 また $f,h$ が同じ分布関数を持つなら全ての有限指数の拡張 $L^p$ ノルムは一致する。
-\pf 命題14.3を $|f|$ に適用して積分順序を交換する。後半は式から直ちに従う。\qe
+\pf 各実数 $a\ge0$ に対して $a^p=\int_0^a pt^{p-1}\dd t$ である。$a=|f(x)|$ を代入すると，非負関数の積分順序の交換により
+\[\int_X|f|^p\dd\mu=\int_0^\infty pt^{p-1}\left(\int_X\one_{\{|f|>t\}}\dd\mu\right)\dd t=p\int_0^\infty t^{p-1}d_f(t)\dd t.\]
+右辺は $d_f$ だけで決まるので，分布関数が一致すれば両者の値は無限大を許して一致する。\qe
 \st{例}{Lorentz型量への導入} $0<p,r<\infty$ に対し
 \[
  N_{p,r}(f)=\left(p\int_0^\infty t^{r-1}d_f(t)^{r/p}\dd t\right)^{1/r}

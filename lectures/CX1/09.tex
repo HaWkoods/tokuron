@@ -45,9 +45,9 @@ $|z-a|=r$，$|w-a|\le\rho<r$ において第 $n$ 項の絶対値は $\rho^n/r^{n
  \left|f(w)-\sum_{n=0}^Nc_n(w-a)^n\right|
  \le M\frac{(\rho/r)^{N+1}}{1-\rho/r},\qquad M=\max_{|z-a|=r}|f(z)| .
 \]
-\proofhead $|c_n|\le M/r^n$ を尾部に適用し等比級数を評価する．\proofend
+\proofhead 非負整数 $N$ を任意に取り，$q=\rho/r$ とおくと $0\le q<1$．$|c_n|\le M/r^n$ より尾部の絶対値は $\sum_{n=N+1}^{\infty}|c_n||w-a|^n\le M\sum_{n=N+1}^{\infty}q^n=Mq^{N+1}/(1-q)$ 以下となる．\proofend
 \st{例題}{近似次数の選択} $|z|\le1$ で $f(z)=\ee^z$ の Taylor 近似を行う．$r=2$ とすれば $M=\ee^2$ なので誤差は $\ee^2 2^{-N}$ 以下．例えば誤差を $10^{-3}$ 未満とするには $N=13$ で十分である（これは最小次数を主張するものではない）．具体的な係数が未知でも境界上の評価から打切り誤差を制御できる．
-\st{命題}{境界値と Fourier 係数} $a\in\C,r>0$ とし，複素数値関数 $f$ が $\overline D(a,r)$ 上連続，内部で正則とする．$n\in\Z$ に対して
+\st{命題}{境界値と Fourier 係数} $a\in\C,r>0$ とし，複素数値関数 $f$ が $\overline D(a,r)$ 上連続，内部で正則とする．任意の $n\in\Z$ に対して
 \[
  b_n=\frac1{2\pi}\int_0^{2\pi} f(a+r\ee^{\ii t})\ee^{-n\ii t}\dd t
 \]

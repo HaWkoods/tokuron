@@ -68,12 +68,12 @@ $\bot$ の場合，左辺は偽であり，$\bot\notin S$ だから右辺も偽�
         \mathcal M_S,a[x\mapsto[t]]\models B.
 \]
 帰納法の仮定によれば右辺は全ての $t\in C$ で $B_0[t/x]\in S$ となることに等しい．閉項代入は異なる変数に対して可換なのでこの文が帰納法の仮定の右辺と一致する．全称文の所属判定によりさらに $\forall x B_0\in S$ と同値である．これは $\widehat A\in S$ そのものである．以上で全構成子について証明できた．\proofend
-\statement{系}{（項モデルによる理論の実現）}$S$ の全ての文 $A$ について
+\statement{系}{（項モデルによる理論の実現）}理論 $S$ の言語の任意の文 $A$ について
 \[
  \mathcal M_S\models A\iff A\in S.
 \]
 特に $\mathcal M_S\models S$ であり $\operatorname{Th}(\mathcal M_S)=S$．
-\proofhead 文には自由変数がないので真理補題の代入を空とすればよい．\proofend
+\proofhead 任意の文 $A$ には自由変数がないので，真理補題で自由変数に代入する項の列は空であり，代入後の式は $A$ 自身である．従って $\mathcal M_S$ での真偽は $A\in S$ と同値である．特に $S$ に属する各文が真となる．\proofend
 \statement{例題}{（存在文の実現）}$S$ が文 $\exists x P(x)$ を含むとする．
 \solutionhead 証人性からある定数 $c$ で $P(c)\in S$ となる．従って $[c]$ は項モデルで $P$ を満たす元である．逆に $\exists x P(x)\notin S$ なら $\forall x\neg P(x)\in S$ が導出閉性と二重否定から従い，全ての閉項 $t$ に対し $\neg P(t)\in S$．領域の全元が閉項で表されるため，項モデルには $P$ を満たす元が存在しない．\proofend
 \statement{命題}{（可算性）}$L^*$ が可算なら項モデルの領域は高々可算である．

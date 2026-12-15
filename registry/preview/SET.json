@@ -4,7 +4,7 @@
   "course_title": "集合と論理",
   "semester": 1,
   "source_path": "lectures/SET/preview.tex",
-  "source_blob_sha": "2a043a062ffa0ba42a3c5150cfefe26be8cb88a5",
+  "source_blob_sha": "31b93a44741f84a9a0f1f9c9740bdc7c258dc5b9",
   "numbering": "lecture.shared_statement_counter",
   "lectures": [
     {
@@ -1664,7 +1664,7 @@
         "evidence_last_line": 215
       },
       "explicit_ref_labels": [],
-      "proof_or_solution_tex": "$m,n\\in\\Z$ に対し $2m=2n$ なら $m=n$ なので単射である．1のファイバーが空なので全射ではない．終域を偶数全体に変更すれば全単射になる．",
+      "proof_or_solution_tex": "任意の $m,n\\in\\Z$ に対し $2m=2n$ なら $m=n$ なので単射である．$2n=1$ を満たす整数 $n$ は存在せず，$f^{-1}(\\{1\\})=\\varnothing$ なので全射ではない．一方 $g:\\Z\\to 2\\Z$，$g(n)=2n$ は，任意の $k\\in 2\\Z$ に対し $k/2\\in\\Z$ を対応させる逆写像をもつ．",
       "explicit_refs": []
     },
     {
@@ -1860,7 +1860,7 @@
         "evidence_last_line": 251
       },
       "explicit_ref_labels": [],
-      "proof_or_solution_tex": "像と逆像の所属条件を区別することが重要である．$b\\in B$ に対し $b\\in f(S)$ とは $f(a)=b$ となる $a\\in S$ が少なくとも一つ存在することである．一方 $a\\in A$ に対し $a\\in f^{-1}(T)$ とは $f(a)\\in T$ であることであり，逆写像の存在は必要ない．\n像の和については $b\\in f(S\\cup S')$ なら $S$ または $S'$ に $b$ の原像があり，これは $b\\in f(S)\\cup f(S')$ と同値である．共通部分については $a\\in S\\cap S'$ なら $f(a)$ は双方の像に属するから包含が成り立つ．逆向きには $b\\in f(S)\\cap f(S')$ に対し $b=f(s)=f(s')$ ($s\\in S,s'\\in S'$) となるが，一般には $s=s'$ とは限らない．$f$ が単射なら $s=s'$ となり，共通部分に原像が得られる．例えば $f:\\{1,2\\}\\to\\{0\\}$ を定数写像とし，$S=\\{1\\}$，$S'=\\{2\\}$ とすると $f(S\\cap S')=\\varnothing$ に対し $f(S)\\cap f(S')=\\{0\\}$ である．\n逆像については同じ一元 $a$ の像の所属条件を調べるため，\n\\[\na\\in f^{-1}(T\\cap T')\\Leftrightarrow f(a)\\in T\\text{ かつ }f(a)\\in T'\n\\Leftrightarrow a\\in f^{-1}(T)\\cap f^{-1}(T')\n\\]\nとなる．和は「かつ」を「または」に，補集合は所属を非所属に置き換えればよい．\n$b\\in f(f^{-1}(T))$ と，$b\\in T$ かつ $f(a)=b$ となる $a\\in A$ があることは同値である．従って $f(f^{-1}(T))=T\\cap f(A)$．また $a\\in S$ なら $f(a)\\in f(S)$ なので $a\\in f^{-1}(f(S))$ である．逆に $a\\in f^{-1}(f(S))$ なら $f(a)=f(s)$ となる $s\\in S$ がある．単射の場合は $a=s\\in S$ となるので等号が成立する．",
+      "proof_or_solution_tex": "像と逆像の所属条件を区別することが重要である．任意の $b\\in B$ に対し $b\\in f(S)$ とは $f(a)=b$ となる $a\\in S$ が少なくとも一つ存在することである．一方 $a\\in A$ に対し $a\\in f^{-1}(T)$ とは $f(a)\\in T$ であることであり，逆写像の存在は必要ない．\n像の和については $b\\in f(S\\cup S')$ なら $S$ または $S'$ に $b$ の原像があり，これは $b\\in f(S)\\cup f(S')$ と同値である．共通部分については $a\\in S\\cap S'$ なら $f(a)$ は双方の像に属するから包含が成り立つ．逆向きには $b\\in f(S)\\cap f(S')$ に対し $b=f(s)=f(s')$ ($s\\in S,s'\\in S'$) となるが，一般には $s=s'$ とは限らない．$f$ が単射なら $s=s'$ となり，共通部分に原像が得られる．例えば $f:\\{1,2\\}\\to\\{0\\}$ を定数写像とし，$S=\\{1\\}$，$S'=\\{2\\}$ とすると $f(S\\cap S')=\\varnothing$ に対し $f(S)\\cap f(S')=\\{0\\}$ である．\n逆像については同じ一元 $a$ の像の所属条件を調べるため，\n\\[\na\\in f^{-1}(T\\cap T')\\Leftrightarrow f(a)\\in T\\text{ かつ }f(a)\\in T'\n\\Leftrightarrow a\\in f^{-1}(T)\\cap f^{-1}(T')\n\\]\nとなる．和は「かつ」を「または」に，補集合は所属を非所属に置き換えればよい．\n$b\\in f(f^{-1}(T))$ と，$b\\in T$ かつ $f(a)=b$ となる $a\\in A$ があることは同値である．従って $f(f^{-1}(T))=T\\cap f(A)$．また $a\\in S$ なら $f(a)\\in f(S)$ なので $a\\in f^{-1}(f(S))$ である．逆に $a\\in f^{-1}(f(S))$ なら $f(a)=f(s)$ となる $s\\in S$ がある．単射の場合は $a=s\\in S$ となるので等号が成立する．",
       "explicit_refs": []
     },
     {
@@ -2170,7 +2170,7 @@
       "title": "同値関係",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "集合 $X$ 上の反射的，対称的かつ推移的な関係 $\\sim$ を同値関係といい，$x\\sim y$ と書く．$x\\in X$ に対し $[x]=\\{y\\in X:y\\sim x\\}$ を $x$ の同値類という．",
+      "statement_tex": "集合 $X$ 上の反射的，対称的かつ推移的な関係 $\\sim$ を同値関係といい，$x\\sim y$ と書く．任意の $x\\in X$ に対し $[x]=\\{y\\in X:y\\sim x\\}$ を $x$ の同値類という．",
       "tex_labels": [],
       "source": {
         "path": "lectures/SET/preview.tex",
@@ -2584,7 +2584,7 @@
       "title": "鎖・整列集合・初切片",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "順序集合 $P$ の部分集合 $C\\subset P$ で誘導順序が全順序となるものを鎖という．全順序集合 $W$ が整列されているとは，空でない任意の部分集合が最小元をもつことをいう．$w\\in W$ に対して $W_{<w}=\\{v\\in W:v<w\\}$ を $w$ の初切片という．",
+      "statement_tex": "順序集合 $P$ の部分集合 $C\\subset P$ で誘導順序が全順序となるものを鎖という．全順序集合 $W$ が整列されているとは，空でない任意の部分集合が最小元をもつことをいう．任意の $w\\in W$ に対して $W_{<w}=\\{v\\in W:v<w\\}$ を $w$ の初切片という．",
       "tex_labels": [
         "wellorder"
       ],
@@ -2641,7 +2641,7 @@
         "evidence_last_line": 352
       },
       "explicit_ref_labels": [],
-      "proof_or_solution_tex": "$(a,b),(a',b')\\in A\\times B$ に対して $(a,b)<(a',b')$ を $a<a'$ または $a=a',b<b'$ と定める．全順序の公理は成分を比較すれば従う．非空部分集合 $S\\subset A\\times B$ について第一成分全体の最小元 $a\\in A$ をとり，$\\{b\\in B:(a,b)\\in S\\}$ の最小元 $b$ をとれば $(a,b)$ は $S$ の最小元である．",
+      "proof_or_solution_tex": "任意の $(a,b),(a',b')\\in A\\times B$ に対して $(a,b)<(a',b')$ を $a<a'$ または $a=a',b<b'$ と定める．全順序の公理は成分を比較すれば従う．任意の非空部分集合 $S\\subset A\\times B$ に対し $P=\\{u\\in A:\\text{ある }v\\in B\\text{ について }(u,v)\\in S\\}$ は空でない．従って $a=\\min P$ が存在し，$a\\in P$ より $Q=\\{v\\in B:(a,v)\\in S\\}$ も空でない．$b=\\min Q$ とすれば $(a,b)$ は $S$ の最小元である．",
       "explicit_refs": []
     },
     {
@@ -2967,7 +2967,7 @@
         "evidence_last_line": 409
       },
       "explicit_ref_labels": [],
-      "proof_or_solution_tex": "高々可算集合が有限であれば有限個の元に番号をつけることで $\\N$ への単射を得る．可算無限なら定義から全単射，従って単射がある．逆に $A$ から $\\N$ への単射があれば，その像 $S\\subset\\N$ と $A$ は等濃度である．$S$ が有限なら $A$ も有限である．$S$ が無限なら 自然数列 $(s_n)_{n\\in\\N}$ を $s_1=\\min S$，$s_{n+1}=\\min(S\\setminus\\{s_1,\\ldots,s_n\\})$ と定める．有限個を除いても非空であり，最小元が一意に定まるのでこの操作は選択公理を要しない．こうして得る列は狭義増加である．\n任意の $s\\in S$ がこの列に現れることを示す．もし現れないなら，各段階で $s$ はまだ残っているから $s_n\\le s$ が全ての $n$ に対して成立する．相異なる無限個の自然数が $s$ 以下に存在することになり矛盾する．従って $n\\mapsto s_n$ は全単射である．\n$A\\ne\\varnothing$ とする．単射 $i:A\\to\\N$ があれば $a_0\\in A$ を固定し，$i(A)$ 上では $i^{-1}$，その外では定数 $a_0$ として $\\N\\to A$ を定めると全射になる．逆に全射 $p:\\N\\to A$ があれば，各 $a\\in A$ について非空集合 $p^{-1}(\\{a\\})$ の最小元 $m(a)$ をとる．$a,a'\\in A$ に対して $m(a)=m(a')$ なら $p(m(a))=p(m(a'))$ から $a=a'$ なので $m$ は単射である．空集合は $\\N$ への単射をもつが，$\\N$ から空集合への写像は存在しないので全射との同値には非空の仮定が必要である．",
+      "proof_or_solution_tex": "高々可算集合が有限であれば有限個の元に番号をつけることで $\\N$ への単射を得る．可算無限なら定義から全単射，従って単射がある．逆に $A$ から $\\N$ への単射があれば，その像 $S\\subset\\N$ と $A$ は等濃度である．$S$ が有限なら $A$ も有限である．$S$ が無限なら 自然数列 $(s_n)_{n\\in\\N}$ を $s_1=\\min S$，$s_{n+1}=\\min(S\\setminus\\{s_1,\\ldots,s_n\\})$ と定める．有限個を除いても非空であり，最小元が一意に定まるのでこの操作は選択公理を要しない．こうして得る列は狭義増加である．\n任意の $s\\in S$ がこの列に現れることを示す．もし現れないなら，各段階で $s$ はまだ残っているから $s_n\\le s$ が全ての $n$ に対して成立する．相異なる無限個の自然数が $s$ 以下に存在することになり矛盾する．従って $n\\mapsto s_n$ は全単射である．\n$A\\ne\\varnothing$ とする．単射 $i:A\\to\\N$ があれば $a_0\\in A$ を固定し，$i(A)$ 上では $i^{-1}$，その外では定数 $a_0$ として $\\N\\to A$ を定めると全射になる．逆に全射 $p:\\N\\to A$ があれば，各 $a\\in A$ について非空集合 $p^{-1}(\\{a\\})$ の最小元 $m(a)$ をとる．任意の $a,a'\\in A$ に対して $m(a)=m(a')$ なら $p(m(a))=p(m(a'))$ から $a=a'$ なので $m$ は単射である．空集合は $\\N$ への単射をもつが，$\\N$ から空集合への写像は存在しないので全射との同値には非空の仮定が必要である．",
       "explicit_refs": []
     },
     {
@@ -3452,7 +3452,7 @@
         "initial",
         "wellunion"
       ],
-      "proof_or_solution_tex": "$X$ の非空部分集合全体に対する選択関数 $c:\\mathcal P(X)\\setminus\\{\\varnothing\\}\\to X$ を固定する．目標は，既に並べた元を除いた残りから $c$ によって次の元を選び続けることである．ただし有限回や自然数で番号づけられる回数だけで $X$ を尽くせるとは限らない．そこで，この選び方に従って得られた順序付き部分集合をすべて比較し，その和をとる．\n$S\\subset X$ に整列順序が与えられ，各 $s\\in S$ について\n\\[\ns=c(X\\setminus S_{<s})\n\\]\nが成立するとき適合的と呼ぶ．$s\\notin S_{<s}$ なので右辺は常に定義される．空集合は適合的である．順序関係は $X\\times X$ の部分集合で記述できるから，適合的な順序付き部分集合全体は $\\mathcal P(X)\\times\\mathcal P(X\\times X)$ の部分集合として存在する．\nまず任意の二つの適合的集合 $S,T$ が初切片延長関係で比較可能であることを示す．$s\\in S\\cap T$ について，両方での $s$ の初切片が集合として等しく，その上の順序も一致するような $s$ 全体を $D$ とする．$s\\in D$ で $v<_{S}s$ なら $v$ は共通の初切片に属し，$v$ より前の元とその順序も一致するから $v\\in D$．$T$ についても同じであり，$D$ は両方で下に閉じている．また $u,v\\in D$ の比較は，どちらかの初切片への所属で決まるので両方で一致する．\nもし $D$ が両方の真部分集合なら，命題\\ref{initial}により $s=\\min(S\\setminus D)$，$t=\\min(T\\setminus D)$ が存在し，それぞれの初切片は $D$ に等しい．適合性から\n\\[\ns=c(X\\setminus D)=t.\n\\]\nところがその共通の元は初切片とその順序が一致するので $D$ に属することになり，矛盾する．従って少なくとも一方は $D$ に等しい．例えば $S=D$ なら $S$ は $T$ の下に閉じた部分集合であり，順序も一致する．これで比較可能性が得られる．\n適合的な順序付き部分集合すべての和を $W$ とする．命題\\ref{wellunion}により $W$ は整列され，各適合的部分集合は $W$ の下に閉じている．$w\\in W$ に対し，それを含む適合的部分集合 $S$ を選べば $W_{<w}=S_{<w}$ である．従って $w=c(X\\setminus S_{<w})=c(X\\setminus W_{<w})$ となり，$W$ 自身も適合的である．\nもし $W\\ne X$ なら $a=c(X\\setminus W)$ を $W$ の最後に追加する．$W\\cup\\{a\\}$ は整列され，$W$ 内の元の初切片は変化せず，$a$ の初切片は $W$ なので適合性を満たす．しかし $W$ は全ての適合的集合の和であり，$a$ がその外にあることは矛盾である．よって $W=X$ であり，所望の整列順序を得る．",
+      "proof_or_solution_tex": "$X$ の非空部分集合全体に対する選択関数 $c:\\mathcal P(X)\\setminus\\{\\varnothing\\}\\to X$ を固定する．目標は，既に並べた元を除いた残りから $c$ によって次の元を選び続けることである．ただし有限回や自然数で番号づけられる回数だけで $X$ を尽くせるとは限らない．そこで，この選び方に従って得られた順序付き部分集合をすべて比較し，その和をとる．\n$S\\subset X$ に整列順序が与えられ，各 $s\\in S$ について\n\\[\ns=c(X\\setminus S_{<s})\n\\]\nが成立するとき適合的と呼ぶ．$s\\notin S_{<s}$ なので右辺は常に定義される．空集合は適合的である．順序関係は $X\\times X$ の部分集合で記述できるから，適合的な順序付き部分集合全体は $\\mathcal P(X)\\times\\mathcal P(X\\times X)$ の部分集合として存在する．\nまず任意の二つの適合的集合 $S,T$ が初切片延長関係で比較可能であることを示す．任意の $s\\in S\\cap T$ について，両方での $s$ の初切片が集合として等しく，その上の順序も一致するような $s$ 全体を $D$ とする．$s\\in D$ で $v<_{S}s$ なら $v$ は共通の初切片に属し，$v$ より前の元とその順序も一致するから $v\\in D$．$T$ についても同じであり，$D$ は両方で下に閉じている．また $u,v\\in D$ の比較は，どちらかの初切片への所属で決まるので両方で一致する．\nもし $D$ が両方の真部分集合なら，命題\\ref{initial}により $s=\\min(S\\setminus D)$，$t=\\min(T\\setminus D)$ が存在し，それぞれの初切片は $D$ に等しい．適合性から\n\\[\ns=c(X\\setminus D)=t.\n\\]\nところがその共通の元は初切片とその順序が一致するので $D$ に属することになり，矛盾する．従って少なくとも一方は $D$ に等しい．例えば $S=D$ なら $S$ は $T$ の下に閉じた部分集合であり，順序も一致する．これで比較可能性が得られる．\n適合的な順序付き部分集合すべての和を $W$ とする．命題\\ref{wellunion}により $W$ は整列され，各適合的部分集合は $W$ の下に閉じている．任意の $w\\in W$ に対し，それを含む適合的部分集合 $S$ を選べば $W_{<w}=S_{<w}$ である．従って $w=c(X\\setminus S_{<w})=c(X\\setminus W_{<w})$ となり，$W$ 自身も適合的である．\nもし $W\\ne X$ なら $a=c(X\\setminus W)$ を $W$ の最後に追加する．$W\\cup\\{a\\}$ は整列され，$W$ 内の元の初切片は変化せず，$a$ の初切片は $W$ なので適合性を満たす．しかし $W$ は全ての適合的集合の和であり，$a$ がその外にあることは矛盾である．よって $W=X$ であり，所望の整列順序を得る．",
       "explicit_refs": [
         {
           "label": "initial",
@@ -3958,7 +3958,6 @@
   },
   "previous_source_blob_sha": "d9411e31d0cc64357e39ad2e9dd3becc1125f79c",
   "previous_ledger_blob_sha": "5ccd6417d3a5d927a342465ed243558eba32f4d9",
-  "revision_status": "exposition_draft_not_final",
   "numbered_statements_unchanged": true,
   "verification_scope": "Existing Lean results for unchanged mapped mathematical statements; no new Lean run or line-by-line verification claimed.",
   "notation_revision": {
@@ -4119,5 +4118,24 @@
       "SET-T-15.9"
     ],
     "proof_revision_commit": "951f7cb3338a108babfe0313fc3ddd5330a50dc1"
+  },
+  "revision_status": "clarity_revision_draft_pending_review",
+  "clarity_revision_2026_12_15": {
+    "base_commit": "059a9e4c238771622e74200d4089b3fe1633d767",
+    "base_ledger_blob_sha": "e1e3fd4a26bec8e69c937eb082d56a04a11261e3",
+    "edited_ids": [
+      "SET-W-6.8",
+      "SET-T-7.6",
+      "SET-D-9.1",
+      "SET-D-10.8",
+      "SET-W-10.10",
+      "SET-T-12.2",
+      "SET-T-14.3"
+    ],
+    "report": "verification/clarity-20261215/README.md",
+    "scope": "改訂草稿。従前の組版・検証・査読履歴は旧版に属する。改訂箇所の形式検証、独立査読、PDF確認は未完了。",
+    "previous_version": {
+      "revision_status": "exposition_draft_not_final"
+    }
   }
 }

@@ -2,11 +2,10 @@
   "course_id": "CX1",
   "title": "複素解析学Ⅰ",
   "semester": 4,
-  "production_status": "revision_2_preview_published_pending_full_audits",
   "source_files": [
     {
       "path": "lectures/CX1/01.tex",
-      "blob_sha": "3fbaf64b631720029eaf4ab55d0845da6b9c603f"
+      "blob_sha": "3a16829be20117a98b2be25f85a23d7b74b1e0c3"
     },
     {
       "path": "lectures/CX1/02.tex",
@@ -18,7 +17,7 @@
     },
     {
       "path": "lectures/CX1/04.tex",
-      "blob_sha": "7f8cf9d95c0fa88da2c5228042d6c6b8ad76024c"
+      "blob_sha": "cf1a31621523e307557e65c9e07ee78f2d6c5411"
     },
     {
       "path": "lectures/CX1/05.tex",
@@ -34,15 +33,15 @@
     },
     {
       "path": "lectures/CX1/08.tex",
-      "blob_sha": "0971960eea85ad6ea68f098106ff42cf8b654d02"
+      "blob_sha": "3fdaf0b25f995cd93c146c6289c4dfd1a2b6cc60"
     },
     {
       "path": "lectures/CX1/09.tex",
-      "blob_sha": "fff3975833409e107f42136b54484ef5cd2e1816"
+      "blob_sha": "d6aa652e27d97f12550c1a4f237e13a69e5c893e"
     },
     {
       "path": "lectures/CX1/10.tex",
-      "blob_sha": "5ed15f314a54f878b1434c05bd0b204c31e644e9"
+      "blob_sha": "b66be49ae37d0cd3701e21625ac120e1d8ec12f4"
     },
     {
       "path": "lectures/CX1/11.tex",
@@ -50,7 +49,7 @@
     },
     {
       "path": "lectures/CX1/12.tex",
-      "blob_sha": "7e0bf24c0a83961b5a53a0d969055300668b3a81"
+      "blob_sha": "221613bf2057b32a99f4dafc23ffcaddb4df93c8"
     },
     {
       "path": "lectures/CX1/13.tex",
@@ -70,7 +69,6 @@
     }
   ],
   "source_blob_sha": "1eaff6c323f7d658b2f4c9cccb23ad77b3a84436",
-  "source_commit": "770b057342b8c139e2329228f134933ac6f535d7",
   "lectures": [
     {
       "lecture": 1,
@@ -204,7 +202,7 @@
       "full_tex": "\\st{定義}{領域と正則関数} 非空連結開集合 $U\\subset\\C$ を領域という．解析学 I（ANA1-D-10.1）に従い，開集合 $U$ 上の関数 $f:U\\to\\C$ が各 $a\\in U$ で\n\\[\nf'(a)=\\lim_{h\\to0,\\ h\\ne0}\\frac{f(a+h)-f(a)}h\n\\]\nをもつとき正則という．導関数の連続性は仮定しない．$\\Hol(U)$ はその全体である．$\\C$ 全体で正則な関数を整関数という．",
       "source": {
         "path": "lectures/CX1/01.tex",
-        "blob_sha": "3fbaf64b631720029eaf4ab55d0845da6b9c603f",
+        "blob_sha": "3a16829be20117a98b2be25f85a23d7b74b1e0c3",
         "first_line": 3,
         "last_line": 7
       },
@@ -230,7 +228,7 @@
       "full_tex": "\\st{命題}{複素微分と実微分} 解析学 I（ANA1-P-10.2）より，開集合 $U\\subset\\C$ 上の関数 $f=u+\\ii v:U\\to\\C$（$u,v:U\\to\\R$）が点 $a\\in U$ で複素微分可能であることは，実全微分が存在し複素線形であることと同値である．特に\n\\[\n u_x=v_y,\\qquad u_y=-v_x,\\qquad f'=u_x+\\ii v_x.\n\\]\n実 $C^1$ 級関数に対しては Cauchy--Riemann 方程式が正則性の十分条件である．また和・積・合成，分母が零でない商について複素微分の演算法則が成立する（ANA1-P-10.3）．",
       "source": {
         "path": "lectures/CX1/01.tex",
-        "blob_sha": "3fbaf64b631720029eaf4ab55d0845da6b9c603f",
+        "blob_sha": "3a16829be20117a98b2be25f85a23d7b74b1e0c3",
         "first_line": 8,
         "last_line": 12
       },
@@ -257,7 +255,7 @@
       "full_tex": "\\st{例題}{偏微分の存在だけでは不十分} $z=x+\\ii y$ に対し $f(0)=0$，$z\\ne0$ で $f(z)=x^2y/(x^2+y^2)$ と定める．原点で Cauchy--Riemann 方程式を満たすが複素微分可能でないことを示せ．\n\\solutionhead 実軸・虚軸上で $f$ は0なので原点で4つの偏微分は0である．一方 $h=t(1+\\ii)$ に沿えば $f(h)=t/2$ であり，差商は $1/(2(1+\\ii))$ となる．実軸上の差商0と一致しない．従って実全微分を仮定しない Cauchy--Riemann 方程式は十分でない．\\proofend",
       "source": {
         "path": "lectures/CX1/01.tex",
-        "blob_sha": "3fbaf64b631720029eaf4ab55d0845da6b9c603f",
+        "blob_sha": "3a16829be20117a98b2be25f85a23d7b74b1e0c3",
         "first_line": 13,
         "last_line": 14
       },
@@ -277,11 +275,11 @@
       "title": "折線連結性",
       "status": "revision_2_draft_pending_independent_semantic_review",
       "statement_tex": "\\label{polyconn} 開集合 $U\\subset\\C$ が連結であることと，任意の二点が $U$ 内の有限個の線分を連結した道で結ばれることは同値である（$U\\ne\\varnothing$）．\n",
-      "proof_or_solution_tex": "一点 $a\\in U$ を固定し，$a$ から折線で到達できる点の集合を $A$ とする．$b\\in U$ に対し $D(b,r)\\subset U$ をとると，$b\\in A$ なら $D(b,r)\\subset A$ である．逆に円板内の一点 $c$ が $A$ に属すれば線分 $[c,b]$ を付け加えられる．従って $A$ と $U\\setminus A$ は相対開集合である．$a\\in A$ と連結性（位相空間論 TOP-P-14.2）から $A=U$．逆は折線が連続な道であることと道連結性から連結性が従うこと（TOP-T-14.6）による．\\proofend",
-      "full_tex": "\\st{命題}{折線連結性}\\label{polyconn} 開集合 $U\\subset\\C$ が連結であることと，任意の二点が $U$ 内の有限個の線分を連結した道で結ばれることは同値である（$U\\ne\\varnothing$）．\n\\proofhead 一点 $a\\in U$ を固定し，$a$ から折線で到達できる点の集合を $A$ とする．$b\\in U$ に対し $D(b,r)\\subset U$ をとると，$b\\in A$ なら $D(b,r)\\subset A$ である．逆に円板内の一点 $c$ が $A$ に属すれば線分 $[c,b]$ を付け加えられる．従って $A$ と $U\\setminus A$ は相対開集合である．$a\\in A$ と連結性（位相空間論 TOP-P-14.2）から $A=U$．逆は折線が連続な道であることと道連結性から連結性が従うこと（TOP-T-14.6）による．\\proofend",
+      "proof_or_solution_tex": "一点 $a\\in U$ を固定し，$a$ から折線で到達できる点の集合を $A$ とする．任意の $b\\in U$ に対し $D(b,r)\\subset U$ をとると，$b\\in A$ なら $D(b,r)\\subset A$ である．逆に円板内の一点 $c$ が $A$ に属すれば線分 $[c,b]$ を付け加えられる．従って $A$ と $U\\setminus A$ は相対開集合である．$a\\in A$ と連結性（位相空間論 TOP-P-14.2）から $A=U$．逆は折線が連続な道であることと道連結性から連結性が従うこと（TOP-T-14.6）による．\\proofend",
+      "full_tex": "\\st{命題}{折線連結性}\\label{polyconn} 開集合 $U\\subset\\C$ が連結であることと，任意の二点が $U$ 内の有限個の線分を連結した道で結ばれることは同値である（$U\\ne\\varnothing$）．\n\\proofhead 一点 $a\\in U$ を固定し，$a$ から折線で到達できる点の集合を $A$ とする．任意の $b\\in U$ に対し $D(b,r)\\subset U$ をとると，$b\\in A$ なら $D(b,r)\\subset A$ である．逆に円板内の一点 $c$ が $A$ に属すれば線分 $[c,b]$ を付け加えられる．従って $A$ と $U\\setminus A$ は相対開集合である．$a\\in A$ と連結性（位相空間論 TOP-P-14.2）から $A=U$．逆は折線が連続な道であることと道連結性から連結性が従うこと（TOP-T-14.6）による．\\proofend",
       "source": {
         "path": "lectures/CX1/01.tex",
-        "blob_sha": "3fbaf64b631720029eaf4ab55d0845da6b9c603f",
+        "blob_sha": "3a16829be20117a98b2be25f85a23d7b74b1e0c3",
         "first_line": 15,
         "last_line": 16
       },
@@ -308,7 +306,7 @@
       "full_tex": "\\st{命題}{導関数が零の関数}\\label{derivzero} 領域 $U$ 上の正則関数 $f:U\\to\\C$ について $f'=0$ なら $f$ は定数である．\n\\proofhead $[a,b]\\subset U$ に対して実変数関数 $g(t)=f(a+t(b-a))$ を考える．実全微分の連鎖律（CAL2-T-7.2）より $g'(t)=f'(a+t(b-a))(b-a)=0$．実部・虚部に平均値の定理を適用して $g(1)=g(0)$．任意の二点を命題\\ref{polyconn}の折線で結べばよい．\\proofend",
       "source": {
         "path": "lectures/CX1/01.tex",
-        "blob_sha": "3fbaf64b631720029eaf4ab55d0845da6b9c603f",
+        "blob_sha": "3a16829be20117a98b2be25f85a23d7b74b1e0c3",
         "first_line": 17,
         "last_line": 18
       },
@@ -336,7 +334,7 @@
       "full_tex": "\\st{系}{実数値の正則関数} 領域 $U\\subset\\C$ 上の正則関数 $f:U\\to\\C$が実数値なら定数である．虚部が定数の場合も同様である．\n\\proofhead $v=0$ のとき $u_x=v_y=0$，$u_y=-v_x=0$ なので $f'=0$．虚部が定数の場合はその定数の虚数倍を差し引けばよい．\\proofend",
       "source": {
         "path": "lectures/CX1/01.tex",
-        "blob_sha": "3fbaf64b631720029eaf4ab55d0845da6b9c603f",
+        "blob_sha": "3a16829be20117a98b2be25f85a23d7b74b1e0c3",
         "first_line": 19,
         "last_line": 20
       },
@@ -360,7 +358,7 @@
       "full_tex": "\\st{定義}{解析性} 開集合 $U\\subset\\C$ 上の関数 $f:U\\to\\C$ と点 $a\\in U$ に対し，$a$ を中心とする $U$ 内のある開円板上で\n\\[\nf(z)=\\sum_{n=0}^\\infty c_n(z-a)^n\n\\]\nと正の収束半径をもつ冪級数で表示されるとき，$f$ は $a$ で解析的であるという．$U$ の全点で解析的な関数を解析関数という．",
       "source": {
         "path": "lectures/CX1/01.tex",
-        "blob_sha": "3fbaf64b631720029eaf4ab55d0845da6b9c603f",
+        "blob_sha": "3a16829be20117a98b2be25f85a23d7b74b1e0c3",
         "first_line": 21,
         "last_line": 25
       },
@@ -384,7 +382,7 @@
       "full_tex": "\\st{命題}{冪級数と正則性} 解析学 I（ANA1-T-10.4, ANA1-P-8.8）により，収束半径 $R>0$ の冪級数は $D(a,R)$ 上で正則であり，任意の点 $b\\in D(a,R)$ で中心を移せる．また\n\\[\nf^{(k)}(z)=\\sum_{n=k}^\\infty n(n-1)\\cdots(n-k+1)c_n(z-a)^{n-k},\\qquad c_k=\\frac{f^{(k)}(a)}{k!}.\n\\]\n従って解析的なら正則である．逆を第9回で証明する．",
       "source": {
         "path": "lectures/CX1/01.tex",
-        "blob_sha": "3fbaf64b631720029eaf4ab55d0845da6b9c603f",
+        "blob_sha": "3a16829be20117a98b2be25f85a23d7b74b1e0c3",
         "first_line": 26,
         "last_line": 30
       },
@@ -411,7 +409,7 @@
       "full_tex": "\\st{例題}{非正則関数の実微分} $f(z)=|z|^2$ は原点でのみ複素微分可能である．実際 $|h|^2/h=\\bar h\\to0$．一方一般の $a$ で差商は $\\bar a+a\\bar h/h+\\bar h$ である．実方向と虚方向で極限が一致するためには $a=0$ が必要である．従って一点での微分可能性と近傍での正則性は別の概念である．",
       "source": {
         "path": "lectures/CX1/01.tex",
-        "blob_sha": "3fbaf64b631720029eaf4ab55d0845da6b9c603f",
+        "blob_sha": "3a16829be20117a98b2be25f85a23d7b74b1e0c3",
         "first_line": 31,
         "last_line": 31
       },
@@ -435,7 +433,7 @@
       "full_tex": "\\st{例題}{共役と正則性} 領域 $U$ で $f,\\bar f$ がともに正則なら $f$ は定数であることを示せ．\n\\solutionhead $f=u+\\ii v$，$\\bar f=u-\\ii v$ の双方に Cauchy--Riemann 方程式を適用すると $u_x=v_y=-v_y$，$u_y=-v_x=v_x$．従って全偏微分は0であり，命題\\ref{derivzero}による．\\proofend",
       "source": {
         "path": "lectures/CX1/01.tex",
-        "blob_sha": "3fbaf64b631720029eaf4ab55d0845da6b9c603f",
+        "blob_sha": "3a16829be20117a98b2be25f85a23d7b74b1e0c3",
         "first_line": 32,
         "last_line": 33
       },
@@ -461,7 +459,7 @@
       "full_tex": "\\st{例題}{指数関数と周期} $\\ee^z$ は ANA1-C-10.5 より正則で導関数は $\\ee^z$．ANA1-P-9.6 より $|\\ee^z|=\\ee^{\\Ree z}$，$\\ee^z=\\ee^w$ と $z-w\\in 2\\pi\\ii\\Z$ は同値である．この性質は第7回の巻き数と第14回の対数の分枝で用いる．",
       "source": {
         "path": "lectures/CX1/01.tex",
-        "blob_sha": "3fbaf64b631720029eaf4ab55d0845da6b9c603f",
+        "blob_sha": "3a16829be20117a98b2be25f85a23d7b74b1e0c3",
         "first_line": 34,
         "last_line": 34
       },
@@ -484,11 +482,11 @@
       "title": "複素微分の局所的な距離評価",
       "status": "revision_2_draft_pending_independent_semantic_review",
       "statement_tex": "開集合 $U\\subset\\C$ 上の関数 $f:U\\to\\C$ が点 $a\\in U$ で複素微分可能かつ $c=f'(a)\\ne0$ とする．任意の $0<\\varepsilon<|c|$ に対し，十分小さい $h$ について\n\\[\n (|c|-\\varepsilon)|h|\\le |f(a+h)-f(a)|\\le (|c|+\\varepsilon)|h|\n\\]\nが成り立つ．特に $a$ は $f(z)=f(a)$ の孤立解である．\n",
-      "proof_or_solution_tex": "微分可能性の定義から $f(a+h)-f(a)=ch+e(h)$，$|e(h)|\\le\\varepsilon|h|$．三角不等式と逆三角不等式を適用する．この結論は $a$ を一方の点に固定した評価であって，任意の二点を比較する局所単射性を直ちに保証するものではない．第15回では正則性から局所単射性が従うことを示す．\\proofend",
-      "full_tex": "\\st{命題}{複素微分の局所的な距離評価} 開集合 $U\\subset\\C$ 上の関数 $f:U\\to\\C$ が点 $a\\in U$ で複素微分可能かつ $c=f'(a)\\ne0$ とする．任意の $0<\\varepsilon<|c|$ に対し，十分小さい $h$ について\n\\[\n (|c|-\\varepsilon)|h|\\le |f(a+h)-f(a)|\\le (|c|+\\varepsilon)|h|\n\\]\nが成り立つ．特に $a$ は $f(z)=f(a)$ の孤立解である．\n\\proofhead 微分可能性の定義から $f(a+h)-f(a)=ch+e(h)$，$|e(h)|\\le\\varepsilon|h|$．三角不等式と逆三角不等式を適用する．この結論は $a$ を一方の点に固定した評価であって，任意の二点を比較する局所単射性を直ちに保証するものではない．第15回では正則性から局所単射性が従うことを示す．\\proofend",
+      "proof_or_solution_tex": "任意の $0<\\varepsilon<|c|$ を固定する．開性と微分可能性から，ある $\\delta>0$ が存在して，$|h|<\\delta$ なら $a+h\\in U$ かつ $e(h)=f(a+h)-f(a)-ch$ は $|e(h)|\\le\\varepsilon|h|$ を満たす．実際，$h\\ne0$ では $e(h)/h\\to0$ を用い，$h=0$ では $e(0)=0$ である．従って $\\big||f(a+h)-f(a)|-|c||h|\\big|\\le|e(h)|$ を得る．この結論は $a$ を一方の点に固定した評価であって，任意の二点を比較する局所単射性を直ちに保証するものではない．第15回では正則性から局所単射性が従うことを示す．\\proofend",
+      "full_tex": "\\st{命題}{複素微分の局所的な距離評価} 開集合 $U\\subset\\C$ 上の関数 $f:U\\to\\C$ が点 $a\\in U$ で複素微分可能かつ $c=f'(a)\\ne0$ とする．任意の $0<\\varepsilon<|c|$ に対し，十分小さい $h$ について\n\\[\n (|c|-\\varepsilon)|h|\\le |f(a+h)-f(a)|\\le (|c|+\\varepsilon)|h|\n\\]\nが成り立つ．特に $a$ は $f(z)=f(a)$ の孤立解である．\n\\proofhead 任意の $0<\\varepsilon<|c|$ を固定する．開性と微分可能性から，ある $\\delta>0$ が存在して，$|h|<\\delta$ なら $a+h\\in U$ かつ $e(h)=f(a+h)-f(a)-ch$ は $|e(h)|\\le\\varepsilon|h|$ を満たす．実際，$h\\ne0$ では $e(h)/h\\to0$ を用い，$h=0$ では $e(0)=0$ である．従って $\\big||f(a+h)-f(a)|-|c||h|\\big|\\le|e(h)|$ を得る．この結論は $a$ を一方の点に固定した評価であって，任意の二点を比較する局所単射性を直ちに保証するものではない．第15回では正則性から局所単射性が従うことを示す．\\proofend",
       "source": {
         "path": "lectures/CX1/01.tex",
-        "blob_sha": "3fbaf64b631720029eaf4ab55d0845da6b9c603f",
+        "blob_sha": "3a16829be20117a98b2be25f85a23d7b74b1e0c3",
         "first_line": 35,
         "last_line": 40
       },
@@ -511,7 +509,7 @@
       "full_tex": "\\st{例題}{一点での評価と単射性の違い} 実関数 $g(x)=x+x^2\\sin(1/x^2)$ ($x\\ne0$)，$g(0)=0$ とする．$g'(0)=1$ であるが，任意の原点近傍に $g'(x)<0$ となる点がある．実際 $x_n=(2\\pi n)^{-1/2}$ に対し $g'(x_n)=1-2/x_n<0$．一方 $g'(0)>0$ であるから原点近傍で狭義単調にはなれず，連続単射でもない．複素関数 $F(x+\\ii y)=g(x)+\\ii y$ は原点で複素微分可能で $F'(0)=1$ であるが，どの原点近傍でも単射でない．$|F(h)-h|\\le |h|^2$ であり，前命題の距離評価は成立する．",
       "source": {
         "path": "lectures/CX1/01.tex",
-        "blob_sha": "3fbaf64b631720029eaf4ab55d0845da6b9c603f",
+        "blob_sha": "3a16829be20117a98b2be25f85a23d7b74b1e0c3",
         "first_line": 41,
         "last_line": 41
       },
@@ -534,7 +532,7 @@
       "full_tex": "\\st{問}{絶対値一定の関数} 領域上の正則関数 $f$ について $|f|$ が定数であれば $f$ が定数であることを，$|f|^2$ の実微分から示せ．",
       "source": {
         "path": "lectures/CX1/01.tex",
-        "blob_sha": "3fbaf64b631720029eaf4ab55d0845da6b9c603f",
+        "blob_sha": "3a16829be20117a98b2be25f85a23d7b74b1e0c3",
         "first_line": 42,
         "last_line": 42
       },
@@ -558,7 +556,7 @@
       "full_tex": "\\st{問}{一点の微分可能性} $f(z)=z\\bar z^2$ の複素微分可能な点を求めよ．",
       "source": {
         "path": "lectures/CX1/01.tex",
-        "blob_sha": "3fbaf64b631720029eaf4ab55d0845da6b9c603f",
+        "blob_sha": "3a16829be20117a98b2be25f85a23d7b74b1e0c3",
         "first_line": 43,
         "last_line": 43
       },
@@ -582,7 +580,7 @@
       "full_tex": "\\st{問}{連結性の必要性} 連結でない開集合で $f'=0$ であるが定数でない正則関数の例を与えよ．",
       "source": {
         "path": "lectures/CX1/01.tex",
-        "blob_sha": "3fbaf64b631720029eaf4ab55d0845da6b9c603f",
+        "blob_sha": "3a16829be20117a98b2be25f85a23d7b74b1e0c3",
         "first_line": 44,
         "last_line": 44
       },
@@ -1433,7 +1431,7 @@
       "full_tex": "\\st{定義}{原始関数} 開集合 $U\\subset\\C$ 上の連続関数 $f:U\\to\\C$ に対して $F\\in\\Hol(U)$ が $F'=f$ を満たすとき，$F$ を $f$ の原始関数という．領域上では二つの原始関数の差は定数である（命題\\ref{derivzero}）．",
       "source": {
         "path": "lectures/CX1/04.tex",
-        "blob_sha": "7f8cf9d95c0fa88da2c5228042d6c6b8ad76024c",
+        "blob_sha": "cf1a31621523e307557e65c9e07ee78f2d6c5411",
         "first_line": 2,
         "last_line": 2
       },
@@ -1459,7 +1457,7 @@
       "full_tex": "\\st{定理}{曲線積分の基本定理}\\label{primitivefund} 開集合 $U\\subset\\C$ 上の連続関数 $f:U\\to\\C$ と原始関数 $F\\in\\Hol(U)$ が $F'=f$ を満たすなら任意の区分的 $C^1$ 道 $\\gamma:[a,b]\\to U$ について\n\\[\n \\int_\\gamma f(z)\\dd z=F(\\gamma(b))-F(\\gamma(a)).\n\\]\n\\proofhead 各滑らかな部分で実変数の連鎖律から $(F\\circ\\gamma)'(t)=f(\\gamma(t))\\gamma'(t)$．右辺は連続なので実部・虚部について微分積分学の基本定理（CAL2-T-2.5, CAL2-T-2.6）を適用できる．区間ごとに積分して和をとると中間端点の値が消える．\\proofend",
       "source": {
         "path": "lectures/CX1/04.tex",
-        "blob_sha": "7f8cf9d95c0fa88da2c5228042d6c6b8ad76024c",
+        "blob_sha": "cf1a31621523e307557e65c9e07ee78f2d6c5411",
         "first_line": 3,
         "last_line": 7
       },
@@ -1486,7 +1484,7 @@
       "full_tex": "\\st{定理}{経路独立性の判定}\\label{pathindependent} 領域 $U$ 上の連続関数 $f:U\\to\\C$ について次は同値である．\n\\begin{enumerate}\n\\item $f$ は $U$ 上に原始関数をもつ．\n\\item 同一の始点・終点をもつ任意の区分的 $C^1$ 道の積分値が等しい．\n\\item $U$ 内の任意の区分的 $C^1$ 閉曲線の積分値が0である．\n\\end{enumerate}\n\\proofhead (i)$\\Rightarrow$(ii) は定理\\ref{primitivefund}．(ii)$\\Rightarrow$(iii) は同じ点を始点・終点とする定数道と比較すればよい．(iii)$\\Rightarrow$(i) を示す．一点 $a\\in U$ を固定する．命題\\ref{polyconn}により $a$ から $z$ への道が存在する．二つの道 $\\gamma,\\eta$ に対して閉曲線 $\\gamma*\\eta^{-}$ の積分が0となるから積分値は一致する．従って\n\\[\n F(z)=\\int_{\\gamma_{a,z}}f(w)\\dd w\n\\]\nは定義できる．$D(z,r)\\subset U$ をとり $0<|h|<r$ とする．$a$ から $z$ への道に線分 $[z,z+h]$ を連結すれば\n\\begin{align*}\n F(z+h)-F(z)&=h\\int_0^1 f(z+th)\\dd t,\\\\\n \\left|\\frac{F(z+h)-F(z)}h-f(z)\\right|&\\le\\sup_{0\\le t\\le1}|f(z+th)-f(z)|\\to0 .\n\\end{align*}\nよって $F'=f$．\\proofend",
       "source": {
         "path": "lectures/CX1/04.tex",
-        "blob_sha": "7f8cf9d95c0fa88da2c5228042d6c6b8ad76024c",
+        "blob_sha": "cf1a31621523e307557e65c9e07ee78f2d6c5411",
         "first_line": 8,
         "last_line": 23
       },
@@ -1509,11 +1507,11 @@
       "title": "三角形積分による原始関数の構成",
       "status": "revision_2_draft_pending_independent_semantic_review",
       "statement_tex": "\\label{triangleprimitive} 凸開集合 $V$ 上の連続関数 $f$ に対し，$V$ 内の任意の閉三角形 $T$ の向き付き境界で $\\int_{\\partial T}f\\dd z=0$ とする．このとき $f$ は $V$ 上の原始関数をもつ．\n",
-      "proof_or_solution_tex": "$a\\in V$ を固定して $F(z)=\\int_{[a,z]}f\\dd w$ とおく．$a,z,z+h$ を頂点とする三角形は凸性から $V$ に含まれる．境界積分0により $F(z+h)-F(z)=\\int_{[z,z+h]}f\\dd w$ が成り立つ．三点が一直線上にある場合も線分の加法性で成立する．定理\\ref{pathindependent}の差商評価を適用して $F'=f$．\\proofend",
-      "full_tex": "\\st{補題}{三角形積分による原始関数の構成}\\label{triangleprimitive} 凸開集合 $V$ 上の連続関数 $f$ に対し，$V$ 内の任意の閉三角形 $T$ の向き付き境界で $\\int_{\\partial T}f\\dd z=0$ とする．このとき $f$ は $V$ 上の原始関数をもつ．\n\\proofhead $a\\in V$ を固定して $F(z)=\\int_{[a,z]}f\\dd w$ とおく．$a,z,z+h$ を頂点とする三角形は凸性から $V$ に含まれる．境界積分0により $F(z+h)-F(z)=\\int_{[z,z+h]}f\\dd w$ が成り立つ．三点が一直線上にある場合も線分の加法性で成立する．定理\\ref{pathindependent}の差商評価を適用して $F'=f$．\\proofend",
+      "proof_or_solution_tex": "$V$ が空の場合は自明なので，基点 $a\\in V$ を一つ固定し，$F:V\\to\\C$ を $F(z)=\\int_{[a,z]}f\\dd w$ で定める．任意の $z\\in V$ と $z+h\\in V$ となる $h\\in\\C$ を取る．$a,z,z+h$ を頂点とする三角形は凸性から $V$ に含まれる．境界積分0により $F(z+h)-F(z)=\\int_{[z,z+h]}f\\dd w$ が成り立つ．三点が一直線上にある場合も線分の加法性で成立する．定理\\ref{pathindependent}の差商評価を適用して $F'=f$．\\proofend",
+      "full_tex": "\\st{補題}{三角形積分による原始関数の構成}\\label{triangleprimitive} 凸開集合 $V$ 上の連続関数 $f$ に対し，$V$ 内の任意の閉三角形 $T$ の向き付き境界で $\\int_{\\partial T}f\\dd z=0$ とする．このとき $f$ は $V$ 上の原始関数をもつ．\n\\proofhead $V$ が空の場合は自明なので，基点 $a\\in V$ を一つ固定し，$F:V\\to\\C$ を $F(z)=\\int_{[a,z]}f\\dd w$ で定める．任意の $z\\in V$ と $z+h\\in V$ となる $h\\in\\C$ を取る．$a,z,z+h$ を頂点とする三角形は凸性から $V$ に含まれる．境界積分0により $F(z+h)-F(z)=\\int_{[z,z+h]}f\\dd w$ が成り立つ．三点が一直線上にある場合も線分の加法性で成立する．定理\\ref{pathindependent}の差商評価を適用して $F'=f$．\\proofend",
       "source": {
         "path": "lectures/CX1/04.tex",
-        "blob_sha": "7f8cf9d95c0fa88da2c5228042d6c6b8ad76024c",
+        "blob_sha": "cf1a31621523e307557e65c9e07ee78f2d6c5411",
         "first_line": 24,
         "last_line": 25
       },
@@ -1539,7 +1537,7 @@
       "full_tex": "\\st{例題}{冪関数の原始関数} $n\\in\\Z\\setminus\\{-1\\}$ に対し $F(z)=z^{n+1}/(n+1)$ は $z^n$ の原始関数である．$n\\ge0$ なら $\\C$ 上，$n\\le-2$ なら $\\C\\setminus\\{0\\}$ 上で成立する．従って $\\oint_\\gamma z^n\\dd z=0$．一方 $z^{-1}$ は $\\C\\setminus\\{0\\}$ に原始関数をもたない．実際，命題\\ref{circlepower}から単位円での積分は $2\\pi\\ii\\ne0$ である．",
       "source": {
         "path": "lectures/CX1/04.tex",
-        "blob_sha": "7f8cf9d95c0fa88da2c5228042d6c6b8ad76024c",
+        "blob_sha": "cf1a31621523e307557e65c9e07ee78f2d6c5411",
         "first_line": 26,
         "last_line": 26
       },
@@ -1565,7 +1563,7 @@
       "full_tex": "\\st{例題}{冪級数の原始関数} $f(z)=\\sum_{n\\ge0}c_n(z-a)^n$ が半径 $R>0$ をもつなら\n\\[\n F(z)=\\sum_{n\\ge0}\\frac{c_n}{n+1}(z-a)^{n+1}\n\\]\nは同じ円板上で原始関数となる．解析学 I の収束半径と項別微分により，閉小円板上の絶対一様収束と $F'=f$ を得る．例えば $D(0,1)$ では $\\sum_{n\\ge1}z^n/n$ が $(1-z)^{-1}$ の原始関数である．",
       "source": {
         "path": "lectures/CX1/04.tex",
-        "blob_sha": "7f8cf9d95c0fa88da2c5228042d6c6b8ad76024c",
+        "blob_sha": "cf1a31621523e307557e65c9e07ee78f2d6c5411",
         "first_line": 27,
         "last_line": 31
       },
@@ -1589,7 +1587,7 @@
       "full_tex": "\\st{例題}{穴のある領域でも原始関数が存在する場合} $U=\\C\\setminus\\{0\\}$ で $z^{-2}$ は $-z^{-1}$ を原始関数にもつが，$z^{-1}$ は原始関数をもたない．原始関数の存在は領域の位相的形状と関数の双方に依存する．領域が単連結であるときすべての正則関数に原始関数が存在することを第6回で示す．",
       "source": {
         "path": "lectures/CX1/04.tex",
-        "blob_sha": "7f8cf9d95c0fa88da2c5228042d6c6b8ad76024c",
+        "blob_sha": "cf1a31621523e307557e65c9e07ee78f2d6c5411",
         "first_line": 32,
         "last_line": 32
       },
@@ -1613,7 +1611,7 @@
       "full_tex": "\\st{命題}{局所原始関数の貼り合わせ} 開集合 $U$ が開集合族 $(V_j)$ で覆われ，各 $V_j$ 上の原始関数 $F_j$ が重なり $V_j\\cap V_k$ 上で一致するとき，$F|_{V_j}=F_j$ で定まる関数は $U$ 上の原始関数である．重なりが連結であれば，二つの局所原始関数の差は重なり上で定数である．\n\\proofhead 一致条件により $F$ は一価であり，任意の点の近傍である $F_j$ に等しいから $F'=f$．後半は命題\\ref{derivzero}．定数を調整してすべての重なりで一致させられるかは別問題である．\\proofend",
       "source": {
         "path": "lectures/CX1/04.tex",
-        "blob_sha": "7f8cf9d95c0fa88da2c5228042d6c6b8ad76024c",
+        "blob_sha": "cf1a31621523e307557e65c9e07ee78f2d6c5411",
         "first_line": 33,
         "last_line": 34
       },
@@ -1639,7 +1637,7 @@
       "full_tex": "\\st{命題}{折線積分だけでの判定} 領域 $U$ 上の連続関数 $f:U\\to\\C$ について，$U$ 内のすべての閉折線の積分が0であれば原始関数が存在する．\n\\proofhead 定理\\ref{pathindependent}の構成で $a$ から $z$ への道を閉折線の条件に合わせ折線だけに制限する．命題\\ref{polyconn}によって各点に到達でき，二つの折線の差は閉折線となるので $F(z)$ は一価である．微分可能性を示す際に付け加える道は線分であるため，同じ差商の評価がそのまま成立する．よって $F'=f$ であり，定理\\ref{primitivefund}によって任意の区分的 $C^1$ 閉曲線の積分も0となる．\\proofend",
       "source": {
         "path": "lectures/CX1/04.tex",
-        "blob_sha": "7f8cf9d95c0fa88da2c5228042d6c6b8ad76024c",
+        "blob_sha": "cf1a31621523e307557e65c9e07ee78f2d6c5411",
         "first_line": 35,
         "last_line": 36
       },
@@ -1666,7 +1664,7 @@
       "full_tex": "\\st{例題}{定数を調整することの障害} $U=\\C\\setminus\\{0\\}$ 上の $1/z$ を考える．任意の点 $a\\in U$ において $D(a,|a|)$ 上では幾何級数を項別積分して原始関数を構成できる．重なりの各連結成分で原始関数の差は定数であるが，全ての局所原始関数に同時に定数を加えて貼り合わせることはできない．できれば $U$ 上の原始関数が得られ，単位円の積分 $2\\pi\\ii\\ne0$ に矛盾する．この障害が次の二回で扱う曲線の変形と巻き数に現れる．",
       "source": {
         "path": "lectures/CX1/04.tex",
-        "blob_sha": "7f8cf9d95c0fa88da2c5228042d6c6b8ad76024c",
+        "blob_sha": "cf1a31621523e307557e65c9e07ee78f2d6c5411",
         "first_line": 37,
         "last_line": 37
       },
@@ -1689,7 +1687,7 @@
       "full_tex": "\\st{問}{円板内の原始関数} $|z-a|<|a|$ ($a\\ne0$) において $1/z$ を冪級数で展開し，$a$ で0となる原始関数を求めよ．",
       "source": {
         "path": "lectures/CX1/04.tex",
-        "blob_sha": "7f8cf9d95c0fa88da2c5228042d6c6b8ad76024c",
+        "blob_sha": "cf1a31621523e307557e65c9e07ee78f2d6c5411",
         "first_line": 38,
         "last_line": 38
       },
@@ -1713,7 +1711,7 @@
       "full_tex": "\\st{問}{経路独立性} $\\int_\\gamma\\bar z\\dd z$ がどの非空開円板上でも経路独立でないことを，中心と半径を任意に選べる円周の積分で示せ．",
       "source": {
         "path": "lectures/CX1/04.tex",
-        "blob_sha": "7f8cf9d95c0fa88da2c5228042d6c6b8ad76024c",
+        "blob_sha": "cf1a31621523e307557e65c9e07ee78f2d6c5411",
         "first_line": 39,
         "last_line": 39
       },
@@ -1737,7 +1735,7 @@
       "full_tex": "\\st{問}{正則な逆数} 正則関数 $g$ が領域上で零点をもたないとする．$g'/g$ が原始関数をもつとき，$g$ と指数関数との関係を調べよ（第14回への準備）．",
       "source": {
         "path": "lectures/CX1/04.tex",
-        "blob_sha": "7f8cf9d95c0fa88da2c5228042d6c6b8ad76024c",
+        "blob_sha": "cf1a31621523e307557e65c9e07ee78f2d6c5411",
         "first_line": 40,
         "last_line": 40
       },
@@ -2907,7 +2905,7 @@
       "full_tex": "\\st{定理}{巻き数付き Cauchy 積分公式}\\label{cauchyindex} $U\\subset\\C$ を開集合，$f\\in\\Hol(U)$，$\\gamma$ を $U$ 内の零ホモトピックな区分的 $C^1$ 閉曲線とする．$w\\in U\\setminus\\gamma([0,1])$ なら\n\\[\n \\frac1{2\\pi\\ii}\\oint_\\gamma\\frac{f(z)}{z-w}\\dd z=\\Ind(\\gamma,w)f(w).\n\\]\n\\proofhead $z\\ne w$ では $g(z)=(f(z)-f(w))/(z-w)$，$z=w$ では $g(w)=f'(w)$ とおく．微分可能性によって $g$ は $w$ で連続であり，他点で正則である．命題\\ref{exceptiontri}と補題\\ref{triangleprimitive}より，$g$ は $U$ 内の各点の円板上に原始関数をもつ．$\\gamma$ は零ホモトピックだから定理\\ref{homotopy}によって $\\oint_\\gamma g\\dd z=0$．従って\n\\begin{align*}\n \\oint_\\gamma\\frac{f(z)}{z-w}\\dd z\n &=\\oint_\\gamma g(z)\\dd z+f(w)\\oint_\\gamma\\frac{\\dd z}{z-w}\\\\\n &=2\\pi\\ii\\Ind(\\gamma,w)f(w).\n\\end{align*}\nここでは差商 $g$ が $w$ で複素微分可能であることを仮定していない．\\proofend",
       "source": {
         "path": "lectures/CX1/08.tex",
-        "blob_sha": "0971960eea85ad6ea68f098106ff42cf8b654d02",
+        "blob_sha": "3fdaf0b25f995cd93c146c6289c4dfd1a2b6cc60",
         "first_line": 3,
         "last_line": 13
       },
@@ -2935,7 +2933,7 @@
       "full_tex": "\\st{系}{円板における積分公式}\\label{cauchydisk} 開集合 $U\\subset\\C$，$a\\in\\C$ に対し $\\overline D(a,r)\\subset U$，$r>0$，$f\\in\\Hol(U)$ とする．$|w-a|<r$ なら\n\\[\n f(w)=\\frac1{2\\pi\\ii}\\oint_{C(a,r)}\\frac{f(z)}{z-w}\\dd z.\n\\]\n\\proofhead 円周は閉円板内で中心に縮められる．第7回の円周の巻き数は内部で1なので定理\\ref{cauchyindex}より従う．\\proofend",
       "source": {
         "path": "lectures/CX1/08.tex",
-        "blob_sha": "0971960eea85ad6ea68f098106ff42cf8b654d02",
+        "blob_sha": "3fdaf0b25f995cd93c146c6289c4dfd1a2b6cc60",
         "first_line": 14,
         "last_line": 18
       },
@@ -2970,7 +2968,7 @@
       "full_tex": "\\st{命題}{閉円板で連続な場合} $a\\in\\C$，実数 $r>0$ とし，複素数値関数 $f$ が $\\overline D(a,r)$ 上連続で $D(a,r)$ 上正則なら，系\\ref{cauchydisk}の公式が成立する．\n\\proofhead $|w-a|<\\rho<r$ として半径 $\\rho$ の円周に系\\ref{cauchydisk}を適用する．$\\rho\\uparrow r$ のとき $f(a+\\rho\\ee^{\\ii t})\\to f(a+r\\ee^{\\ii t})$ は $t$ に関して一様である（コンパクト集合上の一様連続性 TOP-T-13.6）．分母の絶対値は $\\rho-|w-a|$ 以上で，$\\rho$ が $r$ に十分近ければ正の一定下界をもつ．従って\n\\[\n \\frac{f(a+\\rho\\ee^{\\ii t})\\ii\\rho\\ee^{\\ii t}}{a+\\rho\\ee^{\\ii t}-w}\n\\]\nは $\\rho=r$ の式へ一様収束する．実変数積分の極限交換により結論を得る．\\proofend",
       "source": {
         "path": "lectures/CX1/08.tex",
-        "blob_sha": "0971960eea85ad6ea68f098106ff42cf8b654d02",
+        "blob_sha": "3fdaf0b25f995cd93c146c6289c4dfd1a2b6cc60",
         "first_line": 19,
         "last_line": 24
       },
@@ -3007,7 +3005,7 @@
       "full_tex": "\\st{系}{平均値公式}\\label{meanvalue} 同じ仮定で\n\\[\n f(a)=\\frac1{2\\pi}\\int_0^{2\\pi}f(a+r\\ee^{\\ii t})\\dd t.\n\\]\n\\proofhead $w=a$ を代入し $z=a+r\\ee^{\\ii t}$ とパラメータ表示する．$\\dd z/(z-a)=\\ii\\dd t$ である．実部と虚部についてもそれぞれ同じ平均値公式が従う．\\proofend",
       "source": {
         "path": "lectures/CX1/08.tex",
-        "blob_sha": "0971960eea85ad6ea68f098106ff42cf8b654d02",
+        "blob_sha": "3fdaf0b25f995cd93c146c6289c4dfd1a2b6cc60",
         "first_line": 25,
         "last_line": 29
       },
@@ -3027,11 +3025,11 @@
       "title": "円周境界値による一意性",
       "status": "revision_2_draft_pending_independent_semantic_review",
       "statement_tex": "閉円板 $\\overline D(a,r)$（$a\\in\\C,r>0$）上で連続，内部で正則な二つの複素数値関数 $f,g$が円周上で一致すれば，閉円板全体で一致する．\n",
-      "proof_or_solution_tex": "差に積分公式を適用する．内部での値はすべて0であり，円周では仮定から0である．\\proofend",
-      "full_tex": "\\st{命題}{円周境界値による一意性} 閉円板 $\\overline D(a,r)$（$a\\in\\C,r>0$）上で連続，内部で正則な二つの複素数値関数 $f,g$が円周上で一致すれば，閉円板全体で一致する．\n\\proofhead 差に積分公式を適用する．内部での値はすべて0であり，円周では仮定から0である．\\proofend",
+      "proof_or_solution_tex": "$h=f-g$ とおく．任意の $w\\in D(a,r)$ に対して積分公式より $h(w)=(2\\pi i)^{-1}\\int_{|z-a|=r}h(z)/(z-w)\\,dz$．正向きの積分路上で $h(z)=0$ かつ $z-w\\ne0$ なので右辺は $0$ である．境界での一致は仮定による．\\proofend",
+      "full_tex": "\\st{命題}{円周境界値による一意性} 閉円板 $\\overline D(a,r)$（$a\\in\\C,r>0$）上で連続，内部で正則な二つの複素数値関数 $f,g$が円周上で一致すれば，閉円板全体で一致する．\n\\proofhead $h=f-g$ とおく．任意の $w\\in D(a,r)$ に対して積分公式より $h(w)=(2\\pi i)^{-1}\\int_{|z-a|=r}h(z)/(z-w)\\,dz$．正向きの積分路上で $h(z)=0$ かつ $z-w\\ne0$ なので右辺は $0$ である．境界での一致は仮定による．\\proofend",
       "source": {
         "path": "lectures/CX1/08.tex",
-        "blob_sha": "0971960eea85ad6ea68f098106ff42cf8b654d02",
+        "blob_sha": "3fdaf0b25f995cd93c146c6289c4dfd1a2b6cc60",
         "first_line": 30,
         "last_line": 31
       },
@@ -3055,7 +3053,7 @@
       "full_tex": "\\st{例題}{内部と外部の積分} $w$ は円周 $|z|=2$ 上にないとし， $I(w)=\\oint_{C(0,2)}\\ee^z/(z-w)\\dd z$ を求めよ．\n\\solutionhead $|w|<2$ なら $I(w)=2\\pi\\ii\\ee^w$．$|w|>2$ なら円板の近傍で被積分関数が正則なので Cauchy の定理から $I(w)=0$ である．この関数は円周の内外で別の正則関数となる．\\proofend",
       "source": {
         "path": "lectures/CX1/08.tex",
-        "blob_sha": "0971960eea85ad6ea68f098106ff42cf8b654d02",
+        "blob_sha": "3fdaf0b25f995cd93c146c6289c4dfd1a2b6cc60",
         "first_line": 32,
         "last_line": 33
       },
@@ -3079,7 +3077,7 @@
       "full_tex": "\\st{例題}{積分公式と部分分数分解} $\\oint_{C(0,r)}(z^2-1)^{-1}\\dd z$ を $r\\ne1$，$r>0$ について求めよ．\n\\solutionhead $r<1$ なら被積分関数は閉円板の近傍で正則なので積分0．$r>1$ のとき\n\\[\n \\frac1{z^2-1}=\\frac12\\left(\\frac1{z-1}-\\frac1{z+1}\\right).\n\\]\n両核の積分は $2\\pi\\ii$ なので差は0．二点のうち一方だけを囲む円周，例えば $C(1,1/2)$ では積分は $\\pi\\ii$ となる．これは留数定理を用いない計算例である．\\proofend",
       "source": {
         "path": "lectures/CX1/08.tex",
-        "blob_sha": "0971960eea85ad6ea68f098106ff42cf8b654d02",
+        "blob_sha": "3fdaf0b25f995cd93c146c6289c4dfd1a2b6cc60",
         "first_line": 34,
         "last_line": 39
       },
@@ -3103,7 +3101,7 @@
       "full_tex": "\\st{例題}{定数の復元} $f$ が $\\overline D(0,1)$ で連続かつ内部で正則，境界値が $f(\\ee^{\\ii t})=1+2\\ee^{\\ii t}+3\\ee^{2\\ii t}$ であるとする．多項式 $p(z)=1+2z+3z^2$ は同じ境界値をもつから，円周境界値の一意性により $f=p$．一方境界値 $\\ee^{-\\ii t}$ をもつそのような $f$ は存在しない．実際 $zf(z)-1$ は境界上0であるから内部でも0となるが，原点では $-1$ で矛盾する．",
       "source": {
         "path": "lectures/CX1/08.tex",
-        "blob_sha": "0971960eea85ad6ea68f098106ff42cf8b654d02",
+        "blob_sha": "3fdaf0b25f995cd93c146c6289c4dfd1a2b6cc60",
         "first_line": 40,
         "last_line": 40
       },
@@ -3127,7 +3125,7 @@
       "full_tex": "\\st{命題}{内部での評価} 閉円板 $\\overline D(a,r)$（$a\\in\\C,r>0$）上で連続，内部で正則な複素数値関数 $f$ が，境界で $|f(z)|\\le M$ を満たすとする．$|w-a|<r$ なら\n\\[\n |f(w)|\\le\\frac{Mr}{r-|w-a|}.\n\\]\n\\proofhead 積分公式に定理\\ref{ML}を適用する．分母の絶対値が $r-|w-a|$ 以上であることによる．最大値原理を用いるとより強い評価が得られるが，本科目ではこの評価だけを利用する．\\proofend",
       "source": {
         "path": "lectures/CX1/08.tex",
-        "blob_sha": "0971960eea85ad6ea68f098106ff42cf8b654d02",
+        "blob_sha": "3fdaf0b25f995cd93c146c6289c4dfd1a2b6cc60",
         "first_line": 41,
         "last_line": 45
       },
@@ -3153,7 +3151,7 @@
       "full_tex": "\\st{命題}{環状領域における二境界の積分公式}\\label{annularformula} $0<r<R$，$U=\\{z:r<|z-a|<R\\}$ とする．$f$ は閉環状領域 $r\\le|z-a|\\le R$ の近傍で正則とする．$w\\in U$ なら\n\\[\n f(w)=\\frac1{2\\pi\\ii}\\left(\\oint_{C(a,R)}\\frac{f(z)}{z-w}\\dd z\n -\\oint_{C(a,r)}\\frac{f(z)}{z-w}\\dd z\\right).\n\\]\n\\proofhead 差商を $g(z)=(f(z)-f(w))/(z-w)$ とし $w$ で $f'(w)$ を代入する．命題\\ref{exceptiontri}から局所原始関数をもつ．二つの円周は閉環状領域内で動径を連続的に変えるホモトピーによって結ばれるため，$g$ の両円周積分は等しい．従って表示された差は $f(w)$ と $1/(z-w)$ の円周積分差の積である．外円周の巻き数は1，内円周の巻き数は0なので結論が従う．この公式は次科目の Laurent 展開の出発点となる．\\proofend",
       "source": {
         "path": "lectures/CX1/08.tex",
-        "blob_sha": "0971960eea85ad6ea68f098106ff42cf8b654d02",
+        "blob_sha": "3fdaf0b25f995cd93c146c6289c4dfd1a2b6cc60",
         "first_line": 46,
         "last_line": 51
       },
@@ -3178,7 +3176,7 @@
       "full_tex": "\\st{例題}{内側の境界が必要な例} $a=0$，$f(z)=1/z$ とし $r<|w|<R$ とする．$1/(z(z-w))=(1/w)((z-w)^{-1}-z^{-1})$ だから，外円周での積分は0，内円周での積分は $-2\\pi\\ii/w$．二つの境界の差を $2\\pi\\ii$ で割ると $f(w)=1/w$ を得る．外側の円周だけでは関数値を復元できない．",
       "source": {
         "path": "lectures/CX1/08.tex",
-        "blob_sha": "0971960eea85ad6ea68f098106ff42cf8b654d02",
+        "blob_sha": "3fdaf0b25f995cd93c146c6289c4dfd1a2b6cc60",
         "first_line": 52,
         "last_line": 52
       },
@@ -3201,7 +3199,7 @@
       "full_tex": "\\st{問}{円周積分の計算} $\\oint_{C(0,3)}(\\sin z)/(z-1)\\dd z$ と $\\oint_{C(0,1/2)}(\\sin z)/(z-1)\\dd z$ を求めよ．",
       "source": {
         "path": "lectures/CX1/08.tex",
-        "blob_sha": "0971960eea85ad6ea68f098106ff42cf8b654d02",
+        "blob_sha": "3fdaf0b25f995cd93c146c6289c4dfd1a2b6cc60",
         "first_line": 53,
         "last_line": 53
       },
@@ -3225,7 +3223,7 @@
       "full_tex": "\\st{問}{平均値と係数} $\\int_0^{2\\pi}\\ee^{r\\cos t}\\cos(r\\sin t)\\dd t=2\\pi$ を平均値公式から導け．虚部の対応する積分も求めよ．",
       "source": {
         "path": "lectures/CX1/08.tex",
-        "blob_sha": "0971960eea85ad6ea68f098106ff42cf8b654d02",
+        "blob_sha": "3fdaf0b25f995cd93c146c6289c4dfd1a2b6cc60",
         "first_line": 54,
         "last_line": 54
       },
@@ -3249,7 +3247,7 @@
       "full_tex": "\\st{問}{境界値の制約} 閉単位円板上連続で内部で正則な $f$ に対し，境界上 $f(\\ee^{\\ii t})=\\cos t$ とすることが不可能であることを示せ．",
       "source": {
         "path": "lectures/CX1/08.tex",
-        "blob_sha": "0971960eea85ad6ea68f098106ff42cf8b654d02",
+        "blob_sha": "3fdaf0b25f995cd93c146c6289c4dfd1a2b6cc60",
         "first_line": 55,
         "last_line": 55
       },
@@ -3273,7 +3271,7 @@
       "full_tex": "\\st{問}{環状領域の境界値} 閉環状領域の近傍で正則な二つの関数が内外二つの境界上で一致するとする．命題\\ref{annularformula}を用いて環状領域内で一致することを示せ．",
       "source": {
         "path": "lectures/CX1/08.tex",
-        "blob_sha": "0971960eea85ad6ea68f098106ff42cf8b654d02",
+        "blob_sha": "3fdaf0b25f995cd93c146c6289c4dfd1a2b6cc60",
         "first_line": 56,
         "last_line": 56
       },
@@ -3298,7 +3296,7 @@
       "full_tex": "\\st{定理}{Taylor 展開}\\label{taylor} $a\\in\\C,r>0$ とし，複素数値関数 $f$ が $\\overline D(a,r)$ 上連続で $D(a,r)$ 上正則とする．$|w-a|<r$ に対し\n\\[\n f(w)=\\sum_{n=0}^\\infty c_n(w-a)^n,\\qquad\n c_n=\\frac1{2\\pi\\ii}\\oint_{C(a,r)}\\frac{f(z)}{(z-a)^{n+1}}\\dd z.\n\\]\n収束は任意の閉小円板 $\\overline D(a,\\rho)$ ($0<\\rho<r$) 上で絶対一様である．\n\\proofhead 第8回の積分公式に対し\n\\[\n \\frac1{z-w}=\\frac1{z-a}\\frac1{1-(w-a)/(z-a)}\n =\\sum_{n=0}^\\infty\\frac{(w-a)^n}{(z-a)^{n+1}}.\n\\]\n$|z-a|=r$，$|w-a|\\le\\rho<r$ において第 $n$ 項の絶対値は $\\rho^n/r^{n+1}$ 以下である．右辺は公比 $\\rho/r<1$ の等比級数なので $(z,w)$ について一様絶対収束する．$M=\\max_{|z-a|=r}|f(z)|$ とすれば積をとっても各項は $M\\rho^n/r^{n+1}$ 以下．定理\\ref{uniformint}によって円周積分と級数の和を交換できる．\n\\begin{align*}\n f(w)&=\\frac1{2\\pi\\ii}\\oint_{C(a,r)}\\sum_{n=0}^\\infty\n \\frac{f(z)(w-a)^n}{(z-a)^{n+1}}\\dd z\\\\\n &=\\sum_{n=0}^\\infty\\left(\\frac1{2\\pi\\ii}\\oint_{C(a,r)}\\frac{f(z)}{(z-a)^{n+1}}\\dd z\\right)(w-a)^n.\n\\end{align*}\nさらに ML 評価から $|c_n|\\le M/r^n$．従って $\\sum |c_n(w-a)^n|\\le M\\sum(\\rho/r)^n$ となり，収束の主張も得られる．\\proofend",
       "source": {
         "path": "lectures/CX1/09.tex",
-        "blob_sha": "fff3975833409e107f42136b54484ef5cd2e1816",
+        "blob_sha": "d6aa652e27d97f12550c1a4f237e13a69e5c893e",
         "first_line": 3,
         "last_line": 20
       },
@@ -3324,7 +3322,7 @@
       "full_tex": "\\st{定理}{正則性と解析性}\\label{analyticiff} 開集合 $U\\subset\\C$ 上の関数 $f:U\\to\\C$ が正則であることと，$U$ 上解析的であることは同値である．\n\\proofhead $f$ が正則なら各 $a\\in U$ について $\\overline D(a,r)\\subset U$ となる $r>0$ を選び定理\\ref{taylor}を適用する．逆は解析学 I（ANA1-T-10.4）の冪級数の項別複素微分による．\\proofend",
       "source": {
         "path": "lectures/CX1/09.tex",
-        "blob_sha": "fff3975833409e107f42136b54484ef5cd2e1816",
+        "blob_sha": "d6aa652e27d97f12550c1a4f237e13a69e5c893e",
         "first_line": 21,
         "last_line": 22
       },
@@ -3362,7 +3360,7 @@
       "full_tex": "\\st{系}{高階微分可能性}\\label{allhigher} 開集合 $U\\subset\\C$ 上の正則関数 $f:U\\to\\C$ は無限回複素微分可能であり，すべての高階導関数も正則である．Taylor 係数は\n\\[\n c_n=\\frac{f^{(n)}(a)}{n!}\n\\]\nに等しい．特に正則関数は実 $C^1$ 級である．\n\\proofhead 定理\\ref{analyticiff}と ANA1-T-10.4 より局所的にすべての階で項別微分できる．原点への平行移動によって係数の公式を得る．$f'$ は正則だから連続であり，ANA1-P-10.2 により実全微分 $Df(z)$ は $h\\mapsto f'(z)h$ で与えられる．その作用素ノルムでの連続性と微分積分学 II の $C^1$ 級判定から結論が従う．\\proofend",
       "source": {
         "path": "lectures/CX1/09.tex",
-        "blob_sha": "fff3975833409e107f42136b54484ef5cd2e1816",
+        "blob_sha": "d6aa652e27d97f12550c1a4f237e13a69e5c893e",
         "first_line": 23,
         "last_line": 28
       },
@@ -3400,7 +3398,7 @@
       "full_tex": "\\st{系}{展開半径の下界} 開集合 $U\\subset\\C$ 上の $f\\in\\Hol(U)$，$a\\in U$ とする．$R=\\dist(a,\\C\\setminus U)$ とおき $U=\\C$ のときは $R=\\infty$ とする．Taylor 展開は $|z-a|<R$ で成立し，収束半径は少なくとも $R$ である．\n\\proofhead $0<r<R$ について定理\\ref{taylor}を適用する．係数は系\\ref{allhigher}により $r$ に依存しない．任意の $z$ で $|z-a|<R$ なら $|z-a|<r<R$ なる $r$ を選べばよい．$R=\\infty$ の場合も任意の有限の $r$ をとれる．\\proofend",
       "source": {
         "path": "lectures/CX1/09.tex",
-        "blob_sha": "fff3975833409e107f42136b54484ef5cd2e1816",
+        "blob_sha": "d6aa652e27d97f12550c1a4f237e13a69e5c893e",
         "first_line": 29,
         "last_line": 30
       },
@@ -3427,7 +3425,7 @@
       "full_tex": "\\st{例題}{正則な冪級数展開の一意性} $f(z)=(1-z)^{-1}$ の $a\\ne1$ における展開は\n\\[\n f(z)=\\sum_{n=0}^\\infty\\frac{(z-a)^n}{(1-a)^{n+1}}\\quad(|z-a|<|1-a|).\n\\]\n実際，幾何級数から得られ，収束半径は $|1-a|$ である．$f$ の定義域を小さい円板に制限しても冪級数の収束半径は変わらない．従って前系の半径の下界が必ず等号になるわけではない．",
       "source": {
         "path": "lectures/CX1/09.tex",
-        "blob_sha": "fff3975833409e107f42136b54484ef5cd2e1816",
+        "blob_sha": "d6aa652e27d97f12550c1a4f237e13a69e5c893e",
         "first_line": 31,
         "last_line": 35
       },
@@ -3451,7 +3449,7 @@
       "full_tex": "\\st{例題}{三角関数の Taylor 展開} $f(z)=\\sin z$ は整関数である．解析学 I の導関数の公式により\n\\[\n \\sin(a+h)=\\sin a\\sum_{k\\ge0}\\frac{(-1)^kh^{2k}}{(2k)!}\n +\\cos a\\sum_{k\\ge0}\\frac{(-1)^kh^{2k+1}}{(2k+1)!}.\n\\]\n全複素平面で成立し，加法公式を Taylor 展開の一意性によって再確認できる．",
       "source": {
         "path": "lectures/CX1/09.tex",
-        "blob_sha": "fff3975833409e107f42136b54484ef5cd2e1816",
+        "blob_sha": "d6aa652e27d97f12550c1a4f237e13a69e5c893e",
         "first_line": 36,
         "last_line": 41
       },
@@ -3475,7 +3473,7 @@
       "full_tex": "\\st{例題}{実変数の滑らかさとの相違} 解析学 I 第8回の実関数 $u(x)=\\ee^{-1/x^2}$ ($x\\ne0$)，$u(0)=0$ は $C^\\infty$ 級で全導関数が0において零となる．仮に原点近傍で正則な $f$ が実軸上 $u$ に一致すれば，系\\ref{allhigher}の Taylor 展開を実軸に制限したとき全係数が0となる．実際 $f$ の高階複素導関数は実軸に沿った微分と一致する．従って $f$ は原点近傍で0となり，$u(x)>0$ ($x\\ne0$) と矛盾する．",
       "source": {
         "path": "lectures/CX1/09.tex",
-        "blob_sha": "fff3975833409e107f42136b54484ef5cd2e1816",
+        "blob_sha": "d6aa652e27d97f12550c1a4f237e13a69e5c893e",
         "first_line": 42,
         "last_line": 42
       },
@@ -3497,11 +3495,11 @@
       "title": "Taylor 展開の打切り誤差",
       "status": "revision_2_draft_pending_independent_semantic_review",
       "statement_tex": "\\label{tail} 定理\\ref{taylor}の仮定で $|w-a|\\le\\rho<r$ なら\n\\[\n \\left|f(w)-\\sum_{n=0}^Nc_n(w-a)^n\\right|\n \\le M\\frac{(\\rho/r)^{N+1}}{1-\\rho/r},\\qquad M=\\max_{|z-a|=r}|f(z)| .\n\\]\n",
-      "proof_or_solution_tex": "$|c_n|\\le M/r^n$ を尾部に適用し等比級数を評価する．\\proofend",
-      "full_tex": "\\st{命題}{Taylor 展開の打切り誤差}\\label{tail} 定理\\ref{taylor}の仮定で $|w-a|\\le\\rho<r$ なら\n\\[\n \\left|f(w)-\\sum_{n=0}^Nc_n(w-a)^n\\right|\n \\le M\\frac{(\\rho/r)^{N+1}}{1-\\rho/r},\\qquad M=\\max_{|z-a|=r}|f(z)| .\n\\]\n\\proofhead $|c_n|\\le M/r^n$ を尾部に適用し等比級数を評価する．\\proofend",
+      "proof_or_solution_tex": "非負整数 $N$ を任意に取り，$q=\\rho/r$ とおくと $0\\le q<1$．$|c_n|\\le M/r^n$ より尾部の絶対値は $\\sum_{n=N+1}^{\\infty}|c_n||w-a|^n\\le M\\sum_{n=N+1}^{\\infty}q^n=Mq^{N+1}/(1-q)$ 以下となる．\\proofend",
+      "full_tex": "\\st{命題}{Taylor 展開の打切り誤差}\\label{tail} 定理\\ref{taylor}の仮定で $|w-a|\\le\\rho<r$ なら\n\\[\n \\left|f(w)-\\sum_{n=0}^Nc_n(w-a)^n\\right|\n \\le M\\frac{(\\rho/r)^{N+1}}{1-\\rho/r},\\qquad M=\\max_{|z-a|=r}|f(z)| .\n\\]\n\\proofhead 非負整数 $N$ を任意に取り，$q=\\rho/r$ とおくと $0\\le q<1$．$|c_n|\\le M/r^n$ より尾部の絶対値は $\\sum_{n=N+1}^{\\infty}|c_n||w-a|^n\\le M\\sum_{n=N+1}^{\\infty}q^n=Mq^{N+1}/(1-q)$ 以下となる．\\proofend",
       "source": {
         "path": "lectures/CX1/09.tex",
-        "blob_sha": "fff3975833409e107f42136b54484ef5cd2e1816",
+        "blob_sha": "d6aa652e27d97f12550c1a4f237e13a69e5c893e",
         "first_line": 43,
         "last_line": 48
       },
@@ -3527,7 +3525,7 @@
       "full_tex": "\\st{例題}{近似次数の選択} $|z|\\le1$ で $f(z)=\\ee^z$ の Taylor 近似を行う．$r=2$ とすれば $M=\\ee^2$ なので誤差は $\\ee^2 2^{-N}$ 以下．例えば誤差を $10^{-3}$ 未満とするには $N=13$ で十分である（これは最小次数を主張するものではない）．具体的な係数が未知でも境界上の評価から打切り誤差を制御できる．",
       "source": {
         "path": "lectures/CX1/09.tex",
-        "blob_sha": "fff3975833409e107f42136b54484ef5cd2e1816",
+        "blob_sha": "d6aa652e27d97f12550c1a4f237e13a69e5c893e",
         "first_line": 49,
         "last_line": 49
       },
@@ -3546,12 +3544,12 @@
       "environment": "st",
       "title": "境界値と Fourier 係数",
       "status": "revision_2_draft_pending_independent_semantic_review",
-      "statement_tex": "$a\\in\\C,r>0$ とし，複素数値関数 $f$ が $\\overline D(a,r)$ 上連続，内部で正則とする．$n\\in\\Z$ に対して\n\\[\n b_n=\\frac1{2\\pi}\\int_0^{2\\pi} f(a+r\\ee^{\\ii t})\\ee^{-n\\ii t}\\dd t\n\\]\nとおく．$n\\ge0$ なら $b_n=r^nf^{(n)}(a)/n!$，$n<0$ なら $b_n=0$．\n",
+      "statement_tex": "$a\\in\\C,r>0$ とし，複素数値関数 $f$ が $\\overline D(a,r)$ 上連続，内部で正則とする．任意の $n\\in\\Z$ に対して\n\\[\n b_n=\\frac1{2\\pi}\\int_0^{2\\pi} f(a+r\\ee^{\\ii t})\\ee^{-n\\ii t}\\dd t\n\\]\nとおく．$n\\ge0$ なら $b_n=r^nf^{(n)}(a)/n!$，$n<0$ なら $b_n=0$．\n",
       "proof_or_solution_tex": "$n\\ge0$ では定理\\ref{taylor}の係数積分を円周パラメータで書き直す．$n=-m$ ($m\\ge1$) なら，$\\rho<r$ に対して Taylor 級数は半径 $\\rho$ の円周上で一様収束し，$\\ee^{m\\ii t}$ を掛けて項別積分すると各項の周波数は $k+m>0$ なので全て0となる．$\\rho\\uparrow r$ で連続性とコンパクト性による一様収束を用いれば $b_{-m}=0$．\\proofend",
-      "full_tex": "\\st{命題}{境界値と Fourier 係数} $a\\in\\C,r>0$ とし，複素数値関数 $f$ が $\\overline D(a,r)$ 上連続，内部で正則とする．$n\\in\\Z$ に対して\n\\[\n b_n=\\frac1{2\\pi}\\int_0^{2\\pi} f(a+r\\ee^{\\ii t})\\ee^{-n\\ii t}\\dd t\n\\]\nとおく．$n\\ge0$ なら $b_n=r^nf^{(n)}(a)/n!$，$n<0$ なら $b_n=0$．\n\\proofhead $n\\ge0$ では定理\\ref{taylor}の係数積分を円周パラメータで書き直す．$n=-m$ ($m\\ge1$) なら，$\\rho<r$ に対して Taylor 級数は半径 $\\rho$ の円周上で一様収束し，$\\ee^{m\\ii t}$ を掛けて項別積分すると各項の周波数は $k+m>0$ なので全て0となる．$\\rho\\uparrow r$ で連続性とコンパクト性による一様収束を用いれば $b_{-m}=0$．\\proofend",
+      "full_tex": "\\st{命題}{境界値と Fourier 係数} $a\\in\\C,r>0$ とし，複素数値関数 $f$ が $\\overline D(a,r)$ 上連続，内部で正則とする．任意の $n\\in\\Z$ に対して\n\\[\n b_n=\\frac1{2\\pi}\\int_0^{2\\pi} f(a+r\\ee^{\\ii t})\\ee^{-n\\ii t}\\dd t\n\\]\nとおく．$n\\ge0$ なら $b_n=r^nf^{(n)}(a)/n!$，$n<0$ なら $b_n=0$．\n\\proofhead $n\\ge0$ では定理\\ref{taylor}の係数積分を円周パラメータで書き直す．$n=-m$ ($m\\ge1$) なら，$\\rho<r$ に対して Taylor 級数は半径 $\\rho$ の円周上で一様収束し，$\\ee^{m\\ii t}$ を掛けて項別積分すると各項の周波数は $k+m>0$ なので全て0となる．$\\rho\\uparrow r$ で連続性とコンパクト性による一様収束を用いれば $b_{-m}=0$．\\proofend",
       "source": {
         "path": "lectures/CX1/09.tex",
-        "blob_sha": "fff3975833409e107f42136b54484ef5cd2e1816",
+        "blob_sha": "d6aa652e27d97f12550c1a4f237e13a69e5c893e",
         "first_line": 50,
         "last_line": 55
       },
@@ -3577,7 +3575,7 @@
       "full_tex": "\\st{例題}{境界値からの微分の復元} 解析学 I 第12回の Fourier 係数と前命題を比較する．閉単位円板で連続かつ内部正則な関数について，境界関数 $h(t)=f(\\ee^{\\ii t})$ の負の周波数係数は消え，非負の周波数係数が Taylor 係数そのものである．例えば $h(t)=2+3\\ee^{\\ii t}+\\ee^{3\\ii t}$ なら $f'(0)=3$，$f''(0)=0$，$f'''(0)=6$．また $h$ が実数値であるなら $b_{-n}=\\overline{b_n}$ であるため $n\\ne0$ の係数はすべて0．Taylor 展開によって $f$ は定数となる．この結論には Fourier 級数の点ごとの収束定理を必要としない．",
       "source": {
         "path": "lectures/CX1/09.tex",
-        "blob_sha": "fff3975833409e107f42136b54484ef5cd2e1816",
+        "blob_sha": "d6aa652e27d97f12550c1a4f237e13a69e5c893e",
         "first_line": 56,
         "last_line": 56
       },
@@ -3601,7 +3599,7 @@
       "full_tex": "\\st{命題}{Taylor 級数の収束半径と円板への延長} $a\\in\\C,r>0$ とし，複素数値関数 $f$ は $D(a,r)$ 上正則とする．$a$ における Taylor 級数の収束半径を $R_*$ とすると $R_*\\ge r$ である．また $R_*$ は，$f$ が正則関数として中心を同じくする円板へ延長できる半径の上限に等しい（上限が無限大の場合を含む）．\n\\proofhead $f$ の Taylor 展開の半径の下界を用いれば $R_*\\ge r$．任意の $r\\le s<R_*$ に対し Taylor 級数自身が $D(a,s)$ 上の正則延長を与える．逆に $D(a,s)$ への正則延長 $g$ があれば $a$ の近傍で $g=f$ であるから全 Taylor 係数が一致する．$g$ の Taylor 展開の半径の下界は $s$ なので $s\\le R_*$．従って上限は $R_*$ である．境界の特定の点を越えて延長できることと，中心を固定した円板全体へ延長できることは異なる．\\proofend",
       "source": {
         "path": "lectures/CX1/09.tex",
-        "blob_sha": "fff3975833409e107f42136b54484ef5cd2e1816",
+        "blob_sha": "d6aa652e27d97f12550c1a4f237e13a69e5c893e",
         "first_line": 57,
         "last_line": 58
       },
@@ -3624,7 +3622,7 @@
       "full_tex": "\\st{例題}{半径を決定する障害} $f(z)=(1+z^2)^{-1}$ の原点での Taylor 展開は $\\sum_{n\\ge0}(-1)^n z^{2n}$ である．収束半径は1．これは $z=\\pm\\ii$ で分母が0となり，例えば $z=t\\ii$ ($0<t<1$) で $f(z)=(1-t^2)^{-1}\\to\\infty$ となるので，連続な延長すら不可能な点が距離1にあることと整合する．一方実軸上では任意の実数の近傍に正則な延長が存在する．",
       "source": {
         "path": "lectures/CX1/09.tex",
-        "blob_sha": "fff3975833409e107f42136b54484ef5cd2e1816",
+        "blob_sha": "d6aa652e27d97f12550c1a4f237e13a69e5c893e",
         "first_line": 59,
         "last_line": 59
       },
@@ -3647,7 +3645,7 @@
       "full_tex": "\\st{命題}{Taylor 係数の二乗和} $f(z)=\\sum_{n\\ge0}c_n(z-a)^n$ が $D(a,R)$ 上正則とし $0<r<R$ とする．\n\\[\n \\frac1{2\\pi}\\int_0^{2\\pi}|f(a+r\\ee^{\\ii t})|^2\\dd t\n =\\sum_{n=0}^\\infty |c_n|^2r^{2n}.\n\\]\n\\proofhead 部分和 $p_N=\\sum_{n=0}^N c_n r^n\\ee^{n\\ii t}$ について $|p_N|^2$ を展開すると，$n\\ne m$ の項は $\\ee^{(n-m)\\ii t}$ の積分によって消える．従って平均は $\\sum_{n=0}^N|c_n|^2r^{2n}$ となる．$p_N\\to f(a+r\\ee^{\\ii t})$ は一様であり $p_N$ は一様有界なので $|p_N|^2$ も一様収束する．極限をとって公式を得る．一般の Fourier 級数の完全性を仮定していない．\\proofend",
       "source": {
         "path": "lectures/CX1/09.tex",
-        "blob_sha": "fff3975833409e107f42136b54484ef5cd2e1816",
+        "blob_sha": "d6aa652e27d97f12550c1a4f237e13a69e5c893e",
         "first_line": 60,
         "last_line": 65
       },
@@ -3670,7 +3668,7 @@
       "full_tex": "\\st{問}{複素微分と正則性} $f$ が領域上で正則なら $\\Ree f,\\Imm f$ は実 $C^\\infty$ 級であることを示せ．",
       "source": {
         "path": "lectures/CX1/09.tex",
-        "blob_sha": "fff3975833409e107f42136b54484ef5cd2e1816",
+        "blob_sha": "d6aa652e27d97f12550c1a4f237e13a69e5c893e",
         "first_line": 66,
         "last_line": 66
       },
@@ -3694,7 +3692,7 @@
       "full_tex": "\\st{問}{Taylor 係数と円周半径} 同じ中心 $a$ をもつ半径 $r_1,r_2>0$ の閉円板がともに $U$ に含まれ，$f\\in\\Hol(U)$ であるとき，係数積分が一致することを Taylor 係数の一意性とホモトピー不変性の二通りで証明せよ．",
       "source": {
         "path": "lectures/CX1/09.tex",
-        "blob_sha": "fff3975833409e107f42136b54484ef5cd2e1816",
+        "blob_sha": "d6aa652e27d97f12550c1a4f237e13a69e5c893e",
         "first_line": 67,
         "last_line": 67
       },
@@ -3718,7 +3716,7 @@
       "full_tex": "\\st{問}{指数型の近似} $f$ が $|z|\\le3$ の近傍で正則，$|f(z)|\\le2$ ($|z|=3$) とする．$|z|\\le1$ における Taylor 多項式の打切り誤差を評価せよ．",
       "source": {
         "path": "lectures/CX1/09.tex",
-        "blob_sha": "fff3975833409e107f42136b54484ef5cd2e1816",
+        "blob_sha": "d6aa652e27d97f12550c1a4f237e13a69e5c893e",
         "first_line": 68,
         "last_line": 68
       },
@@ -3742,7 +3740,7 @@
       "full_tex": "\\st{定理}{高階微分の積分表示}\\label{higherformula} $a\\in\\C,r>0$ とし，複素数値関数 $f$ は $\\overline D(a,r)$ 上連続で $D(a,r)$ 上正則，$|w-a|<r$ とする．$n\\ge0$ に対して\n\\[\n f^{(n)}(w)=\\frac{n!}{2\\pi\\ii}\\oint_{C(a,r)}\\frac{f(z)}{(z-w)^{n+1}}\\dd z .\n\\]\n\\proofhead $w=a$ の場合は定理\\ref{taylor}と系\\ref{allhigher}による．一般の $w$ について $d=r-|w-a|>0$ とし $|h|<d/2$ とする．$\\zeta\\in C(a,r)$ なら $|\\zeta-w|\\ge d$ なので\n\\[\n \\frac1{\\zeta-w-h}=\\sum_{n=0}^\\infty\\frac{h^n}{(\\zeta-w)^{n+1}}\n\\]\nは円周上で一様絶対収束する．$w+h$ に積分公式を適用して項別積分すれば，$w$ を中心とする Taylor 展開の係数が $\\frac1{2\\pi\\ii}\\oint f(z)/(z-w)^{n+1}\\dd z$ となる．系\\ref{allhigher}の係数公式から結論を得る．\\proofend",
       "source": {
         "path": "lectures/CX1/10.tex",
-        "blob_sha": "5ed15f314a54f878b1434c05bd0b204c31e644e9",
+        "blob_sha": "b66be49ae37d0cd3701e21625ac120e1d8ec12f4",
         "first_line": 2,
         "last_line": 10
       },
@@ -3779,7 +3777,7 @@
       "full_tex": "\\st{定理}{Cauchy の評価}\\label{cauchyestimate} $a\\in\\C,r>0$ とし，複素数値関数 $f$ が $\\overline D(a,r)$ 上連続で内部正則，$|f(z)|\\le M$ ($|z-a|=r$) なら\n\\[\n |f^{(n)}(a)|\\le\\frac{n! M}{r^n}\\qquad(n\\ge0).\n\\]\n\\proofhead 定理\\ref{higherformula}の $w=a$ に定理\\ref{ML}を適用する．円周の長さは $2\\pi r$，核の絶対値は $r^{-n-1}$ なので積分の絶対値は $2\\pi rMr^{-n-1}$ 以下である．\\proofend",
       "source": {
         "path": "lectures/CX1/10.tex",
-        "blob_sha": "5ed15f314a54f878b1434c05bd0b204c31e644e9",
+        "blob_sha": "b66be49ae37d0cd3701e21625ac120e1d8ec12f4",
         "first_line": 11,
         "last_line": 15
       },
@@ -3815,7 +3813,7 @@
       "full_tex": "\\st{系}{開円板上の有界性からの評価} $a\\in\\C,R>0$ とし，$f\\in\\Hol(D(a,R))$，$|f(z)|\\le M$ ($|z-a|<R<\\infty$) とする．任意の $n\\ge0$ で $|f^{(n)}(a)|\\le n!M/R^n$．\n\\proofhead 任意の $0<r<R$ について定理\\ref{cauchyestimate}を適用し $r\\uparrow R$ とする．境界までの連続延長は必要ない．\\proofend",
       "source": {
         "path": "lectures/CX1/10.tex",
-        "blob_sha": "5ed15f314a54f878b1434c05bd0b204c31e644e9",
+        "blob_sha": "b66be49ae37d0cd3701e21625ac120e1d8ec12f4",
         "first_line": 16,
         "last_line": 17
       },
@@ -3841,7 +3839,7 @@
       "full_tex": "\\st{補題}{コンパクト集合の一様近傍}\\label{compactthick} 非空コンパクト集合 $K\\subset U$（$U$ は開集合）に対し，ある $r>0$ が存在して\n\\[\n K_r=\\{z\\in\\C:\\dist(z,K)\\le r\\}\\subset U\n\\]\nとなる．さらに $K_r$ はコンパクトである．\n\\proofhead 各 $x\\in K$ に対して $D(x,2r_x)\\subset U$ となる $r_x>0$ を選ぶ．$D(x,r_x)$ の有限部分被覆をとり $r=\\frac12\\min_j r_{x_j}$ とする．距離の最小値は $K$ のコンパクト性によって達成される．$z\\in K_r$ なら $|z-x|\\le r$ なる $x\\in K$ をとれ，ある $j$ で $|x-x_j|<r_{x_j}$．従って $|z-x_j|<2r_{x_j}$ である．距離関数は三角不等式から1-Lipschitzであるので $K_r$ は閉，$K$ の有界性から有界である．Heine--Borel の定理（位相空間論 第13回）でコンパクト性を得る．\\proofend",
       "source": {
         "path": "lectures/CX1/10.tex",
-        "blob_sha": "5ed15f314a54f878b1434c05bd0b204c31e644e9",
+        "blob_sha": "b66be49ae37d0cd3701e21625ac120e1d8ec12f4",
         "first_line": 18,
         "last_line": 23
       },
@@ -3865,7 +3863,7 @@
       "full_tex": "\\st{系}{コンパクト集合上の導関数評価}\\label{compactestimate} $K,K_r$ を補題\\ref{compactthick}のように選ぶと任意の $f\\in\\Hol(U)$ と $n\\ge0$ に対し\n\\[\n \\max_{z\\in K}|f^{(n)}(z)|\\le \\frac{n!}{r^n}\\max_{w\\in K_r}|f(w)|.\n\\]\n\\proofhead 任意の $z\\in K$ の周りの半径 $r$ の閉円板が $K_r\\subset U$ に含まれるので，定理\\ref{cauchyestimate}を適用する．\\proofend",
       "source": {
         "path": "lectures/CX1/10.tex",
-        "blob_sha": "5ed15f314a54f878b1434c05bd0b204c31e644e9",
+        "blob_sha": "b66be49ae37d0cd3701e21625ac120e1d8ec12f4",
         "first_line": 24,
         "last_line": 28
       },
@@ -3892,7 +3890,7 @@
       "full_tex": "\\st{例題}{高階微分公式による積分計算} $\\oint_{C(0,2)}\\ee^z/(z-1)^4\\dd z$ を求めよ．\n\\solutionhead $n=3$，$w=1$ として定理\\ref{higherformula}を適用する．$\\ee^z$ の第3導関数は $\\ee^z$ なので積分は $2\\pi\\ii\\ee/3!=\\pi\\ii\\ee/3$ である．\\proofend",
       "source": {
         "path": "lectures/CX1/10.tex",
-        "blob_sha": "5ed15f314a54f878b1434c05bd0b204c31e644e9",
+        "blob_sha": "b66be49ae37d0cd3701e21625ac120e1d8ec12f4",
         "first_line": 29,
         "last_line": 30
       },
@@ -3918,7 +3916,7 @@
       "full_tex": "\\st{例題}{正弦の積分} $\\oint_{C(0,r)}\\sin z/z^4\\dd z$ ($r>0$) は $\\sin^{(3)}(0)=-1$ により $-\\pi\\ii/3$．一方 $\\oint\\sin z/z^3\\dd z=0$ である．このように局所的な導関数の値が円周積分を決定する．",
       "source": {
         "path": "lectures/CX1/10.tex",
-        "blob_sha": "5ed15f314a54f878b1434c05bd0b204c31e644e9",
+        "blob_sha": "b66be49ae37d0cd3701e21625ac120e1d8ec12f4",
         "first_line": 31,
         "last_line": 31
       },
@@ -3942,7 +3940,7 @@
       "full_tex": "\\st{例題}{微分作用素の有界性} $0<\\rho<R$ に対し $f\\in\\Hol(D(0,R))$ とする．$r=(R+\\rho)/2$ とおけば\n\\[\n \\max_{|z|\\le\\rho}|f'(z)|\\le\\frac{2}{R-\\rho}\\max_{|w|\\le r}|f(w)|.\n\\]\n各 $z$ の周りに半径 $r-\\rho$ の円をとって Cauchy 評価を適用した．解析学 I で扱った一般の連続微分可能関数空間では微分作用素は一様ノルムについて有界でないが，正則関数では領域を縮めることで一様な評価が得られる．",
       "source": {
         "path": "lectures/CX1/10.tex",
-        "blob_sha": "5ed15f314a54f878b1434c05bd0b204c31e644e9",
+        "blob_sha": "b66be49ae37d0cd3701e21625ac120e1d8ec12f4",
         "first_line": 32,
         "last_line": 36
       },
@@ -3966,7 +3964,7 @@
       "full_tex": "\\st{例題}{高階導関数の消失} $m\\ge1$，$f\\in\\Hol(D(a,R))$，$f^{(m)}(z)=0$ が全点で成立するとする．$a$ での Taylor 係数は $n\\ge m$ で0となる（零関数をさらに微分する）．従って $f$ はその円板上で次数 $m-1$ 以下の多項式である．",
       "source": {
         "path": "lectures/CX1/10.tex",
-        "blob_sha": "5ed15f314a54f878b1434c05bd0b204c31e644e9",
+        "blob_sha": "b66be49ae37d0cd3701e21625ac120e1d8ec12f4",
         "first_line": 37,
         "last_line": 37
       },
@@ -3985,12 +3983,12 @@
       "environment": "st",
       "title": "Cauchy 評価による Taylor 多項式の安定性",
       "status": "revision_2_draft_pending_independent_semantic_review",
-      "statement_tex": "$f,g$ が $\\overline D(a,r)$ の近傍で正則で，$\\max_{|z-a|=r}|f(z)-g(z)|\\le\\varepsilon$ とする．Taylor 多項式を $P_N(f),P_N(g)$ とすると，$0\\le\\rho<r$ に対し\n\\[\n \\max_{|z-a|\\le\\rho}|P_N(f)(z)-P_N(g)(z)|\n \\le\\varepsilon\\frac{1-(\\rho/r)^{N+1}}{1-\\rho/r}.\n\\]\n",
-      "proof_or_solution_tex": "差の Taylor 係数について $|f^{(n)}(a)-g^{(n)}(a)|/n!\\le\\varepsilon/r^n$ を定理\\ref{cauchyestimate}から得る．有限和の三角不等式と等比和の公式を使う．特に $N$ によらない上界 $\\varepsilon/(1-\\rho/r)$ を得る．\\proofend",
-      "full_tex": "\\st{命題}{Cauchy 評価による Taylor 多項式の安定性} $f,g$ が $\\overline D(a,r)$ の近傍で正則で，$\\max_{|z-a|=r}|f(z)-g(z)|\\le\\varepsilon$ とする．Taylor 多項式を $P_N(f),P_N(g)$ とすると，$0\\le\\rho<r$ に対し\n\\[\n \\max_{|z-a|\\le\\rho}|P_N(f)(z)-P_N(g)(z)|\n \\le\\varepsilon\\frac{1-(\\rho/r)^{N+1}}{1-\\rho/r}.\n\\]\n\\proofhead 差の Taylor 係数について $|f^{(n)}(a)-g^{(n)}(a)|/n!\\le\\varepsilon/r^n$ を定理\\ref{cauchyestimate}から得る．有限和の三角不等式と等比和の公式を使う．特に $N$ によらない上界 $\\varepsilon/(1-\\rho/r)$ を得る．\\proofend",
+      "statement_tex": "中心 $a\\in\\C$，半径 $r>0$，誤差の上界 $\\varepsilon\\ge0$ を固定する．複素数値関数 $f,g$ が $\\overline D(a,r)$ の近傍で正則で，$\\max_{|z-a|=r}|f(z)-g(z)|\\le\\varepsilon$ とする．任意の非負整数 $N$ について $a$ を中心とする $N$ 次までの Taylor 多項式を $P_N(f),P_N(g)$ とすると，$0\\le\\rho<r$ に対し\n\\[\n \\max_{|z-a|\\le\\rho}|P_N(f)(z)-P_N(g)(z)|\n \\le\\varepsilon\\frac{1-(\\rho/r)^{N+1}}{1-\\rho/r}.\n\\]\n",
+      "proof_or_solution_tex": "差の Taylor 係数について $|f^{(n)}(a)-g^{(n)}(a)|/n!\\le\\varepsilon/r^n$ を定理\\ref{cauchyestimate}から得る．各 $|z-a|\\le\\rho$ に対して第 $n$ 項の絶対値は $\\varepsilon(\\rho/r)^n$ 以下なので，和の絶対値は $\\varepsilon\\sum_{n=0}^N(\\rho/r)^n$ 以下である．$0\\le\\rho/r<1$ より等比和の公式が使える．特に $N$ によらない上界 $\\varepsilon/(1-\\rho/r)$ を得る．\\proofend",
+      "full_tex": "\\st{命題}{Cauchy 評価による Taylor 多項式の安定性} 中心 $a\\in\\C$，半径 $r>0$，誤差の上界 $\\varepsilon\\ge0$ を固定する．複素数値関数 $f,g$ が $\\overline D(a,r)$ の近傍で正則で，$\\max_{|z-a|=r}|f(z)-g(z)|\\le\\varepsilon$ とする．任意の非負整数 $N$ について $a$ を中心とする $N$ 次までの Taylor 多項式を $P_N(f),P_N(g)$ とすると，$0\\le\\rho<r$ に対し\n\\[\n \\max_{|z-a|\\le\\rho}|P_N(f)(z)-P_N(g)(z)|\n \\le\\varepsilon\\frac{1-(\\rho/r)^{N+1}}{1-\\rho/r}.\n\\]\n\\proofhead 差の Taylor 係数について $|f^{(n)}(a)-g^{(n)}(a)|/n!\\le\\varepsilon/r^n$ を定理\\ref{cauchyestimate}から得る．各 $|z-a|\\le\\rho$ に対して第 $n$ 項の絶対値は $\\varepsilon(\\rho/r)^n$ 以下なので，和の絶対値は $\\varepsilon\\sum_{n=0}^N(\\rho/r)^n$ 以下である．$0\\le\\rho/r<1$ より等比和の公式が使える．特に $N$ によらない上界 $\\varepsilon/(1-\\rho/r)$ を得る．\\proofend",
       "source": {
         "path": "lectures/CX1/10.tex",
-        "blob_sha": "5ed15f314a54f878b1434c05bd0b204c31e644e9",
+        "blob_sha": "b66be49ae37d0cd3701e21625ac120e1d8ec12f4",
         "first_line": 38,
         "last_line": 43
       },
@@ -4016,7 +4014,7 @@
       "full_tex": "\\st{例題}{導関数と関数値の誤差の関係} $f,g$ が $D(0,2)$ で正則で，$\\sup_{|z|<2}|f(z)-g(z)|\\le10^{-6}$ とする．$|a|\\le1$ では半径 $r<1$ の閉円板が $D(0,2)$ に含まれるから\n\\[\n |f^{(k)}(a)-g^{(k)}(a)|\\le k!10^{-6}/r^k.\n\\]\n$r\\uparrow1$ として $k!10^{-6}$ を得る．関数値の近似精度だけで導関数の近似精度を保証できる一方，高階になると階乗が現れる．半径を縮めることが不可欠であり，例えば単位円板で $f_n(z)=z^n/n$ は一様に0へ収束するが $f_n'(z)=z^{n-1}$ の円板全体の上限は1である．",
       "source": {
         "path": "lectures/CX1/10.tex",
-        "blob_sha": "5ed15f314a54f878b1434c05bd0b204c31e644e9",
+        "blob_sha": "b66be49ae37d0cd3701e21625ac120e1d8ec12f4",
         "first_line": 44,
         "last_line": 48
       },
@@ -4040,7 +4038,7 @@
       "full_tex": "\\st{命題}{Taylor 係数と二乗平均による評価} $a\\in\\C,r>0$ とし，複素数値関数 $f$ は閉円板 $\\overline D(a,r)$ 上連続で内部正則とする．$c_n=f^{(n)}(a)/n!$ とおくと\n\\[\n \\sum_{n=0}^\\infty |c_n|^2r^{2n}\n =\\frac1{2\\pi}\\int_0^{2\\pi}|f(a+r\\ee^{\\ii t})|^2\\dd t.\n\\]\n\\proofhead 第9回の公式を $0<\\rho<r$ に適用する．右辺の積分は $\\rho\\uparrow r$ で一様連続性によって境界での積分に収束する．左辺は非負項の和であり，その極限は $\\sum |c_n|^2r^{2n}$ である．実際各有限部分和はその極限以下であり，逆に $\\rho<r$ での和は境界の項の和以下である．二つの不等式から等号を得る．\\proofend",
       "source": {
         "path": "lectures/CX1/10.tex",
-        "blob_sha": "5ed15f314a54f878b1434c05bd0b204c31e644e9",
+        "blob_sha": "b66be49ae37d0cd3701e21625ac120e1d8ec12f4",
         "first_line": 49,
         "last_line": 54
       },
@@ -4063,7 +4061,7 @@
       "full_tex": "\\st{例題}{複数の導関数を同時に制約する評価} $f$ は閉単位円板上連続で内部正則，$|f|\\le1$ が単位円周上で成立する場合，前命題から $\\sum_{n\\ge0}|f^{(n)}(0)/n!|^2\\le1$．特に\n\\[\n |f'(0)|^2+\\frac{|f''(0)|^2}{4}\\le1-|f(0)|^2.\n\\]\nCauchy の評価を各階に別々に適用するだけでは，この同時制約は得られない．例えば $f(0)=f'(0)=1/\\sqrt2$ なら第2階以上の導関数は全て0となる．その場合 $f(z)=(1+z)/\\sqrt2$ となるが境界値の仮定に反するので，この二つの値を同時にはとれない．",
       "source": {
         "path": "lectures/CX1/10.tex",
-        "blob_sha": "5ed15f314a54f878b1434c05bd0b204c31e644e9",
+        "blob_sha": "b66be49ae37d0cd3701e21625ac120e1d8ec12f4",
         "first_line": 55,
         "last_line": 59
       },
@@ -4086,7 +4084,7 @@
       "full_tex": "\\st{問}{係数と境界値} $f$ が単位円板の近傍で正則で，$|f(z)|\\le1$ ($|z|=1$) とする．$|f^{(n)}(0)|\\le n!$ を示し，各 $n$ で等号を実現する関数を挙げよ．",
       "source": {
         "path": "lectures/CX1/10.tex",
-        "blob_sha": "5ed15f314a54f878b1434c05bd0b204c31e644e9",
+        "blob_sha": "b66be49ae37d0cd3701e21625ac120e1d8ec12f4",
         "first_line": 60,
         "last_line": 60
       },
@@ -4110,7 +4108,7 @@
       "full_tex": "\\st{問}{積分表示} $\\oint_{C(0,2)}\\cos z/(z-1)^3\\dd z$ を求めよ．",
       "source": {
         "path": "lectures/CX1/10.tex",
-        "blob_sha": "5ed15f314a54f878b1434c05bd0b204c31e644e9",
+        "blob_sha": "b66be49ae37d0cd3701e21625ac120e1d8ec12f4",
         "first_line": 61,
         "last_line": 61
       },
@@ -4134,7 +4132,7 @@
       "full_tex": "\\st{問}{小円板への評価} $f\\in\\Hol(D(0,2))$，$\\sup_{|z|<2}|f(z)|\\le1$ とする．$|z|\\le1$ における $|f^{(n)}(z)|$ の上界を求めよ（半径を1に近づけてよい）．",
       "source": {
         "path": "lectures/CX1/10.tex",
-        "blob_sha": "5ed15f314a54f878b1434c05bd0b204c31e644e9",
+        "blob_sha": "b66be49ae37d0cd3701e21625ac120e1d8ec12f4",
         "first_line": 62,
         "last_line": 62
       },
@@ -4571,7 +4569,7 @@
       "full_tex": "\\st{定義}{零点の位数} 開集合 $U\\subset\\C$ 上の $f\\in\\Hol(U)$，$a\\in U$，$f(a)=0$ とする．$m\\ge1$ で $f^{(j)}(a)=0$ ($0\\le j<m$)，$f^{(m)}(a)\\ne0$ なら $a$ を位数 $m$ の零点という．すべての導関数が0なら零点の位数を有限と定めることはできない．",
       "source": {
         "path": "lectures/CX1/12.tex",
-        "blob_sha": "7e0bf24c0a83961b5a53a0d969055300668b3a81",
+        "blob_sha": "221613bf2057b32a99f4dafc23ffcaddb4df93c8",
         "first_line": 2,
         "last_line": 2
       },
@@ -4595,7 +4593,7 @@
       "full_tex": "\\st{定理}{零点の局所因数分解}\\label{factorzero} 開集合 $U\\subset\\C$ 上の正則関数 $f:U\\to\\C$ が点 $a\\in U$ において位数 $m$ の零点をもつことと，ある円板 $D(a,r)\\subset U$ 上で\n\\[\n f(z)=(z-a)^m g(z),\\qquad g\\in\\Hol(D(a,r)),\\quad g(a)\\ne0\n\\]\nと表されることは同値である．このとき $g(a)=f^{(m)}(a)/m!$．\n\\proofhead Taylor 展開で最初の非零係数が $c_m$ なら $g(z)=\\sum_{j\\ge0}c_{m+j}(z-a)^j$ とおく．$0<\\rho<r$ で $\\sum_{j\\ge0}|c_{m+j}|\\rho^j=\\rho^{-m}\\sum_{n\\ge m}|c_n|\\rho^n<\\infty$ であるから $g$ は円板上の冪級数であり，正則である．$g(a)=c_m\\ne0$．逆は $g$ を Taylor 展開して $(z-a)^m$ を掛ければ最初の非零係数が $g(a)$ となることから従う．\\proofend",
       "source": {
         "path": "lectures/CX1/12.tex",
-        "blob_sha": "7e0bf24c0a83961b5a53a0d969055300668b3a81",
+        "blob_sha": "221613bf2057b32a99f4dafc23ffcaddb4df93c8",
         "first_line": 3,
         "last_line": 8
       },
@@ -4619,7 +4617,7 @@
       "full_tex": "\\st{補題}{局所的な零点の二分法}\\label{localzero} 正則関数 $f$ の零点 $a$ について，次のいずれか一方が成立する．(i) $a$ のある近傍で $f\\equiv0$．(ii) $a$ は孤立零点であり有限の位数をもつ．\n\\proofhead すべての Taylor 係数が0なら定理\\ref{taylor}より (i)．そうでなければ最初の非零係数が存在し，定理\\ref{factorzero}の因数分解を適用する．$g(a)\\ne0$ と連続性から小円板で $g(z)\\ne0$ だから，$a$ 以外に零点はない．\\proofend",
       "source": {
         "path": "lectures/CX1/12.tex",
-        "blob_sha": "7e0bf24c0a83961b5a53a0d969055300668b3a81",
+        "blob_sha": "221613bf2057b32a99f4dafc23ffcaddb4df93c8",
         "first_line": 9,
         "last_line": 10
       },
@@ -4646,7 +4644,7 @@
       "full_tex": "\\st{定理}{一致の定理}\\label{identity} 領域 $U$ 上の正則関数 $f,g:U\\to\\C$ が，$U$ 内に集積点をもつ集合 $E\\subset U$ の各点で一致するなら $f=g$ が $U$ 全体で成立する．\n\\proofhead $h=f-g$ とおく．集積点 $a\\in U$ に収束する $a$ と異なる零点列が存在する．連続性によって $h(a)=0$，補題\\ref{localzero}により $h$ は $a$ の近傍で恒等的に0である．\n$A=\\{z\\in U: z\\text{ のある近傍で } h\\equiv0\\}$ とおくと $A$ は非空開集合．$b\\in U\\setminus A$ で $h(b)\\ne0$ なら小円板で零点が存在しないので $U\\setminus A$ は $b$ の近傍を含む．$h(b)=0$ のときは補題\\ref{localzero}から孤立零点なので，やはり小円板内に $A$ は存在しない．従って補集合も開である．領域の連結性から $A=U$．\\proofend",
       "source": {
         "path": "lectures/CX1/12.tex",
-        "blob_sha": "7e0bf24c0a83961b5a53a0d969055300668b3a81",
+        "blob_sha": "221613bf2057b32a99f4dafc23ffcaddb4df93c8",
         "first_line": 11,
         "last_line": 13
       },
@@ -4677,11 +4675,11 @@
       "title": "無限位数の零点",
       "status": "revision_2_draft_pending_independent_semantic_review",
       "statement_tex": "領域 $U$ 上の正則関数 $f$ がある $a\\in U$ で $f^{(n)}(a)=0$ ($n\\ge0$) を満たせば $f\\equiv0$．\n",
-      "proof_or_solution_tex": "Taylor 展開によって小円板上で0となり，一致の定理を適用する．\\proofend",
-      "full_tex": "\\st{系}{無限位数の零点} 領域 $U$ 上の正則関数 $f$ がある $a\\in U$ で $f^{(n)}(a)=0$ ($n\\ge0$) を満たせば $f\\equiv0$．\n\\proofhead Taylor 展開によって小円板上で0となり，一致の定理を適用する．\\proofend",
+      "proof_or_solution_tex": "$U$ は開なのである $r>0$ に対して $D(a,r)\\subset U$．その中の各 $z$ で $f(z)=\\sum_{n\\ge0}f^{(n)}(a)(z-a)^n/n!=0$ となる．$U$ は連結なので零関数との一致の定理を適用できる．\\proofend",
+      "full_tex": "\\st{系}{無限位数の零点} 領域 $U$ 上の正則関数 $f$ がある $a\\in U$ で $f^{(n)}(a)=0$ ($n\\ge0$) を満たせば $f\\equiv0$．\n\\proofhead $U$ は開なのである $r>0$ に対して $D(a,r)\\subset U$．その中の各 $z$ で $f(z)=\\sum_{n\\ge0}f^{(n)}(a)(z-a)^n/n!=0$ となる．$U$ は連結なので零関数との一致の定理を適用できる．\\proofend",
       "source": {
         "path": "lectures/CX1/12.tex",
-        "blob_sha": "7e0bf24c0a83961b5a53a0d969055300668b3a81",
+        "blob_sha": "221613bf2057b32a99f4dafc23ffcaddb4df93c8",
         "first_line": 14,
         "last_line": 15
       },
@@ -4705,7 +4703,7 @@
       "full_tex": "\\st{系}{零点の離散性} 領域 $U$ 上の恒等的には0でない正則関数 $f:U\\to\\C$ の零点はすべて孤立し有限位数である．任意のコンパクト集合 $K\\subset U$ に含まれる零点の数は有限である．\n\\proofhead 第一の主張は補題\\ref{localzero}と一致の定理から従う．もし $K$ 内に無限個の零点があれば，相異なる零点列を選ぶことができる．$K$ の点列コンパクト性（TOP-T-13.4）から $K$ 内に集積点が存在し，一致の定理に反する．\\proofend",
       "source": {
         "path": "lectures/CX1/12.tex",
-        "blob_sha": "7e0bf24c0a83961b5a53a0d969055300668b3a81",
+        "blob_sha": "221613bf2057b32a99f4dafc23ffcaddb4df93c8",
         "first_line": 16,
         "last_line": 17
       },
@@ -4733,7 +4731,7 @@
       "full_tex": "\\st{命題}{零点の位数の加法性} 開集合 $U\\subset\\C$ 上の正則関数 $f,g:U\\to\\C$ が点 $a\\in U$ でそれぞれ位数 $m,n$ の零点をもてば $fg$ は位数 $m+n$ の零点をもつ．$a$ で零にならない関数の位数を0とすれば同じ公式が成立する．\n\\proofhead 因数分解 $f=(z-a)^mf_0$，$g=(z-a)^ng_0$ において $f_0(a)g_0(a)\\ne0$．定理\\ref{factorzero}を適用する．\\proofend",
       "source": {
         "path": "lectures/CX1/12.tex",
-        "blob_sha": "7e0bf24c0a83961b5a53a0d969055300668b3a81",
+        "blob_sha": "221613bf2057b32a99f4dafc23ffcaddb4df93c8",
         "first_line": 18,
         "last_line": 19
       },
@@ -4759,7 +4757,7 @@
       "full_tex": "\\st{例題}{三角関数の零点} $\\sin z=0$ なら $\\ee^{2\\ii z}=1$．指数関数の周期性から $z\\in\\pi\\Z$ であり逆も成立する．$\\cos(n\\pi)=(-1)^n\\ne0$ なので各零点は位数1である．$1-\\cos z$ は $z=0$ で位数2の零点をもつ．",
       "source": {
         "path": "lectures/CX1/12.tex",
-        "blob_sha": "7e0bf24c0a83961b5a53a0d969055300668b3a81",
+        "blob_sha": "221613bf2057b32a99f4dafc23ffcaddb4df93c8",
         "first_line": 20,
         "last_line": 20
       },
@@ -4783,7 +4781,7 @@
       "full_tex": "\\st{例題}{正則な延長の一意性} $f,g$ が同じ領域 $U$ 上正則で，$U$ 内の非退化実区間上で一致すれば $U$ 全体で一致する．一方 $\\sin(\\pi z)$ と0はすべての整数で一致するが恒等的には一致しない．集積点が定義域内に存在することが本質的である．例えば $D(0,1)$ 上の $\\sin(1/(1-z))$ は $z_n=1-1/(n\\pi)$ ($n\\ge1$) で0となるが，$z_n\\to1$ は境界点であるから一致の定理に矛盾しない．",
       "source": {
         "path": "lectures/CX1/12.tex",
-        "blob_sha": "7e0bf24c0a83961b5a53a0d969055300668b3a81",
+        "blob_sha": "221613bf2057b32a99f4dafc23ffcaddb4df93c8",
         "first_line": 21,
         "last_line": 21
       },
@@ -4807,7 +4805,7 @@
       "full_tex": "\\st{例題}{恒等式の延長} 実軸上での三角恒等式 $\\sin^2x+\\cos^2x=1$ は複素平面上でも成立する．左辺と右辺がともに整関数であり，実軸に集積点をもつからである．この方法は両辺の正則性が確立された恒等式を複素変数へ延長する一般的な手段である．",
       "source": {
         "path": "lectures/CX1/12.tex",
-        "blob_sha": "7e0bf24c0a83961b5a53a0d969055300668b3a81",
+        "blob_sha": "221613bf2057b32a99f4dafc23ffcaddb4df93c8",
         "first_line": 22,
         "last_line": 22
       },
@@ -4831,7 +4829,7 @@
       "full_tex": "\\st{例題}{零点の除去による商} $f(a)=0$ で $f$ が $a$ の近傍で正則なら，$f(z)/(z-a)$ ($z\\ne a$) は $a$ で $f'(a)$ と定めると正則となる．Taylor 展開の定数項が0なので $\\sum_{n\\ge1}c_n(z-a)^{n-1}$ で表される．特に位数 $m$ の零点であれば $m$ 回割ると零でない正則関数が得られる．",
       "source": {
         "path": "lectures/CX1/12.tex",
-        "blob_sha": "7e0bf24c0a83961b5a53a0d969055300668b3a81",
+        "blob_sha": "221613bf2057b32a99f4dafc23ffcaddb4df93c8",
         "first_line": 23,
         "last_line": 23
       },
@@ -4855,7 +4853,7 @@
       "full_tex": "\\st{命題}{有限個の零点の同時除去} 領域 $U$ 上の恒等的に0でない正則関数 $f$ と，その相異なる有限個の零点 $a_1,\\ldots,a_k$ を考える．各位数を $m_j$ とすると，$U$ 上の正則関数 $g$ で\n\\[\n f(z)=\\prod_{j=1}^k(z-a_j)^{m_j}g(z),\\qquad g(a_j)\\ne0\\quad(1\\le j\\le k)\n\\]\nを満たすものがただ一つ存在する．\n\\proofhead 選んだ零点以外で商によって $g$ を定義する．各 $a_j$ の小円板内で定理\\ref{factorzero}を適用すると，$f=(z-a_j)^{m_j}h_j$，$h_j(a_j)\\ne0$．従ってその円板上で $g=h_j/\\prod_{\\ell\\ne j}(z-a_\\ell)^{m_\\ell}$ と正則に延長できる．円板を互いに素に選べば貼り合わせに問題はなく，連続性から延長は一意である．特に閉円板を含む領域で正則な関数の閉円板内の零点をすべて取り除くことができる．\\proofend",
       "source": {
         "path": "lectures/CX1/12.tex",
-        "blob_sha": "7e0bf24c0a83961b5a53a0d969055300668b3a81",
+        "blob_sha": "221613bf2057b32a99f4dafc23ffcaddb4df93c8",
         "first_line": 24,
         "last_line": 29
       },
@@ -4880,7 +4878,7 @@
       "full_tex": "\\st{例題}{Taylor 展開による差商の位数} $f,g$ は領域上正則とし $f(a)=g(a)$，$f'(a)\\ne g'(a)$ とする．差 $h=f-g$ は $a$ で位数1の零点をもつ．従って小円板内では $a$ のほかに $f(z)=g(z)$ となる点はない．より一般に $0\\le j<m$ の導関数が一致し，第 $m$ 導関数だけが異なるなら交点の位数は $m$ である．この位数の考え方は第15回の正則写像の局所的な逆像の個数の議論に接続する．",
       "source": {
         "path": "lectures/CX1/12.tex",
-        "blob_sha": "7e0bf24c0a83961b5a53a0d969055300668b3a81",
+        "blob_sha": "221613bf2057b32a99f4dafc23ffcaddb4df93c8",
         "first_line": 30,
         "last_line": 30
       },
@@ -4903,7 +4901,7 @@
       "full_tex": "\\st{問}{一致の定理の応用} 整関数 $f$ が $f(1/n)=1/n^2$ ($n\\ge1$) を満たすとき $f$ を決定せよ．",
       "source": {
         "path": "lectures/CX1/12.tex",
-        "blob_sha": "7e0bf24c0a83961b5a53a0d969055300668b3a81",
+        "blob_sha": "221613bf2057b32a99f4dafc23ffcaddb4df93c8",
         "first_line": 31,
         "last_line": 31
       },
@@ -4927,7 +4925,7 @@
       "full_tex": "\\st{問}{積の恒等的消失} 領域 $U$ 上の正則関数 $f,g$ に対して $fg\\equiv0$ なら $f\\equiv0$ または $g\\equiv0$ であることを示せ．",
       "source": {
         "path": "lectures/CX1/12.tex",
-        "blob_sha": "7e0bf24c0a83961b5a53a0d969055300668b3a81",
+        "blob_sha": "221613bf2057b32a99f4dafc23ffcaddb4df93c8",
         "first_line": 32,
         "last_line": 32
       },
@@ -4951,7 +4949,7 @@
       "full_tex": "\\st{問}{零点の位数} $f(z)=\\ee^z-1-z-z^2/2$ の原点での零点の位数を求め，$f(z)/z^3$ の正則延長の原点での値を求めよ．",
       "source": {
         "path": "lectures/CX1/12.tex",
-        "blob_sha": "7e0bf24c0a83961b5a53a0d969055300668b3a81",
+        "blob_sha": "221613bf2057b32a99f4dafc23ffcaddb4df93c8",
         "first_line": 33,
         "last_line": 33
       },
@@ -6349,33 +6347,6 @@
       "formal_status": "not_individually_reconciled"
     }
   ],
-  "pdf_review": {
-    "status": "revision_2_reviewed_preview_published",
-    "pages": 37,
-    "paper": "A4",
-    "candidate_path": "verification/pdf-candidates/CX1-typography.pdf",
-    "pdf_blob_sha": "bb195413debb9a5521be58593f9bba5d786f75cd",
-    "bytes": 410858,
-    "common_preamble_sha": "862e56b39be02b6168faec09688a232c9bd5b9fe",
-    "common_layout_sha": "b21c84b7a3940f22c1c9ff56be678cc26b07c7de",
-    "notes": "字体修正のみ。pLaTeX3回・dvipdfmx HaranoAji mapで再生成。A4・37頁、21フォント全埋込、全頁85dpi縮小目視。Overfull・未解決参照・欠落文字なし。既存フォントサイズ代替警告あり。",
-    "published_path": "docs/pdf-revised/CX1.pdf",
-    "published_pdf_blob_sha": "bb195413debb9a5521be58593f9bba5d786f75cd",
-    "published_as": "第2稿・改訂確認版・執筆中",
-    "publication_source_commit": "1f00c77f0cfb1689cdbf4497809ff0e20564df88",
-    "publication_source_files_match": true,
-    "typography_revision": {
-      "previous_source_commit": "770b057342b8c139e2329228f134933ac6f535d7",
-      "previous_main_blob": "7165fe169fd50d3c63b53cc19fdcbaaac3f28983",
-      "previous_pdf_blob": "cf16d2e5c4b2576372ba40892ac81a3ceae19170",
-      "changed_macros": [
-        "\\ii: \\mathrm i -> i",
-        "\\ee: \\mathrm e -> e"
-      ],
-      "mathematical_content_unchanged": true,
-      "knowledge_ids_unchanged": true
-    }
-  },
   "development_diagnostic": {
     "run_id": 48134139288,
     "job_id": 147717933223,
@@ -6723,5 +6694,53 @@
       "ca18a0e1204c3d407840622e48379a20dd5be47b"
     ],
     "proof_edited_ids": []
+  },
+  "production_status": "clarity_revision_draft_pending_review",
+  "clarity_revision_2026_12_15": {
+    "base_commit": "059a9e4c238771622e74200d4089b3fe1633d767",
+    "base_ledger_blob_sha": "60520911acf1b131908ddf788b134418f7e03517",
+    "edited_ids": [
+      "CX1-P-1.4",
+      "CX1-P-1.12",
+      "CX1-L-4.4",
+      "CX1-P-8.5",
+      "CX1-P-9.8",
+      "CX1-P-9.10",
+      "CX1-P-10.10",
+      "CX1-C-12.5"
+    ],
+    "report": "verification/clarity-20261215/README.md",
+    "scope": "改訂草稿。従前の組版・検証・査読履歴は旧版に属する。改訂箇所の形式検証、独立査読、PDF確認は未完了。",
+    "previous_version": {
+      "pdf_review": {
+        "status": "revision_2_reviewed_preview_published",
+        "pages": 37,
+        "paper": "A4",
+        "candidate_path": "verification/pdf-candidates/CX1-typography.pdf",
+        "pdf_blob_sha": "bb195413debb9a5521be58593f9bba5d786f75cd",
+        "bytes": 410858,
+        "common_preamble_sha": "862e56b39be02b6168faec09688a232c9bd5b9fe",
+        "common_layout_sha": "b21c84b7a3940f22c1c9ff56be678cc26b07c7de",
+        "notes": "字体修正のみ。pLaTeX3回・dvipdfmx HaranoAji mapで再生成。A4・37頁、21フォント全埋込、全頁85dpi縮小目視。Overfull・未解決参照・欠落文字なし。既存フォントサイズ代替警告あり。",
+        "published_path": "docs/pdf-revised/CX1.pdf",
+        "published_pdf_blob_sha": "bb195413debb9a5521be58593f9bba5d786f75cd",
+        "published_as": "第2稿・改訂確認版・執筆中",
+        "publication_source_commit": "1f00c77f0cfb1689cdbf4497809ff0e20564df88",
+        "publication_source_files_match": true,
+        "typography_revision": {
+          "previous_source_commit": "770b057342b8c139e2329228f134933ac6f535d7",
+          "previous_main_blob": "7165fe169fd50d3c63b53cc19fdcbaaac3f28983",
+          "previous_pdf_blob": "cf16d2e5c4b2576372ba40892ac81a3ceae19170",
+          "changed_macros": [
+            "\\ii: \\mathrm i -> i",
+            "\\ee: \\mathrm e -> e"
+          ],
+          "mathematical_content_unchanged": true,
+          "knowledge_ids_unchanged": true
+        }
+      },
+      "source_commit": "770b057342b8c139e2329228f134933ac6f535d7",
+      "production_status": "revision_2_preview_published_pending_full_audits"
+    }
   }
 }

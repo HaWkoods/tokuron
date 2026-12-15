@@ -18,7 +18,7 @@
 \statement{命題}{（Dirichlet積の環）} 通常の加法と $*$ によって数論的関数全体は可換環をなし，単位元は $\varepsilon$ である．乗法的関数の積は乗法的である．
 \proofhead 可換性は約数 $d$ と $n/d$ の交換による．結合性は両方の括り方を $abc=n$ なる正整数三つ組についての $\sum f(a)g(b)h(c)$ に展開すればよい．単位元の性質は定義から従う．乗法性は互いに素な $m,n$ の約数の一意な積分解を用いて和を二つに分離する．\proofend
 \statement{命題}{（逆元の判定）} $f$ がDirichlet積に関する単元であることは $f(1)\ne0$ と同値である．
-\proofhead $f*g=\varepsilon$ なら $f(1)g(1)=1$．逆に $g(1)=1/f(1)$ とし，$n>1$ について
+\proofhead Dirichlet積の単位元を $\varepsilon$（$\varepsilon(1)=1$，整数 $n>1$ では $\varepsilon(n)=0$）と書く．逆元 $g$ が存在して $f*g=\varepsilon$ なら $f(1)g(1)=1$．逆に $g(1)=1/f(1)$ とし，$n>1$ について
 \[
  g(n)=-\frac1{f(1)}\sum_{\substack{d\mid n\\d>1}} f(d)g(n/d)
 \]
@@ -29,7 +29,7 @@
  F(n)=\sum_{d\mid n} f(d)\quad\Longleftrightarrow\quad
  f(n)=\sum_{d\mid n}\mu(d)F(n/d).
 \]
-\proofhead $\mu*\mathbf1$ は乗法的で，素数冪 $p^e$ ($e>0$) では $1-1=0$．また1での値は1である．素因数分解と乗法性から $\varepsilon$ に等しい．$F=\mathbf1*f$ に $\mu$ を掛ければ右辺，逆に $\mathbf1$ を掛ければ左辺が従う．\proofend
+\proofhead $\mu*\mathbf1$ は乗法的で，任意の素数 $p$ と整数 $e\ge1$ に対し $(\mu*\mathbf1)(p^e)=\sum_{j=0}^e\mu(p^j)=1-1=0$ である．ここで $j\ge2$ なら $p^2\mid p^j$ なので $\mu(p^j)=0$ とした．また1での値は1である．素因数分解と乗法性から $\varepsilon$ に等しい．$F=\mathbf1*f$ に $\mu$ を掛ければ右辺，逆に $\mathbf1$ を掛ければ左辺が従う．\proofend
 \statement{例題}{（Euler関数の反転）} $\sum_{d\mid n}\varphi(d)=n$．実際 $1\le a\le n$ を $\gcd(a,n)=n/d$ で分類すると各組は $\varphi(d)$ 個である．反転により
 \[
  \varphi(n)=\sum_{d\mid n}\mu(d)\frac nd.

@@ -3,13 +3,12 @@
   "course_id": "ANA1",
   "course_title": "解析学Ⅰ",
   "semester": 3,
-  "revision_status": "second_draft_review_pending",
   "source_path": "lectures/ANA1/main.tex",
   "source_blob_sha": "7acb52a3c2bd97ac97b244881f274391c64c733d",
   "source_files": [
     {
       "path": "lectures/ANA1/01.tex",
-      "blob_sha": "f2a089d291ebbac90fd91c8570c352a0d95e1f76"
+      "blob_sha": "9fe8c1d2f948ac997c6b07fab874535e5688329c"
     },
     {
       "path": "lectures/ANA1/02.tex",
@@ -17,7 +16,7 @@
     },
     {
       "path": "lectures/ANA1/03.tex",
-      "blob_sha": "4a6f423c75b0dc59f4c4d45fc4c1f2f42c6fb951"
+      "blob_sha": "3d4f29cbb7c1ac25b097bf7d400c7a188e5cab7a"
     },
     {
       "path": "lectures/ANA1/04.tex",
@@ -33,7 +32,7 @@
     },
     {
       "path": "lectures/ANA1/07.tex",
-      "blob_sha": "602485a79991f1e9aa48c91fac3aae7080e0eb3b"
+      "blob_sha": "9f904927e422fd9d93ba9b2d3928956d30fcbaf2"
     },
     {
       "path": "lectures/ANA1/08.tex",
@@ -45,11 +44,11 @@
     },
     {
       "path": "lectures/ANA1/10.tex",
-      "blob_sha": "a2413cf824776ce668c4d722bc25be17ac945efc"
+      "blob_sha": "7204d9b7d74237c8e6ea767c490c6856b4d9b965"
     },
     {
       "path": "lectures/ANA1/11.tex",
-      "blob_sha": "f04fc02c8dd106a904c946f0488c090b69fb7ecc"
+      "blob_sha": "9b43977184dcfc37a351761025ee3dccc649b7e2"
     },
     {
       "path": "lectures/ANA1/12.tex",
@@ -96,7 +95,7 @@
       "number": 1,
       "title": "ノルム空間",
       "source_path": "lectures/ANA1/01.tex",
-      "source_blob_sha": "f2a089d291ebbac90fd91c8570c352a0d95e1f76",
+      "source_blob_sha": "9fe8c1d2f948ac997c6b07fab874535e5688329c",
       "first_line": 1,
       "knowledge_ids": [
         "ANA1-D-1.1",
@@ -160,7 +159,7 @@
       "number": 3,
       "title": "関数空間と数列空間",
       "source_path": "lectures/ANA1/03.tex",
-      "source_blob_sha": "4a6f423c75b0dc59f4c4d45fc4c1f2f42c6fb951",
+      "source_blob_sha": "3d4f29cbb7c1ac25b097bf7d400c7a188e5cab7a",
       "first_line": 1,
       "knowledge_ids": [
         "ANA1-D-3.1",
@@ -277,7 +276,7 @@
       "number": 7,
       "title": "冪級数と収束半径",
       "source_path": "lectures/ANA1/07.tex",
-      "source_blob_sha": "602485a79991f1e9aa48c91fac3aae7080e0eb3b",
+      "source_blob_sha": "9f904927e422fd9d93ba9b2d3928956d30fcbaf2",
       "first_line": 1,
       "knowledge_ids": [
         "ANA1-D-7.1",
@@ -366,7 +365,7 @@
       "number": 10,
       "title": "複素微分の基礎",
       "source_path": "lectures/ANA1/10.tex",
-      "source_blob_sha": "a2413cf824776ce668c4d722bc25be17ac945efc",
+      "source_blob_sha": "7204d9b7d74237c8e6ea767c490c6856b4d9b965",
       "first_line": 1,
       "knowledge_ids": [
         "ANA1-D-10.1",
@@ -396,7 +395,7 @@
       "number": 11,
       "title": "有界線形写像",
       "source_path": "lectures/ANA1/11.tex",
-      "source_blob_sha": "f04fc02c8dd106a904c946f0488c090b69fb7ecc",
+      "source_blob_sha": "9b43977184dcfc37a351761025ee3dccc649b7e2",
       "first_line": 1,
       "knowledge_ids": [
         "ANA1-T-11.1",
@@ -552,13 +551,13 @@
       "title": "ノルム空間",
       "title_origin": "source",
       "status": "defined",
-      "statement_tex": "体 $\\F=\\R$ または $\\C$ 上の線形空間 $X$ の写像 $\\norm{\\cdot}:X\\to[0,\\infty)$ が次を満たすときノルムという．\n\\begin{enumerate}\n\\item $\\norm{x}=0\\Longleftrightarrow x=0$．\n\\item $\\norm{\\lambda x}=|\\lambda|\\norm{x}$．\n\\item $\\norm{x+y}\\le\\norm{x}+\\norm{y}$．\n\\end{enumerate}\nノルムを備えた線形空間をノルム空間といい，$d(x,y)=\\norm{x-y}$ による距離を考える．",
+      "statement_tex": "体 $\\F=\\R$ または $\\C$ 上の線形空間 $X$ の写像 $\\norm{\\cdot}:X\\to[0,\\infty)$ が，任意の $x,y\\in X$ と任意のスカラー $\\lambda\\in\\F$ について次を満たすときノルムという．\n\\begin{enumerate}\n\\item $\\norm{x}=0\\Longleftrightarrow x=0$．\n\\item $\\norm{\\lambda x}=|\\lambda|\\norm{x}$．\n\\item $\\norm{x+y}\\le\\norm{x}+\\norm{y}$．\n\\end{enumerate}\nノルムを備えた線形空間をノルム空間といい，$d(x,y)=\\norm{x-y}$ による距離を考える．",
       "tex_labels": [
         "normdef"
       ],
       "source": {
         "path": "lectures/ANA1/01.tex",
-        "blob_sha": "f2a089d291ebbac90fd91c8570c352a0d95e1f76",
+        "blob_sha": "9fe8c1d2f948ac997c6b07fab874535e5688329c",
         "first_line": 3,
         "last_line": 11
       },
@@ -583,7 +582,7 @@
       ],
       "source": {
         "path": "lectures/ANA1/01.tex",
-        "blob_sha": "f2a089d291ebbac90fd91c8570c352a0d95e1f76",
+        "blob_sha": "9fe8c1d2f948ac997c6b07fab874535e5688329c",
         "first_line": 12,
         "last_line": 18,
         "evidence_last_line": 22
@@ -606,7 +605,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/01.tex",
-        "blob_sha": "f2a089d291ebbac90fd91c8570c352a0d95e1f76",
+        "blob_sha": "9fe8c1d2f948ac997c6b07fab874535e5688329c",
         "first_line": 23,
         "last_line": 32
       },
@@ -631,7 +630,7 @@
       ],
       "source": {
         "path": "lectures/ANA1/01.tex",
-        "blob_sha": "f2a089d291ebbac90fd91c8570c352a0d95e1f76",
+        "blob_sha": "9fe8c1d2f948ac997c6b07fab874535e5688329c",
         "first_line": 33,
         "last_line": 36,
         "evidence_last_line": 45
@@ -657,7 +656,7 @@
       ],
       "source": {
         "path": "lectures/ANA1/01.tex",
-        "blob_sha": "f2a089d291ebbac90fd91c8570c352a0d95e1f76",
+        "blob_sha": "9fe8c1d2f948ac997c6b07fab874535e5688329c",
         "first_line": 46,
         "last_line": 52,
         "evidence_last_line": 61
@@ -681,7 +680,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/01.tex",
-        "blob_sha": "f2a089d291ebbac90fd91c8570c352a0d95e1f76",
+        "blob_sha": "9fe8c1d2f948ac997c6b07fab874535e5688329c",
         "first_line": 62,
         "last_line": 64,
         "evidence_last_line": 68
@@ -707,7 +706,7 @@
       ],
       "source": {
         "path": "lectures/ANA1/01.tex",
-        "blob_sha": "f2a089d291ebbac90fd91c8570c352a0d95e1f76",
+        "blob_sha": "9fe8c1d2f948ac997c6b07fab874535e5688329c",
         "first_line": 69,
         "last_line": 75,
         "evidence_last_line": 85
@@ -731,7 +730,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/01.tex",
-        "blob_sha": "f2a089d291ebbac90fd91c8570c352a0d95e1f76",
+        "blob_sha": "9fe8c1d2f948ac997c6b07fab874535e5688329c",
         "first_line": 86,
         "last_line": 90,
         "evidence_last_line": 98
@@ -758,7 +757,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/01.tex",
-        "blob_sha": "f2a089d291ebbac90fd91c8570c352a0d95e1f76",
+        "blob_sha": "9fe8c1d2f948ac997c6b07fab874535e5688329c",
         "first_line": 99,
         "last_line": 101
       },
@@ -780,7 +779,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/01.tex",
-        "blob_sha": "f2a089d291ebbac90fd91c8570c352a0d95e1f76",
+        "blob_sha": "9fe8c1d2f948ac997c6b07fab874535e5688329c",
         "first_line": 102,
         "last_line": 104
       },
@@ -1096,7 +1095,7 @@
       ],
       "source": {
         "path": "lectures/ANA1/03.tex",
-        "blob_sha": "4a6f423c75b0dc59f4c4d45fc4c1f2f42c6fb951",
+        "blob_sha": "3d4f29cbb7c1ac25b097bf7d400c7a188e5cab7a",
         "first_line": 3,
         "last_line": 9
       },
@@ -1121,7 +1120,7 @@
       ],
       "source": {
         "path": "lectures/ANA1/03.tex",
-        "blob_sha": "4a6f423c75b0dc59f4c4d45fc4c1f2f42c6fb951",
+        "blob_sha": "3d4f29cbb7c1ac25b097bf7d400c7a188e5cab7a",
         "first_line": 10,
         "last_line": 12,
         "evidence_last_line": 28
@@ -1149,7 +1148,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/03.tex",
-        "blob_sha": "4a6f423c75b0dc59f4c4d45fc4c1f2f42c6fb951",
+        "blob_sha": "3d4f29cbb7c1ac25b097bf7d400c7a188e5cab7a",
         "first_line": 29,
         "last_line": 31,
         "evidence_last_line": 34
@@ -1178,7 +1177,7 @@
       ],
       "source": {
         "path": "lectures/ANA1/03.tex",
-        "blob_sha": "4a6f423c75b0dc59f4c4d45fc4c1f2f42c6fb951",
+        "blob_sha": "3d4f29cbb7c1ac25b097bf7d400c7a188e5cab7a",
         "first_line": 35,
         "last_line": 45
       },
@@ -1197,13 +1196,13 @@
       "title_origin": "source",
       "status": "proof_in_text",
       "statement_tex": "$\\ell^\\infty,c_0,\\ell^1$ はBanach空間である．",
-      "proof_or_solution_tex": "$\\ell^\\infty=B(\\N,\\F)$ だから定理\\ref{bcomplete}による．$c_0$ は極限の演算則によって線形部分空間である．$\\ell^1$ は絶対値の三角不等式・斉次性から線形空間であり，それらを有限和から極限へ移すと $\\norm{\\cdot}_1$ のノルムの公理を得る．\n$c_0$ の列 $x^{(m)}$ が $\\ell^\\infty$ で $x$ に収束するとする．\n$\\norm{x-x^{(m)}}_\\infty<\\varepsilon/2$ となる $m$ を固定し，十分大きい $j$ について $|x^{(m)}_j|<\\varepsilon/2$ とすれば $|x_j|<\\varepsilon$．ゆえに $c_0$ は閉であり完備である．\n$\\ell^1$ のCauchy列 $x^{(m)}$ について各成分の極限を $x_j$ とする．$\\norm{x^{(m)}-x^{(n)}}_1<\\varepsilon$ ($m,n\\ge M$) なら任意の $J$ に対して\n\\[\n\\sum_{j=1}^J|x^{(m)}_j-x_j|\n=\\lim_{n\\to\\infty}\\sum_{j=1}^J|x^{(m)}_j-x^{(n)}_j|\\le\\varepsilon .\n\\]\n$J$ を大きくしても上界が一定なので正項級数の判定（微分積分学 II：正項級数と比較判定）から $\\sum_j|x_j-x^{(m)}_j|\\le\\varepsilon$．三角不等式より $x\\in\\ell^1$，かつ $x^{(m)}\\to x$ である．",
+      "proof_or_solution_tex": "$\\ell^\\infty=B(\\N,\\F)$ だから定理\\ref{bcomplete}による．$c_0$ は極限の演算則によって線形部分空間である．$\\ell^1$ は絶対値の三角不等式・斉次性から線形空間であり，それらを有限和から極限へ移すと $\\norm{\\cdot}_1$ のノルムの公理を得る．\n$c_0$ の列 $x^{(m)}$ が $\\ell^\\infty$ で $x$ に収束するとする．\n任意の実数 $\\varepsilon>0$ に対し $\\norm{x-x^{(m)}}_\\infty<\\varepsilon/2$ となる整数 $m$ を一つ選ぶ．$x^{(m)}\\in c_0$ なので，この $m$ に対して整数 $J$ が存在し，全ての $j\\ge J$ で $|x^{(m)}_j|<\\varepsilon/2$．よって $|x_j|\\le\\norm{x-x^{(m)}}_\\infty+|x^{(m)}_j|<\\varepsilon$．ゆえに $c_0$ は閉であり完備である．\n$\\ell^1$ のCauchy列 $x^{(m)}$ について各成分の極限を $x_j$ とする．$\\norm{x^{(m)}-x^{(n)}}_1<\\varepsilon$ ($m,n\\ge M$) なら任意の $J$ に対して\n\\[\n\\sum_{j=1}^J|x^{(m)}_j-x_j|\n=\\lim_{n\\to\\infty}\\sum_{j=1}^J|x^{(m)}_j-x^{(n)}_j|\\le\\varepsilon .\n\\]\n$J$ を大きくしても上界が一定なので正項級数の判定（微分積分学 II：正項級数と比較判定）から $\\sum_j|x_j-x^{(m)}_j|\\le\\varepsilon$．三角不等式より $x\\in\\ell^1$，かつ $x^{(m)}\\to x$ である．",
       "tex_labels": [
         "seqcomplete"
       ],
       "source": {
         "path": "lectures/ANA1/03.tex",
-        "blob_sha": "4a6f423c75b0dc59f4c4d45fc4c1f2f42c6fb951",
+        "blob_sha": "3d4f29cbb7c1ac25b097bf7d400c7a188e5cab7a",
         "first_line": 46,
         "last_line": 48,
         "evidence_last_line": 59
@@ -1231,7 +1230,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/03.tex",
-        "blob_sha": "4a6f423c75b0dc59f4c4d45fc4c1f2f42c6fb951",
+        "blob_sha": "3d4f29cbb7c1ac25b097bf7d400c7a188e5cab7a",
         "first_line": 60,
         "last_line": 62,
         "evidence_last_line": 67
@@ -1254,7 +1253,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/03.tex",
-        "blob_sha": "4a6f423c75b0dc59f4c4d45fc4c1f2f42c6fb951",
+        "blob_sha": "3d4f29cbb7c1ac25b097bf7d400c7a188e5cab7a",
         "first_line": 68,
         "last_line": 70
       },
@@ -1273,13 +1272,13 @@
       "title_origin": "source",
       "status": "proof_in_text",
       "statement_tex": "$\\ell^2$ はBanach空間であり，任意の $x=(x_j),y=(y_j)\\in\\ell^2$ に対して\n\\[\n\\ip xy=\\sum_{j=1}^\\infty x_j\\overline{y_j}\n\\]\nはそのノルムを誘導する内積である．有限台列は $\\ell^2$ で稠密である．",
-      "proof_or_solution_tex": "有限和に対するCauchy--Schwarz不等式（線形代数学 II）から\n\\[\n\\sum_{j=1}^N |x_jy_j|\n\\le\\left(\\sum_{j=1}^N|x_j|^2\\right)^{1/2}\n   \\left(\\sum_{j=1}^N|y_j|^2\\right)^{1/2}\n\\le\\norm{x}_2\\norm{y}_2 .\n\\]\n従って内積を定める級数は絶対収束する．$\\ell^2$ の線形性は $|x_j+y_j|^2\\le2|x_j|^2+2|y_j|^2$ から従う．有限和の恒等式を極限へ移せば内積の公理を満たす．命題\\ref{parallelogram}によりノルムの条件も成立する．\nCauchy列 $(x^{(m)})$ について $|x_j^{(m)}-x_j^{(n)}|\\le\\norm{x^{(m)}-x^{(n)}}_2$ より各成分の極限 $x_j$ が存在する．\n$m,n\\ge M$ で $\\norm{x^{(m)}-x^{(n)}}_2<\\varepsilon$ とする．有限個の成分について $n\\to\\infty$ として\n\\[\n\\sum_{j=1}^J|x_j^{(m)}-x_j|^2\\le\\varepsilon^2\\qquad(J\\ge1)\n\\]\nを得る．部分和の有界性により $x-x^{(m)}\\in\\ell^2$ かつ $\\norm{x-x^{(m)}}_2\\le\\varepsilon$．これと $x^{(m)}\\in\\ell^2$ から $x\\in\\ell^2$ が従う．最後に最初の $N$ 成分だけを残した有限台列との差のノルムの二乗は $\\sum_{j>N}|x_j|^2$ であり0へ収束する．",
+      "proof_or_solution_tex": "有限和に対するCauchy--Schwarz不等式（線形代数学 II）から\n\\[\n\\sum_{j=1}^N |x_jy_j|\n\\le\\left(\\sum_{j=1}^N|x_j|^2\\right)^{1/2}\n   \\left(\\sum_{j=1}^N|y_j|^2\\right)^{1/2}\n\\le\\norm{x}_2\\norm{y}_2 .\n\\]\n従って内積を定める級数は絶対収束する．$\\ell^2$ の線形性は $|x_j+y_j|^2\\le2|x_j|^2+2|y_j|^2$ から従う．有限和の恒等式を極限へ移せば内積の公理を満たす．命題\\ref{parallelogram}によりノルムの条件も成立する．\nCauchy列 $(x^{(m)})$ について $|x_j^{(m)}-x_j^{(n)}|\\le\\norm{x^{(m)}-x^{(n)}}_2$ より各成分の極限 $x_j$ が存在する．\n任意の実数 $\\varepsilon>0$ に対し，Cauchy性より全ての $m,n\\ge M$ で $\\norm{x^{(m)}-x^{(n)}}_2<\\varepsilon$ となる整数 $M$ が存在する．以下，$m\\ge M$ を任意に固定する．有限個の成分について $n\\to\\infty$ として\n\\[\n\\sum_{j=1}^J|x_j^{(m)}-x_j|^2\\le\\varepsilon^2\\qquad(J\\ge1)\n\\]\nを得る．部分和の有界性により $x-x^{(m)}\\in\\ell^2$ かつ $\\norm{x-x^{(m)}}_2\\le\\varepsilon$．これと $x^{(m)}\\in\\ell^2$ から $x\\in\\ell^2$ が従う．最後に最初の $N$ 成分だけを残した有限台列との差のノルムの二乗は $\\sum_{j>N}|x_j|^2$ であり0へ収束する．",
       "tex_labels": [
         "l2complete"
       ],
       "source": {
         "path": "lectures/ANA1/03.tex",
-        "blob_sha": "4a6f423c75b0dc59f4c4d45fc4c1f2f42c6fb951",
+        "blob_sha": "3d4f29cbb7c1ac25b097bf7d400c7a188e5cab7a",
         "first_line": 71,
         "last_line": 77,
         "evidence_last_line": 93
@@ -1307,7 +1306,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/03.tex",
-        "blob_sha": "4a6f423c75b0dc59f4c4d45fc4c1f2f42c6fb951",
+        "blob_sha": "3d4f29cbb7c1ac25b097bf7d400c7a188e5cab7a",
         "first_line": 94,
         "last_line": 96,
         "evidence_last_line": 100
@@ -1330,7 +1329,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/03.tex",
-        "blob_sha": "4a6f423c75b0dc59f4c4d45fc4c1f2f42c6fb951",
+        "blob_sha": "3d4f29cbb7c1ac25b097bf7d400c7a188e5cab7a",
         "first_line": 101,
         "last_line": 103
       },
@@ -1352,7 +1351,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/03.tex",
-        "blob_sha": "4a6f423c75b0dc59f4c4d45fc4c1f2f42c6fb951",
+        "blob_sha": "3d4f29cbb7c1ac25b097bf7d400c7a188e5cab7a",
         "first_line": 104,
         "last_line": 106
       },
@@ -2240,7 +2239,7 @@
       ],
       "source": {
         "path": "lectures/ANA1/07.tex",
-        "blob_sha": "602485a79991f1e9aa48c91fac3aae7080e0eb3b",
+        "blob_sha": "9f904927e422fd9d93ba9b2d3928956d30fcbaf2",
         "first_line": 3,
         "last_line": 9
       },
@@ -2265,7 +2264,7 @@
       ],
       "source": {
         "path": "lectures/ANA1/07.tex",
-        "blob_sha": "602485a79991f1e9aa48c91fac3aae7080e0eb3b",
+        "blob_sha": "9f904927e422fd9d93ba9b2d3928956d30fcbaf2",
         "first_line": 10,
         "last_line": 12,
         "evidence_last_line": 16
@@ -2288,7 +2287,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/07.tex",
-        "blob_sha": "602485a79991f1e9aa48c91fac3aae7080e0eb3b",
+        "blob_sha": "9f904927e422fd9d93ba9b2d3928956d30fcbaf2",
         "first_line": 17,
         "last_line": 20
       },
@@ -2313,7 +2312,7 @@
       ],
       "source": {
         "path": "lectures/ANA1/07.tex",
-        "blob_sha": "602485a79991f1e9aa48c91fac3aae7080e0eb3b",
+        "blob_sha": "9f904927e422fd9d93ba9b2d3928956d30fcbaf2",
         "first_line": 21,
         "last_line": 23,
         "evidence_last_line": 27
@@ -2337,13 +2336,13 @@
       "title_origin": "source",
       "status": "proof_in_text",
       "statement_tex": "$\\sum_{n=0}^\\infty a_n$ が複素数級数として収束し，和を $S$ とする．このとき $\\sum a_nt^n$ は $0\\le t\\le1$ で一様収束し，\n\\[\n\\lim_{t\\uparrow1}\\sum_{n=0}^\\infty a_nt^n=S.\n\\]",
-      "proof_or_solution_tex": "$\\varepsilon>0$ に対しCauchy判定により $M$ を選び，$k\\ge m\\ge M$ で $|\\sum_{j=m}^k a_j|<\\varepsilon$ とする．\n命題\\ref{summationparts}を $b_k=t^k$ に適用すると\n\\[\n\\left|\\sum_{k=m}^N a_kt^k\\right|\n\\le\\varepsilon\\left(t^N+\\sum_{k=m}^{N-1}(t^k-t^{k+1})\\right)\n=\\varepsilon t^m\\le\\varepsilon .\n\\]\nこの評価は $t\\in[0,1]$ 全体で成立する．一様Cauchy判定により一様収束し，連続な有限和の一様極限は連続だから $t=1$ での値 $S$ と左極限が一致する．",
+      "proof_or_solution_tex": "任意の実数 $\\varepsilon>0$ に対し，Cauchy判定により $t$ に依存しない正整数 $M$ を選び，全ての整数 $k\\ge m\\ge M$ で $|\\sum_{j=m}^k a_j|<\\varepsilon$ とする．\n命題\\ref{summationparts}を $b_k=t^k$ に適用すると\n\\[\n\\left|\\sum_{k=m}^N a_kt^k\\right|\n\\le\\varepsilon\\left(t^N+\\sum_{k=m}^{N-1}(t^k-t^{k+1})\\right)\n=\\varepsilon t^m\\le\\varepsilon .\n\\]\nこの評価は $t\\in[0,1]$ 全体で成立する．一様Cauchy判定により一様収束し，連続な有限和の一様極限は連続だから $t=1$ での値 $S$ と左極限が一致する．",
       "tex_labels": [
         "abel"
       ],
       "source": {
         "path": "lectures/ANA1/07.tex",
-        "blob_sha": "602485a79991f1e9aa48c91fac3aae7080e0eb3b",
+        "blob_sha": "9f904927e422fd9d93ba9b2d3928956d30fcbaf2",
         "first_line": 28,
         "last_line": 33,
         "evidence_last_line": 43
@@ -2371,7 +2370,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/07.tex",
-        "blob_sha": "602485a79991f1e9aa48c91fac3aae7080e0eb3b",
+        "blob_sha": "9f904927e422fd9d93ba9b2d3928956d30fcbaf2",
         "first_line": 44,
         "last_line": 46,
         "evidence_last_line": 49
@@ -2397,7 +2396,7 @@
       ],
       "source": {
         "path": "lectures/ANA1/07.tex",
-        "blob_sha": "602485a79991f1e9aa48c91fac3aae7080e0eb3b",
+        "blob_sha": "9f904927e422fd9d93ba9b2d3928956d30fcbaf2",
         "first_line": 50,
         "last_line": 52,
         "evidence_last_line": 55
@@ -2425,7 +2424,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/07.tex",
-        "blob_sha": "602485a79991f1e9aa48c91fac3aae7080e0eb3b",
+        "blob_sha": "9f904927e422fd9d93ba9b2d3928956d30fcbaf2",
         "first_line": 56,
         "last_line": 58,
         "evidence_last_line": 63
@@ -2449,7 +2448,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/07.tex",
-        "blob_sha": "602485a79991f1e9aa48c91fac3aae7080e0eb3b",
+        "blob_sha": "9f904927e422fd9d93ba9b2d3928956d30fcbaf2",
         "first_line": 64,
         "last_line": 66,
         "evidence_last_line": 75
@@ -2472,7 +2471,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/07.tex",
-        "blob_sha": "602485a79991f1e9aa48c91fac3aae7080e0eb3b",
+        "blob_sha": "9f904927e422fd9d93ba9b2d3928956d30fcbaf2",
         "first_line": 76,
         "last_line": 78
       },
@@ -2494,7 +2493,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/07.tex",
-        "blob_sha": "602485a79991f1e9aa48c91fac3aae7080e0eb3b",
+        "blob_sha": "9f904927e422fd9d93ba9b2d3928956d30fcbaf2",
         "first_line": 79,
         "last_line": 81
       },
@@ -3108,7 +3107,7 @@
       ],
       "source": {
         "path": "lectures/ANA1/10.tex",
-        "blob_sha": "a2413cf824776ce668c4d722bc25be17ac945efc",
+        "blob_sha": "7204d9b7d74237c8e6ea767c490c6856b4d9b965",
         "first_line": 3,
         "last_line": 9
       },
@@ -3133,7 +3132,7 @@
       ],
       "source": {
         "path": "lectures/ANA1/10.tex",
-        "blob_sha": "a2413cf824776ce668c4d722bc25be17ac945efc",
+        "blob_sha": "7204d9b7d74237c8e6ea767c490c6856b4d9b965",
         "first_line": 10,
         "last_line": 16,
         "evidence_last_line": 24
@@ -3157,7 +3156,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/10.tex",
-        "blob_sha": "a2413cf824776ce668c4d722bc25be17ac945efc",
+        "blob_sha": "7204d9b7d74237c8e6ea767c490c6856b4d9b965",
         "first_line": 25,
         "last_line": 27,
         "evidence_last_line": 36
@@ -3187,7 +3186,7 @@
       ],
       "source": {
         "path": "lectures/ANA1/10.tex",
-        "blob_sha": "a2413cf824776ce668c4d722bc25be17ac945efc",
+        "blob_sha": "7204d9b7d74237c8e6ea767c490c6856b4d9b965",
         "first_line": 37,
         "last_line": 40,
         "evidence_last_line": 50
@@ -3211,11 +3210,11 @@
       "title_origin": "source",
       "status": "proof_in_text",
       "statement_tex": "$(e^z)'=e^z$，$(\\sin z)'=\\cos z$，$(\\cos z)'=-\\sin z$ が $\\C$ 全体で成立する．",
-      "proof_or_solution_tex": "定理\\ref{complexpowerdiff}と第9回の冪級数表示から従う．",
+      "proof_or_solution_tex": "第9回の冪級数はいずれも収束半径が無限大なので，定理\\ref{complexpowerdiff}により任意の $z\\in\\C$ で項別微分できる．指数関数では $\\sum_{n\\ge1}nz^{n-1}/n!=\\sum_{m\\ge0}z^m/m!$ となる．正弦の各項を微分すると $(-1)^nz^{2n}/(2n)!$ となる．余弦では定数項が消え，残る項は $m=n-1$ と置き直すと $-(-1)^mz^{2m+1}/(2m+1)!$ となる．",
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/10.tex",
-        "blob_sha": "a2413cf824776ce668c4d722bc25be17ac945efc",
+        "blob_sha": "7204d9b7d74237c8e6ea767c490c6856b4d9b965",
         "first_line": 51,
         "last_line": 53,
         "evidence_last_line": 56
@@ -3243,7 +3242,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/10.tex",
-        "blob_sha": "a2413cf824776ce668c4d722bc25be17ac945efc",
+        "blob_sha": "7204d9b7d74237c8e6ea767c490c6856b4d9b965",
         "first_line": 57,
         "last_line": 59,
         "evidence_last_line": 62
@@ -3267,7 +3266,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/10.tex",
-        "blob_sha": "a2413cf824776ce668c4d722bc25be17ac945efc",
+        "blob_sha": "7204d9b7d74237c8e6ea767c490c6856b4d9b965",
         "first_line": 63,
         "last_line": 70,
         "evidence_last_line": 73
@@ -3295,7 +3294,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/10.tex",
-        "blob_sha": "a2413cf824776ce668c4d722bc25be17ac945efc",
+        "blob_sha": "7204d9b7d74237c8e6ea767c490c6856b4d9b965",
         "first_line": 74,
         "last_line": 76,
         "evidence_last_line": 83
@@ -3322,7 +3321,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/10.tex",
-        "blob_sha": "a2413cf824776ce668c4d722bc25be17ac945efc",
+        "blob_sha": "7204d9b7d74237c8e6ea767c490c6856b4d9b965",
         "first_line": 84,
         "last_line": 86
       },
@@ -3344,7 +3343,7 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/10.tex",
-        "blob_sha": "a2413cf824776ce668c4d722bc25be17ac945efc",
+        "blob_sha": "7204d9b7d74237c8e6ea767c490c6856b4d9b965",
         "first_line": 87,
         "last_line": 89
       },
@@ -3369,7 +3368,7 @@
       ],
       "source": {
         "path": "lectures/ANA1/11.tex",
-        "blob_sha": "f04fc02c8dd106a904c946f0488c090b69fb7ecc",
+        "blob_sha": "9b43977184dcfc37a351761025ee3dccc649b7e2",
         "first_line": 3,
         "last_line": 10,
         "evidence_last_line": 15
@@ -3394,7 +3393,7 @@
       ],
       "source": {
         "path": "lectures/ANA1/11.tex",
-        "blob_sha": "f04fc02c8dd106a904c946f0488c090b69fb7ecc",
+        "blob_sha": "9b43977184dcfc37a351761025ee3dccc649b7e2",
         "first_line": 16,
         "last_line": 22
       },
@@ -3419,7 +3418,7 @@
       ],
       "source": {
         "path": "lectures/ANA1/11.tex",
-        "blob_sha": "f04fc02c8dd106a904c946f0488c090b69fb7ecc",
+        "blob_sha": "9b43977184dcfc37a351761025ee3dccc649b7e2",
         "first_line": 23,
         "last_line": 26,
         "evidence_last_line": 30
@@ -3443,16 +3442,16 @@
       "title_origin": "source",
       "status": "proof_in_text",
       "statement_tex": "ノルム空間 $X$ とBanach空間 $Y$ に対して $\\mathcal L(X,Y)$ はBanach空間である．",
-      "proof_or_solution_tex": "作用素ノルムでのCauchy列 $(T_n)$ に対して任意の $x$ で\n$\\norm{T_nx-T_mx}\\le\\norm{T_n-T_m}\\norm x$．従って $Tx=\\lim_nT_nx$ が存在する．命題\\ref{normops}により $T$ は線形である．\n$\\varepsilon>0$ に対し $m,n\\ge N$ で $\\norm{T_n-T_m}<\\varepsilon$ とする．固定した $n,x$ で $m\\to\\infty$ とすれば\n$\\norm{T_nx-Tx}\\le\\varepsilon\\norm x$．従って $\\norm{Tx}\\le(\\norm{T_N}+\\varepsilon)\\norm x$ となり $T$ は有界である．単位球で上限をとれば $\\norm{T_n-T}\\le\\varepsilon$ を得る．",
+      "proof_or_solution_tex": "作用素ノルムでのCauchy列 $(T_n)$ に対して任意の $x\\in X$ で $\\norm{T_nx-T_mx}\\le\\norm{T_n-T_m}\\norm x$．従って $Tx=\\lim_nT_nx$ が存在する．命題\\ref{normops}により $T$ は線形である．\n任意の $\\varepsilon>0$ に対し，Cauchy性より $x$ に依存しない正整数 $N$ が存在し，全ての $m,n\\ge N$ で $\\norm{T_n-T_m}<\\varepsilon$ となる．固定した $n,x$ で $m\\to\\infty$ とすれば\n$\\norm{T_nx-Tx}\\le\\varepsilon\\norm x$．従って $\\norm{Tx}\\le(\\norm{T_N}+\\varepsilon)\\norm x$ となり $T$ は有界である．単位球で上限をとれば $\\norm{T_n-T}\\le\\varepsilon$ を得る．",
       "tex_labels": [
         "opcomplete"
       ],
       "source": {
         "path": "lectures/ANA1/11.tex",
-        "blob_sha": "f04fc02c8dd106a904c946f0488c090b69fb7ecc",
+        "blob_sha": "9b43977184dcfc37a351761025ee3dccc649b7e2",
         "first_line": 31,
         "last_line": 33,
-        "evidence_last_line": 39
+        "evidence_last_line": 38
       },
       "explicit_ref_labels": [
         "normops"
@@ -3479,10 +3478,10 @@
       ],
       "source": {
         "path": "lectures/ANA1/11.tex",
-        "blob_sha": "f04fc02c8dd106a904c946f0488c090b69fb7ecc",
-        "first_line": 40,
-        "last_line": 46,
-        "evidence_last_line": 50
+        "blob_sha": "9b43977184dcfc37a351761025ee3dccc649b7e2",
+        "first_line": 39,
+        "last_line": 45,
+        "evidence_last_line": 49
       },
       "explicit_ref_labels": [
         "opproperties",
@@ -3511,10 +3510,10 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/11.tex",
-        "blob_sha": "f04fc02c8dd106a904c946f0488c090b69fb7ecc",
-        "first_line": 51,
-        "last_line": 53,
-        "evidence_last_line": 56
+        "blob_sha": "9b43977184dcfc37a351761025ee3dccc649b7e2",
+        "first_line": 50,
+        "last_line": 52,
+        "evidence_last_line": 55
       },
       "explicit_ref_labels": [
         "complexbound"
@@ -3539,10 +3538,10 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/11.tex",
-        "blob_sha": "f04fc02c8dd106a904c946f0488c090b69fb7ecc",
-        "first_line": 57,
-        "last_line": 60,
-        "evidence_last_line": 64
+        "blob_sha": "9b43977184dcfc37a351761025ee3dccc649b7e2",
+        "first_line": 56,
+        "last_line": 59,
+        "evidence_last_line": 63
       },
       "explicit_ref_labels": [
         "neumann"
@@ -3567,10 +3566,10 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/11.tex",
-        "blob_sha": "f04fc02c8dd106a904c946f0488c090b69fb7ecc",
-        "first_line": 65,
-        "last_line": 67,
-        "evidence_last_line": 75
+        "blob_sha": "9b43977184dcfc37a351761025ee3dccc649b7e2",
+        "first_line": 64,
+        "last_line": 66,
+        "evidence_last_line": 74
       },
       "explicit_ref_labels": [
         "equivnorm",
@@ -3597,10 +3596,10 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/11.tex",
-        "blob_sha": "f04fc02c8dd106a904c946f0488c090b69fb7ecc",
-        "first_line": 76,
-        "last_line": 78,
-        "evidence_last_line": 82
+        "blob_sha": "9b43977184dcfc37a351761025ee3dccc649b7e2",
+        "first_line": 75,
+        "last_line": 77,
+        "evidence_last_line": 81
       },
       "explicit_ref_labels": [],
       "explicit_refs": []
@@ -3621,10 +3620,10 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/11.tex",
-        "blob_sha": "f04fc02c8dd106a904c946f0488c090b69fb7ecc",
-        "first_line": 83,
-        "last_line": 85,
-        "evidence_last_line": 94
+        "blob_sha": "9b43977184dcfc37a351761025ee3dccc649b7e2",
+        "first_line": 82,
+        "last_line": 84,
+        "evidence_last_line": 93
       },
       "explicit_ref_labels": [
         "neumann"
@@ -3648,9 +3647,9 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/11.tex",
-        "blob_sha": "f04fc02c8dd106a904c946f0488c090b69fb7ecc",
-        "first_line": 95,
-        "last_line": 97
+        "blob_sha": "9b43977184dcfc37a351761025ee3dccc649b7e2",
+        "first_line": 94,
+        "last_line": 96
       },
       "explicit_ref_labels": [],
       "explicit_refs": []
@@ -3670,9 +3669,9 @@
       "tex_labels": [],
       "source": {
         "path": "lectures/ANA1/11.tex",
-        "blob_sha": "f04fc02c8dd106a904c946f0488c090b69fb7ecc",
-        "first_line": 98,
-        "last_line": 100
+        "blob_sha": "9b43977184dcfc37a351761025ee3dccc649b7e2",
+        "first_line": 97,
+        "last_line": 99
       },
       "explicit_ref_labels": [],
       "explicit_refs": []
@@ -5542,5 +5541,23 @@
       "4a52fec063e42ac2fc97a390438b161db899402b"
     ],
     "commit": "4a52fec063e42ac2fc97a390438b161db899402b"
+  },
+  "revision_status": "clarity_revision_draft_pending_review",
+  "clarity_revision_2026_12_15": {
+    "base_commit": "059a9e4c238771622e74200d4089b3fe1633d767",
+    "base_ledger_blob_sha": "e1fc23dd5f647372a2f5c9c0c7d6509ecfa38fc3",
+    "edited_ids": [
+      "ANA1-D-1.1",
+      "ANA1-T-3.5",
+      "ANA1-T-3.8",
+      "ANA1-T-7.5",
+      "ANA1-C-10.5",
+      "ANA1-T-11.4"
+    ],
+    "report": "verification/clarity-20261215/README.md",
+    "scope": "改訂草稿。従前の組版・検証・査読履歴は旧版に属する。改訂箇所の形式検証、独立査読、PDF確認は未完了。",
+    "previous_version": {
+      "revision_status": "second_draft_review_pending"
+    }
   }
 }

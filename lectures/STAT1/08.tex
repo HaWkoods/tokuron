@@ -9,10 +9,12 @@
 \statement{例題}{（Gamma分布の二母数）} 形状 $a$，率 $\lambda$ の双方が未知なら，平均 $a/\lambda$ と分散 $a/\lambda^2$ を標本平均と $V_n$ に一致させて
 \[\widehat a=\frac{\bar X^2}{V_n},\qquad\widehat\lambda=\frac{\bar X}{V_n}\]
 を得る．両推定値は正である（$V_n>0$ の場合）．Gamma分布では四次モーメントが有限であり，第2回の定理から $\bar X$ と $V_n$ が真の平均・分散へ集中するので逆写像の連続性により一致する．
-\statement{命題}{（滑らかな関数による平均の変換）} $X_i$ が平均 $\mu$ と有限分散をもち，$g$ は $\mu$ の近傍で微分可能とする．$g(\bar X)$ がそこで定義され，他の標本に対して任意に補完されているなら
+\statement{命題}{（滑らかな関数による平均の変換）} $X_1,\ldots,X_n$ は平均 $\mu$ と有限分散 $\sigma^2$ をもつ独立同分布な標本とし，$\bar X$ をその平均とする．$\mu$ を含む開区間 $I$ 上で $g:I\to\mathbb R$ が微分可能とする．$\bar X\notin I$ では $g(\bar X)$ を例えば $0$ と定めれば
 \[\sqrt n\{g(\bar X)-g(\mu)-g'(\mu)(\bar X-\mu)\}\]
 は0に確率によって集中する．
-\proofhead 微分可能性から $|g(\mu+h)-g(\mu)-g'(\mu)h|\le\eta|h|$ が $|h|<\delta$ で成立するように，任意の $\eta>0$ に対して $\delta>0$ を選べる．例外事象 $|\bar X-\mu|\ge\delta$ の確率は0へ収束する．残りで上の絶対値が $\varepsilon$ を越える確率は $\Pp(\sqrt n|\bar X-\mu|>\varepsilon/\eta)\le\sigma^2\eta^2/\varepsilon^2$ である．最後に $\eta\downarrow0$ とすればよい．一般の極限定理を仮定せず，一次近似の誤差だけを評価した．\proofend
+\proofhead 任意の $\varepsilon>0$ を固定し，表示された量を $Z_n$ とおく．微分可能性から $|g(\mu+h)-g(\mu)-g'(\mu)h|\le\eta|h|$ が $|h|<\delta$ で成立するように，任意の $\eta>0$ に対して $\delta>0$ を選べる．例外事象 $|\bar X-\mu|\ge\delta$ の確率は0へ収束する．残りでは $|Z_n|\le\eta\sqrt n|\bar X-\mu|$ なので，系2.4より
+\[\Pp(|Z_n|>\varepsilon)\le\Pp(|\bar X-\mu|\ge\delta)+\Pp(\sqrt n|\bar X-\mu|>\varepsilon/\eta)\le\frac{\sigma^2}{n\delta^2}+\frac{\sigma^2\eta^2}{\varepsilon^2}.\]
+$\eta$ とそれに応じた $\delta$ を固定して $n\to\infty$ とすれば，確率の上極限は第二項以下である．最後に $\eta\downarrow0$ とすればよい．一般の極限定理を仮定せず，一次近似の誤差だけを評価した．\proofend
 \statement{例題}{（指数率の推定と偏り）} $X_i\iid\operatorname{Exp}(\lambda)$ について $\widehat\lambda=1/\bar X$ とする．$\sum_iX_i\sim\operatorname{Gamma}(n,\lambda)$ だから $n>1$ で $\E\widehat\lambda=n\lambda/(n-1)$ となる．$n>2$ で
 \[\Var(\widehat\lambda)=\frac{n^2\lambda^2}{(n-1)^2(n-2)}.\]
 $(n-1)/\sum_iX_i$ と補正すれば不偏になり，その分散は $\lambda^2/(n-2)$ である．$n=1$ では逆数の平均自体が存在しない．一致性とモーメントの有限性は別の性質である．

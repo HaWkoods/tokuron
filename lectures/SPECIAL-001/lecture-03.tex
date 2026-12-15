@@ -4,7 +4,7 @@
 \[
  \partial\phi(t)=\{s\in\R:\phi(u)\ge\phi(t)+s(u-t)\ (u\in\R)\}.
 \]
-\pf 共役の定義を変形すればよい。\qe
+\pf 任意の実数 $s,t$ に対し $\phi^*(s)=\sup_{u\in\R}(su-\phi(u))\ge st-\phi(t)$ である。両辺が有限のとき，等号は全ての $u\in\R$ で $su-\phi(u)\le st-\phi(t)$ となること，すなわち $\phi(u)\ge\phi(t)+s(u-t)$ と同値である。これが $s\in\partial\phi(t)$ の定義である。\qe
 \st{例}{冪関数} $\phi(t)=|t|^p/p$ ならば $\phi^*(s)=|s|^q/q$，$\partial\phi(t)=\{\sgn(t)|t|^{p-1}\}$ である。特に $t^2/2=\sup_s(ts-s^2/2)$ は平方完成から得られる。
 \st{定理}{冪型汎関数のアフィン表現}\label{th:fenp} $F_p(f)=P_p(f)/p$，$f\in L^p$ とする。このとき
 \begin{align*}
@@ -40,7 +40,7 @@
  c(w)\ge \sup_{f\in D}\left(\int fw\dd\mu-F(f)\right).
 \]
 逆に右辺が有限ならそれを罰則として用いることができる。従って共役は各重みについて許される最小の罰則である。
-\pf 不等式を整理して上限を取る。逆向きは上限の定義から従う。\qe
+\pf 重み $w$ を固定する。任意の $f\in D$ に対し $\int fw\dd\mu-F(f)\le c(w)$ なので，左辺を $f$ について上限に替えても不等号は保たれる。この上限が有限のとき，その値を $c_0(w)$ と書くと，全ての $f\in D$ について $\int fw\dd\mu-F(f)\le c_0(w)$ が成り立つ。移項すれば $c_0(w)$ 自身が許される罰則となる。\qe
 \st{例}{測度の質量にのみ依存する汎関数} 確率空間上で $F(f)=(\int|f|\dd\mu)^p/p$ とすれば，第2回のスカラー Young の等号条件により
 \[
  F(f)=\sup_{a\ge0}\left(a\int|f|\dd\mu-a^q/q\right).

@@ -9,7 +9,7 @@
 \proofhead 期待値の線形性により $\E\bar X_n=\mu$．和の分散公式と無相関性により \[\Var\bar X_n=n^{-2}\sum_i\Var X_{n,i}\le C/n.\]Chebyshevの不等式を適用し，右辺を $n\to\infty$ とする．\proofend
 \statement{系}{（Bernoulli試行の頻度）} $n$ を正整数，$p\in[0,1]$，$\varepsilon>0$ とする． 成功確率 $p$ の独立な $n$ 回の試行で成功数を $S_n$ とすれば
 \[\Pp_n(|S_n/n-p|\ge\varepsilon)\le\frac{p(1-p)}{n\varepsilon^2}.\]
-\proofhead 第9回の二項分布の平均・分散を代入する．\proofend
+\proofhead 独立性より $S_n$ は二項分布に従い，$\E S_n=np$，$\Var S_n=np(1-p)$ である．従って $\E(S_n/n)=p$，$\Var(S_n/n)=n^{-2}np(1-p)=p(1-p)/n$．頻度 $S_n/n$ に二次モーメントによる確率評価を適用する．\proofend
 \statement{例題}{（必要な試行数）} 成功確率 $p$ を相対頻度で推定し，絶対誤差 $0.05$ 以上の確率を $0.05$ 以下にしたい．
 \solutionhead $p(1-p)\le1/4$ だから，$1/(4n\cdot0.05^2)\le0.05$ を満たす $n\ge2000$ で十分である．これは分布によらない上界を用いた保証であり，必要最小の試行数とは限らない．
 \statement{補題}{（指数型極限）} $(u_n)_{n\ge1}$ を実数列とする． $u_n\to0$，$n u_n\to\ell\in\R$ なら $(1+u_n)^n\to e^\ell$．
@@ -20,23 +20,23 @@
 \[\binom nk p_n^k=\frac{(np_n)^k}{k!}\prod_{j=0}^{k-1}(1-j/n)\longrightarrow\lambda^k/k! .\]
 また $p_n\to0$ と前補題から $(1-p_n)^n\to e^{-\lambda}$，$(1-p_n)^{-k}\to1$ である．これらを掛ければよい．\proofend
 \statement{系}{（全変動型の収束）} 上の質量関数を $p^{(n)}_k$，極限のPoisson質量を $q_k$ とすると $\sum_{k\ge0}|p^{(n)}_k-q_k|\to0$．
-\proofhead $K$ を $\sum_{k>K}q_k<\varepsilon$ となるようにとる．有限和の点ごとの収束から，十分大きい $n$ で $\sum_{k\le K}|p^{(n)}_k-q_k|<\varepsilon$．従って $\sum_{k>K}p^{(n)}_k=1-\sum_{k\le K}p^{(n)}_k<2\varepsilon$ であり，全体の絶対差は $4\varepsilon$ 未満となる．\proofend
+\proofhead 任意の実数 $\varepsilon>0$ を固定する．$\sum_{k\ge0}q_k=1$ だから，$n$ に依存せず $\sum_{k>K}q_k<\varepsilon$ となる非負整数 $K$ を選べる．有限和の点ごとの収束から，十分大きい $n$ で $\sum_{k\le K}|p^{(n)}_k-q_k|<\varepsilon$．従って $\sum_{k>K}p^{(n)}_k=1-\sum_{k\le K}p^{(n)}_k<2\varepsilon$ であり，全体の絶対差は $4\varepsilon$ 未満となる．\proofend
 \statement{例題}{（Bernstein多項式）} $f:[0,1]\to\R$ を連続とし $B_nf(x)=\sum_{k=0}^n f(k/n)\binom nk x^k(1-x)^{n-k}$ とおく．
-\solutionhead $S_n\sim\operatorname{Bin}(n,x)$ とすれば $B_nf(x)=\E f(S_n/n)$．$M=\max|f|$ とする．一様連続性から $|u-x|<\delta$ なら $|f(u)-f(x)|<\varepsilon$ となる $\delta$ を選べる．事象を距離 $\delta$ 未満と以上に分け，頻度の評価を用いると
+\solutionhead $S_n\sim\operatorname{Bin}(n,x)$ とすれば $B_nf(x)=\E f(S_n/n)$．$M=\max_{u\in[0,1]}|f(u)|$ とする．任意の $\varepsilon>0$ に対し，一様連続性から全ての $u,x\in[0,1]$ について $|u-x|<\delta$ なら $|f(u)-f(x)|<\varepsilon$ となる $\delta>0$ が存在する．事象を距離 $\delta$ 未満と以上に分け，頻度の評価を用いると
 \[|B_nf(x)-f(x)|\le\varepsilon+2M\Pp(|S_n/n-x|\ge\delta)\le\varepsilon+\frac{M}{2n\delta^2}.\]
 右辺は $x$ によらない．従って任意の連続関数は多項式で一様近似できる．
 \statement{問}{（独立性の必要性）} $X_{n,i}=Y_n$ と全成分が同じ公平な0--1変数であるモデルを作り，頻度が $1/2$ に集中しないことを示せ．
 \statement{問}{（Poisson近似）} $n\ge2$ とし，$n$ 回の独立試行を考える． 各試行の成功確率が $2/n$ のとき，成功が少なくとも一回ある確率の極限を求めよ．
 \statement{問}{（異なる平均）} 弱大数法則の仮定で平均を $\mu_{n,i}$ とし $n^{-1}\sum_i\mu_{n,i}\to\mu$ と仮定する．同じ集中結論を示せ．
 \statement{例題}{（期待値のみ有限の場合の弱法則）} 可算離散分布 $X$ が可積分で平均 $\mu$ をもつとする．各 $n$ についてこの分布をもつ独立な $n$ 個の変数を積空間上にとる．二次モーメントの仮定なしに $\bar X_n$ が $\mu$ に集中することを示す．
-\solutionhead $K>0$ に対し $Y=X\ind_{\{|X|\le K\}}$ とおく．$d_K=\E|X-Y|\to0$ である（絶対収束する和の尾部を任意に小さくできる）．$Y_i$ を各 $X_i$ の同じ切断とすれば独立であり，$|\E Y-\mu|\le d_K$．$d_K<\varepsilon/3$ なら三角不等式から
+\solutionhead 任意の実数 $K>0$ に対し $Y=X\ind_{\{|X|\le K\}}$ とおく．$d_K=\E|X-Y|\to0$ である（絶対収束する和の尾部を任意に小さくできる）．$Y_i$ を各 $X_i$ の同じ切断とすれば独立であり，$|\E Y-\mu|\le d_K$．$d_K<\varepsilon/3$ なら三角不等式から
 \[\Pp(|\bar X_n-\mu|\ge\varepsilon)\le\Pp(|\bar Y_n-\E Y|\ge\varepsilon/3)+\Pp(|\bar X_n-\bar Y_n|\ge\varepsilon/3).\]
 切断変数の分散は $K^2$ 以下なので，和の分散公式（絶対収束する二重和で第7回と同様に証明できる）とChebyshevにより第一項は $9K^2/(n\varepsilon^2)$ 以下．第二項は $|\bar X_n-\bar Y_n|\le n^{-1}\sum_i|X_i-Y_i|$ とMarkovにより $3d_K/\varepsilon$ 以下である．まず $K$ を大きくして第二項を任意に小さくし，その $K$ を固定して $n\to\infty$ とすればよい．
 \statement{問}{（有界な関数による平均）} $X$ は可算離散確率変数とし，$g:\R\to\R$ とする． $X$ が可積分でなくても，実数値関数 $g$ が有界なら独立な同分布標本について $n^{-1}\sum_{i=1}^n g(X_i)$ が $\E g(X)$ に集中することを示せ．
 \statement{例題}{（モンテカルロ積分の有限モデル）} $f:[0,1]\to\R$ を連続とし，整数 $m\ge1$ に対して $U_m$ を $\{1/m,2/m,\ldots,1\}$ 上の一様分布とする．$n$ 個の独立な $U_m$ の値 $U_{m,i}$ から
 \[I_{m,n}=\frac1n\sum_{i=1}^nf(U_{m,i})\]
 を作る．$m,n\to\infty$ のとき $I_{m,n}$ は $\int_0^1 f(x)\,dx$ に確率によって集中する．
-\solutionhead $\mu_m=\E f(U_m)=m^{-1}\sum_{j=1}^mf(j/m)$ はRiemann和なので $I=\int_0^1 f$ に収束する．$M=\max|f|$ とすれば $\Var(f(U_m))\le M^2$．$|\mu_m-I|<\varepsilon/2$ となる $m$ に対して
+\solutionhead $\mu_m=\E f(U_m)=m^{-1}\sum_{j=1}^mf(j/m)$ はRiemann和なので $I=\int_0^1 f$ に収束する．$M=\max|f|$ とすれば $\Var(f(U_m))\le M^2$．任意の $\varepsilon>0$ に対し整数 $m_0$ が存在して，どの $m\ge m_0$ でも $|\mu_m-I|<\varepsilon/2$ となる．このとき三角不等式から
 \[\Pp(|I_{m,n}-I|\ge\varepsilon)\le\Pp(|I_{m,n}-\mu_m|\ge\varepsilon/2)\le\frac{4M^2}{n\varepsilon^2}.\]
 従って離散化の誤差は $m$，標本平均の誤差は $n$ によって制御できる．連続確率空間を構成せずに積分の近似を説明した．
 

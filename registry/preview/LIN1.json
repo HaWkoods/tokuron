@@ -4,11 +4,10 @@
   "course_title": "線形代数学Ⅰ",
   "semester": 1,
   "source_path": "lectures/LIN1/preview.tex",
-  "source_blob_sha": "d0d2c655380b9ad13c72ec9720cd284503e73839",
+  "source_blob_sha": "c60b7f8b3c9cb7e54018732e3dc39ecf918b0551",
   "base_a4_source_blob_sha": "7c44fb8d7ed9ac1287756389acf0c497f857ab31",
   "previous_ledger_blob_sha": "3b4eeb09457f3b801f5a8cad0aa740e67197e97a",
   "previous_ledger_source_blob_sha": "90735d030c4bfde2056b601942712826f9323e51",
-  "revision_status": "exposition_draft_unreconciled",
   "numbering": "provisional LIN1-A4 namespace; same current numbering; old lecture 1 shifted by one",
   "lectures": [
     {
@@ -538,7 +537,7 @@
         "last_line": 77,
         "evidence_last_line": 78
       },
-      "proof_or_solution_tex": "$s,t\\in\\F$ に対し $u+s(v-u)=u+t(v-u)$ ならば $(s-t)(v-u)=0$．$v-u$ の非零成分に着目すれば $s-t=0$ である．",
+      "proof_or_solution_tex": "任意の $s,t\\in\\F$ に対し $u+s(v-u)=u+t(v-u)$ ならば $(s-t)(v-u)=0$．$v\\ne u$ より $v_j-u_j\\ne0$ となる添字 $j\\in\\{1,\\ldots,n\\}$ が存在する．第 $j$ 成分の等式 $(s-t)(v_j-u_j)=0$ を $v_j-u_j$ で割ると $s=t$ を得る．",
       "explicit_ref_labels": [],
       "explicit_refs": []
     },
@@ -947,7 +946,7 @@
         "last_line": 140,
         "evidence_last_line": 147
       },
-      "proof_or_solution_tex": "拡大係数行列を変形する．\n\\[\\begin{aligned}\n&\\left(\\begin{array}{rrr|r}1&2&-1&1\\\\2&3&1&4\\\\3&5&0&5\\end{array}\\right)\\\\\n&\\quad\\longrightarrow\\left(\\begin{array}{rrr|r}1&2&-1&1\\\\0&-1&3&2\\\\0&-1&3&2\\end{array}\\right)\\\\\n&\\quad\\longrightarrow\\left(\\begin{array}{rrr|r}1&2&-1&1\\\\0&-1&3&2\\\\0&0&0&0\\end{array}\\right).\n\\end{aligned}\\]\n自由変数を $z=t\\in\\R$ とおくと $y=3t-2$，$x=5-5t$ である．従って解全体は $(5,-2,0)^t+t(-5,3,1)^t$ ($t\\in\\R$)．",
+      "proof_or_solution_tex": "行番号を $i$ として現在の第 $i$ 行を $R_i$ と書く．まず $R_2$ から $2R_1$，$R_3$ から $3R_1$ を引き，次に新しい $R_3$ から新しい $R_2$ を引く．\n\\[\\begin{aligned}\n&\\left(\\begin{array}{rrr|r}1&2&-1&1\\\\2&3&1&4\\\\3&5&0&5\\end{array}\\right)\\\\\n&\\quad\\longrightarrow\\left(\\begin{array}{rrr|r}1&2&-1&1\\\\0&-1&3&2\\\\0&-1&3&2\\end{array}\\right)\\\\\n&\\quad\\longrightarrow\\left(\\begin{array}{rrr|r}1&2&-1&1\\\\0&-1&3&2\\\\0&0&0&0\\end{array}\\right).\n\\end{aligned}\\]\n自由変数を $z=t\\in\\R$ とおくと $y=3t-2$，$x=5-5t$ である．従って解全体は $(5,-2,0)^t+t(-5,3,1)^t$ ($t\\in\\R$)．",
       "explicit_ref_labels": [],
       "explicit_refs": []
     },
@@ -970,7 +969,7 @@
         "last_line": 148,
         "evidence_last_line": 149
       },
-      "proof_or_solution_tex": "最終行が $(0,0,0\\mid1)$ となる．従って解は存在しない．",
+      "proof_or_solution_tex": "左辺では第三式は第一式と第二式の和である．ところが右辺では $6-(1+4)=1$ となる．従って第三式から第一式と第二式を引くと $0x+0y+0z=1$ となり，解は存在しない．",
       "explicit_ref_labels": [],
       "explicit_refs": []
     },
@@ -1635,7 +1634,7 @@
       "title": "独立列にベクトルを追加する条件",
       "title_origin": "old_ledger_index_candidate",
       "status": "proof_or_solution_in_text",
-      "statement_tex": "体 $\\F$ 上の線形空間 $V$ において，$v_1,\\ldots,v_r$ が線形独立ならば，これに $v$ を加えた列が線形独立であるための必要十分条件は $v\\notin\\Span\\{v_1,\\ldots,v_r\\}$ である．",
+      "statement_tex": "体 $\\F$ 上の線形空間 $V$ において，$v_1,\\ldots,v_r\\in V$ が線形独立ならば，任意の $v\\in V$ について，これに $v$ を加えた列が線形独立であるための必要十分条件は $v\\notin\\Span\\{v_1,\\ldots,v_r\\}$ である．",
       "tex_labels": [
         "addind"
       ],
@@ -1645,7 +1644,7 @@
         "last_line": 225,
         "evidence_last_line": 226
       },
-      "proof_or_solution_tex": "$a_1,\\ldots,a_r,b\\in\\F$ に対して $\\sum a_iv_i+bv=0$ で $b\\ne0$ なら $v$ は先の列の線形結合である．$b=0$ なら独立性からすべての $a_i=0$．逆は命題\\ref{dep}による．",
+      "proof_or_solution_tex": "任意の $a_1,\\ldots,a_r,b\\in\\F$ に対して $\\sum a_iv_i+bv=0$ で $b\\ne0$ なら $v=\\sum_{i=1}^r(-a_i/b)v_i$ は先の列の線形結合である．$b=0$ なら独立性からすべての $a_i=0$．逆は命題\\ref{dep}による．",
       "explicit_ref_labels": [
         "dep"
       ],
@@ -1675,7 +1674,7 @@
         "last_line": 227,
         "evidence_last_line": 228
       },
-      "proof_or_solution_tex": "$v_3=v_1+v_2$ だから線形従属．$a,b\\in\\R$ に対して $av_1+bv_2=(a,a+b,b)^t$ より $\\Span\\{v_1,v_2,v_3\\}=\\{(x,y,z)^t:y=x+z\\}$．$v_1,v_2$ は第一成分と第三成分を比較すれば線形独立である．",
+      "proof_or_solution_tex": "$v_3=v_1+v_2$ だから線形従属．任意の $a,b\\in\\R$ に対して $av_1+bv_2=(a,a+b,b)^t$ より $\\Span\\{v_1,v_2,v_3\\}=\\{(x,y,z)^t:y=x+z\\}$．$v_1,v_2$ は第一成分と第三成分を比較すれば線形独立である．",
       "explicit_ref_labels": [],
       "explicit_refs": []
     },
@@ -4055,7 +4054,7 @@
         "last_line": 617,
         "evidence_last_line": 618
       },
-      "proof_or_solution_tex": "$|\\det(v_1,v_2)|=|1-6|=5$．",
+      "proof_or_solution_tex": "辺ベクトルを列とする行列の行列式は符号付き面積なので，面積は $|\\det(v_1,v_2)|=|1\\cdot1-3\\cdot2|=5$ である．",
       "explicit_ref_labels": [],
       "explicit_refs": []
     },
@@ -5456,5 +5455,23 @@
       "LIN1-A4-C-15.7"
     ],
     "proof_revision_commit": "def1fa68b0f826defd7375302ab53fadf3291191"
+  },
+  "revision_status": "clarity_revision_draft_pending_review",
+  "clarity_revision_2026_12_15": {
+    "base_commit": "059a9e4c238771622e74200d4089b3fe1633d767",
+    "base_ledger_blob_sha": "ebf6268329ca32c854952233fdfe5f8e90800371",
+    "edited_ids": [
+      "LIN1-A4-P-1.11",
+      "LIN1-A4-W-3.7",
+      "LIN1-A4-W-3.8",
+      "LIN1-A4-C-6.5",
+      "LIN1-A4-W-6.6",
+      "LIN1-A4-W-15.8"
+    ],
+    "report": "verification/clarity-20261215/README.md",
+    "scope": "改訂草稿。従前の組版・検証・査読履歴は旧版に属する。改訂箇所の形式検証、独立査読、PDF確認は未完了。",
+    "previous_version": {
+      "revision_status": "exposition_draft_unreconciled"
+    }
   }
 }

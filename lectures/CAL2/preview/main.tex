@@ -123,7 +123,7 @@ $S$ と $I$ はともに $L(f,P)$ と $U(f,P)$ の間にあるから十分小さ
 
 $\int_b^a f=-\int_a^b f$ と約束すれば，三点の順序によらず加法性は成り立つ．定数 $M$ の積分は $M(b-a)$ である．
 \begin{cor}[積分の評価]\label{intbound} 実数 $a<b$，$m,M\in\R$ と可積分関数 $f:[a,b]\to\R$ をとる．$m\le f\le M$ なら $m(b-a)\le\int_a^b f\le M(b-a)$．特に $|\int_a^b f|\le (b-a)\sup_{[a,b]}|f|$．\end{cor}
-\begin{proof} 定理\ref{linearint}を定数関数と比較して適用する．\end{proof}
+\begin{proof} 定理\ref{linearint}の単調性と $\int_a^b c=c(b-a)$（$c$ は実定数）から最初の評価を得る．$K=\sup_{x\in[a,b]}|f(x)|$ とおけば $-K\le f(x)\le K$ なので $m=-K,M=K$ を代入する．\end{proof}
 \begin{thm}[微分積分学の基本定理 I]\label{ftc1} 有界可積分な $f:[a,b]\to\R$ に対し $F(x)=\int_a^x f(t)\dd t$ とおく．$F$ はLipschitz連続であり，$f$ が連続な内点 $x$ では $F'(x)=f(x)$ である．端点 $a$ で $f$ が右連続なら $F'_+(a)=f(a)$，端点 $b$ で左連続なら $F'_-(b)=f(b)$ である．\end{thm}
 \begin{proof} $M=\sup_{[a,b]}|f|$ とすると定理\ref{intervaladd}，系\ref{intbound}より $|F(y)-F(x)|\le M|y-x|$．$x+h\in[a,b]$ となる実数 $h\ne0$ に対し
 \[\frac{F(x+h)-F(x)}h-f(x)=\frac1h\int_x^{x+h}(f(t)-f(x))\dd t.\]
@@ -176,8 +176,8 @@ $u,v$ が $C^1$ 級なら $\int_a^b uv'=[uv]_a^b-\int_a^b u'v$．\end{thm}
 \begin{worked}[部分積分による計算] 実数 $b>0$ とする．$\int_1^b\log x\dd x$ を求めよ．\end{worked}
 \begin{sol} $u=\log x,v=x$ として $[x\log x]_1^b-\int_1^b1\dd x=b\log b-b+1$．\end{sol}
 \begin{df}[広義積分] 実数 $a$ と関数 $f:[a,\infty)\to\R$ について，$f$ が $[a,\infty)$ の各有限閉区間で可積分とする．$\lim_{b\to\infty}\int_a^b f$ が有限に存在するとき $\int_a^\infty f$ は収束するという．有限端点 $b$ で非有界となり得る場合も $\lim_{c\uparrow b}\int_a^c f$ で定める．両端が問題となる場合は内部の一点で分け，両方の収束を要求する．無限遠での極限が $L$ であるとは，任意の $\varepsilon>0$ に対しある $B\ge a$ が存在し，$b>B$ なら $|\int_a^b f-L|<\varepsilon$ となることである．\end{df}
-\begin{thm}[広義積分のCauchy判定]\label{impcauchy} 実数 $a$ と各有限閉区間で可積分な関数 $f:[a,\infty)\to\R$ をとる．$\int_a^\infty f$ が収束することと，任意の $\varepsilon>0$ に対しある $B$ が存在し $B<u<v$ なら $|\int_u^v f|<\varepsilon$ となることは同値である．有限の特異端点についても同様である．\end{thm}
-\begin{proof} $F(b)=\int_a^b f$ とすると必要性は極限の定義と三角不等式による．逆に $F(a+n)$ はCauchy列なので微分積分学 I 定理6.2により $L$ に収束する．$b>B$ について $a+n>b$ かつ $|F(a+n)-L|<\varepsilon/2$ となる自然数 $n$ をとれば $|F(b)-L|<\varepsilon$ となる（仮定は $\varepsilon/2$ に適用する）．有限端点では端点に近づく列を用いる．\end{proof}
+\begin{thm}[広義積分のCauchy判定]\label{impcauchy} 実数 $a$ と各有限閉区間で可積分な関数 $f:[a,\infty)\to\R$ をとる．$\int_a^\infty f$ が収束することと，任意の $\varepsilon>0$ に対しある実数 $B\ge a$ が存在し，任意の実数 $u,v$ について $B<u<v$ なら $|\int_u^v f|<\varepsilon$ となることは同値である．有限の特異端点についても同様である．\end{thm}
+\begin{proof} $F:[a,\infty)\to\R$ を $F(b)=\int_a^b f$ で定める．$F(b)\to L$ なら，任意の $\varepsilon>0$ に対し，$b>B$ で $|F(b)-L|<\varepsilon/2$ となる $B\ge a$ を選べる．$B<u<v$ なら $|\int_u^v f|=|F(v)-F(u)|\le |F(v)-L|+|F(u)-L|<\varepsilon$．逆に $F(a+n)$ はCauchy列なので微分積分学 I 定理6.2により $L$ に収束する．改めて任意の $\varepsilon>0$ に対して仮定を $\varepsilon/2$ に適用し，得られた $B$ より大きい任意の $b$ について $a+n>b$ かつ $|F(a+n)-L|<\varepsilon/2$ となる自然数 $n$ をとれば $|F(b)-L|\le|\int_b^{a+n}f|+|F(a+n)-L|<\varepsilon$ となる．有限端点では端点に近づく列を用いる．\end{proof}
 \begin{thm}[比較判定と絶対収束]\label{impcomp} 実数 $a$ と関数 $f,g:[a,\infty)\to\R$ をとる．$0\le f\le g$ が各有限区間で可積分で，$\int_a^\infty g$ が収束するなら $\int_a^\infty f$ は収束する．また $\int_a^\infty|f|$ が収束するなら $\int_a^\infty f$ も収束する．\end{thm}
 \begin{proof} 順序保存と定理\ref{prodint}により $|\int_u^v f|\le\int_u^v|f|$．定理\ref{impcauchy}を適用すればよい．非負関数の広義積分の収束は有限区間積分が上に有界であることとも同値である（上限の特徴づけ，微分積分学 I 命題2.3）．
 
@@ -199,7 +199,7 @@ $u,v$ が $C^1$ 級なら $\int_a^b uv'=[uv]_a^b-\int_a^b u'v$．\end{thm}
 \begin{proof} 部分和の差に微分積分学 I 定理6.2または命題\ref{complexcomplete}を適用する．最後は $a_n=s_n-s_{n-1}$ による．\end{proof}
 \begin{ex}[等比級数] 複素数 $z$ をとる．$|z|<1$ なら $\sum_{n=0}^\infty z^n=1/(1-z)$ である．有限等比和の公式と微分積分学 I 例題3.6を $|z|$ に適用して従う．$|z|\ge1$ なら一般項が0に収束しない．\end{ex}
 \begin{thm}[正項級数と比較判定]\label{seriescomp} 実数列 $(a_n),(b_n)$ をとる．$a_n\ge0$ なら $\sum a_n$ の収束は部分和の有界性と同値である．特に $0\le a_n\le b_n$ が十分大きい $n$ で成り立ち $\sum b_n$ が収束するなら $\sum a_n$ は収束する．\end{thm}
-\begin{proof} 部分和の単調性と微分積分学 I 定理4.2による．後半は有限個の初項と比較する．\end{proof}
+\begin{proof} 部分和の単調性と微分積分学 I 定理4.2による．後半では全ての $n\ge N$ で比較が成立する整数 $N$ を一つ選ぶ．各 $m\ge N$ に対し $0\le\sum_{n=N}^m a_n\le\sum_{n=N}^m b_n\le\sum_{n=N}^\infty b_n$．左の部分和は単調増加かつ有界であり，有限個の初項を戻しても収束する．\end{proof}
 \begin{df}[絶対収束・条件収束] 実数または複素数の級数 $\sum_{n=1}^\infty a_n$ をとる．$\sum |a_n|$ が収束するとき $\sum a_n$ は絶対収束するという．収束するが絶対収束しないとき条件収束という．\end{df}
 \begin{thm}[絶対収束と並べ替え]\label{absseries} 実数または複素数の絶対収束級数 $\sum_{n\ge1}a_n$ は収束し，任意の全単射 $\sigma:\N\to\N$ による並べ替え $\sum a_{\sigma(n)}$ は同じ和に収束する．\end{thm}
 \begin{proof} 三角不等式と定理\ref{seriesc}により収束する．任意の正の実数 $\varepsilon$ に対し $\sum_{n>N}|a_n|<\varepsilon$ となる自然数 $N$ を選ぶ．十分大きい $m$ で $\{1,\dots,N\}\subset\{\sigma(1),\dots,\sigma(m)\}$．並べ替えた部分和と元の和との差は，残っている添字がすべて $N$ より大きいから，有限和の三角不等式を極限に移して $\varepsilon$ 以下である．
@@ -341,7 +341,7 @@ $h\to0$ で $k\to0$ だから右辺は0に収束し，$k=0$ では左辺も0で�
 \end{thm}
 \begin{proof} $f(b)=f(a)$ なら明らか．そうでなければ $u=(f(b)-f(a))/\norm{f(b)-f(a)}$ とおく．実数値関数 $\phi(t)=\langle u,f(a+t(b-a))\rangle$ は連鎖律により微分可能で，$|\phi'(t)|\le M\norm{b-a}$．微分積分学 I 系12.7により $\phi(1)-\phi(0)=\norm{f(b)-f(a)}\le M\norm{b-a}$．\end{proof}
 \begin{cor}[凸集合上のLipschitz評価]\label{lipschitz} 集合 $K\subset\R^n$ とその開近傍 $U$ 上の写像 $f:U\to\R^m$ をとる．集合 $K$ が凸（任意の二点を結ぶ線分を含む）で，その近傍で微分可能な写像の全微分が $K$ 上で有界ならば写像は $K$ 上Lipschitz連続である．\end{cor}
-\begin{proof} 任意の二点について定理\ref{mvvec}を適用する．\end{proof}
+\begin{proof} 全ての $z\in K$ で全微分の作用素ノルムが $M$ 以下となる実数 $M\ge0$ を固定する．任意の $x,y\in K$ に対し $x+t(y-x)\in K$（$0\le t\le1$）なので，定理\ref{mvvec}より $\|f(y)-f(x)\|\le M\|y-x\|$．\end{proof}
 \begin{worked}[座標変換と偏微分] $x=r\cos\theta,y=r\sin\theta$ とし，$u(r,\theta)=f(x,y)$ とする．$f$ が $C^1$ 級のとき $\partial_r u,\partial_\theta u$ を求めよ．\end{worked}
 \begin{sol} 定理\ref{chain}によって $u_r=f_x\cos\theta+f_y\sin\theta$，$u_\theta=-rf_x\sin\theta+rf_y\cos\theta$．右辺は $(x,y)$ での偏導関数である．\end{sol}
 \begin{problem}[方向微分と全微分] $f(x,y)=x^3/(x^2+y^2)$（原点以外），$f(0,0)=0$ の原点でのすべての方向微分を求め，微分可能性を判定せよ．\end{problem}
@@ -377,7 +377,7 @@ $h\to0$ で $k\to0$ だから右辺は0に収束し，$k=0$ では左辺も0で�
 =\int_{\alpha(x)}^{\beta(x)}D_xg(x,t)h\dd t
  +g(x,\beta(x))D\beta(x)h-g(x,\alpha(x))D\alpha(x)h.\]
 \end{cor}
-\begin{proof} $c\in J$ を固定して $H(x,s)=\int_c^s g(x,t)\dd t$ とおく．定理\ref{paramint}と定理\ref{vecftc}から各変数の偏微分は存在し，連続性は局所的な共通閉区間上での一様評価と端点の変化の評価から従う．従って $H$ は $C^1$ 級である．$H(x,\beta(x))-H(x,\alpha(x))$ に連鎖律を適用する．\end{proof}
+\begin{proof} 任意の $c\in J$ を固定して $H(x,s)=\int_c^s g(x,t)\dd t$ とおく．定理\ref{paramint}と定理\ref{vecftc}から各変数の偏微分は存在し，連続性は局所的な共通閉区間上での一様評価と端点の変化の評価から従う．従って $H$ は $C^1$ 級である．$H(x,\beta(x))-H(x,\alpha(x))$ に連鎖律を適用する．\end{proof}
 \begin{worked}[積分で定まる関数の微分] $F(x)=\int_0^x e^{xt}\dd t$ の導関数を求めよ．\end{worked}
 \begin{sol} 系\ref{movingint}より $F'(x)=e^{x^2}+\int_0^x t e^{xt}\dd t$ である．この式は $x=0$ でも成り立ち $F'(0)=1$ となる．\end{sol}
 \begin{problem}[行列値関数の微分] $A(t)$ が $C^1$ 級の可逆行列値関数なら $(\det A)'=\det A\,\operatorname{tr}(A^{-1}A')$ および $(A^{-1})'=-A^{-1}A'A^{-1}$ を示せ．\end{problem}
@@ -761,7 +761,7 @@ $D_R\subset[-R,R]^2\subset D_{\sqrt2 R}$ であり，非負関数の積分は順
 \begin{worked}[二次形式とGauss積分] 実数 $a,b,c$ をとる．$a>0,ac-b^2>0$ とし $q(x,y)=ax^2+2bxy+cy^2$ とする．$[-R,R]^2$ 上の $e^{-q}$ の積分の $R\to\infty$ における極限を求めよ．\end{worked}
 \begin{sol} 平方完成により $u=\sqrt a(x+by/a),v=\sqrt{c-b^2/a}\,y$ とすれば $q=u^2+v^2$．この可逆線形変換 $A$ の行列式は $\sqrt{ac-b^2}$．線形写像のノルム評価（命題\ref{opest}）を $A,A^{-1}$ に適用すると，ある $s,t>0$ に対し $D_{sR}\subset A([-R,R]^2)\subset D_{tR}$ となる．定理\ref{change}と系\ref{radial}から両端の円板上の積分で挟むと，極限は $\pi/\sqrt{ac-b^2}$ となる．\end{sol}
 \begin{problem}[楕円体] $x^2/a^2+y^2/b^2+z^2/c^2\le1$ ($a,b,c>0$) の体積を求めよ．\end{problem}
-\begin{problem}[Gauss積分の応用] 実数 $\alpha>0$ とする．$\alpha>0$ に対し $\int_\R e^{-\alpha x^2}\dd x$ を求めよ．また部分積分を用い $\int_\R x^2e^{-\alpha x^2}\dd x$ を求めよ．\end{problem}
+\begin{problem}[Gauss積分の応用] 実数 $\alpha>0$ とする．任意の実数 $\alpha>0$ に対し $\int_\R e^{-\alpha x^2}\dd x$ を求めよ．また部分積分を用い $\int_\R x^2e^{-\alpha x^2}\dd x$ を求めよ．\end{problem}
 
 \Needspace{8\baselineskip}\section*{後続講義への接続}\addcontentsline{toc}{section}{後続講義への接続}
 \begin{description}

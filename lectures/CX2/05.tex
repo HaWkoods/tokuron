@@ -21,7 +21,7 @@ $b=0$ も直接同じ結果となる．$a=1+r^2,b=-2r$ ($0\le r<1$) と置けば
 \statement{例題}{（分母の次数差と積分路）} $f(z)=z/(1+z^2)$ では次数差が1であり，絶対積分は収束しない．上半円積分は $i\pi$ に収束する（$f(z)=1/z+O(z^{-3})$）．留数定理による全閉曲線積分は $i\pi$ で，対称区間 $[-R,R]$ の積分が0であることと整合する．大円の寄与が消えるという仮定を忘れてはならない．
 \statement{定義}{（Cauchyの主値）} 実軸上で局所可積分な関数の無限遠での対称主値を $\mathrm{PV}\int_\R f=\lim_{R\to\infty}\int_{-R}^R f$ と定める（極限が存在するとき）．有限点 $a$ の主値は $a$ の両側を同じ半径 $\varepsilon$ だけ除いた積分の極限で定める．通常の広義積分が存在すれば主値と一致するが，逆は一般に成り立たない．
 \statement{命題}{（実軸上の単純極の回避）} $f$ が実軸上の点 $a$ で単純極を持ち，その近傍で $f(z)=c/(z-a)+h(z)$，$h$ は正則とする．$a-\varepsilon$ から $a+\varepsilon$ へ上半円で回避した積分は $\varepsilon\downarrow0$ で $-i\pi c$ に収束する．下半円の場合は $i\pi c$ である．
-\proofhead 上半円では $z=a+\varepsilon e^{it}$ ($\pi\ge t\ge0$) と置くと $\int c/(z-a)\dd z=ic\int_\pi^0\dd t=-i\pi c$．正則部分の積分は長さ $\pi\varepsilon$ と近傍での有界性から零に近づく．下半円も向きを確認すればよい．\proofend
+\proofhead 上半円では $z=a+\varepsilon e^{it}$ ($\pi\ge t\ge0$) と置くと $\int c/(z-a)\dd z=ic\int_\pi^0\dd t=-i\pi c$．$h$ が正則な近傍内に閉円板 $|z-a|\le r$（$r>0$）を取り，$M=\max_{|z-a|\le r}|h(z)|$ とする．$0<\varepsilon<r$ のとき正則部分の積分の絶対値は $\pi\varepsilon M$ 以下である．下半円は $t$ を $-\pi$ から $0$ まで動かすから，主部の積分は $ic\int_{-\pi}^0\dd t=i\pi c$ となる．\proofend
 \statement{問}{（有理関数）} $\int_\R (x^2+1)^{-1}(x^2+4)^{-1}\dd x$ を留数定理で計算せよ．
 \statement{問}{（周期積分）} $|r|<1$ のとき $\int_0^{2\pi}\cos t/(1-2r\cos t+r^2)\dd t$ を求めよ．
 

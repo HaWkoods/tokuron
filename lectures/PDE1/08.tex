@@ -5,15 +5,15 @@
 \[
  \max_{\overline Q_T}u\le\max_{\partial_pQ_T}u.
 \]
-\proofhead $\varepsilon>0$ とし $v=u-\varepsilon t$ とおく．$v_t-\kappa v_{xx}<0$．もし最大点が放物型境界にないなら，空間方向の二階微分 $v_{xx}\le0$，時間方向は $v_t=0$（$t<T$）または $v_t\ge0$（$t=T$ の左微分）である．従って $v_t-\kappa v_{xx}\ge0$ となり矛盾．よって $\max v\le\max_{\partial_pQ_T}u$．$u=v+\varepsilon t$ により $\max u\le\max_{\partial_pQ_T}u+\varepsilon T$，$\varepsilon\downarrow0$ とする．\proofend
+\proofhead 任意の実数 $\varepsilon>0$ を固定し，$(x,t)\in\overline Q_T$ に対して $v(x,t)=u(x,t)-\varepsilon t$ とおく．$v_t-\kappa v_{xx}=(u_t-\kappa u_{xx})-\varepsilon\le-\varepsilon<0$．もし最大点が放物型境界にないなら，空間方向の二階微分 $v_{xx}\le0$，時間方向は $v_t=0$（$t<T$）または $v_t\ge0$（$t=T$ の左微分）である．従って $v_t-\kappa v_{xx}\ge0$ となり矛盾．よって $\max v\le\max_{\partial_pQ_T}u$．$u=v+\varepsilon t$ により $\max u\le\max_{\partial_pQ_T}u+\varepsilon T$，$\varepsilon\downarrow0$ とする．\proofend
 \statement{系}{（比較原理）}実数 $L,T,\kappa>0$ と，熱方程式の最大値原理の正則性条件を満たす実数値関数 $u,v$ について，$Q_T$ 上で $u_t-\kappa u_{xx}\le v_t-\kappa v_{xx}$ かつ $u\le v$ on $\partial_pQ_T$ なら $u\le v$ on $\overline Q_T$．
-\proofhead 差 $u-v$ に最大値原理を適用する．\proofend
+\proofhead $w=u-v$ とおくと $w_t-\kappa w_{xx}=(u_t-\kappa u_{xx})-(v_t-\kappa v_{xx})\le0$．放物型境界で $w\le0$ だから，最大値原理から閉長方形全体で $w\le0$ を得る．\proofend
 \statement{系}{（一意性と連続依存性）}二つの熱方程式の解 $u,v$ に対して
 \[
  \max_{\overline Q_T}|u-v|\le\max_{\partial_pQ_T}|u-v|.
 \]
 特に初期・境界データが等しければ解は一意である．
-\proofhead $u-v,v-u$ にそれぞれ最大値原理を適用する．\proofend
+\proofhead $M=\max_{\partial_pQ_T}|u-v|$ とおく．$u-v$ と $v-u$ はともに同次熱方程式を満たし，放物型境界で $M$ 以下である．両者に最大値原理を適用すると全域で $-M\le u-v\le M$ となる．特に同じデータに対しては $M=0$ である．\proofend
 \statement{例題}{}零境界条件の下で初期温度が $0\le f\le M$ なら $0\le u\le M$ である．
 \solutionhead 定数関数 $0,M$ は熱方程式の解であり，境界上で比較条件を満たす．初期温度が非負でも級数の各係数や各部分和が非負とは限らないが，解全体は非負となる．\proofend
 \statement{命題}{（発熱項の評価）}$u_t-\kappa u_{xx}=F$，$|F|\le M$ とする．放物型境界で $|u|\le B$ なら $|u(x,t)|\le B+Mt$．
@@ -40,7 +40,7 @@
 \]
 従って極限は第7回の級数に一致する．任意の偏微分の級数も正の時刻で局所一様収束するため，項別微分によって方程式が成立する．一意性は最大値原理から従う．\proofend
 \statement{系}{（適切性）}端点値零の連続初期値の空間に最大ノルムを入れると，零Dirichlet熱方程式は適切である．
-\proofhead 前定理は存在を，最大値原理は一意性と連続依存性を与える．\proofend
+\proofhead 解の存在は前定理による．二つの初期値 $f,g$ に対応する解を $u,v$ とする．両解は両端で零なので，放物型境界上の差の最大値は初期時刻での最大絶対差 $\|f-g\|_\infty$ である．従って任意の $T>0$ で $\max_{\overline Q_T}|u-v|\le\|f-g\|_\infty$．$f=g$ なら一意性を，一般には初期値への連続依存性を得る．\proofend
 \statement{例題}{}$f(x)=\min(x,L-x)$ の正弦係数を求めよ．
 \solutionhead $a=L/2$ とおく．$[0,a]$ と $[a,L]$ で別々に部分積分すると中間点の境界項は相殺され，
 \[

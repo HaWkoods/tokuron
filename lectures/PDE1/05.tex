@@ -16,7 +16,7 @@
 である（$y=0$ では連続延長により $K_N(0)=N$）．
 \proofhead 積を展開すると指数 $n=j-k$ の項数は $N-|n|$ ($|n|<N$) である．従って $N^{-1}\sum_{k=0}^{N-1}D_k$ に一致する．等比級数を用いて最後の式を得る．また $K_N\ge0$，$\frac1{2\pi}\int K_N=1$ は定数項が1であることから従う．\proofend
 \statement{定理}{（Fejérの定理）}連続な $2\pi$ 周期関数 $f$ に対して $\sigma_N f\to f$ は一様収束する．
-\proofhead $f$ は一様連続である．$\varepsilon>0$ に対し $0<\delta<\pi$ を $|y|<\delta$ なら $|f(x-y)-f(x)|<\varepsilon$ となるよう選ぶ．核は非負で積分の正規化値が1なので，差の積分を $|y|<\delta$ とその補集合に分けると
+\proofhead $f$ は周期性と閉区間上の一様連続性から実軸全体で一様連続である．任意の実数 $\varepsilon>0$ に対し，$N$ に依存しない $0<\delta<\pi$ を，全ての実数 $x,y$ について $|y|<\delta$ なら $|f(x-y)-f(x)|<\varepsilon$ となるよう選ぶ．核は非負で積分の正規化値が1なので，差の積分を $|y|<\delta$ とその補集合に分けると
 \[
  |\sigma_Nf(x)-f(x)|
  \le\varepsilon+
@@ -36,7 +36,7 @@
 \small 核の積分は一定であり，$N$ が増すと原点の近傍に集中する．
 \end{center}
 \statement{系}{（Fourier係数の一意性）}二つの連続周期関数のFourier係数が全て一致するなら，関数は一致する．
-\proofhead 差の部分和もFejér平均も零なので，Fejérの定理より差は零である．\proofend
+\proofhead 二つの関数を $f,g$ とし $h=f-g$ とおく．各整数 $k$ について $\widehat h(k)=\widehat f(k)-\widehat g(k)=0$ だから，どの部分和も零であり，その平均 $\sigma_Nh$ も零である．Fejérの定理より $\sigma_Nh$ は $h$ に一様収束するので $h=0$ である．\proofend
 \statement{系}{（三角多項式による一様近似）}連続周期関数は三角多項式で一様近似できる．さらに
 \[
  \frac1{2\pi}\int_{-\pi}^{\pi}|f|^2

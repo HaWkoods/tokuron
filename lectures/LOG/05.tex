@@ -29,7 +29,7 @@
 \statement{定理}{（命題論理のコンパクト性定理）}式集合 $\Gamma$ が充足可能であるための必要十分条件は，全ての有限部分集合が充足可能であることである．
 \proofhead 必要性は明らか．十分性について，$\Gamma$ が充足不能なら $\Gamma\models\bot$ であり完全性から $\Gamma\vdash\bot$．導出の有限性によって有限部分集合 $\Gamma_0$ から $\bot$ が導出される．健全性から $\Gamma_0$ は充足不能であり仮定に反する．\proofend
 \statement{系}{（帰結の有限性）}$\Gamma\models A$ ならある有限部分集合 $\Gamma_0\subset\Gamma$ について $\Gamma_0\models A$．
-\proofhead 完全性，導出の有限性，健全性の順に適用する．\proofend
+\proofhead $\Gamma\models A$ と仮定する．完全性より $\Gamma$ を仮定とする $A$ の導出が存在する．その一つを固定し，そこで実際に用いた $\Gamma$ の仮定全体を $\Gamma_0$ とする．導出は有限なので $\Gamma_0$ は有限であり，同じ導出が $\Gamma_0\vdash A$ を示す．健全性により $\Gamma_0\models A$ である．\proofend
 \statement{例題}{（有限の証明と無限の仮定）}$\Gamma=\{p_0\}\cup\{p_n\to p_{n+1}:n\ge0\}$ とする．
 \solutionhead 任意の $k\ge0$ について $\Gamma\models p_k$ である．実際，$p_0$ が真であり各含意が真なので帰納法により $p_k$ は真である．この帰結は有限部分集合 $\{p_0,p_0\to p_1,\ldots,p_{k-1}\to p_k\}$ によって既に成立する．一方，全ての $p_k$ を帰結する単一の有限部分集合は存在しない．有限部分集合に現れない変数を偽とする評価を考えればよい．\proofend
 \statement{問}{}無矛盾集合 $\Gamma$ が極大無矛盾であることと，全ての式 $A$ について $A\in\Gamma$ または $\neg A\in\Gamma$ が成り立つことは同値であることを示せ．

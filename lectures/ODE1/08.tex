@@ -19,7 +19,7 @@
  \|u(t)-u_k(t)\|+\|u_k(t)-u_k(t_0)\|+\|u_k(t_0)-u(t_0)\|
 \]
 と評価する．$u_k$ の連続性から十分小さい $|t-t_0|$ に対して中央の項が $\varepsilon/3$ 未満になるので，$u$ は連続である．ゆえに $u\in C(J,\mathbb R^n)$ で上限距離で収束する．\proofend
-\statement{系}{（閉球値の関数空間）} 非空コンパクト区間 $J=[a,b]\subset\mathbb R$ をとり，$C(J,\mathbb R^n)$ に一様距離 $d_\infty$ を入れる．$s\in J,\ x\in\mathbb R^n,\ R>0$ に対し
+\statement{系}{（閉球値の関数空間）} 非空コンパクト区間 $J=[a,b]\subset\mathbb R$ をとり，$C(J,\mathbb R^n)$ に一様距離 $d_\infty$ を入れる．任意の $s\in J,\ x\in\mathbb R^n,\ R>0$ に対し
 \[
  X=\{u\in C(J,\mathbb R^n):u(s)=x,\ \|u(t)-x\|\le R\ (t\in J)\}
 \]
@@ -31,7 +31,7 @@
  \le(b-a)\max_{[a,b]}\|g\|.
 \]
 \proofhead Riemann和ごとに三角不等式を適用し，分割の幅を零に近づける．ノルムの連続性から第一式，積分の順序性から第二式が従う．\proofend
-\statement{定義}{（Picard作用素）} 時刻 $s\in\mathbb R$，初期値 $x\in\mathbb R^n$，実数 $h,R>0$ をとる．$J=[s-h,s+h]$，$B=\overline B(x,R)$ とし，$f$ は $J\times B$ 上連続とする．$u\in X$ に対して
+\statement{定義}{（Picard作用素）} 時刻 $s\in\mathbb R$，初期値 $x\in\mathbb R^n$，実数 $h,R>0$ をとる．$J=[s-h,s+h]$，$B=\overline B(x,R)$ とし，$f$ は $J\times B$ 上連続とする．任意の $u\in X$ に対して
 \[
                       (Tu)(t)=x+\int_s^t f(w,u(w))\,dw
 \]

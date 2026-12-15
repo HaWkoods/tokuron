@@ -38,7 +38,7 @@
 \proofhead 必要性：初等部分構造なら左辺は $\mathcal N$ でも真である．その証人 $d\in N$ を取り初等性により $\mathcal M\models B(d,\boldsymbol b)$．
 十分性：式について構造帰納法を行う．原子式，$\bot$，含意の段階は前命題と同じである．全称式 $\forall x B$ が $\mathcal M$ で真なら任意の $d\in N$ で $B(d,\boldsymbol b)$ が $\mathcal M$ で真であり，帰納法の仮定により $\mathcal N$ でも真なので全称式は $\mathcal N$ で真となる．逆に $\mathcal M$ で偽なら $\mathcal M\models\exists x\neg B(x,\boldsymbol b)$ である．条件によりある $d\in N$ で $\mathcal M\models\neg B(d,\boldsymbol b)$．帰納法の仮定を $B$ に用いれば $\mathcal N$ でも $B(d,\boldsymbol b)$ は偽であるから全称式は偽となる．従って全構成子で真偽が一致する．\proofend
 \statement{定理}{（下降Löwenheim--Skolemの定理：可算言語）}$L$ が可算言語，$\mathcal M$ が $L$ 構造，$A\subset M$ が高々可算とする．$A$ を含む高々可算の初等部分構造 $\mathcal N\preceq\mathcal M$ が存在する．
-\proofhead $a_0\in M$ を取り $A_0=A\cup\{a_0\}$ とする．$A_n$ を高々可算の集合として構成済みとする．全ての式 $B(x,\boldsymbol y)$ と $\boldsymbol b\in A_n^m$ で $\mathcal M\models\exists x B(x,\boldsymbol b)$ となるものに対して，証人 $d_{B,\boldsymbol b}\in M$ を一つ選ぶ．選択公理（集合と論理 第13回）を使用する．
+\proofhead 構造の台集合 $M$ は空でないので，元 $a_0\in M$ を一つ選び $A_0=A\cup\{a_0\}$ とする．これにより $A=\varnothing$ でも構成する部分構造の台は空にならない．$A_n$ を高々可算の集合として構成済みとする．全ての式 $B(x,\boldsymbol y)$ と $\boldsymbol b\in A_n^m$ で $\mathcal M\models\exists x B(x,\boldsymbol b)$ となるものに対して，証人 $d_{B,\boldsymbol b}\in M$ を一つ選ぶ．選択公理（集合と論理 第13回）を使用する．
 \[
  A_{n+1}=A_n\cup\{d_{B,\boldsymbol b}:
                  \mathcal M\models\exists x B(x,\boldsymbol b)\}.

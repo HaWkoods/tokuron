@@ -2,7 +2,7 @@
 位相空間の同相型を分類することは一般に難しい．そこで連続変形の下で保存される量を構成する．以下 $I=[0,1]$ とし，積空間には積位相を入れる．
 \statement{定義}{（ホモトピー）}位相空間 $X,Y$ と連続写像 $f,g:X\to Y$ に対し，$I=[0,1]$ とおく．連続写像 $H:X\times I\to Y$ で $H(x,0)=f(x), H(x,1)=g(x)$ を満たすものをホモトピーという．このとき $f\simeq g$ と書く．部分集合 $A\subset X$ 上で $H(a,t)=f(a)$ が成り立つとき，$A$ を固定するホモトピーという．
 \statement{命題}{}位相空間 $X,Y$ 間のホモトピーは連続写像 $X\to Y$ 全体の同値関係であり，合成と両立する．
-\proofhead 恒等的な変形 $H(x,t)=f(x)$，逆向きの変形 $H(x,1-t)$ を用いる．$H:f\simeq g,\ K:g\simeq h$ の推移性は
+\proofhead 連続写像 $f,g,h:X\to Y$ を取る．$H:X\times I\to Y$，$H(x,t)=f(x)$ は $f$ から自身への変形である．また $f$ から $g$ への変形 $H$ があれば $(x,t)\mapsto H(x,1-t)$ は $g$ から $f$ への変形である．$H:f\simeq g,\ K:g\simeq h$ の推移性は
 \[
 L(x,t)=\begin{cases}H(x,2t)&t\leq1/2,\\K(x,2t-1)&t\geq1/2\end{cases}
 \]
@@ -10,13 +10,13 @@ L(x,t)=\begin{cases}H(x,2t)&t\leq1/2,\\K(x,2t-1)&t\geq1/2\end{cases}
 \statement{定義}{（ホモトピー同値）}位相空間 $X,Y$ の間の連続写像 $f:X\to Y,g:Y\to X$ が $gf\simeq1_X,fg\simeq1_Y$ を満たすとき $X,Y$ はホモトピー同値である．一点とホモトピー同値な空間を可縮という．
 \statement{定義}{（変形収縮）}包含 $i:A\hookrightarrow X$ に対し $ri=1_A$ となる連続写像 $r:X\to A$ を収縮という．$ir\simeq1_X$ が $A$ を固定して成り立つとき $A$ は変形収縮先である．
 \statement{例題}{}$\mathbb R^n\setminus\{0\}$ は $S^{n-1}$ に変形収縮する．
-\solutionhead $r(x)=x/\|x\|$ とおく．
+\solutionhead $X=\mathbb R^n\setminus\{0\}$ とおく．$r:X\to S^{n-1}$ を $r(x)=x/\|x\|$ で定める．各 $(x,t)\in X\times[0,1]$ に対し
 \[
 H(x,t)=\bigl(1-t+t/\|x\|\bigr)x
 \]
 の係数は常に正であり，単位球面の各点を固定する．したがって原点を通らずに半径だけを変えられる．\proofend
 \statement{例題}{}凸集合 $C$ は空でなければ可縮である．
-\solutionhead $a\in C$ を固定し $H(x,t)=(1-t)x+ta$ とすればよい．一方，円周は凸でなく，後に可縮でないことを示す．\proofend
+\solutionhead 空でないので一点 $a\in C$ を選べる．凸性により全ての $x\in C,t\in[0,1]$ に対し $(1-t)x+ta\in C$．従って $H:C\times[0,1]\to C$，$H(x,t)=(1-t)x+ta$ は恒等写像から定値写像へのホモトピーである．一方，円周は凸でなく，後に可縮でないことを示す．\proofend
 \statement{命題}{}位相空間 $X$ と可縮空間 $Y$ に対し，任意の二つの連続写像 $f,g:X\to Y$はホモトピックである．
 \proofhead 可縮性より恒等写像はある定値写像 $c$ にホモトピックである．合成との両立により任意の $f,g$ は $c\circ f=c\circ g$ にホモトピックである．\proofend
 \statement{問}{}環状領域 $\{x:1\leq\|x\|\leq2\}$ の変形収縮先を与えよ．
