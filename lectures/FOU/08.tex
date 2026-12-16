@@ -1,0 +1,93 @@
+\lecture{急減少関数上の反転と内積}
+反転公式の仮定が、変換する前から確かめられる空間を選ぶ。
+その空間で内積を計算し、後で一般の二乗可積分関数へ移るための橋を架ける。
+
+\statement{命題}{（Schwartz空間上の逆写像）}
+$\Fou$ と $\invF$ は $\Sc(\Rd)$ からそれ自身への互いに逆な線形全単射である。
+任意の $f,g\in\Sc(\Rd)$ に対し、すべての $\xi\in\Rd$ で
+$\wh{fg}(\xi)=(\wh f*\wh g)(\xi)$ が成り立つ。
+\proofhead
+定理5.4により $\Fou$ はこの空間を保つ。反転 $x\mapsto-x$ による合成でも
+定義5.2の各上限は変わらないので $\invF$ も保つ。補題5.3と定理7.3、問7.7から
+両方の合成は恒等写像である。ここでは連続性から全点で一致する。
+任意の $f,g,\xi$ を固定し、$g$ を反転公式で書くと
+\[
+ \wh{fg}(\xi)
+ =\int\!\!\int f(x)\wh g(\eta)e^{-2\pi i x\cdot(\xi-\eta)}\diff\eta\diff x
+ =\int \wh f(\xi-\eta)\wh g(\eta)\diff\eta .
+\]
+交換の根拠は $\norm f_1\norm{\wh g}_1<\infty$ である。\proofend
+
+\statement{補題}{（平滑化による急減少関数の構成）}
+$h\in C_c(\Rd)$、$t>0$ なら $G_t*h\in\Sc(\Rd)$ である。
+\proofhead
+$h,t$ を固定する。$\supp h\subset\{y:|y|\le R\}$ となる $R>0$ を一つ取る。
+任意の多重指数 $\alpha$ について
+\[
+ \partial^\alpha(G_t*h)(x)=\int (\partial^\alpha G_t)(x-y)h(y)\diff y .
+\]
+実際、$G_t$ の各導関数は有界で、差商は次の導関数の上限と $|h(y)|$ との積で
+抑えられる。これは $y$ について可積分なので、一階ずつ優収束を適用できる。
+同じ上限評価で各導関数の連続性も従う。任意の $N\in\Nzero$ を固定すると、
+台の上で $1+|x|\le(1+R)(1+|x-y|)$ となるから
+\[
+ (1+|x|)^N|\partial^\alpha(G_t*h)(x)|
+ \le(1+R)^N\norm h_1\sup_z(1+|z|)^N|\partial^\alpha G_t(z)|.
+\]
+右辺は定理6.1により有限で $x$ によらない。\proofend
+
+\statement{定理}{（Schwartz空間の稠密性）}
+$1\le p<\infty$ なら $\Sc(\Rd)$ は $L^p(\Rd)$ で稠密である。
+$f\in L^1(\Rd)\cap L^p(\Rd)$ なら両方のノルムで $f$ に収束する共通の列を取れる。
+\proofhead
+$p$ と $f\in L^p$ を任意に固定する。補題4.1で $h_n\in C_c$ を $f$ に近づける。
+$f\in L^1$ のときは同時近似を選ぶ。各正整数 $n$ で $h_n$ を先に固定し、
+定理4.4によって $\norm{G_{t_n}*h_n-h_n}_p<1/n$ かつ
+$\norm{G_{t_n}*h_n-h_n}_1<1/n$ となる $0<t_n<1/n$ を取る。
+$h_n$ は両空間に属するので二つの条件を同時に課せる。補題8.2により
+$\varphi_n=G_{t_n}*h_n$ は急減少し、三角不等式で所要の収束を得る。\proofend
+
+\statement{定理}{（急減少関数に対するPlancherelの等式）}
+$f,g\in\Sc(\Rd)$ に対し、関数解析学Ⅰ 定義7.1と同じく
+$\ip f g=\int\overline{f(x)}g(x)\diff x$ とすると
+\[
+ \ip{\wh f}{\wh g}=\ip f g,\qquad \norm{\wh f}_2=\norm f_2 .
+\]
+\proofhead
+$f,g$ を任意に固定する。第1変数を共役に取るので、$\wh f$ の積分に現れる
+指数の符号が反転する。$\norm f_1\norm{\wh g}_1<\infty$ から順序を交換して
+\[
+ \int\overline{\wh f(\xi)}\wh g(\xi)\diff\xi
+ =\int\overline{f(x)}
+     \left(\int e^{2\pi i x\cdot\xi}\wh g(\xi)\diff\xi\right)\diff x
+ =\int\overline{f(x)}g(x)\diff x .
+\]
+最後は命題8.1である。$g=f$ として非負の平方根を取る。\proofend
+
+\statement{例題}{（自己相関と周波数）}
+$f\in\Sc(\Rd)$ に対し $A(h)=\int\overline{f(x)}f(x+h)\diff x$（$h\in\Rd$）
+を $|\wh f|^2$ から復元せよ。
+\solutionhead
+任意の $h$ を固定する。$x\mapsto f(x+h)$ は $1+|x|\le(1+|h|)(1+|x+h|)$
+から急減少する。命題2.1と定理8.4より
+\[
+ A(h)=\ip f{\tau_{-h}f}=\int e^{2\pi i h\cdot\xi}|\wh f(\xi)|^2\diff\xi .
+\]
+$h=0$ とするとノルムの等式に戻る。例題2.4で失われた移動量は
+自己相関に対しては変数の置換で初めから消えている。\proofend
+
+\statement{問}{（平行移動の距離）}
+$f\in\Sc(\Rd)$、$h\in\Rd$ に対して $\norm{\tau_h f-f}_2^2$ を
+$\sin^2(\pi h\cdot\xi)$ を用いた積分として表せ。
+\solutionhead
+定理8.4と命題2.1により、与えられた差の変換は
+$(e^{-2\pi i h\cdot\xi}-1)\wh f(\xi)$。
+絶対値の二乗を積分すると $4\int\sin^2(\pi h\cdot\xi)|\wh f(\xi)|^2\diff\xi$ である。\proofend
+
+\statement{問}{（一次微分の二乗積分）}
+$f\in\Sc(\Rd)$ の $\norm{\nabla f}_2^2:=\sum_{j=1}^d\norm{\partial_j f}_2^2$
+を $\wh f$ で表せ。
+\solutionhead
+任意の $j$ について定理8.4を $\partial_j f$ に適用し、定理5.4を用いる。
+$\sum_j|2\pi i\xi_j|^2=4\pi^2|\xi|^2$ なので
+$\norm{\nabla f}_2^2=4\pi^2\int|\xi|^2|\wh f(\xi)|^2\diff\xi$ となる。\proofend

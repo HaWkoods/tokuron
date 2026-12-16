@@ -1,0 +1,89 @@
+% !TeX program = pLaTeX
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt,nomag,dvipdfmx]{jsarticle}
+\input{../../tex/tokuron-preamble.tex}
+\usepackage{lmodern}
+\def\pgfsysdriver{pgfsys-dvipdfmx.def}
+\usepackage{tikz}
+\renewcommand{\lecture}[1]{\par\Needspace{9\baselineskip}\section{#1}}
+\let\foustatement\statement
+\renewcommand{\statement}[2]{\par\Needspace{3\baselineskip}\foustatement{#1}{#2}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Rd}{\mathbb R^d}
+\newcommand{\Nzero}{\mathbb N_0}
+\newcommand{\Sc}{\mathcal S}
+\newcommand{\Fou}{\mathcal F}
+\newcommand{\invF}{\mathcal I}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\diff}{\,\mathrm d}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\wc}[1]{\check{#1}}
+\DeclareMathOperator{\sinc}{sinc}
+\DeclareMathOperator{\supp}{supp}
+\begin{document}
+\tokuronheader{Fourier解析学}
+\raggedbottom
+\begin{center}
+{\large 特論\quad 三年次後期}\par\medskip
+{\LARGE\bfseries Fourier解析学}\par\medskip
+全15回\quad 第1稿・確認版（執筆中）
+\end{center}
+
+\noindent\textbf{長さ1の窓を通して何が見えるか。}\quad
+直線上の関数を長さ1の区間で切り取る。切り取る操作は一見局所的だが、
+周波数に移ると全域に影響が及ぶ。逆に周波数を有限の幅に絞ると、
+関数の値を一定間隔で知るだけで曲線全体が定まる。この二つの現象を、
+同じ関数 $\sin(\pi x)/(\pi x)$ が結び付ける。
+
+手掛かりは積分と内積である。第1--7回では絶対収束する積分を出発点に、
+どの点で関数値が戻るかを調べる。第8--11回では二乗平均で測る近似に移り、
+直交展開から標本化定理を導く。第12--15回では離散和、熱の伝播、
+調和関数、位置と周波数の集中を扱う。
+
+\medskip
+\noindent\textbf{前提}\quad
+解析学ⅠのFourier級数、解析学ⅡのLebesgue積分、関数解析学Ⅰの
+$L^p$ 空間とHilbert空間、複素解析学Ⅱの留数定理を用いる。
+関数解析学Ⅱは前提としない。各回の問には解を付した。
+本稿は全項目の検証と独立査読を終える前の確認用である。
+
+\begingroup
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{0em}{2.4em}}
+\makeatother
+\tableofcontents
+\endgroup
+\clearpage
+\input{01.tex}
+\input{02.tex}
+\input{03.tex}
+\input{04.tex}
+\input{05.tex}
+\input{06.tex}
+\input{07.tex}
+\input{08.tex}
+\input{09.tex}
+\input{10.tex}
+\input{11.tex}
+\input{12.tex}
+\input{13.tex}
+\input{14.tex}
+\input{15.tex}
+
+\par\Needspace{10\baselineskip}
+\section*{参考文献}
+\noindent E.~M.~Stein and R.~Shakarchi, \textit{Fourier Analysis: An Introduction},
+Princeton Lectures in Analysis I, Princeton University Press, 2003.
+第5章第1--5節（特に134--161頁）のGauss核、反転、境界値問題、和公式と
+不確定性、および第6章第2節（180--184頁）の多変数の議論を参照した。\par
+\medskip
+\noindent The Mathlib Community, \textit{Mathlib}, v4.36.0,
+\texttt{Mathlib/Analysis/} 以下の
+\texttt{Fourier}、\texttt{Convolution}、\texttt{Distribution/SchwartzSpace}、
+\texttt{SpecialFunctions/Gaussian}。
+変換の規約、積分と二乗平均の区別、畳み込み、反転、和公式を参照した。
+\end{document}

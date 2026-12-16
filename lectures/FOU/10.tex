@@ -1,0 +1,85 @@
+\lecture{周波数の選択と最良近似}
+録音から一定以上の周波数を除く操作を数学的に表したい。
+第9回によって変換の前後で距離が保たれるため、元の関数を直接近似する問題を、
+周波数ごとに値を選ぶ問題に移せる。
+
+\statement{定義}{（Fourier乗算作用素）}
+$m\in L^\infty(\Rd)$ に対し、$L^2(\Rd)$ 上の線形作用素を
+$T_m f=\invF_2(m\,\Fou_2 f)$ と定める。
+可測集合 $E\subset\Rd$ に対して $P_E=T_{\ind_E}$ と書き、
+\[
+ \mathcal H_E=\{f\in L^2(\Rd):\Fou_2 f=0\ \text{a.e. on }\Rd\setminus E\}
+\]
+とおく。$E$ が有界ならこの空間の元を帯域制限された関数と呼ぶ。
+
+\statement{命題}{（乗算と畳み込み）}
+$m,n\in L^\infty(\Rd)$ について $\norm{T_m}=\norm m_\infty$、
+$T_mT_n=T_{mn}$。ここで左辺のノルムは $L^2$ から $L^2$ への作用素ノルムである。
+また $k\in L^1(\Rd)$、$f\in L^2(\Rd)$ なら $T_{\wh k}f=k*f$ が $L^2$ で成り立つ。
+\proofhead
+$m,n$ を任意に固定する。定理9.1より $f$ が単位球を走ると $\Fou_2 f$ も単位球を走る。
+従って作用素ノルムは $m$ を掛ける作用素のノルムに等しい。Lebesgue測度は
+$\sigma$ 有限なので関数解析学Ⅰ 命題5.10を適用できる。合成では中央の
+$\Fou_2\invF_2$ が恒等写像となる。
+次に $k$ を固定する。$\wh k$ は命題1.3により有界である。$f\in\Sc$ のとき
+定理3.2で $k*f\in L^1\cap L^2$ だから、定理3.5と命題9.2を併用できる。
+一般の $f\in L^2$ には定理8.3による近似を使う。両作用素ともノルムは
+$\norm k_1$ 以下なので近似の極限を保つ。\proofend
+
+\statement{定理}{（周波数の切断と直交射影）}
+可測集合 $E\subset\Rd$ について $\mathcal H_E$ は閉部分空間であり、
+$P_E$ はこの空間への直交射影である。任意の $f\in L^2(\Rd)$ について
+\[
+ \min_{g\in\mathcal H_E}\norm{f-g}_2^2
+ =\norm{f-P_E f}_2^2=\int_{\Rd\setminus E}|(\Fou_2 f)(\xi)|^2\diff\xi .
+\]
+最小値を与える $g$ は $P_E f$ に限る。
+\proofhead
+$E,f$ を固定する。$\mathcal H_E$ は連続線形写像 $I-P_E$ の核なので閉じている。
+$\Fou_2(P_E f)=\ind_E\Fou_2 f$ より $P_E f\in\mathcal H_E$。
+任意の $g\in\mathcal H_E$ に対し、$f-P_E f$ と $P_E f-g$ の変換は
+同じ点で同時に非零となることが零集合を除きない。従って定理9.1により直交し、
+\[
+ \norm{f-g}_2^2=\norm{f-P_E f}_2^2+\norm{P_E f-g}_2^2.
+\]
+第1項を変換して積分表示を得る。第2項が消える条件は $g=P_E f$ である。\proofend
+
+\statement{命題}{（有限帯域での連続代表元）}
+$E\subset\Rd$ は可測で $|E|<\infty$ とする。各 $f\in\mathcal H_E$ は
+ただ一つの連続代表元 $f_c$ を持ち、
+\[
+ f_c(x)=\int_E(\Fou_2 f)(\xi)e^{2\pi i x\cdot\xi}\diff\xi,\qquad
+ \sup_x|f_c(x)|\le |E|^{1/2}\norm f_2 .
+\]
+\proofhead
+$E,f$ を固定する。Cauchy--Schwarzにより
+$\norm{\Fou_2 f}_1\le\norm{\ind_E}_2\norm{\Fou_2 f}_2=|E|^{1/2}\norm f_2$。
+命題9.2の逆向きの一致から積分は $f$ の代表元であり、命題2.2で連続性を得る。
+絶対積分で評価すれば不等式を得る。一意性は定理7.3の最後と同じく開球が正の測度を
+持つことによる。\proofend
+
+\statement{例題}{（理想的な低域通過フィルタ）}
+$B>0$、$E=[-B,B]$ とする。$P_E$ をすべての $f\in L^2(\R)$ に対して
+一つの $k\in L^1(\R)$ との畳み込みとして実現できるか。
+\solutionhead
+できると仮定すると命題10.2から
+$0=\norm{T_{\wh k-\ind_E}}=\norm{\wh k-\ind_E}_\infty$。
+連続関数 $\wh k$ は $(-B,B)$ では恒等的に $1$、$(B,\infty)$ では恒等的に $0$
+である必要があり、$B$ で矛盾する。一方、$\ind_E$ の逆変換自体は
+$\int_{-B}^{B}e^{2\pi i x\xi}\diff\xi=2B\sinc(2Bx)$ である。
+この関数が $L^1$ に入らないことが例題1.4に対応する。\proofend
+
+\statement{問}{（切断の強収束）}
+$R>0$、$B_R=\{\xi\in\Rd:|\xi|\le R\}$ とする。各 $f\in L^2(\Rd)$ に対し
+$P_{B_R}f\to f$ が $R\to\infty$ で $L^2$ 収束することを示し、$\norm{I-P_{B_R}}$ を求めよ。
+\solutionhead
+$f$ を固定すれば定理10.3の誤差は可積分関数 $|\Fou_2 f|^2$ の尾部積分なので消える。
+しかし任意の有限な $R$ に対し補集合は正の測度を持ち、命題10.2より作用素ノルムは $1$ である。\proofend
+
+\statement{問}{（代表元の評価の鋭さ）}
+$0<|E|<\infty$ である可測集合 $E\subset\Rd$ と $a\in\Rd$ を与える。
+命題10.4の評価で $x=a$ において等号を達成する単位ベクトル $f$ を一つ作れ。
+\solutionhead
+$\Fou_2 f(\xi)=|E|^{-1/2}\ind_E(\xi)e^{-2\pi i a\cdot\xi}$ となる $f$ を
+定理9.1の全射性で選ぶ。右辺のノルムは $1$ であり、$x=a$ では位相が消えるので
+$f_c(a)=|E|^{1/2}$ となる。\proofend

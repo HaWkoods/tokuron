@@ -1,0 +1,83 @@
+\lecture{移動と振動、無限遠での消滅}
+矩形を右へ動かしても幅は変わらない。変換のグラフのうち何が変わるだろうか。
+まず関数そのものの移動と、関数に一定周波数の波を掛ける操作を比べる。
+
+\statement{命題}{（平行移動・変調・線形変換）}
+$f\in L^1(\Rd)$、$a,b\in\Rd$、$A$ を可逆な実 $d$ 次正方行列とする。
+$x\in\Rd$ で $\tau_a f(x)=f(x-a)$、$M_b f(x)=e^{2\pi i b\cdot x}f(x)$、
+$D_A f(x)=f(Ax)$ とおくと、いずれも $L^1(\Rd)$ に属する。
+任意の $\xi\in\Rd$ について、逆行列の転置を $A^{-T}$ と書けば
+\[
+ \wh{\tau_a f}(\xi)=e^{-2\pi i a\cdot\xi}\wh f(\xi),\qquad
+ \wh{M_b f}(\xi)=\wh f(\xi-b),\qquad
+ \wh{D_A f}(\xi)=|\det A|^{-1}\wh f(A^{-T}\xi).
+\]
+\proofhead
+仮定を満たす各対象と $\xi$ を固定する。平行移動では $y=x-a$ と置換する。
+測度は不変で、$x\cdot\xi=y\cdot\xi+a\cdot\xi$ となる。
+変調では元の指数に $2\pi i b\cdot x$ が加わり、絶対値は変わらない。
+最後に $y=Ax$ とおくと、解析学Ⅱ 定理13.15から
+$\diff x=|\det A|^{-1}\diff y$、かつ $(A^{-1}y)\cdot\xi=y\cdot A^{-T}\xi$ である。
+絶対値を取った積分もそれぞれ $\norm f_1,\norm f_1,|\det A|^{-1}\norm f_1$ になる。\proofend
+
+\statement{命題}{（一様連続性と安定性）}
+$f,g\in L^1(\Rd)$ に対して $\wh f$ は $\Rd$ 上で一様連続であり、
+$\sup_{\xi\in\Rd}|\wh f(\xi)-\wh g(\xi)|\le\norm{f-g}_1$ が成り立つ。
+\proofhead
+任意に $f,g$ を固定する。後半は命題1.3を $f-g$ に適用する。
+前半について任意の $h,\xi\in\Rd$ で
+\[
+ |\wh f(\xi+h)-\wh f(\xi)|
+ \le\int |f(x)|\,|e^{-2\pi i x\cdot h}-1|\diff x .
+\]
+右辺は $\xi$ に依存しない。$h\to0$ のとき被積分関数は各 $x$ で $0$ に近づき、
+可積分な $2|f|$ で抑えられる。解析学Ⅱ 定理8.4により右辺は $0$ に収束する。
+従って任意の $\varepsilon>0$ に対し、右辺を $\varepsilon$ 未満にする
+$|h|$ の上限を $\xi$ によらず選べる。\proofend
+
+\statement{定理}{（Riemann--Lebesgueの補題）}
+任意の $f\in L^1(\Rd)$ に対して $\lim_{|\xi|\to\infty}\wh f(\xi)=0$。
+従って $\Fou$ は $L^1(\Rd)$ から、無限遠で $0$ に収束する連続関数の空間
+$C_0(\Rd)$（一様ノルム）への有界線形写像である。
+\proofhead
+$f$ を任意に固定する。任意の $\xi\ne0$ に対し、振動がちょうど半周期進む
+方向と距離を探す。$h=\xi/(2|\xi|^2)$ と選べば
+$h\cdot\xi=1/2$ である。命題2.1より $\wh{\tau_h f}(\xi)=-\wh f(\xi)$ なので
+\[
+ 2|\wh f(\xi)|=|\wh{f-\tau_h f}(\xi)|\le\norm{f-\tau_h f}_1.
+\]
+任意の $\varepsilon>0$ を固定する。解析学Ⅱ 定理13.18により、
+$|u|<\delta$ ならば $\norm{f-\tau_u f}_1<2\varepsilon$ となる
+$\delta>0$ が取れる。$|\xi|>1/(2\delta)$ なら $|h|=1/(2|\xi|)<\delta$ となる。
+最後の結論は命題1.3と命題2.2による。\proofend
+
+\statement{例題}{（絶対値だけからは戻らない情報）}
+$\R$ 上の関数 $b=\ind_{[-1/2,1/2]}$ と任意の $a\in\R$ に対して
+$\wh{\tau_a b}$ と $\wh{b+\tau_a b}$ の絶対値を求め、どちらから $|a|$ が分かるか調べよ。
+\solutionhead
+$a$ を固定する。任意の $\xi\in\R$ で、最初の絶対値は $|\sinc(\xi)|$ だから
+$a$ によらない。一方、$1+e^{-2\pi i a\xi}=2e^{-\pi i a\xi}\cos(\pi a\xi)$ より
+\[
+ |\wh{b+\tau_a b}(\xi)|=2|\cos(\pi a\xi)|\,|\sinc(\xi)|.
+\]
+原点近くで $2|\sinc(\xi)|$ で割った商は $\cos(\pi a\xi)$ に等しい。
+その原点での二階微分は $-\pi^2a^2$ なので $|a|$ が分かる。\proofend
+
+\statement{問}{（幅と高さ）}
+$f\in L^1(\Rd)$、$r>0$ に対し $f_r(x)=r^{-d}f(x/r)$ とおく。
+$\wh{f_r}$ を求め、$r\downarrow0$ での各点極限と一様収束の可否を調べよ。
+\solutionhead
+与えられた $f,r$ について命題2.1から $\wh{f_r}(\xi)=\wh f(r\xi)$ である。
+各 $\xi\in\Rd$ を固定すれば極限は $\wh f(0)$。一様誤差は $r\xi$ が全空間を走るため
+$\sup_\eta|\wh f(\eta)-\wh f(0)|$ に等しい。従って一様収束は $\wh f$ が定数のときに限り、
+定理2.3によりその定数は $0$ である。\proofend
+
+\statement{問}{（移動の滑らかさと減衰速度）}
+$f\in L^1(\Rd)$ がある $C>0$、$0<\alpha\le1$ について
+$|h|\le1$ なら $\norm{\tau_h f-f}_1\le C|h|^\alpha$ を満たすとする。
+$|\xi|\ge1$ での $|\wh f(\xi)|$ を評価せよ。
+\solutionhead
+仮定の $C,\alpha$ と任意の $|\xi|\ge1$ を固定する。定理2.3の証明で選んだ
+$h$ は $|h|\le1/2$ を満たすから $|\wh f(\xi)|\le C\,2^{-1-\alpha}|\xi|^{-\alpha}$
+を得る。例えば例題1.4の矩形では、二つの区間で重ならない部分の全長が
+$2|h|$ なので $\alpha=1$ を取れる。\proofend

@@ -1,0 +1,85 @@
+\lecture{畳み込みと積}
+重み $k(y)$ を付けて関数 $f$ の移動 $\tau_y f$ を重ねる操作を考える。
+$f$ が可積分でも各点で平均を取れるとは限らない。先に二変数の絶対積分を調べる。
+
+\statement{定義}{（畳み込み）}
+可測関数 $k,f:\Rd\to\C$ に対して、次の積分が絶対収束する点 $x\in\Rd$ で
+\[
+ (k*f)(x)=\int_{\Rd} k(y) f(x-y)\diff y
+\]
+とおき、これを $k$ と $f$ の畳み込みという。積分が存在しない例外集合が零集合で、
+結果を関数の同値類として扱う場合、その上では便宜的に $0$ と定める。
+
+\statement{定理}{（畳み込みの存在とノルム評価）}
+$1\le p\le\infty$、$k\in L^1(\Rd)$、$f\in L^p(\Rd)$ とする。
+$k*f$ はほとんどすべての点で絶対収束し、その同値類は代表元によらない。
+さらに $\norm{k*f}_p\le\norm k_1\norm f_p$ が成り立つ（Youngの不等式の一場合）。
+\proofhead
+任意の $k,f,p$ を固定し、Borel代表元を選ぶ。$(x,y)\mapsto x-y$ は連続なので
+被積分関数は可測である。$p<\infty$ のとき、解析学Ⅱ 定理13.1と平行移動不変性から
+\[
+ A(x):=\int |k(y)|\,|f(x-y)|^p\diff y,\qquad
+ \int A(x)\diff x=\int |k(y)|\left(\int |f(x-y)|^p\diff x\right)\diff y
+ =\norm k_1\norm f_p^p.
+\]
+よって $A(x)<\infty$ となる任意の点 $x$ を取れる。$p=1$ ではこれが絶対収束と
+所要の評価を与える。$1<p<\infty$ の場合、$q=p/(p-1)$ と定める。
+関数解析学Ⅰ 定理5.3を $|k|^{1/q}$ と $|k|^{1/p}|f(x-\cdot)|$ に適用すれば
+\[
+ \int |k(y)f(x-y)|\diff y\le\norm k_1^{1/q} A(x)^{1/p}.
+\]
+両辺を $p$ 乗して $x$ で積分すると、右辺は $\norm k_1^{p/q+1}\norm f_p^p$ となる。
+$p=\infty$ なら、各 $x$ に対し $|f(x-y)|\le\norm f_\infty$ がほとんどすべての
+$y$ で成り立つので直接評価できる。最後に $x$ を任意に固定すれば
+$y\mapsto x-y$ は零集合を零集合に移す全単射で逆写像も同じである。
+従って代表元を変えてもこの積分の存在と値は変わらない。\proofend
+
+\statement{例題}{（原点だけで積分が発散する例）}
+実直線上で $f(x)=x^{-1/2}$（$0<x<1$）、それ以外では $f(x)=0$ とし、
+$k(x)=f(-x)$ とする。$k,f\in L^1(\R)$ でも $(k*f)(0)$ が定まらないことを示せ。
+\solutionhead
+両者の積分は $2$。$x=0$ では $\int k(y)f(-y)\diff y=\int_0^1 u^{-1}\diff u=\infty$
+である。任意の $x\ne0$ では特異点 $0,x$ が異なる。各点の半径 $|x|/3$ の近傍では
+他方の因子が有界で、残りでは両因子が有界かつ台が有界だから絶対収束する。\proofend
+
+\statement{命題}{（交換則と結合則）}
+$f,g,h\in L^1(\Rd)$ に対して $f*g=g*f$、$(f*g)*h=f*(g*h)$ が
+$L^1(\Rd)$ で成り立つ。
+\proofhead
+$f,g,h$ を固定する。交換則は $z=x-y$ の置換で従う。結合則については
+\[
+ \iiint |f(u)g(v)h(x-u-v)|\diff x\diff v\diff u
+ =\norm f_1\norm g_1\norm h_1<\infty .
+\]
+従ってほとんどすべての $x$ について、$u,v$ の積分の順序を交換できる。
+そのような $x$ で先に $v$ を積分すれば $f*(g*h)$ を得る。
+一方 $w=u+v$ と置換し、先に $u$ を積分すれば
+$\int(\int f(u)g(w-u)\diff u)h(x-w)\diff w$ となり左辺を得る。\proofend
+
+\statement{定理}{（畳み込みのFourier変換）}
+$k,f\in L^1(\Rd)$ ならすべての $\xi\in\Rd$ について
+$\wh{k*f}(\xi)=\wh k(\xi)\wh f(\xi)$ である。
+\proofhead
+与えられた $k,f$ と任意の $\xi$ を固定する。定理3.2の $p=1$ の計算から
+二重積分の絶対積分は $\norm k_1\norm f_1$。Fubiniの定理で順序を変え、
+内側で $z=x-y$ とおくと
+\[
+ \wh{k*f}(\xi)
+ =\int k(y)\left(\int f(x-y)e^{-2\pi i x\cdot\xi}\diff x\right)\diff y
+ =\int k(y)e^{-2\pi i y\cdot\xi}\wh f(\xi)\diff y .
+\]
+これは所要の積である。畳み込みには例外点があっても、その変換の等式にはない。\proofend
+
+\statement{問}{（二つの矩形の重なり）}
+$b=\ind_{[-1/2,1/2]}$ に対して $b*b$ とその変換を求めよ。
+\solutionhead
+任意の $x\in\R$ について積分は $[-1/2,1/2]$ と $[x-1/2,x+1/2]$ の
+共通部分の長さである。従って $(b*b)(x)=\max(1-|x|,0)$。
+定理3.5から変換は $\sinc^2$ である。例題1.4より今度は可積分となる。\proofend
+
+\statement{問}{（単位元の有無）}
+すべての $f\in L^1(\Rd)$ について $k*f=f$ となる $k\in L^1(\Rd)$ は存在するか。
+\solutionhead
+そのような $k$ があると仮定する。任意の $\eta\in\Rd$ を固定し、
+$f=M_\eta\ind_{[0,1]^d}$ と選ぶ。命題2.1より $\wh f(\eta)=1$ だから、
+定理3.5により $\wh k(\eta)=1$ となる。これは定理2.3に反する。\proofend

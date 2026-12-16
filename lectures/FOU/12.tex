@@ -1,0 +1,73 @@
+\lecture{周期化とPoisson和公式}
+命題1.1では一つの区間で関数を切り出した。ここでは実直線全体を長さ1の区間に
+分け、それらを重ね合わせる。できた周期関数の係数に、元の関数の変換が現れる。
+
+\statement{命題}{（周期化とその係数）}
+$f\in\Sc(\R)$ に対し $Pf(x)=\sum_{n\in\Z}f(x+n)$（$x\in\R$）とおく。
+級数は各有界閉区間で絶対一様収束し、$Pf$ は連続な周期1の関数である。
+任意の整数 $k$ について $\int_0^1 Pf(x)e^{-2\pi i kx}\diff x=\wh f(k)$。
+\proofhead
+$f$ と $R>0$ を任意に固定する。定義5.2から
+$C=\sup_u(1+|u|)^2|f(u)|<\infty$。$|x|\le R$ かつ $|n|>2R$ なら
+$|x+n|\ge|n|/2$、従って $|f(x+n)|\le4C/n^2$。比較により収束と連続性を得る。
+絶対収束するため添字をずらせば周期性も従う。
+任意の $k\in\Z$ を固定し、$[0,1]$ で項別積分する。
+各項で $u=x+n$ とおくと $e^{2\pi i kn}=1$ より
+\[
+ \int_0^1 Pf(x)e^{-2\pi i kx}\diff x
+ =\sum_{n\in\Z}\int_n^{n+1} f(u)e^{-2\pi i ku}\diff u
+ =\wh f(k).
+\]
+最後の和は $f$ の絶対可積分性により実直線上の積分にまとめられる。\proofend
+
+\statement{定理}{（Poisson和公式）}
+$f\in\Sc(\R)$、$a>0$ に対し、すべての $x\in\R$ で
+\[
+ \sum_{n\in\Z} f(x+na)=\frac1a\sum_{k\in\Z}\wh f(k/a)e^{2\pi i kx/a}.
+\]
+両辺は絶対収束する。
+\proofhead
+まず $a=1$ とする。定理5.4より $\wh f\in\Sc$ なので
+$\sum_k|\wh f(k)|<\infty$。右辺の和を $Q(x)$ とおく。
+一様収束により $Q$ は連続かつ周期1で、項別積分と指数関数の直交性から
+第 $k$ 係数は $\wh f(k)$。命題12.1で $Pf-Q$ の全係数が消える。
+そのFejér平均はすべて $0$ であり、解析学Ⅰ 定理14.3を周期1に換算すれば
+$Pf-Q$ に一様収束する。従って全点で $Pf=Q$ である。
+一般の $a>0$ を固定して $g(u)=f(au)$ とおく。$g$ は連鎖律から急減少し、
+命題2.1で $\wh g(k)=a^{-1}\wh f(k/a)$。$g$ の周期化を $x/a$ で評価すればよい。\proofend
+
+\statement{系}{（テータ関数の変換公式）}
+$t>0$ に対し $\Theta(t)=\sum_{n\in\Z}e^{-\pi t n^2}$ とおくと
+$\Theta(t)=t^{-1/2}\Theta(1/t)$ となる。
+\proofhead
+任意の $t>0$ に対して定理6.1の $g_t$ を実直線上で取る。
+定理12.2に $x=0,a=1,f=g_t$ を代入すれば
+$\sum_n e^{-\pi t n^2}=t^{-1/2}\sum_k e^{-\pi k^2/t}$ となる。\proofend
+
+\statement{例題}{（台形則の誤差）}
+$f\in\Sc(\R)$ とする。刻み幅 $a>0$ に対し $Q_a=a\sum_{n\in\Z}f(na)$ とおく。
+任意の整数 $m\ge2$ に対し、$a$ に依存しない定数 $C_m$ を用いて
+$|Q_a-\int f|\le C_m a^m$ と評価せよ。
+\solutionhead
+$f,m$ を固定する。定理12.2で $x=0$ とし、
+$k=0$ の項が $\wh f(0)=\int f$ に等しいことを使う。
+$D_m=\sup_\xi|\xi|^m|\wh f(\xi)|<\infty$ と置けば任意の $a>0$ に対し
+\[
+ \left|Q_a-\int f\right|
+ \le\sum_{k\ne0}|\wh f(k/a)|\le 2D_m a^m\sum_{k=1}^{\infty}k^{-m}.
+\]
+最後の係数を $C_m$ とすればよい。これは無限個の標本を用いたときの誤差であり、
+有限個で打ち切る際には $a\sum_{|n|>N}|f(na)|$ の評価も必要である。\proofend
+
+\statement{問}{（小さい尺度での数値評価）}
+$0<t\le1$ で $0<\sqrt t\,\Theta(t)-1\le 2e^{-\pi/t}/(1-e^{-\pi/t})$ を示せ。
+\solutionhead
+与えられた $t$ について系12.3で左辺の差は $2\sum_{n\ge1}e^{-\pi n^2/t}$。
+$n^2\ge n$ で幾何級数に帰着する。特に $\sqrt t\,\Theta(t)\to1$（$t\downarrow0$）である。\proofend
+
+\statement{問}{（半格子の移動）}
+$t>0$ に対して $\sum_{n\in\Z}e^{-\pi t(n+1/2)^2}$ を、整数の二乗を含む交代和に直せ。
+\solutionhead
+定理12.2で $a=1$、$x=1/2$ とし、定理6.1を使う。
+各整数 $k$ で $e^{\pi i k}=(-1)^k$ だから
+$t^{-1/2}\sum_{k\in\Z}(-1)^k e^{-\pi k^2/t}$ である。\proofend

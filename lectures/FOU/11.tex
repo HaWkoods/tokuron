@@ -1,0 +1,94 @@
+\lecture{帯域制限と標本化定理}
+一般の $L^2$ 関数には格子点での値を自由に指定できる。格子点全体が零集合だからである。
+ここでは $B>0$ とし、$\mathcal H_{[-B,B]}$ の元については常に命題10.4の連続代表元を
+使う。この約束の下で、離散的に読み取った関数値は直交展開の係数に変わる。
+
+\statement{補題}{（区間上の指数関数系）}
+$B>0$ に対して $e_n(\xi)=(2B)^{-1/2}e^{-2\pi i n\xi/(2B)}$
+（$\xi\in[-B,B]$、$n\in\Z$）とおく。
+$(e_n)_{n\in\Z}$ は $L^2([-B,B])$ の正規直交基底である。
+\proofhead
+$B$ を固定する。任意の整数 $m,n$ に対し、
+$\ip{e_m}{e_n}=(2B)^{-1}\int_{-B}^{B}e^{2\pi i(m-n)\xi/(2B)}\diff\xi$ は
+$m=n$ で $1$、他で $0$。完全性については区間の両端をまず避ける。
+任意の $H\in L^2([-B,B])$ を外で $0$ と延長し、補題4.1で $C_c(\R)$ の元を
+その $L^2$ 近似として取る。各近似関数 $g$ を固定し、両端から距離 $\delta$ 以内で
+$1$ から $0$ へ端に向かって直線的に減る切断を掛ける（$0<\delta<B$）。
+両端以外の中央では切断の値は $1$ とする。区間内の変更による $L^2$ 誤差は
+$\sqrt{2\delta}\norm g_\infty$ 以下で、任意に小さくできる。
+こうして得た関数は両端で消えるから連続な周期 $2B$ の関数に延長できる。
+$\theta=\pi\xi/B$ とすれば解析学Ⅰ 定理14.3によって三角多項式で一様近似できる。
+区間上の $L^2$ 誤差は一様誤差の $\sqrt{2B}$ 倍以下なので、$e_n$ の有限線形結合が稠密である。\proofend
+
+\statement{定理}{（標本化定理）}
+$B>0$、$f\in\mathcal H_{[-B,B]}\subset L^2(\R)$ とし、$f_c$ をその連続代表元とする。
+$t_n=n/(2B)$（$n\in\Z$）とおけば
+\[
+ f_c(x)=\sum_{n\in\Z} f_c(t_n)\sinc(2Bx-n),\qquad
+ \norm f_2^2=\frac1{2B}\sum_{n\in\Z}|f_c(t_n)|^2 .
+\]
+第1式で $|n|\le N$ の部分和は、$N\to\infty$ で $L^2$ と全実直線上一様の両方で収束する。
+\proofhead
+与えられた $B,f$ に対し $H=\Fou_2 f$ を区間に制限する。補題11.1の符号と
+第1変数を共役に取る約束から、各 $n\in\Z$ で
+\[
+ \ip{e_n}H=(2B)^{-1/2}\int_{-B}^B H(\xi)e^{2\pi i t_n\xi}\diff\xi
+          =(2B)^{-1/2} f_c(t_n).
+\]
+関数解析学Ⅰ 定理10.4のParsevalの等式と定理9.1から第2式が従う。
+また $e_n$ を区間外で $0$ と延長して逆変換すると、例題10.5の積分により
+\[
+ (\invF e_n)(x)=\frac1{\sqrt{2B}}\int_{-B}^{B}e^{2\pi i(x-t_n)\xi}\diff\xi
+               =\sqrt{2B}\,\sinc(2Bx-n).
+\]
+よって $H$ の直交展開の有限和を逆変換したものが第1式の部分和 $S_N$ である。
+残差の二乗ノルムは直交性により
+\[
+ \norm{f-S_N}_2^2=\frac1{2B}\sum_{|n|>N}|f_c(t_n)|^2\to0 .
+\]
+残差も同じ帯域に入るので命題10.4から
+$\sup_x|f_c(x)-S_N(x)|\le\sqrt{2B}\norm{f-S_N}_2\to0$ を得る。\proofend
+
+\statement{例題}{（標本間隔が粗いときの折返し）}
+$B>0$ とし、標本間隔 $h>1/(2B)$ を取る。
+$\mathcal H_{[-B,B]}$ に属する異なる二つの関数で、全標本点 $nh$（$n\in\Z$）で
+連続代表元の値が一致するものを作れ。
+\solutionhead
+$a=1/h$ とおくと $0<a<2B$。$0<\ell<\min(a,2B-a)$ を選び
+$J=[-B,-B+\ell]$ と定める。$J$ と $J+a=\{\xi+a:\xi\in J\}$ は
+$[-B,B]$ 内の互いに交わらない区間である。
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[->](-5,0)--(5,0)node[right]{$\xi$};
+\draw[fill=black!14](-4,0)rectangle(-2.6,.6);
+\draw[fill=black!14](1.1,0)rectangle(2.5,.6);
+\node at (-3.3,.3){$J$};\node at (1.8,.3){$J+a$};
+\draw[->,thick](-3.3,.74)--(1.8,.74)node[midway,above]{$a=1/h$};
+\draw(-4,0)--(-4,-.1)node[below]{$-B$};
+\draw(4,.1)--(4,-.1)node[below]{$B$};
+\end{tikzpicture}\par
+{\small 図3\quad 二つの帯域を隔てる平行移動。標本点で移動による位相因子が1となる。}
+\end{center}
+$f=\invF_2\ind_J$、$g=\invF_2\ind_{J+a}$ とする。定理9.1より
+$\norm{f-g}_2^2=2\ell>0$。命題10.4で変数をずらすと
+$g_c(x)=e^{2\pi i ax} f_c(x)$。$x=nh$ では $ax=n$ なので二つの値が一致する。\proofend
+
+\statement{問}{（標本を一つだけ残す）}
+$B=1/2$ の場合、整数点で $0$ における値のみが $1$、他の値が $0$ である
+帯域制限関数 $f\in\mathcal H_{[-1/2,1/2]}$ の連続代表元を求めよ。
+\solutionhead
+定理11.2の和は $n=0$ の項だけなので $f_c(x)=\sinc(x)$。
+例題9.4からこれは指定された帯域に属し、整数点での条件も満たす。\proofend
+
+\statement{問}{（有限個の標本の誤差）}
+$B>0$、$N\in\Nzero$ とする。定理11.2の部分和 $S_N$ で各標本 $f_c(t_n)$ を
+$f_c(t_n)+\epsilon_n$（$|n|\le N$、$\epsilon_n\in\C$）に替えた和を $U_N$ とする。
+$\norm{f-U_N}_2^2$ を求めよ。
+\solutionhead
+補題11.1の基底について、$|n|\le N$ では係数差が $-\epsilon_n/\sqrt{2B}$、
+それ以外では $f_c(t_n)/\sqrt{2B}$ である。従って
+\[
+ \norm{f-U_N}_2^2=\frac1{2B}
+ \left(\sum_{|n|\le N}|\epsilon_n|^2+\sum_{|n|>N}|f_c(t_n)|^2\right).
+\]
+測定による誤差と打切りによる誤差は互いに直交する。\proofend

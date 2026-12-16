@@ -1,0 +1,96 @@
+\lecture{Gauss関数と平滑化の尺度}
+$f(x)=e^{-\pi x^2}$ の変換は、実際に積分を求める前に微分方程式だけから
+定数倍を除いて決まる。第5回の二つの微分公式が同時に使えるためである。
+
+\statement{定理}{（Gauss関数のFourier変換）}
+$a>0$ とし、$g_a(x)=e^{-\pi a|x|^2}$（$x\in\Rd$）とおく。
+$g_a\in\Sc(\Rd)$ であり、すべての $\xi\in\Rd$ について
+\[
+ \wh{g_a}(\xi)=a^{-d/2}e^{-\pi|\xi|^2/a}.
+\]
+\proofhead
+任意の $a>0$ を固定する。微分するごとに指数因子の前の多項式だけが変わる。
+任意の $m\in\Nzero$ に対して $r^m e^{-\pi ar^2}\to0$（$r\to\infty$）なので急減少する。
+まず $d=1,a=1$ とし、$g=g_1$、$F=\wh g$ と書く。
+$g'(x)=-2\pi xg(x)$ だから、任意の $\xi\in\R$ について命題5.1と定理5.4から
+\[
+ F'(\xi)=-2\pi i\,\wh{xg}(\xi)=i\,\wh{g'}(\xi)
+          =-2\pi\xi F(\xi).
+\]
+従って $(e^{\pi\xi^2}F(\xi))'=0$。微分積分学Ⅱ 定理15.3の積分に $u=\sqrt\pi x$
+を用いると $F(0)=\pi^{-1/2}\int_\R e^{-u^2}\diff u=1$。
+これで $F(\xi)=e^{-\pi\xi^2}$ が分かる。
+一般の $d$ では問1.6で座標ごとの積を取り、最後に命題2.1で
+$x\mapsto\sqrt a\,x$ という変換を施す。その行列式が $a^{d/2}$ である。\proofend
+
+\statement{定義}{（Gauss核）}
+$t>0$、$x\in\Rd$ に対し $G_t(x)=t^{-d/2}e^{-\pi|x|^2/t}$ と定める。
+$t$ は長さの二乗に対応する尺度である。
+
+\statement{命題}{（集中と周波数の広がり）}
+$\Rd$ 上の $(G_t)_{t>0}$ は非負の近似単位であり、各 $t>0$ に対し
+$\wh{G_t}(\xi)=e^{-\pi t|\xi|^2}$（$\xi\in\Rd$）。
+また任意の $\delta>0$ について $\sup_{|x|\ge\delta}G_t(x)\to0$（$t\downarrow0$）。
+\proofhead
+任意の $t>0$ で定理6.1を $a=1/t$ に適用すれば変換公式を得る。
+特に $\int G_t=\wh{G_t}(0)=1$。$G_t(x)=(\sqrt t)^{-d}G_1(x/\sqrt t)$ なので
+例題4.5で幅を $\sqrt t$ とすればよい。任意の $\delta>0$ を固定すれば
+外側での最大値 $t^{-d/2}e^{-\pi\delta^2/t}$ は指数減衰により $0$ に収束する。\proofend
+
+\begin{center}
+\begin{tikzpicture}[x=1.22cm,y=1.05cm]
+\draw[->](-2.25,0)--(2.25,0)node[right]{$x$};
+\draw[->](0,0)--(0,2.37)node[above]{$G_t$};
+\foreach \a in {-1,1} {\draw(\a,.045)--(\a,-.045)node[below]{$\a$};}
+\draw[thick,domain=-2:2,samples=101]plot(\x,{exp(-pi*\x*\x)});
+\draw[very thick,dashed,domain=-2:2,samples=101]plot(\x,{2*exp(-4*pi*\x*\x)});
+\node[left] at (0,2){$2$};\node[right] at (.54,1){$1$};
+\begin{scope}[shift={(6.1,0)}]
+\draw[->](-2.25,0)--(2.25,0)node[right]{$\xi$};
+\draw[->](0,0)--(0,2.37)node[above]{$\wh{G_t}$};
+\foreach \a in {-1,1} {\draw(\a,.045)--(\a,-.045)node[below]{$\a$};}
+\draw[thick,domain=-2:2,samples=101]plot(\x,{exp(-pi*\x*\x)});
+\draw[very thick,dashed,domain=-2:2,samples=101]plot(\x,{exp(-pi*\x*\x/4)});
+\node[above left] at (0,1){$1$};
+\end{scope}
+\end{tikzpicture}\par
+{\small 図2\quad $d=1$。実線は $t=1$、破線は $t=1/4$。左の面積と右の原点での値はともに1。}
+\end{center}
+
+\statement{命題}{（Gauss核の半群則）}
+任意の $s,t>0$ と $x\in\Rd$ について $(G_s*G_t)(x)=G_{s+t}(x)$。
+\proofhead
+$s,t,x$ を固定する。変換の一意性をまだ使えないので、直接指数を整理する。
+\[
+ \frac{|y|^2}{s}+\frac{|x-y|^2}{t}
+ =\frac{s+t}{st}\left|y-\frac{s}{s+t}x\right|^2+\frac{|x|^2}{s+t}.
+\]
+右辺を展開すると交差項は $-2x\cdot y/t$、$|x|^2$ の係数は
+$s/(t(s+t))+1/(s+t)=1/t$ となる。従って畳み込み積分では
+$z=\sqrt{(s+t)/(st)}(y-sx/(s+t))$ と置換でき、
+\[
+ (G_s*G_t)(x)
+ =(st)^{-d/2}e^{-\pi|x|^2/(s+t)}
+ \left(\frac{st}{s+t}\right)^{d/2}\int e^{-\pi|z|^2}\diff z=G_{s+t}(x).
+\]
+特に全点で絶対収束する。\proofend
+
+\statement{例題}{（二次モーメント）}
+$t>0$ に対し $\int_{\Rd}|x|^2G_t(x)\diff x$ を求めよ。
+\solutionhead
+任意の $j\in\{1,\ldots,d\}$ について、命題5.1を二度用いると
+$-4\pi^2\int x_j^2G_t(x)\diff x=\partial_j^2\wh{G_t}(0)=-2\pi t$。
+和を取ると $dt/(2\pi)$ を得る。従って距離の二乗平均平方根は $\sqrt t$ に比例する。\proofend
+
+\statement{問}{（特定の波の減衰）}
+$b\in\Rd$ を固定し $f(x)=e^{2\pi i b\cdot x}$ とする。$t>0$ に対し $G_t*f$ を求めよ。
+\solutionhead
+$f$ は有界なので積分は全点で収束する。任意の $x$ で $f(x-y)=f(x)e^{-2\pi i b\cdot y}$
+だから $(G_t*f)(x)=e^{-\pi t|b|^2}f(x)$。$f$ 自身の変換は必要ない。\proofend
+
+\statement{問}{（尺度の決め方）}
+$B>0$、$0<q<1$ とする。$\wh{G_t}(\xi)\ge q$ がすべての $|\xi|\le B$ で
+成立する $t>0$ の範囲を求めよ。
+\solutionhead
+任意の $t>0$ でこの球上の最小値は $e^{-\pi tB^2}$。
+対数を取って $0<t\le\log(1/q)/(\pi B^2)$ を得る。\proofend

@@ -1,0 +1,88 @@
+\lecture{微分と減衰、Schwartz空間}
+周波数を少し変えると、原点から遠い点ほど位相の変化が大きい。
+従って変換を周波数で微分するには、元の関数が遠方でどれだけ小さいかが効く。
+逆に元の関数を微分できれば、高い周波数での変換の減衰が分かる。
+
+\statement{命題}{（モーメントと微分）}
+$f\in L^1(\Rd)$、$j\in\{1,\ldots,d\}$ とし、
+$(X_j f)(x)=x_j f(x)$ が $L^1(\Rd)$ に属するとする。
+$\wh f$ の第 $j$ 偏導関数は連続で、各 $\xi\in\Rd$ で
+$\partial_j\wh f(\xi)=-2\pi i\,\wh{X_j f}(\xi)$ である。
+\proofhead
+この $f,j$ と任意の $\xi$ を固定する。第 $j$ 座標の単位ベクトルを $e_j$ とし、
+実数 $h\ne0$ について差商を書くと
+\[
+ \frac{\wh f(\xi+he_j)-\wh f(\xi)}h
+ =\int f(x)e^{-2\pi i x\cdot\xi}\frac{e^{-2\pi i h x_j}-1}{h}\diff x .
+\]
+任意の $u\in\R$ に対し $e^{iu}-1=\int_0^u i e^{iv}\diff v$ より
+$|e^{iu}-1|\le|u|$。従って被積分関数は絶対値が $2\pi|x_jf(x)|$ 以下であり、
+最後の商は $-2\pi i x_j$ に収束する。優収束で微分公式を得て、
+命題2.2を $X_j f$ に用いれば連続性が従う。\proofend
+
+\statement{定義}{（多重指数とSchwartz空間）}
+$\Nzero=\{0,1,2,\ldots\}$ とする。多重指数 $\alpha\in\Nzero^d$ について
+$|\alpha|=\sum_j\alpha_j$、$x^\alpha=\prod_j x_j^{\alpha_j}$、
+$\partial^\alpha=\partial_1^{\alpha_1}\cdots\partial_d^{\alpha_d}$ と書く。
+無限回連続微分可能な関数 $f:\Rd\to\C$ で、任意の $N\in\Nzero$ と
+$\alpha\in\Nzero^d$ に対して
+\[
+ \sup_{x\in\Rd}(1+|x|)^N|\partial^\alpha f(x)|<\infty
+\]
+となるものを急減少関数といい、これらの空間を $\Sc(\Rd)$ と書く。
+
+\statement{補題}{（可積分性と演算）}
+$f,g\in\Sc(\Rd)$、$\alpha,\beta\in\Nzero^d$ に対し
+$x^\beta\partial^\alpha f$ と $fg$ は $\Sc(\Rd)$ に属する。
+また $\Sc(\Rd)\subset L^p(\Rd)$（$1\le p\le\infty$）である。
+\proofhead
+任意の $f,g,\alpha,\beta$ を固定する。積の微分法則を繰り返すと、前者の任意の微分は
+次数 $|\beta|$ 以下の多項式と $f$ の導関数との積の有限和になる。
+重みの指数を $N+|\beta|$ に上げれば各項を抑えられる。後者の各項では
+$f$ の導関数に重みを付け、$g$ の導関数には有界性を使う。
+次に $N=d+1$ と選ぶ。各 $n\in\Nzero$ に対し $2^n\le |x|<2^{n+1}$ の部分は
+一辺 $2^{n+2}$ の立方体に入る。従ってこの部分での $(1+|x|)^{-d-1}$ の積分は
+$2^{2d-n}$ 以下で、総和は有限である。単位球内では有界なので $f\in L^1$。
+有限の $p\ge1$ では $|f|^p\le\norm f_\infty^{p-1}|f|$ も使える（$p=1$ は既証）。\proofend
+
+\statement{定理}{（微分の変換と急減少性）}
+$f\in\Sc(\Rd)$、$1\le j\le d$ とする。すべての $\xi\in\Rd$ に対し
+$\wh{\partial_j f}(\xi)=2\pi i\xi_j\wh f(\xi)$ であり、$\wh f\in\Sc(\Rd)$ となる。
+\proofhead
+与えられた $f,j$ と任意の $\xi$ について、第 $j$ 座標以外を固定し、
+その座標 $s$ のみで区間 $[-R,R]$（$R>0$）上の部分積分を行う。
+境界項は $f$ の端点での値と絶対値 $1$ の因子との積の差であり、
+$R\to\infty$ で消える。残る積分では指数関数を微分して符号を反転するため
+$2\pi i\xi_j$ が現れる。各切り口の積分は $(1+|s|)^{-2}$ の定数倍で抑えられる。
+補題5.3で全変数でも絶対可積分なので、Fubiniの定理により公式を得る。
+
+任意に $\alpha,\beta\in\Nzero^d$ を取る。命題5.1を繰り返し、次いで今の公式を使うと
+\[
+ (2\pi i)^{|\beta|}\xi^\beta\partial^\alpha\wh f(\xi)
+ =(-2\pi i)^{|\alpha|}\wh{\partial^\beta(x^\alpha f)}(\xi).
+\]
+右辺は補題5.3と命題1.3によって有界であり、各導関数は連続である。
+$(1+|\xi|)^N\le(1+\sum_j|\xi_j|)^N$ の右辺を展開すれば定義5.2の評価となる。\proofend
+
+\statement{例題}{（Laplacianの変換）}
+$f\in\Sc(\Rd)$ について $\Delta f=\sum_{j=1}^d\partial_j^2 f$ と定める。
+$u\in\Sc(\Rd)$ が $u-\Delta u=f$ を満たすとき $\wh u$ を求めよ。
+\solutionhead
+仮定の $u$ に定理5.4を各座標で2度適用すると
+$\wh{\Delta u}(\xi)=-4\pi^2|\xi|^2\wh u(\xi)$。従って
+$\wh u(\xi)=\wh f(\xi)/(1+4\pi^2|\xi|^2)$ である。分母は全点で正である。
+この式から $u$ を構成するには、変換を戻す手段が要る。\proofend
+
+\statement{問}{（奇偶性と原点での微分）}
+偶関数 $f\in\Sc(\R)$ について、$\wh f$ の原点での奇数階微分を求めよ。
+\solutionhead
+任意の $m\in\Nzero$ について命題5.1により
+$(\wh f)^{(2m+1)}(0)=(-2\pi i)^{2m+1}\int x^{2m+1}f(x)\diff x$。
+被積分関数は可積分な奇関数なので $0$ である。\proofend
+
+\statement{問}{（コンパクトな台）}
+無限回連続微分可能な $f:\Rd\to\C$ がある球の外で $0$ のとき、
+任意の正整数 $N$ について $\sup_{\xi\in\Rd}|\xi|^N|\wh f(\xi)|<\infty$ を示せ。
+\solutionhead
+与えられた球の閉包の外ではすべての導関数も $0$ であり、閉包上では各導関数と
+各重みが有界である。従って $f\in\Sc$。定理5.4と定義5.2を使えばよい。\proofend

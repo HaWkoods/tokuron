@@ -1,0 +1,94 @@
+\lecture{Gauss核による反転と一意性}
+$f\in L^1(\Rd)$ から $\wh f$ が得られても、例題1.4のように
+$\int|\wh f|=\infty$ となることがある。まず高い周波数をGauss因子で抑え、
+確実に積分できる式を作る。その極限を取る段階で、仮定の違いが現れる。
+
+\statement{命題}{（正則化した反転積分）}
+$f\in L^1(\Rd)$、$t>0$ とする。すべての $x\in\Rd$ について
+\[
+ I_t f(x):=\int e^{-\pi t|\xi|^2}\wh f(\xi)e^{2\pi i x\cdot\xi}\diff\xi
+           =(G_t*f)(x)
+\]
+であり、両辺の積分は絶対収束する。
+\proofhead
+$f,t,x$ を固定する。左辺に定義1.2を代入した二重積分の絶対積分は
+$\norm f_1\int e^{-\pi t|\xi|^2}\diff\xi=t^{-d/2}\norm f_1<\infty$。
+従って積分順序を交換できる。定理6.1を使えば
+\[
+ I_t f(x)=\int f(y)\left(\int e^{-\pi t|\xi|^2}
+ e^{2\pi i(x-y)\cdot\xi}\diff\xi\right)\diff y
+ =\int f(y)G_t(y-x)\diff y .
+\]
+$G_t$ は偶関数で、有界でもある。これで右辺の絶対収束と等式が従う。\proofend
+
+\statement{命題}{（連続点での復元）}
+$f\in L^1(\Rd)$ に対し $I_t f\to f$ は $t\downarrow0$ で $L^1$ 収束する。
+さらに $f$ の代表元がある $x_0\in\Rd$ で連続なら、$I_t f(x_0)\to f(x_0)$。
+\proofhead
+$f$ を固定する。ノルム収束は命題6.3と定理4.4による。
+連続点 $x_0$ と任意の $\varepsilon>0$ を固定する。連続性から
+$|y|<\delta$ なら $|f(x_0-y)-f(x_0)|<\varepsilon/2$ となる $\delta>0$ を選ぶ。
+核の積分が $1$ なので、差を内側と外側に分ければ
+\[
+ |I_t f(x_0)-f(x_0)|\le\frac{\varepsilon}{2}
+  +\norm f_1\sup_{|y|\ge\delta}G_t(y)
+  +|f(x_0)|\int_{|y|\ge\delta}G_t(y)\diff y .
+\]
+第2項は命題6.3の最大値の評価、第3項は近似単位の条件で消える。
+従ってこの $\delta$ に対し、残る二項の和を $\varepsilon/2$ 未満にできる。
+遠方で $f$ が有界という仮定は使っていない。\proofend
+
+\statement{定理}{（Fourier反転公式）}
+$f\in L^1(\Rd)$ かつ $\wh f\in L^1(\Rd)$ とする。このとき
+\[
+ F(x)=\int\wh f(\xi)e^{2\pi i x\cdot\xi}\diff\xi\quad(x\in\Rd)
+\]
+は $C_0(\Rd)$ に属し、$F=f$ が a.e. に成り立つ。選んだ代表元 $f$ の各連続点 $x$ で
+$F(x)=f(x)$ である。特に $F$ はこの同値類のただ一つの連続代表元である。
+\proofhead
+仮定の $f$ について、定理2.3から $F(x)=\wh{\wh f}(-x)$ は $C_0$ に属する。
+さらに命題7.1から
+\[
+ \sup_x|I_t f(x)-F(x)|\le
+ \int |1-e^{-\pi t|\xi|^2}|\,|\wh f(\xi)|\diff\xi\ \longrightarrow\ 0 .
+\]
+右辺では $|\wh f|$ を支配関数に取った。連続点の主張は命題7.2から従う。
+全空間は無限測度であるから、一様収束だけで $L^1$ 収束を結論できない。
+正整数 $n$ を任意に選び、$Q_n=[-n,n]^d$ に制限して
+\[
+ \int_{Q_n}|F-f|\le(2n)^d\sup_x|F(x)-I_t f(x)|+\norm{I_t f-f}_1
+\]
+と評価すると両項が消える。$Q_n$ の可算和が全空間なので $F=f$ a.e. である。
+二つの連続代表元がある点で異なればある開球全体で異なり、正の測度を持つため矛盾する。\proofend
+
+\statement{系}{（Fourier変換の一意性）}
+$f,g\in L^1(\Rd)$ について $\wh f=\wh g$ が a.e. に成り立てば $f=g$ a.e. である。
+\proofhead
+仮定の $f,g$ に対し $h=f-g$ とおく。$\wh h=0$ a.e. なので $\wh h\in L^1$。
+定理7.3から $h=\invF(\wh h)=0$ a.e.。
+個々の $\wh f,\wh g$ の可積分性は不要である。\proofend
+
+\statement{例題}{（三角形から得られる積分）}
+実数 $x$ に対し $\int_{\R}\sinc^2(\xi)e^{2\pi i x\xi}\diff\xi$ を求めよ。
+\solutionhead
+問3.6の三角形 $T(x)=\max(1-|x|,0)$ は連続で可積分、変換は可積分な
+$\sinc^2$ である。従って任意の $x$ で答えは $T(x)$。特に $x=0$ で
+$\int_{\R}\sinc^2(\xi)\diff\xi=1$。偶性と $u=\pi\xi$ の置換から
+$\int_0^\infty(\sin u/u)^2\diff u=\pi/2$ も従う。\proofend
+
+\statement{問}{（端点で取り戻す数）}
+$b=\ind_{[-1/2,1/2]}$ について $\lim_{t\downarrow0}I_t b(1/2)$ を求めよ。
+$b(1/2)$ の値を変えると極限は変わるか。
+\solutionhead
+命題7.1により $I_t b(1/2)=\int_0^1G_t(y)\diff y
+=\int_0^{1/\sqrt t}e^{-\pi u^2}\diff u$。
+偶性と全積分が $1$ であることから極限は $1/2$。一点の値を変えても変換は不変である。
+この極限は連続点での復元と区別される。\proofend
+
+\statement{問}{（二回の変換）}
+$f,\wh f\in L^1(\Rd)$ に対して $\wh{\wh f}(x)$ を $f$ で表せ。
+逆向きの積分を先に行うとどうなるか。
+\solutionhead
+定理7.3を $-x$ で読めば $\wh{\wh f}(x)=f(-x)$ a.e. である。
+反転 $Rh(x)=h(-x)$ は命題2.1により $\Fou R=R\Fou$ を満たす。
+従って $\Fou\invF f=\Fou R\Fou f=R\Fou^2 f=f$ a.e. となる。\proofend

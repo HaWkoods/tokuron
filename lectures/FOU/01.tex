@@ -1,0 +1,112 @@
+\lecture{周期を延ばすと現れる積分}
+周期 $L>0$ の波を、1単位の長さ当たり何回振動するかで分類すると、
+可能な周波数は $k/L$（$k\in\Z$）である。$L$ を大きくすると隣り合う周波数の
+差は小さくなる。一つの波に掛かる係数も小さくなるので、両者の比を調べたい。
+
+\statement{命題}{（周期と周波数の間隔）}
+$L>0$ とし、$f\in L^1(\R)$ は区間 $[-L/2,L/2)$ の外でほとんど至る所
+$0$ とする。この区間での代表元を周期 $L$ で延長した関数の第 $k$ Fourier係数
+$c_k$ は、任意の $k\in\Z$ に対し
+\[
+ c_k=\frac1L F(k/L),\qquad
+ F(\xi)=\int_{\R}f(x)e^{-2\pi i x\xi}\diff x\quad(\xi\in\R)
+\]
+となる。ここで $i^2=-1$ である。
+\proofhead
+このような $L,f$ と整数 $k$ を任意に固定する。変数 $\theta=2\pi x/L$
+で周期を $2\pi$ に直す。解析学Ⅰ 定義12.1の係数の式をここではLebesgue積分で定義する。
+有界なRiemann可積分関数では解析学Ⅱ 定理10.7により従来の係数と一致する。
+指数因子が有界なので、一般の $f$ でも次の積分が存在する。
+\[
+ c_k=\frac1{2\pi}\int_{-\pi}^{\pi}f(L\theta/(2\pi))e^{-ik\theta}\diff\theta
+ =\frac1L\int_{-L/2}^{L/2}f(x)e^{-2\pi i x k/L}\diff x .
+\]
+両端の値は積分に寄与せず、仮定から積分範囲を実直線に広げられる。\proofend
+
+したがって、周波数の間隔 $1/L$ で係数を割ると $F$ の値が残る。有限和
+$\sum_{|k|\le N}F(k/L)e^{2\pi i x k/L}/L$ は積分の近似和に見える。
+ただし固定した正整数 $N$ のままでは周波数の範囲が縮む。
+$N$ と $L$ をどう動かすか、無限遠の寄与をどう扱うかはまだ解決していない。
+
+\medskip\noindent\textbf{記号と積分の約束}\quad
+以下、$d$ は正整数、$\Rd$ 上の測度はLebesgue測度で、可測集合 $E$ の測度を
+$|E|$、指示関数を $\ind_E$ と書く。$x,\xi\in\Rd$ に対して
+$x\cdot\xi=\sum_{j=1}^d x_j\xi_j$、$|x|=\sqrt{x\cdot x}$ とする。
+$L^p(\Rd)$（$1\le p\le\infty$）の元は複素数値可測関数をほとんど至る所
+（a.e.）の一致で同一視したものとし、ノルムは $\norm{\cdot}_p$ と書く。
+積分領域を略した場合はその変数の属する実空間全体で積分する。
+二重積分では必要に応じてBorel可測な代表元を選ぶ。
+これは実部と虚部の正負部分に解析学Ⅱ 命題6.9を適用して得られる。
+
+\statement{定義}{（Fourier変換と逆向きの積分）}
+$f,g\in L^1(\Rd)$ に対し、各 $\xi,x\in\Rd$ で
+\[
+ \wh f(\xi)=(\Fou f)(\xi)=\int f(y)e^{-2\pi i y\cdot\xi}\diff y,\qquad
+ \wc g(x)=(\invF g)(x)=\int g(\eta)e^{2\pi i x\cdot\eta}\diff\eta
+\]
+とおく。前者を $f$ のFourier変換という。後者を逆変換の候補と呼ぶ。
+$\wc g(x)=\wh g(-x)$ である。逆写像になる範囲は第7回で定める。
+
+\statement{命題}{（代表元によらない点ごとの値）}
+任意の $f\in L^1(\Rd)$ の変換はすべての $\xi\in\Rd$ で絶対収束し、
+$f$ の代表元によらない。写像 $\Fou$ は複素線形で、
+$\sup_{\xi\in\Rd}|\wh f(\xi)|\le\norm f_1$ かつ $\wh f(0)=\int f(x)\diff x$ である。
+\proofhead
+任意の $f,\xi$ を固定する。指数因子の絶対値は $1$ だから被積分関数の絶対値の
+積分は $\norm f_1$ である。代表元を変えてもその差の絶対値の積分は $0$ なので、
+どの $\xi$ でも差は生じない。線形性は積分の線形性、評価は三角不等式による。
+$\xi=0$ なら指数因子は恒等的に $1$ となる。\proofend
+
+\statement{例題}{（矩形の変換）}
+$\R$ 上で $b=\ind_{[-1/2,1/2]}$ とする。$\wh b$ を求め、
+$\wh b\in L^2(\R)$ かつ $\wh b\notin L^1(\R)$ を示せ。
+\solutionhead
+$\xi\ne0$ を任意に固定して指数関数を積分し、$\xi=0$ では区間の長さを使うと
+\[
+ \wh b(\xi)=\sinc(\xi),\qquad
+ \sinc(u)=
+ \begin{cases}\sin(\pi u)/(\pi u)&(u\ne0),\\1&(u=0).\end{cases}
+\]
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[->](-2,0)--(2,0) node[right]{$x$};
+\draw[->](0,-.45)--(0,1.54);
+\draw[very thick](-1.8,0)--(-.75,0) (-.75,1.14)--(.75,1.14) (.75,0)--(1.8,0);
+\draw[densely dotted](-.75,0)--(-.75,1.14) (.75,0)--(.75,1.14);
+\node[below] at (-.75,0){$-\frac12$};\node[below] at (.75,0){$\frac12$};
+\node[above] at (1.25,1){$b$};
+\draw[->,thick] (2.7,.57)--(4,.57) node[midway,above]{$\Fou$};
+\begin{scope}[shift={(7.6,0)},x=.72cm,y=1.14cm]
+\draw[->](-4.4,0)--(4.4,0) node[right]{$\xi$};
+\draw[->](0,-.44)--(0,1.36);
+\draw[very thick,domain=-4.15:4.15,samples=166] plot (\x,{sin(180*\x)/(pi*\x)});
+\foreach \a in {-2,-1,1,2} {\draw (\a,.04)--(\a,-.05) node[below=4pt]{$\a$};}
+\node at (2.5,.84){$\sinc$};
+\end{scope}
+\end{tikzpicture}\par
+{\small 図1\quad 点線は跳躍の位置を示す。右図では整数の零点を挟んで符号が交替する。}
+\end{center}
+命題1.3と正弦の評価から $|\wh b(\xi)|\le\min(1,1/(\pi|\xi|))$（$\xi\ne0$）。
+この右辺の二乗は可積分である。一方、正整数 $n$ ごとに
+$n+1/6\le\xi\le n+5/6$ で $|\sin(\pi\xi)|\ge1/2$ だから
+\[
+ \int_n^{n+1}|\wh b(\xi)|\diff\xi\ \ge\ \frac{1}{3\pi(n+1)} .
+\]
+調和級数が発散するので絶対可積分性は失われる。\proofend
+
+\statement{問}{（有限の周波数範囲）}
+例題1.4の $b$ と実数 $x$、$A>0$ を固定する。正整数 $L\to\infty$ のとき
+命題1.1の $f=b$ について $\sum_{|k|\le AL} c_k e^{2\pi i x k/L}$ の極限を求めよ。
+\solutionhead
+$u\mapsto\sinc(u)e^{2\pi i xu}$ は原点を含めて連続である。和は幅 $1/L$ の
+Riemann和で、両端での区間の長さのずれは合計 $2/L$ 以下、被積分関数は
+絶対値 $1$ 以下である。従って極限は $\int_{-A}^A\sinc(u)e^{2\pi i xu}\diff u$
+となる。ここでは $A$ を固定した。\proofend
+
+\statement{問}{（直積の変換）}
+正整数 $d$ と各 $1\le j\le d$ に対する $f_j\in L^1(\R)$ を与える。
+$f(x)=\prod_{j=1}^d f_j(x_j)$（$x\in\Rd$）の変換を求めよ。
+\solutionhead
+与えられた関数についてTonelliの定理から $\norm f_1=\prod_j\norm{f_j}_1<\infty$。
+任意の $\xi\in\Rd$ を固定する。指数因子も座標ごとの積となるので、
+解析学Ⅱ 定理13.2により $\wh f(\xi)=\prod_{j=1}^d\wh{f_j}(\xi_j)$ である。\proofend

@@ -1,0 +1,103 @@
+\lecture{位置と周波数の集中、不確定性原理}
+矩形の幅を狭めるとその変換の最初の零点は遠ざかった。
+変換の形をあらかじめ決めずに、両方の広がりの積に下限を与えることはできるか。
+中心をどこに選ぶかも含めて調べよう。
+
+\statement{定義}{（中心から測った広がり）}
+$0\ne f\in\Sc(\Rd)$ と $a,b\in\Rd$ に対し、位置と周波数の広がりを
+\[
+ \sigma_x(f;a)^2=\frac{\int |x-a|^2|f(x)|^2\diff x}{\norm f_2^2},
+ \qquad
+ \sigma_\xi(f;b)^2=\frac{\int |\xi-b|^2|\wh f(\xi)|^2\diff\xi}{\norm f_2^2}
+\]
+の非負の平方根として定める。定理8.4により両方の重みは分母で割ると積分が $1$ となる。
+
+\statement{定理}{（Heisenbergの不確定性原理）}
+$0\ne f\in\Sc(\Rd)$、$a,b\in\Rd$ に対して
+\[
+ \sigma_x(f;a)\sigma_\xi(f;b)\ \ge\ \frac{d}{4\pi}.
+\]
+等号が成立する必要十分条件は、ある $C\in\C\setminus\{0\}$ と実数 $\lambda>0$ が存在して
+すべての $x\in\Rd$ で $f(x)=C e^{2\pi i b\cdot x}e^{-\lambda|x-a|^2/2}$ となることである。
+\proofhead
+$f,a,b$ を任意に固定する。$g(x)=e^{-2\pi i b\cdot x}f(x+a)$ と置く。
+これは積の微分法則により急減少し、命題2.1から
+$|\wh g(\xi)|=|\wh f(\xi+b)|$ である。また $\norm g_2=\norm f_2$ なので
+$g$ について両中心を $0$ とした主張を示せばよい。
+
+$A=\int|x|^2|g(x)|^2\diff x$、$D=\sum_j\norm{\partial_jg}_2^2$、$M=\norm g_2^2$
+と定める。$M>0$ であり、$|x|^2$ が消えるのは原点だけなので $A>0$。
+任意の $1\le j\le d$ で $x_j|g(x)|^2$ を第 $j$ 座標で微分して積分すると
+\[
+ 0=\int\partial_j(x_j|g|^2)\diff x
+   =M+2\operatorname{Re}\int x_j\overline{g(x)}\,\partial_jg(x)\diff x .
+\]
+急減少性により両端の境界項は消え、補題5.3により積分の順序を交換できる。
+従って任意の実数 $s$ について
+\[
+ 0\le\sum_{j=1}^d\norm{\partial_jg+s x_jg}_2^2
+    =D-dMs+As^2
+    =A\left(s-\frac{dM}{2A}\right)^2+D-\frac{d^2M^2}{4A}.
+\]
+$s=dM/(2A)$ と取れば $AD\ge d^2M^2/4$。問8.7により
+$D=4\pi^2\int|\xi|^2|\wh g(\xi)|^2\diff\xi$ だから、両辺を $4\pi^2M^2$ で割って
+平方根を取れば所要の不等式となる。
+
+等号の場合、$\lambda=dM/(2A)>0$ とおけば各 $\partial_jg+\lambda x_jg$ は
+ノルムが $0$ で、連続だから恒等的に $0$ である。
+従って $e^{\lambda|x|^2/2}g(x)$ のすべての偏導関数が消える。
+任意の点と原点を結ぶ線分で微分すればこの関数は定数である。
+元の $f$ に戻すと定数因子に位相を吸収して主張の形を得る。
+逆に与えられた形なら、移動後の $g$ について $s=\lambda$ で二乗和は $0$。
+この二次式は常に非負なので最小値は $0$、従って等号が成立する。\proofend
+
+\statement{例題}{（最適な中心）}
+$0\ne f\in\Sc(\Rd)$ について、$\sigma_x(f;a)$ を最小にする $a$ を求めよ。
+\solutionhead
+重み $w(x)=|f(x)|^2/\norm f_2^2$ とその平均 $\mu=\int xw(x)\diff x$ を定める。
+任意の $a\in\Rd$ について $x-a=(x-\mu)+(\mu-a)$ と分けて二乗すると、
+$\int(x-\mu)w(x)\diff x=0$ から
+$\sigma_x(f;a)^2=\sigma_x(f;\mu)^2+|\mu-a|^2$。
+従って最適な中心は $\mu$ だけである。周波数についても重みを
+$|\wh f|^2/\norm f_2^2$ に替えれば同じ結論を得る。\proofend
+
+\statement{命題}{（有限測度の集合への集中）}
+可測集合 $A,E\subset\Rd$ が有限測度を持ち、$0\ne f\in\mathcal H_E$ が
+$A$ の外で a.e. に $0$ なら $|A|\,|E|\ge1$ である。
+\proofhead
+仮定の $A,E,f$ を固定する。命題10.4の連続代表元 $f_c$ について
+$\norm f_2^2=\int_A|f_c|^2\le |A|\sup_x|f_c(x)|^2
+\le |A|\,|E|\norm f_2^2$。正の数 $\norm f_2^2$ で割ればよい。\proofend
+
+\statement{定理}{（二重の帯域制限の不可能性）}
+$f\in L^2(\R)$ とする。ある $R,B>0$ について $f$ が $[-R,R]$ の外で、
+$\Fou_2 f$ が $[-B,B]$ の外で、それぞれ a.e. に消えるなら $f=0$ a.e. である。
+\proofhead
+仮定の $R,B,f$ を固定する。$f\in L^1$ であるから、命題9.2と連続性より
+$\wh f$ は $(B,\infty)$ 上で恒等的に $0$。$\eta=B+1$ と取る。
+任意の実数 $h$ に対し、指数関数を展開すると
+\[
+ \wh f(\eta+h)=\sum_{n=0}^\infty\frac{h^n}{n!}
+ \int_{-R}^{R}(-2\pi i x)^n f(x)e^{-2\pi i x\eta}\diff x .
+\]
+項の絶対値の和は積分内で $e^{2\pi R|h|}|f(x)|$ に抑えられ、積分と和を交換できる。
+各積分は命題5.1の反復により $(\wh f)^{(n)}(\eta)$ である。全モーメントは台の有界性
+から可積分である。$\eta$ の近傍で変換が消えているため全係数は $0$。
+任意の $h$ で変換は $0$ と分かり、系7.4を適用できる。\proofend
+
+\statement{問}{（尺度を動かしても変わらない量）}
+$0\ne f\in\Sc(\Rd)$、$r>0$ に対し $f_r(x)=r^{-d/2} f(x/r)$ とする。
+中心をともに原点とした二つの広がりの積を比較せよ。
+\solutionhead
+命題2.1より $\wh{f_r}(\xi)=r^{d/2}\wh f(r\xi)$。変数変換から
+$\norm{f_r}_2=\norm f_2$、位置の広がりは $r$ 倍、周波数の広がりは $1/r$ 倍となる。
+従って積は一定である。\proofend
+
+\statement{問}{（矩形に戻る）}
+$b=\ind_{[-1/2,1/2]}$ について $\int x^2|b(x)|^2\diff x$ と
+$\int \xi^2|\wh b(\xi)|^2\diff\xi$ を比較し、定理15.2の仮定との関係を述べよ。
+\solutionhead
+前者は $2\int_0^{1/2}x^2\diff x=1/12$。後者の被積分関数は
+$\sin^2(\pi\xi)/\pi^2$ だから長さ1の各整数区間で積分が $1/(2\pi^2)$ となり発散する。
+矩形は急減少関数の滑らかさを欠く。二乗積分そのものは保存されても、
+周波数の二次モーメントが有限になるとは限らない。\proofend
