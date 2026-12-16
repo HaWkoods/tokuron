@@ -1,0 +1,104 @@
+\lecture{面積公式から変数変換を取り出す}
+\road{第10回，線分上の微分の評価，可算分割，単調収束定理．}
+{線形写像の公式から出発する．第4〜9回の非線形の変数変換は使わない．}
+{直交しない接ベクトルの張る平行多面体の体積は Gram 行列式から分かる．
+その平行多面体と実際の像を，同じ次元の二つの距離空間として比較しよう．}
+
+\itm{定義}{はめ込みと面積要素}{immersion}
+$1\le k\le m$，$W\subset\R^k$ を開集合，$F:W\to\R^m$ を $C^1$ 写像とする．
+すべての $x\in W$ で $\rank DF(x)=k$ のとき，$F$ をはめ込みという．
+階数が落ちる場合も含め
+\[
+ J_k F(x)=\sqrt{\det(DF(x)^\trp DF(x))}
+\]
+と書く．これは非負連続関数であり，$DF(x)$ が単射の点でちょうど正となる．
+
+\itm{補題}{接平面との距離の比較}{tangent}
+$F$ がはめ込みで $a\in W$，$L=DF(a)$ とする．任意の $t>1$ に対し，
+$a$ の開球 $B$ を十分小さくとれば，すべての $x,z\in B$ で
+\[
+ t^{-1}|L(x-z)|\le |F(x)-F(z)|\le t|L(x-z)|
+\]
+が成り立つ．
+\pf 単位球面上で $v\mapsto |Lv|$ の最小値 $\sigma$ は，コンパクト性と単射性により正である．
+$B$ 上で $\norm{DF-L}\le(1-t^{-1})\sigma$ とする．$F-L$ を線分上で評価すると，
+\[
+ |F(x)-F(z)-L(x-z)|\le(1-t^{-1})\sigma|x-z|
+     \le (1-t^{-1})|L(x-z)|.
+\]
+両側の三角不等式と $2-t^{-1}\le t$ から従う．\fin
+
+\itm{定理}{単射はめ込みの面積公式}{area}
+$F$ が単射はめ込みなら，任意の Borel 集合 $E\subset W$ と非負 Borel 関数
+$q:\R^m\to[0,\infty]$ に対し
+\begin{equation}\label{areaformula}
+ \int_{F(E)}q(p)\dd\Hh^k(p)=\int_E q(F(x))J_kF(x)\dx .
+ \tag{A}
+\end{equation}
+\pf まず像の可測性を確認する．$W$ を可算個の内部に収まるコンパクトな閉球で覆う．
+各閉球上ではコンパクト空間から Hausdorff 空間への連続単射なので像への同相写像である．
+各球内の Borel 集合の像は閉球のコンパクトな像の中で Borel，従って $\R^m$ でも Borel である．
+可算和により $F(E)$ も Borel となる．全域で逆写像の連続性を要求する必要はない．
+
+$t>1$ を固定する．補題\ref{tangent}の球をさらに縮めて
+$t^{-1}J_kF(a)\le J_kF(x)\le tJ_kF(a)$ とする．$E\subset B$ のとき，
+$L(E)$ から $F(E)$ への対応 $Lx\mapsto F(x)$ とその逆はともに $t$-Lipschitz である．
+補題\ref{hauslip}と命題\ref{gram}より
+\[
+ t^{-k}J_kF(a)\lambda_k(E)
+ \le\Hh^k(F(E))\le t^k J_kF(a)\lambda_k(E).
+\]
+従って
+\[
+ t^{-(k+1)}\int_E J_kF\dx\le\Hh^k(F(E))\le t^{k+1}\int_E J_kF\dx .
+\]
+可算被覆を互いに素に分け，単射性を使って加えれば全域で同じ評価になる．
+$t\downarrow1$ として $q=1$ の式を得る．$E$ を $E\cap F^{-1}(D)$ に替えれば
+任意の Borel 集合 $D$ の指示関数 $q$ について成立する．単調収束で一般の場合に至る．\fin
+
+\itm{系}{証明七　等次元への制限}{areacv}
+$k=m=n$ として定理\ref{area}を微分同相に適用すると \eqref{cov} が得られる．
+\pf $\det(DT^\trp DT)=(\det DT)^2$ より $J_nT=\J$．定理\ref{normal}から
+像側の測度は $\lambda_n$ である．$E=U$ として命題\ref{complete}で完備化すればよい．\fin
+
+\topic{単射性と階数の条件を外す}
+局所的に単射であっても，同じ像点に複数の部分が重なる．また，微分の階数が落ちる部分では
+補題\ref{tangent}の $\sigma$ が $0$ になる．後者は小さい補助座標を足して処理できる．
+
+\itm{命題}{臨界集合の像}{critical}
+任意の $C^1$ 写像 $F:W\to\R^m$ について $C=\{x:\rank DF(x)<k\}$ とすると
+$\Hh^k(F(C))=0$ である．
+\pf $\eps>0$ に対し $F_\eps(x)=(F(x),\eps x)$ は単射はめ込みである．
+第一成分への射影は $1$-Lipschitz なので，任意のコンパクト集合 $K\subset W$ について
+\[
+ \Hh^k(F(C\cap K))
+ \le\int_{C\cap K}\sqrt{\det(DF^\trp DF+\eps^2I_k)}\dx .
+\]
+$0<\eps\le1$ で被積分関数は $K$ 上の定数で抑えられ，$C$ 上で $0$ に収束する．
+優収束で左辺は $0$．$W$ のコンパクト集合による可算被覆で結論を得る．\fin
+
+\itm{系}{重複度付きの面積公式}{multiplicity}
+$E\subset W$ が Borel のとき $N(p)=\#(E\cap F^{-1}(\{p\}))$ とし，
+無限個はすべて $\infty$ と書く．このとき $\int_E J_kF\dx=\int_{\R^m}N\dd\Hh^k$．
+\pf $W\setminus C$ の各点で正則な $k$ 行の小行列を選び，対応する座標射影との合成に
+逆関数定理を使う．各近傍上で $F$ は単射である．可算個の近傍から互いに素な
+Borel 片 $E_i$ を作り，定理\ref{area}を加える．$F(C)$ の外で $N=\sum_i\ind_{F(E_i)}$ であり，
+$F(C)$ は零集合だから完備化した測度で $N$ は可測である．$C$ 上の $J_kF$ は $0$ である．\fin
+
+\itm{例題}{放物面の面積}{paraboloid}
+$F(s,t)=(s,t,(s^2+t^2)/2)$ の単位開円板上の像の面積を求めよ．
+\sol 例題\ref{sloped}で $a=s,b=t$ とすると倍率は $\sqrt{1+s^2+t^2}$．
+系\ref{areacv}を得た後なので極座標を使える．半直線を除いて積分し，
+$2\pi\int_0^1 r\sqrt{1+r^2}\dd r=2\pi(2\sqrt2-1)/3$ を得る．\fin
+
+\itm{問}{円周を二度たどる}{circle}
+$F(t)=(\cos t,\sin t),\ 0<t<4\pi$ の速さの積分と像の長さを比べよ．
+\sol 速さは $1$ で積分は $4\pi$．$(1,0)$ を除き重複度は $2$ で，一点の $\Hh^1$ は $0$．
+従って像の長さは $2\pi$ である．\fin
+
+\itm{問}{面積要素と計量}{metric}
+接ベクトルの内積の行列を $G=(\p_iF\cdot\p_jF)$ とする．
+可逆行列 $B$ で基底を替えると面積要素はどう変化するか．
+\sol 新しい行列は $B^\trp GB$ であり，行列式の平方根は
+$|\det B|\sqrt{\det G}$ になる．これは点ごとの代数計算である．
+座標領域にわたる積分の一致には，さらに系\ref{areacv}を使う．\fin
