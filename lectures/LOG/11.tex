@@ -1,22 +1,22 @@
 \lecture{健全性・無矛盾性と言語拡大}
 \statement{定理}{（一階述語論理の健全性定理）}任意の一階言語 $L$ の式集合 $\Gamma$ と $L$ 式 $A$ に対し，$\Gamma\vdash A$ なら任意の領域 $M$ を持つ $L$ 構造 $\mathcal M$ と変数割当て $a:V\to M$ について
 \[
- (\mathcal M,a\models B\text{ for all }B\in\Gamma)
+ \mathcal M,a\models\Gamma
  \Longrightarrow\mathcal M,a\models A
 \]
 が成立する．特に理論 $T$ と文 $A$ に対し $T\vdash A$ なら $T\models A$．
-\proofhead まず有限の $L$ 式の仮定集合からの導出木の高さについて帰納する．Hypと含意・偽・背理法に関する規則は第4回と同じ真理値の議論が適用できる．明示弱化Wは仮定集合の包含関係による．残りの規則を個別に検査する．
+\proofhead まず有限の $L$ 式の仮定集合からの導出木の高さについて帰納する．Hypと含意・偽・背理法に関する規則は第4回と同じ真理値の議論が適用できる．明示弱化Wは仮定集合の包含関係による．残りの各規則では任意の構造 $\mathcal M$（領域 $M$）と結論の文脈 $\Gamma$ を満たす割当て $a:V\to M$ を固定する．
 
-$\forall I$：$\mathcal M,a\models\Gamma$ とする．任意の $d\in M$ について，$x\notin\operatorname{FV}(\Gamma)$ と第8回の一致補題から $\mathcal M,a[x\mapsto d]\models\Gamma$．帰納法の仮定で $\mathcal M,a[x\mapsto d]\models A$ を得る．従って $\mathcal M,a\models\forall x A$．
+$\forall I$ では，任意の $d\in M$ について，$x\notin\operatorname{FV}(\Gamma)$ と第8回の一致補題から $\mathcal M,a[x\mapsto d]\models\Gamma$．帰納法の仮定で $\mathcal M,a[x\mapsto d]\models A$ を得る．従って $\mathcal M,a\models\forall x A$．
 
-$\forall E$：帰納法の仮定で $\mathcal M,a\models\forall x A$．$d=t^{\mathcal M}[a]$ とすれば $\mathcal M,a[x\mapsto d]\models A$．式の代入補題によって $\mathcal M,a\models A[t/x]$．
+$\forall E$ では，帰納法の仮定で $\mathcal M,a\models\forall x A$．$d=t^{\mathcal M}[a]$ とすれば $\mathcal M,a[x\mapsto d]\models A$．式の代入補題によって $\mathcal M,a\models A[t/x]$．
 
-$=I$：項の値は自分自身に等しい．
+$=I$ では，項の値は自分自身に等しい．
 
-$=E$：帰納法の仮定から $s^{\mathcal M}[a]=t^{\mathcal M}[a]$ および $\mathcal M,a\models A[s/x]$．代入補題により $A$ は $a[x\mapsto s^{\mathcal M}[a]]$ の下で真である．この割当ては $a[x\mapsto t^{\mathcal M}[a]]$ と同じなので，再び代入補題から $\mathcal M,a\models A[t/x]$ を得る．
+$=E$ では，帰納法の仮定から $s^{\mathcal M}[a]=t^{\mathcal M}[a]$ および $\mathcal M,a\models A[s/x]$．代入補題により $A$ は $a[x\mapsto s^{\mathcal M}[a]]$ の下で真である．この割当ては $a[x\mapsto t^{\mathcal M}[a]]$ と同じなので，再び代入補題から $\mathcal M,a\models A[t/x]$ を得る．
 
 $\alpha$ 同値な代表の変更は第8回の改名の意味保存によって真偽を変えない．以上で全規則を検査した．任意の $\Gamma$ の場合は有限支持集合 $\Gamma_0\subset\Gamma$ を選ぶ．$\Gamma$ を満たす割当ては $\Gamma_0$ も満たすので，有限の場合を適用できる．\proofend
-\statement{定義}{（一階の無矛盾性）}一階言語 $L$ の理論 $T$ が無矛盾であるとは $T\not\vdash\bot$ であることをいう．$T\vdash\bot$ の場合は矛盾するという．
+\statement{定義}{（一階の無矛盾性）}一階言語 $L$ の理論 $T$ が無矛盾であるとは $T\not\vdash\bot$ であることをいう．$T\vdash\bot$ の場合は矛盾するという．無矛盾な $T$ を真に含む同じ言語の理論が全て矛盾するとき，$T$ を\textbf{極大無矛盾理論}という．
 \statement{系}{}充足可能な理論は無矛盾である．矛盾した理論からは任意の式が導出可能である．
 \proofhead モデルが存在すれば健全性から $\bot$ を導出できない．第二の主張は $\bot E$ による．\proofend
 \statement{命題}{（矛盾による導出の判定）}任意の理論 $T$ と文 $A$ について
@@ -25,32 +25,32 @@ $\alpha$ 同値な代表の変更は第8回の改名の意味保存によって�
  T\vdash\neg A\iff T,A\vdash\bot.
 \]
 \proofhead 第一の順方向は弱化と $\to E$，逆方向はRAAである．第二は否定の略記と演繹定理による．特に $T$ が無矛盾なら $T,A$ と $T,\neg A$ の少なくとも一方が無矛盾である．実際両方が矛盾すれば $A,\neg A$ がともに $T$ から導出される．\proofend
-\statement{命題}{（命題論理の導出の移植）}第3回の体系で $\Gamma\vdash A$ が成立するとする．各命題変数を任意の一階論理式に置き換え，$\bot,\to$ を保存する写像 $h$ を構造再帰で定めると，一階の体系で $h(\Gamma)\vdash h(A)$ が成立する．
-\proofhead 第3回の導出の有限性から有限支持集合を取る．有限の仮定集合からの証明木では各頂点の文脈も有限である（規則を根からたどれば，各文脈は根の文脈に有限個の式を加えたものである）．各頂点の式と仮定を $h$ で写す．Hypの所属関係，仮定追加，含意，偽，否定は保存されるから全規則をそのまま適用できる．従って写された木は一階の導出である．\proofend
+\statement{命題}{（命題論理の導出の移植）}命題論理の式集合 $\Gamma\subset\mathsf{Form}$ と論理式 $A$ について，第3回の体系で $\Gamma\vdash A$ とする．一階言語 $L$ を固定し，各命題変数 $p$ に任意の $L$ 式 $h(p)$ を指定する．$h(\bot)=\bot$，$h(B\to C)=(h(B)\to h(C))$ により $h:\mathsf{Form}\to\mathsf{Form}(L)$ に延長する（命題1.4）．このとき $h(\Gamma)=\{h(B):B\in\Gamma\}$ とすれば，$h(\Gamma)\vdash_L h(A)$ である．
+\proofhead 第3回の導出の有限性から有限支持集合を取る．有限の仮定集合からの証明木では各頂点の文脈も有限である（規則を根からたどれば，各文脈は根の文脈に有限個の式を加えたものである）．各頂点の式と仮定を $h$ で写す．Hypの所属関係，仮定追加，含意，偽，否定は保存されるから全規則をそのまま適用できる．従って有限支持集合の像から $h(A)$ の一階の導出が得られる．この像は $h(\Gamma)$ の有限部分集合である．\proofend
 \statement{系}{}任意の命題論理的恒真式において命題変数を一階論理式で置き換えたものは，一階論理で仮定なしに導出できる．
 \proofhead 第4回の恒真式の完全性と前命題を用いる．この結果は量化式を一つの命題変数に対応させる場合にも適用できる．\proofend
-\statement{例題}{（量化子の否定の導出）}次の二方向の含意は導出可能である．
+\statement{例題}{（量化子の否定の導出）}任意の $L$ 式 $A$ と変数 $x$ に対し，次の同値式を仮定なしに導出できることを示す．
 \[
  \neg\forall x A\ \leftrightarrow\ \exists x\neg A.
 \]
-\solutionhead 右辺の存在式は $\neg\forall x\neg\neg A$ の略記である．仮定 $\forall x\neg\neg A$ の下で新しい変数 $y$ を取り，$\forall E$ と命題論理の二重否定除去を使えば $A[y/x]$ を得る．$y$ は仮定に自由に現れないので一般化し，改名によって $\forall x A$ を得る．演繹定理で $\forall x\neg\neg A\to\forall x A$．命題論理の対偶を適用すると一方向の含意を得る．逆方向は $\forall x A$ から同様に $\forall x\neg\neg A$ を導出し，対偶を取る．同様に $\neg\exists x A\leftrightarrow\forall x\neg A$ は存在の略記と二重否定で導出できる．\proofend
-\statement{命題}{（新定数の変数への置換）}$c$ が定数記号であり，有限の導出木 $D$ が $\Gamma\vdash A$ を与えているとする．$D$ の全ての式・項・規則パラメータ（束縛変数を含む）に出現しない変数 $y$ を取る．$c$ の全出現を $y$ に置換した式集合を $\Gamma'$，結論を $A'$ とすれば $\Gamma'\vdash A'$ である．
+\solutionhead 右辺の存在式は $\neg\forall x\neg\neg A$ の略記である．仮定 $\forall x\neg\neg A$ の下で$A$ に現れず $x$ と異なる変数 $y$ を一つ取り，$\forall E$ と命題論理の二重否定除去を使えば $A[y/x]$ を得る．$y$ は仮定に自由に現れないので一般化し，改名によって $\forall x A$ を得る．演繹定理で $\forall x\neg\neg A\to\forall x A$．命題論理の対偶を適用すると一方向の含意を得る．逆方向は $\forall x A$ から同様に $\forall x\neg\neg A$ を導出し，対偶を取る．得た二方向の含意を，命題論理の恒真式 $B\to(C\to(B\land C))$ の移植で結合すればよい．同様に $\neg\exists x A\leftrightarrow\forall x\neg A$ は存在の略記と二重否定で導出できる．\proofend
+\statement{命題}{（新定数の変数への置換）}一階言語 $L$ の定数記号 $c$，有限な $L$ 式集合 $\Gamma$ と $L$ 式 $A$ が与えられ，有限の導出木 $D$ が $\Gamma\vdash A$ を与えているとする．$D$ の全ての式・項・規則パラメータ（束縛変数を含む）に出現しない変数 $y$ を取る．$c$ の全出現を $y$ に置換した式集合を $\Gamma'$，結論を $A'$ とすれば $\Gamma'\vdash A'$ である．
 \proofhead $D$ の全頂点と規則パラメータに同じ置換を行う．Hyp，W，含意，偽，RAAについては置換が構成と文脈の所属・包含を保存するため，元の規則を再適用できる．等号導入も保存される．
 
-全称導入の固有変数 $x$ は $y$ と異なる．置換で新たに自由となる変数は $y$ だけだから，元の $x\notin\operatorname{FV}(\Delta)$ は置換後も保たれる．全称除去および等号除去では，定数置換が式代入と可換であることが必要になる．束縛子を $y$ および代入項の変数から離して改名しておけば，両操作は構文木の葉の置換となる．代入対象の変数は $y$ と異なり，置換により新しく現れた $y$ はその代入によって変更されない．従ってどちらの順序でも同じ式（$\alpha$ 同値を除く）を得る．全規則が保存されるので置換後も導出木である．\proofend
-\statement{定理}{（定数による言語拡大の保守性）}$L'$ が $L$ に任意個の新しい定数記号を加えた言語とする．$L$ の式集合 $\Gamma$ と $L$ 式 $A$ について
+全称導入の各箇所で，その文脈を $\Delta$，固有変数を $x$ と書く．$x$ は $y$ と異なる．置換で新たに自由となる変数は $y$ だけだから，元の $x\notin\operatorname{FV}(\Delta)$ は置換後も保たれる．全称除去および等号除去では，定数置換が式代入と可換であることが必要になる．束縛子を $y$ および代入項の変数から離して改名しておけば，両操作は構文木の葉の置換となる．代入対象の変数は $y$ と異なり，置換により新しく現れた $y$ はその代入によって変更されない．従ってどちらの順序でも同じ式（$\alpha$ 同値を除く）を得る．全規則が保存されるので置換後も導出木である．\proofend
+\statement{定理}{（定数による言語拡大の保守性）}元の言語での仮定と結論の間に新たな導出可能性を生じさせないことを，言語拡大の\textbf{保守性}という．$L'$ が $L$ に任意個の新しい定数記号を加えた言語とする．$L$ の式集合 $\Gamma$ と $L$ 式 $A$ について
 \[
  \Gamma\vdash_{L'} A\quad\Longleftrightarrow\quad\Gamma\vdash_L A.
 \]
 従って $L$ 理論の無矛盾性は定数追加で変わらない．
 \proofhead 逆方向は同じ導出木を $L'$ の木とみなせばよい．順方向について有限支持集合 $\Gamma_0$ と有限の $L'$ 導出木を選ぶ．実際に木と規則パラメータに現れる新定数は有限個である．それぞれに相異なる未出現の変数を割り当て，前命題を繰り返して全ての新定数を消去する．$\Gamma_0,A$ は $L$ 式なので変化しない．結果は $L$ における導出である．$\bot$ は元の言語の式であるから無矛盾性の主張も従う．\proofend
-\statement{例題}{（新定数を用いた一般化）}$A$ が自由変数 $x$ のみを持ち得る式で $c$ は $T,A$ に出現しない新定数とする．$T\vdash_{L(c)} A[c/x]$ なら $T\vdash_L\forall x A$ である．
-\solutionhead 有限の導出を選び，未出現の変数 $y$ を取り $c$ を $y$ で置き換える．すると $T\vdash_L A[y/x]$ となる．$T$ は文の集合なので $\forall I$ を適用でき，$\forall y A[y/x]$ を得る．これは $\forall x A$ と $\alpha$ 同値である．\proofend
-\statement{問}{}$T$ が無矛盾なら，$T\vdash A$ と $T\vdash\neg A$ が同時に成立することはないと示せ．
-\statement{問}{}$\forall x(A\to B)$ から $\exists x A\to\exists x B$ を導出せよ．
+\statement{例題}{（新定数を用いた一般化）}$T$ を $L$ 理論，$x$ を変数，$A$ を $\operatorname{FV}(A)\subset\{x\}$ となる $L$ 式とし，$c$ を $L$ にない新定数とする．$T\vdash_{L(c)} A[c/x]$ なら $T\vdash_L\forall x A$ である．
+\solutionhead 有限の導出を選び，導出全体と $A$ に現れず $x$ とも異なる変数 $y$ を一つ選び $c$ を $y$ で置き換える．すると $T\vdash_L A[y/x]$ となる．$T$ は文の集合なので $\forall I$ を適用でき，$\forall y A[y/x]$ を得る．これは $\forall x A$ と $\alpha$ 同値である．\proofend
+\statement{問}{}$L$ 理論 $T$ と $L$ 文 $A$ を取る．$T$ が無矛盾なら，$T\vdash A$ と $T\vdash\neg A$ が同時に成立することはないと示せ．
+\statement{問}{}任意の $L$ 式 $A,B$ と変数 $x$ について，$\forall x(A\to B)$ から $\exists x A\to\exists x B$ を導出せよ．
 \statement{問}{}新定数の置換で，置換後の変数を固有変数と同じ名前に選んではならない理由を，具体的な導出を用いて説明せよ．
 
-\statement{例題}{（新定数の消去と固有変数）}定数 $c$ を追加した言語では
+\statement{例題}{（新定数の消去と固有変数）}$P$ を一項関係記号，$x$ を変数とする．定数 $c$ を追加した言語では
 \[
  \frac{\{P(c)\}\vdash P(c)}{\{P(c)\}\vdash\forall x P(c)}\,\forall I
 \]

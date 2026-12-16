@@ -1,37 +1,37 @@
 \lecture{命題論理のコンパクト性}
-前回までの完全性は有限の仮定に対するものである．無限の式集合を扱うには，矛盾の有限性を用いて無矛盾集合から評価を構成する．この考え方は後の一階述語論理の完全性の証明にも現れる．
-\statement{定義}{（無矛盾性）}論理式の集合 $\Gamma\subset\mathsf{Form}$ に対し，$\Gamma\not\vdash\bot$ であるとき，$\Gamma$ は無矛盾であるという．無矛盾な $\Gamma$ の真の上位集合が全て矛盾する場合，極大無矛盾という．
+前回までの完全性は有限の仮定に対するものである．無限の式集合を扱うには，第3回の導出の有限性を使う．まず「$\bot$ を導出できない」という条件から評価を構成しよう．この考え方は後の一階述語論理の完全性の証明にも現れる．
+\statement{定義}{（無矛盾性）}論理式の集合 $\Gamma\subset\mathsf{Form}$ に対し，$\Gamma\not\vdash\bot$ であるとき，$\Gamma$ は無矛盾であるという．$\Gamma\vdash\bot$ のときは矛盾するという．$\Gamma$ が無矛盾で，$\Gamma\subsetneq\Delta\subset\mathsf{Form}$ となる全ての $\Delta$ が矛盾するとき，$\Gamma$ を極大無矛盾という．
 \statement{命題}{（無矛盾集合の拡大）}命題論理の論理式の集合 $\Gamma\subset\mathsf{Form}$ が無矛盾なら，任意の論理式 $A$ について $\Gamma,A$ と $\Gamma,\neg A$ の少なくとも一方は無矛盾である．
 \proofhead 両方が矛盾すると仮定する．$\Gamma,A\vdash\bot$ より $\Gamma\vdash\neg A$，$\Gamma,\neg A\vdash\bot$ より導出の合成によって $\Gamma\vdash\bot$ となる．これは仮定に反する．\proofend
-\statement{定理}{（Lindenbaumの補題）}任意の無矛盾集合 $\Gamma$ はある極大無矛盾集合 $\Delta$ に含まれる．
-\proofhead $\Gamma$ を含む無矛盾集合全体を包含関係で順序付ける．空でない鎖 $(\Delta_i)_{i\in I}$ に対し $\Delta=\bigcup_i\Delta_i$ と置く．もし $\Delta\vdash\bot$ なら第3回の導出の有限性によって有限集合 $\Delta_0\subset\Delta$ から $\bot$ が導出される．鎖の全順序性により $\Delta_0$ を含む一つの $\Delta_i$ がある（空集合の場合は任意の元を取る）．弱化よりその $\Delta_i$ が矛盾し，矛盾である．従って鎖には無矛盾な上界がある．空鎖の上界には $\Gamma$ を取る．集合と論理 第14回のZornの補題から極大元 $\Delta$ を得る．\proofend
+\statement{定理}{（Lindenbaumの補題）}任意の無矛盾な式集合 $\Gamma\subset\mathsf{Form}$ はある極大無矛盾集合 $\Delta$ に含まれる．
+\proofhead $\Gamma$ を含む無矛盾集合全体を包含関係で順序付ける．空でない鎖（どの二元も包含で比較できる族）$(\Delta_i)_{i\in I}$ を任意に取り，$D=\bigcup_{i\in I}\Delta_i$ と置く．もし $D\vdash\bot$ なら第3回の導出の有限性によって有限集合 $\Delta_0\subset D$ から $\bot$ が導出される．鎖の全順序性により $\Delta_0$ を含む一つの $\Delta_i$ がある（空集合の場合は任意の元を取る）．弱化により $\Delta_i\vdash\bot$ となり，$\Delta_i$ の無矛盾性に反する．従って鎖には無矛盾な上界がある．空鎖の上界には $\Gamma$ を取る．集合と論理 第14回のZornの補題から極大元 $\Delta$ を得る．\proofend
 \statement{命題}{（極大無矛盾集合の性質）}$\Delta$ を極大無矛盾集合とする．任意の式 $A,B$ について次が成立する．
 \begin{enumerate}
  \item $A\in\Delta$ と $\Delta\vdash A$ は同値である．
  \item $A$ と $\neg A$ のちょうど一方が $\Delta$ に属する．
- \item $A\to B\in\Delta$ と $A\notin\Delta$ または $B\in\Delta$ は同値である．
+ \item 「$(A\to B)\in\Delta$」と「$A\notin\Delta$ または $B\in\Delta$」は同値である．
 \end{enumerate}
 \proofhead (1) の順方向はHyp．$\Delta\vdash A$ のとき $\Delta,A$ が矛盾すれば導出の合成から $\Delta$ が矛盾する．従って極大性により $A\in\Delta$．
 (2) は無矛盾集合の拡大命題と極大性から少なくとも一方が属し，両方が属すれば $\to E$ で $\bot$ が導出される．
 (3) の順方向について $A\to B,A\in\Delta$ なら $\to E$ と (1) から $B\in\Delta$．逆方向で $B\in\Delta$ なら弱化と $\to I$ により $\Delta\vdash A\to B$．$A\notin\Delta$ なら (2) から $\neg A\in\Delta$．$A$ を追加して $\bot$，続いて $B$ を導出し $\to I$ を適用すれば同じ結論を得る．(1) から所望の所属関係が従う．\proofend
-\statement{定理}{（極大無矛盾集合の真理補題）}極大無矛盾集合 $\Delta$ に対して $v(p)=1$ を $p\in\Delta$ と同値になるよう定めると，全ての論理式 $A$ について
+\statement{定理}{（極大無矛盾集合の真理補題）}極大無矛盾集合 $\Delta$ に対して 評価 $v:V\to\{0,1\}$ を，$p\in\Delta$ なら $v(p)=1$，それ以外なら $v(p)=0$ と定めると，全ての論理式 $A$ について
 \[
  v\models A\quad\Longleftrightarrow\quad A\in\Delta
 \]
 が成り立つ．
-\proofhead 構造帰納法による．変数の場合は定義．$\bot$ の場合はどの評価も満たさず，無矛盾性により $\bot\notin\Delta$．$A=B\to C$ の場合は評価の定義と帰納法の仮定から
+\proofhead $\Delta$ と $v$ を固定し，条件「$v\models A$ と $A\in\Delta$ が同値」を式 $A$ について構造帰納法で示す．変数の場合は定義．$\bot$ の場合はどの評価も満たさず，無矛盾性により $\bot\notin\Delta$．$A=B\to C$ の場合は評価の定義と帰納法の仮定から
 \[
  v\models B\to C\Longleftrightarrow B\notin\Delta\text{ または }C\in\Delta.
 \]
 前命題 (3) により右辺は $B\to C\in\Delta$ と同値である．\proofend
-\statement{定理}{（命題論理の完全性定理）}任意の式集合 $\Gamma$ に対し $\Gamma\models A$ なら $\Gamma\vdash A$．
+\statement{定理}{（命題論理の完全性定理）}任意の式集合 $\Gamma\subset\mathsf{Form}$ と論理式 $A$ に対し $\Gamma\models A$ なら $\Gamma\vdash A$．
 \proofhead まず無矛盾な集合 $\Gamma$ はLindenbaumの補題と真理補題によって充足可能である．対偶を示すため $\Gamma\not\vdash A$ と仮定する．もし $\Gamma,\neg A$ が矛盾すればRAAにより $\Gamma\vdash A$ となるので，$\Gamma,\neg A$ は無矛盾である．従ってこれを満たす評価が存在し，その評価は $\Gamma$ を満たすが $A$ を満たさない．よって $\Gamma\not\models A$ である．\proofend
 \statement{定理}{（命題論理のコンパクト性定理）}式集合 $\Gamma$ が充足可能であるための必要十分条件は，全ての有限部分集合が充足可能であることである．
 \proofhead 必要性は明らか．十分性について，$\Gamma$ が充足不能なら $\Gamma\models\bot$ であり完全性から $\Gamma\vdash\bot$．導出の有限性によって有限部分集合 $\Gamma_0$ から $\bot$ が導出される．健全性から $\Gamma_0$ は充足不能であり仮定に反する．\proofend
-\statement{系}{（帰結の有限性）}$\Gamma\models A$ ならある有限部分集合 $\Gamma_0\subset\Gamma$ について $\Gamma_0\models A$．
-\proofhead $\Gamma\models A$ と仮定する．完全性より $\Gamma$ を仮定とする $A$ の導出が存在する．その一つを固定し，そこで実際に用いた $\Gamma$ の仮定全体を $\Gamma_0$ とする．導出は有限なので $\Gamma_0$ は有限であり，同じ導出が $\Gamma_0\vdash A$ を示す．健全性により $\Gamma_0\models A$ である．\proofend
+\statement{系}{（帰結の有限性）}任意の式集合 $\Gamma\subset\mathsf{Form}$ と論理式 $A$ について，$\Gamma\models A$ ならある有限部分集合 $\Gamma_0\subset\Gamma$ について $\Gamma_0\models A$．
+\proofhead $\Gamma\models A$ を仮定する．完全性により $\Gamma\vdash A$ である．命題3.4により $\Gamma_0\vdash A$ となる有限部分集合 $\Gamma_0\subset\Gamma$ を一つ選べる．健全性をこの導出に用いると $\Gamma_0\models A$ を得る．\proofend
 \statement{例題}{（有限の証明と無限の仮定）}$\Gamma=\{p_0\}\cup\{p_n\to p_{n+1}:n\ge0\}$ とする．
-\solutionhead 任意の $k\ge0$ について $\Gamma\models p_k$ である．実際，$p_0$ が真であり各含意が真なので帰納法により $p_k$ は真である．この帰結は有限部分集合 $\{p_0,p_0\to p_1,\ldots,p_{k-1}\to p_k\}$ によって既に成立する．一方，全ての $p_k$ を帰結する単一の有限部分集合は存在しない．有限部分集合に現れない変数を偽とする評価を考えればよい．\proofend
+\solutionhead 任意の $k\ge0$ について $\Gamma\models p_k$ である．実際，$p_0$ が真であり各含意が真なので帰納法により $p_k$ は真である．この帰結は有限部分集合 $\{p_0,p_0\to p_1,\ldots,p_{k-1}\to p_k\}$ によって既に成立する．一方，全ての $p_k$ を帰結する単一の有限部分集合は存在しない．実際，有限部分集合を任意に取り，そこに現れない $p_k$ を一つ選ぶ．$p_k$ だけを偽，他を全て真とする評価はこの有限部分集合を満たす．\proofend
 \statement{問}{}無矛盾集合 $\Gamma$ が極大無矛盾であることと，全ての式 $A$ について $A\in\Gamma$ または $\neg A\in\Gamma$ が成り立つことは同値であることを示せ．
 \statement{問}{}命題変数が可算個の場合，Zornの補題を使わず全論理式の列挙からLindenbaumの補題を証明せよ．
 \statement{問}{}極大無矛盾集合全体と評価全体の間に自然な一対一対応が存在することを示せ．

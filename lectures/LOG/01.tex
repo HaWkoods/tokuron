@@ -1,29 +1,42 @@
 \lecture{命題論理の形式言語}
-集合と論理 第1回では，命題が真または偽であることを出発点として論理結合子を扱った．本講義では，命題そのものではなく，命題を表す記号列を数学的対象とする．その記号列に対する形式的操作によって，意味論上の帰結がどこまで記述できるかを調べる．
+集合と論理 第1回では，命題が真または偽であることを出発点として論理結合子を扱った．本講義では，まず式を記号の有限列として作る規則を調べる．これが\textbf{構文}である．次に，各記号にどのような意味を与えると式が真になるかを調べる．これが\textbf{意味論}である．式を記す言語を\textbf{対象言語}，その式について論じる通常の数学の言葉を\textbf{メタ言語}という．
 
-\statement{定義}{（命題論理の論理式）}命題変数の集合 $V=\{p_0,p_1,\ldots\}$ と記号 $\bot,\to$ を用いる．論理式全体 $\mathsf{Form}$ を次の生成規則により定める．
+\statement{定義}{（命題論理の論理式）}相異なる記号 $p_0,p_1,\ldots$ を\textbf{命題変数}と呼び，その集合を $V$ と書く．これらと区別して $\bot$（偽），$\to$（含意），左括弧，右括弧を用意する．論理式全体 $\mathsf{Form}$ を次の生成規則により定める．
 \begin{enumerate}
  \item $p\in V$ は論理式である．
  \item $\bot$ は論理式である．
  \item $A,B$ が論理式ならば $(A\to B)$ は論理式である．
 \end{enumerate}
-有限回の規則適用で得られる式のみを論理式とする．$\bot$ を偽の定数と呼ぶ．括弧を含めた式を原則とするが，読みやすさのため外側の括弧は省略する．
-\statement{命題}{（一意可読性）}任意の論理式 $C\in\mathsf{Form}$ は命題変数，$\bot$，またはただ一通りの $(A\to B)$ のいずれかである．
-\proofhead 生成規則から少なくとも一つの形を持つ．最初の二つの形は単一記号で互いに区別される．第三の形では外側の括弧を除き，左から括弧の深さを数える．部分式 $A$ の終了後の含意記号は深さ0に現れる唯一の含意記号であり，他の含意記号は $A$ または $B$ の内部にある．従ってこの位置が $A,B$ を一意に定める．\proofend
-\statement{定理}{（構造帰納法）}論理式全体 $\mathsf{Form}$ 上の性質 $\mathcal P$ について，次の三条件が成立すれば全ての論理式で $\mathcal P$ が成立する．
+有限回の規則適用で得られる式のみを論理式とする．$\bot$ を偽の定数という．以下 $p,q,r$ は命題変数，$A,B,C$ は論理式を指す文字とする．例えば $A\to B$ は，選んだ二式から作る $(A\to B)$ の外側の括弧を省いた表記である．例や問で異なる文字 $p,q,r$ を並べるときは相異なる変数を取る．
+\par\smallskip\noindent
+\textbf{論理式についての性質．}集合 $X$ 上の性質とは，ここでは $X$ の各元 $u$ に対して真偽の定まる条件 $P(u)$ をいう（集合と論理 定義1.3の述語）．条件を満たす元の集合を $U=\{u\in X:P(u)\}$ とすれば，$P(u)$ が成り立つことは $u\in U$ と同じである（同 公理3.4）．逆に任意の部分集合 $U\subset X$ から条件「$u\in U$」が得られる．$\subset$ は等号を許す（同 定義3.2）．
+\par
+例えば $X=\mathsf{Form}$ とし，$P(A)$ を「式 $A$ に記号 $\to$ が現れる」とする．$P(p_0)$ は偽で，$P(p_0\to p_0)$ は真である．ここで $p_0\to p_0$ は対象言語の論理式であり，$P(p_0\to p_0)$ はその書き方についてメタ言語で述べた命題である．$p_0$ に真偽を割り当てる必要はない．
+\statement{命題}{（一意可読性）}任意の論理式 $C\in\mathsf{Form}$ は命題変数，$\bot$，またはある $A,B\in\mathsf{Form}$ から作った $(A\to B)$ のいずれか一つの形を持ち，最後の場合には順序対 $(A,B)$ も一意に定まる．
+\proofhead 任意の論理式 $C$ を固定し，外側の括弧も書く．定義1.1により三つの形は先頭の記号で区別できる．第三の場合，外側の括弧を除き，左から各位置の直前までの左括弧の個数から右括弧の個数を引いた値を深さとする．どの式でも深さは負にならず，末尾で0に戻り，式内の含意記号の深さは全て正である．実際，単一記号では明らかで，二式を括弧で囲んで結ぶたびに内部の深さは1増し，中央の含意の深さも1になる．従って外側の括弧を除いた列では深さ0の含意が一つだけあり，その左右が $A,B$ に決まる．\proofend
+\statement{定理}{（構造帰納法）}任意の部分集合 $U\subset\mathsf{Form}$ を取る．次の三条件を満たせば $U=\mathsf{Form}$ である．
 \begin{enumerate}
- \item 任意の $p\in V$ で $\mathcal P(p)$．
- \item $\mathcal P(\bot)$．
- \item $\mathcal P(A),\mathcal P(B)$ なら $\mathcal P(A\to B)$．
+ \item 全ての命題変数 $p\in V$ について $p\in U$．
+ \item $\bot\in U$．
+ \item 任意の $A,B\in\mathsf{Form}$ について，$A\in U$ かつ $B\in U$ ならば $(A\to B)\in U$．
 \end{enumerate}
-\proofhead 式の構成に現れる含意記号の個数を $c(A)$ とする．$c(p)=c(\bot)=0$ であり，$c(A\to B)=c(A)+c(B)+1$ である．$c(A)$ に関する強い帰納法を用いれば，一意可読性と上の三条件から結論が従う．\proofend
-\statement{命題}{（構造再帰）}集合 $S$，写像 $a:V\to S$，元 $b\in S$，二項演算 $m:S^2\to S$ を与える．
+従って $\mathsf{Form}$ 上の条件 $P$ を一つ定め，任意の論理式 $C$ について $P(C)$ を示すには，$U=\{C\in\mathsf{Form}:P(C)\}$ がこの三条件を満たすことを示せばよい．
+\proofhead 三条件を満たす $U$ を固定する．式 $C$ に現れる含意記号の個数を $c(C)$ とし，非負整数 $n$ について「$c(C)=n$ である全ての式 $C$ が $U$ に属する」ことを強い帰納法（集合と論理 系2.9）で示す．$n=0$ では命題1.2と (1)，(2) を使う．$n>0$ とし，$c(C)=n$ の式を任意に取る．$C=(A\to B)$ と書け，$n=c(A)+c(B)+1$ だから両方の個数は $n$ 未満である．帰納法の仮定から $A,B\in U$，従って (3) から $C\in U$ を得る．\proofend
+\statement{命題}{（構造再帰）}集合 $S$，写像 $a:V\to S$，元 $b\in S$，二項演算 $m:S^2\to S$ を与える．全ての $p\in V$ と $A,B\in\mathsf{Form}$ に対して
 \[
  f(p)=a(p),\quad f(\bot)=b,\quad f(A\to B)=m(f(A),f(B))
 \]
 を満たす写像 $f:\mathsf{Form}\to S$ が一意に存在する．
-\proofhead 含意記号の個数に関して再帰的に定義する．一意可読性により各段階の定義に衝突がなく，両部分式はより小さい段階で定義済みである．全ての論理式が有限段階で現れる．一意性は構造帰納法で得られる．\proofend
-\statement{例題}{（構文木）}論理式 $(p\to(q\to\bot))$ の構造を表示する．
+\proofhead 含意が0個の式で初めの二式により値を定める．含意が $n$ 個の式 $(A\to B)$ では，個数が $n$ 未満の式で定めた値を使って第三式で値を定める．命題1.2から値の決め方は一通りであり，全ての式が有限段階で現れる．
+\par
+一意性のため，同じ三式を満たす二写像 $f,g$ を取る．ここで定理1.3に用いる性質は「$f(C)=g(C)$」である．実際，$U=\{C\in\mathsf{Form}:f(C)=g(C)\}$ は全ての命題変数と $\bot$ を含み，$A,B\in U$ なら
+\[
+ f(A\to B)=m(f(A),f(B))=m(g(A),g(B))=g(A\to B).
+\]
+従って $U=\mathsf{Form}$，すなわち $f=g$ である．\proofend
+\statement{例題}{（構文木）}まず一点だけの木を作り，その点を根とする．既に作った木を一つ以上有限個取り，互いに重ならないよう順に並べ，それぞれの根と新しい一点とを線で結ぶ．新しい点を全体の根とする．この操作を有限回施して得られる図を有限の根付き順序木という．各点を頂点と呼ぶ．結び付けた各木の根を新しい根の子といい，子のない頂点を葉という．
+\par
+式の\textbf{構文木}は，命題変数と $\bot$ をそれぞれ一つの葉とし，$(A\to B)$ では根に $\to$ を記し，左に $A$，右に $B$ の構文木を付けて作る．この規則で $p\to(q\to\bot)$ を表せ．
 \solutionhead 根を外側の含意とし，左に $p$，右に $(q\to\bot)$ を置く．
 \[
 \begin{array}{c}
@@ -34,31 +47,31 @@
  \phantom{p}\quad q\qquad\bot
 \end{array}
 \]
-この木の各頂点は部分式の一つの出現に対応する．同一の部分式が複数回出現しても，頂点としては区別する．\proofend
-\statement{定義}{（論理結合子の略記）}否定，連言，選言，同値を次の論理式の略記として導入する．
+各頂点から下の木が表す式を元の式の\textbf{部分式}といい，その頂点を部分式の一つの\textbf{出現}という．根に対応する式自身も含める．例えば $p\to p$ では部分式 $p$ の出現は二つある．\proofend
+\statement{定義}{（論理結合子の略記）}任意の論理式 $A,B$ について否定，真の定数，連言，選言，同値を次の論理式の略記として導入する．
 \begin{align*}
  \neg A&:=A\to\bot,& \top&:=\bot\to\bot,\\
  A\land B&:=\neg(A\to\neg B),&
  A\lor B&:=(\neg A)\to B,\\
  A\leftrightarrow B&:=(A\to B)\land(B\to A).
 \end{align*}
-これらは古典論理の真理値に対応する．直観主義論理で同じ意味を持つと仮定してはならない．
-\statement{定義}{（真理値評価）}写像 $v:V\to\{0,1\}$ を評価という．論理式への拡張 $\widehat v:\mathsf{Form}\to\{0,1\}$ は構造再帰により
+記号 $:=$ は左辺を右辺の略記と定めることを表す．否定は直後の式だけに作用する．括弧を省くときは $\neg,\land,\lor,\to,\leftrightarrow$ の順に強く結び付くものとする．式の構文木や記号数を調べるときは，断らない限り略記を展開する．
+\statement{定義}{（真理値評価）}真を1，偽を0で表す．写像 $v:V\to\{0,1\}$ を評価という．論理式への拡張 $\widehat v:\mathsf{Form}\to\{0,1\}$ は，任意の $p\in V$ と $A,B\in\mathsf{Form}$ に対する次の規則により
 \[
  \widehat v(p)=v(p),\quad\widehat v(\bot)=0,\quad
  \widehat v(A\to B)=\max(1-\widehat v(A),\widehat v(B))
 \]
-で定まる．$\widehat v(A)=1$ を $v\models A$ と書く．
-\statement{命題}{（略記の真理値）}$\neg,\land,\lor,\leftrightarrow$ の評価は集合と論理 第1回の否定・連言・選言・同値の真理値と一致する．
+と一意に定まる（命題1.4）．$\widehat v(A)=1$ のとき $v$ は $A$ を満たすといい，$v\models A$ と書く．値が0なら $v\not\models A$ と書く．
+\statement{命題}{（略記の真理値）}任意の評価 $v$ と論理式 $A,B$ について，$\neg,\land,\lor,\leftrightarrow$ の評価は集合と論理 第1回の否定・連言・選言・同値の真理値と一致する．
 \proofhead $a=\widehat v(A),b=\widehat v(B)$ とすれば $\widehat v(\neg A)=1-a$．従って
 \[
  \widehat v(A\land B)=1-\max(1-a,1-b)=\min(a,b),
  \quad\widehat v(A\lor B)=\max(a,b).
 \]
 同値の値は二方向の含意がともに1であること，すなわち $a=b$ によって1となる．\proofend
-\statement{定義}{（出現変数）}$\operatorname{Var}(p)=\{p\}$，$\operatorname{Var}(\bot)=\varnothing$，$\operatorname{Var}(A\to B)=\operatorname{Var}(A)\cup\operatorname{Var}(B)$ とする．これは有限集合である．
-\statement{命題}{（評価の有限依存性）}$v,w$ が $\operatorname{Var}(A)$ 上で一致すれば $\widehat v(A)=\widehat w(A)$ である．
-\proofhead 変数と $\bot$ では定義から従う．$A=B\to C$ では仮定から両部分式に帰納法の仮定が適用できる．含意の評価は両部分式の評価のみで決まるので結論を得る．\proofend
+\statement{定義}{（出現変数）}論理式 $C$ に少なくとも一度現れる命題変数の集合を $\operatorname{Var}(C)\subset V$ と書く．すなわち $\operatorname{Var}(p)=\{p\}$，$\operatorname{Var}(\bot)=\varnothing$，$\operatorname{Var}(A\to B)=\operatorname{Var}(A)\cup\operatorname{Var}(B)$ とする．最初の二つは有限集合で，二つの有限集合の和集合も有限であるから，定理1.3により常に有限集合を得る．
+\statement{命題}{（評価の有限依存性）}任意の論理式 $A$ と二つの評価 $v,w:V\to\{0,1\}$ について，$v,w$ が $\operatorname{Var}(A)$ 上で一致すれば $\widehat v(A)=\widehat w(A)$ である．
+\proofhead 評価 $v,w$ を任意に固定し，「$\operatorname{Var}(A)$ 上で一致すれば値が等しい」という条件全体を $A$ についての帰納法の対象とする．変数と $\bot$ では定義から従う．$A=B\to C$ では仮定から両部分式に帰納法の仮定が適用できる．含意の評価は両部分式の評価のみで決まるので結論を得る．\proofend
 \statement{問}{}$(p\land q)\to\neg r$ を $\bot,\to$ のみを用いた式に書き直し，構文木を描け．
 \statement{問}{}論理式に現れる変数・$\bot$ の出現総数は，含意記号の出現数より1大きいことを示せ．
 \statement{問}{}$\operatorname{Var}(A)=\varnothing$ である論理式について，評価値が全ての評価で一致することを示せ．
