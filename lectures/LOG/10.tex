@@ -3,45 +3,49 @@
 \statement{定義}{（一階の導出規則）}一階言語 $L$ において $\Gamma$ は有限の $L$ 式の集合とする．$A,B$ を $L$ 式，$s,t$ を $L$ 項，$x$ を個体変数とする．第3回の Hyp，$\to I$，$\to E$，$\bot E$，RAAを採用し，次を加える．
 \[
  \frac{\Gamma\vdash A}{\Delta\vdash A}\ (\mathrm W)
- \quad(\Gamma\subset\Delta,\ \Delta\text{ は有限}),
+ \quad(\Gamma\subset\Delta,\ \Delta\text{ は有限な }L\text{ 式集合}),
 \]
 \[
  \frac{\Gamma\vdash A}{\Gamma\vdash\forall x A}\ (\forall I)
  \quad(x\notin\operatorname{FV}(\Gamma)),\qquad
  \frac{\Gamma\vdash\forall x A}{\Gamma\vdash A[t/x]}\ (\forall E).
 \]
-ここで $\operatorname{FV}(\Gamma)=\bigcup_{B\in\Gamma}\operatorname{FV}(B)$ は仮定の少なくとも一つに自由に現れる変数の集合であり，この記法は無限の $\Gamma$ にも用いる．$\mathrm W$ は弱化，$\forall I$ は全称導入，$\forall E$ は全称除去である．全称導入の $x$ を固有変数といい，$x\notin\operatorname{FV}(\Gamma)$ という制限を\textbf{固有変数条件}という．これにより，仮定の真偽を変えずに $x$ の値を任意に動かせる．さらに等号導入 $=I$ と等号除去 $=E$ を加える．
+ここで $\operatorname{FV}(\Gamma)=\bigcup_{B\in\Gamma}\operatorname{FV}(B)$ は仮定の少なくとも一つに自由に現れる変数の集合であり，この記法は無限の $\Gamma$ にも用いる．$\mathrm W$ は文脈の拡大を一つの規則として記す弱化（明示弱化），$\forall I$ は全称導入，$\forall E$ は全称除去である．全称導入の $x$ を固有変数といい，$x\notin\operatorname{FV}(\Gamma)$ という制限を\textbf{固有変数条件}という．これにより，仮定の真偽を変えずに $x$ の値を任意に動かせる．さらに等号導入 $=I$ と等号除去 $=E$ を加える．
 \[
  \frac{}{\Gamma\vdash t=t}\ (=I),\qquad
  \frac{\Gamma\vdash s=t\quad\Gamma\vdash A[s/x]}{\Gamma\vdash A[t/x]}\ (=E).
 \]
-$=I$ の横線の上が空であるのは，前提が不要という意味である．代入は捕獲を回避する．導出は規則適用の有限木とし，規則に現れる項・式・変数などのパラメータも有限の証明データに含める．
-\statement{定義}{（任意の仮定集合からの導出）}一階言語 $L$ の任意の式集合 $\Gamma$ と $L$ 式 $A$ に対し $\Gamma\vdash A$ とは，有限部分集合 $\Gamma_0\subset\Gamma$ から $A$ への導出木が存在することをいう．有限 $\Gamma$ では明示弱化により元の定義と一致する．このような $\Gamma_0$ を $\Gamma\vdash A$ の有限支持集合という．用いる言語を明記するときは $\Gamma\vdash_L A$ と書く．第3回と同様に $\Gamma,B$ は $\Gamma\cup\{B\}$，$B_1,\ldots,B_n\vdash A$ は $\{B_1,\ldots,B_n\}\vdash A$，$\vdash A$ は $\varnothing\vdash A$ を表す．
+$=I$ の横線の上が空であるのは，前提が不要という意味である．代入は捕獲を回避する．導出は規則適用の有限木とし，どの規則をどの項・式・変数に対して適用したかも記録する．これらを規則のパラメータという．例えば $\forall E$ では代入する項 $t$，$=E$ では置換する位置を指定する式 $A$ と変数 $x$ も記録する．
+\statement{定義}{（任意の仮定集合からの導出）}一階言語 $L$ の任意の式集合 $\Gamma$ と $L$ 式 $A$ に対し $\Gamma\vdash A$ とは，有限部分集合 $\Gamma_0\subset\Gamma$ から $A$ への導出木が存在することをいう．$\Gamma$ が有限なら，$\Gamma_0$ からの木の末尾に $\mathrm W$ を付けて $\Gamma$ からの木を得る．逆に $\Gamma$ からの木があれば $\Gamma_0=\Gamma$ と取れる．このような $\Gamma_0$ を $\Gamma\vdash A$ の有限支持集合という．用いる言語を明記するときは $\Gamma\vdash_L A$ と書く．第3回と同様に $\Gamma,B$ は $\Gamma\cup\{B\}$，$B_1,\ldots,B_n\vdash A$ は $\{B_1,\ldots,B_n\}\vdash A$，$\vdash A$ は $\varnothing\vdash A$ を表す．
 \statement{命題}{（構造規則と演繹定理）}一階言語 $L$ の任意の式集合 $\Gamma,\Delta$ と $L$ 式 $A,B$ について次が成立する．
 \begin{enumerate}
  \item $\Gamma\subset\Delta$ かつ $\Gamma\vdash A$ なら $\Delta\vdash A$．
  \item $\Gamma,A\vdash B$ と $\Gamma\vdash A\to B$ は同値である．
  \item $\Gamma\vdash A$ と $\Gamma,A\vdash B$ から $\Gamma\vdash B$ が従う．
 \end{enumerate}
-\proofhead (1) は有限支持集合をそのまま用いる．(2) の順方向で $\Gamma\cup\{A\}$ の有限支持集合から $A$ を除いた集合を $\Gamma_0$ とする．明示弱化で $\Gamma_0,A\vdash B$ の木を得て $\to I$ を適用する．逆方向では有限支持集合に $A$ を加え，弱化と $\to E$ を使う．(3) は (2) によって含意を導出し，二つの有限支持集合の和に弱化して $\to E$ を用いる．他の命題規則も有限支持集合を取ることで任意の仮定集合に適用できる．\proofend
+\proofhead $\Gamma,\Delta,A,B$ を任意に固定する．(1) では $\Gamma\vdash A$ の有限支持集合 $F$ を一つ取る．$F\subset\Gamma\subset\Delta$ なので同じ木が使える．(2) の順方向で $\Gamma\cup\{A\}$ の有限支持集合から $A$ を除いた集合を $\Gamma_0$ とする．明示弱化で $\Gamma_0,A\vdash B$ の木を得て $\to I$ を適用する．逆方向では $\Gamma\vdash A\to B$ の有限支持集合 $G$ を一つ取り，$G,A$ に弱化する．Hypで $A$ を得て $\to E$ を使えば $G,A\vdash B$ が従う．(3) は (2) によって含意を導出し，二つの有限支持集合の和に弱化して $\to E$ を用いる．他の命題規則も有限支持集合を取ることで任意の仮定集合に適用できる．\proofend
 \statement{命題}{（全称導入の一般化）}任意の $L$ 式集合 $\Gamma$，$L$ 式 $A$ と変数 $x$ について，$\Gamma\vdash A$ かつ $x\notin\operatorname{FV}(\Gamma)$ なら $\Gamma\vdash\forall x A$．特に文だけからなる仮定集合では任意の変数について一般化できる．
-\proofhead 有限支持集合 $\Gamma_0$ を選べば $x\notin\operatorname{FV}(\Gamma_0)$ なので導出木に $\forall I$ を付加できる．\proofend
-\statement{例題}{（固有変数条件の必要性）}$P$ を一項関係記号，$x$ を変数とする．$P(x)\vdash P(x)$ から $\{P(x)\}\vdash\forall x P(x)$ を導出することは許されない．
+\proofhead 与えられた $\Gamma\vdash A$ の有限支持集合 $\Gamma_0\subset\Gamma$ を一つ選べば $x\notin\operatorname{FV}(\Gamma_0)$ なので導出木に $\forall I$ を付加できる．\proofend
+\statement{例題}{（固有変数条件の必要性）}$P$ を一項関係記号，$x$ を変数とする．$\{P(x)\}\vdash P(x)$ から $\{P(x)\}\vdash\forall x P(x)$ を導出することは許されない．
 \solutionhead $x$ が仮定に自由に現れるためである．領域 $\{0,1\}$ で $P^{\mathcal M}=\{0\}$ とする構造 $\mathcal M$ と，全変数に0を与える割当て $a$ を取ると仮定は真だが結論は偽である．仮定を大きくする際には既存の木の全頂点を変更せず，木の末尾に明示弱化規則を付けることが重要である．\proofend
 \statement{命題}{（存在導入）}任意の $L$ 式集合 $\Gamma$，$L$ 式 $A$，$L$ 項 $t$ と変数 $x$ について，$\Gamma\vdash A[t/x]$ なら $\Gamma\vdash\exists x A$．
-\proofhead $\Gamma,\forall x\neg A$ において $\forall E$ で $\neg A[t/x]$ を得る．仮定した導出を弱化して $A[t/x]$ を得れば $\bot$ が従う．$\to I$ で $\Gamma\vdash\neg\forall x\neg A$ を得る．\proofend
+\proofhead 与えられた $\Gamma\vdash A[t/x]$ を固定する．$\Gamma,\forall x\neg A$ においてHypで $\forall x\neg A$ を得た後， $\forall E$ で $\neg A[t/x]$ を得る．仮定した導出を弱化して $A[t/x]$ を得れば $\bot$ が従う．$\to I$ で $\Gamma\vdash\neg\forall x\neg A$ を得る．\proofend
 \statement{命題}{（存在除去）}$L$ 式集合 $\Gamma$，$L$ 式 $A,C$ と相異なる変数 $x,y$ を取る．$y\notin\operatorname{FV}(\Gamma)\cup\operatorname{FV}(C)\cup\operatorname{FV}(\exists x A)$ ならば
 \[
  \Gamma\vdash\exists x A,\quad\Gamma,A[y/x]\vdash C
  \quad\Longrightarrow\quad\Gamma\vdash C.
 \]
-\proofhead $\Delta=\Gamma,\neg C$ とおく．第二の導出から $\Delta,A[y/x]\vdash\bot$，従って $\Delta\vdash\neg A[y/x]$．$y\notin\operatorname{FV}(\Delta)$ なので $\forall I$ により $\Delta\vdash\forall y\neg A[y/x]$．$y\ne x$ と $y\notin\operatorname{FV}(\exists x A)$ より，$y$ は $A$ に自由に現れない．$A$ 内の束縛変数を $y$ と異なる名前に改名しておけば，$\forall x\neg A$ の外側の $x$ を $y$ に改名した式が今の式である．第一の導出を弱化すると $\Delta\vdash\neg\forall x\neg A$ を得るので矛盾する．RAAによって $\Gamma\vdash C$．\proofend
+\proofhead 仮定の二つの導出を固定し，$\Delta=\Gamma\cup\{\neg C\}$ と置く．第二の導出を弱化し $\Delta,A[y/x]\vdash C$ を得る．ここでHypから $\neg C$ も得るので $\Delta,A[y/x]\vdash\bot$，従って $\Delta\vdash\neg A[y/x]$．$y\notin\operatorname{FV}(\Delta)$ なので $\forall I$ により $\Delta\vdash\forall y\neg A[y/x]$．$y\ne x$ と $y\notin\operatorname{FV}(\exists x A)$ より，$y$ は $A$ に自由に現れない．$A$ 内の束縛変数を $y$ と異なる名前に改名しておけば，$\forall x\neg A$ の外側の $x$ を $y$ に改名した式が今の式である．第一の導出を弱化すると $\Delta\vdash\neg\forall x\neg A$ を得るので矛盾する．RAAによって $\Gamma\vdash C$．\proofend
 \statement{命題}{（等号の対称性と推移性）}任意の $L$ 項 $r,s,t$ に対して $\{s=t\}\vdash t=s$，$\{r=s,s=t\}\vdash r=t$．
-\proofhead $r,s,t$ のいずれにも現れない変数 $z$ を一つ選ぶ（命題6.8）．対称性では $s=s$ を $=I$ で得て，$s=t$ による $=E$ を式 $z=s$ の変数 $z$ に適用する．推移性では $r=s$ と $s=t$ に対して $=E$ を $r=z$ に適用する．\proofend
-\statement{命題}{（等号の合同性）}正整数 $n$ と二つの $L$ 項の組 $\boldsymbol s=(s_1,\ldots,s_n)$，$\boldsymbol t=(t_1,\ldots,t_n)$ を取る．$f\in F_n$，$R\in R_n$ について，それぞれ次が成り立つ．$s_i=t_i$ ($1\le i\le n$) を仮定すれば $f(\boldsymbol s)=f(\boldsymbol t)$ を導出できる．また $R(\boldsymbol s)$ と等号の仮定から $R(\boldsymbol t)$ を導出できる．
-\proofhead 前者では $=I$ による $f(\boldsymbol s)=f(\boldsymbol s)$ を出発点とし，右辺の第 $i$ 引数だけに新変数を置いた式を用いて $=E$ を順に適用する．後者も引数を一つずつ置換すればよい．対称性によって逆方向も導出できる．\proofend
-\statement{例題}{（量化された含意）}$P,Q$ を一項関係記号とする．$\forall x(P(x)\to Q(x))$ と $\exists x P(x)$ から $\exists x Q(x)$ を導出する．
-\solutionhead $\Gamma$ をこの二文の集合とする．$x$ と異なる変数 $y$ を一つ選ぶ． $\Delta=\Gamma,P(y)$ の下で
+\proofhead 項 $r,s,t$ を固定し，そのいずれにも現れない変数 $z$ を一つ選ぶ（命題6.8）．対称性では $s=s$ を $=I$ で得て，$s=t$ による $=E$ を式 $z=s$ の変数 $z$ に適用する．推移性では $r=s$ と $s=t$ に対して $=E$ を $r=z$ に適用する．\proofend
+\statement{命題}{（等号の合同性）}正整数 $n$ と二つの $L$ 項の組 $\boldsymbol s=(s_1,\ldots,s_n)$，$\boldsymbol t=(t_1,\ldots,t_n)$ を取る．$f\in F_n$，$R\in R_n$ について，それぞれ次が成り立つ．$s_i=t_i$ ($1\le i\le n$) を仮定すれば $f(\boldsymbol s)=f(\boldsymbol t)$ を導出できる．また $R(\boldsymbol s)$ と等号の仮定から $R(\boldsymbol t)$ を導出できる．ここで $f(\boldsymbol s)$ は $f(s_1,\ldots,s_n)$ の略記であり，$R$ や $\boldsymbol t$ に対しても同様に書く．このように等しい項を各引数で置き換えられることを合同性という．
+\proofhead 与えられた二組の項のどれにも現れない変数 $z$ を一つ選ぶ．$i=1,\ldots,n$ の順に，式
+\[
+ f(\boldsymbol s)=f(t_1,\ldots,t_{i-1},z,s_{i+1},\ldots,s_n)
+\]
+の $z$ に着目する．最初に $=I$ で $f(\boldsymbol s)=f(\boldsymbol s)$ を得る．第 $i$ 段階では上の式の $z$ に $s_i$ を入れた式が既に得られている．Hypから $s_i=t_i$ を得て $=E$ を適用すると，$z$ に $t_i$ を入れた式を得る．最後に $f(\boldsymbol s)=f(\boldsymbol t)$ が残る．関係の場合は $R(\boldsymbol s)$ から始め，$R(t_1,\ldots,t_{i-1},z,s_{i+1},\ldots,s_n)$ に同じ操作を施す．逆方向には命題10.8で各等号を逆にする．\proofend
+\statement{例題}{（量化された含意）}$P,Q$ を一項関係記号，$x$ を変数とする．$\forall x(P(x)\to Q(x))$ と $\exists x P(x)$ から $\exists x Q(x)$ を導出する．
+\solutionhead $\Gamma$ をこの二文の集合とする．$x$ と異なる変数 $y$ を一つ選ぶ． $\Delta=\Gamma\cup\{P(y)\}$ の下で
 \[
  \frac{
  \dfrac{\Delta\vdash\forall x(P(x)\to Q(x))}{\Delta\vdash P(y)\to Q(y)}
@@ -52,7 +56,7 @@ $=I$ の横線の上が空であるのは，前提が不要という意味であ
 \statement{問}{}$L$ 式 $A$ と変数 $x$ について，$x\notin\operatorname{FV}(A)$ のとき $A\to\forall x A$ が導出可能であることを示せ．
 \statement{問}{}一項関係記号 $P$ と $L$ 項 $s,t$ について，$\{s=t,\neg P(t)\}\vdash\neg P(s)$ を導出せよ．
 
-\statement{例題}{（全称量化と含意の導出木）}$P,Q$ を一項関係記号とする．$\Gamma=\{\forall x(P(x)\to Q(x)),\forall x P(x)\}$ とする．$\Gamma\vdash\forall x Q(x)$ の導出を全ての規則を明記して構成する．
+\statement{例題}{（全称量化と含意の導出木）}$P,Q$ を一項関係記号，$x$ を変数とする．$\Gamma=\{\forall x(P(x)\to Q(x)),\forall x P(x)\}$ とする．$\Gamma\vdash\forall x Q(x)$ の導出を全ての規則を明記して構成する．
 \solutionhead $\Gamma$ は文集合なのでどの変数でも全称導入の条件を満たす．$x$ と異なる変数 $y$ を一つ選ぶ．
 \[
 \frac{
@@ -70,4 +74,4 @@ $=I$ の横線の上が空であるのは，前提が不要という意味であ
  \frac{\dfrac{\Gamma,A\vdash B}{\Gamma\vdash A\to B}\,\to I}
       {\Gamma\vdash\forall x(A\to B)}\,\forall I
 \]
-は正しい．含意導入で $A$ を解消した後，残った文脈 $\Gamma$ に固有変数条件を課しているからである．逆順が一般に成り立たないことは，一項関係記号 $P$ を取り， $\Gamma=\varnothing$，$A=B=P(x)$ とすれば分かる．結論 $\forall x(P(x)\to P(x))$ は妥当であるが，$P(x)\vdash\forall x P(x)$ に対応する意味論的帰結は例題10.5の反例で否定される．\proofend
+は正しい．含意導入で $A$ を解消した後，残った文脈 $\Gamma$ に固有変数条件を課しているからである．逆順が一般に成り立たないことは，一項関係記号 $P$ を取り， $\Gamma=\varnothing$，$A=B=P(x)$ とすれば分かる．結論 $\forall x(P(x)\to P(x))$ は妥当であるが，$\{P(x)\}\vdash\forall x P(x)$ に対応する意味論的帰結は例題10.5の反例で否定される．\proofend

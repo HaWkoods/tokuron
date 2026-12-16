@@ -1,32 +1,37 @@
 \lecture{命題論理の健全性と完全性}
+$\Gamma\vdash A$ は有限の導出木の存在を，$\Gamma\models A$ は仮定を満たす全ての評価についての条件を表す．前者から後者が従うことをこの体系の\textbf{健全性}，逆が従うことを\textbf{完全性}という．この回では健全性を任意の仮定集合について示し，完全性はまず仮定が有限の場合に真理値の計算から導出木を作って示す．
 \statement{定理}{（健全性定理）}命題論理の論理式の集合 $\Gamma\subset\mathsf{Form}$ と $A\in\mathsf{Form}$ に対し，$\Gamma\vdash A$ なら $\Gamma\models A$ である．
-\proofhead 任意の導出木を取り，その高さについて帰納する．含意の規則で扱う式を $B\to C$ と書く．Hypは充足の定義から成立する．$\to I$ の場合，$\Gamma,B\models C$ は帰納法の仮定であり，第2回の意味論的演繹定理から $\Gamma\models B\to C$．$\to E$ の場合，$\Gamma$ を満たす評価では $B\to C$ と $B$ がともに真なので $C$ が真となる．$\bot E$ の場合，$\Gamma\models\bot$ なので $\Gamma$ を満たす評価はない．RAAの場合，帰納法の仮定により $\Gamma,\neg A\models\bot$．第2回の反例判定から $\Gamma\models A$．以上で全規則を検査した．\proofend
+\proofhead 条件 $Q(\Gamma,A)$ を「$\Gamma\models A$」とし，任意の導出木について定義3.1の帰納法を使う．含意の規則で扱う式を $B\to C$ と書く．Hypは充足の定義から成立する．$\to I$ の場合，$\Gamma,B\models C$ は帰納法の仮定であり，第2回の意味論的演繹定理から $\Gamma\models B\to C$．$\to E$ の場合，$\Gamma$ を満たす任意の評価 $v$ について，二つの帰納法の仮定から $B\to C$ と $B$ がともに真なので $C$ が真となる．$\bot E$ の場合，$\Gamma\models\bot$ なので $\Gamma$ を満たす評価はない．従ってどの式を結論にしても反例はない．RAAの場合，帰納法の仮定により $\Gamma,\neg A\models\bot$．第2回の反例判定から $\Gamma\models A$．以上で全規則を検査した．\proofend
 \statement{定義}{（評価に対応するリテラル集合）}有限変数集合 $W\subset V$ と $e:W\to\{0,1\}$ に対して
 \[
  \Delta_e=\{p\in W:e(p)=1\}\cup\{\neg p:p\in W,\ e(p)=0\}
 \]
-と置く．$\operatorname{Var}(A)\subset W$ なら $\widehat e(A)$ は第1回の有限依存性によって定まる．すなわち $W$ 上で $e$ に一致する任意の評価 $v:V\to\{0,1\}$ について $\widehat e(A)=\widehat v(A)$ とする．$\Delta_e$ は $W$ の各変数につき $e$ が真とするリテラルを一つずつ集めたものである．
+と置く．論理式 $A$ が $\operatorname{Var}(A)\subset W$ を満たすとき， $\widehat e(A)$ は第1回の有限依存性によって定まる．すなわち $W$ 上で $e$ に一致する任意の評価 $v:V\to\{0,1\}$ について $\widehat e(A)=\widehat v(A)$ とする．$\Delta_e$ は $W$ の各変数につき $e$ が真とするリテラルを一つずつ集めたものである．例えば $W=\{p,q\}$，$e(p)=1,e(q)=0$ なら $\Delta_e=\{p,\neg q\}$ である．
 \statement{命題}{（評価の導出による実現）}有限集合 $W\subset V$，写像 $e:W\to\{0,1\}$，論理式 $A$ を任意に取り，$\operatorname{Var}(A)\subset W$ とする．
 \[
  \widehat e(A)=1\Longrightarrow\Delta_e\vdash A,\qquad
  \widehat e(A)=0\Longrightarrow\Delta_e\vdash\neg A.
 \]
-\proofhead $A$ の構造に関する帰納法を用いる．$A=p$ の場合は $\Delta_e$ の定義とHypによる．$A=\bot$ では $\bot\to\bot$ がHypと $\to I$ で導出できる．
-$A=B\to C$ の場合を考える．$\widehat e(C)=1$ なら帰納法の仮定により $\Delta_e\vdash C$．弱化と $\to I$ で $\Delta_e\vdash B\to C$ を得る．$\widehat e(B)=0$ なら $\Delta_e\vdash\neg B$ なので $\Delta_e,B\vdash\bot$，$\bot E$ と $\to I$ から同じ結論を得る．これで含意が真となる全場合を扱った．
+\proofhead $W,e$ を固定する．「$\operatorname{Var}(A)\subset W$ ならば上の二つの含意がともに成り立つ」を $A$ の性質として定理1.3を使う．$A=p$ の場合は $\Delta_e$ の定義とHypによる．$A=\bot$ では $\bot\to\bot$ がHypと $\to I$ で導出できる．
+$A=B\to C$ の場合，$\operatorname{Var}(A)\subset W$ と仮定すれば，$B,C$ の出現変数も全て $W$ に属する．$\widehat e(C)=1$ なら帰納法の仮定により $\Delta_e\vdash C$．弱化と $\to I$ で $\Delta_e\vdash B\to C$ を得る．$\widehat e(B)=0$ なら $\Delta_e\vdash\neg B$ なので $\Delta_e,B\vdash\bot$，$\bot E$ と $\to I$ から同じ結論を得る．これで含意が真となる全場合を扱った．
 含意が偽なら $\widehat e(B)=1,\widehat e(C)=0$ である．帰納法の仮定は $\Delta_e\vdash B$，$\Delta_e\vdash\neg C$ を与える．さらに $B\to C$ を仮定すれば $\to E$ で $C$，続いて $\bot$ が導出される．従って $\Delta_e\vdash\neg(B\to C)$ である．\proofend
 \statement{定理}{（恒真式の完全性）}論理式 $A$ が恒真式なら $\vdash A$．
-\proofhead $W=\operatorname{Var}(A)=\{p_1,\ldots,p_m\}$ と置く．任意の $e:W\to\{0,1\}$ で $\widehat e(A)=1$ なので前命題により $\Delta_e\vdash A$ である．$m>0$ とし，$p_1,\ldots,p_{m-1}$ の真理値を固定すれば，$p_m$ が真の場合の導出と偽の場合の導出がある．第3回の古典的な場合分けにより，$p_m$ のリテラルを仮定集合から除ける．
+\proofhead 任意の恒真式 $A$ を固定し，$W=\operatorname{Var}(A)=\{p_1,\ldots,p_m\}$ と置く．任意の $e:W\to\{0,1\}$ で $\widehat e(A)=1$ なので前命題により $\Delta_e\vdash A$ である．$m>0$ とし，$W'=W\setminus\{p_m\}$ と置く．写像 $e':W'\to\{0,1\}$ を任意に固定し，$p_m$ の値を1または0として $W$ に延長する．それぞれの延長に対応する導出は
+\[
+ \Delta_{e'},p_m\vdash A,\qquad \Delta_{e'},\neg p_m\vdash A
+\]
+である．命題3.8により $\Delta_{e'}\vdash A$ を得る．ここでは $W'$ 上の値だけで $A$ の真偽が決まるとは仮定していない．
 これを順に $p_{m-1},\ldots,p_1$ に対して行う．最後には仮定集合が空となり $\vdash A$ を得る．$m=0$ では前命題が直接結論を与える．\proofend
 \statement{系}{（有限の仮定からの完全性）}有限な式集合 $\Gamma\subset\mathsf{Form}$ と論理式 $A$ に対して $\Gamma\models A$ なら $\Gamma\vdash A$．
-\proofhead $\Gamma=\varnothing$ なら前定理でよい．空でなければ $\Gamma=\{B_1,\ldots,B_n\}$ と置く．意味論的演繹定理を $n$ 回適用すると
+\proofhead 有限な $\Gamma$ と式 $A$ を任意に固定し，$\Gamma\models A$ とする．$\Gamma=\varnothing$ なら前定理でよい．空でなければ $n=|\Gamma|$ とし，元を重複なく $B_1,\ldots,B_n$ と並べる．意味論的演繹定理を $n$ 回適用すると
 \[
  \models B_1\to(B_2\to(\cdots\to(B_n\to A)\cdots)).
 \]
 前定理によってこの式は導出可能である．弱化して仮定集合を $\Gamma$ とし，Hypにより各 $B_i$ を導出する．$\to E$ を順に使えば $\Gamma\vdash A$ を得る．\proofend
-\statement{例題}{（真理値計算からの証明）}$p\to p$ は恒真式である．
-\solutionhead $e:\{p\}\to\{0,1\}$ を取る．$e(p)=1$ の場合は $p$ を仮定して $p\to p$ を導出できる．$e(p)=0$ の場合も $\neg p$ と $p$ から $\bot$ を得て $p\to p$ を導出する．完全性の証明はこの二つを場合分けで結合する．ただし実際にはHypと $\to I$ だけで直接導出できる．完全性は証明の存在を保証するもので，最短の導出を保証するものではない．\proofend
+\statement{例題}{（真理値計算からの証明）}任意の命題変数 $p$ について，恒真式 $p\to p$ の導出を定理4.4の方法で構成せよ．
+\solutionhead 変数 $p$ を固定し，写像 $e:\{p\}\to\{0,1\}$ を二通り調べる．$e(p)=1$ の場合は $p$ を仮定して $p\to p$ を導出できる．$e(p)=0$ の場合も $\neg p$ と $p$ から $\bot$ を得て $p\to p$ を導出する．完全性の証明はこの二つを場合分けで結合する．ただし実際にはHypと $\to I$ だけで直接導出できる．完全性は証明の存在を保証するもので，最短の導出を保証するものではない．\proofend
 \statement{命題}{（有限の充足不能性と矛盾）}有限な式集合 $\Gamma\subset\mathsf{Form}$ が充足不能であることと $\Gamma\vdash\bot$ は同値である．
-\proofhead 第2回により充足不能性は $\Gamma\models\bot$ と同値である．健全性と有限の完全性を適用する．\proofend
+\proofhead 有限集合 $\Gamma$ を固定する．命題2.2の証明により充足不能性は $\Gamma\models\bot$ と同値である．ここから導出を得るには系4.5を，導出から帰結を得るには定理4.1を使う．\proofend
 \statement{問}{}健全性から $\{p\lor q\}\not\vdash p$ を示せ．
-\statement{問}{}有限の式集合 $\Gamma$ と式 $A$ について，$\Gamma\vdash A$ の成否を判定する手順を説明せよ．
+\statement{問}{}任意の有限集合 $\Gamma\subset\mathsf{Form}$ と式 $A\in\mathsf{Form}$ について，$\Gamma\vdash A$ の成否を判定する手順を説明せよ．
 \statement{問}{}恒真式の完全性の証明を $(p\to q)\to(\neg q\to\neg p)$ に適用し，真理値の各場合の導出を構成せよ．

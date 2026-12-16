@@ -1,5 +1,5 @@
 \lecture{形式的証明と自然演繹}
-前回の $\Gamma\models A$ は全ての評価を調べる意味論的な関係である．これとは独立に，論理式の有限の木に関する関係を導入する．記号 $\vdash$ はこの形式体系内での導出を表す．
+前回の $\Gamma\models A$ は全ての評価を調べる意味論的な関係である．これとは独立に，仮定から結論を得る規則を定め，その適用を有限の木に記録する．記号 $\vdash$ はこの形式体系内での導出を表す．
 \statement{定義}{（自然演繹による導出）}$\Gamma\subset\mathsf{Form}$ を仮定集合（文脈），$A\in\mathsf{Form}$ を結論とする．対 $(\Gamma,A)$ を $\Gamma\vdash A$ の形で記したものを判断という．以下の横線の上に置く判断を前提，下に置く判断をその規則の結論という．$A,B$ は任意の論理式を表す．
 \par
 規則の結論を根に，前提の導出をその子に置いて有限回で作る木を\textbf{導出木}という．$\mathrm{Hyp}$ の上の $A\in\Gamma$ は適用条件で，これを満たせば前提なしに葉を作れる．根が $\Gamma\vdash A$ である導出木が存在することも $\Gamma\vdash A$ と書き，$\Gamma$ から $A$ が導出できると読む．存在しないときは $\Gamma\not\vdash A$，空の仮定から導出できるときは $\vdash A$ と書く．
@@ -16,6 +16,8 @@
  \frac{\Gamma\cup\{\neg A\}\vdash\bot}{\Gamma\vdash A}\ (\mathrm{RAA}).
 \]
 $\to I$ は含意導入，$\to E$ は含意除去，$\bot E$ は偽から任意の式を得る規則，RAAは古典的背理法である．$\to I$ とRAAで追加の仮定を結論の文脈に残さずに済むことを仮定の解消という．$\Gamma$ は無限でもよい．葉だけの木の高さを0，それ以外の木の高さを前提の木の高さの最大値に1を足した数とする．
+\par\smallskip\noindent
+\textbf{導出木に関する帰納法．}各判断 $\Gamma\vdash A$ について調べたい条件を $Q(\Gamma,A)$ とする．例えば，仮定を増やしても導出できることを示すときは，「$\Gamma$ を含む任意の式集合 $\Delta$ から $A$ を導出できる」がこの条件である．全ての導出木の根で $Q$ を示すには，Hypで得る判断で $Q$ を示し，各規則で前提の判断全てが $Q$ を満たせば結論の判断も $Q$ を満たすことを示せばよい．実際，前提の木の高さはもとの高さより小さいので，高さについての強い帰納法が使える（集合と論理 系2.9）．$\to I$ では前提と結論の仮定集合が異なり得る．このため，一つの $\Gamma$ に限らず，全ての文脈について同時に示す．
 \statement{例題}{（含意の合成）}$\vdash(p\to q)\to((q\to r)\to(p\to r))$ を示す．
 \solutionhead $\Delta=\{p\to q,q\to r,p\}$ と置けば，まず次の木が得られる．
 \[
@@ -25,21 +27,27 @@ $\to I$ は含意導入，$\to E$ は含意除去，$\bot E$ は偽から任意�
      {\Delta\vdash r}\ (\to E)}
  {\{p\to q,q\to r\}\vdash p\to r}\ (\to I)
 \]
-最上段の三つの仮定はHypである．さらに二回 $\to I$ を使い，順に $q\to r,p\to q$ を仮定から除けば結論を得る．\proofend
+この木の三つの葉では，各結論が $\Delta$ に属するのでHypを使った．さらに二回 $\to I$ を使い，順に $q\to r,p\to q$ を仮定から除けば結論を得る．\proofend
 \statement{命題}{（弱化）}論理式の集合 $\Gamma,\Delta\subset\mathsf{Form}$ と $A\in\mathsf{Form}$ に対し，$\Gamma\subset\Delta$ かつ $\Gamma\vdash A$ なら $\Delta\vdash A$．
-\proofhead 結論の文脈とその拡大先を任意に動かし，導出木の高さについて帰納する．Hypは $\Gamma\subset\Delta$ により成立する．$\to I$ の場合，結論の式を $A=B\to C$ と書く．前提の仮定集合 $\Gamma,B$ は $\Delta,B$ に含まれるので帰納法の仮定から $\Delta,B\vdash C$ を得て同じ規則を適用する．RAAも $\neg A$ を追加して同様に処理する．残る二規則では全前提に帰納法の仮定を適用し，最後の規則を再適用する．\proofend
+\proofhead $\Gamma\vdash A$ の導出木を任意に取り，定義3.1で述べた帰納法を使う．各段階で $\Gamma$ を含む $\Delta\subset\mathsf{Form}$ を任意に固定する．Hypは $\Gamma\subset\Delta$ により成立する．$\to I$ の場合，結論の式を $A=B\to C$ と書く．前提の仮定集合 $\Gamma,B$ は $\Delta,B$ に含まれるので帰納法の仮定から $\Delta,B\vdash C$ を得て同じ規則を適用する．RAAも $\neg A$ を追加して同様に処理する．残る二規則では全前提に帰納法の仮定を適用し，最後の規則を再適用する．\proofend
 \statement{命題}{（導出の有限性）}論理式の集合 $\Gamma\subset\mathsf{Form}$ と $A\in\mathsf{Form}$ に対して $\Gamma\vdash A$ ならある有限集合 $\Gamma_0\subset\Gamma$ に対し $\Gamma_0\vdash A$．このような $\Gamma_0$ をこの導出可能性の\textbf{有限支持集合}という．最小性は要求しない．
-\proofhead 導出木の高さについて帰納する．Hypでは $\Gamma_0=\{A\}$ でよい．$\to E$ では二つの前提の有限部分集合の和を取り，弱化して規則を適用する．$\bot E$ では前提の有限集合をそのまま用いる．$\to I$ で $A=B\to C$ を得る場合，前提から有限集合 $\Delta\subset\Gamma,B$ を得たなら $\Gamma_0=\Delta\setminus\{B\}$ として $\Gamma_0,B\vdash C$ を弱化により得る．RAAも同様に $\neg A$ を除く．\proofend
+\proofhead 任意の導出木について，その根 $\Gamma\vdash A$ に対し有限支持集合を構成する．高さについて帰納する．Hypでは $\Gamma_0=\{A\}$ とする．$\to E$ で $B\to A$ と $B$ から $A$ を得た場合，二つの前提に帰納法の仮定を使い，それぞれ有限支持集合 $F,G\subset\Gamma$ を一つずつ取る．$\Gamma_0=F\cup G$ は有限であり，両方の導出をここまで弱化して $\to E$ を適用する．$\bot E$ では前提の有限支持集合をそのまま用いる．
+\par
+$\to I$ で $A=B\to C$ を得た場合，帰納法の仮定により，ある有限集合 $D\subset\Gamma\cup\{B\}$ について $D\vdash C$ が成り立つ．$\Gamma_0=D\setminus\{B\}$ と置くと
+\[
+ \Gamma_0\subset\Gamma,\qquad D\subset\Gamma_0\cup\{B\}.
+\]
+後の包含により $\Gamma_0,B\vdash C$ に弱化してから $\to I$ を使う．もともと $B\in\Gamma$ であってもこの選び方でよい．RAAでは前提の有限支持集合から $\neg A$ を除き，それを加え直して $\bot$ を導出してからRAAを使う．\proofend
 \statement{命題}{（演繹定理）}任意の式集合 $\Gamma\subset\mathsf{Form}$ と論理式 $A,B$ について，$\Gamma,A\vdash B$ と $\Gamma\vdash A\to B$ は同値である．
-\proofhead 順方向は $\to I$．逆方向は弱化して $\Gamma,A\vdash A\to B$ とHypによる $\Gamma,A\vdash A$ を組み合わせ，$\to E$ を用いる．\proofend
+\proofhead $\Gamma,A,B$ を任意に固定する．順方向は $\to I$．逆方向は弱化して $\Gamma,A\vdash A\to B$ とHypによる $\Gamma,A\vdash A$ を組み合わせ，$\to E$ を用いる．\proofend
 \statement{命題}{（導出の合成）}任意の式集合 $\Gamma\subset\mathsf{Form}$ と論理式 $A,B$ について，$\Gamma\vdash A$ かつ $\Gamma,A\vdash B$ なら $\Gamma\vdash B$．
-\proofhead 後者に演繹定理を使えば $\Gamma\vdash A\to B$ である．前者と $\to E$ を組み合わせればよい．\proofend
+\proofhead 与えられた二つの導出のうち，後者に演繹定理を使えば $\Gamma\vdash A\to B$ である．前者と $\to E$ を組み合わせればよい．\proofend
 \statement{系}{（否定の規則）}任意の式集合 $\Gamma\subset\mathsf{Form}$ と論理式 $A$ について，$\Gamma,A\vdash\bot$ なら $\Gamma\vdash\neg A$．また $\Gamma\vdash A$ かつ $\Gamma\vdash\neg A$ なら $\Gamma\vdash\bot$．
 \proofhead $\neg A=A\to\bot$ なので，それぞれ $\to I,\to E$ そのものである．\proofend
 \statement{命題}{（古典的な場合分け）}任意の式集合 $\Gamma\subset\mathsf{Form}$ と論理式 $A,B$ について，$\Gamma,A\vdash B$ かつ $\Gamma,\neg A\vdash B$ なら $\Gamma\vdash B$．
-\proofhead $\Delta=\Gamma,\neg B$ とおく．弱化より $\Delta,A\vdash B$ なので $\Delta,A\vdash\bot$．従って否定の規則から $\Delta\vdash\neg A$．一方 $\Delta,\neg A\vdash B$ であるから導出の合成で $\Delta\vdash B$．$\neg B$ と合わせて $\Delta\vdash\bot$ となり，RAAにより $\Gamma\vdash B$ を得る．\proofend
-\statement{例題}{（排中律と二重否定除去）}任意の論理式 $A$ について，$\vdash A\lor\neg A$ および $\vdash\neg\neg A\to A$ を示す．
-\solutionhead 略記から $A\lor\neg A$ は $(\neg A)\to(\neg A)$ なので Hyp と $\to I$ により導出できる．一方 $\{\neg\neg A,\neg A\}\vdash\bot$ は $\to E$ による．RAAにより $\{\neg\neg A\}\vdash A$，さらに $\to I$ を適用すればよい．前者の略記による導出と，後者の古典的規則の使用を区別する．\proofend
+\proofhead $\Gamma,A,B$ を固定し，仮定の二つの導出を取る．$\Delta=\Gamma,\neg B$ とおく．弱化より $\Delta,A\vdash B$ なので $\Delta,A\vdash\bot$．従って否定の規則から $\Delta\vdash\neg A$．一方 $\Delta,\neg A\vdash B$ であるから導出の合成で $\Delta\vdash B$．$\neg B$ と合わせて $\Delta\vdash\bot$ となり，RAAにより $\Gamma\vdash B$ を得る．\proofend
+\statement{例題}{（排中律と二重否定除去）}任意の論理式 $A$ について，排中律 $\vdash A\lor\neg A$ と二重否定除去 $\vdash\neg\neg A\to A$ を導出せよ．
+\solutionhead 式 $A$ を任意に固定する．略記から $A\lor\neg A$ は $(\neg A)\to(\neg A)$ なので Hyp と $\to I$ により導出できる．一方 $\{\neg\neg A,\neg A\}\vdash\bot$ は $\to E$ による．RAAにより $\{\neg\neg A\}\vdash A$，さらに $\to I$ を適用すればよい．前者の略記による導出と，後者の古典的規則の使用を区別する．\proofend
 \statement{問}{}任意の論理式 $A,B$ について，$\{A\to B,\neg B\}\vdash\neg A$ を示せ．
 \statement{問}{}任意の論理式 $A,B$ について，$\vdash A\to(B\to A)$ の導出木を描け．
 \statement{問}{}任意の論理式 $A,B$ について，$\vdash((A\to B)\to A)\to A$ をRAAを用いて示せ．

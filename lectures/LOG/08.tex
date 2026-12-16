@@ -5,23 +5,24 @@
  R^{\mathcal M}\subset M^n\ (R\in R_n)
 \]
 からなる．ここで $F_n$ については $n\ge0$，$R_n$ については $n\ge1$ とする．定数 $c$ の解釈は $c^{\mathcal M}\in M$ であり，等号は $M$ の元の実際の等しさとする．$M$ を領域と呼ぶ．一項関係の解釈は $M$ の部分集合とみなす．
-\statement{例題}{（同じ言語の異なる構造）}$L=\{c,f\}$，$c$ は定数，$f$ は一項関数記号とする．
-\solutionhead 非負整数全体 $\mathbb N_0=\{0,1,\ldots\}$ の上で $c^{\mathcal M}=0,f^{\mathcal M}(n)=n+1$ とする構造と，$\{0,1\}$ 上で $c^{\mathcal N}=0,f^{\mathcal N}(n)=1-n$ とする構造は同じ言語を持つ．前者で $f(f(c))$ は2，後者では0を表す．同じ項でも解釈によって値が変わる．\proofend
-\statement{定義}{（割当てと項の値）}一階言語 $L$ の構造 $\mathcal M$ の領域を $M$ とすると，変数割当ては写像 $a:V\to M$ である．$x\in V$ と $b\in M$ に対し $a[x\mapsto b]:V\to M$ は $x$ だけの値を $b$ に変更した割当てとする．$L$ 項 $t$ の値 $t^{\mathcal M}[a]\in M$ を命題6.4の再帰により次で定める．
+\statement{例題}{（同じ言語の異なる構造）}$L=\{c,f\}$，$c$ は定数，$f$ は一項関数記号とする．同じ閉項 $f(f(c))$ の表す値が異なる二つの $L$ 構造を与えよ．
+\solutionhead 非負整数全体 $\mathbb N_0=\{0,1,\ldots\}$ の上で $c^{\mathcal M}=0,f^{\mathcal M}(n)=n+1$ とする構造 $\mathcal M$ と，$\{0,1\}$ 上で $c^{\mathcal N}=0,f^{\mathcal N}(n)=1-n$ とする構造 $\mathcal N$ は同じ言語を持つ．前者で $f(f(c))$ は2，後者では0を表す．同じ項でも解釈によって値が変わる．\proofend
+\statement{定義}{（割当てと項の値）}一階言語 $L$ の構造 $\mathcal M$ の領域を $M$ とすると，変数割当ては写像 $a:V\to M$ である．$x\in V$ と $b\in M$ に対し $a[x\mapsto b]:V\to M$ は $x$ だけの値を $b$ に変更した割当てとする．すなわち任意の $y\in V$ で，$y=x$ なら値は $b$，$y\ne x$ なら値は $a(y)$ である．$L$ 項 $t$ の値 $t^{\mathcal M}[a]\in M$ を命題6.4の再帰により次で定める．
 \[
  x^{\mathcal M}[a]=a(x),\qquad
  f(t_1,\ldots,t_n)^{\mathcal M}[a]
  =f^{\mathcal M}(t_1^{\mathcal M}[a],\ldots,t_n^{\mathcal M}[a]).
-\]定数 $c$ では $c^{\mathcal M}[a]=c^{\mathcal M}$ である．
+\]
+定数 $c$ では $c^{\mathcal M}[a]=c^{\mathcal M}$ である．
 \statement{命題}{（項の値の有限依存性）}一階言語 $L$ の構造 $\mathcal M$ の領域 $M$ と項 $t\in\operatorname{Term}(L)$ に対し，割当て $a,b:V\to M$ が $\operatorname{Var}(t)$ 上で一致すれば $t^{\mathcal M}[a]=t^{\mathcal M}[b]$．
-\proofhead 変数については定義から従う．関数項の各引数の変数は全て $\operatorname{Var}(t)$ に含まれるので帰納法の仮定によって引数の値が一致する．特に閉項の値は割当てに依存しない．\proofend
+\proofhead $\mathcal M,a,b$ を任意に固定し，「$\operatorname{Var}(t)$ 上で $a,b$ が一致すれば項の値が等しい」を項 $t$ について帰納する．変数 $x$ の場合は $a(x)=b(x)$ が仮定である．$t=f(t_1,\ldots,t_n)$ なら各 $\operatorname{Var}(t_i)$ は $\operatorname{Var}(t)$ に含まれる．従って各引数の値が帰納法の仮定で一致し，同じ写像 $f^{\mathcal M}$ を適用して等式を得る．定数の値は最初から割当てによらない．特に閉項 $t$ の値は割当てによらないので $t^{\mathcal M}$ とも書く．\proofend
 \statement{定理}{（項代入の意味論）}$L$ 構造 $\mathcal M$ の領域を $M$ とする．任意の割当て $a:V\to M$，代入 $\sigma:V\to\operatorname{Term}(L)$ と $L$ 項 $t,u$ を取る．割当て $a_\sigma:V\to M$ を各 $x\in V$ に対し $a_\sigma(x)=\sigma(x)^{\mathcal M}[a]$ と定めれば
 \[
  (t[\sigma])^{\mathcal M}[a]=t^{\mathcal M}[a_\sigma].
 \]
-特に $(u[t/x])^{\mathcal M}[a]=u^{\mathcal M}[a[x\mapsto t^{\mathcal M}[a]]]$．
-\proofhead 変数では左辺も右辺も $\sigma(x)^{\mathcal M}[a]$ である．関数項では各引数について帰納法の仮定を適用すればよい．単一代入は $\sigma$ を一変数だけ変更する写像とすれば得られる．\proofend
-\statement{定義}{（充足関係）}$L$ 構造 $\mathcal M$（領域 $M$）と割当て $a:V\to M$ が $L$ 式 $A$ を満たすことを $\mathcal M,a\models A$ と書く．この関係を全ての割当てについて式の構成に沿って定める．
+特に，任意の変数 $x\in V$ について $(u[t/x])^{\mathcal M}[a]=u^{\mathcal M}[a[x\mapsto t^{\mathcal M}[a]]]$．
+\proofhead $\mathcal M,a,\sigma$ を固定し，項 $t$ について帰納する．$t=x$ が変数なら左辺も右辺も $\sigma(x)^{\mathcal M}[a]$ である．関数項では各引数について帰納法の仮定を適用すればよい．特に $u$ への単一代入では，$\sigma(x)=t$，他の変数 $y$ では $\sigma(y)=y$ とする．このとき $a_\sigma=a[x\mapsto t^{\mathcal M}[a]]$ である．\proofend
+\statement{定義}{（充足関係）}$L$ 構造 $\mathcal M$（領域 $M$）と割当て $a:V\to M$ が $L$ 式 $A$ を満たすことを $\mathcal M,a\models A$ と書く．任意の $L$ 項 $s,t,t_1,\ldots,t_n$，$R\in R_n$，$L$ 式 $A,B$ と $x\in V$ に対し，全ての割当てについて式の構成に沿って次のように定める．
 \begin{align*}
  \mathcal M,a\models s=t &\iff s^{\mathcal M}[a]=t^{\mathcal M}[a],\\
  \mathcal M,a\models R(t_1,\ldots,t_n)&\iff
@@ -34,20 +35,20 @@
 \end{align*}
 右辺の $\Rightarrow$ はメタ言語の含意，左辺の $\to$ は対象言語の記号である．式集合 $\Gamma\subset\mathsf{Form}(L)$ に対し，$\mathcal M,a\models\Gamma$ は全ての $B\in\Gamma$ で $\mathcal M,a\models B$ が成り立つことを表す．$\not\models$ はそれぞれの関係の否定を表す．
 \statement{命題}{（存在量化の意味）}任意の $L$ 構造 $\mathcal M$（領域 $M$），割当て $a:V\to M$，$L$ 式 $A$ と $x\in V$ に対し，$\mathcal M,a\models\exists x A$ は，ある $b\in M$ について $\mathcal M,a[x\mapsto b]\models A$ と同値である．このような元 $b$ を，この割当てでの存在式の\textbf{証人}という．
-\proofhead $\exists x A=\neg\forall x\neg A$ なので左辺は全ての $b$ について $A$ が偽であるという命題の否定である．集合と論理 第1回の量化の否定を適用する．\proofend
+\proofhead $\mathcal M,a,A,x$ を任意に固定する．$\exists x A=\neg\forall x\neg A$ なので左辺は全ての $b$ について $A$ が偽であるという命題の否定である．集合と論理 第1回の量化の否定を適用する．\proofend
 \statement{定理}{（一致補題）}$L$ 構造 $\mathcal M$（領域 $M$）と $L$ 式 $A$ について，二つの割当て $a,b:V\to M$ が $\operatorname{FV}(A)$ 上で一致すれば
 \[
  \mathcal M,a\models A\iff\mathcal M,b\models A.
 \]
-\proofhead $\mathcal M$ を固定し，各式について全ての割当ての対に対する主張を帰納法で示す．原子式は項の値の有限依存性による．$\bot$ は常に偽，含意では両部分式に帰納法の仮定を使う．$A=\forall x B$ の場合，任意の $d\in M$ に対して $a[x\mapsto d],b[x\mapsto d]$ は $\operatorname{FV}(B)$ 上で一致する．$x$ では同じ値 $d$ に変更し，それ以外の自由変数は $\operatorname{FV}(A)$ に属するためである．各 $d$ で帰納法の仮定を使い全称量化する．\proofend
+\proofhead $\mathcal M$ を固定し，各式について全ての割当ての対に対する主張を帰納法で示す．原子式は項の値の有限依存性による．$\bot$ は常に偽，含意では両部分式に帰納法の仮定を使う．$A=\forall x B$ の場合，$\operatorname{FV}(A)$ 上で一致する $a,b$ を任意に取る．任意の $d\in M$ に対して $a[x\mapsto d],b[x\mapsto d]$ は $\operatorname{FV}(B)$ 上で一致する．$x$ では同じ値 $d$ に変更し，それ以外の自由変数は $\operatorname{FV}(A)$ に属するためである．各 $d$ で帰納法の仮定を使い全称量化する．\proofend
 \statement{系}{}任意の $L$ 構造 $\mathcal M$ において，文 $A$ の真偽は割当てに依存しない．従って $\mathcal M\models A$ と書ける．
-\proofhead $\operatorname{FV}(A)=\varnothing$ なので一致補題が適用できる．領域が非空なので割当ても存在する．\proofend
+\proofhead $\operatorname{FV}(A)=\varnothing$ なので一致補題が適用できる．構造 $\mathcal M$ の領域 $M$ は非空なので $d\in M$ を一つ取れる．例えば全変数に $d$ を割り当てれば，割当てが一つ得られる．\proofend
 \statement{定理}{（式の代入補題）}任意の $L$ 構造 $\mathcal M$（領域 $M$），割当て $a:V\to M$，$L$ 式 $A$，$x\in V$ と $L$ 項 $t$ について，$t$ が $A$ の $x$ に自由代入可能なら
 \[
  \mathcal M,a\models A[t/x]
  \iff \mathcal M,a[x\mapsto t^{\mathcal M}[a]]\models A.
 \]
-\proofhead $\mathcal M,x,t$ を固定し，全ての割当てに対する主張を式 $A$ についての構造帰納法で示す．原子式では項代入の意味論，$\bot$ と含意では帰納法を用いる．$A=\forall y B$ の場合，$y=x$ なら代入は内部に及ばず一致補題から成立する．$y\ne x$ で $x\notin\operatorname{FV}(B)$ の場合も同様である．残りの場合は自由代入可能性から $y\notin\operatorname{Var}(t)$．各 $d\in M$ に対して
+\proofhead $\mathcal M,x,t$ を固定し，全ての割当てに対する主張を式 $A$ についての構造帰納法で示す．原子式では項代入の意味論，$\bot$ では両辺が偽であり，含意では両部分式に帰納法の仮定を使う．$A=\forall y B$ の場合，$y=x$ なら代入は内部に及ばず一致補題から成立する．$y\ne x$ で $x\notin\operatorname{FV}(B)$ の場合も同様である．残りの場合は自由代入可能性から $y\notin\operatorname{Var}(t)$．各 $d\in M$ に対して
 \[
  t^{\mathcal M}[a[y\mapsto d]]=t^{\mathcal M}[a]
 \]
@@ -57,15 +58,15 @@
  &\qquad\iff\mathcal M,a[x\mapsto t^{\mathcal M}[a]][y\mapsto d]\models B
 \end{align*}
 を与える．全ての $d$ について量化して結論を得る．\proofend
-\statement{系}{（改名の意味保存）}$\alpha$ 同値な式は全ての構造と割当てで同じ真偽を持つ．式の代入補題は捕獲回避代入にも成立する．
+\statement{系}{（改名の意味保存）}一階言語 $L$ の $\alpha$ 同値な式 $A,A'$ は，全ての $L$ 構造 $\mathcal M$（領域 $M$）と割当て $a:V\to M$ で同じ真偽を持つ．式の代入補題は捕獲回避代入にも成立する．
 \proofhead 任意の $L$ 構造 $\mathcal M$（領域 $M$），割当て $a:V\to M$，元 $d\in M$ を固定する．一回の改名 $\forall y B\leadsto\forall z B[z/y]$ を考える．$z$ は $B$ に出現しないから代入補題により
 \[
  \mathcal M,a[z\mapsto d]\models B[z/y]
  \iff\mathcal M,a[z\mapsto d][y\mapsto d]\models B.
 \]
 一致補題で右辺は $\mathcal M,a[y\mapsto d]\models B$ と同値．全称量化すれば改名の意味保存を得る．部分式の改名も充足の再帰定義によって真偽を保存する．捕獲回避の事前改名は自由変数と真偽を保つため代入補題を改名後の式に適用できる．\proofend
-\statement{例題}{（量化の順序）}$L=\{<\}$ とし領域を正整数全体，関係を通常の狭義順序とする．
+\statement{例題}{（量化の順序）}$L=\{<\}$ とし領域を正整数全体，関係を通常の狭義順序とする．この構造で $\forall x\exists y(x<y)$ と $\exists y\forall x(x<y)$ の真偽を比較せよ．
 \solutionhead $\forall x\exists y(x<y)$ は真である（各 $x$ に $y=x+1$ を取る）．しかし $\exists y\forall x(x<y)$ は偽である（$x=y$ が反例）．量化の順序は一般に交換できない．\proofend
 \statement{問}{}二項関係記号 $R$ のみを持つ言語の構造 $\mathcal M$ を考える．領域 $\{0,1\}$ で $R^{\mathcal M}=\{(0,1),(1,0)\}$ とする．$\forall x\exists y R(x,y)$ と $\exists y\forall x R(x,y)$ の真偽を求めよ．
-\statement{問}{}$L$ 構造 $\mathcal M$（領域 $M$），割当て $a:V\to M$，$L$ 式 $A$ と $x\in V$ を取る．閉項 $t$ の値が $d$ のとき $\mathcal M,a\models A[t/x]$ と $\mathcal M,a[x\mapsto d]\models A$ が同値であることを説明せよ．
-\statement{問}{}任意の $L$ 式 $A,B$ と $x\in V$ について，$\forall x(A\to B)$ と $(\forall x A)\to(\forall x B)$ のどちらが他方を論理的に帰結するか，反例を含めて示せ．ここで「帰結する」とは，どの構造と割当てでも一方が真なら他方も真になることをいう．
+\statement{問}{}$L$ 構造 $\mathcal M$（領域 $M$），割当て $a:V\to M$，$L$ 式 $A$ と $x\in V$ を取る．閉項 $t$ の値が $d\in M$ のとき $\mathcal M,a\models A[t/x]$ と $\mathcal M,a[x\mapsto d]\models A$ が同値であることを説明せよ．
+\statement{問}{}一階言語 $L$ と $L$ 式 $A,B$，変数 $x\in V$ を取る．$\forall x(A\to B)$ と $(\forall x A)\to(\forall x B)$ の間で，一方が他方を論理的に帰結する向きを調べよ．常には成立しない向きには，言語・式・構造・割当てを具体的に選んで反例を与えよ．ここで「帰結する」とは，どの構造と割当てでも一方が真なら他方も真になることをいう．

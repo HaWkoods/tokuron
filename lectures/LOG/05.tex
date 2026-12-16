@@ -1,20 +1,28 @@
 \lecture{命題論理のコンパクト性}
 前回までの完全性は有限の仮定に対するものである．無限の式集合を扱うには，第3回の導出の有限性を使う．まず「$\bot$ を導出できない」という条件から評価を構成しよう．この考え方は後の一階述語論理の完全性の証明にも現れる．
-\statement{定義}{（無矛盾性）}論理式の集合 $\Gamma\subset\mathsf{Form}$ に対し，$\Gamma\not\vdash\bot$ であるとき，$\Gamma$ は無矛盾であるという．$\Gamma\vdash\bot$ のときは矛盾するという．$\Gamma$ が無矛盾で，$\Gamma\subsetneq\Delta\subset\mathsf{Form}$ となる全ての $\Delta$ が矛盾するとき，$\Gamma$ を極大無矛盾という．
+\statement{定義}{（無矛盾性）}論理式の集合 $\Gamma\subset\mathsf{Form}$ に対し，$\Gamma\not\vdash\bot$ であるとき，$\Gamma$ は無矛盾であるという．$\Gamma\vdash\bot$ のときは矛盾するという．$\Gamma$ が無矛盾で，$\Gamma\subsetneq\Delta\subset\mathsf{Form}$ となる全ての $\Delta$ が矛盾するとき，$\Gamma$ を極大無矛盾という．ここで $\subsetneq$ は等号を許さない包含を表す．極大とは，無矛盾性を保って式を一つでも新しく加えることができないという意味である（集合と論理 定義10.3）．
 \statement{命題}{（無矛盾集合の拡大）}命題論理の論理式の集合 $\Gamma\subset\mathsf{Form}$ が無矛盾なら，任意の論理式 $A$ について $\Gamma,A$ と $\Gamma,\neg A$ の少なくとも一方は無矛盾である．
-\proofhead 両方が矛盾すると仮定する．$\Gamma,A\vdash\bot$ より $\Gamma\vdash\neg A$，$\Gamma,\neg A\vdash\bot$ より導出の合成によって $\Gamma\vdash\bot$ となる．これは仮定に反する．\proofend
+\proofhead 無矛盾な $\Gamma$ を固定し，式 $A$ を任意に取る．両方が矛盾すると仮定する．$\Gamma,A\vdash\bot$ より $\Gamma\vdash\neg A$，$\Gamma,\neg A\vdash\bot$ より導出の合成によって $\Gamma\vdash\bot$ となる．これは仮定に反する．\proofend
 \statement{定理}{（Lindenbaumの補題）}任意の無矛盾な式集合 $\Gamma\subset\mathsf{Form}$ はある極大無矛盾集合 $\Delta$ に含まれる．
-\proofhead $\Gamma$ を含む無矛盾集合全体を包含関係で順序付ける．空でない鎖（どの二元も包含で比較できる族）$(\Delta_i)_{i\in I}$ を任意に取り，$D=\bigcup_{i\in I}\Delta_i$ と置く．もし $D\vdash\bot$ なら第3回の導出の有限性によって有限集合 $\Delta_0\subset D$ から $\bot$ が導出される．鎖の全順序性により $\Delta_0$ を含む一つの $\Delta_i$ がある（空集合の場合は任意の元を取る）．弱化により $\Delta_i\vdash\bot$ となり，$\Delta_i$ の無矛盾性に反する．従って鎖には無矛盾な上界がある．空鎖の上界には $\Gamma$ を取る．集合と論理 第14回のZornの補題から極大元 $\Delta$ を得る．\proofend
-\statement{命題}{（極大無矛盾集合の性質）}$\Delta$ を極大無矛盾集合とする．任意の式 $A,B$ について次が成立する．
+\proofhead 無矛盾な $\Gamma\subset\mathsf{Form}$ を任意に固定し，
+\[
+ \mathcal P=\{D\subset\mathsf{Form}:\Gamma\subset D,\ D\not\vdash\bot\}
+\]
+を包含で順序付ける．$\Gamma\in\mathcal P$ である．任意の空でない鎖 $\mathcal C\subset\mathcal P$ を取る．すなわち $\mathcal C$ のどの二元も包含で比較できる（集合と論理 定義10.8）．$U=\bigcup_{D\in\mathcal C}D$ は $\Gamma$ を含む．
+\par
+$U\vdash\bot$ と仮定すると，命題3.4により $F\vdash\bot$ となる有限集合 $F\subset U$ を一つ取れる．各 $B\in F$ に対し，$B\in D_B$ となる $D_B\in\mathcal C$ を一つずつ選ぶ．$F\ne\varnothing$ なら，これら有限個の集合を二つずつ比較して大きい方を残すと，全てを含む一つの $D_*\in\mathcal C$ が残る．$F=\varnothing$ なら $\mathcal C$ の任意の元を $D_*$ とする．いずれも $F\subset D_*$ なので，弱化により $D_*\vdash\bot$ となり矛盾する．
+\par
+従って $U\in\mathcal P$ は鎖の上界である．空の鎖には $\Gamma$ が上界となる．Zornの補題（集合と論理 定理14.5）から $\mathcal P$ の極大元 $\Delta$ を一つ取る．$\Delta$ を含む無矛盾集合は $\Gamma$ も含むので $\mathcal P$ に属し，極大性から $\Delta$ に等しい．\proofend
+\statement{命題}{（極大無矛盾集合の性質）}$\Delta\subset\mathsf{Form}$ を極大無矛盾集合とする．任意の式 $A,B$ について次が成立する．
 \begin{enumerate}
  \item $A\in\Delta$ と $\Delta\vdash A$ は同値である．
  \item $A$ と $\neg A$ のちょうど一方が $\Delta$ に属する．
  \item 「$(A\to B)\in\Delta$」と「$A\notin\Delta$ または $B\in\Delta$」は同値である．
 \end{enumerate}
-\proofhead (1) の順方向はHyp．$\Delta\vdash A$ のとき $\Delta,A$ が矛盾すれば導出の合成から $\Delta$ が矛盾する．従って極大性により $A\in\Delta$．
+\proofhead $\Delta$ を固定し，$A,B$ を任意に取る．(1) の順方向はHyp．$\Delta\vdash A$ のとき $\Delta,A$ が矛盾すれば導出の合成から $\Delta$ が矛盾する．従って極大性により $A\in\Delta$．
 (2) は無矛盾集合の拡大命題と極大性から少なくとも一方が属し，両方が属すれば $\to E$ で $\bot$ が導出される．
 (3) の順方向について $A\to B,A\in\Delta$ なら $\to E$ と (1) から $B\in\Delta$．逆方向で $B\in\Delta$ なら弱化と $\to I$ により $\Delta\vdash A\to B$．$A\notin\Delta$ なら (2) から $\neg A\in\Delta$．$A$ を追加して $\bot$，続いて $B$ を導出し $\to I$ を適用すれば同じ結論を得る．(1) から所望の所属関係が従う．\proofend
-\statement{定理}{（極大無矛盾集合の真理補題）}極大無矛盾集合 $\Delta$ に対して 評価 $v:V\to\{0,1\}$ を，$p\in\Delta$ なら $v(p)=1$，それ以外なら $v(p)=0$ と定めると，全ての論理式 $A$ について
+\statement{定理}{（極大無矛盾集合の真理補題）}極大無矛盾集合 $\Delta\subset\mathsf{Form}$ に対して評価 $v:V\to\{0,1\}$ を，$p\in\Delta$ なら $v(p)=1$，それ以外なら $v(p)=0$ と定めると，全ての論理式 $A$ について
 \[
  v\models A\quad\Longleftrightarrow\quad A\in\Delta
 \]
@@ -25,13 +33,15 @@
 \]
 前命題 (3) により右辺は $B\to C\in\Delta$ と同値である．\proofend
 \statement{定理}{（命題論理の完全性定理）}任意の式集合 $\Gamma\subset\mathsf{Form}$ と論理式 $A$ に対し $\Gamma\models A$ なら $\Gamma\vdash A$．
-\proofhead まず無矛盾な集合 $\Gamma$ はLindenbaumの補題と真理補題によって充足可能である．対偶を示すため $\Gamma\not\vdash A$ と仮定する．もし $\Gamma,\neg A$ が矛盾すればRAAにより $\Gamma\vdash A$ となるので，$\Gamma,\neg A$ は無矛盾である．従ってこれを満たす評価が存在し，その評価は $\Gamma$ を満たすが $A$ を満たさない．よって $\Gamma\not\models A$ である．\proofend
-\statement{定理}{（命題論理のコンパクト性定理）}式集合 $\Gamma$ が充足可能であるための必要十分条件は，全ての有限部分集合が充足可能であることである．
-\proofhead 必要性は明らか．十分性について，$\Gamma$ が充足不能なら $\Gamma\models\bot$ であり完全性から $\Gamma\vdash\bot$．導出の有限性によって有限部分集合 $\Gamma_0$ から $\bot$ が導出される．健全性から $\Gamma_0$ は充足不能であり仮定に反する．\proofend
+\proofhead 式集合 $\Gamma$ と式 $A$ を任意に固定する．まず無矛盾な集合 $\Gamma$ はLindenbaumの補題と真理補題によって充足可能である．対偶を示すため $\Gamma\not\vdash A$ と仮定する．もし $\Gamma,\neg A$ が矛盾すればRAAにより $\Gamma\vdash A$ となるので，$\Gamma,\neg A$ は無矛盾である．従って $\Gamma,\neg A$ を満たす評価 $v$ を一つ選べる．$v$ は $\Gamma$ を満たすが $A$ を満たさない．よって $\Gamma\not\models A$ である．\proofend
+\statement{定理}{（命題論理のコンパクト性定理）}任意の式集合 $\Gamma\subset\mathsf{Form}$ について，$\Gamma$ が充足可能であるための必要十分条件は，全ての有限部分集合が充足可能であることである．全ての有限部分集合が充足可能であるとき，$\Gamma$ は\textbf{有限充足可能}であるという．
+\proofhead $\Gamma$ を固定する．必要性は $\Gamma$ を満たす一つの評価が各部分集合も満たすことによる．逆に，各有限部分集合が充足可能と仮定する．ここでは評価は部分集合ごとに異なってよい．$\Gamma$ が充足不能なら $\Gamma\models\bot$ であり完全性から $\Gamma\vdash\bot$．導出の有限性によってある有限部分集合 $\Gamma_0\subset\Gamma$ から $\bot$ が導出される．健全性から $\Gamma_0$ は充足不能であり仮定に反する．\proofend
 \statement{系}{（帰結の有限性）}任意の式集合 $\Gamma\subset\mathsf{Form}$ と論理式 $A$ について，$\Gamma\models A$ ならある有限部分集合 $\Gamma_0\subset\Gamma$ について $\Gamma_0\models A$．
-\proofhead $\Gamma\models A$ を仮定する．完全性により $\Gamma\vdash A$ である．命題3.4により $\Gamma_0\vdash A$ となる有限部分集合 $\Gamma_0\subset\Gamma$ を一つ選べる．健全性をこの導出に用いると $\Gamma_0\models A$ を得る．\proofend
-\statement{例題}{（有限の証明と無限の仮定）}$\Gamma=\{p_0\}\cup\{p_n\to p_{n+1}:n\ge0\}$ とする．
-\solutionhead 任意の $k\ge0$ について $\Gamma\models p_k$ である．実際，$p_0$ が真であり各含意が真なので帰納法により $p_k$ は真である．この帰結は有限部分集合 $\{p_0,p_0\to p_1,\ldots,p_{k-1}\to p_k\}$ によって既に成立する．一方，全ての $p_k$ を帰結する単一の有限部分集合は存在しない．実際，有限部分集合を任意に取り，そこに現れない $p_k$ を一つ選ぶ．$p_k$ だけを偽，他を全て真とする評価はこの有限部分集合を満たす．\proofend
-\statement{問}{}無矛盾集合 $\Gamma$ が極大無矛盾であることと，全ての式 $A$ について $A\in\Gamma$ または $\neg A\in\Gamma$ が成り立つことは同値であることを示せ．
+\proofhead $\Gamma,A$ を固定し，$\Gamma\models A$ と仮定する．完全性により $\Gamma\vdash A$ である．命題3.4により $\Gamma_0\vdash A$ となる有限部分集合 $\Gamma_0\subset\Gamma$ を一つ選べる．健全性をこの導出に用いると $\Gamma_0\models A$ を得る．\proofend
+\statement{例題}{（有限の証明と無限の仮定）}$\Gamma=\{p_0\}\cup\{p_n\to p_{n+1}:n\ge0\}$ とする．各非負整数 $k$ について，$p_k$ を帰結する有限部分集合 $F_k\subset\Gamma$ を求めよ．また，全ての $p_k$ を帰結する一つの有限部分集合 $F\subset\Gamma$ が存在するか調べよ．
+\solutionhead 非負整数 $k$ を任意に固定し，$F_k=\{p_0\}\cup\{p_n\to p_{n+1}:0\le n<k\}$ と置く．$k=0$ なら $F_0=\{p_0\}$ である．$F_k$ を満たす任意の評価 $v$ に対し，$v(p_0)=1$ から含意を順に用いると $v(p_k)=1$ を得る．従って $F_k\models p_k$．
+\par
+逆に，先に任意の有限部分集合 $F\subset\Gamma$ を固定すると，$F$ に現れる変数は有限個なので，現れない変数 $p_k$ を一つ選べる．この $p_k$ にだけ0を，他の全ての変数に1を与える評価は $F$ を満たすが $p_k$ を満たさない．従って全ての $k$ に共通する $F$ は存在しない．\proofend
+\statement{問}{}任意の無矛盾集合 $\Gamma\subset\mathsf{Form}$ について，$\Gamma$ が極大無矛盾であることと，全ての式 $A$ について $A\in\Gamma$ または $\neg A\in\Gamma$ が成り立つことは同値であることを示せ．
 \statement{問}{}命題変数が可算個の場合，Zornの補題を使わず全論理式の列挙からLindenbaumの補題を証明せよ．
-\statement{問}{}極大無矛盾集合全体と評価全体の間に自然な一対一対応が存在することを示せ．
+\statement{問}{}極大無矛盾集合全体と評価全体の間に一対一対応を，定理5.5の評価を用いて構成せよ．

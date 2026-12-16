@@ -10,8 +10,8 @@
  f(s_1,\ldots,s_n)\sim f(t_1,\ldots,t_n)
 \]
 であり，任意の $n$ 項関係記号 $R$ に対して $R(s_1,\ldots,s_n)\in S$ と $R(t_1,\ldots,t_n)\in S$ は同値である．
-\proofhead 反射性は等号導入，対称性と推移性は第10回の等号の命題から従う．いずれも $S$ からの導出を所属関係に変えるために第12回の導出閉性を用いる．関数記号と関係記号についても第10回の合同性から従う．関係記号の逆方向は各等号の対称性を使う．\proofend
-\statement{定義}{（項モデル）}各 $t\in C$ について $[t]=\{s\in C:s\sim t\}$ と書く．\textbf{項モデル} $\mathcal M_S$ の領域を商集合 $C/{\sim}=\{[t]:t\in C\}$ とする（集合と論理 定義9.3）．任意の $n\ge1$ と $t_1,\ldots,t_n\in C$，$n$ 項関数記号 $f$，定数記号 $c$，$n$ 項関係記号 $R$ についてそれぞれ
+\proofhead 反射性は等号導入，対称性と推移性は命題10.8から従う．いずれも $S$ からの導出を所属関係に変えるために第12回の導出閉性を用いる．関数記号と関係記号についても命題10.9の合同性から従う．関係記号の逆方向は各等号の対称性を使う．\proofend
+\statement{定義}{（項モデル）}定義13.1の $S,C,\sim$ を用いる．各 $t\in C$ について $[t]=\{s\in C:s\sim t\}$ と書く．\textbf{項モデル} $\mathcal M_S$ の領域を商集合 $C/{\sim}=\{[t]:t\in C\}$ とする（集合と論理 定義9.3）．任意の $n\ge1$ と $t_1,\ldots,t_n\in C$，$n$ 項関数記号 $f$，定数記号 $c$，$n$ 項関係記号 $R$ についてそれぞれ
 \[
  f^{\mathcal M_S}([t_1],\ldots,[t_n])
    =[f(t_1,\ldots,t_n)],\qquad c^{\mathcal M_S}=[c],
@@ -21,15 +21,15 @@
  \iff R(t_1,\ldots,t_n)\in S
 \]
 で定める（最後の式は組が関係に属することの略記である）．
-\statement{命題}{}項モデルは $L^*$ 構造として正しく定まる．
+\statement{命題}{}定義13.3の項モデル $\mathcal M_S$ は $L^*$ 構造として正しく定まる．
 \proofhead $L^*$ は定数を含むため $C$ は非空であり，商集合も非空．各 $[t_i]$ の代表を別の同値な項で置き換えても，前命題によって関数の値の類および関係の成立は変わらない．定数の解釈は指定された類そのものである．従って第8回の構造の定義を満たす．\proofend
-\statement{例題}{（商を取る必要性）}$L^*$ に異なる定数記号 $c,d$ があり $S$ が文 $(c=d)$ を含むとする．
+\statement{例題}{（商を取る必要性）}$L^*$ に異なる定数記号 $c,d$ があり $S$ が文 $(c=d)$ を含むとする．閉項をそのまま領域の元にすると何が起こるか．商集合を取るとどうなるか．
 \solutionhead 構文上 $c$ と $d$ は異なる記号である．閉項そのものを領域に取れば，等号の解釈は実際の等しさなので $c=d$ は偽になってしまう．項モデルでは $[c]=[d]$ であり，この等号を正しく満たす．さらに一項関数 $f$ があれば $f(c)$ と $f(d)$ の類も一致する．\proofend
-\statement{命題}{（項の値の計算）}相異なる変数 $x_1,\ldots,x_n$ を取り，$L^*$ 項 $u$ の変数がこれらに含まれるとする．割当て $a:V\to C/{\sim}$ が $a(x_i)=[t_i]$ を満たすとする（各 $t_i$ は閉項）．このとき
+\statement{命題}{（項の値の計算）}任意の非負整数 $n$ と相異なる変数 $x_1,\ldots,x_n$，閉項 $t_1,\ldots,t_n\in C$ を取り，$L^*$ 項 $u$ が $\operatorname{Var}(u)\subset\{x_1,\ldots,x_n\}$ を満たすとする．割当て $a:V\to C/{\sim}$ が $a(x_i)=[t_i]$ を全ての $1\le i\le n$ で満たすとする．このとき
 \[
  u^{\mathcal M_S}[a]=[u[t_1/x_1,\ldots,t_n/x_n]].
 \]
-\proofhead $\boldsymbol t=(t_1,\ldots,t_n)$，$\boldsymbol x=(x_1,\ldots,x_n)$ とし，$x_i$ を $t_i$ に，その他の変数を自分自身に送る同時代入を $\boldsymbol t/\boldsymbol x$ と略記する．変数の場合は割当ての定義による．関数項 $u=f(u_1,\ldots,u_m)$ の場合，帰納法の仮定から
+\proofhead $\boldsymbol t=(t_1,\ldots,t_n)$，$\boldsymbol x=(x_1,\ldots,x_n)$ とし，$x_i$ を $t_i$ に，その他の変数を自分自身に送る同時代入を $\boldsymbol t/\boldsymbol x$ と略記する．これらの列と割当て $a$ を固定し，項 $u$ に関して帰納する．変数の場合はある $i$ について $u=x_i$ だから，両辺とも $[t_i]$ である．関数項 $u=f(u_1,\ldots,u_m)$ の場合，帰納法の仮定から
 \begin{align*}
  u^{\mathcal M_S}[a]
  &=f^{\mathcal M_S}([u_1[\boldsymbol t/\boldsymbol x]],\ldots,
@@ -42,15 +42,15 @@
 \[
  (\forall x B)\in S\iff \text{全ての閉項 }t\in C\text{ で }B[t/x]\in S.
 \]
-\proofhead 順方向は全称除去と導出閉性による．逆方向は対偶を示す．$\forall x B\notin S$ なら $\neg\forall x B\in S$．第11回の量化子の否定の導出から $\exists x\neg B\in S$ を得る．定義12.1により，ある閉項 $u\in C$ について $S\vdash\exists x\neg B\to\neg B[u/x]$ となる．含意除去と導出閉性により $\neg B[u/x]\in S$ だから $B[u/x]\notin S$ である．これが逆方向を与える．\proofend
-\statement{定理}{（真理補題）}任意の $L^*$ 式 $A$，相異なる変数 $x_1,\ldots,x_n$ と閉項 $t_1,\ldots,t_n\in C$ を取る．$\operatorname{FV}(A)\subset\{x_1,\ldots,x_n\}$ とし，割当て $a:V\to C/{\sim}$ が各 $i$ で $a(x_i)=[t_i]$ を満たすとき
+\proofhead $B,x$ を固定する．$\forall x B\in S$ なら，任意の $t\in C$ に対し，全称除去で $S\vdash B[t/x]$ を得る．これは文なので命題12.7の導出閉性で $B[t/x]\in S$ となる．逆方向は対偶を示す．$\forall x B\notin S$ なら $\neg\forall x B\in S$．第11回の量化子の否定の導出から $\exists x\neg B\in S$ を得る．定義12.1により，ある閉項 $u\in C$ について $S\vdash\exists x\neg B\to\neg B[u/x]$ となる．含意除去と導出閉性により $\neg B[u/x]\in S$ だから $B[u/x]\notin S$ である．これが逆方向を与える．\proofend
+\statement{定理}{（真理補題）}任意の $L^*$ 式 $A$，非負整数 $n$，相異なる変数 $x_1,\ldots,x_n$ と閉項 $t_1,\ldots,t_n\in C$ を取る．$\operatorname{FV}(A)\subset\{x_1,\ldots,x_n\}$ とし，割当て $a:V\to C/{\sim}$ が各 $i$ で $a(x_i)=[t_i]$ を満たすとき
 \[
  \mathcal M_S,a\models A
  \iff A[t_1/x_1,\ldots,t_n/x_n]\in S.
 \]
-\proofhead 式 $A$ に対する帰納法の条件を「上の条件を満たす全ての変数列，閉項列，割当てについて両辺が同値である」とする．量化子の内側では割当てと列の長さが変わるためである．この条件を命題6.6で示す．以下 $\widehat A=A[\boldsymbol t/\boldsymbol x]$ と書く．閉項代入なので捕獲は起こらず，右辺は文である．
+\proofhead 式 $A$ に対する帰納法の条件を「上の条件を満たす全ての変数列，閉項列，割当てについて両辺が同値である」とする．量化子の内側では割当てと列の長さが変わるためである．この条件を命題6.6で示す．以下，各段階で条件を満たす列 $\boldsymbol x=(x_1,\ldots,x_n),\boldsymbol t=(t_1,\ldots,t_n)$ と割当て $a$ を任意に固定する．$A$ とその部分式 $D$ の代入結果をそれぞれ $\widehat A=A[\boldsymbol t/\boldsymbol x]$，$\widehat D=D[\boldsymbol t/\boldsymbol x]$ と書く．閉項代入なので捕獲は起こらず，右辺は文である．
 
-等号原子式 $u=v$ の場合，項の値の計算により左辺は $[u[\boldsymbol t/\boldsymbol x]]=[v[\boldsymbol t/\boldsymbol x]]$ と同値である．商の等号の定義で，これは $\widehat{(u=v)}\in S$ に等しい．関係原子式の場合も項の値の計算と関係記号の解釈の定義から直ちに従う．
+等号原子式 $u=v$ の場合，項の値の計算により左辺は $[u[\boldsymbol t/\boldsymbol x]]=[v[\boldsymbol t/\boldsymbol x]]$ と同値である．商の等号の定義で，これは $\widehat{(u=v)}\in S$ に等しい．関係原子式 $A=R(u_1,\ldots,u_m)$ では，各 $u_i$ の値は $[u_i[\boldsymbol t/\boldsymbol x]]$ である．この組が $R^{\mathcal M_S}$ に属する条件は定義13.3により $\widehat A\in S$ である．
 
 $\bot$ の場合，左辺は偽であり，$\bot\notin S$ だから右辺も偽である．
 
@@ -73,16 +73,16 @@ $\bot$ の場合，左辺は偽であり，$\bot\notin S$ だから右辺も偽�
  \mathcal M_S\models A\iff A\in S.
 \]
 特に $\mathcal M_S\models S$ であり $\operatorname{Th}(\mathcal M_S)=S$．
-\proofhead 任意の文 $A$ には自由変数がないので，真理補題で自由変数に代入する項の列は空であり，代入後の式は $A$ 自身である．従って $\mathcal M_S$ での真偽は $A\in S$ と同値である．特に $S$ に属する各文が真となる．\proofend
-\statement{例題}{（存在文の実現）}$P$ を一項関係記号とし，$S$ が文 $\exists x P(x)$ を含むとする．
+\proofhead 任意の文 $A$ には自由変数がないので，定理13.8で $n=0$ とし，変数列と閉項列を空に取れる．このとき代入後の式は $A$ 自身である．従って $\mathcal M_S$ での真偽は $A\in S$ と同値である．特に $S$ に属する各文が真となる．\proofend
+\statement{例題}{（存在文の実現）}$P$ を一項関係記号とし，$S$ が文 $\exists x P(x)$ を含むとする．項モデルにおいてこの存在文の証人を一つ与えよ．
 \solutionhead 証人性と含意除去，導出閉性から，ある閉項 $u\in C$ で $P(u)\in S$ となる．従って $[u]$ は項モデルで $P$ を満たす元である．逆に $\exists x P(x)\notin S$ なら $\forall x\neg P(x)\in S$ が導出閉性と二重否定から従い，全ての閉項 $t$ に対し $\neg P(t)\in S$．領域の全元が閉項で表されるため，項モデルには $P$ を満たす元が存在しない．\proofend
 \statement{命題}{（可算性）}$L^*$ が可算なら項モデルの領域は高々可算である．
-\proofhead 命題6.8から閉項全体 $C$ は高々可算である．商写像 $C\to C/{\sim}$ が全射なので商集合も高々可算である（集合と論理 定理12.2）．\proofend
+\proofhead 命題6.8から閉項全体 $C$ は高々可算である．各 $t\in C$ をその類 $[t]$ に送る商写像 $C\to C/{\sim}$ が全射なので商集合も高々可算である（集合と論理 定理12.2）．\proofend
 \statement{問}{}$c,d$ を定数，$f$ を一項関数記号，$P$ を一項関係記号とする．$S$ が $f(c)=d$ と $P(f(c))$ を含むとき，$\mathcal M_S\models P(d)$ を定義から確認せよ．
 \statement{問}{}閉項 $s,t$ について $(s=t)\notin S$ なら $\mathcal M_S\models\neg(s=t)$ を示せ．
 \statement{問}{}極大無矛盾性だけでは全称文の所属判定の逆方向を導く際にどの部分が欠けるか説明せよ．
 
 \statement{命題}{（閉項の定数による表示）}証人性を定数によって満たす極大無矛盾理論 $S$ に対し，任意の閉項 $t$ はある定数 $c$ と $S$ の下で等しい．すなわち $(t=c)\in S$ となる $c$ が存在する．
-\proofhead $=I$ により $S\vdash t=t$．新変数 $x$ を用いた存在導入から $S\vdash\exists x(t=x)$ となる．定数による証人性から $S\vdash\exists x(t=x)\to t=c$ となる定数 $c$ を一つ選ぶ．含意除去から $S\vdash t=c$ を得て，導出閉性により $(t=c)\in S$．従って項モデルの領域の全元は定数の類でも表せる．閉項の類を用いる本稿の構成と，定数の類を用いる参考文献の構成との対応がこれで明確になる．\proofend
-\statement{例題}{（全称文の反例の構成）}$P$ を一項関係記号とする．$S$ を第13回冒頭の仮定を満たす理論とし，$\forall x P(x)\notin S$ とする．
+\proofhead 閉項 $t\in C$ を任意に固定する．$=I$ により $S\vdash t=t$．新変数 $x$ を用いた存在導入から $S\vdash\exists x(t=x)$ となる．定数による証人性から $S\vdash\exists x(t=x)\to t=c$ となる定数 $c$ を一つ選ぶ．含意除去から $S\vdash t=c$ を得て，導出閉性により $(t=c)\in S$．従って項モデルの領域の全元は定数の類でも表せる．閉項の類を用いる本稿の構成と，定数の類を用いる参考文献の構成との対応がこれで明確になる．\proofend
+\statement{例題}{（全称文の反例の構成）}$P$ を一項関係記号とする．$S$ を第13回冒頭の仮定を満たす理論とし，$\forall x P(x)\notin S$ とする．$P(u)\notin S$ となる閉項 $u$ の存在を示せ．
 \solutionhead 極大無矛盾性から $\neg\forall x P(x)\in S$．例題11.7から $\exists x\neg P(x)\in S$ を得る．証人性と導出閉性で，ある閉項 $u\in C$ に対し $\neg P(u)\in S$ となる．従って $P(u)\notin S$ であり，項モデルの定義から $[u]\notin P^{\mathcal M_S}$ である．これは $\mathcal M_S\not\models\forall xP(x)$ の具体的な反例である．ここで極大無矛盾性は否定の所属を，証人性は反例を表す項の存在を保証する．一般の式の場合も真理補題の帰納法は同じ役割分担を持つ．\proofend

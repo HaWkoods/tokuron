@@ -1,33 +1,33 @@
 \lecture{コンパクト性の応用とLöwenheim--Skolemの定理}
 \statement{定理}{（無限モデルの存在）}構造やモデルの大小・有限性・可算性はその領域についていう．一階言語 $L$ の理論 $T$ が任意に大きな有限モデルを持つ，すなわち各正整数 $n$ に対して $n$ 元以上の有限モデルを持つなら，$T$ は無限モデルを持つ．より一般に任意の自然数 $n$ に対し $n$ 元以上のモデルを持てばよい．
-\proofhead 第9回の文 $\theta_n$ を用いて
+\proofhead $L,T$ を固定する．各正整数 $n$ について例題9.12の文 $\theta_n$ を用いて
 \[
  T'=T\cup\{\theta_n:n\ge1\}
 \]
-とおく．任意の有限部分集合 $\Delta\subset T'$ に現れる追加文 $\theta_n$は高々有限個である．その添字の最大値以上の元を持つ $T$ のモデルを取れば $\Delta$ を満たす．追加文がない場合も仮定から $T$ のモデルが取れる．コンパクト性によって $T'$ のモデルが存在する．その領域は全ての自然数 $n$ について $n$ 元以上を持つので無限である．\proofend
+とおく．任意の有限部分集合 $\Delta\subset T'$ に現れる追加文 $\theta_n$ の添字を集めて $J=\{n\ge1:\theta_n\in\Delta\}$ とする．有限集合 $J\cup\{1\}$ の最大値を $m$ と置き，仮定から領域が $m$ 元以上の $T$ のモデルを一つ選ぶ．これは $\Delta$ の全ての文を満たす．コンパクト性によって $T'$ のモデルが存在する．その領域は全ての自然数 $n$ について $n$ 元以上を持つので無限である．\proofend
 \statement{系}{（有限性の非公理化可能性）}ある条件を満たす $L$ 構造がちょうど理論 $T$ のモデルになるとき，$T$ はその条件を公理化するという．任意の一階言語 $L$ について，ちょうど有限領域を持つ全ての $L$ 構造をモデルとする一階理論は存在しない．
-\proofhead そのような理論があれば各正整数 $n$ について $n$ 元の構造が存在し，これがモデルとなる．実際各関数記号を定数値関数，各関係記号を空関係として解釈すればよい．前定理により理論は無限モデルも持つことになり矛盾する．\proofend
-\statement{例題}{（無限性を表す公理系）}一方，無限領域を持つ構造は理論 $\{\theta_n:n\ge1\}$ によって特徴付けられる．
-\solutionhead 各 $\theta_n$ は $n$ 元以上を要求するので，この理論のモデルの領域は無限である．逆も明らかである．ただし単一の文で無限性を特徴付けることはできない．仮に文 $A$ が無限領域と同値なら $\{\neg A\}$ が有限領域を特徴付け，前系に反する．同様に無限性は有限個の文からなる理論によっても特徴付けられない．有限個の文は一つの連言にまとめられるためである．\proofend
+\proofhead そのような理論 $T$ があると仮定する．任意の正整数 $n$ について，領域を $\{1,\ldots,n\}$ とし，全ての定数を1，各関数記号を値が常に1の関数，各関係記号を空関係と解釈する．これは $n$ 元の $T$ のモデルである．前定理により理論は無限モデルも持つことになり矛盾する．\proofend
+\statement{例題}{（無限性を表す公理系）}任意の一階言語 $L$ について，無限領域を持つ $L$ 構造全体を公理化する理論を与えよ．この理論を有限個の文で置き換えられるか．
+\solutionhead 例題9.12の文による理論 $T=\{\theta_n:n\ge1\}$ を取る．各 $\theta_n$ は $n$ 元以上を要求するので，この理論のモデルの領域は無限である．逆に無限構造はどの正整数 $n$ についても $n$ 個の相異なる元を持つので，$T$ のモデルになる．ただし単一の文で無限性を特徴付けることはできない．仮に文 $A$ が無限領域と同値なら $\{\neg A\}$ が有限領域を特徴付け，前系に反する．同様に無限性は有限個の文からなる理論によっても特徴付けられない．有限個の文は一つの連言にまとめられるためである．\proofend
 \statement{定理}{（任意の無限集合を埋め込めるモデル）}一階言語 $L$ の理論 $T$ が無限モデルを持つとする．任意の集合 $I$ に対して，$I$ から領域への単射を持つ $T$ のモデルが存在する．
-\proofhead $L$ に $I$ で添字付けられた相異なる新しい定数 $c_i$ を加え，理論
+\proofhead 任意の集合 $I$ を固定し，仮定から無限の $T$ のモデル $\mathcal M$ を一つ選ぶ．$L$ に $I$ で添字付けられた相異なる新しい定数 $c_i$ を加え，理論
 \[
  T'=T\cup\{\neg(c_i=c_j):i,j\in I,\ i\ne j\}
 \]
-を考える．任意の有限部分集合 $\Delta\subset T'$ を取る．その中に現れる新定数 $c_i$ は有限個である．無限の $T$ のモデルにおいて，それらの新定数を互いに異なる元として解釈し，残りの新定数を任意の元として解釈すればその有限部分集合を満たす拡大構造を得る．コンパクト性から $T'$ のモデル $\mathcal N$ が存在する．$i\mapsto c_i^{\mathcal N}$ は単射であり，$\mathcal N|_L$ は $T$ のモデルである．\proofend
-\statement{例題}{（自然数の非標準モデル）}$L=\{0,S,+,\cdot,<\}$ とし，領域 $\mathbb N_0$ で定数 $0$，後者関数 $S(n)=n+1$，二項演算 $+,\cdot$，狭義順序 $<$ に通常の解釈を与えた構造を $\mathcal N$ とする．$T=\operatorname{Th}(\mathcal N)$ とし，各 $n\ge0$ に対し数 $n$ を表す閉項を $\bar n=S^n(0)$ と書く．$T$ のモデルで $\mathcal N$ と同型でないものを，ここでは自然数の非標準モデルという．
+を考える．任意の有限部分集合 $\Delta\subset T'$ を取る．その中に現れる新定数 $c_i$ は有限個である．$\mathcal M$ において，それらの新定数を互いに異なる元として解釈し，残りの新定数を任意の元として解釈すればその有限部分集合を満たす拡大構造を得る．コンパクト性から $T'$ のモデル $\mathcal N$ が存在する．$i\mapsto c_i^{\mathcal N}$ は単射であり，$\mathcal N|_L$ は $T$ のモデルである．\proofend
+\statement{例題}{（自然数の非標準モデル）}$L=\{0,S,+,\cdot,<\}$ とし，領域 $\mathbb N_0$ で定数 $0$，後者関数 $S(n)=n+1$，二項演算 $+,\cdot$，狭義順序 $<$ に通常の解釈を与えた構造を $\mathcal N$ とする．$T=\operatorname{Th}(\mathcal N)$ とし，各 $n\ge0$ に対し数 $n$ を表す閉項を $\bar n=S^n(0)$ と書く．すなわち $\bar 0=0$，$\overline{n+1}=S(\bar n)$ とする．$T$ のモデルで $\mathcal N$ と同型でないものを，ここでは自然数の非標準モデルという．このようなモデルが存在することを示せ．
 \solutionhead 新定数 $c$ を加え
 \[
  T'=T\cup\{\bar n<c:n\ge0\}
 \]
-を考える．任意の有限部分集合を取り，そこに現れる追加文 $\bar n<c$ の添字全てより大きな整数を $c$ の値に取る（追加文がなければ0とする）．これにより，元の $\mathcal N$ の拡大でその有限部分集合を満たせる．コンパクト性によりある $T'$ のモデル $\mathcal M$ が存在する．その還元は $\mathcal N$ と初等同値だが，$\mathcal N$ と同型ではない．仮に同型があれば $c^{\mathcal M}$ に対応する自然数 $k$ は全ての $\bar n$ の値より大きくなければならず，$n=k$ を取ると矛盾する．従って自然数について真である全ての一階文を公理としても，通常の自然数構造を同型を除いて一意に定めることはできない．\proofend
-\statement{定義}{（部分構造と初等部分構造）}一階言語 $L$ と領域 $M$ を持つ $L$ 構造 $\mathcal M$ を固定する．$N\subset M$ が非空で，全ての定数の値を含み，各 $n\ge1$，$f\in F_n$，$\boldsymbol b\in N^n$ について $f^{\mathcal M}(\boldsymbol b)\in N$ とする．関数・関係の解釈を $N$ に制限した構造 $\mathcal N$ を $\mathcal M$ の部分構造という．さらに任意の $L$ 式 $A$ と割当て $a:V\to N$ に対して
+を考える．任意の有限部分集合 $\Delta\subset T'$ を取り，そこに現れる追加文 $\bar n<c$ の添字全てより大きな整数を $c$ の値に取る（追加文がなければ0とする）．これにより，元の $\mathcal N$ の拡大でその有限部分集合を満たせる．コンパクト性によりある $T'$ のモデル $\mathcal M$ が存在する．その還元は $\mathcal N$ と初等同値だが，$\mathcal N$ と同型ではない．仮に同型 $h:\mathcal M|_L\to\mathcal N$ があれば，$k=h(c^{\mathcal M})$ と置く．$h$ は $0$ と $S$ の解釈を保つので，全ての $n\ge0$ について $h(\bar n^{\mathcal M})=n$ である．順序の保存から $n<k$ が全ての $n$ で成り立ち，$n=k$ を取ると矛盾する．従って自然数について真である全ての一階文を公理としても，通常の自然数構造を同型を除いて一意に定めることはできない．\proofend
+\statement{定義}{（部分構造と初等部分構造）}一階言語 $L$ と領域 $M$ を持つ $L$ 構造 $\mathcal M$ を固定する．$N\subset M$ が非空で，全ての定数の値を含み，各 $n\ge1$，$f\in F_n$，$\boldsymbol b\in N^n$ について $f^{\mathcal M}(\boldsymbol b)\in N$ とする．関数を $N^n$ に制限し，関係 $R\in R_n$ を $R^{\mathcal M}\cap N^n$ と解釈し，定数の値は変えずに得る領域 $N$ の構造 $\mathcal N$ を $\mathcal M$ の部分構造という．以下，割当て $a:V\to N$ は包含写像 $N\to M$ と合成して $M$ への割当てともみなす．さらに任意の $L$ 式 $A$ と割当て $a:V\to N$ に対して
 \[
  \mathcal N,a\models A\iff \mathcal M,a\models A
 \]
 が成立するとき，$\mathcal N$ を初等部分構造といい $\mathcal N\preceq\mathcal M$ と書く．このとき逆に $\mathcal M$ を $\mathcal N$ の\textbf{初等拡大}という．第9回の言語の拡大では領域を保って記号を増やしたが，ここでは言語を固定して領域を広げる．
-\statement{命題}{（量化子を含まない式の保存）}$L$ 構造 $\mathcal N$ が $L$ 構造 $\mathcal M$ の部分構造ならば，任意の割当て $a:V\to N$ と量化子を含まない任意の $L$ 式 $A$ について，$\mathcal N,a\models A$ と $\mathcal M,a\models A$ は同値である．
-\proofhead 項の値は帰納法で一致する．関数解釈は制限であり，計算途中の値も全て $N$ に属するためである．関係の解釈は $N^n$ への制限なので原子式の真偽が一致する．$\bot$ と含意の真偽は充足の再帰的な定義から一致する．しかし量化の範囲は一般に異なる．例えば領域 $\{0\}$ の等号のみの構造は領域 $\{0,1\}$ の部分構造であるが，$\theta_2$ の真偽は異なる．\proofend
+\statement{命題}{（量化子を含まない式の保存）}$L$ 構造 $\mathcal N$（領域 $N$）が $L$ 構造 $\mathcal M$（領域 $M$） の部分構造ならば，任意の割当て $a:V\to N$ と量化子を含まない任意の $L$ 式 $A$ について，$\mathcal N,a\models A$ と $\mathcal M,a\models A$ は同値である．
+\proofhead 割当て $a:V\to N$ を任意に固定する．任意の $L$ 項 $t$ に対して $t^{\mathcal N}[a]=t^{\mathcal M}[a]$ が項の構造帰納法で従う．関数解釈は制限であり，計算途中の値も全て $N$ に属するためである．関係の解釈は $N^n$ への制限なので原子式の真偽が一致する．$\bot$ と含意の真偽は充足の再帰的な定義から一致する．しかし量化の範囲は一般に異なる．例えば領域 $\{0\}$ の等号のみの構造は領域 $\{0,1\}$ の部分構造であるが，$\theta_2$ の真偽は異なる．\proofend
 \statement{定理}{（Tarski--Vaughtの判定法）}$L$ 構造 $\mathcal N,\mathcal M$ の領域をそれぞれ $N,M$ とし，$\mathcal N$ は $\mathcal M$ の部分構造とする．$m\ge0$ と相異なる変数 $x,y_1,\ldots,y_m$ を取り，$\boldsymbol y=(y_1,\ldots,y_m)$ と書く．記法 $B(x,\boldsymbol y)$ は自由変数がこれらに含まれる $L$ 式を表す．$d\in M$ と $\boldsymbol b=(b_1,\ldots,b_m)\in M^m$ に対し，$\mathcal M\models B(d,\boldsymbol b)$ は $a(x)=d$，$a(y_i)=b_i$ とする割当て $a$ で $\mathcal M,a\models B$ となることをいう．残りの変数の値は一致補題で任意である．
 \par
 $\mathcal N\preceq\mathcal M$ であるための必要十分条件は，全てのこのような $m,x,\boldsymbol y,B$ と任意の $\boldsymbol b\in N^m$ について
@@ -37,32 +37,32 @@ $\mathcal N\preceq\mathcal M$ であるための必要十分条件は，全て�
  \text{ある }d\in N\text{ で }\mathcal M\models B(d,\boldsymbol b)
 \]
 が成立することである．左辺は $y_i$ に $b_i$ を割り当てて $\exists x B$ を満たすという意味で，$b_i$ を言語の定数として追加する必要はない．
-\proofhead まず初等部分構造と仮定し，条件の左辺を満たす $B,\boldsymbol b$ を任意に取る．左辺は $\mathcal N$ でも真である．その証人 $d\in N$ を取り初等性により $\mathcal M\models B(d,\boldsymbol b)$．
-逆に条件を仮定し，全ての $N$ への割当てで真偽が一致することを式についての構造帰納法で示す．原子式，$\bot$，含意の段階は前命題と同じである．全称式 $\forall x B$ が $\mathcal M$ で真なら任意の $d\in N$ で $B(d,\boldsymbol b)$ が $\mathcal M$ で真であり，帰納法の仮定により $\mathcal N$ でも真なので全称式は $\mathcal N$ で真となる．逆に $\mathcal M$ で偽なら $\mathcal M\models\exists x\neg B(x,\boldsymbol b)$ である．条件によりある $d\in N$ で $\mathcal M\models\neg B(d,\boldsymbol b)$．帰納法の仮定を $B$ に用いれば $\mathcal N$ でも $B(d,\boldsymbol b)$ は偽であるから全称式は偽となる．従って全ての場合に真偽が一致する．\proofend
-\statement{定理}{（下降Löwenheim--Skolemの定理：可算言語）}$L$ が可算言語，$\mathcal M$ が $L$ 構造，$A\subset M$ が高々可算とする．$A$ を含む高々可算の初等部分構造 $\mathcal N\preceq\mathcal M$ が存在する．
-\proofhead 構造の台集合 $M$ は空でないので，元 $a_0\in M$ を一つ選び $A_0=A\cup\{a_0\}$ とする．これにより $A=\varnothing$ でも構成する部分構造の台は空にならない．$A_n$ を高々可算の集合として構成済みとする．定理15.8の表記で，$m\ge0$，変数列，式 $B(x,\boldsymbol y)$，組 $\boldsymbol b\in A_n^m$ を動かす．式と表示する変数列を合わせて $B$ と略記する．そのうち $\mathcal M\models\exists x B(x,\boldsymbol b)$ となるものに対して，証人 $d_{B,\boldsymbol b}\in M$ を一つ選ぶ．選択公理（集合と論理 第13回）を使用する．
+\proofhead まず初等部分構造と仮定し，条件の左辺を満たす $B,\boldsymbol b$ を任意に取る．左辺は $\mathcal N$ でも真である．その証人 $d\in N$ を一つ選び，初等部分構造の定義を再び用いて $\mathcal M\models B(d,\boldsymbol b)$．
+逆に条件を仮定し，全ての $N$ への割当てで真偽が一致することを式についての構造帰納法で示す．原子式，$\bot$，含意の段階は前命題と同じである．全称式 $\forall x B$ の場合，任意の割当て $a:V\to N$ を固定する．$\operatorname{FV}(B)\setminus\{x\}$ の元を重複なく $y_1,\ldots,y_m$ と並べ，$\boldsymbol b=(a(y_1),\ldots,a(y_m))$ とする．$m=0$ なら空の組である．この割当てで全称式が $\mathcal M$ で真なら任意の $d\in N$ で $B(d,\boldsymbol b)$ が $\mathcal M$ で真であり，帰納法の仮定により $\mathcal N$ でも真なので全称式は $\mathcal N$ で真となる．逆に $\mathcal M$ で偽なら $\mathcal M\models\exists x\neg B(x,\boldsymbol b)$ である．条件によりある $d\in N$ で $\mathcal M\models\neg B(d,\boldsymbol b)$．帰納法の仮定を $B$ に用いれば $\mathcal N$ でも $B(d,\boldsymbol b)$ は偽であるから全称式は偽となる．従って全ての場合に真偽が一致する．\proofend
+\statement{定理}{（下降Löwenheim--Skolemの定理：可算言語）}$L$ が可算言語，$\mathcal M$ が領域 $M$ の $L$ 構造，$A\subset M$ が高々可算とする．$A$ を含む高々可算の初等部分構造 $\mathcal N\preceq\mathcal M$ が存在する．
+\proofhead $\mathcal M$ と集合 $A$ を固定する．領域 $M$ は空でないので，元 $a_0\in M$ を一つ選び $A_0=A\cup\{a_0\}$ とする．これにより $A=\varnothing$ でも構成する部分構造の領域は空にならない．$A_n$ を高々可算の集合として構成済みとする．定理15.8の表記で，$m\ge0$，変数列，式 $B(x,\boldsymbol y)$，組 $\boldsymbol b\in A_n^m$ を動かす．式と表示する変数列を合わせて $B$ と略記する．そのうち $\mathcal M\models\exists x B(x,\boldsymbol b)$ となるものに対して，証人 $d_{n,B,\boldsymbol b}\in M$ を一つ選ぶ．この選択には集合と論理 公理13.2を用いる．添字 $n$ は，どの段階で選んだ証人かを表す．
 \[
- A_{n+1}=A_n\cup\{d_{B,\boldsymbol b}:
+ A_{n+1}=A_n\cup\{d_{n,B,\boldsymbol b}:\boldsymbol b\in A_n^m,
                  \mathcal M\models\exists x B(x,\boldsymbol b)\}.
 \]
 式の全体は可算であり，変数の有限列全体も各有限直積 $A_n^m$ も高々可算である．よって $A_{n+1}$ は高々可算である（命題6.8，集合と論理 定理12.3，系13.4）．
-$N=\bigcup_{n\ge0}A_n$ とおけば $N$ は非空かつ高々可算．各定数 $c$ に対し式 $\exists x(x=c)$ の証人が $A_1$ に入るので $c^{\mathcal M}\in N$．任意の $m\ge1$，$m$ 項関数記号 $f$ と $\boldsymbol b\in N^m$ について，各 $b_i$ が同じ $A_n$ に入る $n$ を選ぶ．式 $\exists x(x=f(\boldsymbol b))$ の証人が $A_{n+1}$ に入るので $f^{\mathcal M}(\boldsymbol b)\in N$ である．よって $N$ は部分構造を定める．
-最後に $\boldsymbol b\in N^m$ と $\mathcal M\models\exists x B(x,\boldsymbol b)$ を考える．有限個の元 $b_i$ は共通の $A_n$ に属するため，構成によって $A_{n+1}\subset N$ に証人が存在する．Tarski--Vaughtの判定法から $\mathcal N\preceq\mathcal M$ を得る．\proofend
-\statement{例題}{（実数の可算な初等部分構造）}実数全体を領域とし，通常の順序 $<$，加法 $+$，乗法 $\cdot$，符号反転 $-$，定数 $0,1$ を備えた構造 $\mathcal R$ を考える．
-\solutionhead 下降Löwenheim--Skolemの定理から高々可算の初等部分構造が存在する．任意の正整数 $n$ について $\mathcal R\models\theta_n$ なのでその部分構造は可算無限である．この部分構造は上の言語の全ての文について $\mathcal R$ と真偽が一致するが，$\mathcal R$ と同型にはならない．実際，0と1の無限列を小数点以下に順に並べた十進小数は，異なる列に異なる実数を与える（初めて異なる桁が第 $j$ 位なら，その桁の差は $10^{-j}$ であり，後続の桁による差は高々 $10^{-j}/9$ である）．従って実数は非可算である（集合と論理 系12.7）．
+$N=\bigcup_{n\ge0}A_n$ とおけば $N$ は非空かつ高々可算．各定数 $c$ に対し式 $\exists x(x=c)$ の証人が $A_1$ に入るので $c^{\mathcal M}\in N$．任意の $m\ge1$，$m$ 項関数記号 $f$ と $\boldsymbol b\in N^m$ について，各 $1\le i\le m$ で $b_i\in A_{n_i}$ となる非負整数 $n_i$ を取り，$n=\max_i n_i$ とする．列は包含について増加するので $\boldsymbol b\in A_n^m$ である．式 $\exists x(x=f(\boldsymbol b))$ の証人が $A_{n+1}$ に入るので $f^{\mathcal M}(\boldsymbol b)\in N$ である．よって $N$ は部分構造を定める．
+最後に $\boldsymbol b\in N^m$ と $\mathcal M\models\exists x B(x,\boldsymbol b)$ を考える．同じ選び方で $\boldsymbol b\in A_n^m$ となる $n$ が取れる（$m=0$ なら $n=0$）．従って構成によって $A_{n+1}\subset N$ に証人が存在する．Tarski--Vaughtの判定法から $\mathcal N\preceq\mathcal M$ を得る．\proofend
+\statement{例題}{（実数の可算な初等部分構造）}実数全体を領域とし，通常の順序 $<$，加法 $+$，乗法 $\cdot$，符号反転 $-$，定数 $0,1$ を備えた構造 $\mathcal R$ を考える．$\mathcal R$ と初等同値で同型でない可算無限の構造を与えよ．
+\solutionhead この言語は有限である．定理15.9に $A=\varnothing$ を用い，高々可算の初等部分構造 $\mathcal S\preceq\mathcal R$ を一つ取る．任意の正整数 $n$ について $\mathcal R\models\theta_n$ なのでその部分構造は可算無限である．この部分構造は上の言語の全ての文について $\mathcal R$ と真偽が一致するが，$\mathcal R$ と同型にはならない．実際，0と1の無限列を小数点以下に順に並べた十進小数は，異なる列に異なる実数を与える（初めて異なる桁が第 $j$ 位なら，その桁の差は $10^{-j}$ であり，後続の桁による差は高々 $10^{-j}/9$ である）．従って実数は非可算である（集合と論理 系12.7）．
 \par
 では「上に有界な空でない部分集合は必ず上限を持つ」という実数の上限性質はどうか．この表現では個々の実数に加えて部分集合全体にも量化している．上の言語で個体変数が走るのは実数であり，この部分集合への量化をそのまま一階の量化子で書くことはできない．\proofend
-\statement{命題}{（連結性の一階公理化の限界）}単純無向グラフ（例題6.7）で，各 $i=1,\ldots,k$ で $v_{i-1}$ と $v_i$ が隣接する頂点列 $v_0,\ldots,v_k$ を長さ $k$ の歩道という．頂点の重複を許す．任意の二頂点を結ぶ有限の歩道があるときグラフを\textbf{連結}という．グラフの言語 $L=\{E\}$ で，連結な単純無向グラフ全体をちょうどモデルとする一階理論は存在しない．
-\proofhead 仮にそのような理論 $T$ が存在するとする．新定数 $a,b$ を加え，$\psi_n(a,b)$ を $a$ から $b$ に長さ $n$ 以下の歩道が存在することを表す式とする．具体的に長さ0は $a=b$，長さ $k\ge1$ は
+\statement{命題}{（連結性の一階公理化の限界）}非負整数 $k$ を取る．単純無向グラフ（例題6.7）において，各 $i=1,\ldots,k$ で $v_{i-1}$ と $v_i$ が隣接する頂点列 $v_0,\ldots,v_k$ を長さ $k$ の歩道という．頂点の重複を許す．任意の二頂点を結ぶ有限の歩道があるときグラフを\textbf{連結}という．グラフの言語 $L=\{E\}$ で，連結な単純無向グラフ全体をちょうどモデルとする一階理論は存在しない．
+\proofhead 仮にそのような理論 $T$ が存在するとする．相異なる新定数 $a,b$ を加え，各非負整数 $n$ に対し $\psi_n(a,b)$ を $a$ から $b$ に長さ $n$ 以下の歩道が存在することを表す式とする．具体的に長さ0は $a=b$，長さ1は $E(a,b)$，長さ $k\ge2$ は相異なる変数 $x_1,\ldots,x_{k-1}$ を用いて
 \[
  \exists x_1\cdots\exists x_{k-1}
- (E(a,x_1)\land\cdots\land E(x_{k-1},b))
+ \bigwedge_{i=1}^{k} E(t_{i-1},t_i)
 \]
-で表す（$k=1$ は $E(a,b)$）．これらを $0\le k\le n$ について選言すれば $\psi_n$ となる．
-理論 $T'=T\cup\{\neg\psi_n(a,b):n\ge0\}$ を考える．任意の有限部分集合を取り，そこに現れる追加文の全ての添字 $n$ より大きい正整数 $m$ を選ぶ．頂点を $0,1,\ldots,m$，隣接を差の絶対値が1となる関係とし，$a,b$ を順に $0,m$ と解釈する．このグラフは連結で，その両端を結ぶには少なくとも $m$ 歩を要するので，選んだ有限部分集合を満たす．従ってコンパクト性により $T'$ はモデルを持つ．その還元は $T$ のモデルなので連結なはずだが，$a,b$ の間にはいかなる有限長の歩道も存在しない．矛盾である．\proofend
-\statement{問}{}有限の単一文ではなく理論全体を許しても，領域が有限であるという条件を表せない理由を説明せよ．
+で表す．ここで $t_0=a,t_k=b$，$1\le i<k$ では $t_i=x_i$ とする．これらを $0\le k\le n$ について選言すれば $\psi_n$ となる．
+理論 $T'=T\cup\{\neg\psi_n(a,b):n\ge0\}$ を考える．任意の有限部分集合 $\Delta\subset T'$ を取り，そこに現れる追加文の全ての添字 $n$ より大きい正整数 $m$ を選ぶ．頂点を $0,1,\ldots,m$，隣接を差の絶対値が1となる関係とし，$a,b$ を順に $0,m$ と解釈する．このグラフは連結で，一歩で頂点の番号は高々1しか増えないため，その両端を結ぶには少なくとも $m$ 歩を要する．従って選んだ有限部分集合を満たす．従ってコンパクト性により $T'$ はモデルを持つ．その還元は $T$ のモデルなので連結なはずだが，$a,b$ の間にはいかなる有限長の歩道も存在しない．矛盾である．\proofend
+\statement{問}{}任意の一階言語 $L$ について，無限個の文からなる理論を許しても，有限領域を持つ全ての $L$ 構造だけを公理化できない理由を説明せよ．
 \statement{問}{}非負整数 $n$ を固定する．有限単純無向グラフの直径が $n$ 以下であること，すなわち任意の二頂点が長さ $n$ 以下の歩道で結ばれることを，一階文で表せ．
-\statement{問}{}無限モデルを持つ可算言語の完全理論について，互いに同型でない二つのモデルが存在することを示せ．
+\statement{問}{}可算言語 $L$ の完全理論 $T$ が無限モデルを持つとする．$T$ に互いに同型でない二つのモデルが存在することを示せ．
 
 \subsection*{補足：初等図式と上方への拡大}
 \statement{定義}{（初等埋め込みと初等図式）}領域がそれぞれ $M,N$ である $L$ 構造 $\mathcal M,\mathcal N$ に対し，写像 $h:M\to N$ が初等埋め込みであるとは，任意の $L$ 式 $B$ と割当て $a:V\to M$ について
@@ -71,8 +71,8 @@ $N=\bigcup_{n\ge0}A_n$ とおけば $N$ は非空かつ高々可算．各定数 
 \]
 となることをいう．この条件から $h$ の単射性，関数・関係・定数の保存が従う．
 各 $b\in M$ に相異なる新定数 $c_b$ を割り当てた拡大言語を $L(M)$ と書く．$\mathcal M$ において各 $c_b$ を $b$ と解釈した拡大構造を $\mathcal M^+$ とする．$\operatorname{Diag}_{\rm el}(\mathcal M)=\operatorname{Th}_{L(M)}(\mathcal M^+)$ を $\mathcal M$ の初等図式と呼ぶ．
-\statement{命題}{（初等埋め込みの基本性質）}$L$ 構造 $\mathcal M$ から $\mathcal N$ への初等埋め込み $h:M\to N$ は，その像を領域とする $\mathcal N$ の初等部分構造への同型である．
-\proofhead $a,b\in M$ が異なれば $\neg(x=y)$ の充足の保存から $h(a)\ne h(b)$．任意の $n\ge1$，$n$ 項関数記号 $f$，組 $\boldsymbol a\in M^n$ について $b=f^{\mathcal M}(\boldsymbol a)$ とすると，原子式 $f(\boldsymbol x)=y$ の保存により $h(b)=f^{\mathcal N}(h(\boldsymbol a))$ となる．定数の場合も同様である．関係原子式の真偽は保存・反映されるので，像は部分構造をなし $h$ はその像への同型となる．第9回の同型による真理保存と初等埋め込みの定義を組み合わせれば，像と $\mathcal N$ の間で全ての論理式の充足が一致することが分かる．\proofend
+\statement{命題}{（初等埋め込みの基本性質）}$L$ 構造 $\mathcal M$（領域 $M$）から $L$ 構造 $\mathcal N$（領域 $N$）への初等埋め込み $h:M\to N$ は，その像を領域とする $\mathcal N$ の初等部分構造への同型である．
+\proofhead 相異なる変数 $x,y$ を取る．異なる元 $a,b\in M$ をそれぞれ $x,y$ に割り当てると $\neg(x=y)$ の充足の保存から $h(a)\ne h(b)$．任意の $n\ge1$，$n$ 項関数記号 $f$，組 $\boldsymbol a\in M^n$ について $b=f^{\mathcal M}(\boldsymbol a)$ と置く．相異なる変数 $x_1,\ldots,x_n,y$ に順に $\boldsymbol a$ の各成分と $b$ を割り当てる．原子式 $f(x_1,\ldots,x_n)=y$ の保存により $h(b)=f^{\mathcal N}(h(\boldsymbol a))$ となる．定数の場合も同様である．関係原子式の真偽は保存・反映されるので，像は部分構造をなし $h$ はその像への同型となる．第9回の同型による真理保存と初等埋め込みの定義を組み合わせれば，像と $\mathcal N$ の間で全ての論理式の充足が一致することが分かる．\proofend
 \statement{定理}{（初等図式のモデル）}$L$ 構造 $\mathcal M$（領域 $M$）と $L(M)$ 構造 $\mathcal N^+$（領域 $N$）を取る．$\mathcal N^+$ が $\operatorname{Diag}_{\rm el}(\mathcal M)$ を満たすなら，
 \[
  h:M\to N,\qquad b\mapsto c_b^{\mathcal N^+}
@@ -83,18 +83,18 @@ $N=\bigcup_{n\ge0}A_n$ とおけば $N$ は非空かつ高々可算．各定数 
  B_0=B[c_{b_1}/x_1,\ldots,c_{b_n}/x_n]
 \]
 は $L(M)$ の文である．第8回の代入補題を繰り返すと $\mathcal M,a\models B$ と $\mathcal M^+\models B_0$ が同値になる．$\mathcal M^+\models B_0$ なら $B_0\in\operatorname{Diag}_{\rm el}(\mathcal M)$ なので $\mathcal N^+\models B_0$．逆に $\mathcal M^+\not\models B_0$ なら $\neg B_0$ が初等図式に属すため $\mathcal N^+\not\models B_0$．従って両構造で $B_0$ の真偽が一致する．再び代入補題を $\mathcal N^+$ に適用すれば $\mathcal N^+\models B_0$ と $\mathcal N^+|_L,h\circ a\models B$ が同値である．これで初等埋め込みの定義を満たす．\proofend
-\statement{定理}{（上方Löwenheim--Skolemの定理：下界）}無限の $L$ 構造 $\mathcal M$ と任意の集合 $I$ に対し，$\mathcal M$ の初等拡大 $\mathcal N$ であって，その領域 $N$ に対して単射 $I\to N\setminus M$ が存在するものが存在する．
+\statement{定理}{（上方Löwenheim--Skolemの定理：下界）}無限の $L$ 構造 $\mathcal M$（領域 $M$）と任意の集合 $I$ に対し，$\mathcal M$ の初等拡大 $\mathcal N$ であって，その領域 $N$ に対して単射 $I\to N\setminus M$ が存在するものが存在する．
 \proofhead $L(M)$ にさらに相異なる新定数 $d_i$ ($i\in I$) を加え，
 \begin{align*}
  T'=\operatorname{Diag}_{\rm el}(\mathcal M)
  &\cup\{\neg(d_i=d_j):i,j\in I,\ i\ne j\}\\
  &\cup\{\neg(d_i=c_b):i\in I,\ b\in M\}
 \end{align*}
-を考える．有限部分集合に現れる $d_i$ は有限個であり，避けるべき $c_b$ も有限個である．$M$ が無限なので，元の $\mathcal M^+$ の拡大においてその $d_i$ を互いに異なり，指定された有限個の $b$ とも異なる元として解釈できる．残りの新定数 $d_i$ は任意の元に解釈し，$c_b$ の値は全て $b$ のままとする．従って有限充足可能であり，コンパクト性によって $T'$ のモデル $\mathcal K$ が存在する．
+を考える．任意の有限部分集合 $\Delta\subset T'$ を固定する．$\Delta$ に現れる $d_i$ は有限個であり，避けるべき $c_b$ も有限個である．$M$ が無限なので，元の $\mathcal M^+$ の拡大においてその $d_i$ を互いに異なり，指定された有限個の $b$ とも異なる元として解釈できる．残りの新定数 $d_i$ は任意の元に解釈し，$c_b$ の値は全て $b$ のままとする．従って有限充足可能であり，コンパクト性によって $T'$ のモデル $\mathcal K$ が存在する．
 $\mathcal K$ の領域を $K$ とする．$\mathcal K|_{L(M)}$ に定理15.17を用いると，$h:M\to K$，$h(b)=c_b^{\mathcal K}$ は $\mathcal M$ から $\mathcal K|_L$ への初等埋め込みである．$i\mapsto d_i^{\mathcal K}$ は単射で，その像は $h(M)$ と交わらない．$K\setminus h(M)$ の元に $M$ の元と重ならない別の名前を付け，その集合を $D$ とする．$N=M\cup D$ とし，$h(b)$ を $b$ に，残りの元を各々の新しい名前に送る全単射を $g:K\to N$ とする．定義9.6の等式・同値式を使い，$g$ が同型になるように $N$ 上の各関数と関係を定めて $\mathcal N$ を得る．$g\circ h$ は包含写像であり，定理9.7から初等埋め込みなので $\mathcal M\preceq\mathcal N$ である．求める単射は $i\mapsto g(d_i^{\mathcal K})$ である．\proofend
-\statement{例題}{（初等拡大と濃度の非一意性）}可算無限構造 $\mathcal M$ が与えられたとする．
+\statement{例題}{（初等拡大と濃度の非一意性）}可算無限構造 $\mathcal M$ が与えられたとする．これと初等同値な非可算の初等拡大を構成せよ．
 \solutionhead 非可算集合 $I$ に上方への拡大を適用すると，$\mathcal M$ と初等同値だが非可算の構造を得る．初等同値は全ての文の真偽の一致であるにもかかわらず，濃度さえ一般には決定しない．初等図式は文の真偽だけでなく，指定された元を含む全ての論理式の真偽を保存する点で完全理論より強い要求である．\proofend
-\statement{問}{}初等埋め込みの合成が初等埋め込みであることを示せ．
+\statement{問}{}三つの $L$ 構造 $\mathcal M,\mathcal N,\mathcal K$ と初等埋め込み $h:M\to N$，$g:N\to K$ に対し，合成 $g\circ h:M\to K$ が初等埋め込みであることを示せ．ただし $M,N,K$ はそれぞれの領域とする．
 \statement{問}{}初等部分構造 $\mathcal M\preceq\mathcal N$ において，$\mathcal M$ が有限ならば $\mathcal M=\mathcal N$ となることを示せ．
 
 以上で，形式言語の構文から始め，構造の意味論，形式的証明，健全性，Henkinによる完全性およびコンパクト性を得た．これらは公理的集合論，モデル理論，証明論の出発点となる．Gödelの不完全性定理は，本講義で扱った一階論理の完全性定理とは異なる問題であり，算術の形式化と計算可能性を必要とするため後続科目で扱う．
