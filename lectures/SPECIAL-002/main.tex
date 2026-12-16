@@ -105,26 +105,26 @@
 第2回の測度論は全経路に共通する．番号を押すと本文の証明に移る．
 \begin{center}
 \begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,
- box/.style={draw=ink!60,fill=mist,align=center,inner sep=4pt,text width=34mm,font=\small},
- out/.style={draw=sea,fill=sea!12,align=center,inner sep=5pt,text width=38mm,font=\small},
- alt/.style={draw=rust,fill=sand,align=center,inner sep=4pt,text width=34mm,font=\small},
- arr/.style={->,semithick,ink}]
-\node[box] (base) at (0,0) {区間の長さと切断\\アフィン変換 \ref{affine}};
-\node[box] (ana) at (-4.92,-2.04) {座標分解 \ref{factor}・比較 \ref{compare}\\平均 \ref{averaging}・Fatou \ref{fatou}\\密度 \ref{rn}};
-\node[box] (area) at (0,-2.04) {直径被覆 \ref{normal}\\面積公式 \ref{area}};
-\node[box] (box) at (4.92,-2.04) {直方体の境界式 \ref{boxdiv}\\次元帰納 \ref{induction}\\変形 \ref{homotopy}};
-\node[out] (goal) at (0,-4.38) {等次元の変数変換\\集合 \eqref{volgoal} と積分 \eqref{cov}};
-\node[alt] (riem) at (-4.92,-5.96) {既知の Jordan 体積\\からの移行 \ref{jordan}};
-\node[out] (co) at (4.92,-5.96) {水準集合での積分\\余面積公式 \ref{coarea}};
-\draw[arr] (base)--(area);
-\draw[arr] (base.west)-|(ana.north);
-\draw[arr] (base.east)-|(box.north);
-\draw[arr] (ana.south)|-(goal.west);
-\draw[arr] (area)--node[right,font=\footnotesize] {等次元 \ref{areacv}} (goal);
-\draw[arr] (box.south)|-(goal.east);
+ proofroute/.style={draw=ink!60,fill=mist,align=center,inner sep=4pt,text width=34mm,font=\small},
+ proofresult/.style={draw=sea,fill=sea!12,align=center,inner sep=5pt,text width=38mm,font=\small},
+ proofgiven/.style={draw=rust,fill=sand,align=center,inner sep=4pt,text width=34mm,font=\small},
+ proofarrow/.style={->,semithick,ink}]
+\node[proofroute] (base) at (0,0) {区間の長さと切断\\アフィン変換 \ref{affine}};
+\node[proofroute] (ana) at (-4.92,-2.04) {座標分解 \ref{factor}・比較 \ref{compare}\\平均 \ref{averaging}・Fatou \ref{fatou}\\密度 \ref{rn}};
+\node[proofroute] (area) at (0,-2.04) {直径被覆 \ref{normal}\\面積公式 \ref{area}};
+\node[proofroute] (box) at (4.92,-2.04) {直方体の境界式 \ref{boxdiv}\\次元帰納 \ref{induction}\\変形 \ref{homotopy}};
+\node[proofresult] (goal) at (0,-4.38) {等次元の変数変換\\集合 \eqref{volgoal} と積分 \eqref{cov}};
+\node[proofgiven] (riem) at (-4.92,-5.96) {既知の Jordan 体積\\からの移行 \ref{jordan}};
+\node[proofresult] (co) at (4.92,-5.96) {水準集合での積分\\余面積公式 \ref{coarea}};
+\draw[proofarrow] (base)--(area);
+\draw[proofarrow] (base.west)-|(ana.north);
+\draw[proofarrow] (base.east)-|(box.north);
+\draw[proofarrow] (ana.south)|-(goal.west);
+\draw[proofarrow] (area)--node[right,font=\footnotesize] {等次元 \ref{areacv}} (goal);
+\draw[proofarrow] (box.south)|-(goal.east);
 \draw[->,rust,densely dashed] (riem.east)-|([xshift=-9mm]goal.south);
-\draw[arr] ([xshift=9mm]goal.south)|-(co.west);
-\draw[arr,preaction={draw=white,line width=3pt,-}] (area.south east)--(2.56,-3.19)--(2.56,-5.22)--(4.92,-5.22)--(co.north);
+\draw[proofarrow] ([xshift=9mm]goal.south)|-(co.west);
+\draw[proofarrow,preaction={draw=white,line width=3pt,-}] (area.south east)--(2.56,-3.19)--(2.56,-5.22)--(4.92,-5.22)--(co.north);
 \end{tikzpicture}
 \end{center}
 \noindent\smallskip 破線は既習の体積公式を別に仮定する経路である．右下の余面積公式には，等次元の変数変換と
