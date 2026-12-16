@@ -1,0 +1,36 @@
+{
+  "diagnostic": "development",
+  "course_id": "SPECIAL-002",
+  "run_id": 49917076156,
+  "job_id": 153845533083,
+  "commit": "4461b63be8b0ee22d733aca359f4b8b4d0bb7ecf",
+  "source": "verification/drafts/SPECIAL-002-development.lean",
+  "blob": "f192f2514380d5e1a1ccf54d088388bda9abbabe",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "audit": [
+    "'Tokuron.ChangeVariables.completed_image' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Tokuron.ChangeVariables.volume_identity' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Tokuron.ChangeVariables.positive_integral' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Tokuron.ChangeVariables.integrability_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Tokuron.ChangeVariables.integral_identity' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Tokuron.ChangeVariables.linear_volume' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Tokuron.ChangeVariables.tonelli_swap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Tokuron.ChangeVariables.fatou_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Tokuron.ChangeVariables.geometric_bound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "conclusion": "success",
+  "scope": "主張の確認と個別の道具。原稿全項目の同一内容・同一証明を保証しない。",
+  "revisions": [
+    {
+      "run": 49913154456,
+      "conclusion": "failure",
+      "note": "integrability 未解決。局所変数を各宣言で明示し直した。"
+    },
+    {
+      "run": 49914082036,
+      "conclusion": "success",
+      "note": "CompleteSpace の余分な仮定を指摘され、後続版で除去。"
+    }
+  ]
+}
