@@ -82,3 +82,83 @@ end Tokuron.LOG
 #check FirstOrder.Language.elementaryDiagram
 #check FirstOrder.Language.ElementaryEmbedding.ofModelsElementaryDiagram
 #check FirstOrder.Language.Embedding.isElementary_of_exists
+
+-- LOG-T-1.3. Form is the syntax tree. A property is external to that syntax.
+-- The correspondence of trees with parsed strings is a separate question (1.2).
+namespace Tokuron.LOG
+
+theorem form_induction (P : Form → Prop)
+    (atom : ∀ i : Nat, P (.atom i)) (bot : P .bot)
+    (imp : ∀ A B : Form, P A → P B → P (.imp A B)) (C : Form) : P C := by
+  induction C with
+  | atom i => exact atom i
+  | bot => exact bot
+  | imp A B hA hB => exact imp A B hA hB
+
+theorem form_closed (U : Set Form)
+    (atom : ∀ i : Nat, Form.atom i ∈ U) (bot : Form.bot ∈ U)
+    (imp : ∀ A B : Form, A ∈ U → B ∈ U → Form.imp A B ∈ U) :
+    U = Set.univ := by
+  apply Set.ext
+  intro C
+  exact ⟨fun _ => Set.mem_univ C,
+    fun _ => form_induction (fun A => A ∈ U) atom bot imp C⟩
+
+-- LOG-P-1.4. Apply 1.3 with the property "g and the recursive map agree at A".
+def formFold {S : Type*} (a : Nat → S) (b : S) (m : S → S → S) : Form → S
+  | .atom i => a i
+  | .bot => b
+  | .imp A B => m (formFold a b m A) (formFold a b m B)
+
+theorem form_recursion {S : Type*} (a : Nat → S) (b : S) (m : S → S → S) :
+    ∃! f : Form → S, (∀ i, f (.atom i) = a i) ∧ f .bot = b ∧
+      (∀ A B, f (.imp A B) = m (f A) (f B)) := by
+  refine ⟨formFold a b m, ⟨fun _ => rfl, rfl, fun _ _ => rfl⟩, ?_⟩
+  rintro g ⟨ha, hb, hm⟩
+  funext C
+  refine form_induction (fun A => g A = formFold a b m A) ha hb ?_ C
+  intro A B hA hB
+  exact (hm A B).trans (congrArg₂ m hA hB)
+
+-- LOG-P-6.4 (induction part). In arity zero the premise on children is vacuous.
+theorem term_closed {L : Language} {α : Type*} (U : Set (L.Term α))
+    (var_mem : ∀ x : α, Language.Term.var x ∈ U)
+    (func_mem : ∀ (n : Nat) (f : L.Functions n) (ts : Fin n → L.Term α),
+      (∀ i, ts i ∈ U) → Language.Term.func f ts ∈ U) :
+    ∀ t : L.Term α, t ∈ U := by
+  intro t
+  induction t with
+  | var x => exact var_mem x
+  | func f ts ih => exact func_mem _ f ts ih
+
+#print axioms form_induction
+#print axioms form_closed
+#print axioms formFold
+#print axioms form_recursion
+#print axioms term_closed
+end Tokuron.LOG
+
+-- LOG-P-6.6. Analogue for Mathlib's indexed bound variables (not an encoding theorem).
+namespace Tokuron.LOG
+open FirstOrder.Language
+theorem bounded_closed {L : Language} {α : Type*}
+    (U : ∀ n, Set (L.BoundedFormula α n))
+    (hb : ∀ n, BoundedFormula.falsum ∈ U n)
+    (he : ∀ n (s t : L.Term (α ⊕ Fin n)), BoundedFormula.equal s t ∈ U n)
+    (hr : ∀ n k (R : L.Relations k) (ts : Fin k → L.Term (α ⊕ Fin n)),
+      BoundedFormula.rel R ts ∈ U n)
+    (hi : ∀ n (A B : L.BoundedFormula α n), A ∈ U n → B ∈ U n →
+      BoundedFormula.imp A B ∈ U n)
+    (ha : ∀ n (B : L.BoundedFormula α (n+1)), B ∈ U (n+1) →
+      BoundedFormula.all B ∈ U n) :
+    ∀ n (A : L.BoundedFormula α n), A ∈ U n := by
+  intro n A
+  induction A with
+  | falsum => exact hb _
+  | equal s t => exact he _ s t
+  | rel R ts => exact hr _ _ R ts
+  | imp A B hA hB => exact hi _ A B hA hB
+  | all B hB => exact ha _ B hB
+
+#print axioms bounded_closed
+end Tokuron.LOG
