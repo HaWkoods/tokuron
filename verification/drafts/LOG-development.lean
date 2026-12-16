@@ -244,7 +244,7 @@ theorem Derives.add (d : Derives Γ A) (B : Form) : Derives (insert B Γ) A :=
 theorem discharge_support {D : Set Form} (fin : D.Finite) (inc : D ⊆ insert A Γ)
     (d : Derives D B) :
     ∃ F : Set Form, F.Finite ∧ F ⊆ Γ ∧ Derives (insert A F) B := by
-  refine ⟨D \ {A}, fin.subset Set.diff_subset, ?_, d.weaken ?_⟩
+  refine ⟨D \ {A}, fin.subset Set.sdiff_subset, ?_, d.weaken ?_⟩
   · rintro C ⟨hc,hne⟩
     rcases inc hc with eq | h
     · exact (hne eq).elim
@@ -431,4 +431,150 @@ theorem finite_entailment (h : Entails Γ A) :
 #print axioms completeness
 #print axioms compactness
 #print axioms finite_entailment
+end Tokuron.LOG
+
+namespace Tokuron.LOG
+
+-- LOG-D-4.2 through LOG-C-4.5. A total valuation restricts to a row on W.
+-- Only the literals indexed by W are present in the context.
+def literal (v : Nat → Bool) (i : Nat) : Form :=
+  if v i = true then .atom i else neg (.atom i)
+
+def row (v : Nat → Bool) (W : Finset Nat) : Set Form :=
+  {A | ∃ i ∈ W, literal v i = A}
+
+theorem valuation_derivation (v : Nat → Bool) (A : Form) (Γ : Set Form)
+    (inc : ∀ i ∈ atoms A, literal v i ∈ Γ) :
+    (Holds v A → Derives Γ A) ∧ (¬ Holds v A → Derives Γ (neg A)) := by
+  induction A with
+  | atom i =>
+    have h := inc i (by simp [atoms])
+    constructor
+    · intro hv
+      exact .hyp (by simpa [literal, show v i = true from hv] using h)
+    · intro hv
+      exact .hyp (by simpa [literal, show ¬ v i = true from hv] using h)
+  | bot => exact ⟨fun h => by cases h, fun _ => .impI (.hyp (Set.mem_insert _ _))⟩
+  | imp A B ih ik =>
+    obtain ⟨a,na⟩ := ih (fun i hi => inc i (by simp [atoms,hi]))
+    obtain ⟨b,nb⟩ := ik (fun i hi => inc i (by simp [atoms,hi]))
+    rw [holds_imp]
+    constructor
+    · intro h
+      apply Derives.impI
+      by_cases ha : Holds v A
+      · exact (b (h ha)).add A
+      · exact .botE (.impE ((na ha).add A) (.hyp (Set.mem_insert _ _)))
+    · intro hn
+      have ha : Holds v A := by
+        by_contra ht
+        exact hn (fun h => (ht h).elim)
+      have hb : ¬ Holds v B := fun h => hn (fun _ => h)
+      exact .impI (.impE ((nb hb).add (.imp A B))
+        (.impE (.hyp (Set.mem_insert _ _)) ((a ha).add (.imp A B))))
+
+theorem literal_row (v : Nat → Bool) (W : Finset Nat) (A : Form) (sub : atoms A ⊆ W) :
+    (Holds v A → Derives (row v W) A) ∧ (¬ Holds v A → Derives (row v W) (neg A)) :=
+  valuation_derivation v A _ (fun i hi => ⟨i,sub hi,rfl⟩)
+
+theorem remove_row (A : Form) (W : Finset Nat)
+    (h : ∀ v, Derives (row v W) A) : Derives ∅ A := by
+  induction W using Finset.induction_on with
+  | empty =>
+    exact (h (fun _ => false)).weaken (by simp [row])
+  | @insert i W _ ih =>
+    apply ih
+    intro v
+    have branch (b : Bool) :
+        Derives (insert (if b = true then Form.atom i else neg (.atom i)) (row v W)) A := by
+      let w : Nat → Bool := fun j => if j = i then b else v j
+      apply (h w).weaken
+      rintro _ ⟨j,hj,rfl⟩
+      by_cases eq : j = i
+      · subst j
+        exact Or.inl (by simp [literal,w])
+      · exact Or.inr ⟨j,(Finset.mem_insert.mp hj).resolve_left eq,by simp [literal,w,eq]⟩
+    exact by_cases_rule (A := .atom i) (branch true) (branch false)
+
+theorem tautology {A : Form} (h : Entails ∅ A) : Derives ∅ A := by
+  apply remove_row A (atoms A)
+  intro v
+  exact (literal_row v (atoms A) A (fun _ hi => hi)).1 (h v (by simp [Satisfies]))
+
+-- Independent finite proof: this does not invoke the maximal-set argument.
+theorem finite_completeness {Γ : Set Form} (fin : Γ.Finite) {A : Form} (h : Entails Γ A) :
+    Derives Γ A := by
+  induction Γ, fin using Set.Finite.induction_on generalizing A with
+  | empty => exact tautology h
+  | insert _ _ ih => exact deduction.mpr (ih (semantic_deduction.mp h))
+
+theorem finite_unsat {Γ : Set Form} (fin : Γ.Finite) :
+    ¬ Sat Γ ↔ Derives Γ .bot :=
+  ⟨fun h => finite_completeness fin (unsat_bot.mp h), fun h => unsat_bot.mpr h.sound⟩
+
+#print axioms literal
+#print axioms row
+#print axioms valuation_derivation
+#print axioms literal_row
+#print axioms remove_row
+#print axioms tautology
+#print axioms finite_completeness
+#print axioms finite_unsat
+
+-- LOG-P-6.4: recursion on terms, with functions of arity zero included.
+open FirstOrder.Language
+variable {L : Language} {α β γ S M : Type*}
+
+def termFold (a : α → S) (m : ∀ {n}, L.Functions n → (Fin n → S) → S) : L.Term α → S
+  | .var x => a x
+  | .func f ts => m f (fun i => termFold a m (ts i))
+
+theorem term_recursion (a : α → S) (m : ∀ {n}, L.Functions n → (Fin n → S) → S) :
+    ∃! g : L.Term α → S, (∀ x, g (.var x) = a x) ∧
+      (∀ {n} (f : L.Functions n) (ts : Fin n → L.Term α),
+        g (.func f ts) = m f (fun i => g (ts i))) := by
+  refine ⟨termFold a m, ⟨fun _ => rfl, fun _ _ _ => rfl⟩, ?_⟩
+  rintro g ⟨hvar,hfunc⟩
+  funext t
+  induction t with
+  | var x => exact hvar x
+  | func f ts ih => exact (hfunc f ts).trans (congrArg (m f) (funext ih))
+
+-- LOG-P-7.4. The second substitution acts on the images of the first.
+theorem compose_subst (t : L.Term α) (σ : α → L.Term β) (τ : β → L.Term γ) :
+    (t.subst σ).subst τ = t.subst (fun x => (σ x).subst τ) := by
+  induction t with
+  | var => rfl
+  | func f ts ih => exact congrArg (Term.func f) (funext ih)
+
+variable [L.Structure M]
+
+theorem term_coincidence [DecidableEq α] (t : L.Term α) (v w : α → M)
+    (h : ∀ x ∈ t.varFinset, v x = w x) : t.realize v = t.realize w := by
+  have hv := Term.realize_restrictVar (t := t) (f := id) (v := fun i => v i) v (fun _ => rfl)
+  have hw := Term.realize_restrictVar (t := t) (f := id) (v := fun i => v i) w
+    (fun i => h i i.property)
+  exact hv.symm.trans hw
+
+theorem formula_coincidence [DecidableEq α] {n : Nat} (φ : L.BoundedFormula α n)
+    (v w : α → M) (xs : Fin n → M) (h : ∀ x ∈ φ.freeVarFinset, v x = w x) :
+    φ.Realize v xs ↔ φ.Realize w xs := by
+  have hv := BoundedFormula.realize_restrictFreeVar (φ := φ) (f := id)
+    (v := fun i => v i) (xs := xs) v (fun _ => rfl)
+  have hw := BoundedFormula.realize_restrictFreeVar (φ := φ) (f := id)
+    (v := fun i => v i) (xs := xs) w (fun i => h i i.property)
+  exact hv.symm.trans hw
+
+-- Free indices and bound indices occupy different summands.
+theorem formula_substitution {n : Nat} (φ : L.BoundedFormula α n)
+    (σ : α → L.Term β) (v : β → M) (xs : Fin n → M) :
+    (φ.subst σ).Realize v xs ↔ φ.Realize (fun x => (σ x).realize v) xs :=
+  BoundedFormula.realize_subst
+
+#print axioms termFold
+#print axioms term_recursion
+#print axioms compose_subst
+#print axioms term_coincidence
+#print axioms formula_coincidence
+#print axioms formula_substitution
 end Tokuron.LOG
