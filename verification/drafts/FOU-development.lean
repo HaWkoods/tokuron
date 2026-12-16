@@ -60,15 +60,16 @@ theorem continuousUniqueness {f g : E → ℂ} (hf : Integrable f) (hg : Integra
 theorem bridge (f : 𝓢(E, ℂ)) : 𝓕 (f.toLp 2) = (𝓕 f).toLp 2 :=
   SchwartzMap.toLp_fourier_eq f
 
-theorem preservation (f g : Lp (α := E) ℂ 2) :
+theorem preservation (f g : Lp (α := E) ℂ 2 volume) :
     ⟪𝓕 f, 𝓕 g⟫ = ⟪f, g⟫ := Lp.inner_fourier_eq f g
 
-theorem errorIdentity (f g : Lp (α := E) ℂ 2) :
+theorem errorIdentity (f g : Lp (α := E) ℂ 2 volume) :
     ‖𝓕 f - 𝓕 g‖ = ‖f - g‖ := by
-  simpa only [dist_eq_norm] using (Lp.fourierTransformₗᵢ E ℂ).isometry.dist_eq f g
+  rw [← dist_eq_norm, ← dist_eq_norm]
+  exact (Lp.fourierTransformₗᵢ E ℂ).isometry.dist_eq f g
 
-theorem ontoL2 (g : Lp (α := E) ℂ 2) :
-    ∃ f : Lp (α := E) ℂ 2, 𝓕 f = g :=
+theorem ontoL2 (g : Lp (α := E) ℂ 2 volume) :
+    ∃ f : Lp (α := E) ℂ 2 volume, 𝓕 f = g :=
   (Lp.fourierTransformₗᵢ E ℂ).surjective g
 
 theorem theta {a : ℝ} (ha : 0 < a) :
