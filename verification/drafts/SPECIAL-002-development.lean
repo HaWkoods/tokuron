@@ -12,33 +12,43 @@ noncomputable section
 namespace Tokuron.ChangeVariables
 variable {n : ℕ}
 local notation "X" => (Fin n → ℝ)
-variable {U : Set X} {T : X → X} {D : X → (X →L[ℝ] X)}
 
-theorem completed_image (hU : NullMeasurableSet U volume)
-    (hd : ∀ x ∈ U, HasFDerivWithinAt T (D x) U x) (hi : InjOn T U) :
+
+theorem completed_image {U : Set (Fin n → ℝ)} {T : (Fin n → ℝ) → (Fin n → ℝ)}
+    {D : (Fin n → ℝ) → ((Fin n → ℝ) →L[ℝ] (Fin n → ℝ))}
+    (hU : NullMeasurableSet U volume)
+    (hd : ∀ x ∈ U, HasFDerivWithinAt T (D x) U x) (hi : Set.InjOn T U) :
     NullMeasurableSet (T '' U) volume :=
-  nullMeasurable_image_of_fderivWithin volume hU hd hi
+  MeasureTheory.nullMeasurable_image_of_fderivWithin volume hU hd hi
 
-theorem volume_identity (hU : NullMeasurableSet U volume)
-    (hd : ∀ x ∈ U, HasFDerivWithinAt T (D x) U x) (hi : InjOn T U) :
+theorem volume_identity {U : Set (Fin n → ℝ)} {T : (Fin n → ℝ) → (Fin n → ℝ)}
+    {D : (Fin n → ℝ) → ((Fin n → ℝ) →L[ℝ] (Fin n → ℝ))}
+    (hU : NullMeasurableSet U volume)
+    (hd : ∀ x ∈ U, HasFDerivWithinAt T (D x) U x) (hi : Set.InjOn T U) :
     volume (T '' U) = ∫⁻ x in U, ENNReal.ofReal |(D x).det| :=
-  (lintegral_abs_det_fderiv_eq_addHaar_image₀ volume hU hd hi).symm
+  (MeasureTheory.lintegral_abs_det_fderiv_eq_addHaar_image₀ volume hU hd hi).symm
 
-theorem positive_integral (hU : MeasurableSet U)
-    (hd : ∀ x ∈ U, HasFDerivWithinAt T (D x) U x) (hi : InjOn T U) (g : X → ℝ≥0∞) :
+theorem positive_integral {U : Set (Fin n → ℝ)} {T : (Fin n → ℝ) → (Fin n → ℝ)}
+    {D : (Fin n → ℝ) → ((Fin n → ℝ) →L[ℝ] (Fin n → ℝ))}
+    (hU : MeasurableSet U)
+    (hd : ∀ x ∈ U, HasFDerivWithinAt T (D x) U x) (hi : Set.InjOn T U) (g : X → ℝ≥0∞) :
     ∫⁻ y in T '' U, g y = ∫⁻ x in U, ENNReal.ofReal |(D x).det| * g (T x) :=
-  lintegral_image_eq_lintegral_abs_det_fderiv_mul volume hU hd hi g
+  MeasureTheory.lintegral_image_eq_lintegral_abs_det_fderiv_mul volume hU hd hi g
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
-theorem integrability (hU : MeasurableSet U)
-    (hd : ∀ x ∈ U, HasFDerivWithinAt T (D x) U x) (hi : InjOn T U) (g : X → F) :
+theorem integrability_iff {U : Set (Fin n → ℝ)} {T : (Fin n → ℝ) → (Fin n → ℝ)}
+    {D : (Fin n → ℝ) → ((Fin n → ℝ) →L[ℝ] (Fin n → ℝ))}
+    (hU : MeasurableSet U)
+    (hd : ∀ x ∈ U, HasFDerivWithinAt T (D x) U x) (hi : Set.InjOn T U) (g : X → F) :
     IntegrableOn g (T '' U) ↔ IntegrableOn (fun x => |(D x).det| • g (T x)) U :=
-  integrableOn_image_iff_integrableOn_abs_det_fderiv_smul volume hU hd hi g
+  MeasureTheory.integrableOn_image_iff_integrableOn_abs_det_fderiv_smul volume hU hd hi g
 
-theorem integral_identity (hU : MeasurableSet U)
-    (hd : ∀ x ∈ U, HasFDerivWithinAt T (D x) U x) (hi : InjOn T U) (g : X → F) :
+theorem integral_identity {U : Set (Fin n → ℝ)} {T : (Fin n → ℝ) → (Fin n → ℝ)}
+    {D : (Fin n → ℝ) → ((Fin n → ℝ) →L[ℝ] (Fin n → ℝ))}
+    (hU : MeasurableSet U)
+    (hd : ∀ x ∈ U, HasFDerivWithinAt T (D x) U x) (hi : Set.InjOn T U) (g : X → F) :
     ∫ y in T '' U, g y = ∫ x in U, |(D x).det| • g (T x) :=
-  integral_image_eq_integral_abs_det_fderiv_smul volume hU hd hi g
+  MeasureTheory.integral_image_eq_integral_abs_det_fderiv_smul volume hU hd hi g
 
 theorem linear_volume (B : X ≃L[ℝ] X) (s : Set X) :
     volume (B '' s) = ENNReal.ofReal |LinearMap.det (B : X →ₗ[ℝ] X)| * volume s :=
@@ -66,7 +76,7 @@ theorem geometric_bound {Y : Type*} [MetricSpace Y] [MeasurableSpace Y] [BorelSp
 #print axioms completed_image
 #print axioms volume_identity
 #print axioms positive_integral
-#print axioms integrability
+#print axioms integrability_iff
 #print axioms integral_identity
 #print axioms linear_volume
 #print axioms tonelli_swap
