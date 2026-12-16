@@ -1,4 +1,5 @@
 \documentclass[a4paper,11pt,nomag,dvipdfmx]{jsarticle}
+\usepackage{lmodern}
 \input{../../tex/tokuron-preamble.tex}
 \usepackage{booktabs,array,tikz}
 \usetikzlibrary{arrows.meta,positioning}
@@ -69,12 +70,12 @@
 \draw[->,ink,thick] (3.45,1.45)--(6.25,1.45) node[midway,above] {$T$};
 \node at (4.85,1.04) {$J_T=1$};
 \begin{scope}[xshift=68mm,scale=2.9]
-\fill[mist] (0,0)--(1,0) plot[domain=0:1] ({1+\x*\x},\x)--(1,1) plot[domain=1:0] ({\x*\x},\x);
-\fill[sea!28] (.16,.4)--(1.16,.4) plot[domain=.4:.6] ({1+\x*\x},\x)--(.36,.6) plot[domain=.6:.4] ({\x*\x},\x);
+\fill[mist] (0,0)--(1,0) -- plot[domain=0:1] ({1+\x*\x},\x)--(1,1) -- plot[domain=1:0] ({\x*\x},\x)--cycle;
+\fill[sea!28] (.16,.4)--(1.16,.4) -- plot[domain=.4:.6] ({1+\x*\x},\x)--(.36,.6) -- plot[domain=.6:.4] ({\x*\x},\x)--cycle;
 \foreach \a in {0,0.2,...,1}{
 \draw[ink!60] plot[domain=0:1] ({\a+\x*\x},\x);
 \draw[ink!60] ({\a*\a},\a)--({1+\a*\a},\a);}
-\draw[ink,thick] (0,0)--(1,0) plot[domain=0:1] ({1+\x*\x},\x)--(1,1) plot[domain=1:0] ({\x*\x},\x);
+\draw[ink,thick] (0,0)--(1,0) -- plot[domain=0:1] ({1+\x*\x},\x)--(1,1) -- plot[domain=1:0] ({\x*\x},\x)--cycle;
 \draw[rust,very thick] (.25,.5)--(1.25,.5);
 \end{scope}
 \end{tikzpicture}
@@ -93,11 +94,42 @@
 \par\medskip
 \noindent\stitle{先に一つだけ証明を読むなら}\quad 第1回で目標を確認し，第2・3回から第8回へ進む．
 巻末に証明の依存表，例題・演習には各問の直後に解答を付した．
-\par\medskip\noindent{\small 本稿は全15回の確認版である．全論証の形式検証および独立査読は完了していない．}
+\par\medskip\noindent{\small 本稿は全15回の初稿確認版である．全論証の形式検証および独立査読は完了していない．}
 \clearpage
 \thispagestyle{plain}
 \tableofcontents
-\topic{読み方}
+\clearpage\markright{読み方}
+\phantomsection\label{routeguide}
+\section*{証明の選び方}
+\noindent 各経路で何を先に認めるかを決める．下図の矢印は，矢元の結果を使って矢先の結果を示すことを表す．
+第2回の測度論は全経路に共通する．番号を押すと本文の証明に移る．
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,
+ box/.style={draw=ink!60,fill=mist,align=center,inner sep=4pt,text width=34mm,font=\small},
+ out/.style={draw=sea,fill=sea!12,align=center,inner sep=5pt,text width=38mm,font=\small},
+ alt/.style={draw=rust,fill=sand,align=center,inner sep=4pt,text width=34mm,font=\small},
+ arr/.style={->,semithick,ink}]
+\node[box] (base) at (0,0) {区間の長さと切断\\アフィン変換 \ref{affine}};
+\node[box] (ana) at (-4.92,-2.04) {座標分解 \ref{factor}・比較 \ref{compare}\\平均 \ref{averaging}・Fatou \ref{fatou}\\密度 \ref{rn}};
+\node[box] (area) at (0,-2.04) {直径被覆 \ref{normal}\\面積公式 \ref{area}};
+\node[box] (box) at (4.92,-2.04) {直方体の境界式 \ref{boxdiv}\\次元帰納 \ref{induction}\\変形 \ref{homotopy}};
+\node[out] (goal) at (0,-4.38) {等次元の変数変換\\集合 \eqref{volgoal} と積分 \eqref{cov}};
+\node[alt] (riem) at (-4.92,-5.96) {既知の Jordan 体積\\からの移行 \ref{jordan}};
+\node[out] (co) at (4.92,-5.96) {水準集合での積分\\余面積公式 \ref{coarea}};
+\draw[arr] (base)--(area);
+\draw[arr] (base.west)-|(ana.north);
+\draw[arr] (base.east)-|(box.north);
+\draw[arr] (ana.south)|-(goal.west);
+\draw[arr] (area)--node[right,font=\footnotesize] {等次元 \ref{areacv}} (goal);
+\draw[arr] (box.south)|-(goal.east);
+\draw[->,rust,densely dashed] (riem.east)-|([xshift=-9mm]goal.south);
+\draw[arr] ([xshift=9mm]goal.south)|-(co.west);
+\draw[arr,preaction={draw=white,line width=3pt,-}] (area.south east)--(2.56,-3.19)--(2.56,-5.22)--(4.92,-5.22)--(co.north);
+\end{tikzpicture}
+\end{center}
+\noindent\smallskip 破線は既習の体積公式を別に仮定する経路である．右下の余面積公式には，等次元の変数変換と
+水準集合上の面積公式の両方が入る．これを変数変換の出発点にすると，矢印が一周する．
+\topic{目的別に読む}
 \begin{tabular}{@{}p{.23\linewidth}p{.67\linewidth}@{}}
 \toprule
 知りたいこと & 読む順序と，それぞれの終点\\
@@ -112,6 +144,10 @@
 \par\medskip
 \noindent 各回で定義から演習までを通し番号とし，本文中の番号から該当箇所へ移動できる．
 第1回で掲げる公式は証明すべき目標である．以後の各証明が別の章の結論を使うときは，その旨を明記する．
+\topic{先に確認する記号}
+\noindent $\lambda_n$ は Lebesgue 測度，$\Hh^k$ は第10回で正規化する Hausdorff 測度である．
+$\ind_E$ は集合 $E$ の指示関数，$\cc^+(V)$ は $V$ にコンパクトな台をもつ非負連続関数の集合を表す．
+$|x|$ は Euclid ノルム，$A^\trp$ は行列 $A$ の転置である．
 \input{01.tex}
 \input{02.tex}
 \input{03.tex}

@@ -19,17 +19,17 @@ $\J(x)=|\det DT(x)|$ と書く．$\lambda_n$ は $n$ 次元 Lebesgue 測度で�
 
 \topic{全編の目標　解析学 II，定理13.15 の微分同相の場合}
 任意の非負 Lebesgue 可測関数 $g:V\to[0,\infty]$ に対して $g\circ T$ の可測性と
-\begin{equation}\label{cov}
+\begin{equation*}\label{cov}
  \int_V g(y)\dy=\int_U g(Tx)\J(x)\dx
  \tag{CV}
-\end{equation}
+\end{equation*}
 を示す．両辺がともに無限大の場合を含む．実数値・複素数値の可測関数には
 絶対可積分性の同値を示し，可積分なら同じ式を得る．
 $g=\ind_{T(E)}$ と置けるなら，特に
-\begin{equation}\label{volgoal}
+\begin{equation*}\label{volgoal}
  \lambda(T(E))=\int_E \J(x)\dx
  \tag{V}
-\end{equation}
+\end{equation*}
 となる．$E$ は $U$ 内の可測集合である．この式では，像の可測性も証明すべきことに含める．
 行列式が負になる変換でも，集合の体積が負になることはない．一方，第13回では
 変形の途中で符号を保つことが重要になる．
@@ -54,7 +54,7 @@ $0<u<2,\ \max(0,u-1)<v<u^2/4$ であり，表示した逆写像はこの開集�
 \node at (.74,.29) {$D$};\node[below] at (1,0) {$1$};
 \draw[->,ink] (1.36,.55)--(2.13,.55) node[midway,above]{$T$};
 \begin{scope}[xshift=2.45cm]
-\fill[sea!23] (0,0) plot[domain=0:2] (\x,{\x*\x/4})--(1,0)--cycle;
+\fill[sea!23] (0,0) -- plot[domain=0:2] (\x,{\x*\x/4})--(1,0)--cycle;
 \draw[->] (-.07,0)--(2.24,0) node[right]{$u$};
 \draw[->] (0,-.07)--(0,1.18) node[above]{$v$};
 \draw[sea,thick] plot[domain=0:2] (\x,{\x*\x/4})--(1,0)--(0,0);

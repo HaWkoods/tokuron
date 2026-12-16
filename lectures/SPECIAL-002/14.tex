@@ -17,11 +17,11 @@ $Du^\trp Du$ は核をもつので，その $n$ 次の行列式は常に零と�
 任意の $a\in W$ の開近傍 $W_a$ 上で，$x$ の $n-m$ 個の成分を選んだ座標射影を $z(x)$ とし，
 $x\mapsto (u(x),z(x))$ が像への微分同相になるようにできる．
 この逆を $\Phi:\Omega\to W_a$，$(y,z)\mapsto x$ とすると
-\begin{equation}\label{split}
+\begin{equation*}\label{split}
  J_m u(\Phi(y,z))|\det D\Phi(y,z)|
         =\sqrt{\det((D_z\Phi)^\trp D_z\Phi)} .
  \tag{G}
-\end{equation}
+\end{equation*}
 \pf $Du(a)$ の独立な $m$ 列を選び，残りの座標を $z$ とする．合成した座標系の
 微分行列は正則なので逆関数定理を使える．一点を固定し $A=Du(x),B=D_y\Phi,C=D_z\Phi$
 と略す．$u(\Phi(y,z))=y$ を微分すると $AB=I_m,AC=0$．従って $C$ の列は
@@ -37,11 +37,11 @@ $J_m u=|\det A_0|,\ |\det D\Phi|=|\det B_0|\,|\det C_1|$ であり，
 
 \itm{定理}{沈め込みの余面積公式}{coarea}
 $u:W\to\R^m$ が沈め込みのとき，任意の非負 Borel 関数 $f$ に対して
-\begin{equation}\label{coareaeq}
+\begin{equation*}\label{coareaeq}
  \int_W f(x)J_m u(x)\dx=
  \int_{\R^m}\left(\int_{u^{-1}(\{y\})} f(p)\dd\Hh^{n-m}(p)\right)\dy .
  \tag{C}
-\end{equation}
+\end{equation*}
 \pf まず $W_a$ 上で証明する．左辺を逆写像 $\Phi$ によって変数変換し，
 補題\ref{block}を用いると
 \[
@@ -95,7 +95,9 @@ $J_nu=|\det Du|$ なので，重複度付きの面積公式と整合する．
 \topic{最近の論文との接点}
 Esmayli，Goldstein，Haj{\l}asz \cite{metricpaper} は，Euclid 空間の部分集合から
 距離空間への Lipschitz 写像を対象に，距離の一次近似を与える計量微分と，
-計量的な陰関数定理から余面積公式を論じている．第7節の系7.9が変数変換を与え，
+計量的な陰関数定理から余面積公式を論じている．同論文の定理1.11は $1\le m\le n$ とし，
+定義域を $\RR$ の開集合，値域を $\Hh^m$ について $\sigma$ 有限な距離空間とする．
+第7節の系7.9が変数変換を与え，
 第9節の余面積公式の証明中でそれが使われる．この順序は本稿で確認した依存と共通する．
 ここで証明したのは $C^1$ 沈め込みの場合であり，距離空間版の仮定や可測性の議論を
 この短い座標計算で代用することはできない．
