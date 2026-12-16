@@ -6849,7 +6849,7 @@
       "production_status": "revision_002_preview_published_pending_full_audits"
     }
   },
-  "production_status": "metalang_revision_003_preview_pending_full_audits",
+  "production_status": "metalang_revision_003_preview_published_pending_full_audits",
   "terminology_revision_2026_12_16": {
     "base_commit": "b13ecc629b6b223f22cf3ff9f0b66f73c529ea9c",
     "base_ledger_blob_sha": "ec66bf680bf59c022d3766558e83040fdd74b44a",
@@ -7292,11 +7292,35 @@
       "LOG-W-14.7",
       "LOG-W-15.5"
     ],
-    "status": "review_only",
+    "status": "published_preview",
     "explicit_reference_scope": "科目と番号を特定した参照。講義回のみの参照，名称だけの参照，暗黙の依存は含まない。",
     "previous_ledger_main_blob": "5df8a9afe6af86491af7322a5f8a275e66d19fa2",
     "explicit_numbered_reference_occurrences": 166,
     "previous_tex_main_blob": "df078a2824c9c9fe96c54384a7824036adbba533",
-    "explicit_reference_exceptions": "第1回冒頭の命題1.2は予告。14.2の証明後にある同定理の解説は補足に分離。"
+    "explicit_reference_exceptions": "第1回冒頭の命題1.2は予告。14.2の証明後にある同定理の解説は補足に分離。",
+    "previous_published_preview": {
+      "path": "docs/pdf-clarity/LOG.pdf",
+      "pages": 35,
+      "blob_sha": "4a91a50c4f129280fd8fab9f18755f3dfb51a7e0",
+      "source_commit": "3b6894f3fcf11f39e76a5e87c1869a2482c907e5",
+      "status": "preview"
+    },
+    "prepublication_commit": "d6a36955b8bca0cf162143005c2343af0265646e"
+  },
+  "published_preview": {
+    "path": "docs/pdf-clarity/LOG-rev3.pdf",
+    "pages": 49,
+    "paper": "A4",
+    "blob_sha": "f5196ee3e0f1f0021a7ad283465c6b03e3803442",
+    "sha256": "8c2e9333062798f80c13cc2d5ad44958c4835b7a4ef5726ee984f76535872efc",
+    "source_commit": "c3eee9f0d4a5f01837ac5e219f8638c920d30374",
+    "source_blob_sha": "3bb56cf91ab9f5ec886d15a4e3679efac1c523ef",
+    "build_run": 49858192869,
+    "candidate_commit": "749f667bd38d55fbd49b11041426b75f6c3e155a",
+    "published_as": "第3稿・改訂確認版",
+    "published_on": "2026-12-17",
+    "status": "preview",
+    "url": "https://hawkoods.github.io/tokuron/pdf-clarity/LOG-rev3.pdf",
+    "review_record": "verification/drafts/LOG-propositions-20261217.md"
   }
 }

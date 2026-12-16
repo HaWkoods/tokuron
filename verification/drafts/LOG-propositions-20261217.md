@@ -1,6 +1,10 @@
 # 数理論理学　第3稿　命題・論理式・証明の改訂（2026年12月17日）
 
-[LOG.pdf](https://github.com/HaWkoods/tokuron/blob/749f667bd38d55fbd49b11041426b75f6c3e155a/build/LOG.pdf) は全15回、A4縦49頁の改訂確認版。第1回から第15回の結びまで同じ例を追い、式と、その読み方と、式について数学で証明する命題の関係を解説した。本文の通読と検討に使える段階。全項目の形式検証と独立査読は未完。サイトへの反映と正式完成判定は行っていない。
+[LOG.pdf](https://github.com/HaWkoods/tokuron/blob/749f667bd38d55fbd49b11041426b75f6c3e155a/build/LOG.pdf) は全15回、A4縦49頁の改訂確認版。第1回から第15回の結びまで同じ例を追い、式と、その読み方と、式について数学で証明する命題の関係を解説した。本文の通読と検討に使える段階。全項目の形式検証と独立査読は未完。ユーザーの指示により改訂確認版として公開。正式完成判定は保留。
+
+## 2026年12月17日のサイト掲載
+
+[学部数学カリキュラムの数理論理学](https://hawkoods.github.io/tokuron/#LOG) から [第3稿](https://hawkoods.github.io/tokuron/pdf-clarity/LOG-rev3.pdf) を閲覧・ダウンロードできるようにした。掲載先は `docs/pdf-clarity/LOG-rev3.pdf`。第3稿の組版・点検後に原稿やPDFの変更はない。[掲載前の台帳](https://github.com/HaWkoods/tokuron/blob/d6a36955b8bca0cf162143005c2343af0265646e/registry/knowledge/LOG.json) の218件を維持した。[12月15日版](../../docs/pdf-clarity/LOG.pdf) と [第2稿](../../docs/pdf-revised/LOG.pdf) は既存のURLを保ち、校正画面でも版ごとに選択できる。
 
 ## 読み方と主張の点検
 
@@ -40,7 +44,7 @@
 
 - ローカルで bash scripts/build-pdf.sh LOG を試行し、platex が見つからず停止した。[GitHub Actions](https://github.com/HaWkoods/tokuron/actions/runs/49858192869) の同一手順で pLaTeX と dvipdfmx による組版に成功。成果物 lecture-LOG-current（ID 17026329476）は SHA-256 `02fb57cf83d3c403b6209ac83c7c5fbc6ee405e70a7e761434945483f61167d7`。build-info.txt の入力コミット、原稿とPDFのblobを照合した。
 - PDFは 460,212 バイト、blob `f5196ee3e0f1f0021a7ad283465c6b03e3803442`、SHA-256 `8c2e9333062798f80c13cc2d5ad44958c4835b7a4ef5726ee984f76535872efc`。全49頁を画像で確認した。特に2–3、6、9、11、13、22–24、41–43、49頁で記号、図式、例と解答、本文の流れを拡大確認。全頁A4縦、しおり15件、23フォント全て埋込み。最終ログに未解決参照、欠字、はみ出し、フォントサイズ代替の警告はない。空白頁・用紙外の文字領域は検出されなかった。
-- 見出しの書体と番号で全218件の順序が台帳と一致した。別途テキスト抽出では行頭の参照「命題5.4」「例題8.12」「命題12.7」も拾うため、3件を本文参照と確認した。確認版PDFを revision/log-propositions-20261217 の build/ に保存し、GitHubから取得し直したバイト列が一致した。公開中の docs/pdf-clarity/LOG.pdf（35頁、blob `4a91a50c4f129280fd8fab9f18755f3dfb51a7e0`）は維持した。
+- 見出しの書体と番号で全218件の順序が台帳と一致した。別途テキスト抽出では行頭の参照「命題5.4」「例題8.12」「命題12.7」も拾うため、3件を本文参照と確認した。確認版PDFを revision/log-propositions-20261217 の build/ に保存し、GitHubから取得し直したバイト列が一致した。前の確認版 docs/pdf-clarity/LOG.pdf（35頁、blob `4a91a50c4f129280fd8fab9f18755f3dfb51a7e0`）は維持した。
 
 ## 項目ごとの照合
 

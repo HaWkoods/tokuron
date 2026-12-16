@@ -2,6 +2,14 @@
 
 公開・確認版の版情報と原稿・検証記録の対応。制作規約は[AGENTS.md](AGENTS.md)。
 
+## 2026年12月17日　数理論理学　第3稿・改訂確認版
+
+[公開PDF](https://hawkoods.github.io/tokuron/pdf-clarity/LOG-rev3.pdf) では、通常の数学の命題、論理式、式について述べる命題の関係を明記した。命題1.14、例題1.15・4.11を追加。全15回、A4縦、全218項目（問50問）。全項目の形式検証と独立査読は未完。[改訂・検査記録](verification/drafts/LOG-propositions-20261217.md) と [組版記録](https://github.com/HaWkoods/tokuron/actions/runs/49858192869) を参照。
+
+| 科目・PDF | ID | 頁 | TeX | 知識台帳 | 旧確認版 |
+| --- | --- | ---: | --- | --- | --- |
+| [数理論理学](docs/pdf-clarity/LOG-rev3.pdf) | LOG | 49 | [原稿](https://github.com/HaWkoods/tokuron/tree/c3eee9f0d4a5f01837ac5e219f8638c920d30374/lectures/LOG) | [台帳](registry/knowledge/LOG.json) | [12月15日版](docs/pdf-clarity/LOG.pdf) |
+
 ## 2026年12月15日　記号・証明改訂確認版
 
 [原稿の固定版](https://github.com/HaWkoods/tokuron/commit/3b6894f3fcf11f39e76a5e87c1869a2482c907e5) に基づく確認版。[改訂箇所](verification/clarity-20261215/changes.md) と [組版記録](https://github.com/HaWkoods/tokuron/actions/runs/49538806537) を参照。全科目ともA4・全15回。形式検証、独立査読、全項目の精査は未完了。30頁未満の科目は分量についても要再点検。
@@ -34,7 +42,7 @@
 | [偏微分方程式論Ⅰ](docs/pdf-clarity/PDE1.pdf) | PDE1 | 32 | [原稿](lectures/PDE1/main.tex) | [台帳](registry/knowledge/PDE1.json) | [前版](docs/pdf-revised/PDE1.pdf) |
 | [確率論Ⅱ](docs/pdf-clarity/PRO2.pdf) | PRO2 | 35 | [原稿](lectures/PRO2/main.tex) | [台帳](registry/knowledge/PRO2.json) | [前版](docs/pdf-revised/PRO2.pdf) |
 | [数値解析学](docs/pdf-clarity/NUM.pdf) | NUM | 37 | [原稿](lectures/NUM/main.tex) | [台帳](registry/knowledge/NUM.json) | [前版](docs/pdf-revised/NUM.pdf) |
-| [数理論理学](docs/pdf-clarity/LOG.pdf) | LOG | 35 | [原稿](lectures/LOG/main.tex) | [台帳](registry/knowledge/LOG.json) | [前版](docs/pdf-revised/LOG.pdf) |
+| [数理論理学](docs/pdf-clarity/LOG.pdf) | LOG | 35 | [原稿](https://github.com/HaWkoods/tokuron/blob/3b6894f3fcf11f39e76a5e87c1869a2482c907e5/lectures/LOG/main.tex) | [台帳](https://github.com/HaWkoods/tokuron/blob/3b6894f3fcf11f39e76a5e87c1869a2482c907e5/registry/knowledge/LOG.json) | [前版](docs/pdf-revised/LOG.pdf) |
 | [可換環論](docs/pdf-clarity/COMM.pdf) | COMM | 39 | [原稿](lectures/COMM/main.tex) | [台帳](registry/knowledge/COMM.json) | [前版](docs/pdf-revised/COMM.pdf) |
 | [圏論Ⅰ](docs/pdf-clarity/CAT1.pdf) | CAT1 | 36 | [原稿](lectures/CAT1/main.tex) | [台帳](registry/knowledge/CAT1.json) | [前版](docs/pdf-revised/CAT1.pdf) |
 | [非線型積分汎関数の表現論](docs/pdf-clarity/SPECIAL-001.pdf) | SPECIAL-001 | 34 | [原稿](lectures/SPECIAL-001/main.tex) | [台帳](registry/knowledge/SPECIAL-001.json) | [前版](docs/pdf-special/Nonlinear_integral_functionals-rev2.pdf) |
