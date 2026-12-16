@@ -1,6 +1,6 @@
 # 数理論理学　用語・定義の改訂（2026年12月16日）
 
-全15回、215項目のうち本文または証明・解答を168項目改訂し、47項目は維持した。問50問を含む全ID・番号を維持した。改訂確認版。サイト上の確認版とは別。
+全15回、215項目のうち本文または証明・解答を169項目改訂し、46項目は維持した。問50問を含む全ID・番号を維持した。改訂確認版。サイト上の確認版とは別。
 
 ## 点検した箇所
 
@@ -14,13 +14,13 @@
 | LOG-P-1.4 | [25–36](../../lectures/LOG/01.tex#L25-L36) | 本文・証明・解答 |
 | LOG-W-1.5 | [37–50](../../lectures/LOG/01.tex#L37-L50) | 本文・証明・解答 |
 | LOG-D-1.6 | [51–58](../../lectures/LOG/01.tex#L51-L58) | 本文 |
-| LOG-D-1.7 | [59–64](../../lectures/LOG/01.tex#L59-L64) | 本文 |
-| LOG-P-1.8 | [65–71](../../lectures/LOG/01.tex#L65-L71) | 本文 |
-| LOG-D-1.9 | [72–72](../../lectures/LOG/01.tex#L72-L72) | 本文 |
-| LOG-P-1.10 | [73–74](../../lectures/LOG/01.tex#L73-L74) | 本文・証明・解答 |
-| LOG-Q-1.11 | [75–75](../../lectures/LOG/01.tex#L75-L75) | 変更なし |
-| LOG-Q-1.12 | [76–76](../../lectures/LOG/01.tex#L76-L76) | 変更なし |
-| LOG-Q-1.13 | [77–77](../../lectures/LOG/01.tex#L77-L77) | 変更なし |
+| LOG-D-1.7 | [59–71](../../lectures/LOG/01.tex#L59-L71) | 本文 |
+| LOG-P-1.8 | [72–78](../../lectures/LOG/01.tex#L72-L78) | 本文 |
+| LOG-D-1.9 | [79–79](../../lectures/LOG/01.tex#L79-L79) | 本文 |
+| LOG-P-1.10 | [80–81](../../lectures/LOG/01.tex#L80-L81) | 本文・証明・解答 |
+| LOG-Q-1.11 | [82–82](../../lectures/LOG/01.tex#L82-L82) | 変更なし |
+| LOG-Q-1.12 | [83–83](../../lectures/LOG/01.tex#L83-L83) | 変更なし |
+| LOG-Q-1.13 | [84–84](../../lectures/LOG/01.tex#L84-L84) | 変更なし |
 | LOG-D-2.1 | [2–8](../../lectures/LOG/02.tex#L2-L8) | 本文 |
 | LOG-P-2.2 | [9–15](../../lectures/LOG/02.tex#L9-L15) | 本文 |
 | LOG-P-2.3 | [16–22](../../lectures/LOG/02.tex#L16-L22) | 本文 |
@@ -85,7 +85,7 @@
 | LOG-P-7.4 | [21–22](../../lectures/LOG/07.tex#L21-L22) | 変更なし |
 | LOG-W-7.5 | [23–24](../../lectures/LOG/07.tex#L23-L24) | 本文 |
 | LOG-D-7.6 | [25–25](../../lectures/LOG/07.tex#L25-L25) | 本文 |
-| LOG-W-7.7 | [26–27](../../lectures/LOG/07.tex#L26-L27) | 本文 |
+| LOG-W-7.7 | [26–27](../../lectures/LOG/07.tex#L26-L27) | 本文・証明・解答 |
 | LOG-D-7.8 | [28–28](../../lectures/LOG/07.tex#L28-L28) | 本文 |
 | LOG-P-7.9 | [29–31](../../lectures/LOG/07.tex#L29-L31) | 本文・証明・解答 |
 | LOG-P-7.10 | [32–40](../../lectures/LOG/07.tex#L32-L40) | 本文 |
@@ -109,7 +109,7 @@
 | LOG-Q-8.14 | [70–70](../../lectures/LOG/08.tex#L70-L70) | 本文 |
 | LOG-Q-8.15 | [71–71](../../lectures/LOG/08.tex#L71-L71) | 本文 |
 | LOG-D-9.1 | [2–6](../../lectures/LOG/09.tex#L2-L6) | 本文 |
-| LOG-W-9.2 | [7–14](../../lectures/LOG/09.tex#L7-L14) | 変更なし |
+| LOG-W-9.2 | [7–14](../../lectures/LOG/09.tex#L7-L14) | 本文・証明・解答 |
 | LOG-P-9.3 | [15–16](../../lectures/LOG/09.tex#L15-L16) | 変更なし |
 | LOG-D-9.4 | [17–17](../../lectures/LOG/09.tex#L17-L17) | 本文 |
 | LOG-P-9.5 | [18–19](../../lectures/LOG/09.tex#L18-L19) | 本文 |
