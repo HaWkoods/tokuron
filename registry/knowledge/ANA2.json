@@ -73,7 +73,7 @@
     },
     {
       "path": "lectures/ANA2/preview/13-supplement.tex",
-      "blob_sha": "6f8de279321747b2dbf922c2170b6d6b9700f2a4"
+      "blob_sha": "9b0bdafe8de0e1b772b458ba96d650012d317970"
     },
     {
       "path": "lectures/ANA2/preview/15-supplement.tex",
@@ -81,10 +81,10 @@
     },
     {
       "path": "lectures/ANA2/preview/main.tex",
-      "blob_sha": "9b8a543215a8e9ff062a7e5dfa2155d4170dbbba"
+      "blob_sha": "5638595b673317ff14a9ede1112f4c08d1132436"
     }
   ],
-  "source_blob_sha": "9b8a543215a8e9ff062a7e5dfa2155d4170dbbba",
+  "source_blob_sha": "5638595b673317ff14a9ede1112f4c08d1132436",
   "lectures": [
     {
       "lecture": 1,
@@ -210,8 +210,15 @@
       "title": "Fubini–Tonelliの定理",
       "path": "lectures/ANA2/preview/13.tex",
       "record_count": 19,
-      "prior_knowledge_candidates": [],
-      "prior_reference_status": "候補。全使用箇所の個別照合未完了。",
+      "prior_knowledge_candidates": [
+        "CAL2-T-14.1",
+        "CAL2-C-13.3",
+        "LIN1-A4-P-4.4",
+        "LIN1-A4-T-4.5",
+        "LIN1-A4-P-14.2",
+        "LIN1-A4-T-14.1"
+      ],
+      "prior_reference_status": "系13.16の線形代数学Ⅰの参照を照合。第13回全体の暗黙の依存に関する監査は未完了。",
       "added_supplement_path": "lectures/ANA2/preview/13-supplement.tex"
     },
     {
@@ -5329,7 +5336,7 @@
       "proof_or_solution_tex": "二因子の場合を示す．完備化で可測な関数にはBorel可測代表 $g$ があり，あるBorel零集合 $N$ の外で $f=g$ となる（第6回）．Tonelliの定理を $\\ind_N$ に適用すればほとんど全ての外側変数 $x$ で $N_x$ は零集合である．一次元または低次元Lebesgue測度は完備だからそのような $x$ について切断は可測であり，内側積分は $g$ の切断積分と等しい．$g$ に既出の定理を適用する．有限個の積は二因子に分けて繰り返す．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/13-supplement.tex",
-        "blob_sha": "6f8de279321747b2dbf922c2170b6d6b9700f2a4",
+        "blob_sha": "9b0bdafe8de0e1b772b458ba96d650012d317970",
         "first_line": 3,
         "last_line": 4
       },
@@ -5351,7 +5358,7 @@
       "proof_or_solution_tex": "まずBorel集合 $A\\subset U$ を考える．微分同相は同相写像だから像はBorelであり，$\\nu(A)=\\lambda_n(T(A))$ はBorel測度である．$\\rho(A)=\\int_A J\\dd\\lambda_n$ も測度である．閉矩形 $Q\\subset U$ に対して微分積分学 II の定理14.1（微分同相による体積公式）が使える．$T(Q)$ はJordan可測であり，第12回のRiemann積分との一致から\n\\[\n \\nu(Q)=\\operatorname{vol}(T(Q))\n       =\\int_Q J(x)\\,dx=\\rho(Q).\n\\]\n$U$ に含まれる閉矩形（退化矩形と空集合を含む）の族は有限交叉に閉じ，$U$ のBorel集合を生成する．内部が $U$ を覆う有理端点閉矩形を可算個取れ，それらは両測度で有限である．退化矩形については零集合の像の命題により両辺0である．従って測度の一意性により $\\nu=\\rho$．\nLebesgue可測集合 $A$ はBorel集合とBorel零集合の部分集合の修正で表される．$T$ と $T^{-1}$ はともに $C^1$ 級なので第12回の零集合保存から両方向に可測性を保つ．零集合で $\\rho$ も零となるため集合公式は完備化にも延長される．これは $T_*(J\\lambda_n|_U)=\\lambda_n|_V$ を意味する．像測度・密度付き測度の積分公式（定理11.3および第11回）から非負版を得る．$|g|$ に適用して可積分性の同値性を得た後，正負部分と実虚部分へ適用する．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/13-supplement.tex",
-        "blob_sha": "6f8de279321747b2dbf922c2170b6d6b9700f2a4",
+        "blob_sha": "9b0bdafe8de0e1b772b458ba96d650012d317970",
         "first_line": 5,
         "last_line": 20
       },
@@ -5377,17 +5384,55 @@
       "environment": "st",
       "title": "アフィン変換",
       "status": "draft_pending_independent_semantic_review",
-      "statement_tex": "可逆実 $n$ 次正方行列 $B$ とベクトル $b\\in\\R^n$ に対して $\\lambda_n(BA+b)=|\\det B|\\lambda_n(A)$ がLebesgue可測集合 $A$ で成立する．特に直交変換では測度が保存される．",
-      "proof_or_solution_tex": "$T(x)=Bx+b$ は全空間の微分同相で $J(x)=|\\det B|$ は定数である．前定理に適用する．直交行列では $\\det B=\\pm1$．\\proofend",
+      "statement_tex": "正整数 $n$，可逆な実 $n$ 次正方行列 $B$，ベクトル $b\\in\\R^n$ をとる．任意のLebesgue可測集合 $A\\subset\\R^n$ に対し，像 $BA+b=\\{Bx+b:x\\in A\\}$ はLebesgue可測であり，\n\\[\n \\lambda_n(BA+b)=|\\det B|\\,\\lambda_n(A).\n\\]\n特に，直交変換はLebesgue測度を保存する．",
+      "proof_or_solution_tex": "ここでは定理13.15を用いず，切断の長さを積分して示す．平行移動不変性（命題12.16）により $b=0$ としてよい．まず任意のBorel集合 $E\\subset\\R^n$ を固定する．可逆な線形写像は同相写像なので，$E$ の像もBorel集合である．\n\n一次元では，任意のBorel集合 $D\\subset\\R$ と実数 $c\\ne0$，$d\\in\\R$ について\n\\[\n \\lambda_1(cD+d)=|c|\\,\\lambda_1(D)\n\\]\nである．実際，例題11.13の像測度の式を集合 $cD+d$ に適用すれば，その逆像は $D$ である．この式は区間の長さと測度の一意性だけから従う．これで $n=1$ の場合も示された．\n\n$n\\ge2$ とする．可逆行列は基本行列の積に書ける（線形代数学 I，命題4.4・定理4.5）．各基本変形が体積を何倍にするかを調べる．\n\n\\smallskip\\noindent\\textbf{(i) 座標の交換．}\n二つの座標を交換する写像を $P$ とする．半開矩形の各辺の長さの積は交換で変わらない．従ってBorel測度 $E\\mapsto\\lambda_n(PE)$ は命題12.15の一意性により $\\lambda_n$ のBorel集合への制限と一致する．\n\n以下，座標を交換して変化する座標を第1座標とする．各 $x'=(x_2,\\ldots,x_n)\\in\\R^{n-1}$ に対し $E^{x'}=\\{t\\in\\R:(t,x')\\in E\\}$ とおく．この切断はBorel集合である（命題12.2，定理12.13）．指示関数にTonelliの定理13.1を適用すると\n\\[\n \\lambda_n(E)=\\int_{\\R^{n-1}}\\lambda_1(E^{x'})\\dd\\lambda_{n-1}(x')\n\\]\nを得る．非負関数を積分するので，$\\lambda_n(E)=\\infty$ の場合にも使える．\n\n\\smallskip\\noindent\\textbf{(ii) 一座標の伸縮．}\n任意の実数 $c\\ne0$ に対し $T(t,x')=(ct,x')$ とおく．切断は $T(E)^{x'}=cE^{x'}$ だから\n\\[\n \\lambda_n(T(E))=\\int_{\\R^{n-1}}|c|\\,\\lambda_1(E^{x'})\\dd\\lambda_{n-1}(x')\n =|c|\\,\\lambda_n(E).\n\\]\n\n\\smallskip\\noindent\\textbf{(iii) 他の座標の定数倍の加算．}\n任意の実数 $a$ に対し $S(t,x')=(t+ax_2,x')$ とおく．$x'$ を固定すると $S(E)^{x'}=E^{x'}+ax_2$ は一つの平行移動である．移動量は切断ごとに異なるが，切断の長さは変わらない．従って $\\lambda_n(S(E))=\\lambda_n(E)$ である．\n\n以上の倍率 $1,|c|,1$ は各基本行列の行列式の絶対値に等しい（線形代数学 I，命題14.2）．基本変形を順に施すと倍率は掛け合わされるので，行列式の積公式（線形代数学 I，定理14.1）から $\\lambda_n(BE)=|\\det B|\\,\\lambda_n(E)$ を得る．\n\n最後に任意のLebesgue可測集合 $A\\subset\\R^n$ をとる．完備化（定理2.11，定義12.14）により，$A\\triangle E\\subset N$，$\\lambda_n(N)=0$ となるBorel集合 $E,N\\subset\\R^n$ が存在する．既に示した式を $N$ に適用すれば $\\lambda_n(BN)=0$ である．$BA\\triangle BE\\subset BN$ だから完備性により $BA$ は可測で，\n\\[\n \\lambda_n(BA)=\\lambda_n(BE)=|\\det B|\\,\\lambda_n(E)=|\\det B|\\,\\lambda_n(A).\n\\]\n$B$ が直交行列なら $B^tB=I_n$ より $(\\det B)^2=1$ である．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/13-supplement.tex",
-        "blob_sha": "6f8de279321747b2dbf922c2170b6d6b9700f2a4",
-        "first_line": 21,
-        "last_line": 22
+        "blob_sha": "9b0bdafe8de0e1b772b458ba96d650012d317970",
+        "first_line": 22,
+        "last_line": 62
       },
-      "prior_knowledge_ids": [],
-      "explicit_refs": [],
-      "formal_status": "not_individually_reconciled"
+      "prior_knowledge_ids": [
+        "LIN1-A4-P-4.4",
+        "LIN1-A4-T-4.5",
+        "LIN1-A4-P-14.2",
+        "LIN1-A4-T-14.1"
+      ],
+      "explicit_refs": [
+        {
+          "number": "12.16",
+          "target": "ANA2-P-12.16"
+        },
+        {
+          "number": "11.13",
+          "target": "ANA2-W-11.13"
+        },
+        {
+          "number": "12.15",
+          "target": "ANA2-P-12.15"
+        },
+        {
+          "number": "12.2",
+          "target": "ANA2-P-12.2"
+        },
+        {
+          "number": "12.13",
+          "target": "ANA2-T-12.13"
+        },
+        {
+          "number": "13.1",
+          "target": "ANA2-T-13.1"
+        },
+        {
+          "number": "2.11",
+          "target": "ANA2-T-2.11"
+        },
+        {
+          "number": "12.14",
+          "target": "ANA2-D-12.14"
+        }
+      ],
+      "formal_status": "affine_volume_and_completed_measurability_checked_by_alternative_proof"
     },
     {
       "id": "ANA2-W-13.17",
@@ -5403,9 +5448,9 @@
       "proof_or_solution_tex": "Tonelliの定理により $I^2=\\int_{\\R^2}e^{-x^2-y^2}\\,d(x,y)$．極座標写像 $(r,\\theta)\\mapsto(r\\cos\\theta,r\\sin\\theta)$ は $(0,\\infty)\\times(0,2\\pi)$ から非負の $x$ 軸を除いた平面への微分同相でJacobianの絶対値は $r$ である．除外した半直線は零集合だから変数変換とTonelliにより\n\\[\n I^2=\\int_0^{2\\pi}\\int_0^\\infty e^{-r^2}r\\,dr\\,d\\theta\n     =2\\pi\\cdot\\tfrac12=\\pi .\n\\]\n最後は非負広義積分とRiemann積分の一致による．",
       "source": {
         "path": "lectures/ANA2/preview/13-supplement.tex",
-        "blob_sha": "6f8de279321747b2dbf922c2170b6d6b9700f2a4",
-        "first_line": 23,
-        "last_line": 29
+        "blob_sha": "9b0bdafe8de0e1b772b458ba96d650012d317970",
+        "first_line": 63,
+        "last_line": 69
       },
       "prior_knowledge_ids": [],
       "explicit_refs": [],
@@ -5425,9 +5470,9 @@
       "proof_or_solution_tex": "各 $h\\in\\R^n$ に対して平行移動不変性より $\\tau_h$ は等長写像である．任意の $\\eps>0$ を固定する．Radon測度に関する稠密性から $u\\in C_c(\\R^n)$ を $\\|f-u\\|_1<\\eps$ となるよう取る．$|h|\\le1$ で $u$ と $\\tau_hu$ の台は共通の有界閉球に含まれる．連続関数 $u$ はその閉球を少し広げたものの上で一様連続なので $\\|\\tau_hu-u\\|_1\\to0$．三角不等式から $\\|\\tau_hf-f\\|_1\\le2\\eps+\\|\\tau_hu-u\\|_1$．$\\eps$ は任意である．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/13-supplement.tex",
-        "blob_sha": "6f8de279321747b2dbf922c2170b6d6b9700f2a4",
-        "first_line": 30,
-        "last_line": 31
+        "blob_sha": "9b0bdafe8de0e1b772b458ba96d650012d317970",
+        "first_line": 70,
+        "last_line": 71
       },
       "prior_knowledge_ids": [],
       "explicit_refs": [],
@@ -5447,9 +5492,9 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/13-supplement.tex",
-        "blob_sha": "6f8de279321747b2dbf922c2170b6d6b9700f2a4",
-        "first_line": 32,
-        "last_line": 32
+        "blob_sha": "9b0bdafe8de0e1b772b458ba96d650012d317970",
+        "first_line": 72,
+        "last_line": 72
       },
       "prior_knowledge_ids": [],
       "explicit_refs": [],
@@ -6602,7 +6647,7 @@
     "pdf": "既公開版は旧原稿に対応。改訂版のビルド・検査・公開は未実施。",
     "method": "既存論証の量化明示。新規数学的資料照合は未実施。"
   },
-  "production_status": "clarity_preview_published_pending_full_audits",
+  "production_status": "affine_preview_published_pending_full_audits",
   "clarity_revision_2026_12_15": {
     "base_commit": "059a9e4c238771622e74200d4089b3fe1633d767",
     "base_ledger_blob_sha": "14202c2e903e7a55ef672dd11b80f5cacda8f9dd",
@@ -6688,23 +6733,60 @@
       "production_status": "notation_revision_preview_published_pending_full_audits"
     }
   },
-  "source_commit": "3b6894f3fcf11f39e76a5e87c1869a2482c907e5",
-  "pdf_pages": 42,
-  "pdf_blob_sha": "c43e3d94143352a547b94fee768fe178553005de",
-  "pdf_path": "docs/pdf-clarity/ANA2.pdf",
+  "source_commit": "c486a275ebaac0d09df20e7cab526e95f901a9b7",
+  "pdf_pages": 43,
+  "pdf_blob_sha": "dcd6dd21d551f657e93ea613ee23ed5f1ff27d8d",
+  "pdf_path": "docs/pdf-clarity/ANA2-affine.pdf",
   "pdf_preview": {
-    "path": "docs/pdf-clarity/ANA2.pdf",
-    "pages": 42,
-    "blob_sha": "c43e3d94143352a547b94fee768fe178553005de",
-    "source_commit": "3b6894f3fcf11f39e76a5e87c1869a2482c907e5",
+    "path": "docs/pdf-clarity/ANA2-affine.pdf",
+    "pages": 43,
+    "blob_sha": "dcd6dd21d551f657e93ea613ee23ed5f1ff27d8d",
+    "source_commit": "c486a275ebaac0d09df20e7cab526e95f901a9b7",
     "status": "preview"
   },
   "pdf_review": {
     "format": "A4",
     "embedded_fonts": true,
-    "rendered_pages": 42,
-    "run_id": 49538806537,
+    "rendered_pages": 43,
+    "run_id": 49902120219,
     "formal_verification": "pending",
     "independent_review": "pending"
+  },
+  "affine_revision_2026_12_17": {
+    "base_commit": "ba04d9074c12363e0f401c3245b5e9087732a290",
+    "base_ledger_blob_sha": "55f37855f0b92c36d3fd8b61ecb70bddb65714db",
+    "previous_pdf_preview": {
+      "path": "docs/pdf-clarity/ANA2.pdf",
+      "pages": 42,
+      "blob_sha": "c43e3d94143352a547b94fee768fe178553005de",
+      "source_commit": "3b6894f3fcf11f39e76a5e87c1869a2482c907e5",
+      "status": "preview"
+    },
+    "previous_pdf_review": {
+      "format": "A4",
+      "embedded_fonts": true,
+      "rendered_pages": 42,
+      "run_id": 49538806537,
+      "formal_verification": "pending",
+      "independent_review": "pending"
+    },
+    "edited_ids": [
+      "ANA2-C-13.16"
+    ],
+    "numbering_preserved": true,
+    "previous_supplement_blob_sha": "6f8de279321747b2dbf922c2170b6d6b9700f2a4",
+    "supplement_blob_sha": "9b0bdafe8de0e1b772b458ba96d650012d317970",
+    "page": 36,
+    "proof": "Borel集合で基本行列の作用を切断とTonelliの定理で計算し、完備化する。定理13.15への言及は不使用の明示。定理13.15の証明は変更していない。",
+    "lean_commit": "c2521ec4d436167a3cfbe327012276416433832a",
+    "lean_path": "verification/drafts/ANA2-development.lean",
+    "lean_run_id": 49901738907,
+    "lean_declarations": [
+      "Tokuron.ANA2.affine_image_volume",
+      "Tokuron.ANA2.affine_image_nullMeasurable"
+    ],
+    "lean_log": "verification/drafts/ANA2-affine-20261217.lean.log.txt",
+    "review": "verification/drafts/ANA2-affine-20261217.md",
+    "status": "partial_formal_check_by_alternative_proof_pending_independent_review"
   }
 }
