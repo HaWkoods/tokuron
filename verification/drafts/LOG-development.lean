@@ -1,9 +1,11 @@
+import Mathlib.Order.Zorn
+import Mathlib.Data.Set.Finite.Basic
 import Mathlib.ModelTheory.Syntax
 import Mathlib.ModelTheory.Semantics
 import Mathlib.ModelTheory.Satisfiability
 import Mathlib.ModelTheory.ElementaryMaps
 
--- Draft candidates; no execution result.
+-- Development targets. See the dated LOG verification record for scope and results.
 open FirstOrder
 #check Language.Term
 #check Language.BoundedFormula
@@ -48,12 +50,17 @@ inductive Derives : Set Form → Form → Prop
   | botE {Γ a} : Derives Γ .bot → Derives Γ a
   | classical {Γ a} : Derives (insert (neg a) Γ) .bot → Derives Γ a
 
--- Soundness and completeness for this custom syntax remain to be formalized.
+-- Propositional soundness and completeness for this relation are proved below.
+#print axioms Form
+#print axioms eval
+#print axioms neg
+#print axioms atoms
+#print axioms Derives
 #print axioms eval_agree
 end Tokuron.LOG
 
 
--- Additional source-aligned candidates (not executed).
+-- Additional source-aligned candidates.
 #check FirstOrder.Language.Term.subst
 #check FirstOrder.Language.Term.realize_subst
 #check FirstOrder.Language.BoundedFormula.Realize
@@ -161,4 +168,267 @@ theorem bounded_closed {L : Language} {α : Type*}
   | all B hB => exact ha _ B hB
 
 #print axioms bounded_closed
+end Tokuron.LOG
+
+-- LOG-D-1.1 / LOG-D-1.7: the same expression, two different questions.
+namespace Tokuron.LOG
+
+def hasArrow : Form → Prop
+  | .atom _ => False
+  | .bot => False
+  | .imp _ _ => True
+
+theorem shape_example :
+    ∃ A : Form, hasArrow A ∧ eval (fun _ => true) A = false ∧
+      eval (fun _ => false) A = true :=
+  ⟨.imp (.atom 0) .bot, True.intro, rfl, rfl⟩
+
+-- LOG-D-2.1: formula satisfaction, satisfaction of a context, consequence.
+def Holds (v : Nat → Bool) (A : Form) : Prop := eval v A = true
+def Satisfies (v : Nat → Bool) (Γ : Set Form) : Prop := ∀ A ∈ Γ, Holds v A
+def Entails (Γ : Set Form) (A : Form) : Prop := ∀ v, Satisfies v Γ → Holds v A
+def Sat (Γ : Set Form) : Prop := ∃ v, Satisfies v Γ
+
+variable {A B : Form} {Γ Δ : Set Form} {v : Nat → Bool}
+
+theorem holds_imp : Holds v (.imp A B) ↔ (Holds v A → Holds v B) := by
+  unfold Holds
+  rw [eval]
+  cases eval v A <;> cases eval v B <;> decide
+
+theorem holds_neg : Holds v (neg A) ↔ ¬ Holds v A := by
+  rw [neg, holds_imp]
+  simp [Holds, eval]
+
+theorem sat_insert : Satisfies v (insert A Γ) ↔ Holds v A ∧ Satisfies v Γ := by
+  constructor
+  · intro h
+    exact ⟨h A (Set.mem_insert A Γ), fun B hB => h B (Set.mem_insert_of_mem A hB)⟩
+  · rintro ⟨hA, hΓ⟩ B (rfl | hB)
+    · exact hA
+    · exact hΓ B hB
+
+theorem counterexample : Entails Γ A ↔ ¬ Sat (insert (neg A) Γ) := by
+  constructor
+  · rintro h ⟨v, hv⟩
+    obtain ⟨hn, hΓ⟩ := sat_insert.mp hv
+    exact holds_neg.mp hn (h v hΓ)
+  · intro h v hv
+    by_contra hn
+    exact h ⟨v, sat_insert.mpr ⟨holds_neg.mpr hn, hv⟩⟩
+
+theorem unsat_bot : ¬ Sat Γ ↔ Entails Γ .bot := by
+  constructor
+  · exact fun h v hv => (h ⟨v,hv⟩).elim
+  · rintro h ⟨v, hv⟩
+    have absurdity := h v hv
+    cases absurdity
+
+theorem semantic_deduction : Entails (insert A Γ) B ↔ Entails Γ (.imp A B) :=
+  ⟨fun h v hv => holds_imp.mpr (fun ha => h v (sat_insert.mpr ⟨ha,hv⟩)),
+   fun h v hv => holds_imp.mp (h v (sat_insert.mp hv).2) (sat_insert.mp hv).1⟩
+
+-- LOG-P-3.3: the larger context may depend on the last rule.
+theorem Derives.weaken (d : Derives Γ A) (inc : Γ ⊆ Δ) : Derives Δ A := by
+  induction d generalizing Δ with
+  | hyp h => exact .hyp (inc h)
+  | impI _ ih => exact .impI (ih (Set.insert_subset_insert inc))
+  | impE _ _ ih ik => exact .impE (ih inc) (ik inc)
+  | botE _ ih => exact .botE (ih inc)
+  | classical _ ih => exact .classical (ih (Set.insert_subset_insert inc))
+
+theorem Derives.add (d : Derives Γ A) (B : Form) : Derives (insert B Γ) A :=
+  d.weaken (Set.subset_insert B Γ)
+
+-- Remove the discharged assumption from the finite support, then add it locally.
+theorem discharge_support {D : Set Form} (fin : D.Finite) (inc : D ⊆ insert A Γ)
+    (d : Derives D B) :
+    ∃ F : Set Form, F.Finite ∧ F ⊆ Γ ∧ Derives (insert A F) B := by
+  refine ⟨D \ {A}, fin.subset Set.diff_subset, ?_, d.weaken ?_⟩
+  · rintro C ⟨hc,hne⟩
+    rcases inc hc with eq | h
+    · exact (hne eq).elim
+    · exact h
+  · intro C hc
+    by_cases h : C = A
+    · exact Or.inl h
+    · exact Or.inr ⟨hc,h⟩
+
+theorem Derives.finite_support (d : Derives Γ A) :
+    ∃ F : Set Form, F.Finite ∧ F ⊆ Γ ∧ Derives F A := by
+  induction d with
+  | @hyp Γ A h => exact ⟨{A}, Set.finite_singleton A, Set.singleton_subset_iff.mpr h,
+      .hyp (Set.mem_singleton A)⟩
+  | impI _ ih =>
+    obtain ⟨D,hf,hs,hd⟩ := ih
+    obtain ⟨F,ff,fs,fd⟩ := discharge_support hf hs hd
+    exact ⟨F,ff,fs,.impI fd⟩
+  | impE _ _ ih ik =>
+    obtain ⟨F,hf,hs,hd⟩ := ih
+    obtain ⟨G,kf,ks,kd⟩ := ik
+    exact ⟨F ∪ G,hf.union kf,Set.union_subset hs ks,
+      .impE (hd.weaken Set.subset_union_left) (kd.weaken Set.subset_union_right)⟩
+  | botE _ ih =>
+    obtain ⟨F,hf,hs,hd⟩ := ih
+    exact ⟨F,hf,hs,.botE hd⟩
+  | classical _ ih =>
+    obtain ⟨D,hf,hs,hd⟩ := ih
+    obtain ⟨F,ff,fs,fd⟩ := discharge_support hf hs hd
+    exact ⟨F,ff,fs,.classical fd⟩
+
+theorem deduction : Derives (insert A Γ) B ↔ Derives Γ (.imp A B) :=
+  ⟨Derives.impI, fun h => .impE (h.add A) (.hyp (Set.mem_insert A Γ))⟩
+
+theorem cut (ha : Derives Γ A) (hb : Derives (insert A Γ) B) : Derives Γ B :=
+  .impE (.impI hb) ha
+
+theorem negation_rules :
+    (Derives (insert A Γ) .bot → Derives Γ (neg A)) ∧
+    (Derives Γ A → Derives Γ (neg A) → Derives Γ .bot) :=
+  ⟨Derives.impI, fun h h' => .impE h' h⟩
+
+theorem by_cases_rule (h : Derives (insert A Γ) B) (k : Derives (insert (neg A) Γ) B) :
+    Derives Γ B := by
+  let D := insert (neg B) Γ
+  have nb : Derives D (neg B) := .hyp (Set.mem_insert _ _)
+  have inc : Γ ⊆ D := Set.subset_insert _ _
+  have ha : Derives D (neg A) :=
+    .impI (.impE (nb.add A) (h.weaken (Set.insert_subset_insert inc)))
+  exact .classical (.impE nb (cut ha (k.weaken (Set.insert_subset_insert inc))))
+
+-- LOG-T-4.1. The induction predicate ranges over *all* contexts and valuations.
+theorem Derives.sound (d : Derives Γ A) : Entails Γ A := by
+  induction d with
+  | hyp h => exact fun _ hv => hv _ h
+  | impI _ ih => exact semantic_deduction.mp ih
+  | impE _ _ ih ik => exact fun v hv => holds_imp.mp (ih v hv) (ik v hv)
+  | botE _ ih => exact fun v hv => (unsat_bot.mpr ih ⟨v,hv⟩).elim
+  | classical _ ih => exact counterexample.mpr (unsat_bot.mpr ih)
+
+-- LOG-D-5.1 through LOG-T-5.3.
+def Consistent (Γ : Set Form) : Prop := ¬ Derives Γ .bot
+
+theorem consistent_extension (h : Consistent Γ) (A : Form) :
+    Consistent (insert A Γ) ∨ Consistent (insert (neg A) Γ) := by
+  by_cases hh : Derives (insert A Γ) .bot
+  · exact Or.inr (fun k => h (cut (A := neg A) (.impI hh) k))
+  · exact Or.inl hh
+
+theorem chain_cover {c : Set (Set Form)} (hc : IsChain (· ⊆ ·) c) (ne : c.Nonempty)
+    {F : Set Form} (fin : F.Finite) (sub : F ⊆ ⋃₀ c) : ∃ D ∈ c, F ⊆ D := by
+  induction F, fin using Set.Finite.induction_on with
+  | empty =>
+    obtain ⟨D,hD⟩ := ne
+    exact ⟨D,hD,Set.empty_subset _⟩
+  | @insert A F _ _ ih =>
+    obtain ⟨D,hD,d⟩ := ih (fun _ h => sub (Or.inr h))
+    obtain ⟨E,hE,e⟩ := Set.mem_sUnion.mp (sub (Set.mem_insert A F))
+    obtain ⟨G,hG,ad,ae⟩ := hc.directedOn D hD E hE
+    exact ⟨G,hG,Set.insert_subset (ae e) (d.trans ad)⟩
+
+theorem lindenbaum (h : Consistent Γ) :
+    ∃ D, Γ ⊆ D ∧ Maximal Consistent D := by
+  apply zorn_subset_nonempty {S : Set Form | Consistent S} _ Γ h
+  intro c hsub hc ne
+  refine ⟨⋃₀ c, ?_, fun _ hD => Set.subset_sUnion_of_mem hD⟩
+  intro d
+  obtain ⟨F,hf,hs,hd⟩ := Derives.finite_support d
+  obtain ⟨D,hD,inc⟩ := chain_cover hc ne hf hs
+  exact (show Consistent D from hsub hD) (hd.weaken inc)
+
+-- LOG-P-5.4.
+theorem mem_iff_provable (hm : Maximal Consistent Δ) : A ∈ Δ ↔ Derives Δ A := by
+  refine ⟨Derives.hyp, fun d => hm.mem_of_prop_insert ?_⟩
+  exact fun h => hm.1 (cut d h)
+
+theorem neg_mem_iff (hm : Maximal Consistent Δ) : neg A ∈ Δ ↔ A ∉ Δ := by
+  constructor
+  · exact fun hn ha => hm.1 (.impE (.hyp hn) (.hyp ha))
+  · intro h
+    rcases consistent_extension hm.1 A with hx | hx
+    · exact (h (hm.mem_of_prop_insert hx)).elim
+    · exact hm.mem_of_prop_insert hx
+
+theorem imp_mem_iff (hm : Maximal Consistent Δ) : Form.imp A B ∈ Δ ↔ (A ∈ Δ → B ∈ Δ) := by
+  constructor
+  · exact fun hi ha => (mem_iff_provable hm).mpr (.impE (.hyp hi) (.hyp ha))
+  · intro h
+    apply (mem_iff_provable hm).mpr
+    apply Derives.impI
+    by_cases ha : A ∈ Δ
+    · exact (Derives.hyp (h ha)).add A
+    · have dn := Derives.hyp ((neg_mem_iff hm).mpr ha)
+      exact .botE (.impE (dn.add A) (.hyp (Set.mem_insert A Δ)))
+
+-- LOG-T-5.5 to LOG-C-5.8.
+noncomputable def canonical (Δ : Set Form) (i : Nat) : Bool := by
+  classical
+  exact decide (Form.atom i ∈ Δ)
+
+theorem truth (hm : Maximal Consistent Δ) (C : Form) :
+    Holds (canonical Δ) C ↔ C ∈ Δ := by
+  induction C with
+  | atom i => simp [Holds,eval,canonical]
+  | bot =>
+    have hn : Form.bot ∉ Δ := fun hb => hm.1 (.hyp hb)
+    simp [Holds,eval,hn]
+  | imp A B ih ik => rw [holds_imp, ih, ik, imp_mem_iff hm]
+
+theorem consistent_sat (h : Consistent Γ) : Sat Γ := by
+  obtain ⟨D,sub,hm⟩ := lindenbaum h
+  exact ⟨canonical D, fun A ha => (truth hm A).mpr (sub ha)⟩
+
+theorem completeness (h : Entails Γ A) : Derives Γ A := by
+  by_contra d
+  have c : Consistent (insert (neg A) Γ) := fun e => d (.classical e)
+  exact counterexample.mp h (consistent_sat c)
+
+theorem compactness : Sat Γ ↔ ∀ F : Set Form, F.Finite → F ⊆ Γ → Sat F := by
+  constructor
+  · rintro ⟨v,hv⟩ F _ sub
+    exact ⟨v,fun A ha => hv A (sub ha)⟩
+  · intro h
+    by_contra hn
+    obtain ⟨F,fin,inc,d⟩ := (completeness (unsat_bot.mp hn)).finite_support
+    exact unsat_bot.mpr d.sound (h F fin inc)
+
+theorem finite_entailment (h : Entails Γ A) :
+    ∃ F : Set Form, F.Finite ∧ F ⊆ Γ ∧ Entails F A := by
+  obtain ⟨F,fin,inc,d⟩ := (completeness h).finite_support
+  exact ⟨F,fin,inc,d.sound⟩
+
+#print axioms hasArrow
+#print axioms shape_example
+#print axioms Holds
+#print axioms Satisfies
+#print axioms Entails
+#print axioms Sat
+#print axioms holds_imp
+#print axioms holds_neg
+#print axioms sat_insert
+#print axioms counterexample
+#print axioms unsat_bot
+#print axioms semantic_deduction
+#print axioms Derives.weaken
+#print axioms Derives.add
+#print axioms discharge_support
+#print axioms Derives.finite_support
+#print axioms deduction
+#print axioms cut
+#print axioms negation_rules
+#print axioms by_cases_rule
+#print axioms Derives.sound
+#print axioms Consistent
+#print axioms consistent_extension
+#print axioms chain_cover
+#print axioms lindenbaum
+#print axioms mem_iff_provable
+#print axioms neg_mem_iff
+#print axioms imp_mem_iff
+#print axioms canonical
+#print axioms truth
+#print axioms consistent_sat
+#print axioms completeness
+#print axioms compactness
+#print axioms finite_entailment
 end Tokuron.LOG
