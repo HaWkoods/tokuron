@@ -1,0 +1,131 @@
+\documentclass[a4paper,11pt,nomag,dvipdfmx]{jsarticle}
+\input{../../tex/tokuron-preamble.tex}
+\usepackage{booktabs,array,tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{ink}{HTML}{15394C}
+\definecolor{sea}{HTML}{006B68}
+\definecolor{rust}{HTML}{9A491F}
+\definecolor{mist}{HTML}{E8F3F1}
+\definecolor{sand}{HTML}{F9EEE4}
+\hypersetup{pdftitle={変数変換公式はどこまで簡単に証明できるか},pdfauthor={特論},colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea}
+\tokuronheader{特別講義\quad 変数変換公式}
+\fancyhead[L]{\small\color{ink}特論\quad 変数変換公式\quad\textcolor{sea}{\rightmark}}
+\renewcommand{\sectionmark}[1]{\markright{第\thesection 回}}
+\def\theHstatement{\arabic{section}.\arabic{statement}}
+\newcommand{\itm}[3]{\par\medskip\Needspace{3\baselineskip}\noindent
+\refstepcounter{statement}\label{#3}{\color{sea}\bfseries #1~\thestatement}\,\textbf{（#2）}\quad\ignorespaces}
+\newcommand{\topic}[1]{\par\medskip\Needspace{4\baselineskip}\noindent{\color{ink}\bfseries #1}\par\nobreak}
+\newcommand{\road}[3]{\par\noindent{\small\textcolor{sea}{\bfseries 前提}\quad #1\par
+\noindent\textcolor{rust}{\bfseries 依存の点検}\quad #2\par}\smallskip\noindent#3\par}
+\def\pf{\proofhead}
+\def\sol{\solutionhead}
+\def\fin{\proofend}
+\def\R{\mathbb R}
+\def\Q{\mathbb Q}
+\def\Hh{\mathcal H}
+\def\cc{C_c}
+\def\dd{\,d}
+\def\eps{\varepsilon}
+\def\ind{\mathbf 1}
+\def\id{\mathrm{id}}
+\def\trp{\mathsf T}
+\def\p{\partial}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\diver}{div}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\def\J{J_T}
+\def\RR{\R^n}
+\def\dx{\dd x}
+\def\dy{\dd y}
+\def\dz{\dd z}
+\newcommand{\stitle}[1]{\textcolor{sea}{\textbf{#1}}}
+\allowdisplaybreaks[1]
+\raggedbottom
+\begin{document}
+\thispagestyle{empty}
+\noindent\textcolor{sea}{\bfseries 特論\qquad 特別講義\quad 02}\hfill
+{\small 2026年12月17日\quad 初稿確認版}
+\par\smallskip\noindent{\color{sea}\rule{\linewidth}{1.1pt}}\par
+\vspace{9mm}
+{\noindent\color{ink}\Huge\bfseries 変数変換公式はどこまで\par
+\noindent 簡単に証明できるか\par}
+\medskip
+{\noindent\large ルベーグ積分，微分形式，幾何学的測度論からの九つの証明\par}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+\begin{scope}[scale=2.9]
+\fill[mist] (0,0) rectangle (1,1);
+\fill[sea!28] (0,.4) rectangle (1,.6);
+\foreach \a in {0,0.2,...,1}{
+\draw[ink!60] (\a,0)--(\a,1) (0,\a)--(1,\a);}
+\draw[ink,thick] (0,0) rectangle (1,1);
+\draw[rust,very thick] (0,.5)--(1,.5);
+\end{scope}
+\draw[->,ink,thick] (3.45,1.45)--(6.25,1.45) node[midway,above] {$T$};
+\node at (4.85,1.04) {$J_T=1$};
+\begin{scope}[xshift=68mm,scale=2.9]
+\fill[mist] (0,0)--(1,0) plot[domain=0:1] ({1+\x*\x},\x)--(1,1) plot[domain=1:0] ({\x*\x},\x);
+\fill[sea!28] (.16,.4)--(1.16,.4) plot[domain=.4:.6] ({1+\x*\x},\x)--(.36,.6) plot[domain=.6:.4] ({\x*\x},\x);
+\foreach \a in {0,0.2,...,1}{
+\draw[ink!60] plot[domain=0:1] ({\a+\x*\x},\x);
+\draw[ink!60] ({\a*\a},\a)--({1+\a*\a},\a);}
+\draw[ink,thick] (0,0)--(1,0) plot[domain=0:1] ({1+\x*\x},\x)--(1,1) plot[domain=1:0] ({\x*\x},\x);
+\draw[rust,very thick] (.25,.5)--(1.25,.5);
+\end{scope}
+\end{tikzpicture}
+
+\small $T(x,y)=(x+y^2,y)$．高さ $y$ ごとに横へずらすと，長方形は曲がっても切断の長さは保たれる．
+\end{center}
+\topic{この一枚の図から}
+横線の長さを高さについて積分すれば，図の二つの領域の面積は等しい．
+一般の微分同相でも，一変数ずつ動かせないだろうか．あるいは，各点の近くを拡大し，
+線形写像についての公式だけで計算できないだろうか．この二つの問いから出発し，
+曲面上の面積と境界積分まで進む．
+\topic{前提と範囲}
+線形代数学 I・II の基本行列，行列式と内積，微分積分学 II の微分法と逆関数定理，
+解析学 II の測度・積分・収束定理・積測度を前提とする．第4回のみ Jordan 体積の公式，
+第9回は Radon--Nikodym の定理を用いる．微分形式は必要な部分を座標で導入する．
+\par\medskip
+\noindent\stitle{先に一つだけ証明を読むなら}\quad 第1回で目標を確認し，第2・3回から第8回へ進む．
+巻末に証明の依存表，例題・演習には各問の直後に解答を付した．
+\par\medskip\noindent{\small 本稿は全15回の確認版である．全論証の形式検証および独立査読は完了していない．}
+\clearpage
+\thispagestyle{plain}
+\tableofcontents
+\topic{読み方}
+\begin{tabular}{@{}p{.23\linewidth}p{.67\linewidth}@{}}
+\toprule
+知りたいこと & 読む順序と，それぞれの終点\\
+\midrule
+仮定を減らす & 第2，3，8回．非負関数と片側の評価だけで，積分と極限を等号で交換する負担を省く．\\[3pt]
+微積分から進む & 第4，5，6回．既知の体積公式，座標の分解，微分の一様評価を比べる．\\[3pt]
+密度を計算する & 第7，9回．像側での平均と定義域側での体積比で，逆数が出る場所を確かめる．\\[3pt]
+面積を統一する & 第10，11，14回．等次元の式から離れ，曲面の面積と水準集合の積分を扱う．\\[3pt]
+境界を使う & 第12，13回．次元を一つ下げる方法と，変形のために次元を一つ上げる方法を比べる．\\
+\bottomrule
+\end{tabular}
+\par\medskip
+\noindent 各回で定義から演習までを通し番号とし，本文中の番号から該当箇所へ移動できる．
+第1回で掲げる公式は証明すべき目標である．以後の各証明が別の章の結論を使うときは，その旨を明記する．
+\input{01.tex}
+\input{02.tex}
+\input{03.tex}
+\input{04.tex}
+\input{05.tex}
+\input{06.tex}
+\input{07.tex}
+\input{08.tex}
+\input{09.tex}
+\input{10.tex}
+\input{11.tex}
+\input{12.tex}
+\input{13.tex}
+\input{14.tex}
+\input{15.tex}
+\input{references.tex}
+\end{document}

@@ -1,0 +1,105 @@
+\lecture{水準集合に沿って積分する}
+\road{等次元の変数変換，定理\ref{area}，逆関数定理，Tonelli の定理．}
+{この回では変数変換を証明済みの結果として使う．第14回から第11回へ結論を戻さない．}
+{平面を直線で切る Fubini の定理で，直線を曲線に置き換えると何が起きるだろうか．
+水準集合の中での伸びと，水準から次の水準へ移る速さを分けると，必要な係数が見える．}
+
+\itm{定義}{沈め込みと横方向の倍率}{submersion}
+$1\le m<n$，$W\subset\RR$ を開集合とする．$C^1$ 写像 $u:W\to\R^m$ が
+各点で $\rank Du=m$ を満たすとき沈め込みという．このとき
+\[
+ J_m u(x)=\sqrt{\det(Du(x)Du(x)^\trp)}
+\]
+とおく．第11回と積の順が逆である．今回は $Du$ の行ベクトルの Gram 行列を用いる．
+$Du^\trp Du$ は核をもつので，その $n$ 次の行列式は常に零となる．
+
+\itm{補題}{局所座標と倍率の分離}{block}
+任意の $a\in W$ の開近傍 $W_a$ 上で，$x$ の $n-m$ 個の成分を選んだ座標射影を $z(x)$ とし，
+$x\mapsto (u(x),z(x))$ が像への微分同相になるようにできる．
+この逆を $\Phi:\Omega\to W_a$，$(y,z)\mapsto x$ とすると
+\begin{equation}\label{split}
+ J_m u(\Phi(y,z))|\det D\Phi(y,z)|
+        =\sqrt{\det((D_z\Phi)^\trp D_z\Phi)} .
+ \tag{G}
+\end{equation}
+\pf $Du(a)$ の独立な $m$ 列を選び，残りの座標を $z$ とする．合成した座標系の
+微分行列は正則なので逆関数定理を使える．一点を固定し $A=Du(x),B=D_y\Phi,C=D_z\Phi$
+と略す．$u(\Phi(y,z))=y$ を微分すると $AB=I_m,AC=0$．従って $C$ の列は
+$\ker A$ の基底である．$\RR=(\ker A)^\perp\oplus\ker A$ に適合する正規直交基底で
+\[
+ A=(A_0\ \ 0),\qquad
+ D\Phi=(B\ \ C)=
+ \begin{pmatrix}B_0&0\\ B_1&C_1\end{pmatrix},\qquad A_0B_0=I_m .
+\]
+正規直交基底への変更で行列式の絶対値は変化しない．
+$J_m u=|\det A_0|,\ |\det D\Phi|=|\det B_0|\,|\det C_1|$ であり，
+右辺は $|\det C_1|$ である．これで \eqref{split} を得る．\fin
+
+\itm{定理}{沈め込みの余面積公式}{coarea}
+$u:W\to\R^m$ が沈め込みのとき，任意の非負 Borel 関数 $f$ に対して
+\begin{equation}\label{coareaeq}
+ \int_W f(x)J_m u(x)\dx=
+ \int_{\R^m}\left(\int_{u^{-1}(\{y\})} f(p)\dd\Hh^{n-m}(p)\right)\dy .
+ \tag{C}
+\end{equation}
+\pf まず $W_a$ 上で証明する．左辺を逆写像 $\Phi$ によって変数変換し，
+補題\ref{block}を用いると
+\[
+ \int_{\R^m}\int_{\Omega_y}
+       f(\Phi(y,z))\sqrt{\det((D_z\Phi)^\trp D_z\Phi)}\dz\dy ,
+ \qquad \Omega_y=\{z:(y,z)\in\Omega\}
+\]
+となる．$\Omega$ の外では積を $0$ として Tonelli の定理を適用した．固定した $y$ に対し
+$z\mapsto\Phi(y,z)$ は単射はめ込みで，像はちょうど $W_a\cap u^{-1}(\{y\})$．
+定理\ref{area}により内側の積分はこの水準集合上の $f$ の積分である．この表示によって
+内側の積分が $y$ の可測関数であることも分かる．
+最後に $W_a$ から選んだ可算被覆を互いに素な Borel 集合に分割し，各指示関数を $f$ に掛けて
+局所公式を加える．各水準の上でも分割は互いに素であり，単調収束により \eqref{coareaeq} を得る．\fin
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=1.2]
+\foreach \r in {.45,.82,1.19}{\draw[sea] (0,0) circle (\r);}
+\draw[->,ink] (0,0)--(1.46,0) node[below]{$r$};
+\draw[rust,very thick] (.82,0) arc (0:145:.82);
+\draw[->,ink] (1.88,.1)--(3.58,.1) node[above,midway]{$u(x)=|x|$};
+\draw[->] (4,0)--(6.41,0);
+\foreach \r in {.45,.82,1.19}{\draw[sea,thick] ({4+1.6*\r},-.11)--({4+1.6*\r},.11);}
+\fill[rust] (5.312,0) circle(2pt) node[below=3pt] {$r$};
+\node[above] at (5.12,.39){\small 一つの半径};
+\end{tikzpicture}
+\end{center}
+\noindent 半径ごとの円周積分を足すと，平面上の積分が得られる．円周の長さに半径の因子が含まれている．
+
+\itm{例題}{極座標の半径因子}{polar}
+$W=\R^2\setminus\{0\},\ u(x)=|x|$ とする．非負 Borel 関数 $f$ の積分を半径と角度で表せ．
+\sol $Du=x^\trp/|x|$ なので $J_1u=1$．半径 $r>0$ の円を
+$\theta\mapsto(r\cos\theta,r\sin\theta)$，$0<\theta<2\pi$ で一度たどると速さは $r$ である．
+抜けた一点の長さは $0$ なので，定理\ref{area}と \eqref{coareaeq} から
+\[
+ \int_W f(x)\dx=\int_0^\infty\int_0^{2\pi}
+           f(r\cos\theta,r\sin\theta)\,r\dd\theta\dd r .
+\]
+原点の平面測度も $0$ である．\fin
+
+\itm{問}{斜めの直線で切る}{diagonal}
+$u(x_1,x_2)=x_1+x_2$ の水準を $(t,s-t)$ と表示し，\eqref{coareaeq} の係数を確認せよ．
+\sol $J_1u=\sqrt2$，水準の速度も $\sqrt2$．両辺で打ち消し合い，
+$\int f(x)\dx=\int_\R\int_\R f(t,s-t)\dd t\dd s$ となる．\fin
+
+\itm{問}{面積と余面積の境目}{boundarydim}
+$m=n$ で水準上の測度を点の個数と解釈したとき，式は何を表すか．
+\sol 内積分は各原像における $f$ の値の和であり，単射なら一項だけである．
+$J_nu=|\det Du|$ なので，重複度付きの面積公式と整合する．
+この観察だけで定理\ref{coarea}の証明の前提を取り除くことはできない．\fin
+
+\topic{最近の論文との接点}
+Esmayli，Goldstein，Haj{\l}asz \cite{metricpaper} は，Euclid 空間の部分集合から
+距離空間への Lipschitz 写像を対象に，距離の一次近似を与える計量微分と，
+計量的な陰関数定理から余面積公式を論じている．第7節の系7.9が変数変換を与え，
+第9節の余面積公式の証明中でそれが使われる．この順序は本稿で確認した依存と共通する．
+ここで証明したのは $C^1$ 沈め込みの場合であり，距離空間版の仮定や可測性の議論を
+この短い座標計算で代用することはできない．
+
+Hashash \cite{hashash} の論文は Sobolev 写像に対して近似微分による Jacobian と
+原像上の和を比較する．第11回で微分の連続性により一つの球全体で得た距離比較を，
+より弱い微分可能性のもとでどのような部分集合上に確保できるかが，先へ進む際の問いとなる．
