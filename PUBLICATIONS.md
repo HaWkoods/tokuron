@@ -2,6 +2,14 @@
 
 公開・確認版の版情報と原稿・検証記録の対応。制作規約は[AGENTS.md](AGENTS.md)。
 
+## 2026年12月17日　Fourier解析学　第1稿・確認版（執筆中）
+
+三年次後期の[Fourier解析学](https://hawkoods.github.io/tokuron/#FOU)を掲載。[公開PDF](https://hawkoods.github.io/tokuron/pdf-clarity/FOU.pdf)はA4縦・32頁・全15回。全128項目のうち例題28題・問34題はすべて解答付き。全項目の形式検証・独立査読・意味依存監査は未完了。[制作・検査記録](verification/drafts/FOU-review.md) と [組版記録](https://github.com/HaWkoods/tokuron/actions/runs/49883860909) を参照。
+
+| 科目・PDF | ID | 頁 | TeX | 知識台帳 | 校正 |
+| --- | --- | ---: | --- | --- | --- |
+| [Fourier解析学](docs/pdf-clarity/FOU.pdf) | FOU | 32 | [原稿](https://github.com/HaWkoods/tokuron/tree/5e95b3f3724672e650dffb3fd7ca79882879d448/lectures/FOU) | [台帳](registry/knowledge/FOU.json) | [指摘・訂正コメント](https://hawkoods.github.io/tokuron/review.html?course=FOU) |
+
 ## 2026年12月17日　数理論理学　第3稿・改訂確認版
 
 [公開PDF](https://hawkoods.github.io/tokuron/pdf-clarity/LOG-rev3.pdf) では、通常の数学の命題、論理式、式について述べる命題の関係を明記した。命題1.14、例題1.15・4.11を追加。全15回、A4縦、全218項目（問50問）。全項目の形式検証と独立査読は未完。[改訂・検査記録](verification/drafts/LOG-propositions-20261217.md) と [組版記録](https://github.com/HaWkoods/tokuron/actions/runs/49858192869) を参照。
