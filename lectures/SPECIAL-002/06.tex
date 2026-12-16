@@ -1,0 +1,79 @@
+\lecture{小さな立方体の歪みを抑える}
+\road{立方体による Lebesgue 外測度，平均値の評価，行列式の連続性，第2・3回．}
+{Lipschitz 写像の体積評価を被覆から証明する．面積公式や測度の微分定理は使わない．}
+{微分が単位行列に近いなら，体積はほとんど変わらないはずである．
+ここで「ほとんど」が極限で消えるように，最初の被覆から定数を正確に保つ．}
+
+\itm{補題}{最大値ノルムでの被覆}{cube}
+$|x|_\infty=\max_i|x_i|$ とする．$E\subset\RR$ 上の写像 $F:E\to\RR$ が
+$|F(x)-F(z)|_\infty\le L|x-z|_\infty$ を満たすとき，$L>0$ なら
+\[
+ \lambda_n^*(F(E))\le L^n\lambda_n^*(E)
+\]
+である．星は外測度を表す．
+\pf 一辺 $\ell$ の軸平行な立方体 $Q$ 内の二点の最大値距離は $\ell$ 以下である．
+従って $F(E\cap Q)$ は各座標の上限と下限の差が $L\ell$ 以下であり，
+一辺 $L\ell$ の閉立方体に入る．$E$ の可算立方体被覆について足し，下限をとる．
+立方体に限ってよいのは，有限辺長の直方体を細かい等間隔格子で覆うと，
+総体積が直方体の体積に収束するからである．可算個の箱の誤差は第 $j$ 番目を
+$\eps 2^{-j}$ 以下にできる．\fin
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=1.45]
+\draw[ink] (0,0) rectangle (1.25,1.25);
+\fill[sea!25] (.06,.32)--(.75,1.16)--(1.19,.94)--(.84,.18)--cycle;
+\node at (.62,.6) {$E\cap Q$};
+\draw[<->] (0,-.13)--(1.25,-.13) node[midway,below]{$\ell$};
+\draw[->,sea,thick] (1.54,.63)--(2.94,.63) node[midway,above] {$F$};
+\begin{scope}[xshift=3.22cm]
+\draw[ink,dashed] (0,-.1) rectangle (1.5,1.4);
+\fill[sea!25] (0,.28) to[bend left] (1,1.4)--(1.5,.95)--(.32,-.1)--cycle;
+\node at (.8,.65) {$F(E\cap Q)$};
+\draw[<->] (0,-.23)--(1.5,-.23) node[midway,below]{$L\ell$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\noindent 覆う箱の中心は像の一点に固定しない．各座標の最小側に箱を合わせると，余計な係数 $2$ を避けられる．
+
+\itm{定理}{証明三　両側の局所比較}{compare}
+微分同相 $T$ について \eqref{volgoal} が成立する．
+\pf 任意の実数 $t>1$ と $a\in U$ に対し，$A=DT(a)$，
+$H(x)=A^{-1}(T(x)-T(a))$ とおく．$DH(a)=I_n$ と $\J(a)>0$ より，$a$ の小さい開立方体 $W$ 上で
+\[
+ \norm{DH-I_n}_\infty\le 1-t^{-1},\qquad
+ t^{-1}\J(a)\le \J(x)\le t\J(a)
+\]
+とできる．行列のノルムは最大値ノルムから誘導される作用素ノルムである．
+$H-\id$ を $W$ 内の線分に沿って積分すると，任意の $x,z\in W$ について
+\[
+ t^{-1}|x-z|_\infty\le |H(x)-H(z)|_\infty
+ \le (2-t^{-1})|x-z|_\infty\le t|x-z|_\infty .
+\]
+最後は $(t-1)^2\ge0$ による．$H$ とその逆に補題\ref{cube}を使う．
+任意の Borel 集合 $E\subset W$ について定理\ref{affine}も合わせて
+\[
+ t^{-n}\J(a)\lambda_n(E)\le \lambda_n(T(E))
+       \le t^n\J(a)\lambda_n(E).
+\]
+一方，$\int_E\J$ は $\J(a)\lambda_n(E)$ の $t^{-1}$ 倍と $t$ 倍の間にある．ゆえに
+\[
+ t^{-(n+1)}\int_E\J\dx\le\lambda_n(T(E))\le t^{n+1}\int_E\J\dx .
+\]
+両端の係数は $a$ に依存しない．補題\ref{patch}で $U$ 全体に拡張してから $t\downarrow1$
+とする．積分が無限大のときは下界だけで足りる．命題\ref{complete}により結論を得る．\fin
+
+\itm{例題}{線形近似の誤差を測る}{quadratic}
+$H(x,y)=(x+y^2,y)$ が $|y|<r$ の帯上でどれだけ恒等写像に近いか評価せよ．
+\sol 任意の $|y|,|w|<r$ に対し $|y^2-w^2|\le2r|y-w|$ であり，
+$H-\id$ の Lipschitz 定数を $2r$ にとれる．$r<1/2$ なら距離比は
+$1-2r$ 以上 $1+2r$ 以下となる．実際の面積倍率は切断から正確に $1$ である．\fin
+
+\itm{問}{係数を失うとき}{rough}
+補題\ref{cube}で一辺 $2L\ell$ の箱しか取らなければ，最後に何が残るか．
+\sol 上界に $2^n$，下界に $2^{-n}$ が残る．$t$ を $1$ に近づけても
+二つの評価は一致しない．零集合を零集合へ移す用途にはこの粗い評価で足りる．\fin
+
+\itm{問}{逆の定義域の凸性}{nonconvex}
+$H(W)$ が凸でなくても逆の評価を使えたのはなぜか．
+\sol 下界に $x=H^{-1}(u),z=H^{-1}(v)$ を代入すれば逆の評価を得る．
+線分を使った場所は $W$ の中だけである．\fin

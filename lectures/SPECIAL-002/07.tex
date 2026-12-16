@@ -1,0 +1,71 @@
+\lecture{局所平均の極限を計算する}
+\road{Tonelli の定理，優収束定理，アフィン変換，逆写像の微分．}
+{第5・6回の結論を使わない．拡大時に行う置換は平行移動と一様な伸縮だけである．}
+{像の一点の近くに運ばれた量を平均する．全平均は積分の順を替えれば求まり，
+一点での極限は微分を使えば求まる．この二通りの計算を結ぶのが優収束定理である\cite{netuka}．}
+
+\itm{定義}{平均をとる核}{kernel}
+$\rho$ を $\RR$ 上の非負連続関数で，台が閉単位球に含まれ，$\int\rho=1$ となるものとする．
+例えば $(1-|u|)_+$ をその積分で割ればよい．$r>0$ に対して $\rho_r(u)=r^{-n}\rho(u/r)$ とし，
+$g\in\cc^+(V)$ に対し $y\in\RR$ で
+\[
+ F_r(y)=\int_U g(Tx)\J(x)\rho_r(Tx-y)\dx
+\]
+とおく．$g$ は $V$ の外で $0$ に延長する．この延長は連続である．
+
+\itm{補題}{平均を全部足す}{mass}
+$r>0$ によらず $\int_{\RR}F_r(y)\dy=\int_U g(Tx)\J(x)\dx$ である．
+\pf $x$ を固定すれば定理\ref{affine}により $\int_{\RR}\rho_r(Tx-y)\dy=1$ である．
+非負 Borel 関数について Tonelli の定理で $y$ を先に積分すると結論を得る．\fin
+
+\itm{補題}{拡大後の台の一様評価}{support}
+$K=\supp g\ne\varnothing$ とする．十分小さな $\delta>0$ をとれば，
+$0<r<\delta$ で $F_r$ の台は $K_\delta=\{y:\dist(y,K)\le\delta\}\subset V$ に入る．
+さらに $y\in K_\delta$ に対し，$a=S(y)$ と置いて $x=a+rz$ と書くと，
+被積分関数が消えない $z$ は $y,r$ によらない有界な球に入る．
+\pf $K$ のコンパクト性から $K_{2\delta}\subset V$ と選べる．被積分関数が正なら
+$Tx\in K$ かつ $|Tx-y|\le r$ なので $y\in K_\delta$．$y$ と $Tx$ を結ぶ線分は
+$K_{2\delta}$ に含まれる．この集合上で $\norm{DS}$ の上界を $L>0$ とすれば
+\[
+ |z|=r^{-1}|S(Tx)-S(y)|\le Lr^{-1}|Tx-y|\le L .
+\]
+$L$ は $K$ と $\delta$ を固定した段階で選べる．\fin
+
+\itm{定理}{証明四　優収束による局所平均法}{averaging}
+第1回の \eqref{cov} が成り立つ．
+\pf $g=0$ は明らかなので補題\ref{support}の記号を使う．$y\in K_\delta$ を固定して
+$x=a+rz$ と置くと，$r^n$ と $r^{-n}$ が打ち消し合い
+\[
+ F_r(y)=\int_{(U-a)/r} g(T(a+rz))\J(a+rz)
+       \rho\left(\frac{T(a+rz)-T(a)}r\right)\dz .
+\]
+定義域外で被積分関数を $0$ とする．各 $z$ は十分小さな $r$ で域内に入り，
+微分可能性より被積分関数は $g(y)\J(a)\rho(DT(a)z)$ に収束する．
+$M=\sup_{x\in S(K)}g(Tx)\J(x)$ は有限で，支配関数は
+$M\norm{\rho}_\infty\ind_{\{|z|\le L\}}$ でよい．従って優収束と定理\ref{affine}から
+\[
+ \lim_{r\downarrow0}F_r(y)
+   =g(y)\J(a)\int_{\RR}\rho(DT(a)z)\dz
+   =g(y)\J(a)\frac1{\J(a)}=g(y).
+\]
+$K_\delta$ の外でも極限は $0=g(y)$．同じ支配関数の積分を $C$ とすれば
+$F_r\le C\ind_{K_\delta}$．今度は $y$ について優収束を使い，補題\ref{mass}から
+$\int_Vg=\int_U(g\circ T)\J$ を得る．補題\ref{entry}と命題\ref{complete}で終わる．\fin
+
+\itm{例題}{縮める写像と広がる台}{largekernel}
+$n=1,\ T(x)=x/2$ とする．$\rho(u)=(1-|u|)_+$ のとき，拡大後の核は
+$|z|\le1$ だけで積分してよいか．
+\sol 核は $\rho(z/2)$ で，台は $[-2,2]$ である．$[-1,1]$ に限ると積分は
+$2\int_0^1(1-z/2)\dz=3/2$ であり，全積分 $2$ に足りない．
+文献\cite{netuka}の補題2の計算を読む際には，元の核の台と，微分写像による
+その逆像を区別する．補題\ref{support}がこの問題を処理している．\fin
+
+\itm{問}{逆写像を使う箇所}{inversecontrol}
+$S$ の微分の有界性は，どの変数の支配に使ったか．
+\sol $|Tx-y|\le r$ から $|x-Sy|\le Lr$ を得て $z$ の積分範囲を固定した．
+$y$ の範囲自体は $Tx\in K$ と核の台だけで制限できる．\fin
+
+\itm{問}{平均の質量}{normalization}
+$\int\rho=c>0$ としたとき，どの式が変わるか．
+\sol 補題\ref{mass}の右辺は $c$ 倍となり，点ごとの極限も $cg(y)$ となる．
+両辺を $c$ で割れば同じ公式を得る．\fin
