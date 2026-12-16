@@ -454,7 +454,7 @@ theorem valuation_derivation (v : Nat → Bool) (A : Form) (Γ : Set Form)
       exact .hyp (by simpa [literal, show v i = true from hv] using h)
     · intro hv
       exact .hyp (by simpa [literal, show ¬ v i = true from hv] using h)
-  | bot => exact ⟨fun h => by cases h, fun _ => .impI (.hyp (Set.mem_insert _ _))⟩
+  | bot => exact ⟨(fun h => by cases h), fun _ => .impI (.hyp (Set.mem_insert _ _))⟩
   | imp A B ih ik =>
     obtain ⟨a,na⟩ := ih (fun i hi => inc i (by simp [atoms,hi]))
     obtain ⟨b,nb⟩ := ik (fun i hi => inc i (by simp [atoms,hi]))
@@ -533,7 +533,7 @@ theorem term_recursion (a : α → S) (m : ∀ {n}, L.Functions n → (Fin n →
     ∃! g : L.Term α → S, (∀ x, g (.var x) = a x) ∧
       (∀ {n} (f : L.Functions n) (ts : Fin n → L.Term α),
         g (.func f ts) = m f (fun i => g (ts i))) := by
-  refine ⟨termFold a m, ⟨fun _ => rfl, fun _ _ _ => rfl⟩, ?_⟩
+  refine ⟨termFold a m, ⟨fun _ => rfl, fun {_} _ _ => rfl⟩, ?_⟩
   rintro g ⟨hvar,hfunc⟩
   funext t
   induction t with
