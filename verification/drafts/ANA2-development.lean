@@ -178,3 +178,43 @@ theorem rn_finite_ae (μ ν : Measure α) [SigmaFinite ν] :
 #print axioms rn_finite_ae
 
 end Tokuron.ANA2
+
+/- ANA2-C-13.16.  Independent of the nonlinear Jacobian formula.
+   In finite dimension a continuous linear equivalence represents a nonsingular
+   matrix.  NullMeasurableSet is measurability in the completion of volume. -/
+namespace Tokuron.ANA2
+
+variable {n : ℕ}
+
+theorem affine_image_volume
+    (B : (Fin n → ℝ) ≃L[ℝ] (Fin n → ℝ)) (b : Fin n → ℝ) (s : Set (Fin n → ℝ)) :
+    volume ((fun x => B x + b) '' s) =
+      ENNReal.ofReal |LinearMap.det (B : (Fin n → ℝ) →ₗ[ℝ] (Fin n → ℝ))| * volume s := by
+  calc
+    _ = volume ((fun y => y + b) '' (B '' s)) := by rw [image_image]
+    _ = volume (B '' s) := by rw [image_add_right, measure_preimage_add_right]
+    _ = _ := Measure.addHaar_image_continuousLinearEquiv volume B s
+
+theorem affine_image_nullMeasurable
+    (B : (Fin n → ℝ) ≃L[ℝ] (Fin n → ℝ)) (b : Fin n → ℝ)
+    {s : Set (Fin n → ℝ)} (hs : NullMeasurableSet s volume) :
+    NullMeasurableSet ((fun x => B x + b) '' s) volume := by
+  let f : (Fin n → ℝ) → (Fin n → ℝ) := fun x => B x + b
+  have hc : Continuous f := B.continuous.add continuous_const
+  have hi : Function.Injective f := by
+    intro x y h
+    exact B.injective (add_right_cancel (show B x + b = B y + b from h))
+  rcases hs.exists_measurable_subset_ae_eq with ⟨t, hts, ht, hte⟩
+  have hnull : volume (f '' (s \ t)) = 0 := by
+    dsimp only [f]
+    rw [affine_image_volume, (ae_eq_set.1 hte).2, mul_zero]
+  have heq : f '' s =ᵐ[volume] f '' t := by
+    have hu : s = t ∪ (s \ t) := by simp [union_eq_self_of_subset_left hts]
+    rw [hu, image_union]
+    exact union_ae_eq_left_of_ae_eq_empty (ae_eq_empty.mpr hnull)
+  exact (ht.image_of_continuousOn_injOn hc.continuousOn hi.injOn).nullMeasurableSet.congr heq.symm
+
+#print axioms affine_image_volume
+#print axioms affine_image_nullMeasurable
+
+end Tokuron.ANA2
