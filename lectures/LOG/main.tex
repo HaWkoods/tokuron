@@ -1,8 +1,11 @@
 % !TeX program = pLaTeX
+\RequirePackage{fix-cm}
 \documentclass[a4paper,11pt,nomag,dvipdfmx]{jsarticle}
 \input{../../tex/tokuron-preamble.tex}
 \usepackage{lmodern}
 \renewcommand{\lecture}[1]{\par\Needspace{8\baselineskip}\section{#1}}
+\let\logstatement\statement
+\renewcommand{\statement}[2]{\par\Needspace{3\baselineskip}\logstatement{#1}{#2}}
 \raggedbottom
 \tokuronheader{数理論理学}
 \title{数理論理学\\\large 全15回・改訂確認版（第3稿）}
