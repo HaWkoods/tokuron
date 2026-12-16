@@ -578,3 +578,99 @@ theorem formula_substitution {n : Nat} (φ : L.BoundedFormula α n)
 #print axioms formula_coincidence
 #print axioms formula_substitution
 end Tokuron.LOG
+
+-- LOG 2026-12-17. Read a formula using ordinary propositions, keeping
+-- syntax, truth under one valuation, and validity as separate objects.
+namespace Tokuron.LOG
+
+def reading (P : Nat → Prop) : Form → Prop
+  | .atom i => P i
+  | .bot => False
+  | .imp A B => reading P A → reading P B
+
+-- LOG-P-1.14. Only the letters actually occurring in the tree matter.
+theorem holds_iff_reading (P : Nat → Prop) (v : Nat → Bool) (A : Form)
+    (h : ∀ i ∈ atoms A, v i = true ↔ P i) :
+    Holds v A ↔ reading P A := by
+  induction A with
+  | atom i => exact h i (by simp [atoms])
+  | bot => simp [Holds, eval, reading]
+  | imp A B ha hb =>
+    have a := ha (fun i hi => h i (by simp [atoms, hi]))
+    have b := hb (fun i hi => h i (by simp [atoms, hi]))
+    rw [holds_imp, reading, a, b]
+
+-- D-2.1. Agreement under every valuation does not imply syntactic identity.
+theorem distinct_equivalent_formulas (i : Nat) :
+    Form.atom i ≠ neg (neg (.atom i)) ∧
+    ∀ v : Nat → Bool, Holds v (.atom i) ↔ Holds v (neg (neg (.atom i))) := by
+  constructor
+  · intro h
+    cases h
+  · intro v
+    rw [holds_neg, holds_neg, Classical.not_not]
+
+-- D-3.1 and T-4.1. A tree witnesses derivability. The statement about
+-- every valuation follows by a theorem about trees.
+theorem identity_proof (A : Form) : Derives ∅ (.imp A A) :=
+  .impI (.hyp (Set.mem_insert A ∅))
+
+theorem identity_valid (A : Form) : Entails ∅ (.imp A A) :=
+  (identity_proof A).sound
+
+theorem true_but_not_valid (i : Nat) :
+    Holds (fun _ => true) (.atom i) ∧ ¬ Entails ∅ (.atom i) := by
+  refine ⟨rfl, fun h => ?_⟩
+  have bad := h (fun _ => false) (by simp [Satisfies])
+  cases bad
+
+#print axioms reading
+#print axioms holds_iff_reading
+#print axioms distinct_equivalent_formulas
+#print axioms identity_proof
+#print axioms identity_valid
+#print axioms true_but_not_valid
+end Tokuron.LOG
+
+-- LOG-W-8.12. One closed sentence, two interpretations of its domain.
+namespace Tokuron.LOG.OrderExample
+open FirstOrder Language
+
+inductive Relation : Nat → Type where
+  | lt : Relation 2
+
+def lang : Language := ⟨fun _ => Empty, Relation⟩
+def less : lang.Relations 2 := Relation.lt
+
+def interpret {M : Type} [LT M] : ∀ {n}, Relation n → (Fin n → M) → Prop
+  | _, .lt, t => t 0 < t 1
+
+local instance orderInterpretation {M : Type} [LT M] : lang.Structure M where
+  funMap := fun {_} f => Empty.elim f
+  RelMap := @interpret M _
+
+def higher : lang.Sentence :=
+  BoundedFormula.all (BoundedFormula.ex
+    (less.boundedFormula₂ (.var (.inr 0)) (.var (.inr 1))))
+
+theorem meaning (M : Type) [LT M] :
+    M ⊨ higher ↔ ∀ x : M, ∃ y : M, x < y := by
+  simp only [higher, Sentence.Realize, Formula.Realize, BoundedFormula.realize_all,
+    BoundedFormula.realize_ex, BoundedFormula.realize_rel₂, Term.realize_var, Sum.elim_inr]
+  exact Iff.rfl
+
+theorem two_structures : (Nat ⊨ higher) ∧ ¬ (Fin 2 ⊨ higher) := by
+  constructor
+  · exact (meaning Nat).mpr (fun x => ⟨x + 1, Nat.lt_succ_self x⟩)
+  · intro h
+    obtain ⟨y, hy⟩ := (meaning (Fin 2)).mp h 1
+    exact Nat.not_le_of_lt y.isLt (show 2 ≤ y.val from hy)
+
+#print axioms lang
+#print axioms less
+#print axioms interpret
+#print axioms orderInterpretation
+#print axioms higher
+#print axioms meaning
+#print axioms two_structures
+end Tokuron.LOG.OrderExample
