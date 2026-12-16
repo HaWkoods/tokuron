@@ -110,3 +110,45 @@ $f(x)=\prod_{j=1}^d f_j(x_j)$（$x\in\Rd$）の変換を求めよ。
 与えられた関数についてTonelliの定理から $\norm f_1=\prod_j\norm{f_j}_1<\infty$。
 任意の $\xi\in\Rd$ を固定する。指数因子も座標ごとの積となるので、
 解析学 II 定理13.2により $\wh f(\xi)=\prod_{j=1}^d\wh{f_j}(\xi_j)$ である。\proofend
+
+\statement{例題}{（周期化と切断の違い）}
+$a>0$ とし、実直線上で $f(x)=e^{-ax}$（$x\ge0$）、$f(x)=0$（$x<0$）とする。
+$L>0$ を固定し、$0\le x<L$ で
+\[
+ u_L(x)=f(x),\qquad v_L(x)=\sum_{n=0}^\infty f(x+nL)
+\]
+と定め、どちらも周期 $L$ で延長する。二つの第 $k$ Fourier係数（$k\in\Z$）を
+$\wh f$ を用いて表し、違いを説明せよ。
+\solutionhead
+任意の実数 $\xi$ を固定する。$|e^{-(a+2\pi i\xi)x}|=e^{-ax}$（$x\ge0$）で
+あるから積分は絶対収束し、
+\[
+ \wh f(\xi)=\lim_{R\to\infty}\frac{1-e^{-(a+2\pi i\xi)R}}{a+2\pi i\xi}
+ =\frac1{a+2\pi i\xi}.
+\]
+周期関数と第 $k$ 指数因子の積は周期 $L$ なので、係数の積分区間は
+$[0,L]$ でよい。実際、$[-L/2,0]$ の部分を $L$ だけずらすと $[L/2,L]$ となる。
+任意の整数 $k$ について $e^{-2\pi i k}=1$ を使えば
+\[
+ c_k(u_L)=\frac{1-e^{-aL}}{L(a+2\pi i k/L)},\qquad
+ c_k(v_L)=\frac{1}{L(a+2\pi i k/L)}=\frac1L\wh f(k/L).
+\]
+第2式には $v_L(x)=e^{-ax}/(1-e^{-aL})$ を用いた。切断では $x\ge L$ の部分を
+捨て、周期化では各区間からその分を加える。$k=0$ の式は、捨てた積分が
+$e^{-aL}/a$ であることも示す。\proofend
+
+\statement{問}{（格子に載らない周波数）}
+$f\in L^1(\R)$ がある $R>0$ について $[-R,R]$ の外で a.e. に消えるとする。
+任意の実数 $\xi$ と各正整数 $L>2R$ について $k_L$ を $L\xi$ に最も近い整数の一つとする。
+命題1.1の係数に対して $|L c_{k_L}-\wh f(\xi)|\le\pi R\norm f_1/L$ を示せ。
+\solutionhead
+$\xi,L$ を固定する。$|k_L/L-\xi|\le1/(2L)$ が成り立つ。
+二つの指数の差は、指数因子を周波数で微分して両周波数の間で積分すれば、
+絶対値が $2\pi |x|\,|k_L/L-\xi|$ 以下である。従って
+\[
+ |L c_{k_L}-\wh f(\xi)|
+ \le 2\pi |k_L/L-\xi|\int_{-R}^R |x|\,|f(x)|\diff x
+ \le\frac{\pi R}{L}\norm f_1 .
+\]
+この上界は $\xi$ に依存しない。周波数を一つ近似することと、
+全周波数の和を積分へ移すことは別の問題である。\proofend

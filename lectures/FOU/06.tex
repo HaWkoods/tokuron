@@ -44,7 +44,7 @@ $\wh{G_t}(\xi)=e^{-\pi t|\xi|^2}$（$\xi\in\Rd$）。
 \foreach \a in {-1,1} {\draw(\a,.045)--(\a,-.045)node[below]{$\a$};}
 \draw[thick,domain=-2:2,samples=101]plot(\x,{exp(-pi*\x*\x)});
 \draw[very thick,dashed,domain=-2:2,samples=101]plot(\x,{2*exp(-4*pi*\x*\x)});
-\node[left] at (0,2){$2$};\node[right] at (.54,1){$1$};
+\node[left] at (0,2){$2$};\draw[thin] (0,1)--(.6,1) node[right]{$1$};
 \begin{scope}[shift={(6.1,0)}]
 \draw[->](-2.25,0)--(2.25,0)node[right]{$\xi$};
 \draw[->](0,0)--(0,2.37)node[above]{$\wh{G_t}$};
@@ -94,3 +94,35 @@ $B>0$、$0<q<1$ とする。$\wh{G_t}(\xi)\ge q$ がすべての $|\xi|\le B$ �
 \solutionhead
 任意の $t>0$ でこの球上の最小値は $e^{-\pi tB^2}$。
 対数を取って $0<t\le\log(1/q)/(\pi B^2)$ を得る。\proofend
+
+\statement{例題}{（斜めに広がる二変数のGauss関数）}
+$\R^2$ 上で $f(x_1,x_2)=\exp(-\pi((x_1+x_2)^2+4x_2^2))$ とする。
+変換を求め、変数間の混合が周波数側でどう現れるか調べよ。
+\solutionhead
+$u=x_1+x_2,\ v=2x_2$ とおけば
+$x_1=u-v/2,\ x_2=v/2$ である。従って絶対Jacobianは $1/2$、
+$\xi=(\xi_1,\xi_2)$ に対して $x\cdot\xi=u\xi_1+v(\xi_2-\xi_1)/2$ となる。
+定理6.1と変数変換から
+\[
+ \wh f(\xi_1,\xi_2)
+ =\frac12\exp\left(-\pi\left(\xi_1^2+\frac{(\xi_2-\xi_1)^2}{4}\right)\right).
+\]
+$x_1+x_2$ に対して $\xi_2-\xi_1$ という差が現れるのは、位相の内積で変数を戻す際に
+逆行列の転置が作用するためである。原点で $1/2$ となることは $f$ の積分とも一致する。\proofend
+
+\statement{命題}{（Gauss平均と二階微分）}
+$f:\R\to\R$ は二階連続微分可能で $f,f',f''$ は有界とする。
+任意の $x\in\R$ に対し
+\[
+ \lim_{t\downarrow0}\frac{(G_t*f)(x)-f(x)}{t}=\frac1{4\pi}f''(x).
+\]
+\proofhead
+$f$ と $x$ を固定する。$G_t$ の幅が $\sqrt t$ なので $y=\sqrt t\,u$ と置換する。
+例題4.9の積分表示を使い、$\int uG_1(u)\diff u=0$ に注意すれば
+\[
+ \frac{(G_t*f)(x)-f(x)}t
+ =\int_{\R}u^2G_1(u)\left(\int_0^1(1-s)f''(x-s\sqrt t\,u)\diff s\right)\diff u .
+\]
+内側は固定した $u$ で $f''(x)/2$ に収束し、絶対値は $\norm{f''}_\infty/2$ 以下である。
+例題6.5で $\int u^2 G_1(u)\diff u=1/(2\pi)$ だったから、優収束で主張を得る。
+特にパラメータを $4\pi t$ と取れば差商の極限の係数は $1$ になる。\proofend

@@ -69,7 +69,7 @@ $A$ の外で a.e. に $0$ なら $|A|\,|E|\ge1$ である。
 $\norm f_2^2=\int_A|f_c|^2\le |A|\sup_x|f_c(x)|^2
 \le |A|\,|E|\norm f_2^2$。正の数 $\norm f_2^2$ で割ればよい。\proofend
 
-\statement{定理}{（二重の帯域制限の不可能性）}
+\statement{定理}{（関数とその変換がともに有界な台を持つ場合）}
 $f\in L^2(\R)$ とする。ある $R,B>0$ について $f$ が $[-R,R]$ の外で、
 $\Fou_2 f$ が $[-B,B]$ の外で、それぞれ a.e. に消えるなら $f=0$ a.e. である。
 \proofhead
@@ -101,3 +101,45 @@ $\int \xi^2|\wh b(\xi)|^2\diff\xi$ を比較し、定理15.2の仮定との関�
 $\sin^2(\pi\xi)/\pi^2$ だから長さ1の各整数区間で積分が $1/(2\pi^2)$ となり発散する。
 矩形は急減少関数の滑らかさを欠く。二乗積分そのものは保存されても、
 周波数の二次モーメントが有限になるとは限らない。\proofend
+
+\statement{命題}{（二つの領域から漏れる量）}
+$A,E\subset\Rd$ を有限測度の可測集合とする。
+$f\in L^2(\Rd)$ は $\norm f_2=1$ を満たすとし、$F=\Fou_2 f$ とおく。
+位置と周波数で指定した領域の外にある部分のノルムを
+\[
+ \varepsilon=\norm{\ind_{\Rd\setminus A} f}_2,\qquad
+ \delta=\norm{\ind_{\Rd\setminus E} F}_2
+\]
+と定める。このとき $\sqrt{1-\varepsilon^2}\le\sqrt{|A|\,|E|}+\delta$ が成立する。
+特に $\varepsilon+\delta<1$ なら $|A|\,|E|\ge(1-\varepsilon-\delta)^2$。
+\proofhead
+与えられた $A,E,f$ に対し $g=P_E f$ とおく。
+定理10.3より $\norm{f-g}_2=\delta$、直交性から $\norm g_2\le1$。
+従って命題10.4で $g$ の連続代表元を $g_c$ と書くと
+\[
+ \begin{aligned}
+ \sqrt{1-\varepsilon^2}
+   &=\norm{\ind_A f}_2\\
+   &\le\norm{\ind_Ag}_2+\norm{\ind_A(f-g)}_2\\
+   &\le |A|^{1/2}\sup_x|g_c(x)|+\delta\\
+   &\le |A|^{1/2}|E|^{1/2}\norm g_2+\delta .
+ \end{aligned}
+\]
+ここで $0\le\varepsilon\le1$ だから
+$1-\varepsilon\le\sqrt{1-\varepsilon^2}$ である。
+$1-\varepsilon-\delta>0$ の場合は移項して両辺を二乗できる。\proofend
+
+\statement{例題}{（標本化と集中の両立）}
+実直線上で $B>0$ とし、$f\in\mathcal H_{[-B,B]}$、$\norm f_2=1$ とする。
+長さ $L$ の区間 $J$ に二乗積分の $90\%$ 以上が入るには、
+$L$ が標本化定理の標本間隔に対して少なくともどの程度必要か。
+\solutionhead
+仮定は $\int_J|f(x)|^2\diff x\ge 9/10$ である。命題15.8で
+$A=J$、$E=[-B,B]$ と取ると $\varepsilon^2\le1/10$、$\delta=0$。従って
+\[
+ \frac9{10}\le 1-\varepsilon^2\le 2BL,\qquad
+ L\ge\frac9{10}\,\frac1{2B}.
+\]
+これは必要条件であり、この長さで必ず達成できるとは主張していない。
+第11回で標本値を一つだけ残して作った関数は、他の格子点では消えるが
+その間には裾が残っている。格子上での零点と、区間全体での消滅とは異なる。\proofend

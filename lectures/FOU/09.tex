@@ -85,3 +85,45 @@ $\Fou_2(\tau_a f)(\xi)=e^{-2\pi i a\cdot\xi}(\Fou_2 f)(\xi)$ が a.e. で成立�
 $a,f$ を固定し、定理8.3で $f$ の急減少近似列を選ぶ。平行移動と絶対値1の
 関数による乗算はどちらも $L^2$ ノルムを保存する。
 命題2.1を列の各項に用い、定理9.1により両辺の $L^2$ 極限を取ればよい。\proofend
+
+\statement{定理}{（二乗可積分関数の畳み込みの積分表示）}
+$f,g\in L^2(\Rd)$、$F=\Fou_2 f$、$H=\Fou_2 g$ とする。
+$FH\in L^1(\Rd)$ であり、各 $x\in\Rd$ で
+\[
+ (f*g)(x)=\int F(\xi)H(\xi)e^{2\pi i x\cdot\xi}\diff\xi .
+\]
+\proofhead
+任意の $f,g$ を固定する。Cauchy--Schwarzから
+$\norm{FH}_1\le\norm F_2\norm H_2=\norm f_2\norm g_2$。
+定理8.3により $L^2$ で $f,g$ に近づく $\varphi_n,\psi_n\in\Sc$ をそれぞれ選ぶ。
+各 $n$ に対して $\varphi_n*\psi_n$ は定理3.2で可積分であり、定理3.8で連続である。
+変換は定理3.5から $\wh{\varphi_n}\wh{\psi_n}$ に等しく可積分なので、
+定理7.3により求める式がこれらの近似関数で成立する。
+
+左辺は定理3.8の評価を差に使えば一様収束する。右辺についても
+\[
+ \begin{aligned}
+ \norm{\wh{\varphi_n}\wh{\psi_n}-FH}_1
+ &\le \norm{\wh{\varphi_n}-F}_2\norm{\wh{\psi_n}}_2
+       +\norm F_2\norm{\wh{\psi_n}-H}_2\\
+ &=\norm{\varphi_n-f}_2\norm{\psi_n}_2
+       +\norm f_2\norm{\psi_n-g}_2\longrightarrow0 .
+ \end{aligned}
+\]
+最後は $\norm{\psi_n}_2$ の有界性による。逆向きの積分はこの $L^1$ 誤差で
+全点一様に評価できるので、両辺の極限を取れる。\proofend
+
+\statement{例題}{（sincの再現性）}
+実直線上で $s(x)=\sinc(x)$ とおく。$s*s$ を求め、
+任意の整数 $m,n$ について $\ip{\tau_m s}{\tau_n s}$ を計算せよ。
+\solutionhead
+例題9.4より $\Fou_2 s=[\ind_{[-1/2,1/2]}]$ である。
+この指示関数は二乗しても変わらないので、定理9.7により
+\[
+ (s*s)(x)=\int_{-1/2}^{1/2}e^{2\pi i x\xi}\diff\xi=s(x)
+\]
+がすべての $x$ で成立する。$s$ が実数値の偶関数であることと変数の平行移動により
+$\ip{\tau_m s}{\tau_n s}=(s*s)(n-m)=s(n-m)$ である。
+従って $m=n$ では $1$、異なる整数なら $0$ となる。
+畳み込みは絶対収束しても、結果の $s$ は $L^1$ に属さない。
+この例で定理3.5を直接適用することはできない。\proofend

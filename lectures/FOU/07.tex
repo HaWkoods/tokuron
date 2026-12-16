@@ -92,3 +92,46 @@ $f,\wh f\in L^1(\Rd)$ に対して $\wh{\wh f}(x)$ を $f$ で表せ。
 定理7.3を $-x$ で読めば $\wh{\wh f}(x)=f(-x)$ a.e. である。
 反転 $Rh(x)=h(-x)$ は命題2.1により $\Fou R=R\Fou$ を満たす。
 従って $\Fou\invF f=\Fou R\Fou f=R\Fou^2 f=f$ a.e. となる。\proofend
+
+\statement{定理}{（三角形の重みによる反転）}
+$f\in L^1(\R)$ とする。$R>0$、$x\in\R$ に対して
+\[
+ A_R f(x)=\int_{-R}^R\left(1-\frac{|\xi|}{R}\right)
+                 \wh f(\xi)e^{2\pi i x\xi}\diff\xi
+\]
+とおけば、$\norm{A_R f-f}_1\to0$（$R\to\infty$）である。
+さらに代表元 $f$ の連続点 $x$ では $A_R f(x)\to f(x)$ となる。
+\proofhead
+$f$ と任意の $R>0$ を固定する。$T(\xi)=\max(1-|\xi|,0)$ と置く。
+問3.6と命題2.1から $T(\xi/R)$ の逆向きの積分は $K_R(y)=R\sinc^2(Ry)$ である。
+$\wh f$ の積分表示を代入したときの二重絶対積分は
+$\norm f_1\int T(\xi/R)\diff\xi=R\norm f_1$ だから、
+命題7.1と同様に順序を変えて $A_R f=K_R*f$ を得る。
+例題7.5で $\int\sinc^2=1$ を示したので、例題4.5において幅を $1/R$ と取れば
+定理4.4からノルム収束を得る。
+
+連続点 $x$ と任意の $\varepsilon>0$ を取る。$|y|<\delta$ で
+$|f(x-y)-f(x)|<\varepsilon$ となる $\delta>0$ を選ぶ。
+$|y|\ge\delta$ では $K_R(y)\le1/(\pi^2Ry^2)$ なので
+\[
+ |A_R f(x)-f(x)|
+ \le\varepsilon+\frac{\norm f_1}{\pi^2R\delta^2}
+           +\frac{2|f(x)|}{\pi^2R\delta}.
+\]
+先に $R\to\infty$ とし、次に $\varepsilon$ を任意に小さくすればよい。\proofend
+
+\statement{問}{（周波数の切断を平均する）}
+$f\in L^1(\R)$、$x\in\R$ に対して
+$D_s f(x)=\int_{-s}^{s}\wh f(\xi)e^{2\pi i x\xi}\diff\xi$（$s\ge0$）とおく。
+任意の $R>0$ について $R^{-1}\int_0^R D_s f(x)\diff s=A_R f(x)$ を示せ。
+$D_R f$ 自身に対しても、定理7.8の近似単位の証明をそのまま使えるだろうか。
+\solutionhead
+$f,x,R$ を固定する。積分領域は $|\xi|\le s\le R$ で有限測度を持ち、
+被積分関数は絶対値 $\norm f_1$ 以下である。各 $\xi$ で $s$ の範囲の長さは
+$R-|\xi|$ なので積分の順序を交換すれば主張を得る。
+一方で重みなしの核は
+\[
+ \int_{-R}^R e^{2\pi i y\xi}\diff\xi=2R\sinc(2Ry)
+\]
+であり、例題1.4から絶対可積分でない。切断を平均したことで、核の非負性と
+絶対可積分性の両方が得られた。平均前の収束をこの証明からは結論できない。\proofend

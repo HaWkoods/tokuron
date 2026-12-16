@@ -81,3 +81,49 @@ $\lambda>0$ として $f(x)=\cos(2\pi\lambda x)$ とする。Poisson積分の振
 \solutionhead
 命題14.2で $\xi=\lambda$ として指数関数の畳み込みの実部を取ると
 $P_y*f=e^{-2\pi y\lambda} f$。従って $y=(\log2)/(2\pi\lambda)$ である。\proofend
+
+\statement{命題}{（境界の二つの側からの寄与）}
+$f:\R\to\C$ は有界可測で、ある $a\in\R$ において有限な左右の極限
+$L_-=\lim_{x\uparrow a}f(x)$、$L_+=\lim_{x\downarrow a}f(x)$ を持つとする。
+任意の実数 $c$ に対して
+\[
+ \lim_{y\downarrow0}(P_y*f)(a+cy)
+ =\left(\frac12-\frac{\arctan c}{\pi}\right)L_-
+ +\left(\frac12+\frac{\arctan c}{\pi}\right)L_+ .
+\]
+\proofhead
+$f,a,c$ を固定する。積分の変数を $s=yv$ と置換すると
+\[
+ (P_y*f)(a+cy)=\int_\R \frac{f(a+y(c-v))}{\pi(1+v^2)}\diff v .
+\]
+各 $v<c$ では引数は $a$ の右から、各 $v>c$ では左から近づく。
+$v=c$ は一点だけである。$|f|\le M$ となる定数 $M$ を取れば
+$M/(\pi(1+v^2))$ が可積分な支配関数になる。従って極限は
+\[
+ L_+\int_{-\infty}^c\frac{\diff v}{\pi(1+v^2)}
+ +L_-\int_c^\infty\frac{\diff v}{\pi(1+v^2)} .
+\]
+各積分を逆正接で表すと主張を得る。垂直に近づくときは $c=0$ なので、
+左右の値の算術平均となる。\proofend
+
+\statement{例題}{（同じ境界値で解が異なる場合）}
+上半平面で調和な関数が各点で境界値 $0$ を取るなら、それだけで関数は恒等的に
+$0$ といえるか。さらに、$L^2$ の境界収束を課した場合も調べよ。
+\solutionhead
+$u(x,y)=y$ は調和であり境界で $0$ になるが内部で正である。
+ただし $y>0$ を固定したときこれは $L^2(\R)$ に属さない。
+そこで $A=[1,2]$ として
+\[
+ v(x,y)=\int_A\sinh(2\pi y\xi)e^{2\pi i x\xi}\diff\xi,\qquad
+ \sinh s=(e^s-e^{-s})/2
+\]
+と構成する。$y$ を有界な区間に限ると被積分関数と二階までの導関数は
+$A$ 上で一様に有界なので積分下で微分できる。$x$ と $y$ による二階微分の和は $0$。
+また命題9.2と定理9.1により
+\[
+ 0<\norm{v(\cdot,y)}_2^2=\int_1^2 \sinh^2(2\pi y\xi)\diff\xi
+ \le \sinh^2(4\pi y)\quad(y>0).
+\]
+従って $L^2$ でも境界値は $0$ になるが、内部では消えていない。
+定理14.3の解では $\norm{u(\cdot,y)}_2\le\norm f_2$ が全高さで成立するのに対し、
+ここでは大きな $y$ でノルムが少なくとも $\sinh(2\pi y)$ まで増大する。\proofend

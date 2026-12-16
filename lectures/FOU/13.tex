@@ -48,8 +48,11 @@ $-4\pi^2|\xi|^2$ と、空間の二階微分で現れる因子の和 $\sum_j(2\p
 $f\in L^2(\Rd)$ とし、定理13.3の解に対して $E(t)=\norm{u(t,\cdot)}_2^2$ とおく。
 各 $t>0$ で $E'(t)=-2\sum_{j=1}^d\norm{\partial_j u(t,\cdot)}_2^2$ となる。
 \proofhead
-$f$ と任意の $t>0$ を固定する。$F=\Fou_2 f$ と書けば定理9.1により
-$E(t)=\int e^{-8\pi^2t|\xi|^2}|F(\xi)|^2\diff\xi$。時間を $t/2$ 以上に制限すれば
+$f$ と任意の $t>0$ を固定する。$F=\Fou_2 f$ とおく。定理9.1から
+\[
+ E(t)=\int e^{-8\pi^2t|\xi|^2}|F(\xi)|^2\diff\xi .
+\]
+時間を $t/2$ 以上に制限すれば
 微分後も $|F|^2$ の定数倍で抑えられるので
 \[
  E'(t)=-8\pi^2\int|\xi|^2e^{-8\pi^2t|\xi|^2}|F(\xi)|^2\diff\xi .
@@ -80,3 +83,42 @@ $\norm f_2$ を $\norm{S_t f}_2$ で上から評価せよ。
 \solutionhead
 $D$ 上では $m_t(\xi)\ge e^{-4\pi^2tB^2}$。定理9.1で積分を比較すれば
 $\norm f_2\le e^{4\pi^2tB^2}\norm{S_t f}_2$。帯域を広げるとこの定数も大きくなる。\proofend
+
+\statement{命題}{（熱によって失われるエネルギーの総量）}
+$f\in L^2(\Rd)$ とし、$u$ を定理13.3の解とする。このとき
+\[
+ 2\int_0^\infty \sum_{j=1}^d\norm{\partial_j u(t,\cdot)}_2^2\diff t=\norm f_2^2 .
+\]
+\proofhead
+$f$ を任意に固定する。$E(t)=\norm{u(t,\cdot)}_2^2$ とする。
+命題13.4で得た $E'$ は各正時刻の近傍で同じ可積分関数により支配される積分だから連続である。
+従って $0<a<b<\infty$ に対し
+\[
+ 2\int_a^b\sum_{j=1}^d\norm{\partial_j u(t,\cdot)}_2^2\diff t=E(a)-E(b).
+\]
+整数 $n\ge2$ について $a=1/n$、$b=n$ とする。左辺の被積分関数は非負なので
+単調収束を適用できる。右辺の第1項は命題13.2により $\norm f_2^2$ に、
+第2項は問13.6により $0$ に収束する。初期値 $f$ の微分を仮定せずに済むのは、
+初めから $t=0$ を含む区間で微分していないからである。\proofend
+
+\statement{例題}{（長時間で初期値のどの情報が残るか）}
+$f\in L^1(\Rd)\cap L^2(\Rd)$ とし、$M=\int f(x)\diff x$ とおく。
+$u$ を定理13.3の解とすると
+\[
+ \lim_{t\to\infty}\sup_{z\in\Rd}
+ \left|t^{d/2}u(t,\sqrt t\,z)-M H_1(z)\right|=0
+\]
+となることを示せ。
+\solutionhead
+仮定の $f$ について、命題9.2により $F=\wh f$ を変換の連続代表元に取る。
+定理13.3の積分で $\eta=\sqrt t\,\xi$ と置換すると
+\[
+ t^{d/2}u(t,\sqrt t\,z)=
+ \int e^{-4\pi^2|\eta|^2}F(\eta/\sqrt t)e^{2\pi i z\cdot\eta}\diff\eta .
+\]
+一方 $H_1$ は $e^{-4\pi^2|\eta|^2}$ の逆変換である。従って求める差の上限は
+$\int e^{-4\pi^2|\eta|^2}|F(\eta/\sqrt t)-F(0)|\diff\eta$ 以下である。
+命題2.2から各 $\eta$ で被積分関数は $0$ に近づく。
+支配関数に $2\norm f_1 e^{-4\pi^2|\eta|^2}$ を取れるので結論を得る。
+固定した尺度での二乗平均は消えるが、横の長さを $\sqrt t$、高さを $t^{-d/2}$ の
+単位で見ると、初期値の全積分だけで決まる形が現れる。\proofend

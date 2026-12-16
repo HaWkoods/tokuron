@@ -95,3 +95,44 @@ $t>0$ を固定する。区間 $[-t,t]$ のうち $y\le x$ の部分の割合を
 任意の $t>0$ について積分は $2-1=1$。$|x|\le t$ で高さ $3/(4t)$、
 $t<|x|\le2t$ で $-1/(4t)$、他では $0$ なので $\norm{J_t}_1=2$。
 任意の $\delta>0$ について $t<\delta/2$ で外側の寄与は消える。\proofend
+
+\statement{命題}{（近似の誤差と核の広がり）}
+$0<\alpha\le1$ とする。$K\in L^1(\Rd)$ は $\int K=1$ を満たし、
+$M_\alpha=\int |y|^\alpha|K(y)|\diff y<\infty$ と仮定する。
+$t>0$ について $K_t(x)=t^{-d}K(x/t)$ とおく。
+有界関数 $f:\Rd\to\C$ がすべての $x,z\in\Rd$ について
+$|f(x)-f(z)|\le L|x-z|^\alpha$ を満たすとする。ここで $L\ge0$ は定数である。このとき
+\[
+ \sup_x|(K_t*f)(x)-f(x)|\le L M_\alpha t^\alpha .
+\]
+\proofhead
+仮定の $\alpha,K,f,L$ と任意の $t>0$ を固定する。$f$ は仮定から連続である。
+各 $x\in\Rd$ に対し積分の変数を $y=tu$ とすれば
+\[
+ (K_t*f)(x)-f(x)=\int K(u)\{f(x-tu)-f(x)\}\diff u .
+\]
+括弧内の絶対値は $Lt^\alpha|u|^\alpha$ 以下である。
+仮定のモーメントが有限なので積分してから $x$ について上限を取れる。\proofend
+
+\statement{例題}{（対称な平均が一次の誤差を消す理由）}
+$f:\R\to\R$ は二階連続微分可能で、$M=\sup_x|f''(x)|<\infty$ とする。
+$t>0$ に対し、対称な平均 $A_t f$ と片側の平均 $B_t f$ を
+\[
+ A_t f(x)=\frac1{2t}\int_{-t}^t f(x-y)\diff y,\qquad
+ B_t f(x)=\frac1t\int_0^t f(x-y)\diff y
+\]
+と定める。両者の一次までの近似と誤差を求めよ。
+\solutionhead
+任意の $x,y\in\R$ に対し、微積分の基本定理を二回使うと
+\[
+ f(x-y)=f(x)-yf'(x)+y^2\int_0^1(1-s)f''(x-sy)\diff s .
+\]
+最後の項の絶対値は $My^2/2$ 以下である。$y$ の平均は $[-t,t]$ では $0$、
+$[0,t]$ では $t/2$ となる。一方 $y^2$ の平均はどちらも $t^2/3$ だから
+\[
+ |A_t f(x)-f(x)|\le Mt^2/6,\qquad
+ |B_t f(x)-f(x)+(t/2)f'(x)|\le Mt^2/6 .
+\]
+例えば $f(x)=x^2$ なら $A_t f(x)=x^2+t^2/3$、
+$B_t f(x)=x^2-tx+t^2/3$ であり、両方の評価で等号が成立する。
+ここでは有限区間の積分を直接扱ったため、$f$ 自身に大域的な有界性を要求していない。\proofend

@@ -91,3 +91,42 @@ $f\in\Sc(\Rd)$ の $\norm{\nabla f}_2^2:=\sum_{j=1}^d\norm{\partial_j f}_2^2$
 任意の $j$ について定理8.4を $\partial_j f$ に適用し、定理5.4を用いる。
 $\sum_j|2\pi i\xi_j|^2=4\pi^2|\xi|^2$ なので
 $\norm{\nabla f}_2^2=4\pi^2\int|\xi|^2|\wh f(\xi)|^2\diff\xi$ となる。\proofend
+
+\statement{定理}{（微分方程式への反転公式の適用）}
+任意の $f\in\Sc(\Rd)$ に対し $u-\Delta u=f$ を満たす $u\in\Sc(\Rd)$ がただ一つ存在する。
+この解は $\norm u_2\le\norm f_2$、$\norm{\Delta u}_2\le\norm f_2$ を満たす。
+\proofhead
+$f$ を固定する。例題5.5より解の変換は
+$H(\xi)=m(\xi)\wh f(\xi)$、$m(\xi)=(1+4\pi^2|\xi|^2)^{-1}$ に限る。
+候補を戻すには $H$ が急減少することを確認すればよい。
+$q(\xi)=1+4\pi^2|\xi|^2$ と書く。多項式 $p$ と正整数 $k$ に対して
+\[
+ \partial_j\left(\frac p{q^k}\right)=
+ \frac{q\,\partial_j p-kp\,\partial_jq}{q^{k+1}} .
+\]
+従って $m$ の各導関数は多項式を $q$ のべきで割った形になる。$q\ge1$ なので
+絶対値は多項式程度の増加である。一方、定理5.4で $\wh f$ の各導関数は
+任意の多項式の増加を打ち消す。積を微分して各項を評価すれば $H\in\Sc$。
+命題8.1より $u=\invF H\in\Sc$ で $\wh u=H$。すると
+$\wh{u-\Delta u}=qH=\wh f$ となり、存在と一意性が従う。
+最後に $0<m\le1$、$0\le4\pi^2|\xi|^2m(\xi)\le1$ だから、定理8.4により
+\[
+ \norm u_2=\norm{m\wh f}_2\le\norm f_2,\qquad
+ \norm{\Delta u}_2=\norm{(1-m)\wh f}_2\le\norm f_2 .
+\]
+これらの評価は右辺の小さな変更に対する解の変化にも、差を取って適用できる。\proofend
+
+\statement{例題}{（実直線での解の積分表示）}
+$f\in\Sc(\R)$ に対し、定理8.8で得た $u$ を $f$ と指数関数の積分で表せ。
+\solutionhead
+$k(x)=e^{-|x|}/2$ と置く。例題2.7に $a=1$ を用いると $\wh k=m$。
+$k,f$ は可積分なので定理3.5と系7.4から $u=k*f$ a.e.。
+定理3.8により $k*f$ は連続であり、等式は全点で成立する。従って
+\[
+ u(x)=\tfrac12 e^{-x}\int_{-\infty}^{x}e^y f(y)\diff y
+       +\tfrac12 e^x\int_x^\infty e^{-y} f(y)\diff y .
+\]
+右辺の二項をそれぞれ $A(x),B(x)$ とおく。微積分の基本定理から
+$A'=-A+f/2$、$B'=B-f/2$。よって $u'=-A+B$、
+$u''=A+B-f=u-f$ となる。例題5.8で計算した原点の境界項は、ここでの
+二つの $f/2$ に対応している。\proofend
