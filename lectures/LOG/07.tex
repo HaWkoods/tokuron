@@ -10,6 +10,8 @@ $L$ 式 $A$ の中の項に現れる変数 $x$ に注目する．その位置を
  \operatorname{FV}(\forall x A)&=\operatorname{FV}(A)\setminus\{x\}.
 \end{align*}
 自由変数を持たない論理式を\textbf{文}（閉論理式，閉文）と呼び，$L$ 文全体を $\mathsf{Sent}(L)$ と書く．ここでは自由変数を持つ式を開論理式と呼ぶ．同じ名前の変数が一つの式の中で自由な出現と束縛された出現の両方を持つことがある．
+\par
+ここで「文」は記号の並び方だけで判定できる用語である．例えば二項関係記号 $<$ と相異なる変数 $x,y$ に対し，$x<y$，$\exists y(x<y)$，$\forall x\exists y(x<y)$ の自由変数の集合は順に $\{x,y\}$，$\{x\}$，$\varnothing$ である．最後の式は文である．まだ $<$ の意味も，$x,y$ が値を取る集合も指定していない．これらを指定したときに何を述べる文になるかを第8回で調べる．
 \statement{例題}{（出現位置の区別）}一項関係記号 $P$，二項関係記号 $R$ と相異なる変数 $x,y$ に対し，$A=(P(x)\to\forall x\,R(x,y))$ の自由変数集合を求めよ．
 \solutionhead 最初の $x$ は自由であるが $R$ の第一引数の $x$ は束縛されている．従って $\operatorname{FV}(A)=\{x,y\}$．$\forall x A$ の自由変数は $y$ のみであり，$\forall y\forall x A$ は文となる．\proofend
 \statement{定義}{（項への同時代入）}一階言語 $L$ を固定する．写像 $\sigma:V\to\operatorname{Term}(L)$ を代入と呼び，項 $t$ に代入して得る項 $t[\sigma]$ を，変数 $x$ と関数記号 $f\in F_n$ に対し

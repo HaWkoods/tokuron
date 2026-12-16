@@ -4,13 +4,13 @@
 \[
  S\vdash \exists x A\to A[t/x]
 \]
-となることをいう．このとき $t$ をこの存在文に対する証人項という．ここで要求するのは含意の導出であり，$\exists x A$ 自体の導出は仮定しない．もし $S\vdash\exists x A$ も成り立てば，含意除去で $S\vdash A[t/x]$ が従う．特に，毎回 $t$ を定数記号に取れるとき，$S$ は\textbf{定数による証人性}を持つという．一般の閉項には $f(c)$ のように定数記号そのものではないものもある．以下の構成では新定数 $c$ を選び，文 $\exists x A\to A[c/x]$ を仮定に加える．この文を\textbf{証人公理}という．
+となることをいう．このとき $t$ をこの存在文に対する証人項という．ここで要求するのは含意の導出であり，$\exists x A$ 自体の導出は仮定しない．もし $S\vdash\exists x A$ も成り立てば，含意除去で $S\vdash A[t/x]$ が従う．特に，毎回 $t$ を定数記号に取れるとき，$S$ は\textbf{定数による証人性}を持つという．一般の閉項には $f(c)$ のように定数記号そのものではないものもある．以下の構成では新定数 $c$ を選び，文 $\exists x A\to A[c/x]$ を仮定に加える．この文を\textbf{証人公理}という．この公理の中での $\exists x$ は対象言語の量化子である．それに対し，「ある閉項 $t$ が存在する」は，こちらが拡大した言語の記号列の中から一つを選べるというメタ言語の主張である．
 \statement{命題}{（証人公理の無矛盾性）}$T$ は $L$ の無矛盾な理論，$x$ は変数，$A$ は $\operatorname{FV}(A)\subset\{x\}$ となる $L$ 式とする．$c$ を $L$ にない新しい定数とすれば，$L(c)$ の理論
 \[
  T'=T\cup\{\exists x A\to A[c/x]\}
 \]
 は無矛盾である．
-\proofhead $H=\exists x A\to A[c/x]$ とおき，$T,H\vdash_{L(c)}\bot$ と仮定する．演繹定理から $T\vdash\neg H$．命題論理の恒真式 $\neg(p\to q)\to p$ と $\neg(p\to q)\to\neg q$ で，$p$ に $\exists x A$，$q$ に $A[c/x]$ を代入する．系11.6と含意除去により
+\proofhead $H=\exists x A\to A[c/x]$ とおき，$T,H\vdash_{L(c)}\bot$ と仮定する．演繹定理から $T\vdash_{L(c)}\neg H$．命題論理の恒真式 $\neg(p\to q)\to p$ と $\neg(p\to q)\to\neg q$ で，$p$ に $\exists x A$，$q$ に $A[c/x]$ を代入する．系11.6と含意除去により
 \[
  T\vdash_{L(c)}\exists x A,\qquad T\vdash_{L(c)}\neg A[c/x].
 \]

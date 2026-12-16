@@ -6,6 +6,11 @@
  \text{任意の評価 }v\text{ に対し }v\models\Gamma\text{ なら }v\models A.
 \]
 $\Gamma\models A$ が成り立たないことを $\Gamma\not\models A$ と書く．このとき $\Gamma$ を満たし $A$ を満たさない評価をこの帰結に対する反例という．空集合はどの評価も満たすので，$\varnothing\models A$ は全ての評価が $A$ を満たすことを意味する．$\varnothing\models A$ を $\models A$ と略し，このとき $A$ を恒真式と呼ぶ．$\Gamma,A$ は $\Gamma\cup\{A\}$ を表す．二式 $A,B$ の評価値が全ての評価で一致するとき両者は論理的に同値であるという．
+\par\smallskip\noindent
+\textbf{一つの評価と全ての評価．}\quad
+第1回冒頭の約束で $p_0$ を読めば，対応する評価 $v$ で $v\models p_0$ である．それでも $\not\models p_0$ である．実際，全ての変数に0を与える評価 $w$ では $w\not\models p_0$ となる．これは「全ての評価で $p_0$ が真である」という主張への反例である．非負整数 $n$ に対して $n+1$ が存在する事実はそのままである．
+\par
+さらに，$p_0$ と $\neg\neg p_0$ はどの評価でも真理値が一致する（命題1.8）．しかし後者は略記を展開すると $((p_0\to\bot)\to\bot)$ であり，前者とは異なる式である．二式が等しいこと，一つの評価で値が一致すること，全ての評価で値が一致することを区別する．
 \statement{命題}{（帰結と反例）}任意の式集合 $\Gamma\subset\mathsf{Form}$ と論理式 $A$ について，次は同値である．
 \[
  \Gamma\models A,\qquad
@@ -22,7 +27,7 @@ $\Gamma\models A$ が成り立たないことを $\Gamma\not\models A$ と書く
 \proofhead 式集合 $\Gamma$ と式 $A,B$ を任意に固定し，任意の評価 $v$ を考える．$v$ が $\Gamma$ を満たさなければ，どちらの帰結関係にとっても反例ではない．そこで $v$ が $\Gamma$ を満たす場合を考える．$A\to B$ が偽となるための必要十分条件は $A$ が真かつ $B$ が偽であることだから，両辺は同じ反例評価を持つ．\proofend
 \statement{例題}{（帰結の方向）}相異なる命題変数 $p,q$ を取る．$\{p\to q,q\}\not\models p$ と $\{p,p\to q\}\models q$ を示せ．
 \solutionhead 評価 $v:V\to\{0,1\}$ を $v(q)=1$，それ以外の変数で0と定めると，$v(p)=0$ なので二つの仮定は真であるが結論は偽である．一方 $\{p,p\to q\}\models q$ は含意の真理値から従う．\proofend
-\statement{定義}{（リテラルと標準形）}命題変数 $p\in V$ に対し，$p$ または $\neg p$ をリテラルと呼ぶ．非負整数 $m$ と論理式の列 $A_1,\ldots,A_m$ を取る．この列 の連言 $\bigwedge_{j=1}^m A_j$ と選言 $\bigvee_{j=1}^m A_j$ はそれぞれ $\land,\lor$ で左から順に結んだ式とする．一つならその式，空なら順に $\top,\bot$ とする．有限集合を添字にするときは一つの順序を選ぶ．真理値はその順序によらない（命題1.8）．
+\statement{定義}{（リテラルと標準形）}命題変数 $p\in V$ に対し，$p$ または $\neg p$ をリテラルと呼ぶ．非負整数 $m$ と論理式の列 $A_1,\ldots,A_m$ を取る．この列の連言 $\bigwedge_{j=1}^m A_j$ と選言 $\bigvee_{j=1}^m A_j$ はそれぞれ $\land,\lor$ で左から順に結んだ式とする．一つならその式，空なら順に $\top,\bot$ とする．有限集合を添字にするときは一つの順序を選ぶ．真理値はその順序によらない（命題1.8）．
 \par
 リテラルの有限連言を有限個選言した形を\textbf{選言標準形}（DNF）という．リテラルの有限選言を\textbf{節}といい，節の有限連言を\textbf{連言標準形}（CNF）という．
 \statement{定理}{（標準形定理）}任意の論理式 $A$ は，出現する変数のみを用いた選言標準形および連言標準形と論理的に同値である．
@@ -42,7 +47,7 @@ $\Gamma\models A$ が成り立たないことを $\Gamma\not\models A$ と書く
 \]
 が所望のCNFを与える．ただし $\neg\neg p_j$ は $p_j$ に戻す．$m=0$ でも長さ0の組は空の組一つであり，空の連言・選言の約束で同じ構成ができる．\proofend
 \statement{例題}{（排他的選言）}二つの命題のちょうど一方が真のときに限り真となる結合を排他的選言という．相異なる命題変数 $p,q$ の排他的選言を表す式 $(p\lor q)\land\neg(p\land q)$ の選言標準形を求めよ．
-\solutionhead 評価 $v$ でこの式が真となるのは $(v(p),v(q))=(0,1),(1,0)$ のときのみである．従って $(\neg p\land q)\lor(p\land\neg q)$ と同値である．また偽の行 $(0,0),(1,1)$ を排除すると $(p\lor q)\land(\neg p\lor\neg q)$ というCNFを得る．\proofend
+\solutionhead 任意の評価 $v:V\to\{0,1\}$ を固定する．この式が真となるのは $(v(p),v(q))=(0,1),(1,0)$ のときのみである．従って $(\neg p\land q)\lor(p\land\neg q)$ と同値である．また偽の行 $(0,0),(1,1)$ を排除すると $(p\lor q)\land(\neg p\lor\neg q)$ というCNFを得る．\proofend
 \statement{系}{（有限判定）}任意の有限集合 $\Gamma\subset\mathsf{Form}$ と論理式 $A$ について，$\Gamma$ の充足可能性および $\Gamma\models A$ の成否を有限回の真理値計算で判定できる．
 \proofhead $\Gamma,A$ を固定し，$W=\bigcup_{C\in\Gamma\cup\{A\}}\operatorname{Var}(C)$ と置く．定義1.9と集合と論理 命題11.7から $W$ は有限である．$m=|W|$ とし，写像 $e:W\to\{0,1\}$ を $2^m$ 通り全て並べる．各 $e$ を $W$ の外で0とした評価に延長し，$\Gamma$ の全ての式が真になる行があれば充足可能，そのような行で $A$ が偽になるものがあれば $\Gamma\not\models A$ である．命題1.10より他の延長も同じ判定を与える．\proofend
 \statement{例題}{（有限の条件）}$\{p\lor q,\neg q\lor r,\neg r\}$ が $p$ を帰結することを示す．

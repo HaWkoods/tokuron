@@ -72,7 +72,7 @@ $\bot$ の場合，左辺は偽であり，$\bot\notin S$ だから右辺も偽�
 \[
  \mathcal M_S\models A\iff A\in S.
 \]
-特に $\mathcal M_S\models S$ であり $\operatorname{Th}(\mathcal M_S)=S$．
+特に $\mathcal M_S\models S$ であり $\operatorname{Th}(\mathcal M_S)=S$．ここで $\iff$ の左側は構造での真偽，右側は文 $A$ が集合 $S$ に属するかどうかを述べる．両者が一致する理由は，$S$ からどのように $\mathcal M_S$ を作ったかにある．
 \proofhead 任意の文 $A$ には自由変数がないので，定理13.8で $n=0$ とし，変数列と閉項列を空に取れる．このとき代入後の式は $A$ 自身である．従って $\mathcal M_S$ での真偽は $A\in S$ と同値である．特に $S$ に属する各文が真となる．\proofend
 \statement{例題}{（存在文の実現）}$P$ を一項関係記号とし，$S$ が文 $\exists x P(x)$ を含むとする．項モデルにおいてこの存在文の証人を一つ与えよ．
 \solutionhead 証人性と含意除去，導出閉性から，ある閉項 $u\in C$ で $P(u)\in S$ となる．従って $[u]$ は項モデルで $P$ を満たす元である．逆に $\exists x P(x)\notin S$ なら $\forall x\neg P(x)\in S$ が導出閉性と二重否定から従い，全ての閉項 $t$ に対し $\neg P(t)\in S$．領域の全元が閉項で表されるため，項モデルには $P$ を満たす元が存在しない．\proofend

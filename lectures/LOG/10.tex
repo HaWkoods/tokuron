@@ -1,5 +1,5 @@
 \lecture{一階述語論理の自然演繹}
-第3回の規則に等号と量化を加える．ここでは導出木の各頂点の仮定集合を有限とする．無限の仮定からの導出は有限部分集合からの導出の存在によって定義する．$\alpha$ 同値な式は同一視する．
+第3回の規則に等号と量化を加える．ここでは導出木の各頂点の仮定集合を有限とする．無限の仮定からの導出は有限部分集合からの導出の存在によって定義する．定義7.8の $\alpha$ 同値な式は同一視する．例えば $\forall x(x=x)$ と $\forall y(y=y)$ は束縛変数の改名で移り合う．一方，異なる変数 $x,y$ に対し自由な $x$ を $y$ に替えることは，この約束に含めない．
 \statement{定義}{（一階の導出規則）}一階言語 $L$ において $\Gamma$ は有限の $L$ 式の集合とする．$A,B$ を $L$ 式，$s,t$ を $L$ 項，$x$ を個体変数とする．第3回の Hyp，$\to I$，$\to E$，$\bot E$，RAAを採用し，次を加える．
 \[
  \frac{\Gamma\vdash A}{\Delta\vdash A}\ (\mathrm W)
@@ -10,7 +10,7 @@
  \quad(x\notin\operatorname{FV}(\Gamma)),\qquad
  \frac{\Gamma\vdash\forall x A}{\Gamma\vdash A[t/x]}\ (\forall E).
 \]
-ここで $\operatorname{FV}(\Gamma)=\bigcup_{B\in\Gamma}\operatorname{FV}(B)$ は仮定の少なくとも一つに自由に現れる変数の集合であり，この記法は無限の $\Gamma$ にも用いる．$\mathrm W$ は文脈の拡大を一つの規則として記す弱化（明示弱化），$\forall I$ は全称導入，$\forall E$ は全称除去である．全称導入の $x$ を固有変数といい，$x\notin\operatorname{FV}(\Gamma)$ という制限を\textbf{固有変数条件}という．これにより，仮定の真偽を変えずに $x$ の値を任意に動かせる．さらに等号導入 $=I$ と等号除去 $=E$ を加える．
+ここで $\operatorname{FV}(\Gamma)=\bigcup_{B\in\Gamma}\operatorname{FV}(B)$ は仮定の少なくとも一つに自由に現れる変数の集合であり，この記法は無限の $\Gamma$ にも用いる．$\mathrm W$ は文脈の拡大を一つの規則として記す弱化（明示弱化），$\forall I$ は全称導入，$\forall E$ は全称除去である．$\forall I$ の結論の $\forall x$ は論理式の一部である．その横にある $x\notin\operatorname{FV}(\Gamma)$ は規則を使う側が確認する条件であり，導出する式には書き加えない．全称導入の $x$ を固有変数といい，$x\notin\operatorname{FV}(\Gamma)$ という制限を\textbf{固有変数条件}という．これにより，仮定の真偽を変えずに $x$ の値を任意に動かせる．さらに等号導入 $=I$ と等号除去 $=E$ を加える．
 \[
  \frac{}{\Gamma\vdash t=t}\ (=I),\qquad
  \frac{\Gamma\vdash s=t\quad\Gamma\vdash A[s/x]}{\Gamma\vdash A[t/x]}\ (=E).

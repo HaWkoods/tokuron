@@ -1,9 +1,19 @@
 \lecture{理論・モデル・意味論的帰結}
-\statement{定義}{（理論とモデル）}一階言語 $L$ を固定する．$L$ 文の集合 $T\subset\mathsf{Sent}(L)$ を $L$ 理論と呼ぶ．全ての $A\in T$ を満たす $L$ 構造 $\mathcal M$ を $T$ のモデルと呼び，$\mathcal M\models T$ と書く．モデルが存在するとき $T$ は充足可能，存在しないとき充足不能という．全ての有限部分集合がそれぞれ充足可能なとき，$T$ は\textbf{有限充足可能}であるという．部分集合ごとに異なるモデルを使ってよい．文 $A$ に対し $T\models A$ とは全ての $T$ のモデルが $A$ を満たすことをいう．全構造で真となる文を妥当式という．一般に $L$ 式の集合 $\Gamma$ と $L$ 式 $A$ について，任意の $L$ 構造 $\mathcal M$（領域 $M$）と割当て $a:V\to M$ で
+\statement{定義}{（理論とモデル）}一階言語 $L$ を固定する．$L$ 文の集合 $T\subset\mathsf{Sent}(L)$ を $L$ 理論と呼ぶ．$T$ の元を，この理論で仮定する文という意味で\textbf{公理}と呼ぶ．これらを全て真とする構造があるかどうかは別に調べる．全ての $A\in T$ を満たす $L$ 構造 $\mathcal M$ を $T$ のモデルと呼び，$\mathcal M\models T$ と書く．モデルが存在するとき $T$ は充足可能，存在しないとき充足不能という．全ての有限部分集合がそれぞれ充足可能なとき，$T$ は\textbf{有限充足可能}であるという．部分集合ごとに異なるモデルを使ってよい．文 $A$ に対し $T\models A$ とは全ての $T$ のモデルが $A$ を満たすことをいう．全構造で真となる文を妥当式という．一般に $L$ 式の集合 $\Gamma$ と $L$ 式 $A$ について，任意の $L$ 構造 $\mathcal M$（領域 $M$）と割当て $a:V\to M$ で
 \[
  \mathcal M,a\models\Gamma\quad\Longrightarrow\quad \mathcal M,a\models A
 \]
 が成り立つことを $\Gamma\models A$ と書く．文だけなら系8.9により先の定義と一致する．二式 $A,B$ の真偽がどの構造と割当てでも一致するとき，両者を論理的に同値といい $A\equiv B$ と書く．$\Gamma\models A$ が成り立たないとき，$\mathcal M,a\models\Gamma$ かつ $\mathcal M,a\not\models A$ となる組 $(\mathcal M,a)$ を反例と呼ぶ．文だけの場合にはこのような $\mathcal M$ を反例モデルという．
+\par\smallskip\noindent
+\textbf{一つの構造で真であることと，理論から従うこと．}\quad
+例題8.12の文 $A=\forall x\exists y(x<y)$ を考える．空理論 $\varnothing$ は文を一つも要求しないので，$\mathcal N$ も $\mathcal F$ もそのモデルである．従って
+\[
+ \mathcal N\models A,\qquad
+ \mathcal F\not\models A,\qquad
+ \varnothing\not\models A,\qquad
+ \varnothing\not\models\neg A .
+\]
+第三の主張の反例は $\mathcal F$，第四の主張の反例は $\mathcal N$ である．他方，$T=\{A\}$ と指定すれば，$T$ のモデルは定義によって $A$ を満たすので $T\models A$ となる．
 \statement{例題}{（順序の理論）}二項関係記号 $\le$ だけを持つ言語 $L$ に対して
 \begin{align*}
  &\forall x(x\le x),\\
@@ -37,7 +47,7 @@
 \proofhead 領域と $L$ の記号の解釈が同じだから項の値・充足の再帰式はどの生成規則についても一致する．拡大したモデルの還元は元のモデルとなる．逆に元のモデルがあれば，元のモデルの非空な領域 $M$ から一元 $d\in M$ を選び新しい関数記号を定数値 $d$ の関数，新しい関係記号を空関係と解釈すれば拡大を得る．\proofend
 \statement{定義}{（初等同値と完全理論）}二つの $L$ 構造 $\mathcal M,\mathcal N$ が全ての $L$ 文について同じ真偽を持つとき $\mathcal M\equiv\mathcal N$ と書き初等同値という．ここでの $\equiv$ は構造同士を比較する記号である．
 \par
-充足可能な $L$ 理論 $T$ が，任意の $L$ 文 $A$ について $T\models A$ または $T\models\neg A$ を満たすとき，$T$ を\textbf{完全理論}という．$\mathcal M$ で真となる文を全て集めた理論を
+充足可能な $L$ 理論 $T$ が，任意の $L$ 文 $A$ について $T\models A$ または $T\models\neg A$ を満たすとき，$T$ を\textbf{完全理論}という．一つの $L$ 構造 $\mathcal M$ を固定し，そこで真となる文を全て集めた理論を
 \[
  \operatorname{Th}_L(\mathcal M)=\{A\in\mathsf{Sent}(L):\mathcal M\models A\}
 \]

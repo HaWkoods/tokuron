@@ -1,7 +1,9 @@
 \lecture{命題論理の健全性と完全性}
 $\Gamma\vdash A$ は有限の導出木の存在を，$\Gamma\models A$ は仮定を満たす全ての評価についての条件を表す．前者から後者が従うことをこの体系の\textbf{健全性}，逆が従うことを\textbf{完全性}という．この回では健全性を任意の仮定集合について示し，完全性はまず仮定が有限の場合に真理値の計算から導出木を作って示す．
+\par
+次の定理の「ならば」はメタ言語の含意である．対象言語で $(\Gamma\vdash A)\to(\Gamma\models A)$ という式を作ることはできない．定義1.1で $\to$ の両側に置けるのは論理式である．ここでは任意の式集合 $\Gamma$ と任意の式 $A$ を取り，導出木があればどの評価も所定の条件を満たすことを証明する．このように形式体系について述べる定理を\textbf{メタ定理}という．
 \statement{定理}{（健全性定理）}命題論理の論理式の集合 $\Gamma\subset\mathsf{Form}$ と $A\in\mathsf{Form}$ に対し，$\Gamma\vdash A$ なら $\Gamma\models A$ である．
-\proofhead 条件 $Q(\Gamma,A)$ を「$\Gamma\models A$」とし，任意の導出木について定義3.1の帰納法を使う．含意の規則で扱う式を $B\to C$ と書く．Hypは充足の定義から成立する．$\to I$ の場合，$\Gamma,B\models C$ は帰納法の仮定であり，第2回の意味論的演繹定理から $\Gamma\models B\to C$．$\to E$ の場合，$\Gamma$ を満たす任意の評価 $v$ について，二つの帰納法の仮定から $B\to C$ と $B$ がともに真なので $C$ が真となる．$\bot E$ の場合，$\Gamma\models\bot$ なので $\Gamma$ を満たす評価はない．従ってどの式を結論にしても反例はない．RAAの場合，帰納法の仮定により $\Gamma,\neg A\models\bot$．第2回の反例判定から $\Gamma\models A$．以上で全規則を検査した．\proofend
+\proofhead 条件 $Q(\Gamma,A)$ を「$\Gamma\models A$」とし，任意の導出木について定義3.1の帰納法を使う．含意の規則で扱う式を $B\to C$ と書く．Hypは充足の定義から成立する．$\to I$ の場合，$\Gamma,B\models C$ は帰納法の仮定であり，第2回の意味論的演繹定理から $\Gamma\models B\to C$．$\to E$ の場合，$\Gamma$ を満たす任意の評価 $v$ について，二つの帰納法の仮定から $B\to C$ と $B$ がともに真なので $C$ が真となる．$\bot E$ の場合，$\Gamma\models\bot$ なので $\Gamma$ を満たす評価はない．従ってどの式を結論にしても反例はない．RAAの場合，帰納法の仮定は $\Gamma,\neg A\models\bot$ である．仮に $\Gamma$ を満たし $A$ を満たさない評価 $v$ があると，$v$ は $\neg A$ も満たすから $v\models\bot$ となってしまう．定義1.7では $\widehat v(\bot)=0$ なので，このような $v$ は存在しない．従って $\Gamma\models A$．ここで行った背理法は，反例となる評価の存在を否定する通常の数学の推論である．それによって導出木の最後の規則RAAが真理を保つことを確かめた．以上で全規則を検査した．\proofend
 \statement{定義}{（評価に対応するリテラル集合）}有限変数集合 $W\subset V$ と $e:W\to\{0,1\}$ に対して
 \[
  \Delta_e=\{p\in W:e(p)=1\}\cup\{\neg p:p\in W,\ e(p)=0\}
@@ -35,3 +37,8 @@ $A=B\to C$ の場合，$\operatorname{Var}(A)\subset W$ と仮定すれば，$B,
 \statement{問}{}健全性から $\{p\lor q\}\not\vdash p$ を示せ．
 \statement{問}{}任意の有限集合 $\Gamma\subset\mathsf{Form}$ と式 $A\in\mathsf{Form}$ について，$\Gamma\vdash A$ の成否を判定する手順を説明せよ．
 \statement{問}{}恒真式の完全性の証明を $(p\to q)\to(\neg q\to\neg p)$ に適用し，真理値の各場合の導出を構成せよ．
+
+\statement{例題}{（式についての命題を，さらに式で表す）}命題変数 $p_0$ に対して $A=(p_0\to p_0)$ とし，$p_0$ と異なる命題変数 $q$ を取る．「$\vdash A$ が成り立つ」という命題を，今度は $q$ で表すと約束する．このとき $\vdash q$ と結論してよいか．
+\solutionhead 定義3.1の木を使えば $\vdash A$ が成り立つ．従って今の約束に合う評価 $v$ は $v(q)=1$ を満たす．ところが，命題論理の評価には $w(q)=0$ のものもある．よって $\not\models q$ であり，定理4.1から $\not\vdash q$ である．
+\par
+ここでは，もとの体系についての命題を，次の議論で式が表す内容として扱った．こうして対象とそれを論じる側の役割は移る．ただし，$q$ 一文字に置き換えると，記号列や導出木の構造は見えなくなる．木の存在という主張の中身まで式で表すには，木や規則を記述できる言語と，その読み方を別に用意する必要がある．\proofend

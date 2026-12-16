@@ -1,5 +1,5 @@
 \lecture{健全性・無矛盾性と言語拡大}
-\statement{定理}{（一階述語論理の健全性定理）}任意の一階言語 $L$ の式集合 $\Gamma$ と $L$ 式 $A$ に対し，$\Gamma\vdash A$ なら任意の領域 $M$ を持つ $L$ 構造 $\mathcal M$ と変数割当て $a:V\to M$ について
+\statement{定理}{（一階述語論理の健全性定理）}任意の一階言語 $L$ の式集合 $\Gamma$ と $L$ 式 $A$ に対し，$\Gamma\vdash A$ なら任意の $L$ 構造 $\mathcal M$（領域 $M$）と任意の変数割当て $a:V\to M$ について
 \[
  \mathcal M,a\models\Gamma
  \Longrightarrow\mathcal M,a\models A
@@ -28,7 +28,7 @@ $\alpha$ 同値な代表の変更は第8回の改名の意味保存によって�
 \statement{命題}{（命題論理の導出の移植）}命題論理の式集合 $\Gamma\subset\mathsf{Form}$ と論理式 $A$ について，第3回の体系で $\Gamma\vdash A$ とする．一階言語 $L$ を固定し，各命題変数 $p$ に任意の $L$ 式 $h(p)$ を指定する．$h(\bot)=\bot$，$h(B\to C)=(h(B)\to h(C))$ により $h:\mathsf{Form}\to\mathsf{Form}(L)$ に延長する（命題1.4）．このとき $h(\Gamma)=\{h(B):B\in\Gamma\}$ とすれば，$h(\Gamma)\vdash_L h(A)$ である．
 \proofhead 命題3.4から，$\Gamma_0\vdash A$ を満たす有限部分集合 $\Gamma_0\subset\Gamma$ とその導出木を一つ選ぶ．有限の仮定集合からの導出木では各頂点の文脈も有限である（規則を根からたどれば，各文脈は根の文脈に有限個の式を加えたものである）．各頂点の式と仮定を $h$ で写す．Hypの所属関係，仮定追加，含意，偽，否定は保存されるから全規則をそのまま適用できる．従って有限支持集合の像から $h(A)$ の一階の導出が得られる．この像は $h(\Gamma)$ の有限部分集合である．\proofend
 \statement{系}{}任意の命題論理的恒真式において命題変数を一階論理式で置き換えたものは，一階論理で仮定なしに導出できる．
-\proofhead 任意の恒真式 $A$ と命題11.5の置換 $h$ を取る．定理4.4から $\vdash A$ であり，命題11.5に $\Gamma=\varnothing$ を用いれば $\vdash_L h(A)$ である．この結果は量化式を一つの命題変数に対応させる場合にも適用できる．\proofend
+\proofhead 任意の恒真式 $A$ と命題11.5の置換 $h$ を取る．定理4.4から $\vdash A$ であり，命題11.5に $\Gamma=\varnothing$ を用いれば $\vdash_L h(A)$ である．例えば $L=\{<\}$ で $h(p_0)=\forall x\exists y(x<y)$ とし，他の命題変数は全て $\bot$ に写す．$p_0\to p_0$ からは，$B=\forall x\exists y(x<y)$ として $\vdash_L B\to B$ が得られる．この置換は式を式に写す操作であり，$B$ がどの構造で真かを指定する必要はない．\proofend
 \statement{例題}{（量化子の否定の導出）}任意の $L$ 式 $A$ と変数 $x$ に対し，次の同値式を仮定なしに導出できることを示す．
 \[
  \neg\forall x A\ \leftrightarrow\ \exists x\neg A.

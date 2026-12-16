@@ -1,5 +1,5 @@
 \lecture{命題論理のコンパクト性}
-前回までの完全性は有限の仮定に対するものである．無限の式集合を扱うには，第3回の導出の有限性を使う．まず「$\bot$ を導出できない」という条件から評価を構成しよう．この考え方は後の一階述語論理の完全性の証明にも現れる．
+前回までの完全性は有限の仮定に対するものである．無限の式集合を扱うには，第3回の導出の有限性を使う．まず「$\bot$ を導出できない」という条件から評価を構成しよう．$\bot$ は一個の論理式であり，$\Gamma\not\vdash\bot$ は特定の形の木が存在しないという主張である．ここで否定しているのは木の存在である．この考え方は後の一階述語論理の完全性の証明にも現れる．
 \statement{定義}{（無矛盾性）}論理式の集合 $\Gamma\subset\mathsf{Form}$ に対し，$\Gamma\not\vdash\bot$ であるとき，$\Gamma$ は無矛盾であるという．$\Gamma\vdash\bot$ のときは矛盾するという．$\Gamma$ が無矛盾で，$\Gamma\subsetneq\Delta\subset\mathsf{Form}$ となる全ての $\Delta$ が矛盾するとき，$\Gamma$ を極大無矛盾という．ここで $\subsetneq$ は等号を許さない包含を表す．極大とは，無矛盾性を保って式を一つでも新しく加えることができないという意味である（集合と論理 定義10.3）．
 \statement{命題}{（無矛盾集合の拡大）}命題論理の論理式の集合 $\Gamma\subset\mathsf{Form}$ が無矛盾なら，任意の論理式 $A$ について $\Gamma,A$ と $\Gamma,\neg A$ の少なくとも一方は無矛盾である．
 \proofhead 無矛盾な $\Gamma$ を固定し，式 $A$ を任意に取る．両方が矛盾すると仮定する．$\Gamma,A\vdash\bot$ より $\Gamma\vdash\neg A$，$\Gamma,\neg A\vdash\bot$ より導出の合成によって $\Gamma\vdash\bot$ となる．これは仮定に反する．\proofend
@@ -20,7 +20,7 @@ $U\vdash\bot$ と仮定すると，命題3.4により $F\vdash\bot$ となる有
  \item 「$(A\to B)\in\Delta$」と「$A\notin\Delta$ または $B\in\Delta$」は同値である．
 \end{enumerate}
 \proofhead $\Delta$ を固定し，$A,B$ を任意に取る．(1) の順方向はHyp．$\Delta\vdash A$ のとき $\Delta,A$ が矛盾すれば導出の合成から $\Delta$ が矛盾する．従って極大性により $A\in\Delta$．
-(2) は無矛盾集合の拡大命題と極大性から少なくとも一方が属し，両方が属すれば $\to E$ で $\bot$ が導出される．
+(2) は命題5.2と極大性から少なくとも一方が属し，両方が属すれば $\to E$ で $\bot$ が導出される．
 (3) の順方向について $A\to B,A\in\Delta$ なら $\to E$ と (1) から $B\in\Delta$．逆方向で $B\in\Delta$ なら弱化と $\to I$ により $\Delta\vdash A\to B$．$A\notin\Delta$ なら (2) から $\neg A\in\Delta$．$A$ を追加して $\bot$，続いて $B$ を導出し $\to I$ を適用すれば同じ結論を得る．(1) から所望の所属関係が従う．\proofend
 \statement{定理}{（極大無矛盾集合の真理補題）}極大無矛盾集合 $\Delta\subset\mathsf{Form}$ に対して評価 $v:V\to\{0,1\}$ を，$p\in\Delta$ なら $v(p)=1$，それ以外なら $v(p)=0$ と定めると，全ての論理式 $A$ について
 \[
@@ -31,7 +31,7 @@ $U\vdash\bot$ と仮定すると，命題3.4により $F\vdash\bot$ となる有
 \[
  v\models B\to C\Longleftrightarrow B\notin\Delta\text{ または }C\in\Delta.
 \]
-前命題 (3) により右辺は $B\to C\in\Delta$ と同値である．\proofend
+命題5.4 (3) により右辺は $(B\to C)\in\Delta$ と同値である．この一致は，極大無矛盾な $\Delta$ から定めた特別な評価について証明したものである．\proofend
 \statement{定理}{（命題論理の完全性定理）}任意の式集合 $\Gamma\subset\mathsf{Form}$ と論理式 $A$ に対し $\Gamma\models A$ なら $\Gamma\vdash A$．
 \proofhead 式集合 $\Gamma$ と式 $A$ を任意に固定する．まず無矛盾な集合 $\Gamma$ はLindenbaumの補題と真理補題によって充足可能である．対偶を示すため $\Gamma\not\vdash A$ と仮定する．もし $\Gamma,\neg A$ が矛盾すればRAAにより $\Gamma\vdash A$ となるので，$\Gamma,\neg A$ は無矛盾である．従って $\Gamma,\neg A$ を満たす評価 $v$ を一つ選べる．$v$ は $\Gamma$ を満たすが $A$ を満たさない．よって $\Gamma\not\models A$ である．\proofend
 \statement{定理}{（命題論理のコンパクト性定理）}任意の式集合 $\Gamma\subset\mathsf{Form}$ について，$\Gamma$ が充足可能であるための必要十分条件は，全ての有限部分集合が充足可能であることである．全ての有限部分集合が充足可能であるとき，$\Gamma$ は\textbf{有限充足可能}であるという．
