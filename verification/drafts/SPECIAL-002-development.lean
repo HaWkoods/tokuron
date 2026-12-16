@@ -35,7 +35,7 @@ theorem positive_integral {U : Set (Fin n → ℝ)} {T : (Fin n → ℝ) → (Fi
     ∫⁻ y in T '' U, g y = ∫⁻ x in U, ENNReal.ofReal |(D x).det| * g (T x) :=
   MeasureTheory.lintegral_image_eq_lintegral_abs_det_fderiv_mul volume hU hd hi g
 
-variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
+variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 theorem integrability_iff {U : Set (Fin n → ℝ)} {T : (Fin n → ℝ) → (Fin n → ℝ)}
     {D : (Fin n → ℝ) → ((Fin n → ℝ) →L[ℝ] (Fin n → ℝ))}
     (hU : MeasurableSet U)
