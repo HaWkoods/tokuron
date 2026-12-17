@@ -1,5 +1,5 @@
 \lecture{直交展開と不安定な逆問題}
-\pre{関数解析学 I（直交分解、直交級数、Parsevalの等式）}
+\pre{関数解析学 I（直交分解、直交級数、Parsevalの等式）、解析学 II（優収束定理）}
 
 最大の固有値を一つ得ても、残りの成分が展開できるとは限らない。取り残した空間の上で
 同じ定理を使えるかを考えよう。以下 $H$ はHilbert空間、$K\in\B(H,H)$ はコンパクト自己随伴、
@@ -99,3 +99,72 @@ $J=\N$ とする。固定した $z\in\K\setminus\{0\}$ に対する $(zI-K)x=y$ 
 他の成分では逆数 $1/(z-\lambda_j)$ が一様有界となり、係数は二乗可和のままである。
 $N$ 成分も $P_Ny/z$ と取れる。これが非零の $z$ での \jump{12.5}{問12.5} の条件である
 （$I-K/z$ に適用する）。\proofend
+
+\guide{入力空間と出力空間が違う場合}
+一般のコンパクト作用素 $T:H\to G$ には $Tx=\lambda x$ という式が書けないこともある。
+$T^*T$ ならば $H$ に戻るため、固有ベクトルを入力側から選べる。
+以下 $H,G$ はHilbert空間とする。
+
+\statement{定理}{（コンパクト作用素の特異値分解）}
+$T\in\B(H,G)$ をコンパクトとする。正の数 $s_j$ と正規直交系
+$(v_j)_{j\in J}\subset H$、$(u_j)_{j\in J}\subset G$ を取って
+\[
+ Tv_j=s_j u_j,\qquad T^*u_j=s_j v_j,\qquad
+ Tx=\sum_{j\in J}s_j\ip{v_j}x u_j \quad(x\in H)
+\]
+とできる。$(v_j)$ は $(\ker T)^\perp$ の、$(u_j)$ は $\overline{\ran T}$ の正規直交基底である。
+$s_j$ を\textbf{特異値}という。添字は \jump{14.1}{定理14.1} と同じ規則で取り、
+無限列なら $s_j\to0$ となる。
+\proofhead
+$K=T^*T$ は関数解析学 I 定理14.3と \jump{10.3}{命題10.3} によりコンパクト自己随伴である。
+任意の $x\in H$ について $\ip x{Kx}=\norm{Tx}^2$ だから $\ker K=\ker T$、
+また非零固有値は全て正である。\jump{14.1}{定理14.1} の非零固有値を $s_j^2$、
+対応する基底ベクトルを $v_j$ と書き、$u_j=Tv_j/s_j$ とおく。
+任意の $j,k\in J$ に対し
+\[
+ \ip{u_j}{u_k}=\frac{1}{s_js_k}\ip{v_j}{Kv_k}
+ =\frac{s_k}{s_j}\ip{v_j}{v_k},\qquad T^*u_j=s_jv_j .
+\]
+従って $(u_j)$ は正規直交系である。$x$ の直交展開に $T$ を施せば表示を得る。
+この表示により $(u_j)$ の閉線形包は $\ran T$ を含み、各 $u_j$ が像に入るので
+$\overline{\ran T}$ に一致する。\proofend
+
+\statement{系}{（一般のコンパクト作用素での復元）}
+\jump{14.7}{定理14.7} の記号の下で $y\in G$ を固定する。$Tx=y$ が解けるための
+必要十分条件は $y\perp\ker T^*$ かつ $\sum_j|\ip{u_j}y|^2/s_j^2<\infty$ である。
+このとき最小ノルム解は $x^\dagger=\sum_j s_j^{-1}\ip{u_j}y v_j$ である。
+\proofhead
+任意の解 $x$ について $\ip{u_j}y=s_j\ip{v_j}x$ だから、必要性は
+関数解析学 I 系9.3、系14.4に従う。逆に仮定から表示した級数は同 定理9.4により収束する。
+その像は $y$ の $\overline{\ran T}$ への直交射影で、直交条件から $y$ そのものである。
+和は核に直交するから他の解よりノルムが小さい。\proofend
+
+\statement{命題}{（正則化パラメータと観測誤差）}
+\jump{14.7}{定理14.7} の $T$ に対して $y=Tx^\dagger$、$x^\dagger\perp\ker T$ とする。
+各 $\delta>0$ で $\norm{y^\delta-y}\le\delta$ となるデータを与える。
+$\alpha=\alpha(\delta)>0$ が $\delta\downarrow0$ で
+$\alpha\to0$ かつ $\delta/\sqrt\alpha\to0$ を満たすならば、
+\jump{4.8}{定理4.8} の $x_\alpha(y^\delta)$ は $x^\dagger$ にノルム収束する。
+\proofhead
+まず正確な $y$ で考える。$(T^*T+\alpha I)x_\alpha(y)=T^*y$ の両辺の $\ker T$ への射影を
+取る。関数解析学 I 系14.4より $\ran T^*\perp\ker T$ なので $\alpha P_{\ker T}x_\alpha(y)=0$ である。各 $v_j$ 成分では
+\[
+ \ip{v_j}{x_\alpha(y)}
+ =\frac{s_j}{s_j^2+\alpha}\ip{u_j}y
+ =\frac{s_j^2}{s_j^2+\alpha}\ip{v_j}{x^\dagger}.
+\]
+よって関数解析学 I 定理10.4から
+\[
+ \norm{x_\alpha(y)-x^\dagger}^2
+ =\sum_j\left(\frac{\alpha}{s_j^2+\alpha}\right)^2|\ip{v_j}{x^\dagger}|^2
+ \longrightarrow0 .
+\]
+実際、各項は $0$ に近づき、可和な列 $|\ip{v_j}{x^\dagger}|^2$ に抑えられるので、
+数え上げ測度に関する解析学 II 定理8.4を任意の零に近づく正数列に適用すればよい。
+最後に \jump{4.8}{定理4.8} で
+\[
+ \norm{x_\alpha(y^\delta)-x^\dagger}
+ \le\frac{\delta}{2\sqrt\alpha}+\norm{x_\alpha(y)-x^\dagger}
+\]
+となり、両項が零に近づく。例えば $\alpha(\delta)=\delta$ は二条件を満たす。
+これは $y$ を固定した収束であり、解全体に共通の収束速度は主張していない。\proofend

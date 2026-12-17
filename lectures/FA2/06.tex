@@ -80,3 +80,43 @@ $(x_n)\subset C$ が $\norm{Tx_n-b}\to\inf_{z\in C}\norm{Tz-b}$ を満たし、
 \jump{5.4}{命題5.4} と各汎関数の線形性より $Tx_{n_j}-b\wk Tx-b$。
 \jump{6.5}{命題6.5} から $\norm{Tx-b}$ は下限以下であり、$x\in C$ なので等しい。
 残る問題は、このような部分列が存在するかどうかである。\proofend
+
+\guide{係数を全て等しくできるか}
+\jump{6.2}{系6.2} の近似では、どの項をどれほど使うかを一度ずつ選んだ。
+Hilbert空間では、先に適切な部分列を一つ選べば、その後は単純な算術平均だけでよい。
+
+\statement{定理}{（Banach--Saksの定理のHilbert空間の場合）}
+Hilbert空間 $H$ で $x_n\wk x$ とする。ある狭義増加列 $(n_j)$ が存在して
+\[
+ \frac{x_{n_1}+\cdots+x_{n_m}}m\longrightarrow x
+ \quad(m\to\infty)
+\]
+がノルムで成り立つ。
+\proofhead
+$y_n=x_n-x$ とおくと $y_n\wk0$ であり、\jump{5.3}{定理5.3} から
+$M=\sup_n\norm{y_n}<\infty$。$n_1=1$ とする。$n_1,\ldots,n_{j-1}$ が決まったとき、
+各 $k<j$ に対して $\ip{y_{n_k}}{y_n}\to0$。条件は有限個だから
+$n_j>n_{j-1}$ を $|\ip{y_{n_k}}{y_{n_j}}|\le2^{-j}$ が全ての $k<j$ で成立するように選べる。
+任意の $m\ge1$ に対し、二乗を対角項とそれ以外に分けると
+\[
+ \begin{aligned}
+ \left\|\frac1m\sum_{j=1}^m y_{n_j}\right\|^2
+ &=\frac{1}{m^2}\left(\sum_{j=1}^m\norm{y_{n_j}}^2+
+  2\Re\sum_{1\le k<j\le m}\ip{y_{n_k}}{y_{n_j}}\right)\\
+ &\le\frac{M^2}{m}+\frac{2}{m^2}\sum_{j=2}^m(j-1)2^{-j}
+ \le\frac{M^2}{m}+\frac{2}{m^2}.
+ \end{aligned}
+\]
+最後の不等式は $\sum_{j\ge2}(j-1)2^{-j}=\sum_{k\ge1}\sum_{j>k}2^{-j}=1$ による。
+右辺は $0$ に収束する。\proofend
+
+\statement{例題}{（全ての項を平均すると失敗する例）}
+$\ell^2$ で $e_1$ を一度、$e_2$ を二度、一般に $e_j$ を $2^{j-1}$ 度ずつ連続して並べた
+列を $(x_n)$ とする。この列は弱零列であるが、初項からの算術平均はノルムで $0$ に
+収束しないことを示せ。
+\solutionhead
+任意の $y\in\ell^2$ に対して第 $j$ ブロックでの観測は $\ip y{e_j}=\overline{y_j}$ であり、
+$j\to\infty$ で零に近づく。各ブロックは有限だから \jump{5.5}{例題5.5} と同じく $0$ に弱収束する。
+第 $j$ ブロックまでに $2^j-1$ 項があり、その平均の第 $j$ 成分は
+$2^{j-1}/(2^j-1)>1/2$。従ってその平均のノルムも $1/2$ より大きい。
+一方、各ブロックから一項だけ取れば \jump{6.3}{例題6.3} の平均になる。\proofend

@@ -86,3 +86,32 @@ $x_1=0$、順次 $x_{n+1}=x_n/z=0$ となる。一方、任意の $|z|<1$ に対
 $v=(1,\overline z,\overline z^2,\ldots)\in\ell^2$ は左シフト $S^*$ について
 $S^*v=\overline z v$ を満たす。関数解析学 I 系14.4から $\ran(zI-S)\perp v$。
 従って開単位円板はスペクトルに含まれる。\jump{11.3}{定理11.3} と $\norm S=1$ から結論を得る。\proofend
+
+\statement{命題}{（スペクトルの境界と近似固有ベクトル）}
+$z\in\sigma(T)$ がレゾルベント集合の閉包に属するとする。
+ある単位ベクトル列 $(x_n)$ が $\norm{(zI-T)x_n}\to0$ を満たす。
+\proofhead
+各 $n\ge1$ に対し $w_n\in\rho(T)$ を $|w_n-z|<1/n$ と選ぶ。
+\jump{11.2}{定理11.2} で $w=w_n$、$h=z-w_n$ とすれば、
+$|z-w_n|\norm{R_T(w_n)}<1$ のとき $z\in\rho(T)$ となってしまう。従って
+$\norm{R_T(w_n)}\ge1/|z-w_n|>n$ である。作用素ノルムの定義から単位ベクトル $y_n$ を
+$\norm{R_T(w_n)y_n}>n$ となるように選べる。$u_n=R_T(w_n)y_n$ とおき $x_n=u_n/\norm{u_n}$
+とすれば
+\[
+ \norm{(zI-T)x_n}\le |z-w_n|+
+ \frac{\norm{(w_n I-T)u_n}}{\norm{u_n}}<\frac2n .
+\]
+ノルムの上限が達成されると仮定する必要はない。\proofend
+
+\statement{例題}{（シフトの境界と内部）}
+\jump{11.6}{問11.6} の $S$ に対し、$|z|=1$ のときの近似固有ベクトルを実際に作れ。
+また $|z|<1$ のときには作れないことを示せ。
+\solutionhead
+任意の $|z|=1$ に対して
+\[
+ x_n=\frac1{\sqrt n}(1,z^{-1},\ldots,z^{-(n-1)},0,0,\ldots)
+\]
+とおけば $\norm{x_n}=1$ である。$(zI-S)x_n$ は最初と第 $n+1$ 成分以外が零だから、
+ノルムは $\sqrt{2/n}$。これに対し $|z|<1$ なら、全ての単位ベクトル $x$ について
+$\norm{(zI-S)x}\ge\norm{Sx}-|z|\norm x=1-|z|>0$ である。
+この場合の可逆性の障害は、像が閉であっても全体に届かないことである。\proofend

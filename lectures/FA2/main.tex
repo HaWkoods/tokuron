@@ -40,7 +40,7 @@
 
 \noindent\textbf{測定の精度を上げれば、解の精度も上がるか。}\quad
 未知の数列 $x=(x_n)$ を、各成分を番号で割った値 $y_n=x_n/n$ から復元したい。
-各式を $x_n=ny_n$ と解けば、答の候補はただ一つである。それでも、観測値が二乗可和であっても
+各式を $x_n=ny_n$ と解けば、答の候補はただ一つである。ところが、観測値が二乗可和でも
 候補が二乗可和とは限らない。解が存在しても、高い番号に混じった誤差は大きく増幅される。
 
 第1--4回では、解の存在と安定性を結ぶのが像の閉性であることを示す。第5--9回では、
@@ -63,7 +63,7 @@ $X^*$ は連続線形汎関数全体、$T'$ は双対作用素、$T^*$ はHilber
 \guide{一つの作用素を追う}
 \jump{1.1}{例題1.1} の対角作用素が出発点である。
 \jump{3.6}{問3.6} で逆のグラフを調べ、\jump{4.4}{例題4.4} で直交条件の限界を見る。
-第10回で近似可能性、第11回でスペクトルを調べ、第14回で誤差を抑える方法を得る。
+\jump{4.9}{例題4.9} では誤差の増幅を図で確認できる。第14回で復元の一般論を得る。
 \par\medskip\noindent\hyperlink{fa-summary}{\textcolor{fa}{巻末　方程式を解くための判定表}}
 \clearpage
 \input{01.tex}
@@ -87,7 +87,7 @@ $X^*$ は連続線形汎関数全体、$T'$ は双対作用素、$T^*$ はHilber
 \section*{\textcolor{fa}{方程式を解くための判定表}}
 \noindent
 $X,Y$ はBanach空間、$T:X\to Y$ は有界線形、$y\in Y$ とする。右辺を固定する問題と、
-全ての右辺に対する問題を分ける。最初の三行で考える上限・定数は、右辺の選び方に依存しない。
+全ての右辺に対する問題を分ける。最初の三行の評価に現れる定数は、右辺の選び方に依存しない。
 \par\medskip
 \begingroup
 \small
@@ -136,12 +136,12 @@ $y\perp\ker K$ に加えて、非零固有値で割った展開係数が二乗�
 \section*{参考文献}
 \noindent H.~Brezis, \textit{Functional Analysis, Sobolev Spaces and Partial Differential
 Equations}, Springer, 2011. 第2章（31--37、46--47頁）の作用素の基本定理、
-第3章（57--76頁）の弱位相と反射性、第6章（157--168頁）のコンパクト作用素と
+第3章（57--76頁）の弱位相と反射性、第6章（157--169頁）のコンパクト作用素と
 スペクトル分解、第11章第4節の複素空間に関する補足を参照した。\par
 \medskip
 \noindent The Mathlib Community, \textit{Mathlib}, v4.36.0.
-\texttt{Mathlib/Analysis} 以下の \texttt{Normed/Operator}、
-\texttt{Normed/Module/WeakDual}、\texttt{LocallyConvex}、
-\texttt{Normed/Algebra/Spectrum}、\texttt{InnerProductSpace/Spectrum} の
-定式化と証明を参照した。
+一様有界性原理と開写像定理については \texttt{Normed/Operator}、
+弱スター位相については \texttt{Normed/Module/WeakDual} を参照した。
+スペクトルに関しては \texttt{Normed/Algebra/Spectrum} と
+\texttt{InnerProductSpace/Spectrum} の定式化と証明を参照した。
 \end{document}

@@ -107,3 +107,79 @@ $E\in\B(X,Y)$ が $\norm E<c$ を満たせば $T+E$ は全射となることを�
 任意の $g$ に対し関数解析学 I 定理14.1から
 $\norm{(T+E)'g}\ge\norm{T'g}-\norm{E'}\norm g\ge(c-\norm E)\norm g$。
 括弧内は正なので \jump{4.2}{補題4.2} が使える。\proofend
+
+\guide{像が閉でないときの近似解}
+$Tx=y$ が厳密に解けないとき、誤差を最小にする $x$ を探すのが一つの方針である。
+しかし \jump{1.1}{例題1.1} で $y=b$ とすると残差の下限は $0$ であり、達成されない。
+解の大きさも同時に評価すれば、この困難を避けられる。
+
+\statement{命題}{（最小二乗解の存在条件）}
+$H,G$ をHilbert空間、$T\in\B(H,G)$、$y\in G$ とする。
+$Z=\overline{\ran T}$ とし $P_Z$ を直交射影とする。$\norm{Tx-y}$ の下限は
+$\norm{y-P_Zy}$ で、この下限が達成されることと $P_Zy\in\ran T$ は同値である。
+また $x$ が下限を達成するための必要十分条件は $T^*Tx=T^*y$ である。
+\proofhead
+任意の $x\in H$ に対し $Tx-P_Zy\in Z$、$P_Zy-y\in Z^\perp$ だから
+\[
+ \norm{Tx-y}^2=\norm{Tx-P_Zy}^2+\norm{P_Zy-y}^2 .
+\]
+$P_Zy$ は像の閉包にあるので第一項の下限は $0$、達成条件は $Tx=P_Zy$ となる。
+これは $Tx-y\perp\ran T$ と同値である。関数解析学 I 系14.4より
+$T^*(Tx-y)=0$ と言い換えられる。\proofend
+
+\statement{定理}{（Tikhonov正則化）}
+$H,G$ をHilbert空間、$T\in\B(H,G)$ とする。任意の $\alpha>0$、$y\in G$ に対し
+\[
+ F_{\alpha,y}(x)=\norm{Tx-y}^2+\alpha\norm x^2\qquad(x\in H)
+\]
+はただ一つの最小点 $x_\alpha(y)$ を持つ。これは
+$(T^*T+\alpha I)x_\alpha(y)=T^*y$ の一意解であり、任意の $y,z\in G$ に対し
+\[
+ \norm{x_\alpha(y)-x_\alpha(z)}\le\frac{1}{2\sqrt{\alpha}}\norm{y-z}.
+\]
+\proofhead
+$\alpha>0$ を固定し、Hilbert空間 $G\oplus H$ に平方和のノルムを入れる。
+$A:H\to G\oplus H$ を $Ax=(Tx,\sqrt\alpha\,x)$ とおく。このとき
+\[
+ F_{\alpha,y}(x)=\norm{Ax-(y,0)}^2,\qquad \norm{Ax}\ge\sqrt\alpha\,\norm x .
+\]
+従って関数解析学 I 定理15.2より $A$ は単射で像は閉である。
+\jump{4.7}{命題4.7} を $A$ に適用すると、$(y,0)$ の直交射影の原像として最小点がただ一つ存在する。
+内積の定義より $A^*(g,h)=T^*g+\sqrt\alpha\,h$ なので、同命題の方程式は所望の形になる。
+
+任意の $y,z$ に対し $u=x_\alpha(y)-x_\alpha(z)$、$b=y-z$ とおく。
+二つの方程式の差と $u$ の内積を取って実部を見ると
+\[
+ \alpha\norm u^2=\Re\ip{Tu}b-\norm{Tu}^2
+ \le\norm{Tu}\norm b-\norm{Tu}^2
+ =\tfrac14\norm b^2-\bigl(\norm{Tu}-\tfrac12\norm b\bigr)^2 .
+\]
+最後の平方を落とせば評価を得る。$\alpha$ を小さくするとデータの誤差に対する
+この上界は大きくなる。\proofend
+
+\statement{例題}{（どの成分が最も増幅されるか）}
+\jump{1.1}{例題1.1} の $D$ に対する $x_\alpha(y)$ を計算し、$\alpha=1/100$ のとき
+単位ベクトルのうち誤差が最も増幅されるものを求めよ。
+\solutionhead
+$D^*=D$ なので各 $n\ge1$ に対し
+\[
+ (n^{-2}+\alpha)(x_\alpha(y))_n=y_n/n,\qquad
+ (x_\alpha(y))_n=\frac{n}{1+\alpha n^2}y_n .
+\]
+$1+\alpha n^2\ge 2\sqrt\alpha\,n$ の等号条件は $\sqrt\alpha\,n=1$。
+従って $\alpha=1/100$ では $e_{10}$ がちょうど $5$ 倍される。
+この例では \jump{4.8}{定理4.8} の定数を改善できない。\proofend
+
+\begin{center}
+\begin{tikzpicture}[x=.34cm,y=.42cm,>=stealth]
+\draw[->] (0,0)--(32,0) node[right] {$n$};
+\draw[->] (0,0)--(0,6.8) node[above] {\small 倍率};
+\foreach \x in {5,10,15,20,25,30}{\draw (\x,.12)--(\x,-.12) node[below] {\small $\x$};}
+\foreach \y in {1,3,5}{\draw (.2,\y)--(-.2,\y) node[left]{\small $\y$};}
+\draw[fa!55,dashed] (0,5)--(10,5)--(10,0);
+\foreach \x in {1,...,30}{\fill[fa] (\x,{\x/(1+\x*\x/100)}) circle (1.65pt);}
+\foreach \x in {1,...,6}{\draw[rust] (\x,\x) circle (2pt);}
+\node[rust,right] at (6.45,6.1) {\small 逆写像の倍率 $n$};
+\node[fa] at (23,5.45) {\small 正則化後の倍率 $\dfrac{n}{1+n^2/100}$};
+\end{tikzpicture}
+\end{center}

@@ -86,3 +86,41 @@ $R_Ny=\sum_{n=1}^Nny_ne_n$ を $\ell^2$ 上で考える。有限列全体 $c_{00
 かつ $R_Ne_N=Ne_N$ より制限してもノルムは $N$。
 $c_{00}$ は $P_N b\to b\notin c_{00}$ より不完備である。
 $\ell^2$ では $\norm{R_N b}=\sqrt N$ となり各点有界性そのものが失われる。\proofend
+
+\guide{どの集合まで一様にできるか}
+\jump{1.6}{問1.6} の切断では、各点収束から単位球上一様な収束には進めなかった。
+単位球をどのような集合に置き換えると一様性が戻るかを考える。
+
+\statement{命題}{（コンパクト集合上の一様収束）}
+$X$ をBanach空間、$Y$ をノルム空間とする。$(T_n)\subset\B(X,Y)$ が各点で $T$ に
+収束するとする。任意の空でないコンパクト集合 $C\subset X$ に対して
+\[
+ \lim_{n\to\infty}\sup_{x\in C}\norm{T_nx-Tx}=0 .
+\]
+\proofhead
+\jump{1.4}{系1.4} より $M=\sup_n\norm{T_n}+\norm T$ は有限である。
+$C$ と $\varepsilon>0$ を任意に固定し、$r=\varepsilon/(3M+3)$ とおく。
+$C$ を覆う半径 $r$ の球の中心を $C$ から有限個 $a_1,\ldots,a_m$ 選ぶ。
+各中心での収束から全ての $j$ について $\norm{(T_n-T)a_j}<\varepsilon/3$ が同時に成り立つように
+$n$ の下限 $N$ を選べる。任意の $x\in C$ に対して $\norm{x-a_j}<r$ となる $j$ を取れば、
+全ての $n\ge N$ に対し
+\[
+ \norm{(T_n-T)x}\le M\norm{x-a_j}+\norm{(T_n-T)a_j}\le2\varepsilon/3 .
+\]
+従って上限を取っても $\varepsilon$ 未満である。\proofend
+
+\statement{命題}{（発散する入力の多さ）}
+$X$ をBanach空間、$Y$ をノルム空間とする。$(T_n)\subset\B(X,Y)$ が
+$\sup_n\norm{T_n}=\infty$ を満たせば、$\{x:\sup_n\norm{T_nx}=\infty\}$ は
+可算個の稠密開集合の共通部分であり、特に稠密である。
+\proofhead
+任意の $m\in\N$ に対し $U_m=\bigcup_{n\ge1}\{x:\norm{T_nx}>m\}$ は開である。
+これが稠密でなければ、ある $a\in X$ と $r>0$ について
+$B_X(a,r)\cap U_m=\varnothing$ となる。\jump{1.3}{定理1.3} の二点の差の評価をこの球で行うと
+全ての $n$ で $\norm{T_n}\le2m/r$ となり矛盾する。従って全ての $U_m$ が稠密で、
+位相空間論 定理15.5より $\bigcap_{m\ge1}U_m$ は稠密である。これは求める集合である。\proofend
+
+\guide{対角作用素に戻る}
+\jump{1.7}{問1.7} の $R_N$ では、$\norm{R_Ny}^2=\sum_{n=1}^N n^2|y_n|^2$ である。
+従って $\ran D$ はこの列が有界な $y$ 全体であり、その補集合もまた稠密である。
+どんな観測値の近くにも、復元できるデータとできないデータの両方が存在する。
