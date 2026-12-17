@@ -1,0 +1,82 @@
+\lecture{凸性で弱収束を補う}
+\pre{関数解析学 I（閉凸集合の分離、内積）、位相空間論（閉包）}
+
+単位球面の弱閉包には原点まで入ってしまった。最小化問題で制約を極限に引き継ぐには、
+どのような条件を課せばよいだろうか。鍵は、二点の間の線分を全て含むという条件である。
+
+\statement{定理}{（凸集合の弱閉包）}
+ノルム空間 $X$ の凸集合 $C$ に対し、ノルム閉包 $\overline C$ と弱閉包
+$\overline C^{\,w}$ は等しい。凸結合の係数は複素空間でも非負の実数とする。
+\proofhead
+$C=\varnothing$ の場合は明らかなので非空とする。弱開集合はノルム開なので
+$\overline C\subset\overline C^{\,w}$。逆に任意の $x\notin\overline C$ を固定する。
+$\overline C$ は凸である。実際、二点を $C$ の列でそれぞれ近似して、同じ係数で
+凸結合を取ればよい。関数解析学 I 系12.8と \jump{4.2}{補題4.2} の複素化により
+ある $f\in X^*$、$a\in\R$ について
+\[
+ \sup_{z\in\overline C}\Re f(z)<a<\Re f(x).
+\]
+$U=\{z:\Re f(z)>a\}$ は $x$ の弱開近傍で、$C$ と交わらない。
+従って $x\notin\overline C^{\,w}$ である。\proofend
+
+\statement{系}{（Mazurの補題）}
+ノルム空間 $X$ で $x_n\wk x$ とする。任意の $k\in\N$ に対して $m_k\ge k$ と
+実数 $a_{k,j}\ge0$（$k\le j\le m_k$）を
+\[
+ \sum_{j=k}^{m_k} a_{k,j}=1,\qquad
+ \left\|\sum_{j=k}^{m_k}a_{k,j}x_j-x\right\|<1/k
+\]
+となるように選べる。
+\proofhead
+任意の $k$ を固定し、$C_k$ を $\{x_j:j\ge k\}$ の有限凸結合全体とする。
+$x$ のどの弱近傍にも十分後の $x_j$ が入る。ゆえに $x\in\overline{C_k}^{\,w}$。
+\jump{6.1}{定理6.1} により $x\in\overline{C_k}$ なので、距離 $1/k$ 未満の元を一つ選ぶ。
+最後の添字を $m_k$ とし、使わない添字の係数を $0$ とすればよい。\proofend
+
+\statement{例題}{（直交列の平均）}
+正規直交列 $(u_n)$ の連続する $m$ 項の凸結合のうち、最小のノルムを求めよ。
+\solutionhead
+任意の開始番号 $k$ と項数 $m\ge1$ を固定する。係数を $a_j$（$0\le j<m$）と書けば
+直交性とCauchy--Schwarzの不等式から
+\[
+ \left\|\sum_{j=0}^{m-1}a_j u_{k+j}\right\|^2=\sum_{j=0}^{m-1}a_j^2
+ \ge\frac{1}{m}\left(\sum_{j=0}^{m-1}a_j\right)^2=\frac1m .
+\]
+全ての係数を $1/m$ とすれば達成される。従って最小値は $1/\sqrt m$ である。
+各項のノルムは $1$ でも、項数を増やせば凸結合は $0$ に近づく。\proofend
+
+\statement{定義}{（下半連続性）}
+位相空間 $S$ 上の関数 $F:S\to\R\cup\{+\infty\}$ が下半連続であるとは、
+全ての $a\in\R$ について $\{z:F(z)\le a\}$ が閉であることをいう。
+ノルム空間上で弱位相に関してこの条件が成り立つとき、弱下半連続という。
+
+\statement{命題}{（凸関数の弱下半連続性）}
+ノルム空間 $X$ 上で $F:X\to\R\cup\{+\infty\}$ がノルム下半連続で、
+任意の $x,y\in X$、$0<t<1$ に対し
+$F((1-t)x+ty)\le(1-t)F(x)+tF(y)$ を満たすとする。このとき $F$ は弱下半連続で、
+$x_n\wk x$ なら $F(x)\le\liminf_n F(x_n)$。特に $\norm x\le\liminf_n\norm{x_n}$。
+\proofhead
+任意の $a\in\R$ に対し $\{F\le a\}$ は仮定からノルム閉かつ凸なので
+\jump{6.1}{定理6.1} により弱閉である。$a<F(x)$ ならその補集合は $x$ の弱開近傍だから、
+十分大きい $n$ で $F(x_n)>a$。よって下極限は全ての $a<F(x)$ 以上である。
+ノルムは三角不等式から連続かつ凸なので適用できる。\proofend
+
+\statement{問}{（弱収束にノルムの収束を加える）}
+Hilbert空間で $x_n\wk x$、$\norm{x_n}\to\norm x$ とする。$x_n\to x$ を示せ。
+また $c_0$ に一様ノルムを入れると同じ結論が破れる例を挙げよ。
+\solutionhead
+$\norm{x_n-x}^2=\norm{x_n}^2+\norm x^2-2\Re\ip x{x_n}$ で、
+最後の内積が $\norm x^2$ に収束する。一方 $c_0$ では $x_n=e_1+e_{n+1}$ とおく。
+関数解析学 I 命題11.6から、任意の $f\in c_0^*$ はある $a\in\ell^1$ により
+$f(x_n)=a_1+a_{n+1}\to a_1$ と書ける。$\norm{x_n}_\infty=\norm{e_1}_\infty=1$ だが
+$\norm{x_n-e_1}_\infty=1$ である。\proofend
+
+\statement{問}{（制約付き最小二乗法）}
+$X,Y$ をノルム空間、$T\in\B(X,Y)$、$b\in Y$、$C\subset X$ を非空閉凸集合とする。
+$(x_n)\subset C$ が $\norm{Tx_n-b}\to\inf_{z\in C}\norm{Tz-b}$ を満たし、
+部分列が $x$ に弱収束するなら、$x$ は最小解であることを示せ。
+\solutionhead
+与えられた部分列を $(x_{n_j})$ と書く。\jump{6.1}{定理6.1} から $x\in C$。
+\jump{5.4}{命題5.4} と各汎関数の線形性より $Tx_{n_j}-b\wk Tx-b$。
+\jump{6.5}{命題6.5} から $\norm{Tx-b}$ は下限以下であり、$x\in C$ なので等しい。
+残る問題は、このような部分列が存在するかどうかである。\proofend
