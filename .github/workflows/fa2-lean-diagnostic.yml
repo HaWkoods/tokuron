@@ -1,0 +1,58 @@
+name: FA2 Mathlib and reference texts development diagnostic (not a submission)
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'verification/drafts/FA2-development.lean'
+      - '.github/workflows/fa2-lean-diagnostic.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Install Lean 4.36.0
+        shell: bash
+        run: |
+          set -euxo pipefail
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch pinned Mathlib and cache
+        shell: bash
+        run: |
+          set -euxo pipefail
+          git clone --depth 1 --branch v4.36.0 https://github.com/leanprover-community/mathlib4.git /tmp/fa2-mathlib
+          cd /tmp/fa2-mathlib
+          test "$(git rev-parse HEAD)" = fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+          lake exe cache get Mathlib/Analysis/Normed/Operator/BanachSteinhaus.lean Mathlib/Analysis/Normed/Operator/Banach.lean Mathlib/Analysis/Normed/Module/WeakDual.lean Mathlib/Analysis/LocallyConvex/WeakDual.lean Mathlib/Analysis/LocallyConvex/Separation.lean Mathlib/Analysis/Normed/Operator/Compact/Basic.lean Mathlib/Analysis/Normed/Operator/Compact/FiniteDimension.lean Mathlib/Analysis/Normed/Operator/Compact/FredholmAlternative.lean Mathlib/Analysis/InnerProductSpace/Spectrum.lean Mathlib/Analysis/Normed/Algebra/Spectrum.lean
+      - name: Diagnostic Lean execution
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/diagnostics"
+          log="$GITHUB_WORKSPACE/diagnostics/FA2-development.log"
+          cd /tmp/fa2-mathlib
+          {
+            echo '=== FA2 MATHLIB AND REFERENCE TEXTS DEVELOPMENT DIAGNOSTIC: NOT A SUBMISSION ==='
+            git rev-parse HEAD
+            lake env lean --version
+            sha256sum "$GITHUB_WORKSPACE/verification/drafts/FA2-development.lean"
+            set +e
+            lake env lean "$GITHUB_WORKSPACE/verification/drafts/FA2-development.lean"
+            code=$?
+            echo "Exit code (FA2): $code"
+            exit "$code"
+          } 2>&1 | tee "$log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: FA2-development-diagnostic
+          path: diagnostics/
+          if-no-files-fa2nd: ignore
+          retention-days: 14
