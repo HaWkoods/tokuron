@@ -6,17 +6,25 @@
 \cite{lax,laxii,ivanov}．}
 
 \itm{定義}{座標形式と外微分}{forms}
-変数 $z_0=t,z_1=x_1,\ldots,z_n=x_n$ をとる．記号 $dz_i$ の積 $\wedge$ は双線形・結合的で，
+$n\ge1$ とし，開集合 $\Omega\subset\R^{n+1}$ で座標 $z_0=t,z_1=x_1,\ldots,z_n=x_n$ をとる．
+$dz_i$ はベクトル $v=(v_0,\ldots,v_n)$ に $v_i$ を対応させる線形形式である．積 $\wedge$ は双線形・結合的で，
 二つを交換すると符号を変え，同じ因子が二つある積は $0$ とする．
-関数 $h$ に対し $dh=\sum_i\p_{z_i}h\,dz_i$ と書く．係数関数 $b$ と座標の積
+実数値 $C^1$ 関数 $h:\Omega\to\R$ に対して $dh=\sum_{i=0}^n\p_{z_i}h\,dz_i$ と書く．
+$1\le k\le n+1$ とし，$0\le i_1<\cdots<i_k\le n$ に対する積を基底とする展開で $k$ 次形式を扱う．
+$C^1$ 係数関数 $b:\Omega\to\R$ と基底の一つ
 $\omega=dz_{i_1}\wedge\cdots\wedge dz_{i_k}$ に対し
 $d(b\omega)=db\wedge\omega$ と定め，和に線形に延ばす．これが外微分である．
-$C^2$ 級の関数に対し $d(dh)=0$ となるのは混合微分の対称性と積の交代性による．
+$h$ が $C^2$ 級なら
+$d(dh)=\sum_{i<j}(\p_{z_i}\p_{z_j}h-\p_{z_j}\p_{z_i}h)\,dz_i\wedge dz_j=0$ である．
+また $k$ 次形式 $\alpha$ と任意の次数の形式 $\gamma$ の係数が $C^1$ 級なら，
+$d(\alpha\wedge\gamma)=d\alpha\wedge\gamma+(-1)^k\alpha\wedge d\gamma$．実際，係数の積を微分し，
+後の係数の微分を $k$ 個の因子の後ろに移すと符号 $(-1)^k$ が付く．
 
 \itm{補題}{側面で消える変形}{deform}
-$R\subset\RR$ を有界開直方体，$H$ を $[0,1]\times\bar R$ の近傍で定義された
-$C^1$ 級の $\RR$ 値写像，$H_t(x)=H(t,x)$ とする．$g\in\cc^1(\RR)$ が
-$H([0,1]\times\p R)$ の上で消えるなら
+$R\subset\RR$ を有界開直方体，$\Omega\subset\R^{n+1}$ を $[0,1]\times\bar R$ を含む開集合とし，
+$H:\Omega\to\RR$ を $C^1$ 級とする．$0\le t\le1$ に対し $H_t(x)=H(t,x)$ とし，
+$DH_t$ は $x$ に関する微分を表す．任意の $g\in\cc^1(\RR)$ について，
+すべての $(t,x)\in[0,1]\times\p R$ で $g(H(t,x))=0$ なら
 \[
  \int_R g(H_1(x))\det DH_1(x)\dx
        =\int_R g(H_0(x))\det DH_0(x)\dx .
@@ -27,21 +35,34 @@ $H([0,1]\times\p R)$ の上で消えるなら
     =\sum_{i=0}^n(-1)^i B_i\,dz_0\wedge\cdots\wedge
                   \widehat{dz_i}\wedge\cdots\wedge dz_n .
 \]
-帽子はその因子を除くことを表す．$B_0=g(H)\det D_xH$ は行列式の交代展開である．
+帽子はその因子を除くことを表す．$DH$ から第 $i$ 列（列番号は $0$ から始める）を除いた行列を $M_i$ とすると，
+外積を展開した係数が小行列式になるため $B_i=(-1)^ig(H)\det M_i$ である．特に $B_0=g(H)\det D_xH$．
 $d\beta$ を計算すると，$d(dH^j)=0$ であり，$d(g(H))=\sum_j(\p_jg)(H)dH^j$
 から来る項は $dH^j$ が二度現れるためすべて消える．一方右辺の外微分では，
 欠けた $dz_i$ が入る項しか残らず，これを先頭から第 $i$ の位置まで動かすと符号が相殺し，
 \[
  0=d\beta=\left(\sum_{i=0}^n\p_{z_i}B_i\right)dz_0\wedge\cdots\wedge dz_n .
 \]
-右辺の係数を箱で積分し，補題\ref{boxdiv}を $n+1$ 次元で適用する．
-側面では各 $B_i$ に因子 $g(H)$ があるため消え，両端の $B_0$ の積分だけが残る．
-$C^1$ 級のときは補題\ref{piola}と同じ平滑化により，側面も含めた境界積分の和が
-$0$ という等式で先に極限をとる．その後に側面の消滅を使えばよい．\fin
+この係数を $(0,1)\times R$ で積分し，補題\ref{boxdiv}をベクトル場 $(B_0,\ldots,B_n)$ に適用する．
+第 $i$ 座標の上面と下面を $R_i^+,R_i^-$ とすると
+\[
+ 0=\int_R\bigl(B_0(1,x)-B_0(0,x)\bigr)\dx+
+ \sum_{i=1}^n\sum_{\sigma=\pm1}\sigma\int_0^1\int_{R_i^\sigma} B_i(t,x)\dd\widehat x_i\dd t .
+\]
+$n=1$ の面の積分は端点での値とする．側面の各 $B_i$ は因子 $g(H)$ により $0$ となる．
+従って $\int_R B_0(1,x)\dx=\int_R B_0(0,x)\dx$．$B_0$ の表示を戻せば求める等式である．
+
+$H$ が $C^1$ 級の場合，補題\ref{piola}の平滑化で $H_\eps,DH_\eps$ を $H,DH$ に一様収束させる．
+近似写像の側面で $g(H_\eps)=0$ とは限らない．そこで上の和を含む等式に戻る．
+各 $B_i$ は関数値と微分の連続関数だから，近似した係数も閉箱上で一様収束する．
+全ての面の測度が有限なので，各積分の極限をとって $H$ の係数について和が $0$ と分かる．
+ここで初めて側面の項を消せば，同じ結論を得る．\fin
 
 \itm{定理}{証明九　接写像への変形}{homotopy}
-微分同相 $T$ について \eqref{cov} が成立する．
-\pf $a\in U$ を固定し，$b=T(a), A=DT(a), L(x)=b+A(x-a)$ とする．
+開集合 $U,V\subset\RR$ 間の $C^1$ 微分同相 $T:U\to V$ と任意の非負 Lebesgue 可測関数
+$g:V\to[0,\infty]$ に対して \eqref{cov} が成り立つ．
+\pf 任意の $b\in V$ に対し $a=T^{-1}(b)$ とし，$A=DT(a)$ および
+$L:\RR\to\RR,\ L(x)=b+A(x-a)$ をとる．$A$ は可逆だからコンパクト性より
 $\sigma=\min_{|v|=1}|Av|>0$ である．中心 $a$，半辺長 $r$ の十分小さい開立方体 $R$
 をとれば，$\bar R\subset U$ で $\det DT$ の符号は一定となり，
 $|T(x)-L(x)|\le\sigma|x-a|/2$ が $\bar R$ 上で成立する．
@@ -49,29 +70,43 @@ $|T(x)-L(x)|\le\sigma|x-a|/2$ が $\bar R$ 上で成立する．
  H_t(x)=L(x)+t(T(x)-L(x)),\qquad 0\le t\le1
 \]
 とおく．任意の $x\in\p R$ について
-$|H_t(x)-b|\ge\sigma|x-a|/2\ge\sigma r/2$．
+$|x-a|\ge r$ なので，すべての $0\le t\le1$ で
+\[
+ |H_t(x)-b|\ge |A(x-a)|-t|T(x)-L(x)|\ge\sigma |x-a|/2\ge\sigma r/2 .
+\]
 $T(R)$ と $L(R)$ は $b$ の開近傍だから，両者に入り半径が $\sigma r/2$ 未満である
 $b$ 中心の開球 $B$ がとれる．
 
-$g\in\cc^1(B)$ を外で $0$ とする．補題\ref{deform}の両辺に $\sgn\det A$ を掛ければ
+任意の $g\in\cc^1(B)$ を外で $0$ として $\cc^1(\RR)$ に延長する．上の評価から $H([0,1]\times\p R)$ は
+$B$ と交わらない．$H$ の式は $\R\times U$ 上の $C^1$ 写像を定めるので補題\ref{deform}が使える．
+$H_1=T,\ H_0=L$ で，$\det DT$ の符号は $\bar R$ 上で $\det A$ の符号に等しいから，両辺に $\sgn\det A$ を掛ければ
 \[
  \int_R g(Tx)\J(x)\dx=\int_R g(Lx)|\det A|\dx=\int_Bg(y)\dy .
 \]
-最後は定理\ref{affine}である．$T$ が単射で $B\subset T(R)$ だから左辺を $U$ 上に拡げても変わらない．
-滑らかな核で $\cc^+(B)$ の関数を $B$ 内で一様近似しても等式は保たれる．
-像側の各点でこのような球がとれるので，第2回によって全域の公式が出る．\fin
+最後は $L^{-1}(B)\subset R$ と定理\ref{affine}による．$T$ も単射で $B\subset T(R)$ なので $T^{-1}(B)\subset R$．
+すなわち左端は $\int_{T^{-1}(B)}g(Tx)\J(x)\dx$ である．
+
+次に任意の $q\in\cc^+(B)$ をとる．$q\ne0$ のとき，零延長を補題\ref{piola}の滑らかな核で平均し，
+半径を台と $B$ の外との距離より小さく選んで $0$ に近づけると，$g_j\in\cc^1(B)$ で
+$\norm{g_j-q}_\infty\to0$ となるものを得る．両積分の誤差はそれぞれ
+$\norm{g_j-q}_\infty\int_R\J\dx$ と $\norm{g_j-q}_\infty\lambda_n(B)$ 以下で $0$ に収束する．
+よって同じ等式が $q$ で成り立つ．$q=0$ のときも明らかである．
+$T:T^{-1}(B)\to B$ に補題\ref{entry}の 3 を使えば，任意の $D\in\mathcal B(B)$ について
+$\mu(D)=\int_{T^{-1}(D)}\J\dx=\lambda_n(D)=\nu(D)$ となる．$b$ は任意なので
+補題\ref{patch}の像側の主張より $\mu=\nu$ が $\mathcal B(V)$ 上で成り立ち，命題\ref{complete}から結論が従う．\fin
 
 \itm{例題}{折り返しの相殺}{fold}
 $F(x)=x^2,\ -1<x<1$ で $\int_{-1}^1g(x^2)2x\dx$ と
 $\int_{-1}^1g(x^2)|2x|\dx$ を連続な $g:[0,1]\to\R$ について比べよ．
-\sol 前者は奇関数の積分なので $0$，後者は二つの区間で置換して $2\int_0^1g$．
+\sol 前者は奇関数の積分なので $0$，後者は $(-1,0)$ と $(0,1)$ の各区間で $s=x^2$ と置くと，どちらも
+$\int_0^1g(s)\dd s$ になるから，和は $2\int_0^1g(s)\dd s$．
 正則値の原像で向きの符号を加える写像度の考え方と，第11回の重複度の違いが見える．\fin
 
 \itm{問}{端面の符号}{ends}
-$t=1$ と $t=0$ で符号が逆になる理由を式で示せ．
+補題\ref{deform}で $t=1$ と $t=0$ で符号が逆になる理由を式で示せ．
 \sol $\int_0^1\p_t B_0\dd t=B_0(1,x)-B_0(0,x)$ がそのまま二つの寄与である．\fin
 
 \itm{問}{途中で絶対値を付ける危険}{absdanger}
-変形 $H_t(x)=(1-2t)x$ で $D_xH_t$ の絶対値を先にとるとどの操作に支障があるか．
+実変数 $x\in\R,\ 0\le t\le1$ の変形 $H_t(x)=(1-2t)x$ で $D_xH_t$ の絶対値を先にとるとどの操作に支障があるか．
 \sol $|1-2t|$ は $t=1/2$ で微分できない．交代積の係数として得られる
-$1-2t$ のまま発散を計算し，最後に端面の符号をそろえる必要がある．\fin
+$1-2t$ のまま発散を計算し，端面の符号は最後に調べる必要がある．この例では両端の符号が逆なので，同じ符号を掛けて両端を正にすることもできない．\fin

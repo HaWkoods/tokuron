@@ -6,20 +6,30 @@
 先に選び，角の例外と $C^1$ 級への移行を別に確かめる．}
 
 \itm{補題}{箱の発散公式}{boxdiv}
+$n\ge2$ とし，各 $i=1,\ldots,n$ について実数 $a_i<b_i$ をとる．
 $R=\prod_{i=1}^n(a_i,b_i)$ とし，$R_i^\pm$ を $x_i=b_i,a_i$ に対応する上面と下面の相対内部とする．
-$\bar R$ の近傍で $C^1$ 級のベクトル場 $X=(X_1,\ldots,X_n)$ に対し
+開集合 $\Omega\supset\bar R$ と $C^1$ 級ベクトル場 $X=(X_1,\ldots,X_n):\Omega\to\RR$ に対し
 \[
  \int_R\diver X\dx
   =\sum_{i=1}^n\left(\int_{R_i^+}X_i\dd\widehat x_i-
                           \int_{R_i^-}X_i\dd\widehat x_i\right).
 \]
 $\diver X=\sum_i\p_iX_i$，$\dd\widehat x_i$ は $x_i$ 以外の標準座標の積測度を表す．
-\pf 第 $i$ 項で $x_i$ を最初に積分すると $\p_iX_i$ の積分は両端の $X_i$ の差になる．
-他の変数を積分し，$i$ で加える．\fin
+\pf $i$ を固定し，$x_i$ 以外の座標を $\widehat x_i$，それらの動く開直方体を $R^{(i)}=\prod_{j\ne i}(a_j,b_j)$ と書く．
+$\widehat x_i$ に第 $i$ 座標 $s$ を挿入した点を $x^{(i)}(s)$ と書けば，Fubini の定理と基本定理により
+\[
+ \int_R \p_i X_i\dx
+ =\int_{R^{(i)}}\left(\int_{a_i}^{b_i}\p_i X_i(x^{(i)}(s))\dd s\right)\dd\widehat x_i
+ =\int_{R^{(i)}}\bigl(X_i(x^{(i)}(b_i))-X_i(x^{(i)}(a_i))\bigr)\dd\widehat x_i .
+\]
+右辺が二面の積分の差である．これを $i=1,\ldots,n$ について加えると主張を得る．\fin
 
 \itm{補題}{余因子と原始関数}{piola}
-$T$ を $\bar R$ の近傍で $C^1$ 級の $\RR$ 値写像，$C_{1i}$ を $DT$ の第 $(1,i)$ 余因子とする．
-$f\in\cc^1(\RR)$ に対し $y'=(y_2,\ldots,y_n)$，
+補題\ref{boxdiv}の $R,\Omega$ に対し $T=(T_1,\ldots,T_n):\Omega\to\RR$ を $C^1$ 級とする．
+$DT(x)=(\p_i T_j(x))_{j,i}$ の第1行と第 $i$ 列を除いた行列を $M_{1i}(x)$ とし，
+$C_{1i}(x)=(-1)^{1+i}\det M_{1i}(x)$ とおく．$\sigma=+1,-1$ はそれぞれ上面，下面を表す．
+開集合 $G$ 上のコンパクト台をもつ実数値 $C^1$ 関数の全体を $\cc^1(G)$ とする．
+任意の $f\in\cc^1(\RR)$ と $y=(y_1,y')\in\R\times\R^{n-1}$ に対し
 $P(y_1,y')=\int_{-\infty}^{y_1}f(s,y')\dd s$ とおく．このとき
 \begin{equation*}\label{face}
  \int_R f(Tx)\det DT(x)\dx
@@ -27,8 +37,9 @@ $P(y_1,y')=\int_{-\infty}^{y_1}f(s,y')\dd s$ とおく．このとき
      \int_{R_i^\sigma} P(Tx)C_{1i}(x)\dd\widehat x_i .
  \tag{B}
 \end{equation*}
-\pf まず $T$ が $C^2$ 級の場合を扱う．
-$\sum_i\p_i C_{1i}=0$ を確かめる．行列式の置換表示では，置換 $\pi$ に対応する項は
+\pf $f$ はコンパクト台をもつので $y'$ については固定した有限区間内で積分記号下の微分ができる．
+従って $P$ は $C^1$ 級で，基本定理より $\p_1P=f$ である．まず $T$ が $C^2$ 級の場合を扱う．
+$\sum_i\p_i C_{1i}=0$ を確かめる．行列式の置換表示では，$\{1,\ldots,n\}$ 上の置換 $\pi$ に対応する項は
 \[
  \sgn(\pi)\,\p_{\pi(1)}
              \left(\prod_{j=2}^n\p_{\pi(j)}T_j\right)
@@ -42,15 +53,16 @@ $\sum_i\p_i C_{1i}=0$ を確かめる．行列式の置換表示では，置換 
  =\sum_{j=1}^n(\p_jP)(T)\sum_i(\p_iT_j)C_{1i}
  =(\p_1P)(T)\det DT=f(T)\det DT .
 \]
-内側の和は，第一行を第 $j$ 行に置き換えた行列式である．補題\ref{boxdiv}から
+内側の和は，第一行を第 $j$ 行に置き換えた行列式である．$j=1$ なら $\det DT$，$j\ne1$ なら同じ行が二つあるから $0$ となる．補題\ref{boxdiv}から
 \eqref{face} が出る．
 
-$C^1$ の場合には，$\bar R$ が定義域の内部にあることを使う．単位球内に台をもつ
+$C^1$ の場合には，$\bar R$ が定義域の内部にあることを使う．閉単位球に台をもつ
 非負の滑らかな関数 $\rho$ で積分が $1$ のものを選ぶ．例えば球内で
-$\exp(-1/(1-|u|^2))$，球外で $0$ とした関数を正規化する．小さい $\eps>0$ に対し
+$\exp(-1/(1-|u|^2))$，球外で $0$ とした関数を正規化する．$\{x:\dist(x,\bar R)\le 2d\}\subset\Omega$ となる $d>0$ を選ぶ．
+$0<\eps<d,\ \dist(x,\bar R)<d$ のとき
 \[
- T_\eps(x)=\int \rho(u)T(x-\eps u)\dd u,\qquad
- DT_\eps(x)=\int \rho(u)DT(x-\eps u)\dd u .
+ T_\eps(x)=\int_{|u|\le1} \rho(u)T(x-\eps u)\dd u,\qquad
+ DT_\eps(x)=\int_{|u|\le1} \rho(u)DT(x-\eps u)\dd u .
 \]
 右の微分は差商の一様収束による．定理\ref{affine}により核を $\eps^{-n}\rho((x-v)/\eps)$ として積分変数を $v$ に移せば
 $T_\eps$ は滑らかである．コンパクト近傍で $T,DT$ は一様連続だから，両者は
@@ -58,8 +70,9 @@ $\bar R$ 上それぞれ $T,DT$ に一様収束する．\eqref{face} の両辺�
 固定した箱と各面で極限をとればよい．近似写像の単射性は使っていない．\fin
 
 \itm{補題}{すべての面を横切る方向}{transverse}
-$n\ge2$ とする．微分同相 $T$ の任意の点 $a\in U$ で，像側の直交座標を適切に選べば，
-$T(a)$ を含む小さい開箱 $Q$ の中で
+$n\ge2$ とし，開集合 $U,V\subset\RR$ 間の $C^1$ 微分同相 $T:U\to V$ と $S=T^{-1}$ をとる．
+任意の $a\in U$ に対して，像側の正規直交基底と，その座標での開直方体 $Q$ で
+$T(a)\in Q,\ \bar Q\subset V$ となるものが存在し，その座標ですべての $y\in Q$ に対して
 \[
  \det DT(Sy)>0,\qquad \p_1S_i(y)\ne0\quad (1\le i\le n)
 \]
@@ -69,10 +82,18 @@ $T(a)$ を含む小さい開箱 $Q$ の中で
 連続性で条件は小さい箱に保たれる．この座標変更は定理\ref{affine}で体積を保つ．\fin
 
 \itm{定理}{証明八　境界積分による次元帰納}{induction}
-全次元で \eqref{cov} が成立する．
-\pf $n=1$ は補題\ref{onedim}と可算分割である．$n-1$ 次元で成立すると仮定する．
+任意の整数 $n\ge1$ について，開集合 $U,V\subset\RR$ 間の $C^1$ 微分同相 $T:U\to V$ と任意の非負 Lebesgue 可測関数
+$g:V\to[0,\infty]$ に対して \eqref{cov} が成り立つ．
+\pf $n=1$ では任意の点を含む開区間 $I\subset U$ で補題\ref{onedim}を使う．
+任意の Borel 集合 $E\subset I$ に対し $q=\ind_{T(E)}$ とすれば $\lambda_1(T(E))=\int_E|T'|\dx$．
+補題\ref{patch}，補題\ref{entry}，命題\ref{complete}から一次元の主張を得る．
+
+\stitle{切断を一つの区間にする．}
+$n\ge2$ とし，$n-1$ 次元の任意の開集合間の微分同相について主張が成立すると仮定する．
+任意の $a\in U$ を固定する．$S=T^{-1}$ とし，$T$ の連続性を用いて
 補題\ref{transverse}の座標で $a\in R,\ \bar R\subset U,\ T(\bar R)\subset Q\subset V$
-となる開直方体 $R$ を選ぶ．$y'$ を固定すると $Q$ の切断区間で各 $s\mapsto S_i(s,y')$
+となる開直方体 $R=\prod_i(a_i,b_i)$ を選ぶ．この座標での計算は定理\ref{affine}と，
+直交行列の行列式の絶対値が $1$ であることにより元の座標に戻せる．$y'\in\R^{n-1}$ を固定すると $Q$ の切断区間で各 $s\mapsto S_i(s,y')$
 は狭義単調である．よって
 \[
  I(y')=\{s:(s,y')\in T(R)\}
@@ -91,52 +112,73 @@ $T(a)$ を含む小さい開箱 $Q$ の中で
 \node at (3.32,1.62){$T(R)$};\node at (3.25,.62){$I(y')$};
 \end{tikzpicture}
 \end{center}
-\noindent 各開面上で $\psi_i(x)=(T_2(x),\ldots,T_n(x))$ とする．同じ $y'$ に対して
-$S_i(s,y')$ が指定した端点になる $s$ は高々一つなので，$\psi_i$ は各面上で単射である．
+\noindent\stitle{各面を低い次元の開集合に写す．}
+$i=1,\ldots,n$ と $\sigma\in\{+1,-1\}$ を固定する．$R_i^\sigma$ を $\widehat x_i$ により
+$R^{(i)}$ と同一視し，$\psi_i^\sigma:R_i^\sigma\to\R^{n-1}$ を $x\mapsto(T_2(x),\ldots,T_n(x))$
+と定め，像を $D_i^\sigma$ と書く．同じ $y'$ に対して
+$S_i(s,y')$ が指定した端点になる $s$ は高々一つなので，$\psi_i^\sigma$ は単射である．
 余因子の公式から
 \[
- |\det D_{\widehat x_i}\psi_i|=|C_{1i}|,\qquad
+ |\det D_{\widehat x_i}\psi_i^\sigma|=|C_{1i}|,\qquad
  C_{1i}(x)=\det DT(x)\,\p_1S_i(Tx)\ne0 .
 \]
-従って各面の射影は開像への微分同相である．二面以上が出会う部分の射影は零集合になる．
+従って逆関数定理と単射性から $D_i^\sigma$ は開であり，$\psi_i^\sigma$ はこの像への微分同相である．二面以上が出会う部分の射影は零集合になる．
 実際，その部分を一辺が定数倍の $1/m$ 以下の $O(m^{n-2})$ 個の片に分けると，
-$\bar R$ 上で $\psi_i$ が Lipschitz なので射影の総外測度は $O(m^{-1})$ である．
+$\bar R$ 上で $(T_2,\ldots,T_n)$ が Lipschitz なので各片の射影は辺長 $c/m$ の立方体に入る．
+ここで $c$ は $m$ によらない．総外測度は $O(m^{n-2}m^{-(n-1)})=O(m^{-1})$ で，$m\to\infty$ とすれば零である．
 
-$f\in\cc^1(T(R))$ を外で $0$ に延長し，式\eqref{face}を使う．右辺の各面で
-$n-1$ 次元の帰納法の仮定を $\psi_i$ に適用すると，重み $|C_{1i}|$ が吸収され，
-符号 $\sigma\sgn(\p_1S_i)$ が残る．例えば上面で $\p_1S_i>0$ なら，$s$ を増やすと
+\stitle{余因子の絶対値と符号を分ける．}
+任意の $f\in\cc^1(T(R))$ を外で $0$ に延長する．台が内部にあるので延長も $C^1$ 級である．
+$y'\in D_i^\sigma$ に対し $x_i^\sigma(y')=(\psi_i^\sigma)^{-1}(y')\in R_i^\sigma$，
+$s_i^\sigma(y')=T_1(x_i^\sigma(y'))$ と定める．$Q$ は連結だから
+$\eta_i=\sgn(\p_1 S_i)$ は $Q$ 上一定である．式\eqref{face}の各項に $n-1$ 次元の帰納法の仮定を使うと
+\[
+ \sigma\int_{R_i^\sigma}P(Tx)C_{1i}(x)\dd\widehat x_i
+   =\sigma\eta_i\int_{D_i^\sigma}P(s_i^\sigma(y'),y')\dd y' .
+\]
+実際 $C_{1i}=\eta_i|\det D_{\widehat x_i}\psi_i^\sigma|$ である．
+例えば上面で $\p_1S_i>0$ なら，$s$ を増やすと
 箱を出るので右端である．下面では逆になり，常に右端が正，左端が負である．
 角を除く面の点ではその一条件だけが等号なので，直線は実際に出入りする．
 逆に切断の両端は $T(\p R)$ にあり，除いた射影以外では各端が一面に属する．
-従って右辺は空でない切断についての
+$\mathcal D=\{y':I(y')\ne\varnothing\}$ とし，$y'\in\mathcal D$ で $I(y')=(s_-(y'),s_+(y'))$ と書く．
+各端点は例外集合を除き，対応する $s_i^\sigma$ から得られるので可測である．各射影は有界で
+$P$ は有界だから符号付き積分も可能である．$\det DT>0$ なので，\eqref{face} と今の符号計算より
 \[
- \int \bigl(P(s_+,y')-P(s_-,y')\bigr)\dd y'
-   =\int\int_{I(y')}f(s,y')\dd s\dd y'=\int_{T(R)} f(y)\dy
+ \begin{aligned}
+ \int_R f(Tx)\J(x)\dx
+ &=\int_{\mathcal D}\bigl(P(s_+(y'),y')-P(s_-(y'),y')\bigr)\dd y'\\
+ &=\int_{\mathcal D}\int_{I(y')}f(s,y')\dd s\dd y'=\int_{T(R)}f(y)\dy .
+ \end{aligned}
 \]
-となる．各端点は該当する面の射影の逆から得られ，可測である．各面は有界で
-$P,C_{1i}$ は有界だから，符号付き積分も正当である．
+最後の二つの等号は基本定理と Fubini の定理による．
 
-任意の $g\in\cc^+(T(R))$ を小さい半径の滑らかな核で平均すれば，台を $T(R)$ 内に保ち
-一様近似できる．両側の積分は有限測度上で重みも有界なので極限をとれる．
-補題\ref{entry}で局所的な測度の一致を得て，補題\ref{patch}で貼り合わせる．
-完備化は命題\ref{complete}による．\fin
+\stitle{関数と領域を広げる．}
+任意の $g\in\cc^+(T(R))$ を外で $0$ に延ばす．$g\ne0$ なら台と補集合との距離は正である．
+補題\ref{piola}の核をこの距離より小さい半径で使えば $f_\eps\in\cc^1(T(R))$ が得られ，
+一様連続性より $\norm{f_\eps-g}_\infty\to0$．両辺の積分の誤差はそれぞれこのノルムに
+$\int_R\J\dx$ と $\lambda_n(T(R))$ を掛けた量以下であり，どちらの係数も有限である．
+従って $g$ で等号が成り立つ．$g=0$ の場合も明らかである．補題\ref{entry}の 3 から 1 により，
+$R$ 内の任意の Borel 集合で \eqref{volgoal} が成り立つ．$a$ は任意だから，補題\ref{patch}で
+$U$ の全 Borel 集合に広がる．補題\ref{entry}と命題\ref{complete}から \eqref{cov} を得て帰納法が閉じる．\fin
 
 \itm{例題}{二次元の余因子}{twoface}
-$T=(u,v)$ のとき余因子を用いた発散を直接計算せよ．
+$n=2$ とし，補題\ref{piola}で $T=(u,v)$ を $C^2$ 級，座標を $(x,y)$ とする．このとき余因子を用いた発散を直接計算せよ．
 \sol $C_{11}=v_y,\ C_{12}=-v_x$ である．$C^2$ 級なら
 $\p_x(P(T)v_y)-\p_y(P(T)v_x)$ の混合微分は消え，$\p_2P$ の係数も
 $v_xv_y-v_yv_x=0$．残りは $f(T)(u_xv_y-u_yv_x)$ である．\fin
 
 \itm{問}{射影の退化}{badprojection}
-恒等写像で第一軸をそのまま使うと，どの面の射影が退化するか．
+$n\ge2$ とする．$T=\id_{\RR}$ で第一軸をそのまま使うと，どの面の射影が退化するか．
 \sol $x_i$ が固定された $i\ne1$ の面では，動ける第一座標を射影が消す．
 そのため行列式が零となる．第一軸を対角方向にすればすべての面に横断的になる．\fin
 
 \itm{問}{循環を回避する一手}{loopdiv}
 一般領域の発散定理を引用すると，どこに循環が生じうるか．
 \sol 曲がった境界を座標変換で平らにして発散定理を証明している場合，その変換に
-同じ次元の積分公式が必要になる．補題\ref{boxdiv}は固定された箱で各辺の基本定理から出る．\fin
+同じ次元の積分公式が必要になる．補題\ref{boxdiv}は固定された箱で各辺の基本定理から出る．面の変数変換は $n-1$ 次元に限るから，この帰納法には同次元の結論が前提として入らない．\fin
 
+\Needspace{14\baselineskip}
 \topic{境界の符号を一つの平行四辺形で追う}
 $R=(0,1)^2,\ T(x_1,x_2)=(s,t)=(x_1+x_2,x_2-x_1)$ とする．
 行列式は $2$，逆は $S(s,t)=((s-t)/2,(s+t)/2)$ なので，第一方向に沿う二成分の微分は

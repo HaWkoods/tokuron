@@ -90,21 +90,28 @@ $T=\id_\R,\ g=\ind_{\{0\}}$ で $y=0$ の点ごとの評価を調べよ．
 \sol 積分で $g(Tx)$ が非零なのは $x=0$ の一点に限られる．ゆえにすべての $j$ で $B_j(0)=0$ だが $g(0)=1$ である．従ってこの評価を全点で主張できない．
 第2回の測度の一意性は，このような関数にも最終結果を及ぼすために働く．\fin
 
-\topic{さらに短くするなら，開集合だけを測る}
+\Needspace{23\baselineskip}
+\topic{別の終え方　開集合だけを測る}
 上の証明を積分の公式から切り離してみよう．上の $r_j,Q$ を使い，任意の開集合 $W\subset U$ と $y\in\RR$ に対して
 \[
  A_j(y)=r_j^{-n}\int_W\J(x)\ind_Q((Tx-y)/r_j)\dx
 \]
-とおく．Tonelli によって $\int A_j=\int_W\J$．$y\in T(W)$ を固定すると，
+とおく．Tonelli によって $\int_{\RR} A_j(y)\dy=\int_W\J(x)\dx$．$y\in T(W)$ を固定すると，
 $W$ は $a=S(y)$ の近傍だから，$DT(a)z\in Q$ となる各 $z$ について
 $a+r_jz$ はやがて $W$ に入る．拡大後に Fatou の補題を使うと
 $\liminf_j A_j(y)\ge\J(a)\lambda_n(DT(a)^{-1}Q)=1$．もう一度使うと
 \[
- \lambda_n(T(W))\le\int_W\J\dx .
+ \lambda_n(T(W))=\int_{T(W)}1\dy
+ \le\int_{T(W)}\liminf_j A_j(y)\dy
+ \le\liminf_j\int_{\RR}A_j(y)\dy=\int_W\J(x)\dx .
 \]
 定義\ref{push}の $\beta$ は $U$ 上の局所有限 Borel 測度だから外正則である（解析学 II，10.25）．
 任意の $E\in\mathcal B(U)$ を固定すると，$E$ を含むすべての開集合 $W\subset U$ について
-$\lambda_n(T(E))\le\lambda_n(T(W))\le\beta(W)$．右端の下限が $\beta(E)$ である．
+$\lambda_n(T(E))\le\lambda_n(T(W))\le\beta(W)$．従って
+\[
+ \lambda_n(T(E))\le
+ \inf\{\beta(W):E\subset W\subset U,\ W\text{ は開集合}\}=\beta(E).
+\]
 特に $B\in\mathcal B(V)$ について $E=S(B)$ とすれば $\nu(B)\le\mu(B)$ を得る．
 従って非負単関数の積分でも同じ大小関係が成り立ち，単調収束と \eqref{pushint} より
 任意の非負 Borel 関数 $g$ に対して $\int_Vg\dd\nu\le\int_Vg\dd\mu=\int_Ug(Tx)\J(x)\dx$．

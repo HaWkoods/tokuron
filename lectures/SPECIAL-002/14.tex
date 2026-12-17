@@ -6,55 +6,96 @@
 
 \itm{定義}{沈め込みと横方向の倍率}{submersion}
 $1\le m<n$，$W\subset\RR$ を開集合とする．$C^1$ 写像 $u:W\to\R^m$ が
-各点で $\rank Du=m$ を満たすとき沈め込みという．このとき
+すべての $x\in W$ で $\rank Du(x)=m$ を満たすとき沈め込みという．このとき
+$m$ 行 $n$ 列の微分行列 $Du(x)$ を用いて，関数 $J_m u:W\to(0,\infty)$ を
 \[
  J_m u(x)=\sqrt{\det(Du(x)Du(x)^\trp)}
 \]
-とおく．第11回と積の順が逆である．今回は $Du$ の行ベクトルの Gram 行列を用いる．
+と定める．今回は独立な $m$ 本の行ベクトルの Gram 行列を用いるので行列式は正である．第11回と積の順が逆である．
 $Du^\trp Du$ は核をもつので，その $n$ 次の行列式は常に零となる．
 
 \itm{補題}{局所座標と倍率の分離}{block}
-任意の $a\in W$ の開近傍 $W_a$ 上で，$x$ の $n-m$ 個の成分を選んだ座標射影を $z(x)$ とし，
-$x\mapsto (u(x),z(x))$ が像への微分同相になるようにできる．
-この逆を $\Phi:\Omega\to W_a$，$(y,z)\mapsto x$ とすると
+定義\ref{submersion}の沈め込み $u:W\to\R^m$ と任意の $a\in W$ に対し，
+ある座標射影 $\pi:\RR\to\R^{n-m}$，開近傍 $a\in W_a\subset W$ および開集合
+$\Omega\subset\R^m\times\R^{n-m}$ が存在し，$x\mapsto (u(x),\pi(x))$ は
+$W_a$ から $\Omega$ への $C^1$ 微分同相となる．この逆を $\Phi:\Omega\to W_a$ と書けば，
+すべての $(y,z)\in\Omega$ に対し
 \begin{equation*}\label{split}
  J_m u(\Phi(y,z))|\det D\Phi(y,z)|
         =\sqrt{\det((D_z\Phi)^\trp D_z\Phi)} .
  \tag{G}
 \end{equation*}
-\pf $Du(a)$ の独立な $m$ 列を選び，残りの座標を $z$ とする．合成した座標系の
-微分行列は正則なので逆関数定理を使える．一点を固定し $A=Du(x),B=D_y\Phi,C=D_z\Phi$
-と略す．$u(\Phi(y,z))=y$ を微分すると $AB=I_m,AC=0$．従って $C$ の列は
-$\ker A$ の基底である．$\RR=(\ker A)^\perp\oplus\ker A$ に適合する正規直交基底で
+\pf $Du(a)$ の独立な $m$ 列を選び，残りの列の添字に対応する座標を取り出す射影を $\pi$ とする．
+$x\mapsto (u(x),\pi(x))$ の $a$ での微分行列は，列を並べ替えると対角ブロックが
+選んだ正則小行列と $I_{n-m}$ である上三角ブロック行列になる．逆関数定理で $W_a,\Omega,\Phi$ を得る．
+
+任意の $(y,z)\in\Omega$ を固定し $x=\Phi(y,z)$，
+$A=Du(x), B=D_y\Phi(y,z), C=D_z\Phi(y,z)$ とする．$u(\Phi(y,z))=y$ を微分すると
+$AB=I_m, AC=0$．$D\Phi$ は可逆なので $C$ の $n-m$ 本の列は独立である．
+$\dim\ker A=n-m$ だから，これらは $\ker A$ の基底となる．$\RR=(\ker A)^\perp\oplus\ker A$ に適合する正規直交基底で
 \[
  A=(A_0\ \ 0),\qquad
  D\Phi=(B\ \ C)=
  \begin{pmatrix}B_0&0\\ B_1&C_1\end{pmatrix},\qquad A_0B_0=I_m .
 \]
 正規直交基底への変更で行列式の絶対値は変化しない．
-$J_m u=|\det A_0|,\ |\det D\Phi|=|\det B_0|\,|\det C_1|$ であり，
-右辺は $|\det C_1|$ である．これで \eqref{split} を得る．\fin
+$AA^\trp=A_0A_0^\trp$ および $C^\trp C=C_1^\trp C_1$ である．
+$A_0B_0=I_m$ より $|\det A_0||\det B_0|=1$ なので
+\[
+ J_m u(x)|\det D\Phi|=|\det A_0|\,|\det B_0|\,|\det C_1|
+ =|\det C_1|=\sqrt{\det(C^\trp C)} .
+\]
+これが \eqref{split} である．\fin
 
 \itm{定理}{沈め込みの余面積公式}{coarea}
-$u:W\to\R^m$ が沈め込みのとき，任意の非負 Borel 関数 $f$ に対して
+$1\le m<n$，$W\subset\RR$ を開集合，$u:W\to\R^m$ を $C^1$ 沈め込みとする．
+任意の非負 Borel 関数 $f:W\to[0,\infty]$ に対して，右辺の内積分は $y\in\R^m$ の可測関数となり，
 \begin{equation*}\label{coareaeq}
  \int_W f(x)J_m u(x)\dx=
  \int_{\R^m}\left(\int_{u^{-1}(\{y\})} f(p)\dd\Hh^{n-m}(p)\right)\dy .
  \tag{C}
 \end{equation*}
-\pf まず $W_a$ 上で証明する．左辺を逆写像 $\Phi$ によって変数変換し，
-補題\ref{block}を用いると
+\pf \stitle{一つの座標近傍で計算する．}
+任意の $a\in W$ に対し補題\ref{block}の $W_a,\Omega,\Phi$ をとる．
+$y\in\R^m$ に対して $\Omega_y=\{z\in\R^{n-m}:(y,z)\in\Omega\}$，
+$M_y=\{p\in W:u(p)=y\}$ とおく．$\Omega_y$ は開である．
+$W_a$ 上の任意の非負 Borel 関数 $h$ を固定し，$\Omega$ 上で
+$K(y,z)=\sqrt{\det((D_z\Phi(y,z))^\trp D_z\Phi(y,z))}$ と書く．
+$\Phi$ に対する等次元の \eqref{cov}，\eqref{split} および Tonelli の定理から
 \[
- \int_{\R^m}\int_{\Omega_y}
-       f(\Phi(y,z))\sqrt{\det((D_z\Phi)^\trp D_z\Phi)}\dz\dy ,
- \qquad \Omega_y=\{z:(y,z)\in\Omega\}
+ \begin{aligned}
+ \int_{W_a} h(x)J_m u(x)\dx
+ &=\int_\Omega h(\Phi(y,z))J_m u(\Phi(y,z))|\det D\Phi(y,z)|\dd(y,z)\\
+ &=\int_{\R^m}\left(\int_{\Omega_y} h(\Phi(y,z))K(y,z)\dz\right)\dy .
+ \end{aligned}
 \]
-となる．$\Omega$ の外では積を $0$ として Tonelli の定理を適用した．固定した $y$ に対し
-$z\mapsto\Phi(y,z)$ は単射はめ込みで，像はちょうど $W_a\cap u^{-1}(\{y\})$．
-定理\ref{area}により内側の積分はこの水準集合上の $f$ の積分である．この表示によって
-内側の積分が $y$ の可測関数であることも分かる．
-最後に $W_a$ から選んだ可算被覆を互いに素な Borel 集合に分割し，各指示関数を $f$ に掛けて
-局所公式を加える．各水準の上でも分割は互いに素であり，単調収束により \eqref{coareaeq} を得る．\fin
+ここで $\dd(y,z)$ は積測度であり，積を $\Omega$ の外で $0$ とすれば非負 Borel 関数である．
+従って最後の内積分は $y$ について可測である．
+
+各 $y$ で $\Phi_y:\Omega_y\to\RR,\ z\mapsto\Phi(y,z)$ は単射で，微分 $D_z\Phi$ の階数は $n-m$．
+また $u(\Phi_y(z))=y$ であり，逆に $p\in W_a\cap M_y$ なら $p=\Phi(y,\pi(p))$ なので，
+像はちょうど $W_a\cap M_y$ である．$h$ を $W_a$ の外で $0$ として $\RR$ へ延長し，
+定理\ref{area}を $\Phi_y$ に使うと
+\[
+ \int_{\Omega_y}h(\Phi(y,z))K(y,z)\dz
+ =\int_{W_a\cap M_y}h(p)\dd\Hh^{n-m}(p).
+\]
+$\Omega_y=\varnothing$ なら両辺を $0$ とする．
+
+\stitle{同じ分割を各水準にも使う．}
+$W$ が空なら自明である．近傍 $W_a$ の可算部分被覆 $(W_i)_{i\ge1}$ をとり，
+$E_i=W_i\setminus\bigcup_{j<i}W_j$ とおく．$W_i$ 上で $h=f\ind_{E_i}$（$E_i$ の外では $0$）とすれば
+\[
+ \int_{E_i}f(x)J_m u(x)\dx=\int_{\R^m}I_i(y)\dy,\qquad
+ I_i(y)=\int_{E_i\cap M_y}f(p)\dd\Hh^{n-m}(p)
+\]
+となり，各 $I_i$ は可測である．各 $y$ で $M_y=\bigsqcup_i(E_i\cap M_y)$ だから
+$\sum_i I_i(y)=\int_{M_y}f\dd\Hh^{n-m}$ で，これも可測である．$W=\bigsqcup_i E_i$ と単調収束から
+\[
+ \int_W fJ_m u\dx=\sum_i\int_{E_i} fJ_m u\dx
+ =\sum_i\int_{\R^m}I_i(y)\dy=\int_{\R^m}\sum_i I_i(y)\dy .
+\]
+右端に先の表示を代入すれば \eqref{coareaeq} が得られる．\fin
 
 \begin{center}
 \begin{tikzpicture}[>=Stealth,scale=1.2]
@@ -71,7 +112,7 @@ $z\mapsto\Phi(y,z)$ は単射はめ込みで，像はちょうど $W_a\cap u^{-1
 \noindent 半径ごとの円周積分を足すと，平面上の積分が得られる．円周の長さに半径の因子が含まれている．
 
 \itm{例題}{極座標の半径因子}{polar}
-$W=\R^2\setminus\{0\},\ u(x)=|x|$ とする．非負 Borel 関数 $f$ の積分を半径と角度で表せ．
+$W=\R^2\setminus\{0\},\ u(x)=|x|$ とする．非負 Borel 関数 $f:W\to[0,\infty]$ の積分を半径と角度で表せ．
 \sol $Du=x^\trp/|x|$ なので $J_1u=1$．半径 $r>0$ の円を
 $\theta\mapsto(r\cos\theta,r\sin\theta)$，$0<\theta<2\pi$ で一度たどると速さは $r$ である．
 抜けた一点の長さは $0$ なので，定理\ref{area}と \eqref{coareaeq} から
@@ -82,16 +123,18 @@ $\theta\mapsto(r\cos\theta,r\sin\theta)$，$0<\theta<2\pi$ で一度たどると
 原点の平面測度も $0$ である．\fin
 
 \itm{問}{斜めの直線で切る}{diagonal}
-$u(x_1,x_2)=x_1+x_2$ の水準を $(t,s-t)$ と表示し，\eqref{coareaeq} の係数を確認せよ．
-\sol $J_1u=\sqrt2$，水準の速度も $\sqrt2$．両辺で打ち消し合い，
+$u:\R^2\to\R,\ u(x_1,x_2)=x_1+x_2$ とする．各 $s\in\R$ について水準 $u=s$ を $(t,s-t)$，$t\in\R$ と表示し，\eqref{coareaeq} の係数を確認せよ．
+\sol $Du=(1,1)$ だから $J_1u=\sqrt2$．水準の接ベクトルは $(1,-1)$ で速さも $\sqrt2$ である．
+従って任意の非負 Borel 関数 $f:\R^2\to[0,\infty]$ に対して両辺を $\sqrt2$ で割ると
 $\int f(x)\dx=\int_\R\int_\R f(t,s-t)\dd t\dd s$ となる．\fin
 
 \itm{問}{面積と余面積の境目}{boundarydim}
-$m=n$ で水準上の測度を点の個数と解釈したとき，式は何を表すか．
-\sol 内積分は各原像における $f$ の値の和であり，単射なら一項だけである．
+定理\ref{coarea}の範囲を越えて $m=n$ を考え，水準上の測度を点の個数と解釈したとき，式は何を表すか．
+\sol 内積分は各原像における $f$ の値の和であり，単射なら像上では一項，像の外では $0$ である．
 $J_nu=|\det Du|$ なので，重複度付きの面積公式と整合する．
 この観察だけで定理\ref{coarea}の証明の前提を取り除くことはできない．\fin
 
+\Needspace{12\baselineskip}
 \topic{最近の論文との接点}
 Esmayli，Goldstein，Haj{\l}asz \cite{metricpaper} は，Euclid 空間の部分集合から
 距離空間への Lipschitz 写像を対象に，距離の一次近似を与える計量微分と，
