@@ -73,6 +73,29 @@ theorem geometric_bound {Y : Type*} [MetricSpace Y] [MeasurableSpace Y] [BorelSp
     μH[d] (f '' s) ≤ (K : ℝ≥0∞) ^ d * μH[d] s :=
   h.hausdorffMeasure_image_le hd
 
+/- SPECIAL-002-L-2.3. Work on a measurable set E in the ambient space.
+   The constant is chosen before the cover. No finiteness of either measure. -/
+theorem patch_bound {α : Type*} [MeasurableSpace α]
+    (μ ν : Measure α) (c : ℝ≥0∞) (W : ℕ → Set α)
+    (hW : ∀ i, MeasurableSet (W i))
+    (hlocal : ∀ i, ∀ s : Set α, MeasurableSet s → s ⊆ W i → μ s ≤ c * ν s)
+    (E : Set α) (hE : MeasurableSet E) (hcover : E ⊆ ⋃ i, W i) :
+    μ E ≤ c * ν E := by
+  let u : ℕ → Set α := fun i => E ∩ W i
+  have hm : ∀ i, MeasurableSet (disjointed u i) :=
+    MeasurableSet.disjointed fun i => hE.inter (hW i)
+  have hu : (⋃ i, disjointed u i) = E := by
+    rw [iUnion_disjointed]
+    change (⋃ i, E ∩ W i) = E
+    rw [← inter_iUnion, inter_eq_self_of_subset_left hcover]
+  have hsum (ρ : Measure α) : ρ E = ∑' i, ρ (disjointed u i) := by
+    exact (congrArg (fun s : Set α => ρ s) hu.symm).trans
+      (measure_iUnion (disjoint_disjointed u) hm)
+  rw [hsum μ, hsum ν, ← ENNReal.tsum_mul_left]
+  exact tsum_le_tsum fun i =>
+    hlocal i _ (hm i) ((disjointed_subset u i).trans inter_subset_right)
+
+#print axioms patch_bound
 #print axioms completed_image
 #print axioms volume_identity
 #print axioms positive_integral
