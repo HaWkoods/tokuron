@@ -78,6 +78,35 @@ theorem theta {a : ℝ} (ha : 0 < a) :
         (∑' n : ℤ, Real.exp (-Real.pi / a * (n : ℝ) ^ 2)) :=
   Real.tsum_exp_neg_mul_int_sq ha
 
+/- Second draft. These statements keep the hypotheses on pointwise values,
+   equivalence classes, and periodization separate. -/
+theorem orthogonalChange (A : E ≃ₗᵢ[ℝ] E) (f : E → ℂ) (_hf : Integrable f) (ξ : E) :
+    𝓕 (f ∘ A) ξ = 𝓕 f (A ξ) :=
+  Real.fourier_comp_linearIsometry A f ξ
+
+theorem doubleAt {f : E → ℂ} (hf : Integrable f) (hi : Integrable (𝓕 f))
+    {x : E} (hx : ContinuousAt f (-x)) : 𝓕 (𝓕 f) x = f (-x) := by
+  have h := inversionAt hf hi hx
+  rw [Real.fourierInv_eq_fourier_neg, neg_neg] at h
+  exact h
+
+theorem inverseBridge (f : 𝓢(E, ℂ)) : 𝓕⁻ (f.toLp 2) = (𝓕⁻ f).toLp 2 :=
+  SchwartzMap.toLp_fourierInv_eq f
+
+theorem inverseError (g h : Lp (α := E) ℂ 2 volume) :
+    ‖𝓕⁻ g - 𝓕⁻ h‖ = ‖g - h‖ := by
+  rw [← dist_eq_norm, ← dist_eq_norm]
+  exact (Lp.fourierTransformₗᵢ E ℂ).symm.isometry.dist_eq g h
+
+theorem recoveryError (f g : Lp (α := E) ℂ 2 volume) :
+    ‖𝓕⁻ g - f‖ = ‖g - 𝓕 f‖ := by
+  have h : 𝓕⁻ (𝓕 f) = f := (Lp.fourierTransformₗᵢ E ℂ).symm_apply_apply f
+  simpa only [h] using inverseError g (𝓕 f)
+
+theorem poisson (f : 𝓢(ℝ, ℂ)) (x : ℝ) :
+    ∑' n : ℤ, f (x + n) = ∑' n : ℤ, 𝓕 f n * fourier n (x : UnitAddCircle) :=
+  SchwartzMap.tsum_eq_tsum_fourier f x
+
 end Tokuron.FOU
 
 #print axioms Tokuron.FOU.sameRepresentative
@@ -94,3 +123,9 @@ end Tokuron.FOU
 #print axioms Tokuron.FOU.errorIdentity
 #print axioms Tokuron.FOU.ontoL2
 #print axioms Tokuron.FOU.theta
+#print axioms Tokuron.FOU.orthogonalChange
+#print axioms Tokuron.FOU.doubleAt
+#print axioms Tokuron.FOU.inverseBridge
+#print axioms Tokuron.FOU.inverseError
+#print axioms Tokuron.FOU.recoveryError
+#print axioms Tokuron.FOU.poisson
