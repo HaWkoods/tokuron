@@ -5,12 +5,13 @@
 定数 $1$ だけでよい．残る問題は，どの集合で値を知れば測度が決まるかである．}
 
 \itm{補題}{直方体の境界の像}{bdry}
+$n\ge1$ を整数，$U,V\subset\RR$ を開集合，$T:U\to V$ を $C^1$ 微分同相，$S=T^{-1}$ とする．
 閉直方体 $R=\prod_{i=1}^n[a_i,b_i]\subset U$ とし，各 $a_i<b_i$ とする．
 $\p T(R)=T(\p R)$ は Lebesgue 零集合であり，$T(R)$ は Jordan 可測である．
-\pf $T(R)$ はコンパクトで，$T$ は開写像である．$S$ も開写像なので
+\pf 仮定を満たす任意の $R$ を固定する．$T(R)$ はコンパクトで，$T$ は開写像である．$S$ も開写像なので
 $T(\operatorname{int}R)=\operatorname{int}T(R)$，よって境界の式が出る．
 $R$ は凸で $DT$ は有界だから $T|_R$ はある定数 $L$ で Lipschitz 連続である．
-各面の辺を $m$ 等分すると，全体を $2n m^{n-1}$ 個の直径 $\diam(R)/m$ 以下の小片で覆える．
+任意の正整数 $m$ に対し各面の辺を $m$ 等分すると，全体を $2n m^{n-1}$ 個の直径 $\diam(R)/m$ 以下の小片で覆える．
 各像は辺長 $2L\diam(R)/m$ の立方体一つに入る．体積の合計は
 \[
  2n m^{n-1}\bigl(2L\diam(R)/m\bigr)^n
@@ -20,19 +21,33 @@ $R$ は凸で $DT$ は有界だから $T|_R$ はある定数 $L$ で Lipschitz �
 有界集合 $T(R)$ は Jordan 可測である．\fin
 
 \itm{定理}{証明一　閉直方体からの拡張}{jordan}
-上のすべての $R$ に対し，$T(R)$ の Jordan 体積が $\J$ の $R$ 上の Riemann 積分に等しいと
-仮定する．このとき \eqref{cov} が成立する．
-\pf $U$ 上の二つの Borel 測度を
+開集合 $U,V\subset\RR$ と $C^1$ 微分同相 $T:U\to V$ をとる．$\J=|\det DT|$ とする．
+$U$ に含まれる任意の閉直方体 $R=\prod_{i=1}^n[a_i,b_i]$（$a_i<b_i$）について
 \[
- \alpha(E)=\lambda_n(T(E)),\qquad \beta(E)=\int_E\J\dx
+ \operatorname{vol}_{\mathrm J}(T(R))
+   =\int_R^{\mathrm{Riemann}}\J(x)\dx
 \]
-で定める．単射性が $\alpha$ の可算加法性を保証する．補題\ref{bdry}と連続関数の積分の一致から
-$\alpha(R)=\beta(R)$．半開直方体の端を除いても，その部分の像と元の部分はいずれも零集合である．
-従って閉包が $U$ に入る有理端点の半開直方体でも両測度は一致する．
+を仮定する．左辺は Jordan 体積である．このときすべての非負 Lebesgue 可測関数
+$g:V\to[0,\infty]$ に対して \eqref{cov} が成り立つ．
+\pf 定義\ref{push}の $\alpha(E)=\lambda_n(T(E))$ と $\beta(E)=\int_E\J(x)\dx$
+を $E\in\mathcal B(U)$ 上で比較する．任意の $R$ を固定すれば，補題\ref{bdry}と
+連続関数の二つの積分の一致により $\alpha(R)=\beta(R)<\infty$ である．
+$P=\prod_i[a_i,b_i)$ とおくと，$R\setminus P\subset\p R$ であり
+\[
+ \alpha(R\setminus P)\le\lambda_n(T(\p R))=0,\qquad
+ \beta(R\setminus P)\le\int_{\p R}\J(x)\dx=0 .
+\]
+従って $\alpha(P)=\beta(P)$ である．
 
-この族に空集合を加えると有限交叉で閉じる．$U$ の開集合はこの族の元の可算和であり，各元で
-両測度は有限である．各直方体に制限して有限測度の一意性を使い，可算被覆を互いに素に
-分けて加えれば $\alpha=\beta$ である．補題\ref{entry}と命題\ref{complete}で終わる．\fin
+閉包が $U$ に含まれる有理端点の半開直方体全体に空集合を加えた族を $\mathcal P$ とする．
+$\mathcal P$ は有限交叉に閉じ，各開集合はその元の可算和なので $\sigma(\mathcal P)=\mathcal B(U)$．
+任意の $P\in\mathcal P$ を固定すると，$B\mapsto\alpha(B\cap P)$ と $B\mapsto\beta(B\cap P)$ は
+全質量が等しい有限測度である．$B\in\mathcal P$ なら $B\cap P\in\mathcal P$ なので両者は一致する．
+有限測度の一意性（解析学 II，2.8）によりすべての $B\in\mathcal B(U)$ で
+$\alpha(B\cap P)=\beta(B\cap P)$．特に $P$ の内部に含まれる全 Borel 集合で両測度は一致する．
+各 $a\in U$ はある $P\in\mathcal P$ の内部に属するから，補題\ref{patch}の $C=1$ の等号の場合により
+$\alpha(E)=\beta(E)$ がすべての $E\in\mathcal B(U)$ で成り立つ．補題\ref{entry}の 1 から
+$\mu=\nu$ を得て，命題\ref{complete}により結論が従う．\fin
 
 \topic{先に仮定した結果の大きさ}
 微分積分学 II の定理14.1を使う場合には，その証明まで戻って依存を確認する．
@@ -44,22 +59,24 @@ $\alpha(R)=\beta(R)$．半開直方体の端を除いても，その部分の像
 $0<a<b,\ 0<\theta_0<\theta_1<2\pi$ とする．
 $T(r,\theta)=(r\cos\theta,r\sin\theta)$ により
 $[a,b]\times[\theta_0,\theta_1]$ を移した領域の面積を既知の体積公式で求めよ．
-\sol 開集合 $(0,\infty)\times(0,2\pi)$ で単射であり，微分行列の列は
+\sol $a,b,\theta_0,\theta_1$ を問題の条件のもとで固定する．半径は像のノルムで決まり，
+偏角は指定範囲では一つに決まる．従って $T$ は開集合 $(0,\infty)\times(0,2\pi)$ で単射であり，微分行列の列は
 $(\cos\theta,\sin\theta)$ と $(-r\sin\theta,r\cos\theta)$，行列式は $r$ である．
-逆関数定理から像上の逆写像も $C^1$ 級となる．求める値は
+逆関数定理から像上の逆写像も $C^1$ 級となる．定理\ref{jordan}で仮定した箱の体積公式によると，求める値は
 $\int_{\theta_0}^{\theta_1}\int_a^b r\dd r\dd\theta
 =(\theta_1-\theta_0)(b^2-a^2)/2$ である．\fin
 
 \itm{問}{可測集合の近似}{dense}
-有理点の集合 $E=\Q^n\cap[0,1]^n$ を用いて，任意の有界可測集合を
+任意の正整数 $n$ に対して有理点の集合 $E=\Q^n\cap[0,1]^n$ を用いて，任意の有界可測集合を
 Jordan 可測とみなす議論の欠点を述べよ．
 \sol $E$ は可算なので Lebesgue 零集合である．一方，内部は空，閉包は単位立方体で，
 境界の体積は $1$．その指示関数の上下の Riemann 積分は一致しない．
 測度の一意性を介せば，$E$ 自体に Jordan 体積を要求せずに済む．\fin
 
 \itm{問}{定数関数だけを使う理由}{constant}
-既知の公式を一つの固定した領域で定数 $1$ に適用するだけでは，何が不足するか．
-\sol $[0,1]$ 上の密度 $1$ と $2x$ は総質量がどちらも $1$ だが，
+$[0,1]$ 上の二つの有限 Borel 測度 $\eta_1,\eta_2$ について，
+$\int 1\dd\eta_1=\int 1\dd\eta_2$ から $\eta_1=\eta_2$ が従うか．
+\sol 従わない．$\eta_1(B)=\int_B1\dx,\ \eta_2(B)=\int_B2x\dx$ とおけば総質量がどちらも $1$ だが，
 $[0,1/2]$ 上の質量は $1/2$ と $1/4$ である．領域を動かして初めて測度が決まる．\fin
 
 \topic{体積公式を先に使えるかを判定する}
@@ -70,17 +87,20 @@ $[0,1/2]$ 上の質量は $1/2$ と $1/4$ である．領域を動かして初�
 同じ講義の中でどちらを先に置くかを決めておけば，両方の証明の共通部分を省ける．
 
 \itm{命題}{逆向きの移行の条件}{jordanback}
-\eqref{cov} が別に証明されていると仮定する．有界な Jordan 可測集合 $E$ の閉包が $U$ に含まれ，
-$q$ が $T(\bar E)$ 上連続なら，$T(E)$ は Jordan 可測で
+開集合 $U,V\subset\RR$ 間の $C^1$ 微分同相 $T:U\to V$ について
+可測集合の像の可測性と \eqref{cov} が別に証明されていると仮定する．有界な Jordan 可測集合 $E$ の閉包が $U$ に含まれ，
+$q:T(\bar E)\to\R$ が連続なら，$T(E)$ は Jordan 可測で
 \[
  \int_{T(E)}q(y)\dy=\int_E q(Tx)\J(x)\dx
 \]
 が Riemann 積分として成立する．
-\pf $K=\bar E$ はコンパクトで $T(K)$ もコンパクトである．同相性とコンパクト性から
+\pf 任意の $E,q$ を仮定のもとで固定する．$K=\bar E$ はコンパクトで $T(K)$ もコンパクトである．同相性とコンパクト性から
 $\overline{T(E)}=T(K)$ および $\p T(E)=T(\p E)$．$\p E$ は零集合だから，
 別に証明した体積公式により $T(\p E)$ も零集合である．従って $T(E)$ は Jordan 可測である．
 両側の被積分関数をそれぞれの領域の外で $0$ とすれば，いずれも有界で，
 不連続点は対応する領域の境界に限られる．Riemann 可積分性の Lebesgue 判定法で
-両積分は Riemann 積分と一致し，仮定の式が使える．\fin
+両関数は Riemann 可積分で，その積分は Lebesgue 積分と一致する．$V$ 上で $T(E)$ の中では
+$q$，外では $0$ の関数を $g$ とおく．$T^{-1}(T(E))=E$ だから，$g$ に \eqref{cov} を適用した両辺は
+それぞれ主張の二つの積分に等しい．\fin
 \noindent この命題は定理\ref{jordan}を証明するための補題にはできない．同じ結論に向かう
 二つの経路から，一方を選んで他方を系にするという使い方になる．

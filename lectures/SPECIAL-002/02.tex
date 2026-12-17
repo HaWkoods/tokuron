@@ -1,77 +1,206 @@
 \lecture{測度の等式に帰着する}
-\road{測度の一意性，単調収束定理，Lebesgue 測度の完備化．}
-{連続写像による逆像で可測性が直ちに分かるのは Borel 集合である．完備化は最後に行う．}
-{証明の出口をそろえておく．集合の体積を計算する方法も，連続関数の積分を比較する方法も，
-同じ二つの測度を同定している．}
+\road{解析学 II の有限測度の一意性（2.8），単調収束（7.5），像測度（11.3），密度付き測度（11.7）．}
+{Borel 集合についての等式を先に証明し，零集合の像と逆像を調べてから完備化する．}
+{ある証明では小集合の体積が，別の証明では連続関数の積分が計算しやすい．
+いずれの情報からも同じ二つの測度が決まることを示そう．}
 
 \itm{定義}{比較する測度}{push}
-第1回の記号のもと，$V$ の Borel 集合 $B$ に対し
+$n\ge1$ を整数，$U,V\subset\RR$ を開集合とし，$T:U\to V$ を $C^1$ 微分同相とする．
+$V=T(U)$ が像側の空間，$S=T^{-1}:V\to U$ が逆写像である．
+開集合 $X\subset\RR$ 上の Borel 集合族を $\mathcal B(X)$ と書く．
+$\J(x)=|\det DT(x)|$ とし，二つの空間で次の測度を定める．
 \[
- \mu(B)=\int_{T^{-1}(B)}\J(x)\dx,\qquad \nu(B)=\lambda_n(B)
+\begin{array}{lll}
+ E\in\mathcal B(U):& \alpha(E)=\lambda_n(T(E)),&
+       \displaystyle\beta(E)=\int_E\J(x)\dx ,\\[4pt]
+ B\in\mathcal B(V):& \mu(B)=\beta(T^{-1}(B)),&
+       \nu(B)=\lambda_n(B).
+\end{array}
 \]
-とおく．$\mu$ は重み付き測度 $\J\lambda_n|_U$ の $T$ による像測度である．
-コンパクトな $K\subset V$ について $S(K)$ はコンパクトで，$\J$ はその上有界なので
-$\mu(K)<\infty$．$V$ はコンパクト集合の可算和だから両測度は $\sigma$ 有限である．
+$T(E)=S^{-1}(E)$ は $S$ の連続性により Borel 集合である．互いに素な集合の像も
+単射性により互いに素だから $\alpha$ は可算加法的である．$\beta$ は密度 $\J$ をもつ測度，
+$\mu$ は $\beta$ の $T$ による像測度である．特に任意の非負 Borel 関数 $g:V\to[0,\infty]$ に対して
+\begin{equation*}\label{pushint}
+ \int_V g\dd\mu=\int_U g(Tx)\dd\beta(x)=\int_U g(Tx)\J(x)\dx .
+ \tag{P}
+\end{equation*}
+最初の等号は像測度の積分，次は密度付き測度の積分であり，いずれもまだ $\mu=\nu$ を使っていない．
 
-\itm{補題}{三つの入口}{entry}
-次のいずれからも $\mu=\nu$ が従う．
+\itm{補題}{体積・積分・試験関数の同値性}{entry}
+開集合 $U,V\subset\RR$ 間の $C^1$ 微分同相 $T:U\to V$ に対し，定義\ref{push}の測度
+$\mu,\nu$ が $\mathcal B(V)$ 上で一致することは，次の各条件と同値である．
 \begin{enumerate}
-\item $U$ の全 Borel 集合 $E$ で \eqref{volgoal} が成り立つ．
-\item $V$ の全非負 Borel 関数について \eqref{cov} が成り立つ．
-\item $V$ 上の非負連続関数で台が $V$ 内のコンパクト集合となるものすべてについて
-\eqref{cov} が成り立つ．この関数の集合を $\cc^+(V)$ と書く．
+\item すべての $E\in\mathcal B(U)$ に対し $\lambda_n(T(E))=\int_E\J(x)\dx$．
+\item すべての非負 Borel 関数 $g:V\to[0,\infty]$ に対し \eqref{cov} が成り立つ．
+\item すべての $g\in\cc^+(V)$ に対し \eqref{cov} が成り立つ．ここで $\cc^+(V)$ は
+連続関数 $g:V\to[0,\infty)$ で台 $\supp g=\overline{\{g\ne0\}}^{\,V}$ がコンパクトなものの集合である．
 \end{enumerate}
-逆に $\mu=\nu$ なら三つとも成り立つ．
-\pf $T(E)=S^{-1}(E)$ は Borel 集合である．$E=T^{-1}(B)$ とすれば 1 から測度の一致が出る．
-測度が一致すれば指示関数，非負単関数，その単調極限の順に 2 が従い，1 と 3 も得る．
-3 から戻るため，開集合 $G\subset V$ に対し
+\pf 任意の $B\in\mathcal B(V)$ に対し $E=T^{-1}(B)$ とおくと
+$\alpha(E)=\nu(B),\ \beta(E)=\mu(B)$．逆に任意の $E\in\mathcal B(U)$ は
+$B=T(E)$ からこのように得られる．従って 1 と $\mu=\nu$ は同値である．
+$\mu=\nu$ なら \eqref{pushint} の左辺は $\int_Vg(y)\dy$ に等しいから 2 が従い，2 は 3 を含む．
+
+3 を仮定する．任意の開集合 $G\subset V$ に対し，正整数 $j$ と $y\in V$ について
 \[
- g_j(y)=\min(1,(j\,\dist(y,\RR\setminus G)-1)_+)
-             \min(1,(j-|y|)_+) \qquad (j=1,2,\ldots)
+ g_j(y)=\min\{1,(j\,\dist(y,\RR\setminus G)-1)_+\}
+             \min\{1,(j-|y|)_+\}
 \]
-とおく．$t_+=\max(t,0)$ であり，$G=\RR$ なら第一因子は $1$ とする．
-台は $G$ の内部に収まり，$g_j\uparrow\ind_G$．単調収束により開集合上で両測度は一致する．
-開集合族は有限交叉で閉じ，$V$ を覆う相対コンパクトな開集合の増大列を含む．
-測度の一意性から Borel 集合上でも一致する．\fin
+とおく．$t_+=\max(t,0)$，$\dist(y,A)=\inf_{z\in A}|y-z|$ であり，$G=\RR$ なら
+第一因子を $1$ とする．$g_j$ の台は $|y|\le j$ かつ $G$ の外までの距離が $1/j$ 以上の
+閉有界集合に含まれ，この集合は $G$ に入る．従って $g_j\in\cc^+(V)$．$y\in G$ では
+両因子がやがて $1$，$y\notin G$ では常に $g_j(y)=0$ で，しかも $g_j$ は $j$ について単調増加する．
+よって単調収束と 3，\eqref{pushint} から
+\[
+ \nu(G)=\lim_j\int_Vg_j\dd\nu=\lim_j\int_Vg_j\dd\mu=\mu(G).
+\]
+任意のコンパクト集合 $K\subset V$ に対して $S(K)$ はコンパクトなので，
+$\mu(K)=\int_{S(K)}\J\dx<\infty$ かつ $\nu(K)<\infty$ である．
+閉包が $V$ に入る有理中心・正有理半径の開球を列挙し，初めの $j$ 個の和集合を $G_j$ とおく．
+$G_j\uparrow V$ で両測度は $G_j$ 上有限である．$G_j$ の開集合族は有限交叉で閉じ
+$\mathcal B(G_j)$ を生成するので，有限測度の一意性から任意の $B\in\mathcal B(V)$ で
+$\mu(B\cap G_j)=\nu(B\cap G_j)$．$j\to\infty$ とすれば $\mu(B)=\nu(B)$ となる．
+$V=\varnothing$ の場合は両測度とも零である．\fin
 
 \itm{補題}{可算な貼り合わせ}{patch}
-各点に開近傍があり，その内部の任意の Borel 集合で体積公式が成り立てば，
-$U$ 全体で成り立つ．両辺の一方を一定数倍した不等式にも同じことがいえる．
-\pf 有理中心・有理半径の球で近傍に含まれるものをすべて集め，可算被覆 $(W_i)$ を得る．
-$E_i=(E\cap W_i)\setminus\bigcup_{j<i}W_j$ と置く．$E_i$ は互いに素で，単射性から
-$T(E_i)$ も互いに素である．各式を加えればよい．像側で局所的に $\mu=\nu$ を示した場合も，
-同じ分割を $V$ で行える．\fin
+$n\ge1$ を整数，$U,V\subset\RR$ を開集合，$T:U\to V$ を $C^1$ 微分同相とする．
+$S=T^{-1}$，$\J=|\det DT|$ とする．開集合 $X\subset\RR$ の開部分集合族を $\mathcal O(X)$ と書く．
+一つの実数 $C>0$ を固定し，次を仮定する．
+\begin{equation*}\label{localbound}
+ \begin{aligned}
+ &\forall a\in U\quad\exists W_a\in\mathcal O(U)\quad a\in W_a\quad\text{かつ}\\[-2pt]
+ &\hspace{11mm}\forall F\in\mathcal B(W_a),\qquad
+     \lambda_n(T(F))\le C\int_F\J(x)\dx .
+ \end{aligned}
+ \tag{L}
+\end{equation*}
+このとき
+\begin{equation*}\label{globalbound}
+ \forall E\in\mathcal B(U),\qquad
+     \lambda_n(T(E))\le C\int_E\J(x)\dx .
+ \tag{G1}
+\end{equation*}
+両式の $\le$ をともに $\ge$ に替えた含意も成り立つ．特に $C=1$ で局所的に等号なら，
+全 $E\in\mathcal B(U)$ で \eqref{volgoal} が成り立つ．
+また，$V$ 上の Borel 測度 $\mu,\nu$ に対して
+\[
+ \left.
+ \begin{aligned}
+ &\forall b\in V\quad\exists O_b\in\mathcal O(V)\quad b\in O_b\quad\text{かつ}\\
+ &\qquad\forall D\in\mathcal B(O_b),\quad\mu(D)=\nu(D)
+ \end{aligned}\right\}
+ \ \Longrightarrow\ \mu=\nu\ \text{on }\mathcal B(V).
+\]
+\pf \stitle{被覆を可算化する．}
+$C$ は $a$ にも $F$ にもよらない．$W\subset U$ が開なら $\mathcal B(W)=\{F\in\mathcal B(U):F\subset W\}$ である．
+この $C$ のもとで，\eqref{localbound} を満たす近傍 $W_a$ をとる．
+$U=\varnothing$ なら \eqref{globalbound} の両辺は $0$ なので，$U\ne\varnothing$ とする．
+有理中心・正有理半径の開球で，ある $W_a$ に含まれるもの全体を $(B_i)_{i\ge1}$ と列挙する．
+これらの球は $\RR$ の可算基から選ばれ，各 $a$ は $a\in B_i\subset W_a$ となる球をもつ．
+従って $U=\bigcup_{i\ge1}B_i$ で，各 $B_i$ の中で仮定の評価が使える．
+
+\stitle{重複を取り除く．}
+任意の $E\in\mathcal B(U)$ を固定して
+\[
+ E_i=(E\cap B_i)\setminus\bigcup_{1\le j<i} B_j\qquad(i=1,2,\ldots)
+\]
+とおく．$i=1$ では引く集合は空である．各 $E_i$ は $B_i$ に含まれる Borel 集合である．
+任意の $x\in E$ に対し $i=\min\{j:x\in B_j\}$ をとると，$x$ はこの $E_i$ だけに属する．
+従って $E=\bigsqcup_i E_i$ である．記号 $\bigsqcup$ は互いに素な和集合を表す．
+$T(E_i)=S^{-1}(E_i)$ は Borel 集合で，$T$ は単射だから $T(E)=\bigsqcup_i T(E_i)$ となる．
+
+\stitle{各部分の評価を足す．}
+像側では測度の可算加法性を使い，定義域側では
+$\sum_{i=1}^m\ind_{E_i}\J\uparrow\ind_E\J$ に単調収束定理を使う．従って
+\[
+ \begin{aligned}
+ \lambda_n(T(E))
+ &=\lambda_n\!\left(\bigsqcup_{i=1}^\infty T(E_i)\right)
+   =\sum_{i=1}^\infty\lambda_n(T(E_i))\\
+ &\le \sum_{i=1}^\infty C\int_{E_i}\J(x)\dx
+   =C\lim_{m\to\infty}\int_U\left(\sum_{i=1}^m\ind_{E_i}(x)\right)\J(x)\dx\\
+ &=C\int_U\ind_E(x)\J(x)\dx=C\int_E\J(x)\dx .
+ \end{aligned}
+\]
+$E$ は任意であったから \eqref{globalbound} を得た．逆向きの仮定では，上の唯一の不等号が
+逆になる．$C=1$ で各片に等号が成り立てば，全体でも等号になる．
+
+\stitle{像側だけで比較する場合．}
+$V\ne\varnothing$ とする．上の可算基の議論で $V$ を開球 $(D_i)_{i\ge1}$ で覆い，各 $D_i$ が
+ある $O_b$ に入るようにする．任意の $B\in\mathcal B(V)$ に対し
+$F_i=(B\cap D_i)\setminus\bigcup_{j<i}D_j$ とおけば $B=\bigsqcup_i F_i$ である．従って
+\[
+ \mu(B)=\sum_{i=1}^\infty\mu(F_i)=\sum_{i=1}^\infty\nu(F_i)=\nu(B).
+\]
+空の $V$ ではこの等式は自明であり，以上により $\mu=\nu$ が従う．\fin
 
 \itm{命題}{完備化と可積分性}{complete}
-$\mu=\nu$ なら第1回の目標はすべて成立する．
-\pf $V$ の零 Borel 集合 $N$ について
-$\int_{T^{-1}N}\J\dx=0$．$\J>0$ より $T^{-1}N$ は零集合である．実際，
-$\{\J\ge 1/j\}$ との共通部分の測度はすべて $0$ である．逆に $U$ の零 Borel 集合の像も
-1 の式で零である．任意の Lebesgue 可測集合は Borel 集合と零 Borel 集合の部分集合との
-対称差で書ける．従って像も逆像も可測であり，測度の等式は完備化後も保たれる．
-補題\ref{entry}と同じ単関数近似で非負版を得る．$|g|$ に適用すれば絶対可積分性が同値となる．
-そのとき実部と虚部の正負部分に適用して差をとれる．\fin
-
-\itm{補題}{片側で十分な理由}{reverse}
-すべての微分同相と非負 Borel 関数について
-$\int_V g\le\int_U(g\circ T)\J$ を示せば等号が従う．
-\pf $h=(g\circ T)\J$ は非負 Borel 関数である．同じ不等式を $S$ と $h$ に使えば
+開集合 $U,V\subset\RR$ 間の $C^1$ 微分同相 $T:U\to V$ について，定義\ref{push}の
+$\mu,\nu$ が $\mathcal B(V)$ 上で一致するとする．このとき $T$ は Lebesgue 可測集合を
+両方向に可測集合へ移し，すべての Lebesgue 可測集合 $E\subset U$ で \eqref{volgoal} が成り立つ．
+さらに，すべての非負 Lebesgue 可測関数 $g:V\to[0,\infty]$ で \eqref{cov} が成り立つ．
+実数値・複素数値可測関数 $g$ については $g$ と $(g\circ T)\J$ の絶対可積分性が同値であり，
+可積分のとき \eqref{cov} が成り立つ．
+\pf 任意の零 Borel 集合 $N\subset V$ に対し $A=T^{-1}(N)$ とおく．
+$\int_A\J\dx=\mu(N)=\nu(N)=0$ より，任意の正整数 $j$ について
 \[
- \int_U h\dx\le\int_V h(Sy)J_S(y)\dy=\int_V g(y)\dy .
+ 0\le j^{-1}\lambda_n(A\cap\{\J\ge j^{-1}\})\le\int_A\J\dx=0 .
 \]
-最後は補題\ref{inverse}である．無限大どうしの差をとる操作はない．\fin
+補題\ref{inverse}より $\J>0$ なので，左の測度の中の集合の可算和が $A$ であり，
+$\lambda_n(A)=0$ となる．逆に任意の零 Borel 集合 $M\subset U$ に対しては
+補題\ref{entry}の 1 より $\lambda_n(T(M))=\int_M\J\dx=0$ である．
+
+任意の Lebesgue 可測集合 $E\subset U$ に対し，完備化の定義より
+$E\mathbin{\triangle}E_0\subset M$ となる Borel 集合 $E_0$ と零 Borel 集合 $M$ がある．
+ここで $\triangle$ は対称差である．$T(E)\mathbin{\triangle}T(E_0)\subset T(M)$ より $T(E)$ は可測で，
+\[
+ \lambda_n(T(E))=\lambda_n(T(E_0))=\int_{E_0}\J(x)\dx=\int_E\J(x)\dx .
+\]
+逆像についても，$B\subset V$ を任意の Lebesgue 可測集合，$B_0$ を Borel 集合，$N$ を零 Borel 集合とすると，
+$B\mathbin{\triangle}B_0\subset N$ なら
+$T^{-1}(B)\mathbin{\triangle}T^{-1}(B_0)\subset T^{-1}(N)$．従って $V$ の任意の Lebesgue 可測集合
+$B$ の逆像も可測で，$E=T^{-1}(B)$ に今の式を使えば
+$\int_{T^{-1}(B)}\J\dx=\lambda_n(B)$ を得る．
+これは $g=\ind_B$ に対する \eqref{cov} である．非負単関数へは有限和をとり，
+一般の非負可測関数 $g$ へは非負単関数列 $g_j\uparrow g$ の両辺で単調収束を使う．
+合成の可測性は逆像の可測性から従う．最後に $|g|$ に適用すれば
+$\int_V|g|\dy=\int_U|(g\circ T)\J|\dx$ となる．この値が有限なら実部・虚部をそれぞれ
+正負部分に分け，有限な積分の差をとって結論を得る．\fin
+
+\itm{補題}{逆写像による片側評価の反転}{reverse}
+$n\ge1$ を固定する．任意の開集合 $U,V\subset\RR$，任意の $C^1$ 微分同相
+$T:U\to V$ と任意の非負 Borel 関数 $g:V\to[0,\infty]$ に対し
+$\int_Vg(y)\dy\le\int_U g(Tx)\J(x)\dx$ が成り立つと仮定する．
+このとき同じ範囲のすべての組 $(U,V,T,g)$ に対して等号が成り立つ．
+\pf 任意の組 $(U,V,T,g)$ を固定し，$S=T^{-1}$ と $h:U\to[0,\infty]$，
+$h(x)=g(Tx)\J(x)$ をとる．$T,\J$ の連続性から $h$ は非負 Borel 関数である．
+仮定を組 $(V,U,S,h)$ に適用し，補題\ref{inverse}を使うと
+\[
+ \int_U g(Tx)\J(x)\dx=\int_U h(x)\dx
+ \le\int_V g(T(Sy))\J(Sy)J_S(y)\dy=\int_Vg(y)\dy .
+\]
+仮定と合わせて等号を得る．この推論では無限大どうしの差をとらない．\fin
 
 \itm{例題}{試験関数だけでの反転}{testinv}
-補題\ref{reverse}の仮定を $g\in\cc^+(V)$ に限定してもよいか．
-\sol よい．$h$ は連続で台が $S(\supp g)$ に含まれ，この集合はコンパクトである．
-従って逆向きにも使える．等号から補題\ref{entry}の 3 に戻ればよい．\fin
+補題\ref{reverse}で，各 $T:U\to V$ に対する仮定を $g\in\cc^+(V)$ に限定しても，
+すべての非負 Borel 関数に対する等号が従うか．
+\sol 従う．任意の $g\in\cc^+(V)$ に対し $h=(g\circ T)\J$ は連続で
+$\supp h\subset T^{-1}(\supp g)=S(\supp g)$．右辺はコンパクトであり $h\in\cc^+(U)$ である．
+従って逆写像にも評価を使え，補題\ref{reverse}の計算から $\cc^+(V)$ で等号となる．
+補題\ref{entry}の 3 から 2 が従うので，結論はすべての非負 Borel 関数に及ぶ．\fin
 
 \itm{問}{正値性の役割}{zeroj}
-重み $w\ge0$ で $\int_Ew=0$ なら $\lambda(E)=0$ といえるか．
-\sol $w$ が正測度の集合上で消えると，そこを $E$ に選べる．逆に $w>0$ がほとんど至る所
-なら，命題\ref{complete}の可算分割で結論が従う．\fin
+開集合 $U\subset\RR$ 上の非負可測関数 $w:U\to[0,\infty]$ に対し，
+任意の可測集合 $E\subset U$ で $\int_E w\dx=0\Rightarrow\lambda_n(E)=0$
+となるための必要十分条件を求めよ．
+\sol 条件は $w>0$ が $\lambda_n$ に関してほとんど至る所で成立することである．
+実際，$E=\{w=0\}$ を選ぶと必要性が従う．逆にこの条件のもとで積分が零なら，各正整数 $j$ で
+$\lambda_n(E\cap\{w\ge1/j\})\le j\int_E w\dx=0$．これらの可算和と $E\cap\{w=0\}$ の和が
+$E$ なので $\lambda_n(E)=0$ となる．\fin
 
 \itm{問}{開集合での片側評価}{opens}
-$\mu(G)\le\nu(G)$ が全開集合で成り立つとき，Borel 集合への拡張を示せ．
-\sol $B\subset G$ なら $\mu(B)\le\nu(G)$．$B$ を含む全開集合 $G$ にわたって右辺の下限をとると，
-Lebesgue 測度の外正則性から $\mu(B)\le\nu(B)$ を得る．\fin
+開集合 $V\subset\RR$ 上の Borel 測度 $\mu$ と $\nu=\lambda_n|_V$ が，
+すべての開集合 $G\subset V$ で $\mu(G)\le\nu(G)$ を満たすとする．
+任意の $B\in\mathcal B(V)$ で $\mu(B)\le\nu(B)$ を示せ．
+\sol 任意の $B\in\mathcal B(V)$ を固定する．$B\subset G\subset V$ なるどの開集合 $G$ に対しても
+$\mu(B)\le\mu(G)\le\nu(G)$．従って Lebesgue 測度の外正則性（解析学 II，5.4）により
+$\mu(B)\le\inf_{G\supset B,\ G\text{ 開},\ G\subset V}\nu(G)=\nu(B)$．\fin
