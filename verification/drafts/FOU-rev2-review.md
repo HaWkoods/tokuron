@@ -4,7 +4,7 @@
 
 ## 版と状態
 
-- 作業前の正本は 95cfb9d4fc6942a1638bb50919c6730e0a94f2b9。入口規約、制作・原稿・検証規約、運用、既習台帳、現行TeXと公開PDFを確認。初稿は[公開PDF](https://hawkoods.github.io/tokuron/pdf-clarity/FOU.pdf)と[当時の台帳](https://github.com/HaWkoods/tokuron/blob/95cfb9d4fc6942a1638bb50919c6730e0a94f2b9/registry/knowledge/FOU.json)を固定。第2稿は確認用でサイトのPDFは差し替えていない。
+- 作業前の正本は 95cfb9d4fc6942a1638bb50919c6730e0a94f2b9。入口規約、制作・原稿・検証規約、運用、既習台帳、現行TeXと公開PDFを確認。初稿は[公開PDF](https://hawkoods.github.io/tokuron/pdf-clarity/FOU.pdf)と[当時の台帳](https://github.com/HaWkoods/tokuron/blob/95cfb9d4fc6942a1638bb50919c6730e0a94f2b9/registry/knowledge/FOU.json)を固定。2026年12月18日に[第2稿](https://hawkoods.github.io/tokuron/pdf-clarity/FOU-rev2.pdf)を増補確認版として公開。
 - 計画と先行診断 507ff76dea217ea51fae310ada476f61589eba6a、第1〜2回 c3259c815a9a6b838af7219a07efbc5895a38aa7、第3〜6回 7e99b72b3c92b8d143a2312f736f788ffd9ac170、極限同定の補題と第7〜11回 46fdcc5a80a1d748ed334cd9c07b0b5c44b4e2d0、第12〜15回を含む全編 97bacafc23acaa13ff56e1bdd5a55f1449dd4aa9、巻末の早見表と最終原稿 4fe677351133d8c039c28d1021f02fc792f3d086。第2稿は [組版成果物](https://github.com/HaWkoods/tokuron/actions/runs/50136737619) に収録。
 - 第1稿からのIDを全件保持した。各項目の statement_tex、proof_or_solution_tex、full_tex、行範囲とソースのblobを照合。明示参照は本文・解答内で270件（項目内重複を除く）。主要な暗黙の前提を加えた343件について、同一科目での前方参照および他科目の同時期以降への参照がないことを確認。比較や別証明の参照も含む。解析学Ⅱの13.15・13.18は変数変換の改訂後のblobに更新し、7.10を追加。微分積分学ⅡのGauss積分も前提に明記した。
 

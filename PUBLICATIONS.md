@@ -2,6 +2,10 @@
 
 公開・確認版の版情報と原稿・検証記録の対応。制作規約は[AGENTS.md](AGENTS.md)。
 
+## 2026年12月18日　Fourier解析学　第2稿・増補確認版（執筆中）
+
+[講義サイト](https://hawkoods.github.io/tokuron/#FOU)・[公開PDF](docs/pdf-clarity/FOU-rev2.pdf)・[原稿](https://github.com/HaWkoods/tokuron/tree/4fe677351133d8c039c28d1021f02fc792f3d086/lectures/FOU)・[台帳](registry/knowledge/FOU.json)・[点検記録](verification/drafts/FOU-rev2-review.md)。A4縦41頁、全15回、139項目。例題30題と問40題に解答付き。全項目の形式検証・独立査読は未完了。第1稿は従来のURLに保存。
+
 ## 2026年12月17日　解析学Ⅱ　系13.16・改訂確認版（執筆中）
 
 [解析学Ⅱ](https://hawkoods.github.io/tokuron/#ANA2)の[系13.16「アフィン変換」](https://hawkoods.github.io/tokuron/pdf-clarity/ANA2-affine.pdf#page=36)を、一次元の長さと Tonelli の定理に基づく直接証明に改訂した。定理13.15の証明と全263項目の番号は維持した。全15回、A4縦、43頁。像の測度と可測性を Lean で別証明により確認した。本文の全手順の形式化と独立査読は未完了。[改訂・検査記録](verification/drafts/ANA2-affine-20261217.md) と [組版記録](https://github.com/HaWkoods/tokuron/actions/runs/49902120219) を参照。
