@@ -6,29 +6,34 @@
 さらに，非負の積分なら下から評価するときに不要な点を捨てられる．}
 
 \itm{定理}{証明五　二度の下極限評価}{fatou}
-第1回の微分同相について \eqref{cov} が成立する．
-\pf $g\in\cc^+(V)$ を任意にとり，$Q=(-1/2,1/2)^n$ とおく．$Q$ は開で体積が $1$ である．
-正の整数 $j$ ごとに $r_j=1/j$ とし，$y\in\RR$ に対して
+開集合 $U,V\subset\RR$ 間の $C^1$ 微分同相 $T:U\to V$ と任意の非負 Lebesgue 可測関数
+$g:V\to[0,\infty]$ に対して \eqref{cov} が成り立つ．
+\pf $S=T^{-1}:V\to U$ とする．まず $g\in\cc^+(V)$ を任意にとり，$Q=(-1/2,1/2)^n$ とおく．$Q$ は開で体積が $1$ である．
+正の整数 $j$ ごとに $r_j=1/j$ とし，関数 $B_j:\RR\to[0,\infty]$ を各 $y\in\RR$ に対して
 \[
  B_j(y)=\int_U g(Tx)\J(x)\,r_j^{-n}
                   \ind_Q\left(\frac{Tx-y}{r_j}\right)\dx
 \]
 と定める．被積分関数は $(x,y)$ の非負 Borel 関数である．$x$ を固定すると，
-$y$ の動く箱 $Tx-r_j Q$ の体積は $r_j^n$．よって Tonelli の定理から
+指示関数が $1$ になる $y$ の集合は $Tx-r_j Q$ で，その体積が $r_j^n$ だから，
+$r_j^{-n}\ind_Q((Tx-y)/r_j)$ の $y$ に関する積分は $1$ である．Tonelli の定理から $B_j$ は可測で
 \begin{equation}\label{total}
  \int_{\RR}B_j(y)\dy=\int_U g(Tx)\J(x)\dx .
 \end{equation}
 
 \stitle{一度目は，定義域を拡大してから使う．}
 任意の $y\in V$ を固定し，$a=S(y),\ A=DT(a)$ とする．$x=a+r_jz$ という
-アフィン変換で $B_j(y)=\int_{\RR} b_j(z)\dz$ と書ける．ここで
+アフィン変換で生じる $r_j^n$ と元の $r_j^{-n}$ が相殺し，定理\ref{affine}より
+$B_j(y)=\int_{\RR} b_j(z)\dz$ となる．$b_j:\RR\to[0,\infty)$ は固定した $y$ にも依存し，
+$a+r_jz\in U$ のとき
 \[
  b_j(z)=g(T(a+r_jz))\J(a+r_jz)
      \ind_Q\left(\frac{T(a+r_jz)-T(a)}{r_j}\right)
 \]
 とし，$a+r_jz\notin U$ のときは $b_j(z)=0$ と定める．
 $Az\in Q$ となる任意の $z$ に対し，十分大きい $j$ で $a+r_jz\in U$ となり，
-差商は $Az$ に収束する．$Q$ は開なので指示関数はやがて $1$ となる．
+差商は $Az$ に収束する．$Q$ は開なので，ある $j_0=j_0(y,z)$ が存在し，
+$j\ge j_0$ なら指示関数は $1$ となる．他の二因子は連続性からそれぞれ $g(y),\J(a)$ に収束する．
 $Az\notin Q$ の点では単に $b_j(z)\ge0$ を使えばよい．全点で
 \[
  g(y)\J(a)\ind_{A^{-1}Q}(z)\le\liminf_{j\to\infty} b_j(z).
@@ -48,9 +53,19 @@ $Az\notin Q$ の点では単に $b_j(z)\ge0$ を使えばよい．全点で
  \le\liminf_j\int_V B_j\dy
  \le\int_U (g\circ T)\J\dx .
 \]
-ここで $V$ の外の寄与は非負だから捨てた．$h=(g\circ T)\J$ は $\cc^+(U)$ に属する．
-同じ不等式を $S$ と $h$ に適用すると補題\ref{inverse}により
-$\int_Uh\le\int_Vg$ が得られる．補題\ref{entry}と命題\ref{complete}を適用する．\fin
+最後の不等式では，すべての $j$ に対し $\int_V B_j\dy\le\int_{\RR}B_j\dy$ を用いた．
+
+\stitle{逆向きを得る．}
+$h:U\to[0,\infty)$ を $h(x)=g(Tx)\J(x)$ で定める．$h$ は連続で，台はコンパクト集合
+$S(\supp g)$ に含まれる．従って $h\in\cc^+(U)$ であり，今示した片側評価を
+$(U,V,T,g)$ の代わりに $(V,U,S,h)$ に適用できる．補題\ref{inverse}より
+\[
+ \int_U g(Tx)\J(x)\dx=\int_Uh(x)\dx
+ \le\int_Vh(Sy)J_S(y)\dy
+ =\int_Vg(y)\J(Sy)J_S(y)\dy=\int_Vg(y)\dy .
+\]
+二つの不等式から補題\ref{entry}の 3 を得た．従って $\mu=\nu$ となり，命題\ref{complete}から
+すべての非負 Lebesgue 可測関数で \eqref{cov} が従う．\fin
 
 \topic{何を省くことができたか}
 第7回は全積分の極限を求めるため，遠くの $z$ からの寄与を制御した．ここでは
@@ -59,23 +74,24 @@ $A^{-1}Q$ の内部だけで必要な質量を全部回収できた．境界上�
 Cornea の片側評価である．本稿では開立方体に対する二段の評価として記述した．
 
 \itm{例題}{二倍と半分の相殺}{half}
-$T(x)=x/2$ のとき，証明中の $A^{-1}Q$ とその質量を求めよ．
+$n=1,\ U=V=\R,\ T(x)=x/2$ のとき，証明中の $A^{-1}Q$ とその質量を求めよ．
 \sol $Q=(-1/2,1/2)$ に対し $A^{-1}Q=(-1,1)$ である．この区間の長さ $2$ と
 $\J(a)=1/2$ が打ち消し合い，$g(y)$ を得る．第7回の台の問題がここにも現れている．\fin
 
 \itm{問}{開集合の指示関数で始める}{openstart}
 $g=\ind_G$，$G\subset V$ が開のとき，一度目の下界は成立するか．
-\sol $y\in G$ なら $T(a+r_jz)\in G$ がやがて成り立つ．$y\notin G$ なら必要な下界は $0$．
+\sol $y\in G$ なら各 $z\in\RR$ に対し $T(a+r_jz)\to y$ と開性から
+$T(a+r_jz)\in G$ がやがて成り立つ．$y\notin G$ なら必要な下界は $0$．
 従って成立する．ただし逆向きに使う関数には重みが付く．連続関数から始めると
 この関数も同じクラスに残る．\fin
 
 \itm{問}{任意の Borel 関数で始められるか}{borelstart}
 $T=\id_\R,\ g=\ind_{\{0\}}$ で $y=0$ の点ごとの評価を調べよ．
-\sol すべての $j$ で $B_j(0)=0$ だが $g(0)=1$ である．従ってこの評価を全点で主張できない．
+\sol 積分で $g(Tx)$ が非零なのは $x=0$ の一点に限られる．ゆえにすべての $j$ で $B_j(0)=0$ だが $g(0)=1$ である．従ってこの評価を全点で主張できない．
 第2回の測度の一意性は，このような関数にも最終結果を及ぼすために働く．\fin
 
 \topic{さらに短くするなら，開集合だけを測る}
-上の証明を積分の公式から切り離してみよう．任意の開集合 $W\subset U$ に対して
+上の証明を積分の公式から切り離してみよう．上の $r_j,Q$ を使い，任意の開集合 $W\subset U$ と $y\in\RR$ に対して
 \[
  A_j(y)=r_j^{-n}\int_W\J(x)\ind_Q((Tx-y)/r_j)\dx
 \]
@@ -86,7 +102,11 @@ $\liminf_j A_j(y)\ge\J(a)\lambda_n(DT(a)^{-1}Q)=1$．もう一度使うと
 \[
  \lambda_n(T(W))\le\int_W\J\dx .
 \]
-重み付き測度 $E\mapsto\int_E\J$ は開集合 $U$ 上の局所有限 Borel 測度なので外正則である．
-よって $E$ を含む開集合 $W$ について下限をとれば Borel 集合 $E$ にも不等式が成立する．
-指示関数から非負単関数，単調極限へ進み，補題\ref{reverse}で等号に戻る．
+定義\ref{push}の $\beta$ は $U$ 上の局所有限 Borel 測度だから外正則である（解析学 II，10.25）．
+任意の $E\in\mathcal B(U)$ を固定すると，$E$ を含むすべての開集合 $W\subset U$ について
+$\lambda_n(T(E))\le\lambda_n(T(W))\le\beta(W)$．右端の下限が $\beta(E)$ である．
+特に $B\in\mathcal B(V)$ について $E=S(B)$ とすれば $\nu(B)\le\mu(B)$ を得る．
+従って非負単関数の積分でも同じ大小関係が成り立ち，単調収束と \eqref{pushint} より
+任意の非負 Borel 関数 $g$ に対して $\int_Vg\dd\nu\le\int_Vg\dd\mu=\int_Ug(Tx)\J(x)\dx$．
+補題\ref{reverse}で等号となり，命題\ref{complete}で完備化できる．
 この書き方では試験関数を選ぶ必要がなく，その分，最後の段階で外正則性を使っている．

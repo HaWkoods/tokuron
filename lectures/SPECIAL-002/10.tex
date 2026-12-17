@@ -5,71 +5,91 @@
 後から線形写像が作る倍率を計算すれば，座標を選ぶ前に面積が決まる．}
 
 \itm{定義}{直径による外測度}{hausdef}
-$k$ を正の整数とする．距離空間 $X$ の部分集合 $E$ と実数 $\delta>0$ に対し
+$k$ を正の整数とする．距離空間 $(X,d)$ の任意の部分集合 $E\subset X$ と実数 $\delta>0$ に対し
 \[
  H^k_\delta(E)=\inf\left\{\sum_{i=1}^{\infty}(\diam E_i)^k:
  E\subset\bigcup_i E_i,\ E_i\subset X,\ \diam E_i\le\delta\right\},
  \qquad H^k(E)=\lim_{\delta\downarrow0}H^k_\delta(E)
 \]
-と定める．空集合の直径は $0$，被覆がなければ下限は $+\infty$ とする．
+と定める．$A\subset X$ が空でないとき $\diam A=\sup\{d(x,y):x,y\in A\}$ とする．
+空集合の直径は $0$，被覆がなければ下限は $+\infty$ とする．
 $\delta$ を小さくするほど被覆の条件が強くなるので極限は存在する．
 
 \itm{補題}{距離による加法性}{metricouter}
-$H^k$ は外測度であり，すべての Borel 集合が可測である．
-\pf 単調性と空集合の値は定義から従う．各集合の被覆を集めれば
+任意の距離空間 $X$ で，定義\ref{hausdef}の $H^k$ は外測度である．任意の $D\in\mathcal B(X)$ と $E\subset X$ について
+\[
+ H^k(E)=H^k(E\cap D)+H^k(E\setminus D)
+\]
+が成り立つ．ここで $\mathcal B(X)$ は $X$ の開集合が生成する $\sigma$ 代数である．
+\pf 単調性と空集合の値は定義から従う．任意の列 $(E_j)_{j\ge1}$ と $\delta>0$ に対し，各集合の被覆を集めて下限をとれば
 $H^k_\delta(\bigcup_j E_j)\le\sum_j H^k_\delta(E_j)\le\sum_jH^k(E_j)$．
-左辺の上限をとれば可算劣加法性が出る．二集合の距離が正なら，それより小さい $\delta$
-の被覆片は両方に出会えないため，被覆を二群に分けて逆向きの不等式が得られる．
+左辺の上限をとれば可算劣加法性が出る．空でない $A,B\subset X$ に対し
+$s=\inf\{d(x,y):x\in A,y\in B\}>0$ とする．$0<\delta<s$ なら各被覆片は両方には出会えない．
+従って $A\cup B$ のどの被覆も，$A$ を覆う群と $B$ を覆う群に分けられ，
+$H^k_\delta(A\cup B)\ge H^k_\delta(A)+H^k_\delta(B)$．$\delta\downarrow0$ とし，劣加法性と合わせると等号を得る．
+
 ここから閉集合の可測性までを確かめよう．空でない閉集合 $D$ と $H^k(E)<\infty$ なる
 任意の集合 $E$ に対し，$E_j=\{x\in E:\dist(x,D)\ge1/j\}$ とする．距離の離れた集合の加法性から
 $H^k(E)\ge H^k(E\cap D)+H^k(E_j)$．一方，層 $E_{i+1}\setminus E_i$ は
 一つおきに取れば任意の有限個が正の距離で離れる．距離関数が $1$-Lipschitz だからである．
 偶数番，奇数番とも外測度の総和は $H^k(E)$ 以下であり，級数の末尾は $0$ に収束する．
-$E\setminus D$ を $E_j$ と $i\ge j$ の各層で覆えば $H^k(E_j)\to H^k(E\setminus D)$．
-これで Carath\'eodory の条件を得る．$H^k(E)=\infty$ の場合は劣加法性で十分である．
+$D$ が閉なので $E\setminus D=\bigcup_j E_j$．従って
+\[
+ H^k(E_j)\le H^k(E\setminus D)\le H^k(E_j)+\sum_{i\ge j}H^k(E_{i+1}\setminus E_i).
+\]
+両端の差が $0$ に収束するから $H^k(E_j)\to H^k(E\setminus D)$ である．これを先の下界に入れて
+$H^k(E)\ge H^k(E\cap D)+H^k(E\setminus D)$ を得る．逆は劣加法性だから Carath\'eodory の条件を満たす．
+$D=\varnothing$ ならこの等号は明らかである．$H^k(E)=\infty$ の場合は劣加法性で十分である．
 可測集合族は閉集合をすべて含む $\sigma$ 代数だから Borel 集合を含む．\fin
 
 \itm{補題}{距離を縮めるときの評価}{hauslip}
-$F:E\to Y$ を距離空間の部分集合上の $L$-Lipschitz 写像，$L>0$ とすれば
+距離空間 $(X,d_X),(Y,d_Y)$ と集合 $E\subset X$，写像 $F:E\to Y$，実数 $L>0$ に対し，
+すべての $x,z\in E$ で $d_Y(F(x),F(z))\le Ld_X(x,z)$ が成り立つなら
 $H^k(F(E))\le L^k H^k(E)$ である．特に等長写像で値は不変である．
-\pf 被覆片を $E$ と交叉してから写せば，像の直径は元の直径の $L$ 倍以下である．
+\pf 任意の $\delta>0$ に対し，定義\ref{hausdef}の被覆 $(E_i)$ をとる．$(F(E_i\cap E))$ は
+$F(E)$ を覆い，$\diam F(E_i\cap E)\le L\diam E_i\le L\delta$ である．$k$ 乗して和をとり，元の被覆について下限をとる．
 $H^k_{L\delta}(F(E))\le L^k H^k_\delta(E)$ で $\delta\downarrow0$ とする．等長写像なら
-像上の逆にも使える．交叉の操作は部分空間で計算しても値が変わらないことも示している．\fin
+$L=1$ で像上の逆にも使えるので $H^k(E)\le H^k(F(E))\le H^k(E)$ となる．交叉の操作は部分空間で計算しても値が変わらないことも示している．\fin
 
 \itm{定理}{Euclid 空間での正規化}{normal}
 $\R^k$ における $c_k=H^k([0,1)^k)$ は $0<c_k<\infty$ を満たす．
 任意の距離空間で $\Hh^k=H^k/c_k$ と定めると，$\R^k$ 上では
 $\Hh^k=\lambda_k$ が Borel 集合上で成立し，完備化後も一致する．
-\pf 辺長 $1/m$ の $m^k$ 個の立方体で覆うと，直径の $k$ 乗の総和は
+\pf 任意の $\delta>0$ に対し正整数 $m$ を $\sqrt{k}/m\le\delta$ となるように選ぶ．辺長 $1/m$ の $m^k$ 個の立方体で覆うと，直径の $k$ 乗の総和は
 $m^k(\sqrt{k}/m)^k=k^{k/2}$ である．他方，直径 $d$ の集合は一辺 $d$ の立方体に入るので，
 任意の被覆に対し $1\le\sum_i(\diam E_i)^k$．従って $1\le c_k\le k^{k/2}$．
-平行移動は等長なので $\Hh^k$ は平行移動不変で，有界集合で有限である．
+平行移動は等長なので $\Hh^k$ は平行移動不変である．有界集合は単位立方体の平行移動の有限和で覆えるから，その測度は有限である．
 系\ref{haar}の格子の議論をこの測度に適用すると，半開単位立方体の値が $1$ であることから
 $\lambda_k$ に等しい．同じ零集合について両側を完備化しても一致は保たれる．\fin
 
 \itm{命題}{線形な面積倍率}{gram}
-$1\le k\le m$，$L:\R^k\to\R^m$ を単射線形写像とする．任意の Borel 集合 $E$ に対し
+$1\le k\le m$，$L:\R^k\to\R^m$ を単射線形写像とする．標準基底での表現行列も $L$，その転置を $L^\trp$ と書く．任意の Borel 集合 $E\subset\R^k$ に対し
 \[
  \Hh^k(L(E))=J_k(L)\lambda_k(E),\qquad
  J_k(L)=\sqrt{\det(L^{\trp}L)} .
 \]
 \pf 像の正規直交基底を列にもつ $m$ 行 $k$ 列の行列を $Q$ とする．
-$Q^\trp Q=I_k$ であり，$L=QB$，$B=Q^\trp L$ は可逆である．
-補題\ref{hauslip}により $Q$ は測度を変えない．残る $B$ には定理\ref{normal}と
-定理\ref{affine}を使える．$L^\trp L=B^\trp B$ より倍率は $|\det B|=J_k(L)$ となる．\fin
+$Q^\trp Q=I_k$ であり，$QQ^\trp$ は $\operatorname{im}L$ への直交射影である．従って
+$B=Q^\trp L$ とおくと $QB=QQ^\trp L=L$．$Bv=0$ なら $Lv=0$ より $v=0$，従って正方行列 $B$ は可逆である．
+$Q$ は等長なので補題\ref{hauslip}，定理\ref{normal}，定理\ref{affine}の順に
+\[
+ \Hh^k(L(E))=\Hh^k(Q(BE))=\Hh^k(BE)=\lambda_k(BE)=|\det B|\lambda_k(E).
+\]
+一方 $L^\trp L=B^\trp Q^\trp Q B=B^\trp B$ より $\det(L^\trp L)=(\det B)^2$．
+平方根は非負なので $J_k(L)=|\det B|$ となり，主張が従う．\fin
 
 \itm{例題}{傾いた平面}{sloped}
-$L(s,t)=(s,t,as+bt)$ による単位正方形の像の面積を求めよ．
+$a,b\in\R$ を固定する．$L:\R^2\to\R^3,\ L(s,t)=(s,t,as+bt)$ による単位正方形 $[0,1]^2$の像の面積を求めよ．
 \sol 二つの列の内積を並べると
 $L^\trp L=\left(\begin{smallmatrix}1+a^2&ab\\ab&1+b^2\end{smallmatrix}\right)$
 である．行列式は $1+a^2+b^2$，従って面積は $\sqrt{1+a^2+b^2}$ となる．\fin
 
 \itm{問}{曲線の速度}{speed}
-$L(t)=tv$，$v\in\R^m\setminus\{0\}$ のとき $J_1(L)$ を求めよ．
+$v\in\R^m\setminus\{0\}$ に対し $L:\R\to\R^m,\ L(t)=tv$ のとき $J_1(L)$ を求めよ．
 \sol $L^\trp L$ は唯一の成分が $v\cdot v$ である行列だから $J_1(L)=|v|$．
 微分に適用すれば速度の大きさが現れる．\fin
 
 \itm{問}{正規化に必要なこと}{normconst}
 $c_k$ の数値を求めずに命題\ref{gram}を導けたのはなぜか．
-\sol 平行移動不変性から $\R^k$ 上の測度は定数倍まで決まり，単位立方体上の値がその定数を決める．
+\sol 局所有限性と平行移動不変性から $\R^k$ 上の測度は定数倍まで決まり，単位立方体上の値がその定数を決める．
 等長性により他の空間内の $k$ 次元平面にも同じ基準を持ち込める．\fin

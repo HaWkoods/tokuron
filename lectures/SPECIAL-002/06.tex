@@ -5,18 +5,26 @@
 ここで「ほとんど」が極限で消えるように，最初の被覆から定数を正確に保つ．}
 
 \itm{補題}{最大値ノルムでの被覆}{cube}
-$|x|_\infty=\max_i|x_i|$ とする．$E\subset\RR$ 上の写像 $F:E\to\RR$ が
-$|F(x)-F(z)|_\infty\le L|x-z|_\infty$ を満たすとき，$L>0$ なら
+$n\ge1$ を整数とし，$x\in\RR$ に対して $|x|_\infty=\max_{1\le i\le n}|x_i|$ とする．
+集合 $E\subset\RR$，写像 $F:E\to\RR$，実数 $L>0$ に対し，任意の $x,z\in E$ で
+$|F(x)-F(z)|_\infty\le L|x-z|_\infty$ が成り立つなら
 \[
  \lambda_n^*(F(E))\le L^n\lambda_n^*(E)
 \]
 である．星は外測度を表す．
 \pf 一辺 $\ell$ の軸平行な立方体 $Q$ 内の二点の最大値距離は $\ell$ 以下である．
-従って $F(E\cap Q)$ は各座標の上限と下限の差が $L\ell$ 以下であり，
-一辺 $L\ell$ の閉立方体に入る．$E$ の可算立方体被覆について足し，下限をとる．
-立方体に限ってよいのは，有限辺長の直方体を細かい等間隔格子で覆うと，
-総体積が直方体の体積に収束するからである．可算個の箱の誤差は第 $j$ 番目を
-$\eps 2^{-j}$ 以下にできる．\fin
+従って $E\cap Q\ne\varnothing$ なら $F(E\cap Q)$ は各座標の上限と下限の差が $L\ell$ 以下であり，
+一辺 $L\ell$ の閉立方体に入る．
+$\lambda_n^*(E)=\infty$ なら結論は自明だから，これが有限として任意に $\eps>0$ をとる．
+外測度の定義から，$E$ を覆う有界な直方体列 $(R_j)_{j\ge1}$ で総体積が
+$\lambda_n^*(E)+\eps$ 以下のものをとれる．各 $R_j$ と交わる間隔 $h$ の格子立方体の和は
+各辺長を $2h$ ずつ増した直方体に入る．格子の境界は零集合であるから，$h>0$ を
+$j$ ごとに十分小さくとれば，この被覆の総体積は $\lambda_n(R_j)+\eps 2^{-j}$ 以下になる．
+得た立方体を一列に並べ，その辺長を $\ell_i$ とする．先の像の被覆より
+\[
+ \lambda_n^*(F(E))\le\sum_i(L\ell_i)^n\le L^n(\lambda_n^*(E)+2\eps).
+\]
+左辺は $\eps$ に依存しないので $\eps\downarrow0$ により主張を得る．\fin
 
 \begin{center}
 \begin{tikzpicture}[>=Stealth,scale=1.45]
@@ -36,11 +44,13 @@ $\eps 2^{-j}$ 以下にできる．\fin
 \noindent 覆う箱の中心は像の一点に固定しない．各座標の最小側に箱を合わせると，余計な係数 $2$ を避けられる．
 
 \itm{定理}{証明三　両側の局所比較}{compare}
-微分同相 $T$ について \eqref{volgoal} が成立する．
-\pf 任意の実数 $t>1$ と $a\in U$ に対し，$A=DT(a)$，
-$H(x)=A^{-1}(T(x)-T(a))$ とおく．$DH(a)=I_n$ と $\J(a)>0$ より，$a$ の小さい開立方体 $W$ 上で
+開集合 $U,V\subset\RR$ 間の $C^1$ 微分同相 $T:U\to V$ と任意の Lebesgue 可測集合
+$E\subset U$ に対して \eqref{volgoal} が成り立ち，従って \eqref{cov} が成り立つ．
+\pf まず一つの実数 $t>1$ を任意に固定する．各 $a\in U$ に対し $A=DT(a)$，
+$H(x)=A^{-1}(T(x)-T(a))$ とおく．$DH(a)=I_n$ と $\J(a)>0$ および両者の連続性より，
+$a$ を中心とする開立方体 $W=W_{a,t}\subset U$ を選んで，すべての $x\in W$ に対し
 \[
- \norm{DH-I_n}_\infty\le 1-t^{-1},\qquad
+ \norm{DH(x)-I_n}_\infty\le 1-t^{-1},\qquad
  t^{-1}\J(a)\le \J(x)\le t\J(a)
 \]
 とできる．行列のノルムは最大値ノルムから誘導される作用素ノルムである．
@@ -49,8 +59,10 @@ $H-\id$ を $W$ 内の線分に沿って積分すると，任意の $x,z\in W$ �
  t^{-1}|x-z|_\infty\le |H(x)-H(z)|_\infty
  \le (2-t^{-1})|x-z|_\infty\le t|x-z|_\infty .
 \]
-最後は $(t-1)^2\ge0$ による．$H$ とその逆に補題\ref{cube}を使う．
-任意の Borel 集合 $E\subset W$ について定理\ref{affine}も合わせて
+最後は $(t-1)^2\ge0$ による．任意の $E\in\mathcal B(W)$ をとる．$H$ は同相写像なので
+$H(E)$ は Borel 集合である．$H|_E$ と $H^{-1}|_{H(E)}$ に補題\ref{cube}を用いると
+$\lambda_n(H(E))\le t^n\lambda_n(E)$ および $\lambda_n(E)\le t^n\lambda_n(H(E))$．
+$T(E)=A H(E)+T(a)$ なので，定理\ref{affine}から $\lambda_n(T(E))=\J(a)\lambda_n(H(E))$．従って
 \[
  t^{-n}\J(a)\lambda_n(E)\le \lambda_n(T(E))
        \le t^n\J(a)\lambda_n(E).
@@ -59,23 +71,27 @@ $H-\id$ を $W$ 内の線分に沿って積分すると，任意の $x,z\in W$ �
 \[
  t^{-(n+1)}\int_E\J\dx\le\lambda_n(T(E))\le t^{n+1}\int_E\J\dx .
 \]
-両端の係数は $a$ に依存しない．補題\ref{patch}で $U$ 全体に拡張してから $t\downarrow1$
-とする．積分が無限大のときは下界だけで足りる．命題\ref{complete}により結論を得る．\fin
+上界には $C=t^{n+1}$，下界には $C=t^{-(n+1)}$ として補題\ref{patch}を使う．どちらの
+$C$ も $a$ に依存しないので，この両側の評価が任意の $E\in\mathcal B(U)$ で成立する．
+そこで $E$ を固定する．$\int_E\J\dx<\infty$ なら $t\downarrow1$ として両端の極限が一致し，
+無限なら下界から $\lambda_n(T(E))=\infty$ である．こうして \eqref{volgoal} が Borel 集合で
+示されたから，補題\ref{entry}の 1 と命題\ref{complete}で可測集合と積分についても結論を得る．\fin
 
 \itm{例題}{線形近似の誤差を測る}{quadratic}
-$H(x,y)=(x+y^2,y)$ が $|y|<r$ の帯上でどれだけ恒等写像に近いか評価せよ．
+$r>0$ とする．$H:\R^2\to\R^2,\ H(x,y)=(x+y^2,y)$ が $|y|<r$ の帯上でどれだけ恒等写像に近いか，最大値ノルムによる二点間の距離比で評価せよ．
 \sol 任意の $|y|,|w|<r$ に対し $|y^2-w^2|\le2r|y-w|$ であり，
 $H-\id$ の Lipschitz 定数を $2r$ にとれる．$r<1/2$ なら距離比は
 $1-2r$ 以上 $1+2r$ 以下となる．実際の面積倍率は切断から正確に $1$ である．\fin
 
 \itm{問}{係数を失うとき}{rough}
 補題\ref{cube}で一辺 $2L\ell$ の箱しか取らなければ，最後に何が残るか．
-\sol 上界に $2^n$，下界に $2^{-n}$ が残る．$t$ を $1$ に近づけても
+\sol 像を覆う一箱の体積が $(2L\ell)^n$ となるので，$H$ に適用した上界に $2^n$，逆に適用して得る下界に $2^{-n}$ が残る．$t$ を $1$ に近づけても
 二つの評価は一致しない．零集合を零集合へ移す用途にはこの粗い評価で足りる．\fin
 
 \itm{問}{逆の定義域の凸性}{nonconvex}
 $H(W)$ が凸でなくても逆の評価を使えたのはなぜか．
-\sol 下界に $x=H^{-1}(u),z=H^{-1}(v)$ を代入すれば逆の評価を得る．
+\sol 任意の $u,v\in H(W)$ に対し，下界に $x=H^{-1}(u),z=H^{-1}(v)$ を代入すると
+$|H^{-1}(u)-H^{-1}(v)|_\infty\le t|u-v|_\infty$ を得る．
 線分を使った場所は $W$ の中だけである．\fin
 
 \topic{線形化を一様に行うとはどういうことか}
@@ -84,7 +100,7 @@ $a$ での微分可能性だけから得られるのは，$z=a$ を固定した�
 $\eps(|x-a|+|z-a|)$ が現れる．二点が互いに近いときに必要なのは $\eps|x-z|$ であるから，
 このままでは補題\ref{cube}に渡せない．
 
-例えば $p(0)=0,\ p(x)=x+x^2\sin(1/x^2)$ とする．$x\to0$ で
+例えば $p:\R\to\R$ を $p(0)=0,\ p(x)=x+x^2\sin(1/x^2)\ (x\ne0)$ とする．$x\to0$ で
 \[
  \left|\frac{p(x)-p(0)}x-1\right|\le |x|\longrightarrow0 .
 \]
