@@ -1,0 +1,101 @@
+\lecture{直交展開と不安定な逆問題}
+\pre{関数解析学 I（直交分解、直交級数、Parsevalの等式）}
+
+最大の固有値を一つ得ても、残りの成分が展開できるとは限らない。取り残した空間の上で
+同じ定理を使えるかを考えよう。以下 $H$ はHilbert空間、$K\in\B(H,H)$ はコンパクト自己随伴、
+$N=\ker K$ とする。$H$ の可分性は仮定しない。
+
+\statement{定理}{（コンパクト自己随伴作用素のスペクトル定理）}
+非零固有値を重複度だけ並べ、絶対値が大きい順に $(\lambda_j)_{j\in J}$ と書く。
+ここで $J$ は空集合、$\{1,\ldots,m\}$ または $\N$ である。
+各 $\lambda_j$ に対応する正規直交系 $(u_j)_{j\in J}$ を選んで、任意の $x\in H$ に対し
+\[
+ \begin{aligned}
+ x&=P_Nx+\sum_{j\in J}\ip{u_j}x u_j,\\
+ Kx&=\sum_{j\in J}\lambda_j\ip{u_j}x u_j
+ \end{aligned}
+\]
+とノルム収束の意味で表せる。$P_N$ は $N$ への直交射影である。
+$J=\N$ のとき $\lambda_j\to0$ である。
+\proofhead
+\jump{13.1}{定理13.1} より任意の $k\in\N$ に対し $|\lambda|\ge1/k$ の固有値は
+有限個で、各固有空間も有限次元である。従って非零固有値は高々可算であり、
+任意に一つ選んだ非零固有値以上の絶対値を持つものは有限個なので、指定の順に並べられる。
+無限列なら同じ有限性から $\lambda_j\to0$。各非零固有空間で正規直交基底を取り合わせると、
+\jump{13.3}{命題13.3} より全体が正規直交系である。
+
+$M=\overline{\Span\{u_j:j\in J\}}$ とおく。$K$ の連続性から $K(M)\subset M$、
+従って $M^\perp$ も不変である。$L=K|_{M^\perp}:M^\perp\to M^\perp$ は自己随伴で、
+$M^\perp$ の閉性と \jump{10.2}{命題10.2} によりコンパクトである。もし $L\ne0$ なら
+\jump{13.4}{定理13.4} により非零固有値の単位固有ベクトルが $M^\perp$ に存在する。
+それは $K$ の非零固有空間に属し、構成から $M$ にも属するので矛盾する。
+
+従って $M^\perp\subset N$。逆の包含は零固有空間との直交性による。よって $M=N^\perp$。
+関数解析学 I 定理8.5、定理10.4を $N^\perp$ での展開に用いれば第一式を得る
+（有限系では有限和の直交展開を使う）。連続な $K$ を作用させれば第二式となる。\proofend
+
+\statement{系}{（有限階数での最良近似）}
+$J=\N$ とし、$m\ge1$ に対し $K_m x=\sum_{j=1}^m\lambda_j\ip{u_j}x u_j$ とおく。
+階数が $m$ 以下の任意の $S\in\B(H,H)$ について
+\[
+ \norm{K-S}\ge\norm{K-K_m}=|\lambda_{m+1}|.
+\]
+\proofhead
+任意の $x\in B_H$ について、展開と関数解析学 I 系9.3により
+$\norm{(K-K_m)x}^2\le|\lambda_{m+1}|^2\sum_{j>m}|\ip{u_j}x|^2\le|\lambda_{m+1}|^2$。
+$x=u_{m+1}$ で達成される。他方、与えられた $S$ を最初の $m+1$ 本が張る空間に制限すると、
+次元から核に単位ベクトル $v$ がある。
+$\norm{(K-S)v}^2=\norm{Kv}^2\ge|\lambda_{m+1}|^2\sum_{j=1}^{m+1}|\ip{u_j}v|^2
+=|\lambda_{m+1}|^2$ である。\proofend
+
+\statement{定理}{（Picardの可解条件）}
+任意の $y\in H$ に対して $Kx=y$ が解けるための必要十分条件は
+\[
+ y\perp N,\qquad
+ \sum_{j\in J}\frac{|\ip{u_j}y|^2}{|\lambda_j|^2}<\infty
+\]
+である。このとき全ての解は
+$x=v+\sum_{j\in J}\lambda_j^{-1}\ip{u_j}y u_j$（$v\in N$）で与えられる。
+\proofhead
+解 $x$ があれば \jump{14.1}{定理14.1} により $y\perp N$ で
+$\ip{u_j}y=\lambda_j\ip{u_j}x$。従って上の和は $\norm{x-P_Nx}^2$ に等しい。
+逆に二条件を仮定する。関数解析学 I 定理9.4から表示した級数が収束し、その和に
+$K$ を作用させると $y-P_Ny=y$ を得る。解の差は $N$ に属する。直交性より
+$v=0$ とする解が一意な最小ノルム解である。\proofend
+
+\statement{例題}{（復元できる境目）}
+$\ell^2$ 上の $D$ に対し $y_n=n^{-\alpha}$、$\alpha>1/2$ とする。
+$y$ を完全に復元できる $\alpha$ の範囲と、$\alpha=2$ の場合の切断誤差を求めよ。
+\solutionhead
+$De_n=n^{-1}e_n$ なので可解条件は $\sum_n n^{2-2\alpha}<\infty$、すなわち
+$\alpha>3/2$ である。$\alpha=2$ なら $x_n=1/n$。最初の $m$ 項だけ復元すれば、
+単調減少関数 $t^{-2}$ との積分比較により
+\[
+ \frac{1}{m+1}\le\norm{x-P_mx}^2=\sum_{n>m}\frac{1}{n^2}\le\frac1m .
+\]
+入力の尾部だけでも $m^{-1/2}$ 程度の誤差が残る。\proofend
+
+\statement{問}{（雑音と切断の釣合い）}
+上の $\alpha=2$ の例で、観測 $y^\delta$ は $\norm{y^\delta-y}\le\delta$ を満たすとする。
+\jump{1.7}{問1.7} の $R_m$ を使い、$0<\delta\le1$ に対して復元誤差を
+$3\delta^{1/3}$ 以下にする整数 $m$ を選べ。
+\solutionhead
+任意の $m\ge1$ に対し $R_m y=P_m x$ と $\norm{R_m}=m$ から
+\[
+ \norm{R_m y^\delta-x}
+ \le\underbrace{m\delta}_{\text{観測誤差の増幅}}
+ +\underbrace{m^{-1/2}}_{\text{切断による誤差}} .
+\]
+$m=\lceil\delta^{-2/3}\rceil$ とすれば第一項は
+$\delta^{1/3}+\delta\le2\delta^{1/3}$ 以下、第二項は $\delta^{1/3}$ 以下である。
+この切断位置は与えられた解の減衰に依存する。\proofend
+
+\statement{問}{（二つの方程式の違い）}
+$J=\N$ とする。固定した $z\in\K\setminus\{0\}$ に対する $(zI-K)x=y$ で、
+直交条件以外に \jump{14.3}{定理14.3} のような級数の条件を課す必要がない理由を述べよ。
+\solutionhead
+十分大きい $j$ では $|\lambda_j|<|z|/2$ なので $|z-\lambda_j|\ge|z|/2$。
+残りは有限個である。$\lambda_j=z$ の成分で $\ip{u_j}y=0$ を要請すれば、
+他の成分では逆数 $1/(z-\lambda_j)$ が一様有界となり、係数は二乗可和のままである。
+$N$ 成分も $P_Ny/z$ と取れる。これが非零の $z$ での \jump{12.5}{問12.5} の条件である
+（$I-K/z$ に適用する）。\proofend

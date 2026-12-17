@@ -50,7 +50,7 @@
 \guide{記号と前提}
 $\K=\R$ または $\C$、$\N=\{1,2,\ldots\}$ とする。$\B(X,Y)$ は有界線形作用素全体、
 $X^*$ は連続線形汎関数全体、$T'$ は双対作用素、$T^*$ はHilbert空間での随伴である。
-内積は第二変数について線形とする。関数解析学 I、位相空間論、解析学 II を前提とする。
+内積は第二変数について線形とする。関数解析学 I、位相空間論、解析学 II を前提とし、第11回で複素解析学 I を使う。
 各回の問には解を付した。全項目の形式検証と独立査読は未完了である。
 
 \begingroup
@@ -79,4 +79,69 @@ $X^*$ は連続線形汎関数全体、$T'$ は双対作用素、$T^*$ はHilber
 \input{11.tex}
 \input{12.tex}
 \input{13.tex}
+\input{14.tex}
+\input{15.tex}
+
+\par\Needspace{25\baselineskip}
+\hypertarget{fa-summary}{}
+\section*{\textcolor{fa}{方程式を解くための判定表}}
+\noindent
+$X,Y$ はBanach空間、$T:X\to Y$ は有界線形、$y\in Y$ とする。右辺を固定する問題と、
+全ての右辺に対する問題を分ける。最初の三行で考える上限・定数は、右辺の選び方に依存しない。
+\par\medskip
+\begingroup
+\small
+\setlength{\tabcolsep}{2.5mm}
+\renewcommand{\arraystretch}{1.34}
+\noindent
+\begin{tabular}{@{}p{47mm}p{76mm}p{24mm}@{}}
+\hline
+\textbf{知りたいこと}&\textbf{必要十分条件}&\textbf{本文}\\
+\hline
+全ての $y$ に対して解があるか &
+ある $c>0$ により全ての $g\in Y^*$ に対し $\norm{T'g}\ge c\norm g$。&
+\jump{4.2}{補題4.2}\\[3pt]
+解があれば一意で、像の上で逆が有界か &
+ある $c>0$ により全ての $x\in X$ に対し $\norm{Tx}\ge c\norm x$。&
+\jump{4.1}{定理4.1}\\[3pt]
+解の違いを核の分だけ許せば安定か &
+$\ran T$ が閉。商空間では $\norm{x+\ker T}\le C\norm{Tx}$ と書ける。&
+\jump{4.1}{定理4.1}\\[3pt]
+この $y$ に任意の精度で近づけるか &
+全ての $g\in\ker T'$ について $g(y)=0$。像が閉のときは厳密な解も存在する。&
+\jump{4.3}{定理4.3}\\[3pt]
+$K$ がコンパクトのとき $(I-K)x=y$ が解けるか &
+全ての $g\in\ker(I-K')$ について $g(y)=0$。独立な条件の個数は $\dim\ker(I-K)$。&
+\jump{12.2}{定理12.2}\par\jump{12.3}{系12.3}\\[3pt]
+$K$ がコンパクト自己随伴のとき $Kx=y$ が解けるか &
+$y\perp\ker K$ に加えて、非零固有値で割った展開係数が二乗可和。&
+\jump{14.3}{定理14.3}\\
+\hline
+\end{tabular}
+\endgroup
+
+\guide{二つの証明経路}
+\jump{13.4}{定理13.4} では、有界列から弱収束部分列を取り、コンパクト作用素で
+ノルム収束に移す。この方法は \jump{9.6}{系9.6} の最小化にも通じる。
+一方、スペクトル定理が目的なら、\jump{13.5}{問13.5} のように近似固有ベクトルを作れば、
+弱コンパクト性を経ずに \jump{14.1}{定理14.1} に進める。
+
+\guide{同じ逆問題の二つの表示}
+\jump{1.1}{例題1.1} では $e_n$ 成分を $1/n$ 倍した。\jump{15.3}{定理15.3} の $V$ では
+入力を余弦、出力を正弦で展開すると、第 $j$ 成分は $1/\omega_j$ 倍される。
+いずれも高い番号ほど逆の倍率が大きい。観測に誤差を含むときは、
+\jump{14.5}{問14.5} のように切断による誤差と増幅された誤差を別々に評価する。
+
+\par\Needspace{10\baselineskip}
+\section*{参考文献}
+\noindent H.~Brezis, \textit{Functional Analysis, Sobolev Spaces and Partial Differential
+Equations}, Springer, 2011. 第2章（31--37、46--47頁）の作用素の基本定理、
+第3章（57--76頁）の弱位相と反射性、第6章（157--168頁）のコンパクト作用素と
+スペクトル分解、第11章第4節の複素空間に関する補足を参照した。\par
+\medskip
+\noindent The Mathlib Community, \textit{Mathlib}, v4.36.0.
+\texttt{Mathlib/Analysis} 以下の \texttt{Normed/Operator}、
+\texttt{Normed/Module/WeakDual}、\texttt{LocallyConvex}、
+\texttt{Normed/Algebra/Spectrum}、\texttt{InnerProductSpace/Spectrum} の
+定式化と証明を参照した。
 \end{document}

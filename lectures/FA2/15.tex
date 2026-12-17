@@ -1,0 +1,138 @@
+\lecture{積分方程式から直交基底を作る}
+\pre{解析学 II（Tonelli・Fubiniの定理）、関数解析学 I（平方可積分関数）、微分積分学 II}
+
+時刻 $s$ までの累積量 $g(s)=\int_0^s f(t)\diff t$ だけを観測する。元の $f$ を取り出す
+微分は誤差を増幅する。ここでは、どの成分がどれだけ弱められるかを積分から計算する。
+$H=L^2((0,1),\K)$ とし、Lebesgue測度、内積 $\ip fg=\int_0^1\overline{f(t)}g(t)\diff t$ を使う。
+
+\statement{命題}{（Volterra作用素）}
+$V:H\to H$ を $(Vf)(s)=\int_0^s f(t)\diff t$ で定める。
+$V$ はコンパクトで、随伴は $(V^*g)(t)=\int_t^1 g(s)\diff s$ である。
+両作用素は単射である。
+\proofhead
+任意の $f\in H$ を取る。関数解析学 I 定理5.3より $\norm f_1\le\norm f_2$ であり、
+代表元を零集合上で変えても全ての区間で積分は変わらない。任意の $s,r\in[0,1]$ について
+\[
+ |(Vf)(s)-(Vf)(r)|\le |s-r|^{1/2}\norm f_2 .
+\]
+よってこの式で連続代表元が定まり、$r=0$ として $\norm{Vf}_2\le\norm f_2$。
+各 $m\ge1$ に対し、区間 $[j/m,(j+1)/m)$（$0\le j<m$）上で
+$V_m f$ を定数 $(Vf)(j/m)$ とする。$V_m$ は有界有限階数で
+$\norm{V-V_m}\le m^{-1/2}$ だから、\jump{10.3}{命題10.3} より $V$ はコンパクトである。
+
+任意の $f,g\in H$ で積の絶対値の二重積分は $\norm f_1\norm g_1$ 以下なので、
+解析学 II 定理13.1、定理13.2により
+\[
+ \ip g{Vf}=\int_0^1\int_0^s\overline{g(s)}f(t)\diff t\diff s
+ =\int_0^1\overline{\left(\int_t^1g(s)\diff s\right)}f(t)\diff t .
+\]
+内側の積分は先と同じ差の評価で連続かつ有界なので、関数解析学 I 定理14.3から随伴の式を得る。
+
+$Vf=0$ ならその連続代表元は全点で零である。非零点があればその近傍で絶対値が正の下界を
+持つからである。区間の両端での値を引くと全ての部分区間上で $f$ の積分が零である。
+$V^*f=0$ の場合も端点の順を逆にして同じ結論を得る。従って $f$ は全ての区間階段関数と
+直交する。これらは $H$ で稠密である。実際、零延長して関数解析学 I 命題6.5を使えば連続関数で
+$L^2$ 近似でき、その制限は一様連続性から区間階段関数で一様近似できる。ゆえに $f=0$。\proofend
+
+\statement{命題}{（混合境界条件をもつ積分核）}
+$K=VV^*$ はコンパクト自己随伴で、任意の $f\in H$ に対し
+\[
+ (Kf)(s)=\int_0^1\min(s,t)f(t)\diff t,\qquad
+ \ip f{Kf}=\norm{V^*f}_2^2 .
+\]
+$f$ が連続代表元を持つとき、$u=Kf$ の連続代表元は
+$-u''=f$、$u(0)=0$、$u'(1)=0$ を満たす一意な $C^2$ 級関数である。
+\proofhead
+\jump{10.3}{命題10.3} と関数解析学 I 定理14.3からコンパクト性、自己随伴性、
+内積の式を得る。任意の $s\in[0,1]$ を固定し、解析学 II 定理13.2で積分順序を換える。
+絶対積分は $\norm f_1$ 以下である。
+\[
+ (Kf)(s)=\int_0^s\int_r^1 f(t)\diff t\diff r
+ =\int_0^1\left(\int_0^{\min(s,t)}\diff r\right)f(t)\diff t .
+\]
+\begin{center}
+\begin{tikzpicture}[x=2.55cm,y=2.55cm,>=stealth]
+\foreach \x in {0,2.45}{
+ \begin{scope}[shift={(\x,0)}]
+ \fill[fa!13] (0,0)--(.6,.6)--(.6,1)--(0,1)--cycle;
+ \draw[->] (-.03,0)--(1.15,0) node[right]{$r$};
+ \draw[->] (0,-.03)--(0,1.15) node[above]{$t$};
+ \draw[fa] (0,0)--(1,1) (0,1)--(1,1);
+ \draw[fa,dashed] (.6,0)--(.6,1);
+ \node[below] at (.6,0) {$s$};
+ \node[left] at (0,1) {$1$};
+ \end{scope}}
+\draw[rust,very thick] (.32,.32)--(.32,1);
+\draw[rust,very thick] (2.45,.4)--(2.85,.4) (2.45,.82)--(3.05,.82);
+\node[below] at (.48,-.2) {\small $r$ を固定し、$r\le t\le1$};
+\node[below] at (2.98,-.2) {\small $t$ を固定し、$0\le r\le\min(s,t)$};
+\end{tikzpicture}
+\end{center}
+$V^* f$ は連続なので微分積分学 II 定理2.5より $u'(s)=\int_s^1 f(t)\diff t$。
+連続な $f$ なら再度微分でき、二つの境界条件も積分区間の長さが零になることから従う。
+二解の差は一次以下の関数であり、二つの境界条件から零となる。\proofend
+
+\statement{定理}{（半整数周波数の直交展開）}
+各 $j\in\N$ について $\omega_j=(j-1/2)\pi$ とし、
+\[
+ u_j(s)=\sqrt2\sin(\omega_j s),\qquad
+ v_j(s)=\sqrt2\cos(\omega_j s)
+\]
+とおく。$(u_j)$ と $(v_j)$ はそれぞれ $H$ の正規直交基底であり、
+$Vv_j=u_j/\omega_j$、$V^*u_j=v_j/\omega_j$ が成り立つ。
+\proofhead
+$Kf=\lambda f$、$f\ne0$ とする。\jump{15.1}{命題15.1} と \jump{15.2}{命題15.2} より
+$\lambda\norm f_2^2=\norm{V^*f}_2^2>0$。特に $\lambda$ は正である。
+$\lambda^{-1}Kf$ が $f$ の連続代表元を与える。これを改めて $f$ と書くと、
+\jump{15.2}{命題15.2} をこの連続関数に適用でき、$f$ は $C^2$ 級で
+\[
+ f''+\omega^2 f=0,\qquad f(0)=0,\qquad f'(1)=0,\qquad
+ \omega=1/\sqrt{\lambda}>0 .
+\]
+この解は $f(s)=f'(0)\sin(\omega s)/\omega$ である。実際、右辺との差を $h$ とすると
+$h(0)=h'(0)=0$ で、$|h'|^2+\omega^2|h|^2$ の導関数は
+$2\Re(\overline{h'}(h''+\omega^2h))=0$ だから $h=0$。
+非零解には $\cos\omega=0$ が必要で、従って $\omega=\omega_j$ である。
+
+逆に各 $j$ について直接積分すると、$\cos\omega_j=0$ により
+$Vv_j=u_j/\omega_j$、$V^*u_j=v_j/\omega_j$ を得る。従って $Ku_j=\omega_j^{-2}u_j$。
+$\int_0^1\sin^2(\omega_j s)\diff s=1/2$ であり、各固有空間は上の計算から一次元である。
+$\ker K=\{0\}$ なので \jump{14.1}{定理14.1} から $(u_j)$ は正規直交基底である。
+さらに
+$\ip{v_j}{v_k}=\omega_j\omega_k\ip{u_j}{Ku_k}$ は $j=k$ なら $1$、他は $0$。
+全ての $v_j$ に直交する $g$ があれば
+$\ip{u_j}{Vg}=\ip{V^*u_j}g=0$ が全ての $j$ で成り立つ。従って $Vg=0$、単射性より
+$g=0$。関数解析学 I 定理10.2で $(v_j)$ の完全性を得る。\proofend
+
+\statement{例題}{（積分からの復元）}
+$g\in H$ が $Vf=g$ と書ける条件を求め、$g(s)=1$ と $g(s)=s$ を比較せよ。
+\solutionhead
+$c_j=\ip{u_j}g$ とおく。上の二つの基底に関する係数は
+$c_j=\ip{V^*u_j}f=\ip{v_j}f/\omega_j$ で結ばれる。
+従って関数解析学 I 定理10.4により必要十分条件と復元式は
+\[
+ \sum_{j\ge1}\omega_j^2|c_j|^2<\infty,\qquad
+ f=\sum_{j\ge1}\omega_j c_jv_j .
+\]
+実際、この和に $V$ を施すと $g$ が戻る。$g(s)=1$ では
+$c_j=\sqrt2/\omega_j$ なので条件が破れる。$g(s)=s$ では部分積分して
+$c_j=\sqrt2(-1)^{j-1}/\omega_j^2$ となり条件を満たす。実際に $f(s)=1$ が解である。\proofend
+
+\statement{問}{（積分作用素の正確なノルム）}
+$\norm V$ と $\norm K$ を求めよ。
+\solutionhead
+任意の $f\in H$ に対して
+$\norm{Vf}_2^2=\sum_j|\ip{v_j}f|^2/\omega_j^2\le\omega_1^{-2}\norm f_2^2$。
+$f=v_1$ で達成されるので $\norm V=2/\pi$。$K$ は基底 $(u_j)$ で対角的に作用し、
+同じ二乗和の評価と $Ku_1=\omega_1^{-2}u_1$ から $\norm K=4/\pi^2$ である。\proofend
+
+\statement{問}{（共鳴する右辺）}
+固定した $m\in\N$ について $x-\omega_m^2 Kx=y$ が解ける条件と、全ての解を求めよ。
+\solutionhead
+\jump{12.5}{問12.5} と \jump{15.3}{定理15.3} より条件は $\ip{u_m}y=0$ である。
+各成分を比較すると、全ての解は
+\[
+ x=a u_m+\sum_{j\ne m}\frac{\ip{u_j}y}{1-\omega_m^2/\omega_j^2}u_j,\qquad a\in\K .
+\]
+分母は $j\to\infty$ で $1$ に近づき、残る有限個も零でないから、級数はノルム収束する。
+積分そのものを逆に解く例題と異なり、ここで確認すべき条件は一つで済む。\proofend
