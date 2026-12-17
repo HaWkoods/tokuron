@@ -5,9 +5,17 @@
 \usepackage{lmodern}
 \def\pgfsysdriver{pgfsys-dvipdfmx.def}
 \usepackage{tikz}
-\renewcommand{\lecture}[1]{\par\Needspace{9\baselineskip}\section{#1}}
+\definecolor{foublue}{RGB}{11,75,97}
+\definecolor{foured}{RGB}{162,62,27}
+\newcommand{\guide}[1]{\par\Needspace{4\baselineskip}\medskip\noindent{\color{foublue}\textbf{#1}}\quad\ignorespaces}
+\newcommand{\gotolecture}[2]{\hyperlink{section.#1}{\textcolor{foublue}{#2}}}
+\newcommand{\jump}[2]{\hyperlink{statement.#1}{\textcolor{foublue}{#2}}}
+\def\theHstatement{\arabic{section}.\arabic{statement}}
+\clubpenalty=6000
+\widowpenalty=6000
+\renewcommand{\lecture}[1]{\par\Needspace{10\baselineskip}\section{\texorpdfstring{\textcolor{foublue}{#1}}{#1}}}
 \let\foustatement\statement
-\renewcommand{\statement}[2]{\par\Needspace{3\baselineskip}\foustatement{#1}{#2}}
+\renewcommand{\statement}[2]{\par\Needspace{4\baselineskip}\foustatement{#1}{#2}}
 \newcommand{\R}{\mathbb R}
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\C}{\mathbb C}
@@ -17,7 +25,7 @@
 \newcommand{\Fou}{\mathcal F}
 \newcommand{\invF}{\mathcal I}
 \newcommand{\ind}{\mathbf 1}
-\newcommand{\diff}{\,\mathrm d}
+\newcommand{\diff}{\,d}
 \newcommand{\norm}[1]{\lVert #1\rVert}
 \newcommand{\ip}[2]{\langle #1,#2\rangle}
 \newcommand{\wh}[1]{\widehat{#1}}
@@ -30,13 +38,13 @@
 \begin{center}
 {\large 特論\quad 三年次後期}\par\medskip
 {\LARGE\bfseries Fourier解析学}\par\medskip
-全15回\quad 第1稿・確認版（執筆中）
+全15回\quad 第2稿・増補確認版（執筆中）\quad 2026年12月18日
 \end{center}
 
 \noindent\textbf{長さ1の窓を通して何が見えるか。}\quad
 直線上の関数を長さ1の区間で切り取る。切り取る操作は一見局所的だが、
 周波数に移ると全域に影響が及ぶ。逆に周波数を有限の幅に絞ると、
-関数の値を一定間隔で知るだけで曲線全体が定まる。この二つの現象を、
+適切な間隔で標本を取れば、二乗可積分な信号の連続代表元が定まる。この二つの現象を、
 同じ関数 $\sin(\pi x)/(\pi x)$ が結び付ける。
 
 手掛かりは積分と内積である。第1--7回では絶対収束する積分を出発点に、
@@ -46,7 +54,7 @@
 
 \medskip
 \noindent\textbf{前提}\quad
-解析学 IのFourier級数、解析学 IIのLebesgue積分、関数解析学 Iの
+微積分学 IIのGauss積分、解析学 IのFourier級数、解析学 IIのLebesgue積分、関数解析学 Iの
 $L^p$ 空間とHilbert空間、複素解析学 IIの留数定理を用いる。
 関数解析学 IIは前提としない。各回の問には解を付した。
 本稿は全項目の検証と独立査読を終える前の確認用である。
@@ -57,6 +65,10 @@ $L^p$ 空間とHilbert空間、複素解析学 IIの留数定理を用いる。
 \makeatother
 \tableofcontents
 \endgroup
+\guide{一つの矩形を四度読む}
+\jump{1.4}{例題1.4} で矩形を変換し、なぜそのままでは逆向きに積分できないかを見る。
+\jump{7.6}{問7.6} では両端の値、\jump{9.4}{例題9.4} では二乗平均での復元、
+\jump{10.9}{例題10.9} では端の近くでの振動を調べる。いずれも同じ矩形が出発点である。
 \clearpage
 \input{01.tex}
 \input{02.tex}
