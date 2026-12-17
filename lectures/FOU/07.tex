@@ -19,7 +19,9 @@ $\norm f_1\int e^{-\pi t|\xi|^2}\diff\xi=t^{-d/2}\norm f_1<\infty$。
  e^{2\pi i(x-y)\cdot\xi}\diff\xi\right)\diff y
  =\int f(y)G_t(y-x)\diff y .
 \]
-$G_t$ は偶関数で、有界でもある。これで右辺の絶対収束と等式が従う。\proofend
+内側の積分は周波数 $y-x$ における $g_t(\xi)=e^{-\pi t|\xi|^2}$ の変換である。
+偶性より $G_t(y-x)=G_t(x-y)$ で、$z=x-y$ と置けば定義3.1の式になる。
+右辺の絶対積分は $t^{-d/2}\norm f_1$ 以下である。ここでは反転公式を使っていない。\proofend
 
 \statement{命題}{（連続点での復元）}
 $f\in L^1(\Rd)$ に対し $I_t f\to f$ は $t\downarrow0$ で $L^1$ 収束する。
@@ -34,7 +36,9 @@ $|y|<\delta$ なら $|f(x_0-y)-f(x_0)|<\varepsilon/2$ となる $\delta>0$ を�
   +\norm f_1\sup_{|y|\ge\delta}G_t(y)
   +|f(x_0)|\int_{|y|\ge\delta}G_t(y)\diff y .
 \]
-第2項は命題6.3の最大値の評価、第3項は近似単位の条件で消える。
+実際、外側の積分のうち $f(x_0-y)$ を含む項は、$G_t$ をその上限で抑えて
+$\int |f(x_0-y)|\diff y=\norm f_1$ を使った。従って第2項は命題6.3の最大値の評価で、
+第3項は近似単位の条件で消える。問4.10の核では第2項をこのように処理できなかった。
 従ってこの $\delta$ に対し、残る二項の和を $\varepsilon/2$ 未満にできる。
 遠方で $f$ が有界という仮定は使っていない。\proofend
 
@@ -53,12 +57,10 @@ $F(x)=f(x)$ である。特に $F$ はこの同値類のただ一つの連続代
  \int |1-e^{-\pi t|\xi|^2}|\,|\wh f(\xi)|\diff\xi\ \longrightarrow\ 0 .
 \]
 右辺では $|\wh f|$ を支配関数に取った。連続点の主張は命題7.2から従う。
-全空間は無限測度であるから、一様収束だけで $L^1$ 収束を結論できない。
-正整数 $n$ を任意に選び、$Q_n=[-n,n]^d$ に制限して
-\[
- \int_{Q_n}|F-f|\le(2n)^d\sup_x|F(x)-I_t f(x)|+\norm{I_t f-f}_1
-\]
-と評価すると両項が消える。$Q_n$ の可算和が全空間なので $F=f$ a.e. である。
+一般の代表元については $t_n=1/n$（$n$ は正整数）とし、$u_n=I_{t_n}f$ とおく。
+この同じ列は上の一様収束により各点で $F$ に、命題7.2により $L^1$ で $f$ に収束する。
+補題4.11で $p=1$ とすれば $F=f$ a.e. を得る。無限測度の空間で一様収束から
+$L^1$ 収束を推論する必要はない。
 二つの連続代表元がある点で異なればある開球全体で異なり、正の測度を持つため矛盾する。\proofend
 
 \statement{系}{（Fourier変換の一意性）}
@@ -67,6 +69,18 @@ $f,g\in L^1(\Rd)$ について $\wh f=\wh g$ が a.e. に成り立てば $f=g$ a
 仮定の $f,g$ に対し $h=f-g$ とおく。$\wh h=0$ a.e. なので $\wh h\in L^1$。
 定理7.3から $h=\invF(\wh h)=0$ a.e.。
 個々の $\wh f,\wh g$ の可積分性は不要である。\proofend
+
+\guide{どの仮定をどこで使ったか}
+$f\in L^1$ なら、任意の $t>0$ に対して命題7.1で次の二つの式がつながる。
+\[
+ \underbrace{(G_t*f)(x)}_{\text{空間側}}
+ \;=\;I_t f(x)\;=\;
+ \underbrace{\int e^{-\pi t|\xi|^2}\wh f(\xi)e^{2\pi i x\cdot\xi}\diff\xi}_{\text{周波数側}} .
+\]
+左辺の $L^1$ 極限には $\wh f$ の可積分性は要らない。右辺からGauss因子を
+優収束で取り除く段階で初めて $\wh f\in L^1$ が効く。
+従って系7.4はもっと直接に示せる。$\wh h=0$ a.e. なら全ての $t>0$ で
+$I_t h=0$ であり、命題7.2から $\norm h_1=\lim_{t\downarrow0}\norm{h-I_t h}_1=0$ である。
 
 \statement{例題}{（三角形から得られる積分）}
 実数 $x$ に対し $\int_{\R}\sinc^2(\xi)e^{2\pi i x\xi}\diff\xi$ を求めよ。
@@ -90,6 +104,7 @@ $f,\wh f\in L^1(\Rd)$ に対して $\wh{\wh f}(x)$ を $f$ で表せ。
 逆向きの積分を先に行うとどうなるか。
 \solutionhead
 定理7.3を $-x$ で読めば $\wh{\wh f}(x)=f(-x)$ a.e. である。
+選んだ代表元が $-x$ で連続なら、その $x$ でも等式が成り立つ。
 反転 $Rh(x)=h(-x)$ は命題2.1により $\Fou R=R\Fou$ を満たす。
 従って $\Fou\invF f=\Fou R\Fou f=R\Fou^2 f=f$ a.e. となる。\proofend
 
@@ -135,3 +150,20 @@ $R-|\xi|$ なので積分の順序を交換すれば主張を得る。
 \]
 であり、例題1.4から絶対可積分でない。切断を平均したことで、核の非負性と
 絶対可積分性の両方が得られた。平均前の収束をこの証明からは結論できない。\proofend
+
+\statement{問}{（跳躍点における左右の平均）}
+$f\in L^1(\R)$ のある代表元が $a\in\R$ で有限な左右極限
+$\ell_-=\lim_{h\downarrow0}f(a-h)$、$\ell_+=\lim_{h\downarrow0}f(a+h)$ を持つとする。
+$\lim_{t\downarrow0}I_t f(a)$ を求めよ。
+\solutionhead
+$G_t$ は偶関数なので正の半直線上の積分は $1/2$ である。従って
+\[
+ I_t f(a)-\frac{\ell_-+\ell_+}{2}
+ =\int_0^\infty G_t(y)\{f(a-y)-\ell_-+f(a+y)-\ell_+\}\diff y .
+\]
+任意の $\varepsilon>0$ に対し、$0<y<\delta$ で二つの差の絶対値がそれぞれ
+$\varepsilon$ 未満となる $\delta>0$ を選ぶ。この部分の寄与は絶対値で高々 $\varepsilon$。
+残りは
+$\norm f_1\sup_{y\ge\delta}G_t(y)+(|\ell_-|+|\ell_+|)\int_\delta^\infty G_t(y)\diff y$
+以下で、命題6.3により $0$ に収束する。従って答えは $(\ell_-+\ell_+)/2$ となる。
+問7.6は $\ell_-=1,\ell_+=0$ の場合である。\proofend

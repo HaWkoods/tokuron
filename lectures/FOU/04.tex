@@ -172,3 +172,18 @@ $|y|\ge\delta$ の積分は高々 $\sqrt t$ である。ところがこの範囲
 \]
 $f$ は可積分で原点の近傍で恒等的に $0$ だが、離れた所の特異点が残る。
 第7回ではGauss核が原点から離れた領域で一様に小さくなることを使う。\proofend
+
+\statement{補題}{（点ごとの極限とノルム極限の一致）}
+$1\le p<\infty$ とし、$u_n:\Rd\to\C$（$n=1,2,\ldots$）を $L^p$ に属する可測関数とする。
+可測関数 $u:\Rd\to\C$ と $v\in L^p(\Rd)$ が
+$u_n\to u$ a.e.、$\norm{u_n-v}_p\to0$ を満たせば、$u=v$ a.e. である。
+\proofhead
+$v$ の可測な代表元を一つ固定する。$|u_n-v|^p$ は非負で、a.e. に $|u-v|^p$ に収束する。
+解析学 II 定理7.10（Fatouの補題）により
+\[
+ 0\le\int |u-v|^p\le\liminf_{n\to\infty}\int|u_n-v|^p
+ =\liminf_{n\to\infty}\norm{u_n-v}_p^p=0 .
+\]
+従って $u=v$ a.e. であり、特に $u\in L^p$ も従う。最初から $u$ の可積分性や
+$u_n$ の共通の優関数を調べる必要はない。\proofend
+第7回では正則化した反転積分に $p=1$ で、第9回では急減少関数の変換に $p=2$ で用いる。
