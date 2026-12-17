@@ -16,7 +16,7 @@
 
 | 科目・PDF | ID | 頁 | TeX | 知識台帳 | 校正 |
 | --- | --- | ---: | --- | --- | --- |
-| [Fourier解析学](docs/pdf-clarity/FOU.pdf) | FOU | 32 | [原稿](https://github.com/HaWkoods/tokuron/tree/5e95b3f3724672e650dffb3fd7ca79882879d448/lectures/FOU) | [台帳](registry/knowledge/FOU.json) | [指摘・訂正コメント](https://hawkoods.github.io/tokuron/review.html?course=FOU) |
+| [Fourier解析学](docs/pdf-clarity/FOU.pdf) | FOU | 32 | [原稿](https://github.com/HaWkoods/tokuron/tree/5e95b3f3724672e650dffb3fd7ca79882879d448/lectures/FOU) | [台帳](https://github.com/HaWkoods/tokuron/blob/95cfb9d4fc6942a1638bb50919c6730e0a94f2b9/registry/knowledge/FOU.json) | [指摘・訂正コメント](https://hawkoods.github.io/tokuron/review.html?course=FOU) |
 
 ## 2026年12月17日　数理論理学　第3稿・改訂確認版
 
