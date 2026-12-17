@@ -18,14 +18,16 @@ $\norm{h_n-f_n}_1<(2n)^{-p}$ となるように選べる。
 
 値の大きさも制御するため、複素平面の半径 $n$ の閉円板内では $P_n(z)=z$、
 外では $P_n(z)=nz/|z|$ とする。$|w|\le n$ なら $|P_n(z)-w|\le |z-w|$ である。
-実際、$z=ru$、$r>n$、$|u|=1$ のとき二乗の差は
+実際、$z=ru$、$r>n$、$|u|=1$ のとき $|z-w|^2-|P_n(z)-w|^2$ は
 $(r-n)(r+n-2\operatorname{Re}(\overline u w))\ge0$。
 よって $g_n=P_n\circ h_n\in C_c$ とおくと
 \[
  \norm{g_n-f_n}_1\le\norm{h_n-f_n}_1,\qquad
  \norm{g_n-f_n}_p^p\le(2n)^{p-1}\norm{g_n-f_n}_1<(2n)^{-1}.
 \]
-三角不等式で主張が従う。\proofend
+ここで $P_n(0)=0$ なので台は広がらず、$|g_n-f_n|\le 2n$ だから二つ目の評価が従う。
+$\norm{g_n-f}_p\le\norm{g_n-f_n}_p+\norm{f_n-f}_p$ の両項が消え、$f\in L^1$ のときは
+添字 $p$ を $1$ とした両項も消える。\proofend
 
 \statement{命題}{（平行移動の連続性）}
 $1\le p<\infty$、$f\in L^p(\Rd)$ に対して $\norm{\tau_y f-f}_p\to0$（$y\to0$）。
@@ -52,8 +54,16 @@ $\norm{K_t*f-f}_p\to0$（$t\downarrow0$）。$f:\Rd\to\C$ が有界一様連続�
 $K_t*f\to f$ は全空間で一様である。
 \proofhead
 族と定義4.3の $C\ge1$ を固定する。前半の $f,p$ を任意に取る。
-積分が $1$ なので、ほとんどすべての $x$ で差は
-$\int K_t(y)(f(x-y)-f(x))\diff y$。定理3.2と同じ重み付きの評価とTonelliの定理により
+各 $t>0$ を固定する。$\int K_t=1$ なので、ほとんどすべての $x$ で
+\[
+ \begin{aligned}
+ |(K_t*f)(x)-f(x)|^p
+ &=\left|\int K_t(y)\{f(x-y)-f(x)\}\diff y\right|^p\\
+ &\le \norm{K_t}_1^{p-1}\int |K_t(y)|\,|f(x-y)-f(x)|^p\diff y .
+ \end{aligned}
+\]
+$p=1$ では三角不等式、$p>1$ では定理3.2と同じ重み付きのHölderの不等式を使った。
+$x$ で積分し、Tonelliの定理で順序を変えると
 \[
  \norm{K_t*f-f}_p^p\le C^{p-1}
  \int |K_t(y)|\,\norm{\tau_y f-f}_p^p\diff y .
@@ -65,7 +75,8 @@ $\norm{\tau_y f-f}_p<\varepsilon/(2C)$ となる $\delta>0$ を選ぶ。右辺�
  C^{p-1}(2\norm f_p)^p\int_{|y|\ge\delta}|K_t(y)|\diff y
 \]
 以下である。第2項はこの $\delta$ に対し $t$ を十分小さく取れば
-$(\varepsilon/2)^p$ 未満となる。後半では与えられた有界一様連続な $f$ に対し
+$(\varepsilon/2)^p$ 未満となる。従って左辺は $2(\varepsilon/2)^p\le\varepsilon^p$ より小さい。
+後半では与えられた有界一様連続な $f$ に対し
 $|y|<\delta$ で $\sup_x|f(x-y)-f(x)|<\varepsilon/(2C)$ とできる。
 外側の寄与は $2\sup_x|f(x)|\int_{|y|\ge\delta}|K_t(y)|\diff y$ 以下だから結論を得る。\proofend
 
@@ -87,7 +98,13 @@ $t>0$ を固定する。区間 $[-t,t]$ のうち $y\le x$ の部分の割合を
  \begin{cases}0&x\le-t,\\ (x+t)/(2t)&-t<x<t,\\1&x\ge t.\end{cases}
 \]
 原点の両側で誤差は $1/2$ にいくらでも近づき、そのような点は正の測度を持つ。
-従って本質的上限も常に $1/2$ である。\proofend
+従って本質的上限も常に $1/2$ である。一方、任意の $1\le p<\infty$ に対し
+\[
+ \norm{K_t*f-f}_p^p=2\int_0^t\left(\frac{t-x}{2t}\right)^p\diff x
+ =\frac{2^{1-p}t}{p+1}\longrightarrow0.
+\]
+$f$ 自身は $L^p(\R)$ に入らないため、この式は定理4.4の直接の適用ではない。
+誤差の高さが変わらなくても、誤差の生じる区間の長さが $2t$ に縮んでいる。\proofend
 
 \statement{問}{（符号のある核）}
 前問の $K_t$ に対して $J_t=2K_t-K_{2t}$ は近似単位か。その $L^1$ ノルムも求めよ。
@@ -136,3 +153,22 @@ $[0,t]$ では $t/2$ となる。一方 $y^2$ の平均はどちらも $t^2/3$ �
 例えば $f(x)=x^2$ なら $A_t f(x)=x^2+t^2/3$、
 $B_t f(x)=x^2-tx+t^2/3$ であり、両方の評価で等号が成立する。
 ここでは有限区間の積分を直接扱ったため、$f$ 自身に大域的な有界性を要求していない。\proofend
+
+\statement{問}{（連続点でも復元できない近似単位）}
+$\R$ 上で $f(x)=(x-1)^{-1/2}$（$1<x<2$）、それ以外は $f(x)=0$ とする。
+問4.6の核 $K_t$ を用いて、$0<t<1$ で
+\[
+ J_t(y)=(1-\sqrt t)K_t(y)+t^{-1/2}\ind_{(-1-t,-1)}(y)
+\]
+とし、$t\ge1$ では $J_t=K_t$ とする。$(J_t)_{t>0}$ は近似単位だが、
+$(J_t*f)(0)$ は $f(0)$ に収束しないことを示せ。
+\solutionhead
+全体の質量は $0<t<1$ で $(1-\sqrt t)+\sqrt t=1$、$t\ge1$ でも $1$ である。
+非負だからノルムも $1$。任意の $\delta>0$ を固定すると $0<t<\min(1,\delta)$ で
+$|y|\ge\delta$ の積分は高々 $\sqrt t$ である。ところがこの範囲の $t$ について
+\[
+ (J_t*f)(0)=t^{-1/2}\int_{-1-t}^{-1}(-y-1)^{-1/2}\diff y
+ =t^{-1/2}\int_0^t u^{-1/2}\diff u=2 .
+\]
+$f$ は可積分で原点の近傍で恒等的に $0$ だが、離れた所の特異点が残る。
+第7回ではGauss核が原点から離れた領域で一様に小さくなることを使う。\proofend

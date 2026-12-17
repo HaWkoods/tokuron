@@ -24,6 +24,7 @@ $|e^{iu}-1|\le|u|$。従って被積分関数は絶対値が $2\pi|x_jf(x)|$ 以
 $\Nzero=\{0,1,2,\ldots\}$ とする。多重指数 $\alpha\in\Nzero^d$ について
 $|\alpha|=\sum_j\alpha_j$、$x^\alpha=\prod_j x_j^{\alpha_j}$、
 $\partial^\alpha=\partial_1^{\alpha_1}\cdots\partial_d^{\alpha_d}$ と書く。
+指数が $0$ の因子は $1$、零階の微分は恒等作用とする。
 無限回連続微分可能な関数 $f:\Rd\to\C$ で、任意の $N\in\Nzero$ と
 $\alpha\in\Nzero^d$ に対して
 \[
@@ -51,12 +52,21 @@ $\wh{\partial_j f}(\xi)=2\pi i\xi_j\wh f(\xi)$ であり、$\wh f\in\Sc(\Rd)$ �
 \proofhead
 与えられた $f,j$ と任意の $\xi$ について、第 $j$ 座標以外を固定し、
 その座標 $s$ のみで区間 $[-R,R]$（$R>0$）上の部分積分を行う。
-境界項は $f$ の端点での値と絶対値 $1$ の因子との積の差であり、
+固定したほかの座標をまとめて $x'$ と書き、$v(s)=f(x',s)$（$s$ は第 $j$ 成分）
+と置く。$d=1$ では $v=f$ である。$s$ に依存しない位相因子を除いた式は
+\[
+ \int_{-R}^R v'(s)e^{-2\pi i s\xi_j}\diff s
+ =\bigl[v(s)e^{-2\pi i s\xi_j}\bigr]_{-R}^R
+ +2\pi i\xi_j\int_{-R}^R v(s)e^{-2\pi i s\xi_j}\diff s .
+\]
+右端・左端で $|v(\pm R)|\le C(1+R)^{-2}$ となる定数 $C$ が定義5.2から取れるため、境界項は
 $R\to\infty$ で消える。残る積分では指数関数を微分して符号を反転するため
-$2\pi i\xi_j$ が現れる。各切り口の積分は $(1+|s|)^{-2}$ の定数倍で抑えられる。
+$2\pi i\xi_j$ が現れる。各切り口の被積分関数の絶対値は $(1+|s|)^{-2}$ の定数倍で抑えられる。
 補題5.3で全変数でも絶対可積分なので、Fubiniの定理により公式を得る。
 
-任意に $\alpha,\beta\in\Nzero^d$ を取る。命題5.1を繰り返し、次いで今の公式を使うと
+任意に $\alpha,\beta\in\Nzero^d$ を取る。補題5.3があるので、命題5.1を繰り返すと
+$\partial^\alpha\wh f=(-2\pi i)^{|\alpha|}\wh{x^\alpha f}$ となる。今の公式を
+$x^\alpha f$ に適用してから各座標について反復すると
 \[
  (2\pi i)^{|\beta|}\xi^\beta\partial^\alpha\wh f(\xi)
  =(-2\pi i)^{|\alpha|}\wh{\partial^\beta(x^\alpha f)}(\xi).
@@ -85,7 +95,7 @@ $(\wh f)^{(2m+1)}(0)=(-2\pi i)^{2m+1}\int x^{2m+1}f(x)\diff x$。
 任意の正整数 $N$ について $\sup_{\xi\in\Rd}|\xi|^N|\wh f(\xi)|<\infty$ を示せ。
 \solutionhead
 与えられた球の閉包の外ではすべての導関数も $0$ であり、閉包上では各導関数と
-各重みが有界である。従って $f\in\Sc$。定理5.4と定義5.2を使えばよい。\proofend
+各重みが有界である。従って $f\in\Sc$。定理5.4により $\wh f\in\Sc$ で、定義5.2の $\alpha=0$ の評価が使える。\proofend
 
 \statement{例題}{（微分公式を適用できない点）}
 $a>0$ とし、例題2.7の $g(x)=e^{-a|x|}$（$x\in\R$）を考える。
@@ -122,4 +132,5 @@ $\sum_j|\xi_j|^2<|\xi|^2$ となる。この座標だけで $m$ 回部分積分�
  \le C\left(\frac{\sqrt d}{2\pi}\right)^m|\xi|^{-m}.
 \]
 補題5.3と同じ殻に分けると外側の積分は $\sum_{n\ge0}2^{n(d-m)}$ の定数倍以下。
-原点付近では命題1.3の有界性を使えばよい。\proofend
+単位球内では $|\wh f|\le\norm f_1$ と球の体積が有限であることを使う。
+$m>d$ はここで用いた上界が可積分になるための十分条件である。\proofend

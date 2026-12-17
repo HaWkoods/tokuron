@@ -17,7 +17,9 @@ $g'(x)=-2\pi xg(x)$ だから、任意の $\xi\in\R$ について命題5.1と定
  F'(\xi)=-2\pi i\,\wh{xg}(\xi)=i\,\wh{g'}(\xi)
           =-2\pi\xi F(\xi).
 \]
-従って $(e^{\pi\xi^2}F(\xi))'=0$。微分積分学 II 定理15.3の積分に $u=\sqrt\pi x$
+ここで $i(2\pi i\xi)=-2\pi\xi$ と符号に注意する。
+積の微分から $(e^{\pi\xi^2}F(\xi))'=0$ となるので、$F$ の零点の有無を仮定せずに
+$F(\xi)=F(0)e^{-\pi\xi^2}$ が得られる。微分積分学 II 定理15.3の積分に $u=\sqrt\pi x$
 を用いると $F(0)=\pi^{-1/2}\int_\R e^{-u^2}\diff u=1$。
 これで $F(\xi)=e^{-\pi\xi^2}$ が分かる。
 一般の $d$ では問1.6で座標ごとの積を取り、最後に命題2.1で
@@ -42,15 +44,15 @@ $\wh{G_t}(\xi)=e^{-\pi t|\xi|^2}$（$\xi\in\Rd$）。
 \draw[->](-2.25,0)--(2.25,0)node[right]{$x$};
 \draw[->](0,0)--(0,2.37)node[above]{$G_t$};
 \foreach \a in {-1,1} {\draw(\a,.045)--(\a,-.045)node[below]{$\a$};}
-\draw[thick,domain=-2:2,samples=101]plot(\x,{exp(-pi*\x*\x)});
-\draw[very thick,dashed,domain=-2:2,samples=101]plot(\x,{2*exp(-4*pi*\x*\x)});
+\draw[foublue,thick,domain=-2:2,samples=101]plot(\x,{exp(-pi*\x*\x)});
+\draw[foured,very thick,dashed,domain=-2:2,samples=101]plot(\x,{2*exp(-4*pi*\x*\x)});
 \node[left] at (0,2){$2$};\draw[thin] (0,1)--(.6,1) node[right]{$1$};
 \begin{scope}[shift={(6.1,0)}]
 \draw[->](-2.25,0)--(2.25,0)node[right]{$\xi$};
 \draw[->](0,0)--(0,2.37)node[above]{$\wh{G_t}$};
 \foreach \a in {-1,1} {\draw(\a,.045)--(\a,-.045)node[below]{$\a$};}
-\draw[thick,domain=-2:2,samples=101]plot(\x,{exp(-pi*\x*\x)});
-\draw[very thick,dashed,domain=-2:2,samples=101]plot(\x,{exp(-pi*\x*\x/4)});
+\draw[foublue,thick,domain=-2:2,samples=101]plot(\x,{exp(-pi*\x*\x)});
+\draw[foured,very thick,dashed,domain=-2:2,samples=101]plot(\x,{exp(-pi*\x*\x/4)});
 \node[above left] at (0,1){$1$};
 \end{scope}
 \end{tikzpicture}\par
@@ -80,13 +82,20 @@ $t>0$ に対し $\int_{\Rd}|x|^2G_t(x)\diff x$ を求めよ。
 \solutionhead
 任意の $j\in\{1,\ldots,d\}$ について、命題5.1を二度用いると
 $-4\pi^2\int x_j^2G_t(x)\diff x=\partial_j^2\wh{G_t}(0)=-2\pi t$。
-和を取ると $dt/(2\pi)$ を得る。従って距離の二乗平均平方根は $\sqrt t$ に比例する。\proofend
+実際、$\partial_j\wh{G_t}(\xi)=-2\pi t\xi_j e^{-\pi t|\xi|^2}$ をもう一度微分すると、
+原点では $\xi_j$ を微分した項だけが残る。従って
+\[
+ \int x_j^2 G_t(x)\diff x=\frac{t}{2\pi},\qquad
+ \int |x|^2 G_t(x)\diff x=\sum_{j=1}^d\frac{t}{2\pi}=\frac{d\,t}{2\pi}.
+\]
+従って距離の二乗平均平方根は $\sqrt t$ に比例する。\proofend
 
 \statement{問}{（特定の波の減衰）}
 $b\in\Rd$ を固定し $f(x)=e^{2\pi i b\cdot x}$ とする。$t>0$ に対し $G_t*f$ を求めよ。
 \solutionhead
 $f$ は有界なので積分は全点で収束する。任意の $x$ で $f(x-y)=f(x)e^{-2\pi i b\cdot y}$
-だから $(G_t*f)(x)=e^{-\pi t|b|^2}f(x)$。$f$ 自身の変換は必要ない。\proofend
+だから $(G_t*f)(x)=e^{-\pi t|b|^2}f(x)$。$|f|=1$ なので $f\notin L^1(\Rd)$ であり、定理3.5を直接適用することはできない。
+ここでは $G_t$ の変換の $b$ での値しか使っていない。\proofend
 
 \statement{問}{（尺度の決め方）}
 $B>0$、$0<q<1$ とする。$\wh{G_t}(\xi)\ge q$ がすべての $|\xi|\le B$ で
@@ -100,7 +109,7 @@ $\R^2$ 上で $f(x_1,x_2)=\exp(-\pi((x_1+x_2)^2+4x_2^2))$ とする。
 変換を求め、変数間の混合が周波数側でどう現れるか調べよ。
 \solutionhead
 $u=x_1+x_2,\ v=2x_2$ とおけば
-$x_1=u-v/2,\ x_2=v/2$ である。従って絶対Jacobianは $1/2$、
+$x_1=u-v/2,\ x_2=v/2$ である。従って逆写像 $(u,v)\mapsto(x_1,x_2)$ のJacobianの絶対値は $1/2$、
 $\xi=(\xi_1,\xi_2)$ に対して $x\cdot\xi=u\xi_1+v(\xi_2-\xi_1)/2$ となる。
 定理6.1と変数変換から
 \[
@@ -125,4 +134,9 @@ $f$ と $x$ を固定する。$G_t$ の幅が $\sqrt t$ なので $y=\sqrt t\,u$
 \]
 内側は固定した $u$ で $f''(x)/2$ に収束し、絶対値は $\norm{f''}_\infty/2$ 以下である。
 例題6.5で $\int u^2 G_1(u)\diff u=1/(2\pi)$ だったから、優収束で主張を得る。
-特にパラメータを $4\pi t$ と取れば差商の極限の係数は $1$ になる。\proofend
+実際、$s=4\pi t$ とおくと
+\[
+ \frac{(G_{4\pi t}*f)(x)-f(x)}{t}
+ =4\pi\frac{(G_s*f)(x)-f(x)}{s}\longrightarrow f''(x).
+\]
+これが第13回の熱核で尺度を $4\pi t$ と選ぶ理由である。\proofend
