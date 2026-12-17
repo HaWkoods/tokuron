@@ -1,6 +1,6 @@
 # FA2 関数解析学Ⅱ　制作記録
 
-2026年12月18日、三年次後期、全15回、初稿準備中。起点 71dbdf8afcb9fe4ac5901c5db4cc4d1fcab0f851。公開手続は別途行う。
+2026年12月18日、三年次後期、全15回、初稿確認版（執筆中）。起点 71dbdf8afcb9fe4ac5901c5db4cc4d1fcab0f851。公開手続は別途行う。
 
 ## 方針
 
@@ -26,7 +26,11 @@
 
 ## 資料と先行形式化
 
-- 書式は提供資料 Analysis1.pdf の例題と解の密度を参照。数学について提供資料 H. Brezis, Functional Analysis, Sobolev Spaces and Partial Differential Equations, Springer 2011 の第2章（31–37、46–47頁）、第3章（57–76頁）、第6章（157–168頁）、第11章11.4節を調査。Conway の候補は取得できず根拠に含めない。原本・非公開リンクは格納しない。
+- 書式は提供資料 Analysis1.pdf の例題と解の密度を参照。数学について提供資料 H. Brezis, Functional Analysis, Sobolev Spaces and Partial Differential Equations, Springer 2011 の第2章（31–37、46–47頁）、第3章（57–76頁）、第6章（157–169頁）、第11章11.4節を調査。Conway の候補は取得できず根拠に含めない。原本・非公開リンクは格納しない。
 - Lean 4.36.0、Mathlib v4.36.0、fc4f59e577feb1a4956671bc04ac18aaaf8cd842。Analysis 以下の Normed/Operator/BanachSteinhaus と Banach、LocallyConvex/WeakDual と Separation、Normed/Module/WeakDual、Normed/Operator/Compact、Normed/Algebra/Spectrum、InnerProductSpace/Spectrum 等を調査。先行コードは verification/drafts/FA2-development.lean。開発診断であり全項目の提出版には当たらない。
 - 第1–4回はBrezisの実数の場合を拡張。樽型空間を経由せず、Mathlibの近似原像と同じ半減法を切り出し、閉像の逆向きに再利用する。第5–9回は有限個の座標への帰着を共通に使う。第9回は双対の可分性を前提にせず、弱コンパクトな可分部分で可算個の汎関数を選ぶ。第10回のSchauderはAscoliの代わりに有限網を用いる。第11–14回は作用素による議論に限り、スペクトル半径公式を前提とするライブラリの経路を避けて極値から固有ベクトルを作る。第15回は得られた基底の完全性を用い、三角級数の完全性を先取りしない。
 - ローカルの PATH に platex、lean、lake がないため Actions で診断・組版する。各項目の対応、照合範囲、残課題は初稿後に台帳と点検記録に残す。
+
+## 初稿確認版の到達点
+
+2026年12月18日。全15回・A4 33頁、119項目（例題20、問30、全問に解あり）。初回の26頁から正則化、弱収束列の算術平均、反射的な関数空間、積分核、近似固有ベクトル、特異値分解など19項目を追加した。主原稿 lectures/FA2/main.tex と各回、台帳 registry/knowledge/FA2.json、[点検結果](../verification/drafts/FA2-review.md)を参照。主要な形式的主張と補題26件を診断した。独立査読と全項目の形式検証は未完了。サイトには未掲載。
