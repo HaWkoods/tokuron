@@ -8,7 +8,7 @@
 \definecolor{foublue}{RGB}{11,75,97}
 \definecolor{foured}{RGB}{162,62,27}
 \newcommand{\guide}[1]{\par\Needspace{4\baselineskip}\medskip\noindent{\color{foublue}\textbf{#1}}\quad\ignorespaces}
-\newcommand{\gotolecture}[2]{\hyperlink{section.#1}{\textcolor{foublue}{#2}}}
+\newcommand{\fouback}[1]{\hyperlink{fou-summary}{\textcolor{foublue}{#1}}}
 \newcommand{\jump}[2]{\hyperlink{statement.#1}{\textcolor{foublue}{#2}}}
 \def\theHstatement{\arabic{section}.\arabic{statement}}
 \clubpenalty=6000
@@ -69,6 +69,7 @@ $L^p$ 空間とHilbert空間、複素解析学 IIの留数定理を用いる。
 \jump{1.4}{例題1.4} で矩形を変換し、なぜそのままでは逆向きに積分できないかを見る。
 \jump{7.6}{問7.6} では両端の値、\jump{9.4}{例題9.4} では二乗平均での復元、
 \jump{10.9}{例題10.9} では端の近くでの振動を調べる。最後の例では矩形を右に半単位だけ移す。
+\par\medskip\noindent\fouback{巻末　反転公式の使い分け}\quad 仮定と収束の意味から、対応する定理と例に戻れる。
 \clearpage
 \input{01.tex}
 \input{02.tex}
@@ -85,6 +86,57 @@ $L^p$ 空間とHilbert空間、複素解析学 IIの留数定理を用いる。
 \input{13.tex}
 \input{14.tex}
 \input{15.tex}
+
+\par\Needspace{26\baselineskip}
+\hypertarget{fou-summary}{}
+\section*{\textcolor{foublue}{反転公式の使い分け}}
+\noindent
+積分で定めた変換を $\wh f$、二乗平均で延長した変換を $\Fou_2 f$ と書く。
+以下で $x$ は復元したい点を表す。右欄の番号から本文に戻れる。
+\par\medskip
+\begingroup
+\small
+\setlength{\tabcolsep}{2.3mm}
+\renewcommand{\arraystretch}{1.28}
+\noindent
+\begin{tabular}{@{}p{48mm}p{74mm}p{27mm}@{}}
+\hline
+\textbf{仮定} & \textbf{計算と結論} & \textbf{参照先}\\
+\hline
+$f\in L^1(\Rd)$ &
+Gauss因子を掛けた $I_t f$ は $t\downarrow0$ で $f$ に $L^1$ 収束する。 &
+\jump{7.2}{命題7.2}\\[2pt]
+上に加え、選んだ代表元が $x$ で連続 &
+$I_t f(x)\to f(x)$。$\wh f$ の絶対可積分性は不要。 &
+\jump{7.2}{命題7.2}\\[2pt]
+$f\in L^1(\R)$ で、$x$ において有限な左右極限を持つ &
+$I_t f(x)$ の極限は左右極限の平均である。一点の値を変えても同じ。 &
+\jump{7.10}{問7.10}\\[2pt]
+$f,\wh f\in L^1(\Rd)$ &
+$\invF\wh f$ は連続代表元を与える。$f$ とは a.e. に、また各連続点で一致する。 &
+\jump{7.3}{定理7.3}\\[2pt]
+$f\in L^2(\Rd)$ &
+$\invF_2\Fou_2 f=f$ は同値類の等式である。切断積分が指定した一点で発散することもある。 &
+\jump{9.1}{定理9.1}\par\jump{9.5}{問9.5}\\[2pt]
+$f\in L^2(\Rd)$ で、$\Fou_2 f$ は有限測度の集合 $E$ の外で a.e. に消える &
+$\Fou_2 f$ は可積分なので、$E$ 上の逆向きの積分で連続代表元の値が全点で定まる。 &
+\jump{10.4}{命題10.4}\\[2pt]
+\hline
+\end{tabular}
+\endgroup
+
+\guide{絶対収束しない積分をどう扱うか}
+実直線で $f\in L^1$ とし、周波数を $[-R,R]$ で切った逆向きの積分を $D_Rf$ と書く。
+$D_R f$ の収束を先に仮定する必要はない。$0\le s\le R$ で $D_s f$ を平均すると、
+\jump{7.9}{問7.9} により三角形の重みを付けた積分になり、
+\jump{7.8}{定理7.8} によって各連続点で元の値に戻る。
+一方、平均しない切断で何が起こるかは \jump{10.9}{例題10.9} の図で比較できる。
+
+\guide{証明を追う順序}
+\jump{6.1}{定理6.1} のGauss関数の変換から \jump{7.1}{命題7.1} の正則化を経て反転に進む。
+次に急減少関数上での反転から \jump{8.4}{定理8.4} の内積保存を導き、
+稠密性により二乗平均での変換を得る。ここまで進んで初めて
+\jump{9.10}{命題9.10} の微分回数の改善に戻れる。
 
 \par\Needspace{10\baselineskip}
 \section*{参考文献}
