@@ -1,0 +1,88 @@
+\lecture{スペクトルとレゾルベント}
+\pre{関数解析学 I（Neumann級数、随伴）、複素解析学 I（Liouvilleの定理）}
+
+有限次元では正方行列の単射性と全射性は同値である。無限次元では、核が零でも像が全体に
+届かないことがある。$T$ からどのようなスカラー倍の恒等写像を引くとこの問題が起こるかを調べる。
+以下、$X\ne\{0\}$ をBanach空間、$T\in\B(X,X)$ とする。
+
+\statement{定義}{（スペクトルと固有値）}
+$z\in\K$ について $zI-T$ が有界な逆を持つとき、$z$ を\textbf{レゾルベント集合}
+$\rho(T)$ に入れ、$R_T(z)=(zI-T)^{-1}$ をレゾルベントと呼ぶ。
+$\sigma(T)=\K\setminus\rho(T)$ を\textbf{スペクトル}という。
+$E_z(T)=\ker(zI-T)$ が零空間でないとき $z$ を固有値、$E_z(T)$ を固有空間という。
+固有値は必ずスペクトルに属する。\jump{2.4}{系2.4} より $z\in\rho(T)$ の判定には
+$zI-T$ の全単射性を確かめればよい。
+
+\statement{定理}{（レゾルベントの展開）}
+$\rho(T)$ は開である。$w\in\rho(T)$ とし、$h\in\K$ が $|h|\norm{R_T(w)}<1$ を満たすとき
+\[
+ R_T(w+h)=\sum_{k=0}^\infty(-h)^k R_T(w)^{k+1}.
+\]
+また $z,w\in\rho(T)$ に対し $R_T(z)-R_T(w)=(w-z)R_T(z)R_T(w)$。
+\proofhead
+上の $w,h$ を固定する。$(w+h)I-T=(wI-T)(I+hR_T(w))$ の第二因子に
+関数解析学 I 定理15.3を適用する。逆の級数は作用素ノルムで収束し、
+右から $R_T(w)$ を掛ければ表示を得る。さらに任意の $z,w\in\rho(T)$ について
+\[
+ R_T(z)\{(wI-T)-(zI-T)\}R_T(w)
+ =R_T(z)-R_T(w)
+\]
+である。中括弧を $(w-z)I$ と読めば恒等式を得る。\proofend
+
+\statement{定理}{（スペクトルのコンパクト性と非空性）}
+$\sigma(T)$ は $|z|\le\norm T$ に含まれるコンパクト集合である。
+$\K=\C$ のとき $\sigma(T)\ne\varnothing$ である。
+\proofhead
+任意の $|z|>\norm T$ に対して $zI-T=z(I-T/z)$ と関数解析学 I 定理15.3より
+\[
+ R_T(z)=\sum_{k=0}^\infty z^{-k-1}T^k,\qquad
+ \norm{R_T(z)}\le\frac{1}{|z|-\norm T}.
+\]
+従ってスペクトルは有界で、\jump{11.2}{定理11.2} から閉なのでコンパクトである。
+
+複素の場合にスペクトルが空と仮定する。任意の $x\in X$、$f\in X^*$ を固定する。
+$F(z)=f(R_T(z)x)$ は各点の近くで \jump{11.2}{定理11.2} の級数に
+連続線形写像 $A\mapsto f(Ax)$ を施した冪級数に等しく、整関数である。
+上の評価により $|z|\to\infty$ で $F(z)\to0$。閉円板上でも連続なので有界である。
+複素解析学 I 定理11.1により $F$ は定数、従って零である。
+関数解析学 I 定理13.2により任意の $x$ に対し $R_T(0)x=0$ となる。
+零作用素が $-T$ の逆になることは $X\ne\{0\}$ に反する。\proofend
+
+\statement{例題}{（対角作用素のスペクトル）}
+\jump{10.4}{例題10.4} の $D_a$ について、$\sigma(D_a)=\overline{\{a_n:n\ge1\}}$ を示し、
+レゾルベントのノルムを求めよ。
+\solutionhead
+任意の $z\in\K$ に対し $d=\inf_n|z-a_n|$ とおく。$d>0$ なら
+$b_n=(z-a_n)^{-1}$ は有界で、各成分で掛けると $R_{D_a}(z)=D_b$。
+二乗和による上界と $e_n$ への作用から $\norm{R_{D_a}(z)}=1/d$。
+$d=0$ なら、各 $k\ge1$ で $|z-a_{n_k}|<1/k$ と選べる。もし逆があれば
+$1\le\norm{R_{D_a}(z)}\norm{(zI-D_a)e_{n_k}}<\norm{R_{D_a}(z)}/k$ で矛盾する。
+従って $D$ のスペクトルは $\{0\}\cup\{1/n:n\ge1\}$ で、$0$ だけが固有値でない。\proofend
+
+\begin{center}
+\begin{tikzpicture}[x=10cm,y=1cm,>=stealth]
+\draw[->] (-.06,0)--(1.12,0) node[right] {$\R$};
+\foreach \k in {1,...,25}{\fill[fa] ({1/\k},0) circle (1.8pt);}
+\fill[rust] (0,0) circle (2.35pt);
+\node[below,rust] at (0,-.03) {$0$};
+\foreach \k in {2,3,4,5}{\node[above] at ({1/\k},.04) {$\frac1{\k}$};}
+\node[above] at (1,.04) {$1$};
+\draw[->,rust] (.27,-.55) node[right]{\small 固有値の集積点} to[bend left=12] (.008,-.055);
+\end{tikzpicture}
+\end{center}
+
+\statement{問}{（実数体の注意）}
+$\R^2$ で $T(x,y)=(-y,x)$ とする。実スペクトルを求め、複素数体に移した場合と比べよ。
+\solutionhead
+任意の $z$ で $\det(zI-T)=z^2+1$。実数では零点がないので実スペクトルは空である。
+同じ行列を $\C^2$ に作用させるとスペクトルは $\{i,-i\}$ であり両方とも固有値である。\proofend
+
+\statement{問}{（片側シフト）}
+複素 $\ell^2$ で $S(x_1,x_2,\ldots)=(0,x_1,x_2,\ldots)$ とする。
+$S$ に固有値がなく、$\sigma(S)=\{z:|z|\le1\}$ であることを示せ。
+\solutionhead
+$S$ は等長なので $0$ は固有値でない。$z\ne0$ に対して $Sx=zx$ なら
+$x_1=0$、順次 $x_{n+1}=x_n/z=0$ となる。一方、任意の $|z|<1$ に対し
+$v=(1,\overline z,\overline z^2,\ldots)\in\ell^2$ は左シフト $S^*$ について
+$S^*v=\overline z v$ を満たす。関数解析学 I 系14.4から $\ran(zI-S)\perp v$。
+従って開単位円板はスペクトルに含まれる。\jump{11.3}{定理11.3} と $\norm S=1$ から結論を得る。\proofend

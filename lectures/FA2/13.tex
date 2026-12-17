@@ -1,0 +1,91 @@
+\lecture{コンパクト作用素のスペクトルと極値}
+\pre{関数解析学 I（Rieszの補題、自己随伴作用素のノルム、内積）}
+
+対角作用素 $D$ では非零のスペクトル点は全て固有値で、唯一の集積点は $0$ であった。
+各座標に分かれるという特殊事情を使わずに、どこまで同じ現象が起こるだろうか。
+
+\statement{定理}{（コンパクト作用素の非零スペクトル）}
+$X\ne\{0\}$ をBanach空間、$K\in\B(X,X)$ をコンパクトとする。次が成り立つ。
+\begin{enumerate}
+\item $\lambda\in\K\setminus\{0\}$ がスペクトルに属することと、$\lambda$ が固有値であることは
+同値である。このとき固有空間は有限次元である。
+\item 任意の $\delta>0$ に対し、$|\lambda|\ge\delta$ となるスペクトル点は有限個である。
+\item $X$ が無限次元なら $0\in\sigma(K)$ である。
+\end{enumerate}
+\proofhead
+任意の $\lambda\ne0$ について $\lambda I-K=\lambda(I-K/\lambda)$。
+$K/\lambda$ もコンパクトだから \jump{12.2}{定理12.2} より、核が零なら有界可逆である。
+核の有限次元性は \jump{12.1}{補題12.1} による。
+
+第二の主張を否定し、ある $\delta>0$ に対し絶対値が $\delta$ 以上の相異なる固有値
+$\lambda_1,\lambda_2,\ldots$ とそれぞれに属する非零固有ベクトル $v_1,v_2,\ldots$ を選ぶ。
+$M_0=\{0\}$、$M_n=\Span\{v_1,\ldots,v_n\}$ とおく。各有限関係式に
+$\prod_{j\ne k} (K-\lambda_j I)$（積は関係式中の添字を走る）を作用させれば、
+第 $k$ 項以外が消え、その係数が零だと分かる。従って $M_{n-1}\subsetneq M_n$。
+各 $M_n$ は有限次元で閉だから、関数解析学 I 補題4.7により
+$x_n\in M_n$ を $\norm{x_n}=1$、$\dist(x_n,M_{n-1})>1/2$ と選べる。
+
+$K$ は各 $M_j$ を保ち、$(K-\lambda_nI)M_n\subset M_{n-1}$ である。
+従って $m<n$ なら
+\[
+ Kx_n-Kx_m=\lambda_n x_n+\underbrace{(K-\lambda_n I)x_n-Kx_m}_{\in M_{n-1}},
+ \qquad \norm{Kx_n-Kx_m}>\delta/2 .
+\]
+これはコンパクト性に反する。第三の主張について、もし $K$ が可逆なら
+$I=K^{-1}K$ がコンパクトとなる。\jump{10.7}{問10.7} により $X$ が有限次元となり矛盾する。\proofend
+
+\statement{例題}{（零の三つの現れ方）}
+無限次元で、零が固有値でない例、有限次元の固有空間を持つ例、
+無限次元の固有空間を持つ例を挙げよ。
+\solutionhead
+$\ell^2$ で $D$、$D_{(0,1/2,1/3,\ldots)}$、$P_1$ を順に取る。
+\jump{10.4}{例題10.4} からいずれもコンパクトである。
+核は順に $\{0\}$、$\K e_1$、$\{x:x_1=0\}$ である。\proofend
+
+\statement{命題}{（自己随伴性と直交性）}
+Hilbert空間 $H$ 上で $K\in\B(H,H)$ が自己随伴なら、固有値は実数であり、異なる固有値に
+属する固有ベクトルは直交する。また線形部分空間 $M$ が $K(M)\subset M$ を満たせば
+$K(M^\perp)\subset M^\perp$ となる。
+\proofhead
+任意の $x$ で $\ip x{Kx}=\ip{Kx}x$ だからこの値は実数である。
+$Kx=\lambda x$、$x\ne0$ なら $\lambda=\ip x{Kx}/\norm x^2$。
+また $Ky=\mu y$ なら $\mu\ip xy=\ip x{Ky}=\ip{Kx}y=\lambda\ip xy$。
+最後に任意の $u\in M^\perp$、$v\in M$ について $\ip v{Ku}=\ip{Kv}u=0$ である。\proofend
+
+\statement{定理}{（絶対値最大の固有値）}
+Hilbert空間 $H$ 上の零でないコンパクト自己随伴作用素 $K$ に対して、
+ある単位ベクトル $u$ と実数 $\lambda$ が $Ku=\lambda u$、$|\lambda|=\norm K$ を満たす。
+\proofhead
+$a=\norm K>0$ とおく。関数解析学 I 命題14.10から単位ベクトル列 $(u_n)$ を
+$|\ip{u_n}{Ku_n}|\to a$ と選ぶ。閉単位球内の非零点を正規化すると
+絶対値は小さくならないのでこの選択ができる。\jump{9.2}{例題9.2} と
+\jump{9.5}{定理9.5} から、部分列に移って $u_n\wk u$ としてよい。
+\jump{6.5}{命題6.5} より $\norm u\le1$、\jump{10.5}{命題10.5} より $Ku_n\to Ku$。
+ここで二つの収束を別々に使うと
+\[
+ |\ip{u_n}{Ku_n}-\ip u{Ku}|
+ \le\norm{Ku_n-Ku}+|\ip{Ku}{u_n-u}|\longrightarrow0 .
+\]
+従って $a=|\ip u{Ku}|\le\norm u\,\norm{Ku}\le a\norm u^2$ なので $\norm u=1$。
+$\lambda=\ip u{Ku}$ は実数で、$|\lambda|=a$。
+$\norm{Ku-\lambda u}^2=\norm{Ku}^2-|\lambda|^2\le0$ より所望の結論を得る。\proofend
+
+\statement{問}{（弱収束部分列を使わない別証明）}
+\jump{13.4}{定理13.4} をコンパクト性から直接示せ。
+\solutionhead
+同じ単位ベクトル列を取り、実数列 $\ip{u_n}{Ku_n}$ の符号が一定となる部分列で
+$\ip{u_n}{Ku_n}\to\lambda$、$\lambda\in\{a,-a\}$ とする。すると
+\[
+ 0\le\norm{Ku_n-\lambda u_n}^2
+ \le 2a^2-2\lambda\ip{u_n}{Ku_n}\longrightarrow0 .
+\]
+さらに $Ku_n$ が収束する部分列に移る。$\lambda\ne0$ なので
+$u_n=\lambda^{-1}(Ku_n-(Ku_n-\lambda u_n))$ も収束する。
+極限は単位ベクトルであり $K$ の連続性から固有方程式を満たす。\proofend
+
+\statement{問}{（自己随伴性を外す）}
+\jump{12.6}{問12.6} の $K$ のスペクトルを求め、\jump{13.4}{定理13.4} の結論と比較せよ。
+\solutionhead
+任意の $z\ne0$ で $K^2=0$ から $(zI-K)^{-1}=z^{-1}I+z^{-2}K$。
+$Ke_1=0$ よりスペクトルは $\{0\}$ であり、$\norm K=3$ に等しい絶対値の固有値はない。
+実際 $\ip{e_1}{Ke_2}=3$ と $\ip{Ke_1}{e_2}=0$ は一致しない。\proofend

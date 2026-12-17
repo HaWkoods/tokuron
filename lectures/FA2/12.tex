@@ -1,0 +1,106 @@
+\lecture{Fredholmの交代定理}
+\pre{関数解析学 I（Rieszの補題、商と双対、Hahn--Banachの定理）}
+
+片側シフトは単射で全射ではなかった。ところが恒等作用素とコンパクト作用素の差では、単射性と
+全射性が同値になる。以下 $X$ をBanach空間、$K\in\B(X,X)$ をコンパクト作用素として
+$A=I-K$、$N=\ker A$ とおく。方程式 $Ax=y$ は $x=Kx+y$ と書き直せる。
+
+\statement{補題}{（核の次元と閉像）}
+$N$ は有限次元である。さらに、ある $C>0$ が全ての $x\in X$ に対して
+$\dist(x,N)\le C\norm{Ax}$ を満たす。特に $\ran A$ は閉である。
+\proofhead
+$N$ は閉で $K|_N=I_N$ だから $B_N\subset K(B_X)$。$B_N$ はコンパクトな
+$\overline{K(B_X)}$ の閉部分集合で、関数解析学 I 定理4.8より $N$ は有限次元である。
+
+評価を否定する。各 $n\in\N$ に対し $v_n\in X$ で
+$d_n=\dist(v_n,N)>n\norm{Av_n}$ となるものを選ぶ。$d_n>0$ なので
+$w_n\in N$ を $\norm{v_n-w_n}<2d_n$ と選んで $x_n=(v_n-w_n)/d_n$ とおけば
+\[
+ \dist(x_n,N)=1,\qquad \norm{x_n}<2,\qquad \norm{Ax_n}<1/n .
+\]
+コンパクト性より、ある部分列で $Kx_{n_j}\to u$ とできる。
+$x_{n_j}=Ax_{n_j}+Kx_{n_j}\to u$ なので、連続性から $Au=0$。
+しかし $\dist(x_{n_j},N)\le\norm{x_{n_j}-u}\to0$ となり矛盾する。
+最後に \jump{4.1}{定理4.1} を使う。\proofend
+
+\statement{定理}{（Fredholmの交代定理）}
+$A$ は単射であるとき、かつそのときに限り全射である。
+従って次のいずれか一方だけが成立する。
+\begin{enumerate}
+\item 全ての $y\in X$ に対し $Ax=y$ はただ一つの解を持ち、$A^{-1}$ は有界である。
+\item $Ax=0$ は非零解を持ち、$Ax=y$ が解けるための必要十分条件は
+$g(y)=0$ が全ての $g\in\ker(I-K')$ で成立することである。このとき解けない右辺も存在する。
+\end{enumerate}
+\proofhead
+$A$ が単射で全射でないと仮定する。$M_j=A^jX$（$j=0,1,\ldots$）とおく。
+\jump{12.1}{補題12.1} の評価は $\norm x\le C\norm{Ax}$ になるから、
+$\norm x\le C^j\norm{A^jx}$。関数解析学 I 定理15.2により各 $M_j$ は閉である。
+もし $M_{j+1}=M_j$ なら任意の $x$ に対しある $u$ が $A^jx=A^jAu$ を満たす。
+$A^j$ を消去して全射となるから、次の包含は全て真である。
+\[
+ X=M_0\supsetneq M_1\supsetneq M_2\supsetneq\cdots .
+\]
+関数解析学 I 補題4.7を $M_j$ の中の $M_{j+1}$ に適用して、各 $j$ に対し
+$\norm{x_j}=1$、$x_j\in M_j$、$\dist(x_j,M_{j+1})>1/2$ と選ぶ。
+任意の $k>j$ に対して
+\[
+ Kx_j-Kx_k=x_j-\underbrace{(Ax_j+x_k-Ax_k)}_{\in M_{j+1}} .
+\]
+従ってこの差のノルムは $1/2$ より大きく、$K$ のコンパクト性に反する。
+
+逆に $A$ が全射なら $A'=I-K'$ は単射である。\jump{10.6}{定理10.6} より $K'$ も
+コンパクトだから、今証明した向きを $X^*$ 上で用いると $A'$ は全射になる。
+$x\in\ker A$ を任意に取れば、全ての $f\in X^*$ を $f=A'g$ と書けるので
+$f(x)=g(Ax)=0$。関数解析学 I 定理13.2から $x=0$ である。
+
+全単射の場合は \jump{2.4}{系2.4}、そうでない場合は
+\jump{12.1}{補題12.1} と \jump{4.3}{定理4.3} の条件 (iv) で結論を得る。\proofend
+
+\statement{系}{（核の次元と像の余次元）}
+余次元を商空間の次元と定めると、
+\[
+ \dim\ker A=\dim(X/\ran A)=\dim\ker A'
+\]
+であり、これらは有限である。
+\proofhead
+関数解析学 I 命題13.6から $(X/\ran A)^*\simeq(\ran A)^\circ=\ker A'$。
+\jump{10.6}{定理10.6} と \jump{12.1}{補題12.1} から右辺は有限次元である。
+商はその二重双対へ単射で入るから有限次元であり、双対と次元が等しい。
+
+$p=\dim N$、$q=\dim(X/\ran A)$ とおく。核への有界射影 $P$ を取るには、
+$N$ の基底に関する座標汎関数をHahn--Banachの定理で $X$ に延長し、
+その値を同じ基底の係数として戻せばよい。有限次元なので座標汎関数は連続である。
+また商の基底の代表元が張る空間 $L$ を取ると $X=\ran A\oplus L$ である。
+階数 $\min(p,q)$ の線形写像 $B:N\to L$ を選び、$F=BP$ とおく。
+$F$ は有界有限階数なので $A+F=I-(K-F)$ にも \jump{12.2}{定理12.2} が使える。
+
+分解 $X=\ker P\oplus N$ で見ると、$u\in\ker P$、$v\in N$ に対し
+$(A+F)(u+v)=Au+Bv$。$A|_{\ker P}$ は $\ran A$ への全単射である。
+従って $p<q$ なら $A+F$ は単射で全射でなく、$p>q$ なら全射で単射でない。
+どちらも不可能なので $p=q$ である。\proofend
+
+\statement{例題}{（階数一の積分方程式）}
+$X=C([0,1],\K)$ で $u(s)-\alpha s\int_0^1u(t)\diff t=y(s)$ を解け。
+ただし $\alpha\in\K$、$y\in X$ とする。
+\solutionhead
+$c=\int_0^1u(t)\diff t$ とおく。$u(s)=y(s)+\alpha sc$ の両辺を積分すると
+\[
+ (1-\alpha/2)c=\int_0^1 y(t)\diff t .
+\]
+逆にこの式を満たす $c$ から構成した $u$ は確かに解である。$\alpha\ne2$ なら $c$ は一意。
+$\alpha=2$ なら右辺の積分が零のときだけ解け、$c$ は任意である。
+斉次解の次元も独立な可解条件の個数もこのとき $1$ となる。\proofend
+
+\statement{問}{（随伴による条件）}
+Hilbert空間上のコンパクト作用素 $K$ に対し、$(I-K)x=y$ の可解条件を内積で書け。
+\solutionhead
+\jump{12.1}{補題12.1} と関数解析学 I 系14.4より
+$\ran(I-K)=(\ker(I-K^*))^\perp$。従って $K^*v=v$ を満たす全ての $v$ に対して
+$\ip vy=0$ であることが必要十分である。\proofend
+
+\statement{問}{（ノルムが大きくても可逆な例）}
+$\ell^2$ で $Kx=3x_2e_1$ とする。$\norm K$ を求め、$I-K$ の逆を計算せよ。
+\solutionhead
+$\norm{Kx}=3|x_2|\le3\norm x$ で $x=e_2$ で等号になる。$K^2=0$ なので
+$(I-K)(I+K)=(I+K)(I-K)=I$。従って逆は $I+K$ である。
+Neumann級数の十分条件 $\norm K<1$ は必要条件ではない。\proofend
