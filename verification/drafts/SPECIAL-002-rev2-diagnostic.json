@@ -1,0 +1,27 @@
+{
+  "diagnostic": "development",
+  "course_id": "SPECIAL-002",
+  "run_id": 49996530645,
+  "job_id": 154112441332,
+  "commit": "b4d63cc552f9493bdbac5c59ec935f1b6e61ae67",
+  "source": "verification/drafts/SPECIAL-002-development.lean",
+  "blob": "0a45e6e4bba927b913b05481700011e6774b52d5",
+  "sha256": "7c883dd5f98fa3bb4933eb3f7aa8bcadb65a866eeacad2c7d66e4bf291780533",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "audit": [
+    "'Tokuron.ChangeVariables.patch_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Tokuron.ChangeVariables.completed_image' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Tokuron.ChangeVariables.volume_identity' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Tokuron.ChangeVariables.positive_integral' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Tokuron.ChangeVariables.integrability_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Tokuron.ChangeVariables.integral_identity' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Tokuron.ChangeVariables.linear_volume' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Tokuron.ChangeVariables.tonelli_swap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Tokuron.ChangeVariables.fatou_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Tokuron.ChangeVariables.geometric_bound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "conclusion": "success",
+  "scope": "第2稿の開発時診断。patch_bound は可測な可算被覆を与えた後の分割・一律の係数付き上界・可算和の部分。可算基による被覆の選択、像と積分による測度の具体化、下界の変形は本文で点検。既存9宣言は目標と道具の照合。全94項目・各証明の形式検証や独立査読を意味しない。",
+  "previous": "verification/drafts/SPECIAL-002-diagnostic.json"
+}

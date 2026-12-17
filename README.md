@@ -29,7 +29,7 @@
 
 ## 特別講義
 
-- [変数変換公式はどこまで簡単に証明できるか（SPECIAL-002・初稿確認版・A4・35頁・全15回）](docs/pdf-special/SPECIAL-002.pdf) — [原稿](lectures/SPECIAL-002/main.tex)・[台帳](registry/knowledge/SPECIAL-002.json)・[検査記録](plans/SPECIAL-002.md)。2026年12月17日公開。全項目の形式検証・独立査読は未完了。
+- [変数変換公式はどこまで簡単に証明できるか（SPECIAL-002・初稿確認版・A4・35頁・全15回）](docs/pdf-special/SPECIAL-002.pdf) — [初稿原稿](https://github.com/HaWkoods/tokuron/blob/417685000405f16bbac68a9e6702d42f2ef3e6dc/lectures/SPECIAL-002/main.tex)・[初稿台帳](https://github.com/HaWkoods/tokuron/blob/417685000405f16bbac68a9e6702d42f2ef3e6dc/registry/knowledge/SPECIAL-002.json)・[検査記録](plans/SPECIAL-002.md)。2026年12月17日公開。全項目の形式検証・独立査読は未完了。
 
 通常の学期別カリキュラムとは独立した講義レジュメ。通常科目の科目数・講義数・先修関係には算入しない。確認版は正式完成版と区別する。
 
