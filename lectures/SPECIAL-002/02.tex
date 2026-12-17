@@ -206,3 +206,20 @@ $E$ なので $\lambda_n(E)=0$ となる．\fin
 \sol 任意の $B\in\mathcal B(V)$ を固定する．$B\subset G\subset V$ なるどの開集合 $G$ に対しても
 $\mu(B)\le\mu(G)\le\nu(G)$．従って Lebesgue 測度の外正則性（解析学 II，5.4）により
 $\mu(B)\le\inf_{G\supset B,\ G\text{ 開},\ G\subset V}\nu(G)=\nu(B)$．\fin
+
+\topic{補題\ref{patch}で定数を先に決める理由}
+二つの測度の比較で，近傍を選んだ後に定数を決めると何が起こるかを調べよう．
+$X=(0,\infty)$ とし，$D\in\mathcal B(X)$ に対して $\eta(D)=\int_D x\dx$，
+$\xi(D)=\lambda_1(D)$ と定める．任意の $a\in X$ に対して
+$W_a=(a/2,a+1)$ と $C_a=a+1$ をとれば，
+\[
+ \forall D\in\mathcal B(W_a),\qquad
+ \eta(D)=\int_D x\dx\le(a+1)\int_D1\dx=C_a\xi(D).
+\]
+ところが，どの実数 $C>0$ を先に与えても $D=(C+1,C+2)$ と選ぶと
+\[
+ \eta(D)=\frac{(C+2)^2-(C+1)^2}{2}=C+\frac32>C=C\xi(D).
+\]
+従って $\forall a\,\exists C_a$ という順で得た評価から，全域で使える一つの $C$ の存在は導けない．
+補題\ref{patch}で $C$ を和の外に出せたのは，すべての部分で同じ定数を用いたからである．
+第6回では，まず精度を決め，それに応じて近傍の大きさだけを点ごとに変える．
