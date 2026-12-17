@@ -1,0 +1,73 @@
+% !TeX program = pLaTeX
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt,nomag,dvipdfmx]{jsarticle}
+\input{../../tex/tokuron-preamble.tex}
+\usepackage{lmodern}
+\def\pgfsysdriver{pgfsys-dvipdfmx.def}
+\usepackage{tikz}
+\definecolor{fa}{RGB}{15,76,95}
+\definecolor{rust}{RGB}{157,65,29}
+\newcommand{\guide}[1]{\par\Needspace{4\baselineskip}\medskip\noindent{\color{fa}\textbf{#1}}\quad\ignorespaces}
+\newcommand{\pre}[1]{\noindent{\small\textcolor{fa}{\textbf{前提}}\quad #1}\par\smallskip}
+\newcommand{\jump}[2]{\hyperlink{statement.#1}{\textcolor{fa}{#2}}}
+\def\theHstatement{\arabic{section}.\arabic{statement}}
+\clubpenalty=6000
+\widowpenalty=6000
+\renewcommand{\lecture}[1]{\par\Needspace{11\baselineskip}\section{\texorpdfstring{\textcolor{fa}{#1}}{#1}}}
+\let\fastatement\statement
+\renewcommand{\statement}[2]{\par\Needspace{4\baselineskip}\fastatement{#1}{#2}}
+\newcommand{\K}{\mathbb K}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\B}{\mathcal B}
+\newcommand{\diff}{\,d}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\wk}{\rightharpoonup}
+\newcommand{\ws}{\overset{*}{\rightharpoonup}}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Span}{span}
+\begin{document}
+\tokuronheader{関数解析学 II}
+\raggedbottom
+\begin{center}
+{\large 特論\quad 三年次後期}\par\medskip
+{\LARGE\bfseries 関数解析学 II}\par\medskip
+全15回\quad 初稿確認版（執筆中）\quad 2026年12月18日
+\end{center}
+
+\noindent\textbf{測定の精度を上げれば、解の精度も上がるか。}\quad
+未知の数列 $x=(x_n)$ を、各成分を番号で割った値 $y_n=x_n/n$ から復元したい。
+各式を $x_n=ny_n$ と解けば、答の候補はただ一つである。それでも、観測値が二乗可和であっても
+候補が二乗可和とは限らない。解が存在しても、高い番号に混じった誤差は大きく増幅される。
+
+第1--4回では、解の存在と安定性を結ぶのが像の閉性であることを示す。第5--9回では、
+有界な候補から極限を取り出すため、収束の意味を変える。第10--15回ではコンパクト作用素を
+用いて固有ベクトルを作り、積分方程式の解を数列の問題に帰着させる。
+
+\guide{記号と前提}
+$\K=\R$ または $\C$、$\N=\{1,2,\ldots\}$ とする。$\B(X,Y)$ は有界線形作用素全体、
+$X^*$ は連続線形汎関数全体、$T'$ は双対作用素、$T^*$ はHilbert空間での随伴である。
+内積は第二変数について線形とする。関数解析学 I、位相空間論、解析学 II を前提とする。
+各回の問には解を付した。全項目の形式検証と独立査読は未完了である。
+
+\begingroup
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{0em}{2.4em}}
+\makeatother
+\tableofcontents
+\endgroup
+
+\guide{一つの作用素を追う}
+\jump{1.1}{例題1.1} の対角作用素が出発点である。
+\jump{3.6}{問3.6} で逆のグラフを調べ、\jump{4.4}{例題4.4} で直交条件の限界を見る。
+第10回で近似可能性、第11回でスペクトルを調べ、第14回で誤差を抑える方法を得る。
+\par\medskip\noindent\hyperlink{fa-summary}{\textcolor{fa}{巻末　方程式を解くための判定表}}
+\clearpage
+\input{01.tex}
+\input{02.tex}
+\input{03.tex}
+\input{04.tex}
+\end{document}

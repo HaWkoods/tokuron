@@ -1,0 +1,109 @@
+\lecture{閉像定理と方程式の可解条件}
+\pre{関数解析学 I（商空間、Hahn--Banachの定理、双対作用素）}
+
+方程式 $Tx=y$ が一つの解 $x_0$ を持てば、解全体は $x_0+\ker T$ である。
+従って解の大きさの下限はこの剰余類のノルムである。以下 $X,Y$ はBanach空間、
+$T\in\B(X,Y)$ とし、$M=\ker T$、$Z=\overline{\ran T}$ とおく。
+
+\statement{定理}{（閉像と解の評価）}
+$\ran T$ が閉であることと、ある $C>0$ が任意の $x\in X$ に対して
+\[
+ \dist(x,M)=\inf_{m\in M}\norm{x-m}\le C\norm{Tx}
+\]
+を満たすこととは同値である。
+\proofhead
+商写像を $q$ とする。関数解析学 I 定理4.4、命題4.5により、$X/M$ はBanach空間で
+$\widetilde T(qx)=Tx$ は $\ran T$ への有界線形全単射である。
+\begin{center}
+\begin{tikzpicture}[>=stealth]
+\node (x) at (0,1.35) {$X$};
+\node (m) at (0,0) {$X/M$};
+\node (z) at (4,0) {$\ran T$};
+\node (y) at (4,1.35) {$Y$};
+\draw[->] (x)--node[above]{$T$}(y);
+\draw[->] (x)--node[left]{$q$}(m);
+\draw[->,fa,thick] (m)--node[below]{$\widetilde T$}(z);
+\draw[->] (z)--node[right]{\small 包含}(y);
+\node[anchor=west,align=left] at (5.35,.7) {$\norm{qx}=\dist(x,M)$\\[4pt]$\norm{\widetilde T(qx)}=\norm{Tx}$};
+\end{tikzpicture}
+\end{center}
+像が閉なら完備なので \jump{2.4}{系2.4} を下段の矢印に適用すればよい。逆に評価が成り立てば、
+$Y$ への写像としての $\widetilde T$ は $1/C$ で下から評価される。
+関数解析学 I 定理15.2よりその像は閉である。\proofend
+
+\statement{補題}{（双対を使った全射判定）}
+$T':Y^*\to X^*$ を $T'g=g\circ T$ で定める。$T$ が全射であるための必要十分条件は、
+ある $c>0$ に対し全ての $g\in Y^*$ で $\norm{T'g}\ge c\norm g$ となることである。
+\proofhead
+全射なら \jump{2.3}{定理2.3} により各 $y\in B_Y$ に対し $Tx=y$、$\norm x\le C$ と選べる。
+従って $|g(y)|\le C\norm{T'g}$ であり $c=1/C$ と取れる。
+
+逆に下界 $c$ を仮定する。$F=\overline{T(B_X)}$ に属さない $y$ で $\norm y<c$ となるものが
+あると仮定する。$F$ は非空閉凸なので、関数解析学 I 系12.8を実線形空間上で適用すると、
+連続実線形汎関数 $u$ で $\sup_Fu<u(y)$ となるものがある。実の場合 $g=u$、複素の場合
+$g(z)=u(z)-i u(iz)$ とおく。後者では $g(iz)=ig(z)$ なので $g\in Y^*$ であり、
+どちらの場合も $\Re g=u$ である。$B_X$ は絶対値 $1$ のスカラー倍で不変だから
+\[
+ c\norm g\le\norm{T'g}
+ =\sup_{x\in B_X}\Re g(Tx)\le\sup_F u<u(y)\le\norm g\,\norm y<c\norm g .
+\]
+実際、最後の厳密不等式には $g\ne0$ を使った。従って $B_Y(0,c)\subset F$。
+\jump{2.3}{定理2.3の証明} で $\delta=c$ とした近似と \jump{2.1}{補題2.1} から全射を得る。
+ここでは像の閉包に球が入ることを、全射性を使わずに示した。\proofend
+
+\statement{定理}{（閉像定理）}
+$M^\circ=\{f\in X^*:f|_M=0\}$ とおく。次の四条件は同値である。
+\[
+\begin{array}{ll}
+\mathrm{(i)}\ \ran T\ \text{は閉},&
+\mathrm{(ii)}\ \ran T'=M^\circ,\\
+\mathrm{(iii)}\ \ran T'\ \text{はノルム閉},&
+\mathrm{(iv)}\ \ran T=\{y\in Y:g(y)=0\ (\forall g\in\ker T')\}.
+\end{array}
+\]
+\proofhead
+$\ker T'=(\ran T)^\circ$ なので関数解析学 I 命題13.5により (iv) の右辺は $Z$。
+従って (i) と (iv) は同値である。
+
+(i) を仮定する。$T'g$ は必ず $M$ 上で消える。逆に任意の $f\in M^\circ$ を固定し、
+$h(Tx)=f(x)$ と定める。原像の差は $M$ に入るため値は一意で、線形である。
+任意の $m\in M$ に対し $|f(x)|=|f(x-m)|\le\norm f\norm{x-m}$ だから、\jump{4.1}{定理4.1} より
+\[
+ |h(Tx)|\le\norm f\,\dist(x,M)\le C\norm f\,\norm{Tx}.
+\]
+Hahn--Banachの定理（関数解析学 I 系12.4、定理13.1）によって $h$ を
+$g\in Y^*$ に延長すれば $T'g=f$ を得る。これが (ii) である。$M^\circ$ は
+連続な評価の核の共通部分なので (iii) が従う。
+
+(iii) を仮定し、終域を $Z$ に縮めた写像 $S:X\to Z$、$Sx=Tx$ を考える。
+像が稠密なので $S':Z^*\to X^*$ は単射である。$Y^*$ の元の制限と、
+逆に $Z^*$ の元のHahn--Banach延長を考えれば $\ran S'=\ran T'$。
+従って $S'$ は閉像を持つ。双対は完備なので \jump{4.1}{定理4.1} を $S'$ に適用でき、
+ある $C>0$ により $\norm h\le C\norm{S'h}$ が全ての $h\in Z^*$ で成り立つ。
+\jump{4.2}{補題4.2} によって $S$ は全射である。すなわち $\ran T=Z$。\proofend
+
+\statement{例題}{（直交条件だけでは足りない場合）}
+Hilbert空間間で $T$ が閉像を持つなら、$Tx=y$ が解けることと $y\perp\ker T^*$ は同値である。
+閉像を外すとどうなるか。
+\solutionhead
+関数解析学 I 系14.4より $(\ker T^*)^\perp=\overline{\ran T}$。
+\jump{1.1}{例題1.1} で $D^*=D$ は内積を成分表示すれば分かり、核は零である。
+全ての $y$ が直交条件を満たすが、$y=b$ には解がない。直交条件が常に保証するのは
+任意の精度で近似解があることまでである。\proofend
+
+\statement{問}{（最小ノルム解）}
+Hilbert空間間の $T$ の像が閉なら、各 $y\in\ran T$ に対し最小ノルム解がただ一つあり、
+$y$ からこの解への写像が有界線形であることを示せ。
+\solutionhead
+任意の原像 $x$ を関数解析学 I 定理8.5により $x=m+u$、$m\in M$、$u\perp M$ と書く。
+全ての解は $u+m'$、$m'\in M$ の形で、ノルムの二乗は $\norm u^2+\norm{m'}^2$。
+最小解 $u$ は $T|_{M^\perp}$ の逆の値であり、\jump{4.1}{定理4.1} が
+$\norm u=\dist(u,M)\le C\norm y$ を与える。\proofend
+
+\statement{問}{（小さな摂動と全射性）}
+$\norm{T'g}\ge c\norm g$ が任意の $g\in Y^*$ で成り立ち、$c>0$ とする。
+$E\in\B(X,Y)$ が $\norm E<c$ を満たせば $T+E$ は全射となることを示せ。
+\solutionhead
+任意の $g$ に対し関数解析学 I 定理14.1から
+$\norm{(T+E)'g}\ge\norm{T'g}-\norm{E'}\norm g\ge(c-\norm E)\norm g$。
+括弧内は正なので \jump{4.2}{補題4.2} が使える。\proofend

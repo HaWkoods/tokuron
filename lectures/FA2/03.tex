@@ -1,0 +1,87 @@
+\lecture{グラフの閉性と定義域}
+\pre{関数解析学 I（積空間、閉部分空間、内積）、微分積分学 I（微積分の基本定理）}
+
+$u_n\to u$ のとき $Tu_n$ が収束することを直接示すのは難しい。
+$Tu_n$ にも極限があると仮定して、その値だけを決定すれば足りる場合がある。
+この推論に定義域の広さがどう関わるかを調べる。
+
+\statement{定義}{（閉作用素とグラフノルム）}
+ノルム空間 $X,Y$ と線形部分空間 $\mathcal D(T)\subset X$ に対し、
+線形写像 $T:\mathcal D(T)\to Y$ のグラフを
+\[
+ G(T)=\{(x,Tx):x\in\mathcal D(T)\}\subset X\times Y
+\]
+と書く。$G(T)$ が $X\times Y$ で閉のとき $T$ を\textbf{閉作用素}という。
+$\mathcal D(T)$ 上の $\norm x_T=\max\{\norm x_X,\norm{Tx}_Y\}$ を
+\textbf{グラフノルム}と呼ぶ。これは写像 $x\mapsto(x,Tx)$ で積の最大ノルムを引き戻したものである。
+
+\statement{命題}{（閉性の判定）}
+$X,Y$ がBanach空間なら、上の $T$ について次の三条件は同値である。
+\begin{enumerate}
+\item $T$ は閉作用素である。
+\item 任意の列 $(x_n)\subset\mathcal D(T)$ に対し、$x_n\to x$ が $X$ で、
+$Tx_n\to y$ が $Y$ で成り立てば $x\in\mathcal D(T)$ かつ $Tx=y$ である。
+\item $(\mathcal D(T),\norm{\cdot}_T)$ はBanach空間である。
+\end{enumerate}
+\proofhead
+積のノルムでの収束は各成分の収束と同値であり、距離空間では閉性を列で判定できる。
+これが最初の二条件の同値性を与える。関数解析学 I 命題2.10により積は完備で、
+同 命題2.6によりその部分空間 $G(T)$ の閉性は完備性と同値である。
+上の写像はグラフ上への等長全単射だから第三の条件もこれと同値になる。\proofend
+
+\statement{定理}{（閉グラフ定理）}
+$X,Y$ をBanach空間とする。$X$ の全体で定義された線形写像 $T:X\to Y$ が
+有界であるための必要十分条件は、$G(T)$ が閉であることである。
+\proofhead
+有界なら連続であり、\jump{3.2}{命題3.2} の第二条件を満たす。
+逆に閉と仮定し、グラフからの座標射影
+\[
+ p:G(T)\longrightarrow X,\quad (x,Tx)\longmapsto x,\qquad
+ q:G(T)\longrightarrow Y,\quad (x,Tx)\longmapsto Tx
+\]
+を考える。両者のノルムは $1$ 以下。$p$ は写像のグラフなので単射であり、
+定義域が $X$ 全体なので全射である。$G(T)$ は完備だから \jump{2.4}{系2.4} により
+$p^{-1}$ は有界となり、$T=q p^{-1}$ も有界となる。\proofend
+
+\statement{例題}{（微分作用素）}
+$X=Y=C([0,1],\K)$ に一様ノルムを入れる。$\mathcal D(T)=C^1([0,1],\K)$、
+$Tu=u'$ とする。端点の微分は片側から取る。この $T$ は閉であり、
+$\mathcal D(T)$ に $X$ のノルムを入れると有界でないことを示せ。
+\solutionhead
+$u_n\to u$、$u_n'\to v$ がいずれも一様収束である任意の列を取る。
+任意の $s\in[0,1]$ に対し微積分の基本定理より
+\[
+ u_n(s)-u_n(0)=\int_0^s u_n'(t)\diff t,\qquad
+ \left|\int_0^s(u_n'-v)(t)\diff t\right|\le\norm{u_n'-v}_\infty .
+\]
+従って $u(s)=u(0)+\int_0^sv(t)\diff t$。$v$ は連続なので、再度基本定理から
+$u\in C^1$、$u'=v$ を得る。一方 $u_n(s)=s^n$ では
+$\norm{u_n}_\infty=1$、$\norm{Tu_n}_\infty=n$ である。
+$|s-1/2|$ は連続だが定義域に入らないから \jump{3.3}{定理3.3} と矛盾しない。\proofend
+
+\statement{系}{（Hellinger--Toeplitzの定理）}
+Hilbert空間 $H$ の全体で定義された線形写像 $T:H\to H$ が
+任意の $x,z\in H$ について $\ip{z}{Tx}=\ip{Tz}{x}$ を満たせば、$T$ は有界である。
+\proofhead
+$x_n\to x$、$Tx_n\to y$ を満たす任意の列を取る。各 $z\in H$ を固定すると
+\[
+ \ip z y=\lim_n\ip z{Tx_n}=\lim_n\ip{Tz}{x_n}=\ip{Tz}x=\ip z{Tx}.
+\]
+ここで用いた連続性は関数解析学 I 命題7.8の内積の連続性である。
+$z=y-Tx$ とおけば $y=Tx$。従って \jump{3.3}{定理3.3} が適用できる。\proofend
+
+\statement{問}{（閉だが不連続な逆）}
+\jump{1.1}{例題1.1} の $D$ に対し、$S=D^{-1}:\ran D\to\ell^2$ が
+$\ell^2\times\ell^2$ で閉グラフを持つことを示し、グラフノルムを求めよ。
+\solutionhead
+任意の列 $y_k\in\ran D$ について $y_k\to y$、$Sy_k\to x$ と仮定する。
+$D$ の連続性から $Dx=\lim_k DSy_k=y$。従って $y\in\ran D$ かつ $Sy=x$。
+また $\norm D=1$ だから $\norm{y}_S=\norm{Sy}=(\sum_n n^2|y_n|^2)^{1/2}$ となる。\proofend
+
+\statement{問}{（二種類の極限）}
+線形空間 $E$ 上の完備な二つのノルム $p,q$ について、任意の列 $(x_n)$ が
+$p$ で $x$、$q$ で $y$ に収束すれば $x=y$ とする。両ノルムが同値であることを示せ。
+\solutionhead
+恒等写像 $(E,p)\to(E,q)$ のグラフが閉であることがちょうど仮定である。
+\jump{3.3}{定理3.3} からある $C>0$ で $q\le Cp$、さらに
+\jump{2.5}{例題2.5} により逆向きの評価も得る。\proofend

@@ -1,0 +1,88 @@
+\lecture{各点での有界性から一様有界性へ}
+\pre{関数解析学 I（作用素ノルム、数列空間）、位相空間論（Baireの定理）}
+
+一つの入力を固定して装置の感度を測る。入力を換えるたびに上限が変わるとして、
+単位球全体に通用する上限は得られるだろうか。まず本講を通して使う装置を調べる。
+
+\statement{例題}{（小さな観測誤差）}
+$\ell^2=\ell^2(\N,\K)$ で $Dx=(x_n/n)_{n\ge1}$ と定める。
+$D$ のノルムを求め、どの $y\in\ell^2$ に対して $Dx=y$ が解けるか調べよ。
+\solutionhead
+任意の $x\in\ell^2$ について $\sum_n|x_n/n|^2\le\sum_n|x_n|^2$ である。
+第 $n$ 成分だけが $1$ の単位ベクトルを $e_n$ と書く。$De_1=e_1$ より $\norm D=1$。
+与えられた $y=(y_n)$ に対する候補は $x_n=ny_n$ に限られる。従って
+\[
+ \ker D=\{0\},\qquad
+ \ran D=\left\{y\in\ell^2:\sum_{n=1}^\infty n^2|y_n|^2<\infty\right\}.
+\]
+有限個の成分しか持たない列は全て像に属する。任意の $y\in\ell^2$ の最初の $N$ 成分を残すと、
+残りの二乗和は $N\to\infty$ で $0$ に近づくから像は稠密である。
+しかし $b=(1/n)_{n\ge1}$ は $\ell^2$ に属し、像に入らない。
+さらに $y^{(n)}=e_n/n$ は $0$ に収束するが、解 $e_n$ のノルムは全て $1$ である。
+像の上だけで考えても逆は連続でない。\proofend
+
+\statement{定義}{（各点有界と一様有界）}
+$X,Y$ をノルム空間、$A$ を空でない添字集合とする。族
+$(T_\alpha)_{\alpha\in A}\subset\B(X,Y)$ が\textbf{各点有界}であるとは、
+任意の $x\in X$ に対しある $M_x\ge0$ が存在して全ての $\alpha\in A$ で
+$\norm{T_\alpha x}\le M_x$ となることをいう。
+ある $M\ge0$ が全ての $\alpha\in A$ と $x\in X$ に対し
+$\norm{T_\alpha x}\le M\norm x$ を満たすとき、族は\textbf{一様有界}であるという。
+
+\statement{定理}{（一様有界性原理、Banach--Steinhaus）}
+$X$ がBanach空間、$Y$ がノルム空間なら、$\B(X,Y)$ の各点有界な族は一様有界である。
+\proofhead
+そのような族 $(T_\alpha)_{\alpha\in A}$ を固定する。各 $m\in\N$ に対し
+\[
+ E_m=\bigcap_{\alpha\in A}\{x\in X:\norm{T_\alpha x}\le m\}
+\]
+は各 $T_\alpha$ の連続性から閉である。任意の $x$ について $m>M_x$ を選べるので
+$X=\bigcup_{m\ge1}E_m$。ここで可算なのは上限の候補であり、$A$ の濃度は任意でよい。
+位相空間論 系15.6により、ある $m$、$a\in X$、$r>0$ に対し $B_X(a,r)\subset E_m$。
+任意の $\norm u\le1$ と $\alpha\in A$ を固定する。$a\pm(r/2)u$ はともにこの球内だから
+\[
+ r\norm{T_\alpha u}
+ =\norm{T_\alpha(a+(r/2)u)-T_\alpha(a-(r/2)u)}\le2m .
+\]
+従って $M=2m/r$ が求める共通の上限である。\proofend
+
+\statement{系}{（各点収束する作用素列）}
+$X$ をBanach空間、$Y$ をノルム空間とする。$(T_n)\subset\B(X,Y)$ について全ての
+$x\in X$ で $T_nx$ が $Y$ 内の極限 $Tx$ を持つなら、$T\in\B(X,Y)$ であり
+$\norm T\le\liminf_n\norm{T_n}<\infty$。
+\proofhead
+任意の $x\in X$ で収束列 $(T_nx)$ は有界だから、\jump{1.3}{定理1.3} で
+$\sup_n\norm{T_n}<\infty$。和とスカラー倍は極限と両立するので $T$ は線形である。
+任意の $\norm x\le1$ に対して $\norm{Tx}=\lim_n\norm{T_nx}\le\liminf_n\norm{T_n}$。
+左辺の上限を取ればよい。\proofend
+
+\statement{命題}{（稠密な集合での収束判定）}
+$X$ をノルム空間、$Y$ をBanach空間とし、$(T_n)\subset\B(X,Y)$ は
+$\sup_n\norm{T_n}\le M<\infty$ を満たすとする。
+稠密な集合 $E\subset X$ の各点で $T_nx$ が収束すれば、全ての $x\in X$ で収束する。
+\proofhead
+任意の $x\in X$ と $\varepsilon>0$ に対し、$u\in E$ を
+$\norm{x-u}<\varepsilon/(4M+4)$ となるように選ぶ。$u$ での収束から、ある $N$ 以降の
+任意の $m,n$ に対し
+\[
+ \norm{T_mx-T_nx}\le 2M\norm{x-u}+\norm{T_mu-T_nu}
+ <\varepsilon/2+\varepsilon/2 .
+\]
+よって $Y$ の完備性が使える。ここで $X$ の完備性は使っていない。\proofend
+
+\statement{問}{（二通りの収束）}
+$\ell^2$ 上で $P_Nx=\sum_{n=1}^Nx_ne_n$ とおく。各 $x$ に対して $P_Nx\to x$ である。
+$\norm{I-P_N}$ と $\norm{D-DP_N}$ を求めよ。
+\solutionhead
+任意の $N\ge1$ について尾部の二乗和は全体の二乗和以下であり、
+$\sum_{n>N}|x_n/n|^2\le(N+1)^{-2}\norm x^2$ である。いずれも $x=e_{N+1}$ で
+等号となるので答はそれぞれ $1$ と $1/(N+1)$。第一の上限を与える入力は $N$ とともに動く。\proofend
+
+\statement{問}{（有限列で試す危険）}
+$R_Ny=\sum_{n=1}^Nny_ne_n$ を $\ell^2$ 上で考える。有限列全体 $c_{00}$ に制限した族が
+各点有界で一様有界でないことを示し、$\ell^2$ 上ではどの仮定が失われるか調べよ。
+\solutionhead
+任意の有限列では最後の非零成分以降で $R_Ny$ は一定になる。一方 $\norm{R_Ny}\le N\norm y$
+かつ $R_Ne_N=Ne_N$ より制限してもノルムは $N$。
+$c_{00}$ は $P_N b\to b\notin c_{00}$ より不完備である。
+$\ell^2$ では $\norm{R_N b}=\sqrt N$ となり各点有界性そのものが失われる。\proofend

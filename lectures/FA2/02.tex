@@ -1,0 +1,89 @@
+\lecture{近似解を重ねて開写像定理を得る}
+\pre{位相空間論（Baireの定理）、関数解析学 I（絶対収束と完備性）}
+
+全射 $T:X\to Y$ なら各 $y$ に対して原像がある。欲しいのは、$y$ が小さければ
+原像も小さく選べるという保証である。以下では $B_X(a,r)$ を開球、$B_X$ を原点中心の
+\textbf{閉}単位球とする。誤差を改善する段階と、最初の見積りを得る段階を分けよう。
+
+\statement{補題}{（残差の反復）}
+$X$ をBanach空間、$Y$ をノルム空間、$T\in\B(X,Y)$ とする。ある $A>0$ があり、
+任意の $v\in Y$ に対し、ある $u\in X$ が
+\[
+ \norm u\le A\norm v,\qquad \norm{v-Tu}\le\tfrac12\norm v
+\]
+を満たすとする。任意の $y\in Y$ に対して $Tx=y$ かつ $\norm x\le2A\norm y$ となる
+$x\in X$ が存在する。
+\proofhead
+任意の $y$ を固定し、$v_0=y$ とする。$v_k$ が決まるごとに仮定の $u$ を一つ選んで
+$u_k$ とし、$v_{k+1}=v_k-Tu_k$ とおく。$v_k=0$ のときは $u_k=0$ でよい。帰納的に
+\[
+ \norm{v_k}\le 2^{-k}\norm y,\qquad
+ \sum_{k=0}^\infty\norm{u_k}\le A\norm y\sum_{k=0}^\infty2^{-k}=2A\norm y .
+\]
+関数解析学 I 定理2.2により $x=\sum_{k\ge0}u_k$ は $X$ 内に存在する。
+算術的な等式 $T\sum_{k=0}^Nu_k=y-v_{N+1}$ で $N\to\infty$ とし、
+$T$ の連続性を使えば $Tx=y$ を得る。ノルムの評価は上の級数から従う。\proofend
+
+\statement{補題}{（像の閉包に含まれる球）}
+$X$ をノルム空間、$Y$ をBanach空間とし、$T\in\B(X,Y)$ は全射とする。
+ある $\delta>0$ について $B_Y(0,\delta)\subset\overline{T(B_X)}$ が成り立つ。
+\proofhead
+全射性から $Y=\bigcup_{m\ge1}\overline{T(mB_X)}$。位相空間論 系15.6により、ある
+$m\in\N$、$a\in Y$、$r>0$ について $B_Y(a,r)\subset\overline{T(mB_X)}$。
+任意の $\norm z<r$ に対して $a+z$ と $a$ に収束する $T(mB_X)$ 内の列を各々選ぶ。
+それらの差は $T(2mB_X)$ に属し $z$ に収束する。従って $\delta=r/(2m)$ でよい。
+像自体の閉性は仮定していない。\proofend
+
+\statement{定理}{（開写像定理）}
+$X,Y$ をBanach空間とし、$T\in\B(X,Y)$ は全射とする。ある定数 $C>0$ により
+\[
+ \text{任意の }y\in Y\text{ に対し、ある }x\in X\text{ が }
+ Tx=y,\qquad \norm x\le C\norm y
+\]
+を満たす。特に $X$ の任意の開集合の像は $Y$ で開である。
+\proofhead
+\jump{2.2}{補題2.2} の $\delta$ を一つ固定する。任意の $v\ne0$ に対し
+$w=\delta v/(2\norm v)$ はその球内に入る。従って $b\in B_X$ を
+$\norm{w-Tb}<\delta/4$ となるように選べる。$u=2\norm v\,b/\delta$ とすれば
+\[
+ \norm u\le(2/\delta)\norm v,\qquad \norm{v-Tu}<\norm v/2 .
+\]
+$v=0$ では $u=0$ を取る。\jump{2.1}{補題2.1} より $C=4/\delta$ が使える。
+
+任意の開集合 $U\subset X$ と $a\in U$ に対し、$B_X(a,r)\subset U$ となる $r>0$ を取る。
+任意の $z\in B_Y(Ta,r/C)$ について、$z-Ta$ の原像 $u$ を
+$\norm u\le C\norm{z-Ta}<r$ と選べば $z=T(a+u)\in T(U)$。よって $T(U)$ は開である。\proofend
+
+\statement{系}{（有界逆写像定理）}
+Banach空間間の有界線形全単射 $T:X\to Y$ の逆写像 $T^{-1}:Y\to X$ は有界線形である。
+\proofhead
+線形性は全単射性と $T$ の線形性から従う。\jump{2.3}{定理2.3} で選んだ $x$ は
+必ず $T^{-1}y$ だから同じ $C$ で $\norm{T^{-1}y}\le C\norm y$。\proofend
+
+\statement{例題}{（同じ空間の二つのノルム）}
+線形空間 $E$ の二つのノルム $p,q$ がそれぞれ完備で、ある $M>0$ により全ての
+$x\in E$ で $p(x)\le Mq(x)$ とする。逆向きの不等式も定数倍の範囲で示せ。
+\solutionhead
+$\mathrm{id}:(E,q)\to(E,p)$ は有界線形全単射である。
+\jump{2.4}{系2.4} をこの向きで適用すれば、ある $C>0$ に対し
+$q(x)\le Cp(x)$ が全ての $x$ で成立する。\proofend
+
+\statement{問}{（完備性はどちらで使うか）}
+\jump{1.1}{例題1.1} の $D:\ell^2\to\ran D$ を考える。値域には $\ell^2$ のノルムを入れる。
+\jump{2.2}{補題2.2} の結論が成立しないことを直接示せ。
+\solutionhead
+任意の $\delta>0$ に対し $1/n<\delta/2$ となる $n$ を選ぶ。
+$(\delta/2)e_n$ は像に属する。しかし $D(B_{\ell^2})$ の各元の第 $n$ 成分の絶対値は
+$1/n$ 以下で、閉包を取ってもこの条件は保たれる。ここでは像が閉でないため、
+関数解析学 I 命題2.6により値域が不完備である。\proofend
+
+\statement{問}{（原像の選択と線形性）}
+$X,Y$ はBanach空間、$T\in\B(X,Y)$ は全射とする。
+$TS=I_Y$ となる $S\in\B(Y,X)$ が存在するための必要十分条件は
+$X=\ker T\oplus M$ となる閉部分空間 $M$ の存在であることを示せ。
+\solutionhead
+そのような $S$ があれば $P=ST$ は $P^2=P$ を満たす。$M=\ker(I_X-P)$ は閉で、
+任意の $x$ は $(x-Px)+Px$ と分かれる。第一項は核に属し、$u\in M\cap\ker T$ なら
+$u=STu=0$。逆に分解があれば $T|_M:M\to Y$ は全単射で、$M$ は完備である。
+\jump{2.4}{系2.4} で得た逆を $X$ への写像と見ればよい。原像ごとの評価だけから
+選び方の線形性が従うわけではない。\proofend
