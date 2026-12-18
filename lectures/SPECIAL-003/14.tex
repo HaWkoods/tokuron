@@ -2,7 +2,7 @@
 \uses{第12、13回、微分積分学 I 9.2、12.4、II 5.10。}
 長方形の一部で実数値関数 $T$ の下限を評価したい。まず「各点である区間がとれる」と「すべての点で共通の区間がとれる」を区別する。次に有限個の値から他の点の情報をどこまで引き出せるかを考える。
 \statement{定義}{（共通の保持区間）}
-$B>0$、$0<d\le B$ とし、空でない集合 $A\subset[0,1]$、関数 $T:[0,1]\times[0,B]\to\R$、閾値 $H\in\R$ を与える。「温度が $H$ 以上」は $T(x,s)\ge H$ を指す。次の二条件を区別する。
+$B>0$、$0<d\le B$ とし、空でない集合 $A\subseteq[0,1]$、関数 $T:[0,1]\times[0,B]\to\R$、閾値 $H\in\R$ を与える。「温度が $H$ 以上」は $T(x,s)\ge H$ を指す。次の二条件を区別する。
 \begin{align*}
  &\exists a\in[0,B-d]\quad\forall x\in A\quad\forall s\in[a,a+d]\quad T(x,s)\ge H, \tag{共通}\\
  &\forall x\in A\quad\exists a_x\in[0,B-d]\quad\forall s\in[a_x,a_x+d]\quad T(x,s)\ge H. \tag{各点}
@@ -32,7 +32,7 @@ $A=[0,1]$、$B=3$、$d=1$、$H=0$ とし、
 
 \needspace{16\baselineskip}
 \statement{定理}{（有限の測定から得る下界）}
-定義14.1の $A$ と区間 $I=[a,a+d]\subset[0,B]$ を固定する。任意の $x,y\in A$、$s,t\in I$ に対し、既知の定数 $K_x,K_t\ge0$ により
+定義14.1の $A$ と区間 $I=[a,a+d]\subseteq[0,B]$ を固定する。任意の $x,y\in A$、$s,t\in I$ に対し、既知の定数 $K_x,K_t\ge0$ により
 \[
  |T(x,s)-T(y,t)|\le K_x|x-y|+K_t|s-t|
 \]
