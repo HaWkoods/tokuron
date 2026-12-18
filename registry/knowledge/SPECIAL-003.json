@@ -69,7 +69,7 @@
     },
     {
       "path": "lectures/SPECIAL-003/15.tex",
-      "blob_sha": "16e985def7c9f457cfa0bf40e2d53eb3b44c28e0"
+      "blob_sha": "5cb51e93333eacfe954cb9012cc2fe53bb53a206"
     }
   ],
   "source_notes": "初稿確認版。章内の外部参照は各回の前提範囲も含む。通常科目の学期に算入しない。明示参照と先行関係の全件の論理監査は未完了。各資料の書誌・採用理由・Mathlibとの相違と照合範囲は plans/SPECIAL-003.md を参照。",
@@ -786,7 +786,7 @@
     {
       "lecture": 15,
       "source_path": "lectures/SPECIAL-003/15.tex",
-      "source_blob_sha": "16e985def7c9f457cfa0bf40e2d53eb3b44c28e0",
+      "source_blob_sha": "5cb51e93333eacfe954cb9012cc2fe53bb53a206",
       "line_start": 1,
       "line_end": 3,
       "text_tex": "\\lecture{低温域の長さを最大にする停止時刻}\n\\uses{第12--14回、微分積分学 II 5.10、解析学 II 1.6、2.5、4.5、4.7。文献5の第2節、文献6の1.2節。}\nいったん高温になってから冷えた部分を、最初から低温だった部分と区別したい。そこで各点が経験した最高温度を使う。本回は加熱中の温度場を一つ固定し、どの時刻までその加熱を続けるかだけを選ぶ。評価の終点もその時刻とする。"
@@ -794,7 +794,7 @@
     {
       "lecture": 15,
       "source_path": "lectures/SPECIAL-003/15.tex",
-      "source_blob_sha": "16e985def7c9f457cfa0bf40e2d53eb3b44c28e0",
+      "source_blob_sha": "5cb51e93333eacfe954cb9012cc2fe53bb53a206",
       "line_start": 32,
       "line_end": 34,
       "text_tex": "\n\n\\needspace{13\\baselineskip}"
@@ -802,7 +802,7 @@
     {
       "lecture": 15,
       "source_path": "lectures/SPECIAL-003/15.tex",
-      "source_blob_sha": "16e985def7c9f457cfa0bf40e2d53eb3b44c28e0",
+      "source_blob_sha": "5cb51e93333eacfe954cb9012cc2fe53bb53a206",
       "line_start": 46,
       "line_end": 49,
       "text_tex": "\n\n\\lead{何が単調なのか}\n各点の温度が途中で下がってもこの証明は変わらない。使ったのは、履歴全体で判定する集合の包含関係である。後で停止しても集合の長さが変わらない場合があるため、最適時刻の一意性までは主張していない。"
@@ -810,23 +810,15 @@
     {
       "lecture": 15,
       "source_path": "lectures/SPECIAL-003/15.tex",
-      "source_blob_sha": "16e985def7c9f457cfa0bf40e2d53eb3b44c28e0",
+      "source_blob_sha": "5cb51e93333eacfe954cb9012cc2fe53bb53a206",
       "line_start": 68,
-      "line_end": 96,
-      "text_tex": "\n\n\\needspace{14\\baselineskip}\n\\begin{center}\n\\begin{tikzpicture}[x=10cm,y=5cm,>=Stealth,font=\\small]\n\\fill[pale] (0,0) rectangle (.3,.51);\n\\fill[sand] (.8,.41) rectangle (1,.51);\n\\draw[gray!60] (0,0) rectangle (1,.76);\n\\draw[->] (0,0)--(1.09,0) node[right] {$x$};\n\\draw[->] (0,0)--(0,.84) node[above] {$s$};\n\\draw[sea,very thick,domain=0:.774596,samples=75] plot (\\x,{.60-\\x*\\x});\n\\draw[fire,very thick,domain=.53852:1,samples=70] plot (\\x,{1.05-\\x*\\x});\n\\draw[dashed] (0,.51)--(1,.51);\n\\draw[fire,dotted,thick] (.8,0)--(.8,.51) (.8,.41)--(1,.41);\n\\draw[sea,dotted,thick] (.3,0)--(.3,.51);\n\\foreach \\x/\\v in {.3/0.30,.8/0.80,1/1}{\\node[below] at (\\x,0) {$\\v$};}\n\\node[below left] at (0,0) {$0$};\\node[left] at (0,.51) {$0.51$};\n\\node[sea] at (.15,.24) {低温域};\n\\node[fire] at (.90,.64) {保持区間};\n\\draw[->,fire] (.90,.59)--(.90,.47);\n\\node[right] at (1,.41) {$0.41$};\n\\node[sea] at (.17,.693) {$T=0.60$};\n\\node[fire] at (.43,.69) {$T=1.05$};\n\\draw[->,fire] (.5,.68)--(.626,.658);\n\\end{tikzpicture}\n\\figtitle{横が位置、縦が時間。破線は停止時刻である。左の長方形では全履歴で低温が保たれ、右の小さな長方形では外層全体が必要な時間だけ高温に保たれる。}\n\\end{center}\n\n\\exercise"
+      "line_end": 99,
+      "text_tex": "\n\n\\lead{残る自由度}\n停止後の冷却まで含めれば、異なる停止時刻に対する温度場は停止後に枝分かれする。比較する二つの履歴は単純な制限関係にない。境界温度そのものを選ぶ問題でも同じ障害が生じる。さらに低温域の長さを品質や衛生に結び付けるには、温度が材料に与える変化と、適用される条件をそれぞれ検討する必要がある。\n\n\\needspace{14\\baselineskip}\n\\begin{center}\n\\begin{tikzpicture}[x=10cm,y=5cm,>=Stealth,font=\\small]\n\\fill[pale] (0,0) rectangle (.3,.51);\n\\fill[sand] (.8,.41) rectangle (1,.51);\n\\draw[gray!60] (0,0) rectangle (1,.76);\n\\draw[->] (0,0)--(1.09,0) node[right] {$x$};\n\\draw[->] (0,0)--(0,.84) node[above] {$s$};\n\\draw[sea,very thick,domain=0:.774596,samples=75] plot (\\x,{.60-\\x*\\x});\n\\draw[fire,very thick,domain=.53852:1,samples=70] plot (\\x,{1.05-\\x*\\x});\n\\draw[dashed] (0,.51)--(1,.51);\n\\draw[fire,dotted,thick] (.8,0)--(.8,.51) (.8,.41)--(1,.41);\n\\draw[sea,dotted,thick] (.3,0)--(.3,.51);\n\\foreach \\x/\\v in {.3/0.30,.8/0.80,1/1}{\\node[below] at (\\x,0) {$\\v$};}\n\\node[below left] at (0,0) {$0$};\\node[left] at (0,.51) {$0.51$};\n\\node[sea] at (.15,.24) {低温域};\n\\node[fire] at (.90,.64) {保持区間};\n\\draw[->,fire] (.90,.59)--(.90,.47);\n\\node[right] at (1,.41) {$0.41$};\n\\node[sea] at (.17,.693) {$T=0.60$};\n\\node[fire] at (.43,.69) {$T=1.05$};\n\\draw[->,fire] (.5,.68)--(.626,.658);\n\\end{tikzpicture}\n\\figtitle{横が位置、縦が時間。破線は停止時刻である。左の長方形では全履歴で低温が保たれ、右の小さな長方形では外層全体が必要な時間だけ高温に保たれる。}\n\\end{center}\n\n\\exercise"
     },
     {
       "lecture": 15,
       "source_path": "lectures/SPECIAL-003/15.tex",
-      "source_blob_sha": "16e985def7c9f457cfa0bf40e2d53eb3b44c28e0",
-      "line_start": 105,
-      "line_end": 108,
-      "text_tex": "\n\n\\lead{残る自由度}\n停止後の冷却まで含めれば、異なる停止時刻に対する温度場は停止後に枝分かれする。比較する二つの履歴は単純な制限関係にない。境界温度そのものを選ぶ問題でも同じ障害が生じる。さらに低温域の長さを品質や衛生に結び付けるには、温度が材料に与える変化と、適用される条件をそれぞれ検討する必要がある。"
-    },
-    {
-      "lecture": 15,
-      "source_path": "lectures/SPECIAL-003/15.tex",
-      "source_blob_sha": "16e985def7c9f457cfa0bf40e2d53eb3b44c28e0",
+      "source_blob_sha": "5cb51e93333eacfe954cb9012cc2fe53bb53a206",
       "line_start": 121,
       "line_end": 123,
       "text_tex": "\n\n\\noindent 例題15.4の $0.30$ は、この加熱履歴を使い、保持を停止前に済ませる限り、どのような冷却を続けても越えられない値である。冷却中にこの上界を保てるかが次の問題となる。"
@@ -3439,7 +3431,7 @@
       "has_proof_or_solution": false,
       "status": "in_text",
       "source_path": "lectures/SPECIAL-003/15.tex",
-      "source_blob_sha": "16e985def7c9f457cfa0bf40e2d53eb3b44c28e0",
+      "source_blob_sha": "5cb51e93333eacfe954cb9012cc2fe53bb53a206",
       "line_start": 5,
       "line_end": 15,
       "explicit_number_refs": [],
@@ -3471,7 +3463,7 @@
       "has_proof_or_solution": true,
       "status": "proof_or_solution_in_text",
       "source_path": "lectures/SPECIAL-003/15.tex",
-      "source_blob_sha": "16e985def7c9f457cfa0bf40e2d53eb3b44c28e0",
+      "source_blob_sha": "5cb51e93333eacfe954cb9012cc2fe53bb53a206",
       "line_start": 17,
       "line_end": 32,
       "explicit_number_refs": [
@@ -3505,7 +3497,7 @@
       "has_proof_or_solution": true,
       "status": "proof_or_solution_in_text",
       "source_path": "lectures/SPECIAL-003/15.tex",
-      "source_blob_sha": "16e985def7c9f457cfa0bf40e2d53eb3b44c28e0",
+      "source_blob_sha": "5cb51e93333eacfe954cb9012cc2fe53bb53a206",
       "line_start": 35,
       "line_end": 46,
       "explicit_number_refs": [
@@ -3541,7 +3533,7 @@
       "has_proof_or_solution": true,
       "status": "proof_or_solution_in_text",
       "source_path": "lectures/SPECIAL-003/15.tex",
-      "source_blob_sha": "16e985def7c9f457cfa0bf40e2d53eb3b44c28e0",
+      "source_blob_sha": "5cb51e93333eacfe954cb9012cc2fe53bb53a206",
       "line_start": 51,
       "line_end": 68,
       "explicit_number_refs": [
@@ -3576,9 +3568,9 @@
       "has_proof_or_solution": true,
       "status": "proof_or_solution_in_text",
       "source_path": "lectures/SPECIAL-003/15.tex",
-      "source_blob_sha": "16e985def7c9f457cfa0bf40e2d53eb3b44c28e0",
-      "line_start": 97,
-      "line_end": 100,
+      "source_blob_sha": "5cb51e93333eacfe954cb9012cc2fe53bb53a206",
+      "line_start": 100,
+      "line_end": 103,
       "explicit_number_refs": [
         "15.4"
       ],
@@ -3610,9 +3602,9 @@
       "has_proof_or_solution": true,
       "status": "proof_or_solution_in_text",
       "source_path": "lectures/SPECIAL-003/15.tex",
-      "source_blob_sha": "16e985def7c9f457cfa0bf40e2d53eb3b44c28e0",
-      "line_start": 102,
-      "line_end": 105,
+      "source_blob_sha": "5cb51e93333eacfe954cb9012cc2fe53bb53a206",
+      "line_start": 105,
+      "line_end": 108,
       "explicit_number_refs": [
         "15.1",
         "15.3"
@@ -3646,7 +3638,7 @@
       "has_proof_or_solution": true,
       "status": "proof_or_solution_in_text",
       "source_path": "lectures/SPECIAL-003/15.tex",
-      "source_blob_sha": "16e985def7c9f457cfa0bf40e2d53eb3b44c28e0",
+      "source_blob_sha": "5cb51e93333eacfe954cb9012cc2fe53bb53a206",
       "line_start": 110,
       "line_end": 121,
       "explicit_number_refs": [
