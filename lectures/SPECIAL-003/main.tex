@@ -8,8 +8,11 @@
 \definecolor{pale}{HTML}{E0F2F0}
 \definecolor{sand}{HTML}{FAEADC}
 \hypersetup{pdftitle={加熱の数理 I　熱力学と伝熱の基礎},pdfauthor={特論}}
-\tokuronheader{加熱の数理 I\quad 熱力学と伝熱の基礎\qquad 初稿確認版（執筆中）}
-\newcommand{\uses}[1]{\par\noindent{\small\color{sea}\textbf{前提と参照}\quad #1}\par\medskip}
+\tokuronheader{加熱の数理 I\quad 熱力学と伝熱の基礎\qquad 第2稿・改訂確認版}
+\newcommand{\uses}[1]{\par\noindent\hypertarget{logic\arabic{section}}{}{\small\color{sea}\textbf{数学の前提}\quad #1\hfill\mbox{\hyperlink{phys\arabic{section}}{\textbf{物理解説へ}\,$\rightarrow$}}}\par\medskip}
+\newcommand{\physnote}[2]{\par\medskip\noindent\hypertarget{phys#1}{}{\color{fire}\textbf{第#1回\quad #2}}\hfill{\small\color{sea}\hyperlink{logic#1}{$\leftarrow$\,数学本文へ}}\par\smallskip}
+\newcommand{\physsection}[1]{\clearpage\phantomsection\section*{\textcolor{fire}{物理的な意味}\quad #1}}
+\newcommand{\setup}{\par\medskip\noindent{\color{sea}\textbf{数学の設定}}\quad\ignorespaces}
 \newcommand{\lead}[1]{\par\medskip\noindent\textbf{\textcolor{sea}{#1}}\quad\ignorespaces}
 \newcommand{\exercise}{\par\medskip\needspace{6\baselineskip}\noindent\textcolor{sea}{\textbf{演習と解答}\quad\hrulefill}\par}
 \newcommand{\ans}{\par\smallskip\noindent\textbf{解答}\quad\ignorespaces}
@@ -22,10 +25,10 @@
 \newcommand{\figtitle}[1]{\par\smallskip{\small #1}\par}
 \begin{document}
 \thispagestyle{empty}
-\noindent{\color{sea}\sffamily\bfseries 特論\qquad SPECIAL-003\hfill 初稿確認版（執筆中）}\par
+\noindent{\color{sea}\sffamily\bfseries 特論\qquad SPECIAL-003\hfill 第2稿・改訂確認版}\par
 \noindent{\color{sea}\rule{\linewidth}{1.2pt}}\par\bigskip
 \noindent{\Huge\bfseries 加熱の数理 I}\qquad{\LARGE 熱力学と伝熱の基礎}\par\bigskip
-\noindent 物体の外層を決められた時間だけ高温に保つ。この間も低温のままでいられる部分は、どれほどあるだろうか。熱の収支から出発し、最後に一枚の平板について、この長さを最大にする加熱の停止時刻を求める。\par
+\noindent 関数 $T(x,t)$ が指定した領域で一定時間、高い値をとるとする。その間、低い値を保てる部分はどれほど残るか。二項関係から始め、最後にこの長さを最大にする停止時刻を求める。\par
 \begingroup
 \makeatletter
 \renewcommand{\contentsname}{全15回の構成}
@@ -33,8 +36,10 @@
 \makeatother
 \tableofcontents
 \endgroup
-\lead{読み始める前に}
-微分積分学 I・II を前提とする。後半で偏微分方程式論 I の比較原理と解析学 II の測度を参照する。無次元例の値は講義用に選んだ。外層の保持条件と低温域の定義は数学上の仮定である。この冊子の計算から食肉の衛生上の適否や生食可能な量は判定できない。\par
+\lead{数学だけで読む}
+第1--15回は集合と写像、微分積分学 I・II を前提とし、後半で偏微分方程式論 I と解析学 II を参照する。定義は記号や条件の意味を定め、公理は考察する対象に課す仮定を示す。定理・命題はそれらから導く。\par
+\lead{物理との対応を読む}
+各回の「物理解説へ」から、同じ記号を現象と対応させる巻末の解説に移れる。解説にしか出てこない知識は、証明にも演習にも使わない。\par
 \vfill\noindent{\small 2026年12月19日\hfill 形式検証・全項目の査読は未完了}
 \input{01.tex}
 \input{02.tex}
@@ -51,10 +56,11 @@
 \input{13.tex}
 \input{14.tex}
 \input{15.tex}
+\input{physics.tex}
 \clearpage
 \section*{参考文献と次の課題}
 \addcontentsline{toc}{section}{参考文献と次の課題}
-\noindent 各回冒頭の文献番号は本頁の番号を指す。リンクは書名・論文名に付した。問題の数値と模式図は講義用に構成した。
+\noindent 巻末の物理解説にある文献番号は本頁の番号を指す。リンクは書名・論文名に付した。問題の数値と模式図は講義用に構成した。
 \begin{enumerate}
 \item 上田正仁『\href{https://cat.phys.s.u-tokyo.ac.jp/lecture/TD_20/Thermodynamics_0710.pdf}{熱力学講義ノート}』2020年7月10日版。第3章、4.1--4.3、4.6節。熱平衡と温度の導入、仕事の向き、熱容量の定義に用いた。
 \item J.~H. Lienhard V and J.~H. Lienhard IV,
