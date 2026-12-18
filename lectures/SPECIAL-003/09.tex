@@ -1,0 +1,54 @@
+\lecture{厚さと時間の尺度}
+\uses{第6--8回、微分積分学 II 7.2。文献2の5.2--5.3節。}
+平板の厚さを2倍にしたら、同じ温度分布を得るまでに4倍の時間がかかるだろうか。内部の方程式を無次元化し、次に境界でも同じ変換が成り立つか調べる。
+
+\statement{定義}{（熱拡散率と無次元数）}
+熱伝導率 $k$、体積熱容量 $b$、熱伝達率 $h$、代表長さ $L$ は正の定数とする。熱拡散率 $\alpha$、時刻 $t\ge0$ の Fourier 数 $\Fo$、Biot 数 $\Bi$ を
+\[
+ \alpha=\frac{k}{b},\qquad \Fo=\frac{\alpha t}{L^2},\qquad
+ \Bi=\frac{hL}{k}
+\]
+で定める。$\alpha$ の単位は $\mathrm{m^2/s}$ である。$\Fo$ は経過時間と拡散の時間尺度 $L^2/\alpha$ の比、$\Bi$ は同じ面積の板の伝導抵抗と表面の熱伝達抵抗の比である。
+
+\statement{命題}{（平板の無次元化）}
+$0\le x\le L$ の平板で $T_t=\alpha T_{xx}$ とし、左端を断熱、右端で $-kT_x=h(T-\amb)$ とする。周囲温度 $\amb$ は定数とする。時間について一階、空間について二階の連続な偏導関数をもつ解を考える。任意の定数 $\Delta>0$ で
+\[
+ y=x/L,\quad s=\alpha t/L^2,\quad
+ u(y,s)=\frac{T(Ly,L^2s/\alpha)-\amb}{\Delta}
+\]
+とおく。このとき温度の式と境界条件はそれぞれ
+\[
+ u_s=u_{yy},\qquad u_y(0,s)=0,\qquad -u_y(1,s)=\Bi\,u(1,s)
+\]
+に移る。逆の変換も成り立つ。
+\proofhead
+与えられた $\Delta$ を固定する。逆表示 $T(x,t)=\amb+\Delta u(x/L,\alpha t/L^2)$ に連鎖律を適用すると
+\[
+ T_t=\Delta\frac{\alpha}{L^2}u_s,\qquad
+ T_x=\frac{\Delta}{L}u_y,\qquad T_{xx}=\frac{\Delta}{L^2}u_{yy}.
+\]
+内部の等式を $\Delta\alpha/L^2$ で、右端の等式を $k\Delta/L$ で割ると所望の式になる。左端では $T_x=0$ と $u_y=0$ が同値である。各除数は正なので手順は逆にたどれる。\proofend
+
+\statement{例題}{（厚さを2倍にするとき）}
+命題9.2で熱物性値と周囲温度、温度尺度を固定する。長さを $L$ から $2L$ に変え、無次元の問題を保つにはどのように条件を変えればよいか。
+\solutionhead
+新しい熱伝達率を $\widetilde h$、対応する時刻を $\widetilde t$ とする。二つの無次元数が一致する条件は
+\[
+ \frac{\alpha\widetilde t}{4L^2}=\frac{\alpha t}{L^2},\qquad
+ \frac{2\widetilde h L}{k}=\frac{hL}{k}.
+\]
+従って $\widetilde t=4t$、$\widetilde h=h/2$。初期分布も同じ $y$ で一致させる。元の解から $\widetilde T(x,t)=T(x/2,t/4)$ と置けば新しい問題の解を構成できる。解の一意性は第13回で扱う。\proofend
+
+\lead{相似が破れる箇所}
+$h$ をそのままにすると $\Bi$ は2倍になる。元の無次元解が新しい境界条件まで満たすなら、二式の差より $\Bi\,u(1,s)=0$。表面温度が周囲温度と異なる時刻が一つでもあれば、この一致は起きない。
+
+\exercise
+\statement{問}{（二つの時間尺度）}
+断面積 $A>0$、厚さ $L$ の平板を片面だけで加熱する。板全体の熱容量 $bAL$ を熱伝達率と面積の積 $hA$ で割った時間を $\tau_h$ とする。$(L^2/\alpha)/\tau_h$ を求めよ。
+\ans
+$\tau_h=bL/h$ より $(L^2b/k)/(bL/h)=hL/k=\Bi$ である。内部の拡散にかかる時間と外部との熱交換にかかる時間を比較している。\proofend
+
+\statement{問}{（周囲温度の時間依存性）}
+命題9.2で周囲温度を微分可能な $G(t)$ に変え、$T=G(t)+\Delta u(y,s)$ とおく。内部の方程式はどう変わるか。
+\ans
+$T_t$ に $G'(t)$ が加わり、$T_{xx}$ は変わらない。従って $u_s=u_{yy}-L^2G'(L^2s/\alpha)/(\alpha\Delta)$ となる。基準温度の動きが右辺に現れる。\proofend

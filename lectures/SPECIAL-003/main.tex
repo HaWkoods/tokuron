@@ -1,0 +1,72 @@
+% !TeX program = pLaTeX
+\documentclass[a4paper,11pt,nomag,dvipdfmx]{jsarticle}
+\input{../../tex/tokuron-preamble.tex}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{sea}{HTML}{00625D}
+\definecolor{fire}{HTML}{AC451C}
+\definecolor{pale}{HTML}{E0F2F0}
+\definecolor{sand}{HTML}{FAEADC}
+\hypersetup{pdftitle={加熱の数理 I　熱力学と伝熱の基礎},pdfauthor={特論}}
+\tokuronheader{加熱の数理 I\quad 熱力学と伝熱の基礎\qquad 初稿確認版（執筆中）}
+\newcommand{\uses}[1]{\par\noindent{\small\color{sea}\textbf{前提と参照}\quad #1}\par\medskip}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{\textcolor{sea}{#1}}\quad\ignorespaces}
+\newcommand{\exercise}{\par\medskip\needspace{6\baselineskip}\noindent\textcolor{sea}{\textbf{演習と解答}\quad\hrulefill}\par}
+\newcommand{\ans}{\par\smallskip\noindent\textbf{解答}\quad\ignorespaces}
+\newcommand{\dd}{\,d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\un}[1]{\,\mathrm{#1}}
+\newcommand{\amb}{T_{\infty}}
+\newcommand{\Fo}{\mathrm{Fo}}
+\newcommand{\Bi}{\mathrm{Bi}}
+\newcommand{\figtitle}[1]{\par\smallskip{\small #1}\par}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\color{sea}\sffamily\bfseries 特論\qquad SPECIAL-003\hfill 初稿確認版（執筆中）}\par
+\noindent{\color{sea}\rule{\linewidth}{1.2pt}}\par\bigskip
+\noindent{\Huge\bfseries 加熱の数理 I}\qquad{\LARGE 熱力学と伝熱の基礎}\par\bigskip
+\noindent 物体の外層を決められた時間だけ高温に保つ。この間も低温のままでいられる部分は、どれほどあるだろうか。熱の収支から出発し、最後に一枚の平板について、この長さを最大にする加熱の停止時刻を求める。\par
+\begingroup
+\makeatletter
+\renewcommand{\contentsname}{全15回の構成}
+\renewcommand*{\l@section}[2]{\addvspace{2pt}\@dottedtocline{1}{0em}{2.4em}{#1}{#2}}
+\makeatother
+\tableofcontents
+\endgroup
+\lead{読み始める前に}
+微分積分学 I・II を前提とする。後半で偏微分方程式論 I の比較原理と解析学 II の測度を参照する。無次元例の値は講義用に選んだ。外層の保持条件と低温域の定義は数学上の仮定である。この冊子の計算から食肉の衛生上の適否や生食可能な量は判定できない。\par
+\vfill\noindent{\small 2026年12月19日\hfill 形式検証・全項目の査読は未完了}
+\input{01.tex}
+\input{02.tex}
+\input{03.tex}
+\input{04.tex}
+\input{05.tex}
+\input{06.tex}
+\input{07.tex}
+\input{08.tex}
+\input{09.tex}
+\input{10.tex}
+\input{11.tex}
+\input{12.tex}
+\input{13.tex}
+\input{14.tex}
+\input{15.tex}
+\clearpage
+\section*{参考文献と次の課題}
+\addcontentsline{toc}{section}{参考文献と次の課題}
+\noindent 各回冒頭の文献番号は本頁の番号を指す。リンクは書名・論文名に付した。問題の数値と模式図は講義用に構成した。
+\begin{enumerate}
+\item 上田正仁『\href{https://cat.phys.s.u-tokyo.ac.jp/lecture/TD_20/Thermodynamics_0710.pdf}{熱力学講義ノート}』2020年7月10日版。第3章、4.1--4.3、4.6節。熱平衡と温度の導入、仕事の向き、熱容量の定義に用いた。
+\item J.~H. Lienhard V and J.~H. Lienhard IV,
+\href{https://ahtt.mit.edu/}{\textit{A Heat Transfer Textbook}}, 6th ed., version 6.00, Phlogiston Press, 2024.
+1.2--1.3節、特に17--23頁、2.1--2.3、4.3、5.2--5.3節。伝導、境界を通る熱の移動、定常熱抵抗、集中熱容量法と平板の非定常問題を参照した。
+\item 石渡奈緒美・福岡美香・為後彰宏・酒井昇「\href{https://doi.org/10.11301/jsfe.14.19}{真空調理法に基づく畜肉加熱処理時のタンパク質変性分布および微生物挙動の予測}」『日本食品工学会誌』14巻、2013年。3.2、4.2.1節、図2・3、表1。冷却に移ってからの中心温度の変化を第12回の動機とした。
+\item 全国食肉事業協同組合連合会『\href{https://ajmic.or.jp/book/2014/eisei_3.pdf}{生食用牛肉加工マニュアル}』2014年、42--44頁。測温位置と記録時刻を区別する具体例として第14回で参照した。
+\item 柴田（石渡）奈緒美「\href{https://doi.org/10.11301/jsfe.20580}{畜肉加熱調理過程における熱移動と反応に関する研究}」『日本食品工学会誌』2020年、第2節。温度とタンパク質の未変性度を区別する際に参照した。
+\item P. Philip, \href{https://www.math.lmu.de/~philip/publications/lectureNotes/philipPeter_OptimalControlOfPDE.pdf}{\textit{Optimal Control of Partial Differential Equations}}, 2013, 1.2節、特に1.2.2節。境界で与える量を操作する問題と、第15回の停止時刻だけを選ぶ問題との関係を考えるための資料。
+\end{enumerate}
+\lead{次に解く問題}
+初期温度が一様な平板に、外部から時間とともに変化する温度を与えたい。境界条件を切り替えた時刻に内部のどこが最高温度に達しているかは、あらかじめ決まらない。第II期では平板の非定常熱伝導を解き、第12回の二つの温度で見た現象を連続な温度分布で調べる。\par
+\lead{応用への条件}
+測温値、材料の物性値、品質の指標、適用される規格はそれぞれ根拠が異なる。文献3--5の一例を他の材料や条件に適用するには独立した検証を要する。本巻の例題に衛生上の基準値は設定していない。
+\end{document}

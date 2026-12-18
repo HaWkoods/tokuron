@@ -1,0 +1,69 @@
+\lecture{全体が冷えても中心は温まる}
+\uses{第2、11回、微分積分学 I 12.6、微分積分学 II 3.3。文献3の4.2.1節。}
+文献3には、冷却に移った後も中心温度が上がる例がある。問11.5の一つの温度ではこの現象を記述できない。そこで外層と中心を別々の系とし、両者の間で熱が移る最小限のモデルを作る。以下の係数と初期値は計算用に選んだ無次元量である。
+
+\statement{定義}{（二つの熱容量）}
+冷却開始からの無次元時間を $s\ge0$、一定の周囲温度を基準とした外層と中心の温度をそれぞれ $S(s),C(s)$ とする。熱容量を順に $2,1$、外層から外部への移動率を $4S$、外層から中心への移動率を $2(S-C)$ と置く。収支は
+\[
+ 2S'=-4S-2(S-C),\qquad C'=2(S-C),\qquad S(0)=1,\ C(0)=0.
+\]
+すなわち $S'=-3S+C$ である。中心と外部の間には直接の熱交換を置かない。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small]
+\node[draw,rounded corners,minimum width=2.3cm,minimum height=1cm] (a) at (0,0){周囲 $0$};
+\node[draw=fire,fill=sand,minimum width=2.3cm,minimum height=1cm] (b) at (5,0){外層 $S$};
+\node[draw=sea,fill=pale,minimum width=2.3cm,minimum height=1cm] (c) at (10,0){中心 $C$};
+\draw[->,thick,fire] (b)--(a) node[midway,above] {$4S$};
+\draw[->,thick,sea] (b)--(c) node[midway,above] {$2(S-C)$};
+\end{tikzpicture}
+\figtitle{矢印は正の流れの向き。二つの収支を足すと、内部で渡した分は相殺される。}
+\end{center}
+
+\statement{命題}{（冷却中の解）}
+定義12.1の連立方程式は唯一の連続微分可能な解をもち、
+\[
+ S(s)=\tfrac13e^{-s}+\tfrac23 e^{-4s},\qquad
+ C(s)=\tfrac23(e^{-s}-e^{-4s})
+\]
+である。任意の有限時刻で全エネルギー $E=2S+C$ は減少している。
+\proofhead
+二つの線形結合を $U=S+C$、$V=2S-C$ とおく。収支から $U'=-S-C=-U$、$V'=-8S+4C=-4V$ である。初期値は $1,2$。定理10.3により $U=e^{-s}$、$V=2e^{-4s}$。逆に $S=(U+V)/3$、$C=(2U-V)/3$ だから表示を得る。変換は可逆で、得た関数は初期値と両式を満たす。また $E'=-4S<0$ である。\proofend
+
+\statement{例題}{（中心が最も熱くなる時刻）}
+命題12.2の $C$ の最大値を求め、外層の温度と比較せよ。
+\solutionhead
+導関数を $C'(s)=\tfrac23e^{-4s}(4-e^{3s})$ と書く。唯一の零点は $s_*=(\log4)/3$ で、それより前は正、後は負である。この時刻には $e^{-4s_*}=e^{-s_*}/4$ だから
+\[
+ C(s_*)=\tfrac12\,4^{-1/3},\qquad S(s_*)=C(s_*).
+\]
+最後の等号は $C'=2(S-C)=0$ からも従う。前半では外層の方が高温で、後半では中心の方が高温である。\proofend
+
+\begin{center}
+\begin{tikzpicture}[x=5cm,y=3.55cm,>=Stealth,font=\small]
+\fill[pale] (0,0) rectangle (.462098,1);
+\draw[->] (0,0)--(2.27,0) node[right] {$s$};
+\draw[->] (0,0)--(0,1.15) node[above] {温度};
+\draw[dotted,thick] (.462098,0)--(.462098,1.02);
+\draw[fire,thick,domain=0:2.15,samples=100] plot (\x,{(exp(-\x)+2*exp(-4*\x))/3});
+\draw[sea,very thick,dashed,domain=0:2.15,samples=100] plot (\x,{2*(exp(-\x)-exp(-4*\x))/3});
+\node[left] at (0,1) {$1$};\node[below left] at (0,0) {$0$};
+\node[below] at (.462098,0) {$s_*$};\node[below] at (1,0) {$1$};\node[below] at (2,0) {$2$};
+\fill (.462098,.31498) circle (1.7pt);
+\node[fire,right] at (.78,.92) {実線　外層 $S$};
+\node[sea,right] at (.78,.75) {破線　中心 $C$};
+\draw[<-] (.48,.33)--(.84,.53) node[right] {中心の最高温度};
+\end{tikzpicture}
+\figtitle{淡色の区間は全エネルギーが減りながら中心が温まる時間を表す。}
+\end{center}
+
+\exercise
+\statement{問}{（数え落とされる時刻）}
+中心の許容上限を $K=1/4$ とする。冷却開始時と十分時間がたってからの二点の測定だけで、全期間について $C\le K$ と言えるか。
+\ans
+$C(0)=0$ で $\lim_{s\to\infty}C(s)=0$ である。一方 $4^{1/3}<2$ より $C(s_*)>1/4$ となる。二点の測定は途中の超過を捉えない。\proofend
+
+\statement{問}{（開始時に温まる条件）}
+定義12.1で初期値を実数 $S_0,C_0$ に変える。開始時に $E'<0$ と $C'>0$ が同時に成り立つ必要十分条件を求めよ。
+\ans
+$E'(0)=-4S_0$、$C'(0)=2(S_0-C_0)$ なので、条件は $S_0>0$ かつ $S_0>C_0$ である。$C_0$ の符号はこの二条件だけでは定まらない。\proofend
