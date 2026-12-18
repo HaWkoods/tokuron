@@ -39,6 +39,7 @@ $\tau>0$、$Y_0,G$ を実定数とする。$t\ge0$ で $\tau Y'=G-Y$、$Y(0)=Y_0
 \]
 と同値である。右辺は $0$ と $1$ の間にある。対数は狭義増加で、両辺の対数をとり負数 $-\tau$ を掛けると不等号が逆転する。\proofend
 
+\needspace{9\baselineskip}
 \statement{例題}{（残りの温度差）}
 $Y_0<G$ とする。初めの温度差の半分を解消する時間と、さらに残りの半分を解消する時間を比べよ。
 \solutionhead
@@ -46,6 +47,21 @@ $Y_0<G$ とする。初めの温度差の半分を解消する時間と、さら
 
 \lead{最終目標から見た限界}
 全位置に同じ $Y(t)$ を与えると、閾値 $K$ 以下の部分は全体か空集合のどちらかになる。非空の外層に $H>K$ 以上を課した瞬間、同じ物体のどこにも低温の部分は残らない。このモデルだけで外層と中心を別々に設計することはできない。
+
+\begin{center}
+\begin{tikzpicture}[x=2.55cm,y=3.1cm,>=Stealth,font=\small]
+\draw[->] (0,0)--(4.05,0) node[right] {$t/\tau$};
+\draw[->] (0,0)--(0,1.21);
+\draw[sea,very thick,domain=0:3.9,samples=80] plot (\x,{exp(-\x)});
+\draw[dashed] (0,.5)--(.693147,.5)--(.693147,0);
+\draw[dashed] (0,.25)--(1.386294,.25)--(1.386294,0);
+\node[below] at (.693147,0) {$\log 2$};\node[below] at (1.386294,0) {$\log 4$};
+\node[left] at (0,1) {$1$};\node[left] at (0,.5) {$1/2$};\node[left] at (0,.25) {$1/4$};
+\node[sea] at (2.35,.73) {$\displaystyle\frac{G-Y(t)}{G-Y_0}=e^{-t/\tau}$};
+\end{tikzpicture}
+\figtitle{残った温度差の比を実線で描いた。破線はその比が半分、さらに半分になる時刻を示す。}
+\end{center}
+\noindent 例えば初めの温度差の半分が残る時刻 $t_{1/2}$ を測れば、モデルから $\tau=t_{1/2}/\log2$ と逆算できる。体積熱容量と板厚が既知なら $h=bL/\tau$ まで分かる。未知の $b,h$ を一つの $\tau$ から別々に求めることはできない。
 
 \exercise
 \statement{問}{（飽和）}
