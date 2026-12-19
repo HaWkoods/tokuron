@@ -1,0 +1,3793 @@
+{
+  "schema_version": 1,
+  "course_id": "SPECIAL-004",
+  "title": "複素解析嫌いのための複素解析",
+  "semester": null,
+  "classification": "special_lecture",
+  "source_path": "lectures/SPECIAL-004/main.tex",
+  "source_blob_sha": "9a92c787c52b59517c30cdc5db99871ad73a7834",
+  "source_files": [
+    {
+      "path": "lectures/SPECIAL-004/01.tex",
+      "blob_sha": "218c02655340ad7f4f36c622e6c3fd42c5592210"
+    },
+    {
+      "path": "lectures/SPECIAL-004/02.tex",
+      "blob_sha": "affedad64160235c7dc685d1ce64ec293995785d"
+    },
+    {
+      "path": "lectures/SPECIAL-004/03.tex",
+      "blob_sha": "4d3d3dd693d839a68a5bb89f9994b1946cdcab1b"
+    },
+    {
+      "path": "lectures/SPECIAL-004/04.tex",
+      "blob_sha": "8171c62427dc6bc4ba3af6caac68698209076609"
+    },
+    {
+      "path": "lectures/SPECIAL-004/05.tex",
+      "blob_sha": "07c0c5846dd163af491af838c2bb5c2c05278975"
+    },
+    {
+      "path": "lectures/SPECIAL-004/06.tex",
+      "blob_sha": "130517c5f8c122b4ad66c1ca0434842e688ae025"
+    },
+    {
+      "path": "lectures/SPECIAL-004/07.tex",
+      "blob_sha": "f379c5ed69e9e4009fc2ac5f9befb9e5b74718f4"
+    },
+    {
+      "path": "lectures/SPECIAL-004/08.tex",
+      "blob_sha": "a89ca812d8dfa7b7ca9e6f29d7f2f6eaa1c22ced"
+    },
+    {
+      "path": "lectures/SPECIAL-004/09.tex",
+      "blob_sha": "9f57e126b64d547b6fa7737236156da049920fd2"
+    },
+    {
+      "path": "lectures/SPECIAL-004/10.tex",
+      "blob_sha": "8cd53c30f2a377e9155570282e8257d42c7c260f"
+    },
+    {
+      "path": "lectures/SPECIAL-004/11.tex",
+      "blob_sha": "2364bca0e7c49751fa39f0ad6c52ffb797ec4143"
+    },
+    {
+      "path": "lectures/SPECIAL-004/12.tex",
+      "blob_sha": "a600c518651c78dfe5dda0c7616f2b762580fd6a"
+    },
+    {
+      "path": "lectures/SPECIAL-004/13.tex",
+      "blob_sha": "43c51088e5815f4976a08ddeb5d1e09b82590826"
+    },
+    {
+      "path": "lectures/SPECIAL-004/14.tex",
+      "blob_sha": "f79d6405b9df1c8a5db7d2fc39b685ced1b22602"
+    },
+    {
+      "path": "lectures/SPECIAL-004/15.tex",
+      "blob_sha": "031ff31e7f69a11c575d0ed4cb6dd76619f6f9f6"
+    },
+    {
+      "path": "lectures/SPECIAL-004/main.tex",
+      "blob_sha": "9a92c787c52b59517c30cdc5db99871ad73a7834"
+    },
+    {
+      "path": "lectures/SPECIAL-004/notes.tex",
+      "blob_sha": "3a000cf4d5174ae6f74b503deb7da6d52ad21564"
+    }
+  ],
+  "numbering": "各回共通、補題は P。本文と証明・解答の正確な範囲は source、番号なしの図や導入は unnumbered。",
+  "counts": {
+    "定義": 16,
+    "命題": 12,
+    "例": 7,
+    "定理": 29,
+    "問": 30,
+    "系": 12,
+    "補題": 5,
+    "例題": 6
+  },
+  "total": 117,
+  "lectures": [
+    {
+      "lecture": 1,
+      "title": "平面に複素数を掛けるとは何か",
+      "knowledge_ids": [
+        "SPECIAL-004-D-1.1",
+        "SPECIAL-004-P-1.2",
+        "SPECIAL-004-E-1.3",
+        "SPECIAL-004-T-1.4",
+        "SPECIAL-004-P-1.5",
+        "SPECIAL-004-Q-1.6",
+        "SPECIAL-004-Q-1.7"
+      ],
+      "prior_knowledge_ids": [
+        "LIN1-A4-D-7.1",
+        "LIN1-A4-C-7.6",
+        "LIN1-A4-D-9.1",
+        "LIN2-P-1.13",
+        "LIN2-D-10.1"
+      ],
+      "comparison": "実行列、部分体、複素構造の直接構成。",
+      "assumptions": "線形代数学 I・II（基底、行列表示、内積）、実数の演算",
+      "questions": 2
+    },
+    {
+      "lecture": 2,
+      "title": "実全微分を二つの成分に分ける",
+      "knowledge_ids": [
+        "SPECIAL-004-P-2.1",
+        "SPECIAL-004-D-2.2",
+        "SPECIAL-004-T-2.3",
+        "SPECIAL-004-C-2.4",
+        "SPECIAL-004-E-2.5",
+        "SPECIAL-004-P-2.6",
+        "SPECIAL-004-Q-2.7",
+        "SPECIAL-004-Q-2.8"
+      ],
+      "prior_knowledge_ids": [
+        "CAL2-D-6.3",
+        "CAL2-P-6.4",
+        "CAL2-P-6.6",
+        "CAL2-T-7.1",
+        "CAL2-T-7.2",
+        "ANA1-P-10.2"
+      ],
+      "comparison": "RealDeriv:75–90。標準的な実制限に二成分分解の逆向きも追加。",
+      "assumptions": "第1回、微分積分学 II 6.3--6.6、7.1--7.2（全微分と連鎖律）",
+      "questions": 2
+    },
+    {
+      "lecture": 3,
+      "title": "円を楕円にする微分、円のままにする微分",
+      "knowledge_ids": [
+        "SPECIAL-004-P-3.1",
+        "SPECIAL-004-T-3.2",
+        "SPECIAL-004-D-3.3",
+        "SPECIAL-004-C-3.4",
+        "SPECIAL-004-P-3.5",
+        "SPECIAL-004-Q-3.6",
+        "SPECIAL-004-Q-3.7"
+      ],
+      "prior_knowledge_ids": [
+        "LIN2-D-10.1",
+        "LIN2-T-10.3",
+        "CAL2-T-9.3"
+      ],
+      "comparison": "RealDeriv:88–90。最大最小伸長は平面で直接計算。",
+      "assumptions": "第2回、線形代数学 II 10.1--10.3、微分積分学 II 9.3（逆関数定理）",
+      "questions": 2
+    },
+    {
+      "lecture": 4,
+      "title": "線積分を測度として読む",
+      "knowledge_ids": [
+        "SPECIAL-004-D-4.1",
+        "SPECIAL-004-P-4.2",
+        "SPECIAL-004-T-4.3",
+        "SPECIAL-004-D-4.4",
+        "SPECIAL-004-P-4.5",
+        "SPECIAL-004-E-4.6",
+        "SPECIAL-004-Q-4.7",
+        "SPECIAL-004-Q-4.8"
+      ],
+      "prior_knowledge_ids": [
+        "MAN2-D-8.1",
+        "CAL2-T-7.2",
+        "ANA2-T-10.7",
+        "ANA2-D-15.15",
+        "ANA2-T-15.16",
+        "ANA2-D-15.18",
+        "ANA2-P-15.19",
+        "ANA2-T-8.4"
+      ],
+      "comparison": "CurveIntegral/Basic:140–152。区分的 C^1 に限定し像測度を構成。",
+      "assumptions": "微分積分学 II 7.2、多様体論 II 8.1、解析学 II 10.7、15.15--15.19",
+      "questions": 2
+    },
+    {
+      "lecture": 5,
+      "title": "三角形を縮めて原始関数を作る",
+      "knowledge_ids": [
+        "SPECIAL-004-D-5.1",
+        "SPECIAL-004-P-5.2",
+        "SPECIAL-004-P-5.3",
+        "SPECIAL-004-T-5.4",
+        "SPECIAL-004-T-5.5",
+        "SPECIAL-004-C-5.6",
+        "SPECIAL-004-Q-5.7",
+        "SPECIAL-004-Q-5.8"
+      ],
+      "prior_knowledge_ids": [
+        "TOP-T-11.2",
+        "ANA1-D-1.1",
+        "MAN2-T-9.1"
+      ],
+      "comparison": "Conway IV §8。Poincare:302–385 の結論を比較、発散定理を使わず一般の三角形で証明。",
+      "assumptions": "第4回、位相空間論 11.2（有限交叉性）、解析学 I 1（ノルム）",
+      "questions": 2
+    },
+    {
+      "lecture": 6,
+      "title": "連続な道を変形する　Cauchy の積分定理",
+      "knowledge_ids": [
+        "SPECIAL-004-D-6.1",
+        "SPECIAL-004-P-6.2",
+        "SPECIAL-004-T-6.3",
+        "SPECIAL-004-T-6.4",
+        "SPECIAL-004-E-6.5",
+        "SPECIAL-004-Q-6.6",
+        "SPECIAL-004-Q-6.7"
+      ],
+      "prior_knowledge_ids": [
+        "TOP-T-13.12",
+        "AT1-D-2.3",
+        "AT1-D-3.1",
+        "AT1-T-3.2"
+      ],
+      "comparison": "Conway IV §§5–6。原始関数の増分を連続道へ拡張。",
+      "assumptions": "第4--5回、位相空間論 13.12、代数的位相幾何学 I 2.3、3（道と基本群）",
+      "questions": 2
+    },
+    {
+      "lecture": 7,
+      "title": "基本群のどの部分を積分は検出するか",
+      "knowledge_ids": [
+        "SPECIAL-004-D-7.1",
+        "SPECIAL-004-T-7.2",
+        "SPECIAL-004-P-7.3",
+        "SPECIAL-004-E-7.4",
+        "SPECIAL-004-D-7.5",
+        "SPECIAL-004-T-7.6",
+        "SPECIAL-004-Q-7.7",
+        "SPECIAL-004-Q-7.8"
+      ],
+      "prior_knowledge_ids": [
+        "GRP-T-6.4",
+        "AT1-T-6.4",
+        "AT1-T-6.5",
+        "AT1-D-7.1",
+        "AT1-T-7.2",
+        "AT1-W-10.9"
+      ],
+      "comparison": "Conway IV §4、FundamentalGroupCircle:49–68。円周の周期は 2π。",
+      "assumptions": "第6回、群論 6.4、代数的位相幾何学 I 6.4--6.5、7.1--7.2、10.9",
+      "questions": 2
+    },
+    {
+      "lecture": 8,
+      "title": "対数と根を被覆の持ち上げで選ぶ",
+      "knowledge_ids": [
+        "SPECIAL-004-P-8.1",
+        "SPECIAL-004-D-8.2",
+        "SPECIAL-004-T-8.3",
+        "SPECIAL-004-W-8.4",
+        "SPECIAL-004-C-8.5",
+        "SPECIAL-004-Q-8.6",
+        "SPECIAL-004-Q-8.7"
+      ],
+      "prior_knowledge_ids": [
+        "ANA1-D-9.1",
+        "ANA1-P-9.5",
+        "ANA1-P-9.6",
+        "AT1-D-5.1",
+        "AT1-T-13.2"
+      ],
+      "comparison": "Conway IV §6。AT1 13.2 の二つの適用。",
+      "assumptions": "第3、7回、解析学 I 9.1--9.6、代数的位相幾何学 I 5.1、13.2",
+      "questions": 2
+    },
+    {
+      "lecture": 9,
+      "title": "回転と Fourier 係数　半径を変えても残る量",
+      "knowledge_ids": [
+        "SPECIAL-004-D-9.1",
+        "SPECIAL-004-P-9.2",
+        "SPECIAL-004-T-9.3",
+        "SPECIAL-004-W-9.4",
+        "SPECIAL-004-Q-9.5",
+        "SPECIAL-004-Q-9.6"
+      ],
+      "prior_knowledge_ids": [
+        "ANA1-D-12.1",
+        "ANA1-P-12.2",
+        "ANA2-T-13.2"
+      ],
+      "comparison": "Dawn IV (IV.0.14–23)、Chakrabarti–Dawn §1、AddCircle:296–308。",
+      "assumptions": "第6回、解析学 I 12.1--12.2（指数関数の直交性）、解析学 II 13.2",
+      "questions": 2
+    },
+    {
+      "lecture": 10,
+      "title": "Laurent 展開と Taylor 展開を同時に導く",
+      "knowledge_ids": [
+        "SPECIAL-004-P-10.1",
+        "SPECIAL-004-T-10.2",
+        "SPECIAL-004-T-10.3",
+        "SPECIAL-004-C-10.4",
+        "SPECIAL-004-W-10.5",
+        "SPECIAL-004-Q-10.6",
+        "SPECIAL-004-Q-10.7"
+      ],
+      "prior_knowledge_ids": [
+        "ANA1-T-10.4",
+        "ANA1-T-14.3",
+        "ANA1-C-14.4"
+      ],
+      "comparison": "Conway V §1、Stein–Shakarchi II §2、AddCircle:492–504。積分公式より先に復元。",
+      "assumptions": "第9回、解析学 I 7--8、10.4、14.3--14.4（冪級数、Fejér の定理）",
+      "questions": 2
+    },
+    {
+      "lecture": 11,
+      "title": "境界値から内部の関数を復元する",
+      "knowledge_ids": [
+        "SPECIAL-004-T-11.1",
+        "SPECIAL-004-C-11.2",
+        "SPECIAL-004-W-11.3",
+        "SPECIAL-004-T-11.4",
+        "SPECIAL-004-T-11.5",
+        "SPECIAL-004-C-11.6",
+        "SPECIAL-004-Q-11.7",
+        "SPECIAL-004-Q-11.8"
+      ],
+      "prior_knowledge_ids": [
+        "TOP-D-14.1",
+        "TOP-T-13.6",
+        "FA1-D-3.1",
+        "FA1-D-7.1",
+        "FA1-P-7.2"
+      ],
+      "comparison": "Conway IV §§3,5、CircleIntegral:433–443、Liouville:79–91。境界の一様連続性を利用。",
+      "assumptions": "第9--10回、位相空間論（連結性）、関数解析学 I 3.1、7.1--7.2",
+      "questions": 2
+    },
+    {
+      "lecture": 12,
+      "title": "留数と円環のコホモロジー",
+      "knowledge_ids": [
+        "SPECIAL-004-D-12.1",
+        "SPECIAL-004-T-12.2",
+        "SPECIAL-004-D-12.3",
+        "SPECIAL-004-T-12.4",
+        "SPECIAL-004-T-12.5",
+        "SPECIAL-004-W-12.6",
+        "SPECIAL-004-C-12.7",
+        "SPECIAL-004-Q-12.8",
+        "SPECIAL-004-Q-12.9"
+      ],
+      "prior_knowledge_ids": [
+        "MAN2-D-8.1",
+        "MAN2-T-9.1",
+        "LIN2-C-1.4"
+      ],
+      "comparison": "Conway V §§1–2、Bott–Tu I §1。円環では周期写像を直接計算。",
+      "assumptions": "第7--11回、多様体論 II 8--9（外微分）、線形代数学 II 1.4（商空間）",
+      "questions": 2
+    },
+    {
+      "lecture": 13,
+      "title": "面積積分は穴を埋められるか",
+      "knowledge_ids": [
+        "SPECIAL-004-D-13.1",
+        "SPECIAL-004-P-13.2",
+        "SPECIAL-004-T-13.3",
+        "SPECIAL-004-C-13.4",
+        "SPECIAL-004-E-13.5",
+        "SPECIAL-004-D-13.6",
+        "SPECIAL-004-T-13.7",
+        "SPECIAL-004-Q-13.8",
+        "SPECIAL-004-Q-13.9"
+      ],
+      "prior_knowledge_ids": [
+        "ANA2-T-8.4",
+        "ANA2-T-13.1",
+        "ANA2-T-13.2",
+        "ANA2-T-13.15",
+        "FA1-T-5.3"
+      ],
+      "comparison": "Schumacher–Trapani 5.3、McMullen Ch.1、PolarCoord:156–169。各負係数を個別評価。",
+      "assumptions": "第10--12回、解析学 II 8.4、13.1--2、13.15、関数解析学 I 5.3",
+      "questions": 2
+    },
+    {
+      "lecture": 14,
+      "title": "正則関数の空間　収束、コンパクト性、再生核",
+      "knowledge_ids": [
+        "SPECIAL-004-T-14.1",
+        "SPECIAL-004-C-14.2",
+        "SPECIAL-004-T-14.3",
+        "SPECIAL-004-W-14.4",
+        "SPECIAL-004-T-14.5",
+        "SPECIAL-004-C-14.6",
+        "SPECIAL-004-T-14.7",
+        "SPECIAL-004-T-14.8",
+        "SPECIAL-004-Q-14.9",
+        "SPECIAL-004-Q-14.10"
+      ],
+      "prior_knowledge_ids": [
+        "ANA1-T-4.10",
+        "ANA2-T-8.4",
+        "ANA2-T-13.2",
+        "FA1-T-6.1",
+        "FA1-D-7.1",
+        "TOP-P-13.13"
+      ],
+      "comparison": "Conway IV 5.10、ParametricIntegral:222–233 と条件を比較。Morera と Fubini、円板平均、単項式の内積による直接証明。",
+      "assumptions": "第5、10、11回、解析学 I 4.10、解析学 II 8.4、13.2、関数解析学 I 6.1、7.1",
+      "questions": 2
+    },
+    {
+      "lecture": 15,
+      "title": "調和関数から正則関数へ　境界値の選別",
+      "knowledge_ids": [
+        "SPECIAL-004-D-15.1",
+        "SPECIAL-004-T-15.2",
+        "SPECIAL-004-E-15.3",
+        "SPECIAL-004-P-15.4",
+        "SPECIAL-004-T-15.5",
+        "SPECIAL-004-C-15.6",
+        "SPECIAL-004-Q-15.7",
+        "SPECIAL-004-Q-15.8"
+      ],
+      "prior_knowledge_ids": [
+        "CAL2-T-8.11",
+        "ANA1-T-14.3",
+        "ANA1-C-14.4"
+      ],
+      "comparison": "Stein–Shakarchi II §5.4、Harmonic/Analytic:35–47、Harmonic/Poisson:92–103。境界への連続性を直接評価。",
+      "assumptions": "第5--7、9--11回、微分積分学 II 8.11、解析学 I 14.3--14.4",
+      "questions": 2
+    }
+  ],
+  "records": [
+    {
+      "id": "SPECIAL-004-D-1.1",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 1,
+      "number": "1.1",
+      "kind": "定義",
+      "title": "複素構造",
+      "statement_tex": "実線形空間 $V$ の恒等写像を $I_V$ とする。$J^2=-I_V$ となる実線形写像 $J:V\\to V$ を複素構造という。実数 $a,b$ とベクトル $v\\in V$ に対し、$(a+ib)v=av+bJv$ と定める。",
+      "proof_or_solution_tex": null,
+      "has_proof_or_solution": false,
+      "source": {
+        "path": "lectures/SPECIAL-004/01.tex",
+        "blob_sha": "218c02655340ad7f4f36c622e6c3fd42c5592210",
+        "first_line": 4,
+        "last_line": 5
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "SPECIAL-004-P-1.2",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 1,
+      "number": "1.2",
+      "kind": "命題",
+      "title": "スカラー倍の構成",
+      "statement_tex": "$V\\ne\\{0\\}$ に複素構造 $J$ を与えると、$\\rho(a+ib)=aI_V+bJ$ は $\\C$ から実線形自己準同型環 $\\operatorname{End}_{\\R}(V)$ への単位的な単射環準同型である。従って定義1.1は $V$ を複素線形空間にする。",
+      "proof_or_solution_tex": "\\proofhead 任意の $a,b,c,d\\in\\R$ に対し、$J^2=-I_V$ を代入すると\n\\[\n (aI_V+bJ)(cI_V+dJ)=(ac-bd)I_V+(ad+bc)J.\n\\]\n加法と単位元の保存は定義から従う。$a+ib\\ne0$ ならば\n$(aI_V+bJ)^{-1}=(aI_V-bJ)/(a^2+b^2)$ である。$V\\ne0$ なので零写像は可逆でなく、核は零である。スカラー倍の分配法則と結合法則は上の保存性にほかならない。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/01.tex",
+        "blob_sha": "218c02655340ad7f4f36c622e6c3fd42c5592210",
+        "first_line": 6,
+        "last_line": 13
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": [
+        "SPECIAL-004-D-1.1"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-E-1.3",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 1,
+      "number": "1.3",
+      "kind": "例",
+      "title": "平面の中の一つの体",
+      "statement_tex": "$V=\\R^2$ で $J(x,y)=(-y,x)$ とする。列ベクトルを使えば\n\\[\n J=\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix},\\qquad\n M_{a+ib}:=\\rho(a+ib)=\\begin{pmatrix}a&-b\\\\b&a\\end{pmatrix}.\n\\]\n$\\R^2$ の点 $(x,y)$ を $x+iy$ と読むと $M_{a+ib}$ は $a+ib$ 倍である。$M_2(\\R)$ は非可換環だが、この形の行列だけを集めると可換な部分体になる。$M_z$ をベクトル $1$ に作用させれば、もとの $z$ が復元できる。",
+      "proof_or_solution_tex": null,
+      "has_proof_or_solution": false,
+      "source": {
+        "path": "lectures/SPECIAL-004/01.tex",
+        "blob_sha": "218c02655340ad7f4f36c622e6c3fd42c5592210",
+        "first_line": 14,
+        "last_line": 20
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "SPECIAL-004-T-1.4",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 1,
+      "number": "1.4",
+      "kind": "定理",
+      "title": "複素構造と可換な写像",
+      "statement_tex": "複素構造を備えた実線形空間 $(V,J_V),(W,J_W)$ をとる。実線形写像 $T:V\\to W$ が複素線形となる必要十分条件は\n\\[\n                    T J_V=J_W T\n\\]\nである。特に標準的な複素平面の実線形自己写像で $J$ と可換なものは、ちょうど $M_z$ 全体である。",
+      "proof_or_solution_tex": "\\proofhead 複素線形なら $i$ 倍と可換である。逆に等式を仮定し、任意の $a,b\\in\\R$ と $v\\in V$ を固定すれば $T(av+bJ_Vv)=aTv+bJ_WTv$ を得る。平面の場合、任意の $h\\in\\C$ に対し $T(h)=T(h\\cdot1)=hT(1)$ である。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/01.tex",
+        "blob_sha": "218c02655340ad7f4f36c622e6c3fd42c5592210",
+        "first_line": 21,
+        "last_line": 27
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "SPECIAL-004-P-1.5",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 1,
+      "number": "1.5",
+      "kind": "命題",
+      "title": "基底の選択",
+      "statement_tex": "$\\dim_{\\R}V=2$ とし $J^2=-I_V$ を仮定する。任意の $v\\in V\\setminus\\{0\\}$ に対し $(v,Jv)$ は実基底である。",
+      "proof_or_solution_tex": "\\proofhead $av+bJv=0$ と仮定する。もし $(a,b)\\ne(0,0)$ なら命題1.2の逆写像を施して $v=0$ を得るから矛盾する。よって一次独立であり、次元から基底になる。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/01.tex",
+        "blob_sha": "218c02655340ad7f4f36c622e6c3fd42c5592210",
+        "first_line": 45,
+        "last_line": 47
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": [
+        "SPECIAL-004-P-1.2"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-Q-1.6",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 1,
+      "number": "1.6",
+      "kind": "問",
+      "title": "共役の位置",
+      "statement_tex": "$K:\\C\\to\\C$ を $K(h)=\\bar h$ とする。$KJ=-JK$ を示し、$K$ が $M_z$ と可換となる $z\\in\\C$ をすべて求めよ。",
+      "proof_or_solution_tex": "\\ans $K(ih)=-i\\bar h$ である。また $KM_z=M_{\\bar z}K$、$K^2=I_{\\C}$ より、可換である条件は $\\bar z=z$、すなわち $z\\in\\R$ である。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/01.tex",
+        "blob_sha": "218c02655340ad7f4f36c622e6c3fd42c5592210",
+        "first_line": 51,
+        "last_line": 53
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "SPECIAL-004-Q-1.7",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 1,
+      "number": "1.7",
+      "kind": "問",
+      "title": "直交性の回復",
+      "statement_tex": "実内積空間 $(V,g)$ の複素構造 $J$ に対し、$g_J(u,v)=g(u,v)+g(Ju,Jv)$ が $J$ を直交変換にする内積であることを示せ。",
+      "proof_or_solution_tex": "\\ans 実双線形性と対称性は二項ごとに成り立つ。$v\\ne0$ なら $g_J(v,v)\\ge g(v,v)>0$ である。任意の $u,v\\in V$ に対し $g_J(Ju,Jv)=g(Ju,Jv)+g(-u,-v)=g_J(u,v)$ を得る。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/01.tex",
+        "blob_sha": "218c02655340ad7f4f36c622e6c3fd42c5592210",
+        "first_line": 54,
+        "last_line": 56
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "SPECIAL-004-P-2.1",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 2,
+      "number": "2.1",
+      "kind": "命題",
+      "title": "実線形写像の分解",
+      "statement_tex": "任意の実線形写像 $T:\\C\\to\\C$ に対し、すべての $h\\in\\C$ について $T(h)=\\alpha h+\\beta\\bar h$ となる複素数 $\\alpha,\\beta$ が一意に存在する。具体的に\n\\[\n \\alpha=\\tfrac12\\{T(1)-iT(i)\\},\\qquad\n \\beta =\\tfrac12\\{T(1)+iT(i)\\}.\n\\]",
+      "proof_or_solution_tex": "\\proofhead $h=1,i$ を代入した二式は $T(1)=\\alpha+\\beta$、$T(i)=i(\\alpha-\\beta)$ である。これを解けば表示を得る。逆に右辺も実線形であり、基底上で一致すれば全体で一致する。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/02.tex",
+        "blob_sha": "affedad64160235c7dc685d1ce64ec293995785d",
+        "first_line": 4,
+        "last_line": 10
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "draft_not_run",
+      "lean_draft_parts": [
+        "split"
+      ],
+      "explicit_refs": []
+    },
+    {
+      "id": "SPECIAL-004-D-2.2",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 2,
+      "number": "2.2",
+      "kind": "定義",
+      "title": "正則性と Wirtinger 微分",
+      "statement_tex": "開集合 $U\\subset\\C$ と写像 $f:U\\to\\C$ をとる。$a\\in U$ で\n$\\lim_{h\\to0,\\,h\\ne0}(f(a+h)-f(a))/h$ が存在するとき、$f$ は $a$ で複素微分可能といい、極限を $f'(a)$ と書く。$U$ の各点で複素微分可能な関数を $U$ 上の正則関数といい、全体を $\\Hol(U)$ と書く。\n実全微分 $Df(a)$ が存在するとき、その命題2.1の係数をそれぞれ\n\\[\n \\partial_z f(a)=\\tfrac12(f_x(a)-if_y(a)),\\qquad\n \\bpart f(a)=\\tfrac12(f_x(a)+if_y(a))\n\\]\nと書く。ここで $x,y$ は $z=x+iy$ の実座標である。$D$ は以後、実 Fréchet 微分を表す。",
+      "proof_or_solution_tex": null,
+      "has_proof_or_solution": false,
+      "source": {
+        "path": "lectures/SPECIAL-004/02.tex",
+        "blob_sha": "affedad64160235c7dc685d1ce64ec293995785d",
+        "first_line": 11,
+        "last_line": 19
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": [
+        "SPECIAL-004-P-2.1"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-T-2.3",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 2,
+      "number": "2.3",
+      "kind": "定理",
+      "title": "一次近似の判定",
+      "statement_tex": "開集合 $U\\subset\\C$、$f:U\\to\\C$、$a\\in U$ に対し、次の三条件は同値である。\n\\begin{enumerate}\n\\item $f$ は $a$ で複素微分可能である。\n\\item $Df(a)$ が存在し、$Df(a)J=JDf(a)$ である。ただし $J(h)=ih$。\n\\item $Df(a)$ が存在し、$\\bpart f(a)=0$ である。\n\\end{enumerate}\nこのとき $f'(a)=\\partial_z f(a)$ である。",
+      "proof_or_solution_tex": "\\proofhead 差商が $c\\in\\C$ に収束する条件は\n$|f(a+h)-f(a)-ch|/|h|\\to0$ である。従ってこれは実全微分が $M_c$ であることと同値である。定理1.4で第2条件と一致する。命題2.1の一意性から $M_c$ の係数は $(c,0)$ であり、第3条件とも一致する。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/02.tex",
+        "blob_sha": "affedad64160235c7dc685d1ce64ec293995785d",
+        "first_line": 20,
+        "last_line": 29
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "draft_not_run",
+      "lean_draft_parts": [
+        "first_jet"
+      ],
+      "explicit_refs": [
+        "SPECIAL-004-T-1.4",
+        "SPECIAL-004-P-2.1"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-C-2.4",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 2,
+      "number": "2.4",
+      "kind": "系",
+      "title": "Cauchy--Riemann 方程式",
+      "statement_tex": "$f=u+iv$ が $a$ で実全微分可能とする。実数値関数 $u,v$ の偏微分を $a$ で評価するとき、複素微分可能である条件は $u_x=v_y,\\ u_y=-v_x$ である。",
+      "proof_or_solution_tex": "\\proofhead $2\\bpart f=u_x-v_y+i(v_x+u_y)$ に定理2.3を適用する。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/02.tex",
+        "blob_sha": "affedad64160235c7dc685d1ce64ec293995785d",
+        "first_line": 30,
+        "last_line": 32
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": [
+        "SPECIAL-004-T-2.3"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-E-2.5",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 2,
+      "number": "2.5",
+      "kind": "例",
+      "title": "偏微分の存在だけでは足りない",
+      "statement_tex": "実数 $x,y$ に対し $g(0)=0$、$x+iy\\ne0$ で\n$g(x+iy)=x^2y/(x^2+y^2)$ とおく。$|g|\\le |y|$ なので原点で連続であり、座標軸上で零だから原点で二つの偏微分は零である。しかし $g(t+it)=t/2$ であり、実数 $t\\to0$ に対して $g(t+it)/(t+it)=1/(2+2i)$ となる。実軸上の差商とは異なる。",
+      "proof_or_solution_tex": null,
+      "has_proof_or_solution": false,
+      "source": {
+        "path": "lectures/SPECIAL-004/02.tex",
+        "blob_sha": "affedad64160235c7dc685d1ce64ec293995785d",
+        "first_line": 33,
+        "last_line": 35
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "SPECIAL-004-P-2.6",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 2,
+      "number": "2.6",
+      "kind": "命題",
+      "title": "正則関数の演算",
+      "statement_tex": "開集合 $U,V\\subset\\C$ に対し、$f,g\\in\\Hol(U)$ の和と積は正則であり、$g$ の零点を除けば商も正則である。$f(U)\\subset V$ かつ $k\\in\\Hol(V)$ なら $k\\circ f\\in\\Hol(U)$ である。",
+      "proof_or_solution_tex": "\\proofhead 任意の $a\\in U$ で積の実微分は $h\\mapsto(f'(a)g(a)+f(a)g'(a))h$ である。和には微分の線形性を用いる。$w\\ne0$ で反転の差商は $-1/(w(w+h))$ で、極限は $-w^{-2}$ である。合成には実連鎖律と $M_bM_c=M_{bc}$ を使う。商を積と反転の合成に分ければよい。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/02.tex",
+        "blob_sha": "affedad64160235c7dc685d1ce64ec293995785d",
+        "first_line": 36,
+        "last_line": 38
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "SPECIAL-004-Q-2.7",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 2,
+      "number": "2.7",
+      "kind": "問",
+      "title": "二つの射影",
+      "statement_tex": "実線形写像 $T:\\C\\to\\C$ に対し $(T-JTJ)/2$ と $(T+JTJ)/2$ の作用を命題2.1の係数で表せ。",
+      "proof_or_solution_tex": "\\ans 任意の $h\\in\\C$ について $JTJ(h)=-\\alpha h+\\beta\\bar h$。順に $\\alpha h,\\beta\\bar h$ が残る。各操作を二度施しても同じ成分が残る。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/02.tex",
+        "blob_sha": "affedad64160235c7dc685d1ce64ec293995785d",
+        "first_line": 42,
+        "last_line": 44
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": [
+        "SPECIAL-004-P-2.1"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-Q-2.8",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 2,
+      "number": "2.8",
+      "kind": "問",
+      "title": "微分可能な点の集合",
+      "statement_tex": "$f(z)=z^2\\bar z+2\\bar z$ が複素微分可能な点と、その点での導関数を求めよ。",
+      "proof_or_solution_tex": "\\ans $f$ は実多項式写像なので全微分可能である。積の微分から $\\bpart f=z^2+2$、$\\partial_z f=2z\\bar z$。従って $z=\\pm i\\sqrt2$ の二点でのみ複素微分可能で、導関数の値はいずれも $4$ である。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/02.tex",
+        "blob_sha": "affedad64160235c7dc685d1ce64ec293995785d",
+        "first_line": 45,
+        "last_line": 47
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "SPECIAL-004-P-3.1",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 3,
+      "number": "3.1",
+      "kind": "命題",
+      "title": "微分で見る小円",
+      "statement_tex": "$a$ を開集合 $U\\subset\\C$ の点とし、$f:U\\to\\C$ が $a$ で実全微分可能とする。$T=Df(a)$ とおくと\n\\[\n \\lim_{r\\downarrow0}\\sup_{|h|=1}\n \\left|\\frac{f(a+rh)-f(a)}r-T(h)\\right|=0.\n\\]",
+      "proof_or_solution_tex": "\\proofhead 任意の $\\varepsilon>0$ を固定する。全微分可能性と開性から、ある $\\delta>0$ が存在し、$|k|<\\delta$ なら $a+k\\in U$ かつ\n$|f(a+k)-f(a)-T(k)|\\le\\varepsilon |k|$ である。任意の $0<r<\\delta$ について $k=rh$ とすれば、同じ $\\delta$ が全方向で使える。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/03.tex",
+        "blob_sha": "4d3d3dd693d839a68a5bb89f9994b1946cdcab1b",
+        "first_line": 4,
+        "last_line": 11
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "SPECIAL-004-T-3.2",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 3,
+      "number": "3.2",
+      "kind": "定理",
+      "title": "伸長率と行列式",
+      "statement_tex": "$\\alpha,\\beta\\in\\C$、$T(h)=\\alpha h+\\beta\\bar h$ とする。単位円上の $|T(h)|$ の最大値は $|\\alpha|+|\\beta|$、最小値は $\\big||\\alpha|-|\\beta|\\big|$ であり、$\\det_{\\R}T=|\\alpha|^2-|\\beta|^2$ である。",
+      "proof_or_solution_tex": "\\proofhead $A=|\\alpha|,\\ B=|\\beta|$ とし $\\alpha=Ae^{iu},\\ \\beta=Be^{iv}$ を満たす実数 $u,v$ を選ぶ。零係数の偏角は $0$ としてよい。$h=e^{i(t+(v-u)/2)}$ とすれば\n\\[\n T(h)=e^{i(u+v)/2}\\big((A+B)\\cos t+i(A-B)\\sin t\\big).\n\\]\n従って前後に回転を施すと対角成分が $A+B,A-B$ の実対角写像となる。絶対値の二乗は両成分の二乗の凸結合で両端を達成する。回転の行列式は $1$ であるから積も得る。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/03.tex",
+        "blob_sha": "4d3d3dd693d839a68a5bb89f9994b1946cdcab1b",
+        "first_line": 12,
+        "last_line": 18
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "SPECIAL-004-D-3.3",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 3,
+      "number": "3.3",
+      "kind": "定義",
+      "title": "向きを保つ等角性",
+      "statement_tex": "平面の開集合上の写像 $f$ が点 $a$ で実全微分可能で、$Df(a)$ が正の実数倍と回転の合成なら、$f$ は $a$ で向きを保ち等角であるという。正の倍率は二つの非零接ベクトルの角度を変えない。",
+      "proof_or_solution_tex": null,
+      "has_proof_or_solution": false,
+      "source": {
+        "path": "lectures/SPECIAL-004/03.tex",
+        "blob_sha": "4d3d3dd693d839a68a5bb89f9994b1946cdcab1b",
+        "first_line": 31,
+        "last_line": 32
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "SPECIAL-004-C-3.4",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 3,
+      "number": "3.4",
+      "kind": "系",
+      "title": "等角性の判定",
+      "statement_tex": "$Df(a)$ が存在するとする。向きを保つ等角性の必要十分条件は、$f$ が $a$ で複素微分可能かつ $f'(a)\\ne0$ となることである。",
+      "proof_or_solution_tex": "\\proofhead 定理3.2の最大値と最小値が等しければ $4|\\alpha||\\beta|=0$。さらに行列式が正なら $\\beta=0,\\alpha\\ne0$ である。逆にこのとき $\\alpha=|\\alpha|e^{iu}$ と書けばよい。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/03.tex",
+        "blob_sha": "4d3d3dd693d839a68a5bb89f9994b1946cdcab1b",
+        "first_line": 33,
+        "last_line": 35
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": [
+        "SPECIAL-004-T-3.2"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-P-3.5",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 3,
+      "number": "3.5",
+      "kind": "命題",
+      "title": "局所逆の微分",
+      "statement_tex": "$U\\subset\\C$ を開集合、$f\\in\\Hol(U)$ を実 $C^1$ 級、$a\\in U$ を $f'(a)\\ne0$ となる点とする。$a$ の近傍で $f$ は正則な局所逆 $g$ をもち、逆の定義域で $g'(w)=1/f'(g(w))$ である。",
+      "proof_or_solution_tex": "\\proofhead $\\det_{\\R}Df(a)=|f'(a)|^2>0$ より実逆関数定理を使う。必要なら近傍を縮め、行列式が零にならないようにする。各 $w$ で $Dg(w)=(Df(g(w)))^{-1}$ は複素数倍なので定理2.3を使える。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/03.tex",
+        "blob_sha": "4d3d3dd693d839a68a5bb89f9994b1946cdcab1b",
+        "first_line": 36,
+        "last_line": 38
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": [
+        "SPECIAL-004-T-2.3"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-Q-3.6",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 3,
+      "number": "3.6",
+      "kind": "問",
+      "title": "臨界点",
+      "statement_tex": "$f(z)=z^2$ の原点での微分と、原点を中心とする半径 $r>0$ の円の像を求めよ。像が円になることだけで等角性が言えるか。",
+      "proof_or_solution_tex": "\\ans $Df(0)=0$。像は $r^2e^{2it}$ で、半径 $r^2$ の円を二周する。一次の倍率は零であり、定義3.3を満たさない。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/03.tex",
+        "blob_sha": "4d3d3dd693d839a68a5bb89f9994b1946cdcab1b",
+        "first_line": 42,
+        "last_line": 44
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": [
+        "SPECIAL-004-D-3.3"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-Q-3.7",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 3,
+      "number": "3.7",
+      "kind": "問",
+      "title": "面積が同じでも",
+      "statement_tex": "$T(x+iy)=2x+iy/2$ は面積を保つ。この写像の二成分を求め、等角性を判定せよ。",
+      "proof_or_solution_tex": "\\ans $\\alpha=5/4,\\ \\beta=3/4$ である。伸長率の両端は $2,1/2$ で、その積は $1$ だが一様な拡大率は存在しない。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/03.tex",
+        "blob_sha": "4d3d3dd693d839a68a5bb89f9994b1946cdcab1b",
+        "first_line": 45,
+        "last_line": 47
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "SPECIAL-004-D-4.1",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 4,
+      "number": "4.1",
+      "kind": "定義",
+      "title": "道と連続な1形式",
+      "statement_tex": "$E$ を実有限次元ノルム空間、$U\\subset E$ を開集合とする。道は連続写像 $\\gamma:[s,t]\\to U$、$s<t$ である。有限分割上の各閉小区間に制限すると $C^1$ 級であるとき区分的 $C^1$ 級という。端点の微分は片側とする。\n$\\mathcal L_{\\R}(E,\\C)$ を作用素ノルムを備えた実線形写像の空間とする。連続な1形式とは連続写像 $\\omega:U\\to\\mathcal L_{\\R}(E,\\C)$ である。区分的 $C^1$ 級の道について\n\\[\n \\int_\\gamma\\omega=\\int_s^t\\omega_{\\gamma(u)}(\\gamma'(u))\\dd u,\\qquad\n L(\\gamma)=\\int_s^t\\|\\gamma'(u)\\|\\dd u\n\\]\nと定める。分割点では $\\gamma'$ を零と定めてよい。実部・虚部は区分的に連続で、Lebesgue 積分と Riemann 積分は一致する。$E=\\C$ で $\\omega_z(h)=f(z)h$ のとき $\\omega=f\\,dz$ と書く。ここで $dz$ はベクトル $h$ を $h$ に送る1形式である。",
+      "proof_or_solution_tex": null,
+      "has_proof_or_solution": false,
+      "source": {
+        "path": "lectures/SPECIAL-004/04.tex",
+        "blob_sha": "8171c62427dc6bc4ba3af6caac68698209076609",
+        "first_line": 4,
+        "last_line": 11
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "SPECIAL-004-P-4.2",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 4,
+      "number": "4.2",
+      "kind": "命題",
+      "title": "向き、連結と評価",
+      "statement_tex": "定義4.1のもとで積分は向きを保つ $C^1$ 級の狭義単調な全単射による再パラメータ化で変わらず、逆向きの道では符号が変わる。終点と始点の一致する二つの道の連結では和となり、\n\\[\n \\left|\\int_\\gamma\\omega\\right|\\le\n \\max_{u\\in[s,t]}\\|\\omega_{\\gamma(u)}\\|\\,L(\\gamma).\n\\]",
+      "proof_or_solution_tex": "\\proofhead 新しい変数を $v$、時刻の変換を $u=\\phi(v)$ とする。連鎖律により新しい被積分関数は $\\omega_{\\gamma(\\phi(v))}(\\gamma'(\\phi(v)))\\phi'(v)$ である。分割点の逆像で区切り一変数の置換積分を使う。減少の場合には積分区間の両端が逆になる。連結では継ぎ目で分け各部に一次変換を使う。評価は作用素ノルムの定義と積分の三角不等式から従う。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/04.tex",
+        "blob_sha": "8171c62427dc6bc4ba3af6caac68698209076609",
+        "first_line": 12,
+        "last_line": 18
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": [
+        "SPECIAL-004-D-4.1"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-T-4.3",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 4,
+      "number": "4.3",
+      "kind": "定理",
+      "title": "端点公式",
+      "statement_tex": "$F:U\\to\\C$ が実微分可能で、$DF=\\omega$ となるとき、$F$ を $\\omega$ の原始関数という。このとき定義4.1の道について\n$\\int_\\gamma\\omega=F(\\gamma(t))-F(\\gamma(s))$ である。",
+      "proof_or_solution_tex": "\\proofhead $\\omega$ の連続性から $F$ は $C^1$ 級である。各小区間で $(F\\circ\\gamma)'(u)=\\omega_{\\gamma(u)}(\\gamma'(u))$。実部と虚部に微積分の基本定理を適用して和をとれば、中間の端点の寄与は相殺する。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/04.tex",
+        "blob_sha": "8171c62427dc6bc4ba3af6caac68698209076609",
+        "first_line": 19,
+        "last_line": 22
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": [
+        "SPECIAL-004-D-4.1"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-D-4.4",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 4,
+      "number": "4.4",
+      "kind": "定義",
+      "title": "道が定める二つの測度",
+      "statement_tex": "ここから $E=\\C$ とする。任意の Borel 集合 $B\\subset U$ と区分的 $C^1$ 級の道 $\\gamma$ に対し\n\\[\n \\lambda_\\gamma(B)=\\int_s^t{\\bf1}_B(\\gamma(u))|\\gamma'(u)|\\dd u,\\qquad\n \\nu_\\gamma(B)=\\int_s^t{\\bf1}_B(\\gamma(u))\\gamma'(u)\\dd u\n\\]\nとおく。前者は有限正測度、後者は有限複素測度である。実際、それぞれ密度 $|\\gamma'|,\\gamma'$ をもつ測度の $\\gamma$ による像であり、可算加法性は指示関数の部分和に優収束定理を使えば分かる。",
+      "proof_or_solution_tex": null,
+      "has_proof_or_solution": false,
+      "source": {
+        "path": "lectures/SPECIAL-004/04.tex",
+        "blob_sha": "8171c62427dc6bc4ba3af6caac68698209076609",
+        "first_line": 23,
+        "last_line": 29
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "SPECIAL-004-P-4.5",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 4,
+      "number": "4.5",
+      "kind": "命題",
+      "title": "線積分の表現",
+      "statement_tex": "複素測度 $\\nu_\\gamma$ の全変動を $|\\nu_\\gamma|$ と書く。このとき $|\\nu_\\gamma|\\le\\lambda_\\gamma$ であり、任意の連続関数 $f:U\\to\\C$ について\n\\[\n \\int_\\gamma f(z)\\dd z=\\int_U f\\dd\\nu_\\gamma,\\qquad\n \\left|\\int_\\gamma f(z)\\dd z\\right|\\le\\int_U |f|\\dd\\lambda_\\gamma .\n\\]",
+      "proof_or_solution_tex": "\\proofhead 任意の $B$ の有限 Borel 分割 $(B_j)$ に対して $\\sum_j|\\nu_\\gamma(B_j)|\\le\\sum_j\\lambda_\\gamma(B_j)=\\lambda_\\gamma(B)$。上限を取って前半を得る。積分の等式は指示関数と単関数で成立する。両測度はコンパクトな道の像に集中し、そこで $f$ は有界なので単関数の一様近似で移せる。評価は全変動の不等式による。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/04.tex",
+        "blob_sha": "8171c62427dc6bc4ba3af6caac68698209076609",
+        "first_line": 30,
+        "last_line": 36
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "SPECIAL-004-E-4.6",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 4,
+      "number": "4.6",
+      "kind": "例",
+      "title": "同じ一周の三つの値",
+      "statement_tex": "任意の $r>0$ で $z=re^{it}$ とおく。$dz=ire^{it}dt$ を掛けると、$\\bar z,1/z,1/z^2$ に対して順に $ir^2,i,ir^{-1}e^{-it}$ が $dt$ の係数となる。冒頭の表の最終行が零なのは最後の指数関数の一周期平均が零だからである。",
+      "proof_or_solution_tex": null,
+      "has_proof_or_solution": false,
+      "source": {
+        "path": "lectures/SPECIAL-004/04.tex",
+        "blob_sha": "8171c62427dc6bc4ba3af6caac68698209076609",
+        "first_line": 37,
+        "last_line": 38
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "SPECIAL-004-Q-4.7",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 4,
+      "number": "4.7",
+      "kind": "問",
+      "title": "往復の全変動",
+      "statement_tex": "$0$ から $1$ まで線分を進み同じ線分を戻る道 $\\gamma$ について、二つの測度の全質量と $|\\nu_\\gamma|( \\C )$ を求めよ。",
+      "proof_or_solution_tex": "\\ans 任意の Borel 集合内で往路と復路が逆符号で打ち消し合うので $\\nu_\\gamma=0$、その全変動も零である。距離の総和は $\\lambda_\\gamma(\\C)=2$。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/04.tex",
+        "blob_sha": "8171c62427dc6bc4ba3af6caac68698209076609",
+        "first_line": 42,
+        "last_line": 44
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "SPECIAL-004-Q-4.8",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 4,
+      "number": "4.8",
+      "kind": "問",
+      "title": "重み付きの収束",
+      "statement_tex": "連続関数列 $f_n:U\\to\\C$ と連続関数 $f$ が $\\int_U|f_n-f|\\dd\\lambda_\\gamma\\to0$ を満たすとき、線積分も収束することを示せ。",
+      "proof_or_solution_tex": "\\ans 命題4.5を $f_n-f$ に適用すれば差の絶対値が仮定の積分で抑えられる。一様収束は必要ない。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/04.tex",
+        "blob_sha": "8171c62427dc6bc4ba3af6caac68698209076609",
+        "first_line": 45,
+        "last_line": 47
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": [
+        "SPECIAL-004-P-4.5"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-D-5.1",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 5,
+      "number": "5.1",
+      "kind": "定義",
+      "title": "1形式の微分の対称性",
+      "statement_tex": "$E$ を実有限次元ノルム空間、$U\\subset E$ を開集合とする。写像 $\\omega:U\\to\\mathcal L_{\\R}(E,\\C)$ が各点で実微分可能とする。任意の $a\\in U$ に対して実双線形写像\n\\[\n B_a(u,v)=(D\\omega(a)[u])(v)\\qquad (u,v\\in E)\n\\]\nを考える。すべての $a,u,v$ に対し $B_a(u,v)=B_a(v,u)$ となるとき、微分が対称であるという。ここでは $a\\mapsto B_a$ の連続性は仮定しない。滑らかな1形式であれば、外微分の値 $d\\omega_a(u,v)$ は $B_a(u,v)-B_a(v,u)$ である（多様体論 II 9.1）。",
+      "proof_or_solution_tex": null,
+      "has_proof_or_solution": false,
+      "source": {
+        "path": "lectures/SPECIAL-004/05.tex",
+        "blob_sha": "07c0c5846dd163af491af838c2bb5c2c05278975",
+        "first_line": 4,
+        "last_line": 9
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "SPECIAL-004-P-5.2",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 5,
+      "number": "5.2",
+      "kind": "補題",
+      "title": "一次近似には原始関数がある",
+      "statement_tex": "定義5.1のもとで $a\\in U$ を固定し、$B_a$ が対称とする。$h\\in E$ に対して\n\\[\n Q_a(h)=\\omega_a(h)+\\tfrac12B_a(h,h)\n\\]\nとおくと、すべての $h,v\\in E$ について $DQ_a(h)[v]=\\omega_a(v)+B_a(h,v)$ である。さらに任意の $\\varepsilon>0$ に対しある $\\delta>0$ が存在し、$\\|h\\|<\\delta$ なら $a+h\\in U$ かつ\n\\[\n \\|\\omega_{a+h}-DQ_a(h)\\|\\le\\varepsilon\\|h\\|.\n\\]",
+      "proof_or_solution_tex": "\\proofhead $Q_a(h+v)-Q_a(h)$ を展開すると混合項の和は対称性により $B_a(h,v)$ となる。残る $\\tfrac12 B_a(v,v)$ はノルムで $\\tfrac12\\|B_a\\|\\|v\\|^2$ 以下である。第2式は $\\omega$ の点 $a$ での微分の定義にほかならない。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/05.tex",
+        "blob_sha": "07c0c5846dd163af491af838c2bb5c2c05278975",
+        "first_line": 10,
+        "last_line": 19
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "draft_not_run",
+      "lean_draft_parts": [
+        "quadratic_remainder"
+      ],
+      "explicit_refs": [
+        "SPECIAL-004-D-5.1"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-P-5.3",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 5,
+      "number": "5.3",
+      "kind": "補題",
+      "title": "境界の四分割",
+      "statement_tex": "$T$ を $U$ に含まれる閉三角形とする。三頂点を巡る順を選び、三つの辺をこの順にたどる道を $\\partial T$ と書く。$I(T)=\\int_{\\partial T}\\omega$ とおく。各辺の中点を結んでできる四つの小三角形 $S_1,\\ldots,S_4$ を同じ向きにとると\n\\[\n I(T)=\\sum_{j=1}^4 I(S_j),\\qquad\n L(\\partial S_j)=\\tfrac12 L(\\partial T),\\qquad \\diam S_j=\\tfrac12\\diam T.\n\\]",
+      "proof_or_solution_tex": "\\proofhead 各内部辺を二度、逆向きに通る。外辺上では分割された積分が元に戻る。各小三角形は $T$ を倍率 $1/2$ または $-1/2$ で拡大縮小して平行移動した像なので、長さと直径は半分になる。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/05.tex",
+        "blob_sha": "07c0c5846dd163af491af838c2bb5c2c05278975",
+        "first_line": 20,
+        "last_line": 26
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "SPECIAL-004-T-5.4",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 5,
+      "number": "5.4",
+      "kind": "定理",
+      "title": "微分が対称な1形式の三角形積分",
+      "statement_tex": "開集合 $U\\subset E$ 上の各点で微分可能な1形式 $\\omega$ の微分が対称なら、任意の閉三角形 $T\\subset U$ に対し $\\int_{\\partial T}\\omega=0$ である。",
+      "proof_or_solution_tex": "\\proofhead 任意の $T$ を固定する。三頂点が一直線上にある場合は線分の加法性と反転で従う。そうでない場合、補題5.3の四個のうち少なくとも一個で $|I(S_j)|\\ge |I(T)|/4$ となる。さもなくば和の絶対値が $|I(T)|$ より小さい。これを反復して $T_0=T\\supset T_1\\supset\\cdots$ を選ぶ。$d=\\diam T,\\ L=L(\\partial T)$ とおけば\n\\[\n |I(T)|\\le4^n|I(T_n)|,\\qquad \\diam T_n=2^{-n}d,\\qquad L(\\partial T_n)=2^{-n}L.\n\\]\n各 $T_n$ は標準閉三角形の連続像なのでコンパクトである。有限交叉性から共通点 $a$ が存在し、直径から一意である。\n\\par 任意の $\\varepsilon>0$ を固定する。この一点 $a$ で補題5.2の $\\delta$ をとり、$2^{-n}d<\\delta$ となる整数 $n$ を選ぶ。$x\\in T_n$ なら $\\|x-a\\|\\le 2^{-n}d$。写像 $x\\mapsto Q_a(x-a)$ の微分は端点公式により閉路上で積分すると零である。従って\n\\begin{align*}\n |I(T_n)|&=\\left|\\int_{\\partial T_n}\\{\\omega_x-DQ_a(x-a)\\}\\right|\\\\\n &\\le 2^{-n}L\\,\\varepsilon\\,2^{-n}d.\n\\end{align*}\nよって $|I(T)|\\le\\varepsilon Ld$。$\\varepsilon$ は任意なので主張を得る。四分割による $4^n$ は、長さと一次近似の誤差から出る二つの $2^{-n}$ で相殺される。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/05.tex",
+        "blob_sha": "07c0c5846dd163af491af838c2bb5c2c05278975",
+        "first_line": 46,
+        "last_line": 58
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "draft_not_run",
+      "lean_draft_parts": [
+        "quarter"
+      ],
+      "explicit_refs": [
+        "SPECIAL-004-P-5.3",
+        "SPECIAL-004-P-5.2"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-T-5.5",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 5,
+      "number": "5.5",
+      "kind": "定理",
+      "title": "凸開集合上の原始関数",
+      "statement_tex": "定理5.4の仮定のもと、空でない凸開集合 $V\\subset U$ と $b\\in V$ を固定する。$x\\in V$ に対し $F(x)=\\int_{[b,x]}\\omega$ と定めれば $DF=\\omega$ が $V$ 上で成立する。$[b,x]$ は $b$ から $x$ への線分を表す。",
+      "proof_or_solution_tex": "\\proofhead 任意の $x\\in V$ と $x+h\\in V$ を満たす $h\\in E$ をとる。三頂点 $b,x,x+h$ の凸包は $V$ に含まれる。定理5.4より\n\\[\n F(x+h)-F(x)-\\omega_x(h)=\n \\int_0^1\\{\\omega_{x+th}-\\omega_x\\}(h)\\dd t .\n\\]\n右辺の絶対値は $\\|h\\|\\sup_{0\\le t\\le1}\\|\\omega_{x+th}-\\omega_x\\|$ 以下である。任意の $\\varepsilon>0$ に対し点 $x$ での連続性を使えば、$\\|h\\|$ が十分小さいとき上限は $\\varepsilon$ 以下になる。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/05.tex",
+        "blob_sha": "07c0c5846dd163af491af838c2bb5c2c05278975",
+        "first_line": 59,
+        "last_line": 66
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": [
+        "SPECIAL-004-T-5.4"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-C-5.6",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 5,
+      "number": "5.6",
+      "kind": "系",
+      "title": "正則関数の局所原始関数",
+      "statement_tex": "開集合 $U\\subset\\C$ 上で $f\\in\\Hol(U)$ とする。$U$ 内の任意の開円板 $V$ 上に $F'=f$ を満たす $F\\in\\Hol(V)$ が存在する。",
+      "proof_or_solution_tex": "\\proofhead $\\omega_z(v)=f(z)v$ とおく。$c\\mapsto M_c$ は実線形等長写像だから、連鎖律より $B_z(u,v)=f'(z)uv$。複素数の積の可換性から対称である。定理5.5で得た $F$ は $DF(z)=M_{f(z)}$ なので定理2.3で結論を得る。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/05.tex",
+        "blob_sha": "07c0c5846dd163af491af838c2bb5c2c05278975",
+        "first_line": 67,
+        "last_line": 69
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "draft_not_run",
+      "lean_draft_parts": [
+        "jet_symm"
+      ],
+      "explicit_refs": [
+        "SPECIAL-004-T-5.5",
+        "SPECIAL-004-T-2.3"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-Q-5.7",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 5,
+      "number": "5.7",
+      "kind": "問",
+      "title": "対称性から戻る",
+      "statement_tex": "実微分可能な $f:U\\to\\C$ に対し $\\omega=f\\,dz$ の微分が一点 $a\\in U$ で対称なら、$f$ はそこで複素微分可能であることを示せ。",
+      "proof_or_solution_tex": "\\ans 任意の $u$ について $Df(a)[u]\\cdot1=Df(a)[1]\\cdot u$ である。従って $Df(a)$ は複素数倍である。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/05.tex",
+        "blob_sha": "07c0c5846dd163af491af838c2bb5c2c05278975",
+        "first_line": 73,
+        "last_line": 75
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "draft_not_run",
+      "lean_draft_parts": [
+        "symmetric_iff"
+      ],
+      "explicit_refs": []
+    },
+    {
+      "id": "SPECIAL-004-Q-5.8",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 5,
+      "number": "5.8",
+      "kind": "問",
+      "title": "対称性の破れ",
+      "statement_tex": "$\\omega_{(x,y)}(u,v)=-yu+xv$ を実平面上で考える。微分の反対称成分を調べ、単位円を正に一周した積分を直接求めよ。",
+      "proof_or_solution_tex": "\\ans $B((s,t),(u,v))=-tu+sv$ は交代的で零ではない。$(x,y)=(\\cos t,\\sin t)$ の速度を代入すると常に $1$ が得られ、積分は $2\\pi$。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/05.tex",
+        "blob_sha": "07c0c5846dd163af491af838c2bb5c2c05278975",
+        "first_line": 76,
+        "last_line": 78
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "SPECIAL-004-D-6.1",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 6,
+      "number": "6.1",
+      "kind": "定義",
+      "title": "局所原始関数による増分",
+      "statement_tex": "$U$ を実有限次元ノルム空間 $E$ の開集合、$\\omega$ を $U$ 上の連続な1形式とする。各点の近傍に $DF=\\omega$ となる関数があると仮定する。任意の連続な道 $\\gamma:[0,1]\\to U$ に対し、分割 $0=t_0<\\cdots<t_N=1$ を選ぶ。各 $j$ で $\\gamma([t_{j-1},t_j])$ が原始関数 $F_j$ をもつ開球 $V_j\\subset U$ に入るようにし、\n\\[\n J_\\omega(\\gamma)=\\sum_{j=1}^N\n \\{F_j(\\gamma(t_j))-F_j(\\gamma(t_{j-1}))\\}\n\\]\nとおく。球の逆像全体は区間の開被覆なので、Lebesgue 数より短い等分割でよい。",
+      "proof_or_solution_tex": null,
+      "has_proof_or_solution": false,
+      "source": {
+        "path": "lectures/SPECIAL-004/06.tex",
+        "blob_sha": "130517c5f8c122b4ad66c1ca0434842e688ae025",
+        "first_line": 4,
+        "last_line": 10
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "SPECIAL-004-P-6.2",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 6,
+      "number": "6.2",
+      "kind": "命題",
+      "title": "増分の一意性",
+      "statement_tex": "定義6.1の和は分割、球、原始関数の選択によらない。道の連結で加法的であり、逆道では符号が変わる。区分的 $C^1$ 級の道では $\\int_\\gamma\\omega$ に等しい。",
+      "proof_or_solution_tex": "\\proofhead 同じ $F_j$ を使った細分では和の中間項が消える。二つの選択の共通細分をとると、各小区間の像は二球の交わりに入る。この交わりは凸である。そこで二つの原始関数の差は微分が零なので、任意の二点を結ぶ線分上で定数である。従って端点差は一致する。連結と反転は和の定義から、通常の積分との一致は定理4.3から従う。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/06.tex",
+        "blob_sha": "130517c5f8c122b4ad66c1ca0434842e688ae025",
+        "first_line": 11,
+        "last_line": 13
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": [
+        "SPECIAL-004-D-6.1",
+        "SPECIAL-004-T-4.3"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-T-6.3",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 6,
+      "number": "6.3",
+      "kind": "定理",
+      "title": "ホモトピー不変性",
+      "statement_tex": "定義6.1の仮定を置く。連続写像 $H:[0,1]^2\\to U$ に対し $\\gamma_s(t)=H(t,s)$ とおく。すべての $s$ について左右の端点がそれぞれ一定であるか、あるいは $\\gamma_s(0)=\\gamma_s(1)$ であるなら、$J_\\omega(\\gamma_0)=J_\\omega(\\gamma_1)$。",
+      "proof_or_solution_tex": "\\proofhead 各原始関数の定義球の $H$ による逆像で正方形を覆う。その開被覆の Lebesgue 数を $\\delta>0$ とし、$\\sqrt2/N<\\delta$ となる $N\\in\\N$ をとる。一辺 $1/N$ の小正方形の各々はそれぞれ一つの球を選んで像全体をそこに収められる。四辺の像に沿う増分を反時計回りに加えると、一つの原始関数の値の差が相殺し零になる。\n\\begin{center}\n\\begin{tikzpicture}[scale=.86]\n\\fill[mist] (1,1) rectangle (2,2);\n\\draw[ink!60] (0,0)grid(4,3);\n\\draw[maincurve,->](0,0)--(4,0) node[midway,below] {$\\gamma_0$};\n\\draw[maincurve,->](4,3)--(0,3) node[midway,above] {$\\gamma_1$ の逆道};\n\\draw[other,->](1.94,1.15)--(1.94,1.85);\n\\draw[other,->](2.06,1.85)--(2.06,1.15);\n\\draw[->,ink,thick](4.6,1.5)--(6.5,1.5)node[midway,above]{$H$};\n\\draw[ink,dashed](9,1.5)circle(1.72);\n\\draw[maincurve,fill=mist](7.9,1.1)..controls(8,1.8)and(8.3,1.7)..(8.6,2.55)\n..controls(9,2.35)and(9.4,2.45)..(10.1,2)\n..controls(9.5,1.8)and(10,1.1)..(9.7,.6)\n..controls(9,.5)and(8.3,1.3)..cycle;\n\\node at (9,1.5) {$H(Q)$};\n\\node[anchor=west] at (10.8,1.5){$V_Q$};\n\\end{tikzpicture}\n\\capx{左はパラメータ正方形。右は一つの小正方形 $Q$ の像が球に入る様子。像の単射性や滑らかさは要らない。}\n\\end{center}\n全小正方形について加える。内部の辺は向きが逆の二項として消える。外周の左右の辺は、端点固定なら定数道、閉道の変形なら互いに逆の道である。残る和は $J_\\omega(\\gamma_0)-J_\\omega(\\gamma_1)=0$ である。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/06.tex",
+        "blob_sha": "130517c5f8c122b4ad66c1ca0434842e688ae025",
+        "first_line": 14,
+        "last_line": 36
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": [
+        "SPECIAL-004-D-6.1"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-T-6.4",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 6,
+      "number": "6.4",
+      "kind": "定理",
+      "title": "Cauchy の積分定理",
+      "statement_tex": "開集合 $U\\subset\\C$ において $f\\in\\Hol(U)$ とする。$U$ 内で一点に連続変形できる区分的 $C^1$ 閉道 $\\gamma$ について\n\\[\n                       \\int_\\gamma f(z)\\dd z=0.\n\\]\n特に $U$ が単連結なら、すべての区分的 $C^1$ 閉道で成立する。",
+      "proof_or_solution_tex": "\\proofhead 系5.6によって $f\\,dz$ は局所原始関数をもつ。定理6.3で定数道に変形し、命題6.2を用いる。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/06.tex",
+        "blob_sha": "130517c5f8c122b4ad66c1ca0434842e688ae025",
+        "first_line": 37,
+        "last_line": 43
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": [
+        "SPECIAL-004-C-5.6",
+        "SPECIAL-004-T-6.3",
+        "SPECIAL-004-P-6.2"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-E-6.5",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 6,
+      "number": "6.5",
+      "kind": "例",
+      "title": "円の中心を動かす",
+      "statement_tex": "$a,b\\in\\C$、$r,s>0$、$|b-a|+s<r$ とする。$C(a,r)$ を $C(b,s)$ に変形するとき、時刻 $u$ に中心 $(1-u)a+ub$、半径 $(1-u)r+us$ の円を使える。各円は $\\overline{D(a,r)}$ に入り、中心から $b$ までの距離 $(1-u)|b-a|$ は半径より小さい。従って $b$ を避けた変形である。",
+      "proof_or_solution_tex": null,
+      "has_proof_or_solution": false,
+      "source": {
+        "path": "lectures/SPECIAL-004/06.tex",
+        "blob_sha": "130517c5f8c122b4ad66c1ca0434842e688ae025",
+        "first_line": 44,
+        "last_line": 45
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "SPECIAL-004-Q-6.6",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 6,
+      "number": "6.6",
+      "kind": "問",
+      "title": "星形領域の場合",
+      "statement_tex": "$U$ が点 $b$ に関して星形、すなわち任意の $z\\in U$ について $[b,z]\\subset U$ なら、定理6.4がすべての区分的 $C^1$ 閉道に適用できることを示せ。",
+      "proof_or_solution_tex": "\\ans $H(t,s)=(1-s)\\gamma(t)+sb$ は星形性により $U$ に値をとる。各 $s$ で閉道であり $s=1$ では定数道になる。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/06.tex",
+        "blob_sha": "130517c5f8c122b4ad66c1ca0434842e688ae025",
+        "first_line": 47,
+        "last_line": 49
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": [
+        "SPECIAL-004-T-6.4"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-Q-6.7",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 6,
+      "number": "6.7",
+      "kind": "問",
+      "title": "長さを仮定しない例",
+      "statement_tex": "$\\gamma(0)=0,\\ \\gamma(t)=t e^{i/t^2}$ $(0<t\\le1)$ とする。$\\omega=2z\\,dz$ について $J_\\omega(\\gamma)$ を求めよ。",
+      "proof_or_solution_tex": "\\ans $\\gamma$ は連続で $F(z)=z^2$ が全体の原始関数なので $J_\\omega(\\gamma)=e^{2i}$。一方 $|\\gamma'(t)|=|1-2i/t^2|\\ge2/t^2$。速度の絶対積分を前提とする方法は使えない。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/06.tex",
+        "blob_sha": "130517c5f8c122b4ad66c1ca0434842e688ae025",
+        "first_line": 50,
+        "last_line": 52
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "SPECIAL-004-D-7.1",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 7,
+      "number": "7.1",
+      "kind": "定義",
+      "title": "周期準同型",
+      "statement_tex": "領域 $U\\subset\\C$ と基点 $b\\in U$ を固定する。局所原始関数をもつ連続な1形式 $\\omega$ に対し\n\\[\n P_\\omega:\\pi_1(U,b)\\longrightarrow(\\C,+),\\qquad\n [\\gamma]\\longmapsto J_\\omega(\\gamma)\n\\]\nを周期準同型という。ここで $[\\gamma]$ は基点付き閉道の端点固定ホモトピー類である。区間が異なる場合は増加する一次変換で $[0,1]$ に合わせる。定理6.3で代表によらず、命題6.2で積が和に移る。$P_{f\\,dz}$ を $P_f$ とも書く。",
+      "proof_or_solution_tex": null,
+      "has_proof_or_solution": false,
+      "source": {
+        "path": "lectures/SPECIAL-004/07.tex",
+        "blob_sha": "f379c5ed69e9e4009fc2ac5f9befb9e5b74718f4",
+        "first_line": 4,
+        "last_line": 10
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": [
+        "SPECIAL-004-T-6.3",
+        "SPECIAL-004-P-6.2"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-T-7.2",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 7,
+      "number": "7.2",
+      "kind": "定理",
+      "title": "貼り合わせの障害",
+      "statement_tex": "定義7.1の $\\omega$ が $U$ 全体に原始関数をもつことと、$P_\\omega=0$ であることは同値である。",
+      "proof_or_solution_tex": "\\proofhead 原始関数を全体で選べれば閉道の端点差は零になる。逆に準同型が零と仮定する。任意の $x\\in U$ に対し、$b$ から $x$ への道 $\\eta$ を一つ選んで $F(x)=J_\\omega(\\eta)$ とおく。別の道 $\\xi$ との差は $\\eta$ と $\\xi$ の逆道をつないだ閉道の周期だから零である。$x$ の近くの球で原始関数 $G$ を選べば、その球内の任意の $y$ について、$\\eta$ の末尾に $[x,y]$ を加えて $F(y)=F(x)+G(y)-G(x)$ を得る。従って $DF=\\omega$。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/07.tex",
+        "blob_sha": "f379c5ed69e9e4009fc2ac5f9befb9e5b74718f4",
+        "first_line": 11,
+        "last_line": 13
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": [
+        "SPECIAL-004-D-7.1"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-P-7.3",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 7,
+      "number": "7.3",
+      "kind": "命題",
+      "title": "可換化",
+      "statement_tex": "$G=\\pi_1(U,b)$ とし、任意の $g,h\\in G$ の交換子 $ghg^{-1}h^{-1}$で生成される部分群を $[G,G]$ と書く。$P_\\omega$ は商群 $G_{\\rm ab}=G/[G,G]$ 上の一意な準同型を通じて表される。",
+      "proof_or_solution_tex": "\\proofhead 交換子の共役は対応する共役元の交換子なので $[G,G]$ は正規である。任意の $g,h\\in G$ に対し\n$P_\\omega(ghg^{-1}h^{-1})=P_\\omega(g)+P_\\omega(h)-P_\\omega(g)-P_\\omega(h)=0$。\nよって剰余類上で値が定まり、商写像が全射なので一意である。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/07.tex",
+        "blob_sha": "f379c5ed69e9e4009fc2ac5f9befb9e5b74718f4",
+        "first_line": 14,
+        "last_line": 18
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "draft_not_run",
+      "lean_draft_parts": [
+        "kills_commutator"
+      ],
+      "explicit_refs": []
+    },
+    {
+      "id": "SPECIAL-004-E-7.4",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 7,
+      "number": "7.4",
+      "kind": "例",
+      "title": "消せない閉道で全積分が消える",
+      "statement_tex": "$U=\\C\\setminus\\{-1,1\\}$ で基点を $0$ とする。それぞれの穴だけを正に一周する標準生成元を $a,b$ とする。左右の半平面を少し重ねて van Kampen の定理を使うと $\\pi_1(U,0)$ はこれらを生成元とする自由群である（代数的位相幾何学 I 10.9）。交換子は空でない簡約語だから単位元ではない。それでもすべての $f\\in\\Hol(U)$ についてその積分は零である。\n\\begin{center}\n\\begin{tikzpicture}[scale=.95]\n\\foreach \\a/\\c/\\n in {-1/sea/a,1/wine/b}{\n\\draw[\\c,very thick](\\a,0)circle(1);\n\\draw[\\c,very thick,->] (\\a,0)++(55:1)arc(55:108:1);\n\\filldraw[draw=ink,fill=white] (\\a,0)circle(2.3pt);\n\\node[below] at (\\a,-.04){$\\a$};\\node[\\c] at (\\a,1.36){$\\n$};}\n\\fill[ink](0,0)circle(1.7pt) node[below=4pt] {$0$};\n\\node[align=left,anchor=west] at (3,0){$a\\,b\\,a^{-1}b^{-1}\\ne 1$\\\\[5pt]\n$\\displaystyle\\int_{a\\,b\\,a^{-1}b^{-1}}\\! f(z)\\dd z=0$};\n\\end{tikzpicture}\n\\capx{図の $a,b$ は実際の代表道も表す。一つずつの穴を何周したかを数えると両方とも零になる。}\n\\end{center}",
+      "proof_or_solution_tex": null,
+      "has_proof_or_solution": false,
+      "source": {
+        "path": "lectures/SPECIAL-004/07.tex",
+        "blob_sha": "f379c5ed69e9e4009fc2ac5f9befb9e5b74718f4",
+        "first_line": 19,
+        "last_line": 33
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "SPECIAL-004-D-7.5",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 7,
+      "number": "7.5",
+      "kind": "定義",
+      "title": "巻き数",
+      "statement_tex": "閉道 $\\gamma:[0,1]\\to\\C\\setminus\\{a\\}$ に対し\n$u(t)=(\\gamma(t)-a)/|\\gamma(t)-a|$ とする。被覆 $\\theta\\mapsto e^{i\\theta}$ に沿う連続な持ち上げ $\\theta:[0,1]\\to\\R$ を選び、\n$\\wind(\\gamma,a)=(\\theta(1)-\\theta(0))/(2\\pi)$ と定める。両端の指数関数の値が等しいので整数であり、持ち上げの差は $2\\pi\\Z$ に値をとる連続関数で定数となる。閉道の自由ホモトピーでも、正方形上で持ち上げればこの整数は連続に動くので一定である。",
+      "proof_or_solution_tex": null,
+      "has_proof_or_solution": false,
+      "source": {
+        "path": "lectures/SPECIAL-004/07.tex",
+        "blob_sha": "f379c5ed69e9e4009fc2ac5f9befb9e5b74718f4",
+        "first_line": 34,
+        "last_line": 37
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "SPECIAL-004-T-7.6",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 7,
+      "number": "7.6",
+      "kind": "定理",
+      "title": "一周の積分",
+      "statement_tex": "$a\\in\\C$ を避ける区分的 $C^1$ 閉道 $\\gamma$ に対し\n\\[\n          \\int_\\gamma\\frac{dz}{z-a}=2\\pi i\\,\\wind(\\gamma,a).\n\\]",
+      "proof_or_solution_tex": "\\proofhead $\\rho(t)=|\\gamma(t)-a|$ とし、定義7.5の持ち上げを選ぶ。円周の小弧上で偏角は滑らかな局所座標なので $\\theta$ は区分的 $C^1$ 級である。$\\gamma-a=\\rho e^{i\\theta}$ を微分して $\\gamma'/(\\gamma-a)=(\\log\\rho)'+i\\theta'$ を得る。実部は両端で同じ実対数の差となり、虚部は偏角の増分である。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/07.tex",
+        "blob_sha": "f379c5ed69e9e4009fc2ac5f9befb9e5b74718f4",
+        "first_line": 38,
+        "last_line": 43
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": [
+        "SPECIAL-004-D-7.5"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-Q-7.7",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 7,
+      "number": "7.7",
+      "kind": "問",
+      "title": "どの閉道を試せばよいか",
+      "statement_tex": "$U=\\C\\setminus\\{-1,1\\}$ で $f\\in\\Hol(U)$ が例7.4の二つの生成元で周期零とする。全体に原始関数があるか。",
+      "proof_or_solution_tex": "\\ans 生成元の値が零なら逆元とその積でも零である。定理7.2を使える。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/07.tex",
+        "blob_sha": "f379c5ed69e9e4009fc2ac5f9befb9e5b74718f4",
+        "first_line": 45,
+        "last_line": 47
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": [
+        "SPECIAL-004-E-7.4",
+        "SPECIAL-004-T-7.2"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-Q-7.8",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 7,
+      "number": "7.8",
+      "kind": "問",
+      "title": "負の向き",
+      "statement_tex": "整数 $n$ に対し $\\gamma(t)=2e^{2\\pi int}$ $(0\\le t\\le1)$ とおく。$0,3$ のまわりの巻き数を求めよ。",
+      "proof_or_solution_tex": "\\ans 原点では $\\theta(t)=2\\pi nt$ より $n$ である。$3$ を避けたまま半径を零に縮められるので $3$ では零である。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/07.tex",
+        "blob_sha": "f379c5ed69e9e4009fc2ac5f9befb9e5b74718f4",
+        "first_line": 48,
+        "last_line": 50
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "SPECIAL-004-P-8.1",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 8,
+      "number": "8.1",
+      "kind": "命題",
+      "title": "二つの被覆",
+      "statement_tex": "$n\\ge2$ を整数とする。$p:\\C\\to\\C^\\times,\\ p(w)=e^w$ と $q_n:\\C^\\times\\to\\C^\\times,\\ q_n(w)=w^n$ は被覆写像であり、各局所逆は正則である。",
+      "proof_or_solution_tex": "\\proofhead 実指数関数と三角関数を用いて $e^{x+iy}=e^x(\\cos y+i\\sin y)$ とおく。実偏微分から $p_x=p,\\ p_y=ip$ であり、実 $C^1$ 級なので $p'=p$ である。$q_n'=nw^{n-1}$ も零にならない。命題3.5により局所逆は正則である。\n\\par 任意の $a\\ne0$ の近くで $a$ の偏角を含む長さ $2\\pi$ 未満の開区間と、$|a|$ の近くの正の半径区間をとって開扇形を作る。その逆像は $p$ では対数半径と偏角で記した長方形を $2\\pi i k$ $(k\\in\\Z)$ ずつずらしたもの、$q_n$ では半径の $n$ 乗根と偏角 $(\\theta+2\\pi k)/n$ $(0\\le k<n)$ で作った扇形の族である。各成分から一対一に同相に写る。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/08.tex",
+        "blob_sha": "a89ca812d8dfa7b7ca9e6f29d7f2f6eaa1c22ced",
+        "first_line": 4,
+        "last_line": 7
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": [
+        "SPECIAL-004-P-3.5"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-D-8.2",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 8,
+      "number": "8.2",
+      "kind": "定義",
+      "title": "分枝",
+      "statement_tex": "領域 $U\\subset\\C$、零点のない $f\\in\\Hol(U)$ をとる。$e^L=f$ を満たす $L\\in\\Hol(U)$ を $f$ の正則対数、$g^n=f$ を満たす $g\\in\\Hol(U)$ を正則な $n$ 乗根という。\n\\begin{center}\n\\begin{tikzpicture}\n\\foreach \\s/\\a/\\p/\\g in {0/{\\C}/{p}/{L},7/{\\C^\\times}/{q_n}/{g}}{\n\\begin{scope}[xshift=\\s cm]\n\\node (A) at (0,0) {$U$};\\node (B) at (3.7,0) {$\\C^\\times$};\\node (C) at (3.7,1.65) {$\\a$};\n\\draw[->,thick,ink](A)--node[below]{$f$}(B);\n\\draw[->,thick,sea](C)--node[right]{$\\p$}(B);\n\\draw[->,dashed,thick,wine](A)--node[above]{$\\g$}(C);\n\\end{scope}}\n\\end{tikzpicture}\n\\capx{実線は与えた写像、破線は求める持ち上げ。左では $p\\circ L=f$、右では $q_n\\circ g=f$ を要求する。}\n\\end{center}",
+      "proof_or_solution_tex": null,
+      "has_proof_or_solution": false,
+      "source": {
+        "path": "lectures/SPECIAL-004/08.tex",
+        "blob_sha": "a89ca812d8dfa7b7ca9e6f29d7f2f6eaa1c22ced",
+        "first_line": 8,
+        "last_line": 21
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "SPECIAL-004-T-8.3",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 8,
+      "number": "8.3",
+      "kind": "定理",
+      "title": "分枝が存在する条件",
+      "statement_tex": "定義8.2の $U,f$ と基点 $b\\in U$ を固定する。任意の基点付き閉道 $\\gamma$ に対し $w_f(\\gamma)=\\wind(f\\circ\\gamma,0)$ とおく。\n\\begin{enumerate}\n\\item 正則対数が存在する必要十分条件は、すべての $\\gamma$ で $w_f(\\gamma)=0$ である。\n\\item 正則な $n$ 乗根が存在する必要十分条件は、すべての $\\gamma$ で $w_f(\\gamma)\\in n\\Z$ である。\n\\end{enumerate}",
+      "proof_or_solution_tex": "\\proofhead $U$ は弧状連結かつ局所弧状連結である。$f(b)$ の逆像の一点を初期値に選ぶ。被覆の持ち上げ判定によれば $f_*\\pi_1(U,b)$ が被覆写像の誘導する準同型の像に含まれることが必要十分である。半径を連続的に $1$ に変える変形と円周の基本群の計算により、$\\pi_1(\\C^\\times,f(b))$ は巻き数で $\\Z$ と同一視できる。$p$ の定義域は可縮だから像は $\\{0\\}$ である。$q_n$ は偏角の増分を $n$ 倍するから像は $n\\Z$ である。連続な持ち上げは局所的には命題8.1の逆写像と $f$ の合成であるから正則である。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/08.tex",
+        "blob_sha": "a89ca812d8dfa7b7ca9e6f29d7f2f6eaa1c22ced",
+        "first_line": 22,
+        "last_line": 28
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": [
+        "SPECIAL-004-D-8.2",
+        "SPECIAL-004-P-8.1"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-W-8.4",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 8,
+      "number": "8.4",
+      "kind": "例題",
+      "title": "根があっても対数がない",
+      "statement_tex": "$U=\\C^\\times$ で整数 $m$ に対し $f(z)=z^m$ とする。正則な $n$ 乗根と正則対数の存在を判定せよ。",
+      "proof_or_solution_tex": "\\solutionhead 正の一周の像は $m$ 周する。従って前者は $n$ が $m$ を割るとき、後者は $m=0$ のときに限る。例えば $z^2$ は平方根 $z$ をもつが正則対数をもたない。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/08.tex",
+        "blob_sha": "a89ca812d8dfa7b7ca9e6f29d7f2f6eaa1c22ced",
+        "first_line": 29,
+        "last_line": 31
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "SPECIAL-004-C-8.5",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 8,
+      "number": "8.5",
+      "kind": "系",
+      "title": "対数微分による判定",
+      "statement_tex": "零点のない $f\\in\\Hol(U)$ が正則対数をもつことは $U$ 全体で $F'=f'/f$ を満たす $F\\in\\Hol(U)$ が存在することと同値である。この主張では $f'$ の連続性を仮定しない。",
+      "proof_or_solution_tex": "\\proofhead $e^L=f$ なら連鎖律で $L'=f'/f$ である。逆に $F'=f'/f$ なら $(fe^{-F})'=0$ である。複素微分が零なら実微分も零なので折れ線上の各線分に実平均値の定理を成分ごとに適用すると定数になる。その非零定数を $e^c$ と書けば $L=F+c$ が求める対数である。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/08.tex",
+        "blob_sha": "a89ca812d8dfa7b7ca9e6f29d7f2f6eaa1c22ced",
+        "first_line": 32,
+        "last_line": 34
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "SPECIAL-004-Q-8.6",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 8,
+      "number": "8.6",
+      "kind": "問",
+      "title": "主値の選択",
+      "statement_tex": "$U=\\C\\setminus(-\\infty,0]$ で $z$ の正則対数のうち、$1$ で零となるものを求めよ。",
+      "proof_or_solution_tex": "\\ans $-\\pi<\\theta<\\pi$ で $z=|z|e^{i\\theta}$ と書き $\\log |z|+i\\theta$ とする。命題8.1の局所逆と一致し、持ち上げの一意性が使える。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/08.tex",
+        "blob_sha": "a89ca812d8dfa7b7ca9e6f29d7f2f6eaa1c22ced",
+        "first_line": 36,
+        "last_line": 38
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": [
+        "SPECIAL-004-P-8.1"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-Q-8.7",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 8,
+      "number": "8.7",
+      "kind": "問",
+      "title": "平方根の交換",
+      "statement_tex": "$0\\le t\\le1$ で $f(t)=e^{2\\pi it}$ の連続な平方根を初期値 $1$ からたどる。終点の値は何か。",
+      "proof_or_solution_tex": "\\ans 持ち上げは $e^{\\pi it}$ で、終点は $-1$ である。これは円上で一価に選んだ関数にはならない。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/08.tex",
+        "blob_sha": "a89ca812d8dfa7b7ca9e6f29d7f2f6eaa1c22ced",
+        "first_line": 39,
+        "last_line": 41
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "SPECIAL-004-D-9.1",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 9,
+      "number": "9.1",
+      "kind": "定義",
+      "title": "回転による分解",
+      "statement_tex": "中心 $a\\in\\C$、$0\\le r_0<R\\le\\infty$ に対して $A=A(a;r_0,R)=\\{z:r_0<|z-a|<R\\}$ とする。$f:A\\to\\C$ を連続とし、$r_0<r<R$ の各半径で $f_r(t)=f(a+re^{it})$ とおく。整数 $n$ について\n\\[\n b_n(r)=\\widehat{f_r}(n)=\\int_0^{2\\pi} f_r(t)e^{-int}\\dd m(t)\n\\]\nと定める。$dm(t)=dt/(2\\pi)$ である。角度 $\\theta\\in\\R$ の回転を $(R_\\theta f)(a+h)=f(a+e^{i\\theta}h)$ と定め、\n$(P_n f)(z)=\\int_0^{2\\pi}(R_\\theta f)(z)e^{-in\\theta}\\dd m(\\theta)$ と書く。ここでの $P_n$ は関数に作用する射影である。",
+      "proof_or_solution_tex": null,
+      "has_proof_or_solution": false,
+      "source": {
+        "path": "lectures/SPECIAL-004/09.tex",
+        "blob_sha": "9f57e126b64d547b6fa7737236156da049920fd2",
+        "first_line": 4,
+        "last_line": 10
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "SPECIAL-004-P-9.2",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 9,
+      "number": "9.2",
+      "kind": "命題",
+      "title": "周波数への射影",
+      "statement_tex": "任意の $r_0<r<R,\\ t\\in\\R$ について\n\\[\n (P_nf)(a+re^{it})=b_n(r)e^{int}.\n\\]\n従って $R_\\theta P_nf=e^{in\\theta}P_nf$ であり、任意の整数 $k,n$ について $P_kP_nf$ は $k=n$ なら $P_nf$、$k\\ne n$ なら零である。",
+      "proof_or_solution_tex": "\\proofhead 積分変数を $s=t+\\theta$ に変え、周期性で積分区間を $[0,2\\pi]$ に戻すと $e^{int}$ が外に出る。二度目の射影では $\\int_0^{2\\pi} e^{i(n-k)\\theta}dm(\\theta)$ が掛かる。この一周期平均は $k=n$ なら $1$、それ以外は $0$ である。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/09.tex",
+        "blob_sha": "9f57e126b64d547b6fa7737236156da049920fd2",
+        "first_line": 11,
+        "last_line": 17
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "SPECIAL-004-T-9.3",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 9,
+      "number": "9.3",
+      "kind": "定理",
+      "title": "半径不変量",
+      "statement_tex": "$f\\in\\Hol(A(a;r_0,R))$ とし、任意の整数 $n$ を固定する。複素数\n\\[\n c_n=r^{-n}b_n(r)\n    =\\frac{1}{2\\pi i}\\int_{C(a,r)}\n                    \\frac{f(z)}{(z-a)^{n+1}}\\dd z\n\\]\nは $r_0<r<R$ によらない。従って $P_n f(z)=c_n(z-a)^n$ である。",
+      "proof_or_solution_tex": "\\proofhead $z=a+re^{it}$ と置けば\n\\[\n \\frac{f(z)}{(z-a)^{n+1}}\\dd z\n =\\frac{f_r(t)}{r^{n+1}e^{i(n+1)t}}\\,ire^{it}\\dd t\n =i r^{-n}f_r(t)e^{-int}\\dd t .\n\\]\n任意の二半径 $r,s$ をこの円環内にとる。時刻 $u\\in[0,1]$ で半径を $(1-u)r+us$ とする変形は円環内にある。$z\\mapsto f(z)(z-a)^{-n-1}$ は命題2.6によりそこで正則だから、系5.6と定理6.3により両円周で積分は等しい。最後は命題9.2を使う。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/09.tex",
+        "blob_sha": "9f57e126b64d547b6fa7737236156da049920fd2",
+        "first_line": 20,
+        "last_line": 34
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": [
+        "SPECIAL-004-P-2.6",
+        "SPECIAL-004-C-5.6",
+        "SPECIAL-004-T-6.3",
+        "SPECIAL-004-P-9.2"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-W-9.4",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 9,
+      "number": "9.4",
+      "kind": "例題",
+      "title": "同じ境界値を見分ける",
+      "statement_tex": "中心を零とする。$f(z)=\\bar z$ と $g(z)=1/z$ に対して $n=-1$ の係数と、その半径不変量の候補を求めよ。",
+      "proof_or_solution_tex": "\\solutionhead $f_r(t)=re^{-it},\\ g_r(t)=r^{-1}e^{-it}$ なので係数は $r,r^{-1}$ である。$r$ を掛けると $r^2,1$ となる。$r=1$ では等しいが $f$ はどの開円環でも定理9.3の条件を満たさない。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/09.tex",
+        "blob_sha": "9f57e126b64d547b6fa7737236156da049920fd2",
+        "first_line": 52,
+        "last_line": 54
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": [
+        "SPECIAL-004-T-9.3"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-Q-9.5",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 9,
+      "number": "9.5",
+      "kind": "問",
+      "title": "一つの周波数",
+      "statement_tex": "$f\\in\\Hol(A(a;r_0,R))$ が任意の実数 $\\theta$ で $R_\\theta f=e^{ik\\theta}f$ を満たす。固定整数 $k$ に対し $f$ の形を決めよ。",
+      "proof_or_solution_tex": "\\ans 定義より $P_k f=f$ である。従って $f(z)=c_k(z-a)^k$。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/09.tex",
+        "blob_sha": "9f57e126b64d547b6fa7737236156da049920fd2",
+        "first_line": 56,
+        "last_line": 58
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "SPECIAL-004-Q-9.6",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 9,
+      "number": "9.6",
+      "kind": "問",
+      "title": "中心での有界性",
+      "statement_tex": "$0<|z-a|<R$ で正則な $f$ が中心の近くで有界なら $c_{-m}=0$ $(m\\in\\N)$ を示せ。",
+      "proof_or_solution_tex": "\\ans ある $M>0$ で小さい全半径について $|b_{-m}(r)|\\le M$。ゆえに $|c_{-m}|\\le Mr^m$ であり $r\\downarrow0$ で零になる。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/09.tex",
+        "blob_sha": "9f57e126b64d547b6fa7737236156da049920fd2",
+        "first_line": 59,
+        "last_line": 61
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "SPECIAL-004-P-10.1",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 10,
+      "number": "10.1",
+      "kind": "補題",
+      "title": "二つの円を使う評価",
+      "statement_tex": "$f\\in\\Hol(A(a;r_0,R))$ に対し定理9.3の係数を $c_n$ とする。\n$r_0<s<\\rho\\le\\sigma<t<R$ を任意に固定し、$M(u)=\\max_{\\theta\\in[0,2\\pi]}|f(a+ue^{i\\theta})|$ とする。$\\rho\\le|z-a|\\le\\sigma$ なら\n\\begin{align*}\n |c_n(z-a)^n|&\\le M(t)(\\sigma/t)^n &&(n\\ge0),\\\\\n |c_{-m}(z-a)^{-m}|&\\le M(s)(s/\\rho)^m &&(m\\ge1).\n\\end{align*}",
+      "proof_or_solution_tex": "\\proofhead 任意の許される半径 $u$ について $|b_k(u)|\\le M(u)$ なので $|c_k|\\le M(u)u^{-k}$。$k=n$ では $u=t$ を、$k=-m$ では $u=s$ を選ぶ。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/10.tex",
+        "blob_sha": "8cd53c30f2a377e9155570282e8257d42c7c260f",
+        "first_line": 4,
+        "last_line": 11
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": [
+        "SPECIAL-004-T-9.3"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-T-10.2",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 10,
+      "number": "10.2",
+      "kind": "定理",
+      "title": "Laurent 展開",
+      "statement_tex": "任意の $f\\in\\Hol(A(a;r_0,R))$ は、この円環上で一意に\n\\[\n f(z)=\\sum_{n=0}^{\\infty}c_n(z-a)^n+\n       \\sum_{m=1}^{\\infty}c_{-m}(z-a)^{-m}\n\\]\nと展開できる。両級数は円環内の各コンパクト集合上で絶対一様収束する。すなわち各項の絶対値の上限の和が有限である。係数は定理9.3で与えられる。",
+      "proof_or_solution_tex": "\\proofhead 空でないコンパクト集合 $K\\subset A(a;r_0,R)$ を任意に固定する。$|z-a|$ の $K$ 上の最小値を $\\rho$、最大値を $\\sigma$ とし、補題10.1の $s,t$ を選ぶ。二つの公比がともに $1$ 未満なので Weierstrass の判定法が使える。和を $g$ とおく。閉小円環上の一様収束から $g$ は連続である。\n\\par 任意の $r_0<r<R$ をとる。半径 $r$ の円上で一様収束するから、任意の整数 $k$ に対し項別積分すると\n\\[\n \\int_0^{2\\pi}g(a+re^{it})e^{-ikt}\\dd m(t)\n =\\sum_{n\\in\\Z} c_n r^n \\int_0^{2\\pi}e^{i(n-k)t}\\dd m(t)\n =c_k r^k=b_k(r).\n\\]\nここで $\\sum_{n\\in\\Z}$ は表示した二級数の和を意味する。連続な周期関数 $t\\mapsto(f-g)(a+re^{it})$ の全 Fourier 係数が零になった。その Fejér 平均はすべて恒等的に零である。一方、その平均は元の連続関数に一様収束する。従ってこの円上で $f=g$ であり、$r$ は任意である。他の展開も同じ積分で係数が決まるので一意である。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/10.tex",
+        "blob_sha": "8cd53c30f2a377e9155570282e8257d42c7c260f",
+        "first_line": 23,
+        "last_line": 37
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "draft_not_run",
+      "lean_draft_parts": [
+        "recover"
+      ],
+      "explicit_refs": [
+        "SPECIAL-004-T-9.3",
+        "SPECIAL-004-P-10.1"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-T-10.3",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 10,
+      "number": "10.3",
+      "kind": "定理",
+      "title": "Taylor 展開と滑らかさ",
+      "statement_tex": "$a\\in\\C,\\ 0<R\\le\\infty$ とし、$f\\in\\Hol(D(a,R))$ とする。任意の $z\\in D(a,R)$ に対し\n\\[\n f(z)=\\sum_{n=0}^{\\infty}\\frac{f^{(n)}(a)}{n!}(z-a)^n .\n\\]\nすべての高階複素導関数が存在し正則である。ここで $f^{(0)}=f$ とする。",
+      "proof_or_solution_tex": "\\proofhead まず $a$ を除いた円板で定理10.2を使う。$f$ は $a$ で連続なので近くで有界である。任意の $m\\ge1$ で $|c_{-m}|\\le M(r)r^m\\to0$、従って負冪はすべて消える。残る冪級数は任意の $0<t<R$ に対する $|c_n|\\le M(t)t^{-n}$ によって半径 $R$ 未満で収束し、中心でも連続である。ゆえに中心でも $f$ と一致する。冪級数の項別微分定理を繰り返し適用し、中心で値をとると $f^{(n)}(a)=n!c_n$ となる。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/10.tex",
+        "blob_sha": "8cd53c30f2a377e9155570282e8257d42c7c260f",
+        "first_line": 38,
+        "last_line": 44
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": [
+        "SPECIAL-004-T-10.2"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-C-10.4",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 10,
+      "number": "10.4",
+      "kind": "系",
+      "title": "有界な特異点の除去",
+      "statement_tex": "$D(a,R)\\setminus\\{a\\}$ 上正則な関数が $a$ の近くで有界なら、円板全体にただ一通り正則に延長できる。",
+      "proof_or_solution_tex": "\\proofhead 定理10.3の負冪の消去と非負冪の収束は中心での関数値を使わない。中心の値を $c_0$ とすればよい。一意性は連続性による。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/10.tex",
+        "blob_sha": "8cd53c30f2a377e9155570282e8257d42c7c260f",
+        "first_line": 47,
+        "last_line": 49
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": [
+        "SPECIAL-004-T-10.3"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-W-10.5",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 10,
+      "number": "10.5",
+      "kind": "例題",
+      "title": "同じ式、異なる係数",
+      "statement_tex": "$f(z)=1/(1-z)$ を中心 $0$ の二つの領域で展開せよ。",
+      "proof_or_solution_tex": "\\solutionhead $|z|<1$ なら $\\sum_{n\\ge0}z^n$。$|z|>1$ なら $f(z)=-z^{-1}/(1-z^{-1})=-\\sum_{m\\ge1}z^{-m}$。前者の定数係数は $1$、後者は $0$ である。半径を連続的に変えるとき $z=1$ にぶつかるので定理9.3に矛盾しない。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/10.tex",
+        "blob_sha": "8cd53c30f2a377e9155570282e8257d42c7c260f",
+        "first_line": 50,
+        "last_line": 52
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": [
+        "SPECIAL-004-T-9.3"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-Q-10.6",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 10,
+      "number": "10.6",
+      "kind": "問",
+      "title": "係数の一意性だけでは何が足りないか",
+      "statement_tex": "補題10.1を使わず、定理9.3から直ちに「Fourier 係数が同じ」と論じる際の問題点を述べよ。",
+      "proof_or_solution_tex": "\\ans 候補級数が収束し関数を定めるか、その和の積分を項別に計算できるかが未確定である。一意性は二つの連続関数の係数を実際に比較できる段階で効く。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/10.tex",
+        "blob_sha": "8cd53c30f2a377e9155570282e8257d42c7c260f",
+        "first_line": 54,
+        "last_line": 56
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": [
+        "SPECIAL-004-P-10.1",
+        "SPECIAL-004-T-9.3"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-Q-10.7",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 10,
+      "number": "10.7",
+      "kind": "問",
+      "title": "誤差の定量化",
+      "statement_tex": "補題10.1の範囲で $|n|\\le N$ の項だけを残したときの誤差を評価せよ。ただし $N$ は非負整数とする。",
+      "proof_or_solution_tex": "\\ans $q=\\sigma/t,\\ p=s/\\rho$ とおく。各側の尾部を幾何級数で足すと、一様に\n$M(t)q^{N+1}/(1-q)+M(s)p^{N+1}/(1-p)$ 以下である。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/10.tex",
+        "blob_sha": "8cd53c30f2a377e9155570282e8257d42c7c260f",
+        "first_line": 57,
+        "last_line": 60
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": [
+        "SPECIAL-004-P-10.1"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-T-11.1",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 11,
+      "number": "11.1",
+      "kind": "定理",
+      "title": "Cauchy の積分公式",
+      "statement_tex": "$a\\in\\C,\\ R>0$ とし、$f$ は $D(a,R)$ で正則かつ $\\overline{D(a,R)}$ で連続とする。任意の $w\\in D(a,R)$ について、$\\xi=(w-a)/R$ とおけば\n\\[\n f(w)=\\int_0^{2\\pi}\\frac{f(a+Re^{it})}{1-\\xi e^{-it}}\\dd m(t)\n     =\\frac1{2\\pi i}\\int_{C(a,R)}\\frac{f(z)}{z-w}\\dd z.\n\\]",
+      "proof_or_solution_tex": "\\proofhead $c_n$ を中心 $a$ の Taylor 係数とする。$0<r<R$ で $b_n(r)=c_nr^n$ $(n\\ge0)$。$r\\uparrow R$ とすると閉円板上の一様連続性により $f_r$ は $f_R$ に一様収束する。従って $b_n(R)=c_nR^n$ である。ここで $r=R$ の円上で Taylor 級数が収束するとは仮定していない。\n\\par 任意に固定した $w$ に対して $|\\xi|<1$ なので\n\\begin{align*}\n f(w)&=\\sum_{n\\ge0} b_n(R)\\xi^n\\\\\n &=\\int_0^{2\\pi} f_R(t)\\sum_{n\\ge0}(\\xi e^{-it})^n\\dd m(t)\n =\\int_0^{2\\pi}\\frac{f_R(t)}{1-\\xi e^{-it}}\\dd m(t).\n\\end{align*}\n交換は上限 $M(R)\\sum_{n\\ge0}|\\xi|^n<\\infty$ による。$z=a+Re^{it}$ と書き直して後半を得る。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/11.tex",
+        "blob_sha": "2364bca0e7c49751fa39f0ad6c52ffb797ec4143",
+        "first_line": 4,
+        "last_line": 17
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "SPECIAL-004-C-11.2",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 11,
+      "number": "11.2",
+      "kind": "系",
+      "title": "平均値と Cauchy の評価",
+      "statement_tex": "定理11.1のもと、任意の非負整数 $n$ に対して\n\\[\n f(a)=\\int_0^{2\\pi}f_R\\dd m,\\qquad\n f^{(n)}(a)=\\frac{n!}{2\\pi i}\\int_{C(a,R)}\\frac{f(z)}{(z-a)^{n+1}}\\dd z,\\qquad\n |f^{(n)}(a)|\\le\\frac{n!}{R^n}M(R).\n\\]",
+      "proof_or_solution_tex": "\\proofhead $n=0$ の係数は平均である。一般に $f^{(n)}(a)=n! R^{-n}b_n(R)$ だから、定理9.3の変数変換と $|b_n(R)|\\le M(R)$ を使う。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/11.tex",
+        "blob_sha": "2364bca0e7c49751fa39f0ad6c52ffb797ec4143",
+        "first_line": 18,
+        "last_line": 25
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": [
+        "SPECIAL-004-T-11.1",
+        "SPECIAL-004-T-9.3"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-W-11.3",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 11,
+      "number": "11.3",
+      "kind": "例題",
+      "title": "評価を表すベクトル",
+      "statement_tex": "定理11.1で $L^2(\\T,m)$ の内積を $\\langle g,h\\rangle=\\int\\bar g h\\dd m$ とする。$\\xi\\in\\D$ に対し $k_\\xi(t)=(1-\\bar\\xi e^{it})^{-1}$ とおく。$f(a+R\\xi)$ を内積で表示し、$k_\\xi$ のノルムを求めよ。",
+      "proof_or_solution_tex": "\\solutionhead 定理11.1は $f(a+R\\xi)=\\langle k_\\xi,f_R\\rangle$ を与える。$k_\\xi$ の幾何級数の部分和は一様収束し、指数関数の直交性から\n\\[\n \\|k_\\xi\\|_2^2=\\sum_{n=0}^\\infty|\\xi|^{2n}=\\frac1{1-|\\xi|^2},\\qquad\n |f(a+R\\xi)|\\le\\frac{\\|f_R\\|_2}{\\sqrt{1-|\\xi|^2}}.\n\\]\n内部の評価が有界線形汎関数になった。境界へ近づくとこの評価の定数は増大する。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/11.tex",
+        "blob_sha": "2364bca0e7c49751fa39f0ad6c52ffb797ec4143",
+        "first_line": 26,
+        "last_line": 33
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": [
+        "SPECIAL-004-T-11.1"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-T-11.4",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 11,
+      "number": "11.4",
+      "kind": "定理",
+      "title": "一致の定理",
+      "statement_tex": "領域 $U$ 上の $f,g\\in\\Hol(U)$ の一致点の集合が $U$ 内に集積点をもつなら、$f=g$ である。",
+      "proof_or_solution_tex": "\\proofhead $h=f-g$ とし、任意の零点 $a\\in U$ で Taylor 係数を調べる。一つでも非零なら最初の非零次数 $m$ をとれて、局所的に $h(z)=(z-a)^m k(z)$、$k(a)\\ne0$ となる。$k$ は残りの冪級数の和で連続だから $a$ は孤立する。全係数が零なら近傍で恒等的に零である。\n\\par 仮定の集積点は連続性で零点であり、孤立しない。従って近傍で $h=0$ となる点の集合 $S$ は空でなく開である。$U$ 内の $\\overline S\\setminus S$ の点があれば非孤立零点なのでやはり $S$ に入る。ゆえに $S$ は $U$ で閉でもあり、連結性から $S=U$。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/11.tex",
+        "blob_sha": "2364bca0e7c49751fa39f0ad6c52ffb797ec4143",
+        "first_line": 34,
+        "last_line": 37
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "SPECIAL-004-T-11.5",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 11,
+      "number": "11.5",
+      "kind": "定理",
+      "title": "最大絶対値の原理",
+      "statement_tex": "領域 $U$ 上の $f\\in\\Hol(U)$ について $|f|$ が $a\\in U$ で局所最大なら $f$ は定数である。",
+      "proof_or_solution_tex": "\\proofhead 十分小さい任意の半径 $r>0$ について、系11.2の平均値を使うと\n\\[\n \\int |f_r-f(a)|^2\\dd m\n =\\int |f_r|^2\\dd m-|f(a)|^2\\le0 .\n\\]\n非負連続関数の平均が零なので各円周上で $f=f(a)$。各点での結論には、空でない開弧が正の測度をもつことを使った。定理11.4を適用する。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/11.tex",
+        "blob_sha": "2364bca0e7c49751fa39f0ad6c52ffb797ec4143",
+        "first_line": 38,
+        "last_line": 45
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": [
+        "SPECIAL-004-C-11.2",
+        "SPECIAL-004-T-11.4"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-C-11.6",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 11,
+      "number": "11.6",
+      "kind": "系",
+      "title": "Liouville の定理",
+      "statement_tex": "全平面上正則で有界な関数は定数である。",
+      "proof_or_solution_tex": "\\proofhead 大きさの上界を $M$ とする。任意の $a\\in\\C$ で系11.2より $|f'(a)|\\le M/R$ がすべての $R>0$ で成立する。$R\\to\\infty$ として $f'=0$。任意の線分に沿って定数である。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/11.tex",
+        "blob_sha": "2364bca0e7c49751fa39f0ad6c52ffb797ec4143",
+        "first_line": 46,
+        "last_line": 48
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": [
+        "SPECIAL-004-C-11.2"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-Q-11.7",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 11,
+      "number": "11.7",
+      "kind": "問",
+      "title": "境界評価の鋭さ",
+      "statement_tex": "例題11.3の不等式で等号を達成する零でない $f$ を一つ挙げよ。",
+      "proof_or_solution_tex": "\\ans $\\xi$ を固定し $f(z)=(1-\\bar\\xi(z-a)/R)^{-1}$ とすれば $f_R=k_\\xi$ である。分母は閉円板で零にならない。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/11.tex",
+        "blob_sha": "2364bca0e7c49751fa39f0ad6c52ffb797ec4143",
+        "first_line": 50,
+        "last_line": 52
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": [
+        "SPECIAL-004-W-11.3"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-Q-11.8",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 11,
+      "number": "11.8",
+      "kind": "問",
+      "title": "代数学の基本定理",
+      "statement_tex": "次数が正の複素多項式 $p$ が少なくとも一つ根をもつことを示せ。",
+      "proof_or_solution_tex": "\\ans 根がなければ $1/p$ は全平面上正則。最高次項でくくれば $|z|\\to\\infty$ で $1/p(z)\\to0$ となり、残る閉円板では連続性から有界。系11.6で定数となり矛盾する。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/11.tex",
+        "blob_sha": "2364bca0e7c49751fa39f0ad6c52ffb797ec4143",
+        "first_line": 53,
+        "last_line": 55
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": [
+        "SPECIAL-004-C-11.6"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-D-12.1",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 12,
+      "number": "12.1",
+      "kind": "定義",
+      "title": "孤立特異点と留数",
+      "statement_tex": "$a\\in\\C$ と $R>0$ に対し $0<|z-a|<R$ で $f$ が正則とする。$a$ を孤立特異点と呼び、定理10.2の展開の負冪の和を主要部、$c_{-1}$ を留数 $\\res_a f$ と呼ぶ。主要部が零なら除去可能、有限和で最も低い冪が $-m$ $(m\\ge1)$ なら $m$ 位の極、非零の負冪が無限個なら真性特異点という。除去可能性と正則延長可能性の同値は定理10.2と10.3による。",
+      "proof_or_solution_tex": null,
+      "has_proof_or_solution": false,
+      "source": {
+        "path": "lectures/SPECIAL-004/12.tex",
+        "blob_sha": "a600c518651c78dfe5dda0c7616f2b762580fd6a",
+        "first_line": 4,
+        "last_line": 5
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": [
+        "SPECIAL-004-T-10.2"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-T-12.2",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 12,
+      "number": "12.2",
+      "kind": "定理",
+      "title": "円環上の分解",
+      "statement_tex": "$A=A(a;r_0,R)$、$f\\in\\Hol(A)$ とする。ある $F\\in\\Hol(A)$ が存在し\n\\[\n             f(z)=F'(z)+\\frac{c_{-1}}{z-a}.\n\\]\nここで $c_{-1}$ はこの円環での Laurent 係数であり、内半径が正なら中心が孤立特異点である必要はない。任意の区分的 $C^1$ 閉道 $\\gamma$ が $A$ 内にあれば\n\\[\n          \\int_\\gamma f(z)\\dd z=2\\pi i\\, c_{-1}\\wind(\\gamma,a).\n\\]",
+      "proof_or_solution_tex": "\\proofhead $n\\ne-1$ に対して $c_n(z-a)^{n+1}/(n+1)$ を加えて $F$ とする。閉小円環上の各項は元の項の絶対値に外半径を掛けた量で抑えられる。非負冪側は $z-a$、負冪側は $1/(z-a)$ の冪級数であるから、それぞれ収束円内で項別微分できる。残る一項に定理7.6を、$F'$ に端点公式を使う。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/12.tex",
+        "blob_sha": "a600c518651c78dfe5dda0c7616f2b762580fd6a",
+        "first_line": 6,
+        "last_line": 15
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "draft_not_run",
+      "lean_draft_parts": [
+        "angular_shift"
+      ],
+      "explicit_refs": [
+        "SPECIAL-004-T-7.6"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-D-12.3",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 12,
+      "number": "12.3",
+      "kind": "定義",
+      "title": "一次 de Rham コホモロジー",
+      "statement_tex": "開集合 $U\\subset\\C$ 上の滑らかな複素数値1形式 $\\omega=P\\,dx+Q\\,dy$ のうち $Q_x=P_y$ となるものの空間を $Z^1(U)$ とする。$P,Q:U\\to\\C$ は実変数について滑らかとする。$B^1(U)=\\{dF:F\\in C^\\infty(U,\\C)\\}$ は混合偏微分の対称性からその部分空間である。商空間\n$H^1_{\\rm dR}(U;\\C)=Z^1(U)/B^1(U)$ を考える。同じ類に入ることは差がある関数の微分で書けることを意味する。",
+      "proof_or_solution_tex": null,
+      "has_proof_or_solution": false,
+      "source": {
+        "path": "lectures/SPECIAL-004/12.tex",
+        "blob_sha": "a600c518651c78dfe5dda0c7616f2b762580fd6a",
+        "first_line": 18,
+        "last_line": 20
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "SPECIAL-004-T-12.4",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 12,
+      "number": "12.4",
+      "kind": "定理",
+      "title": "円環では一周で十分",
+      "statement_tex": "$A=A(a;r_0,R)$、$r_0<r<R$ とする。写像\n\\[\n H^1_{\\rm dR}(A;\\C)\\longrightarrow\\C,\\qquad\n [\\omega]\\longmapsto\\frac1{2\\pi i}\\int_{C(a,r)}\\omega\n\\]\nは線形同型である。$[dz/(z-a)]$ は $1$ に移り、$[f\\,dz]$ は $c_{-1}$ に移る。",
+      "proof_or_solution_tex": "\\proofhead 定理4.3から代表によらない。$\\omega\\in Z^1(A)$ は定義5.1の対称性を満たすので、定理5.5で局所原始関数をもつ。任意の $z\\in A$ の偏角を保って半径を $(1-t)|z-a|+tr$ に変えると、$A$ はこの円周に変形収縮する。そのため基点を $a+r$ に取る基本群は正の一周で生成される。この一周の積分が零なら定理7.2より $\\omega=dF$。$DF=\\omega$ が滑らかなので $F$ も滑らかであり、核は零である。定理7.6から $dz/(z-a)$ が $1$ に移り、全射性が従う。最後は定理12.2による。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/12.tex",
+        "blob_sha": "a600c518651c78dfe5dda0c7616f2b762580fd6a",
+        "first_line": 21,
+        "last_line": 28
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": [
+        "SPECIAL-004-T-4.3",
+        "SPECIAL-004-D-5.1",
+        "SPECIAL-004-T-5.5",
+        "SPECIAL-004-T-7.2",
+        "SPECIAL-004-T-7.6",
+        "SPECIAL-004-T-12.2"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-T-12.5",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 12,
+      "number": "12.5",
+      "kind": "定理",
+      "title": "留数定理",
+      "statement_tex": "領域 $U$ 内の相異なる有限個の点 $a_1,\\ldots,a_m$ を除いて $f$ は正則とする。これらの点を避ける区分的 $C^1$ 閉道 $\\gamma$ が $U$ 内で一点に変形できるなら\n\\[\n \\int_\\gamma f(z)\\dd z\n     =2\\pi i\\sum_{j=1}^m \\wind(\\gamma,a_j)\\res_{a_j}f .\n\\]",
+      "proof_or_solution_tex": "\\proofhead 各 $a_j$ のまわりに他の点を含まない小円板をとり、そこでの主要部を $p_j$ とする。$p_j$ は $\\zeta=1/(z-a_j)$ の冪級数で、任意に大きい $|\\zeta|$ で収束するから収束半径は無限大である。従って $p_j$ は $\\C\\setminus\\{a_j\\}$ 全体で正則である。各 $a_j$ で $f-p_j$ は正則に延長でき、他の $p_k$ は既に正則なので、$f-\\sum_j p_j$ は $U$ に正則に延長できる。これには定理6.4を適用できる。各 $p_j$ には定理12.2を全穿孔平面で適用して足す。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/12.tex",
+        "blob_sha": "a600c518651c78dfe5dda0c7616f2b762580fd6a",
+        "first_line": 31,
+        "last_line": 37
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": [
+        "SPECIAL-004-T-6.4",
+        "SPECIAL-004-T-12.2"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-W-12.6",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 12,
+      "number": "12.6",
+      "kind": "例題",
+      "title": "極の数と周回数",
+      "statement_tex": "$\\gamma$ が $1$ のまわりを二周、$-1$ のまわりを負に一周し、両点を避けるとする。$f(z)=1/(z^2-1)$ の積分を求めよ。",
+      "proof_or_solution_tex": "\\solutionhead 部分分数分解 $f(z)=\\tfrac12((z-1)^{-1}-(z+1)^{-1})$ より、$U=\\C$ として定理12.5の右辺は $2\\pi i(2/2+1/2)=3\\pi i$ となる。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/12.tex",
+        "blob_sha": "a600c518651c78dfe5dda0c7616f2b762580fd6a",
+        "first_line": 38,
+        "last_line": 40
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": [
+        "SPECIAL-004-T-12.5"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-C-12.7",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 12,
+      "number": "12.7",
+      "kind": "系",
+      "title": "正則関数の零点を数える",
+      "statement_tex": "$f$ は閉円板 $\\overline{D(a,r)}$ の開近傍で正則で、円周上で零にならないとする。このとき $\\wind(f\\circ C(a,r),0)$ は円板内の零点の重複度の総和に等しい。",
+      "proof_or_solution_tex": "\\proofhead 少し大きい同心円板を取り、追加部分に零点がないようにできる。これは円周のコンパクト性と連続性による。零点は定理11.4とコンパクト性から有限個。各零点 $b$ で $f=(z-b)^m g,\\ g(b)\\ne0$ と書くと $f'/f=m/(z-b)+g'/g$ である。定理12.5を $f'/f$ に用い、各 $b$ の巻き数が例6.5の変形で $1$ となることと、像の道への定理7.6を合わせる。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/12.tex",
+        "blob_sha": "a600c518651c78dfe5dda0c7616f2b762580fd6a",
+        "first_line": 41,
+        "last_line": 43
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": [
+        "SPECIAL-004-T-11.4",
+        "SPECIAL-004-T-12.5",
+        "SPECIAL-004-E-6.5",
+        "SPECIAL-004-T-7.6"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-Q-12.8",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 12,
+      "number": "12.8",
+      "kind": "問",
+      "title": "真性特異点",
+      "statement_tex": "$f(z)=e^{1/z}$ の原点での留数と、$f$ が $\\C^\\times$ で原始関数をもつかを答えよ。",
+      "proof_or_solution_tex": "\\ans 指数級数より $z^{-1}$ の係数は $1$。定理12.2で正の一周の積分が $2\\pi i$ なので原始関数はない。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/12.tex",
+        "blob_sha": "a600c518651c78dfe5dda0c7616f2b762580fd6a",
+        "first_line": 45,
+        "last_line": 47
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": [
+        "SPECIAL-004-T-12.2"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-Q-12.9",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 12,
+      "number": "12.9",
+      "kind": "問",
+      "title": "円を境に変わる類",
+      "statement_tex": "$f(z)=1/(z-1)$ に対して $0<|z|<1$ と $1<|z|<\\infty$ の二つの円環で $[f\\,dz]$ を定理12.4の座標で表せ。",
+      "proof_or_solution_tex": "\\ans 例題10.5の符号を変えれば、順に $0$ と $1$。後者では中心 $0$ の局所的な留数を計算しているわけではない。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/12.tex",
+        "blob_sha": "a600c518651c78dfe5dda0c7616f2b762580fd6a",
+        "first_line": 48,
+        "last_line": 50
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": [
+        "SPECIAL-004-T-12.4",
+        "SPECIAL-004-W-10.5"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-D-13.1",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 13,
+      "number": "13.1",
+      "kind": "定義",
+      "title": "原点の近くでの可積分性",
+      "statement_tex": "$0<R<\\infty$ とし、$D_R^*=\\{z:0<|z|<R\\}$ とおく。$1\\le p<\\infty$ とする。可測関数 $f:D_R^*\\to\\C$ が原点の近くで $L^p$ に属するとは、ある $0<s<R$ について $\\int_{D_s^*}|f|^p\\dd A<\\infty$ となることをいう。点 $0$ の値は積分に影響しない。$f$ が連続なら二つの正の半径で挟まれた閉円環上で有界なので、一つの $s$ で成立すればすべての $0<s<R$ で成立する。",
+      "proof_or_solution_tex": null,
+      "has_proof_or_solution": false,
+      "source": {
+        "path": "lectures/SPECIAL-004/13.tex",
+        "blob_sha": "43c51088e5815f4976a08ddeb5d1e09b82590826",
+        "first_line": 4,
+        "last_line": 5
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "SPECIAL-004-P-13.2",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 13,
+      "number": "13.2",
+      "kind": "補題",
+      "title": "負の一係数からの下界",
+      "statement_tex": "$f\\in\\Hol(D_R^*)$ の Laurent 係数を $c_n$ とする。整数 $k\\ge1$ について $c_{-k}\\ne0$ と仮定すると、任意の $0<s<R$ と $1\\le p<\\infty$ に対し\n\\[\n \\int_{D_s^*}|f(z)|^p\\dd A(z)\\ \\ge\\\n     2\\pi |c_{-k}|^p\\int_0^s r^{1-kp}\\dd r.\n\\]",
+      "proof_or_solution_tex": "\\proofhead $0<r<s$ を任意に固定する。定理9.3と、一周期の確率測度 $m$ に関する Hölder の不等式から\n\\[\n |c_{-k}|r^{-k}\n   =\\left|\\int_0^{2\\pi} f(re^{it})e^{ikt}\\dd m(t)\\right|\n   \\le\\int_0^{2\\pi}|f(re^{it})|\\dd m(t)\n   \\le\\left(\\int_0^{2\\pi}|f(re^{it})|^p\\dd m(t)\\right)^{1/p}.\n\\]\n$p=1$ では最後は等号である。両辺を $p$ 乗し $2\\pi r\\dd r$ で積分する。極座標変換 $(r,t)\\mapsto(r\\cos t,r\\sin t)$ は $(0,s)\\times(0,2\\pi)$ から正の実軸を除く穴あき円板への微分同相で、Jacobian の絶対値は $r$。除いた線分は面積零である。非負関数なので Tonelli の定理を使え、有限性は不要である。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/13.tex",
+        "blob_sha": "43c51088e5815f4976a08ddeb5d1e09b82590826",
+        "first_line": 6,
+        "last_line": 19
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": [
+        "SPECIAL-004-T-9.3"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-T-13.3",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 13,
+      "number": "13.3",
+      "kind": "定理",
+      "title": "孤立特異点と指数の境目",
+      "statement_tex": "$f\\in\\Hol(D_R^*)$ とする。原点の近くで $f$ が $L^p$ に属するための必要十分条件は次の通りである。\n\\begin{center}\n\\renewcommand{\\arraystretch}{1.25}\n\\begin{tabular}{c|l}\n指数 & 原点で許される特異点\\\\\\hline\n$1\\le p<2$ & 除去可能特異点または1位の極\\\\\n$2\\le p<\\infty$ & 除去可能特異点のみ\n\\end{tabular}\n\\end{center}",
+      "proof_or_solution_tex": "\\proofhead $kp\\ge2$ なら $\\int_0^s r^{1-kp}dr=\\infty$ である。等号の場合も対数発散する。補題13.2より可積分なら該当するすべての負の係数が消える。負冪が残らなければ系10.4の証明通り正則に延長できる。逆に正則に延長できれば小閉円板上で有界である。1位の極なら $f(z)=c_{-1}/z+g(z)$ と書けて $g$ は円板で正則、$p<2$ なら $\\int_{D_s^*}|z|^{-p}dA=2\\pi s^{2-p}/(2-p)<\\infty$ である。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/13.tex",
+        "blob_sha": "43c51088e5815f4976a08ddeb5d1e09b82590826",
+        "first_line": 20,
+        "last_line": 30
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "draft_not_run",
+      "lean_draft_parts": [
+        "pole_coeff"
+      ],
+      "explicit_refs": [
+        "SPECIAL-004-P-13.2",
+        "SPECIAL-004-C-10.4"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-C-13.4",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 13,
+      "number": "13.4",
+      "kind": "系",
+      "title": "一周と面積による延長判定",
+      "statement_tex": "$f\\in\\Hol(D_R^*)$、$0<s<R$ に対し、次の条件は同値である。\n\\begin{enumerate}\n\\item $f$ は $D(0,R)$ へ正則に延長できる。\n\\item $f$ は原点の近くで $L^2$ に属する。\n\\item $f$ は原点の近くで $L^1$ に属し、$\\int_{C(0,s)}f(z)\\dd z=0$。\n\\item $f$ は原点の近くで $L^1$ に属し、$D_R^*$ で原始関数をもつ。\n\\end{enumerate}",
+      "proof_or_solution_tex": "\\proofhead 定理13.3より最初の二条件は同値。$L^1$ のもとで残り得る負冪は $c_{-1}/z$ だけである。定理12.2により一周積分の消失、$c_{-1}=0$、原始関数の存在は同値である。正則延長があれば $L^1$ 条件も満たす。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/13.tex",
+        "blob_sha": "43c51088e5815f4976a08ddeb5d1e09b82590826",
+        "first_line": 31,
+        "last_line": 39
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": [
+        "SPECIAL-004-T-13.3",
+        "SPECIAL-004-T-12.2"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-E-13.5",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 13,
+      "number": "13.5",
+      "kind": "例",
+      "title": "二条件を別々に外す",
+      "statement_tex": "$1/z$ は $L^1$ 条件を満たすが周期が $2\\pi i$ である。$1/z^2$ は原始関数 $-1/z$ をもち周期は零だが、$L^1$ 条件を満たさない。$\\bar z$ は原点を含め滑らかであるが、そもそも穴あき円板で正則という仮定を満たさない。",
+      "proof_or_solution_tex": null,
+      "has_proof_or_solution": false,
+      "source": {
+        "path": "lectures/SPECIAL-004/13.tex",
+        "blob_sha": "43c51088e5815f4976a08ddeb5d1e09b82590826",
+        "first_line": 40,
+        "last_line": 41
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "SPECIAL-004-D-13.6",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 13,
+      "number": "13.6",
+      "kind": "定義",
+      "title": "試験関数と分布微分",
+      "statement_tex": "開集合 $U\\subset\\C$ 上で $\\varphi:U\\to\\C$ が滑らかで台 $\\supp\\varphi=\\overline{\\{z:\\varphi(z)\\ne0\\}}$ が $U$ のコンパクト部分集合となるとき試験関数という。全体を $C_c^\\infty(U)$ と書く。$u$ が各コンパクト部分集合上で面積に関して可積分であるとき\n\\[\n \\langle\\bpart u,\\varphi\\rangle=-\\int_U u\\,\\bpart\\varphi\\dd A,\\qquad\n \\langle\\delta_a,\\varphi\\rangle=\\varphi(a)\\quad(a\\in U)\n\\]\nと定める。ここでは共役を取らない。両辺をすべての試験関数に作用させた値が等しいときに分布の等式という。$u$ が $C^1$ 級なら $u\\varphi$ を外側へ零で延ばし、二つの実偏微分を各座標に沿って積分するとともに零となる。積の微分と Fubini によってこの定義は通常の微分を積分したものに一致する。",
+      "proof_or_solution_tex": null,
+      "has_proof_or_solution": false,
+      "source": {
+        "path": "lectures/SPECIAL-004/13.tex",
+        "blob_sha": "43c51088e5815f4976a08ddeb5d1e09b82590826",
+        "first_line": 44,
+        "last_line": 50
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "SPECIAL-004-T-13.7",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 13,
+      "number": "13.7",
+      "kind": "定理",
+      "title": "点に集中する微分",
+      "statement_tex": "$\\C$ 上で $\\bpart(1/z)=\\pi\\delta_0$ が分布の意味で成り立つ。従って $f\\in\\Hol(D_R^*)$ が原点の近くで $L^1$ に属すれば、$D(0,R)$ 上で\n\\[\n                 \\bpart f=\\pi(\\res_0 f)\\,\\delta_0 .\n\\]",
+      "proof_or_solution_tex": "\\proofhead 任意の試験関数 $\\varphi\\in C_c^\\infty(\\C)$ に対し、台が $D(0,S)$ に含まれるよう $S>0$ をとる。$\\Phi(r,t)=\\varphi(re^{it})$ とおく。連鎖律により $r>0$ で\n$2e^{-it}\\bpart\\varphi(re^{it})=\\Phi_r+(i/r)\\Phi_t$。\n任意の $0<\\varepsilon<S$ に対し\n\\begin{align*}\n -\\int_{\\varepsilon<|z|<S}\\frac{\\bpart\\varphi(z)}{z}\\dd A(z)\n &=-\\frac12\\int_\\varepsilon^S\\int_0^{2\\pi}\n       \\left(\\Phi_r+\\frac{i}{r}\\Phi_t\\right)\\dd t\\dd r\\\\\n &=\\frac12\\int_0^{2\\pi}\\Phi(\\varepsilon,t)\\dd t .\n\\end{align*}\n角度微分の積分は周期性で零。半径の微分は積分順序を交換して積分し、$\\Phi(S,t)=0$ を使った。左辺では $|\\bpart\\varphi|/|z|$ が可積分なので優収束定理を、右辺では原点での連続性を使う。極限は $\\pi\\varphi(0)$。後半は定理13.3の分解と、正則な残部の分布微分が零であることから従う。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/13.tex",
+        "blob_sha": "43c51088e5815f4976a08ddeb5d1e09b82590826",
+        "first_line": 51,
+        "last_line": 65
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": [
+        "SPECIAL-004-T-13.3"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-Q-13.8",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 13,
+      "number": "13.8",
+      "kind": "問",
+      "title": "打切りと絶対可積分性",
+      "statement_tex": "$0<\\varepsilon<s$ とする。$\\varepsilon<|z|<s$ 上で $z^{-2}$ と $|z|^{-2}$ の面積積分を比較せよ。",
+      "proof_or_solution_tex": "\\ans 前者は $e^{-2it}$ の平均が零なので零、後者は $2\\pi\\log(s/\\varepsilon)$。対称にくり抜く極限が存在しても Lebesgue 可積分性は従わない。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/13.tex",
+        "blob_sha": "43c51088e5815f4976a08ddeb5d1e09b82590826",
+        "first_line": 67,
+        "last_line": 69
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "SPECIAL-004-Q-13.9",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 13,
+      "number": "13.9",
+      "kind": "問",
+      "title": "試験関数から留数を読む",
+      "statement_tex": "定理13.7の $f$ に対し、試験関数 $\\varphi$ を $\\varphi(0)=1$ となるように選ぶ。$\\int f\\bpart\\varphi\\dd A$ は選び方に依存するか。",
+      "proof_or_solution_tex": "\\ans 定義13.6から値は $-\\pi\\res_0 f$ である。例えば $0<s<R$ に対し $|z|<s$ で $\\exp(1-1/(1-|z|^2/s^2))$、外側で零とすればよい。境界での各階微分は指数減衰により零に近づく。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/13.tex",
+        "blob_sha": "43c51088e5815f4976a08ddeb5d1e09b82590826",
+        "first_line": 70,
+        "last_line": 72
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": [
+        "SPECIAL-004-T-13.7",
+        "SPECIAL-004-D-13.6"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-T-14.1",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 14,
+      "number": "14.1",
+      "kind": "定理",
+      "title": "Morera の定理",
+      "statement_tex": "開集合 $U\\subset\\C$ 上連続な $f$ に対し、任意の閉三角形 $T\\subset U$ で $\\int_{\\partial T} f(z)\\dd z=0$ ならば $f$ は正則である。",
+      "proof_or_solution_tex": "\\proofhead 任意の開円板 $V\\subset U$ において、定理5.5の証明は三角形積分の消失と連続性だけで $F'=f$ を与える。$F$ は正則なので定理10.3により導関数も正則である。円板を各点にとればよい。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/14.tex",
+        "blob_sha": "f79d6405b9df1c8a5db7d2fc39b685ced1b22602",
+        "first_line": 4,
+        "last_line": 6
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": [
+        "SPECIAL-004-T-5.5",
+        "SPECIAL-004-T-10.3"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-C-14.2",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 14,
+      "number": "14.2",
+      "kind": "系",
+      "title": "広義一様収束",
+      "statement_tex": "開集合 $U$ 上の正則関数列 $(f_j)_{j\\ge1}$ が各コンパクト集合上一様に $f$ に収束することを広義一様収束という。このとき $f\\in\\Hol(U)$ で、任意の非負整数 $k$ について $f_j^{(k)}$ も $f^{(k)}$ に広義一様収束する。",
+      "proof_or_solution_tex": "\\proofhead 各点を囲む小閉円板での一様収束から $f$ は連続。任意の閉三角形の境界上で一様収束するので命題4.2で積分は極限に移り、定理5.4と14.1で正則である。任意の空でない $K\\Subset U$ に対し閉 $r$ 近傍 $K_r$ が $U$ に含まれコンパクトになる $r>0$ を選ぶ（位相空間論 13.13）。系11.2を各 $a\\in K$ で使えば\n\\[\n \\sup_K|f_j^{(k)}-f^{(k)}|\\le k!r^{-k}\\sup_{K_r}|f_j-f|\\longrightarrow0 .\n\\]\n\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/14.tex",
+        "blob_sha": "f79d6405b9df1c8a5db7d2fc39b685ced1b22602",
+        "first_line": 7,
+        "last_line": 13
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": [
+        "SPECIAL-004-P-4.2",
+        "SPECIAL-004-T-5.4",
+        "SPECIAL-004-C-11.2"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-T-14.3",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 14,
+      "number": "14.3",
+      "kind": "定理",
+      "title": "パラメータ積分の正則性",
+      "statement_tex": "$(X,\\mathcal A,\\mu)$ を $\\sigma$ 有限測度空間、$U\\subset\\C$ を開集合とする。$H:X\\times U\\to\\C$ は積可測で、$\\mu$ についてほとんどすべての $x$ に対し $H(x,\\cdot)$ は $U$ 上正則とする。各 $K\\Subset U$ に対し非負の $g_K\\in L^1(\\mu)$ があり、ほとんどすべての $x$ で全 $z\\in K$ に対し $|H(x,z)|\\le g_K(x)$ なら\n\\[\n                  F(z)=\\int_X H(x,z)\\dd\\mu(x)\n\\]\nは $U$ で正則である。",
+      "proof_or_solution_tex": "\\proofhead 正則でない例外の可測零集合上では $H=0$ と取り直してよい。任意の $a\\in U$ の小閉円板を $K$ に選べば優収束定理から $F$ は $a$ で連続。任意の閉三角形 $T\\subset U$ の境界を区分的 $C^1$ 級の道 $\\gamma$ でたどる。積分の絶対値を取った二重積分は\n$\\|g_T\\|_1 L(\\gamma)<\\infty$ で抑えられる。従って\n\\[\n \\int_\\gamma F(z)\\dd z\n   =\\int_X\\left(\\int_\\gamma H(x,z)\\dd z\\right)\\dd\\mu(x)=0\n\\]\nが Fubini と定理6.4から従う。定理14.1を適用する。導関数を支配する別の関数は探さずに済んだ。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/14.tex",
+        "blob_sha": "f79d6405b9df1c8a5db7d2fc39b685ced1b22602",
+        "first_line": 14,
+        "last_line": 26
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": [
+        "SPECIAL-004-T-6.4",
+        "SPECIAL-004-T-14.1"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-W-14.4",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 14,
+      "number": "14.4",
+      "kind": "例題",
+      "title": "Laplace 変換",
+      "statement_tex": "$g\\in L^1([0,\\infty),dt)$ に対し $F(z)=\\int_0^\\infty e^{-zt}g(t)\\dd t$ の正則性を示せ。",
+      "proof_or_solution_tex": "\\solutionhead $\\operatorname{Re}z>0$ では $|e^{-zt}g(t)|\\le|g(t)|$ である。可測代表を一つ選べば積可測で、各 $t$ で $z$ について正則だから定理14.3が使える。境界 $\\operatorname{Re}z=0$ でも積分は定まるが、この議論だけで境界を越えての正則延長は主張できない。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/14.tex",
+        "blob_sha": "f79d6405b9df1c8a5db7d2fc39b685ced1b22602",
+        "first_line": 27,
+        "last_line": 29
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": [
+        "SPECIAL-004-T-14.3"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-T-14.5",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 14,
+      "number": "14.5",
+      "kind": "定理",
+      "title": "円板平均と内部評価",
+      "statement_tex": "開集合 $U$ 上で $f\\in\\Hol(U)$、$\\overline{D(a,r)}\\subset U$ とする。このとき\n\\[\n f(a)=\\frac1{\\pi r^2}\\int_{D(a,r)} f\\dd A,\\qquad\n |f(a)|\\le\\frac{\\|f\\|_{L^1(D(a,r))}}{\\pi r^2}\n \\le\\frac{\\|f\\|_{L^2(D(a,r))}}{\\sqrt\\pi r}.\n\\]",
+      "proof_or_solution_tex": "\\proofhead 各 $0<s<r$ の円周平均が $f(a)$ であることを使い、$2\\pi s\\,ds$ を掛け $0$ から $r$ まで積分する。極座標変換と Fubini が使えるのは閉円板上で有界だからである。次に積分の三角不等式と Cauchy--Schwarz を用いる。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/14.tex",
+        "blob_sha": "f79d6405b9df1c8a5db7d2fc39b685ced1b22602",
+        "first_line": 30,
+        "last_line": 37
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "SPECIAL-004-C-14.6",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 14,
+      "number": "14.6",
+      "kind": "系",
+      "title": "面積による収束",
+      "statement_tex": "開集合 $U$ 上の正則関数列 $(f_j)$ がすべての $K\\Subset U$ 上で $L^1(K,dA)$ の意味で Cauchy 列なら、広義一様にある正則関数に収束する。逆も成り立つ。",
+      "proof_or_solution_tex": "\\proofhead 空でない $K$ に対し系14.2の $K_r$ をとる。定理14.5を差に適用して\n$\\sup_K|f_j-f_l|\\le(\\pi r^2)^{-1}\\int_{K_r}|f_j-f_l|dA$ を得る。従って各点の極限が存在し、各 $K$ 上一様に収束する。系14.2で極限は正則。逆に積分は $K$ の有限な面積と一様ノルムの積で抑えられる。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/14.tex",
+        "blob_sha": "f79d6405b9df1c8a5db7d2fc39b685ced1b22602",
+        "first_line": 38,
+        "last_line": 41
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": [
+        "SPECIAL-004-C-14.2",
+        "SPECIAL-004-T-14.5"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-T-14.7",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 14,
+      "number": "14.7",
+      "kind": "定理",
+      "title": "Montel の定理",
+      "statement_tex": "開集合 $U$ 上の正則関数列 $(f_j)$ が各 $K\\Subset U$ で一様有界なら、ある部分列は広義一様に正則関数へ収束する。",
+      "proof_or_solution_tex": "\\proofhead 空でない $K\\Subset U$ に対し $K_{2r}\\Subset U$ を満たす $r>0$ を選ぶ。そこでの共通上界を $M$ とすると、系11.2で $K_r$ 上 $|f_j'|\\le M/r$。$x,y\\in K$ で $|x-y|<r$ なら線分は $K_r$ に入るので端点公式で\n$|f_j(x)-f_j(y)|\\le (M/r)|x-y|$。従って同程度連続である。\n\\par $K_n=\\{z:|z|\\le n,\\ \\operatorname{dist}(z,\\C\\setminus U)\\ge1/n\\}$ $(n\\in\\N)$ とする。空集合への距離は無限大と約束する。各 $K_n$ はコンパクトで、その内部は増大して $U$ を覆う。順に Arzelà--Ascoli の定理で一様収束する部分列を抽出し、前の列から次の列を選ぶ。第 $n$ 列の第 $n$ 項をとると、各固定 $K_m$ 上でその尾部は第 $m$ 列の部分列となる。任意のコンパクト集合は一つの $K_m$ に入るから系14.2で結論を得る。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/14.tex",
+        "blob_sha": "f79d6405b9df1c8a5db7d2fc39b685ced1b22602",
+        "first_line": 42,
+        "last_line": 46
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": [
+        "SPECIAL-004-C-11.2",
+        "SPECIAL-004-C-14.2"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-T-14.8",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 14,
+      "number": "14.8",
+      "kind": "定理",
+      "title": "単位円板の Bergman 空間",
+      "statement_tex": "$A^2(\\D)=\\{f\\in\\Hol(\\D):\\int_{\\D}|f|^2dA<\\infty\\}$ に $\\langle g,f\\rangle=\\int_{\\D}\\bar g f\\dd A$ を入れる。これは Hilbert 空間であり、各 $w\\in\\D$ で\n\\[\n K_w(z)=\\frac{1}{\\pi(1-\\bar w z)^2},\\qquad\n f(w)=\\langle K_w,f\\rangle .\n\\]\n後者を再生性という。",
+      "proof_or_solution_tex": "\\proofhead 連続関数は面積に関してほとんど至る所一致すれば一致するので $L^2$ に単射で入る。$L^2$ の Cauchy 列は系14.6から広義一様にも収束し、$L^2$ の完備性で得た極限と小閉円板上でほとんど至る所一致する。半径 $1-1/n$ $(n\\ge2)$ の可算個の円板で尽くせば、極限は正則な代表をもち閉部分空間である。\n\\par $f(z)=\\sum_{n\\ge0}a_n z^n$ と書く。$0<r<1$ に対して一様収束と直交性より\n\\[\n \\int_{|z|<r}\\bar z^n f(z)\\dd A\n     =2\\pi a_n\\int_0^r s^{2n+1}\\dd s\n     =\\frac{\\pi a_n r^{2n+2}}{n+1}.\n\\]\n$|f|\\in L^1(\\D)$ だから $r\\uparrow1$ とできる。固定した $w$ に対し $\\pi K_w(z)=\\sum_{n\\ge0}(n+1)\\bar w^nz^n$ は $|z|\\le1$ で絶対一様収束し有界である。共役をとり積分に代入すると $\\sum a_nw^n=f(w)$ を得る。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/14.tex",
+        "blob_sha": "f79d6405b9df1c8a5db7d2fc39b685ced1b22602",
+        "first_line": 47,
+        "last_line": 61
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": [
+        "SPECIAL-004-C-14.6"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-Q-14.9",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 14,
+      "number": "14.9",
+      "kind": "問",
+      "title": "評価の正確なノルム",
+      "statement_tex": "$A^2(\\D)$ 上の $f\\mapsto f(w)$ の作用素ノルムを求めよ。",
+      "proof_or_solution_tex": "\\ans Cauchy--Schwarz の等号を $f=K_w$ で達成する。再生性で $\\|K_w\\|_2^2=K_w(w)$ より、求める値は $1/(\\sqrt\\pi(1-|w|^2))$。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/14.tex",
+        "blob_sha": "f79d6405b9df1c8a5db7d2fc39b685ced1b22602",
+        "first_line": 63,
+        "last_line": 65
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "SPECIAL-004-Q-14.10",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 14,
+      "number": "14.10",
+      "kind": "問",
+      "title": "境界に向かう列",
+      "statement_tex": "$f_j(z)=z^j$ $(j\\in\\N)$ は $\\D$ 上で広義一様収束するか。$\\D$ 全体での一様収束はどうか。",
+      "proof_or_solution_tex": "\\ans $K\\Subset\\D$ ではある $r<1$ で $|z|\\le r$ だから零に一様収束する。$\\sup_{\\D}|f_j|=1$ なので全体では一様収束しない。なお $\\|f_j\\|_2^2=\\pi/(j+1)$。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/14.tex",
+        "blob_sha": "f79d6405b9df1c8a5db7d2fc39b685ced1b22602",
+        "first_line": 66,
+        "last_line": 68
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "SPECIAL-004-D-15.1",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 15,
+      "number": "15.1",
+      "kind": "定義",
+      "title": "調和関数と共役調和関数",
+      "statement_tex": "開集合 $U\\subset\\C$ 上の実 $C^2$ 級関数 $u:U\\to\\R$ が $\\Delta u=u_{xx}+u_{yy}=0$ を満たすとき調和という。$u+iv$ が正則になる実数値関数 $v$ を $u$ の共役調和関数という。複素数値の調和関数とは実部・虚部がともに調和な関数である。",
+      "proof_or_solution_tex": null,
+      "has_proof_or_solution": false,
+      "source": {
+        "path": "lectures/SPECIAL-004/15.tex",
+        "blob_sha": "031ff31e7f69a11c575d0ed4cb6dd76619f6f9f6",
+        "first_line": 4,
+        "last_line": 5
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "SPECIAL-004-T-15.2",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 15,
+      "number": "15.2",
+      "kind": "定理",
+      "title": "共役の存在を妨げる周期",
+      "statement_tex": "領域 $U$ と実数値調和関数 $u$ に対して\n$\\eta=-u_y\\,dx+u_x\\,dy$ とおく。$u$ は局所的に正則関数の実部である。$U$ 全体で正則関数の実部となるための必要十分条件は $\\eta$ の全周期が零となることであり、共役は実定数の差を除いて一意である。逆に正則関数の実部と虚部は調和である。",
+      "proof_or_solution_tex": "\\proofhead $\\eta$ の微分の対称性は $-u_{yy}=u_{xx}$ と同値である。定理5.5と7.2を使うと、局所的には常に、大域的には全周期が零のときちょうど $dv=\\eta$ が解ける。実数値の原始関数は実線積分で得られる。この式は $v_x=-u_y,\\ v_y=u_x$ なので系2.4より $u+iv$ は正則である。二つの共役の差の微分は零であり連結性を使う。逆に正則なら定理10.3より滑らかだから Cauchy--Riemann 方程式を微分できる。混合偏微分の交換から\n$\\Delta u=v_{yx}-v_{xy}=0$、$\\Delta v=-u_{yx}+u_{xy}=0$ である。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/15.tex",
+        "blob_sha": "031ff31e7f69a11c575d0ed4cb6dd76619f6f9f6",
+        "first_line": 6,
+        "last_line": 10
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": [
+        "SPECIAL-004-T-5.5",
+        "SPECIAL-004-C-2.4",
+        "SPECIAL-004-T-10.3"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-E-15.3",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 15,
+      "number": "15.3",
+      "kind": "例",
+      "title": "対数の実部",
+      "statement_tex": "$\\C^\\times$ 上の $u(z)=\\log|z|$ は局所的には正則対数の実部なので調和である。$z=x+iy$ として\n\\[\n \\eta=\\frac{-y\\,dx+x\\,dy}{x^2+y^2}=\\operatorname{Im}\\frac{dz}{z}\n\\]\nの単位円上の積分は $2\\pi$。従って大域的な共役はない。第8回での持ち上げの失敗を、ここでは実数値1形式の周期で検出している。",
+      "proof_or_solution_tex": null,
+      "has_proof_or_solution": false,
+      "source": {
+        "path": "lectures/SPECIAL-004/15.tex",
+        "blob_sha": "031ff31e7f69a11c575d0ed4cb6dd76619f6f9f6",
+        "first_line": 11,
+        "last_line": 16
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": []
+    },
+    {
+      "id": "SPECIAL-004-P-15.4",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 15,
+      "number": "15.4",
+      "kind": "補題",
+      "title": "円板の境界値の一意性",
+      "statement_tex": "実数値調和関数はその定義域に含まれる任意の閉円板で、中心値が円周平均に等しい。従って $\\overline\\D$ 上連続で $\\D$ 内で調和な複素数値関数は境界値で一意に決まる。",
+      "proof_or_solution_tex": "\\proofhead 閉円板をわずかに拡大した開円板上では定理15.2によって共役が取れる。系11.2の実部を取る。次に同じ境界値をもつ二解の差の実部を $h$ とする。もし最大値が正なら閉円板のコンパクト性と境界値零から内部で達成する。内部の最大点のまわりでは、小円の平均が最大値と等しく、連続性から全周が最大点である。従って内部の最大点集合は開かつ相対閉となり、円板全体となる。境界の連続性に反する。$-h$ でも同様に最大値は正にならず、虚部にもこの議論を適用する。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/15.tex",
+        "blob_sha": "031ff31e7f69a11c575d0ed4cb6dd76619f6f9f6",
+        "first_line": 17,
+        "last_line": 19
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": [
+        "SPECIAL-004-T-15.2",
+        "SPECIAL-004-C-11.2"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-T-15.5",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 15,
+      "number": "15.5",
+      "kind": "定理",
+      "title": "Poisson 積分",
+      "statement_tex": "連続関数 $g:\\T\\to\\C$ を与える。$0\\le r<1,\\ t\\in\\R$ に対して\n\\[\n P_r(t)=\\frac{1-r^2}{1-2r\\cos t+r^2},\\qquad\n u(re^{it})=\\int_0^{2\\pi}P_r(t-s)g(e^{is})\\dd m(s)\n\\]\nとおく。$u$ は $\\D$ 上調和で、境界上で $u=g$ と定めると $\\overline\\D$ 上連続となる。従って円板の Dirichlet 問題の一意解である。",
+      "proof_or_solution_tex": "\\proofhead $r<1$ で幾何級数を二つ加えると\n\\[\n P_r(t)=1+\\sum_{n=1}^\\infty r^n(e^{int}+e^{-int})\n       =\\frac1{1-re^{it}}+\\frac1{1-re^{-it}}-1\n\\]\nを得る。ゆえに $P_r$ は非負で一周期平均は $1$。$\\widehat g(n)=\\int g(e^{is})e^{-ins}dm(s)$ とおくと、固定半径の絶対一様収束から\n\\[\n u(z)=\\widehat g(0)+\\sum_{n\\ge1}\\widehat g(n)z^n+\n                   \\sum_{n\\ge1}\\widehat g(-n)\\bar z^n,\\qquad z=re^{it}.\n\\]\n係数は $\\|g\\|_\\infty$ 以下である。後二項はそれぞれ正則関数と正則関数の共役なので定理15.2から調和である。$z=0$ でも角度によらない。\n\\par 任意の $\\varepsilon>0$ をとる。$g$ の一様連続性から $0<\\delta<\\pi$ を選び、$|s|<\\delta$ なら全 $t$ で $|g(e^{i(t-s)})-g(e^{it})|<\\varepsilon$ とできる。一周期を $[-\\pi,\\pi]$ として平均 $1$ を使い、差の積分を二分する。$1/2\\le r<1$、$\\delta\\le |s|\\le\\pi$ では\n\\[\n 1-2r\\cos s+r^2=(1-r)^2+2r(1-\\cos s)\\ge 1-\\cos\\delta .\n\\]\nよって $\\sup_t|u(re^{it})-g(e^{it})|\\le\\varepsilon+2\\|g\\|_\\infty(1-r^2)/(1-\\cos\\delta)$。\n$r\\uparrow1$ で一様に境界値に近づく。任意の境界点への近づき方でも、半径方向のこの差と $g$ 自身の連続性に分ければよい。一意性は補題15.4による。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/15.tex",
+        "blob_sha": "031ff31e7f69a11c575d0ed4cb6dd76619f6f9f6",
+        "first_line": 20,
+        "last_line": 43
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": [
+        "SPECIAL-004-T-15.2",
+        "SPECIAL-004-P-15.4"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-C-15.6",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 15,
+      "number": "15.6",
+      "kind": "系",
+      "title": "正則に延長できる境界値",
+      "statement_tex": "連続関数 $g:\\T\\to\\C$ が、閉円板上連続かつ内部で正則な関数の境界値になるための必要十分条件は、すべての整数 $n<0$ について $\\widehat g(n)=0$ となることである。",
+      "proof_or_solution_tex": "\\proofhead 正則な延長があるなら定理10.3の証明により半径 $r<1$ で負の係数は零である。一様連続性から $r\\uparrow1$ で境界にも移る。逆に負の係数がすべて零なら定理15.5の表示から $\\bar z$ の冪が消える。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/15.tex",
+        "blob_sha": "031ff31e7f69a11c575d0ed4cb6dd76619f6f9f6",
+        "first_line": 58,
+        "last_line": 60
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": [
+        "SPECIAL-004-T-10.3",
+        "SPECIAL-004-T-15.5"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-Q-15.7",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 15,
+      "number": "15.7",
+      "kind": "問",
+      "title": "実数値の境界データ",
+      "statement_tex": "$g(e^{it})=\\cos(3t)$ の調和拡張を求めよ。$g$ 自身を境界値にもつ正則な拡張は存在するか。",
+      "proof_or_solution_tex": "\\ans 拡張は $(z^3+\\bar z^3)/2=\\operatorname{Re}z^3$。周波数 $-3$ の係数が $1/2$ なので、系15.6により正則な拡張はない。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/15.tex",
+        "blob_sha": "031ff31e7f69a11c575d0ed4cb6dd76619f6f9f6",
+        "first_line": 62,
+        "last_line": 64
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": [
+        "SPECIAL-004-C-15.6"
+      ]
+    },
+    {
+      "id": "SPECIAL-004-Q-15.8",
+      "course_id": "SPECIAL-004",
+      "semester": null,
+      "lecture": 15,
+      "number": "15.8",
+      "kind": "問",
+      "title": "最初の二関数",
+      "statement_tex": "$\\T$ 上で $g(z)=1/z=\\bar z$ とする。閉円板への連続な調和拡張、穴あき円板で正則な拡張を一つずつ求め、正則な円板内部への連続境界値付き延長を判定せよ。",
+      "proof_or_solution_tex": "\\ans 調和拡張は $\\bar z$、穴あき円板では $1/z$ が正則である。$\\widehat g(-1)=1$ のため、閉円板上連続で内部正則な延長はない。\\proofend",
+      "has_proof_or_solution": true,
+      "source": {
+        "path": "lectures/SPECIAL-004/15.tex",
+        "blob_sha": "031ff31e7f69a11c575d0ed4cb6dd76619f6f9f6",
+        "first_line": 65,
+        "last_line": 67
+      },
+      "status": "preview_pending_independent_review",
+      "local_symbol_review": "初稿で仮定・対象・局所記号を記載。全称・存在の独立監査は未完了",
+      "formal_status": "not_formalized",
+      "lean_draft_parts": [],
+      "explicit_refs": []
+    }
+  ],
+  "unnumbered": [
+    {
+      "type": "回の前提と導入",
+      "source": {
+        "path": "lectures/SPECIAL-004/01.tex",
+        "blob_sha": "218c02655340ad7f4f36c622e6c3fd42c5592210",
+        "first_line": 1,
+        "last_line": 3
+      },
+      "tex": "\\start{1}{平面に複素数を掛けるとは何か}\n\\base{線形代数学 I・II（基底、行列表示、内積）、実数の演算}\n二次元実線形空間の元を二つ選んでも、二つのベクトルの積はまだ決まらない。平面の自己準同型の中に複素数の積を見つけることから始める。\n"
+    },
+    {
+      "type": "図または補足",
+      "source": {
+        "path": "lectures/SPECIAL-004/01.tex",
+        "blob_sha": "218c02655340ad7f4f36c622e6c3fd42c5592210",
+        "first_line": 28,
+        "last_line": 44
+      },
+      "tex": "\\begin{center}\n\\begin{tikzpicture}[scale=.91]\n\\node (v) at (0,0) {$v$};\\node (j) at (0,-1.85) {$J_Vv$};\n\\node (w) at (4.6,0) {$Tv$};\\node (k) at (4.6,-1.85) {$J_WTv=TJ_Vv$};\n\\draw[->,thick,sea] (v)--node[above] {$T$}(w);\n\\draw[->,thick,sea] (j)--node[above] {$T$}(k);\n\\draw[->,thick,wine] (v)--node[left] {$J_V$}(j);\n\\draw[->,thick,wine] (w)--node[right] {$J_W$}(k);\n\\begin{scope}[xshift=10cm,yshift=-.95cm]\n\\draw[axis](-1.8,0)--(1.9,0);\\draw[axis](0,-1.25)--(0,1.55);\n\\draw[maincurve,->](0,0)--(1.35,.62) node[right] {$h$};\n\\draw[other,->](0,0)--(-.62,1.35) node[left] {$ih$};\n\\draw[->,ink] (.64,.294) arc(24.7:114.7:.705);\n\\end{scope}\n\\end{tikzpicture}\n\\capx{左の二つの経路が一致する。右は標準的な平面での $i$ 倍。}\n\\end{center}\n"
+    },
+    {
+      "type": "図または補足",
+      "source": {
+        "path": "lectures/SPECIAL-004/01.tex",
+        "blob_sha": "218c02655340ad7f4f36c622e6c3fd42c5592210",
+        "first_line": 48,
+        "last_line": 50
+      },
+      "tex": "\\topic{何を選んだか}\n$J$ を与えるだけで虚数倍は決まる。平面上の二つの点を数として掛けるには、さらに上の $v$ を数 $1$ に対応させる。内積をあらかじめ与えたとき、任意の複素構造がその内積を保つとは限らない。\n\\exs\n"
+    },
+    {
+      "type": "回の前提と導入",
+      "source": {
+        "path": "lectures/SPECIAL-004/02.tex",
+        "blob_sha": "affedad64160235c7dc685d1ce64ec293995785d",
+        "first_line": 1,
+        "last_line": 3
+      },
+      "tex": "\\start{2}{実全微分を二つの成分に分ける}\n\\base{第1回、微分積分学 II 6.3--6.6、7.1--7.2（全微分と連鎖律）}\n一次近似は実線形写像である。実行列の四つの成分のうち、何が複素数による割り算を許し、何がそれを妨げるのか。\n"
+    },
+    {
+      "type": "図または補足",
+      "source": {
+        "path": "lectures/SPECIAL-004/02.tex",
+        "blob_sha": "affedad64160235c7dc685d1ce64ec293995785d",
+        "first_line": 39,
+        "last_line": 41
+      },
+      "tex": "\\topic{一点と近傍の違い}\n$f(z)=|z|^2$ では $\\bpart f=z$ である。原点では複素微分可能だが、原点のどの開近傍でも正則ではない。これから示す高階微分の存在には開集合上の条件が要る。\n\\exs\n"
+    },
+    {
+      "type": "回の前提と導入",
+      "source": {
+        "path": "lectures/SPECIAL-004/03.tex",
+        "blob_sha": "4d3d3dd693d839a68a5bb89f9994b1946cdcab1b",
+        "first_line": 1,
+        "last_line": 3
+      },
+      "tex": "\\start{3}{円を楕円にする微分、円のままにする微分}\n\\base{第2回、線形代数学 II 10.1--10.3、微分積分学 II 9.3（逆関数定理）}\n複素平面に実内積 $\\langle h,k\\rangle_{\\R}=\\operatorname{Re}(\\bar h k)$ を入れる。小さな円の像を一次まで拡大して観察すると、一次近似の二成分を幾何学的に区別できる。\n"
+    },
+    {
+      "type": "図または補足",
+      "source": {
+        "path": "lectures/SPECIAL-004/03.tex",
+        "blob_sha": "4d3d3dd693d839a68a5bb89f9994b1946cdcab1b",
+        "first_line": 19,
+        "last_line": 30
+      },
+      "tex": "\\begin{center}\n\\begin{tikzpicture}[scale=.84]\n\\foreach \\x/\\a/\\b/\\lab in {0/1/1/{h},4.8/1.55/.45/{h+0.55\\bar h},10/1.55/-.45/{0.55h+\\bar h}}{\n\\begin{scope}[xshift=\\x cm]\n\\draw[axis](-1.95,0)--(1.95,0);\\draw[axis](0,-1.15)--(0,1.26);\n\\draw[maincurve] (0,0) ellipse[x radius=\\a cm,y radius={abs(\\b)*1cm}];\n\\draw[other,->] plot[domain=0:78,samples=22,variable=\\ang] ({\\a*cos(\\ang)},{\\b*sin(\\ang)});\n\\node at (0,-1.62) {$\\lab$};\n\\end{scope}}\n\\end{tikzpicture}\n\\capx{右の二つの楕円は同じ形をもつ。赤い矢印は像をたどる向きを示す。}\n\\end{center}\n"
+    },
+    {
+      "type": "図または補足",
+      "source": {
+        "path": "lectures/SPECIAL-004/03.tex",
+        "blob_sha": "4d3d3dd693d839a68a5bb89f9994b1946cdcab1b",
+        "first_line": 39,
+        "last_line": 41
+      },
+      "tex": "\\topic{仮定の出所}\n実 $C^1$ 級を仮定したのは実逆関数定理を使うためである。第10回でこの仮定が自動的に従うと分かる。第4--9回では一般の正則関数の導関数の連続性を使わない。\n\\exs\n"
+    },
+    {
+      "type": "回の前提と導入",
+      "source": {
+        "path": "lectures/SPECIAL-004/04.tex",
+        "blob_sha": "8171c62427dc6bc4ba3af6caac68698209076609",
+        "first_line": 1,
+        "last_line": 3
+      },
+      "tex": "\\start{4}{線積分を測度として読む}\n\\base{微分積分学 II 7.2、多様体論 II 8.1、解析学 II 10.7、15.15--15.19}\n同じ道を往復すると、長さは二倍になるが積分は相殺する。どの測度が長さを記憶し、どの測度が向きを記憶するかを区別しよう。\n"
+    },
+    {
+      "type": "図または補足",
+      "source": {
+        "path": "lectures/SPECIAL-004/04.tex",
+        "blob_sha": "8171c62427dc6bc4ba3af6caac68698209076609",
+        "first_line": 39,
+        "last_line": 41
+      },
+      "tex": "\\topic{面積零の落とし穴}\n$\\T$ の面積は零なのに、$g(z)=\\bar z{\\bf1}_{\\T}(z)$ の円周上のパラメータ積分は $2\\pi i$ である。面積測度の $L^1$ 同値類だけでは線積分は定まらない。第14回では正則な代表をもつと事情が変わる。\n\\exs\n"
+    },
+    {
+      "type": "回の前提と導入",
+      "source": {
+        "path": "lectures/SPECIAL-004/05.tex",
+        "blob_sha": "07c0c5846dd163af491af838c2bb5c2c05278975",
+        "first_line": 1,
+        "last_line": 3
+      },
+      "tex": "\\start{5}{三角形を縮めて原始関数を作る}\n\\base{第4回、位相空間論 11.2（有限交叉性）、解析学 I 1（ノルム）}\n閉曲線の積分を消すには、定数項だけでなく一次の変動を取り除きたい。一次の変動が二次式の微分になれば、端点公式で取り除ける。どんな対称性があればよいか。\n"
+    },
+    {
+      "type": "図または補足",
+      "source": {
+        "path": "lectures/SPECIAL-004/05.tex",
+        "blob_sha": "07c0c5846dd163af491af838c2bb5c2c05278975",
+        "first_line": 27,
+        "last_line": 45
+      },
+      "tex": "\\begin{center}\n\\begin{tikzpicture}[scale=.89]\n\\foreach \\k in {0,1,2}{\n\\begin{scope}[xshift=\\k*4.95cm]\n\\draw[ink,thick] (0,0)--(3.9,0)--(1.35,2.65)--cycle;\n\\fill[mist](.675,1.325)--(1.95,0)--(2.625,1.325)--cycle;\n\\draw[sea,thick](.675,1.325)--(1.95,0)--(2.625,1.325)--cycle;\n\\ifnum\\k>0\n\\fill[apricot](1.3125,.6625)--(2.2875,.6625)--(1.65,1.325)--cycle;\n\\draw[wine,thick](1.3125,.6625)--(2.2875,.6625)--(1.65,1.325)--cycle;\n\\fi\n\\ifnum\\k>1\n\\draw[ink,thick,fill=ink!18](1.8,.6625)--(1.96875,.99375)--(1.48125,.99375)--cycle;\n\\fi\n\\node at (1.95,-.36) {$T_{\\the\\numexpr\\k+1\\relax}$};\n\\end{scope}}\n\\end{tikzpicture}\n\\capx{各段階で条件を満たす一個を選ぶ。図は中央が続けて選ばれた場合。}\n\\end{center}\n"
+    },
+    {
+      "type": "図または補足",
+      "source": {
+        "path": "lectures/SPECIAL-004/05.tex",
+        "blob_sha": "07c0c5846dd163af491af838c2bb5c2c05278975",
+        "first_line": 70,
+        "last_line": 72
+      },
+      "tex": "\\topic{どこが複素数に固有か}\n四分割の議論は実空間の任意の次元で使える。$f$ が正則であるという条件を双線形写像の対称性に翻訳したのは、最後の三行である。$f'$ の連続性を確かめる前に線積分を扱える。\n\\exs\n"
+    },
+    {
+      "type": "回の前提と導入",
+      "source": {
+        "path": "lectures/SPECIAL-004/06.tex",
+        "blob_sha": "130517c5f8c122b4ad66c1ca0434842e688ae025",
+        "first_line": 1,
+        "last_line": 3
+      },
+      "tex": "\\start{6}{連続な道を変形する　Cauchy の積分定理}\n\\base{第4--5回、位相空間論 13.12、代数的位相幾何学 I 2.3、3（道と基本群）}\n滑らかな道を連続的に動かしても、途中に現れる道が微分できるとは限らない。そこでいったん速度を使わずに積分値を記述する。\n"
+    },
+    {
+      "type": "図または補足",
+      "source": {
+        "path": "lectures/SPECIAL-004/06.tex",
+        "blob_sha": "130517c5f8c122b4ad66c1ca0434842e688ae025",
+        "first_line": 46,
+        "last_line": 46
+      },
+      "tex": "\\exs\n"
+    },
+    {
+      "type": "回の前提と導入",
+      "source": {
+        "path": "lectures/SPECIAL-004/07.tex",
+        "blob_sha": "f379c5ed69e9e4009fc2ac5f9befb9e5b74718f4",
+        "first_line": 1,
+        "last_line": 3
+      },
+      "tex": "\\start{7}{基本群のどの部分を積分は検出するか}\n\\base{第6回、群論 6.4、代数的位相幾何学 I 6.4--6.5、7.1--7.2、10.9}\n領域とは空でない連結開集合をいう。Euclid 空間の領域では一点から折れ線で到達できる点全体も、その補集合も、開球をつないで開と分かる。従ってどの二点も折れ線で結べる。\n"
+    },
+    {
+      "type": "図または補足",
+      "source": {
+        "path": "lectures/SPECIAL-004/07.tex",
+        "blob_sha": "f379c5ed69e9e4009fc2ac5f9befb9e5b74718f4",
+        "first_line": 44,
+        "last_line": 44
+      },
+      "tex": "\\exs\n"
+    },
+    {
+      "type": "回の前提と導入",
+      "source": {
+        "path": "lectures/SPECIAL-004/08.tex",
+        "blob_sha": "a89ca812d8dfa7b7ca9e6f29d7f2f6eaa1c22ced",
+        "first_line": 1,
+        "last_line": 3
+      },
+      "tex": "\\start{8}{対数と根を被覆の持ち上げで選ぶ}\n\\base{第3、7回、解析学 I 9.1--9.6、代数的位相幾何学 I 5.1、13.2}\n$\\C^\\times=\\C\\setminus\\{0\\}$ と書く。対数を取る操作では各点の候補が無数にある。それでも小さな円板で一つを選ぶのは容易である。困るのは出発点へ戻ったときに別の候補へ移ってしまうことだ。\n"
+    },
+    {
+      "type": "図または補足",
+      "source": {
+        "path": "lectures/SPECIAL-004/08.tex",
+        "blob_sha": "a89ca812d8dfa7b7ca9e6f29d7f2f6eaa1c22ced",
+        "first_line": 35,
+        "last_line": 35
+      },
+      "tex": "\\exs\n"
+    },
+    {
+      "type": "回の前提と導入",
+      "source": {
+        "path": "lectures/SPECIAL-004/09.tex",
+        "blob_sha": "9f57e126b64d547b6fa7737236156da049920fd2",
+        "first_line": 1,
+        "last_line": 3
+      },
+      "tex": "\\start{9}{回転と Fourier 係数　半径を変えても残る量}\n\\base{第6回、解析学 I 12.1--12.2（指数関数の直交性）、解析学 II 13.2}\n円周を一つだけ見ると $\\bar z$ と $1/z$ は区別できなかった。そこで半径を動かす。角度方向の各周波数が、半径方向にどう変化できるのかを求めよう。\n"
+    },
+    {
+      "type": "図または補足",
+      "source": {
+        "path": "lectures/SPECIAL-004/09.tex",
+        "blob_sha": "9f57e126b64d547b6fa7737236156da049920fd2",
+        "first_line": 18,
+        "last_line": 19
+      },
+      "tex": "\\topic{回転群の表現}\n$R_\\theta R_\\phi=R_{\\theta+\\phi}$ かつ $R_{\\theta+2\\pi}=R_\\theta$ である。従って回転群 $\\R/(2\\pi\\Z)$ が連続関数の空間に線形に作用する。$P_n$ は回転するたびに $e^{in\\theta}$ 倍される部分だけを取り出す。ここまでは正則性が一切要らない。\n"
+    },
+    {
+      "type": "図または補足",
+      "source": {
+        "path": "lectures/SPECIAL-004/09.tex",
+        "blob_sha": "9f57e126b64d547b6fa7737236156da049920fd2",
+        "first_line": 35,
+        "last_line": 51
+      },
+      "tex": "\\begin{center}\n\\begin{tikzpicture}[scale=.89]\n\\fill[mist,even odd rule] (0,0)circle(1.8)(0,0)circle(.53);\n\\draw[ink,dashed] (0,0)circle(1.8)(0,0)circle(.53);\n\\draw[maincurve] (0,0)circle(1.46);\n\\draw[other] (0,0)circle(.85);\n\\draw[maincurve,->](1.46,0)arc(0:55:1.46);\n\\draw[other,->](.85,0)arc(0:55:.85);\n\\fill (0,0)circle(1.5pt)node[below]{$a$};\n\\draw[->,ink] (130:.85)--(130:1.46);\n\\node[anchor=west,align=left] at (2.6,0){$b_n(s)=(s/r)^n b_n(r)\\quad (r<s)$\\\\[6pt]\n$n>0$\\quad 外側で大きくなる成分\\\\\n$n=0$\\quad 一定の成分\\\\\n$n<0$\\quad 内側で大きくなる成分};\n\\end{tikzpicture}\n\\capx{二つの円の変形から得られる、非零の Fourier 係数の絶対値の変化。}\n\\end{center}\n"
+    },
+    {
+      "type": "図または補足",
+      "source": {
+        "path": "lectures/SPECIAL-004/09.tex",
+        "blob_sha": "9f57e126b64d547b6fa7737236156da049920fd2",
+        "first_line": 55,
+        "last_line": 55
+      },
+      "tex": "\\exs\n"
+    },
+    {
+      "type": "回の前提と導入",
+      "source": {
+        "path": "lectures/SPECIAL-004/10.tex",
+        "blob_sha": "8cd53c30f2a377e9155570282e8257d42c7c260f",
+        "first_line": 1,
+        "last_line": 3
+      },
+      "tex": "\\start{10}{Laurent 展開と Taylor 展開を同時に導く}\n\\base{第9回、解析学 I 7--8、10.4、14.3--14.4（冪級数、Fejér の定理）}\n任意の連続関数の Fourier 級数をそのまま元の関数と等置することはできない。ここでは別々に二つの問題を解く。まず候補の和が存在することを確かめ、次に候補が元の関数と一致することを確かめる。\n"
+    },
+    {
+      "type": "図または補足",
+      "source": {
+        "path": "lectures/SPECIAL-004/10.tex",
+        "blob_sha": "8cd53c30f2a377e9155570282e8257d42c7c260f",
+        "first_line": 12,
+        "last_line": 22
+      },
+      "tex": "\\begin{center}\n\\begin{tikzpicture}[x=1cm,y=1cm]\n\\fill[mist] (4,-.26) rectangle (8,.26);\n\\draw[axis](.1,0)--(12.9,0) node[right]{$|z-a|$};\n\\foreach \\p/\\n in {.7/{r_0},2/s,4/{\\rho},8/{\\sigma},10/t,12/R}{\n\\draw[ink](\\p,-.12)--(\\p,.12)node[below=6pt]{$\\n$};}\n\\draw[other,->](3.9,.43) to[bend right=25] node[above] {負の次数} (2,.43);\n\\draw[maincurve,->](8.1,.43) to[bend left=25] node[above] {非負の次数} (10,.43);\n\\end{tikzpicture}\n\\capx{中央の閉円環での収束を示す。評価には、その外側と内側に余分な円を一つずつ取る。}\n\\end{center}\n"
+    },
+    {
+      "type": "図または補足",
+      "source": {
+        "path": "lectures/SPECIAL-004/10.tex",
+        "blob_sha": "8cd53c30f2a377e9155570282e8257d42c7c260f",
+        "first_line": 45,
+        "last_line": 46
+      },
+      "tex": "\\topic{論証の順序}\n項別微分は実解析の冪級数の評価から従う。実際 $0<\\rho<t<R$ では、$|u|,|v|\\le\\rho$ に対し $u^n-v^n=(u-v)\\sum_{j=0}^{n-1}u^{n-1-j}v^j$ より、$u\\ne v$ で第 $n$ 項の差商の絶対値は $M(t)n\\rho^{n-1}/t^n$ 以下である。これは総和可能なので極限を交換できる。高階でも多項式因子が増えるだけである。実偏微分は $f_x=f',\\ f_y=if'$ を反復すれば連続であり、命題3.5の実 $C^1$ 仮定を外せる。ここまで Cauchy の積分公式を使っていない。\n"
+    },
+    {
+      "type": "図または補足",
+      "source": {
+        "path": "lectures/SPECIAL-004/10.tex",
+        "blob_sha": "8cd53c30f2a377e9155570282e8257d42c7c260f",
+        "first_line": 53,
+        "last_line": 53
+      },
+      "tex": "\\exs\n"
+    },
+    {
+      "type": "回の前提と導入",
+      "source": {
+        "path": "lectures/SPECIAL-004/11.tex",
+        "blob_sha": "2364bca0e7c49751fa39f0ad6c52ffb797ec4143",
+        "first_line": 1,
+        "last_line": 3
+      },
+      "tex": "\\start{11}{境界値から内部の関数を復元する}\n\\base{第9--10回、位相空間論（連結性）、関数解析学 I 3.1、7.1--7.2}\n係数が決まれば関数が決まる。では係数を一つずつ計算せずに、境界の関数に一つの演算を施すだけで指定した点の値を取り出せるだろうか。\n"
+    },
+    {
+      "type": "図または補足",
+      "source": {
+        "path": "lectures/SPECIAL-004/11.tex",
+        "blob_sha": "2364bca0e7c49751fa39f0ad6c52ffb797ec4143",
+        "first_line": 49,
+        "last_line": 49
+      },
+      "tex": "\\exs\n"
+    },
+    {
+      "type": "回の前提と導入",
+      "source": {
+        "path": "lectures/SPECIAL-004/12.tex",
+        "blob_sha": "a600c518651c78dfe5dda0c7616f2b762580fd6a",
+        "first_line": 1,
+        "last_line": 3
+      },
+      "tex": "\\start{12}{留数と円環のコホモロジー}\n\\base{第7--11回、多様体論 II 8--9（外微分）、線形代数学 II 1.4（商空間）}\n一つの穴のまわりで正則関数を積分すると、無限個の係数のうち一個しか残らない。その一個は、原始関数をもつ項をすべて取り除いたあとに残る自由度である。\n"
+    },
+    {
+      "type": "図または補足",
+      "source": {
+        "path": "lectures/SPECIAL-004/12.tex",
+        "blob_sha": "a600c518651c78dfe5dda0c7616f2b762580fd6a",
+        "first_line": 16,
+        "last_line": 17
+      },
+      "tex": "\\topic{なぜ $-1$ なのか}\n$z=a+re^{it}$ に沿って $dz=ire^{it}dt$ が周波数を一つ上げる。平均に残るのは $n+1=0$ となる項である。これは項別積分で $n+1$ による除算ができなくなる条件と一致する。\n"
+    },
+    {
+      "type": "図または補足",
+      "source": {
+        "path": "lectures/SPECIAL-004/12.tex",
+        "blob_sha": "a600c518651c78dfe5dda0c7616f2b762580fd6a",
+        "first_line": 29,
+        "last_line": 30
+      },
+      "tex": "\\topic{二つの空間の区別}\n$\\Hol(A)$ は無限次元だが、微分で書けるものを同一視すれば一つの複素数だけが残る。上の定理は滑らかな閉形式全体まで広げても同じ自由度しか残らないことを証明した。一般の de Rham の定理は使っていない。\n"
+    },
+    {
+      "type": "図または補足",
+      "source": {
+        "path": "lectures/SPECIAL-004/12.tex",
+        "blob_sha": "a600c518651c78dfe5dda0c7616f2b762580fd6a",
+        "first_line": 44,
+        "last_line": 44
+      },
+      "tex": "\\exs\n"
+    },
+    {
+      "type": "回の前提と導入",
+      "source": {
+        "path": "lectures/SPECIAL-004/13.tex",
+        "blob_sha": "43c51088e5815f4976a08ddeb5d1e09b82590826",
+        "first_line": 1,
+        "last_line": 3
+      },
+      "tex": "\\start{13}{面積積分は穴を埋められるか}\n\\base{第10--12回、解析学 II 8.4、13.1--2、13.15、関数解析学 I 5.3}\n$1/z^2$ の一周積分は零だが、原点の穴は埋まらない。一周の積分が見逃した特異性を、面積に関する可積分性で検出する。\n"
+    },
+    {
+      "type": "図または補足",
+      "source": {
+        "path": "lectures/SPECIAL-004/13.tex",
+        "blob_sha": "43c51088e5815f4976a08ddeb5d1e09b82590826",
+        "first_line": 42,
+        "last_line": 43
+      },
+      "tex": "\\topic{一点は面積零なのに}\n$1/z$ は原点以外で $\\bpart(1/z)=0$ を満たす。面積零の一点を無視してもよい積分の言葉で、その一点の寄与を取り出すことはできるだろうか。ここだけ分布微分を導入する。\n"
+    },
+    {
+      "type": "図または補足",
+      "source": {
+        "path": "lectures/SPECIAL-004/13.tex",
+        "blob_sha": "43c51088e5815f4976a08ddeb5d1e09b82590826",
+        "first_line": 66,
+        "last_line": 66
+      },
+      "tex": "\\exs\n"
+    },
+    {
+      "type": "回の前提と導入",
+      "source": {
+        "path": "lectures/SPECIAL-004/14.tex",
+        "blob_sha": "f79d6405b9df1c8a5db7d2fc39b685ced1b22602",
+        "first_line": 1,
+        "last_line": 3
+      },
+      "tex": "\\start{14}{正則関数の空間　収束、コンパクト性、再生核}\n\\base{第5、10、11回、解析学 I 4.10、解析学 II 8.4、13.2、関数解析学 I 6.1、7.1}\n面積の意味で近い二つの連続関数は、一点では大きく異なり得る。正則関数では内側の一点の誤差を、その周りの面積積分で抑えられる。この一つの評価からどこまで進めるかを調べる。\n"
+    },
+    {
+      "type": "図または補足",
+      "source": {
+        "path": "lectures/SPECIAL-004/14.tex",
+        "blob_sha": "f79d6405b9df1c8a5db7d2fc39b685ced1b22602",
+        "first_line": 62,
+        "last_line": 62
+      },
+      "tex": "\\exs\n"
+    },
+    {
+      "type": "回の前提と導入",
+      "source": {
+        "path": "lectures/SPECIAL-004/15.tex",
+        "blob_sha": "031ff31e7f69a11c575d0ed4cb6dd76619f6f9f6",
+        "first_line": 1,
+        "last_line": 3
+      },
+      "tex": "\\start{15}{調和関数から正則関数へ　境界値の選別}\n\\base{第5--7、9--11回、微分積分学 II 8.11、解析学 I 14.3--14.4}\n円周上のデータを円板の中へ広げる。連続な境界値なら調和関数としてはいつでも広がる。正則関数として広げられるものはどれだろうか。\n"
+    },
+    {
+      "type": "図または補足",
+      "source": {
+        "path": "lectures/SPECIAL-004/15.tex",
+        "blob_sha": "031ff31e7f69a11c575d0ed4cb6dd76619f6f9f6",
+        "first_line": 44,
+        "last_line": 57
+      },
+      "tex": "\\begin{center}\n\\begin{tikzpicture}[x=1.69cm,y=.31cm]\n\\draw[axis](-3.45,0)--(3.55,0)node[right]{$t$};\n\\draw[axis](0,0)--(0,10) node[above]{$P_r(t)$};\n\\foreach \\t/\\n in {-3.14159/{-\\pi},0/0,3.14159/{\\pi}}{\\draw (\\t,.12)--(\\t,-.12)node[below]{$\\n$};}\n\\draw[ink,dashed](-3.14,1)--(3.14,1);\n\\draw[maincurve]plot[domain=-3.14159:3.14159,samples=145] (\\x,{.75/(1.25-cos(deg(\\x)))});\n\\draw[other]plot[domain=-3.14159:3.14159,samples=201] (\\x,{.36/(1.64-1.6*cos(deg(\\x)))});\n\\node[wine] at (1.14,7.8){$r=0.8$};\n\\node[sea] at (-1.25,3.8){$r=0.5$};\n\\node[ink] at (2.6,2.35){$r=0$};\n\\end{tikzpicture}\n\\capx{実線は二つの半径での Poisson 核、破線は定数 $1$。平均を保ちながら原点付近に集中する。}\n\\end{center}\n"
+    },
+    {
+      "type": "図または補足",
+      "source": {
+        "path": "lectures/SPECIAL-004/15.tex",
+        "blob_sha": "031ff31e7f69a11c575d0ed4cb6dd76619f6f9f6",
+        "first_line": 61,
+        "last_line": 61
+      },
+      "tex": "\\exs\n"
+    },
+    {
+      "type": "図または補足",
+      "source": {
+        "path": "lectures/SPECIAL-004/15.tex",
+        "blob_sha": "031ff31e7f69a11c575d0ed4cb6dd76619f6f9f6",
+        "first_line": 68,
+        "last_line": 69
+      },
+      "tex": "\\topic{一周すれば、何が分かったか}\n一つの円周の上で二つの式が一致したのは偶然ではない。境界には周波数 $-1$ が一つある。これを内部へ運ぶと、調和性と中心での連続性は半径の因子 $r$ を選び、円環での正則性は $r^{-1}$ を強制する。中心の穴を埋められるかという問いは、この二つの条件が両立するかという問いだった。\n"
+    },
+    {
+      "type": "表紙・冒頭の問題・記号・各回読込",
+      "source": {
+        "path": "lectures/SPECIAL-004/main.tex",
+        "blob_sha": "9a92c787c52b59517c30cdc5db99871ad73a7834",
+        "first_line": 1,
+        "last_line": 104
+      },
+      "tex": "% !TeX program = pLaTeX\n\\documentclass[a4paper,11pt,nomag,dvipdfmx]{jsarticle}\n\\input{../../tex/tokuron-preamble.tex}\n\\usepackage{tikz}\n\\usetikzlibrary{arrows.meta}\n\\definecolor{ink}{HTML}{123E57}\n\\definecolor{sea}{HTML}{006C67}\n\\definecolor{wine}{HTML}{A23D28}\n\\definecolor{mist}{HTML}{E3F1F0}\n\\definecolor{apricot}{HTML}{FBE8D9}\n\\hypersetup{pdftitle={複素解析嫌いのための複素解析},pdfauthor={特論},pdfsubject={線形代数・位相・測度論からの一変数複素解析}}\n\\tokuronheader{複素解析嫌いのための複素解析\\qquad 初稿確認版}\n\\newcommand{\\R}{\\mathbb R}\n\\newcommand{\\C}{\\mathbb C}\n\\newcommand{\\Z}{\\mathbb Z}\n\\newcommand{\\N}{\\mathbb N}\n\\newcommand{\\T}{\\mathbb T}\n\\newcommand{\\D}{\\mathbb D}\n\\newcommand{\\Hol}{\\mathcal O}\n\\newcommand{\\ii}{i}\n\\newcommand{\\ee}{e}\n\\newcommand{\\dd}{\\,d}\n\\newcommand{\\bpart}{\\partial_{\\bar z}}\n\\newcommand{\\wind}{\\operatorname{Ind}}\n\\newcommand{\\res}{\\operatorname{Res}}\n\\newcommand{\\diam}{\\operatorname{diam}}\n\\newcommand{\\supp}{\\operatorname{supp}}\n\\newcommand{\\base}[1]{\\par\\noindent{\\small\\color{sea}\\textbf{前提}\\quad #1\\hfill\\hyperlink{tocback}{目次へ}}\\par\\medskip\\noindent\\ignorespaces}\n\\newcommand{\\topic}[1]{\\par\\medskip\\needspace{3\\baselineskip}\\noindent\\textbf{\\color{wine}#1}\\quad\\ignorespaces}\n\\newcommand{\\itemx}[2]{\\par\\medskip\\needspace{3.3\\baselineskip}\\noindent\\refstepcounter{statement}{\\color{ink}\\textbf{#1~\\thestatement\\quad #2}}\\quad\\ignorespaces}\n\\newcommand{\\ans}{\\par\\smallskip\\noindent\\textbf{\\color{sea}解答}\\quad\\ignorespaces}\n\\newcommand{\\exs}{\\par\\medskip\\needspace{6\\baselineskip}\\noindent{\\small\\color{sea}\\textbf{演習と解答}\\quad\\hrulefill}\\par}\n\\newcommand{\\capx}[1]{\\par\\smallskip{\\small\\color{ink}#1}\\par}\n\\newcommand{\\goto}[2]{\\hyperref[lec#1]{\\textcolor{sea}{第#1回\\enspace #2}}}\n\\newcommand{\\start}[2]{\\lecture{#2}\\label{lec#1}}\n\\tikzset{>=Stealth,axis/.style={->,ink!75,thin},maincurve/.style={sea,very thick},other/.style={wine,very thick}}\n\\begin{document}\n\\thispagestyle{empty}\n\\hypertarget{tocback}{}\\noindent\\textcolor{sea}{\\textbf{特論\\qquad 特別講義\\quad 004}\\hfill 初稿確認版・執筆中}\\par\n\\noindent{\\color{sea}\\rule{\\linewidth}{1.2pt}}\\par\\bigskip\n\\noindent{\\Huge\\bfseries\\color{ink} 複素解析嫌いのための複素解析}\\par\\medskip\n\\noindent{\\large 線形代数、位相、Fourier 解析と測度論から}\\par\\bigskip\n\\noindent 単位円上では $\\overline z=1/z$ である。一周の積分も同じになる。二つの関数の違いはどこに現れるだろうか。円の半径を少し変えるところから、正則関数の理論を組み立てる。\n\\begingroup\n\\makeatletter\n\\renewcommand{\\contentsname}{全15回の構成}\n\\renewcommand*{\\l@section}[2]{\\addvspace{2pt}\\@dottedtocline{1}{0em}{2.4em}{#1}{#2}}\n\\makeatother\n\\tableofcontents\n\\endgroup\n\\topic{読み方}\n複素解析の定理は初めから導く。線形代数と実解析を土台に、位相の言葉は第6回から、Fourier 級数は第9回から使う。発展事項は使う範囲をその場で導入する。各回の末尾に演習と解答を付けた。\n\\vfill\\noindent{\\small 2026年12月20日\\hfill 形式検証・独立査読は未完了}\n\\clearpage\n\\phantomsection\\section*{一周すれば、穴が分かるか}\\addcontentsline{toc}{section}{一周すれば、穴が分かるか}\n\\noindent 原点を除いた複素平面で、半径 $r>0$ の円を正の向きに一周する。いまはその意味を\n\\[\n I_r(f)=\\int_0^{2\\pi} f(r e^{it})\\,ir e^{it}\\dd t\n\\]\nという実変数の積分で決めておく。たとえば $f(z)=\\bar z$ を代入すると、$e^{-it}$ と $e^{it}$ が消し合い、残るのは定数 $ir^2$ である。同じ計算を三つの関数について行う。\n\\begin{center}\n\\begin{tikzpicture}[scale=0.85]\n\\draw[axis] (-2,0)--(2.2,0) node[right] {$x$};\n\\draw[axis] (0,-1.85)--(0,2.05) node[above] {$y$};\n\\draw[maincurve] (0,0) circle(1.55);\n\\draw[maincurve,->] (1.55,0) arc(0:55:1.55);\n\\draw[other,dashed] (0,0) circle(.83);\n\\draw[other,->] (.83,0) arc(0:65:.83);\n\\filldraw[fill=white,draw=ink] (0,0)circle(2pt);\n\\node[sea] at (-1.7,1.36) {$r=1$};\n\\node[wine] at (1.35,-.93) {$r=1/2$};\n\\node[anchor=west] at (3,0) {\\renewcommand{\\arraystretch}{1.45}\\begin{tabular}{c|ccc}\n$f(z)$& $I_1(f)$ & $I_{1/2}(f)$ & $I_r(f)$\\\\\\hline\n$\\bar z$&$2\\pi i$&$\\pi i/2$&$2\\pi i r^2$\\\\\n$1/z$&$2\\pi i$&$2\\pi i$&$2\\pi i$\\\\\n$1/z^2$&$0$&$0$&$0$\n\\end{tabular}};\n\\end{tikzpicture}\n\\end{center}\n\\topic{一つ目の問い}\nなぜ下の二行だけが半径に依存しないのか。微分の一次近似が方向にどう依存するかを調べ、局所で積分が端点だけで決まることを示す。そこから連続な変形の議論へ進む。\\goto{5}{三角形の細分}、\\goto{6}{ホモトピー}。\n\\topic{二つ目の問い}\nなぜ $1/z$ だけが原点を巡った回数を教えてくれるのか。$1/z^2$ の特異性はそれより強い。円周の積分では、強さと別のものを測っている。\\goto{9}{回転}、\\goto{12}{留数}。\n\\topic{三つ目の問い}\n原点の近くで面積に関して $|f|$ を積分できるか。$1/z$ はこの試験を通るが $1/z^2$ は通らない。では二つの試験をともに通る正則関数はどうか。\\goto{13}{穴を埋める条件}で答える。\n\\topic{記号と約束}\n$\\N=\\{1,2,\\ldots\\}$ とし、$i^2=-1$ とする。$a\\in\\C,\\ r>0$ に対し $D(a,r)=\\{z\\in\\C:|z-a|<r\\}$、$\\D=D(0,1)$、$\\T=\\partial\\D$ とする。$C(a,r)$ は $t\\mapsto a+r e^{it}$、$0\\le t\\le2\\pi$ とする。$dA=dx\\,dy$ は完備化した平面 Lebesgue 測度、$dm(t)=dt/(2\\pi)$ は一周期上の確率測度である。$K\\Subset U$ は $K$ が開集合 $U$ のコンパクト部分集合であることを表す。積分区間を略して $dm$ と書くときは一周期 $[0,2\\pi]$ で積分する。既習科目の番号は「特論」のものを使う。\n\\input{01.tex}\n\\input{02.tex}\n\\input{03.tex}\n\\input{04.tex}\n\\input{05.tex}\n\\input{06.tex}\n\\input{07.tex}\n\\input{08.tex}\n\\input{09.tex}\n\\input{10.tex}\n\\input{11.tex}\n\\input{12.tex}\n\\input{13.tex}\n\\input{14.tex}\n\\input{15.tex}\n\\input{notes.tex}\n\\end{document}\n"
+    },
+    {
+      "type": "道筋と文献",
+      "source": {
+        "path": "lectures/SPECIAL-004/notes.tex",
+        "blob_sha": "3a000cf4d5174ae6f74b503deb7da6d52ad21564",
+        "first_line": 1,
+        "last_line": 22
+      },
+      "tex": "\\clearpage\\phantomsection\\section*{証明の道筋と文献}\\addcontentsline{toc}{section}{証明の道筋と文献}\n\\noindent\\textbf{\\color{ink}どの定理を、どこで使ったか}\\par\\medskip\n\\noindent\\begin{tabular}{@{}p{.26\\linewidth}p{.68\\linewidth}@{}}\n\\goto{2}{実微分の分解} & $T(h)=\\alpha h+\\beta\\bar h$。$\\beta=0$ が複素線形性を表す。\\\\[5pt]\n\\goto{5}{微分の対称性} & 近似した1形式が二次式の微分になる。三角形の細分で誤差を消す。導関数の連続性は仮定しない。\\\\[5pt]\n\\goto{6}{道の変形} & 局所原始関数があれば道を連続に変形できる。Green の定理、Stokes の定理、発散定理を用いない。\\\\[5pt]\n\\goto{9}{円周上の係数} & $r^{-n}\\widehat f_r(n)$ の半径不変性に使うのは積分定理。積分公式は第11回で得る。\\\\[5pt]\n\\goto{10}{関数の復元} & 絶対一様収束と Fourier 係数の一意性を別々に確認し、局所冪級数表示と滑らかさを得る。\\\\[5pt]\n\\goto{12}{円環上の商} & 局所的な方程式を大域的に解く障害が一つの周期で表される。第13回では同じ数が分布微分に現れる。\\\\[5pt]\n\\goto{14}{二つの内積} & 第11回では円周測度と $1/(1-\\bar w z)$、第14回では面積測度と $1/(\\pi(1-\\bar w z)^2)$ が対応する。\n\\end{tabular}\n\\topic{参考文献と参照箇所}\n講義番号の参照先は「特論」の各科目である。以下では数学的な構成と証明に関わる文献を挙げる。図は本文のために作成した。\n\\begin{enumerate}\n\\item J. B. Conway, \\textit{Functions of One Complex Variable I}, 2nd ed., Springer, 1978, IV \\S\\S4--6, 8, V \\S\\S1--2. 巻き数、道の変形、Goursat の分割、主要部と留数。第5回では分割を実空間の1形式に適用した。\n\\item E. M. Stein and R. Shakarchi, \\textit{Fourier Analysis: An Introduction}, Princeton University Press, 2003, Ch.~2, \\S2, \\S5.4. 係数の一意性と Poisson 核。\n\\item R. Bott and L. W. Tu, \\textit{Differential Forms in Algebraic Topology}, Springer, 1982, Ch.~I, \\S1. 閉形式を完全形式で割る構成。\n\\item A. Dawn, \\href{https://people.se.cmich.edu/chakr2d/pubs/anirbanthesis.pdf}{\\textit{Laurent Series as Fourier Series}}, Ph.D. thesis, Central Michigan University, 2021, Ch.~IV, (IV.0.14)--(IV.0.23). 回転の Fourier 成分と積分半径の変更。\n\\item D. Chakrabarti and A. Dawn, \\href{https://people.se.cmich.edu/chakr2d/pubs/powerseries.pdf}{\\textit{Power Series as Fourier Series}}, \\S1. 円周群の作用による見方。本文では一変数の連続関数で必要な射影を直接計算した。\n\\item G. Schumacher and S. Trapani, \\href{https://doi.org/10.1016/j.jmaa.2005.02.035}{Variation of cone metrics on Riemann surfaces}, \\textit{J. Math. Anal. Appl.} \\textbf{311} (2005), 218--230, Lemma~5.3. 第13回では各負係数の下界で示した。\n\\item C. McMullen, \\href{https://people.math.harvard.edu/~ctm/papers/home/text/class/harvard/213a/course/course.pdf}{\\textit{Advanced Complex Analysis}}, Harvard Math 213a, Ch.~1, p.~12. $1/z$ の分布微分。第13回では半径方向に直接積分した。\n\\end{enumerate}\n"
+    }
+  ],
+  "reference_scope": "explicit_refs は番号を直接挙げた本巻内の参照。先行科目と文献は各回の項目。完全な意味依存監査と独立査読は未実施。",
+  "prior_ledger_blobs": {
+    "LIN2": "9ff3f61aeb73245ee46f9d569bcd85d32a2040db",
+    "CAL2": "d48d954aad8a772aa8c006d4c54ba36304b19d66",
+    "TOP": "111aafe89aad95bb355ee73523c6368449676881",
+    "ANA1": "b2b8c59b579d13135f7d6ca35c09812e396935f2",
+    "ANA2": "a7d1f1ab45b3f367e1edc68b0de05641b29dea8e",
+    "AT1": "0658e7a042abe72802b56afb6568dc27ef8d56c5",
+    "GRP": "de5e989cdaab54e7f832edf5e6fcad3913db1555",
+    "MAN2": "2948bca7429810a3176add4caf5aab4639564401",
+    "FA1": "348b89baa6391aaa163e41427eaf42ba07259687",
+    "LIN1": "d3b7a0be6e693cd4c2cd97438b729ce89b951eb5"
+  },
+  "formal": {
+    "lean": "v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "plan": "plans/SPECIAL-004.md",
+    "draft": "verification/drafts/SPECIAL-004/Core.lean",
+    "status": "partial_not_run",
+    "warning": "主定理の形式化および公理依存監査は未完了。記載した比較宣言を証明済みの対応と扱わない。"
+  }
+}
