@@ -1,0 +1,72 @@
+\start{13}{面積積分は穴を埋められるか}
+\base{第10--12回、解析学 II 8.4、13.1--2、13.15、関数解析学 I 5.3}
+$1/z^2$ の一周積分は零だが、原点の穴は埋まらない。一周の積分が見逃した特異性を、面積に関する可積分性で検出する。
+\itemx{定義}{原点の近くでの可積分性}
+$0<R<\infty$ とし、$D_R^*=\{z:0<|z|<R\}$ とおく。$1\le p<\infty$ とする。可測関数 $f:D_R^*\to\C$ が原点の近くで $L^p$ に属するとは、ある $0<s<R$ について $\int_{D_s^*}|f|^p\dd A<\infty$ となることをいう。点 $0$ の値は積分に影響しない。$f$ が連続なら二つの正の半径で挟まれた閉円環上で有界なので、一つの $s$ で成立すればすべての $0<s<R$ で成立する。
+\itemx{補題}{負の一係数からの下界}
+$f\in\Hol(D_R^*)$ の Laurent 係数を $c_n$ とする。整数 $k\ge1$ について $c_{-k}\ne0$ と仮定すると、任意の $0<s<R$ と $1\le p<\infty$ に対し
+\[
+ \int_{D_s^*}|f(z)|^p\dd A(z)\ \ge\
+     2\pi |c_{-k}|^p\int_0^s r^{1-kp}\dd r.
+\]
+\proofhead $0<r<s$ を任意に固定する。定理9.3と、一周期の確率測度 $m$ に関する Hölder の不等式から
+\[
+ |c_{-k}|r^{-k}
+   =\left|\int_0^{2\pi} f(re^{it})e^{ikt}\dd m(t)\right|
+   \le\int_0^{2\pi}|f(re^{it})|\dd m(t)
+   \le\left(\int_0^{2\pi}|f(re^{it})|^p\dd m(t)\right)^{1/p}.
+\]
+$p=1$ では最後は等号である。両辺を $p$ 乗し $2\pi r\dd r$ で積分する。極座標変換 $(r,t)\mapsto(r\cos t,r\sin t)$ は $(0,s)\times(0,2\pi)$ から正の実軸を除く穴あき円板への微分同相で、Jacobian の絶対値は $r$。除いた線分は面積零である。非負関数なので Tonelli の定理を使え、有限性は不要である。\proofend
+\itemx{定理}{孤立特異点と指数の境目}
+$f\in\Hol(D_R^*)$ とする。原点の近くで $f$ が $L^p$ に属するための必要十分条件は次の通りである。
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{c|l}
+指数 & 原点で許される特異点\\\hline
+$1\le p<2$ & 除去可能特異点または1位の極\\
+$2\le p<\infty$ & 除去可能特異点のみ
+\end{tabular}
+\end{center}
+\proofhead $kp\ge2$ なら $\int_0^s r^{1-kp}dr=\infty$ である。等号の場合も対数発散する。補題13.2より可積分なら該当するすべての負の係数が消える。負冪が残らなければ系10.4の証明通り正則に延長できる。逆に正則に延長できれば小閉円板上で有界である。1位の極なら $f(z)=c_{-1}/z+g(z)$ と書けて $g$ は円板で正則、$p<2$ なら $\int_{D_s^*}|z|^{-p}dA=2\pi s^{2-p}/(2-p)<\infty$ である。\proofend
+\itemx{系}{一周と面積による延長判定}
+$f\in\Hol(D_R^*)$、$0<s<R$ に対し、次の条件は同値である。
+\begin{enumerate}
+\item $f$ は $D(0,R)$ へ正則に延長できる。
+\item $f$ は原点の近くで $L^2$ に属する。
+\item $f$ は原点の近くで $L^1$ に属し、$\int_{C(0,s)}f(z)\dd z=0$。
+\item $f$ は原点の近くで $L^1$ に属し、$D_R^*$ で原始関数をもつ。
+\end{enumerate}
+\proofhead 定理13.3より最初の二条件は同値。$L^1$ のもとで残り得る負冪は $c_{-1}/z$ だけである。定理12.2により一周積分の消失、$c_{-1}=0$、原始関数の存在は同値である。正則延長があれば $L^1$ 条件も満たす。\proofend
+\itemx{例}{二条件を別々に外す}
+$1/z$ は $L^1$ 条件を満たすが周期が $2\pi i$ である。$1/z^2$ は原始関数 $-1/z$ をもち周期は零だが、$L^1$ 条件を満たさない。$\bar z$ は原点を含め滑らかであるが、そもそも穴あき円板で正則という仮定を満たさない。
+\topic{一点は面積零なのに}
+$1/z$ は原点以外で $\bpart(1/z)=0$ を満たす。面積零の一点を無視してもよい積分の言葉で、その一点の寄与を取り出すことはできるだろうか。ここだけ分布微分を導入する。
+\itemx{定義}{試験関数と分布微分}
+開集合 $U\subset\C$ 上で $\varphi:U\to\C$ が滑らかで台 $\supp\varphi=\overline{\{z:\varphi(z)\ne0\}}$ が $U$ のコンパクト部分集合となるとき試験関数という。全体を $C_c^\infty(U)$ と書く。$u$ が各コンパクト部分集合上で面積に関して可積分であるとき
+\[
+ \langle\bpart u,\varphi\rangle=-\int_U u\,\bpart\varphi\dd A,\qquad
+ \langle\delta_a,\varphi\rangle=\varphi(a)\quad(a\in U)
+\]
+と定める。ここでは共役を取らない。両辺をすべての試験関数に作用させた値が等しいときに分布の等式という。$u$ が $C^1$ 級なら $u\varphi$ を外側へ零で延ばし、二つの実偏微分を各座標に沿って積分するとともに零となる。積の微分と Fubini によってこの定義は通常の微分を積分したものに一致する。
+\itemx{定理}{点に集中する微分}
+$\C$ 上で $\bpart(1/z)=\pi\delta_0$ が分布の意味で成り立つ。従って $f\in\Hol(D_R^*)$ が原点の近くで $L^1$ に属すれば、$D(0,R)$ 上で
+\[
+                 \bpart f=\pi(\res_0 f)\,\delta_0 .
+\]
+\proofhead 任意の試験関数 $\varphi\in C_c^\infty(\C)$ に対し、台が $D(0,S)$ に含まれるよう $S>0$ をとる。$\Phi(r,t)=\varphi(re^{it})$ とおく。連鎖律により $r>0$ で
+$2e^{-it}\bpart\varphi(re^{it})=\Phi_r+(i/r)\Phi_t$。
+任意の $0<\varepsilon<S$ に対し
+\begin{align*}
+ -\int_{\varepsilon<|z|<S}\frac{\bpart\varphi(z)}{z}\dd A(z)
+ &=-\frac12\int_\varepsilon^S\int_0^{2\pi}
+       \left(\Phi_r+\frac{i}{r}\Phi_t\right)\dd t\dd r\\
+ &=\frac12\int_0^{2\pi}\Phi(\varepsilon,t)\dd t .
+\end{align*}
+角度微分の積分は周期性で零。半径の微分は積分順序を交換して積分し、$\Phi(S,t)=0$ を使った。左辺では $|\bpart\varphi|/|z|$ が可積分なので優収束定理を、右辺では原点での連続性を使う。極限は $\pi\varphi(0)$。後半は定理13.3の分解と、正則な残部の分布微分が零であることから従う。\proofend
+\exs
+\itemx{問}{打切りと絶対可積分性}
+$0<\varepsilon<s$ とする。$\varepsilon<|z|<s$ 上で $z^{-2}$ と $|z|^{-2}$ の面積積分を比較せよ。
+\ans 前者は $e^{-2it}$ の平均が零なので零、後者は $2\pi\log(s/\varepsilon)$。対称にくり抜く極限が存在しても Lebesgue 可積分性は従わない。\proofend
+\itemx{問}{試験関数から留数を読む}
+定理13.7の $f$ に対し、試験関数 $\varphi$ を $\varphi(0)=1$ となるように選ぶ。$\int f\bpart\varphi\dd A$ は選び方に依存するか。
+\ans 定義13.6から値は $-\pi\res_0 f$ である。例えば $0<s<R$ に対し $|z|<s$ で $\exp(1-1/(1-|z|^2/s^2))$、外側で零とすればよい。境界での各階微分は指数減衰により零に近づく。\proofend

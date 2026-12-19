@@ -1,0 +1,50 @@
+\start{7}{基本群のどの部分を積分は検出するか}
+\base{第6回、群論 6.4、代数的位相幾何学 I 6.4--6.5、7.1--7.2、10.9}
+領域とは空でない連結開集合をいう。Euclid 空間の領域では一点から折れ線で到達できる点全体も、その補集合も、開球をつないで開と分かる。従ってどの二点も折れ線で結べる。
+\itemx{定義}{周期準同型}
+領域 $U\subset\C$ と基点 $b\in U$ を固定する。局所原始関数をもつ連続な1形式 $\omega$ に対し
+\[
+ P_\omega:\pi_1(U,b)\longrightarrow(\C,+),\qquad
+ [\gamma]\longmapsto J_\omega(\gamma)
+\]
+を周期準同型という。ここで $[\gamma]$ は基点付き閉道の端点固定ホモトピー類である。区間が異なる場合は増加する一次変換で $[0,1]$ に合わせる。定理6.3で代表によらず、命題6.2で積が和に移る。$P_{f\,dz}$ を $P_f$ とも書く。
+\itemx{定理}{貼り合わせの障害}
+定義7.1の $\omega$ が $U$ 全体に原始関数をもつことと、$P_\omega=0$ であることは同値である。
+\proofhead 原始関数を全体で選べれば閉道の端点差は零になる。逆に準同型が零と仮定する。任意の $x\in U$ に対し、$b$ から $x$ への道 $\eta$ を一つ選んで $F(x)=J_\omega(\eta)$ とおく。別の道 $\xi$ との差は $\eta$ と $\xi$ の逆道をつないだ閉道の周期だから零である。$x$ の近くの球で原始関数 $G$ を選べば、その球内の任意の $y$ について、$\eta$ の末尾に $[x,y]$ を加えて $F(y)=F(x)+G(y)-G(x)$ を得る。従って $DF=\omega$。\proofend
+\itemx{命題}{可換化}
+$G=\pi_1(U,b)$ とし、任意の $g,h\in G$ の交換子 $ghg^{-1}h^{-1}$で生成される部分群を $[G,G]$ と書く。$P_\omega$ は商群 $G_{\rm ab}=G/[G,G]$ 上の一意な準同型を通じて表される。
+\proofhead 交換子の共役は対応する共役元の交換子なので $[G,G]$ は正規である。任意の $g,h\in G$ に対し
+$P_\omega(ghg^{-1}h^{-1})=P_\omega(g)+P_\omega(h)-P_\omega(g)-P_\omega(h)=0$。
+よって剰余類上で値が定まり、商写像が全射なので一意である。\proofend
+\itemx{例}{消せない閉道で全積分が消える}
+$U=\C\setminus\{-1,1\}$ で基点を $0$ とする。それぞれの穴だけを正に一周する標準生成元を $a,b$ とする。左右の半平面を少し重ねて van Kampen の定理を使うと $\pi_1(U,0)$ はこれらを生成元とする自由群である（代数的位相幾何学 I 10.9）。交換子は空でない簡約語だから単位元ではない。それでもすべての $f\in\Hol(U)$ についてその積分は零である。
+\begin{center}
+\begin{tikzpicture}[scale=.95]
+\foreach \a/\c/\n in {-1/sea/a,1/wine/b}{
+\draw[\c,very thick](\a,0)circle(1);
+\draw[\c,very thick,->] (\a,0)++(55:1)arc(55:108:1);
+\filldraw[draw=ink,fill=white] (\a,0)circle(2.3pt);
+\node[below] at (\a,-.04){$\a$};\node[\c] at (\a,1.36){$\n$};}
+\fill[ink](0,0)circle(1.7pt) node[below=4pt] {$0$};
+\node[align=left,anchor=west] at (3,0){$a\,b\,a^{-1}b^{-1}\ne 1$\\[5pt]
+$\displaystyle\int_{a\,b\,a^{-1}b^{-1}}\! f(z)\dd z=0$};
+\end{tikzpicture}
+\capx{図の $a,b$ は実際の代表道も表す。一つずつの穴を何周したかを数えると両方とも零になる。}
+\end{center}
+\itemx{定義}{巻き数}
+閉道 $\gamma:[0,1]\to\C\setminus\{a\}$ に対し
+$u(t)=(\gamma(t)-a)/|\gamma(t)-a|$ とする。被覆 $\theta\mapsto e^{i\theta}$ に沿う連続な持ち上げ $\theta:[0,1]\to\R$ を選び、
+$\wind(\gamma,a)=(\theta(1)-\theta(0))/(2\pi)$ と定める。両端の指数関数の値が等しいので整数であり、持ち上げの差は $2\pi\Z$ に値をとる連続関数で定数となる。閉道の自由ホモトピーでも、正方形上で持ち上げればこの整数は連続に動くので一定である。
+\itemx{定理}{一周の積分}
+$a\in\C$ を避ける区分的 $C^1$ 閉道 $\gamma$ に対し
+\[
+          \int_\gamma\frac{dz}{z-a}=2\pi i\,\wind(\gamma,a).
+\]
+\proofhead $\rho(t)=|\gamma(t)-a|$ とし、定義7.5の持ち上げを選ぶ。円周の小弧上で偏角は滑らかな局所座標なので $\theta$ は区分的 $C^1$ 級である。$\gamma-a=\rho e^{i\theta}$ を微分して $\gamma'/(\gamma-a)=(\log\rho)'+i\theta'$ を得る。実部は両端で同じ実対数の差となり、虚部は偏角の増分である。\proofend
+\exs
+\itemx{問}{どの閉道を試せばよいか}
+$U=\C\setminus\{-1,1\}$ で $f\in\Hol(U)$ が例7.4の二つの生成元で周期零とする。全体に原始関数があるか。
+\ans 生成元の値が零なら逆元とその積でも零である。定理7.2を使える。\proofend
+\itemx{問}{負の向き}
+整数 $n$ に対し $\gamma(t)=2e^{2\pi int}$ $(0\le t\le1)$ とおく。$0,3$ のまわりの巻き数を求めよ。
+\ans 原点では $\theta(t)=2\pi nt$ より $n$ である。$3$ を避けたまま半径を零に縮められるので $3$ では零である。\proofend

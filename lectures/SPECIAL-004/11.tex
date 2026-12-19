@@ -1,0 +1,55 @@
+\start{11}{境界値から内部の関数を復元する}
+\base{第9--10回、位相空間論（連結性）、関数解析学 I 3.1、7.1--7.2}
+係数が決まれば関数が決まる。では係数を一つずつ計算せずに、境界の関数に一つの演算を施すだけで指定した点の値を取り出せるだろうか。
+\itemx{定理}{Cauchy の積分公式}
+$a\in\C,\ R>0$ とし、$f$ は $D(a,R)$ で正則かつ $\overline{D(a,R)}$ で連続とする。任意の $w\in D(a,R)$ について、$\xi=(w-a)/R$ とおけば
+\[
+ f(w)=\int_0^{2\pi}\frac{f(a+Re^{it})}{1-\xi e^{-it}}\dd m(t)
+     =\frac1{2\pi i}\int_{C(a,R)}\frac{f(z)}{z-w}\dd z.
+\]
+\proofhead $c_n$ を中心 $a$ の Taylor 係数とする。$0<r<R$ で $b_n(r)=c_nr^n$ $(n\ge0)$。$r\uparrow R$ とすると閉円板上の一様連続性により $f_r$ は $f_R$ に一様収束する。従って $b_n(R)=c_nR^n$ である。ここで $r=R$ の円上で Taylor 級数が収束するとは仮定していない。
+\par 任意に固定した $w$ に対して $|\xi|<1$ なので
+\begin{align*}
+ f(w)&=\sum_{n\ge0} b_n(R)\xi^n\\
+ &=\int_0^{2\pi} f_R(t)\sum_{n\ge0}(\xi e^{-it})^n\dd m(t)
+ =\int_0^{2\pi}\frac{f_R(t)}{1-\xi e^{-it}}\dd m(t).
+\end{align*}
+交換は上限 $M(R)\sum_{n\ge0}|\xi|^n<\infty$ による。$z=a+Re^{it}$ と書き直して後半を得る。\proofend
+\itemx{系}{平均値と Cauchy の評価}
+定理11.1のもと、任意の非負整数 $n$ に対して
+\[
+ f(a)=\int_0^{2\pi}f_R\dd m,\qquad
+ f^{(n)}(a)=\frac{n!}{2\pi i}\int_{C(a,R)}\frac{f(z)}{(z-a)^{n+1}}\dd z,\qquad
+ |f^{(n)}(a)|\le\frac{n!}{R^n}M(R).
+\]
+\proofhead $n=0$ の係数は平均である。一般に $f^{(n)}(a)=n! R^{-n}b_n(R)$ だから、定理9.3の変数変換と $|b_n(R)|\le M(R)$ を使う。\proofend
+\itemx{例題}{評価を表すベクトル}
+定理11.1で $L^2(\T,m)$ の内積を $\langle g,h\rangle=\int\bar g h\dd m$ とする。$\xi\in\D$ に対し $k_\xi(t)=(1-\bar\xi e^{it})^{-1}$ とおく。$f(a+R\xi)$ を内積で表示し、$k_\xi$ のノルムを求めよ。
+\solutionhead 定理11.1は $f(a+R\xi)=\langle k_\xi,f_R\rangle$ を与える。$k_\xi$ の幾何級数の部分和は一様収束し、指数関数の直交性から
+\[
+ \|k_\xi\|_2^2=\sum_{n=0}^\infty|\xi|^{2n}=\frac1{1-|\xi|^2},\qquad
+ |f(a+R\xi)|\le\frac{\|f_R\|_2}{\sqrt{1-|\xi|^2}}.
+\]
+内部の評価が有界線形汎関数になった。境界へ近づくとこの評価の定数は増大する。\proofend
+\itemx{定理}{一致の定理}
+領域 $U$ 上の $f,g\in\Hol(U)$ の一致点の集合が $U$ 内に集積点をもつなら、$f=g$ である。
+\proofhead $h=f-g$ とし、任意の零点 $a\in U$ で Taylor 係数を調べる。一つでも非零なら最初の非零次数 $m$ をとれて、局所的に $h(z)=(z-a)^m k(z)$、$k(a)\ne0$ となる。$k$ は残りの冪級数の和で連続だから $a$ は孤立する。全係数が零なら近傍で恒等的に零である。
+\par 仮定の集積点は連続性で零点であり、孤立しない。従って近傍で $h=0$ となる点の集合 $S$ は空でなく開である。$U$ 内の $\overline S\setminus S$ の点があれば非孤立零点なのでやはり $S$ に入る。ゆえに $S$ は $U$ で閉でもあり、連結性から $S=U$。\proofend
+\itemx{定理}{最大絶対値の原理}
+領域 $U$ 上の $f\in\Hol(U)$ について $|f|$ が $a\in U$ で局所最大なら $f$ は定数である。
+\proofhead 十分小さい任意の半径 $r>0$ について、系11.2の平均値を使うと
+\[
+ \int |f_r-f(a)|^2\dd m
+ =\int |f_r|^2\dd m-|f(a)|^2\le0 .
+\]
+非負連続関数の平均が零なので各円周上で $f=f(a)$。各点での結論には、空でない開弧が正の測度をもつことを使った。定理11.4を適用する。\proofend
+\itemx{系}{Liouville の定理}
+全平面上正則で有界な関数は定数である。
+\proofhead 大きさの上界を $M$ とする。任意の $a\in\C$ で系11.2より $|f'(a)|\le M/R$ がすべての $R>0$ で成立する。$R\to\infty$ として $f'=0$。任意の線分に沿って定数である。\proofend
+\exs
+\itemx{問}{境界評価の鋭さ}
+例題11.3の不等式で等号を達成する零でない $f$ を一つ挙げよ。
+\ans $\xi$ を固定し $f(z)=(1-\bar\xi(z-a)/R)^{-1}$ とすれば $f_R=k_\xi$ である。分母は閉円板で零にならない。\proofend
+\itemx{問}{代数学の基本定理}
+次数が正の複素多項式 $p$ が少なくとも一つ根をもつことを示せ。
+\ans 根がなければ $1/p$ は全平面上正則。最高次項でくくれば $|z|\to\infty$ で $1/p(z)\to0$ となり、残る閉円板では連続性から有界。系11.6で定数となり矛盾する。\proofend

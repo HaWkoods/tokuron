@@ -1,0 +1,47 @@
+\start{2}{実全微分を二つの成分に分ける}
+\base{第1回、微分積分学 II 6.3--6.6、7.1--7.2（全微分と連鎖律）}
+一次近似は実線形写像である。実行列の四つの成分のうち、何が複素数による割り算を許し、何がそれを妨げるのか。
+\itemx{命題}{実線形写像の分解}
+任意の実線形写像 $T:\C\to\C$ に対し、すべての $h\in\C$ について $T(h)=\alpha h+\beta\bar h$ となる複素数 $\alpha,\beta$ が一意に存在する。具体的に
+\[
+ \alpha=\tfrac12\{T(1)-iT(i)\},\qquad
+ \beta =\tfrac12\{T(1)+iT(i)\}.
+\]
+\proofhead $h=1,i$ を代入した二式は $T(1)=\alpha+\beta$、$T(i)=i(\alpha-\beta)$ である。これを解けば表示を得る。逆に右辺も実線形であり、基底上で一致すれば全体で一致する。\proofend
+\itemx{定義}{正則性と Wirtinger 微分}
+開集合 $U\subset\C$ と写像 $f:U\to\C$ をとる。$a\in U$ で
+$\lim_{h\to0,\,h\ne0}(f(a+h)-f(a))/h$ が存在するとき、$f$ は $a$ で複素微分可能といい、極限を $f'(a)$ と書く。$U$ の各点で複素微分可能な関数を $U$ 上の正則関数といい、全体を $\Hol(U)$ と書く。
+実全微分 $Df(a)$ が存在するとき、その命題2.1の係数をそれぞれ
+\[
+ \partial_z f(a)=\tfrac12(f_x(a)-if_y(a)),\qquad
+ \bpart f(a)=\tfrac12(f_x(a)+if_y(a))
+\]
+と書く。ここで $x,y$ は $z=x+iy$ の実座標である。$D$ は以後、実 Fréchet 微分を表す。
+\itemx{定理}{一次近似の判定}
+開集合 $U\subset\C$、$f:U\to\C$、$a\in U$ に対し、次の三条件は同値である。
+\begin{enumerate}
+\item $f$ は $a$ で複素微分可能である。
+\item $Df(a)$ が存在し、$Df(a)J=JDf(a)$ である。ただし $J(h)=ih$。
+\item $Df(a)$ が存在し、$\bpart f(a)=0$ である。
+\end{enumerate}
+このとき $f'(a)=\partial_z f(a)$ である。
+\proofhead 差商が $c\in\C$ に収束する条件は
+$|f(a+h)-f(a)-ch|/|h|\to0$ である。従ってこれは実全微分が $M_c$ であることと同値である。定理1.4で第2条件と一致する。命題2.1の一意性から $M_c$ の係数は $(c,0)$ であり、第3条件とも一致する。\proofend
+\itemx{系}{Cauchy--Riemann 方程式}
+$f=u+iv$ が $a$ で実全微分可能とする。実数値関数 $u,v$ の偏微分を $a$ で評価するとき、複素微分可能である条件は $u_x=v_y,\ u_y=-v_x$ である。
+\proofhead $2\bpart f=u_x-v_y+i(v_x+u_y)$ に定理2.3を適用する。\proofend
+\itemx{例}{偏微分の存在だけでは足りない}
+実数 $x,y$ に対し $g(0)=0$、$x+iy\ne0$ で
+$g(x+iy)=x^2y/(x^2+y^2)$ とおく。$|g|\le |y|$ なので原点で連続であり、座標軸上で零だから原点で二つの偏微分は零である。しかし $g(t+it)=t/2$ であり、実数 $t\to0$ に対して $g(t+it)/(t+it)=1/(2+2i)$ となる。実軸上の差商とは異なる。
+\itemx{命題}{正則関数の演算}
+開集合 $U,V\subset\C$ に対し、$f,g\in\Hol(U)$ の和と積は正則であり、$g$ の零点を除けば商も正則である。$f(U)\subset V$ かつ $k\in\Hol(V)$ なら $k\circ f\in\Hol(U)$ である。
+\proofhead 任意の $a\in U$ で積の実微分は $h\mapsto(f'(a)g(a)+f(a)g'(a))h$ である。和には微分の線形性を用いる。$w\ne0$ で反転の差商は $-1/(w(w+h))$ で、極限は $-w^{-2}$ である。合成には実連鎖律と $M_bM_c=M_{bc}$ を使う。商を積と反転の合成に分ければよい。\proofend
+\topic{一点と近傍の違い}
+$f(z)=|z|^2$ では $\bpart f=z$ である。原点では複素微分可能だが、原点のどの開近傍でも正則ではない。これから示す高階微分の存在には開集合上の条件が要る。
+\exs
+\itemx{問}{二つの射影}
+実線形写像 $T:\C\to\C$ に対し $(T-JTJ)/2$ と $(T+JTJ)/2$ の作用を命題2.1の係数で表せ。
+\ans 任意の $h\in\C$ について $JTJ(h)=-\alpha h+\beta\bar h$。順に $\alpha h,\beta\bar h$ が残る。各操作を二度施しても同じ成分が残る。\proofend
+\itemx{問}{微分可能な点の集合}
+$f(z)=z^2\bar z+2\bar z$ が複素微分可能な点と、その点での導関数を求めよ。
+\ans $f$ は実多項式写像なので全微分可能である。積の微分から $\bpart f=z^2+2$、$\partial_z f=2z\bar z$。従って $z=\pm i\sqrt2$ の二点でのみ複素微分可能で、導関数の値はいずれも $4$ である。\proofend

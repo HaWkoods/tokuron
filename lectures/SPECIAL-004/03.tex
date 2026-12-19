@@ -1,0 +1,47 @@
+\start{3}{円を楕円にする微分、円のままにする微分}
+\base{第2回、線形代数学 II 10.1--10.3、微分積分学 II 9.3（逆関数定理）}
+複素平面に実内積 $\langle h,k\rangle_{\R}=\operatorname{Re}(\bar h k)$ を入れる。小さな円の像を一次まで拡大して観察すると、一次近似の二成分を幾何学的に区別できる。
+\itemx{命題}{微分で見る小円}
+$a$ を開集合 $U\subset\C$ の点とし、$f:U\to\C$ が $a$ で実全微分可能とする。$T=Df(a)$ とおくと
+\[
+ \lim_{r\downarrow0}\sup_{|h|=1}
+ \left|\frac{f(a+rh)-f(a)}r-T(h)\right|=0.
+\]
+\proofhead 任意の $\varepsilon>0$ を固定する。全微分可能性と開性から、ある $\delta>0$ が存在し、$|k|<\delta$ なら $a+k\in U$ かつ
+$|f(a+k)-f(a)-T(k)|\le\varepsilon |k|$ である。任意の $0<r<\delta$ について $k=rh$ とすれば、同じ $\delta$ が全方向で使える。\proofend
+\itemx{定理}{伸長率と行列式}
+$\alpha,\beta\in\C$、$T(h)=\alpha h+\beta\bar h$ とする。単位円上の $|T(h)|$ の最大値は $|\alpha|+|\beta|$、最小値は $\big||\alpha|-|\beta|\big|$ であり、$\det_{\R}T=|\alpha|^2-|\beta|^2$ である。
+\proofhead $A=|\alpha|,\ B=|\beta|$ とし $\alpha=Ae^{iu},\ \beta=Be^{iv}$ を満たす実数 $u,v$ を選ぶ。零係数の偏角は $0$ としてよい。$h=e^{i(t+(v-u)/2)}$ とすれば
+\[
+ T(h)=e^{i(u+v)/2}\big((A+B)\cos t+i(A-B)\sin t\big).
+\]
+従って前後に回転を施すと対角成分が $A+B,A-B$ の実対角写像となる。絶対値の二乗は両成分の二乗の凸結合で両端を達成する。回転の行列式は $1$ であるから積も得る。\proofend
+\begin{center}
+\begin{tikzpicture}[scale=.84]
+\foreach \x/\a/\b/\lab in {0/1/1/{h},4.8/1.55/.45/{h+0.55\bar h},10/1.55/-.45/{0.55h+\bar h}}{
+\begin{scope}[xshift=\x cm]
+\draw[axis](-1.95,0)--(1.95,0);\draw[axis](0,-1.15)--(0,1.26);
+\draw[maincurve] (0,0) ellipse[x radius=\a cm,y radius={abs(\b)*1cm}];
+\draw[other,->] plot[domain=0:78,samples=22,variable=\ang] ({\a*cos(\ang)},{\b*sin(\ang)});
+\node at (0,-1.62) {$\lab$};
+\end{scope}}
+\end{tikzpicture}
+\capx{右の二つの楕円は同じ形をもつ。赤い矢印は像をたどる向きを示す。}
+\end{center}
+\itemx{定義}{向きを保つ等角性}
+平面の開集合上の写像 $f$ が点 $a$ で実全微分可能で、$Df(a)$ が正の実数倍と回転の合成なら、$f$ は $a$ で向きを保ち等角であるという。正の倍率は二つの非零接ベクトルの角度を変えない。
+\itemx{系}{等角性の判定}
+$Df(a)$ が存在するとする。向きを保つ等角性の必要十分条件は、$f$ が $a$ で複素微分可能かつ $f'(a)\ne0$ となることである。
+\proofhead 定理3.2の最大値と最小値が等しければ $4|\alpha||\beta|=0$。さらに行列式が正なら $\beta=0,\alpha\ne0$ である。逆にこのとき $\alpha=|\alpha|e^{iu}$ と書けばよい。\proofend
+\itemx{命題}{局所逆の微分}
+$U\subset\C$ を開集合、$f\in\Hol(U)$ を実 $C^1$ 級、$a\in U$ を $f'(a)\ne0$ となる点とする。$a$ の近傍で $f$ は正則な局所逆 $g$ をもち、逆の定義域で $g'(w)=1/f'(g(w))$ である。
+\proofhead $\det_{\R}Df(a)=|f'(a)|^2>0$ より実逆関数定理を使う。必要なら近傍を縮め、行列式が零にならないようにする。各 $w$ で $Dg(w)=(Df(g(w)))^{-1}$ は複素数倍なので定理2.3を使える。\proofend
+\topic{仮定の出所}
+実 $C^1$ 級を仮定したのは実逆関数定理を使うためである。第10回でこの仮定が自動的に従うと分かる。第4--9回では一般の正則関数の導関数の連続性を使わない。
+\exs
+\itemx{問}{臨界点}
+$f(z)=z^2$ の原点での微分と、原点を中心とする半径 $r>0$ の円の像を求めよ。像が円になることだけで等角性が言えるか。
+\ans $Df(0)=0$。像は $r^2e^{2it}$ で、半径 $r^2$ の円を二周する。一次の倍率は零であり、定義3.3を満たさない。\proofend
+\itemx{問}{面積が同じでも}
+$T(x+iy)=2x+iy/2$ は面積を保つ。この写像の二成分を求め、等角性を判定せよ。
+\ans $\alpha=5/4,\ \beta=3/4$ である。伸長率の両端は $2,1/2$ で、その積は $1$ だが一様な拡大率は存在しない。\proofend

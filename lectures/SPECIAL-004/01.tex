@@ -1,0 +1,56 @@
+\start{1}{平面に複素数を掛けるとは何か}
+\base{線形代数学 I・II（基底、行列表示、内積）、実数の演算}
+二次元実線形空間の元を二つ選んでも、二つのベクトルの積はまだ決まらない。平面の自己準同型の中に複素数の積を見つけることから始める。
+\itemx{定義}{複素構造}
+実線形空間 $V$ の恒等写像を $I_V$ とする。$J^2=-I_V$ となる実線形写像 $J:V\to V$ を複素構造という。実数 $a,b$ とベクトル $v\in V$ に対し、$(a+ib)v=av+bJv$ と定める。
+\itemx{命題}{スカラー倍の構成}
+$V\ne\{0\}$ に複素構造 $J$ を与えると、$\rho(a+ib)=aI_V+bJ$ は $\C$ から実線形自己準同型環 $\operatorname{End}_{\R}(V)$ への単位的な単射環準同型である。従って定義1.1は $V$ を複素線形空間にする。
+\proofhead 任意の $a,b,c,d\in\R$ に対し、$J^2=-I_V$ を代入すると
+\[
+ (aI_V+bJ)(cI_V+dJ)=(ac-bd)I_V+(ad+bc)J.
+\]
+加法と単位元の保存は定義から従う。$a+ib\ne0$ ならば
+$(aI_V+bJ)^{-1}=(aI_V-bJ)/(a^2+b^2)$ である。$V\ne0$ なので零写像は可逆でなく、核は零である。スカラー倍の分配法則と結合法則は上の保存性にほかならない。\proofend
+\itemx{例}{平面の中の一つの体}
+$V=\R^2$ で $J(x,y)=(-y,x)$ とする。列ベクトルを使えば
+\[
+ J=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad
+ M_{a+ib}:=\rho(a+ib)=\begin{pmatrix}a&-b\\b&a\end{pmatrix}.
+\]
+$\R^2$ の点 $(x,y)$ を $x+iy$ と読むと $M_{a+ib}$ は $a+ib$ 倍である。$M_2(\R)$ は非可換環だが、この形の行列だけを集めると可換な部分体になる。$M_z$ をベクトル $1$ に作用させれば、もとの $z$ が復元できる。
+\itemx{定理}{複素構造と可換な写像}
+複素構造を備えた実線形空間 $(V,J_V),(W,J_W)$ をとる。実線形写像 $T:V\to W$ が複素線形となる必要十分条件は
+\[
+                    T J_V=J_W T
+\]
+である。特に標準的な複素平面の実線形自己写像で $J$ と可換なものは、ちょうど $M_z$ 全体である。
+\proofhead 複素線形なら $i$ 倍と可換である。逆に等式を仮定し、任意の $a,b\in\R$ と $v\in V$ を固定すれば $T(av+bJ_Vv)=aTv+bJ_WTv$ を得る。平面の場合、任意の $h\in\C$ に対し $T(h)=T(h\cdot1)=hT(1)$ である。\proofend
+\begin{center}
+\begin{tikzpicture}[scale=.91]
+\node (v) at (0,0) {$v$};\node (j) at (0,-1.85) {$J_Vv$};
+\node (w) at (4.6,0) {$Tv$};\node (k) at (4.6,-1.85) {$J_WTv=TJ_Vv$};
+\draw[->,thick,sea] (v)--node[above] {$T$}(w);
+\draw[->,thick,sea] (j)--node[above] {$T$}(k);
+\draw[->,thick,wine] (v)--node[left] {$J_V$}(j);
+\draw[->,thick,wine] (w)--node[right] {$J_W$}(k);
+\begin{scope}[xshift=10cm,yshift=-.95cm]
+\draw[axis](-1.8,0)--(1.9,0);\draw[axis](0,-1.25)--(0,1.55);
+\draw[maincurve,->](0,0)--(1.35,.62) node[right] {$h$};
+\draw[other,->](0,0)--(-.62,1.35) node[left] {$ih$};
+\draw[->,ink] (.64,.294) arc(24.7:114.7:.705);
+\end{scope}
+\end{tikzpicture}
+\capx{左の二つの経路が一致する。右は標準的な平面での $i$ 倍。}
+\end{center}
+\itemx{命題}{基底の選択}
+$\dim_{\R}V=2$ とし $J^2=-I_V$ を仮定する。任意の $v\in V\setminus\{0\}$ に対し $(v,Jv)$ は実基底である。
+\proofhead $av+bJv=0$ と仮定する。もし $(a,b)\ne(0,0)$ なら命題1.2の逆写像を施して $v=0$ を得るから矛盾する。よって一次独立であり、次元から基底になる。\proofend
+\topic{何を選んだか}
+$J$ を与えるだけで虚数倍は決まる。平面上の二つの点を数として掛けるには、さらに上の $v$ を数 $1$ に対応させる。内積をあらかじめ与えたとき、任意の複素構造がその内積を保つとは限らない。
+\exs
+\itemx{問}{共役の位置}
+$K:\C\to\C$ を $K(h)=\bar h$ とする。$KJ=-JK$ を示し、$K$ が $M_z$ と可換となる $z\in\C$ をすべて求めよ。
+\ans $K(ih)=-i\bar h$ である。また $KM_z=M_{\bar z}K$、$K^2=I_{\C}$ より、可換である条件は $\bar z=z$、すなわち $z\in\R$ である。\proofend
+\itemx{問}{直交性の回復}
+実内積空間 $(V,g)$ の複素構造 $J$ に対し、$g_J(u,v)=g(u,v)+g(Ju,Jv)$ が $J$ を直交変換にする内積であることを示せ。
+\ans 実双線形性と対称性は二項ごとに成り立つ。$v\ne0$ なら $g_J(v,v)\ge g(v,v)>0$ である。任意の $u,v\in V$ に対し $g_J(Ju,Jv)=g(Ju,Jv)+g(-u,-v)=g_J(u,v)$ を得る。\proofend

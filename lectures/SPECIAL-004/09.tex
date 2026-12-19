@@ -1,0 +1,61 @@
+\start{9}{回転と Fourier 係数　半径を変えても残る量}
+\base{第6回、解析学 I 12.1--12.2（指数関数の直交性）、解析学 II 13.2}
+円周を一つだけ見ると $\bar z$ と $1/z$ は区別できなかった。そこで半径を動かす。角度方向の各周波数が、半径方向にどう変化できるのかを求めよう。
+\itemx{定義}{回転による分解}
+中心 $a\in\C$、$0\le r_0<R\le\infty$ に対して $A=A(a;r_0,R)=\{z:r_0<|z-a|<R\}$ とする。$f:A\to\C$ を連続とし、$r_0<r<R$ の各半径で $f_r(t)=f(a+re^{it})$ とおく。整数 $n$ について
+\[
+ b_n(r)=\widehat{f_r}(n)=\int_0^{2\pi} f_r(t)e^{-int}\dd m(t)
+\]
+と定める。$dm(t)=dt/(2\pi)$ である。角度 $\theta\in\R$ の回転を $(R_\theta f)(a+h)=f(a+e^{i\theta}h)$ と定め、
+$(P_n f)(z)=\int_0^{2\pi}(R_\theta f)(z)e^{-in\theta}\dd m(\theta)$ と書く。ここでの $P_n$ は関数に作用する射影である。
+\itemx{命題}{周波数への射影}
+任意の $r_0<r<R,\ t\in\R$ について
+\[
+ (P_nf)(a+re^{it})=b_n(r)e^{int}.
+\]
+従って $R_\theta P_nf=e^{in\theta}P_nf$ であり、任意の整数 $k,n$ について $P_kP_nf$ は $k=n$ なら $P_nf$、$k\ne n$ なら零である。
+\proofhead 積分変数を $s=t+\theta$ に変え、周期性で積分区間を $[0,2\pi]$ に戻すと $e^{int}$ が外に出る。二度目の射影では $\int_0^{2\pi} e^{i(n-k)\theta}dm(\theta)$ が掛かる。この一周期平均は $k=n$ なら $1$、それ以外は $0$ である。\proofend
+\topic{回転群の表現}
+$R_\theta R_\phi=R_{\theta+\phi}$ かつ $R_{\theta+2\pi}=R_\theta$ である。従って回転群 $\R/(2\pi\Z)$ が連続関数の空間に線形に作用する。$P_n$ は回転するたびに $e^{in\theta}$ 倍される部分だけを取り出す。ここまでは正則性が一切要らない。
+\itemx{定理}{半径不変量}
+$f\in\Hol(A(a;r_0,R))$ とし、任意の整数 $n$ を固定する。複素数
+\[
+ c_n=r^{-n}b_n(r)
+    =\frac{1}{2\pi i}\int_{C(a,r)}
+                    \frac{f(z)}{(z-a)^{n+1}}\dd z
+\]
+は $r_0<r<R$ によらない。従って $P_n f(z)=c_n(z-a)^n$ である。
+\proofhead $z=a+re^{it}$ と置けば
+\[
+ \frac{f(z)}{(z-a)^{n+1}}\dd z
+ =\frac{f_r(t)}{r^{n+1}e^{i(n+1)t}}\,ire^{it}\dd t
+ =i r^{-n}f_r(t)e^{-int}\dd t .
+\]
+任意の二半径 $r,s$ をこの円環内にとる。時刻 $u\in[0,1]$ で半径を $(1-u)r+us$ とする変形は円環内にある。$z\mapsto f(z)(z-a)^{-n-1}$ は命題2.6によりそこで正則だから、系5.6と定理6.3により両円周で積分は等しい。最後は命題9.2を使う。\proofend
+\begin{center}
+\begin{tikzpicture}[scale=.89]
+\fill[mist,even odd rule] (0,0)circle(1.8)(0,0)circle(.53);
+\draw[ink,dashed] (0,0)circle(1.8)(0,0)circle(.53);
+\draw[maincurve] (0,0)circle(1.46);
+\draw[other] (0,0)circle(.85);
+\draw[maincurve,->](1.46,0)arc(0:55:1.46);
+\draw[other,->](.85,0)arc(0:55:.85);
+\fill (0,0)circle(1.5pt)node[below]{$a$};
+\draw[->,ink] (130:.85)--(130:1.46);
+\node[anchor=west,align=left] at (2.6,0){$b_n(s)=(s/r)^n b_n(r)\quad (r<s)$\\[6pt]
+$n>0$\quad 外側で大きくなる成分\\
+$n=0$\quad 一定の成分\\
+$n<0$\quad 内側で大きくなる成分};
+\end{tikzpicture}
+\capx{二つの円の変形から得られる、非零の Fourier 係数の絶対値の変化。}
+\end{center}
+\itemx{例題}{同じ境界値を見分ける}
+中心を零とする。$f(z)=\bar z$ と $g(z)=1/z$ に対して $n=-1$ の係数と、その半径不変量の候補を求めよ。
+\solutionhead $f_r(t)=re^{-it},\ g_r(t)=r^{-1}e^{-it}$ なので係数は $r,r^{-1}$ である。$r$ を掛けると $r^2,1$ となる。$r=1$ では等しいが $f$ はどの開円環でも定理9.3の条件を満たさない。\proofend
+\exs
+\itemx{問}{一つの周波数}
+$f\in\Hol(A(a;r_0,R))$ が任意の実数 $\theta$ で $R_\theta f=e^{ik\theta}f$ を満たす。固定整数 $k$ に対し $f$ の形を決めよ。
+\ans 定義より $P_k f=f$ である。従って $f(z)=c_k(z-a)^k$。\proofend
+\itemx{問}{中心での有界性}
+$0<|z-a|<R$ で正則な $f$ が中心の近くで有界なら $c_{-m}=0$ $(m\in\N)$ を示せ。
+\ans ある $M>0$ で小さい全半径について $|b_{-m}(r)|\le M$。ゆえに $|c_{-m}|\le Mr^m$ であり $r\downarrow0$ で零になる。\proofend

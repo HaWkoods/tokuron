@@ -1,0 +1,68 @@
+\start{14}{正則関数の空間　収束、コンパクト性、再生核}
+\base{第5、10、11回、解析学 I 4.10、解析学 II 8.4、13.2、関数解析学 I 6.1、7.1}
+面積の意味で近い二つの連続関数は、一点では大きく異なり得る。正則関数では内側の一点の誤差を、その周りの面積積分で抑えられる。この一つの評価からどこまで進めるかを調べる。
+\itemx{定理}{Morera の定理}
+開集合 $U\subset\C$ 上連続な $f$ に対し、任意の閉三角形 $T\subset U$ で $\int_{\partial T} f(z)\dd z=0$ ならば $f$ は正則である。
+\proofhead 任意の開円板 $V\subset U$ において、定理5.5の証明は三角形積分の消失と連続性だけで $F'=f$ を与える。$F$ は正則なので定理10.3により導関数も正則である。円板を各点にとればよい。\proofend
+\itemx{系}{広義一様収束}
+開集合 $U$ 上の正則関数列 $(f_j)_{j\ge1}$ が各コンパクト集合上一様に $f$ に収束することを広義一様収束という。このとき $f\in\Hol(U)$ で、任意の非負整数 $k$ について $f_j^{(k)}$ も $f^{(k)}$ に広義一様収束する。
+\proofhead 各点を囲む小閉円板での一様収束から $f$ は連続。任意の閉三角形の境界上で一様収束するので命題4.2で積分は極限に移り、定理5.4と14.1で正則である。任意の空でない $K\Subset U$ に対し閉 $r$ 近傍 $K_r$ が $U$ に含まれコンパクトになる $r>0$ を選ぶ（位相空間論 13.13）。系11.2を各 $a\in K$ で使えば
+\[
+ \sup_K|f_j^{(k)}-f^{(k)}|\le k!r^{-k}\sup_{K_r}|f_j-f|\longrightarrow0 .
+\]
+\proofend
+\itemx{定理}{パラメータ積分の正則性}
+$(X,\mathcal A,\mu)$ を $\sigma$ 有限測度空間、$U\subset\C$ を開集合とする。$H:X\times U\to\C$ は積可測で、$\mu$ についてほとんどすべての $x$ に対し $H(x,\cdot)$ は $U$ 上正則とする。各 $K\Subset U$ に対し非負の $g_K\in L^1(\mu)$ があり、ほとんどすべての $x$ で全 $z\in K$ に対し $|H(x,z)|\le g_K(x)$ なら
+\[
+                  F(z)=\int_X H(x,z)\dd\mu(x)
+\]
+は $U$ で正則である。
+\proofhead 正則でない例外の可測零集合上では $H=0$ と取り直してよい。任意の $a\in U$ の小閉円板を $K$ に選べば優収束定理から $F$ は $a$ で連続。任意の閉三角形 $T\subset U$ の境界を区分的 $C^1$ 級の道 $\gamma$ でたどる。積分の絶対値を取った二重積分は
+$\|g_T\|_1 L(\gamma)<\infty$ で抑えられる。従って
+\[
+ \int_\gamma F(z)\dd z
+   =\int_X\left(\int_\gamma H(x,z)\dd z\right)\dd\mu(x)=0
+\]
+が Fubini と定理6.4から従う。定理14.1を適用する。導関数を支配する別の関数は探さずに済んだ。\proofend
+\itemx{例題}{Laplace 変換}
+$g\in L^1([0,\infty),dt)$ に対し $F(z)=\int_0^\infty e^{-zt}g(t)\dd t$ の正則性を示せ。
+\solutionhead $\operatorname{Re}z>0$ では $|e^{-zt}g(t)|\le|g(t)|$ である。可測代表を一つ選べば積可測で、各 $t$ で $z$ について正則だから定理14.3が使える。境界 $\operatorname{Re}z=0$ でも積分は定まるが、この議論だけで境界を越えての正則延長は主張できない。\proofend
+\itemx{定理}{円板平均と内部評価}
+開集合 $U$ 上で $f\in\Hol(U)$、$\overline{D(a,r)}\subset U$ とする。このとき
+\[
+ f(a)=\frac1{\pi r^2}\int_{D(a,r)} f\dd A,\qquad
+ |f(a)|\le\frac{\|f\|_{L^1(D(a,r))}}{\pi r^2}
+ \le\frac{\|f\|_{L^2(D(a,r))}}{\sqrt\pi r}.
+\]
+\proofhead 各 $0<s<r$ の円周平均が $f(a)$ であることを使い、$2\pi s\,ds$ を掛け $0$ から $r$ まで積分する。極座標変換と Fubini が使えるのは閉円板上で有界だからである。次に積分の三角不等式と Cauchy--Schwarz を用いる。\proofend
+\itemx{系}{面積による収束}
+開集合 $U$ 上の正則関数列 $(f_j)$ がすべての $K\Subset U$ 上で $L^1(K,dA)$ の意味で Cauchy 列なら、広義一様にある正則関数に収束する。逆も成り立つ。
+\proofhead 空でない $K$ に対し系14.2の $K_r$ をとる。定理14.5を差に適用して
+$\sup_K|f_j-f_l|\le(\pi r^2)^{-1}\int_{K_r}|f_j-f_l|dA$ を得る。従って各点の極限が存在し、各 $K$ 上一様に収束する。系14.2で極限は正則。逆に積分は $K$ の有限な面積と一様ノルムの積で抑えられる。\proofend
+\itemx{定理}{Montel の定理}
+開集合 $U$ 上の正則関数列 $(f_j)$ が各 $K\Subset U$ で一様有界なら、ある部分列は広義一様に正則関数へ収束する。
+\proofhead 空でない $K\Subset U$ に対し $K_{2r}\Subset U$ を満たす $r>0$ を選ぶ。そこでの共通上界を $M$ とすると、系11.2で $K_r$ 上 $|f_j'|\le M/r$。$x,y\in K$ で $|x-y|<r$ なら線分は $K_r$ に入るので端点公式で
+$|f_j(x)-f_j(y)|\le (M/r)|x-y|$。従って同程度連続である。
+\par $K_n=\{z:|z|\le n,\ \operatorname{dist}(z,\C\setminus U)\ge1/n\}$ $(n\in\N)$ とする。空集合への距離は無限大と約束する。各 $K_n$ はコンパクトで、その内部は増大して $U$ を覆う。順に Arzelà--Ascoli の定理で一様収束する部分列を抽出し、前の列から次の列を選ぶ。第 $n$ 列の第 $n$ 項をとると、各固定 $K_m$ 上でその尾部は第 $m$ 列の部分列となる。任意のコンパクト集合は一つの $K_m$ に入るから系14.2で結論を得る。\proofend
+\itemx{定理}{単位円板の Bergman 空間}
+$A^2(\D)=\{f\in\Hol(\D):\int_{\D}|f|^2dA<\infty\}$ に $\langle g,f\rangle=\int_{\D}\bar g f\dd A$ を入れる。これは Hilbert 空間であり、各 $w\in\D$ で
+\[
+ K_w(z)=\frac{1}{\pi(1-\bar w z)^2},\qquad
+ f(w)=\langle K_w,f\rangle .
+\]
+後者を再生性という。
+\proofhead 連続関数は面積に関してほとんど至る所一致すれば一致するので $L^2$ に単射で入る。$L^2$ の Cauchy 列は系14.6から広義一様にも収束し、$L^2$ の完備性で得た極限と小閉円板上でほとんど至る所一致する。半径 $1-1/n$ $(n\ge2)$ の可算個の円板で尽くせば、極限は正則な代表をもち閉部分空間である。
+\par $f(z)=\sum_{n\ge0}a_n z^n$ と書く。$0<r<1$ に対して一様収束と直交性より
+\[
+ \int_{|z|<r}\bar z^n f(z)\dd A
+     =2\pi a_n\int_0^r s^{2n+1}\dd s
+     =\frac{\pi a_n r^{2n+2}}{n+1}.
+\]
+$|f|\in L^1(\D)$ だから $r\uparrow1$ とできる。固定した $w$ に対し $\pi K_w(z)=\sum_{n\ge0}(n+1)\bar w^nz^n$ は $|z|\le1$ で絶対一様収束し有界である。共役をとり積分に代入すると $\sum a_nw^n=f(w)$ を得る。\proofend
+\exs
+\itemx{問}{評価の正確なノルム}
+$A^2(\D)$ 上の $f\mapsto f(w)$ の作用素ノルムを求めよ。
+\ans Cauchy--Schwarz の等号を $f=K_w$ で達成する。再生性で $\|K_w\|_2^2=K_w(w)$ より、求める値は $1/(\sqrt\pi(1-|w|^2))$。\proofend
+\itemx{問}{境界に向かう列}
+$f_j(z)=z^j$ $(j\in\N)$ は $\D$ 上で広義一様収束するか。$\D$ 全体での一様収束はどうか。
+\ans $K\Subset\D$ ではある $r<1$ で $|z|\le r$ だから零に一様収束する。$\sup_{\D}|f_j|=1$ なので全体では一様収束しない。なお $\|f_j\|_2^2=\pi/(j+1)$。\proofend

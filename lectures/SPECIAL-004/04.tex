@@ -1,0 +1,47 @@
+\start{4}{線積分を測度として読む}
+\base{微分積分学 II 7.2、多様体論 II 8.1、解析学 II 10.7、15.15--15.19}
+同じ道を往復すると、長さは二倍になるが積分は相殺する。どの測度が長さを記憶し、どの測度が向きを記憶するかを区別しよう。
+\itemx{定義}{道と連続な1形式}
+$E$ を実有限次元ノルム空間、$U\subset E$ を開集合とする。道は連続写像 $\gamma:[s,t]\to U$、$s<t$ である。有限分割上の各閉小区間に制限すると $C^1$ 級であるとき区分的 $C^1$ 級という。端点の微分は片側とする。
+$\mathcal L_{\R}(E,\C)$ を作用素ノルムを備えた実線形写像の空間とする。連続な1形式とは連続写像 $\omega:U\to\mathcal L_{\R}(E,\C)$ である。区分的 $C^1$ 級の道について
+\[
+ \int_\gamma\omega=\int_s^t\omega_{\gamma(u)}(\gamma'(u))\dd u,\qquad
+ L(\gamma)=\int_s^t\|\gamma'(u)\|\dd u
+\]
+と定める。分割点では $\gamma'$ を零と定めてよい。実部・虚部は区分的に連続で、Lebesgue 積分と Riemann 積分は一致する。$E=\C$ で $\omega_z(h)=f(z)h$ のとき $\omega=f\,dz$ と書く。ここで $dz$ はベクトル $h$ を $h$ に送る1形式である。
+\itemx{命題}{向き、連結と評価}
+定義4.1のもとで積分は向きを保つ $C^1$ 級の狭義単調な全単射による再パラメータ化で変わらず、逆向きの道では符号が変わる。終点と始点の一致する二つの道の連結では和となり、
+\[
+ \left|\int_\gamma\omega\right|\le
+ \max_{u\in[s,t]}\|\omega_{\gamma(u)}\|\,L(\gamma).
+\]
+\proofhead 新しい変数を $v$、時刻の変換を $u=\phi(v)$ とする。連鎖律により新しい被積分関数は $\omega_{\gamma(\phi(v))}(\gamma'(\phi(v)))\phi'(v)$ である。分割点の逆像で区切り一変数の置換積分を使う。減少の場合には積分区間の両端が逆になる。連結では継ぎ目で分け各部に一次変換を使う。評価は作用素ノルムの定義と積分の三角不等式から従う。\proofend
+\itemx{定理}{端点公式}
+$F:U\to\C$ が実微分可能で、$DF=\omega$ となるとき、$F$ を $\omega$ の原始関数という。このとき定義4.1の道について
+$\int_\gamma\omega=F(\gamma(t))-F(\gamma(s))$ である。
+\proofhead $\omega$ の連続性から $F$ は $C^1$ 級である。各小区間で $(F\circ\gamma)'(u)=\omega_{\gamma(u)}(\gamma'(u))$。実部と虚部に微積分の基本定理を適用して和をとれば、中間の端点の寄与は相殺する。\proofend
+\itemx{定義}{道が定める二つの測度}
+ここから $E=\C$ とする。任意の Borel 集合 $B\subset U$ と区分的 $C^1$ 級の道 $\gamma$ に対し
+\[
+ \lambda_\gamma(B)=\int_s^t{\bf1}_B(\gamma(u))|\gamma'(u)|\dd u,\qquad
+ \nu_\gamma(B)=\int_s^t{\bf1}_B(\gamma(u))\gamma'(u)\dd u
+\]
+とおく。前者は有限正測度、後者は有限複素測度である。実際、それぞれ密度 $|\gamma'|,\gamma'$ をもつ測度の $\gamma$ による像であり、可算加法性は指示関数の部分和に優収束定理を使えば分かる。
+\itemx{命題}{線積分の表現}
+複素測度 $\nu_\gamma$ の全変動を $|\nu_\gamma|$ と書く。このとき $|\nu_\gamma|\le\lambda_\gamma$ であり、任意の連続関数 $f:U\to\C$ について
+\[
+ \int_\gamma f(z)\dd z=\int_U f\dd\nu_\gamma,\qquad
+ \left|\int_\gamma f(z)\dd z\right|\le\int_U |f|\dd\lambda_\gamma .
+\]
+\proofhead 任意の $B$ の有限 Borel 分割 $(B_j)$ に対して $\sum_j|\nu_\gamma(B_j)|\le\sum_j\lambda_\gamma(B_j)=\lambda_\gamma(B)$。上限を取って前半を得る。積分の等式は指示関数と単関数で成立する。両測度はコンパクトな道の像に集中し、そこで $f$ は有界なので単関数の一様近似で移せる。評価は全変動の不等式による。\proofend
+\itemx{例}{同じ一周の三つの値}
+任意の $r>0$ で $z=re^{it}$ とおく。$dz=ire^{it}dt$ を掛けると、$\bar z,1/z,1/z^2$ に対して順に $ir^2,i,ir^{-1}e^{-it}$ が $dt$ の係数となる。冒頭の表の最終行が零なのは最後の指数関数の一周期平均が零だからである。
+\topic{面積零の落とし穴}
+$\T$ の面積は零なのに、$g(z)=\bar z{\bf1}_{\T}(z)$ の円周上のパラメータ積分は $2\pi i$ である。面積測度の $L^1$ 同値類だけでは線積分は定まらない。第14回では正則な代表をもつと事情が変わる。
+\exs
+\itemx{問}{往復の全変動}
+$0$ から $1$ まで線分を進み同じ線分を戻る道 $\gamma$ について、二つの測度の全質量と $|\nu_\gamma|( \C )$ を求めよ。
+\ans 任意の Borel 集合内で往路と復路が逆符号で打ち消し合うので $\nu_\gamma=0$、その全変動も零である。距離の総和は $\lambda_\gamma(\C)=2$。\proofend
+\itemx{問}{重み付きの収束}
+連続関数列 $f_n:U\to\C$ と連続関数 $f$ が $\int_U|f_n-f|\dd\lambda_\gamma\to0$ を満たすとき、線積分も収束することを示せ。
+\ans 命題4.5を $f_n-f$ に適用すれば差の絶対値が仮定の積分で抑えられる。一様収束は必要ない。\proofend

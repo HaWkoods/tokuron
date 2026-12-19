@@ -1,0 +1,22 @@
+\clearpage\phantomsection\section*{証明の道筋と文献}\addcontentsline{toc}{section}{証明の道筋と文献}
+\noindent\textbf{\color{ink}どの定理を、どこで使ったか}\par\medskip
+\noindent\begin{tabular}{@{}p{.26\linewidth}p{.68\linewidth}@{}}
+\goto{2}{実微分の分解} & $T(h)=\alpha h+\beta\bar h$。$\beta=0$ が複素線形性を表す。\\[5pt]
+\goto{5}{微分の対称性} & 近似した1形式が二次式の微分になる。三角形の細分で誤差を消す。導関数の連続性は仮定しない。\\[5pt]
+\goto{6}{道の変形} & 局所原始関数があれば道を連続に変形できる。Green の定理、Stokes の定理、発散定理を用いない。\\[5pt]
+\goto{9}{円周上の係数} & $r^{-n}\widehat f_r(n)$ の半径不変性に使うのは積分定理。積分公式は第11回で得る。\\[5pt]
+\goto{10}{関数の復元} & 絶対一様収束と Fourier 係数の一意性を別々に確認し、局所冪級数表示と滑らかさを得る。\\[5pt]
+\goto{12}{円環上の商} & 局所的な方程式を大域的に解く障害が一つの周期で表される。第13回では同じ数が分布微分に現れる。\\[5pt]
+\goto{14}{二つの内積} & 第11回では円周測度と $1/(1-\bar w z)$、第14回では面積測度と $1/(\pi(1-\bar w z)^2)$ が対応する。
+\end{tabular}
+\topic{参考文献と参照箇所}
+講義番号の参照先は「特論」の各科目である。以下では数学的な構成と証明に関わる文献を挙げる。図は本文のために作成した。
+\begin{enumerate}
+\item J. B. Conway, \textit{Functions of One Complex Variable I}, 2nd ed., Springer, 1978, IV \S\S4--6, 8, V \S\S1--2. 巻き数、道の変形、Goursat の分割、主要部と留数。第5回では分割を実空間の1形式に適用した。
+\item E. M. Stein and R. Shakarchi, \textit{Fourier Analysis: An Introduction}, Princeton University Press, 2003, Ch.~2, \S2, \S5.4. 係数の一意性と Poisson 核。
+\item R. Bott and L. W. Tu, \textit{Differential Forms in Algebraic Topology}, Springer, 1982, Ch.~I, \S1. 閉形式を完全形式で割る構成。
+\item A. Dawn, \href{https://people.se.cmich.edu/chakr2d/pubs/anirbanthesis.pdf}{\textit{Laurent Series as Fourier Series}}, Ph.D. thesis, Central Michigan University, 2021, Ch.~IV, (IV.0.14)--(IV.0.23). 回転の Fourier 成分と積分半径の変更。
+\item D. Chakrabarti and A. Dawn, \href{https://people.se.cmich.edu/chakr2d/pubs/powerseries.pdf}{\textit{Power Series as Fourier Series}}, \S1. 円周群の作用による見方。本文では一変数の連続関数で必要な射影を直接計算した。
+\item G. Schumacher and S. Trapani, \href{https://doi.org/10.1016/j.jmaa.2005.02.035}{Variation of cone metrics on Riemann surfaces}, \textit{J. Math. Anal. Appl.} \textbf{311} (2005), 218--230, Lemma~5.3. 第13回では各負係数の下界で示した。
+\item C. McMullen, \href{https://people.math.harvard.edu/~ctm/papers/home/text/class/harvard/213a/course/course.pdf}{\textit{Advanced Complex Analysis}}, Harvard Math 213a, Ch.~1, p.~12. $1/z$ の分布微分。第13回では半径方向に直接積分した。
+\end{enumerate}

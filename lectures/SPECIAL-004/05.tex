@@ -1,0 +1,78 @@
+\start{5}{三角形を縮めて原始関数を作る}
+\base{第4回、位相空間論 11.2（有限交叉性）、解析学 I 1（ノルム）}
+閉曲線の積分を消すには、定数項だけでなく一次の変動を取り除きたい。一次の変動が二次式の微分になれば、端点公式で取り除ける。どんな対称性があればよいか。
+\itemx{定義}{1形式の微分の対称性}
+$E$ を実有限次元ノルム空間、$U\subset E$ を開集合とする。写像 $\omega:U\to\mathcal L_{\R}(E,\C)$ が各点で実微分可能とする。任意の $a\in U$ に対して実双線形写像
+\[
+ B_a(u,v)=(D\omega(a)[u])(v)\qquad (u,v\in E)
+\]
+を考える。すべての $a,u,v$ に対し $B_a(u,v)=B_a(v,u)$ となるとき、微分が対称であるという。ここでは $a\mapsto B_a$ の連続性は仮定しない。滑らかな1形式であれば、外微分の値 $d\omega_a(u,v)$ は $B_a(u,v)-B_a(v,u)$ である（多様体論 II 9.1）。
+\itemx{補題}{一次近似には原始関数がある}
+定義5.1のもとで $a\in U$ を固定し、$B_a$ が対称とする。$h\in E$ に対して
+\[
+ Q_a(h)=\omega_a(h)+\tfrac12B_a(h,h)
+\]
+とおくと、すべての $h,v\in E$ について $DQ_a(h)[v]=\omega_a(v)+B_a(h,v)$ である。さらに任意の $\varepsilon>0$ に対しある $\delta>0$ が存在し、$\|h\|<\delta$ なら $a+h\in U$ かつ
+\[
+ \|\omega_{a+h}-DQ_a(h)\|\le\varepsilon\|h\|.
+\]
+\proofhead $Q_a(h+v)-Q_a(h)$ を展開すると混合項の和は対称性により $B_a(h,v)$ となる。残る $\tfrac12 B_a(v,v)$ はノルムで $\tfrac12\|B_a\|\|v\|^2$ 以下である。第2式は $\omega$ の点 $a$ での微分の定義にほかならない。\proofend
+\itemx{補題}{境界の四分割}
+$T$ を $U$ に含まれる閉三角形とする。三頂点を巡る順を選び、三つの辺をこの順にたどる道を $\partial T$ と書く。$I(T)=\int_{\partial T}\omega$ とおく。各辺の中点を結んでできる四つの小三角形 $S_1,\ldots,S_4$ を同じ向きにとると
+\[
+ I(T)=\sum_{j=1}^4 I(S_j),\qquad
+ L(\partial S_j)=\tfrac12 L(\partial T),\qquad \diam S_j=\tfrac12\diam T.
+\]
+\proofhead 各内部辺を二度、逆向きに通る。外辺上では分割された積分が元に戻る。各小三角形は $T$ を倍率 $1/2$ または $-1/2$ で拡大縮小して平行移動した像なので、長さと直径は半分になる。\proofend
+\begin{center}
+\begin{tikzpicture}[scale=.89]
+\foreach \k in {0,1,2}{
+\begin{scope}[xshift=\k*4.95cm]
+\draw[ink,thick] (0,0)--(3.9,0)--(1.35,2.65)--cycle;
+\fill[mist](.675,1.325)--(1.95,0)--(2.625,1.325)--cycle;
+\draw[sea,thick](.675,1.325)--(1.95,0)--(2.625,1.325)--cycle;
+\ifnum\k>0
+\fill[apricot](1.3125,.6625)--(2.2875,.6625)--(1.65,1.325)--cycle;
+\draw[wine,thick](1.3125,.6625)--(2.2875,.6625)--(1.65,1.325)--cycle;
+\fi
+\ifnum\k>1
+\draw[ink,thick,fill=ink!18](1.8,.6625)--(1.96875,.99375)--(1.48125,.99375)--cycle;
+\fi
+\node at (1.95,-.36) {$T_{\the\numexpr\k+1\relax}$};
+\end{scope}}
+\end{tikzpicture}
+\capx{各段階で条件を満たす一個を選ぶ。図は中央が続けて選ばれた場合。}
+\end{center}
+\itemx{定理}{微分が対称な1形式の三角形積分}
+開集合 $U\subset E$ 上の各点で微分可能な1形式 $\omega$ の微分が対称なら、任意の閉三角形 $T\subset U$ に対し $\int_{\partial T}\omega=0$ である。
+\proofhead 任意の $T$ を固定する。三頂点が一直線上にある場合は線分の加法性と反転で従う。そうでない場合、補題5.3の四個のうち少なくとも一個で $|I(S_j)|\ge |I(T)|/4$ となる。さもなくば和の絶対値が $|I(T)|$ より小さい。これを反復して $T_0=T\supset T_1\supset\cdots$ を選ぶ。$d=\diam T,\ L=L(\partial T)$ とおけば
+\[
+ |I(T)|\le4^n|I(T_n)|,\qquad \diam T_n=2^{-n}d,\qquad L(\partial T_n)=2^{-n}L.
+\]
+各 $T_n$ は標準閉三角形の連続像なのでコンパクトである。有限交叉性から共通点 $a$ が存在し、直径から一意である。
+\par 任意の $\varepsilon>0$ を固定する。この一点 $a$ で補題5.2の $\delta$ をとり、$2^{-n}d<\delta$ となる整数 $n$ を選ぶ。$x\in T_n$ なら $\|x-a\|\le 2^{-n}d$。写像 $x\mapsto Q_a(x-a)$ の微分は端点公式により閉路上で積分すると零である。従って
+\begin{align*}
+ |I(T_n)|&=\left|\int_{\partial T_n}\{\omega_x-DQ_a(x-a)\}\right|\\
+ &\le 2^{-n}L\,\varepsilon\,2^{-n}d.
+\end{align*}
+よって $|I(T)|\le\varepsilon Ld$。$\varepsilon$ は任意なので主張を得る。四分割による $4^n$ は、長さと一次近似の誤差から出る二つの $2^{-n}$ で相殺される。\proofend
+\itemx{定理}{凸開集合上の原始関数}
+定理5.4の仮定のもと、空でない凸開集合 $V\subset U$ と $b\in V$ を固定する。$x\in V$ に対し $F(x)=\int_{[b,x]}\omega$ と定めれば $DF=\omega$ が $V$ 上で成立する。$[b,x]$ は $b$ から $x$ への線分を表す。
+\proofhead 任意の $x\in V$ と $x+h\in V$ を満たす $h\in E$ をとる。三頂点 $b,x,x+h$ の凸包は $V$ に含まれる。定理5.4より
+\[
+ F(x+h)-F(x)-\omega_x(h)=
+ \int_0^1\{\omega_{x+th}-\omega_x\}(h)\dd t .
+\]
+右辺の絶対値は $\|h\|\sup_{0\le t\le1}\|\omega_{x+th}-\omega_x\|$ 以下である。任意の $\varepsilon>0$ に対し点 $x$ での連続性を使えば、$\|h\|$ が十分小さいとき上限は $\varepsilon$ 以下になる。\proofend
+\itemx{系}{正則関数の局所原始関数}
+開集合 $U\subset\C$ 上で $f\in\Hol(U)$ とする。$U$ 内の任意の開円板 $V$ 上に $F'=f$ を満たす $F\in\Hol(V)$ が存在する。
+\proofhead $\omega_z(v)=f(z)v$ とおく。$c\mapsto M_c$ は実線形等長写像だから、連鎖律より $B_z(u,v)=f'(z)uv$。複素数の積の可換性から対称である。定理5.5で得た $F$ は $DF(z)=M_{f(z)}$ なので定理2.3で結論を得る。\proofend
+\topic{どこが複素数に固有か}
+四分割の議論は実空間の任意の次元で使える。$f$ が正則であるという条件を双線形写像の対称性に翻訳したのは、最後の三行である。$f'$ の連続性を確かめる前に線積分を扱える。
+\exs
+\itemx{問}{対称性から戻る}
+実微分可能な $f:U\to\C$ に対し $\omega=f\,dz$ の微分が一点 $a\in U$ で対称なら、$f$ はそこで複素微分可能であることを示せ。
+\ans 任意の $u$ について $Df(a)[u]\cdot1=Df(a)[1]\cdot u$ である。従って $Df(a)$ は複素数倍である。\proofend
+\itemx{問}{対称性の破れ}
+$\omega_{(x,y)}(u,v)=-yu+xv$ を実平面上で考える。微分の反対称成分を調べ、単位円を正に一周した積分を直接求めよ。
+\ans $B((s,t),(u,v))=-tu+sv$ は交代的で零ではない。$(x,y)=(\cos t,\sin t)$ の速度を代入すると常に $1$ が得られ、積分は $2\pi$。\proofend

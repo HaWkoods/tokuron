@@ -1,0 +1,104 @@
+% !TeX program = pLaTeX
+\documentclass[a4paper,11pt,nomag,dvipdfmx]{jsarticle}
+\input{../../tex/tokuron-preamble.tex}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{123E57}
+\definecolor{sea}{HTML}{006C67}
+\definecolor{wine}{HTML}{A23D28}
+\definecolor{mist}{HTML}{E3F1F0}
+\definecolor{apricot}{HTML}{FBE8D9}
+\hypersetup{pdftitle={複素解析嫌いのための複素解析},pdfauthor={特論},pdfsubject={線形代数・位相・測度論からの一変数複素解析}}
+\tokuronheader{複素解析嫌いのための複素解析\qquad 初稿確認版}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\T}{\mathbb T}
+\newcommand{\D}{\mathbb D}
+\newcommand{\Hol}{\mathcal O}
+\newcommand{\ii}{i}
+\newcommand{\ee}{e}
+\newcommand{\dd}{\,d}
+\newcommand{\bpart}{\partial_{\bar z}}
+\newcommand{\wind}{\operatorname{Ind}}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\base}[1]{\par\noindent{\small\color{sea}\textbf{前提}\quad #1\hfill\hyperlink{tocback}{目次へ}}\par\medskip\noindent\ignorespaces}
+\newcommand{\topic}[1]{\par\medskip\needspace{3\baselineskip}\noindent\textbf{\color{wine}#1}\quad\ignorespaces}
+\newcommand{\itemx}[2]{\par\medskip\needspace{3.3\baselineskip}\noindent\refstepcounter{statement}{\color{ink}\textbf{#1~\thestatement\quad #2}}\quad\ignorespaces}
+\newcommand{\ans}{\par\smallskip\noindent\textbf{\color{sea}解答}\quad\ignorespaces}
+\newcommand{\exs}{\par\medskip\needspace{6\baselineskip}\noindent{\small\color{sea}\textbf{演習と解答}\quad\hrulefill}\par}
+\newcommand{\capx}[1]{\par\smallskip{\small\color{ink}#1}\par}
+\newcommand{\goto}[2]{\hyperref[lec#1]{\textcolor{sea}{第#1回\enspace #2}}}
+\newcommand{\start}[2]{\lecture{#2}\label{lec#1}}
+\tikzset{>=Stealth,axis/.style={->,ink!75,thin},maincurve/.style={sea,very thick},other/.style={wine,very thick}}
+\begin{document}
+\thispagestyle{empty}
+\hypertarget{tocback}{}\noindent\textcolor{sea}{\textbf{特論\qquad 特別講義\quad 004}\hfill 初稿確認版・執筆中}\par
+\noindent{\color{sea}\rule{\linewidth}{1.2pt}}\par\bigskip
+\noindent{\Huge\bfseries\color{ink} 複素解析嫌いのための複素解析}\par\medskip
+\noindent{\large 線形代数、位相、Fourier 解析と測度論から}\par\bigskip
+\noindent 単位円上では $\overline z=1/z$ である。一周の積分も同じになる。二つの関数の違いはどこに現れるだろうか。円の半径を少し変えるところから、正則関数の理論を組み立てる。
+\begingroup
+\makeatletter
+\renewcommand{\contentsname}{全15回の構成}
+\renewcommand*{\l@section}[2]{\addvspace{2pt}\@dottedtocline{1}{0em}{2.4em}{#1}{#2}}
+\makeatother
+\tableofcontents
+\endgroup
+\topic{読み方}
+複素解析の定理は初めから導く。線形代数と実解析を土台に、位相の言葉は第6回から、Fourier 級数は第9回から使う。発展事項は使う範囲をその場で導入する。各回の末尾に演習と解答を付けた。
+\vfill\noindent{\small 2026年12月20日\hfill 形式検証・独立査読は未完了}
+\clearpage
+\phantomsection\section*{一周すれば、穴が分かるか}\addcontentsline{toc}{section}{一周すれば、穴が分かるか}
+\noindent 原点を除いた複素平面で、半径 $r>0$ の円を正の向きに一周する。いまはその意味を
+\[
+ I_r(f)=\int_0^{2\pi} f(r e^{it})\,ir e^{it}\dd t
+\]
+という実変数の積分で決めておく。たとえば $f(z)=\bar z$ を代入すると、$e^{-it}$ と $e^{it}$ が消し合い、残るのは定数 $ir^2$ である。同じ計算を三つの関数について行う。
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+\draw[axis] (-2,0)--(2.2,0) node[right] {$x$};
+\draw[axis] (0,-1.85)--(0,2.05) node[above] {$y$};
+\draw[maincurve] (0,0) circle(1.55);
+\draw[maincurve,->] (1.55,0) arc(0:55:1.55);
+\draw[other,dashed] (0,0) circle(.83);
+\draw[other,->] (.83,0) arc(0:65:.83);
+\filldraw[fill=white,draw=ink] (0,0)circle(2pt);
+\node[sea] at (-1.7,1.36) {$r=1$};
+\node[wine] at (1.35,-.93) {$r=1/2$};
+\node[anchor=west] at (3,0) {\renewcommand{\arraystretch}{1.45}\begin{tabular}{c|ccc}
+$f(z)$& $I_1(f)$ & $I_{1/2}(f)$ & $I_r(f)$\\\hline
+$\bar z$&$2\pi i$&$\pi i/2$&$2\pi i r^2$\\
+$1/z$&$2\pi i$&$2\pi i$&$2\pi i$\\
+$1/z^2$&$0$&$0$&$0$
+\end{tabular}};
+\end{tikzpicture}
+\end{center}
+\topic{一つ目の問い}
+なぜ下の二行だけが半径に依存しないのか。微分の一次近似が方向にどう依存するかを調べ、局所で積分が端点だけで決まることを示す。そこから連続な変形の議論へ進む。\goto{5}{三角形の細分}、\goto{6}{ホモトピー}。
+\topic{二つ目の問い}
+なぜ $1/z$ だけが原点を巡った回数を教えてくれるのか。$1/z^2$ の特異性はそれより強い。円周の積分では、強さと別のものを測っている。\goto{9}{回転}、\goto{12}{留数}。
+\topic{三つ目の問い}
+原点の近くで面積に関して $|f|$ を積分できるか。$1/z$ はこの試験を通るが $1/z^2$ は通らない。では二つの試験をともに通る正則関数はどうか。\goto{13}{穴を埋める条件}で答える。
+\topic{記号と約束}
+$\N=\{1,2,\ldots\}$ とし、$i^2=-1$ とする。$a\in\C,\ r>0$ に対し $D(a,r)=\{z\in\C:|z-a|<r\}$、$\D=D(0,1)$、$\T=\partial\D$ とする。$C(a,r)$ は $t\mapsto a+r e^{it}$、$0\le t\le2\pi$ とする。$dA=dx\,dy$ は完備化した平面 Lebesgue 測度、$dm(t)=dt/(2\pi)$ は一周期上の確率測度である。$K\Subset U$ は $K$ が開集合 $U$ のコンパクト部分集合であることを表す。積分区間を略して $dm$ と書くときは一周期 $[0,2\pi]$ で積分する。既習科目の番号は「特論」のものを使う。
+\input{01.tex}
+\input{02.tex}
+\input{03.tex}
+\input{04.tex}
+\input{05.tex}
+\input{06.tex}
+\input{07.tex}
+\input{08.tex}
+\input{09.tex}
+\input{10.tex}
+\input{11.tex}
+\input{12.tex}
+\input{13.tex}
+\input{14.tex}
+\input{15.tex}
+\input{notes.tex}
+\end{document}
