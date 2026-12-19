@@ -29,6 +29,7 @@
 
 ## 特別講義
 
+- [加熱の数理 I　熱力学と伝熱の基礎（SPECIAL-003・第2稿・改訂確認版・A4・39頁・全15回）](docs/pdf-special/SPECIAL-003-rev2.pdf) — [原稿](lectures/SPECIAL-003/main.tex)・[台帳](registry/knowledge/SPECIAL-003.json)・[検査記録](plans/SPECIAL-003-rev2.md)。2026年12月19日公開。全項目の形式検証・独立査読は未完了。
 - [変数変換公式はどこまで簡単に証明できるか（SPECIAL-002・第2稿・改訂確認版・A4・46頁・全15回）](docs/pdf-special/SPECIAL-002-rev2.pdf) — [原稿](lectures/SPECIAL-002/main.tex)・[台帳](registry/knowledge/SPECIAL-002.json)・[初稿](docs/pdf-special/SPECIAL-002.pdf)・ [初稿原稿](https://github.com/HaWkoods/tokuron/blob/417685000405f16bbac68a9e6702d42f2ef3e6dc/lectures/SPECIAL-002/main.tex)・[初稿台帳](https://github.com/HaWkoods/tokuron/blob/417685000405f16bbac68a9e6702d42f2ef3e6dc/registry/knowledge/SPECIAL-002.json)・[検査記録](plans/SPECIAL-002.md)。2026年12月17日公開。全項目の形式検証・独立査読は未完了。
 
 通常の学期別カリキュラムとは独立した講義レジュメ。通常科目の科目数・講義数・先修関係には算入しない。確認版は正式完成版と区別する。
