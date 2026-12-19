@@ -6,7 +6,7 @@
 \proofhead 任意の開円板 $V\subset U$ において、定理5.5の証明は三角形積分の消失と連続性だけで $F'=f$ を与える。$F$ は正則なので定理10.3により導関数も正則である。円板を各点にとればよい。\proofend
 \itemx{系}{広義一様収束}
 開集合 $U$ 上の正則関数列 $(f_j)_{j\ge1}$ が各コンパクト集合上一様に $f$ に収束することを広義一様収束という。このとき $f\in\Hol(U)$ で、任意の非負整数 $k$ について $f_j^{(k)}$ も $f^{(k)}$ に広義一様収束する。
-\proofhead 各点を囲む小閉円板での一様収束から $f$ は連続。任意の閉三角形の境界上で一様収束するので命題4.2で積分は極限に移り、定理5.4と14.1で正則である。任意の空でない $K\Subset U$ に対し閉 $r$ 近傍 $K_r$ が $U$ に含まれコンパクトになる $r>0$ を選ぶ（位相空間論 13.13）。系11.2を各 $a\in K$ で使えば
+\proofhead 各点を囲む小閉円板での一様収束から $f$ は連続。任意の閉三角形の境界上で一様収束するので命題4.2で積分は極限に移り、定理5.4と定理14.1で正則である。任意の空でない $K\Subset U$ に対し閉 $r$ 近傍 $K_r$ が $U$ に含まれコンパクトになる $r>0$ を選ぶ（位相空間論 13.13）。系11.2を各 $a\in K$ で使えば
 \[
  \sup_K|f_j^{(k)}-f^{(k)}|\le k!r^{-k}\sup_{K_r}|f_j-f|\longrightarrow0 .
 \]
@@ -25,7 +25,7 @@ $\|g_T\|_1 L(\gamma)<\infty$ で抑えられる。従って
 \]
 が Fubini と定理6.4から従う。定理14.1を適用する。導関数を支配する別の関数は探さずに済んだ。\proofend
 \itemx{例題}{Laplace 変換}
-$g\in L^1([0,\infty),dt)$ に対し $F(z)=\int_0^\infty e^{-zt}g(t)\dd t$ の正則性を示せ。
+$g\in L^1([0,\infty),dt)$ に対し $F(z)=\int_0^\infty e^{-zt}g(t)\dd t$ が右半平面で正則であることを示せ。
 \solutionhead $\operatorname{Re}z>0$ では $|e^{-zt}g(t)|\le|g(t)|$ である。可測代表を一つ選べば積可測で、各 $t$ で $z$ について正則だから定理14.3が使える。境界 $\operatorname{Re}z=0$ でも積分は定まるが、この議論だけで境界を越えての正則延長は主張できない。\proofend
 \itemx{定理}{円板平均と内部評価}
 開集合 $U$ 上で $f\in\Hol(U)$、$\overline{D(a,r)}\subset U$ とする。このとき
@@ -44,6 +44,7 @@ $\sup_K|f_j-f_l|\le(\pi r^2)^{-1}\int_{K_r}|f_j-f_l|dA$ を得る。従って各
 \proofhead 空でない $K\Subset U$ に対し $K_{2r}\Subset U$ を満たす $r>0$ を選ぶ。そこでの共通上界を $M$ とすると、系11.2で $K_r$ 上 $|f_j'|\le M/r$。$x,y\in K$ で $|x-y|<r$ なら線分は $K_r$ に入るので端点公式で
 $|f_j(x)-f_j(y)|\le (M/r)|x-y|$。従って同程度連続である。
 \par $K_n=\{z:|z|\le n,\ \operatorname{dist}(z,\C\setminus U)\ge1/n\}$ $(n\in\N)$ とする。空集合への距離は無限大と約束する。各 $K_n$ はコンパクトで、その内部は増大して $U$ を覆う。順に Arzelà--Ascoli の定理で一様収束する部分列を抽出し、前の列から次の列を選ぶ。第 $n$ 列の第 $n$ 項をとると、各固定 $K_m$ 上でその尾部は第 $m$ 列の部分列となる。任意のコンパクト集合は一つの $K_m$ に入るから系14.2で結論を得る。\proofend
+\par\needspace{19\baselineskip}
 \itemx{定理}{単位円板の Bergman 空間}
 $A^2(\D)=\{f\in\Hol(\D):\int_{\D}|f|^2dA<\infty\}$ に $\langle g,f\rangle=\int_{\D}\bar g f\dd A$ を入れる。これは Hilbert 空間であり、各 $w\in\D$ で
 \[
@@ -61,8 +62,12 @@ $A^2(\D)=\{f\in\Hol(\D):\int_{\D}|f|^2dA<\infty\}$ に $\langle g,f\rangle=\int_
 $|f|\in L^1(\D)$ だから $r\uparrow1$ とできる。固定した $w$ に対し $\pi K_w(z)=\sum_{n\ge0}(n+1)\bar w^nz^n$ は $|z|\le1$ で絶対一様収束し有界である。共役をとり積分に代入すると $\sum a_nw^n=f(w)$ を得る。\proofend
 \exs
 \itemx{問}{評価の正確なノルム}
-$A^2(\D)$ 上の $f\mapsto f(w)$ の作用素ノルムを求めよ。
-\ans Cauchy--Schwarz の等号を $f=K_w$ で達成する。再生性で $\|K_w\|_2^2=K_w(w)$ より、求める値は $1/(\sqrt\pi(1-|w|^2))$。\proofend
+$w\in\D$ を固定し、$A^2(\D)$ 上の $f\mapsto f(w)$ の作用素ノルムを求めよ。さらに $f(w)=1$ を満たす関数の中で $L^2$ ノルムを最小にするものを求めよ。
+\ans Cauchy--Schwarz の等号を $f=K_w$ で達成する。再生性で $\|K_w\|_2^2=K_w(w)$ より、求める作用素ノルムは $1/(\sqrt\pi(1-|w|^2))$。次に $h=K_w/K_w(w)$ とおくと $h(w)=1$。$f(w)=1$ を満たす任意の $f\in A^2(\D)$ について $\langle K_w,f-h\rangle=0$ だから
+\[
+ \|f\|_2^2=\|h\|_2^2+\|f-h\|_2^2\ge\pi(1-|w|^2)^2 .
+\]
+等号は $f=h$ のときに限る。従って求める関数は $h(z)=(1-|w|^2)^2/(1-\bar w z)^2$ である。\proofend
 \itemx{問}{境界に向かう列}
 $f_j(z)=z^j$ $(j\in\N)$ は $\D$ 上で広義一様収束するか。$\D$ 全体での一様収束はどうか。
 \ans $K\Subset\D$ ではある $r<1$ で $|z|\le r$ だから零に一様収束する。$\sup_{\D}|f_j|=1$ なので全体では一様収束しない。なお $\|f_j\|_2^2=\pi/(j+1)$。\proofend

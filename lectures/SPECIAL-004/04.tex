@@ -38,6 +38,14 @@ $\int_\gamma\omega=F(\gamma(t))-F(\gamma(s))$ である。
 任意の $r>0$ で $z=re^{it}$ とおく。$dz=ire^{it}dt$ を掛けると、$\bar z,1/z,1/z^2$ に対して順に $ir^2,i,ir^{-1}e^{-it}$ が $dt$ の係数となる。冒頭の表の最終行が零なのは最後の指数関数の一周期平均が零だからである。
 \topic{面積零の落とし穴}
 $\T$ の面積は零なのに、$g(z)=\bar z{\bf1}_{\T}(z)$ の円周上のパラメータ積分は $2\pi i$ である。面積測度の $L^1$ 同値類だけでは線積分は定まらない。第14回では正則な代表をもつと事情が変わる。
+\itemx{例題}{円周上での二つの測度の密度}
+$\gamma(t)=e^{it}$ $(0\le t\le2\pi)$ とする。$\nu_\gamma$ を $\lambda_\gamma$ に関する密度で表し、$\bar z$ を二つの測度で積分せよ。
+\solutionhead $|\gamma'(t)|=1$、$\gamma'(t)=i\gamma(t)$ より、任意の Borel 集合 $B\subset\C$ について
+\[
+ \nu_\gamma(B)=\int_0^{2\pi}{\bf1}_B(e^{it})\,ie^{it}\dd t
+              =\int_B iz\dd\lambda_\gamma(z).
+\]
+従って $z\mapsto iz$ が密度の一つであり、これは円周上の各点に正の向きの単位接ベクトルを対応させる。$\bar z$ の弧長積分は $\int_0^{2\pi}e^{-it}\,dt=0$。向きのある積分は $\int_{\T}i|z|^2\,d\lambda_\gamma=2\pi i$ である。逆向きにたどると密度が $-iz$ に変わる。\proofend
 \exs
 \itemx{問}{往復の全変動}
 $0$ から $1$ まで線分を進み同じ線分を戻る道 $\gamma$ について、二つの測度の全質量と $|\nu_\gamma|( \C )$ を求めよ。

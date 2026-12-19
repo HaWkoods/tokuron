@@ -17,12 +17,12 @@ $U$ を実有限次元ノルム空間 $E$ の開集合、$\omega$ を $U$ 上の
 \begin{center}
 \begin{tikzpicture}[scale=.86]
 \fill[mist] (1,1) rectangle (2,2);
-\draw[ink!60] (0,0)grid(4,3);
-\draw[maincurve,->](0,0)--(4,0) node[midway,below] {$\gamma_0$};
-\draw[maincurve,->](4,3)--(0,3) node[midway,above] {$\gamma_1$ の逆道};
+\draw[ink!60] (0,0)grid(3,3);\node[ink] at (1.42,1.5) {$Q$};
+\draw[maincurve,->](0,0)--(3,0) node[midway,below] {$\gamma_0$};
+\draw[maincurve,->](3,3)--(0,3) node[midway,above] {$\gamma_1$ の逆道};
 \draw[other,->](1.94,1.15)--(1.94,1.85);
 \draw[other,->](2.06,1.85)--(2.06,1.15);
-\draw[->,ink,thick](4.6,1.5)--(6.5,1.5)node[midway,above]{$H$};
+\draw[->,ink,thick](3.75,1.5)--(6.5,1.5)node[midway,above]{$H$};
 \draw[ink,dashed](9,1.5)circle(1.72);
 \draw[maincurve,fill=mist](7.9,1.1)..controls(8,1.8)and(8.3,1.7)..(8.6,2.55)
 ..controls(9,2.35)and(9.4,2.45)..(10.1,2)
@@ -31,7 +31,7 @@ $U$ を実有限次元ノルム空間 $E$ の開集合、$\omega$ を $U$ 上の
 \node at (9,1.5) {$H(Q)$};
 \node[anchor=west] at (10.8,1.5){$V_Q$};
 \end{tikzpicture}
-\capx{左はパラメータ正方形。右は一つの小正方形 $Q$ の像が球に入る様子。像の単射性や滑らかさは要らない。}
+\capx{左はパラメータ正方形。右は一つの小正方形 $Q$ の像が球に入る様子。写像の単射性や滑らかさは要らない。}
 \end{center}
 全小正方形について加える。内部の辺は向きが逆の二項として消える。外周の左右の辺は、端点固定なら定数道、閉道の変形なら互いに逆の道である。残る和は $J_\omega(\gamma_0)-J_\omega(\gamma_1)=0$ である。\proofend
 \itemx{定理}{Cauchy の積分定理}
@@ -43,6 +43,10 @@ $U$ を実有限次元ノルム空間 $E$ の開集合、$\omega$ を $U$ 上の
 \proofhead 系5.6によって $f\,dz$ は局所原始関数をもつ。定理6.3で定数道に変形し、命題6.2を用いる。\proofend
 \itemx{例}{円の中心を動かす}
 $a,b\in\C$、$r,s>0$、$|b-a|+s<r$ とする。$C(a,r)$ を $C(b,s)$ に変形するとき、時刻 $u$ に中心 $(1-u)a+ub$、半径 $(1-u)r+us$ の円を使える。各円は $\overline{D(a,r)}$ に入り、中心から $b$ までの距離 $(1-u)|b-a|$ は半径より小さい。従って $b$ を避けた変形である。
+\itemx{例題}{変形が通ってよい範囲}
+例6.5の条件で、積分 $\int_{C(a,r)}dz/(z-b)$ を求めよ。さらに $C(a,r)$ の半径を中心 $a$ のまま零まで縮めると、どこで議論が破れるか。
+\solutionhead $\C\setminus\{b\}$ 上で $1/(z-b)$ は正則なので、系5.6と定理6.3によって積分は $C(b,s)$ 上の積分に等しい。$z=b+se^{it}$ を代入すれば $2\pi i$ となる。
+\par 一方、半径を $(1-u)r$ とする変形では $u=1-|b-a|/r$ のときに $b$ を通る。$a=b$ の場合には最後の時刻が問題になる。変形の前後で分母が零にならないことだけを確かめても、定理6.3は適用できない。変形を表す正方形全体が定義域に写ることが必要である。\proofend
 \exs
 \itemx{問}{星形領域の場合}
 $U$ が点 $b$ に関して星形、すなわち任意の $z\in U$ について $[b,z]\subset U$ なら、定理6.4がすべての区分的 $C^1$ 閉道に適用できることを示せ。

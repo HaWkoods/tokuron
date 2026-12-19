@@ -7,7 +7,7 @@ $a\in\C,\ R>0$ とし、$f$ は $D(a,R)$ で正則かつ $\overline{D(a,R)}$ で
  f(w)=\int_0^{2\pi}\frac{f(a+Re^{it})}{1-\xi e^{-it}}\dd m(t)
      =\frac1{2\pi i}\int_{C(a,R)}\frac{f(z)}{z-w}\dd z.
 \]
-\proofhead $c_n$ を中心 $a$ の Taylor 係数とする。$0<r<R$ で $b_n(r)=c_nr^n$ $(n\ge0)$。$r\uparrow R$ とすると閉円板上の一様連続性により $f_r$ は $f_R$ に一様収束する。従って $b_n(R)=c_nR^n$ である。ここで $r=R$ の円上で Taylor 級数が収束するとは仮定していない。
+\proofhead $0<r\le R$ で $f_r(t)=f(a+re^{it})$、$M(r)=\max_t|f_r(t)|$ とし、$b_n(r)$ を $f_r$ の第 $n$ Fourier 係数とする。$c_n$ は中心 $a$ の Taylor 係数とする。$0<r<R$ で $b_n(r)=c_nr^n$ $(n\ge0)$。$r\uparrow R$ とすると閉円板上の一様連続性により $f_r$ は $f_R$ に一様収束する。従って $b_n(R)=c_nR^n$ である。ここで $r=R$ の円上で Taylor 級数が収束するとは仮定していない。
 \par 任意に固定した $w$ に対して $|\xi|<1$ なので
 \begin{align*}
  f(w)&=\sum_{n\ge0} b_n(R)\xi^n\\
