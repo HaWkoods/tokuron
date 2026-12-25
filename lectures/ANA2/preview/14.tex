@@ -1,5 +1,41 @@
 \lecture{有限符号付き測度とHahn--Jordan分解}
-\st{定義}{符号付き測度} 可測空間 $(X,\A)$ において，$\eta:\A\to\R$ が $\eta(\varnothing)=0$ であり互いに素な可測集合列に対して可算加法的であるとき有限符号付き測度という．本講義では $\pm\infty$ を値に取る符号付き測度を扱わない．可算加法性の級数は任意の順序で同じ和を持つため絶対収束する．有限正測度の差は有限符号付き測度である．
+\st{定義}{有限符号付き測度} 可測空間 $(X,\A)$ を固定する．写像 $\eta:\A\to\R$ が次の二条件を満たすとき，$\eta$ を\textbf{有限符号付き測度}という．
+\par\noindent (i) $\eta(\varnothing)=0$．
+\par\noindent (ii) 任意の可測集合列 $(A_n)_{n\ge1}$（各 $A_n\in\A$）について，異なる任意の正整数 $m,n$ に対し $A_m\cap A_n=\varnothing$ ならば，
+\[
+ \eta\left(\bigcup_{n=1}^{\infty}A_n\right)
+ =\lim_{N\to\infty}\sum_{n=1}^{N}\eta(A_n)
+ =\sum_{n=1}^{\infty}\eta(A_n)
+ \qquad\text{（可算加法性）}
+\]
+が成り立つ．
+\par (ii) は部分和が実数に収束することも含む．定義2.3では測度の終域を $[0,\infty]$ としたが，ここでは負の値を許し，$\pm\infty$ は許さない．
+
+\smallskip\noindent\textbf{絶対収束．}
+(ii) の条件を満たす列 $(A_n)_{n\ge1}$ を任意に固定する．各 $n\ge1$ に対し
+\[
+ (B_n,C_n)=
+ \begin{cases}
+ (A_n,\varnothing)&\eta(A_n)\ge0,\\
+ (\varnothing,A_n)&\eta(A_n)<0
+ \end{cases}
+\]
+とおく．(i) より $|\eta(A_n)|=\eta(B_n)-\eta(C_n)$ である．列 $(B_n)$，$(C_n)$ はそれぞれ互いに素な可測集合列なので，両列に (ii) を適用し，部分和の差の極限をとると
+\[
+ \sum_{n=1}^{\infty}|\eta(A_n)|
+ =\eta\left(\bigcup_{n=1}^{\infty}B_n\right)
+  -\eta\left(\bigcup_{n=1}^{\infty}C_n\right)<\infty .
+\]
+従って (ii) の級数は絶対収束する．また，項を並べ替えても和集合は同じなので，(ii) より級数の和も変わらない．
+
+\smallskip\noindent\textbf{有限正測度の差．}
+同じ可測空間 $(X,\A)$ 上の有限正測度 $\mu,\nu$ に対し，$\eta(A)=\mu(A)-\nu(A)$（$A\in\A$）とおく．(i) は $\mu(\varnothing)=\nu(\varnothing)=0$ から従う．(ii) の条件を満たす任意の列 $(A_n)_{n\ge1}$ に対し $A=\bigcup_{n\ge1}A_n$ とおくと，$\mu(A),\nu(A)$ はともに有限だから，両測度の可算加法性と級数の線形性（解析学 I，命題2.7）により
+\[
+ \lim_{N\to\infty}\sum_{n=1}^N\eta(A_n)
+ =\lim_{N\to\infty}\left(\sum_{n=1}^N\mu(A_n)-\sum_{n=1}^N\nu(A_n)\right)
+ =\mu(A)-\nu(A)=\eta(A).
+\]
+従って $\mu-\nu$ は有限符号付き測度である．
 \st{補題}{有界性} 可測空間 $(X,\A)$ 上の 有限符号付き測度 $\eta$ に対して $\sup_{A\in\A}|\eta(A)|<\infty$．
 \proofhead 仮にある可測集合 $E$ に含まれる可測集合の $|\eta|$ の値（ここでは実数の絶対値）が非有界とする．$B\subset E$ を $|\eta(B)|>1+|\eta(E)|$ となるように選ぶと $|\eta(E\setminus B)|\ge |\eta(B)|-|\eta(E)|>1$．もし $B,E\setminus B$ の双方の部分集合上で有界なら，任意の $A\subset E$ を二つに分けることにより $E$ 上でも有界になり矛盾する．従って一方は非有界である．その方を次の $E$ とし，他方を $C$ として除く．$E=X$ から繰り返すと互いに素な $C_n$ で $|\eta(C_n)|>1$ を得る．これは可算加法性による級数の収束に反する．\proofend
 \st{命題}{連続性} 可測空間 $(X,\A)$ 上の有限符号付き測度 $\eta$ は可測集合の増大列および減少列について連続である．
