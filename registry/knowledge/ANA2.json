@@ -57,7 +57,7 @@
     },
     {
       "path": "lectures/ANA2/preview/14.tex",
-      "blob_sha": "ff9251188832d36e387969e9e6369142cecad8b1"
+      "blob_sha": "b3890704c3fd5d663d7aa12fdd82e5632cd3397e"
     },
     {
       "path": "lectures/ANA2/preview/15.tex",
@@ -81,10 +81,10 @@
     },
     {
       "path": "lectures/ANA2/preview/main.tex",
-      "blob_sha": "5638595b673317ff14a9ede1112f4c08d1132436"
+      "blob_sha": "805c66f6ba1664df93e16fbeb929ddb23ca7eba1"
     }
   ],
-  "source_blob_sha": "5638595b673317ff14a9ede1112f4c08d1132436",
+  "source_blob_sha": "805c66f6ba1664df93e16fbeb929ddb23ca7eba1",
   "lectures": [
     {
       "lecture": 1,
@@ -226,8 +226,10 @@
       "title": "有限符号付き測度とHahn–Jordan分解",
       "path": "lectures/ANA2/preview/14.tex",
       "record_count": 15,
-      "prior_knowledge_candidates": [],
-      "prior_reference_status": "候補。全使用箇所の個別照合未完了。"
+      "prior_knowledge_candidates": [
+        "ANA1-P-2.7"
+      ],
+      "prior_reference_status": "定義14.1の級数の線形性を解析学Ⅰ命題2.7と照合。第14回全体の意味上の依存監査は未完了。"
     },
     {
       "lecture": 15,
@@ -5508,19 +5510,26 @@
       "number": "14.1",
       "kind": "定義",
       "environment": "st",
-      "title": "符号付き測度",
+      "title": "有限符号付き測度",
       "status": "draft_pending_independent_semantic_review",
-      "statement_tex": "可測空間 $(X,\\A)$ において，$\\eta:\\A\\to\\R$ が $\\eta(\\varnothing)=0$ であり互いに素な可測集合列に対して可算加法的であるとき有限符号付き測度という．本講義では $\\pm\\infty$ を値に取る符号付き測度を扱わない．可算加法性の級数は任意の順序で同じ和を持つため絶対収束する．有限正測度の差は有限符号付き測度である．",
-      "proof_or_solution_tex": null,
+      "statement_tex": "可測空間 $(X,\\A)$ を固定する．写像 $\\eta:\\A\\to\\R$ が次の二条件を満たすとき，$\\eta$ を\\textbf{有限符号付き測度}という．\n\\par\\noindent (i) $\\eta(\\varnothing)=0$．\n\\par\\noindent (ii) 任意の可測集合列 $(A_n)_{n\\ge1}$（各 $A_n\\in\\A$）について，異なる任意の正整数 $m,n$ に対し $A_m\\cap A_n=\\varnothing$ ならば，\n\\[\n \\eta\\left(\\bigcup_{n=1}^{\\infty}A_n\\right)\n =\\lim_{N\\to\\infty}\\sum_{n=1}^{N}\\eta(A_n)\n =\\sum_{n=1}^{\\infty}\\eta(A_n)\n \\qquad\\text{（可算加法性）}\n\\]\nが成り立つ．\n\\par (ii) は部分和が実数に収束することも含む．定義2.3では測度の終域を $[0,\\infty]$ としたが，ここでは負の値を許し，$\\pm\\infty$ は許さない．",
+      "proof_or_solution_tex": "\\smallskip\\noindent\\textbf{絶対収束．}\n(ii) の条件を満たす列 $(A_n)_{n\\ge1}$ を任意に固定する．各 $n\\ge1$ に対し\n\\[\n (B_n,C_n)=\n \\begin{cases}\n (A_n,\\varnothing)&\\eta(A_n)\\ge0,\\\\\n (\\varnothing,A_n)&\\eta(A_n)<0\n \\end{cases}\n\\]\nとおく．(i) より $|\\eta(A_n)|=\\eta(B_n)-\\eta(C_n)$ である．列 $(B_n)$，$(C_n)$ はそれぞれ互いに素な可測集合列なので，両列に (ii) を適用し，部分和の差の極限をとると\n\\[\n \\sum_{n=1}^{\\infty}|\\eta(A_n)|\n =\\eta\\left(\\bigcup_{n=1}^{\\infty}B_n\\right)\n  -\\eta\\left(\\bigcup_{n=1}^{\\infty}C_n\\right)<\\infty .\n\\]\n従って (ii) の級数は絶対収束する．また，項を並べ替えても和集合は同じなので，(ii) より級数の和も変わらない．\n\n\\smallskip\\noindent\\textbf{有限正測度の差．}\n同じ可測空間 $(X,\\A)$ 上の有限正測度 $\\mu,\\nu$ に対し，$\\eta(A)=\\mu(A)-\\nu(A)$（$A\\in\\A$）とおく．(i) は $\\mu(\\varnothing)=\\nu(\\varnothing)=0$ から従う．(ii) の条件を満たす任意の列 $(A_n)_{n\\ge1}$ に対し $A=\\bigcup_{n\\ge1}A_n$ とおくと，$\\mu(A),\\nu(A)$ はともに有限だから，両測度の可算加法性と級数の線形性（解析学 I，命題2.7）により\n\\[\n \\lim_{N\\to\\infty}\\sum_{n=1}^N\\eta(A_n)\n =\\lim_{N\\to\\infty}\\left(\\sum_{n=1}^N\\mu(A_n)-\\sum_{n=1}^N\\nu(A_n)\\right)\n =\\mu(A)-\\nu(A)=\\eta(A).\n\\]\n従って $\\mu-\\nu$ は有限符号付き測度である．",
       "source": {
         "path": "lectures/ANA2/preview/14.tex",
-        "blob_sha": "ff9251188832d36e387969e9e6369142cecad8b1",
+        "blob_sha": "b3890704c3fd5d663d7aa12fdd82e5632cd3397e",
         "first_line": 2,
-        "last_line": 2
+        "last_line": 38
       },
-      "prior_knowledge_ids": [],
-      "explicit_refs": [],
-      "formal_status": "not_individually_reconciled"
+      "prior_knowledge_ids": [
+        "ANA1-P-2.7"
+      ],
+      "explicit_refs": [
+        {
+          "number": "2.3",
+          "target": "ANA2-D-2.3"
+        }
+      ],
+      "formal_status": "partial_sums_absolute_convergence_and_difference_checked_not_full_formal_equivalence"
     },
     {
       "id": "ANA2-L-14.2",
@@ -5536,9 +5545,9 @@
       "proof_or_solution_tex": "仮にある可測集合 $E$ に含まれる可測集合の $|\\eta|$ の値（ここでは実数の絶対値）が非有界とする．$B\\subset E$ を $|\\eta(B)|>1+|\\eta(E)|$ となるように選ぶと $|\\eta(E\\setminus B)|\\ge |\\eta(B)|-|\\eta(E)|>1$．もし $B,E\\setminus B$ の双方の部分集合上で有界なら，任意の $A\\subset E$ を二つに分けることにより $E$ 上でも有界になり矛盾する．従って一方は非有界である．その方を次の $E$ とし，他方を $C$ として除く．$E=X$ から繰り返すと互いに素な $C_n$ で $|\\eta(C_n)|>1$ を得る．これは可算加法性による級数の収束に反する．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/14.tex",
-        "blob_sha": "ff9251188832d36e387969e9e6369142cecad8b1",
-        "first_line": 3,
-        "last_line": 4
+        "blob_sha": "b3890704c3fd5d663d7aa12fdd82e5632cd3397e",
+        "first_line": 39,
+        "last_line": 40
       },
       "prior_knowledge_ids": [],
       "explicit_refs": [],
@@ -5558,9 +5567,9 @@
       "proof_or_solution_tex": "増大列は差集合による互いに素な分割に還元し，可算加法性を使う．減少列は補集合を取る．$\\eta(X)$ は有限実数なので差を取る操作は常に可能である．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/14.tex",
-        "blob_sha": "ff9251188832d36e387969e9e6369142cecad8b1",
-        "first_line": 5,
-        "last_line": 6
+        "blob_sha": "b3890704c3fd5d663d7aa12fdd82e5632cd3397e",
+        "first_line": 41,
+        "last_line": 42
       },
       "prior_knowledge_ids": [],
       "explicit_refs": [],
@@ -5580,9 +5589,9 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/14.tex",
-        "blob_sha": "ff9251188832d36e387969e9e6369142cecad8b1",
-        "first_line": 7,
-        "last_line": 7
+        "blob_sha": "b3890704c3fd5d663d7aa12fdd82e5632cd3397e",
+        "first_line": 43,
+        "last_line": 43
       },
       "prior_knowledge_ids": [],
       "explicit_refs": [],
@@ -5602,9 +5611,9 @@
       "proof_or_solution_tex": "$M=\\sup_{A\\in\\A}\\eta(A)<\\infty$ とおく．$\\eta(A_n)>M-2^{-n}$ となる $A_n$ を選ぶ．有限和の測度を見積もるため\n\\[\n \\eta(A\\cup B)=\\eta(A)+\\eta(B)-\\eta(A\\cap B)\\ge\\eta(A)+\\eta(B)-M\n\\]\nを用いる．これを帰納的に使えば $\\eta(\\bigcup_{n=m}^k A_n)> M-\\sum_{n=m}^k2^{-n}$ となる（非狭義でも十分）．符号付き測度の下からの連続性により $U_m=\\bigcup_{n\\ge m}A_n$ に対し $M\\ge\\eta(U_m)\\ge M-2^{1-m}$．$U_m$ は減少するので上からの連続性により $P=\\bigcap_m U_m$ は $\\eta(P)=M$ を満たす．$A\\subset P$ で $\\eta(A)<0$ なら $\\eta(P\\setminus A)>M$，$B\\subset X\\setminus P$ で $\\eta(B)>0$ なら $\\eta(P\\cup B)>M$ となりいずれも矛盾する．従って $P$ は正集合，$N=X\\setminus P$ は負集合である．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/14.tex",
-        "blob_sha": "ff9251188832d36e387969e9e6369142cecad8b1",
-        "first_line": 8,
-        "last_line": 13
+        "blob_sha": "b3890704c3fd5d663d7aa12fdd82e5632cd3397e",
+        "first_line": 44,
+        "last_line": 49
       },
       "prior_knowledge_ids": [],
       "explicit_refs": [],
@@ -5633,9 +5642,9 @@
       "proof_or_solution_tex": "Hahn分解を取って $\\eta^+(A)=\\eta(A\\cap P)$，$\\eta^-(A)=-\\eta(A\\cap N)$ とおく．正負集合の定義により非負であり，可算加法性も継承する．互いに特異であり差は $\\eta$ に等しい．一意性のため $B\\subset A$ について $\\eta(B)\\le\\eta(B\\cap P)\\le\\eta(A\\cap P)$ を観察する．$B=A\\cap P$ で等号が成立するから\n\\[\n \\eta^+(A)=\\sup_{B\\subset A,\\ B\\in\\A}\\eta(B),\\qquad\n \\eta^-(A)=-\\inf_{B\\subset A,\\ B\\in\\A}\\eta(B).\n\\]\n任意の互いに特異な有限正測度の差表示はその集中する集合によって Hahn分解を与えるので上の式で決定される．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/14.tex",
-        "blob_sha": "ff9251188832d36e387969e9e6369142cecad8b1",
-        "first_line": 14,
-        "last_line": 20
+        "blob_sha": "b3890704c3fd5d663d7aa12fdd82e5632cd3397e",
+        "first_line": 50,
+        "last_line": 56
       },
       "prior_knowledge_ids": [],
       "explicit_refs": [],
@@ -5655,9 +5664,9 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/14.tex",
-        "blob_sha": "ff9251188832d36e387969e9e6369142cecad8b1",
-        "first_line": 21,
-        "last_line": 21
+        "blob_sha": "b3890704c3fd5d663d7aa12fdd82e5632cd3397e",
+        "first_line": 57,
+        "last_line": 57
       },
       "prior_knowledge_ids": [],
       "explicit_refs": [],
@@ -5677,9 +5686,9 @@
       "proof_or_solution_tex": "各分割について $|\\eta(A_j)|\\le\\eta^+(A_j)+\\eta^-(A_j)$ なので右辺は左辺以下．$A\\cap P,A\\cap N$ という分割で等号になる．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/14.tex",
-        "blob_sha": "ff9251188832d36e387969e9e6369142cecad8b1",
-        "first_line": 22,
-        "last_line": 26
+        "blob_sha": "b3890704c3fd5d663d7aa12fdd82e5632cd3397e",
+        "first_line": 58,
+        "last_line": 62
       },
       "prior_knowledge_ids": [],
       "explicit_refs": [],
@@ -5699,9 +5708,9 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/14.tex",
-        "blob_sha": "ff9251188832d36e387969e9e6369142cecad8b1",
-        "first_line": 27,
-        "last_line": 27
+        "blob_sha": "b3890704c3fd5d663d7aa12fdd82e5632cd3397e",
+        "first_line": 63,
+        "last_line": 63
       },
       "prior_knowledge_ids": [],
       "explicit_refs": [],
@@ -5721,9 +5730,9 @@
       "proof_or_solution_tex": "$B\\subset A$ なら $\\eta(B)\\le\\rho(B)\\le\\rho(A)$ であり Jordan分解の上限式を使う．負部分も同様．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/14.tex",
-        "blob_sha": "ff9251188832d36e387969e9e6369142cecad8b1",
-        "first_line": 28,
-        "last_line": 28
+        "blob_sha": "b3890704c3fd5d663d7aa12fdd82e5632cd3397e",
+        "first_line": 64,
+        "last_line": 64
       },
       "prior_knowledge_ids": [],
       "explicit_refs": [],
@@ -5743,9 +5752,9 @@
       "proof_or_solution_tex": "Jordan 分解の有限性と正測度性から最初の二つの主張が従う．$\\eta^+,\\eta^-\\le|\\eta|$ より両積分は絶対可積分であり，第8回の積分の絶対値評価と測度の和に関する積分の公式から最後の不等号を得る．\\proofend",
       "source": {
         "path": "lectures/ANA2/preview/14.tex",
-        "blob_sha": "ff9251188832d36e387969e9e6369142cecad8b1",
-        "first_line": 29,
-        "last_line": 34
+        "blob_sha": "b3890704c3fd5d663d7aa12fdd82e5632cd3397e",
+        "first_line": 65,
+        "last_line": 70
       },
       "prior_knowledge_ids": [],
       "explicit_refs": [],
@@ -5765,9 +5774,9 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/14.tex",
-        "blob_sha": "ff9251188832d36e387969e9e6369142cecad8b1",
-        "first_line": 35,
-        "last_line": 35
+        "blob_sha": "b3890704c3fd5d663d7aa12fdd82e5632cd3397e",
+        "first_line": 71,
+        "last_line": 71
       },
       "prior_knowledge_ids": [],
       "explicit_refs": [],
@@ -5787,9 +5796,9 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/14.tex",
-        "blob_sha": "ff9251188832d36e387969e9e6369142cecad8b1",
-        "first_line": 36,
-        "last_line": 36
+        "blob_sha": "b3890704c3fd5d663d7aa12fdd82e5632cd3397e",
+        "first_line": 72,
+        "last_line": 72
       },
       "prior_knowledge_ids": [],
       "explicit_refs": [],
@@ -5809,9 +5818,9 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/14.tex",
-        "blob_sha": "ff9251188832d36e387969e9e6369142cecad8b1",
-        "first_line": 37,
-        "last_line": 37
+        "blob_sha": "b3890704c3fd5d663d7aa12fdd82e5632cd3397e",
+        "first_line": 73,
+        "last_line": 73
       },
       "prior_knowledge_ids": [],
       "explicit_refs": [],
@@ -5831,9 +5840,9 @@
       "proof_or_solution_tex": null,
       "source": {
         "path": "lectures/ANA2/preview/14.tex",
-        "blob_sha": "ff9251188832d36e387969e9e6369142cecad8b1",
-        "first_line": 38,
-        "last_line": 38
+        "blob_sha": "b3890704c3fd5d663d7aa12fdd82e5632cd3397e",
+        "first_line": 74,
+        "last_line": 74
       },
       "prior_knowledge_ids": [],
       "explicit_refs": [],
@@ -6647,7 +6656,7 @@
     "pdf": "既公開版は旧原稿に対応。改訂版のビルド・検査・公開は未実施。",
     "method": "既存論証の量化明示。新規数学的資料照合は未実施。"
   },
-  "production_status": "affine_preview_published_pending_full_audits",
+  "production_status": "signed_measure_preview_unpublished_pending_full_audits",
   "clarity_revision_2026_12_15": {
     "base_commit": "059a9e4c238771622e74200d4089b3fe1633d767",
     "base_ledger_blob_sha": "14202c2e903e7a55ef672dd11b80f5cacda8f9dd",
@@ -6733,23 +6742,27 @@
       "production_status": "notation_revision_preview_published_pending_full_audits"
     }
   },
-  "source_commit": "c486a275ebaac0d09df20e7cab526e95f901a9b7",
+  "source_commit": "7ad1e8449403cfb49a74fe7f29f951bcd983c734",
   "pdf_pages": 43,
-  "pdf_blob_sha": "dcd6dd21d551f657e93ea613ee23ed5f1ff27d8d",
-  "pdf_path": "docs/pdf-clarity/ANA2-affine.pdf",
+  "pdf_blob_sha": "b9f3244bd8387b40b5901c109d489f0972ff5d6f",
+  "pdf_path": null,
   "pdf_preview": {
-    "path": "docs/pdf-clarity/ANA2-affine.pdf",
+    "path": "build/ANA2.pdf",
     "pages": 43,
-    "blob_sha": "dcd6dd21d551f657e93ea613ee23ed5f1ff27d8d",
-    "source_commit": "c486a275ebaac0d09df20e7cab526e95f901a9b7",
-    "status": "preview"
+    "blob_sha": "b9f3244bd8387b40b5901c109d489f0972ff5d6f",
+    "sha256": "519aa142143e564491925bd141c5d4ad594cd41e717eb11a301d774ae6d74882",
+    "source_commit": "7ad1e8449403cfb49a74fe7f29f951bcd983c734",
+    "status": "candidate_unpublished",
+    "artifact_id": 17866149639,
+    "run_id": 51832785812,
+    "artifact_member": "ANA2.pdf"
   },
   "pdf_review": {
     "format": "A4",
     "embedded_fonts": true,
     "rendered_pages": 43,
-    "run_id": 49902120219,
-    "formal_verification": "pending",
+    "run_id": 51832785812,
+    "formal_verification": "partial",
     "independent_review": "pending"
   },
   "affine_revision_2026_12_17": {
@@ -6788,5 +6801,50 @@
     "lean_log": "verification/drafts/ANA2-affine-20261217.lean.log.txt",
     "review": "verification/drafts/ANA2-affine-20261217.md",
     "status": "partial_formal_check_by_alternative_proof_pending_independent_review"
+  },
+  "signed_measure_revision_2026_12_26": {
+    "base_commit": "7a5de65f366babb1d1751d3ef2b366ba4f59fead",
+    "base_ledger_blob_sha": "a7d1f1ab45b3f367e1edc68b0de05641b29dea8e",
+    "previous_pdf_preview": {
+      "path": "docs/pdf-clarity/ANA2-affine.pdf",
+      "pages": 43,
+      "blob_sha": "dcd6dd21d551f657e93ea613ee23ed5f1ff27d8d",
+      "source_commit": "c486a275ebaac0d09df20e7cab526e95f901a9b7",
+      "status": "preview"
+    },
+    "previous_pdf_review": {
+      "format": "A4",
+      "embedded_fonts": true,
+      "rendered_pages": 43,
+      "run_id": 49902120219,
+      "formal_verification": "pending",
+      "independent_review": "pending"
+    },
+    "previous_pdf_sha256": "4236f2ac138e1268401de6da098274a753556abbf13ade7a3a29392fc734b419",
+    "review_page": 37,
+    "previous_lecture_blob_sha": "ff9251188832d36e387969e9e6369142cecad8b1",
+    "lecture_blob_sha": "b3890704c3fd5d663d7aa12fdd82e5632cd3397e",
+    "edited_ids": [
+      "ANA2-D-14.1"
+    ],
+    "numbering_preserved": true,
+    "previous_title": "符号付き測度",
+    "pages": [
+      37,
+      38
+    ],
+    "change": "可算加法性を実数の部分和の極限で表し、符号別の列による絶対収束の証明と有限正測度の差の計算を分離。実数値という仮定は維持。",
+    "lean_commit": "53a4137f5249b74b5c258692b20ed3f71a182ce5",
+    "lean_path": "verification/drafts/ANA2-development.lean",
+    "lean_run_id": 51832590943,
+    "lean_declarations": [
+      "Tokuron.ANA2.signed_empty",
+      "Tokuron.ANA2.signed_partial_sums",
+      "Tokuron.ANA2.signed_absolute_from_partial_sums",
+      "Tokuron.ANA2.finite_measure_difference"
+    ],
+    "lean_log": "verification/drafts/ANA2-signed-20261226.lean.log.txt",
+    "review": "verification/drafts/ANA2-signed-20261226.md",
+    "status": "candidate_not_published_partial_formal_check_pending_independent_review"
   }
 }

@@ -12,7 +12,7 @@
 
 | 科目・PDF | ID | 頁 | TeX | 知識台帳 | 旧確認版 |
 | --- | --- | ---: | --- | --- | --- |
-| [解析学Ⅱ](docs/pdf-clarity/ANA2-affine.pdf) | ANA2 | 43 | [原稿](https://github.com/HaWkoods/tokuron/tree/c486a275ebaac0d09df20e7cab526e95f901a9b7/lectures/ANA2/preview) | [台帳](registry/knowledge/ANA2.json) | [12月15日版](docs/pdf-clarity/ANA2.pdf) |
+| [解析学Ⅱ](docs/pdf-clarity/ANA2-affine.pdf) | ANA2 | 43 | [原稿](https://github.com/HaWkoods/tokuron/tree/c486a275ebaac0d09df20e7cab526e95f901a9b7/lectures/ANA2/preview) | [台帳](https://github.com/HaWkoods/tokuron/blob/7a5de65f366babb1d1751d3ef2b366ba4f59fead/registry/knowledge/ANA2.json) | [12月15日版](docs/pdf-clarity/ANA2.pdf) |
 
 ## 2026年12月17日　Fourier解析学　第1稿・確認版（執筆中）
 
