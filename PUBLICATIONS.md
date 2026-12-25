@@ -2,6 +2,12 @@
 
 公開・確認版の版情報と原稿・検証記録の対応。制作規約は[AGENTS.md](AGENTS.md)。
 
+## 2026年12月26日　解析学Ⅱ　定義14.1・改訂確認版（執筆中）
+
+[解析学Ⅱ](https://hawkoods.github.io/tokuron/#ANA2)の[定義14.1「有限符号付き測度」](https://hawkoods.github.io/tokuron/pdf-clarity/ANA2-signed.pdf#page=37)で、空集合の値と可算加法性を式で示した。37頁に絶対収束の証明、38頁に有限正測度の差の計算を補った。A4縦43頁、全15回、全263項目の番号を維持。追加4項目を Lean で確認した。科目全体の形式検証と独立査読は未完了。
+
+[公開PDF](docs/pdf-clarity/ANA2-signed.pdf) ・ [原稿](https://github.com/HaWkoods/tokuron/tree/7ad1e8449403cfb49a74fe7f29f951bcd983c734/lectures/ANA2/preview) ・ [知識台帳](registry/knowledge/ANA2.json) ・ [改訂・検査記録](verification/drafts/ANA2-signed-20261226.md) ・ [12月17日版](docs/pdf-clarity/ANA2-affine.pdf)
+
 ## 2026年12月18日　Fourier解析学　第2稿・増補確認版（執筆中）
 
 [講義サイト](https://hawkoods.github.io/tokuron/#FOU)・[公開PDF](docs/pdf-clarity/FOU-rev2.pdf)・[原稿](https://github.com/HaWkoods/tokuron/tree/4fe677351133d8c039c28d1021f02fc792f3d086/lectures/FOU)・[台帳](registry/knowledge/FOU.json)・[点検記録](verification/drafts/FOU-rev2-review.md)。A4縦41頁、全15回、139項目。例題30題と問40題に解答付き。全項目の形式検証・独立査読は未完了。第1稿は従来のURLに保存。
