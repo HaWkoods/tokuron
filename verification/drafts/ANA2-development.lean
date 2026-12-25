@@ -218,3 +218,59 @@ theorem affine_image_nullMeasurable
 #print axioms affine_image_nullMeasurable
 
 end Tokuron.ANA2
+
+/- ANA2-D-14.1.  The text uses ordinary real partial sums. We first
+   restrict a signed measure to measurable sets, then prove absolute
+   convergence from the two textbook conditions alone. -/
+namespace Tokuron.ANA2
+
+variable {α : Type*} [MeasurableSpace α]
+
+theorem signed_empty (η : SignedMeasure α) : η ∅ = 0 :=
+  VectorMeasure.empty η
+
+theorem signed_partial_sums (η : SignedMeasure α) (A : ℕ → Set α)
+    (hm : ∀ i, MeasurableSet (A i)) (hd : Pairwise fun i j => Disjoint (A i) (A j)) :
+    Tendsto (fun n => ∑ i ∈ Finset.range n, η (A i)) atTop (𝓝 (η (⋃ i, A i))) :=
+  (VectorMeasure.m_iUnion η (f := A) hm hd).tendsto_sum_nat
+
+theorem signed_absolute_from_partial_sums (η : Set α → ℝ) (h0 : η ∅ = 0)
+    (hadd : ∀ B : ℕ → Set α, (∀ i, MeasurableSet (B i)) →
+      (Pairwise fun i j => Disjoint (B i) (B j)) →
+      Tendsto (fun n => ∑ i ∈ Finset.range n, η (B i)) atTop (𝓝 (η (⋃ i, B i))))
+    (A : ℕ → Set α) (hm : ∀ i, MeasurableSet (A i))
+    (hd : Pairwise fun i j => Disjoint (A i) (A j)) :
+    ∃ L : ℝ, Tendsto (fun n => ∑ i ∈ Finset.range n, |η (A i)|) atTop (𝓝 L) := by
+  let B (i : ℕ) := if 0 ≤ η (A i) then A i else ∅
+  let C (i : ℕ) := if 0 ≤ η (A i) then ∅ else A i
+  have restrict_sum (D : ℕ → Set α) (h : ∀ i, D i = A i ∨ D i = ∅) :
+      Tendsto (fun n => ∑ i ∈ Finset.range n, η (D i)) atTop (𝓝 (η (⋃ i, D i))) := by
+    refine hadd D (fun i => ?_) ?_
+    · rcases h i with hi | hi
+      · rw [hi]; exact hm i
+      · rw [hi]; exact MeasurableSet.empty
+    · have sub (i : ℕ) : D i ⊆ A i := by
+        rcases h i with hi | hi
+        · exact hi.subset
+        · rw [hi]; exact empty_subset _
+      exact fun ⦃i j⦄ hij => (hd hij).mono (sub i) (sub j)
+  have hB := restrict_sum B (fun i => by unfold B; split <;> simp)
+  have hC := restrict_sum C (fun i => by unfold C; split <;> simp)
+  have eq (i : ℕ) : |η (A i)| = η (B i) - η (C i) := by
+    by_cases hi : 0 ≤ η (A i)
+    · simp [B, C, hi, h0, abs_of_nonneg hi]
+    · simp [B, C, hi, h0, abs_of_neg (lt_of_not_ge hi)]
+  refine ⟨η (⋃ i, B i) - η (⋃ i, C i), ?_⟩
+  simp only [eq, Finset.sum_sub_distrib]
+  exact hB.sub hC
+
+theorem finite_measure_difference (μ ν : Measure α) [IsFiniteMeasure μ] [IsFiniteMeasure ν] :
+    ∃ η : SignedMeasure α, ∀ A : Set α, MeasurableSet A → η A = μ.real A - ν.real A :=
+  ⟨μ.toSignedMeasure - ν.toSignedMeasure, fun _ h => Measure.toSignedMeasure_sub_apply h⟩
+
+#print axioms signed_empty
+#print axioms signed_partial_sums
+#print axioms signed_absolute_from_partial_sums
+#print axioms finite_measure_difference
+
+end Tokuron.ANA2
