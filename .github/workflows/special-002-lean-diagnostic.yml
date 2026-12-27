@@ -30,7 +30,7 @@ jobs:
           git clone --depth 1 --branch v4.36.0 https://github.com/leanprover-community/mathlib4.git /tmp/special-002-mathlib
           cd /tmp/special-002-mathlib
           test "$(git rev-parse HEAD)" = fc4f59e577feb1a4956671bc04ac18aaaf8cd842
-          lake exe cache get Mathlib/MeasureTheory/{Function/Jacobian,Measure/Hausdorff,Measure/Prod,Covering/Differentiation,Integral/DivergenceTheorem}.lean
+          lake exe cache get Mathlib/MeasureTheory/{Function/Jacobian,Measure/Hausdorff,Measure/Prod,Covering/Differentiation,Integral/DivergenceTheorem,Integral/RieszMarkovKakutani/Real,Integral/DominatedConvergence}.lean Mathlib/Analysis/Convolution.lean
       - name: Diagnostic Lean execution
         shell: bash
         run: |

@@ -1,3 +1,6 @@
+import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
+import Mathlib.Analysis.Convolution
+import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.MeasureTheory.Function.Jacobian
 import Mathlib.MeasureTheory.Measure.Hausdorff
 import Mathlib.MeasureTheory.Measure.Prod
@@ -94,6 +97,77 @@ theorem patch_bound {α : Type*} [MeasurableSpace α]
   rw [hsum μ, hsum ν, ← ENNReal.tsum_mul_left]
   exact tsum_le_tsum fun i =>
     hlocal i _ (hm i) ((disjointed_subset u i).trans inter_subset_right)
+
+/- Revision 3. No change-of-variables theorem in the following arguments. -/
+open Topology TopologicalSpace
+section Radon
+variable {Y : Type*} [TopologicalSpace Y] [T2Space Y] [LocallyCompactSpace Y]
+    [MeasurableSpace Y] [BorelSpace Y] {μ ν : Measure Y} [μ.Regular] [ν.Regular]
+
+/-- The positive-test comparison does not assume the open set has finite mass. -/
+theorem cutoff_open_le
+    (h : ∀ f : Y → ℝ, Continuous f → HasCompactSupport f → (∀ y, 0 ≤ f y) →
+      (∫⁻ y, ENNReal.ofReal (f y) ∂μ) ≤ ∫⁻ y, ENNReal.ofReal (f y) ∂ν)
+    {G : Set Y} (ho : IsOpen G) : μ G ≤ ν G := by
+  rw [ho.measure_eq_iSup_isCompact μ]
+  refine iSup_le fun K => iSup_le fun hKG => iSup_le fun hK => ?_
+  obtain ⟨f, h1, hc, hs, hb⟩ := exists_continuousMap_one_of_isCompact_subset_isOpen hK ho hKG
+  calc
+    μ K = ∫⁻ y, K.indicator 1 y ∂μ := (lintegral_indicator_one hK.measurableSet).symm
+    _ ≤ ∫⁻ y, ENNReal.ofReal (f y) ∂μ := by
+      apply lintegral_mono
+      intro y
+      by_cases hy : y ∈ K
+      · simp [hy, h1 hy]
+      · simp [hy]
+    _ ≤ ∫⁻ y, ENNReal.ofReal (f y) ∂ν :=
+      h f f.continuous (hasCompactSupport_def.mpr hc) (fun y => (hb y).1)
+    _ ≤ ∫⁻ y, G.indicator 1 y ∂ν := by
+      apply lintegral_mono
+      intro y
+      by_cases hy : y ∈ G
+      · simpa [hy] using ENNReal.ofReal_le_ofReal (hb y).2
+      · have hz : y ∉ tsupport (⇑f) := fun h' => hy (hs h')
+        simp [hy, image_eq_zero_of_notMem_tsupport hz]
+    _ = ν G := lintegral_indicator_one ho.measurableSet
+
+theorem positive_test_ext
+    (h : ∀ f : Y → ℝ, Continuous f → HasCompactSupport f → (∀ y, 0 ≤ f y) →
+      (∫⁻ y, ENNReal.ofReal (f y) ∂μ) = ∫⁻ y, ENNReal.ofReal (f y) ∂ν) :
+    μ = ν := by
+  apply Measure.OuterRegular.ext_isOpen
+  intro G ho
+  exact le_antisymm (cutoff_open_le (fun f a b c => (h f a b c).le) ho)
+    (cutoff_open_le (fun f a b c => (h f a b c).ge) ho)
+end Radon
+
+open scoped Convolution
+/-- Test-function error when the kernel is supported in a small ball. -/
+theorem averaging_error {k φ : X → ℝ} {x : X} {R ε : ℝ} (he : 0 ≤ ε)
+    (hs : Function.support k ⊆ Metric.ball 0 R) (hn : ∀ u, 0 ≤ k u)
+    (hi : ∫ u, k u = 1) (hc : Continuous φ)
+    (hv : ∀ y ∈ Metric.ball x R, dist (φ y) (φ x) ≤ ε) :
+    dist ((k ⋆ φ) x) (φ x) ≤ ε :=
+  MeasureTheory.dist_convolution_le he hs hn hi hc.aestronglyMeasurable hv
+
+/-- Pairing with a fixed test after exchanging the two integrals. -/
+theorem two_pairing_limits {Y : Type*} [MeasurableSpace Y] (μ ν : Measure Y)
+    (u v : ℕ → Y → ℝ) (f g c d : Y → ℝ)
+    (h : ∀ i, (∫ y, u i y ∂μ) = ∫ y, v i y ∂ν)
+    (hu : ∀ i, AEStronglyMeasurable (u i) μ) (hv : ∀ i, AEStronglyMeasurable (v i) ν)
+    (hc : Integrable c μ) (hd : Integrable d ν)
+    (huc : ∀ i, ∀ᵐ y ∂μ, ‖u i y‖ ≤ c y) (hvd : ∀ i, ∀ᵐ y ∂ν, ‖v i y‖ ≤ d y)
+    (hf : ∀ᵐ y ∂μ, Tendsto (fun i => u i y) atTop (𝓝 (f y)))
+    (hg : ∀ᵐ y ∂ν, Tendsto (fun i => v i y) atTop (𝓝 (g y))) :
+    (∫ y, f y ∂μ) = ∫ y, g y ∂ν := by
+  have hu' := tendsto_integral_of_dominated_convergence c hu hc huc hf
+  have hv' := tendsto_integral_of_dominated_convergence d hv hd hvd hg
+  exact tendsto_nhds_unique (hu'.congr (Eventually.of_forall h)) hv'
+
+#print axioms cutoff_open_le
+#print axioms positive_test_ext
+#print axioms averaging_error
+#print axioms two_pairing_limits
 
 #print axioms patch_bound
 #print axioms completed_image
