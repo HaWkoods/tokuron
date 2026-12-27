@@ -102,7 +102,7 @@ theorem patch_bound {α : Type*} [MeasurableSpace α]
 open Topology TopologicalSpace
 section Radon
 variable {Y : Type*} [TopologicalSpace Y] [T2Space Y] [LocallyCompactSpace Y]
-    [MeasurableSpace Y] [BorelSpace Y] {μ ν : Measure Y} [μ.Regular] [ν.Regular]
+    [MeasurableSpace Y] [BorelSpace Y] {μ ν : Measure Y} [μ.Regular]
 
 /-- The positive-test comparison does not assume the open set has finite mass. -/
 theorem cutoff_open_le
@@ -131,7 +131,7 @@ theorem cutoff_open_le
         simp [hy, image_eq_zero_of_notMem_tsupport hz]
     _ = ν G := lintegral_indicator_one ho.measurableSet
 
-theorem positive_test_ext
+theorem positive_test_ext [ν.Regular]
     (h : ∀ f : Y → ℝ, Continuous f → HasCompactSupport f → (∀ y, 0 ≤ f y) →
       (∫⁻ y, ENNReal.ofReal (f y) ∂μ) = ∫⁻ y, ENNReal.ofReal (f y) ∂ν) :
     μ = ν := by
@@ -162,7 +162,9 @@ theorem two_pairing_limits {Y : Type*} [MeasurableSpace Y] (μ ν : Measure Y)
     (∫ y, f y ∂μ) = ∫ y, g y ∂ν := by
   have hu' := tendsto_integral_of_dominated_convergence c hu hc huc hf
   have hv' := tendsto_integral_of_dominated_convergence d hv hd hvd hg
-  exact tendsto_nhds_unique (hu'.congr (Eventually.of_forall h)) hv'
+  have heq : (fun i => ∫ y, u i y ∂μ) = (fun i => ∫ y, v i y ∂ν) := funext h
+  rw [heq] at hu'
+  exact tendsto_nhds_unique hu' hv'
 
 #print axioms cutoff_open_le
 #print axioms positive_test_ext
