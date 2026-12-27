@@ -50,7 +50,7 @@
 \begin{document}
 \thispagestyle{empty}
 \noindent\textcolor{sea}{\bfseries 特論\qquad 特別講義\quad 02}\hfill
-{\small 2026年12月17日\quad 第2稿・改訂確認版}
+{\small 2026年12月28日\quad 第3稿・改訂確認版}
 \par\smallskip\noindent{\color{sea}\rule{\linewidth}{1.1pt}}\par
 \vspace{9mm}
 {\noindent\color{ink}\Huge\bfseries 変数変換公式はどこまで\par
@@ -89,7 +89,7 @@
 曲面上の面積と境界積分まで進む．
 \topic{前提と範囲}
 線形代数学 I・II の基本行列，行列式と内積，微分積分学 II の微分法と逆関数定理，
-解析学 II の測度・積分・収束定理・積測度を前提とする．第4回のみ Jordan 体積の公式，
+解析学 II の測度の正則性・積分・収束定理・積測度を前提とする．第7回は総和核の復元を証明し，超関数との関係も述べる．第4回のみ Jordan 体積の公式，
 第9回は Radon--Nikodym の定理を用いる．微分形式は必要な部分を座標で導入する．
 \par\medskip
 \noindent\stitle{先に一つだけ証明を読むなら}\quad 第1回で目標を確認し，第2・3回から第8回へ進む．
@@ -110,7 +110,7 @@
  proofgiven/.style={draw=rust,fill=sand,align=center,inner sep=4pt,text width=34mm,font=\small},
  proofarrow/.style={->,semithick,ink}]
 \node[proofroute] (base) at (0,0) {区間の長さと切断\\アフィン変換 \ref{affine}};
-\node[proofroute] (ana) at (-4.92,-2.04) {座標分解 \ref{factor}・比較 \ref{compare}\\平均 \ref{averaging}・Fatou \ref{fatou}\\密度 \ref{rn}};
+\node[proofroute] (ana) at (-4.92,-2.04) {座標分解 \ref{factor}・比較 \ref{compare}\\総和核 \ref{averaging}・Fatou \ref{fatou}\\密度 \ref{rn}};
 \node[proofroute] (area) at (0,-2.04) {直径被覆 \ref{normal}\\面積公式 \ref{area}};
 \node[proofroute] (box) at (4.92,-2.04) {直方体の境界式 \ref{boxdiv}\\次元帰納 \ref{induction}\\変形 \ref{homotopy}};
 \node[proofresult] (goal) at (0,-4.38) {等次元の変数変換\\集合 \eqref{volgoal} と積分 \eqref{cov}};
@@ -136,7 +136,7 @@
 \midrule
 片側から証明する & 第2，3，8回．Fatou の補題で片側を示し，逆写像で等号を得る．\\[4pt]
 微積分から進む & 第4〜6回．既知の体積公式，座標分解，微分の一様評価を比べる．\\[4pt]
-密度を計算する & 第7，9回．像側の平均と定義域側の体積比を比べる．\\[4pt]
+密度を計算する & 第7，9回．像側の総和核と定義域側の体積比を比べる．\\[4pt]
 曲面を測る & 第10，11，14回．面積と，水準集合に沿う積分を求める．\\[4pt]
 境界を使う & 第12，13回．面への帰納と，変形に伴う積分の不変性を比べる．\\
 \bottomrule

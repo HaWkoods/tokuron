@@ -1,34 +1,78 @@
-\lecture{局所平均の極限を計算する}
-\road{Tonelli の定理，優収束定理，アフィン変換，逆写像の微分．}
-{第5・6回の結論を使わない．拡大時に行う置換は平行移動と一様な伸縮だけである．}
-{像の一点の近くに運ばれた量を平均する．全平均は積分の順を替えれば求まり，
-一点での極限は微分を使えば求まる．この二通りの計算を結ぶのが優収束定理である\cite{netuka}．}
+\lecture{総和核で測度を復元する}
+\road{第2・3回，解析学 II の優収束定理（8.4），Tonelli・Fubini の定理（13.1，13.2）．}
+{第5・6回も Fourier 反転公式も使わない．積分変数を替えるのはアフィン変換だけである．}
+{像側の測度 $\mu$ が体積と一致するかを調べたい．まず測度を小さな範囲で平均して関数にする．
+平均の幅を縮めるとき，試験関数に平均を移せば元の測度が，写像を一点で拡大すれば体積が現れる．}
 
-\itm{定義}{平均をとる核}{kernel}
-$n\ge1$ を整数，$U,V\subset\RR$ を開集合，$T:U\to V$ を $C^1$ 微分同相とし，
-$S=T^{-1}:V\to U$ とする．$|\cdot|$ は Euclid ノルムとする．
-$\rho:\RR\to[0,\infty)$ を連続関数で，台が閉単位球に含まれ，$\int\rho=1$ となるものとする．
-例えば $(1-|u|)_+$ をその積分で割ればよい．$r>0$ に対して $\rho_r(u)=r^{-n}\rho(u/r)$ とし，
-任意に固定した $g\in\cc^+(V)$ に対し $F_r:\RR\to[0,\infty]$ を各 $y\in\RR$ で
+\itm{定義}{測度との畳み込みと総和核}{kernel}
+$n\ge1$ を整数とする．$\RR$ 上の有限 Borel 測度 $\sigma$ と実数値連続関数
+$k\in\cc(\RR)$ に対し，$y\in\RR$ で
 \[
- F_r(y)=\int_U g(Tx)\J(x)\rho_r(Tx-y)\dx
+ (k*\sigma)(y)=\int_{\RR}k(y-z)\dd\sigma(z),\qquad \check k(y)=k(-y)
 \]
-とおく．$g$ は $V$ の外で $0$ に延長する．台は $V$ に含まれるコンパクト集合であるから，境界の各点の近傍で延長は恒等的に $0$ であり，連続である．
+と定める．例えば一点 $b\in\RR$ に質量 $1$ を置く測度 $\delta_b$ なら
+$(k*\delta_b)(y)=k(y-b)$ である．$\dd\sigma(z)=h(z)\dz$ の場合は
+非負可積分関数 $h$ との通常の畳み込み $(k*h)(y)=\int_{\RR} k(y-z)h(z)\dz$ になる．一般の $\sigma$ に密度の存在は仮定しない．
 
-\itm{補題}{平均を全部足す}{mass}
-$r>0$ によらず $\int_{\RR}F_r(y)\dy=\int_U g(Tx)\J(x)\dx$ である．
-\pf 任意の $r>0$ と $x\in U$ について，$y\mapsto(Tx-y)/r$ の線形部分の行列式の絶対値は
-$r^{-n}$ である．従って定理\ref{affine}より
-$\int_{\RR}\rho_r(Tx-y)\dy=\int_{\RR}\rho(u)\dd u=1$．
-$(x,y)$ の非負 Borel 関数に Tonelli の定理を用いると $F_r$ は可測で
+ここでいう\textbf{総和核}（近似単位）は，可積分関数の族 $(k_r)_{r>0}$ で，
+任意の $r>0$ と任意の $\eta>0$ について次を満たすものである\cite{stein}．
 \[
- \int_{\RR}F_r(y)\dy
- =\int_U g(Tx)\J(x)\left(\int_{\RR}\rho_r(Tx-y)\dy\right)\dx
- =\int_U g(Tx)\J(x)\dx .
-\]\fin
+ \int_{\RR}k_r(u)\dd u=1,\qquad \sup_{s>0}\int_{\RR}|k_s(u)|\dd u<\infty,\qquad
+ \lim_{s\downarrow0}\int_{|u|\ge\eta}|k_s(u)|\dd u=0 .
+\]
+以下では，閉単位球に台を持つ非負連続関数 $\rho$ を $\int_{\RR}\rho(u)\dd u=1$ と選び，
+$\rho_r(u)=r^{-n}\rho(u/r)$ とおく．例えば $t_+=\max(t,0)$ として $(1-|u|)_+$ をその積分で割ればよい．
+定理\ref{affine}により積分も絶対積分も $1$ であり，$r<\eta$ なら最後の積分は零である．
+従って $(\rho_r)$ も $(\check\rho_r)$ も総和核である．
+
+\itm{補題}{総和核による測度の復元}{mass}
+定義\ref{kernel}の任意の $\sigma,\rho$ と $r>0$ に対し $H_r=\check\rho_r*\sigma$ とする．
+任意の $r>0$ で $\int_{\RR}H_r(y)\dy=\sigma(\RR)$ であり，任意の $\varphi\in\cc(\RR)$ に対し
+\begin{equation}\label{testlimit}
+ \lim_{r\downarrow0}\int_{\RR}\varphi(y)H_r(y)\dy
+       =\int_{\RR}\varphi(z)\dd\sigma(z).
+\end{equation}
+\pf $H_r(y)=\int_{\RR}\rho_r(z-y)\dd\sigma(z)$ である．各 $z$ で核の $y$ 積分は $1$ だから，
+Tonelli の定理で順序を替えると全質量の等式を得る．任意の $\varphi\in\cc(\RR)$ を固定する．
+絶対積分は $\norm{\varphi}_\infty\sigma(\RR)$ 以下なので，Fubini の定理と $u=z-y$ により
+\[
+ \int_{\RR}\varphi(y)H_r(y)\dy
+ =\int_{\RR}\left(\int_{\RR}\rho_r(u)\varphi(z-u)\dd u\right)\dd\sigma(z)
+ =\int_{\RR}(\rho_r*\varphi)(z)\dd\sigma(z).
+\]
+核が非負で積分が $1$ だから，任意の $z\in\RR$ に対し
+\[
+ |(\rho_r*\varphi)(z)-\varphi(z)|
+ \le\sup_{|u|\le r}|\varphi(z-u)-\varphi(z)|.
+\]
+$\varphi$ は一様連続なので，右辺は $z$ について一様に零へ収束する．
+$\sigma$ は有限だから \eqref{testlimit} が従う．\fin
+
+\topic{何が収束したのか}
+$\sigma=\delta_0$ なら $H_r(y)=\rho_r(-y)$ は $y\ne0$ でやがて零になる．それでも
+$\int\varphi H_r\dy\to\varphi(0)$ である．点ごとの極限だけを積分すると原点の質量を失う．
+式 \eqref{testlimit} は試験関数を掛けて積分した値の収束を述べている．
+
+\topic{変数変換のどこに使うか}
+開集合 $U,V\subset\RR$ 間の $C^1$ 微分同相 $T:U\to V$ を固定する．
+$S=T^{-1}$，$\J(x)=|\det DT(x)|$ とし，定義\ref{push}の $\mu=T_*(\J\dx)$ を使う．
+任意の $g\in\cc^+(V)$ を $V$ の外で零に延長する．$K=\supp g$ は $V$ に含まれる
+コンパクト集合なので延長は連続である．任意の Borel 集合 $B\subset\RR$ に対し
+$\sigma_g(B)=\int_{B\cap V}g\dd\mu$ とおく．補題\ref{entry}の証明で見たように
+$\mu(K)<\infty$ だから，$\sigma_g$ は有限である．$r>0$，$y\in\RR$ に対し
+\begin{equation}\label{convolved}
+ \begin{aligned}
+ F_r(y)&=(\check\rho_r*\sigma_g)(y)
+       =\int_V g(z)\rho_r(z-y)\dd\mu(z)\\
+       &=\int_U g(Tx)\J(x)\rho_r(Tx-y)\dx .
+ \end{aligned}
+\end{equation}
+最後の等号は像測度の式 \eqref{pushint} による．ここで $\dd\mu(z)$ を $\dz$ に替えると，
+これから示す変数変換公式を先に使ってしまう．
 
 \itm{補題}{拡大後の台の一様評価}{support}
-定義\ref{kernel}で $K=\supp g\ne\varnothing$ とし，$s>0$ に対し
+$C^1$ 微分同相 $T:U\to V$，$g\in\cc^+(V)$，$F_r$ を式 \eqref{convolved} のようにとる．
+$K=\supp g\ne\varnothing$ とし，$s>0$ に対し
 $K_s=\{y\in\RR:\dist(y,K)\le s\}$ とおく．ある $\delta>0$ と $L>0$ が存在し，
 $K_{2\delta}\subset V$ かつ，すべての $0<r<\delta$ に対して $\supp F_r\subset K_\delta$ となり，
 さらにすべての $y\in K_\delta,\ x\in U$ について
@@ -45,36 +89,54 @@ $K_{2\delta}$ に含まれる．この集合はコンパクトで $DS$ は連続
 \]
 $L$ は $K$ と $\delta$ を固定した段階で選べる．\fin
 
-\itm{定理}{証明四　優収束による局所平均法}{averaging}
+\itm{定理}{証明四　総和核による測度の同定}{averaging}
 開集合 $U,V\subset\RR$ 間の $C^1$ 微分同相 $T:U\to V$ と任意の非負 Lebesgue 可測関数
 $g:V\to[0,\infty]$ に対して \eqref{cov} が成り立つ．
-\pf 補題\ref{entry}の 3 を示すため，まず $g\in\cc^+(V)$ を任意にとる．$g=0$ なら両辺は零である．
-以下 $K\ne\varnothing$ とし，補題\ref{support}の $\delta,L$ を固定する．
-任意の $y\in K_\delta$ に対し $a=S(y)$ とおく．$0<r<\delta$ で定理\ref{affine}により
-$x=a+rz$ と置くと，$r^n$ と $r^{-n}$ が打ち消し合い
+\pf まず任意の $g\in\cc^+(V)$ を固定し，式 \eqref{convolved} の $\sigma_g,F_r$ を考える．
+$g=0$ の場合は明らかなので $K=\supp g\ne\varnothing$ とする．
+任意の実数値関数 $\varphi\in\cc(\RR)$ を固定し，同じ数の極限を二度求める．
+
+\stitle{第一の計算　測度の側から．}
+補題\ref{mass}を $\sigma_g$ に適用すると
+\begin{equation}\label{frommeasure}
+ \lim_{r\downarrow0}\int_{\RR}\varphi(y)F_r(y)\dy
+       =\int_{\RR}\varphi\dd\sigma_g=\int_V\varphi g\dd\mu .
+\end{equation}
+ここまで $T$ の微分可能性は平均の計算に使っていない．
+
+\stitle{第二の計算　接写像の側から．}
+補題\ref{support}の $\delta,L$ をとる．任意の $y\in K_\delta$ を固定し，
+$a=S(y)$，$A=DT(a)$ とおく．任意の $0<r<\delta$ に対し，式 \eqref{convolved} の最後の積分で
+$x=a+rz$ とおく．定理\ref{affine}で生じる $r^n$ が核の $r^{-n}$ と相殺し，
 \[
- F_r(y)=\int_{(U-a)/r} g(T(a+rz))\J(a+rz)
-       \rho\left(\frac{T(a+rz)-T(a)}r\right)\dz .
+ F_r(y)=\int_{(U-a)/r}g(T(a+rz))\J(a+rz)
+          \rho\left(\frac{T(a+rz)-T(a)}{r}\right)\dz .
 \]
-定義域外で被積分関数を $0$ とする．$U$ は開で $a\in U$ だから，各 $z\in\RR$ に対し $r$ が十分小さければ $a+rz\in U$．
-微分可能性より被積分関数は $g(y)\J(a)\rho(DT(a)z)$ に収束する．
-$S(K)$ はコンパクトなので $M=\sup_{x\in S(K)}g(Tx)\J(x)$ は有限である．
-$g(Tx)>0$ なら $x\in S(K)$ であり，補題\ref{support}より $z$ に関する可積分な支配関数は
-$M\norm{\rho}_\infty\ind_{\{|z|\le L\}}$ でよい．従って優収束と定理\ref{affine}から
+被積分関数は $(U-a)/r$ の外で零とする．任意の $z\in\RR$ に対して $a+rz$ はやがて $U$ に入り，
+差商は $Az$ に収束する．従って被積分関数は $g(y)\J(a)\rho(Az)$ に収束する．
+
+$S(K)$ はコンパクトなので $M=\max_{x\in S(K)}g(Tx)\J(x)$ は有限である．
+$g(Tx)>0$ なら $x\in S(K)$ だから，補題\ref{support}より
+$D(z)=M\norm{\rho}_\infty\ind_{\{|z|\le L\}}$ が $r,y$ によらない可積分な支配関数となる．
+従って優収束定理と，可逆な線形写像 $A$ に対する定理\ref{affine}より
 \[
  \lim_{r\downarrow0}F_r(y)
-   =g(y)\J(a)\int_{\RR}\rho(DT(a)z)\dz
-   =g(y)\J(a)\frac1{\J(a)}=g(y).
+   =g(y)\J(a)\int_{\RR}\rho(Az)\dz
+   =g(y)\,\frac{|\det A|}{|\det A|}=g(y).
 \]
-$K_\delta$ の外でも極限は $0=g(y)$．同じ支配関数の積分を $C$ とすれば
-$F_r\le C\ind_{K_\delta}$．$K_\delta$ は有界で，この右辺も可積分である．
-任意の $r_j\downarrow0$（$r_1<\delta$）について，補題\ref{mass}と $y$ に関する優収束から
-\[
- \int_U g(Tx)\J(x)\dx
- =\lim_{j\to\infty}\int_{\RR} F_{r_j}(y)\dy
- =\int_{\RR}g(y)\dy=\int_Vg(y)\dy .
-\]
-従って補題\ref{entry}の 3 から $\mu=\nu$ を得る．命題\ref{complete}で一般の $g$ へ拡張できる．\fin
+$y\notin K_\delta$ でも両辺は零である．さらに $C=\int_{\RR}D(z)\dz$ とすれば
+$0\le F_r\le C\ind_{K_\delta}$ である．従って $|\varphi F_r|$ も
+$\norm{\varphi}_\infty C\ind_{K_\delta}$ で抑えられる．今度は $y$ について優収束定理を使い，
+\begin{equation}\label{fromlinear}
+ \lim_{r\downarrow0}\int_{\RR}\varphi(y)F_r(y)\dy=\int_V\varphi(y)g(y)\dy .
+\end{equation}
+二度の優収束は $0<r_j<\delta$，$r_j\to0$ となる任意の列 $(r_j)_{j\ge1}$ に適用した．
+
+\stitle{同じ極限を比べる．}
+式 \eqref{frommeasure} と \eqref{fromlinear} より $\int_V\varphi g\dd\mu=\int_V\varphi g\dd\nu$．
+特に解析学 II の補題10.28で $K$ 上 $1$ となる $\varphi\in\cc^+(V)$ を選び，零延長して使えば
+$\int_V g\dd\mu=\int_V g\dd\nu$ となる．これは任意の $g\in\cc^+(V)$ について成り立つ．
+式 \eqref{pushint} と補題\ref{entry}から $\mu=\nu$，命題\ref{complete}から結論を得る．\fin
 
 \itm{例題}{縮める写像と広がる台}{largekernel}
 $n=1,\ U=V=\R,\ T(x)=x/2$ とする．$\rho(u)=(1-|u|)_+$ のとき，拡大後の核は
@@ -91,8 +153,9 @@ $y$ の範囲自体は $Tx\in K$ と核の台だけで制限できる．\fin
 
 \itm{問}{平均の質量}{normalization}
 定義\ref{kernel}の規格化を $\int_{\RR}\rho(u)\dd u=c$（$0<c<\infty$）に替えたとき，どの式が変わるか．
-\sol 補題\ref{mass}の右辺は $c$ 倍となり，点ごとの極限も $cg(y)$ となる．
-従って $c\int_Ug(Tx)\J(x)\dx=c\int_Vg(y)\dy$ であり，両辺を $c$ で割れば同じ公式を得る．\fin
+\sol 全質量は $c\sigma_g(\RR)$ となり，式 \eqref{frommeasure} の右辺は $c\int_V\varphi g\dd\mu$ となる．
+線形写像 $A$ に対しても $\int\rho(Az)\dz=c/|\det A|$ となるから，点ごとの極限は
+$cg(y)$ で，式 \eqref{fromlinear} の右辺も $c$ 倍である．両辺を $c$ で割れば同じ公式を得る．\fin
 
 \topic{二つの台を絵で区別する}
 \begin{center}
@@ -113,3 +176,24 @@ $y$ の範囲自体は $Tx\in K$ と核の台だけで制限できる．\fin
 外側の二つの三角形を失う．その面積はそれぞれ $1/4$．例題\ref{largekernel}の
 不足分 $1/2$ はこの二つに対応する．核を変数 $z$ の関数として書いた時点で，
 どの集合が逆像になったのかを点検するのが有効である．
+
+\topic{超関数の正則化との関係}
+空間 $\mathcal D(\RR)=C_c^\infty(\RR)$ は滑らかで台がコンパクトな試験関数の空間である．
+有限測度 $\sigma$ は $\langle\sigma,\varphi\rangle=\int\varphi\dd\sigma$ により試験関数に作用する．
+この作用を通して測度を Schwartz の超関数とみなせる．実際，
+$|\langle\sigma,\varphi\rangle|\le\sigma(\RR)\norm{\varphi}_\infty$ であり，試験関数の台を
+共通のコンパクト集合に収めて関数と各階の導関数を一様に零に近づければ，作用の値も零に近づく．
+
+定義\ref{kernel}の $\rho$ は滑らかな偶関数にも選べる\cite{brezis}．例えば $|u|<1$ で
+$\exp(-1/(1-|u|^2))$，ほかで零とした関数を積分で割る．境界で各階の導関数は零に延びる．
+実際，微分のたびに掛かる因子は $u$ と $(1-|u|^2)^{-1}$ の多項式で，指数関数の減衰がまさる．
+このとき $\check\rho_r=\rho_r$ であり，
+\[
+  F_r(y)=\langle\sigma_g,\rho_r(y-\cdot)\rangle .
+\]
+固定した $r$ では核の各階の導関数が有界で，$\sigma_g$ は有限だから，差商に優収束を使って
+何度でも積分の中で微分できる．従って $F_r$ は滑らかである．
+すべての $\varphi\in\mathcal D(\RR)$ への作用の値が収束することを超関数の意味での収束という．
+式 \eqref{frommeasure} は $F_r\dy\to\sigma_g$，式 \eqref{fromlinear} は $F_r\dy\to g\dy$ と読める．
+ここで $g$ は零延長した関数である．本文では連続な試験関数まで使えるので，
+超関数の引き戻しを定義することなく，補題\ref{entry}で証明を閉じられた．

@@ -1,5 +1,5 @@
 \lecture{測度の等式に帰着する}
-\road{解析学 II の有限測度の一意性（2.8），単調収束（7.5），像測度（11.3），密度付き測度（11.7）．}
+\road{解析学 II の単調収束（7.5），Radon 測度と正則性（10.23，10.25），連続的切断（10.28），像測度（11.3），密度付き測度（11.7）．}
 {Borel 集合についての等式を先に証明し，零集合の像と逆像を調べてから完備化する．}
 {ある証明では小集合の体積が，別の証明では連続関数の積分が計算しやすい．
 いずれの情報からも同じ二つの測度が決まることを示そう．}
@@ -40,28 +40,29 @@ $\alpha(E)=\nu(B),\ \beta(E)=\mu(B)$．逆に任意の $E\in\mathcal B(U)$ は
 $B=T(E)$ からこのように得られる．従って 1 と $\mu=\nu$ は同値である．
 $\mu=\nu$ なら \eqref{pushint} の左辺は $\int_Vg(y)\dy$ に等しいから 2 が従い，2 は 3 を含む．
 
-3 を仮定する．任意の開集合 $G\subset V$ に対し，正整数 $j$ と $y\in V$ について
-\[
- g_j(y)=\min\{1,(j\,\dist(y,\RR\setminus G)-1)_+\}
-             \min\{1,(j-|y|)_+\}
-\]
-とおく．$t_+=\max(t,0)$，$\dist(y,A)=\inf_{z\in A}|y-z|$ であり，$G=\RR$ なら
-第一因子を $1$ とする．$g_j$ の台は $|y|\le j$ かつ $G$ の外までの距離が $1/j$ 以上の
-閉有界集合に含まれ，この集合は $G$ に入る．従って $g_j\in\cc^+(V)$．$y\in G$ では
-両因子がやがて $1$，$y\notin G$ では常に $g_j(y)=0$ で，しかも $g_j$ は $j$ について単調増加する．
-よって単調収束と 3，\eqref{pushint} から
-\[
- \nu(G)=\lim_j\int_Vg_j\dd\nu=\lim_j\int_Vg_j\dd\mu=\mu(G).
-\]
-任意のコンパクト集合 $K\subset V$ に対して $S(K)$ はコンパクトなので，
-$\mu(K)=\int_{S(K)}\J\dx<\infty$ かつ $\nu(K)<\infty$ である．
+3 を仮定する．式 \eqref{pushint} より，任意の $g\in\cc^+(V)$ に対して
+$\int_V g\dd\mu=\int_V g\dd\nu$ である．ここから測度を決める．
 
-$V=\varnothing$ なら両測度とも零である．以下 $V\ne\varnothing$ とし，閉包が $V$ に入る
-有理中心・正有理半径の開球を列挙し，初めの $j$ 個の和集合を $G_j$ とおく．
-$G_j\uparrow V$ で両測度は $G_j$ 上有限である．$G_j$ の開集合族は有限交叉で閉じ
-$\mathcal B(G_j)$ を生成するので，有限測度の一意性から任意の $B\in\mathcal B(V)$ で
-$\mu(B\cap G_j)=\nu(B\cap G_j)$．$j\to\infty$ とすれば $\mu(B)=\nu(B)$ となる．
-\fin
+\stitle{コンパクト集合と開集合の間に連続関数を挟む．}
+任意のコンパクト集合 $K\subset V$ に対し，$S=T^{-1}$ の連続性から $S(K)$ はコンパクトである．
+$\J$ は連続なので $\mu(K)=\int_{S(K)}\J(x)\dx<\infty$，また $\nu(K)<\infty$ である．
+$V$ は第二可算な局所コンパクト距離空間で，各点のまわりに閉包が $V$ 内でコンパクトな開球をとれる．
+従って両測度は局所有限で，解析学 II の定理10.25により Radon 測度である．
+
+任意の開集合 $G\subset V$ と任意のコンパクト集合 $K\subset G$ を固定する．
+解析学 II の補題10.28により，$K$ 上で $1$，台が $G$ に含まれ，$0\le u\le1$ となる
+$u\in\cc^+(V)$ を選べる．$\ind_K\le u\le\ind_G$ だから
+\[
+ \mu(K)\le\int_V u\dd\mu=\int_V u\dd\nu\le\nu(G).
+\]
+$K$ について上限をとると，内正則性から $\mu(G)\le\nu(G)$．
+$\mu,\nu$ を入れ替えれば逆の不等式も従う．
+最後に任意の $B\in\mathcal B(V)$ に対し，両測度の外正則性から
+\[
+ \mu(B)=\inf_{\substack{B\subset G\subset V\\G\text{ 開}}}\mu(G)
+       =\inf_{\substack{B\subset G\subset V\\G\text{ 開}}}\nu(G)=\nu(B).
+\]
+この議論は $G$ や $V$ の測度が無限でも成り立つ．\fin
 
 \itm{補題}{可算な貼り合わせ}{patch}
 $n\ge1$ を整数，$U,V\subset\RR$ を開集合，$T:U\to V$ を $C^1$ 微分同相とする．
