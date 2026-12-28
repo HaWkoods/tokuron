@@ -5,11 +5,11 @@
   "semester": null,
   "classification": "special_lecture",
   "source_path": "lectures/SPECIAL-002/main.tex",
-  "source_blob_sha": "e843ea53a8486e1b822c43d250ac17594f57208f",
+  "source_blob_sha": "be3d2f2ceda0220fdaa5ea28f666f53d85f4835d",
   "source_files": [
     {
       "path": "lectures/SPECIAL-002/main.tex",
-      "blob_sha": "e843ea53a8486e1b822c43d250ac17594f57208f"
+      "blob_sha": "be3d2f2ceda0220fdaa5ea28f666f53d85f4835d"
     },
     {
       "path": "lectures/SPECIAL-002/01.tex",
@@ -17,7 +17,7 @@
     },
     {
       "path": "lectures/SPECIAL-002/02.tex",
-      "blob_sha": "89cbf92f6103c7ce81b8a830cb4eb1dabc09654d"
+      "blob_sha": "989f66557c93c2aa77a23383b1b71c0a9fce1cdc"
     },
     {
       "path": "lectures/SPECIAL-002/03.tex",
@@ -37,11 +37,11 @@
     },
     {
       "path": "lectures/SPECIAL-002/07.tex",
-      "blob_sha": "b39fa6ea45ea3cdb354654738bdada72da6a2a9b"
+      "blob_sha": "c34a5df8b9b73858a4ee0a2febdae3aa6ae1277c"
     },
     {
       "path": "lectures/SPECIAL-002/08.tex",
-      "blob_sha": "2905ffcc136c72113f21c523a775ef55c8731427"
+      "blob_sha": "3358db3f496fd799e11676528eb3c1a542e0aa9e"
     },
     {
       "path": "lectures/SPECIAL-002/09.tex",
@@ -69,11 +69,11 @@
     },
     {
       "path": "lectures/SPECIAL-002/15.tex",
-      "blob_sha": "8a05b9d5012846a7fc4eed9204637aab4e6856ce"
+      "blob_sha": "dc32afa54e380b852aa4ca2153b4bc1dbcd321a4"
     },
     {
       "path": "lectures/SPECIAL-002/references.tex",
-      "blob_sha": "79fd28e33ab38662d47fcd31fa7234004ed20008"
+      "blob_sha": "ff25facca16f9ca7f4281d0dad0904554ff3272e"
     }
   ],
   "numbering": "回内で全種別通し番号",
@@ -81,6 +81,7 @@
     "線形代数学 I・II",
     "微分積分学 II の微分法",
     "解析学 II の測度・積分・収束・積測度",
+    "第2回は Radon 測度の正則性と連続的切断。第7回は優収束・Tonelli・Fubini。総和核は本文で定義する。",
     "第4回は Jordan 体積の公式",
     "第9回は Radon–Nikodym の定理"
   ],
@@ -111,7 +112,7 @@
       "number": 2,
       "title": "測度の等式に帰着する",
       "source_path": "lectures/SPECIAL-002/02.tex",
-      "source_blob_sha": "89cbf92f6103c7ce81b8a830cb4eb1dabc09654d",
+      "source_blob_sha": "989f66557c93c2aa77a23383b1b71c0a9fce1cdc",
       "first_line": 1,
       "knowledge_ids": [
         "SPECIAL-002-D-2.1",
@@ -131,6 +132,14 @@
         "mathlib_keys": [
           "A",
           "B"
+        ],
+        "rev3_keys": [
+          "regularity",
+          "cutoff"
+        ],
+        "rev3_references": [
+          "Bogachev II §7.11",
+          "解析学 II 10.23, 10.25, 10.28"
         ]
       }
     },
@@ -240,9 +249,9 @@
     },
     {
       "number": 7,
-      "title": "局所平均の極限を計算する",
+      "title": "総和核で測度を復元する",
       "source_path": "lectures/SPECIAL-002/07.tex",
-      "source_blob_sha": "b39fa6ea45ea3cdb354654738bdada72da6a2a9b",
+      "source_blob_sha": "c34a5df8b9b73858a4ee0a2febdae3aa6ae1277c",
       "first_line": 1,
       "knowledge_ids": [
         "SPECIAL-002-D-7.1",
@@ -263,6 +272,16 @@
         "mathlib_keys": [
           "C",
           "D"
+        ],
+        "rev3_keys": [
+          "convolution",
+          "dominated"
+        ],
+        "rev3_references": [
+          "Stein–Shakarchi, Fourier Analysis, Chap. 2 §4",
+          "Brezis §4.4",
+          "Netuka pp.38–39",
+          "Fourier解析学 4.3–4.5（比較）"
         ]
       }
     },
@@ -270,7 +289,7 @@
       "number": 8,
       "title": "二度の Fatou の補題で済ませる",
       "source_path": "lectures/SPECIAL-002/08.tex",
-      "source_blob_sha": "2905ffcc136c72113f21c523a775ef55c8731427",
+      "source_blob_sha": "3358db3f496fd799e11676528eb3c1a542e0aa9e",
       "first_line": 1,
       "knowledge_ids": [
         "SPECIAL-002-T-8.1",
@@ -470,7 +489,7 @@
       "number": 15,
       "title": "どの証明がいちばん短いか",
       "source_path": "lectures/SPECIAL-002/15.tex",
-      "source_blob_sha": "8a05b9d5012846a7fc4eed9204637aab4e6856ce",
+      "source_blob_sha": "dc32afa54e380b852aa4ca2153b4bc1dbcd321a4",
       "first_line": 1,
       "knowledge_ids": [
         "SPECIAL-002-W-15.1",
@@ -533,10 +552,11 @@
       "equation_references": [],
       "literature": [],
       "clarity_revision": {
-        "focus": "微分行列の行と列、逆写像の始域・終域",
-        "statement_changed": true,
-        "proof_or_solution_changed": null
-      }
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 4
     },
     {
       "id": "SPECIAL-002-L-1.2",
@@ -561,10 +581,11 @@
       "literature": [],
       "proof_or_solution_start_line": 18,
       "clarity_revision": {
-        "focus": "連鎖律から正値と逆数の関係",
-        "statement_changed": true,
-        "proof_or_solution_changed": true
-      }
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 4
     },
     {
       "id": "SPECIAL-002-W-1.3",
@@ -591,10 +612,11 @@
       "literature": [],
       "proof_or_solution_start_line": 53,
       "clarity_revision": {
-        "focus": "二次方程式の二根と像の上下端",
-        "statement_changed": true,
-        "proof_or_solution_changed": true
-      }
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 5
     },
     {
       "id": "SPECIAL-002-Q-1.4",
@@ -621,10 +643,11 @@
       "literature": [],
       "proof_or_solution_start_line": 94,
       "clarity_revision": {
-        "focus": "対角線を除く二つの領域の重複",
-        "statement_changed": true,
-        "proof_or_solution_changed": true
-      }
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 5
     },
     {
       "id": "SPECIAL-002-Q-1.5",
@@ -649,10 +672,11 @@
       "literature": [],
       "proof_or_solution_start_line": 104,
       "clarity_revision": {
-        "focus": "面積と基底の向きの区別",
-        "statement_changed": true,
-        "proof_or_solution_changed": true
-      }
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 5
     },
     {
       "id": "SPECIAL-002-D-2.1",
@@ -668,18 +692,20 @@
       "source_path": "lectures/SPECIAL-002/02.tex",
       "start_line": 7,
       "end_line": 27,
-      "source_blob_sha": "89cbf92f6103c7ce81b8a830cb4eb1dabc09654d",
+      "source_blob_sha": "989f66557c93c2aa77a23383b1b71c0a9fce1cdc",
       "status": "draft",
       "anchor": "push",
-      "semantic_review": "第2稿自己点検済・独立査読未実施",
+      "semantic_review": "第3稿の対象箇所を自己点検・独立査読未実施",
       "explicit_local_references": [],
       "equation_references": [],
       "literature": [],
       "clarity_revision": {
-        "focus": "UとV上の四測度と像積分の式",
-        "statement_changed": true,
-        "proof_or_solution_changed": null
-      }
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
+        "proof_or_solution_changed": false
+      },
+      "rev3_prior_knowledge_ids": [],
+      "pdf_page": 6
     },
     {
       "id": "SPECIAL-002-L-2.2",
@@ -689,16 +715,16 @@
       "number": "2.2",
       "kind": "補題",
       "title": "体積・積分・試験関数の同値性",
-      "full_tex": "\\itm{補題}{体積・積分・試験関数の同値性}{entry}\n開集合 $U,V\\subset\\RR$ 間の $C^1$ 微分同相 $T:U\\to V$ に対し，定義\\ref{push}の測度\n$\\mu,\\nu$ が $\\mathcal B(V)$ 上で一致することは，次の各条件と同値である．\n\\begin{enumerate}\n\\item すべての $E\\in\\mathcal B(U)$ に対し $\\lambda_n(T(E))=\\int_E\\J(x)\\dx$．\n\\item すべての非負 Borel 関数 $g:V\\to[0,\\infty]$ に対し \\eqref{cov} が成り立つ．\n\\item すべての $g\\in\\cc^+(V)$ に対し \\eqref{cov} が成り立つ．ここで $\\cc^+(V)$ は\n連続関数 $g:V\\to[0,\\infty)$ で台 $\\supp g=\\overline{\\{g\\ne0\\}}^{\\,V}$ がコンパクトなものの集合である．\n\\end{enumerate}\n\\pf 任意の $B\\in\\mathcal B(V)$ に対し $E=T^{-1}(B)$ とおくと\n$\\alpha(E)=\\nu(B),\\ \\beta(E)=\\mu(B)$．逆に任意の $E\\in\\mathcal B(U)$ は\n$B=T(E)$ からこのように得られる．従って 1 と $\\mu=\\nu$ は同値である．\n$\\mu=\\nu$ なら \\eqref{pushint} の左辺は $\\int_Vg(y)\\dy$ に等しいから 2 が従い，2 は 3 を含む．\n\n3 を仮定する．任意の開集合 $G\\subset V$ に対し，正整数 $j$ と $y\\in V$ について\n\\[\n g_j(y)=\\min\\{1,(j\\,\\dist(y,\\RR\\setminus G)-1)_+\\}\n             \\min\\{1,(j-|y|)_+\\}\n\\]\nとおく．$t_+=\\max(t,0)$，$\\dist(y,A)=\\inf_{z\\in A}|y-z|$ であり，$G=\\RR$ なら\n第一因子を $1$ とする．$g_j$ の台は $|y|\\le j$ かつ $G$ の外までの距離が $1/j$ 以上の\n閉有界集合に含まれ，この集合は $G$ に入る．従って $g_j\\in\\cc^+(V)$．$y\\in G$ では\n両因子がやがて $1$，$y\\notin G$ では常に $g_j(y)=0$ で，しかも $g_j$ は $j$ について単調増加する．\nよって単調収束と 3，\\eqref{pushint} から\n\\[\n \\nu(G)=\\lim_j\\int_Vg_j\\dd\\nu=\\lim_j\\int_Vg_j\\dd\\mu=\\mu(G).\n\\]\n任意のコンパクト集合 $K\\subset V$ に対して $S(K)$ はコンパクトなので，\n$\\mu(K)=\\int_{S(K)}\\J\\dx<\\infty$ かつ $\\nu(K)<\\infty$ である．\n\n$V=\\varnothing$ なら両測度とも零である．以下 $V\\ne\\varnothing$ とし，閉包が $V$ に入る\n有理中心・正有理半径の開球を列挙し，初めの $j$ 個の和集合を $G_j$ とおく．\n$G_j\\uparrow V$ で両測度は $G_j$ 上有限である．$G_j$ の開集合族は有限交叉で閉じ\n$\\mathcal B(G_j)$ を生成するので，有限測度の一意性から任意の $B\\in\\mathcal B(V)$ で\n$\\mu(B\\cap G_j)=\\nu(B\\cap G_j)$．$j\\to\\infty$ とすれば $\\mu(B)=\\nu(B)$ となる．\n\\fin",
+      "full_tex": "\\itm{補題}{体積・積分・試験関数の同値性}{entry}\n開集合 $U,V\\subset\\RR$ 間の $C^1$ 微分同相 $T:U\\to V$ に対し，定義\\ref{push}の測度\n$\\mu,\\nu$ が $\\mathcal B(V)$ 上で一致することは，次の各条件と同値である．\n\\begin{enumerate}\n\\item すべての $E\\in\\mathcal B(U)$ に対し $\\lambda_n(T(E))=\\int_E\\J(x)\\dx$．\n\\item すべての非負 Borel 関数 $g:V\\to[0,\\infty]$ に対し \\eqref{cov} が成り立つ．\n\\item すべての $g\\in\\cc^+(V)$ に対し \\eqref{cov} が成り立つ．ここで $\\cc^+(V)$ は\n連続関数 $g:V\\to[0,\\infty)$ で台 $\\supp g=\\overline{\\{g\\ne0\\}}^{\\,V}$ がコンパクトなものの集合である．\n\\end{enumerate}\n\\pf 任意の $B\\in\\mathcal B(V)$ に対し $E=T^{-1}(B)$ とおくと\n$\\alpha(E)=\\nu(B),\\ \\beta(E)=\\mu(B)$．逆に任意の $E\\in\\mathcal B(U)$ は\n$B=T(E)$ からこのように得られる．従って 1 と $\\mu=\\nu$ は同値である．\n$\\mu=\\nu$ なら \\eqref{pushint} の左辺は $\\int_Vg(y)\\dy$ に等しいから 2 が従い，2 は 3 を含む．\n\n3 を仮定する．式 \\eqref{pushint} より，任意の $g\\in\\cc^+(V)$ に対して\n$\\int_V g\\dd\\mu=\\int_V g\\dd\\nu$ である．ここから測度を決める．\n\n\\stitle{コンパクト集合と開集合の間に連続関数を挟む．}\n任意のコンパクト集合 $K\\subset V$ に対し，$S=T^{-1}$ の連続性から $S(K)$ はコンパクトである．\n$\\J$ は連続なので $\\mu(K)=\\int_{S(K)}\\J(x)\\dx<\\infty$，また $\\nu(K)<\\infty$ である．\n$V$ は第二可算な局所コンパクト距離空間で，各点のまわりに閉包が $V$ 内でコンパクトな開球をとれる．\n従って両測度は局所有限で，解析学 II の定理10.25により Radon 測度である．\n\n任意の開集合 $G\\subset V$ と任意のコンパクト集合 $K\\subset G$ を固定する．\n解析学 II の補題10.28により，$K$ 上で $1$，台が $G$ に含まれ，$0\\le u\\le1$ となる\n$u\\in\\cc^+(V)$ を選べる．$\\ind_K\\le u\\le\\ind_G$ だから\n\\[\n \\mu(K)\\le\\int_V u\\dd\\mu=\\int_V u\\dd\\nu\\le\\nu(G).\n\\]\n$K$ について上限をとると，内正則性から $\\mu(G)\\le\\nu(G)$．\n$\\mu,\\nu$ を入れ替えれば逆の不等式も従う．\n最後に任意の $B\\in\\mathcal B(V)$ に対し，両測度の外正則性から\n\\[\n \\mu(B)=\\inf_{\\substack{B\\subset G\\subset V\\\\G\\text{ 開}}}\\mu(G)\n       =\\inf_{\\substack{B\\subset G\\subset V\\\\G\\text{ 開}}}\\nu(G)=\\nu(B).\n\\]\nこの議論は $G$ や $V$ の測度が無限でも成り立つ．\\fin",
       "statement_tex": "\\itm{補題}{体積・積分・試験関数の同値性}{entry}\n開集合 $U,V\\subset\\RR$ 間の $C^1$ 微分同相 $T:U\\to V$ に対し，定義\\ref{push}の測度\n$\\mu,\\nu$ が $\\mathcal B(V)$ 上で一致することは，次の各条件と同値である．\n\\begin{enumerate}\n\\item すべての $E\\in\\mathcal B(U)$ に対し $\\lambda_n(T(E))=\\int_E\\J(x)\\dx$．\n\\item すべての非負 Borel 関数 $g:V\\to[0,\\infty]$ に対し \\eqref{cov} が成り立つ．\n\\item すべての $g\\in\\cc^+(V)$ に対し \\eqref{cov} が成り立つ．ここで $\\cc^+(V)$ は\n連続関数 $g:V\\to[0,\\infty)$ で台 $\\supp g=\\overline{\\{g\\ne0\\}}^{\\,V}$ がコンパクトなものの集合である．\n\\end{enumerate}",
       "proof_or_solution_present": true,
       "source_path": "lectures/SPECIAL-002/02.tex",
       "start_line": 29,
-      "end_line": 64,
-      "source_blob_sha": "89cbf92f6103c7ce81b8a830cb4eb1dabc09654d",
+      "end_line": 65,
+      "source_blob_sha": "989f66557c93c2aa77a23383b1b71c0a9fce1cdc",
       "status": "draft",
       "anchor": "entry",
-      "semantic_review": "第2稿自己点検済・独立査読未実施",
+      "semantic_review": "第3稿の対象箇所を自己点検・独立査読未実施",
       "explicit_local_references": [
         "SPECIAL-002-D-2.1"
       ],
@@ -711,10 +737,16 @@
       "literature": [],
       "proof_or_solution_start_line": 38,
       "clarity_revision": {
-        "focus": "試験関数の台、有限化と一意性",
-        "statement_changed": true,
+        "focus": "非負の連続切断、開集合の内正則性、Borel 集合の外正則性。有限な部分への分割を使わない。",
+        "statement_changed": false,
         "proof_or_solution_changed": true
-      }
+      },
+      "rev3_prior_knowledge_ids": [
+        "ANA2-D-10.23",
+        "ANA2-T-10.25",
+        "ANA2-L-10.28"
+      ],
+      "pdf_page": 6
     },
     {
       "id": "SPECIAL-002-L-2.3",
@@ -728,12 +760,12 @@
       "statement_tex": "\\itm{補題}{可算な貼り合わせ}{patch}\n$n\\ge1$ を整数，$U,V\\subset\\RR$ を開集合，$T:U\\to V$ を $C^1$ 微分同相とする．\n$S=T^{-1}$，$\\J=|\\det DT|$ とする．開集合 $X\\subset\\RR$ の開部分集合族を $\\mathcal O(X)$ と書く．\n一つの実数 $C>0$ を固定し，次を仮定する．\n\\begin{equation*}\\label{localbound}\n \\begin{aligned}\n &\\forall a\\in U\\quad\\exists W_a\\in\\mathcal O(U)\\quad a\\in W_a\\quad\\text{かつ}\\\\[-2pt]\n &\\hspace{11mm}\\forall F\\in\\mathcal B(W_a),\\qquad\n     \\lambda_n(T(F))\\le C\\int_F\\J(x)\\dx .\n \\end{aligned}\n \\tag{L}\n\\end{equation*}\nこのとき\n\\begin{equation*}\\label{globalbound}\n \\forall E\\in\\mathcal B(U),\\qquad\n     \\lambda_n(T(E))\\le C\\int_E\\J(x)\\dx .\n \\tag{G1}\n\\end{equation*}\n両式の $\\le$ をともに $\\ge$ に替えた含意も成り立つ．特に $C=1$ で局所的に等号なら，\n全 $E\\in\\mathcal B(U)$ で \\eqref{volgoal} が成り立つ．\nまた，$V$ 上の Borel 測度 $\\mu,\\nu$ に対して\n\\[\n \\left.\n \\begin{aligned}\n &\\forall b\\in V\\quad\\exists O_b\\in\\mathcal O(V)\\quad b\\in O_b\\quad\\text{かつ}\\\\\n &\\qquad\\forall D\\in\\mathcal B(O_b),\\quad\\mu(D)=\\nu(D)\n \\end{aligned}\\right\\}\n \\ \\Longrightarrow\\ \\mu=\\nu\\ \\text{on }\\mathcal B(V).\n\\]",
       "proof_or_solution_present": true,
       "source_path": "lectures/SPECIAL-002/02.tex",
-      "start_line": 66,
-      "end_line": 136,
-      "source_blob_sha": "89cbf92f6103c7ce81b8a830cb4eb1dabc09654d",
+      "start_line": 67,
+      "end_line": 137,
+      "source_blob_sha": "989f66557c93c2aa77a23383b1b71c0a9fce1cdc",
       "status": "draft",
       "anchor": "patch",
-      "semantic_review": "第2稿自己点検済・独立査読未実施",
+      "semantic_review": "第3稿の対象箇所を自己点検・独立査読未実施",
       "explicit_local_references": [],
       "equation_references": [
         "volgoal",
@@ -742,13 +774,14 @@
         "globalbound"
       ],
       "literature": [],
-      "proof_or_solution_start_line": 95,
+      "proof_or_solution_start_line": 96,
       "clarity_revision": {
-        "focus": "固定係数、可算基、非交化、像と積分の和、逆向き・等号・像側の帰結",
-        "statement_changed": true,
-        "proof_or_solution_changed": true,
-        "lean_scope": "patch_bound（可算被覆からの上界）"
-      }
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
+        "proof_or_solution_changed": false
+      },
+      "rev3_prior_knowledge_ids": [],
+      "pdf_page": 7
     },
     {
       "id": "SPECIAL-002-P-2.4",
@@ -762,12 +795,12 @@
       "statement_tex": "\\itm{命題}{完備化と可積分性}{complete}\n開集合 $U,V\\subset\\RR$ 間の $C^1$ 微分同相 $T:U\\to V$ について，定義\\ref{push}の\n$\\mu,\\nu$ が $\\mathcal B(V)$ 上で一致するとする．このとき $T$ は Lebesgue 可測集合を\n両方向に可測集合へ移し，すべての Lebesgue 可測集合 $E\\subset U$ で \\eqref{volgoal} が成り立つ．\nさらに，すべての非負 Lebesgue 可測関数 $g:V\\to[0,\\infty]$ で \\eqref{cov} が成り立つ．\n実数値・複素数値可測関数 $g$ については $g$ と $(g\\circ T)\\J$ の絶対可積分性が同値であり，\n可積分のとき \\eqref{cov} が成り立つ．",
       "proof_or_solution_present": true,
       "source_path": "lectures/SPECIAL-002/02.tex",
-      "start_line": 138,
-      "end_line": 169,
-      "source_blob_sha": "89cbf92f6103c7ce81b8a830cb4eb1dabc09654d",
+      "start_line": 139,
+      "end_line": 170,
+      "source_blob_sha": "989f66557c93c2aa77a23383b1b71c0a9fce1cdc",
       "status": "draft",
       "anchor": "complete",
-      "semantic_review": "第2稿自己点検済・独立査読未実施",
+      "semantic_review": "第3稿の対象箇所を自己点検・独立査読未実施",
       "explicit_local_references": [
         "SPECIAL-002-D-2.1",
         "SPECIAL-002-L-1.2",
@@ -780,12 +813,14 @@
         "cov"
       ],
       "literature": [],
-      "proof_or_solution_start_line": 145,
+      "proof_or_solution_start_line": 146,
       "clarity_revision": {
-        "focus": "両方向の零集合、完備化、絶対可積分性",
-        "statement_changed": true,
-        "proof_or_solution_changed": true
-      }
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
+        "proof_or_solution_changed": false
+      },
+      "rev3_prior_knowledge_ids": [],
+      "pdf_page": 8
     },
     {
       "id": "SPECIAL-002-L-2.5",
@@ -799,23 +834,25 @@
       "statement_tex": "\\itm{補題}{逆写像による片側評価の反転}{reverse}\n$n\\ge1$ を固定する．任意の開集合 $U,V\\subset\\RR$，任意の $C^1$ 微分同相\n$T:U\\to V$ と任意の非負 Borel 関数 $g:V\\to[0,\\infty]$ に対し\n$\\int_Vg(y)\\dy\\le\\int_U g(Tx)\\J(x)\\dx$ が成り立つと仮定する．\nこのとき同じ範囲のすべての組 $(U,V,T,g)$ に対して等号が成り立つ．",
       "proof_or_solution_present": true,
       "source_path": "lectures/SPECIAL-002/02.tex",
-      "start_line": 171,
-      "end_line": 183,
-      "source_blob_sha": "89cbf92f6103c7ce81b8a830cb4eb1dabc09654d",
+      "start_line": 172,
+      "end_line": 184,
+      "source_blob_sha": "989f66557c93c2aa77a23383b1b71c0a9fce1cdc",
       "status": "draft",
       "anchor": "reverse",
-      "semantic_review": "第2稿自己点検済・独立査読未実施",
+      "semantic_review": "第3稿の対象箇所を自己点検・独立査読未実施",
       "explicit_local_references": [
         "SPECIAL-002-L-1.2"
       ],
       "equation_references": [],
       "literature": [],
-      "proof_or_solution_start_line": 176,
+      "proof_or_solution_start_line": 177,
       "clarity_revision": {
-        "focus": "逆写像への適用と重みの相殺",
-        "statement_changed": true,
-        "proof_or_solution_changed": true
-      }
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
+        "proof_or_solution_changed": false
+      },
+      "rev3_prior_knowledge_ids": [],
+      "pdf_page": 8
     },
     {
       "id": "SPECIAL-002-W-2.6",
@@ -829,12 +866,12 @@
       "statement_tex": "\\itm{例題}{試験関数だけでの反転}{testinv}\n補題\\ref{reverse}で，各 $T:U\\to V$ に対する仮定を $g\\in\\cc^+(V)$ に限定しても，\nすべての非負 Borel 関数に対する等号が従うか．",
       "proof_or_solution_present": true,
       "source_path": "lectures/SPECIAL-002/02.tex",
-      "start_line": 185,
-      "end_line": 191,
-      "source_blob_sha": "89cbf92f6103c7ce81b8a830cb4eb1dabc09654d",
+      "start_line": 186,
+      "end_line": 192,
+      "source_blob_sha": "989f66557c93c2aa77a23383b1b71c0a9fce1cdc",
       "status": "draft",
       "anchor": "testinv",
-      "semantic_review": "第2稿自己点検済・独立査読未実施",
+      "semantic_review": "第3稿の対象箇所を自己点検・独立査読未実施",
       "explicit_local_references": [
         "SPECIAL-002-L-2.5",
         "SPECIAL-002-L-2.5",
@@ -842,12 +879,14 @@
       ],
       "equation_references": [],
       "literature": [],
-      "proof_or_solution_start_line": 188,
+      "proof_or_solution_start_line": 189,
       "clarity_revision": {
-        "focus": "合成関数の台のコンパクト性",
-        "statement_changed": true,
-        "proof_or_solution_changed": true
-      }
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
+        "proof_or_solution_changed": false
+      },
+      "rev3_prior_knowledge_ids": [],
+      "pdf_page": 9
     },
     {
       "id": "SPECIAL-002-Q-2.7",
@@ -861,21 +900,23 @@
       "statement_tex": "\\itm{問}{正値性の役割}{zeroj}\n開集合 $U\\subset\\RR$ 上の非負可測関数 $w:U\\to[0,\\infty]$ に対し，\n任意の可測集合 $E\\subset U$ で $\\int_E w\\dx=0\\Rightarrow\\lambda_n(E)=0$\nとなるための必要十分条件を求めよ．",
       "proof_or_solution_present": true,
       "source_path": "lectures/SPECIAL-002/02.tex",
-      "start_line": 193,
-      "end_line": 200,
-      "source_blob_sha": "89cbf92f6103c7ce81b8a830cb4eb1dabc09654d",
+      "start_line": 194,
+      "end_line": 201,
+      "source_blob_sha": "989f66557c93c2aa77a23383b1b71c0a9fce1cdc",
       "status": "draft",
       "anchor": "zeroj",
-      "semantic_review": "第2稿自己点検済・独立査読未実施",
+      "semantic_review": "第3稿の対象箇所を自己点検・独立査読未実施",
       "explicit_local_references": [],
       "equation_references": [],
       "literature": [],
-      "proof_or_solution_start_line": 197,
+      "proof_or_solution_start_line": 198,
       "clarity_revision": {
-        "focus": "正の水準集合の可算和",
-        "statement_changed": true,
-        "proof_or_solution_changed": true
-      }
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
+        "proof_or_solution_changed": false
+      },
+      "rev3_prior_knowledge_ids": [],
+      "pdf_page": 9
     },
     {
       "id": "SPECIAL-002-Q-2.8",
@@ -889,21 +930,23 @@
       "statement_tex": "\\itm{問}{開集合での片側評価}{opens}\n開集合 $V\\subset\\RR$ 上の Borel 測度 $\\mu$ と $\\nu=\\lambda_n|_V$ が，\nすべての開集合 $G\\subset V$ で $\\mu(G)\\le\\nu(G)$ を満たすとする．\n任意の $B\\in\\mathcal B(V)$ で $\\mu(B)\\le\\nu(B)$ を示せ．",
       "proof_or_solution_present": true,
       "source_path": "lectures/SPECIAL-002/02.tex",
-      "start_line": 202,
-      "end_line": 208,
-      "source_blob_sha": "89cbf92f6103c7ce81b8a830cb4eb1dabc09654d",
+      "start_line": 203,
+      "end_line": 209,
+      "source_blob_sha": "989f66557c93c2aa77a23383b1b71c0a9fce1cdc",
       "status": "draft",
       "anchor": "opens",
-      "semantic_review": "第2稿自己点検済・独立査読未実施",
+      "semantic_review": "第3稿の対象箇所を自己点検・独立査読未実施",
       "explicit_local_references": [],
       "equation_references": [],
       "literature": [],
-      "proof_or_solution_start_line": 206,
+      "proof_or_solution_start_line": 207,
       "clarity_revision": {
-        "focus": "外正則性を適用する側",
-        "statement_changed": true,
-        "proof_or_solution_changed": true
-      }
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
+        "proof_or_solution_changed": false
+      },
+      "rev3_prior_knowledge_ids": [],
+      "pdf_page": 9
     },
     {
       "id": "SPECIAL-002-L-3.1",
@@ -928,10 +971,11 @@
       "literature": [],
       "proof_or_solution_start_line": 12,
       "clarity_revision": {
-        "focus": "負の係数で端点が入れ替わる逆像",
-        "statement_changed": true,
-        "proof_or_solution_changed": true
-      }
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 10
     },
     {
       "id": "SPECIAL-002-T-3.2",
@@ -962,10 +1006,11 @@
       "literature": [],
       "proof_or_solution_start_line": 32,
       "clarity_revision": {
-        "focus": "基本行列、積と平行移動、可測関数への拡張",
-        "statement_changed": true,
-        "proof_or_solution_changed": true
-      }
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 10
     },
     {
       "id": "SPECIAL-002-C-3.3",
@@ -990,10 +1035,11 @@
       "literature": [],
       "proof_or_solution_start_line": 70,
       "clarity_revision": {
-        "focus": "局所有限性と有理格子",
-        "statement_changed": true,
-        "proof_or_solution_changed": true
-      }
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 11
     },
     {
       "id": "SPECIAL-002-W-3.4",
@@ -1020,10 +1066,11 @@
       "literature": [],
       "proof_or_solution_start_line": 82,
       "clarity_revision": {
-        "focus": "せん断と伸縮の倍率",
-        "statement_changed": true,
-        "proof_or_solution_changed": true
-      }
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 12
     },
     {
       "id": "SPECIAL-002-Q-3.5",
@@ -1050,10 +1097,11 @@
       "literature": [],
       "proof_or_solution_start_line": 88,
       "clarity_revision": {
-        "focus": "逆数が付く積分の向き",
-        "statement_changed": true,
-        "proof_or_solution_changed": true
-      }
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 12
     },
     {
       "id": "SPECIAL-002-Q-3.6",
@@ -1078,10 +1126,11 @@
       "literature": [],
       "proof_or_solution_start_line": 94,
       "clarity_revision": {
-        "focus": "超平面と完備性",
-        "statement_changed": true,
-        "proof_or_solution_changed": true
-      }
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 12
     },
     {
       "id": "SPECIAL-002-L-4.1",
@@ -1106,10 +1155,11 @@
       "literature": [],
       "proof_or_solution_start_line": 11,
       "clarity_revision": {
-        "focus": "有限被覆の体積が零に収束",
-        "statement_changed": true,
-        "proof_or_solution_changed": true
-      }
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 13
     },
     {
       "id": "SPECIAL-002-T-4.2",
@@ -1142,10 +1192,11 @@
       "literature": [],
       "proof_or_solution_start_line": 32,
       "clarity_revision": {
-        "focus": "閉直方体で仮定した等式を局所有限化して拡張",
-        "statement_changed": true,
-        "proof_or_solution_changed": true
-      }
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 13
     },
     {
       "id": "SPECIAL-002-W-4.3",
@@ -1172,10 +1223,11 @@
       "literature": [],
       "proof_or_solution_start_line": 62,
       "clarity_revision": {
-        "focus": "角度の範囲と微分の行列式",
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
         "statement_changed": false,
-        "proof_or_solution_changed": true
-      }
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 14
     },
     {
       "id": "SPECIAL-002-Q-4.4",
@@ -1200,10 +1252,11 @@
       "literature": [],
       "proof_or_solution_start_line": 72,
       "clarity_revision": {
-        "focus": "稠密可算集合の境界",
-        "statement_changed": true,
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
         "proof_or_solution_changed": false
-      }
+      },
+      "pdf_page": 14
     },
     {
       "id": "SPECIAL-002-Q-4.5",
@@ -1228,10 +1281,11 @@
       "literature": [],
       "proof_or_solution_start_line": 79,
       "clarity_revision": {
-        "focus": "総質量と測度の相違",
-        "statement_changed": true,
-        "proof_or_solution_changed": true
-      }
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 14
     },
     {
       "id": "SPECIAL-002-P-4.6",
@@ -1260,10 +1314,11 @@
       "literature": [],
       "proof_or_solution_start_line": 98,
       "clarity_revision": {
-        "focus": "別証明した公式から境界と連続関数の積分を復元",
-        "statement_changed": true,
-        "proof_or_solution_changed": true
-      }
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 15
     },
     {
       "id": "SPECIAL-002-L-5.1",
@@ -1288,10 +1343,11 @@
       "literature": [],
       "proof_or_solution_start_line": 14,
       "clarity_revision": {
-        "focus": "一変数の区間上の測度同一性",
-        "statement_changed": true,
-        "proof_or_solution_changed": true
-      }
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 16
     },
     {
       "id": "SPECIAL-002-L-5.2",
@@ -1318,10 +1374,11 @@
       "literature": [],
       "proof_or_solution_start_line": 29,
       "clarity_revision": {
-        "focus": "切断の全単射・連結成分ごとの和",
-        "statement_changed": true,
-        "proof_or_solution_changed": true
-      }
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 16
     },
     {
       "id": "SPECIAL-002-T-5.3",
@@ -1359,10 +1416,11 @@
       "literature": [],
       "proof_or_solution_start_line": 55,
       "clarity_revision": {
-        "focus": "有限個の共通近傍と指示関数による局所体積式",
-        "statement_changed": true,
-        "proof_or_solution_changed": true
-      }
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 17
     },
     {
       "id": "SPECIAL-002-W-5.4",
@@ -1389,10 +1447,11 @@
       "literature": [],
       "proof_or_solution_start_line": 91,
       "clarity_revision": {
-        "focus": "和を固定した切断での単調性",
-        "statement_changed": true,
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
         "proof_or_solution_changed": false
-      }
+      },
+      "pdf_page": 17
     },
     {
       "id": "SPECIAL-002-Q-5.5",
@@ -1417,10 +1476,11 @@
       "literature": [],
       "proof_or_solution_start_line": 98,
       "clarity_revision": {
-        "focus": "座標交換の微分による正規化",
-        "statement_changed": true,
-        "proof_or_solution_changed": true
-      }
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 17
     },
     {
       "id": "SPECIAL-002-Q-5.6",
@@ -1447,10 +1507,11 @@
       "literature": [],
       "proof_or_solution_start_line": 105,
       "clarity_revision": {
-        "focus": "二つの成分の像が同じ区間",
-        "statement_changed": true,
-        "proof_or_solution_changed": true
-      }
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 18
     },
     {
       "id": "SPECIAL-002-L-6.1",
@@ -1475,10 +1536,11 @@
       "literature": [],
       "proof_or_solution_start_line": 15,
       "clarity_revision": {
-        "focus": "直径を保つ箱の選択と誤差の総和",
-        "statement_changed": true,
-        "proof_or_solution_changed": true
-      }
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 19
     },
     {
       "id": "SPECIAL-002-T-6.2",
@@ -1513,10 +1575,11 @@
       "literature": [],
       "proof_or_solution_start_line": 49,
       "clarity_revision": {
-        "focus": "tを先に固定し両側を貼り合わせ、無限も処理",
-        "statement_changed": true,
-        "proof_or_solution_changed": true
-      }
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 19
     },
     {
       "id": "SPECIAL-002-W-6.3",
@@ -1541,10 +1604,11 @@
       "literature": [],
       "proof_or_solution_start_line": 82,
       "clarity_revision": {
-        "focus": "帯の半幅と二点間の距離比",
-        "statement_changed": true,
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
         "proof_or_solution_changed": false
-      }
+      },
+      "pdf_page": 20
     },
     {
       "id": "SPECIAL-002-Q-6.4",
@@ -1571,10 +1635,11 @@
       "literature": [],
       "proof_or_solution_start_line": 88,
       "clarity_revision": {
-        "focus": "被覆の係数が消えない場合",
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
         "statement_changed": false,
-        "proof_or_solution_changed": true
-      }
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 20
     },
     {
       "id": "SPECIAL-002-Q-6.5",
@@ -1599,10 +1664,11 @@
       "literature": [],
       "proof_or_solution_start_line": 93,
       "clarity_revision": {
-        "focus": "逆写像評価を元の二点から導出",
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
         "statement_changed": false,
-        "proof_or_solution_changed": true
-      }
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 20
     },
     {
       "id": "SPECIAL-002-D-7.1",
@@ -1611,25 +1677,31 @@
       "lecture": 7,
       "number": "7.1",
       "kind": "定義",
-      "title": "平均をとる核",
-      "full_tex": "\\itm{定義}{平均をとる核}{kernel}\n$n\\ge1$ を整数，$U,V\\subset\\RR$ を開集合，$T:U\\to V$ を $C^1$ 微分同相とし，\n$S=T^{-1}:V\\to U$ とする．$|\\cdot|$ は Euclid ノルムとする．\n$\\rho:\\RR\\to[0,\\infty)$ を連続関数で，台が閉単位球に含まれ，$\\int\\rho=1$ となるものとする．\n例えば $(1-|u|)_+$ をその積分で割ればよい．$r>0$ に対して $\\rho_r(u)=r^{-n}\\rho(u/r)$ とし，\n任意に固定した $g\\in\\cc^+(V)$ に対し $F_r:\\RR\\to[0,\\infty]$ を各 $y\\in\\RR$ で\n\\[\n F_r(y)=\\int_U g(Tx)\\J(x)\\rho_r(Tx-y)\\dx\n\\]\nとおく．$g$ は $V$ の外で $0$ に延長する．台は $V$ に含まれるコンパクト集合であるから，境界の各点の近傍で延長は恒等的に $0$ であり，連続である．",
-      "statement_tex": "\\itm{定義}{平均をとる核}{kernel}\n$n\\ge1$ を整数，$U,V\\subset\\RR$ を開集合，$T:U\\to V$ を $C^1$ 微分同相とし，\n$S=T^{-1}:V\\to U$ とする．$|\\cdot|$ は Euclid ノルムとする．\n$\\rho:\\RR\\to[0,\\infty)$ を連続関数で，台が閉単位球に含まれ，$\\int\\rho=1$ となるものとする．\n例えば $(1-|u|)_+$ をその積分で割ればよい．$r>0$ に対して $\\rho_r(u)=r^{-n}\\rho(u/r)$ とし，\n任意に固定した $g\\in\\cc^+(V)$ に対し $F_r:\\RR\\to[0,\\infty]$ を各 $y\\in\\RR$ で\n\\[\n F_r(y)=\\int_U g(Tx)\\J(x)\\rho_r(Tx-y)\\dx\n\\]\nとおく．$g$ は $V$ の外で $0$ に延長する．台は $V$ に含まれるコンパクト集合であるから，境界の各点の近傍で延長は恒等的に $0$ であり，連続である．",
+      "title": "測度との畳み込みと総和核",
+      "full_tex": "\\itm{定義}{測度との畳み込みと総和核}{kernel}\n$n\\ge1$ を整数とする．$\\RR$ 上の有限 Borel 測度 $\\sigma$ と実数値連続関数\n$k\\in\\cc(\\RR)$ に対し，$y\\in\\RR$ で\n\\[\n (k*\\sigma)(y)=\\int_{\\RR}k(y-z)\\dd\\sigma(z),\\qquad \\check k(y)=k(-y)\n\\]\nと定める．例えば一点 $b\\in\\RR$ に質量 $1$ を置く測度 $\\delta_b$ なら\n$(k*\\delta_b)(y)=k(y-b)$ である．$\\dd\\sigma(z)=h(z)\\dz$ の場合は\n非負可積分関数 $h$ との通常の畳み込み $(k*h)(y)=\\int_{\\RR} k(y-z)h(z)\\dz$ になる．一般の $\\sigma$ に密度の存在は仮定しない．\n\nここでいう\\textbf{総和核}（近似単位）は，可積分関数の族 $(k_r)_{r>0}$ で，\n任意の $r>0$ と任意の $\\eta>0$ について次を満たすものである\\cite{stein}．\n\\[\n \\int_{\\RR}k_r(u)\\dd u=1,\\qquad \\sup_{s>0}\\int_{\\RR}|k_s(u)|\\dd u<\\infty,\\qquad\n \\lim_{s\\downarrow0}\\int_{|u|\\ge\\eta}|k_s(u)|\\dd u=0 .\n\\]\n以下では，閉単位球に台を持つ非負連続関数 $\\rho$ を $\\int_{\\RR}\\rho(u)\\dd u=1$ と選び，\n$\\rho_r(u)=r^{-n}\\rho(u/r)$ とおく．例えば $t_+=\\max(t,0)$ として $(1-|u|)_+$ をその積分で割ればよい．\n定理\\ref{affine}により積分も絶対積分も $1$ であり，$r<\\eta$ なら最後の積分は零である．\n従って $(\\rho_r)$ も $(\\check\\rho_r)$ も総和核である．",
+      "statement_tex": "\\itm{定義}{測度との畳み込みと総和核}{kernel}\n$n\\ge1$ を整数とする．$\\RR$ 上の有限 Borel 測度 $\\sigma$ と実数値連続関数\n$k\\in\\cc(\\RR)$ に対し，$y\\in\\RR$ で\n\\[\n (k*\\sigma)(y)=\\int_{\\RR}k(y-z)\\dd\\sigma(z),\\qquad \\check k(y)=k(-y)\n\\]\nと定める．例えば一点 $b\\in\\RR$ に質量 $1$ を置く測度 $\\delta_b$ なら\n$(k*\\delta_b)(y)=k(y-b)$ である．$\\dd\\sigma(z)=h(z)\\dz$ の場合は\n非負可積分関数 $h$ との通常の畳み込み $(k*h)(y)=\\int_{\\RR} k(y-z)h(z)\\dz$ になる．一般の $\\sigma$ に密度の存在は仮定しない．\n\nここでいう\\textbf{総和核}（近似単位）は，可積分関数の族 $(k_r)_{r>0}$ で，\n任意の $r>0$ と任意の $\\eta>0$ について次を満たすものである\\cite{stein}．\n\\[\n \\int_{\\RR}k_r(u)\\dd u=1,\\qquad \\sup_{s>0}\\int_{\\RR}|k_s(u)|\\dd u<\\infty,\\qquad\n \\lim_{s\\downarrow0}\\int_{|u|\\ge\\eta}|k_s(u)|\\dd u=0 .\n\\]\n以下では，閉単位球に台を持つ非負連続関数 $\\rho$ を $\\int_{\\RR}\\rho(u)\\dd u=1$ と選び，\n$\\rho_r(u)=r^{-n}\\rho(u/r)$ とおく．例えば $t_+=\\max(t,0)$ として $(1-|u|)_+$ をその積分で割ればよい．\n定理\\ref{affine}により積分も絶対積分も $1$ であり，$r<\\eta$ なら最後の積分は零である．\n従って $(\\rho_r)$ も $(\\check\\rho_r)$ も総和核である．",
       "proof_or_solution_present": false,
       "source_path": "lectures/SPECIAL-002/07.tex",
       "start_line": 7,
-      "end_line": 16,
-      "source_blob_sha": "b39fa6ea45ea3cdb354654738bdada72da6a2a9b",
+      "end_line": 26,
+      "source_blob_sha": "c34a5df8b9b73858a4ee0a2febdae3aa6ae1277c",
       "status": "draft",
       "anchor": "kernel",
-      "semantic_review": "第2稿自己点検済・独立査読未実施",
-      "explicit_local_references": [],
+      "semantic_review": "第3稿の対象箇所を自己点検・独立査読未実施",
+      "explicit_local_references": [
+        "SPECIAL-002-T-3.2"
+      ],
       "equation_references": [],
-      "literature": [],
+      "literature": [
+        "stein"
+      ],
       "clarity_revision": {
-        "focus": "核の始域と零延長",
+        "focus": "有限測度との畳み込み、核の反転、近似単位の三条件。",
         "statement_changed": true,
-        "proof_or_solution_changed": null
-      }
+        "proof_or_solution_changed": false
+      },
+      "rev3_prior_knowledge_ids": [],
+      "pdf_page": 21
     },
     {
       "id": "SPECIAL-002-L-7.2",
@@ -1638,28 +1710,35 @@
       "lecture": 7,
       "number": "7.2",
       "kind": "補題",
-      "title": "平均を全部足す",
-      "full_tex": "\\itm{補題}{平均を全部足す}{mass}\n$r>0$ によらず $\\int_{\\RR}F_r(y)\\dy=\\int_U g(Tx)\\J(x)\\dx$ である．\n\\pf 任意の $r>0$ と $x\\in U$ について，$y\\mapsto(Tx-y)/r$ の線形部分の行列式の絶対値は\n$r^{-n}$ である．従って定理\\ref{affine}より\n$\\int_{\\RR}\\rho_r(Tx-y)\\dy=\\int_{\\RR}\\rho(u)\\dd u=1$．\n$(x,y)$ の非負 Borel 関数に Tonelli の定理を用いると $F_r$ は可測で\n\\[\n \\int_{\\RR}F_r(y)\\dy\n =\\int_U g(Tx)\\J(x)\\left(\\int_{\\RR}\\rho_r(Tx-y)\\dy\\right)\\dx\n =\\int_U g(Tx)\\J(x)\\dx .\n\\]\\fin",
-      "statement_tex": "\\itm{補題}{平均を全部足す}{mass}\n$r>0$ によらず $\\int_{\\RR}F_r(y)\\dy=\\int_U g(Tx)\\J(x)\\dx$ である．",
+      "title": "総和核による測度の復元",
+      "full_tex": "\\itm{補題}{総和核による測度の復元}{mass}\n定義\\ref{kernel}の任意の $\\sigma,\\rho$ と $r>0$ に対し $H_r=\\check\\rho_r*\\sigma$ とする．\n任意の $r>0$ で $\\int_{\\RR}H_r(y)\\dy=\\sigma(\\RR)$ であり，任意の $\\varphi\\in\\cc(\\RR)$ に対し\n\\begin{equation}\\label{testlimit}\n \\lim_{r\\downarrow0}\\int_{\\RR}\\varphi(y)H_r(y)\\dy\n       =\\int_{\\RR}\\varphi(z)\\dd\\sigma(z).\n\\end{equation}\n\\pf $H_r(y)=\\int_{\\RR}\\rho_r(z-y)\\dd\\sigma(z)$ である．各 $z$ で核の $y$ 積分は $1$ だから，\nTonelli の定理で順序を替えると全質量の等式を得る．任意の $\\varphi\\in\\cc(\\RR)$ を固定する．\n絶対積分は $\\norm{\\varphi}_\\infty\\sigma(\\RR)$ 以下なので，Fubini の定理と $u=z-y$ により\n\\[\n \\int_{\\RR}\\varphi(y)H_r(y)\\dy\n =\\int_{\\RR}\\left(\\int_{\\RR}\\rho_r(u)\\varphi(z-u)\\dd u\\right)\\dd\\sigma(z)\n =\\int_{\\RR}(\\rho_r*\\varphi)(z)\\dd\\sigma(z).\n\\]\n核が非負で積分が $1$ だから，任意の $z\\in\\RR$ に対し\n\\[\n |(\\rho_r*\\varphi)(z)-\\varphi(z)|\n \\le\\sup_{|u|\\le r}|\\varphi(z-u)-\\varphi(z)|.\n\\]\n$\\varphi$ は一様連続なので，右辺は $z$ について一様に零へ収束する．\n$\\sigma$ は有限だから \\eqref{testlimit} が従う．\\fin",
+      "statement_tex": "\\itm{補題}{総和核による測度の復元}{mass}\n定義\\ref{kernel}の任意の $\\sigma,\\rho$ と $r>0$ に対し $H_r=\\check\\rho_r*\\sigma$ とする．\n任意の $r>0$ で $\\int_{\\RR}H_r(y)\\dy=\\sigma(\\RR)$ であり，任意の $\\varphi\\in\\cc(\\RR)$ に対し\n\\begin{equation}\\label{testlimit}\n \\lim_{r\\downarrow0}\\int_{\\RR}\\varphi(y)H_r(y)\\dy\n       =\\int_{\\RR}\\varphi(z)\\dd\\sigma(z).\n\\end{equation}",
       "proof_or_solution_present": true,
       "source_path": "lectures/SPECIAL-002/07.tex",
-      "start_line": 18,
-      "end_line": 28,
-      "source_blob_sha": "b39fa6ea45ea3cdb354654738bdada72da6a2a9b",
+      "start_line": 28,
+      "end_line": 49,
+      "source_blob_sha": "c34a5df8b9b73858a4ee0a2febdae3aa6ae1277c",
       "status": "draft",
       "anchor": "mass",
-      "semantic_review": "第2稿自己点検済・独立査読未実施",
+      "semantic_review": "第3稿の対象箇所を自己点検・独立査読未実施",
       "explicit_local_references": [
-        "SPECIAL-002-T-3.2"
+        "SPECIAL-002-D-7.1"
       ],
-      "equation_references": [],
+      "equation_references": [
+        "testlimit"
+      ],
       "literature": [],
-      "proof_or_solution_start_line": 20,
+      "proof_or_solution_start_line": 35,
       "clarity_revision": {
-        "focus": "平行移動・縮尺と順序交換",
-        "statement_changed": false,
+        "focus": "全質量の保存、Fubini、試験関数に移した総和核の一様近似。",
+        "statement_changed": true,
         "proof_or_solution_changed": true
-      }
+      },
+      "rev3_prior_knowledge_ids": [
+        "ANA2-T-13.1",
+        "ANA2-T-13.2"
+      ],
+      "pdf_page": 21
     },
     {
       "id": "SPECIAL-002-L-7.3",
@@ -1669,27 +1748,29 @@
       "number": "7.3",
       "kind": "補題",
       "title": "拡大後の台の一様評価",
-      "full_tex": "\\itm{補題}{拡大後の台の一様評価}{support}\n定義\\ref{kernel}で $K=\\supp g\\ne\\varnothing$ とし，$s>0$ に対し\n$K_s=\\{y\\in\\RR:\\dist(y,K)\\le s\\}$ とおく．ある $\\delta>0$ と $L>0$ が存在し，\n$K_{2\\delta}\\subset V$ かつ，すべての $0<r<\\delta$ に対して $\\supp F_r\\subset K_\\delta$ となり，\nさらにすべての $y\\in K_\\delta,\\ x\\in U$ について\n\\[\n g(Tx)\\J(x)\\rho_r(Tx-y)>0\\quad\\Longrightarrow\\quad\n \\left|\\frac{x-S(y)}r\\right|\\le L .\n\\]\n\\pf $K$ のコンパクト性から $K_{2\\delta}\\subset V$ と選べる．被積分関数が正なら\n$Tx\\in K$ かつ $|Tx-y|\\le r$ なので $y\\in K_\\delta$．その外では $F_r=0$ であり，$K_\\delta$ は閉だから台もここに含まれる．\n$y\\in K_\\delta$ とし，被積分関数が正となる $x\\in U$ に対して $z=(x-S(y))/r$ とおく．$y$ と $Tx$ を結ぶ線分は\n$K_{2\\delta}$ に含まれる．この集合はコンパクトで $DS$ は連続だから，その上で $\\norm{DS}$ の上界を $L>0$ とすれば\n\\[\n |z|=r^{-1}|S(Tx)-S(y)|\\le Lr^{-1}|Tx-y|\\le L .\n\\]\n$L$ は $K$ と $\\delta$ を固定した段階で選べる．\\fin",
-      "statement_tex": "\\itm{補題}{拡大後の台の一様評価}{support}\n定義\\ref{kernel}で $K=\\supp g\\ne\\varnothing$ とし，$s>0$ に対し\n$K_s=\\{y\\in\\RR:\\dist(y,K)\\le s\\}$ とおく．ある $\\delta>0$ と $L>0$ が存在し，\n$K_{2\\delta}\\subset V$ かつ，すべての $0<r<\\delta$ に対して $\\supp F_r\\subset K_\\delta$ となり，\nさらにすべての $y\\in K_\\delta,\\ x\\in U$ について\n\\[\n g(Tx)\\J(x)\\rho_r(Tx-y)>0\\quad\\Longrightarrow\\quad\n \\left|\\frac{x-S(y)}r\\right|\\le L .\n\\]",
+      "full_tex": "\\itm{補題}{拡大後の台の一様評価}{support}\n$C^1$ 微分同相 $T:U\\to V$，$g\\in\\cc^+(V)$，$F_r$ を式 \\eqref{convolved} のようにとる．\n$K=\\supp g\\ne\\varnothing$ とし，$s>0$ に対し\n$K_s=\\{y\\in\\RR:\\dist(y,K)\\le s\\}$ とおく．ある $\\delta>0$ と $L>0$ が存在し，\n$K_{2\\delta}\\subset V$ かつ，すべての $0<r<\\delta$ に対して $\\supp F_r\\subset K_\\delta$ となり，\nさらにすべての $y\\in K_\\delta,\\ x\\in U$ について\n\\[\n g(Tx)\\J(x)\\rho_r(Tx-y)>0\\quad\\Longrightarrow\\quad\n \\left|\\frac{x-S(y)}r\\right|\\le L .\n\\]\n\\pf $K$ のコンパクト性から $K_{2\\delta}\\subset V$ と選べる．被積分関数が正なら\n$Tx\\in K$ かつ $|Tx-y|\\le r$ なので $y\\in K_\\delta$．その外では $F_r=0$ であり，$K_\\delta$ は閉だから台もここに含まれる．\n$y\\in K_\\delta$ とし，被積分関数が正となる $x\\in U$ に対して $z=(x-S(y))/r$ とおく．$y$ と $Tx$ を結ぶ線分は\n$K_{2\\delta}$ に含まれる．この集合はコンパクトで $DS$ は連続だから，その上で $\\norm{DS}$ の上界を $L>0$ とすれば\n\\[\n |z|=r^{-1}|S(Tx)-S(y)|\\le Lr^{-1}|Tx-y|\\le L .\n\\]\n$L$ は $K$ と $\\delta$ を固定した段階で選べる．\\fin",
+      "statement_tex": "\\itm{補題}{拡大後の台の一様評価}{support}\n$C^1$ 微分同相 $T:U\\to V$，$g\\in\\cc^+(V)$，$F_r$ を式 \\eqref{convolved} のようにとる．\n$K=\\supp g\\ne\\varnothing$ とし，$s>0$ に対し\n$K_s=\\{y\\in\\RR:\\dist(y,K)\\le s\\}$ とおく．ある $\\delta>0$ と $L>0$ が存在し，\n$K_{2\\delta}\\subset V$ かつ，すべての $0<r<\\delta$ に対して $\\supp F_r\\subset K_\\delta$ となり，\nさらにすべての $y\\in K_\\delta,\\ x\\in U$ について\n\\[\n g(Tx)\\J(x)\\rho_r(Tx-y)>0\\quad\\Longrightarrow\\quad\n \\left|\\frac{x-S(y)}r\\right|\\le L .\n\\]",
       "proof_or_solution_present": true,
       "source_path": "lectures/SPECIAL-002/07.tex",
-      "start_line": 30,
-      "end_line": 46,
-      "source_blob_sha": "b39fa6ea45ea3cdb354654738bdada72da6a2a9b",
+      "start_line": 73,
+      "end_line": 90,
+      "source_blob_sha": "c34a5df8b9b73858a4ee0a2febdae3aa6ae1277c",
       "status": "draft",
       "anchor": "support",
-      "semantic_review": "第2稿自己点検済・独立査読未実施",
-      "explicit_local_references": [
-        "SPECIAL-002-D-7.1"
+      "semantic_review": "第3稿の対象箇所を自己点検・独立査読未実施",
+      "explicit_local_references": [],
+      "equation_references": [
+        "convolved"
       ],
-      "equation_references": [],
       "literature": [],
-      "proof_or_solution_start_line": 39,
+      "proof_or_solution_start_line": 83,
       "clarity_revision": {
-        "focus": "台と逆微分の一様上界",
+        "focus": "膨張後の台を押さえる定数の一様性。",
         "statement_changed": true,
-        "proof_or_solution_changed": true
-      }
+        "proof_or_solution_changed": false
+      },
+      "rev3_prior_knowledge_ids": [],
+      "pdf_page": 22
     },
     {
       "id": "SPECIAL-002-T-7.4",
@@ -1698,37 +1779,46 @@
       "lecture": 7,
       "number": "7.4",
       "kind": "定理",
-      "title": "証明四　優収束による局所平均法",
-      "full_tex": "\\itm{定理}{証明四　優収束による局所平均法}{averaging}\n開集合 $U,V\\subset\\RR$ 間の $C^1$ 微分同相 $T:U\\to V$ と任意の非負 Lebesgue 可測関数\n$g:V\\to[0,\\infty]$ に対して \\eqref{cov} が成り立つ．\n\\pf 補題\\ref{entry}の 3 を示すため，まず $g\\in\\cc^+(V)$ を任意にとる．$g=0$ なら両辺は零である．\n以下 $K\\ne\\varnothing$ とし，補題\\ref{support}の $\\delta,L$ を固定する．\n任意の $y\\in K_\\delta$ に対し $a=S(y)$ とおく．$0<r<\\delta$ で定理\\ref{affine}により\n$x=a+rz$ と置くと，$r^n$ と $r^{-n}$ が打ち消し合い\n\\[\n F_r(y)=\\int_{(U-a)/r} g(T(a+rz))\\J(a+rz)\n       \\rho\\left(\\frac{T(a+rz)-T(a)}r\\right)\\dz .\n\\]\n定義域外で被積分関数を $0$ とする．$U$ は開で $a\\in U$ だから，各 $z\\in\\RR$ に対し $r$ が十分小さければ $a+rz\\in U$．\n微分可能性より被積分関数は $g(y)\\J(a)\\rho(DT(a)z)$ に収束する．\n$S(K)$ はコンパクトなので $M=\\sup_{x\\in S(K)}g(Tx)\\J(x)$ は有限である．\n$g(Tx)>0$ なら $x\\in S(K)$ であり，補題\\ref{support}より $z$ に関する可積分な支配関数は\n$M\\norm{\\rho}_\\infty\\ind_{\\{|z|\\le L\\}}$ でよい．従って優収束と定理\\ref{affine}から\n\\[\n \\lim_{r\\downarrow0}F_r(y)\n   =g(y)\\J(a)\\int_{\\RR}\\rho(DT(a)z)\\dz\n   =g(y)\\J(a)\\frac1{\\J(a)}=g(y).\n\\]\n$K_\\delta$ の外でも極限は $0=g(y)$．同じ支配関数の積分を $C$ とすれば\n$F_r\\le C\\ind_{K_\\delta}$．$K_\\delta$ は有界で，この右辺も可積分である．\n任意の $r_j\\downarrow0$（$r_1<\\delta$）について，補題\\ref{mass}と $y$ に関する優収束から\n\\[\n \\int_U g(Tx)\\J(x)\\dx\n =\\lim_{j\\to\\infty}\\int_{\\RR} F_{r_j}(y)\\dy\n =\\int_{\\RR}g(y)\\dy=\\int_Vg(y)\\dy .\n\\]\n従って補題\\ref{entry}の 3 から $\\mu=\\nu$ を得る．命題\\ref{complete}で一般の $g$ へ拡張できる．\\fin",
-      "statement_tex": "\\itm{定理}{証明四　優収束による局所平均法}{averaging}\n開集合 $U,V\\subset\\RR$ 間の $C^1$ 微分同相 $T:U\\to V$ と任意の非負 Lebesgue 可測関数\n$g:V\\to[0,\\infty]$ に対して \\eqref{cov} が成り立つ．",
+      "title": "証明四　総和核による測度の同定",
+      "full_tex": "\\itm{定理}{証明四　総和核による測度の同定}{averaging}\n開集合 $U,V\\subset\\RR$ 間の $C^1$ 微分同相 $T:U\\to V$ と任意の非負 Lebesgue 可測関数\n$g:V\\to[0,\\infty]$ に対して \\eqref{cov} が成り立つ．\n\\pf まず任意の $g\\in\\cc^+(V)$ を固定し，式 \\eqref{convolved} の $\\sigma_g,F_r$ を考える．\n$g=0$ の場合は明らかなので $K=\\supp g\\ne\\varnothing$ とする．\n任意の実数値関数 $\\varphi\\in\\cc(\\RR)$ を固定し，同じ数の極限を二度求める．\n\n\\stitle{第一の計算　測度の側から．}\n補題\\ref{mass}を $\\sigma_g$ に適用すると\n\\begin{equation}\\label{frommeasure}\n \\lim_{r\\downarrow0}\\int_{\\RR}\\varphi(y)F_r(y)\\dy\n       =\\int_{\\RR}\\varphi\\dd\\sigma_g=\\int_V\\varphi g\\dd\\mu .\n\\end{equation}\nここまで $T$ の微分可能性は平均の計算に使っていない．\n\n\\stitle{第二の計算　接写像の側から．}\n補題\\ref{support}の $\\delta,L$ をとる．任意の $y\\in K_\\delta$ を固定し，\n$a=S(y)$，$A=DT(a)$ とおく．任意の $0<r<\\delta$ に対し，式 \\eqref{convolved} の最後の積分で\n$x=a+rz$ とおく．定理\\ref{affine}で生じる $r^n$ が核の $r^{-n}$ と相殺し，\n\\[\n F_r(y)=\\int_{(U-a)/r}g(T(a+rz))\\J(a+rz)\n          \\rho\\left(\\frac{T(a+rz)-T(a)}{r}\\right)\\dz .\n\\]\n被積分関数は $(U-a)/r$ の外で零とする．任意の $z\\in\\RR$ に対して $a+rz$ はやがて $U$ に入り，\n差商は $Az$ に収束する．従って被積分関数は $g(y)\\J(a)\\rho(Az)$ に収束する．\n\n$S(K)$ はコンパクトなので $M=\\max_{x\\in S(K)}g(Tx)\\J(x)$ は有限である．\n$g(Tx)>0$ なら $x\\in S(K)$ だから，補題\\ref{support}より\n$D(z)=M\\norm{\\rho}_\\infty\\ind_{\\{|z|\\le L\\}}$ が $r,y$ によらない可積分な支配関数となる．\n従って優収束定理と，可逆な線形写像 $A$ に対する定理\\ref{affine}より\n\\[\n \\lim_{r\\downarrow0}F_r(y)\n   =g(y)\\J(a)\\int_{\\RR}\\rho(Az)\\dz\n   =g(y)\\,\\frac{|\\det A|}{|\\det A|}=g(y).\n\\]\n$y\\notin K_\\delta$ でも両辺は零である．さらに $C=\\int_{\\RR}D(z)\\dz$ とすれば\n$0\\le F_r\\le C\\ind_{K_\\delta}$ である．従って $|\\varphi F_r|$ も\n$\\norm{\\varphi}_\\infty C\\ind_{K_\\delta}$ で抑えられる．今度は $y$ について優収束定理を使い，\n\\begin{equation}\\label{fromlinear}\n \\lim_{r\\downarrow0}\\int_{\\RR}\\varphi(y)F_r(y)\\dy=\\int_V\\varphi(y)g(y)\\dy .\n\\end{equation}\n二度の優収束は $0<r_j<\\delta$，$r_j\\to0$ となる任意の列 $(r_j)_{j\\ge1}$ に適用した．\n\n\\stitle{同じ極限を比べる．}\n式 \\eqref{frommeasure} と \\eqref{fromlinear} より $\\int_V\\varphi g\\dd\\mu=\\int_V\\varphi g\\dd\\nu$．\n特に解析学 II の補題10.28で $K$ 上 $1$ となる $\\varphi\\in\\cc^+(V)$ を選び，零延長して使えば\n$\\int_V g\\dd\\mu=\\int_V g\\dd\\nu$ となる．これは任意の $g\\in\\cc^+(V)$ について成り立つ．\n式 \\eqref{pushint} と補題\\ref{entry}から $\\mu=\\nu$，命題\\ref{complete}から結論を得る．\\fin",
+      "statement_tex": "\\itm{定理}{証明四　総和核による測度の同定}{averaging}\n開集合 $U,V\\subset\\RR$ 間の $C^1$ 微分同相 $T:U\\to V$ と任意の非負 Lebesgue 可測関数\n$g:V\\to[0,\\infty]$ に対して \\eqref{cov} が成り立つ．",
       "proof_or_solution_present": true,
       "source_path": "lectures/SPECIAL-002/07.tex",
-      "start_line": 48,
-      "end_line": 77,
-      "source_blob_sha": "b39fa6ea45ea3cdb354654738bdada72da6a2a9b",
+      "start_line": 92,
+      "end_line": 139,
+      "source_blob_sha": "c34a5df8b9b73858a4ee0a2febdae3aa6ae1277c",
       "status": "draft",
       "anchor": "averaging",
-      "semantic_review": "第2稿自己点検済・独立査読未実施",
+      "semantic_review": "第3稿の対象箇所を自己点検・独立査読未実施",
       "explicit_local_references": [
-        "SPECIAL-002-L-2.2",
-        "SPECIAL-002-L-7.3",
-        "SPECIAL-002-T-3.2",
-        "SPECIAL-002-L-7.3",
-        "SPECIAL-002-T-3.2",
         "SPECIAL-002-L-7.2",
+        "SPECIAL-002-L-7.3",
+        "SPECIAL-002-T-3.2",
+        "SPECIAL-002-L-7.3",
+        "SPECIAL-002-T-3.2",
         "SPECIAL-002-L-2.2",
         "SPECIAL-002-P-2.4"
       ],
       "equation_references": [
-        "cov"
+        "cov",
+        "convolved",
+        "convolved",
+        "frommeasure",
+        "fromlinear",
+        "pushint"
       ],
       "literature": [],
-      "proof_or_solution_start_line": 51,
+      "proof_or_solution_start_line": 95,
       "clarity_revision": {
-        "focus": "二段階の優収束と両積分の一致",
+        "focus": "有限測度の復元と線形化で得る試験関数との積分の極限を照合。",
         "statement_changed": true,
         "proof_or_solution_changed": true
-      }
+      },
+      "rev3_prior_knowledge_ids": [
+        "ANA2-T-8.4",
+        "ANA2-L-10.28"
+      ],
+      "pdf_page": 22
     },
     {
       "id": "SPECIAL-002-W-7.5",
@@ -1742,12 +1832,12 @@
       "statement_tex": "\\itm{例題}{縮める写像と広がる台}{largekernel}\n$n=1,\\ U=V=\\R,\\ T(x)=x/2$ とする．$\\rho(u)=(1-|u|)_+$ のとき，拡大後の核は\n$|z|\\le1$ だけで積分してよいか．",
       "proof_or_solution_present": true,
       "source_path": "lectures/SPECIAL-002/07.tex",
-      "start_line": 79,
-      "end_line": 85,
-      "source_blob_sha": "b39fa6ea45ea3cdb354654738bdada72da6a2a9b",
+      "start_line": 141,
+      "end_line": 147,
+      "source_blob_sha": "c34a5df8b9b73858a4ee0a2febdae3aa6ae1277c",
       "status": "draft",
       "anchor": "largekernel",
-      "semantic_review": "第2稿自己点検済・独立査読未実施",
+      "semantic_review": "第3稿の対象箇所を自己点検・独立査読未実施",
       "explicit_local_references": [
         "SPECIAL-002-L-7.3"
       ],
@@ -1755,12 +1845,14 @@
       "literature": [
         "netuka"
       ],
-      "proof_or_solution_start_line": 82,
+      "proof_or_solution_start_line": 144,
       "clarity_revision": {
-        "focus": "拡大後の台と不足する二つの面積",
-        "statement_changed": true,
+        "focus": "収縮の例と台の逆像。",
+        "statement_changed": false,
         "proof_or_solution_changed": false
-      }
+      },
+      "rev3_prior_knowledge_ids": [],
+      "pdf_page": 23
     },
     {
       "id": "SPECIAL-002-Q-7.6",
@@ -1774,23 +1866,25 @@
       "statement_tex": "\\itm{問}{逆写像を使う箇所}{inversecontrol}\n補題\\ref{support}で $K_{2\\delta}$ 上の $DS$ の有界性は，どの変数の支配に使ったか．",
       "proof_or_solution_present": true,
       "source_path": "lectures/SPECIAL-002/07.tex",
-      "start_line": 87,
-      "end_line": 90,
-      "source_blob_sha": "b39fa6ea45ea3cdb354654738bdada72da6a2a9b",
+      "start_line": 149,
+      "end_line": 152,
+      "source_blob_sha": "c34a5df8b9b73858a4ee0a2febdae3aa6ae1277c",
       "status": "draft",
       "anchor": "inversecontrol",
-      "semantic_review": "第2稿自己点検済・独立査読未実施",
+      "semantic_review": "第3稿の対象箇所を自己点検・独立査読未実施",
       "explicit_local_references": [
         "SPECIAL-002-L-7.3"
       ],
       "equation_references": [],
       "literature": [],
-      "proof_or_solution_start_line": 89,
+      "proof_or_solution_start_line": 151,
       "clarity_revision": {
-        "focus": "逆微分が支配する変数",
-        "statement_changed": true,
+        "focus": "二つの変数の支配を区別。",
+        "statement_changed": false,
         "proof_or_solution_changed": false
-      }
+      },
+      "rev3_prior_knowledge_ids": [],
+      "pdf_page": 23
     },
     {
       "id": "SPECIAL-002-Q-7.7",
@@ -1800,28 +1894,32 @@
       "number": "7.7",
       "kind": "問",
       "title": "平均の質量",
-      "full_tex": "\\itm{問}{平均の質量}{normalization}\n定義\\ref{kernel}の規格化を $\\int_{\\RR}\\rho(u)\\dd u=c$（$0<c<\\infty$）に替えたとき，どの式が変わるか．\n\\sol 補題\\ref{mass}の右辺は $c$ 倍となり，点ごとの極限も $cg(y)$ となる．\n従って $c\\int_Ug(Tx)\\J(x)\\dx=c\\int_Vg(y)\\dy$ であり，両辺を $c$ で割れば同じ公式を得る．\\fin",
+      "full_tex": "\\itm{問}{平均の質量}{normalization}\n定義\\ref{kernel}の規格化を $\\int_{\\RR}\\rho(u)\\dd u=c$（$0<c<\\infty$）に替えたとき，どの式が変わるか．\n\\sol 全質量は $c\\sigma_g(\\RR)$ となり，式 \\eqref{frommeasure} の右辺は $c\\int_V\\varphi g\\dd\\mu$ となる．\n線形写像 $A$ に対しても $\\int\\rho(Az)\\dz=c/|\\det A|$ となるから，点ごとの極限は\n$cg(y)$ で，式 \\eqref{fromlinear} の右辺も $c$ 倍である．両辺を $c$ で割れば同じ公式を得る．\\fin",
       "statement_tex": "\\itm{問}{平均の質量}{normalization}\n定義\\ref{kernel}の規格化を $\\int_{\\RR}\\rho(u)\\dd u=c$（$0<c<\\infty$）に替えたとき，どの式が変わるか．",
       "proof_or_solution_present": true,
       "source_path": "lectures/SPECIAL-002/07.tex",
-      "start_line": 92,
-      "end_line": 95,
-      "source_blob_sha": "b39fa6ea45ea3cdb354654738bdada72da6a2a9b",
+      "start_line": 154,
+      "end_line": 158,
+      "source_blob_sha": "c34a5df8b9b73858a4ee0a2febdae3aa6ae1277c",
       "status": "draft",
       "anchor": "normalization",
-      "semantic_review": "第2稿自己点検済・独立査読未実施",
+      "semantic_review": "第3稿の対象箇所を自己点検・独立査読未実施",
       "explicit_local_references": [
-        "SPECIAL-002-D-7.1",
-        "SPECIAL-002-L-7.2"
+        "SPECIAL-002-D-7.1"
       ],
-      "equation_references": [],
+      "equation_references": [
+        "frommeasure",
+        "fromlinear"
+      ],
       "literature": [],
-      "proof_or_solution_start_line": 94,
+      "proof_or_solution_start_line": 156,
       "clarity_revision": {
-        "focus": "規格化定数の相殺",
-        "statement_changed": true,
+        "focus": "規格化を変えたときの両極限と全質量。",
+        "statement_changed": false,
         "proof_or_solution_changed": true
-      }
+      },
+      "rev3_prior_knowledge_ids": [],
+      "pdf_page": 23
     },
     {
       "id": "SPECIAL-002-T-8.1",
@@ -1837,7 +1935,7 @@
       "source_path": "lectures/SPECIAL-002/08.tex",
       "start_line": 8,
       "end_line": 68,
-      "source_blob_sha": "2905ffcc136c72113f21c523a775ef55c8731427",
+      "source_blob_sha": "3358db3f496fd799e11676528eb3c1a542e0aa9e",
       "status": "draft",
       "anchor": "fatou",
       "semantic_review": "第2稿自己点検済・独立査読未実施",
@@ -1856,10 +1954,11 @@
       "literature": [],
       "proof_or_solution_start_line": 11,
       "clarity_revision": {
-        "focus": "二度の下極限の変数、逆写像用の関数の台と相殺",
-        "statement_changed": true,
-        "proof_or_solution_changed": true
-      }
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 25
     },
     {
       "id": "SPECIAL-002-W-8.2",
@@ -1875,7 +1974,7 @@
       "source_path": "lectures/SPECIAL-002/08.tex",
       "start_line": 76,
       "end_line": 79,
-      "source_blob_sha": "2905ffcc136c72113f21c523a775ef55c8731427",
+      "source_blob_sha": "3358db3f496fd799e11676528eb3c1a542e0aa9e",
       "status": "draft",
       "anchor": "half",
       "semantic_review": "第2稿自己点検済・独立査読未実施",
@@ -1884,10 +1983,11 @@
       "literature": [],
       "proof_or_solution_start_line": 78,
       "clarity_revision": {
-        "focus": "区間長と逆倍率",
-        "statement_changed": true,
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
         "proof_or_solution_changed": false
-      }
+      },
+      "pdf_page": 26
     },
     {
       "id": "SPECIAL-002-Q-8.3",
@@ -1903,7 +2003,7 @@
       "source_path": "lectures/SPECIAL-002/08.tex",
       "start_line": 81,
       "end_line": 86,
-      "source_blob_sha": "2905ffcc136c72113f21c523a775ef55c8731427",
+      "source_blob_sha": "3358db3f496fd799e11676528eb3c1a542e0aa9e",
       "status": "draft",
       "anchor": "openstart",
       "semantic_review": "第2稿自己点検済・独立査読未実施",
@@ -1912,10 +2012,11 @@
       "literature": [],
       "proof_or_solution_start_line": 83,
       "clarity_revision": {
-        "focus": "開性から指示関数がやがて1になる点",
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
         "statement_changed": false,
-        "proof_or_solution_changed": true
-      }
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 26
     },
     {
       "id": "SPECIAL-002-Q-8.4",
@@ -1931,7 +2032,7 @@
       "source_path": "lectures/SPECIAL-002/08.tex",
       "start_line": 88,
       "end_line": 91,
-      "source_blob_sha": "2905ffcc136c72113f21c523a775ef55c8731427",
+      "source_blob_sha": "3358db3f496fd799e11676528eb3c1a542e0aa9e",
       "status": "draft",
       "anchor": "borelstart",
       "semantic_review": "第2稿自己点検済・独立査読未実施",
@@ -1940,10 +2041,11 @@
       "literature": [],
       "proof_or_solution_start_line": 90,
       "clarity_revision": {
-        "focus": "一点での下界の不成立",
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
         "statement_changed": false,
-        "proof_or_solution_changed": true
-      }
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 26
     },
     {
       "id": "SPECIAL-002-L-9.1",
@@ -1971,10 +2073,11 @@
       "literature": [],
       "proof_or_solution_start_line": 12,
       "clarity_revision": {
-        "focus": "零集合の被覆と局所可積分性",
-        "statement_changed": true,
-        "proof_or_solution_changed": true
-      }
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 28
     },
     {
       "id": "SPECIAL-002-L-9.2",
@@ -1999,10 +2102,11 @@
       "literature": [],
       "proof_or_solution_start_line": 29,
       "clarity_revision": {
-        "focus": "有限部分被覆と三倍拡大",
-        "statement_changed": true,
-        "proof_or_solution_changed": true
-      }
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 28
     },
     {
       "id": "SPECIAL-002-T-9.3",
@@ -2030,10 +2134,11 @@
       "literature": [],
       "proof_or_solution_start_line": 48,
       "clarity_revision": {
-        "focus": "局所化、連続近似と例外集合の可算和",
-        "statement_changed": true,
-        "proof_or_solution_changed": true
-      }
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 28
     },
     {
       "id": "SPECIAL-002-L-9.4",
@@ -2061,10 +2166,11 @@
       "literature": [],
       "proof_or_solution_start_line": 76,
       "clarity_revision": {
-        "focus": "写像・逆写像に共通の半径",
-        "statement_changed": true,
-        "proof_or_solution_changed": true
-      }
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 29
     },
     {
       "id": "SPECIAL-002-T-9.5",
@@ -2098,10 +2204,11 @@
       "literature": [],
       "proof_or_solution_start_line": 94,
       "clarity_revision": {
-        "focus": "極限を密度表示に代入した集合の公式",
-        "statement_changed": true,
-        "proof_or_solution_changed": true
-      }
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 30
     },
     {
       "id": "SPECIAL-002-W-9.6",
@@ -2128,10 +2235,11 @@
       "literature": [],
       "proof_or_solution_start_line": 105,
       "clarity_revision": {
-        "focus": "像と逆像の密度の違い",
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
         "statement_changed": false,
-        "proof_or_solution_changed": true
-      }
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 30
     },
     {
       "id": "SPECIAL-002-Q-9.7",
@@ -2156,10 +2264,11 @@
       "literature": [],
       "proof_or_solution_start_line": 111,
       "clarity_revision": {
-        "focus": "半辺長と中心間距離",
-        "statement_changed": true,
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
         "proof_or_solution_changed": false
-      }
+      },
+      "pdf_page": 30
     },
     {
       "id": "SPECIAL-002-Q-9.8",
@@ -2186,10 +2295,11 @@
       "literature": [],
       "proof_or_solution_start_line": 116,
       "clarity_revision": {
-        "focus": "一点変更で不変な積分",
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
         "statement_changed": false,
-        "proof_or_solution_changed": true
-      }
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 30
     },
     {
       "id": "SPECIAL-002-D-10.1",
@@ -2213,10 +2323,11 @@
       "equation_references": [],
       "literature": [],
       "clarity_revision": {
-        "focus": "距離と空被覆の規約",
-        "statement_changed": true,
-        "proof_or_solution_changed": null
-      }
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 31
     },
     {
       "id": "SPECIAL-002-L-10.2",
@@ -2243,10 +2354,11 @@
       "literature": [],
       "proof_or_solution_start_line": 24,
       "clarity_revision": {
-        "focus": "閉集合の層の和と判定条件",
-        "statement_changed": true,
-        "proof_or_solution_changed": true
-      }
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 31
     },
     {
       "id": "SPECIAL-002-L-10.3",
@@ -2273,10 +2385,11 @@
       "literature": [],
       "proof_or_solution_start_line": 49,
       "clarity_revision": {
-        "focus": "部分集合での被覆の像と逆評価",
-        "statement_changed": true,
-        "proof_or_solution_changed": true
-      }
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 31
     },
     {
       "id": "SPECIAL-002-T-10.4",
@@ -2303,10 +2416,11 @@
       "literature": [],
       "proof_or_solution_start_line": 58,
       "clarity_revision": {
-        "focus": "単位立方体の上下界と正規化",
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
         "statement_changed": false,
-        "proof_or_solution_changed": true
-      }
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 32
     },
     {
       "id": "SPECIAL-002-P-10.5",
@@ -2335,10 +2449,11 @@
       "literature": [],
       "proof_or_solution_start_line": 71,
       "clarity_revision": {
-        "focus": "正規直交基底からGram行列式へ",
-        "statement_changed": true,
-        "proof_or_solution_changed": true
-      }
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 32
     },
     {
       "id": "SPECIAL-002-W-10.6",
@@ -2363,10 +2478,11 @@
       "literature": [],
       "proof_or_solution_start_line": 83,
       "clarity_revision": {
-        "focus": "傾斜係数と面積",
-        "statement_changed": true,
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
         "proof_or_solution_changed": false
-      }
+      },
+      "pdf_page": 32
     },
     {
       "id": "SPECIAL-002-Q-10.7",
@@ -2391,10 +2507,11 @@
       "literature": [],
       "proof_or_solution_start_line": 89,
       "clarity_revision": {
-        "focus": "線形写像の始域と速度",
-        "statement_changed": true,
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
         "proof_or_solution_changed": false
-      }
+      },
+      "pdf_page": 32
     },
     {
       "id": "SPECIAL-002-Q-10.8",
@@ -2421,10 +2538,11 @@
       "literature": [],
       "proof_or_solution_start_line": 94,
       "clarity_revision": {
-        "focus": "局所有限性と等長性",
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
         "statement_changed": false,
-        "proof_or_solution_changed": true
-      }
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 32
     },
     {
       "id": "SPECIAL-002-D-11.1",
@@ -2448,10 +2566,11 @@
       "equation_references": [],
       "literature": [],
       "clarity_revision": {
-        "focus": "階数とGram行列の正定値性",
-        "statement_changed": true,
-        "proof_or_solution_changed": null
-      }
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 33
     },
     {
       "id": "SPECIAL-002-L-11.2",
@@ -2478,10 +2597,11 @@
       "literature": [],
       "proof_or_solution_start_line": 24,
       "clarity_revision": {
-        "focus": "半径の選択と最小値",
-        "statement_changed": true,
-        "proof_or_solution_changed": true
-      }
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 33
     },
     {
       "id": "SPECIAL-002-T-11.3",
@@ -2513,10 +2633,11 @@
       "literature": [],
       "proof_or_solution_start_line": 39,
       "clarity_revision": {
-        "focus": "Borel像、非交和、指示関数から非負関数へ",
-        "statement_changed": true,
-        "proof_or_solution_changed": true
-      }
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 33
     },
     {
       "id": "SPECIAL-002-C-11.4",
@@ -2549,10 +2670,11 @@
       "literature": [],
       "proof_or_solution_start_line": 80,
       "clarity_revision": {
-        "focus": "等次元の場合と零延長",
-        "statement_changed": true,
-        "proof_or_solution_changed": true
-      }
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 34
     },
     {
       "id": "SPECIAL-002-P-11.5",
@@ -2580,10 +2702,11 @@
       "literature": [],
       "proof_or_solution_start_line": 92,
       "clarity_revision": {
-        "focus": "補助座標を加えた写像の階数と極限",
-        "statement_changed": true,
-        "proof_or_solution_changed": true
-      }
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 34
     },
     {
       "id": "SPECIAL-002-C-11.6",
@@ -2611,10 +2734,11 @@
       "literature": [],
       "proof_or_solution_start_line": 107,
       "clarity_revision": {
-        "focus": "臨界値を除く個数の可測性と可算和",
-        "statement_changed": true,
-        "proof_or_solution_changed": true
-      }
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 35
     },
     {
       "id": "SPECIAL-002-W-11.7",
@@ -2643,10 +2767,11 @@
       "literature": [],
       "proof_or_solution_start_line": 122,
       "clarity_revision": {
-        "focus": "パラメータ領域での極座標の適用順",
-        "statement_changed": true,
-        "proof_or_solution_changed": true
-      }
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 35
     },
     {
       "id": "SPECIAL-002-Q-11.8",
@@ -2673,10 +2798,11 @@
       "literature": [],
       "proof_or_solution_start_line": 129,
       "clarity_revision": {
-        "focus": "端点の重複と像の長さ",
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
         "statement_changed": false,
-        "proof_or_solution_changed": true
-      }
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 35
     },
     {
       "id": "SPECIAL-002-Q-11.9",
@@ -2703,10 +2829,11 @@
       "literature": [],
       "proof_or_solution_start_line": 135,
       "clarity_revision": {
-        "focus": "基底行列の右乗",
-        "statement_changed": true,
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
         "proof_or_solution_changed": false
-      }
+      },
+      "pdf_page": 35
     },
     {
       "id": "SPECIAL-002-L-12.1",
@@ -2731,10 +2858,11 @@
       "literature": [],
       "proof_or_solution_start_line": 18,
       "clarity_revision": {
-        "focus": "面の座標と一変数の両端の差",
-        "statement_changed": true,
-        "proof_or_solution_changed": true
-      }
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 36
     },
     {
       "id": "SPECIAL-002-L-12.2",
@@ -2766,10 +2894,11 @@
       "literature": [],
       "proof_or_solution_start_line": 40,
       "clarity_revision": {
-        "focus": "余因子の添字、混合微分の相殺、平滑化の範囲",
-        "statement_changed": true,
-        "proof_or_solution_changed": true
-      }
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 36
     },
     {
       "id": "SPECIAL-002-L-12.3",
@@ -2796,10 +2925,11 @@
       "literature": [],
       "proof_or_solution_start_line": 80,
       "clarity_revision": {
-        "focus": "基底選択と全成分の非消滅",
-        "statement_changed": true,
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
         "proof_or_solution_changed": false
-      }
+      },
+      "pdf_page": 37
     },
     {
       "id": "SPECIAL-002-T-12.4",
@@ -2842,10 +2972,11 @@
       "literature": [],
       "proof_or_solution_start_line": 87,
       "clarity_revision": {
-        "focus": "帰納の基底、射影、角の例外、符号と試験関数の拡張",
-        "statement_changed": true,
-        "proof_or_solution_changed": true
-      }
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 37
     },
     {
       "id": "SPECIAL-002-W-12.5",
@@ -2872,10 +3003,11 @@
       "literature": [],
       "proof_or_solution_start_line": 167,
       "clarity_revision": {
-        "focus": "二変数での消去",
-        "statement_changed": true,
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
         "proof_or_solution_changed": false
-      }
+      },
+      "pdf_page": 38
     },
     {
       "id": "SPECIAL-002-Q-12.6",
@@ -2900,10 +3032,11 @@
       "literature": [],
       "proof_or_solution_start_line": 173,
       "clarity_revision": {
-        "focus": "退化する面の添字",
-        "statement_changed": true,
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
         "proof_or_solution_changed": false
-      }
+      },
+      "pdf_page": 38
     },
     {
       "id": "SPECIAL-002-Q-12.7",
@@ -2930,10 +3063,11 @@
       "literature": [],
       "proof_or_solution_start_line": 178,
       "clarity_revision": {
-        "focus": "一般の発散定理を使う場合の循環",
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
         "statement_changed": false,
-        "proof_or_solution_changed": true
-      }
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 39
     },
     {
       "id": "SPECIAL-002-D-13.1",
@@ -2957,10 +3091,11 @@
       "equation_references": [],
       "literature": [],
       "clarity_revision": {
-        "focus": "座標一次形式、外微分と積の法則",
-        "statement_changed": true,
-        "proof_or_solution_changed": null
-      }
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 40
     },
     {
       "id": "SPECIAL-002-L-13.2",
@@ -2988,10 +3123,11 @@
       "literature": [],
       "proof_or_solution_start_line": 32,
       "clarity_revision": {
-        "focus": "側面を含めて先に極限をとる理由",
-        "statement_changed": true,
-        "proof_or_solution_changed": true
-      }
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 40
     },
     {
       "id": "SPECIAL-002-T-13.3",
@@ -3025,10 +3161,11 @@
       "literature": [],
       "proof_or_solution_start_line": 64,
       "clarity_revision": {
-        "focus": "開球上の一様近似から二測度の一致へ",
-        "statement_changed": true,
-        "proof_or_solution_changed": true
-      }
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 41
     },
     {
       "id": "SPECIAL-002-W-13.4",
@@ -3053,10 +3190,11 @@
       "literature": [],
       "proof_or_solution_start_line": 102,
       "clarity_revision": {
-        "focus": "二枝による絶対値付き積分",
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
         "statement_changed": false,
-        "proof_or_solution_changed": true
-      }
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 42
     },
     {
       "id": "SPECIAL-002-Q-13.5",
@@ -3083,10 +3221,11 @@
       "literature": [],
       "proof_or_solution_start_line": 108,
       "clarity_revision": {
-        "focus": "端面の向きと基本定理",
-        "statement_changed": true,
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
         "proof_or_solution_changed": false
-      }
+      },
+      "pdf_page": 42
     },
     {
       "id": "SPECIAL-002-Q-13.6",
@@ -3111,10 +3250,11 @@
       "literature": [],
       "proof_or_solution_start_line": 112,
       "clarity_revision": {
-        "focus": "退化時刻の微分可能性",
-        "statement_changed": true,
-        "proof_or_solution_changed": true
-      }
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 42
     },
     {
       "id": "SPECIAL-002-D-14.1",
@@ -3138,10 +3278,11 @@
       "equation_references": [],
       "literature": [],
       "clarity_revision": {
-        "focus": "行のGram行列と階数",
-        "statement_changed": true,
-        "proof_or_solution_changed": null
-      }
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 43
     },
     {
       "id": "SPECIAL-002-L-14.2",
@@ -3170,10 +3311,11 @@
       "literature": [],
       "proof_or_solution_start_line": 28,
       "clarity_revision": {
-        "focus": "射影の存在と行列式の相殺",
-        "statement_changed": true,
-        "proof_or_solution_changed": true
-      }
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 43
     },
     {
       "id": "SPECIAL-002-T-14.3",
@@ -3205,10 +3347,11 @@
       "literature": [],
       "proof_or_solution_start_line": 58,
       "clarity_revision": {
-        "focus": "断面の可測性、局所積分から非交和へ",
-        "statement_changed": true,
-        "proof_or_solution_changed": true
-      }
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 43
     },
     {
       "id": "SPECIAL-002-W-14.4",
@@ -3237,10 +3380,11 @@
       "literature": [],
       "proof_or_solution_start_line": 116,
       "clarity_revision": {
-        "focus": "円の一点と速度の因子",
-        "statement_changed": true,
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
         "proof_or_solution_changed": false
-      }
+      },
+      "pdf_page": 44
     },
     {
       "id": "SPECIAL-002-Q-14.5",
@@ -3267,10 +3411,11 @@
       "literature": [],
       "proof_or_solution_start_line": 127,
       "clarity_revision": {
-        "focus": "水準集合の接ベクトルと係数",
-        "statement_changed": true,
-        "proof_or_solution_changed": true
-      }
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 45
     },
     {
       "id": "SPECIAL-002-Q-14.6",
@@ -3298,10 +3443,11 @@
       "literature": [],
       "proof_or_solution_start_line": 133,
       "clarity_revision": {
-        "focus": "等次元への解釈と証明の適用範囲",
-        "statement_changed": true,
-        "proof_or_solution_changed": true
-      }
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 45
     },
     {
       "id": "SPECIAL-002-W-15.1",
@@ -3317,7 +3463,7 @@
       "source_path": "lectures/SPECIAL-002/15.tex",
       "start_line": 40,
       "end_line": 58,
-      "source_blob_sha": "8a05b9d5012846a7fc4eed9204637aab4e6856ce",
+      "source_blob_sha": "dc32afa54e380b852aa4ca2153b4bc1dbcd321a4",
       "status": "draft",
       "anchor": "finalexample",
       "semantic_review": "第2稿自己点検済・独立査読未実施",
@@ -3333,10 +3479,11 @@
       "literature": [],
       "proof_or_solution_start_line": 44,
       "clarity_revision": {
-        "focus": "領域と切断を再掲し積分値を比較",
-        "statement_changed": true,
-        "proof_or_solution_changed": true
-      }
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
+        "statement_changed": false,
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 47
     },
     {
       "id": "SPECIAL-002-Q-15.2",
@@ -3352,7 +3499,7 @@
       "source_path": "lectures/SPECIAL-002/15.tex",
       "start_line": 60,
       "end_line": 75,
-      "source_blob_sha": "8a05b9d5012846a7fc4eed9204637aab4e6856ce",
+      "source_blob_sha": "dc32afa54e380b852aa4ca2153b4bc1dbcd321a4",
       "status": "draft",
       "anchor": "cycle",
       "semantic_review": "第2稿自己点検済・独立査読未実施",
@@ -3365,10 +3512,11 @@
       "literature": [],
       "proof_or_solution_start_line": 63,
       "clarity_revision": {
-        "focus": "対等な二つのパラメータ表示の一致を面積から復元",
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
         "statement_changed": false,
-        "proof_or_solution_changed": true
-      }
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 47
     },
     {
       "id": "SPECIAL-002-Q-15.3",
@@ -3384,7 +3532,7 @@
       "source_path": "lectures/SPECIAL-002/15.tex",
       "start_line": 77,
       "end_line": 82,
-      "source_blob_sha": "8a05b9d5012846a7fc4eed9204637aab4e6856ce",
+      "source_blob_sha": "dc32afa54e380b852aa4ca2153b4bc1dbcd321a4",
       "status": "draft",
       "anchor": "independent",
       "semantic_review": "第2稿自己点検済・独立査読未実施",
@@ -3401,10 +3549,11 @@
       "literature": [],
       "proof_or_solution_start_line": 80,
       "clarity_revision": {
-        "focus": "余面積の局所座標で既に使う公式",
+        "focus": "第2稿との本文一致・番号・明示参照の照合。今回の数学的変更なし。",
         "statement_changed": false,
-        "proof_or_solution_changed": true
-      }
+        "proof_or_solution_changed": false
+      },
+      "pdf_page": 47
     }
   ],
   "dependency_scope": "明示された本文参照は比較・応用を含む。証明の必須前提と比較を区別するには各回冒頭と第15回を参照。ANA2-T-13.15 は目標であり前提ではない。",
@@ -3422,9 +3571,13 @@
     "ANA2-T-10.29",
     "ANA2-T-13.1",
     "CAL2-T-7.2",
-    "CAL2-T-9.3"
+    "CAL2-T-9.3",
+    "ANA2-D-10.23",
+    "ANA2-L-10.28",
+    "ANA2-T-8.4",
+    "ANA2-T-13.2"
   ],
-  "production_status": "第2稿・改訂確認版を特別講義として公開。全15回・94項目。10宣言の開発時診断を実施。独立査読・全項目の形式検証は未完了。",
+  "production_status": "第3稿・改訂確認版を特別講義として公開。全15回・94項目。14宣言の開発時診断を実施。独立査読・全項目の形式検証は未完了。",
   "unnumbered_material": [
     {
       "lecture": 1,
@@ -3434,7 +3587,9 @@
       "end_line": 6,
       "source_blob_sha": "bb4a8075cbaeb8148d7b0274ee0d94304ba2b100",
       "full_tex": "\\lecture{何を証明すればよいか}\n\\road{多変数の微分，行列式，Lebesgue 測度と積分．}\n{ここで掲げる積分公式は目標である．例題は切断と一変数の積分だけで解く．}\n{横幅を半分にして縦を二倍にすれば面積は変わらない．この観察から一般の変数変換までに，\n二つの問題がある．微小な長方形はどの程度まで平行多面体に似るのか．また，\nその局所的な情報をどうやって積分全体の等式にまとめるのか．}",
-      "local_references": []
+      "local_references": [],
+      "equation_references": [],
+      "literature": []
     },
     {
       "lecture": 1,
@@ -3444,7 +3599,12 @@
       "end_line": 48,
       "source_blob_sha": "bb4a8075cbaeb8148d7b0274ee0d94304ba2b100",
       "full_tex": "\\topic{全編の目標　解析学 II，定理13.15 の微分同相の場合}\n任意の正整数 $n$，開集合 $U,V\\subset\\RR$ と $C^1$ 微分同相 $T:U\\to V$ をとる．\n$T$ の定義域が $U$，値域が $V=T(U)$ である．次の二つの式を目標とする．\n\n\\stitle{関数の積分．} 任意の非負 Lebesgue 可測関数 $g:V\\to[0,\\infty]$ に対して $g\\circ T$ の可測性と\n\\begin{equation*}\\label{cov}\n \\int_V g(y)\\dy=\\int_U g(Tx)\\J(x)\\dx\n \\tag{CV}\n\\end{equation*}\nを示す．両辺がともに無限大の場合を含む．実数値または複素数値の可測関数 $g$ については\n\\[\n \\int_V|g(y)|\\dy<\\infty\n \\quad\\Longleftrightarrow\\quad\n \\int_U |g(Tx)|\\J(x)\\dx<\\infty\n\\]\nを示し，この条件のもとで \\eqref{cov} を示す．\n\n\\stitle{集合の体積．} 任意の Lebesgue 可測集合 $E\\subset U$ に対して，$T(E)$ の可測性と\n\\begin{equation*}\\label{volgoal}\n \\lambda(T(E))=\\int_E \\J(x)\\dx\n \\tag{V}\n\\end{equation*}\nを示す．$T(E)$ の可測性が分かった段階で $g=\\ind_{T(E)}$ とおくと，\n$Tx\\in T(E)\\iff x\\in E$ が単射性により成立する．よって $\\ind_{T(E)}\\circ T=\\ind_E$ であり，\n\\eqref{cov} の左辺は $\\lambda_n(T(E))$，右辺は $\\int_E\\J(x)\\dx$ になる．\n逆に集合の公式から関数の公式へ進む手順は第2回で示す．\n行列式が負になる変換でも，集合の体積が負になることはない．一方，第13回では\n変形の途中で行列式の絶対値をとらず，符号付きで計算する．",
-      "local_references": []
+      "local_references": [],
+      "equation_references": [
+        "cov",
+        "cov"
+      ],
+      "literature": []
     },
     {
       "lecture": 2,
@@ -3452,22 +3612,28 @@
       "source_path": "lectures/SPECIAL-002/02.tex",
       "start_line": 1,
       "end_line": 5,
-      "source_blob_sha": "89cbf92f6103c7ce81b8a830cb4eb1dabc09654d",
-      "full_tex": "\\lecture{測度の等式に帰着する}\n\\road{解析学 II の有限測度の一意性（2.8），単調収束（7.5），像測度（11.3），密度付き測度（11.7）．}\n{Borel 集合についての等式を先に証明し，零集合の像と逆像を調べてから完備化する．}\n{ある証明では小集合の体積が，別の証明では連続関数の積分が計算しやすい．\nいずれの情報からも同じ二つの測度が決まることを示そう．}",
-      "local_references": []
+      "source_blob_sha": "989f66557c93c2aa77a23383b1b71c0a9fce1cdc",
+      "full_tex": "\\lecture{測度の等式に帰着する}\n\\road{解析学 II の単調収束（7.5），Radon 測度と正則性（10.23，10.25），連続的切断（10.28），像測度（11.3），密度付き測度（11.7）．}\n{Borel 集合についての等式を先に証明し，零集合の像と逆像を調べてから完備化する．}\n{ある証明では小集合の体積が，別の証明では連続関数の積分が計算しやすい．\nいずれの情報からも同じ二つの測度が決まることを示そう．}",
+      "local_references": [],
+      "equation_references": [],
+      "literature": [],
+      "revision3_review": "導入・参照・記号を改訂箇所と照合"
     },
     {
       "lecture": 2,
       "topic": "補題2.3で定数を先に決める理由",
       "source_path": "lectures/SPECIAL-002/02.tex",
-      "start_line": 210,
-      "end_line": 225,
-      "source_blob_sha": "89cbf92f6103c7ce81b8a830cb4eb1dabc09654d",
+      "start_line": 211,
+      "end_line": 226,
+      "source_blob_sha": "989f66557c93c2aa77a23383b1b71c0a9fce1cdc",
       "full_tex": "\\topic{補題\\ref{patch}で定数を先に決める理由}\n二つの測度の比較で，近傍を選んだ後に定数を決めると何が起こるかを調べよう．\n$X=(0,\\infty)$ とし，$D\\in\\mathcal B(X)$ に対して $\\eta(D)=\\int_D x\\dx$，\n$\\xi(D)=\\lambda_1(D)$ と定める．任意の $a\\in X$ に対して\n$W_a=(a/2,a+1)$ と $C_a=a+1$ をとれば，\n\\[\n \\forall D\\in\\mathcal B(W_a),\\qquad\n \\eta(D)=\\int_D x\\dx\\le(a+1)\\int_D1\\dx=C_a\\xi(D).\n\\]\nところが，どの実数 $C>0$ を先に与えても $D=(C+1,C+2)$ と選ぶと\n\\[\n \\eta(D)=\\frac{(C+2)^2-(C+1)^2}{2}=C+\\frac32>C=C\\xi(D).\n\\]\n従って $\\forall a\\,\\exists C_a$ という順で得た評価から，全域で使える一つの $C$ の存在は導けない．\n補題\\ref{patch}で $C$ を和の外に出せたのは，すべての部分で同じ定数を用いたからである．\n第6回では，まず精度を決め，それに応じて近傍の大きさだけを点ごとに変える．",
       "local_references": [
         "SPECIAL-002-L-2.3",
         "SPECIAL-002-L-2.3"
-      ]
+      ],
+      "equation_references": [],
+      "literature": [],
+      "revision3_review": "導入・参照・記号を改訂箇所と照合"
     },
     {
       "lecture": 3,
@@ -3477,7 +3643,9 @@
       "end_line": 5,
       "source_blob_sha": "e6e76a2a153475760a25cb3f5ef880803a20fc0b",
       "full_tex": "\\lecture{線形変換だけを独立に証明する}\n\\road{区間の長さ，Tonelli の定理，基本行列による分解．}\n{解析学 II の系13.16 の直接証明に対応する．定理13.15 から線形の場合を取り出すと，後の証明が循環する．}\n{行列式が体積倍率になるのはどこで分かるのか．一列の積分を動かし，残りの変数を固定する．\nこの方法なら平行多面体の体積を先に計算する必要もない．}",
-      "local_references": []
+      "local_references": [],
+      "equation_references": [],
+      "literature": []
     },
     {
       "lecture": 3,
@@ -3487,7 +3655,9 @@
       "end_line": 64,
       "source_blob_sha": "e6e76a2a153475760a25cb3f5ef880803a20fc0b",
       "full_tex": "\\topic{線形代数と積分が分担したこと}\n行列式の乗法性は，逐次変換で現れる倍率の積を一つの記号にまとめる．\n一方，せん断の倍率が $1$ であることは切断の長さから得た．同じ理由で $cx_j$ を\n他の座標だけに依存する任意の実数値 Borel 関数で置き換えても，非負 Borel 関数の積分は保たれる．\n表紙の図は $x_1\\mapsto x_1+x_2^2$ の場合である．",
-      "local_references": []
+      "local_references": [],
+      "equation_references": [],
+      "literature": []
     },
     {
       "lecture": 3,
@@ -3497,7 +3667,9 @@
       "end_line": 78,
       "source_blob_sha": "e6e76a2a153475760a25cb3f5ef880803a20fc0b",
       "full_tex": "この見方は加法群の Haar 測度の一意性に相当する．$c$ の値を求める段階では，\n例えば上の基本変形による計算がなお必要になる．\n\n\\Needspace{23\\baselineskip}",
-      "local_references": []
+      "local_references": [],
+      "equation_references": [],
+      "literature": []
     },
     {
       "lecture": 3,
@@ -3509,7 +3681,9 @@
       "full_tex": "\\topic{線形公式から一歩だけ外に進む}\n非線形のせん断と伸縮をまとめて\n$F:\\R^2\\to\\R^2,\\ F(x,y)=(a(y)x+b(y),y)$ とし，$a,b:\\R\\to\\R$ は Borel 関数で任意の $y\\in\\R$ に対し $a(y)\\ne0$ とする．\n任意の非負 Borel 関数 $q:\\R^2\\to[0,\\infty]$ について，各 $y$ で補題\\ref{oneaff}を\n$x\\mapsto a(y)x+b(y)$ に使い，さらに $y$ について積分すると\n\\[\n \\int_\\R\\int_\\R q(a(y)x+b(y),y)|a(y)|\\dx\\dy\n =\\int_\\R\\int_\\R q(u,y)\\dd u\\dd y\n\\]\nが出る．$a,b$ が微分可能なら $DF$ は上三角で，対角成分は $a(y),1$ である．\nしかしこの積分の証明には $a'(y)$ も $b'(y)$ も必要なかった．どの変数で正則性が必要かは，\n切断を決めた時点で分かる．第5回の一座標を動かす写像は，切断の上のアフィン変換を\n一変数の微分同相に置き換えたものである．",
       "local_references": [
         "SPECIAL-002-L-3.1"
-      ]
+      ],
+      "equation_references": [],
+      "literature": []
     },
     {
       "lecture": 4,
@@ -3519,7 +3693,9 @@
       "end_line": 5,
       "source_blob_sha": "d6dc1f96a22f3dac95e59a14b84474d2c7193a89",
       "full_tex": "\\lecture{既知の体積公式をどこまで使えるか}\n\\road{Jordan 体積の変数変換，測度の一意性，連続関数の Riemann 積分と Lebesgue 積分の一致．}\n{この回だけは微分積分学 II の変数変換が独立に証明されていることを仮定する．}\n{既に連続関数の積分を習った人にとって，最も短い移行は何か．既知の定理に代入する関数は\n定数 $1$ だけでよい．残る問題は，どの集合で値を知れば測度が決まるかである．}",
-      "local_references": []
+      "local_references": [],
+      "equation_references": [],
+      "literature": []
     },
     {
       "lecture": 4,
@@ -3531,7 +3707,9 @@
       "full_tex": "\\topic{先に仮定した結果の大きさ}\n微分積分学 II の定理14.1を使う場合には，その証明まで戻って依存を確認する．\nもし同定理を Lebesgue 積分の公式の応用として導いた教科書を読むなら，定理\\ref{jordan}は\n二つの定式化を結ぶ命題として使える．変数変換の最初の証明には第5回以降の経路を選ぶ．\nこの区別は，既に使える定理が多いほど実際の記述が短くなる理由でもある．",
       "local_references": [
         "SPECIAL-002-T-4.2"
-      ]
+      ],
+      "equation_references": [],
+      "literature": []
     },
     {
       "lecture": 4,
@@ -3541,7 +3719,9 @@
       "end_line": 88,
       "source_blob_sha": "d6dc1f96a22f3dac95e59a14b84474d2c7193a89",
       "full_tex": "\\topic{体積公式を先に使えるかを判定する}\n先行する定理の見かけがよく似ていても，証明の順序は二通りある．\n微分積分学で小さい箱を微分で移し，境界付近の体積を抑えて Jordan 体積の公式を得ていた場合，\nこの章で追加したのは Borel 集合とその完備化への拡張である．\n逆に第8回から出発すれば，Jordan 体積に関する対応する主張を後から得られる．\n同じ講義の中でどちらを先に置くかを決めておけば，両方の証明の共通部分を省ける．",
-      "local_references": []
+      "local_references": [],
+      "equation_references": [],
+      "literature": []
     },
     {
       "lecture": 4,
@@ -3553,7 +3733,9 @@
       "full_tex": "\\noindent この命題は定理\\ref{jordan}を証明するための補題にはできない．同じ結論に向かう\n二つの経路から，一方を選んで他方を系にするという使い方になる．",
       "local_references": [
         "SPECIAL-002-T-4.2"
-      ]
+      ],
+      "equation_references": [],
+      "literature": []
     },
     {
       "lecture": 5,
@@ -3563,7 +3745,11 @@
       "end_line": 6,
       "source_blob_sha": "2ff44e146814a5c8bd70111e0557ac92d1cddd0d",
       "full_tex": "\\lecture{一変数の置換を繰り返す}\n\\road{微積分の基本定理，逆関数定理，Tonelli の定理，第2・3回．}\n{多変数の公式を仮定せず，逆関数定理は微分法から得たものを使う．}\n{微分行列を基本行列に分けるだけでは，元の写像が分解されたことにはならない．\nまず微分を単位行列に直すと，出力座標を一つずつ入力座標に代入できる．\nこの順序で，講義資料\\cite{notes}の座標分解をたどる．}",
-      "local_references": []
+      "local_references": [],
+      "equation_references": [],
+      "literature": [
+        "notes"
+      ]
     },
     {
       "lecture": 5,
@@ -3576,7 +3762,9 @@
       "local_references": [
         "SPECIAL-002-W-5.4",
         "SPECIAL-002-L-5.1"
-      ]
+      ],
+      "equation_references": [],
+      "literature": []
     },
     {
       "lecture": 6,
@@ -3586,7 +3774,9 @@
       "end_line": 5,
       "source_blob_sha": "3c56e1c2c8dc5aba8c44d45d667224c682796556",
       "full_tex": "\\lecture{小さな立方体の歪みを抑える}\n\\road{立方体による Lebesgue 外測度，平均値の評価，行列式の連続性，第2・3回．}\n{Lipschitz 写像の体積評価を被覆から証明する．面積公式や測度の微分定理は使わない．}\n{微分が単位行列に近いなら，体積はほとんど変わらないはずである．\nここで「ほとんど」が極限で消えるように，最初の被覆から定数を正確に保つ．}",
-      "local_references": []
+      "local_references": [],
+      "equation_references": [],
+      "literature": []
     },
     {
       "lecture": 6,
@@ -3596,7 +3786,9 @@
       "end_line": 44,
       "source_blob_sha": "3c56e1c2c8dc5aba8c44d45d667224c682796556",
       "full_tex": "\\begin{center}\n\\begin{tikzpicture}[>=Stealth,scale=1.45]\n\\draw[ink] (0,0) rectangle (1.25,1.25);\n\\fill[sea!25] (.06,.32)--(.75,1.16)--(1.19,.94)--(.84,.18)--cycle;\n\\node at (.62,.6) {$E\\cap Q$};\n\\draw[<->] (0,-.13)--(1.25,-.13) node[midway,below]{$\\ell$};\n\\draw[->,sea,thick] (1.54,.63)--(2.94,.63) node[midway,above] {$F$};\n\\begin{scope}[xshift=3.22cm]\n\\draw[ink,dashed] (0,-.1) rectangle (1.5,1.4);\n\\fill[sea!25] (0,.28) to[bend left] (1,1.4)--(1.5,.95)--(.32,-.1)--cycle;\n\\node at (.8,.65) {$F(E\\cap Q)$};\n\\draw[<->] (0,-.23)--(1.5,-.23) node[midway,below]{$L\\ell$};\n\\end{scope}\n\\end{tikzpicture}\n\\end{center}\n\\noindent 覆う箱の中心は像の一点に固定しない．各座標の最小側に箱を合わせると，余計な係数 $2$ を避けられる．",
-      "local_references": []
+      "local_references": [],
+      "equation_references": [],
+      "literature": []
     },
     {
       "lecture": 6,
@@ -3609,7 +3801,9 @@
       "local_references": [
         "SPECIAL-002-L-6.1",
         "SPECIAL-002-T-6.2"
-      ]
+      ],
+      "equation_references": [],
+      "literature": []
     },
     {
       "lecture": 7,
@@ -3617,21 +3811,81 @@
       "source_path": "lectures/SPECIAL-002/07.tex",
       "start_line": 1,
       "end_line": 5,
-      "source_blob_sha": "b39fa6ea45ea3cdb354654738bdada72da6a2a9b",
-      "full_tex": "\\lecture{局所平均の極限を計算する}\n\\road{Tonelli の定理，優収束定理，アフィン変換，逆写像の微分．}\n{第5・6回の結論を使わない．拡大時に行う置換は平行移動と一様な伸縮だけである．}\n{像の一点の近くに運ばれた量を平均する．全平均は積分の順を替えれば求まり，\n一点での極限は微分を使えば求まる．この二通りの計算を結ぶのが優収束定理である\\cite{netuka}．}",
-      "local_references": []
+      "source_blob_sha": "c34a5df8b9b73858a4ee0a2febdae3aa6ae1277c",
+      "full_tex": "\\lecture{総和核で測度を復元する}\n\\road{第2・3回，解析学 II の優収束定理（8.4），Tonelli・Fubini の定理（13.1，13.2）．}\n{第5・6回も Fourier 反転公式も使わない．積分変数を替えるのはアフィン変換だけである．}\n{像側の測度 $\\mu$ が体積と一致するかを調べたい．まず測度を小さな範囲で平均して関数にする．\n平均の幅を縮めるとき，試験関数に平均を移せば元の測度が，写像を一点で拡大すれば体積が現れる．}",
+      "local_references": [],
+      "equation_references": [],
+      "literature": [],
+      "revision3_review": "導入・参照・記号を改訂箇所と照合"
+    },
+    {
+      "lecture": 7,
+      "topic": "何が収束したのか",
+      "source_path": "lectures/SPECIAL-002/07.tex",
+      "start_line": 51,
+      "end_line": 54,
+      "source_blob_sha": "c34a5df8b9b73858a4ee0a2febdae3aa6ae1277c",
+      "full_tex": "\\topic{何が収束したのか}\n$\\sigma=\\delta_0$ なら $H_r(y)=\\rho_r(-y)$ は $y\\ne0$ でやがて零になる．それでも\n$\\int\\varphi H_r\\dy\\to\\varphi(0)$ である．点ごとの極限だけを積分すると原点の質量を失う．\n式 \\eqref{testlimit} は試験関数を掛けて積分した値の収束を述べている．",
+      "local_references": [],
+      "equation_references": [
+        "testlimit"
+      ],
+      "literature": [],
+      "revision3_review": "導入・参照・記号を改訂箇所と照合"
+    },
+    {
+      "lecture": 7,
+      "topic": "変数変換のどこに使うか",
+      "source_path": "lectures/SPECIAL-002/07.tex",
+      "start_line": 56,
+      "end_line": 71,
+      "source_blob_sha": "c34a5df8b9b73858a4ee0a2febdae3aa6ae1277c",
+      "full_tex": "\\topic{変数変換のどこに使うか}\n開集合 $U,V\\subset\\RR$ 間の $C^1$ 微分同相 $T:U\\to V$ を固定する．\n$S=T^{-1}$，$\\J(x)=|\\det DT(x)|$ とし，定義\\ref{push}の $\\mu=T_*(\\J\\dx)$ を使う．\n任意の $g\\in\\cc^+(V)$ を $V$ の外で零に延長する．$K=\\supp g$ は $V$ に含まれる\nコンパクト集合なので延長は連続である．任意の Borel 集合 $B\\subset\\RR$ に対し\n$\\sigma_g(B)=\\int_{B\\cap V}g\\dd\\mu$ とおく．補題\\ref{entry}の証明で見たように\n$\\mu(K)<\\infty$ だから，$\\sigma_g$ は有限である．$r>0$，$y\\in\\RR$ に対し\n\\begin{equation}\\label{convolved}\n \\begin{aligned}\n F_r(y)&=(\\check\\rho_r*\\sigma_g)(y)\n       =\\int_V g(z)\\rho_r(z-y)\\dd\\mu(z)\\\\\n       &=\\int_U g(Tx)\\J(x)\\rho_r(Tx-y)\\dx .\n \\end{aligned}\n\\end{equation}\n最後の等号は像測度の式 \\eqref{pushint} による．ここで $\\dd\\mu(z)$ を $\\dz$ に替えると，\nこれから示す変数変換公式を先に使ってしまう．",
+      "local_references": [
+        "SPECIAL-002-D-2.1",
+        "SPECIAL-002-L-2.2"
+      ],
+      "equation_references": [
+        "pushint"
+      ],
+      "literature": [],
+      "revision3_review": "導入・参照・記号を改訂箇所と照合"
     },
     {
       "lecture": 7,
       "topic": "二つの台を絵で区別する",
       "source_path": "lectures/SPECIAL-002/07.tex",
-      "start_line": 97,
-      "end_line": 115,
-      "source_blob_sha": "b39fa6ea45ea3cdb354654738bdada72da6a2a9b",
+      "start_line": 160,
+      "end_line": 178,
+      "source_blob_sha": "c34a5df8b9b73858a4ee0a2febdae3aa6ae1277c",
       "full_tex": "\\topic{二つの台を絵で区別する}\n\\begin{center}\n\\begin{tikzpicture}[>=Stealth,x=1.55cm,y=1.42cm]\n\\fill[sea!10] (-2,0)--(0,1)--(2,0)--cycle;\n\\fill[rust!17] (-1,0)--(-1,.5)--(0,1)--(1,.5)--(1,0)--cycle;\n\\draw[->] (-2.45,0)--(2.58,0) node[right] {$z$};\n\\draw[->] (0,-.08)--(0,1.34);\n\\draw[sea,thick] (-2,0)--(0,1)--(2,0);\n\\draw[ink,thick,densely dashed] (-1,0)--(0,1)--(1,0);\n\\draw[rust] (-1,0)--(-1,.5) (1,0)--(1,.5);\n\\foreach \\x in {-2,-1,1,2}{\\node[below] at (\\x,0){$\\x$};}\n\\node[sea] at (1.44,.85) {$\\rho(z/2)$};\n\\node[ink] at (-1.04,.88) {$\\rho(z)$};\n\\end{tikzpicture}\n\\end{center}\n\\noindent 実線の下の面積は $2$，破線の下の面積は $1$ である．縦線の間だけで実線の下を測ると\n外側の二つの三角形を失う．その面積はそれぞれ $1/4$．例題\\ref{largekernel}の\n不足分 $1/2$ はこの二つに対応する．核を変数 $z$ の関数として書いた時点で，\nどの集合が逆像になったのかを点検するのが有効である．",
       "local_references": [
         "SPECIAL-002-W-7.5"
-      ]
+      ],
+      "equation_references": [],
+      "literature": [],
+      "revision3_review": "導入・参照・記号を改訂箇所と照合"
+    },
+    {
+      "lecture": 7,
+      "topic": "超関数の正則化との関係",
+      "source_path": "lectures/SPECIAL-002/07.tex",
+      "start_line": 180,
+      "end_line": 199,
+      "source_blob_sha": "c34a5df8b9b73858a4ee0a2febdae3aa6ae1277c",
+      "full_tex": "\\topic{超関数の正則化との関係}\n空間 $\\mathcal D(\\RR)=C_c^\\infty(\\RR)$ は滑らかで台がコンパクトな試験関数の空間である．\n有限測度 $\\sigma$ は $\\langle\\sigma,\\varphi\\rangle=\\int\\varphi\\dd\\sigma$ により試験関数に作用する．\nこの作用を通して測度を Schwartz の超関数とみなせる．実際，\n$|\\langle\\sigma,\\varphi\\rangle|\\le\\sigma(\\RR)\\norm{\\varphi}_\\infty$ であり，試験関数の台を\n共通のコンパクト集合に収めて関数と各階の導関数を一様に零に近づければ，作用の値も零に近づく．\n\n定義\\ref{kernel}の $\\rho$ は滑らかな偶関数にも選べる\\cite{brezis}．例えば $|u|<1$ で\n$\\exp(-1/(1-|u|^2))$，ほかで零とした関数を積分で割る．境界で各階の導関数は零に延びる．\n実際，微分のたびに掛かる因子は $u$ と $(1-|u|^2)^{-1}$ の多項式で，指数関数の減衰がまさる．\nこのとき $\\check\\rho_r=\\rho_r$ であり，\n\\[\n  F_r(y)=\\langle\\sigma_g,\\rho_r(y-\\cdot)\\rangle .\n\\]\n固定した $r$ では核の各階の導関数が有界で，$\\sigma_g$ は有限だから，差商に優収束を使って\n何度でも積分の中で微分できる．従って $F_r$ は滑らかである．\nすべての $\\varphi\\in\\mathcal D(\\RR)$ への作用の値が収束することを超関数の意味での収束という．\n式 \\eqref{frommeasure} は $F_r\\dy\\to\\sigma_g$，式 \\eqref{fromlinear} は $F_r\\dy\\to g\\dy$ と読める．\nここで $g$ は零延長した関数である．本文では連続な試験関数まで使えるので，\n超関数の引き戻しを定義することなく，補題\\ref{entry}で証明を閉じられた．",
+      "local_references": [
+        "SPECIAL-002-D-7.1",
+        "SPECIAL-002-L-2.2"
+      ],
+      "equation_references": [
+        "frommeasure",
+        "fromlinear"
+      ],
+      "literature": [
+        "brezis"
+      ],
+      "revision3_review": "導入・参照・記号を改訂箇所と照合"
     },
     {
       "lecture": 8,
@@ -3639,9 +3893,12 @@
       "source_path": "lectures/SPECIAL-002/08.tex",
       "start_line": 1,
       "end_line": 6,
-      "source_blob_sha": "2905ffcc136c72113f21c523a775ef55c8731427",
+      "source_blob_sha": "3358db3f496fd799e11676528eb3c1a542e0aa9e",
       "full_tex": "\\lecture{二度の Fatou の補題で済ませる}\n\\road{第2・3回，Tonelli の定理，Fatou の補題，微分の定義．}\n{第7回を読まずに証明できる．逆写像の微分の一様評価，測度の微分，面積公式は使わない．}\n{等式を示すために，極限と積分を等号で交換する必要があるだろうか．\n逆写像にも同じ議論を適用できるから，片側の不等式で足りる．\nさらに，非負の積分なら下から評価するときに不要な点を捨てられる．}",
-      "local_references": []
+      "local_references": [],
+      "equation_references": [],
+      "literature": [],
+      "revision3_review": "導入・参照・記号を改訂箇所と照合"
     },
     {
       "lecture": 8,
@@ -3649,9 +3906,14 @@
       "source_path": "lectures/SPECIAL-002/08.tex",
       "start_line": 70,
       "end_line": 74,
-      "source_blob_sha": "2905ffcc136c72113f21c523a775ef55c8731427",
-      "full_tex": "\\topic{何を省くことができたか}\n第7回は全積分の極限を求めるため，遠くの $z$ からの寄与を制御した．ここでは\n$A^{-1}Q$ の内部だけで必要な質量を全部回収できた．境界上の差商が箱に入ったり出たり\nしても下界は崩れない．この発想の文献上の手掛かりは Netuka \\cite[p.~39]{netuka} が紹介する\nCornea の片側評価である．本稿では開立方体に対する二段の評価として記述した．",
-      "local_references": []
+      "source_blob_sha": "3358db3f496fd799e11676528eb3c1a542e0aa9e",
+      "full_tex": "\\topic{何を省くことができたか}\n第7回は試験関数との積の積分で二つの極限を比べるため，遠くの $z$ からの寄与を制御した．ここでは\n$A^{-1}Q$ の内部だけで必要な質量を全部回収できた．境界上の差商が箱に入ったり出たり\nしても下界は崩れない．この発想の文献上の手掛かりは Netuka \\cite[p.~39]{netuka} が紹介する\nCornea の片側評価である．本稿では開立方体に対する二段の評価として記述した．",
+      "local_references": [],
+      "equation_references": [],
+      "literature": [
+        "netuka"
+      ],
+      "revision3_review": "導入・参照・記号を改訂箇所と照合"
     },
     {
       "lecture": 8,
@@ -3659,13 +3921,18 @@
       "source_path": "lectures/SPECIAL-002/08.tex",
       "start_line": 94,
       "end_line": 119,
-      "source_blob_sha": "2905ffcc136c72113f21c523a775ef55c8731427",
+      "source_blob_sha": "3358db3f496fd799e11676528eb3c1a542e0aa9e",
       "full_tex": "\\topic{別の終え方　開集合だけを測る}\n上の証明を積分の公式から切り離してみよう．上の $r_j,Q$ を使い，任意の開集合 $W\\subset U$ と $y\\in\\RR$ に対して\n\\[\n A_j(y)=r_j^{-n}\\int_W\\J(x)\\ind_Q((Tx-y)/r_j)\\dx\n\\]\nとおく．Tonelli によって $\\int_{\\RR} A_j(y)\\dy=\\int_W\\J(x)\\dx$．$y\\in T(W)$ を固定すると，\n$W$ は $a=S(y)$ の近傍だから，$DT(a)z\\in Q$ となる各 $z$ について\n$a+r_jz$ はやがて $W$ に入る．拡大後に Fatou の補題を使うと\n$\\liminf_j A_j(y)\\ge\\J(a)\\lambda_n(DT(a)^{-1}Q)=1$．もう一度使うと\n\\[\n \\lambda_n(T(W))=\\int_{T(W)}1\\dy\n \\le\\int_{T(W)}\\liminf_j A_j(y)\\dy\n \\le\\liminf_j\\int_{\\RR}A_j(y)\\dy=\\int_W\\J(x)\\dx .\n\\]\n定義\\ref{push}の $\\beta$ は $U$ 上の局所有限 Borel 測度だから外正則である（解析学 II，10.25）．\n任意の $E\\in\\mathcal B(U)$ を固定すると，$E$ を含むすべての開集合 $W\\subset U$ について\n$\\lambda_n(T(E))\\le\\lambda_n(T(W))\\le\\beta(W)$．従って\n\\[\n \\lambda_n(T(E))\\le\n \\inf\\{\\beta(W):E\\subset W\\subset U,\\ W\\text{ は開集合}\\}=\\beta(E).\n\\]\n特に $B\\in\\mathcal B(V)$ について $E=S(B)$ とすれば $\\nu(B)\\le\\mu(B)$ を得る．\n従って非負単関数の積分でも同じ大小関係が成り立ち，単調収束と \\eqref{pushint} より\n任意の非負 Borel 関数 $g$ に対して $\\int_Vg\\dd\\nu\\le\\int_Vg\\dd\\mu=\\int_Ug(Tx)\\J(x)\\dx$．\n補題\\ref{reverse}で等号となり，命題\\ref{complete}で完備化できる．\nこの書き方では試験関数を選ぶ必要がなく，その分，最後の段階で外正則性を使っている．",
       "local_references": [
         "SPECIAL-002-D-2.1",
         "SPECIAL-002-L-2.5",
         "SPECIAL-002-P-2.4"
-      ]
+      ],
+      "equation_references": [
+        "pushint"
+      ],
+      "literature": [],
+      "revision3_review": "導入・参照・記号を改訂箇所と照合"
     },
     {
       "lecture": 9,
@@ -3678,7 +3945,9 @@
       "local_references": [
         "SPECIAL-002-L-6.1",
         "SPECIAL-002-T-3.2"
-      ]
+      ],
+      "equation_references": [],
+      "literature": []
     },
     {
       "lecture": 10,
@@ -3688,7 +3957,9 @@
       "end_line": 5,
       "source_blob_sha": "953414d0f00c5901704fad56432fd001afecb5c6",
       "full_tex": "\\lecture{曲面の面積を直径から作る}\n\\road{外測度の構成，直交分解，Gram 行列，アフィン変換．}\n{曲面の面積を局所座標での積分と定義すると，座標に依らないことが問題になる．ここでは被覆から出発する．}\n{平面を三次元空間の中で傾けても，その上の面積は変わらない．距離だけを使って面積を測り，\n後から線形写像が作る倍率を計算すれば，座標を選ぶ前に面積が決まる．}",
-      "local_references": []
+      "local_references": [],
+      "equation_references": [],
+      "literature": []
     },
     {
       "lecture": 11,
@@ -3698,7 +3969,9 @@
       "end_line": 5,
       "source_blob_sha": "f29cd4dd035c43c696280a53d725ade61abfb21f",
       "full_tex": "\\lecture{面積公式から変数変換を取り出す}\n\\road{第10回，線分上の微分の評価，可算分割，単調収束定理．}\n{線形写像の公式から出発する．第4〜9回の非線形の変数変換は使わない．}\n{直交しない接ベクトルの張る平行多面体の体積は Gram 行列式から分かる．\nその平行多面体と実際の像を，同じ次元の二つの距離空間として比較しよう．}",
-      "local_references": []
+      "local_references": [],
+      "equation_references": [],
+      "literature": []
     },
     {
       "lecture": 11,
@@ -3710,7 +3983,9 @@
       "full_tex": "\\topic{単射性と階数の条件を外す}\n局所的に単射であっても，同じ像点に複数の部分が重なる．また，微分の階数が落ちる部分では\n補題\\ref{tangent}の $\\sigma$ が $0$ になる．後者は小さい補助座標を足して処理できる．",
       "local_references": [
         "SPECIAL-002-L-11.2"
-      ]
+      ],
+      "equation_references": [],
+      "literature": []
     },
     {
       "lecture": 12,
@@ -3720,7 +3995,11 @@
       "end_line": 6,
       "source_blob_sha": "fc5ac799acae2df1c0ae158d68acb6c815bb2623",
       "full_tex": "\\lecture{境界へ移して次元を下げる}\n\\road{一変数の置換，余因子，逆関数定理，微積分の基本定理，Fubini の定理．}\n{一般領域の発散定理を仮定しない．直方体で直接証明した式と，帰納法の仮定である一つ低い次元の公式だけを使う．}\n{体積を積分する代わりに，直線が像の境界を出入りする点で原始関数を引き算する．\nこの発想は Yamagami \\cite{yama} の議論と関係する．ここでは面の射影が正則になる方向を\n先に選び，角の例外と $C^1$ 級への移行を別に確かめる．}",
-      "local_references": []
+      "local_references": [],
+      "equation_references": [],
+      "literature": [
+        "yama"
+      ]
     },
     {
       "lecture": 12,
@@ -3732,7 +4011,11 @@
       "full_tex": "\\topic{境界の符号を一つの平行四辺形で追う}\n$R=(0,1)^2,\\ T(x_1,x_2)=(s,t)=(x_1+x_2,x_2-x_1)$ とする．\n行列式は $2$，逆は $S(s,t)=((s-t)/2,(s+t)/2)$ なので，第一方向に沿う二成分の微分は\nいずれも $1/2$ である．条件を $s$ について解くと\n\\[\n t<s<2+t,\\qquad -t<s<2-t .\n\\]\n従って $|t|<1$ で $I(t)=(|t|,2-|t|)$ となる．$t>0$ では左端が $x_1=0$，\n右端が $x_2=1$ に対応し，$t<0$ では左端が $x_2=0$，右端が $x_1=1$ に対応する．\n$t=0$ では両端とも角になる．例外の射影が零集合になる意味をこの一点で確認できる．\n\n$P(s,t)=s$ とすれば，式\\eqref{face}の右辺で面を通して加えた寄与は\n\\[\n \\int_{-1}^1\\bigl((2-|t|)-|t|\\bigr)\\dd t\n   =2\\int_0^1(2-2t)\\dd t=2\n\\]\nである．これは左辺 $\\int_R 2\\dd x_1\\dd x_2$ と一致する．この計算で $P$ は\nコンパクト台をもたないが，補題\\ref{piola}の発散計算は $T(\\bar R)$ の近傍で\n$P$ が $C^1$ 級で $\\p_1P=1$ であればそのまま適用できる．",
       "local_references": [
         "SPECIAL-002-L-12.2"
-      ]
+      ],
+      "equation_references": [
+        "face"
+      ],
+      "literature": []
     },
     {
       "lecture": 13,
@@ -3746,6 +4029,12 @@
         "SPECIAL-002-L-12.1",
         "SPECIAL-002-L-12.2",
         "SPECIAL-002-T-3.2"
+      ],
+      "equation_references": [],
+      "literature": [
+        "lax",
+        "laxii",
+        "ivanov"
       ]
     },
     {
@@ -3761,7 +4050,9 @@
         "SPECIAL-002-T-3.2",
         "SPECIAL-002-L-13.2",
         "SPECIAL-002-L-13.2"
-      ]
+      ],
+      "equation_references": [],
+      "literature": []
     },
     {
       "lecture": 14,
@@ -3773,7 +4064,9 @@
       "full_tex": "\\lecture{水準集合に沿って積分する}\n\\road{等次元の変数変換，定理\\ref{area}，逆関数定理，Tonelli の定理．}\n{この回では変数変換を証明済みの結果として使う．第14回から第11回へ結論を戻さない．}\n{平面を直線で切る Fubini の定理で，直線を曲線に置き換えると何が起きるだろうか．\n水準集合の中での伸びと，水準から次の水準へ移る速さを分けると，必要な係数が見える．}",
       "local_references": [
         "SPECIAL-002-T-11.3"
-      ]
+      ],
+      "equation_references": [],
+      "literature": []
     },
     {
       "lecture": 14,
@@ -3783,7 +4076,9 @@
       "end_line": 112,
       "source_blob_sha": "8ca43f81bcaa3cf5a6daccef02716b9cf91368c5",
       "full_tex": "\\begin{center}\n\\begin{tikzpicture}[>=Stealth,scale=1.2]\n\\foreach \\r in {.45,.82,1.19}{\\draw[sea] (0,0) circle (\\r);}\n\\draw[->,ink] (0,0)--(1.46,0) node[below]{$r$};\n\\draw[rust,very thick] (.82,0) arc (0:145:.82);\n\\draw[->,ink] (1.88,.1)--(3.58,.1) node[above,midway]{$u(x)=|x|$};\n\\draw[->] (4,0)--(6.41,0);\n\\foreach \\r in {.45,.82,1.19}{\\draw[sea,thick] ({4+1.6*\\r},-.11)--({4+1.6*\\r},.11);}\n\\fill[rust] (5.312,0) circle(2pt) node[below=3pt] {$r$};\n\\node[above] at (5.12,.39){\\small 一つの半径};\n\\end{tikzpicture}\n\\end{center}\n\\noindent 半径ごとの円周積分を足すと，平面上の積分が得られる．円周の長さに半径の因子が含まれている．",
-      "local_references": []
+      "local_references": [],
+      "equation_references": [],
+      "literature": []
     },
     {
       "lecture": 14,
@@ -3793,7 +4088,12 @@
       "end_line": 150,
       "source_blob_sha": "8ca43f81bcaa3cf5a6daccef02716b9cf91368c5",
       "full_tex": "\\topic{最近の論文との接点}\nEsmayli，Goldstein，Haj{\\l}asz \\cite{metricpaper} は，Euclid 空間の部分集合から\n距離空間への Lipschitz 写像を対象に，距離の一次近似を与える計量微分と，\n計量的な陰関数定理から余面積公式を論じている．同論文の定理1.11は $1\\le m\\le n$ とし，\n定義域を $\\RR$ の開集合，値域を $\\Hh^m$ について $\\sigma$ 有限な距離空間とする．\n第7節の系7.9が変数変換を与え，\n第9節の余面積公式の証明中でそれが使われる．この順序は本稿で確認した依存と共通する．\nここで証明したのは $C^1$ 沈め込みの場合であり，距離空間版の仮定や可測性の議論を\nこの短い座標計算で代用することはできない．\n\nHashash \\cite{hashash} の論文は Sobolev 写像に対して近似微分による Jacobian と\n原像上の和を比較する．第11回で微分の連続性により一つの球全体で得た距離比較を，\nより弱い微分可能性のもとでどのような部分集合上に確保できるかが，先へ進む際の問いとなる．",
-      "local_references": []
+      "local_references": [],
+      "equation_references": [],
+      "literature": [
+        "metricpaper",
+        "hashash"
+      ]
     },
     {
       "lecture": 15,
@@ -3801,13 +4101,19 @@
       "source_path": "lectures/SPECIAL-002/15.tex",
       "start_line": 1,
       "end_line": 38,
-      "source_blob_sha": "8a05b9d5012846a7fc4eed9204637aab4e6856ce",
-      "full_tex": "\\lecture{どの証明がいちばん短いか}\n\\road{各証明の結論と，使った定理の区別．}\n{第6回と第11回は距離の比較を，第7回と第8回は局所平均を共有する．}\n{ここでいう短さは，既習事項を除いたとき，目標の式 \\eqref{cov} までに新たに何を示せばよいかで比べる．\n第4回を選べるのは，Jordan 体積の公式を \\eqref{cov} に依存せず証明できているときである．}\n\n\\topic{共通の出口は第2回}\n\\noindent\\begin{tabular}{@{}p{.105\\linewidth}p{.255\\linewidth}p{.305\\linewidth}p{.245\\linewidth}@{}}\n\\toprule\n回 & 主な前提 & 新しく示す要点 & 注意する依存\\\\\n\\midrule\n4 & Jordan 体積の公式 & 直方体上で測度を一致させる & 体積公式の証明元\\\\[4pt]\n5 & 基本定理・逆関数定理 & 微分を正規化し，座標を順に交換する & 切断の成分の像が重ならないこと\\\\[4pt]\n6 & 立方体被覆 & 最大値ノルムで体積を両側から抑える & 被覆で定数を失わないこと\\\\[4pt]\n7 & 優収束・Tonelli & 二つの変数に対して支配関数を作る & 逆写像で台を制限すること\\\\[4pt]\n8 & Fatou・Tonelli & 開立方体の内部だけで下界を得る & 逆に使う関数のクラス\\\\[4pt]\n9 & 密度の存在・正則性 & 測度の微分と体積比の極限を示す & 絶対連続性を先に証明\\\\[4pt]\n11 & 直径被覆と Gram 行列 & 接平面と像の距離を比較する & 面積測度の作り方\\\\[4pt]\n12 & 余因子・基本定理 & 各面の射影へ帰納法を適用 & 同次元の一般領域の発散定理\\\\[4pt]\n13 & 交代積と箱の境界式 & 接写像まで積分を変えずに動かす & 一般の Stokes の定理\\\\\n\\bottomrule\n\\end{tabular}\n\n\\topic{三つの読み方}\n\\stitle{解析学 II の講義の中で．}\nTonelli と Fatou が既習なら，第2回の試験関数による判定と第3回のアフィン変換から定理\\ref{fatou}へ進む．\n片側の極限で足りることに気づけば，第7回のように逆写像の微分の一様な上界を求める必要がなくなる．\n微積分の延長として説明する場合は定理\\ref{factor}が分かりやすい．\n\n\\stitle{曲線・曲面の面積も求めるとき．}\n曲線の長さや曲面積も同時に求めたい場合は第10・11回から入る．\n定理\\ref{normal}で正規化を済ませれば，正方行列と縦長行列を同じ式で扱える．\nその後に第14回へ進めば，水準集合での積分まで同じ道具で計算できる．\n\n\\stitle{微分形式から戻るとき．}\n点ごとの交代積の引き戻しは線形代数である．座標表示によらない積分を既に定義したときには，\nその定義の正当化で変数変換を使っていないかを調べる．第13回では箱の各面上で\n標準座標のまま積分することにより，この依存を回避した．",
+      "source_blob_sha": "dc32afa54e380b852aa4ca2153b4bc1dbcd321a4",
+      "full_tex": "\\lecture{どの証明がいちばん短いか}\n\\road{各証明の結論と，使った定理の区別．}\n{第6回と第11回は距離の比較を，第7回と第8回は局所平均を共有する．}\n{ここでいう短さは，既習事項を除いたとき，目標の式 \\eqref{cov} までに新たに何を示せばよいかで比べる．\n第4回を選べるのは，Jordan 体積の公式を \\eqref{cov} に依存せず証明できているときである．}\n\n\\topic{共通の出口は第2回}\n\\noindent\\begin{tabular}{@{}p{.105\\linewidth}p{.255\\linewidth}p{.305\\linewidth}p{.245\\linewidth}@{}}\n\\toprule\n回 & 主な前提 & 新しく示す要点 & 注意する依存\\\\\n\\midrule\n4 & Jordan 体積の公式 & 直方体上で測度を一致させる & 体積公式の証明元\\\\[4pt]\n5 & 基本定理・逆関数定理 & 微分を正規化し，座標を順に交換する & 切断の成分の像が重ならないこと\\\\[4pt]\n6 & 立方体被覆 & 最大値ノルムで体積を両側から抑える & 被覆で定数を失わないこと\\\\[4pt]\n7 & 総和核・優収束 & 測度の復元と線形近似で同じ極限を求める & 像測度を先に体積と同一視しない\\\\[4pt]\n8 & Fatou・Tonelli & 開立方体の内部だけで下界を得る & 逆に使う関数のクラス\\\\[4pt]\n9 & 密度の存在・正則性 & 測度の微分と体積比の極限を示す & 絶対連続性を先に証明\\\\[4pt]\n11 & 直径被覆と Gram 行列 & 接平面と像の距離を比較する & 面積測度の作り方\\\\[4pt]\n12 & 余因子・基本定理 & 各面の射影へ帰納法を適用 & 同次元の一般領域の発散定理\\\\[4pt]\n13 & 交代積と箱の境界式 & 接写像まで積分を変えずに動かす & 一般の Stokes の定理\\\\\n\\bottomrule\n\\end{tabular}\n\n\\topic{三つの読み方}\n\\stitle{解析学 II の講義の中で．}\nTonelli と Fatou が既習なら，第2回の試験関数による判定と第3回のアフィン変換から定理\\ref{fatou}へ進む．\n片側の極限で足りることに気づけば，第7回のように逆写像の微分の一様な上界を求める必要がなくなる．\n微積分の延長として説明する場合は定理\\ref{factor}が分かりやすい．\n\n\\stitle{曲線・曲面の面積も求めるとき．}\n曲線の長さや曲面積も同時に求めたい場合は第10・11回から入る．\n定理\\ref{normal}で正規化を済ませれば，正方行列と縦長行列を同じ式で扱える．\nその後に第14回へ進めば，水準集合での積分まで同じ道具で計算できる．\n\n\\stitle{微分形式から戻るとき．}\n点ごとの交代積の引き戻しは線形代数である．座標表示によらない積分を既に定義したときには，\nその定義の正当化で変数変換を使っていないかを調べる．第13回では箱の各面上で\n標準座標のまま積分することにより，この依存を回避した．",
       "local_references": [
         "SPECIAL-002-T-8.1",
         "SPECIAL-002-T-5.3",
         "SPECIAL-002-T-10.4"
-      ]
+      ],
+      "equation_references": [
+        "cov",
+        "cov"
+      ],
+      "literature": [],
+      "revision3_review": "導入・参照・記号を改訂箇所と照合"
     },
     {
       "lecture": 15,
@@ -3815,12 +4121,17 @@
       "source_path": "lectures/SPECIAL-002/15.tex",
       "start_line": 84,
       "end_line": 89,
-      "source_blob_sha": "8a05b9d5012846a7fc4eed9204637aab4e6856ce",
+      "source_blob_sha": "dc32afa54e380b852aa4ca2153b4bc1dbcd321a4",
       "full_tex": "\\topic{結論}\nTonelli と Fatou が既習なら，第8回では，各 $g\\in\\cc^+(V)$ について\n$\\int_V g\\dy\\le\\int_U (g\\circ T)\\J\\dx$ まで示せば足りる．$h=(g\\circ T)\\J$ が $\\cc^+(U)$ に属し，\n$h(Sy)J_S(y)=g(y)$ なので，同じ評価を逆写像 $S$ に適用すると逆向きも得られる．\n最後に補題\\ref{entry}と命題\\ref{complete}を使う．曲面積まで同時に扱う場合には，\n第11回の \\eqref{areaformula} で $k=m=n$ とおくと，同じ目標に到達する．",
       "local_references": [
         "SPECIAL-002-L-2.2",
         "SPECIAL-002-P-2.4"
-      ]
+      ],
+      "equation_references": [
+        "areaformula"
+      ],
+      "literature": [],
+      "revision3_review": "導入・参照・記号を改訂箇所と照合"
     }
   ],
   "equation_targets": {
@@ -3829,6 +4140,10 @@
     "pushint": 2,
     "localbound": 2,
     "globalbound": 2,
+    "testlimit": 7,
+    "convolved": 7,
+    "frommeasure": 7,
+    "fromlinear": 7,
     "total": 8,
     "areaformula": 11,
     "face": 12,
@@ -3852,22 +4167,26 @@
     "ANA2-T-10.29": "連続関数による近似",
     "ANA2-T-13.1": "Tonelli の定理",
     "CAL2-T-7.2": "連鎖律",
-    "CAL2-T-9.3": "逆関数定理"
+    "CAL2-T-9.3": "逆関数定理",
+    "ANA2-D-10.23": "Radon 測度",
+    "ANA2-L-10.28": "コンパクト集合の連続的切断",
+    "ANA2-T-8.4": "優収束定理",
+    "ANA2-T-13.2": "Fubini の定理"
   },
   "formal_check": {
     "stage": "開発時診断",
-    "commit": "b4d63cc552f9493bdbac5c59ec935f1b6e61ae67",
-    "run": 49996530645,
-    "separate_declarations": 10,
-    "record": "verification/drafts/SPECIAL-002-rev2-diagnostic.json",
-    "note": "定理の照合、個別の道具および補題2.3の可算被覆を得た後の上界を診断。九つの証明全体の検証ではない。"
+    "commit": "2d5491c1f6f708e65d9bc90c604035b997c31146",
+    "run": 52191397249,
+    "separate_declarations": 14,
+    "record": "verification/drafts/SPECIAL-002-rev3-diagnostic.json",
+    "note": "補題2.2の正則性による一意性、補題7.2の一様近似の評価、定理7.4の二つの極限を比較する抽象部分を追加。線形化と台の評価を含む全論証の形式化は未完了。"
   },
-  "edition": "第2稿・改訂確認版",
+  "edition": "第3稿・改訂確認版",
   "revision_review": {
-    "date": "2026-12-17",
-    "measure": "主張・証明・解答を初稿の同じIDと直接照合。各項目は自己点検。独立査読ではない。",
-    "scope": "数学的対象と定義域、量化の順序、根拠と結論の対応、局所公式の適用範囲。知識ID、本文番号、参照用ラベルは維持。",
-    "trigger": "初稿6頁の定義2.1と補題2.3の主張・証明を起点に全15回を改訂。",
+    "date": "2026-12-28",
+    "measure": "第2稿と同じ94項目の本文・番号・参照を照合。変更箇所を自己点検。独立査読は未実施。",
+    "scope": "補題2.2の逆向き、第7回の総和核と有限測度の畳み込み、第8・15回の比較、目次・本文の参照・文献案内。知識ID・番号・ラベルを維持。",
+    "trigger": "開集合上の一致を得た後での Radon 測度の正則性の利用と、総和核による変数変換の証明。",
     "source_comparison": "各回の関連箇所は前提と結論の照合用であり、各項目の同じ証明を既に含むとは限らない。",
     "drive": "数学ノート集（Lebesgue 積分の変数変換公式）最終稿",
     "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
@@ -3880,8 +4199,20 @@
       "E": "Integral/Lebesgue/Add.lean 237–240（Fatou）",
       "F": "Covering/Differentiation.lean 642–645（密度）",
       "G": "Measure/Hausdorff.lean 733–736（Lipschitz 評価）",
-      "H": "Integral/DivergenceTheorem.lean 267 以降（箱）"
-    }
+      "H": "Integral/DivergenceTheorem.lean 267 以降（箱）",
+      "regularity": "Measure/Regular.lean 368–373, 481–487, 1112–1115（外正則性、開集合上の一致、内正則性）",
+      "cutoff": "Integral/RieszMarkovKakutani/Real.lean 367–417（コンパクト台付き連続関数の積分と測度の比較）",
+      "convolution": "../Analysis/Convolution.lean 401–417, 817–861（関数の畳み込みの誤差評価と極限。有限測度に対する積分の交換は本文）",
+      "dominated": "Integral/DominatedConvergence.lean 57以降（優収束）"
+    },
+    "additional_sources": [
+      "Bogachev, Measure Theory II, §7.11, pp.114–116（正則性）",
+      "Stein–Shakarchi, Fourier Analysis, Ch.2 §4, pp.48–50, Ch.5 §1, pp.139–140（総和核と近似）",
+      "Brezis, Functional Analysis, Sobolev Spaces and Partial Differential Equations, §§4.4–4.5, pp.107–109, 115（正則化と試験関数）",
+      "Netuka (2011), pp.38–39（拡大後の台）"
+    ],
+    "revision_reference": "c53fc2ef96e8ff43fd95ab38c96924adc072257f",
+    "clarity_revision_scope": "各記録の clarity_revision は第3稿と第2稿との比較。旧稿の記録は prior_editions の固定コミットを参照。"
   },
   "route_review": [
     {
@@ -3930,7 +4261,7 @@
         "SPECIAL-002-L-2.2",
         "SPECIAL-002-P-2.4"
       ],
-      "scope": "線形拡大と優収束。非線形の積分公式は仮定しない。"
+      "scope": "式(P)で像測度を重み付けし、総和核を試験関数へ移す極限と、アフィン変換・線形化・二度の優収束による極限を比較。最後に補題2.2と命題2.4を適用。第5・6回、非線形変数変換、Fourier 反転・超関数の引き戻しを仮定しない。"
     },
     {
       "target": "SPECIAL-002-T-8.1",
@@ -4015,12 +4346,12 @@
     }
   ],
   "route_review_scope": "番号付き項目の明示的な参照はすべて前方の既出事項。経路別の欄は結論までに使う主な内部の結果と論理上の留意点であり、すべての暗黙の前提の形式的な検証ではない。",
-  "source_commit": "955884090a23bc3f1ec33e2c1f87318ed4600a58",
-  "pdf_pages": 46,
-  "pdf_blob_sha": "57c810138b1bb55bf18822d4384d2bfba784f80f",
-  "pdf_sha256": "83889b86080f273550eef79043500c7b5995c2ec049f122b68579b04206c4111",
+  "source_commit": "b7c4866460dcd5ec2a17393341dc2d2011008f22",
+  "pdf_pages": 48,
+  "pdf_blob_sha": "2f3d9a9ebe7b73e0f7eb9b6aa88161490259f5ed",
+  "pdf_sha256": "7f2a153c2115ad76fb8241988b2b4c581b7a06644099c14727c69bf223cf372c",
   "pdf_preview": true,
-  "candidate_artifact_run": 49999900361,
+  "candidate_artifact_run": 52191572322,
   "pdf_review": {
     "page_starts": [
       4,
@@ -4030,44 +4361,25 @@
       16,
       19,
       21,
-      23,
-      26,
-      29,
+      25,
+      28,
       31,
-      34,
-      38,
-      41,
-      44,
-      46
+      33,
+      36,
+      40,
+      43,
+      46,
+      48
     ],
     "font_count": 24,
-    "links": 279,
+    "links": 297,
+    "internal_link_rectangles": 289,
+    "bookmarks": 16,
+    "numbered_items": 94,
     "warnings": [],
-    "stage": "組版点検用PDF。独立査読・全項目の形式化は未完了。"
+    "stage": "第3稿・改訂確認版。組版と表示を点検。独立査読と全項目の形式検証は未完了。"
   },
   "previous_edition": {
-    "source_commit": "b0db6bba7a78dbdf3085982754ea08951a64016b",
-    "source_blob_sha": "d466f07bc347076a109d830a460305d002962180",
-    "publication_date": "2026-12-17",
-    "pdf_pages": 35,
-    "pdf_path": "docs/pdf-special/SPECIAL-002.pdf",
-    "pdf_blob_sha": "4378ff179b016e0476969fab2056963cad745aa7",
-    "pdf_sha256": "0b3016449dae2c4d52453df12283839da25119886d86f65932d117e75cebe75b",
-    "formal_check": {
-      "stage": "開発時診断",
-      "commit": "4461b63be8b0ee22d733aca359f4b8b4d0bb7ecf",
-      "run": 49917076156,
-      "separate_declarations": 9,
-      "note": "主定理等の型および道具の照合。各証明の独立性・全項目一致を意味しない。"
-    },
-    "candidate_artifact_run": 49918615227,
-    "commit": "417685000405f16bbac68a9e6702d42f2ef3e6dc",
-    "ledger_blob": "e68370436d76ecdb64d54c8505841bffdce11490",
-    "edition": "初稿確認版"
-  },
-  "pdf_path": "docs/pdf-special/SPECIAL-002-rev2.pdf",
-  "publication_date": "2026-12-17",
-  "published_edition": {
     "source_commit": "955884090a23bc3f1ec33e2c1f87318ed4600a58",
     "source_blob_sha": "e843ea53a8486e1b822c43d250ac17594f57208f",
     "publication_date": "2026-12-17",
@@ -4084,6 +4396,72 @@
       "note": "定理の照合、個別の道具および補題2.3の可算被覆を得た後の上界を診断。九つの証明全体の検証ではない。"
     },
     "candidate_artifact_run": 49999900361,
-    "edition": "第2稿・改訂確認版"
-  }
+    "edition": "第2稿・改訂確認版",
+    "commit": "c53fc2ef96e8ff43fd95ab38c96924adc072257f",
+    "ledger_blob": "624c704614e08cb23d0779241ae8d759a51db982"
+  },
+  "pdf_path": "docs/pdf-special/SPECIAL-002-rev3.pdf",
+  "publication_date": "2026-12-28",
+  "published_edition": {
+    "source_commit": "b7c4866460dcd5ec2a17393341dc2d2011008f22",
+    "source_blob_sha": "be3d2f2ceda0220fdaa5ea28f666f53d85f4835d",
+    "publication_date": "2026-12-28",
+    "pdf_pages": 48,
+    "pdf_path": "docs/pdf-special/SPECIAL-002-rev3.pdf",
+    "pdf_blob_sha": "2f3d9a9ebe7b73e0f7eb9b6aa88161490259f5ed",
+    "pdf_sha256": "7f2a153c2115ad76fb8241988b2b4c581b7a06644099c14727c69bf223cf372c",
+    "formal_check": {
+      "stage": "開発時診断",
+      "commit": "2d5491c1f6f708e65d9bc90c604035b997c31146",
+      "run": 52191397249,
+      "separate_declarations": 14,
+      "record": "verification/drafts/SPECIAL-002-rev3-diagnostic.json",
+      "note": "補題2.2の正則性による一意性、補題7.2の一様近似の評価、定理7.4の二つの極限を比較する抽象部分を追加。線形化と台の評価を含む全論証の形式化は未完了。"
+    },
+    "candidate_artifact_run": 52191572322,
+    "edition": "第3稿・改訂確認版"
+  },
+  "prior_editions": [
+    {
+      "source_commit": "b0db6bba7a78dbdf3085982754ea08951a64016b",
+      "source_blob_sha": "d466f07bc347076a109d830a460305d002962180",
+      "publication_date": "2026-12-17",
+      "pdf_pages": 35,
+      "pdf_path": "docs/pdf-special/SPECIAL-002.pdf",
+      "pdf_blob_sha": "4378ff179b016e0476969fab2056963cad745aa7",
+      "pdf_sha256": "0b3016449dae2c4d52453df12283839da25119886d86f65932d117e75cebe75b",
+      "formal_check": {
+        "stage": "開発時診断",
+        "commit": "4461b63be8b0ee22d733aca359f4b8b4d0bb7ecf",
+        "run": 49917076156,
+        "separate_declarations": 9,
+        "note": "主定理等の型および道具の照合。各証明の独立性・全項目一致を意味しない。"
+      },
+      "candidate_artifact_run": 49918615227,
+      "commit": "417685000405f16bbac68a9e6702d42f2ef3e6dc",
+      "ledger_blob": "e68370436d76ecdb64d54c8505841bffdce11490",
+      "edition": "初稿確認版"
+    },
+    {
+      "source_commit": "955884090a23bc3f1ec33e2c1f87318ed4600a58",
+      "source_blob_sha": "e843ea53a8486e1b822c43d250ac17594f57208f",
+      "publication_date": "2026-12-17",
+      "pdf_pages": 46,
+      "pdf_path": "docs/pdf-special/SPECIAL-002-rev2.pdf",
+      "pdf_blob_sha": "57c810138b1bb55bf18822d4384d2bfba784f80f",
+      "pdf_sha256": "83889b86080f273550eef79043500c7b5995c2ec049f122b68579b04206c4111",
+      "formal_check": {
+        "stage": "開発時診断",
+        "commit": "b4d63cc552f9493bdbac5c59ec935f1b6e61ae67",
+        "run": 49996530645,
+        "separate_declarations": 10,
+        "record": "verification/drafts/SPECIAL-002-rev2-diagnostic.json",
+        "note": "定理の照合、個別の道具および補題2.3の可算被覆を得た後の上界を診断。九つの証明全体の検証ではない。"
+      },
+      "candidate_artifact_run": 49999900361,
+      "edition": "第2稿・改訂確認版",
+      "commit": "c53fc2ef96e8ff43fd95ab38c96924adc072257f",
+      "ledger_blob": "624c704614e08cb23d0779241ae8d759a51db982"
+    }
+  ]
 }

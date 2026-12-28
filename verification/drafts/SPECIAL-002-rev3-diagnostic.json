@@ -1,0 +1,43 @@
+{
+  "course_id": "SPECIAL-002",
+  "diagnostic": "development",
+  "run_id": 52191397249,
+  "job_id": 161391725812,
+  "commit": "2d5491c1f6f708e65d9bc90c604035b997c31146",
+  "source": "verification/drafts/SPECIAL-002-development.lean",
+  "blob": "3c1c05c6ae7971b9af822a56df0d7fa8ff2a2fe8",
+  "sha256": "591f032aa375953ced7b9419ee1602d965a1d0b5095fcb172a09a9de7e889f91",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "audit": [
+    "'Tokuron.ChangeVariables.cutoff_open_le' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Tokuron.ChangeVariables.positive_test_ext' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Tokuron.ChangeVariables.averaging_error' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Tokuron.ChangeVariables.two_pairing_limits' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Tokuron.ChangeVariables.patch_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Tokuron.ChangeVariables.completed_image' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Tokuron.ChangeVariables.volume_identity' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Tokuron.ChangeVariables.positive_integral' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Tokuron.ChangeVariables.integrability_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Tokuron.ChangeVariables.integral_identity' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Tokuron.ChangeVariables.linear_volume' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Tokuron.ChangeVariables.tonelli_swap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Tokuron.ChangeVariables.fatou_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Tokuron.ChangeVariables.geometric_bound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "exit_code": 0,
+  "conclusion": "success",
+  "previous": "verification/drafts/SPECIAL-002-rev2-diagnostic.json",
+  "attempt": {
+    "run_id": 52191187679,
+    "commit": "ca0487900b018e5129fdb56a9c27407479f7d86e",
+    "conclusion": "failure",
+    "reason": "二つの積分列の比較で Tendsto.congr の引数が不一致。関数外延性により積分列を同一視して修正。"
+  },
+  "scope": {
+    "2.2": "cutoff_open_le で連続な切断と開集合の内正則性を用いる。positive_test_ext は非負の連続なコンパクト台の関数についての積分の一致から正則測度の一致を示す。具体的な像測度の局所有限性は本文で点検。",
+    "7.2": "averaging_error は積分が1の非負核に対する試験関数の局所振動による誤差評価。体積に関する実数値の畳み込み。積分の交換と反射を含む補題全体には未対応。",
+    "7.4": "two_pairing_limits は二つの測度の下で各段の積分が等しいとき、両方の優収束と極限の一意性で結論する抽象部分。線形化と台の一様評価、具体的な被積分関数への適用は本文の論証による。",
+    "other": "従前の10宣言は独立に再実行。一般の変数変換の既存定理で終点を確認したものを含む。今回追加した4宣言の証明はその終点を呼び出さない。全項目の形式検証・独立査読ではない。"
+  }
+}

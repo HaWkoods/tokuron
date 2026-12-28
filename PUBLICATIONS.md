@@ -2,6 +2,12 @@
 
 公開・確認版の版情報と原稿・検証記録の対応。制作規約は[AGENTS.md](AGENTS.md)。
 
+## 2026年12月28日　特別講義「変数変換公式はどこまで簡単に証明できるか」第3稿・改訂確認版
+
+[補題2.2（6–7頁）](https://hawkoods.github.io/tokuron/pdf-special/SPECIAL-002-rev3.pdf#page=6)では、開集合上の一致から外正則性で Borel 集合上の一致を導く。[第7回（21–24頁）](https://hawkoods.github.io/tokuron/pdf-special/SPECIAL-002-rev3.pdf#page=21)では、総和核で平均した測度の極限を試験関数と線形化の両側から計算する。A4縦48頁、全15回、94項目。独立査読と全項目の形式検証は未完了。
+
+[講義サイト](https://hawkoods.github.io/tokuron/#SPECIAL-002) ・ [公開PDF](docs/pdf-special/SPECIAL-002-rev3.pdf) ・ [固定原稿](https://github.com/HaWkoods/tokuron/tree/b7c4866460dcd5ec2a17393341dc2d2011008f22/lectures/SPECIAL-002) ・ [知識台帳](registry/knowledge/SPECIAL-002.json) ・ [改訂・検査記録](plans/SPECIAL-002.md) ・ [Lean 開発時診断](verification/drafts/SPECIAL-002-rev3-diagnostic.json)
+
 ## 2026年12月26日　解析学Ⅱ　定義14.1・改訂確認版（執筆中）
 
 [解析学Ⅱ](https://hawkoods.github.io/tokuron/#ANA2)の[定義14.1「有限符号付き測度」](https://hawkoods.github.io/tokuron/pdf-clarity/ANA2-signed.pdf#page=37)で、空集合の値と可算加法性を式で示した。37頁に絶対収束の証明、38頁に有限正測度の差の計算を補った。A4縦43頁、全15回、全263項目の番号を維持。追加4項目を Lean で確認した。科目全体の形式検証と独立査読は未完了。
@@ -78,7 +84,7 @@
 ### 特別講義
 
 - [加熱の数理 I　熱力学と伝熱の基礎（SPECIAL-003・第2稿・改訂確認版・A4・39頁・全15回）](docs/pdf-special/SPECIAL-003-rev2.pdf) — [原稿](lectures/SPECIAL-003/main.tex)・[台帳](registry/knowledge/SPECIAL-003.json)・[検査記録](plans/SPECIAL-003-rev2.md)。2026年12月19日公開。全項目の形式検証・独立査読は未完了。
-- [変数変換公式はどこまで簡単に証明できるか（SPECIAL-002・第2稿・改訂確認版・A4・46頁・全15回）](docs/pdf-special/SPECIAL-002-rev2.pdf) — [原稿](lectures/SPECIAL-002/main.tex)・[台帳](registry/knowledge/SPECIAL-002.json)・[初稿](docs/pdf-special/SPECIAL-002.pdf)・ [初稿原稿](https://github.com/HaWkoods/tokuron/blob/417685000405f16bbac68a9e6702d42f2ef3e6dc/lectures/SPECIAL-002/main.tex)・[初稿台帳](https://github.com/HaWkoods/tokuron/blob/417685000405f16bbac68a9e6702d42f2ef3e6dc/registry/knowledge/SPECIAL-002.json)・[検査記録](plans/SPECIAL-002.md)。2026年12月17日公開。全項目の形式検証・独立査読は未完了。
+- [変数変換公式はどこまで簡単に証明できるか（SPECIAL-002・第3稿・改訂確認版・A4・48頁・全15回）](docs/pdf-special/SPECIAL-002-rev3.pdf) — [原稿](lectures/SPECIAL-002/main.tex)・[台帳](registry/knowledge/SPECIAL-002.json)・[第2稿](docs/pdf-special/SPECIAL-002-rev2.pdf)・[第2稿原稿](https://github.com/HaWkoods/tokuron/tree/c53fc2ef96e8ff43fd95ab38c96924adc072257f/lectures/SPECIAL-002)・[第2稿台帳](https://github.com/HaWkoods/tokuron/blob/c53fc2ef96e8ff43fd95ab38c96924adc072257f/registry/knowledge/SPECIAL-002.json)・[初稿](docs/pdf-special/SPECIAL-002.pdf)・[初稿原稿](https://github.com/HaWkoods/tokuron/blob/417685000405f16bbac68a9e6702d42f2ef3e6dc/lectures/SPECIAL-002/main.tex)・[初稿台帳](https://github.com/HaWkoods/tokuron/blob/417685000405f16bbac68a9e6702d42f2ef3e6dc/registry/knowledge/SPECIAL-002.json)・[検査記録](plans/SPECIAL-002.md)。2026年12月28日公開。全項目の形式検証・独立査読は未完了。
 
 通常の学期別カリキュラムとは独立した講義レジュメ。通常科目の科目数・講義数・先修関係には算入しない。確認版は正式完成版と区別する。
 
